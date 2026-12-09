@@ -156,7 +156,7 @@ glabel func_0026DEF0
     /* 16E280 0026E100 EEFF4014 */  bnez       $v0, .L0026E0BC
     /* 16E284 0026E104 C0100400 */   sll       $v0, $a0, 3
     /* 16E288 0026E108 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 16E28C 0026E10C E8B6090C */  jal        func_0026DBA0
+    /* 16E28C 0026E10C E8B6090C */  jal        ClipRadarPoly__6CRadarFP9CVector2DPC9CVector2D
     /* 16E290 0026E110 6000A527 */   addiu     $a1, $sp, 0x60
     /* 16E294 0026E114 2D904000 */  daddu      $s2, $v0, $zero
     /* 16E298 0026E118 BF004012 */  beqz       $s2, .L0026E418

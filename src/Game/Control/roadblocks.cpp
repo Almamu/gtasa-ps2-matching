@@ -81,7 +81,7 @@ void CRoadBlocks::Init()
         InOrOut[R] = true;
     }
 
-    s_native FileID = CFileMgr::OpenFile("data\\paths\\roadblox.dat", "rb");
+    s_native FileID = CFileMgr::OpenFile("data\\paths\\roadblox.dat", "r");  // "r" on the PS2 (0x665258)
 
     CFileMgr::Read(FileID, (char *)&NumRoadBlocks, sizeof(NumRoadBlocks));
     CFileMgr::Read(FileID, (char *)RoadBlockNodes, MAXNUMROADBLOCKS * sizeof(CNodeAddress));

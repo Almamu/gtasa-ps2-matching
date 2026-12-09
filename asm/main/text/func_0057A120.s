@@ -445,7 +445,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A8E8 0057A768 01000224 */  addiu      $v0, $zero, 0x1
     /* 47A8EC 0057A76C 04006210 */  beq        $v1, $v0, .L0057A780
     /* 47A8F0 0057A770 2D202002 */   daddu     $a0, $s1, $zero
-    /* 47A8F4 0057A774 DCCF150C */  jal        func_00573F70
+    /* 47A8F4 0057A774 DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 47A8F8 0057A778 2D280002 */   daddu     $a1, $s0, $zero
     /* 47A8FC 0057A77C 00000000 */  nop
   .L0057A780:

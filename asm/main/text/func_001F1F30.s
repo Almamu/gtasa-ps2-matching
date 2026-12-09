@@ -38,16 +38,16 @@ glabel func_001F1F30
     /* F2114 001F1F94 00000000 */  nop
   .L001F1F98:
     /* F2118 001F1F98 13000010 */  b          .L001F1FE8
-    /* F211C 001F1F9C 140480A3 */   sb        $zero, %gp_rel(D_0066B604)($gp)
+    /* F211C 001F1F9C 140480A3 */   sb        $zero, %gp_rel(bGenerateDynamicRoadBlocks__11CRoadBlocks)($gp)
   .L001F1FA0:
-    /* F2120 001F1FA0 14048293 */  lbu        $v0, %gp_rel(D_0066B604)($gp)
+    /* F2120 001F1FA0 14048293 */  lbu        $v0, %gp_rel(bGenerateDynamicRoadBlocks__11CRoadBlocks)($gp)
     /* F2124 001F1FA4 0E004014 */  bnez       $v0, .L001F1FE0
     /* F2128 001F1FA8 00000000 */   nop
-    /* F212C 001F1FAC 6B00033C */  lui        $v1, %hi(D_006AC9E0)
+    /* F212C 001F1FAC 6B00033C */  lui        $v1, %hi(InOrOut__11CRoadBlocks)
     /* F2130 001F1FB0 2D980000 */  daddu      $s3, $zero, $zero
     /* F2134 001F1FB4 01000424 */  addiu      $a0, $zero, 0x1
     /* F2138 001F1FB8 05000010 */  b          .L001F1FD0
-    /* F213C 001F1FBC E0C96324 */   addiu     $v1, $v1, %lo(D_006AC9E0)
+    /* F213C 001F1FBC E0C96324 */   addiu     $v1, $v1, %lo(InOrOut__11CRoadBlocks)
   .L001F1FC0:
     /* F2140 001F1FC0 21107300 */  addu       $v0, $v1, $s3
     /* F2144 001F1FC4 000044A0 */  sb         $a0, 0x0($v0)
@@ -60,9 +60,9 @@ glabel func_001F1F30
     /* F215C 001F1FDC 00000000 */   nop
   .L001F1FE0:
     /* F2160 001F1FE0 01000224 */  addiu      $v0, $zero, 0x1
-    /* F2164 001F1FE4 140482A3 */  sb         $v0, %gp_rel(D_0066B604)($gp)
+    /* F2164 001F1FE4 140482A3 */  sb         $v0, %gp_rel(bGenerateDynamicRoadBlocks__11CRoadBlocks)($gp)
   .L001F1FE8:
-    /* F2168 001F1FE8 14048293 */  lbu        $v0, %gp_rel(D_0066B604)($gp)
+    /* F2168 001F1FE8 14048293 */  lbu        $v0, %gp_rel(bGenerateDynamicRoadBlocks__11CRoadBlocks)($gp)
     /* F216C 001F1FEC 64034010 */  beqz       $v0, .L001F2D80
     /* F2170 001F1FF0 00000000 */   nop
     /* F2174 001F1FF4 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
@@ -79,9 +79,9 @@ glabel func_001F1F30
     /* F21A0 001F2020 00000000 */   nop
     /* F21A4 001F2024 00000000 */  nop
   .L001F2028:
-    /* F21A8 001F2028 6B00033C */  lui        $v1, %hi(D_006AC4C0)
+    /* F21A8 001F2028 6B00033C */  lui        $v1, %hi(RoadBlockNodes__11CRoadBlocks)
     /* F21AC 001F202C 80201300 */  sll        $a0, $s3, 2
-    /* F21B0 001F2030 C0C46324 */  addiu      $v1, $v1, %lo(D_006AC4C0)
+    /* F21B0 001F2030 C0C46324 */  addiu      $v1, $v1, %lo(RoadBlockNodes__11CRoadBlocks)
     /* F21B4 001F2034 21186400 */  addu       $v1, $v1, $a0
     /* F21B8 001F2038 6B00023C */  lui        $v0, %hi(D_006AC4C2)
     /* F21BC 001F203C 00006594 */  lhu        $a1, 0x0($v1)
@@ -195,8 +195,8 @@ glabel func_001F1F30
     /* F236C 001F21EC 34080046 */  c.lt.s     $f1, $f0
     /* F2370 001F21F0 B3020045 */  bc1f       .L001F2CC0
     /* F2374 001F21F4 00000000 */   nop
-    /* F2378 001F21F8 6B00023C */  lui        $v0, %hi(D_006AC9E0)
-    /* F237C 001F21FC E0C94224 */  addiu      $v0, $v0, %lo(D_006AC9E0)
+    /* F2378 001F21F8 6B00023C */  lui        $v0, %hi(InOrOut__11CRoadBlocks)
+    /* F237C 001F21FC E0C94224 */  addiu      $v0, $v0, %lo(InOrOut__11CRoadBlocks)
     /* F2380 001F2200 21185300 */  addu       $v1, $v0, $s3
     /* F2384 001F2204 00006290 */  lbu        $v0, 0x0($v1)
     /* F2388 001F2208 BD024014 */  bnez       $v0, .L001F2D00
@@ -407,9 +407,9 @@ glabel func_001F1F30
     /* F26B0 001F2530 8B010010 */  b          .L001F2B60
     /* F26B4 001F2534 2D900000 */   daddu     $s2, $zero, $zero
   .L001F2538:
-    /* F26B8 001F2538 6B00033C */  lui        $v1, %hi(D_006AC4C0)
+    /* F26B8 001F2538 6B00033C */  lui        $v1, %hi(RoadBlockNodes__11CRoadBlocks)
     /* F26BC 001F253C 80201200 */  sll        $a0, $s2, 2
-    /* F26C0 001F2540 C0C46324 */  addiu      $v1, $v1, %lo(D_006AC4C0)
+    /* F26C0 001F2540 C0C46324 */  addiu      $v1, $v1, %lo(RoadBlockNodes__11CRoadBlocks)
     /* F26C4 001F2544 21186400 */  addu       $v1, $v1, $a0
     /* F26C8 001F2548 6B00023C */  lui        $v0, %hi(D_006AC4C2)
     /* F26CC 001F254C 00006394 */  lhu        $v1, 0x0($v1)
@@ -419,8 +419,8 @@ glabel func_001F1F30
     /* F26DC 001F255C 00004294 */  lhu        $v0, 0x0($v0)
     /* F26E0 001F2560 7D017212 */  beq        $s3, $s2, .L001F2B58
     /* F26E4 001F2564 7204A2A7 */   sh        $v0, 0x472($sp)
-    /* F26E8 001F2568 6B00023C */  lui        $v0, %hi(D_006AC9E0)
-    /* F26EC 001F256C E0C94224 */  addiu      $v0, $v0, %lo(D_006AC9E0)
+    /* F26E8 001F2568 6B00023C */  lui        $v0, %hi(InOrOut__11CRoadBlocks)
+    /* F26EC 001F256C E0C94224 */  addiu      $v0, $v0, %lo(InOrOut__11CRoadBlocks)
     /* F26F0 001F2570 21105200 */  addu       $v0, $v0, $s2
     /* F26F4 001F2574 00004290 */  lbu        $v0, 0x0($v0)
     /* F26F8 001F2578 77014014 */  bnez       $v0, .L001F2B58
@@ -793,9 +793,9 @@ glabel func_001F1F30
     /* F2CB4 001F2B34 3402A2E7 */  swc1       $f2, 0x234($sp)
     /* F2CB8 001F2B38 3CCE070C */  jal        func_001F38F0
     /* F2CBC 001F2B3C 3002A0E7 */   swc1      $f0, 0x230($sp)
-    /* F2CC0 001F2B40 6B00023C */  lui        $v0, %hi(D_006AC9E0)
+    /* F2CC0 001F2B40 6B00023C */  lui        $v0, %hi(InOrOut__11CRoadBlocks)
     /* F2CC4 001F2B44 01000324 */  addiu      $v1, $zero, 0x1
-    /* F2CC8 001F2B48 E0C94224 */  addiu      $v0, $v0, %lo(D_006AC9E0)
+    /* F2CC8 001F2B48 E0C94224 */  addiu      $v0, $v0, %lo(InOrOut__11CRoadBlocks)
     /* F2CCC 001F2B4C 21105200 */  addu       $v0, $v0, $s2
     /* F2CD0 001F2B50 07000010 */  b          .L001F2B70
     /* F2CD4 001F2B54 000043A0 */   sb        $v1, 0x0($v0)
@@ -803,12 +803,12 @@ glabel func_001F1F30
     /* F2CD8 001F2B58 01005226 */  addiu      $s2, $s2, 0x1
     /* F2CDC 001F2B5C 00000000 */  nop
   .L001F2B60:
-    /* F2CE0 001F2B60 1004828F */  lw         $v0, %gp_rel(D_0066B600)($gp)
+    /* F2CE0 001F2B60 1004828F */  lw         $v0, %gp_rel(NumRoadBlocks__11CRoadBlocks)($gp)
     /* F2CE4 001F2B64 2A104202 */  slt        $v0, $s2, $v0
     /* F2CE8 001F2B68 73FE4014 */  bnez       $v0, .L001F2538
     /* F2CEC 001F2B6C 00000000 */   nop
   .L001F2B70:
-    /* F2CF0 001F2B70 1004828F */  lw         $v0, %gp_rel(D_0066B600)($gp)
+    /* F2CF0 001F2B70 1004828F */  lw         $v0, %gp_rel(NumRoadBlocks__11CRoadBlocks)($gp)
     /* F2CF4 001F2B74 62004216 */  bne        $s2, $v0, .L001F2D00
     /* F2CF8 001F2B78 00000000 */   nop
     /* F2CFC 001F2B7C 7C04A3C7 */  lwc1       $f3, 0x47C($sp)
@@ -893,22 +893,22 @@ glabel func_001F1F30
     /* F2E38 001F2CB8 00000000 */   nop
     /* F2E3C 001F2CBC 00000000 */  nop
   .L001F2CC0:
-    /* F2E40 001F2CC0 6B00023C */  lui        $v0, %hi(D_006AC9E0)
-    /* F2E44 001F2CC4 E0C94224 */  addiu      $v0, $v0, %lo(D_006AC9E0)
+    /* F2E40 001F2CC0 6B00023C */  lui        $v0, %hi(InOrOut__11CRoadBlocks)
+    /* F2E44 001F2CC4 E0C94224 */  addiu      $v0, $v0, %lo(InOrOut__11CRoadBlocks)
     /* F2E48 001F2CC8 21105300 */  addu       $v0, $v0, $s3
     /* F2E4C 001F2CCC 0C000010 */  b          .L001F2D00
     /* F2E50 001F2CD0 000040A0 */   sb        $zero, 0x0($v0)
     /* F2E54 001F2CD4 00000000 */  nop
   .L001F2CD8:
-    /* F2E58 001F2CD8 6B00023C */  lui        $v0, %hi(D_006AC9E0)
-    /* F2E5C 001F2CDC E0C94224 */  addiu      $v0, $v0, %lo(D_006AC9E0)
+    /* F2E58 001F2CD8 6B00023C */  lui        $v0, %hi(InOrOut__11CRoadBlocks)
+    /* F2E5C 001F2CDC E0C94224 */  addiu      $v0, $v0, %lo(InOrOut__11CRoadBlocks)
     /* F2E60 001F2CE0 21105300 */  addu       $v0, $v0, $s3
     /* F2E64 001F2CE4 06000010 */  b          .L001F2D00
     /* F2E68 001F2CE8 000040A0 */   sb        $zero, 0x0($v0)
     /* F2E6C 001F2CEC 00000000 */  nop
   .L001F2CF0:
-    /* F2E70 001F2CF0 6B00023C */  lui        $v0, %hi(D_006AC9E0)
-    /* F2E74 001F2CF4 E0C94224 */  addiu      $v0, $v0, %lo(D_006AC9E0)
+    /* F2E70 001F2CF0 6B00023C */  lui        $v0, %hi(InOrOut__11CRoadBlocks)
+    /* F2E74 001F2CF4 E0C94224 */  addiu      $v0, $v0, %lo(InOrOut__11CRoadBlocks)
     /* F2E78 001F2CF8 21105300 */  addu       $v0, $v0, $s3
     /* F2E7C 001F2CFC 000040A0 */  sb         $zero, 0x0($v0)
   .L001F2D00:
@@ -917,7 +917,7 @@ glabel func_001F1F30
   .L001F2D08:
     /* F2E88 001F2D08 01008326 */  addiu      $v1, $s4, 0x1
     /* F2E8C 001F2D0C 80110300 */  sll        $v0, $v1, 6
-    /* F2E90 001F2D10 1004848F */  lw         $a0, %gp_rel(D_0066B600)($gp)
+    /* F2E90 001F2D10 1004848F */  lw         $a0, %gp_rel(NumRoadBlocks__11CRoadBlocks)($gp)
     /* F2E94 001F2D14 21184300 */  addu       $v1, $v0, $v1
     /* F2E98 001F2D18 80100300 */  sll        $v0, $v1, 2
     /* F2E9C 001F2D1C 21186200 */  addu       $v1, $v1, $v0
@@ -930,7 +930,7 @@ glabel func_001F1F30
     /* F2EB4 001F2D34 04002010 */  beqz       $at, .L001F2D48
     /* F2EB8 001F2D38 00000000 */   nop
     /* F2EBC 001F2D3C 0C000010 */  b          .L001F2D70
-    /* F2EC0 001F2D40 1004838F */   lw        $v1, %gp_rel(D_0066B600)($gp)
+    /* F2EC0 001F2D40 1004838F */   lw        $v1, %gp_rel(NumRoadBlocks__11CRoadBlocks)($gp)
     /* F2EC4 001F2D44 00000000 */  nop
   .L001F2D48:
     /* F2EC8 001F2D48 01008326 */  addiu      $v1, $s4, 0x1

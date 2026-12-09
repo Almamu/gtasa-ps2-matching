@@ -61,7 +61,7 @@ glabel func_00893950
     /* 607C 008939FC 00190400 */  sll        $v1, $a0, 4
     /* 6080 00893A00 23186400 */  subu       $v1, $v1, $a0
     /* 6084 00893A04 40180300 */  sll        $v1, $v1, 1
-    /* 6088 00893A08 A837060C */  jal        func_0018DEA0
+    /* 6088 00893A08 A837060C */  jal        GxtCharToAsciiForSaveLoad__FPc
     /* 608C 00893A0C 21204300 */   addu      $a0, $v0, $v1
     /* 6090 00893A10 2D204002 */  daddu      $a0, $s2, $zero
     /* 6094 00893A14 2D280000 */  daddu      $a1, $zero, $zero

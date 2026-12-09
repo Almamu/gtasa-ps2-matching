@@ -103,7 +103,7 @@ glabel func_0057B190
     /* 47B45C 0057B2DC 00000000 */  nop
   .L0057B2E0:
     /* 47B460 0057B2E0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 47B464 0057B2E4 DCCF150C */  jal        func_00573F70
+    /* 47B464 0057B2E4 DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 47B468 0057B2E8 2D280002 */   daddu     $a1, $s0, $zero
     /* 47B46C 0057B2EC 01000226 */  addiu      $v0, $s0, 0x1
     /* 47B470 0057B2F0 3C840200 */  dsll32     $s0, $v0, 16

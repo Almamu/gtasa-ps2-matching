@@ -53,7 +53,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F7A4 0055F624 6DE62290 */  lbu        $v0, %lo(D_006FE66D)($at)
     /* 45F7A8 0055F628 07004010 */  beqz       $v0, .L0055F648
     /* 45F7AC 0055F62C 2D284002 */   daddu     $a1, $s2, $zero
-    /* 45F7B0 0055F630 348B150C */  jal        func_00562CD0
+    /* 45F7B0 0055F630 348B150C */  jal        IsGlobalContextImportantForWidescreen__23CAEPedSpeechAudioEntityFs
     /* 45F7B4 0055F634 00000000 */   nop
     /* 45F7B8 0055F638 03004014 */  bnez       $v0, .L0055F648
     /* 45F7BC 0055F63C 00000000 */   nop
@@ -76,10 +76,10 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F7F8 0055F678 3F004230 */  andi       $v0, $v0, 0x3F
     /* 45F7FC 0055F67C 08004014 */  bnez       $v0, .L0055F6A0
     /* 45F800 0055F680 00000000 */   nop
-    /* 45F804 0055F684 A8178293 */  lbu        $v0, %gp_rel(D_0066C998)($gp)
+    /* 45F804 0055F684 A8178293 */  lbu        $v0, %gp_rel(s_bPedConversationHappening__23CAEPedSpeechAudioEntity)($gp)
     /* 45F808 0055F688 05004014 */  bnez       $v0, .L0055F6A0
     /* 45F80C 0055F68C 00000000 */   nop
-    /* 45F810 0055F690 AC178293 */  lbu        $v0, %gp_rel(D_0066C99C)($gp)
+    /* 45F810 0055F690 AC178293 */  lbu        $v0, %gp_rel(s_bPlayerConversationHappening__23CAEPedSpeechAudioEntity)($gp)
     /* 45F814 0055F694 04004010 */  beqz       $v0, .L0055F6A8
     /* 45F818 0055F698 00000000 */   nop
     /* 45F81C 0055F69C 00000000 */  nop
@@ -212,7 +212,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F9E4 0055F864 10004128 */  slti       $at, $v0, 0x10
     /* 45F9E8 0055F868 0D002014 */  bnez       $at, .L0055F8A0
     /* 45F9EC 0055F86C 00000000 */   nop
-    /* 45F9F0 0055F870 C418828F */  lw         $v0, %gp_rel(D_0066CAB4)($gp)
+    /* 45F9F0 0055F870 C418828F */  lw         $v0, %gp_rel(s_pPlayerAttachedForRadio__21CAEVehicleAudioEntity)($gp)
     /* 45F9F4 0055F874 0A004010 */  beqz       $v0, .L0055F8A0
     /* 45F9F8 0055F878 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 45F9FC 0055F87C B4000010 */  b          .L0055FB50

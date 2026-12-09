@@ -75,7 +75,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
   .L001C0738:
     /* C08B8 001C0738 04C0060C */  jal        FindCarMultiplierMotorway__11CPopulationFv
     /* C08BC 001C073C 00000000 */   nop
-    /* C08C0 001C0740 48A082C7 */  lwc1       $f2, %gp_rel(D_00665238)($gp)
+    /* C08C0 001C0740 48A082C7 */  lwc1       $f2, %gp_rel(MaxNumberOfCarsInUse__8CCarCtrl)($gp)
     /* C08C4 001C0744 00089244 */  mtc1       $s2, $f1
     /* C08C8 001C0748 00000000 */  nop
     /* C08CC 001C074C 60088046 */  cvt.s.w    $f1, $f1
@@ -3031,7 +3031,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C3520 001C33A0 00000000 */  nop
     /* C3524 001C33A4 20008046 */  cvt.s.w    $f0, $f0
     /* C3528 001C33A8 02100046 */  mul.s      $f0, $f2, $f0
-    /* C352C 001C33AC 6C91070C */  jal        func_001E45B0
+    /* C352C 001C33AC 6C91070C */  jal        CalcSpeedScaleFactor__7CCurvesFRC7CVectorRC7CVectorffff
     /* C3530 001C33B0 C20B0046 */   mul.s     $f15, $f1, $f0
     /* C3534 001C33B4 D00361C6 */  lwc1       $f1, 0x3D0($s3)
     /* C3538 001C33B8 7A44023C */  lui        $v0, (0x447A0000 >> 16)

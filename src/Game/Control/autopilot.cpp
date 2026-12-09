@@ -42,10 +42,11 @@ void CAutoPilot::ModifySpeed(float NewSpeed)
 
     TimeToGetToNextLink = (1000.0f / ActualSpeed) *
                           CCurves::CalcSpeedScaleFactor(
-                              CVector(pOldLink->GetCoorsX() + OldLaneOffset * OldDirY,
-                                      pOldLink->GetCoorsY() - OldLaneOffset * OldDirX, 0.0f),
-                              CVector(pNewLink->GetCoorsX() + NewLaneOffset * NewDirY,
-                                      pNewLink->GetCoorsY() - NewLaneOffset * NewDirX, 0.0f),
+                              // the directions first in the products (0x1B6A44-0x1B6A84)
+                              CVector(pOldLink->GetCoorsX() + OldDirY * OldLaneOffset,
+                                      pOldLink->GetCoorsY() - OldDirX * OldLaneOffset, 0.0f),
+                              CVector(pNewLink->GetCoorsX() + NewDirY * NewLaneOffset,
+                                      pNewLink->GetCoorsY() - NewDirX * NewLaneOffset, 0.0f),
                               DIRB_TO_FLT(pOldLink->DirXb) * InvertDirOldLink,
                               DIRB_TO_FLT(pOldLink->DirYb) * InvertDirOldLink,
                               DIRB_TO_FLT(pNewLink->DirXb) * InvertDirNewLink,

@@ -1,5 +1,6 @@
 // the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
 #pragma auto_inline on
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default (StreamRadarSections, 0x26D800)
 #include "Radar.h"
 #include "hud.h"
 #include "Frontend.h"
@@ -1237,7 +1238,9 @@ void CRadar::SetupRadarRect(int32 x, int32 y)
     m_radarRect.top = (ty + 2) * RADAR_TILE_SIZE;
 }
 
-bool ClipRadarTileCoords(int32 &x, int32 &y)
+// inline on the PS2, inlined in its three callers (RequestMapSection, 0x26D640), and its tests not chained by else
+// (0x26D648: x < 0 sets x and falls into x > 11)
+inline bool ClipRadarTileCoords(int32 &x, int32 &y)
 {
     bool bOffMap = false;
 
@@ -1246,7 +1249,7 @@ bool ClipRadarTileCoords(int32 &x, int32 &y)
         x = 0;
         bOffMap = true;
     }
-    else if (x > RADAR_NUM_TILES - 1)
+    if (x > RADAR_NUM_TILES - 1)
     {
         x = RADAR_NUM_TILES - 1;
         bOffMap = true;
@@ -1257,7 +1260,7 @@ bool ClipRadarTileCoords(int32 &x, int32 &y)
         y = 0;
         bOffMap = true;
     }
-    else if (y > RADAR_NUM_TILES - 1)
+    if (y > RADAR_NUM_TILES - 1)
     {
         y = RADAR_NUM_TILES - 1;
         bOffMap = true;
@@ -1282,7 +1285,10 @@ void CRadar::RequestMapSection(int32 x, int32 y)
 // (3205:11, `if(x < 0 ||`); the other operands are undetermined
 void CRadar::RemoveMapSection(int32 x, int32 y)
 {
-    if (x < 0 || x > RADAR_NUM_TILES - 1 || y < 0 || y > RADAR_NUM_TILES - 1)
+    // x and y tested apart, each returning (0x26D6F0)
+    if (x < 0 || x > RADAR_NUM_TILES - 1)
+        return;
+    if (y < 0 || y > RADAR_NUM_TILES - 1)
         return;
 
     int32 tex = x + y * RADAR_NUM_TILES;
@@ -1452,7 +1458,7 @@ int32 CRadar::ClipRadarPoly(CVector2D *pClipVerts, const CVector2D *pVerts)
         }
         else
         {
-            before = (i + 3) & 3;
+            before = (i - 1) & 3;  // (i - 1) & 3 on the PS2 (0x26DCBC)
             after = (i + 1) & 3;
             beforeClip = LineRadarBoxCollision(pClipVerts[num], pVerts[i], pVerts[before]);
             if (beforeClip != -1)
@@ -1500,8 +1506,9 @@ int32 CRadar::ClipRadarPoly(CVector2D *pClipVerts, const CVector2D *pVerts)
     {
         float a1 = (pVerts[0].y - pVerts[1].y) / (pVerts[0].x - pVerts[1].x);
         float a2 = (pVerts[0].y - pVerts[3].y) / (pVerts[0].x - pVerts[3].x);
-        if ((pVerts[0].x * a1 - pVerts[0].y) * (a1 * pVerts[3].x - pVerts[3].y) < 0.0f &&
-            (pVerts[0].x * a2 - pVerts[0].y) * (pVerts[1].x * a2 - pVerts[1].y) < 0.0f)
+        // the slopes first in each product (0x26DE54-0x26DE80)
+        if ((a1 * pVerts[0].x - pVerts[0].y) * (a1 * pVerts[3].x - pVerts[3].y) < 0.0f &&
+            (a2 * pVerts[0].x - pVerts[0].y) * (a2 * pVerts[1].x - pVerts[1].y) < 0.0f)
         {
             for (i = 0; i < 4; i++)
                 pClipVerts[num++] = radarCorners[i];
@@ -1735,6 +1742,9 @@ void CRadar::SetRadarMarkerState(int32 ActualIndex, Bool8 NewState)
         break;
     case BLIPTYPE_OBJECT:
         pObj = CPools::GetObjectPool().GetAt(ms_RadarTrace[ActualIndex].PoolIndex);
+        break;
+    // an empty case on the PS2, compared first (0x26D04C)
+    case BLIPTYPE_PICKUP:
         break;
     }
 }

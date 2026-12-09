@@ -35,7 +35,7 @@ UInt8 CAEScriptAudioEntity::GetMissionAudioLoadingStatus(UInt8 Slot)
 {
     UInt8 LoadingStatus = 1;
 
-    if (Slot < NUM_MISSION_AUDIO_SLOTS)
+    if (Slot >= 0 && Slot < NUM_MISSION_AUDIO_SLOTS)  // PS2: the Slot >= 0 half too (0x58EA8C, bltz)
     {
         if (m_MissionSlotSettings[Slot].BankID >= 0)
         {
@@ -112,7 +112,10 @@ void CAEScriptAudioEntity::PreloadMissionAudio(UInt8 Slot, tAudioEvent ScriptSlo
     // the test's second level lowers the logging compiler's guess of how often the code below runs, and
     // IsMissionAudioSampleFinished's call scores weighted=84 against inlT=74 and stays a call, as in the original
     // (67 without it, which inlines)
-    if (Slot < 0 || Slot >= NUM_MISSION_AUDIO_SLOTS)
+    // PS2: the two halves tested apart, each returning (0x58E9A4: slti, beqz to the end)
+    if (Slot < 0)
+        return;
+    if (Slot >= NUM_MISSION_AUDIO_SLOTS)
         return;
 
     if (IsMissionAudioSampleFinished(Slot))

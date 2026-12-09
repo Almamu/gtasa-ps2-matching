@@ -48,7 +48,7 @@ bool8 FxSphere_c::IsCollision(FxSphere_c *sphere)
 {
     RwV3d vec;
     RwV3dSub(&vec, &sphere->m_center, &m_center);
-    float sqDist = vec.z * vec.z + vec.y * vec.y + vec.x * vec.x;
+    float sqDist = vec.x * vec.x + vec.y * vec.y + vec.z * vec.z;  // x first on the PS2 (0x3D5124)
     float rad = m_radius + sphere->m_radius;
 
     return sqDist < rad * rad;
@@ -350,11 +350,9 @@ bool8 FxSystem_c::Init(FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, RwMatrix *
 
 void FxSystem_c::Exit()
 {
+    // no test of its own before the delete on the PS2 (0x3D5EBC: delete's one null test)
     for (int32 i = 0; i < m_bpPtr->m_numFxPrimBPs; i++)
-    {
-        if (m_fxPrimPtrs[i])
-            delete m_fxPrimPtrs[i];
-    }
+        delete m_fxPrimPtrs[i];
 
     delete[] m_fxPrimPtrs;
 

@@ -105,9 +105,10 @@ void CAEWaterCannonAudioEntity::Service()
                                   pWaterCannon->aPoints[pWaterCannon->PointClosestToOrigin], AE_WATER_CANNON_SQUIRT_2_ROLL_OFF);
     UpdateGenericWaterCannonSound(m_bCurrentlySplashing, AE_WATER_CANNON_SPLASH_1, SND_BANK_SLOT_COLLISIONS,
                                   SND_GENRL_COLLISIONS_WATER_LOOP, AE_WATER_CANNON_SPLASH_FREQUENCY, AE_WATER_CANNON_SPLASH_VOLUME, m_vSplashPosition, AE_WATER_CANNON_SPLASH_ROLL_OFF);
-    // the second splash is the first an octave down (* 0.5f) and 6 dB quieter (Android has 0.5f and -9.0f) (#4452)
+    // the second splash is the first an octave down (/ 2.0f on the PS2, a div.s at 0x5A022C) and 6 dB quieter (Android has
+    // 0.5f and -9.0f) (#4452)
     UpdateGenericWaterCannonSound(m_bCurrentlySplashing, AE_WATER_CANNON_SPLASH_2, SND_BANK_SLOT_COLLISIONS,
-                                  SND_GENRL_COLLISIONS_WATER_LOOP, AE_WATER_CANNON_SPLASH_FREQUENCY * 0.5f, AE_WATER_CANNON_SPLASH_VOLUME - 6.0f,
+                                  SND_GENRL_COLLISIONS_WATER_LOOP, AE_WATER_CANNON_SPLASH_FREQUENCY / 2.0f, AE_WATER_CANNON_SPLASH_VOLUME - 6.0f,
                                   m_vSplashPosition, AE_WATER_CANNON_SPLASH_ROLL_OFF);
 }
 

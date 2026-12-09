@@ -276,7 +276,7 @@ glabel AddSayEvent__27CAEPedlessSpeechAudioEntityFisP7CEntityUifUcUcUc
     /* 46401C 00563E9C 10004128 */  slti       $at, $v0, 0x10
     /* 464020 00563EA0 0D002014 */  bnez       $at, .L00563ED8
     /* 464024 00563EA4 00000000 */   nop
-    /* 464028 00563EA8 C418828F */  lw         $v0, %gp_rel(D_0066CAB4)($gp)
+    /* 464028 00563EA8 C418828F */  lw         $v0, %gp_rel(s_pPlayerAttachedForRadio__21CAEVehicleAudioEntity)($gp)
     /* 46402C 00563EAC 0A004010 */  beqz       $v0, .L00563ED8
     /* 464030 00563EB0 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 464034 00563EB4 AC000010 */  b          .L00564168

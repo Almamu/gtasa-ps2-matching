@@ -841,7 +841,7 @@ glabel func_004D1080
     /* 3D1DB8 004D1C38 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 3D1DBC 004D1C3C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3D1DC0 004D1C40 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3D1DC4 004D1C44 98020C0C */  jal        func_00300A60
+    /* 3D1DC4 004D1C44 98020C0C */  jal        TakeRemoteControlOfCar__7CRemoteFP8CVehicle
     /* 3D1DC8 004D1C48 2D200002 */   daddu     $a0, $s0, $zero
     /* 3D1DCC 004D1C4C F8090010 */  b          .L004D4430
     /* 3D1DD0 004D1C50 2D100000 */   daddu     $v0, $zero, $zero
@@ -2208,7 +2208,7 @@ glabel func_004D1080
     /* 3D3108 004D2F88 C4E0278C */  lw         $a3, %lo(D_006FE0C4)($at)
     /* 3D310C 004D2F8C 7000013C */  lui        $at, %hi(D_006FE0C8)
     /* 3D3110 004D2F90 C8E0288C */  lw         $t0, %lo(D_006FE0C8)($at)
-    /* 3D3114 004D2F94 A8BF0C0C */  jal        func_0032FEA0
+    /* 3D3114 004D2F94 A8BF0C0C */  jal        ThisIsAValidRandomPed__14CRunningScriptFUiiii
     /* 3D3118 004D2F98 2D208002 */   daddu     $a0, $s4, $zero
     /* 3D311C 004D2F9C 38004010 */  beqz       $v0, .L004D3080
     /* 3D3120 004D2FA0 2D202002 */   daddu     $a0, $s1, $zero

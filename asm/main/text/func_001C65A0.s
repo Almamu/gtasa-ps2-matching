@@ -43,7 +43,7 @@ glabel func_001C65A0
     /* C6794 001C6614 480000AE */  sw         $zero, 0x48($s0)
     /* C6798 001C6618 00608044 */  mtc1       $zero, $f12
     /* C679C 001C661C 98030426 */  addiu      $a0, $s0, 0x398
-    /* C67A0 001C6620 D8D9060C */  jal        func_001B6760
+    /* C67A0 001C6620 D8D9060C */  jal        ModifySpeed__10CAutoPilotFf
     /* C67A4 001C6624 4C0000AE */   sw        $zero, 0x4C($s0)
     /* C67A8 001C6628 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* C67AC 001C662C C403038E */  lw         $v1, 0x3C4($s0)
@@ -63,12 +63,12 @@ glabel func_001C65A0
     /* C67DC 001C665C 480000AE */  sw         $zero, 0x48($s0)
     /* C67E0 001C6660 00608044 */  mtc1       $zero, $f12
     /* C67E4 001C6664 98030426 */  addiu      $a0, $s0, 0x398
-    /* C67E8 001C6668 D8D9060C */  jal        func_001B6760
+    /* C67E8 001C6668 D8D9060C */  jal        ModifySpeed__10CAutoPilotFf
     /* C67EC 001C666C 4C0000AE */   sw        $zero, 0x4C($s0)
     /* C67F0 001C6670 81010010 */  b          .L001C6C78
     /* C67F4 001C6674 00000000 */   nop
   .L001C6678:
-    /* C67F8 001C6678 841D070C */  jal        func_001C7610
+    /* C67F8 001C6678 841D070C */  jal        SlowCarOnRailsDownForTrafficAndLights__8CCarCtrlFP8CVehicle
     /* C67FC 001C667C 2D200002 */   daddu     $a0, $s0, $zero
     /* C6800 001C6680 A403048E */  lw         $a0, 0x3A4($s0)
     /* C6804 001C6684 A803038E */  lw         $v1, 0x3A8($s0)

@@ -416,7 +416,7 @@ glabel func_001C5D80
     /* C64E0 001C6360 00000000 */   nop
     /* C64E4 001C6364 26004010 */  beqz       $v0, .L001C6400
     /* C64E8 001C6368 2D200002 */   daddu     $a0, $s0, $zero
-    /* C64EC 001C636C 34FF070C */  jal        func_001FFCD0
+    /* C64EC 001C636C 34FF070C */  jal        ShouldCarStopForLight__14CTrafficLightsFP8CVehicleb
     /* C64F0 001C6370 01000524 */   addiu     $a1, $zero, 0x1
     /* C64F4 001C6374 22004014 */  bnez       $v0, .L001C6400
     /* C64F8 001C6378 2D200002 */   daddu     $a0, $s0, $zero

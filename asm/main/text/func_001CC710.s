@@ -1134,7 +1134,7 @@ glabel PickNextNodeRandomly__8CCarCtrlFP8CVehicle
     /* CD944 001CD7C4 04008314 */  bne        $a0, $v1, .L001CD7D8
     /* CD948 001CD7C8 00000000 */   nop
     /* CD94C 001CD7CC 00608044 */  mtc1       $zero, $f12
-    /* CD950 001CD7D0 D8D9060C */  jal        func_001B6760
+    /* CD950 001CD7D0 D8D9060C */  jal        ModifySpeed__10CAutoPilotFf
     /* CD954 001CD7D4 98038426 */   addiu     $a0, $s4, 0x398
   .L001CD7D8:
     /* CD958 001CD7D8 98038786 */  lh         $a3, 0x398($s4)
@@ -1177,7 +1177,7 @@ glabel PickNextNodeRandomly__8CCarCtrlFP8CVehicle
     /* CD9E8 001CD868 05006514 */  bne        $v1, $a1, .L001CD880
     /* CD9EC 001CD86C 00000000 */   nop
     /* CD9F0 001CD870 00608044 */  mtc1       $zero, $f12
-    /* CD9F4 001CD874 D8D9060C */  jal        func_001B6760
+    /* CD9F4 001CD874 D8D9060C */  jal        ModifySpeed__10CAutoPilotFf
     /* CD9F8 001CD878 00000000 */   nop
     /* CD9FC 001CD87C 00000000 */  nop
   .L001CD880:
@@ -1894,7 +1894,7 @@ glabel PickNextNodeRandomly__8CCarCtrlFP8CVehicle
     /* CE4E4 001CE364 82200246 */  mul.s      $f2, $f4, $f2
     /* CE4E8 001CE368 02200046 */  mul.s      $f0, $f4, $f0
     /* CE4EC 001CE36C 421B0246 */  mul.s      $f13, $f3, $f2
-    /* CE4F0 001CE370 6C91070C */  jal        func_001E45B0
+    /* CE4F0 001CE370 6C91070C */  jal        CalcSpeedScaleFactor__7CCurvesFRC7CVectorRC7CVectorffff
     /* CE4F4 001CE374 C20B0046 */   mul.s     $f15, $f1, $f0
     /* CE4F8 001CE378 D00381C6 */  lwc1       $f1, 0x3D0($s4)
     /* CE4FC 001CE37C 7A44033C */  lui        $v1, (0x447A0000 >> 16)

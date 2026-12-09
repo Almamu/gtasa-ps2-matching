@@ -240,7 +240,7 @@ glabel func_008935F0
     /* 5FFC 0089397C 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6000 00893980 10728424 */   addiu     $a0, $a0, %lo(D_00897210)
     /* 6004 00893984 8900043C */  lui        $a0, %hi(D_00897220)
-    /* 6008 00893988 78C48527 */  addiu      $a1, $gp, %gp_rel(D_00667668)
+    /* 6008 00893988 78C48527 */  addiu      $a1, $gp, %gp_rel(MI_PICKUP_CLOTHES)
     /* 600C 0089398C 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6010 00893990 20728424 */   addiu     $a0, $a0, %lo(D_00897220)
     /* 6014 00893994 8900043C */  lui        $a0, %hi(D_00897230)

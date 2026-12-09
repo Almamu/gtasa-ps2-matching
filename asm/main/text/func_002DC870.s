@@ -189,7 +189,7 @@ glabel func_002DC870
     /* 1DCC88 002DCB08 0B000010 */  b          .L002DCB38
     /* 1DCC8C 002DCB0C 00000000 */   nop
   .L002DCB10:
-    /* 1DCC90 002DCB10 34710B0C */  jal        func_002DC4D0
+    /* 1DCC90 002DCB10 34710B0C */  jal        PickUpShouldBeInvisible__7CPickupFv
     /* 1DCC94 002DCB14 DC00A48F */   lw        $a0, 0xDC($sp)
     /* 1DCC98 002DCB18 3F014592 */  lbu        $a1, 0x13F($s2)
     /* 1DCC9C 002DCB1C 01004330 */  andi       $v1, $v0, 0x1
@@ -275,7 +275,7 @@ glabel func_002DC870
     /* 1DCDB0 002DCC30 00000000 */   nop
     /* 1DCDB4 002DCC34 00000000 */  nop
   .L002DCC38:
-    /* 1DCDB8 002DCC38 78C48297 */  lhu        $v0, %gp_rel(D_00667668)($gp)
+    /* 1DCDB8 002DCC38 78C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_CLOTHES)($gp)
     /* 1DCDBC 002DCC3C 04004614 */  bne        $v0, $a2, .L002DCC50
     /* 1DCDC0 002DCC40 00000000 */   nop
     /* 1DCDC4 002DCC44 2C000010 */  b          .L002DCCF8

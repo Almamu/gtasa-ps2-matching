@@ -116,6 +116,9 @@ bool CRunningScript::ThisIsAValidRandomPed(uint32 PedType, Int32 CivilianFlag, I
     }
     return false;
 }
+// The rest of the file is compiled for size, ThisIsAValidRandomPed above for speed: its cases branch to a shared
+// `move v0, zero` with `li v0, 1` in their delay slots (the size compile's put the zero there instead)
+#pragma optimize_for_size on
 
 // The numbers left bare in this file (#4452), Android's literals too: the local text buffers' sizes, the 4000 m
 // round the player where SET_ALL_CARS_CAN_BE_DAMAGED puts the fires out, the mission pack's missions numbered down

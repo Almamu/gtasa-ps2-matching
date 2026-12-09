@@ -151,7 +151,7 @@ glabel func_001AA4A0
     /* AA820 001AA6A0 7403858F */  lw         $a1, %gp_rel(NumParkedCars__8CCarCtrl)($gp)
     /* AA824 001AA6A4 7C03848F */  lw         $a0, %gp_rel(NumAmbulancesOnDuty__8CCarCtrl)($gp)
     /* AA828 001AA6A8 8003838F */  lw         $v1, %gp_rel(NumFireTrucksOnDuty__8CCarCtrl)($gp)
-    /* AA82C 001AA6AC 48A0828F */  lw         $v0, %gp_rel(D_00665238)($gp)
+    /* AA82C 001AA6AC 48A0828F */  lw         $v0, %gp_rel(MaxNumberOfCarsInUse__8CCarCtrl)($gp)
     /* AA830 001AA6B0 21380701 */  addu       $a3, $t0, $a3
     /* AA834 001AA6B4 2130C700 */  addu       $a2, $a2, $a3
     /* AA838 001AA6B8 2128A600 */  addu       $a1, $a1, $a2

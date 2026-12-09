@@ -122,7 +122,7 @@ glabel ProcessAIProp__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 478DF4 00578C74 2D800000 */   daddu     $s0, $zero, $zero
   .L00578C78:
     /* 478DF8 00578C78 2D202002 */  daddu      $a0, $s1, $zero
-    /* 478DFC 00578C7C DCCF150C */  jal        func_00573F70
+    /* 478DFC 00578C7C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 478E00 00578C80 2D280002 */   daddu     $a1, $s0, $zero
     /* 478E04 00578C84 01000226 */  addiu      $v0, $s0, 0x1
     /* 478E08 00578C88 3C840200 */  dsll32     $s0, $v0, 16

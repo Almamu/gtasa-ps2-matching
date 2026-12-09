@@ -822,7 +822,7 @@ glabel PickNextNodeToFollowPath__8CCarCtrlFP8CVehicle
     /* D0844 001D06C4 82200246 */  mul.s      $f2, $f4, $f2
     /* D0848 001D06C8 02200046 */  mul.s      $f0, $f4, $f0
     /* D084C 001D06CC 421B0246 */  mul.s      $f13, $f3, $f2
-    /* D0850 001D06D0 6C91070C */  jal        func_001E45B0
+    /* D0850 001D06D0 6C91070C */  jal        CalcSpeedScaleFactor__7CCurvesFRC7CVectorRC7CVectorffff
     /* D0854 001D06D4 C20B0046 */   mul.s     $f15, $f1, $f0
     /* D0858 001D06D8 D00341C6 */  lwc1       $f1, 0x3D0($s2)
     /* D085C 001D06DC 7A44023C */  lui        $v0, (0x447A0000 >> 16)

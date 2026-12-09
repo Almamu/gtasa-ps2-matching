@@ -19,7 +19,7 @@ glabel func_0088F1F0
     /* 1888 0088F208 2D808000 */  daddu      $s0, $a0, $zero
     /* 188C 0088F20C 23187000 */  subu       $v1, $v1, $s0
     /* 1890 0088F210 40180300 */  sll        $v1, $v1, 1
-    /* 1894 0088F214 A837060C */  jal        func_0018DEA0
+    /* 1894 0088F214 A837060C */  jal        GxtCharToAsciiForSaveLoad__FPc
     /* 1898 0088F218 21204300 */   addu      $a0, $v0, $v1
     /* 189C 0088F21C 2D200002 */  daddu      $a0, $s0, $zero
     /* 18A0 0088F220 F83C220C */  jal        func_0088F3E0

@@ -77,7 +77,7 @@ glabel func_0047CAB0
     /* 37CD18 0047CB98 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 37CD1C 0047CB9C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 37CD20 0047CBA0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 37CD24 0047CBA4 0C740A0C */  jal        func_0029D030
+    /* 37CD24 0047CBA4 0C740A0C */  jal        FindNearestFire__12CFireManagerFRC7CVectorbb
     /* 37CD28 0047CBA8 2D380000 */   daddu     $a3, $zero, $zero
     /* 37CD2C 0047CBAC 2D804000 */  daddu      $s0, $v0, $zero
     /* 37CD30 0047CBB0 35000012 */  beqz       $s0, .L0047CC88

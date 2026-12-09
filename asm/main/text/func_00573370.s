@@ -96,7 +96,7 @@ glabel func_00573370
     /* 47362C 005734AC 00000000 */   nop
   .L005734B0:
     /* 473630 005734B0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 473634 005734B4 DCCF150C */  jal        func_00573F70
+    /* 473634 005734B4 DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 473638 005734B8 01000524 */   addiu     $a1, $zero, 0x1
     /* 47363C 005734BC F2000010 */  b          .L00573888
     /* 473640 005734C0 00000000 */   nop
@@ -137,10 +137,10 @@ glabel func_00573370
     /* 4736C8 00573548 CF000010 */  b          .L00573888
     /* 4736CC 0057354C 00000000 */   nop
   .L00573550:
-    /* 4736D0 00573550 DCCF150C */  jal        func_00573F70
+    /* 4736D0 00573550 DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 4736D4 00573554 A50020A2 */   sb        $zero, 0xA5($s1)
     /* 4736D8 00573558 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4736DC 0057355C DCCF150C */  jal        func_00573F70
+    /* 4736DC 0057355C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 4736E0 00573560 01000524 */   addiu     $a1, $zero, 0x1
     /* 4736E4 00573564 C8000010 */  b          .L00573888
     /* 4736E8 00573568 00000000 */   nop
@@ -276,17 +276,17 @@ glabel func_00573370
     /* 4738D4 00573754 00000000 */   nop
   .L00573758:
     /* 4738D8 00573758 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4738DC 0057375C DCCF150C */  jal        func_00573F70
+    /* 4738DC 0057375C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 4738E0 00573760 02000524 */   addiu     $a1, $zero, 0x2
     /* 4738E4 00573764 48000010 */  b          .L00573888
     /* 4738E8 00573768 00000000 */   nop
     /* 4738EC 0057376C 00000000 */  nop
   .L00573770:
     /* 4738F0 00573770 2D28C000 */  daddu      $a1, $a2, $zero
-    /* 4738F4 00573774 DCCF150C */  jal        func_00573F70
+    /* 4738F4 00573774 DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 4738F8 00573778 A50020A2 */   sb        $zero, 0xA5($s1)
     /* 4738FC 0057377C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 473900 00573780 DCCF150C */  jal        func_00573F70
+    /* 473900 00573780 DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 473904 00573784 02000524 */   addiu     $a1, $zero, 0x2
     /* 473908 00573788 3F000010 */  b          .L00573888
     /* 47390C 0057378C 00000000 */   nop

@@ -1597,7 +1597,8 @@ bool CWeapon::FireAreaEffect(CEntity *pEntity, CVector *pPosn, CEntity *pTargetE
         vecShotVector = vecShotDestination - vecShotOrigin;
         vecShotVector.Normalise();
     }
-    else if (pEntity == FindPlayerPed() && TheCamera.Cams[0].Using3rdPersonMouseCam())
+    // no mouse on the PS2: the player aiming with the weapon camera (0x1390A4 tests Cams[0].Mode against 53)
+    else if (pEntity == FindPlayerPed() && TheCamera.Cams[0].Mode == CCam::MODE_AIMWEAPON)
     {
         CVector vecStartPos;
         TheCamera.Find3rdPersonCamTargetVector(pWeaponInfo->GetWeaponRange(), vecShotOrigin, vecStartPos,
@@ -1628,8 +1629,10 @@ bool CWeapon::FireAreaEffect(CEntity *pEntity, CVector *pPosn, CEntity *pTargetE
 
     if (m_eWeaponType == WEAPONTYPE_FLAMETHROWER && (CGeneral::GetRandomNumber() & 3) == 2)
     {
-        if (CCreepingFire::TryToStartFireAtCoors(vecShotVector * CGeneral::GetRandomNumberInRange(3.5f, 6.0f) +
-                                                     vecShotOrigin + CVector(0.0f, 0.0f, 0.5f),
+        // the origin first (0x139250-0x1392A0: origin + shot vector * the random distance)
+        if (CCreepingFire::TryToStartFireAtCoors(vecShotOrigin +
+                                                     vecShotVector * CGeneral::GetRandomNumberInRange(3.5f, 6.0f) +
+                                                     CVector(0.0f, 0.0f, 0.5f),
                                                  0, true, false, 2.3f))
         {
             CStats::IncrementStat(FIRES_STARTED, 1.0f);
@@ -2629,11 +2632,12 @@ bool CWeapon::CanBeUsedFor2Player()
 
 bool CWeapon::CanBeUsedFor2Player(eWeaponType WeaponType)
 {
+    // the PS2's case order: it compares 46, 9, 35, 34 (0x13D7D0), from the last case up
     switch (WeaponType)
     {
-    case WEAPONTYPE_CHAINSAW:
     case WEAPONTYPE_SNIPERRIFLE:
     case WEAPONTYPE_ROCKETLAUNCHER:
+    case WEAPONTYPE_CHAINSAW:
     case WEAPONTYPE_PARACHUTE:
         return false;
     default:

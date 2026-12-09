@@ -90,7 +90,7 @@ glabel func_00572D70
     /* 473010 00572E90 05000224 */  addiu      $v0, $zero, 0x5
     /* 473014 00572E94 04002212 */  beq        $s1, $v0, .L00572EA8
     /* 473018 00572E98 2D284002 */   daddu     $a1, $s2, $zero
-    /* 47301C 00572E9C DCCF150C */  jal        func_00573F70
+    /* 47301C 00572E9C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 473020 00572EA0 2D206002 */   daddu     $a0, $s3, $zero
     /* 473024 00572EA4 00000000 */  nop
   .L00572EA8:

@@ -23,7 +23,7 @@ glabel func_0088F260
     /* 1908 0088F288 000E8527 */  addiu      $a1, $gp, %gp_rel(D_0066BFF0)
     /* 190C 0088F28C 643B060C */  jal        Get__5CTextFPCc
     /* 1910 0088F290 90F38424 */   addiu     $a0, $a0, %lo(TheText)
-    /* 1914 0088F294 A837060C */  jal        func_0018DEA0
+    /* 1914 0088F294 A837060C */  jal        GxtCharToAsciiForSaveLoad__FPc
     /* 1918 0088F298 2D204000 */   daddu     $a0, $v0, $zero
     /* 191C 0088F29C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1920 0088F2A0 E644150C */  jal        strcat
@@ -46,7 +46,7 @@ glabel func_0088F260
     /* 195C 0088F2DC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1960 0088F2E0 2D204000 */  daddu      $a0, $v0, $zero
   .L0088F2E4:
-    /* 1964 0088F2E4 A837060C */  jal        func_0018DEA0
+    /* 1964 0088F2E4 A837060C */  jal        GxtCharToAsciiForSaveLoad__FPc
     /* 1968 0088F2E8 00000000 */   nop
     /* 196C 0088F2EC 2D284000 */  daddu      $a1, $v0, $zero
     /* 1970 0088F2F0 E644150C */  jal        strcat

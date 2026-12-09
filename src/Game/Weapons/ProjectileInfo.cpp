@@ -1,3 +1,4 @@
+#pragma auto_inline on  // the PS2 inlines the file's own functions (RemoveFXSystem in RemoveProjectile, 0x131500)
 #include "ProjectileInfo.h"
 // ahead of what brings in handlingMgr.h, as the original's .bss has Camera.h's MIN_HORIZONTAL_ACCEL first (c89190)
 #include "../Core/Camera.h"

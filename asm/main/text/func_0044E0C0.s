@@ -43,7 +43,7 @@ glabel func_0044E0C0
     /* 34E2B4 0044E134 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 34E2B8 0044E138 01000624 */  addiu      $a2, $zero, 0x1
     /* 34E2BC 0044E13C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
-    /* 34E2C0 0044E140 0C740A0C */  jal        func_0029D030
+    /* 34E2C0 0044E140 0C740A0C */  jal        FindNearestFire__12CFireManagerFRC7CVectorbb
     /* 34E2C4 0044E144 2D38C000 */   daddu     $a3, $a2, $zero
     /* 34E2C8 0044E148 07004014 */  bnez       $v0, .L0044E168
     /* 34E2CC 0044E14C 2D204002 */   daddu     $a0, $s2, $zero
@@ -89,7 +89,7 @@ glabel func_0044E0C0
     /* 34E360 0044E1E0 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 34E364 0044E1E4 01000624 */  addiu      $a2, $zero, 0x1
     /* 34E368 0044E1E8 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
-    /* 34E36C 0044E1EC 0C740A0C */  jal        func_0029D030
+    /* 34E36C 0044E1EC 0C740A0C */  jal        FindNearestFire__12CFireManagerFRC7CVectorbb
     /* 34E370 0044E1F0 2D38C000 */   daddu     $a3, $a2, $zero
     /* 34E374 0044E1F4 08004010 */  beqz       $v0, .L0044E218
     /* 34E378 0044E1F8 00000000 */   nop

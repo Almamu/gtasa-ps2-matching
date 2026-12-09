@@ -851,7 +851,7 @@ glabel func_00331190
     /* 231F70 00331DF0 5001AEC7 */  lwc1       $f14, 0x150($sp)
     /* 231F74 00331DF4 00000000 */  nop
     /* 231F78 00331DF8 00000000 */  nop
-    /* 231F7C 00331DFC 88010C0C */  jal        func_00300620
+    /* 231F7C 00331DFC 88010C0C */  jal        GivePlayerRemoteControlledCar__7CRemoteFffffUs
     /* 231F80 00331E00 00000000 */   nop
     /* 231F84 00331E04 14030010 */  b          .L00332A58
     /* 231F88 00331E08 2D100000 */   daddu     $v0, $zero, $zero

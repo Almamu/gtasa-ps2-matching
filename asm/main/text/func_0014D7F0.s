@@ -1087,7 +1087,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E954 0014E7D4 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E958 0014E7D8 0446070C */  jal        func_001D1810
     /* 4E95C 0014E7DC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4E960 0014E7E0 D889070C */  jal        func_001E2760
+    /* 4E960 0014E7E0 D889070C */  jal        ReconsiderRoute__8CCarCtrlFP8CVehicle
     /* 4E964 0014E7E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E968 0014E7E8 6C5C050C */  jal        PlayHornIfNecessary__11CAutomobileFv
     /* 4E96C 0014E7EC 2D202002 */   daddu     $a0, $s1, $zero

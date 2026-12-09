@@ -1185,7 +1185,7 @@ glabel func_001D5440
     /* D672C 001D65AC 2D208002 */   daddu     $a0, $s4, $zero
     /* D6730 001D65B0 05004010 */  beqz       $v0, .L001D65C8
     /* D6734 001D65B4 2D208002 */   daddu     $a0, $s4, $zero
-    /* D6738 001D65B8 54F1060C */  jal        func_001BC550
+    /* D6738 001D65B8 54F1060C */  jal        CarHasReasonToStop__6CCarAIFP8CVehicle
     /* D673C 001D65BC 00000000 */   nop
     /* D6740 001D65C0 00B08044 */  mtc1       $zero, $f22
     /* D6744 001D65C4 00000000 */  nop

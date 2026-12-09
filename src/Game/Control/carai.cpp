@@ -444,6 +444,10 @@ Int8 CCarAI::FindPoliceCarMissionForWantedLevel()
 {
     switch (FindPlayerWanted()->m_WantedLevel)
     {
+    // the PS2's has these two first (0x1BD9D8, the first body)
+    case WANTED_CLEAN:
+    case WANTED_LEVEL1:
+        return CAutoPilot::MISSION_BLOCKPLAYER_FARAWAY;
     // PC tests each level as Android's WANTED_LEVEL3 does (`setl` in all three)
     case WANTED_LEVEL2:
         if ((CGeneral::GetRandomNumber() & 3) < CARAI_POLICE_BLOCK_CHANCES_WANTED2)
@@ -459,10 +463,6 @@ Int8 CCarAI::FindPoliceCarMissionForWantedLevel()
         if ((CGeneral::GetRandomNumber() & 3) < CARAI_POLICE_BLOCK_CHANCES_WANTED4)
             return CAutoPilot::MISSION_BLOCKPLAYER_FARAWAY;
         return CAutoPilot::MISSION_RAMPLAYER_FARAWAY;
-    // PC's jump table starts at WANTED_CLEAN, so these two are cases of their own
-    case WANTED_CLEAN:
-    case WANTED_LEVEL1:
-        return CAutoPilot::MISSION_BLOCKPLAYER_FARAWAY;
     default:
         return CAutoPilot::MISSION_BLOCKPLAYER_FARAWAY;
     }

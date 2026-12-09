@@ -87,11 +87,11 @@ void CAEDoorAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, CPhysical *pPhysi
 
     if (AudioEvent == AUDIO_EVENT_ENTRY_EXIT_DOOR_MOVING)
     {
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_ENTRY_EXIT_DOOR_MOVING, this) &&
+        // the PS2 passes the event it was given (0x59CC8C)
+        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AudioEvent, this) &&
             CurrentTimeMs > m_nLastEntryExitDoorEventTimeMs + ENTRY_EXIT_DOOR_SOUND_GAP_MS)
         {
-            PlayDoorSound(SND_GENRL_DOORS_DOOR_OPEN, AUDIO_EVENT_ENTRY_EXIT_DOOR_MOVING,
-                          pPhysical->GetPosition(), 0.0f, 1.0f);
+            PlayDoorSound(SND_GENRL_DOORS_DOOR_OPEN, AudioEvent, pPhysical->GetPosition(), 0.0f, 1.0f);
 
             m_nLastEntryExitDoorEventTimeMs = CurrentTimeMs;
         }

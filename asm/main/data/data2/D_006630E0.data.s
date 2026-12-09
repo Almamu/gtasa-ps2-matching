@@ -9,6 +9,6 @@ nonmatching __vt__27CAEPoliceScannerAudioEntity
 dlabel __vt__27CAEPoliceScannerAudioEntity
     /* 563260 006630E0 00000000 */ .word 0x00000000
     /* 563264 006630E4 00000000 */ .word 0x00000000
-    /* 563268 006630E8 700A5A00 */ .word func_005A0A70
+    /* 563268 006630E8 700A5A00 */ .word UpdateParameters__27CAEPoliceScannerAudioEntityFP8CAESounds
     /* 56326C 006630EC 400B5A00 */ .word VirtualChannelSoundAllocated__27CAEPoliceScannerAudioEntityFsP8CAESound
 enddlabel __vt__27CAEPoliceScannerAudioEntity

@@ -49,7 +49,7 @@ glabel PlayLoadedMissionAudio__20CAEScriptAudioEntityFUc
     /* 48ED30 0058EBB0 FFFF6530 */  andi       $a1, $v1, 0xFFFF
     /* 48ED34 0058EBB4 3C3C0200 */  dsll32     $a3, $v0, 16
     /* 48ED38 0058EBB8 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 48ED3C 0058EBBC 7060150C */  jal        func_005581C0
+    /* 48ED3C 0058EBBC 7060150C */  jal        GetSoundLoadingStatus__16CAEAudioHardwareFUsUss
     /* 48ED40 0058EBC0 3F3C0700 */   dsra32    $a3, $a3, 16
     /* 48ED44 0058EBC4 0A000010 */  b          .L0058EBF0
     /* 48ED48 0058EBC8 FF004430 */   andi      $a0, $v0, 0xFF
@@ -60,7 +60,7 @@ glabel PlayLoadedMissionAudio__20CAEScriptAudioEntityFUc
     /* 48ED58 0058EBD8 3C340200 */  dsll32     $a2, $v0, 16
     /* 48ED5C 0058EBDC FFFF6530 */  andi       $a1, $v1, 0xFFFF
     /* 48ED60 0058EBE0 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 48ED64 0058EBE4 EC5F150C */  jal        func_00557FB0
+    /* 48ED64 0058EBE4 EC5F150C */  jal        GetSoundBankLoadingStatus__16CAEAudioHardwareFUss
     /* 48ED68 0058EBE8 3F340600 */   dsra32    $a2, $a2, 16
     /* 48ED6C 0058EBEC FF004430 */  andi       $a0, $v0, 0xFF
   .L0058EBF0:

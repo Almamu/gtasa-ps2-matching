@@ -26,7 +26,7 @@ glabel ProcessDummySeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47B1A4 0057B024 2D880000 */  daddu      $s1, $zero, $zero
   .L0057B028:
     /* 47B1A8 0057B028 2D200002 */  daddu      $a0, $s0, $zero
-    /* 47B1AC 0057B02C DCCF150C */  jal        func_00573F70
+    /* 47B1AC 0057B02C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 47B1B0 0057B030 2D282002 */   daddu     $a1, $s1, $zero
     /* 47B1B4 0057B034 01002226 */  addiu      $v0, $s1, 0x1
     /* 47B1B8 0057B038 3C8C0200 */  dsll32     $s1, $v0, 16

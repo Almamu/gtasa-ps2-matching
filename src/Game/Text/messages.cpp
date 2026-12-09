@@ -471,8 +471,8 @@ void CMessages::InsertNumberInString(char *pOriginalString, Int32 NumberToInsert
 
     UpdatedStringLength = OriginalStringLength;
 
-    NewCharLoop = 0;
     CharLoop = 0;
+    NewCharLoop = 0;
     while (CharLoop < UpdatedStringLength)
     {
         if (pOriginalString[CharLoop] == '~' && pOriginalString[CharLoop + 1] == '1' &&
@@ -502,6 +502,9 @@ void CMessages::InsertNumberInString(char *pOriginalString, Int32 NumberToInsert
                 break;
             case 5:
                 sprintf(NumberAsAsciiString, "%d", NumberToInsert6);
+                break;
+            // an empty case on the PS2: its jump table runs to 6 (0x64BE00)
+            case 6:
                 break;
             }
 
@@ -833,8 +836,7 @@ void CMessages::AddMessageJumpQWithString(char *pText, UInt32 Duration, UInt16 C
     char TestString[MAX_MESSAGE_LENGTH * 2];
 
     GxtStringCopy(TestString, pText, MAX_MESSAGE_LENGTH);
-    InsertStringInString(TestString, pShortText);
-    InsertPlayerControlKeysInString(TestString);
+    InsertStringInString(TestString, pShortText);  // no control keys put in on the PS2 (0x18D0F0)
     GetGxtStringLength(TestString);
 
     BriefMessages[0].pMessage = pText;

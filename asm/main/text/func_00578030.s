@@ -68,7 +68,7 @@ glabel ProcessDummyProp__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 478284 00578104 2D800000 */   daddu     $s0, $zero, $zero
   .L00578108:
     /* 478288 00578108 2D202002 */  daddu      $a0, $s1, $zero
-    /* 47828C 0057810C DCCF150C */  jal        func_00573F70
+    /* 47828C 0057810C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 478290 00578110 2D280002 */   daddu     $a1, $s0, $zero
     /* 478294 00578114 01000226 */  addiu      $v0, $s0, 0x1
     /* 478298 00578118 3C840200 */  dsll32     $s0, $v0, 16

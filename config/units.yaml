@@ -290,6 +290,7 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
 - src: src/Game/Control/autopilot.cpp
   matched:
+  - ModifySpeed__10CAutoPilotFf
   - RemoveOnePathNode__10CAutoPilotFv
 - src: src/Game/Control/setpieces.cpp
   matched:
@@ -309,6 +310,7 @@ main:
   - Buy__9CShoppingFUii
   - FindItem__9CShoppingFUi
   - FindSectionInSection__9CShoppingFiPCcPCc
+  - FindSection__9CShoppingFiPCc
   - GetChangingStatIndex__FPCc
   - GetExtraInfo__9CShoppingFUii
   - GetItemIndex__9CShoppingFUi
@@ -366,6 +368,8 @@ main:
     '@5430': 0x00668528
     '@5431': 0x00668530
     '@5432': 0x00668538
+    '@5621': 0x0066853C
+    '@5622': 0x00668540
     '@5883': 0x00651ED0
     BuyCarMod__FUi: 0x004F2A20
     gClothesHaveBeenStored: 0x0066C6CC
@@ -813,10 +817,12 @@ main:
   - CopyParentMatrix__10FxSystem_cFv
   - DoFxAudio__10FxSystem_cF7CVector
   - EnablePrim__10FxSystem_cFiUc
+  - Exit__10FxSystem_cFv
   - FreePrtFromSystem__12FxSystemBP_cFP10FxSystem_c
   - GetCompositeMatrix__10FxSystem_cFP11RwMatrixTag
   - GetPlayStatus__10FxSystem_cFv
   - Init__10FxSystem_cFP12FxSystemBP_cP11RwMatrixTagP11RwMatrixTag
+  - IsCollision__15FxFrustumInfo_cFP10FxSphere_c
   - Kill__10FxSystem_cFv
   - PlayAndKill__10FxSystem_cFv
   - Play__10FxSystem_cFv
@@ -836,19 +842,19 @@ main:
   - __nw__12FxSystemBP_cFUi
   flags: -O4,p -pragma 'cpp_extensions on'
   constants:
-    '@3539': 0x00667DD0
-    '@3540': 0x00624BD0
-    '@3541': 0x00624BE0
-    '@3542': 0x00624BF0
-    '@3543': 0x00624C00
-    '@3544': 0x00667DD8
-    '@3545': 0x00624C10
-    '@3546': 0x00624C20
-    '@3547': 0x00624C30
-    '@3548': 0x00624C40
-    '@3549': 0x00624C50
-    '@3550': 0x00667DE0
-    '@3551': 0x00624C60
+    '@3531': 0x00667DD0
+    '@3532': 0x00624BD0
+    '@3533': 0x00624BE0
+    '@3534': 0x00624BF0
+    '@3535': 0x00624C00
+    '@3536': 0x00667DD8
+    '@3537': 0x00624C10
+    '@3538': 0x00624C20
+    '@3539': 0x00624C30
+    '@3540': 0x00624C40
+    '@3541': 0x00624C50
+    '@3542': 0x00667DE0
+    '@3543': 0x00624C60
 - src: src/Game/ModelInfo/PedModelInfo.cpp
   matched:
   - AddXtraAtomics__13CPedModelInfoFP7RpClump
@@ -1472,6 +1478,7 @@ main:
 - src: src/Game/Audio/AEDoorAudioEntity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - AddAudioEvent__18CAEDoorAudioEntityFiP9CPhysical
   - AddAudioEvent__18CAEDoorAudioEntityFiR7CVectorff
   - PlayDoorSound__18CAEDoorAudioEntityFsiR7CVectorff
   - Reset__18CAEDoorAudioEntityFv
@@ -1544,35 +1551,44 @@ main:
   - IsCJDressedInForGangSpeech__23CAEPedSpeechAudioEntityFv
   - IsGlobalContextImportantForInterupting__23CAEPedSpeechAudioEntityFs
   - IsGlobalContextImportantForStreaming__23CAEPedSpeechAudioEntityFs
+  - IsGlobalContextImportantForWidescreen__23CAEPedSpeechAudioEntityFs
   - IsGlobalContextPain__23CAEPedSpeechAudioEntityFs
   - IsPedFemaleForAudio__23CAEPedSpeechAudioEntityFv
   - LoadAndPlaySpeech__23CAEPedSpeechAudioEntityFUi
+  - ReleasePedConversation__23CAEPedSpeechAudioEntityFv
+  - ReleasePlayerConversation__23CAEPedSpeechAudioEntityFv
   - ReservePedConversationSpeechSlots__23CAEPedSpeechAudioEntityFv
   - Reset__23CAEPedSpeechAudioEntityFv
+  - Service__23CAEPedSpeechAudioEntityFv
   - SetCJMood__23CAEPedSpeechAudioEntityFsUisss
   - SetUpConversation__23CAEPedSpeechAudioEntityFv
+  - StopCurrentSpeech__23CAEPedSpeechAudioEntityFv
   - Terminate__23CAEPedSpeechAudioEntityFv
   - VirtualChannelSoundAllocated__23CAEPedSpeechAudioEntityFsP8CAESound
   - WillPedChatAboutTopic__23CAEPedSpeechAudioEntityFs
   constants:
-    '@7295': 0x00655920
-    '@7769': 0x00646948
-    '@7770': 0x00646958
-    '@7771': 0x00646968
-    '@7772': 0x00646978
-    '@7773': 0x00646988
-    '@7774': 0x00668950
-    '@7775': 0x00668958
-    '@7776': 0x00646998
-    '@7777': 0x006469A8
-    '@7778': 0x006469B8
-    '@7779': 0x006469C8
-    '@7780': 0x006469D8
-    '@7781': 0x006469E8
-    '@7782': 0x006469F8
-    '@7783': 0x00646A08
-    '@7958': 0x006559A0
-    '@8942': 0x00655970
+    '@7156': 0x006558C0
+    '@7301': 0x00655920
+    '@7585': 0x00655950
+    '@7785': 0x00646948
+    '@7786': 0x00646958
+    '@7787': 0x00646968
+    '@7788': 0x00646978
+    '@7789': 0x00646988
+    '@7790': 0x00668950
+    '@7791': 0x00668958
+    '@7792': 0x00646998
+    '@7793': 0x006469A8
+    '@7794': 0x006469B8
+    '@7795': 0x006469C8
+    '@7796': 0x006469D8
+    '@7797': 0x006469E8
+    '@7798': 0x006469F8
+    '@7799': 0x00646A08
+    '@7975': 0x006559A0
+    '@8698': 0x00655900
+    '@8699': 0x006558E0
+    '@8965': 0x00655970
 - src: src/Game/Audio/AEPoliceScannerAudioEntity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -1584,11 +1600,13 @@ main:
   - PopulateScannerDialogueLists__27CAEPoliceScannerAudioEntityFP12tScannerSlotP12tScannerSlot
   - PrepSlots__27CAEPoliceScannerAudioEntityFv
   - Reset__27CAEPoliceScannerAudioEntityFv
+  - StopScanner__27CAEPoliceScannerAudioEntityFUc
+  - UpdateParameters__27CAEPoliceScannerAudioEntityFP8CAESounds
   - VirtualChannelSoundAllocated__27CAEPoliceScannerAudioEntityFsP8CAESound
   - __dt__27CAEPoliceScannerAudioEntityFv
   constants:
-    '@5300': 0x0064B4E0
-    '@5302': 0x0064B500
+    '@5307': 0x0064B4E0
+    '@5309': 0x0064B500
     gbColouredVehicleTypeLookup: 0x0064B3B0
     gbCrimeAreaWithDirectionsLookup: 0x0064B280
     gnCrimeAreaSoundLookup: 0x0064B0F0
@@ -1603,10 +1621,12 @@ main:
   - AttachMissionAudioToPhysical__20CAEScriptAudioEntityFUcP9CPhysical
   - ClearMissionAudio__20CAEScriptAudioEntityFUc
   - GetMissionAudioEvent__20CAEScriptAudioEntityFUc
+  - GetMissionAudioLoadingStatus__20CAEScriptAudioEntityFUc
   - GetMissionAudioPosition__20CAEScriptAudioEntityFUc
   - IsMissionAudioSampleFinished__20CAEScriptAudioEntityFUc
   - PlayMissionBankSound__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalsUcUcfff
   - PlayResidentSoundEvent__20CAEScriptAudioEntityFsssUsR7CVectorP9CPhysicalffsf
+  - PreloadMissionAudio__20CAEScriptAudioEntityFUci
   - ReportMissionAudioEvent__20CAEScriptAudioEntityFUsP9CPhysicalff
   - ReportMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVector
   - Reset__20CAEScriptAudioEntityFv
@@ -1629,10 +1649,21 @@ main:
   - AddAudioEvent__25CAEWaterCannonAudioEntityFiR7CVector
   - ClearSplashInfo__25CAEWaterCannonAudioEntityFv
   - Initialise__25CAEWaterCannonAudioEntityFP12CWaterCannon
+  - Service__25CAEWaterCannonAudioEntityFv
   - SetSplashInfo__25CAEWaterCannonAudioEntityF7CVectorf
   - Terminate__25CAEWaterCannonAudioEntityFv
   - UpdateGenericWaterCannonSound__25CAEWaterCannonAudioEntityFUcsssff7CVectorf
   - VirtualChannelSoundAllocated__25CAEWaterCannonAudioEntityFsP8CAESound
+  constants:
+    AE_WATER_CANNON_SPLASH_FREQUENCY: 0x00668E54
+    AE_WATER_CANNON_SPLASH_ROLL_OFF: 0x00668E58
+    AE_WATER_CANNON_SPLASH_VOLUME: 0x00668E50
+    AE_WATER_CANNON_SQUIRT_1_FREQUENCY: 0x00668E3C
+    AE_WATER_CANNON_SQUIRT_1_ROLL_OFF: 0x00668E40
+    AE_WATER_CANNON_SQUIRT_1_VOLUME: 0x00668E38
+    AE_WATER_CANNON_SQUIRT_2_FREQUENCY: 0x00668E48
+    AE_WATER_CANNON_SQUIRT_2_ROLL_OFF: 0x00668E4C
+    AE_WATER_CANNON_SQUIRT_2_VOLUME: 0x00668E44
 - src: src/Game/Audio/AudioEngine.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -1881,6 +1912,7 @@ main:
   - GetRidOfObjects__7CPickupFv
   - GetUniquePickupIndex__8CPickupsFi
   - GivePlayerGoodiesWithPickUpMI__8CPickupsFUsi
+  - GiveUsAPickUpObject__7CPickupFPP7CObjecti
   - Init__8CPickupsFv
   - IsPickUpPickedUp__8CPickupsFi
   - ModelForWeapon__8CPickupsF11eWeaponType
@@ -1897,15 +1929,16 @@ main:
   - Remove__7CPickupFv
   - UpdateMoneyPerDay__8CPickupsFiUs
   constants:
-    '@15274': 0x00667428
-    '@15275': 0x00667430
-    '@15287': 0x00667438
-    '@15288': 0x00667440
-    '@15342': 0x00667448
-    '@15343': 0x00667450
-    '@15352': 0x00667458
-    '@15353': 0x00667460
-    '@15354': 0x00667468
+    '@15023': 0x0064D9A0
+    '@15296': 0x00667428
+    '@15297': 0x00667430
+    '@15309': 0x00667438
+    '@15310': 0x00667440
+    '@15364': 0x00667448
+    '@15365': 0x00667450
+    '@15374': 0x00667458
+    '@15375': 0x00667460
+    '@15376': 0x00667468
 - src: src/Game/Control/record.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -1919,11 +1952,13 @@ main:
   - RemoveRecordingFile__17CVehicleRecordingFi
   - Render__17CVehicleRecordingFv
   - RequestRecordingFile__17CVehicleRecordingFi
+  - RestoreInfoForCar__17CVehicleRecordingFP8CVehicleP22CVehicleStateEachFrameb
   - ShutDown__17CVehicleRecordingFv
+  - StopPlaybackRecordedCar__17CVehicleRecordingFP8CVehicle
   - StopPlaybackWithIndex__17CVehicleRecordingFi
   constants:
-    '@5096': 0x005F9248
-    '@5097': 0x005F9258
+    '@5090': 0x005F9248
+    '@5091': 0x005F9258
 - src: src/Game/Control/script.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -1973,6 +2008,7 @@ main:
   matched:
   - AddNewScriptBrain__17CScriptsForBrainsFssUsScScf
   - AddNewStreamedScriptBrainForCodeUse__17CScriptsForBrainsFsPcSc
+  - AddToWaitingForScriptBrainArray__11CTheScriptsFP7CEntitys
   - CheckIfNewEntityNeedsScript__17CScriptsForBrainsFP7CEntityScP13CPedGenerator
   - ClearAllSuppressedCarModels__11CTheScriptsFv
   - ClearAllVehicleModelsBlockedByScript__11CTheScriptsFv
@@ -2021,9 +2057,10 @@ main:
   - HighlightImportantAngledArea__11CTheScriptsFUifffffffff
   - HighlightImportantArea__11CTheScriptsFUifffff
   - RemoveThisPed__11CTheScriptsFP4CPed
+  - UpdateCompareFlag__14CRunningScriptFUc
   - UpdateObjectIndices__11CTheScriptsFv
   constants:
-    '@13138': 0x0064DDC0
+    '@13139': 0x0064DDC0
 - src: src/Game/Control/script9.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2779,6 +2816,7 @@ main:
   - __dl__7CObjectFPv
   - __dt__7CObjectFv
   - __nw__7CObjectFUi
+  - __nw__7CObjectFUii
   constants:
     '@6947': 0x0064C0C0
 - src: src/Game/Objects/ProcObjects.cpp
@@ -4478,7 +4516,16 @@ main:
   - GetGxtStringLength__9CMessagesFPc
   - GxtStringCopy__9CMessagesFPcPcUs
   - Init__9CMessagesFv
+  - InsertNumberInString__9CMessagesFPciiiiiiPc
   - Process__9CMessagesFv
+  constants:
+    '@2110': 0x00664FD8
+    '@2111': 0x00664FDC
+    '@2112': 0x00664FE0
+    '@2113': 0x00664FE4
+    '@2114': 0x00664FE8
+    '@2115': 0x00664FEC
+    '@2116': 0x0064BE00
 - src: src/Game/Vehicles/Planes.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -4534,8 +4581,10 @@ main:
 - src: src/Game/Weapons/Weapon.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
+  - CanBeUsedFor2Player__7CWeaponF11eWeaponType
   - CanBeUsedFor2Player__7CWeaponFv
   - DoFixedMachineGuns__8CVehicleFv
+  - FireAreaEffect__7CWeaponFP7CEntityP7CVectorP7CEntityP7CVector
   - FireInstantHitFromCar__7CWeaponFP8CVehiclebb
   - FireOneInstantHitRound__FP7CVectorP7CVectori
   - HasWeaponAmmoToBeUsed__7CWeaponFv
@@ -4551,9 +4600,11 @@ main:
   - __ct__7CWeaponF11eWeaponTypei
   - nullsub_478__Fv
   constants:
+    '@11885': 0x00663474
     '@13448': 0x00663788
     '@13456': 0x006634BC
     '@13589': 0x00663768
+    '@15822': 0x00663510
     '@18098': 0x00663770
     '@18100': 0x00663774
     '@18101': 0x00663778
@@ -4614,20 +4665,25 @@ main:
   - ChooseTalkRadioShow__20CAERadioTrackManagerFv
   - GetCurrentRadioStationID__20CAERadioTrackManagerFv
   - GetRadioStationListenTimes__20CAERadioTrackManagerFv
+  - GetRadioStationNameKey__20CAERadioTrackManagerFScPc
   - GetRadioStationName__20CAERadioTrackManagerFSc
   - HasRadioRetuneJustStarted__20CAERadioTrackManagerFv
   - InitialiseRadioStationID__20CAERadioTrackManagerFSc
   - IsRadioOn__20CAERadioTrackManagerFv
   - IsVehicleRadioActive__20CAERadioTrackManagerFv
   - ResetStatistics__20CAERadioTrackManagerFv
+  - RetuneRadio__20CAERadioTrackManagerFSc
   - SetBassEnhanceOnOff__20CAERadioTrackManagerFUc
   - SetBassSetting__20CAERadioTrackManagerFSc
   - SetRadioAutoRetuneOnOff__20CAERadioTrackManagerFUc
+  - StartRadio__20CAERadioTrackManagerFP21tVehicleAudioSettings
   - StartRadio__20CAERadioTrackManagerFScScUc
   - StopRadio__20CAERadioTrackManagerFP21tVehicleAudioSettingsUc
   - __dt__5CRGBAFv
   constants:
-    '@5370': 0x00655A70
+    '@5368': 0x00655A70
+    '@5441': 0x00668990
+    '@5442': 0x00668998
 - src: src/Game/Control/cheat.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -4752,6 +4808,7 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - CheckDamagedWeaponType__7CDarkelFii
+  - DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
   - FailKillFrenzy__7CDarkelFv
   - FindTotalPedsKilledByPlayer__7CDarkelFi
   - FrenzyOnGoing__7CDarkelFv
@@ -4767,8 +4824,8 @@ main:
   constants:
     '@6359': 0x0064D660
     '@6567': 0x00666F70
-    '@6899': 0x0064D780
-    '@6900': 0x0064D690
+    '@6901': 0x0064D780
+    '@6902': 0x0064D690
 - src: src/Game/Control/entryexits.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -4839,6 +4896,7 @@ main:
   - IsPointWithinHideOutGarage__8CGaragesFR7CVector
   - NeatlyLineUpStoredCars__7CGarageFP10CStoredCar
   - OpenThisGarage__7CGarageFv
+  - PlayerArrestedOrDied__7CGarageFv
   - PlayerArrestedOrDied__8CGaragesFv
   - RemoveCarsBlockingDoorNotInside__7CGarageFv
   - RestoreCar__10CStoredCarFv
@@ -4858,6 +4916,7 @@ main:
   - __dt__7CGarageFv
   constants:
     '@11152': 0x0064DBA0
+    '@12129': 0x0064DBD0
     '@7239': 0x0064DA00
 - src: src/Game/Control/roadblocks.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -4865,7 +4924,11 @@ main:
   - ClearScriptRoadBlocks__11CRoadBlocksFv
   - ClearSpaceForRoadBlockObject__11CRoadBlocksF7CVector7CVector
   - GetRoadBlockNodeInfo__11CRoadBlocksF12CNodeAddressRfR7CVector
+  - Init__11CRoadBlocksFv
   - RegisterScriptRoadBlock__11CRoadBlocksF7CVector7CVectorb
+  constants:
+    '@10894': 0x005F9270
+    '@10895': 0x00665258
 - src: src/Game/Control/script11.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -5093,15 +5156,20 @@ main:
   - CalculateCachedSinCos__6CRadarFv
   - ClearActualBlip__6CRadarFi
   - ClearBlipForEntity__6CRadarF9eBlipTypei
+  - ClipRadarPoly__6CRadarFP9CVector2DPC9CVector2D
   - HasThisBlipBeenRevealed__6CRadarFi
   - InitFrontEndMap__6CRadarFv
   - Initialise__6CRadarFv
   - LoadTextures__6CRadarFv
+  - RemoveMapSection__6CRadarFii
   - RemoveRadarSections__6CRadarFv
+  - RequestMapSection__6CRadarFii
+  - SetRadarMarkerState__6CRadarFiUc
   - StreamRadarSections__6CRadarFRC7CVector
+  - StreamRadarSections__6CRadarFii
   - TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
   constants:
-    '@11555': 0x005FAD50
+    '@11806': 0x005FAD50
     '@5946': 0x0066648C
     gTransformCos: 0x0066BA64
     gTransformHeading: 0x0066BA5C
@@ -5529,7 +5597,11 @@ main:
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
   - Initialise__15CProjectileInfoFv
+  - IsProjectileInRange__15CProjectileInfoFffffffb
+  - RemoveAllProjectiles__15CProjectileInfoFv
+  - RemoveIfThisIsAProjectile__15CProjectileInfoFP7CObject
   - RemoveNotAdd__15CProjectileInfoFP7CEntity11eWeaponType7CVector
+  - RemoveProjectile__15CProjectileInfoFP15CProjectileInfoP11CProjectile
 - src: src/Game/Core/Camera.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6249,6 +6321,7 @@ main:
 - src: src/Game/Audio/AEVehicleAudioEntity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - AddAudioEvent__21CAEVehicleAudioEntityFiP7CEntity
   - DisableHelicoptor__21CAEVehicleAudioEntityFv
   - DisableHelicoptors__21CAEVehicleAudioEntityFv
   - EnableHelicoptor__21CAEVehicleAudioEntityFv
@@ -6259,14 +6332,28 @@ main:
   - GetVehicleTypeForAudio__21CAEVehicleAudioEntityFv
   - GetVolForPlayerEngineSound__21CAEVehicleAudioEntityFR14cVehicleParamss
   - GetVolumeForDummyIdle__21CAEVehicleAudioEntityFff
+  - JustGotOutOfVehicleAsDriver__21CAEVehicleAudioEntityFv
+  - JustWreckedVehicle__21CAEVehicleAudioEntityFv
+  - PlayerAboutToExitVehicleAsDriver__21CAEVehicleAudioEntityFv
   - ProcessAircraft__21CAEVehicleAudioEntityFR14cVehicleParams
   - ProcessVehicleSkidding__21CAEVehicleAudioEntityFR14cVehicleParams
+  - ProcessVehicle__21CAEVehicleAudioEntityFP9CPhysical
   - RequestBankSlot__21CAEVehicleAudioEntityFs
   - Service__21CAEVehicleAudioEntityFv
   - StaticGetPlayerVehicleAudioSettingsForRadio__21CAEVehicleAudioEntityFv
+  - Terminate__21CAEVehicleAudioEntityFv
+  - TurnOffRadioForVehicle__21CAEVehicleAudioEntityFv
+  - TurnOnRadioForVehicle__21CAEVehicleAudioEntityFv
   - VirtualChannelSoundAllocated__21CAEVehicleAudioEntityFsP8CAESound
   - __ct__21CAEVehicleAudioEntityFv
   constants:
+    '@6611': 0x006578C0
+    '@6876': 0x006578E0
+    '@9269': 0x00657910
+    '@9282': 0x00657930
+    '@9295': 0x00657950
+    '@9408': 0x006579A0
+    '@9409': 0x00657970
     AE_AIRCRAFT_SKID_VOLUME_ADJUSTMENT: 0x00668AB8
     AE_BMX_SKID_VOLUME_ADJUSTMENT: 0x00668ABC
     AE_CAR_SKID_BASE_FREQ: 0x00668AA8
@@ -6285,6 +6372,7 @@ main:
     AE_DUMMY_IDLE_MIN_FREQ: 0x006689CC
     AE_DUMMY_IDLE_MIN_VOL: 0x006689D4
     AE_DUMMY_IDLE_VOL_RANGE: 0x0066CA48
+    AE_DUMMY_VEHICLE_VOLUME_REDUCTION: 0x00668B10
     AE_ENGINE_UPPER_IDLE: 0x006689C4
     AE_NITRO_VOLUME_BOOST: 0x00668A10
     AE_PLAYER_AC_BASE_VOL: 0x00668A24
@@ -6297,8 +6385,8 @@ main:
     AE_PLAYER_REV_VOL_RANGE: 0x0066CA8C
     AE_TOWING_VOLUME_INCREASE: 0x00668A04
     TailRotorID: 0x00668B0C
-    fIdleFrequencyChangeUp$8631: 0x00649440
-    fIdleVolumeChangeUp$8567: 0x00649410
+    fIdleFrequencyChangeUp$8736: 0x00649440
+    fIdleVolumeChangeUp$8672: 0x00649410
     gVehicleAudioSettings: 0x00655AD0
 - src: src/Game/Control/script12.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -6622,12 +6710,15 @@ main:
   - AddAmbulanceOccupants__6CCarAIFP8CVehicle
   - AddFiretruckOccupants__6CCarAIFP8CVehicle
   - AddPoliceCarOccupants__6CCarAIFP8CVehicleb
+  - CarHasReasonToStop__6CCarAIFP8CVehicle
   - FindPoliceBikeMissionForWantedLevel__6CCarAIFv
+  - FindPoliceCarMissionForWantedLevel__6CCarAIFv
   - FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle
   - MellowOutChaseSpeedBoat__6CCarAIFP8CVehicle
   - TellCarToFollowOtherCar__6CCarAIFP8CVehicleP8CVehiclef
   - TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
   constants:
+    '@13396': 0x0064C120
     '@13449': 0x0064C160
     '@13463': 0x0064C180
 - src: src/Game/Objects/HandObject.cpp
@@ -6682,8 +6773,11 @@ main:
 - src: src/Game/Text/text.cpp
   matched:
   - GetNameOfLoadedMissionText__5CTextFPc
+  - GxtCharToAsciiForSaveLoad__FPc
   - TextCopy__FPcPCc
   - Unload__5CTextFUc
+  constants:
+    aStr$1682: 0x006A0200
 - src: src/Game/Vehicles/QuadBike.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6866,12 +6960,16 @@ main:
   - ChooseBoatModel__8CCarCtrlFv
   - ChooseCarModelToLoad__8CCarCtrlFi
   - ChooseModel__8CCarCtrlFPi
+  - ChoosePoliceCarModel__8CCarCtrlFUi
   - ClearInterestingVehicleList__8CCarCtrlFv
   - Clone__22CEventEditableResponseCFv
+  - CreateCarForScript__8CCarCtrlFi7CVectorUc
   - DebugLog__6CDebugFPCce
   - FindIntersection2Lines__8CCarCtrlFffffffffPfPf
   - FindMaximumSpeedForThisCarInTraffic__8CCarCtrlFP8CVehicle
+  - FindSequenceElement__8CCarCtrlFi
   - FindSpeedMultiplierWithSpeedFromNodes__8CCarCtrlFSc
+  - GenerateEmergencyServicesCar__8CCarCtrlFv
   - GenerateRandomCars__8CCarCtrlFv
   - GetAIHeliToFlyInDirection__8CCarCtrlFP11CAutomobile
   - GetAIPlaneToDoDogFightAgainstPlayer__8CCarCtrlFP11CAutomobile
@@ -6887,12 +6985,14 @@ main:
   - PickNextNodeAccordingStrategy__8CCarCtrlFP8CVehicle
   - PruneVehiclesOfInterest__8CCarCtrlFv
   - ReInit__8CCarCtrlFv
+  - ReconsiderRoute__8CCarCtrlFP8CVehicle
   - RegisterVehicleOfInterest__8CCarCtrlFP8CVehicle
   - RemoveFromInterestingVehicleList__8CCarCtrlFP8CVehicle
   - ScanForPedDanger__8CCarCtrlFP8CVehicle
   - ScriptGenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
   - SetCoordsOfScriptCar__8CCarCtrlFP8CVehiclefffUcUc
   - SlowCarDownForCarsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
+  - SlowCarOnRailsDownForTrafficAndLights__8CCarCtrlFP8CVehicle
   - SteerAIHeliFlyingAwayFromPlayer__8CCarCtrlFP11CAutomobile
   - SteerAIHeliToCrashAndBurn__8CCarCtrlFP11CAutomobile
   - SteerAIPlaneToCrashAndBurn__8CCarCtrlFP11CAutomobile
@@ -6901,6 +7001,8 @@ main:
   - StopCarIfNodesAreInvalid__8CCarCtrlFP8CVehicle
   - SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
   - TestCollisionBetween2MovingRects_OnlyFrontBumper__8CCarCtrlFP8CVehicleP8CVehicleffP7CVectorP7CVector
+  - TestCollisionBetween2MovingRects__8CCarCtrlFP8CVehicleP8CVehicleffP7CVectorP7CVector
+  - TestForThisAngle__FfP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorfffb
   - ThisRoadObjectCouldMove__8CCarCtrlFUi
   - ThisVehicleShouldTryNotToTurn__8CCarCtrlFP8CVehicle
   - UpdateCarCount__8CCarCtrlFP8CVehicleUc
@@ -6910,7 +7012,7 @@ main:
   - __dt__25CEventAcquaintancePedHateFv
   constants:
     '@11059': 0x0064C1A0
-    '@28622': 0x0064C200
+    '@28580': 0x0064C200
 - src: src/Game/Control/conversations.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7309,6 +7411,8 @@ main:
 - src: src/Game/Control/remote.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - GivePlayerRemoteControlledCar__7CRemoteFffffUs
+  - TakeRemoteControlOfCar__7CRemoteFP8CVehicle
   - TakeRemoteControlledCarFromPlayer__7CRemoteFb
 - src: src/Game/Control/script3.cpp
   flags: -O4 -pragma 'cpp_extensions on'
@@ -7329,9 +7433,12 @@ main:
   matched:
   - GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
 - src: src/Game/Control/script6.cpp
-  flags: -O4 -pragma 'cpp_extensions on'
+  flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle
+  - ThisIsAValidRandomPed__14CRunningScriptFUiiii
+  constants:
+    '@8759': 0x0064E0A0
 - src: src/Game/Effects/fxInterp.cpp
   matched:
   - __ct__16FxInterpInfo32_cFv

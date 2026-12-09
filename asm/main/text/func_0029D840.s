@@ -640,7 +640,7 @@ glabel func_0029D840
     /* 19E2F8 0029E178 3C2E0300 */  dsll32     $a1, $v1, 24
     /* 19E2FC 0029E17C FE170200 */  dsrl32     $v0, $v0, 31
     /* 19E300 0029E180 3F2E0500 */  dsra32     $a1, $a1, 24
-    /* 19E304 0029E184 F47D0A0C */  jal        func_0029F7D0
+    /* 19E304 0029E184 F47D0A0C */  jal        TryToStartFireAtCoors__13CCreepingFireF7CVectorScbbf
     /* 19E308 0029E188 2B380200 */   sltu      $a3, $zero, $v0
     /* 19E30C 0029E18C 00000000 */  nop
   .L0029E190:

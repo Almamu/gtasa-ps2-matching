@@ -432,7 +432,7 @@ glabel Update__15CProjectileInfoFv
     /* 31E14 00131C94 ED020010 */  b          .L0013284C
     /* 31E18 00131C98 0C0040AE */   sw        $zero, 0xC($s2)
   .L00131C9C:
-    /* 31E1C 00131C9C B0C4040C */  jal        func_001312C0
+    /* 31E1C 00131C9C B0C4040C */  jal        RemoveProjectile__15CProjectileInfoFP15CProjectileInfoP11CProjectile
     /* 31E20 00131CA0 2D286002 */   daddu     $a1, $s3, $zero
     /* 31E24 00131CA4 EA020010 */  b          .L00132850
     /* 31E28 00131CA8 1400638E */   lw        $v1, 0x14($s3)
@@ -555,7 +555,7 @@ glabel Update__15CProjectileInfoFv
   .L00131E6C:
     /* 31FEC 00131E6C 2D204002 */  daddu      $a0, $s2, $zero
   .L00131E70:
-    /* 31FF0 00131E70 B0C4040C */  jal        func_001312C0
+    /* 31FF0 00131E70 B0C4040C */  jal        RemoveProjectile__15CProjectileInfoFP15CProjectileInfoP11CProjectile
     /* 31FF4 00131E74 2D286002 */   daddu     $a1, $s3, $zero
     /* 31FF8 00131E78 74020010 */  b          .L0013284C
     /* 31FFC 00131E7C 00000000 */   nop
@@ -706,7 +706,7 @@ glabel Update__15CProjectileInfoFv
     /* 32218 00132098 00000000 */   nop
     /* 3221C 0013209C 2D204002 */  daddu      $a0, $s2, $zero
   .L001320A0:
-    /* 32220 001320A0 B0C4040C */  jal        func_001312C0
+    /* 32220 001320A0 B0C4040C */  jal        RemoveProjectile__15CProjectileInfoFP15CProjectileInfoP11CProjectile
     /* 32224 001320A4 2D286002 */   daddu     $a1, $s3, $zero
   .L001320A8:
     /* 32228 001320A8 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
@@ -1202,7 +1202,7 @@ glabel Update__15CProjectileInfoFv
   .L001327DC:
     /* 3295C 001327DC 2D204002 */  daddu      $a0, $s2, $zero
   .L001327E0:
-    /* 32960 001327E0 B0C4040C */  jal        func_001312C0
+    /* 32960 001327E0 B0C4040C */  jal        RemoveProjectile__15CProjectileInfoFP15CProjectileInfoP11CProjectile
     /* 32964 001327E4 2D286002 */   daddu     $a1, $s3, $zero
     /* 32968 001327E8 18000010 */  b          .L0013284C
     /* 3296C 001327EC 00000000 */   nop

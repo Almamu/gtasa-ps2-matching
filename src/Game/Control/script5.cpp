@@ -51,20 +51,22 @@ extern "C"
 // 21-28 while an OR does (the last one, 21, ends it)
 void CRunningScript::UpdateCompareFlag(Bool8 LatestResult)
 {
-    Bool8 UseResult;
-
+    // the PS2's flips the argument itself, with an if (0x3078E8)
     if (NotForLatestExpression)
-        UseResult = (LatestResult == FALSE);
-    else
-        UseResult = LatestResult;
+    {
+        if (LatestResult == FALSE)
+            LatestResult = TRUE;
+        else
+            LatestResult = FALSE;
+    }
 
     if (AndOrState == 0)
     {
-        CmpFlag = UseResult;
+        CmpFlag = LatestResult;
     }
     else if (AndOrState >= ANDOR_ALL_MIN && AndOrState <= ANDOR_ALL_MAX)
     {
-        CmpFlag &= UseResult;
+        CmpFlag &= LatestResult;
 
         if (AndOrState == ANDOR_ALL_MIN)
             AndOrState = 0;
@@ -73,7 +75,7 @@ void CRunningScript::UpdateCompareFlag(Bool8 LatestResult)
     }
     else if (AndOrState >= ANDOR_ANY_MIN && AndOrState <= ANDOR_ANY_MAX)
     {
-        CmpFlag |= UseResult;
+        CmpFlag |= LatestResult;
 
         if (AndOrState == ANDOR_ANY_MIN)
             AndOrState = 0;

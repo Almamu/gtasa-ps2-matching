@@ -461,7 +461,7 @@ glabel Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 342C8 00134148 2D402002 */  daddu      $t0, $s1, $zero
     /* 342CC 0013414C 2D208002 */  daddu      $a0, $s4, $zero
     /* 342D0 00134150 2D286002 */  daddu      $a1, $s3, $zero
-    /* 342D4 00134154 ACE3040C */  jal        func_00138EB0
+    /* 342D4 00134154 ACE3040C */  jal        FireAreaEffect__7CWeaponFP7CEntityP7CVectorP7CEntityP7CVector
     /* 342D8 00134158 2D384002 */   daddu     $a3, $s2, $zero
     /* 342DC 0013415C FF005030 */  andi       $s0, $v0, 0xFF
     /* 342E0 00134160 0D000010 */  b          .L00134198

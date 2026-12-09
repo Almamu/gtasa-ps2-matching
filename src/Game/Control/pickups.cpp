@@ -1789,6 +1789,29 @@ void CPickup::GiveUsAPickUpObject(CObject **ppObject, Int32 ForcedObjectIndex)
             (*ppObject)->m_nObjectFlags.bPickUpCostsMoney = true;
             (*ppObject)->ObjectMessageAmount = MonetaryValue / 5;
             break;
+        // the PS2's switch lists the other types too: its jump table (0x64D9A0) has all 23
+        case PICKUP_NONE:
+        case PICKUP_IN_SHOP:
+        case PICKUP_ON_STREET:
+        case PICKUP_ONCE:
+        case PICKUP_ONCE_TIMEOUT:
+        case PICKUP_ONCE_TIMEOUT_SLOW:
+        case PICKUP_COLLECTABLE1:
+        case PICKUP_MONEY:
+        case PICKUP_MINE_INACTIVE:
+        case PICKUP_MINE_ARMED:
+        case PICKUP_NAUTICAL_MINE_INACTIVE:
+        case PICKUP_NAUTICAL_MINE_ARMED:
+        case PICKUP_FLOATINGPACKAGE:
+        case PICKUP_FLOATINGPACKAGE_FLOATING:
+        case PICKUP_ON_STREET_SLOW:
+        case PICKUP_ASSET_REVENUE:
+        case PICKUP_PROPERTY_LOCKED:
+        case PICKUP_MONEY_DOESNTDISAPPEAR:
+        case PICKUP_SNAPSHOT:
+        case PICKUP_2P:
+        case PICKUP_ONCE_FOR_MISSION:
+            break;
         }
     }
 }

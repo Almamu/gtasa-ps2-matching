@@ -77,7 +77,7 @@ glabel func_00895630
     /* 7D9C 0089571C 00000000 */  nop
   .L00895720:
     /* 7DA0 00895720 DC00A58F */  lw         $a1, 0xDC($sp)
-    /* 7DA4 00895724 D4C3060C */  jal        func_001B0F50
+    /* 7DA4 00895724 D4C3060C */  jal        __nw__7CObjectFUii
     /* 7DA8 00895728 78010424 */   addiu     $a0, $zero, 0x178
     /* 7DAC 0089572C 2D984000 */  daddu      $s3, $v0, $zero
     /* 7DB0 00895730 07006012 */  beqz       $s3, .L00895750

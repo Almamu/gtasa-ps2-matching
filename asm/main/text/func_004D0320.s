@@ -85,7 +85,7 @@ glabel StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
     /* 3D05B0 004D0430 2D204002 */  daddu      $a0, $s2, $zero
     /* 3D05B4 004D0434 2410C200 */  and        $v0, $a2, $v0
     /* 3D05B8 004D0438 25104300 */  or         $v0, $v0, $v1
-    /* 3D05BC 004D043C 1C43130C */  jal        func_004D0C70
+    /* 3D05BC 004D043C 1C43130C */  jal        AddToWaitingForScriptBrainArray__11CTheScriptsFP7CEntitys
     /* 3D05C0 004D0440 3E0142A2 */   sb        $v0, 0x13E($s2)
     /* 3D05C4 004D0444 08000010 */  b          .L004D0468
     /* 3D05C8 004D0448 00000000 */   nop
@@ -154,7 +154,7 @@ glabel StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
     /* 3D06B4 004D0534 2D204002 */  daddu      $a0, $s2, $zero
     /* 3D06B8 004D0538 2410C200 */  and        $v0, $a2, $v0
     /* 3D06BC 004D053C 25104300 */  or         $v0, $v0, $v1
-    /* 3D06C0 004D0540 1C43130C */  jal        func_004D0C70
+    /* 3D06C0 004D0540 1C43130C */  jal        AddToWaitingForScriptBrainArray__11CTheScriptsFP7CEntitys
     /* 3D06C4 004D0544 AF0442A2 */   sb        $v0, 0x4AF($s2)
   .L004D0548:
     /* 3D06C8 004D0548 5000BFDF */  ld         $ra, 0x50($sp)

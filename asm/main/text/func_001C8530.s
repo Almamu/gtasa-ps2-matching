@@ -187,7 +187,7 @@ glabel SlowCarDownForOtherCar__8CCarCtrlFP7CEntityP8CVehiclePff
     /* C8930 001C87B0 2D286002 */  daddu      $a1, $s3, $zero
     /* C8934 001C87B4 47AB0046 */  neg.s      $f13, $f21
     /* C8938 001C87B8 A000A627 */  addiu      $a2, $sp, 0xA0
-    /* C893C 001C87BC B822070C */  jal        func_001C8AE0
+    /* C893C 001C87BC B822070C */  jal        TestCollisionBetween2MovingRects__8CCarCtrlFP8CVehicleP8CVehicleffP7CVectorP7CVector
     /* C8940 001C87C0 B000A727 */   addiu     $a3, $sp, 0xB0
     /* C8944 001C87C4 34A00046 */  c.lt.s     $f20, $f0
     /* C8948 001C87C8 03000045 */  bc1f       .L001C87D8

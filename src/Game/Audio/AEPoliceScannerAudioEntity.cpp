@@ -110,9 +110,11 @@ void CAEPoliceScannerAudioEntity::Reset()
 
 void CAEPoliceScannerAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
 {
+    // the PS2 forgets the sound's virtual channel with it (0x5A0A94, 0x5A0B1C)
     if (PlayTime == -1)
     {
         s_pSound = NULL;
+        s_nPS2SoundChannel = -1;
 
         if (s_bStoppingScanner)
             StopScanner(true);
@@ -126,6 +128,7 @@ void CAEPoliceScannerAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayT
     {
         pSound->SetIndividualEnvironment(SOUND_REQUEST_UPDATES, false);
         s_pSound = NULL;
+        s_nPS2SoundChannel = -1;
         PlayLoadedDialogue();
     }
 }
@@ -410,10 +413,17 @@ void CAEPoliceScannerAudioEntity::StopScanner(Bool8 bInstantStop)
 
         if (bInstantStop)
         {
+            // the PS2 also gives back a virtual channel still waiting for its sound (0x5A1560)
             if (s_pSound)
             {
                 s_pSound->StopSoundAndForget();
                 s_pSound = NULL;
+                s_nPS2SoundChannel = -1;
+            }
+            else if (s_nPS2SoundChannel != -1)
+            {
+                AESoundManager.CancelVirtualChannelSound(s_nPS2SoundChannel);
+                s_nPS2SoundChannel = -1;
             }
 
             FinishedPlayingScannerDialogue();

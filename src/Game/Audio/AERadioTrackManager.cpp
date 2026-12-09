@@ -541,22 +541,18 @@ void CAERadioTrackManager::StartRadio(tVehicleAudioSettings *pSettings)
 {
     Int8 TrackIndex = 0, LastMonth;
     Int32 GameClockDaysPassed, GameClockHoursPassed;
-    UInt32 CurrentTimeMs;
 
-    // PC doesn't start the radio in a replay
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
+    // no replay test on the PS2 (0x565310)
 
     if (pSettings->RadioType == AE_RADIO_ES)
         StartRadio(RS_POLICE_BAND, pSettings->BassSetting, false);
-    else if (pSettings->RadioType == AE_RADIO)
+    else if (pSettings && pSettings->RadioType == AE_RADIO)  // a pointer test first (0x565350)
     {
         // Auto-retune: back in a vehicle within a minute of leaving the last one (and within 5 game hours), the radio
         // goes back to that vehicle's station instead of this one's
-        CurrentTimeMs = CTimer::GetTimeInMilliseconds();
         if (m_bUseRadioAutoRetune && m_nLastVehicleStationID >= 0 &&
             m_nLastVehicleStationID != pSettings->RadioStation && m_nLastVehicleStationID != RS_OFF &&
-            m_nLastVehicleStationID != RS_POLICE_BAND && CurrentTimeMs <= m_nLastVehicleExitTimeMs + 60000)
+            m_nLastVehicleStationID != RS_POLICE_BAND && CTimer::GetTimeInMilliseconds() <= m_nLastVehicleExitTimeMs + 60000)
         {
             if (m_nLastVehicleExitGameClockHours >= 0 && m_nLastVehicleExitGameClockDays >= 0)
             {
@@ -568,8 +564,9 @@ void CAERadioTrackManager::StartRadio(tVehicleAudioSettings *pSettings)
                         LastMonth += 12;
                     GameClockDaysPassed += CClock::daysInMonth[LastMonth];
                 }
+                // the days first and the hours difference after them, as in CheckForMissionStatsChanges (0x565430)
                 GameClockHoursPassed =
-                    CClock::GetGameClockHours() + GameClockDaysPassed * 24 - m_nLastVehicleExitGameClockHours;
+                    GameClockDaysPassed * 24 + (CClock::GetGameClockHours() - m_nLastVehicleExitGameClockHours);
                 if (GameClockHoursPassed <= 5)
                 {
                     AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_START, 0.0f, 1.0f);
@@ -736,10 +733,7 @@ void CAERadioTrackManager::StopRadio(tVehicleAudioSettings *pSettings, Bool8 bFo
 
 void CAERadioTrackManager::RetuneRadio(Int8 Station)
 {
-    // PC only retunes to the MP3 player when it has user tracks
-    if (Station == RS_MP3 && !userTracksStuff.HasTracks())
-        Station = RS_OFF;
-
+    // no MP3 player on the PS2 (0x565D50)
     if (TIMER_PAUSED)
     {
         m_nRetuneStationID = Station;
@@ -800,10 +794,9 @@ GxtChar *CAERadioTrackManager::GetRadioStationName(Int8 Station)
 
 void CAERadioTrackManager::GetRadioStationNameKey(Int8 Station, char *KeyName)
 {
+    // no MP3 player on the PS2 (0x565E90)
     if (Station == RS_OFF)
         strcpy(KeyName, "FEA_NON");
-    else if (Station == RS_MP3)
-        strcpy(KeyName, "FEA_MP3");
     else
         sprintf(KeyName, "FEA_R%d", Station - 1);
 }
@@ -994,7 +987,8 @@ void CAERadioTrackManager::CheckForMissionStatsChanges()
                 LastMonth += 12;
             GameClockDaysPassed += CClock::daysInMonth[LastMonth];
         }
-        GameClockHoursPassed = CClock::GetGameClockHours() + GameClockDaysPassed * 24 - m_nStatsLastHitGameClockHours;
+        // the days first and the hours difference after them (5666F0-566760)
+        GameClockHoursPassed = GameClockDaysPassed * 24 + (CClock::GetGameClockHours() - m_nStatsLastHitGameClockHours);
         if (GameClockHoursPassed >= m_nStatsLastHitTimeOutHours)
             m_nSpecialDJBanterPending = DJ_BANTER_TYPE_NONE;
     }

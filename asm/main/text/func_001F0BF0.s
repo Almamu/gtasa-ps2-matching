@@ -310,7 +310,7 @@ glabel func_001F0BF0
   .L001F1038:
     /* F11B8 001F1038 0000A48E */  lw         $a0, 0x0($s5)
     /* F11BC 001F103C 2D288002 */  daddu      $a1, $s4, $zero
-    /* F11C0 001F1040 78C4070C */  jal        func_001F11E0
+    /* F11C0 001F1040 78C4070C */  jal        RestoreInfoForCar__17CVehicleRecordingFP8CVehicleP22CVehicleStateEachFrameb
     /* F11C4 001F1044 2D300000 */   daddu     $a2, $zero, $zero
     /* F11C8 001F1048 0000848E */  lw         $a0, 0x0($s4)
     /* F11CC 001F104C 04008004 */  bltz       $a0, .L001F1060

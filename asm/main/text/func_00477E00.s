@@ -25,7 +25,7 @@ glabel GetNearestFire__27CTaskComplexExtinguishFiresCFP4CPed
     /* 377FA8 00477E28 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 377FAC 00477E2C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 377FB0 00477E30 2D300000 */  daddu      $a2, $zero, $zero
-    /* 377FB4 00477E34 0C740A0C */  jal        func_0029D030
+    /* 377FB4 00477E34 0C740A0C */  jal        FindNearestFire__12CFireManagerFRC7CVectorbb
     /* 377FB8 00477E38 2D380000 */   daddu     $a3, $zero, $zero
     /* 377FBC 00477E3C 24004010 */  beqz       $v0, .L00477ED0
     /* 377FC0 00477E40 00000000 */   nop

@@ -508,7 +508,7 @@ glabel func_0043DB60
     /* 33E3F8 0043E278 1800228E */  lw         $v0, 0x18($s1)
     /* 33E3FC 0043E27C 10004014 */  bnez       $v0, .L0043E2C0
     /* 33E400 0043E280 1C002526 */   addiu     $a1, $s1, 0x1C
-    /* 33E404 0043E284 0013070C */  jal        func_001C4C00
+    /* 33E404 0043E284 0013070C */  jal        CreateCarForScript__8CCarCtrlFi7CVectorUc
     /* 33E408 0043E288 00000000 */   nop
     /* 33E40C 0043E28C 180022AE */  sw         $v0, 0x18($s1)
     /* 33E410 0043E290 8000A427 */  addiu      $a0, $sp, 0x80

@@ -92,7 +92,7 @@ glabel func_0026E600
     /* 16E8A4 0026E724 EEFF4014 */  bnez       $v0, .L0026E6E0
     /* 16E8A8 0026E728 C0100500 */   sll       $v0, $a1, 3
     /* 16E8AC 0026E72C 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 16E8B0 0026E730 E8B6090C */  jal        func_0026DBA0
+    /* 16E8B0 0026E730 E8B6090C */  jal        ClipRadarPoly__6CRadarFP9CVector2DPC9CVector2D
     /* 16E8B4 0026E734 4000A527 */   addiu     $a1, $sp, 0x40
     /* 16E8B8 0026E738 2D804000 */  daddu      $s0, $v0, $zero
     /* 16E8BC 0026E73C 6F000012 */  beqz       $s0, .L0026E8FC

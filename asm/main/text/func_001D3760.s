@@ -1419,11 +1419,11 @@ glabel func_001D3760
     /* D4DBC 001D4C3C 00000000 */  nop
   .L001D4C40:
     /* D4DC0 001D4C40 2D208002 */  daddu      $a0, $s4, $zero
-    /* D4DC4 001D4C44 34FF070C */  jal        func_001FFCD0
+    /* D4DC4 001D4C44 34FF070C */  jal        ShouldCarStopForLight__14CTrafficLightsFP8CVehicleb
     /* D4DC8 001D4C48 2D280000 */   daddu     $a1, $zero, $zero
     /* D4DCC 001D4C4C 04004010 */  beqz       $v0, .L001D4C60
     /* D4DD0 001D4C50 2D208002 */   daddu     $a0, $s4, $zero
-    /* D4DD4 001D4C54 54F1060C */  jal        func_001BC550
+    /* D4DD4 001D4C54 54F1060C */  jal        CarHasReasonToStop__6CCarAIFP8CVehicle
     /* D4DD8 001D4C58 00000000 */   nop
     /* D4DDC 001D4C5C 00A88044 */  mtc1       $zero, $f21
   .L001D4C60:
@@ -1431,7 +1431,7 @@ glabel func_001D3760
     /* D4DE4 001D4C64 2D208002 */   daddu     $a0, $s4, $zero
     /* D4DE8 001D4C68 05004010 */  beqz       $v0, .L001D4C80
     /* D4DEC 001D4C6C 2D208002 */   daddu     $a0, $s4, $zero
-    /* D4DF0 001D4C70 54F1060C */  jal        func_001BC550
+    /* D4DF0 001D4C70 54F1060C */  jal        CarHasReasonToStop__6CCarAIFP8CVehicle
     /* D4DF4 001D4C74 00000000 */   nop
     /* D4DF8 001D4C78 00A88044 */  mtc1       $zero, $f21
     /* D4DFC 001D4C7C 00000000 */  nop

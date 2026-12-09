@@ -716,7 +716,7 @@ glabel func_00520FF0
     /* 421BF8 00521A78 2001A0E7 */   swc1      $f0, 0x120($sp)
     /* 421BFC 00521A7C 2D204002 */  daddu      $a0, $s2, $zero
     /* 421C00 00521A80 4001A527 */  addiu      $a1, $sp, 0x140
-    /* 421C04 00521A84 0013070C */  jal        func_001C4C00
+    /* 421C04 00521A84 0013070C */  jal        CreateCarForScript__8CCarCtrlFi7CVectorUc
     /* 421C08 00521A88 2D300000 */   daddu     $a2, $zero, $zero
     /* 421C0C 00521A8C 1400438C */  lw         $v1, 0x14($v0)
     /* 421C10 00521A90 2001A0C7 */  lwc1       $f0, 0x120($sp)

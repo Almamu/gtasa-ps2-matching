@@ -291,7 +291,9 @@ char *GxtCharToAsciiForSaveLoad(char *pInString)
 
     while (pU && I <= GXT_ASCII_STRING_LENGTH - 1 && *pU != 0)
     {
-        if (*pU >= 127 || *pU == '/' || *pU == '*' || *pU == '?')  // DEL and above, and what a file name can't hold
+        // the character read into an unsigned local: the PS2 masks it before the tests (0x18DEC0, andi 0xFF)
+        UInt8 Char = *pU;
+        if (Char >= 127 || Char == '/' || Char == '*' || Char == '?')
             aStr[I] = ' ';
         else
             aStr[I] = *pU;

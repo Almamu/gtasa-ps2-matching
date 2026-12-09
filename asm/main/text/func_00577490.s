@@ -66,7 +66,7 @@ glabel ProcessPlayerProp__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4776DC 0057755C 00000000 */   nop
   .L00577560:
     /* 4776E0 00577560 2D206002 */  daddu      $a0, $s3, $zero
-    /* 4776E4 00577564 DCCF150C */  jal        func_00573F70
+    /* 4776E4 00577564 DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 4776E8 00577568 2D280002 */   daddu     $a1, $s0, $zero
     /* 4776EC 0057756C 01000226 */  addiu      $v0, $s0, 0x1
     /* 4776F0 00577570 3C840200 */  dsll32     $s0, $v0, 16

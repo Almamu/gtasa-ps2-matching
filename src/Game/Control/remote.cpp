@@ -55,7 +55,9 @@ void CRemote::GivePlayerRemoteControlledCar(float CoorX, float CoorY, float Coor
     }
 
     CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle = pNewCar;
-    REGREF(pNewCar, (CEntity **)&CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle);
+    // registered through the stored pointer, read back (0x3008B4, 0x300C74)
+    REGREF(CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle,
+           (CEntity **)&CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle);
 
     TheCamera.TakeControl(pNewCar, CCam::MODE_CAM_ON_A_STRING, CCamera::TRANS_INTERPOLATION, 1);
     TheCamera.SetZoomValueCamStringScript(SCRIPT_ZOOM_TWO);
@@ -94,7 +96,9 @@ void CRemote::TakeRemoteControlOfCar(CVehicle *pVehicle)
         (CEntity **)&CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle);
 
     CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle = pVehicle;
-    REGREF(pVehicle, (CEntity **)&CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle);
+    // registered through the stored pointer, read back (0x3008B4, 0x300C74)
+    REGREF(CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle,
+           (CEntity **)&CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle);
 
     if (bJumpFromCarToCar)
         TheCamera.TakeControl(pVehicle, CCam::MODE_CAM_ON_A_STRING, CCamera::TRANS_JUMP_CUT, 1);

@@ -167,7 +167,7 @@ glabel func_001F17E0
     /* F1BA0 001F1A20 21104600 */  addu       $v0, $v0, $a2
     /* F1BA4 001F1A24 2D300000 */  daddu      $a2, $zero, $zero
     /* F1BA8 001F1A28 0000448C */  lw         $a0, 0x0($v0)
-    /* F1BAC 001F1A2C 78C4070C */  jal        func_001F11E0
+    /* F1BAC 001F1A2C 78C4070C */  jal        RestoreInfoForCar__17CVehicleRecordingFP8CVehicleP22CVehicleStateEachFrameb
     /* F1BB0 001F1A30 2128A300 */   addu      $a1, $a1, $v1
     /* F1BB4 001F1A34 6B00023C */  lui        $v0, %hi(pVehicleForPlayback__17CVehicleRecording)
     /* F1BB8 001F1A38 80181000 */  sll        $v1, $s0, 2

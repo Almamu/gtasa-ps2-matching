@@ -131,6 +131,7 @@ public:
         fPrevSpeed = 0.0f;
         RealGear = 0;
         bHandbrakeOn = FALSE;
+        bHandbrakeOn = FALSE;  // twice on the PS2 (ProcessVehicle, 0x56FFD8)
         fRealRevsRatio = 0.0f;
         fWheelSpin = 0.0f;
     }

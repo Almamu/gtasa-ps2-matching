@@ -136,7 +136,7 @@ glabel func_0088E880
     /* 10E4 0088EA64 2D300000 */   daddu     $a2, $zero, $zero
     /* 10E8 0088EA68 34CE040C */  jal        InitialiseWeapons__7CWeaponFv
     /* 10EC 0088EA6C 00000000 */   nop
-    /* 10F0 0088EA70 90C7070C */  jal        func_001F1E40
+    /* 10F0 0088EA70 90C7070C */  jal        Init__11CRoadBlocksFv
     /* 10F4 0088EA74 00000000 */   nop
     /* 10F8 0088EA78 2D200000 */  daddu      $a0, $zero, $zero
     /* 10FC 0088EA7C 2D280000 */  daddu      $a1, $zero, $zero

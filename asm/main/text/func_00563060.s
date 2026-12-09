@@ -93,7 +93,7 @@ glabel func_00563060
     /* 46330C 0056318C C66B0046 */  mov.s      $f15, $f13
     /* 463310 00563190 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 463314 00563194 3F2C0500 */   dsra32    $a1, $a1, 16
-    /* 463318 00563198 C418828F */  lw         $v0, %gp_rel(D_0066CAB4)($gp)
+    /* 463318 00563198 C418828F */  lw         $v0, %gp_rel(s_pPlayerAttachedForRadio__21CAEVehicleAudioEntity)($gp)
     /* 46331C 0056319C 06000324 */  addiu      $v1, $zero, 0x6
     /* 463320 005631A0 05004010 */  beqz       $v0, .L005631B8
     /* 463324 005631A4 7600A3A7 */   sh        $v1, 0x76($sp)

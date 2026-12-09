@@ -539,7 +539,7 @@ bool CShopping::FindSection(s_native fid, const char *pSectionName)
         {
             inSection--;
             if (inSection < 0)
-                return false;
+                break;  // out of the loop on the PS2 (0x4F25DC: bltz to the end)
         }
     }
 

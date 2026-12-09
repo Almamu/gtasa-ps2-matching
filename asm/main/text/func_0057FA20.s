@@ -84,7 +84,7 @@ glabel func_0057FA20
     /* 47FCA4 0057FB24 2D800000 */   daddu     $s0, $zero, $zero
   .L0057FB28:
     /* 47FCA8 0057FB28 2D202002 */  daddu      $a0, $s1, $zero
-    /* 47FCAC 0057FB2C DCCF150C */  jal        func_00573F70
+    /* 47FCAC 0057FB2C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 47FCB0 0057FB30 2D280002 */   daddu     $a1, $s0, $zero
     /* 47FCB4 0057FB34 01000326 */  addiu      $v1, $s0, 0x1
     /* 47FCB8 0057FB38 3C840300 */  dsll32     $s0, $v1, 16
@@ -174,7 +174,7 @@ glabel func_0057FA20
     /* 47FDE0 0057FC60 34A00046 */  c.lt.s     $f20, $f0
     /* 47FDE4 0057FC64 06000045 */  bc1f       .L0057FC80
     /* 47FDE8 0057FC68 2D202002 */   daddu     $a0, $s1, $zero
-    /* 47FDEC 0057FC6C DCCF150C */  jal        func_00573F70
+    /* 47FDEC 0057FC6C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 47FDF0 0057FC70 01000524 */   addiu     $a1, $zero, 0x1
     /* 47FDF4 0057FC74 1A000010 */  b          .L0057FCE0
     /* 47FDF8 0057FC78 00000000 */   nop

@@ -89,7 +89,7 @@ glabel CreateFxSystem__11FxManager_cFP12FxSystemBP_cP11RwMatrixTagP11RwMatrixTag
     /* 2D4920 003D47A0 34006426 */  addiu      $a0, $s3, 0x34
     /* 2D4924 003D47A4 6000A527 */  addiu      $a1, $sp, 0x60
     /* 2D4928 003D47A8 0C0040C4 */  lwc1       $f0, 0xC($v0)
-    /* 2D492C 003D47AC 40540F0C */  jal        func_003D5100
+    /* 2D492C 003D47AC 40540F0C */  jal        IsCollision__15FxFrustumInfo_cFP10FxSphere_c
     /* 2D4930 003D47B0 6C00A0E7 */   swc1      $f0, 0x6C($sp)
     /* 2D4934 003D47B4 04004014 */  bnez       $v0, .L003D47C8
     /* 2D4938 003D47B8 00000000 */   nop

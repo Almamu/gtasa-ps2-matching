@@ -599,7 +599,7 @@ glabel WeaveForOtherCar__8CCarCtrlFP7CEntityP8CVehiclePfPf
     /* CAFE0 001CAE60 1002A927 */  addiu      $t1, $sp, 0x210
     /* CAFE4 001CAE64 2002AA27 */  addiu      $t2, $sp, 0x220
     /* CAFE8 001CAE68 0002AB27 */  addiu      $t3, $sp, 0x200
-    /* CAFEC 001CAE6C 0428070C */  jal        func_001CA010
+    /* CAFEC 001CAE6C 0428070C */  jal        TestForThisAngle__FfP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorfffb
     /* CAFF0 001CAE70 C6A30046 */   mov.s     $f15, $f20
     /* CAFF4 001CAE74 DCFF4014 */  bnez       $v0, .L001CADE8
     /* CAFF8 001CAE78 00000000 */   nop
@@ -640,7 +640,7 @@ glabel WeaveForOtherCar__8CCarCtrlFP7CEntityP8CVehiclePfPf
     /* CB078 001CAEF8 1002A927 */  addiu      $t1, $sp, 0x210
     /* CB07C 001CAEFC 2002AA27 */  addiu      $t2, $sp, 0x220
     /* CB080 001CAF00 0002AB27 */  addiu      $t3, $sp, 0x200
-    /* CB084 001CAF04 0428070C */  jal        func_001CA010
+    /* CB084 001CAF04 0428070C */  jal        TestForThisAngle__FfP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorfffb
     /* CB088 001CAF08 C6A30046 */   mov.s     $f15, $f20
     /* CB08C 001CAF0C DEFF4014 */  bnez       $v0, .L001CAE88
     /* CB090 001CAF10 00000000 */   nop

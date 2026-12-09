@@ -394,7 +394,11 @@ void CDarkel::DealWithWeaponChangeAtEndOfFrenzy()
         FindPlayerPed()->RemoveWeaponAnims(RealWeaponType, -1000.0f);
         if (CModelInfo::GetModelInfo(CWeaponInfo::GetWeaponInfo(RealWeaponType, WEAPONSKILL_STD)->GetModelId())->GetNumRefs() > 0)
             CModelInfo::GetModelInfo(CWeaponInfo::GetWeaponInfo(RealWeaponType, WEAPONSKILL_STD)->GetModelId())->RemoveRef();
+    }
 
+    // the type tested again on the PS2 (0x2D2708)
+    if (RealWeaponType < WEAPONTYPE_LAST_WEAPONTYPE)
+    {
         FindPlayerPed()->GetPlayerData()->m_nChosenWeapon =
             CWeaponInfo::GetWeaponInfo(InterruptedWeaponTypeSelected, WEAPONSKILL_STD)->m_nWeaponSlot;
         FindPlayerPed()->GiveWeapon(InterruptedWeaponType, AmmoInterruptedWeapon, true);

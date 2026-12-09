@@ -210,7 +210,7 @@ glabel Update__10CExplosionFv
     /* 2FDBC 0012FC3C 40080246 */  add.s      $f1, $f1, $f2
     /* 2FDC0 0012FC40 00080046 */  add.s      $f0, $f1, $f0
     /* 2FDC4 0012FC44 0000E1E6 */  swc1       $f1, 0x0($s7)
-    /* 2FDC8 0012FC48 F47D0A0C */  jal        func_0029F7D0
+    /* 2FDC8 0012FC48 F47D0A0C */  jal        TryToStartFireAtCoors__13CCreepingFireF7CVectorScbbf
     /* 2FDCC 0012FC4C 0000E0E6 */   swc1      $f0, 0x0($s7)
   .L0012FC50:
     /* 2FDD0 0012FC50 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)

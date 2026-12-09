@@ -120,7 +120,7 @@ glabel func_00242C80
     /* 142FA4 00242E24 00000000 */   nop
     /* 142FA8 00242E28 2C8B0B0C */  jal        Init_AfterRestart__8CGaragesFv
     /* 142FAC 00242E2C 00000000 */   nop
-    /* 142FB0 00242E30 90C7070C */  jal        func_001F1E40
+    /* 142FB0 00242E30 90C7070C */  jal        Init__11CRoadBlocksFv
     /* 142FB4 00242E34 00000000 */   nop
     /* 142FB8 00242E38 5C230B0C */  jal        DisableCopBikes__10CStreamingFb
     /* 142FBC 00242E3C 2D200000 */   daddu     $a0, $zero, $zero

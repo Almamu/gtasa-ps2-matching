@@ -273,7 +273,7 @@ Int32 CCarCtrl::FindSequenceElement(Int32 Element)
 {
     if (bSequenceOtherWay)
     {
-        return (Element + SequenceRandomOffset) % SequenceElements;
+        return (SequenceRandomOffset + Element) % SequenceElements;
     }
     else
     {
@@ -1557,7 +1557,8 @@ CVehicle *CCarCtrl::CreateCarForScript(Int32 ModelIndex, CVector vecPosition, Bo
 
         pNewVehicle->SetPosition(vecPosition);
 
-        if (!bAddToMissionCleanup)
+        // compared with false: the PS2 masks the flag first (0x1C4EA0, andi 0xFF)
+        if (bAddToMissionCleanup == false)
         {
             switch (pNewVehicle->GetBaseVehicleType())
             {
@@ -1808,6 +1809,8 @@ int32 CCarCtrl::ChoosePoliceCarModel(Bool bNoBikes)
         {
             return MODEL_ENFORCER;
         }
+        // the PS2's returns the default model here too (0x1C5894)
+        return CStreaming::GetDefaultCopCarModel(bNoBikes);
     }
     // 490: the FBI rancher, 286: the FBI ped
     else if (FindPlayerWanted()->AreFbiRequired() && CStreaming::HasModelLoaded(MODEL_FBIRANCH) &&
@@ -2165,7 +2168,7 @@ void CCarCtrl::PossiblyRemoveVehicle(CVehicle *pVehicle)
 // (asm2, 2026-11-15) The float SetMoveSpeed(0.0f, 0.0f, 0.0f) for either or both CVector(0, 0, 0) calls: no change (13).
 void CCarCtrl::UpdateCarOnRails(CVehicle *pVehicle)
 {
-    float OldDirX, OldDirY, NewDirX, NewDirY, Interp;
+    float Interp, OldDirX, OldDirY, NewDirX, NewDirY;
     CVector ThingyCoors, ThingySpeed, Result;
     float OldLaneOffset, NewLaneOffset;
 
@@ -2258,12 +2261,13 @@ void CCarCtrl::UpdateCarOnRails(CVehicle *pVehicle)
             DirVec1.Normalise();
             DirVec2.Normalise();
 
+            // the directions first in the products (0x1C6A94-0x1C6BD0)
             CCurves::CalcCurvePoint(
-                CVector(ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldLaneOffset * OldDirY,
-                        ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldLaneOffset * OldDirX,
+                CVector(ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsX() + OldDirY * OldLaneOffset,
+                        ThePaths.FindLinkPointer(pVehicle->AutoPilot.OldLink)->GetCoorsY() - OldDirX * OldLaneOffset,
                         0.0f),
-                CVector(ThePaths.FindLinkPointer(pVehicle->AutoPilot.NewLink)->GetCoorsX() + NewLaneOffset * NewDirY,
-                        ThePaths.FindLinkPointer(pVehicle->AutoPilot.NewLink)->GetCoorsY() - NewLaneOffset * NewDirX,
+                CVector(ThePaths.FindLinkPointer(pVehicle->AutoPilot.NewLink)->GetCoorsX() + NewDirY * NewLaneOffset,
+                        ThePaths.FindLinkPointer(pVehicle->AutoPilot.NewLink)->GetCoorsY() - NewDirX * NewLaneOffset,
                         0.0f),
                 DirVec1, DirVec2, Interp, pVehicle->AutoPilot.TimeToGetToNextLink, ThingyCoors, ThingySpeed);
         }
@@ -2405,8 +2409,9 @@ void CCarCtrl::SlowCarOnRailsDownForTrafficAndLights(CVehicle *pVehicle)
         }
         if (pVehicle->AutoPilot.ActualSpeed < CAR_ON_RAILS_STOP_SPEED)
         {
-            // this build tests for 0 a second time here (434832)
-            if (pVehicle->AutoPilot.ActualSpeed != 0.0f)
+            // this build tests for 0 a second time here (434832); the PS2 tests the float itself (1C76B8: c.eq.s with the
+            // speed first)
+            if (pVehicle->AutoPilot.ActualSpeed)
             {
                 pVehicle->AutoPilot.ModifySpeed(0.0f);
             }
@@ -2800,7 +2805,7 @@ float CCarCtrl::TestCollisionBetween2MovingRects(CVehicle *pHis, CVehicle *pOurs
             }
             else if (ChangeInDist < 0.0f)
             {
-                CrossVal = -(DistFromCentralLine + OurBBHalfWidth) / ChangeInDist;
+                CrossVal = -(OurBBHalfWidth + DistFromCentralLine) / ChangeInDist;  // the half width first (0x1C8D4C)
                 MaxVal1 = CrossVal;
             }
         }
@@ -2867,7 +2872,7 @@ float CCarCtrl::TestCollisionBetween2MovingRects(CVehicle *pHis, CVehicle *pOurs
             }
             else if (ChangeInDist < 0.0f)
             {
-                CrossVal = -(DistFromCentralLine + OurBBHalfLengthNeg) / ChangeInDist;
+                CrossVal = -(OurBBHalfLengthNeg + DistFromCentralLine) / ChangeInDist;  // and the length (0x1C8E5C)
                 MaxVal2 = CrossVal;
             }
         }
@@ -3189,8 +3194,9 @@ bool TestForThisAngle(float Angle, CVector *pLine1Start, CVector *pLine1Delta, C
 
     Coors1 = *pLine1Start_Other;
     Coors2 = *pLine1Start_Other + *pLine1Delta_Other;
-    Coors3 = DeltaVec + Coors1;
-    Coors4 = DeltaVec + Coors2;
+    // the corners first (0x1CA140)
+    Coors3 = Coors1 + DeltaVec;
+    Coors4 = Coors2 + DeltaVec;
 
     if (CCollision::Test2DLineAgainst2DLine(pLine1Start->x, pLine1Start->y, pLine1Delta->x, pLine1Delta->y, Coors1.x,
                                             Coors1.y, Coors2.x - Coors1.x, Coors2.y - Coors1.y))
@@ -3242,8 +3248,8 @@ bool TestForThisAngle(float Angle, CVector *pLine1Start, CVector *pLine1Delta, C
 
     Coors1 = *pLine2Start_Other;
     Coors2 = *pLine2Start_Other + *pLine2Delta_Other;
-    Coors3 = DeltaVec + Coors1;
-    Coors4 = DeltaVec + Coors2;
+    Coors3 = Coors1 + DeltaVec;
+    Coors4 = Coors2 + DeltaVec;
 
     if (CCollision::Test2DLineAgainst2DLine(pLine1Start->x, pLine1Start->y, pLine1Delta->x, pLine1Delta->y, Coors1.x,
                                             Coors1.y, Coors2.x - Coors1.x, Coors2.y - Coors1.y))
@@ -4534,8 +4540,8 @@ bool CCarCtrl::PickNextNodeToFollowPath(CVehicle *pVehicle)
 
     pVehicle->AutoPilot.VeryOldNode = pVehicle->AutoPilot.OldNode;
     pVehicle->AutoPilot.OldNode = pVehicle->AutoPilot.NewNode;
-    CNodeAddress NextNode = pVehicle->AutoPilot.aPathNodeList[0];
-    pVehicle->AutoPilot.NewNode = NextNode;
+    // copied straight from the list (0x1CFC24: each half stored after its load)
+    pVehicle->AutoPilot.NewNode = pVehicle->AutoPilot.aPathNodeList[0];
     pVehicle->AutoPilot.RemoveOnePathNode();
 
     UInt32 TimeToLeaveLink = pVehicle->AutoPilot.TimeToLeaveLink + pVehicle->AutoPilot.TimeToGetToNextLink;
@@ -9043,11 +9049,11 @@ void CCarCtrl::FindLinksToGoWithTheseNodes(CVehicle *pVehicle)
     }
     else
     {
-        float TestDist, BestDist;
-        CNodeAddress TestNode;
-
+        // TestNode constructed after these (1E16C8: its 0xFFFF stored after the -1 and the huge distance)
+        float BestDist = PF_HUGE_DIST;
         RandomLinkIndex = -1;
-        BestDist = PF_HUGE_DIST;
+        CNodeAddress TestNode;
+        float TestDist;
         for (Int32 C = 0; C < ThePaths.FindNodePointer(pVehicle->AutoPilot.OldNode)->NumberAdjNodes; C++)
         {
             TestNode =
@@ -9101,7 +9107,10 @@ void CCarCtrl::GenerateEmergencyServicesCar()
     if (FindPlayerPed()->GetWantedLevel() > WANTED_LEVEL3)
         return;
 
-    if (CGame::currArea != AREA_MAIN_MAP || CTheZones::GetLevelPlayerIsIn() == LEVEL_GENERIC)
+    // two tests, each returning (0x1E1B7C, 0x1E1B88: the level's beqz goes straight to the end)
+    if (CGame::currArea != AREA_MAIN_MAP)
+        return;
+    if (CTheZones::GetLevelPlayerIsIn() == LEVEL_GENERIC)
         return;
 
     // Don't create emergency vehicles if there are already too many cars around
@@ -9427,15 +9436,16 @@ void CCarCtrl::ReconsiderRoute(CVehicle *pVeh)
         (CTimer::GetPreviousTimeInMilliseconds() + pVeh->RandomSeed) / RECONSIDER_ROUTE_INTERVAL)
         return;
 
+    // the PS2's case order: it compares 61, 54, 43, 17, 52, 15... (0x1E27B0), from the last case up
     switch (pVeh->AutoPilot.Mission)
     {
     case CAutoPilot::MISSION_RAMPLAYER_FARAWAY:
     case CAutoPilot::MISSION_BLOCKPLAYER_FARAWAY:
     case CAutoPilot::MISSION_GOTOCOORDINATES:
     case CAutoPilot::MISSION_RAMCAR_FARAWAY:
+    case CAutoPilot::MISSION_FOLLOWCAR_FARAWAY:
     case CAutoPilot::MISSION_BLOCKCAR_FARAWAY:
     case CAutoPilot::MISSION_APPROACHPLAYER_FARAWAY:
-    case CAutoPilot::MISSION_FOLLOWCAR_FARAWAY:
     case CAutoPilot::MISSION_KILLPED_FARAWAY:
     case CAutoPilot::MISSION_DO_DRIVEBY_FARAWAY:
     {
@@ -9473,8 +9483,8 @@ void CCarCtrl::ReconsiderRoute(CVehicle *pVeh)
                     TargetCoors = pVeh->AutoPilot.TargetCoors;
                     break;
                 case CAutoPilot::MISSION_RAMCAR_FARAWAY:
-                case CAutoPilot::MISSION_BLOCKCAR_FARAWAY:
                 case CAutoPilot::MISSION_FOLLOWCAR_FARAWAY:
+                case CAutoPilot::MISSION_BLOCKCAR_FARAWAY:
                 case CAutoPilot::MISSION_KILLPED_FARAWAY:
                 case CAutoPilot::MISSION_DO_DRIVEBY_FARAWAY:
                     TargetCoors = pVeh->AutoPilot.pTargetEntity->GetPosition();

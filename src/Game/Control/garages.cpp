@@ -2593,11 +2593,14 @@ void CGarage::PlayerArrestedOrDied()
     case GARAGE_BOMBSHOP3:
     case GARAGE_RESPRAY:
     case GARAGE_CRUSHER:
+        // the PS2 lists the other state as an empty case, and compares 0, 2, 3, 1 (0x2EA188)
         switch (State)
         {
-        case GSTATE_CLOSED:
-        case GSTATE_CLOSING:
+        case GSTATE_OPEN:
+            break;
         case GSTATE_OPENING:
+        case GSTATE_CLOSING:
+        case GSTATE_CLOSED:
             SetState(GSTATE_OPENING);
             break;
         }
@@ -2642,11 +2645,14 @@ void CGarage::PlayerArrestedOrDied()
     case GARAGE_CLOSE_WHEN_EMPTY:
     case GARAGE_HIDEOUT_SEVENTEEN:
     case GARAGE_HIDEOUT_EIGHTEEN:
+        // and 1, 2, 3, 0 here (0x2EA1C8)
         switch (GetState())
         {
-        case GSTATE_OPEN:
-        case GSTATE_CLOSING:
+        case GSTATE_CLOSED:
+            break;
         case GSTATE_OPENING:
+        case GSTATE_CLOSING:
+        case GSTATE_OPEN:
             SetState(GSTATE_CLOSING);
             break;
         }

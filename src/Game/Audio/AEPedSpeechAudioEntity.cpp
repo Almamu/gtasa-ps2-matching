@@ -350,8 +350,12 @@ void CAEPedSpeechAudioEntity::Service()
         {
             if (s_PedSpeechSlots[i].GetStartPlaybackTime() <= CTimer::GetTimeInMilliseconds())
             {
+                // the PS2 marks the slot requested once the sound's asked for (0x560144)
                 if (s_PedSpeechSlots[i].GetAudioEntity())
+                {
                     s_PedSpeechSlots[i].GetAudioEntity()->PlayLoadedSound();
+                    s_PedSpeechSlots[i].SetInUse(SPEECH_SLOT_REQUESTED);
+                }
                 else
                     s_PedSpeechSlots[i].SetInUse(SPEECH_SLOT_FREE);
             }
@@ -488,11 +492,17 @@ void CAEPedSpeechAudioEntity::ReleasePlayerConversation()
         return;
     }
 
+    // the PS2 lists the other states too: its jump table (0x6558C0) has all six
     switch (s_PedSpeechSlots[s_pConversationPedSlot1].GetInUse())
     {
     case SPEECH_SLOT_FREE:
     case SPEECH_SLOT_RESERVED:
         s_PedSpeechSlots[s_pConversationPedSlot1].Initialise();
+        break;
+    case SPEECH_SLOT_LOADING:
+    case SPEECH_SLOT_WAITING:
+    case SPEECH_SLOT_REQUESTED:
+    case SPEECH_SLOT_PLAYING:
         break;
     }
 
@@ -760,13 +770,24 @@ void CAEPedSpeechAudioEntity::StopCurrentSpeech()
             ->StopAll();
 
     // a switch on the qualified slot: libGTASA's compare is at the keyword's column, the slot at :10 and its index at
-    // :52 (1614), the body two levels deeper (1634:8)
+    // :52 (1614), the body two levels deeper (1634:8). The PS2's gives back a requested sound's virtual channel and
+    // lists every state (its jump table, 0x655950)
     switch (CAEPedSpeechAudioEntity::s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse())
     {
+    case SPEECH_SLOT_REQUESTED:
+        if (m_nPS2SoundChannel != -1)
+            AESoundManager.CancelVirtualChannelSound(m_nPS2SoundChannel);
+        m_nPS2SoundChannel = -1;
+        break;
     case SPEECH_SLOT_PLAYING:
         if (m_pSound)
             m_pSound->StopSoundAndForget();
         m_pSound = NULL;
+        break;
+    case SPEECH_SLOT_FREE:
+    case SPEECH_SLOT_LOADING:
+    case SPEECH_SLOT_WAITING:
+    case SPEECH_SLOT_RESERVED:
         break;
     }
 
@@ -1057,7 +1078,10 @@ Bool8 CAEPedSpeechAudioEntity::IsGlobalContextImportantForInterupting(Int16 Glob
 
 Bool8 CAEPedSpeechAudioEntity::IsGlobalContextImportantForWidescreen(Int16 GlobalContext)
 {
-    if (m_PedType == PED_TYPE_GIRLFRIEND || m_PedType == PED_TYPE_PLAYER)
+    // two tests, each returning, on the PS2 (found by trying it)
+    if (m_PedType == PED_TYPE_GIRLFRIEND)
+        return true;
+    if (m_PedType == PED_TYPE_PLAYER)
         return true;
 
     switch (GlobalContext)
@@ -1524,6 +1548,7 @@ void CAEPedSpeechAudioEntity::ReleasePedConversation()
         return;
     }
 
+    // the PS2's switches list the other states too: their jump tables (0x6558E0, 0x655900) have all six
     switch (s_PedSpeechSlots[s_pConversationPedSlot1].GetInUse())
     {
     case SPEECH_SLOT_LOADING:
@@ -1531,6 +1556,9 @@ void CAEPedSpeechAudioEntity::ReleasePedConversation()
     case SPEECH_SLOT_REQUESTED:
     case SPEECH_SLOT_PLAYING:
         s_PedSpeechSlots[s_pConversationPedSlot1].GetAudioEntity()->StopCurrentSpeech();
+        break;
+    case SPEECH_SLOT_FREE:
+    case SPEECH_SLOT_RESERVED:
         break;
     }
     s_PedSpeechSlots[s_pConversationPedSlot1].Initialise();
@@ -1542,6 +1570,9 @@ void CAEPedSpeechAudioEntity::ReleasePedConversation()
     case SPEECH_SLOT_REQUESTED:
     case SPEECH_SLOT_PLAYING:
         s_PedSpeechSlots[s_pConversationPedSlot2].GetAudioEntity()->StopCurrentSpeech();
+        break;
+    case SPEECH_SLOT_FREE:
+    case SPEECH_SLOT_RESERVED:
         break;
     }
     s_PedSpeechSlots[s_pConversationPedSlot2].Initialise();

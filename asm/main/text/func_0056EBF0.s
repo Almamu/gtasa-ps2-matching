@@ -35,7 +35,7 @@ glabel func_0056EBF0
     /* 46EDC4 0056EC44 8C1A828F */  lw         $v0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 46EDC8 0056EC48 5D004280 */  lb         $v0, 0x5D($v0)
     /* 46EDCC 0056EC4C 00008244 */  mtc1       $v0, $f0
-    /* 46EDD0 0056EC50 64F1150C */  jal        func_0057C590
+    /* 46EDD0 0056EC50 64F1150C */  jal        GetFlyingMetalVolume__21CAEVehicleAudioEntityFP9CPhysical
     /* 46EDD4 0056EC54 20058046 */   cvt.s.w   $f20, $f0
     /* 46EDD8 0056EC58 00A00046 */  add.s      $f0, $f20, $f0
     /* 46EDDC 0056EC5C 140020E6 */  swc1       $f0, 0x14($s1)

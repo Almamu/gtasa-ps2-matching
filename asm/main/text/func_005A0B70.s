@@ -79,7 +79,7 @@ glabel Service__27CAEPoliceScannerAudioEntityFv
     /* 4A0DE0 005A0C60 2B188300 */  sltu       $v1, $a0, $v1
     /* 4A0DE4 005A0C64 3A006014 */  bnez       $v1, .L005A0D50
     /* 4A0DE8 005A0C68 00000000 */   nop
-    /* 4A0DEC 005A0C6C C418828F */  lw         $v0, %gp_rel(D_0066CAB4)($gp)
+    /* 4A0DEC 005A0C6C C418828F */  lw         $v0, %gp_rel(s_pPlayerAttachedForRadio__21CAEVehicleAudioEntity)($gp)
     /* 4A0DF0 005A0C70 03004010 */  beqz       $v0, .L005A0C80
     /* 4A0DF4 005A0C74 00000000 */   nop
     /* 4A0DF8 005A0C78 03000010 */  b          .L005A0C88
@@ -132,7 +132,7 @@ glabel Service__27CAEPoliceScannerAudioEntityFv
     /* 4A0EA4 005A0D24 301A848F */  lw         $a0, %gp_rel(s_pPSControlling__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A0EA8 005A0D28 05008010 */  beqz       $a0, .L005A0D40
     /* 4A0EAC 005A0D2C 00000000 */   nop
-    /* 4A0EB0 005A0D30 F883160C */  jal        func_005A0FE0
+    /* 4A0EB0 005A0D30 F883160C */  jal        PlayLoadedDialogue__27CAEPoliceScannerAudioEntityFv
     /* 4A0EB4 005A0D34 2C1A85A7 */   sh        $a1, %gp_rel(s_nScannerPlaybackState__27CAEPoliceScannerAudioEntity)($gp)
     /* 4A0EB8 005A0D38 05000010 */  b          .L005A0D50
     /* 4A0EBC 005A0D3C 00000000 */   nop

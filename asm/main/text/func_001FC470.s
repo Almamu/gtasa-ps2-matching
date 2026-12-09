@@ -1337,7 +1337,7 @@ glabel func_001FC470
     /* FD8EC 001FD76C A800B4E7 */  swc1       $f20, 0xA8($sp)
     /* FD8F0 001FD770 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* FD8F4 001FD774 C6000692 */  lbu        $a2, 0xC6($s0)
-    /* FD8F8 001FD778 0013070C */  jal        func_001C4C00
+    /* FD8F8 001FD778 0013070C */  jal        CreateCarForScript__8CCarCtrlFi7CVectorUc
     /* FD8FC 001FD77C A000A527 */   addiu     $a1, $sp, 0xA0
     /* FD900 001FD780 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* FD904 001FD784 C8FB050C */  jal        GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle

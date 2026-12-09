@@ -94,7 +94,7 @@ glabel JustGotInVehicleAsDriver__21CAEVehicleAudioEntityFv
     /* 474428 005742A8 02000324 */  addiu      $v1, $zero, 0x2
     /* 47442C 005742AC 04008310 */  beq        $a0, $v1, .L005742C0
     /* 474430 005742B0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 474434 005742B4 DCCF150C */  jal        func_00573F70
+    /* 474434 005742B4 DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 474438 005742B8 2D282002 */   daddu     $a1, $s1, $zero
     /* 47443C 005742BC 00000000 */  nop
   .L005742C0:
@@ -111,7 +111,7 @@ glabel JustGotInVehicleAsDriver__21CAEVehicleAudioEntityFv
     /* 474464 005742E4 00000000 */  nop
   .L005742E8:
     /* 474468 005742E8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 47446C 005742EC DCCF150C */  jal        func_00573F70
+    /* 47446C 005742EC DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 474470 005742F0 2D282002 */   daddu     $a1, $s1, $zero
     /* 474474 005742F4 01002326 */  addiu      $v1, $s1, 0x1
     /* 474478 005742F8 3C8C0300 */  dsll32     $s1, $v1, 16
@@ -134,7 +134,7 @@ glabel JustGotInVehicleAsDriver__21CAEVehicleAudioEntityFv
     /* 4744B4 00574334 00000000 */  nop
   .L00574338:
     /* 4744B8 00574338 2D200002 */  daddu      $a0, $s0, $zero
-    /* 4744BC 0057433C DCCF150C */  jal        func_00573F70
+    /* 4744BC 0057433C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 4744C0 00574340 2D282002 */   daddu     $a1, $s1, $zero
     /* 4744C4 00574344 01002326 */  addiu      $v1, $s1, 0x1
     /* 4744C8 00574348 3C8C0300 */  dsll32     $s1, $v1, 16
@@ -212,7 +212,7 @@ glabel JustGotInVehicleAsDriver__21CAEVehicleAudioEntityFv
     /* 4745D4 00574454 00000000 */  nop
   .L00574458:
     /* 4745D8 00574458 2D200002 */  daddu      $a0, $s0, $zero
-    /* 4745DC 0057445C DCCF150C */  jal        func_00573F70
+    /* 4745DC 0057445C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 4745E0 00574460 2D282002 */   daddu     $a1, $s1, $zero
     /* 4745E4 00574464 01002226 */  addiu      $v0, $s1, 0x1
     /* 4745E8 00574468 3C8C0200 */  dsll32     $s1, $v0, 16
@@ -332,7 +332,7 @@ glabel JustGotInVehicleAsDriver__21CAEVehicleAudioEntityFv
     /* 474794 00574614 00000000 */  nop
   .L00574618:
     /* 474798 00574618 2D200002 */  daddu      $a0, $s0, $zero
-    /* 47479C 0057461C DCCF150C */  jal        func_00573F70
+    /* 47479C 0057461C DCCF150C */  jal        CancelVehicleEngineSound__21CAEVehicleAudioEntityFs
     /* 4747A0 00574620 2D282002 */   daddu     $a1, $s1, $zero
     /* 4747A4 00574624 01002226 */  addiu      $v0, $s1, 0x1
     /* 4747A8 00574628 3C8C0200 */  dsll32     $s1, $v0, 16

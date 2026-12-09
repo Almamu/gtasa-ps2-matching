@@ -144,13 +144,10 @@ void CVehicleRecording::StopPlaybackRecordedCar(CVehicle *pCar)
 {
     Int32 C;
 
-    for (C = 0; C < MAX_PLAYBACKS; C++)
-    {
-        if (bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar)
-        {
-            break;
-        }
-    }
+    // the search in the loop's test, its body only the step (0x1F0518)
+    C = 0;
+    while (C < MAX_PLAYBACKS && !(bPlaybackGoingOn[C] && pVehicleForPlayback[C] == pCar))
+        C++;
 
     if (C < MAX_PLAYBACKS)
         StopPlaybackWithIndex(C);
@@ -445,8 +442,9 @@ void CVehicleRecording::RestoreInfoForCar(CVehicle *pCar, CVehicleStateEachFrame
 
     if (pCar->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
     {
-        ((CBike *)pCar)->m_nBikeFlags.bGettingPickedUp = false;
+        // the side stand cleared first on the PS2 (0x1F1438)
         ((CBike *)pCar)->m_nBikeFlags.bOnSideStand = false;
+        ((CBike *)pCar)->m_nBikeFlags.bGettingPickedUp = false;
     }
 }
 

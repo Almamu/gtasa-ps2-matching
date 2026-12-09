@@ -623,7 +623,7 @@ Bool8 CScriptsForBrains::IsObjectWithinBrainActivationRange(CObject *pObject, co
 // free_index >= 0 is PC's test (test si, si; jl), where Android has free_index > -1
 void CTheScripts::AddToWaitingForScriptBrainArray(CEntity *pEntity, Int16 ScriptBrainToLoad)
 {
-    Int16 loop, free_index = -1;
+    Int16 free_index = -1, loop;
 
     // a while, not Android's for: libGTASA has the step on its own line at the body's end (859:7), the test at 841:2
     loop = 0;
@@ -639,7 +639,9 @@ void CTheScripts::AddToWaitingForScriptBrainArray(CEntity *pEntity, Int16 Script
     if (free_index >= 0)
     {
         EntitiesWaitingForScriptBrain[free_index].pEntity = pEntity;
-        REGREF(pEntity, &EntitiesWaitingForScriptBrain[free_index].pEntity);
+        // registered through the stored pointer, read back (0x4D0CF8)
+        REGREF(EntitiesWaitingForScriptBrain[free_index].pEntity,
+               &EntitiesWaitingForScriptBrain[free_index].pEntity);
         EntitiesWaitingForScriptBrain[free_index].ScriptBrainIndex = ScriptBrainToLoad;
     }
 }
