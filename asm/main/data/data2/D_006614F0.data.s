@@ -9,7 +9,7 @@ nonmatching __vt__27CTaskComplexGoToPointAiming
 dlabel __vt__27CTaskComplexGoToPointAiming
     /* 561670 006614F0 00000000 */ .word 0x00000000
     /* 561674 006614F4 00000000 */ .word 0x00000000
-    /* 561678 006614F8 90154500 */ .word func_00451590
+    /* 561678 006614F8 90154500 */ .word __dt__27CTaskComplexGoToPointAimingFv
     /* 56167C 006614FC 60E24500 */ .word func_0045E260
     /* 561680 00661500 70B02B00 */ .word func_002BB070
     /* 561684 00661504 80B02B00 */ .word func_002BB080

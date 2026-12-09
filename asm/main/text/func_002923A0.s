@@ -254,7 +254,7 @@ glabel RenderEntity__18CVisibilityPluginsFPvf
     /* 1928A8 00292728 00000000 */   nop
     /* 1928AC 0029272C 00000000 */  nop
   .L00292730:
-    /* 1928B0 00292730 38C0090C */  jal        func_002700E0
+    /* 1928B0 00292730 38C0090C */  jal        RenderOneNonRoad__9CRendererFP7CEntity
     /* 1928B4 00292734 2D202002 */   daddu     $a0, $s1, $zero
   .L00292738:
     /* 1928B8 00292738 12004396 */  lhu        $v1, 0x12($s2)

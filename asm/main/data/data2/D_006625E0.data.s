@@ -9,7 +9,7 @@ nonmatching __vt__16CTaskSimpleGetUp
 dlabel __vt__16CTaskSimpleGetUp
     /* 562760 006625E0 00000000 */ .word 0x00000000
     /* 562764 006625E4 00000000 */ .word 0x00000000
-    /* 562768 006625E8 A0264C00 */ .word func_004C26A0
+    /* 562768 006625E8 A0264C00 */ .word __dt__16CTaskSimpleGetUpFv
     /* 56276C 006625EC 50E24C00 */ .word func_004CE250
     /* 562770 006625F0 90FA1F00 */ .word func_001FFA90
     /* 562774 006625F4 A0FA1F00 */ .word func_001FFAA0

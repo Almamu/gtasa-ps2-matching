@@ -89,3 +89,8 @@ inline void TransformPoint(CVuVector &out, const CMatrix &mat, const CVector &in
 // Real name unknown: VU0 code (hand-written: 322900, after CMaths::InitMathsTables) transforming num quadword vectors
 // by the matrix's rotation, as CCamera::CalculateFrustumPlanes does all four frustum normals at once (21ef24)
 void TransformVectors(CVuVector *pResult, int32 num, const CMatrix &m, const CVuVector *pSource);
+
+// Real name unknown: VU0 code (hand-written: 322940, after TransformVectors) transforming num points by the matrix
+// (w = 1), each read unaligned stride bytes after the last (a CColLine's two at 16, a CColSphere array's centres at 20)
+// and written as a quadword. The collision code's (CCollision::TestLineOfSight, 1217d4)
+void TransformPoints(CVuVector *pResult, int32 num, const CMatrix &m, const void *pSource, int32 stride);

@@ -11,13 +11,13 @@ nonmatching func_00233470, 0x148
 
 glabel func_00233470
     /* 1335F0 00233470 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 1335F4 00233474 2B00053C */  lui        $a1, %hi(func_002B07D0)
+    /* 1335F4 00233474 2B00053C */  lui        $a1, %hi(__ct__9CSprite2dFv)
     /* 1335F8 00233478 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 1335FC 0023347C 2B00063C */  lui        $a2, %hi(func_002B07E0)
+    /* 1335FC 0023347C 2B00063C */  lui        $a2, %hi(__dt__9CSprite2dFv)
     /* 133600 00233480 0000B07F */  sq         $s0, 0x0($sp)
-    /* 133604 00233484 D007A524 */  addiu      $a1, $a1, %lo(func_002B07D0)
+    /* 133604 00233484 D007A524 */  addiu      $a1, $a1, %lo(__ct__9CSprite2dFv)
     /* 133608 00233488 2D808000 */  daddu      $s0, $a0, $zero
-    /* 13360C 0023348C E007C624 */  addiu      $a2, $a2, %lo(func_002B07E0)
+    /* 13360C 0023348C E007C624 */  addiu      $a2, $a2, %lo(__dt__9CSprite2dFv)
     /* 133610 00233490 14010426 */  addiu      $a0, $s0, 0x114
     /* 133614 00233494 04000724 */  addiu      $a3, $zero, 0x4
     /* 133618 00233498 1859150C */  jal        __construct_array

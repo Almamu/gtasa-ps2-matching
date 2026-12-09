@@ -19,6 +19,7 @@
 #include "StoredCollPoly.h"
 #include "../Maths/Maths.h"
 #include "../Maths/matrix.h"
+#include "../Maths/VuVector.h"
 #include "../Renderer/Streaming.h"
 #include "../Vehicles/Automobile.h"
 #include "../ModelInfo/VehicleModelInfo.h"
@@ -886,7 +887,8 @@ bool CCollision::ProcessSphereTriangle(const CColSphere &sphere, const Collision
     return false;
 }
 // c squares the centre and the start with MagnitudeSqr (libGTASA's DWARF inlines it twice on that line, 1968) and the
-// radius with CMaths::Sqr. fMagSqr gives the frame its extra float, and the negated test the original's test ah, 1
+// radius with CMaths::Sqr. The PS2's has no test of a zero-length line (11ff20), and its dot product's loads are the
+// vector's first
 bool CCollision::TestLineSphere(const CColLine &line, const CColSphere &sphere)
 {
     CVector vecDirection = line.m_vecEnd - line.m_vecStart;
@@ -894,23 +896,12 @@ bool CCollision::TestLineSphere(const CColLine &line, const CColSphere &sphere)
 
     CVector vec = sphere.m_vecCentre - line.m_vecStart;
 
-    if (fMagnitude < 0.000001f)
-    {
-        if (!(vec.MagnitudeSqr() <= sphere.m_fRadius * sphere.m_fRadius))
-            return false;
-        return true;
-    }
-
-    float fDistance = DotProduct(vecDirection, vec);
+    float fDistance = DotProduct(vec, vecDirection);
 
     float b = -2.0f * fDistance;
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
-    // fMagSqr isn't in libGTASA's DWARF; Android squares fMagnitude in d's expression (171 bytes
-    // differ)
-    float fMagSqr = CMaths::Sqr(fMagnitude);
     float c = sphere.m_vecCentre.MagnitudeSqr() + line.m_vecStart.MagnitudeSqr() -
               2.0f * DotProduct(sphere.m_vecCentre, line.m_vecStart) - CMaths::Sqr(sphere.m_fRadius);
-    float d = b * b - 4.0f * fMagSqr * c;
+    float d = b * b - 4.0f * CMaths::Sqr(fMagnitude) * c;
     if (d < 0.0f)
         return false;
 
@@ -1048,30 +1039,27 @@ bool CCollision::TestLineBox_DW(const CColLine &line, const CBox &box)
 
     // An outcode per point from the differences' sign bits: a bit per box face the point is outside (bit 0: x below
     // the minimum, bit 1: above the maximum, then y and z). Both points outside one face: no hit; either inside the
-    // box: a hit; otherwise the line is tested against each face it crosses. Here each sign bit is shifted down into
-    // place one at a time, with the bits already there masked out of the next difference (each mask clears
-    // the high bits the earlier signs are shifted into; p[] is d's floats in order)
+    // box: a hit; otherwise the line is tested against each face it crosses. The PS2's shifts each sign bit into place
+    // on its own (120890; PC masks and shifts them down together); p[] is d's floats in order
     uint32 *p = (uint32 *)d;
-    int32 s = (((((p[0] & 0xBFFFFFFF | p[3] >> 1) >> 1 | p[4] & 0x9FFFFFFF) >> 1 | p[1] & 0x8FFFFFFF) >> 1 |
-                 p[5] & 0x87FFFFFF) >> 1 |
-                p[2] & 0x83FFFFFF) >> 26;
-    int32 e = (((((p[6] & 0xBFFFFFFF | p[9] >> 1) >> 1 | p[10] & 0x9FFFFFFF) >> 1 | p[7] & 0x8FFFFFFF) >> 1 |
-                 p[11] & 0x87FFFFFF) >> 1 |
-                p[8] & 0x83FFFFFF) >> 26;
-    if (e & s)
+    int32 s = (p[0] >> 31) << 1 | (p[1] >> 31) << 3 | (p[2] >> 31) << 5 | (p[3] >> 31) | (p[4] >> 31) << 2 |
+              (p[5] >> 31) << 4;
+    int32 e = (p[6] >> 31) << 1 | (p[7] >> 31) << 3 | (p[8] >> 31) << 5 | (p[9] >> 31) | (p[10] >> 31) << 2 |
+              (p[11] >> 31) << 4;
+    if (s & e)
         return false;
-    if (e * s == 0)
+    if (s * e == 0)
         return true;
     int32 b = s | e;
     CVector rd = line.m_vecEnd - line.m_vecStart;
-    float recip, x, y, z, r;
+    float r, x, y, z, recip;
 
     if (b & (LINEBOX_OUT_MIN_X | LINEBOX_OUT_MAX_X))
     {
         recip = 1.0f / rd.x;
         if (b & LINEBOX_OUT_MIN_X)
         {
-            r = -(d[1].x * recip);
+            r = d[1].x * -recip;
             y = rd.y * r + line.m_vecStart.y;
             z = rd.z * r + line.m_vecStart.z;
             if (y > box.m_vecMin.y && y < box.m_vecMax.y && z > box.m_vecMin.z && z < box.m_vecMax.z)
@@ -1091,7 +1079,7 @@ bool CCollision::TestLineBox_DW(const CColLine &line, const CBox &box)
         recip = 1.0f / rd.y;
         if (b & LINEBOX_OUT_MIN_Y)
         {
-            r = -(d[1].y * recip);
+            r = d[1].y * -recip;
             x = rd.x * r + line.m_vecStart.x;
             z = rd.z * r + line.m_vecStart.z;
             if (x > box.m_vecMin.x && x < box.m_vecMax.x && z > box.m_vecMin.z && z < box.m_vecMax.z)
@@ -1111,7 +1099,7 @@ bool CCollision::TestLineBox_DW(const CColLine &line, const CBox &box)
         recip = 1.0f / rd.z;
         if (b & LINEBOX_OUT_MIN_Z)
         {
-            r = -(d[1].z * recip);
+            r = d[1].z * -recip;
             x = rd.x * r + line.m_vecStart.x;
             y = rd.y * r + line.m_vecStart.y;
             if (x > box.m_vecMin.x && x < box.m_vecMax.x && y > box.m_vecMin.y && y < box.m_vecMax.y)
@@ -1129,7 +1117,8 @@ bool CCollision::TestLineBox_DW(const CColLine &line, const CBox &box)
     return false;
 }
 
-bool CCollision::TestLineBox(const CColLine &line, const CBox &box)
+// inline on the PS2: every call is inlined and the game has no copy of its own (TestLineOfSight, 1217e0)
+inline bool CCollision::TestLineBox(const CColLine &line, const CBox &box)
 {
     bool res = TestLineBox_DW(line, box);
     return res;
@@ -1615,6 +1604,98 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
 // round (movzx eax, [edi + edx + 0x10] for cl's [edx + edi + 0x10]). The cracked exe (deps/game/gta_sa.exe) starts
 // this function with a jmp into .HOODLUM and has other bytes at each of the four, so they were put back by hand and no
 // source change fixes them
+// A triangle's three vertices and its plane loaded as VU0's integer quadwords (each 16 bits sign-extended to 32: the
+// vertices' w is the plane's x, unused) for its line-triangle microprogram. The vertices' addresses are worked out
+// third first (121488), and the loop of the PS2's ProcessLineOfSight (121cd0) loads a triangle the same way. Real name
+// unknown
+#define LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, triangle, plane)                                                     \
+    {                                                                                                                  \
+        const CollisionVector *pV1, *pV2, *pV3;                                                                        \
+        RwUInt128 q;                                                                                                   \
+        pV3 = &aVectors[(triangle).m_nIndex3];                                                                         \
+        pV2 = &aVectors[(triangle).m_nIndex2];                                                                         \
+        pV1 = &aVectors[(triangle).m_nIndex1];                                                                         \
+        asm volatile("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"    \
+                     : "=r"(q) : "r"(pV1) : "$8", "$9", "$10");                                                        \
+        aQuads[0] = q;                                                                                                 \
+        asm volatile("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"    \
+                     : "=r"(q) : "r"(pV2) : "$8", "$9", "$10");                                                        \
+        aQuads[1] = q;                                                                                                 \
+        asm volatile("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"    \
+                     : "=r"(q) : "r"(pV3) : "$8", "$9", "$10");                                                        \
+        aQuads[2] = q;                                                                                                 \
+        const CColTrianglePlane *pPlane = &(plane);                                                                    \
+        asm volatile("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tlh $11, 6(%1)\n\t"      \
+                     "pextlw $11, $11, $9\n\tpextlw %0, $11, $10"                                                     \
+                     : "=r"(q) : "r"(pPlane) : "$8", "$9", "$10", "$11");                                              \
+        aQuads[3] = q;                                                                                                 \
+    }
+
+// Starts VU0's line-triangle microprogram (at 0x20) on the line and a triangle's quadwords: vf12 and vf13 the line,
+// vf14-vf17 the triangle. Real name unknown
+inline void StartLineTriangleTest(const CColLine &line, const RwUInt128 *pQuads)
+{
+    const CVector *pStart = &line.m_vecStart;
+    const CVector *pEnd = &line.m_vecEnd;
+    asm volatile("lqc2 $vf12, 0(%0)\n\tlqc2 $vf13, 0(%1)\n\tlqc2 $vf14, 0(%2)\n\tlqc2 $vf15, 16(%2)\n\t"
+                 "lqc2 $vf16, 32(%2)\n\tlqc2 $vf17, 48(%2)\n\tvcallms 0x20"
+                 : : "r"(pStart), "r"(pEnd), "r"(pQuads));
+}
+
+// Whether the line hit the last triangle started, once VU0 has finished with it (vi1). Real name unknown
+inline int32 LineTriangleTestResult()
+{
+    int32 result;
+    asm volatile("cfc2.i %0, $vi1" : "=r"(result));
+    return result;
+}
+
+// The PS2's triangle loop (121430), TestLineOfSight's from start up to end: each triangle is loaded while VU0 tests
+// the one before. The first one found starts the second loop on itself, which starts it again. Real name unknown.
+// NONMATCHING: the second loop's three indices are loaded into other registers and moved (andi) into place
+bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
+                                   bool bSeeThroughStuff, bool bShootThroughStuff)
+{
+    CollisionVector *aVectors = pColData->m_pTriCompressedVectorArray;
+    CColTrianglePlane *aPlanes = pColData->m_pTrianglePlaneArray;
+    CColTriangle *aTriangles = pColData->m_pTriangleArray;
+    CColTriangle *pLastTriangle = NULL;
+    RwUInt128 aQuads[4];
+    int32 i;
+
+    for (i = start; i < end; i++)
+    {
+        CColTriangle *pTriangle = &aTriangles[i];
+        if (bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pTriangle->m_nSurfaceType))
+            continue;
+        if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pTriangle->m_nSurfaceType))
+            continue;
+        LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+        StartLineTriangleTest(line, aQuads);
+        pLastTriangle = pTriangle;
+        break;
+    }
+    for (; i < end; i++)
+    {
+        CColTriangle *pTriangle = &aTriangles[i];
+        if (bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pTriangle->m_nSurfaceType))
+            continue;
+        if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pTriangle->m_nSurfaceType))
+            continue;
+        LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+        if (LineTriangleTestResult())
+            return true;
+        StartLineTriangleTest(line, aQuads);
+        pLastTriangle = pTriangle;
+    }
+    if (pLastTriangle && LineTriangleTestResult())
+        return true;
+    return false;
+}
+
+// The PS2's (121770): the line is transformed by VU0 and its triangles tested by TestLineTriangles, a section at a time
+// where the model has them (each section's box tested first). NONMATCHING: in the inlined TestLineSphere the dot product of
+// the centre and the start loads its x pair ahead of its y pair (5 words)
 bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, bool bSeeThroughStuff,
                                  bool bShootThroughStuff)
 {
@@ -1622,11 +1703,11 @@ bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColM
     if (pColData == NULL)
         return false;
 
-    static CMatrix matTransform;
-
+    CMatrix matTransform;
     Invert(mat, matTransform);
 
-    CColLine lineTransform(matTransform * line.m_vecStart, matTransform * line.m_vecEnd);
+    CColLine lineTransform;
+    TransformPoints((CVuVector *)&lineTransform, 2, matTransform, &line, sizeof(CVuVector));
 
     if (!TestLineBox(lineTransform, colModel.GetBoundBox()))
         return false;
@@ -1644,8 +1725,9 @@ bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColM
 
     for (int32 i = 0; i < pColData->m_nNoOfBoxes; i++)
     {
-        if ((bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pColData->m_pBoxArray[i].m_data.m_nSurfaceType)) ||
-            (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pColData->m_pBoxArray[i].m_data.m_nSurfaceType)))
+        if (bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pColData->m_pBoxArray[i].m_data.m_nSurfaceType))
+            continue;
+        if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pColData->m_pBoxArray[i].m_data.m_nSurfaceType))
             continue;
 
         if (TestLineBox(lineTransform, pColData->m_pBoxArray[i]))
@@ -1654,15 +1736,22 @@ bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColM
 
     CalculateTrianglePlanes(pColData);
 
-    for (int32 i = 0; i < pColData->m_nNoOfTriangles; i++)
+    if (pColData->m_nNoOfTriangles)
     {
-        if ((bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pColData->m_pTriangleArray[i].m_nSurfaceType)) ||
-            (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pColData->m_pTriangleArray[i].m_nSurfaceType)))
-            continue;
-
-        if (TestLineTriangle(lineTransform, pColData->m_pTriCompressedVectorArray, pColData->m_pTriangleArray[i],
-                             pColData->m_pTrianglePlaneArray[i]))
-            return true;
+        if (pColData->m_useColModelSections)
+        {
+            for (int32 i = 0; i < pColData->GetNoOfColModelSections(); i++)
+            {
+                const CColModelSection &section = pColData->GetColModelSection(i);
+                if (TestLineBox(lineTransform, section.bb) &&
+                    TestLineTriangles(lineTransform, pColData, section.startIndex, section.endIndex + 1,
+                                      bSeeThroughStuff, bShootThroughStuff))
+                    return true;
+            }
+        }
+        else
+            return TestLineTriangles(lineTransform, pColData, 0, pColData->m_nNoOfTriangles, bSeeThroughStuff,
+                                     bShootThroughStuff);
     }
     return false;
 }

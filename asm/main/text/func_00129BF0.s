@@ -163,7 +163,7 @@ glabel SphereCastVsEntity__10CCollisionFP10CColSphereP10CColSphereP7CEntity
     /* 29FB8 00129E38 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 29FBC 00129E3C F401A0E7 */   swc1      $f0, 0x1F4($sp)
     /* 29FC0 00129E40 C001A427 */  addiu      $a0, $sp, 0x1C0
-    /* 29FC4 00129E44 2482040C */  jal        func_00120890
+    /* 29FC4 00129E44 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 29FC8 00129E48 E001A527 */   addiu     $a1, $sp, 0x1E0
     /* 29FCC 00129E4C FF004230 */  andi       $v0, $v0, 0xFF
     /* 29FD0 00129E50 03004010 */  beqz       $v0, .L00129E60
@@ -527,7 +527,7 @@ glabel SphereCastVsEntity__10CCollisionFP10CColSphereP10CColSphereP7CEntity
     /* 2A51C 0012A39C 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 2A520 0012A3A0 7401A0E7 */   swc1      $f0, 0x174($sp)
     /* 2A524 0012A3A4 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 2A528 0012A3A8 2482040C */  jal        func_00120890
+    /* 2A528 0012A3A8 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 2A52C 0012A3AC 6001A527 */   addiu     $a1, $sp, 0x160
     /* 2A530 0012A3B0 FF004230 */  andi       $v0, $v0, 0xFF
     /* 2A534 0012A3B4 04004010 */  beqz       $v0, .L0012A3C8
@@ -844,7 +844,7 @@ glabel SphereCastVsEntity__10CCollisionFP10CColSphereP10CColSphereP7CEntity
     /* 2A99C 0012A81C 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 2A9A0 0012A820 3401A0E7 */   swc1      $f0, 0x134($sp)
     /* 2A9A4 0012A824 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 2A9A8 0012A828 2482040C */  jal        func_00120890
+    /* 2A9A8 0012A828 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 2A9AC 0012A82C 2001A527 */   addiu     $a1, $sp, 0x120
     /* 2A9B0 0012A830 FF004230 */  andi       $v0, $v0, 0xFF
     /* 2A9B4 0012A834 04004010 */  beqz       $v0, .L0012A848

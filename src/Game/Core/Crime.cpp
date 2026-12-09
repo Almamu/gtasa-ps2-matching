@@ -33,9 +33,8 @@ void CCrime::ReportCrime(eCrimeType CrimeType, CEntity *pVictim, CPed *pCommited
 {
     bool bPoliceDontCare = false;
     CPlayerPed *pPlayerPed = (CPlayerPed *)pCommitedby;
-    if (!pCommitedby)
-        return;
-    if (pCommitedby->GetPedType() != PEDTYPE_PLAYER1 && pCommitedby->GetPedType() != PEDTYPE_PLAYER2)
+    // one test on the PS2 (22d1d4), and the cops' wanted levels in two ifs (22d430)
+    if (!pCommitedby || (pCommitedby->GetPedType() != PEDTYPE_PLAYER1 && pCommitedby->GetPedType() != PEDTYPE_PLAYER2))
         return;
     if (pVictim && pVictim->GetIsTypePed())
     {
@@ -75,6 +74,6 @@ void CCrime::ReportCrime(eCrimeType CrimeType, CEntity *pVictim, CPed *pCommited
     }
     if (CrimeType == CRIME_HIT_COP)
         FindPlayerPed()->SetWantedLevelNoDrop(1);
-    else if (CrimeType == CRIME_SHOOT_COP || CrimeType == CRIME_STAB_COP)
+    if (CrimeType == CRIME_SHOOT_COP || CrimeType == CRIME_STAB_COP)
         FindPlayerPed()->SetWantedLevelNoDrop(2);
 }

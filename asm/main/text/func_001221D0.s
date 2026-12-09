@@ -113,7 +113,7 @@ glabel func_001221D0
     /* 224DC 0012235C 0000687C */  sq         $t0, 0x0($v1)
   .L00122360:
     /* 224E0 00122360 2D288002 */  daddu      $a1, $s4, $zero
-    /* 224E4 00122364 2482040C */  jal        func_00120890
+    /* 224E4 00122364 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 224E8 00122368 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 224EC 0012236C FF004230 */  andi       $v0, $v0, 0xFF
     /* 224F0 00122370 07004014 */  bnez       $v0, .L00122390
@@ -255,7 +255,7 @@ glabel func_001221D0
     /* 226DC 0012255C 80100200 */  sll        $v0, $v0, 2
     /* 226E0 00122560 FCFFA324 */  addiu      $v1, $a1, -0x4
     /* 226E4 00122564 23A06200 */  subu       $s4, $v1, $v0
-    /* 226E8 00122568 2482040C */  jal        func_00120890
+    /* 226E8 00122568 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 226EC 0012256C 2D288002 */   daddu     $a1, $s4, $zero
     /* 226F0 00122570 FF004230 */  andi       $v0, $v0, 0xFF
     /* 226F4 00122574 0C004010 */  beqz       $v0, .L001225A8

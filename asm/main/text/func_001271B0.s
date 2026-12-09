@@ -37,7 +37,7 @@ glabel func_001271B0
     /* 2738C 0012720C 508A0C0C */  jal        func_00322940
     /* 27390 00127210 10000824 */   addiu     $t0, $zero, 0x10
     /* 27394 00127214 2D284002 */  daddu      $a1, $s2, $zero
-    /* 27398 00127218 2482040C */  jal        func_00120890
+    /* 27398 00127218 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 2739C 0012721C 9000A427 */   addiu     $a0, $sp, 0x90
     /* 273A0 00127220 FF004230 */  andi       $v0, $v0, 0xFF
     /* 273A4 00127224 06004014 */  bnez       $v0, .L00127240

@@ -58,7 +58,7 @@ void CMonsterTruck::SetupSuspensionLines()
     CCollisionData *pColData = colModel.GetCollisionData();
     int16 i;
 
-    m_fWheelRadius = pModelInfo->m_wheelScale * 0.5f;
+    m_fWheelRadius = pModelInfo->GetWheelScale(true) * 0.5f;
 
     if (pColData->m_pDiskArray == NULL)
     {
@@ -108,23 +108,27 @@ void CMonsterTruck::SetupSuspensionLines()
         m_fLineLength[i] = posn.z + pHandling->fSuspensionLowerLimit;
     }
 
-    m_fHeightAboveRoad = (1.0f - 1.0f / (pHandling->fSuspensionForce * 4.0f)) * (m_fSuspensionLength[0] - m_fLineLength[0]) +
-                         (m_fWheelRadius - m_fSuspensionLength[0]);
+    // as CAutomobile::SetupSuspensionLines works it out: the start negated (3c9384) and fLength reused below
+    float fStart = m_fSuspensionLength[0];
+    float fLength = m_fSuspensionLength[0] - m_fLineLength[0];
+    fLength *= 1.0f - 1.0f / (4.0f * pHandling->fSuspensionForce);
+    m_fHeightAboveRoad = -fStart + fLength + m_fWheelRadius;
 
     m_fRearHeightAboveRoad = m_fHeightAboveRoad;
 
     for (i = 0; i < MAX_WHEELS; i++)
     {
-        m_aWheelSuspensionHeights[i] = pModelInfo->m_wheelScale * 0.5f - m_fHeightAboveRoad;
+        m_aWheelSuspensionHeights[i] = -m_fHeightAboveRoad + 0.5f * pModelInfo->m_wheelScale;
         m_aWheelRatios[i] = 1.0f;
     }
 
-    if (m_fHeightAboveRoad - m_fWheelRadius < colModel.GetBoundBox().m_vecMin.z)
-        colModel.GetBoundBox().m_vecMin.z = m_fHeightAboveRoad - m_fWheelRadius;
+    // the PS2 reads m_fLineLength[i] with the loop's i (4) here, which is m_fHeightAboveRoad (3c940c)
+    if (m_fLineLength[i] - m_fWheelRadius < colModel.GetBoundBox().m_vecMin.z)
+        colModel.GetBoundBox().m_vecMin.z = m_fLineLength[i] - m_fWheelRadius;
 
-    float fMaxDist = MAX(colModel.GetBoundBox().m_vecMin.Magnitude(), colModel.GetBoundBox().m_vecMax.Magnitude());
-    if (colModel.GetBoundSphere().m_fRadius < fMaxDist)
-        colModel.GetBoundSphere().m_fRadius = fMaxDist;
+    fLength = MAX(colModel.GetBoundBox().m_vecMin.Magnitude(), colModel.GetBoundBox().m_vecMax.Magnitude());
+    if (colModel.GetBoundSphere().m_fRadius < fLength)
+        colModel.GetBoundSphere().m_fRadius = fLength;
 }
 
 void CMonsterTruck::ProcessControl()

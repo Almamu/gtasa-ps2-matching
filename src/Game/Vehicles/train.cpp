@@ -726,9 +726,9 @@ void CTrain::RemoveAllTrains()
 void CTrain::ReleaseMissionTrains()
 {
     CVehiclePool &VehiclePool = CPools::GetVehiclePool();
+    Int32 i = VehiclePool.GetSize();  // ahead of pVeh: the PS2 has i in s1 (2b8f1c)
     CVehicle *pVeh;
     CTrain *pTrain;
-    Int32 i = VehiclePool.GetSize();
 
     while (i--)
     {

@@ -376,7 +376,10 @@ def main() -> None:
                 found.append((name, hits[0], words, relocs))
             # the linker lays a file's code out in one piece: of several places, the one among this file's other
             # functions (those found once, and those it matched before) is this one
-            own = [a for n, a, _, _ in found if n in binding] + \
+            # (not where another function's name is: identical code there, this one an alias of it, says nothing of
+            # where the file is — CGame::CanSeeOutSideFromCurrArea's address widened sprite2d.cpp's range)
+            own = [a for n, a, _, _ in found if n in binding and
+                   (by_addr.get(a, n) == n or AUTO_NAME.match(by_addr[a]))] + \
                   [game.known[n] for n in previous.get(src, ()) if n in game.known and n in binding]
             if own and ambiguous:
                 lo, hi = min(own) - LOCALITY, max(own) + LOCALITY

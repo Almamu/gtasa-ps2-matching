@@ -36,13 +36,13 @@ glabel func_00658FD0
     /* 5591AC 0065902C 00088344 */  mtc1       $v1, $f1
     /* 5591B0 00659030 7000043C */  lui        $a0, %hi(RadarBlipSprites__6CRadar)
     /* 5591B4 00659034 00008244 */  mtc1       $v0, $f0
-    /* 5591B8 00659038 2B00053C */  lui        $a1, %hi(func_002B07D0)
+    /* 5591B8 00659038 2B00053C */  lui        $a1, %hi(__ct__9CSprite2dFv)
     /* 5591BC 0065903C 60088046 */  cvt.s.w    $f1, $f1
     /* 5591C0 00659040 7000013C */  lui        $at, %hi(m_radarRect__6CRadar)
-    /* 5591C4 00659044 2B00063C */  lui        $a2, %hi(func_002B07E0)
+    /* 5591C4 00659044 2B00063C */  lui        $a2, %hi(__dt__9CSprite2dFv)
     /* 5591C8 00659048 703B8424 */  addiu      $a0, $a0, %lo(RadarBlipSprites__6CRadar)
-    /* 5591CC 0065904C D007A524 */  addiu      $a1, $a1, %lo(func_002B07D0)
-    /* 5591D0 00659050 E007C624 */  addiu      $a2, $a2, %lo(func_002B07E0)
+    /* 5591CC 0065904C D007A524 */  addiu      $a1, $a1, %lo(__ct__9CSprite2dFv)
+    /* 5591D0 00659050 E007C624 */  addiu      $a2, $a2, %lo(__dt__9CSprite2dFv)
     /* 5591D4 00659054 04000724 */  addiu      $a3, $zero, 0x4
     /* 5591D8 00659058 40000824 */  addiu      $t0, $zero, 0x40
     /* 5591DC 0065905C 603B21E4 */  swc1       $f1, %lo(m_radarRect__6CRadar)($at)

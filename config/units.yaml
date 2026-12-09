@@ -314,14 +314,16 @@ main:
   - ResetMadeInvisibleObjects__Fv
   - SortOutCollisionAfterLoad__10CCollisionFv
   - Test2DLineAgainst2DLine__10CCollisionFffffffff
-  - TestLineBox__10CCollisionFRC8CColLineRC4CBox
+  - TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
+  - TestLineSphere__10CCollisionFRC8CColLineRC10CColSphere
   - TestSphereBox__10CCollisionFRC7CSphereRC4CBox
+  - Update__10CCollisionFv
   flags: -O4,p -pragma 'cpp_extensions on'
   constants:
-    gFramesSittingOnTimeOut$14114: 0x0066B388
-    gFramesToConsiderSittingOnStillTrue$14115: 0x00664CA8
+    gFramesSittingOnTimeOut$14331: 0x0066B388
+    gFramesToConsiderSittingOnStillTrue$14332: 0x00664CA8
     gbTryDoubleSidedCollision: 0x0066B38C
-    gpLastSittingOnEntity$14113: 0x0066B384
+    gpLastSittingOnEntity$14330: 0x0066B384
 - src: src/Game/Control/autopilot.cpp
   matched:
   - ModifySpeed__10CAutoPilotFf
@@ -416,6 +418,7 @@ main:
   matched:
   - AddTag__11CTagManagerFP7CEntity
   - GetAlpha__11CTagManagerFP7CEntity
+  - GetAlpha__11CTagManagerFP8RpAtomic
   - GetNearestTag__11CTagManagerFRC7CVector
   - GetPercentageTaggedInArea__11CTagManagerFR5CRect
   - GetPercentageTagged__11CTagManagerFv
@@ -434,7 +437,10 @@ main:
 - src: src/Game/Core/Crime.cpp
   matched:
   - FindImmediateDetectionRange__6CCrimeF10eCrimeType
+  - ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
   flags: -O4,p -pragma 'cpp_extensions on'
+  constants:
+    '@3776': 0x006656B8
 - src: src/Game/Core/Directory.cpp
   matched:
   - AddItem__10CDirectoryFRCQ210CDirectory13DirectoryInfo
@@ -2273,6 +2279,7 @@ main:
   - AddEntityToRenderList__9CRendererFP7CEntityf
   - AddToLodRenderList__9CRendererFP7CEntityf
   - GetObjectsInFrustum__9CRendererFPP7CEntityfP11RwMatrixTag
+  - ProcessLodRenderLists__9CRendererFv
   - RemoveLighting__15CCutsceneObjectFb
   - RemoveLighting__4CPedFb
   - RemoveLighting__7CEntityFb
@@ -2281,11 +2288,19 @@ main:
   - RemoveVehiclePedLights__9CRendererFP9CPhysicalb
   - RenderFadingInEntities__9CRendererFv
   - RenderFadingInUnderwaterEntities__9CRendererFv
+  - RenderFirstPersonVehicle__9CRendererFv
   - RenderOneRoad__9CRendererFP7CEntity
   - RenderRoads__9CRendererFv
   - RequestObjectsInDirection__9CRendererFRC7CVectorfi
+  - RequestObjectsInFrustum__9CRendererFP11RwMatrixTagi
   - ResetLodRenderLists__9CRendererFv
+  - ScanBigBuildingList__9CRendererFii
+  - ScanPtrList_RequestModels__9CRendererFR8CPtrList
+  - ScanSectorList_ListModelsVisible__9CRendererFii
+  - ScanSectorList_ListModels__9CRendererFii
   - ScanSectorList_RequestModels__9CRendererFii
+  - ScanSectorList__9CRendererFii
+  - ScanWorld__9CRendererFv
   - SetupLighting__15CCutsceneObjectFv
   - SetupLighting__4CPedFv
   - SetupLighting__7CEntityFv
@@ -2294,9 +2309,15 @@ main:
   - SetupVehiclePedLights__9CRendererFP9CPhysical
   - ShouldModelBeStreamed__9CRendererFP7CEntityRC7CVectorf
   constants:
-    '@7704': 0x005FAD60
-    '@7706': 0x005FAD70
+    '@7786': 0x005FAD60
+    '@7788': 0x005FAD70
+    '@GUARD@oldCameraPosn$6398': 0x0066BAD4
+    '@GUARD@oldCameraView$6401': 0x0066BAD8
+    gStreamingFlags: 0x0066BAC8
+    gbCameraStill: 0x0066BAC4
     gpEntityList: 0x0066BADC
+    oldCameraPosn$6398: 0x00705F98
+    oldCameraView$6401: 0x00705FA8
 - src: src/Game/Core/Ropes.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -3648,6 +3669,7 @@ main:
   - GetFrameHierarchyId__18CVisibilityPluginsFP7RwFrame
   - GetModelInfoIndex__18CVisibilityPluginsFP8RpAtomic
   - GetModelInfo__18CVisibilityPluginsFP8RpAtomic
+  - GetUserValue__18CVisibilityPluginsFP8RpAtomic
   - InitAlphaEntityList__18CVisibilityPluginsFv
   - Init__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fi
   - Initialise__18CVisibilityPluginsFv
@@ -3690,6 +3712,7 @@ main:
   - SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
   - SetClumpAlpha__18CVisibilityPluginsFP7RpClumpi
   - SetClumpForAllAtomicsFlag__18CVisibilityPluginsFP7RpClumpi
+  - SetClumpModelInfo__18CVisibilityPluginsFP7RpClumpP15CClumpModelInfo
   - SetFrameHierarchyId__18CVisibilityPluginsFP7RwFramei
   - SetModelInfoIndex__18CVisibilityPluginsFP8RpAtomici
   - SetRenderWareCamera__18CVisibilityPluginsFP8RwCamera
@@ -4761,6 +4784,7 @@ main:
   - MakeAbortable__20CTaskSimpleGoToPointFP4CPediPC6CEvent
   - MakeAbortable__23CTaskSimpleSlideToCoordFP4CPediPC6CEvent
   - MakeAbortable__25CTaskSimpleAchieveHeadingFP4CPediPC6CEvent
+  - MakeAbortable__27CTaskComplexGotoDoorAndOpenFP4CPediPC6CEvent
   - MakeAbortable__29CTaskComplexFollowPatrolRouteFP4CPediPC6CEvent
   - MakeAbortable__34CTaskComplexInvestigateDisturbanceFP4CPediPC6CEvent
   - MakeAbortable__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPediPC6CEvent
@@ -4773,6 +4797,7 @@ main:
   - ScanForBlockedNode__18CTaskComplexWanderCFP4CPedRC12CNodeAddress
   - ScanForBlockedNode__18CTaskComplexWanderCFRC7CVectorPC7CEntity
   - ScanForBlockedNodes__18CTaskComplexWanderFP4CPed
+  - ScanForEffects__26CTaskComplexWanderStandardFP4CPed
   - ScanForStuff__21CTaskComplexWanderCopFP4CPed
   - ScanForStuff__26CTaskComplexWanderCriminalFP4CPed
   - ScanForStuff__26CTaskComplexWanderStandardFP4CPed
@@ -4818,7 +4843,9 @@ main:
   - __ct__39CTaskComplexGoToPointAndStandStillTimedFiRC7CVectorffi
   - __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_FP7CEntityiifffUcUc
   - __dt__18CTaskComplexWanderFv
+  - __dt__23CTaskSimpleSlideToCoordFv
   - __dt__27CTaskComplexFollowNodeRouteFv
+  - __dt__27CTaskComplexGoToPointAimingFv
   - __dt__27CTaskComplexGotoDoorAndOpenFv
   - __dt__28CTaskComplexFollowPointRouteFv
   - __dt__29CTaskComplexFollowPatrolRouteFv
@@ -4990,6 +5017,7 @@ main:
   - __dt__15CTaskSimpleJumpFv
   - __dt__15CTaskSimpleLandFv
   - __dt__16CTaskSimpleClimbFv
+  - __dt__16CTaskSimpleGetUpFv
   - __dt__16CTaskSimpleInAirFv
   - __dt__18CTaskSimpleJetPackFv
   constants:
@@ -6654,12 +6682,15 @@ main:
   - __dt__17CTaskSimpleUseGunFv
   - __dt__18CTaskSimpleChokingFv
   - __dt__21CTaskSimpleGunControlFv
+  - __dt__22CTaskComplexDestroyCarFv
   - __dt__22CTaskSimpleGangDriveByFv
   - __dt__22CTaskSimpleStealthKillFv
   - __dt__23CTaskSimpleThrowControlFv
   - __dt__25CTaskComplexKillPedOnFootFv
   - __dt__26CTaskSimpleFightingControlFv
   - __dt__26CTaskSimpleThrowProjectileFv
+  - __dt__27CTaskComplexDestroyCarArmedFv
+  - __dt__27CTaskComplexDestroyCarMeleeFv
   - __dt__30CTaskComplexKillPedGroupOnFootFv
   - __dt__30CTaskComplexKillPedOnFootArmedFv
   - __dt__30CTaskComplexKillPedOnFootMeleeFv
@@ -6771,6 +6802,7 @@ main:
   - IsRoomForPedToLeaveCar__6CTrainFUiP7CVector
   - OpenDoor__6CTrainFP4CPedi6eDoorsfb
   - PreRender__6CTrainFv
+  - ReleaseMissionTrains__6CTrainFv
   - RemoveAllTrains__6CTrainFv
   - RemoveMissionTrains__6CTrainFv
   - SetModelIndex__6CTrainFUi
@@ -7243,6 +7275,7 @@ main:
   - GetColModel__7CEntityFv
   - GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
   - GetRandom2dEffect__7CEntityFiUc
+  - HasPreRenderEffects__7CEntityFv
   - IsEntityPointerValid__FP7CEntity
   - IsVisible__7CEntityFv
   - LivesInThisNonOverlapSector__7CEntityFii
@@ -7251,6 +7284,7 @@ main:
   - ModifyMatrixForTreeInWind__7CEntityFv
   - PreRenderForGlassWindow__7CEntityFv
   - Remove__7CEntityFv
+  - Render__7CEntityFv
   - SetModelIndexNoCreate__7CEntityFUi
   - SetModelIndex__7CEntityFUi
   - SetupBigBuilding__7CEntityFv
@@ -7260,7 +7294,7 @@ main:
   - __ct__7CEntityFv
   - __dt__7CEntityFv
   constants:
-    '@10826': 0x0064CD00
+    '@10803': 0x0064CD00
 - src: src/Game/Core/FileLoader.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -8092,6 +8126,7 @@ main:
   - IsRestartingAfterDeath__11CPlayerInfoFv
   - KillPlayer__11CPlayerInfoFv
   - MakePlayerSafe__11CPlayerInfoFbf
+  - SetInitialState__14CPlayerPedDataFv
   - StreamParachuteWeapon__11CPlayerInfoFb
   - WorkOutEnergyFromHunger__11CPlayerInfoFv
   - __ct__11CPlayerInfoFv
@@ -8337,6 +8372,7 @@ main:
   - SetUpWheelColModel__11CAutomobileFP9CColModel
   - SetupDamageAfterLoad__11CAutomobileFv
   - SetupModelNodes__11CAutomobileFv
+  - SetupSuspensionLines__11CAutomobileFv
   - StopNitroEffect__11CAutomobileFv
   - TankControl__11CAutomobileFv
   - Teleport__11CAutomobileF7CVectorUc
@@ -8345,10 +8381,10 @@ main:
   - __ct__11CAutomobileFiUcUc
   - __dt__11CAutomobileFv
   constants:
-    '@27472': 0x005F7D00
-    TEST_CAR_LINE_COL_MAX_CHANGE$20213: 0x00664E5C
-    TEST_CAR_LINE_COL_MIN_CHANGE$20211: 0x00664E58
-    TEST_CAR_LINE_COL_SUB_CHANGE$20212: 0x0066B3D0
+    '@27471': 0x005F7D00
+    TEST_CAR_LINE_COL_MAX_CHANGE$20212: 0x00664E5C
+    TEST_CAR_LINE_COL_MIN_CHANGE$20210: 0x00664E58
+    TEST_CAR_LINE_COL_SUB_CHANGE$20211: 0x0066B3D0
     vecTURBAR: 0x0064BAC0
     vecTURRET_CENTRE: 0x0064BAA0
 - src: src/Game/Vehicles/boat.cpp
@@ -8497,6 +8533,7 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - Fix__9CQuadBikeFv
+  - PreRender__9CQuadBikeFv
   - ProcessControlInputs__9CQuadBikeFUc
   - ProcessDrivingAnims__9CQuadBikeFP4CPedUc
   - SetupDamageAfterLoad__9CQuadBikeFv
@@ -8567,10 +8604,11 @@ main:
   - ProcessControl__13CMonsterTruckFv
   - ProcessEntityCollision__13CMonsterTruckFP7CEntityP9CColPoint
   - ResetSuspension__13CMonsterTruckFv
+  - SetupSuspensionLines__13CMonsterTruckFv
   - __ct__13CMonsterTruckFiUc
   - __dt__13CMonsterTruckFv
   constants:
-    MONSTER_TRUCK_CAP_RATIOS$3797: 0x00667DC0
+    MONSTER_TRUCK_CAP_RATIOS$3800: 0x00667DC0
 - src: src/Game/Vehicles/Trailer.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -8584,6 +8622,7 @@ main:
   - ResetSuspension__8CTrailerFv
   - ScanForTowLink__8CTrailerFv
   - SetTowLink__8CTrailerFP8CVehicleb
+  - SetupSuspensionLines__8CTrailerFv
   - __ct__8CTrailerFiUc
   - __dt__8CTrailerFv
 - src: src/Game/Animation/AnimBlendClumpData.cpp
@@ -9133,12 +9172,15 @@ main:
   - Draw__9CSprite2dFffffffffRC5CRGBA
   - InitPerFrame__9CSprite2dFv
   - SetMaskVertices__9CSprite2dFiPff
+  - SetRecipNearClip__9CSprite2dFv
   - SetRenderState__9CSprite2dFv
   - SetTexture__9CSprite2dFPc
   - SetTexture__9CSprite2dFPcPc
   - SetVertices__9CSprite2dFRC5CRectRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
   - SetVertices__9CSprite2dFffffffffRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
   - SetVertices__9CSprite2dFiPfPfRC5CRGBA
+  - __ct__9CSprite2dFv
+  - __dt__9CSprite2dFv
 - src: src/Game/RwStuff/MemoryMgr.cpp
   matched:
   - FreeAlign__10CMemoryMgrFPv

@@ -329,7 +329,7 @@ void CQuadBike::PreRender()
     float fDiffWheelZ;
     float fAngY;
     CMatrix matrix;
-    CVector wheelPosn, posn;
+    CVector posn, wheelPosn;  // wheelPosn below posn in the frame on the PS2 (3d8b18)
 
     pModelInfo->GetWheelPosn(REAR_LEFT_WHEEL, wheelPosn, false);
     SetTransmissionRotation(m_aCarNodes[QUAD_REAR_AXLE], m_aWheelSuspensionHeights[REAR_LEFT_WHEEL], m_aWheelSuspensionHeights[REAR_RIGHT_WHEEL], wheelPosn,

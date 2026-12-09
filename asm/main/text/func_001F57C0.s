@@ -21,7 +21,7 @@ glabel func_001F57C0
     /* F5960 001F57E0 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* F5964 001F57E4 E4E10A0C */  jal        DisableRandomTrains__6CTrainFb
     /* F5968 001F57E8 2D200000 */   daddu     $a0, $zero, $zero
-    /* F596C 001F57EC C0E30A0C */  jal        func_002B8F00
+    /* F596C 001F57EC C0E30A0C */  jal        ReleaseMissionTrains__6CTrainFv
     /* F5970 001F57F0 00000000 */   nop
     /* F5974 001F57F4 C07B0C0C */  jal        SwitchAmbientPlanes__6CPlaneFb
     /* F5978 001F57F8 01000424 */   addiu     $a0, $zero, 0x1

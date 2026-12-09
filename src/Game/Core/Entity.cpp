@@ -589,10 +589,13 @@ void CEntity::UpdateAnim()
     }
 }
 
+// The PS2 tests the tree and the crane flags apart, the traffic lights and lamp posts on their own, and reads the model
+// index again for the 2d effects (22f650)
 bool CEntity::HasPreRenderEffects()
 {
-    if (((CAtomicModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex))->GetIsAnyTree() ||
-        ((CAtomicModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex))->GetIsCrane())
+    if (((CAtomicModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex))->GetIsAnyTree())
+        return true;
+    if (((CAtomicModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex))->GetIsCrane())
         return true;
 
     if (m_nModelIndex == MI_COLLECTABLE1 || m_nModelIndex == MI_MONEY || m_nModelIndex == MI_CARMINE ||
@@ -601,12 +604,14 @@ bool CEntity::HasPreRenderEffects()
         m_nModelIndex == miMagnocrane5SFS || m_nModelIndex == MI_WRECKING_BALL || m_nModelIndex == MI_CRANE_MAGNET ||
         m_nModelIndex == MI_MINI_MAGNET || m_nModelIndex == MI_CRANE_HARNESS || m_nModelIndex == miBonyrdwindsock ||
         m_nModelIndex == MI_FLARE || CGlass::IsObjectGlass(this) ||
-        (GetIsTypeObject() && ((CObject *)this)->m_nObjectFlags.bIsPickUp) ||
-        CTrafficLights::IsMITrafficLight(m_nModelIndex) || m_nModelIndex == miLamppost1 ||
+        (GetIsTypeObject() && ((CObject *)this)->m_nObjectFlags.bIsPickUp))
+        return true;
+
+    if (CTrafficLights::IsMITrafficLight(m_nModelIndex) || m_nModelIndex == miLamppost1 ||
         m_nModelIndex == miLamppost2 || m_nModelIndex == miLamppost3 || m_nModelIndex == miDoublestreetlight1)
         return true;
 
-    CBaseModelInfo *pBaseModel = CModelInfo::GetModelInfo(m_nModelIndex);
+    CBaseModelInfo *pBaseModel = CModelInfo::GetModelInfo(GetModelIndex());
     for (Int32 C = 0; C < pBaseModel->GetNum2dEffects(); C++)
     {
         C2dEffect *pEffect = pBaseModel->Get2dEffect(C);
@@ -920,26 +925,11 @@ void CEntity::RenderEffects()
     }
 }
 
+// the PS2's has no tags rendered for PC and no jellyfish alpha test (231360)
 void CEntity::Render()
 {
     if (!m_pRwObject)
         return;
-
-    if (RwObjectGetType(m_pRwObject) == rpATOMIC)
-    {
-        if (CTagManager::IsTag(this))
-        {
-            CTagManager::RenderTagForPC((RpAtomic *)m_pRwObject);
-            return;
-        }
-    }
-
-    uint32 currAlphaRef = 0;
-    if (GetModelIndex() == MI_JELLYFISH || GetModelIndex() == MI_JELLYFISH01)
-    {
-        RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTIONREF, &currAlphaRef);
-        RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
-    }
 
     m_nFlags.bImBeingRendered = true;
     if (RwObjectGetType(m_pRwObject) == rpATOMIC)
@@ -950,9 +940,6 @@ void CEntity::Render()
     CStreaming::RenderEntity(m_pLastRenderedLink);
 
     RenderEffects();
-
-    if (GetModelIndex() == MI_JELLYFISH || GetModelIndex() == MI_JELLYFISH01)
-        RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)currAlphaRef);
 
     m_nFlags.bImBeingRendered = false;
 }

@@ -559,9 +559,9 @@ void CAutomobile::SetupSuspensionLines()
     if (pColData->m_pLineArray[0].m_vecEnd.z < colModel.GetBoundBox().m_vecMin.z)
         colModel.GetBoundBox().m_vecMin.z = pColData->m_pLineArray[0].m_vecEnd.z;
 
-    float fMaxDist = MAX(colModel.GetBoundBox().m_vecMin.Magnitude(), colModel.GetBoundBox().m_vecMax.Magnitude());
-    if (colModel.GetBoundSphere().m_fRadius < fMaxDist)
-        colModel.GetBoundSphere().m_fRadius = fMaxDist;
+    fLength = MAX(colModel.GetBoundBox().m_vecMin.Magnitude(), colModel.GetBoundBox().m_vecMax.Magnitude());
+    if (colModel.GetBoundSphere().m_fRadius < fLength)
+        colModel.GetBoundSphere().m_fRadius = fLength;
 
     if (m_nModelIndex == MODEL_RCBANDIT)
     {
@@ -576,7 +576,7 @@ void CAutomobile::SetupSuspensionLines()
         if (GetModelIndex() == MODEL_KART)
             MIN_CLEARANCE_ON_MODEL = 0.12f;
 
-        float fMinPos = MIN_CLEARANCE_ON_MODEL - m_fHeightAboveRoad;
+        float fMinPos = -m_fHeightAboveRoad + MIN_CLEARANCE_ON_MODEL;
         for (int i = 0; i < pColData->m_nNoOfSpheres; i++)
         {
             if (pColData->m_pSphereArray[i].m_vecCentre.z - pColData->m_pSphereArray[i].m_fRadius < fMinPos)
@@ -604,10 +604,10 @@ void CAutomobile::SetupSuspensionLines()
                 // (738); in that order cl 13 is 256 bytes off from +3cd
                 float fMaxMult = 1.0f - (nLine + 1) * 0.2f;
                 float fMinMult = (nLine + 1) * 0.2f;
-                pColData->m_pLineArray[RHINO_LEFT_ROAD_WHEEL_LINE + nSide * RHINO_ROAD_WHEELS_PER_SIDE + nLine]
+                pColData->m_pLineArray[nSide * RHINO_ROAD_WHEELS_PER_SIDE + nLine + RHINO_LEFT_ROAD_WHEEL_LINE]
                     .m_vecStart = fMaxMult * pColData->m_pLineArray[nSide * 2].m_vecStart +
                                   fMinMult * pColData->m_pLineArray[nSide * 2 + 1].m_vecStart;
-                pColData->m_pLineArray[RHINO_LEFT_ROAD_WHEEL_LINE + nSide * RHINO_ROAD_WHEELS_PER_SIDE + nLine]
+                pColData->m_pLineArray[nSide * RHINO_ROAD_WHEELS_PER_SIDE + nLine + RHINO_LEFT_ROAD_WHEEL_LINE]
                     .m_vecEnd = fMaxMult * pColData->m_pLineArray[nSide * 2].m_vecEnd +
                                 fMinMult * pColData->m_pLineArray[nSide * 2 + 1].m_vecEnd;
             }

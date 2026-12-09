@@ -237,7 +237,7 @@ glabel PreRender__7CEntityFv
     /* 12FE9C 0022FD1C 00000000 */   nop
   .L0022FD20:
     /* 12FEA0 0022FD20 22004486 */  lh         $a0, 0x22($s2)
-    /* 12FEA4 0022FD24 20C48397 */  lhu        $v1, %gp_rel(D_00667610)($gp)
+    /* 12FEA4 0022FD24 20C48397 */  lhu        $v1, %gp_rel(MI_COLLECTABLE1)($gp)
     /* 12FEA8 0022FD28 19008314 */  bne        $a0, $v1, .L0022FD90
     /* 12FEAC 0022FD2C 00000000 */   nop
     /* 12FEB0 0022FD30 EC750B0C */  jal        DoCollectableEffects__8CPickupsFP7CEntity
@@ -296,13 +296,13 @@ glabel PreRender__7CEntityFv
     /* 12FF70 0022FDF0 00000000 */   nop
     /* 12FF74 0022FDF4 00000000 */  nop
   .L0022FDF8:
-    /* 12FF78 0022FDF8 28C48397 */  lhu        $v1, %gp_rel(D_00667618)($gp)
+    /* 12FF78 0022FDF8 28C48397 */  lhu        $v1, %gp_rel(MI_CARMINE)($gp)
     /* 12FF7C 0022FDFC 08008310 */  beq        $a0, $v1, .L0022FE20
     /* 12FF80 0022FE00 00000000 */   nop
-    /* 12FF84 0022FE04 2CC48397 */  lhu        $v1, %gp_rel(D_0066761C)($gp)
+    /* 12FF84 0022FE04 2CC48397 */  lhu        $v1, %gp_rel(MI_NAUTICALMINE)($gp)
     /* 12FF88 0022FE08 05008310 */  beq        $a0, $v1, .L0022FE20
     /* 12FF8C 0022FE0C 00000000 */   nop
-    /* 12FF90 0022FE10 34C48397 */  lhu        $v1, %gp_rel(D_00667624)($gp)
+    /* 12FF90 0022FE10 34C48397 */  lhu        $v1, %gp_rel(MI_BRIEFCASE)($gp)
     /* 12FF94 0022FE14 1E008314 */  bne        $a0, $v1, .L0022FE90
     /* 12FF98 0022FE18 00000000 */   nop
     /* 12FF9C 0022FE1C 00000000 */  nop
@@ -559,7 +559,7 @@ glabel PreRender__7CEntityFv
     /* 130340 002301C0 D7020010 */  b          .L00230D20
     /* 130344 002301C4 00000000 */   nop
   .L002301C8:
-    /* 130348 002301C8 E0C58397 */  lhu        $v1, %gp_rel(D_006677D0)($gp)
+    /* 130348 002301C8 E0C58397 */  lhu        $v1, %gp_rel(MI_FLARE)($gp)
     /* 13034C 002301CC CC008314 */  bne        $a0, $v1, .L00230500
     /* 130350 002301D0 00000000 */   nop
     /* 130354 002301D4 1400428E */  lw         $v0, 0x14($s2)
@@ -1232,19 +1232,19 @@ glabel PreRender__7CEntityFv
     /* 130D00 00230B80 67000010 */  b          .L00230D20
     /* 130D04 00230B84 00000000 */   nop
   .L00230B88:
-    /* 130D08 00230B88 68C58397 */  lhu        $v1, %gp_rel(D_00667758)($gp)
+    /* 130D08 00230B88 68C58397 */  lhu        $v1, %gp_rel(miMagnocrane5SFS)($gp)
     /* 130D0C 00230B8C 0E008310 */  beq        $a0, $v1, .L00230BC8
     /* 130D10 00230B90 00000000 */   nop
-    /* 130D14 00230B94 A4C58397 */  lhu        $v1, %gp_rel(D_00667794)($gp)
+    /* 130D14 00230B94 A4C58397 */  lhu        $v1, %gp_rel(MI_WRECKING_BALL)($gp)
     /* 130D18 00230B98 0B008310 */  beq        $a0, $v1, .L00230BC8
     /* 130D1C 00230B9C 00000000 */   nop
-    /* 130D20 00230BA0 88C58397 */  lhu        $v1, %gp_rel(D_00667778)($gp)
+    /* 130D20 00230BA0 88C58397 */  lhu        $v1, %gp_rel(MI_CRANE_MAGNET)($gp)
     /* 130D24 00230BA4 08008310 */  beq        $a0, $v1, .L00230BC8
     /* 130D28 00230BA8 00000000 */   nop
-    /* 130D2C 00230BAC C4C58397 */  lhu        $v1, %gp_rel(D_006677B4)($gp)
+    /* 130D2C 00230BAC C4C58397 */  lhu        $v1, %gp_rel(MI_MINI_MAGNET)($gp)
     /* 130D30 00230BB0 05008310 */  beq        $a0, $v1, .L00230BC8
     /* 130D34 00230BB4 00000000 */   nop
-    /* 130D38 00230BB8 84C58397 */  lhu        $v1, %gp_rel(D_00667774)($gp)
+    /* 130D38 00230BB8 84C58397 */  lhu        $v1, %gp_rel(MI_CRANE_HARNESS)($gp)
     /* 130D3C 00230BBC 52008314 */  bne        $a0, $v1, .L00230D08
     /* 130D40 00230BC0 00000000 */   nop
     /* 130D44 00230BC4 00000000 */  nop
@@ -1336,7 +1336,7 @@ glabel PreRender__7CEntityFv
     /* 130E80 00230D00 00000000 */   nop
     /* 130E84 00230D04 00000000 */  nop
   .L00230D08:
-    /* 130E88 00230D08 A0C58397 */  lhu        $v1, %gp_rel(D_00667790)($gp)
+    /* 130E88 00230D08 A0C58397 */  lhu        $v1, %gp_rel(miBonyrdwindsock)($gp)
     /* 130E8C 00230D0C 04008314 */  bne        $a0, $v1, .L00230D20
     /* 130E90 00230D10 00000000 */   nop
     /* 130E94 00230D14 10C4080C */  jal        BuildWindSockMatrix__7CEntityFv

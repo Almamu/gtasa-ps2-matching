@@ -70,7 +70,7 @@ glabel func_00243370
     /* 1435C8 00243448 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 1435CC 0024344C E6004014 */  bnez       $v0, .L002437E8
     /* 1435D0 00243450 00000000 */   nop
-    /* 1435D4 00243454 20C20A0C */  jal        func_002B0880
+    /* 1435D4 00243454 20C20A0C */  jal        SetRecipNearClip__9CSprite2dFv
     /* 1435D8 00243458 00000000 */   nop
     /* 1435DC 0024345C 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 1435E0 00243460 00000000 */   nop
@@ -88,7 +88,7 @@ glabel func_00243370
     /* 143610 00243490 00000000 */   nop
     /* 143614 00243494 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143618 00243498 00000000 */   nop
-    /* 14361C 0024349C B07B040C */  jal        func_0011EEC0
+    /* 14361C 0024349C B07B040C */  jal        Update__10CCollisionFv
     /* 143620 002434A0 00000000 */   nop
     /* 143624 002434A4 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143628 002434A8 1D000424 */   addiu     $a0, $zero, 0x1D

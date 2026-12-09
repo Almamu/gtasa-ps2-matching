@@ -9,7 +9,7 @@ nonmatching __vt__27CTaskComplexDestroyCarMelee
 dlabel __vt__27CTaskComplexDestroyCarMelee
     /* 55EE20 0065ECA0 00000000 */ .word 0x00000000
     /* 55EE24 0065ECA4 00000000 */ .word 0x00000000
-    /* 55EE28 0065ECA8 70344100 */ .word func_00413470
+    /* 55EE28 0065ECA8 70344100 */ .word __dt__27CTaskComplexDestroyCarMeleeFv
     /* 55EE2C 0065ECAC 10714100 */ .word func_00417110
     /* 55EE30 0065ECB0 70B02B00 */ .word func_002BB070
     /* 55EE34 0065ECB4 80B02B00 */ .word func_002BB080

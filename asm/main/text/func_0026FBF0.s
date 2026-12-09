@@ -165,7 +165,7 @@ glabel func_0026FBF0
     /* 16FFB0 0026FE30 2D202002 */   daddu     $a0, $s1, $zero
     /* 16FFB4 0026FE34 36004014 */  bnez       $v0, .L0026FF10
     /* 16FFB8 0026FE38 2D202002 */   daddu     $a0, $s1, $zero
-    /* 16FFBC 0026FE3C 38C0090C */  jal        func_002700E0
+    /* 16FFBC 0026FE3C 38C0090C */  jal        RenderOneNonRoad__9CRendererFP7CEntity
     /* 16FFC0 0026FE40 00000000 */   nop
     /* 16FFC4 0026FE44 32000010 */  b          .L0026FF10
     /* 16FFC8 0026FE48 00000000 */   nop
@@ -214,13 +214,13 @@ glabel func_0026FBF0
     /* 170068 0026FEE8 2D202002 */   daddu     $a0, $s1, $zero
     /* 17006C 0026FEEC 08004014 */  bnez       $v0, .L0026FF10
     /* 170070 0026FEF0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 170074 0026FEF4 38C0090C */  jal        func_002700E0
+    /* 170074 0026FEF4 38C0090C */  jal        RenderOneNonRoad__9CRendererFP7CEntity
     /* 170078 0026FEF8 00000000 */   nop
     /* 17007C 0026FEFC 04000010 */  b          .L0026FF10
     /* 170080 0026FF00 00000000 */   nop
     /* 170084 0026FF04 00000000 */  nop
   .L0026FF08:
-    /* 170088 0026FF08 38C0090C */  jal        func_002700E0
+    /* 170088 0026FF08 38C0090C */  jal        RenderOneNonRoad__9CRendererFP7CEntity
     /* 17008C 0026FF0C 2D202002 */   daddu     $a0, $s1, $zero
   .L0026FF10:
     /* 170090 0026FF10 01005226 */  addiu      $s2, $s2, 0x1
@@ -247,7 +247,7 @@ glabel func_0026FBF0
     /* 1700DC 0026FF5C 80181000 */  sll        $v1, $s0, 2
     /* 1700E0 0026FF60 804C4224 */  addiu      $v0, $v0, %lo(ms_aVisibleLodPtrs__9CRenderer)
     /* 1700E4 0026FF64 21104300 */  addu       $v0, $v0, $v1
-    /* 1700E8 0026FF68 38C0090C */  jal        func_002700E0
+    /* 1700E8 0026FF68 38C0090C */  jal        RenderOneNonRoad__9CRendererFP7CEntity
     /* 1700EC 0026FF6C 0000448C */   lw        $a0, 0x0($v0)
     /* 1700F0 0026FF70 01001026 */  addiu      $s0, $s0, 0x1
     /* 1700F4 0026FF74 00000000 */  nop

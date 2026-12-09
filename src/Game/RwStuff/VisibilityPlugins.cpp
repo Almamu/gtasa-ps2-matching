@@ -995,7 +995,9 @@ void CVisibilityPlugins::SetClumpModelInfo(RpClump *pClump, CClumpModelInfo *pMo
 {
     SetFrameHierarchyId(RpClumpGetFrame(pClump), (s_native)pModelInfo);
 
-    if (pModelInfo->GetModelType() == MI_TYPE_VEHICLE)
+    switch (pModelInfo->GetModelType())  // a one-case switch on the PS2 (2920d0)
+    {
+    case MI_TYPE_VEHICLE:
     {
         int32 type = ((CVehicleModelInfo *)pModelInfo)->GetVehicleClass();
 
@@ -1003,6 +1005,8 @@ void CVisibilityPlugins::SetClumpModelInfo(RpClump *pClump, CClumpModelInfo *pMo
             CLUMPPLG(pClump, m_visibilityCB) = VehicleVisibilityCB_BigVehicle;
         else
             CLUMPPLG(pClump, m_visibilityCB) = VehicleVisibilityCB;
+        break;
+    }
     }
 }
 

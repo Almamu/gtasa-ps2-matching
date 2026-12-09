@@ -83,11 +83,11 @@ glabel func_00658B60
     /* 558DF4 00658C74 1859150C */  jal        __construct_array
     /* 558DF8 00658C78 80000824 */   addiu     $t0, $zero, 0x80
     /* 558DFC 00658C7C 7000043C */  lui        $a0, %hi(ScriptSprites__11CTheScripts)
-    /* 558E00 00658C80 2B00053C */  lui        $a1, %hi(func_002B07D0)
-    /* 558E04 00658C84 2B00063C */  lui        $a2, %hi(func_002B07E0)
+    /* 558E00 00658C80 2B00053C */  lui        $a1, %hi(__ct__9CSprite2dFv)
+    /* 558E04 00658C84 2B00063C */  lui        $a2, %hi(__dt__9CSprite2dFv)
     /* 558E08 00658C88 E0CC8424 */  addiu      $a0, $a0, %lo(ScriptSprites__11CTheScripts)
-    /* 558E0C 00658C8C D007A524 */  addiu      $a1, $a1, %lo(func_002B07D0)
-    /* 558E10 00658C90 E007C624 */  addiu      $a2, $a2, %lo(func_002B07E0)
+    /* 558E0C 00658C8C D007A524 */  addiu      $a1, $a1, %lo(__ct__9CSprite2dFv)
+    /* 558E10 00658C90 E007C624 */  addiu      $a2, $a2, %lo(__dt__9CSprite2dFv)
     /* 558E14 00658C94 04000724 */  addiu      $a3, $zero, 0x4
     /* 558E18 00658C98 1859150C */  jal        __construct_array
     /* 558E1C 00658C9C 80000824 */   addiu     $t0, $zero, 0x80

@@ -9,7 +9,7 @@ nonmatching __vt__23CTaskSimpleSlideToCoord
 dlabel __vt__23CTaskSimpleSlideToCoord
     /* 561180 00661000 00000000 */ .word 0x00000000
     /* 561184 00661004 00000000 */ .word 0x00000000
-    /* 561188 00661008 A0CE4500 */ .word func_0045CEA0
+    /* 561188 00661008 A0CE4500 */ .word __dt__23CTaskSimpleSlideToCoordFv
     /* 56118C 0066100C C0D84500 */ .word func_0045D8C0
     /* 561190 00661010 90FA1F00 */ .word func_001FFA90
     /* 561194 00661014 A0FA1F00 */ .word func_001FFAA0

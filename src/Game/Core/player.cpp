@@ -881,6 +881,8 @@ CPlayerPedData::~CPlayerPedData()
         delete m_pClothes;
 }
 
+// The PS2 sets the flags in another order (265d60): the free aiming one ahead of the adrenaline's, the target's and
+// bCanBeDamaged after the gang size limit, m_bRenderWeapon after the weapon change ones
 void CPlayerPedData::SetInitialState()
 {
     m_ArrestingOfficer = NULL;
@@ -889,18 +891,19 @@ void CPlayerPedData::SetInitialState()
     m_nChosenWeapon = 0;
     m_nStandStillTimer = 0;
     m_bStoppedMoving = false;
-    m_bAdrenaline = false;
     m_nCarDangerCounter = 0;
     m_pDangerCar = NULL;
-    m_bHaveTargetSelected = false;
     m_nHitAnimDelayTimer = 0;
     m_fAttackButtonCounter = 0.0f;
     m_bFreeAiming = false;
+    m_bAdrenaline = false;
     m_AdrenalineEndTime = 0;
     m_nDrunkenness = 0;
     m_bFadeDrunkenness = false;
     m_nDrugLevel = 0;
     m_nScriptLimitToGangSize = 99;
+    m_bHaveTargetSelected = false;
+    bCanBeDamaged = true;
     m_fFPSMoveHeading = 0.0f;
     m_fLookPitch = 0.0f;
     m_fSkateBoardSpeed = 0.0f;
@@ -913,12 +916,11 @@ void CPlayerPedData::SetInitialState()
     m_bPlayerSprintDisabled = false;
     m_bDontAllowWeaponChange = false;
     m_bInVehicleDontAllowWeaponChange = false;
+    m_bRenderWeapon = true;
     m_bForceInteriorLighting = false;
     m_DPadDownPressedInMilliseconds = 0;
     m_DPadUpPressedInMilliseconds = 0;
     m_JustBeenSnacking = false;
-    bCanBeDamaged = true;
-    m_bRenderWeapon = true;
     m_playersGangActive = true;
     m_wetness = 0;
     m_fSprintEnergy = CStats::GetFatAndMuscleModifier(STAT_MODIFIER_SPRINT_ENERGY);

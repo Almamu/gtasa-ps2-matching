@@ -20,7 +20,7 @@ glabel func_0045E1A0
     /* 35E33C 0045E1BC 6600023C */  lui        $v0, %hi(__vt__29CTaskComplexGoToPointShooting)
     /* 35E340 0045E1C0 2D280000 */  daddu      $a1, $zero, $zero
     /* 35E344 0045E1C4 B0144224 */  addiu      $v0, $v0, %lo(__vt__29CTaskComplexGoToPointShooting)
-    /* 35E348 0045E1C8 6445110C */  jal        func_00451590
+    /* 35E348 0045E1C8 6445110C */  jal        __dt__27CTaskComplexGoToPointAimingFv
     /* 35E34C 0045E1CC 000022AE */   sw        $v0, 0x0($s1)
     /* 35E350 0045E1D0 3C141000 */  dsll32     $v0, $s0, 16
     /* 35E354 0045E1D4 3F140200 */  dsra32     $v0, $v0, 16

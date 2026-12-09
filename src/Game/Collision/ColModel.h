@@ -111,7 +111,7 @@ public:
     int32 GetNoOfColModelSections() { return m_useColModelSections ? ((int32 *)m_pTriangleArray)[-1] : 0; }
     const CColModelSection &GetColModelSection(int32 i)
     {
-        return ((const CColModelSection *)((int32 *)m_pTriangleArray - 1))[-1 - i];
+        return *((const CColModelSection *)((int32 *)m_pTriangleArray - 1) - (i + 1));
     }
 };
 

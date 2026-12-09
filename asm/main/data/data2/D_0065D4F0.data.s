@@ -26,7 +26,7 @@ dlabel __vt__9CQuadBike
     /* 55D6B0 0065D530 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55D6B4 0065D534 10811600 */ .word func_00168110
     /* 55D6B8 0065D538 00871600 */ .word func_00168700
-    /* 55D6BC 0065D53C F08A3D00 */ .word func_003D8AF0
+    /* 55D6BC 0065D53C F08A3D00 */ .word PreRender__9CQuadBikeFv
     /* 55D6C0 0065D540 10421500 */ .word func_00154210
     /* 55D6C4 0065D544 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D6C8 0065D548 10092700 */ .word RemoveLighting__8CVehicleFb

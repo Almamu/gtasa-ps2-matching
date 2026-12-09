@@ -30,22 +30,22 @@ glabel func_003AB6A0
     /* 2AB864 003AB6E4 00000000 */  nop
   jlabel .L003AB6E8
     /* 2AB868 003AB6E8 0D000010 */  b          .L003AB720
-    /* 2AB86C 003AB6EC 88C59197 */   lhu       $s1, %gp_rel(D_00667778)($gp)
+    /* 2AB86C 003AB6EC 88C59197 */   lhu       $s1, %gp_rel(MI_CRANE_MAGNET)($gp)
   jlabel .L003AB6F0
     /* 2AB870 003AB6F0 0B000010 */  b          .L003AB720
-    /* 2AB874 003AB6F4 84C59197 */   lhu       $s1, %gp_rel(D_00667774)($gp)
+    /* 2AB874 003AB6F4 84C59197 */   lhu       $s1, %gp_rel(MI_CRANE_HARNESS)($gp)
   jlabel .L003AB6F8
     /* 2AB878 003AB6F8 09000010 */  b          .L003AB720
-    /* 2AB87C 003AB6FC 88C59197 */   lhu       $s1, %gp_rel(D_00667778)($gp)
+    /* 2AB87C 003AB6FC 88C59197 */   lhu       $s1, %gp_rel(MI_CRANE_MAGNET)($gp)
   jlabel .L003AB700
     /* 2AB880 003AB700 07000010 */  b          .L003AB720
-    /* 2AB884 003AB704 88C59197 */   lhu       $s1, %gp_rel(D_00667778)($gp)
+    /* 2AB884 003AB704 88C59197 */   lhu       $s1, %gp_rel(MI_CRANE_MAGNET)($gp)
   jlabel .L003AB708
     /* 2AB888 003AB708 05000010 */  b          .L003AB720
-    /* 2AB88C 003AB70C A4C59197 */   lhu       $s1, %gp_rel(D_00667794)($gp)
+    /* 2AB88C 003AB70C A4C59197 */   lhu       $s1, %gp_rel(MI_WRECKING_BALL)($gp)
   jlabel .L003AB710
     /* 2AB890 003AB710 03000010 */  b          .L003AB720
-    /* 2AB894 003AB714 C4C59197 */   lhu       $s1, %gp_rel(D_006677B4)($gp)
+    /* 2AB894 003AB714 C4C59197 */   lhu       $s1, %gp_rel(MI_MINI_MAGNET)($gp)
   jlabel .L003AB718
     /* 2AB898 003AB718 31000010 */  b          .L003AB7E0
     /* 2AB89C 003AB71C 00000000 */   nop

@@ -558,7 +558,7 @@ glabel SphereCastVsCaches__10CCollisionFP10CColSphereP7CVectoriP14CColCacheEntry
     /* 2B2D8 0012B158 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 2B2DC 0012B15C F400A0E7 */   swc1      $f0, 0xF4($sp)
     /* 2B2E0 0012B160 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 2B2E4 0012B164 2482040C */  jal        func_00120890
+    /* 2B2E4 0012B164 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 2B2E8 0012B168 E000A527 */   addiu     $a1, $sp, 0xE0
     /* 2B2EC 0012B16C FF004230 */  andi       $v0, $v0, 0xFF
     /* 2B2F0 0012B170 03004010 */  beqz       $v0, .L0012B180

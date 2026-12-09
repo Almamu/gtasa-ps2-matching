@@ -57,7 +57,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CFFC 0065CE7C B0731500 */ .word func_001573B0
     /* 55D000 0065CE80 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55D004 0065CE84 20DD1300 */ .word func_0013DD20
-    /* 55D008 0065CE88 F0903C00 */ .word func_003C90F0
+    /* 55D008 0065CE88 F0903C00 */ .word SetupSuspensionLines__13CMonsterTruckFv
     /* 55D00C 0065CE8C 90481400 */ .word func_00144890
     /* 55D010 0065CE90 106A1500 */ .word Fix__11CAutomobileFv
     /* 55D014 0065CE94 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv

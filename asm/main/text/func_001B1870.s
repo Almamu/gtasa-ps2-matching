@@ -56,16 +56,16 @@ glabel func_001B1870
     /* B1A98 001B1918 93006014 */  bnez       $v1, .L001B1B68
     /* B1A9C 001B191C 00000000 */   nop
     /* B1AA0 001B1920 22004486 */  lh         $a0, 0x22($s2)
-    /* B1AA4 001B1924 88C58397 */  lhu        $v1, %gp_rel(D_00667778)($gp)
+    /* B1AA4 001B1924 88C58397 */  lhu        $v1, %gp_rel(MI_CRANE_MAGNET)($gp)
     /* B1AA8 001B1928 0B008310 */  beq        $a0, $v1, .L001B1958
     /* B1AAC 001B192C 00000000 */   nop
-    /* B1AB0 001B1930 84C58397 */  lhu        $v1, %gp_rel(D_00667774)($gp)
+    /* B1AB0 001B1930 84C58397 */  lhu        $v1, %gp_rel(MI_CRANE_HARNESS)($gp)
     /* B1AB4 001B1934 08008310 */  beq        $a0, $v1, .L001B1958
     /* B1AB8 001B1938 00000000 */   nop
-    /* B1ABC 001B193C C4C58397 */  lhu        $v1, %gp_rel(D_006677B4)($gp)
+    /* B1ABC 001B193C C4C58397 */  lhu        $v1, %gp_rel(MI_MINI_MAGNET)($gp)
     /* B1AC0 001B1940 05008310 */  beq        $a0, $v1, .L001B1958
     /* B1AC4 001B1944 00000000 */   nop
-    /* B1AC8 001B1948 A4C58397 */  lhu        $v1, %gp_rel(D_00667794)($gp)
+    /* B1AC8 001B1948 A4C58397 */  lhu        $v1, %gp_rel(MI_WRECKING_BALL)($gp)
     /* B1ACC 001B194C 04008314 */  bne        $a0, $v1, .L001B1960
     /* B1AD0 001B1950 00000000 */   nop
     /* B1AD4 001B1954 00000000 */  nop

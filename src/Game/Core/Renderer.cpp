@@ -1,4 +1,5 @@
 #pragma auto_inline on
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor in the frustum scans (RequestObjectsInFrustum, 273270)
 #include "Renderer.h"
 #include "Camera.h"
 #include "Clock.h"
@@ -327,16 +328,9 @@ void CRenderer::RenderEverythingBarRoads()
 
 void CRenderer::RenderFirstPersonVehicle()
 {
+    // the PS2 has no alpha test reference for the Uzi's drive-by (26ffcc)
     if (m_pFirstPersonVehicle)
     {
-        bool bDontDrawWindows = false;
-        CPlayerPed *pPlayer = CWorld::Players[0].pPed;
-        if (pPlayer->GetWeapon()->GetWeaponType() == WEAPONTYPE_MICRO_UZI)
-        {
-            bDontDrawWindows = true;
-            RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)80);
-        }
-
         RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
         RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
         RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
@@ -347,9 +341,6 @@ void CRenderer::RenderFirstPersonVehicle()
         RenderOneNonRoad(m_pFirstPersonVehicle);
 
         RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-
-        if (bDontDrawWindows == true)
-            RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
     }
 }
 
@@ -650,12 +641,7 @@ void CRenderer::ScanWorld()
     CWorld::AdvanceCurrentScanCode();
 
     if ((TheCamera.GetPosition() - oldCameraPosn).MagnitudeSqr() < 16.0f &&
-        // Accepted as the original's (PC-only brackets, class B, #3296, maintainer 2026-11-20; was FAKEMATCH #2661).
-        // DotProduct(TheCamera.m_cameraMatrix.GetForward(), oldCameraView) gives y, z, x; the original
-        // has z, x, y
-        (float)((TheCamera.m_cameraMatrix.GetForward().x * oldCameraView.x +
-                 TheCamera.m_cameraMatrix.GetForward().z * oldCameraView.z) +
-                TheCamera.m_cameraMatrix.GetForward().y * oldCameraView.y) > 0.98f)
+        DotProduct(TheCamera.m_cameraMatrix.GetForward(), oldCameraView) > 0.98f)  // plain on the PS2 (270cb4)
         gbCameraStill = true;
     else
         gbCameraStill = false;
@@ -1052,8 +1038,9 @@ CRenderer::VisibilityState CRenderer::SetupBigBuildingVisibility(CEntity *pEntit
 // libGTASA inlines this everywhere; its abstract DIE is flat, pSector declared first (1973) and pRSector next (1974),
 // with GetRepeatSector inlined from 1976 and GetSector from 1989, inside the test's arm (1986:18, body rows 1990:16 one
 // tab deeper). An r15c splice of this form into Android's file gives the same scopes and depths. ppPtrList's line is
-// 1980; whether it is initialised there has no row
-void CRenderer::ConstructPtrList(Int32 BlockX, Int32 BlockY)
+// 1980; whether it is initialised there has no row. Inline on the PS2, which has no copy of its own and stores the
+// lists one after another (ScanSectorList, 272898)
+inline void CRenderer::ConstructPtrList(Int32 BlockX, Int32 BlockY)
 {
     CSector *pSector;
     CRepeatSector *pRSector;
@@ -1065,19 +1052,19 @@ void CRenderer::ConstructPtrList(Int32 BlockX, Int32 BlockY)
     if (BlockX >= 0 && BlockY >= 0 && BlockX < NUM_SECTORS_X && BlockY < NUM_SECTORS_Y)
     {
         pSector = &CWorld::GetSector(BlockX, BlockY);
-        ppPtrList[0] = &pSector->GetOverlapBuildingPtrList();
-        ppPtrList[1] = &pRSector->GetOverlapObjectPtrList();
-        ppPtrList[2] = &pRSector->GetOverlapVehiclePtrList();
-        ppPtrList[3] = &pRSector->GetOverlapPedPtrList();
-        ppPtrList[4] = &pSector->GetOverlapDummyPtrList();
+        *ppPtrList++ = &pSector->GetOverlapBuildingPtrList();
+        *ppPtrList++ = &pRSector->GetOverlapObjectPtrList();
+        *ppPtrList++ = &pRSector->GetOverlapVehiclePtrList();
+        *ppPtrList++ = &pRSector->GetOverlapPedPtrList();
+        *ppPtrList = &pSector->GetOverlapDummyPtrList();
     }
     else
     {
-        ppPtrList[0] = NULL;
-        ppPtrList[1] = &pRSector->GetOverlapObjectPtrList();
-        ppPtrList[2] = &pRSector->GetOverlapVehiclePtrList();
-        ppPtrList[3] = &pRSector->GetOverlapPedPtrList();
-        ppPtrList[4] = NULL;
+        *ppPtrList++ = NULL;
+        *ppPtrList++ = &pRSector->GetOverlapObjectPtrList();
+        *ppPtrList++ = &pRSector->GetOverlapVehiclePtrList();
+        *ppPtrList++ = &pRSector->GetOverlapPedPtrList();
+        *ppPtrList = NULL;
     }
 }
 
@@ -1102,7 +1089,7 @@ void CRenderer::ScanSectorList(Int32 BlockX, Int32 BlockY)
     else
     {
         float angle = CMaths::ATan2(-diffX, diffY) - ms_fCameraHeading;
-        if (CMaths::Abs(CGeneral::LimitRadianAngle(angle)) < 0.36f)
+        if (CMaths::Abs(angle) < 0.36f)  // not limited to a half turn on the PS2 (2727a0)
             bPrioritySector = true;
     }
 
@@ -1130,13 +1117,12 @@ void CRenderer::ScanSectorList(Int32 BlockX, Int32 BlockY)
                 case ENTITY_STREAM_MODEL:
                     if (!CStreaming::IsStreamingDisabled() && pEntity->GetIsOnScreen() && !ms_bInTheSky)
                     {
-                        bool bPriorityEntity = false;
-                        if (CStreaming::HasModelLoaded(pEntity->GetModelIndex()))
-                            bPriorityEntity = bPrioritySector;
-                        else
+                        // the sector's priority unless an unloaded model is occluded (2729e0)
+                        bool bPriorityEntity = bPrioritySector;
+                        if (!CStreaming::HasModelLoaded(pEntity->GetModelIndex()))
                         {
-                            if (pEntity->IsEntityOccluded() == false)
-                                bPriorityEntity = bPrioritySector;
+                            if (pEntity->IsEntityOccluded())
+                                bPriorityEntity = false;
                             if (bPriorityEntity)
                                 m_loadingPriority = true;
                         }
@@ -1166,7 +1152,8 @@ void CRenderer::ScanSectorList(Int32 BlockX, Int32 BlockY)
                             {
                                 if (ms_nNoOfInVisibleEntities < MAX_INVISIBLE_ENTITY_PTRS - 1)
                                 {
-                                    ms_aInVisibleEntityPtrs[ms_nNoOfInVisibleEntities] = pEntity;
+                                    *(CEntity **)((uint32)&ms_aInVisibleEntityPtrs[ms_nNoOfInVisibleEntities] |
+                                                  0x30000000) = pEntity;  // uncached accelerated (272bfc)
                                     ms_nNoOfInVisibleEntities++;
                                 }
                             }
@@ -1202,7 +1189,7 @@ void CRenderer::ScanBigBuildingList(Int32 BlockX, Int32 BlockY)
         else
         {
             float angle = CMaths::ATan2(-diffX, diffY) - ms_fCameraHeading;
-            if (CMaths::Abs(CGeneral::LimitRadianAngle(angle)) <= 0.7f)
+            if (CMaths::Abs(angle) <= 0.7f)  // not limited to a half turn on the PS2 (272d30)
                 bPrioritySector = true;
         }
 
@@ -1259,7 +1246,8 @@ void CRenderer::ScanPtrList_RequestModels(CPtrList &ptrList)
         if (pEntity->GetScanCode() != CWorld::GetCurrentScanCode())
         {
             pEntity->SetScanCode(CWorld::GetCurrentScanCode());
-            if (ShouldModelBeStreamed(pEntity, ms_vecCameraPosition, ms_fFarClipPlane))
+            // passed as an RwV3d, a CVector copy of it made for the call on the PS2 (272f68)
+            if (ShouldModelBeStreamed(pEntity, (const RwV3d &)ms_vecCameraPosition, ms_fFarClipPlane))
                 CStreaming::RequestModel(pEntity->GetModelIndex(), gStreamingFlags);
         }
     }
@@ -1306,13 +1294,13 @@ void CRenderer::RequestObjectsInFrustum(RwMatrix *pMatrix, int32 flags)
 
     if (pMatrix->at.z <= 0.0f)
     {
-        *(CVector *)&frustumPoints[5] = CVector(frustumPoints[1]) * SECTOR_SCAN_DIST / farPlane;
-        *(CVector *)&frustumPoints[6] = CVector(frustumPoints[2]) * SECTOR_SCAN_DIST / farPlane;
+        frustumPoints[5] = CVector(frustumPoints[1]) * SECTOR_SCAN_DIST / farPlane;
+        frustumPoints[6] = CVector(frustumPoints[2]) * SECTOR_SCAN_DIST / farPlane;
     }
     else
     {
-        *(CVector *)&frustumPoints[5] = CVector(frustumPoints[4]) * SECTOR_SCAN_DIST / farPlane;
-        *(CVector *)&frustumPoints[6] = CVector(frustumPoints[3]) * SECTOR_SCAN_DIST / farPlane;
+        frustumPoints[5] = CVector(frustumPoints[4]) * SECTOR_SCAN_DIST / farPlane;
+        frustumPoints[6] = CVector(frustumPoints[3]) * SECTOR_SCAN_DIST / farPlane;
     }
 
     RwV3dTransformPoints(frustumPoints, frustumPoints, NUM_FRUSTUM_POINTS, pMatrix);
@@ -1577,6 +1565,13 @@ void CRenderer::ProcessLodRenderLists()
                 pDoRenderList->pEntity = NULL;
             }
         }
+        pDoRenderList++;
+    }
+
+    // the PS2 walks the list once more here with nothing left to do for each entry (273fc0)
+    pDoRenderList = GetLodRenderListBase();
+    while (pDoRenderList != ms_pLodRenderList)
+    {
         pDoRenderList++;
     }
 

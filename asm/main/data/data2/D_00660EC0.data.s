@@ -21,7 +21,7 @@ dlabel __vt__23CTaskComplexWanderMedic
     /* 56106C 00660EEC B0614500 */ .word CreateFirstSubTask__18CTaskComplexWanderFP4CPed
     /* 561070 00660EF0 A0684500 */ .word ControlSubTask__18CTaskComplexWanderFP4CPed
     /* 561074 00660EF4 40F24400 */ .word func_0044F240
-    /* 561078 00660EF8 50F24400 */ .word func_0044F250
+    /* 561078 00660EF8 50F24400 */ .word ScanForEffects__26CTaskComplexWanderStandardFP4CPed
     /* 56107C 00660EFC 206F4500 */ .word UpdateDir__18CTaskComplexWanderFPC4CPed
     /* 561080 00660F00 20714500 */ .word UpdatePathNodes__18CTaskComplexWanderFPC4CPedUcR12CNodeAddressR12CNodeAddressRUc
     /* 561084 00660F04 00000000 */ .word 0x00000000

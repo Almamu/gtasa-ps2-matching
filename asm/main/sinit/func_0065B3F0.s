@@ -11,11 +11,11 @@ nonmatching func_0065B3F0, 0x24
 
 glabel func_0065B3F0
     /* 55B570 0065B3F0 8900043C */  lui        $a0, %hi(D_0088D180)
-    /* 55B574 0065B3F4 2B00053C */  lui        $a1, %hi(func_002B07D0)
-    /* 55B578 0065B3F8 2B00063C */  lui        $a2, %hi(func_002B07E0)
+    /* 55B574 0065B3F4 2B00053C */  lui        $a1, %hi(__ct__9CSprite2dFv)
+    /* 55B578 0065B3F8 2B00063C */  lui        $a2, %hi(__dt__9CSprite2dFv)
     /* 55B57C 0065B3FC 80D18424 */  addiu      $a0, $a0, %lo(D_0088D180)
-    /* 55B580 0065B400 D007A524 */  addiu      $a1, $a1, %lo(func_002B07D0)
-    /* 55B584 0065B404 E007C624 */  addiu      $a2, $a2, %lo(func_002B07E0)
+    /* 55B580 0065B400 D007A524 */  addiu      $a1, $a1, %lo(__ct__9CSprite2dFv)
+    /* 55B584 0065B404 E007C624 */  addiu      $a2, $a2, %lo(__dt__9CSprite2dFv)
     /* 55B588 0065B408 04000724 */  addiu      $a3, $zero, 0x4
     /* 55B58C 0065B40C 18591508 */  j          __construct_array
     /* 55B590 0065B410 07000824 */   addiu     $t0, $zero, 0x7

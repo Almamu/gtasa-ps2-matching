@@ -111,7 +111,7 @@ glabel ProcessVerticalLine__10CCollisionFRC8CColLineRC7CMatrixR9CColModelR9CColP
     /* 23034 00122EB4 00000000 */  nop
   .L00122EB8:
     /* 23038 00122EB8 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 2303C 00122EBC 2482040C */  jal        func_00120890
+    /* 2303C 00122EBC 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 23040 00122EC0 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 23044 00122EC4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 23048 00122EC8 07004014 */  bnez       $v0, .L00122EE8
@@ -184,7 +184,7 @@ glabel ProcessVerticalLine__10CCollisionFRC8CColLineRC7CMatrixR9CColModelR9CColP
     /* 2313C 00122FBC 80100200 */  sll        $v0, $v0, 2
     /* 23140 00122FC0 FCFFA324 */  addiu      $v1, $a1, -0x4
     /* 23144 00122FC4 23B06200 */  subu       $s6, $v1, $v0
-    /* 23148 00122FC8 2482040C */  jal        func_00120890
+    /* 23148 00122FC8 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 2314C 00122FCC 2D28C002 */   daddu     $a1, $s6, $zero
     /* 23150 00122FD0 FF004230 */  andi       $v0, $v0, 0xFF
     /* 23154 00122FD4 0A004010 */  beqz       $v0, .L00123000

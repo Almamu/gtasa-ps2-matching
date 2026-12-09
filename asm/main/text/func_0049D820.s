@@ -1647,7 +1647,7 @@ glabel func_0049D820
     /* 39F158 0049EFD8 B9040010 */  b          .L004A02C0
     /* 39F15C 0049EFDC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049EFE0
-    /* 39F160 0049EFE0 C0E30A0C */  jal        func_002B8F00
+    /* 39F160 0049EFE0 C0E30A0C */  jal        ReleaseMissionTrains__6CTrainFv
     /* 39F164 0049EFE4 00000000 */   nop
     /* 39F168 0049EFE8 B5040010 */  b          .L004A02C0
     /* 39F16C 0049EFEC 2D100000 */   daddu     $v0, $zero, $zero

@@ -100,7 +100,7 @@ void CTrailer::SetupSuspensionLines()
         posn.z += pHandling->fSuspensionUpperLimit;
         pColData->m_pLineArray[i].m_vecStart = posn;
 
-        posn.z += pHandling->fSuspensionLowerLimit - pHandling->fSuspensionUpperLimit - pModelInfo->m_wheelScale * 0.5f;
+        posn.z += -pHandling->fSuspensionUpperLimit + pHandling->fSuspensionLowerLimit - pModelInfo->GetWheelScale(true) * 0.5f;
         pColData->m_pLineArray[i].m_vecEnd = posn;
 
         m_fSuspensionLength[i] = pHandling->fSuspensionUpperLimit - pHandling->fSuspensionLowerLimit;
@@ -114,9 +114,9 @@ void CTrailer::SetupSuspensionLines()
 
     float fMaxDist = MAX(colModel.GetBoundBox().m_vecMin.Magnitude(), colModel.GetBoundBox().m_vecMax.Magnitude());
 
-    if (colModel.GetBoundRadius() < fMaxDist)
+    if (colModel.GetBoundSphere().m_fRadius < fMaxDist)
     {
-        colModel.SetBoundRadius(fMaxDist);
+        colModel.GetBoundSphere().m_fRadius = fMaxDist;
     }
 
     if (m_aCarNodes[CAR_MISC_A])
@@ -151,14 +151,14 @@ void CTrailer::SetupSuspensionLines()
     }
 
     posn.x = colModel.GetBoundBox().m_vecMin.x;
-    posn.z = colModel.GetBoundBox().m_vecMax.z;
+    posn.z = colModel.GetBoundBoxMax().z;
     pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecStart = posn;
 
     posn.z = colModel.GetBoundBox().m_vecMin.z;
     pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecEnd = posn;
 
     posn.x = -1.0f * posn.x;
-    posn.z = colModel.GetBoundBox().m_vecMax.z;
+    posn.z = colModel.GetBoundBoxMax().z;
     pColData->m_pLineArray[TRAILER_SUPPORT_LINE_RIGHT].m_vecStart = posn;
 
     posn.z = colModel.GetBoundBox().m_vecMin.z;
@@ -170,22 +170,25 @@ void CTrailer::SetupSuspensionLines()
     float fFracOnWheels =
         CMaths::Abs((pColData->m_pLineArray[0].m_vecStart.y + pColData->m_pLineArray[1].m_vecStart.y)) * 0.5f;
     fFracOnWheels = CMaths::Abs(pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecStart.y) /
-                    (CMaths::Abs(pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecStart.y) + fFracOnWheels);
+                    (fFracOnWheels + CMaths::Abs(pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecStart.y));
 
-    m_fHeightAboveRoad = fLength * (1.0f - fFracOnWheels / (pHandling->fSuspensionForce * 4.0f)) +
-                         (pModelInfo->m_wheelScale * 0.5f - fStart);
+    // worked out as CAutomobile::SetupSuspensionLines does, the start negated (3d9450), and fLength reused for the
+    // supports' length (3d94c4)
+    fLength *= 1.0f - fFracOnWheels / (4.0f * pHandling->fSuspensionForce);
+    m_fHeightAboveRoad = -fStart + fLength + pModelInfo->GetWheelScale(true) * 0.5f;
 
     m_fRearHeightAboveRoad = m_fHeightAboveRoad;
 
-    fStart = pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecStart.z;
+    fLength = pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecStart.z + m_fHeightAboveRoad;
+    fLength /= 1.0f - (1.0f - fFracOnWheels) / (2.0f * m_fTrailerSuspensionForce);
     pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecEnd.z =
-        fStart - (fStart + m_fHeightAboveRoad) / (1.0f - (1.0f - fFracOnWheels) / (m_fTrailerSuspensionForce * 2.0f));
+        pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecStart.z - fLength;
     pColData->m_pLineArray[TRAILER_SUPPORT_LINE_RIGHT].m_vecEnd.z =
         pColData->m_pLineArray[TRAILER_SUPPORT_LINE_LEFT].m_vecEnd.z;
 
     for (i = 0; i < MAX_WHEELS; i++)
     {
-        m_aWheelSuspensionHeights[i] = pModelInfo->m_wheelScale * 0.5f - m_fHeightAboveRoad;
+        m_aWheelSuspensionHeights[i] = -m_fHeightAboveRoad + 0.5f * pModelInfo->m_wheelScale;
     }
 }
 

@@ -789,11 +789,11 @@ void CAnimManager::LoadAnimFile(RwStream *pStream, bool bLoadCompressed,
         pAnim->SetCompressed(bLoadThisAnimCompressed);
         pAnim->SetRunCompressed(false);
 
-        animSize = 0;
         size += RwStreamRead(pStream, &dganblock, sizeof(IFFBlockHeader));
 
         ROUNDSIZE(dganblock.size);
 
+        animSize = 0;  // after the dgan block on the PS2 (1093c0, in the next read's delay slot)
         animSize += RwStreamRead(pStream, &block, sizeof(IFFBlockHeader));
 
         ROUNDSIZE(block.size);

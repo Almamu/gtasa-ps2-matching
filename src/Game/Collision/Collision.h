@@ -157,6 +157,8 @@ public:
     static void SortOutCollisionAfterLoad();
     static bool IsStoredPolyStillValidVerticalLine(const CVector &vecStart, float zEnd, CColPoint &colPoint,
                                                    CStoredCollPoly *pStoredPoly);
+    static bool TestLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
+                                  bool bSeeThroughStuff, bool bShootThroughStuff);  // real name unknown
     static bool TestLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, bool bSeeThroughStuff,
                                 bool bShootThroughStuff);
     static bool ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,

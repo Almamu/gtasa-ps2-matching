@@ -749,7 +749,7 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 30E64 00130CE4 00000000 */   nop
     /* 30E68 00130CE8 04004010 */  beqz       $v0, .L00130CFC
     /* 30E6C 00130CEC 00000000 */   nop
-    /* 30E70 00130CF0 E0C58597 */  lhu        $a1, %gp_rel(D_006677D0)($gp)
+    /* 30E70 00130CF0 E0C58597 */  lhu        $a1, %gp_rel(MI_FLARE)($gp)
     /* 30E74 00130CF4 84D9060C */  jal        func_001B6610
     /* 30E78 00130CF8 2D204000 */   daddu     $a0, $v0, $zero
   .L00130CFC:

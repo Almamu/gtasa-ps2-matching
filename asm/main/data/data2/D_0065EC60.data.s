@@ -9,7 +9,7 @@ nonmatching __vt__27CTaskComplexDestroyCarArmed
 dlabel __vt__27CTaskComplexDestroyCarArmed
     /* 55EDE0 0065EC60 00000000 */ .word 0x00000000
     /* 55EDE4 0065EC64 00000000 */ .word 0x00000000
-    /* 55EDE8 0065EC68 D0404100 */ .word func_004140D0
+    /* 55EDE8 0065EC68 D0404100 */ .word __dt__27CTaskComplexDestroyCarArmedFv
     /* 55EDEC 0065EC6C B0704100 */ .word Clone__27CTaskComplexDestroyCarArmedCFv
     /* 55EDF0 0065EC70 70B02B00 */ .word func_002BB070
     /* 55EDF4 0065EC74 80B02B00 */ .word func_002BB080

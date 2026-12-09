@@ -44,7 +44,7 @@ glabel func_0026F580
     /* 16F770 0026F5F0 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 16F774 0026F5F4 B0B482AF */  sw         $v0, %gp_rel(ms_lowLodDistScale__9CRenderer)($gp)
     /* 16F778 0026F5F8 4C90090C */  jal        FindPlayerPed__Fi
-    /* 16F77C 0026F5FC C40880A3 */   sb        $zero, %gp_rel(D_0066BAB4)($gp)
+    /* 16F77C 0026F5FC C40880A3 */   sb        $zero, %gp_rel(ms_bInTheSky__9CRenderer)($gp)
     /* 16F780 0026F600 2D804000 */  daddu      $s0, $v0, $zero
     /* 16F784 0026F604 54000012 */  beqz       $s0, .L0026F758
     /* 16F788 0026F608 00000000 */   nop
@@ -100,7 +100,7 @@ glabel func_0026F580
     /* 16F840 0026F6C0 03004010 */  beqz       $v0, .L0026F6D0
     /* 16F844 0026F6C4 00000000 */   nop
     /* 16F848 0026F6C8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 16F84C 0026F6CC C40882A3 */  sb         $v0, %gp_rel(D_0066BAB4)($gp)
+    /* 16F84C 0026F6CC C40882A3 */  sb         $v0, %gp_rel(ms_bInTheSky__9CRenderer)($gp)
   .L0026F6D0:
     /* 16F850 0026F6D0 7000013C */  lui        $at, %hi(D_006FE644)
     /* 16F854 0026F6D4 44E6228C */  lw         $v0, %lo(D_006FE644)($at)
@@ -153,9 +153,9 @@ glabel func_0026F580
     /* 16F900 0026F780 C03C8424 */  addiu      $a0, $a0, %lo(ms_aVisibleEntityPtrs__9CRenderer)
     /* 16F904 0026F784 66F0140C */  jal        func_0053C198
     /* 16F908 0026F788 604CA524 */   addiu     $a1, $a1, %lo(D_00704C60)
-    /* 16F90C 0026F78C 7000043C */  lui        $a0, %hi(D_00705D40)
+    /* 16F90C 0026F78C 7000043C */  lui        $a0, %hi(ms_aInVisibleEntityPtrs__9CRenderer)
     /* 16F910 0026F790 7000053C */  lui        $a1, %hi(D_00705F98)
-    /* 16F914 0026F794 405D8424 */  addiu      $a0, $a0, %lo(D_00705D40)
+    /* 16F914 0026F794 405D8424 */  addiu      $a0, $a0, %lo(ms_aInVisibleEntityPtrs__9CRenderer)
     /* 16F918 0026F798 66F0140C */  jal        func_0053C198
     /* 16F91C 0026F79C 985FA524 */   addiu     $a1, $a1, %lo(D_00705F98)
     /* 16F920 0026F7A0 7000013C */  lui        $at, %hi(D_006FE644)
@@ -163,7 +163,7 @@ glabel func_0026F580
     /* 16F928 0026F7A8 44E6228C */  lw         $v0, %lo(D_006FE644)($at)
     /* 16F92C 0026F7AC B40880AF */  sw         $zero, %gp_rel(ms_nNoOfVisibleLods__9CRenderer)($gp)
     /* 16F930 0026F7B0 03004010 */  beqz       $v0, .L0026F7C0
-    /* 16F934 0026F7B4 B80880AF */   sw        $zero, %gp_rel(D_0066BAA8)($gp)
+    /* 16F934 0026F7B4 B80880AF */   sw        $zero, %gp_rel(ms_nNoOfInVisibleEntities__9CRenderer)($gp)
     /* 16F938 0026F7B8 03000010 */  b          .L0026F7C8
     /* 16F93C 0026F7BC 30004324 */   addiu     $v1, $v0, 0x30
   .L0026F7C0:
@@ -198,13 +198,13 @@ glabel func_0026F580
   .L0026F828:
     /* 16F9A8 0026F828 7000013C */  lui        $at, %hi(D_006FEF84)
     /* 16F9AC 0026F82C 84EF228C */  lw         $v0, %lo(D_006FEF84)($at)
-    /* 16F9B0 0026F830 A80880E7 */  swc1       $f0, %gp_rel(D_0066BA98)($gp)
+    /* 16F9B0 0026F830 A80880E7 */  swc1       $f0, %gp_rel(ms_fCameraHeading__9CRenderer)($gp)
     /* 16F9B4 0026F834 840040C4 */  lwc1       $f0, 0x84($v0)
     /* 16F9B8 0026F838 70CF090C */  jal        ResetLodRenderLists__9CRendererFv
     /* 16F9BC 0026F83C AC0880E7 */   swc1      $f0, %gp_rel(ms_fFarClipPlane__9CRenderer)($gp)
-    /* 16F9C0 0026F840 BCC2090C */  jal        func_00270AF0
+    /* 16F9C0 0026F840 BCC2090C */  jal        ScanWorld__9CRendererFv
     /* 16F9C4 0026F844 00000000 */   nop
-    /* 16F9C8 0026F848 80CF090C */  jal        func_00273E00
+    /* 16F9C8 0026F848 80CF090C */  jal        ProcessLodRenderLists__9CRendererFv
     /* 16F9CC 0026F84C 00000000 */   nop
     /* 16F9D0 0026F850 30160B0C */  jal        StartRenderEntities__10CStreamingFv
     /* 16F9D4 0026F854 00000000 */   nop
