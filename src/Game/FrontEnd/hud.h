@@ -9,7 +9,7 @@ class CPed;
 
 // hud.cpp's: the help message box's width and PRINT_HELP_FOREVER_WITH_NUMBER's help message with a number in it (an
 // invented name)
-extern float textBoxWidth;
+extern UInt16 textBoxWidth;
 void SetHelpMessageWithNumber(char *pText, Int32 Number, bool bQuick, bool bPermanent);
 
 // CHud::Sprites' indices, from the DWARF: an anonymous enum in the original's hud.h (line 53)
@@ -67,6 +67,7 @@ typedef enum
 // a restarted item's timer (DrawFadeState's, the help box's) starts here, in ms, not at 0
 #define HUD_TIMER_RESTART 5  // real name unknown
 
+
 // The rest of the HUD on the 640 x 448 screen. Real names unknown for all of them: Android's HUD is the touch
 // widgets', which lay out on their own, and libGTASA's DWARF names none of these literals.
 // a big message's row (m_BigMessage) holds this many characters; the help and subtitle messages hold
@@ -81,13 +82,15 @@ typedef enum
 #define HUD_FLAMETHROWER_AMMO_SCALE 10  // real name unknown
 // the ammo count's and the trip skip text's font scale
 #define HUD_SMALL_TEXT_SCALE_X 0.3f  // real name unknown
-#define HUD_SMALL_TEXT_SCALE_Y 0.7f  // real name unknown
+#define HUD_SMALL_TEXT_SCALE_Y HUD_480_Y(0.7f)  // real name unknown
 // the weapon icon's left, as a part of the screen's width, to the left of HUD_PLAYERINFO_RIGHT_MARGIN
 #define HUD_WEAPON_ICON_SCREEN_PART 0.17343046f  // real name unknown
 
 // DrawVitalStats' window: its left (in pixels, unscaled), top (from the bottom), width and height, then the lines in it
 #define HUD_STATS_X 40.0f  // real name unknown
 #define HUD_STATS_Y 140.0f  // real name unknown
+// the PS2's window top: 298.67 (663d24), 320 scaled from 480 lines
+#define HUD_STATS_TOP HUD_480_Y(320.0f)  // real name unknown
 #define HUD_STATS_WIDTH 170.0f  // real name unknown
 #define HUD_STATS_HEIGHT 127.0f  // real name unknown
 #define HUD_STATS_WINDOW_ALPHA 190  // real name unknown
@@ -122,9 +125,9 @@ typedef enum
 
 // the zone name (printed up from the radar's bottom) and the vehicle name (at the radar's top), at the right
 #define HUD_ZONE_NAME_SCALE_X 1.2f  // real name unknown
-#define HUD_ZONE_NAME_SCALE_Y 1.9f  // real name unknown
+#define HUD_ZONE_NAME_SCALE_Y HUD_480_Y(1.9f)  // real name unknown
 #define HUD_ZONE_NAME_WRAP 180.0f  // real name unknown
-#define HUD_VEHICLE_NAME_SCALE_Y 1.5f  // real name unknown
+#define HUD_VEHICLE_NAME_SCALE_Y HUD_480_Y(1.5f)  // real name unknown
 
 // DrawMissionTimers: the timer's top, the counters' spacing below it, the second player's shift down, the labels' x left
 // of the numbers, a counter bar's size and offset, and how many frames a new timer or counter flashes
@@ -188,30 +191,33 @@ typedef enum
 #define HUD_COMPLETE_FADE_RATE 0.3f  // real name unknown
 // the mission complete message: above the screen's middle, lower beside an odd-job message, higher on two lines; its
 // scale (doubles, as the original writes them) and centring width
-#define HUD_COMPLETE_Y 10.0f  // real name unknown
-#define HUD_COMPLETE_LOWER 25.0f  // real name unknown
+// scale (doubles, as the original writes them) and centring width. The PS2's places are 214.67, 229.67 and 199.67
+// (663d80-663d88): only the middle one is scaled, and it's 15 lower beside an odd-job message (PC's 25)
+#define HUD_COMPLETE_Y HUD_480_Y(10.0f)  // real name unknown
+#define HUD_COMPLETE_LOWER 15.0f  // real name unknown
 #define HUD_COMPLETE_HIGHER 15.0f  // real name unknown
 #define HUD_COMPLETE_SCALE_X 1.3  // real name unknown
-#define HUD_COMPLETE_SCALE_Y 1.8  // real name unknown
+#define HUD_COMPLETE_SCALE_Y HUD_480_Y(1.8f)  // real name unknown
 #define HUD_COMPLETE_CENTRE_SIZE 590.0f  // real name unknown
 // wasted or busted: above the screen's middle, fading in at this rate (alpha per ms), at this scale
-#define HUD_WASTED_Y 30.0f  // real name unknown
+#define HUD_WASTED_Y HUD_480_Y(30.0f)  // real name unknown
 #define HUD_WASTED_FADE_RATE 0.4f  // real name unknown
-#define HUD_WASTED_SCALE 2.1f  // real name unknown
+#define HUD_WASTED_SCALE_X 2.1f  // real name unknown
+#define HUD_WASTED_SCALE_Y HUD_480_Y(2.1f)  // real name unknown
 // the mission title, at the bottom right
-#define HUD_TITLE_SCALE_Y 1.3f  // real name unknown
+#define HUD_TITLE_SCALE_Y HUD_480_Y(1.3f)  // real name unknown
 #define HUD_TITLE_RIGHT_MARGIN 20.0f  // real name unknown
-#define HUD_TITLE_Y 115.0f  // real name unknown
+#define HUD_TITLE_Y HUD_480_Y(115.0f)  // real name unknown
 // the odd-job messages (BIG_MESSAGE_4 to 7): their scale and centring widths, and their heights
 #define HUD_ODDJOB_SCALE_X 0.6f  // real name unknown
-#define HUD_ODDJOB_SCALE_Y 1.35f  // real name unknown
+#define HUD_ODDJOB_SCALE_Y HUD_480_Y(1.35f)  // real name unknown
 #define HUD_ODDJOB_CENTRE_SIZE 500.0f  // real name unknown
 #define HUD_ODDJOB_5_CENTRE_SIZE 350.0f  // real name unknown
-#define HUD_ODDJOB_5_Y 140.0f  // real name unknown
-#define HUD_ODDJOB_4_Y 155.0f  // real name unknown
-#define HUD_ODDJOB_6_Y 217.0f  // real name unknown
-#define HUD_ODDJOB_7_Y 60.0f  // real name unknown
-#define HUD_ODDJOB_7_SCALE_Y 1.8f  // real name unknown
+#define HUD_ODDJOB_5_Y HUD_480_Y(140.0f)  // real name unknown
+#define HUD_ODDJOB_4_Y HUD_480_Y(155.0f)  // real name unknown
+#define HUD_ODDJOB_6_Y HUD_480_Y(217.0f)  // real name unknown
+#define HUD_ODDJOB_7_Y HUD_480_Y(60.0f)  // real name unknown
+#define HUD_ODDJOB_7_SCALE_Y HUD_480_Y(1.8f)  // real name unknown
 // BIG_MESSAGE_6 slides in from this far right, by at most HUD_ODDJOB_SLIDE_IN_STEP a frame, stays
 // HUD_ODDJOB_STAY_TIME ms, slides out by at least HUD_ODDJOB_SLIDE_OUT_STEP a frame, then rests HUD_ODDJOB_REST_TIME ms
 #define HUD_ODDJOB_SLIDE_OFFSET 380.0f  // real name unknown

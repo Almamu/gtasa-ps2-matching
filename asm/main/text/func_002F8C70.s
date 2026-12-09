@@ -139,7 +139,7 @@ glabel Render__11CCheckpointFv
     /* 1F8FDC 002F8E5C 02140146 */  mul.s      $f16, $f2, $f1
     /* 1F8FE0 002F8E60 00000000 */  nop
     /* 1F8FE4 002F8E64 00000000 */  nop
-    /* 1F8FE8 002F8E68 8876040C */  jal        func_0011DA20
+    /* 1F8FE8 002F8E68 8876040C */  jal        RenderOneXLUSprite__7CSpriteFfffffUcUcUcsfUcUcUc
     /* 1F8FEC 002F8E6C 00000000 */   nop
   .L002F8E70:
     /* 1F8FF0 002F8E70 8200013C */  lui        $at, %hi(D_008250D0)

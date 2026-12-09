@@ -21,7 +21,7 @@ glabel func_00241290
     /* 141430 002412B0 2D80A000 */  daddu      $s0, $a1, $zero
     /* 141434 002412B4 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 141438 002412B8 02000424 */  addiu      $a0, $zero, 0x2
-    /* 14143C 002412BC B8A20A0C */  jal        func_002A8AE0
+    /* 14143C 002412BC B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 141440 002412C0 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 141444 002412C4 88878DC7 */  lwc1       $f13, %gp_rel(D_00663978)($gp)
     /* 141448 002412C8 44A20A0C */  jal        SetScaleLang__5CFontFff
@@ -30,7 +30,7 @@ glabel func_00241290
     /* 141454 002412D4 01000424 */   addiu     $a0, $zero, 0x1
     /* 141458 002412D8 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 14145C 002412DC 00608244 */  mtc1       $v0, $f12
-    /* 141460 002412E0 D4A20A0C */  jal        func_002A8B50
+    /* 141460 002412E0 D4A20A0C */  jal        SetWrapx__5CFontFf
     /* 141464 002412E4 00000000 */   nop
     /* 141468 002412E8 5C00A427 */  addiu      $a0, $sp, 0x5C
     /* 14146C 002412EC 2D280000 */  daddu      $a1, $zero, $zero
@@ -38,23 +38,23 @@ glabel func_00241290
     /* 141474 002412F4 2D380000 */  daddu      $a3, $zero, $zero
     /* 141478 002412F8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 14147C 002412FC FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 141480 00241300 E4A20A0C */  jal        func_002A8B90
+    /* 141480 00241300 E4A20A0C */  jal        SetDropColor__5CFontF5CRGBA
     /* 141484 00241304 5C00A427 */   addiu     $a0, $sp, 0x5C
     /* 141488 00241308 8900053C */  lui        $a1, %hi(HudColour)
     /* 14148C 0024130C 5800A427 */  addiu      $a0, $sp, 0x58
     /* 141490 00241310 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 141494 00241314 A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 141498 00241318 08000624 */   addiu     $a2, $zero, 0x8
-    /* 14149C 0024131C 7CA20A0C */  jal        func_002A89F0
+    /* 14149C 0024131C 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 1414A0 00241320 5800A427 */   addiu     $a0, $sp, 0x58
     /* 1414A4 00241324 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1414A8 00241328 01000424 */   addiu     $a0, $zero, 0x1
     /* 1414AC 0024132C 20004012 */  beqz       $s2, .L002413B0
     /* 1414B0 00241330 00000000 */   nop
-    /* 1414B4 00241334 B8A20A0C */  jal        func_002A8AE0
+    /* 1414B4 00241334 B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 1414B8 00241338 01000424 */   addiu     $a0, $zero, 0x1
     /* 1414BC 0024133C 88878DC7 */  lwc1       $f13, %gp_rel(D_00663978)($gp)
-    /* 1414C0 00241340 3CA20A0C */  jal        func_002A88F0
+    /* 1414C0 00241340 3CA20A0C */  jal        SetScale__5CFontFff
     /* 1414C4 00241344 B4828CC7 */   lwc1      $f12, %gp_rel(D_006634A4)($gp)
     /* 1414C8 00241348 6A00043C */  lui        $a0, %hi(TheText)
     /* 1414CC 0024134C B0AD8527 */  addiu      $a1, $gp, %gp_rel(D_00665FA0)

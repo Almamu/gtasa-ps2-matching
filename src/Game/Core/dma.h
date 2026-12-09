@@ -70,21 +70,30 @@ typedef Char16 GxtChar;
 // (docs/decompiling.md#the-scheduler): HUD_MULT_X/Y spell their ratio out, as PC's SCREEN_SCALE_X/Y did, rather than
 // going through SCREEN_WIDTH/HEIGHT, and PC's sites that write `(float)RsGlobal.screenWidth` keep it, since
 // SCREEN_WIDTH's brackets moved CCamera::CalculateFrustumPlanes' code.
-#define SCREEN_WIDTH ((float)RsGlobal.screenWidth)
-#define SCREEN_HEIGHT ((float)RsGlobal.screenHeight)
+// The PS2's screen is always 640 x 448: its HUD and front end code has these sums worked out (CHud::DrawAreaName's
+// PrintStringFromBottom at 608, 420: 2ad534; nothing outside RsInitialize and the video mode's setup reads
+// RsGlobal.screenWidth or screenHeight), so the PS2's macros are constants and its scaling is none.
 #define DEFAULT_SCREEN_WIDTH 640
 #define DEFAULT_SCREEN_HEIGHT 448  // the PS2's: RsInitialize stores 0x1C0 (0x39B7EC)
+#define SCREEN_WIDTH ((float)DEFAULT_SCREEN_WIDTH)
+#define SCREEN_HEIGHT ((float)DEFAULT_SCREEN_HEIGHT)
 #define DEFAULT_HUD_WIDTH 640.0f
 #define DEFAULT_HUD_HEIGHT 448.0f
-#define HUD_MULT_X ((float)RsGlobal.screenWidth / DEFAULT_HUD_WIDTH)
-#define HUD_MULT_Y ((float)RsGlobal.screenHeight / DEFAULT_HUD_HEIGHT)
-#define SCALE_HUD_X(x) ((x) * HUD_MULT_X)
-#define SCALE_HUD_Y(y) ((y) * HUD_MULT_Y)
+#define HUD_MULT_X 1.0f
+#define HUD_MULT_Y 1.0f
+#define SCALE_HUD_X(x) (x)
+#define SCALE_HUD_Y(y) (y)
 #define HUD_X(x) (SCALE_HUD_X(x))
 #define HUD_Y(y) (SCALE_HUD_Y(y))
 #define HUD_RIGHT_X(x) (SCREEN_WIDTH - SCALE_HUD_X(x))
 #define HUD_BOTTOM_Y(y) (SCREEN_HEIGHT - SCALE_HUD_Y(y))
-#define HUD_CENTER_Y(y) (RsGlobal.screenHeight / 2 - SCALE_HUD_Y(y))
+#define HUD_CENTER_Y(y) (DEFAULT_SCREEN_HEIGHT / 2 - SCALE_HUD_Y(y))
+// HUD_480_Y: the PS2's text sizes and places down the screen are PC's scaled from a 480 line screen (the report's
+// DEFAULT_SCREEN_HEIGHT) to its 448 lines, worked out: DrawAreaName's 1.9 is 1.7733333 (663da4), DrawBustedWastedMessage's
+// 30 and 2.1 are 28 (2af57c) and 1.96 (663d8c), DrawMissionTitle's 115 and 1.3 are 107.33 (448 - 340.67 at 663dac) and
+// 1.2133 (663da8), DrawOddJobMessage's 1.35 and 140 are 1.26 (663d6c) and 130.67 (663d70). Dividing by 480 / 448 is the
+// one way of folding it that gives all of their last bits. The radar's and the player info's places aren't scaled
+#define HUD_480_Y(y) ((y) / (480.0f / 448.0f))
 // the camera's view window and aspect ratio before the game's settings change them (CameraSize)
 #define DEFAULT_VIEWWINDOW 0.7f
 #define DEFAULT_ASPECTRATIO (4.0f / 3.0f)
@@ -120,16 +129,17 @@ typedef Char16 GxtChar;
 #define HUD_PLAYERINFO_BREATH_BAR_WIDTH 62.0f
 #define HUD_PLAYERINFO_WEAPON_Y 20.0f  // the weapon icon's top
 #define HUD_PLAYERINFO_WEAPON_ICON_WIDTH 47.0f
-#define HUD_PLAYERINFO_WEAPON_ICON_HEIGHT 58.0f
+#define HUD_PLAYERINFO_WEAPON_ICON_HEIGHT HUD_480_Y(58.0f)  // the PS2's is scaled (54.13 at 663cf0)
 #define HUD_PLAYERINFO_AMMO_Y_OFFSET 43.0f  // the ammo count, below the weapon icon's top
 #define HUD_PLAYERINFO_PLAYER2_ARMOUR_Y 164.0f
 #define HUD_PLAYERINFO_PLAYER2_BREATH_Y (HUD_PLAYERINFO_PLAYER2_ARMOUR_Y + HUD_PLAYERINFO_BAR_HEIGHT + 6.0f)
 #define HUD_PLAYERINFO_PLAYER2_HEALTH_Y (HUD_PLAYERINFO_PLAYER2_BREATH_Y + HUD_PLAYERINFO_BAR_HEIGHT + 6.0f)
 #define HUD_PLAYERINFO_PLAYER2_WEAPON_Y 138.0f
 #define HUD_PLAYERINFO_PLAYER2_WEAPON_X_OFFSET 111.0f  // in pixels, unscaled
-// the wanted stars, right to left from HUD_PLAYERINFO_WANTED_X
+// the wanted stars, right to left from HUD_PLAYERINFO_WANTED_X. The PS2's place and x scale are scaled from 480 lines
+// (CHud::DrawWanted's 663d00-663d08), and its y scale is 1.21 scaled twice, 2 bits over (so it's written out)
 #define HUD_PLAYERINFO_WANTED_X 29.0f
-#define HUD_PLAYERINFO_WANTED_Y 114.0f
+#define HUD_PLAYERINFO_WANTED_Y HUD_480_Y(114.0f)
 #define HUD_PLAYERINFO_WANTED_STAR_SPACING 18.0f
-#define HUD_PLAYERINFO_WANTED_SCALE_X 0.605f
-#define HUD_PLAYERINFO_WANTED_SCALE_Y 1.21f
+#define HUD_PLAYERINFO_WANTED_SCALE_X HUD_480_Y(0.605f)
+#define HUD_PLAYERINFO_WANTED_SCALE_Y 1.0540446f

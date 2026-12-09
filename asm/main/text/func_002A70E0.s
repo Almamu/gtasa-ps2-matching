@@ -59,7 +59,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A7308 002A7188 2D204002 */  daddu      $a0, $s2, $zero
     /* 1A730C 002A718C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A7310 002A7190 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A7314 002A7194 649E0A0C */  jal        func_002A7990
+    /* 1A7314 002A7194 649E0A0C */  jal        GetStringWidth__5CFontFPcUcUc
     /* 1A7318 002A7198 FC0A80A3 */   sb        $zero, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A731C 002A719C 00004392 */  lbu        $v1, 0x0($s2)
     /* 1A7320 002A71A0 7E000224 */  addiu      $v0, $zero, 0x7E
@@ -247,7 +247,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A75A8 002A7428 2D20A002 */  daddu      $a0, $s5, $zero
     /* 1A75AC 002A742C 2D288002 */  daddu      $a1, $s4, $zero
     /* 1A75B0 002A7430 86A30046 */  mov.s      $f14, $f20
-    /* 1A75B4 002A7434 E4990A0C */  jal        func_002A6790
+    /* 1A75B4 002A7434 E4990A0C */  jal        RenderString__5CFontFffPcPcf
     /* 1A75B8 002A7438 46B30046 */   mov.s     $f13, $f22
     /* 1A75BC 002A743C 9F01A293 */  lbu        $v0, 0x19F($sp)
     /* 1A75C0 002A7440 37004010 */  beqz       $v0, .L002A7520
@@ -384,7 +384,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A7790 002A7610 00708044 */  mtc1       $zero, $f14
     /* 1A7794 002A7614 2D20A002 */  daddu      $a0, $s5, $zero
     /* 1A7798 002A7618 46B30046 */  mov.s      $f13, $f22
-    /* 1A779C 002A761C E4990A0C */  jal        func_002A6790
+    /* 1A779C 002A761C E4990A0C */  jal        RenderString__5CFontFffPcPcf
     /* 1A77A0 002A7620 2D284002 */   daddu     $a1, $s2, $zero
     /* 1A77A4 002A7624 58000010 */  b          .L002A7788
     /* 1A77A8 002A7628 00000000 */   nop
@@ -502,7 +502,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A7934 002A77B4 9801A227 */   addiu     $v0, $sp, 0x198
     /* 1A7938 002A77B8 9001A427 */  addiu      $a0, $sp, 0x190
     /* 1A793C 002A77BC 000040C4 */  lwc1       $f0, 0x0($v0)
-    /* 1A7940 002A77C0 7CA20A0C */  jal        func_002A89F0
+    /* 1A7940 002A77C0 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 1A7944 002A77C4 000080E4 */   swc1      $f0, 0x0($a0)
   .L002A77C8:
     /* 1A7948 002A77C8 2D100002 */  daddu      $v0, $s0, $zero

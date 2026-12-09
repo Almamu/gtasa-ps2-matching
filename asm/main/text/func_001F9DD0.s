@@ -169,9 +169,9 @@ glabel Process__11CTheScriptsFv
   .L001FA008:
     /* FA188 001FA008 34048393 */  lbu        $v1, %gp_rel(D_0066B624)($gp)
     /* FA18C 001FA00C 7E006010 */  beqz       $v1, .L001FA208
-    /* FA190 001FA010 7000123C */   lui       $s2, %hi(D_006F9560)
+    /* FA190 001FA010 7000123C */   lui       $s2, %hi(IntroTextLines__11CTheScripts)
     /* FA194 001FA014 2DA00000 */  daddu      $s4, $zero, $zero
-    /* FA198 001FA018 60955226 */  addiu      $s2, $s2, %lo(D_006F9560)
+    /* FA198 001FA018 60955226 */  addiu      $s2, $s2, %lo(IntroTextLines__11CTheScripts)
     /* FA19C 001FA01C AD00B127 */  addiu      $s1, $sp, 0xAD
     /* FA1A0 001FA020 AE00B027 */  addiu      $s0, $sp, 0xAE
     /* FA1A4 001FA024 AF00B527 */  addiu      $s5, $sp, 0xAF

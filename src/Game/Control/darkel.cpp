@@ -70,14 +70,17 @@ void CDarkel::DrawMessages()
 {
     UInt32 TimeExpired;
 
+    // the PS2's (0x2D1510): the time worked out once, the places down the screen scaled from 480 lines, the kills
+    // count's MAX(0, n) and no return for a failed frenzy
+
     switch (Status)
     {
     case DARKSTAT_FRENZYONGOING:
     case DARKSTAT_2PFRENZYONGOING:
     {
+        TimeExpired = CTimer::GetTimeInMilliseconds() - TimeOfFrenzyStart;
         if (bStandardSoundAndMessages)
         {
-            TimeExpired = CTimer::GetTimeInMilliseconds() - TimeOfFrenzyStart;
             if (TimeExpired >= DARKEL_START_MESSAGE_DELAY)
             {
                 if (TimeExpired < DARKEL_START_MESSAGE_END && pStartMessage)
@@ -86,7 +89,6 @@ void CDarkel::DrawMessages()
         }
         else
         {
-            TimeExpired = CTimer::GetTimeInMilliseconds() - TimeOfFrenzyStart;
             if (TimeExpired < DARKEL_SCRIPT_START_MESSAGE_END)
             {
                 if (pStartMessage)
@@ -107,12 +109,12 @@ void CDarkel::DrawMessages()
 
         float fTimeY = CHud::GetYPosBasedOnHealth(
             1,
-            CHud::GetYPosBasedOnHealth(CWorld::PlayerInFocus, SCALE_HUD_Y(DARKEL_TIMER_Y), DARKEL_HEALTH_Y_ADJUST),
+            CHud::GetYPosBasedOnHealth(CWorld::PlayerInFocus, HUD_480_Y(DARKEL_TIMER_Y), DARKEL_HEALTH_Y_ADJUST),
             DARKEL_HEALTH_Y_ADJUST);
         float fKillsY = CHud::GetYPosBasedOnHealth(
             1,
             CHud::GetYPosBasedOnHealth(CWorld::PlayerInFocus,
-                                       SCALE_HUD_Y(DARKEL_TIMER_Y) + SCALE_HUD_Y(DARKEL_KILLS_Y_OFFSET),
+                                       HUD_480_Y(DARKEL_TIMER_Y + DARKEL_KILLS_Y_OFFSET),
                                        DARKEL_HEALTH_Y_ADJUST),
             DARKEL_HEALTH_Y_ADJUST);
         if (CWorld::Players[1].pPed)
@@ -130,7 +132,7 @@ void CDarkel::DrawMessages()
                 CFont::PrintString(HUD_RIGHT_X(HUD_PLAYERINFO_RIGHT_MARGIN), fTimeY, gGxtString);
         }
 
-        sprintf(gString, "%d", KillsNeeded >= 0 ? KillsNeeded : 0);
+        sprintf(gString, "%d", 0 > KillsNeeded ? 0 : KillsNeeded);
         AsciiToGxtChar(gString, gGxtString);
         CFont::PrintString(HUD_RIGHT_X(HUD_PLAYERINFO_RIGHT_MARGIN), fKillsY, gGxtString);
         break;
@@ -144,7 +146,7 @@ void CDarkel::DrawMessages()
         }
         break;
     case DARKSTAT_FRENZYFAILED:
-        return;
+        break;
     }
 }
 
@@ -566,6 +568,8 @@ void CDarkel::Update()
 
     switch (Status)
     {
+    case DARKSTAT_INITIALLY:  // the PS2 lists the other states (0x2D1370)
+        break;
     case DARKSTAT_FRENZYONGOING:
     case DARKSTAT_2PFRENZYONGOING:
         TimeLeft = TimeLimit - (CTimer::GetTimeInMilliseconds() - TimeOfFrenzyStart);
@@ -616,6 +620,11 @@ void CDarkel::Update()
 
             DealWithWeaponChangeAtEndOfFrenzy();
         }
+        break;
+    case DARKSTAT_FRENZYPASSED:
+        break;
+    case DARKSTAT_FRENZYFAILED:
+        break;
     }
 }
 

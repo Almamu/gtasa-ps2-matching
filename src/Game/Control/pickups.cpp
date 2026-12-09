@@ -1423,10 +1423,10 @@ void CPickups::RenderPickUpText()
 
             CFont::SetProportional(true);
             CFont::SetBackground(false, false);
-            CFont::SetScale(MIN((float)(RsGlobal.screenWidth / 640), pPickUpMsg->ScaleX / 30.0f),
-                            MIN((float)(RsGlobal.screenWidth / 640), pPickUpMsg->ScaleY / 30.0f));
+            CFont::SetScale(MIN((float)(DEFAULT_SCREEN_WIDTH / 640), pPickUpMsg->ScaleX / 30.0f),
+                            MIN((float)(DEFAULT_SCREEN_WIDTH / 640), pPickUpMsg->ScaleY / 30.0f));
             CFont::SetOrientation(FO_CENTRE);
-            CFont::SetCentreSize(RsGlobal.screenWidth);
+            CFont::SetCentreSize(DEFAULT_SCREEN_WIDTH);
             CFont::SetColor(CRGBA(pPickUpMsg->R, pPickUpMsg->G, pPickUpMsg->B, pPickUpMsg->A));
             CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
             CFont::PrintString(pPickUpMsg->ScreenX, pPickUpMsg->ScreenY, StringToPrint);

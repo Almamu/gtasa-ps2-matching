@@ -66,10 +66,10 @@ glabel func_003B8B10
     /* 2B8D48 003B8BC8 03004010 */  beqz       $v0, .L003B8BD8
     /* 2B8D4C 003B8BCC 00000000 */   nop
     /* 2B8D50 003B8BD0 03000010 */  b          .L003B8BE0
-    /* 2B8D54 003B8BD4 B80B80A3 */   sb        $zero, %gp_rel(D_0066BDA8)($gp)
+    /* 2B8D54 003B8BD4 B80B80A3 */   sb        $zero, %gp_rel(bScriptDontDisplayRadar__4CHud)($gp)
   .L003B8BD8:
     /* 2B8D58 003B8BD8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 2B8D5C 003B8BDC B80B82A3 */  sb         $v0, %gp_rel(D_0066BDA8)($gp)
+    /* 2B8D5C 003B8BDC B80B82A3 */  sb         $v0, %gp_rel(bScriptDontDisplayRadar__4CHud)($gp)
   .L003B8BE0:
     /* 2B8D60 003B8BE0 4D0A0010 */  b          .L003BB518
     /* 2B8D64 003B8BE4 2D100000 */   daddu     $v0, $zero, $zero

@@ -692,11 +692,11 @@ glabel func_003BB610
     /* 2BC138 003BBFB8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 2BC13C 003BBFBC 4403A427 */   addiu     $a0, $sp, 0x344
     /* 2BC140 003BBFC0 4403A993 */  lbu        $t1, 0x344($sp)
-    /* 2BC144 003BBFC4 7000053C */  lui        $a1, %hi(D_006F9560)
+    /* 2BC144 003BBFC4 7000053C */  lui        $a1, %hi(IntroTextLines__11CTheScripts)
     /* 2BC148 003BBFC8 4703A493 */  lbu        $a0, 0x347($sp)
     /* 2BC14C 003BBFCC 7000033C */  lui        $v1, %hi(D_006F9581)
     /* 2BC150 003BBFD0 4603A693 */  lbu        $a2, 0x346($sp)
-    /* 2BC154 003BBFD4 6095A524 */  addiu      $a1, $a1, %lo(D_006F9560)
+    /* 2BC154 003BBFD4 6095A524 */  addiu      $a1, $a1, %lo(IntroTextLines__11CTheScripts)
     /* 2BC158 003BBFD8 30048797 */  lhu        $a3, %gp_rel(D_0066B620)($gp)
     /* 2BC15C 003BBFDC 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2BC160 003BBFE0 4503A893 */  lbu        $t0, 0x345($sp)

@@ -1499,7 +1499,7 @@ glabel Render__14CWeaponEffectsFv
     /* 40FB8 00140E38 21106200 */  addu       $v0, $v1, $v0
     /* 40FBC 00140E3C 0000ECC4 */  lwc1       $f12, 0x0($a3)
     /* 40FC0 00140E40 00004DC4 */  lwc1       $f13, 0x0($v0)
-    /* 40FC4 00140E44 DCF9040C */  jal        func_0013E770
+    /* 40FC4 00140E44 DCF9040C */  jal        FindNearestTargetEntityWithScreenCoors__7CWeaponFfff7CVectorPfPf
     /* 40FC8 00140E48 2D300000 */   daddu     $a2, $zero, $zero
     /* 40FCC 00140E4C 00000000 */  nop
   .L00140E50:

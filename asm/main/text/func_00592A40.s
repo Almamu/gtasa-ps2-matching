@@ -119,7 +119,7 @@ glabel func_00592A40
     /* 492D50 00592BD0 2D380000 */  daddu      $a3, $zero, $zero
     /* 492D54 00592BD4 01000824 */  addiu      $t0, $zero, 0x1
     /* 492D58 00592BD8 2C00A927 */  addiu      $t1, $sp, 0x2C
-    /* 492D5C 00592BDC FCC20A0C */  jal        func_002B0BF0
+    /* 492D5C 00592BDC FCC20A0C */  jal        DrawBarChart__9CSprite2dFffUsUcfScbb5CRGBA5CRGBA
     /* 492D60 00592BE0 2800AA27 */   addiu     $t2, $sp, 0x28
     /* 492D64 00592BE4 E41980C7 */  lwc1       $f0, %gp_rel(D_0066CBD4)($gp)
     /* 492D68 00592BE8 00088044 */  mtc1       $zero, $f1

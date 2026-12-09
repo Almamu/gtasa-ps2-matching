@@ -1651,9 +1651,9 @@ glabel func_00501780
     /* 40308C 00502F0C 0C04A2E7 */   swc1      $f2, 0x40C($sp)
     /* 403090 00502F10 02A50046 */  mul.s      $f20, $f20, $f0
     /* 403094 00502F14 30048497 */  lhu        $a0, %gp_rel(D_0066B620)($gp)
-    /* 403098 00502F18 7000023C */  lui        $v0, %hi(D_006F9560)
+    /* 403098 00502F18 7000023C */  lui        $v0, %hi(IntroTextLines__11CTheScripts)
     /* 40309C 00502F1C B803A527 */  addiu      $a1, $sp, 0x3B8
-    /* 4030A0 00502F20 60954224 */  addiu      $v0, $v0, %lo(D_006F9560)
+    /* 4030A0 00502F20 60954224 */  addiu      $v0, $v0, %lo(IntroTextLines__11CTheScripts)
     /* 4030A4 00502F24 08000624 */  addiu      $a2, $zero, 0x8
     /* 4030A8 00502F28 24A00046 */  .word      0x4600A024                    # cvt.w.s    $f0, $f20 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 4030AC 00502F2C 00190400 */  sll        $v1, $a0, 4
@@ -2704,11 +2704,11 @@ glabel func_00501780
     /* 403FB8 00503E38 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 403FBC 00503E3C 0404A427 */   addiu     $a0, $sp, 0x404
     /* 403FC0 00503E40 0404A993 */  lbu        $t1, 0x404($sp)
-    /* 403FC4 00503E44 7000053C */  lui        $a1, %hi(D_006F9560)
+    /* 403FC4 00503E44 7000053C */  lui        $a1, %hi(IntroTextLines__11CTheScripts)
     /* 403FC8 00503E48 0704A493 */  lbu        $a0, 0x407($sp)
     /* 403FCC 00503E4C 7000033C */  lui        $v1, %hi(D_006F9582)
     /* 403FD0 00503E50 0604A693 */  lbu        $a2, 0x406($sp)
-    /* 403FD4 00503E54 6095A524 */  addiu      $a1, $a1, %lo(D_006F9560)
+    /* 403FD4 00503E54 6095A524 */  addiu      $a1, $a1, %lo(IntroTextLines__11CTheScripts)
     /* 403FD8 00503E58 30048797 */  lhu        $a3, %gp_rel(D_0066B620)($gp)
     /* 403FDC 00503E5C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 403FE0 00503E60 0504A893 */  lbu        $t0, 0x405($sp)
@@ -2957,9 +2957,9 @@ glabel func_00501780
     /* 404358 005041D8 03004010 */  beqz       $v0, .L005041E8
     /* 40435C 005041DC 01000224 */   addiu     $v0, $zero, 0x1
     /* 404360 005041E0 03000010 */  b          .L005041F0
-    /* 404364 005041E4 9C0482A3 */   sb        $v0, %gp_rel(D_0066B68C)($gp)
+    /* 404364 005041E4 9C0482A3 */   sb        $v0, %gp_rel(bDisplayHud__11CTheScripts)($gp)
   .L005041E8:
-    /* 404368 005041E8 9C0480A3 */  sb         $zero, %gp_rel(D_0066B68C)($gp)
+    /* 404368 005041E8 9C0480A3 */  sb         $zero, %gp_rel(bDisplayHud__11CTheScripts)($gp)
     /* 40436C 005041EC 00000000 */  nop
   .L005041F0:
     /* 404370 005041F0 B9000010 */  b          .L005044D8

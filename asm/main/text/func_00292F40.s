@@ -16,7 +16,7 @@ glabel func_00292F40
     /* 1930CC 00292F4C 2000B27F */  sq         $s2, 0x20($sp)
     /* 1930D0 00292F50 1000B17F */  sq         $s1, 0x10($sp)
     /* 1930D4 00292F54 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1930D8 00292F58 4C0B8393 */  lbu        $v1, %gp_rel(D_0066BD3C)($gp)
+    /* 1930D8 00292F58 4C0B8393 */  lbu        $v1, %gp_rel(m_Wants_To_Draw_Hud__4CHud)($gp)
     /* 1930DC 00292F5C 58006010 */  beqz       $v1, .L002930C0
     /* 1930E0 00292F60 2D988000 */   daddu     $s3, $a0, $zero
     /* 1930E4 00292F64 500160A2 */  sb         $zero, 0x150($s3)

@@ -165,18 +165,18 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42D298 0052D118 2D480000 */  daddu      $t1, $zero, $zero
     /* 42D29C 0052D11C 01000A24 */  addiu      $t2, $zero, 0x1
     /* 42D2A0 0052D120 00080046 */  add.s      $f0, $f1, $f0
-    /* 42D2A4 0052D124 44F9080C */  jal        func_0023E510
+    /* 42D2A4 0052D124 44F9080C */  jal        DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc
     /* 42D2A8 0052D128 E800A0E7 */   swc1      $f0, 0xE8($sp)
     /* 42D2AC 0052D12C 00000000 */  nop
   .L0052D130:
-    /* 42D2B0 0052D130 B8A20A0C */  jal        func_002A8AE0
+    /* 42D2B0 0052D130 B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 42D2B4 0052D134 01000424 */   addiu     $a0, $zero, 0x1
     /* 42D2B8 0052D138 053F033C */  lui        $v1, (0x3F051EB8 >> 16)
     /* 42D2BC 0052D13C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 42D2C0 0052D140 B81E6334 */  ori        $v1, $v1, (0x3F051EB8 & 0xFFFF)
     /* 42D2C4 0052D144 00608344 */  mtc1       $v1, $f12
     /* 42D2C8 0052D148 00688244 */  mtc1       $v0, $f13
-    /* 42D2CC 0052D14C 3CA20A0C */  jal        func_002A88F0
+    /* 42D2CC 0052D14C 3CA20A0C */  jal        SetScale__5CFontFff
     /* 42D2D0 0052D150 00000000 */   nop
     /* 42D2D4 0052D154 20A30A0C */  jal        SetDropShadowPosition__5CFontFSc
     /* 42D2D8 0052D158 02000424 */   addiu     $a0, $zero, 0x2
@@ -186,7 +186,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42D2E8 0052D168 2D380000 */  daddu      $a3, $zero, $zero
     /* 42D2EC 0052D16C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 42D2F0 0052D170 FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 42D2F4 0052D174 E4A20A0C */  jal        func_002A8B90
+    /* 42D2F4 0052D174 E4A20A0C */  jal        SetDropColor__5CFontF5CRGBA
     /* 42D2F8 0052D178 1802A427 */   addiu     $a0, $sp, 0x218
     /* 42D2FC 0052D17C 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 42D300 0052D180 2D200000 */   daddu     $a0, $zero, $zero
@@ -226,7 +226,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42D37C 0052D1FC 2D38A000 */  daddu      $a3, $a1, $zero
     /* 42D380 0052D200 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 42D384 0052D204 FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 42D388 0052D208 7CA20A0C */  jal        func_002A89F0
+    /* 42D388 0052D208 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 42D38C 0052D20C 1402A427 */   addiu     $a0, $sp, 0x214
     /* 42D390 0052D210 FF006432 */  andi       $a0, $s3, 0xFF
     /* 42D394 0052D214 2D380000 */  daddu      $a3, $zero, $zero
@@ -718,7 +718,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DA58 0052D8D8 23105300 */  subu       $v0, $v0, $s3
     /* 42DA5C 0052D8DC 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 42DA60 0052D8E0 FF004730 */   andi      $a3, $v0, 0xFF
-    /* 42DA64 0052D8E4 7CA20A0C */  jal        func_002A89F0
+    /* 42DA64 0052D8E4 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 42DA68 0052D8E8 1002A427 */   addiu     $a0, $sp, 0x210
     /* 42DA6C 0052D8EC 80000010 */  b          .L0052DAF0
     /* 42DA70 0052D8F0 00000000 */   nop
@@ -742,7 +742,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DAB4 0052D934 23105300 */  subu       $v0, $v0, $s3
     /* 42DAB8 0052D938 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 42DABC 0052D93C FF004730 */   andi      $a3, $v0, 0xFF
-    /* 42DAC0 0052D940 7CA20A0C */  jal        func_002A89F0
+    /* 42DAC0 0052D940 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 42DAC4 0052D944 0C02A427 */   addiu     $a0, $sp, 0x20C
     /* 42DAC8 0052D948 69000010 */  b          .L0052DAF0
     /* 42DACC 0052D94C 00000000 */   nop
@@ -764,7 +764,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DB08 0052D988 23105300 */  subu       $v0, $v0, $s3
     /* 42DB0C 0052D98C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 42DB10 0052D990 FF004730 */   andi      $a3, $v0, 0xFF
-    /* 42DB14 0052D994 7CA20A0C */  jal        func_002A89F0
+    /* 42DB14 0052D994 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 42DB18 0052D998 0802A427 */   addiu     $a0, $sp, 0x208
     /* 42DB1C 0052D99C 54000010 */  b          .L0052DAF0
     /* 42DB20 0052D9A0 00000000 */   nop
@@ -785,7 +785,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DB58 0052D9D8 23105300 */  subu       $v0, $v0, $s3
     /* 42DB5C 0052D9DC 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 42DB60 0052D9E0 FF004730 */   andi      $a3, $v0, 0xFF
-    /* 42DB64 0052D9E4 7CA20A0C */  jal        func_002A89F0
+    /* 42DB64 0052D9E4 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 42DB68 0052D9E8 0402A427 */   addiu     $a0, $sp, 0x204
     /* 42DB6C 0052D9EC 40000010 */  b          .L0052DAF0
     /* 42DB70 0052D9F0 00000000 */   nop
@@ -809,7 +809,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DBB4 0052DA34 23105300 */  subu       $v0, $v0, $s3
     /* 42DBB8 0052DA38 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 42DBBC 0052DA3C FF004730 */   andi      $a3, $v0, 0xFF
-    /* 42DBC0 0052DA40 7CA20A0C */  jal        func_002A89F0
+    /* 42DBC0 0052DA40 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 42DBC4 0052DA44 0002A427 */   addiu     $a0, $sp, 0x200
     /* 42DBC8 0052DA48 29000010 */  b          .L0052DAF0
     /* 42DBCC 0052DA4C 00000000 */   nop
@@ -831,7 +831,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DC08 0052DA88 23105300 */  subu       $v0, $v0, $s3
     /* 42DC0C 0052DA8C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 42DC10 0052DA90 FF004730 */   andi      $a3, $v0, 0xFF
-    /* 42DC14 0052DA94 7CA20A0C */  jal        func_002A89F0
+    /* 42DC14 0052DA94 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 42DC18 0052DA98 FC01A427 */   addiu     $a0, $sp, 0x1FC
     /* 42DC1C 0052DA9C 14000010 */  b          .L0052DAF0
     /* 42DC20 0052DAA0 00000000 */   nop
@@ -852,7 +852,7 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DC58 0052DAD8 23105300 */  subu       $v0, $v0, $s3
     /* 42DC5C 0052DADC 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 42DC60 0052DAE0 FF004730 */   andi      $a3, $v0, 0xFF
-    /* 42DC64 0052DAE4 7CA20A0C */  jal        func_002A89F0
+    /* 42DC64 0052DAE4 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 42DC68 0052DAE8 F801A427 */   addiu     $a0, $sp, 0x1F8
     /* 42DC6C 0052DAEC 00000000 */  nop
   .L0052DAF0:
@@ -892,11 +892,11 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DCF4 0052DB74 B81E6334 */  ori        $v1, $v1, (0x3F051EB8 & 0xFFFF)
     /* 42DCF8 0052DB78 00A08344 */  mtc1       $v1, $f20
     /* 42DCFC 0052DB7C 00688244 */  mtc1       $v0, $f13
-    /* 42DD00 0052DB80 3CA20A0C */  jal        func_002A88F0
+    /* 42DD00 0052DB80 3CA20A0C */  jal        SetScale__5CFontFff
     /* 42DD04 0052DB84 06A30046 */   mov.s     $f12, $f20
     /* 42DD08 0052DB88 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 42DD0C 0052DB8C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 42DD10 0052DB90 649E0A0C */  jal        func_002A7990
+    /* 42DD10 0052DB90 649E0A0C */  jal        GetStringWidth__5CFontFPcUcUc
     /* 42DD14 0052DB94 2D300000 */   daddu     $a2, $zero, $zero
     /* 42DD18 0052DB98 0000838E */  lw         $v1, 0x0($s4)
     /* 42DD1C 0052DB9C 21107200 */  addu       $v0, $v1, $s2
@@ -911,11 +911,11 @@ glabel DisplayStandardMenu__11CMenuSystemFUcUc
     /* 42DD3C 0052DBBC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 42DD40 0052DBC0 00688244 */  mtc1       $v0, $f13
     /* 42DD44 0052DBC4 01A50046 */  sub.s      $f20, $f20, $f0
-    /* 42DD48 0052DBC8 3CA20A0C */  jal        func_002A88F0
+    /* 42DD48 0052DBC8 3CA20A0C */  jal        SetScale__5CFontFff
     /* 42DD4C 0052DBCC 06A30046 */   mov.s     $f12, $f20
     /* 42DD50 0052DBD0 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 42DD54 0052DBD4 01000524 */  addiu      $a1, $zero, 0x1
-    /* 42DD58 0052DBD8 649E0A0C */  jal        func_002A7990
+    /* 42DD58 0052DBD8 649E0A0C */  jal        GetStringWidth__5CFontFPcUcUc
     /* 42DD5C 0052DBDC 2D300000 */   daddu     $a2, $zero, $zero
     /* 42DD60 0052DBE0 0000838E */  lw         $v1, 0x0($s4)
     /* 42DD64 0052DBE4 21104302 */  addu       $v0, $s2, $v1

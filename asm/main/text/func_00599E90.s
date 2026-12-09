@@ -995,7 +995,7 @@ glabel func_00599E90
     /* 49AE5C 0059ACDC 2D100000 */  daddu      $v0, $zero, $zero
     /* 49AE60 0059ACE0 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 49AE64 0059ACE4 7C040010 */  b          .L0059BED8
-    /* 49AE68 0059ACE8 BC0B83A3 */   sb        $v1, %gp_rel(D_0066BDAC)($gp)
+    /* 49AE68 0059ACE8 BC0B83A3 */   sb        $v1, %gp_rel(bScriptForceDisplayWithCounters__4CHud)($gp)
     /* 49AE6C 0059ACEC 00000000 */  nop
   jlabel .L0059ACF0
     /* 49AE70 0059ACF0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -1381,7 +1381,7 @@ glabel func_00599E90
     /* 49B3C8 0059B248 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 49B3CC 0059B24C 01000524 */  addiu      $a1, $zero, 0x1
     /* 49B3D0 0059B250 2D204000 */  daddu      $a0, $v0, $zero
-    /* 49B3D4 0059B254 649E0A0C */  jal        func_002A7990
+    /* 49B3D4 0059B254 649E0A0C */  jal        GetStringWidth__5CFontFPcUcUc
     /* 49B3D8 0059B258 2D30A000 */   daddu     $a2, $a1, $zero
     /* 49B3DC 0059B25C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 49B3E0 0059B260 7000013C */  lui        $at, %hi(ScriptParams)
@@ -1544,7 +1544,7 @@ glabel func_00599E90
     /* 49B618 0059B498 2D50C000 */   daddu     $t2, $a2, $zero
     /* 49B61C 0059B49C 01000524 */  addiu      $a1, $zero, 0x1
     /* 49B620 0059B4A0 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 49B624 0059B4A4 649E0A0C */  jal        func_002A7990
+    /* 49B624 0059B4A4 649E0A0C */  jal        GetStringWidth__5CFontFPcUcUc
     /* 49B628 0059B4A8 2D30A000 */   daddu     $a2, $a1, $zero
     /* 49B62C 0059B4AC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 49B630 0059B4B0 7000013C */  lui        $at, %hi(ScriptParams)

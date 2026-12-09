@@ -2425,7 +2425,7 @@ glabel func_00313480
     /* 2158B4 00315734 2D100000 */  daddu      $v0, $zero, $zero
     /* 2158B8 00315738 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 2158BC 0031573C 04000010 */  b          .L00315750
-    /* 2158C0 00315740 0C0B83A7 */   sh        $v1, %gp_rel(D_0066BCFC)($gp)
+    /* 2158C0 00315740 0C0B83A7 */   sh        $v1, %gp_rel(m_ItemToFlash__4CHud)($gp)
     /* 2158C4 00315744 00000000 */  nop
   jlabel .L00315748
     /* 2158C8 00315748 FFFF0224 */  addiu      $v0, $zero, -0x1

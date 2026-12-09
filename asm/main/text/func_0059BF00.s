@@ -128,7 +128,7 @@ glabel func_0059BF00
     /* 49C22C 0059C0AC 2D100000 */  daddu      $v0, $zero, $zero
     /* 49C230 0059C0B0 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 49C234 0059C0B4 32020010 */  b          .L0059C980
-    /* 49C238 0059C0B8 C40483A3 */   sb        $v1, %gp_rel(D_0066B6B4)($gp)
+    /* 49C238 0059C0B8 C40483A3 */   sb        $v1, %gp_rel(bDrawOddJobTitleBeforeFade__11CTheScripts)($gp)
     /* 49C23C 0059C0BC 00000000 */  nop
   jlabel .L0059C0C0
     /* 49C240 0059C0C0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs

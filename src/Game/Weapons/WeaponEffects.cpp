@@ -229,8 +229,8 @@ void CWeaponEffects::Render()
                 RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)true);
                 RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
                 CSprite::CalcScreenCoors(gCrossHair[C].m_vecTargetPos, &ScreenCoords, &ScaleX, &ScaleY, false, false);
-                if (ScreenCoords.x > RsGlobal.screenWidth || ScreenCoords.x < 0.0f ||
-                    ScreenCoords.y > RsGlobal.screenHeight || ScreenCoords.y < 0.0f)
+                if (ScreenCoords.x > DEFAULT_SCREEN_WIDTH || ScreenCoords.x < 0.0f ||
+                    ScreenCoords.y > DEFAULT_SCREEN_HEIGHT || ScreenCoords.y < 0.0f)
                 {
                     if (CGameLogic::IsCoopGameGoingOn())
                     {
@@ -249,8 +249,8 @@ void CWeaponEffects::Render()
                         fRadialAngle = CMaths::ATan2(fOffsetUp, fOffsetRight);
                         float fTempPedSin = CMaths::Sin(fRadialAngle);
                         float fTempPedCos = CMaths::Cos(fRadialAngle);
-                        triPts[0].x = (1.0f - fTempCamCos) * RsGlobal.screenWidth * 0.5f;
-                        triPts[0].y = (1.0f - fTempCamSin) * RsGlobal.screenHeight * 0.5f;
+                        triPts[0].x = (1.0f - fTempCamCos) * DEFAULT_SCREEN_WIDTH * 0.5f;
+                        triPts[0].y = (1.0f - fTempCamSin) * DEFAULT_SCREEN_HEIGHT * 0.5f;
                         triPts[1].x = triPts[0].x + (fTempPedCos + fTempPedSin * 0.5f) * TEST_EXTRA_TRI_SIZE;
                         triPts[1].y = triPts[0].y + fTempPedSin * TEST_EXTRA_TRI_SIZE -
                                       fTempPedCos * TEST_EXTRA_TRI_SIZE * 0.5f;
@@ -372,8 +372,8 @@ void CWeaponEffects::Render()
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpCrossHairTex));
         // PC draws the passenger's crosshair whatever the ammo, at half Android's size
         CSprite::RenderOneXLUSprite_Rotate_Aspect(
-            (TheCamera.Cams[TheCamera.ActiveCam].X_Targetting + 1.0f) * RsGlobal.screenWidth * 0.5f,
-            (TheCamera.Cams[TheCamera.ActiveCam].Y_Targetting + 1.0f) * RsGlobal.screenHeight * 0.5f, 100.0f, 10.0f,
+            (TheCamera.Cams[TheCamera.ActiveCam].X_Targetting + 1.0f) * DEFAULT_SCREEN_WIDTH * 0.5f,
+            (TheCamera.Cams[TheCamera.ActiveCam].Y_Targetting + 1.0f) * DEFAULT_SCREEN_HEIGHT * 0.5f, 100.0f, 10.0f,
             10.0f, 255, 128, 0, 128, 0.01f, (CTimer::GetTimeInMilliseconds() % 1024) * (TWOPI / 1024.0f), 255);
         CPed *p2ndPed = CWorld::Players[1].pPed;
         if (CWorld::Players[0].pPed->m_pMyVehicle &&

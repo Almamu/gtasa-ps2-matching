@@ -50,7 +50,7 @@ glabel func_00894830
     /* 6F3C 008948BC 34A80046 */  c.lt.s     $f21, $f0
     /* 6F40 008948C0 35000045 */  bc1f       .L00894998
     /* 6F44 008948C4 46A30046 */   mov.s     $f13, $f20
-    /* 6F48 008948C8 3CA20A0C */  jal        func_002A88F0
+    /* 6F48 008948C8 3CA20A0C */  jal        SetScale__5CFontFff
     /* 6F4C 008948CC 00000000 */   nop
     /* 6F50 008948D0 5C00A427 */  addiu      $a0, $sp, 0x5C
     /* 6F54 008948D4 2D280000 */  daddu      $a1, $zero, $zero
@@ -58,7 +58,7 @@ glabel func_00894830
     /* 6F5C 008948DC 2D380000 */  daddu      $a3, $zero, $zero
     /* 6F60 008948E0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 6F64 008948E4 FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 6F68 008948E8 7CA20A0C */  jal        func_002A89F0
+    /* 6F68 008948E8 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 6F6C 008948EC 5C00A427 */   addiu     $a0, $sp, 0x5C
     /* 6F70 008948F0 5C00A427 */  addiu      $a0, $sp, 0x5C
     /* 6F74 008948F4 F451220C */  jal        func_008947D0
@@ -76,7 +76,7 @@ glabel func_00894830
     /* 6FA4 00894924 2D38A000 */  daddu      $a3, $a1, $zero
     /* 6FA8 00894928 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 6FAC 0089492C 2D40A000 */   daddu     $t0, $a1, $zero
-    /* 6FB0 00894930 7CA20A0C */  jal        func_002A89F0
+    /* 6FB0 00894930 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 6FB4 00894934 5800A427 */   addiu     $a0, $sp, 0x58
     /* 6FB8 00894938 5800A427 */  addiu      $a0, $sp, 0x58
     /* 6FBC 0089493C F451220C */  jal        func_008947D0
@@ -89,7 +89,7 @@ glabel func_00894830
     /* 6FD4 00894954 2D38A000 */  daddu      $a3, $a1, $zero
     /* 6FD8 00894958 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 6FDC 0089495C 2D40A000 */   daddu     $t0, $a1, $zero
-    /* 6FE0 00894960 7CA20A0C */  jal        func_002A89F0
+    /* 6FE0 00894960 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 6FE4 00894964 5400A427 */   addiu     $a0, $sp, 0x54
     /* 6FE8 00894968 5400A427 */  addiu      $a0, $sp, 0x54
     /* 6FEC 0089496C F451220C */  jal        func_008947D0

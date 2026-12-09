@@ -983,11 +983,11 @@ glabel func_002D3F40
   jlabel .L002D4CE4
     /* 1D4E64 002D4CE4 0C003216 */  bne        $s1, $s2, .L002D4D18
     /* 1D4E68 002D4CE8 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D4E6C 002D4CEC 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D4E6C 002D4CEC 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D4E70 002D4CF0 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D4E74 002D4CF4 80BF8527 */  addiu      $a1, $gp, %gp_rel(D_00667170)
     /* 1D4E78 002D4CF8 643B060C */  jal        Get__5CTextFPCc
-    /* 1D4E7C 002D4CFC 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D4E7C 002D4CFC 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D4E80 002D4D00 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D4E84 002D4D04 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D4E88 002D4D08 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1000,11 +1000,11 @@ glabel func_002D3F40
   jlabel .L002D4D20
     /* 1D4EA0 002D4D20 0C003216 */  bne        $s1, $s2, .L002D4D54
     /* 1D4EA4 002D4D24 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D4EA8 002D4D28 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D4EA8 002D4D28 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D4EAC 002D4D2C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D4EB0 002D4D30 88BF8527 */  addiu      $a1, $gp, %gp_rel(D_00667178)
     /* 1D4EB4 002D4D34 643B060C */  jal        Get__5CTextFPCc
-    /* 1D4EB8 002D4D38 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D4EB8 002D4D38 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D4EBC 002D4D3C 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D4EC0 002D4D40 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D4EC4 002D4D44 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1017,11 +1017,11 @@ glabel func_002D3F40
   jlabel .L002D4D5C
     /* 1D4EDC 002D4D5C 0C003216 */  bne        $s1, $s2, .L002D4D90
     /* 1D4EE0 002D4D60 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D4EE4 002D4D64 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D4EE4 002D4D64 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D4EE8 002D4D68 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D4EEC 002D4D6C 90BF8527 */  addiu      $a1, $gp, %gp_rel(D_00667180)
     /* 1D4EF0 002D4D70 643B060C */  jal        Get__5CTextFPCc
-    /* 1D4EF4 002D4D74 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D4EF4 002D4D74 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D4EF8 002D4D78 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D4EFC 002D4D7C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D4F00 002D4D80 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1034,11 +1034,11 @@ glabel func_002D3F40
   jlabel .L002D4D98
     /* 1D4F18 002D4D98 0C003216 */  bne        $s1, $s2, .L002D4DCC
     /* 1D4F1C 002D4D9C 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D4F20 002D4DA0 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D4F20 002D4DA0 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D4F24 002D4DA4 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D4F28 002D4DA8 98BF8527 */  addiu      $a1, $gp, %gp_rel(D_00667188)
     /* 1D4F2C 002D4DAC 643B060C */  jal        Get__5CTextFPCc
-    /* 1D4F30 002D4DB0 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D4F30 002D4DB0 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D4F34 002D4DB4 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D4F38 002D4DB8 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D4F3C 002D4DBC 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1051,11 +1051,11 @@ glabel func_002D3F40
   jlabel .L002D4DD4
     /* 1D4F54 002D4DD4 0C003216 */  bne        $s1, $s2, .L002D4E08
     /* 1D4F58 002D4DD8 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D4F5C 002D4DDC 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D4F5C 002D4DDC 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D4F60 002D4DE0 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D4F64 002D4DE4 A0BF8527 */  addiu      $a1, $gp, %gp_rel(D_00667190)
     /* 1D4F68 002D4DE8 643B060C */  jal        Get__5CTextFPCc
-    /* 1D4F6C 002D4DEC 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D4F6C 002D4DEC 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D4F70 002D4DF0 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D4F74 002D4DF4 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D4F78 002D4DF8 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1068,11 +1068,11 @@ glabel func_002D3F40
   jlabel .L002D4E10
     /* 1D4F90 002D4E10 0C003216 */  bne        $s1, $s2, .L002D4E44
     /* 1D4F94 002D4E14 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D4F98 002D4E18 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D4F98 002D4E18 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D4F9C 002D4E1C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D4FA0 002D4E20 A8BF8527 */  addiu      $a1, $gp, %gp_rel(D_00667198)
     /* 1D4FA4 002D4E24 643B060C */  jal        Get__5CTextFPCc
-    /* 1D4FA8 002D4E28 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D4FA8 002D4E28 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D4FAC 002D4E2C 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D4FB0 002D4E30 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D4FB4 002D4E34 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1085,11 +1085,11 @@ glabel func_002D3F40
   jlabel .L002D4E4C
     /* 1D4FCC 002D4E4C 0C003216 */  bne        $s1, $s2, .L002D4E80
     /* 1D4FD0 002D4E50 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D4FD4 002D4E54 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D4FD4 002D4E54 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D4FD8 002D4E58 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D4FDC 002D4E5C B0BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671A0)
     /* 1D4FE0 002D4E60 643B060C */  jal        Get__5CTextFPCc
-    /* 1D4FE4 002D4E64 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D4FE4 002D4E64 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D4FE8 002D4E68 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D4FEC 002D4E6C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D4FF0 002D4E70 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1102,11 +1102,11 @@ glabel func_002D3F40
   jlabel .L002D4E88
     /* 1D5008 002D4E88 0C003216 */  bne        $s1, $s2, .L002D4EBC
     /* 1D500C 002D4E8C 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5010 002D4E90 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5010 002D4E90 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5014 002D4E94 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5018 002D4E98 B8BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671A8)
     /* 1D501C 002D4E9C 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5020 002D4EA0 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5020 002D4EA0 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5024 002D4EA4 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5028 002D4EA8 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D502C 002D4EAC 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1225,11 +1225,11 @@ glabel func_002D3F40
     /* 1D51C8 002D5048 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D51CC 002D504C 0C005214 */  bne        $v0, $s2, .L002D5080
     /* 1D51D0 002D5050 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D51D4 002D5054 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D51D4 002D5054 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D51D8 002D5058 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D51DC 002D505C C0BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671B0)
     /* 1D51E0 002D5060 643B060C */  jal        Get__5CTextFPCc
-    /* 1D51E4 002D5064 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D51E4 002D5064 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D51E8 002D5068 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D51EC 002D506C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D51F0 002D5070 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1243,11 +1243,11 @@ glabel func_002D3F40
     /* 1D5208 002D5088 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D520C 002D508C 0C005214 */  bne        $v0, $s2, .L002D50C0
     /* 1D5210 002D5090 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5214 002D5094 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5214 002D5094 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5218 002D5098 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D521C 002D509C C8BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671B8)
     /* 1D5220 002D50A0 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5224 002D50A4 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5224 002D50A4 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5228 002D50A8 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D522C 002D50AC 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5230 002D50B0 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1261,11 +1261,11 @@ glabel func_002D3F40
     /* 1D5248 002D50C8 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D524C 002D50CC 0C005214 */  bne        $v0, $s2, .L002D5100
     /* 1D5250 002D50D0 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5254 002D50D4 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5254 002D50D4 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5258 002D50D8 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D525C 002D50DC D0BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671C0)
     /* 1D5260 002D50E0 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5264 002D50E4 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5264 002D50E4 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5268 002D50E8 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D526C 002D50EC 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5270 002D50F0 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1279,11 +1279,11 @@ glabel func_002D3F40
     /* 1D5288 002D5108 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D528C 002D510C 0C005214 */  bne        $v0, $s2, .L002D5140
     /* 1D5290 002D5110 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5294 002D5114 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5294 002D5114 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5298 002D5118 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D529C 002D511C D8BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671C8)
     /* 1D52A0 002D5120 643B060C */  jal        Get__5CTextFPCc
-    /* 1D52A4 002D5124 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D52A4 002D5124 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D52A8 002D5128 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D52AC 002D512C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D52B0 002D5130 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1297,11 +1297,11 @@ glabel func_002D3F40
     /* 1D52C8 002D5148 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D52CC 002D514C 0C005214 */  bne        $v0, $s2, .L002D5180
     /* 1D52D0 002D5150 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D52D4 002D5154 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D52D4 002D5154 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D52D8 002D5158 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D52DC 002D515C E0BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671D0)
     /* 1D52E0 002D5160 643B060C */  jal        Get__5CTextFPCc
-    /* 1D52E4 002D5164 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D52E4 002D5164 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D52E8 002D5168 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D52EC 002D516C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D52F0 002D5170 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1315,11 +1315,11 @@ glabel func_002D3F40
     /* 1D5308 002D5188 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D530C 002D518C 0C005214 */  bne        $v0, $s2, .L002D51C0
     /* 1D5310 002D5190 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5314 002D5194 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5314 002D5194 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5318 002D5198 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D531C 002D519C E8BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671D8)
     /* 1D5320 002D51A0 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5324 002D51A4 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5324 002D51A4 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5328 002D51A8 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D532C 002D51AC 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5330 002D51B0 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1333,11 +1333,11 @@ glabel func_002D3F40
     /* 1D5348 002D51C8 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D534C 002D51CC 0C005214 */  bne        $v0, $s2, .L002D5200
     /* 1D5350 002D51D0 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5354 002D51D4 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5354 002D51D4 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5358 002D51D8 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D535C 002D51DC F0BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671E0)
     /* 1D5360 002D51E0 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5364 002D51E4 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5364 002D51E4 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5368 002D51E8 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D536C 002D51EC 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5370 002D51F0 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1351,11 +1351,11 @@ glabel func_002D3F40
     /* 1D5388 002D5208 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D538C 002D520C 0C005214 */  bne        $v0, $s2, .L002D5240
     /* 1D5390 002D5210 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5394 002D5214 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5394 002D5214 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5398 002D5218 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D539C 002D521C F8BF8527 */  addiu      $a1, $gp, %gp_rel(D_006671E8)
     /* 1D53A0 002D5220 643B060C */  jal        Get__5CTextFPCc
-    /* 1D53A4 002D5224 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D53A4 002D5224 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D53A8 002D5228 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D53AC 002D522C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D53B0 002D5230 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1369,11 +1369,11 @@ glabel func_002D3F40
     /* 1D53C8 002D5248 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D53CC 002D524C 0C005214 */  bne        $v0, $s2, .L002D5280
     /* 1D53D0 002D5250 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D53D4 002D5254 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D53D4 002D5254 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D53D8 002D5258 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D53DC 002D525C 00C08527 */  addiu      $a1, $gp, %gp_rel(D_006671F0)
     /* 1D53E0 002D5260 643B060C */  jal        Get__5CTextFPCc
-    /* 1D53E4 002D5264 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D53E4 002D5264 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D53E8 002D5268 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D53EC 002D526C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D53F0 002D5270 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1510,11 +1510,11 @@ glabel func_002D3F40
     /* 1D55D0 002D5450 00000000 */   nop
     /* 1D55D4 002D5454 0C003216 */  bne        $s1, $s2, .L002D5488
     /* 1D55D8 002D5458 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D55DC 002D545C 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D55DC 002D545C 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D55E0 002D5460 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D55E4 002D5464 08C08527 */  addiu      $a1, $gp, %gp_rel(D_006671F8)
     /* 1D55E8 002D5468 643B060C */  jal        Get__5CTextFPCc
-    /* 1D55EC 002D546C 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D55EC 002D546C 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D55F0 002D5470 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D55F4 002D5474 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D55F8 002D5478 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1531,11 +1531,11 @@ glabel func_002D3F40
     /* 1D561C 002D549C 00000000 */   nop
     /* 1D5620 002D54A0 0C003216 */  bne        $s1, $s2, .L002D54D4
     /* 1D5624 002D54A4 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5628 002D54A8 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5628 002D54A8 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D562C 002D54AC 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5630 002D54B0 10C08527 */  addiu      $a1, $gp, %gp_rel(D_00667200)
     /* 1D5634 002D54B4 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5638 002D54B8 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5638 002D54B8 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D563C 002D54BC 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5640 002D54C0 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5644 002D54C4 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1553,11 +1553,11 @@ glabel func_002D3F40
     /* 1D566C 002D54EC 00000000 */   nop
     /* 1D5670 002D54F0 0C003216 */  bne        $s1, $s2, .L002D5524
     /* 1D5674 002D54F4 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5678 002D54F8 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5678 002D54F8 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D567C 002D54FC 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5680 002D5500 18C08527 */  addiu      $a1, $gp, %gp_rel(D_00667208)
     /* 1D5684 002D5504 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5688 002D5508 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5688 002D5508 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D568C 002D550C 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5690 002D5510 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5694 002D5514 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1576,11 +1576,11 @@ glabel func_002D3F40
     /* 1D56BC 002D553C 00000000 */   nop
     /* 1D56C0 002D5540 0C003216 */  bne        $s1, $s2, .L002D5574
     /* 1D56C4 002D5544 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D56C8 002D5548 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D56C8 002D5548 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D56CC 002D554C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D56D0 002D5550 20C08527 */  addiu      $a1, $gp, %gp_rel(D_00667210)
     /* 1D56D4 002D5554 643B060C */  jal        Get__5CTextFPCc
-    /* 1D56D8 002D5558 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D56D8 002D5558 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D56DC 002D555C 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D56E0 002D5560 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D56E4 002D5564 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1598,11 +1598,11 @@ glabel func_002D3F40
     /* 1D570C 002D558C 03008128 */   slti      $at, $a0, 0x3
     /* 1D5710 002D5590 0C003216 */  bne        $s1, $s2, .L002D55C4
     /* 1D5714 002D5594 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5718 002D5598 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5718 002D5598 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D571C 002D559C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5720 002D55A0 28C08527 */  addiu      $a1, $gp, %gp_rel(D_00667218)
     /* 1D5724 002D55A4 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5728 002D55A8 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5728 002D55A8 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D572C 002D55AC 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5730 002D55B0 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5734 002D55B4 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1621,11 +1621,11 @@ glabel func_002D3F40
     /* 1D575C 002D55DC 00000000 */   nop
     /* 1D5760 002D55E0 0C003216 */  bne        $s1, $s2, .L002D5614
     /* 1D5764 002D55E4 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5768 002D55E8 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5768 002D55E8 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D576C 002D55EC 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5770 002D55F0 30C08527 */  addiu      $a1, $gp, %gp_rel(D_00667220)
     /* 1D5774 002D55F4 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5778 002D55F8 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5778 002D55F8 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D577C 002D55FC 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5780 002D5600 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5784 002D5604 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1643,11 +1643,11 @@ glabel func_002D3F40
     /* 1D57AC 002D562C 04008128 */   slti      $at, $a0, 0x4
     /* 1D57B0 002D5630 0C003216 */  bne        $s1, $s2, .L002D5664
     /* 1D57B4 002D5634 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D57B8 002D5638 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D57B8 002D5638 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D57BC 002D563C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D57C0 002D5640 38C08527 */  addiu      $a1, $gp, %gp_rel(D_00667228)
     /* 1D57C4 002D5644 643B060C */  jal        Get__5CTextFPCc
-    /* 1D57C8 002D5648 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D57C8 002D5648 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D57CC 002D564C 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D57D0 002D5650 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D57D4 002D5654 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1666,11 +1666,11 @@ glabel func_002D3F40
     /* 1D57FC 002D567C 00000000 */   nop
     /* 1D5800 002D5680 0C003216 */  bne        $s1, $s2, .L002D56B4
     /* 1D5804 002D5684 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5808 002D5688 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5808 002D5688 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D580C 002D568C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5810 002D5690 40C08527 */  addiu      $a1, $gp, %gp_rel(D_00667230)
     /* 1D5814 002D5694 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5818 002D5698 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5818 002D5698 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D581C 002D569C 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5820 002D56A0 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5824 002D56A4 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1688,11 +1688,11 @@ glabel func_002D3F40
     /* 1D584C 002D56CC 05008128 */   slti      $at, $a0, 0x5
     /* 1D5850 002D56D0 0C003216 */  bne        $s1, $s2, .L002D5704
     /* 1D5854 002D56D4 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5858 002D56D8 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5858 002D56D8 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D585C 002D56DC 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5860 002D56E0 48C08527 */  addiu      $a1, $gp, %gp_rel(D_00667238)
     /* 1D5864 002D56E4 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5868 002D56E8 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5868 002D56E8 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D586C 002D56EC 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5870 002D56F0 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5874 002D56F4 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1711,11 +1711,11 @@ glabel func_002D3F40
     /* 1D589C 002D571C 00000000 */   nop
     /* 1D58A0 002D5720 0C003216 */  bne        $s1, $s2, .L002D5754
     /* 1D58A4 002D5724 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D58A8 002D5728 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D58A8 002D5728 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D58AC 002D572C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D58B0 002D5730 50C08527 */  addiu      $a1, $gp, %gp_rel(D_00667240)
     /* 1D58B4 002D5734 643B060C */  jal        Get__5CTextFPCc
-    /* 1D58B8 002D5738 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D58B8 002D5738 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D58BC 002D573C 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D58C0 002D5740 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D58C4 002D5744 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1732,11 +1732,11 @@ glabel func_002D3F40
     /* 1D58E8 002D5768 0B008128 */   slti      $at, $a0, 0xB
     /* 1D58EC 002D576C 0C003216 */  bne        $s1, $s2, .L002D57A0
     /* 1D58F0 002D5770 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D58F4 002D5774 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D58F4 002D5774 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D58F8 002D5778 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D58FC 002D577C 58C08527 */  addiu      $a1, $gp, %gp_rel(D_00667248)
     /* 1D5900 002D5780 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5904 002D5784 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5904 002D5784 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5908 002D5788 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D590C 002D578C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5910 002D5790 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1755,11 +1755,11 @@ glabel func_002D3F40
     /* 1D5938 002D57B8 00000000 */   nop
     /* 1D593C 002D57BC 0C003216 */  bne        $s1, $s2, .L002D57F0
     /* 1D5940 002D57C0 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5944 002D57C4 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5944 002D57C4 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5948 002D57C8 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D594C 002D57CC 60C08527 */  addiu      $a1, $gp, %gp_rel(D_00667250)
     /* 1D5950 002D57D0 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5954 002D57D4 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5954 002D57D4 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5958 002D57D8 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D595C 002D57DC 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5960 002D57E0 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1776,11 +1776,11 @@ glabel func_002D3F40
     /* 1D5984 002D5804 1A008128 */   slti      $at, $a0, 0x1A
     /* 1D5988 002D5808 0C003216 */  bne        $s1, $s2, .L002D583C
     /* 1D598C 002D580C 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5990 002D5810 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5990 002D5810 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5994 002D5814 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5998 002D5818 68C08527 */  addiu      $a1, $gp, %gp_rel(D_00667258)
     /* 1D599C 002D581C 643B060C */  jal        Get__5CTextFPCc
-    /* 1D59A0 002D5820 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D59A0 002D5820 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D59A4 002D5824 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D59A8 002D5828 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D59AC 002D582C 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1799,11 +1799,11 @@ glabel func_002D3F40
     /* 1D59D4 002D5854 00000000 */   nop
     /* 1D59D8 002D5858 0C003216 */  bne        $s1, $s2, .L002D588C
     /* 1D59DC 002D585C 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D59E0 002D5860 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D59E0 002D5860 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D59E4 002D5864 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D59E8 002D5868 70C08527 */  addiu      $a1, $gp, %gp_rel(D_00667260)
     /* 1D59EC 002D586C 643B060C */  jal        Get__5CTextFPCc
-    /* 1D59F0 002D5870 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D59F0 002D5870 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D59F4 002D5874 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D59F8 002D5878 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D59FC 002D587C 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1820,11 +1820,11 @@ glabel func_002D3F40
     /* 1D5A20 002D58A0 32008128 */   slti      $at, $a0, 0x32
     /* 1D5A24 002D58A4 0C003216 */  bne        $s1, $s2, .L002D58D8
     /* 1D5A28 002D58A8 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5A2C 002D58AC 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5A2C 002D58AC 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5A30 002D58B0 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5A34 002D58B4 78C08527 */  addiu      $a1, $gp, %gp_rel(D_00667268)
     /* 1D5A38 002D58B8 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5A3C 002D58BC 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5A3C 002D58BC 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5A40 002D58C0 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5A44 002D58C4 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5A48 002D58C8 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1844,11 +1844,11 @@ glabel func_002D3F40
     /* 1D5A74 002D58F4 00000000 */   nop
     /* 1D5A78 002D58F8 0C003216 */  bne        $s1, $s2, .L002D592C
     /* 1D5A7C 002D58FC 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5A80 002D5900 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5A80 002D5900 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5A84 002D5904 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5A88 002D5908 80C08527 */  addiu      $a1, $gp, %gp_rel(D_00667270)
     /* 1D5A8C 002D590C 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5A90 002D5910 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5A90 002D5910 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5A94 002D5914 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5A98 002D5918 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5A9C 002D591C 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1867,11 +1867,11 @@ glabel func_002D3F40
     /* 1D5AC4 002D5944 00000000 */   nop
     /* 1D5AC8 002D5948 0C003216 */  bne        $s1, $s2, .L002D597C
     /* 1D5ACC 002D594C 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5AD0 002D5950 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5AD0 002D5950 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5AD4 002D5954 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5AD8 002D5958 88C08527 */  addiu      $a1, $gp, %gp_rel(D_00667278)
     /* 1D5ADC 002D595C 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5AE0 002D5960 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5AE0 002D5960 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5AE4 002D5964 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5AE8 002D5968 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5AEC 002D596C 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1888,11 +1888,11 @@ glabel func_002D3F40
     /* 1D5B10 002D5990 00000000 */   nop
     /* 1D5B14 002D5994 0C003216 */  bne        $s1, $s2, .L002D59C8
     /* 1D5B18 002D5998 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5B1C 002D599C 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5B1C 002D599C 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5B20 002D59A0 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5B24 002D59A4 90C08527 */  addiu      $a1, $gp, %gp_rel(D_00667280)
     /* 1D5B28 002D59A8 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5B2C 002D59AC 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5B2C 002D59AC 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5B30 002D59B0 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5B34 002D59B4 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5B38 002D59B8 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1905,11 +1905,11 @@ glabel func_002D3F40
   .L002D59D0:
     /* 1D5B50 002D59D0 0C003216 */  bne        $s1, $s2, .L002D5A04
     /* 1D5B54 002D59D4 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5B58 002D59D8 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5B58 002D59D8 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5B5C 002D59DC 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5B60 002D59E0 98C08527 */  addiu      $a1, $gp, %gp_rel(D_00667288)
     /* 1D5B64 002D59E4 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5B68 002D59E8 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5B68 002D59E8 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5B6C 002D59EC 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5B70 002D59F0 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5B74 002D59F4 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -1982,11 +1982,11 @@ glabel func_002D3F40
     /* 1D5C64 002D5AE4 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D5C68 002D5AE8 0C005214 */  bne        $v0, $s2, .L002D5B1C
     /* 1D5C6C 002D5AEC 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5C70 002D5AF0 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5C70 002D5AF0 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5C74 002D5AF4 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5C78 002D5AF8 8000A527 */  addiu      $a1, $sp, 0x80
     /* 1D5C7C 002D5AFC 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5C80 002D5B00 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5C80 002D5B00 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5C84 002D5B04 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5C88 002D5B08 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5C8C 002D5B0C 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -2060,11 +2060,11 @@ glabel func_002D3F40
     /* 1D5D80 002D5C00 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D5D84 002D5C04 0C005214 */  bne        $v0, $s2, .L002D5C38
     /* 1D5D88 002D5C08 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1D5D8C 002D5C0C 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5D8C 002D5C0C 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5D90 002D5C10 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5D94 002D5C14 7800A527 */  addiu      $a1, $sp, 0x78
     /* 1D5D98 002D5C18 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5D9C 002D5C1C 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5D9C 002D5C1C 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5DA0 002D5C20 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5DA4 002D5C24 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5DA8 002D5C28 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -2171,11 +2171,11 @@ glabel func_002D3F40
     /* 1D5F10 002D5D90 0D005214 */  bne        $v0, $s2, .L002D5DC8
     /* 1D5F14 002D5D94 6A00043C */   lui       $a0, %hi(TheText)
     /* 1D5F18 002D5D98 7000053C */  lui        $a1, %hi(gString)
-    /* 1D5F1C 002D5D9C 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D5F1C 002D5D9C 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D5F20 002D5DA0 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D5F24 002D5DA4 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 1D5F28 002D5DA8 643B060C */  jal        Get__5CTextFPCc
-    /* 1D5F2C 002D5DAC 20FE20A0 */   sb        $zero, %lo(D_0069FE20)($at)
+    /* 1D5F2C 002D5DAC 20FE20A0 */   sb        $zero, %lo(gGxtString)($at)
     /* 1D5F30 002D5DB0 6A00043C */  lui        $a0, %hi(D_0069FF80)
     /* 1D5F34 002D5DB4 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D5F38 002D5DB8 60950A0C */  jal        GxtCharStrcpy__FPcPCc
@@ -2271,10 +2271,10 @@ glabel func_002D3F40
     /* 1D6070 002D5EF0 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 1D6074 002D5EF4 643B060C */  jal        Get__5CTextFPCc
     /* 1D6078 002D5EF8 00F7A524 */   addiu     $a1, $a1, %lo(gString)
-    /* 1D607C 002D5EFC 6A00043C */  lui        $a0, %hi(D_0069FE20)
+    /* 1D607C 002D5EFC 6A00043C */  lui        $a0, %hi(gGxtString)
     /* 1D6080 002D5F00 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D6084 002D5F04 60950A0C */  jal        GxtCharStrcpy__FPcPCc
-    /* 1D6088 002D5F08 20FE8424 */   addiu     $a0, $a0, %lo(D_0069FE20)
+    /* 1D6088 002D5F08 20FE8424 */   addiu     $a0, $a0, %lo(gGxtString)
     /* 1D608C 002D5F0C 6A00043C */  lui        $a0, %hi(TheText)
     /* 1D6090 002D5F10 7000053C */  lui        $a1, %hi(D_006FF860)
     /* 1D6094 002D5F14 90F38424 */  addiu      $a0, $a0, %lo(TheText)
@@ -2325,10 +2325,10 @@ glabel func_002D3F40
     /* 1D613C 002D5FBC 00F7A524 */   addiu     $a1, $a1, %lo(gString)
     /* 1D6140 002D5FC0 10003216 */  bne        $s1, $s2, .L002D6004
     /* 1D6144 002D5FC4 7000043C */   lui       $a0, %hi(gString)
-    /* 1D6148 002D5FC8 6A00043C */  lui        $a0, %hi(D_0069FE20)
+    /* 1D6148 002D5FC8 6A00043C */  lui        $a0, %hi(gGxtString)
     /* 1D614C 002D5FCC 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D6150 002D5FD0 60950A0C */  jal        GxtCharStrcpy__FPcPCc
-    /* 1D6154 002D5FD4 20FE8424 */   addiu     $a0, $a0, %lo(D_0069FE20)
+    /* 1D6154 002D5FD4 20FE8424 */   addiu     $a0, $a0, %lo(gGxtString)
     /* 1D6158 002D5FD8 6A00043C */  lui        $a0, %hi(TheText)
     /* 1D615C 002D5FDC 7000053C */  lui        $a1, %hi(D_006FF860)
     /* 1D6160 002D5FE0 90F38424 */  addiu      $a0, $a0, %lo(TheText)
@@ -2353,9 +2353,9 @@ glabel func_002D3F40
     /* 1D61A8 002D6028 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D61AC 002D602C 08005214 */  bne        $v0, $s2, .L002D6050
     /* 1D61B0 002D6030 6A00043C */   lui       $a0, %hi(D_0069FF80)
-    /* 1D61B4 002D6034 6A00013C */  lui        $at, %hi(D_0069FE20)
+    /* 1D61B4 002D6034 6A00013C */  lui        $at, %hi(gGxtString)
     /* 1D61B8 002D6038 80FF8424 */  addiu      $a0, $a0, %lo(D_0069FF80)
-    /* 1D61BC 002D603C 20FE20A0 */  sb         $zero, %lo(D_0069FE20)($at)
+    /* 1D61BC 002D603C 20FE20A0 */  sb         $zero, %lo(gGxtString)($at)
     /* 1D61C0 002D6040 60950A0C */  jal        GxtCharStrcpy__FPcPCc
     /* 1D61C4 002D6044 2D288000 */   daddu     $a1, $a0, $zero
     /* 1D61C8 002D6048 0D000010 */  b          .L002D6080

@@ -350,19 +350,19 @@ glabel func_00525800
     /* 425E48 00525CC8 03004010 */  beqz       $v0, .L00525CD8
     /* 425E4C 00525CCC 01000224 */   addiu     $v0, $zero, 0x1
     /* 425E50 00525CD0 03000010 */  b          .L00525CE0
-    /* 425E54 00525CD4 380482A3 */   sb        $v0, %gp_rel(D_0066B628)($gp)
+    /* 425E54 00525CD4 380482A3 */   sb        $v0, %gp_rel(bUseMessageFormatting__11CTheScripts)($gp)
   .L00525CD8:
-    /* 425E58 00525CD8 380480A3 */  sb         $zero, %gp_rel(D_0066B628)($gp)
+    /* 425E58 00525CD8 380480A3 */  sb         $zero, %gp_rel(bUseMessageFormatting__11CTheScripts)($gp)
     /* 425E5C 00525CDC 00000000 */  nop
   .L00525CE0:
     /* 425E60 00525CE0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 425E64 00525CE4 B4E0248C */  lw         $a0, %lo(D_006FE0B4)($at)
     /* 425E68 00525CE8 2D100000 */  daddu      $v0, $zero, $zero
     /* 425E6C 00525CEC 7000013C */  lui        $at, %hi(D_006FE0B8)
-    /* 425E70 00525CF0 3C0484A7 */  sh         $a0, %gp_rel(D_0066B62C)($gp)
+    /* 425E70 00525CF0 3C0484A7 */  sh         $a0, %gp_rel(MessageCentre__11CTheScripts)($gp)
     /* 425E74 00525CF4 B8E0238C */  lw         $v1, %lo(D_006FE0B8)($at)
     /* 425E78 00525CF8 0B060010 */  b          .L00527528
-    /* 425E7C 00525CFC 400483A7 */   sh        $v1, %gp_rel(D_0066B630)($gp)
+    /* 425E7C 00525CFC 400483A7 */   sh        $v1, %gp_rel(MessageWidth__11CTheScripts)($gp)
   jlabel .L00525D00
     /* 425E80 00525D00 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 425E84 00525D04 01000524 */   addiu     $a1, $zero, 0x1

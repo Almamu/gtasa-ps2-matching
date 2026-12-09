@@ -56,7 +56,7 @@ glabel Get_TwoPlayer_AimVector__4CCamFR7CVector
     /* 113B20 002139A0 08014CC6 */  lwc1       $f12, 0x108($s2)
     /* 113B24 002139A4 2D280000 */  daddu      $a1, $zero, $zero
     /* 113B28 002139A8 0C014DC6 */  lwc1       $f13, 0x10C($s2)
-    /* 113B2C 002139AC DCF9040C */  jal        func_0013E770
+    /* 113B2C 002139AC DCF9040C */  jal        FindNearestTargetEntityWithScreenCoors__7CWeaponFfff7CVectorPfPf
     /* 113B30 002139B0 2D300000 */   daddu     $a2, $zero, $zero
     /* 113B34 002139B4 2D804000 */  daddu      $s0, $v0, $zero
     /* 113B38 002139B8 14000012 */  beqz       $s0, .L00213A0C

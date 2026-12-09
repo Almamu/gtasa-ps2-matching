@@ -19,11 +19,11 @@ glabel func_002400B0
     /* 140248 002400C8 1000B07F */  sq         $s0, 0x10($sp)
     /* 14024C 002400CC 2D888000 */  daddu      $s1, $a0, $zero
     /* 140250 002400D0 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 140254 002400D4 D4A20A0C */  jal        func_002A8B50
+    /* 140254 002400D4 D4A20A0C */  jal        SetWrapx__5CFontFf
     /* 140258 002400D8 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 14025C 002400DC 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 140260 002400E0 00608244 */  mtc1       $v0, $f12
-    /* 140264 002400E4 DCA20A0C */  jal        func_002A8B70
+    /* 140264 002400E4 DCA20A0C */  jal        SetRightJustifyWrap__5CFontFf
     /* 140268 002400E8 00000000 */   nop
     /* 14026C 002400EC FF000524 */  addiu      $a1, $zero, 0xFF
     /* 140270 002400F0 5C03A427 */  addiu      $a0, $sp, 0x35C
@@ -41,7 +41,7 @@ glabel func_002400B0
     /* 1402A0 00240120 00708244 */  mtc1       $v0, $f14
     /* 1402A4 00240124 70C20A0C */  jal        Draw__9CSprite2dFffffRC5CRGBA
     /* 1402A8 00240128 C6730046 */   mov.s     $f15, $f14
-    /* 1402AC 0024012C B8A20A0C */  jal        func_002A8AE0
+    /* 1402AC 0024012C B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 1402B0 00240130 01000424 */   addiu     $a0, $zero, 0x1
     /* 1402B4 00240134 9C898DC7 */  lwc1       $f13, %gp_rel(D_00663B8C)($gp)
     /* 1402B8 00240138 44A20A0C */  jal        SetScaleLang__5CFontFff
@@ -51,7 +51,7 @@ glabel func_002400B0
     /* 1402C8 00240148 80B9A524 */  addiu      $a1, $a1, %lo(HudColour)
     /* 1402CC 0024014C A006160C */  jal        GetRGBA__11CHudColoursFUc
     /* 1402D0 00240150 08000624 */   addiu     $a2, $zero, 0x8
-    /* 1402D4 00240154 7CA20A0C */  jal        func_002A89F0
+    /* 1402D4 00240154 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 1402D8 00240158 5803A427 */   addiu     $a0, $sp, 0x358
     /* 1402DC 0024015C 20A30A0C */  jal        SetDropShadowPosition__5CFontFSc
     /* 1402E0 00240160 2D200000 */   daddu     $a0, $zero, $zero
@@ -522,11 +522,11 @@ glabel func_002400B0
     /* 1409F0 00240870 76020224 */  addiu      $v0, $zero, 0x276
   .L00240874:
     /* 1409F4 00240874 00008244 */  mtc1       $v0, $f0
-    /* 1409F8 00240878 D4A20A0C */  jal        func_002A8B50
+    /* 1409F8 00240878 D4A20A0C */  jal        SetWrapx__5CFontFf
     /* 1409FC 0024087C 20038046 */   cvt.s.w   $f12, $f0
     /* 140A00 00240880 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 140A04 00240884 00608244 */  mtc1       $v0, $f12
-    /* 140A08 00240888 DCA20A0C */  jal        func_002A8B70
+    /* 140A08 00240888 DCA20A0C */  jal        SetRightJustifyWrap__5CFontFf
     /* 140A0C 0024088C 00000000 */   nop
     /* 140A10 00240890 3000BFDF */  ld         $ra, 0x30($sp)
     /* 140A14 00240894 0400B5C7 */  lwc1       $f21, 0x4($sp)

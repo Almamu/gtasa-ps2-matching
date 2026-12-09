@@ -328,7 +328,7 @@ void CMenuSystem::Display(uint8 id, bool8 selected)
 void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
 {
     uint8 colour_fade = 0;
-    uint16 y = MENU_FIRST_ROW_Y * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT));
+    uint16 y = MENU_FIRST_ROW_Y * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
 
     if (!selected)
         colour_fade = MENU_UNSELECTED_FADE;
@@ -347,24 +347,24 @@ void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
             if (MenuNumber[id]->ColumnHeader[Column][0])
             {
                 adjust_value = MENU_BORDER_EXTRA_HEIGHT_HEADERS;
-                y = MENU_FIRST_ROW_Y_HEADERS * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT));
+                y = MENU_FIRST_ROW_Y_HEADERS * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
             }
         }
 
         FrontEndMenuManager.DrawWindow(
             CRect(MenuNumber[id]->x_pos, MenuNumber[id]->y_pos,
                   MenuNumber[id]->x_pos +
-                      MENU_BORDER_EXTRA_WIDTH * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)) + total_col_size,
+                      MENU_BORDER_EXTRA_WIDTH * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) + total_col_size,
                   MenuNumber[id]->y_pos +
-                      ((MENU_ROW_HEIGHT * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT))) *
+                      ((MENU_ROW_HEIGHT * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT))) *
                        MenuNumber[id]->TotalItemsInThisMenu) +
-                      (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)) * adjust_value),
+                      (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)) * adjust_value),
             MenuNumber[id]->MainHeader, colour_fade, CRGBA(0, 0, 0, 190), SWIRLS_NONE, true);
     }
 
     CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
-    CFont::SetScale(MENU_TEXT_SCALE * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)),
-                    (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)));
+    CFont::SetScale(MENU_TEXT_SCALE * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)),
+                    (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)));
     CFont::SetDropShadowPosition(2);
     CFont::SetDropColor(CRGBA(0, 0, 0, 255));
     CFont::SetOrientation(FO_CENTRE);
@@ -391,26 +391,26 @@ void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
             {
             case FO_RIGHT:
                 CFont::PrintString(MenuNumber[id]->x_pos +
-                                       MENU_TEXT_X_OFFSET * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)) +
+                                       MENU_TEXT_X_OFFSET * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
                                        total_column_width + MenuNumber[id]->ColumnSize[Column],
                                    MenuNumber[id]->y_pos +
-                                       MENU_HEADER_Y * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)),
+                                       MENU_HEADER_Y * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)),
                                    TheText.Get(MenuNumber[id]->ColumnHeader[Column]));
                 break;
             case FO_CENTRE:
                 CFont::PrintString(MenuNumber[id]->x_pos +
-                                       MENU_TEXT_X_OFFSET * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)) +
+                                       MENU_TEXT_X_OFFSET * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
                                        total_column_width + MenuNumber[id]->ColumnSize[Column] * 0.5f,
                                    MenuNumber[id]->y_pos +
-                                       MENU_HEADER_Y * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)),
+                                       MENU_HEADER_Y * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)),
                                    TheText.Get(MenuNumber[id]->ColumnHeader[Column]));
                 break;
             default:
                 CFont::PrintString(MenuNumber[id]->x_pos +
-                                       MENU_TEXT_X_OFFSET * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)) +
+                                       MENU_TEXT_X_OFFSET * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
                                        total_column_width,
                                    MenuNumber[id]->y_pos +
-                                       MENU_HEADER_Y * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)),
+                                       MENU_HEADER_Y * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)),
                                    TheText.Get(MenuNumber[id]->ColumnHeader[Column]));
                 break;
             }
@@ -470,15 +470,15 @@ void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
                     CMessages::InsertPlayerControlKeysInString(TempString);
 
                     float adptsize = MENU_TEXT_SCALE;
-                    CFont::SetScale(MENU_TEXT_SCALE * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)),
-                                    RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT));
+                    CFont::SetScale(MENU_TEXT_SCALE * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)),
+                                    DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
 
                     float width = CFont::GetStringWidth(TempString, true, false);
                     while (width > MenuNumber[id]->ColumnSize[Column])
                     {
                         adptsize -= MENU_TEXT_SCALE_STEP;
-                        CFont::SetScale(adptsize * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)),
-                                        RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT));
+                        CFont::SetScale(adptsize * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)),
+                                        DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
                         width = CFont::GetStringWidth(TempString, true, false);
                     }
 
@@ -492,21 +492,21 @@ void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
                     case FO_RIGHT:
                         CFont::PrintString(MenuNumber[id]->x_pos +
                                                MENU_TEXT_X_OFFSET *
-                                                   (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)) +
+                                                   (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
                                                total_column_width + MenuNumber[id]->ColumnSize[Column],
                                            MenuNumber[id]->y_pos + y, TempString);
                         break;
                     case FO_CENTRE:
                         CFont::PrintString(MenuNumber[id]->x_pos +
                                                MENU_TEXT_X_OFFSET *
-                                                   (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)) +
+                                                   (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
                                                total_column_width + MenuNumber[id]->ColumnSize[Column] * 0.5f,
                                            MenuNumber[id]->y_pos + y, TempString);
                         break;
                     default:
                         CFont::PrintString(MenuNumber[id]->x_pos +
                                                MENU_TEXT_X_OFFSET *
-                                                   (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)) +
+                                                   (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
                                                total_column_width,
                                            MenuNumber[id]->y_pos + y, TempString);
                         break;
@@ -515,7 +515,7 @@ void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
             }
         }
 
-        y += MENU_ROW_HEIGHT * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT));
+        y += MENU_ROW_HEIGHT * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
     }
 }
 
@@ -557,16 +557,16 @@ void CMenuSystem::DisplayGridMenu(uint8 id, bool8 selected)
             }
 
             CSprite2d::DrawRect(CRect(MenuNumber[id]->x_pos +
-                                          GRID_SWATCH_INSET * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)) +
+                                          GRID_SWATCH_INSET * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
                                           MenuNumber[id]->ColumnSize[0] * Column,
                                       (MenuNumber[id]->y_pos +
-                                       GRID_SWATCH_INSET * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)) +
+                                       GRID_SWATCH_INSET * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)) +
                                        MenuNumber[id]->ColumnSize[0] * Row),
                                       MenuNumber[id]->x_pos + MenuNumber[id]->ColumnSize[0] -
-                                          GRID_SWATCH_INSET * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)) +
+                                          GRID_SWATCH_INSET * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
                                           MenuNumber[id]->ColumnSize[0] * Column,
                                       MenuNumber[id]->y_pos + MenuNumber[id]->ColumnSize[0] -
-                                          GRID_SWATCH_INSET * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)) +
+                                          GRID_SWATCH_INSET * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)) +
                                           MenuNumber[id]->ColumnSize[0] * Row),
                                 CRGBA(col.red, col.green, col.blue, 255));
 

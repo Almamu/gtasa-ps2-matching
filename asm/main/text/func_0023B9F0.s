@@ -299,7 +299,7 @@ glabel func_0023B9F0
     /* 13BF94 0023BE14 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13BF98 0023BE18 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13BF9C 0023BE1C B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13BFA0 0023BE20 BCAB090C */  jal        func_0026AEF0
+    /* 13BFA0 0023BE20 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13BFA4 0023BE24 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13BFA8 0023BE28 A043023C */  lui        $v0, (0x43A00000 >> 16)
     /* 13BFAC 0023BE2C B401B127 */  addiu      $s1, $sp, 0x1B4
@@ -347,7 +347,7 @@ glabel func_0023B9F0
     /* 13C04C 0023BECC 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C050 0023BED0 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C054 0023BED4 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C058 0023BED8 BCAB090C */  jal        func_0026AEF0
+    /* 13C058 0023BED8 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C05C 0023BEDC B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C060 0023BEE0 13000010 */  b          .L0023BF30
     /* 13C064 0023BEE4 B001A1C7 */   lwc1      $f1, 0x1B0($sp)
@@ -367,7 +367,7 @@ glabel func_0023B9F0
     /* 13C098 0023BF18 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C09C 0023BF1C B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C0A0 0023BF20 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C0A4 0023BF24 BCAB090C */  jal        func_0026AEF0
+    /* 13C0A4 0023BF24 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C0A8 0023BF28 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C0AC 0023BF2C B001A1C7 */  lwc1       $f1, 0x1B0($sp)
   .L0023BF30:
@@ -395,7 +395,7 @@ glabel func_0023B9F0
     /* 13C100 0023BF80 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C104 0023BF84 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C108 0023BF88 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C10C 0023BF8C BCAB090C */  jal        func_0026AEF0
+    /* 13C10C 0023BF8C BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C110 0023BF90 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C114 0023BF94 B001A1C7 */  lwc1       $f1, 0x1B0($sp)
   .L0023BF98:
@@ -422,7 +422,7 @@ glabel func_0023B9F0
     /* 13C164 0023BFE4 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C168 0023BFE8 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C16C 0023BFEC B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C170 0023BFF0 BCAB090C */  jal        func_0026AEF0
+    /* 13C170 0023BFF0 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C174 0023BFF4 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C178 0023BFF8 000021C6 */  lwc1       $f1, 0x0($s1)
   .L0023BFFC:
@@ -449,7 +449,7 @@ glabel func_0023B9F0
     /* 13C1C8 0023C048 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C1CC 0023C04C B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C1D0 0023C050 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C1D4 0023C054 BCAB090C */  jal        func_0026AEF0
+    /* 13C1D4 0023C054 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C1D8 0023C058 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C1DC 0023C05C 000021C6 */  lwc1       $f1, 0x0($s1)
   .L0023C060:
@@ -513,7 +513,7 @@ glabel func_0023B9F0
     /* 13C2B4 0023C134 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C2B8 0023C138 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C2BC 0023C13C B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C2C0 0023C140 BCAB090C */  jal        func_0026AEF0
+    /* 13C2C0 0023C140 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C2C4 0023C144 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C2C8 0023C148 2D200000 */  daddu      $a0, $zero, $zero
     /* 13C2CC 0023C14C 2D900000 */  daddu      $s2, $zero, $zero
@@ -702,7 +702,7 @@ glabel func_0023B9F0
     /* 13C580 0023C400 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C584 0023C404 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C588 0023C408 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C58C 0023C40C BCAB090C */  jal        func_0026AEF0
+    /* 13C58C 0023C40C BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C590 0023C410 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C594 0023C414 13000010 */  b          .L0023C464
     /* 13C598 0023C418 C001A1C7 */   lwc1      $f1, 0x1C0($sp)
@@ -722,7 +722,7 @@ glabel func_0023B9F0
     /* 13C5CC 0023C44C 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C5D0 0023C450 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C5D4 0023C454 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C5D8 0023C458 BCAB090C */  jal        func_0026AEF0
+    /* 13C5D8 0023C458 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C5DC 0023C45C B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C5E0 0023C460 C001A1C7 */  lwc1       $f1, 0x1C0($sp)
   .L0023C464:
@@ -817,7 +817,7 @@ glabel func_0023B9F0
     /* 13C730 0023C5B0 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C734 0023C5B4 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C738 0023C5B8 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C73C 0023C5BC BCAB090C */  jal        func_0026AEF0
+    /* 13C73C 0023C5BC BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C740 0023C5C0 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C744 0023C5C4 13000010 */  b          .L0023C614
     /* 13C748 0023C5C8 C401A1C7 */   lwc1      $f1, 0x1C4($sp)
@@ -837,7 +837,7 @@ glabel func_0023B9F0
     /* 13C77C 0023C5FC 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C780 0023C600 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C784 0023C604 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C788 0023C608 BCAB090C */  jal        func_0026AEF0
+    /* 13C788 0023C608 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C78C 0023C60C B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C790 0023C610 C401A1C7 */  lwc1       $f1, 0x1C4($sp)
   .L0023C614:
@@ -936,7 +936,7 @@ glabel func_0023B9F0
     /* 13C8EC 0023C76C 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C8F0 0023C770 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C8F4 0023C774 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C8F8 0023C778 BCAB090C */  jal        func_0026AEF0
+    /* 13C8F8 0023C778 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C8FC 0023C77C B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C900 0023C780 12000010 */  b          .L0023C7CC
     /* 13C904 0023C784 C801A1C7 */   lwc1      $f1, 0x1C8($sp)
@@ -955,7 +955,7 @@ glabel func_0023B9F0
     /* 13C934 0023C7B4 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13C938 0023C7B8 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13C93C 0023C7BC B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13C940 0023C7C0 BCAB090C */  jal        func_0026AEF0
+    /* 13C940 0023C7C0 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13C944 0023C7C4 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13C948 0023C7C8 C801A1C7 */  lwc1       $f1, 0x1C8($sp)
   .L0023C7CC:
@@ -1049,7 +1049,7 @@ glabel func_0023B9F0
     /* 13CA94 0023C914 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13CA98 0023C918 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13CA9C 0023C91C B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13CAA0 0023C920 BCAB090C */  jal        func_0026AEF0
+    /* 13CAA0 0023C920 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13CAA4 0023C924 B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13CAA8 0023C928 12000010 */  b          .L0023C974
     /* 13CAAC 0023C92C CC01A1C7 */   lwc1      $f1, 0x1CC($sp)
@@ -1068,7 +1068,7 @@ glabel func_0023B9F0
     /* 13CADC 0023C95C 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 13CAE0 0023C960 B801A427 */   addiu     $a0, $sp, 0x1B8
     /* 13CAE4 0023C964 B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 13CAE8 0023C968 BCAB090C */  jal        func_0026AEF0
+    /* 13CAE8 0023C968 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 13CAEC 0023C96C B801A527 */   addiu     $a1, $sp, 0x1B8
     /* 13CAF0 0023C970 CC01A1C7 */  lwc1       $f1, 0x1CC($sp)
   .L0023C974:

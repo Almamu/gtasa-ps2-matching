@@ -67,7 +67,7 @@ glabel func_002388A0
     /* 138AF4 00238974 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 138AF8 00238978 E801A427 */   addiu     $a0, $sp, 0x1E8
     /* 138AFC 0023897C E001A427 */  addiu      $a0, $sp, 0x1E0
-    /* 138B00 00238980 BCAB090C */  jal        func_0026AEF0
+    /* 138B00 00238980 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 138B04 00238984 E801A527 */   addiu     $a1, $sp, 0x1E8
     /* 138B08 00238988 740045C6 */  lwc1       $f5, 0x74($s2)
     /* 138B0C 0023898C 0C43023C */  lui        $v0, (0x430C0000 >> 16)
@@ -358,7 +358,7 @@ glabel func_002388A0
     /* 138F4C 00238DCC 9001A0E7 */  swc1       $f0, 0x190($sp)
     /* 138F50 00238DD0 9C01BAE7 */  swc1       $f26, 0x19C($sp)
     /* 138F54 00238DD4 9801B9E7 */  swc1       $f25, 0x198($sp)
-    /* 138F58 00238DD8 10B9090C */  jal        func_0026E440
+    /* 138F58 00238DD8 10B9090C */  jal        DrawRadarSectionMap__6CRadarFii5CRect
     /* 138F5C 00238DDC 9401B8E7 */   swc1      $f24, 0x194($sp)
   .L00238DE0:
     /* 138F60 00238DE0 01007326 */  addiu      $s3, $s3, 0x1
@@ -537,7 +537,7 @@ glabel func_002388A0
     /* 139208 00239088 4C004014 */  bnez       $v0, .L002391BC
     /* 13920C 0023908C 00000000 */   nop
   .L00239090:
-    /* 139210 00239090 48BA090C */  jal        func_0026E920
+    /* 139210 00239090 48BA090C */  jal        DrawRadarGangOverlay__6CRadarFb
     /* 139214 00239094 00000000 */   nop
     /* 139218 00239098 380A828F */  lw         $v0, %gp_rel(ZonesRevealed__9CTheZones)($gp)
     /* 13921C 0023909C 5000412C */  sltiu      $at, $v0, 0x50
@@ -614,7 +614,7 @@ glabel func_002388A0
     /* 139328 002391A8 8C048293 */  lbu        $v0, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)
     /* 13932C 002391AC 03004014 */  bnez       $v0, .L002391BC
     /* 139330 002391B0 00000000 */   nop
-    /* 139334 002391B4 5CA0090C */  jal        func_00268170
+    /* 139334 002391B4 5CA0090C */  jal        DrawBlips__6CRadarFv
     /* 139338 002391B8 00000000 */   nop
   .L002391BC:
     /* 13933C 002391BC 84004292 */  lbu        $v0, 0x84($s2)
@@ -813,11 +813,11 @@ glabel func_002388A0
     /* 139640 002394C0 00000000 */   nop
     /* 139644 002394C4 03000424 */  addiu      $a0, $zero, 0x3
   .L002394C8:
-    /* 139648 002394C8 B8A20A0C */  jal        func_002A8AE0
+    /* 139648 002394C8 B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 13964C 002394CC 00000000 */   nop
     /* 139650 002394D0 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 139654 002394D4 00608244 */  mtc1       $v0, $f12
-    /* 139658 002394D8 D4A20A0C */  jal        func_002A8B50
+    /* 139658 002394D8 D4A20A0C */  jal        SetWrapx__5CFontFf
     /* 13965C 002394DC 00000000 */   nop
     /* 139660 002394E0 0002A427 */  addiu      $a0, $sp, 0x200
     /* 139664 002394E4 2D280000 */  daddu      $a1, $zero, $zero
@@ -825,7 +825,7 @@ glabel func_002388A0
     /* 13966C 002394EC 2D380000 */  daddu      $a3, $zero, $zero
     /* 139670 002394F0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 139674 002394F4 FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 139678 002394F8 E4A20A0C */  jal        func_002A8B90
+    /* 139678 002394F8 E4A20A0C */  jal        SetDropColor__5CFontF5CRGBA
     /* 13967C 002394FC 0002A427 */   addiu     $a0, $sp, 0x200
     /* 139680 00239500 A08B8CC7 */  lwc1       $f12, %gp_rel(D_00663D90)($gp)
     /* 139684 00239504 E0EC080C */  jal        func_0023B380
@@ -835,7 +835,7 @@ glabel func_002388A0
     /* 139694 00239514 E4EC080C */  jal        func_0023B390
     /* 139698 00239518 06050046 */   mov.s     $f20, $f0
     /* 13969C 0023951C 06A30046 */  mov.s      $f12, $f20
-    /* 1396A0 00239520 3CA20A0C */  jal        func_002A88F0
+    /* 1396A0 00239520 3CA20A0C */  jal        SetScale__5CFontFff
     /* 1396A4 00239524 46030046 */   mov.s     $f13, $f0
     /* 1396A8 00239528 E1000524 */  addiu      $a1, $zero, 0xE1
     /* 1396AC 0023952C FC01A427 */  addiu      $a0, $sp, 0x1FC
@@ -843,7 +843,7 @@ glabel func_002388A0
     /* 1396B4 00239534 2D38A000 */  daddu      $a3, $a1, $zero
     /* 1396B8 00239538 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1396BC 0023953C FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 1396C0 00239540 7CA20A0C */  jal        func_002A89F0
+    /* 1396C0 00239540 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 1396C4 00239544 FC01A427 */   addiu     $a0, $sp, 0x1FC
     /* 1396C8 00239548 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 1396CC 0023954C 02000424 */   addiu     $a0, $zero, 0x2
@@ -925,15 +925,15 @@ glabel func_002388A0
     /* 1397EC 0023966C 01000A24 */  addiu      $t2, $zero, 0x1
     /* 1397F0 00239670 B400A0E7 */  swc1       $f0, 0xB4($sp)
     /* 1397F4 00239674 BC00B5E7 */  swc1       $f21, 0xBC($sp)
-    /* 1397F8 00239678 44F9080C */  jal        func_0023E510
+    /* 1397F8 00239678 44F9080C */  jal        DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc
     /* 1397FC 0023967C B800B4E7 */   swc1      $f20, 0xB8($sp)
     /* 139800 00239680 1644023C */  lui        $v0, (0x44160000 >> 16)
     /* 139804 00239684 00608244 */  mtc1       $v0, $f12
-    /* 139808 00239688 D4A20A0C */  jal        func_002A8B50
+    /* 139808 00239688 D4A20A0C */  jal        SetWrapx__5CFontFf
     /* 13980C 0023968C 00000000 */   nop
     /* 139810 00239690 A842023C */  lui        $v0, (0x42A80000 >> 16)
     /* 139814 00239694 00608244 */  mtc1       $v0, $f12
-    /* 139818 00239698 DCA20A0C */  jal        func_002A8B70
+    /* 139818 00239698 DCA20A0C */  jal        SetRightJustifyWrap__5CFontFf
     /* 13981C 0023969C 00000000 */   nop
     /* 139820 002396A0 20A30A0C */  jal        SetDropShadowPosition__5CFontFSc
     /* 139824 002396A4 01000424 */   addiu     $a0, $zero, 0x1
@@ -943,11 +943,11 @@ glabel func_002388A0
     /* 139834 002396B4 2D380000 */  daddu      $a3, $zero, $zero
     /* 139838 002396B8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 13983C 002396BC FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 139840 002396C0 E4A20A0C */  jal        func_002A8B90
+    /* 139840 002396C0 E4A20A0C */  jal        SetDropColor__5CFontF5CRGBA
     /* 139844 002396C4 F401A427 */   addiu     $a0, $sp, 0x1F4
     /* 139848 002396C8 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 13984C 002396CC 01000424 */   addiu     $a0, $zero, 0x1
-    /* 139850 002396D0 B8A20A0C */  jal        func_002A8AE0
+    /* 139850 002396D0 B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 139854 002396D4 02000424 */   addiu     $a0, $zero, 0x2
     /* 139858 002396D8 58868CC7 */  lwc1       $f12, %gp_rel(D_00663848)($gp)
     /* 13985C 002396DC E0EC080C */  jal        func_0023B380
@@ -957,7 +957,7 @@ glabel func_002388A0
     /* 13986C 002396EC E4EC080C */  jal        func_0023B390
     /* 139870 002396F0 06050046 */   mov.s     $f20, $f0
     /* 139874 002396F4 06A30046 */  mov.s      $f12, $f20
-    /* 139878 002396F8 3CA20A0C */  jal        func_002A88F0
+    /* 139878 002396F8 3CA20A0C */  jal        SetScale__5CFontFff
     /* 13987C 002396FC 46030046 */   mov.s     $f13, $f0
     /* 139880 00239700 F001A427 */  addiu      $a0, $sp, 0x1F0
     /* 139884 00239704 AC000524 */  addiu      $a1, $zero, 0xAC
@@ -965,7 +965,7 @@ glabel func_002388A0
     /* 13988C 0023970C F1000724 */  addiu      $a3, $zero, 0xF1
     /* 139890 00239710 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 139894 00239714 FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 139898 00239718 7CA20A0C */  jal        func_002A89F0
+    /* 139898 00239718 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 13989C 0023971C F001A427 */   addiu     $a0, $sp, 0x1F0
     /* 1398A0 00239720 FE42023C */  lui        $v0, (0x42FE0000 >> 16)
     /* 1398A4 00239724 00608244 */  mtc1       $v0, $f12
@@ -987,7 +987,7 @@ glabel func_002388A0
     /* 1398E0 00239760 2D206002 */  daddu      $a0, $s3, $zero
     /* 1398E4 00239764 21104300 */  addu       $v0, $v0, $v1
     /* 1398E8 00239768 00004684 */  lh         $a2, 0x0($v0)
-    /* 1398EC 0023976C 28A7090C */  jal        func_00269CA0
+    /* 1398EC 0023976C 28A7090C */  jal        DrawLegend__6CRadarFiii
     /* 1398F0 00239770 2D288002 */   daddu     $a1, $s4, $zero
     /* 1398F4 00239774 0F003016 */  bne        $s1, $s0, .L002397B4
     /* 1398F8 00239778 9841023C */   lui       $v0, (0x41980000 >> 16)
@@ -1035,11 +1035,11 @@ glabel func_002388A0
   .L00239810:
     /* 139990 00239810 650040A2 */  sb         $zero, 0x65($s2)
     /* 139994 00239814 00008244 */  mtc1       $v0, $f0
-    /* 139998 00239818 D4A20A0C */  jal        func_002A8B50
+    /* 139998 00239818 D4A20A0C */  jal        SetWrapx__5CFontFf
     /* 13999C 0023981C 20038046 */   cvt.s.w   $f12, $f0
     /* 1399A0 00239820 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 1399A4 00239824 00608244 */  mtc1       $v0, $f12
-    /* 1399A8 00239828 DCA20A0C */  jal        func_002A8B70
+    /* 1399A8 00239828 DCA20A0C */  jal        SetRightJustifyWrap__5CFontFf
     /* 1399AC 0023982C 00000000 */   nop
     /* 1399B0 00239830 A000BFDF */  ld         $ra, 0xA0($sp)
     /* 1399B4 00239834 1800BAC7 */  lwc1       $f26, 0x18($sp)

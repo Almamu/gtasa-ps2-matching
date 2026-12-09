@@ -64,3 +64,7 @@ D_00657EB0 = 0x00657EB0;
 
 // two zero words after TxdLoad.cpp's numberTextures (0x667C80, -1), which then fills its asm file
 D_00667C84 = 0x00667C84;
+
+// two floats nothing references yet (588.8, 0.78) after CHud::DrawMissionTitle's 340.67 (0x663DAC), which then fills
+// its asm file
+D_00663DB0 = 0x00663DB0;

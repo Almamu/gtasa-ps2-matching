@@ -17176,6 +17176,7 @@ segments:
       - [0x563F24, sdata, sdata/D_00663DA4]
       - [0x563F28, sdata, sdata/D_00663DA8]
       - [0x563F2C, sdata, sdata/D_00663DAC]
+      - [0x563F30, sdata, sdata/D_00663DB0]
       - [0x563F80, sdata, sdata/D_00663E00]
       - [0x563F88, sdata, sdata/D_00663E08]
       - [0x563F90, sdata, sdata/D_00663E10]

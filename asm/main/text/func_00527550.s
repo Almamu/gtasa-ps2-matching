@@ -1204,7 +1204,7 @@ glabel func_00527550
     /* 4287CC 0052864C 2D100000 */  daddu      $v0, $zero, $zero
     /* 4287D0 00528650 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 4287D4 00528654 68040010 */  b          .L005297F8
-    /* 4287D8 00528658 28BC83A7 */   sh        $v1, %gp_rel(D_00666E18)($gp)
+    /* 4287D8 00528658 28BC83A7 */   sh        $v1, %gp_rel(textBoxWidth)($gp)
     /* 4287DC 0052865C 00000000 */  nop
   jlabel .L00528660
     /* 4287E0 00528660 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -2084,10 +2084,10 @@ glabel func_00527550
     /* 429468 005292E8 03004010 */  beqz       $v0, .L005292F8
     /* 42946C 005292EC 00000000 */   nop
     /* 429470 005292F0 03000010 */  b          .L00529300
-    /* 429474 005292F4 C00B80A3 */   sb        $zero, %gp_rel(D_0066BDB0)($gp)
+    /* 429474 005292F4 C00B80A3 */   sb        $zero, %gp_rel(bScriptDontDisplayVehicleName__4CHud)($gp)
   .L005292F8:
     /* 429478 005292F8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 42947C 005292FC C00B82A3 */  sb         $v0, %gp_rel(D_0066BDB0)($gp)
+    /* 42947C 005292FC C00B82A3 */  sb         $v0, %gp_rel(bScriptDontDisplayVehicleName__4CHud)($gp)
   .L00529300:
     /* 429480 00529300 3D010010 */  b          .L005297F8
     /* 429484 00529304 2D100000 */   daddu     $v0, $zero, $zero

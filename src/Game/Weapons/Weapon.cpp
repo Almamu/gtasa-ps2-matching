@@ -1808,8 +1808,8 @@ bool CWeapon::TakePhotograph(CEntity *pEntity, CVector *cameraPos)
 
                 if (CSprite::CalcScreenCoors(PedCoors, &ScreenCoors, &ScaleX, &ScaleY, false, true))
                 {
-                    if (ScreenCoors.x > RsGlobal.screenWidth * 0.1f && ScreenCoors.x < RsGlobal.screenWidth * 0.9f &&
-                        ScreenCoors.y > RsGlobal.screenHeight * 0.1f && ScreenCoors.y < RsGlobal.screenHeight * 0.9f)
+                    if (ScreenCoors.x > DEFAULT_SCREEN_WIDTH * 0.1f && ScreenCoors.x < DEFAULT_SCREEN_WIDTH * 0.9f &&
+                        ScreenCoors.y > DEFAULT_SCREEN_HEIGHT * 0.1f && ScreenCoors.y < DEFAULT_SCREEN_HEIGHT * 0.9f)
                     {
                         CVector PullIn = TheCamera.GetPosition() - CVector(PedCoors);
                         PullIn.Normalise();
@@ -1854,8 +1854,8 @@ bool CWeapon::TakePhotograph(CEntity *pEntity, CVector *cameraPos)
             {
                 if (CSprite::CalcScreenCoors(ObjectCoors, &ScreenCoors, &ScaleX, &ScaleY, false, true))
                 {
-                    if (ScreenCoors.x > RsGlobal.screenWidth * 0.1f && ScreenCoors.x < RsGlobal.screenWidth * 0.9f &&
-                        ScreenCoors.y > RsGlobal.screenHeight * 0.1f && ScreenCoors.y < RsGlobal.screenHeight * 0.9f)
+                    if (ScreenCoors.x > DEFAULT_SCREEN_WIDTH * 0.1f && ScreenCoors.x < DEFAULT_SCREEN_WIDTH * 0.9f &&
+                        ScreenCoors.y > DEFAULT_SCREEN_HEIGHT * 0.1f && ScreenCoors.y < DEFAULT_SCREEN_HEIGHT * 0.9f)
                     {
                         if (!CWorld::ProcessLineOfSight(TheCamera.GetPosition() +
                                                             TheCamera.m_cameraMatrix.GetForward() * 2.0f,
@@ -3029,10 +3029,10 @@ CEntity *CWeapon::FindNearestTargetEntityWithScreenCoors(float ScreenX, float Sc
 {
     CVector ScreenCoords;
     CEntity *pResult = NULL;
-    float TestDist = RsGlobal.screenWidth / 15.0f, ScaleX, ScaleY, Distance;
+    float TestDist = DEFAULT_SCREEN_WIDTH / 15.0f, ScaleX, ScaleY, Distance;
 
-    ScreenX = (ScreenX + 1.0f) * 0.5f * RsGlobal.screenWidth;
-    ScreenY = (ScreenY + 1.0f) * 0.5f * RsGlobal.screenHeight;
+    ScreenX = (ScreenX + 1.0f) * 0.5f * DEFAULT_SCREEN_WIDTH;
+    ScreenY = (ScreenY + 1.0f) * 0.5f * DEFAULT_SCREEN_HEIGHT;
 
     CPedPool &PedPool = CPools::GetPedPool();
     CPed *pPed;
@@ -3057,8 +3057,8 @@ CEntity *CWeapon::FindNearestTargetEntityWithScreenCoors(float ScreenX, float Sc
 
                         if (pTargetScreenX)
                         {
-                            *pTargetScreenX = ScreenCoords.x / (0.5f * RsGlobal.screenWidth) - 1.0f;
-                            *pTargetScreenY = ScreenCoords.y / (0.5f * RsGlobal.screenHeight) - 1.0f;
+                            *pTargetScreenX = ScreenCoords.x / (0.5f * DEFAULT_SCREEN_WIDTH) - 1.0f;
+                            *pTargetScreenY = ScreenCoords.y / (0.5f * DEFAULT_SCREEN_HEIGHT) - 1.0f;
                         }
                     }
                 }
@@ -3089,8 +3089,8 @@ CEntity *CWeapon::FindNearestTargetEntityWithScreenCoors(float ScreenX, float Sc
 
                         if (pTargetScreenX)
                         {
-                            *pTargetScreenX = ScreenCoords.x / (0.5f * RsGlobal.screenWidth) - 1.0f;
-                            *pTargetScreenY = ScreenCoords.y / (0.5f * RsGlobal.screenHeight) - 1.0f;
+                            *pTargetScreenX = ScreenCoords.x / (0.5f * DEFAULT_SCREEN_WIDTH) - 1.0f;
+                            *pTargetScreenY = ScreenCoords.y / (0.5f * DEFAULT_SCREEN_HEIGHT) - 1.0f;
                         }
                     }
                 }

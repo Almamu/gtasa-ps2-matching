@@ -1957,7 +1957,7 @@ glabel func_003A62E0
     /* 2A80C4 003A7F44 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 2A80C8 003A7F48 2D202002 */  daddu      $a0, $s1, $zero
     /* 2A80CC 003A7F4C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2A80D0 003A7F50 6CA50A0C */  jal        func_002A95B0
+    /* 2A80D0 003A7F50 6CA50A0C */  jal        SetHelpMessageWithNumber__FPcibb
     /* 2A80D4 003A7F54 01000724 */   addiu     $a3, $zero, 0x1
   .L003A7F58:
     /* 2A80D8 003A7F58 03000010 */  b          .L003A7F68

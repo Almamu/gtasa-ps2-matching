@@ -47,7 +47,7 @@ glabel func_0088F360
     /* 1A64 0088F3E4 04001026 */   addiu     $s0, $s0, 0x4
     /* 1A68 0088F3E8 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 1A6C 0088F3EC 00000000 */   nop
-    /* 1A70 0088F3F0 88A30A0C */  jal        func_002A8E20
+    /* 1A70 0088F3F0 88A30A0C */  jal        ReInitialise__4CHudFv
     /* 1A74 0088F3F4 00000000 */   nop
     /* 1A78 0088F3F8 3000BFDF */  ld         $ra, 0x30($sp)
     /* 1A7C 0088F3FC 2000B27B */  lq         $s2, 0x20($sp)

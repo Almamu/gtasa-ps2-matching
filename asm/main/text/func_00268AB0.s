@@ -517,7 +517,7 @@ glabel func_00268AB0
     /* 169394 00269214 7CAB090C */  jal        CalculateBlipAlpha__6CRadarFf
     /* 169398 00269218 06AB0046 */   mov.s     $f12, $f21
     /* 16939C 0026921C 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 1693A0 00269220 BCAB090C */  jal        func_0026AEF0
+    /* 1693A0 00269220 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 1693A4 00269224 4801A527 */   addiu     $a1, $sp, 0x148
     /* 1693A8 00269228 80201400 */  sll        $a0, $s4, 2
     /* 1693AC 0026922C 7000033C */  lui        $v1, %hi(ms_RadarTrace__6CRadar)
@@ -646,7 +646,7 @@ glabel func_00268AB0
     /* 169584 00269404 FF000832 */  andi       $t0, $s0, 0xFF
     /* 169588 00269408 02121000 */  srl        $v0, $s0, 8
     /* 16958C 0026940C 2D480000 */  daddu      $t1, $zero, $zero
-    /* 169590 00269410 ACB1090C */  jal        func_0026C6B0
+    /* 169590 00269410 ACB1090C */  jal        ShowRadarTraceWithHeight__6CRadarFffUiUcUcUcUcUc
     /* 169594 00269414 FF004730 */   andi      $a3, $v0, 0xFF
     /* 169598 00269418 96010010 */  b          .L00269A74
     /* 16959C 0026941C A000BFDF */   ld        $ra, 0xA0($sp)
@@ -677,7 +677,7 @@ glabel func_00268AB0
     /* 1695FC 0026947C FF000832 */  andi       $t0, $s0, 0xFF
     /* 169600 00269480 02121000 */  srl        $v0, $s0, 8
     /* 169604 00269484 01000924 */  addiu      $t1, $zero, 0x1
-    /* 169608 00269488 ACB1090C */  jal        func_0026C6B0
+    /* 169608 00269488 ACB1090C */  jal        ShowRadarTraceWithHeight__6CRadarFffUiUcUcUcUcUc
     /* 16960C 0026948C FF004730 */   andi      $a3, $v0, 0xFF
     /* 169610 00269490 77010010 */  b          .L00269A70
     /* 169614 00269494 00000000 */   nop
@@ -713,7 +713,7 @@ glabel func_00268AB0
     /* 169688 00269508 2D30A000 */  daddu      $a2, $a1, $zero
     /* 16968C 0026950C 4401ADC7 */  lwc1       $f13, 0x144($sp)
     /* 169690 00269510 6C01A727 */  addiu      $a3, $sp, 0x16C
-    /* 169694 00269514 3CB4090C */  jal        func_0026D0F0
+    /* 169694 00269514 3CB4090C */  jal        DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA
     /* 169698 00269518 80031546 */   add.s     $f14, $f0, $f21
     /* 16969C 0026951C 54010010 */  b          .L00269A70
     /* 1696A0 00269520 00000000 */   nop
@@ -737,7 +737,7 @@ glabel func_00268AB0
     /* 1696E4 00269564 2D30A000 */  daddu      $a2, $a1, $zero
     /* 1696E8 00269568 6801A727 */  addiu      $a3, $sp, 0x168
     /* 1696EC 0026956C 00080046 */  add.s      $f0, $f1, $f0
-    /* 1696F0 00269570 3CB4090C */  jal        func_0026D0F0
+    /* 1696F0 00269570 3CB4090C */  jal        DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA
     /* 1696F4 00269574 81AB0046 */   sub.s     $f14, $f21, $f0
     /* 1696F8 00269578 3D010010 */  b          .L00269A70
     /* 1696FC 0026957C 00000000 */   nop
@@ -861,7 +861,7 @@ glabel func_00268AB0
     /* 1698C8 00269748 00708044 */  mtc1       $zero, $f14
     /* 1698CC 0026974C 503C8424 */  addiu      $a0, $a0, %lo(D_00703C50)
     /* 1698D0 00269750 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 1698D4 00269754 3CB4090C */  jal        func_0026D0F0
+    /* 1698D4 00269754 3CB4090C */  jal        DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA
     /* 1698D8 00269758 5C01A727 */   addiu     $a3, $sp, 0x15C
   .L0026975C:
     /* 1698DC 0026975C 80101400 */  sll        $v0, $s4, 2
@@ -896,7 +896,7 @@ glabel func_00268AB0
     /* 16994C 002697CC 7CAB090C */  jal        CalculateBlipAlpha__6CRadarFf
     /* 169950 002697D0 06AB0046 */   mov.s     $f12, $f21
     /* 169954 002697D4 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 169958 002697D8 BCAB090C */  jal        func_0026AEF0
+    /* 169958 002697D8 BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 16995C 002697DC 4801A527 */   addiu     $a1, $sp, 0x148
     /* 169960 002697E0 7000013C */  lui        $at, %hi(D_006FFAA5)
     /* 169964 002697E4 A5FA2390 */  lbu        $v1, %lo(D_006FFAA5)($at)
@@ -935,10 +935,10 @@ glabel func_00268AB0
     /* 1699E4 00269864 830B0046 */  div.s      $f14, $f1, $f0
     /* 1699E8 00269868 00000000 */  nop
     /* 1699EC 0026986C 00000000 */  nop
-    /* 1699F0 00269870 3CB4090C */  jal        func_0026D0F0
+    /* 1699F0 00269870 3CB4090C */  jal        DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA
     /* 1699F4 00269874 00000000 */   nop
     /* 1699F8 00269878 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1699FC 0026987C ACA6090C */  jal        func_00269AB0
+    /* 1699FC 0026987C ACA6090C */  jal        AddBlipToLegendList__6CRadarFUci
     /* 169A00 00269880 39000524 */   addiu     $a1, $zero, 0x39
     /* 169A04 00269884 55000010 */  b          .L002699DC
     /* 169A08 00269888 00000000 */   nop
@@ -977,7 +977,7 @@ glabel func_00268AB0
     /* 169A88 00269908 43100146 */  div.s      $f1, $f2, $f1
     /* 169A8C 0026990C 00000000 */  nop
     /* 169A90 00269910 00000000 */  nop
-    /* 169A94 00269914 3CB4090C */  jal        func_0026D0F0
+    /* 169A94 00269914 3CB4090C */  jal        DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA
     /* 169A98 00269918 81030146 */   sub.s     $f14, $f0, $f1
     /* 169A9C 0026991C 2F000010 */  b          .L002699DC
     /* 169AA0 00269920 00000000 */   nop
@@ -1028,7 +1028,7 @@ glabel func_00268AB0
     /* 169B48 002699C8 FF004630 */  andi       $a2, $v0, 0xFF
     /* 169B4C 002699CC FF000832 */  andi       $t0, $s0, 0xFF
     /* 169B50 002699D0 02121000 */  srl        $v0, $s0, 8
-    /* 169B54 002699D4 ACB1090C */  jal        func_0026C6B0
+    /* 169B54 002699D4 ACB1090C */  jal        ShowRadarTraceWithHeight__6CRadarFffUiUcUcUcUcUc
     /* 169B58 002699D8 FF004730 */   andi      $a3, $v0, 0xFF
   .L002699DC:
     /* 169B5C 002699DC 7000013C */  lui        $at, %hi(D_006FFAA5)
@@ -1040,7 +1040,7 @@ glabel func_00268AB0
     /* 169B74 002699F4 1E002016 */  bnez       $s1, .L00269A70
     /* 169B78 002699F8 00000000 */   nop
     /* 169B7C 002699FC 2D288002 */  daddu      $a1, $s4, $zero
-    /* 169B80 00269A00 ACA6090C */  jal        func_00269AB0
+    /* 169B80 00269A00 ACA6090C */  jal        AddBlipToLegendList__6CRadarFUci
     /* 169B84 00269A04 01000424 */   addiu     $a0, $zero, 0x1
     /* 169B88 00269A08 19000010 */  b          .L00269A70
     /* 169B8C 00269A0C 00000000 */   nop
@@ -1067,7 +1067,7 @@ glabel func_00268AB0
     /* 169BDC 00269A5C 4001ACC7 */  lwc1       $f12, 0x140($sp)
     /* 169BE0 00269A60 00004480 */  lb         $a0, 0x0($v0)
     /* 169BE4 00269A64 4401ADC7 */  lwc1       $f13, 0x144($sp)
-    /* 169BE8 00269A68 D8B4090C */  jal        func_0026D360
+    /* 169BE8 00269A68 D8B4090C */  jal        DrawRadarSprite__6CRadarFUsffUc
     /* 169BEC 00269A6C FF000524 */   addiu     $a1, $zero, 0xFF
   .L00269A70:
     /* 169BF0 00269A70 A000BFDF */  ld         $ra, 0xA0($sp)

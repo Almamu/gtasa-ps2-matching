@@ -106,7 +106,7 @@ void CLoadingScreen::RenderSplash()
 {
     CSprite2d::InitPerFrame();
 
-    CRect ScreenRect(-5.0f, -5.0f, RsGlobal.screenWidth + 5, RsGlobal.screenHeight + 5);
+    CRect ScreenRect(-5.0f, -5.0f, DEFAULT_SCREEN_WIDTH + 5, DEFAULT_SCREEN_HEIGHT + 5);
     CRGBA ScreenColor(255, 255, 255, 255);
 
     RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSCLAMP);
@@ -275,11 +275,11 @@ void CLoadingScreen::RenderLoadingBar()
     BarColor.green = HudColour.GetRGBA(HUD_COLOUR_WHITE).green;
     BarColor.blue = HudColour.GetRGBA(HUD_COLOUR_WHITE).blue;
 
-    float barXPos = LOADING_BAR_X * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH));
+    float barXPos = LOADING_BAR_X * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH));
     float barYPos =
-        RsGlobal.screenHeight - LOADING_BAR_TOP_FROM_BOTTOM * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT));
-    int32 barWidth = LOADING_BAR_WIDTH * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH));
-    int32 barHeight = LOADING_BAR_HEIGHT * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT));
+        DEFAULT_SCREEN_HEIGHT - LOADING_BAR_TOP_FROM_BOTTOM * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
+    int32 barWidth = LOADING_BAR_WIDTH * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH));
+    int32 barHeight = LOADING_BAR_HEIGHT * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
 
     BarColor.alpha = 255;
 

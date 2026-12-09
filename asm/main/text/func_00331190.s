@@ -463,8 +463,8 @@ glabel func_00331190
     /* 2319BC 0033183C F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 2319C0 00331840 000040E4 */   swc1      $f0, 0x0($v0)
     /* 2319C4 00331844 30048497 */  lhu        $a0, %gp_rel(D_0066B620)($gp)
-    /* 2319C8 00331848 7000023C */  lui        $v0, %hi(D_006F9560)
-    /* 2319CC 0033184C 60954224 */  addiu      $v0, $v0, %lo(D_006F9560)
+    /* 2319C8 00331848 7000023C */  lui        $v0, %hi(IntroTextLines__11CTheScripts)
+    /* 2319CC 0033184C 60954224 */  addiu      $v0, $v0, %lo(IntroTextLines__11CTheScripts)
     /* 2319D0 00331850 4001A527 */  addiu      $a1, $sp, 0x140
     /* 2319D4 00331854 08000624 */  addiu      $a2, $zero, 0x8
     /* 2319D8 00331858 00190400 */  sll        $v1, $a0, 4
@@ -532,8 +532,8 @@ glabel func_00331190
     /* 231ACC 0033194C F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 231AD0 00331950 000040E4 */   swc1      $f0, 0x0($v0)
     /* 231AD4 00331954 30048497 */  lhu        $a0, %gp_rel(D_0066B620)($gp)
-    /* 231AD8 00331958 7000023C */  lui        $v0, %hi(D_006F9560)
-    /* 231ADC 0033195C 60954224 */  addiu      $v0, $v0, %lo(D_006F9560)
+    /* 231AD8 00331958 7000023C */  lui        $v0, %hi(IntroTextLines__11CTheScripts)
+    /* 231ADC 0033195C 60954224 */  addiu      $v0, $v0, %lo(IntroTextLines__11CTheScripts)
     /* 231AE0 00331960 4001A527 */  addiu      $a1, $sp, 0x140
     /* 231AE4 00331964 08000624 */  addiu      $a2, $zero, 0x8
     /* 231AE8 00331968 00190400 */  sll        $v1, $a0, 4

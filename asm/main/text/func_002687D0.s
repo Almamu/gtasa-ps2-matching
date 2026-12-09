@@ -113,7 +113,7 @@ glabel func_002687D0
     /* 168AC4 00268944 9000A427 */   addiu     $a0, $sp, 0x90
     /* 168AC8 00268948 FF003032 */  andi       $s0, $s1, 0xFF
   .L0026894C:
-    /* 168ACC 0026894C BCAB090C */  jal        func_0026AEF0
+    /* 168ACC 0026894C BCAB090C */  jal        TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
     /* 168AD0 00268950 9800A527 */   addiu     $a1, $sp, 0x98
     /* 168AD4 00268954 1E006012 */  beqz       $s3, .L002689D0
     /* 168AD8 00268958 00000000 */   nop
@@ -144,7 +144,7 @@ glabel func_002687D0
     /* 168B34 002689B4 24004482 */  lb         $a0, 0x24($s2)
     /* 168B38 002689B8 9000ACC7 */  lwc1       $f12, 0x90($sp)
     /* 168B3C 002689BC 9400ADC7 */  lwc1       $f13, 0x94($sp)
-    /* 168B40 002689C0 D8B4090C */  jal        func_0026D360
+    /* 168B40 002689C0 D8B4090C */  jal        DrawRadarSprite__6CRadarFUsffUc
     /* 168B44 002689C4 FF000524 */   addiu     $a1, $zero, 0xFF
     /* 168B48 002689C8 2E000010 */  b          .L00268A84
     /* 168B4C 002689CC 6000BFDF */   ld        $ra, 0x60($sp)
@@ -191,10 +191,10 @@ glabel func_002687D0
     /* 168BE0 00268A60 02121100 */  srl        $v0, $s1, 8
     /* 168BE4 00268A64 2D400002 */  daddu      $t0, $s0, $zero
     /* 168BE8 00268A68 FF006530 */  andi       $a1, $v1, 0xFF
-    /* 168BEC 00268A6C ACB1090C */  jal        func_0026C6B0
+    /* 168BEC 00268A6C ACB1090C */  jal        ShowRadarTraceWithHeight__6CRadarFffUiUcUcUcUcUc
     /* 168BF0 00268A70 FF004730 */   andi      $a3, $v0, 0xFF
     /* 168BF4 00268A74 2D288002 */  daddu      $a1, $s4, $zero
-    /* 168BF8 00268A78 ACA6090C */  jal        func_00269AB0
+    /* 168BF8 00268A78 ACA6090C */  jal        AddBlipToLegendList__6CRadarFUci
     /* 168BFC 00268A7C 01000424 */   addiu     $a0, $zero, 0x1
   .L00268A80:
     /* 168C00 00268A80 6000BFDF */  ld         $ra, 0x60($sp)

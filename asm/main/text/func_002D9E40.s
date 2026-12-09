@@ -2209,7 +2209,7 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DBEC0 002DBD40 643B060C */  jal        Get__5CTextFPCc
     /* 1DBEC4 002DBD44 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1DBEC8 002DBD48 0800858E */  lw         $a1, 0x8($s4)
-    /* 1DBECC 002DBD4C 6A000B3C */  lui        $t3, %hi(D_0069FE20)
+    /* 1DBECC 002DBD4C 6A000B3C */  lui        $t3, %hi(gGxtString)
     /* 1DBED0 002DBD50 2D204000 */  daddu      $a0, $v0, $zero
     /* 1DBED4 002DBD54 2D300000 */  daddu      $a2, $zero, $zero
     /* 1DBED8 002DBD58 2D380000 */  daddu      $a3, $zero, $zero
@@ -2217,14 +2217,14 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DBEE0 002DBD60 2D480000 */  daddu      $t1, $zero, $zero
     /* 1DBEE4 002DBD64 2D500000 */  daddu      $t2, $zero, $zero
     /* 1DBEE8 002DBD68 1C31060C */  jal        InsertNumberInString__9CMessagesFPciiiiiiPc
-    /* 1DBEEC 002DBD6C 20FE6B25 */   addiu     $t3, $t3, %lo(D_0069FE20)
+    /* 1DBEEC 002DBD6C 20FE6B25 */   addiu     $t3, $t3, %lo(gGxtString)
     /* 1DBEF0 002DBD70 64A40A0C */  jal        HelpMessageShown__4CHudFv
     /* 1DBEF4 002DBD74 00000000 */   nop
     /* 1DBEF8 002DBD78 07004014 */  bnez       $v0, .L002DBD98
     /* 1DBEFC 002DBD7C 00000000 */   nop
-    /* 1DBF00 002DBD80 6A00043C */  lui        $a0, %hi(D_0069FE20)
+    /* 1DBF00 002DBD80 6A00043C */  lui        $a0, %hi(gGxtString)
     /* 1DBF04 002DBD84 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1DBF08 002DBD88 20FE8424 */  addiu      $a0, $a0, %lo(D_0069FE20)
+    /* 1DBF08 002DBD88 20FE8424 */  addiu      $a0, $a0, %lo(gGxtString)
     /* 1DBF0C 002DBD8C 2D300000 */  daddu      $a2, $zero, $zero
     /* 1DBF10 002DBD90 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 1DBF14 002DBD94 2D380000 */   daddu     $a3, $zero, $zero
@@ -2298,7 +2298,7 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DC014 002DBE94 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1DC018 002DBE98 01000324 */  addiu      $v1, $zero, 0x1
     /* 1DC01C 002DBE9C 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 1DC020 002DBEA0 4C0B83A3 */  sb         $v1, %gp_rel(D_0066BD3C)($gp)
+    /* 1DC020 002DBEA0 4C0B83A3 */  sb         $v1, %gp_rel(m_Wants_To_Draw_Hud__4CHud)($gp)
     /* 1DC024 002DBEA4 00688244 */  mtc1       $v0, $f13
     /* 1DC028 002DBEA8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1DC02C 002DBEAC 00608044 */  mtc1       $zero, $f12

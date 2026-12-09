@@ -196,7 +196,7 @@ glabel func_0088E880
     /* 11D4 0088EB54 2D300000 */   daddu     $a2, $zero, $zero
     /* 11D8 0088EB58 80830B0C */  jal        Init__13CMovingThingsFv
     /* 11DC 0088EB5C 00000000 */   nop
-    /* 11E0 0088EB60 D8440B0C */  jal        func_002D1360
+    /* 11E0 0088EB60 D8440B0C */  jal        Init__7CDarkelFv
     /* 11E4 0088EB64 00000000 */   nop
     /* 11E8 0088EB68 2D200000 */  daddu      $a0, $zero, $zero
     /* 11EC 0088EB6C 2D280000 */  daddu      $a1, $zero, $zero

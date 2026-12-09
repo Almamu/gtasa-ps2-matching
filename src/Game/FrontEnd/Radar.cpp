@@ -571,8 +571,9 @@ void CRadar::DrawLegend(Int32 x_position, Int32 y_position, Int32 legend_list_nu
         // the triangles reach 7 (outline) or 5 (colour) up or down and to the sides, the outline's base 6 the other
         // way, and the squares are 5 and 4 each way. ShowRadarTraceWithHeight draws the same shapes from the blip's
         // size: outline Size + 3 (base Size + 2), colour Size + 1, squares Size + 1 and Size
-        x_position = x_position + HUD_MULT_X * (RADAR_LEGEND_ICON_SIZE / 2);
-        y_position = y_position + HUD_MULT_Y * (RADAR_LEGEND_ICON_SIZE / 2);
+        // the PS2 adds to each in turn (0x26A3F4), and its triangle's base is 6 below as a subtraction
+        x_position += HUD_MULT_X * (RADAR_LEGEND_ICON_SIZE / 2);
+        y_position += HUD_MULT_Y * (RADAR_LEGEND_ICON_SIZE / 2);
 
         switch (WhichToDisplay)
         {
@@ -596,9 +597,9 @@ void CRadar::DrawLegend(Int32 x_position, Int32 y_position, Int32 legend_list_nu
             CSprite2d::Draw2DPolygon(x_position, y_position + HUD_MULT_Y * 7.0f,
                                      x_position, y_position + HUD_MULT_Y * 7.0f,
                                      x_position + HUD_MULT_X * 7.0f,
-                                     y_position + HUD_MULT_Y * -6.0f,
+                                     y_position - HUD_MULT_Y * 6.0f,
                                      x_position - HUD_MULT_X * 7.0f,
-                                     y_position + HUD_MULT_Y * -6.0f,
+                                     y_position - HUD_MULT_Y * 6.0f,
                                      CRGBA(0, 0, 0, 255));
             CSprite2d::Draw2DPolygon(x_position, y_position + HUD_MULT_Y * 5.0f,
                                      x_position, y_position + HUD_MULT_Y * 5.0f,
@@ -640,9 +641,8 @@ float CRadar::LimitRadarPoint(CVector2D &radarPt)
 // ShowRadarTrace and ShowRadarTraceWithHeight only match with its body in the file.
 void CRadar::LimitToMap(float *pXPos, float *pYPos)
 {
-    // Android's ternary is int-typed and converted to int16 afterwards, which gives the second and fourth tests' converted
-    // limit a C2 temporary numbered 33 higher (tv228 for tv195), whose hash sorts the sum ahead of the scale; converting
-    // each value as it's assigned, as here (or with both arms int16), keeps the original's order.
+    // Android's ternary is int-typed and converted to int16 afterwards (each value converted as it's assigned here). The
+    // PS2 adds the offset first in the last test, as in the others (0x26ADD4)
     int16 limit_amount;
     if (!FrontEndMenuManager.InOptionsMenu)
         limit_amount = MAP_LIMIT_HALF_SIZE;
@@ -655,8 +655,8 @@ void CRadar::LimitToMap(float *pXPos, float *pYPos)
         *pXPos = (FrontEndMenuManager.MAP_OFFSET_X + limit_amount) * HUD_MULT_X;
     if (*pYPos < (FrontEndMenuManager.MAP_OFFSET_Y - limit_amount) * HUD_MULT_Y)
         *pYPos = (FrontEndMenuManager.MAP_OFFSET_Y - limit_amount) * HUD_MULT_Y;
-    if (*pYPos > HUD_MULT_Y * (limit_amount + FrontEndMenuManager.MAP_OFFSET_Y))
-        *pYPos = HUD_MULT_Y * (limit_amount + FrontEndMenuManager.MAP_OFFSET_Y);
+    if (*pYPos > (FrontEndMenuManager.MAP_OFFSET_Y + limit_amount) * HUD_MULT_Y)
+        *pYPos = (FrontEndMenuManager.MAP_OFFSET_Y + limit_amount) * HUD_MULT_Y;
 }
 
 UInt8 CRadar::CalculateBlipAlpha(float AlphaMultiplier)
@@ -669,20 +669,21 @@ UInt8 CRadar::CalculateBlipAlpha(float AlphaMultiplier)
     return FadeVal;
 }
 
+// the PS2 multiplies the point by the map's scale and halves the radar's size with a division (0x26AF60)
 void CRadar::TransformRadarPointToScreenSpace(CVector2D &screenPt, const CVector2D &radarPt)
 {
     if (FrontEndMenuManager.DisplayingMap)
     {
-        screenPt.x = FrontEndMenuManager.NEW_MAP_SCALE * radarPt.x + FrontEndMenuManager.MAP_OFFSET_X;
-        screenPt.y = FrontEndMenuManager.MAP_OFFSET_Y - FrontEndMenuManager.NEW_MAP_SCALE * radarPt.y;
+        screenPt.x = radarPt.x * FrontEndMenuManager.NEW_MAP_SCALE + FrontEndMenuManager.MAP_OFFSET_X;
+        screenPt.y = FrontEndMenuManager.MAP_OFFSET_Y - radarPt.y * FrontEndMenuManager.NEW_MAP_SCALE;
     }
     else
     {
         float centreX = (0.5f * SCALE_HUD_X(RADAR_WIDTH)) + SCALE_HUD_X(RADAR_LEFT);
-        screenPt.x = centreX + SCALE_HUD_X(RADAR_WIDTH) * radarPt.x * 0.5f;
+        screenPt.x = centreX + SCALE_HUD_X(RADAR_WIDTH) * radarPt.x / 2.0f;
         float height = SCALE_HUD_Y(RADAR_HEIGHT);
         float centreY = (HUD_BOTTOM_Y(RADAR_TOP_FROM_BOTTOM)) + height * 0.5f;
-        screenPt.y = centreY - height * radarPt.y * 0.5f;
+        screenPt.y = centreY - height * radarPt.y / 2.0f;
     }
 }
 
@@ -709,8 +710,7 @@ void CRadar::TransformRadarPointToRealWorldSpace(CVector2D &worldPt, const CVect
 void CRadar::TransformRealWorldToTexCoordSpace(CVector2D &texCoord, const CVector2D &worldPt, int32 tileX, int32 tileY)
 {
     texCoord.x = worldPt.x - (tileX * RADAR_TILE_SIZE - WORLD_HALF_SIZE);
-    texCoord.y = worldPt.y - ((RADAR_NUM_TILES - tileY) * RADAR_TILE_SIZE - WORLD_HALF_SIZE);
-    texCoord.y = -texCoord.y;
+    texCoord.y = -(worldPt.y - ((RADAR_NUM_TILES - tileY) * RADAR_TILE_SIZE - WORLD_HALF_SIZE));
     texCoord /= RADAR_TILE_SIZE;
 }
 
@@ -1174,8 +1174,9 @@ void CRadar::DrawRotatingRadarSprite(CSprite2d *pSprite, float fXPos, float fYPo
     {
         verts[i].x =
             fXPos + (CMaths::Cos(angle + i * HALFPI) * temp.x + CMaths::Sin(angle + i * HALFPI) * temp.y) * Width;
+        // the PS2's y sum has the sine's term first (its call first, 0x26D290)
         verts[i].y =
-            fYPos + (CMaths::Cos(angle + i * HALFPI) * temp.y - CMaths::Sin(angle + i * HALFPI) * temp.x) * Height;
+            fYPos + (-CMaths::Sin(angle + i * HALFPI) * temp.x + CMaths::Cos(angle + i * HALFPI) * temp.y) * Height;
     }
 
     pSprite->Draw(verts[3].x, verts[3].y, verts[2].x, verts[2].y, verts[0].x, verts[0].y, verts[1].x, verts[1].y,
@@ -1207,7 +1208,7 @@ void CRadar::DrawYouAreHereSprite(float fXPos, float fYPos)
         if (GETTIMEINMILLISECONDS() - LastFlash > MAP_PLAYER_FLASH_OFF_TIME)
         {
             LastFlash = GETTIMEINMILLISECONDS();
-            ToDisplayPlayer = true;
+            ToDisplayPlayer = !ToDisplayPlayer;  // the PS2 flips it here too (0x26D560)
         }
     }
 
@@ -1775,8 +1776,15 @@ void CRadar::DrawRadarSprite(UInt16 SpriteID, float fXPos, float fYPos, UInt8 Al
 
 void CRadar::DrawRadarSection(int32 x, int32 y)
 {
+    // the PS2's (0x26DEF0): one index for both loops, the arrays declared up front and the texture tested once
+    int32 i;
+    int32 num;
     RwTexture *pTexture = NULL;
     CVector2D pt[8];
+    CVector2D tc[8];
+    CVector2D sc[8];
+    CVector2D cliprd[8];
+    CVector2D rd[4];
     GetTextureCorners(x, y, pt);
 
     Int32 xTemp = x;
@@ -1789,25 +1797,20 @@ void CRadar::DrawRadarSection(int32 x, int32 y)
         if (gRadarTextures[tex] == -1)
             return;
         RwTexDictionary *pTxd = CTxdStore::GetTxd(gRadarTextures[tex]);
-        if (pTxd == NULL)
-            return;
-        pTexture = GetFirstTexture(pTxd);
+        if (pTxd)
+            pTexture = GetFirstTexture(pTxd);
         if (pTexture == NULL)
             return;
     }
 
-    CVector2D rd[4];
-    for (int32 i = 0; i < 4; i++)
+    for (i = 0; i < 4; i++)
         TransformRealWorldPointToRadarSpace(rd[i], pt[i]);
 
-    CVector2D cliprd[8];
-    int32 num = ClipRadarPoly(cliprd, rd);
+    num = ClipRadarPoly(cliprd, rd);
     if (num == 0)
         return;
 
-    CVector2D tc[8];
-    CVector2D sc[8];
-    for (int32 i = 0; i < num; i++)
+    for (i = 0; i < num; i++)
     {
         TransformRadarPointToRealWorldSpace(pt[i], cliprd[i]);
         TransformRealWorldToTexCoordSpace(tc[i], pt[i], x, y);
@@ -1838,7 +1841,7 @@ void CRadar::DrawRadarSectionMap(int32 x, int32 y, CRect Pos)
 {
     int32 tex;
     RwTexDictionary *pTxd;
-    RwTexture *pTexture;
+    RwTexture *pTexture = NULL;
 
     Int32 xTemp = x;
     Int32 yTemp = y;
@@ -1849,15 +1852,16 @@ void CRadar::DrawRadarSectionMap(int32 x, int32 y, CRect Pos)
         {
             pTxd = CTxdStore::GetTxd(gRadarTextures[tex]);
             if (pTxd)
-            {
                 pTexture = GetFirstTexture(pTxd);
-                if (pTexture)
-                {
-                    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(pTexture));
-                    CSprite2d::SetVertices(Pos, CRGBA(255, 255, 255, 255), CRGBA(255, 255, 255, 255),
-                                           CRGBA(255, 255, 255, 255), CRGBA(255, 255, 255, 255));
-                    RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRIFAN, CSprite2d::maVertices, 4);
-                }
+            // the PS2 tests the texture twice (0x26E53C)
+            if (pTexture == NULL)
+                return;
+            if (pTexture)
+            {
+                RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(pTexture));
+                CSprite2d::SetVertices(Pos, CRGBA(255, 255, 255, 255), CRGBA(255, 255, 255, 255),
+                                       CRGBA(255, 255, 255, 255), CRGBA(255, 255, 255, 255));
+                RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRIFAN, CSprite2d::maVertices, 4);
             }
         }
     }
@@ -1970,9 +1974,10 @@ void CRadar::DrawRadarMap()
         gTransformSin = CMaths::Sin(PI);
         gTransformCos = CMaths::Cos(PI);
 
+        // the PS2 multiplies by 180, then divides by PI (0x26F4B8)
         float horizon = CMaths::ATan2(-FindPlayerVehicle()->GetMatrix().GetForward().z,
                                       FindPlayerVehicle()->GetMatrix().GetUp().z) *
-                        (180.0f / PI);
+                        180.0f / PI;
 
         DrawAreaOnRadar(CRect(vec2Pheight.x - 1000.0f, vec2Pheight.y - horizon * 2.0f, vec2Pheight.x + 1000.0f,
                               vec2Pheight.y + 2000.0f),
@@ -2606,10 +2611,10 @@ void CRadar::DrawBlips()
             TransformRadarPointToScreenSpace(screenPt, radarPt);
             LimitToMap(&screenPt.x, &screenPt.y);
             CSprite2d::DrawRect(
-                CRect(SCALE_HUD_X(screenPt.x) - 1.0f, 0.0f, SCALE_HUD_X(screenPt.x) + 1.0f, RsGlobal.screenHeight),
+                CRect(SCALE_HUD_X(screenPt.x) - 1.0f, 0.0f, SCALE_HUD_X(screenPt.x) + 1.0f, DEFAULT_SCREEN_HEIGHT),
                 HudColour.GetRGBA(HUD_COLOUR_YELLOW));
             CSprite2d::DrawRect(
-                CRect(0.0f, SCALE_HUD_Y(screenPt.y) - 1.0f, RsGlobal.screenWidth, SCALE_HUD_Y(screenPt.y) + 1.0f),
+                CRect(0.0f, SCALE_HUD_Y(screenPt.y) - 1.0f, DEFAULT_SCREEN_WIDTH, SCALE_HUD_Y(screenPt.y) + 1.0f),
                 HudColour.GetRGBA(HUD_COLOUR_YELLOW));
         }
     }

@@ -94,7 +94,7 @@ glabel PrintString__5CFontFffPc
     /* 1A71CC 002A704C 00000CA1 */  sb         $t4, 0x0($t0)
     /* 1A71D0 002A7050 01000BA1 */  sb         $t3, 0x1($t0)
     /* 1A71D4 002A7054 020003A1 */  sb         $v1, 0x2($t0)
-    /* 1A71D8 002A7058 44F9080C */  jal        func_0023E510
+    /* 1A71D8 002A7058 44F9080C */  jal        DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc
     /* 1A71DC 002A705C 030002A1 */   sb        $v0, 0x3($t0)
     /* 1A71E0 002A7060 05000010 */  b          .L002A7078
     /* 1A71E4 002A7064 00000000 */   nop

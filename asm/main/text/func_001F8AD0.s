@@ -336,7 +336,7 @@ glabel func_001F8AD0
     /* F9124 001F8FA4 900480A3 */  sb         $zero, %gp_rel(D_0066B680)($gp)
     /* F9128 001F8FA8 940480A3 */  sb         $zero, %gp_rel(D_0066B684)($gp)
     /* F912C 001F8FAC 980480A3 */  sb         $zero, %gp_rel(D_0066B688)($gp)
-    /* F9130 001F8FB0 9C0483A3 */  sb         $v1, %gp_rel(D_0066B68C)($gp)
+    /* F9130 001F8FB0 9C0483A3 */  sb         $v1, %gp_rel(bDisplayHud__11CTheScripts)($gp)
     /* F9134 001F8FB4 A00480AF */  sw         $zero, %gp_rel(D_0066B690)($gp)
     /* F9138 001F8FB8 A40480AF */  sw         $zero, %gp_rel(D_0066B694)($gp)
     /* F913C 001F8FBC A80483A3 */  sb         $v1, %gp_rel(D_0066B698)($gp)
@@ -346,7 +346,7 @@ glabel func_001F8AD0
     /* F914C 001F8FCC 100580A3 */  sb         $zero, %gp_rel(gAllowScriptedFixedCameraCollision)($gp)
     /* F9150 001F8FD0 BC0483A3 */  sb         $v1, %gp_rel(D_0066B6AC)($gp)
     /* F9154 001F8FD4 C00480A3 */  sb         $zero, %gp_rel(D_0066B6B0)($gp)
-    /* F9158 001F8FD8 C40483A3 */  sb         $v1, %gp_rel(D_0066B6B4)($gp)
+    /* F9158 001F8FD8 C40483A3 */  sb         $v1, %gp_rel(bDrawOddJobTitleBeforeFade__11CTheScripts)($gp)
     /* F915C 001F8FDC C80483A3 */  sb         $v1, %gp_rel(bDrawSubtitlesBeforeFade__11CTheScripts)($gp)
   .L001F8FE0:
     /* F9160 001F8FE0 0000A0A0 */  sb         $zero, 0x0($a1)
@@ -409,9 +409,9 @@ glabel func_001F8AD0
     /* F9244 001F90C4 BC00A0AC */  sw         $zero, 0xBC($a1)
     /* F9248 001F90C8 C5FF4014 */  bnez       $v0, .L001F8FE0
     /* F924C 001F90CC C000A524 */   addiu     $a1, $a1, 0xC0
-    /* F9250 001F90D0 7000143C */  lui        $s4, %hi(D_006F9560)
+    /* F9250 001F90D0 7000143C */  lui        $s4, %hi(IntroTextLines__11CTheScripts)
     /* F9254 001F90D4 2D800000 */  daddu      $s0, $zero, $zero
-    /* F9258 001F90D8 60959426 */  addiu      $s4, $s4, %lo(D_006F9560)
+    /* F9258 001F90D8 60959426 */  addiu      $s4, $s4, %lo(IntroTextLines__11CTheScripts)
     /* F925C 001F90DC AD00B327 */  addiu      $s3, $sp, 0xAD
     /* F9260 001F90E0 AE00B227 */  addiu      $s2, $sp, 0xAE
     /* F9264 001F90E4 AF00B127 */  addiu      $s1, $sp, 0xAF
@@ -508,11 +508,11 @@ glabel func_001F8AD0
     /* F93CC 001F924C 2D800000 */  daddu      $s0, $zero, $zero
     /* F93D0 001F9250 340480A3 */  sb         $zero, %gp_rel(D_0066B624)($gp)
     /* F93D4 001F9254 E0AE9426 */  addiu      $s4, $s4, %lo(D_006FAEE0)
-    /* F93D8 001F9258 380480A3 */  sb         $zero, %gp_rel(D_0066B628)($gp)
+    /* F93D8 001F9258 380480A3 */  sb         $zero, %gp_rel(bUseMessageFormatting__11CTheScripts)($gp)
     /* F93DC 001F925C A100B327 */  addiu      $s3, $sp, 0xA1
-    /* F93E0 001F9260 3C0480A7 */  sh         $zero, %gp_rel(D_0066B62C)($gp)
+    /* F93E0 001F9260 3C0480A7 */  sh         $zero, %gp_rel(MessageCentre__11CTheScripts)($gp)
     /* F93E4 001F9264 A200B227 */  addiu      $s2, $sp, 0xA2
-    /* F93E8 001F9268 400480A7 */  sh         $zero, %gp_rel(D_0066B630)($gp)
+    /* F93E8 001F9268 400480A7 */  sh         $zero, %gp_rel(MessageWidth__11CTheScripts)($gp)
     /* F93EC 001F926C A300B127 */  addiu      $s1, $sp, 0xA3
   .L001F9270:
     /* F93F0 001F9270 000080AE */  sw         $zero, 0x0($s4)

@@ -214,7 +214,7 @@ glabel func_00211DA0
     /* 112214 00212094 D801A627 */  addiu      $a2, $sp, 0x1D8
     /* 112218 00212098 08018CC6 */  lwc1       $f12, 0x108($s4)
     /* 11221C 0021209C 0C018DC6 */  lwc1       $f13, 0x10C($s4)
-    /* 112220 002120A0 DCF9040C */  jal        func_0013E770
+    /* 112220 002120A0 DCF9040C */  jal        FindNearestTargetEntityWithScreenCoors__7CWeaponFfff7CVectorPfPf
     /* 112224 002120A4 82030146 */   mul.s     $f14, $f0, $f1
     /* 112228 002120A8 2D804000 */  daddu      $s0, $v0, $zero
     /* 11222C 002120AC 42000012 */  beqz       $s0, .L002121B8

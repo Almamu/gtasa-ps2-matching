@@ -811,8 +811,10 @@ void CAERadioTrackManager::DisplayRadioStationName()
     int CurrentStationID;
     char *pStationName;
 
-    // PC tests the replay where Android tests the vehicle for a BMX or a train
-    if (TIMER_NOT_PAUSED && !TheCamera.m_WideScreenOn && FindPlayerVehicle())  // the PS2 has no replays
+    // PC tests the replay where Android tests the vehicle for a BMX or a train; the PS2 has no replays and returns from
+    // one place (0x565F48), and has the station's name written out with its Int8 test (0x565FC8)
+    if (CTimer::m_UserPause || CTimer::m_CodePause || TheCamera.m_WideScreenOn || !FindPlayerVehicle())
+        return;
     {
         if (m_bDisplayNewStationName && IsVehicleRadioActive())
         {
@@ -830,12 +832,19 @@ void CAERadioTrackManager::DisplayRadioStationName()
                     CurrentStationID += RS_OFF;
                 else if (CurrentStationID >= NUM_RADIO_STATIONS)
                     CurrentStationID -= RS_OFF;
-                pStationName = (char *)GetRadioStationName(CurrentStationID);
+                if ((Int8)CurrentStationID > RS_POLICE_BAND)
+                {
+                    char KeyName[8];
+                    GetRadioStationNameKey(CurrentStationID, KeyName);
+                    pStationName = (char *)TheText.Get(KeyName);
+                }
+                else
+                    pStationName = NULL;
                 CFont::SetFontStyle(FO_FONT_STYLE_SPACEAGE);
                 CFont::SetJustify(false);
                 CFont::SetBackground(false, false);
-                CFont::SetScale(0.6f * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)),
-                                0.9f * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)));
+                CFont::SetScale(0.6f * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)),
+                                0.9f * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)));
                 CFont::SetProportional(true);
                 CFont::SetOrientation(FO_CENTRE);
                 CFont::SetRightJustifyWrap(0.0f);
@@ -845,8 +854,8 @@ void CAERadioTrackManager::DisplayRadioStationName()
                     CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_GREY));
                 else
                     CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_YELLOW));
-                CFont::PrintString(RsGlobal.screenWidth / 2,
-                                   22.0f * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)), pStationName);
+                CFont::PrintString(DEFAULT_SCREEN_WIDTH / 2,
+                                   22.0f * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)), pStationName);
                 RenderFontBuffer();
             }
         }

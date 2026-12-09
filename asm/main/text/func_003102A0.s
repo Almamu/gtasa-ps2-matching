@@ -849,10 +849,10 @@ glabel func_003102A0
     /* 211058 00310ED8 B0E020C4 */  lwc1       $f0, %lo(ScriptParams)($at)
     /* 21105C 00310EDC 7000043C */  lui        $a0, %hi(D_006F958C)
     /* 211060 00310EE0 7000033C */  lui        $v1, %hi(D_006F9590)
-    /* 211064 00310EE4 7000023C */  lui        $v0, %hi(D_006F9560)
+    /* 211064 00310EE4 7000023C */  lui        $v0, %hi(IntroTextLines__11CTheScripts)
     /* 211068 00310EE8 8C958424 */  addiu      $a0, $a0, %lo(D_006F958C)
     /* 21106C 00310EEC 90956324 */  addiu      $v1, $v1, %lo(D_006F9590)
-    /* 211070 00310EF0 60954224 */  addiu      $v0, $v0, %lo(D_006F9560)
+    /* 211070 00310EF0 60954224 */  addiu      $v0, $v0, %lo(IntroTextLines__11CTheScripts)
     /* 211074 00310EF4 0804A527 */  addiu      $a1, $sp, 0x408
     /* 211078 00310EF8 08000624 */  addiu      $a2, $zero, 0x8
     /* 21107C 00310EFC 00390800 */  sll        $a3, $t0, 4
@@ -906,9 +906,9 @@ glabel func_003102A0
     /* 211138 00310FB8 30048797 */  lhu        $a3, %gp_rel(D_0066B620)($gp)
     /* 21113C 00310FBC 7000013C */  lui        $at, %hi(ScriptParams)
     /* 211140 00310FC0 B0E020C4 */  lwc1       $f0, %lo(ScriptParams)($at)
-    /* 211144 00310FC4 7000033C */  lui        $v1, %hi(D_006F9560)
+    /* 211144 00310FC4 7000033C */  lui        $v1, %hi(IntroTextLines__11CTheScripts)
     /* 211148 00310FC8 7000023C */  lui        $v0, %hi(D_006F9564)
-    /* 21114C 00310FCC 60956324 */  addiu      $v1, $v1, %lo(D_006F9560)
+    /* 21114C 00310FCC 60956324 */  addiu      $v1, $v1, %lo(IntroTextLines__11CTheScripts)
     /* 211150 00310FD0 64954224 */  addiu      $v0, $v0, %lo(D_006F9564)
     /* 211154 00310FD4 6001A427 */  addiu      $a0, $sp, 0x160
     /* 211158 00310FD8 FFFF0524 */  addiu      $a1, $zero, -0x1
@@ -943,9 +943,9 @@ glabel func_003102A0
     /* 2111C8 00311048 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 2111CC 0031104C 2404A427 */   addiu     $a0, $sp, 0x424
     /* 2111D0 00311050 2404A993 */  lbu        $t1, 0x424($sp)
-    /* 2111D4 00311054 7000033C */  lui        $v1, %hi(D_006F9560)
+    /* 2111D4 00311054 7000033C */  lui        $v1, %hi(IntroTextLines__11CTheScripts)
     /* 2111D8 00311058 2704A293 */  lbu        $v0, 0x427($sp)
-    /* 2111DC 0031105C 60956324 */  addiu      $v1, $v1, %lo(D_006F9560)
+    /* 2111DC 0031105C 60956324 */  addiu      $v1, $v1, %lo(IntroTextLines__11CTheScripts)
     /* 2111E0 00311060 2604A693 */  lbu        $a2, 0x426($sp)
     /* 2111E4 00311064 6001A427 */  addiu      $a0, $sp, 0x160
     /* 2111E8 00311068 30048797 */  lhu        $a3, %gp_rel(D_0066B620)($gp)

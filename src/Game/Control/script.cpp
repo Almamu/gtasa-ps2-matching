@@ -3390,8 +3390,8 @@ void CTheScripts::Init()
         IntroTextLines[Counter].ScriptTextCentre = false;
         IntroTextLines[Counter].ScriptTextBackgrnd = false;
         IntroTextLines[Counter].ScriptTextBackgrndOnlyText = false;
-        IntroTextLines[Counter].ScriptTextWrapX = RsGlobal.screenWidth;
-        IntroTextLines[Counter].ScriptTextCentreSize = (float)RsGlobal.screenWidth;
+        IntroTextLines[Counter].ScriptTextWrapX = DEFAULT_SCREEN_WIDTH;
+        IntroTextLines[Counter].ScriptTextCentreSize = (float)DEFAULT_SCREEN_WIDTH;
         IntroTextLines[Counter].ScriptTextBackgrndColor = CRGBA(128, 128, 128, 128);
         IntroTextLines[Counter].ScriptTextProportional = true;
         IntroTextLines[Counter].ScriptTextDropShadowColour = CRGBA(0, 0, 0, 255);

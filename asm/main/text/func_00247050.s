@@ -179,7 +179,7 @@ glabel func_00247050
     /* 147448 002472C8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 14744C 002472CC 3804160C */  jal        func_005810E0
     /* 147450 002472D0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
-    /* 147454 002472D4 24C00A0C */  jal        func_002B0090
+    /* 147454 002472D4 24C00A0C */  jal        Draw__4CHudFv
     /* 147458 002472D8 00000000 */   nop
     /* 14745C 002472DC 34CC0B0C */  jal        func_002F30D0
     /* 147460 002472E0 00000000 */   nop
@@ -188,9 +188,9 @@ glabel func_00247050
     /* 14746C 002472EC 10C78424 */   addiu     $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 147470 002472F0 182D060C */  jal        Display__9CMessagesFUc
     /* 147474 002472F4 01000424 */   addiu     $a0, $zero, 0x1
-    /* 147478 002472F8 44450B0C */  jal        func_002D1510
+    /* 147478 002472F8 44450B0C */  jal        DrawMessages__7CDarkelFv
     /* 14747C 002472FC 00000000 */   nop
-    /* 147480 00247300 58A00B0C */  jal        func_002E8160
+    /* 147480 00247300 58A00B0C */  jal        PrintMessages__8CGaragesFv
     /* 147484 00247304 00000000 */   nop
     /* 147488 00247308 C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 14748C 0024730C 00000000 */   nop

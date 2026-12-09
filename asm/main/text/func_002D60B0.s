@@ -249,13 +249,13 @@ glabel func_002D60B0
     /* 1D6598 002D6418 2D282002 */  daddu      $a1, $s1, $zero
     /* 1D659C 002D641C 643B060C */  jal        Get__5CTextFPCc
     /* 1D65A0 002D6420 90F38424 */   addiu     $a0, $a0, %lo(TheText)
-    /* 1D65A4 002D6424 6A00043C */  lui        $a0, %hi(D_0069FE20)
+    /* 1D65A4 002D6424 6A00043C */  lui        $a0, %hi(gGxtString)
     /* 1D65A8 002D6428 2D284000 */  daddu      $a1, $v0, $zero
     /* 1D65AC 002D642C 60950A0C */  jal        GxtCharStrcpy__FPcPCc
-    /* 1D65B0 002D6430 20FE8424 */   addiu     $a0, $a0, %lo(D_0069FE20)
-    /* 1D65B4 002D6434 6A00043C */  lui        $a0, %hi(D_0069FE20)
+    /* 1D65B0 002D6430 20FE8424 */   addiu     $a0, $a0, %lo(gGxtString)
+    /* 1D65B4 002D6434 6A00043C */  lui        $a0, %hi(gGxtString)
     /* 1D65B8 002D6438 94A10A0C */  jal        FilterOutTokensFromString__5CFontFPc
-    /* 1D65BC 002D643C 20FE8424 */   addiu     $a0, $a0, %lo(D_0069FE20)
+    /* 1D65BC 002D643C 20FE8424 */   addiu     $a0, $a0, %lo(gGxtString)
     /* 1D65C0 002D6440 7000043C */  lui        $a0, %hi(D_006FF860)
     /* 1D65C4 002D6444 6A00053C */  lui        $a1, %hi(D_0069FF80)
     /* 1D65C8 002D6448 60F88424 */  addiu      $a0, $a0, %lo(D_006FF860)

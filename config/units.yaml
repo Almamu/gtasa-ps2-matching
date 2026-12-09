@@ -2072,16 +2072,16 @@ main:
   - UpdateMoneyPerDay__8CPickupsFiUs
   - Update__8CPickupsFv
   constants:
-    '@14026': 0x0064D9A0
-    '@14228': 0x00667428
-    '@14229': 0x00667430
-    '@14241': 0x00667438
-    '@14242': 0x00667440
-    '@14296': 0x00667448
-    '@14297': 0x00667450
-    '@14306': 0x00667458
-    '@14307': 0x00667460
-    '@14308': 0x00667468
+    '@14032': 0x0064D9A0
+    '@14234': 0x00667428
+    '@14235': 0x00667430
+    '@14247': 0x00667438
+    '@14248': 0x00667440
+    '@14302': 0x00667448
+    '@14303': 0x00667450
+    '@14312': 0x00667458
+    '@14313': 0x00667460
+    '@14314': 0x00667468
 - src: src/Game/Control/record.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2814,6 +2814,7 @@ main:
   - CheckForAccept__11CMenuSystemFUc
   - CheckForSelected__11CMenuSystemFUc
   - CreateNewMenu__11CMenuSystemFUcPcfffUcUcUcUc
+  - DisplayGridMenu__11CMenuSystemFUcUc
   - Display__11CMenuSystemFUcUc
   - FillGridWithCarColours__11CMenuSystemFUc
   - GetCarColourFromGrid__11CMenuSystemFUcUc
@@ -5232,6 +5233,7 @@ main:
   - DoDriveByAutoAiming__7CWeaponFP7CEntityP8CVehicleP7CVectorP7CVectorb
   - DoFixedMachineGuns__8CVehicleFv
   - EvaluateTargetForHeatSeekingMissile__7CWeaponFP7CEntityR7CVectorR7CVectorfbP7CEntity
+  - FindNearestTargetEntityWithScreenCoors__7CWeaponFfff7CVectorPfPf
   - FireAreaEffect__7CWeaponFP7CEntityP7CVectorP7CEntityP7CVector
   - FireFixedMachineGuns__8CVehicleFv
   - FireInstantHitFromCar2__7CWeaponF7CVector7CVectorP8CVehicleP7CEntity
@@ -5258,17 +5260,17 @@ main:
     '@13177': 0x006634BC
     '@13272': 0x006634C4
     '@15264': 0x00663510
-    '@15998': 0x00663470
-    '@16470': 0x006634CC
-    '@16471': 0x006634D0
-    '@17206': 0x00663770
-    '@17208': 0x00663774
-    '@17209': 0x00663778
-    '@17210': 0x0066377C
-    '@17211': 0x00663780
-    '@17212': 0x00663784
-    '@17213': 0x0066378C
-    '@19229': 0x0066376C
+    '@16471': 0x006634CC
+    '@16472': 0x006634D0
+    '@16473': 0x00663470
+    '@17208': 0x00663770
+    '@17211': 0x00663778
+    '@17212': 0x0066377C
+    '@17213': 0x00663780
+    '@17214': 0x00663784
+    '@17215': 0x0066378C
+    '@19231': 0x0066376C
+    '@19832': 0x00663428
   shared:
     '@11923': 0x00663360
     '@11924': 0x006632C0
@@ -5277,8 +5279,9 @@ main:
     '@13271': 0x006634C0
     '@13273': 0x0066333C
     '@13274': 0x006634C8
-    '@17207': 0x0066351C
-    '@19902': 0x006634F8
+    '@17209': 0x0066351C
+    '@17210': 0x00663774
+    '@19905': 0x006634F8
   copies:
     FireFixedMachineGuns__8CVehicleFv:
       '@13272': 0x00663768
@@ -5340,6 +5343,7 @@ main:
   - ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
   - ChooseMusicTrackIndex__20CAERadioTrackManagerFSc
   - ChooseTalkRadioShow__20CAERadioTrackManagerFv
+  - DisplayRadioStationName__20CAERadioTrackManagerFv
   - GetCurrentRadioStationID__20CAERadioTrackManagerFv
   - GetRadioStationListenTimes__20CAERadioTrackManagerFv
   - GetRadioStationNameKey__20CAERadioTrackManagerFScPc
@@ -5361,6 +5365,8 @@ main:
     '@5419': 0x00655A70
     '@5492': 0x00668990
     '@5493': 0x00668998
+    '@5552': 0x006689A0
+    '@5553': 0x006689A8
 - src: src/Game/Control/cheat.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -5500,9 +5506,11 @@ main:
   matched:
   - CheckDamagedWeaponType__7CDarkelFii
   - DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
+  - DrawMessages__7CDarkelFv
   - FailKillFrenzy__7CDarkelFv
   - FindTotalPedsKilledByPlayer__7CDarkelFi
   - FrenzyOnGoing__7CDarkelFv
+  - Init__7CDarkelFv
   - QueryModelsKilledByPlayer__7CDarkelFii
   - ReadStatus__7CDarkelFv
   - RegisterCarBlownUpByPlayer__7CDarkelFP8CVehiclei
@@ -5512,11 +5520,15 @@ main:
   - StartFrenzy__7CDarkelF11eWeaponTypeiUsiPUsiiibb
   - ThisPedShouldBeKilledForFrenzy__7CDarkelFPC4CPed
   - ThisVehicleShouldBeKilledForFrenzy__7CDarkelFPC8CVehicle
+  - Update__7CDarkelFv
   constants:
-    '@6420': 0x0064D660
-    '@6628': 0x00666F70
-    '@6962': 0x0064D780
-    '@6963': 0x0064D690
+    '@6328': 0x00666F58
+    '@6329': 0x00666F60
+    '@6330': 0x00666F68
+    '@6392': 0x0064D660
+    '@6600': 0x00666F70
+    '@6934': 0x0064D780
+    '@6935': 0x0064D690
 - src: src/Game/Control/entryexits.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -5604,6 +5616,7 @@ main:
   - OpenThisGarage__7CGarageFv
   - PlayerArrestedOrDied__7CGarageFv
   - PlayerArrestedOrDied__8CGaragesFv
+  - PrintMessages__8CGaragesFv
   - ProcessGarageDoorBehaviour__7CObjectFv
   - RemoveCarsBlockingDoorNotInside__7CGarageFv
   - RestoreCar__10CStoredCarFv
@@ -5624,8 +5637,8 @@ main:
   - __ct__7CGarageFv
   - __dt__7CGarageFv
   constants:
-    '@10676': 0x0064DBA0
-    '@11653': 0x0064DBD0
+    '@10663': 0x0064DBA0
+    '@11640': 0x0064DBD0
     '@7140': 0x0064DA00
 - src: src/Game/Control/roadblocks.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -5909,11 +5922,20 @@ main:
   - ClearBlipForEntity__6CRadarF9eBlipTypei
   - ClearBlip__6CRadarFi
   - ClipRadarPoly__6CRadarFP9CVector2DPC9CVector2D
+  - DrawAreaOnRadar__6CRadarFRC5CRectRC5CRGBAb
+  - DrawLegend__6CRadarFiii
+  - DrawRadarMap__6CRadarFv
+  - DrawRadarSectionMap__6CRadarFii5CRect
+  - DrawRadarSection__6CRadarFii
+  - DrawRadarSprite__6CRadarFUsffUc
+  - DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA
+  - DrawYouAreHereSprite__6CRadarFff
   - GetActualBlipArrayIndex__6CRadarFi
   - HasThisBlipBeenRevealed__6CRadarFi
   - InitFrontEndMap__6CRadarFv
   - Initialise__6CRadarFv
   - LimitRadarPoint__6CRadarFR9CVector2D
+  - LimitToMap__6CRadarFPfPf
   - LoadTextures__6CRadarFv
   - RemoveMapSection__6CRadarFii
   - RemoveRadarSections__6CRadarFv
@@ -5925,36 +5947,213 @@ main:
   - SetRadarMarkerState__6CRadarFiUc
   - SetShortRangeCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
   - SetupAirstripBlips__6CRadarFv
+  - ShowRadarTraceWithHeight__6CRadarFffUiUcUcUcUcUc
   - StreamRadarSections__6CRadarFRC7CVector
   - StreamRadarSections__6CRadarFii
+  - TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
   - TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
   constants:
-    '@11341': 0x00666690
-    '@11364': 0x005FAD50
+    '@10915': 0x00666690
+    '@10938': 0x005FAD50
     '@6007': 0x0066648C
+    '@6298': 0x00666490
+    '@6299': 0x00666498
+    '@6300': 0x006664A0
+    '@6301': 0x006664A8
+    '@6302': 0x006664B0
+    '@6303': 0x006664B8
+    '@6304': 0x006664C0
+    '@6305': 0x006664C8
+    '@6306': 0x006664D0
+    '@6307': 0x006664D8
+    '@6308': 0x006664E0
+    '@6309': 0x006664E8
+    '@6310': 0x006664F0
+    '@6311': 0x006664F8
+    '@6312': 0x00666500
+    '@6313': 0x00666508
+    '@6314': 0x00666510
+    '@6315': 0x00666518
+    '@6316': 0x00666520
+    '@6317': 0x00666528
+    '@6318': 0x00666530
+    '@6319': 0x00666538
+    '@6320': 0x00666540
+    '@6321': 0x00666548
+    '@6322': 0x00666550
+    '@6323': 0x00666558
+    '@6324': 0x00666560
+    '@6325': 0x00666568
+    '@6326': 0x00666570
+    '@6327': 0x00666578
+    '@6328': 0x00666580
+    '@6329': 0x00666588
+    '@6330': 0x00666590
+    '@6331': 0x00666598
+    '@6332': 0x006665A0
+    '@6333': 0x006665A8
+    '@6334': 0x006665B0
+    '@6335': 0x006665B8
+    '@6336': 0x006665C0
+    '@6337': 0x006665C8
+    '@6338': 0x006665D0
+    '@6339': 0x006665D8
+    '@6340': 0x006665E0
+    '@6341': 0x006665E8
+    '@6342': 0x006665F0
+    '@6343': 0x006665F8
+    '@6344': 0x00666600
+    '@6345': 0x00666608
+    '@6346': 0x00666610
+    '@6347': 0x00666618
+    '@6348': 0x00666620
+    '@6349': 0x00666628
+    '@6350': 0x00666630
+    '@6351': 0x00666638
+    '@6352': 0x00666640
+    '@6353': 0x00666648
+    '@6354': 0x00666650
+    '@6355': 0x00666658
+    '@6356': 0x00666660
+    '@6357': 0x00666668
+    '@6358': 0x00666670
+    '@6359': 0x00666678
+    '@6360': 0x00666680
+    '@6361': 0x00666688
+    '@6362': 0x0064D150
+    '@7885': 0x00663C34
+    LastFlash$6115: 0x0066BA88
+    LastFlash$7903: 0x0066BA90
+    ToDisplayPlayer$7904: 0x00666698
+    WhichToDisplay$6116: 0x0066BA8C
     gTransformCos: 0x0066BA64
     gTransformHeading: 0x0066BA5C
     gTransformSin: 0x0066BA60
+  shared:
+    '@5856': 0x006637E0
+    '@6522': 0x00663C74
+    '@7954': 0x00663BA8
 - src: src/Game/FrontEnd/hud.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - DrawAfterFade__4CHudFv
+  - DrawAreaName__4CHudFv
+  - DrawBustedWastedMessage__4CHudFv
+  - DrawHelpText__4CHudFv
+  - DrawMissionTimers__4CHudFv
+  - DrawMissionTitle__4CHudFv
+  - DrawOddJobMessage__4CHudFUc
+  - DrawPlayerInfo__4CHudFv
+  - DrawRadar__4CHudFv
+  - DrawScriptText__4CHudFUc
+  - DrawSubtitles__4CHudFv
+  - DrawSuccessFailedMessage__4CHudFv
+  - DrawVehicleName__4CHudFv
+  - DrawWanted__4CHudFv
+  - DrawWeaponAmmo__4CHudFP4CPediif
+  - DrawWeaponIcon__4CHudFP4CPediif
+  - Draw__4CHudFv
   - GetRidOfAllHudMessages__4CHudFUc
   - GetYPosBasedOnHealth__4CHudFUcfSc
   - HelpMessageShown__4CHudFv
+  - PrintArmourForPlayer__4CHudFiii
+  - PrintBreathForPlayer__4CHudFiii
+  - PrintHealthForPlayer__4CHudFiii
+  - ReInitialise__4CHudFv
   - ResetWastedText__4CHudFv
   - SetBigMessage__4CHudFPcUs
   - SetHelpMessageStatUpdate__4CHudFUcUsff
+  - SetHelpMessageWithNumber__FPcibb
   - SetHelpMessage__4CHudFPCcbbb
   - SetMessage__4CHudFPc
   - SetVehicleName__4CHudFPc
   - SetZoneName__4CHudFPcUc
   - Shutdown__4CHudFv
+  - drawTripSkipText__Fv
   - nullsub_344__Fv
   constants:
+    '@10044': 0x00663D18
+    '@10045': 0x00663D1C
+    '@10046': 0x00663D20
+    '@10223': 0x00663D68
+    '@10224': 0x00663774
+    '@10225': 0x00663CC4
+    '@10227': 0x005FEA70
+    '@10228': 0x00666EC0
+    '@10229': 0x00666EC8
+    '@10230': 0x00666ED0
+    '@10405': 0x00663D58
+    '@10406': 0x00663D5C
+    '@10407': 0x00663D60
+    '@10408': 0x00663D64
+    '@10488': 0x00663D80
+    '@10489': 0x00663D84
+    '@10490': 0x00663D88
+    '@10492': 0x00663D74
+    '@10533': 0x00663D8C
+    '@10670': 0x00663D6C
+    '@10671': 0x00663D70
+    '@10672': 0x00663D78
+    '@10673': 0x00663D7C
+    '@10717': 0x00663DA8
+    '@10718': 0x00663DAC
+    '@10836': 0x00666E30
+    '@10837': 0x00663CEC
+    '@10838': 0x00663CF0
+    '@10942': 0x00663D04
+    '@10943': 0x00663D00
+    '@10944': 0x00663D08
+    '@10946': 0x00663D10
+    '@10947': 0x00663D0C
+    '@11643': 0x00663CC8
+    '@11644': 0x005FEA60
+    '@11645': 0x00663CCC
+    '@11646': 0x00663CD0
+    '@11647': 0x00663CD4
+    '@11648': 0x00663CD8
+    '@11649': 0x00663CDC
+    '@11650': 0x00663CE0
+    '@11651': 0x00663CE4
+    '@11652': 0x00666E50
+    '@11653': 0x00666E58
+    '@11654': 0x00663CE8
+    '@11655': 0x00663CF4
+    '@11656': 0x00663CFC
     '@8490': 0x00666E20
-    '@8676': 0x00666E24
-    '@8677': 0x00666E28
+    '@8704': 0x00666E24
+    '@8705': 0x00666E28
+    '@9127': 0x00666E38
+    '@9128': 0x00666E40
+    '@9129': 0x00666E48
+    '@9131': 0x00663CF8
+    '@9338': 0x00663B8C
+    '@9426': 0x00663D3C
+    '@9427': 0x00663D40
+    '@9428': 0x00663D44
+    '@9429': 0x00663D48
+    '@9430': 0x00663D50
+    '@9431': 0x00666EB8
+    '@9802': 0x00663B84
+    '@9803': 0x00663DA4
+    '@9882': 0x00663D14
+    AreWeInCutScene$10373: 0x0066BDE8
+    LastFlashTime$9343: 0x0066BDE4
+    bShowHigh$9344: 0x00666EB0
+    complete_y_position$10416: 0x00666ED4
+    wait_frame$10846: 0x0066BDE0
+    wasted_y_position$10502: 0x00666ED8
+  shared:
+    '@10226': 0x00663360
+    '@10491': 0x00663B88
+    '@10531': 0x00663A70
+    '@10532': 0x00663580
+    '@10945': 0x00663308
+    '@9130': 0x00663848
+    '@9664': 0x00663C34
+    '@9665': 0x006637E0
+  copies:
+    drawTripSkipText__Fv:
+      '@9131': 0x00663D4C
 - src: src/Game/Peds/Ped.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6201,13 +6400,24 @@ main:
   - PrintStringFromBottom__5CFontFffPc
   - ProcessStringToDisplay__5CFontFffPc
   - RenderFontBuffer__Fv
+  - RenderString__5CFontFffPcPcf
   - SetAlphaFade__5CFontFf
   - SetBackgroundColor__5CFontF5CRGBA
   - SetBackground__5CFontFUcUc
+  - SetCentreSize__5CFontFf
+  - SetColor__5CFontF5CRGBA
+  - SetDropColor__5CFontF5CRGBA
   - SetDropShadowPosition__5CFontFSc
   - SetEdge__5CFontFSc
+  - SetJustify__5CFontFUc
   - SetOrientation__5CFontFUc
+  - SetProportional__5CFontFUc
+  - SetRightJustifyWrap__5CFontFf
   - SetScaleLang__5CFontFff
+  - SetScale__5CFontFff
+  - SetSlantRefPoint__5CFontFff
+  - SetSlant__5CFontFf
+  - SetWrapx__5CFontFf
   constants:
     '@2669': 0x00666DD8
     '@2670': 0x005FE9D0
@@ -7558,6 +7768,8 @@ main:
   - ProcessDummyGolfCart__21CAEVehicleAudioEntityFR14cVehicleParams
   - ProcessDummyHovercraft__21CAEVehicleAudioEntityFR14cVehicleParams
   - ProcessDummyRCCar__21CAEVehicleAudioEntityFR14cVehicleParams
+  - ProcessDummyRCHeli__21CAEVehicleAudioEntityFR14cVehicleParams
+  - ProcessDummyRCPlane__21CAEVehicleAudioEntityFR14cVehicleParams
   - ProcessDummySeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
   - ProcessDummyStateTransition__21CAEVehicleAudioEntityFsfR14cVehicleParams
   - ProcessEngineDamage__21CAEVehicleAudioEntityFR14cVehicleParams
@@ -7641,6 +7853,7 @@ main:
     AE_HOVERCRAFT_MIN_FREQ: 0x00668CAC
     AE_HOVERCRAFT_MIN_VOL: 0x00668CA4
     AE_HOVERCRAFT_VOL_RANGE: 0x0066CB00
+    AE_MAX_RC_ANGLE: 0x00668C90
     AE_MAX_STALL_COUNT: 0x00668B8C
     AE_MAX_STALL_LONG_PLAYING_TIME: 0x00668B78
     AE_MAX_STALL_LONG_SILENT_TIME: 0x00668B88
@@ -7676,6 +7889,8 @@ main:
     AE_PLAYER_REV_BASE_VOL: 0x00668A6C
     AE_PLAYER_REV_VOL_RANGE: 0x0066CA8C
     AE_RAIN_ON_CAR_OFFSET: 0x00668B60
+    AE_RC_AIRCRAFT_MAX_VOL: 0x0066CAF8
+    AE_RC_HELI_MAX_VOL: 0x00668C8C
     AE_RELATIVE_BIKE_SPROCKET_VOL: 0x00668C00
     AE_RELATIVE_BIKE_TYRE_VOL: 0x00668BFC
     AE_ROAD_NOISE_ROLL_OFF: 0x00668AD8
@@ -8853,9 +9068,12 @@ main:
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
   - CalculateMapLimits__12CMenuManagerFPfPfPfPf
+  - DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc
   - HasLanguageChanged__12CMenuManagerFv
   - ProcessStreaming__12CMenuManagerFUc
   - SetFrontEndRenderStates__12CMenuManagerFv
+  shared:
+    '@10677': 0x0066331C
 - src: src/Game/RwStuff/TxdLoad.cpp
   matched:
   - RwTexDictionaryGtaStreamRead1__FP8RwStream

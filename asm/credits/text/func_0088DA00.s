@@ -40,13 +40,13 @@ glabel func_0088DA00
     /* E4 0088DA64 00000000 */  nop
     /* E8 0088DA68 34A30A0C */  jal        SetBackground__5CFontFUcUc
     /* EC 0088DA6C 00000000 */   nop
-    /* F0 0088DA70 D8A20A0C */  jal        func_002A8B60
+    /* F0 0088DA70 D8A20A0C */  jal        SetCentreSize__5CFontFf
     /* F4 0088DA74 C08B8CC7 */   lwc1      $f12, -0x7440($gp) /* Failed to symbolize address 0x00663DB0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* F8 0088DA78 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* FC 0088DA7C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 100 0088DA80 30A30A0C */  jal        func_002A8CC0
+    /* 100 0088DA80 30A30A0C */  jal        SetProportional__5CFontFUc
     /* 104 0088DA84 01000424 */   addiu     $a0, $zero, 0x1
-    /* 108 0088DA88 B8A20A0C */  jal        func_002A8AE0
+    /* 108 0088DA88 B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 10C 0088DA8C 01000424 */   addiu     $a0, $zero, 0x1
     /* 110 0088DA90 28A30A0C */  jal        SetEdge__5CFontFSc
     /* 114 0088DA94 01000424 */   addiu     $a0, $zero, 0x1
@@ -56,7 +56,7 @@ glabel func_0088DA00
     /* 124 0088DAA4 2D380000 */  daddu      $a3, $zero, $zero
     /* 128 0088DAA8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 12C 0088DAAC FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 130 0088DAB0 E4A20A0C */  jal        func_002A8B90
+    /* 130 0088DAB0 E4A20A0C */  jal        SetDropColor__5CFontF5CRGBA
     /* 134 0088DAB4 2800A427 */   addiu     $a0, $sp, 0x28
     /* 138 0088DAB8 2800A427 */  addiu      $a0, $sp, 0x28
     /* 13C 0088DABC F451220C */  jal        func_008947D0

@@ -7355,9 +7355,7 @@ void CAEVehicleAudioEntity::ProcessDummyRCPlane(cVehicleParams &vp)
     float fFrequency;
     float fVolume, fLinearVolume;
     float fClimb, fRoll;
-    float FreqAdd = 0.0f;
     Int16 i;
-    float fSpinNorm;
     CAutomobile *pAutomobile;
 
     if (m_DummySlot == -1)
@@ -7369,11 +7367,12 @@ void CAEVehicleAudioEntity::ProcessDummyRCPlane(cVehicleParams &vp)
 
     if (!AEAudioHardware.IsSoundBankLoaded(m_DummyEngineBank, m_DummySlot))
     {
-        if (!DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
-        {
-            m_DummySlot = RequestBankSlot(m_DummyEngineBank);
-            m_State = AE_STATE_CAR_OFF;
-        }
+        // the PS2 returns first when the slot still holds the bank, as ProcessDummyRCCar does
+        if (DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
+            return;
+
+        m_DummySlot = RequestBankSlot(m_DummyEngineBank);
+        m_State = AE_STATE_CAR_OFF;
         return;
     }
 
@@ -7384,8 +7383,10 @@ void CAEVehicleAudioEntity::ProcessDummyRCPlane(cVehicleParams &vp)
         return;
     }
 
+    // not set to 0, as in ProcessDummyRCHeli: the PS2 adds whatever $f21 holds when neither pedal is down (57eee0)
+    float FreqAdd;
     pAutomobile = (CAutomobile *)vp.pVehicle;
-    fSpinNorm = ((CPlane *)pAutomobile)->m_fEngineSpeed / 0.34f;
+    float fSpinNorm = ((CPlane *)pAutomobile)->m_fEngineSpeed / 0.34f;
 
     if (s_pPlayerDriver && m_bPlayerDriven)
     {
@@ -7402,7 +7403,8 @@ void CAEVehicleAudioEntity::ProcessDummyRCPlane(cVehicleParams &vp)
     if (vp.ThisBrake > 0)
         FreqAdd = -0.05f;
 
-    fClimb = DotProduct(vp.pVehicle->GetMatrix().GetForward(), CVector(0.0f, 0.0f, 1.0f)) * -1.0f;
+    fClimb = DotProduct(vp.pVehicle->GetMatrix().GetForward(), CVector(0.0f, 0.0f, 1.0f));
+    fClimb *= -1.0f;
     fRoll = DotProduct(vp.pVehicle->GetMatrix().GetRight(), CVector(0.0f, 0.0f, 1.0f));
 
     if (fRoll < 0.0f)
@@ -7420,7 +7422,7 @@ void CAEVehicleAudioEntity::ProcessDummyRCPlane(cVehicleParams &vp)
 
     fVolume = CAEAudioUtility::AudioLog10(fLinearVolume) * 20.0f + AE_RC_AIRCRAFT_MAX_VOL;
 
-    fFrequency = fRoll * 0.1f + fClimb * 0.15f + FreqAdd + 1.0f;
+    fFrequency = FreqAdd + (1.0f + fClimb * 0.15f + fRoll * 0.1f);
 
     if (m_CurrentRotorFrequency < 0.0f)
         m_CurrentRotorFrequency = fFrequency;
@@ -7444,9 +7446,7 @@ void CAEVehicleAudioEntity::ProcessDummyRCHeli(cVehicleParams &vp)
     float fFrequency;
     float fVolume, fLinearVolume;
     float fAngle;
-    float FreqAdd = 0.0f;
     Int16 i;
-    float fSpinNorm;
     CAutomobile *pAutomobile;
 
     if (m_DummySlot == -1)
@@ -7458,11 +7458,12 @@ void CAEVehicleAudioEntity::ProcessDummyRCHeli(cVehicleParams &vp)
 
     if (!AEAudioHardware.IsSoundBankLoaded(m_DummyEngineBank, m_DummySlot))
     {
-        if (!DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
-        {
-            m_DummySlot = RequestBankSlot(m_DummyEngineBank);
-            m_State = AE_STATE_CAR_OFF;
-        }
+        // the PS2 returns first when the slot still holds the bank (its store is in the branch's delay slot)
+        if (DoesBankSlotContainThisBank(m_DummySlot, m_DummyEngineBank))
+            return;
+
+        m_DummySlot = RequestBankSlot(m_DummyEngineBank);
+        m_State = AE_STATE_CAR_OFF;
         return;
     }
 
@@ -7473,8 +7474,10 @@ void CAEVehicleAudioEntity::ProcessDummyRCHeli(cVehicleParams &vp)
         return;
     }
 
+    // not set to 0: the PS2 adds whatever $f22 holds when neither pedal is down (57f28c), and declares it here
+    float FreqAdd;
     pAutomobile = (CAutomobile *)vp.pVehicle;
-    fSpinNorm = pAutomobile->m_aWheelAngularVelocity[1] / 0.22f;
+    float fSpinNorm = pAutomobile->m_aWheelAngularVelocity[1] / 0.22f;
 
     if (s_pPlayerDriver && m_bPlayerDriven)
     {
@@ -7506,7 +7509,7 @@ void CAEVehicleAudioEntity::ProcessDummyRCHeli(cVehicleParams &vp)
 
     fVolume = 20.0f * CAEAudioUtility::AudioLog10(fLinearVolume) + AE_RC_HELI_MAX_VOL;
 
-    fFrequency = fLinearVolume * (1.0f - 0.8f) + fAngle * 0.2f + FreqAdd + 0.8f;
+    fFrequency = FreqAdd + (0.8f + fLinearVolume * (1.0f - 0.8f) + fAngle * 0.2f);
 
     if (m_CurrentRotorFrequency < 0.0f)
         m_CurrentRotorFrequency = fFrequency;

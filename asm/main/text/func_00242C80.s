@@ -49,7 +49,7 @@ glabel func_00242C80
     /* 142E8C 00242D0C 00000000 */   nop
     /* 142E90 00242D10 804C140C */  jal        ScriptResetForEffects__12CPostEffectsFv
     /* 142E94 00242D14 00000000 */   nop
-    /* 142E98 00242D18 88A30A0C */  jal        func_002A8E20
+    /* 142E98 00242D18 88A30A0C */  jal        ReInitialise__4CHudFv
     /* 142E9C 00242D1C 880980A3 */   sb        $zero, %gp_rel(D_0066BB78)($gp)
     /* 142EA0 00242D20 D49E090C */  jal        Initialise__6CRadarFv
     /* 142EA4 00242D24 00000000 */   nop
@@ -114,7 +114,7 @@ glabel func_00242C80
     /* 142F8C 00242E0C 00000000 */   nop
     /* 142F90 00242E10 80830B0C */  jal        Init__13CMovingThingsFv
     /* 142F94 00242E14 00000000 */   nop
-    /* 142F98 00242E18 D8440B0C */  jal        func_002D1360
+    /* 142F98 00242E18 D8440B0C */  jal        Init__7CDarkelFv
     /* 142F9C 00242E1C 00000000 */   nop
     /* 142FA0 00242E20 4C4A0B0C */  jal        Init__6CStatsFv
     /* 142FA4 00242E24 00000000 */   nop

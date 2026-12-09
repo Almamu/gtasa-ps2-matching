@@ -38,15 +38,15 @@ glabel func_0088F0A0
     /* 1784 0088F104 00000000 */   nop
     /* 1788 0088F108 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 178C 0088F10C 00608244 */  mtc1       $v0, $f12
-    /* 1790 0088F110 3CA20A0C */  jal        func_002A88F0
+    /* 1790 0088F110 3CA20A0C */  jal        SetScale__5CFontFff
     /* 1794 0088F114 46630046 */   mov.s     $f13, $f12
     /* 1798 0088F118 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 179C 0088F11C 00608244 */  mtc1       $v0, $f12
     /* 17A0 0088F120 00688044 */  mtc1       $zero, $f13
-    /* 17A4 0088F124 70A20A0C */  jal        func_002A89C0
+    /* 17A4 0088F124 70A20A0C */  jal        SetSlantRefPoint__5CFontFff
     /* 17A8 0088F128 00000000 */   nop
     /* 17AC 0088F12C 00608044 */  mtc1       $zero, $f12
-    /* 17B0 0088F130 78A20A0C */  jal        func_002A89E0
+    /* 17B0 0088F130 78A20A0C */  jal        SetSlant__5CFontFf
     /* 17B4 0088F134 00000000 */   nop
     /* 17B8 0088F138 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 17BC 0088F13C 2C00A427 */  addiu      $a0, $sp, 0x2C
@@ -54,19 +54,19 @@ glabel func_0088F0A0
     /* 17C4 0088F144 2D38A000 */  daddu      $a3, $a1, $zero
     /* 17C8 0088F148 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 17CC 0088F14C 2D400000 */   daddu     $t0, $zero, $zero
-    /* 17D0 0088F150 7CA20A0C */  jal        func_002A89F0
+    /* 17D0 0088F150 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 17D4 0088F154 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 17D8 0088F158 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 17DC 0088F15C 01000424 */   addiu     $a0, $zero, 0x1
-    /* 17E0 0088F160 4CA30A0C */  jal        func_002A8D30
+    /* 17E0 0088F160 4CA30A0C */  jal        SetJustify__5CFontFUc
     /* 17E4 0088F164 2D200000 */   daddu     $a0, $zero, $zero
     /* 17E8 0088F168 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 17EC 0088F16C 00608244 */  mtc1       $v0, $f12
-    /* 17F0 0088F170 D4A20A0C */  jal        func_002A8B50
+    /* 17F0 0088F170 D4A20A0C */  jal        SetWrapx__5CFontFf
     /* 17F4 0088F174 00000000 */   nop
     /* 17F8 0088F178 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 17FC 0088F17C 00608244 */  mtc1       $v0, $f12
-    /* 1800 0088F180 D8A20A0C */  jal        func_002A8B60
+    /* 1800 0088F180 D8A20A0C */  jal        SetCentreSize__5CFontFf
     /* 1804 0088F184 00000000 */   nop
     /* 1808 0088F188 2D200000 */  daddu      $a0, $zero, $zero
     /* 180C 0088F18C 34A30A0C */  jal        SetBackground__5CFontFUcUc
@@ -79,12 +79,12 @@ glabel func_0088F0A0
     /* 1828 0088F1A8 2D40A000 */   daddu     $t0, $a1, $zero
     /* 182C 0088F1AC 3CA30A0C */  jal        SetBackgroundColor__5CFontF5CRGBA
     /* 1830 0088F1B0 2800A427 */   addiu     $a0, $sp, 0x28
-    /* 1834 0088F1B4 30A30A0C */  jal        func_002A8CC0
+    /* 1834 0088F1B4 30A30A0C */  jal        SetProportional__5CFontFUc
     /* 1838 0088F1B8 01000424 */   addiu     $a0, $zero, 0x1
-    /* 183C 0088F1BC B8A20A0C */  jal        func_002A8AE0
+    /* 183C 0088F1BC B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 1840 0088F1C0 2D200000 */   daddu     $a0, $zero, $zero
     /* 1844 0088F1C4 00608044 */  mtc1       $zero, $f12
-    /* 1848 0088F1C8 DCA20A0C */  jal        func_002A8B70
+    /* 1848 0088F1C8 DCA20A0C */  jal        SetRightJustifyWrap__5CFontFf
     /* 184C 0088F1CC 00000000 */   nop
     /* 1850 0088F1D0 7F43023C */  lui        $v0, (0x437F0000 >> 16)
     /* 1854 0088F1D4 00608244 */  mtc1       $v0, $f12
