@@ -111,7 +111,7 @@ glabel func_00272C50
     /* 172F48 00272DC8 0AD74234 */  ori        $v0, $v0, (0x3C23D70A & 0xFFFF)
     /* 172F4C 00272DCC 00088244 */  mtc1       $v0, $f1
     /* 172F50 00272DD0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 172F54 00272DD4 88C4090C */  jal        func_00271220
+    /* 172F54 00272DD4 88C4090C */  jal        AddEntityToRenderList__9CRendererFP7CEntityf
     /* 172F58 00272DD8 000B0046 */   add.s     $f12, $f1, $f0
     /* 172F5C 00272DDC 1E000592 */  lbu        $a1, 0x1E($s0)
     /* 172F60 00272DE0 01000330 */  andi       $v1, $zero, 0x1

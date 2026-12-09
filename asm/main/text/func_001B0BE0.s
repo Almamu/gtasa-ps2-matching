@@ -79,7 +79,7 @@ glabel __ct__7CObjectFP12CDummyObject
     /* B0E58 001B0CD8 00000000 */   nop
     /* B0E5C 001B0CDC 2D204000 */  daddu      $a0, $v0, $zero
   .L001B0CE0:
-    /* B0E60 001B0CE0 FCFF120C */  jal        func_004BFFF0
+    /* B0E60 001B0CE0 FCFF120C */  jal        IsCBPCPipelineAttached__23CCustomBuildingRendererFP8RpAtomic
     /* B0E64 001B0CE4 00000000 */   nop
     /* B0E68 001B0CE8 07004014 */  bnez       $v0, .L001B0D08
     /* B0E6C 001B0CEC 00000000 */   nop

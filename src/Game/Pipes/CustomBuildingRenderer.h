@@ -19,6 +19,8 @@ public:
     CCustomBuildingRenderer();
     ~CCustomBuildingRenderer();
     static RwBool IsCBPCPipelineAttached(RpAtomic *pAtomic);
+    // real name unknown (invented): the PS2's test of a material's pipeline (4c0080)
+    static RwBool IsCBPCMaterialPipelineAttached(RpMaterial *pMaterial);
     static RpAtomic *AtomicSetup(RpAtomic *pAtomic);
     static RwBool Initialise();
     static RwBool PluginAttach();

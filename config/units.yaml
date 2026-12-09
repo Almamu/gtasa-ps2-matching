@@ -478,7 +478,12 @@ main:
 - src: src/Game/Core/QuadTree.cpp
   matched:
   - DeleteItem__13CQuadTreeNodeFPv
+  - InitPool__13CQuadTreeNodeFv
   - __ct__13CQuadTreeNodeFRC5CRecti
+  - __ct__38CPool_LT_13CQuadTreeNode_CM_13CQuadTreeNode_GT_FiPCc
+  - __nw__13CQuadTreeNodeFUi
+  constants:
+    '@2267': 0x00626868
 - src: src/Game/Core/SurfaceTable.cpp
   matched:
   - CanClimb__14SurfaceInfos_cFUi
@@ -998,12 +1003,13 @@ main:
     bTestSkipClampDefault$204: 0x00668558
 - src: src/Game/Renderer/CustomCarPlateMgr.cpp
   matched:
+  - GetMapRegionPlateDesign__18CCustomCarPlateMgrFv
   - SetupClumpAfterVehicleUpgrade__18CCustomCarPlateMgrFP7RpClumpP10RpMaterialUc
   - SetupMaterialPlateTexture__18CCustomCarPlateMgrFP10RpMaterialPcUc
   - SetupMaterialPlatebackTexture__18CCustomCarPlateMgrFP10RpMaterialUc
   constants:
-    '@895': 0x00625CD0
-    '@896': 0x00625CE0
+    '@898': 0x00625CD0
+    '@899': 0x00625CE0
     SetCarPlateMatAfterUpgradeCB__FP10RpMaterialPv: 0x004A4590
     SetCustomCarPlateAfterUpgradeCB__FP8RpAtomicPv: 0x004A4640
     currentCarPlateDesign: 0x0066C5AC
@@ -1012,6 +1018,9 @@ main:
   matched:
   - AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
   - AffectColourWithLighting__8CShadowsFUcUcUcUcUcPUcPUcPUc
+  - CastPlayerShadowSectorList__8CShadowsFR8CPtrListffffP7CVectorffffsUcUcUcffPP10CPolyBunchPUci
+  - CastRealTimeShadowSectorList__8CShadowsFR8CPtrListffffP7CVectorffffsUcUcUcffPP10CPolyBunchP15CRealTimeShadowPUc
+  - CastShadowSectorList__8CShadowsFR8CPtrListffffP7CVectorffffsUcUcUcffPP10CPolyBunchPUci
   - Free__13CStaticShadowFv
   - GeneratePolysForStaticShadow__8CShadowsFs
   - GunShotSetsOilOnFire__8CShadowsFPC7CVectorPC7CVector
@@ -1321,6 +1330,7 @@ main:
   - BlockHit__11CWaterLevelFii
   - CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy
   - FillQuadsAndTrianglesList__11CWaterLevelFv
+  - FindNearestWaterAndItsFlow__11CWaterLevelFv
   - GetWaterDepth__11CWaterLevelFRC7CVectorPfPfPf
   - GetWaterLevel__11CWaterLevelFfffPfbP7CVector
   - HandleBeachToysStuff__11CWaterLevelFv
@@ -1861,6 +1871,7 @@ main:
   - GetJustIndex__22CPool_LT_6ColDef_CM_6ColDef_GT_FP6ColDef
   - HasCollisionLoaded__9CColStoreFRC7CVectori
   - IncludeModelIndex__9CColStoreFii
+  - Initialise__9CColStoreFv
   - LoadAllBoundingBoxes__9CColStoreFv
   - LoadAllCollision__9CColStoreFv
   - LoadCol__9CColStoreFiPUci
@@ -1872,26 +1883,29 @@ main:
   - RequestCollision__9CColStoreFRC7CVectori
   - SetIfCollisionIsRequiredReducedBB__FRC9CVector2DPv
   - SetIfCollisionIsRequired__FRC9CVector2DPv
+  - __ct__22CPool_LT_6ColDef_CM_6ColDef_GT_FiPCc
   constants:
-    '@5136': 0x00667CA0
-    '@5137': 0x00604760
-    '@5138': 0x00604770
-    '@5139': 0x00667CA8
-    '@5140': 0x00667CB0
-    '@5141': 0x00667CB8
-    '@5142': 0x00604780
-    '@5143': 0x00604790
-    '@5144': 0x006047A0
-    '@5145': 0x006047B0
-    '@5146': 0x006047C0
-    '@5147': 0x006047D0
-    '@5148': 0x006047E0
-    '@5149': 0x006047F0
-    '@5150': 0x00667CC0
-    '@5151': 0x00667CC8
-    '@5152': 0x00604800
-    '@5153': 0x00667CD0
-    '@5811': 0x00667CD8
+    '@4924': 0x00604750
+    '@4925': 0x00667C98
+    '@5009': 0x00667CA0
+    '@5010': 0x00604760
+    '@5011': 0x00604770
+    '@5012': 0x00667CA8
+    '@5013': 0x00667CB0
+    '@5014': 0x00667CB8
+    '@5015': 0x00604780
+    '@5016': 0x00604790
+    '@5017': 0x006047A0
+    '@5018': 0x006047B0
+    '@5019': 0x006047C0
+    '@5020': 0x006047D0
+    '@5021': 0x006047E0
+    '@5022': 0x006047F0
+    '@5023': 0x00667CC0
+    '@5024': 0x00667CC8
+    '@5025': 0x00604800
+    '@5026': 0x00667CD0
+    '@5684': 0x00667CD8
     entityAreaCode: 0x0066C420
     gCheckCollisionPosn: 0x0066C41C
     gCollisionPosn: 0x0082B430
@@ -2229,6 +2243,7 @@ main:
 - src: src/Game/Core/Renderer.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - AddEntityToRenderList__9CRendererFP7CEntityf
   - AddToLodRenderList__9CRendererFP7CEntityf
   - RemoveLighting__15CCutsceneObjectFb
   - RemoveLighting__4CPedFb
@@ -2249,9 +2264,10 @@ main:
   - SetupLighting__7CObjectFv
   - SetupLighting__8CVehicleFv
   - SetupVehiclePedLights__9CRendererFP9CPhysical
+  - ShouldModelBeStreamed__9CRendererFP7CEntityRC7CVectorf
   constants:
-    '@7650': 0x005FAD60
-    '@7652': 0x005FAD70
+    '@7675': 0x005FAD60
+    '@7677': 0x005FAD70
 - src: src/Game/Core/Ropes.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2362,6 +2378,7 @@ main:
   - AssignZoneInfoForThisZone__9CTheZonesFUs
   - Calc2DDistanceBetween2Zones__9CTheZonesFP5CZoneP5CZone
   - FillZonesWithGangColours__9CTheZonesFb
+  - FindSmallestZoneForPosition__9CTheZonesFPC7CVectorUc
   - GetCurrentZoneLockedOrUnlocked__9CTheZonesFff
   - GetLevelFromPosition__9CTheZonesFPC7CVector
   - GetNavigationZone__9CTheZonesFUs
@@ -2373,8 +2390,8 @@ main:
   - Update__9CTheZonesFv
   - ZoneIsEntirelyContainedWithinOtherZone__9CTheZonesFP5CZoneP5CZone
   constants:
-    '@GUARD@CountSeconds$2556': 0x0066BC3C
-    CountSeconds$2556: 0x0066BC38
+    '@GUARD@CountSeconds$2558': 0x0066BC3C
+    CountSeconds$2558: 0x0066BC38
   flags: -O4,p -pragma 'cpp_extensions on'
 - src: src/Game/Effects/fx.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -2969,11 +2986,13 @@ main:
   - DeleteRwObject__22CDamageAtomicModelInfoFv
   - FindOtherTimeModel__9CTimeInfoFPCc
   - Init__22CDamageAtomicModelInfoFv
+  - SetAtomic__16CAtomicModelInfoFP8RpAtomic
+  - SetDamagedAtomic__22CDamageAtomicModelInfoFP8RpAtomic
   constants:
-    '@2634': 0x00667E88
-    '@2635': 0x00667E8C
-    '@2636': 0x00667E90
-    '@2637': 0x00667E94
+    '@2637': 0x00667E88
+    '@2638': 0x00667E8C
+    '@2639': 0x00667E90
+    '@2640': 0x00667E94
 - src: src/Game/ModelInfo/ClumpModelInfo.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2991,9 +3010,11 @@ main:
   - Init__15CClumpModelInfoFv
   - SetAnimFile__15CClumpModelInfoFPCc
   - SetAtomicRendererCB__15CClumpModelInfoFP8RpAtomicPv
+  - SetClump__15CClumpModelInfoFP7RpClump
   - SetFrameIds__15CClumpModelInfoFP24RwObjectNameIdAssocation
   constants:
-    '@2336': 0x00666830
+    '@2325': 0x00666830
+    SetAtomicPipeCB__FP8RpAtomicPv: 0x0028AC40
     SetHierarchyForSkinAtomic__FP8RpAtomicPv: 0x0028ABF0
 - src: src/Game/ModelInfo/ModelInfo.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -5422,6 +5443,7 @@ main:
   - GetJustIndex__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
   - GetPositionRelativeToOutsideWorld__10CEntryExitFR7CVector
   - GetPositionRelativeToOutsideWorld__17CEntryExitManagerFR7CVector
+  - Init__17CEntryExitManagerFv
   - IsInArea__10CEntryExitFRC7CVector
   - LinkEntryExit__17CEntryExitManagerFP10CEntryExit
   - New__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_Fv
@@ -5437,21 +5459,23 @@ main:
   - ShutdownForRestart__17CEntryExitManagerFv
   - WarpGangWithPlayer__10CEntryExitFP4CPed
   - WeAreInInteriorTransition__17CEntryExitManagerFv
+  - __ct__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FiPCc
   constants:
-    '@16180': 0x00626090
-    '@16184': 0x006260B0
-    '@16188': 0x006260D0
-    '@16192': 0x006260F0
-    '@16196': 0x00626110
-    '@16198': 0x006680D0
-    '@16199': 0x006680D8
-    '@16200': 0x006680E0
-    '@16201': 0x006680E8
-    '@16202': 0x006680F0
-    '@16223': 0x006680F8
-    '@16224': 0x00668100
-    '@16225': 0x00668108
-    '@16226': 0x00668110
+    '@14196': 0x00626080
+    '@16084': 0x00626090
+    '@16088': 0x006260B0
+    '@16092': 0x006260D0
+    '@16096': 0x006260F0
+    '@16100': 0x00626110
+    '@16102': 0x006680D0
+    '@16103': 0x006680D8
+    '@16104': 0x006680E0
+    '@16105': 0x006680E8
+    '@16106': 0x006680F0
+    '@16127': 0x006680F8
+    '@16128': 0x00668100
+    '@16129': 0x00668108
+    '@16130': 0x00668110
 - src: src/Game/Control/garages.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6759,12 +6783,14 @@ main:
   - Init__6CGlassFv
   - Update__6CGlassFv
   - WasGlassHitByBullet__6CGlassFP7CEntity7CVector
+  - WindowRespondsToCollision__6CGlassFP7CEntityf7CVector7CVectorb
   - WindowRespondsToExplosion__6CGlassFP7CEntity7CVector
   - WindowRespondsToSoftCollision__6CGlassFP7CEntityf
   - __dt__17CFallingGlassPaneFv
   constants:
     CoorsWithTriangle: 0x006001A0
   shared:
+    '@5711': 0x00663364
     '@5851': 0x00663320
 - src: src/Game/Renderer/specialfx.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -6832,7 +6858,9 @@ main:
   - AddToLoadedVehiclesList__10CStreamingFi
   - ClearFlagForAll__10CStreamingFUi
   - ClearFlag__14CStreamingInfoFi
+  - DeleteLeastUsedEntityRwObject__10CStreamingFbUi
   - DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
+  - DeleteRwObjectsBehindCamera__10CStreamingFi
   - DeleteRwObjectsInSectorList__10CStreamingFR8CPtrListii
   - DeleteRwObjectsNotInFrustumInSectorList__10CStreamingFR8CPtrListi
   - DisableCopBikes__10CStreamingFb
@@ -6908,13 +6936,13 @@ main:
   - StreamZoneModels_Gangs__10CStreamingFRC7CVector
   - WeAreTryingToPhaseVehicleOut__10CStreamingFi
   constants:
-    '@12278': 0x00666F38
-    '@6227': 0x005FF190
-    '@6228': 0x005FF1A0
-    LastLoadedTaxi$16062: 0x0066BF98
-    bInsideLoadAll$8781: 0x0066BF80
+    '@12338': 0x00666F38
+    '@6252': 0x005FF190
+    '@6253': 0x005FF1A0
+    LastLoadedTaxi$16122: 0x0066BF98
+    bInsideLoadAll$8806: 0x0066BF80
     bLoadVehiclesWhenLoadingScene: 0x00666F10
-    currentChannel$8746: 0x0066BF7C
+    currentChannel$8771: 0x0066BF7C
     gAmbulanceList: 0x005FF200
     gCabDriverList: 0x005FF240
     gCopCarList: 0x005FF1C0
@@ -6929,9 +6957,9 @@ main:
     gMedicList: 0x005FF210
     gTimeBeforeChangeVehicles: 0x0066BF70
     gbForceLayerRead: 0x0066BF74
-    lastCabbie$12763: 0x0066BF88
+    lastCabbie$12823: 0x0066BF88
     pCurrentRenderLink: 0x0066BF84
-    timeBeforeNextLoad$16183: 0x0066BFA0
+    timeBeforeNextLoad$16243: 0x0066BFA0
 - src: src/Game/RwStuff/TxdStore.cpp
   matched:
   - AddRef__9CTxdStoreFi
@@ -6943,6 +6971,7 @@ main:
   - GetJustIndex__22CPool_LT_6TxdDef_CM_6TxdDef_GT_FP6TxdDef
   - GetNumRefs__9CTxdStoreFi
   - GetSpecialTxdSlot__9CTxdStoreFi
+  - Initialise__9CTxdStoreFv
   - LoadTxd__9CTxdStoreFiP8RwStream
   - New__22CPool_LT_6TxdDef_CM_6TxdDef_GT_Fv
   - PluginAttach__9CTxdStoreFv
@@ -6960,7 +6989,10 @@ main:
   - TxdParentCopyConstructor__FPvPCvii
   - TxdParentDestructor__FPvii
   - TxdStoreFindCB__9CTxdStoreFPCc
+  - TxdStoreLoadCB__FPCcPCc
   constants:
+    '@1158': 0x006000C0
+    '@1159': 0x006677F8
     gSpecialSlots: 0x0066C160
     ms_txdPluginOffset: 0x0066C168
 - src: src/Game/Vehicles/Vehicle.cpp
@@ -7730,6 +7762,7 @@ main:
   - SetModelIndex__5CBoatFUi
   - SetupModelNodes__5CBoatFv
   - Teleport__5CBoatF7CVectorUc
+  - __ct__5CBoatFiUc
   - __dt__5CBoatFv
 - src: src/Game/Audio/AESoundManager.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -8010,6 +8043,7 @@ main:
   - GetNewIplEntityIndexArray__9CIplStoreFi
   - HaveIplsLoaded__9CIplStoreFRC7CVectori
   - IncludeEntity__9CIplStoreFiP7CEntity
+  - Initialise__9CIplStoreFv
   - LoadAllRemainingIpls__9CIplStoreFv
   - LoadIplBoundingBox__9CIplStoreFiPUci
   - LoadIpl__9CIplStoreFiPUci
@@ -8024,24 +8058,27 @@ main:
   - SetIfIplIsRequired__FRC9CVector2DPv
   - SetIplsRequired__9CIplStoreFRC7CVectori
   - SetupRelatedIpls__9CIplStoreFPCciPP7CEntity
+  - __ct__22CPool_LT_6IplDef_CM_6IplDef_GT_FiPCc
   constants:
-    '@5911': 0x006682A0
-    '@6124': 0x006682A8
-    '@6679': 0x00626888
-    '@6680': 0x00626898
-    '@6681': 0x006268A8
-    '@6682': 0x006268B8
-    '@6683': 0x006268C8
-    '@6684': 0x006268D8
-    '@6685': 0x006268E8
-    '@6686': 0x006682B0
-    '@6687': 0x006682B8
-    '@6688': 0x006682C0
-    '@6689': 0x006682C8
-    '@6690': 0x006268F8
-    '@6691': 0x00626908
-    '@6692': 0x006682D0
-    '@7111': 0x006682D8
+    '@5443': 0x00626878
+    '@5444': 0x00668298
+    '@5812': 0x006682A0
+    '@6025': 0x006682A8
+    '@6580': 0x00626888
+    '@6581': 0x00626898
+    '@6582': 0x006268A8
+    '@6583': 0x006268B8
+    '@6584': 0x006268C8
+    '@6585': 0x006268D8
+    '@6586': 0x006268E8
+    '@6587': 0x006682B0
+    '@6588': 0x006682B8
+    '@6589': 0x006682C0
+    '@6590': 0x006682C8
+    '@6591': 0x006268F8
+    '@6592': 0x00626908
+    '@6593': 0x006682D0
+    '@7012': 0x006682D8
     entityAreaCode: 0x0066C6B4
     gCheckIplPosn: 0x0066C6A8
     gIplPosn: 0x008584F8
@@ -8184,6 +8221,9 @@ main:
   matched:
   - ChangeDir__8CFileMgrFPCc
   - CloseFile__8CFileMgrFi
+  - GetCdFile__8CFileMgrFPCcRUiRUi
+  - InitCdSystem__8CFileMgrFv
+  - InitCd__8CFileMgrFv
   - LoadFile__8CFileMgrFPCcPUciPCc
   - OpenFile__8CFileMgrFPCcPCc
   - ReadLine__8CFileMgrFiPci
@@ -8191,8 +8231,8 @@ main:
   - Seek__8CFileMgrFiii
   - SetDir__8CFileMgrFPCc
   constants:
-    '@29': 0x006656C0
-    '@39': 0x006656C4
+    '@28': 0x006656C0
+    '@38': 0x006656C4
 - src: src/Game/Core/Main.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -8349,6 +8389,7 @@ main:
   - Delete__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FPQ217CVehicleModelInfo17CVehicleStructure
   - FindEditableMaterialList__17CVehicleModelInfoFv
   - FindOtherUpgrade__Q217CVehicleModelInfo18CLinkedUpgradeListCFs
+  - FindTextureCB__17CVehicleModelInfoFPCc
   - GetCustomCarPlateText__17CVehicleModelInfoFv
   - GetMatFXEffectMaterialCB__17CVehicleModelInfoFP10RpMaterialPv
   - GetMaximumNumberOfPassengersFromNumberOfDoors__17CVehicleModelInfoFi
@@ -8374,6 +8415,8 @@ main:
   - SetClump__17CVehicleModelInfoFP7RpClump
   - SetCustomCarPlateText__17CVehicleModelInfoFPc
   - SetEnvironmentMapAtomicCB__17CVehicleModelInfoFP8RpAtomicPv
+  - SetRenderPipelinesCB__17CVehicleModelInfoFP8RpAtomicPv
+  - SetRenderPipelines__17CVehicleModelInfoFv
   - SetVehicleColour__17CVehicleModelInfoFUcUcUcUc
   - SetVehicleComponentFlags__17CVehicleModelInfoFP7RwFrameUi
   - SetupLightFlags__17CVehicleModelInfoFP8CVehicle
@@ -8384,35 +8427,37 @@ main:
   - __ct__Q217CVehicleModelInfo17CVehicleStructureFv
   - __dt__15UpgradePosnDescFv
   constants:
-    '@4572': 0x00666C80
-    '@4774': 0x00666C88
-    '@4775': 0x005FE1D0
-    '@4776': 0x00666C90
-    '@4777': 0x00666C98
-    '@4810': 0x005FE1E0
-    '@4811': 0x005FE1F0
-    '@4812': 0x00666CA0
-    '@4813': 0x005FE200
-    '@4814': 0x00666CA8
-    '@4815': 0x00666CB0
-    '@4839': 0x00666CB8
-    '@4840': 0x00666CC0
-    '@4841': 0x00666CC8
-    '@4868': 0x00666CD0
-    '@4869': 0x00666CD8
-    '@4870': 0x00666CE0
-    '@4871': 0x00666CE8
-    '@4911': 0x00666CF0
-    '@4912': 0x00666CF8
-    '@4913': 0x00666D00
-    '@6160': 0x005FE228
-    '@6161': 0x00666D08
-    '@6235': 0x005FE238
+    '@4494': 0x00666C78
+    '@4570': 0x00666C80
+    '@4772': 0x00666C88
+    '@4773': 0x005FE1D0
+    '@4774': 0x00666C90
+    '@4775': 0x00666C98
+    '@4808': 0x005FE1E0
+    '@4809': 0x005FE1F0
+    '@4810': 0x00666CA0
+    '@4811': 0x005FE200
+    '@4812': 0x00666CA8
+    '@4813': 0x00666CB0
+    '@4837': 0x00666CB8
+    '@4838': 0x00666CC0
+    '@4839': 0x00666CC8
+    '@4866': 0x00666CD0
+    '@4867': 0x00666CD8
+    '@4868': 0x00666CE0
+    '@4869': 0x00666CE8
+    '@4909': 0x00666CF0
+    '@4910': 0x00666CF8
+    '@4911': 0x00666D00
+    '@6158': 0x005FE228
+    '@6159': 0x00666D08
+    '@6229': 0x005FE238
     gDefaultFindCB: 0x0066BBE4
 - src: src/Game/Pipes/MBR/CustomCarEnvMapPipeline.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - Delete__64CPool_LT_26CustomEnvMapPipeAtomicData_CM_26CustomEnvMapPipeAtomicData_GT_FP26CustomEnvMapPipeAtomicData
+  - Delete__68CPool_LT_28CustomEnvMapPipeMaterialData_CM_28CustomEnvMapPipeMaterialData_GT_FP28CustomEnvMapPipeMaterialData
   - Delete__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_FP29CustomSpecMapPipeMaterialData
   - GetFxEnvTexture__24CCustomCarEnvMapPipelineFP10RpMaterial
   - GetFxSpecSpecularity__24CCustomCarEnvMapPipelineFP10RpMaterial
@@ -8420,6 +8465,7 @@ main:
   - pluginEnvAtmConstructorCB__24CCustomCarEnvMapPipelineFPvii
   - pluginEnvAtmDestructorCB__24CCustomCarEnvMapPipelineFPvii
   - pluginEnvMatConstructorCB__24CCustomCarEnvMapPipelineFPvii
+  - pluginEnvMatDestructorCB__24CCustomCarEnvMapPipelineFPvii
   - pluginEnvMatStreamGetSizeCB__24CCustomCarEnvMapPipelineFPCvii
   - pluginSpecMatConstructorCB__24CCustomCarEnvMapPipelineFPvii
   - pluginSpecMatDestructorCB__24CCustomCarEnvMapPipelineFPvii
@@ -8460,14 +8506,31 @@ main:
   - SetVertices__9CSprite2dFiPfPfRC5CRGBA
 - src: src/Game/RwStuff/MemoryMgr.cpp
   matched:
+  - FreeAlign__10CMemoryMgrFPv
+  - Free__10CMemoryMgrFPv
   - GetLargestFreeBlock__10CMemoryMgrFv
   - GetMemoryUsed__10CMemoryMgrFi
   - InitScratchPad__10CMemoryMgrFv
+  - Init__10CMemoryMgrFv
+  - InternalRealloc__10CMemoryMgrFPvUi
+  - LockScratchPad__10CMemoryMgrFv
   - MallocFromScratchPad__10CMemoryMgrFUi
+  - Malloc__10CMemoryMgrFUiUi
+  - MoveMemory__10CMemoryMgrFPv
+  - MoveMemory__10CMemoryMgrFPvPPvi
+  - ObtainMemoryMgrSema__Fi
   - PopMemId__10CMemoryMgrFv
   - PushMemId__10CMemoryMgrFi
+  - Realloc__10CMemoryMgrFPvUiUi
+  - RegisterFree__10CMemoryMgrFPv
   - RegisterMalloc__10CMemoryMgrFPv
+  - ReleaseMemoryMgrSema__Fi
+  - ReleaseScratchPad__10CMemoryMgrFv
   - SetRestrictMemoryMove__10CMemoryMgrFb
+  - __dl__FPv
+  - __dla__FPv
+  - __nw__FUi
+  - __nwa__FUi
   - pop__12CStack_LT_i_CM_16_GT_Fv
   - push__12CStack_LT_i_CM_16_GT_FRCi
   constants:
@@ -8556,8 +8619,12 @@ main:
   matched:
   - Empty__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_Fv
   - GetJustIndex__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_FP10CStuntJump
+  - Init__17CStuntJumpManagerFv
   - IsPointWithin__9CBoundBoxFRC7CVector
   - ShutdownForRestart__17CStuntJumpManagerFv
+  - __ct__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_FiPCc
+  constants:
+    '@4615': 0x006274F8
 - src: src/Game/Core/EntryInfoList.cpp
   matched:
   - Delete__40CPool_LT_14CEntryInfoNode_CM_14CEntryInfoNode_GT_FP14CEntryInfoNode
@@ -8584,9 +8651,11 @@ main:
 - src: src/Game/Pipes/CarFXRenderer.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - CustomCarPipeAtomicSetup__14CCarFXRendererFP8RpAtomic
   - CustomCarPipeClumpSetup__14CCarFXRendererFP7RpClump
   - CustomCarPipeMaterialSetup__14CCarFXRendererFP10RpMaterialPv
   - Initialise__14CCarFXRendererFv
+  - IsCCPCPipelineAttached__14CCarFXRendererFP8RpAtomic
   - RegisterPlugins__14CCarFXRendererFv
   constants:
     customCarPipelineSetupAtomicCB__FP8RpAtomicPv: 0x0050E9A0
@@ -8654,6 +8723,7 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - GetNoOfUsedSpaces__21CPool_LT_4CPed_CM_7CCopPed_GT_Fv
+  - __ct__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_FiPCc
 - src: src/Game/Collision/ColTriangle.cpp
   matched:
   - Set__17CColTrianglePlaneFPC16CompressedVectorR12CColTriangle
@@ -8661,3 +8731,11 @@ main:
   matched:
   - CalculateAspectRatio__5CDrawFv
   - SetFOV__5CDrawFf
+- src: src/Game/Pipes/CustomBuildingRenderer.cpp
+  matched:
+  - IsCBPCMaterialPipelineAttached__23CCustomBuildingRendererFP10RpMaterial
+  - IsCBPCPipelineAttached__23CCustomBuildingRendererFP8RpAtomic
+  - Shutdown__23CCustomBuildingRendererFv
+- src: src/Game/Pipes/VehicleRendererPS2.cpp
+  matched:
+  - IsPipelineAttached__19CVehicleRendererPS2FP8RpAtomic

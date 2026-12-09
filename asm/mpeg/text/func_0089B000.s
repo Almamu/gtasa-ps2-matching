@@ -28,7 +28,7 @@ glabel func_0089B000
     /* D6BC 0089B03C 540089AC */  sw         $t1, 0x54($a0)
     /* D6C0 0089B040 2800A2AF */  sw         $v0, 0x28($sp)
     /* D6C4 0089B044 2000A427 */  addiu      $a0, $sp, 0x20
-    /* D6C8 0089B048 28EE140C */  jal        func_0053B8A0
+    /* D6C8 0089B048 28EE140C */  jal        CreateSema
     /* D6CC 0089B04C 2400A2AF */   sw        $v0, 0x24($sp)
     /* D6D0 0089B050 400002AE */  sw         $v0, 0x40($s0)
     /* D6D4 0089B054 206C220C */  jal        func_0089B080

@@ -203,7 +203,7 @@ glabel RemoveLeastUsedModel__10CStreamingFUi
     /* 1C5780 002C5600 6C0D8293 */  lbu        $v0, %gp_rel(bLoadingScene)($gp)
     /* 1C5784 002C5604 26004014 */  bnez       $v0, .L002C56A0
     /* 1C5788 002C5608 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1C578C 002C560C 5C160B0C */  jal        func_002C5970
+    /* 1C578C 002C560C 5C160B0C */  jal        DeleteLeastUsedEntityRwObject__10CStreamingFbUi
     /* 1C5790 002C5610 2D284002 */   daddu     $a1, $s2, $zero
     /* 1C5794 002C5614 04004010 */  beqz       $v0, .L002C5628
     /* 1C5798 002C5618 00000000 */   nop
@@ -245,7 +245,7 @@ glabel RemoveLeastUsedModel__10CStreamingFUi
     /* 1C581C 002C569C 01000224 */   addiu     $v0, $zero, 0x1
   .L002C56A0:
     /* 1C5820 002C56A0 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1C5824 002C56A4 5C160B0C */  jal        func_002C5970
+    /* 1C5824 002C56A4 5C160B0C */  jal        DeleteLeastUsedEntityRwObject__10CStreamingFbUi
     /* 1C5828 002C56A8 01000424 */   addiu     $a0, $zero, 0x1
     /* 1C582C 002C56AC 04004010 */  beqz       $v0, .L002C56C0
     /* 1C5830 002C56B0 00000000 */   nop

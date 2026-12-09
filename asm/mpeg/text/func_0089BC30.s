@@ -14,13 +14,13 @@ glabel func_0089BC30
     /* E2B4 0089BC34 1000BFFF */  sd         $ra, 0x10($sp)
     /* E2B8 0089BC38 0000B07F */  sq         $s0, 0x0($sp)
     /* E2BC 0089BC3C 2D808000 */  daddu      $s0, $a0, $zero
-    /* E2C0 0089BC40 38EE140C */  jal        func_0053B8E0
+    /* E2C0 0089BC40 38EE140C */  jal        WaitSema
     /* E2C4 0089BC44 4000848C */   lw        $a0, 0x40($a0)
     /* E2C8 0089BC48 1000038E */  lw         $v1, 0x10($s0)
     /* E2CC 0089BC4C 1400028E */  lw         $v0, 0x14($s0)
     /* E2D0 0089BC50 4000048E */  lw         $a0, 0x40($s0)
     /* E2D4 0089BC54 C01A0300 */  sll        $v1, $v1, 11
-    /* E2D8 0089BC58 30EE140C */  jal        func_0053B8C0
+    /* E2D8 0089BC58 30EE140C */  jal        SignalSema
     /* E2DC 0089BC5C 21804300 */   addu      $s0, $v0, $v1
     /* E2E0 0089BC60 2D100002 */  daddu      $v0, $s0, $zero
     /* E2E4 0089BC64 1000BFDF */  ld         $ra, 0x10($sp)

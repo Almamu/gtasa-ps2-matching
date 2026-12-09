@@ -99,8 +99,9 @@ inline CPool<T, S>::CPool(const char *pName)
     m_nFreeIndex = 0;
 }
 
+// out of line on the PS2: CColStore::Initialise calls its copy (3a06a0)
 template <typename T, typename S>
-inline CPool<T, S>::CPool(int32 nSize, const char *pName)
+CPool<T, S>::CPool(int32 nSize, const char *pName)
 {
     m_aStorage = new StorageType[nSize];
     m_aFlags = new uint8[nSize];

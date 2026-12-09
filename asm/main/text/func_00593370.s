@@ -64,7 +64,7 @@ glabel func_00593370
     /* 4935B4 00593434 01000224 */  addiu      $v0, $zero, 0x1
     /* 4935B8 00593438 4C03040C */  jal        ReleaseScratchPad__10CMemoryMgrFv
     /* 4935BC 0059343C B41982A3 */   sb        $v0, %gp_rel(D_0066CBA4)($gp)
-    /* 4935C0 00593440 38EE140C */  jal        func_0053B8E0
+    /* 4935C0 00593440 38EE140C */  jal        WaitSema
     /* 4935C4 00593444 B4DB848F */   lw        $a0, %gp_rel(D_00668DA4)($gp)
     /* 4935C8 00593448 4803040C */  jal        LockScratchPad__10CMemoryMgrFv
     /* 4935CC 0059344C 00000000 */   nop
@@ -80,7 +80,7 @@ glabel func_00593370
     /* 4935F0 00593470 00000000 */   nop
     /* 4935F4 00593474 00000000 */  nop
   .L00593478:
-    /* 4935F8 00593478 30EE140C */  jal        func_0053B8C0
+    /* 4935F8 00593478 30EE140C */  jal        SignalSema
     /* 4935FC 0059347C B8DB848F */   lw        $a0, %gp_rel(D_00668DA8)($gp)
     /* 493600 00593480 B4ED140C */  jal        func_0053B6D0
     /* 493604 00593484 00000000 */   nop
@@ -96,7 +96,7 @@ glabel func_00593370
     /* 493628 005934A8 00000000 */   nop
     /* 49362C 005934AC 4C03040C */  jal        ReleaseScratchPad__10CMemoryMgrFv
     /* 493630 005934B0 00000000 */   nop
-    /* 493634 005934B4 38EE140C */  jal        func_0053B8E0
+    /* 493634 005934B4 38EE140C */  jal        WaitSema
     /* 493638 005934B8 B0DB848F */   lw        $a0, %gp_rel(D_00668DA0)($gp)
     /* 49363C 005934BC 4803040C */  jal        LockScratchPad__10CMemoryMgrFv
     /* 493640 005934C0 00000000 */   nop

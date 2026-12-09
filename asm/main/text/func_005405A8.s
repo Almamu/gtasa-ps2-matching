@@ -24,7 +24,7 @@ glabel _sceFsSemInit
     /* 440754 005405D4 0400A3AF */  sw         $v1, 0x4($sp)
     /* 440758 005405D8 1400A2AF */  sw         $v0, 0x14($sp)
     /* 44075C 005405DC 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 440760 005405E0 28EE140C */  jal        func_0053B8A0
+    /* 440760 005405E0 28EE140C */  jal        CreateSema
     /* 440764 005405E4 0800A3AF */   sw        $v1, 0x8($sp)
     /* 440768 005405E8 CC9502AE */  sw         $v0, %lo(D_006295CC)($s0)
     /* 44076C 005405EC 3000BFDF */  ld         $ra, 0x30($sp)

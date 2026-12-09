@@ -18,8 +18,8 @@ glabel func_00100B10
     /* CA4 00100B24 1000B17F */  sq         $s1, 0x10($sp)
     /* CA8 00100B28 0000B07F */  sq         $s0, 0x0($sp)
     /* CAC 00100B2C 2D888000 */  daddu      $s1, $a0, $zero
-    /* CB0 00100B30 A400848F */  lw         $a0, %gp_rel(D_0066B294)($gp)
-    /* CB4 00100B34 8C00040C */  jal        func_00100230
+    /* CB0 00100B30 A400848F */  lw         $a0, %gp_rel(gMemoryMgrSema)($gp)
+    /* CB4 00100B34 8C00040C */  jal        ObtainMemoryMgrSema__Fi
     /* CB8 00100B38 2D80A000 */   daddu     $s0, $a1, $zero
     /* CBC 00100B3C 18803002 */  mult       $s0, $s1, $s0
     /* CC0 00100B40 0108012E */  sltiu      $at, $s0, 0x801
@@ -43,8 +43,8 @@ glabel func_00100B10
     /* D00 00100B80 2D900000 */   daddu     $s2, $zero, $zero
     /* D04 00100B84 00000000 */  nop
   .L00100B88:
-    /* D08 00100B88 9000040C */  jal        func_00100240
-    /* D0C 00100B8C A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
+    /* D08 00100B88 9000040C */  jal        ReleaseMemoryMgrSema__Fi
+    /* D0C 00100B8C A400848F */   lw        $a0, %gp_rel(gMemoryMgrSema)($gp)
     /* D10 00100B90 18BD838F */  lw         $v1, %gp_rel(ms_memoryAvailable__10CStreaming)($gp)
     /* D14 00100B94 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* D18 00100B98 1C0D918F */  lw         $s1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
@@ -88,8 +88,8 @@ glabel func_00100B10
     /* DA8 00100C28 00000000 */   nop
     /* DAC 00100C2C 00000000 */  nop
   .L00100C30:
-    /* DB0 00100C30 8C00040C */  jal        func_00100230
-    /* DB4 00100C34 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
+    /* DB0 00100C30 8C00040C */  jal        ObtainMemoryMgrSema__Fi
+    /* DB4 00100C34 A400848F */   lw        $a0, %gp_rel(gMemoryMgrSema)($gp)
     /* DB8 00100C38 0108012E */  sltiu      $at, $s0, 0x801
     /* DBC 00100C3C 08002010 */  beqz       $at, .L00100C60
     /* DC0 00100C40 6700043C */   lui       $a0, %hi(D_0066CDD0)
@@ -114,8 +114,8 @@ glabel func_00100B10
     /* E00 00100C80 2D286002 */  daddu      $a1, $s3, $zero
     /* E04 00100C84 F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi
     /* E08 00100C88 2D202002 */   daddu     $a0, $s1, $zero
-    /* E0C 00100C8C 9000040C */  jal        func_00100240
-    /* E10 00100C90 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
+    /* E0C 00100C8C 9000040C */  jal        ReleaseMemoryMgrSema__Fi
+    /* E10 00100C90 A400848F */   lw        $a0, %gp_rel(gMemoryMgrSema)($gp)
     /* E14 00100C94 2D102002 */  daddu      $v0, $s1, $zero
     /* E18 00100C98 4000BFDF */  ld         $ra, 0x40($sp)
     /* E1C 00100C9C 3000B37B */  lq         $s3, 0x30($sp)

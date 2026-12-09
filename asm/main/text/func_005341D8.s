@@ -46,7 +46,7 @@ glabel sceMcClose
     /* 4343D4 00534254 04000A24 */   addiu     $t2, $zero, 0x4
     /* 4343D8 00534258 05004010 */  beqz       $v0, .L00534270
     /* 4343DC 0053425C 03000224 */   addiu     $v0, $zero, 0x3
-    /* 4343E0 00534260 30EE140C */  jal        func_0053B8C0
+    /* 4343E0 00534260 30EE140C */  jal        SignalSema
     /* 4343E4 00534264 FC94448E */   lw        $a0, %lo(D_006294FC)($s2)
     /* 4343E8 00534268 04000010 */  b          .L0053427C
     /* 4343EC 0053426C A5FF0224 */   addiu     $v0, $zero, -0x5B

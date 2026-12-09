@@ -103,7 +103,7 @@ glabel sceSifCallRpc
     /* 43FAB4 0053F934 0800A0AF */  sw         $zero, 0x8($sp)
     /* 43FAB8 0053F938 1400A2AF */  sw         $v0, 0x14($sp)
     /* 43FABC 0053F93C 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 43FAC0 0053F940 28EE140C */  jal        func_0053B8A0
+    /* 43FAC0 0053F940 28EE140C */  jal        CreateSema
     /* 43FAC4 0053F944 0400B3AF */   sw        $s3, 0x4($sp)
     /* 43FAC8 0053F948 05004104 */  bgez       $v0, .L0053F960
     /* 43FACC 0053F94C 080022AE */   sw        $v0, 0x8($s1)
@@ -131,7 +131,7 @@ glabel sceSifCallRpc
     /* 43FB1C 0053F99C 06000010 */  b          .L0053F9B8
     /* 43FB20 0053F9A0 FEFF0224 */   addiu     $v0, $zero, -0x2
   .L0053F9A4:
-    /* 43FB24 0053F9A4 38EE140C */  jal        func_0053B8E0
+    /* 43FB24 0053F9A4 38EE140C */  jal        WaitSema
     /* 43FB28 0053F9A8 0800248E */   lw        $a0, 0x8($s1)
     /* 43FB2C 0053F9AC 2CEE140C */  jal        func_0053B8B0
     /* 43FB30 0053F9B0 0800248E */   lw        $a0, 0x8($s1)

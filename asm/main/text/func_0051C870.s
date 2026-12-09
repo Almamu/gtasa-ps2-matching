@@ -20,7 +20,7 @@ glabel cdvd_exit
     /* 41CA0C 0051C88C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 41CA10 0051C890 E07762AC */  sw         $v0, %lo(D_006277E0)($v1)
     /* 41CA14 0051C894 6200103C */  lui        $s0, %hi(D_006277A0)
-    /* 41CA18 0051C898 30EE140C */  jal        func_0053B8C0
+    /* 41CA18 0051C898 30EE140C */  jal        SignalSema
     /* 41CA1C 0051C89C A077048E */   lw        $a0, %lo(D_006277A0)($s0)
     /* 41CA20 0051C8A0 03000010 */  b          .L0051C8B0
     /* 41CA24 0051C8A4 6200023C */   lui       $v0, %hi(D_006277A8)

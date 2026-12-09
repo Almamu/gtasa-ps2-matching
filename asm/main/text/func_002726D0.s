@@ -250,7 +250,7 @@ glabel func_002726D0
     /* 172BBC 00272A3C 00000000 */  nop
   .L00272A40:
     /* 172BC0 00272A40 7C00ACC7 */  lwc1       $f12, 0x7C($sp)
-    /* 172BC4 00272A44 88C4090C */  jal        func_00271220
+    /* 172BC4 00272A44 88C4090C */  jal        AddEntityToRenderList__9CRendererFP7CEntityf
     /* 172BC8 00272A48 2D202002 */   daddu     $a0, $s1, $zero
     /* 172BCC 00272A4C 70000010 */  b          .L00272C10
     /* 172BD0 00272A50 00000000 */   nop

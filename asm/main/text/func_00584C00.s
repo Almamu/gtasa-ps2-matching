@@ -15,7 +15,7 @@ glabel func_00584C00
     /* 484D88 00584C08 0000B07F */  sq         $s0, 0x0($sp)
     /* 484D8C 00584C0C 2D808000 */  daddu      $s0, $a0, $zero
   .L00584C10:
-    /* 484D90 00584C10 38EE140C */  jal        func_0053B8E0
+    /* 484D90 00584C10 38EE140C */  jal        WaitSema
     /* 484D94 00584C14 2D200002 */   daddu     $a0, $s0, $zero
   .L00584C18:
     /* 484D98 00584C18 88DB8427 */  addiu      $a0, $gp, %gp_rel(D_00668D78)

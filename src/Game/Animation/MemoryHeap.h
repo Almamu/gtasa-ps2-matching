@@ -90,7 +90,12 @@ private:
     void FillInBlockData(HeapBlockDesc *pBlock, HeapBlockDesc *pNextBlock, const size_t size);
     void RegisterMalloc(HeapBlockDesc *pBlock);
     void RegisterFree(HeapFreeBlockDesc *pBlock);
+
+public:
+    // public: the PS2's CMemoryMgr::Malloc tags its blocks with the caller's hint (1007a0)
     static void SetDebugInfo(void *pMem, uint32 info);
+
+private:
     static uint32 GetDebugInfo(void *pMem);
     char *MoveHeapBlock(HeapFreeBlockDesc *pNewBlock, HeapBlockDesc *pOldBlock);
     HeapFreeBlockDesc *WhereShouldMemoryMove(void *pMem);

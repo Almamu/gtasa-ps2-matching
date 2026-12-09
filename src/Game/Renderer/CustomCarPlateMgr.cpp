@@ -115,18 +115,25 @@ void CCustomCarPlateMgr::Shutdown()
 
 uint8 CCustomCarPlateMgr::GetMapRegionPlateDesign()
 {
-    uint8 plateDesign = 0;  // unused: libGTASA's DWARF (610, const 0)
-    // no case for SF here, which the default covers: with it, cl makes a jump table where the original compares
+    // the PS2 compares for every region (4a47d0), the SF and default ones sharing the default's case
+    uint8 plateDesign;
     switch (CWeather::WeatherRegion)
     {
     case WEATHERREGION_LA:
-        return CARPLATE_DESIGN_LA;
+        plateDesign = CARPLATE_DESIGN_LA;
+        break;
     case WEATHERREGION_VEGAS:
     case WEATHERREGION_DESERT:
-        return CARPLATE_DESIGN_VEGAS;
+        plateDesign = CARPLATE_DESIGN_VEGAS;
+        break;
+    case WEATHERREGION_SF:
+    case WEATHERREGION_DEFAULT:
+    default:
+        plateDesign = CARPLATE_DESIGN_SF;
+        break;
     }
 
-    return CARPLATE_DESIGN_SF;
+    return plateDesign;
 }
 
 // PC returns the character's cell in the charset, which the caller scales, where Android returns the byte offsets

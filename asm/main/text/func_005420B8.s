@@ -130,7 +130,7 @@ glabel sceFormat
     /* 4423D4 00542254 C0FFF026 */  addiu      $s0, $s7, %lo(D_0086FFC0)
     /* 4423D8 00542258 2400A3AF */  sw         $v1, 0x24($sp)
     /* 4423DC 0054225C 000C9426 */  addiu      $s4, $s4, %lo(D_00870C00)
-    /* 4423E0 00542260 28EE140C */  jal        func_0053B8A0
+    /* 4423E0 00542260 28EE140C */  jal        CreateSema
     /* 4423E4 00542264 1800A0AF */   sw        $zero, 0x18($sp)
     /* 4423E8 00542268 2D884000 */  daddu      $s1, $v0, $zero
     /* 4423EC 0054226C 2D200002 */  daddu      $a0, $s0, $zero
@@ -170,7 +170,7 @@ glabel sceFormat
     /* 442470 005422F0 06000010 */  b          .L0054230C
     /* 442474 005422F4 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L005422F8:
-    /* 442478 005422F8 38EE140C */  jal        func_0053B8E0
+    /* 442478 005422F8 38EE140C */  jal        WaitSema
     /* 44247C 005422FC 2D202002 */   daddu     $a0, $s1, $zero
     /* 442480 00542300 2CEE140C */  jal        func_0053B8B0
     /* 442484 00542304 2D202002 */   daddu     $a0, $s1, $zero

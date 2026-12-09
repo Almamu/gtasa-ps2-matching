@@ -39,7 +39,7 @@ glabel sceMcDelete
     /* 434F9C 00534E1C 05004014 */  bnez       $v0, .L00534E34
     /* 434FA0 00534E20 8700103C */   lui       $s0, %hi(D_0086C284)
   .L00534E24:
-    /* 434FA4 00534E24 30EE140C */  jal        func_0053B8C0
+    /* 434FA4 00534E24 30EE140C */  jal        SignalSema
     /* 434FA8 00534E28 FC94448E */   lw        $a0, %lo(D_006294FC)($s2)
     /* 434FAC 00534E2C 20000010 */  b          .L00534EB0
     /* 434FB0 00534E30 2EFF0224 */   addiu     $v0, $zero, -0xD2
@@ -68,7 +68,7 @@ glabel sceMcDelete
     /* 435008 00534E88 04000A24 */   addiu     $t2, $zero, 0x4
     /* 43500C 00534E8C 05004010 */  beqz       $v0, .L00534EA4
     /* 435010 00534E90 0F000224 */   addiu     $v0, $zero, 0xF
-    /* 435014 00534E94 30EE140C */  jal        func_0053B8C0
+    /* 435014 00534E94 30EE140C */  jal        SignalSema
     /* 435018 00534E98 FC94448E */   lw        $a0, %lo(D_006294FC)($s2)
     /* 43501C 00534E9C 04000010 */  b          .L00534EB0
     /* 435020 00534EA0 A5FF0224 */   addiu     $v0, $zero, -0x5B

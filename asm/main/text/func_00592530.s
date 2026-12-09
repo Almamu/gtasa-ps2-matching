@@ -59,17 +59,17 @@ glabel func_00592530
     /* 492768 005925E8 EC1980A3 */  sb         $zero, %gp_rel(D_0066CBDC)($gp)
     /* 49276C 005925EC 3000A427 */  addiu      $a0, $sp, 0x30
     /* 492770 005925F0 3800A0AF */  sw         $zero, 0x38($sp)
-    /* 492774 005925F4 28EE140C */  jal        func_0053B8A0
+    /* 492774 005925F4 28EE140C */  jal        CreateSema
     /* 492778 005925F8 000002AE */   sw        $v0, 0x0($s0)
     /* 49277C 005925FC B0DB82AF */  sw         $v0, %gp_rel(D_00668DA0)($gp)
     /* 492780 00592600 3000A427 */  addiu      $a0, $sp, 0x30
     /* 492784 00592604 01000224 */  addiu      $v0, $zero, 0x1
-    /* 492788 00592608 28EE140C */  jal        func_0053B8A0
+    /* 492788 00592608 28EE140C */  jal        CreateSema
     /* 49278C 0059260C 000002AE */   sw        $v0, 0x0($s0)
     /* 492790 00592610 B8DB82AF */  sw         $v0, %gp_rel(D_00668DA8)($gp)
     /* 492794 00592614 3000A427 */  addiu      $a0, $sp, 0x30
     /* 492798 00592618 01000224 */  addiu      $v0, $zero, 0x1
-    /* 49279C 0059261C 28EE140C */  jal        func_0053B8A0
+    /* 49279C 0059261C 28EE140C */  jal        CreateSema
     /* 4927A0 00592620 000002AE */   sw        $v0, 0x0($s0)
     /* 4927A4 00592624 8900013C */  lui        $at, %hi(m_LoadingGxtMsg1__14CLoadingScreen)
     /* 4927A8 00592628 B4DB82AF */  sw         $v0, %gp_rel(D_00668DA4)($gp)

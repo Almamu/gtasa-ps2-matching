@@ -124,17 +124,17 @@ CBoat::CBoat(int nModelIndex, UInt8 CreatedBy)
 
     fPrevVolume = 7.0f;
 
+    // the PS2's order (15eecc-15ef4c)
     m_nBoatFlags.bBoatInWater = true;
-
-    m_nPhysicalFlags.bForceFullWaterCheck = true;
+    m_nBoatFlags.bBoatEngineInWater = true;
+    m_nPhysicalFlags.bIsInWater = true;
 
     TimeOfLastParticle = 0;
 
-    m_nBoatFlags.bBoatEngineInWater = true;
     m_nBoatFlags.bLockedToXY = true;
     fLockedHeading = BOAT_NO_LOCKED_HEADING;
 
-    m_nPhysicalFlags.bIsInWater = true;
+    m_nPhysicalFlags.bForceFullWaterCheck = true;
     m_BlowUpTimer = 0.0f;
     pEntityThatSetUsOnFire = NULL;
 

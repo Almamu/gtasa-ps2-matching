@@ -1135,9 +1135,9 @@ void CShadows::CastShadowSectorList(CPtrList &list, float XMin, float YMin, floa
                     if (pShadowPos->z - ShadowDepth <
                             pEntity->GetPosition().z +
                                 CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBoxMax().z &&
-                        pEntity->GetPosition().z +
-                                CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBoxMin().z <
-                            pShadowPos->z)
+                        // compared this way round on the PS2 (c.le.s, 118500)
+                        pShadowPos->z > pEntity->GetPosition().z +
+                                            CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBoxMin().z)
                     {
                         CastShadowEntityXY(pEntity, XMin, YMin, XMax, YMax, pShadowPos, ForwardX, ForwardY, SideX,
                                            SideY, Brightness, Red, Green, Blue, ShadowDepth, TextureScale, ppBunch,
@@ -1172,9 +1172,8 @@ void CShadows::CastPlayerShadowSectorList(CPtrList &list, float XMin, float YMin
                     if (pShadowPos->z - ShadowDepth <
                             pEntity->GetPosition().z +
                                 CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBoxMax().z &&
-                        pEntity->GetPosition().z +
-                                CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBoxMin().z <
-                            pShadowPos->z)
+                        pShadowPos->z > pEntity->GetPosition().z +
+                                            CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBoxMin().z)
                     {
                         CastShadowEntityXY(pEntity, XMin, YMin, XMax, YMax, pShadowPos, ForwardX, ForwardY, SideX,
                                            SideY, Brightness, Red, Green, Blue, ShadowDepth, TextureScale, ppBunch,
@@ -1209,9 +1208,8 @@ void CShadows::CastRealTimeShadowSectorList(CPtrList &list, float XMin, float YM
                     if (pShadowPos->z - ShadowDepth <
                             pEntity->GetPosition().z +
                                 CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBoxMax().z &&
-                        pEntity->GetPosition().z +
-                                CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBoxMin().z <
-                            pShadowPos->z)
+                        pShadowPos->z > pEntity->GetPosition().z +
+                                            CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBoxMin().z)
                     {
                         CastShadowEntityXYZ(pEntity, pShadowPos, ForwardX, ForwardY, SideX, SideY, Brightness, Red,
                                             Green, Blue, ShadowDepth, TextureScale, ppBunch, pRealTimeShadow,

@@ -430,7 +430,7 @@ glabel func_003220C0
     /* 222880 00322700 14848CC7 */  lwc1       $f12, %gp_rel(D_00663604)($gp)
     /* 222884 00322704 FC160200 */  dsll32     $v0, $v0, 27
     /* 222888 00322708 FE170200 */  dsrl32     $v0, $v0, 31
-    /* 22288C 0032270C F0800C0C */  jal        func_003203C0
+    /* 22288C 0032270C F0800C0C */  jal        GeneratePanesForWindow__6CGlassFUi7CVector7CVector7CVector7CVector7CVectorfbbib
     /* 222890 00322710 2B500200 */   sltu      $t2, $zero, $v0
     /* 222894 00322714 3C016992 */  lbu        $t1, 0x13C($s3)
     /* 222898 00322718 DFFF0724 */  addiu      $a3, $zero, -0x21

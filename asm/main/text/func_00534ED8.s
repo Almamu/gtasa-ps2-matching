@@ -46,7 +46,7 @@ glabel sceMcFlush
     /* 4350D4 00534F54 04000A24 */   addiu     $t2, $zero, 0x4
     /* 4350D8 00534F58 05004010 */  beqz       $v0, .L00534F70
     /* 4350DC 00534F5C 0A000224 */   addiu     $v0, $zero, 0xA
-    /* 4350E0 00534F60 30EE140C */  jal        func_0053B8C0
+    /* 4350E0 00534F60 30EE140C */  jal        SignalSema
     /* 4350E4 00534F64 FC94448E */   lw        $a0, %lo(D_006294FC)($s2)
     /* 4350E8 00534F68 04000010 */  b          .L00534F7C
     /* 4350EC 00534F6C A5FF0224 */   addiu     $v0, $zero, -0x5B

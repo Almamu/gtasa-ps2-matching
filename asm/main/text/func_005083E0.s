@@ -84,7 +84,7 @@ glabel func_005083E0
     /* 408674 005084F4 000002AE */   sw        $v0, 0x0($s0)
   .L005084F8:
     /* 408678 005084F8 B022140C */  jal        func_00508AC0
-    /* 40867C 005084FC 5015848F */   lw        $a0, %gp_rel(D_0066C740)($gp)
+    /* 40867C 005084FC 5015848F */   lw        $a0, %gp_rel(m_gEnvMapPipeMatDataPool__24CCustomCarEnvMapPipeline)($gp)
     /* 408680 00508500 000002AE */  sw         $v0, 0x0($s0)
     /* 408684 00508504 0000048E */  lw         $a0, 0x0($s0)
     /* 408688 00508508 05008014 */  bnez       $a0, .L00508520

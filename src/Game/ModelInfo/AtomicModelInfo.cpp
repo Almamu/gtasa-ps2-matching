@@ -30,7 +30,7 @@ void CAtomicModelInfo::SetAtomic(RpAtomic *pAtomic)
 
     m_pRwObject = (RwObject *)pAtomic;
 
-    pGeom = RpAtomicGetGeometry(pAtomic);
+    pGeom = RpAtomicGetGeometry((RpAtomic *)m_pRwObject);  // read back on the PS2 (3d6e0c)
 
     m_num2dEffects += RpGeometryGetNum2dEffects(pGeom);
 
@@ -38,13 +38,18 @@ void CAtomicModelInfo::SetAtomic(RpAtomic *pAtomic)
     if (GetAnimFileIndex() != -1)
         CAnimManager::AddAnimBlockRef(GetAnimFileIndex());
 
+    // the PS2's renderers (3d6e84, 3d7478)
     if (CCustomBuildingRenderer::IsCBPCPipelineAttached(pAtomic))
     {
         CCustomBuildingRenderer::AtomicSetup(pAtomic);
     }
-    else if (CCarFXRenderer::IsCCPCPipelineAttached(pAtomic))
+    else if (CVehicleRendererPS2::IsPipelineAttached(pAtomic))
     {
-        CCarFXRenderer::SetCustomFXAtomicRenderPipelinesVMICB(pAtomic, NULL);
+        CVehicleRendererPS2::AtomicSetup(pAtomic, NULL);
+    }
+    else if (!CCarFXRenderer::IsCCPCPipelineAttached(pAtomic))
+    {
+        SetDefaultAtomicPipeline(pAtomic);
     }
 
     if (!GetIsUpgrade() && GetIsTag())
@@ -232,13 +237,18 @@ void CDamageAtomicModelInfo::SetDamagedAtomic(RpAtomic *pAtomic)
 {
     m_pDamageAtomic = pAtomic;
 
+    // the PS2's renderers (3d6e84, 3d7478)
     if (CCustomBuildingRenderer::IsCBPCPipelineAttached(pAtomic))
     {
         CCustomBuildingRenderer::AtomicSetup(pAtomic);
     }
-    else if (CCarFXRenderer::IsCCPCPipelineAttached(pAtomic))
+    else if (CVehicleRendererPS2::IsPipelineAttached(pAtomic))
     {
-        CCarFXRenderer::SetCustomFXAtomicRenderPipelinesVMICB(pAtomic, NULL);
+        CVehicleRendererPS2::AtomicSetup(pAtomic, NULL);
+    }
+    else if (!CCarFXRenderer::IsCCPCPipelineAttached(pAtomic))
+    {
+        SetDefaultAtomicPipeline(pAtomic);
     }
 }
 

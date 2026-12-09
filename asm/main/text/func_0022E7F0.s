@@ -198,7 +198,7 @@ glabel func_0022E7F0
     /* 12EC1C 0022EA9C 00000000 */   nop
     /* 12EC20 0022EAA0 2D204000 */  daddu      $a0, $v0, $zero
   .L0022EAA4:
-    /* 12EC24 0022EAA4 FCFF120C */  jal        func_004BFFF0
+    /* 12EC24 0022EAA4 FCFF120C */  jal        IsCBPCPipelineAttached__23CCustomBuildingRendererFP8RpAtomic
     /* 12EC28 0022EAA8 00000000 */   nop
     /* 12EC2C 0022EAAC 08004014 */  bnez       $v0, .L0022EAD0
     /* 12EC30 0022EAB0 00000000 */   nop

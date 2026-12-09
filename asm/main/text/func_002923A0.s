@@ -76,7 +76,7 @@ glabel RenderEntity__18CVisibilityPluginsFPvf
     /* 192614 00292494 01004230 */  andi       $v0, $v0, 0x1
     /* 192618 00292498 03004010 */  beqz       $v0, .L002924A8
     /* 19261C 0029249C 00000000 */   nop
-    /* 192620 002924A0 B0B480C7 */  lwc1       $f0, %gp_rel(D_006666A0)($gp)
+    /* 192620 002924A0 B0B480C7 */  lwc1       $f0, %gp_rel(ms_lowLodDistScale__9CRenderer)($gp)
     /* 192624 002924A4 C2180046 */  mul.s      $f3, $f3, $f0
   .L002924A8:
     /* 192628 002924A8 A041023C */  lui        $v0, (0x41A00000 >> 16)

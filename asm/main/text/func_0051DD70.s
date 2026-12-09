@@ -47,7 +47,7 @@ glabel sceCdMmode
     /* 41DF74 0051DDF4 06004104 */  bgez       $v0, .L0051DE10
     /* 41DF78 0051DDF8 6200033C */   lui       $v1, %hi(D_006277AC)
     /* 41DF7C 0051DDFC 6200023C */  lui        $v0, %hi(D_006277AC)
-    /* 41DF80 0051DE00 30EE140C */  jal        func_0053B8C0
+    /* 41DF80 0051DE00 30EE140C */  jal        SignalSema
     /* 41DF84 0051DE04 AC77448C */   lw        $a0, %lo(D_006277AC)($v0)
     /* 41DF88 0051DE08 07000010 */  b          .L0051DE28
     /* 41DF8C 0051DE0C 2D100000 */   daddu     $v0, $zero, $zero
@@ -55,7 +55,7 @@ glabel sceCdMmode
     /* 41DF90 0051DE10 0020023C */  lui        $v0, (0x20000000 >> 16)
     /* 41DF94 0051DE14 25100202 */  or         $v0, $s0, $v0
     /* 41DF98 0051DE18 AC77648C */  lw         $a0, %lo(D_006277AC)($v1)
-    /* 41DF9C 0051DE1C 30EE140C */  jal        func_0053B8C0
+    /* 41DF9C 0051DE1C 30EE140C */  jal        SignalSema
     /* 41DFA0 0051DE20 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 41DFA4 0051DE24 2D100002 */  daddu      $v0, $s0, $zero
   .L0051DE28:

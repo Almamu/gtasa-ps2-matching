@@ -19,8 +19,8 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* ED8 00100D58 1000B17F */  sq         $s1, 0x10($sp)
     /* EDC 00100D5C 0000B07F */  sq         $s0, 0x0($sp)
     /* EE0 00100D60 2D808000 */  daddu      $s0, $a0, $zero
-    /* EE4 00100D64 A400848F */  lw         $a0, %gp_rel(D_0066B294)($gp)
-    /* EE8 00100D68 8C00040C */  jal        func_00100230
+    /* EE4 00100D64 A400848F */  lw         $a0, %gp_rel(gMemoryMgrSema)($gp)
+    /* EE8 00100D68 8C00040C */  jal        ObtainMemoryMgrSema__Fi
     /* EEC 00100D6C 2D98C000 */   daddu     $s3, $a2, $zero
     /* EF0 00100D70 21801402 */  addu       $s0, $s0, $s4
     /* EF4 00100D74 0108012E */  sltiu      $at, $s0, 0x801
@@ -45,8 +45,8 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* F38 00100DB8 2D900000 */   daddu     $s2, $zero, $zero
     /* F3C 00100DBC 00000000 */  nop
   .L00100DC0:
-    /* F40 00100DC0 9000040C */  jal        func_00100240
-    /* F44 00100DC4 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
+    /* F40 00100DC0 9000040C */  jal        ReleaseMemoryMgrSema__Fi
+    /* F44 00100DC4 A400848F */   lw        $a0, %gp_rel(gMemoryMgrSema)($gp)
     /* F48 00100DC8 18BD838F */  lw         $v1, %gp_rel(ms_memoryAvailable__10CStreaming)($gp)
     /* F4C 00100DCC 0300023C */  lui        $v0, (0x3E800 >> 16)
     /* F50 00100DD0 1C0D918F */  lw         $s1, %gp_rel(ms_memoryUsed__10CStreaming)($gp)
@@ -90,8 +90,8 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* FE0 00100E60 00000000 */   nop
     /* FE4 00100E64 00000000 */  nop
   .L00100E68:
-    /* FE8 00100E68 8C00040C */  jal        func_00100230
-    /* FEC 00100E6C A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
+    /* FE8 00100E68 8C00040C */  jal        ObtainMemoryMgrSema__Fi
+    /* FEC 00100E6C A400848F */   lw        $a0, %gp_rel(gMemoryMgrSema)($gp)
     /* FF0 00100E70 0108012E */  sltiu      $at, $s0, 0x801
     /* FF4 00100E74 08002010 */  beqz       $at, .L00100E98
     /* FF8 00100E78 6700043C */   lui       $a0, %hi(D_0066CDD0)
@@ -116,8 +116,8 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* 1038 00100EB8 2D286002 */  daddu      $a1, $s3, $zero
     /* 103C 00100EBC F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi
     /* 1040 00100EC0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1044 00100EC4 9000040C */  jal        func_00100240
-    /* 1048 00100EC8 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
+    /* 1044 00100EC4 9000040C */  jal        ReleaseMemoryMgrSema__Fi
+    /* 1048 00100EC8 A400848F */   lw        $a0, %gp_rel(gMemoryMgrSema)($gp)
     /* 104C 00100ECC FFFF8326 */  addiu      $v1, $s4, -0x1
     /* 1050 00100ED0 21103402 */  addu       $v0, $s1, $s4
     /* 1054 00100ED4 27186000 */  not        $v1, $v1

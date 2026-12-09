@@ -497,6 +497,26 @@ enum RwIm3DTransformFlags
 
 typedef struct RxPipeline RxPipeline;
 typedef struct RwResEntry RwResEntry;
+/* RenderWare 3.6's (p2core.h). The PS2's pipeline checks read pluginId (0x2c) and pluginData (0x30), as
+   CCustomBuildingRenderer::IsCBPCPipelineAttached does (4bfff0) */
+struct RxPipeline
+{
+    RwBool locked;
+    RwUInt32 numNodes;
+    struct RxPipelineNode *nodes;
+    RwUInt32 packetNumClusterSlots;
+    RwInt32 embeddedPacketState; /* rxEmbeddedPacketState */
+    struct RxPacket *embeddedPacket;
+    RwUInt32 numInputRequirements;
+    struct RxPipelineRequiresCluster *inputRequirements;
+    void *superBlock;
+    RwUInt32 superBlockSize;
+    RwUInt32 entryPoint;
+    RwUInt32 pluginId;
+    RwUInt32 pluginData;
+};
+/* the PS2 driver's PDS plugin (rppds.h), whose pipelines carry its id */
+#define rwID_PDSPLUGIN 0x131
 enum RwVideoModeFlag
 {
     rwVIDEOMODEEXCLUSIVE = 0x0001,

@@ -110,7 +110,7 @@ glabel sceOpen
     /* 440F0C 00540D8C 2400A5AF */  sw         $a1, 0x24($sp)
     /* 440F10 00540D90 000C9426 */  addiu      $s4, $s4, %lo(D_00870C00)
     /* 440F14 00540D94 140435AE */  sw         $s5, 0x414($s1)
-    /* 440F18 00540D98 28EE140C */  jal        func_0053B8A0
+    /* 440F18 00540D98 28EE140C */  jal        CreateSema
     /* 440F1C 00540D9C 1800A0AF */   sw        $zero, 0x18($sp)
     /* 440F20 00540DA0 2D804000 */  daddu      $s0, $v0, $zero
     /* 440F24 00540DA4 040032AE */  sw         $s2, 0x4($s1)
@@ -147,30 +147,30 @@ glabel sceOpen
     /* 440F9C 00540E1C 1A000010 */  b          .L00540E88
     /* 440FA0 00540E20 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00540E24:
-    /* 440FA4 00540E24 38EE140C */  jal        func_0053B8E0
+    /* 440FA4 00540E24 38EE140C */  jal        WaitSema
     /* 440FA8 00540E28 2D200002 */   daddu     $a0, $s0, $zero
     /* 440FAC 00540E2C 2CEE140C */  jal        func_0053B8B0
     /* 440FB0 00540E30 2D200002 */   daddu     $a0, $s0, $zero
     /* 440FB4 00540E34 3000A38F */  lw         $v1, 0x30($sp)
     /* 440FB8 00540E38 08006104 */  bgez       $v1, .L00540E5C
     /* 440FBC 00540E3C 6300103C */   lui       $s0, %hi(D_006295D0)
-    /* 440FC0 00540E40 38EE140C */  jal        func_0053B8E0
+    /* 440FC0 00540E40 38EE140C */  jal        WaitSema
     /* 440FC4 00540E44 D095048E */   lw        $a0, %lo(D_006295D0)($s0)
     /* 440FC8 00540E48 040060AE */  sw         $zero, 0x4($s3)
-    /* 440FCC 00540E4C 30EE140C */  jal        func_0053B8C0
+    /* 440FCC 00540E4C 30EE140C */  jal        SignalSema
     /* 440FD0 00540E50 D095048E */   lw        $a0, %lo(D_006295D0)($s0)
     /* 440FD4 00540E54 0C000010 */  b          .L00540E88
     /* 440FD8 00540E58 3000A28F */   lw        $v0, 0x30($sp)
   .L00540E5C:
     /* 440FDC 00540E5C 2D88A002 */  daddu      $s1, $s5, $zero
-    /* 440FE0 00540E60 38EE140C */  jal        func_0053B8E0
+    /* 440FE0 00540E60 38EE140C */  jal        WaitSema
     /* 440FE4 00540E64 D095048E */   lw        $a0, %lo(D_006295D0)($s0)
     /* 440FE8 00540E68 0400638E */  lw         $v1, 0x4($s3)
     /* 440FEC 00540E6C 3000A28F */  lw         $v0, 0x30($sp)
     /* 440FF0 00540E70 D095048E */  lw         $a0, %lo(D_006295D0)($s0)
     /* 440FF4 00540E74 25187700 */  or         $v1, $v1, $s7
     /* 440FF8 00540E78 040063AE */  sw         $v1, 0x4($s3)
-    /* 440FFC 00540E7C 30EE140C */  jal        func_0053B8C0
+    /* 440FFC 00540E7C 30EE140C */  jal        SignalSema
     /* 441000 00540E80 000062AE */   sw        $v0, 0x0($s3)
     /* 441004 00540E84 2D102002 */  daddu      $v0, $s1, $zero
   .L00540E88:

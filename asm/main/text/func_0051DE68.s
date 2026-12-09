@@ -37,7 +37,7 @@ glabel sceCdReadClock
     /* 41E044 0051DEC4 06004104 */  bgez       $v0, .L0051DEE0
     /* 41E048 0051DEC8 0020033C */   lui       $v1, (0x20000000 >> 16)
     /* 41E04C 0051DECC 6200023C */  lui        $v0, %hi(D_006277AC)
-    /* 41E050 0051DED0 30EE140C */  jal        func_0053B8C0
+    /* 41E050 0051DED0 30EE140C */  jal        SignalSema
     /* 41E054 0051DED4 AC77448C */   lw        $a0, %lo(D_006277AC)($v0)
     /* 41E058 0051DED8 0D000010 */  b          .L0051DF10
     /* 41E05C 0051DEDC 2D100000 */   daddu     $v0, $zero, $zero
@@ -51,7 +51,7 @@ glabel sceCdReadClock
     /* 41E078 0051DEF8 25180302 */  or         $v1, $s0, $v1
     /* 41E07C 0051DEFC 000024B6 */  sdr        $a0, 0x0($s1)
     /* 41E080 0051DF00 AC77A48C */  lw         $a0, %lo(D_006277AC)($a1)
-    /* 41E084 0051DF04 30EE140C */  jal        func_0053B8C0
+    /* 41E084 0051DF04 30EE140C */  jal        SignalSema
     /* 41E088 0051DF08 0000708C */   lw        $s0, (0x20000000 & 0xFFFF)($v1)
     /* 41E08C 0051DF0C 2D100002 */  daddu      $v0, $s0, $zero
   .L0051DF10:

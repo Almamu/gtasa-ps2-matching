@@ -75,7 +75,7 @@ glabel sceMkdir
     /* 442140 00541FC0 1400A2AF */  sw         $v0, 0x14($sp)
     /* 442144 00541FC4 000C9426 */  addiu      $s4, $s4, %lo(D_00870C00)
     /* 442148 00541FC8 2400A3AF */  sw         $v1, 0x24($sp)
-    /* 44214C 00541FCC 28EE140C */  jal        func_0053B8A0
+    /* 44214C 00541FCC 28EE140C */  jal        CreateSema
     /* 442150 00541FD0 1800A0AF */   sw        $zero, 0x18($sp)
     /* 442154 00541FD4 2D884000 */  daddu      $s1, $v0, $zero
     /* 442158 00541FD8 040053AE */  sw         $s3, 0x4($s2)
@@ -112,7 +112,7 @@ glabel sceMkdir
     /* 4421D0 00542050 06000010 */  b          .L0054206C
     /* 4421D4 00542054 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00542058:
-    /* 4421D8 00542058 38EE140C */  jal        func_0053B8E0
+    /* 4421D8 00542058 38EE140C */  jal        WaitSema
     /* 4421DC 0054205C 2D202002 */   daddu     $a0, $s1, $zero
     /* 4421E0 00542060 2CEE140C */  jal        func_0053B8B0
     /* 4421E4 00542064 2D202002 */   daddu     $a0, $s1, $zero

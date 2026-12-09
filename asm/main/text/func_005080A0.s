@@ -20,7 +20,7 @@ glabel func_005080A0
     /* 40823C 005080BC 10000216 */  bne        $s0, $v0, .L00508100
     /* 408240 005080C0 2D888000 */   daddu     $s1, $a0, $zero
     /* 408244 005080C4 B022140C */  jal        func_00508AC0
-    /* 408248 005080C8 5015848F */   lw        $a0, %gp_rel(D_0066C740)($gp)
+    /* 408248 005080C8 5015848F */   lw        $a0, %gp_rel(m_gEnvMapPipeMatDataPool__24CCustomCarEnvMapPipeline)($gp)
     /* 40824C 005080CC 000022AE */  sw         $v0, 0x0($s1)
     /* 408250 005080D0 0000308E */  lw         $s0, 0x0($s1)
     /* 408254 005080D4 04000016 */  bnez       $s0, .L005080E8

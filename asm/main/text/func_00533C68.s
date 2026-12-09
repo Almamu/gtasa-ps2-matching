@@ -29,7 +29,7 @@ glabel func_00533C68
     /* 433E28 00533CA8 2400A2AF */  sw         $v0, 0x24($sp)
     /* 433E2C 00533CAC 1000A427 */  addiu      $a0, $sp, 0x10
     /* 433E30 00533CB0 1400B0AF */  sw         $s0, 0x14($sp)
-    /* 433E34 00533CB4 28EE140C */  jal        func_0053B8A0
+    /* 433E34 00533CB4 28EE140C */  jal        CreateSema
     /* 433E38 00533CB8 FFFF1224 */   addiu     $s2, $zero, -0x1
     /* 433E3C 00533CBC 03005214 */  bne        $v0, $s2, .L00533CCC
     /* 433E40 00533CC0 FC9482AE */   sw        $v0, %lo(D_006294FC)($s4)
@@ -41,7 +41,7 @@ glabel func_00533C68
     /* 433E54 00533CD4 40334224 */  addiu      $v0, $v0, %lo(D_00653340)
     /* 433E58 00533CD8 1800A0AF */  sw         $zero, 0x18($sp)
     /* 433E5C 00533CDC 2400A2AF */  sw         $v0, 0x24($sp)
-    /* 433E60 00533CE0 28EE140C */  jal        func_0053B8A0
+    /* 433E60 00533CE0 28EE140C */  jal        CreateSema
     /* 433E64 00533CE4 1000A427 */   addiu     $a0, $sp, 0x10
     /* 433E68 00533CE8 2D804000 */  daddu      $s0, $v0, $zero
     /* 433E6C 00533CEC 6300023C */  lui        $v0, %hi(D_00629500)
@@ -57,7 +57,7 @@ glabel func_00533C68
     /* 433E90 00533D10 2D280000 */  daddu      $a1, $zero, $zero
     /* 433E94 00533D14 AED1140C */  jal        sceMcSync
     /* 433E98 00533D18 2D300000 */   daddu     $a2, $zero, $zero
-    /* 433E9C 00533D1C 38EE140C */  jal        func_0053B8E0
+    /* 433E9C 00533D1C 38EE140C */  jal        WaitSema
     /* 433EA0 00533D20 FC94848E */   lw        $a0, %lo(D_006294FC)($s4)
     /* 433EA4 00533D24 98FB140C */  jal        sceSifInitRpc
     /* 433EA8 00533D28 2D200000 */   daddu     $a0, $zero, $zero
@@ -117,7 +117,7 @@ glabel func_00533C68
     /* 433F6C 00533DEC FAFD140C */  jal        sceSifCallRpc
     /* 433F70 00533DF0 2D580000 */   daddu     $t3, $zero, $zero
     /* 433F74 00533DF4 FC94848E */  lw         $a0, %lo(D_006294FC)($s4)
-    /* 433F78 00533DF8 30EE140C */  jal        func_0053B8C0
+    /* 433F78 00533DF8 30EE140C */  jal        SignalSema
     /* 433F7C 00533DFC 2D804000 */   daddu     $s0, $v0, $zero
     /* 433F80 00533E00 04000306 */  bgezl      $s0, .L00533E14
     /* 433F84 00533E04 0400228E */   lw        $v0, 0x4($s1)

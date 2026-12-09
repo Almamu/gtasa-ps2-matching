@@ -27,7 +27,7 @@ glabel topThread
     /* 43C758 0053C5D8 7000BFFF */  sd         $ra, 0x70($sp)
     /* 43C75C 0053C5DC 09003026 */  addiu      $s0, $s1, 0x9
   .L0053C5E0:
-    /* 43C760 0053C5E0 38EE140C */  jal        func_0053B8E0
+    /* 43C760 0053C5E0 38EE140C */  jal        WaitSema
     /* 43C764 0053C5E4 C0DBC48E */   lw        $a0, %lo(D_0086DBC0)($s6)
     /* 43C768 0053C5E8 0000238E */  lw         $v1, 0x0($s1)
     /* 43C76C 0053C5EC FF016330 */  andi       $v1, $v1, 0x1FF

@@ -37,7 +37,7 @@ glabel sceCdPowerOff
     /* 41DE94 0051DD14 06004104 */  bgez       $v0, .L0051DD30
     /* 41DE98 0051DD18 0020033C */   lui       $v1, (0x20000000 >> 16)
     /* 41DE9C 0051DD1C 6200023C */  lui        $v0, %hi(D_006277AC)
-    /* 41DEA0 0051DD20 30EE140C */  jal        func_0053B8C0
+    /* 41DEA0 0051DD20 30EE140C */  jal        SignalSema
     /* 41DEA4 0051DD24 AC77448C */   lw        $a0, %lo(D_006277AC)($v0)
     /* 41DEA8 0051DD28 0B000010 */  b          .L0051DD58
     /* 41DEAC 0051DD2C 2D100000 */   daddu     $v0, $zero, $zero
@@ -49,7 +49,7 @@ glabel sceCdPowerOff
     /* 41DEC0 0051DD40 25180302 */  or         $v1, $s0, $v1
     /* 41DEC4 0051DD44 000024AE */  sw         $a0, 0x0($s1)
     /* 41DEC8 0051DD48 AC77A48C */  lw         $a0, %lo(D_006277AC)($a1)
-    /* 41DECC 0051DD4C 30EE140C */  jal        func_0053B8C0
+    /* 41DECC 0051DD4C 30EE140C */  jal        SignalSema
     /* 41DED0 0051DD50 0000708C */   lw        $s0, (0x20000000 & 0xFFFF)($v1)
     /* 41DED4 0051DD54 2D100002 */  daddu      $v0, $s0, $zero
   .L0051DD58:

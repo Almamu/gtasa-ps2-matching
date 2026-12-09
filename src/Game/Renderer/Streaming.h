@@ -329,7 +329,9 @@ private:
     static CStreamingInfo *ms_pStartRequestedList;
     static CStreamingInfo *ms_pEndRequestedList;
     static int32 ms_numModelsRequested;
-    static int32 ms_memoryUsed;
+public:
+    static int32 ms_memoryUsed;  // public: the PS2's CMemoryMgr::Malloc reads it (100650)
+private:
     static bool ms_bEnableRequestListPurge;
     static int32 desiredNumVehiclesLoaded;
     static Int32 ms_currentZoneType;

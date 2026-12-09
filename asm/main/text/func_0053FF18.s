@@ -24,13 +24,13 @@ glabel _sceFsIobSemaMK
     /* 4400C4 0053FF44 0400A3AF */  sw         $v1, 0x4($sp)
     /* 4400C8 0053FF48 1400A2AF */  sw         $v0, 0x14($sp)
     /* 4400CC 0053FF4C 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 4400D0 0053FF50 28EE140C */  jal        func_0053B8A0
+    /* 4400D0 0053FF50 28EE140C */  jal        CreateSema
     /* 4400D4 0053FF54 0800A3AF */   sw        $v1, 0x8($sp)
     /* 4400D8 0053FF58 6500033C */  lui        $v1, %hi(D_00654310)
     /* 4400DC 0053FF5C D09502AE */  sw         $v0, %lo(D_006295D0)($s0)
     /* 4400E0 0053FF60 10436324 */  addiu      $v1, $v1, %lo(D_00654310)
     /* 4400E4 0053FF64 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 4400E8 0053FF68 28EE140C */  jal        func_0053B8A0
+    /* 4400E8 0053FF68 28EE140C */  jal        CreateSema
     /* 4400EC 0053FF6C 1400A3AF */   sw        $v1, 0x14($sp)
     /* 4400F0 0053FF70 6300033C */  lui        $v1, %hi(D_006295D4)
     /* 4400F4 0053FF74 D49562AC */  sw         $v0, %lo(D_006295D4)($v1)

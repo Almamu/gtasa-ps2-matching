@@ -624,8 +624,8 @@ void CGlass::WindowRespondsToCollision(CEntity *pEntity, float ImpulsMagnitude, 
     }
 
     pObject->m_nObjectFlags.bGlassBrokenAltogether = true;
+    pEntity->m_nFlags.bIsVisible = false;  // ahead of bUsesCollision on the PS2 (321474)
     pEntity->m_nFlags.bUsesCollision = false;
-    pEntity->m_nFlags.bIsVisible = false;
 }
 
 void CGlass::WasGlassHitByBullet(CEntity *pEntity, CVector CoorsOfImpact)

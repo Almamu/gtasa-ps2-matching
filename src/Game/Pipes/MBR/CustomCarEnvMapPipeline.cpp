@@ -377,11 +377,14 @@ void *CCustomCarEnvMapPipeline::pluginEnvMatDestructorCB(void *object, RwInt32 o
     CustomEnvMapPipeMaterialData **ppData = (CustomEnvMapPipeMaterialData **)((uint8 *)object + offsetInObject);
     CustomEnvMapPipeMaterialData *pData = *ppData;
 
-    if (pData != &fakeEnvMapPipeMatData && pData)
+    // a return of its own for the fake data on the PS2 (5082f0)
+    if (pData == &fakeEnvMapPipeMatData)
+        return object;
+
+    if (pData)
     {
         m_gEnvMapPipeMatDataPool->Delete(pData);
         *ppData = NULL;
-        return object;
     }
 
     return object;

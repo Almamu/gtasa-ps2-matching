@@ -24,7 +24,7 @@ dlabel __vt__16CAtomicModelInfo
     /* 55D608 0065D488 40C72800 */ .word AddXtraAtomics__13CPedModelInfoFP7RpClump
     /* 55D60C 0065D48C 50C72800 */ .word SetFaceTexture__13CPedModelInfoFP9RwTexture
     /* 55D610 0065D490 60C72800 */ .word func_0028C760
-    /* 55D614 0065D494 B06D3D00 */ .word func_003D6DB0
+    /* 55D614 0065D494 B06D3D00 */ .word SetAtomic__16CAtomicModelInfoFP8RpAtomic
     /* 55D618 0065D498 00000000 */ .word 0x00000000
     /* 55D61C 0065D49C 00000000 */ .word 0x00000000
 enddlabel __vt__16CAtomicModelInfo

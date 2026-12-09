@@ -17,7 +17,7 @@ glabel func_0089B380
     /* DA10 0089B390 2D908000 */  daddu      $s2, $a0, $zero
     /* DA14 0089B394 0000B07F */  sq         $s0, 0x0($sp)
     /* DA18 0089B398 4000848C */  lw         $a0, 0x40($a0)
-    /* DA1C 0089B39C 38EE140C */  jal        func_0053B8E0
+    /* DA1C 0089B39C 38EE140C */  jal        WaitSema
     /* DA20 0089B3A0 2D800000 */   daddu     $s0, $zero, $zero
     /* DA24 0089B3A4 4400428E */  lw         $v0, 0x44($s2)
     /* DA28 0089B3A8 05004014 */  bnez       $v0, .L0089B3C0
@@ -202,7 +202,7 @@ glabel func_0089B380
     /* DCC8 0089B648 90F522AC */   sw        $v0, -0xA70($at)
     /* DCCC 0089B64C 00000000 */  nop
   .L0089B650:
-    /* DCD0 0089B650 30EE140C */  jal        func_0053B8C0
+    /* DCD0 0089B650 30EE140C */  jal        SignalSema
     /* DCD4 0089B654 4000448E */   lw        $a0, 0x40($s2)
     /* DCD8 0089B658 01000224 */  addiu      $v0, $zero, 0x1
     /* DCDC 0089B65C 00000000 */  nop

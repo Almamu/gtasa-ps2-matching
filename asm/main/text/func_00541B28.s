@@ -79,7 +79,7 @@ glabel sceIoctl2
     /* 441D94 00541C14 1400A5AF */  sw         $a1, 0x14($sp)
     /* 441D98 00541C18 C0FFD026 */  addiu      $s0, $s6, %lo(D_0086FFC0)
     /* 441D9C 00541C1C 2400A2AF */  sw         $v0, 0x24($sp)
-    /* 441DA0 00541C20 28EE140C */  jal        func_0053B8A0
+    /* 441DA0 00541C20 28EE140C */  jal        CreateSema
     /* 441DA4 00541C24 1800A0AF */   sw        $zero, 0x18($sp)
     /* 441DA8 00541C28 2D904000 */  daddu      $s2, $v0, $zero
     /* 441DAC 00541C2C 04000324 */  addiu      $v1, $zero, 0x4
@@ -125,7 +125,7 @@ glabel sceIoctl2
     /* 441E48 00541CC8 06000010 */  b          .L00541CE4
     /* 441E4C 00541CCC F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00541CD0:
-    /* 441E50 00541CD0 38EE140C */  jal        func_0053B8E0
+    /* 441E50 00541CD0 38EE140C */  jal        WaitSema
     /* 441E54 00541CD4 2D204002 */   daddu     $a0, $s2, $zero
     /* 441E58 00541CD8 2CEE140C */  jal        func_0053B8B0
     /* 441E5C 00541CDC 2D204002 */   daddu     $a0, $s2, $zero

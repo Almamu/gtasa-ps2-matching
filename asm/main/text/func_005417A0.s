@@ -64,7 +64,7 @@ glabel sceIoctl
     /* 4419DC 0054185C 38000010 */  b          .L00541940
     /* 4419E0 00541860 0000028E */   lw        $v0, 0x0($s0)
   .L00541864:
-    /* 4419E4 00541864 38EE140C */  jal        func_0053B8E0
+    /* 4419E4 00541864 38EE140C */  jal        WaitSema
     /* 4419E8 00541868 D495048E */   lw        $a0, %lo(D_006295D4)($s0)
     /* 4419EC 0054186C 6300053C */  lui        $a1, %hi(D_00629540)
     /* 4419F0 00541870 2D200000 */  daddu      $a0, $zero, $zero
@@ -94,7 +94,7 @@ glabel sceIoctl
     /* 441A40 005418C0 01000224 */  addiu      $v0, $zero, 0x1
     /* 441A44 005418C4 000062AC */  sw         $v0, 0x0($v1)
   .L005418C8:
-    /* 441A48 005418C8 30EE140C */  jal        func_0053B8C0
+    /* 441A48 005418C8 30EE140C */  jal        SignalSema
     /* 441A4C 005418CC D495048E */   lw        $a0, %lo(D_006295D4)($s0)
     /* 441A50 005418D0 17000010 */  b          .L00541930
     /* 441A54 005418D4 00000000 */   nop
@@ -203,7 +203,7 @@ glabel sceIoctl
     /* 441BC8 00541A48 2400A3AF */  sw         $v1, 0x24($sp)
     /* 441BCC 00541A4C 000C3426 */  addiu      $s4, $s1, %lo(D_00870C00)
     /* 441BD0 00541A50 1800A0AF */  sw         $zero, 0x18($sp)
-    /* 441BD4 00541A54 28EE140C */  jal        func_0053B8A0
+    /* 441BD4 00541A54 28EE140C */  jal        CreateSema
     /* 441BD8 00541A58 C0FFD026 */   addiu     $s0, $s6, %lo(D_0086FFC0)
     /* 441BDC 00541A5C 2D884000 */  daddu      $s1, $v0, $zero
     /* 441BE0 00541A60 2D200002 */  daddu      $a0, $s0, $zero
@@ -243,7 +243,7 @@ glabel sceIoctl
     /* 441C64 00541AE4 06000010 */  b          .L00541B00
     /* 441C68 00541AE8 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00541AEC:
-    /* 441C6C 00541AEC 38EE140C */  jal        func_0053B8E0
+    /* 441C6C 00541AEC 38EE140C */  jal        WaitSema
     /* 441C70 00541AF0 2D202002 */   daddu     $a0, $s1, $zero
     /* 441C74 00541AF4 2CEE140C */  jal        func_0053B8B0
     /* 441C78 00541AF8 2D202002 */   daddu     $a0, $s1, $zero

@@ -39,7 +39,7 @@ glabel AddImageToList__10CStreamingFPCcb
     /* 1BFDF4 002BFC74 00F78424 */   addiu     $a0, $a0, %lo(gString)
     /* 1BFDF8 002BFC78 7000053C */  lui        $a1, %hi(gString)
     /* 1BFDFC 002BFC7C 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 1BFE00 002BFC80 8448040C */  jal        func_00112210
+    /* 1BFE00 002BFC80 8448040C */  jal        CdSearchFileTable__FP10sceCdlFILEPCc
     /* 1BFE04 002BFC84 00F7A524 */   addiu     $a1, $a1, %lo(gString)
     /* 1BFE08 002BFC88 07004010 */  beqz       $v0, .L002BFCA8
     /* 1BFE0C 002BFC8C 00000000 */   nop

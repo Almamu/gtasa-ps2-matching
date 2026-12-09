@@ -49,7 +49,7 @@ glabel sceMcFormat
     /* 434EF0 00534D70 04000A24 */   addiu     $t2, $zero, 0x4
     /* 434EF4 00534D74 05004010 */  beqz       $v0, .L00534D8C
     /* 434EF8 00534D78 10000224 */   addiu     $v0, $zero, 0x10
-    /* 434EFC 00534D7C 30EE140C */  jal        func_0053B8C0
+    /* 434EFC 00534D7C 30EE140C */  jal        SignalSema
     /* 434F00 00534D80 FC94648E */   lw        $a0, %lo(D_006294FC)($s3)
     /* 434F04 00534D84 04000010 */  b          .L00534D98
     /* 434F08 00534D88 A5FF0224 */   addiu     $v0, $zero, -0x5B

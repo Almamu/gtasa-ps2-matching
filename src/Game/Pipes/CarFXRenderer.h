@@ -35,5 +35,19 @@ private:
     static RpAtomic *AtomicRemapDirtCB(RpAtomic *pAtomic, void *pData);
 };
 
+// Real names unknown (invented): the PS2's other vehicle renderer, the unit between CFileLoader's and CMonsterTruck's
+// (3c8cf0-3c9000). Its pipelines carry the ids 0x53f20084 and 0x53f20086; CVehicleModelInfo::SetRenderPipelinesCB
+// (28fba0) jumps to its atomic setup, where PC's calls CCarFXRenderer::SetCustomFXAtomicRenderPipelinesVMICB
+class CVehicleRendererPS2
+{
+public:
+    static RwBool IsPipelineAttached(RpAtomic *pAtomic);  // 3c8d20
+    static RpAtomic *AtomicSetup(RpAtomic *pAtomic, void *data);  // 3c8fa0
+};
+
+// Real name unknown (invented): the PS2's fallback for the model infos' atomics none of the renderers above claims: an
+// atomic with no skin gets the default pipeline (3aaea0, after FlagPipelineLightsChanged)
+void SetDefaultAtomicPipeline(RpAtomic *pAtomic);
+
 // PC's, where Android's CCarFXRenderer::PreRenderUpdate is: not in Android's source
 void DoRWRenderHorizon();

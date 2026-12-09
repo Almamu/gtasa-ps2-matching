@@ -46,7 +46,7 @@ glabel func_00245A90
     /* 145C8C 00245B0C 00000000 */   nop
     /* 145C90 00245B10 7002150C */  jal        sceFsReset
     /* 145C94 00245B14 00000000 */   nop
-    /* 145C98 00245B18 E8CC080C */  jal        func_002333A0
+    /* 145C98 00245B18 E8CC080C */  jal        InitCdSystem__8CFileMgrFv
     /* 145C9C 00245B1C 00000000 */   nop
     /* 145CA0 00245B20 0000BFDF */  ld         $ra, 0x0($sp)
     /* 145CA4 00245B24 0800E003 */  jr         $ra

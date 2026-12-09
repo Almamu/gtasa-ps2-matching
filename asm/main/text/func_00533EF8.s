@@ -46,7 +46,7 @@ glabel sceMcChangeThreadPriority
     /* 4340F4 00533F74 04000A24 */   addiu     $t2, $zero, 0x4
     /* 4340F8 00533F78 05004010 */  beqz       $v0, .L00533F90
     /* 4340FC 00533F7C 14000224 */   addiu     $v0, $zero, 0x14
-    /* 434100 00533F80 30EE140C */  jal        func_0053B8C0
+    /* 434100 00533F80 30EE140C */  jal        SignalSema
     /* 434104 00533F84 FC94448E */   lw        $a0, %lo(D_006294FC)($s2)
     /* 434108 00533F88 04000010 */  b          .L00533F9C
     /* 43410C 00533F8C A5FF0224 */   addiu     $v0, $zero, -0x5B

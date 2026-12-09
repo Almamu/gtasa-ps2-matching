@@ -15,7 +15,7 @@ glabel _sceFsWaitS
     /* 440788 00540608 6A01150C */  jal        _sceFsSemInit
     /* 44078C 0054060C 00000000 */   nop
     /* 440790 00540610 6300023C */  lui        $v0, %hi(D_006295CC)
-    /* 440794 00540614 38EE140C */  jal        func_0053B8E0
+    /* 440794 00540614 38EE140C */  jal        WaitSema
     /* 440798 00540618 CC95448C */   lw        $a0, %lo(D_006295CC)($v0)
     /* 44079C 0054061C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 4407A0 00540620 2D100000 */  daddu      $v0, $zero, $zero

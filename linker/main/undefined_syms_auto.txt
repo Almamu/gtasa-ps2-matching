@@ -1,4 +1,4 @@
-D_4000 = 0x4000;
+_stack_size = 0x4000;
 D_FFFF = 0xFFFF;
 D_FFFFF = 0xFFFFF;
 D_00200001 = 0x200001;

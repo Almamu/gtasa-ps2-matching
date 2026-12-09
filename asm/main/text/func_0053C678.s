@@ -25,7 +25,7 @@ glabel InitThread
     /* 43C828 0053C6A8 3800A0AF */  sw         $zero, 0x38($sp)
     /* 43C82C 0053C6AC 3000A427 */  addiu      $a0, $sp, 0x30
     /* 43C830 0053C6B0 4400B1AF */  sw         $s1, 0x44($sp)
-    /* 43C834 0053C6B4 28EE140C */  jal        func_0053B8A0
+    /* 43C834 0053C6B4 28EE140C */  jal        CreateSema
     /* 43C838 0053C6B8 8700123C */   lui       $s2, %hi(D_0086DBC0)
     /* 43C83C 0053C6BC 15004004 */  bltz       $v0, .L0053C714
     /* 43C840 0053C6C0 C0DB42AE */   sw        $v0, %lo(D_0086DBC0)($s2)

@@ -62,8 +62,8 @@ glabel func_00507C80
   .L00507D38:
     /* 407EB8 00507D38 0D00A010 */  beqz       $a1, .L00507D70
     /* 407EBC 00507D3C 00000000 */   nop
-    /* 407EC0 00507D40 9822140C */  jal        func_00508A60
-    /* 407EC4 00507D44 5015848F */   lw        $a0, %gp_rel(D_0066C740)($gp)
+    /* 407EC0 00507D40 9822140C */  jal        Delete__68CPool_LT_28CustomEnvMapPipeMaterialData_CM_28CustomEnvMapPipeMaterialData_GT_FP28CustomEnvMapPipeMaterialData
+    /* 407EC4 00507D44 5015848F */   lw        $a0, %gp_rel(m_gEnvMapPipeMatDataPool__24CCustomCarEnvMapPipeline)($gp)
     /* 407EC8 00507D48 B4D3848F */  lw         $a0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 407ECC 00507D4C 8600033C */  lui        $v1, %hi(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)
     /* 407ED0 00507D50 D0466324 */  addiu      $v1, $v1, %lo(fakeEnvMapPipeMatData__24CCustomCarEnvMapPipeline)

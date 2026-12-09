@@ -19,7 +19,7 @@ glabel func_0027DE40
     /* 17DFD8 0027DE58 A00980A3 */  sb         $zero, %gp_rel(bProcessCutsceneOnly__6CWorld)($gp)
     /* 17DFDC 0027DE5C A40980A3 */  sb         $zero, %gp_rel(bSecondShift__6CWorld)($gp)
     /* 17DFE0 0027DE60 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
-    /* 17DFE4 0027DE64 7C6C1308 */  j          func_004DB1F0
+    /* 17DFE4 0027DE64 7C6C1308 */  j          Initialise__9CIplStoreFv
     /* 17DFE8 0027DE68 AC0980AF */   sw        $zero, %gp_rel(fWeaponSpreadRate__6CWorld)($gp)
 endlabel func_0027DE40
     /* 17DFEC 0027DE6C 00000000 */  nop

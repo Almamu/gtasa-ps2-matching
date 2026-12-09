@@ -31,7 +31,7 @@ glabel _sceCd_cbLoop
     /* 41C728 0051C5A8 0000B0FF */  sd         $s0, 0x0($sp)
     /* 41C72C 0051C5AC 6200023C */  lui        $v0, %hi(D_006277A0)
   .L0051C5B0:
-    /* 41C730 0051C5B0 38EE140C */  jal        func_0053B8E0
+    /* 41C730 0051C5B0 38EE140C */  jal        WaitSema
     /* 41C734 0051C5B4 A077448C */   lw        $a0, %lo(D_006277A0)($v0)
     /* 41C738 0051C5B8 E077838E */  lw         $v1, %lo(D_006277E0)($s4)
     /* 41C73C 0051C5BC FFFF0224 */  addiu      $v0, $zero, -0x1

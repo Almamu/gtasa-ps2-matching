@@ -45,7 +45,7 @@ glabel sceCdStandby
     /* 41DBA8 0051DA28 E07700AE */  sw         $zero, %lo(D_006277E0)($s0)
     /* 41DBAC 0051DA2C 6200023C */  lui        $v0, %hi(D_006277A8)
     /* 41DBB0 0051DA30 B47720AE */  sw         $zero, %lo(D_006277B4)($s1)
-    /* 41DBB4 0051DA34 30EE140C */  jal        func_0053B8C0
+    /* 41DBB4 0051DA34 30EE140C */  jal        SignalSema
     /* 41DBB8 0051DA38 A877448C */   lw        $a0, %lo(D_006277A8)($v0)
   .L0051DA3C:
     /* 41DBBC 0051DA3C 2D100000 */  daddu      $v0, $zero, $zero

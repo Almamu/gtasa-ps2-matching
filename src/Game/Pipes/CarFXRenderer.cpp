@@ -94,11 +94,22 @@ RpAtomic *CCarFXRenderer::SetCustomFXAtomicRenderPipelinesVMICB(RpAtomic *pAtomi
     return pAtomic;
 }
 
+// The PS2's tests the atomic's PDS pipeline for the car pipeline's id (50ea40)
 RwBool CCarFXRenderer::IsCCPCPipelineAttached(RpAtomic *pAtomic)
 {
-    uint32 pipeID = GetPipelineID(pAtomic);
-    if (pipeID == CUSTOM_CAR_ENVMAP_PIPE_ID)
-        return TRUE;
+    RxPipeline *pPipeline = pAtomic->pipeline;
+    if (pPipeline == NULL)
+        return FALSE;
+
+    if (pPipeline->pluginId == rwID_PDSPLUGIN)
+    {
+        switch (pPipeline->pluginData)
+        {
+        case 0x53F20088:
+            return TRUE;
+        }
+    }
+
     return FALSE;
 }
 

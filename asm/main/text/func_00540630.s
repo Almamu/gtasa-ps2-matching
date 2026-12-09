@@ -11,7 +11,7 @@ nonmatching func_00540630, 0xC
 
 glabel func_00540630
     /* 4407B0 00540630 6300023C */  lui        $v0, %hi(D_006295CC)
-    /* 4407B4 00540634 30EE1408 */  j          func_0053B8C0
+    /* 4407B4 00540634 30EE1408 */  j          SignalSema
     /* 4407B8 00540638 CC95448C */   lw        $a0, %lo(D_006295CC)($v0)
 endlabel func_00540630
     /* 4407BC 0054063C 00000000 */  nop

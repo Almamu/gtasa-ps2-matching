@@ -24,7 +24,7 @@ dlabel D_0065D400
     /* 55D5B8 0065D438 40C72800 */ .word AddXtraAtomics__13CPedModelInfoFP7RpClump
     /* 55D5BC 0065D43C 50C72800 */ .word SetFaceTexture__13CPedModelInfoFP9RwTexture
     /* 55D5C0 0065D440 60C72800 */ .word func_0028C760
-    /* 55D5C4 0065D444 B06D3D00 */ .word func_003D6DB0
+    /* 55D5C4 0065D444 B06D3D00 */ .word SetAtomic__16CAtomicModelInfoFP8RpAtomic
     /* 55D5C8 0065D448 00000000 */ .word 0x00000000
     /* 55D5CC 0065D44C 00000000 */ .word 0x00000000
 enddlabel D_0065D400

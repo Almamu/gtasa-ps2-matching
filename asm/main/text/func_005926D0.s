@@ -21,7 +21,7 @@ glabel func_005926D0
     /* 492870 005926F0 AC1980A3 */  sb         $zero, %gp_rel(D_0066CB9C)($gp)
     /* 492874 005926F4 E81982A3 */  sb         $v0, %gp_rel(D_0066CBD8)($gp)
     /* 492878 005926F8 B81984A3 */  sb         $a0, %gp_rel(D_0066CBA8)($gp)
-    /* 49287C 005926FC 38EE140C */  jal        func_0053B8E0
+    /* 49287C 005926FC 38EE140C */  jal        WaitSema
     /* 492880 00592700 B8DB848F */   lw        $a0, %gp_rel(D_00668DA8)($gp)
     /* 492884 00592704 ACED140C */  jal        func_0053B6B0
     /* 492888 00592708 A8DB848F */   lw        $a0, %gp_rel(D_00668D98)($gp)

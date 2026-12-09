@@ -44,7 +44,7 @@ glabel sceMcGetDir
     /* 434BC0 00534A40 05004014 */  bnez       $v0, .L00534A58
     /* 434BC4 00534A44 8700023C */   lui       $v0, %hi(D_0086C270)
   .L00534A48:
-    /* 434BC8 00534A48 30EE140C */  jal        func_0053B8C0
+    /* 434BC8 00534A48 30EE140C */  jal        SignalSema
     /* 434BCC 00534A4C FC94A48E */   lw        $a0, %lo(D_006294FC)($s5)
     /* 434BD0 00534A50 25000010 */  b          .L00534AE8
     /* 434BD4 00534A54 2EFF0224 */   addiu     $v0, $zero, -0xD2
@@ -79,7 +79,7 @@ glabel sceMcGetDir
     /* 434C40 00534AC0 04000A24 */   addiu     $t2, $zero, 0x4
     /* 434C44 00534AC4 05004010 */  beqz       $v0, .L00534ADC
     /* 434C48 00534AC8 0D000224 */   addiu     $v0, $zero, 0xD
-    /* 434C4C 00534ACC 30EE140C */  jal        func_0053B8C0
+    /* 434C4C 00534ACC 30EE140C */  jal        SignalSema
     /* 434C50 00534AD0 FC94A48E */   lw        $a0, %lo(D_006294FC)($s5)
     /* 434C54 00534AD4 04000010 */  b          .L00534AE8
     /* 434C58 00534AD8 A5FF0224 */   addiu     $v0, $zero, -0x5B

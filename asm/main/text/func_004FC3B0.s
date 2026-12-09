@@ -59,7 +59,7 @@ glabel func_004FC3B0
     /* 3FC5D0 004FC450 05000010 */  b          .L004FC468
     /* 3FC5D4 004FC454 2D100000 */   daddu     $v0, $zero, $zero
   .L004FC458:
-    /* 3FC5D8 004FC458 BCFF120C */  jal        func_004BFEF0
+    /* 3FC5D8 004FC458 BCFF120C */  jal        AtomicSetup__23CCustomBuildingRendererFP8RpAtomic
     /* 3FC5DC 004FC45C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3FC5E0 004FC460 2D100002 */  daddu      $v0, $s0, $zero
     /* 3FC5E4 004FC464 00000000 */  nop

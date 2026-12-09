@@ -73,7 +73,7 @@ glabel _sceCallCode
     /* 441F68 00541DE8 1000A427 */  addiu      $a0, $sp, 0x10
     /* 441F6C 00541DEC 2400A2AF */  sw         $v0, 0x24($sp)
     /* 441F70 00541DF0 000C9426 */  addiu      $s4, $s4, %lo(D_00870C00)
-    /* 441F74 00541DF4 28EE140C */  jal        func_0053B8A0
+    /* 441F74 00541DF4 28EE140C */  jal        CreateSema
     /* 441F78 00541DF8 1800A0AF */   sw        $zero, 0x18($sp)
     /* 441F7C 00541DFC 2D884000 */  daddu      $s1, $v0, $zero
     /* 441F80 00541E00 040072AE */  sw         $s2, 0x4($s3)
@@ -110,7 +110,7 @@ glabel _sceCallCode
     /* 441FF8 00541E78 06000010 */  b          .L00541E94
     /* 441FFC 00541E7C F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00541E80:
-    /* 442000 00541E80 38EE140C */  jal        func_0053B8E0
+    /* 442000 00541E80 38EE140C */  jal        WaitSema
     /* 442004 00541E84 2D202002 */   daddu     $a0, $s1, $zero
     /* 442008 00541E88 2CEE140C */  jal        func_0053B8B0
     /* 44200C 00541E8C 2D202002 */   daddu     $a0, $s1, $zero

@@ -96,7 +96,7 @@ glabel sceRename
     /* 442EC0 00542D40 2400A3AF */  sw         $v1, 0x24($sp)
     /* 442EC4 00542D44 C0FFD026 */  addiu      $s0, $s6, %lo(D_0086FFC0)
     /* 442EC8 00542D48 1800A0AF */  sw         $zero, 0x18($sp)
-    /* 442ECC 00542D4C 28EE140C */  jal        func_0053B8A0
+    /* 442ECC 00542D4C 28EE140C */  jal        CreateSema
     /* 442ED0 00542D50 000C9426 */   addiu     $s4, $s4, %lo(D_00870C00)
     /* 442ED4 00542D54 2D884000 */  daddu      $s1, $v0, $zero
     /* 442ED8 00542D58 2D200002 */  daddu      $a0, $s0, $zero
@@ -136,7 +136,7 @@ glabel sceRename
     /* 442F5C 00542DDC 06000010 */  b          .L00542DF8
     /* 442F60 00542DE0 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00542DE4:
-    /* 442F64 00542DE4 38EE140C */  jal        func_0053B8E0
+    /* 442F64 00542DE4 38EE140C */  jal        WaitSema
     /* 442F68 00542DE8 2D202002 */   daddu     $a0, $s1, $zero
     /* 442F6C 00542DEC 2CEE140C */  jal        func_0053B8B0
     /* 442F70 00542DF0 2D202002 */   daddu     $a0, $s1, $zero

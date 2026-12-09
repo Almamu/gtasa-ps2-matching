@@ -14,7 +14,7 @@ glabel func_0088E1C0
     /* 844 0088E1C4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 848 0088E1C8 2838220C */  jal        func_0088E0A0
     /* 84C 0088E1CC 00000000 */   nop
-    /* 850 0088E1D0 50030C0C */  jal        func_00300D40
+    /* 850 0088E1D0 50030C0C */  jal        Initialise__9CTxdStoreFv
     /* 854 0088E1D4 00000000 */   nop
     /* 858 0088E1D8 74420A0C */  jal        Initialise__18CVisibilityPluginsFv
     /* 85C 0088E1DC 00000000 */   nop

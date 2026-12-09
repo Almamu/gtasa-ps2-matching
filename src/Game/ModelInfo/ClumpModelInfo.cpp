@@ -72,13 +72,22 @@ static RpAtomic *SetAtomicPipeCB(RpAtomic *pAtomic, void *data)
 {
     CClumpModelInfo *clumpMI = (CClumpModelInfo *)data;
 
-    if (CCustomBuildingRenderer::IsCBPCPipelineAttached(pAtomic))
+    // the PS2's renderers, the car pipeline's first (28ac40)
+    if (CCarFXRenderer::IsCCPCPipelineAttached(pAtomic))
+    {
+        CCarFXRenderer::CustomCarPipeAtomicSetup(pAtomic);
+    }
+    else if (CCustomBuildingRenderer::IsCBPCPipelineAttached(pAtomic))
     {
         CCustomBuildingRenderer::AtomicSetup(pAtomic);
     }
-    else if (CCarFXRenderer::IsCCPCPipelineAttached(pAtomic))
+    else if (CVehicleRendererPS2::IsPipelineAttached(pAtomic))
     {
-        CCarFXRenderer::CustomCarPipeAtomicSetup(pAtomic);
+        CVehicleRendererPS2::AtomicSetup(pAtomic, NULL);
+    }
+    else
+    {
+        SetDefaultAtomicPipeline(pAtomic);
     }
 
     return pAtomic;
@@ -101,9 +110,10 @@ void CClumpModelInfo::SetClump(RpClump *pClump)
 
     m_pRwObject = (RwObject *)pClump;
 
-    if (pClump)
+    // read back on the PS2 (28ad3c)
+    if (m_pRwObject)
     {
-        RpAtomic *pAtomic = Get2DEffectAtomic(pClump);
+        RpAtomic *pAtomic = Get2DEffectAtomic((RpClump *)m_pRwObject);
         if (pAtomic)
         {
             pGeom = RpAtomicGetGeometry(pAtomic);
@@ -137,22 +147,7 @@ void CClumpModelInfo::SetClump(RpClump *pClump)
         RpHAnimHierarchy *pHierarchy = GETANIMHIERARCHYFROMCLUMP(pClump);
         RpClumpForAllAtomics(pClump, SetHierarchyForSkinAtomic, pHierarchy);
 
-        pAtomic = GETATOMICFROMCLUMP(pClump);
-        RpSkin *pSkin = RpSkinGeometryGetSkin(RpAtomicGetGeometry(pAtomic));
-        pGeom = RpAtomicGetGeometry(pAtomic);
-        for (int32 i = 0; i < pGeom->numVertices; i++)
-        {
-            // the PC SDK's RpSkinGetVertexBoneWeights returns a const pointer
-            RwMatrixWeights *pW = (RwMatrixWeights *)&RpSkinGetVertexBoneWeights(pSkin)[i];
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #628).
-            // Android sums the four with no parentheses, which cl reorders as w2, w0, w3, w1
-            const float w = (pW->w0 + pW->w1 + pW->w2) + pW->w3;
-            pW->w0 /= w;
-            pW->w1 /= w;
-            pW->w2 /= w;
-            pW->w3 /= w;
-        }
-
+        // the PS2 doesn't normalise the skin's vertex weights (28ae90)
         pHierarchy->flags = rpHANIMHIERARCHYUPDATEMODELLINGMATRICES | rpHANIMHIERARCHYUPDATELTMS;
     }
 }

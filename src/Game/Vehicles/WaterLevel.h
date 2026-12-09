@@ -106,8 +106,9 @@ public:
 
     float GetBigWaves() { return m_BigWaves; }
     float GetSmallWaves() { return m_SmallWaves; }
-    float GetFlowX() { return m_FlowX * (1.0f / 64.0f); }
-    float GetFlowY() { return m_FlowY * (1.0f / 64.0f); }
+    // divided on the PS2 (CWaterLevel::FindNearestWaterAndItsFlow, 188c0c)
+    float GetFlowX() { return m_FlowX / 64.0f; }
+    float GetFlowY() { return m_FlowY / 64.0f; }
 
     float m_Z;
     float m_BigWaves, m_SmallWaves;

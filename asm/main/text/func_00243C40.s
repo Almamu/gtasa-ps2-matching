@@ -66,7 +66,7 @@ glabel func_00243C40
   .L00243D08:
     /* 143E88 00243D08 0000248E */  lw         $a0, 0x0($s1)
     /* 143E8C 00243D0C 6C00A527 */  addiu      $a1, $sp, 0x6C
-    /* 143E90 00243D10 1804040C */  jal        func_00101060
+    /* 143E90 00243D10 1804040C */  jal        MoveMemory__10CMemoryMgrFPvPPvi
     /* 143E94 00243D14 40000624 */   addiu     $a2, $zero, 0x40
     /* 143E98 00243D18 0000238E */  lw         $v1, 0x0($s1)
     /* 143E9C 00243D1C 0E004310 */  beq        $v0, $v1, .L00243D58

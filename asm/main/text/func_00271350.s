@@ -257,7 +257,7 @@ glabel func_00271350
     /* 171864 002716E4 1E180346 */  madda.s    $f3, $f3
     /* 171868 002716E8 1C200446 */  madd.s     $f0, $f4, $f4
     /* 17186C 002716EC 04030046 */  c1         0x304
-    /* 171870 002716F0 88C4090C */  jal        func_00271220
+    /* 171870 002716F0 88C4090C */  jal        AddEntityToRenderList__9CRendererFP7CEntityf
     /* 171874 002716F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 171878 002716F8 F1010010 */  b          .L00271EC0
     /* 17187C 002716FC 2D100000 */   daddu     $v0, $zero, $zero
@@ -579,7 +579,7 @@ glabel func_00271350
     /* 171CFC 00271B7C 01006330 */  andi       $v1, $v1, 0x1
     /* 171D00 00271B80 03006010 */  beqz       $v1, .L00271B90
     /* 171D04 00271B84 00000000 */   nop
-    /* 171D08 00271B88 B0B480C7 */  lwc1       $f0, %gp_rel(D_006666A0)($gp)
+    /* 171D08 00271B88 B0B480C7 */  lwc1       $f0, %gp_rel(ms_lowLodDistScale__9CRenderer)($gp)
     /* 171D0C 00271B8C C2180046 */  mul.s      $f3, $f3, $f0
   .L00271B90:
     /* 171D10 00271B90 13004014 */  bnez       $v0, .L00271BE0
@@ -765,7 +765,7 @@ glabel func_00271350
     /* 171FA4 00271E24 00000000 */  nop
   .L00271E28:
     /* 171FA8 00271E28 2D202002 */  daddu      $a0, $s1, $zero
-    /* 171FAC 00271E2C 88C4090C */  jal        func_00271220
+    /* 171FAC 00271E2C 88C4090C */  jal        AddEntityToRenderList__9CRendererFP7CEntityf
     /* 171FB0 00271E30 06A30046 */   mov.s     $f12, $f20
     /* 171FB4 00271E34 0C000010 */  b          .L00271E68
     /* 171FB8 00271E38 00000000 */   nop

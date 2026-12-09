@@ -24,7 +24,7 @@ glabel func_0054E7A8
     /* 44E954 0054E7D4 6300053C */  lui        $a1, %hi(D_0062B3F0)
     /* 44E958 0054E7D8 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 44E95C 0054E7DC F0B3A3AC */  sw         $v1, %lo(D_0062B3F0)($a1)
-    /* 44E960 0054E7E0 30EE1408 */  j          func_0053B8C0
+    /* 44E960 0054E7E0 30EE1408 */  j          SignalSema
     /* 44E964 0054E7E4 1000BD27 */   addiu     $sp, $sp, 0x10
   .L0054E7E8:
     /* 44E968 0054E7E8 0000BFDF */  ld         $ra, 0x0($sp)

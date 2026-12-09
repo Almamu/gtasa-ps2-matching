@@ -189,7 +189,7 @@ glabel func_00273E00
     /* 1741FC 0027407C 1D0002A2 */  sb         $v0, 0x1D($s0)
   .L00274080:
     /* 174200 00274080 04002CC6 */  lwc1       $f12, 0x4($s1)
-    /* 174204 00274084 88C4090C */  jal        func_00271220
+    /* 174204 00274084 88C4090C */  jal        AddEntityToRenderList__9CRendererFP7CEntityf
     /* 174208 00274088 2D200002 */   daddu     $a0, $s0, $zero
     /* 17420C 0027408C 00000000 */  nop
   .L00274090:

@@ -121,6 +121,7 @@ void EmptyStreamingFunction3() // real name unknown: an empty function nothing c
 #include "../FrontEnd/Radar.h"
 #include "../FrontEnd/loadingscreen.h"
 #include "../Maths/Maths.h"
+#include "../Maths/VuVector.h"
 #include "../ModelInfo/AtomicModelInfo.h"
 #include "../Peds/Ped.h"
 #include "../Peds/PlayerPed.h"
@@ -2109,14 +2110,15 @@ bool CStreaming::DeleteLeastUsedEntityRwObject(bool bVisibleOnly, uint32 ignoreF
         CEntity *pEntity = pLastLink->item;
         pLastLink = pLastLink->GetPrevious();
 
-        if (!pEntity->m_nFlags.bImBeingRendered && !pEntity->m_nFlags.bStreamingDontDelete)
+        // the flags tested the other way round on the PS2 (2c59d0)
+        if (!pEntity->m_nFlags.bStreamingDontDelete && !pEntity->m_nFlags.bImBeingRendered)
         {
             int32 index = pEntity->GetModelIndex();
             float lodDist = CModelInfo::GetModelInfo(index)->GetLodDistance();
             if (pEntity->m_nFlags.bIsBIGBuilding)
                 lodDist *= CRenderer::GetLowLodDistanceScale();
 
-            CVector distV;
+            CVuVector distV;  // VU0 code on the PS2 (2c5a50)
             CEntity *pLod = pEntity->GetLod();
             if (pLod)
                 distV = pLod->GetPosition();
@@ -2131,7 +2133,7 @@ bool CStreaming::DeleteLeastUsedEntityRwObject(bool bVisibleOnly, uint32 ignoreF
                 pLod = pLod->m_pLod;
 
             if (bLoadingScene || (bVisibleOnly && !pLod->GetIsOnScreen()) || !pEntity->IsInCurrentArea() ||
-                dist > lodDist + 50.0f ||
+                dist > lodDist + 20.0f + 30.0f ||  // two adds on the PS2 (2c5bd4)
                 dist > farPlane + pEntity->GetBoundRadius())
             {
                 if (ms_aInfoForModel[index].InList() && !ms_aInfoForModel[index].IsFlagSet(ignoreFlags))
@@ -2163,7 +2165,8 @@ bool CStreaming::DeleteLeastUsedEntityRwObject(bool bVisibleOnly, uint32 ignoreF
 // the second pass's start in the first pass's nEnd slot and its end in the slot nStart shares with dirX.
 void CStreaming::DeleteRwObjectsBehindCamera(int32 memory)
 {
-    float dirY, dirX;
+    // the PS2 colours dirX ahead of dirY, and its row loops (dirY's) step i over the rows and j along them (2c6560)
+    float dirX, dirY;
     int32 i, j;
     int32 posnSectorX, posnSectorY;
     int32 nLeft, nBottom, nRight, nTop;
@@ -2285,16 +2288,16 @@ void CStreaming::DeleteRwObjectsBehindCamera(int32 memory)
         }
 
         CWorld::AdvanceCurrentScanCode();
-        for (j = nStart; j != nEnd; j += direction)
+        for (i = nStart; i != nEnd; i += direction)
         {
-            for (i = nLeft; i <= nRight; i++)
+            for (j = nLeft; j <= nRight; j++)
             {
-                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetSector(i, j).GetOverlapBuildingPtrList(),
+                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetSector(j, i).GetOverlapBuildingPtrList(),
                                                             memory))
                     return;
-                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetSector(i, j).GetOverlapDummyPtrList(), memory))
+                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetSector(j, i).GetOverlapDummyPtrList(), memory))
                     return;
-                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetRepeatSector(i, j).GetOverlapObjectPtrList(),
+                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetRepeatSector(j, i).GetOverlapObjectPtrList(),
                                                             memory))
                     return;
             }
@@ -2315,16 +2318,16 @@ void CStreaming::DeleteRwObjectsBehindCamera(int32 memory)
         }
 
         CWorld::AdvanceCurrentScanCode();
-        for (j = nEnd; j != nStart; j -= direction)
+        for (i = nEnd; i != nStart; i -= direction)
         {
-            for (i = nLeft; i <= nRight; i++)
+            for (j = nLeft; j <= nRight; j++)
             {
-                if (DeleteRwObjectsNotInFrustumInSectorList(CWorld::GetSector(i, j).GetOverlapBuildingPtrList(),
+                if (DeleteRwObjectsNotInFrustumInSectorList(CWorld::GetSector(j, i).GetOverlapBuildingPtrList(),
                                                             memory))
                     return;
-                if (DeleteRwObjectsNotInFrustumInSectorList(CWorld::GetSector(i, j).GetOverlapDummyPtrList(), memory))
+                if (DeleteRwObjectsNotInFrustumInSectorList(CWorld::GetSector(j, i).GetOverlapDummyPtrList(), memory))
                     return;
-                if (DeleteRwObjectsNotInFrustumInSectorList(CWorld::GetRepeatSector(i, j).GetOverlapObjectPtrList(),
+                if (DeleteRwObjectsNotInFrustumInSectorList(CWorld::GetRepeatSector(j, i).GetOverlapObjectPtrList(),
                                                             memory))
                     return;
             }
@@ -2333,16 +2336,16 @@ void CStreaming::DeleteRwObjectsBehindCamera(int32 memory)
         if (RemoveLeastUsedTxds(memory))
             return;
 
-        for (j = nEnd; j != nStart; j -= direction)
+        for (i = nEnd; i != nStart; i -= direction)
         {
-            for (i = nLeft; i <= nRight; i++)
+            for (j = nLeft; j <= nRight; j++)
             {
-                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetSector(i, j).GetOverlapBuildingPtrList(),
+                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetSector(j, i).GetOverlapBuildingPtrList(),
                                                             memory))
                     return;
-                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetSector(i, j).GetOverlapDummyPtrList(), memory))
+                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetSector(j, i).GetOverlapDummyPtrList(), memory))
                     return;
-                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetRepeatSector(i, j).GetOverlapObjectPtrList(),
+                if (DeleteRwObjectsBehindCameraInSectorList(CWorld::GetRepeatSector(j, i).GetOverlapObjectPtrList(),
                                                             memory))
                     return;
             }
@@ -2351,7 +2354,8 @@ void CStreaming::DeleteRwObjectsBehindCamera(int32 memory)
 
     while (ms_memoryUsed >= memory)
     {
-        if (!RemoveLeastUsedModel(0))
+        // compared with false: the PS2 masks the result's byte (2c6c7c)
+        if (RemoveLeastUsedModel(0) == false)
             break;
     }
 }

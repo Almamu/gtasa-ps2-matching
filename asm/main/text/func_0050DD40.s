@@ -43,7 +43,7 @@ glabel func_0050DD40
     /* 40DF38 0050DDB8 4F010010 */  b          .L0050E2F8
     /* 40DF3C 0050DDBC 5000BFDF */   ld        $ra, 0x50($sp)
   .L0050DDC0:
-    /* 40DF40 0050DDC0 E8158393 */  lbu        $v1, %gp_rel(D_0066C7D8)($gp)
+    /* 40DF40 0050DDC0 E8158393 */  lbu        $v1, %gp_rel(m_bActive__17CStuntJumpManager)($gp)
     /* 40DF44 0050DDC4 4B016010 */  beqz       $v1, .L0050E2F4
     /* 40DF48 0050DDC8 00000000 */   nop
     /* 40DF4C 0050DDCC 08012392 */  lbu        $v1, 0x108($s1)

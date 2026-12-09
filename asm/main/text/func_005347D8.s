@@ -95,7 +95,7 @@ glabel sceMcGetInfo
     /* 434A80 00534900 04000A24 */   addiu     $t2, $zero, 0x4
     /* 434A84 00534904 05004010 */  beqz       $v0, .L0053491C
     /* 434A88 00534908 01000224 */   addiu     $v0, $zero, 0x1
-    /* 434A8C 0053490C 30EE140C */  jal        func_0053B8C0
+    /* 434A8C 0053490C 30EE140C */  jal        SignalSema
     /* 434A90 00534910 FC94E48E */   lw        $a0, %lo(D_006294FC)($s7)
     /* 434A94 00534914 04000010 */  b          .L00534928
     /* 434A98 00534918 A5FF0224 */   addiu     $v0, $zero, -0x5B

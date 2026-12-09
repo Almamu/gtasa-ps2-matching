@@ -45,7 +45,7 @@ glabel sceSifGetOtherData
     /* 43F540 0053F3C0 0400A3AF */  sw         $v1, 0x4($sp)
     /* 43F544 0053F3C4 1400A2AF */  sw         $v0, 0x14($sp)
     /* 43F548 0053F3C8 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 43F54C 0053F3CC 28EE140C */  jal        func_0053B8A0
+    /* 43F54C 0053F3CC 28EE140C */  jal        CreateSema
     /* 43F550 0053F3D0 0800A0AF */   sw        $zero, 0x8($sp)
     /* 43F554 0053F3D4 05004104 */  bgez       $v0, .L0053F3EC
     /* 43F558 0053F3D8 080022AE */   sw        $v0, 0x8($s1)
@@ -71,7 +71,7 @@ glabel sceSifGetOtherData
     /* 43F5A4 0053F424 16000010 */  b          .L0053F480
     /* 43F5A8 0053F428 FEFF0224 */   addiu     $v0, $zero, -0x2
   .L0053F42C:
-    /* 43F5AC 0053F42C 38EE140C */  jal        func_0053B8E0
+    /* 43F5AC 0053F42C 38EE140C */  jal        WaitSema
     /* 43F5B0 0053F430 0800248E */   lw        $a0, 0x8($s1)
     /* 43F5B4 0053F434 2CEE140C */  jal        func_0053B8B0
     /* 43F5B8 0053F438 0800248E */   lw        $a0, 0x8($s1)

@@ -35,7 +35,7 @@ glabel sceAddDrv
     /* 44250C 0054238C 1400A3AF */  sw         $v1, 0x14($sp)
     /* 442510 00542390 1000A427 */  addiu      $a0, $sp, 0x10
     /* 442514 00542394 2400A2AF */  sw         $v0, 0x24($sp)
-    /* 442518 00542398 28EE140C */  jal        func_0053B8A0
+    /* 442518 00542398 28EE140C */  jal        CreateSema
     /* 44251C 0054239C 1800A0AF */   sw        $zero, 0x18($sp)
     /* 442520 005423A0 2D884000 */  daddu      $s1, $v0, $zero
     /* 442524 005423A4 3000A327 */  addiu      $v1, $sp, 0x30
@@ -76,7 +76,7 @@ glabel sceAddDrv
     /* 4425AC 0054242C 06000010 */  b          .L00542448
     /* 4425B0 00542430 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00542434:
-    /* 4425B4 00542434 38EE140C */  jal        func_0053B8E0
+    /* 4425B4 00542434 38EE140C */  jal        WaitSema
     /* 4425B8 00542438 2D202002 */   daddu     $a0, $s1, $zero
     /* 4425BC 0054243C 2CEE140C */  jal        func_0053B8B0
     /* 4425C0 00542440 2D202002 */   daddu     $a0, $s1, $zero

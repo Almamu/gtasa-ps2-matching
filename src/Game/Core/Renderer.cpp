@@ -14,6 +14,7 @@
 #include <rwcore.h>
 #include <rpworld.h>
 #include "../Maths/Maths.h"
+#include "../Maths/VuVector.h"
 #include "../ModelInfo/AtomicModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/TimeModelInfo.h"
@@ -729,14 +730,15 @@ void CRenderer::AddEntityToRenderList(CEntity *pEntity, float dist)
         return;
     }
 
+    // stored through the EE's uncached accelerated segment (| 0x30000000) on the PS2 (2712ec, 271318)
     if (pEntity->GetNumLodChildren() > 0 && !pEntity->m_nFlags.bUnderwater)
     {
-        ms_aVisibleLodPtrs[ms_nNoOfVisibleLods] = pEntity;
+        *(CEntity **)((uint32)&ms_aVisibleLodPtrs[ms_nNoOfVisibleLods] | 0x30000000) = pEntity;
         ms_nNoOfVisibleLods++;
     }
     else
     {
-        ms_aVisibleEntityPtrs[ms_nNoOfVisibleEntities] = pEntity;
+        *(CEntity **)((uint32)&ms_aVisibleEntityPtrs[ms_nNoOfVisibleEntities] | 0x30000000) = pEntity;
         ms_nNoOfVisibleEntities++;
     }
 }
@@ -1458,7 +1460,7 @@ bool CRenderer::ShouldModelBeStreamed(CEntity *pEntity, const CVector &posn, flo
     if (pTimeInfo && !CClock::GetIsTimeInRange(pTimeInfo->GetTimeOn(), pTimeInfo->GetTimeOff()))
         return false;
 
-    CVector distV = pEntity->GetPosition();
+    CVuVector distV = pEntity->GetPosition();  // VU0 code on the PS2 (273cc0)
     float dist;
 
     distV -= posn;

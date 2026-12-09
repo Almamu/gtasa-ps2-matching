@@ -156,7 +156,8 @@ CZone *CTheZones::FindSmallestZoneForPosition(const CVector *pPoint, Bool8 bChec
     loop = 1;
     while (loop < TotalNumberOfNavigationZones)
     {
-        if (!bCheckForNavigationZonesOnly || NavigationZoneArray[loop].ZoneType == ZONE_NAVIGATION)
+        // compared with FALSE: the PS2 masks the byte for it, ahead of the loop (294458)
+        if (bCheckForNavigationZonesOnly == FALSE || NavigationZoneArray[loop].ZoneType == ZONE_NAVIGATION)
         {
             if (PointLiesWithinZone(pPoint, &NavigationZoneArray[loop]))
             {

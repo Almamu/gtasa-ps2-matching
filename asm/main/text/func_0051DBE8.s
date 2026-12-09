@@ -39,7 +39,7 @@ glabel sceCdReadDvdDualInfo
     /* 41DDCC 0051DC4C 06004104 */  bgez       $v0, .L0051DC68
     /* 41DDD0 0051DC50 0020053C */   lui       $a1, (0x20000000 >> 16)
     /* 41DDD4 0051DC54 6200023C */  lui        $v0, %hi(D_006277AC)
-    /* 41DDD8 0051DC58 30EE140C */  jal        func_0053B8C0
+    /* 41DDD8 0051DC58 30EE140C */  jal        SignalSema
     /* 41DDDC 0051DC5C AC77448C */   lw        $a0, %lo(D_006277AC)($v0)
     /* 41DDE0 0051DC60 0F000010 */  b          .L0051DCA0
     /* 41DDE4 0051DC64 2D100000 */   daddu     $v0, $zero, $zero
@@ -55,7 +55,7 @@ glabel sceCdReadDvdDualInfo
     /* 41DE08 0051DC88 0000628C */  lw         $v0, (0x20000000 & 0xFFFF)($v1)
     /* 41DE0C 0051DC8C 000042AE */  sw         $v0, 0x0($s2)
     /* 41DE10 0051DC90 AC77C48C */  lw         $a0, %lo(D_006277AC)($a2)
-    /* 41DE14 0051DC94 30EE140C */  jal        func_0053B8C0
+    /* 41DE14 0051DC94 30EE140C */  jal        SignalSema
     /* 41DE18 0051DC98 0000B08C */   lw        $s0, (0x20000000 & 0xFFFF)($a1)
     /* 41DE1C 0051DC9C 2D100002 */  daddu      $v0, $s0, $zero
   .L0051DCA0:

@@ -17,7 +17,7 @@ glabel func_00584C80
     /* 484E10 00584C90 0000B07F */  sq         $s0, 0x0($sp)
     /* 484E14 00584C94 2400A2AF */  sw         $v0, 0x24($sp)
     /* 484E18 00584C98 2800A0AF */  sw         $zero, 0x28($sp)
-    /* 484E1C 00584C9C 28EE140C */  jal        func_0053B8A0
+    /* 484E1C 00584C9C 28EE140C */  jal        CreateSema
     /* 484E20 00584CA0 3400A0AF */   sw        $zero, 0x34($sp)
     /* 484E24 00584CA4 E4ED140C */  jal        func_0053B790
     /* 484E28 00584CA8 2D804000 */   daddu     $s0, $v0, $zero

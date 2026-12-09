@@ -243,16 +243,16 @@ glabel func_0026FBF0
     /* 1700D0 0026FF50 09000010 */  b          .L0026FF78
     /* 1700D4 0026FF54 2D800000 */   daddu     $s0, $zero, $zero
   .L0026FF58:
-    /* 1700D8 0026FF58 7000023C */  lui        $v0, %hi(D_00704C80)
+    /* 1700D8 0026FF58 7000023C */  lui        $v0, %hi(ms_aVisibleLodPtrs__9CRenderer)
     /* 1700DC 0026FF5C 80181000 */  sll        $v1, $s0, 2
-    /* 1700E0 0026FF60 804C4224 */  addiu      $v0, $v0, %lo(D_00704C80)
+    /* 1700E0 0026FF60 804C4224 */  addiu      $v0, $v0, %lo(ms_aVisibleLodPtrs__9CRenderer)
     /* 1700E4 0026FF64 21104300 */  addu       $v0, $v0, $v1
     /* 1700E8 0026FF68 38C0090C */  jal        func_002700E0
     /* 1700EC 0026FF6C 0000448C */   lw        $a0, 0x0($v0)
     /* 1700F0 0026FF70 01001026 */  addiu      $s0, $s0, 0x1
     /* 1700F4 0026FF74 00000000 */  nop
   .L0026FF78:
-    /* 1700F8 0026FF78 B408828F */  lw         $v0, %gp_rel(D_0066BAA4)($gp)
+    /* 1700F8 0026FF78 B408828F */  lw         $v0, %gp_rel(ms_nNoOfVisibleLods__9CRenderer)($gp)
     /* 1700FC 0026FF7C 2A100202 */  slt        $v0, $s0, $v0
     /* 170100 0026FF80 F5FF4014 */  bnez       $v0, .L0026FF58
     /* 170104 0026FF84 00000000 */   nop

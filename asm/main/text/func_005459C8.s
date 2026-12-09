@@ -23,11 +23,11 @@ glabel supplement_crt0
     /* 445B70 005459F0 3400A5AF */  sw         $a1, 0x34($sp)
     /* 445B74 005459F4 0400A3AF */  sw         $v1, 0x4($sp)
     /* 445B78 005459F8 0800A3AF */  sw         $v1, 0x8($sp)
-    /* 445B7C 005459FC 28EE140C */  jal        func_0053B8A0
+    /* 445B7C 005459FC 28EE140C */  jal        CreateSema
     /* 445B80 00545A00 2400A3AF */   sw        $v1, 0x24($sp)
     /* 445B84 00545A04 6300033C */  lui        $v1, %hi(D_00629C58)
     /* 445B88 00545A08 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 445B8C 00545A0C 28EE140C */  jal        func_0053B8A0
+    /* 445B8C 00545A0C 28EE140C */  jal        CreateSema
     /* 445B90 00545A10 589C62AC */   sw        $v0, %lo(D_00629C58)($v1)
     /* 445B94 00545A14 6300033C */  lui        $v1, %hi(D_00629C5C)
     /* 445B98 00545A18 4000BFDF */  ld         $ra, 0x40($sp)

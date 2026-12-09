@@ -111,7 +111,7 @@ glabel func_0088E530
     /* D2C 0088E6AC 00000000 */   nop
     /* D30 0088E6B0 605F130C */  jal        Clear__25CPedToPlayerConversationsFv
     /* D34 0088E6B4 00000000 */   nop
-    /* D38 0088E6B8 6867130C */  jal        func_004D9DA0
+    /* D38 0088E6B8 6867130C */  jal        InitPool__13CQuadTreeNodeFv
     /* D3C 0088E6BC 00000000 */   nop
     /* D40 0088E6C0 4070220C */  jal        func_0089C100
     /* D44 0088E6C4 00000000 */   nop
@@ -149,9 +149,9 @@ glabel func_0088E530
     /* DBC 0088E73C 00000000 */   nop
     /* DC0 0088E740 48E5120C */  jal        Init__6CBirdsFv
     /* DC4 0088E744 00000000 */   nop
-    /* DC8 0088E748 1CEC120C */  jal        func_004BB070
+    /* DC8 0088E748 1CEC120C */  jal        Init__17CEntryExitManagerFv
     /* DCC 0088E74C 00000000 */   nop
-    /* DD0 0088E750 2C37140C */  jal        func_0050DCB0
+    /* DD0 0088E750 2C37140C */  jal        Init__17CStuntJumpManagerFv
     /* DD4 0088E754 00000000 */   nop
     /* DD8 0088E758 FCBB0E0C */  jal        Init__10CSetPiecesFv
     /* DDC 0088E75C 00000000 */   nop

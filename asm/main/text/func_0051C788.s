@@ -39,26 +39,26 @@ glabel cmd_sem_init
     /* 41C964 0051C7E4 0400A3AF */  sw         $v1, 0x4($sp)
     /* 41C968 0051C7E8 1400A2AF */  sw         $v0, 0x14($sp)
     /* 41C96C 0051C7EC 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 41C970 0051C7F0 28EE140C */  jal        func_0053B8A0
+    /* 41C970 0051C7F0 28EE140C */  jal        CreateSema
     /* 41C974 0051C7F4 0800A3AF */   sw        $v1, 0x8($sp)
     /* 41C978 0051C7F8 6500033C */  lui        $v1, %hi(D_006524F0)
     /* 41C97C 0051C7FC A87722AE */  sw         $v0, %lo(D_006277A8)($s1)
     /* 41C980 0051C800 F0246324 */  addiu      $v1, $v1, %lo(D_006524F0)
     /* 41C984 0051C804 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 41C988 0051C808 28EE140C */  jal        func_0053B8A0
+    /* 41C988 0051C808 28EE140C */  jal        CreateSema
     /* 41C98C 0051C80C 1400A3AF */   sw        $v1, 0x14($sp)
     /* 41C990 0051C810 6500033C */  lui        $v1, %hi(D_00652500)
     /* 41C994 0051C814 AC7702AE */  sw         $v0, %lo(D_006277AC)($s0)
     /* 41C998 0051C818 00256324 */  addiu      $v1, $v1, %lo(D_00652500)
     /* 41C99C 0051C81C 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 41C9A0 0051C820 28EE140C */  jal        func_0053B8A0
+    /* 41C9A0 0051C820 28EE140C */  jal        CreateSema
     /* 41C9A4 0051C824 1400A3AF */   sw        $v1, 0x14($sp)
     /* 41C9A8 0051C828 6500033C */  lui        $v1, %hi(D_00652510)
     /* 41C9AC 0051C82C B07742AE */  sw         $v0, %lo(D_006277B0)($s2)
     /* 41C9B0 0051C830 10256324 */  addiu      $v1, $v1, %lo(D_00652510)
     /* 41C9B4 0051C834 2D20A003 */  daddu      $a0, $sp, $zero
     /* 41C9B8 0051C838 1400A3AF */  sw         $v1, 0x14($sp)
-    /* 41C9BC 0051C83C 28EE140C */  jal        func_0053B8A0
+    /* 41C9BC 0051C83C 28EE140C */  jal        CreateSema
     /* 41C9C0 0051C840 0800A0AF */   sw        $zero, 0x8($sp)
     /* 41C9C4 0051C844 6200033C */  lui        $v1, %hi(D_006277A0)
     /* 41C9C8 0051C848 A07762AC */  sw         $v0, %lo(D_006277A0)($v1)

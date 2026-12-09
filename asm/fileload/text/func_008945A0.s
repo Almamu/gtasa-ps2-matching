@@ -22,7 +22,7 @@ glabel func_008945A0
     /* 6C40 008945C0 8000063C */  lui        $a2, %hi(D_007FE760)
     /* 6C44 008945C4 80788424 */  addiu      $a0, $a0, %lo(D_00897880)
     /* 6C48 008945C8 40E7A524 */  addiu      $a1, $a1, %lo(ms_imageOffsets__10CStreaming)
-    /* 6C4C 008945CC 00CD080C */  jal        func_00233400
+    /* 6C4C 008945CC 00CD080C */  jal        GetCdFile__8CFileMgrFPCcRUiRUi
     /* 6C50 008945D0 60E7C624 */   addiu     $a2, $a2, %lo(D_007FE760)
     /* 6C54 008945D4 2B100200 */  sltu       $v0, $zero, $v0
     /* 6C58 008945D8 01004238 */  xori       $v0, $v0, 0x1
@@ -43,7 +43,7 @@ glabel func_008945A0
     /* 6C90 00894610 7000043C */  lui        $a0, %hi(gString)
     /* 6C94 00894614 2D280002 */  daddu      $a1, $s0, $zero
     /* 6C98 00894618 00F78424 */  addiu      $a0, $a0, %lo(gString)
-    /* 6C9C 0089461C 00CD080C */  jal        func_00233400
+    /* 6C9C 0089461C 00CD080C */  jal        GetCdFile__8CFileMgrFPCcRUiRUi
     /* 6CA0 00894620 2D302002 */   daddu     $a2, $s1, $zero
     /* 6CA4 00894624 04004014 */  bnez       $v0, .L00894638
     /* 6CA8 00894628 00000000 */   nop
@@ -59,7 +59,7 @@ glabel func_008945A0
     /* 6CCC 0089464C 8900043C */  lui        $a0, %hi(D_008978C0)
     /* 6CD0 00894650 F80C8527 */  addiu      $a1, $gp, %gp_rel(D_0066BEE8)
     /* 6CD4 00894654 C0788424 */  addiu      $a0, $a0, %lo(D_008978C0)
-    /* 6CD8 00894658 00CD080C */  jal        func_00233400
+    /* 6CD8 00894658 00CD080C */  jal        GetCdFile__8CFileMgrFPCcRUiRUi
     /* 6CDC 0089465C 000D8627 */   addiu     $a2, $gp, %gp_rel(ms_imageSize__10CStreaming)
     /* 6CE0 00894660 03004014 */  bnez       $v0, .L00894670
     /* 6CE4 00894664 00000000 */   nop
@@ -69,7 +69,7 @@ glabel func_008945A0
     /* 6CF0 00894670 8900043C */  lui        $a0, %hi(D_008978E0)
     /* 6CF4 00894674 E0788424 */  addiu      $a0, $a0, %lo(D_008978E0)
     /* 6CF8 00894678 FC0C8527 */  addiu      $a1, $gp, %gp_rel(D_0066BEEC)
-    /* 6CFC 0089467C 00CD080C */  jal        func_00233400
+    /* 6CFC 0089467C 00CD080C */  jal        GetCdFile__8CFileMgrFPCcRUiRUi
     /* 6D00 00894680 000D8627 */   addiu     $a2, $gp, %gp_rel(ms_imageSize__10CStreaming)
     /* 6D04 00894684 02004014 */  bnez       $v0, .L00894690
     /* 6D08 00894688 FFFF0324 */   addiu     $v1, $zero, -0x1

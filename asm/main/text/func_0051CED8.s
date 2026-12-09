@@ -35,7 +35,7 @@ glabel sceCdNcmdDiskReady
     /* 41D0AC 0051CF2C 06004104 */  bgez       $v0, .L0051CF48
     /* 41D0B0 0051CF30 6200033C */   lui       $v1, %hi(D_006277A8)
     /* 41D0B4 0051CF34 6200023C */  lui        $v0, %hi(D_006277A8)
-    /* 41D0B8 0051CF38 30EE140C */  jal        func_0053B8C0
+    /* 41D0B8 0051CF38 30EE140C */  jal        SignalSema
     /* 41D0BC 0051CF3C A877448C */   lw        $a0, %lo(D_006277A8)($v0)
     /* 41D0C0 0051CF40 07000010 */  b          .L0051CF60
     /* 41D0C4 0051CF44 2D100000 */   daddu     $v0, $zero, $zero
@@ -43,7 +43,7 @@ glabel sceCdNcmdDiskReady
     /* 41D0C8 0051CF48 0020023C */  lui        $v0, (0x20000000 >> 16)
     /* 41D0CC 0051CF4C 25100202 */  or         $v0, $s0, $v0
     /* 41D0D0 0051CF50 A877648C */  lw         $a0, %lo(D_006277A8)($v1)
-    /* 41D0D4 0051CF54 30EE140C */  jal        func_0053B8C0
+    /* 41D0D4 0051CF54 30EE140C */  jal        SignalSema
     /* 41D0D8 0051CF58 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 41D0DC 0051CF5C 2D100002 */  daddu      $v0, $s0, $zero
   .L0051CF60:

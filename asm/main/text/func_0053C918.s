@@ -30,7 +30,7 @@ glabel DelayThread
     /* 43CAD4 0053C954 0400A3AF */  sw         $v1, 0x4($sp)
     /* 43CAD8 0053C958 1400A2AF */  sw         $v0, 0x14($sp)
     /* 43CADC 0053C95C 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 43CAE0 0053C960 28EE140C */  jal        func_0053B8A0
+    /* 43CAE0 0053C960 28EE140C */  jal        CreateSema
     /* 43CAE4 0053C964 0800A0AF */   sw        $zero, 0x8($sp)
     /* 43CAE8 0053C968 2D804000 */  daddu      $s0, $v0, $zero
     /* 43CAEC 0053C96C 04000106 */  bgez       $s0, .L0053C980
@@ -54,7 +54,7 @@ glabel DelayThread
     /* 43CB30 0053C9B0 06000010 */  b          .L0053C9CC
     /* 43CB34 0053C9B4 2D102002 */   daddu     $v0, $s1, $zero
   .L0053C9B8:
-    /* 43CB38 0053C9B8 38EE140C */  jal        func_0053B8E0
+    /* 43CB38 0053C9B8 38EE140C */  jal        WaitSema
     /* 43CB3C 0053C9BC 2D200002 */   daddu     $a0, $s0, $zero
     /* 43CB40 0053C9C0 2CEE140C */  jal        func_0053B8B0
     /* 43CB44 0053C9C4 2D200002 */   daddu     $a0, $s0, $zero

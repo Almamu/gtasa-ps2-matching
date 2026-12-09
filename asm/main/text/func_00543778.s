@@ -95,7 +95,7 @@ glabel sceSymlink
     /* 443A1C 0054389C 1000A427 */  addiu      $a0, $sp, 0x10
     /* 443A20 005438A0 2400A2AF */  sw         $v0, 0x24($sp)
     /* 443A24 005438A4 000C9026 */  addiu      $s0, $s4, %lo(D_00870C00)
-    /* 443A28 005438A8 28EE140C */  jal        func_0053B8A0
+    /* 443A28 005438A8 28EE140C */  jal        CreateSema
     /* 443A2C 005438AC 1800A0AF */   sw        $zero, 0x18($sp)
     /* 443A30 005438B0 2D884000 */  daddu      $s1, $v0, $zero
     /* 443A34 005438B4 040053AE */  sw         $s3, 0x4($s2)
@@ -132,7 +132,7 @@ glabel sceSymlink
     /* 443AAC 0054392C 06000010 */  b          .L00543948
     /* 443AB0 00543930 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00543934:
-    /* 443AB4 00543934 38EE140C */  jal        func_0053B8E0
+    /* 443AB4 00543934 38EE140C */  jal        WaitSema
     /* 443AB8 00543938 2D202002 */   daddu     $a0, $s1, $zero
     /* 443ABC 0054393C 2CEE140C */  jal        func_0053B8B0
     /* 443AC0 00543940 2D202002 */   daddu     $a0, $s1, $zero

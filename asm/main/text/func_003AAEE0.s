@@ -13,7 +13,7 @@ glabel func_003AAEE0
     /* 2AB060 003AAEE0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2AB064 003AAEE4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2AB068 003AAEE8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2AB06C 003AAEEC 2000130C */  jal        func_004C0080
+    /* 2AB06C 003AAEEC 2000130C */  jal        IsCBPCMaterialPipelineAttached__23CCustomBuildingRendererFP10RpMaterial
     /* 2AB070 003AAEF0 2D808000 */   daddu     $s0, $a0, $zero
     /* 2AB074 003AAEF4 04004014 */  bnez       $v0, .L003AAF08
     /* 2AB078 003AAEF8 00000000 */   nop

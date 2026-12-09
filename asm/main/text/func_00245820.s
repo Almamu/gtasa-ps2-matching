@@ -14,15 +14,15 @@ glabel func_00245820
     /* 1459A4 00245824 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1459A8 00245828 2437120C */  jal        func_0048DC90
     /* 1459AC 0024582C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 1459B0 00245830 9400040C */  jal        func_00100250
+    /* 1459B0 00245830 9400040C */  jal        Init__10CMemoryMgrFv
     /* 1459B4 00245834 00000000 */   nop
-    /* 1459B8 00245838 E8CC080C */  jal        func_002333A0
+    /* 1459B8 00245838 E8CC080C */  jal        InitCdSystem__8CFileMgrFv
     /* 1459BC 0024583C 00000000 */   nop
     /* 1459C0 00245840 A416090C */  jal        func_00245A90
     /* 1459C4 00245844 00000000 */   nop
     /* 1459C8 00245848 D40E150C */  jal        sceSifInitIopHeap
     /* 1459CC 0024584C 00000000 */   nop
-    /* 1459D0 00245850 F4CC080C */  jal        func_002333D0
+    /* 1459D0 00245850 F4CC080C */  jal        InitCd__8CFileMgrFv
     /* 1459D4 00245854 00000000 */   nop
     /* 1459D8 00245858 CC16090C */  jal        func_00245B30
     /* 1459DC 0024585C 00000000 */   nop

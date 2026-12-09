@@ -47,7 +47,7 @@ glabel _sceCdSetTimeout
     /* 41DD14 0051DB94 06004104 */  bgez       $v0, .L0051DBB0
     /* 41DD18 0051DB98 6200033C */   lui       $v1, %hi(D_006277AC)
     /* 41DD1C 0051DB9C 6200023C */  lui        $v0, %hi(D_006277AC)
-    /* 41DD20 0051DBA0 30EE140C */  jal        func_0053B8C0
+    /* 41DD20 0051DBA0 30EE140C */  jal        SignalSema
     /* 41DD24 0051DBA4 AC77448C */   lw        $a0, %lo(D_006277AC)($v0)
     /* 41DD28 0051DBA8 07000010 */  b          .L0051DBC8
     /* 41DD2C 0051DBAC 2D100000 */   daddu     $v0, $zero, $zero
@@ -55,7 +55,7 @@ glabel _sceCdSetTimeout
     /* 41DD30 0051DBB0 0020023C */  lui        $v0, (0x20000000 >> 16)
     /* 41DD34 0051DBB4 25100202 */  or         $v0, $s0, $v0
     /* 41DD38 0051DBB8 AC77648C */  lw         $a0, %lo(D_006277AC)($v1)
-    /* 41DD3C 0051DBBC 30EE140C */  jal        func_0053B8C0
+    /* 41DD3C 0051DBBC 30EE140C */  jal        SignalSema
     /* 41DD40 0051DBC0 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 41DD44 0051DBC4 2D100002 */  daddu      $v0, $s0, $zero
   .L0051DBC8:

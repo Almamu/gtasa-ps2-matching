@@ -42,7 +42,7 @@ glabel _sceCd_scmd_prechk
     /* 41D270 0051D0F0 06004010 */  beqz       $v0, .L0051D10C
     /* 41D274 0051D0F4 2D200000 */   daddu     $a0, $zero, $zero
     /* 41D278 0051D0F8 AC77048E */  lw         $a0, %lo(D_006277AC)($s0)
-    /* 41D27C 0051D0FC 30EE140C */  jal        func_0053B8C0
+    /* 41D27C 0051D0FC 30EE140C */  jal        SignalSema
     /* 41D280 0051D100 00000000 */   nop
   .L0051D104:
     /* 41D284 0051D104 2E000010 */  b          .L0051D1C0

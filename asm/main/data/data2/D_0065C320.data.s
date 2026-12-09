@@ -24,7 +24,7 @@ dlabel __vt__14CTimeModelInfo
     /* 55C4D8 0065C358 40C72800 */ .word AddXtraAtomics__13CPedModelInfoFP7RpClump
     /* 55C4DC 0065C35C 50C72800 */ .word SetFaceTexture__13CPedModelInfoFP9RwTexture
     /* 55C4E0 0065C360 60C72800 */ .word func_0028C760
-    /* 55C4E4 0065C364 B06D3D00 */ .word func_003D6DB0
+    /* 55C4E4 0065C364 B06D3D00 */ .word SetAtomic__16CAtomicModelInfoFP8RpAtomic
     /* 55C4E8 0065C368 00000000 */ .word 0x00000000
     /* 55C4EC 0065C36C 00000000 */ .word 0x00000000
 enddlabel __vt__14CTimeModelInfo

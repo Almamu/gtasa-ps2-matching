@@ -624,32 +624,27 @@ int16 CVehicleModelInfo::CLinkedUpgradeList::FindOtherUpgrade(int16 modelId) con
     return -1;
 }
 
+// the PS2's looks a remap texture up under its marked name only when the plain one isn't found, and doesn't mark the
+// texture's own name (28d260)
 RwTexture *CVehicleModelInfo::FindTextureCB(const char *pTexname)
 {
-    RwTexture *pFound = RwTexDictionaryFindNamedTexture(vehicleTxd, pTexname);
+    RwTexture *pTexture = RwTexDictionaryFindNamedTexture(vehicleTxd, pTexname);
 
-    if (pFound == NULL)
+    if (pTexture == NULL)
     {
-        RwTexture *pTexture = RwTexDictionaryFindNamedTexture(RwTexDictionaryGetCurrent(), pTexname);
+        pTexture = RwTexDictionaryFindNamedTexture(RwTexDictionaryGetCurrent(), pTexname);
 
-        if (!strncmp(pTexname, "remap", 5))
+        if (pTexture == NULL && !strncmp(pTexname, "remap", 5))
         {
-            if (pTexture == NULL)
-            {
-                char name[32];
+            char name[32];
 
-                strcpy(name, pTexname);
-                name[0] = '#';
-                return RwTexDictionaryFindNamedTexture(RwTexDictionaryGetCurrent(), name);
-            }
-
-            pTexture->name[0] = '#';
+            strcpy(name, pTexname);
+            name[0] = '#';
+            pTexture = RwTexDictionaryFindNamedTexture(RwTexDictionaryGetCurrent(), name);
         }
-
-        return pTexture;
     }
 
-    return pFound;
+    return pTexture;
 }
 
 void CVehicleModelInfo::UseCommonVehicleTexDicationary()
@@ -1809,25 +1804,15 @@ RpMaterial *CVehicleModelInfo::SetEnvMapCoeffCB(RpMaterial *pMaterial, void *pDa
     return pMaterial;
 }
 
+// the PS2's jumps to its vehicle renderer's atomic setup (28fba0)
 RpAtomic *CVehicleModelInfo::SetRenderPipelinesCB(RpAtomic *pAtomic, void *pData)
 {
-    return pAtomic;
+    return CVehicleRendererPS2::AtomicSetup(pAtomic, pData);
 }
 
+// empty on the PS2 (28fbb0)
 void CVehicleModelInfo::SetRenderPipelines()
 {
-    CCarFXRenderer::CustomCarPipeClumpSetup((RpClump *)m_pRwObject);
-
-    if (pMatFxIdentityFrame == NULL)
-    {
-        RwV3d axis = {1.0f, 0.0f, 0.0f};
-
-        pMatFxIdentityFrame = RwFrameCreate();
-        RwMatrixRotate(RwFrameGetMatrix(pMatFxIdentityFrame), &axis, 60.0f, rwCOMBINEREPLACE);
-
-        RwFrameUpdateObjects(pMatFxIdentityFrame);
-        RwFrameGetLTM(pMatFxIdentityFrame);
-    }
 }
 
 void CVehicleModelInfo::SetCarCustomPlate()

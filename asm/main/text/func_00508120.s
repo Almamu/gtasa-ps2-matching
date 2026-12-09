@@ -13,13 +13,13 @@ glabel func_00508120
     /* 4082A0 00508120 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 4082A4 00508124 5302023C */  lui        $v0, (0x253F2FC >> 16)
     /* 4082A8 00508128 5100063C */  lui        $a2, %hi(pluginEnvMatConstructorCB__24CCustomCarEnvMapPipelineFPvii)
-    /* 4082AC 0050812C 5100073C */  lui        $a3, %hi(func_005082D0)
+    /* 4082AC 0050812C 5100073C */  lui        $a3, %hi(pluginEnvMatDestructorCB__24CCustomCarEnvMapPipelineFPvii)
     /* 4082B0 00508130 5100083C */  lui        $t0, %hi(func_00508340)
     /* 4082B4 00508134 0000BFFF */  sd         $ra, 0x0($sp)
     /* 4082B8 00508138 04000424 */  addiu      $a0, $zero, 0x4
     /* 4082BC 0050813C B082C624 */  addiu      $a2, $a2, %lo(pluginEnvMatConstructorCB__24CCustomCarEnvMapPipelineFPvii)
     /* 4082C0 00508140 FCF24534 */  ori        $a1, $v0, (0x253F2FC & 0xFFFF)
-    /* 4082C4 00508144 D082E724 */  addiu      $a3, $a3, %lo(func_005082D0)
+    /* 4082C4 00508144 D082E724 */  addiu      $a3, $a3, %lo(pluginEnvMatDestructorCB__24CCustomCarEnvMapPipelineFPvii)
     /* 4082C8 00508148 5EF80D0C */  jal        func_0037E178
     /* 4082CC 0050814C 40830825 */   addiu     $t0, $t0, %lo(func_00508340)
     /* 4082D0 00508150 B4D382AF */  sw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)

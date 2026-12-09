@@ -153,7 +153,7 @@ glabel sceCdLayerSearchFile
     /* 41CDDC 0051CC5C 0020023C */   lui       $v0, (0x20000020 >> 16)
   .L0051CC60:
     /* 41CDE0 0051CC60 A877C48E */  lw         $a0, %lo(D_006277A8)($s6)
-    /* 41CDE4 0051CC64 30EE140C */  jal        func_0053B8C0
+    /* 41CDE4 0051CC64 30EE140C */  jal        SignalSema
     /* 41CDE8 0051CC68 00000000 */   nop
     /* 41CDEC 0051CC6C 2F000010 */  b          .L0051CD2C
     /* 41CDF0 0051CC70 2D100000 */   daddu     $v0, $zero, $zero
@@ -202,7 +202,7 @@ glabel sceCdLayerSearchFile
     /* 41CE94 0051CD14 00ABC227 */  addiu      $v0, $fp, %lo(D_0086AB00)
     /* 41CE98 0051CD18 25104300 */  or         $v0, $v0, $v1
     /* 41CE9C 0051CD1C A877C48E */  lw         $a0, %lo(D_006277A8)($s6)
-    /* 41CEA0 0051CD20 30EE140C */  jal        func_0053B8C0
+    /* 41CEA0 0051CD20 30EE140C */  jal        SignalSema
     /* 41CEA4 0051CD24 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 41CEA8 0051CD28 2D100002 */  daddu      $v0, $s0, $zero
   .L0051CD2C:

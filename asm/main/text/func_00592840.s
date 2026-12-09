@@ -26,7 +26,7 @@ glabel func_00592840
     /* 4929F4 00592874 D81981C7 */  lwc1       $f1, %gp_rel(m_PauseTime__14CLoadingScreen)($gp)
     /* 4929F8 00592878 01000246 */  sub.s      $f0, $f0, $f2
     /* 4929FC 0059287C 00080046 */  add.s      $f0, $f1, $f0
-    /* 492A00 00592880 30EE140C */  jal        func_0053B8C0
+    /* 492A00 00592880 30EE140C */  jal        SignalSema
     /* 492A04 00592884 D81980E7 */   swc1      $f0, %gp_rel(m_PauseTime__14CLoadingScreen)($gp)
   .L00592888:
     /* 492A08 00592888 0000BFDF */  ld         $ra, 0x0($sp)

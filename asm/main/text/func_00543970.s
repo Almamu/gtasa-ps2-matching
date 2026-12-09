@@ -84,7 +84,7 @@ glabel sceReadlink
     /* 443BF4 00543A74 1400A2AF */  sw         $v0, 0x14($sp)
     /* 443BF8 00543A78 1000A427 */  addiu      $a0, $sp, 0x10
     /* 443BFC 00543A7C 2400A3AF */  sw         $v1, 0x24($sp)
-    /* 443C00 00543A80 28EE140C */  jal        func_0053B8A0
+    /* 443C00 00543A80 28EE140C */  jal        CreateSema
     /* 443C04 00543A84 1800A0AF */   sw        $zero, 0x18($sp)
     /* 443C08 00543A88 2D884000 */  daddu      $s1, $v0, $zero
     /* 443C0C 00543A8C 040053AE */  sw         $s3, 0x4($s2)
@@ -121,7 +121,7 @@ glabel sceReadlink
     /* 443C84 00543B04 06000010 */  b          .L00543B20
     /* 443C88 00543B08 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00543B0C:
-    /* 443C8C 00543B0C 38EE140C */  jal        func_0053B8E0
+    /* 443C8C 00543B0C 38EE140C */  jal        WaitSema
     /* 443C90 00543B10 2D202002 */   daddu     $a0, $s1, $zero
     /* 443C94 00543B14 2CEE140C */  jal        func_0053B8B0
     /* 443C98 00543B18 2D202002 */   daddu     $a0, $s1, $zero

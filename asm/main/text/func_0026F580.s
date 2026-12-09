@@ -42,7 +42,7 @@ glabel func_0026F580
     /* 16F768 0026F5E8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 16F76C 0026F5EC DC0885A3 */  sb         $a1, %gp_rel(D_0066BACC)($gp)
     /* 16F770 0026F5F0 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 16F774 0026F5F4 B0B482AF */  sw         $v0, %gp_rel(D_006666A0)($gp)
+    /* 16F774 0026F5F4 B0B482AF */  sw         $v0, %gp_rel(ms_lowLodDistScale__9CRenderer)($gp)
     /* 16F778 0026F5F8 4C90090C */  jal        FindPlayerPed__Fi
     /* 16F77C 0026F5FC C40880A3 */   sb        $zero, %gp_rel(D_0066BAB4)($gp)
     /* 16F780 0026F600 2D804000 */  daddu      $s0, $v0, $zero
@@ -138,14 +138,14 @@ glabel func_0026F580
     /* 16F8C8 0026F748 01000146 */  sub.s      $f0, $f0, $f1
     /* 16F8CC 0026F74C 02000246 */  mul.s      $f0, $f0, $f2
     /* 16F8D0 0026F750 00080046 */  add.s      $f0, $f1, $f0
-    /* 16F8D4 0026F754 B0B480E7 */  swc1       $f0, %gp_rel(D_006666A0)($gp)
+    /* 16F8D4 0026F754 B0B480E7 */  swc1       $f0, %gp_rel(ms_lowLodDistScale__9CRenderer)($gp)
   .L0026F758:
     /* 16F8D8 0026F758 7000013C */  lui        $at, %hi(D_0070695C)
     /* 16F8DC 0026F75C 5C6921C4 */  lwc1       $f1, %lo(D_0070695C)($at)
-    /* 16F8E0 0026F760 B0B480C7 */  lwc1       $f0, %gp_rel(D_006666A0)($gp)
+    /* 16F8E0 0026F760 B0B480C7 */  lwc1       $f0, %gp_rel(ms_lowLodDistScale__9CRenderer)($gp)
     /* 16F8E4 0026F764 02000146 */  mul.s      $f0, $f0, $f1
     /* 16F8E8 0026F768 6CE70B0C */  jal        func_002F9DB0
-    /* 16F8EC 0026F76C B0B480E7 */   swc1      $f0, %gp_rel(D_006666A0)($gp)
+    /* 16F8EC 0026F76C B0B480E7 */   swc1      $f0, %gp_rel(ms_lowLodDistScale__9CRenderer)($gp)
     /* 16F8F0 0026F770 90C50E0C */  jal        func_003B1640
     /* 16F8F4 0026F774 00000000 */   nop
     /* 16F8F8 0026F778 7000043C */  lui        $a0, %hi(ms_aVisibleEntityPtrs__9CRenderer)
@@ -161,7 +161,7 @@ glabel func_0026F580
     /* 16F920 0026F7A0 7000013C */  lui        $at, %hi(D_006FE644)
     /* 16F924 0026F7A4 B00880AF */  sw         $zero, %gp_rel(ms_nNoOfVisibleEntities__9CRenderer)($gp)
     /* 16F928 0026F7A8 44E6228C */  lw         $v0, %lo(D_006FE644)($at)
-    /* 16F92C 0026F7AC B40880AF */  sw         $zero, %gp_rel(D_0066BAA4)($gp)
+    /* 16F92C 0026F7AC B40880AF */  sw         $zero, %gp_rel(ms_nNoOfVisibleLods__9CRenderer)($gp)
     /* 16F930 0026F7B0 03004010 */  beqz       $v0, .L0026F7C0
     /* 16F934 0026F7B4 B80880AF */   sw        $zero, %gp_rel(D_0066BAA8)($gp)
     /* 16F938 0026F7B8 03000010 */  b          .L0026F7C8

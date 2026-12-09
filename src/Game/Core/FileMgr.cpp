@@ -7,6 +7,25 @@
 // InitUserDirectories, the PC's own, which isn't on Android
 #include "../win/osw.h"
 
+// libcdvd's (libcdvd.h)
+struct sceCdlFILE
+{
+    unsigned int lsn;
+    unsigned int size;
+    char name[16];
+    unsigned char date[8];
+    unsigned int flag;
+};
+extern "C" int sceCdInit(int init_mode);
+extern "C" int sceCdMmode(int media);
+extern "C" int sceCdReadDvdDualInfo(int *on_dual, unsigned int *layer1_start);
+extern "C" int sceCdDiskReady(int mode);
+extern "C" int sceCdStandby(void);
+extern "C" int sceCdSync(int mode);
+// real name unknown (invented): the PS2's search of the disc's file table by name, which CFileMgr::GetCdFile calls
+// in place of sceCdSearchFile (112210, ahead of chdir)
+int CdSearchFileTable(sceCdlFILE *pFile, const char *pFilename);
+
 #define FILE_HANDLE(fp) ((s_native)(fp))
 #define HANDLE_FILE(id) ((FILE *)(id))
 
@@ -14,13 +33,13 @@
 // precompiled header means defined ahead of them (b71b60, b71b64)
 uint32 CFileMgr::ms_layerStart;
 int32 CFileMgr::ms_dualLayer;
-char CFileMgr::ms_rootDirName[FILEMGR_DIR_NAME_SIZE];
+char CFileMgr::ms_rootDirName[FILEMGR_DIR_NAME_SIZE] = "\\";  // the PS2's is set (5f9cb0)
 char CFileMgr::ms_dirName[FILEMGR_DIR_NAME_SIZE];
 
+// the PS2's root is "\\" from the start (233000)
 void CFileMgr::Initialise()
 {
-    getcwd(ms_rootDirName, FILEMGR_DIR_NAME_SIZE);
-    strcat(ms_rootDirName, "\\");
+    chdir(ms_rootDirName);
 }
 
 void CFileMgr::ChangeDir(const char *pDirName)
@@ -142,12 +161,19 @@ int32 CFileMgr::Tell(s_native id)
     return RwOsGetFileInterface()->rwftell(HANDLE_FILE(id));
 }
 
+// the PS2's (2333a0, 2333d0)
 void CFileMgr::InitCdSystem()
 {
+    sceCdInit(0);  // SCECdINIT
+    sceCdMmode(2);  // SCECdMmodeDvd
+    sceCdReadDvdDualInfo(&ms_dualLayer, &ms_layerStart);
 }
 
 void CFileMgr::InitCd()
 {
+    sceCdDiskReady(0);
+    sceCdStandby();
+    sceCdSync(0);
 }
 
 int CFileMgr::GetErrorReadWrite(s_native FileHandle)
@@ -165,8 +191,18 @@ const char *CFileMgr::GetCdErrorString(int32 err)
     return NULL;
 }
 
+// the PS2's (233400)
 bool CFileMgr::GetCdFile(const char *pFilename, uint32 &posn, uint32 &size)
 {
+    sceCdlFILE file;
+
+    if (CdSearchFileTable(&file, pFilename))
+    {
+        posn = file.lsn;
+        size = file.size;
+        return true;
+    }
+
     return false;
 }
 
