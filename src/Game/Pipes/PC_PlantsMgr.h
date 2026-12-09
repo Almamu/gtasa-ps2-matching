@@ -39,16 +39,18 @@ class CAtomicModelInfo;
 class CEntity;
 class CPlantLocTri;
 
+// The PS2's (0x54 bytes, CGrassRenderer::AddTriPlant's copy at 0x48C880 and CPlantMgr::Render's at 0x489470) has no
+// center and no texture_ptr, and a pair of floats after scale (AddTriPlant copies them as it does scale), which Render
+// fills from the PS2 plant data's 8 and 0xC
 struct PPTriPlant
 {
     CVector V1;
     CVector V2;
     CVector V3;
-    CVector center;
     uint16 model_id;
     uint16 num_plants;
     RwV2d scale;
-    RwTexture *texture_ptr;
+    RwV2d PS2Unknown;  // PS2 only, real name unknown
     RwRGBA color;
     uint8 intensity;
     uint8 intensity_var;

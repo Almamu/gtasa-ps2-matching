@@ -47,7 +47,7 @@ enum
 };
 
 // the plants CPPTriPlantBuffer holds before it draws them (name ours, not the original's (unconfirmed))
-#define PPTRIPLANT_BUFFER_SIZE 32
+#define PPTRIPLANT_BUFFER_SIZE 48  // the PS2's (PC: 32): CPPTriPlantBuffer::GetPPTriPlantPtr (0x48CB10) tests 49
 // CPPTriPlantBuffer's model sets, one per PPPLANTBUF_MODEL_SET. Real name unknown: Android has the literal
 #define NUM_PPPLANTBUF_MODEL_SETS 4  // real name unknown
 // CGrassRenderer's alpha distances: m_farDist's start value, the ones CPlantMgr::Initialise sets, and the distance past

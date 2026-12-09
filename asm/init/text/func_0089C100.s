@@ -145,19 +145,19 @@ glabel func_0089C100
   .L0089C300:
     /* E980 0089C300 8400013C */  lui        $at, (0x846B00 >> 16)
     /* E984 0089C304 006B258C */  lw         $a1, (0x846B00 & 0xFFFF)($at)
-    /* E988 0089C308 7032120C */  jal        func_0048C9C0
+    /* E988 0089C308 7032120C */  jal        SetPlantModelsTab__14CGrassRendererFUiPP8RpAtomic
     /* E98C 0089C30C 2D200000 */   daddu     $a0, $zero, $zero
     /* E990 0089C310 8400013C */  lui        $at, (0x846B04 >> 16)
     /* E994 0089C314 046B258C */  lw         $a1, (0x846B04 & 0xFFFF)($at)
-    /* E998 0089C318 7032120C */  jal        func_0048C9C0
+    /* E998 0089C318 7032120C */  jal        SetPlantModelsTab__14CGrassRendererFUiPP8RpAtomic
     /* E99C 0089C31C 01000424 */   addiu     $a0, $zero, 0x1
     /* E9A0 0089C320 8400013C */  lui        $at, (0x846B0C >> 16)
     /* E9A4 0089C324 0C6B258C */  lw         $a1, (0x846B0C & 0xFFFF)($at)
-    /* E9A8 0089C328 7032120C */  jal        func_0048C9C0
+    /* E9A8 0089C328 7032120C */  jal        SetPlantModelsTab__14CGrassRendererFUiPP8RpAtomic
     /* E9AC 0089C32C 02000424 */   addiu     $a0, $zero, 0x2
     /* E9B0 0089C330 8400013C */  lui        $at, (0x846B10 >> 16)
     /* E9B4 0089C334 106B258C */  lw         $a1, (0x846B10 & 0xFFFF)($at)
-    /* E9B8 0089C338 7032120C */  jal        func_0048C9C0
+    /* E9B8 0089C338 7032120C */  jal        SetPlantModelsTab__14CGrassRendererFUiPP8RpAtomic
     /* E9BC 0089C33C 03000424 */   addiu     $a0, $zero, 0x3
     /* E9C0 0089C340 A040033C */  lui        $v1, (0x40A00000 >> 16)
     /* E9C4 0089C344 9C42023C */  lui        $v0, (0x429C0000 >> 16)

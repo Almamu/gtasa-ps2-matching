@@ -192,7 +192,7 @@ glabel Render__10C3dMarkersFv
     /* 1F7960 002F77E0 00000000 */   nop
     /* 1F7964 002F77E4 30CA0B0C */  jal        func_002F28C0
     /* 1F7968 002F77E8 00000000 */   nop
-    /* 1F796C 002F77EC A4AB0E0C */  jal        func_003AAE90
+    /* 1F796C 002F77EC A4AB0E0C */  jal        FlagPipelineLightsChanged__Fv
     /* 1F7970 002F77F0 00000000 */   nop
     /* 1F7974 002F77F4 3000BFDF */  ld         $ra, 0x30($sp)
     /* 1F7978 002F77F8 2000B27B */  lq         $s2, 0x20($sp)

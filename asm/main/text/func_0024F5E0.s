@@ -142,7 +142,7 @@ glabel func_0024F5E0
     /* 14F948 0024F7C8 1400858E */  lw         $a1, 0x14($s4)
     /* 14F94C 0024F7CC D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* 14F950 0024F7D0 8000A427 */   addiu     $a0, $sp, 0x80
-    /* 14F954 0024F7D4 CC33090C */  jal        func_0024CF30
+    /* 14F954 0024F7D4 CC33090C */  jal        ApplySpeed__9CPhysicalFv
     /* 14F958 0024F7D8 2D208002 */   daddu     $a0, $s4, $zero
     /* 14F95C 0024F7DC 003E040C */  jal        Reorthogonalise__7CMatrixFv
     /* 14F960 0024F7E0 1400848E */   lw        $a0, 0x14($s4)

@@ -54,7 +54,7 @@ glabel func_0018E420
     /* 8E63C 0018E4BC 280080A2 */  sb         $zero, 0x28($s4)
     /* 8E640 0018E4C0 290080A2 */  sb         $zero, 0x29($s4)
     /* 8E644 0018E4C4 2A0080A2 */  sb         $zero, 0x2A($s4)
-    /* 8E648 0018E4C8 A01A0F0C */  jal        func_003C6A80
+    /* 8E648 0018E4C8 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 8E64C 0018E4CC 2B0080A2 */   sb        $zero, 0x2B($s4)
     /* 8E650 0018E4D0 245E0F0C */  jal        func_003D7890
     /* 8E654 0018E4D4 2D200000 */   daddu     $a0, $zero, $zero
@@ -258,7 +258,7 @@ glabel func_0018E420
     /* 8E91C 0018E79C E845150C */  jal        strcpy
     /* 8E920 0018E7A0 509E8527 */   addiu     $a1, $gp, %gp_rel(D_00665040)
     /* 8E924 0018E7A4 01000224 */  addiu      $v0, $zero, 0x1
-    /* 8E928 0018E7A8 E41A0F0C */  jal        func_003C6B90
+    /* 8E928 0018E7A8 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 8E92C 0018E7AC 230082A2 */   sb        $v0, 0x23($s4)
   .L0018E7B0:
     /* 8E930 0018E7B0 7000BFDF */  ld         $ra, 0x70($sp)

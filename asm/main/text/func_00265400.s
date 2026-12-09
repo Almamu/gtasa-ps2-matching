@@ -38,7 +38,7 @@ glabel func_00265400
     /* 1655E4 00265464 43100146 */  div.s      $f1, $f2, $f1
     /* 1655E8 00265468 00000146 */  add.s      $f0, $f0, $f1
     /* 1655EC 0026546C 040040E6 */  swc1       $f0, 0x4($s2)
-    /* 1655F0 00265470 C8078293 */  lbu        $v0, %gp_rel(D_0066B9B8)($gp)
+    /* 1655F0 00265470 C8078293 */  lbu        $v0, %gp_rel(bInvertLook4Pad__4CPad)($gp)
     /* 1655F4 00265474 12004010 */  beqz       $v0, .L002654C0
     /* 1655F8 00265478 00000000 */   nop
     /* 1655FC 0026547C 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
@@ -269,7 +269,7 @@ glabel func_00265400
     /* 165960 002657E0 FE1F0500 */  dsrl32     $v1, $a1, 31
     /* 165964 002657E4 0000ABFF */  sd         $t3, 0x0($sp)
     /* 165968 002657E8 0000058E */  lw         $a1, 0x0($s0)
-    /* 16596C 002657EC B8D1040C */  jal        func_001346E0
+    /* 16596C 002657EC B8D1040C */  jal        FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVectorbb
     /* 165970 002657F0 2B880300 */   sltu      $s1, $zero, $v1
     /* 165974 002657F4 0000068E */  lw         $a2, 0x0($s0)
     /* 165978 002657F8 01002332 */  andi       $v1, $s1, 0x1

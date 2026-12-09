@@ -90,7 +90,7 @@ glabel func_00158A10
     /* 58CC4 00158B44 9001A2E7 */  swc1       $f2, 0x190($sp)
     /* 58CC8 00158B48 1402A1E7 */  swc1       $f1, 0x214($sp)
     /* 58CCC 00158B4C 1002A0E7 */  swc1       $f0, 0x210($sp)
-    /* 58CD0 00158B50 B8D1040C */  jal        func_001346E0
+    /* 58CD0 00158B50 B8D1040C */  jal        FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVectorbb
     /* 58CD4 00158B54 0000A2FF */   sd        $v0, 0x0($sp)
     /* 58CD8 00158B58 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
     /* 58CDC 00158B5C 6801A727 */  addiu      $a3, $sp, 0x168

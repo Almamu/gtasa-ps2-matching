@@ -113,7 +113,7 @@ glabel FireInstantHitFromCar2__7CWeaponF7CVector7CVectorP8CVehicleP7CEntity
     /* 3B808 0013B688 04004014 */  bnez       $v0, .L0013B69C
     /* 3B80C 0013B68C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3B810 0013B690 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 3B814 0013B694 7CF8040C */  jal        func_0013E1F0
+    /* 3B814 0013B694 7CF8040C */  jal        nullsub_478__Fv
     /* 3B818 0013B698 0001A627 */   addiu     $a2, $sp, 0x100
   .L0013B69C:
     /* 3B81C 0013B69C 1C01A68F */  lw         $a2, 0x11C($sp)

@@ -16,7 +16,7 @@ glabel func_00424720
     /* 3248AC 0042472C 0C000424 */   addiu     $a0, $zero, 0xC
     /* 3248B0 00424730 03004010 */  beqz       $v0, .L00424740
     /* 3248B4 00424734 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3248B8 00424738 608C100C */  jal        func_00423180
+    /* 3248B8 00424738 608C100C */  jal        __ct__22CTaskComplexUseGogglesFv
     /* 3248BC 0042473C 00000000 */   nop
   .L00424740:
     /* 3248C0 00424740 0000BFDF */  ld         $ra, 0x0($sp)

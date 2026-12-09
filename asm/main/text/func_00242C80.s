@@ -96,7 +96,7 @@ glabel func_00242C80
     /* 142F44 00242DC4 00000000 */   nop
     /* 142F48 00242DC8 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 142F4C 00242DCC E8AF8427 */  addiu      $a0, $gp, %gp_rel(D_006661D8)
-    /* 142F50 00242DD0 A01A0F0C */  jal        func_003C6A80
+    /* 142F50 00242DD0 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 142F54 00242DD4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 142F58 00242DD8 04B0140C */  jal        Initialise__11CMenuSystemFv
     /* 142F5C 00242DDC 00000000 */   nop

@@ -19,7 +19,7 @@ dlabel __vt__22CTaskComplexWaitForBus
     /* 55F7B4 0065F634 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F7B8 0065F638 40EE4100 */ .word CreateNextSubTask__22CTaskComplexWaitForBusFP4CPed
     /* 55F7BC 0065F63C 10EE4100 */ .word func_0041EE10
-    /* 55F7C0 0065F640 70EF4100 */ .word func_0041EF70
+    /* 55F7C0 0065F640 70EF4100 */ .word ControlSubTask__22CTaskComplexWaitForBusFP4CPed
     /* 55F7C4 0065F644 00000000 */ .word 0x00000000
     /* 55F7C8 0065F648 00000000 */ .word 0x00000000
     /* 55F7CC 0065F64C 00000000 */ .word 0x00000000

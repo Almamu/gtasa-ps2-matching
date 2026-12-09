@@ -6203,14 +6203,15 @@ void CVehicle::FirePlaneGuns()
         {
         case MODEL_HUNTER:
         case MODEL_CARGOBOB:
+            iWeaponType = WEAPONTYPE_MINIGUN;
             bDualCannons = false;
             iShakeFreq = 160;
-            iWeaponType = WEAPONTYPE_MINIGUN;
             break;
+        // RC Baron after the Mavericks: the PS2 compares 464 before 497 and 487 (0x17A7C8)
         case MODEL_SEASPAR:  // Sea Sparrow
-        case MODEL_RCBARON:  // RC Baron
         case MODEL_MAVERICK:
         case MODEL_POLMAV:  // Police Maverick
+        case MODEL_RCBARON:  // RC Baron
             iWeaponType = WEAPONTYPE_M4;
             bDualCannons = false;
             iShakeFreq = 92;
@@ -6225,9 +6226,9 @@ void CVehicle::FirePlaneGuns()
             break;
         case MODEL_HYDRA:
         case MODEL_TORNADO:
+            iWeaponType = WEAPONTYPE_MINIGUN;
             bDualCannons = true;
             iShakeFreq = 128;
-            iWeaponType = WEAPONTYPE_MINIGUN;
             break;
         default:
             return;

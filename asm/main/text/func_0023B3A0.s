@@ -103,11 +103,11 @@ glabel func_0023B3A0
     /* 13B670 0023B4F0 2E000010 */  b          .L0023B5AC
     /* 13B674 0023B4F4 00000000 */   nop
   .L0023B4F8:
-    /* 13B678 0023B4F8 C8078393 */  lbu        $v1, %gp_rel(D_0066B9B8)($gp)
+    /* 13B678 0023B4F8 C8078393 */  lbu        $v1, %gp_rel(bInvertLook4Pad__4CPad)($gp)
     /* 13B67C 0023B4FC 2B180300 */  sltu       $v1, $zero, $v1
     /* 13B680 0023B500 01006338 */  xori       $v1, $v1, 0x1
     /* 13B684 0023B504 29000010 */  b          .L0023B5AC
-    /* 13B688 0023B508 C80783A3 */   sb        $v1, %gp_rel(D_0066B9B8)($gp)
+    /* 13B688 0023B508 C80783A3 */   sb        $v1, %gp_rel(bInvertLook4Pad__4CPad)($gp)
   .L0023B50C:
     /* 13B68C 0023B50C 35000392 */  lbu        $v1, 0x35($s0)
     /* 13B690 0023B510 2B180300 */  sltu       $v1, $zero, $v1

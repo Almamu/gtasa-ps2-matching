@@ -329,7 +329,7 @@ glabel func_00257AF0
     /* 158148 00257FC8 02180046 */  mul.s      $f0, $f3, $f0
     /* 15814C 00257FCC 5801A2E7 */  swc1       $f2, 0x158($sp)
     /* 158150 00257FD0 5401A1E7 */  swc1       $f1, 0x154($sp)
-    /* 158154 00257FD4 EC37090C */  jal        func_0024DFB0
+    /* 158154 00257FD4 EC37090C */  jal        ApplyFrictionForce__9CPhysicalF7CVector7CVector
     /* 158158 00257FD8 5001A0E7 */   swc1      $f0, 0x150($sp)
     /* 15815C 00257FDC CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
     /* 158160 00257FE0 CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)

@@ -68,18 +68,18 @@ glabel func_00238320
     /* 13857C 002383FC 1C01A0AF */   sw        $zero, 0x11C($sp)
     /* 138580 00238400 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 138584 00238404 D0A78427 */  addiu      $a0, $gp, %gp_rel(D_006659C0)
-    /* 138588 00238408 A01A0F0C */  jal        func_003C6A80
+    /* 138588 00238408 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 13858C 0023840C 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 138590 00238410 086C0D0C */  jal        func_0035B020
     /* 138594 00238414 00000000 */   nop
     /* 138598 00238418 2D204000 */  daddu      $a0, $v0, $zero
     /* 13859C 0023841C D088220C */  jal        func_8A2340
     /* 1385A0 00238420 2D288002 */   daddu     $a1, $s4, $zero
-    /* 1385A4 00238424 E41A0F0C */  jal        func_003C6B90
+    /* 1385A4 00238424 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 1385A8 00238428 00000000 */   nop
     /* 1385AC 0023842C 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 1385B0 00238430 D8A78427 */  addiu      $a0, $gp, %gp_rel(D_006659C8)
-    /* 1385B4 00238434 A01A0F0C */  jal        func_003C6A80
+    /* 1385B4 00238434 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 1385B8 00238438 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 1385BC 0023843C 5801A427 */  addiu      $a0, $sp, 0x158
     /* 1385C0 00238440 2D280000 */  daddu      $a1, $zero, $zero

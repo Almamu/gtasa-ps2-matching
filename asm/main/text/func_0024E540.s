@@ -375,7 +375,7 @@ glabel func_0024E540
     /* 14EC1C 0024EA9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 14EC20 0024EAA0 00A00046 */  add.s      $f0, $f20, $f0
     /* 14EC24 0024EAA4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 14EC28 0024EAA8 CC33090C */  jal        func_0024CF30
+    /* 14EC28 0024EAA8 CC33090C */  jal        ApplySpeed__9CPhysicalFv
     /* 14EC2C 0024EAAC 380020E6 */   swc1      $f0, 0x38($s1)
     /* 14EC30 0024EAB0 003E040C */  jal        Reorthogonalise__7CMatrixFv
     /* 14EC34 0024EAB4 1400048E */   lw        $a0, 0x14($s0)
@@ -432,7 +432,7 @@ glabel func_0024E540
     /* 14ECF4 0024EB74 8F01A293 */  lbu        $v0, 0x18F($sp)
     /* 14ECF8 0024EB78 5B004010 */  beqz       $v0, .L0024ECE8
     /* 14ECFC 0024EB7C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 14ED00 0024EB80 CC33090C */  jal        func_0024CF30
+    /* 14ED00 0024EB80 CC33090C */  jal        ApplySpeed__9CPhysicalFv
     /* 14ED04 0024EB84 00000000 */   nop
     /* 14ED08 0024EB88 003E040C */  jal        Reorthogonalise__7CMatrixFv
     /* 14ED0C 0024EB8C 1400048E */   lw        $a0, 0x14($s0)
@@ -542,7 +542,7 @@ glabel func_0024E540
   .L0024ED1C:
     /* 14EE9C 0024ED1C 02001546 */  mul.s      $f0, $f0, $f21
     /* 14EEA0 0024ED20 2D200002 */  daddu      $a0, $s0, $zero
-    /* 14EEA4 0024ED24 CC33090C */  jal        func_0024CF30
+    /* 14EEA4 0024ED24 CC33090C */  jal        ApplySpeed__9CPhysicalFv
     /* 14EEA8 0024ED28 400980E7 */   swc1      $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14EEAC 0024ED2C 803C090C */  jal        CheckCollision__9CPhysicalFv
     /* 14EEB0 0024ED30 2D200002 */   daddu     $a0, $s0, $zero
@@ -681,7 +681,7 @@ glabel func_0024E540
     /* 14F090 0024EF10 2A106200 */  slt        $v0, $v1, $v0
     /* 14F094 0024EF14 76FF4014 */  bnez       $v0, .L0024ECF0
     /* 14F098 0024EF18 2D200002 */   daddu     $a0, $s0, $zero
-    /* 14F09C 0024EF1C CC33090C */  jal        func_0024CF30
+    /* 14F09C 0024EF1C CC33090C */  jal        ApplySpeed__9CPhysicalFv
     /* 14F0A0 0024EF20 00000000 */   nop
     /* 14F0A4 0024EF24 003E040C */  jal        Reorthogonalise__7CMatrixFv
     /* 14F0A8 0024EF28 1400048E */   lw        $a0, 0x14($s0)

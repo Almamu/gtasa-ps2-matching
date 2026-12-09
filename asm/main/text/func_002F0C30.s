@@ -149,7 +149,7 @@ glabel func_002F0C30
     /* 1F0FA8 002F0E28 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 1F0FAC 002F0E2C 09F84000 */  jalr       $v0
     /* 1F0FB0 002F0E30 02000524 */   addiu     $a1, $zero, 0x2
-    /* 1F0FB4 002F0E34 A8130F0C */  jal        func_003C4EA0
+    /* 1F0FB4 002F0E34 A8130F0C */  jal        InitPS2SpriteBuffer__Fv
     /* 1F0FB8 002F0E38 00000000 */   nop
     /* 1F0FBC 002F0E3C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1F0FC0 002F0E40 B48F090C */  jal        FindPlayerVehicle__Fib

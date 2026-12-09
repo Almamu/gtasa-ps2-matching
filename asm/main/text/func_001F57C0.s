@@ -378,7 +378,7 @@ glabel func_001F57C0
     /* F5ED0 001F5D50 00608244 */  mtc1       $v0, $f12
     /* F5ED4 001F5D54 2410E300 */  and        $v0, $a3, $v1
     /* F5ED8 001F5D58 25104600 */  or         $v0, $v0, $a2
-    /* F5EDC 001F5D5C F092090C */  jal        func_00264BC0
+    /* F5EDC 001F5D5C F092090C */  jal        MakePlayerSafe__11CPlayerInfoFbf
     /* F5EE0 001F5D60 1E0002A1 */   sb        $v0, 0x1E($t0)
     /* F5EE4 001F5D64 2D200000 */  daddu      $a0, $zero, $zero
     /* F5EE8 001F5D68 01000524 */  addiu      $a1, $zero, 0x1

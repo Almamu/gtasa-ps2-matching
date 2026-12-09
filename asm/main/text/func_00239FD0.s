@@ -24,7 +24,7 @@ glabel func_00239FD0
     /* 13A17C 00239FFC F501412C */  sltiu      $at, $v0, 0x1F5
     /* 13A180 0023A000 03002014 */  bnez       $at, .L0023A010
     /* 13A184 0023A004 00000000 */   nop
-    /* 13A188 0023A008 B423090C */  jal        func_00248ED0
+    /* 13A188 0023A008 B423090C */  jal        StopPadsShaking__4CPadFv
     /* 13A18C 0023A00C 00000000 */   nop
   .L0023A010:
     /* 13A190 0023A010 67000592 */  lbu        $a1, 0x67($s0)

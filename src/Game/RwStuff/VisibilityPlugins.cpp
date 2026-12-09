@@ -200,7 +200,7 @@ void CVisibilityPlugins::Shutdown()
     m_alphaEntityList.Shutdown();
     m_alphaUnderwaterEntityList.Shutdown();
     m_alphaReallyDrawLastList.Shutdown();
-    ms_weaponPedsForPC.Shutdown();
+    // no ms_weaponPedsForPC on the PS2 (0x290AB0)
 }
 
 void CVisibilityPlugins::RenderWeaponPedsForPC()
@@ -1218,15 +1218,15 @@ void CVisibilityPlugins::RenderReallyDrawLastObjects()
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
+    // the PS2's (0x292910) turns the fog off here and doesn't turn it off again after
+    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
 
+    FlagPipelineLightsChanged();  // PS2
     SetAmbientColours();
     DeActivateDirectional();
 
     RenderOrderedList(m_alphaReallyDrawLastList);
-
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
 }
 
 float CVisibilityPlugins::GetDistanceSquaredFromCamera(RwFrame *pFrame)

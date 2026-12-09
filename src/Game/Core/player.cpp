@@ -525,9 +525,22 @@ void CPlayerInfo::WorkOutEnergyFromHunger()
     static uint8 lastGameClockHours = CClock::GetGameClockHours();
     static uint8 time_start_muscle_dec = 0;
 
-    if (CPad::GetPad(0)->IsDisabled() || CMenuSystem::NumMenusInUse() || TheCamera.m_WideScreenOn ||
-        CCutsceneMgr::IsCutsceneRunning() || CGameLogic::IsCoopGameGoingOn() || pRemoteVehicle || pPed == NULL ||
-        pPed->m_pAttachToEntity)
+    // one if each on the PS2: every test returns straight to the end (0x264920)
+    if (CPad::GetPad(0)->IsDisabled())
+        return;
+    if (CMenuSystem::NumMenusInUse())
+        return;
+    if (TheCamera.m_WideScreenOn)
+        return;
+    if (CCutsceneMgr::IsCutsceneRunning())
+        return;
+    if (CGameLogic::IsCoopGameGoingOn())
+        return;
+    if (pRemoteVehicle)
+        return;
+    if (pPed == NULL)
+        return;
+    if (pPed->m_pAttachToEntity)
         return;
 
     // TimeLastEaten counts game hours since the player last ate
@@ -542,7 +555,8 @@ void CPlayerInfo::WorkOutEnergyFromHunger()
     {
         if (CClock::GetGameClockHours() != lastGameClockHours)
         {
-            pPed->Say(CONTEXT_GLOBAL_STOMACH_RUMBLE, 0, 1.0f, false, false, false);
+            if (pPed)  // tested again on the PS2 (0x264A1C)
+                pPed->Say(CONTEXT_GLOBAL_STOMACH_RUMBLE, 0, 1.0f, false, false, false);
             CPad::GetPad(0)->StartShake(400, 110, 0);
 
             if (!message_displayed)
@@ -627,7 +641,7 @@ void CPlayerInfo::MakePlayerSafe(bool bSafeState, float ExtinguishRange)
         CProjectileInfo::RemoveAllProjectiles();
         CWorld::SetAllCarsCanBeDamaged(false);
         CWorld::ExtinguishAllCarFiresInArea(GetPos(), ExtinguishRange);
-        CReplay::DisableReplays();
+        // no replays to disable on the PS2 (0x264BC0), nor to enable below
         pPed->ClearWeaponTarget();
     }
     else
@@ -644,7 +658,6 @@ void CPlayerInfo::MakePlayerSafe(bool bSafeState, float ExtinguishRange)
         pPed->SetPlayerCanBeDamaged(true);
 
         CWorld::SetAllCarsCanBeDamaged(true);
-        CReplay::EnableReplays();
     }
 }
 

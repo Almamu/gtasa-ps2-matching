@@ -22,14 +22,14 @@ dlabel D_0065BC30
     /* 55BDE0 0065BC60 30FC1800 */ .word func_0018FC30
     /* 55BDE4 0065BC64 40E52400 */ .word func_0024E540
     /* 55BDE8 0065BC68 E0F52400 */ .word func_0024F5E0
-    /* 55BDEC 0065BC6C 10FC2400 */ .word func_0024FC10
+    /* 55BDEC 0065BC6C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55BDF0 0065BC70 20CB1900 */ .word Teleport__4CPedF7CVectorUc
     /* 55BDF4 0065BC74 D0C01900 */ .word func_0019C0D0
     /* 55BDF8 0065BC78 20C51900 */ .word func_0019C520
     /* 55BDFC 0065BC7C 10A71900 */ .word PreRender__4CPedFv
     /* 55BE00 0065BC80 90B91900 */ .word func_0019B990
     /* 55BE04 0065BC84 40062700 */ .word func_00270640
-    /* 55BE08 0065BC88 80072700 */ .word func_00270780
+    /* 55BE08 0065BC88 80072700 */ .word RemoveLighting__4CPedFb
     /* 55BE0C 0065BC8C C0D21900 */ .word FlagToDestroyWhenNextProcessed__4CPedFv
     /* 55BE10 0065BC90 B0581900 */ .word func_001958B0
     /* 55BE14 0065BC94 E0291900 */ .word SetMoveAnim__4CPedFv

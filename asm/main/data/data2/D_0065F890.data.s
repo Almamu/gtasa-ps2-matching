@@ -19,7 +19,7 @@ dlabel __vt__42CTaskComplexCrossRoadLookAndAchieveHeading
     /* 55FA34 0065F8B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FA38 0065F8B8 10CE4100 */ .word CreateNextSubTask__42CTaskComplexCrossRoadLookAndAchieveHeadingFP4CPed
     /* 55FA3C 0065F8BC A0CE4100 */ .word CreateFirstSubTask__42CTaskComplexCrossRoadLookAndAchieveHeadingFP4CPed
-    /* 55FA40 0065F8C0 B0CE4100 */ .word func_0041CEB0
+    /* 55FA40 0065F8C0 B0CE4100 */ .word ControlSubTask__42CTaskComplexCrossRoadLookAndAchieveHeadingFP4CPed
     /* 55FA44 0065F8C4 00000000 */ .word 0x00000000
     /* 55FA48 0065F8C8 00000000 */ .word 0x00000000
     /* 55FA4C 0065F8CC 00000000 */ .word 0x00000000

@@ -390,7 +390,7 @@ void CWaterLevel::FixVertexOnToLine(CWaterVertex *pVertex, CWaterVertex *pLineVe
 
 void CWaterLevel::FillQuadsAndTrianglesList()
 {
-    float CoorsXMin, CoorsXMax, CoorsYMin, CoorsYMax;
+    float CoorsXMin, CoorsYMin, CoorsXMax, CoorsYMax;  // in this order on the PS2 (0x17F8E0's registers)
 
     for (Int32 BlockX = 0; BlockX < NUM_WATER_BLOCKS_X; BlockX++)
     {

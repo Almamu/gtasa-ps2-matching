@@ -389,7 +389,7 @@ glabel func_003FADE0
     /* 2FB4BC 003FB33C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FB4C0 003FB340 04008010 */  beqz       $a0, .L003FB354
     /* 2FB4C4 003FB344 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2FB4C8 003FB348 8052100C */  jal        func_00414A00
+    /* 2FB4C8 003FB348 8052100C */  jal        __ct__20CTaskComplexRoadRageFP4CPed
     /* 2FB4CC 003FB34C 00000000 */   nop
     /* 2FB4D0 003FB350 2D204000 */  daddu      $a0, $v0, $zero
   .L003FB354:
@@ -403,7 +403,7 @@ glabel func_003FADE0
     /* 2FB4EC 003FB36C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FB4F0 003FB370 04008010 */  beqz       $a0, .L003FB384
     /* 2FB4F4 003FB374 00000000 */   nop
-    /* 2FB4F8 003FB378 8052100C */  jal        func_00414A00
+    /* 2FB4F8 003FB378 8052100C */  jal        __ct__20CTaskComplexRoadRageFP4CPed
     /* 2FB4FC 003FB37C 6804058E */   lw        $a1, 0x468($s0)
     /* 2FB500 003FB380 2D204000 */  daddu      $a0, $v0, $zero
   .L003FB384:

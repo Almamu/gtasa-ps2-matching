@@ -367,7 +367,7 @@ void CPhysical::ApplyForce(CVector vecForce, CVector vecOffset, bool bValidTorqu
         CVector vecCOM(0.0f, 0.0f, 0.0f);
         float fTurnMass = m_fTurnMass;
         if (m_nPhysicalFlags.bHangingPhysics)
-            fTurnMass += m_vecCOM.z * m_fMass * m_vecCOM.z * 0.5f;
+            fTurnMass += 0.5f * m_fMass * m_vecCOM.z * m_vecCOM.z;  // in this order on the PS2 (0x24C8B0, 0x24DFB0)
         else
             vecCOM = Multiply3x3(GetMatrix(), m_vecCOM);
 
@@ -506,7 +506,7 @@ void CPhysical::ApplyFrictionForce(CVector vecForce, CVector vecOffset)
         CVector vecCOM(0.0f, 0.0f, 0.0f);
         float fTurnMass = m_fTurnMass;
         if (m_nPhysicalFlags.bHangingPhysics)
-            fTurnMass += m_vecCOM.z * m_fMass * m_vecCOM.z * 0.5f;
+            fTurnMass += 0.5f * m_fMass * m_vecCOM.z * m_vecCOM.z;
         else
             vecCOM = Multiply3x3(GetMatrix(), m_vecCOM);
 
@@ -4391,8 +4391,9 @@ bool CPhysical::TestCollision(bool bApplySpeed)
     CMatrix matOld(GetMatrix());
     bool bUsesCollision = GetUsesCollision();
     SetUsesCollision(false);
-    m_nPhysicalFlags.bSkipLineCol = true;
+    // bForceHitReturnFalse first on the PS2 (0x24FC10), here and below
     m_nPhysicalFlags.bForceHitReturnFalse = true;
+    m_nPhysicalFlags.bSkipLineCol = true;
 
     bool bTestForBlockedPositions = false;
     if (GetIsTypePed() && ((CPed *)this)->m_nPedFlags.bTestForBlockedPositions)
@@ -4407,8 +4408,8 @@ bool CPhysical::TestCollision(bool bApplySpeed)
     bool bResult = CheckCollision();
 
     SetUsesCollision(bUsesCollision);
-    m_nPhysicalFlags.bSkipLineCol = false;
     m_nPhysicalFlags.bForceHitReturnFalse = false;
+    m_nPhysicalFlags.bSkipLineCol = false;
     GetMatrix() = matOld;
 
     if (bTestForBlockedPositions)

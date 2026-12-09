@@ -724,7 +724,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 364870 004646F0 00000000 */   nop
     /* 364874 004646F4 04004010 */  beqz       $v0, .L00464708
     /* 364878 004646F8 2D284000 */   daddu     $a1, $v0, $zero
-    /* 36487C 004646FC 608C100C */  jal        func_00423180
+    /* 36487C 004646FC 608C100C */  jal        __ct__22CTaskComplexUseGogglesFv
     /* 364880 00464700 2D204000 */   daddu     $a0, $v0, $zero
     /* 364884 00464704 2D284000 */  daddu      $a1, $v0, $zero
   .L00464708:
@@ -1454,7 +1454,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 365304 00465184 00000000 */   nop
     /* 365308 00465188 0D004010 */  beqz       $v0, .L004651C0
     /* 36530C 0046518C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 365310 00465190 4437120C */  jal        func_0048DD10
+    /* 365310 00465190 4437120C */  jal        Porn__13CLocalisationFv
     /* 365314 00465194 00000000 */   nop
     /* 365318 00465198 13004014 */  bnez       $v0, .L004651E8
     /* 36531C 0046519C 00000000 */   nop

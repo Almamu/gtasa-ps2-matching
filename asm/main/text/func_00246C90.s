@@ -78,7 +78,7 @@ glabel func_00246C90
     /* 146F0C 00246D8C 2D280000 */  daddu      $a1, $zero, $zero
     /* 146F10 00246D90 048B120C */  jal        Render__14BreakManager_cFUc
     /* 146F14 00246D94 60CC8424 */   addiu     $a0, $a0, %lo(g_breakMan)
-    /* 146F18 00246D98 ECBE090C */  jal        func_0026FBB0
+    /* 146F18 00246D98 ECBE090C */  jal        RenderFadingInUnderwaterEntities__9CRendererFv
     /* 146F1C 00246D9C 00000000 */   nop
     /* 146F20 00246DA0 0B002016 */  bnez       $s1, .L00246DD0
     /* 146F24 00246DA4 00000000 */   nop
@@ -93,7 +93,7 @@ glabel func_00246C90
     /* 146F48 00246DC8 09F84000 */  jalr       $v0
     /* 146F4C 00246DCC 02000524 */   addiu     $a1, $zero, 0x2
   .L00246DD0:
-    /* 146F50 00246DD0 CCBE090C */  jal        func_0026FB30
+    /* 146F50 00246DD0 CCBE090C */  jal        RenderFadingInEntities__9CRendererFv
     /* 146F54 00246DD4 00000000 */   nop
     /* 146F58 00246DD8 440F8293 */  lbu        $v0, %gp_rel(D_0066C134)($gp)
     /* 146F5C 00246DDC 32004014 */  bnez       $v0, .L00246EA8

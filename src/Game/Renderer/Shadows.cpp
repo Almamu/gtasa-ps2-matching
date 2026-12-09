@@ -333,8 +333,8 @@ void CShadows::StoreShadowToBeRendered(UInt8 Type, RwTexture *pTexture, CVector 
         pStoredShadow->Green = Green;
         pStoredShadow->Blue = Blue;
         pStoredShadow->ShadowDepth = ShadowDepth;
+        pStoredShadow->OnWater = OnWater;  // before bIsPlayer on the PS2 (0x1141D0)
         pStoredShadow->bIsPlayer = bIsPlayer;
-        pStoredShadow->OnWater = OnWater;
         pStoredShadow->TextureScale = TextureScale;
         pStoredShadow->pRealTimeShadow = pRealTimeShadow;
         ShadowsStoredToBeRendered++;
@@ -2407,7 +2407,8 @@ void CShadows::AffectColourWithLighting(uint8 shadowType, uint8 lightingMult, ui
         polyLightingMult = 0.3f + polyLightingMult * 0.7f;
         colMult = MIN(dayNightLightingMult, polyLightingMult);
     }
-    *r = origR * colMult;
-    *g = origG * colMult;
-    *b = origB * colMult;
+    // the PS2's operand order (0x11CE50)
+    *r = colMult * origR;
+    *g = colMult * origG;
+    *b = colMult * origB;
 }

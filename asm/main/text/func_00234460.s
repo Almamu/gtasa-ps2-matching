@@ -1025,7 +1025,7 @@ glabel func_00234460
     /* 135474 002352F4 2A000010 */  b          .L002353A0
     /* 135478 002352F8 2DA04000 */   daddu     $s4, $v0, $zero
   .L002352FC:
-    /* 13547C 002352FC C8078293 */  lbu        $v0, %gp_rel(D_0066B9B8)($gp)
+    /* 13547C 002352FC C8078293 */  lbu        $v0, %gp_rel(bInvertLook4Pad__4CPad)($gp)
     /* 135480 00235300 07004014 */  bnez       $v0, .L00235320
     /* 135484 00235304 6A00043C */   lui       $a0, %hi(TheText)
     /* 135488 00235308 6A00043C */  lui        $a0, %hi(TheText)

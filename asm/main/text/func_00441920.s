@@ -45,7 +45,7 @@ glabel func_00441920
     /* 341B14 00441994 2D282002 */   daddu     $a1, $s1, $zero
     /* 341B18 00441998 3E004014 */  bnez       $v0, .L00441A94
     /* 341B1C 0044199C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 341B20 004419A0 44EE050C */  jal        func_0017B910
+    /* 341B20 004419A0 44EE050C */  jal        CanBeDriven__8CVehicleCFv
     /* 341B24 004419A4 00000000 */   nop
     /* 341B28 004419A8 3A004010 */  beqz       $v0, .L00441A94
     /* 341B2C 004419AC 2D202002 */   daddu     $a0, $s1, $zero

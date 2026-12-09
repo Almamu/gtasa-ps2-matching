@@ -252,7 +252,7 @@ glabel func_002F6D40
     /* 1F7258 002F70D8 01000524 */   addiu     $a1, $zero, 0x1
     /* 1F725C 002F70DC 00000000 */  nop
   .L002F70E0:
-    /* 1F7260 002F70E0 A4AB0E0C */  jal        func_003AAE90
+    /* 1F7260 002F70E0 A4AB0E0C */  jal        FlagPipelineLightsChanged__Fv
     /* 1F7264 002F70E4 00000000 */   nop
     /* 1F7268 002F70E8 4000248E */  lw         $a0, 0x40($s1)
     /* 1F726C 002F70EC 4800828C */  lw         $v0, 0x48($a0)

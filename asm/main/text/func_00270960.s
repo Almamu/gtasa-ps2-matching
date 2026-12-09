@@ -15,7 +15,7 @@ glabel func_00270960
     /* 170AE4 00270964 2000BFFF */  sd         $ra, 0x20($sp)
     /* 170AE8 00270968 1000B07F */  sq         $s0, 0x10($sp)
     /* 170AEC 0027096C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 170AF0 00270970 A4AB0E0C */  jal        func_003AAE90
+    /* 170AF0 00270970 A4AB0E0C */  jal        FlagPipelineLightsChanged__Fv
     /* 170AF4 00270974 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 170AF8 00270978 9446040C */  jal        ActivateDirectional__Fv
     /* 170AFC 0027097C 00000000 */   nop
@@ -53,7 +53,7 @@ glabel func_00270960
     /* 170B70 002709F0 000082E4 */  swc1       $f2, 0x0($a0)
     /* 170B74 002709F4 040081E4 */  swc1       $f1, 0x4($a0)
     /* 170B78 002709F8 080080E4 */  swc1       $f0, 0x8($a0)
-    /* 170B7C 002709FC 9C8F0A0C */  jal        func_002A3E70
+    /* 170B7C 002709FC 9C8F0A0C */  jal        GenerateLightsAffectingObject__12CPointLightsFPC7CVectorPfP7CEntity
     /* 170B80 00270A00 300100AE */   sw        $zero, 0x130($s0)
     /* 170B84 00270A04 2D200002 */  daddu      $a0, $s0, $zero
     /* 170B88 00270A08 01000524 */  addiu      $a1, $zero, 0x1
@@ -80,7 +80,7 @@ glabel func_00270960
     /* 170BDC 00270A5C 00A08944 */  mtc1       $t1, $f20
     /* 170BE0 00270A60 00000000 */  nop
     /* 170BE4 00270A64 06A30046 */  mov.s      $f12, $f20
-    /* 170BE8 00270A68 A446040C */  jal        func_00111A90
+    /* 170BE8 00270A68 A446040C */  jal        SetLightColoursForPedsCarsAndObjects__Ff
     /* 170BEC 00270A6C B0D394E7 */   swc1      $f20, %gp_rel(D_006685A0)($gp)
     /* 170BF0 00270A70 03000010 */  b          .L00270A80
     /* 170BF4 00270A74 01000264 */   daddiu    $v0, $zero, 0x1

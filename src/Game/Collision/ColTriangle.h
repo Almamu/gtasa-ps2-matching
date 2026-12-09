@@ -39,7 +39,7 @@ public:
 inline float CColTriangle::CalculateLighting(uint8 light, float Scale)
 {
     int32 day = light & COL_LIGHTING_DAY_MASK;
-    int32 night = light >> COL_LIGHTING_NIGHT_SHIFT;
+    int32 night = (light & 0xf0) >> COL_LIGHTING_NIGHT_SHIFT;  // masked first on the PS2 (CShadows::AffectColourWithLighting, 0x11CEC0)
     float fDay = day * Scale / COL_LIGHTING_MAX_LEVEL;
     float fNight = night * Scale / COL_LIGHTING_MAX_LEVEL;
     float dnBalance = CCustomBuildingDNPipeline::GetDNBalanceParam();

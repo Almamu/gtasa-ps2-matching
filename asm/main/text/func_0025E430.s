@@ -219,7 +219,7 @@ glabel PositionAttachedEntity__9CPhysicalFv
     /* 15E8D0 0025E750 0C012CC6 */  lwc1       $f12, 0x10C($s1)
     /* 15E8D4 0025E754 10012DC6 */  lwc1       $f13, 0x110($s1)
     /* 15E8D8 0025E758 14012EC6 */  lwc1       $f14, 0x114($s1)
-    /* 15E8DC 0025E75C 803D040C */  jal        func_0010F600
+    /* 15E8DC 0025E75C 803D040C */  jal        Rotate__7CMatrixFfff
     /* 15E8E0 0025E760 0001A427 */   addiu     $a0, $sp, 0x100
     /* 15E8E4 0025E764 4001A427 */  addiu      $a0, $sp, 0x140
     /* 15E8E8 0025E768 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix

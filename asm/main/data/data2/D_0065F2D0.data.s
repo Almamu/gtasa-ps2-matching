@@ -9,7 +9,7 @@ nonmatching __vt__24CTaskSimpleTriggerLookAt
 dlabel __vt__24CTaskSimpleTriggerLookAt
     /* 55F450 0065F2D0 00000000 */ .word 0x00000000
     /* 55F454 0065F2D4 00000000 */ .word 0x00000000
-    /* 55F458 0065F2D8 C0214200 */ .word func_004221C0
+    /* 55F458 0065F2D8 C0214200 */ .word __dt__24CTaskSimpleTriggerLookAtFv
     /* 55F45C 0065F2DC 40224200 */ .word Clone__24CTaskSimpleTriggerLookAtCFv
     /* 55F460 0065F2E0 90FA1F00 */ .word func_001FFA90
     /* 55F464 0065F2E4 A0FA1F00 */ .word func_001FFAA0

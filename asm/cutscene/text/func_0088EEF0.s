@@ -204,7 +204,7 @@ glabel func_0088EEF0
     /* 1834 0088F1B4 00608344 */  mtc1       $v1, $f12
     /* 1838 0088F1B8 2D280000 */  daddu      $a1, $zero, $zero
     /* 183C 0088F1BC 7FFFC330 */  andi       $v1, $a2, 0xFF7F
-    /* 1840 0088F1C0 F092090C */  jal        func_00264BC0
+    /* 1840 0088F1C0 F092090C */  jal        MakePlayerSafe__11CPlayerInfoFbf
     /* 1844 0088F1C4 6E0043A4 */   sh        $v1, 0x6E($v0)
     /* 1848 0088F1C8 30008527 */  addiu      $a1, $gp, %gp_rel(D_0066B220)
     /* 184C 0088F1CC B044150C */  jal        strcasecmp
@@ -252,7 +252,7 @@ glabel func_0088EEF0
     /* 18E8 0088F268 00000000 */   nop
     /* 18EC 0088F26C 48210B0C */  jal        LoadInitialWeapons__10CStreamingFv
     /* 18F0 0088F270 00000000 */   nop
-    /* 18F4 0088F274 18350B0C */  jal        func_002CD460
+    /* 18F4 0088F274 18350B0C */  jal        EmptyStreamingFunction0__Fv
     /* 18F8 0088F278 00000000 */   nop
     /* 18FC 0088F27C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1900 0088F280 4C90090C */  jal        FindPlayerPed__Fi

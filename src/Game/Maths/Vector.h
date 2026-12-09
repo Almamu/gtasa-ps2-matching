@@ -189,9 +189,23 @@ inline CVector &CVector::operator/=(float f)
 
 // The sum is in parentheses: VC10 gives the Steam exe's Magnitude callers (4619c0) only with them here and none
 // round MagnitudeSqr() in Magnitude, and cl 13 gives 1.0's with them too (docs/symptoms/2026-11-14-1034-*)
+// The PS2's is hand-written: the three loads into $f2-$f4 through a pointer to the vector, then mula/madda/madd
+// (CVehicle::CanBeDriven, 0x17B910; 570-odd functions have its `mula.s $f2, $f2`). The pointer is why a vector it's
+// asked of is kept in memory
 inline float CVector::MagnitudeSqr() const
 {
-    return (x * x + y * y + z * z);
+    float result;
+    const CVector *pThis = this;
+    asm
+    {
+        lwc1 $f2, 0(pThis)
+        lwc1 $f3, 4(pThis)
+        lwc1 $f4, 8(pThis)
+        mula.s $f2, $f2
+        madda.s $f3, $f3
+        madd.s result, $f4, $f4
+    }
+    return result;
 }
 
 CVector CrossProduct(const CVector &v1, const CVector &v2);

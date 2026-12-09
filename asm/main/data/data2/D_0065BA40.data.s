@@ -22,14 +22,14 @@ dlabel D_0065BA40
     /* 55BBF0 0065BA70 00E22400 */ .word func_0024E200
     /* 55BBF4 0065BA74 40E52400 */ .word func_0024E540
     /* 55BBF8 0065BA78 E0F52400 */ .word func_0024F5E0
-    /* 55BBFC 0065BA7C 10FC2400 */ .word func_0024FC10
+    /* 55BBFC 0065BA7C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55BC00 0065BA80 10EF1700 */ .word func_0017EF10
     /* 55BC04 0065BA84 10811600 */ .word func_00168110
     /* 55BC08 0065BA88 00871600 */ .word func_00168700
     /* 55BC0C 0065BA8C 007E1600 */ .word PreRender__8CVehicleFv
     /* 55BC10 0065BA90 507F1600 */ .word Render__8CVehicleFv
     /* 55BC14 0065BA94 D0072700 */ .word func_002707D0
-    /* 55BC18 0065BA98 10092700 */ .word func_00270910
+    /* 55BC18 0065BA98 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55BC1C 0065BA9C C0EA1500 */ .word func_0015EAC0
     /* 55BC20 0065BAA0 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
     /* 55BC24 0065BAA4 30221600 */ .word func_00162230

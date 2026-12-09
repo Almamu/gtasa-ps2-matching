@@ -125,7 +125,7 @@ RwBool CGrassRenderer::DrawTriPlants(PPTriPlant *triPlants, RwInt32 numTriPlants
         const CVector *v2 = &pCurrTriPlant->V2;
         const CVector *v3 = &pCurrTriPlant->V3;
 
-        CVector diff = pCurrTriPlant->center - m_vecCameraPos;
+        CVector diff = pCurrTriPlant->V1 - m_vecCameraPos;  // PC: the plant's center, which the PS2's hasn't
         const float dist = diff.Magnitude();
 
         float farDist = 0.0f;
@@ -175,7 +175,7 @@ RwBool CGrassRenderer::DrawTriPlants(PPTriPlant *triPlants, RwInt32 numTriPlants
         PCcolour.green = (pCurrTriPlant->color.green * intensity) >> 8;
         PCcolour.blue = (pCurrTriPlant->color.blue * intensity) >> 8;
 
-        SetMaterialColourAndTexture(pAtomic, PCcolour, pCurrTriPlant->texture_ptr);
+        SetMaterialColourAndTexture(pAtomic, PCcolour, NULL /* PC: the plant's texture_ptr, which the PS2's hasn't */);
 
         const int32 count = pCurrTriPlant->num_plants;
         for (int32 i = 0; i < count; i++)

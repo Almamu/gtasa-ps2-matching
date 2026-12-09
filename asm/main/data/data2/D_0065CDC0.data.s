@@ -14,7 +14,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CF50 0065CDD0 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55CF54 0065CDD4 A0BE2400 */ .word Remove__9CPhysicalFv
     /* 55CF58 0065CDD8 D0EA1500 */ .word SetIsStatic__7CEntityFb
-    /* 55CF5C 0065CDDC 50201400 */ .word func_00142050
+    /* 55CF5C 0065CDDC 50201400 */ .word SetModelIndex__11CAutomobileFUi
     /* 55CF60 0065CDE0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55CF64 0065CDE4 F0E72200 */ .word func_0022E7F0
     /* 55CF68 0065CDE8 A07B1600 */ .word DeleteRwObject__8CVehicleFv
@@ -22,14 +22,14 @@ dlabel __vt__13CMonsterTruck
     /* 55CF70 0065CDF0 50953C00 */ .word ProcessControl__13CMonsterTruckFv
     /* 55CF74 0065CDF4 40E52400 */ .word func_0024E540
     /* 55CF78 0065CDF8 E0F52400 */ .word func_0024F5E0
-    /* 55CF7C 0065CDFC 10FC2400 */ .word func_0024FC10
+    /* 55CF7C 0065CDFC 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55CF80 0065CE00 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55CF84 0065CE04 10811600 */ .word func_00168110
     /* 55CF88 0065CE08 00871600 */ .word func_00168700
     /* 55CF8C 0065CE0C 509E3C00 */ .word PreRender__13CMonsterTruckFv
     /* 55CF90 0065CE10 10421500 */ .word func_00154210
     /* 55CF94 0065CE14 D0072700 */ .word func_002707D0
-    /* 55CF98 0065CE18 10092700 */ .word func_00270910
+    /* 55CF98 0065CE18 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55CF9C 0065CE1C C0EA1500 */ .word func_0015EAC0
     /* 55CFA0 0065CE20 B09F3C00 */ .word ProcessEntityCollision__13CMonsterTruckFP7CEntityP9CColPoint
     /* 55CFA4 0065CE24 90963C00 */ .word ProcessControlCollisionCheck__13CMonsterTruckFb

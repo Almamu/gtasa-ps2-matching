@@ -112,3 +112,9 @@ public:
 private:
     static void CheckSpriteBufferLoad();
 };
+
+// PS2 only, real name unknown (0x3C4EA0): CSprite::InitSpriteBuffer's twin for the PS2's own sprite buffer (its code
+// and the buffer at 0x836270 are in a PS2-only file at 0x3C4xxx), which keeps its own near and far screen z (0x66C47C,
+// 0x66C480, read by its 0x3C45F0 and 0x3C4700). CFont::InitPerFrame, the coronas, shadows, water, glass, skidmarks
+// and point lights call it where PC calls CSprite::InitSpriteBuffer
+void InitPS2SpriteBuffer();

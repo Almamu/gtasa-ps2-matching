@@ -230,7 +230,7 @@ glabel func_0032FF10
     /* 2303D4 00330254 00608344 */  mtc1       $v1, $f12
     /* 2303D8 00330258 01000524 */  addiu      $a1, $zero, 0x1
     /* 2303DC 0033025C 8000C334 */  ori        $v1, $a2, 0x80
-    /* 2303E0 00330260 F092090C */  jal        func_00264BC0
+    /* 2303E0 00330260 F092090C */  jal        MakePlayerSafe__11CPlayerInfoFbf
     /* 2303E4 00330264 6E0043A4 */   sh        $v1, 0x6E($v0)
     /* 2303E8 00330268 01000324 */  addiu      $v1, $zero, 0x1
     /* 2303EC 0033026C 2D100000 */  daddu      $v0, $zero, $zero
@@ -581,7 +581,7 @@ glabel func_0032FF10
     /* 2308D8 00330758 3B004010 */  beqz       $v0, .L00330848
     /* 2308DC 0033075C 8900053C */   lui       $a1, %hi(_overlay_load)
     /* 2308E0 00330760 00C78427 */  addiu      $a0, $gp, %gp_rel(D_006678F0)
-    /* 2308E4 00330764 A01A0F0C */  jal        func_003C6A80
+    /* 2308E4 00330764 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 2308E8 00330768 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 2308EC 0033076C 2D900000 */  daddu      $s2, $zero, $zero
   .L00330770:
@@ -639,7 +639,7 @@ glabel func_0032FF10
     /* 2309B8 00330838 CDFF401A */  blez       $s2, .L00330770
     /* 2309BC 0033083C 00000000 */   nop
   .L00330840:
-    /* 2309C0 00330840 E41A0F0C */  jal        func_003C6B90
+    /* 2309C0 00330840 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 2309C4 00330844 00000000 */   nop
   .L00330848:
     /* 2309C8 00330848 04CC080C */  jal        ChangeDir__8CFileMgrFPCc

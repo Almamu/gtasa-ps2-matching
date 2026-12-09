@@ -218,7 +218,7 @@ glabel func_001221D0
     /* 22658 001224D8 80180300 */  sll        $v1, $v1, 2
     /* 2265C 001224DC 2D306002 */  daddu      $a2, $s3, $zero
     /* 22660 001224E0 7C01A727 */  addiu      $a3, $sp, 0x17C
-    /* 22664 001224E4 5883040C */  jal        func_00120D60
+    /* 22664 001224E4 5883040C */  jal        ProcessLineBox__10CCollisionFRC8CColLineRC7CColBoxR9CColPointRf
     /* 22668 001224E8 21284300 */   addu      $a1, $v0, $v1
     /* 2266C 001224EC 00000000 */  nop
   .L001224F0:

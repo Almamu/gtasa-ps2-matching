@@ -42,7 +42,7 @@ glabel RebuildPlayer__8CClothesFP10CPlayerPed
     /* 3C1180 004C1000 6200043C */  lui        $a0, %hi(D_00626258)
     /* 3C1184 004C1004 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 3C1188 004C1008 58628424 */  addiu      $a0, $a0, %lo(D_00626258)
-    /* 3C118C 004C100C A01A0F0C */  jal        func_003C6A80
+    /* 3C118C 004C100C A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 3C1190 004C1010 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 3C1194 004C1014 9C05040C */  jal        func_00101670
     /* 3C1198 004C1018 07000424 */   addiu     $a0, $zero, 0x7
@@ -63,7 +63,7 @@ glabel RebuildPlayer__8CClothesFP10CPlayerPed
     /* 3C11D4 004C1054 0400458C */  lw         $a1, 0x4($v0)
     /* 3C11D8 004C1058 7404130C */  jal        ConstructPedModel__8CClothesFUiR15CPedClothesDescPC15CPedClothesDescb
     /* 3C11DC 004C105C 2D380000 */   daddu     $a3, $zero, $zero
-    /* 3C11E0 004C1060 E41A0F0C */  jal        func_003C6B90
+    /* 3C11E0 004C1060 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 3C11E4 004C1064 00000000 */   nop
     /* 3C11E8 004C1068 7C77060C */  jal        Dress__4CPedFv
     /* 3C11EC 004C106C 2D202002 */   daddu     $a0, $s1, $zero

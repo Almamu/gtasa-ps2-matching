@@ -240,7 +240,7 @@ glabel func_0023ADA0
     /* 13B268 0023B0E8 486A080C */  jal        Fade__7CCameraFfs
     /* 13B26C 0023B0EC 01000524 */   addiu     $a1, $zero, 0x1
   .L0023B0F0:
-    /* 13B270 0023B0F0 E41A0F0C */  jal        func_003C6B90
+    /* 13B270 0023B0F0 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 13B274 0023B0F4 100100A2 */   sb        $zero, 0x110($s0)
     /* 13B278 0023B0F8 26000010 */  b          .L0023B194
     /* 13B27C 0023B0FC 6B000392 */   lbu       $v1, 0x6B($s0)
@@ -269,7 +269,7 @@ glabel func_0023ADA0
     /* 13B2D4 0023B154 00000000 */   nop
     /* 13B2D8 0023B158 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 13B2DC 0023B15C 28A88427 */  addiu      $a0, $gp, %gp_rel(D_00665A18)
-    /* 13B2E0 0023B160 A01A0F0C */  jal        func_003C6A80
+    /* 13B2E0 0023B160 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 13B2E4 0023B164 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 13B2E8 0023B168 70CD080C */  jal        func_002335C0
     /* 13B2EC 0023B16C 2D200002 */   daddu     $a0, $s0, $zero
@@ -317,7 +317,7 @@ glabel func_0023ADA0
     /* 13B38C 0023B20C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13B390 0023B210 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 13B394 0023B214 30A88427 */  addiu      $a0, $gp, %gp_rel(D_00665A20)
-    /* 13B398 0023B218 A01A0F0C */  jal        func_003C6A80
+    /* 13B398 0023B218 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 13B39C 0023B21C 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 13B3A0 0023B220 6B0000A2 */  sb         $zero, 0x6B($s0)
     /* 13B3A4 0023B224 01000224 */  addiu      $v0, $zero, 0x1

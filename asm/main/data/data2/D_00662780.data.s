@@ -10,7 +10,7 @@ dlabel __vt__18CTaskLeanOnVehicle
     /* 562900 00662780 00000000 */ .word 0x00000000
     /* 562904 00662784 00000000 */ .word 0x00000000
     /* 562908 00662788 105A4E00 */ .word __dt__18CTaskLeanOnVehicleFv
-    /* 56290C 0066278C B05A4E00 */ .word func_004E5AB0
+    /* 56290C 0066278C B05A4E00 */ .word Clone__18CTaskLeanOnVehicleCFv
     /* 562910 00662790 90FA1F00 */ .word func_001FFA90
     /* 562914 00662794 A0FA1F00 */ .word func_001FFAA0
     /* 562918 00662798 B0864E00 */ .word func_004E86B0

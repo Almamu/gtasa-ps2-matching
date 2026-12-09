@@ -164,7 +164,7 @@ glabel func_0049AB10
     /* 39AEBC 0049AD3C 08000424 */   addiu     $a0, $zero, 0x8
     /* 39AEC0 0049AD40 03004010 */  beqz       $v0, .L0049AD50
     /* 39AEC4 0049AD44 2D204000 */   daddu     $a0, $v0, $zero
-    /* 39AEC8 0049AD48 D888100C */  jal        func_00422360
+    /* 39AEC8 0049AD48 D888100C */  jal        __ct__22CTaskSimpleClearLookAtFv
     /* 39AECC 0049AD4C 00000000 */   nop
   .L0049AD50:
     /* 39AED0 0049AD50 A0CD838F */  lw         $v1, %gp_rel(ms_iActiveSequence__14CTaskSequences)($gp)

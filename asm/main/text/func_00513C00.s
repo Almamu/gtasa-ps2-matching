@@ -2477,7 +2477,7 @@ glabel func_00513C00
     /* 416008 00515E88 2D300000 */   daddu     $a2, $zero, $zero
     /* 41600C 00515E8C 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 416010 00515E90 E0D48427 */  addiu      $a0, $gp, %gp_rel(D_006686D0)
-    /* 416014 00515E94 A01A0F0C */  jal        func_003C6A80
+    /* 416014 00515E94 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 416018 00515E98 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 41601C 00515E9C 0100023C */  lui        $v0, (0x14000 >> 16)
     /* 416020 00515EA0 2D280000 */  daddu      $a1, $zero, $zero
@@ -2492,7 +2492,7 @@ glabel func_00513C00
     /* 416044 00515EC4 84EF248C */  lw         $a0, %lo(D_006FEF84)($at)
     /* 416048 00515EC8 B887220C */  jal        func_8A1EE0
     /* 41604C 00515ECC 2C00A627 */   addiu     $a2, $sp, 0x2C
-    /* 416050 00515ED0 E41A0F0C */  jal        func_003C6B90
+    /* 416050 00515ED0 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 416054 00515ED4 00000000 */   nop
     /* 416058 00515ED8 01000224 */  addiu      $v0, $zero, 0x1
     /* 41605C 00515EDC 7000013C */  lui        $at, %hi(D_006FFA79)

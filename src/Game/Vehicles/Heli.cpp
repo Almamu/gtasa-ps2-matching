@@ -1248,9 +1248,7 @@ void CHeli::Pre_SearchLightCone()
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
 
     RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEGOURAUD);
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONGREATEREQUAL);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
+    // no alpha test states on the PS2 (0x2FF490)
 }
 
 void CHeli::Post_SearchLightCone()
@@ -1261,9 +1259,7 @@ void CHeli::Post_SearchLightCone()
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)2);
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONGREATER);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)2);
+    // no alpha test states on the PS2 (0x2FF540)
 }
 
 void CHeli::SpecialHeliPreRender()

@@ -45,4 +45,9 @@ void SetLightsForInfraredVisionHeatObjects();
 void StoreAndSetLightsForInfraredVisionHeatObjects();
 void RestoreLightsForInfraredVisionHeatObjects();
 void SetLightsForInfraredVisionDefaultObjects();
+// PS2 only, real name unknown (0x3AAE90): sets a flag (0x667CE0) of the PS2's own pipeline code (0x3A9A90 clears it,
+// 0x3A9AD0 skips its matrix upload while it's set). Called before the lights change: every SetupLighting and
+// RemoveLighting (0x270310-0x270AA0), CRenderer::RenderFadingInEntities (0x26FB30), RenderFadingInUnderwaterEntities
+// (0x26FBB0), CVisibilityPlugins::RenderReallyDrawLastObjects (0x292910), C3dMarkers' rendering
+void FlagPipelineLightsChanged();
 void SetLightsForNightVision();

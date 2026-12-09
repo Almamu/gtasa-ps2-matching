@@ -15,7 +15,7 @@ glabel func_00322F30
     /* 2230B8 00322F38 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 2230BC 00322F3C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 2230C0 00322F40 18028424 */  addiu      $a0, $a0, %lo(D_00600218)
-    /* 2230C4 00322F44 A01A0F0C */  jal        func_003C6A80
+    /* 2230C4 00322F44 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 2230C8 00322F48 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 2230CC 00322F4C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2230D0 00322F50 01000424 */  addiu      $a0, $zero, 0x1

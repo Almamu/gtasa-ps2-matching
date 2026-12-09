@@ -63,7 +63,7 @@ glabel func_0024AFB0
     /* 14B1E8 0024B068 3C140400 */  dsll32     $v0, $a0, 16
     /* 14B1EC 0024B06C 3F140200 */  dsra32     $v0, $v0, 16
   .L0024B070:
-    /* 14B1F0 0024B070 C8078393 */  lbu        $v1, %gp_rel(D_0066B9B8)($gp)
+    /* 14B1F0 0024B070 C8078393 */  lbu        $v1, %gp_rel(bInvertLook4Pad__4CPad)($gp)
     /* 14B1F4 0024B074 06006010 */  beqz       $v1, .L0024B090
     /* 14B1F8 0024B078 00000000 */   nop
     /* 14B1FC 0024B07C 3C140200 */  dsll32     $v0, $v0, 16

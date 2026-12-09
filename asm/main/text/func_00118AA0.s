@@ -2380,7 +2380,7 @@ glabel func_00118AA0
     /* 1AF6C 0011ADEC 1C02A793 */  lbu        $a3, 0x21C($sp)
     /* 1AF70 0011ADF0 1B02A893 */  lbu        $t0, 0x21B($sp)
     /* 1AF74 0011ADF4 00004590 */  lbu        $a1, 0x0($v0)
-    /* 1AF78 0011ADF8 9473040C */  jal        func_0011CE50
+    /* 1AF78 0011ADF8 9473040C */  jal        AffectColourWithLighting__8CShadowsFUcUcUcUcUcPUcPUcPUc
     /* 1AF7C 0011ADFC BD02AB27 */   addiu     $t3, $sp, 0x2BD
     /* 1AF80 0011AE00 1E02A387 */  lh         $v1, 0x21E($sp)
     /* 1AF84 0011AE04 FEFF3526 */  addiu      $s5, $s1, -0x2

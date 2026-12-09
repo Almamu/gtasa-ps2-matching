@@ -161,7 +161,7 @@ glabel func_0026FBF0
     /* 16FFA0 0026FE20 1E180346 */  madda.s    $f3, $f3
     /* 16FFA4 0026FE24 1C200446 */  madd.s     $f0, $f4, $f4
     /* 16FFA8 0026FE28 04030046 */  c1         0x304
-    /* 16FFAC 0026FE2C C0480A0C */  jal        func_00292300
+    /* 16FFAC 0026FE2C C0480A0C */  jal        InsertEntityIntoUnderwaterList__18CVisibilityPluginsFP7CEntityf
     /* 16FFB0 0026FE30 2D202002 */   daddu     $a0, $s1, $zero
     /* 16FFB4 0026FE34 36004014 */  bnez       $v0, .L0026FF10
     /* 16FFB8 0026FE38 2D202002 */   daddu     $a0, $s1, $zero

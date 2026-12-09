@@ -22,7 +22,7 @@ glabel func_00246F70
     /* 147114 00246F94 00000000 */   nop
     /* 147118 00246F98 A0830B0C */  jal        Render__13CMovingThingsFv
     /* 14711C 00246F9C 00000000 */   nop
-    /* 147120 00246FA0 444A0A0C */  jal        func_00292910
+    /* 147120 00246FA0 444A0A0C */  jal        RenderReallyDrawLastObjects__18CVisibilityPluginsFv
     /* 147124 00246FA4 00000000 */   nop
     /* 147128 00246FA8 4C5C0A0C */  jal        func_00297130
     /* 14712C 00246FAC 00000000 */   nop
@@ -41,13 +41,13 @@ glabel func_00246F70
     /* 147160 00246FE0 09004010 */  beqz       $v0, .L00247008
     /* 147164 00246FE4 00000000 */   nop
   .L00246FE8:
-    /* 147168 00246FE8 24FD0B0C */  jal        func_002FF490
+    /* 147168 00246FE8 24FD0B0C */  jal        Pre_SearchLightCone__5CHeliFv
     /* 14716C 00246FEC 00000000 */   nop
     /* 147170 00246FF0 54F70B0C */  jal        RenderAllHeliSearchLights__5CHeliFv
     /* 147174 00246FF4 00000000 */   nop
     /* 147178 00246FF8 A469120C */  jal        func_0049A690
     /* 14717C 00246FFC 00000000 */   nop
-    /* 147180 00247000 50FD0B0C */  jal        func_002FF540
+    /* 147180 00247000 50FD0B0C */  jal        Post_SearchLightCone__5CHeliFv
     /* 147184 00247004 00000000 */   nop
   .L00247008:
     /* 147188 00247008 E0FD040C */  jal        func_0013F780

@@ -43,7 +43,7 @@ glabel func_00182850
     /* 82A40 001828C0 00000000 */   nop
     /* 82A44 001828C4 2C41040C */  jal        DefinedState__Fv
     /* 82A48 001828C8 00000000 */   nop
-    /* 82A4C 001828CC A8130F0C */  jal        func_003C4EA0
+    /* 82A4C 001828CC A8130F0C */  jal        InitPS2SpriteBuffer__Fv
     /* 82A50 001828D0 00000000 */   nop
     /* 82A54 001828D4 8200013C */  lui        $at, %hi(D_008250D0)
     /* 82A58 001828D8 9802858F */  lw         $a1, %gp_rel(D_0066B488)($gp)

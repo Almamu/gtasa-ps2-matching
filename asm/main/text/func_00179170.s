@@ -96,7 +96,7 @@ glabel ProcessWeapons__8CVehicleFv
     /* 79424 001792A4 5F00A393 */  lbu        $v1, 0x5F($sp)
     /* 79428 001792A8 33006010 */  beqz       $v1, .L00179378
     /* 7942C 001792AC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 79430 001792B0 B0E9050C */  jal        func_0017A6C0
+    /* 79430 001792B0 B0E9050C */  jal        FirePlaneGuns__8CVehicleFv
     /* 79434 001792B4 00000000 */   nop
     /* 79438 001792B8 2F000010 */  b          .L00179378
     /* 7943C 001792BC 00000000 */   nop

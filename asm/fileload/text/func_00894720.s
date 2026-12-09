@@ -165,7 +165,7 @@ glabel func_00894720
     /* 6FD8 00894958 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 6FDC 0089495C 04006214 */  bne        $v1, $v0, .L00894970
     /* 6FE0 00894960 2D200002 */   daddu     $a0, $s0, $zero
-    /* 6FE4 00894964 A46C130C */  jal        func_004DB290
+    /* 6FE4 00894964 A46C130C */  jal        AddIplSlot__9CIplStoreFPCc
     /* 6FE8 00894968 00000000 */   nop
     /* 6FEC 0089496C D400A2AF */  sw         $v0, 0xD4($sp)
   .L00894970:

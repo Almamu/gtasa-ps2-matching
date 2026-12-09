@@ -30,7 +30,7 @@ glabel main
     /* 1458D0 00245750 17004010 */  beqz       $v0, .L002457B0
     /* 1458D4 00245754 8900053C */   lui       $a1, %hi(_overlay_load)
     /* 1458D8 00245758 40B08427 */  addiu      $a0, $gp, %gp_rel(D_00666230)
-    /* 1458DC 0024575C A01A0F0C */  jal        func_003C6A80
+    /* 1458DC 0024575C A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 1458E0 00245760 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 1458E4 00245764 7437220C */  jal        func_88DDD0
     /* 1458E8 00245768 00000000 */   nop
@@ -47,7 +47,7 @@ glabel main
     /* 145914 00245794 B40782A3 */   sb        $v0, %gp_rel(D_0066B9A4)($gp)
     /* 145918 00245798 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 14591C 0024579C 48B08427 */  addiu      $a0, $gp, %gp_rel(D_00666238)
-    /* 145920 002457A0 A01A0F0C */  jal        func_003C6A80
+    /* 145920 002457A0 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 145924 002457A4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 145928 002457A8 0F000010 */  b          .L002457E8
     /* 14592C 002457AC 00000000 */   nop
@@ -56,7 +56,7 @@ glabel main
     /* 145934 002457B4 00000000 */   nop
     /* 145938 002457B8 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 14593C 002457BC 50B08427 */  addiu      $a0, $gp, %gp_rel(D_00666240)
-    /* 145940 002457C0 A01A0F0C */  jal        func_003C6A80
+    /* 145940 002457C0 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 145944 002457C4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 145948 002457C8 7437220C */  jal        func_88DDD0
     /* 14594C 002457CC 00000000 */   nop

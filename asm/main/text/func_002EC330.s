@@ -69,7 +69,7 @@ glabel func_002EC330
     /* 1EC590 002EC410 1000428C */  lw         $v0, 0x10($v0)
     /* 1EC594 002EC414 C074040C */  jal        InitSpriteBuffer__7CSpriteFv
     /* 1EC598 002EC418 00000000 */   nop
-    /* 1EC59C 002EC41C A8130F0C */  jal        func_003C4EA0
+    /* 1EC59C 002EC41C A8130F0C */  jal        InitPS2SpriteBuffer__Fv
     /* 1EC5A0 002EC420 00000000 */   nop
     /* 1EC5A4 002EC424 BC068593 */  lbu        $a1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 1EC5A8 002EC428 C0068393 */  lbu        $v1, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)

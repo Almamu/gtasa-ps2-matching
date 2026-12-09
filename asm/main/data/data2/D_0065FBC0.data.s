@@ -19,7 +19,7 @@ dlabel __vt__19CTaskComplexBeStill
     /* 55FD64 0065FBE4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FD68 0065FBE8 D0934100 */ .word CreateNextSubTask__19CTaskComplexBeStillFP4CPed
     /* 55FD6C 0065FBEC 50944100 */ .word CreateFirstSubTask__19CTaskComplexBeStillFP4CPed
-    /* 55FD70 0065FBF0 E0944100 */ .word func_004194E0
+    /* 55FD70 0065FBF0 E0944100 */ .word ControlSubTask__19CTaskComplexBeStillFP4CPed
     /* 55FD74 0065FBF4 00000000 */ .word 0x00000000
     /* 55FD78 0065FBF8 00000000 */ .word 0x00000000
     /* 55FD7C 0065FBFC 00000000 */ .word 0x00000000

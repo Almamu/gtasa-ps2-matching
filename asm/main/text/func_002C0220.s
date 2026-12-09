@@ -20,7 +20,7 @@ glabel func_002C0220
     /* 1C03BC 002C023C 3000B37F */  sq         $s3, 0x30($sp)
     /* 1C03C0 002C0240 2000B27F */  sq         $s2, 0x20($sp)
     /* 1C03C4 002C0244 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1C03C8 002C0248 B423090C */  jal        func_00248ED0
+    /* 1C03C8 002C0248 B423090C */  jal        StopPadsShaking__4CPadFv
     /* 1C03CC 002C024C 0000B07F */   sq        $s0, 0x0($sp)
     /* 1C03D0 002C0250 4C0D838F */  lw         $v1, %gp_rel(D_0066BF3C)($gp)
     /* 1C03D4 002C0254 FFFF0224 */  addiu      $v0, $zero, -0x1

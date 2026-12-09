@@ -282,7 +282,8 @@ bool CPool<T, S>::IsValidPtr(T *pPtr)
     int32 index = (int32)((StorageType *)pPtr - m_aStorage);
     if (index < 0 || index >= m_nSize)
         return false;
-    if (GetIsFree(index))
+    // the flag's mask on the PS2: CPool<CBuilding>'s (0x201930) and CPool<CObject>'s (0x1B60D0) are andi 0x80
+    if (m_aFlags[index] & POOL_FLAG_IS_FREE)
         return false;
     return true;
 }

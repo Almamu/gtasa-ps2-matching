@@ -934,7 +934,7 @@ glabel func_00599E90
     /* 49AD80 0059AC00 00000000 */   nop
     /* 49AD84 0059AC04 04004010 */  beqz       $v0, .L0059AC18
     /* 49AD88 0059AC08 2D204000 */   daddu     $a0, $v0, $zero
-    /* 49AD8C 0059AC0C 608C100C */  jal        func_00423180
+    /* 49AD8C 0059AC0C 608C100C */  jal        __ct__22CTaskComplexUseGogglesFv
     /* 49AD90 0059AC10 00000000 */   nop
     /* 49AD94 0059AC14 00000000 */  nop
   .L0059AC18:

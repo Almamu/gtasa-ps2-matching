@@ -36,7 +36,7 @@ glabel func_004DB1F0
     /* 3DB3C8 004DB248 B01482AF */  sw         $v0, %gp_rel(ms_pPool__9CIplStore)($gp)
     /* 3DB3CC 004DB24C 00000000 */  nop
   .L004DB250:
-    /* 3DB3D0 004DB250 A46C130C */  jal        func_004DB290
+    /* 3DB3D0 004DB250 A46C130C */  jal        AddIplSlot__9CIplStoreFPCc
     /* 3DB3D4 004DB254 A8D08427 */   addiu     $a0, $gp, %gp_rel(D_00668298)
     /* 3DB3D8 004DB258 7C67130C */  jal        func_004D9DF0
     /* 3DB3DC 004DB25C 28000424 */   addiu     $a0, $zero, 0x28

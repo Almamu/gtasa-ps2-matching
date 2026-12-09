@@ -14,7 +14,7 @@ dlabel __vt__8CTrailer
     /* 55D7B0 0065D630 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55D7B4 0065D634 A0BE2400 */ .word Remove__9CPhysicalFv
     /* 55D7B8 0065D638 D0EA1500 */ .word SetIsStatic__7CEntityFb
-    /* 55D7BC 0065D63C 50201400 */ .word func_00142050
+    /* 55D7BC 0065D63C 50201400 */ .word SetModelIndex__11CAutomobileFUi
     /* 55D7C0 0065D640 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55D7C4 0065D644 F0E72200 */ .word func_0022E7F0
     /* 55D7C8 0065D648 A07B1600 */ .word DeleteRwObject__8CVehicleFv
@@ -22,14 +22,14 @@ dlabel __vt__8CTrailer
     /* 55D7D0 0065D650 60953D00 */ .word func_003D9560
     /* 55D7D4 0065D654 40E52400 */ .word func_0024E540
     /* 55D7D8 0065D658 E0F52400 */ .word func_0024F5E0
-    /* 55D7DC 0065D65C 10FC2400 */ .word func_0024FC10
+    /* 55D7DC 0065D65C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55D7E0 0065D660 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55D7E4 0065D664 10811600 */ .word func_00168110
     /* 55D7E8 0065D668 00871600 */ .word func_00168700
     /* 55D7EC 0065D66C 609D3D00 */ .word func_003D9D60
     /* 55D7F0 0065D670 10421500 */ .word func_00154210
     /* 55D7F4 0065D674 D0072700 */ .word func_002707D0
-    /* 55D7F8 0065D678 10092700 */ .word func_00270910
+    /* 55D7F8 0065D678 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55D7FC 0065D67C C0EA1500 */ .word func_0015EAC0
     /* 55D800 0065D680 00A83D00 */ .word ProcessEntityCollision__8CTrailerFP7CEntityP9CColPoint
     /* 55D804 0065D684 60EE1400 */ .word ProcessControlCollisionCheck__11CAutomobileFb

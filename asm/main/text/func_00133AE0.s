@@ -168,7 +168,7 @@ glabel Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 33E9C 00133D1C 2D286002 */  daddu      $a1, $s3, $zero
     /* 33EA0 00133D20 2D404002 */  daddu      $t0, $s2, $zero
     /* 33EA4 00133D24 2D580000 */  daddu      $t3, $zero, $zero
-    /* 33EA8 00133D28 B8D1040C */  jal        func_001346E0
+    /* 33EA8 00133D28 B8D1040C */  jal        FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVectorbb
     /* 33EAC 00133D2C 0000A2FF */   sd        $v0, 0x0($sp)
     /* 33EB0 00133D30 FF005030 */  andi       $s0, $v0, 0xFF
     /* 33EB4 00133D34 18010010 */  b          .L00134198
@@ -200,7 +200,7 @@ glabel Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 33F10 00133D90 2D286002 */  daddu      $a1, $s3, $zero
     /* 33F14 00133D94 2D404002 */  daddu      $t0, $s2, $zero
     /* 33F18 00133D98 2D500000 */  daddu      $t2, $zero, $zero
-    /* 33F1C 00133D9C B8D1040C */  jal        func_001346E0
+    /* 33F1C 00133D9C B8D1040C */  jal        FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVectorbb
     /* 33F20 00133DA0 2D580000 */   daddu     $t3, $zero, $zero
     /* 33F24 00133DA4 FC000010 */  b          .L00134198
     /* 33F28 00133DA8 FF005030 */   andi      $s0, $v0, 0xFF
@@ -233,7 +233,7 @@ glabel Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 33F88 00133E08 2D286002 */  daddu      $a1, $s3, $zero
     /* 33F8C 00133E0C 2D404002 */  daddu      $t0, $s2, $zero
     /* 33F90 00133E10 2D580000 */  daddu      $t3, $zero, $zero
-    /* 33F94 00133E14 B8D1040C */  jal        func_001346E0
+    /* 33F94 00133E14 B8D1040C */  jal        FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVectorbb
     /* 33F98 00133E18 0000A2FF */   sd        $v0, 0x0($sp)
     /* 33F9C 00133E1C DE00E012 */  beqz       $s7, .L00134198
     /* 33FA0 00133E20 FF005030 */   andi      $s0, $v0, 0xFF

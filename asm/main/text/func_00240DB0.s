@@ -19,7 +19,7 @@ glabel func_00240DB0
     /* 140F48 00240DC8 2D908000 */  daddu      $s2, $a0, $zero
     /* 140F4C 00240DCC 5000B17F */  sq         $s1, 0x50($sp)
     /* 140F50 00240DD0 68AD8427 */  addiu      $a0, $gp, %gp_rel(D_00665F58)
-    /* 140F54 00240DD4 A01A0F0C */  jal        func_003C6A80
+    /* 140F54 00240DD4 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 140F58 00240DD8 4000B07F */   sq        $s0, 0x40($sp)
     /* 140F5C 00240DDC 8400043C */  lui        $a0, %hi(D_0083D780)
     /* 140F60 00240DE0 2D280000 */  daddu      $a1, $zero, $zero
@@ -40,7 +40,7 @@ glabel func_00240DB0
     /* 140F9C 00240E1C 2D204000 */   daddu     $a0, $v0, $zero
     /* 140FA0 00240E20 A45E0F0C */  jal        func_003D7A90
     /* 140FA4 00240E24 00000000 */   nop
-    /* 140FA8 00240E28 E41A0F0C */  jal        func_003C6B90
+    /* 140FA8 00240E28 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 140FAC 00240E2C 00000000 */   nop
     /* 140FB0 00240E30 B8000010 */  b          .L00241114
     /* 140FB4 00240E34 01000224 */   addiu     $v0, $zero, 0x1
@@ -190,7 +190,7 @@ glabel func_00240DB0
     /* 1411D8 00241058 00000000 */   nop
     /* 1411DC 0024105C 0CB1140C */  jal        SwitchOffMenu__11CMenuSystemFUc
     /* 1411E0 00241060 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1411E4 00241064 E41A0F0C */  jal        func_003C6B90
+    /* 1411E4 00241064 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 1411E8 00241068 00000000 */   nop
     /* 1411EC 0024106C 18006016 */  bnez       $s3, .L002410D0
     /* 1411F0 00241070 7000043C */   lui       $a0, %hi(FrontEndMenuManager)

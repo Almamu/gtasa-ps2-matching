@@ -484,7 +484,7 @@ glabel func_0017F0D0
   .L0017F808:
     /* 7F988 0017F808 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 7F98C 0017F80C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 7F990 0017F810 38FE050C */  jal        func_0017F8E0
+    /* 7F990 0017F810 38FE050C */  jal        FillQuadsAndTrianglesList__11CWaterLevelFv
     /* 7F994 0017F814 00000000 */   nop
     /* 7F998 0017F818 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 7F99C 0017F81C 00000000 */   nop

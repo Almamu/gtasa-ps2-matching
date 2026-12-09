@@ -927,14 +927,15 @@ bool CPad::CycleCameraModeUpJustDown()
 
 bool CPad::CycleCameraModeDownJustDown()
 {
+    // the PS2 compares 1, 3, 2, 0 (CycleCameraModeJustDown's inlined copy, 0x24A418): from the last case up
     switch (Mode)
     {
-    case 1:
-        return DPadDownJustDown();
     case 0:
     case 2:
     case 3:
         return false;
+    case 1:
+        return DPadDownJustDown();
     }
     return false;
 }
@@ -1410,16 +1411,17 @@ Int16 CPad::LookAroundLeftRight()
 
     if (ABS(StickX) > 100.0f && !GetLookBehindForPed())
     {
+        // the PS2's adds -50 and divides by 2 (0x24B180)
         if (StickX > 0.0f)
             return (Int16)(StickX - 100.0f + 50.0f);
-        return (Int16)(StickX + 100.0f - 50.0f);
+        return (Int16)(StickX + 100.0f + -50.0f);
     }
 
     if (TheCamera.Cams[0].Using3rdPersonMouseCam() && ABS(StickX) > 50.0f)
     {
         if (StickX > 0.0f)
-            return (Int16)((StickX - 50.0f) * 0.5f);
-        return (Int16)((StickX + 50.0f) * 0.5f);
+            return (Int16)((StickX - 50.0f) / 2.0f);
+        return (Int16)((StickX + 50.0f) / 2.0f);
     }
 
     return 0;
@@ -1442,8 +1444,8 @@ Int16 CPad::LookAroundUpDown()
     if (TheCamera.Cams[0].Using3rdPersonMouseCam() && ABS(StickY) > 50)
     {
         if (StickY > 0)
-            return (Int16)((StickY - 50) * 0.5f);
-        return (Int16)((StickY + 50) * 0.5f);
+            return (Int16)((StickY - 50) / 2.0f);  // a division on the PS2 (0x24B320)
+        return (Int16)((StickY + 50) / 2.0f);
     }
 
     return 0;

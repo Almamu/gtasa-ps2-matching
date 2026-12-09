@@ -10,7 +10,7 @@
 nonmatching func_00322F70, 0x8
 
 glabel func_00322F70
-    /* 2230F0 00322F70 E41A0F08 */  j          func_003C6B90
+    /* 2230F0 00322F70 E41A0F08 */  j          ForgetCodeOverlay__Fv
     /* 2230F4 00322F74 F80F80A3 */   sb        $zero, %gp_rel(bCreditsGoing__8CCredits)($gp)
 endlabel func_00322F70
     /* 2230F8 00322F78 00000000 */  nop

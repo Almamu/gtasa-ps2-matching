@@ -608,7 +608,7 @@ glabel func_002582B0
     /* 158D44 00258BC4 04004014 */  bnez       $v0, .L00258BD8
     /* 158D48 00258BC8 2D202002 */   daddu     $a0, $s1, $zero
     /* 158D4C 00258BCC 8004A527 */  addiu      $a1, $sp, 0x480
-    /* 158D50 00258BD0 EC37090C */  jal        func_0024DFB0
+    /* 158D50 00258BD0 EC37090C */  jal        ApplyFrictionForce__9CPhysicalF7CVector7CVector
     /* 158D54 00258BD4 F004A627 */   addiu     $a2, $sp, 0x4F0
   .L00258BD8:
     /* 158D58 00258BD8 03030010 */  b          .L002597E8
@@ -910,7 +910,7 @@ glabel func_002582B0
     /* 1591E0 00259060 05004014 */  bnez       $v0, .L00259078
     /* 1591E4 00259064 2D204002 */   daddu     $a0, $s2, $zero
     /* 1591E8 00259068 1004A527 */  addiu      $a1, $sp, 0x410
-    /* 1591EC 0025906C EC37090C */  jal        func_0024DFB0
+    /* 1591EC 0025906C EC37090C */  jal        ApplyFrictionForce__9CPhysicalF7CVector7CVector
     /* 1591F0 00259070 7004A627 */   addiu     $a2, $sp, 0x470
     /* 1591F4 00259074 00000000 */  nop
   .L00259078:
@@ -1384,7 +1384,7 @@ glabel func_002582B0
     /* 159920 002597A0 05004014 */  bnez       $v0, .L002597B8
     /* 159924 002597A4 2D204002 */   daddu     $a0, $s2, $zero
     /* 159928 002597A8 6003A527 */  addiu      $a1, $sp, 0x360
-    /* 15992C 002597AC EC37090C */  jal        func_0024DFB0
+    /* 15992C 002597AC EC37090C */  jal        ApplyFrictionForce__9CPhysicalF7CVector7CVector
     /* 159930 002597B0 F003A627 */   addiu     $a2, $sp, 0x3F0
     /* 159934 002597B4 00000000 */  nop
   .L002597B8:
@@ -1394,7 +1394,7 @@ glabel func_002582B0
     /* 159944 002597C4 04004014 */  bnez       $v0, .L002597D8
     /* 159948 002597C8 2D202002 */   daddu     $a0, $s1, $zero
     /* 15994C 002597CC 5003A527 */  addiu      $a1, $sp, 0x350
-    /* 159950 002597D0 EC37090C */  jal        func_0024DFB0
+    /* 159950 002597D0 EC37090C */  jal        ApplyFrictionForce__9CPhysicalF7CVector7CVector
     /* 159954 002597D4 E003A627 */   addiu     $a2, $sp, 0x3E0
   .L002597D8:
     /* 159958 002597D8 03000010 */  b          .L002597E8

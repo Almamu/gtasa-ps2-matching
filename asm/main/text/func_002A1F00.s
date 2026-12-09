@@ -129,7 +129,7 @@ glabel RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 1A2238 002A20B8 2D200002 */  daddu      $a0, $s0, $zero
     /* 1A223C 002A20BC 00404234 */  ori        $v0, $v0, (0x461C4000 & 0xFFFF)
     /* 1A2240 002A20C0 00608244 */  mtc1       $v0, $f12
-    /* 1A2244 002A20C4 F092090C */  jal        func_00264BC0
+    /* 1A2244 002A20C4 F092090C */  jal        MakePlayerSafe__11CPlayerInfoFbf
     /* 1A2248 002A20C8 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A224C 002A20CC 1D002592 */  lbu        $a1, 0x1D($s1)
     /* 1A2250 002A20D0 01000230 */  andi       $v0, $zero, 0x1

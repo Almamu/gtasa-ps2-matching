@@ -19,7 +19,7 @@ dlabel __vt__19CTaskComplexInWater
     /* 55F2C4 0065F144 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F2C8 0065F148 A0344200 */ .word CreateNextSubTask__19CTaskComplexInWaterFP4CPed
     /* 55F2CC 0065F14C 90354200 */ .word CreateFirstSubTask__19CTaskComplexInWaterFP4CPed
-    /* 55F2D0 0065F150 80374200 */ .word func_00423780
+    /* 55F2D0 0065F150 80374200 */ .word ControlSubTask__19CTaskComplexInWaterFP4CPed
     /* 55F2D4 0065F154 00000000 */ .word 0x00000000
     /* 55F2D8 0065F158 00000000 */ .word 0x00000000
     /* 55F2DC 0065F15C 00000000 */ .word 0x00000000

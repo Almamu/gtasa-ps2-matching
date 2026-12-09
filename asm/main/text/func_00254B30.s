@@ -2564,7 +2564,7 @@ glabel func_00254B30
     /* 1572E8 00257168 4403A2E7 */  swc1       $f2, 0x344($sp)
     /* 1572EC 0025716C 4003A3E7 */  swc1       $f3, 0x340($sp)
     /* 1572F0 00257170 F405A1E7 */  swc1       $f1, 0x5F4($sp)
-    /* 1572F4 00257174 EC37090C */  jal        func_0024DFB0
+    /* 1572F4 00257174 EC37090C */  jal        ApplyFrictionForce__9CPhysicalF7CVector7CVector
     /* 1572F8 00257178 F005A0E7 */   swc1      $f0, 0x5F0($sp)
     /* 1572FC 0025717C 00000000 */  nop
   .L00257180:
@@ -2649,7 +2649,7 @@ glabel func_00254B30
     /* 157428 002572A8 3403A2E7 */  swc1       $f2, 0x334($sp)
     /* 15742C 002572AC 3003A3E7 */  swc1       $f3, 0x330($sp)
     /* 157430 002572B0 E405A1E7 */  swc1       $f1, 0x5E4($sp)
-    /* 157434 002572B4 EC37090C */  jal        func_0024DFB0
+    /* 157434 002572B4 EC37090C */  jal        ApplyFrictionForce__9CPhysicalF7CVector7CVector
     /* 157438 002572B8 E005A0E7 */   swc1      $f0, 0x5E0($sp)
     /* 15743C 002572BC 00000000 */  nop
   .L002572C0:
@@ -2694,7 +2694,7 @@ glabel func_00254B30
     /* 1574D4 00257354 540060E6 */  swc1       $f0, 0x54($s3)
     /* 1574D8 00257358 580060C6 */  lwc1       $f0, 0x58($s3)
     /* 1574DC 0025735C 02000146 */  mul.s      $f0, $f0, $f1
-    /* 1574E0 00257360 CC33090C */  jal        func_0024CF30
+    /* 1574E0 00257360 CC33090C */  jal        ApplySpeed__9CPhysicalFv
     /* 1574E4 00257364 580060E6 */   swc1      $f0, 0x58($s3)
     /* 1574E8 00257368 440060C6 */  lwc1       $f0, 0x44($s3)
     /* 1574EC 0025736C 80BF023C */  lui        $v0, (0xBF800000 >> 16)

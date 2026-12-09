@@ -35,7 +35,7 @@ glabel func_00246700
   .L00246758:
     /* 1468D8 00246758 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 1468DC 0024675C B0B08427 */  addiu      $a0, $gp, %gp_rel(D_006662A0)
-    /* 1468E0 00246760 A01A0F0C */  jal        func_003C6A80
+    /* 1468E0 00246760 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 1468E4 00246764 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 1468E8 00246768 8400043C */  lui        $a0, %hi(D_0083D780)
     /* 1468EC 0024676C 2D280000 */  daddu      $a1, $zero, $zero
@@ -69,7 +69,7 @@ glabel func_00246700
   .L002467D0:
     /* 146950 002467D0 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 146954 002467D4 00000000 */   nop
-    /* 146958 002467D8 74960A0C */  jal        func_002A59D0
+    /* 146958 002467D8 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 14695C 002467DC 00000000 */   nop
     /* 146960 002467E0 12000424 */  addiu      $a0, $zero, 0x12
     /* 146964 002467E4 9C05040C */  jal        func_00101670
@@ -111,7 +111,7 @@ glabel func_00246700
     /* 1469F4 00246874 00000000 */   nop
     /* 1469F8 00246878 DC100A0C */  jal        ProcessPedsAfterPreRender__6CWorldFv
     /* 1469FC 0024687C 00000000 */   nop
-    /* 146A00 00246880 A4AB0E0C */  jal        func_003AAE90
+    /* 146A00 00246880 A4AB0E0C */  jal        FlagPipelineLightsChanged__Fv
     /* 146A04 00246884 00000000 */   nop
     /* 146A08 00246888 14E90B0C */  jal        func_002FA450
     /* 146A0C 0024688C 00000000 */   nop
@@ -342,7 +342,7 @@ glabel func_00246700
   .L00246BE0:
     /* 146D60 00246BE0 D074160C */  jal        ResetCheats__6CCheatFv
     /* 146D64 00246BE4 00000000 */   nop
-    /* 146D68 00246BE8 B423090C */  jal        func_00248ED0
+    /* 146D68 00246BE8 B423090C */  jal        StopPadsShaking__4CPadFv
     /* 146D6C 00246BEC 00000000 */   nop
     /* 146D70 00246BF0 CC0B090C */  jal        func_00242F30
     /* 146D74 00246BF4 00000000 */   nop

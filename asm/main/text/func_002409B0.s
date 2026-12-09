@@ -23,7 +23,7 @@ glabel func_002409B0
     /* 140B58 002409D8 30AD8427 */  addiu      $a0, $gp, %gp_rel(D_00665F20)
     /* 140B5C 002409DC 5000B17F */  sq         $s1, 0x50($sp)
     /* 140B60 002409E0 2D980000 */  daddu      $s3, $zero, $zero
-    /* 140B64 002409E4 A01A0F0C */  jal        func_003C6A80
+    /* 140B64 002409E4 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 140B68 002409E8 4000B07F */   sq        $s0, 0x40($sp)
     /* 140B6C 002409EC 7F43023C */  lui        $v0, (0x437F0000 >> 16)
     /* 140B70 002409F0 2D900000 */  daddu      $s2, $zero, $zero

@@ -289,12 +289,10 @@ void CPlantMgr::Render()
                         plant.V1 = pLocTri->m_V1;
                         plant.V2 = pLocTri->m_V2;
                         plant.V3 = pLocTri->m_V3;
-                        plant.center = pLocTri->m_Center;
                         plant.model_id = pPlantData->m_nModelID;
                         plant.num_plants = (pLocTri->m_nMaxNumPlants[n] + 8) & 0xFFF8;
                         plant.scale.x = pPlantData->m_fScaleXY;
                         plant.scale.y = pPlantData->m_fScaleZ;
-                        plant.texture_ptr = ppTextures[pPlantData->m_nTextureID];
                         plant.color = pPlantData->m_rgbaColor;
 
                         float lightDay = (pLocTri->m_nLighting & 0xF) / 30.0f;
@@ -792,10 +790,11 @@ CPlantColEntEntry *CPlantMgr::MoveColEntToList(CPlantColEntEntry **ppCurrentList
 bool8 CPlantMgr::SetPlantFriendlyFlagInAtomicMI(CAtomicModelInfo *pModelInfo)
 {
     CColModel *pColModel = &pModelInfo->GetColModel();
+    // read before the flag's cleared on the PS2 (0x48AF70)
+    CCollisionData *pColData = pColModel->GetCollisionData();
 
     pModelInfo->SetIsPlantFriendly(false);
 
-    CCollisionData *pColData = pColModel->GetCollisionData();
     if (!pColData)
         return false;
 

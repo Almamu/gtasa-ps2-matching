@@ -317,7 +317,7 @@ void CFont::InitPerFrame()
     PS2Symbol = FO_PS2_NONE;
     RenderState.Style = -1;
     pFontBufferPosn = fontBuffer;
-    CSprite::InitSpriteBuffer();
+    InitPS2SpriteBuffer();  // PS2: 0x3C4EA0 (0x2A59D0 calls it), not CSprite's
 }
 
 // PC's has no Japanese, Korean or Russian branch, and only clips against the screen's edges.

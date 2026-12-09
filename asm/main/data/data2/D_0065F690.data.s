@@ -19,7 +19,7 @@ dlabel __vt__24CTaskComplexUseAttractor
     /* 55F834 0065F6B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F838 0065F6B8 E0E64100 */ .word CreateNextSubTask__24CTaskComplexUseAttractorFP4CPed
     /* 55F83C 0065F6BC E0E74100 */ .word CreateFirstSubTask__24CTaskComplexUseAttractorFP4CPed
-    /* 55F840 0065F6C0 30EC4100 */ .word func_0041EC30
+    /* 55F840 0065F6C0 30EC4100 */ .word ControlSubTask__27CTaskComplexWaitAtAttractorFP4CPed
     /* 55F844 0065F6C4 00000000 */ .word 0x00000000
     /* 55F848 0065F6C8 00000000 */ .word 0x00000000
     /* 55F84C 0065F6CC 00000000 */ .word 0x00000000

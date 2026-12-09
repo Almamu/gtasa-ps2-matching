@@ -20,7 +20,7 @@ glabel func_00117700
     /* 1789C 0011771C 3000B37F */  sq         $s3, 0x30($sp)
     /* 178A0 00117720 2000B27F */  sq         $s2, 0x20($sp)
     /* 178A4 00117724 1000B17F */  sq         $s1, 0x10($sp)
-    /* 178A8 00117728 A8130F0C */  jal        func_003C4EA0
+    /* 178A8 00117728 A8130F0C */  jal        InitPS2SpriteBuffer__Fv
     /* 178AC 0011772C 0000B07F */   sq        $s0, 0x0($sp)
     /* 178B0 00117730 8200023C */  lui        $v0, %hi(D_008250D0)
     /* 178B4 00117734 08000424 */  addiu      $a0, $zero, 0x8
@@ -172,7 +172,7 @@ glabel func_00117700
     /* 17ADC 0011795C 37004690 */  lbu        $a2, 0x37($v0)
     /* 17AE0 00117960 38004790 */  lbu        $a3, 0x38($v0)
     /* 17AE4 00117964 39004890 */  lbu        $t0, 0x39($v0)
-    /* 17AE8 00117968 9473040C */  jal        func_0011CE50
+    /* 17AE8 00117968 9473040C */  jal        AffectColourWithLighting__8CShadowsFUcUcUcUcUcPUcPUcPUc
     /* 17AEC 0011796C 4D01AB27 */   addiu     $t3, $sp, 0x14D
     /* 17AF0 00117970 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 17AF4 00117974 4F01A393 */  lbu        $v1, 0x14F($sp)

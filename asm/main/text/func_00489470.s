@@ -478,7 +478,7 @@ glabel func_00489470
     /* 389CB4 00489B34 2C00C0C4 */  lwc1       $f0, 0x2C($a2)
     /* 389CB8 00489B38 CC00A0E7 */  swc1       $f0, 0xCC($sp)
     /* 389CBC 00489B3C 3000C0C4 */  lwc1       $f0, 0x30($a2)
-    /* 389CC0 00489B40 2032120C */  jal        func_0048C880
+    /* 389CC0 00489B40 2032120C */  jal        AddTriPlant__14CGrassRendererFP10PPTriPlantUi
     /* 389CC4 00489B44 D000A0E7 */   swc1      $f0, 0xD0($sp)
   .L00489B48:
     /* 389CC8 00489B48 01001026 */  addiu      $s0, $s0, 0x1

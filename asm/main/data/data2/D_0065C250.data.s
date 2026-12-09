@@ -22,14 +22,14 @@ dlabel __vt__9CPhysical
     /* 55C400 0065C280 00E22400 */ .word func_0024E200
     /* 55C404 0065C284 40E52400 */ .word func_0024E540
     /* 55C408 0065C288 E0F52400 */ .word func_0024F5E0
-    /* 55C40C 0065C28C 10FC2400 */ .word func_0024FC10
+    /* 55C40C 0065C28C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55C410 0065C290 10EF1700 */ .word func_0017EF10
     /* 55C414 0065C294 40FB1800 */ .word func_0018FB40
     /* 55C418 0065C298 50FB1800 */ .word func_0018FB50
     /* 55C41C 0065C29C 00FA2200 */ .word PreRender__7CEntityFv
     /* 55C420 0065C2A0 60132300 */ .word Render__7CEntityFv
-    /* 55C424 0065C2A4 10032700 */ .word func_00270310
-    /* 55C428 0065C2A8 90032700 */ .word func_00270390
+    /* 55C424 0065C2A4 10032700 */ .word SetupLighting__7CEntityFv
+    /* 55C428 0065C2A8 90032700 */ .word RemoveLighting__7CEntityFb
     /* 55C42C 0065C2AC 60FB1800 */ .word func_0018FB60
     /* 55C430 0065C2B0 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
     /* 55C434 0065C2B4 00000000 */ .word 0x00000000

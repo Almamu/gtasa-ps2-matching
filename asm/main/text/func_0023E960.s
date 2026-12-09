@@ -58,7 +58,7 @@ glabel MessageScreen__12CMenuManagerFPCcbb
     /* 13EB88 0023EA08 00000000 */   nop
     /* 13EB8C 0023EA0C 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 13EB90 0023EA10 00000000 */   nop
-    /* 13EB94 0023EA14 74960A0C */  jal        func_002A59D0
+    /* 13EB94 0023EA14 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 13EB98 0023EA18 00000000 */   nop
     /* 13EB9C 0023EA1C 7441040C */  jal        DefinedState2d__Fv
     /* 13EBA0 0023EA20 00000000 */   nop

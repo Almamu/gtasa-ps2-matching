@@ -1,6 +1,7 @@
 #include "CutsceneMgr.h"
 #include "../Clothes/clothes.h"
 #include "../Collision/ColStore.h"
+#include "../Core/CodeOverlay.h"
 #include "../Core/Directory.h"
 #include "../Core/Game.h"
 #include "../Core/Pad.h"
@@ -66,6 +67,8 @@ void CCutsceneMgr::LoadCutsceneData(const char *pName)
     static int32 cutsceneImageId;  // unused: its DIE comes before pName's, a removed function-local static (#3549)
 
     BuildCutscenePlayer();
+    // PS2: the cutscene code is an overlay (0x3045A0)
+    LoadCodeOverlay("cutscene.pm", _overlay_load);
 
     if (ms_pCutsceneDir->IsEmpty())
         ms_pCutsceneDir->ReadDirFile("ANIM\\CUTS.IMG");
@@ -76,6 +79,7 @@ void CCutsceneMgr::LoadCutsceneData(const char *pName)
 void CCutsceneMgr::DeleteCutsceneData()
 {
     DeleteCutsceneData_overlay();
+    ForgetCodeOverlay();  // PS2 (0x304600)
 
     RemoveCutscenePlayer();
 

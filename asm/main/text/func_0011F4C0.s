@@ -597,7 +597,7 @@ glabel func_0011F4C0
     /* 1FE94 0011FD14 00000000 */  nop
   .L0011FD18:
     /* 1FE98 0011FD18 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1FE9C 0011FD1C 947C040C */  jal        func_0011F250
+    /* 1FE9C 0011FD1C 947C040C */  jal        CalculateColPointInsideBox__FRC4CBoxRC7CVectorR9CColPoint
     /* 1FEA0 0011FD20 2D286002 */   daddu     $a1, $s3, $zero
     /* 1FEA4 0011FD24 280021C6 */  lwc1       $f1, 0x28($s1)
     /* 1FEA8 0011FD28 01000224 */  addiu      $v0, $zero, 0x1

@@ -22,14 +22,14 @@ dlabel __vt__5CBike
     /* 55CA50 0065C8D0 F0523200 */ .word ProcessControl__5CBikeFv
     /* 55CA54 0065C8D4 40E52400 */ .word func_0024E540
     /* 55CA58 0065C8D8 E0F52400 */ .word func_0024F5E0
-    /* 55CA5C 0065C8DC 10FC2400 */ .word func_0024FC10
+    /* 55CA5C 0065C8DC 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55CA60 0065C8E0 E0A63200 */ .word Teleport__5CBikeF7CVectorUc
     /* 55CA64 0065C8E4 10811600 */ .word func_00168110
     /* 55CA68 0065C8E8 00871600 */ .word func_00168700
     /* 55CA6C 0065C8EC 70A83200 */ .word func_0032A870
     /* 55CA70 0065C8F0 70BA3200 */ .word func_0032BA70
     /* 55CA74 0065C8F4 D0072700 */ .word func_002707D0
-    /* 55CA78 0065C8F8 10092700 */ .word func_00270910
+    /* 55CA78 0065C8F8 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55CA7C 0065C8FC C0EA1500 */ .word func_0015EAC0
     /* 55CA80 0065C900 D0BA3200 */ .word ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
     /* 55CA84 0065C904 40A53200 */ .word ProcessControlCollisionCheck__5CBikeFb

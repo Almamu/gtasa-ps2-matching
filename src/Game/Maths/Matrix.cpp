@@ -402,14 +402,15 @@ void CMatrix::Rotate(float ax, float ay, float az)
     float caz_x_sax = caz * sax;
 
     float mat[9];  // the rotation's 3 x 3, row by row; tmp below is the product's four rows of three
-    mat[0] = cay * caz - saz_x_sax * say;
-    mat[1] = cay * saz + caz_x_sax * say;
-    mat[2] = -say * cax;
+    // the PS2's operand orders (0x10F600)
+    mat[0] = caz * cay - saz_x_sax * say;
+    mat[1] = saz * cay + caz_x_sax * say;
+    mat[2] = -cax * say;
     mat[3] = -saz * cax;
-    mat[4] = cax * caz;
+    mat[4] = caz * cax;
     mat[5] = sax;
-    mat[6] = say * caz + saz_x_sax * cay;
-    mat[7] = say * saz - caz_x_sax * cay;
+    mat[6] = caz * say + saz_x_sax * cay;
+    mat[7] = saz * say - caz_x_sax * cay;
     mat[8] = cax * cay;
 
     float tmp[12];

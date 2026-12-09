@@ -7085,7 +7085,8 @@ float GetNearestDistanceOfPedSphereToCameraNearClip(CPed *pPed)
         float pdtp = DotProduct(pSphere->m_vecCentre, pCam->Front) - planeD;
         pdtp -= pSphere->m_fRadius;
         pdtp -= nearClip;
-        nearestDist = MIN(pdtp, nearestDist);
+        if (pdtp < nearestDist)  // an if on the PS2 (0x2275F0)
+            nearestDist = pdtp;
     }
 
     return nearestDist;

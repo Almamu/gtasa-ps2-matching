@@ -202,7 +202,7 @@ glabel func_0088DA90
     /* 3D8 0088DD58 00608344 */  mtc1       $v1, $f12
     /* 3DC 0088DD5C 01000524 */  addiu      $a1, $zero, 0x1
     /* 3E0 0088DD60 8000C334 */  ori        $v1, $a2, 0x80
-    /* 3E4 0088DD64 F092090C */  jal        func_00264BC0
+    /* 3E4 0088DD64 F092090C */  jal        MakePlayerSafe__11CPlayerInfoFbf
     /* 3E8 0088DD68 6E0043A4 */   sh        $v1, 0x6E($v0)
     /* 3EC 0088DD6C 7000043C */  lui        $a0, %hi(gString)
     /* 3F0 0088DD70 78FF8527 */  addiu      $a1, $gp, %gp_rel(D_0066B168)

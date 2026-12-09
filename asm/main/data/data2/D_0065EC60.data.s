@@ -15,7 +15,7 @@ dlabel D_0065EC60
     /* 55EDF4 0065EC74 80B02B00 */ .word func_002BB080
     /* 55EDF8 0065EC78 00714100 */ .word func_00417100
     /* 55EDFC 0065EC7C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55EE00 0065EC80 50414100 */ .word func_00414150
+    /* 55EE00 0065EC80 50414100 */ .word MakeAbortable__27CTaskComplexDestroyCarArmedFP4CPediPC6CEvent
     /* 55EE04 0065EC84 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55EE08 0065EC88 90414100 */ .word func_00414190
     /* 55EE0C 0065EC8C 40454100 */ .word CreateFirstSubTask__27CTaskComplexDestroyCarArmedFP4CPed

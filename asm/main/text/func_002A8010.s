@@ -363,77 +363,77 @@ glabel func_002A8010
   jlabel .L002A8510
     /* 1A8690 002A8510 03000224 */  addiu      $v0, $zero, 0x3
     /* 1A8694 002A8514 3C000010 */  b          .L002A8608
-    /* 1A8698 002A8518 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A8698 002A8518 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A869C 002A851C 00000000 */  nop
   jlabel .L002A8520
     /* 1A86A0 002A8520 04000224 */  addiu      $v0, $zero, 0x4
     /* 1A86A4 002A8524 38000010 */  b          .L002A8608
-    /* 1A86A8 002A8528 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A86A8 002A8528 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A86AC 002A852C 00000000 */  nop
   jlabel .L002A8530
     /* 1A86B0 002A8530 02000224 */  addiu      $v0, $zero, 0x2
     /* 1A86B4 002A8534 34000010 */  b          .L002A8608
-    /* 1A86B8 002A8538 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A86B8 002A8538 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A86BC 002A853C 00000000 */  nop
   jlabel .L002A8540
     /* 1A86C0 002A8540 01000224 */  addiu      $v0, $zero, 0x1
     /* 1A86C4 002A8544 30000010 */  b          .L002A8608
-    /* 1A86C8 002A8548 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A86C8 002A8548 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A86CC 002A854C 00000000 */  nop
   jlabel .L002A8550
     /* 1A86D0 002A8550 07000224 */  addiu      $v0, $zero, 0x7
     /* 1A86D4 002A8554 2C000010 */  b          .L002A8608
-    /* 1A86D8 002A8558 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A86D8 002A8558 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A86DC 002A855C 00000000 */  nop
   jlabel .L002A8560
     /* 1A86E0 002A8560 08000224 */  addiu      $v0, $zero, 0x8
     /* 1A86E4 002A8564 28000010 */  b          .L002A8608
-    /* 1A86E8 002A8568 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A86E8 002A8568 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A86EC 002A856C 00000000 */  nop
   jlabel .L002A8570
     /* 1A86F0 002A8570 05000224 */  addiu      $v0, $zero, 0x5
     /* 1A86F4 002A8574 24000010 */  b          .L002A8608
-    /* 1A86F8 002A8578 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A86F8 002A8578 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A86FC 002A857C 00000000 */  nop
   jlabel .L002A8580
     /* 1A8700 002A8580 06000224 */  addiu      $v0, $zero, 0x6
     /* 1A8704 002A8584 20000010 */  b          .L002A8608
-    /* 1A8708 002A8588 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A8708 002A8588 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A870C 002A858C 00000000 */  nop
   jlabel .L002A8590
     /* 1A8710 002A8590 09000224 */  addiu      $v0, $zero, 0x9
     /* 1A8714 002A8594 1C000010 */  b          .L002A8608
-    /* 1A8718 002A8598 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A8718 002A8598 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A871C 002A859C 00000000 */  nop
   jlabel .L002A85A0
     /* 1A8720 002A85A0 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A8724 002A85A4 18000010 */  b          .L002A8608
-    /* 1A8728 002A85A8 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A8728 002A85A8 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A872C 002A85AC 00000000 */  nop
   jlabel .L002A85B0
     /* 1A8730 002A85B0 0B000224 */  addiu      $v0, $zero, 0xB
     /* 1A8734 002A85B4 14000010 */  b          .L002A8608
-    /* 1A8738 002A85B8 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A8738 002A85B8 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A873C 002A85BC 00000000 */  nop
   jlabel .L002A85C0
     /* 1A8740 002A85C0 0C000224 */  addiu      $v0, $zero, 0xC
     /* 1A8744 002A85C4 10000010 */  b          .L002A8608
-    /* 1A8748 002A85C8 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A8748 002A85C8 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A874C 002A85CC 00000000 */  nop
   jlabel .L002A85D0
     /* 1A8750 002A85D0 0D000224 */  addiu      $v0, $zero, 0xD
     /* 1A8754 002A85D4 0C000010 */  b          .L002A8608
-    /* 1A8758 002A85D8 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A8758 002A85D8 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A875C 002A85DC 00000000 */  nop
   jlabel .L002A85E0
     /* 1A8760 002A85E0 0E000224 */  addiu      $v0, $zero, 0xE
     /* 1A8764 002A85E4 08000010 */  b          .L002A8608
-    /* 1A8768 002A85E8 FC0A82A3 */   sb        $v0, %gp_rel(D_0066BCEC)($gp)
+    /* 1A8768 002A85E8 FC0A82A3 */   sb        $v0, %gp_rel(PS2Symbol__5CFont)($gp)
     /* 1A876C 002A85EC 00000000 */  nop
   jlabel .L002A85F0
     /* 1A8770 002A85F0 01000224 */  addiu      $v0, $zero, 0x1
     /* 1A8774 002A85F4 04000010 */  b          .L002A8608
-    /* 1A8778 002A85F8 F80A82A3 */   sb        $v0, %gp_rel(D_0066BCE8)($gp)
+    /* 1A8778 002A85F8 F80A82A3 */   sb        $v0, %gp_rel(NewLine__5CFont)($gp)
     /* 1A877C 002A85FC 00000000 */  nop
   .L002A8600:
     /* 1A8780 002A8600 01005226 */  addiu      $s2, $s2, 0x1

@@ -217,7 +217,7 @@ glabel func_00214E80
     /* 1152F8 00215178 00000000 */   nop
     /* 1152FC 0021517C D823090C */  jal        GetPad__4CPadFi
     /* 115300 00215180 2D200000 */   daddu     $a0, $zero, $zero
-    /* 115304 00215184 C028090C */  jal        func_0024A300
+    /* 115304 00215184 C028090C */  jal        CycleCameraModeDownJustDown__4CPadFv
     /* 115308 00215188 2D204000 */   daddu     $a0, $v0, $zero
     /* 11530C 0021518C 4A004010 */  beqz       $v0, .L002152B8
     /* 115310 00215190 00000000 */   nop
@@ -1570,7 +1570,7 @@ glabel func_00214E80
     /* 116610 00216490 00000000 */   nop
     /* 116614 00216494 D823090C */  jal        GetPad__4CPadFi
     /* 116618 00216498 2D200000 */   daddu     $a0, $zero, $zero
-    /* 11661C 0021649C C028090C */  jal        func_0024A300
+    /* 11661C 0021649C C028090C */  jal        CycleCameraModeDownJustDown__4CPadFv
     /* 116620 002164A0 2D204000 */   daddu     $a0, $v0, $zero
     /* 116624 002164A4 2F004010 */  beqz       $v0, .L00216564
     /* 116628 002164A8 04000324 */   addiu     $v1, $zero, 0x4
@@ -1665,7 +1665,7 @@ glabel func_00214E80
     /* 116768 002165E8 00000000 */   nop
     /* 11676C 002165EC D823090C */  jal        GetPad__4CPadFi
     /* 116770 002165F0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 116774 002165F4 602C090C */  jal        func_0024B180
+    /* 116774 002165F4 602C090C */  jal        LookAroundLeftRight__4CPadFv
     /* 116778 002165F8 2D204000 */   daddu     $a0, $v0, $zero
     /* 11677C 002165FC 3C140200 */  dsll32     $v0, $v0, 16
     /* 116780 00216600 3F140200 */  dsra32     $v0, $v0, 16
@@ -1673,7 +1673,7 @@ glabel func_00214E80
     /* 116788 00216608 00000000 */   nop
     /* 11678C 0021660C D823090C */  jal        GetPad__4CPadFi
     /* 116790 00216610 2D200000 */   daddu     $a0, $zero, $zero
-    /* 116794 00216614 C82C090C */  jal        func_0024B320
+    /* 116794 00216614 C82C090C */  jal        LookAroundUpDown__4CPadFv
     /* 116798 00216618 2D204000 */   daddu     $a0, $v0, $zero
   .L0021661C:
     /* 11679C 0021661C 1F008292 */  lbu        $v0, 0x1F($s4)
@@ -5942,7 +5942,7 @@ glabel func_00214E80
   .L0021A3DC:
     /* 11A55C 0021A3DC D823090C */  jal        GetPad__4CPadFi
     /* 11A560 0021A3E0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 11A564 0021A3E4 E028090C */  jal        func_0024A380
+    /* 11A564 0021A3E4 E028090C */  jal        CycleCameraModeJustDown__4CPadFv
     /* 11A568 0021A3E8 2D204000 */   daddu     $a0, $v0, $zero
     /* 11A56C 0021A3EC 29004010 */  beqz       $v0, .L0021A494
     /* 11A570 0021A3F0 00000000 */   nop

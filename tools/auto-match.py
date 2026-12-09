@@ -375,7 +375,9 @@ def main() -> None:
                 lo, hi = min(own) - LOCALITY, max(own) + LOCALITY
                 twins = collections.defaultdict(list)
                 for name, words, relocs, hits in ambiguous:
-                    near = sorted(h for h in hits if lo <= h <= hi)
+                    # (not an address another function's name has: the same code twice, the other one placed)
+                    near = sorted(h for h in hits if lo <= h <= hi and (by_addr.get(h, name) == name or aliases.get(name) == h
+                                                                       or AUTO_NAME.match(by_addr[h])))
                     if len(near) == 1:
                         found.append((name, near[0], words, relocs))
                     elif near and binding.get(name) == "g":

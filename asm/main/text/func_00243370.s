@@ -74,7 +74,7 @@ glabel func_00243370
     /* 1435D8 00243458 00000000 */   nop
     /* 1435DC 0024345C 60C20A0C */  jal        InitPerFrame__9CSprite2dFv
     /* 1435E0 00243460 00000000 */   nop
-    /* 1435E4 00243464 74960A0C */  jal        func_002A59D0
+    /* 1435E4 00243464 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 1435E8 00243468 00000000 */   nop
     /* 1435EC 0024346C 2074160C */  jal        func_0059D080
     /* 1435F0 00243470 00000000 */   nop

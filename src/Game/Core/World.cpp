@@ -317,7 +317,8 @@ void CWorld::Remove(CEntity *pEntity)
 {
     pEntity->Remove();
 
-    if (pEntity->GetIsPhysical())
+    // the PS2's tests the two types and leaves static entities in the list (0x27E050)
+    if (!pEntity->GetIsTypeBuilding() && !pEntity->GetIsTypeDummy() && !pEntity->GetIsStatic())
         ((CPhysical *)pEntity)->RemoveFromMovingList();
 }
 

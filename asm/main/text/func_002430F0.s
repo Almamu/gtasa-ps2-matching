@@ -47,7 +47,7 @@ glabel func_002430F0
     /* 1432F0 00243170 09004010 */  beqz       $v0, .L00243198
     /* 1432F4 00243174 8900053C */   lui       $a1, %hi(_overlay_load)
     /* 1432F8 00243178 00B08427 */  addiu      $a0, $gp, %gp_rel(D_006661F0)
-    /* 1432FC 0024317C A01A0F0C */  jal        func_003C6A80
+    /* 1432FC 0024317C A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 143300 00243180 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 143304 00243184 3C1C0F0C */  jal        func_003C70F0
     /* 143308 00243188 00000000 */   nop
@@ -57,7 +57,7 @@ glabel func_002430F0
   .L00243198:
     /* 143318 00243198 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 14331C 0024319C 08B08427 */  addiu      $a0, $gp, %gp_rel(D_006661F8)
-    /* 143320 002431A0 A01A0F0C */  jal        func_003C6A80
+    /* 143320 002431A0 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 143324 002431A4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 143328 002431A8 200B090C */  jal        func_00242C80
     /* 14332C 002431AC 00000000 */   nop
@@ -72,7 +72,7 @@ glabel func_002430F0
     /* 143350 002431D0 37004010 */  beqz       $v0, .L002432B0
     /* 143354 002431D4 8900053C */   lui       $a1, %hi(_overlay_load)
     /* 143358 002431D8 10B08427 */  addiu      $a0, $gp, %gp_rel(D_00666200)
-    /* 14335C 002431DC A01A0F0C */  jal        func_003C6A80
+    /* 14335C 002431DC A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 143360 002431E0 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 143364 002431E4 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 143368 002431E8 801B0F0C */  jal        InitRadioStationPositionList__19CGenericGameStorageFv
@@ -119,7 +119,7 @@ glabel func_002430F0
     /* 143404 00243284 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 143408 00243288 20B08427 */  addiu      $a0, $gp, %gp_rel(D_00666210)
     /* 14340C 0024328C 80D9A524 */  addiu      $a1, $a1, %lo(_overlay_load)
-    /* 143410 00243290 A01A0F0C */  jal        func_003C6A80
+    /* 143410 00243290 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 143414 00243294 ACFA20A0 */   sb        $zero, %lo(D_006FFAAC)($at)
     /* 143418 00243298 200B090C */  jal        func_00242C80
     /* 14341C 0024329C 00000000 */   nop
@@ -132,7 +132,7 @@ glabel func_002430F0
     /* 143434 002432B4 00000000 */   nop
     /* 143438 002432B8 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 14343C 002432BC 28B08427 */  addiu      $a0, $gp, %gp_rel(D_00666218)
-    /* 143440 002432C0 A01A0F0C */  jal        func_003C6A80
+    /* 143440 002432C0 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 143444 002432C4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 143448 002432C8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 14344C 002432CC 3C03160C */  jal        ResetSoundEffects__12CAudioEngineFv

@@ -2414,7 +2414,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 25EB0 00125D30 C0100800 */  sll        $v0, $t0, 3
     /* 25EB4 00125D34 23104800 */  subu       $v0, $v0, $t0
     /* 25EB8 00125D38 80100200 */  sll        $v0, $v0, 2
-    /* 25EBC 00125D3C 5883040C */  jal        func_00120D60
+    /* 25EBC 00125D3C 5883040C */  jal        ProcessLineBox__10CCollisionFRC8CColLineRC7CColBoxR9CColPointRf
     /* 25EC0 00125D40 2128A200 */   addu      $a1, $a1, $v0
     /* 25EC4 00125D44 04004010 */  beqz       $v0, .L00125D58
     /* 25EC8 00125D48 00000000 */   nop

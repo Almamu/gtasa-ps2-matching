@@ -1152,6 +1152,7 @@ bool CCollision::TestVerticalLineBox(const CColLine &Line, const CBox &box)
     return false;
 }
 
+// each face's position and normal are set before its ratio on the PS2 (0x120D60's registers)
 bool CCollision::ProcessLineBox(const CColLine &line, const CColBox &box, CColPoint &colPoint, float &fCollisionRatio)
 {
     CVector vecFinalPosition;
@@ -1186,9 +1187,9 @@ bool CCollision::ProcessLineBox(const CColLine &line, const CColBox &box, CColPo
         {
             if (fRatio < fFinalRatio)
             {
-                fFinalRatio = fRatio;
                 vecFinalPosition = CVector(box.m_vecMin.x, y, z);
                 vecFinalNormal = CVector(-1.0f, 0.0f, 0.0f);
+                fFinalRatio = fRatio;
             }
         }
     }
@@ -1205,9 +1206,9 @@ bool CCollision::ProcessLineBox(const CColLine &line, const CColBox &box, CColPo
         {
             if (fRatio < fFinalRatio)
             {
-                fFinalRatio = fRatio;
                 vecFinalPosition = CVector(box.m_vecMax.x, y, z);
                 vecFinalNormal = CVector(1.0f, 0.0f, 0.0f);
+                fFinalRatio = fRatio;
             }
         }
     }
@@ -1224,9 +1225,9 @@ bool CCollision::ProcessLineBox(const CColLine &line, const CColBox &box, CColPo
         {
             if (fRatio < fFinalRatio)
             {
-                fFinalRatio = fRatio;
                 vecFinalPosition = CVector(x, box.m_vecMin.y, z);
                 vecFinalNormal = CVector(0.0f, -1.0f, 0.0f);
+                fFinalRatio = fRatio;
             }
         }
     }
@@ -1243,9 +1244,9 @@ bool CCollision::ProcessLineBox(const CColLine &line, const CColBox &box, CColPo
         {
             if (fRatio < fFinalRatio)
             {
-                fFinalRatio = fRatio;
                 vecFinalPosition = CVector(x, box.m_vecMax.y, z);
                 vecFinalNormal = CVector(0.0f, 1.0f, 0.0f);
+                fFinalRatio = fRatio;
             }
         }
     }
@@ -1262,9 +1263,9 @@ bool CCollision::ProcessLineBox(const CColLine &line, const CColBox &box, CColPo
         {
             if (fRatio < fFinalRatio)
             {
-                fFinalRatio = fRatio;
                 vecFinalPosition = CVector(x, y, box.m_vecMin.z);
                 vecFinalNormal = CVector(0.0f, 0.0f, -1.0f);
+                fFinalRatio = fRatio;
             }
         }
     }
@@ -1281,9 +1282,9 @@ bool CCollision::ProcessLineBox(const CColLine &line, const CColBox &box, CColPo
         {
             if (fRatio < fFinalRatio)
             {
-                fFinalRatio = fRatio;
                 vecFinalPosition = CVector(x, y, box.m_vecMax.z);
                 vecFinalNormal = CVector(0.0f, 0.0f, 1.0f);
+                fFinalRatio = fRatio;
             }
         }
     }

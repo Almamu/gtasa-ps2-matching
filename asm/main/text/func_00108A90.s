@@ -252,7 +252,7 @@ glabel LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 8F88 00108E08 0400228E */  lw         $v0, 0x4($s1)
     /* 8F8C 00108E0C 7002A527 */  addiu      $a1, $sp, 0x270
     /* 8F90 00108E10 21805600 */  addu       $s0, $v0, $s6
-    /* 8F94 00108E14 602E040C */  jal        func_0010B980
+    /* 8F94 00108E14 602E040C */  jal        SetName__18CAnimBlendSequenceFPCc
     /* 8F98 00108E18 2D200002 */   daddu     $a0, $s0, $zero
     /* 8F9C 00108E1C B403A58F */  lw         $a1, 0x3B4($sp)
     /* 8FA0 00108E20 6C2E040C */  jal        SetBoneTag__18CAnimBlendSequenceFi
@@ -754,7 +754,7 @@ glabel LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 96D0 00109550 0400438C */  lw         $v1, 0x4($v0)
     /* 96D4 00109554 D000A28F */  lw         $v0, 0xD0($sp)
     /* 96D8 00109558 21806200 */  addu       $s0, $v1, $v0
-    /* 96DC 0010955C 602E040C */  jal        func_0010B980
+    /* 96DC 0010955C 602E040C */  jal        SetName__18CAnimBlendSequenceFPCc
     /* 96E0 00109560 2D200002 */   daddu     $a0, $s0, $zero
     /* 96E4 00109564 9C03A327 */  addiu      $v1, $sp, 0x39C
     /* 96E8 00109568 0000648C */  lw         $a0, 0x0($v1)

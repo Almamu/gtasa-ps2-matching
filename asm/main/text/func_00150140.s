@@ -400,7 +400,7 @@ glabel UpdateWheelMatrix__11CAutomobileFii
     /* 50848 001506C8 00608044 */  mtc1       $zero, $f12
     /* 5084C 001506CC D000A427 */  addiu      $a0, $sp, 0xD0
     /* 50850 001506D0 86A30046 */  mov.s      $f14, $f20
-    /* 50854 001506D4 803D040C */  jal        func_0010F600
+    /* 50854 001506D4 803D040C */  jal        Rotate__7CMatrixFfff
     /* 50858 001506D8 46630046 */   mov.s     $f13, $f12
     /* 5085C 001506DC 24000010 */  b          .L00150770
     /* 50860 001506E0 00000000 */   nop
@@ -427,7 +427,7 @@ glabel UpdateWheelMatrix__11CAutomobileFii
     /* 508B0 00150730 00688044 */  mtc1       $zero, $f13
     /* 508B4 00150734 02080046 */  mul.s      $f0, $f1, $f0
     /* 508B8 00150738 02AB0246 */  mul.s      $f12, $f21, $f2
-    /* 508BC 0015073C 803D040C */  jal        func_0010F600
+    /* 508BC 0015073C 803D040C */  jal        Rotate__7CMatrixFfff
     /* 508C0 00150740 80A30046 */   add.s     $f14, $f20, $f0
     /* 508C4 00150744 0A000010 */  b          .L00150770
     /* 508C8 00150748 00000000 */   nop
@@ -439,7 +439,7 @@ glabel UpdateWheelMatrix__11CAutomobileFii
     /* 508DC 0015075C 840840C4 */  lwc1       $f0, 0x884($v0)
     /* 508E0 00150760 00688044 */  mtc1       $zero, $f13
     /* 508E4 00150764 86A30046 */  mov.s      $f14, $f20
-    /* 508E8 00150768 803D040C */  jal        func_0010F600
+    /* 508E8 00150768 803D040C */  jal        Rotate__7CMatrixFfff
     /* 508EC 0015076C 02AB0046 */   mul.s     $f12, $f21, $f0
   .L00150770:
     /* 508F0 00150770 C4088292 */  lbu        $v0, 0x8C4($s4)

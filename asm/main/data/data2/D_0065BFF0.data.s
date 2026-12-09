@@ -22,14 +22,14 @@ dlabel D_0065BFF0
     /* 55C1A0 0065C020 70181B00 */ .word func_001B1870
     /* 55C1A4 0065C024 40E52400 */ .word func_0024E540
     /* 55C1A8 0065C028 E0F52400 */ .word func_0024F5E0
-    /* 55C1AC 0065C02C 10FC2400 */ .word func_0024FC10
+    /* 55C1AC 0065C02C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55C1B0 0065C030 60561B00 */ .word Teleport__7CObjectF7CVectorUc
     /* 55C1B4 0065C034 302E1B00 */ .word func_001B2E30
     /* 55C1B8 0065C038 F0331B00 */ .word func_001B33F0
     /* 55C1BC 0065C03C 902A1B00 */ .word func_001B2A90
     /* 55C1C0 0065C040 902D1B00 */ .word Render__7CObjectFv
-    /* 55C1C4 0065C044 D0032700 */ .word func_002703D0
-    /* 55C1C8 0065C048 70042700 */ .word func_00270470
+    /* 55C1C4 0065C044 D0032700 */ .word SetupLighting__7CObjectFv
+    /* 55C1C8 0065C048 70042700 */ .word RemoveLighting__7CObjectFb
     /* 55C1CC 0065C04C 60FB1800 */ .word func_0018FB60
     /* 55C1D0 0065C050 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
     /* 55C1D4 0065C054 00000000 */ .word 0x00000000

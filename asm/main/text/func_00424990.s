@@ -16,7 +16,7 @@ glabel func_00424990
     /* 324B1C 0042499C 08000424 */   addiu     $a0, $zero, 0x8
     /* 324B20 004249A0 03004010 */  beqz       $v0, .L004249B0
     /* 324B24 004249A4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 324B28 004249A8 D888100C */  jal        func_00422360
+    /* 324B28 004249A8 D888100C */  jal        __ct__22CTaskSimpleClearLookAtFv
     /* 324B2C 004249AC 00000000 */   nop
   .L004249B0:
     /* 324B30 004249B0 0000BFDF */  ld         $ra, 0x0($sp)

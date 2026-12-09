@@ -1821,7 +1821,7 @@ glabel func_0030DF30
     /* 20FB18 0030F998 B001A527 */  addiu      $a1, $sp, 0x1B0
     /* 20FB1C 0030F99C 80DC070C */  jal        func_001F7200
     /* 20FB20 0030F9A0 08000624 */   addiu     $a2, $zero, 0x8
-    /* 20FB24 0030F9A4 68110C0C */  jal        func_003045A0
+    /* 20FB24 0030F9A4 68110C0C */  jal        LoadCutsceneData__12CCutsceneMgrFPCc
     /* 20FB28 0030F9A8 B001A427 */   addiu     $a0, $sp, 0x1B0
     /* 20FB2C 0030F9AC 30020010 */  b          .L00310270
     /* 20FB30 0030F9B0 2D100000 */   daddu     $v0, $zero, $zero

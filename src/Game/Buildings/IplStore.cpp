@@ -117,8 +117,8 @@ int32 CIplStore::AddIplSlot(const char *pName)
     pIplDef->interior = false;
     pIplDef->largeIpl = false;
     strcpy(pIplDef->name, pName);
+    pIplDef->ignore = true;  // before ignoreWhenDeleted on the PS2 (0x4DB290)
     pIplDef->ignoreWhenDeleted = false;
-    pIplDef->ignore = true;
 
     return ms_pPool->GetJustIndex(pIplDef);
 }

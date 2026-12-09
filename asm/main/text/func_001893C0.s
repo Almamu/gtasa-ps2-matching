@@ -22,7 +22,7 @@ glabel func_001893C0
     /* 89564 001893E4 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 89568 001893E8 09F84000 */  jalr       $v0
     /* 8956C 001893EC 01000424 */   addiu     $a0, $zero, 0x1
-    /* 89570 001893F0 A8130F0C */  jal        func_003C4EA0
+    /* 89570 001893F0 A8130F0C */  jal        InitPS2SpriteBuffer__Fv
     /* 89574 001893F4 00000000 */   nop
     /* 89578 001893F8 B887050C */  jal        func_00161EE0
     /* 8957C 001893FC 00000000 */   nop

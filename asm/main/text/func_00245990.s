@@ -21,7 +21,7 @@ glabel func_00245990
   .L002459B0:
     /* 145B30 002459B0 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 145B34 002459B4 58B08427 */  addiu      $a0, $gp, %gp_rel(D_00666248)
-    /* 145B38 002459B8 A01A0F0C */  jal        func_003C6A80
+    /* 145B38 002459B8 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 145B3C 002459BC 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 145B40 002459C0 0468220C */  jal        func_89A010
     /* 145B44 002459C4 00000000 */   nop
@@ -49,7 +49,7 @@ glabel func_00245990
   .L00245A18:
     /* 145B98 00245A18 3468220C */  jal        func_89A0D0
     /* 145B9C 00245A1C 00000000 */   nop
-    /* 145BA0 00245A20 E41A0F0C */  jal        func_003C6B90
+    /* 145BA0 00245A20 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 145BA4 00245A24 00000000 */   nop
     /* 145BA8 00245A28 B4078393 */  lbu        $v1, %gp_rel(D_0066B9A4)($gp)
     /* 145BAC 00245A2C 04006010 */  beqz       $v1, .L00245A40

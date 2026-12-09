@@ -3557,7 +3557,7 @@ void CStreaming::StreamOneNewCar()
                         TaxiToLoad = MODEL_CABBIE;
                 }
 
-                if (TaxiToLoad != -1)
+                if (TaxiToLoad >= 0)  // a sign test on the PS2 (0x2CD6A0)
                 {
                     MI = TaxiToLoad;
                     LastLoadedTaxi = TaxiToLoad;
@@ -3915,11 +3915,12 @@ void CStreaming::RemoveDodgyPedsFromRandomSlots()
     {
         switch (ms_pedsLoaded[i])
         {
+        // the PS2's compares 246, 244, 87, 257, 256 (0x2CF800): it tests from the last case up
+        case MODEL_SBFYSTR:
+        case MODEL_SWFYSTR:
         case MODEL_VWFYST1:
         case MODEL_VBFYST2:
         case MODEL_VHFYST3:
-        case MODEL_SBFYSTR:
-        case MODEL_SWFYSTR:
             SetModelIsDeletable(ms_pedsLoaded[i]);
             SetModelTxdIsDeletable(ms_pedsLoaded[i]);
             ms_pedsLoaded[i] = -1;

@@ -19,7 +19,7 @@ dlabel __vt__15CTaskComplexDie
     /* 55FC24 0065FAA4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FC28 0065FAA8 C0A74100 */ .word CreateNextSubTask__15CTaskComplexDieFP4CPed
     /* 55FC2C 0065FAAC C0A84100 */ .word func_0041A8C0
-    /* 55FC30 0065FAB0 50AB4100 */ .word func_0041AB50
+    /* 55FC30 0065FAB0 50AB4100 */ .word ControlSubTask__15CTaskComplexDieFP4CPed
     /* 55FC34 0065FAB4 00000000 */ .word 0x00000000
     /* 55FC38 0065FAB8 00000000 */ .word 0x00000000
     /* 55FC3C 0065FABC 00000000 */ .word 0x00000000

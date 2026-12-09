@@ -19,7 +19,7 @@ dlabel __vt__23CTaskComplexUseSequence
     /* 55F254 0065F0D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F258 0065F0D8 D0394200 */ .word CreateNextSubTask__23CTaskComplexUseSequenceFP4CPed
     /* 55F25C 0065F0DC 203A4200 */ .word CreateFirstSubTask__23CTaskComplexUseSequenceFP4CPed
-    /* 55F260 0065F0E0 D03A4200 */ .word func_00423AD0
+    /* 55F260 0065F0E0 D03A4200 */ .word ControlSubTask__23CTaskComplexUseSequenceFP4CPed
     /* 55F264 0065F0E4 00000000 */ .word 0x00000000
     /* 55F268 0065F0E8 00000000 */ .word 0x00000000
     /* 55F26C 0065F0EC 00000000 */ .word 0x00000000

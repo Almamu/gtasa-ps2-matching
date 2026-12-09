@@ -82,7 +82,7 @@ glabel func_003C6E10
     /* 2C708C 003C6F0C B81680A3 */   sb        $zero, %gp_rel(bTrainingMission__9CGangWars)($gp)
     /* 2C7090 003C6F10 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 2C7094 003C6F14 A8CB8427 */  addiu      $a0, $gp, %gp_rel(D_00667D98)
-    /* 2C7098 003C6F18 A01A0F0C */  jal        func_003C6A80
+    /* 2C7098 003C6F18 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 2C709C 003C6F1C 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 2C70A0 003C6F20 0000BFDF */  ld         $ra, 0x0($sp)
     /* 2C70A4 003C6F24 0800E003 */  jr         $ra

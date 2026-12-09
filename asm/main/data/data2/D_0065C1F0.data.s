@@ -28,7 +28,7 @@ dlabel __vt__7CEntity
     /* 55C3B8 0065C238 50FB1800 */ .word func_0018FB50
     /* 55C3BC 0065C23C 00FA2200 */ .word PreRender__7CEntityFv
     /* 55C3C0 0065C240 60132300 */ .word Render__7CEntityFv
-    /* 55C3C4 0065C244 10032700 */ .word func_00270310
-    /* 55C3C8 0065C248 90032700 */ .word func_00270390
+    /* 55C3C4 0065C244 10032700 */ .word SetupLighting__7CEntityFv
+    /* 55C3C8 0065C248 90032700 */ .word RemoveLighting__7CEntityFb
     /* 55C3CC 0065C24C 60FB1800 */ .word func_0018FB60
 enddlabel __vt__7CEntity

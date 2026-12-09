@@ -239,6 +239,7 @@ void CRenderer::RenderFadingInEntities()
 
     DeActivateDirectional();
     SetAmbientColours();
+    FlagPipelineLightsChanged();  // PS2
 
     CVisibilityPlugins::RenderFadingEntities();
 }
@@ -247,6 +248,7 @@ void CRenderer::RenderFadingInUnderwaterEntities()
 {
     DeActivateDirectional();
     SetAmbientColours();
+    FlagPipelineLightsChanged();  // PS2
 
     CVisibilityPlugins::RenderFadingUnderwaterEntities();
 }
@@ -420,6 +422,7 @@ bool CEntity::SetupLighting()
 {
     if (m_nFlags.bLightObject)
     {
+        FlagPipelineLightsChanged();  // PS2
         ActivateDirectional();
         // libGTASA's rows put the call alone on LightMult's line (1028:24) and the product in the argument (1029:49)
         float LightMult = CPointLights::GenerateLightsAffectingObject(&GetPosition(), NULL, this);
@@ -433,6 +436,7 @@ void CEntity::RemoveLighting(bool reset)
 {
     if (reset)
     {
+        FlagPipelineLightsChanged();  // PS2
         SetAmbientColours();
         DeActivateDirectional();
         CPointLights::RemoveLightsAffectingObject();
@@ -443,11 +447,13 @@ bool CObject::SetupLighting()
 {
     if (m_nPhysicalFlags.bRenderScorched)
     {
+        FlagPipelineLightsChanged();  // PS2
         WorldReplaceNormalLightsWithScorched(Scene.world, 0.18f);
         return true;
     }
     if (m_nFlags.bLightObject)
     {
+        FlagPipelineLightsChanged();  // PS2
         ActivateDirectional();
         return CRenderer::SetupVehiclePedLights(this);
     }
@@ -458,6 +464,7 @@ void CObject::RemoveLighting(bool reset)
 {
     if (reset)
     {
+        FlagPipelineLightsChanged();  // PS2
         CRenderer::RemoveVehiclePedLights(this, reset);
         SetAmbientColours();
         DeActivateDirectional();
@@ -497,12 +504,14 @@ void CRenderer::RemoveVehiclePedLights(CPhysical *pEntity, bool ResetColours)
 
 bool CPed::SetupLighting()
 {
+    FlagPipelineLightsChanged();  // PS2
     ActivateDirectional();
     return CRenderer::SetupVehiclePedLights(this);
 }
 
 void CPed::RemoveLighting(bool reset)
 {
+    FlagPipelineLightsChanged();  // PS2
     CRenderer::RemoveVehiclePedLights(this, reset);
     SetAmbientColours();
     DeActivateDirectional();
@@ -510,12 +519,14 @@ void CPed::RemoveLighting(bool reset)
 
 bool CVehicle::SetupLighting()
 {
+    FlagPipelineLightsChanged();  // PS2
     ActivateDirectional();
     return CRenderer::SetupVehiclePedLights(this);
 }
 
 void CVehicle::RemoveLighting(bool reset)
 {
+    FlagPipelineLightsChanged();  // PS2
     CRenderer::RemoveVehiclePedLights(this, reset);
     SetAmbientColours();
     DeActivateDirectional();
@@ -523,12 +534,14 @@ void CVehicle::RemoveLighting(bool reset)
 
 bool CCutsceneObject::SetupLighting()
 {
+    FlagPipelineLightsChanged();  // PS2
     ActivateDirectional();
     return CRenderer::SetupVehiclePedLights(this);
 }
 
 void CCutsceneObject::RemoveLighting(bool reset)
 {
+    FlagPipelineLightsChanged();  // PS2
     CRenderer::RemoveVehiclePedLights(this, reset);
     SetAmbientColours();
     DeActivateDirectional();

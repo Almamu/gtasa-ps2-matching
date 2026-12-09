@@ -250,7 +250,7 @@ glabel func_00318A00
     /* 218F10 00318D90 21206400 */   addu      $a0, $v1, $a0
     /* 218F14 00318D94 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 218F18 00318D98 00608244 */  mtc1       $v0, $f12
-    /* 218F1C 00318D9C F092090C */  jal        func_00264BC0
+    /* 218F1C 00318D9C F092090C */  jal        MakePlayerSafe__11CPlayerInfoFbf
     /* 218F20 00318DA0 2D280000 */   daddu     $a1, $zero, $zero
     /* 218F24 00318DA4 06000010 */  b          .L00318DC0
     /* 218F28 00318DA8 00000000 */   nop
@@ -258,7 +258,7 @@ glabel func_00318A00
   .L00318DB0:
     /* 218F30 00318DB0 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 218F34 00318DB4 00608244 */  mtc1       $v0, $f12
-    /* 218F38 00318DB8 F092090C */  jal        func_00264BC0
+    /* 218F38 00318DB8 F092090C */  jal        MakePlayerSafe__11CPlayerInfoFbf
     /* 218F3C 00318DBC 01000524 */   addiu     $a1, $zero, 0x1
   .L00318DC0:
     /* 218F40 00318DC0 CF020010 */  b          .L00319900
