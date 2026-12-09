@@ -722,8 +722,7 @@ void CEntity::PreRender()
         }
         else if (m_nModelIndex == MODEL_MISSILE)  // the missile
         {
-            // PC only: nothing during a replay's playback
-            if (CReplay::Mode != REPLAY_MODE_PLAYBACK)
+            // the PC's test for a replay's playback was here (the PS2 has no CReplay)
             {
                 CVector TempCoors = GetPosition();
                 float I = (CGeneral::GetRandomNumber() & 15) * 0.0625f;

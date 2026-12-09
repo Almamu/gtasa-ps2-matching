@@ -940,9 +940,9 @@ glabel func_00201AC0
     /* 1029BC 0020283C 31000224 */  addiu      $v0, $zero, 0x31
     /* 1029C0 00202840 02006210 */  beq        $v1, $v0, .L0020284C
     /* 1029C4 00202844 00000000 */   nop
-    /* 1029C8 00202848 60D480A3 */  sb         $zero, %gp_rel(D_00668650)($gp)
+    /* 1029C8 00202848 60D480A3 */  sb         $zero, %gp_rel(m_bSpeedFXUserFlagCurrentFrame__12CPostEffects)($gp)
   .L0020284C:
-    /* 1029CC 0020284C 040580A3 */  sb         $zero, %gp_rel(D_0066B6F4)($gp)
+    /* 1029CC 0020284C 040580A3 */  sb         $zero, %gp_rel(gbFirstPersonRunThisFrame)($gp)
     /* 1029D0 00202850 40000324 */  addiu      $v1, $zero, 0x40
     /* 1029D4 00202854 0C002286 */  lh         $v0, 0xC($s1)
     /* 1029D8 00202858 02014310 */  beq        $v0, $v1, .L00202C64
@@ -1140,7 +1140,7 @@ glabel func_00201AC0
     /* 102CAC 00202B2C 2D202002 */  daddu      $a0, $s1, $zero
     /* 102CB0 00202B30 06A30046 */  mov.s      $f12, $f20
     /* 102CB4 00202B34 E001A527 */  addiu      $a1, $sp, 0x1E0
-    /* 102CB8 00202B38 D82E080C */  jal        func_0020BB60
+    /* 102CB8 00202B38 D82E080C */  jal        Process_1stPerson__4CCamFRC7CVectorfff
     /* 102CBC 00202B3C 86AB0046 */   mov.s     $f14, $f21
     /* 102CC0 00202B40 67000010 */  b          .L00202CE0
     /* 102CC4 00202B44 00000000 */   nop
@@ -1192,12 +1192,12 @@ glabel func_00201AC0
     /* 102D5C 00202BDC 40000010 */  b          .L00202CE0
     /* 102D60 00202BE0 00000000 */   nop
   .L00202BE4:
-    /* 102D64 00202BE4 50A3080C */  jal        func_00228D40
+    /* 102D64 00202BE4 50A3080C */  jal        Process_DW_HeliChaseCam__4CCamFb
     /* 102D68 00202BE8 2D280000 */   daddu     $a1, $zero, $zero
     /* 102D6C 00202BEC 3C000010 */  b          .L00202CE0
     /* 102D70 00202BF0 00000000 */   nop
   .L00202BF4:
-    /* 102D74 00202BF4 A4A6080C */  jal        func_00229A90
+    /* 102D74 00202BF4 A4A6080C */  jal        Process_DW_CamManCam__4CCamFb
     /* 102D78 00202BF8 2D280000 */   daddu     $a1, $zero, $zero
     /* 102D7C 00202BFC 38000010 */  b          .L00202CE0
     /* 102D80 00202C00 00000000 */   nop

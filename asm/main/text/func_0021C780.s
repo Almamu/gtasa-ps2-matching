@@ -154,7 +154,7 @@ glabel func_0021C780
     /* 11CAFC 0021C97C 90034524 */   addiu     $a1, $v0, 0x390
     /* 11CB00 0021C980 2D202002 */  daddu      $a0, $s1, $zero
   .L0021C984:
-    /* 11CB04 0021C984 A053080C */  jal        func_00214E80
+    /* 11CB04 0021C984 A053080C */  jal        CamControl__7CCameraFv
     /* 11CB08 0021C988 00000000 */   nop
     /* 11CB0C 0021C98C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 11CB10 0021C990 589D080C */  jal        ProcessScriptedCommands__7CCameraFv
@@ -1683,7 +1683,7 @@ glabel func_0021C780
     /* 11E1C0 0021E040 5409228E */  lw         $v0, 0x954($s1)
     /* 11E1C4 0021E044 01000324 */  addiu      $v1, $zero, 0x1
     /* 11E1C8 0021E048 800040C4 */  lwc1       $f0, 0x80($v0)
-    /* 11E1CC 0021E04C F00080E7 */  swc1       $f0, %gp_rel(D_0066B2E0)($gp)
+    /* 11E1CC 0021E04C F00080E7 */  swc1       $f0, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 11E1D0 0021E050 5409228E */  lw         $v0, 0x954($s1)
     /* 11E1D4 0021E054 840040C4 */  lwc1       $f0, 0x84($v0)
     /* 11E1D8 0021E058 F40080E7 */  swc1       $f0, %gp_rel(ms_fFarClipZ__5CDraw)($gp)

@@ -15,7 +15,7 @@ glabel func_00530FC0
     /* 431148 00530FC8 0000B0FF */  sd         $s0, 0x0($sp)
     /* 43114C 00530FCC 1000B2FF */  sd         $s2, 0x10($sp)
     /* 431150 00530FD0 1800BFFF */  sd         $ra, 0x18($sp)
-    /* 431154 00530FD4 8CC4140C */  jal        func_00531230
+    /* 431154 00530FD4 8CC4140C */  jal        fptodp
     /* 431158 00530FD8 00000000 */   nop
     /* 43115C 00530FDC 2D884000 */  daddu      $s1, $v0, $zero
     /* 431160 00530FE0 2D280000 */  daddu      $a1, $zero, $zero

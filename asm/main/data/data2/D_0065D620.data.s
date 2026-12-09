@@ -55,7 +55,7 @@ dlabel __vt__8CTrailer
     /* 55D854 0065D6D4 50651500 */ .word SetUpWheelColModel__11CAutomobileFP9CColModel
     /* 55D858 0065D6D8 F0671500 */ .word func_001567F0
     /* 55D85C 0065D6DC B0731500 */ .word func_001573B0
-    /* 55D860 0065D6E0 50661700 */ .word func_00176650
+    /* 55D860 0065D6E0 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55D864 0065D6E4 20DD1300 */ .word func_0013DD20
     /* 55D868 0065D6E8 708F3D00 */ .word func_003D8F70
     /* 55D86C 0065D6EC 90481400 */ .word func_00144890

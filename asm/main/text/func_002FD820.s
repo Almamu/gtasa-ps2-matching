@@ -143,7 +143,7 @@ glabel func_002FD820
     /* 1FDB70 002FD9F0 4C90090C */  jal        FindPlayerPed__Fi
     /* 1FDB74 002FD9F4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1FDB78 002FD9F8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 1FDB7C 002FD9FC 60FB0B0C */  jal        func_002FED80
+    /* 1FDB7C 002FD9FC 60FB0B0C */  jal        GenerateHeli__5CHeliFP4CPedb
     /* 1FDB80 002FDA00 2D204000 */   daddu     $a0, $v0, $zero
     /* 1FDB84 002FDA04 500F838F */  lw         $v1, %gp_rel(pHelis__5CHeli)($gp)
     /* 1FDB88 002FDA08 07006014 */  bnez       $v1, .L002FDA28

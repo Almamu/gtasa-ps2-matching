@@ -75,7 +75,7 @@ glabel func_001F57C0
     /* F5A34 001F58B4 70C7070C */  jal        RemoveAllRecordingsThatArentUsed__17CVehicleRecordingFv
     /* F5A38 001F58B8 00000000 */   nop
     /* F5A3C 001F58BC 7000043C */  lui        $a0, %hi(TheCamera)
-    /* F5A40 001F58C0 4082080C */  jal        func_00220900
+    /* F5A40 001F58C0 4082080C */  jal        SetWideScreenOff__7CCameraFv
     /* F5A44 001F58C4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* F5A48 001F58C8 7000013C */  lui        $at, %hi(D_006FE675)
     /* F5A4C 001F58CC 7000043C */  lui        $a0, %hi(TheCamera)

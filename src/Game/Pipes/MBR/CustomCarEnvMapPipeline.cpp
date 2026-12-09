@@ -315,6 +315,18 @@ float CCustomCarEnvMapPipeline::GetFxSpecSpecularity(RpMaterial *pMaterial)
     return pData->fSpecularity;
 }
 
+// inline on the PS2: RegisterPlugin (508120) stores the fake data's defaults itself, and there's no copy of its own
+inline void CCustomCarEnvMapPipeline::SetCustomEnvMapPipeMaterialDataDefaults(CustomEnvMapPipeMaterialData *pData)
+{
+    pData->SetfEnvScaleX(1.0f);
+    pData->SetfEnvScaleY(1.0f);
+    pData->SetfEnvTransSclX(1.0f);
+    pData->SetfEnvTransSclY(1.0f);
+    pData->SetfShininess(1.0f);
+    pData->pEnvTexture = NULL;
+    pData->nCurrentRenderFrame = 0;
+}
+
 RwBool CCustomCarEnvMapPipeline::RegisterPlugin()
 {
     ms_envMapPluginOffset =
@@ -352,17 +364,6 @@ RwBool CCustomCarEnvMapPipeline::RegisterPlugin()
     }
 
     return TRUE;
-}
-
-void CCustomCarEnvMapPipeline::SetCustomEnvMapPipeMaterialDataDefaults(CustomEnvMapPipeMaterialData *pData)
-{
-    pData->SetfEnvScaleX(1.0f);
-    pData->SetfEnvScaleY(1.0f);
-    pData->SetfEnvTransSclX(1.0f);
-    pData->SetfEnvTransSclY(1.0f);
-    pData->SetfShininess(1.0f);
-    pData->pEnvTexture = NULL;
-    pData->nCurrentRenderFrame = 0;
 }
 
 void *CCustomCarEnvMapPipeline::pluginEnvMatConstructorCB(void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)

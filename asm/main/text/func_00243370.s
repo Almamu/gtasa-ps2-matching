@@ -150,7 +150,7 @@ glabel func_00243370
     /* 143700 00243580 880F8293 */  lbu        $v0, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 143704 00243584 04004014 */  bnez       $v0, .L00243598
     /* 143708 00243588 00000000 */   nop
-    /* 14370C 0024358C F8590A0C */  jal        func_002967E0
+    /* 14370C 0024358C F8590A0C */  jal        Process__17CTheCarGeneratorsFv
     /* 143710 00243590 00000000 */   nop
     /* 143714 00243594 00000000 */  nop
   .L00243598:
@@ -186,7 +186,7 @@ glabel func_00243370
     /* 14378C 0024360C 00000000 */   nop
     /* 143790 00243610 10CC0B0C */  jal        Update__10CSpecialFXFv
     /* 143794 00243614 00000000 */   nop
-    /* 143798 00243618 DCAB0E0C */  jal        func_003AAF70
+    /* 143798 00243618 DCAB0E0C */  jal        Update__6CRopesFv
     /* 14379C 0024361C 00000000 */   nop
   .L00243620:
     /* 1437A0 00243620 E849140C */  jal        func_005127A0

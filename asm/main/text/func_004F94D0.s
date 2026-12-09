@@ -54,15 +54,15 @@ glabel QuatToEuler__10BoneNode_cFP6RtQuatP5RwV3d
     /* 3F96F4 004F9574 06C30046 */  mov.s      $f12, $f24
     /* 3F96F8 004F9578 00000000 */  nop
     /* 3F96FC 004F957C 00000000 */  nop
-    /* 3F9700 004F9580 8CC4140C */  jal        func_00531230
+    /* 3F9700 004F9580 8CC4140C */  jal        fptodp
     /* 3F9704 004F9584 00000000 */   nop
     /* 3F9708 004F9588 2D904000 */  daddu      $s2, $v0, $zero
-    /* 3F970C 004F958C 8CC4140C */  jal        func_00531230
+    /* 3F970C 004F958C 8CC4140C */  jal        fptodp
     /* 3F9710 004F9590 06CB0046 */   mov.s     $f12, $f25
     /* 3F9714 004F9594 2D204002 */  daddu      $a0, $s2, $zero
     /* 3F9718 004F9598 F8EC140C */  jal        func_0053B3E0
     /* 3F971C 004F959C 2D284000 */   daddu     $a1, $v0, $zero
-    /* 3F9720 004F95A0 9AC7140C */  jal        func_00531E68
+    /* 3F9720 004F95A0 9AC7140C */  jal        dptofp
     /* 3F9724 004F95A4 2D204000 */   daddu     $a0, $v0, $zero
     /* 3F9728 004F95A8 3443033C */  lui        $v1, (0x43340000 >> 16)
     /* 3F972C 004F95AC 4940023C */  lui        $v0, (0x40490FDB >> 16)
@@ -89,19 +89,19 @@ glabel QuatToEuler__10BoneNode_cFP6RtQuatP5RwV3d
     /* 3F9780 004F9600 03AB1946 */  div.s      $f12, $f21, $f25
     /* 3F9784 004F9604 00000000 */  nop
     /* 3F9788 004F9608 00000000 */  nop
-    /* 3F978C 004F960C 8CC4140C */  jal        func_00531230
+    /* 3F978C 004F960C 8CC4140C */  jal        fptodp
     /* 3F9790 004F9610 00000000 */   nop
     /* 3F9794 004F9614 00000000 */  nop
     /* 3F9798 004F9618 00000000 */  nop
     /* 3F979C 004F961C 03A31946 */  div.s      $f12, $f20, $f25
     /* 3F97A0 004F9620 00000000 */  nop
     /* 3F97A4 004F9624 00000000 */  nop
-    /* 3F97A8 004F9628 8CC4140C */  jal        func_00531230
+    /* 3F97A8 004F9628 8CC4140C */  jal        fptodp
     /* 3F97AC 004F962C 2D884000 */   daddu     $s1, $v0, $zero
     /* 3F97B0 004F9630 2D202002 */  daddu      $a0, $s1, $zero
     /* 3F97B4 004F9634 F8EC140C */  jal        func_0053B3E0
     /* 3F97B8 004F9638 2D284000 */   daddu     $a1, $v0, $zero
-    /* 3F97BC 004F963C 9AC7140C */  jal        func_00531E68
+    /* 3F97BC 004F963C 9AC7140C */  jal        dptofp
     /* 3F97C0 004F9640 2D204000 */   daddu     $a0, $v0, $zero
     /* 3F97C4 004F9644 00000000 */  nop
     /* 3F97C8 004F9648 00000000 */  nop
@@ -116,19 +116,19 @@ glabel QuatToEuler__10BoneNode_cFP6RtQuatP5RwV3d
     /* 3F97EC 004F966C 03B31946 */  div.s      $f12, $f22, $f25
     /* 3F97F0 004F9670 00000000 */  nop
     /* 3F97F4 004F9674 00000000 */  nop
-    /* 3F97F8 004F9678 8CC4140C */  jal        func_00531230
+    /* 3F97F8 004F9678 8CC4140C */  jal        fptodp
     /* 3F97FC 004F967C 000000E6 */   swc1      $f0, 0x0($s0)
     /* 3F9800 004F9680 00000000 */  nop
     /* 3F9804 004F9684 00000000 */  nop
     /* 3F9808 004F9688 03BB1946 */  div.s      $f12, $f23, $f25
     /* 3F980C 004F968C 00000000 */  nop
     /* 3F9810 004F9690 00000000 */  nop
-    /* 3F9814 004F9694 8CC4140C */  jal        func_00531230
+    /* 3F9814 004F9694 8CC4140C */  jal        fptodp
     /* 3F9818 004F9698 2D884000 */   daddu     $s1, $v0, $zero
     /* 3F981C 004F969C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3F9820 004F96A0 F8EC140C */  jal        func_0053B3E0
     /* 3F9824 004F96A4 2D284000 */   daddu     $a1, $v0, $zero
-    /* 3F9828 004F96A8 9AC7140C */  jal        func_00531E68
+    /* 3F9828 004F96A8 9AC7140C */  jal        dptofp
     /* 3F982C 004F96AC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3F9830 004F96B0 3443043C */  lui        $a0, (0x43340000 >> 16)
     /* 3F9834 004F96B4 4940033C */  lui        $v1, (0x40490FDB >> 16)
@@ -153,7 +153,7 @@ glabel QuatToEuler__10BoneNode_cFP6RtQuatP5RwV3d
     /* 3F987C 004F96FC 02100046 */  mul.s      $f0, $f2, $f0
     /* 3F9880 004F9700 1A081446 */  mula.s     $f1, $f20
     /* 3F9884 004F9704 1D001546 */  msub.s     $f0, $f0, $f21
-    /* 3F9888 004F9708 8CC4140C */  jal        func_00531230
+    /* 3F9888 004F9708 8CC4140C */  jal        fptodp
     /* 3F988C 004F970C 07030046 */   neg.s     $f12, $f0
     /* 3F9890 004F9710 2D884000 */  daddu      $s1, $v0, $zero
     /* 3F9894 004F9714 0040023C */  lui        $v0, (0x40000000 >> 16)
@@ -166,12 +166,12 @@ glabel QuatToEuler__10BoneNode_cFP6RtQuatP5RwV3d
     /* 3F98B0 004F9730 00000000 */  nop
     /* 3F98B4 004F9734 19000146 */  suba.s     $f0, $f1
     /* 3F98B8 004F9738 02101446 */  mul.s      $f0, $f2, $f20
-    /* 3F98BC 004F973C 8CC4140C */  jal        func_00531230
+    /* 3F98BC 004F973C 8CC4140C */  jal        fptodp
     /* 3F98C0 004F9740 1D031446 */   msub.s    $f12, $f0, $f20
     /* 3F98C4 004F9744 2D202002 */  daddu      $a0, $s1, $zero
     /* 3F98C8 004F9748 F8EC140C */  jal        func_0053B3E0
     /* 3F98CC 004F974C 2D284000 */   daddu     $a1, $v0, $zero
-    /* 3F98D0 004F9750 9AC7140C */  jal        func_00531E68
+    /* 3F98D0 004F9750 9AC7140C */  jal        dptofp
     /* 3F98D4 004F9754 2D204000 */   daddu     $a0, $v0, $zero
     /* 3F98D8 004F9758 3443033C */  lui        $v1, (0x43340000 >> 16)
     /* 3F98DC 004F975C 4940023C */  lui        $v0, (0x40490FDB >> 16)
@@ -183,17 +183,17 @@ glabel QuatToEuler__10BoneNode_cFP6RtQuatP5RwV3d
     /* 3F98F4 004F9774 03000146 */  div.s      $f0, $f0, $f1
     /* 3F98F8 004F9778 00000000 */  nop
     /* 3F98FC 004F977C 00608044 */  mtc1       $zero, $f12
-    /* 3F9900 004F9780 8CC4140C */  jal        func_00531230
+    /* 3F9900 004F9780 8CC4140C */  jal        fptodp
     /* 3F9904 004F9784 000000E6 */   swc1      $f0, 0x0($s0)
     /* 3F9908 004F9788 2D884000 */  daddu      $s1, $v0, $zero
     /* 3F990C 004F978C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3F9910 004F9790 00608244 */  mtc1       $v0, $f12
-    /* 3F9914 004F9794 8CC4140C */  jal        func_00531230
+    /* 3F9914 004F9794 8CC4140C */  jal        fptodp
     /* 3F9918 004F9798 00000000 */   nop
     /* 3F991C 004F979C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3F9920 004F97A0 F8EC140C */  jal        func_0053B3E0
     /* 3F9924 004F97A4 2D284000 */   daddu     $a1, $v0, $zero
-    /* 3F9928 004F97A8 9AC7140C */  jal        func_00531E68
+    /* 3F9928 004F97A8 9AC7140C */  jal        dptofp
     /* 3F992C 004F97AC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3F9930 004F97B0 3443043C */  lui        $a0, (0x43340000 >> 16)
     /* 3F9934 004F97B4 4940033C */  lui        $v1, (0x40490FDB >> 16)

@@ -370,7 +370,7 @@ glabel func_0030D3E0
     /* 20DA84 0030D904 00000000 */   nop
   .L0030D908:
     /* 20DA88 0030D908 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 20DA8C 0030D90C 4082080C */  jal        func_00220900
+    /* 20DA8C 0030D90C 4082080C */  jal        SetWideScreenOff__7CCameraFv
     /* 20DA90 0030D910 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 20DA94 0030D914 00000000 */  nop
   .L0030D918:

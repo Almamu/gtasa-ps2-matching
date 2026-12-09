@@ -407,7 +407,7 @@ glabel _sceSnprintf
     /* 43DD44 0053DBC4 23205100 */   subu      $a0, $v0, $s1
   jlabel .L0053DBC8
     /* 43DD48 0053DBC8 0800DE27 */  addiu      $fp, $fp, 0x8
-    /* 43DD4C 0053DBCC 9AC7140C */  jal        func_00531E68
+    /* 43DD4C 0053DBCC 9AC7140C */  jal        dptofp
     /* 43DD50 0053DBD0 F8FFC4DF */   ld        $a0, -0x8($fp)
     /* 43DD54 0053DBD4 06030046 */  mov.s      $f12, $f0
     /* 43DD58 0053DBD8 00008044 */  mtc1       $zero, $f0
@@ -420,7 +420,7 @@ glabel _sceSnprintf
     /* 43DD74 0053DBF4 C7010010 */  b          .L0053E314
     /* 43DD78 0053DBF8 0100D726 */   addiu     $s7, $s6, 0x1
   .L0053DBFC:
-    /* 43DD7C 0053DBFC 8CC4140C */  jal        func_00531230
+    /* 43DD7C 0053DBFC 8CC4140C */  jal        fptodp
     /* 43DD80 0053DC00 0100D726 */   addiu     $s7, $s6, 0x1
     /* 43DD84 0053DC04 4400A48F */  lw         $a0, 0x44($sp)
     /* 43DD88 0053DC08 2D384000 */  daddu      $a3, $v0, $zero

@@ -350,7 +350,7 @@ glabel func_0030DF30
     /* 20E5D0 0030E450 2402A3A7 */  sh         $v1, 0x224($sp)
     /* 20E5D4 0030E454 2602A2A7 */  sh         $v0, 0x226($sp)
     /* 20E5D8 0030E458 2402A68F */  lw         $a2, 0x224($sp)
-    /* 20E5DC 0030E45C 28B0070C */  jal        func_001EC0A0
+    /* 20E5DC 0030E45C 28B0070C */  jal        FindNodeCoorsForScript__9CPathFindF12CNodeAddressPb
     /* 20E5E0 0030E460 2E02A727 */   addiu     $a3, $sp, 0x22E
     /* 20E5E4 0030E464 2E02A293 */  lbu        $v0, 0x22E($sp)
     /* 20E5E8 0030E468 0D004010 */  beqz       $v0, .L0030E4A0
@@ -526,7 +526,7 @@ glabel func_0030DF30
     /* 20E864 0030E6E4 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 20E868 0030E6E8 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* 20E86C 0030E6EC D400A3C7 */  lwc1       $f3, 0xD4($sp)
-    /* 20E870 0030E6F0 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 20E870 0030E6F0 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 20E874 0030E6F4 00181446 */  add.s      $f0, $f3, $f20
     /* 20E878 0030E6F8 34000146 */  c.lt.s     $f0, $f1
     /* 20E87C 0030E6FC 04000045 */  bc1f       .L0030E710
@@ -626,7 +626,7 @@ glabel func_0030DF30
     /* 20E9D4 0030E854 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 20E9D8 0030E858 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* 20E9DC 0030E85C C400A3C7 */  lwc1       $f3, 0xC4($sp)
-    /* 20E9E0 0030E860 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 20E9E0 0030E860 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 20E9E4 0030E864 00181446 */  add.s      $f0, $f3, $f20
     /* 20E9E8 0030E868 34000146 */  c.lt.s     $f0, $f1
     /* 20E9EC 0030E86C 04000045 */  bc1f       .L0030E880
@@ -755,7 +755,7 @@ glabel func_0030DF30
     /* 20EBAC 0030EA2C 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 20EBB0 0030EA30 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* 20EBB4 0030EA34 B400A3C7 */  lwc1       $f3, 0xB4($sp)
-    /* 20EBB8 0030EA38 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 20EBB8 0030EA38 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 20EBBC 0030EA3C 00181446 */  add.s      $f0, $f3, $f20
     /* 20EBC0 0030EA40 34000146 */  c.lt.s     $f0, $f1
     /* 20EBC4 0030EA44 04000045 */  bc1f       .L0030EA58
@@ -855,7 +855,7 @@ glabel func_0030DF30
     /* 20ED1C 0030EB9C 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 20ED20 0030EBA0 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* 20ED24 0030EBA4 A400A3C7 */  lwc1       $f3, 0xA4($sp)
-    /* 20ED28 0030EBA8 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 20ED28 0030EBA8 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 20ED2C 0030EBAC 00181446 */  add.s      $f0, $f3, $f20
     /* 20ED30 0030EBB0 34000146 */  c.lt.s     $f0, $f1
     /* 20ED34 0030EBB4 04000045 */  bc1f       .L0030EBC8
@@ -983,7 +983,7 @@ glabel func_0030DF30
     /* 20EEF0 0030ED70 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 20EEF4 0030ED74 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* 20EEF8 0030ED78 9400A3C7 */  lwc1       $f3, 0x94($sp)
-    /* 20EEFC 0030ED7C F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 20EEFC 0030ED7C F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 20EF00 0030ED80 00181446 */  add.s      $f0, $f3, $f20
     /* 20EF04 0030ED84 34000146 */  c.lt.s     $f0, $f1
     /* 20EF08 0030ED88 03000045 */  bc1f       .L0030ED98
@@ -1082,7 +1082,7 @@ glabel func_0030DF30
     /* 20F05C 0030EEDC 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 20F060 0030EEE0 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* 20F064 0030EEE4 8400A3C7 */  lwc1       $f3, 0x84($sp)
-    /* 20F068 0030EEE8 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 20F068 0030EEE8 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 20F06C 0030EEEC 00181446 */  add.s      $f0, $f3, $f20
     /* 20F070 0030EEF0 34000146 */  c.lt.s     $f0, $f1
     /* 20F074 0030EEF4 04000045 */  bc1f       .L0030EF08

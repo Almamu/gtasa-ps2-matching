@@ -701,38 +701,39 @@ bool CBike::DamageKnockOffRider(CVehicle *pVehicle, float fImpulse, uint16 nPiec
         if (fFallImpulse > FALLTHRESHOLD || (pVehicle->pDriver->m_nPedFlags.CantBeKnockedOffBike == KNOCKOFFBIKE_EASY &&
                                              fFallImpulse > FALLTHRESHOLD_EASY))
         {
-            if ((pVehicle->pDriver && pVehicle->pDriver->m_nPedFlags.CantBeKnockedOffBike == KNOCKOFFBIKE_NEVER) ||
-                (pVehicle->pPassengers[0] &&
-                 pVehicle->pPassengers[0]->m_nPedFlags.CantBeKnockedOffBike == KNOCKOFFBIKE_NEVER))
-                return false;
-
-            CVector2D dir2d(-1.0f * vecDamageNormal.x, -1.0f * vecDamageNormal.y);
-            int32 dirOffset = BIKE_NO_KNOCKOFF_DIRECTION;
-
-            if (pVehicle->pDriver)
+            // the PS2's never-knocked-off riders skip to the function's return false (3245c8)
+            if (!((pVehicle->pDriver && pVehicle->pDriver->m_nPedFlags.CantBeKnockedOffBike == KNOCKOFFBIKE_NEVER) ||
+                  (pVehicle->pPassengers[0] &&
+                   pVehicle->pPassengers[0]->m_nPedFlags.CantBeKnockedOffBike == KNOCKOFFBIKE_NEVER)))
             {
-                dirOffset = pVehicle->pDriver->GetLocalDirection(dir2d);
-                CEventKnockOffBike event(pVehicle, pVehicle->m_vecMoveSpeed, vecDamageNormal, fImpulse,
-                                         fFallImpulse * BIKE_FALL_DAMAGE_MULT, WEAPONTYPE_RAMMEDBYCAR, dirOffset, 0,
-                                         NULL, true, false);
-                pVehicle->pDriver->GetPedIntelligence()->AddEvent(event, false);
+                CVector2D dir2d(-1.0f * vecDamageNormal.x, -1.0f * vecDamageNormal.y);
+                int32 dirOffset = BIKE_NO_KNOCKOFF_DIRECTION;
+
+                if (pVehicle->pDriver)
+                {
+                    dirOffset = pVehicle->pDriver->GetLocalDirection(dir2d);
+                    CEventKnockOffBike event(pVehicle, pVehicle->m_vecMoveSpeed, vecDamageNormal, fImpulse,
+                                             fFallImpulse * BIKE_FALL_DAMAGE_MULT, WEAPONTYPE_RAMMEDBYCAR, dirOffset, 0,
+                                             NULL, true, false);
+                    pVehicle->pDriver->GetPedIntelligence()->AddEvent(event, false);
+                }
+
+                if (pVehicle->pPassengers[0])
+                {
+                    if (dirOffset == BIKE_NO_KNOCKOFF_DIRECTION)
+                        dirOffset = pVehicle->pPassengers[0]->GetLocalDirection(dir2d);
+
+                    CEventKnockOffBike event(pVehicle, pVehicle->m_vecMoveSpeed, vecDamageNormal, fImpulse,
+                                             fFallImpulse * BIKE_FALL_DAMAGE_MULT, WEAPONTYPE_RAMMEDBYCAR, dirOffset, 0,
+                                             NULL, false, false);
+                    pVehicle->pPassengers[0]->GetPedIntelligence()->AddEvent(event, false);
+                    // RV: libGTASA declares a third CEventKnockOffBike event here (DWARF line 782, for a driver who is the
+                    // player); declared, it calls PC's out-of-line CEventKnockOffBike constructor (4afcf0), and PC's
+                    // function makes two such calls, both above, so PC's source didn't have it
+                }
+
+                return true;
             }
-
-            if (pVehicle->pPassengers[0])
-            {
-                if (dirOffset == BIKE_NO_KNOCKOFF_DIRECTION)
-                    dirOffset = pVehicle->pPassengers[0]->GetLocalDirection(dir2d);
-
-                CEventKnockOffBike event(pVehicle, pVehicle->m_vecMoveSpeed, vecDamageNormal, fImpulse,
-                                         fFallImpulse * BIKE_FALL_DAMAGE_MULT, WEAPONTYPE_RAMMEDBYCAR, dirOffset, 0,
-                                         NULL, false, false);
-                pVehicle->pPassengers[0]->GetPedIntelligence()->AddEvent(event, false);
-                // RV: libGTASA declares a third CEventKnockOffBike event here (DWARF line 782, for a driver who is the
-                // player); declared, it calls PC's out-of-line CEventKnockOffBike constructor (4afcf0), and PC's
-                // function makes two such calls, both above, so PC's source didn't have it
-            }
-
-            return true;
         }
     }
 
@@ -941,9 +942,6 @@ void CBike::ProcessControl()
     nBrakesOn = 0;
     m_nBikeFlags.bPlayerBoost = false;
     m_nVehicleFlags.bRestingOnPhysical = false;
-
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
 
     ProcessCarAlarm();
 

@@ -1942,7 +1942,7 @@ glabel Render__12CPostEffectsFv
     /* 41587C 005156FC 5CD48293 */  lbu        $v0, %gp_rel(D_0066864C)($gp)
     /* 415880 00515700 6D004010 */  beqz       $v0, .L005158B8
     /* 415884 00515704 00000000 */   nop
-    /* 415888 00515708 60D48293 */  lbu        $v0, %gp_rel(D_00668650)($gp)
+    /* 415888 00515708 60D48293 */  lbu        $v0, %gp_rel(m_bSpeedFXUserFlagCurrentFrame__12CPostEffects)($gp)
     /* 41588C 0051570C 6A004010 */  beqz       $v0, .L005158B8
     /* 415890 00515710 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 415894 00515714 B48F090C */  jal        FindPlayerVehicle__Fib
@@ -2061,7 +2061,7 @@ glabel Render__12CPostEffectsFv
     /* 415A34 005158B4 54168CC7 */   lwc1      $f12, %gp_rel(D_0066C844)($gp)
   .L005158B8:
     /* 415A38 005158B8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 415A3C 005158BC 60D482A3 */  sb         $v0, %gp_rel(D_00668650)($gp)
+    /* 415A3C 005158BC 60D482A3 */  sb         $v0, %gp_rel(m_bSpeedFXUserFlagCurrentFrame__12CPostEffects)($gp)
     /* 415A40 005158C0 880F8293 */  lbu        $v0, %gp_rel(ms_running__12CCutsceneMgr)($gp)
     /* 415A44 005158C4 541680AF */  sw         $zero, %gp_rel(D_0066C844)($gp)
     /* 415A48 005158C8 05004014 */  bnez       $v0, .L005158E0

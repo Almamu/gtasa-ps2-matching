@@ -568,7 +568,8 @@ public:
     // GetAmountWheelMoved 509870, then DisableControlsCamera 509880 and EnableControlsCamera 509890
     // libGTASA's Pad.h:805 (a declaration outside its CPad entry), ahead of DisableControlsPedCode as entryexits.cpp's
     // copies are (43e140, 43e150)
-    bool IsDisabled() { return DisablePlayerControls != 0 ? true : false; }
+    // the mask itself on the PS2: CCamera::CamControl tests the halfword (21a44c)
+    UInt16 IsDisabled() { return DisablePlayerControls; }
     // libGTASA inlines EnableControlsCamera from Pad.h:807, among the in-class one-liners of 805-823 (CamControl's calls)
     void DisableControlsCamera() { DisablePlayerControls |= DISABLE_CONTROLS_CAMERA; }
     void EnableControlsCamera() { DisablePlayerControls &= ~DISABLE_CONTROLS_CAMERA; }

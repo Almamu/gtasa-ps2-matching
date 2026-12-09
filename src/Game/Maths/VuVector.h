@@ -57,3 +57,31 @@ inline void CVuVector::operator-=(const CVuVector &v)
         sqc2 vf1, 0(pA)
     }
 }
+
+class CMatrix;
+
+// VU0's transform of a point by a matrix (its rows and the translation, w = 1), the point read unaligned
+// (CCamera::IsSphereVisible inlined in CEntity::GetIsOnScreen, 2315d8)
+inline void TransformPoint(CVuVector &out, const CMatrix &mat, const CVector &in)
+{
+    CVuVector *pOut = &out;
+    const CMatrix *pM = &mat;
+    const CVector *pIn = &in;
+    asm volatile
+    {
+        ldr t0, 0(pIn)
+        ldl t0, 7(pIn)
+        lw t1, 8(pIn)
+        pcpyld t2, t1, t0
+        qmtc2.ni t2, vf1
+        lqc2 vf2, 0(pM)
+        lqc2 vf3, 0x10(pM)
+        lqc2 vf4, 0x20(pM)
+        lqc2 vf5, 0x30(pM)
+        vmulax.xyz ACC, vf2, vf1x
+        vmadday.xyz ACC, vf3, vf1y
+        vmaddaz.xyz ACC, vf4, vf1z
+        vmaddw.xyz vf6, vf5, vf0w
+        sqc2 vf6, 0(pOut)
+    }
+}

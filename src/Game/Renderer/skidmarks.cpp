@@ -258,9 +258,6 @@ void CSkidmarks::RegisterOne(UInt32 ID, const CVector &Coors, float CarFrontX, f
 {
     int32 C;
 
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
     // both searches are whiles with the test in their condition, not Android's fors with a break: the original's line
     // table has each loop's exit at its keyword's column and the second's C++ on a line of its own (706:5), and its
     // bound is a 16-character name, not 32 (columns 704:11 to :30 and 714:24 to :48)

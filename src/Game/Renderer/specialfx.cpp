@@ -1769,6 +1769,7 @@ void C3dMarkers::Render()
     }
 
     DirectionArrowsDraw();
+    FlagPipelineLightsChanged();  // PS2 (2f77ec)
 }
 
 RpClump *C3dMarkers::LoadMarker(const char *name)

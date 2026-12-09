@@ -209,7 +209,7 @@ glabel func_002035A0
     /* 1039FC 0020387C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 103A00 00203880 2D300000 */  daddu      $a2, $zero, $zero
     /* 103A04 00203884 9C018726 */  addiu      $a3, $s4, 0x19C
-    /* 103A08 00203888 C89D080C */  jal        func_00227720
+    /* 103A08 00203888 C89D080C */  jal        ImproveNearClip__7CCameraFP8CVehicleP4CPedP7CVectorP7CVector
     /* 103A0C 0020388C 9000A827 */   addiu     $t0, $sp, 0x90
     /* 103A10 00203890 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
   .L00203894:
@@ -622,7 +622,7 @@ glabel func_002035A0
     /* 10402C 00203EAC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 104030 00203EB0 2D280000 */  daddu      $a1, $zero, $zero
     /* 104034 00203EB4 9C018726 */  addiu      $a3, $s4, 0x19C
-    /* 104038 00203EB8 C89D080C */  jal        func_00227720
+    /* 104038 00203EB8 C89D080C */  jal        ImproveNearClip__7CCameraFP8CVehicleP4CPedP7CVectorP7CVector
     /* 10403C 00203EBC A000A827 */   addiu     $t0, $sp, 0xA0
     /* 104040 00203EC0 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 104044 00203EC4 7000013C */  lui        $at, %hi(D_006FE6F8)

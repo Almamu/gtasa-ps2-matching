@@ -77,7 +77,7 @@ glabel func_00324600
     /* 224870 003246F0 D8000CC6 */  lwc1       $f12, 0xD8($s0)
     /* 224874 003246F4 2D200002 */  daddu      $a0, $s0, $zero
     /* 224878 003246F8 EC000726 */  addiu      $a3, $s0, 0xEC
-    /* 22487C 003246FC BC8F0C0C */  jal        func_00323EF0
+    /* 22487C 003246FC BC8F0C0C */  jal        DamageKnockOffRider__5CBikeFP8CVehiclefUsP7CEntityR7CVectorR7CVector
     /* 224880 00324700 E0000826 */   addiu     $t0, $s0, 0xE0
     /* 224884 00324704 DC00038E */  lw         $v1, 0xDC($s0)
     /* 224888 00324708 0D006010 */  beqz       $v1, .L00324740

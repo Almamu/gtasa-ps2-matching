@@ -168,7 +168,7 @@ glabel func_0088EEF0
     /* 17A8 0088F128 4C80080C */  jal        RestoreWithJumpCut__7CCameraFv
     /* 17AC 0088F12C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 17B0 0088F130 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 17B4 0088F134 4082080C */  jal        func_00220900
+    /* 17B4 0088F134 4082080C */  jal        SetWideScreenOff__7CCameraFv
     /* 17B8 0088F138 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 17BC 0088F13C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 17C0 0088F140 544D220C */  jal        func_00893550

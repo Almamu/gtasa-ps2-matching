@@ -16,7 +16,7 @@ dlabel __vt__28CTaskSimpleCreateCarAndGetIn
     /* 560618 00660498 00EA4300 */ .word func_0043EA00
     /* 56061C 0066049C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560620 006604A0 10EA4300 */ .word func_0043EA10
-    /* 560624 006604A4 60DB4300 */ .word func_0043DB60
+    /* 560624 006604A4 60DB4300 */ .word ProcessPed__28CTaskSimpleCreateCarAndGetInFP4CPed
     /* 560628 006604A8 B0FA1F00 */ .word func_001FFAB0
     /* 56062C 006604AC 00000000 */ .word 0x00000000
 enddlabel __vt__28CTaskSimpleCreateCarAndGetIn

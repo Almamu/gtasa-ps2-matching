@@ -784,7 +784,7 @@ glabel func_001BEB80
     /* BF888 001BF708 A040033C */  lui        $v1, (0x40A00000 >> 16)
     /* BF88C 001BF70C 00388344 */  mtc1       $v1, $f7
     /* BF890 001BF710 0401A8C7 */  lwc1       $f8, 0x104($sp)
-    /* BF894 001BF714 F00085C7 */  lwc1       $f5, %gp_rel(D_0066B2E0)($gp)
+    /* BF894 001BF714 F00085C7 */  lwc1       $f5, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* BF898 001BF718 00410746 */  add.s      $f4, $f8, $f7
     /* BF89C 001BF71C 34200546 */  c.lt.s     $f4, $f5
     /* BF8A0 001BF720 03000045 */  bc1f       .L001BF730
@@ -884,7 +884,7 @@ glabel func_001BEB80
     /* BF9F8 001BF878 A040033C */  lui        $v1, (0x40A00000 >> 16)
     /* BF9FC 001BF87C 00388344 */  mtc1       $v1, $f7
     /* BFA00 001BF880 F400A8C7 */  lwc1       $f8, 0xF4($sp)
-    /* BFA04 001BF884 F00085C7 */  lwc1       $f5, %gp_rel(D_0066B2E0)($gp)
+    /* BFA04 001BF884 F00085C7 */  lwc1       $f5, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* BFA08 001BF888 00410746 */  add.s      $f4, $f8, $f7
     /* BFA0C 001BF88C 34200546 */  c.lt.s     $f4, $f5
     /* BFA10 001BF890 03000045 */  bc1f       .L001BF8A0
@@ -1112,7 +1112,7 @@ glabel func_001BEB80
     /* BFD58 001BFBD8 A040033C */  lui        $v1, (0x40A00000 >> 16)
     /* BFD5C 001BFBDC 00288344 */  mtc1       $v1, $f5
     /* BFD60 001BFBE0 E400A6C7 */  lwc1       $f6, 0xE4($sp)
-    /* BFD64 001BFBE4 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* BFD64 001BFBE4 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* BFD68 001BFBE8 00300546 */  add.s      $f0, $f6, $f5
     /* BFD6C 001BFBEC 34000146 */  c.lt.s     $f0, $f1
     /* BFD70 001BFBF0 03000045 */  bc1f       .L001BFC00
@@ -1212,7 +1212,7 @@ glabel func_001BEB80
     /* BFEC8 001BFD48 A040033C */  lui        $v1, (0x40A00000 >> 16)
     /* BFECC 001BFD4C 00288344 */  mtc1       $v1, $f5
     /* BFED0 001BFD50 D400A6C7 */  lwc1       $f6, 0xD4($sp)
-    /* BFED4 001BFD54 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* BFED4 001BFD54 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* BFED8 001BFD58 00300546 */  add.s      $f0, $f6, $f5
     /* BFEDC 001BFD5C 34000146 */  c.lt.s     $f0, $f1
     /* BFEE0 001BFD60 03000045 */  bc1f       .L001BFD70

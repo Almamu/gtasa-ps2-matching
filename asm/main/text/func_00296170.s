@@ -120,7 +120,7 @@ glabel CheckIfWithinRangeOfAnyPlayers__13CCarGeneratorFv
     /* 196498 00296318 0000E6F8 */  sqc2       $vf6, 0x0($a3)
     /* 19649C 0029631C 00188044 */  mtc1       $zero, $f3
     /* 1964A0 00296320 5400A4C7 */  lwc1       $f4, 0x54($sp)
-    /* 1964A4 00296324 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 1964A4 00296324 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 1964A8 00296328 00200346 */  add.s      $f0, $f4, $f3
     /* 1964AC 0029632C 34000146 */  c.lt.s     $f0, $f1
     /* 1964B0 00296330 03000045 */  bc1f       .L00296340
@@ -220,7 +220,7 @@ glabel CheckIfWithinRangeOfAnyPlayers__13CCarGeneratorFv
     /* 196608 00296488 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* 19660C 0029648C 00188044 */  mtc1       $zero, $f3
     /* 196610 00296490 4400A4C7 */  lwc1       $f4, 0x44($sp)
-    /* 196614 00296494 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 196614 00296494 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 196618 00296498 00200346 */  add.s      $f0, $f4, $f3
     /* 19661C 0029649C 34000146 */  c.lt.s     $f0, $f1
     /* 196620 002964A0 03000045 */  bc1f       .L002964B0

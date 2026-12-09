@@ -25,7 +25,7 @@ glabel CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
     /* 1D290 0011D110 2D90E000 */  daddu      $s2, $a3, $zero
     /* 1D294 0011D114 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 1D298 0011D118 2D880001 */  daddu      $s1, $t0, $zero
-    /* 1D29C 0011D11C F00095C7 */  lwc1       $f21, %gp_rel(D_0066B2E0)($gp)
+    /* 1D29C 0011D11C F00095C7 */  lwc1       $f21, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 1D2A0 0011D120 2D802001 */  daddu      $s0, $t1, $zero
     /* 1D2A4 0011D124 F40094C7 */  lwc1       $f20, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1D2A8 0011D128 7000A427 */  addiu      $a0, $sp, 0x70

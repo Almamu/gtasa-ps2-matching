@@ -147,13 +147,11 @@ RwMatrix *CGame::m_pWorkingMatrix2 = NULL;
 
 static int32 gNumMemMoved;
 
+// the PS2's has only the file manager and the CD streams (242a80)
 bool CGame::InitialiseOnceBeforeRW()
 {
-    CMemoryMgr::Init();
-    CLocalisation::Initialise();
     CFileMgr::Initialise();
     CdStreamInit(GAME_NUM_CD_STREAM_CHANNELS);
-    CPad::Initialise();
     return true;
 }
 
@@ -350,9 +348,6 @@ void CGame::ShutDownForRestart()
     D3DPoolsSetEnabled(0);
 
     CVehicleRecording::ShutDown();
-
-    CReplay::FinishPlayback();
-    CReplay::EmptyReplayBuffer();
 
     CMovingThings::Shutdown();
 
@@ -562,8 +557,7 @@ void CGame::Process()
         if (!CCutsceneMgr::IsCutsceneRunning())
             CTheCarGenerators::Process();
 
-        if (CReplay::Mode != REPLAY_MODE_PLAYBACK)
-            CCranes::UpdateCranes();
+        CCranes::UpdateCranes();
 
         CClouds::Update();
 
@@ -571,8 +565,6 @@ void CGame::Process()
         CWaterCannons::Update();
 
         CUserDisplay::Process();
-
-        CReplay::Update();
 
         CWorld::Process();
 
@@ -610,7 +602,7 @@ void CGame::Process()
 
         CCullZones::Update();
 
-        if (CReplay::Mode != REPLAY_MODE_PLAYBACK)
+        // the PS2 has no CReplay: the PC's replay test/call here is gone
         {
             CGameLogic::Update();
             CGangWars::Update();
@@ -638,7 +630,7 @@ void CGame::Process()
 
         CStencilShadows__Process(TheCamera.GetPosition());
 
-        if (CReplay::Mode != REPLAY_MODE_PLAYBACK)
+        // the PS2 has no CReplay: the PC's replay test/call here is gone
         {
             if (millisecondTimer < GAME_STREAMING_BUSY_TIME)
                 CCarCtrl::GenerateRandomCars();
@@ -840,9 +832,6 @@ bool CGame::Shutdown()
 
     CRopes::Shutdown();
     CVehicleRecording::ShutDown();
-
-    CReplay::FinishPlayback();
-    CReplay::EmptyReplayBuffer();
 
     CTrain::Shutdown();
 

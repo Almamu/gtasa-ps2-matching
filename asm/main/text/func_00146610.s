@@ -132,7 +132,7 @@ glabel func_00146610
     /* 46958 001467D8 F8008596 */  lhu        $a1, 0xF8($s4)
     /* 4695C 001467DC 2D208002 */  daddu      $a0, $s4, $zero
     /* 46960 001467E0 EC008726 */  addiu      $a3, $s4, 0xEC
-    /* 46964 001467E4 BC8F0C0C */  jal        func_00323EF0
+    /* 46964 001467E4 BC8F0C0C */  jal        DamageKnockOffRider__5CBikeFP8CVehiclefUsP7CEntityR7CVectorR7CVector
     /* 46968 001467E8 E0008826 */   addiu     $t0, $s4, 0xE0
     /* 4696C 001467EC C2044014 */  bnez       $v0, .L00147AF8
     /* 46970 001467F0 00000000 */   nop

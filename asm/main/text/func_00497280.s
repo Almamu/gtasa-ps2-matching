@@ -182,7 +182,7 @@ glabel PlaceChatGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 397674 004974F4 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 397678 004974F8 000066F8 */  sqc2       $vf6, 0x0($v1)
     /* 39767C 004974FC D400A3C7 */  lwc1       $f3, 0xD4($sp)
-    /* 397680 00497500 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 397680 00497500 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 397684 00497504 00181646 */  add.s      $f0, $f3, $f22
     /* 397688 00497508 34000146 */  c.lt.s     $f0, $f1
     /* 39768C 0049750C 04000045 */  bc1f       .L00497520
@@ -281,7 +281,7 @@ glabel PlaceChatGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3977E0 00497660 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 3977E4 00497664 000066F8 */  sqc2       $vf6, 0x0($v1)
     /* 3977E8 00497668 C400A3C7 */  lwc1       $f3, 0xC4($sp)
-    /* 3977EC 0049766C F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 3977EC 0049766C F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 3977F0 00497670 00181646 */  add.s      $f0, $f3, $f22
     /* 3977F4 00497674 34000146 */  c.lt.s     $f0, $f1
     /* 3977F8 00497678 03000045 */  bc1f       .L00497688

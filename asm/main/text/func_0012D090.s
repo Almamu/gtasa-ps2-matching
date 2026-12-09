@@ -372,7 +372,7 @@ glabel Update__11CBulletInfoFv
     /* 2D760 0012D5E0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2D764 0012D5E4 00188244 */  mtc1       $v0, $f3
     /* 2D768 0012D5E8 A400A4C7 */  lwc1       $f4, 0xA4($sp)
-    /* 2D76C 0012D5EC F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 2D76C 0012D5EC F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 2D770 0012D5F0 00200346 */  add.s      $f0, $f4, $f3
     /* 2D774 0012D5F4 34000146 */  c.lt.s     $f0, $f1
     /* 2D778 0012D5F8 03000045 */  bc1f       .L0012D608
@@ -473,7 +473,7 @@ glabel Update__11CBulletInfoFv
     /* 2D8D4 0012D754 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2D8D8 0012D758 00188244 */  mtc1       $v0, $f3
     /* 2D8DC 0012D75C 9400A4C7 */  lwc1       $f4, 0x94($sp)
-    /* 2D8E0 0012D760 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 2D8E0 0012D760 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 2D8E4 0012D764 00200346 */  add.s      $f0, $f4, $f3
     /* 2D8E8 0012D768 34000146 */  c.lt.s     $f0, $f1
     /* 2D8EC 0012D76C 04000045 */  bc1f       .L0012D780
@@ -608,7 +608,7 @@ glabel Update__11CBulletInfoFv
     /* 2DAC8 0012D948 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2DACC 0012D94C 00188244 */  mtc1       $v0, $f3
     /* 2DAD0 0012D950 8400A4C7 */  lwc1       $f4, 0x84($sp)
-    /* 2DAD4 0012D954 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 2DAD4 0012D954 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 2DAD8 0012D958 00200346 */  add.s      $f0, $f4, $f3
     /* 2DADC 0012D95C 34000146 */  c.lt.s     $f0, $f1
     /* 2DAE0 0012D960 03000045 */  bc1f       .L0012D970
@@ -709,7 +709,7 @@ glabel Update__11CBulletInfoFv
     /* 2DC3C 0012DABC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2DC40 0012DAC0 00188244 */  mtc1       $v0, $f3
     /* 2DC44 0012DAC4 7400A4C7 */  lwc1       $f4, 0x74($sp)
-    /* 2DC48 0012DAC8 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 2DC48 0012DAC8 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 2DC4C 0012DACC 00200346 */  add.s      $f0, $f4, $f3
     /* 2DC50 0012DAD0 34000146 */  c.lt.s     $f0, $f1
     /* 2DC54 0012DAD4 04000045 */  bc1f       .L0012DAE8

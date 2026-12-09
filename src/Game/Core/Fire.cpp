@@ -956,9 +956,6 @@ void CFireManager::Update()
 {
     CVector vecLocation;
 
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
     for (int32 i = 0; i < MAX_NUM_FIRES; i++)
     {
         if (m_Fires[i].m_bActive)

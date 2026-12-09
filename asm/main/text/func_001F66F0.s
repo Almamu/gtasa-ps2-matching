@@ -221,7 +221,7 @@ glabel func_001F66F0
     /* F6B70 001F69F0 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* F6B74 001F69F4 0000A6F8 */  sqc2       $vf6, 0x0($a1)
     /* F6B78 001F69F8 A400A3C7 */  lwc1       $f3, 0xA4($sp)
-    /* F6B7C 001F69FC F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* F6B7C 001F69FC F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* F6B80 001F6A00 00181446 */  add.s      $f0, $f3, $f20
     /* F6B84 001F6A04 34000146 */  c.lt.s     $f0, $f1
     /* F6B88 001F6A08 03000045 */  bc1f       .L001F6A18
@@ -311,7 +311,7 @@ glabel func_001F66F0
     /* F6CBC 001F6B3C 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* F6CC0 001F6B40 0000A6F8 */  sqc2       $vf6, 0x0($a1)
     /* F6CC4 001F6B44 9400A3C7 */  lwc1       $f3, 0x94($sp)
-    /* F6CC8 001F6B48 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* F6CC8 001F6B48 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* F6CCC 001F6B4C 00181446 */  add.s      $f0, $f3, $f20
     /* F6CD0 001F6B50 34000146 */  c.lt.s     $f0, $f1
     /* F6CD4 001F6B54 03000045 */  bc1f       .L001F6B64
@@ -449,7 +449,7 @@ glabel func_001F66F0
     /* F6EBC 001F6D3C 2401A3A7 */  sh         $v1, 0x124($sp)
     /* F6EC0 001F6D40 2601A2A7 */  sh         $v0, 0x126($sp)
     /* F6EC4 001F6D44 2401A68F */  lw         $a2, 0x124($sp)
-    /* F6EC8 001F6D48 28B0070C */  jal        func_001EC0A0
+    /* F6EC8 001F6D48 28B0070C */  jal        FindNodeCoorsForScript__9CPathFindF12CNodeAddressPb
     /* F6ECC 001F6D4C 2E01A727 */   addiu     $a3, $sp, 0x12E
     /* F6ED0 001F6D50 B800A2C7 */  lwc1       $f2, 0xB8($sp)
     /* F6ED4 001F6D54 2E01A393 */  lbu        $v1, 0x12E($sp)

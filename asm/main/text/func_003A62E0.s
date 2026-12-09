@@ -243,7 +243,7 @@ glabel func_003A62E0
     /* 2A67CC 003A664C 6A00053C */  lui        $a1, %hi(ThePaths)
     /* 2A67D0 003A6650 6002A427 */  addiu      $a0, $sp, 0x260
     /* 2A67D4 003A6654 8062A524 */  addiu      $a1, $a1, %lo(ThePaths)
-    /* 2A67D8 003A6658 28B0070C */  jal        func_001EC0A0
+    /* 2A67D8 003A6658 28B0070C */  jal        FindNodeCoorsForScript__9CPathFindF12CNodeAddressPb
     /* 2A67DC 003A665C 2D380000 */   daddu     $a3, $zero, $zero
     /* 2A67E0 003A6660 6002A88F */  lw         $t0, 0x260($sp)
     /* 2A67E4 003A6664 7000013C */  lui        $at, %hi(ScriptParams)
@@ -258,7 +258,7 @@ glabel func_003A62E0
     /* 2A6808 003A6688 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2A680C 003A668C B4E023AC */  sw         $v1, %lo(D_006FE0B4)($at)
     /* 2A6810 003A6690 7000013C */  lui        $at, %hi(D_006FE0B8)
-    /* 2A6814 003A6694 28B0070C */  jal        func_001EC0A0
+    /* 2A6814 003A6694 28B0070C */  jal        FindNodeCoorsForScript__9CPathFindF12CNodeAddressPb
     /* 2A6818 003A6698 B8E022AC */   sw        $v0, %lo(D_006FE0B8)($at)
     /* 2A681C 003A669C D801A2C7 */  lwc1       $f2, 0x1D8($sp)
     /* 2A6820 003A66A0 BF02A293 */  lbu        $v0, 0x2BF($sp)
@@ -769,7 +769,7 @@ glabel func_003A62E0
     /* 2A6F80 003A6E00 A402A3A7 */  sh         $v1, 0x2A4($sp)
     /* 2A6F84 003A6E04 A602A2A7 */  sh         $v0, 0x2A6($sp)
     /* 2A6F88 003A6E08 A402A68F */  lw         $a2, 0x2A4($sp)
-    /* 2A6F8C 003A6E0C 28B0070C */  jal        func_001EC0A0
+    /* 2A6F8C 003A6E0C 28B0070C */  jal        FindNodeCoorsForScript__9CPathFindF12CNodeAddressPb
     /* 2A6F90 003A6E10 BE02A727 */   addiu     $a3, $sp, 0x2BE
     /* 2A6F94 003A6E14 BE02A293 */  lbu        $v0, 0x2BE($sp)
     /* 2A6F98 003A6E18 0D004010 */  beqz       $v0, .L003A6E50

@@ -82,7 +82,7 @@ glabel func_00207ED0
     /* 10815C 00207FDC F8E6238C */  lw         $v1, %lo(D_006FE6F8)($at)
     /* 108160 00207FE0 0B006214 */  bne        $v1, $v0, .L00208010
     /* 108164 00207FE4 00111200 */   sll       $v0, $s2, 4
-    /* 108168 00207FE8 3006120C */  jal        func_004818C0
+    /* 108168 00207FE8 3006120C */  jal        GetUsingParachute__16CPedIntelligenceCFv
     /* 10816C 00207FEC B404848E */   lw        $a0, 0x4B4($s4)
     /* 108170 00207FF0 FF004230 */  andi       $v0, $v0, 0xFF
     /* 108174 00207FF4 05004010 */  beqz       $v0, .L0020800C
@@ -1879,7 +1879,7 @@ glabel func_00207ED0
     /* 109B94 00209A14 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 109B98 00209A18 2D308002 */  daddu      $a2, $s4, $zero
     /* 109B9C 00209A1C 9C010726 */  addiu      $a3, $s0, 0x19C
-    /* 109BA0 00209A20 C89D080C */  jal        func_00227720
+    /* 109BA0 00209A20 C89D080C */  jal        ImproveNearClip__7CCameraFP8CVehicleP4CPedP7CVectorP7CVector
     /* 109BA4 00209A24 7802A827 */   addiu     $t0, $sp, 0x278
     /* 109BA8 00209A28 9C010426 */  addiu      $a0, $s0, 0x19C
     /* 109BAC 00209A2C 2013080C */  jal        VecTrunc__FP7CVectori

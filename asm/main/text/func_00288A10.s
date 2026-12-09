@@ -154,12 +154,12 @@ glabel func_00288A10
     /* 188DB8 00288C38 1400128E */  lw         $s2, 0x14($s0)
     /* 188DBC 00288C3C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 188DC0 00288C40 2D200002 */   daddu     $a0, $s0, $zero
-    /* 188DC4 00288C44 7200083C */  lui        $t0, %hi(D_00727C80)
+    /* 188DC4 00288C44 7200083C */  lui        $t0, %hi(gaTempSphereColPoints)
     /* 188DC8 00288C48 2D304002 */  daddu      $a2, $s2, $zero
     /* 188DCC 00288C4C E000A427 */  addiu      $a0, $sp, 0xE0
     /* 188DD0 00288C50 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 188DD4 00288C54 2D384000 */  daddu      $a3, $v0, $zero
-    /* 188DD8 00288C58 807C0825 */  addiu      $t0, $t0, %lo(D_00727C80)
+    /* 188DD8 00288C58 807C0825 */  addiu      $t0, $t0, %lo(gaTempSphereColPoints)
     /* 188DDC 00288C5C 2D480000 */  daddu      $t1, $zero, $zero
     /* 188DE0 00288C60 2D500000 */  daddu      $t2, $zero, $zero
     /* 188DE4 00288C64 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb

@@ -479,8 +479,6 @@ CVehicle::~CVehicle()
 {
     UInt16 passenger_loop;
 
-    CReplay::RecordVehicleDeleted(this);
-
     CarAlarmState = 0;
 
     CVehicle::DeleteRwObject();
@@ -4808,7 +4806,7 @@ void CVehicle::ProcessDrivingAnims(CPed *pPed, bool8 playRadioAnim)
             fBlendAmount = m_fSteerAngle / 0.61f;
             if (fBlendAmount < 0.0f)
                 fBlendAmount = 0.0f;
-            else if (fBlendAmount > 1.0f)
+            if (fBlendAmount > 1.0f)  // a test of its own on the PS2 (176c30)
                 fBlendAmount = 1.0f;
             if (pAnimRight)
             {
@@ -4830,7 +4828,7 @@ void CVehicle::ProcessDrivingAnims(CPed *pPed, bool8 playRadioAnim)
             fBlendAmount = m_fSteerAngle / -0.61f;
             if (fBlendAmount < 0.0f)
                 fBlendAmount = 0.0f;
-            else if (fBlendAmount > 1.0f)
+            if (fBlendAmount > 1.0f)  // a test of its own on the PS2 (176c30)
                 fBlendAmount = 1.0f;
             if (pAnimLeft)
             {

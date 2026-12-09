@@ -14,17 +14,17 @@ glabel MakeSureSlotInObjectPoolIsEmpty__6CPoolsFi
     /* 1665F4 00266474 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1665F8 00266478 1000B17F */  sq         $s1, 0x10($sp)
     /* 1665FC 0026647C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 166600 00266480 0C99090C */  jal        func_00266430
+    /* 166600 00266480 0C99090C */  jal        GetObjectPool__6CPoolsFv
     /* 166604 00266484 2D808000 */   daddu     $s0, $a0, $zero
     /* 166608 00266488 2D204000 */  daddu      $a0, $v0, $zero
     /* 16660C 0026648C 6899090C */  jal        func_002665A0
     /* 166610 00266490 2D280002 */   daddu     $a1, $s0, $zero
     /* 166614 00266494 3C004014 */  bnez       $v0, .L00266588
     /* 166618 00266498 00000000 */   nop
-    /* 16661C 0026649C 0C99090C */  jal        func_00266430
+    /* 16661C 0026649C 0C99090C */  jal        GetObjectPool__6CPoolsFv
     /* 166620 002664A0 00000000 */   nop
     /* 166624 002664A4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 166628 002664A8 F898090C */  jal        func_002663E0
+    /* 166628 002664A8 F898090C */  jal        GetSlot__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
     /* 16662C 002664AC 2D204000 */   daddu     $a0, $v0, $zero
     /* 166630 002664B0 38014390 */  lbu        $v1, 0x138($v0)
     /* 166634 002664B4 2D884000 */  daddu      $s1, $v0, $zero
@@ -64,7 +64,7 @@ glabel MakeSureSlotInObjectPoolIsEmpty__6CPoolsFi
   .L00266538:
     /* 1666B8 00266538 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1666BC 0026653C 00000000 */   nop
-    /* 1666C0 00266540 0C99090C */  jal        func_00266430
+    /* 1666C0 00266540 0C99090C */  jal        GetObjectPool__6CPoolsFv
     /* 1666C4 00266544 00000000 */   nop
     /* 1666C8 00266548 1899090C */  jal        func_00266460
     /* 1666CC 0026654C 00000000 */   nop

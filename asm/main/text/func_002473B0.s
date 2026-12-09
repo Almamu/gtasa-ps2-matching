@@ -31,7 +31,7 @@ glabel func_002473B0
     /* 147578 002473F8 2F000010 */  b          .L002474B8
     /* 14757C 002473FC 00000000 */   nop
   .L00247400:
-    /* 147580 00247400 A00A090C */  jal        func_00242A80
+    /* 147580 00247400 A00A090C */  jal        InitialiseOnceBeforeRW__5CGameFv
     /* 147584 00247404 00000000 */   nop
     /* 147588 00247408 F06D0E0C */  jal        RsInitialize__Fv
     /* 14758C 0024740C 00000000 */   nop

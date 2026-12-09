@@ -81,7 +81,7 @@ glabel GetIsOnScreen__7CEntityFv
     /* 131788 00231608 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 13178C 0023160C 0000C6F8 */  sqc2       $vf6, 0x0($a2)
     /* 131790 00231610 3400A4C7 */  lwc1       $f4, 0x34($sp)
-    /* 131794 00231614 F00082C7 */  lwc1       $f2, %gp_rel(D_0066B2E0)($gp)
+    /* 131794 00231614 F00082C7 */  lwc1       $f2, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 131798 00231618 40200046 */  add.s      $f1, $f4, $f0
     /* 13179C 0023161C 34080246 */  c.lt.s     $f1, $f2
     /* 1317A0 00231620 03000045 */  bc1f       .L00231630
@@ -180,7 +180,7 @@ glabel GetIsOnScreen__7CEntityFv
     /* 1318F4 00231774 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* 1318F8 00231778 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* 1318FC 0023177C 2400A4C7 */  lwc1       $f4, 0x24($sp)
-    /* 131900 00231780 F00082C7 */  lwc1       $f2, %gp_rel(D_0066B2E0)($gp)
+    /* 131900 00231780 F00082C7 */  lwc1       $f2, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 131904 00231784 40200046 */  add.s      $f1, $f4, $f0
     /* 131908 00231788 34080246 */  c.lt.s     $f1, $f2
     /* 13190C 0023178C 04000045 */  bc1f       .L002317A0

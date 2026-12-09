@@ -1,3 +1,6 @@
+// The PS2 inlines nothing in this file (CheckPoolsEmpty at 0x266250 calls GetSlot, GetSize and GetPosition, GetPedRef
+// at 0x266440 GetIndex): Metrowerks takes the depth in force at the file's end
+#pragma inline_depth(0)
 #include <new>
 #include <stdio.h>
 #include <string.h>
@@ -94,27 +97,17 @@ void CPools::ShutDown()
 // the release build keeps no check on them, but the original's object still emits every pool's GetNoOfUsedSpaces
 // right after its constructor and destructor (550300-550ef0), and writes this function after the pools' deleting
 // destructors, both of which cl does only when this function uses them (#2018)
+// The PS2 compiles this one for size, and counts only the ped, vehicle, task and event pools (0x266250)
+#pragma push
+#pragma optimize_for_size on
 void CPools::CheckPoolsEmpty()
 {
     int32 spaces;
 
-    spaces = ms_pPtrNodeSingleLinkPool->GetNoOfUsedSpaces();
-    spaces = ms_pPtrNodeDoubleLinkPool->GetNoOfUsedSpaces();
-    spaces = ms_pEntryInfoNodePool->GetNoOfUsedSpaces();
     spaces = ms_pPedPool->GetNoOfUsedSpaces();
     spaces = ms_pVehiclePool->GetNoOfUsedSpaces();
-    spaces = ms_pBuildingPool->GetNoOfUsedSpaces();
-    spaces = ms_pObjectPool->GetNoOfUsedSpaces();
-    spaces = ms_pDummyPool->GetNoOfUsedSpaces();
-    spaces = ms_pColModelPool->GetNoOfUsedSpaces();
     spaces = ms_pTaskPool->GetNoOfUsedSpaces();
     spaces = ms_pEventPool->GetNoOfUsedSpaces();
-    spaces = ms_pPointRoutePool->GetNoOfUsedSpaces();
-    spaces = ms_pPatrolRoutePool->GetNoOfUsedSpaces();
-    spaces = ms_pNodeRoutePool->GetNoOfUsedSpaces();
-    spaces = ms_pTaskAllocatorPool->GetNoOfUsedSpaces();
-    spaces = ms_pPedIntelligencePool->GetNoOfUsedSpaces();
-    spaces = ms_pPedAttractorPool->GetNoOfUsedSpaces();
 
     CObjectPool &pool = GetObjectPool();
     CObject *pObject;
@@ -132,6 +125,7 @@ void CPools::CheckPoolsEmpty()
 
     printf("pools have been cleared \n");
 }
+#pragma pop
 
 int32 CPools::GetPedRef(CPed *pPed)
 {

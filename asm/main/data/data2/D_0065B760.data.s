@@ -55,7 +55,7 @@ dlabel __vt__11CAutomobile
     /* 55B994 0065B814 50651500 */ .word SetUpWheelColModel__11CAutomobileFP9CColModel
     /* 55B998 0065B818 F0671500 */ .word func_001567F0
     /* 55B99C 0065B81C B0731500 */ .word func_001573B0
-    /* 55B9A0 0065B820 50661700 */ .word func_00176650
+    /* 55B9A0 0065B820 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55B9A4 0065B824 20DD1300 */ .word func_0013DD20
     /* 55B9A8 0065B828 C0201400 */ .word SetupSuspensionLines__11CAutomobileFv
     /* 55B9AC 0065B82C 90481400 */ .word func_00144890

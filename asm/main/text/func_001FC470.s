@@ -2078,7 +2078,7 @@ glabel func_001FC470
     /* FE390 001FE210 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* FE394 001FE214 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* FE398 001FE218 6400A4C7 */  lwc1       $f4, 0x64($sp)
-    /* FE39C 001FE21C F00082C7 */  lwc1       $f2, %gp_rel(D_0066B2E0)($gp)
+    /* FE39C 001FE21C F00082C7 */  lwc1       $f2, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* FE3A0 001FE220 40200046 */  add.s      $f1, $f4, $f0
     /* FE3A4 001FE224 34080246 */  c.lt.s     $f1, $f2
     /* FE3A8 001FE228 03000045 */  bc1f       .L001FE238
@@ -2177,7 +2177,7 @@ glabel func_001FC470
     /* FE4FC 001FE37C 8B29C04B */  vmaddw.xyz $vf6, $vf5, $vf0w
     /* FE500 001FE380 000086F8 */  sqc2       $vf6, 0x0($a0)
     /* FE504 001FE384 5400A4C7 */  lwc1       $f4, 0x54($sp)
-    /* FE508 001FE388 F00082C7 */  lwc1       $f2, %gp_rel(D_0066B2E0)($gp)
+    /* FE508 001FE388 F00082C7 */  lwc1       $f2, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* FE50C 001FE38C 40200046 */  add.s      $f1, $f4, $f0
     /* FE510 001FE390 34080246 */  c.lt.s     $f1, $f2
     /* FE514 001FE394 04000045 */  bc1f       .L001FE3A8

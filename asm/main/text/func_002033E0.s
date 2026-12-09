@@ -106,7 +106,7 @@ glabel Init__4CCamFv
     /* 1036D0 00203550 080280AC */   sw        $zero, 0x208($a0)
     /* 1036D4 00203554 180200AE */  sw         $zero, 0x218($s0)
     /* 1036D8 00203558 01000324 */  addiu      $v1, $zero, 0x1
-    /* 1036DC 0020355C BCA083A3 */  sb         $v1, %gp_rel(D_006652AC)($gp)
+    /* 1036DC 0020355C BCA083A3 */  sb         $v1, %gp_rel(gPlayerPedVisible)($gp)
     /* 1036E0 00203560 7000013C */  lui        $at, %hi(D_006FF32C)
     /* 1036E4 00203564 02000324 */  addiu      $v1, $zero, 0x2
     /* 1036E8 00203568 080580AF */  sw         $zero, %gp_rel(D_0066B6F8)($gp)

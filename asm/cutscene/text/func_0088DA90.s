@@ -675,7 +675,7 @@ glabel func_0088DA90
     /* AD0 0088E450 F4FF8527 */   addiu     $a1, $gp, %gp_rel(D_0066B1E4)
     /* AD4 0088E454 1029150C */  jal        func_0054A440
     /* AD8 0088E458 2D204000 */   daddu     $a0, $v0, $zero
-    /* ADC 0088E45C 9AC7140C */  jal        func_00531E68
+    /* ADC 0088E45C 9AC7140C */  jal        dptofp
     /* AE0 0088E460 2D204000 */   daddu     $a0, $v0, $zero
     /* AE4 0088E464 46060046 */  mov.s      $f25, $f0
     /* AE8 0088E468 2D200000 */  daddu      $a0, $zero, $zero
@@ -683,7 +683,7 @@ glabel func_0088DA90
     /* AF0 0088E470 F8FF8527 */   addiu     $a1, $gp, %gp_rel(D_0066B1E8)
     /* AF4 0088E474 1029150C */  jal        func_0054A440
     /* AF8 0088E478 2D204000 */   daddu     $a0, $v0, $zero
-    /* AFC 0088E47C 9AC7140C */  jal        func_00531E68
+    /* AFC 0088E47C 9AC7140C */  jal        dptofp
     /* B00 0088E480 2D204000 */   daddu     $a0, $v0, $zero
     /* B04 0088E484 06060046 */  mov.s      $f24, $f0
     /* B08 0088E488 2D200000 */  daddu      $a0, $zero, $zero
@@ -691,7 +691,7 @@ glabel func_0088DA90
     /* B10 0088E490 FCFF8527 */   addiu     $a1, $gp, %gp_rel(D_0066B1EC)
     /* B14 0088E494 1029150C */  jal        func_0054A440
     /* B18 0088E498 2D204000 */   daddu     $a0, $v0, $zero
-    /* B1C 0088E49C 9AC7140C */  jal        func_00531E68
+    /* B1C 0088E49C 9AC7140C */  jal        dptofp
     /* B20 0088E4A0 2D204000 */   daddu     $a0, $v0, $zero
     /* B24 0088E4A4 C6050046 */  mov.s      $f23, $f0
     /* B28 0088E4A8 2D200000 */  daddu      $a0, $zero, $zero
@@ -699,7 +699,7 @@ glabel func_0088DA90
     /* B30 0088E4B0 00008527 */   addiu     $a1, $gp, %gp_rel(D_0066B1F0)
     /* B34 0088E4B4 1029150C */  jal        func_0054A440
     /* B38 0088E4B8 2D204000 */   daddu     $a0, $v0, $zero
-    /* B3C 0088E4BC 9AC7140C */  jal        func_00531E68
+    /* B3C 0088E4BC 9AC7140C */  jal        dptofp
     /* B40 0088E4C0 2D204000 */   daddu     $a0, $v0, $zero
     /* B44 0088E4C4 86050046 */  mov.s      $f22, $f0
     /* B48 0088E4C8 2D200000 */  daddu      $a0, $zero, $zero
@@ -707,7 +707,7 @@ glabel func_0088DA90
     /* B50 0088E4D0 04008527 */   addiu     $a1, $gp, %gp_rel(D_0066B1F4)
     /* B54 0088E4D4 1029150C */  jal        func_0054A440
     /* B58 0088E4D8 2D204000 */   daddu     $a0, $v0, $zero
-    /* B5C 0088E4DC 9AC7140C */  jal        func_00531E68
+    /* B5C 0088E4DC 9AC7140C */  jal        dptofp
     /* B60 0088E4E0 2D204000 */   daddu     $a0, $v0, $zero
     /* B64 0088E4E4 46050046 */  mov.s      $f21, $f0
     /* B68 0088E4E8 2D200000 */  daddu      $a0, $zero, $zero
@@ -715,7 +715,7 @@ glabel func_0088DA90
     /* B70 0088E4F0 08008527 */   addiu     $a1, $gp, %gp_rel(D_0066B1F8)
     /* B74 0088E4F4 1029150C */  jal        func_0054A440
     /* B78 0088E4F8 2D204000 */   daddu     $a0, $v0, $zero
-    /* B7C 0088E4FC 9AC7140C */  jal        func_00531E68
+    /* B7C 0088E4FC 9AC7140C */  jal        dptofp
     /* B80 0088E500 2D204000 */   daddu     $a0, $v0, $zero
     /* B84 0088E504 EC1A848F */  lw         $a0, 0x1AEC($gp) /* Failed to symbolize address 0x0066CCDC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* B88 0088E508 8900023C */  lui        $v0, %hi(D_00895BE0)

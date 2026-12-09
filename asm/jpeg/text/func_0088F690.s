@@ -101,7 +101,7 @@ glabel func_0088F690
     /* 1E58 0088F7D8 2D284000 */  daddu      $a1, $v0, $zero
     /* 1E5C 0088F7DC 8CC6140C */  jal        func_00531A30
     /* 1E60 0088F7E0 3C200300 */   dsll32    $a0, $v1, 0
-    /* 1E64 0088F7E4 9AC7140C */  jal        func_00531E68
+    /* 1E64 0088F7E4 9AC7140C */  jal        dptofp
     /* 1E68 0088F7E8 2D204000 */   daddu     $a0, $v0, $zero
     /* 1E6C 0088F7EC 80181400 */  sll        $v1, $s4, 2
     /* 1E70 0088F7F0 01008226 */  addiu      $v0, $s4, 0x1
@@ -126,7 +126,7 @@ glabel func_0088F690
     /* 1EBC 0088F83C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1EC0 0088F840 8CC6140C */  jal        func_00531A30
     /* 1EC4 0088F844 3C200300 */   dsll32    $a0, $v1, 0
-    /* 1EC8 0088F848 9AC7140C */  jal        func_00531E68
+    /* 1EC8 0088F848 9AC7140C */  jal        dptofp
     /* 1ECC 0088F84C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1ED0 0088F850 01008326 */  addiu      $v1, $s4, 0x1
     /* 1ED4 0088F854 02008226 */  addiu      $v0, $s4, 0x2
@@ -152,7 +152,7 @@ glabel func_0088F690
     /* 1F24 0088F8A4 2D284000 */  daddu      $a1, $v0, $zero
     /* 1F28 0088F8A8 8CC6140C */  jal        func_00531A30
     /* 1F2C 0088F8AC 3C200300 */   dsll32    $a0, $v1, 0
-    /* 1F30 0088F8B0 9AC7140C */  jal        func_00531E68
+    /* 1F30 0088F8B0 9AC7140C */  jal        dptofp
     /* 1F34 0088F8B4 2D204000 */   daddu     $a0, $v0, $zero
     /* 1F38 0088F8B8 02008326 */  addiu      $v1, $s4, 0x2
     /* 1F3C 0088F8BC 03008226 */  addiu      $v0, $s4, 0x3
@@ -178,7 +178,7 @@ glabel func_0088F690
     /* 1F8C 0088F90C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1F90 0088F910 8CC6140C */  jal        func_00531A30
     /* 1F94 0088F914 3C200300 */   dsll32    $a0, $v1, 0
-    /* 1F98 0088F918 9AC7140C */  jal        func_00531E68
+    /* 1F98 0088F918 9AC7140C */  jal        dptofp
     /* 1F9C 0088F91C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1FA0 0088F920 03008326 */  addiu      $v1, $s4, 0x3
     /* 1FA4 0088F924 04008226 */  addiu      $v0, $s4, 0x4
@@ -204,7 +204,7 @@ glabel func_0088F690
     /* 1FF4 0088F974 2D284000 */  daddu      $a1, $v0, $zero
     /* 1FF8 0088F978 8CC6140C */  jal        func_00531A30
     /* 1FFC 0088F97C 3C200300 */   dsll32    $a0, $v1, 0
-    /* 2000 0088F980 9AC7140C */  jal        func_00531E68
+    /* 2000 0088F980 9AC7140C */  jal        dptofp
     /* 2004 0088F984 2D204000 */   daddu     $a0, $v0, $zero
     /* 2008 0088F988 04008326 */  addiu      $v1, $s4, 0x4
     /* 200C 0088F98C 05008226 */  addiu      $v0, $s4, 0x5
@@ -230,7 +230,7 @@ glabel func_0088F690
     /* 205C 0088F9DC 2D284000 */  daddu      $a1, $v0, $zero
     /* 2060 0088F9E0 8CC6140C */  jal        func_00531A30
     /* 2064 0088F9E4 3C200300 */   dsll32    $a0, $v1, 0
-    /* 2068 0088F9E8 9AC7140C */  jal        func_00531E68
+    /* 2068 0088F9E8 9AC7140C */  jal        dptofp
     /* 206C 0088F9EC 2D204000 */   daddu     $a0, $v0, $zero
     /* 2070 0088F9F0 05008326 */  addiu      $v1, $s4, 0x5
     /* 2074 0088F9F4 06008226 */  addiu      $v0, $s4, 0x6
@@ -256,7 +256,7 @@ glabel func_0088F690
     /* 20C4 0088FA44 2D284000 */  daddu      $a1, $v0, $zero
     /* 20C8 0088FA48 8CC6140C */  jal        func_00531A30
     /* 20CC 0088FA4C 3C200300 */   dsll32    $a0, $v1, 0
-    /* 20D0 0088FA50 9AC7140C */  jal        func_00531E68
+    /* 20D0 0088FA50 9AC7140C */  jal        dptofp
     /* 20D4 0088FA54 2D204000 */   daddu     $a0, $v0, $zero
     /* 20D8 0088FA58 06008326 */  addiu      $v1, $s4, 0x6
     /* 20DC 0088FA5C 07008226 */  addiu      $v0, $s4, 0x7
@@ -282,7 +282,7 @@ glabel func_0088F690
     /* 212C 0088FAAC 2D284000 */  daddu      $a1, $v0, $zero
     /* 2130 0088FAB0 8CC6140C */  jal        func_00531A30
     /* 2134 0088FAB4 3C200300 */   dsll32    $a0, $v1, 0
-    /* 2138 0088FAB8 9AC7140C */  jal        func_00531E68
+    /* 2138 0088FAB8 9AC7140C */  jal        dptofp
     /* 213C 0088FABC 2D204000 */   daddu     $a0, $v0, $zero
     /* 2140 0088FAC0 07008326 */  addiu      $v1, $s4, 0x7
     /* 2144 0088FAC4 01003126 */  addiu      $s1, $s1, 0x1

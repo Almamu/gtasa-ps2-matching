@@ -687,7 +687,7 @@ glabel func_003102A0
     /* 210E00 00310C80 7000013C */   lui       $at, %hi(D_006FE0B4)
     /* 210E04 00310C84 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 210E08 00310C88 2B100200 */  sltu       $v0, $zero, $v0
-    /* 210E0C 00310C8C BCA082A3 */  sb         $v0, %gp_rel(D_006652AC)($gp)
+    /* 210E0C 00310C8C BCA082A3 */  sb         $v0, %gp_rel(gPlayerPedVisible)($gp)
   .L00310C90:
     /* 210E10 00310C90 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 210E14 00310C94 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)

@@ -55,7 +55,7 @@ dlabel __vt__5CHeli
     /* 55C874 0065C6F4 70003000 */ .word func_00300070
     /* 55C878 0065C6F8 80003000 */ .word func_00300080
     /* 55C87C 0065C6FC B0731500 */ .word func_001573B0
-    /* 55C880 0065C700 50661700 */ .word func_00176650
+    /* 55C880 0065C700 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55C884 0065C704 20DD1300 */ .word func_0013DD20
     /* 55C888 0065C708 C0201400 */ .word SetupSuspensionLines__11CAutomobileFv
     /* 55C88C 0065C70C 90481400 */ .word func_00144890

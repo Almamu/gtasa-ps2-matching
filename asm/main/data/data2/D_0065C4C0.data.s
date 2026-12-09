@@ -55,7 +55,7 @@ dlabel __vt__6CTrain
     /* 55C6F4 0065C574 10231600 */ .word func_00162310
     /* 55C6F8 0065C578 C0E01200 */ .word Shutdown__10CExplosionFv
     /* 55C6FC 0065C57C A0A02B00 */ .word IsRoomForPedToLeaveCar__6CTrainFUiP7CVector
-    /* 55C700 0065C580 50661700 */ .word func_00176650
+    /* 55C700 0065C580 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55C704 0065C584 20DD1300 */ .word func_0013DD20
     /* 55C708 0065C588 30231600 */ .word func_00162330
     /* 55C70C 0065C58C 40231600 */ .word AddMovingCollisionSpeed__8CVehicleFR7CVector

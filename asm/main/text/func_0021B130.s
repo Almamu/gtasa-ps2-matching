@@ -1195,7 +1195,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11C404 0021C284 23104300 */  subu       $v0, $v0, $v1
     /* 11C408 0021C288 C0100200 */  sll        $v0, $v0, 3
     /* 11C40C 0021C28C 21104202 */  addu       $v0, $s2, $v0
-    /* 11C410 0021C290 50A3080C */  jal        func_00228D40
+    /* 11C410 0021C290 50A3080C */  jal        Process_DW_HeliChaseCam__4CCamFb
     /* 11C414 0021C294 74014424 */   addiu     $a0, $v0, 0x174
     /* 11C418 0021C298 7A004014 */  bnez       $v0, .L0021C484
     /* 11C41C 0021C29C 00000000 */   nop
@@ -1210,7 +1210,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11C43C 0021C2BC 23104300 */  subu       $v0, $v0, $v1
     /* 11C440 0021C2C0 C0100200 */  sll        $v0, $v0, 3
     /* 11C444 0021C2C4 21104202 */  addu       $v0, $s2, $v0
-    /* 11C448 0021C2C8 A4A6080C */  jal        func_00229A90
+    /* 11C448 0021C2C8 A4A6080C */  jal        Process_DW_CamManCam__4CCamFb
     /* 11C44C 0021C2CC 74014424 */   addiu     $a0, $v0, 0x174
     /* 11C450 0021C2D0 6C004014 */  bnez       $v0, .L0021C484
     /* 11C454 0021C2D4 00000000 */   nop

@@ -315,7 +315,7 @@ glabel func_00891B40
     /* 4634 00891FB4 480020E6 */   swc1      $f0, 0x48($s1)
     /* 4638 00891FB8 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 463C 00891FBC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4640 00891FC0 E0FC0C0C */  jal        func_0033F380
+    /* 4640 00891FC0 E0FC0C0C */  jal        RwFrameOrthoNormalize
     /* 4644 00891FC4 2D202002 */   daddu     $a0, $s1, $zero
     /* 4648 00891FC8 01000224 */  addiu      $v0, $zero, 0x1
     /* 464C 00891FCC 00000000 */  nop

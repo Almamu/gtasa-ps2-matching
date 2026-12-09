@@ -6,6 +6,7 @@
 #include "dma.h"
 #include "../Renderer/Draw.h"
 #include "Timer.h"  // as Android's Camera.h
+#include "../Maths/VuVector.h"
 
 struct RwCamera;
 class CEntity;
@@ -843,8 +844,9 @@ public:
     const float *GetFrustumPlaneOffsets_Mirror() const { return m_fFrustumPlaneOffsets_Mirror; }
     bool IsSphereVisible(const CVector &posn, float radius, const CMatrix *pMat)
     {
-        CVector vecCentre(posn.x, posn.y, posn.z);
-        RwV3dTransformPoints(&vecCentre, &vecCentre, 1, (const RwMatrix *)pMat);
+        // the PS2 transforms the centre with VU0 macro code (CEntity::GetIsOnScreen's copy, 2315d8)
+        CVuVector vecCentre;
+        TransformPoint(vecCentre, *pMat, posn);
         if (vecCentre.y + radius < CDraw::GetNearClipZ())
             return false;
         if (vecCentre.y - radius > CDraw::GetFarClipZ())

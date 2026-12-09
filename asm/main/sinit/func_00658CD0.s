@@ -82,13 +82,13 @@ glabel func_00658CD0
     /* 558F64 00658DE4 7000013C */  lui        $at, %hi(D_006FF464)
     /* 558F68 00658DE8 70A38593 */  lbu        $a1, %gp_rel(gCurCamColVars)($gp)
     /* 558F6C 00658DEC 64F420AC */  sw         $zero, %lo(D_006FF464)($at)
-    /* 558F70 00658DF0 7000043C */  lui        $a0, %hi(D_006FF610)
+    /* 558F70 00658DF0 7000043C */  lui        $a0, %hi(gHCM)
     /* 558F74 00658DF4 7000013C */  lui        $at, %hi(D_006FF470)
     /* 558F78 00658DF8 00BF023C */  lui        $v0, (0xBF000000 >> 16)
     /* 558F7C 00658DFC 70F420AC */  sw         $zero, %lo(D_006FF470)($at)
     /* 558F80 00658E00 20008046 */  cvt.s.w    $f0, $f0
     /* 558F84 00658E04 7000013C */  lui        $at, %hi(vecWheelCamBoatOffset)
-    /* 558F88 00658E08 10F68424 */  addiu      $a0, $a0, %lo(D_006FF610)
+    /* 558F88 00658E08 10F68424 */  addiu      $a0, $a0, %lo(gHCM)
     /* 558F8C 00658E0C E0F422AC */  sw         $v0, %lo(vecWheelCamBoatOffset)($at)
     /* 558F90 00658E10 7000013C */  lui        $at, %hi(D_006FF474)
     /* 558F94 00658E14 40180500 */  sll        $v1, $a1, 1

@@ -692,8 +692,6 @@ void Render2dStuff()
 
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
 
-    CReplay::Display();
-
     CPopCycle::Display();
 
     CPickups::RenderPickUpText();

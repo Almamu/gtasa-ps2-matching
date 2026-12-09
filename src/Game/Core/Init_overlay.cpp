@@ -559,7 +559,6 @@ bool CGame::Init2(const char *pDatFile)
     LoadingScreen(NULL, NULL, NULL);
 
     CCredits::Init();
-    CReplay::Init();
     CShopping::Init();
     LoadingScreen(NULL, NULL, NULL);
 

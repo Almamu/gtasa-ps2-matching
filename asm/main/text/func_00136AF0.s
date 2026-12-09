@@ -664,7 +664,7 @@ glabel DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 37604 00137484 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 37608 00137488 00188344 */  mtc1       $v1, $f3
     /* 3760C 0013748C 1401A4C7 */  lwc1       $f4, 0x114($sp)
-    /* 37610 00137490 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 37610 00137490 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 37614 00137494 00200346 */  add.s      $f0, $f4, $f3
     /* 37618 00137498 34000146 */  c.lt.s     $f0, $f1
     /* 3761C 0013749C 03000045 */  bc1f       .L001374AC
@@ -755,7 +755,7 @@ glabel DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 37754 001375D4 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 37758 001375D8 00188344 */  mtc1       $v1, $f3
     /* 3775C 001375DC 0401A4C7 */  lwc1       $f4, 0x104($sp)
-    /* 37760 001375E0 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 37760 001375E0 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 37764 001375E4 00200346 */  add.s      $f0, $f4, $f3
     /* 37768 001375E8 34000146 */  c.lt.s     $f0, $f1
     /* 3776C 001375EC 03000045 */  bc1f       .L001375FC
@@ -949,7 +949,7 @@ glabel DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 37A1C 0013789C 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 37A20 001378A0 00188344 */  mtc1       $v1, $f3
     /* 37A24 001378A4 F400A4C7 */  lwc1       $f4, 0xF4($sp)
-    /* 37A28 001378A8 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 37A28 001378A8 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 37A2C 001378AC 00200346 */  add.s      $f0, $f4, $f3
     /* 37A30 001378B0 34000146 */  c.lt.s     $f0, $f1
     /* 37A34 001378B4 03000045 */  bc1f       .L001378C4
@@ -1040,7 +1040,7 @@ glabel DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 37B6C 001379EC 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 37B70 001379F0 00188344 */  mtc1       $v1, $f3
     /* 37B74 001379F4 E400A4C7 */  lwc1       $f4, 0xE4($sp)
-    /* 37B78 001379F8 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 37B78 001379F8 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 37B7C 001379FC 00200346 */  add.s      $f0, $f4, $f3
     /* 37B80 00137A00 34000146 */  c.lt.s     $f0, $f1
     /* 37B84 00137A04 03000045 */  bc1f       .L00137A14
@@ -1166,7 +1166,7 @@ glabel DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 37D40 00137BC0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 37D44 00137BC4 00188244 */  mtc1       $v0, $f3
     /* 37D48 00137BC8 D400A4C7 */  lwc1       $f4, 0xD4($sp)
-    /* 37D4C 00137BCC F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 37D4C 00137BCC F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 37D50 00137BD0 00200346 */  add.s      $f0, $f4, $f3
     /* 37D54 00137BD4 34000146 */  c.lt.s     $f0, $f1
     /* 37D58 00137BD8 03000045 */  bc1f       .L00137BE8
@@ -1257,7 +1257,7 @@ glabel DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 37E90 00137D10 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 37E94 00137D14 00188244 */  mtc1       $v0, $f3
     /* 37E98 00137D18 C400A4C7 */  lwc1       $f4, 0xC4($sp)
-    /* 37E9C 00137D1C F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* 37E9C 00137D1C F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 37EA0 00137D20 00200346 */  add.s      $f0, $f4, $f3
     /* 37EA4 00137D24 34000146 */  c.lt.s     $f0, $f1
     /* 37EA8 00137D28 03000045 */  bc1f       .L00137D38

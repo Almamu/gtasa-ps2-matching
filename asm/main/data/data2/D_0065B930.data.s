@@ -55,7 +55,7 @@ dlabel __vt__5CBoat
     /* 55BB64 0065B9E4 10231600 */ .word func_00162310
     /* 55BB68 0065B9E8 C0E01200 */ .word Shutdown__10CExplosionFv
     /* 55BB6C 0065B9EC 20231600 */ .word func_00162320
-    /* 55BB70 0065B9F0 50661700 */ .word func_00176650
+    /* 55BB70 0065B9F0 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55BB74 0065B9F4 20DD1300 */ .word func_0013DD20
     /* 55BB78 0065B9F8 30231600 */ .word func_00162330
     /* 55BB7C 0065B9FC 40231600 */ .word AddMovingCollisionSpeed__8CVehicleFR7CVector

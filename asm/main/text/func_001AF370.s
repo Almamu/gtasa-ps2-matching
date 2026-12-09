@@ -201,7 +201,7 @@ glabel GeneratePedsAtAttractors__11CPopulationF7CVectorffffii
     /* AF7B8 001AF638 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* AF7BC 001AF63C 00208244 */  mtc1       $v0, $f4
     /* AF7C0 001AF640 B400A5C7 */  lwc1       $f5, 0xB4($sp)
-    /* AF7C4 001AF644 F00082C7 */  lwc1       $f2, %gp_rel(D_0066B2E0)($gp)
+    /* AF7C4 001AF644 F00082C7 */  lwc1       $f2, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* AF7C8 001AF648 40280446 */  add.s      $f1, $f5, $f4
     /* AF7CC 001AF64C 34080246 */  c.lt.s     $f1, $f2
     /* AF7D0 001AF650 03000045 */  bc1f       .L001AF660
@@ -302,7 +302,7 @@ glabel GeneratePedsAtAttractors__11CPopulationF7CVectorffffii
     /* AF92C 001AF7AC 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* AF930 001AF7B0 00208244 */  mtc1       $v0, $f4
     /* AF934 001AF7B4 A400A5C7 */  lwc1       $f5, 0xA4($sp)
-    /* AF938 001AF7B8 F00082C7 */  lwc1       $f2, %gp_rel(D_0066B2E0)($gp)
+    /* AF938 001AF7B8 F00082C7 */  lwc1       $f2, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* AF93C 001AF7BC 40280446 */  add.s      $f1, $f5, $f4
     /* AF940 001AF7C0 34080246 */  c.lt.s     $f1, $f2
     /* AF944 001AF7C4 04000045 */  bc1f       .L001AF7D8

@@ -80,7 +80,7 @@ glabel func_00894F30
     /* 76AC 0089502C 2D202002 */   daddu     $a0, $s1, $zero
     /* 76B0 00895030 1029150C */  jal        func_0054A440
     /* 76B4 00895034 00000000 */   nop
-    /* 76B8 00895038 9AC7140C */  jal        func_00531E68
+    /* 76B8 00895038 9AC7140C */  jal        dptofp
     /* 76BC 0089503C 2D204000 */   daddu     $a0, $v0, $zero
     /* 76C0 00895040 57000010 */  b          .L008951A0
     /* 76C4 00895044 D0D480E7 */   swc1      $f0, -0x2B30($gp) /* Failed to symbolize address 0x006686C0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -93,7 +93,7 @@ glabel func_00894F30
     /* 76DC 0089505C 2D202002 */   daddu     $a0, $s1, $zero
     /* 76E0 00895060 1029150C */  jal        func_0054A440
     /* 76E4 00895064 00000000 */   nop
-    /* 76E8 00895068 9AC7140C */  jal        func_00531E68
+    /* 76E8 00895068 9AC7140C */  jal        dptofp
     /* 76EC 0089506C 2D204000 */   daddu     $a0, $v0, $zero
     /* 76F0 00895070 4B000010 */  b          .L008951A0
     /* 76F4 00895074 D4D480E7 */   swc1      $f0, -0x2B2C($gp) /* Failed to symbolize address 0x006686C4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -106,7 +106,7 @@ glabel func_00894F30
     /* 770C 0089508C 2D202002 */   daddu     $a0, $s1, $zero
     /* 7710 00895090 1029150C */  jal        func_0054A440
     /* 7714 00895094 00000000 */   nop
-    /* 7718 00895098 9AC7140C */  jal        func_00531E68
+    /* 7718 00895098 9AC7140C */  jal        dptofp
     /* 771C 0089509C 2D204000 */   daddu     $a0, $v0, $zero
     /* 7720 008950A0 3F000010 */  b          .L008951A0
     /* 7724 008950A4 D8D480E7 */   swc1      $f0, -0x2B28($gp) /* Failed to symbolize address 0x006686C8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

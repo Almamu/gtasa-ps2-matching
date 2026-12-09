@@ -7990,7 +7990,7 @@ void CAutomobile::ProcessSuspension()
     // the rhino runs the suspension three times, the second and third with its middle wheels (the rear doors' extra
     // wheel positions and collision lines 5-10, below)
     // not during a replay, on PC
-    if (GetModelIndex() == MODEL_RHINO && CReplay::Mode != REPLAY_MODE_PLAYBACK)
+    if (GetModelIndex() == MODEL_RHINO)
         nLoops = 3;
 
     while (nLoops > 0)

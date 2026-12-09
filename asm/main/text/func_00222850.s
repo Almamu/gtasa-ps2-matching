@@ -2518,7 +2518,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124F08 00224D88 23104300 */  subu       $v0, $v0, $v1
     /* 124F0C 00224D8C C0100200 */  sll        $v0, $v0, 3
     /* 124F10 00224D90 21108202 */  addu       $v0, $s4, $v0
-    /* 124F14 00224D94 50A3080C */  jal        func_00228D40
+    /* 124F14 00224D94 50A3080C */  jal        Process_DW_HeliChaseCam__4CCamFb
     /* 124F18 00224D98 74014424 */   addiu     $a0, $v0, 0x174
     /* 124F1C 00224D9C 11004010 */  beqz       $v0, .L00224DE4
     /* 124F20 00224DA0 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -2551,7 +2551,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124F80 00224E00 23104300 */  subu       $v0, $v0, $v1
     /* 124F84 00224E04 C0100200 */  sll        $v0, $v0, 3
     /* 124F88 00224E08 21108202 */  addu       $v0, $s4, $v0
-    /* 124F8C 00224E0C A4A6080C */  jal        func_00229A90
+    /* 124F8C 00224E0C A4A6080C */  jal        Process_DW_CamManCam__4CCamFb
     /* 124F90 00224E10 74014424 */   addiu     $a0, $v0, 0x174
     /* 124F94 00224E14 11004010 */  beqz       $v0, .L00224E5C
     /* 124F98 00224E18 FFFF0424 */   addiu     $a0, $zero, -0x1

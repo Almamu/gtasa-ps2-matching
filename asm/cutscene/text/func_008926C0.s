@@ -121,7 +121,7 @@ glabel func_008926C0
   .L00892848:
     /* 4EC8 00892848 1029150C */  jal        func_0054A440
     /* 4ECC 0089284C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 4ED0 00892850 9AC7140C */  jal        func_00531E68
+    /* 4ED0 00892850 9AC7140C */  jal        dptofp
     /* 4ED4 00892854 2D204000 */   daddu     $a0, $v0, $zero
     /* 4ED8 00892858 000020E6 */  swc1       $f0, 0x0($s1)
     /* 4EDC 0089285C 2D200000 */  daddu      $a0, $zero, $zero

@@ -55,7 +55,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CFF4 0065CE74 60A33C00 */ .word func_003CA360
     /* 55CFF8 0065CE78 70A33C00 */ .word func_003CA370
     /* 55CFFC 0065CE7C B0731500 */ .word func_001573B0
-    /* 55D000 0065CE80 50661700 */ .word func_00176650
+    /* 55D000 0065CE80 50661700 */ .word ProcessDrivingAnims__8CVehicleFP4CPedUc
     /* 55D004 0065CE84 20DD1300 */ .word func_0013DD20
     /* 55D008 0065CE88 F0903C00 */ .word func_003C90F0
     /* 55D00C 0065CE8C 90481400 */ .word func_00144890

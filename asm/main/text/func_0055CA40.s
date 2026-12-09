@@ -165,7 +165,7 @@ glabel func_0055CA40
     /* 45CDEC 0055CC6C B404448C */  lw         $a0, 0x4B4($v0)
     /* 45CDF0 0055CC70 05008010 */  beqz       $a0, .L0055CC88
     /* 45CDF4 0055CC74 00000000 */   nop
-    /* 45CDF8 0055CC78 3006120C */  jal        func_004818C0
+    /* 45CDF8 0055CC78 3006120C */  jal        GetUsingParachute__16CPedIntelligenceCFv
     /* 45CDFC 0055CC7C 00000000 */   nop
     /* 45CE00 0055CC80 FF005030 */  andi       $s0, $v0, 0xFF
     /* 45CE04 0055CC84 00000000 */  nop

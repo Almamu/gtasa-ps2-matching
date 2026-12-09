@@ -469,8 +469,7 @@ void CWeather::Update()
     if (!(CTimer::m_FrameCounter & WEATHER_REGION_FRAME_MASK))
         UpdateWeatherRegion(NULL);
 
-    // PC only: a replay doesn't move the weather on
-    if (CReplay::Mode != REPLAY_MODE_PLAYBACK)
+    // PC only: a replay doesn't move the weather on (the PS2 has no CReplay: its test is gone)
     {
         NewInterpolationValue = (CClock::GetGameClockMinutes() + CClock::GetGameClockSeconds() / 60.0f) / 60.0f;
 

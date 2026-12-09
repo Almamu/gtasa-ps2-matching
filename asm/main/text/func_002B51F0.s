@@ -30,7 +30,7 @@ glabel func_002B51F0
     /* 1B53B4 002B5234 310482A0 */  sb         $v0, 0x431($a0)
     /* 1B53B8 002B5238 58BF150C */  jal        Service__21CAEVehicleAudioEntityFv
     /* 1B53BC 002B523C 34014426 */   addiu     $a0, $s2, 0x134
-    /* 1B53C0 002B5240 F4068393 */  lbu        $v1, %gp_rel(D_0066B8E4)($gp)
+    /* 1B53C0 002B5240 F4068393 */  lbu        $v1, %gp_rel(gbModelViewer)($gp)
     /* 1B53C4 002B5244 5A086014 */  bnez       $v1, .L002B73B0
     /* 1B53C8 002B5248 00000000 */   nop
     /* 1B53CC 002B524C 1400428E */  lw         $v0, 0x14($s2)

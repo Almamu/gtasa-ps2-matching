@@ -623,7 +623,8 @@ float fAvoidTweakFOV = 1.15f;
 // PC-only data CamControl reads, with no name in Android. A file static: only CamControl refers to it, and the original
 // reuses pTargetEntity's load across its store, as an extern's store wouldn't let cl do
 // real name unknown: named from its use in CCamera::CamControl (was unk_8cc824)
-static int nCarCamStartMode = -1;  // a mode to start a car's camera in (-1 when none)
+// a byte on the PS2, 1 at the start, and CamControl stores 1 back where PC stores -1 (21510c, 21512c)
+static uint8 nCarCamStartMode = 1;  // a mode to start a car's camera in
 
 // the cinema camera's shot sequences, one per vehicle kind, cycled through by the ProcessObbeCinemaCamera* functions
 // below; the entry after the cycle is where they end up when no shot can start
@@ -1599,8 +1600,8 @@ void CCam::Process_1stPerson(const CVector &ThisCamsTarget, float TargetOrientat
           DeltaAlpha = 0.0f, DeltaBeta = 0.0f;
     static float DontLookThroughWorldFixer = 0.0f;
 
+    TargetCoors = ThisCamsTarget;  // ahead of FOV's store on the PS2 (20bb98)
     FOV = DEFAULT_FOV;
-    TargetCoors = ThisCamsTarget;
 
     if (CamTargetEntity->GetRwObject() == NULL)
         return;
@@ -1706,10 +1707,11 @@ void CCam::Process_1stPerson(const CVector &ThisCamsTarget, float TargetOrientat
                 right *= scaleSideVec;
                 CVector a = Source + right;
                 CVector b = Source - right;
-                if (CWorld::GetIsLineOfSightClear(a, b, true, false, false, false, false, false, false) == false)
+                if (!CWorld::GetIsLineOfSightClear(a, b, true, false, false, false, false, false, false))
                 {
                     Source = CamTargetEntity->GetPosition();
-                    Source.z = vecShoulderHeight.z + fBike1stPersonOffsetZ + 0.62f;
+                    // the PS2 adds HeightOffSet's register, not a literal (20c0b8)
+                    Source.z = HeightOffSet + vecShoulderHeight.z + fBike1stPersonOffsetZ;
                 }
             }
         }
@@ -4540,10 +4542,11 @@ void CCamera::AvoidTheGeometry(const CVector &TheCamPos, const CVector &TheTarge
     fDefaultDistFromPlayer = PlayerToCam.Magnitude();
     fGroundDistance = PlayerToCam.Magnitude2D();
 
-    if (PlayerToCam.x == 0.0f && PlayerToCam.y == 0.0f)
-        TempBeta = CGeneral::GetATanOfXY(m_cameraMatrix.xy, m_cameraMatrix.yy);
-    else
+    // the PS2 tests for a direction first (2144e8)
+    if (PlayerToCam.x != 0.0f || PlayerToCam.y != 0.0f)
         TempBeta = CGeneral::GetATanOfXY(PlayerToCam.x, PlayerToCam.y);
+    else
+        TempBeta = CGeneral::GetATanOfXY(m_cameraMatrix.xy, m_cameraMatrix.yy);
 
     if (fGroundDistance != 0.0f || PlayerToCam.z != 0.0f)
         TempAlpha = CGeneral::GetATanOfXY(fGroundDistance, PlayerToCam.z);
@@ -4584,7 +4587,8 @@ void CCamera::AvoidTheGeometry(const CVector &TheCamPos, const CVector &TheTarge
 
     CWorld::pIgnoreEntity = NULL;
 
-    float PlayCamDist = (TheTargetPos - ResultantCameraPos).Magnitude();
+    PlayerToCam = TheTargetPos - ResultantCameraPos;  // PlayerToCam reused on the PS2 (2147d0)
+    float PlayCamDist = PlayerToCam.Magnitude();
     if (FindPlayerPed())
     {
         float PlayCamDistWithCol = PlayCamDist - fRangePlayerRadius;
@@ -4600,9 +4604,9 @@ void CCamera::AvoidTheGeometry(const CVector &TheCamPos, const CVector &TheTarge
     // half comes first, as an r15c splice of `0.5f*DEGTORAD(fFOV)` gives (37/38; DEGTORAD(fFOV) * 0.5f gives 33/48)
     float fTanFOV = CMaths::Tan(0.5f * DEGTORAD(fFOV));
     if (FrontEndMenuManager.m_PrefsUseWideScreen)
-        fTanFOV = fTanFOV * CDraw::GetAspectRatio() * fAvoidTweakFOV;
+        fTanFOV *= fAvoidTweakFOV * CDraw::GetAspectRatio();
     else
-        fTanFOV = fTanFOV * CDraw::GetAspectRatio() * fAvoidTweakFOV;
+        fTanFOV *= fAvoidTweakFOV * CDraw::GetAspectRatio();
 
     float fNearClip = RwCameraGetNearClipPlane(Scene.camera);
     float fNearClipWidth = fNearClip * fTanFOV;
@@ -4641,7 +4645,7 @@ void CCamera::AvoidTheGeometry(const CVector &TheCamPos, const CVector &TheTarge
         }
         AvoidTheWallTargetFraction = 1.0f;
 
-        m_vecClearGeometryVec = ColNormal * DotProduct(-ColPointSphereOuter, ColNormal);
+        m_vecClearGeometryVec = ColNormal * DotProduct(ColNormal, -ColPointSphereOuter);
 
         if (pTargetEntity && pTargetEntity->GetIsTypePed() &&
             RwCameraGetNearClipPlane(Scene.camera) < fCloseNearClipLimit * 2.0f)
@@ -5021,14 +5025,15 @@ float CCamera::CalculateGroundHeight(uint32 nBoundBoxPos)
                                         false, NULL))
         {
             fGroundHeight = TestColPoint.GetPosition().z;
+            // the box's corners through their getters on the PS2: the corner's address first (21c5d8)
             fGroundHeightTop = pTestEntity->GetPosition().z +
-                               CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBox().m_vecMax.z;
+                               CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBoxMax().z;
 
-            if (CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBox().m_vecMax.x -
-                        CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBox().m_vecMin.x >
+            if (CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBoxMax().x -
+                        CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBoxMin().x >
                     120.0f ||
-                CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBox().m_vecMax.y -
-                        CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBox().m_vecMin.y >
+                CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBoxMax().y -
+                        CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBoxMin().y >
                     120.0f)
             {
                 fGroundHeightBase = TestColPoint.GetPosition().z;
@@ -5036,7 +5041,7 @@ float CCamera::CalculateGroundHeight(uint32 nBoundBoxPos)
             else
             {
                 fGroundHeightBase = pTestEntity->GetPosition().z;
-                fGroundHeightBase += CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBox().m_vecMin.z;
+                fGroundHeightBase += CModelInfo::GetColModel(pTestEntity->GetModelIndex()).GetBoundBoxMin().z;
             }
 
             if (fGroundHeightBase < 0.0f)
@@ -5087,8 +5092,8 @@ void CCamera::CopyCameraMatrixToRWCam(bool bMirrorCam)
     static float clampTrans = 0.00001f;
     static float clampRot = 0.00001f;
     {
-        CVector d;
-        d = gLastRWCameraTrans - CVector(cameraMatrix->pos);
+        // initialised on the PS2: the first difference with no copy (21e6d0)
+        CVector d = gLastRWCameraTrans - CVector(cameraMatrix->pos);
         if (d.MagnitudeSqr() < clampTrans * clampTrans)
             cameraMatrix->pos = gLastRWCameraTrans;
 
@@ -5790,18 +5795,19 @@ void CCamera::StartTransition(Int16 Mode)
 
     switch (Mode)
     {
+    // in the PS2's order (its compares run from the last case up, 220d4c)
     case CCam::MODE_SNIPER:
     case CCam::MODE_ROCKETLAUNCHER:
+    case CCam::MODE_ROCKETLAUNCHER_HS:
     case CCam::MODE_M16_1STPERSON:
+    case CCam::MODE_HELICANNON_1STPERSON:
     case CCam::MODE_SNIPER_RUNABOUT:
     case CCam::MODE_ROCKETLAUNCHER_RUNABOUT:
+    case CCam::MODE_ROCKETLAUNCHER_RUNABOUT_HS:
     case CCam::MODE_1STPERSON_RUNABOUT:
     case CCam::MODE_M16_1STPERSON_RUNABOUT:
     case CCam::MODE_FIGHT_CAM_RUNABOUT:
-    case CCam::MODE_HELICANNON_1STPERSON:
     case CCam::MODE_CAMERA:
-    case CCam::MODE_ROCKETLAUNCHER_HS:
-    case CCam::MODE_ROCKETLAUNCHER_RUNABOUT_HS:
         if (FindPlayerVehicle())
             Cams[ActiveCam].Beta = CMaths::ATan2(FindPlayerVehicle()->GetMatrix().GetForward().x,
                                                  FindPlayerVehicle()->GetMatrix().GetForward().y);
@@ -5831,7 +5837,10 @@ void CCamera::StartTransition(Int16 Mode)
             bool MatrixWouldCauseCrash = false;
             // libGTASA's DWARF has infront..CamDiff (14650-14657) in a block nested below MatrixWouldCauseCrash (14640);
             // the block's header has no row: Android's text has this test
-            if (!MatrixWouldCauseCrash)
+            // the PS2 has the crash arm, zeroing the transition beta, and infront set from the test (220f7c)
+            if (MatrixWouldCauseCrash)
+                Cams[ActiveCam].m_fTransitionBeta = 0.0f;
+            else
             {
                 bool infront = false;
                 float TargetOrientation = 0.0f;
@@ -5843,10 +5852,10 @@ void CCamera::StartTransition(Int16 Mode)
                     CamDiff -= TWOPI;
                 while (CamDiff < -PI)
                     CamDiff += TWOPI;
-                if (CMaths::Abs(CamDiff) > HALFPI)
+                if (CMaths::Abs(CamDiff) > HALFPI ? true : false)
                     Cams[ActiveCam].m_fTransitionBeta = TempBeta + CamOffsetForHack;
                 else
-                    Cams[ActiveCam].m_fTransitionBeta = TempBeta + (PI + CamOffsetForHack);
+                    Cams[ActiveCam].m_fTransitionBeta = PI + TempBeta + CamOffsetForHack;
             }
         }
         break;
@@ -5954,10 +5963,12 @@ void CCamera::StartTransition(Int16 Mode)
         m_uiTransitionDuration = fTestSyphonPedDuration;
         bGoingFromSyphonToPed = true;
     }
-    else if ((Mode == CCam::MODE_FOLLOWPED || Mode == CCam::MODE_SYPHON_CRIM_IN_FRONT || Mode == CCam::MODE_SYPHON ||
-              Mode == CCam::MODE_SPECIAL_FIXED_FOR_SYPHON) &&
+    // the PS2's lists have MODE_AIMWEAPON and MODE_SPECIAL_FIXED_FOR_SYPHON too (2214b8)
+    else if ((Mode == CCam::MODE_FOLLOWPED || Mode == CCam::MODE_AIMWEAPON || Mode == CCam::MODE_SYPHON_CRIM_IN_FRONT ||
+              Mode == CCam::MODE_SYPHON || Mode == CCam::MODE_SPECIAL_FIXED_FOR_SYPHON) &&
              (nOldMode == CCam::MODE_SYPHON_CRIM_IN_FRONT || nOldMode == CCam::MODE_FOLLOWPED ||
-              nOldMode == CCam::MODE_SYPHON || nOldMode == CCam::MODE_AIMWEAPON))
+              nOldMode == CCam::MODE_SYPHON || nOldMode == CCam::MODE_SPECIAL_FIXED_FOR_SYPHON ||
+              nOldMode == CCam::MODE_AIMWEAPON))
     {
         m_fFractionInterToStopMoving = 0.1f;
         m_fFractionInterToStopCatchUp = 0.9f;
@@ -6023,7 +6034,10 @@ void CCamera::StartTransition(Int16 Mode)
     }
     else
     {
-        m_uiTransitionDurationTargetCoors = bGoingFromSyphonToPed ? 350 : 600;
+        if (bGoingFromSyphonToPed)
+            m_uiTransitionDurationTargetCoors = 350;
+        else
+            m_uiTransitionDurationTargetCoors = 600;
         m_fFractionInterToStopMovingTarget = 0.0f;
         m_fFractionInterToStopCatchUpTarget = 1.0f;
     }
@@ -7138,7 +7152,8 @@ void CCamera::ImproveNearClip(CVehicle *pVehicle, CPed *pPed, CVector *pSource, 
                 {
                     float curClip = RwCameraGetNearClipPlane(Scene.camera);
                     float dist = (*pSource - *pTarget).Magnitude();
-                    float proposedClip = gCurDistForCam * gFlyingVehicleNearClip;
+                    // the clip's static first on the PS2 (227888), as for peds below
+                    float proposedClip = gFlyingVehicleNearClip * gCurDistForCam;
                     float distToVehicleClip = dist * gScaleOfDistToVehicleClip;
                     proposedClip = CMaths::Min(distToVehicleClip, proposedClip);
                     if (proposedClip > curClip)
@@ -7185,7 +7200,7 @@ void CCamera::ImproveNearClip(CVehicle *pVehicle, CPed *pPed, CVector *pSource, 
                 {
                     float curClip = RwCameraGetNearClipPlane(Scene.camera);
                     float dist = (*pSource - *pTarget).Magnitude();
-                    float proposedClip = gCurDistForCam * gFlyingPedNearClip;
+                    float proposedClip = gFlyingPedNearClip * gCurDistForCam;
                     float distToPedClip = dist * gScaleOfDistToPedClip;
                     proposedClip = CMaths::Min(distToPedClip, proposedClip);
                     if (proposedClip > curClip)
@@ -7221,7 +7236,9 @@ void CCamera::ImproveNearClip(CVehicle *pVehicle, CPed *pPed, CVector *pSource, 
                     pdtp -= pSphere->m_fRadius * gAfroScaler;
                 }
 
-                nearestDist = MIN(pdtp, nearestDist);
+                // an if on the PS2 (227bd4), no MIN's select
+                if (pdtp < nearestDist)
+                    nearestDist = pdtp;
             }
 
             static float nearestMinClipDist = 0.02f;
@@ -7743,7 +7760,8 @@ bool CCam::Process_DW_HeliChaseCam(bool bCheckValid)
                              ? 1.0f
                              : (dist - pS->gHeliDistFOVZoomMore) /
                                    (pS->gHeliDistFOVZoomMoreMax - pS->gHeliDistFOVZoomMore));
-        lessFOV += ((CMaths::Sin((270.0f - t * 180.0f) * PI / 180.0f) + 1.0f) * 0.5f) * pS->gLessFOV;
+        // = on the PS2: no add to the 0 (2295f8)
+        lessFOV = ((CMaths::Sin((270.0f - t * 180.0f) * PI / 180.0f) + 1.0f) * 0.5f) * pS->gLessFOV;
     }
 
     newFOV -= lessFOV;
@@ -7809,7 +7827,9 @@ bool CCam::Process_DW_HeliChaseCam(bool bCheckValid)
         }
         else
         {
-            if (++pS->gFramesBeenOutOfSight > pS->gDefaultFramesOutOfSightBeforeWeLoseTheCar)
+            // the PS2 reads the count back after the increment (229870)
+            pS->gFramesBeenOutOfSight++;
+            if (pS->gFramesBeenOutOfSight > pS->gDefaultFramesOutOfSightBeforeWeLoseTheCar)
                 pS->gFramesBeenOutOfSight = pS->gDefaultFramesOutOfSightBeforeWeLoseTheCar;
         }
     }
@@ -7842,13 +7862,12 @@ bool CCam::Process_DW_HeliChaseCam(bool bCheckValid)
                                    1.0f
                                ? 1.0f
                                : ((float)curTime - (float)pS->gZoomBackOutTimeStart) /
-                                     ((float)pS->gZoomBackOutTimeEnd - (float)pS->gZoomBackOutTimeStart))) *
-                   180.0f;
-        newFOV = pS->gFOVZoomBackOutFrom + ((CMaths::Sin((270.0f - zt) * PI / 180.0f) + 1.0f) * 0.5f) *
+                                     ((float)pS->gZoomBackOutTimeEnd - (float)pS->gZoomBackOutTimeStart)));
+        newFOV = pS->gFOVZoomBackOutFrom + ((CMaths::Sin((270.0f - zt * 180.0f) * PI / 180.0f) + 1.0f) * 0.5f) *
                                                (pS->zoomFOVStart - pS->gFOVZoomBackOutFrom);
     }
 
-    if (IsTimeToExitThisDWCineyCamMode(camId + MOVIECAM20, &src, &dst, t, false))
+    if (IsTimeToExitThisDWCineyCamMode(MOVIECAM20, &src, &dst, t, false))
     {
         gbExitCam[camId] = true;
         return false;
@@ -7889,7 +7908,7 @@ bool CCam::Process_DW_CamManCam(bool bCheckValid)
         gbExitCam[camId] = false;
         gDWLastModeForCineyCam = MODE_DW_CAM_MAN;
         gDWCineyCamStartTime = curTime;
-        gDWCineyCamEndTime = curTime + gDWCamMaxDurationMs[camId];
+        gDWCineyCamEndTime = gDWCineyCamStartTime + gDWCamMaxDurationMs[camId];  // the start read back (229b90)
 
         timeout = gTimeOutDefault;
 
@@ -7928,24 +7947,20 @@ bool CCam::Process_DW_CamManCam(bool bCheckValid)
 
                         vecTestLosTarget = vecTestLosStart - dst;
                         vecTestLosTarget.Normalise();
-                        // A stand-in for text neither binary can recover (was FAKEMATCH #1223), accepted on class K's
-                        // footing (#3296, 2026-11-20); heightOffset is a guess, libGTASA has no such local: the
-                        // original adds a zero to z (which turns that add round) and tests a double 0 against the
-                        // tolerance; one zero offset explains both, but it is a guess
-                        float heightOffset = 0.0f;
+                        // The PS2 (229f68) tests the target's z against itself (always 0): the PC's guessed zero
+                        // offset (was FAKEMATCH #1223) is that test folded
                         vecTestLosTarget += dst;
-                        vecTestLosTarget.z += heightOffset;
 
                         static float heightToleranceToAcceptLampPosts = 6.0f;
 
-                        if (CMaths::Abs(heightOffset) < heightToleranceToAcceptLampPosts &&
+                        if (CMaths::Abs(vecTestLosTarget.z - vecTestLosTarget.z) < heightToleranceToAcceptLampPosts &&
                             CWorld::GetIsLineOfSightClear(vecTestLosStart, vecTestLosTarget, true, false, false, false,
                                                           false, true, true))
                         {
                             BestDist = Dist;
                             pFoundEntity = ppResults[i];
                             src = vecTestLosStart;
-                            persistantLampPostPos = vecTestLosStart;
+                            persistantLampPostPos = src;  // src read back on the PS2 (229fa0)
                         }
                     }
                 }
@@ -7992,7 +8007,7 @@ bool CCam::Process_DW_CamManCam(bool bCheckValid)
         newFOV = UNK_MACRO_51B850(startFOV, newFOV, tToZoom);
     }
 
-    if (IsTimeToExitThisDWCineyCamMode(camId + MOVIECAM20, &src, &dst, t, false))
+    if (IsTimeToExitThisDWCineyCamMode(MOVIECAM21, &src, &dst, t, false))
     {
         gbExitCam[camId] = true;
         return false;
@@ -8028,7 +8043,8 @@ bool CCam::Process_DW_CamManCam(bool bCheckValid)
                        : (CMaths::Max(tmLen * tmMul, minTmLen) > 1.0f ? 1.0f : CMaths::Max(tmLen * tmMul, minTmLen));
 
     float nearClip = newFOV / DEFAULT_FOV;
-    Finalise_DW_CineyCams(&src, &dst, 0.0f, newFOV, 10.0f - nearClip * 9.7f, degree);
+    // the PS2's literal is -9.7, added (22a3f0)
+    Finalise_DW_CineyCams(&src, &dst, 0.0f, newFOV, 10.0f + nearClip * -9.7f, degree);
 
     return true;
 }
@@ -9091,12 +9107,14 @@ bool CCamera::IsItTimeForNewcam(Int32 MovieCamMode, Int32 TimeWhenStarted)
         Diff.z = 0.0f;
         if (Diff.Magnitude() < 2.0f)
         {
-            float TempNearClip = Diff.Magnitude() * 0.5f;
+            float TempNearClip = Diff.Magnitude() / 2.0f;  // a divide on the PS2 (21b6dc)
             if (TempNearClip < 0.05f)
                 TempNearClip = 0.05f;
             SetNearClipScript(TempNearClip);
         }
-        if ((Diff.Magnitude() > MOVIECAM2_MAX_DIST_AWAY && DotProduct(FindPlayerSpeed(), Diff) > 0.0f) || Diff.Magnitude() < MOVIECAM2_DIST_TOO_CLOSE)
+        if (Diff.Magnitude() > MOVIECAM2_MAX_DIST_AWAY && DotProduct(FindPlayerSpeed(), Diff) > 0.0f)
+            return true;
+        if (Diff.Magnitude() < MOVIECAM2_DIST_TOO_CLOSE)
             return true;
         RwCameraSetNearClipPlane(Scene.camera, MOVIECAM_NEAR_CLIP);
         break;
@@ -12927,7 +12945,7 @@ void CCamera::CamControl()
                     else
                     {
                         ReqMode = nCarCamStartMode;
-                        nCarCamStartMode = -1;
+                        nCarCamStartMode = 1;
                     }
                 }
 
@@ -12948,8 +12966,7 @@ void CCamera::CamControl()
                     // ME (#3296): libGTASA's nMaxZoom, nZoomDir, fCarClicks, fInitialDistance, nInitialZoom and
                     // pWidgetRegionLook are mobile's HID-click and touch-pinch car zoom here (Android's text); PC
                     // cycles m_nCarZoom with the camera-mode buttons alone (rvn2, 2026-11-21)
-                    if((CPad::GetPad(0)->CycleCameraModeUpJustDown() || CPad::GetPad(0)->CycleCameraModeDownJustDown())
-                    && !(CReplay::Mode == REPLAY_MODE_PLAYBACK) && !m_WideScreenOn && !m_bFailedCullZoneTestPreviously
+                    if((CPad::GetPad(0)->CycleCameraModeUpJustDown() || CPad::GetPad(0)->CycleCameraModeDownJustDown()) && !m_WideScreenOn && !m_bFailedCullZoneTestPreviously
                     && (m_bLookingAtPlayer==true || WhoIsInControlOfTheCamera==OBBE_CAM_CONTROL) && !CGameLogic::IsCoopGameGoingOn())
                     {
                         if(CPad::GetPad(0)->CycleCameraModeUpJustDown())
@@ -13300,8 +13317,7 @@ void CCamera::CamControl()
                 // ME (#3296): libGTASA's fInitialDistance, nInitialZoom, fClicks and pWidgetRegionLook are mobile's
                 // HID-click and touch-pinch ped zoom here (Android's text); PC cycles m_nPedZoom with the camera-mode
                 // buttons alone (rvn2, 2026-11-21)
-                if((CPad::GetPad(0)->CycleCameraModeUpJustDown() || CPad::GetPad(0)->CycleCameraModeDownJustDown())
-                && !(CReplay::Mode == REPLAY_MODE_PLAYBACK) && !m_WideScreenOn && !m_bFailedCullZoneTestPreviously && !_pad1f[0]
+                if((CPad::GetPad(0)->CycleCameraModeUpJustDown() || CPad::GetPad(0)->CycleCameraModeDownJustDown()) && !m_WideScreenOn && !m_bFailedCullZoneTestPreviously && !_pad1f[0]
                 && (m_bLookingAtPlayer==true || WhoIsInControlOfTheCamera==OBBE_CAM_CONTROL) && !CGameLogic::IsCoopGameGoingOn())
                 {
                     if(CPad::GetPad(0)->CycleCameraModeUpJustDown())
@@ -14153,9 +14169,7 @@ void CCamera::CamControl()
                     NeedToDoAJumpCutForGameCam=true;
                 else if((pTargetEntity->GetPosition() - GetMatrix().GetTranslate()).Magnitude() > 1.5f*(TheCamera.m_fPedZoomSmoothed + 2.0f))
                     NeedToDoAJumpCutForGameCam=true;
-
-                if(TheCamera.m_bUseMouse3rdPerson)
-                    NeedToDoAJumpCutForGameCam = false;
+                // (PC's mouse test here is gone: the PS2 has no 3rd-person mouse)
             }
             else
                 NeedToDoAJumpCutForGameCam=true;
@@ -14227,11 +14241,6 @@ void CCamera::CamControl()
                     if(CMaths::Abs(fPedHeading - Cams[ActiveCam].Beta) > DEGTORAD(MAX_ANGLE_BEFORE_AIMWEAPON_JUMPCUT)
                     || !((CPed*)pTargetEntity)->GetIsStanding())
                         JumpCutForSyphons=true;
-                    if(TheCamera.m_bUseMouse3rdPerson)
-                    {
-                        JumpCutForSyphons = false;
-                        m_bJustCameOutOfGarage = true;
-                    }
                 }
             }
 
@@ -14562,7 +14571,7 @@ void CCamera::CamControl()
     if ((ModeAtStartOfCamControl!=Cams[ActiveCam].Mode)||(JustGoneOutOfObbeCam)||(Cams[ActiveCam].Mode==CCam::MODE_FOLLOWPED)||(Cams[ActiveCam].Mode==CCam::MODE_CAM_ON_A_STRING))
     {
         // event 32 below is GameAudioEvents.h's AUDIO_EVENT_FRONTEND_DISPLAY_INFO, which this file doesn't include
-        if ((CPad::GetPad(0)->CycleCameraModeJustDown())&&(!(CReplay::Mode == REPLAY_MODE_PLAYBACK))&&((m_bLookingAtPlayer==true)||(WhoIsInControlOfTheCamera==OBBE_CAM_CONTROL))&&(m_WideScreenOn==false))
+        if ((CPad::GetPad(0)->CycleCameraModeJustDown())&&((m_bLookingAtPlayer==true)||(WhoIsInControlOfTheCamera==OBBE_CAM_CONTROL))&&(m_WideScreenOn==false))
         {
             if (WhoIsInControlOfTheCamera==OBBE_CAM_CONTROL)
             {

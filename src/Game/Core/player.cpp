@@ -972,9 +972,6 @@ void CPlayerInfo::Process(Int32 PlayerNumber)
     UInt32 CurrentTime, Difference;
     Bool8 ResetTaxiTimer = TRUE;  // unused: libGTASA's DWARF (249, const 1)
 
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
     pPad = CPad::GetPad(PlayerNumber);
 
     // taxi fares: a point for every second spent driving passengers around

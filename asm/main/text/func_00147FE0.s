@@ -138,7 +138,7 @@ glabel SetPanelDamage__11CAutomobileF7ePanelsb
     /* 48338 001481B8 04000224 */  addiu      $v0, $zero, 0x4
     /* 4833C 001481BC 04008216 */  bne        $s4, $v0, .L001481D0
     /* 48340 001481C0 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 48344 001481C4 FC850C0C */  jal        func_003217F0
+    /* 48344 001481C4 FC850C0C */  jal        CarWindscreenShatters__6CGlassFP8CVehicleb
     /* 48348 001481C8 2D280000 */   daddu     $a1, $zero, $zero
     /* 4834C 001481CC 00000000 */  nop
   .L001481D0:

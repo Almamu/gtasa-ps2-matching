@@ -1190,8 +1190,9 @@ CHeli *CHeli::GenerateHeli(CPed *pTargetPed, bool bNewsHeli)
 
     if (bNewsHeli)
     {
-        pNewHeli->m_LowestFlightHeight = HELI_NEWS_LOWEST_FLIGHT_HEIGHT;
-        pNewHeli->m_MinHeightAboveTerrain = HELI_NEWS_MIN_HEIGHT_ABOVE_TERRAIN;
+        // the PS2 adds the difference to the police heights (2ff168)
+        pNewHeli->m_LowestFlightHeight += HELI_NEWS_LOWEST_FLIGHT_HEIGHT - HELI_POLICE_LOWEST_FLIGHT_HEIGHT;
+        pNewHeli->m_MinHeightAboveTerrain += HELI_NEWS_MIN_HEIGHT_ABOVE_TERRAIN - HELI_POLICE_MIN_HEIGHT_ABOVE_TERRAIN;
     }
 
     pNewHeli->m_aWheelAngularVelocity[1] = HELI_GENERATED_ROTOR_SPEED;

@@ -79,7 +79,7 @@ glabel func_00892220
     /* 499C 0089231C 480020E6 */   swc1      $f0, 0x48($s1)
     /* 49A0 00892320 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 49A4 00892324 2D202002 */   daddu     $a0, $s1, $zero
-    /* 49A8 00892328 E0FC0C0C */  jal        func_0033F380
+    /* 49A8 00892328 E0FC0C0C */  jal        RwFrameOrthoNormalize
     /* 49AC 0089232C 2D202002 */   daddu     $a0, $s1, $zero
     /* 49B0 00892330 3000048E */  lw         $a0, 0x30($s0)
     /* 49B4 00892334 01000324 */  addiu      $v1, $zero, 0x1

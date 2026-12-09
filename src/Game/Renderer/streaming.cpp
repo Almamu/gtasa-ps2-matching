@@ -419,8 +419,7 @@ void CStreaming::Update()
             m_bBoatsNeeded = ThePaths.IsWaterNodeNearby(TheCamera.GetPosition(), 80.0f);
     }
 
-    if (!ms_disableStreaming && !CCutsceneMgr::IsCutsceneProcessing() && CGame::currArea == AREA_MAIN_MAP &&
-        !CReplay::IsPlayingBack() && height < STREAMING_HIGH_CAMERA_HEIGHT)
+    if (!ms_disableStreaming && !CCutsceneMgr::IsCutsceneProcessing() && CGame::currArea == AREA_MAIN_MAP && height < STREAMING_HIGH_CAMERA_HEIGHT)
     {
         StreamVehiclesAndPeds_Always(FindPlayerCoors());
         if (!IsVeryBusy())

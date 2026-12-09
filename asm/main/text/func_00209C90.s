@@ -1885,7 +1885,7 @@ glabel func_00209C90
     /* 10B978 0020B7F8 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10B97C 0020B7FC 2D300000 */  daddu      $a2, $zero, $zero
     /* 10B980 0020B800 9C018726 */  addiu      $a3, $s4, 0x19C
-    /* 10B984 0020B804 C89D080C */  jal        func_00227720
+    /* 10B984 0020B804 C89D080C */  jal        ImproveNearClip__7CCameraFP8CVehicleP4CPedP7CVectorP7CVector
     /* 10B988 0020B808 7002A827 */   addiu     $t0, $sp, 0x270
     /* 10B98C 0020B80C 31044292 */  lbu        $v0, 0x431($s2)
     /* 10B990 0020B810 7C170200 */  dsll32     $v0, $v0, 29
@@ -1903,7 +1903,7 @@ glabel func_00209C90
     /* 10B9C0 0020B840 2D286002 */  daddu      $a1, $s3, $zero
     /* 10B9C4 0020B844 B800ADC7 */  lwc1       $f13, 0xB8($sp)
     /* 10B9C8 0020B848 B400AEC7 */  lwc1       $f14, 0xB4($sp)
-    /* 10B9CC 0020B84C D82E080C */  jal        func_0020BB60
+    /* 10B9CC 0020B84C D82E080C */  jal        Process_1stPerson__4CCamFRC7CVectorfff
     /* 10B9D0 0020B850 2D208002 */   daddu     $a0, $s4, $zero
   .L0020B854:
     /* 10B9D4 0020B854 9C018426 */  addiu      $a0, $s4, 0x19C

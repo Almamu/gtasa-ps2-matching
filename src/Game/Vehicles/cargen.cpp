@@ -599,7 +599,7 @@ Bool8 CCarGenerator::CheckIfWithinRangeOfAnyPlayers()
 
 void CTheCarGenerators::Process()
 {
-    if (FindPlayerTrain() || CCutsceneMgr::IsCutsceneProcessing() || CReplay::Mode == REPLAY_MODE_PLAYBACK)
+    if (FindPlayerTrain() || CCutsceneMgr::IsCutsceneProcessing())
         return;
 
     Int32 i;

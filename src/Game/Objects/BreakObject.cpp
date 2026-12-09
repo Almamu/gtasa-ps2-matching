@@ -600,12 +600,12 @@ void BreakObject_c::Update(float timeStep)
                     objVec = &m_groups[j].m_mat.at;
 
                 RwV3d upAlignVec = m_groundNormal;
-                float angle = acos(RwV3dDotProduct(&upAlignVec, objVec));
+                // the PS2's operand orders (4a2730, 4a27a0)
+                float angle = acos(RwV3dDotProduct(objVec, &upAlignVec));
 
                 if (CMaths::Abs(angle) > 0.01f)
                 {
-                    angle = RADTODEG(angle);
-                    angle = angle * timeStep * 0.05f;
+                    angle = 0.05f * RADTODEG(angle) * timeStep;
 
                     RwV3d rotAxis;
                     RwV3dCrossProduct(&rotAxis, objVec, &upAlignVec);

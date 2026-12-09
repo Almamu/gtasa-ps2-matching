@@ -1758,7 +1758,7 @@ void CWorld::Process()
 
     g_LoadMonitor.StartTimer(eCollision);
 
-    if (CReplay::Mode != REPLAY_MODE_PLAYBACK)
+    // the PS2 has no CReplay: the PC's replay test/call here is gone
     {
         // Collision: a pass with torque, up to four more without for what isn't in a safe position yet, and a last
         // one that marks those as stuck
@@ -1864,21 +1864,6 @@ void CWorld::Process()
                     }
                 }
             }
-        }
-    }
-    else
-    {
-        // A replay being played back sets everything where it was: no collision, and everything is in a safe
-        // position
-        pNode = ms_listMovingEntityPtrs.GetHeadPtr();
-        while (pNode)
-        {
-            pEntity = (CEntity *)pNode->GetPtr();
-            pNode = pNode->GetNextPtr();
-
-            pEntity->SetIsInSafePosition(true);
-            pEntity->UpdateRwMatrix();
-            pEntity->UpdateRwFrame();
         }
     }
 

@@ -62,7 +62,7 @@ glabel func_00530D48
     /* 430F84 00530E04 BAC5140C */  jal        func_005316E8
     /* 430F88 00530E08 00000000 */   nop
     /* 430F8C 00530E0C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 430F90 00530E10 9AC7140C */  jal        func_00531E68
+    /* 430F90 00530E10 9AC7140C */  jal        dptofp
     /* 430F94 00530E14 00000000 */   nop
     /* 430F98 00530E18 0000B0DF */  ld         $s0, 0x0($sp)
     /* 430F9C 00530E1C 0800B1DF */  ld         $s1, 0x8($sp)

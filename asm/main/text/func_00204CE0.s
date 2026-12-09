@@ -1774,7 +1774,7 @@ glabel func_00204CE0
     /* 1067D4 00206654 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1067D8 00206658 2D304002 */  daddu      $a2, $s2, $zero
     /* 1067DC 0020665C 9C018726 */  addiu      $a3, $s4, 0x19C
-    /* 1067E0 00206660 C89D080C */  jal        func_00227720
+    /* 1067E0 00206660 C89D080C */  jal        ImproveNearClip__7CCameraFP8CVehicleP4CPedP7CVectorP7CVector
     /* 1067E4 00206664 4002A827 */   addiu     $t0, $sp, 0x240
   .L00206668:
     /* 1067E8 00206668 740584C7 */  lwc1       $f4, %gp_rel(D_0066B764)($gp)

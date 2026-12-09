@@ -160,7 +160,7 @@ glabel func_0011DA20
     /* 1DDC8 0011DC48 18104700 */  mult       $v0, $v0, $a3
     /* 1DDCC 0011DC4C FF00C530 */  andi       $a1, $a2, 0xFF
     /* 1DDD0 0011DC50 18208770 */  mult1      $a0, $a0, $a3
-    /* 1DDD4 0011DC54 F00085C7 */  lwc1       $f5, %gp_rel(D_0066B2E0)($gp)
+    /* 1DDD4 0011DC54 F00085C7 */  lwc1       $f5, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* 1DDD8 0011DC58 03220400 */  sra        $a0, $a0, 8
     /* 1DDDC 0011DC5C 6800013C */  lui        $at, %hi(D_00685840)
     /* 1DDE0 0011DC60 FF008430 */  andi       $a0, $a0, 0xFF

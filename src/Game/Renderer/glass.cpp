@@ -768,8 +768,11 @@ void CGlass::CarWindscreenShatters(CVehicle *pVehicle, bool bExplosion)
             nMinDotProdIndex = i;
         }
 
-        fMaxUpDotProd = MAX(fUpDotProd[i], fMaxUpDotProd);
-        fMaxSideDotProd = MAX(fSideDotProd[i], fMaxSideDotProd);
+        // ifs on the PS2, no MAX's selects (321f2c)
+        if (fUpDotProd[i] > fMaxUpDotProd)
+            fMaxUpDotProd = fUpDotProd[i];
+        if (fSideDotProd[i] > fMaxSideDotProd)
+            fMaxSideDotProd = fSideDotProd[i];
     }
 
     fMaxUpDotProd -= fUpDotProd[nMinDotProdIndex];

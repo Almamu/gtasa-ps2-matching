@@ -85,7 +85,7 @@ glabel func_00271350
     /* 1715E8 00271468 7000033C */  lui        $v1, %hi(TheCamera)
     /* 1715EC 0027146C 89E62590 */  lbu        $a1, %lo(D_006FE689)($at)
     /* 1715F0 00271470 30E66324 */  addiu      $v1, $v1, %lo(TheCamera)
-    /* 1715F4 00271474 04058293 */  lbu        $v0, %gp_rel(D_0066B6F4)($gp)
+    /* 1715F4 00271474 04058293 */  lbu        $v0, %gp_rel(gbFirstPersonRunThisFrame)($gp)
     /* 1715F8 00271478 C0200500 */  sll        $a0, $a1, 3
     /* 1715FC 0027147C 21208500 */  addu       $a0, $a0, $a1
     /* 171600 00271480 C0200400 */  sll        $a0, $a0, 3

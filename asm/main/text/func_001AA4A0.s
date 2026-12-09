@@ -806,7 +806,7 @@ glabel AddToPopulation__11CPopulationFffff
     /* AB1A4 001AB024 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* AB1A8 001AB028 00188244 */  mtc1       $v0, $f3
     /* AB1AC 001AB02C D400A4C7 */  lwc1       $f4, 0xD4($sp)
-    /* AB1B0 001AB030 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* AB1B0 001AB030 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* AB1B4 001AB034 00200346 */  add.s      $f0, $f4, $f3
     /* AB1B8 001AB038 34000146 */  c.lt.s     $f0, $f1
     /* AB1BC 001AB03C 04000045 */  bc1f       .L001AB050
@@ -908,7 +908,7 @@ glabel AddToPopulation__11CPopulationFffff
     /* AB31C 001AB19C 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* AB320 001AB1A0 00188244 */  mtc1       $v0, $f3
     /* AB324 001AB1A4 C400A4C7 */  lwc1       $f4, 0xC4($sp)
-    /* AB328 001AB1A8 F00081C7 */  lwc1       $f1, %gp_rel(D_0066B2E0)($gp)
+    /* AB328 001AB1A8 F00081C7 */  lwc1       $f1, %gp_rel(ms_fNearClipZ__5CDraw)($gp)
     /* AB32C 001AB1AC 00200346 */  add.s      $f0, $f4, $f3
     /* AB330 001AB1B0 34000146 */  c.lt.s     $f0, $f1
     /* AB334 001AB1B4 04000045 */  bc1f       .L001AB1C8

@@ -2073,7 +2073,7 @@ glabel func_00313480
     /* 2153B0 00315230 A002A3A7 */  sh         $v1, 0x2A0($sp)
     /* 2153B4 00315234 A202A2A7 */  sh         $v0, 0x2A2($sp)
     /* 2153B8 00315238 A002A68F */  lw         $a2, 0x2A0($sp)
-    /* 2153BC 0031523C 28B0070C */  jal        func_001EC0A0
+    /* 2153BC 0031523C 28B0070C */  jal        FindNodeCoorsForScript__9CPathFindF12CNodeAddressPb
     /* 2153C0 00315240 AF02A727 */   addiu     $a3, $sp, 0x2AF
     /* 2153C4 00315244 AF02A293 */  lbu        $v0, 0x2AF($sp)
     /* 2153C8 00315248 15004010 */  beqz       $v0, .L003152A0

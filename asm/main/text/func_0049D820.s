@@ -2488,7 +2488,7 @@ glabel func_0049D820
     /* 39FD54 0049FBD4 4C03A3A7 */  sh         $v1, 0x34C($sp)
     /* 39FD58 0049FBD8 4E03A2A7 */  sh         $v0, 0x34E($sp)
     /* 39FD5C 0049FBDC 4C03A68F */  lw         $a2, 0x34C($sp)
-    /* 39FD60 0049FBE0 28B0070C */  jal        func_001EC0A0
+    /* 39FD60 0049FBE0 28B0070C */  jal        FindNodeCoorsForScript__9CPathFindF12CNodeAddressPb
     /* 39FD64 0049FBE4 5F03A727 */   addiu     $a3, $sp, 0x35F
     /* 39FD68 0049FBE8 5F03A293 */  lbu        $v0, 0x35F($sp)
     /* 39FD6C 0049FBEC 14004010 */  beqz       $v0, .L0049FC40

@@ -41,6 +41,7 @@ private:
 class CVehicleRendererPS2
 {
 public:
+    static RwBool RegisterPlugins();  // 3c8cf0
     static RwBool IsPipelineAttached(RpAtomic *pAtomic);  // 3c8d20
     static RpAtomic *AtomicSetup(RpAtomic *pAtomic, void *data);  // 3c8fa0
 };

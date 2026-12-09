@@ -38,18 +38,18 @@ glabel func_002F9340
     /* 1F9520 002F93A0 030D0046 */  div.s      $f20, $f1, $f0
     /* 1F9524 002F93A4 00000000 */  nop
     /* 1F9528 002F93A8 00000000 */  nop
-    /* 1F952C 002F93AC 8CC4140C */  jal        func_00531230
+    /* 1F952C 002F93AC 8CC4140C */  jal        fptodp
     /* 1F9530 002F93B0 06A30046 */   mov.s     $f12, $f20
     /* 1F9534 002F93B4 1CE9140C */  jal        func_0053A470
     /* 1F9538 002F93B8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 1F953C 002F93BC 9AC7140C */  jal        func_00531E68
+    /* 1F953C 002F93BC 9AC7140C */  jal        dptofp
     /* 1F9540 002F93C0 2D204000 */   daddu     $a0, $v0, $zero
     /* 1F9544 002F93C4 000000E6 */  swc1       $f0, 0x0($s0)
-    /* 1F9548 002F93C8 8CC4140C */  jal        func_00531230
+    /* 1F9548 002F93C8 8CC4140C */  jal        fptodp
     /* 1F954C 002F93CC 06A30046 */   mov.s     $f12, $f20
     /* 1F9550 002F93D0 96EA140C */  jal        func_0053AA58
     /* 1F9554 002F93D4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 1F9558 002F93D8 9AC7140C */  jal        func_00531E68
+    /* 1F9558 002F93D8 9AC7140C */  jal        dptofp
     /* 1F955C 002F93DC 2D204000 */   daddu     $a0, $v0, $zero
     /* 1F9560 002F93E0 040000E6 */  swc1       $f0, 0x4($s0)
     /* 1F9564 002F93E4 E440040C */  jal        Normalise__7CVectorFv
