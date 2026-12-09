@@ -206,8 +206,8 @@ glabel func_004C7A70
     /* 3C7EB8 004C7D38 0F000010 */  b          .L004C7D78
     /* 3C7EBC 004C7D3C A801A0E7 */   swc1      $f0, 0x1A8($sp)
   jlabel .L004C7D40
-    /* 3C7EC0 004C7D40 18D081C7 */  lwc1       $f1, %gp_rel(D_00668208)($gp)
-    /* 3C7EC4 004C7D44 581480C7 */  lwc1       $f0, %gp_rel(D_0066C648)($gp)
+    /* 3C7EC0 004C7D40 18D081C7 */  lwc1       $f1, %gp_rel(ms_fAtEdgeOffsetHorz__16CTaskSimpleClimb)($gp)
+    /* 3C7EC4 004C7D44 581480C7 */  lwc1       $f0, %gp_rel(ms_fAtEdgeOffsetVert__16CTaskSimpleClimb)($gp)
     /* 3C7EC8 004C7D48 A001A1E7 */  swc1       $f1, 0x1A0($sp)
     /* 3C7ECC 004C7D4C 0A000010 */  b          .L004C7D78
     /* 3C7ED0 004C7D50 A801A0E7 */   swc1      $f0, 0x1A8($sp)

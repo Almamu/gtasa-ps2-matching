@@ -19,7 +19,7 @@ dlabel __vt__24CTaskComplexWalkRoundCar
     /* 560D54 00660BD4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560D58 00660BD8 50794400 */ .word CreateNextSubTask__24CTaskComplexWalkRoundCarFP4CPed
     /* 560D5C 00660BDC F07A4400 */ .word func_00447AF0
-    /* 560D60 00660BE0 807E4400 */ .word func_00447E80
+    /* 560D60 00660BE0 807E4400 */ .word ControlSubTask__24CTaskComplexWalkRoundCarFP4CPed
     /* 560D64 00660BE4 00000000 */ .word 0x00000000
     /* 560D68 00660BE8 00000000 */ .word 0x00000000
     /* 560D6C 00660BEC 00000000 */ .word 0x00000000

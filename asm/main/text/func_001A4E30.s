@@ -201,7 +201,7 @@ glabel func_001A4E30
     /* A5250 001A50D0 B800A627 */  addiu      $a2, $sp, 0xB8
     /* A5254 001A50D4 BC00A727 */  addiu      $a3, $sp, 0xBC
     /* A5258 001A50D8 2D40A002 */  daddu      $t0, $s5, $zero
-    /* A525C 001A50DC E095060C */  jal        func_001A5780
+    /* A525C 001A50DC E095060C */  jal        EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb
     /* A5260 001A50E0 46A30046 */   mov.s     $f13, $f20
   .L001A50E4:
     /* A5264 001A50E4 2D104002 */  daddu      $v0, $s2, $zero
@@ -266,7 +266,7 @@ glabel func_001A4E30
     /* A5338 001A51B8 B800A627 */  addiu      $a2, $sp, 0xB8
     /* A533C 001A51BC BC00A727 */  addiu      $a3, $sp, 0xBC
     /* A5340 001A51C0 2D40A002 */  daddu      $t0, $s5, $zero
-    /* A5344 001A51C4 E095060C */  jal        func_001A5780
+    /* A5344 001A51C4 E095060C */  jal        EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb
     /* A5348 001A51C8 46A30046 */   mov.s     $f13, $f20
   .L001A51CC:
     /* A534C 001A51CC 2D106002 */  daddu      $v0, $s3, $zero
@@ -335,7 +335,7 @@ glabel func_001A4E30
     /* A5430 001A52B0 B800A627 */  addiu      $a2, $sp, 0xB8
     /* A5434 001A52B4 BC00A727 */  addiu      $a3, $sp, 0xBC
     /* A5438 001A52B8 2D40A002 */  daddu      $t0, $s5, $zero
-    /* A543C 001A52BC E095060C */  jal        func_001A5780
+    /* A543C 001A52BC E095060C */  jal        EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb
     /* A5440 001A52C0 46A30046 */   mov.s     $f13, $f20
   .L001A52C4:
     /* A5444 001A52C4 2D106002 */  daddu      $v0, $s3, $zero

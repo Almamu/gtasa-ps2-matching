@@ -481,7 +481,7 @@ glabel func_00210EE0
     /* 1116FC 0021157C 00000000 */   nop
     /* 111700 00211580 7100013C */  lui        $at, %hi(Players__6CWorld)
     /* 111704 00211584 D096258C */  lw         $a1, %lo(Players__6CWorld)($at)
-    /* 111708 00211588 182D090C */  jal        func_0024B460
+    /* 111708 00211588 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* 11170C 0021158C 2D204000 */   daddu     $a0, $v0, $zero
     /* 111710 00211590 3C140200 */  dsll32     $v0, $v0, 16
     /* 111714 00211594 01000424 */  addiu      $a0, $zero, 0x1
@@ -492,7 +492,7 @@ glabel func_00210EE0
     /* 111728 002115A8 20058046 */   cvt.s.w   $f20, $f0
     /* 11172C 002115AC 7100013C */  lui        $at, %hi(D_0070988C)
     /* 111730 002115B0 8C98258C */  lw         $a1, %lo(D_0070988C)($at)
-    /* 111734 002115B4 182D090C */  jal        func_0024B460
+    /* 111734 002115B4 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* 111738 002115B8 2D204000 */   daddu     $a0, $v0, $zero
     /* 11173C 002115BC 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 111740 002115C0 3F1C0300 */  dsra32     $v1, $v1, 16

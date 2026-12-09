@@ -17,7 +17,7 @@ dlabel __vt__30CTaskComplexKillPedGroupOnFoot
     /* 55ED7C 0065EBFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55ED80 0065EC00 C0F71900 */ .word func_0019F7C0
     /* 55ED84 0065EC04 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 55ED88 0065EC08 B0544100 */ .word func_004154B0
+    /* 55ED88 0065EC08 B0544100 */ .word CreateNextSubTask__30CTaskComplexKillPedGroupOnFootFP4CPed
     /* 55ED8C 0065EC0C C0554100 */ .word func_004155C0
     /* 55ED90 0065EC10 80564100 */ .word func_00415680
     /* 55ED94 0065EC14 00000000 */ .word 0x00000000

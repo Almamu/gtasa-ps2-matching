@@ -1554,7 +1554,7 @@ glabel func_00214E80
     /* 1165D4 00216454 C0100200 */  sll        $v0, $v0, 3
     /* 1165D8 00216458 21108202 */  addu       $v0, $s4, $v0
     /* 1165DC 0021645C D8014424 */  addiu      $a0, $v0, 0x1D8
-    /* 1165E0 00216460 200C080C */  jal        func_00203080
+    /* 1165E0 00216460 200C080C */  jal        WellBufferMe__FfPfPfffb
     /* 1165E4 00216464 DC014524 */   addiu     $a1, $v0, 0x1DC
     /* 1165E8 00216468 B2060010 */  b          .L00217F34
     /* 1165EC 0021646C 43008292 */   lbu       $v0, 0x43($s4)
@@ -1979,7 +1979,7 @@ glabel func_00214E80
     /* 116BBC 00216A3C C0100200 */  sll        $v0, $v0, 3
     /* 116BC0 00216A40 21108202 */  addu       $v0, $s4, $v0
     /* 116BC4 00216A44 D0014424 */  addiu      $a0, $v0, 0x1D0
-    /* 116BC8 00216A48 200C080C */  jal        func_00203080
+    /* 116BC8 00216A48 200C080C */  jal        WellBufferMe__FfPfPfffb
     /* 116BCC 00216A4C D4014524 */   addiu     $a1, $v0, 0x1D4
     /* 116BD0 00216A50 141E0C0C */  jal        CamStairsForPlayer__10CCullZonesFv
     /* 116BD4 00216A54 2D800000 */   daddu     $s0, $zero, $zero

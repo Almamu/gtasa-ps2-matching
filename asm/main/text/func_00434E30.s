@@ -212,7 +212,7 @@ glabel func_00434E30
     /* 3352A8 00435128 C000A627 */  addiu      $a2, $sp, 0xC0
     /* 3352AC 0043512C CC00A727 */  addiu      $a3, $sp, 0xCC
     /* 3352B0 00435130 2D480001 */  daddu      $t1, $t0, $zero
-    /* 3352B4 00435134 2CFD100C */  jal        func_0043F4B0
+    /* 3352B4 00435134 2CFD100C */  jal        GetNearestCarPassengerDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRibbb
     /* 3352B8 00435138 2D500001 */   daddu     $t2, $t0, $zero
     /* 3352BC 0043513C FF004230 */  andi       $v0, $v0, 0xFF
   .L00435140:
@@ -316,7 +316,7 @@ glabel func_00434E30
     /* 33542C 004352AC C000A627 */  addiu      $a2, $sp, 0xC0
     /* 335430 004352B0 CC00A727 */  addiu      $a3, $sp, 0xCC
     /* 335434 004352B4 2D480000 */  daddu      $t1, $zero, $zero
-    /* 335438 004352B8 2CFD100C */  jal        func_0043F4B0
+    /* 335438 004352B8 2CFD100C */  jal        GetNearestCarPassengerDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRibbb
     /* 33543C 004352BC 2D500001 */   daddu     $t2, $t0, $zero
     /* 335440 004352C0 FF004230 */  andi       $v0, $v0, 0xFF
     /* 335444 004352C4 0F004010 */  beqz       $v0, .L00435304

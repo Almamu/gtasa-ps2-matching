@@ -72,9 +72,9 @@ glabel func_004C8D10
   .L004C8DF4:
     /* 3C8F74 004C8DF4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3C8F78 004C8DF8 00008244 */  mtc1       $v0, $f0
-    /* 3C8F7C 004C8DFC 18D083C7 */  lwc1       $f3, %gp_rel(D_00668208)($gp)
+    /* 3C8F7C 004C8DFC 18D083C7 */  lwc1       $f3, %gp_rel(ms_fAtEdgeOffsetHorz__16CTaskSimpleClimb)($gp)
     /* 3C8F80 004C8E00 01010546 */  sub.s      $f4, $f0, $f5
-    /* 3C8F84 004C8E04 581482C7 */  lwc1       $f2, %gp_rel(D_0066C648)($gp)
+    /* 3C8F84 004C8E04 581482C7 */  lwc1       $f2, %gp_rel(ms_fAtEdgeOffsetVert__16CTaskSimpleClimb)($gp)
     /* 3C8F88 004C8E08 10D081C7 */  lwc1       $f1, %gp_rel(D_00668200)($gp)
     /* 3C8F8C 004C8E0C 14D080C7 */  lwc1       $f0, %gp_rel(D_00668204)($gp)
     /* 3C8F90 004C8E10 422D0346 */  mul.s      $f21, $f5, $f3
@@ -90,8 +90,8 @@ glabel func_004C8D10
     /* 3C8FB4 004C8E34 1CD083C7 */  lwc1       $f3, %gp_rel(D_0066820C)($gp)
     /* 3C8FB8 004C8E38 01010546 */  sub.s      $f4, $f0, $f5
     /* 3C8FBC 004C8E3C 20D082C7 */  lwc1       $f2, %gp_rel(D_00668210)($gp)
-    /* 3C8FC0 004C8E40 18D081C7 */  lwc1       $f1, %gp_rel(D_00668208)($gp)
-    /* 3C8FC4 004C8E44 581480C7 */  lwc1       $f0, %gp_rel(D_0066C648)($gp)
+    /* 3C8FC0 004C8E40 18D081C7 */  lwc1       $f1, %gp_rel(ms_fAtEdgeOffsetHorz__16CTaskSimpleClimb)($gp)
+    /* 3C8FC4 004C8E44 581480C7 */  lwc1       $f0, %gp_rel(ms_fAtEdgeOffsetVert__16CTaskSimpleClimb)($gp)
     /* 3C8FC8 004C8E48 422D0346 */  mul.s      $f21, $f5, $f3
     /* 3C8FCC 004C8E4C 42200146 */  mul.s      $f1, $f4, $f1
     /* 3C8FD0 004C8E50 022D0246 */  mul.s      $f20, $f5, $f2
@@ -105,8 +105,8 @@ glabel func_004C8D10
     /* 3C8FEC 004C8E6C 24D083C7 */  lwc1       $f3, %gp_rel(D_00668214)($gp)
     /* 3C8FF0 004C8E70 01010546 */  sub.s      $f4, $f0, $f5
     /* 3C8FF4 004C8E74 5C1482C7 */  lwc1       $f2, %gp_rel(D_0066C64C)($gp)
-    /* 3C8FF8 004C8E78 18D081C7 */  lwc1       $f1, %gp_rel(D_00668208)($gp)
-    /* 3C8FFC 004C8E7C 581480C7 */  lwc1       $f0, %gp_rel(D_0066C648)($gp)
+    /* 3C8FF8 004C8E78 18D081C7 */  lwc1       $f1, %gp_rel(ms_fAtEdgeOffsetHorz__16CTaskSimpleClimb)($gp)
+    /* 3C8FFC 004C8E7C 581480C7 */  lwc1       $f0, %gp_rel(ms_fAtEdgeOffsetVert__16CTaskSimpleClimb)($gp)
     /* 3C9000 004C8E80 422D0346 */  mul.s      $f21, $f5, $f3
     /* 3C9004 004C8E84 42200146 */  mul.s      $f1, $f4, $f1
     /* 3C9008 004C8E88 022D0246 */  mul.s      $f20, $f5, $f2

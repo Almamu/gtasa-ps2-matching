@@ -393,7 +393,7 @@ glabel func_00467FD0
   .L00468538:
     /* 3686B8 00468538 00608044 */  mtc1       $zero, $f12
     /* 3686BC 0046853C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3686C0 00468540 48860A0C */  jal        func_002A1920
+    /* 3686C0 00468540 48860A0C */  jal        IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 3686C4 00468544 8000A527 */   addiu     $a1, $sp, 0x80
     /* 3686C8 00468548 1A004010 */  beqz       $v0, .L004685B4
     /* 3686CC 0046854C 00000000 */   nop

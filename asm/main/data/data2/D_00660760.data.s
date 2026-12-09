@@ -16,7 +16,7 @@ dlabel __vt__20CTaskSimpleCarGetOut
     /* 5608F8 00660778 50EF4300 */ .word func_0043EF50
     /* 5608FC 0066077C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560900 00660780 20924300 */ .word MakeAbortable__20CTaskSimpleCarGetOutFP4CPediPC6CEvent
-    /* 560904 00660784 50924300 */ .word func_00439250
+    /* 560904 00660784 50924300 */ .word ProcessPed__20CTaskSimpleCarGetOutFP4CPed
     /* 560908 00660788 F0934300 */ .word SetPedPosition__20CTaskSimpleCarGetOutFP4CPed
     /* 56090C 0066078C 00000000 */ .word 0x00000000
 enddlabel __vt__20CTaskSimpleCarGetOut

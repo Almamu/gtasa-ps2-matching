@@ -297,7 +297,7 @@ glabel func_0019B990
     /* 9BF3C 0019BDBC 00000000 */  nop
   .L0019BDC0:
     /* 9BF40 0019BDC0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 9BF44 0019BDC4 1C68060C */  jal        func_0019A070
+    /* 9BF44 0019BDC4 1C68060C */  jal        SetGunFlashAlpha__4CPedFb
     /* 9BF48 0019BDC8 2D280000 */   daddu     $a1, $zero, $zero
     /* 9BF4C 0019BDCC 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 9BF50 0019BDD0 2D204002 */   daddu     $a0, $s2, $zero
@@ -376,7 +376,7 @@ glabel func_0019B990
     /* 9C074 0019BEF4 D8D30C0C */  jal        RwMatrixTranslate
     /* 9C078 0019BEF8 01000624 */   addiu     $a2, $zero, 0x1
     /* 9C07C 0019BEFC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 9C080 0019BF00 1C68060C */  jal        func_0019A070
+    /* 9C080 0019BF00 1C68060C */  jal        SetGunFlashAlpha__4CPedFb
     /* 9C084 0019BF04 01000524 */   addiu     $a1, $zero, 0x1
     /* 9C088 0019BF08 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 9C08C 0019BF0C 2D204002 */   daddu     $a0, $s2, $zero

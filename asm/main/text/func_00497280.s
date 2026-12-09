@@ -394,7 +394,7 @@ glabel PlaceChatGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 397978 004977F8 02080046 */  mul.s      $f0, $f1, $f0
     /* 39797C 004977FC 00000246 */  add.s      $f0, $f0, $f2
     /* 397980 00497800 04050046 */  c1         0x504
-    /* 397984 00497804 48B8060C */  jal        func_001AE120
+    /* 397984 00497804 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* 397988 00497808 00000000 */   nop
     /* 39798C 0049780C 2A42023C */  lui        $v0, (0x422A0000 >> 16)
     /* 397990 00497810 00088244 */  mtc1       $v0, $f1

@@ -1,3 +1,6 @@
+// PS2: the file inlines one level deeper than the default: `v * f` (which returns `f * v`) has its CVector
+// constructor inlined, as in CTaskComplexTrackEntity::CalcTargetPos (0x4E2110)
+#pragma inline_depth(4)
 // Ped.h, TaskGoTo.h and Events.h ahead of TaskGangs.h's bodies, placed by the original's layout, not Android's list
 // (which has TaskGangs.h first): the original's copies run CPhysical::ApplyTurnForce (65da70),
 // CTaskSimpleGoTo::GetTargetRadius (65dae0), CEventLeanOnVehicle's and CEventPassObject's (65daf0-65de20), then
@@ -2681,7 +2684,8 @@ CTask *CTaskComplexPassObject::CreateFirstSubTask(CPed *pPed)
         if (dist <= PASS_OBJECT_RANGE_SQR)
         {
             m_timer.Set(CTimer::GetTimeInMilliseconds(), PASS_OBJECT_TIME);
-            m_targetPos = m_pPed->GetPosition() + vec * 0.5f;
+            // scale first: the PS2 inlines the product's constructor (0x4E6260)
+            m_targetPos = m_pPed->GetPosition() + 0.5f * vec;
             return new CTaskComplexTurnToFaceEntityOrCoord(m_pPed, CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac,
                                                            CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
         }

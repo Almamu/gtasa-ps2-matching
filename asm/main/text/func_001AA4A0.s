@@ -161,11 +161,11 @@ glabel func_001AA4A0
     /* AA848 001AA6C8 0B004014 */  bnez       $v0, .L001AA6F8
     /* AA84C 001AA6CC 00000000 */   nop
   .L001AA6D0:
-    /* AA850 001AA6D0 48B8060C */  jal        func_001AE120
+    /* AA850 001AA6D0 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* AA854 001AA6D4 01001364 */   daddiu    $s3, $zero, 0x1
     /* AA858 001AA6D8 2A42023C */  lui        $v0, (0x422A0000 >> 16)
     /* AA85C 001AA6DC 00088244 */  mtc1       $v0, $f1
-    /* AA860 001AA6E0 48B8060C */  jal        func_001AE120
+    /* AA860 001AA6E0 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* AA864 001AA6E4 020E0046 */   mul.s     $f24, $f1, $f0
     /* AA868 001AA6E8 4A42023C */  lui        $v0, (0x424A0000 >> 16)
     /* AA86C 001AA6EC 00088244 */  mtc1       $v0, $f1
@@ -1010,7 +1010,7 @@ glabel func_001AA4A0
     /* AB490 001AB310 02080046 */  mul.s      $f0, $f1, $f0
     /* AB494 001AB314 00000246 */  add.s      $f0, $f0, $f2
     /* AB498 001AB318 04050046 */  c1         0x504
-    /* AB49C 001AB31C 48B8060C */  jal        func_001AE120
+    /* AB49C 001AB31C 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* AB4A0 001AB320 00000000 */   nop
     /* AB4A4 001AB324 2A42023C */  lui        $v0, (0x422A0000 >> 16)
     /* AB4A8 001AB328 00088244 */  mtc1       $v0, $f1

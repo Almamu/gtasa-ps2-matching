@@ -394,8 +394,10 @@ bool CTaskSimpleAchieveHeading::ProcessPed(CPed *pPed)
     pPed->SetMoveState(PEDMOVE_STILL);
     pPed->SetMoveAnim();
     pPed->SetDesiredHeading(m_fDesiredHeading);
-    float fDiff = CMaths::Abs(CGeneral::LimitRadianAngle(CMaths::Abs(m_fDesiredHeading - pPed->GetCurrentHeading())));
-    if (fDiff < m_fHeadingTolerance)
+    // separate statements on the PS2: the limited angle is passed back through $f12 (mov.s at 0x45074C)
+    float fDiff = CMaths::Abs(m_fDesiredHeading - pPed->GetCurrentHeading());
+    fDiff = CGeneral::LimitRadianAngle(fDiff);
+    if (CMaths::Abs(fDiff) < m_fHeadingTolerance)
     {
         pPed->SetDesiredHeading(pPed->GetCurrentHeading());
         pPed->RestoreHeadingRate();
@@ -2607,7 +2609,8 @@ CTask *CTaskComplexAvoidOtherPedWhileWandering::ControlSubTask(CPed *pPed)
         const float fDot = DotProduct(pPed->GetMatrix().GetForward(), m_pOtherPed->GetMatrix().GetForward());
         if (fDot >= AVOID_PED_SAME_DIR_MIN_DOT)
         {
-            CVector vPedVel = pPed->m_vecMoveSpeed * 50.0f;
+            // the getter on the PS2: the speed read through its address (addiu v1, s0, 68 at 0x45853C)
+            CVector vPedVel = pPed->GetMoveSpeed() * 50.0f;
             CVector vOtherPedVel = m_pOtherPed->m_vecMoveSpeed * 50.0f;
             vPedVel.z = 0.0f;
             vOtherPedVel.z = 0.0f;

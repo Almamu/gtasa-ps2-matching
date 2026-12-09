@@ -1,3 +1,6 @@
+// PS2: the file inlines one level deeper than the default: `v * f` (which returns `f * v`) has its CVector
+// constructor inlined, as in CTaskComplexTrackEntity::CalcTargetPos (0x4E2110)
+#pragma inline_depth(4)
 // Pad.h first, then WeaponInfo.h ahead of PedGroup.h: the original's run has WeaponInfo.h's copies (61c110-61c180)
 // after the precompiled CVector::Magnitude2DSqr (61c0f0) and ahead of ColModel.h's CBoundingBox::SetBoundOffset
 // (61c1a0), so its unit read WeaponInfo.h after that much IL of its own (#4885) and before ColModel.h. Which header gave
@@ -2199,14 +2202,14 @@ bool CTaskSimpleUseGun::ControlGunMove(CVector2D *pMoveVec)
 
 bool CTaskSimpleUseGun::SetPedPosition(CPed *pPed)
 {
-    if (m_pWeaponInfo == CWeaponInfo::GetWeaponInfo(pPed->GetWeapon()->GetWeaponType(), pPed->GetWeaponSkill()))
-    {
-        if (m_nFireGunThisFrame & 1)
-            FireGun(pPed, false);
-        if (m_nFireGunThisFrame & 2)
-            FireGun(pPed, true);
-        m_nFireGunThisFrame = 0;
-    }
+    // an early return on the PS2 (0x405AF0)
+    if (m_pWeaponInfo != CWeaponInfo::GetWeaponInfo(pPed->GetWeapon()->GetWeaponType(), pPed->GetWeaponSkill()))
+        return false;
+    if (m_nFireGunThisFrame & 1)
+        FireGun(pPed, false);
+    if (m_nFireGunThisFrame & 2)
+        FireGun(pPed, true);
+    m_nFireGunThisFrame = 0;
     return false;
 }
 
@@ -6629,8 +6632,9 @@ void CTaskComplexDestroyCarMelee::CalculateSearchPositionAndRanges(CPed *pPed)
 {
     m_vecTargetPos = m_pTargetVehicle->GetPosition();
     CVector vecToTarget = pPed->GetPosition() - m_vecTargetPos;
-    m_fAttackRange = CModelInfo::GetColModel(m_pTargetVehicle->GetModelIndex()).GetBoundRadius() +
-        DESTROY_CAR_MELEE_RANGE_MARGIN;
+    // the radius stored, then the margin added to the member (swc1 at 0x413D90, before the add)
+    m_fAttackRange = CModelInfo::GetColModel(m_pTargetVehicle->GetModelIndex()).GetBoundRadius();
+    m_fAttackRange += DESTROY_CAR_MELEE_RANGE_MARGIN;
     m_fArriveRange = m_fAttackRange;
     m_fAttackAngle = CMaths::ATan2(vecToTarget.x, -vecToTarget.y);
 }
@@ -7152,9 +7156,7 @@ CTask *CTaskComplexKillPedGroupOnFoot::CreateNextSubTask(CPed *pPed)
     case CTaskTypes::TASK_NONE:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
-    case CTaskTypes::TASK_SIMPLE_LOOK_ABOUT:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        break;
+    // the kill case before the look-about one on the PS2: it compares 422, then 1000 (0x4154FC)
     case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT:
         // the target died: go for the group's next nearest living member, or look about when none is left
         m_pCurrentPed = ComputeNearestLivingGroupPed(*pPed, false);
@@ -7165,6 +7167,9 @@ CTask *CTaskComplexKillPedGroupOnFoot::CreateNextSubTask(CPed *pPed)
             REGREF(m_pCurrentPed, (CEntity **)&m_pCurrentPed);
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT, pPed);
         }
+        break;
+    case CTaskTypes::TASK_SIMPLE_LOOK_ABOUT:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     }
     return pNextSubTask;

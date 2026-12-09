@@ -153,7 +153,7 @@ glabel func_0020C630
     /* 10C9C4 0020C844 B4004426 */  addiu      $a0, $s2, 0xB4
     /* 10C9C8 0020C848 00708244 */  mtc1       $v0, $f14
     /* 10C9CC 0020C84C B8004526 */  addiu      $a1, $s2, 0xB8
-    /* 10C9D0 0020C850 200C080C */  jal        func_00203080
+    /* 10C9D0 0020C850 200C080C */  jal        WellBufferMe__FfPfPfffb
     /* 10C9D4 0020C854 2D300000 */   daddu     $a2, $zero, $zero
     /* 10C9D8 0020C858 03000010 */  b          .L0020C868
     /* 10C9DC 0020C85C B40041C6 */   lwc1      $f1, 0xB4($s2)

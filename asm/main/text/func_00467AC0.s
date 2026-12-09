@@ -113,7 +113,7 @@ glabel func_00467AC0
     /* 367DB0 00467C30 70006210 */  beq        $v1, $v0, .L00467DF4
     /* 367DB4 00467C34 2D280002 */   daddu     $a1, $s0, $zero
     /* 367DB8 00467C38 2D202002 */  daddu      $a0, $s1, $zero
-    /* 367DBC 00467C3C ACA2110C */  jal        func_00468AB0
+    /* 367DBC 00467C3C ACA2110C */  jal        ProcessControlAI__15CTaskSimpleSwimFP4CPed
     /* 367DC0 00467C40 2D280002 */   daddu     $a1, $s0, $zero
     /* 367DC4 00467C44 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 367DC8 00467C48 4842023C */  lui        $v0, (0x42480000 >> 16)
@@ -293,7 +293,7 @@ glabel func_00467AC0
     /* 368040 00467EC0 33000010 */  b          .L00467F90
     /* 368044 00467EC4 2D202002 */   daddu     $a0, $s1, $zero
   .L00467EC8:
-    /* 368048 00467EC8 ACA2110C */  jal        func_00468AB0
+    /* 368048 00467EC8 ACA2110C */  jal        ProcessControlAI__15CTaskSimpleSwimFP4CPed
     /* 36804C 00467ECC 2D280002 */   daddu     $a1, $s0, $zero
     /* 368050 00467ED0 0A002386 */  lh         $v1, 0xA($s1)
     /* 368054 00467ED4 04000224 */  addiu      $v0, $zero, 0x4

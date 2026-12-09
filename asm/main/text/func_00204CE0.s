@@ -1089,7 +1089,7 @@ glabel func_00204CE0
     /* 105E00 00205C80 D823090C */  jal        GetPad__4CPadFi
     /* 105E04 00205C84 00000000 */   nop
     /* 105E08 00205C88 2D204000 */  daddu      $a0, $v0, $zero
-    /* 105E0C 00205C8C 182D090C */  jal        func_0024B460
+    /* 105E0C 00205C8C 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* 105E10 00205C90 2D284002 */   daddu     $a1, $s2, $zero
     /* 105E14 00205C94 3C140200 */  dsll32     $v0, $v0, 16
     /* 105E18 00205C98 2D200000 */  daddu      $a0, $zero, $zero
@@ -1099,7 +1099,7 @@ glabel func_00204CE0
     /* 105E28 00205CA8 D823090C */  jal        GetPad__4CPadFi
     /* 105E2C 00205CAC A0058046 */   cvt.s.w   $f22, $f0
     /* 105E30 00205CB0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 105E34 00205CB4 402D090C */  jal        func_0024B500
+    /* 105E34 00205CB4 402D090C */  jal        AimWeaponUpDown__4CPadFP4CPed
     /* 105E38 00205CB8 2D284002 */   daddu     $a1, $s2, $zero
     /* 105E3C 00205CBC 00008244 */  mtc1       $v0, $f0
     /* 105E40 00205CC0 A042043C */  lui        $a0, (0x42A00000 >> 16)

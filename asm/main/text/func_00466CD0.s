@@ -216,7 +216,7 @@ glabel PlayerControlDucked__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 367160 00466FE0 8000A527 */  addiu      $a1, $sp, 0x80
     /* 367164 00466FE4 8000A0E7 */  swc1       $f0, 0x80($sp)
     /* 367168 00466FE8 8800A0AF */  sw         $zero, 0x88($sp)
-    /* 36716C 00466FEC 48860A0C */  jal        func_002A1920
+    /* 36716C 00466FEC 48860A0C */  jal        IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 367170 00466FF0 8400B6E7 */   swc1      $f22, 0x84($sp)
     /* 367174 00466FF4 02004014 */  bnez       $v0, .L00467000
     /* 367178 00466FF8 00000000 */   nop
@@ -319,7 +319,7 @@ glabel PlayerControlDucked__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 3672E0 00467160 2D204002 */  daddu      $a0, $s2, $zero
     /* 3672E4 00467164 6000A0E7 */  swc1       $f0, 0x60($sp)
     /* 3672E8 00467168 6800A0AF */  sw         $zero, 0x68($sp)
-    /* 3672EC 0046716C 48860A0C */  jal        func_002A1920
+    /* 3672EC 0046716C 48860A0C */  jal        IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 3672F0 00467170 6400B4E7 */   swc1      $f20, 0x64($sp)
     /* 3672F4 00467174 02004014 */  bnez       $v0, .L00467180
     /* 3672F8 00467178 00000000 */   nop

@@ -16,7 +16,7 @@ glabel func_004CDE00
     /* 3CDF8C 004CDE0C 0C000424 */   addiu     $a0, $zero, 0xC
     /* 3CDF90 004CDE10 03004010 */  beqz       $v0, .L004CDE20
     /* 3CDF94 004CDE14 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3CDF98 004CDE18 5035130C */  jal        func_004CD540
+    /* 3CDF98 004CDE18 5035130C */  jal        __ct__22CTaskComplexStuckInAirFv
     /* 3CDF9C 004CDE1C 00000000 */   nop
   .L004CDE20:
     /* 3CDFA0 004CDE20 0000BFDF */  ld         $ra, 0x0($sp)

@@ -144,7 +144,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 3621A8 00462028 00000000 */   nop
     /* 3621AC 0046202C 00000000 */  nop
   .L00462030:
-    /* 3621B0 00462030 7487110C */  jal        func_00461DD0
+    /* 3621B0 00462030 7487110C */  jal        GetParent__5CTaskCFv
     /* 3621B4 00462034 2D206002 */   daddu     $a0, $s3, $zero
     /* 3621B8 00462038 2DA04000 */  daddu      $s4, $v0, $zero
     /* 3621BC 0046203C 1E008012 */  beqz       $s4, .L004620B8
@@ -174,7 +174,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362218 00462098 2400398F */  lw         $t9, 0x24($t9)
     /* 36221C 0046209C 09F82003 */  jalr       $t9
     /* 362220 004620A0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 362224 004620A4 7487110C */  jal        func_00461DD0
+    /* 362224 004620A4 7487110C */  jal        GetParent__5CTaskCFv
     /* 362228 004620A8 2D208002 */   daddu     $a0, $s4, $zero
     /* 36222C 004620AC 2D200002 */  daddu      $a0, $s0, $zero
     /* 362230 004620B0 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -238,7 +238,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362308 00462188 00000000 */   nop
     /* 36230C 0046218C 00000000 */  nop
   .L00462190:
-    /* 362310 00462190 7487110C */  jal        func_00461DD0
+    /* 362310 00462190 7487110C */  jal        GetParent__5CTaskCFv
     /* 362314 00462194 2D208002 */   daddu     $a0, $s4, $zero
     /* 362318 00462198 2D200002 */  daddu      $a0, $s0, $zero
     /* 36231C 0046219C 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -266,7 +266,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362368 004621E8 2400398F */  lw         $t9, 0x24($t9)
     /* 36236C 004621EC 09F82003 */  jalr       $t9
     /* 362370 004621F0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 362374 004621F4 7487110C */  jal        func_00461DD0
+    /* 362374 004621F4 7487110C */  jal        GetParent__5CTaskCFv
     /* 362378 004621F8 2D206002 */   daddu     $a0, $s3, $zero
     /* 36237C 004621FC 2DA04000 */  daddu      $s4, $v0, $zero
     /* 362380 00462200 1D008012 */  beqz       $s4, .L00462278
@@ -295,7 +295,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 3623D8 00462258 2400398F */  lw         $t9, 0x24($t9)
     /* 3623DC 0046225C 09F82003 */  jalr       $t9
     /* 3623E0 00462260 2D280000 */   daddu     $a1, $zero, $zero
-    /* 3623E4 00462264 7487110C */  jal        func_00461DD0
+    /* 3623E4 00462264 7487110C */  jal        GetParent__5CTaskCFv
     /* 3623E8 00462268 2D208002 */   daddu     $a0, $s4, $zero
     /* 3623EC 0046226C 2D200002 */  daddu      $a0, $s0, $zero
     /* 3623F0 00462270 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -395,7 +395,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362550 004623D0 00000000 */   nop
     /* 362554 004623D4 00000000 */  nop
   .L004623D8:
-    /* 362558 004623D8 7487110C */  jal        func_00461DD0
+    /* 362558 004623D8 7487110C */  jal        GetParent__5CTaskCFv
     /* 36255C 004623DC 2D208002 */   daddu     $a0, $s4, $zero
     /* 362560 004623E0 2D200002 */  daddu      $a0, $s0, $zero
     /* 362564 004623E4 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -423,7 +423,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 3625B0 00462430 2400398F */  lw         $t9, 0x24($t9)
     /* 3625B4 00462434 09F82003 */  jalr       $t9
     /* 3625B8 00462438 2D280000 */   daddu     $a1, $zero, $zero
-    /* 3625BC 0046243C 7487110C */  jal        func_00461DD0
+    /* 3625BC 0046243C 7487110C */  jal        GetParent__5CTaskCFv
     /* 3625C0 00462440 2D206002 */   daddu     $a0, $s3, $zero
     /* 3625C4 00462444 2DA04000 */  daddu      $s4, $v0, $zero
     /* 3625C8 00462448 1D008012 */  beqz       $s4, .L004624C0
@@ -452,7 +452,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362620 004624A0 2400398F */  lw         $t9, 0x24($t9)
     /* 362624 004624A4 09F82003 */  jalr       $t9
     /* 362628 004624A8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 36262C 004624AC 7487110C */  jal        func_00461DD0
+    /* 36262C 004624AC 7487110C */  jal        GetParent__5CTaskCFv
     /* 362630 004624B0 2D208002 */   daddu     $a0, $s4, $zero
     /* 362634 004624B4 2D200002 */  daddu      $a0, $s0, $zero
     /* 362638 004624B8 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -516,7 +516,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362710 00462590 00000000 */   nop
     /* 362714 00462594 00000000 */  nop
   .L00462598:
-    /* 362718 00462598 7487110C */  jal        func_00461DD0
+    /* 362718 00462598 7487110C */  jal        GetParent__5CTaskCFv
     /* 36271C 0046259C 2D202002 */   daddu     $a0, $s1, $zero
     /* 362720 004625A0 2D984000 */  daddu      $s3, $v0, $zero
     /* 362724 004625A4 1E006012 */  beqz       $s3, .L00462620
@@ -546,7 +546,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362780 00462600 2400398F */  lw         $t9, 0x24($t9)
     /* 362784 00462604 09F82003 */  jalr       $t9
     /* 362788 00462608 2D280000 */   daddu     $a1, $zero, $zero
-    /* 36278C 0046260C 7487110C */  jal        func_00461DD0
+    /* 36278C 0046260C 7487110C */  jal        GetParent__5CTaskCFv
     /* 362790 00462610 2D206002 */   daddu     $a0, $s3, $zero
     /* 362794 00462614 2D200002 */  daddu      $a0, $s0, $zero
     /* 362798 00462618 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -610,7 +610,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362870 004626F0 00000000 */   nop
     /* 362874 004626F4 00000000 */  nop
   .L004626F8:
-    /* 362878 004626F8 7487110C */  jal        func_00461DD0
+    /* 362878 004626F8 7487110C */  jal        GetParent__5CTaskCFv
     /* 36287C 004626FC 2D206002 */   daddu     $a0, $s3, $zero
     /* 362880 00462700 2D200002 */  daddu      $a0, $s0, $zero
     /* 362884 00462704 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -638,7 +638,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 3628D0 00462750 2400398F */  lw         $t9, 0x24($t9)
     /* 3628D4 00462754 09F82003 */  jalr       $t9
     /* 3628D8 00462758 2D280000 */   daddu     $a1, $zero, $zero
-    /* 3628DC 0046275C 7487110C */  jal        func_00461DD0
+    /* 3628DC 0046275C 7487110C */  jal        GetParent__5CTaskCFv
     /* 3628E0 00462760 2D202002 */   daddu     $a0, $s1, $zero
     /* 3628E4 00462764 2D984000 */  daddu      $s3, $v0, $zero
     /* 3628E8 00462768 1D006012 */  beqz       $s3, .L004627E0
@@ -667,7 +667,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362940 004627C0 2400398F */  lw         $t9, 0x24($t9)
     /* 362944 004627C4 09F82003 */  jalr       $t9
     /* 362948 004627C8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 36294C 004627CC 7487110C */  jal        func_00461DD0
+    /* 36294C 004627CC 7487110C */  jal        GetParent__5CTaskCFv
     /* 362950 004627D0 2D206002 */   daddu     $a0, $s3, $zero
     /* 362954 004627D4 2D200002 */  daddu      $a0, $s0, $zero
     /* 362958 004627D8 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -820,7 +820,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362B80 00462A00 00000000 */   nop
     /* 362B84 00462A04 00000000 */  nop
   .L00462A08:
-    /* 362B88 00462A08 7487110C */  jal        func_00461DD0
+    /* 362B88 00462A08 7487110C */  jal        GetParent__5CTaskCFv
     /* 362B8C 00462A0C 2D208002 */   daddu     $a0, $s4, $zero
     /* 362B90 00462A10 2D200002 */  daddu      $a0, $s0, $zero
     /* 362B94 00462A14 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -848,7 +848,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362BE0 00462A60 2400398F */  lw         $t9, 0x24($t9)
     /* 362BE4 00462A64 09F82003 */  jalr       $t9
     /* 362BE8 00462A68 2D280000 */   daddu     $a1, $zero, $zero
-    /* 362BEC 00462A6C 7487110C */  jal        func_00461DD0
+    /* 362BEC 00462A6C 7487110C */  jal        GetParent__5CTaskCFv
     /* 362BF0 00462A70 2D206002 */   daddu     $a0, $s3, $zero
     /* 362BF4 00462A74 2DA04000 */  daddu      $s4, $v0, $zero
     /* 362BF8 00462A78 1D008012 */  beqz       $s4, .L00462AF0
@@ -877,7 +877,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362C50 00462AD0 2400398F */  lw         $t9, 0x24($t9)
     /* 362C54 00462AD4 09F82003 */  jalr       $t9
     /* 362C58 00462AD8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 362C5C 00462ADC 7487110C */  jal        func_00461DD0
+    /* 362C5C 00462ADC 7487110C */  jal        GetParent__5CTaskCFv
     /* 362C60 00462AE0 2D208002 */   daddu     $a0, $s4, $zero
     /* 362C64 00462AE4 2D200002 */  daddu      $a0, $s0, $zero
     /* 362C68 00462AE8 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -941,7 +941,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362D40 00462BC0 00000000 */   nop
     /* 362D44 00462BC4 00000000 */  nop
   .L00462BC8:
-    /* 362D48 00462BC8 7487110C */  jal        func_00461DD0
+    /* 362D48 00462BC8 7487110C */  jal        GetParent__5CTaskCFv
     /* 362D4C 00462BCC 2D202002 */   daddu     $a0, $s1, $zero
     /* 362D50 00462BD0 2D984000 */  daddu      $s3, $v0, $zero
     /* 362D54 00462BD4 1E006012 */  beqz       $s3, .L00462C50
@@ -971,7 +971,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362DB0 00462C30 2400398F */  lw         $t9, 0x24($t9)
     /* 362DB4 00462C34 09F82003 */  jalr       $t9
     /* 362DB8 00462C38 2D280000 */   daddu     $a1, $zero, $zero
-    /* 362DBC 00462C3C 7487110C */  jal        func_00461DD0
+    /* 362DBC 00462C3C 7487110C */  jal        GetParent__5CTaskCFv
     /* 362DC0 00462C40 2D206002 */   daddu     $a0, $s3, $zero
     /* 362DC4 00462C44 2D200002 */  daddu      $a0, $s0, $zero
     /* 362DC8 00462C48 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -1035,7 +1035,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362EA0 00462D20 00000000 */   nop
     /* 362EA4 00462D24 00000000 */  nop
   .L00462D28:
-    /* 362EA8 00462D28 7487110C */  jal        func_00461DD0
+    /* 362EA8 00462D28 7487110C */  jal        GetParent__5CTaskCFv
     /* 362EAC 00462D2C 2D206002 */   daddu     $a0, $s3, $zero
     /* 362EB0 00462D30 2D200002 */  daddu      $a0, $s0, $zero
     /* 362EB4 00462D34 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -1063,7 +1063,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362F00 00462D80 2400398F */  lw         $t9, 0x24($t9)
     /* 362F04 00462D84 09F82003 */  jalr       $t9
     /* 362F08 00462D88 2D280000 */   daddu     $a1, $zero, $zero
-    /* 362F0C 00462D8C 7487110C */  jal        func_00461DD0
+    /* 362F0C 00462D8C 7487110C */  jal        GetParent__5CTaskCFv
     /* 362F10 00462D90 2D202002 */   daddu     $a0, $s1, $zero
     /* 362F14 00462D94 2D984000 */  daddu      $s3, $v0, $zero
     /* 362F18 00462D98 1D006012 */  beqz       $s3, .L00462E10
@@ -1092,7 +1092,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 362F70 00462DF0 2400398F */  lw         $t9, 0x24($t9)
     /* 362F74 00462DF4 09F82003 */  jalr       $t9
     /* 362F78 00462DF8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 362F7C 00462DFC 7487110C */  jal        func_00461DD0
+    /* 362F7C 00462DFC 7487110C */  jal        GetParent__5CTaskCFv
     /* 362F80 00462E00 2D206002 */   daddu     $a0, $s3, $zero
     /* 362F84 00462E04 2D200002 */  daddu      $a0, $s0, $zero
     /* 362F88 00462E08 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -1208,7 +1208,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 363128 00462FA8 00000000 */   nop
     /* 36312C 00462FAC 00000000 */  nop
   .L00462FB0:
-    /* 363130 00462FB0 7487110C */  jal        func_00461DD0
+    /* 363130 00462FB0 7487110C */  jal        GetParent__5CTaskCFv
     /* 363134 00462FB4 2D204002 */   daddu     $a0, $s2, $zero
     /* 363138 00462FB8 2D984000 */  daddu      $s3, $v0, $zero
     /* 36313C 00462FBC 1E006012 */  beqz       $s3, .L00463038
@@ -1238,7 +1238,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 363198 00463018 2400398F */  lw         $t9, 0x24($t9)
     /* 36319C 0046301C 09F82003 */  jalr       $t9
     /* 3631A0 00463020 2D280000 */   daddu     $a1, $zero, $zero
-    /* 3631A4 00463024 7487110C */  jal        func_00461DD0
+    /* 3631A4 00463024 7487110C */  jal        GetParent__5CTaskCFv
     /* 3631A8 00463028 2D206002 */   daddu     $a0, $s3, $zero
     /* 3631AC 0046302C 2D200002 */  daddu      $a0, $s0, $zero
     /* 3631B0 00463030 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -1302,7 +1302,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 363288 00463108 00000000 */   nop
     /* 36328C 0046310C 00000000 */  nop
   .L00463110:
-    /* 363290 00463110 7487110C */  jal        func_00461DD0
+    /* 363290 00463110 7487110C */  jal        GetParent__5CTaskCFv
     /* 363294 00463114 2D206002 */   daddu     $a0, $s3, $zero
     /* 363298 00463118 2D200002 */  daddu      $a0, $s0, $zero
     /* 36329C 0046311C 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -1330,7 +1330,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 3632E8 00463168 2400398F */  lw         $t9, 0x24($t9)
     /* 3632EC 0046316C 09F82003 */  jalr       $t9
     /* 3632F0 00463170 2D280000 */   daddu     $a1, $zero, $zero
-    /* 3632F4 00463174 7487110C */  jal        func_00461DD0
+    /* 3632F4 00463174 7487110C */  jal        GetParent__5CTaskCFv
     /* 3632F8 00463178 2D204002 */   daddu     $a0, $s2, $zero
     /* 3632FC 0046317C 2D984000 */  daddu      $s3, $v0, $zero
     /* 363300 00463180 1D006012 */  beqz       $s3, .L004631F8
@@ -1359,7 +1359,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 363358 004631D8 2400398F */  lw         $t9, 0x24($t9)
     /* 36335C 004631DC 09F82003 */  jalr       $t9
     /* 363360 004631E0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 363364 004631E4 7487110C */  jal        func_00461DD0
+    /* 363364 004631E4 7487110C */  jal        GetParent__5CTaskCFv
     /* 363368 004631E8 2D206002 */   daddu     $a0, $s3, $zero
     /* 36336C 004631EC 2D200002 */  daddu      $a0, $s0, $zero
     /* 363370 004631F0 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -1475,7 +1475,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 363510 00463390 00000000 */   nop
     /* 363514 00463394 00000000 */  nop
   .L00463398:
-    /* 363518 00463398 7487110C */  jal        func_00461DD0
+    /* 363518 00463398 7487110C */  jal        GetParent__5CTaskCFv
     /* 36351C 0046339C 2D206002 */   daddu     $a0, $s3, $zero
     /* 363520 004633A0 2D200002 */  daddu      $a0, $s0, $zero
     /* 363524 004633A4 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -1503,7 +1503,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 363570 004633F0 2400398F */  lw         $t9, 0x24($t9)
     /* 363574 004633F4 09F82003 */  jalr       $t9
     /* 363578 004633F8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 36357C 004633FC 7487110C */  jal        func_00461DD0
+    /* 36357C 004633FC 7487110C */  jal        GetParent__5CTaskCFv
     /* 363580 00463400 2D204002 */   daddu     $a0, $s2, $zero
     /* 363584 00463404 2D984000 */  daddu      $s3, $v0, $zero
     /* 363588 00463408 1D006012 */  beqz       $s3, .L00463480
@@ -1532,7 +1532,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 3635E0 00463460 2400398F */  lw         $t9, 0x24($t9)
     /* 3635E4 00463464 09F82003 */  jalr       $t9
     /* 3635E8 00463468 2D280000 */   daddu     $a1, $zero, $zero
-    /* 3635EC 0046346C 7487110C */  jal        func_00461DD0
+    /* 3635EC 0046346C 7487110C */  jal        GetParent__5CTaskCFv
     /* 3635F0 00463470 2D206002 */   daddu     $a0, $s3, $zero
     /* 3635F4 00463474 2D200002 */  daddu      $a0, $s0, $zero
     /* 3635F8 00463478 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -1612,7 +1612,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 363710 00463590 00000000 */   nop
     /* 363714 00463594 00000000 */  nop
   .L00463598:
-    /* 363718 00463598 7487110C */  jal        func_00461DD0
+    /* 363718 00463598 7487110C */  jal        GetParent__5CTaskCFv
     /* 36371C 0046359C 2D202002 */   daddu     $a0, $s1, $zero
     /* 363720 004635A0 2D904000 */  daddu      $s2, $v0, $zero
     /* 363724 004635A4 1E004012 */  beqz       $s2, .L00463620
@@ -1642,7 +1642,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 363780 00463600 2400398F */  lw         $t9, 0x24($t9)
     /* 363784 00463604 09F82003 */  jalr       $t9
     /* 363788 00463608 2D280000 */   daddu     $a1, $zero, $zero
-    /* 36378C 0046360C 7487110C */  jal        func_00461DD0
+    /* 36378C 0046360C 7487110C */  jal        GetParent__5CTaskCFv
     /* 363790 00463610 2D204002 */   daddu     $a0, $s2, $zero
     /* 363794 00463614 2D200002 */  daddu      $a0, $s0, $zero
     /* 363798 00463618 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask
@@ -1722,7 +1722,7 @@ glabel ParentsControlChildren__12CTaskManagerFP5CTask
     /* 3638B0 00463730 00000000 */   nop
     /* 3638B4 00463734 00000000 */  nop
   .L00463738:
-    /* 3638B8 00463738 7487110C */  jal        func_00461DD0
+    /* 3638B8 00463738 7487110C */  jal        GetParent__5CTaskCFv
     /* 3638BC 0046373C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3638C0 00463740 2D200002 */  daddu      $a0, $s0, $zero
     /* 3638C4 00463744 5081110C */  jal        SetNextSubTask__12CTaskManagerFP5CTask

@@ -25,7 +25,7 @@ dlabel __vt__10CPlayerPed
     /* 55C06C 0065BEEC 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55C070 0065BEF0 20CB1900 */ .word Teleport__4CPedF7CVectorUc
     /* 55C074 0065BEF4 D0C01900 */ .word func_0019C0D0
-    /* 55C078 0065BEF8 20C51900 */ .word func_0019C520
+    /* 55C078 0065BEF8 20C51900 */ .word SpecialEntityCalcCollisionSteps__4CPedFRbRb
     /* 55C07C 0065BEFC 10A71900 */ .word PreRender__4CPedFv
     /* 55C080 0065BF00 90B91900 */ .word func_0019B990
     /* 55C084 0065BF04 40062700 */ .word SetupLighting__4CPedFv

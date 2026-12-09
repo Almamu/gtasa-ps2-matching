@@ -675,7 +675,7 @@ glabel AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf
     /* 114F70 00214DF0 640140E6 */  swc1       $f0, 0x164($s2)
     /* 114F74 00214DF4 A8858DC7 */  lwc1       $f13, %gp_rel(D_00663798)($gp)
     /* 114F78 00214DF8 F4888EC7 */  lwc1       $f14, %gp_rel(D_00663AE4)($gp)
-    /* 114F7C 00214DFC 200C080C */  jal        func_00203080
+    /* 114F7C 00214DFC 200C080C */  jal        WellBufferMe__FfPfPfffb
     /* 114F80 00214E00 2D300000 */   daddu     $a2, $zero, $zero
     /* 114F84 00214E04 340583C7 */  lwc1       $f3, %gp_rel(D_0066B724)($gp)
     /* 114F88 00214E08 01000324 */  addiu      $v1, $zero, 0x1

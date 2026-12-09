@@ -373,7 +373,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3969B8 00496838 02080046 */  mul.s      $f0, $f1, $f0
     /* 3969BC 0049683C 00000246 */  add.s      $f0, $f0, $f2
     /* 3969C0 00496840 04050046 */  c1         0x504
-    /* 3969C4 00496844 48B8060C */  jal        func_001AE120
+    /* 3969C4 00496844 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* 3969C8 00496848 00000000 */   nop
     /* 3969CC 0049684C 2A42023C */  lui        $v0, (0x422A0000 >> 16)
     /* 3969D0 00496850 00088244 */  mtc1       $v0, $f1

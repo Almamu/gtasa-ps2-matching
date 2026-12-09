@@ -116,7 +116,7 @@ glabel Add__11CEventGroupFR6CEventb
     /* 2EDBBC 003EDA3C 00000000 */   nop
   .L003EDA40:
     /* 2EDBC0 003EDA40 0400C58E */  lw         $a1, 0x4($s6)
-    /* 2EDBC4 003EDA44 007F0F0C */  jal        func_003DFC00
+    /* 2EDBC4 003EDA44 007F0F0C */  jal        InformRespectedFriends__22CEventEditableResponseCFP4CPed
     /* 2EDBC8 003EDA48 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2EDBCC 003EDA4C 00000000 */  nop
   .L003EDA50:

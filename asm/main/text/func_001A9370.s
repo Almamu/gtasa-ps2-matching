@@ -225,7 +225,7 @@ glabel func_001A9370
   .L001A9668:
     /* A97E8 001A9668 03008010 */  beqz       $a0, .L001A9678
     /* A97EC 001A966C 00000000 */   nop
-    /* A97F0 001A9670 3CA3060C */  jal        func_001A8CF0
+    /* A97F0 001A9670 3CA3060C */  jal        ManagePed__11CPopulationFP4CPedRC7CVector
     /* A97F4 001A9674 8000A527 */   addiu     $a1, $sp, 0x80
   .L001A9678:
     /* A97F8 001A9678 2D184002 */  daddu      $v1, $s2, $zero

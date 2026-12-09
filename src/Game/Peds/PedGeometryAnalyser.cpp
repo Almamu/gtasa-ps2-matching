@@ -1,3 +1,6 @@
+// PS2: the file inlines one level deeper than the default: `v * f` (which returns `f * v`) has its CVector
+// constructor inlined, as in CTaskComplexTrackEntity::CalcTargetPos (0x4E2110)
+#pragma inline_depth(4)
 #include "PedGeometryAnalyser.h"
 #include <float.h>
 #include "PedGroup.h"
@@ -681,6 +684,9 @@ int CPedGeometryAnalyser::ComputeBuildingHitPoints(const CVector &vStart, const 
     return iNoOfHitPoints;
 }
 
+// six levels deep on the PS2: the corners' CVector sums and products are all inline (0x585280)
+#pragma push
+#pragma inline_depth(6)
 bool CPedGeometryAnalyser::ComputeEntityBoundingBoxCornersUncached(const float fHeight, CEntity &entity,
                                                                    CVector *corners)
 {
@@ -860,6 +866,8 @@ bool CPedGeometryAnalyser::ComputeEntityBoundingBoxCornersUncached(const float f
 
     return true;
 }
+
+#pragma pop
 
 void CPedGeometryAnalyser::ComputeEntityBoundingBoxPlanesUncachedAll(const float fHeight, CEntity &entity,
                                                                      CVector *out_normals, float *out_ds)

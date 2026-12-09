@@ -267,7 +267,7 @@ def externalize(path: Path, symbols: dict[str, str], section: str | None = None)
     obj.save()
 
 
-def retarget(path: Path, old: str, new: str, section: str) -> None:
+def retarget(path: Path, old: str, new: str, section: str, offset: int | None = None) -> None:
     """Point the relocations against `old` in `section` (a function's) at the symbol `new` instead: the game's
     second copy of a constant, used by that function (tools/build.py's constant copies)."""
     obj = Object(path)
@@ -279,6 +279,6 @@ def retarget(path: Path, old: str, new: str, section: str) -> None:
         for k in range(sh[5] // 8):
             off = sh[4] + 8 * k
             r_off, r_info = struct.unpack_from("<II", obj.data, off)
-            if (r_info >> 8) == index[old]:
+            if (r_info >> 8) == index[old] and (offset is None or r_off == offset):
                 struct.pack_into("<I", obj.data, off + 4, (index[new] << 8) | (r_info & 0xFF))
     obj.save()

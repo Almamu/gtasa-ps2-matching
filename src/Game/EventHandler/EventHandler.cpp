@@ -329,9 +329,9 @@ void CEventHandler::SetEventResponseTask(const CEvent &event) const
 }
 
 // The PS2's unit is compiled for speed (-O4,p: CEventHandlerHistory's functions and SetEventResponseTask, 3ee530-
-// 3eea10, have the nop after a call that ends at a branch target), but HandleEvents through ComputeDangerResponse
-// (3eebb0-3fc2xx) were compiled for size (no such nop), then IsTemporaryEvent (3fc350) for speed again
-#pragma optimize_for_size on
+// 3eea10, have the nop after a call that ends at a branch target, as HandleEvents through ComputeEventResponseTask,
+// 3eebb0-3ef5xx, do), but ComputeShotFiredResponse through ComputeDangerResponse (3ef5xx-3fc2xx) were compiled for
+// size (no such nop), then IsTemporaryEvent (3fc350) for speed again
 
 void CEventHandler::HandleEvents()
 {
@@ -719,6 +719,7 @@ void CEventHandler::ComputeEventResponseTask(CEvent *pEvent, CTask *pAbortedTask
         break;
     }
 }
+#pragma optimize_for_size on
 
 void CEventHandler::ComputeShotFiredResponse(CEvent *pEvent, CTask *pTaskActive, CTask *pTaskActiveSimplest)
 {
@@ -2672,11 +2673,9 @@ void CEventHandler::ComputeDeadPedResponse(CEvent *pEvent, CTask *pTaskActive, C
         // PC's own switch (RV): libGTASA's dispatch row is 4026:6, past an `if(` at this depth rather than at a switch's
         // keyword, so mobile's text is an if chain clang folded into a switch; PC's dispatch is a tree split at 600
         // (cmp 0x258; jg; je), where cl 13 tests an if chain in its written order (184 bytes off)
+        // TASK_NONE last on the PS2, which compares from it (0x3F6054: 200, 427, 600, 911)
         switch (iTaskType)
         {
-        case CTaskTypes::TASK_NONE:
-            m_pTaskEventResponse = NULL;
-            break;
         case CTaskTypes::TASK_COMPLEX_SMART_FLEE_ENTITY:
             m_pTaskEventResponse = new CTaskComplexSmartFleeEntity(
                 pDeadPed, true, CTaskComplexSmartFleeEntity::ms_fSafeDistance,
@@ -2690,6 +2689,9 @@ void CEventHandler::ComputeDeadPedResponse(CEvent *pEvent, CTask *pTaskActive, C
             // PC pushes 0xe0ff here (0x967f in the shot-fired and gun-aimed-at responses) where Android has 0xffff; the cracked exe
             // has the same bytes
             m_pTaskEventResponse = new CTaskSimpleDuck(DUCK_STANDALONE, 0xe0ff, -1);
+            break;
+        case CTaskTypes::TASK_NONE:
+            m_pTaskEventResponse = NULL;
             break;
         }
     }

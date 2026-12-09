@@ -1846,7 +1846,8 @@ void CPlayerPed::EvaluateTarget(CEntity *pTarget, CEntity **ppOldTarget, float *
             float fTestTargetValue = 1.0f - ABS(fOrientationDiff * (180.0f / PI)) / WiderTargetAngleCone;
 
             if (fPedDistance > 1.0f)
-                fTestTargetValue = fTestTargetValue / CMaths::Sqrt(CMaths::Sqrt(fPedDistance));
+                // the reciprocal times the value on the PS2 (div.s 1.0f, then mul.s: 0x1A56F4)
+                fTestTargetValue *= 1.0f / CMaths::Sqrt(CMaths::Sqrt(fPedDistance));
 
             fTestTargetValue *= FindTargetPriority(pTarget);
 
@@ -1966,10 +1967,10 @@ bool CPlayerPed::CanIKReachThisTarget(CVector Target, CWeapon *pWeapon, bool bTe
     if (!CWeaponInfo::GetWeaponInfo(pWeapon->GetWeaponType(), GetWeaponSkill(pWeapon->GetWeaponType()))
              ->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM))
     {
-        float FlatDist =
-            CMaths::Sqrt((Target.x - GetMatrix().GetTranslate().x) * (Target.x - GetMatrix().GetTranslate().x) +
-                         (Target.y - GetMatrix().GetTranslate().y) * (Target.y - GetMatrix().GetTranslate().y));
-        if (GetMatrix().GetTranslate().z - Target.z > FlatDist)
+        // the matrix's members directly on the PS2 (lwc1 48/52/56 off it: 0x1A5C68, 0x1A5C98)
+        float FlatDist = CMaths::Sqrt((Target.x - GetMatrix().tx) * (Target.x - GetMatrix().tx) +
+                                      (Target.y - GetMatrix().ty) * (Target.y - GetMatrix().ty));
+        if (GetMatrix().tz - Target.z > FlatDist)
             return false;
     }
     return true;
@@ -2131,16 +2132,17 @@ void CPlayerPed::SetPlayerMoveBlendRatio(CVector *pvecTarget)
     }
     else
     {
+        // the cases in reverse on the PS2: it tests WALK first and lays SPRINT's code out first (0x1A631C)
         switch (GetMoveState())
         {
-        case PEDMOVE_WALK:
-            GetPlayerData()->m_moveBlendRatio = 1.0f;
+        case PEDMOVE_SPRINT:
+            GetPlayerData()->m_moveBlendRatio = 2.5f;
             break;
         case PEDMOVE_RUN:
             GetPlayerData()->m_moveBlendRatio = 1.8f;
             break;
-        case PEDMOVE_SPRINT:
-            GetPlayerData()->m_moveBlendRatio = 2.5f;
+        case PEDMOVE_WALK:
+            GetPlayerData()->m_moveBlendRatio = 1.0f;
             break;
         default:
             GetPlayerData()->m_moveBlendRatio = 0.0f;
@@ -2158,7 +2160,8 @@ CPed *CPlayerPed::FindPedToAttack()
     int32 i = pool.GetSize();
     CVector CoorsPoint;
     CVector Point1 = FindPlayerCoors();
-    CVector Point2 = Point1 + TheCamera.m_cameraMatrix.GetForward() * 100.0f;
+    // the scale first on the PS2: operator*(float, const CVector &), inlined (0x1A63F4)
+    CVector Point2 = Point1 + 100.0f * TheCamera.m_cameraMatrix.GetForward();
     Point1.z = Point2.z = 0.0f;
 
     while (i--)

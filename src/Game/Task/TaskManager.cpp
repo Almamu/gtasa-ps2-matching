@@ -366,12 +366,16 @@ void CTaskManager::FlushImmediately()
     }
 }
 
+// inlined six levels deep on the PS2: SetNextSubTask (0x460540) and ParentsControlChildren (0x461E30) unroll their
+// recursion through AddSubTasks into 1571 and 1683 instructions
+#pragma push
+#pragma inline_depth(6)
 void CTaskManager::SetNextSubTask(CTask *pTask)
 {
-    if (pTask == NULL)
+    CTaskComplex *pComplexTask = (CTaskComplex *)pTask;
+    if (pComplexTask == NULL)
         return;
 
-    CTaskComplex *pComplexTask = (CTaskComplex *)pTask;
     CTask *pSubTask = pComplexTask->CreateNextSubTask(m_pPed);
 
     if (pSubTask)
@@ -386,6 +390,7 @@ void CTaskManager::SetNextSubTask(CTask *pTask)
     }
 }
 
+#pragma pop
 CTask *CTaskManager::GetSimplestTask(CTask *pTask)
 {
     CTask *pSimplestTask = NULL;
@@ -397,6 +402,9 @@ CTask *CTaskManager::GetSimplestTask(CTask *pTask)
     return pSimplestTask;
 }
 
+// six levels deep, as SetNextSubTask above (left: one branch of the unrolled loops goes to a branch, 0x4627F0)
+#pragma push
+#pragma inline_depth(6)
 void CTaskManager::ParentsControlChildren(CTask *pTask)
 {
     if (pTask == NULL)
@@ -421,6 +429,7 @@ void CTaskManager::ParentsControlChildren(CTask *pTask)
     }
 }
 
+#pragma pop
 void CTaskManager::StopTimers(const CEvent *pEvent)
 {
     int i;

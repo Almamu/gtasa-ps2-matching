@@ -153,7 +153,10 @@ bool CEvent::IsValid(CPed *pPed) const
 // (4abd10) among this file's (#3751)
 float CEvent::GetSoundLevel(const CEntity *pSourceEnt, const CVector &vecMicPos) const
 {
-    if ((pSourceEnt && GetSourceEntity() != pSourceEnt) || GetLocalSoundLevel() == 0.0f)
+    // two tests on the PS2, each with its own `return 0.0f` (0x3DE36C, 0x3DE3A8)
+    if (pSourceEnt && GetSourceEntity() != pSourceEnt)
+        return 0.0f;
+    if (GetLocalSoundLevel() == 0.0f)
         return 0.0f;
     float fRange = EVENT_SOUND_DEFAULT_RANGE;
     if (GetEventType() == CEventTypes::EVENT_SOUND_QUIET)
@@ -322,11 +325,13 @@ CInformGroupEventQueue::~CInformGroupEventQueue()
 
 void CInformGroupEvent::Process()
 {
-    if (!m_pPedWhoInformed)
+    // read once on the PS2: the test's register is GetPedsGroup's argument (0x3DEB14)
+    CPed *pPed = m_pPedWhoInformed;
+    if (!pPed)
         Flush();
     else if ((uint32)m_informTime < CTimer::GetTimeInMilliseconds())
     {
-        CPedGroup *pPedGroup = CPedGroups::GetPedsGroup(m_pPedWhoInformed);
+        CPedGroup *pPedGroup = CPedGroups::GetPedsGroup(pPed);
         if (pPedGroup)
         {
             const int iGroupID = CPedGroups::GetGroupId(pPedGroup);
@@ -373,9 +378,12 @@ bool CInformGroupEventQueue::Add(CPed *pPedWhoInformed, CPedGroup *pPedGroup, CE
         {
             CEventAcquaintancePed *pEventAcq = (CEventAcquaintancePed *)pEvent;
             pEventAcq->ComputeResponseTaskType(pPedGroup);
-            if (!CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup]
-                     .GetGroupMembership()
-                     ->IsMember(pPedWhoInformed))
+            // the player's group first on the PS2 (0x3DED20)
+            if (CPedGroups::ms_groups[FindPlayerPed()->GetPlayerData()->m_PlayerGroup]
+                    .GetGroupMembership()
+                    ->IsMember(pPedWhoInformed))
+                timeToWait = 0;
+            else
             {
                 if (pPedWhoInformed->GetCharCreatedBy() != MISSION_CHAR &&
                     pEventAcq->GetAcquaintancePed()->m_nPedFlags.bInVehicle &&
@@ -384,8 +392,6 @@ bool CInformGroupEventQueue::Add(CPed *pPedWhoInformed, CPedGroup *pPedGroup, CE
                 else
                     timeToWait = 0;
             }
-            else
-                timeToWait = 0;
         }
         ms_informGroupEvents[iEmptySlot].Set(pPedWhoInformed, pPedGroup, pEvent, timeToWait);
         return true;
@@ -530,7 +536,8 @@ bool CEventEditableResponse::InformRespectedFriends(CPed *pPed) const
     int iNumInformed = 0;
     const int32 nRespected = pPed->m_acquaintances.GetAcquaintances(ACQUAINTANCE_TYPE_PED_RESPECT);
     int i = 0;
-    const int N = CEntityScanner::MAX_NUM_ENTITIES;
+    // the getter, not the constant: its 16 goes through a register on the PS2 (li v0, 16; slt: 0x3DFDFC)
+    const int N = pPed->GetPedIntelligence()->GetMaxNumPedsInRange();
     CEntity **ppNearbyPeds = pPed->GetPedIntelligence()->GetNearbyPeds();
     while (i < N && iNumInformed < iMaxNumToInform)
     {
@@ -791,49 +798,52 @@ bool CEventVehicleCollision::AffectsPed(CPed *pPed) const
         const int iTargetSide = CPedGeometryAnalyser::ComputeEntityHitSide(vTargetPos, *m_pVehicle);
         if (iSide == iTargetSide)
         {
-            if (!m_pVehicle->m_pTowingVehicle && !m_pVehicle->m_pVehicleBeingTowed)
-                return false;
-            CVector normals[4];
-            float dists[4];
-            CPedGeometryAnalyser::ComputeEntityBoundingBoxPlanes(pPed->GetPosition().z, *m_pVehicle, normals, dists);
-            int s;
-            int t1 = 0, p1 = 0;
-            for (s = 0; s < 4; s++)
+            // the towing test round the planes on the PS2: its `return false` is laid out after them (0x3E0ACC)
+            if (m_pVehicle->m_pTowingVehicle || m_pVehicle->m_pVehicleBeingTowed)
             {
-                if (DotProduct(vTargetPos, normals[s]) + dists[s] < 0.0f)
-                    t1++;
-                if (DotProduct(pPed->GetPosition(), normals[s]) + dists[s] < 0.0f)
-                    p1++;
+                CVector normals[4];
+                float dists[4];
+                CPedGeometryAnalyser::ComputeEntityBoundingBoxPlanes(pPed->GetPosition().z, *m_pVehicle, normals,
+                                                                     dists);
+                int s;
+                int t1 = 0, p1 = 0;
+                for (s = 0; s < 4; s++)
+                {
+                    if (DotProduct(vTargetPos, normals[s]) + dists[s] < 0.0f)
+                        t1++;
+                    if (DotProduct(pPed->GetPosition(), normals[s]) + dists[s] < 0.0f)
+                        p1++;
+                }
+                // the same side of a towing or towed vehicle: still in the way if the target or the ped is inside
+                // its box (behind all four planes)
+                if (t1 != 4 && p1 != 4)
+                    return false;
             }
-            // the same side of a towing or towed vehicle: still in the way if the target or the ped is inside its
-            // box (behind all four planes)
-            if (t1 != 4 && p1 != 4)
+            else
                 return false;
         }
     }
+    // two tests of the task on the PS2: the else-if tests it for NULL again (0x3E0B64)
     CTask *pTaskActive = pPed->GetPedIntelligence()->GetTaskActive();
-    if (pTaskActive)
+    if (pTaskActive && pTaskActive->GetTaskType() == CTaskTypes::TASK_COMPLEX_WALK_ROUND_CAR)
     {
-        if (pTaskActive->GetTaskType() == CTaskTypes::TASK_COMPLEX_WALK_ROUND_CAR)
+        CTaskComplexWalkRoundCar *pTaskComplexWalkRoundCar = (CTaskComplexWalkRoundCar *)pTaskActive;
+        if (pTaskComplexWalkRoundCar->GetVehicle() == m_pVehicle)
+            return false;
+        if ((m_pVehicle->m_pVehicleBeingTowed &&
+             m_pVehicle->m_pVehicleBeingTowed == pTaskComplexWalkRoundCar->GetVehicle()) ||
+            (m_pVehicle->m_pTowingVehicle &&
+             m_pVehicle->m_pTowingVehicle == pTaskComplexWalkRoundCar->GetVehicle()))
         {
-            CTaskComplexWalkRoundCar *pTaskComplexWalkRoundCar = (CTaskComplexWalkRoundCar *)pTaskActive;
-            if (pTaskComplexWalkRoundCar->GetVehicle() == m_pVehicle)
-                return false;
-            if ((m_pVehicle->m_pVehicleBeingTowed &&
-                 m_pVehicle->m_pVehicleBeingTowed == pTaskComplexWalkRoundCar->GetVehicle()) ||
-                (m_pVehicle->m_pTowingVehicle &&
-                 m_pVehicle->m_pTowingVehicle == pTaskComplexWalkRoundCar->GetVehicle()))
-            {
-                int dir = pTaskComplexWalkRoundCar->GetDirectionGoingRoundCar();
-                pTaskComplexWalkRoundCar->SetNewVehicle(m_pVehicle, dir);
-            }
+            int dir = pTaskComplexWalkRoundCar->GetDirectionGoingRoundCar();
+            pTaskComplexWalkRoundCar->SetNewVehicle(m_pVehicle, dir);
         }
-        else if (pTaskActive->GetTaskType() == CTaskTypes::TASK_COMPLEX_HIT_PED_WITH_CAR)
-        {
-            CTaskComplexHitPedWithCar *pTaskComplexHitPedWithCar = (CTaskComplexHitPedWithCar *)pTaskActive;
-            if (pTaskComplexHitPedWithCar->GetVehicle() == m_pVehicle)
-                return false;
-        }
+    }
+    else if (pTaskActive && pTaskActive->GetTaskType() == CTaskTypes::TASK_COMPLEX_HIT_PED_WITH_CAR)
+    {
+        CTaskComplexHitPedWithCar *pTaskComplexHitPedWithCar = (CTaskComplexHitPedWithCar *)pTaskActive;
+        if (pTaskComplexHitPedWithCar->GetVehicle() == m_pVehicle)
+            return false;
     }
     return true;
 }
@@ -1024,9 +1034,10 @@ bool CEventBuildingCollision::CanTreatBuildingAsObject(const CBuilding &building
     vDiff.FromSubtract(vMax, vMin);
     const float dx = CMaths::Abs(vDiff.x);
     const float dy = CMaths::Abs(vDiff.y);
-    const float dz = vDiff.z;
+    // the PS2 takes all three abs.s (0x3E1750-0x3E1774) but tests the height unsigned
+    const float dz = CMaths::Abs(vDiff.z);
     bool bReturnValue = false;
-    if (dz < ms_fMaxTreatBuildingAsObjectHeight &&
+    if (vDiff.z < ms_fMaxTreatBuildingAsObjectHeight &&
         (dx < ms_fMaxTreatBuildingAsObjectSize || dy < ms_fMaxTreatBuildingAsObjectSize))
         bReturnValue = true;
     else if (dx < ms_fMaxTreatBuildingAsObjectSize && dy < ms_fMaxTreatBuildingAsObjectSize)
@@ -1141,7 +1152,7 @@ void CPedDamageResponseCalculator::ComputeDamageResponse(CPed *pVictim, CPedDama
 
 void CPedDamageResponseCalculator::AccountForPedDamageStats(CPed *pVictim, CPedDamageResponse &damageResponse)
 {
-    bool bStealthKill = m_fRawDamage == ms_fStealthKillDamage;
+    // no stealth kill exemption on the PS2 (0x3E1D40): friendly fire is scaled for every weapon but these two
     if (pVictim->IsPlayer())
         m_fRawDamage = PLAYER_DAMAGE_MULT * m_fRawDamage;
     else
@@ -1149,7 +1160,7 @@ void CPedDamageResponseCalculator::AccountForPedDamageStats(CPed *pVictim, CPedD
     if (m_pInflictor && m_pInflictor->GetIsTypePed() && ((CPed *)m_pInflictor)->IsPlayer())
     {
         if (CPedGroups::AreInSameGroup(pVictim, (CPed *)m_pInflictor) && m_eWeaponUsed != WEAPONTYPE_EXPLOSION &&
-            m_eWeaponUsed != WEAPONTYPE_FLAMETHROWER && !bStealthKill)
+            m_eWeaponUsed != WEAPONTYPE_FLAMETHROWER)
             m_fRawDamage = CMaths::Min(FRIENDLY_DAMAGE_MAX, m_fRawDamage * FRIENDLY_DAMAGE_MULT);
     }
     else if (pVictim && pVictim->IsPlayer() && m_pInflictor && m_pInflictor->GetIsTypePed() &&
@@ -1196,7 +1207,14 @@ void CPedDamageResponseCalculator::ComputeWillKillPed(CPed *pVictim, CPedDamageR
         (m_eWeaponUsed == WEAPONTYPE_UNARMED || m_eWeaponUsed == WEAPONTYPE_BRASSKNUCKLE ||
          m_eWeaponUsed == WEAPONTYPE_PARACHUTE))
         m_fRawDamage = pVictim->m_nHealth;
-    if (!damageResponse.m_bInstantKill)
+    // the instant kill first on the PS2 (0x3E2094)
+    if (damageResponse.m_bInstantKill)
+    {
+        damageResponse.m_bKilled = true;
+        damageResponse.m_fHealthLost = pVictim->m_nHealth;
+        pVictim->m_nHealth = 0.0f;
+    }
+    else
     {
         if (m_eWeaponUsed == WEAPONTYPE_FALL && m_bJumpedOutOfMovingCar)
         {
@@ -1206,13 +1224,8 @@ void CPedDamageResponseCalculator::ComputeWillKillPed(CPed *pVictim, CPedDamageR
             if (bTriggerPainAudio)
                 pVictim->Say(CONTEXT_GLOBAL_PAIN_LOW, 0, 1.0f, false, false, false);
         }
-        else if (!(pVictim->m_nHealth - m_fRawDamage >= 1.0f))
-        {
-            damageResponse.m_bKilled = true;
-            damageResponse.m_fHealthLost = pVictim->m_nHealth;
-            pVictim->m_nHealth = 0.0f;
-        }
-        else
+        // the survivor's block first on the PS2, the kill after it (0x3E214C)
+        else if (!(pVictim->m_nHealth - m_fRawDamage < 1.0f))
         {
             damageResponse.m_bKilled = false;
             damageResponse.m_fHealthLost = m_fRawDamage;
@@ -1230,12 +1243,12 @@ void CPedDamageResponseCalculator::ComputeWillKillPed(CPed *pVictim, CPedDamageR
                 }
             }
         }
-    }
-    else
-    {
-        damageResponse.m_bKilled = true;
-        damageResponse.m_fHealthLost = pVictim->m_nHealth;
-        pVictim->m_nHealth = 0.0f;
+        else
+        {
+            damageResponse.m_bKilled = true;
+            damageResponse.m_fHealthLost = pVictim->m_nHealth;
+            pVictim->m_nHealth = 0.0f;
+        }
     }
 }
 
@@ -1477,7 +1490,8 @@ bool CEventDamage::AffectsPed(CPed *pPed) const
     if (pPed == FindPlayerPed() && CWorld::Players[CWorld::PlayerInFocus].FireProof &&
         (m_eWeaponUsed == WEAPONTYPE_MOLOTOV || m_eWeaponUsed == WEAPONTYPE_FLAMETHROWER))
         return false;
-    if (pPed->m_nPhysicalFlags.bOnlyDamagedByPlayer && GetSourceEntity() != FindPlayerPed() &&
+    // compared with 1 on the PS2 (li v0, 1; bne at 0x3E2F10)
+    if (pPed->m_nPhysicalFlags.bOnlyDamagedByPlayer == true && GetSourceEntity() != FindPlayerPed() &&
         m_eWeaponUsed != WEAPONTYPE_DROWNING && m_eWeaponUsed != WEAPONTYPE_EXPLOSION && pPed->m_nHealth > 0.0f)
         return false;
     if (pPed->m_nPedFlags.bHasBulletProofVest &&
@@ -1512,7 +1526,10 @@ bool CEventDamage::AffectsPed(CPed *pPed) const
     bool bRespondsToWeapon = pPed->CanPhysicalBeDamaged(m_eWeaponUsed, NULL);
     if (m_eWeaponUsed == WEAPONTYPE_FALL)
     {
-        if (pPed->m_nPhysicalFlags.bNotDamagedByCollisions || pPed->m_pAttachToEntity)
+        // a test each on the PS2, each with its store (0x3E3220, 0x3E3230)
+        if (pPed->m_nPhysicalFlags.bNotDamagedByCollisions)
+            bRespondsToWeapon = false;
+        else if (pPed->m_pAttachToEntity)
             bRespondsToWeapon = false;
         else if (pPed->m_nHealth > 0.0f && pPed->GetPedIntelligence()->GetTaskJetPack())
             bRespondsToWeapon = false;
@@ -1625,9 +1642,17 @@ void CEventDamage::ComputeBodyPartToRemove(int &iBodyPartToRemove) const
         break;
     // Empty cases (the line table leaves 11 lines more than the labels need here): SimplifyCFG drops them and moves
     // the last case (WEAPONTYPE_EXPLOSION) into their slot, which puts the inlined copy's switch lookup table first
-    // in ProcessDamage's literal pool. The values are a guess (any value the switch sends to its default will do).
+    // in ProcessDamage's literal pool. The PS2's switch is a jump table up to 55 (0x3E3764: sltiu 56), which these
+    // nine give it; which values they are is a guess (any the table sends to its default will do).
     case WEAPONTYPE_PISTOL:
     case WEAPONTYPE_PISTOL_SILENCED:
+    case WEAPONTYPE_MICRO_UZI:
+    case WEAPONTYPE_MP5:
+    case WEAPONTYPE_TEC9:
+    case WEAPONTYPE_UZI_DRIVEBY:
+    case WEAPONTYPE_DROWNING:
+    case WEAPONTYPE_FALL:
+    case WEAPONTYPE_UNIDENTIFIED:
         break;
     case WEAPONTYPE_DESERT_EAGLE:
     case WEAPONTYPE_SHOTGUN:
@@ -3129,8 +3154,9 @@ AnimationId CEventKnockOffBike::CalcForcesAndAnims(CPed *pPed)
         float fForceMult = RAMMED_FORCE_MULT;
         if (m_pVehicle->GetVehicleType() == VEHICLE_TYPE_BMX)
             fForceMult = RAMMED_FORCE_MULT_BMX;
-        pPed->ApplyMoveForce(fForceMult * fColForceMult * m_fCollisionImpulse * m_vecColNormal.x,
-                             fForceMult * fColForceMult * m_fCollisionImpulse * m_vecColNormal.y, 0.0f);
+        // the mass ratio first on the PS2 (mul.s $f3, $f20, $f0 at 0x3E7FDC)
+        pPed->ApplyMoveForce(fColForceMult * fForceMult * m_fCollisionImpulse * m_vecColNormal.x,
+                             fColForceMult * fForceMult * m_fCollisionImpulse * m_vecColNormal.y, 0.0f);
         float fZMin = m_pVehicle->GetVehicleType() == VEHICLE_TYPE_BMX ? RAMMED_FORCE_Z_MIN_BMX : RAMMED_FORCE_Z_MIN;
         float fZMax = m_pVehicle->GetVehicleType() == VEHICLE_TYPE_BMX ? RAMMED_FORCE_Z_MAX_BMX : RAMMED_FORCE_Z_MAX;
         pPed->m_vecMoveSpeed.z += CGeneral::GetRandomNumberInRange(fZMin, fZMax) / 70.0f;
@@ -3157,8 +3183,9 @@ AnimationId CEventKnockOffBike::CalcForcesAndAnims(CPed *pPed)
         }
         break;
     }
-    case WEAPONTYPE_UNARMED:
+    // UNARMED compared before UNIDENTIFIED on the PS2: the labels in this order
     case WEAPONTYPE_UNIDENTIFIED:
+    case WEAPONTYPE_UNARMED:
         pPed->SetMoveSpeed(m_vecColSpeed);
         nAnim = ANIM_STD_NUM;
         pPed->m_pNOCollisionVehicle = m_pVehicle;
@@ -3170,7 +3197,9 @@ AnimationId CEventKnockOffBike::CalcForcesAndAnims(CPed *pPed)
         nAnim = ANIM_STD_FALL;
         pPed->m_pNOCollisionVehicle = m_pVehicle;
         break;
+    // the PS2 has a case 5 (WEAPONTYPE_BASEBALLBAT) with the default's code: its compares start with it (0x3E7E68)
     default:
+    case WEAPONTYPE_BASEBALLBAT:
         switch (m_nDirn)
         {
         case 0:
@@ -3990,10 +4019,11 @@ CEventPotentialWalkIntoFire::CEventPotentialWalkIntoFire(const CVector &vFirePos
       m_fStrength(fStrength),
       m_iMoveState(iMoveState)
 {
-    // Android's folds the 0.35 into each radius (1.05, 1.35, 1.85); this build adds it at run time
-    if (fStrength < 1.0f)
+    // Android's folds the 0.35 into each radius (1.05, 1.35, 1.85); this build adds it at run time. The member on the
+    // PS2, read back after its store (lwc1 $f2, 32(s0) at 0x3EAB44)
+    if (m_fStrength < 1.0f)
         m_fFireRadius = FIRE_WALK_RADIUS_SMALL;
-    else if (fStrength < 2.0f)
+    else if (m_fStrength < 2.0f)
         m_fFireRadius = FIRE_WALK_RADIUS_MEDIUM;
     else
         m_fFireRadius = FIRE_WALK_RADIUS_LARGE;
@@ -4242,16 +4272,9 @@ CEventPlayerCommandToGroup::~CEventPlayerCommandToGroup()
 
 bool CEventPlayerCommandToGroup::AffectsPedGroup(CPedGroup *pPedGroup) const
 {
+    // The PS2's (0x3EB8C0) has no area code loop: any group with a player leader
     CPed *pLeader = pPedGroup->GetGroupMembership()->GetLeader();
-    if (!pLeader || !pLeader->IsPlayer())
-        return false;
-    for (int i = 0; i < CPedGroupMembership::LEADER; i++)
-    {
-        CPed *pMember = pPedGroup->GetGroupMembership()->GetMember(i);
-        if (pMember && pMember->GetAreaCode() != pLeader->GetAreaCode())
-            return false;
-    }
-    return true;
+    return pLeader && pLeader->IsPlayer();
 }
 
 bool CEventPlayerCommandToGroup::TakesPriorityOver(const CEvent &otherEvent) const

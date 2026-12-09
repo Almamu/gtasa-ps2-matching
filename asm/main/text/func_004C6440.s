@@ -136,7 +136,7 @@ glabel func_004C6440
     /* 3C677C 004C65FC 2800028E */  lw         $v0, 0x28($s0)
     /* 3C6780 004C6600 0B004014 */  bnez       $v0, .L004C6630
     /* 3C6784 004C6604 00000000 */   nop
-    /* 3C6788 004C6608 441A130C */  jal        func_004C6910
+    /* 3C6788 004C6608 441A130C */  jal        StartLaunchAnim__15CTaskSimpleJumpFP4CPed
     /* 3C678C 004C660C 00000000 */   nop
     /* 3C6790 004C6610 04004010 */  beqz       $v0, .L004C6624
     /* 3C6794 004C6614 00000000 */   nop

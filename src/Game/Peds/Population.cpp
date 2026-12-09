@@ -379,7 +379,9 @@ void CPopulation::ManagePed(CPed *pPed, const CVector &vecCentre)
                 bool bRemovePed = false;
 
                 {
-                    float fDist = pPed->fRemoveRangeMultiplier * Dist;
+                    // scaled in place on the PS2: the root's register is fDist's (sqrt.s $f20 at 0x1A8E6C)
+                    float fDist = Dist;
+                    fDist *= pPed->fRemoveRangeMultiplier;
                     if (pPed->GetPedType() >= PEDTYPE_GANG1 && pPed->GetPedType() <= PEDTYPE_GANG10)
                     {
                         fDist -= POP_GANG_EXTRA_DIST;
@@ -395,8 +397,8 @@ void CPopulation::ManagePed(CPed *pPed, const CVector &vecCentre)
                         bRemovePed = true;
                     }
                     else if (!pPed->m_nPedFlags.bCullExtraFarAway &&
-                             fDist > PedCreationDistMultiplier() * TheCamera.GenerationDistMultiplier *
-                                         POP_PED_REMOVAL_DIST)
+                             fDist > POP_PED_REMOVAL_DIST * PedCreationDistMultiplier() *
+                                         TheCamera.GenerationDistMultiplier)
                     {
                         bRemovePed = true;
                     }
@@ -2165,10 +2167,9 @@ float CPopulation::PedCreationDistMultiplier()
         Mult = CMaths::Sqrt(
             FindPlayerVehicle()->GetMoveSpeed().x * FindPlayerVehicle()->GetMoveSpeed().x +
             FindPlayerVehicle()->GetMoveSpeed().y * FindPlayerVehicle()->GetMoveSpeed().y) - 0.1f + 1.0f;
-        if (1.0f > Mult)
-            return 1.0f;
-        if (1.5f < Mult)
-            return 1.5f;
+        // clamped in place on the PS2 with the macros, the one return after them (0x1AE1C8)
+        Mult = MAX(1.0f, Mult);
+        Mult = MIN(1.5f, Mult);
     }
     // the no-vehicle 1.0f goes through Mult, so that its ret is shared with the unclamped one's
     else

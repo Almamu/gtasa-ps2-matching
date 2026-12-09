@@ -77,7 +77,7 @@ glabel func_001A7140
   .L001A7238:
     /* A73B8 001A7238 2D200002 */  daddu      $a0, $s0, $zero
   .L001A723C:
-    /* A73BC 001A723C E498060C */  jal        func_001A6390
+    /* A73BC 001A723C E498060C */  jal        FindPedToAttack__10CPlayerPedFv
     /* A73C0 001A7240 00000000 */   nop
     /* A73C4 001A7244 2D304000 */  daddu      $a2, $v0, $zero
   .L001A7248:

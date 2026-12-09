@@ -19,7 +19,7 @@ glabel func_004155C0
     /* 315758 004155D8 1600A014 */  bnez       $a1, .L00415634
     /* 31575C 004155DC 2D888000 */   daddu     $s1, $a0, $zero
     /* 315760 004155E0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 315764 004155E4 F855100C */  jal        func_004157E0
+    /* 315764 004155E4 F855100C */  jal        ComputeNearestLivingGroupPed__30CTaskComplexKillPedGroupOnFootCFRC4CPedb
     /* 315768 004155E8 2D300000 */   daddu     $a2, $zero, $zero
     /* 31576C 004155EC 100022AE */  sw         $v0, 0x10($s1)
     /* 315770 004155F0 1000248E */  lw         $a0, 0x10($s1)

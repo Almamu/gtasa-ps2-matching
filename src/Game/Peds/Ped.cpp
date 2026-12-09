@@ -1,6 +1,9 @@
 // PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
 #pragma inline_depth(8)
 #pragma auto_inline on
+// compiled for size (-O4's code) but for SpecialEntityPreCollisionStuff and SpecialEntityCalcCollisionSteps below:
+// -O4,p with this pragma gives the size-compiled functions the same code
+#pragma optimize_for_size on
 #include "../Core/Pad.h"
 #include "../Objects/Object.h"
 #include "../ModelInfo/PedModelInfo.h"
@@ -2473,7 +2476,8 @@ void CPed::DoFootLanded(bool left, bool8 doWobble)
         CVector ripplePos = pedPos + m_vecMoveSpeed * CTimer::GetTimeStep() * 2.0f;
         ripplePos.z = waterHeight;
 
-        if (pedPos.z - 0.4f > waterHeight)
+        // waterHeight compared first on the PS2 (c.lt.s, 0x1979A0)
+        if (waterHeight < pedPos.z - 0.4f)
         {
             g_fx.TriggerFootSplash(ripplePos);
 
@@ -3364,7 +3368,8 @@ void CPed::SetGunFlashAlpha(bool bLHand)
         if (pFlashAtomic)
         {
             static int32 FLASH_BLEND_MULT = 350;
-            int32 nAlpha = CMaths::Min(255.0f, nBlend * FLASH_BLEND_MULT / m_sGunFlashBlendStart);
+            // the multiplier first on the PS2 (mult v0, a0, a1 at 0x19A0F4)
+            int32 nAlpha = CMaths::Min(255.0f, FLASH_BLEND_MULT * nBlend / m_sGunFlashBlendStart);
 
             if (nBlend <= 0)
                 nAlpha = 0;
@@ -4046,6 +4051,10 @@ void CPed::Render()
         RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)alphaTestRef);
 }
 
+// SpecialEntityPreCollisionStuff and SpecialEntityCalcCollisionSteps (0x19C0D0-0x19C810) were compiled for speed: their
+// floats are lui/ori immediates and their code is -O4,p's. Only a file compiled -O4,p gets that from the pragma
+#pragma optimize_for_size off
+
 void CPed::SpecialEntityPreCollisionStuff(CPhysical *pPhysical, bool bDoingShift, bool &bSkipTestEntirely,
                                           bool &bSkipCol, bool &bForceBuildingCol, bool &bForceSoftCol)
 {
@@ -4164,6 +4173,9 @@ uint8 CPed::SpecialEntityCalcCollisionSteps(bool &bDoPreCheckAtFullSpeed, bool &
 
 // an if chain, where Android has a switch: cl gives a switch on these states a jump table, and the original compares
 // one value at a time, in this order
+// for size again from here
+#pragma optimize_for_size on
+
 void CPed::SetIdle()
 {
     if (m_nPedState == PED_IDLE || m_nPedState == PED_MUG || m_nPedState == PED_FLEE_ENTITY)

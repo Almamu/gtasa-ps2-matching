@@ -17,9 +17,9 @@ glabel func_00421E10
     /* 321FA0 00421E20 2D888000 */  daddu      $s1, $a0, $zero
     /* 321FA4 00421E24 0C002012 */  beqz       $s1, .L00421E58
     /* 321FA8 00421E28 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 321FAC 00421E2C 6600023C */  lui        $v0, %hi(D_0065F300)
+    /* 321FAC 00421E2C 6600023C */  lui        $v0, %hi(__vt__21CTaskSimpleIKPointArm)
     /* 321FB0 00421E30 2D280000 */  daddu      $a1, $zero, $zero
-    /* 321FB4 00421E34 00F34224 */  addiu      $v0, $v0, %lo(D_0065F300)
+    /* 321FB4 00421E34 00F34224 */  addiu      $v0, $v0, %lo(__vt__21CTaskSimpleIKPointArm)
     /* 321FB8 00421E38 1085100C */  jal        __dt__18CTaskSimpleIKChainFv
     /* 321FBC 00421E3C 000022AE */   sw        $v0, 0x0($s1)
     /* 321FC0 00421E40 3C141000 */  dsll32     $v0, $s0, 16

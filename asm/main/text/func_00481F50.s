@@ -124,7 +124,7 @@ glabel FlushImmediately__16CPedIntelligenceFb
     /* 382270 004820F0 6800C426 */  addiu      $a0, $s6, 0x68
     /* 382274 004820F4 D4B50F0C */  jal        Flush__11CEventGroupFb
     /* 382278 004820F8 01000524 */   addiu     $a1, $zero, 0x1
-    /* 38227C 004820FC 28BD0F0C */  jal        func_003EF4A0
+    /* 38227C 004820FC 28BD0F0C */  jal        FlushImmediately__13CEventHandlerFv
     /* 382280 00482100 3400C426 */   addiu     $a0, $s6, 0x34
     /* 382284 00482104 1081110C */  jal        FlushImmediately__12CTaskManagerFv
     /* 382288 00482108 0400C426 */   addiu     $a0, $s6, 0x4

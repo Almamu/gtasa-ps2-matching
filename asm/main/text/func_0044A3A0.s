@@ -137,7 +137,7 @@ glabel func_0044A3A0
     /* 34A6F4 0044A574 2D904000 */   daddu     $s2, $v0, $zero
   .L0044A578:
     /* 34A6F8 0044A578 2D202002 */  daddu      $a0, $s1, $zero
-    /* 34A6FC 0044A57C 2C2A110C */  jal        func_0044A8B0
+    /* 34A6FC 0044A57C 2C2A110C */  jal        CreateRouteTask__27CTaskComplexWalkRoundObjectCFPC4CPed
     /* 34A700 0044A580 2D280002 */   daddu     $a1, $s0, $zero
     /* 34A704 0044A584 0E000010 */  b          .L0044A5C0
     /* 34A708 0044A588 2D904000 */   daddu     $s2, $v0, $zero

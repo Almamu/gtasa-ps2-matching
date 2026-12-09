@@ -1384,7 +1384,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 365200 00465080 FF000010 */  b          .L00465480
     /* 365204 00465084 00000000 */   nop
   .L00465088:
-    /* 365208 00465088 182D090C */  jal        func_0024B460
+    /* 365208 00465088 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* 36520C 0046508C 2D288002 */   daddu     $a1, $s4, $zero
     /* 365210 00465090 00008244 */  mtc1       $v0, $f0
     /* 365214 00465094 00000000 */  nop
@@ -1396,7 +1396,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 36522C 004650AC 36080046 */  c.le.s     $f1, $f0
     /* 365230 004650B0 0D000045 */  bc1f       .L004650E8
     /* 365234 004650B4 2D206002 */   daddu     $a0, $s3, $zero
-    /* 365238 004650B8 402D090C */  jal        func_0024B500
+    /* 365238 004650B8 402D090C */  jal        AimWeaponUpDown__4CPadFP4CPed
     /* 36523C 004650BC 2D288002 */   daddu     $a1, $s4, $zero
     /* 365240 004650C0 00088244 */  mtc1       $v0, $f1
     /* 365244 004650C4 00000000 */  nop

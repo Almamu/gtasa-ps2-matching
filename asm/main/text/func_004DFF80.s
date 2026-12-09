@@ -84,7 +84,7 @@ glabel func_004DFF80
     /* 3E020C 004E008C FF009530 */  andi       $s5, $a0, 0xFF
   .L004E0090:
     /* 3E0210 004E0090 20008526 */  addiu      $a1, $s4, 0x20
-    /* 3E0214 004E0094 647F130C */  jal        func_004DFD90
+    /* 3E0214 004E0094 647F130C */  jal        CalculateOffsetPosition__24CTaskComplexGangFollowerFR7CVector
     /* 3E0218 004E0098 2D208002 */   daddu     $a0, $s4, $zero
     /* 3E021C 004E009C 1400628E */  lw         $v0, 0x14($s3)
     /* 3E0220 004E00A0 04004010 */  beqz       $v0, .L004E00B4

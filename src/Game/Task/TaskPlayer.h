@@ -113,7 +113,8 @@ enum eSwimStates
 #define SWIM_FOLLOW_DIST_RANDOM_MASK 3  // real name unknown
 #define SWIM_FOLLOW_CRAWL_DIST 5.0f  // real name unknown
 #define SWIM_AI_CRAWL_DIST 2.0f  // real name unknown
-#define SWIM_CLIMB_TEST_FRAME_OFFSET 124  // real name unknown
+// real name unknown: the PS2 adds 1532 (0x468F2C), which PC folds to 124 under the mask
+#define SWIM_CLIMB_TEST_FRAME_OFFSET 1532
 #define SWIM_CLIMB_TEST_FRAME_MASK 127  // real name unknown
 #define SWIM_CLIMB_ONTO_BOAT_DIST 1.0f  // real name unknown
 

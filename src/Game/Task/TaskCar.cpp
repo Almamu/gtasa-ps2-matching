@@ -224,9 +224,9 @@ void CTaskComplexEnterCar::GetCameraStickModifier(CPed *pPed, float fCamDist, fl
 
             // in .data on PC, not a constant: -10 degrees
             static float BASE_GETIN_ALPHA = -0.17453294f;
-            // PC takes rate times cap, where Android has the rate squared
+            // PC takes rate times cap, where Android has the rate squared; the PS2 cap times rate (0x4265F0)
             if (fAlpha > BASE_GETIN_ALPHA)
-                fStickAlpha -= MOVEMENT_RATES[m_nCamMovementChoice] * MOVEMENT_CAPS[m_nCamMovementChoice];
+                fStickAlpha -= MOVEMENT_CAPS[m_nCamMovementChoice] * MOVEMENT_RATES[m_nCamMovementChoice];
         }
     }
     // PC has no branch for TASK_SIMPLE_CAR_CLOSE_DOOR_FROM_INSIDE, where Android reads the pad and does nothing
@@ -1591,7 +1591,9 @@ CTaskComplexEnterCarAsPassengerWait::CTaskComplexEnterCarAsPassengerWait(CVehicl
 
 CTaskComplexEnterCarAsPassengerWait::~CTaskComplexEnterCarAsPassengerWait()
 {
-    TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+    // tested first on the PS2 too (0x42ACEC)
+    if (m_pTargetVehicle)
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pWaitForPed)
         TIDYREF(m_pWaitForPed, (CEntity **)&m_pWaitForPed);
 }
@@ -3785,7 +3787,9 @@ CTask *CTaskComplexCarDrive::CreateFirstSubTask(CPed *pPed)
     }
     else
     {
-        if (m_pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
+        // read once on the PS2: the type test's register is IsCarUpsideDown's argument (a1, 0x4315F8)
+        CVehicle *pVehicle = m_pVehicle;
+        if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
         {
             if (m_bAsDriver)
                 pFirstSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER, pPed);
@@ -3795,7 +3799,7 @@ CTask *CTaskComplexCarDrive::CreateFirstSubTask(CPed *pPed)
         else
         {
             CUpsideDownCarCheck upsideDownCarChecker;
-            if (upsideDownCarChecker.IsCarUpsideDown(m_pVehicle))
+            if (upsideDownCarChecker.IsCarUpsideDown(pVehicle))
             {
                 if (m_bAsDriver)
                     pFirstSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_ENTER_ANY_CAR_AS_DRIVER, pPed);

@@ -19,7 +19,7 @@ dlabel __vt__39CTaskComplexAvoidOtherPedWhileWandering
     /* 5614F4 00661374 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5614F8 00661378 60784500 */ .word CreateNextSubTask__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed
     /* 5614FC 0066137C F0784500 */ .word CreateFirstSubTask__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed
-    /* 561500 00661380 F0814500 */ .word func_004581F0
+    /* 561500 00661380 F0814500 */ .word ControlSubTask__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed
     /* 561504 00661384 00000000 */ .word 0x00000000
     /* 561508 00661388 00000000 */ .word 0x00000000
     /* 56150C 0066138C 00000000 */ .word 0x00000000

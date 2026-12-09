@@ -126,7 +126,7 @@ glabel PlayerControlZeldaWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 366C98 00466B18 00608044 */  mtc1       $zero, $f12
     /* 366C9C 00466B1C 1F004010 */  beqz       $v0, .L00466B9C
     /* 366CA0 00466B20 2D204002 */   daddu     $a0, $s2, $zero
-    /* 366CA4 00466B24 48860A0C */  jal        func_002A1920
+    /* 366CA4 00466B24 48860A0C */  jal        IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 366CA8 00466B28 8800A527 */   addiu     $a1, $sp, 0x88
     /* 366CAC 00466B2C 02004014 */  bnez       $v0, .L00466B38
     /* 366CB0 00466B30 00000000 */   nop
@@ -170,7 +170,7 @@ glabel PlayerControlZeldaWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 366D40 00466BC0 2D204002 */  daddu      $a0, $s2, $zero
     /* 366D44 00466BC4 5800A0E7 */  swc1       $f0, 0x58($sp)
     /* 366D48 00466BC8 6000A0AF */  sw         $zero, 0x60($sp)
-    /* 366D4C 00466BCC 48860A0C */  jal        func_002A1920
+    /* 366D4C 00466BCC 48860A0C */  jal        IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 366D50 00466BD0 5C00B5E7 */   swc1      $f21, 0x5C($sp)
     /* 366D54 00466BD4 03004014 */  bnez       $v0, .L00466BE4
     /* 366D58 00466BD8 07A00046 */   neg.s     $f0, $f20

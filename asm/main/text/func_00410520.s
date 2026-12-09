@@ -218,7 +218,7 @@ glabel func_00410520
     /* 310980 00410800 06004010 */  beqz       $v0, .L0041081C
     /* 310984 00410804 2D202002 */   daddu     $a0, $s1, $zero
     /* 310988 00410808 2D202002 */  daddu      $a0, $s1, $zero
-    /* 31098C 0041080C C845100C */  jal        func_00411720
+    /* 31098C 0041080C C845100C */  jal        PlayerTarget__22CTaskSimpleGangDriveByFP4CPed
     /* 310990 00410810 2D280002 */   daddu     $a1, $s0, $zero
     /* 310994 00410814 04000010 */  b          .L00410828
     /* 310998 00410818 2800238E */   lw        $v1, 0x28($s1)
@@ -266,7 +266,7 @@ glabel func_00410520
     /* 310A30 004108B0 03006214 */  bne        $v1, $v0, .L004108C0
     /* 310A34 004108B4 00000000 */   nop
   .L004108B8:
-    /* 310A38 004108B8 2C47100C */  jal        func_00411CB0
+    /* 310A38 004108B8 2C47100C */  jal        FireGun__22CTaskSimpleGangDriveByFP4CPed
     /* 310A3C 004108BC 2D280002 */   daddu     $a1, $s0, $zero
   .L004108C0:
     /* 310A40 004108C0 2C00258E */  lw         $a1, 0x2C($s1)

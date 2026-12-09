@@ -353,7 +353,7 @@ glabel HandleEvents__13CEventHandlerFv
   .L003EF068:
     /* 2EF1E8 003EF068 2D304002 */  daddu      $a2, $s2, $zero
     /* 2EF1EC 003EF06C 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EF1F0 003EF070 50BD0F0C */  jal        func_003EF540
+    /* 2EF1F0 003EF070 50BD0F0C */  jal        ComputeEventResponseTask__13CEventHandlerFP6CEventP5CTask
     /* 2EF1F4 003EF074 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF1F8 003EF078 2400A28E */  lw         $v0, 0x24($s5)
     /* 2EF1FC 003EF07C 06004010 */  beqz       $v0, .L003EF098
@@ -378,7 +378,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF240 003EF0C0 15004012 */  beqz       $s2, .L003EF118
     /* 2EF244 003EF0C4 2D304002 */   daddu     $a2, $s2, $zero
     /* 2EF248 003EF0C8 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EF24C 003EF0CC 50BD0F0C */  jal        func_003EF540
+    /* 2EF24C 003EF0CC 50BD0F0C */  jal        ComputeEventResponseTask__13CEventHandlerFP6CEventP5CTask
     /* 2EF250 003EF0D0 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF254 003EF0D4 0400A0AE */  sw         $zero, 0x4($s5)
     /* 2EF258 003EF0D8 2400A28E */  lw         $v0, 0x24($s5)
@@ -402,7 +402,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF298 003EF118 1500C012 */  beqz       $s6, .L003EF170
     /* 2EF29C 003EF11C 2D304002 */   daddu     $a2, $s2, $zero
     /* 2EF2A0 003EF120 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EF2A4 003EF124 50BD0F0C */  jal        func_003EF540
+    /* 2EF2A4 003EF124 50BD0F0C */  jal        ComputeEventResponseTask__13CEventHandlerFP6CEventP5CTask
     /* 2EF2A8 003EF128 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF2AC 003EF12C 0400A0AE */  sw         $zero, 0x4($s5)
     /* 2EF2B0 003EF130 2400A28E */  lw         $v0, 0x24($s5)

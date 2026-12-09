@@ -21,9 +21,9 @@ glabel DoGunFlash__4CPedFib
     /* 9A130 00199FB0 2D100000 */   daddu     $v0, $zero, $zero
     /* 9A134 00199FB4 0A00C010 */  beqz       $a2, .L00199FE0
     /* 9A138 00199FB8 00000000 */   nop
-    /* 9A13C 00199FBC 849E8297 */  lhu        $v0, %gp_rel(D_00665074)($gp)
+    /* 9A13C 00199FBC 849E8297 */  lhu        $v0, %gp_rel(m_sGunFlashBlendStart__4CPed)($gp)
     /* 9A140 00199FC0 400502A6 */  sh         $v0, 0x540($s0)
-    /* 9A144 00199FC4 849E8297 */  lhu        $v0, %gp_rel(D_00665074)($gp)
+    /* 9A144 00199FC4 849E8297 */  lhu        $v0, %gp_rel(m_sGunFlashBlendStart__4CPed)($gp)
     /* 9A148 00199FC8 1A004500 */  div        $zero, $v0, $a1
     /* 9A14C 00199FCC 00000000 */  nop
     /* 9A150 00199FD0 00000000 */  nop
@@ -31,9 +31,9 @@ glabel DoGunFlash__4CPedFib
     /* 9A158 00199FD8 09000010 */  b          .L0019A000
     /* 9A15C 00199FDC 420502A6 */   sh        $v0, 0x542($s0)
   .L00199FE0:
-    /* 9A160 00199FE0 849E8297 */  lhu        $v0, %gp_rel(D_00665074)($gp)
+    /* 9A160 00199FE0 849E8297 */  lhu        $v0, %gp_rel(m_sGunFlashBlendStart__4CPed)($gp)
     /* 9A164 00199FE4 3C0502A6 */  sh         $v0, 0x53C($s0)
-    /* 9A168 00199FE8 849E8297 */  lhu        $v0, %gp_rel(D_00665074)($gp)
+    /* 9A168 00199FE8 849E8297 */  lhu        $v0, %gp_rel(m_sGunFlashBlendStart__4CPed)($gp)
     /* 9A16C 00199FEC 1A004500 */  div        $zero, $v0, $a1
     /* 9A170 00199FF0 00000000 */  nop
     /* 9A174 00199FF4 00000000 */  nop

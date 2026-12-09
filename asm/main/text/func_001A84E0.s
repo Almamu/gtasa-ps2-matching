@@ -102,7 +102,7 @@ glabel func_001A84E0
     /* A87AC 001A862C 300384AF */   sw        $a0, %gp_rel(ms_nTotalPeds__11CPopulation)($gp)
     /* A87B0 001A8630 4F000012 */  beqz       $s0, .L001A8770
     /* A87B4 001A8634 00000000 */   nop
-    /* A87B8 001A8638 48B8060C */  jal        func_001AE120
+    /* A87B8 001A8638 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A87BC 001A863C 00000000 */   nop
     /* A87C0 001A8640 7000013C */  lui        $at, %hi(D_006FE724)
     /* A87C4 001A8644 2A42023C */  lui        $v0, (0x422A0000 >> 16)
@@ -110,7 +110,7 @@ glabel func_001A84E0
     /* A87CC 001A864C 00108244 */  mtc1       $v0, $f2
     /* A87D0 001A8650 00000000 */  nop
     /* A87D4 001A8654 42100146 */  mul.s      $f1, $f2, $f1
-    /* A87D8 001A8658 48B8060C */  jal        func_001AE120
+    /* A87D8 001A8658 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A87DC 001A865C 820D0046 */   mul.s     $f22, $f1, $f0
     /* A87E0 001A8660 7000013C */  lui        $at, %hi(D_006FE724)
     /* A87E4 001A8664 4A42023C */  lui        $v0, (0x424A0000 >> 16)
@@ -118,7 +118,7 @@ glabel func_001A84E0
     /* A87EC 001A866C 00108244 */  mtc1       $v0, $f2
     /* A87F0 001A8670 00000000 */  nop
     /* A87F4 001A8674 42100146 */  mul.s      $f1, $f2, $f1
-    /* A87F8 001A8678 48B8060C */  jal        func_001AE120
+    /* A87F8 001A8678 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A87FC 001A867C 420D0046 */   mul.s     $f21, $f1, $f0
     /* A8800 001A8680 C841033C */  lui        $v1, (0x41C80000 >> 16)
     /* A8804 001A8684 2041023C */  lui        $v0, (0x41200000 >> 16)
@@ -126,7 +126,7 @@ glabel func_001A84E0
     /* A880C 001A868C 00088244 */  mtc1       $v0, $f1
     /* A8810 001A8690 00000000 */  nop
     /* A8814 001A8694 02100046 */  mul.s      $f0, $f2, $f0
-    /* A8818 001A8698 48B8060C */  jal        func_001AE120
+    /* A8818 001A8698 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A881C 001A869C 01050146 */   sub.s     $f20, $f0, $f1
     /* A8820 001A86A0 C841023C */  lui        $v0, (0x41C80000 >> 16)
     /* A8824 001A86A4 00088244 */  mtc1       $v0, $f1
@@ -144,7 +144,7 @@ glabel func_001A84E0
     /* A8854 001A86D4 07000224 */  addiu      $v0, $zero, 0x7
     /* A8858 001A86D8 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
     /* A885C 001A86DC 0B804300 */   movn      $s0, $v0, $v1
-    /* A8860 001A86E0 48B8060C */  jal        func_001AE120
+    /* A8860 001A86E0 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A8864 001A86E4 2D884000 */   daddu     $s1, $v0, $zero
     /* A8868 001A86E8 7000013C */  lui        $at, %hi(D_006FE724)
     /* A886C 001A86EC 2A42023C */  lui        $v0, (0x422A0000 >> 16)
@@ -152,7 +152,7 @@ glabel func_001A84E0
     /* A8874 001A86F4 00108244 */  mtc1       $v0, $f2
     /* A8878 001A86F8 00000000 */  nop
     /* A887C 001A86FC 42100146 */  mul.s      $f1, $f2, $f1
-    /* A8880 001A8700 48B8060C */  jal        func_001AE120
+    /* A8880 001A8700 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A8884 001A8704 820D0046 */   mul.s     $f22, $f1, $f0
     /* A8888 001A8708 7000013C */  lui        $at, %hi(D_006FE724)
     /* A888C 001A870C 4A42023C */  lui        $v0, (0x424A0000 >> 16)
@@ -160,7 +160,7 @@ glabel func_001A84E0
     /* A8894 001A8714 00108244 */  mtc1       $v0, $f2
     /* A8898 001A8718 00000000 */  nop
     /* A889C 001A871C 42100146 */  mul.s      $f1, $f2, $f1
-    /* A88A0 001A8720 48B8060C */  jal        func_001AE120
+    /* A88A0 001A8720 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A88A4 001A8724 420D0046 */   mul.s     $f21, $f1, $f0
     /* A88A8 001A8728 C841033C */  lui        $v1, (0x41C80000 >> 16)
     /* A88AC 001A872C 2041023C */  lui        $v0, (0x41200000 >> 16)
@@ -168,7 +168,7 @@ glabel func_001A84E0
     /* A88B4 001A8734 00088244 */  mtc1       $v0, $f1
     /* A88B8 001A8738 00000000 */  nop
     /* A88BC 001A873C 02100046 */  mul.s      $f0, $f2, $f0
-    /* A88C0 001A8740 48B8060C */  jal        func_001AE120
+    /* A88C0 001A8740 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A88C4 001A8744 01050146 */   sub.s     $f20, $f0, $f1
     /* A88C8 001A8748 C841023C */  lui        $v0, (0x41C80000 >> 16)
     /* A88CC 001A874C 2D202002 */  daddu      $a0, $s1, $zero

@@ -106,7 +106,7 @@ glabel PlayerControlFighter__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 366450 004662D0 B800A527 */  addiu      $a1, $sp, 0xB8
     /* 366454 004662D4 B800A0E7 */  swc1       $f0, 0xB8($sp)
     /* 366458 004662D8 C000A0AF */  sw         $zero, 0xC0($sp)
-    /* 36645C 004662DC 48860A0C */  jal        func_002A1920
+    /* 36645C 004662DC 48860A0C */  jal        IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 366460 004662E0 BC00B8E7 */   swc1      $f24, 0xBC($sp)
     /* 366464 004662E4 1A004010 */  beqz       $v0, .L00466350
     /* 366468 004662E8 00000000 */   nop

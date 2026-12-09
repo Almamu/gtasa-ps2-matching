@@ -389,7 +389,7 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 5587C 001556FC 08008010 */  beqz       $a0, .L00155720
     /* 55880 00155700 00000000 */   nop
     /* 55884 00155704 1400628E */  lw         $v0, 0x14($s3)
-    /* 55888 00155708 48860A0C */  jal        func_002A1920
+    /* 55888 00155708 48860A0C */  jal        IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 5588C 0015570C 10004524 */   addiu     $a1, $v0, 0x10
     /* 55890 00155710 03004014 */  bnez       $v0, .L00155720
     /* 55894 00155714 00000000 */   nop
@@ -418,7 +418,7 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 558EC 0015576C 7400A1E7 */  swc1       $f1, 0x74($sp)
     /* 558F0 00155770 7000A0E7 */  swc1       $f0, 0x70($sp)
     /* 558F4 00155774 6804648E */  lw         $a0, 0x468($s3)
-    /* 558F8 00155778 48860A0C */  jal        func_002A1920
+    /* 558F8 00155778 48860A0C */  jal        IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 558FC 0015577C 7000A527 */   addiu     $a1, $sp, 0x70
     /* 55900 00155780 03004014 */  bnez       $v0, .L00155790
     /* 55904 00155784 00000000 */   nop

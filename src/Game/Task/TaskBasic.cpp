@@ -3396,7 +3396,7 @@ CTaskSimpleIKPointArm::CTaskSimpleIKPointArm(char *idString, int32 armId, CEntit
 
     m_pIKChain = NULL;
     m_blendTime = blendTime;
-    if (m_armId == 0)
+    if (armId == 0)  // the argument on the PS2, not the member read back (bnez s3 at 0x421D54)
         m_effectorBoneTag = BONETAG_R_HAND;
     else
         m_effectorBoneTag = BONETAG_L_HAND;

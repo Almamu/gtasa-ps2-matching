@@ -24,7 +24,7 @@ glabel func_004C9660
     /* 3C980C 004C968C 040041E4 */  swc1       $f1, 0x4($v0)
     /* 3C9810 004C9690 9AEC140C */  jal        sinf
     /* 3C9814 004C9694 080040E4 */   swc1      $f0, 0x8($v0)
-    /* 3C9818 004C9698 18D081C7 */  lwc1       $f1, %gp_rel(D_00668208)($gp)
+    /* 3C9818 004C9698 18D081C7 */  lwc1       $f1, %gp_rel(ms_fAtEdgeOffsetHorz__16CTaskSimpleClimb)($gp)
     /* 3C981C 004C969C 87000046 */  neg.s      $f2, $f0
     /* 3C9820 004C96A0 3800A0C7 */  lwc1       $f0, 0x38($sp)
     /* 3C9824 004C96A4 06A30046 */  mov.s      $f12, $f20
@@ -32,13 +32,13 @@ glabel func_004C9660
     /* 3C982C 004C96AC 00000146 */  add.s      $f0, $f0, $f1
     /* 3C9830 004C96B0 CEEB140C */  jal        cosf
     /* 3C9834 004C96B4 3800A0E7 */   swc1      $f0, 0x38($sp)
-    /* 3C9838 004C96B8 18D083C7 */  lwc1       $f3, %gp_rel(D_00668208)($gp)
+    /* 3C9838 004C96B8 18D083C7 */  lwc1       $f3, %gp_rel(ms_fAtEdgeOffsetHorz__16CTaskSimpleClimb)($gp)
     /* 3C983C 004C96BC 2D200002 */  daddu      $a0, $s0, $zero
     /* 3C9840 004C96C0 3C00A4C7 */  lwc1       $f4, 0x3C($sp)
     /* 3C9844 004C96C4 4800A527 */  addiu      $a1, $sp, 0x48
     /* 3C9848 004C96C8 4000A2C7 */  lwc1       $f2, 0x40($sp)
     /* 3C984C 004C96CC 5800A627 */  addiu      $a2, $sp, 0x58
-    /* 3C9850 004C96D0 581481C7 */  lwc1       $f1, %gp_rel(D_0066C648)($gp)
+    /* 3C9850 004C96D0 581481C7 */  lwc1       $f1, %gp_rel(ms_fAtEdgeOffsetVert__16CTaskSimpleClimb)($gp)
     /* 3C9854 004C96D4 5F00A727 */  addiu      $a3, $sp, 0x5F
     /* 3C9858 004C96D8 2D400000 */  daddu      $t0, $zero, $zero
     /* 3C985C 004C96DC 01000924 */  addiu      $t1, $zero, 0x1

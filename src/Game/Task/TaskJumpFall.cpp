@@ -574,6 +574,8 @@ bool CTaskSimpleFall::StartAnim(CPed *pPed)
 
         if (m_pAnim)
             m_pAnim->SetFinishCallback(FinishAnimFallCB, this);
+        // a return in each branch on the PS2 (0x4C3824, 0x4C38A0)
+        return true;
     }
     else
     {
@@ -586,6 +588,7 @@ bool CTaskSimpleFall::StartAnim(CPed *pPed)
             m_pAnim->SetFlag(ABA_FLAG_ISPLAYING | ABA_FLAG_ISBLENDAUTOREMOVE);
             m_pAnim->ClearFlag(ABA_FLAG_ISFINISHAUTOREMOVE);
             m_pAnim->SetFinishCallback(FinishAnimFallCB, this);
+            return true;
         }
         else
         {
@@ -1693,7 +1696,7 @@ bool CTaskSimpleJump::StartLaunchAnim(CPed *pPed)
     }
 
     // PC's: a double 0.5, and two calls where Android picks the anim with ?:
-    if (fAnimTime < 0.5)
+    if (fAnimTime < 0.5f)
         m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_JUMP_LAUNCH, 8.0f);
     else
         m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_JUMP_LAUNCH_R, 8.0f);
@@ -2526,20 +2529,17 @@ CEntity *CTaskSimpleClimb::TestForClimb(CPed *pPed, CVector &vecTargetPos, float
             fTempHoldHeading += pGrabEnt->GetHeading();
         }
 
-        vecTempHoldPos.x -= CMaths::Sin(fTempHoldHeading) * ms_fAtEdgeOffsetHorz;
+        vecTempHoldPos.x += ms_fAtEdgeOffsetHorz * -CMaths::Sin(fTempHoldHeading);  // PS2 (neg.s, 0x4C94C4)
         vecTempHoldPos.y += CMaths::Cos(fTempHoldHeading) * ms_fAtEdgeOffsetHorz;
         vecTempHoldPos.z += ms_fAtEdgeOffsetVert;
 
         if (!ScanToGrab(pPed, vecTemp, fTemp, nTemp, false, true, false, &vecTempHoldPos))
             return pGrabEnt;
-        else
-        {
-            // no room to stand up at the edge: a heading below -1000 tells CTaskSimpleInAir to stop trying to climb
-            fGrabHeading = -CLIMB_NO_ROOM_HEADING;
-            return NULL;
-        }
+        // no room to stand up at the edge: a heading below -1000 tells CTaskSimpleInAir to stop trying to climb
+        fGrabHeading = -CLIMB_NO_ROOM_HEADING;
     }
-    return pGrabEnt;
+    // one `return NULL` for both on the PS2: the no-grab branch goes to it (0x4C93EC)
+    return NULL;
 }
 
 bool CTaskSimpleClimb::TestForVault(CPed *pPed, CVector &vecHoldPos, float fHoldHeading)
@@ -3685,8 +3685,9 @@ CTask *CTaskComplexStuckInAir::ControlSubTask(CPed *pPed)
                 }
             }
 
-            pPed->m_nPedFlags.bIsInTheAir = false;  // PC's order
+            // standing first on the PS2 (byte 1188 before 1189, 0x4CDB80); PC clears bIsInTheAir first
             pPed->SetIsStanding(true);
+            pPed->m_nPedFlags.bIsInTheAir = false;
 
             // blend out the jump and fall anims (ANIM_STD_JUMP_LAUNCH to ANIM_STD_FALL_GLIDE)
             CAnimBlendAssociation *pAnim;

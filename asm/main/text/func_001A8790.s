@@ -53,11 +53,11 @@ glabel func_001A8790
     /* A89A8 001A8828 300383AF */  sw         $v1, %gp_rel(ms_nTotalPeds__11CPopulation)($gp)
     /* A89AC 001A882C 3003838F */  lw         $v1, %gp_rel(ms_nTotalPeds__11CPopulation)($gp)
     /* A89B0 001A8830 23106200 */  subu       $v0, $v1, $v0
-    /* A89B4 001A8834 48B8060C */  jal        func_001AE120
+    /* A89B4 001A8834 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A89B8 001A8838 300382AF */   sw        $v0, %gp_rel(ms_nTotalPeds__11CPopulation)($gp)
     /* A89BC 001A883C 4A42023C */  lui        $v0, (0x424A0000 >> 16)
     /* A89C0 001A8840 00088244 */  mtc1       $v0, $f1
-    /* A89C4 001A8844 48B8060C */  jal        func_001AE120
+    /* A89C4 001A8844 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A89C8 001A8848 020D0046 */   mul.s     $f20, $f1, $f0
     /* A89CC 001A884C 4A42023C */  lui        $v0, (0x424A0000 >> 16)
     /* A89D0 001A8850 00088244 */  mtc1       $v0, $f1
@@ -75,11 +75,11 @@ glabel func_001A8790
     /* A8A00 001A8880 00000000 */   nop
     /* A8A04 001A8884 6C90090C */  jal        FindPlayerCentreOfWorld__Fi
     /* A8A08 001A8888 84098493 */   lbu       $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
-    /* A8A0C 001A888C 48B8060C */  jal        func_001AE120
+    /* A8A0C 001A888C 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A8A10 001A8890 2D804000 */   daddu     $s0, $v0, $zero
     /* A8A14 001A8894 4A42023C */  lui        $v0, (0x424A0000 >> 16)
     /* A8A18 001A8898 00088244 */  mtc1       $v0, $f1
-    /* A8A1C 001A889C 48B8060C */  jal        func_001AE120
+    /* A8A1C 001A889C 48B8060C */  jal        PedCreationDistMultiplier__11CPopulationFv
     /* A8A20 001A88A0 020D0046 */   mul.s     $f20, $f1, $f0
     /* A8A24 001A88A4 4A42033C */  lui        $v1, (0x424A0000 >> 16)
     /* A8A28 001A88A8 2041023C */  lui        $v0, (0x41200000 >> 16)

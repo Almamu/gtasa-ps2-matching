@@ -159,7 +159,7 @@ glabel func_0044A5E0
     /* 34A97C 0044A7FC 36100046 */  c.le.s     $f2, $f0
     /* 34A980 0044A800 05000145 */  bc1t       .L0044A818
     /* 34A984 0044A804 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34A988 0044A808 2C2A110C */  jal        func_0044A8B0
+    /* 34A988 0044A808 2C2A110C */  jal        CreateRouteTask__27CTaskComplexWalkRoundObjectCFPC4CPed
     /* 34A98C 0044A80C 2D280002 */   daddu     $a1, $s0, $zero
     /* 34A990 0044A810 1F000010 */  b          .L0044A890
     /* 34A994 0044A814 00000000 */   nop

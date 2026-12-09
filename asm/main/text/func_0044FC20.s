@@ -174,7 +174,7 @@ glabel func_0044FC20
     /* 350004 0044FE84 6E004294 */  lhu        $v0, 0x6E($v0)
     /* 350008 0044FE88 07004010 */  beqz       $v0, .L0044FEA8
     /* 35000C 0044FE8C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 350010 0044FE90 9C98060C */  jal        func_001A6270
+    /* 350010 0044FE90 9C98060C */  jal        SetPlayerMoveBlendRatio__10CPlayerPedFP7CVector
     /* 350014 0044FE94 2D280000 */   daddu     $a1, $zero, $zero
     /* 350018 0044FE98 7088060C */  jal        SetRealMoveAnim__10CPlayerPedFv
     /* 35001C 0044FE9C 2D206002 */   daddu     $a0, $s3, $zero
@@ -260,12 +260,12 @@ glabel func_0044FC20
     /* 350144 0044FFC4 06004010 */  beqz       $v0, .L0044FFE0
     /* 350148 0044FFC8 2D206002 */   daddu     $a0, $s3, $zero
     /* 35014C 0044FFCC 2D206002 */  daddu      $a0, $s3, $zero
-    /* 350150 0044FFD0 9C98060C */  jal        func_001A6270
+    /* 350150 0044FFD0 9C98060C */  jal        SetPlayerMoveBlendRatio__10CPlayerPedFP7CVector
     /* 350154 0044FFD4 0C008526 */   addiu     $a1, $s4, 0xC
     /* 350158 0044FFD8 04000010 */  b          .L0044FFEC
     /* 35015C 0044FFDC 2D206002 */   daddu     $a0, $s3, $zero
   .L0044FFE0:
-    /* 350160 0044FFE0 9C98060C */  jal        func_001A6270
+    /* 350160 0044FFE0 9C98060C */  jal        SetPlayerMoveBlendRatio__10CPlayerPedFP7CVector
     /* 350164 0044FFE4 2D280000 */   daddu     $a1, $zero, $zero
     /* 350168 0044FFE8 2D206002 */  daddu      $a0, $s3, $zero
   .L0044FFEC:

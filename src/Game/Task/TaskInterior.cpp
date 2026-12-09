@@ -547,6 +547,9 @@ bool CTaskInteriorSitInChair::MakeAbortable(CPed *pPed, const int iPriority, con
     return false;
 }
 
+// deeper for this function: the PS2 inlines its products' CVector code (0x4B32B0; left: the timer's registers)
+#pragma push
+#pragma inline_depth(6)
 bool CTaskInteriorSitInChair::ProcessPed(CPed *pPed)
 {
     int32 currAnimId = -1;
@@ -712,6 +715,7 @@ bool CTaskInteriorSitInChair::ProcessPed(CPed *pPed)
     return false;
 }
 
+#pragma pop
 void CTaskInteriorSitInChair::FinishAnimCB(CAnimBlendAssociation *pAnim, void *pData)
 {
     CTaskInteriorSitInChair *pTask = (CTaskInteriorSitInChair *)pData;

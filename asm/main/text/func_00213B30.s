@@ -243,7 +243,7 @@ glabel func_00213B30
     /* 11400C 00213E8C 86A30046 */  mov.s      $f14, $f20
     /* 114010 00213E90 C0008526 */  addiu      $a1, $s4, 0xC0
     /* 114014 00213E94 06C30046 */  mov.s      $f12, $f24
-    /* 114018 00213E98 200C080C */  jal        func_00203080
+    /* 114018 00213E98 200C080C */  jal        WellBufferMe__FfPfPfffb
     /* 11401C 00213E9C 01000624 */   addiu     $a2, $zero, 0x1
     /* 114020 00213EA0 7000013C */  lui        $at, %hi(D_006FE64A)
     /* 114024 00213EA4 01000224 */  addiu      $v0, $zero, 0x1

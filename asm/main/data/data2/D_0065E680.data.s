@@ -14,7 +14,7 @@ dlabel __vt__22CEventVehicleCollision
     /* 55E810 0065E690 80D43E00 */ .word func_003ED480
     /* 55E814 0065E694 90D43E00 */ .word func_003ED490
     /* 55E818 0065E698 A0D43E00 */ .word func_003ED4A0
-    /* 55E81C 0065E69C 80083E00 */ .word func_003E0880
+    /* 55E81C 0065E69C 80083E00 */ .word AffectsPed__22CEventVehicleCollisionCFP4CPed
     /* 55E820 0065E6A0 A0F31300 */ .word func_0013F3A0
     /* 55E824 0065E6A4 B0F31300 */ .word func_0013F3B0
     /* 55E828 0065E6A8 C0F31300 */ .word nullsub_479__Fv

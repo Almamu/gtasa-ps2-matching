@@ -112,6 +112,10 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::CreateNextSubTask(CPed *pPed)
         p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     }
+    // after the go-to-point case on the PS2, which compares 202, 810, 828, then 203 (0x4341D0)
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+        p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+        break;
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_NEAR_CAR_DOOR_UNTIL_DOOR_NOT_IN_USE:
         p = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_WAIT_FOR_DOOR_NOT_TO_BE_IN_USE, pPed);
         break;
@@ -121,9 +125,6 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::CreateNextSubTask(CPed *pPed)
     case CTaskTypes::TASK_SIMPLE_PAUSE:
         if (m_bTryingToEnterInWater && (m_vTarget - pPed->GetPosition()).Magnitude2D() < 0.5f)
             m_bAchievedTargetDoor = true;
-        p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        break;
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
         p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     }
@@ -184,7 +185,9 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::CreateFirstSubTask(CPed *pPed)
         }
         return CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);
     }
-    if (m_iTargetSeat == 0)
+    // read once on the PS2: the test's register is ComputePassengerIndexFromCarDoor's argument (0x4346DC)
+    const int iTargetSeat = m_iTargetSeat;
+    if (iTargetSeat == 0)
     {
         bool bRequirePassengerSeatNotBeingUsed = true;
         bool bRequirePassengerDoorNotBeingUsed = true;
@@ -219,7 +222,7 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::CreateFirstSubTask(CPed *pPed)
         }
         return CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);
     }
-    const int iPassengerIndex = CCarEnterExit::ComputePassengerIndexFromCarDoor(*m_pTargetVehicle, m_iTargetSeat);
+    const int iPassengerIndex = CCarEnterExit::ComputePassengerIndexFromCarDoor(*m_pTargetVehicle, iTargetSeat);
     if (m_pTargetVehicle->pPassengers[iPassengerIndex] &&
         m_pTargetVehicle->pPassengers[iPassengerIndex]->m_nPedFlags.bDontDragMeOutCar)
         return CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);
@@ -1185,8 +1188,9 @@ bool CTaskSimpleCarGetIn::ProcessPed(CPed *pPed)
          m_pAnim->GetAnimId() == ANIM_VEH_GETIN_REAR_LHS || m_pAnim->GetAnimId() == ANIM_VEH_GETIN_REAR_RHS) &&
         m_pAnim->GetCurrentTime() > BMX_PUSHOFF_START_FRAME / 30.0f)
     {
+        // the 1.0f scaled on the PS2 (mul.s $f5, $f5, $f3 at 0x437664)
         float fPushForce = 1.0f;
-        fPushForce = BMX_PUSHOFF_FORCE_MULT * m_pTargetVehicle->m_fMass * CTimer::GetTimeStep();
+        fPushForce *= BMX_PUSHOFF_FORCE_MULT * m_pTargetVehicle->m_fMass * CTimer::GetTimeStep();
         m_pTargetVehicle->ApplyMoveForce(fPushForce * m_pTargetVehicle->GetMatrix().GetForward());
     }
     return false;
@@ -1760,16 +1764,17 @@ bool CTaskSimpleCarGetOut::ProcessPed(CPed *pPed)
         }
         return true;
     }
+    // an early return when the anim starts, and the anim tested again after it on the PS2 (0x439338, 0x439348)
     if (!m_pAnim)
     {
         StartAnim(pPed);
         pPed->SetPedPositionInCar();
         pPed->ReplaceWeaponWhenExitingVehicle();
         m_bHasDoorToOpen = CCarEnterExit::CarHasDoorToOpen(*m_pTargetVehicle, m_iTargetDoor);
+        return false;
     }
-    else
     {
-        if (m_pAnim->GetBlendAmount() == 1.0f)
+        if (m_pAnim && m_pAnim->GetBlendAmount() == 1.0f)
             pPed->m_nPedFlags.bRenderPedInCar = true;
         if (m_bHasDoorToOpen && !m_bIsUpsideDown)
         {
@@ -2458,20 +2463,18 @@ bool CTaskSimpleCarSlowBeDraggedOut::ProcessPed(CPed *pPed)
         StartAnim(pPed);
         return false;
     }
-    // Android returns true first; here the in-vehicle branch comes first and the true return last
-    if (pPed->m_nPedFlags.bInVehicle)
+    // The PS2 tests the vehicle again here and returns true first (0x43B280), where PC's in-vehicle branch comes first
+    if (!m_pTargetVehicle || !pPed->m_nPedFlags.bInVehicle)
+        return true;
+    if (m_pAnim->GetCurrentTime() > SLOW_BE_DRAGGED_OUT_UNLINK_TIME)
+        m_pUtility->SetPedAndCarLinkState(2);
+    if (m_bDraggedBySelf)
     {
-        if (m_pAnim->GetCurrentTime() > SLOW_BE_DRAGGED_OUT_UNLINK_TIME)
-            m_pUtility->SetPedAndCarLinkState(2);
-        if (m_bDraggedBySelf)
-        {
-            int animId, animGroupId;
-            ComputeAnimID(animGroupId, animId);
-            m_pTargetVehicle->ProcessOpenDoor(pPed, m_iTargetDoor, animGroupId, animId, m_pAnim->GetCurrentTime());
-        }
-        return false;
+        int animGroupId, animId;  // the group's slot above the id's on the PS2, as in SetPedPosition
+        ComputeAnimID(animGroupId, animId);
+        m_pTargetVehicle->ProcessOpenDoor(pPed, m_iTargetDoor, animGroupId, animId, m_pAnim->GetCurrentTime());
     }
-    return true;
+    return false;
 }
 
 bool CTaskSimpleCarSlowBeDraggedOut::SetPedPosition(CPed *pPed)
@@ -2484,11 +2487,11 @@ bool CTaskSimpleCarSlowBeDraggedOut::SetPedPosition(CPed *pPed)
             m_pUtility->ProcessPed(pPed, m_pTargetVehicle, m_pAnim);
         else
         {
-            int animID, animGroup;
+            int animGroup, animID;  // in this order on the PS2: the group's slot above the id's (0x43B3A0)
             ComputeAnimID(animGroup, animID);
             m_pAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPed->m_pRwObject, animID);
-            if (m_pAnim)
-                m_pUtility->ProcessPed(pPed, m_pTargetVehicle, m_pAnim);
+            // no test of the anim on the PS2 (0x43B3BC)
+            m_pUtility->ProcessPed(pPed, m_pTargetVehicle, m_pAnim);
             m_pAnim = NULL;
         }
     }

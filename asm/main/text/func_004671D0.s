@@ -86,7 +86,7 @@ glabel PlayerControlZelda__23CTaskSimplePlayerOnFootFP10CPlayerPedb
     /* 36746C 004672EC 2D206002 */  daddu      $a0, $s3, $zero
     /* 367470 004672F0 7000A0E7 */  swc1       $f0, 0x70($sp)
     /* 367474 004672F4 7800A0AF */  sw         $zero, 0x78($sp)
-    /* 367478 004672F8 48860A0C */  jal        func_002A1920
+    /* 367478 004672F8 48860A0C */  jal        IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 36747C 004672FC 7400B4E7 */   swc1      $f20, 0x74($sp)
     /* 367480 00467300 0E004010 */  beqz       $v0, .L0046733C
     /* 367484 00467304 00000000 */   nop

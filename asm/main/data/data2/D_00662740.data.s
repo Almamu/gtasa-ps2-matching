@@ -18,7 +18,7 @@ dlabel __vt__22CTaskComplexPassObject
     /* 5628E0 00662760 E05F4E00 */ .word MakeAbortable__22CTaskComplexPassObjectFP4CPediPC6CEvent
     /* 5628E4 00662764 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5628E8 00662768 50604E00 */ .word CreateNextSubTask__22CTaskComplexPassObjectFP4CPed
-    /* 5628EC 0066276C 30614E00 */ .word func_004E6130
+    /* 5628EC 0066276C 30614E00 */ .word CreateFirstSubTask__22CTaskComplexPassObjectFP4CPed
     /* 5628F0 00662770 60634E00 */ .word ControlSubTask__22CTaskComplexPassObjectFP4CPed
     /* 5628F4 00662774 00000000 */ .word 0x00000000
     /* 5628F8 00662778 00000000 */ .word 0x00000000

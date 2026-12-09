@@ -1856,6 +1856,9 @@ void CTaskSimpleSwim::ProcessControlInput(CPlayerPed *pPlayerPed)
         pPlayerPed->HandleSprintEnergy(false, 1.0f);
 }
 
+// one level deeper for this function: the PS2 inlines `fDistanceOffset * vecDirn`'s CVector constructor (0x468B94)
+#pragma push
+#pragma inline_depth(4)
 void CTaskSimpleSwim::ProcessControlAI(CPed *pPed)
 {
     m_nSwimState = SWIM_IDLE;
@@ -1897,7 +1900,7 @@ void CTaskSimpleSwim::ProcessControlAI(CPed *pPed)
 
     if (m_pTargetPed && m_pTargetPed->GetIsStanding() && !m_pTargetPed->m_nPhysicalFlags.bIsInWater)
     {
-        if (((CTimer::m_FrameCounter + pPed->RandomSeed + SWIM_CLIMB_TEST_FRAME_OFFSET) &
+        if (((CTimer::m_FrameCounter + SWIM_CLIMB_TEST_FRAME_OFFSET + pPed->RandomSeed) &
              SWIM_CLIMB_TEST_FRAME_MASK) == 0 &&
             CTaskSimpleClimb::TestForClimb(pPed, m_vecEdge, m_fEdgeHeading, m_nEdgeSurfaceType, true))
             m_nSwimState = SWIM_JUMP;
@@ -1905,7 +1908,7 @@ void CTaskSimpleSwim::ProcessControlAI(CPed *pPed)
     else if (pPed->m_nPedFlags.bCanClimbOntoBoat && !m_pTargetPed->m_nPhysicalFlags.bIsInWater &&
              (m_vecTargetPos - pPed->GetPosition()).Magnitude2D() < SWIM_CLIMB_ONTO_BOAT_DIST)
     {
-        if (((CTimer::m_FrameCounter + pPed->RandomSeed + SWIM_CLIMB_TEST_FRAME_OFFSET) &
+        if (((CTimer::m_FrameCounter + SWIM_CLIMB_TEST_FRAME_OFFSET + pPed->RandomSeed) &
              SWIM_CLIMB_TEST_FRAME_MASK) == 0 &&
             CTaskSimpleClimb::TestForClimb(pPed, m_vecEdge, m_fEdgeHeading, m_nEdgeSurfaceType, true))
             m_nSwimState = SWIM_JUMP;
@@ -1918,6 +1921,8 @@ void CTaskSimpleSwim::ProcessControlAI(CPed *pPed)
     if (!bFollowingPlayer && !pPed->IsPlayer() && m_fControlSpeed < 0.0f)
         pPed->m_extractedVelocity *= SWIM_AI_PED_MOVESPEED_MULT;
 }
+
+#pragma pop
 
 // Each missing anim's `m_nSwimState = SWIM_IDLE` is the else of a test for the anim: written as Android's `if (pAnim ==
 // NULL)`, cl stores the register it has just tested (`mov [edi + 0Ah], ax`) and the six stores don't merge.

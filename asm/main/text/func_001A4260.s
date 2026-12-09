@@ -518,7 +518,7 @@ glabel func_001A4260
     /* A4AF4 001A4974 87100046 */  neg.s      $f2, $f2
   .L001A4978:
     /* A4AF8 001A4978 708481C7 */  lwc1       $f1, %gp_rel(D_00663660)($gp)
-    /* A4AFC 001A497C 949F80C7 */  lwc1       $f0, %gp_rel(D_00665184)($gp)
+    /* A4AFC 001A497C 949F80C7 */  lwc1       $f0, %gp_rel(WiderTargetAngleCone)($gp)
     /* A4B00 001A4980 02080046 */  mul.s      $f0, $f1, $f0
     /* A4B04 001A4984 34100046 */  c.lt.s     $f2, $f0
     /* A4B08 001A4988 82000045 */  bc1f       .L001A4B94
@@ -662,7 +662,7 @@ glabel func_001A4260
     /* A4D00 001A4B80 5401A627 */  addiu      $a2, $sp, 0x154
     /* A4D04 001A4B84 5801A727 */  addiu      $a3, $sp, 0x158
     /* A4D08 001A4B88 46B30046 */  mov.s      $f13, $f22
-    /* A4D0C 001A4B8C 4895060C */  jal        func_001A5520
+    /* A4D0C 001A4B8C 4895060C */  jal        EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb
     /* A4D10 001A4B90 2D400000 */   daddu     $t0, $zero, $zero
   .L001A4B94:
     /* A4D14 001A4B94 2D104002 */  daddu      $v0, $s2, $zero
@@ -725,7 +725,7 @@ glabel func_001A4260
     /* A4DE0 001A4C60 5401A627 */  addiu      $a2, $sp, 0x154
     /* A4DE4 001A4C64 5801A727 */  addiu      $a3, $sp, 0x158
     /* A4DE8 001A4C68 01000824 */  addiu      $t0, $zero, 0x1
-    /* A4DEC 001A4C6C 4895060C */  jal        func_001A5520
+    /* A4DEC 001A4C6C 4895060C */  jal        EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb
     /* A4DF0 001A4C70 46B30046 */   mov.s     $f13, $f22
   .L001A4C74:
     /* A4DF4 001A4C74 2D104002 */  daddu      $v0, $s2, $zero
@@ -792,7 +792,7 @@ glabel func_001A4260
     /* A4ED0 001A4D50 5401A627 */  addiu      $a2, $sp, 0x154
     /* A4ED4 001A4D54 5801A727 */  addiu      $a3, $sp, 0x158
     /* A4ED8 001A4D58 01000824 */  addiu      $t0, $zero, 0x1
-    /* A4EDC 001A4D5C 4895060C */  jal        func_001A5520
+    /* A4EDC 001A4D5C 4895060C */  jal        EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb
     /* A4EE0 001A4D60 46B30046 */   mov.s     $f13, $f22
   .L001A4D64:
     /* A4EE4 001A4D64 2D104002 */  daddu      $v0, $s2, $zero

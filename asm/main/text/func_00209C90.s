@@ -1246,7 +1246,7 @@ glabel func_00209C90
   .L0020AE98:
     /* 10B018 0020AE98 2D202002 */  daddu      $a0, $s1, $zero
   .L0020AE9C:
-    /* 10B01C 0020AE9C 182D090C */  jal        func_0024B460
+    /* 10B01C 0020AE9C 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* 10B020 0020AEA0 2D280000 */   daddu     $a1, $zero, $zero
     /* 10B024 0020AEA4 3C140200 */  dsll32     $v0, $v0, 16
     /* 10B028 0020AEA8 2D202002 */  daddu      $a0, $s1, $zero
@@ -1254,7 +1254,7 @@ glabel func_00209C90
     /* 10B030 0020AEB0 2D280000 */  daddu      $a1, $zero, $zero
     /* 10B034 0020AEB4 23100200 */  negu       $v0, $v0
     /* 10B038 0020AEB8 00008244 */  mtc1       $v0, $f0
-    /* 10B03C 0020AEBC 402D090C */  jal        func_0024B500
+    /* 10B03C 0020AEBC 402D090C */  jal        AimWeaponUpDown__4CPadFP4CPed
     /* 10B040 0020AEC0 E0078046 */   cvt.s.w   $f31, $f0
     /* 10B044 0020AEC4 B40080C6 */  lwc1       $f0, 0xB4($s4)
     /* 10B048 0020AEC8 22004386 */  lh         $v1, 0x22($s2)

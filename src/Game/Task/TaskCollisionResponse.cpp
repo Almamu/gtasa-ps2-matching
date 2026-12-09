@@ -980,9 +980,11 @@ CTask *CTaskComplexWalkRoundCar::ControlSubTask(CPed *pPed)
     CTaskTypes::eTaskType newTaskType = CTaskTypes::TASK_NONE;
 
     bool bIsPlayerToQuit = false;
-    if (pPed->IsPlayer() && m_pVehicle && m_iEnterCarStartTime != -1)
+    if (pPed->IsPlayer() && m_pVehicle)
     {
-        if (CCarEnterExit::IsPlayerToQuitCarEnter(*pPed, *m_pVehicle, m_iEnterCarStartTime, m_pSubTask) &&
+        // read once on the PS2: the test and the call share its register (a2, 0x447F04)
+        const int iStartTime = m_iEnterCarStartTime;
+        if (iStartTime != -1 && CCarEnterExit::IsPlayerToQuitCarEnter(*pPed, *m_pVehicle, iStartTime, m_pSubTask) &&
             CTaskTypes::TASK_COMPLEX_FOLLOW_POINT_ROUTE == m_pSubTask->GetTaskType())
         {
             bIsPlayerToQuit = true;
@@ -1660,10 +1662,11 @@ CTask *CTaskComplexWalkRoundObject::CreateFirstSubTask(CPed *pPed)
 
 CTask *CTaskComplexWalkRoundObject::CreateRouteTask(const CPed *pPed) const
 {
-    if (m_pPointRoute->GetSize())
-        return new CTaskComplexFollowPointRoute(m_iMoveState, *m_pPointRoute, 0,
-                                                CTaskComplexFollowPointRoute::ms_fTargetRadius, 0.0f, true, false, false);
-    return NULL;
+    // the empty route's return first on the PS2 (0x44AD00)
+    if (m_pPointRoute->GetSize() == 0)
+        return NULL;
+    return new CTaskComplexFollowPointRoute(m_iMoveState, *m_pPointRoute, 0,
+                                            CTaskComplexFollowPointRoute::ms_fTargetRadius, 0.0f, true, false, false);
 }
 
 float CTaskComplexWalkRoundObject::ComputeRoute(CPed *pPed)
@@ -1716,12 +1719,13 @@ CTask *CTaskComplexWalkRoundObject::CreateSubTask(const int iSubTaskType, const 
         pSubTask = CreateRouteTask(pPed);
         break;
 
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-        pSubTask = new CTaskSimpleStandStill(WALK_ROUND_OBJECT_STAND_STILL_TIME, false, false, 8.0f);
-        break;
-
+    // TASK_FINISHED before the stand still on the PS2, which compares 203, 1302, then 905 (0x44ACC4)
     case CTaskTypes::TASK_FINISHED:
         pSubTask = NULL;
+        break;
+
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+        pSubTask = new CTaskSimpleStandStill(WALK_ROUND_OBJECT_STAND_STILL_TIME, false, false, 8.0f);
         break;
     }
     return pSubTask;
@@ -1883,11 +1887,13 @@ CTask *CTaskComplexDiveFromAttachedEntityAndGetUp::CreateFirstSubTask(CPed *pPed
                 float ds[WALK_ROUND_NUM_BOX_SIDES];
                 CPedGeometryAnalyser::ComputeEntityBoundingBoxPlanes(pPed->GetPosition().z, *pPed->m_pAttachToEntity,
                                                                      normals, ds);
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
-                // DWARF locals fDistLeft and fDistRight at lines 2686 and 2687 (`const float
-                // fDistLeft = ABS(...);`, the if's row 2688:11); declared there they are 151 bytes off at +1a
-                if (CMaths::Abs(DotProduct(normals[ENTITY_SIDE_LEFT], pPed->GetPosition()) + ds[ENTITY_SIDE_LEFT]) <
-                    CMaths::Abs(DotProduct(normals[ENTITY_SIDE_RIGHT], pPed->GetPosition()) + ds[ENTITY_SIDE_RIGHT]))
+                // DWARF locals fDistLeft and fDistRight at lines 2686 and 2687 (the if's row 2688:11). The PS2 takes
+                // both sums before either abs.s (0x44B2A8), so the locals hold the signed distances here
+                const float fDistLeft =
+                    DotProduct(normals[ENTITY_SIDE_LEFT], pPed->GetPosition()) + ds[ENTITY_SIDE_LEFT];
+                const float fDistRight =
+                    DotProduct(normals[ENTITY_SIDE_RIGHT], pPed->GetPosition()) + ds[ENTITY_SIDE_RIGHT];
+                if (CMaths::Abs(fDistLeft) < CMaths::Abs(fDistRight))
                     m_vDiveDir = dirs[ENTITY_SIDE_LEFT];
                 else
                     m_vDiveDir = dirs[ENTITY_SIDE_RIGHT];

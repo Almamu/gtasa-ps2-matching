@@ -270,7 +270,7 @@ def copy_name(sym: str, addr: int) -> str:
 def unit_constants(unit: dict) -> dict[str, int]:
     """the unit's constants by address, their copies (tools/auto-match.py's `copies`: function -> constants the game
     has a second copy of for it) included"""
-    copies = {copy_name(s, a): a for syms in (unit.get("copies") or {}).values() for s, a in syms.items()}
+    copies = {copy_name(s.split(":")[0], a): a for syms in (unit.get("copies") or {}).values() for s, a in syms.items()}
     return {**(unit.get("constants") or {}), **copies}
 
 
@@ -385,12 +385,18 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     addrs = symbol_addresses(t)
     # constants the game has a second copy of for one function (two copies of a float the compiler pools into
     # one): a copy of the constant in a section of its own, which that function's relocations go to
-    copies = [(s, f, a) for f, syms in (unit.get("copies") or {}).items() for s, a in syms.items()
-              if s in sections and f in sections]
+    # (a key constant:function:offset is one load's copy: the same literal loaded from two addresses in a function,
+    # or in a static function it calls)
+    copies = []
+    for f, syms in (unit.get("copies") or {}).items():
+        for key, a in syms.items():
+            s, fn, off = (key.split(":") + [f, None])[:3] if ":" in key else (key, f, None)
+            if s in sections and fn in sections:
+                copies.append((s, fn, a, None if off is None else int(off, 16)))
     if copies:
         data = mwobj.data_symbols(obj)
         args = []
-        for n, (s, a) in enumerate(sorted({(s, a) for s, _, a in copies})):
+        for n, (s, a) in enumerate(sorted({(s, a) for s, _, a, _ in copies})):
             blob = obj.with_name(f"{obj.name}.copy{n}.bin")
             blob.write_bytes(data[s][2])
             section = f"{sections[s]}.copy{n}"
@@ -399,8 +405,8 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
                      "--add-symbol", f"{copy_name(s, a)}={section}:0,global,object"]
             sections[copy_name(s, a)] = section
         run([PREFIX + "objcopy", *args, str(obj)])
-        for s, f, a in copies:
-            mwobj.retarget(obj, s, copy_name(s, a), sections[f])
+        for s, f, a, off in sorted(copies, key=lambda c: c[3] is None):  # one load's before a function's
+            mwobj.retarget(obj, s, copy_name(s, a), sections[f], off)
     constants = unit_constants(unit)
     # the asm file a constant replaces named it D_XXXXXXXX (or as config/symbol_addrs*.txt says), which code still
     # in asm refers to: the unit's object gets that name for it too

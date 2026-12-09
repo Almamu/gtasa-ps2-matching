@@ -1225,7 +1225,7 @@ int CPedAcquaintanceScanner::ScanAcquaintanceTypes(const CPed &ped, const int iA
                 {
                     const bool bAdded = AddAcquaintanceEvent(ped, iAcquaintancePedScanType, pAcquaintancePed);
                     // a double 0 on PC
-                    if (iAcquaintancePedScanType == ACQUAINTANCE_TYPE_PED_HATE && fLightLevel < 0.0)
+                    if (iAcquaintancePedScanType == ACQUAINTANCE_TYPE_PED_HATE && fLightLevel < 0.0f)
                         m_timer.Set(CTimer::GetTimeInMilliseconds(), ms_iAcquaintanceLatencyPeriodMaybe);
                     else
                         m_timer.Set(CTimer::GetTimeInMilliseconds(), ms_iAcquaintanceLatencyPeriodDefinite);
@@ -1848,8 +1848,12 @@ void CDecisionMakerTypes::MakeDecision(const CPed &ped, const int iEventType, co
                                        const bool bUseInGroupDecisionMaker, int16 &iTaskType,
                                        int16 &iFacialTaskType) const
 {
-    int iDecisionMakerType = bUseInGroupDecisionMaker ? ped.GetPedIntelligence()->GetPedDecisionMakerTypeInGroup()
-                                                      : ped.GetPedIntelligence()->GetPedDecisionMakerType();
+    // an if/else on the PS2, where a ?: gives the type and the index each other's registers (t7, t6: 0x47D574)
+    int iDecisionMakerType;
+    if (bUseInGroupDecisionMaker)
+        iDecisionMakerType = ped.GetPedIntelligence()->GetPedDecisionMakerTypeInGroup();
+    else
+        iDecisionMakerType = ped.GetPedIntelligence()->GetPedDecisionMakerType();
 
     const int index = m_eventIndices[iEventType];
 
@@ -2850,11 +2854,11 @@ float CPedIntelligence::CanSeeEntityWithLights(const CEntity *pTargetEnt, bool b
     float fDist = (pTargetEnt->GetPosition() - m_pPed->GetPosition()).Magnitude() - 0.7f;
 
     fLightLevel = fLightLevel * fLightLevel - LIGHT_AI_LEVEL_MAX * LIGHT_AI_LEVEL_MAX * (fDist / LIGHT_AI_SCALE_RANGE);
-    if (fLightLevel > 0.0)
+    if (fLightLevel > 0.0f)
         return fLightLevel;
 
     fLightLevel = fLightLevel * fLightLevel - LIGHT_AI_LEVEL_MAX * LIGHT_AI_LEVEL_MAX * (fDist / LIGHT_AI_SCALE_RANGE2);
-    if (fLightLevel > 0.0)
+    if (fLightLevel > 0.0f)
         return fLightLevel * -1.0f;
 
     return 0.0f;

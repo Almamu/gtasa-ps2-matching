@@ -773,13 +773,13 @@ glabel func_00207ED0
     /* 108B74 002089F4 34080046 */  c.lt.s     $f1, $f0
     /* 108B78 002089F8 0D000145 */  bc1t       .L00208A30
     /* 108B7C 002089FC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 108B80 00208A00 182D090C */  jal        func_0024B460
+    /* 108B80 00208A00 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* 108B84 00208A04 2D288002 */   daddu     $a1, $s4, $zero
     /* 108B88 00208A08 3C140200 */  dsll32     $v0, $v0, 16
     /* 108B8C 00208A0C 3F140200 */  dsra32     $v0, $v0, 16
     /* 108B90 00208A10 07004014 */  bnez       $v0, .L00208A30
     /* 108B94 00208A14 2D206002 */   daddu     $a0, $s3, $zero
-    /* 108B98 00208A18 402D090C */  jal        func_0024B500
+    /* 108B98 00208A18 402D090C */  jal        AimWeaponUpDown__4CPadFP4CPed
     /* 108B9C 00208A1C 2D288002 */   daddu     $a1, $s4, $zero
     /* 108BA0 00208A20 3C140200 */  dsll32     $v0, $v0, 16
     /* 108BA4 00208A24 3F140200 */  dsra32     $v0, $v0, 16
@@ -1235,7 +1235,7 @@ glabel func_00207ED0
   .L00209084:
     /* 109204 00209084 2D206002 */  daddu      $a0, $s3, $zero
   .L00209088:
-    /* 109208 00209088 182D090C */  jal        func_0024B460
+    /* 109208 00209088 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* 10920C 0020908C 2D288002 */   daddu     $a1, $s4, $zero
     /* 109210 00209090 3C140200 */  dsll32     $v0, $v0, 16
     /* 109214 00209094 2D206002 */  daddu      $a0, $s3, $zero
@@ -1245,7 +1245,7 @@ glabel func_00207ED0
     /* 109224 002090A4 00008244 */  mtc1       $v0, $f0
     /* 109228 002090A8 00000000 */  nop
     /* 10922C 002090AC 20008046 */  cvt.s.w    $f0, $f0
-    /* 109230 002090B0 402D090C */  jal        func_0024B500
+    /* 109230 002090B0 402D090C */  jal        AimWeaponUpDown__4CPadFP4CPed
     /* 109234 002090B4 8C02A0E7 */   swc1      $f0, 0x28C($sp)
     /* 109238 002090B8 00008244 */  mtc1       $v0, $f0
     /* 10923C 002090BC 00000000 */  nop
@@ -1487,7 +1487,7 @@ glabel func_00207ED0
     /* 1095C4 00209444 AC000626 */  addiu      $a2, $s0, 0xAC
     /* 1095C8 00209448 BC000726 */  addiu      $a3, $s0, 0xBC
     /* 1095CC 0020944C 8802A827 */  addiu      $t0, $sp, 0x288
-    /* 1095D0 00209450 3C98100C */  jal        func_004260F0
+    /* 1095D0 00209450 3C98100C */  jal        GetCameraStickModifier__20CTaskComplexEnterCarFP4CPedfRfRfRfRf
     /* 1095D4 00209454 8C02A927 */   addiu     $t1, $sp, 0x28C
   .L00209458:
     /* 1095D8 00209458 00111200 */  sll        $v0, $s2, 4
@@ -1801,7 +1801,7 @@ glabel func_00207ED0
     /* 109A68 002098E8 23004010 */  beqz       $v0, .L00209978
     /* 109A6C 002098EC 00000000 */   nop
     /* 109A70 002098F0 2D206002 */  daddu      $a0, $s3, $zero
-    /* 109A74 002098F4 182D090C */  jal        func_0024B460
+    /* 109A74 002098F4 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* 109A78 002098F8 2D280000 */   daddu     $a1, $zero, $zero
     /* 109A7C 002098FC 1E004010 */  beqz       $v0, .L00209978
     /* 109A80 00209900 00000000 */   nop

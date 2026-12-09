@@ -231,7 +231,7 @@ glabel SetRealMoveAnim__10CPlayerPedFv
   .L001A24D8:
     /* A2658 001A24D8 2D204000 */  daddu      $a0, $v0, $zero
   .L001A24DC:
-    /* A265C 001A24DC 182D090C */  jal        func_0024B460
+    /* A265C 001A24DC 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* A2660 001A24E0 2D280000 */   daddu     $a1, $zero, $zero
     /* A2664 001A24E4 A3004010 */  beqz       $v0, .L001A2774
     /* A2668 001A24E8 00000000 */   nop
@@ -269,7 +269,7 @@ glabel SetRealMoveAnim__10CPlayerPedFv
   .L001A2560:
     /* A26E0 001A2560 2D204000 */  daddu      $a0, $v0, $zero
   .L001A2564:
-    /* A26E4 001A2564 182D090C */  jal        func_0024B460
+    /* A26E4 001A2564 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* A26E8 001A2568 2D280000 */   daddu     $a1, $zero, $zero
     /* A26EC 001A256C 00008244 */  mtc1       $v0, $f0
     /* A26F0 001A2570 00088044 */  mtc1       $zero, $f1
@@ -324,7 +324,7 @@ glabel SetRealMoveAnim__10CPlayerPedFv
   .L001A2624:
     /* A27A4 001A2624 2D204000 */  daddu      $a0, $v0, $zero
   .L001A2628:
-    /* A27A8 001A2628 182D090C */  jal        func_0024B460
+    /* A27A8 001A2628 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* A27AC 001A262C 2D280000 */   daddu     $a1, $zero, $zero
     /* A27B0 001A2630 00008244 */  mtc1       $v0, $f0
     /* A27B4 001A2634 0043033C */  lui        $v1, (0x43000000 >> 16)
@@ -385,7 +385,7 @@ glabel SetRealMoveAnim__10CPlayerPedFv
   .L001A26FC:
     /* A287C 001A26FC 2D204000 */  daddu      $a0, $v0, $zero
   .L001A2700:
-    /* A2880 001A2700 182D090C */  jal        func_0024B460
+    /* A2880 001A2700 182D090C */  jal        AimWeaponLeftRight__4CPadFP4CPed
     /* A2884 001A2704 2D280000 */   daddu     $a1, $zero, $zero
     /* A2888 001A2708 00088244 */  mtc1       $v0, $f1
     /* A288C 001A270C 0043033C */  lui        $v1, (0x43000000 >> 16)

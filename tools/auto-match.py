@@ -192,6 +192,7 @@ class Game:
         funcs = funcs or {}
         self.why = ''
         seen = set() if seen is None else seen
+        self.reached = seen  # the static functions it calls, in turn (theirs placed with its constants)
         out, consts = {}, {}
         for n, (i, kind, sym) in enumerate(relocs):
             local = sym.startswith("@") or binding.get(sym) == "l"
@@ -222,6 +223,11 @@ class Game:
             value &= 0xFFFFFFFF
             target = consts if local else out
             if target.get(sym, value) != value:
+                # the same literal loaded from two addresses in one function (the game kept two copies): this load
+                # gets a copy of its own (`copies:`, keyed constant:function:offset)
+                if local and sym.startswith("@") and kind in ("R_MIPS_LITERAL", "R_MIPS_GPREL16") and name:
+                    consts[f"{sym}:{name}:{4 * i:x}"] = value
+                    continue
                 self.why = f'{sym}: used at two addresses'
                 return None
             target[sym] = value
@@ -246,7 +252,8 @@ class Game:
             if ((full + 0x8000) >> 16) & 0xFFFF != self.word(addr + 4 * i) & 0xFFFF:
                 self.why = f'{sym}: a %hi at +0x{4 * i:x} for another address'
                 return None
-        for sym, value in list(consts.items()):
+        for key, value in list(consts.items()):
+            sym = key.split(":")[0]
             if sym in data_syms:
                 _, section, body, size = data_syms[sym]
                 known = {name: addr, **out, **consts}
@@ -394,7 +401,7 @@ def main() -> None:
                     skip("uses a constant or static function that doesn't fit", src, name, game.why)
                     continue
                 refs, consts = result
-                resolved.append((name, addr, refs, consts))
+                resolved.append((name, addr, refs, consts, set(game.reached)))
             found = resolved
             if best is None or len(found) > len(best[1]):
                 best = (flags, found, set(funcs))
@@ -403,20 +410,20 @@ def main() -> None:
         # a file that compiles always gets its unit refreshed, even when nothing matches any more
         flags, found, defined = best
         accepted, constants, shared, copies, borrows = [], {}, {}, {}, {}
-        for name, addr, refs, consts in found:
+        for name, addr, refs, consts, statics in found:
             # the file's constants have one address each, but the game can have a second copy of an anonymous one
             # (a float the compiler pools into one) for a function: tools/build.py gives that function a copy of
             # its own (`copies`). Not a constant another file places, nor two constants at one address
             mine = {**constants, **shared}
             const_addrs = {a: c for c, a in mine.items()}
-            const_addrs.update({a: c for m in copies.values() for c, a in m.items()})
-            second = {c: a for c, a in consts.items() if mine.get(c, a) != a}
+            const_addrs.update({a: c.split(":")[0] for m in copies.values() for c, a in m.items()})
+            second = {c: a for c, a in consts.items() if ":" in c or mine.get(c, a) != a}
             # (or the function's copy is a literal another file places: it refers to that file's)
             lent = {c: a for c, a in second.items() if const_owner.get(a, src) != src}
             second = {c: a for c, a in second.items() if c not in lent}
-            if any(const_addrs.get(a, c) != c for c, a in consts.items() if c not in lent) or \
+            if any(const_addrs.get(a, c.split(":")[0]) != c.split(":")[0] for c, a in consts.items() if c not in lent) or \
                     any(not c.startswith("@") for c, a in second.items()) or \
-                    any(not c.startswith("@") or TEXT[0] <= a < TEXT[1] for c, a in lent.items()):
+                    any(not c.startswith("@") or ":" in c or TEXT[0] <= a < TEXT[1] for c, a in lent.items()):
                 skip("a constant another function of the file has elsewhere", src, name,
                      ", ".join(f"{c} 0x{a:08X} (0x{mine.get(c, 0):08X}; {const_addrs.get(a, c)}, {const_owner.get(a, src)})"
                                for c, a in consts.items() if c in mine or a in const_addrs))
@@ -479,6 +486,9 @@ def main() -> None:
             shared.update(borrowed)
             if second:
                 copies[name] = second
+                # the static functions it calls use the same copies (their constants resolved with its own)
+                for st in statics:
+                    copies.setdefault(st, {}).update({c: a for c, a in second.items() if ":" not in c})
             if lent:
                 borrows[name] = lent
         unit_matches[src] = (flags, accepted, defined, constants, shared, copies, borrows)

@@ -275,13 +275,15 @@ void CPopCycle::UpdatePercentages()
     case POPCYCLE_ZONE_RESIDENTIAL_AVERAGE:
         m_fPercCops = CMaths::Max(m_fPercCops, 0.05f);
         break;
-    case POPCYCLE_ZONE_BEACH:
+    // the PS2 tests the cases from the last one up: BEACH before GOLF_CLUB (0x4F41A4)
     case POPCYCLE_ZONE_GOLF_CLUB:
+    case POPCYCLE_ZONE_BEACH:
         m_fPercCops = 0.0f;
         break;
     }
 
-    float TotalPercSoFar = m_fPercCops + m_fPercGangs + m_fPercDealers;
+    // summed from the dealers on the PS2 (0x4F425C)
+    float TotalPercSoFar = m_fPercDealers + m_fPercGangs + m_fPercCops;
 
     if (TotalPercSoFar > 1.0f)
     {
@@ -295,7 +297,8 @@ void CPopCycle::UpdatePercentages()
         m_fPercOther = 1.0f - m_fPercDealers - m_fPercGangs - m_fPercCops;
     }
 
-    float LocalPercDealers, LocalPercGangs, LocalPercCops, LocalPercOther_Peds, LocalPercOther_Cars;
+    // Other_Cars before Other_Peds: the PS2 keeps them in $f21 and $f20 (0x4F433C, 0x4F4360)
+    float LocalPercDealers, LocalPercGangs, LocalPercCops, LocalPercOther_Cars, LocalPercOther_Peds;
 
     LocalPercDealers = m_fPercDealers * GetCurrentPercDealers() * 0.01f;
     LocalPercGangs = m_fPercGangs * GetCurrentPercGangs() * 0.01f;
@@ -458,7 +461,8 @@ Int32 CPopCycle::GetCurrentPercOther_Peds()
     Int32 Result = m_nPercOther[m_nCurrentTimeIndex][m_nCurrentTimeOfWeek][m_nCurrentZoneType];
 
     const float fMinWeatherMultiplier = 0.2f;
-    float fWeatherMultiplier = 1.0f - (1.0f - fMinWeatherMultiplier) * CMaths::Sqrt(CWeather::Rain);
+    // the PS2 adds the negated slope (-0.8f times the root, plus 1.0f: 0x4F4B64)
+    float fWeatherMultiplier = 1.0f + (fMinWeatherMultiplier - 1.0f) * CMaths::Sqrt(CWeather::Rain);
 
     if (CTheScripts::IsPlayerOnAMission())
     {
@@ -477,9 +481,7 @@ Int32 CPopCycle::GetCurrentPercOther_Peds()
     if (CDarkel::FrenzyOnGoing())
         fWeatherMultiplier = 1.0f;
 
-    Result = Result * fWeatherMultiplier;
-
-    return Result;
+    return Result * fWeatherMultiplier;
 }
 
 Int32 CPopCycle::GetCurrentPercOther_Cars()

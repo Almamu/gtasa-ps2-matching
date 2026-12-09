@@ -16,7 +16,7 @@ dlabel __vt__25CTaskSimpleAchieveHeading
     /* 561748 006615C8 C0E34500 */ .word func_0045E3C0
     /* 56174C 006615CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561750 006615D0 30044500 */ .word MakeAbortable__25CTaskSimpleAchieveHeadingFP4CPediPC6CEvent
-    /* 561754 006615D4 D0064500 */ .word func_004506D0
+    /* 561754 006615D4 D0064500 */ .word ProcessPed__25CTaskSimpleAchieveHeadingFP4CPed
     /* 561758 006615D8 B0FA1F00 */ .word func_001FFAB0
     /* 56175C 006615DC 00000000 */ .word 0x00000000
 enddlabel __vt__25CTaskSimpleAchieveHeading

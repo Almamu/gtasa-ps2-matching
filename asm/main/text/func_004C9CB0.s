@@ -60,15 +60,15 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3C9EE4 004C9D64 8500123C */  lui        $s2, %hi(ms_ClimbColModel__16CTaskSimpleClimb)
     /* 3C9EE8 004C9D68 04004010 */  beqz       $v0, .L004C9D7C
     /* 3C9EEC 004C9D6C 707B5226 */   addiu     $s2, $s2, %lo(ms_ClimbColModel__16CTaskSimpleClimb)
-    /* 3C9EF0 004C9D70 8500123C */  lui        $s2, %hi(D_00857BA0)
+    /* 3C9EF0 004C9D70 8500123C */  lui        $s2, %hi(ms_StandupColModel__16CTaskSimpleClimb)
     /* 3C9EF4 004C9D74 06000010 */  b          .L004C9D90
-    /* 3C9EF8 004C9D78 A07B5226 */   addiu     $s2, $s2, %lo(D_00857BA0)
+    /* 3C9EF8 004C9D78 A07B5226 */   addiu     $s2, $s2, %lo(ms_StandupColModel__16CTaskSimpleClimb)
   .L004C9D7C:
     /* 3C9EFC 004C9D7C F900A293 */  lbu        $v0, 0xF9($sp)
     /* 3C9F00 004C9D80 03004010 */  beqz       $v0, .L004C9D90
     /* 3C9F04 004C9D84 00000000 */   nop
-    /* 3C9F08 004C9D88 8500123C */  lui        $s2, %hi(D_00857BD0)
-    /* 3C9F0C 004C9D8C D07B5226 */  addiu      $s2, $s2, %lo(D_00857BD0)
+    /* 3C9F08 004C9D88 8500123C */  lui        $s2, %hi(ms_VaultColModel__16CTaskSimpleClimb)
+    /* 3C9F0C 004C9D8C D07B5226 */  addiu      $s2, $s2, %lo(ms_VaultColModel__16CTaskSimpleClimb)
   .L004C9D90:
     /* 3C9F10 004C9D90 1400858E */  lw         $a1, 0x14($s4)
     /* 3C9F14 004C9D94 18004626 */  addiu      $a2, $s2, 0x18
@@ -531,10 +531,10 @@ glabel ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbb
     /* 3CA5D4 004CA454 B000A2AF */   sw        $v0, 0xB0($sp)
     /* 3CA5D8 004CA458 B000A68F */  lw         $a2, 0xB0($sp)
     /* 3CA5DC 004CA45C 8500043C */  lui        $a0, %hi(D_00857C30)
-    /* 3CA5E0 004CA460 8500053C */  lui        $a1, %hi(D_00857C00)
+    /* 3CA5E0 004CA460 8500053C */  lui        $a1, %hi(ms_FindEdgeColModel__16CTaskSimpleClimb)
     /* 3CA5E4 004CA464 7200083C */  lui        $t0, %hi(m_aTempColPts__6CWorld)
     /* 3CA5E8 004CA468 307C8424 */  addiu      $a0, $a0, %lo(D_00857C30)
-    /* 3CA5EC 004CA46C 007CA524 */  addiu      $a1, $a1, %lo(D_00857C00)
+    /* 3CA5EC 004CA46C 007CA524 */  addiu      $a1, $a1, %lo(ms_FindEdgeColModel__16CTaskSimpleClimb)
     /* 3CA5F0 004CA470 2D384000 */  daddu      $a3, $v0, $zero
     /* 3CA5F4 004CA474 80760825 */  addiu      $t0, $t0, %lo(m_aTempColPts__6CWorld)
     /* 3CA5F8 004CA478 2D480000 */  daddu      $t1, $zero, $zero
