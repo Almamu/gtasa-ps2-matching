@@ -18,7 +18,7 @@ dlabel __vt__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOf
     /* 55F170 0065EFF0 20794100 */ .word MakeAbortable__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP4CPediPC6CEvent
     /* 55F174 0065EFF4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F178 0065EFF8 A0794100 */ .word CreateNextSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP4CPed
-    /* 55F17C 0065EFFC B07C4100 */ .word func_00417CB0
+    /* 55F17C 0065EFFC B07C4100 */ .word CreateFirstSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP4CPed
     /* 55F180 0065F000 707E4100 */ .word ControlSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP4CPed
     /* 55F184 0065F004 00000000 */ .word 0x00000000
     /* 55F188 0065F008 00000000 */ .word 0x00000000

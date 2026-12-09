@@ -313,7 +313,7 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::ControlSubTask(CPed *pPed)
     CTask *pReturnTask = NULL;
     CVector vNewTarget, vDiff;
     if (!m_pTargetVehicle)
-        return NULL;
+        return pReturnTask;  // the variable on the PS2 (0x434E58)
     if (pPed->GetPedType() != PEDTYPE_COP && m_pTargetVehicle->pDriver && m_pTargetVehicle->pDriver->IsPlayer() &&
         m_pTargetVehicle->pDriver->GetPedState() == PED_ARRESTED)
         return CreateSubTask(CTaskTypes::TASK_SIMPLE_STAND_STILL, pPed);
@@ -416,10 +416,11 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::ControlSubTask(CPed *pPed)
         }
         pPed->m_nPedFlags.bPushOtherPeds = true;
         break;
-    case CTaskTypes::TASK_SIMPLE_PAUSE:
+    // this order on the PS2 (compared from the last up: 0x434ECC)
     case CTaskTypes::TASK_SIMPLE_STAND_STILL:
     case CTaskTypes::TASK_SIMPLE_CAR_WAIT_FOR_DOOR_NOT_TO_BE_IN_USE:
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_NEAR_CAR_DOOR_UNTIL_DOOR_NOT_IN_USE:
+    case CTaskTypes::TASK_SIMPLE_PAUSE:
         if (m_iTargetDoor)
             m_vTarget = CCarEnterExit::GetPositionToOpenCarDoor(*m_pTargetVehicle, m_iTargetDoor);
         pReturnTask = m_pSubTask;
@@ -499,9 +500,8 @@ void CTaskSimpleCarAlign::FixHeading(CPed *pPed)
         {
             // PC calls GetForward for vPed and drops the result, then calls it again for alpha (Android dots vPed)
             CVector vPed = pPed->GetForward();
-            const float alpha = DotProduct(vCar, pPed->GetForward());
-            CVector APrime = vCar;
-            APrime *= alpha;
+            const float alpha = DotProduct(pPed->GetForward(), vCar);
+            CVector APrime = vCar * alpha;
             CVector B;
             B.FromSubtract(pPed->GetForward(), APrime);
             CVector vForward;

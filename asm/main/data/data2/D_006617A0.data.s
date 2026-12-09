@@ -17,9 +17,9 @@ dlabel __vt__21CTaskComplexArrestPed
     /* 56193C 006617BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561940 006617C0 00B34600 */ .word MakeAbortable__21CTaskComplexArrestPedFP4CPediPC6CEvent
     /* 561944 006617C4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 561948 006617C8 20B34600 */ .word func_0046B320
+    /* 561948 006617C8 20B34600 */ .word CreateNextSubTask__21CTaskComplexArrestPedFP4CPed
     /* 56194C 006617CC 30BB4600 */ .word CreateFirstSubTask__21CTaskComplexArrestPedFP4CPed
-    /* 561950 006617D0 30C04600 */ .word func_0046C030
+    /* 561950 006617D0 30C04600 */ .word ControlSubTask__21CTaskComplexArrestPedFP4CPed
     /* 561954 006617D4 00000000 */ .word 0x00000000
     /* 561958 006617D8 00000000 */ .word 0x00000000
     /* 56195C 006617DC 00000000 */ .word 0x00000000

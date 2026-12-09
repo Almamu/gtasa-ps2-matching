@@ -17,10 +17,10 @@ dlabel __vt__26CTaskComplexDragPedFromCar
     /* 5603EC 0066026C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5603F0 00660270 40674200 */ .word MakeAbortable__20CTaskComplexEnterCarFP4CPediPC6CEvent
     /* 5603F4 00660274 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 5603F8 00660278 10774200 */ .word func_00427710
+    /* 5603F8 00660278 10774200 */ .word CreateNextSubTask__20CTaskComplexEnterCarFP4CPed
     /* 5603FC 0066027C F0A14200 */ .word CreateFirstSubTask__26CTaskComplexDragPedFromCarFP4CPed
     /* 560400 00660280 A0A34200 */ .word ControlSubTask__26CTaskComplexDragPedFromCarFP4CPed
-    /* 560404 00660284 808E4200 */ .word func_00428E80
+    /* 560404 00660284 808E4200 */ .word CreateNextSubTask_AfterSimpleCarAlign__20CTaskComplexEnterCarFP4CPed
     /* 560408 00660288 00000000 */ .word 0x00000000
     /* 56040C 0066028C 00000000 */ .word 0x00000000
 enddlabel __vt__26CTaskComplexDragPedFromCar

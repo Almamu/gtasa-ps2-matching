@@ -16,7 +16,7 @@ dlabel __vt__15CTaskSimpleDead
     /* 55FBE8 0065FA68 E0574200 */ .word GetTaskType__15CTaskSimpleDeadCFv
     /* 55FBEC 0065FA6C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FBF0 0065FA70 F0574200 */ .word MakeAbortable__15CTaskSimpleDeadFP4CPediPC6CEvent
-    /* 55FBF4 0065FA74 60AC4100 */ .word func_0041AC60
+    /* 55FBF4 0065FA74 60AC4100 */ .word ProcessPed__15CTaskSimpleDeadFP4CPed
     /* 55FBF8 0065FA78 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55FBFC 0065FA7C 00000000 */ .word 0x00000000
 enddlabel __vt__15CTaskSimpleDead

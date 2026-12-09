@@ -18,7 +18,9 @@ public:
         m_bIsStopped = false;
     }
     CTaskTimer(const int, const int);
-    void Set(const int iStartTime, const int iDuration)
+    // not const on the PS2: with const parameters a member passed as the duration is read again after its test, where
+    // the game reuses the test's register (CTaskComplexSeekEntity::CreateFirstSubTask 0x3BEABC, SitInChair 0x4B3414)
+    void Set(int iStartTime, int iDuration)
     {
         m_iStartTime = iStartTime;
         m_iDuration = iDuration;

@@ -205,8 +205,6 @@ bool CTaskSimpleGoToPoint::MakeAbortable(CPed *pPed, const int iPriority, const 
     return false;
 }
 
-const float CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac = 0.5f;
-
 bool CTaskSimpleGoToPoint::ProcessPed(CPed *pPed)
 {
     pPed->m_ik.SetFlag(PEDIK_SLOPE_PITCH);
@@ -427,7 +425,7 @@ CTaskComplexGoToPointAndStandStill::CTaskComplexGoToPointAndStandStill(const int
     if (m_bStopExactly)
     {
         m_bMustOverShootTarget = false;
-        if (iMoveState > PEDMOVE_WALK)
+        if (m_iMoveState > PEDMOVE_WALK)  // the member on the PS2 (0x450944)
             m_fTargetRadius = 1.0f > m_fTargetRadius ? 1.0f : m_fTargetRadius;
         else
             m_fTargetRadius = 0.5f > m_fTargetRadius ? 0.5f : m_fTargetRadius;
@@ -1201,7 +1199,7 @@ CTask *CTaskComplexFollowPointRoute::CreateFirstSubTask(CPed *pPed)
                 w.Normalise();
                 CVector vDiff;
                 vDiff.FromSubtract(vPos, v0);
-                const float t = DotProduct(w, vDiff);
+                const float t = DotProduct(vDiff, w);  // this order on the PS2 (0x452FF4)
                 if (t > 0.0f && t < l)
                 {
                     CVector p = w;
@@ -1211,8 +1209,8 @@ CTask *CTaskComplexFollowPointRoute::CreateFirstSubTask(CPed *pPed)
                     const float f2 = vDiff.MagnitudeSqr();
                     if (f2 < fMinDist * fMinDist)
                     {
+                        iBestProgress = i1;  // stored first on the PS2 (0x453120)
                         fMinDist = f2;
-                        iBestProgress = i1;
                     }
                 }
             }
@@ -4318,6 +4316,12 @@ CTask *CTaskComplexInvestigateDisturbance::CreateFirstSubTask(CPed *pPed)
                                                            CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
     return pSubTask;
 }
+
+// instantiated here, after InvestigateDisturbance's use of its statics (read from memory, 0x45D480) and before the
+// heading constants' definitions: the PS2's CreateSubTask reads both of those from memory too (0x45F68C)
+template class CTaskComplexSeekEntity<CEntitySeekPosCalculatorFixedPos>;
+
+const float CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac = 0.5f;
 
 // defined after its uses: the PS2 reads it from memory (45d7f0)
 const float CTaskSimpleAchieveHeading::ms_fHeadingTolerance = 0.2f;

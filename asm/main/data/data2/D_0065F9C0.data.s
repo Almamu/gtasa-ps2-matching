@@ -16,7 +16,7 @@ dlabel __vt__18CTaskSimpleSitIdle
     /* 55FB58 0065F9D8 E0564200 */ .word GetTaskType__18CTaskSimpleSitIdleCFv
     /* 55FB5C 0065F9DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FB60 0065F9E0 F0BA4100 */ .word MakeAbortable__18CTaskSimpleSitIdleFP4CPediPC6CEvent
-    /* 55FB64 0065F9E4 90BB4100 */ .word func_0041BB90
+    /* 55FB64 0065F9E4 90BB4100 */ .word ProcessPed__18CTaskSimpleSitIdleFP4CPed
     /* 55FB68 0065F9E8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55FB6C 0065F9EC 00000000 */ .word 0x00000000
 enddlabel __vt__18CTaskSimpleSitIdle

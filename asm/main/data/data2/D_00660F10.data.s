@@ -19,7 +19,7 @@ dlabel __vt__32CTaskComplexMedicTreatInjuredPed
     /* 5610B4 00660F34 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5610B8 00660F38 F0CB4400 */ .word CreateNextSubTask__32CTaskComplexMedicTreatInjuredPedFP4CPed
     /* 5610BC 00660F3C E0CF4400 */ .word CreateFirstSubTask__32CTaskComplexMedicTreatInjuredPedFP4CPed
-    /* 5610C0 00660F40 30D14400 */ .word func_0044D130
+    /* 5610C0 00660F40 30D14400 */ .word ControlSubTask__32CTaskComplexMedicTreatInjuredPedFP4CPed
     /* 5610C4 00660F44 00000000 */ .word 0x00000000
     /* 5610C8 00660F48 00000000 */ .word 0x00000000
     /* 5610CC 00660F4C 00000000 */ .word 0x00000000

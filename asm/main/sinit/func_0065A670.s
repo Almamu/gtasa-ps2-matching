@@ -10,31 +10,31 @@
 nonmatching func_0065A670, 0x6C
 
 glabel func_0065A670
-    /* 55A7F0 0065A670 6600023C */  lui        $v0, %hi(D_00661F20)
+    /* 55A7F0 0065A670 6600023C */  lui        $v0, %hi(__vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans)
     /* 55A7F4 0065A674 8500043C */  lui        $a0, %hi(ms_groups__10CPedGroups)
-    /* 55A7F8 0065A678 201F4224 */  addiu      $v0, $v0, %lo(D_00661F20)
+    /* 55A7F8 0065A678 201F4224 */  addiu      $v0, $v0, %lo(__vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans)
     /* 55A7FC 0065A67C 4900053C */  lui        $a1, %hi(__ct__9CPedGroupFv)
     /* 55A800 0065A680 801382AF */  sw         $v0, %gp_rel(ms_followAnyMeansAllocator__30CPedGroupDefaultTaskAllocators)($gp)
     /* 55A804 0065A684 4900063C */  lui        $a2, %hi(__dt__9CPedGroupFv)
-    /* 55A808 0065A688 6600023C */  lui        $v0, %hi(D_00661F10)
+    /* 55A808 0065A688 6600023C */  lui        $v0, %hi(__vt__42CPedGroupDefaultTaskAllocatorFollowLimited)
     /* 55A80C 0065A68C 30A98424 */  addiu      $a0, $a0, %lo(ms_groups__10CPedGroups)
-    /* 55A810 0065A690 101F4224 */  addiu      $v0, $v0, %lo(D_00661F10)
+    /* 55A810 0065A690 101F4224 */  addiu      $v0, $v0, %lo(__vt__42CPedGroupDefaultTaskAllocatorFollowLimited)
     /* 55A814 0065A694 004CA524 */  addiu      $a1, $a1, %lo(__ct__9CPedGroupFv)
     /* 55A818 0065A698 841382AF */  sw         $v0, %gp_rel(ms_followLimitedAllocator__30CPedGroupDefaultTaskAllocators)($gp)
     /* 55A81C 0065A69C 704CC624 */  addiu      $a2, $a2, %lo(__dt__9CPedGroupFv)
-    /* 55A820 0065A6A0 6600023C */  lui        $v0, %hi(D_00661F00)
+    /* 55A820 0065A6A0 6600023C */  lui        $v0, %hi(__vt__39CPedGroupDefaultTaskAllocatorStandStill)
     /* 55A824 0065A6A4 D4020724 */  addiu      $a3, $zero, 0x2D4
-    /* 55A828 0065A6A8 001F4224 */  addiu      $v0, $v0, %lo(D_00661F00)
+    /* 55A828 0065A6A8 001F4224 */  addiu      $v0, $v0, %lo(__vt__39CPedGroupDefaultTaskAllocatorStandStill)
     /* 55A82C 0065A6AC 08000824 */  addiu      $t0, $zero, 0x8
     /* 55A830 0065A6B0 881382AF */  sw         $v0, %gp_rel(ms_standStillAllocator__30CPedGroupDefaultTaskAllocators)($gp)
-    /* 55A834 0065A6B4 6600023C */  lui        $v0, %hi(D_00661EF0)
-    /* 55A838 0065A6B8 F01E4224 */  addiu      $v0, $v0, %lo(D_00661EF0)
+    /* 55A834 0065A6B4 6600023C */  lui        $v0, %hi(__vt__33CPedGroupDefaultTaskAllocatorChat)
+    /* 55A838 0065A6B8 F01E4224 */  addiu      $v0, $v0, %lo(__vt__33CPedGroupDefaultTaskAllocatorChat)
     /* 55A83C 0065A6BC 8C1382AF */  sw         $v0, %gp_rel(ms_chatAllocator__30CPedGroupDefaultTaskAllocators)($gp)
-    /* 55A840 0065A6C0 6600023C */  lui        $v0, %hi(D_00661EB0)
-    /* 55A844 0065A6C4 B01E4224 */  addiu      $v0, $v0, %lo(D_00661EB0)
+    /* 55A840 0065A6C0 6600023C */  lui        $v0, %hi(__vt__35CPedGroupDefaultTaskAllocatorRandom)
+    /* 55A844 0065A6C4 B01E4224 */  addiu      $v0, $v0, %lo(__vt__35CPedGroupDefaultTaskAllocatorRandom)
     /* 55A848 0065A6C8 901382AF */  sw         $v0, %gp_rel(ms_randomAllocator__30CPedGroupDefaultTaskAllocators)($gp)
-    /* 55A84C 0065A6CC 6600023C */  lui        $v0, %hi(D_00661EA0)
-    /* 55A850 0065A6D0 A01E4224 */  addiu      $v0, $v0, %lo(D_00661EA0)
+    /* 55A84C 0065A6CC 6600023C */  lui        $v0, %hi(__vt__43CPedGroupDefaultTaskAllocatorSitInLeaderCar)
+    /* 55A850 0065A6D0 A01E4224 */  addiu      $v0, $v0, %lo(__vt__43CPedGroupDefaultTaskAllocatorSitInLeaderCar)
     /* 55A854 0065A6D4 18591508 */  j          __construct_array
     /* 55A858 0065A6D8 941382AF */   sw        $v0, %gp_rel(ms_sitInLeaderCarAllocator__30CPedGroupDefaultTaskAllocators)($gp)
 endlabel func_0065A670

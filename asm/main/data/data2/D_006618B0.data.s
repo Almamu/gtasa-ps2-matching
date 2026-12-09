@@ -10,7 +10,7 @@ dlabel __vt__23CTaskSimplePickUpEntity
     /* 561A30 006618B0 00000000 */ .word 0x00000000
     /* 561A34 006618B4 00000000 */ .word 0x00000000
     /* 561A38 006618B8 F0604700 */ .word __dt__23CTaskSimplePickUpEntityFv
-    /* 561A3C 006618BC 50614700 */ .word func_00476150
+    /* 561A3C 006618BC 50614700 */ .word Clone__23CTaskSimplePickUpEntityCFv
     /* 561A40 006618C0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 561A44 006618C4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 561A48 006618C8 F0614700 */ .word GetTaskType__23CTaskSimplePickUpEntityCFv

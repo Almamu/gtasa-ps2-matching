@@ -278,22 +278,17 @@ CPad *CPlayerPed::GetPadFromPlayer()
 
 Bool8 CPlayerPed::CanPlayerStartMission()
 {
-    if (CGameLogic::GameState == CGameLogic::GAMESTATE_PLAYING && !CGameLogic::IsCoopGameGoingOn())
-    {
-        if (IsPedInControl() || GetPedState() == PED_DRIVING)
-        {
-            if (GetPedIntelligence()->GetNonTempTaskEventResponse() == NULL &&
-                (GetPedIntelligence()->GetTaskPrimary() == NULL ||
-                 GetPedIntelligence()->GetTaskPrimary()->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_DRIVE) &&
-                GetPedIntelligence()->GetTaskSecondaryAttack() == NULL && IsAlive())
-            {
-                if (GetPedIntelligence()->GetEventOfType(CEventTypes::EVENT_SCRIPT_COMMAND))
-                    return false;
-                return true;
-            }
-        }
-    }
-    return false;
+    // a return for each test on the PS2 (1a0bd0)
+    if (CGameLogic::GameState != CGameLogic::GAMESTATE_PLAYING || CGameLogic::IsCoopGameGoingOn())
+        return false;
+    if (IsPedInControl() == false && GetPedState() != PED_DRIVING)
+        return false;
+    if (GetPedIntelligence()->GetNonTempTaskEventResponse() != NULL ||
+        (GetPedIntelligence()->GetTaskPrimary() &&
+         GetPedIntelligence()->GetTaskPrimary()->GetTaskType() != CTaskTypes::TASK_SIMPLE_CAR_DRIVE) ||
+        GetPedIntelligence()->GetTaskSecondaryAttack() || !IsAlive())
+        return false;
+    return !GetPedIntelligence()->GetEventOfType(CEventTypes::EVENT_SCRIPT_COMMAND);
 }
 
 

@@ -118,6 +118,8 @@ static const float SWIM_SURFACE_UWATER_HEIGHT = 0.65f;
 // used once with no meaning beyond it. Android's TaskPlayer.cpp has 33 of their 33 values as literals too, and no name
 // is known for them, so they stay numbers (#4452).
 
+// inlined into Clone on the PS2 (0x46ACD0)
+#pragma auto_inline on
 CTaskSimplePlayerOnFoot::CTaskSimplePlayerOnFoot()
     : CTaskSimple(),
       m_nPlayerIdlesAnimBlock(CAnimManager::GetAnimationBlockIndex("playidles")),
@@ -127,6 +129,7 @@ CTaskSimplePlayerOnFoot::CTaskSimplePlayerOnFoot()
     m_nFightIdleMoveCount = 0;
     m_lastLookAtEntity = NULL;
 }
+#pragma auto_inline reset
 
 CTaskSimplePlayerOnFoot::~CTaskSimplePlayerOnFoot()
 {
@@ -152,13 +155,12 @@ bool CTaskSimplePlayerOnFoot::MakeAbortable(CPed *pPed, const int iPriority, con
                 if (pPed->GetPedIntelligence()->GetTaskSecondaryAttack()->GetTaskType() ==
                         CTaskTypes::TASK_SIMPLE_THROW ||
                     ((CEventDamage *)pEvent)->GetFallDown())
-                    pPed->GetPedIntelligence()->GetTaskSecondaryAttack()->MakeAbortable(pPed, ABORT_PRIORITY_URGENT,
-                                                                                        pEvent);
+                    pPed->GetPedIntelligence()->GetTaskSecondaryAttack()->MakeAbortable(pPed, iPriority, pEvent);
                 bReturn = true;
             }
             else if (pPed->GetPedIntelligence()->GetTaskSecondaryAttack())
-                bReturn = pPed->GetPedIntelligence()->GetTaskSecondaryAttack()->MakeAbortable(
-                    pPed, ABORT_PRIORITY_URGENT, pEvent);
+                // the priority passed on (0x463AF0)
+                bReturn = pPed->GetPedIntelligence()->GetTaskSecondaryAttack()->MakeAbortable(pPed, iPriority, pEvent);
             else
                 bReturn = true;
         }
@@ -174,9 +176,11 @@ bool CTaskSimplePlayerOnFoot::MakeAbortable(CPed *pPed, const int iPriority, con
             if (pEvent && (pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE ||
                            pEvent->GetEventType() == CEventTypes::EVENT_IN_WATER))
             {
-                CEventDamage *pDamageEvent = (CEventDamage *)pEvent;
-                if (pEvent->GetEventType() != CEventTypes::EVENT_DAMAGE ||
-                    pDamageEvent->HasKilledPed() ||
+                // PS2: the damage event NULL for another type, and that tested (0x463C30)
+                CEventDamage *pDamageEvent = NULL;
+                if (pEvent->GetEventType() == CEventTypes::EVENT_DAMAGE)
+                    pDamageEvent = (CEventDamage *)pEvent;
+                if (pDamageEvent == NULL || pDamageEvent->HasKilledPed() ||
                     (!pPed->m_pAttachToEntity &&
                      (pDamageEvent->GetFallDown() || (pDamageEvent->GetWeaponUsed() > WEAPONTYPE_LAST_WEAPONTYPE &&
                                                       pDamageEvent->GetWeaponUsed() != WEAPONTYPE_UZI_DRIVEBY))))

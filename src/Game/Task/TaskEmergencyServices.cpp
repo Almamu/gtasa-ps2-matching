@@ -437,12 +437,17 @@ CTask *CTaskComplexMedicTreatInjuredPed::ControlSubTask(CPed *pPed)
         }
         break;
     case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
-        if (m_pAccident && m_pAccident->m_pInjuredPed)
+        // the no-accident case first on the PS2 (0x44D3C8)
+        if (!m_pAccident || !m_pAccident->m_pInjuredPed)
+        {
+            return CreateDealWithNextAccidentTask(pPed, NULL);
+        }
+        else
         {
             CTaskComplexGoToPointAndStandStill *gotoTask = (CTaskComplexGoToPointAndStandStill *)m_pSubTask;
             if (gotoTask->GetMoveState() != PEDMOVE_WALK && (m_vTarget - pPed->GetPosition()).MagnitudeSqr() < MEDIC_NEAR_TARGET_DIST_SQR)
             {
-                for (int e = 0; e < CEntityScanner::MAX_NUM_ENTITIES; e++)
+                for (int e = 0; e < pPed->GetPedIntelligence()->GetMaxNumVehiclesInRange(); e++)  // li; slt (0x44D4D0)
                 {
                     CEntity *vehicle = pPed->GetPedIntelligence()->GetNearbyVehicles()[e];
                     if (vehicle)
@@ -458,10 +463,6 @@ CTask *CTaskComplexMedicTreatInjuredPed::ControlSubTask(CPed *pPed)
                 gotoTask->SetMoveState(PEDMOVE_WALK);
                 gotoTask->SetTarget(m_vTarget);
             }
-        }
-        else
-        {
-            return CreateDealWithNextAccidentTask(pPed, NULL);
         }
         break;
     case CTaskTypes::TASK_SIMPLE_CAR_DRIVE:

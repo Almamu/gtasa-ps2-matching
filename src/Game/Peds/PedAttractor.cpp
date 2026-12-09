@@ -184,9 +184,8 @@ bool CPedAttractor::RegisterPed(CPed *pPed)
         }
     }
 
-    if (GetNoOfRegisteredPeds() >= m_iMaxNoOfPeds)
-        return false;
-
+    // the room test first on the PS2, the full case's return after it (0x3A0E30)
+    if (GetNoOfRegisteredPeds() < m_iMaxNoOfPeds)
     {
         m_attractPeds.push_back(pPed);
         const int iSlot = ComputeFreeSlot();
@@ -198,8 +197,9 @@ bool CPedAttractor::RegisterPed(CPed *pPed)
         ComputeAttractTime(iSlot, false, fAttractTime);
         SetTaskForPed(
             pPed, new CTaskComplexGoToAttractor(this, vAttractPos, fAttractHeading, fAttractTime, iSlot, m_iMoveState));
+        return true;
     }
-    return true;
+    return false;
 }
 
 void CPedAttractor::ComputeAttractPos(const int iSlot, CVector &vAttractPos) const

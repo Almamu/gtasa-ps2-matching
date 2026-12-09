@@ -134,24 +134,18 @@ void CCopPed::ProcessControl()
         Say(CONTEXT_GLOBAL_TARGET, 0, 1.0f, false, false, false);
     // A cop flagged to go when unseen is removed once off screen, or (checked every 32 frames) once something blocks
     // the camera's line of sight to it
+    // PS2: no flag, the line of sight's hit removes it there (0x18F708)
     if (m_bRemoveIfNonVisible)
     {
-        bool bRemove = false;
         if (!GetIsOnScreen())
             FlagToDestroyWhenNextProcessed();
-        else
+        else if ((CTimer::m_FrameCounter + RandomSeed) % 32 == 17)
         {
-            if ((CTimer::m_FrameCounter + RandomSeed) % 32 == 17)
-            {
-                CColPoint cColPoint;
-                CEntity *pHitEntity = NULL;
-                CWorld::ProcessLineOfSight(*TheCamera.GetGameCamPosition(), GetPosition() + CVector(0.0f, 0.0f, 0.7f),
-                                           cColPoint, pHitEntity, true, false, false, false, false, false, false,
-                                           false);
-                if (pHitEntity)
-                    bRemove = true;
-            }
-            if (bRemove)
+            CColPoint cColPoint;
+            CEntity *pHitEntity = NULL;
+            CWorld::ProcessLineOfSight(*TheCamera.GetGameCamPosition(), GetPosition() + CVector(0.0f, 0.0f, 0.7f),
+                                       cColPoint, pHitEntity, true, false, false, false, false, false, false, false);
+            if (pHitEntity)
                 FlagToDestroyWhenNextProcessed();
         }
     }

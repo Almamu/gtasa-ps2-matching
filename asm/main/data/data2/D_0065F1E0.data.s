@@ -17,8 +17,8 @@ dlabel __vt__30CTaskComplexUseEffectSprinting
     /* 55F37C 0065F1FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F380 0065F200 00E14100 */ .word MakeAbortable__21CTaskComplexUseEffectFP4CPediPC6CEvent
     /* 55F384 0065F204 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 55F388 0065F208 E0E24100 */ .word func_0041E2E0
-    /* 55F38C 0065F20C 10E34100 */ .word func_0041E310
+    /* 55F388 0065F208 E0E24100 */ .word CreateNextSubTask__21CTaskComplexUseEffectFP4CPed
+    /* 55F38C 0065F20C 10E34100 */ .word CreateFirstSubTask__21CTaskComplexUseEffectFP4CPed
     /* 55F390 0065F210 30E44100 */ .word ControlSubTask__21CTaskComplexUseEffectFP4CPed
     /* 55F394 0065F214 00000000 */ .word 0x00000000
     /* 55F398 0065F218 00000000 */ .word 0x00000000

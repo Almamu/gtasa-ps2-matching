@@ -540,6 +540,7 @@ void CTaskAllocatorKillThreatsBasic::ComputeClosestPeds(CPedGroup &group, CPedGr
         k++;
     }
 
+    // the while's counter counts these loops too on the PS2 (0x4F80B4)
     CPed *pPed2 = otherMembership.GetLeader();
     CPed *pOtherGroupTargetPed = NULL;
     if (pPed2 && pPed2->IsAlive())
@@ -548,9 +549,9 @@ void CTaskAllocatorKillThreatsBasic::ComputeClosestPeds(CPedGroup &group, CPedGr
     }
     else
     {
-        for (i = 0; i < CPedGroupMembership::LEADER; i++)
+        for (k = 0; k < CPedGroupMembership::LEADER; k++)
         {
-            pPed2 = otherMembership.GetMember(i);
+            pPed2 = otherMembership.GetMember(k);
             if (pPed2 && pPed2->IsAlive())
             {
                 pOtherGroupTargetPed = pPed2;
@@ -561,11 +562,11 @@ void CTaskAllocatorKillThreatsBasic::ComputeClosestPeds(CPedGroup &group, CPedGr
 
     if (pOtherGroupTargetPed)
     {
-        for (i = 0; i < CPedGroupMembership::MAX_NUM_MEMBERS; i++)
+        for (k = 0; k < CPedGroupMembership::MAX_NUM_MEMBERS; k++)
         {
-            if (membership.GetMember(i) && !ppClosestPeds[i])
+            if (membership.GetMember(k) && !ppClosestPeds[k])
             {
-                ppClosestPeds[i] = pOtherGroupTargetPed;
+                ppClosestPeds[k] = pOtherGroupTargetPed;
             }
         }
     }

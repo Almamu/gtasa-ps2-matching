@@ -15,7 +15,7 @@ dlabel __vt__23CTaskSimplePlayerOnFoot
     /* 561844 006616C4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 561848 006616C8 40AD4600 */ .word GetTaskType__23CTaskSimplePlayerOnFootCFv
     /* 56184C 006616CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561850 006616D0 B0394600 */ .word func_004639B0
+    /* 561850 006616D0 B0394600 */ .word MakeAbortable__23CTaskSimplePlayerOnFootFP4CPediPC6CEvent
     /* 561854 006616D4 80764600 */ .word ProcessPed__23CTaskSimplePlayerOnFootFP4CPed
     /* 561858 006616D8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 56185C 006616DC 00000000 */ .word 0x00000000

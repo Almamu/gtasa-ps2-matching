@@ -406,11 +406,12 @@ void CEventHandler::HandleEvents()
         {
             bool bReadyForNewTask = true;
             CTask *pTaskActive = pPedIntelligence->GetTaskActive();
-            if (pTaskActive && pTaskActive->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_URGENT, pHighestPriorityEvent) == false)
+            // plain truth tests on the PS2 (no masking of the flag: 0x3EF020)
+            if (pTaskActive && !pTaskActive->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_URGENT, pHighestPriorityEvent))
             {
                 bReadyForNewTask = false;
             }
-            if (bReadyForNewTask == true)
+            if (bReadyForNewTask)
             {
                 pPedIntelligence->StopTimers(pHighestPriorityEvent);
             }
@@ -2122,25 +2123,30 @@ void CEventHandler::ComputePersonalityResponseToDamage(CEventDamage *pEventDamag
         {
             m_pTaskEventResponse = new CTaskComplexKillPedOnFoot((CPed *)pInflictor, -1, 0, 0, 0, true);
         }
-        else if (m_pPed->m_nPedFlags.bWantedByPolice && ((CPed *)pInflictor)->GetPedType() == PEDTYPE_COP)
-        {
-            m_pTaskEventResponse = new CTaskComplexFleeAnyMeans(
-                pInflictor, true, CTaskComplexSmartFleeEntity::ms_fSafeDistance,
-                CTaskComplexSmartFleeEntity::ms_iFleeTime, CTaskComplexFleeAnyMeans::ms_iShootTime,
-                CTaskComplexFleeAnyMeans::ms_iShootRecoverTime, CTaskComplexFleeAnyMeans::ms_fStealCarDist,
-                CTaskComplexSmartFleeEntity::ms_iEntityPosCheckPeriod);
-        }
-        else if (m_pPed->m_nPedFlags.bInVehicle && m_pPed->m_pMyVehicle &&
-                 m_pPed->m_pMyVehicle->IsDriver(m_pPed))
-        {
-            m_pTaskEventResponse = new CTaskComplexCarDriveMissionFleeScene(m_pPed->m_pMyVehicle);
-        }
         else
         {
-            m_pTaskEventResponse = new CTaskComplexSmartFleeEntity(
-                pInflictor, false, CTaskComplexSmartFleeEntity::ms_fSafeDistance,
-                CTaskComplexSmartFleeEntity::ms_iFleeTime, CTaskComplexSmartFleeEntity::ms_iEntityPosCheckPeriod,
-                CTaskComplexSmartFleeEntity::ms_fEntityPosChangeThreshold);
+            // read once on the PS2: the wanted test's register is IsDriver's argument (a1, 0x3F463C)
+            CPed *pPed = m_pPed;
+            if (pPed->m_nPedFlags.bWantedByPolice && ((CPed *)pInflictor)->GetPedType() == PEDTYPE_COP)
+            {
+                m_pTaskEventResponse = new CTaskComplexFleeAnyMeans(
+                    pInflictor, true, CTaskComplexSmartFleeEntity::ms_fSafeDistance,
+                    CTaskComplexSmartFleeEntity::ms_iFleeTime, CTaskComplexFleeAnyMeans::ms_iShootTime,
+                    CTaskComplexFleeAnyMeans::ms_iShootRecoverTime, CTaskComplexFleeAnyMeans::ms_fStealCarDist,
+                    CTaskComplexSmartFleeEntity::ms_iEntityPosCheckPeriod);
+            }
+            else if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle &&
+                     pPed->m_pMyVehicle->IsDriver(pPed))
+            {
+                m_pTaskEventResponse = new CTaskComplexCarDriveMissionFleeScene(m_pPed->m_pMyVehicle);
+            }
+            else
+            {
+                m_pTaskEventResponse = new CTaskComplexSmartFleeEntity(
+                    pInflictor, false, CTaskComplexSmartFleeEntity::ms_fSafeDistance,
+                    CTaskComplexSmartFleeEntity::ms_iFleeTime, CTaskComplexSmartFleeEntity::ms_iEntityPosCheckPeriod,
+                    CTaskComplexSmartFleeEntity::ms_fEntityPosChangeThreshold);
+            }
         }
         break;
     case CTaskTypes::TASK_COMPLEX_KILL_CRIMINAL:

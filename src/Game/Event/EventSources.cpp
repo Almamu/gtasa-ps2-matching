@@ -10,7 +10,11 @@ int CEventSource::ComputeEventSourceType(const CEvent &event, const CPed &pedAct
     int iSourceType = EVENT_SOURCE_UNDEFINED;
 
     const CEntity *pEntityCreatedEvent = event.GetSourceEntity();
-    if (pEntityCreatedEvent && pEntityCreatedEvent->GetType() == ENTITY_TYPE_PED)
+    // PS2: the null test is an if of its own, and the chain ends in an else: both stores of 0 go, their jumps stay
+    // (0x4CE2B8, 0x4CE330)
+    if (pEntityCreatedEvent == NULL)
+        iSourceType = EVENT_SOURCE_UNDEFINED;
+    else if (pEntityCreatedEvent->GetType() == ENTITY_TYPE_PED)
     {
         const CPed *pPedCreatedEvent = (const CPed *)pEntityCreatedEvent;
 
@@ -22,11 +26,8 @@ int CEventSource::ComputeEventSourceType(const CEvent &event, const CPed &pedAct
             iSourceType = EVENT_SOURCE_FRIEND;
         else if (pPedCreatedEvent->IsPlayer())
             iSourceType = EVENT_SOURCE_PLAYER;
+        else
+            iSourceType = EVENT_SOURCE_UNDEFINED;
     }
-    // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #1751).
-    // The store isn't needed; it keeps the 0 in ebx for the no-player end. The original's names, its
-    // GetType test and its one `if` across two lines (EventSources.cpp:14 and 18) don't make it go
-    else
-        iSourceType = EVENT_SOURCE_UNDEFINED;
     return iSourceType;
 }

@@ -228,18 +228,15 @@ CTask *CTaskComplexGangLeader::ControlSubTask(CPed *pPed)
 
     if (m_exhaleTimer.IsSet() && m_exhaleTimer.IsOutOfTime())
     {
+        // PS2: the ped's matrix as the parent, no test (0x4DDDF0)
         CVector offsetPos(0.0f, GANG_EXHALE_OFFSET_Y, 0.0f);
-        RwMatrix *pParentMat = pPed->GetRwMatrix();
-        if (pParentMat)
+        FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("exhale", &offsetPos, (RwMatrix *)&pPed->GetMatrix(), false);
+        if (pFxSys)
         {
-            FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("exhale", &offsetPos, pParentMat, false);
-            if (pFxSys)
-            {
-                pFxSys->AttachToBone(pPed, BONETAG_HEAD);
-                pFxSys->PlayAndKill();
-            }
-            m_exhaleTimer.Unset();
+            pFxSys->AttachToBone(pPed, BONETAG_HEAD);
+            pFxSys->PlayAndKill();
         }
+        m_exhaleTimer.Unset();
     }
 
     ScanForStuff(pPed);
@@ -287,40 +284,41 @@ CTask *CTaskComplexGangLeader::ControlSubTask(CPed *pPed)
 
                 if (pEntity->m_nModelIndex == MI_GANG_DRINK)
                     pPed->Say(CONTEXT_GLOBAL_BOOZE_RECEIVE, 0, GANG_HOLD_SAY_PROBABILITY, false, false, false);
-                else if (pEntity->GetModelIndex() == MI_GANG_SMOKE)
+                else if (pEntity->m_nModelIndex == MI_GANG_SMOKE)
                     pPed->Say(CONTEXT_GLOBAL_SPLIFF_RECEIVE, 0, GANG_HOLD_SAY_PROBABILITY, false, false, false);
 
                 CTaskComplexPassObject *pPassTask =
                     (CTaskComplexPassObject *)pPed->GetPedIntelligence()->FindTaskActiveByType(
                         CTaskTypes::TASK_COMPLEX_PASS_OBJECT);
-                if (pPassTask)
-                    return m_pSubTask;
-
-                if (CGeneral::GetRandomNumberInRange(0, GANG_PASS_OBJECT_ROLLS) == GANG_PASS_OBJECT_ROLL)
+                // PS2: the rest under a test of no pass task (0x4DE0C4)
+                if (pPassTask == NULL)
                 {
-                    if (!(pAnimDrink || pAnimSmoke || pAnimDrinkF || pAnimSmokeF))
+                    if (CGeneral::GetRandomNumberInRange(0, GANG_PASS_OBJECT_ROLLS) == GANG_PASS_OBJECT_ROLL)
                     {
-                        CPed *pPedToPassTo = TryToPassObject(pPed, m_pPedGroup);
-                        if (pPedToPassTo && !pPedToPassTo->GetEntityThatThisPedIsHolding() &&
-                            pPedToPassTo->GetWeapon()->GetWeaponType() == WEAPONTYPE_UNARMED)
+                        if (!(pAnimDrink || pAnimSmoke || pAnimDrinkF || pAnimSmokeF))
                         {
-                            if (pEntity->m_nModelIndex == MI_GANG_DRINK)
-                                pPedToPassTo->Say(CONTEXT_GLOBAL_BOOZE_REQUEST, 0, 1.0f, false, false, false);
-                            else if (pEntity->GetModelIndex() == MI_GANG_SMOKE)
-                                pPedToPassTo->Say(CONTEXT_GLOBAL_SPLIFF_REQUEST, 0, 1.0f, false, false, false);
-                            CEventPassObject event(pPed, false);
-                            pPedToPassTo->GetPedIntelligence()->AddEvent(event, false);
-                            return new CTaskComplexPassObject(pPedToPassTo, true);
+                            CPed *pPedToPassTo = TryToPassObject(pPed, m_pPedGroup);
+                            if (pPedToPassTo && !pPedToPassTo->GetEntityThatThisPedIsHolding() &&
+                                pPedToPassTo->GetWeapon()->GetWeaponType() == WEAPONTYPE_UNARMED)
+                            {
+                                if (pEntity->m_nModelIndex == MI_GANG_DRINK)
+                                    pPedToPassTo->Say(CONTEXT_GLOBAL_BOOZE_REQUEST, 0, 1.0f, false, false, false);
+                                else if (pEntity->m_nModelIndex == MI_GANG_SMOKE)
+                                    pPedToPassTo->Say(CONTEXT_GLOBAL_SPLIFF_REQUEST, 0, 1.0f, false, false, false);
+                                CEventPassObject event(pPed, false);
+                                pPedToPassTo->GetPedIntelligence()->AddEvent(event, false);
+                                return new CTaskComplexPassObject(pPedToPassTo, true);
+                            }
                         }
                     }
-                }
-                else if (CGeneral::GetRandomNumberInRange(0, 100) == GANG_HOLD_ANIM_ROLL)
-                {
-                    CTaskSimpleHoldEntity *pTask =
-                        (CTaskSimpleHoldEntity *)pPed->GetPedIntelligence()->FindTaskActiveByType(
-                            CTaskTypes::TASK_SIMPLE_HOLD_ENTITY);
-                    if (pTask)
-                        pTask->PlayAnim(GetRandomGangAmbientAnim(pPed, pEntity), ANIM_GANG_PED);
+                    else if (CGeneral::GetRandomNumberInRange(0, 100) == GANG_HOLD_ANIM_ROLL)
+                    {
+                        CTaskSimpleHoldEntity *pTask =
+                            (CTaskSimpleHoldEntity *)pPed->GetPedIntelligence()->FindTaskActiveByType(
+                                CTaskTypes::TASK_SIMPLE_HOLD_ENTITY);
+                        if (pTask)
+                            pTask->PlayAnim(GetRandomGangAmbientAnim(pPed, pEntity), ANIM_GANG_PED);
+                    }
                 }
             }
             else if (!pPed->IsPlayingHandSignal() && !pPed->GetPedIntelligence()->GetTaskSecondaryPartialAnim())
@@ -347,7 +345,8 @@ void CTaskComplexGangLeader::ScanForStuff(CPed *pPed)
     if (randNum < GANG_SCAN_LEAN_ROLL)
     {
         CEntity **ppEntitiesInRange = pPed->GetPedIntelligence()->GetNearbyVehicles();
-        for (int32 i = 0; i < CEntityScanner::MAX_NUM_ENTITIES; i++)
+        // the bound through the getter on the PS2 (li; slt: 0x4DE830)
+        for (int32 i = 0; i < pPed->GetPedIntelligence()->GetMaxNumVehiclesInRange(); i++)
         {
             CEntity *pEntity = ppEntitiesInRange[i];
             if (pEntity)
@@ -373,7 +372,7 @@ void CTaskComplexGangLeader::ScanForStuff(CPed *pPed)
     else if (randNum == GANG_SCAN_RECRUIT_ROLL)
     {
         CEntity **ppEntitiesInRange = pPed->GetPedIntelligence()->GetNearbyPeds();
-        for (int32 i = 0; i < CEntityScanner::MAX_NUM_ENTITIES; i++)
+        for (int32 i = 0; i < pPed->GetPedIntelligence()->GetMaxNumPedsInRange(); i++)
         {
             CEntity *pEntity = ppEntitiesInRange[i];
             if (pEntity)
@@ -395,7 +394,7 @@ void CTaskComplexGangLeader::ScanForStuff(CPed *pPed)
                         (CTaskComplexWander *)pPed->GetPedIntelligence()->FindTaskActiveByType(
                             CTaskTypes::TASK_COMPLEX_WANDER);
                     if (pWanderTask && pWanderTask->GetWanderType() == CTaskComplexWander::WANDER_TYPE_GANG &&
-                        !((CTaskComplexWanderGang *)pWanderTask)->CanJoinGang())
+                        ((CTaskComplexWanderGang *)pWanderTask)->CanJoinGang() == false)  // masked (0x4DE930)
                         continue;
 
                     if (!pPedGroup)
@@ -804,7 +803,7 @@ CTask *CTaskComplexGangFollower::ControlSubTask(CPed *pPed)
 
                 if (bLeaderIsMoving)
                 {
-                    float plane_d = -DotProduct(m_pLeader->GetMatrix().GetForward(), vTarget);
+                    float plane_d = -DotProduct(vTarget, m_pLeader->GetMatrix().GetForward());  // this order (0x4E0294)
                     float fDistInFront = DotProduct(pPed->GetPosition(), m_pLeader->GetMatrix().GetForward()) + plane_d;
                     if (fDistInFront < 0.0f)
                     {
@@ -893,18 +892,15 @@ CTask *CTaskComplexGangFollower::ControlSubTask(CPed *pPed)
 
     if (m_exhaleTimer.IsSet() && m_exhaleTimer.IsOutOfTime())
     {
-        RwMatrix *pParentMat = pPed->GetRwMatrix();
-        if (pParentMat)
+        // as the leader's (0x4E0740)
+        CVector offsetPos(0.0f, GANG_EXHALE_OFFSET_Y, 0.0f);
+        FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("exhale", &offsetPos, (RwMatrix *)&pPed->GetMatrix(), false);
+        if (pFxSys)
         {
-            CVector offsetPos(0.0f, GANG_EXHALE_OFFSET_Y, 0.0f);
-            FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("exhale", &offsetPos, pParentMat, false);
-            if (pFxSys)
-            {
-                pFxSys->AttachToBone(pPed, BONETAG_HEAD);
-                pFxSys->PlayAndKill();
-            }
-            m_exhaleTimer.Unset();
+            pFxSys->AttachToBone(pPed, BONETAG_HEAD);
+            pFxSys->PlayAndKill();
         }
+        m_exhaleTimer.Unset();
     }
 
     if (pPed->IsVisible())
@@ -953,46 +949,47 @@ CTask *CTaskComplexGangFollower::ControlSubTask(CPed *pPed)
                 CTaskComplexPassObject *pPassTask =
                     (CTaskComplexPassObject *)pPed->GetPedIntelligence()->FindTaskActiveByType(
                         CTaskTypes::TASK_COMPLEX_PASS_OBJECT);
-                if (pPassTask)
-                    return m_pSubTask;
-
-                if (CGeneral::GetRandomNumberInRange(0, GANG_PASS_OBJECT_ROLLS) == GANG_PASS_OBJECT_ROLL)
+                // as the leader's (0x4E0A6C)
+                if (pPassTask == NULL)
                 {
-                    if (!(pAnimDrink || pAnimSmoke || pAnimDrinkF || pAnimSmokeF))
+                    if (CGeneral::GetRandomNumberInRange(0, GANG_PASS_OBJECT_ROLLS) == GANG_PASS_OBJECT_ROLL)
                     {
-                        CPed *pPedToPassTo = CTaskComplexGangLeader::TryToPassObject(pPed, m_pPedGroup);
-                        if (pPedToPassTo && !pPedToPassTo->GetEntityThatThisPedIsHolding() &&
-                            pPedToPassTo->GetWeapon()->GetWeaponType() == WEAPONTYPE_UNARMED)
+                        if (!(pAnimDrink || pAnimSmoke || pAnimDrinkF || pAnimSmokeF))
                         {
-                            if (pEntity->m_nModelIndex == MI_GANG_DRINK)
+                            CPed *pPedToPassTo = CTaskComplexGangLeader::TryToPassObject(pPed, m_pPedGroup);
+                            if (pPedToPassTo && !pPedToPassTo->GetEntityThatThisPedIsHolding() &&
+                                pPedToPassTo->GetWeapon()->GetWeaponType() == WEAPONTYPE_UNARMED)
                             {
-                                if (CGeneral::GetRandomNumberInRange(0, 500) < 250)
-                                    pPedToPassTo->Say(CONTEXT_GLOBAL_BOOZE_REQUEST, 0, 1.0f, false, false, false);
-                                else
-                                    pPed->Say(CONTEXT_GLOBAL_BOOZE_RECEIVE, GANG_PASS_OBJECT_SAY_DELAY, 1.0f, false,
-                                              false, false);
+                                if (pEntity->m_nModelIndex == MI_GANG_DRINK)
+                                {
+                                    if (CGeneral::GetRandomNumberInRange(0, 500) < 250)
+                                        pPedToPassTo->Say(CONTEXT_GLOBAL_BOOZE_REQUEST, 0, 1.0f, false, false, false);
+                                    else
+                                        pPed->Say(CONTEXT_GLOBAL_BOOZE_RECEIVE, GANG_PASS_OBJECT_SAY_DELAY, 1.0f, false,
+                                                  false, false);
+                                }
+                                else if (pEntity->m_nModelIndex == MI_GANG_SMOKE)
+                                {
+                                    if (CGeneral::GetRandomNumberInRange(0, 500) < 250)
+                                        pPedToPassTo->Say(CONTEXT_GLOBAL_SPLIFF_REQUEST, 0, 1.0f, false, false, false);
+                                    else
+                                        pPed->Say(CONTEXT_GLOBAL_SPLIFF_RECEIVE, GANG_PASS_OBJECT_SAY_DELAY, 1.0f, false,
+                                                  false, false);
+                                }
+                                CEventPassObject event(pPed, false);
+                                pPedToPassTo->GetPedIntelligence()->AddEvent(event, false);
+                                return new CTaskComplexPassObject(pPedToPassTo, true);
                             }
-                            else if (pEntity->GetModelIndex() == MI_GANG_SMOKE)
-                            {
-                                if (CGeneral::GetRandomNumberInRange(0, 500) < 250)
-                                    pPedToPassTo->Say(CONTEXT_GLOBAL_SPLIFF_REQUEST, 0, 1.0f, false, false, false);
-                                else
-                                    pPed->Say(CONTEXT_GLOBAL_SPLIFF_RECEIVE, GANG_PASS_OBJECT_SAY_DELAY, 1.0f, false,
-                                              false, false);
-                            }
-                            CEventPassObject event(pPed, false);
-                            pPedToPassTo->GetPedIntelligence()->AddEvent(event, false);
-                            return new CTaskComplexPassObject(pPedToPassTo, true);
                         }
                     }
-                }
-                else if (CGeneral::GetRandomNumberInRange(0, 100) == GANG_HOLD_ANIM_ROLL)
-                {
-                    CTaskSimpleHoldEntity *pTask =
-                        (CTaskSimpleHoldEntity *)pPed->GetPedIntelligence()->FindTaskActiveByType(
-                            CTaskTypes::TASK_SIMPLE_HOLD_ENTITY);
-                    if (pTask)
-                        pTask->PlayAnim(CTaskComplexGangLeader::GetRandomGangAmbientAnim(pPed, pEntity), ANIM_GANG_PED);
+                    else if (CGeneral::GetRandomNumberInRange(0, 100) == GANG_HOLD_ANIM_ROLL)
+                    {
+                        CTaskSimpleHoldEntity *pTask =
+                            (CTaskSimpleHoldEntity *)pPed->GetPedIntelligence()->FindTaskActiveByType(
+                                CTaskTypes::TASK_SIMPLE_HOLD_ENTITY);
+                        if (pTask)
+                            pTask->PlayAnim(CTaskComplexGangLeader::GetRandomGangAmbientAnim(pPed, pEntity), ANIM_GANG_PED);
+                    }
                 }
             }
             else if (!pPed->IsPlayingHandSignal() && !pPed->GetPedIntelligence()->GetTaskSecondaryPartialAnim())

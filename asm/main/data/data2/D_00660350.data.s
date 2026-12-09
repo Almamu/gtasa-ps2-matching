@@ -17,10 +17,10 @@ dlabel __vt__28CTaskComplexEnterCarAsDriver
     /* 5604EC 0066036C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5604F0 00660370 40674200 */ .word MakeAbortable__20CTaskComplexEnterCarFP4CPediPC6CEvent
     /* 5604F4 00660374 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 5604F8 00660378 10774200 */ .word func_00427710
+    /* 5604F8 00660378 10774200 */ .word CreateNextSubTask__20CTaskComplexEnterCarFP4CPed
     /* 5604FC 0066037C C0684200 */ .word CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed
     /* 560500 00660380 208A4200 */ .word ControlSubTask__20CTaskComplexEnterCarFP4CPed
-    /* 560504 00660384 808E4200 */ .word func_00428E80
+    /* 560504 00660384 808E4200 */ .word CreateNextSubTask_AfterSimpleCarAlign__20CTaskComplexEnterCarFP4CPed
     /* 560508 00660388 00000000 */ .word 0x00000000
     /* 56050C 0066038C 00000000 */ .word 0x00000000
 enddlabel __vt__28CTaskComplexEnterCarAsDriver

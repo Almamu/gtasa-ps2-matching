@@ -19,7 +19,7 @@ dlabel __vt__24CTaskComplexGangFollower
     /* 562B34 006629B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562B38 006629B8 50F64D00 */ .word CreateNextSubTask__24CTaskComplexGangFollowerFP4CPed
     /* 562B3C 006629BC 70FB4D00 */ .word CreateFirstSubTask__24CTaskComplexGangFollowerFP4CPed
-    /* 562B40 006629C0 80FF4D00 */ .word func_004DFF80
+    /* 562B40 006629C0 80FF4D00 */ .word ControlSubTask__24CTaskComplexGangFollowerFP4CPed
     /* 562B44 006629C4 00000000 */ .word 0x00000000
     /* 562B48 006629C8 00000000 */ .word 0x00000000
     /* 562B4C 006629CC 00000000 */ .word 0x00000000

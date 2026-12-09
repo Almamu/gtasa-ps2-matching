@@ -19,7 +19,7 @@ dlabel __vt__24CTaskComplexKillCriminal
     /* 5618C4 00661744 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5618C8 00661748 D0E04600 */ .word CreateNextSubTask__24CTaskComplexKillCriminalFP4CPed
     /* 5618CC 0066174C 50D94600 */ .word func_0046D950
-    /* 5618D0 00661750 C0E74600 */ .word func_0046E7C0
+    /* 5618D0 00661750 C0E74600 */ .word ControlSubTask__24CTaskComplexKillCriminalFP4CPed
     /* 5618D4 00661754 00000000 */ .word 0x00000000
     /* 5618D8 00661758 00000000 */ .word 0x00000000
     /* 5618DC 0066175C 00000000 */ .word 0x00000000

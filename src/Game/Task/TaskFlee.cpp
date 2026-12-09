@@ -556,6 +556,8 @@ CTask *CTaskComplexSmartFleeEntity::CreateSubTask(const int iSubTaskType)
     return pSubTask;
 }
 
+// not inlined into CTaskComplexFleeShooting's (a jump to it there: 0x4EFF40)
+#pragma auto_inline off
 CTask *CTaskComplexSmartFleeEntity::CreateNextSubTask(CPed *pPed)
 {
     CTask *pNextSubTask = NULL;
@@ -585,6 +587,7 @@ CTask *CTaskComplexSmartFleeEntity::CreateNextSubTask(CPed *pPed)
     }
     return pNextSubTask;
 }
+#pragma auto_inline on
 
 // two CreateSubTask calls, which cl merges: written once, the shared call sets ecx after the push, not before
 CTask *CTaskComplexSmartFleeEntity::CreateFirstSubTask(CPed *pPed)

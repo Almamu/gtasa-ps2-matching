@@ -93,10 +93,10 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 3429C8 00442848 21104300 */  addu       $v0, $v0, $v1
   .L0044284C:
     /* 3429CC 0044284C 140040C4 */  lwc1       $f0, 0x14($v0)
-    /* 3429D0 00442850 8400013C */  lui        $at, %hi(D_00840310)
-    /* 3429D4 00442854 100320E4 */  swc1       $f0, %lo(D_00840310)($at)
-    /* 3429D8 00442858 8400013C */  lui        $at, %hi(D_00840310)
-    /* 3429DC 0044285C 100322C4 */  lwc1       $f2, %lo(D_00840310)($at)
+    /* 3429D0 00442850 8400013C */  lui        $at, %hi(ms_vecPedBedLAnimOffset__13CCarEnterExit)
+    /* 3429D4 00442854 100320E4 */  swc1       $f0, %lo(ms_vecPedBedLAnimOffset__13CCarEnterExit)($at)
+    /* 3429D8 00442858 8400013C */  lui        $at, %hi(ms_vecPedBedLAnimOffset__13CCarEnterExit)
+    /* 3429DC 0044285C 100322C4 */  lwc1       $f2, %lo(ms_vecPedBedLAnimOffset__13CCarEnterExit)($at)
     /* 3429E0 00442860 180040C4 */  lwc1       $f0, 0x18($v0)
     /* 3429E4 00442864 8400013C */  lui        $at, %hi(D_00840314)
     /* 3429E8 00442868 140320E4 */  swc1       $f0, %lo(D_00840314)($at)
@@ -109,9 +109,9 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342A04 00442884 8400013C */  lui        $at, %hi(D_00840318)
     /* 342A08 00442888 180320C4 */  lwc1       $f0, %lo(D_00840318)($at)
     /* 342A0C 0044288C 140043C4 */  lwc1       $f3, 0x14($v0)
-    /* 342A10 00442890 8400013C */  lui        $at, %hi(D_00840310)
+    /* 342A10 00442890 8400013C */  lui        $at, %hi(ms_vecPedBedLAnimOffset__13CCarEnterExit)
     /* 342A14 00442894 81100346 */  sub.s      $f2, $f2, $f3
-    /* 342A18 00442898 100322E4 */  swc1       $f2, %lo(D_00840310)($at)
+    /* 342A18 00442898 100322E4 */  swc1       $f2, %lo(ms_vecPedBedLAnimOffset__13CCarEnterExit)($at)
     /* 342A1C 0044289C 180042C4 */  lwc1       $f2, 0x18($v0)
     /* 342A20 004428A0 8400013C */  lui        $at, %hi(D_00840314)
     /* 342A24 004428A4 41080246 */  sub.s      $f1, $f1, $f2
@@ -148,10 +148,10 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342A98 00442918 21104300 */  addu       $v0, $v0, $v1
   .L0044291C:
     /* 342A9C 0044291C 140040C4 */  lwc1       $f0, 0x14($v0)
-    /* 342AA0 00442920 8400013C */  lui        $at, %hi(D_00840320)
-    /* 342AA4 00442924 200320E4 */  swc1       $f0, %lo(D_00840320)($at)
-    /* 342AA8 00442928 8400013C */  lui        $at, %hi(D_00840320)
-    /* 342AAC 0044292C 200322C4 */  lwc1       $f2, %lo(D_00840320)($at)
+    /* 342AA0 00442920 8400013C */  lui        $at, %hi(ms_vecPedBedRAnimOffset__13CCarEnterExit)
+    /* 342AA4 00442924 200320E4 */  swc1       $f0, %lo(ms_vecPedBedRAnimOffset__13CCarEnterExit)($at)
+    /* 342AA8 00442928 8400013C */  lui        $at, %hi(ms_vecPedBedRAnimOffset__13CCarEnterExit)
+    /* 342AAC 0044292C 200322C4 */  lwc1       $f2, %lo(ms_vecPedBedRAnimOffset__13CCarEnterExit)($at)
     /* 342AB0 00442930 180040C4 */  lwc1       $f0, 0x18($v0)
     /* 342AB4 00442934 8400013C */  lui        $at, %hi(D_00840324)
     /* 342AB8 00442938 240320E4 */  swc1       $f0, %lo(D_00840324)($at)
@@ -164,9 +164,9 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342AD4 00442954 8400013C */  lui        $at, %hi(D_00840328)
     /* 342AD8 00442958 280320C4 */  lwc1       $f0, %lo(D_00840328)($at)
     /* 342ADC 0044295C 140043C4 */  lwc1       $f3, 0x14($v0)
-    /* 342AE0 00442960 8400013C */  lui        $at, %hi(D_00840320)
+    /* 342AE0 00442960 8400013C */  lui        $at, %hi(ms_vecPedBedRAnimOffset__13CCarEnterExit)
     /* 342AE4 00442964 81100346 */  sub.s      $f2, $f2, $f3
-    /* 342AE8 00442968 200322E4 */  swc1       $f2, %lo(D_00840320)($at)
+    /* 342AE8 00442968 200322E4 */  swc1       $f2, %lo(ms_vecPedBedRAnimOffset__13CCarEnterExit)($at)
     /* 342AEC 0044296C 180042C4 */  lwc1       $f2, 0x18($v0)
     /* 342AF0 00442970 8400013C */  lui        $at, %hi(D_00840324)
     /* 342AF4 00442974 41080246 */  sub.s      $f1, $f1, $f2
@@ -203,10 +203,10 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342B68 004429E8 21104300 */  addu       $v0, $v0, $v1
   .L004429EC:
     /* 342B6C 004429EC 140040C4 */  lwc1       $f0, 0x14($v0)
-    /* 342B70 004429F0 8400013C */  lui        $at, %hi(D_00840330)
-    /* 342B74 004429F4 300320E4 */  swc1       $f0, %lo(D_00840330)($at)
-    /* 342B78 004429F8 8400013C */  lui        $at, %hi(D_00840330)
-    /* 342B7C 004429FC 300322C4 */  lwc1       $f2, %lo(D_00840330)($at)
+    /* 342B70 004429F0 8400013C */  lui        $at, %hi(ms_vecPedDeskAnimOffset__13CCarEnterExit)
+    /* 342B74 004429F4 300320E4 */  swc1       $f0, %lo(ms_vecPedDeskAnimOffset__13CCarEnterExit)($at)
+    /* 342B78 004429F8 8400013C */  lui        $at, %hi(ms_vecPedDeskAnimOffset__13CCarEnterExit)
+    /* 342B7C 004429FC 300322C4 */  lwc1       $f2, %lo(ms_vecPedDeskAnimOffset__13CCarEnterExit)($at)
     /* 342B80 00442A00 180040C4 */  lwc1       $f0, 0x18($v0)
     /* 342B84 00442A04 8400013C */  lui        $at, %hi(D_00840334)
     /* 342B88 00442A08 340320E4 */  swc1       $f0, %lo(D_00840334)($at)
@@ -219,9 +219,9 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342BA4 00442A24 8400013C */  lui        $at, %hi(D_00840338)
     /* 342BA8 00442A28 380320C4 */  lwc1       $f0, %lo(D_00840338)($at)
     /* 342BAC 00442A2C 140043C4 */  lwc1       $f3, 0x14($v0)
-    /* 342BB0 00442A30 8400013C */  lui        $at, %hi(D_00840330)
+    /* 342BB0 00442A30 8400013C */  lui        $at, %hi(ms_vecPedDeskAnimOffset__13CCarEnterExit)
     /* 342BB4 00442A34 81100346 */  sub.s      $f2, $f2, $f3
-    /* 342BB8 00442A38 300322E4 */  swc1       $f2, %lo(D_00840330)($at)
+    /* 342BB8 00442A38 300322E4 */  swc1       $f2, %lo(ms_vecPedDeskAnimOffset__13CCarEnterExit)($at)
     /* 342BBC 00442A3C 180042C4 */  lwc1       $f2, 0x18($v0)
     /* 342BC0 00442A40 8400013C */  lui        $at, %hi(D_00840334)
     /* 342BC4 00442A44 41080246 */  sub.s      $f1, $f1, $f2
@@ -258,10 +258,10 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342C38 00442AB8 21104300 */  addu       $v0, $v0, $v1
   .L00442ABC:
     /* 342C3C 00442ABC 140040C4 */  lwc1       $f0, 0x14($v0)
-    /* 342C40 00442AC0 8400013C */  lui        $at, %hi(D_00840340)
-    /* 342C44 00442AC4 400320E4 */  swc1       $f0, %lo(D_00840340)($at)
-    /* 342C48 00442AC8 8400013C */  lui        $at, %hi(D_00840340)
-    /* 342C4C 00442ACC 400322C4 */  lwc1       $f2, %lo(D_00840340)($at)
+    /* 342C40 00442AC0 8400013C */  lui        $at, %hi(ms_vecPedChairAnimOffset__13CCarEnterExit)
+    /* 342C44 00442AC4 400320E4 */  swc1       $f0, %lo(ms_vecPedChairAnimOffset__13CCarEnterExit)($at)
+    /* 342C48 00442AC8 8400013C */  lui        $at, %hi(ms_vecPedChairAnimOffset__13CCarEnterExit)
+    /* 342C4C 00442ACC 400322C4 */  lwc1       $f2, %lo(ms_vecPedChairAnimOffset__13CCarEnterExit)($at)
     /* 342C50 00442AD0 180040C4 */  lwc1       $f0, 0x18($v0)
     /* 342C54 00442AD4 8400013C */  lui        $at, %hi(D_00840344)
     /* 342C58 00442AD8 440320E4 */  swc1       $f0, %lo(D_00840344)($at)
@@ -274,9 +274,9 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342C74 00442AF4 8400013C */  lui        $at, %hi(D_00840348)
     /* 342C78 00442AF8 480320C4 */  lwc1       $f0, %lo(D_00840348)($at)
     /* 342C7C 00442AFC 140043C4 */  lwc1       $f3, 0x14($v0)
-    /* 342C80 00442B00 8400013C */  lui        $at, %hi(D_00840340)
+    /* 342C80 00442B00 8400013C */  lui        $at, %hi(ms_vecPedChairAnimOffset__13CCarEnterExit)
     /* 342C84 00442B04 81100346 */  sub.s      $f2, $f2, $f3
-    /* 342C88 00442B08 400322E4 */  swc1       $f2, %lo(D_00840340)($at)
+    /* 342C88 00442B08 400322E4 */  swc1       $f2, %lo(ms_vecPedChairAnimOffset__13CCarEnterExit)($at)
     /* 342C8C 00442B0C 180042C4 */  lwc1       $f2, 0x18($v0)
     /* 342C90 00442B10 8400013C */  lui        $at, %hi(D_00840344)
     /* 342C94 00442B14 41080246 */  sub.s      $f1, $f1, $f2

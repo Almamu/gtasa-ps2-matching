@@ -17,10 +17,10 @@ dlabel __vt__26CTaskComplexOpenDriverDoor
     /* 56046C 006602EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560470 006602F0 40674200 */ .word MakeAbortable__20CTaskComplexEnterCarFP4CPediPC6CEvent
     /* 560474 006602F4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 560478 006602F8 10774200 */ .word func_00427710
+    /* 560478 006602F8 10774200 */ .word CreateNextSubTask__20CTaskComplexEnterCarFP4CPed
     /* 56047C 006602FC C0684200 */ .word CreateFirstSubTask__20CTaskComplexEnterCarFP4CPed
     /* 560480 00660300 208A4200 */ .word ControlSubTask__20CTaskComplexEnterCarFP4CPed
-    /* 560484 00660304 808E4200 */ .word func_00428E80
+    /* 560484 00660304 808E4200 */ .word CreateNextSubTask_AfterSimpleCarAlign__20CTaskComplexEnterCarFP4CPed
     /* 560488 00660308 00000000 */ .word 0x00000000
     /* 56048C 0066030C 00000000 */ .word 0x00000000
 enddlabel __vt__26CTaskComplexOpenDriverDoor

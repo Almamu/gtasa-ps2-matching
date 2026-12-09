@@ -10,7 +10,7 @@ dlabel __vt__35CTaskSimpleAffectSecondaryBehaviour
     /* 561A90 00661910 00000000 */ .word 0x00000000
     /* 561A94 00661914 00000000 */ .word 0x00000000
     /* 561A98 00661918 10264700 */ .word __dt__35CTaskSimpleAffectSecondaryBehaviourFv
-    /* 561A9C 0066191C A0624700 */ .word func_004762A0
+    /* 561A9C 0066191C A0624700 */ .word Clone__35CTaskSimpleAffectSecondaryBehaviourCFv
     /* 561AA0 00661920 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 561AA4 00661924 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 561AA8 00661928 20634700 */ .word GetTaskType__35CTaskSimpleAffectSecondaryBehaviourCFv

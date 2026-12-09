@@ -775,10 +775,11 @@ bool CTaskSimpleDead::ProcessPed(CPed *pPed)
     {
         pPed->SetUsesCollision(false);
         m_bHasDrowned = false;
+        // set before the anim on the PS2 (0x41AEF4)
+        bSetSlopeAngles = true;
         CAnimBlendAssociation *pAnim =
             CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_HIT_FLOOR_FRONT, 8.0f);
         pAnim->ClearFlag(ABA_FLAG_ISFINISHAUTOREMOVE);
-        bSetSlopeAngles = true;
     }
     else if (pPed->GetUsesCollision() && !m_bHasDrowned && pPed->GetIsStanding() && pPed->m_pGroundPhysical == NULL)
     {
@@ -1037,7 +1038,8 @@ bool CTaskSimpleSitIdle::ProcessPed(CPed *pPed)
             {
                 CVector pedToPed = pClosestPed->GetPosition() - pPed->GetPosition();
                 float dot = DotProduct(pedToPed, pPed->GetForward());
-                if (dot > SIT_IDLE_LOOK_PED_MIN_DOT &&
+                // the ped tested again on the PS2 (0x41BD4C)
+                if (pClosestPed && dot > SIT_IDLE_LOOK_PED_MIN_DOT &&
                     CGeneral::GetRandomNumberInRange(0, 100) < SIT_IDLE_LOOK_PED_PERCENT)
                 {
                     triggeredLookAt = true;
@@ -1886,35 +1888,32 @@ bool CTaskComplexUseEffect::MakeAbortable(CPed *pPed, const int iPriority, const
 
 CTask *CTaskComplexUseEffect::CreateNextSubTask(CPed *pPed)
 {
-    if (m_pAttractor && GetPedAttractorManager()->GetRelevantAttractor(pPed, m_pEffect, m_pEntity) == m_pAttractor)
+    // PS2: no relevant attractor test (0x41E2E0)
+    if (m_pAttractor)
         return m_pAttractor->GetTaskForPed(pPed);
     return NULL;
 }
 
 CTask *CTaskComplexUseEffect::CreateFirstSubTask(CPed *pPed)
 {
-    TIDYREF(m_pPed, (CEntity **)&m_pPed);
+    // PS2: the reference tidied under its own test and registered by the member, and no scripted effect test
+    // (0x41E310)
+    if (m_pPed)
+        TIDYREF(m_pPed, (CEntity **)&m_pPed);
     m_pPed = pPed;
-    if (pPed)
-        REGREF(pPed, (CEntity **)&m_pPed);
+    if (m_pPed)
+        REGREF(m_pPed, (CEntity **)&m_pPed);
     if (m_bAbort)
     {
         m_pAttractor = NULL;
     }
-    else if (m_pEntity || CScripted2dEffects::GetIndex(m_pEffect) >= 0)
+    else if (m_pEntity)
     {
-        if (m_pEntity)
-        {
-            m_pAttractor = GetPedAttractorManager()->RegisterPedWithAttractor(pPed, m_pEffect, m_pEntity, m_iMoveState);
-        }
-        else
-        {
-            m_pAttractor = GetPedAttractorManager()->RegisterPedWithAttractor(pPed, m_pEffect, NULL, m_iMoveState);
-        }
+        m_pAttractor = GetPedAttractorManager()->RegisterPedWithAttractor(pPed, m_pEffect, m_pEntity, m_iMoveState);
     }
     else
     {
-        m_pAttractor = NULL;
+        m_pAttractor = GetPedAttractorManager()->RegisterPedWithAttractor(pPed, m_pEffect, NULL, m_iMoveState);
     }
     if (m_pAttractor)
         return m_pAttractor->GetTaskForPed(pPed);
@@ -2065,11 +2064,9 @@ CTask *CTaskComplexUseAttractor::CreateFirstSubTask(CPed *pPed)
     return pFirstSubTask;
 }
 
+// PS2: no shattered object test (0x41EC30 only returns the subtask)
 CTask *CTaskComplexUseAttractor::ControlSubTask(CPed *pPed)
 {
-    if (m_pAttractor && m_pAttractor->GetEntity() && m_pAttractor->GetEntity()->GetType() == ENTITY_TYPE_OBJECT &&
-        ((CObject *)m_pAttractor->GetEntity())->m_nObjectFlags.bHasBeenShattered)
-        m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_LEISURE, NULL);
     return m_pSubTask;
 }
 

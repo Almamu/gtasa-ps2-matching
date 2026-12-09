@@ -878,8 +878,9 @@ CTask *CTaskComplexInAirAndLand::CreateNextSubTask(CPed *pPed)
             {
                 // PC's sets the quieter volume first
                 float vol = IN_AIR_COLLAPSE_NOISE;
+                // added on the PS2: 60 + 15 (0x4C40F8)
                 if (pPed->GetPlayerData()->m_pClothes->GetIsWearingBalaclava())
-                    vol = IN_AIR_COLLAPSE_NOISE_BALACLAVA;
+                    vol += IN_AIR_COLLAPSE_NOISE_BALACLAVA - IN_AIR_COLLAPSE_NOISE;
                 CEventSoundQuiet eventFootstepNoise(pPed, vol, -1, CVector(0.0f, 0.0f, 0.0f));
                 GetEventGlobalGroup()->Add(eventFootstepNoise, false);
             }
@@ -909,7 +910,7 @@ CTask *CTaskComplexInAirAndLand::CreateNextSubTask(CPed *pPed)
                 // PC's sets the quieter volume first
                 float vol = IN_AIR_LAND_NOISE;
                 if (pPed->GetPlayerData()->m_pClothes->GetIsWearingBalaclava())
-                    vol = IN_AIR_LAND_NOISE_BALACLAVA;
+                    vol += IN_AIR_LAND_NOISE_BALACLAVA - IN_AIR_LAND_NOISE;  // added, as above (55 + 15)
                 CEventSoundQuiet eventFootstepNoise(pPed, vol, -1, CVector(0.0f, 0.0f, 0.0f));
                 GetEventGlobalGroup()->Add(eventFootstepNoise, false);
             }

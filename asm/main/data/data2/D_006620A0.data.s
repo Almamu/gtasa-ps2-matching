@@ -16,7 +16,7 @@ dlabel __vt__22CTaskInteriorSitAtDesk
     /* 562238 006620B8 804F4B00 */ .word GetTaskType__22CTaskInteriorSitAtDeskCFv
     /* 56223C 006620BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562240 006620C0 00454B00 */ .word MakeAbortable__22CTaskInteriorSitAtDeskFP4CPediPC6CEvent
-    /* 562244 006620C4 70454B00 */ .word func_004B4570
+    /* 562244 006620C4 70454B00 */ .word ProcessPed__22CTaskInteriorSitAtDeskFP4CPed
     /* 562248 006620C8 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 56224C 006620CC 00000000 */ .word 0x00000000
 enddlabel __vt__22CTaskInteriorSitAtDesk

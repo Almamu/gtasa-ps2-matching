@@ -25,6 +25,6 @@ dlabel __vt__33CEventAcquaintancePedHateBadlyLit
     /* 561EFC 00661D7C 20F41300 */ .word DoInformVehicleOccupants__6CEventCFP4CPed
     /* 561F00 00661D80 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 561F04 00661D84 F04C4800 */ .word CanBeInterruptedBySameEvent__33CEventAcquaintancePedHateBadlyLitCFv
-    /* 561F08 00661D88 204C4800 */ .word func_00484C20
+    /* 561F08 00661D88 204C4800 */ .word CloneEditable__33CEventAcquaintancePedHateBadlyLitCFv
     /* 561F0C 00661D8C 00000000 */ .word 0x00000000
 enddlabel __vt__33CEventAcquaintancePedHateBadlyLit

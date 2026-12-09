@@ -18,7 +18,7 @@ dlabel __vt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_
     /* 5617E0 00661660 A0E64500 */ .word MakeAbortable__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_FP4CPediPC6CEvent
     /* 5617E4 00661664 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5617E8 00661668 20E74500 */ .word CreateNextSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_FP4CPed
-    /* 5617EC 0066166C 30EA4500 */ .word func_0045EA30
+    /* 5617EC 0066166C 30EA4500 */ .word CreateFirstSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_FP4CPed
     /* 5617F0 00661670 F0EB4500 */ .word ControlSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_FP4CPed
     /* 5617F4 00661674 00000000 */ .word 0x00000000
     /* 5617F8 00661678 00000000 */ .word 0x00000000

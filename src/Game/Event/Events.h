@@ -1102,10 +1102,11 @@ class CEventAcquaintancePedHateBadlyLit : public CEventAcquaintancePed
 public:
     CEventAcquaintancePedHateBadlyLit(CPed *pAcquaintancePed, const int iTimeSpotted,
                                       const CVector &vTargetPosAtSpotTime)
-        : CEventAcquaintancePed(pAcquaintancePed)
+        : CEventAcquaintancePed(pAcquaintancePed),
+          m_iTimeSpotted(iTimeSpotted),
+          // copy-constructed (three loads, then the stores: 0x484C74)
+          m_vTargetPosAtSpotTime(vTargetPosAtSpotTime)
     {
-        m_iTimeSpotted = iTimeSpotted;
-        m_vTargetPosAtSpotTime = vTargetPosAtSpotTime;
         if (m_iTimeSpotted == -1)
         {
             m_iTimeSpotted = CTimer::GetTimeInMilliseconds();

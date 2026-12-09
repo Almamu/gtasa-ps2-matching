@@ -59,12 +59,15 @@ static const float DUCK_MIN_MOVE_SPEED = 0.6f;
 // used once with no meaning beyond it. Android's TaskSecondary.cpp has 30 of their 30 values as literals too, and no
 // name is known for them, so they stay numbers (#4452).
 
+// not inlined into Clone on the PS2 (0x4763D0 calls it), as for the constructors below
+#pragma auto_inline off
 CTaskSimpleShakeFist::CTaskSimpleShakeFist()
     : CTaskSimple(),
       m_bIsFinished(false),
       m_pAnim(NULL)
 {
 }
+#pragma auto_inline on
 
 CTaskSimpleShakeFist::~CTaskSimpleShakeFist()
 {
@@ -351,6 +354,7 @@ void CTaskComplexFacial::StopAll()
         m_stopAll = true;
 }
 
+#pragma auto_inline off
 CTaskSimpleAffectSecondaryBehaviour::CTaskSimpleAffectSecondaryBehaviour(const bool bAdd, const int iType, CTask *pTask)
     : CTaskSimple(),
       m_bAdd(bAdd),
@@ -358,6 +362,7 @@ CTaskSimpleAffectSecondaryBehaviour::CTaskSimpleAffectSecondaryBehaviour(const b
       m_pTask(pTask)
 {
 }
+#pragma auto_inline on
 
 CTaskSimpleAffectSecondaryBehaviour::~CTaskSimpleAffectSecondaryBehaviour()
 {
@@ -888,6 +893,7 @@ CTaskSimplePickUpEntity::CTaskSimplePickUpEntity(CEntity *pEntity, const CVector
 {
 }
 
+#pragma auto_inline off
 CTaskSimplePickUpEntity::CTaskSimplePickUpEntity(CEntity *pEntity, const CVector *pVecOffset, uint8 nBone,
                                                  uint8 nOrientateFlags, CAnimBlock *pAnimBlock,
                                                  CAnimBlendHierarchy *pAnimHierarchy, int32 nFlags,
@@ -897,7 +903,9 @@ CTaskSimplePickUpEntity::CTaskSimplePickUpEntity(CEntity *pEntity, const CVector
       m_vecTargetOffset(0.0f, 0.0f, 0.0f)
 {
 }
+#pragma auto_inline on
 
+#pragma auto_inline off
 CTaskSimplePutDownEntity::CTaskSimplePutDownEntity(CEntity *pEntity, const CVector *pVecOffset, uint8 nBone,
                                                    uint8 nOrientateFlags, AnimationId nAnimId, AssocGroupId nAnimGroup,
                                                    float fTimeToDrop)
@@ -905,6 +913,7 @@ CTaskSimplePutDownEntity::CTaskSimplePutDownEntity(CEntity *pEntity, const CVect
       m_fTimeToDrop(fTimeToDrop)
 {
 }
+#pragma auto_inline on
 
 CTaskSimplePutDownEntity::CTaskSimplePutDownEntity(CEntity *pEntity, const CVector *pVecOffset, uint8 nBone,
                                                    uint8 nOrientateFlags, const char *pAnimName,
@@ -914,6 +923,7 @@ CTaskSimplePutDownEntity::CTaskSimplePutDownEntity(CEntity *pEntity, const CVect
 {
 }
 
+#pragma auto_inline off
 CTaskSimplePutDownEntity::CTaskSimplePutDownEntity(CEntity *pEntity, const CVector *pVecOffset, uint8 nBone,
                                                    uint8 nOrientateFlags, CAnimBlock *pAnimBlock,
                                                    CAnimBlendHierarchy *pAnimHierarchy, int32 nFlags,
@@ -922,6 +932,7 @@ CTaskSimplePutDownEntity::CTaskSimplePutDownEntity(CEntity *pEntity, const CVect
       m_fTimeToDrop(fTimeToDrop)
 {
 }
+#pragma auto_inline on
 
 CTaskSimplePutDownEntity::CTaskSimplePutDownEntity()
     : CTaskSimpleHoldEntity(NULL, NULL, PED_HANDR, 1, ANIM_STD_NUM, ANIM_STD_PED, false),
@@ -1271,6 +1282,8 @@ bool CTaskSimpleDuck::MakeAbortable(CPed *pPed, const int iPriority, const CEven
     }
 }
 
+// not inlined into ProcessPed on the PS2 (0x4756B0 calls it)
+#pragma auto_inline off
 bool CTaskSimpleDuck::AbortBecauseOfOtherDuck(CPed *pPed)
 {
     if (m_pDuckAnim)
@@ -1288,6 +1301,7 @@ bool CTaskSimpleDuck::AbortBecauseOfOtherDuck(CPed *pPed)
     m_bIsFinished = true;
     return true;
 }
+#pragma auto_inline on
 
 CTask *CTaskSimpleDuck::RestartTask(CPed *pPed)
 {
@@ -1344,11 +1358,7 @@ bool CTaskSimpleDuck::ProcessPed(CPed *pPed)
         return false;
 
     if (m_bIsInControl)
-    {
         m_nCountDownFrames = DUCK_IN_CONTROL_COUNTDOWN_FRAMES;
-        if (m_nLengthOfDuck > 0 && CTimer::GetTimeInMilliseconds() > m_nStartTime + m_nLengthOfDuck)
-            MakeAbortable(pPed, ABORT_PRIORITY_LEISURE, NULL);
-    }
     else
     {
         if (m_nCountDownFrames-- == 0)
@@ -1361,6 +1371,10 @@ bool CTaskSimpleDuck::ProcessPed(CPed *pPed)
         }
         return false;
     }
+
+    // after the if on the PS2 (0x4757AC)
+    if (m_nLengthOfDuck > 0 && CTimer::GetTimeInMilliseconds() > m_nStartTime + m_nLengthOfDuck)
+        MakeAbortable(pPed, ABORT_PRIORITY_LEISURE, NULL);
 
     if (m_nShotWhizzingCounter > 0)
         m_nShotWhizzingCounter = m_nLengthOfDuck - CTimer::GetTimeElapsedInMilliseconds();
@@ -1409,9 +1423,11 @@ bool CTaskSimpleDuck::ControlDuckMove(CVector2D vecMove)
         return true;
 
     float maxAccel = CTimer::GetTimeStep() * DUCK_MOVE_ACCEL;
-    if (vecMove.y - m_vecMoveCommand.y > maxAccel)
+    // the difference computed once on the PS2 (0x475A20)
+    float diff = vecMove.y - m_vecMoveCommand.y;
+    if (diff > maxAccel)
         m_vecMoveCommand.y += maxAccel;
-    else if (vecMove.y - m_vecMoveCommand.y < -maxAccel)
+    else if (diff < -maxAccel)
         m_vecMoveCommand.y -= maxAccel;
     else
         m_vecMoveCommand.y = vecMove.y;

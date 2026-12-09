@@ -17,6 +17,6 @@ dlabel __vt__24CTaskComplexInAirAndLand
     /* 56268C 0066250C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562690 00662510 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562694 00662514 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 562698 00662518 003F4C00 */ .word func_004C3F00
+    /* 562698 00662518 003F4C00 */ .word CreateNextSubTask__24CTaskComplexInAirAndLandFP4CPed
     /* 56269C 0066251C B03E4C00 */ .word CreateFirstSubTask__24CTaskComplexInAirAndLandFP4CPed
 enddlabel __vt__24CTaskComplexInAirAndLand

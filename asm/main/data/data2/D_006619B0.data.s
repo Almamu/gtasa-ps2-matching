@@ -10,7 +10,7 @@ dlabel __vt__20CTaskSimpleShakeFist
     /* 561B30 006619B0 00000000 */ .word 0x00000000
     /* 561B34 006619B4 00000000 */ .word 0x00000000
     /* 561B38 006619B8 B0194700 */ .word __dt__20CTaskSimpleShakeFistFv
-    /* 561B3C 006619BC D0634700 */ .word func_004763D0
+    /* 561B3C 006619BC D0634700 */ .word Clone__20CTaskSimpleShakeFistCFv
     /* 561B40 006619C0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 561B44 006619C4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 561B48 006619C8 00644700 */ .word GetTaskType__20CTaskSimpleShakeFistCFv

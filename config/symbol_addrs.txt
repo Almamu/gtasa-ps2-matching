@@ -96,3 +96,11 @@ Initialise__6CWorldFv = 0x0027DE40;
 __vt__16CWeaponModelInfo = 0x0065C9C0;
 __vt__22CDamageAtomicModelInfo = 0x0065D400;
 __vt__28CEventVehicleDamageCollision = 0x0065B890;
+// CPedGroup's default task allocators, placed by their slots (AllocateDefaultTasks known) and confirmed by GetType's
+// constant (4, 5, 3, 2, 1, 0)
+__vt__43CPedGroupDefaultTaskAllocatorSitInLeaderCar = 0x00661EA0;
+__vt__35CPedGroupDefaultTaskAllocatorRandom = 0x00661EB0;
+__vt__33CPedGroupDefaultTaskAllocatorChat = 0x00661EF0;
+__vt__39CPedGroupDefaultTaskAllocatorStandStill = 0x00661F00;
+__vt__42CPedGroupDefaultTaskAllocatorFollowLimited = 0x00661F10;
+__vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans = 0x00661F20;

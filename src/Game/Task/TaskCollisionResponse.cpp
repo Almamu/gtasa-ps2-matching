@@ -666,7 +666,7 @@ bool CTaskSimpleKillPedWithCar::ProcessPed(CPed *pPed)
 
     int iPedHitSide = CPedGeometryAnalyser::ComputePedHitSide(*pPed, *m_pVehicle);
 
-    int iPedPushDir;
+    int iPedPushDir = KILL_PED_WITH_CAR_PUSH_UP;  // initialised on the PS2 (0x44696C)
     eWeaponType eHitType = WEAPONTYPE_RAMMEDBYCAR;
     if (CMaths::Abs(fDistLat) > fCarWidth * KILL_PED_WITH_CAR_SIDE_WIDTH_FRACTION)
     {
@@ -727,8 +727,8 @@ bool CTaskSimpleKillPedWithCar::ProcessPed(CPed *pPed)
         {
             CVector vUpwards;
             vUpwards.FromMultiply(vUp, fCarHeight);
-            CVector vTopPoint = vUpwards;
-            vTopPoint += vVehPos;
+            CVector vTopPoint;
+            vTopPoint.FromAdd(vVehPos, vUpwards);  // one sum on the PS2, the position first (0x446C8C)
             fMaxHeight = vTopPoint.z;
             fLongDistanceToMaxHeightPoint = fForwardSpeed > 0.0f ? fCarLengthToFront : -fCarLengthToBack;
         }

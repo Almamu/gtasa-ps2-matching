@@ -1203,22 +1203,20 @@ int CPedAcquaintanceScanner::ScanAcquaintanceTypes(const CPed &ped, const int iA
     {
         if (iAcquaintanceScanTypeExclusive == -1 || iAcquaintanceScanTypeExclusive == iAcquaintanceScanType)
         {
+            // PS2: the flag set by two ifs, the riot test in the condition (the flag is in a0, not kept over its calls:
+            // 0x47BE20)
             bool bIsAcquaintance = false;
             if (iAcquaintanceScanTypeExclusive == -1 && iAcquaintanceScanType == ACQUAINTANCE_TYPE_PED_IGNORE &&
                 pOtherPed->GetPedType() == PEDTYPE_COP)
             {
                 bIsAcquaintance = true;
             }
-            else
+            if (!bIsAcquaintance)
             {
                 const int32 nAcquaintanceBitField = ped.m_acquaintances.GetAcquaintances(iAcquaintanceScanType);
-                // PC sets the flag from the test (setne) and then tests it
                 bIsAcquaintance = (CPedType::GetPedFlag(pOtherPed->GetPedType()) & nAcquaintanceBitField) != 0;
-                if (!bIsAcquaintance && CGameLogic::LaRiotsActiveHere() && CanJoinLARiot(ped, *pOtherPed))
-                    bIsAcquaintance = true;
             }
-
-            if (bIsAcquaintance &&
+            if ((bIsAcquaintance || (CGameLogic::LaRiotsActiveHere() && CanJoinLARiot(ped, *pOtherPed))) &&
                 (fLightLevel > 0.0f || (iAcquaintanceScanType == ACQUAINTANCE_TYPE_PED_HATE && fLightLevel != 0.0f)))
             {
                 pAcquaintancePed = pOtherPed;
@@ -1227,7 +1225,8 @@ int CPedAcquaintanceScanner::ScanAcquaintanceTypes(const CPed &ped, const int iA
                 if (iAcquaintanceScanTypeExclusive != -1)
                     return iAcquaintanceScanTypeExclusive;
 
-                if (pAcquaintancePed)
+                // the exclusive type tested again on the PS2 (0x47BEC0)
+                if (pAcquaintancePed && iAcquaintanceScanTypeExclusive == -1)
                 {
                     const bool bAdded = AddAcquaintanceEvent(ped, iAcquaintancePedScanType, pAcquaintancePed);
                     // a double 0 on PC

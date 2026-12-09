@@ -3008,6 +3008,10 @@ bool CTaskSimpleGunControl::ProcessPed(CPed *pPed)
                 nCommand = GCOMMAND_AIM;
             }
             break;
+        // the continuous case's code comes before the clip's on the PS2 (0x408410)
+        case FTASK_FIRE_CONTINUOUS:
+            nCommand = GCOMMAND_FIREBURST;
+            break;
         case FTASK_FIRE_CLIP:
             if (pTaskUseGun && pTaskUseGun->GetCurrentCommand() == GCOMMAND_RELOAD)
             {
@@ -3016,9 +3020,6 @@ bool CTaskSimpleGunControl::ProcessPed(CPed *pPed)
             }
             else
                 nCommand = GCOMMAND_FIREBURST;
-            break;
-        case FTASK_FIRE_CONTINUOUS:
-            nCommand = GCOMMAND_FIREBURST;
             break;
         case FTASK_END:
             nCommand = GCOMMAND_END_LEISURE;
@@ -4077,6 +4078,7 @@ CTask *CTaskComplexKillPedOnFoot::CreateNextSubTask(CPed *pPed)
     {
         switch (m_pSubTask->GetTaskType())
         {
+        // the cases in the PS2's order (compared from the last up, 0x40A7B4)
         case CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED:
             p = CreateSubTask(CTaskTypes::TASK_COMPLEX_LEAVE_CAR, pPed);
             break;
@@ -4091,7 +4093,7 @@ CTask *CTaskComplexKillPedOnFoot::CreateNextSubTask(CPed *pPed)
                 p = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED, pPed);
                 break;
             }
-            fDistanceToTarget = (m_pTargetPed->GetPosition() - pPed->GetPosition()).Magnitude();
+            fDistanceToTarget = CVector(m_pTargetPed->GetPosition() - pPed->GetPosition()).Magnitude();  // as above
             if (m_pTargetPed &&
                 (CCullZones::NoPolice() || (m_pTargetPed->m_pGroundPhysical != NULL) &&
                                                m_pTargetPed->m_pGroundPhysical != pPed->m_pGroundPhysical &&
@@ -4123,13 +4125,27 @@ CTask *CTaskComplexKillPedOnFoot::CreateNextSubTask(CPed *pPed)
                 p = CreateSubTask(CTaskTypes::TASK_COMPLEX_DESTROY_CAR, pPed);
             break;
         }
+        case CTaskTypes::TASK_NONE:
+        case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+            p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+            break;
+        case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_ARMED:
+        case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_MELEE:
+            p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+            break;
+        case CTaskTypes::TASK_COMPLEX_DESTROY_CAR:
+            p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+            break;
+        case CTaskTypes::TASK_COMPLEX_SIGNAL_AT_PED:
+            p = NULL;
+            break;
         case CTaskTypes::TASK_SIMPLE_PAUSE:
             if (pPed->GetPedType() == PEDTYPE_COP && ((CCopPed *)pPed)->m_bRoadBlockCop)
             {
-                if (FindPlayerWanted()->m_nChanceOnRoadBlock <= 0)
-                    p = CreateSubTask(CTaskTypes::TASK_SIMPLE_PAUSE, pPed);
-                else
+                if (FindPlayerWanted()->m_nChanceOnRoadBlock > 0)  // this way round on the PS2 (0x40AB48)
                     p = CreateSubTask(CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_ARMED, pPed);
+                else
+                    p = CreateSubTask(CTaskTypes::TASK_SIMPLE_PAUSE, pPed);
             }
             else if (m_bWaitForPlayerToBeSafe && m_bWaitingForPlayerToBeSafe &&
                      !FindPlayerWanted()->m_EverybodyBackOff)
@@ -4139,20 +4155,6 @@ CTask *CTaskComplexKillPedOnFoot::CreateNextSubTask(CPed *pPed)
             }
             else
                 p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-            break;
-        case CTaskTypes::TASK_NONE:
-        case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-            p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-            break;
-        case CTaskTypes::TASK_COMPLEX_DESTROY_CAR:
-            p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-            break;
-        case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_MELEE:
-        case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT_ARMED:
-            p = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-            break;
-        case CTaskTypes::TASK_COMPLEX_SIGNAL_AT_PED:
-            p = NULL;
             break;
         }
     }
@@ -4172,7 +4174,8 @@ CTask *CTaskComplexKillPedOnFoot::CreateFirstSubTask(CPed *pPed)
     }
     if (m_pTargetPed->m_nHealth <= 0.0f)
         m_bTargetKilled = true;
-    float fDistanceToTarget = (m_pTargetPed->GetPosition() - pPed->GetPosition()).Magnitude();
+    // through a copy of the difference on the PS2 (0x40AD38)
+    float fDistanceToTarget = CVector(m_pTargetPed->GetPosition() - pPed->GetPosition()).Magnitude();
     if (m_pTargetPed->IsPlayer())
         pPlayerPed = (CPlayerPed *)m_pTargetPed;
     if (pPed->m_pMyVehicle && pPed->m_nPedFlags.bInVehicle)
@@ -4203,16 +4206,18 @@ CTask *CTaskComplexKillPedOnFoot::CreateFirstSubTask(CPed *pPed)
             CVector2D vec2DCarSpeed = CVector2D::ConvertTo2D(m_pTargetPed->m_pMyVehicle->m_vecMoveSpeed);
             m_bRoomToDragPedOutOfCar = true;
             // shoot the vehicle unless the ped can be dragged out (the room check is stored as it's made)
+            // the aircraft test an if of its own on the PS2 (0x40AF0C)
             if (m_pTargetPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_HELI ||
-                m_pTargetPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE ||
-                pPed->m_nPedFlags.bStayInSamePlace || vec2DCarSpeed.Magnitude() > KILL_PED_CAR_MOVING_SPEED ||
+                m_pTargetPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE)
+                pFirstSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_DESTROY_CAR, pPed);
+            else if (pPed->m_nPedFlags.bStayInSamePlace || vec2DCarSpeed.Magnitude() > KILL_PED_CAR_MOVING_SPEED ||
                 !m_pTargetPed->m_pMyVehicle->CanPedOpenLocks(pPed) ||
                 (m_pTargetPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE &&
                  !pPed->m_WeaponSlots[pPed->m_nCurrentWeapon].IsTypeMelee()) ||
                 m_pTargetPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT ||
-                (m_bRoomToDragPedOutOfCar = CCarEnterExit::IsRoomForPedToLeaveCar(
-                     *m_pTargetPed->m_pMyVehicle,
-                     CCarEnterExit::ComputeTargetDoorToExit(*m_pTargetPed->m_pMyVehicle, *m_pTargetPed), NULL)) != true)
+                !(m_bRoomToDragPedOutOfCar = CCarEnterExit::IsRoomForPedToLeaveCar(
+                      *m_pTargetPed->m_pMyVehicle,
+                      CCarEnterExit::ComputeTargetDoorToExit(*m_pTargetPed->m_pMyVehicle, *m_pTargetPed), NULL)))
                 pFirstSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_DESTROY_CAR, pPed);
             else if (!m_pTargetPed->m_nPedFlags.bDontDragMeOutCar)
                 pFirstSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_DRAG_PED_FROM_CAR, pPed);
@@ -4906,7 +4911,7 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateFirstSubTask(CPed *pPed)
     CTask *pFirstSubTask = NULL;
     CWeaponInfo *pWeaponInfo = CWeaponInfo::GetWeaponInfo(pPed->GetWeapon()->GetWeaponType(), pPed->GetWeaponSkill());
     if (m_pTargetPed == NULL)
-        return pFirstSubTask;
+        return NULL;
     CVector vecToTarget = m_pTargetPed->GetPosition() - pPed->GetPosition();
     float CurrentDist = vecToTarget.Magnitude();
     bool bPlayerHasRangeWeapon = !m_pTargetPed->GetWeapon()->IsTypeMelee();
@@ -4917,8 +4922,8 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateFirstSubTask(CPed *pPed)
                                                       bPlayerHasRangeWeapon)))
     {
         pPed->ReleaseCoverPoint();
-        pPed->m_pCoverPoint = CCover::FindAndReserveCoverPoint(pPed, m_pTargetPed->GetPosition(), false);
-        if (pPed->m_pCoverPoint)
+        // the found point tested, not read back (0x40D814)
+        if ((pPed->m_pCoverPoint = CCover::FindAndReserveCoverPoint(pPed, m_pTargetPed->GetPosition(), false)) != NULL)
         {
             // unlike Android, the original doesn't test isCover
             CVector CoverCoors;
@@ -4935,21 +4940,26 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateFirstSubTask(CPed *pPed)
                 pPed->ReleaseCoverPoint();
         }
     }
-    if (pFirstSubTask)
-        return pFirstSubTask;
-    if (!(vecToTarget.MagnitudeSqr() > pWeaponInfo->GetTargetRange() * pWeaponInfo->GetTargetRange() *
-          KILL_PED_ARMED_ATTACK_RANGE_FRAC_SQR) &&
-        LineOfSightClearForAttack(pPed))
-        pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
-    else if (pPed->m_nPedFlags.bStayInSamePlace || pPed->m_nPedFlags.bKindaStayInSamePlace)
+    // PS2: the rest under a test of no subtask yet, the attack case last (0x40D8E4)
+    if (pFirstSubTask == NULL)
     {
-        if (!LineOfSightClearForAttack(pPed) && !pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_THROW))
-            pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
+        if (vecToTarget.MagnitudeSqr() > KILL_PED_ARMED_ATTACK_RANGE_FRAC_SQR * pWeaponInfo->GetTargetRange() *
+                                             pWeaponInfo->GetTargetRange() ||
+            !LineOfSightClearForAttack(pPed))
+        {
+            if (!pPed->m_nPedFlags.bStayInSamePlace && !pPed->m_nPedFlags.bKindaStayInSamePlace)
+                pFirstSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);
+            else
+            {
+                if (!LineOfSightClearForAttack(pPed) && !pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_THROW))
+                    pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
+                else
+                    pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_PAUSE, pPed);
+            }
+        }
         else
-            pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_PAUSE, pPed);
+            pFirstSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
     }
-    else
-        pFirstSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);
     return pFirstSubTask;
 }
 

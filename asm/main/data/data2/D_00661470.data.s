@@ -18,7 +18,7 @@ dlabel __vt__28CTaskComplexFollowPointRoute
     /* 561610 00661490 10204500 */ .word MakeAbortable__28CTaskComplexFollowPointRouteFP4CPediPC6CEvent
     /* 561614 00661494 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561618 00661498 A0294500 */ .word CreateNextSubTask__28CTaskComplexFollowPointRouteFP4CPed
-    /* 56161C 0066149C 602E4500 */ .word func_00452E60
+    /* 56161C 0066149C 602E4500 */ .word CreateFirstSubTask__28CTaskComplexFollowPointRouteFP4CPed
     /* 561620 006614A0 B0364500 */ .word ControlSubTask__28CTaskComplexFollowPointRouteFP4CPed
     /* 561624 006614A4 00000000 */ .word 0x00000000
     /* 561628 006614A8 00000000 */ .word 0x00000000

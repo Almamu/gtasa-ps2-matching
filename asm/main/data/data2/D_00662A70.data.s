@@ -19,8 +19,8 @@ dlabel __vt__22CTaskComplexGangLeader
     /* 562C14 00662A94 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562C18 00662A98 F0D84D00 */ .word CreateNextSubTask__22CTaskComplexGangLeaderFP4CPed
     /* 562C1C 00662A9C 60DB4D00 */ .word CreateFirstSubTask__22CTaskComplexGangLeaderFP4CPed
-    /* 562C20 00662AA0 70DB4D00 */ .word func_004DDB70
-    /* 562C24 00662AA4 60E54D00 */ .word func_004DE560
+    /* 562C20 00662AA0 70DB4D00 */ .word ControlSubTask__22CTaskComplexGangLeaderFP4CPed
+    /* 562C24 00662AA4 60E54D00 */ .word ScanForStuff__22CTaskComplexGangLeaderFP4CPed
     /* 562C28 00662AA8 00000000 */ .word 0x00000000
     /* 562C2C 00662AAC 00000000 */ .word 0x00000000
 enddlabel __vt__22CTaskComplexGangLeader
