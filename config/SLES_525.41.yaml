@@ -19985,6 +19985,7 @@ segments:
       - [0x567DF0, sdata, sdata/D_00667C70]
       - [0x567DF8, sdata, sdata/D_00667C78]
       - [0x567E00, sdata, sdata/D_00667C80]
+      - [0x567E04, sdata, sdata/D_00667C84]
       - [0x567E0C, sdata, sdata/D_00667C8C]
       - [0x567E10, sdata, sdata/D_00667C90]
       - [0x567E18, sdata, sdata/D_00667C98]

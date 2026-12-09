@@ -238,7 +238,7 @@ glabel func_0088DA90
     /* 464 0088DDE4 C03AC624 */   addiu     $a2, $a2, %lo(D_00893AC0)
     /* 468 0088DDE8 D805A58F */  lw         $a1, 0x5D8($sp)
     /* 46C 0088DDEC 2D804000 */  daddu      $s0, $v0, $zero
-    /* 470 0088DDF0 B6DF0C0C */  jal        func_00337ED8
+    /* 470 0088DDF0 B6DF0C0C */  jal        RwStreamSkip
     /* 474 0088DDF4 2D200002 */   daddu     $a0, $s0, $zero
     /* 478 0088DDF8 DC05A68F */  lw         $a2, 0x5DC($sp)
     /* 47C 0088DDFC 2D200002 */  daddu      $a0, $s0, $zero

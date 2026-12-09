@@ -1270,11 +1270,22 @@ main:
   - SplitWaterTriangleAlongYLine__11CWaterLevelFiii7CRenParii7CRenParii7CRenPar
   - SyncWater__11CWaterLevelFv
   - TestQuadToGetWaterLevel__11CWaterLevelFP10CWaterQuadfffPfPfPf
+  - WaterLevelInitialise__11CWaterLevelFv
   flags: -O4,p -pragma 'cpp_extensions on'
   constants:
     '@13398': 0x0064BDE0
     '@13399': 0x0064BDC0
     '@13400': 0x0064BD90
+    '@5394': 0x005F8AF0
+    '@5395': 0x005F8B00
+    '@5396': 0x00664F98
+    '@5397': 0x005F8B10
+    '@5398': 0x005F8B70
+    '@5399': 0x005F8BD0
+    '@5400': 0x005F8C18
+    '@5401': 0x005F8C28
+    '@5402': 0x00664FA0
+    '@5403': 0x005F8C38
     '@GUARD@prevBeachBallCreatedPos$13267': 0x0066B4E4
     gWaterFogIndex: 0x0066B4D4
     gbPlayerIsInsideWaterFog: 0x0066B4D8
@@ -7365,9 +7376,14 @@ main:
   - SetFrontEndRenderStates__12CMenuManagerFv
 - src: src/Game/RwStuff/TxdLoad.cpp
   matched:
+  - RwTexDictionaryGtaStreamRead1__FP8RwStream
+  - RwTexDictionaryGtaStreamRead2__FP8RwStreamP15RwTexDictionary
   - RwTexDictionaryGtaStreamRead__FP8RwStream
   - WriteVideoCardCapsFile__Fv
   - destroyTexture__FP9RwTexturePv
+  constants:
+    numberTextures: 0x00667C80
+    streamPosition: 0x0066C400
 - src: src/Game/Animation/AnimBlendUpdate.cpp
   matched:
   - DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv

@@ -258,7 +258,7 @@ void CWaterLevel::WaterLevelInitialise()
 
     do
     {
-        FileID = CFileMgr::OpenFile(FileName, "rb");
+        FileID = CFileMgr::OpenFile(FileName, "r");  // "r" on the PS2 (its string at 0x664F98)
     } while (FileID < 0);
 
     m_nNumOfWaterTriangles = 0;

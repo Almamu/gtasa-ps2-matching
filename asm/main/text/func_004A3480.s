@@ -489,7 +489,7 @@ glabel func_004A3480
     /* 3A3D20 004A3BA0 09004012 */  beqz       $s2, .L004A3BC8
     /* 3A3D24 004A3BA4 00000000 */   nop
     /* 3A3D28 004A3BA8 3802A58F */  lw         $a1, 0x238($sp)
-    /* 3A3D2C 004A3BAC B6DF0C0C */  jal        func_00337ED8
+    /* 3A3D2C 004A3BAC B6DF0C0C */  jal        RwStreamSkip
     /* 3A3D30 004A3BB0 2D208002 */   daddu     $a0, $s4, $zero
     /* 3A3D34 004A3BB4 3C02A28F */  lw         $v0, 0x23C($sp)
     /* 3A3D38 004A3BB8 FFFF7326 */  addiu      $s3, $s3, -0x1

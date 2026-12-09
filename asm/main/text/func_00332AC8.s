@@ -138,7 +138,7 @@ glabel RwStreamFindChunk
     /* 232E0C 00332C8C 06000010 */  b          .L00332CA8
     /* 232E10 00332C90 01000224 */   addiu     $v0, $zero, 0x1
   .L00332C94:
-    /* 232E14 00332C94 B6DF0C0C */  jal        func_00337ED8
+    /* 232E14 00332C94 B6DF0C0C */  jal        RwStreamSkip
     /* 232E18 00332C98 2D208002 */   daddu     $a0, $s4, $zero
     /* 232E1C 00332C9C A4FF4054 */  bnel       $v0, $zero, .L00332B30
     /* 232E20 00332CA0 2D208002 */   daddu     $a0, $s4, $zero

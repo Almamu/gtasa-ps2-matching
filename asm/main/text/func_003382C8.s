@@ -72,7 +72,7 @@ glabel func_003382C8
     /* 238528 003383A8 24000010 */  b          .L0033843C
     /* 23852C 003383AC 2D100000 */   daddu     $v0, $zero, $zero
   .L003383B0:
-    /* 238530 003383B0 B6DF0C0C */  jal        func_00337ED8
+    /* 238530 003383B0 B6DF0C0C */  jal        RwStreamSkip
     /* 238534 003383B4 2D202002 */   daddu     $a0, $s1, $zero
     /* 238538 003383B8 1F004010 */  beqz       $v0, .L00338438
     /* 23853C 003383BC 1000A28F */   lw        $v0, 0x10($sp)

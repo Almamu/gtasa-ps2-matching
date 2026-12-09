@@ -28,7 +28,7 @@ glabel RpClumpGtaStreamRead2__FP8RwStream
     /* 222D08 00322B88 E40F838F */  lw         $v1, %gp_rel(D_0066C1D4)($gp)
     /* 222D0C 00322B8C 0C00628E */  lw         $v0, 0xC($s3)
     /* 222D10 00322B90 2D206002 */  daddu      $a0, $s3, $zero
-    /* 222D14 00322B94 B6DF0C0C */  jal        func_00337ED8
+    /* 222D14 00322B94 B6DF0C0C */  jal        RwStreamSkip
     /* 222D18 00322B98 23286200 */   subu      $a1, $v1, $v0
     /* 222D1C 00322B9C D8C6928F */  lw         $s2, %gp_rel(D_006678C8)($gp)
     /* 222D20 00322BA0 F40F828F */  lw         $v0, %gp_rel(D_0066C1E4)($gp)

@@ -154,7 +154,7 @@ glabel func_003417E8
     /* 241B70 003419F0 2128B400 */   addu      $a1, $a1, $s4
     /* 241B74 003419F4 0C00A58F */  lw         $a1, 0xC($sp)
     /* 241B78 003419F8 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 241B7C 003419FC B6DF0C0C */  jal        func_00337ED8
+    /* 241B7C 003419FC B6DF0C0C */  jal        RwStreamSkip
     /* 241B80 00341A00 2328B000 */   subu      $a1, $a1, $s0
     /* 241B84 00341A04 0400A28F */  lw         $v0, 0x4($sp)
   .L00341A08:

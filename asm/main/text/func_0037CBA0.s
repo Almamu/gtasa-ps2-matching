@@ -37,7 +37,7 @@ glabel func_0037CBA0
     /* 27CD80 0037CC00 2D100000 */   daddu     $v0, $zero, $zero
     /* 27CD84 0037CC04 0000A58F */  lw         $a1, 0x0($sp)
     /* 27CD88 0037CC08 2D202002 */  daddu      $a0, $s1, $zero
-    /* 27CD8C 0037CC0C B6DF0C0C */  jal        func_00337ED8
+    /* 27CD8C 0037CC0C B6DF0C0C */  jal        RwStreamSkip
     /* 27CD90 0037CC10 F0FFA524 */   addiu     $a1, $a1, -0x10
     /* 27CD94 0037CC14 0000A38F */  lw         $v1, 0x0($sp)
     /* 27CD98 0037CC18 2D104002 */  daddu      $v0, $s2, $zero

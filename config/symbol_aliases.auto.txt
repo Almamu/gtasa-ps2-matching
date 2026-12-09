@@ -25,6 +25,7 @@ GetUserValue__18CVisibilityPluginsFP8RpAtomic = 0x00290C50;
 SetTextureCB__FP10RpMaterialPv = 0x00290CF0;
 GetExtraVertColourPtr__25CCustomBuildingDNPipelineFP10RpGeometry = 0x00291F40;
 GetPipelineID__FP8RpAtomic = 0x00291F40;
+GetTxdParent__9CTxdStoreFP15RwTexDictionary = 0x00291F40;
 VehicleVisibilityCB_BigVehicle__18CVisibilityPluginsFP7RpClump = 0x00292010;
 Shutdown__16CTaskSimpleClimbFv = 0x00292190;
 InsertAtomicIntoReallyDrawLastList__18CVisibilityPluginsFP8RpAtomicf = 0x00292300;

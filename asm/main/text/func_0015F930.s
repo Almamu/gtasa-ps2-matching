@@ -460,7 +460,7 @@ glabel func_0015F930
     /* 6017C 0015FFFC A0AB20AC */  sw         $zero, %lo(D_0068ABA0)($at)
     /* 60180 00160000 D0501026 */  addiu      $s0, $s0, %lo(D_008250D0)
     /* 60184 00160004 6900013C */  lui        $at, %hi(D_0068ABC0)
-    /* 60188 00160008 9002858F */  lw         $a1, %gp_rel(D_0066B480)($gp)
+    /* 60188 00160008 9002858F */  lw         $a1, %gp_rel(gpWaterRaster)($gp)
     /* 6018C 0016000C C0AB22AC */  sw         $v0, %lo(D_0068ABC0)($at)
     /* 60190 00160010 6900013C */  lui        $at, %hi(D_0068ABC4)
     /* 60194 00160014 C4AB20AC */  sw         $zero, %lo(D_0068ABC4)($at)

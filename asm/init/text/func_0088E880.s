@@ -60,7 +60,7 @@ glabel func_0088E880
     /* FB8 0088E938 2D300000 */   daddu     $a2, $zero, $zero
     /* FBC 0088E93C 5002130C */  jal        Init__8CClothesFv
     /* FC0 0088E940 00000000 */   nop
-    /* FC4 0088E944 34FC050C */  jal        func_0017F0D0
+    /* FC4 0088E944 34FC050C */  jal        WaterLevelInitialise__11CWaterLevelFv
     /* FC8 0088E948 00000000 */   nop
     /* FCC 0088E94C 64230F0C */  jal        func_003C8D90
     /* FD0 0088E950 00000000 */   nop

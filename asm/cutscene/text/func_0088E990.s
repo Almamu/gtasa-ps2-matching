@@ -44,7 +44,7 @@ glabel func_0088E990
     /* 108C 0088EA0C 00000000 */   nop
     /* 1090 0088EA10 2800A28F */  lw         $v0, 0x28($sp)
     /* 1094 0088EA14 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1098 0088EA18 B6DF0C0C */  jal        func_00337ED8
+    /* 1098 0088EA18 B6DF0C0C */  jal        RwStreamSkip
     /* 109C 0088EA1C C02A0200 */   sll       $a1, $v0, 11
     /* 10A0 0088EA20 8900063C */  lui        $a2, %hi(D_00894ED0)
     /* 10A4 0088EA24 2D200002 */  daddu      $a0, $s0, $zero

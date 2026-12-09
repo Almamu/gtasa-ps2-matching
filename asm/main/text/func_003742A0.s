@@ -41,7 +41,7 @@ glabel func_003742A0
     /* 274490 00374310 2D500000 */   daddu     $t2, $zero, $zero
     /* 274494 00374314 2D804000 */  daddu      $s0, $v0, $zero
     /* 274498 00374318 2D208002 */  daddu      $a0, $s4, $zero
-    /* 27449C 0037431C B6DF0C0C */  jal        func_00337ED8
+    /* 27449C 0037431C B6DF0C0C */  jal        RwStreamSkip
     /* 2744A0 00374320 04000524 */   addiu     $a1, $zero, 0x4
     /* 2744A4 00374324 0C004010 */  beqz       $v0, .L00374358
     /* 2744A8 00374328 2D208002 */   daddu     $a0, $s4, $zero
@@ -66,7 +66,7 @@ glabel func_003742A0
     /* 2744EC 0037436C 00000000 */  nop
   .L00374370:
     /* 2744F0 00374370 2D208002 */  daddu      $a0, $s4, $zero
-    /* 2744F4 00374374 B6DF0C0C */  jal        func_00337ED8
+    /* 2744F4 00374374 B6DF0C0C */  jal        RwStreamSkip
     /* 2744F8 00374378 0C000524 */   addiu     $a1, $zero, 0xC
     /* 2744FC 0037437C F6FF4010 */  beqz       $v0, .L00374358
     /* 274500 00374380 2D208002 */   daddu     $a0, $s4, $zero
@@ -266,7 +266,7 @@ glabel func_003742A0
     /* 2747B4 00374634 08000010 */  b          .L00374658
     /* 2747B8 00374638 2D108002 */   daddu     $v0, $s4, $zero
   .L0037463C:
-    /* 2747BC 0037463C B6DF0C0C */  jal        func_00337ED8
+    /* 2747BC 0037463C B6DF0C0C */  jal        RwStreamSkip
     /* 2747C0 00374640 2D208002 */   daddu     $a0, $s4, $zero
     /* 2747C4 00374644 2D184000 */  daddu      $v1, $v0, $zero
     /* 2747C8 00374648 03006010 */  beqz       $v1, .L00374658

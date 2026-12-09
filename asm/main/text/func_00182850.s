@@ -46,7 +46,7 @@ glabel func_00182850
     /* 82A4C 001828CC A8130F0C */  jal        InitPS2SpriteBuffer__Fv
     /* 82A50 001828D0 00000000 */   nop
     /* 82A54 001828D4 8200013C */  lui        $at, %hi(D_008250D0)
-    /* 82A58 001828D8 9802858F */  lw         $a1, %gp_rel(D_0066B488)($gp)
+    /* 82A58 001828D8 9802858F */  lw         $a1, %gp_rel(gpSeaBedRaster)($gp)
     /* 82A5C 001828DC D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 82A60 001828E0 09F84000 */  jalr       $v0
     /* 82A64 001828E4 01000424 */   addiu     $a0, $zero, 0x1
@@ -526,7 +526,7 @@ glabel func_00182850
   .L00182FE0:
     /* 83160 00182FE0 B89D82AF */  sw         $v0, %gp_rel(D_00664FA8)($gp)
     /* 83164 00182FE4 8200013C */  lui        $at, %hi(D_008250D0)
-    /* 83168 00182FE8 9002858F */  lw         $a1, %gp_rel(D_0066B480)($gp)
+    /* 83168 00182FE8 9002858F */  lw         $a1, %gp_rel(gpWaterRaster)($gp)
     /* 8316C 00182FEC D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 83170 00182FF0 01000424 */  addiu      $a0, $zero, 0x1
     /* 83174 00182FF4 540180AF */  sw         $zero, %gp_rel(D_0066B344)($gp)

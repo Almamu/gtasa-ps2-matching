@@ -261,7 +261,7 @@ glabel func_0033A3B8
     /* 23A8C4 0033A744 0E000010 */  b          .L0033A780
     /* 23A8C8 0033A748 2D106002 */   daddu     $v0, $s3, $zero
   .L0033A74C:
-    /* 23A8CC 0033A74C B6DF0C0C */  jal        func_00337ED8
+    /* 23A8CC 0033A74C B6DF0C0C */  jal        RwStreamSkip
     /* 23A8D0 0033A750 2D20A002 */   daddu     $a0, $s5, $zero
     /* 23A8D4 0033A754 0A004010 */  beqz       $v0, .L0033A780
     /* 23A8D8 0033A758 2D100000 */   daddu     $v0, $zero, $zero

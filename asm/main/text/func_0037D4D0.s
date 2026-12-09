@@ -39,7 +39,7 @@ glabel func_0037D4D0
     /* 27D6B8 0037D538 2D202002 */  daddu      $a0, $s1, $zero
     /* 27D6BC 0037D53C 0C00A224 */  addiu      $v0, $a1, 0xC
     /* 27D6C0 0037D540 E8FFA524 */  addiu      $a1, $a1, -0x18
-    /* 27D6C4 0037D544 B6DF0C0C */  jal        func_00337ED8
+    /* 27D6C4 0037D544 B6DF0C0C */  jal        RwStreamSkip
     /* 27D6C8 0037D548 000062AE */   sw        $v0, 0x0($s3)
     /* 27D6CC 0037D54C 02000010 */  b          .L0037D558
     /* 27D6D0 0037D550 2D104002 */   daddu     $v0, $s2, $zero
