@@ -197,7 +197,7 @@ glabel func_00246370
     /* 1467A8 00246628 23000010 */  b          .L002466B8
     /* 1467AC 0024662C 2D100000 */   daddu     $v0, $zero, $zero
   .L00246630:
-    /* 1467B0 00246630 40FF120C */  jal        Initialise__14CCarFXRendererFv
+    /* 1467B0 00246630 40FF120C */  jal        PluginAttach__23CCustomBuildingRendererFv
     /* 1467B4 00246634 00000000 */   nop
     /* 1467B8 00246638 03004014 */  bnez       $v0, .L00246648
     /* 1467BC 0024663C 00000000 */   nop
@@ -211,7 +211,7 @@ glabel func_00246370
     /* 1467D8 00246658 17000010 */  b          .L002466B8
     /* 1467DC 0024665C 2D100000 */   daddu     $v0, $zero, $zero
   .L00246660:
-    /* 1467E0 00246660 3C230F0C */  jal        func_003C8CF0
+    /* 1467E0 00246660 3C230F0C */  jal        RegisterPlugins__14CCarFXRendererFv
     /* 1467E4 00246664 00000000 */   nop
     /* 1467E8 00246668 03004014 */  bnez       $v0, .L00246678
     /* 1467EC 0024666C 00000000 */   nop

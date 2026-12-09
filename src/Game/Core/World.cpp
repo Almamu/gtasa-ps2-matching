@@ -3231,6 +3231,8 @@ CEntity *CWorld::TestSphereAgainstWorld(CVector Coors, float Radius, CEntity *pE
 
     AdvanceCurrentScanCode();
 
+    // each list's result assigned in its test on the PS2 (2887b0)
+
     for (int32 y = nBottom; y <= nTop; y++)
     {
         for (int32 x = nLeft; x <= nRight; x++)
@@ -3240,36 +3242,27 @@ CEntity *CWorld::TestSphereAgainstWorld(CVector Coors, float Radius, CEntity *pE
 
             if (bCheckBuildings)
             {
-                pColEnt =
-                    TestSphereAgainstSectorList(sector.GetOverlapBuildingPtrList(), Coors, Radius, pException, false);
-                if (pColEnt)
+                if ((pColEnt = TestSphereAgainstSectorList(sector.GetOverlapBuildingPtrList(), Coors, Radius, pException, false)))
                     return pColEnt;
             }
             if (bCheckVehicles)
             {
-                pColEnt =
-                    TestSphereAgainstSectorList(rsector.GetOverlapVehiclePtrList(), Coors, Radius, pException, false);
-                if (pColEnt)
+                if ((pColEnt = TestSphereAgainstSectorList(rsector.GetOverlapVehiclePtrList(), Coors, Radius, pException, false)))
                     return pColEnt;
             }
             if (bCheckPeds)
             {
-                pColEnt = TestSphereAgainstSectorList(rsector.GetOverlapPedPtrList(), Coors, Radius, pException, false);
-                if (pColEnt)
+                if ((pColEnt = TestSphereAgainstSectorList(rsector.GetOverlapPedPtrList(), Coors, Radius, pException, false)))
                     return pColEnt;
             }
             if (bCheckObjects)
             {
-                pColEnt = TestSphereAgainstSectorList(rsector.GetOverlapObjectPtrList(), Coors, Radius, pException,
-                                                      bCamIgnoreCertainObjects);
-                if (pColEnt)
+                if ((pColEnt = TestSphereAgainstSectorList(rsector.GetOverlapObjectPtrList(), Coors, Radius, pException, bCamIgnoreCertainObjects)))
                     return pColEnt;
             }
             if (bCheckDummies)
             {
-                pColEnt =
-                    TestSphereAgainstSectorList(sector.GetOverlapDummyPtrList(), Coors, Radius, pException, false);
-                if (pColEnt)
+                if ((pColEnt = TestSphereAgainstSectorList(sector.GetOverlapDummyPtrList(), Coors, Radius, pException, false)))
                     return pColEnt;
             }
         }
@@ -3334,12 +3327,14 @@ CEntity *CWorld::TestSphereAgainstSectorList(CPtrList &list, CVector Coors, floa
                     NumCols =
                         CCollision::ProcessColModels(OurMat, OurColModel, pEntity->GetMatrix(), pEntity->GetColModel(),
                                                      gaTempSphereColPoints, NULL, NULL, false);
-                    // PC only: the second test is never true, as one member can't be both
-                    if (NumCols ||
-                        (pEntity->GetIsTypeVehicle() &&
-                         ((CVehicle *)pEntity)->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
-                         ((CVehicle *)pEntity)->GetBaseVehicleType() == VEHICLE_TYPE_PLANE &&
-                         Radius + pEntity->GetColModel().GetBoundBox().m_vecMax.x > Distance))
+                    // the second test is never true, as one member can't be both. The PS2 sets NumCols from it and
+                    // tests that (288c58)
+                    if (!NumCols && pEntity->GetIsTypeVehicle() &&
+                        ((CVehicle *)pEntity)->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
+                        ((CVehicle *)pEntity)->GetBaseVehicleType() == VEHICLE_TYPE_PLANE &&
+                        Distance < Radius + pEntity->GetColModel().GetBoundBox().m_vecMax.x)
+                        NumCols = 1;
+                    if (NumCols)
                     {
                         OurColModel.m_pColData = NULL;
                         return pEntity;
@@ -4145,7 +4140,7 @@ CVehicle *CWorld::FindUnsuspectingTargetCar(CVector Coors, CVector AimTowardsCoo
 
             if (Dist < ClosestDist)
             {
-                float DotPr = DotProduct(AimTowardsCoors - pVehicle->GetPosition(), pVehicle->GetMatrix().GetForward());
+                float DotPr = DotProduct(pVehicle->GetMatrix().GetForward(), AimTowardsCoors - pVehicle->GetPosition());  // PS2's order
 
                 if (DotPr > 0.0f)
                 {
@@ -4186,7 +4181,7 @@ CPed *CWorld::FindUnsuspectingTargetPed(CVector Coors, CVector AimTowardsCoors)
 
                     if (Dist < ClosestDist)
                     {
-                        float DotPr = DotProduct(AimTowardsCoors - pPed->GetPosition(), pPed->GetMatrix().GetForward());
+                        float DotPr = DotProduct(pPed->GetMatrix().GetForward(), AimTowardsCoors - pPed->GetPosition());  // PS2's order
 
                         if (DotPr > 0.0f)
                         {

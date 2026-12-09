@@ -27,17 +27,17 @@ glabel func_00399B08
     /* 299CC0 00399B40 48ACE724 */  addiu      $a3, $a3, %lo(func_0039AC48)
     /* 299CC4 00399B44 888B0825 */  addiu      $t0, $t0, %lo(func_00398B88)
     /* 299CC8 00399B48 04000424 */  addiu      $a0, $zero, 0x4
-    /* 299CCC 00399B4C 5EF80D0C */  jal        func_0037E178
+    /* 299CCC 00399B4C 5EF80D0C */  jal        RpMaterialRegisterPlugin
     /* 299CD0 00399B50 20010524 */   addiu     $a1, $zero, 0x120
     /* 299CD4 00399B54 34004004 */  bltz       $v0, .L00399C28
-    /* 299CD8 00399B58 6CCA82AF */   sw        $v0, %gp_rel(D_00667C5C)($gp)
+    /* 299CD8 00399B58 6CCA82AF */   sw        $v0, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 299CDC 00399B5C 3A00053C */  lui        $a1, %hi(func_003990B8)
     /* 299CE0 00399B60 3A00063C */  lui        $a2, %hi(func_00398E20)
     /* 299CE4 00399B64 3A00073C */  lui        $a3, %hi(func_00399588)
     /* 299CE8 00399B68 B890A524 */  addiu      $a1, $a1, %lo(func_003990B8)
     /* 299CEC 00399B6C 208EC624 */  addiu      $a2, $a2, %lo(func_00398E20)
     /* 299CF0 00399B70 8895E724 */  addiu      $a3, $a3, %lo(func_00399588)
-    /* 299CF4 00399B74 70F80D0C */  jal        func_0037E1C0
+    /* 299CF4 00399B74 70F80D0C */  jal        RpMaterialRegisterPluginStream
     /* 299CF8 00399B78 20010424 */   addiu     $a0, $zero, 0x120
     /* 299CFC 00399B7C 2A004004 */  bltz       $v0, .L00399C28
     /* 299D00 00399B80 3A00063C */   lui       $a2, %hi(func_0039ACB8)

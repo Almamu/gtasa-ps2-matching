@@ -43,7 +43,7 @@ glabel func_00658CD0
     /* 558EC8 00658D48 6500013C */  lui        $at, %hi(D_0064CB50)
     /* 558ECC 00658D4C 50CB20C4 */  lwc1       $f0, %lo(D_0064CB50)($at)
     /* 558ED0 00658D50 E0188046 */  cvt.s.w    $f3, $f3
-    /* 558ED4 00658D54 6500013C */  lui        $at, %hi(D_0064CB58)
+    /* 558ED4 00658D54 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_ONE)
     /* 558ED8 00658D58 00208244 */  mtc1       $v0, $f4
     /* 558EDC 00658D5C 20008046 */  cvt.s.w    $f0, $f0
     /* 558EE0 00658D60 0842023C */  lui        $v0, (0x42080000 >> 16)
@@ -55,23 +55,23 @@ glabel func_00658CD0
     /* 558EF8 00658D78 40100146 */  add.s      $f1, $f2, $f1
     /* 558EFC 00658D7C 00380244 */  mfc1       $v0, $f7
     /* 558F00 00658D80 64290046 */  .word      0x46002964                    # cvt.w.s    $f5, $f5 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 558F04 00658D84 58CB22AC */  sw         $v0, %lo(D_0064CB58)($at)
-    /* 558F08 00658D88 6500013C */  lui        $at, %hi(D_0064CB60)
+    /* 558F04 00658D84 58CB22AC */  sw         $v0, %lo(HELI_CAM_MAX_DIST_AWAY_ONE)($at)
+    /* 558F08 00658D88 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_TWO)
     /* 558F0C 00658D8C 00280244 */  mfc1       $v0, $f5
     /* 558F10 00658D90 E4180046 */  .word      0x460018E4                    # cvt.w.s    $f3, $f3 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 558F14 00658D94 60CB22AC */  sw         $v0, %lo(D_0064CB60)($at)
-    /* 558F18 00658D98 6500013C */  lui        $at, %hi(D_0064CB68)
+    /* 558F14 00658D94 60CB22AC */  sw         $v0, %lo(HELI_CAM_MAX_DIST_AWAY_TWO)($at)
+    /* 558F18 00658D98 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_THREE)
     /* 558F1C 00658D9C 00180244 */  mfc1       $v0, $f3
     /* 558F20 00658DA0 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 558F24 00658DA4 68CB22AC */  sw         $v0, %lo(D_0064CB68)($at)
-    /* 558F28 00658DA8 6500013C */  lui        $at, %hi(D_0064CB70)
+    /* 558F24 00658DA4 68CB22AC */  sw         $v0, %lo(HELI_CAM_MAX_DIST_AWAY_THREE)($at)
+    /* 558F28 00658DA8 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_FOUR)
     /* 558F2C 00658DAC 00080244 */  mfc1       $v0, $f1
     /* 558F30 00658DB0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 558F34 00658DB4 70CB22AC */  sw         $v0, %lo(D_0064CB70)($at)
-    /* 558F38 00658DB8 6500013C */  lui        $at, %hi(D_0064CB78)
+    /* 558F34 00658DB4 70CB22AC */  sw         $v0, %lo(HELI_CAM_MAX_DIST_AWAY_FOUR)($at)
+    /* 558F38 00658DB8 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_FIVE)
     /* 558F3C 00658DBC 00000244 */  mfc1       $v0, $f0
     /* 558F40 00658DC0 3050080C */  jal        __ct__7CCameraFv
-    /* 558F44 00658DC4 78CB22AC */   sw        $v0, %lo(D_0064CB78)($at)
+    /* 558F44 00658DC4 78CB22AC */   sw        $v0, %lo(HELI_CAM_MAX_DIST_AWAY_FIVE)($at)
     /* 558F48 00658DC8 7000043C */  lui        $a0, %hi(gIdleCam)
     /* 558F4C 00658DCC 8C1A080C */  jal        Init__8CIdleCamFv
     /* 558F50 00658DD0 C0F38424 */   addiu     $a0, $a0, %lo(gIdleCam)

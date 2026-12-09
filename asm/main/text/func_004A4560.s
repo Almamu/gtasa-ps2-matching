@@ -15,9 +15,9 @@ glabel SetupClump__18CCustomCarPlateMgrFP7RpClumpPcUc
     /* 3A46E8 004A4568 BC1386A3 */  sb         $a2, %gp_rel(D_0066C5AC)($gp)
     /* 3A46EC 004A456C 2D30A000 */  daddu      $a2, $a1, $zero
     /* 3A46F0 004A4570 B81380AF */  sw         $zero, %gp_rel(D_0066C5A8)($gp)
-    /* 3A46F4 004A4574 4A00053C */  lui        $a1, %hi(SetEnvironmentMapAtomicCB__17CVehicleModelInfoFP8RpAtomicPv)
+    /* 3A46F4 004A4574 4A00053C */  lui        $a1, %hi(AtomicRemapDirtCB__14CCarFXRendererFP8RpAtomicPv)
     /* 3A46F8 004A4578 72E40D0C */  jal        RpClumpForAllAtomics
-    /* 3A46FC 004A457C 2045A524 */   addiu     $a1, $a1, %lo(SetEnvironmentMapAtomicCB__17CVehicleModelInfoFP8RpAtomicPv)
+    /* 3A46FC 004A457C 2045A524 */   addiu     $a1, $a1, %lo(AtomicRemapDirtCB__14CCarFXRendererFP8RpAtomicPv)
     /* 3A4700 004A4580 0000BFDF */  ld         $ra, 0x0($sp)
     /* 3A4704 004A4584 B813828F */  lw         $v0, %gp_rel(D_0066C5A8)($gp)
     /* 3A4708 004A4588 0800E003 */  jr         $ra

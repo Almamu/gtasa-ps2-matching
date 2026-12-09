@@ -11,7 +11,7 @@ nonmatching func_00399C38, 0x164
 
 glabel func_00399C38
     /* 299DB8 00399C38 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 299DBC 00399C3C 6CCA828F */  lw         $v0, %gp_rel(D_00667C5C)($gp)
+    /* 299DBC 00399C3C 6CCA828F */  lw         $v0, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 299DC0 00399C40 1000B27F */  sq         $s2, 0x10($sp)
     /* 299DC4 00399C44 2000B17F */  sq         $s1, 0x20($sp)
     /* 299DC8 00399C48 2D908000 */  daddu      $s2, $a0, $zero
@@ -37,7 +37,7 @@ glabel func_00399C38
     /* 299E14 00399C94 2D280000 */  daddu      $a1, $zero, $zero
     /* 299E18 00399C98 9A39150C */  jal        memset
     /* 299E1C 00399C9C 90000624 */   addiu     $a2, $zero, 0x90
-    /* 299E20 00399CA0 6CCA838F */  lw         $v1, %gp_rel(D_00667C5C)($gp)
+    /* 299E20 00399CA0 6CCA838F */  lw         $v1, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 299E24 00399CA4 21184302 */  addu       $v1, $s2, $v1
     /* 299E28 00399CA8 000070AC */  sw         $s0, 0x0($v1)
   .L00399CAC:

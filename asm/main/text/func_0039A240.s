@@ -10,7 +10,7 @@
 nonmatching RpMatFXMaterialGetEffects__FPC10RpMaterial, 0x20
 
 glabel RpMatFXMaterialGetEffects__FPC10RpMaterial
-    /* 29A3C0 0039A240 6CCA828F */  lw         $v0, %gp_rel(D_00667C5C)($gp)
+    /* 29A3C0 0039A240 6CCA828F */  lw         $v0, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 29A3C4 0039A244 21208200 */  addu       $a0, $a0, $v0
     /* 29A3C8 0039A248 0000848C */  lw         $a0, 0x0($a0)
     /* 29A3CC 0039A24C 02008010 */  beqz       $a0, .L0039A258

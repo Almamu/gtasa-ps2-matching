@@ -176,9 +176,9 @@ glabel func_0026F580
     /* 16F954 0026F7D4 0800698C */  lw         $t1, 0x8($v1)
     /* 16F958 0026F7D8 89532871 */  pcpyld     $t2, $t1, $t0
     /* 16F95C 0026F7DC 00004A7C */  sq         $t2, 0x0($v0)
-    /* 16F960 0026F7E0 7000033C */  lui        $v1, %hi(D_00703C80)
+    /* 16F960 0026F7E0 7000033C */  lui        $v1, %hi(ms_vecCameraPosition__9CRenderer)
     /* 16F964 0026F7E4 3000A227 */  addiu      $v0, $sp, 0x30
-    /* 16F968 0026F7E8 803C6324 */  addiu      $v1, $v1, %lo(D_00703C80)
+    /* 16F968 0026F7E8 803C6324 */  addiu      $v1, $v1, %lo(ms_vecCameraPosition__9CRenderer)
     /* 16F96C 0026F7EC 00004878 */  lq         $t0, 0x0($v0)
     /* 16F970 0026F7F0 0000687C */  sq         $t0, 0x0($v1)
     /* 16F974 0026F7F4 7000013C */  lui        $at, %hi(D_006FE644)

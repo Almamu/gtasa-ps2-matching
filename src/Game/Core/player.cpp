@@ -716,13 +716,14 @@ void CPlayerInfo::StreamParachuteWeapon(bool bAllowParachute)
             else
                 m_nRequireParachuteTimer = 0;
         }
+    }
 
-        if (m_nRequireParachuteTimer > 0)
-        {
-            CStreaming::RequestModel(MODEL_GUN_PARA, STRFLAG_MISSION_REQUIRED);
-            m_bParachuteReferenced = true;
-            return;
-        }
+    // a test of its own on the PS2, bAllowParachute again (265340)
+    if (bAllowParachute && m_nRequireParachuteTimer > 0)
+    {
+        CStreaming::RequestModel(MODEL_GUN_PARA, STRFLAG_MISSION_REQUIRED);
+        m_bParachuteReferenced = true;
+        return;
     }
 
     if (m_bParachuteReferenced)

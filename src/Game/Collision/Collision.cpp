@@ -924,7 +924,7 @@ float CCollision::DistToLine(const CVector *pVecStart, const CVector *pVecEnd, c
 {
     CVector vecDirection = *pVecEnd - *pVecStart;
     CVector vec = *pPoint - *pVecStart;
-    float fDistanceAlongLine = DotProduct(vecDirection, vec);
+    float fDistanceAlongLine = DotProduct(vec, vecDirection);  // the PS2's operand order (120100, 1202c0)
     if (fDistanceAlongLine <= 0.0f)
         return vec.Magnitude();
 
@@ -933,7 +933,8 @@ float CCollision::DistToLine(const CVector *pVecStart, const CVector *pVecEnd, c
         return (*pPoint - *pVecEnd).Magnitude();
 
     // the product in brackets, or cl divides first (docs/decompiling.md, floats)
-    float Val = vec.MagnitudeSqr() - (fDistanceAlongLine * fDistanceAlongLine) / fMagnitudeSqr;
+    // the PS2 works the direction's squared length out again here
+    float Val = vec.MagnitudeSqr() - (fDistanceAlongLine * fDistanceAlongLine) / vecDirection.MagnitudeSqr();
     if (Val <= 0.0f)
         return 0.0f;
     return CMaths::Sqrt(Val);
@@ -943,7 +944,7 @@ float CCollision::DistToLineSqr(const CVector *pVecStart, const CVector *pVecEnd
 {
     CVector vecDirection = *pVecEnd - *pVecStart;
     CVector vec = *pPoint - *pVecStart;
-    float fDistanceAlongLine = DotProduct(vecDirection, vec);
+    float fDistanceAlongLine = DotProduct(vec, vecDirection);  // the PS2's operand order (120100, 1202c0)
     if (fDistanceAlongLine <= 0.0f)
         return vec.MagnitudeSqr();
 
@@ -952,9 +953,10 @@ float CCollision::DistToLineSqr(const CVector *pVecStart, const CVector *pVecEnd
         return (*pPoint - *pVecEnd).MagnitudeSqr();
 
     // the product in brackets, or cl divides first (docs/decompiling.md, floats)
-    float Val = vec.MagnitudeSqr() - (fDistanceAlongLine * fDistanceAlongLine) / fMagnitudeSqr;
+    // the PS2 works the direction's squared length out again here
+    float Val = vec.MagnitudeSqr() - (fDistanceAlongLine * fDistanceAlongLine) / vecDirection.MagnitudeSqr();
     if (Val <= 0.0f)
-        Val = 0.0f;
+        return 0.0f;  // a return of its own on the PS2 (120450)
     return Val;
 }
 

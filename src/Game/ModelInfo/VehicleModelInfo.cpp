@@ -784,19 +784,7 @@ RwObject *CVehicleModelInfo::CreateInstance()
     return (RwObject *)pClump;
 }
 
-void CVehicleModelInfo::DisableEnvMap()
-{
-    if (m_pRwObject)
-        RpClumpForAllAtomics((RpClump *)m_pRwObject, SetEnvironmentMapAtomicCB, (void *)ENVMAP_DISABLED);
-}
-
-void CVehicleModelInfo::SetEnvMapCoeff(float coeff)
-{
-    UInt32 intCoeff = CMaths::Floor(coeff * ENVMAP_COEFF_SCALE);
-
-    if (m_pRwObject)
-        RpClumpForAllAtomics((RpClump *)m_pRwObject, SetEnvMapCoeffAtomicCB, (void *)intCoeff);
-}
+// (no DisableEnvMap or SetEnvMapCoeff on the PS2: CVehicle::PreRender (167e00) sets no coefficient)
 
 void CVehicleModelInfo::DeleteRwObject()
 {
@@ -1748,61 +1736,8 @@ void CVehicleModelInfo::ShutdownEnvironmentMaps()
     pMatFxIdentityFrame = NULL;
 }
 
-RpMaterial *CVehicleModelInfo::GetMatFXEffectMaterialCB(RpMaterial *pMaterial, void *pData)
-{
-    if (RpMatFXMaterialGetEffects(pMaterial) != rpMATFXEFFECTNULL)
-    {
-        *(int32 *)pData = RpMatFXMaterialGetEffects(pMaterial);
-        return NULL;
-    }
-
-    return pMaterial;
-}
-
-RpAtomic *CVehicleModelInfo::SetEnvironmentMapAtomicCB(RpAtomic *pAtomic, void *pData)
-{
-    RpGeometryForAllMaterials(RpAtomicGetGeometry(pAtomic), SetEnvironmentMapCB, pData);
-
-    return pAtomic;
-}
-
-RpMaterial *CVehicleModelInfo::SetEnvironmentMapCB(RpMaterial *pMaterial, void *pData)
-{
-    if ((uint32)(u_native)pData == ENVMAP_DISABLED)
-    {
-        RpMatFXMaterialSetEffects(pMaterial, rpMATFXEFFECTNULL);
-        return pMaterial;
-    }
-
-    if (RpMatFXMaterialGetEffects(pMaterial) == rpMATFXEFFECTENVMAP)
-    {
-        RpMatFXMaterialSetEnvMapFrame(pMaterial, pMatFxIdentityFrame);
-
-        if (RpMaterialGetTexture(pMaterial) == NULL)
-            RpMaterialSetTexture(pMaterial, gpWhiteTexture);
-
-        RpMatFXMaterialSetEnvMapCoefficient(pMaterial, fEnvMapCoefficient);
-    }
-
-    return pMaterial;
-}
-
-RpAtomic *CVehicleModelInfo::SetEnvMapCoeffAtomicCB(RpAtomic *pAtomic, void *pData)
-{
-    RpGeometryForAllMaterials(RpAtomicGetGeometry(pAtomic), SetEnvMapCoeffCB, pData);
-
-    return pAtomic;
-}
-
-RpMaterial *CVehicleModelInfo::SetEnvMapCoeffCB(RpMaterial *pMaterial, void *pData)
-{
-    UInt32 coeff = (uint32)(u_native)pData;
-
-    if (RpMatFXMaterialGetEffects(pMaterial) == rpMATFXEFFECTENVMAP)
-        RpMatFXMaterialSetEnvMapCoefficient(pMaterial, (RwReal)coeff / ENVMAP_COEFF_SCALE);
-
-    return pMaterial;
-}
+// (no env map callbacks on the PS2: LoadEnvironmentMaps (28fb20) runs into SetRenderPipelinesCB (28fba0), and the
+// callbacks' code at 4a4470/4a4520 and 4bfd50 is CCustomCarPlateMgr's and CCustomBuildingRenderer's)
 
 // the PS2's jumps to its vehicle renderer's atomic setup (28fba0)
 RpAtomic *CVehicleModelInfo::SetRenderPipelinesCB(RpAtomic *pAtomic, void *pData)

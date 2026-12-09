@@ -76,7 +76,7 @@ struct EntityInfo
 // RequestObjectsInDirection's heading conversion is Maths.h's RADTODEG: libGTASA's row 2467:34 puts the multiply and
 // the divide in one column, and the + 180.0f at a column of its own (was `heading * 180.0f / PI`)
 
-CVector CRenderer::ms_vecCameraPosition;
+CVuVector CRenderer::ms_vecCameraPosition;
 static CEntity **gpEntityList;
 bool CRenderer::ms_bInTheSky;
 bool CRenderer::m_loadingPriority;
@@ -962,7 +962,7 @@ CRenderer::VisibilityState CRenderer::SetupEntityVisibility(CEntity *pEntity, fl
     if (!pEntity->IsInCurrentArea())
         return ENTITY_INVISIBLE;
 
-    CVector distV;
+    CVuVector distV;  // VU0's on the PS2 (vsub with ms_vecCameraPosition, 272154)
     CEntity *pLod = pEntity->GetLod();
     if (pLod)
         distV = pLod->GetPosition();
@@ -1016,7 +1016,7 @@ CRenderer::VisibilityState CRenderer::SetupBigBuildingVisibility(CEntity *pEntit
         return ENTITY_INVISIBLE;
     }
 
-    CVector distV;
+    CVuVector distV;  // VU0's on the PS2 (vsub with ms_vecCameraPosition, 272154)
     CEntity *pLod = pEntity->GetLod();
     if (pLod)
         distV = pLod->GetPosition();

@@ -31,7 +31,7 @@ glabel PreRender__7CEntityFv
     /* 12FBC8 0022FA48 0D002392 */  lbu        $v1, 0xD($s1)
     /* 12FBCC 0022FA4C 04006010 */  beqz       $v1, .L0022FA60
     /* 12FBD0 0022FA50 2D804000 */   daddu     $s0, $v0, $zero
-    /* 12FBD4 0022FA54 4C680A0C */  jal        func_0029A130
+    /* 12FBD4 0022FA54 4C680A0C */  jal        ProcessLightsForEntity__7CEntityFv
     /* 12FBD8 0022FA58 2D204002 */   daddu     $a0, $s2, $zero
     /* 12FBDC 0022FA5C 00000000 */  nop
   .L0022FA60:

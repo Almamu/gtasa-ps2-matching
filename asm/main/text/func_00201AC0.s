@@ -1202,12 +1202,12 @@ glabel func_00201AC0
     /* 102D7C 00202BFC 38000010 */  b          .L00202CE0
     /* 102D80 00202C00 00000000 */   nop
   .L00202C04:
-    /* 102D84 00202C04 20A9080C */  jal        func_0022A480
+    /* 102D84 00202C04 20A9080C */  jal        Process_DW_BirdyCam__4CCamFb
     /* 102D88 00202C08 2D280000 */   daddu     $a1, $zero, $zero
     /* 102D8C 00202C0C 34000010 */  b          .L00202CE0
     /* 102D90 00202C10 00000000 */   nop
   .L00202C14:
-    /* 102D94 00202C14 88AC080C */  jal        func_0022B220
+    /* 102D94 00202C14 88AC080C */  jal        Process_DW_PlaneSpotterCam__4CCamFb
     /* 102D98 00202C18 2D280000 */   daddu     $a1, $zero, $zero
     /* 102D9C 00202C1C 30000010 */  b          .L00202CE0
     /* 102DA0 00202C20 00000000 */   nop
@@ -1232,7 +1232,7 @@ glabel func_00201AC0
     /* 102DDC 00202C5C 20000010 */  b          .L00202CE0
     /* 102DE0 00202C60 00000000 */   nop
   .L00202C64:
-    /* 102DE4 00202C64 1CB1080C */  jal        func_0022C470
+    /* 102DE4 00202C64 1CB1080C */  jal        Process_DW_PlaneCam3__4CCamFb
     /* 102DE8 00202C68 2D280000 */   daddu     $a1, $zero, $zero
     /* 102DEC 00202C6C 1C000010 */  b          .L00202CE0
     /* 102DF0 00202C70 00000000 */   nop

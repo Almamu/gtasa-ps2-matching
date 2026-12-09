@@ -30,7 +30,7 @@ glabel func_004FF190
     /* 3FF350 004FF1D0 30F7E724 */  addiu      $a3, $a3, %lo(func_004FF730)
     /* 3FF354 004FF1D4 35010524 */  addiu      $a1, $zero, 0x135
     /* 3FF358 004FF1D8 38F80825 */  addiu      $t0, $t0, %lo(func_004FF838)
-    /* 3FF35C 004FF1DC 5EF80D0C */  jal        func_0037E178
+    /* 3FF35C 004FF1DC 5EF80D0C */  jal        RpMaterialRegisterPlugin
     /* 3FF360 004FF1E0 28000424 */   addiu     $a0, $zero, 0x28
     /* 3FF364 004FF1E4 5000053C */  lui        $a1, %hi(func_004FE968)
     /* 3FF368 004FF1E8 5000063C */  lui        $a2, %hi(func_004FF968)
@@ -39,7 +39,7 @@ glabel func_004FF190
     /* 3FF374 004FF1F4 68E9A524 */  addiu      $a1, $a1, %lo(func_004FE968)
     /* 3FF378 004FF1F8 68F9C624 */  addiu      $a2, $a2, %lo(func_004FF968)
     /* 3FF37C 004FF1FC 60FBE724 */  addiu      $a3, $a3, %lo(func_004FFB60)
-    /* 3FF380 004FF200 70F80D0C */  jal        func_0037E1C0
+    /* 3FF380 004FF200 70F80D0C */  jal        RpMaterialRegisterPluginStream
     /* 3FF384 004FF204 35010424 */   addiu     $a0, $zero, 0x135
     /* 3FF388 004FF208 04004004 */  bltz       $v0, .L004FF21C
     /* 3FF38C 004FF20C 2D180000 */   daddu     $v1, $zero, $zero

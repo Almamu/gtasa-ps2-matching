@@ -9,6 +9,7 @@
 #include "Placeable.h"
 #include "dma.h"
 #include "../Maths/Vector.h"
+#include "../Maths/VuVector.h"
 // Ahead of the class, though Android's Entity.h includes them after it: in every unit that keeps copies of both, the
 // original's copies of these headers' inlines come ahead of CEntity's, so it parsed them first (Building.obj
 // GetNumRefs, GetModelInfo 403d90/403da0 ahead of SetTypeBuilding 403db0; Renderer.obj GetAlpha 553100 ahead of
@@ -209,7 +210,7 @@ public:
     virtual CRect GetBoundRect() const;  // vtable 9
     CColModel &GetColModel();
     bool GetIsTouching(CEntity *pEntity) const;
-    bool GetIsTouching(const CVector &centre, float radius) const;
+    bool GetIsTouching(const CVuVector &centre, float radius) const;
     bool GetIsOnScreen();
     bool GetIsBoundingBoxOnScreen();
     bool IsEntityOccluded();
@@ -289,6 +290,23 @@ public:
 inline float CEntity::GetBoundRadius() const
 {
     return CModelInfo::GetBoundingBox(m_nModelIndex).GetBoundRadius();
+}
+
+// Inline on the PS2, which has no copy of either: CPhysical::ProcessShiftSectorList has both (25c314-25c3e8), and the
+// game's GetBoundCentre() (22f3b0) runs into UpdateRwFrame (22f470). The centre is VU0's: a quadword subtraction
+// (vsub.xyz, 25c3bc)
+inline void CEntity::GetBoundCentre(CVector &centre) const
+{
+    TransformIntoWorldSpace(centre, CModelInfo::GetBoundingBox(m_nModelIndex).GetBoundOffset());
+}
+
+inline bool CEntity::GetIsTouching(const CVuVector &centre, float radius) const
+{
+    CVuVector vecCentreB;
+    GetBoundCentre(vecCentreB);
+    radius += GetBoundRadius();
+    vecCentreB -= centre;
+    return vecCentreB.MagnitudeSqr() < radius * radius;
 }
 
 // The reference helpers (TIDYREF, REGREF) are in Helpers.h. This one cleans up a reference with no test, where the

@@ -398,20 +398,17 @@ void CTrain::OpenDoor(CPed *pPed, int32 index, eDoors DoorID, float timeRatio, b
 
     Door[DoorID].Open(timeRatio);
 
-    if (bClosedAtStart)
+    // two ifs on the PS2, the second testing bClosedAtStart again (2b76fc)
+    if (bClosedAtStart && Door[DoorID].RetDoorAngle() != Door[DoorID].RetAngleWhenClosed())
     {
-        if (Door[DoorID].RetDoorAngle() != Door[DoorID].RetAngleWhenClosed())
+        RwFrameForAllObjects(m_aTrainNodes[index], CVehicleModelInfo::SetAtomicFlagCB, (void *)VEHICLE_ATOMIC_DONTCULL);
+        if (pPed)
         {
-            RwFrameForAllObjects(m_aTrainNodes[index], CVehicleModelInfo::SetAtomicFlagCB,
-                                 (void *)VEHICLE_ATOMIC_DONTCULL);
-            if (pPed)
-            {
-                CEventSoundQuiet eventFootstepNoise(pPed, 60.0f, -1, CVector(0.0f, 0.0f, 0.0f));
-                GetEventGlobalGroup()->Add(eventFootstepNoise, false);
-            }
+            CEventSoundQuiet eventFootstepNoise(pPed, 60.0f, -1, CVector(0.0f, 0.0f, 0.0f));
+            GetEventGlobalGroup()->Add(eventFootstepNoise, false);
         }
     }
-    else if (timeRatio == 0.0f && pPed)
+    if (!bClosedAtStart && timeRatio == 0.0f && pPed)
     {
         CEventSoundQuiet eventFootstepNoise(pPed, 120.0f, -1, CVector(0.0f, 0.0f, 0.0f));
         GetEventGlobalGroup()->Add(eventFootstepNoise, false);

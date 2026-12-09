@@ -170,9 +170,9 @@ glabel func_00271F00
     /* 1722B8 00272138 00004878 */  lq         $t0, 0x0($v0)
     /* 1722BC 0027213C 0000687C */  sq         $t0, 0x0($v1)
   .L00272140:
-    /* 1722C0 00272140 7000023C */  lui        $v0, %hi(D_00703C80)
+    /* 1722C0 00272140 7000023C */  lui        $v0, %hi(ms_vecCameraPosition__9CRenderer)
     /* 1722C4 00272144 A000A327 */  addiu      $v1, $sp, 0xA0
-    /* 1722C8 00272148 803C4224 */  addiu      $v0, $v0, %lo(D_00703C80)
+    /* 1722C8 00272148 803C4224 */  addiu      $v0, $v0, %lo(ms_vecCameraPosition__9CRenderer)
     /* 1722CC 0027214C 000061D8 */  lqc2       $vf1, 0x0($v1)
     /* 1722D0 00272150 000042D8 */  lqc2       $vf2, 0x0($v0)
     /* 1722D4 00272154 6C08C24B */  vsub.xyz   $vf1, $vf1, $vf2

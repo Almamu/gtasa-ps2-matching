@@ -10,7 +10,7 @@
 nonmatching func_0039B0F0, 0xDC
 
 glabel func_0039B0F0
-    /* 29B270 0039B0F0 6CCA828F */  lw         $v0, %gp_rel(D_00667C5C)($gp)
+    /* 29B270 0039B0F0 6CCA828F */  lw         $v0, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 29B274 0039B0F4 03000324 */  addiu      $v1, $zero, 0x3
     /* 29B278 0039B0F8 21208200 */  addu       $a0, $a0, $v0
     /* 29B27C 0039B0FC 0000848C */  lw         $a0, 0x0($a0)

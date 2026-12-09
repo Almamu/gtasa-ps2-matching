@@ -11,7 +11,7 @@ nonmatching func_0039AC48, 0x6C
 
 glabel func_0039AC48
     /* 29ADC8 0039AC48 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 29ADCC 0039AC4C 6CCA828F */  lw         $v0, %gp_rel(D_00667C5C)($gp)
+    /* 29ADCC 0039AC4C 6CCA828F */  lw         $v0, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 29ADD0 0039AC50 1000B17F */  sq         $s1, 0x10($sp)
     /* 29ADD4 0039AC54 0000BFFF */  sd         $ra, 0x0($sp)
     /* 29ADD8 0039AC58 2D888000 */  daddu      $s1, $a0, $zero
@@ -28,7 +28,7 @@ glabel func_0039AC48
     /* 29AE04 0039AC84 2D280002 */  daddu      $a1, $s0, $zero
     /* 29AE08 0039AC88 09F84000 */  jalr       $v0
     /* 29AE0C 0039AC8C D815C48C */   lw        $a0, %lo(D_006015D8)($a2)
-    /* 29AE10 0039AC90 6CCA838F */  lw         $v1, %gp_rel(D_00667C5C)($gp)
+    /* 29AE10 0039AC90 6CCA838F */  lw         $v1, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 29AE14 0039AC94 21182302 */  addu       $v1, $s1, $v1
     /* 29AE18 0039AC98 000060AC */  sw         $zero, 0x0($v1)
     /* 29AE1C 0039AC9C 2D102002 */  daddu      $v0, $s1, $zero

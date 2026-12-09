@@ -1669,7 +1669,7 @@ bool CPhysical::ProcessShiftSectorList(Int32 x, Int32 y)
 
     CEntity *pBoatToRedoProcessEntityCol = NULL;
 
-    CVector centre;
+    CVuVector centre;  // VU0's on the PS2 (GetIsTouching's subtraction)
 
     float radius = GetBoundRadius();
 
@@ -3420,7 +3420,7 @@ bool CPhysical::ProcessCollisionSectorList(Int32 x, Int32 y)
     bool bReturnTrueAtEnd = false;
     bool bForceSoftCollision = false;
 
-    CVector centre;
+    CVuVector centre;  // VU0's on the PS2 (GetIsTouching's subtraction)
 
     float radius = GetBoundRadius();
 
@@ -4001,7 +4001,7 @@ bool CPhysical::ProcessCollisionSectorList_SimpleCar(CRepeatSector *pSectorList)
     if (!GetUsesCollision())
         return false;
 
-    CVector centre;
+    CVuVector centre;  // VU0's on the PS2 (GetIsTouching's subtraction)
 
     float radius = GetBoundRadius();
 

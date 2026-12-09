@@ -29,15 +29,15 @@ glabel ScanPtrList_RequestModels__9CRendererFR8CPtrList
     /* 1730DC 00272F5C 14006410 */  beq        $v1, $a0, .L00272FB0
     /* 1730E0 00272F60 0400738E */   lw        $s3, 0x4($s3)
     /* 1730E4 00272F64 2C0044A6 */  sh         $a0, 0x2C($s2)
-    /* 1730E8 00272F68 7000013C */  lui        $at, %hi(D_00703C80)
-    /* 1730EC 00272F6C 803C21C4 */  lwc1       $f1, %lo(D_00703C80)($at)
+    /* 1730E8 00272F68 7000013C */  lui        $at, %hi(ms_vecCameraPosition__9CRenderer)
+    /* 1730EC 00272F6C 803C21C4 */  lwc1       $f1, %lo(ms_vecCameraPosition__9CRenderer)($at)
     /* 1730F0 00272F70 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1730F4 00272F74 7000013C */  lui        $at, %hi(D_00703C80 + 0x4)
-    /* 1730F8 00272F78 843C20C4 */  lwc1       $f0, %lo(D_00703C80 + 0x4)($at)
+    /* 1730F4 00272F74 7000013C */  lui        $at, %hi(ms_vecCameraPosition__9CRenderer + 0x4)
+    /* 1730F8 00272F78 843C20C4 */  lwc1       $f0, %lo(ms_vecCameraPosition__9CRenderer + 0x4)($at)
     /* 1730FC 00272F7C 5000A1E7 */  swc1       $f1, 0x50($sp)
     /* 173100 00272F80 000020E6 */  swc1       $f0, 0x0($s1)
-    /* 173104 00272F84 7000013C */  lui        $at, %hi(D_00703C80 + 0x8)
-    /* 173108 00272F88 883C20C4 */  lwc1       $f0, %lo(D_00703C80 + 0x8)($at)
+    /* 173104 00272F84 7000013C */  lui        $at, %hi(ms_vecCameraPosition__9CRenderer + 0x8)
+    /* 173108 00272F88 883C20C4 */  lwc1       $f0, %lo(ms_vecCameraPosition__9CRenderer + 0x8)($at)
     /* 17310C 00272F8C 000000E6 */  swc1       $f0, 0x0($s0)
     /* 173110 00272F90 AC088CC7 */  lwc1       $f12, %gp_rel(ms_fFarClipPlane__9CRenderer)($gp)
     /* 173114 00272F94 FCCE090C */  jal        ShouldModelBeStreamed__9CRendererFP7CEntityRC7CVectorf

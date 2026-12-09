@@ -19,8 +19,8 @@ public:
 // the CVector read unaligned (ldr/ldl and lw) into one quadword (CRenderer::ShouldModelBeStreamed, 273cc0)
 inline CVuVector::CVuVector(const CVector &v)
 {
+    CVuVector *pDst = this;  // ahead of the source: CCamera::CalculateFrustumPlanes's registers (21ee04)
     const CVector *pSrc = &v;
-    CVuVector *pDst = this;
     asm volatile
     {
         ldr t0, 0(pSrc)
@@ -85,3 +85,7 @@ inline void TransformPoint(CVuVector &out, const CMatrix &mat, const CVector &in
         sqc2 vf6, 0(pOut)
     }
 }
+
+// Real name unknown: VU0 code (hand-written: 322900, after CMaths::InitMathsTables) transforming num quadword vectors
+// by the matrix's rotation, as CCamera::CalculateFrustumPlanes does all four frustum normals at once (21ef24)
+void TransformVectors(CVuVector *pResult, int32 num, const CMatrix &m, const CVuVector *pSource);

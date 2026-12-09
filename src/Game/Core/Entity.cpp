@@ -546,11 +546,6 @@ CVector CEntity::GetBoundCentre() const
     return result;
 }
 
-void CEntity::GetBoundCentre(CVector &centre) const
-{
-    TransformIntoWorldSpace(centre, CModelInfo::GetBoundingBox(m_nModelIndex).GetBoundOffset());
-}
-
 // the PS2 auto-inlined from here: no function of the file calls UpdateRwFrame, ModifyMatrixForTreeInWind (232660) and
 // PreRender (22fa00) have its body
 #pragma auto_inline on
@@ -972,15 +967,6 @@ bool CEntity::GetIsTouching(CEntity *pEntity) const
     return (vecCentreA - vecCentreB).MagnitudeSqr() < radius * radius;
 }
 
-bool CEntity::GetIsTouching(const CVector &centre, float radius) const
-{
-    CVector vecCentreB;
-    GetBoundCentre(vecCentreB);
-    radius += GetBoundRadius();
-    vecCentreB -= centre;
-    return vecCentreB.MagnitudeSqr() < radius * radius;
-}
-
 bool CEntity::IsVisible()
 {
     // the early return on the PS2 (2314b0 returns false ahead of the call)
@@ -1009,7 +995,7 @@ bool CEntity::GetIsBoundingBoxOnScreen()
     {
         CMatrix matInv;
         Invert(*m_pMat, matInv);
-        for (int32 i = 0; i < NUM_REJECTION_PLANES; i++)  // one at a time: the PS2's CFrustumNormals are 16 bytes
+        for (int32 i = 0; i < NUM_REJECTION_PLANES; i++)  // one at a time: the PS2's normals are CVuVectors
             TransformVectors(&entitySpaceNormals[i], 1, matInv, &TheCamera.m_vecFrustumWorldNormals[i]);
     }
     else

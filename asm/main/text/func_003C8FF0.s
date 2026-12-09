@@ -10,7 +10,7 @@
 nonmatching func_003C8FF0, 0x8
 
 glabel func_003C8FF0
-    /* 2C9170 003C8FF0 201F1408 */  j          func_00507C80
+    /* 2C9170 003C8FF0 201F1408 */  j          SetFxEnvTexture__24CCustomCarEnvMapPipelineFP10RpMaterialP9RwTexture
     /* 2C9174 003C8FF4 00000000 */   nop
 endlabel func_003C8FF0
     /* 2C9178 003C8FF8 00000000 */  nop

@@ -1358,7 +1358,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15AD30 0025ABB0 2D282002 */  daddu      $a1, $s1, $zero
     /* 15AD34 0025ABB4 21304300 */  addu       $a2, $v0, $v1
     /* 15AD38 0025ABB8 0803A727 */  addiu      $a3, $sp, 0x308
-    /* 15AD3C 0025ABBC 2441090C */  jal        func_00250490
+    /* 15AD3C 0025ABBC 2441090C */  jal        ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 15AD40 0025ABC0 0403A827 */   addiu     $t0, $sp, 0x304
     /* 15AD44 0025ABC4 24004010 */  beqz       $v0, .L0025AC58
     /* 15AD48 0025ABC8 00000000 */   nop
@@ -1531,7 +1531,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15AFC0 0025AE40 2D282002 */  daddu      $a1, $s1, $zero
     /* 15AFC4 0025AE44 21304300 */  addu       $a2, $v0, $v1
     /* 15AFC8 0025AE48 0803A727 */  addiu      $a3, $sp, 0x308
-    /* 15AFCC 0025AE4C 2441090C */  jal        func_00250490
+    /* 15AFCC 0025AE4C 2441090C */  jal        ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 15AFD0 0025AE50 0403A827 */   addiu     $t0, $sp, 0x304
     /* 15AFD4 0025AE54 8A004010 */  beqz       $v0, .L0025B080
     /* 15AFD8 0025AE58 00000000 */   nop
@@ -1663,7 +1663,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15B1B8 0025B038 00190300 */  sll        $v1, $v1, 4
     /* 15B1BC 0025B03C 700D4224 */  addiu      $v0, $v0, %lo(D_00700D70)
     /* 15B1C0 0025B040 2D282002 */  daddu      $a1, $s1, $zero
-    /* 15B1C4 0025B044 AC60090C */  jal        func_002582B0
+    /* 15B1C4 0025B044 AC60090C */  jal        ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint
     /* 15B1C8 0025B048 21304300 */   addu      $a2, $v0, $v1
     /* 15B1CC 0025B04C 0C004010 */  beqz       $v0, .L0025B080
     /* 15B1D0 0025B050 00000000 */   nop
@@ -1832,7 +1832,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15B440 0025B2C0 2D282002 */  daddu      $a1, $s1, $zero
     /* 15B444 0025B2C4 21304300 */  addu       $a2, $v0, $v1
     /* 15B448 0025B2C8 0803A727 */  addiu      $a3, $sp, 0x308
-    /* 15B44C 0025B2CC 2441090C */  jal        func_00250490
+    /* 15B44C 0025B2CC 2441090C */  jal        ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 15B450 0025B2D0 0403A827 */   addiu     $t0, $sp, 0x304
     /* 15B454 0025B2D4 8A004010 */  beqz       $v0, .L0025B500
     /* 15B458 0025B2D8 00000000 */   nop
@@ -1964,7 +1964,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15B638 0025B4B8 00190300 */  sll        $v1, $v1, 4
     /* 15B63C 0025B4BC 700D4224 */  addiu      $v0, $v0, %lo(D_00700D70)
     /* 15B640 0025B4C0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 15B644 0025B4C4 AC60090C */  jal        func_002582B0
+    /* 15B644 0025B4C4 AC60090C */  jal        ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint
     /* 15B648 0025B4C8 21304300 */   addu      $a2, $v0, $v1
     /* 15B64C 0025B4CC 0C004010 */  beqz       $v0, .L0025B500
     /* 15B650 0025B4D0 00000000 */   nop
@@ -2089,7 +2089,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15B810 0025B690 2D282002 */  daddu      $a1, $s1, $zero
     /* 15B814 0025B694 21304300 */  addu       $a2, $v0, $v1
     /* 15B818 0025B698 0803A727 */  addiu      $a3, $sp, 0x308
-    /* 15B81C 0025B69C 2441090C */  jal        func_00250490
+    /* 15B81C 0025B69C 2441090C */  jal        ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 15B820 0025B6A0 0403A827 */   addiu     $t0, $sp, 0x304
     /* 15B824 0025B6A4 8A004010 */  beqz       $v0, .L0025B8D0
     /* 15B828 0025B6A8 00000000 */   nop
@@ -2221,7 +2221,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15BA08 0025B888 00190300 */  sll        $v1, $v1, 4
     /* 15BA0C 0025B88C 700D4224 */  addiu      $v0, $v0, %lo(D_00700D70)
     /* 15BA10 0025B890 2D282002 */  daddu      $a1, $s1, $zero
-    /* 15BA14 0025B894 AC60090C */  jal        func_002582B0
+    /* 15BA14 0025B894 AC60090C */  jal        ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint
     /* 15BA18 0025B898 21304300 */   addu      $a2, $v0, $v1
     /* 15BA1C 0025B89C 0C004010 */  beqz       $v0, .L0025B8D0
     /* 15BA20 0025B8A0 00000000 */   nop

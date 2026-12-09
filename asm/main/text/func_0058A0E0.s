@@ -18,7 +18,7 @@ glabel func_0058A0E0
     /* 48A270 0058A0F0 1000B17F */  sq         $s1, 0x10($sp)
     /* 48A274 0058A0F4 0000B07F */  sq         $s0, 0x0($sp)
     /* 48A278 0058A0F8 2C00838C */  lw         $v1, 0x2C($a0)
-    /* 48A27C 0058A0FC 6CCA828F */  lw         $v0, %gp_rel(D_00667C5C)($gp)
+    /* 48A27C 0058A0FC 6CCA828F */  lw         $v0, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 48A280 0058A100 0800638C */  lw         $v1, 0x8($v1)
     /* 48A284 0058A104 21106200 */  addu       $v0, $v1, $v0
     /* 48A288 0058A108 0000428C */  lw         $v0, 0x0($v0)

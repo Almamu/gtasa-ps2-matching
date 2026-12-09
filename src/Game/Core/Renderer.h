@@ -4,6 +4,7 @@
 #include <rwplcore.h>
 #include "dma.h"
 #include "../Maths/Vector.h"
+#include "../Maths/VuVector.h"
 
 class CBaseModelInfo;
 class CEntity;
@@ -21,7 +22,8 @@ struct EntityInfo;
 class CRenderer
 {
 public:
-    static CVector ms_vecCameraPosition;
+    // VU0's on the PS2: set through a quadword (GetObjectsInFrustum, 273a8c) and subtracted with vsub (271f00)
+    static CVuVector ms_vecCameraPosition;
     static float ms_fCameraHeading;
     static float ms_fFarClipPlane;
     static bool ms_bRenderOutsideTunnels;

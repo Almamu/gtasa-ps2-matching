@@ -21,9 +21,9 @@ glabel AtomicSetup__23CCustomBuildingRendererFP8RpAtomic
     /* 3C0090 004BFF10 19004010 */  beqz       $v0, .L004BFF78
     /* 3C0094 004BFF14 00000000 */   nop
     /* 3C0098 004BFF18 4C00A0AF */  sw         $zero, 0x4C($sp)
-    /* 3C009C 004BFF1C 4C00053C */  lui        $a1, %hi(GetMatFXEffectMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
+    /* 3C009C 004BFF1C 4C00053C */  lui        $a1, %hi(func_004BFD50)
     /* 3C00A0 004BFF20 1800128E */  lw         $s2, 0x18($s0)
-    /* 3C00A4 004BFF24 50FDA524 */  addiu      $a1, $a1, %lo(GetMatFXEffectMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
+    /* 3C00A4 004BFF24 50FDA524 */  addiu      $a1, $a1, %lo(func_004BFD50)
     /* 3C00A8 004BFF28 4C00A627 */  addiu      $a2, $sp, 0x4C
     /* 3C00AC 004BFF2C 0800518E */  lw         $s1, 0x8($s2)
     /* 3C00B0 004BFF30 FEF10D0C */  jal        RpGeometryForAllMaterials
@@ -48,8 +48,8 @@ glabel AtomicSetup__23CCustomBuildingRendererFP8RpAtomic
   .L004BFF78:
     /* 3C00F8 004BFF78 4800A0AF */  sw         $zero, 0x48($sp)
     /* 3C00FC 004BFF7C 1800128E */  lw         $s2, 0x18($s0)
-    /* 3C0100 004BFF80 4C00053C */  lui        $a1, %hi(GetMatFXEffectMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
-    /* 3C0104 004BFF84 50FDA524 */  addiu      $a1, $a1, %lo(GetMatFXEffectMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
+    /* 3C0100 004BFF80 4C00053C */  lui        $a1, %hi(func_004BFD50)
+    /* 3C0104 004BFF84 50FDA524 */  addiu      $a1, $a1, %lo(func_004BFD50)
     /* 3C0108 004BFF88 4800A627 */  addiu      $a2, $sp, 0x48
     /* 3C010C 004BFF8C 0800518E */  lw         $s1, 0x8($s2)
     /* 3C0110 004BFF90 FEF10D0C */  jal        RpGeometryForAllMaterials

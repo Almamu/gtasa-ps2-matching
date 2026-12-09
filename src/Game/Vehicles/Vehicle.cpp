@@ -655,7 +655,7 @@ void CVehicle::CalculateLightingFromCollision()
         wheelLighting = CColTriangle::CalculateLighting(m_storedCollisionLighting[i], 0.5f);
         lighting += wheelLighting;
     }
-    m_lightingFromCollision = lighting * 0.25f;
+    m_lightingFromCollision = lighting / 4.0f;  // the PS2 divides (167ea4)
 }
 
 void CVehicle::PreRender()
@@ -674,9 +674,7 @@ void CVehicle::PreRender()
     m_bLightOnRR = false;
     m_bLightOnRL = false;
 
-    float envMapCoeff = GetLightingFromCol(false) * 0.4f;
-    CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);
-    pModelInfo->SetEnvMapCoeff(envMapCoeff);
+    // (no env map coefficient on the PS2: 167f40 returns after the lights' bits)
 }
 
 

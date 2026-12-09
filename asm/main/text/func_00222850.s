@@ -1454,9 +1454,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 123F20 00223DA0 1A100246 */  mula.s     $f2, $f2
     /* 123F24 00223DA4 1E180346 */  madda.s    $f3, $f3
     /* 123F28 00223DA8 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 123F2C 00223DAC 6500013C */  lui        $at, %hi(D_0064CB58)
+    /* 123F2C 00223DAC 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_ONE)
     /* 123F30 00223DB0 44000046 */  c1         0x44
-    /* 123F34 00223DB4 58CB228C */  lw         $v0, %lo(D_0064CB58)($at)
+    /* 123F34 00223DB4 58CB228C */  lw         $v0, %lo(HELI_CAM_MAX_DIST_AWAY_ONE)($at)
     /* 123F38 00223DB8 00008244 */  mtc1       $v0, $f0
     /* 123F3C 00223DBC 00000000 */  nop
     /* 123F40 00223DC0 20008046 */  cvt.s.w    $f0, $f0
@@ -1490,9 +1490,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 123FA8 00223E28 1A100246 */  mula.s     $f2, $f2
     /* 123FAC 00223E2C 1E180346 */  madda.s    $f3, $f3
     /* 123FB0 00223E30 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 123FB4 00223E34 6500013C */  lui        $at, %hi(D_0064CB80)
+    /* 123FB4 00223E34 6500013C */  lui        $at, %hi(HELI_CAM_DIST_TOO_CLOSE_ONE)
     /* 123FB8 00223E38 44000046 */  c1         0x44
-    /* 123FBC 00223E3C 80CB228C */  lw         $v0, %lo(D_0064CB80)($at)
+    /* 123FBC 00223E3C 80CB228C */  lw         $v0, %lo(HELI_CAM_DIST_TOO_CLOSE_ONE)($at)
     /* 123FC0 00223E40 00008244 */  mtc1       $v0, $f0
     /* 123FC4 00223E44 00000000 */  nop
     /* 123FC8 00223E48 20008046 */  cvt.s.w    $f0, $f0
@@ -1696,9 +1696,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1242C0 00224140 1A100246 */  mula.s     $f2, $f2
     /* 1242C4 00224144 1E180346 */  madda.s    $f3, $f3
     /* 1242C8 00224148 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 1242CC 0022414C 6500013C */  lui        $at, %hi(D_0064CB60)
+    /* 1242CC 0022414C 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_TWO)
     /* 1242D0 00224150 44000046 */  c1         0x44
-    /* 1242D4 00224154 60CB228C */  lw         $v0, %lo(D_0064CB60)($at)
+    /* 1242D4 00224154 60CB228C */  lw         $v0, %lo(HELI_CAM_MAX_DIST_AWAY_TWO)($at)
     /* 1242D8 00224158 00008244 */  mtc1       $v0, $f0
     /* 1242DC 0022415C 00000000 */  nop
     /* 1242E0 00224160 20008046 */  cvt.s.w    $f0, $f0
@@ -1714,9 +1714,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124304 00224184 1A100246 */  mula.s     $f2, $f2
     /* 124308 00224188 1E180346 */  madda.s    $f3, $f3
     /* 12430C 0022418C 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 124310 00224190 6500013C */  lui        $at, %hi(D_0064CB88)
+    /* 124310 00224190 6500013C */  lui        $at, %hi(HELI_CAM_DIST_TOO_CLOSE_TWO)
     /* 124314 00224194 44000046 */  c1         0x44
-    /* 124318 00224198 88CB228C */  lw         $v0, %lo(D_0064CB88)($at)
+    /* 124318 00224198 88CB228C */  lw         $v0, %lo(HELI_CAM_DIST_TOO_CLOSE_TWO)($at)
     /* 12431C 0022419C 00008244 */  mtc1       $v0, $f0
     /* 124320 002241A0 00000000 */  nop
     /* 124324 002241A4 20008046 */  cvt.s.w    $f0, $f0
@@ -1949,9 +1949,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124690 00224510 1A100246 */  mula.s     $f2, $f2
     /* 124694 00224514 1E180346 */  madda.s    $f3, $f3
     /* 124698 00224518 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 12469C 0022451C 6500013C */  lui        $at, %hi(D_0064CB68)
+    /* 12469C 0022451C 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_THREE)
     /* 1246A0 00224520 44000046 */  c1         0x44
-    /* 1246A4 00224524 68CB228C */  lw         $v0, %lo(D_0064CB68)($at)
+    /* 1246A4 00224524 68CB228C */  lw         $v0, %lo(HELI_CAM_MAX_DIST_AWAY_THREE)($at)
     /* 1246A8 00224528 00008244 */  mtc1       $v0, $f0
     /* 1246AC 0022452C 00000000 */  nop
     /* 1246B0 00224530 20008046 */  cvt.s.w    $f0, $f0
@@ -1985,9 +1985,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124718 00224598 1A100246 */  mula.s     $f2, $f2
     /* 12471C 0022459C 1E180346 */  madda.s    $f3, $f3
     /* 124720 002245A0 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 124724 002245A4 6500013C */  lui        $at, %hi(D_0064CB90)
+    /* 124724 002245A4 6500013C */  lui        $at, %hi(HELI_CAM_DIST_TOO_CLOSE_THREE)
     /* 124728 002245A8 44000046 */  c1         0x44
-    /* 12472C 002245AC 90CB228C */  lw         $v0, %lo(D_0064CB90)($at)
+    /* 12472C 002245AC 90CB228C */  lw         $v0, %lo(HELI_CAM_DIST_TOO_CLOSE_THREE)($at)
     /* 124730 002245B0 00008244 */  mtc1       $v0, $f0
     /* 124734 002245B4 00000000 */  nop
     /* 124738 002245B8 20008046 */  cvt.s.w    $f0, $f0
@@ -2209,9 +2209,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124A70 002248F0 1A100246 */  mula.s     $f2, $f2
     /* 124A74 002248F4 1E180346 */  madda.s    $f3, $f3
     /* 124A78 002248F8 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 124A7C 002248FC 6500013C */  lui        $at, %hi(D_0064CB70)
+    /* 124A7C 002248FC 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_FOUR)
     /* 124A80 00224900 44000046 */  c1         0x44
-    /* 124A84 00224904 70CB228C */  lw         $v0, %lo(D_0064CB70)($at)
+    /* 124A84 00224904 70CB228C */  lw         $v0, %lo(HELI_CAM_MAX_DIST_AWAY_FOUR)($at)
     /* 124A88 00224908 00008244 */  mtc1       $v0, $f0
     /* 124A8C 0022490C 00000000 */  nop
     /* 124A90 00224910 20008046 */  cvt.s.w    $f0, $f0
@@ -2227,9 +2227,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124AB4 00224934 1A100246 */  mula.s     $f2, $f2
     /* 124AB8 00224938 1E180346 */  madda.s    $f3, $f3
     /* 124ABC 0022493C 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 124AC0 00224940 6500013C */  lui        $at, %hi(D_0064CB98)
+    /* 124AC0 00224940 6500013C */  lui        $at, %hi(HELI_CAM_DIST_TOO_CLOSE_FOUR)
     /* 124AC4 00224944 44000046 */  c1         0x44
-    /* 124AC8 00224948 98CB228C */  lw         $v0, %lo(D_0064CB98)($at)
+    /* 124AC8 00224948 98CB228C */  lw         $v0, %lo(HELI_CAM_DIST_TOO_CLOSE_FOUR)($at)
     /* 124ACC 0022494C 00008244 */  mtc1       $v0, $f0
     /* 124AD0 00224950 00000000 */  nop
     /* 124AD4 00224954 20008046 */  cvt.s.w    $f0, $f0
@@ -2456,9 +2456,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124E20 00224CA0 1A100246 */  mula.s     $f2, $f2
     /* 124E24 00224CA4 1E180346 */  madda.s    $f3, $f3
     /* 124E28 00224CA8 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 124E2C 00224CAC 6500013C */  lui        $at, %hi(D_0064CB78)
+    /* 124E2C 00224CAC 6500013C */  lui        $at, %hi(HELI_CAM_MAX_DIST_AWAY_FIVE)
     /* 124E30 00224CB0 44000046 */  c1         0x44
-    /* 124E34 00224CB4 78CB228C */  lw         $v0, %lo(D_0064CB78)($at)
+    /* 124E34 00224CB4 78CB228C */  lw         $v0, %lo(HELI_CAM_MAX_DIST_AWAY_FIVE)($at)
     /* 124E38 00224CB8 00008244 */  mtc1       $v0, $f0
     /* 124E3C 00224CBC 00000000 */  nop
     /* 124E40 00224CC0 20008046 */  cvt.s.w    $f0, $f0
@@ -2474,9 +2474,9 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124E64 00224CE4 1A100246 */  mula.s     $f2, $f2
     /* 124E68 00224CE8 1E180346 */  madda.s    $f3, $f3
     /* 124E6C 00224CEC 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 124E70 00224CF0 6500013C */  lui        $at, %hi(D_0064CBA0)
+    /* 124E70 00224CF0 6500013C */  lui        $at, %hi(HELI_CAM_DIST_TOO_CLOSE_FIVE)
     /* 124E74 00224CF4 44000046 */  c1         0x44
-    /* 124E78 00224CF8 A0CB228C */  lw         $v0, %lo(D_0064CBA0)($at)
+    /* 124E78 00224CF8 A0CB228C */  lw         $v0, %lo(HELI_CAM_DIST_TOO_CLOSE_FIVE)($at)
     /* 124E7C 00224CFC 00008244 */  mtc1       $v0, $f0
     /* 124E80 00224D00 00000000 */  nop
     /* 124E84 00224D04 20008046 */  cvt.s.w    $f0, $f0
@@ -2584,7 +2584,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124FF8 00224E78 23104300 */  subu       $v0, $v0, $v1
     /* 124FFC 00224E7C C0100200 */  sll        $v0, $v0, 3
     /* 125000 00224E80 21108202 */  addu       $v0, $s4, $v0
-    /* 125004 00224E84 20A9080C */  jal        func_0022A480
+    /* 125004 00224E84 20A9080C */  jal        Process_DW_BirdyCam__4CCamFb
     /* 125008 00224E88 74014424 */   addiu     $a0, $v0, 0x174
     /* 12500C 00224E8C 11004010 */  beqz       $v0, .L00224ED4
     /* 125010 00224E90 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -2617,7 +2617,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 125070 00224EF0 23104300 */  subu       $v0, $v0, $v1
     /* 125074 00224EF4 C0100200 */  sll        $v0, $v0, 3
     /* 125078 00224EF8 21108202 */  addu       $v0, $s4, $v0
-    /* 12507C 00224EFC 88AC080C */  jal        func_0022B220
+    /* 12507C 00224EFC 88AC080C */  jal        Process_DW_PlaneSpotterCam__4CCamFb
     /* 125080 00224F00 74014424 */   addiu     $a0, $v0, 0x174
     /* 125084 00224F04 11004010 */  beqz       $v0, .L00224F4C
     /* 125088 00224F08 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -2775,7 +2775,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1252B0 00225130 23104300 */  subu       $v0, $v0, $v1
     /* 1252B4 00225134 C0100200 */  sll        $v0, $v0, 3
     /* 1252B8 00225138 21108202 */  addu       $v0, $s4, $v0
-    /* 1252BC 0022513C 1CB1080C */  jal        func_0022C470
+    /* 1252BC 0022513C 1CB1080C */  jal        Process_DW_PlaneCam3__4CCamFb
     /* 1252C0 00225140 74014424 */   addiu     $a0, $v0, 0x174
     /* 1252C4 00225144 11004010 */  beqz       $v0, .L0022518C
     /* 1252C8 00225148 FFFF0424 */   addiu     $a0, $zero, -0x1

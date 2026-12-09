@@ -11,7 +11,7 @@ nonmatching func_0039A708, 0xBC
 
 glabel func_0039A708
     /* 29A888 0039A708 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 29A88C 0039A70C 6CCA828F */  lw         $v0, %gp_rel(D_00667C5C)($gp)
+    /* 29A88C 0039A70C 6CCA828F */  lw         $v0, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 29A890 0039A710 1000B27F */  sq         $s2, 0x10($sp)
     /* 29A894 0039A714 04000724 */  addiu      $a3, $zero, 0x4
     /* 29A898 0039A718 2000B17F */  sq         $s1, 0x20($sp)

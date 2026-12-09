@@ -40,13 +40,9 @@ void CCarFXRenderer::Shutdown()
     CCustomCarEnvMapPipeline::DestroyPipe();
 }
 
-RwBool CCarFXRenderer::RegisterPlugins()
-{
-    if (!CCustomCarEnvMapPipeline::RegisterPlugin())
-        return FALSE;
-
-    return TRUE;
-}
+// RegisterPlugins is in the PS2's other vehicle renderer's unit (VehicleRendererPS2.cpp): PluginAttach (246660) calls
+// it at 3c8cf0. This unit's first function (50e600) is Initialise, which CGame::InitialiseEssentialsAfterRW (init
+// overlay, 88e3d8) calls; its CreatePipe is this unit's own pipeline setup (50e880)
 
 void DoRWRenderHorizon()
 {

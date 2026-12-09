@@ -17,7 +17,7 @@ glabel func_0052AC90
     /* 42AE20 0052ACA0 2D888000 */  daddu      $s1, $a0, $zero
     /* 42AE24 0052ACA4 B4D3828F */  lw         $v0, %gp_rel(ms_envMapPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 42AE28 0052ACA8 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 42AE2C 0052ACAC 2820140C */  jal        func_005080A0
+    /* 42AE2C 0052ACAC 2820140C */  jal        DuplicateCustomEnvMapPipeMaterialData__24CCustomCarEnvMapPipelineFPP28CustomEnvMapPipeMaterialData
     /* 42AE30 0052ACB0 21208200 */   addu      $a0, $a0, $v0
     /* 42AE34 0052ACB4 1C004010 */  beqz       $v0, .L0052AD28
     /* 42AE38 0052ACB8 00000000 */   nop
@@ -25,7 +25,7 @@ glabel func_0052AC90
     /* 42AE40 0052ACC0 00000000 */   nop
     /* 42AE44 0052ACC4 05002012 */  beqz       $s1, .L0052ACDC
     /* 42AE48 0052ACC8 2D180000 */   daddu     $v1, $zero, $zero
-    /* 42AE4C 0052ACCC 6CCA838F */  lw         $v1, %gp_rel(D_00667C5C)($gp)
+    /* 42AE4C 0052ACCC 6CCA838F */  lw         $v1, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 42AE50 0052ACD0 21182302 */  addu       $v1, $s1, $v1
     /* 42AE54 0052ACD4 0000638C */  lw         $v1, 0x0($v1)
     /* 42AE58 0052ACD8 0400638C */  lw         $v1, 0x4($v1)

@@ -110,8 +110,8 @@ void CCustomCarEnvMapPipeline::DestroyPipe()
     }
 }
 
-// the material's MatFX environment map texture (its second pass's)
-static RwTexture *GetFXMatEnvTexture(RpMaterial *pMaterial)
+// the material's MatFX environment map texture (its second pass's): inline on the PS2
+static inline RwTexture *GetFXMatEnvTexture(RpMaterial *pMaterial)
 {
     if (!pMaterial)
         return NULL;
@@ -134,14 +134,13 @@ void CCustomCarEnvMapPipeline::SetFxEnvTexture(RpMaterial *pMaterial, RwTexture 
     // for either arm order, with or without the `== true`, so only that line order tells (Android's `if (fxTexture)`
     // first came from its own text, before wave 23 copied ours).
     // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #1691).
-    // the `== true` on the Delete test. With the test plain, the logging compiler weighs Delete at 69
-    // against inlT 74 and cl inlines it; compared `== true` it's 86 and stays a call, as in the original. libGTASA's 812
-    // has its two columns 27 apart (6 and 33), as the plain test gives; the bracket this needs makes them 28
+    // The PS2 inlines GetFXMatEnvTexture (507cb8) and tests pData again before the Delete, the test's false arm going
+    // on to the texture's setup (507d48)
     if (!fxTexture)
     {
         pData->pEnvTexture = GetFXMatEnvTexture(pMaterial);
 
-        if ((pData->pEnvTexture == NULL || pData->GetfShininess() == 0.0f) == true)
+        if ((pData->pEnvTexture == NULL || pData->GetfShininess() == 0.0f) && pData)
         {
             m_gEnvMapPipeMatDataPool->Delete(pData);
             CustomEnvMapPipeMaterialData **ppData = ENVMAPPIPEDATAPTRPTR(pMaterial);

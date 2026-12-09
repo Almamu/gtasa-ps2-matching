@@ -259,20 +259,24 @@ float PLAYERPED_LEVEL_SMOOTHING_CONST_INV = 0.6f;
 float PLAYERPED_TREND_SMOOTHING_CONST_INV = 0.8f;
 float PLAYERFIGHT_LEVEL_SMOOTHING_CONST = 0.9f;
 float PLAYERFIGHT_TREND_SMOOTHING_CONST = 0.5f;
-static const int HELI_CAM_DIST_AWAY_ONE = 34;
-static const int HELI_CAM_DIST_AWAY_TWO = 30;
-static const int HELI_CAM_DIST_AWAY_THREE = 25;
-static const int HELI_CAM_DIST_AWAY_FOUR = 23;
-static const int HELI_CAM_MAX_DIST_AWAY_ONE = 44;
-static const int HELI_CAM_MAX_DIST_AWAY_TWO = 50;
-static const int HELI_CAM_MAX_DIST_AWAY_THREE = 50;
-static const int HELI_CAM_MAX_DIST_AWAY_FOUR = 57;
-static const int HELI_CAM_MAX_DIST_AWAY_FIVE = 36;
-static const int HELI_CAM_DIST_TOO_CLOSE_ONE = 3;
-static const int HELI_CAM_DIST_TOO_CLOSE_TWO = 3;
-static const int HELI_CAM_DIST_TOO_CLOSE_THREE = 2;
-static const int HELI_CAM_DIST_TOO_CLOSE_FOUR = 1;
-static const int HELI_CAM_DIST_TOO_CLOSE_FIVE = 2;
+// declared here and defined after TryToStartNewCamMode: the PS2 reads them from memory (lw/lwc1 and cvt.s.w at
+// 21bc70, 223c10), each an 8-byte .rodata word (64cb30-64cba8). The maximum distances are the distances plus a float,
+// which the PS2's static initialiser works out (658cfc)
+extern const int HELI_CAM_DIST_AWAY_ONE;
+extern const int HELI_CAM_DIST_AWAY_TWO;
+extern const int HELI_CAM_DIST_AWAY_THREE;
+extern const int HELI_CAM_DIST_AWAY_FOUR;
+extern const int HELI_CAM_DIST_AWAY_FIVE;
+extern const int HELI_CAM_MAX_DIST_AWAY_ONE;
+extern const int HELI_CAM_MAX_DIST_AWAY_TWO;
+extern const int HELI_CAM_MAX_DIST_AWAY_THREE;
+extern const int HELI_CAM_MAX_DIST_AWAY_FOUR;
+extern const int HELI_CAM_MAX_DIST_AWAY_FIVE;
+extern const int HELI_CAM_DIST_TOO_CLOSE_ONE;
+extern const int HELI_CAM_DIST_TOO_CLOSE_TWO;
+extern const int HELI_CAM_DIST_TOO_CLOSE_THREE;
+extern const int HELI_CAM_DIST_TOO_CLOSE_FOUR;
+extern const int HELI_CAM_DIST_TOO_CLOSE_FIVE;
 float TiltTopSpeed[5] = {0.035f, 0.035f, 0.001f, 0.005f, 0.035f};
 float TiltSpeedStep[5] = {0.016f, 0.016f, 0.0002f, 0.0014f, 0.016f};
 float TiltOverShoot[5] = {1.05f, 1.05f, 0.0f, 0.0f, 1.0f};
@@ -5204,33 +5208,33 @@ void CCamera::DealWithMirrorBeforeConstructRenderList(bool bMirrorActive, CVecto
 
 void CCamera::CalculateFrustumPlanes(bool bMirrored)
 {
-    float fov = CDraw::GetFOV() * (3.1415f / 180.0f) * 0.5f;
+    float fov = CDraw::GetFOV() * (3.1415f / 180.0f) / 2.0f;  // a divide on the PS2 (21ede0)
     float fCos = CMaths::Cos(fov);
     float fSin = CMaths::Sin(fov);
 
     m_vecFrustumNormals[FRUSTUM_LEFT] = CVector(fCos, -fSin, 0.0f);
     m_vecFrustumNormals[FRUSTUM_RIGHT] = CVector(-fCos, -fSin, 0.0f);
 
-    fCos *= (float)RsGlobal.screenHeight / (float)RsGlobal.screenWidth;
-    fSin *= (float)RsGlobal.screenHeight / (float)RsGlobal.screenWidth;
+    // the PS2's screen's height over its width as a literal (0.7f, 21ee88)
+    fCos *= 0.7f;
+    fSin *= 0.7f;
 
     m_vecFrustumNormals[FRUSTUM_BOTTOM] = CVector(0.0f, -fSin, -fCos);
     m_vecFrustumNormals[FRUSTUM_TOP] = CVector(0.0f, -fSin, fCos);
 
     if (!bMirrored)
     {
-        // one at a time: the PS2's normals are 16 bytes apart (CFrustumNormal)
+        TransformVectors(m_vecFrustumWorldNormals, NUM_FRUSTUM_PLANES, GetMatrix(), m_vecFrustumNormals);
+        // each normal copied member by member (CVector(const RwV3d &), 21ef54)
         for (int32 i = 0; i < NUM_FRUSTUM_PLANES; i++)
-            TransformVectors(&m_vecFrustumWorldNormals[i], 1, GetMatrix(), &m_vecFrustumNormals[i]);
-        for (int32 i = 0; i < NUM_FRUSTUM_PLANES; i++)
-            m_fFrustumPlaneOffsets[i] = DotProduct(CVector(m_vecFrustumWorldNormals[i]), GetPosition());
+            m_fFrustumPlaneOffsets[i] = DotProduct(CVector(*(const RwV3d *)&m_vecFrustumWorldNormals[i]), GetPosition());
     }
     else
     {
+        TransformVectors(m_vecFrustumWorldNormals_Mirror, NUM_FRUSTUM_PLANES, GetMatrix(), m_vecFrustumNormals);
         for (int32 i = 0; i < NUM_FRUSTUM_PLANES; i++)
-            TransformVectors(&m_vecFrustumWorldNormals_Mirror[i], 1, GetMatrix(), &m_vecFrustumNormals[i]);
-        for (int32 i = 0; i < NUM_FRUSTUM_PLANES; i++)
-            m_fFrustumPlaneOffsets_Mirror[i] = DotProduct(CVector(m_vecFrustumWorldNormals_Mirror[i]), GetPosition());
+            m_fFrustumPlaneOffsets_Mirror[i] =
+                DotProduct(CVector(*(const RwV3d *)&m_vecFrustumWorldNormals_Mirror[i]), GetPosition());
     }
 }
 
@@ -9902,6 +9906,22 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
     }
     return false;
 }
+
+const int HELI_CAM_DIST_AWAY_ONE = 34;
+const int HELI_CAM_DIST_AWAY_TWO = 30;
+const int HELI_CAM_DIST_AWAY_THREE = 25;
+const int HELI_CAM_DIST_AWAY_FOUR = 23;
+const int HELI_CAM_DIST_AWAY_FIVE = 16;
+const int HELI_CAM_MAX_DIST_AWAY_ONE = HELI_CAM_DIST_AWAY_ONE + 10.0f;
+const int HELI_CAM_MAX_DIST_AWAY_TWO = HELI_CAM_DIST_AWAY_TWO + 20.0f;
+const int HELI_CAM_MAX_DIST_AWAY_THREE = HELI_CAM_DIST_AWAY_THREE + 25.0f;
+const int HELI_CAM_MAX_DIST_AWAY_FOUR = HELI_CAM_DIST_AWAY_FOUR + 34.0f;
+const int HELI_CAM_MAX_DIST_AWAY_FIVE = HELI_CAM_DIST_AWAY_FIVE + 20.0f;
+const int HELI_CAM_DIST_TOO_CLOSE_ONE = 3;
+const int HELI_CAM_DIST_TOO_CLOSE_TWO = 3;
+const int HELI_CAM_DIST_TOO_CLOSE_THREE = 2;
+const int HELI_CAM_DIST_TOO_CLOSE_FOUR = 1;
+const int HELI_CAM_DIST_TOO_CLOSE_FIVE = 2;
 
 // after every other function with statics, so that its guard ($S) comes after theirs, as at b700e8 after
 // Process_DW_PlaneCam3's. It calls ConeCastCollisionResolve, which comes out in the third pass, and the original has

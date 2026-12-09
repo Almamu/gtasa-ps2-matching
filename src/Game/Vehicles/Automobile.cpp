@@ -2166,12 +2166,9 @@ void CAutomobile::SetBumperDamage(ePanels PanelID, bool bDontSpawnStuff)
         return;
     }
 
-    if (Status == DT_PANEL_BASHED2)
+    // one test on the PS2: with no panel bouncing it goes on to the other statuses' tests (147ea4)
+    if (Status == DT_PANEL_BASHED2 && !(pHandling->mFlags & MF_NO_PANEL_BOUNCING))
     {
-        if (pHandling->mFlags & MF_NO_PANEL_BOUNCING)
-        {
-            return;
-        }
         // 4, as in FixPanel
         for (int i = 0; i <= 3; i++)
         {
@@ -2214,18 +2211,16 @@ void CAutomobile::SetPanelDamage(ePanels PanelID, bool bDontSpawnStuff)
         return;
     }
 
-    if (Status == DT_PANEL_BASHED2)
+    // one test on the PS2, as in SetBumperDamage (148088)
+    if (Status == DT_PANEL_BASHED2 && !(pHandling->mFlags & MF_NO_PANEL_BOUNCING))
     {
-        if (pHandling->mFlags & MF_NO_PANEL_BOUNCING)
-        {
-            return;
-        }
         // 4, as in FixPanel
         for (int i = 0; i <= 3; i++)
         {
             if (BouncingPanels[i].GetCompIndex() == -1)
             {
-                if (index != CAR_WINDSCREEN && index != CAR_WING_LF && index != CAR_WING_RF)
+                // the PS2 tests the wings as one unsigned range (1480ac: addiu -14, sltiu 2)
+                if (index != CAR_WINDSCREEN && (uint32)(index - CAR_WING_RF) > 1)
                 {
                     BouncingPanels[i].SetPanel(index, 1, CGeneral::GetRandomNumberInRange(-0.2f, -0.5f));
                 }
@@ -2274,7 +2269,7 @@ void CAutomobile::SetDoorDamage(eDoors DoorID, bool bDontSpawnStuff)
         return;
     }
 
-    if (DoorID == BOOT && pHandling->bNoswingBoot)
+    if (DoorID == BOOT && (pHandling->mFlags & MF_NOSWING_BOOT))  // the mask on the PS2 (1482cc)
     {
         if (Status == DT_DOOR_SWINGING_FREE)
         {
@@ -2331,7 +2326,7 @@ void CAutomobile::SetDoorDamage(eDoors DoorID, bool bDontSpawnStuff)
     {
         RwFrameForAllObjects(m_aCarNodes[index], CVehicleModelInfo::SetAtomicFlagCB, (void *)VEHICLE_ATOMIC_DONTCULL);
         if (DoorID == BONNET)
-            Door[DoorID].m_fAngVel = 0.2f;
+            Door[BONNET].m_fAngVel = 0.2f;  // the bonnet's own (148538)
     }
 }
 

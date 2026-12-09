@@ -93,8 +93,8 @@ glabel RequestObjectsInFrustum__9CRendererFP11RwMatrixTagi
     /* 1733AC 0027322C 89532871 */  pcpyld     $t2, $t1, $t0
     /* 1733B0 00273230 00006A7C */  sq         $t2, 0x0($v1)
     /* 1733B4 00273234 4000A227 */  addiu      $v0, $sp, 0x40
-    /* 1733B8 00273238 7000033C */  lui        $v1, %hi(D_00703C80)
-    /* 1733BC 0027323C 803C6324 */  addiu      $v1, $v1, %lo(D_00703C80)
+    /* 1733B8 00273238 7000033C */  lui        $v1, %hi(ms_vecCameraPosition__9CRenderer)
+    /* 1733BC 0027323C 803C6324 */  addiu      $v1, $v1, %lo(ms_vecCameraPosition__9CRenderer)
     /* 1733C0 00273240 00004878 */  lq         $t0, 0x0($v0)
     /* 1733C4 00273244 0000687C */  sq         $t0, 0x0($v1)
     /* 1733C8 00273248 9643023C */  lui        $v0, (0x43960000 >> 16)

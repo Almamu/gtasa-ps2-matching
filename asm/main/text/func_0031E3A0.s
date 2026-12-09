@@ -495,7 +495,7 @@ glabel DoPlaneGenerationAndRemoval__6CPlaneFv
     /* 21EC10 0031EA90 608F090C */  jal        FindPlayerCoors__Fi
     /* 21EC14 0031EA94 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 21EC18 0031EA98 2D202002 */  daddu      $a0, $s1, $zero
-    /* 21EC1C 0031EA9C FC280A0C */  jal        func_0028A3F0
+    /* 21EC1C 0031EA9C FC280A0C */  jal        FindUnsuspectingTargetCar__6CWorldF7CVector7CVector
     /* 21EC20 0031EAA0 A000A527 */   addiu     $a1, $sp, 0xA0
     /* 21EC24 0031EAA4 04014010 */  beqz       $v0, .L0031EEB8
     /* 21EC28 0031EAA8 27000324 */   addiu     $v1, $zero, 0x27
@@ -533,7 +533,7 @@ glabel DoPlaneGenerationAndRemoval__6CPlaneFv
     /* 21ECA0 0031EB20 608F090C */  jal        FindPlayerCoors__Fi
     /* 21ECA4 0031EB24 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 21ECA8 0031EB28 2D202002 */  daddu      $a0, $s1, $zero
-    /* 21ECAC 0031EB2C 80290A0C */  jal        func_0028A600
+    /* 21ECAC 0031EB2C 80290A0C */  jal        FindUnsuspectingTargetPed__6CWorldF7CVector7CVector
     /* 21ECB0 0031EB30 9000A527 */   addiu     $a1, $sp, 0x90
     /* 21ECB4 0031EB34 2D904000 */  daddu      $s2, $v0, $zero
     /* 21ECB8 0031EB38 DF004012 */  beqz       $s2, .L0031EEB8

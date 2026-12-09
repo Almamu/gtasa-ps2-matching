@@ -36,7 +36,7 @@ dlabel __vt__6CTrain
     /* 55C6A8 0065C528 E0EE1700 */ .word func_0017EEE0
     /* 55C6AC 0065C52C F0EE1700 */ .word func_0017EEF0
     /* 55C6B0 0065C530 00EF1700 */ .word func_0017EF00
-    /* 55C6B4 0065C534 B0742B00 */ .word func_002B74B0
+    /* 55C6B4 0065C534 B0742B00 */ .word OpenDoor__6CTrainFP4CPedi6eDoorsfb
     /* 55C6B8 0065C538 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
     /* 55C6BC 0065C53C 90742B00 */ .word GetDooorAngleOpenRatio__6CTrainCF6eDoors
     /* 55C6C0 0065C540 70221600 */ .word func_00162270

@@ -2,10 +2,14 @@
 #include "CarFXRenderer.h"
 #include "MBR/CustomCarEnvMapPipeline.h"
 
-// CCarFXRenderer::RegisterPlugins's form, with the result as a bool (3c8cf0: sltu)
-RwBool CVehicleRendererPS2::RegisterPlugins()
+// The PS2's CCarFXRenderer::RegisterPlugins is this unit's (3c8cf0, which PluginAttach calls at 246660 between
+// CCustomBuildingRenderer::PluginAttach and BreakablePluginAttach): it registers the env map plugins (508120)
+RwBool CCarFXRenderer::RegisterPlugins()
 {
-    return CCustomCarEnvMapPipeline::RegisterPlugin() != FALSE;
+    if (!CCustomCarEnvMapPipeline::RegisterPlugin())
+        return FALSE;
+
+    return TRUE;
 }
 
 // tests the atomic's PDS pipeline for the renderer's two pipeline ids (3c8d20)

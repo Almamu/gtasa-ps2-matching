@@ -13,7 +13,7 @@ glabel func_00508650
     /* 4087D0 00508650 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 4087D4 00508654 1000BFFF */  sd         $ra, 0x10($sp)
     /* 4087D8 00508658 0000B07F */  sq         $s0, 0x0($sp)
-    /* 4087DC 0050865C B8D3828F */  lw         $v0, %gp_rel(D_006685A8)($gp)
+    /* 4087DC 0050865C B8D3828F */  lw         $v0, %gp_rel(ms_envMapAtmPluginOffset__24CCustomCarEnvMapPipeline)($gp)
     /* 4087E0 00508660 21808200 */  addu       $s0, $a0, $v0
     /* 4087E4 00508664 0000028E */  lw         $v0, 0x0($s0)
     /* 4087E8 00508668 0D004014 */  bnez       $v0, .L005086A0

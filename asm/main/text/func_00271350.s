@@ -218,14 +218,14 @@ glabel func_00271350
     /* 1717D0 00271650 24108200 */  and        $v0, $a0, $v0
     /* 1717D4 00271654 C0190300 */  sll        $v1, $v1, 7
     /* 1717D8 00271658 25104300 */  or         $v0, $v0, $v1
-    /* 1717DC 0027165C 7000013C */  lui        $at, %hi(D_00703C80)
+    /* 1717DC 0027165C 7000013C */  lui        $at, %hi(ms_vecCameraPosition__9CRenderer)
     /* 1717E0 00271660 1D0022A2 */  sb         $v0, 0x1D($s1)
-    /* 1717E4 00271664 803C22C4 */  lwc1       $f2, %lo(D_00703C80)($at)
-    /* 1717E8 00271668 7000013C */  lui        $at, %hi(D_00703C80 + 0x4)
-    /* 1717EC 0027166C 843C21C4 */  lwc1       $f1, %lo(D_00703C80 + 0x4)($at)
+    /* 1717E4 00271664 803C22C4 */  lwc1       $f2, %lo(ms_vecCameraPosition__9CRenderer)($at)
+    /* 1717E8 00271668 7000013C */  lui        $at, %hi(ms_vecCameraPosition__9CRenderer + 0x4)
+    /* 1717EC 0027166C 843C21C4 */  lwc1       $f1, %lo(ms_vecCameraPosition__9CRenderer + 0x4)($at)
     /* 1717F0 00271670 C000A2E7 */  swc1       $f2, 0xC0($sp)
-    /* 1717F4 00271674 7000013C */  lui        $at, %hi(D_00703C80 + 0x8)
-    /* 1717F8 00271678 883C20C4 */  lwc1       $f0, %lo(D_00703C80 + 0x8)($at)
+    /* 1717F4 00271674 7000013C */  lui        $at, %hi(ms_vecCameraPosition__9CRenderer + 0x8)
+    /* 1717F8 00271678 883C20C4 */  lwc1       $f0, %lo(ms_vecCameraPosition__9CRenderer + 0x8)($at)
     /* 1717FC 0027167C C400A1E7 */  swc1       $f1, 0xC4($sp)
     /* 171800 00271680 C800A0E7 */  swc1       $f0, 0xC8($sp)
     /* 171804 00271684 1400228E */  lw         $v0, 0x14($s1)
@@ -358,13 +358,13 @@ glabel func_00271350
     /* 1719D4 00271854 7C160200 */  dsll32     $v0, $v0, 25
     /* 1719D8 00271858 FE170200 */  dsrl32     $v0, $v0, 31
     /* 1719DC 0027185C 30004010 */  beqz       $v0, .L00271920
-    /* 1719E0 00271860 7000013C */   lui       $at, %hi(D_00703C80)
-    /* 1719E4 00271864 803C22C4 */  lwc1       $f2, %lo(D_00703C80)($at)
-    /* 1719E8 00271868 7000013C */  lui        $at, %hi(D_00703C80 + 0x4)
-    /* 1719EC 0027186C 843C21C4 */  lwc1       $f1, %lo(D_00703C80 + 0x4)($at)
+    /* 1719E0 00271860 7000013C */   lui       $at, %hi(ms_vecCameraPosition__9CRenderer)
+    /* 1719E4 00271864 803C22C4 */  lwc1       $f2, %lo(ms_vecCameraPosition__9CRenderer)($at)
+    /* 1719E8 00271868 7000013C */  lui        $at, %hi(ms_vecCameraPosition__9CRenderer + 0x4)
+    /* 1719EC 0027186C 843C21C4 */  lwc1       $f1, %lo(ms_vecCameraPosition__9CRenderer + 0x4)($at)
     /* 1719F0 00271870 A000A2E7 */  swc1       $f2, 0xA0($sp)
-    /* 1719F4 00271874 7000013C */  lui        $at, %hi(D_00703C80 + 0x8)
-    /* 1719F8 00271878 883C20C4 */  lwc1       $f0, %lo(D_00703C80 + 0x8)($at)
+    /* 1719F4 00271874 7000013C */  lui        $at, %hi(ms_vecCameraPosition__9CRenderer + 0x8)
+    /* 1719F8 00271878 883C20C4 */  lwc1       $f0, %lo(ms_vecCameraPosition__9CRenderer + 0x8)($at)
     /* 1719FC 0027187C A400A1E7 */  swc1       $f1, 0xA4($sp)
     /* 171A00 00271880 A800A0E7 */  swc1       $f0, 0xA8($sp)
     /* 171A04 00271884 1400228E */  lw         $v0, 0x14($s1)
@@ -479,9 +479,9 @@ glabel func_00271350
     /* 171B80 00271A00 00004878 */  lq         $t0, 0x0($v0)
     /* 171B84 00271A04 0000687C */  sq         $t0, 0x0($v1)
   .L00271A08:
-    /* 171B88 00271A08 7000023C */  lui        $v0, %hi(D_00703C80)
+    /* 171B88 00271A08 7000023C */  lui        $v0, %hi(ms_vecCameraPosition__9CRenderer)
     /* 171B8C 00271A0C 9000A327 */  addiu      $v1, $sp, 0x90
-    /* 171B90 00271A10 803C4224 */  addiu      $v0, $v0, %lo(D_00703C80)
+    /* 171B90 00271A10 803C4224 */  addiu      $v0, $v0, %lo(ms_vecCameraPosition__9CRenderer)
     /* 171B94 00271A14 000061D8 */  lqc2       $vf1, 0x0($v1)
     /* 171B98 00271A18 000042D8 */  lqc2       $vf2, 0x0($v0)
     /* 171B9C 00271A1C 6C08C24B */  vsub.xyz   $vf1, $vf1, $vf2

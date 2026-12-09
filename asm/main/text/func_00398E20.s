@@ -11,7 +11,7 @@ nonmatching func_00398E20, 0x298
 
 glabel func_00398E20
     /* 298FA0 00398E20 70FFBD27 */  addiu      $sp, $sp, -0x90
-    /* 298FA4 00398E24 6CCA828F */  lw         $v0, %gp_rel(D_00667C5C)($gp)
+    /* 298FA4 00398E24 6CCA828F */  lw         $v0, %gp_rel(MatFXMaterialDataOffset)($gp)
     /* 298FA8 00398E28 7000B17F */  sq         $s1, 0x70($sp)
     /* 298FAC 00398E2C 2D28A003 */  daddu      $a1, $sp, $zero
     /* 298FB0 00398E30 8000B07F */  sq         $s0, 0x80($sp)

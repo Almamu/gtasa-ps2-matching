@@ -93,7 +93,8 @@ CAccident *CAccidentManager::GetNearestFreeAccidentExceptThisOne(const CVector &
         i++;
         if (accident.IsFree())
         {
-            if (bCorpseMustHaveHead && accident.m_pInjuredPed->m_nPedFlags.bRemoveHead)
+            // the PS2 tests the ped's pointer too (3043b4)
+            if (bCorpseMustHaveHead && accident.m_pInjuredPed && accident.m_pInjuredPed->m_nPedFlags.bRemoveHead)
                 continue;
             if (exclude && exclude == &accident)
                 continue;

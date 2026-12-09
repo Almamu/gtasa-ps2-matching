@@ -34,7 +34,7 @@ glabel func_003C1758
     /* 2C192C 003C17AC 31010524 */  addiu      $a1, $zero, 0x131
     /* 2C1930 003C17B0 2D300000 */  daddu      $a2, $zero, $zero
     /* 2C1934 003C17B4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 2C1938 003C17B8 5EF80D0C */  jal        func_0037E178
+    /* 2C1938 003C17B8 5EF80D0C */  jal        RpMaterialRegisterPlugin
     /* 2C193C 003C17BC 2D400000 */   daddu     $t0, $zero, $zero
     /* 2C1940 003C17C0 2D200000 */  daddu      $a0, $zero, $zero
     /* 2C1944 003C17C4 31010524 */  addiu      $a1, $zero, 0x131
