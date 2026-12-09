@@ -108,10 +108,11 @@ ePedType CPedType::FindPedType(char *pString)
 
     if (!strcmp(pString, "PLAYER_NETWORK"))
         return PEDTYPE_PLAYER_NETWORK;
-    else if (!strcmp(pString, "PLAYER_UNUSED"))
+    // an else for the last type on the PS2 (1a009c: movn)
+    else if (strcmp(pString, "PLAYER_UNUSED") == 0)
         return PEDTYPE_PLAYER_UNUSED;
-
-    return PEDTYPE_LAST_PEDTYPE;
+    else
+        return PEDTYPE_LAST_PEDTYPE;
 }
 
 uint32 CPedType::GetPedFlag(int32 nPedType)

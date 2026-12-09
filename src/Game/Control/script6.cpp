@@ -649,11 +649,7 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
                     LatestCmpFlagResult = TRUE;
             }
         }
-        if (TheCamera.m_bUseMouse3rdPerson && pPlayer->pPed->GetPadFromPlayer()->GetTarget())
-        {
-            if (pPlayer->pPed->m_pMouseLockOnRecruitPed && pPlayer->pPed->m_pMouseLockOnRecruitPed == pPed)
-                LatestCmpFlagResult = TRUE;
-        }
+        // (PC's mouse lock-on test is gone: the PS2 has no mouse lock-on)
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
     case COMMAND_IS_PLAYER_TARGETTING_OBJECT:

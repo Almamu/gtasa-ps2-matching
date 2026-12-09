@@ -480,12 +480,13 @@ bool CCarEnterExit::IsCarDoorReady(const CVehicle &vehicle, const int iDoor)
 
 bool CCarEnterExit::CarHasDoorToOpen(const CVehicle &vehicle, const int iDoor)
 {
-    return !vehicle.IsDoorMissing(iDoor) && !vehicle.IsDoorFullyOpen(iDoor);
+    // compared with false on the PS2 (441440: andi 0xff)
+    return vehicle.IsDoorMissing(iDoor) == false && vehicle.IsDoorFullyOpen(iDoor) == false;
 }
 
 bool CCarEnterExit::CarHasDoorToClose(const CVehicle &vehicle, const int iDoor)
 {
-    return !vehicle.IsDoorMissing(iDoor) && !vehicle.IsDoorClosed(iDoor);
+    return vehicle.IsDoorMissing(iDoor) == false && vehicle.IsDoorClosed(iDoor) == false;  // as above (4414c0)
 }
 
 bool CCarEnterExit::CarHasOpenableDoor(const CVehicle &vehicle, const int iDoor, const CPed &ped)
@@ -534,18 +535,19 @@ bool CCarEnterExit::IsCarSlowJackRequired(const CVehicle &vehicle, const int iDo
     bool b = false;
     if ((vehicle.GetBaseVehicleType() == VEHICLE_TYPE_BIKE || vehicle.UsesTandemSeating()))
     {
+        // the PS2 compares from the last case up (441724)
         switch (iDoor)
         {
-        case CAR_DOOR_RF:
         case CAR_DOOR_LF:
+        case CAR_DOOR_RF:
         case CAR_WINDSCREEN:
             if (vehicle.pDriver)
             {
                 b = true;
             }
             break;
-        case CAR_DOOR_RR:
         case CAR_DOOR_LR:
+        case CAR_DOOR_RR:
             if (vehicle.pPassengers[0])
             {
                 b = true;
@@ -558,15 +560,15 @@ bool CCarEnterExit::IsCarSlowJackRequired(const CVehicle &vehicle, const int iDo
     {
         switch (iDoor)
         {
-        // not in Android: PC tests for the front right door first, and returns from it on its own
-        case CAR_DOOR_RF:
-            b = false;
-            break;
         case CAR_DOOR_LF:
             if (vehicle.pDriver)
             {
                 b = true;
             }
+            break;
+        // not in Android: the PS2 tests for the front right door first (4417ac), and returns from it on its own
+        case CAR_DOOR_RF:
+            b = false;
             break;
         }
     }

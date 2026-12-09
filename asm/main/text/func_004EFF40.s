@@ -10,7 +10,7 @@
 nonmatching func_004EFF40, 0x8
 
 glabel func_004EFF40
-    /* 3F00C0 004EFF40 8CBD1308 */  j          func_004EF630
+    /* 3F00C0 004EFF40 8CBD1308 */  j          CreateNextSubTask__27CTaskComplexSmartFleeEntityFP4CPed
     /* 3F00C4 004EFF44 00000000 */   nop
 endlabel func_004EFF40
     /* 3F00C8 004EFF48 00000000 */  nop

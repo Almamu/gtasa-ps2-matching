@@ -222,9 +222,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
     else
         pPlayerPed->SetShootingAccuracy(PLAYER_SHOOTING_ACCURACY);
 
-    if (pPad->WeaponJustDown(pPlayerPed) &&
-        (pPlayerPed->GetWeaponLockOnTarget() ||
-         (CCamera::m_bUseMouse3rdPerson && pPlayerPed->m_pMouseLockOnRecruitPed)))
+    if (pPad->WeaponJustDown(pPlayerPed) && pPlayerPed->GetWeaponLockOnTarget())
         pPlayerPed->PlayerHasJustAttackedSomeone();
 
     if (!pPlayerPed->m_pFire && pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_FIRSTPERSON))
@@ -281,9 +279,6 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
         {
             if (pPlayerPed->GetWeaponLockOnTarget() && pPlayerPed->GetWeaponLockOnTarget()->GetIsTypePed())
                 pTargetPed = (CPed *)pPlayerPed->GetWeaponLockOnTarget();
-            if (!pPlayerPed->GetWeaponLockOnTarget() && CCamera::m_bUseMouse3rdPerson &&
-                pPlayerPed->m_pMouseLockOnRecruitPed)
-                pTargetPed = pPlayerPed->m_pMouseLockOnRecruitPed;
 
             if (pTargetPed && pPad->GetTarget() &&
                 pPlayerPed->GetPlayerData()->m_moveBlendRatio < PLAYER_STEALTH_MAX_MOVE_BLEND &&
@@ -639,13 +634,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
         else if (!pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_ONLYFREEAIM) || pPlayerPed->GetWeaponLockOnTarget() ||
                  pPlayerPed->GetPlayerData()->m_bFreeAiming)
         {
-            if (CCamera::m_bUseMouse3rdPerson && pPlayerPed->GetPlayerData()->m_bFreeAiming)
-            {
-                bool bUseCrosshair = true;
-                if (pWeaponInfo->GetWeaponFireType() == FIRETYPE_MELEE)
-                    bUseCrosshair = false;
-                pPlayerPed->Compute3rdPersonMouseTarget(bUseCrosshair);
-            }
+            // (PC's mouse target, Compute3rdPersonMouseTarget, is gone: the PS2 has no mouse lock-on)
         }
         else
             pPlayerPed->GetPlayerData()->m_bFreeAiming = true;
@@ -722,7 +711,6 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
 
         if (pPlayerPed->GetWeaponLockOnTarget())
             pPlayerPed->ClearWeaponTarget();
-        pPlayerPed->Clear3rdPersonMouseTarget();
         pPlayerPed->GetPlayerData()->m_bFreeAiming = false;
     }
 

@@ -140,7 +140,7 @@ glabel RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 1A2264 002A20E4 25104300 */  or         $v0, $v0, $v1
     /* 1A2268 002A20E8 C08F060C */  jal        ClearWeaponTarget__10CPlayerPedFv
     /* 1A226C 002A20EC 1D0022A2 */   sb        $v0, 0x1D($s1)
-    /* 1A2270 002A20F0 5082060C */  jal        func_001A0940
+    /* 1A2270 002A20F0 5082060C */  jal        SetInitialState__10CPlayerPedFv
     /* 1A2274 002A20F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A2278 002A20F8 9880060C */  jal        GetPedTypeAcquaintances__8CPedTypeFi
     /* 1A227C 002A20FC D805248E */   lw        $a0, 0x5D8($s1)

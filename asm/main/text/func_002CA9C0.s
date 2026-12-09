@@ -221,7 +221,7 @@ glabel func_002CA9C0
     /* 1CAE58 002CACD8 B0E75226 */  addiu      $s2, $s2, %lo(ms_pedsLoaded__10CStreaming)
     /* 1CAE5C 002CACDC 00000000 */  nop
   .L002CACE0:
-    /* 1CAE60 002CACE0 50D1130C */  jal        func_004F4540
+    /* 1CAE60 002CACE0 50D1130C */  jal        PickPedMIToStreamInForCurrentZone__9CPopCycleFv
     /* 1CAE64 002CACE4 00000000 */   nop
     /* 1CAE68 002CACE8 2D984000 */  daddu      $s3, $v0, $zero
     /* 1CAE6C 002CACEC 12006006 */  bltz       $s3, .L002CAD38
@@ -280,7 +280,7 @@ glabel func_002CA9C0
     /* 1CAF28 002CADA8 08000324 */  addiu      $v1, $zero, 0x8
     /* 1CAF2C 002CADAC B4002312 */  beq        $s1, $v1, .L002CB080
     /* 1CAF30 002CADB0 00000000 */   nop
-    /* 1CAF34 002CADB4 50D1130C */  jal        func_004F4540
+    /* 1CAF34 002CADB4 50D1130C */  jal        PickPedMIToStreamInForCurrentZone__9CPopCycleFv
     /* 1CAF38 002CADB8 00000000 */   nop
     /* 1CAF3C 002CADBC 2D904000 */  daddu      $s2, $v0, $zero
     /* 1CAF40 002CADC0 AF005012 */  beq        $s2, $s0, .L002CB080

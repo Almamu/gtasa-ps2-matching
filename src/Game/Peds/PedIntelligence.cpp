@@ -3671,14 +3671,13 @@ bool CPedIntelligence::IsPedGoingForCarDoor()
     if (pTaskActiveSimplest->GetTaskType() == CTaskTypes::TASK_COMPLEX_GO_TO_CAR_DOOR_AND_STAND_STILL)
         return true;
 
+    // the PS2 shares the last return false (4837d4)
     CTask *pParent = pTaskActiveSimplest->GetParent();
-    if (!pParent)
-        return false;
-
-    if (pParent->GetTaskType() == CTaskTypes::TASK_COMPLEX_GO_TO_CAR_DOOR_AND_STAND_STILL)
-        return true;
-
+    if (pParent)
     {
+        if (pParent->GetTaskType() == CTaskTypes::TASK_COMPLEX_GO_TO_CAR_DOOR_AND_STAND_STILL)
+            return true;
+
         CTask *pGrandParent = pParent->GetParent();
         if (pGrandParent && pGrandParent->GetTaskType() == CTaskTypes::TASK_COMPLEX_GO_TO_CAR_DOOR_AND_STAND_STILL)
             return true;
@@ -3937,11 +3936,9 @@ void CInterestingEvents::ScanForNearbyEntities()
                     if (pVehicle->m_nPhysicalFlags.bRenderScorched)
                         continue;
 
-                    bool bMadDriver =
-                        pVehicle->pDriver && pVehicle->AutoPilot.DrivingMode != CAutoPilot::DRIVINGMODE_STOPFORCARS &&
-                        pVehicle->AutoPilot.DrivingMode != CAutoPilot::DRIVINGMODE_AVOIDCARS_STOPFORPEDS_OBEYLIGHTS;
-
-                    if (bMadDriver)
+                    // the PS2 branches on each test (483e20), no bool
+                    if (pVehicle->pDriver && pVehicle->AutoPilot.DrivingMode != CAutoPilot::DRIVINGMODE_STOPFORCARS &&
+                        pVehicle->AutoPilot.DrivingMode != CAutoPilot::DRIVINGMODE_AVOIDCARS_STOPFORPEDS_OBEYLIGHTS)
                         g_InterestingEvents.Add(EMadDriver, pVehicle);
                 }
             }
@@ -4010,27 +4007,37 @@ void CInterestingEvents::Add(CInterestingEvents::EType eType, CEntity *pEntity)
         {
             pEvent.m_eType = ENone;
             pEvent.m_pEntity = NULL;
+            bLookingAtThisEvent = false;  // the PS2 clears it too (484400)
         }
 
-        // PC reads m_eType again where Android's has eExistingType and iExistingPriority locals
-        if (pEvent.m_eType == ENone ||
-            ((iPriority >= m_EventPriorities[pEvent.m_eType] || bDurationExpired) && bCanAddNewEventOfType &&
-             !bLookingAtThisEvent))
+        // Android's eExistingType and iExistingPriority locals: the PS2 reads m_eType once (4843f8)
+        const int eExistingType = pEvent.m_eType;
+        const int iExistingPriority = m_EventPriorities[eExistingType];
+        if (eExistingType == ENone ||
+            ((iPriority >= iExistingPriority || bDurationExpired) && bCanAddNewEventOfType && !bLookingAtThisEvent))
         {
-            TIDYREF(pEvent.m_pEntity, &pEvent.m_pEntity);
+            // the PS2 tests the entity twice, and registers the stored pointer (484440)
+            if (pEvent.m_pEntity)
+                TIDYREF(pEvent.m_pEntity, &pEvent.m_pEntity);
 
             pEvent.m_eType = eType;
             pEvent.m_pEntity = pEntity;
             pEvent.m_iStartTime = iTimeMs;
 
-            REGREF(pEntity, &pEvent.m_pEntity);
+            REGREF(pEvent.m_pEntity, &pEvent.m_pEntity);
 
             // PC stores in each arm, where Android's adds to iTimeMs first
+            // and returns from each (484498)
             if (m_bUseTimeDelayBeforeAddingSimilarEvent)
+            {
                 m_NextTimeToAcceptEvents[eType] = iTimeMs + m_EventDurations[eType] / 2;
+                return;
+            }
             else
+            {
                 m_NextTimeToAcceptEvents[eType] = iTimeMs;
-            return;
+                return;
+            }
         }
     }
 }

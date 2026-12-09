@@ -200,7 +200,7 @@ glabel func_00243370
     /* 1437C0 00243640 01004230 */  andi       $v0, $v0, 0x1
     /* 1437C4 00243644 04004010 */  beqz       $v0, .L00243658
     /* 1437C8 00243648 8400043C */   lui       $a0, %hi(g_InterestingEvents)
-    /* 1437CC 0024364C B00E120C */  jal        func_00483AC0
+    /* 1437CC 0024364C B00E120C */  jal        ScanForNearbyEntities__18CInterestingEventsFv
     /* 1437D0 00243650 00068424 */   addiu     $a0, $a0, %lo(g_InterestingEvents)
     /* 1437D4 00243654 00000000 */  nop
   .L00243658:

@@ -799,7 +799,7 @@ glabel __ct__4CPedFUi
     /* 90ABC 0019093C 2D200002 */  daddu      $a0, $s0, $zero
     /* 90AC0 00190940 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 90AC4 00190944 2D280000 */  daddu      $a1, $zero, $zero
-    /* 90AC8 00190948 CCB7060C */  jal        func_001ADF30
+    /* 90AC8 00190948 CCB7060C */  jal        UpdatePedCount__11CPopulationFP4CPedUc
     /* 90ACC 0019094C D40702A6 */   sh        $v0, 0x7D4($s0)
     /* 90AD0 00190950 AF040592 */  lbu        $a1, 0x4AF($s0)
     /* 90AD4 00190954 01000230 */  andi       $v0, $zero, 0x1

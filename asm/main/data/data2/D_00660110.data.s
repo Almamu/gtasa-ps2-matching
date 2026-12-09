@@ -17,7 +17,7 @@ dlabel __vt__29CTaskComplexEnterBoatAsDriver
     /* 5602AC 0066012C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5602B0 00660130 C0F71900 */ .word func_0019F7C0
     /* 5602B4 00660134 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 5602B8 00660138 70BE4200 */ .word func_0042BE70
+    /* 5602B8 00660138 70BE4200 */ .word CreateNextSubTask__29CTaskComplexEnterBoatAsDriverFP4CPed
     /* 5602BC 0066013C 30BF4200 */ .word CreateFirstSubTask__29CTaskComplexEnterBoatAsDriverFP4CPed
     /* 5602C0 00660140 80BF4200 */ .word ControlSubTask__29CTaskComplexEnterBoatAsDriverFP4CPed
     /* 5602C4 00660144 00000000 */ .word 0x00000000

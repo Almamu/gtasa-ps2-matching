@@ -1553,9 +1553,9 @@ CTask *CTaskComplexEnterCarAsPassengerTimed::ControlSubTask(CPed *pPed)
     if (m_timer.IsOutOfTime() && m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL) &&
         !pPed->m_nPedFlags.bInVehicle)
     {
-        if ((m_iTargetSeat == 0 && m_pTargetVehicle->m_nNumPassengers < m_pTargetVehicle->m_nMaxPassengers) ||
-            m_pTargetVehicle
-                    ->pPassengers[CCarEnterExit::ComputePassengerIndexFromCarDoor(*m_pTargetVehicle, m_iTargetSeat)] ==
+        const int iSeat = m_iTargetSeat;  // read once on the PS2 (42ab10)
+        if ((iSeat == 0 && m_pTargetVehicle->m_nNumPassengers < m_pTargetVehicle->m_nMaxPassengers) ||
+            m_pTargetVehicle->pPassengers[CCarEnterExit::ComputePassengerIndexFromCarDoor(*m_pTargetVehicle, iSeat)] ==
                 NULL)
         {
             CTaskSimpleCarSetPedInAsPassenger *p =
@@ -1603,6 +1603,10 @@ CTask *CTaskComplexEnterCarAsPassengerWait::CreateNextSubTask(CPed *pPed)
         return CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
     switch (m_pSubTask->GetTaskType())
     {
+    // first on the PS2, which compares from the last case up (42adb0)
+    case CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+        break;
     case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
         if (m_pWaitForPed)
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_WAIT_UNTIL_PED_IN_CAR, pPed);
@@ -1619,9 +1623,7 @@ CTask *CTaskComplexEnterCarAsPassengerWait::CreateNextSubTask(CPed *pPed)
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER_TIMED:
-        if (pPed->m_nPedFlags.bInVehicle)
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        else
+        if (!pPed->m_nPedFlags.bInVehicle)  // the PS2 lays the retry out first (42ae70)
         {
             m_iEnterCarFails++;
             if (m_iEnterCarFails > ENTER_CAR_AS_PASSENGER_WAIT_MAX_FAILS)
@@ -1631,9 +1633,8 @@ CTask *CTaskComplexEnterCarAsPassengerWait::CreateNextSubTask(CPed *pPed)
             else
                 pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         }
-        break;
-    case CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+        else
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     }
     return pNextSubTask;
@@ -1646,11 +1647,9 @@ CTask *CTaskComplexEnterCarAsPassengerWait::CreateFirstSubTask(CPed *pPed)
     {
         return CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED, pPed);
     }
-    else if (NULL == m_pWaitForPed)
-    {
-        if (m_pTargetVehicle)
-            return CreateSubTask(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER_TIMED, pPed);
-    }
+    // one condition on the PS2: the vehicle is tested again for the go-to (42af9c)
+    else if (NULL == m_pWaitForPed && m_pTargetVehicle)
+        return CreateSubTask(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER_TIMED, pPed);
     else if (m_pTargetVehicle)
         return CreateSubTask(CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL, pPed);
     return CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
@@ -1915,14 +1914,15 @@ CTask *CTaskComplexEnterBoatAsDriver::CreateNextSubTask(CPed *pPed)
     case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_DRIVER:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
         break;
-    case CTaskTypes::TASK_COMPLEX_GET_ON_BOAT_SEAT:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_DRIVER);
-        break;
+    // the PS2 compares from the last case up (42be98)
     case CTaskTypes::TASK_COMPLEX_GO_TO_BOAT_STEERING_WHEEL:
         if (!((CTaskComplexGoToBoatSteeringWheel *)m_pSubTask)->GetAchievedSteeringWheel())
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_GET_ON_BOAT_SEAT);
+        break;
+    case CTaskTypes::TASK_COMPLEX_GET_ON_BOAT_SEAT:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_IN_AS_DRIVER);
         break;
     }
     return pNextSubTask;
@@ -2319,36 +2319,37 @@ CTask *CTaskComplexLeaveCar::CreateNextSubTask(CPed *pPed)
                 // :20), and the condition starts too far left to be an assignment's right-hand side.
                 // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #983).
                 // Android sets the door unconditionally; only the door in an else lets cl jump from
-                // each case straight to the force-out block, as the original does
+                // each case straight to the force-out block, as the original does. The PS2 lays the door out first
+                // (42d4d8)
                 switch (m_iTargetDoor)
                 {
                 case CAR_DOOR_LF:
-                    if (!(m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
-                          m_pTargetVehicle->UsesTandemSeating()) &&
-                        (m_pTargetVehicle->pPassengers[0] || (m_pTargetVehicle->m_nGettingInFlags & CAR_DOOR_FLAG_RF)))
-                        bPassengerBlocking = true;
-                    else
+                    if (m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
+                        m_pTargetVehicle->UsesTandemSeating() ||
+                        !(m_pTargetVehicle->pPassengers[0] || (m_pTargetVehicle->m_nGettingInFlags & CAR_DOOR_FLAG_RF)))
                         iNewTargetDoor = CAR_DOOR_RF;
+                    else
+                        bPassengerBlocking = true;
                     break;
                 case CAR_DOOR_LR:
-                    if (!(m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
-                          m_pTargetVehicle->UsesTandemSeating()) &&
-                        (m_pTargetVehicle->pPassengers[2] || (m_pTargetVehicle->m_nGettingInFlags & CAR_DOOR_FLAG_RR)))
-                        bPassengerBlocking = true;
-                    else
+                    if (m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
+                        m_pTargetVehicle->UsesTandemSeating() ||
+                        !(m_pTargetVehicle->pPassengers[2] || (m_pTargetVehicle->m_nGettingInFlags & CAR_DOOR_FLAG_RR)))
                         iNewTargetDoor = CAR_DOOR_RR;
+                    else
+                        bPassengerBlocking = true;
                     break;
                 case CAR_DOOR_RF:
-                    if (m_pTargetVehicle->pDriver || (m_pTargetVehicle->m_nGettingInFlags & CAR_DOOR_FLAG_LF))
-                        bPassengerBlocking = true;
-                    else
+                    if (!(m_pTargetVehicle->pDriver || (m_pTargetVehicle->m_nGettingInFlags & CAR_DOOR_FLAG_LF)))
                         iNewTargetDoor = CAR_DOOR_LF;
+                    else
+                        bPassengerBlocking = true;
                     break;
                 case CAR_DOOR_RR:
-                    if (m_pTargetVehicle->pPassengers[1] || (m_pTargetVehicle->m_nGettingInFlags & CAR_DOOR_FLAG_LR))
-                        bPassengerBlocking = true;
-                    else
+                    if (!(m_pTargetVehicle->pPassengers[1] || (m_pTargetVehicle->m_nGettingInFlags & CAR_DOOR_FLAG_LR)))
                         iNewTargetDoor = CAR_DOOR_LR;
+                    else
+                        bPassengerBlocking = true;
                     break;
                 }
                 if (bPassengerBlocking ||
@@ -2452,13 +2453,12 @@ CTask *CTaskComplexLeaveCar::CreateNextSubTask(CPed *pPed)
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
-    case CTaskTypes::TASK_SIMPLE_CAR_CLOSE_DOOR_FROM_OUTSIDE:
-        m_dieAnim = ANIM_STD_KO_FRONT;
+    // the PS2 compares from the last case up (42d290): force-ped-out, close-door, then die before leave-boat
+    case CTaskTypes::TASK_SIMPLE_CAR_FORCE_PED_OUT:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT, pPed);
         break;
-    // before the slow-dragged-out case (Android has it after): which copy a tail merge keeps follows the jumps' source
-    // order, and only here (or after GET_UP_AND_STAND_STILL, the same bytes) does its call go to the get-out case's
-    case CTaskTypes::TASK_SIMPLE_CAR_FORCE_PED_OUT:
+    case CTaskTypes::TASK_SIMPLE_CAR_CLOSE_DOOR_FROM_OUTSIDE:
+        m_dieAnim = ANIM_STD_KO_FRONT;
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT, pPed);
         break;
     case CTaskTypes::TASK_COMPLEX_CAR_SLOW_BE_DRAGGED_OUT:
@@ -2475,15 +2475,15 @@ CTask *CTaskComplexLeaveCar::CreateNextSubTask(CPed *pPed)
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
+    // PC's: Android has no case for these two
+    case CTaskTypes::TASK_SIMPLE_DIE:
+        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
+        break;
     case CTaskTypes::TASK_COMPLEX_LEAVE_BOAT:
         if (m_bDie)
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_DIE, pPed);
         else
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
-        break;
-    // PC's: Android has no case for these two
-    case CTaskTypes::TASK_SIMPLE_DIE:
-        pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     case CTaskTypes::TASK_SIMPLE_PAUSE:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
@@ -2856,14 +2856,10 @@ CTask *CTaskComplexScreamInCarThenLeave::ControlSubTask(CPed *pPed)
             pReturnTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_LEAVE_CAR_AND_FLEE, pPed);
         else
         {
+            // the PS2 says it's trapped here, and has no panic line (42ec4c: context 226)
             pReturnTask = m_pSubTask;
-            pPed->Say(CONTEXT_GLOBAL_PAIN_PANIC, 0, 1.0f, false, false, false);
+            pPed->Say(CONTEXT_GLOBAL_TRAPPED, 0, 1.0f, false, false, false);
         }
-    }
-    else if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_DRIVE)
-    {
-        pReturnTask = m_pSubTask;
-        pPed->Say(CONTEXT_GLOBAL_TRAPPED, 0, 1.0f, false, false, false);
     }
     else
         pReturnTask = m_pSubTask;
@@ -3408,7 +3404,7 @@ void CTaskSimpleCarDrive::StopBopping()
 // m_currBop: how far into the beat we are (0 to 1); m_currBopSide: odd or even beat
 void CTaskSimpleCarDrive::UpdateBopping()
 {
-    int32 currTime = CTimer::GetTimeInMilliseconds() - m_bopStartTime;
+    int32 currTime = (int32)CTimer::GetTimeInMilliseconds() - (int32)m_bopStartTime;  // signed: the PS2 reads the time first (430550)
     int32 timeDiff = m_bopPhase;
     int32 distIntoCycle = currTime % timeDiff;
     m_currBop = (float)distIntoCycle / (float)timeDiff;
@@ -3738,7 +3734,8 @@ CTask *CTaskComplexCarDrive::CreateNextSubTask(CPed *pPed)
     case CTaskTypes::TASK_COMPLEX_ENTER_ANY_CAR_AS_DRIVER:
         if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle)
         {
-            TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
+            if (m_pVehicle)  // tested twice on the PS2 (431414)
+                TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
             m_pVehicle = pPed->m_pMyVehicle;
             REGREF(m_pVehicle, (CEntity **)&m_pVehicle);
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_DRIVE, pPed);
@@ -4227,17 +4224,18 @@ CTask *CTaskComplexShuffleSeats::CreateSubTask(const int iSubTaskType, CPed *pPe
         pSubTask =
             new CTaskSimpleCarSetPedInAsPassenger(m_pTargetVehicle, m_iDestinationDoor, m_pTaskUtilityLineUpPedWithCar);
         break;
+    // the PS2 compares from the last case up (432bc4)
+    case CTaskTypes::TASK_FINISHED:
+        pSubTask = NULL;
+        if (pPed && !pPed->m_nPedFlags.bInVehicle)
+            pPed->SetUsesCollision(true);
+        break;
     case CTaskTypes::TASK_SIMPLE_CAR_SET_PED_OUT:
     {
         const int iTargetDoor = CCarEnterExit::ComputeTargetDoorToExit(*pPed->m_pMyVehicle, *pPed);
         pSubTask = new CTaskSimpleCarSetPedOut(pPed->m_pMyVehicle, iTargetDoor, true);
         break;
     }
-    case CTaskTypes::TASK_FINISHED:
-        pSubTask = NULL;
-        if (pPed && !pPed->m_nPedFlags.bInVehicle)
-            pPed->SetUsesCollision(true);
-        break;
     }
     return pSubTask;
 }
@@ -4322,13 +4320,12 @@ CTask *CTaskComplexShuffleSeats::CreateNextSubTask(CPed *pPed)
 
 CTask *CTaskComplexShuffleSeats::CreateFirstSubTask(CPed *pPed)
 {
-    if (m_pTargetVehicle && CCarEnterExit::IsVehicleHealthy(*m_pTargetVehicle) &&
-        CCarEnterExit::IsPedHealthy(*pPed))
-    {
-        CreateTaskUtilityLineUpPedWithCar(pPed);
-        return CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SHUFFLE, pPed);
-    }
-    return CreateSubTask(CTaskTypes::TASK_NONE, pPed);
+    // the PS2 returns for the failed tests first (433010)
+    if (!m_pTargetVehicle || !CCarEnterExit::IsVehicleHealthy(*m_pTargetVehicle) ||
+        !CCarEnterExit::IsPedHealthy(*pPed))
+        return CreateSubTask(CTaskTypes::TASK_NONE, pPed);
+    CreateTaskUtilityLineUpPedWithCar(pPed);
+    return CreateSubTask(CTaskTypes::TASK_SIMPLE_CAR_SHUFFLE, pPed);
 }
 
 CTask *CTaskComplexShuffleSeats::ControlSubTask(CPed *pPed)

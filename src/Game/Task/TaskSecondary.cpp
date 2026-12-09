@@ -212,7 +212,11 @@ CTaskComplexFacial::CTaskComplexFacial()
 {
     m_request = -1;
     m_request2 = -1;
-    m_chews = CGeneral::GetRandomNumberInRange(0, 100) > FACIAL_CHEW_CHANCE;
+    // an if on the PS2 (471f7c)
+    if (CGeneral::GetRandomNumberInRange(0, 100) > FACIAL_CHEW_CHANCE)
+        m_chews = true;
+    else
+        m_chews = false;
     m_talkingLastFrame = false;
     m_stopAll = false;
 }

@@ -104,6 +104,7 @@ Clone__23CTaskComplexSignalAtPedCFv = 0x004B25D0;
 SetEnabled__17CEntryExitManagerFib = 0x004BB990;
 GetAlpha__11CTagManagerFP8RpAtomic = 0x004C1900;
 FinishAnimFallCB__15CTaskSimpleFallFP21CAnimBlendAssociationPv = 0x004C3930;
+CreateNextSubTask__24CTaskComplexFleeShootingFP4CPed = 0x004EF630;
 Exit__17BoneNodeManager_cFv = 0x004F9A50;
 GetNumBoneNodesLeft__17BoneNodeManager_cFv = 0x004F9A60;
 ScriptCCTVSwitch__12CPostEffectsFb = 0x00513280;

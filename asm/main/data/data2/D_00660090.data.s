@@ -17,7 +17,7 @@ dlabel __vt__20CTaskComplexLeaveCar
     /* 56022C 006600AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560230 006600B0 E0C74200 */ .word func_0042C7E0
     /* 560234 006600B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 560238 006600B8 50D24200 */ .word func_0042D250
+    /* 560238 006600B8 50D24200 */ .word CreateNextSubTask__20CTaskComplexLeaveCarFP4CPed
     /* 56023C 006600BC A0DA4200 */ .word CreateFirstSubTask__20CTaskComplexLeaveCarFP4CPed
     /* 560240 006600C0 50DC4200 */ .word ControlSubTask__20CTaskComplexLeaveCarFP4CPed
     /* 560244 006600C4 00000000 */ .word 0x00000000

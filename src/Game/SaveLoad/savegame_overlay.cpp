@@ -1015,7 +1015,7 @@ bool CPools::LoadPedPool()
 
         if (PedType == PEDTYPE_PLAYER1)
         {
-            pNewPed = new (IndexNo) CPlayerPed(0, false);
+            pNewPed = new (IndexNo) CPlayerPed(0);
             pNewPed->SetShootingAccuracy(100);  // a percentage: the player's is full
             CWorld::Players[0].pPed = (CPlayerPed *)pNewPed;
         }

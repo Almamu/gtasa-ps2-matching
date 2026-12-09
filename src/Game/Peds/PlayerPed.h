@@ -28,9 +28,10 @@ class CPlayerPed : public CPed
 {
 public:
     static bool bHasDisplayedPlayerQuitEnterCarHelpText;
-    CPed *m_pMouseLockOnRecruitPed;  // 0x79c
-    int m_iMouseLockOnRecruitTimer;  // 0x7a0
-    CPlayerPed(int32 nPlayerInfoIndex, bool bForReplay);
+    // The PS2 has no mouse lock-on (PC's m_pMouseLockOnRecruitPed and timer, after CPed's members), nor its replay
+    // flag: the constructor (1a03d0) takes the player's index alone, and the player is a CPed's size (SetupPlayerPed's
+    // operator new, 1a06f8: 0x7e0, the civilians')
+    CPlayerPed(int32 nPlayerInfoIndex);
     virtual ~CPlayerPed();  // vtable 0
     virtual void ProcessControl();  // vtable 10
     virtual void SetMoveAnim() {}  // vtable 23
@@ -45,7 +46,6 @@ public:
     bool IsHidden() const;
     void MakeChangesForNewWeapon(int weaponSlot);
     static bool PedCanBeTargettedVehicleWise(CPed *pPed);
-    void Clear3rdPersonMouseTarget();
     void Busted();
     void CheatWantedLevel(Int32 NewLevel);
     bool CanIKReachThisTarget(CVector Target, CWeapon *pWeapon, bool bTestYaw);
@@ -100,8 +100,6 @@ public:
     void ProcessPlayerWeapon(CPad *pPad);
     void UpdateCameraWeaponModes(CPad *pPad);
     float GetWeaponRadiusOnScreen();
-    void Compute3rdPersonMouseTarget(bool bUseCrosshair);
-    void DrawTriangleForMouseRecruitPed() const;
     void ResetSprintEnergy();
     CPad *GetPadFromPlayer();
     Bool8 CanPlayerStartMission();

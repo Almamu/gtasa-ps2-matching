@@ -15,7 +15,7 @@ dlabel __vt__31CTaskComplexCarSlowBeDraggedOut
     /* 560794 00660614 80B02B00 */ .word func_002BB080
     /* 560798 00660618 80EC4300 */ .word func_0043EC80
     /* 56079C 0066061C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5607A0 00660620 D0BB4300 */ .word func_0043BBD0
+    /* 5607A0 00660620 D0BB4300 */ .word MakeAbortable__31CTaskComplexCarSlowBeDraggedOutFP4CPediPC6CEvent
     /* 5607A4 00660624 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5607A8 00660628 80BD4300 */ .word CreateNextSubTask__31CTaskComplexCarSlowBeDraggedOutFP4CPed
     /* 5607AC 0066062C 40BE4300 */ .word CreateFirstSubTask__31CTaskComplexCarSlowBeDraggedOutFP4CPed

@@ -44,28 +44,28 @@ glabel func_00432D60
     /* 332F5C 00432DDC 2D100002 */   daddu     $v0, $s0, $zero
   .L00432DE0:
     /* 332F60 00432DE0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 332F64 00432DE4 F0CA100C */  jal        func_00432BC0
+    /* 332F64 00432DE4 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 332F68 00432DE8 16050524 */   addiu     $a1, $zero, 0x516
     /* 332F6C 00432DEC 76000010 */  b          .L00432FC8
     /* 332F70 00432DF0 2D804000 */   daddu     $s0, $v0, $zero
   .L00432DF4:
-    /* 332F74 00432DF4 F0CA100C */  jal        func_00432BC0
+    /* 332F74 00432DF4 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 332F78 00432DF8 2D302002 */   daddu     $a2, $s1, $zero
     /* 332F7C 00432DFC 72000010 */  b          .L00432FC8
     /* 332F80 00432E00 2D804000 */   daddu     $s0, $v0, $zero
   .L00432E04:
-    /* 332F84 00432E04 F0CA100C */  jal        func_00432BC0
+    /* 332F84 00432E04 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 332F88 00432E08 2D302002 */   daddu     $a2, $s1, $zero
     /* 332F8C 00432E0C 6E000010 */  b          .L00432FC8
     /* 332F90 00432E10 2D804000 */   daddu     $s0, $v0, $zero
   .L00432E14:
-    /* 332F94 00432E14 F0CA100C */  jal        func_00432BC0
+    /* 332F94 00432E14 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 332F98 00432E18 2D302002 */   daddu     $a2, $s1, $zero
     /* 332F9C 00432E1C 6A000010 */  b          .L00432FC8
     /* 332FA0 00432E20 2D804000 */   daddu     $s0, $v0, $zero
   .L00432E24:
     /* 332FA4 00432E24 2D302002 */  daddu      $a2, $s1, $zero
-    /* 332FA8 00432E28 F0CA100C */  jal        func_00432BC0
+    /* 332FA8 00432E28 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 332FAC 00432E2C 16050524 */   addiu     $a1, $zero, 0x516
     /* 332FB0 00432E30 65000010 */  b          .L00432FC8
     /* 332FB4 00432E34 2D804000 */   daddu     $s0, $v0, $zero
@@ -93,7 +93,7 @@ glabel func_00432D60
     /* 333008 00432E88 00000000 */   nop
   .L00432E8C:
     /* 33300C 00432E8C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 333010 00432E90 F0CA100C */  jal        func_00432BC0
+    /* 333010 00432E90 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 333014 00432E94 16050524 */   addiu     $a1, $zero, 0x516
     /* 333018 00432E98 4B000010 */  b          .L00432FC8
     /* 33301C 00432E9C 2D804000 */   daddu     $s0, $v0, $zero
@@ -136,13 +136,13 @@ glabel func_00432D60
     /* 333094 00432F14 2D204002 */   daddu     $a0, $s2, $zero
     /* 333098 00432F18 2D204002 */  daddu      $a0, $s2, $zero
     /* 33309C 00432F1C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3330A0 00432F20 F0CA100C */  jal        func_00432BC0
+    /* 3330A0 00432F20 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 3330A4 00432F24 2C030524 */   addiu     $a1, $zero, 0x32C
     /* 3330A8 00432F28 27000010 */  b          .L00432FC8
     /* 3330AC 00432F2C 2D804000 */   daddu     $s0, $v0, $zero
   .L00432F30:
     /* 3330B0 00432F30 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3330B4 00432F34 F0CA100C */  jal        func_00432BC0
+    /* 3330B4 00432F34 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 3330B8 00432F38 16050524 */   addiu     $a1, $zero, 0x516
     /* 3330BC 00432F3C 22000010 */  b          .L00432FC8
     /* 3330C0 00432F40 2D804000 */   daddu     $s0, $v0, $zero
@@ -157,31 +157,31 @@ glabel func_00432D60
     /* 3330E0 00432F60 2D204002 */   daddu     $a0, $s2, $zero
     /* 3330E4 00432F64 2D204002 */  daddu      $a0, $s2, $zero
     /* 3330E8 00432F68 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3330EC 00432F6C F0CA100C */  jal        func_00432BC0
+    /* 3330EC 00432F6C F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 3330F0 00432F70 2B030524 */   addiu     $a1, $zero, 0x32B
     /* 3330F4 00432F74 14000010 */  b          .L00432FC8
     /* 3330F8 00432F78 2D804000 */   daddu     $s0, $v0, $zero
   .L00432F7C:
     /* 3330FC 00432F7C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 333100 00432F80 F0CA100C */  jal        func_00432BC0
+    /* 333100 00432F80 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 333104 00432F84 16050524 */   addiu     $a1, $zero, 0x516
     /* 333108 00432F88 0F000010 */  b          .L00432FC8
     /* 33310C 00432F8C 2D804000 */   daddu     $s0, $v0, $zero
   .L00432F90:
     /* 333110 00432F90 2D302002 */  daddu      $a2, $s1, $zero
-    /* 333114 00432F94 F0CA100C */  jal        func_00432BC0
+    /* 333114 00432F94 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 333118 00432F98 16050524 */   addiu     $a1, $zero, 0x516
     /* 33311C 00432F9C 0A000010 */  b          .L00432FC8
     /* 333120 00432FA0 2D804000 */   daddu     $s0, $v0, $zero
   .L00432FA4:
     /* 333124 00432FA4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 333128 00432FA8 F0CA100C */  jal        func_00432BC0
+    /* 333128 00432FA8 F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 33312C 00432FAC 16050524 */   addiu     $a1, $zero, 0x516
     /* 333130 00432FB0 05000010 */  b          .L00432FC8
     /* 333134 00432FB4 2D804000 */   daddu     $s0, $v0, $zero
   .L00432FB8:
     /* 333138 00432FB8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 33313C 00432FBC F0CA100C */  jal        func_00432BC0
+    /* 33313C 00432FBC F0CA100C */  jal        CreateSubTask__24CTaskComplexShuffleSeatsFiP4CPed
     /* 333140 00432FC0 16050524 */   addiu     $a1, $zero, 0x516
     /* 333144 00432FC4 2D804000 */  daddu      $s0, $v0, $zero
   .L00432FC8:

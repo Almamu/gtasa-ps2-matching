@@ -343,7 +343,7 @@ void CPopCycle::UpdatePercentages()
 
 Int32 CPopCycle::PickPedMIToStreamInForCurrentZone()
 {
-    Int32 GroupTry, i, MI;
+    Int32 MI, i, GroupTry;  // the PS2 gives MI the lower saved register (0x4f4540)
     bool bHappy = false;
 
     for (GroupTry = 0; GroupTry < 10; GroupTry++)

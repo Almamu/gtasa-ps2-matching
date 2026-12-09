@@ -152,7 +152,7 @@ void CPedList::ExtractPedsWithGuns(CPedList &SourcePedList)
 
 void CPedList::FillUpHoles()
 {
-    Int32 ReadPos, WritePos = 0;
+    Int32 WritePos = 0, ReadPos;  // declared first on the PS2 (4f5620: registers)
 
     for (ReadPos = 0; ReadPos < CPedList::MAX_NUM_PEDS; ReadPos++)
     {

@@ -669,8 +669,7 @@ void RenderEffects()
 
     CWeaponEffects::Render();
 
-    if (CReplay::Mode != REPLAY_MODE_PLAYBACK && !CPad::GetPad(0)->IsDisabled())
-        FindPlayerPed()->DrawTriangleForMouseRecruitPed();
+    // (PC's DrawTriangleForMouseRecruitPed is gone: the PS2 has no mouse lock-on)
 
     CSpecialFX::Render();
     CVehicleRecording::Render();

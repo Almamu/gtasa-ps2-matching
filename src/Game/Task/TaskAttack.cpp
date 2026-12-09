@@ -3325,8 +3325,8 @@ bool CTaskSimpleThrowControl::ProcessPed(CPed *pPed)
         pPed->m_fDesiredHeading = CMaths::ATan2(-vecDir.x, vecDir.y);
     }
 
-    // Android returns ControlThrow's result; the original's shared return true comes after its epilogue
-    if (m_bStartedThrowTask && pTaskThrow->ControlThrow(false, NULL, pVecTarget))
+    // the PS2 compares the result with true (409804: andi, li 1, bne)
+    if (m_bStartedThrowTask && pTaskThrow->ControlThrow(false, NULL, pVecTarget) == true)
         return true;
     return false;
 }

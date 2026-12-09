@@ -360,6 +360,7 @@ bool CTaskSimpleDie::ProcessPed(CPed *pPed)
             m_bSentDeathEvent = true;
             pPed->m_nPedFlags.bIsDyingStuck = false;
         }
+        return false;  // the PS2 returns from each block (4199d4)
     }
     else if (!m_pAnim)
     {
@@ -2473,7 +2474,9 @@ CTask *CTaskComplexBeInGroup::MonitorMainGroupTask(CPed *pPed)
     }
     else
     {
-        if (pTask != m_pTaskMainGroup || pTask->GetTaskType() != m_iTaskMainGroupType)
+        // the PS2 tests the task again before its type (41f998)
+        if (pTask != m_pTaskMainGroup ||
+            (pTask == m_pTaskMainGroup && pTask->GetTaskType() != m_iTaskMainGroupType))
         {
             if (m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
             {
@@ -3677,12 +3680,11 @@ bool CTaskComplexUseMobilePhone::MakeAbortable(CPed *pPed, const int iPriority, 
     }
     else
     {
+        // the PS2 tests the event again for the flag (422b44)
+        if (pEvent && pEvent->GetEventType() == CEventTypes::EVENT_ON_FIRE && pPed->IsPlayer())
+            return true;
         if (pEvent)
-        {
-            if (pEvent->GetEventType() == CEventTypes::EVENT_ON_FIRE && pPed->IsPlayer())
-                return true;
             m_bIsAborting = true;
-        }
         m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iDuration);
         if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_PHONE_OUT)
             m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);

@@ -2273,7 +2273,7 @@ void CTaskComplexWander::UpdateDir(const CPed *pPed)
         UpdatePathNodes(pPed, iDir, lastNode, nextNode, iNewDir);
         const uint8 iMax = (iNewDir > m_iDir) ? iNewDir : m_iDir;
         const uint8 iMin = (iMax == m_iDir) ? iNewDir : m_iDir;
-        const uint8 iDiff = (WANDER_NUM_DIRS - iMin + iMax) % WANDER_NUM_DIRS;
+        const uint8 iDiff = (iMax - iMin + WANDER_NUM_DIRS) % WANDER_NUM_DIRS;  // the PS2 subtracts first (4570cc)
         if (iDiff <= WANDER_MAX_DIR_CHANGE)
             m_iDir = iDir;
     }
@@ -3042,9 +3042,13 @@ void CTaskComplexWanderStandard::SetNextScanTime(int32 time)
 
 bool CTaskComplexWanderCop::ShouldPursuePlayer(CPed *pPed) const
 {
-    return FindPlayerWanted()->m_WantedLevel > 0 &&
-           !(m_pSubTask && m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_POLICE_PURSUIT) &&
-           FindPlayerWanted()->CanCopJoinPursuit((CCopPed *)pPed);
+    // the PS2 keeps the bools (459440)
+    bool b = false;
+    const bool bWanted = FindPlayerWanted()->m_WantedLevel > 0 &&
+                         (m_pSubTask == NULL || m_pSubTask->GetTaskType() != CTaskTypes::TASK_COMPLEX_POLICE_PURSUIT);
+    if (bWanted && FindPlayerWanted()->CanCopJoinPursuit((CCopPed *)pPed))
+        b = true;
+    return b;
 }
 
 CTask *CTaskComplexWanderCop::CreateFirstSubTask(CPed *pPed)

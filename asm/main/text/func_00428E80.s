@@ -145,7 +145,7 @@ glabel func_00428E80
   .L00429070:
     /* 3291F0 00429070 0C00248E */  lw         $a0, 0xC($s1)
     /* 3291F4 00429074 1400258E */  lw         $a1, 0x14($s1)
-    /* 3291F8 00429078 C005110C */  jal        func_00441700
+    /* 3291F8 00429078 C005110C */  jal        IsCarSlowJackRequired__13CCarEnterExitFRC8CVehicleiRC4CPed
     /* 3291FC 0042907C 2D300002 */   daddu     $a2, $s0, $zero
     /* 329200 00429080 A9004010 */  beqz       $v0, .L00429328
     /* 329204 00429084 00000000 */   nop
@@ -459,7 +459,7 @@ glabel func_00428E80
   .L00429500:
     /* 329680 00429500 0C00248E */  lw         $a0, 0xC($s1)
     /* 329684 00429504 1400258E */  lw         $a1, 0x14($s1)
-    /* 329688 00429508 C005110C */  jal        func_00441700
+    /* 329688 00429508 C005110C */  jal        IsCarSlowJackRequired__13CCarEnterExitFRC8CVehicleiRC4CPed
     /* 32968C 0042950C 2D300002 */   daddu     $a2, $s0, $zero
     /* 329690 00429510 E0004010 */  beqz       $v0, .L00429894
     /* 329694 00429514 00000000 */   nop

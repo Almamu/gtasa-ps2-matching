@@ -84,7 +84,7 @@ glabel __dt__4CPedFv
     /* 90D50 00190BD0 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 90D54 00190BD4 540382AF */  sw         $v0, %gp_rel(D_0066B544)($gp)
   .L00190BD8:
-    /* 90D58 00190BD8 CCB7060C */  jal        func_001ADF30
+    /* 90D58 00190BD8 CCB7060C */  jal        UpdatePedCount__11CPopulationFP4CPedUc
     /* 90D5C 00190BDC 01000524 */   addiu     $a1, $zero, 0x1
     /* 90D60 00190BE0 A402398E */  lw         $t9, 0x2A4($s1)
     /* 90D64 00190BE4 1400398F */  lw         $t9, 0x14($t9)

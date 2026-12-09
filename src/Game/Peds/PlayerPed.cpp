@@ -103,7 +103,7 @@ static const float CHAINGUN_SPIN_MAXSPEED = 0.45f;
 // used once with no meaning beyond it. Android's PlayerPed.cpp has 91 of their 91 values as literals too, and no name
 // is known for them, so they stay numbers (#4452).
 
-CPlayerPed::CPlayerPed(int32 nPlayerInfoIndex, bool bForReplay)
+CPlayerPed::CPlayerPed(int32 nPlayerInfoIndex)
     : CPed(PEDTYPE_PLAYER1)
 {
     m_pPlayerData = &CWorld::Players[nPlayerInfoIndex].PlayerPedData;
@@ -112,6 +112,7 @@ CPlayerPed::CPlayerPed(int32 nPlayerInfoIndex, bool bForReplay)
 
     SetModelIndex(0);
     SetInitialState();
+    m_nCurrentWeapon = 0;  // the PS2 clears the weapon slot here (1a0444)
 
     SetWeaponLockOnTarget(NULL);
 
@@ -120,29 +121,22 @@ CPlayerPed::CPlayerPed(int32 nPlayerInfoIndex, bool bForReplay)
     // makes sure the idle anims are in memory
     playerIdlesAnimBlock = CAnimManager::GetAnimationBlockIndex("playidles");
 
-    if (!bForReplay)
-    {
-        GetPlayerData()->m_PlayerGroup = CPedGroups::AddGroup();
-        CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].GetGroupIntelligence()->SetDefaultTaskAllocatorType(CPedGroupDefaultTaskAllocatorTypes::DEFAULT_TASK_ALLOCATOR_RANDOM);
-        CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].SetGroupCreatedBy(CPedGroup::MISSION_GROUP);
-        CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].GetGroupMembership()->SetLeader(this);
-        CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].Process();
-        GetPlayerData()->m_GroupStuffDisabled = false;
-        GetPlayerData()->m_GroupAlwaysFollow = false;
-        GetPlayerData()->m_GroupNeverFollow = false;
-    }
+    GetPlayerData()->m_PlayerGroup = CPedGroups::AddGroup();
+    CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].GetGroupIntelligence()->SetDefaultTaskAllocatorType(CPedGroupDefaultTaskAllocatorTypes::DEFAULT_TASK_ALLOCATOR_RANDOM);
+    CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].SetGroupCreatedBy(CPedGroup::MISSION_GROUP);
+    CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].GetGroupMembership()->SetLeader(this);
+    CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].Process();
+    GetPlayerData()->m_GroupStuffDisabled = false;
+    GetPlayerData()->m_GroupAlwaysFollow = false;
+    GetPlayerData()->m_GroupNeverFollow = false;
 
     m_nMaxHealth = CStats::GetFatAndMuscleModifier(STAT_MODIFIER_MAX_HEALTH);
     m_nHealth = m_nMaxHealth;
     m_nExtraMeleeCombo = 15;
     m_nExtraMeleeComboFlags = 15;
 
-    m_pMouseLockOnRecruitPed = NULL;
-    m_iMouseLockOnRecruitTimer = 0;
-
     m_PedSpeechAudioEntity.Initialise(this);
     GetPedIntelligence()->SetInformRespectedFriends(30.0f, 2);
-    m_nPedFlags.bUnknown117 = bForReplay;
 }
 
 CPlayerPed::~CPlayerPed()
@@ -163,18 +157,20 @@ CPlayerPed::~CPlayerPed()
         CAnimManager::RemoveAnimBlockRef(blockIndex);
         GetPlayerData()->m_MeleeWeaponAnimReferencedExtra = ANIM_STD_PED;
     }
-    if (!m_nPedFlags.bUnknown117)
-        CPedGroups::RemoveGroup(GetPlayerData()->m_PlayerGroup);
+    CPedGroups::RemoveGroup(GetPlayerData()->m_PlayerGroup);
 }
 
 void CPlayerPed::SetupPlayerPed(int32 nPlayerNum)
 {
-    CWorld::Players[nPlayerNum].pPed = new CPlayerPed(nPlayerNum, false);
+    CWorld::Players[nPlayerNum].pPed = new CPlayerPed(nPlayerNum);
 
     // A switch where Android has `if (nPlayerNum == 1)`: the original tests a copy with `mov ecx, edi; dec ecx; jne`,
     // which is cl's switch dispatch; no if gives it (`== 1` is a cmp, `nPlayerNum - 1 == 0` is 3 bytes off)
+    // the PS2 has an empty case for the first player (1a073c)
     switch (nPlayerNum)
     {
+    case 0:
+        break;
     case 1:
         CWorld::Players[nPlayerNum].pPed->SetPedType(PEDTYPE_PLAYER2);
         break;
@@ -234,11 +230,13 @@ void CPlayerPed::SetInitialState()
 
     SetPedState(PED_IDLE);
     SetMoveState(PEDMOVE_STILL);
+    m_nLastPedState = PED_NONE;  // the PS2 clears the last state too (1a09e0)
 
-    m_nPedFlags.bIsDucking = false;
-    m_nPedFlags.bDontRender = false;
+    // in the PS2's order (1a09e8)
     m_nPedFlags.bIsBeingArrested = false;
+    m_nPedFlags.bIsDucking = false;
     m_nPedFlags.bCanExitCar = true;
+    m_nPedFlags.bDontRender = false;
 
     GetPedIntelligence()->FlushIntelligence();
 
@@ -373,8 +371,6 @@ void CPlayerPed::ProcessControl()
 
     if (GetWeaponLockOnTarget())
     {
-        Clear3rdPersonMouseTarget();
-
         CVector vecDrawTargetPos(0.0f, 0.0f, 0.0f);
         float targetHealth = 1.0f;
         if (GetWeaponLockOnTarget()->GetIsTypePed())
@@ -1913,200 +1909,6 @@ void CPlayerPed::EvaluateNeighbouringTarget(CEntity *pTarget, CEntity **ppOldTar
     }
 }
 
-void CPlayerPed::Clear3rdPersonMouseTarget()
-{
-    if (m_pMouseLockOnRecruitPed)
-    {
-        CLEAN_UP_REFERENCE(m_pMouseLockOnRecruitPed, (CEntity **)&m_pMouseLockOnRecruitPed);
-        m_pMouseLockOnRecruitPed = NULL;
-    }
-}
-
-void CPlayerPed::Compute3rdPersonMouseTarget(bool bUseCrosshair)
-{
-    CPed *pTarget = NULL;
-
-    if (CCamera::m_bUseMouse3rdPerson)
-    {
-        const float fRange =
-            CWeaponInfo::GetWeaponInfo(GetWeapon()->GetWeaponType(), GetWeaponSkill())->GetTargetRange();
-        CVector vecGunMuzzle = GetPosition();
-        CVector vecSource;
-        CVector vecTarget;
-
-        if (bUseCrosshair)
-        {
-            TheCamera.Find3rdPersonCamTargetVector(fRange, vecGunMuzzle, vecSource, vecTarget);
-        }
-        else
-        {
-            vecSource = TheCamera.Cams[TheCamera.ActiveCam].Source;
-            vecTarget = TheCamera.Cams[TheCamera.ActiveCam].Front;
-
-            CVector vecSourceOffset = vecSource - vecGunMuzzle;
-            if (DotProduct(vecSourceOffset, vecTarget) < 0.0f)
-                vecSource -= vecTarget * DotProduct(vecSourceOffset, vecTarget);
-
-            vecTarget *= fRange;
-            vecTarget += vecSource;
-        }
-
-        {
-            CColPoint colPoint;
-            CEntity *pHitEntity = NULL;
-            CWorld::pIgnoreEntity = this;
-            CWorld::bIncludeBikers = true;
-            if (CWorld::ProcessLineOfSight(vecSource, vecTarget, colPoint, pHitEntity, false, false, true, false, false,
-                                           false, false, false))
-            {
-                CPed *pHitPed = (CPed *)pHitEntity;
-                if (pHitEntity != this && pHitPed->IsAlive())
-                    pTarget = pHitPed;
-            }
-            CWorld::ResetLineTestOptions();
-        }
-    }
-
-    if (pTarget)
-    {
-        if (pTarget != m_pMouseLockOnRecruitPed)
-        {
-            TIDYREF(m_pMouseLockOnRecruitPed, (CEntity **)&m_pMouseLockOnRecruitPed);
-            m_pMouseLockOnRecruitPed = pTarget;
-            REGREF(pTarget, (CEntity **)&m_pMouseLockOnRecruitPed);
-        }
-        m_iMouseLockOnRecruitTimer = CTimer::GetTimeInMilliseconds() + 1000;
-
-        if (CWeaponInfo::GetWeaponInfo(GetWeapon()->GetWeaponType(), WEAPONSKILL_STD)->GetWeaponFireType() !=
-                FIRETYPE_MELEE &&
-            (CWeaponInfo::GetWeaponInfo(GetWeapon()->GetWeaponType(), GetWeaponSkill())->m_nFlags &
-             WEAPONINFO_CANAIM) &&
-            pTarget->GetPedIntelligence()->IsInSeeingRange(GetPosition()))
-        {
-            CTask *task = pTarget->GetPedIntelligence()->GetTaskEventResponse();
-            if (task == NULL || task->GetTaskType() != CTaskTypes::TASK_COMPLEX_REACT_TO_GUN_AIMED_AT)
-            {
-                if (GetWeapon()->GetWeaponType() != WEAPONTYPE_PISTOL_SILENCED)
-                    Say(CONTEXT_GLOBAL_PULL_GUN, 0, 1.0f, false, false, false);
-
-                CPedGroup *pPedGroup = CPedGroups::GetPedsGroup(pTarget);
-                if (pPedGroup)
-                {
-                    if (!CPedGroups::AreInSameGroup(pTarget, this))
-                    {
-                        CEventGroupEvent groupEvent(pTarget, new CEventGunAimedAt(this));
-                        pPedGroup->GetGroupIntelligence()->AddEvent(groupEvent);
-                    }
-                }
-                else
-                {
-                    CEventGunAimedAt event(this);
-                    pTarget->GetPedIntelligence()->AddEvent(event, false);
-                }
-            }
-        }
-    }
-    else if (m_pMouseLockOnRecruitPed && m_iMouseLockOnRecruitTimer < CTimer::GetTimeInMilliseconds())
-    {
-        m_pMouseLockOnRecruitPed = NULL;
-    }
-}
-
-void CPlayerPed::DrawTriangleForMouseRecruitPed() const
-{
-    if (!m_pMouseLockOnRecruitPed)
-        return;
-
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONALWAYS);
-
-    UInt8 Red, Green, Blue;
-    float targetHealth = m_pMouseLockOnRecruitPed->m_nHealth / m_pMouseLockOnRecruitPed->m_nMaxHealth;
-    if (targetHealth > 1.0f)
-        targetHealth = 1.0f;
-    if (targetHealth > 0.0f)
-    {
-        Red = targetHealth * 0.0f + (1.0f - targetHealth) * 255.0f;
-        Green = targetHealth * 255.0f + (1.0f - targetHealth) * 0.0f;
-        Blue = targetHealth * 0.0f + (1.0f - targetHealth) * 0.0f;
-    }
-    else
-        Red = Green = Blue = 0;
-    UInt8 Alpha = 255;
-
-    const float minScale = 0.175f;
-    const float maxScale = 1.0f;
-    const float distance = (m_pMouseLockOnRecruitPed->GetPosition() - GetPosition()).Magnitude();
-    const float minDistance = 10.0f;
-    const float beta = 0.02f;
-    const float scale =
-        minScale + CMaths::Min(1.0f, beta * CMaths::Max(distance - minDistance, 0.0f)) * (maxScale - minScale);
-
-    CVector right = TheCamera.GetRight();
-    right *= scale;
-    CVector up(0.0f, 0.0f, 1.0f);
-    up *= scale;
-
-    CVector pos;
-    CVector pos0, pos1, pos2;
-    if (m_pMouseLockOnRecruitPed->GetPedType() == PEDTYPE_GANG1)
-    {
-        pos = m_pMouseLockOnRecruitPed->GetPosition() + CVector(0.0f, 0.0f, 1.0f);
-        pos0 = pos;
-        pos1 = pos - right;
-        pos1 += up;
-        pos2 = pos + right;
-        pos2 += up;
-    }
-    else
-    {
-        pos = m_pMouseLockOnRecruitPed->GetPosition() + CVector(0.0f, 0.0f, 1.0f);
-        pos0 = pos + up;
-        pos1 = pos + right;
-        pos2 = pos - right;
-    }
-
-    CVector ptToCam = TheCamera.GetPosition() - pos0;
-    ptToCam.Normalise();
-    pos0 += ptToCam;
-    ptToCam = TheCamera.GetPosition() - pos1;
-    ptToCam.Normalise();
-    pos1 += ptToCam;
-    ptToCam = TheCamera.GetPosition() - pos2;
-    ptToCam.Normalise();
-    pos2 += ptToCam;
-
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[0], pos0.x, pos0.y, pos0.z);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[0], Red, Green, Blue, Alpha);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[1], pos1.x, pos1.y, pos1.z);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[1], Red, Green, Blue, 0);
-    RwIm3DVertexSetPos(&TempVertexBuffer.m_3d[2], pos2.x, pos2.y, pos2.z);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer.m_3d[2], Red, Green, Blue, 0);
-
-    TempBufferRenderIndexList[0] = 0;
-    TempBufferRenderIndexList[1] = 1;
-    TempBufferRenderIndexList[2] = 2;
-
-    if (RwIm3DTransform(TempVertexBuffer.m_3d, 3, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
-    {
-        RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, 3);
-        RwIm3DEnd();
-    }
-
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONGREATER);
-}
-
 void CPlayerPed::Busted()
 {
     GetPlayerWanted()->m_nWantedLevel = 0;
@@ -2390,8 +2192,6 @@ CPed *CPlayerPed::FindPedToAttack()
 void CPlayerPed::ProcessGroupBehaviour(CPad *pPad)
 {
     CEntity *pTargetEnt = GetWeaponLockOnTarget();
-    if (CCamera::m_bUseMouse3rdPerson && pTargetEnt == NULL)
-        pTargetEnt = m_pMouseLockOnRecruitPed;
 
     // ME (#3296): libGTASA's bIsMember, bHasGangMember, NumInGroup, nCurMember and pPed are mobile's group-member loop
     // (Android's text), which PC's group controls, driven by the press time alone, don't have (spl, rvn, 2026-11-21)
@@ -2606,8 +2406,6 @@ void CPlayerPed::PlayerWantsToAttack()
             pGroupIntelligence->ReportAllBarScriptTasksFinished();
 
             pTargetEnt = GetWeaponLockOnTarget();
-            if (CCamera::m_bUseMouse3rdPerson && pTargetEnt == NULL)
-                pTargetEnt = m_pMouseLockOnRecruitPed;
 
             if (pTargetEnt)
             {

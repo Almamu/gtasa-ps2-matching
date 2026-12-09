@@ -668,14 +668,15 @@ bool CTaskComplexFallAndGetUp::IsFalling() const
 
 bool CTaskComplexFallAndGetUp::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
+    // the PS2 passes the priority on (4c3ba0: a2 kept)
     if (iPriority == ABORT_PRIORITY_IMMEDIATE)
-        return m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+        return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
 
     if (pPed->GetPedState() == PED_ARRESTED || pPed->m_nPedFlags.bIsBeingArrested)
         return false;
 
     if (iPriority == ABORT_PRIORITY_URGENT)
-        return m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, pEvent);
+        return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
     else if (m_pSubTask->GetTaskType() != CTaskTypes::TASK_SIMPLE_FALL)
     {
         m_iDownTime = 0;

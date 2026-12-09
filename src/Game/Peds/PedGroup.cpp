@@ -1,5 +1,6 @@
 // the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
 #pragma auto_inline on
+#pragma inline_depth(8)  // deeper too: GetPedsGroup (495f40) inlines IsMember and its IsFollower
 // CPedGroupDefaultTaskAllocatorChat::AllocateDefaultTasks (5f8180) reloads iNoOfPeds and pPedGroup at its second loop's
 // exit in the original's order only while CTaskComplexSequence's constructor (TaskBasic.h) is in buckets 0-5 of C2's
 // constant table, that is its symbol number mod 64. With its locals in the DWARF's order (membership and
@@ -273,15 +274,16 @@ bool CPedGroupMembership::IsFollower(const CPed *pFollower) const
     // bytes). That mobile's text declares an unused b at all hints that an earlier revision used it as the result
     bool b = false;
     int i;
-    if (pFollower)
+    // the PS2 returns at once for none and clears b again for the loop (48e980)
+    if (!pFollower)
+        return false;
+    b = false;
+    for (i = 0; i < LEADER; i++)
     {
-        for (i = 0; i < LEADER; i++)
+        if (m_pMembers[i] == pFollower)
         {
-            if (m_pMembers[i] == pFollower)
-            {
-                b = true;
-                break;
-            }
+            b = true;
+            break;
         }
     }
     return b;

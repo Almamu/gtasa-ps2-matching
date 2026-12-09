@@ -2771,12 +2771,9 @@ int32 CPed::GetLocalDirection(const CVector2D &dir)
 
 bool CPed::IsPedInControl()
 {
-    if (m_nPedFlags.bIsInTheAir || m_nPedFlags.bIsLanding)
+    // one condition on the PS2 (198510)
+    if (m_nPedFlags.bIsInTheAir || m_nPedFlags.bIsLanding || !IsAlive() || m_nPedState == PED_ARRESTED)
         return false;
-
-    if (!IsAlive() || m_nPedState == PED_ARRESTED)
-        return false;
-
     return true;
 }
 
@@ -2874,6 +2871,7 @@ Bool8 CPed::CanBeDeletedEvenInVehicle()
         return false;
     case REPLAY_CHAR:
         return false;
+    case UNUSED_CHAR:  // the PS2 tests it first (198724: beqz)
     default:
         return true;
     }

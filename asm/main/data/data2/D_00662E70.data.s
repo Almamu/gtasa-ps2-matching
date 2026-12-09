@@ -22,7 +22,7 @@ dlabel __vt__22CTaskComplexWanderFlee
     /* 563020 00662EA0 A0DC4E00 */ .word func_004EDCA0
     /* 563024 00662EA4 60164F00 */ .word func_004F1660
     /* 563028 00662EA8 70164F00 */ .word func_004F1670
-    /* 56302C 00662EAC 206F4500 */ .word func_00456F20
+    /* 56302C 00662EAC 206F4500 */ .word UpdateDir__18CTaskComplexWanderFPC4CPed
     /* 563030 00662EB0 20714500 */ .word UpdatePathNodes__18CTaskComplexWanderFPC4CPedUcR12CNodeAddressR12CNodeAddressRUc
     /* 563034 00662EB4 00000000 */ .word 0x00000000
     /* 563038 00662EB8 00000000 */ .word 0x00000000

@@ -470,7 +470,7 @@ glabel func_001F57C0
     /* F6020 001F5EA0 08000524 */   addiu     $a1, $zero, 0x8
     /* F6024 001F5EA4 44004004 */  bltz       $v0, .L001F5FB8
     /* F6028 001F5EA8 2D204000 */   daddu     $a0, $v0, $zero
-    /* F602C 001F5EAC D455120C */  jal        func_00495750
+    /* F602C 001F5EAC D455120C */  jal        RemoveGroup__10CPedGroupsFi
     /* F6030 001F5EB0 00000000 */   nop
     /* F6034 001F5EB4 40000010 */  b          .L001F5FB8
     /* F6038 001F5EB8 00000000 */   nop

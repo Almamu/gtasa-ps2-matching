@@ -208,7 +208,7 @@ void CTaskComplexFleePoint::ComputeTargetPoint(const CPed *pPed)
     // computes x first. cl folds the z sum's + 0.0f, so z is copied
     CVector wprime;
     wprime.x = fDist * (fCosTheta * w.x + fSinTheta * w.y);
-    wprime.y = fDist * (fCosTheta * w.x - fSinTheta * w.y);
+    wprime.y = fDist * (-fSinTheta * w.y + fCosTheta * w.x);  // the PS2 negates and adds (4ee514: neg.s)
     wprime.z = 0.0f;
     m_vTargetPoint.FromAdd(pPed->GetPosition(), wprime);
 }
@@ -563,8 +563,8 @@ CTask *CTaskComplexSmartFleeEntity::CreateNextSubTask(CPed *pPed)
         const int iSubTaskType = m_pSubTask->GetTaskType();
         switch (m_pSubTask->GetTaskType())
         {
-        case CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT:
         case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+        case CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT:
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED);
             break;
         }

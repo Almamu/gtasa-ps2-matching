@@ -58,13 +58,14 @@ struct RpHAnimHierarchy
     RtAnimInterpolator *currentAnim;
 };
 
-// RpHAnimHierarchyGetMatrixArray is a function in the game, not the macro (0x39E610, ahead of RpHAnimIDGetIndex)
 #define rpHANIMSTDKEYFRAMETYPEID 0x1
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern RwBool RpHAnimPluginAttach(void);
+/* a function on the PS2, not RW's non-debug macro: CPed::AddWeaponModel calls it (198890, jal 39e610: lw v0,8(a0)) */
+extern RwMatrix *RpHAnimHierarchyGetMatrixArray(RpHAnimHierarchy *hierarchy);
 extern RpHAnimHierarchy *RpHAnimHierarchyCreate(RwInt32 numNodes, RwUInt32 *nodeFlags, RwInt32 *nodeIDs,
                                                 RpHAnimHierarchyFlag flags, RwInt32 maxInterpKeyFrameSize);
 extern RpHAnimHierarchy *RpHAnimHierarchyCreateFromHierarchy(RpHAnimHierarchy *hierarchy,
@@ -73,7 +74,6 @@ extern RpHAnimHierarchy *RpHAnimHierarchyCreateFromHierarchy(RpHAnimHierarchy *h
 extern RpHAnimHierarchy *RpHAnimHierarchyDestroy(RpHAnimHierarchy *hierarchy);
 extern RwBool RpHAnimHierarchyUpdateMatrices(RpHAnimHierarchy *hierarchy);
 extern RwInt32 RpHAnimIDGetIndex(RpHAnimHierarchy *hierarchy, RwInt32 ID);
-extern RwMatrix *RpHAnimHierarchyGetMatrixArray(RpHAnimHierarchy *hierarchy);
 extern RwBool RpHAnimFrameSetHierarchy(RwFrame *frame, RpHAnimHierarchy *hierarchy);
 extern RpHAnimHierarchy *RpHAnimFrameGetHierarchy(RwFrame *frame);
 extern void RpHAnimKeyFrameBlend(void *voidOut, void *voidIn1, void *voidIn2, RwReal alpha);

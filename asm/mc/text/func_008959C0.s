@@ -45,7 +45,7 @@ glabel func_008959C0
     /* 80B8 00895A38 E0070424 */   addiu     $a0, $zero, 0x7E0
     /* 80BC 00895A3C 04004010 */  beqz       $v0, .L00895A50
     /* 80C0 00895A40 2D204000 */   daddu     $a0, $v0, $zero
-    /* 80C4 00895A44 F480060C */  jal        func_001A03D0
+    /* 80C4 00895A44 F480060C */  jal        __ct__10CPlayerPedFi
     /* 80C8 00895A48 2D280000 */   daddu     $a1, $zero, $zero
     /* 80CC 00895A4C 00000000 */  nop
   .L00895A50:

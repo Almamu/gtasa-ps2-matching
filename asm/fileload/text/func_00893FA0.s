@@ -307,13 +307,13 @@ glabel func_00893FA0
     /* 6A8C 0089440C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 6A90 00894410 8000013C */  lui        $at, (0x800000 >> 16)
     /* 6A94 00894414 B0E722AC */  sw         $v0, -0x1850($at)
-    /* 6A98 00894418 8000043C */  lui        $a0, %hi(D_007FE7D0)
+    /* 6A98 00894418 8000043C */  lui        $a0, %hi(ms_NextPedToLoadFromGroup__10CStreaming)
     /* 6A9C 0089441C 8000013C */  lui        $at, (0x800000 >> 16)
     /* 6AA0 00894420 280D80AF */  sw         $zero, 0xD28($gp) /* Failed to symbolize address 0x0066BF18 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6AA4 00894424 B4E722AC */  sw         $v0, -0x184C($at)
     /* 6AA8 00894428 2D180000 */  daddu      $v1, $zero, $zero
     /* 6AAC 0089442C 8000013C */  lui        $at, (0x800000 >> 16)
-    /* 6AB0 00894430 D0E78424 */  addiu      $a0, $a0, %lo(D_007FE7D0)
+    /* 6AB0 00894430 D0E78424 */  addiu      $a0, $a0, %lo(ms_NextPedToLoadFromGroup__10CStreaming)
     /* 6AB4 00894434 B8E722AC */  sw         $v0, -0x1848($at)
     /* 6AB8 00894438 8000013C */  lui        $at, (0x800000 >> 16)
     /* 6ABC 0089443C BCE722AC */  sw         $v0, -0x1844($at)

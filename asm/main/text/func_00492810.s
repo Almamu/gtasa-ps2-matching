@@ -159,7 +159,7 @@ glabel ComputeResponseSexyPed__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 392B90 00492A10 02080046 */  mul.s      $f0, $f1, $f0
     /* 392B94 00492A14 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 392B98 00492A18 00000244 */  mfc1       $v0, $f0
-    /* 392B9C 00492A1C E84D120C */  jal        func_004937A0
+    /* 392B9C 00492A1C E84D120C */  jal        ComputeStareResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedii
     /* 392BA0 00492A20 B80B4724 */   addiu     $a3, $v0, 0xBB8
     /* 392BA4 00492A24 08000010 */  b          .L00492A48
     /* 392BA8 00492A28 2D904000 */   daddu     $s2, $v0, $zero

@@ -802,7 +802,7 @@ CPed *CReplay::DealWithNewPedPacket(CPacketNewPed *pPacket, bool bPlayer, CPacke
             if (pPacket->field_4 == PEDTYPE_PLAYER1)
             {
                 int32 PedIndex = m_PedPoolConversion[pPacket->field_1];
-                pPed = new (PedIndex << POOL_INDEX_SHIFT) CPlayerPed(0, true);
+                pPed = new (PedIndex << POOL_INDEX_SHIFT) CPlayerPed(0);
                 RestorePlayerClothes(pPed->GetPlayerData()->m_pClothes, pClothes);
                 CClothes::RebuildPlayer((CPlayerPed *)pPed);
             }

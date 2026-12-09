@@ -1163,7 +1163,8 @@ void CPedDamageResponseCalculator::AccountForPedDamageStats(CPed *pVictim, CPedD
 
 void CPedDamageResponseCalculator::AccountForPedArmour(CPed *pVictim, CPedDamageResponse &damageResponse)
 {
-    if (pVictim->m_nArmour != 0.0f && m_eWeaponUsed != WEAPONTYPE_DROWNING && m_eWeaponUsed != WEAPONTYPE_FALL)
+    // the armour tested as a bool on the PS2 (3e1f34: c.eq.s armour, 0)
+    if (pVictim->m_nArmour && m_eWeaponUsed != WEAPONTYPE_DROWNING && m_eWeaponUsed != WEAPONTYPE_FALL)
     {
         if (FindPlayerPed() == pVictim)
             CWorld::Players[CWorld::PlayerInFocus].LastTimeArmourLost = CTimer::GetTimeInMilliseconds();
@@ -1566,12 +1567,15 @@ bool CEventDamage::TakesPriorityOver(const CEvent &otherEvent) const
     if (m_pInflictor && m_pInflictor->GetIsTypePed() && ((CPed *)m_pInflictor)->IsPlayer() &&
         otherEvent.GetEventType() == CEventTypes::EVENT_DAMAGE)
     {
+        // the PS2 branches over the same source's block (3e35b8: bne)
         const CEntity *pOtherEventSource = otherEvent.GetSourceEntity();
-        if (pOtherEventSource != m_pInflictor)
-            return true;
-        if (HasKilledPed())
-            return true;
-        return CEvent::TakesPriorityOver(otherEvent);
+        if (pOtherEventSource == m_pInflictor)
+        {
+            if (HasKilledPed())
+                return true;
+            return CEvent::TakesPriorityOver(otherEvent);
+        }
+        return true;
     }
     if (otherEvent.GetEventType() == CEventTypes::EVENT_DAMAGE && GetSourceEntity() != otherEvent.GetSourceEntity())
         return true;

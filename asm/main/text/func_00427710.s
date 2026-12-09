@@ -553,7 +553,7 @@ glabel func_00427710
     /* 328058 00427ED8 00000000 */   nop
     /* 32805C 00427EDC 0C00248E */  lw         $a0, 0xC($s1)
     /* 328060 00427EE0 1400258E */  lw         $a1, 0x14($s1)
-    /* 328064 00427EE4 C005110C */  jal        func_00441700
+    /* 328064 00427EE4 C005110C */  jal        IsCarSlowJackRequired__13CCarEnterExitFRC8CVehicleiRC4CPed
     /* 328068 00427EE8 2D300002 */   daddu     $a2, $s0, $zero
     /* 32806C 00427EEC 06014010 */  beqz       $v0, .L00428308
     /* 328070 00427EF0 2D202002 */   daddu     $a0, $s1, $zero

@@ -1789,7 +1789,7 @@ glabel func_003BB610
     /* 2BD12C 003BCFAC B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
     /* 2BD130 003BCFB0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2BD134 003BCFB4 B0E02494 */  lhu        $a0, %lo(ScriptParams)($at)
-    /* 2BD138 003BCFB8 EC4B0B0C */  jal        func_002D2FB0
+    /* 2BD138 003BCFB8 EC4B0B0C */  jal        SetNewRecordStat__6CStatsFUsf
     /* 2BD13C 003BCFBC 20038046 */   cvt.s.w   $f12, $f0
     /* 2BD140 003BCFC0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2BD144 003BCFC4 01000424 */  addiu      $a0, $zero, 0x1
@@ -1807,7 +1807,7 @@ glabel func_003BB610
     /* 2BD170 003BCFF0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2BD174 003BCFF4 B0E02494 */  lhu        $a0, %lo(ScriptParams)($at)
     /* 2BD178 003BCFF8 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 2BD17C 003BCFFC EC4B0B0C */  jal        func_002D2FB0
+    /* 2BD17C 003BCFFC EC4B0B0C */  jal        SetNewRecordStat__6CStatsFUsf
     /* 2BD180 003BD000 B4E02CC4 */   lwc1      $f12, %lo(D_006FE0B4)($at)
     /* 2BD184 003BD004 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2BD188 003BD008 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
@@ -1901,7 +1901,7 @@ glabel func_003BB610
     /* 2BD2C8 003BD148 2D204000 */  daddu      $a0, $v0, $zero
     /* 2BD2CC 003BD14C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 2BD2D0 003BD150 08000524 */   addiu     $a1, $zero, 0x8
-    /* 2BD2D4 003BD154 6455120C */  jal        func_00495590
+    /* 2BD2D4 003BD154 6455120C */  jal        AddGroup__10CPedGroupsFv
     /* 2BD2D8 003BD158 00000000 */   nop
     /* 2BD2DC 003BD15C 2D884000 */  daddu      $s1, $v0, $zero
     /* 2BD2E0 003BD160 2D280002 */  daddu      $a1, $s0, $zero
@@ -2295,7 +2295,7 @@ glabel func_003BB610
     /* 2BD888 003BD708 03000010 */  b          .L003BD718
     /* 2BD88C 003BD70C 2D880000 */   daddu     $s1, $zero, $zero
   .L003BD710:
-    /* 2BD890 003BD710 D455120C */  jal        func_00495750
+    /* 2BD890 003BD710 D455120C */  jal        RemoveGroup__10CPedGroupsFi
     /* 2BD894 003BD714 2D206002 */   daddu     $a0, $s3, $zero
   .L003BD718:
     /* 2BD898 003BD718 09002012 */  beqz       $s1, .L003BD740

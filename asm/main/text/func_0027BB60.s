@@ -63,7 +63,7 @@ glabel func_0027BB60
     /* 17BD9C 0027BC1C 20038046 */  cvt.s.w    $f12, $f0
     /* 17BDA0 0027BC20 00630C46 */  add.s      $f12, $f12, $f12
   .L0027BC24:
-    /* 17BDA4 0027BC24 EC4B0B0C */  jal        func_002D2FB0
+    /* 17BDA4 0027BC24 EC4B0B0C */  jal        SetNewRecordStat__6CStatsFUsf
     /* 17BDA8 0027BC28 33000424 */   addiu     $a0, $zero, 0x33
     /* 17BDAC 0027BC2C 2000428E */  lw         $v0, 0x20($s2)
     /* 17BDB0 0027BC30 04004004 */  bltz       $v0, .L0027BC44

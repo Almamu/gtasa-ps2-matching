@@ -1934,12 +1934,13 @@ CPed *CPopulation::AddPedInCar(CVehicle *pVehicle, bool bDriver, Int32 CarRating
         // the DWARF has no enum for the vehicle model IDs: these are the IDE files' (Core/ModelIds.h)
         switch (pVehicle->GetModelIndex())
         {
-        case MODEL_PREDATOR:
-        case MODEL_POLMAV:
+        // the PS2 compares from the last case up (1adcb0)
         case MODEL_COPCARLA:
         case MODEL_COPCARSF:
         case MODEL_COPCARVG:
         case MODEL_COPCARRU:
+        case MODEL_PREDATOR:
+        case MODEL_POLMAV:
             NewPedType = PEDTYPE_COP;
             NewPedOccupation = COPTYPE_NORMAL;
             break;
@@ -1956,8 +1957,8 @@ CPed *CPopulation::AddPedInCar(CVehicle *pVehicle, bool bDriver, Int32 CarRating
             NewPedType = PEDTYPE_COP;
             NewPedOccupation = COPTYPE_FBI;
             break;
-        case MODEL_RHINO:
         case MODEL_BARRACKS:
+        case MODEL_RHINO:
             NewPedType = PEDTYPE_COP;
             NewPedOccupation = COPTYPE_ARMY;
             break;
@@ -1996,7 +1997,8 @@ CPed *CPopulation::AddPedInCar(CVehicle *pVehicle, bool bDriver, Int32 CarRating
     if (NewPedOccupation < 0)
         NewPedOccupation = defaultPed;
 
-    if (!assumePedIsAvailable && !CModelInfo::GetModelInfo(NewPedOccupation)->GetRwObject())
+    // compared with false on the PS2 (1ade58: andi 0xff)
+    if (assumePedIsAvailable == false && !CModelInfo::GetModelInfo(NewPedOccupation)->GetRwObject())
     {
         NewPedOccupation = defaultPed;
         NewPedType = ((CPedModelInfo *)CModelInfo::GetModelInfo(NewPedOccupation))->GetDefaultPedType();
@@ -2034,19 +2036,35 @@ void CPopulation::UpdatePedCount(CPed *pPed, UInt8 AddOrSub)
         pPed->m_nPedFlags.bHasBeenAddedToPopulation = true;
         switch (pPed->GetPedType())
         {
+        // the PS2 has cases for the other types: its jump table runs from the first player to the last mission type (64c040)
+        case PEDTYPE_PLAYER1:
+        case PEDTYPE_PLAYER2:
+        case PEDTYPE_PLAYER_NETWORK:
+        case PEDTYPE_PLAYER_UNUSED:
+        case PEDTYPE_BUM:
+        case PEDTYPE_SPECIAL:
+        case PEDTYPE_MISSION1:
+        case PEDTYPE_MISSION2:
+        case PEDTYPE_MISSION3:
+        case PEDTYPE_MISSION4:
+        case PEDTYPE_MISSION5:
+        case PEDTYPE_MISSION6:
+        case PEDTYPE_MISSION7:
+        case PEDTYPE_MISSION8:
+            break;
         case PEDTYPE_CIVMALE:
             ms_nNumCivMale++;
-            return;
+            break;
         case PEDTYPE_CIVFEMALE:
             ms_nNumCivFemale++;
-            return;
+            break;
         case PEDTYPE_COP:
             ms_nNumCop++;
-            return;
+            break;
         case PEDTYPE_MEDIC:
         case PEDTYPE_FIRE:
             ms_nNumEmergency++;
-            return;
+            break;
         case PEDTYPE_GANG1:
         case PEDTYPE_GANG2:
         case PEDTYPE_GANG3:
@@ -2058,16 +2076,16 @@ void CPopulation::UpdatePedCount(CPed *pPed, UInt8 AddOrSub)
         case PEDTYPE_GANG9:
         case PEDTYPE_GANG10:
             ms_nNumGang[pPed->GetPedType() - PEDTYPE_GANG1]++;
-            return;
+            break;
         case PEDTYPE_DEALER:
             ms_nNumDealers++;
-            return;
+            break;
         case PEDTYPE_CRIMINAL:
             ms_nNumCivMale++;
-            return;
+            break;
         case PEDTYPE_PROSTITUTE:
             ms_nNumCivFemale++;
-            return;
+            break;
         }
     }
     else
@@ -2077,19 +2095,35 @@ void CPopulation::UpdatePedCount(CPed *pPed, UInt8 AddOrSub)
         pPed->m_nPedFlags.bHasBeenAddedToPopulation = false;
         switch (pPed->GetPedType())
         {
+        // the PS2 has cases for the other types: its jump table runs from the first player to the last mission type
+        case PEDTYPE_PLAYER1:
+        case PEDTYPE_PLAYER2:
+        case PEDTYPE_PLAYER_NETWORK:
+        case PEDTYPE_PLAYER_UNUSED:
+        case PEDTYPE_BUM:
+        case PEDTYPE_SPECIAL:
+        case PEDTYPE_MISSION1:
+        case PEDTYPE_MISSION2:
+        case PEDTYPE_MISSION3:
+        case PEDTYPE_MISSION4:
+        case PEDTYPE_MISSION5:
+        case PEDTYPE_MISSION6:
+        case PEDTYPE_MISSION7:
+        case PEDTYPE_MISSION8:
+            break;
         case PEDTYPE_CIVMALE:
             ms_nNumCivMale--;
-            return;
+            break;
         case PEDTYPE_CIVFEMALE:
             ms_nNumCivFemale--;
-            return;
+            break;
         case PEDTYPE_COP:
             ms_nNumCop--;
-            return;
+            break;
         case PEDTYPE_MEDIC:
         case PEDTYPE_FIRE:
             ms_nNumEmergency--;
-            return;
+            break;
         case PEDTYPE_GANG1:
         case PEDTYPE_GANG2:
         case PEDTYPE_GANG3:
@@ -2101,16 +2135,16 @@ void CPopulation::UpdatePedCount(CPed *pPed, UInt8 AddOrSub)
         case PEDTYPE_GANG9:
         case PEDTYPE_GANG10:
             ms_nNumGang[pPed->GetPedType() - PEDTYPE_GANG1]--;
-            return;
+            break;
         case PEDTYPE_DEALER:
             ms_nNumDealers--;
-            return;
+            break;
         case PEDTYPE_CRIMINAL:
             ms_nNumCivMale--;
-            return;
+            break;
         case PEDTYPE_PROSTITUTE:
             ms_nNumCivFemale--;
-            return;
+            break;
         }
     }
 }

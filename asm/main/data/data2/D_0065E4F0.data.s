@@ -20,7 +20,7 @@ dlabel __vt__12CEventDamage
     /* 55E698 0065E518 B02A3E00 */ .word ReportCriminalEvent__12CEventDamageCFP4CPed
     /* 55E69C 0065E51C 90F31300 */ .word func_0013F390
     /* 55E6A0 0065E520 E0293E00 */ .word GetSourceEntity__12CEventDamageCFv
-    /* 55E6A4 0065E524 70343E00 */ .word func_003E3470
+    /* 55E6A4 0065E524 70343E00 */ .word TakesPriorityOver__12CEventDamageCFRC6CEvent
     /* 55E6A8 0065E528 20D23E00 */ .word func_003ED220
     /* 55E6AC 0065E52C 102D3E00 */ .word DoInformVehicleOccupants__12CEventDamageCFP4CPed
     /* 55E6B0 0065E530 E0E23D00 */ .word IsValid__6CEventCFP4CPed

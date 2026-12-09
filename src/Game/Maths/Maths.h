@@ -96,20 +96,19 @@ inline float CMaths::Abs(float f)
     return fabsf(f);
 }
 
+// The PS2's are the R5900's min.s and max.s (CPedGroup::FindDistanceToFurthestMember, 495470: max.s $f0,$f0,$f1)
 inline float CMaths::Min(float v1, float v2)
 {
-    if (v1 < v2)
-        return v1;
-    else
-        return v2;
+    float r;
+    asm("min.s %0, %1, %2" : "=f"(r) : "f"(v1), "f"(v2));
+    return r;
 }
 
 inline float CMaths::Max(float v1, float v2)
 {
-    if (v1 > v2)
-        return v1;
-    else
-        return v2;
+    float r;
+    asm("max.s %0, %1, %2" : "=f"(r) : "f"(v1), "f"(v2));
+    return r;
 }
 
 inline float CMaths::Clamp(const float val, const float minval, const float maxval)

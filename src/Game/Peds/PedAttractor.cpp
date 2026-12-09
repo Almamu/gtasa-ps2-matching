@@ -99,7 +99,7 @@ CTask *CPedAttractor::GetTaskForPed(CPed *pPed) const
             {
                 for (std::vector<const CTask *>::iterator it = ms_tasks.begin(); it != ms_tasks.end(); it++)
                 {
-                    if (*it == pReturnTask)
+                    if (*it == pedTaskPair.m_pTask)  // the PS2 reads the pair again (3a0b04)
                     {
                         ms_tasks.erase(it);
                         break;
@@ -940,10 +940,11 @@ bool CPedAttractorManager::HasEmptySlot(const C2dEffect *pEffect, const CEntity 
         break;
     }
 
-    // Android returns HasEmptySlot's result first; the original's block for no attractor comes first
-    if (!pAttractor)
+    // the PS2 branches over the block for no attractor (3a2828: bnez), which an else gives
+    if (pAttractor == NULL)
         return true;
-    return pAttractor->HasEmptySlot();
+    else
+        return pAttractor->HasEmptySlot();
 }
 
 bool CPedAttractorManager::HasQueueTailArrivedAtSlot(const C2dEffect *pEffect, const CEntity *pEntity)

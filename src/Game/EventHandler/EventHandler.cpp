@@ -3438,11 +3438,12 @@ void CEventHandler::ComputePedThreatBadlyLitResponse(CEvent *pEvent, CTask *pTas
     const int iTaskType = pPedAcquaintanceEvent->GetResponseTaskType();
     switch (iTaskType)
     {
-    case CTaskTypes::TASK_COMPLEX_INVESTIGATE_DISTURBANCE:
-        m_pTaskEventResponse = new CTaskComplexInvestigateDisturbance(vTargetPos, pAcquaintancePed);
-        break;
+    // the PS2 compares from the last case up (3f8644, 3f86ec)
     case CTaskTypes::TASK_NONE:
         m_pTaskEventResponse = NULL;
+        break;
+    case CTaskTypes::TASK_COMPLEX_INVESTIGATE_DISTURBANCE:
+        m_pTaskEventResponse = new CTaskComplexInvestigateDisturbance(vTargetPos, pAcquaintancePed);
         break;
     }
 }
@@ -3460,11 +3461,12 @@ void CEventHandler::ComputePedSoundQuietResponse(CEvent *pEvent, CTask *pTaskAct
     const int iTaskType = pEventSoundQuiet->GetResponseTaskType();
     switch (iTaskType)
     {
-    case CTaskTypes::TASK_COMPLEX_INVESTIGATE_DISTURBANCE:
-        m_pTaskEventResponse = new CTaskComplexInvestigateDisturbance(vTargetPos, pEventSoundQuiet->GetSourceEntity());
-        break;
+    // the PS2 compares from the last case up (3f8644, 3f86ec)
     case CTaskTypes::TASK_NONE:
         m_pTaskEventResponse = NULL;
+        break;
+    case CTaskTypes::TASK_COMPLEX_INVESTIGATE_DISTURBANCE:
+        m_pTaskEventResponse = new CTaskComplexInvestigateDisturbance(vTargetPos, pEventSoundQuiet->GetSourceEntity());
         break;
     }
 }
@@ -3709,6 +3711,7 @@ void CEventHandler::ComputeKnockOffBikeResponse(CEvent *pEvent, CTask *pTaskActi
     }
     else if (m_pPed->m_nHealth <= 0.0f)
     {
+        bAddEventDraggedOutCar = false;  // first on the PS2 (3f91f4)
         if (nAnim == ANIM_STD_NUM)
         {
             switch (pEventKnockOffBike->m_nDirn)
@@ -3716,9 +3719,7 @@ void CEventHandler::ComputeKnockOffBikeResponse(CEvent *pEvent, CTask *pTaskActi
             case 0:
                 nAnim = ANIM_STD_BIKE_FALLBACK;
                 break;
-            case 1:
-                nAnim = ANIM_STD_HIGHIMPACT_LEFT;
-                break;
+            case 1:  // one block for both on the PS2 (3f9230)
             case 2:
                 nAnim = ANIM_STD_HIGHIMPACT_LEFT;
                 break;
@@ -3729,7 +3730,6 @@ void CEventHandler::ComputeKnockOffBikeResponse(CEvent *pEvent, CTask *pTaskActi
         }
         m_pTaskEventResponse = new CTaskComplexDie(pEventKnockOffBike->GetWeaponUsed(), ANIM_STD_PED, nAnim, 4.0f, 0.0f,
                                                    false, false, 0, false);
-        bAddEventDraggedOutCar = false;
         m_pPed->SetIsStanding(false);
     }
     else
@@ -3739,26 +3739,25 @@ void CEventHandler::ComputeKnockOffBikeResponse(CEvent *pEvent, CTask *pTaskActi
             m_pTaskEventResponse = new CTaskComplexFallAndGetUp(nAnim, ANIM_STD_PED, iDownTime);
 
             CPedGroup *pPedGroup = CPedGroups::GetPedsGroup(m_pPed);
-            if (pPedGroup)
+            // the PS2 tests the group in each condition, and the vehicle too (3f9300)
+            if (pPedGroup && !pPedGroup->GetGroupMembership()->IsLeader(m_pPed) &&
+                !pEventKnockOffBike->GetWasDriver() && pVehicle)
             {
-                if (!pPedGroup->GetGroupMembership()->IsLeader(m_pPed) && !pEventKnockOffBike->GetWasDriver())
+                CPed *pLeader = pPedGroup->GetGroupMembership()->GetLeader();
+                if (pLeader && pLeader->m_nPedFlags.bInVehicle &&
+                    pLeader->GetPedIntelligence()->GetEventOfType(CEventTypes::EVENT_KNOCK_OFF_BIKE) == NULL)
                 {
-                    CPed *pLeader = pPedGroup->GetGroupMembership()->GetLeader();
-                    if (pLeader && pLeader->m_nPedFlags.bInVehicle &&
-                        pLeader->GetPedIntelligence()->GetEventOfType(CEventTypes::EVENT_KNOCK_OFF_BIKE) == NULL)
-                    {
-                        CTaskComplexSequence *pSeq = new CTaskComplexSequence();
-                        pSeq->AddTask(m_pTaskEventResponse);
-                        pSeq->AddTask(new CTaskComplexEnterCarAsPassenger(pVehicle, 0, true));
-                        m_pTaskEventResponse = pSeq;
-                    }
+                    CTaskComplexSequence *pSeq = new CTaskComplexSequence();
+                    pSeq->AddTask(m_pTaskEventResponse);
+                    pSeq->AddTask(new CTaskComplexEnterCarAsPassenger(pVehicle, 0, true));
+                    m_pTaskEventResponse = pSeq;
                 }
-                else if (pPedGroup->GetGroupMembership()->IsLeader(m_pPed))
-                {
-                    CEventLeaderExitedCarAsDriver *pEventExit = new CEventLeaderExitedCarAsDriver();
-                    CEventGroupEvent eventGroupEvent(m_pPed, pEventExit);
-                    pPedGroup->GetGroupIntelligence()->AddEvent(eventGroupEvent);
-                }
+            }
+            else if (pPedGroup && pPedGroup->GetGroupMembership()->IsLeader(m_pPed))
+            {
+                CEventLeaderExitedCarAsDriver *pEventExit = new CEventLeaderExitedCarAsDriver();
+                CEventGroupEvent eventGroupEvent(m_pPed, pEventExit);
+                pPedGroup->GetGroupIntelligence()->AddEvent(eventGroupEvent);
             }
 
             m_pPed->SetIsStanding(false);
@@ -3769,14 +3768,14 @@ void CEventHandler::ComputeKnockOffBikeResponse(CEvent *pEvent, CTask *pTaskActi
     {
         CEventDraggedOutCar event(pVehicle, pEventKnockOffBike->GetDraggingPed(), pEventKnockOffBike->GetWasDriver());
         m_pPed->GetPedIntelligence()->AddEvent(event, true);
-        if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
+        if (pVehicle && pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)  // the PS2 tests the vehicle (3f94dc)
         {
             ((CBike *)pVehicle)->m_nBikeFlags.bOnSideStand = true;
         }
     }
     else
     {
-        if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
+        if (pVehicle && pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
         {
             ((CBike *)pVehicle)->m_nBikeFlags.bOnSideStand = false;
         }
@@ -4134,7 +4133,7 @@ void CEventHandler::ComputeWaterCannonResponse(CEvent *pEvent, CTask *pTaskActiv
     const int iPedHitDir = CPedGeometryAnalyser::ComputePedHitSide(*m_pPed, vVel);
     m_pTaskEventResponse = new CTaskComplexFallAndGetUp(iPedHitDir, 0);
 
-    m_pPed->ApplyMoveForce(CVector(0.0f, 0.0f, 2.0f * CTimer::GetTimeStep()));
+    m_pPed->ApplyMoveForce(CVector(0.0f, 0.0f, CTimer::GetTimeStep() * 2.0f));  // this order on the PS2 (3fa594)
 
     // The brackets round the products are libGTASA's (rows 6059/6060: the `*` and its operands one column later, the
     // `* 0.5f` two)

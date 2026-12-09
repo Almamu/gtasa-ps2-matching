@@ -59,7 +59,7 @@ glabel func_00434550
     /* 334780 00434600 0A004010 */  beqz       $v0, .L0043462C
     /* 334784 00434604 2D202002 */   daddu     $a0, $s1, $zero
     /* 334788 00434608 2D202002 */  daddu      $a0, $s1, $zero
-    /* 33478C 0043460C 40D2100C */  jal        func_00434900
+    /* 33478C 0043460C 40D2100C */  jal        ComputeRouteToDoor__36CTaskComplexGoToCarDoorAndStandStillFRC4CPed
     /* 334790 00434610 2D280002 */   daddu     $a1, $s0, $zero
     /* 334794 00434614 2D202002 */  daddu      $a0, $s1, $zero
     /* 334798 00434618 2D300002 */  daddu      $a2, $s0, $zero
@@ -95,7 +95,7 @@ glabel func_00434550
     /* 334808 00434688 0A004010 */  beqz       $v0, .L004346B4
     /* 33480C 0043468C 2D202002 */   daddu     $a0, $s1, $zero
     /* 334810 00434690 2D202002 */  daddu      $a0, $s1, $zero
-    /* 334814 00434694 40D2100C */  jal        func_00434900
+    /* 334814 00434694 40D2100C */  jal        ComputeRouteToDoor__36CTaskComplexGoToCarDoorAndStandStillFRC4CPed
     /* 334818 00434698 2D280002 */   daddu     $a1, $s0, $zero
     /* 33481C 0043469C 2D202002 */  daddu      $a0, $s1, $zero
     /* 334820 004346A0 2D300002 */  daddu      $a2, $s0, $zero
@@ -143,7 +143,7 @@ glabel func_00434550
     /* 3348BC 0043473C 0A004010 */  beqz       $v0, .L00434768
     /* 3348C0 00434740 2D202002 */   daddu     $a0, $s1, $zero
     /* 3348C4 00434744 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3348C8 00434748 40D2100C */  jal        func_00434900
+    /* 3348C8 00434748 40D2100C */  jal        ComputeRouteToDoor__36CTaskComplexGoToCarDoorAndStandStillFRC4CPed
     /* 3348CC 0043474C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3348D0 00434750 2D202002 */  daddu      $a0, $s1, $zero
     /* 3348D4 00434754 2D300002 */  daddu      $a2, $s0, $zero
@@ -176,7 +176,7 @@ glabel func_00434550
     /* 334938 004347B8 0A004010 */  beqz       $v0, .L004347E4
     /* 33493C 004347BC 2D202002 */   daddu     $a0, $s1, $zero
     /* 334940 004347C0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 334944 004347C4 40D2100C */  jal        func_00434900
+    /* 334944 004347C4 40D2100C */  jal        ComputeRouteToDoor__36CTaskComplexGoToCarDoorAndStandStillFRC4CPed
     /* 334948 004347C8 2D280002 */   daddu     $a1, $s0, $zero
     /* 33494C 004347CC 2D202002 */  daddu      $a0, $s1, $zero
     /* 334950 004347D0 2D300002 */  daddu      $a2, $s0, $zero
@@ -242,7 +242,7 @@ glabel func_00434550
     /* 334A30 004348B0 0A004010 */  beqz       $v0, .L004348DC
     /* 334A34 004348B4 2D202002 */   daddu     $a0, $s1, $zero
     /* 334A38 004348B8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 334A3C 004348BC 40D2100C */  jal        func_00434900
+    /* 334A3C 004348BC 40D2100C */  jal        ComputeRouteToDoor__36CTaskComplexGoToCarDoorAndStandStillFRC4CPed
     /* 334A40 004348C0 2D280002 */   daddu     $a1, $s0, $zero
     /* 334A44 004348C4 2D202002 */  daddu      $a0, $s1, $zero
     /* 334A48 004348C8 2D300002 */  daddu      $a2, $s0, $zero

@@ -247,10 +247,11 @@ void CTaskComplexGoToCarDoorAndStandStill::ComputeRouteToDoor(const CPed &ped)
     float d;
     CVector proj_pedpos, proj_doorpos;
     CPedGeometryAnalyser::ComputeEntityBoundingBoxPlanes(ped.GetPosition().z, *m_pTargetVehicle, normals, dists);
-    d = DotProduct(normals[ped_side], ped.GetPosition());
-    proj_pedpos.FromAdd(ped.GetPosition(), normals[ped_side] * -(d + dists[ped_side]));
-    d = DotProduct(normals[door_side], m_vTarget);
-    proj_doorpos.FromAdd(m_vTarget, normals[door_side] * -(d + dists[door_side]));
+    // the PS2 adds the dot product to the plane's distance (434a04: add.s $f0,$f0,$f1)
+    d = dists[ped_side] + DotProduct(normals[ped_side], ped.GetPosition());
+    proj_pedpos.FromAdd(ped.GetPosition(), normals[ped_side] * -d);
+    d = dists[door_side] + DotProduct(normals[door_side], m_vTarget);
+    proj_doorpos.FromAdd(m_vTarget, normals[door_side] * -d);
     CPointRoute tmproute;
     CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(ped, proj_pedpos, *m_pTargetVehicle, proj_doorpos,
                                                              tmproute, 0);
@@ -598,9 +599,7 @@ bool CTaskSimpleCarOpenDoorFromOutside::MakeAbortable(CPed *pPed, const int iPri
 
 bool CTaskSimpleCarOpenDoorFromOutside::ProcessPed(CPed *pPed)
 {
-    if (m_bIsFinished)
-        return true;
-    if (!m_pTargetVehicle)
+    if (m_bIsFinished || !m_pTargetVehicle)
         return true;
     if (!CVehicleAnimGroupData::DoOpenDoorBeforeGettingIn(m_pTargetVehicle->pHandling->AnimGroup))
     {
@@ -2635,7 +2634,7 @@ bool CTaskComplexCarSlowBeDraggedOut::MakeAbortable(CPed *pPed, const int iPrior
 {
     if (iPriority == ABORT_PRIORITY_IMMEDIATE)
     {
-        m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_IMMEDIATE, pEvent);
+        m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);  // the priority passed on (43bbfc)
         CTaskSimpleCarSetPedSlowDraggedOut taskSetPedOut(m_pTargetVehicle, m_iTargetDoor);
         taskSetPedOut.ProcessPed(pPed);
         return true;

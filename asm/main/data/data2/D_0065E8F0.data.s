@@ -17,7 +17,7 @@ dlabel __vt__36CTaskComplexCarDriveMissionFleeScene
     /* 55EA8C 0065E90C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EA90 0065E910 C0F71900 */ .word func_0019F7C0
     /* 55EA94 0065E914 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 55EA98 0065E918 50124300 */ .word func_00431250
+    /* 55EA98 0065E918 50124300 */ .word CreateNextSubTask__20CTaskComplexCarDriveFP4CPed
     /* 55EA9C 0065E91C 20154300 */ .word func_00431520
     /* 55EAA0 0065E920 C0164300 */ .word func_004316C0
     /* 55EAA4 0065E924 E01C4300 */ .word SetUpCar__27CTaskComplexCarDriveMissionCFv

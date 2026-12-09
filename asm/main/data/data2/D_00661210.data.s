@@ -22,7 +22,7 @@ dlabel __vt__26CTaskComplexWanderCriminal
     /* 5613C0 00661240 A0684500 */ .word ControlSubTask__18CTaskComplexWanderFP4CPed
     /* 5613C4 00661244 70DD4500 */ .word func_0045DD70
     /* 5613C8 00661248 009E4500 */ .word ScanForStuff__26CTaskComplexWanderCriminalFP4CPed
-    /* 5613CC 0066124C 206F4500 */ .word func_00456F20
+    /* 5613CC 0066124C 206F4500 */ .word UpdateDir__18CTaskComplexWanderFPC4CPed
     /* 5613D0 00661250 20714500 */ .word UpdatePathNodes__18CTaskComplexWanderFPC4CPedUcR12CNodeAddressR12CNodeAddressRUc
     /* 5613D4 00661254 00000000 */ .word 0x00000000
     /* 5613D8 00661258 00000000 */ .word 0x00000000

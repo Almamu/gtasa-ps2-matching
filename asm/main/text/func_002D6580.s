@@ -55,7 +55,7 @@ glabel func_002D6580
     /* 1D67A0 002D6620 28000246 */  max.s      $f0, $f0, $f2
     /* 1D67A4 002D6624 8000013C */  lui        $at, %hi(D_008022B4)
     /* 1D67A8 002D6628 15000424 */  addiu      $a0, $zero, 0x15
-    /* 1D67AC 002D662C BC590B0C */  jal        func_002D66F0
+    /* 1D67AC 002D662C BC590B0C */  jal        ProcessReactionStatsOnDecrement__6CStatsFUc
     /* 1D67B0 002D6630 B42220E4 */   swc1      $f0, %lo(D_008022B4)($at)
     /* 1D67B4 002D6634 B05A0B0C */  jal        CheckForStatsMessage__6CStatsFv
     /* 1D67B8 002D6638 00000000 */   nop

@@ -19,7 +19,7 @@ dlabel __vt__32CTaskComplexScreamInCarThenLeave
     /* 5600B4 0065FF34 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5600B8 0065FF38 50EA4200 */ .word CreateNextSubTask__32CTaskComplexScreamInCarThenLeaveFP4CPed
     /* 5600BC 0065FF3C E0EA4200 */ .word CreateFirstSubTask__32CTaskComplexScreamInCarThenLeaveFP4CPed
-    /* 5600C0 0065FF40 40EB4200 */ .word func_0042EB40
+    /* 5600C0 0065FF40 40EB4200 */ .word ControlSubTask__32CTaskComplexScreamInCarThenLeaveFP4CPed
     /* 5600C4 0065FF44 00000000 */ .word 0x00000000
     /* 5600C8 0065FF48 00000000 */ .word 0x00000000
     /* 5600CC 0065FF4C 00000000 */ .word 0x00000000

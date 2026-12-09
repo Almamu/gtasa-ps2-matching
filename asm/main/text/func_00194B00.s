@@ -870,13 +870,13 @@ glabel func_00194B00
     /* 95928 001957A8 20002396 */   lhu       $v1, 0x20($s1)
   .L001957AC:
     /* 9592C 001957AC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 95930 001957B0 CCB7060C */  jal        func_001ADF30
+    /* 95930 001957B0 CCB7060C */  jal        UpdatePedCount__11CPopulationFP4CPedUc
     /* 95934 001957B4 01000524 */   addiu     $a1, $zero, 0x1
     /* 95938 001957B8 04000010 */  b          .L001957CC
     /* 9593C 001957BC 00000000 */   nop
   .L001957C0:
     /* 95940 001957C0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 95944 001957C4 CCB7060C */  jal        func_001ADF30
+    /* 95944 001957C4 CCB7060C */  jal        UpdatePedCount__11CPopulationFP4CPedUc
     /* 95948 001957C8 2D280000 */   daddu     $a1, $zero, $zero
   .L001957CC:
     /* 9594C 001957CC 20002396 */  lhu        $v1, 0x20($s1)

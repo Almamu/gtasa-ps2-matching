@@ -69,7 +69,7 @@ glabel DecrementStat__6CStatsFUsf
     /* 1D310C 002D2F8C 00000000 */  nop
     /* 1D3110 002D2F90 000043AC */  sw         $v1, 0x0($v0)
   .L002D2F94:
-    /* 1D3114 002D2F94 BC590B0C */  jal        func_002D66F0
+    /* 1D3114 002D2F94 BC590B0C */  jal        ProcessReactionStatsOnDecrement__6CStatsFUc
     /* 1D3118 002D2F98 FF008430 */   andi      $a0, $a0, 0xFF
     /* 1D311C 002D2F9C B05A0B0C */  jal        CheckForStatsMessage__6CStatsFv
     /* 1D3120 002D2FA0 00000000 */   nop
