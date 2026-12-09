@@ -3773,9 +3773,7 @@ bool CCarCtrl::IsThisAnAppropriateNode(CVehicle *pVehicle, CNodeAddress VeryOldN
 
         CWorld::FindObjectsKindaColliding(pCandidateNode->GetCoors(), PARKING_CLEAR_RADIUS, true, &Num, 2, NULL, false,
                                           true, false, false, false);
-        if (Num)
-            return false;
-        return true;
+        return Num == 0;  // worked out as a value on the PS2 (0x1CC2FC)
 
     case CPathNode::SPECIAL_PARKING_PERPENDICULAR:
         if (pVehicle->GetVehicleCreatedBy() == MISSION_VEHICLE)
@@ -3802,20 +3800,19 @@ bool CCarCtrl::IsThisAnAppropriateNode(CVehicle *pVehicle, CNodeAddress VeryOldN
 
         CWorld::FindObjectsKindaColliding(pCandidateNode->GetCoors(), PARKING_CLEAR_RADIUS, true, &Num, 2, NULL, false,
                                           true, false, false, false);
-        if (Num)
-            return false;
-        return true;
+        return Num == 0;  // worked out as a value on the PS2 (0x1CC2FC)
 
     case CPathNode::SPECIAL_DRIVE_THROUGH:
     case CPathNode::SPECIAL_DRIVE_THROUGH_WINDOW:
         if (bGoingAgainstTraffic)
             return false;
-        if (CModelInfo::GetColModel(pVehicle->GetModelIndex()).GetBoundBoxMax().z > DRIVE_THROUGH_MAX_HEIGHT ||
-            CModelInfo::GetColModel(pVehicle->GetModelIndex()).GetBoundBoxMax().x > DRIVE_THROUGH_MAX_WIDTH ||
-            CModelInfo::GetColModel(pVehicle->GetModelIndex()).GetBoundBoxMax().y > DRIVE_THROUGH_MAX_LENGTH)
-        {
+        // a return per test on the PS2 (0x1CC57C)
+        if (CModelInfo::GetColModel(pVehicle->GetModelIndex()).GetBoundBoxMax().z > DRIVE_THROUGH_MAX_HEIGHT)
             return false;
-        }
+        if (CModelInfo::GetColModel(pVehicle->GetModelIndex()).GetBoundBoxMax().x > DRIVE_THROUGH_MAX_WIDTH)
+            return false;
+        if (CModelInfo::GetColModel(pVehicle->GetModelIndex()).GetBoundBoxMax().y > DRIVE_THROUGH_MAX_LENGTH)
+            return false;
         break;
 
     case CPathNode::SPECIAL_DELIVERIES:
@@ -3824,6 +3821,12 @@ bool CCarCtrl::IsThisAnAppropriateNode(CVehicle *pVehicle, CNodeAddress VeryOldN
             return false;
         if (CModelInfo::GetColModel(pVehicle->GetModelIndex()).GetBoundBoxMax().z < 2.0f)
             return false;
+        break;
+    // the PS2 lists the valet and nightclub nodes too: a jump table (0x1CC03C)
+    case CPathNode::SPECIAL_VALET:
+    case CPathNode::SPECIAL_NIGHTCLUB:
+    case CPathNode::SPECIAL_VALET_UNLOAD:
+    case CPathNode::SPECIAL_NIGHTCLUB_UNLOAD:
         break;
     }
 

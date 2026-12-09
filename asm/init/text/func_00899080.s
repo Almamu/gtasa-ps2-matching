@@ -32,7 +32,7 @@ glabel func_00899080
     /* B74C 008990CC BF0162A0 */   sb        $v0, 0x1BF($v1)
     /* B750 008990D0 280022AE */  sw         $v0, 0x28($s1)
     /* B754 008990D4 2800248E */  lw         $a0, 0x28($s1)
-    /* B758 008990D8 20040C0C */  jal        func_00301080
+    /* B758 008990D8 20040C0C */  jal        LoadTxd__9CTxdStoreFiPCc
     /* B75C 008990DC C001A527 */   addiu     $a1, $sp, 0x1C0
     /* B760 008990E0 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* B764 008990E4 2800248E */   lw        $a0, 0x28($s1)

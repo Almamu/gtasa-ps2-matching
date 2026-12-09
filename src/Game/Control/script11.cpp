@@ -478,19 +478,18 @@ Int16 CStreamedScripts::GetProperIndexFromIndexUsedByScript(Int16 IndexFromScrip
 // round. The new memory goes to RwStreamRead from a local, which is what puts the store after its arguments
 bool CStreamedScripts::LoadStreamedScript(RwStream *pStream, int32 StreamedScriptIndex)
 {
-    if (!CTheScripts::CheckStreamedScriptVersion(pStream, "UnKown"))
+    streamed_script_struct *pScript;
+
+    if (CTheScripts::CheckStreamedScriptVersion(pStream, "UnKown") == false)
     {
         return false;
     }
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
-    // libGTASA's DWARF has `streamed_script_struct *pScript` (no location) and no pMemory, and an
-    // exact r15c splice of Android's `pScript = &ScriptStructures[StreamedScriptIndex]` form (pScript->SizeInBytes,
-    // pScript->pStreamedScriptMemory) gives libGTASA's bytes and DIE set, but under cl 13 it changes this function's
-    // bytes, which don't rule it out
-    UInt8 *pMemory = new UInt8[ScriptStructures[StreamedScriptIndex].SizeInBytes];
-    ScriptStructures[StreamedScriptIndex].pStreamedScriptMemory = pMemory;
-    RwStreamRead(pStream, pMemory, ScriptStructures[StreamedScriptIndex].SizeInBytes);
+    // libGTASA's DWARF has `streamed_script_struct *pScript` and no pMemory, as the PS2 has it: the version's byte
+    // masked, and the memory read back from the structure (0x50146C)
+    pScript = &ScriptStructures[StreamedScriptIndex];
+    pScript->pStreamedScriptMemory = new UInt8[pScript->SizeInBytes];
+    RwStreamRead(pStream, pScript->pStreamedScriptMemory, pScript->SizeInBytes);
     return true;
 }
 

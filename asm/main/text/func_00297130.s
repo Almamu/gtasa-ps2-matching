@@ -573,7 +573,7 @@ glabel Render__8CCoronasFv
     /* 197AD8 00297958 2D500000 */   daddu     $t2, $zero, $zero
     /* 197ADC 0029795C 00000000 */  nop
   .L00297960:
-    /* 197AE0 00297960 A4130F0C */  jal        func_003C4E90
+    /* 197AE0 00297960 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 197AE4 00297964 00000000 */   nop
   .L00297968:
     /* 197AE8 00297968 32002392 */  lbu        $v1, 0x32($s1)
@@ -915,7 +915,7 @@ glabel Render__8CCoronasFv
     /* 197FE0 00297E60 81FF4014 */  bnez       $v0, .L00297C68
     /* 197FE4 00297E64 00000000 */   nop
   .L00297E68:
-    /* 197FE8 00297E68 A4130F0C */  jal        func_003C4E90
+    /* 197FE8 00297E68 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 197FEC 00297E6C 00000000 */   nop
     /* 197FF0 00297E70 07000010 */  b          .L00297E90
     /* 197FF4 00297E74 00000000 */   nop

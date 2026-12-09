@@ -531,7 +531,7 @@ glabel PickNextNodeRandomly__8CCarCtrlFP8CVehicle
     /* CD050 001CCED0 2D208002 */  daddu      $a0, $s4, $zero
     /* CD054 001CCED4 6401A68F */  lw         $a2, 0x164($sp)
     /* CD058 001CCED8 9F03878A */  lwl        $a3, 0x39F($s4)
-    /* CD05C 001CCEDC B82F070C */  jal        func_001CBEE0
+    /* CD05C 001CCEDC B82F070C */  jal        IsThisAnAppropriateNode__8CCarCtrlFP8CVehicle12CNodeAddress12CNodeAddress12CNodeAddressbb
     /* CD060 001CCEE0 2D484002 */   daddu     $t1, $s2, $zero
     /* CD064 001CCEE4 0C004010 */  beqz       $v0, .L001CCF18
     /* CD068 001CCEE8 00000000 */   nop

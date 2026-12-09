@@ -76,7 +76,7 @@ glabel Render__6CGlassFv
     /* 21FC64 0031FAE4 2D00222A */  slti       $v0, $s1, 0x2D
     /* 21FC68 0031FAE8 F3FF4014 */  bnez       $v0, .L0031FAB8
     /* 21FC6C 0031FAEC C0181100 */   sll       $v1, $s1, 3
-    /* 21FC70 0031FAF0 A4130F0C */  jal        func_003C4E90
+    /* 21FC70 0031FAF0 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 21FC74 0031FAF4 00000000 */   nop
     /* 21FC78 0031FAF8 AC830C0C */  jal        func_00320EB0
     /* 21FC7C 0031FAFC 00000000 */   nop
@@ -98,7 +98,7 @@ glabel Render__6CGlassFv
     /* 21FCB4 0031FB34 2D00222A */  slti       $v0, $s1, 0x2D
     /* 21FCB8 0031FB38 F3FF4014 */  bnez       $v0, .L0031FB08
     /* 21FCBC 0031FB3C C0181100 */   sll       $v1, $s1, 3
-    /* 21FCC0 0031FB40 A4130F0C */  jal        func_003C4E90
+    /* 21FCC0 0031FB40 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 21FCC4 0031FB44 00000000 */   nop
     /* 21FCC8 0031FB48 0000028E */  lw         $v0, 0x0($s0)
     /* 21FCCC 0031FB4C 08000424 */  addiu      $a0, $zero, 0x8

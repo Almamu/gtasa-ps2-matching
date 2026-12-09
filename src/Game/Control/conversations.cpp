@@ -544,8 +544,6 @@ void CPedToPlayerConversations::Update()
                 {
                     if ((pPed->GetPosition() - FindPlayerCoors()).Magnitude() < P2P_CONVERSATION_RANGE)
                     {
-                        bool bConversationStarted = false;
-
                         if (pPed->GetPedType() == PEDTYPE_GANG1 ||
                             (pPed->GetPedType() >= PEDTYPE_GANG3 && pPed->GetPedType() <= PEDTYPE_GANG10))
                             m_Topic = CGeneral::GetRandomNumberInRange(P2P_TOPIC_WHERE_YOU_FROM, NUM_P2P_TOPICS);
@@ -554,6 +552,9 @@ void CPedToPlayerConversations::Update()
 
                         if (pPed->m_PedSpeechAudioEntity.WillPedChatAboutTopic(m_Topic))
                         {
+                            // cleared once the ped will chat, and the random offsets subtracted, on the PS2 (0x4D8348,
+                            // 0x4D8528)
+                            bool bConversationStarted = false;
                             switch (m_Topic)
                             {
                             case P2P_TOPIC_CAR:
@@ -594,7 +595,7 @@ void CPedToPlayerConversations::Update()
                             case P2P_TOPIC_CLOTHES:
                             {
                                 Int32 RespectForClothes = CStats::GetStatValue(RESPECT_CLOTHES) +
-                                    (pPed->RandomSeed & P2P_RESPECT_RANDOM_MASK) + -P2P_RESPECT_RANDOM_OFFSET;
+                                    (pPed->RandomSeed & P2P_RESPECT_RANDOM_MASK) - P2P_RESPECT_RANDOM_OFFSET;
                                 if (RespectForClothes > P2P_LIKE_CLOTHES_RESPECT)
                                 {
                                     if (CAEPedSpeechAudioEntity::RequestPlayerConversation(pPed))
@@ -618,7 +619,7 @@ void CPedToPlayerConversations::Update()
                             case P2P_TOPIC_HAIR:
                             {
                                 Int32 RespectForHair = CStats::GetStatValue(RESPECT_CLOTHES) +
-                                    (pPed->RandomSeed & P2P_RESPECT_RANDOM_MASK) + -P2P_RESPECT_RANDOM_OFFSET;
+                                    (pPed->RandomSeed & P2P_RESPECT_RANDOM_MASK) - P2P_RESPECT_RANDOM_OFFSET;
                                 if (FindPlayerPed()->GetPlayerData()->m_pClothes->HasVisibleNewHairCut(0))
                                 {
                                     if (RespectForHair > P2P_LIKE_CLOTHES_RESPECT)
@@ -646,9 +647,9 @@ void CPedToPlayerConversations::Update()
                             case P2P_TOPIC_PHYSIQUE:
                             {
                                 Int32 Muscle = CStats::GetStatValue(BODY_MUSCLE) +
-                                    (pPed->RandomSeed & P2P_PHYSIQUE_RANDOM_MASK) + -P2P_PHYSIQUE_RANDOM_OFFSET;
+                                    (pPed->RandomSeed & P2P_PHYSIQUE_RANDOM_MASK) - P2P_PHYSIQUE_RANDOM_OFFSET;
                                 Int32 Weight = CStats::GetStatValue(FAT) +
-                                    (pPed->RandomSeed & P2P_PHYSIQUE_RANDOM_MASK) + -P2P_PHYSIQUE_RANDOM_OFFSET;
+                                    (pPed->RandomSeed & P2P_PHYSIQUE_RANDOM_MASK) - P2P_PHYSIQUE_RANDOM_OFFSET;
                                 if (Muscle > P2P_LIKE_PHYSIQUE_MUSCLE && Weight < P2P_LIKE_PHYSIQUE_FAT)
                                 {
                                     if (CAEPedSpeechAudioEntity::RequestPlayerConversation(pPed))
@@ -673,7 +674,7 @@ void CPedToPlayerConversations::Update()
                             case P2P_TOPIC_SHOES:
                             {
                                 Int32 RespectForShoes = CStats::GetStatValue(RESPECT_CLOTHES) +
-                                    (pPed->RandomSeed & P2P_SHOES_RANDOM_MASK) + -P2P_SHOES_RANDOM_OFFSET;
+                                    (pPed->RandomSeed & P2P_SHOES_RANDOM_MASK) - P2P_SHOES_RANDOM_OFFSET;
                                 if (RespectForShoes > P2P_LIKE_SHOES_RESPECT)
                                 {
                                     if (CAEPedSpeechAudioEntity::RequestPlayerConversation(pPed))
@@ -697,7 +698,7 @@ void CPedToPlayerConversations::Update()
                             case P2P_TOPIC_SMELL:
                             {
                                 Int32 RespectForSmell = CStats::GetStatValue(SEX_APPEAL) +
-                                    (pPed->RandomSeed & P2P_RESPECT_RANDOM_MASK) + -P2P_RESPECT_RANDOM_OFFSET;
+                                    (pPed->RandomSeed & P2P_RESPECT_RANDOM_MASK) - P2P_RESPECT_RANDOM_OFFSET;
                                 if (RespectForSmell > P2P_LIKE_SMELL_APPEAL)
                                 {
                                     if (CAEPedSpeechAudioEntity::RequestPlayerConversation(pPed))

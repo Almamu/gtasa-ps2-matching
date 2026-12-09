@@ -18,10 +18,10 @@ glabel func_00896E30
     /* 94C4 00896E44 1000B17F */  sq         $s1, 0x10($sp)
     /* 94C8 00896E48 AC3A220C */  jal        func_0088EAB0
     /* 94CC 00896E4C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 94D0 00896E50 A8BB8427 */  addiu      $a0, $gp, %gp_rel(D_00666D98)
+    /* 94D0 00896E50 A8BB8427 */  addiu      $a0, $gp, %gp_rel(bPenaltyForDeathApplies__10CGameLogic)
     /* 94D4 00896E54 AC3A220C */  jal        func_0088EAB0
     /* 94D8 00896E58 01000524 */   addiu     $a1, $zero, 0x1
-    /* 94DC 00896E5C ACBB8427 */  addiu      $a0, $gp, %gp_rel(D_00666D9C)
+    /* 94DC 00896E5C ACBB8427 */  addiu      $a0, $gp, %gp_rel(bPenaltyForArrestApplies__10CGameLogic)
     /* 94E0 00896E60 AC3A220C */  jal        func_0088EAB0
     /* 94E4 00896E64 01000524 */   addiu     $a1, $zero, 0x1
     /* 94E8 00896E68 B40A8427 */  addiu      $a0, $gp, %gp_rel(GameState__10CGameLogic)

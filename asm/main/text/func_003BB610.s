@@ -443,7 +443,7 @@ glabel func_003BB610
     /* 2BBDB0 003BBC30 2D100000 */   daddu     $v0, $zero, $zero
     /* 2BBDB4 003BBC34 00000000 */  nop
   jlabel .L003BBC38
-    /* 2BBDB8 003BBC38 5C230C0C */  jal        func_00308D70
+    /* 2BBDB8 003BBC38 5C230C0C */  jal        CharInAngledAreaCheckCommand__14CRunningScriptFi
     /* 2BBDBC 003BBC3C 00000000 */   nop
     /* 2BBDC0 003BBC40 93070010 */  b          .L003BDA90
     /* 2BBDC4 003BBC44 2D100000 */   daddu     $v0, $zero, $zero

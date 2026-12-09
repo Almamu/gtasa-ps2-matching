@@ -569,10 +569,10 @@ void CText::LoadMissionText(char *pMissionTextStem)
     for (loop = 0; loop < MISSION_TEXT_NAME_LENGTH; loop++)
         LoadedMissionTextName[loop] = 0;
 
-    Found = false;
     loop = 0;
+    Found = false;
     string_length1 = strlen(pMissionTextStem);
-    while (loop < MissionTextOffsets.NumberOfEntries && Found == false)
+    while (loop < MissionTextOffsets.NumberOfEntries && !Found)  // the byte unmasked on the PS2 (0x18E90C)
     {
         string_length2 = strlen(MissionTextOffsets.OffsetEntries[loop].KeyStem);
         if (string_length1 == string_length2 &&
@@ -586,6 +586,7 @@ void CText::LoadMissionText(char *pMissionTextStem)
         }
     }
 
+    MissionTextIndexToLoad = loop;  // set before the test on the PS2 (0x18E918)
     if (Found)
     {
         CFileMgr::SetDir("TEXT");
@@ -608,8 +609,6 @@ void CText::LoadMissionText(char *pMissionTextStem)
             sprintf(Filename, "SPANISH.GXT");
             break;
         }
-
-        MissionTextIndexToLoad = loop;
 
         Int32 SeekPosition;
 

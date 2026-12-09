@@ -558,7 +558,7 @@ glabel func_0017C550
     /* 7CF24 0017CDA4 8C00A1E7 */  swc1       $f1, 0x8C($sp)
     /* 7CF28 0017CDA8 2C130F0C */  jal        func_003C4CB0
     /* 7CF2C 0017CDAC 9000A0E7 */   swc1      $f0, 0x90($sp)
-    /* 7CF30 0017CDB0 A4130F0C */  jal        func_003C4E90
+    /* 7CF30 0017CDB0 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 7CF34 0017CDB4 00000000 */   nop
     /* 7CF38 0017CDB8 8200013C */  lui        $at, %hi(D_008250D0)
     /* 7CF3C 0017CDBC 01000424 */  addiu      $a0, $zero, 0x1

@@ -766,7 +766,7 @@ glabel CreateParticle__11FxEmitter_cFP14EmissionInfo_tP11RwMatrixTagP5RwV3dfP11F
     /* 2CE960 003CE7E0 01000624 */   addiu     $a2, $zero, 0x1
     /* 2CE964 003CE7E4 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 2CE968 003CE7E8 D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 2CE96C 003CE7EC E0280F0C */  jal        func_003CA380
+    /* 2CE96C 003CE7EC E0280F0C */  jal        RotateVecIntoVec__FP5RwV3dP5RwV3dP5RwV3d
     /* 2CE970 003CE7F0 B000A627 */   addiu     $a2, $sp, 0xB0
     /* 2CE974 003CE7F4 D240150C */  jal        rand
     /* 2CE978 003CE7F8 00000000 */   nop

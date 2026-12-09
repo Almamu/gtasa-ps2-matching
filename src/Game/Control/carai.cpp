@@ -481,6 +481,7 @@ Int8 CCarAI::FindPoliceBoatMissionForWantedLevel()
 {
     switch (FindPlayerWanted()->m_WantedLevel)
     {
+    case WANTED_LEVEL1:  // the PS2's jump table starts from no stars (0x1BDAA4)
     default:
         if (FindPlayerVehicle())
             return CAutoPilot::MISSION_BLOCKPLAYER_FARAWAY;

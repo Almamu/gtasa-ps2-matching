@@ -13,7 +13,7 @@ glabel func_004F16F0
     /* 3F1870 004F16F0 CC1480AF */  sw         $zero, %gp_rel(ms_numPrices__9CShopping)($gp)
     /* 3F1874 004F16F4 2D300000 */  daddu      $a2, $zero, $zero
     /* 3F1878 004F16F8 D01480AF */  sw         $zero, %gp_rel(ms_numPriceModifiers__9CShopping)($gp)
-    /* 3F187C 004F16FC D41480AF */  sw         $zero, %gp_rel(D_0066C6C4)($gp)
+    /* 3F187C 004F16FC D41480AF */  sw         $zero, %gp_rel(ms_numBuyableItems__9CShopping)($gp)
     /* 3F1880 004F1700 DC1480A3 */  sb         $zero, %gp_rel(D_0066C6CC)($gp)
     /* 3F1884 004F1704 8600053C */  lui        $a1, %hi(ms_bHasBought__9CShopping)
     /* 3F1888 004F1708 8600033C */  lui        $v1, %hi(ms_keys__9CShopping)
@@ -29,6 +29,6 @@ glabel func_004F16F0
     /* 3F18AC 004F172C 3002C228 */  slti       $v0, $a2, 0x230
     /* 3F18B0 004F1730 F9FF4014 */  bnez       $v0, .L004F1718
     /* 3F18B4 004F1734 2120A600 */   addu      $a0, $a1, $a2
-    /* 3F18B8 004F1738 5CC61308 */  j          func_004F1970
+    /* 3F18B8 004F1738 5CC61308 */  j          LoadStats__9CShoppingFv
     /* 3F18BC 004F173C 00000000 */   nop
 endlabel func_004F16F0

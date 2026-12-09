@@ -123,3 +123,6 @@ private:
 // 0x66C480, read by its 0x3C45F0 and 0x3C4700). CFont::InitPerFrame, the coronas, shadows, water, glass, skidmarks
 // and point lights call it where PC calls CSprite::InitSpriteBuffer
 void InitPS2SpriteBuffer();
+// PS2 only, real name unknown (0x3C4E90): draws what the PS2's sprite buffer holds (it passes the buffer at 0x836270 to
+// 0x3C4EC0). CTheScripts::DrawScriptSpritesAndRectangles calls it after the sprites drawn before the fade
+void FlushPS2SpriteBuffer();

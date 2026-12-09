@@ -272,7 +272,7 @@ glabel func_002EC330
     /* 1EC884 002EC704 02000524 */   addiu     $a1, $zero, 0x2
     /* 1EC888 002EC708 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 1EC88C 002EC70C 00088244 */  mtc1       $v0, $f1
-    /* 1EC890 002EC710 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
+    /* 1EC890 002EC710 5CBB828F */  lw         $v0, %gp_rel(MoonSize__8CCoronas)($gp)
     /* 1EC894 002EC714 04004004 */  bltz       $v0, .L002EC728
     /* 1EC898 002EC718 F4008EC7 */   lwc1      $f14, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1EC89C 002EC71C 00008244 */  mtc1       $v0, $f0
@@ -290,7 +290,7 @@ glabel func_002EC330
     /* 1EC8C4 002EC744 C2080046 */  mul.s      $f3, $f1, $f0
     /* 1EC8C8 002EC748 8040043C */  lui        $a0, (0x40800000 >> 16)
     /* 1EC8CC 002EC74C 0040033C */  lui        $v1, (0x40000000 >> 16)
-    /* 1EC8D0 002EC750 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
+    /* 1EC8D0 002EC750 5CBB828F */  lw         $v0, %gp_rel(MoonSize__8CCoronas)($gp)
     /* 1EC8D4 002EC754 00108444 */  mtc1       $a0, $f2
     /* 1EC8D8 002EC758 6C01A0C7 */  lwc1       $f0, 0x16C($sp)
     /* 1EC8DC 002EC75C 80100346 */  add.s      $f2, $f2, $f3
@@ -347,7 +347,7 @@ glabel func_002EC330
     /* 1EC9A0 002EC820 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 1EC9A4 002EC824 09F84000 */  jalr       $v0
     /* 1EC9A8 002EC828 02000524 */   addiu     $a1, $zero, 0x2
-    /* 1EC9AC 002EC82C 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
+    /* 1EC9AC 002EC82C 5CBB828F */  lw         $v0, %gp_rel(MoonSize__8CCoronas)($gp)
     /* 1EC9B0 002EC830 0040033C */  lui        $v1, (0x40000000 >> 16)
     /* 1EC9B4 002EC834 00088344 */  mtc1       $v1, $f1
     /* 1EC9B8 002EC838 04004004 */  bltz       $v0, .L002EC84C
@@ -369,7 +369,7 @@ glabel func_002EC330
     /* 1EC9F0 002EC870 0040043C */  lui        $a0, (0x40000000 >> 16)
     /* 1EC9F4 002EC874 CDCC4534 */  ori        $a1, $v0, (0x402CCCCD & 0xFFFF)
     /* 1EC9F8 002EC878 003F033C */  lui        $v1, (0x3F000000 >> 16)
-    /* 1EC9FC 002EC87C 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
+    /* 1EC9FC 002EC87C 5CBB828F */  lw         $v0, %gp_rel(MoonSize__8CCoronas)($gp)
     /* 1ECA00 002EC880 00108644 */  mtc1       $a2, $f2
     /* 1ECA04 002EC884 6C01A1C7 */  lwc1       $f1, 0x16C($sp)
     /* 1ECA08 002EC888 80100346 */  add.s      $f2, $f2, $f3
@@ -401,7 +401,7 @@ glabel func_002EC330
     /* 1ECA68 002EC8E8 333F023C */  lui        $v0, (0x3F333334 >> 16)
     /* 1ECA6C 002EC8EC 0040033C */  lui        $v1, (0x40000000 >> 16)
     /* 1ECA70 002EC8F0 34334434 */  ori        $a0, $v0, (0x3F333334 & 0xFFFF)
-    /* 1ECA74 002EC8F4 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
+    /* 1ECA74 002EC8F4 5CBB828F */  lw         $v0, %gp_rel(MoonSize__8CCoronas)($gp)
     /* 1ECA78 002EC8F8 00188544 */  mtc1       $a1, $f3
     /* 1ECA7C 002EC8FC 6801A2C7 */  lwc1       $f2, 0x168($sp)
     /* 1ECA80 002EC900 C0180446 */  add.s      $f3, $f3, $f4
@@ -428,7 +428,7 @@ glabel func_002EC330
     /* 1ECACC 002EC94C D93F023C */  lui        $v0, (0x3FD9999A >> 16)
     /* 1ECAD0 002EC950 0040033C */  lui        $v1, (0x40000000 >> 16)
     /* 1ECAD4 002EC954 9A994434 */  ori        $a0, $v0, (0x3FD9999A & 0xFFFF)
-    /* 1ECAD8 002EC958 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
+    /* 1ECAD8 002EC958 5CBB828F */  lw         $v0, %gp_rel(MoonSize__8CCoronas)($gp)
     /* 1ECADC 002EC95C 00188544 */  mtc1       $a1, $f3
     /* 1ECAE0 002EC960 00108444 */  mtc1       $a0, $f2
     /* 1ECAE4 002EC964 00000000 */  nop
@@ -502,7 +502,7 @@ glabel func_002EC330
     /* 1ECBEC 002ECA6C 01000424 */   addiu     $a0, $zero, 0x1
     /* 1ECBF0 002ECA70 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 1ECBF4 002ECA74 00088244 */  mtc1       $v0, $f1
-    /* 1ECBF8 002ECA78 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
+    /* 1ECBF8 002ECA78 5CBB828F */  lw         $v0, %gp_rel(MoonSize__8CCoronas)($gp)
     /* 1ECBFC 002ECA7C 04004004 */  bltz       $v0, .L002ECA90
     /* 1ECC00 002ECA80 F4008EC7 */   lwc1      $f14, %gp_rel(ms_fFarClipZ__5CDraw)($gp)
     /* 1ECC04 002ECA84 00008244 */  mtc1       $v0, $f0
@@ -520,7 +520,7 @@ glabel func_002EC330
     /* 1ECC2C 002ECAAC C2080046 */  mul.s      $f3, $f1, $f0
     /* 1ECC30 002ECAB0 8040043C */  lui        $a0, (0x40800000 >> 16)
     /* 1ECC34 002ECAB4 0040033C */  lui        $v1, (0x40000000 >> 16)
-    /* 1ECC38 002ECAB8 5CBB828F */  lw         $v0, %gp_rel(D_00666D4C)($gp)
+    /* 1ECC38 002ECAB8 5CBB828F */  lw         $v0, %gp_rel(MoonSize__8CCoronas)($gp)
     /* 1ECC3C 002ECABC 00108444 */  mtc1       $a0, $f2
     /* 1ECC40 002ECAC0 6C01A0C7 */  lwc1       $f0, 0x16C($sp)
     /* 1ECC44 002ECAC4 80100346 */  add.s      $f2, $f2, $f3
@@ -853,7 +853,7 @@ glabel func_002EC330
     /* 1ED114 002ECF94 2D30A000 */  daddu      $a2, $a1, $zero
     /* 1ED118 002ECF98 D4100F0C */  jal        func_003C4350
     /* 1ED11C 002ECF9C 2D38A000 */   daddu     $a3, $a1, $zero
-    /* 1ED120 002ECFA0 A4130F0C */  jal        func_003C4E90
+    /* 1ED120 002ECFA0 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 1ED124 002ECFA4 00000000 */   nop
   .L002ECFA8:
     /* 1ED128 002ECFA8 540C82C7 */  lwc1       $f2, %gp_rel(Foggyness__8CWeather)($gp)
@@ -1105,7 +1105,7 @@ glabel func_002EC330
     /* 1ED4A0 002ED320 0C00022A */  slti       $v0, $s0, 0xC
     /* 1ED4A4 002ED324 C2FF4014 */  bnez       $v0, .L002ED230
     /* 1ED4A8 002ED328 00000000 */   nop
-    /* 1ED4AC 002ED32C A4130F0C */  jal        func_003C4E90
+    /* 1ED4AC 002ED32C A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 1ED4B0 002ED330 00000000 */   nop
     /* 1ED4B4 002ED334 800C81C7 */  lwc1       $f1, %gp_rel(D_0066BE70)($gp)
     /* 1ED4B8 002ED338 00008044 */  mtc1       $zero, $f0
@@ -1279,7 +1279,7 @@ glabel func_002EC330
     /* 1ED718 002ED598 0600022A */  slti       $v0, $s0, 0x6
     /* 1ED71C 002ED59C 74FF4014 */  bnez       $v0, .L002ED370
     /* 1ED720 002ED5A0 00000000 */   nop
-    /* 1ED724 002ED5A4 A4130F0C */  jal        func_003C4E90
+    /* 1ED724 002ED5A4 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 1ED728 002ED5A8 00000000 */   nop
     /* 1ED72C 002ED5AC 00000000 */  nop
   .L002ED5B0:

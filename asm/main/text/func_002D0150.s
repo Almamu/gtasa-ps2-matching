@@ -585,7 +585,7 @@ glabel Render__10CSkidmarksFv
     /* 1D0B5C 002D09DC 2000C22A */  slti       $v0, $s6, 0x20
     /* 1D0B60 002D09E0 0FFE4014 */  bnez       $v0, .L002D0220
     /* 1D0B64 002D09E4 58019426 */   addiu     $s4, $s4, 0x158
-    /* 1D0B68 002D09E8 A4130F0C */  jal        func_003C4E90
+    /* 1D0B68 002D09E8 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 1D0B6C 002D09EC 00000000 */   nop
     /* 1D0B70 002D09F0 B000A28F */  lw         $v0, 0xB0($sp)
     /* 1D0B74 002D09F4 0C000424 */  addiu      $a0, $zero, 0xC

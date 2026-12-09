@@ -3770,12 +3770,12 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, in
                 switch (gGameState)
                 {
                 case GS_START_UP:
-                    CLoadingScreen::LoadSplashes(true, false);
+                    CLoadingScreen::LoadSplashes();  // PC's nvidia splash: the PS2's takes no id
                     CLoadingScreen::Init(true, true);
                     CLoadingScreen::DoPCTitleFadeIn();
                     CLoadingScreen::DoPCTitleFadeOut();
                     CLoadingScreen::Shutdown(false);
-                    CLoadingScreen::LoadSplashes(true, true);
+                    CLoadingScreen::LoadSplashes();  // PC's eax splash
                     CLoadingScreen::Init(true, true);
                     CLoadingScreen::DoPCTitleFadeIn();
                     CLoadingScreen::DoPCTitleFadeOut();

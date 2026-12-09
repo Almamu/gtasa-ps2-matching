@@ -864,7 +864,7 @@ glabel func_003A7F90
     /* 2A8D78 003A8BF8 08000624 */   addiu     $a2, $zero, 0x8
     /* 2A8D7C 003A8BFC 6A00043C */  lui        $a0, %hi(TheText)
     /* 2A8D80 003A8C00 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 2A8D84 003A8C04 FC39060C */  jal        func_0018E7F0
+    /* 2A8D84 003A8C04 FC39060C */  jal        LoadMissionText__5CTextFPc
     /* 2A8D88 003A8C08 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 2A8D8C 003A8C0C 86020010 */  b          .L003A9628
     /* 2A8D90 003A8C10 2D100000 */   daddu     $v0, $zero, $zero

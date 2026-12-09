@@ -180,7 +180,7 @@ glabel func_00243370
     /* 143774 002435F4 00000000 */   nop
     /* 143778 002435F8 7CEC120C */  jal        func_004BB1F0
     /* 14377C 002435FC 00000000 */   nop
-    /* 143780 00243600 5037140C */  jal        func_0050DD40
+    /* 143780 00243600 5037140C */  jal        Update__17CStuntJumpManagerFv
     /* 143784 00243604 00000000 */   nop
     /* 143788 00243608 58E5120C */  jal        func_004B9560
     /* 14378C 0024360C 00000000 */   nop
@@ -209,13 +209,13 @@ glabel func_00243370
     /* 1437E0 00243660 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1437E4 00243664 801A0C0C */  jal        func_00306A00
     /* 1437E8 00243668 00000000 */   nop
-    /* 1437EC 0024366C 40810A0C */  jal        func_002A0500
+    /* 1437EC 0024366C 40810A0C */  jal        Update__10CGameLogicFv
     /* 1437F0 00243670 00000000 */   nop
     /* 1437F4 00243674 3479140C */  jal        func_0051E4D0
     /* 1437F8 00243678 00000000 */   nop
     /* 1437FC 0024367C D85A130C */  jal        Update__14CConversationsFv
     /* 143800 00243680 00000000 */   nop
-    /* 143804 00243684 705F130C */  jal        func_004D7DC0
+    /* 143804 00243684 705F130C */  jal        Update__25CPedToPlayerConversationsFv
     /* 143808 00243688 00000000 */   nop
     /* 14380C 0024368C 188A0C0C */  jal        func_00322860
     /* 143810 00243690 00000000 */   nop
@@ -247,7 +247,7 @@ glabel func_00243370
     /* 143870 002436F0 00000000 */   nop
     /* 143874 002436F4 00000000 */  nop
   .L002436F8:
-    /* 143878 002436F8 CCC7070C */  jal        func_001F1F30
+    /* 143878 002436F8 CCC7070C */  jal        GenerateRoadBlocks__11CRoadBlocksFv
     /* 14387C 002436FC 00000000 */   nop
     /* 143880 00243700 6416070C */  jal        RemoveDistantCars__8CCarCtrlFv
     /* 143884 00243704 00000000 */   nop

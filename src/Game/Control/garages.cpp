@@ -379,7 +379,7 @@ void CGarages::ChangeGarageType(Int16 NumGarage, UInt8 NewType, UInt32 ModelInde
 
     pGarage->Type = NewType;
 
-    switch (NewType)
+    switch (pGarage->Type)  // read back on the PS2 (0x2E3E3C)
     {
     case CGarage::GARAGE_BOMBSHOP1:
     case CGarage::GARAGE_BOMBSHOP2:

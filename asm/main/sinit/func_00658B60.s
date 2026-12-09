@@ -73,10 +73,10 @@ glabel func_00658B60
     /* 558DCC 00658C4C 44000724 */  addiu      $a3, $zero, 0x44
     /* 558DD0 00658C50 1859150C */  jal        __construct_array
     /* 558DD4 00658C54 60000824 */   addiu     $t0, $zero, 0x60
-    /* 558DD8 00658C58 7000043C */  lui        $a0, %hi(D_006FAEE0)
+    /* 558DD8 00658C58 7000043C */  lui        $a0, %hi(IntroRectangles__11CTheScripts)
     /* 558DDC 00658C5C 2000053C */  lui        $a1, %hi(func_001FFC50)
     /* 558DE0 00658C60 2000063C */  lui        $a2, %hi(func_001FFC00)
-    /* 558DE4 00658C64 E0AE8424 */  addiu      $a0, $a0, %lo(D_006FAEE0)
+    /* 558DE4 00658C64 E0AE8424 */  addiu      $a0, $a0, %lo(IntroRectangles__11CTheScripts)
     /* 558DE8 00658C68 50FCA524 */  addiu      $a1, $a1, %lo(func_001FFC50)
     /* 558DEC 00658C6C 00FCC624 */  addiu      $a2, $a2, %lo(func_001FFC00)
     /* 558DF0 00658C70 3C000724 */  addiu      $a3, $zero, 0x3C

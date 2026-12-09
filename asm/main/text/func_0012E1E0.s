@@ -1617,7 +1617,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2FA3C 0012F8BC 8401ADC7 */  lwc1       $f13, 0x184($sp)
     /* 2FA40 0012F8C0 2C010524 */  addiu      $a1, $zero, 0x12C
     /* 2FA44 0012F8C4 8801AEC7 */  lwc1       $f14, 0x188($sp)
-    /* 2FA48 0012F8C8 301E090C */  jal        func_002478C0
+    /* 2FA48 0012F8C8 301E090C */  jal        StartShake_Distance__4CPadFsUcfff
     /* 2FA4C 0012F8CC 80000624 */   addiu     $a2, $zero, 0x80
     /* 2FA50 0012F8D0 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 2FA54 0012F8D4 00000000 */   nop
@@ -1630,7 +1630,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2FA70 0012F8F0 8401ADC7 */  lwc1       $f13, 0x184($sp)
     /* 2FA74 0012F8F4 2C010524 */  addiu      $a1, $zero, 0x12C
     /* 2FA78 0012F8F8 8801AEC7 */  lwc1       $f14, 0x188($sp)
-    /* 2FA7C 0012F8FC 301E090C */  jal        func_002478C0
+    /* 2FA7C 0012F8FC 301E090C */  jal        StartShake_Distance__4CPadFsUcfff
     /* 2FA80 0012F900 80000624 */   addiu     $a2, $zero, 0x80
     /* 2FA84 0012F904 00000000 */  nop
   .L0012F908:

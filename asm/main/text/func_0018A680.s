@@ -288,7 +288,7 @@ glabel func_0018A680
     /* 8AC18 0018AA98 04007326 */   addiu     $s3, $s3, 0x4
     /* 8AC1C 0018AA9C 00000000 */  nop
   .L0018AAA0:
-    /* 8AC20 0018AAA0 A4130F0C */  jal        func_003C4E90
+    /* 8AC20 0018AAA0 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 8AC24 0018AAA4 00000000 */   nop
     /* 8AC28 0018AAA8 144B140C */  jal        ImmediateModeRenderStatesReStore__12CPostEffectsFv
     /* 8AC2C 0018AAAC 00000000 */   nop

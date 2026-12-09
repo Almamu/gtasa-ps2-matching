@@ -185,7 +185,7 @@ glabel Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 33EDC 00133D5C 2D382002 */   daddu     $a3, $s1, $zero
     /* 33EE0 00133D60 2D208002 */  daddu      $a0, $s4, $zero
     /* 33EE4 00133D64 2D286002 */  daddu      $a1, $s3, $zero
-    /* 33EE8 00133D68 C8E4040C */  jal        func_00139320
+    /* 33EE8 00133D68 C8E4040C */  jal        FireSniper__7CWeaponFP4CPedP7CEntityP7CVector
     /* 33EEC 00133D6C 2D304002 */   daddu     $a2, $s2, $zero
     /* 33EF0 00133D70 09010010 */  b          .L00134198
     /* 33EF4 00133D74 FF005030 */   andi      $s0, $v0, 0xFF
@@ -218,7 +218,7 @@ glabel Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 33F54 00133DD4 06006214 */  bne        $v1, $v0, .L00133DF0
     /* 33F58 00133DD8 00000000 */   nop
   .L00133DDC:
-    /* 33F5C 00133DDC 94E7040C */  jal        func_00139E50
+    /* 33F5C 00133DDC 94E7040C */  jal        FireM16_1stPerson__7CWeaponFP4CPed
     /* 33F60 00133DE0 2D286002 */   daddu     $a1, $s3, $zero
     /* 33F64 00133DE4 FF005030 */  andi       $s0, $v0, 0xFF
     /* 33F68 00133DE8 EB000010 */  b          .L00134198
@@ -477,7 +477,7 @@ glabel Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
   jlabel .L00134184
     /* 34304 00134184 2D30A002 */  daddu      $a2, $s5, $zero
     /* 34308 00134188 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3430C 0013418C F4E5040C */  jal        func_001397D0
+    /* 3430C 0013418C F4E5040C */  jal        TakePhotograph__7CWeaponFP7CEntityP7CVector
     /* 34310 00134190 2D286002 */   daddu     $a1, $s3, $zero
     /* 34314 00134194 FF005030 */  andi       $s0, $v0, 0xFF
   jlabel .L00134198

@@ -1016,7 +1016,7 @@ glabel RenderFogEffect__12CPointLightsFv
     /* 1A541C 002A529C 2A104202 */  slt        $v0, $s2, $v0
     /* 1A5420 002A52A0 8DFC4014 */  bnez       $v0, .L002A44D8
     /* 1A5424 002A52A4 00000000 */   nop
-    /* 1A5428 002A52A8 A4130F0C */  jal        func_003C4E90
+    /* 1A5428 002A52A8 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 1A542C 002A52AC 00000000 */   nop
   .L002A52B0:
     /* 1A5430 002A52B0 7000BFDF */  ld         $ra, 0x70($sp)

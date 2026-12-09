@@ -1363,9 +1363,9 @@ glabel func_005238D0
     /* 424D88 00524C08 03004010 */  beqz       $v0, .L00524C18
     /* 424D8C 00524C0C 01000224 */   addiu     $v0, $zero, 0x1
     /* 424D90 00524C10 03000010 */  b          .L00524C20
-    /* 424D94 00524C14 A8BB82A3 */   sb        $v0, %gp_rel(D_00666D98)($gp)
+    /* 424D94 00524C14 A8BB82A3 */   sb        $v0, %gp_rel(bPenaltyForDeathApplies__10CGameLogic)($gp)
   .L00524C18:
-    /* 424D98 00524C18 A8BB80A3 */  sb         $zero, %gp_rel(D_00666D98)($gp)
+    /* 424D98 00524C18 A8BB80A3 */  sb         $zero, %gp_rel(bPenaltyForDeathApplies__10CGameLogic)($gp)
     /* 424D9C 00524C1C 00000000 */  nop
   .L00524C20:
     /* 424DA0 00524C20 EB020010 */  b          .L005257D0
@@ -1378,9 +1378,9 @@ glabel func_005238D0
     /* 424DB8 00524C38 03004010 */  beqz       $v0, .L00524C48
     /* 424DBC 00524C3C 01000224 */   addiu     $v0, $zero, 0x1
     /* 424DC0 00524C40 03000010 */  b          .L00524C50
-    /* 424DC4 00524C44 ACBB82A3 */   sb        $v0, %gp_rel(D_00666D9C)($gp)
+    /* 424DC4 00524C44 ACBB82A3 */   sb        $v0, %gp_rel(bPenaltyForArrestApplies__10CGameLogic)($gp)
   .L00524C48:
-    /* 424DC8 00524C48 ACBB80A3 */  sb         $zero, %gp_rel(D_00666D9C)($gp)
+    /* 424DC8 00524C48 ACBB80A3 */  sb         $zero, %gp_rel(bPenaltyForArrestApplies__10CGameLogic)($gp)
     /* 424DCC 00524C4C 00000000 */  nop
   .L00524C50:
     /* 424DD0 00524C50 DF020010 */  b          .L005257D0
@@ -1478,7 +1478,7 @@ glabel func_005238D0
     /* 424F30 00524DB0 87020010 */  b          .L005257D0
     /* 424F34 00524DB4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00524DB8
-    /* 424F38 00524DB8 F8240C0C */  jal        func_003093E0
+    /* 424F38 00524DB8 F8240C0C */  jal        ObjectInAngledAreaCheckCommand__14CRunningScriptFi
     /* 424F3C 00524DBC 00000000 */   nop
     /* 424F40 00524DC0 83020010 */  b          .L005257D0
     /* 424F44 00524DC4 2D100000 */   daddu     $v0, $zero, $zero

@@ -34,7 +34,7 @@ glabel func_00898010
     /* A6E0 00898060 F9FF4014 */  bnez       $v0, .L00898048
     /* A6E4 00898064 08001026 */   addiu     $s0, $s0, 0x8
   .L00898068:
-    /* A6E8 00898068 D4148427 */  addiu      $a0, $gp, %gp_rel(D_0066C6C4)
+    /* A6E8 00898068 D4148427 */  addiu      $a0, $gp, %gp_rel(ms_numBuyableItems__9CShopping)
     /* A6EC 0089806C 2039220C */  jal        func_0088E480
     /* A6F0 00898070 04000524 */   addiu     $a1, $zero, 0x4
     /* A6F4 00898074 D414858F */  lw         $a1, 0x14D4($gp) /* Failed to symbolize address 0x0066C6C4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

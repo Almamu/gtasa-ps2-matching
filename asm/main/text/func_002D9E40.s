@@ -2316,11 +2316,11 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DC05C 002DBEDC 608F090C */  jal        FindPlayerCoors__Fi
     /* 1DC060 002DBEE0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1DC064 002DBEE4 E000A2C7 */  lwc1       $f2, 0xE0($sp)
-    /* 1DC068 002DBEE8 7C00013C */  lui        $at, %hi(D_007C19A0)
+    /* 1DC068 002DBEE8 7C00013C */  lui        $at, %hi(vec2PlayerStartLocation__10CGameLogic)
     /* 1DC06C 002DBEEC E400A1C7 */  lwc1       $f1, 0xE4($sp)
     /* 1DC070 002DBEF0 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1DC074 002DBEF4 E800A0C7 */  lwc1       $f0, 0xE8($sp)
-    /* 1DC078 002DBEF8 A01922E4 */  swc1       $f2, %lo(D_007C19A0)($at)
+    /* 1DC078 002DBEF8 A01922E4 */  swc1       $f2, %lo(vec2PlayerStartLocation__10CGameLogic)($at)
     /* 1DC07C 002DBEFC 7C00013C */  lui        $at, %hi(D_007C19A4)
     /* 1DC080 002DBF00 A41921E4 */  swc1       $f1, %lo(D_007C19A4)($at)
     /* 1DC084 002DBF04 7C00013C */  lui        $at, %hi(D_007C19A8)
@@ -2341,7 +2341,7 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DC0BC 002DBF3C 00000000 */  nop
   .L002DBF40:
     /* 1DC0C0 002DBF40 15000010 */  b          .L002DBF98
-    /* 1DC0C4 002DBF44 E00A80E7 */   swc1      $f0, %gp_rel(D_0066BCD0)($gp)
+    /* 1DC0C4 002DBF44 E00A80E7 */   swc1      $f0, %gp_rel(f2PlayerStartHeading__10CGameLogic)($gp)
   .L002DBF48:
     /* 1DC0C8 002DBF48 1D008492 */  lbu        $a0, 0x1D($s4)
     /* 1DC0CC 002DBF4C 7C170400 */  dsll32     $v0, $a0, 29

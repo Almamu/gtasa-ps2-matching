@@ -1493,12 +1493,14 @@ Bool8 CAEPedSpeechAudioEntity::RequestPedConversation(CPed *pPed1, CPed *pPed2)
     if (pPed2->m_PedSpeechAudioEntity.IsSpeechDisabled())
         return false;
 
-    // the PS2's tests the peds against the conversation's first (0x56063C-0x560660)
+    // the PS2's tests the peds against the conversation's first (0x56063C-0x560660), every test leading to the one
+    // return (0x560668): what they decide is left unused
     if (s_bPedConversationHappening)
     {
+        Bool8 bInConversation = false;
         if (pPed1 == s_pConversationPed1 || pPed2 == s_pConversationPed1 || pPed1 == s_pConversationPed2 ||
             pPed2 == s_pConversationPed2)
-            return false;
+            bInConversation = true;
         return false;
     }
 

@@ -70,7 +70,7 @@ class CLoadingScreen
     static float m_timeSinceLastScreen;
 public:
     static bool IsActive() { return m_bActive; }
-    static void LoadSplashes(bool8 use_splash_id, uint8 id);
+    static void LoadSplashes();  // the PS2's has no splash id (0x592648 passes none)
     static void Init(bool bLegalScreen, bool dont_reload);
     static void Shutdown(bool bForce);
     static void Pause();

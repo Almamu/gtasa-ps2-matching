@@ -70,7 +70,7 @@ glabel func_0088E530
     /* C90 0088E610 2D804000 */  daddu      $s0, $v0, $zero
     /* C94 0088E614 8A00053C */  lui        $a1, %hi(D_008A1C80)
     /* C98 0088E618 801CA524 */  addiu      $a1, $a1, %lo(D_008A1C80)
-    /* C9C 0088E61C 20040C0C */  jal        func_00301080
+    /* C9C 0088E61C 20040C0C */  jal        LoadTxd__9CTxdStoreFiPCc
     /* CA0 0088E620 2D200002 */   daddu     $a0, $s0, $zero
     /* CA4 0088E624 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* CA8 0088E628 2D200002 */   daddu     $a0, $s0, $zero

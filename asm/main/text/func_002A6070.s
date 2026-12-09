@@ -476,7 +476,7 @@ glabel RenderFontBuffer__5CFontFv
     /* 1A68B8 002A6738 CDFE4014 */  bnez       $v0, .L002A6270
     /* 1A68BC 002A673C 00000000 */   nop
   .L002A6740:
-    /* 1A68C0 002A6740 A4130F0C */  jal        func_003C4E90
+    /* 1A68C0 002A6740 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 1A68C4 002A6744 00000000 */   nop
     /* 1A68C8 002A6748 7C00033C */  lui        $v1, %hi(D_007C2670)
     /* 1A68CC 002A674C 70266324 */  addiu      $v1, $v1, %lo(D_007C2670)

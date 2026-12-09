@@ -1663,7 +1663,7 @@ glabel func_003CA8B0
     /* 2CC230 003CC0B0 D000A28F */  lw         $v0, 0xD0($sp)
     /* 2CC234 003CC0B4 0A005510 */  beq        $v0, $s5, .L003CC0E0
     /* 2CC238 003CC0B8 00000000 */   nop
-    /* 2CC23C 003CC0BC A4130F0C */  jal        func_003C4E90
+    /* 2CC23C 003CC0BC A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 2CC240 003CC0C0 00000000 */   nop
     /* 2CC244 003CC0C4 B000A28F */  lw         $v0, 0xB0($sp)
     /* 2CC248 003CC0C8 01000424 */  addiu      $a0, $zero, 0x1
@@ -1784,7 +1784,7 @@ glabel func_003CA8B0
     /* 2CC400 003CC280 00000000 */   nop
     /* 2CC404 003CC284 00000000 */  nop
   .L003CC288:
-    /* 2CC408 003CC288 A4130F0C */  jal        func_003C4E90
+    /* 2CC408 003CC288 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 2CC40C 003CC28C 00000000 */   nop
   .L003CC290:
     /* 2CC410 003CC290 A000BFDF */  ld         $ra, 0xA0($sp)

@@ -80,7 +80,7 @@ glabel func_00592530
     /* 4927BC 0059263C 4803040C */  jal        LockScratchPad__10CMemoryMgrFv
     /* 4927C0 00592640 40D220A0 */   sb        $zero, %lo(D_0088D240)($at)
     /* 4927C4 00592644 B81980A3 */  sb         $zero, %gp_rel(D_0066CBA8)($gp)
-    /* 4927C8 00592648 084B160C */  jal        func_00592C20
+    /* 4927C8 00592648 084B160C */  jal        LoadSplashes__14CLoadingScreenFv
     /* 4927CC 0059264C C01980A3 */   sb        $zero, %gp_rel(D_0066CBB0)($gp)
     /* 4927D0 00592650 07002012 */  beqz       $s1, .L00592670
     /* 4927D4 00592654 FFFF0224 */   addiu     $v0, $zero, -0x1

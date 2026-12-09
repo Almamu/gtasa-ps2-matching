@@ -503,11 +503,11 @@ glabel func_001F8AD0
     /* F93B8 001F9238 400084AE */  sw         $a0, 0x40($s4)
     /* F93BC 001F923C AEFF6014 */  bnez       $v1, .L001F90F8
     /* F93C0 001F9240 44009426 */   addiu     $s4, $s4, 0x44
-    /* F93C4 001F9244 7000143C */  lui        $s4, %hi(D_006FAEE0)
+    /* F93C4 001F9244 7000143C */  lui        $s4, %hi(IntroRectangles__11CTheScripts)
     /* F93C8 001F9248 300480A7 */  sh         $zero, %gp_rel(D_0066B620)($gp)
     /* F93CC 001F924C 2D800000 */  daddu      $s0, $zero, $zero
     /* F93D0 001F9250 340480A3 */  sb         $zero, %gp_rel(D_0066B624)($gp)
-    /* F93D4 001F9254 E0AE9426 */  addiu      $s4, $s4, %lo(D_006FAEE0)
+    /* F93D4 001F9254 E0AE9426 */  addiu      $s4, $s4, %lo(IntroRectangles__11CTheScripts)
     /* F93D8 001F9258 380480A3 */  sb         $zero, %gp_rel(bUseMessageFormatting__11CTheScripts)($gp)
     /* F93DC 001F925C A100B327 */  addiu      $s3, $sp, 0xA1
     /* F93E0 001F9260 3C0480A7 */  sh         $zero, %gp_rel(MessageCentre__11CTheScripts)($gp)

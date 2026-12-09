@@ -114,12 +114,8 @@ void RenderEnd()
 
 void RotateVecIntoVec(RwV3d *vecRes, RwV3d *vec, RwV3d *vecAlign)
 {
-    RwV3d vecTest;
+    RwV3d vecTest = {0.4243f, 0.5657f, 0.7071f};  // copied from a constant on the PS2 (0x3CA3AC)
     RwV3d vecOrth1, vecOrth2;
-
-    vecTest.x = 0.4243f;
-    vecTest.y = 0.5657f;
-    vecTest.z = 0.7071f;
 
     RwV3dCrossProduct(&vecOrth1, vecAlign, &vecTest);
     RwV3dNormalize(&vecOrth1, &vecOrth1);
@@ -144,8 +140,7 @@ void RotateVecIntoVec(RwV3d *vecRes, RwV3d *vec, RwV3d *vecAlign)
     pMat->pos.y = 0.0f;
     pMat->pos.z = 0.0f;
 
-    RwMatrixUpdate(pMat);
-
+    // no RwMatrixUpdate on the PS2 (0x3CA49C)
     RwV3dTransformVectors(vecRes, vec, 1, pMat);
 
 }

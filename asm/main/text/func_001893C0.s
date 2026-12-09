@@ -431,7 +431,7 @@ glabel func_001893C0
     /* 89B68 001899E8 00000000 */   nop
     /* 89B6C 001899EC 00000000 */  nop
   .L001899F0:
-    /* 89B70 001899F0 A4130F0C */  jal        func_003C4E90
+    /* 89B70 001899F0 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 89B74 001899F4 00000000 */   nop
     /* 89B78 001899F8 5000BFDF */  ld         $ra, 0x50($sp)
     /* 89B7C 001899FC 1400B5C7 */  lwc1       $f21, 0x14($sp)

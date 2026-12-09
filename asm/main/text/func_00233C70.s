@@ -40,7 +40,7 @@ glabel func_00233C70
     /* 133E54 00233CD4 04004010 */  beqz       $v0, .L00233CE8
     /* 133E58 00233CD8 6A00043C */   lui       $a0, %hi(TheText)
     /* 133E5C 00233CDC 2800A527 */  addiu      $a1, $sp, 0x28
-    /* 133E60 00233CE0 FC39060C */  jal        func_0018E7F0
+    /* 133E60 00233CE0 FC39060C */  jal        LoadMissionText__5CTextFPc
     /* 133E64 00233CE4 90F38424 */   addiu     $a0, $a0, %lo(TheText)
   .L00233CE8:
     /* 133E68 00233CE8 50ED090C */  jal        Update__6CTimerFv

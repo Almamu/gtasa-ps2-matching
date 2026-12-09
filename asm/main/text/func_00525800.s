@@ -1105,7 +1105,7 @@ glabel func_00525800
     /* 426918 00526798 01000524 */   addiu     $a1, $zero, 0x1
     /* 42691C 0052679C 44049197 */  lhu        $s1, %gp_rel(D_0066B634)($gp)
     /* 426920 005267A0 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 426924 005267A4 70000E3C */  lui        $t6, %hi(D_006FAEE0)
+    /* 426924 005267A4 70000E3C */  lui        $t6, %hi(IntroRectangles__11CTheScripts)
     /* 426928 005267A8 70000C3C */  lui        $t4, %hi(D_006FAEE6)
     /* 42692C 005267AC 70000B3C */  lui        $t3, %hi(D_006FAEE8)
     /* 426930 005267B0 70000A3C */  lui        $t2, %hi(D_006FAEEC)
@@ -1113,7 +1113,7 @@ glabel func_00525800
     /* 426938 005267B8 7000033C */  lui        $v1, %hi(D_006FAEF4)
     /* 42693C 005267BC B0E0308C */  lw         $s0, %lo(ScriptParams)($at)
     /* 426940 005267C0 7000023C */  lui        $v0, %hi(D_006FAEF8)
-    /* 426944 005267C4 E0AECE25 */  addiu      $t6, $t6, %lo(D_006FAEE0)
+    /* 426944 005267C4 E0AECE25 */  addiu      $t6, $t6, %lo(IntroRectangles__11CTheScripts)
     /* 426948 005267C8 02000F24 */  addiu      $t7, $zero, 0x2
     /* 42694C 005267CC 00411100 */  sll        $t0, $s1, 4
     /* 426950 005267D0 E6AE8C25 */  addiu      $t4, $t4, %lo(D_006FAEE6)
@@ -1146,9 +1146,9 @@ glabel func_00525800
     /* 4269BC 0052683C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 4269C0 00526840 000040AC */   sw        $zero, 0x0($v0)
     /* 4269C4 00526844 44048697 */  lhu        $a2, %gp_rel(D_0066B634)($gp)
-    /* 4269C8 00526848 7000043C */  lui        $a0, %hi(D_006FAEE0)
+    /* 4269C8 00526848 7000043C */  lui        $a0, %hi(IntroRectangles__11CTheScripts)
     /* 4269CC 0052684C 2001A293 */  lbu        $v0, 0x120($sp)
-    /* 4269D0 00526850 E0AE8424 */  addiu      $a0, $a0, %lo(D_006FAEE0)
+    /* 4269D0 00526850 E0AE8424 */  addiu      $a0, $a0, %lo(IntroRectangles__11CTheScripts)
     /* 4269D4 00526854 9000A527 */  addiu      $a1, $sp, 0x90
     /* 4269D8 00526858 00190600 */  sll        $v1, $a2, 4
     /* 4269DC 0052685C 23186600 */  subu       $v1, $v1, $a2

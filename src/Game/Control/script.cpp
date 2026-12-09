@@ -54,6 +54,7 @@
 #include "../Renderer/PostEffects.h"
 #include "../Renderer/specialfx.h"
 #include "../Renderer/sprite2d.h"
+#include "../Renderer/Sprite.h"
 #include "../Renderer/Streaming.h"
 #include "../Renderer/weather.h"
 #include "../Renderer/zonecull.h"
@@ -1368,8 +1369,9 @@ void CTheScripts::DrawScriptSpritesAndRectangles(Bool8 bBeforeFade)
                 break;
 
             case WINDOW_SPRITE_WITH_ROTATION:
-                CentreX = (IntroRectangles[loop].ScriptRectMinX + IntroRectangles[loop].ScriptRectMaxX) * 0.5f;
-                CentreY = (IntroRectangles[loop].ScriptRectMinY + IntroRectangles[loop].ScriptRectMaxY) * 0.5f;
+                // halved by a division on the PS2 (0x1F89C4)
+                CentreX = (IntroRectangles[loop].ScriptRectMinX + IntroRectangles[loop].ScriptRectMaxX) / 2.0f;
+                CentreY = (IntroRectangles[loop].ScriptRectMinY + IntroRectangles[loop].ScriptRectMaxY) / 2.0f;
                 Width = CentreX - IntroRectangles[loop].ScriptRectMinX;
                 Height = CentreY - IntroRectangles[loop].ScriptRectMinY;
 
@@ -1408,6 +1410,9 @@ void CTheScripts::DrawScriptSpritesAndRectangles(Bool8 bBeforeFade)
             }
         }
     }
+    // the PS2 flushes its sprite buffer after the sprites drawn before the fade (0x1F8A74)
+    if (bBeforeFade)
+        FlushPS2SpriteBuffer();
 }
 
 void CTheScripts::WipeLocalVariableMemoryForMissionScript()

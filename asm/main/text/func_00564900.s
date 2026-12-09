@@ -236,7 +236,7 @@ glabel Service__20CAERadioTrackManagerFi
     /* 464DA8 00564C28 F0000282 */  lb         $v0, 0xF0($s0)
     /* 464DAC 00564C2C EF0002A2 */  sb         $v0, 0xEF($s0)
   .L00564C30:
-    /* 464DB0 00564C30 48A7150C */  jal        func_00569D20
+    /* 464DB0 00564C30 48A7150C */  jal        CheckForPause__20CAERadioTrackManagerFv
     /* 464DB4 00564C34 2D200002 */   daddu     $a0, $s0, $zero
     /* 464DB8 00564C38 AC98150C */  jal        func_005662B0
     /* 464DBC 00564C3C 2D200002 */   daddu     $a0, $s0, $zero

@@ -930,7 +930,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C1544 001C13C4 D80363A2 */  sb         $v1, 0x3D8($s3)
   .L001C13C8:
     /* C1548 001C13C8 02000224 */  addiu      $v0, $zero, 0x2
-    /* C154C 001C13CC A4F6060C */  jal        func_001BDA90
+    /* C154C 001C13CC A4F6060C */  jal        FindPoliceBoatMissionForWantedLevel__6CCarAIFv
     /* C1550 001C13D0 C10362A2 */   sb        $v0, 0x3C1($s3)
     /* C1554 001C13D4 C20362A2 */  sb         $v0, 0x3C2($s3)
     /* C1558 001C13D8 01000364 */  daddiu     $v1, $zero, 0x1

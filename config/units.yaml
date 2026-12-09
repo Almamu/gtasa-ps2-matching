@@ -368,6 +368,7 @@ main:
   - GetItemIndex__9CShoppingFUi
   - GetKey__9CShoppingFPCci
   - GetNameTag__9CShoppingFUi
+  - GetNextSection__9CShoppingFi
   - GetPriceSectionFromName__9CShoppingFPCc
   - GetPrice__9CShoppingFUi
   - GetStatFromChangingStatIndex__Fi
@@ -377,6 +378,7 @@ main:
   - IsValidModForVehicle__FUiP8CVehicle
   - LoadPrices__9CShoppingFPCc
   - LoadShop__9CShoppingFPCc
+  - LoadStats__9CShoppingFv
   - RemoveLoadedPrices__9CShoppingFv
   - RemoveLoadedShop__9CShoppingFv
   - RemovePriceModifier__9CShoppingFUi
@@ -396,33 +398,47 @@ main:
     '@5269': 0x00668480
     '@5270': 0x00668488
     '@5271': 0x00626BA8
-    '@5427': 0x00626BE0
-    '@5428': 0x006684C4
-    '@5429': 0x006684C8
-    '@5430': 0x006684D0
-    '@5431': 0x006684D4
-    '@5432': 0x006684D8
-    '@5433': 0x006684DC
-    '@5434': 0x006684E0
-    '@5435': 0x006684E4
-    '@5436': 0x006684E8
-    '@5437': 0x006684EC
-    '@5438': 0x006684F0
-    '@5439': 0x006684F4
-    '@5440': 0x006684F8
-    '@5441': 0x006684FC
-    '@5500': 0x00668500
-    '@5501': 0x00626C00
-    '@5502': 0x00668508
-    '@5503': 0x00668510
-    '@5504': 0x00668518
-    '@5505': 0x00668520
-    '@5506': 0x00668528
-    '@5507': 0x00668530
-    '@5508': 0x00668538
-    '@5697': 0x0066853C
-    '@5698': 0x00668540
-    '@5959': 0x00651ED0
+    '@5326': 0x00626BC0
+    '@5327': 0x00668490
+    '@5328': 0x00668498
+    '@5329': 0x006684A0
+    '@5330': 0x006684A4
+    '@5331': 0x006684A8
+    '@5332': 0x006684AC
+    '@5333': 0x006684B0
+    '@5334': 0x006684B4
+    '@5335': 0x006684B8
+    '@5336': 0x006684BC
+    '@5337': 0x006684C0
+    '@5429': 0x00626BE0
+    '@5430': 0x006684C4
+    '@5431': 0x006684C8
+    '@5432': 0x006684D0
+    '@5433': 0x006684D4
+    '@5434': 0x006684D8
+    '@5435': 0x006684DC
+    '@5436': 0x006684E0
+    '@5437': 0x006684E4
+    '@5438': 0x006684E8
+    '@5439': 0x006684EC
+    '@5440': 0x006684F0
+    '@5441': 0x006684F4
+    '@5442': 0x006684F8
+    '@5443': 0x006684FC
+    '@5502': 0x00668500
+    '@5503': 0x00626C00
+    '@5504': 0x00668508
+    '@5505': 0x00668510
+    '@5506': 0x00668518
+    '@5507': 0x00668520
+    '@5508': 0x00668528
+    '@5509': 0x00668530
+    '@5510': 0x00668538
+    '@5699': 0x0066853C
+    '@5700': 0x00668540
+    '@5728': 0x00668548
+    '@5729': 0x00668550
+    '@5961': 0x00651ED0
     BuyCarMod__FUi: 0x004F2A20
     gClothesHaveBeenStored: 0x0066C6CC
     gComponentDamageState: 0x0085BB90
@@ -1871,6 +1887,7 @@ main:
   - PlayLoadedSound__27CAEPedlessSpeechAudioEntityFv
   - ReleasePedConversation__23CAEPedSpeechAudioEntityFv
   - ReleasePlayerConversation__23CAEPedSpeechAudioEntityFv
+  - RequestPedConversation__23CAEPedSpeechAudioEntityFP4CPedP4CPed
   - RequestPlayerConversation__23CAEPedSpeechAudioEntityFP4CPed
   - ReservePedConversationSpeechSlots__23CAEPedSpeechAudioEntityFv
   - Reset__23CAEPedSpeechAudioEntityFv
@@ -1910,12 +1927,12 @@ main:
     '@7851': 0x00646A08
     '@8027': 0x006559A0
     '@8047': 0x006559D0
-    '@8706': 0x00655900
-    '@8707': 0x006558E0
-    '@8973': 0x00655970
-    '@9875': 0x00655A00
-    fRollOffFactor$9769: 0x00668974
-    fVolume$9768: 0x00668978
+    '@8707': 0x00655900
+    '@8708': 0x006558E0
+    '@8974': 0x00655970
+    '@9876': 0x00655A00
+    fRollOffFactor$9770: 0x00668974
+    fVolume$9769: 0x00668978
 - src: src/Game/Audio/AEPoliceScannerAudioEntity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2014,6 +2031,7 @@ main:
   - GetRadioStationListenTimes__12CAudioEngineFv
   - HasRadioRetuneJustStarted__12CAudioEngineFv
   - InitialisePostLoading__12CAudioEngineFv
+  - IsAmbienceRadioActive__12CAudioEngineFv
   - IsAmbienceTrackActive__12CAudioEngineFv
   - IsCutsceneTrackActive__12CAudioEngineFv
   - IsLoadingTuneActive__12CAudioEngineFv
@@ -2363,6 +2381,7 @@ main:
   - Clone__15CTaskSimpleNoneCFv
   - Clone__22CTaskSimpleFinishBrainCFv
   - DoFadeScrewUpCheck__15CMissionCleanupFv
+  - DrawScriptSpritesAndRectangles__11CTheScriptsFUc
   - EmptyScriptFunction2__Fv
   - GetAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
   - GetCorrectPedModelIndexForEmergencyServiceType__14CRunningScriptFiPi
@@ -2401,15 +2420,16 @@ main:
   - __dt__15CTaskSimpleNoneFv
   - __dt__22CTaskSimpleFinishBrainFv
   constants:
-    '@13515': 0x0064C680
-    '@15473': 0x00665260
-    '@15899': 0x0064CB10
-    '@16112': 0x0064C600
-    '@16219': 0x0064C640
-    '@16692': 0x00665268
-    '@16753': 0x0064C7D0
-    '@17381': 0x00665298
-    '@17382': 0x0064C7F0
+    '@13516': 0x0064C680
+    '@15474': 0x00665260
+    '@15625': 0x0064C7B0
+    '@15902': 0x0064CB10
+    '@16115': 0x0064C600
+    '@16222': 0x0064C640
+    '@16695': 0x00665268
+    '@16756': 0x0064C7D0
+    '@17384': 0x00665298
+    '@17385': 0x0064C7F0
 - src: src/Game/Control/script10.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2481,12 +2501,14 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - CarInAreaCheckCommand__14CRunningScriptFi
+  - CharInAngledAreaCheckCommand__14CRunningScriptFi
   - CharInAreaCheckCommand__14CRunningScriptFi
   - CleanUpThisObject__11CTheScriptsFP7CObject
   - CleanUpThisPed__11CTheScriptsFP4CPed
   - CleanUpThisVehicle__11CTheScriptsFP8CVehicle
   - ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
   - DoDeatharrestCheck__14CRunningScriptFv
+  - FlameInAngledAreaCheckCommand__14CRunningScriptFi
   - GetPadState__14CRunningScriptFUsUs
   - HighlightImportantAngledArea__11CTheScriptsFUifffffffff
   - HighlightImportantArea__11CTheScriptsFUifffff
@@ -2498,6 +2520,7 @@ main:
   - LocateCharCommand__14CRunningScriptFi
   - LocateCharObjectCommand__14CRunningScriptFi
   - LocateObjectCommand__14CRunningScriptFi
+  - ObjectInAngledAreaCheckCommand__14CRunningScriptFi
   - ObjectInAreaCheckCommand__14CRunningScriptFi
   - RemoveThisPed__11CTheScriptsFP4CPed
   - UpdateCompareFlag__14CRunningScriptFUc
@@ -2507,6 +2530,9 @@ main:
     '@14641': 0x0064DCE0
     '@15008': 0x0064DD00
     '@15173': 0x0064DD20
+    '@15631': 0x0064DDA0
+    '@15632': 0x0064DD70
+    '@15633': 0x0064DD40
     '@GUARD@aTempColPoints$14098': 0x0066C1B8
     aTempColPoints$14098: 0x00822AD0
 - src: src/Game/Control/script9.cpp
@@ -6776,6 +6802,7 @@ main:
   - AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df
   - CanBeUsedFor2Player__7CWeaponF11eWeaponType
   - CanBeUsedFor2Player__7CWeaponFv
+  - DoDoomAiming__7CWeaponFP7CEntityP7CVectorP7CVector
   - DoDriveByAutoAiming__7CWeaponFP7CEntityP8CVehicleP7CVectorP7CVectorb
   - DoFixedMachineGuns__8CVehicleFv
   - DoTankDoomAiming__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVector
@@ -6784,9 +6811,12 @@ main:
   - FindNearestTargetEntityWithScreenCoors__7CWeaponFfff7CVectorPfPf
   - FireAreaEffect__7CWeaponFP7CEntityP7CVectorP7CEntityP7CVector
   - FireFixedMachineGuns__8CVehicleFv
+  - FireFromCar__7CWeaponFP8CVehiclebb
   - FireInstantHitFromCar2__7CWeaponF7CVector7CVectorP8CVehicleP7CEntity
   - FireInstantHitFromCar__7CWeaponFP8CVehiclebb
+  - FireM16_1stPerson__7CWeaponFP4CPed
   - FireOneInstantHitRound__FP7CVectorP7CVectori
+  - FireSniper__7CWeaponFP4CPedP7CEntityP7CVector
   - GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTypesi
   - HasWeaponAmmoToBeUsed__7CWeaponFv
   - InitialiseWeapons__7CWeaponFv
@@ -6799,47 +6829,59 @@ main:
   - SetUpPelletCol__7CWeaponFiP7CEntityP7CEntityR7CVectorR9CColPointR7CMatrix
   - Shutdown__7CWeaponFv
   - StopWeaponEffect__7CWeaponFv
+  - TakePhotograph__7CWeaponFP7CEntityP7CVector
   - TargetWeaponRangeMultiplier__7CWeaponFP7CEntityP7CEntity
   - UpdateWeapons__7CWeaponFv
   - __ct__7CWeaponF11eWeaponTypei
   constants:
     '@11940': 0x00663478
     '@11941': 0x00663474
-    '@13192': 0x006634BC
-    '@13287': 0x006634C4
-    '@15275': 0x00663510
-    '@16486': 0x006634CC
-    '@16487': 0x006634D0
-    '@17223': 0x00663770
-    '@17226': 0x00663778
-    '@17227': 0x0066377C
-    '@17228': 0x00663780
-    '@17229': 0x00663784
-    '@17230': 0x0066378C
-    '@19247': 0x0066376C
-    '@19848': 0x00663428
-    '@20084': 0x005F79E8
-    '@20085': 0x005F79F8
-    '@20086': 0x005F7A08
+    '@13193': 0x006634BC
+    '@13288': 0x006634C4
+    '@15276': 0x00663510
+    '@15662': 0x006634E4
+    '@15663': 0x006634E0
+    '@15664': 0x006634E8
+    '@16043': 0x005F79D8
+    '@16044': 0x00663514
+    '@16045': 0x00663518
+    '@16221': 0x006634F0
+    '@16222': 0x006634F4
+    '@16223': 0x006634EC
+    '@16542': 0x006634CC
+    '@16543': 0x006634D0
+    '@17279': 0x00663770
+    '@17282': 0x00663778
+    '@17283': 0x0066377C
+    '@17284': 0x00663780
+    '@17285': 0x00663784
+    '@17286': 0x0066378C
+    '@17678': 0x006634B4
+    '@19320': 0x0066376C
+    '@19921': 0x00663428
+    '@20157': 0x005F79E8
+    '@20158': 0x005F79F8
+    '@20159': 0x005F7A08
   shared:
     '@11938': 0x00663360
     '@11939': 0x006632C0
     '@11942': 0x00663364
     '@11943': 0x00663284
     '@11945': 0x00663320
-    '@13184': 0x00663788
-    '@13286': 0x006634C0
-    '@13288': 0x0066333C
-    '@13289': 0x006634C8
-    '@16488': 0x00663470
-    '@17224': 0x0066351C
-    '@17225': 0x00663774
-    '@19921': 0x006634F8
+    '@13185': 0x00663788
+    '@13187': 0x00663308
+    '@13287': 0x006634C0
+    '@13289': 0x0066333C
+    '@13290': 0x006634C8
+    '@16544': 0x00663470
+    '@17280': 0x0066351C
+    '@17281': 0x00663774
+    '@19994': 0x006634F8
   copies:
     FireFixedMachineGuns__8CVehicleFv:
-      '@13287': 0x00663768
+      '@13288': 0x00663768
     FireOneInstantHitRound__FP7CVectorP7CVectori:
-      '@13287': 0x00663768
+      '@13288': 0x00663768
   borrows:
     EvaluateTargetForHeatSeekingMissile__7CWeaponFP7CEntityR7CVectorR7CVectorfbP7CEntity:
       '@11942': 0x006634FC
@@ -6848,7 +6890,7 @@ main:
     FireInstantHitFromCar__7CWeaponFP8CVehiclebb:
       '@11942': 0x00663764
       '@11943': 0x006635FC
-      '@13286': 0x00663710
+      '@13287': 0x00663710
 - src: src/Game/Animation/CutsceneMgr.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6892,6 +6934,7 @@ main:
   - AddDJBanterIndexToHistory__20CAERadioTrackManagerFSci
   - AddIdentIndexToHistory__20CAERadioTrackManagerFSci
   - AddMusicTrackIndexToHistory__20CAERadioTrackManagerFScSc
+  - CheckForPause__20CAERadioTrackManagerFv
   - CheckForStationRetuneDuringPause__20CAERadioTrackManagerFv
   - CheckForStationRetune__20CAERadioTrackManagerFv
   - ChooseAdvertIndex__20CAERadioTrackManagerFSc
@@ -7176,6 +7219,7 @@ main:
   - AsAtomicModelInfoPtr__14CBaseModelInfoFv
   - CalcDistToGarageRectangleSquared__7CGarageFff
   - CameraShouldBeOutside__8CGaragesFv
+  - ChangeGarageType__8CGaragesFsUcUi
   - CloseHideOutGaragesBeforeSave__8CGaragesFv
   - CloseThisGarage__7CGarageFv
   - CountCarsInHideoutGarage__8CGaragesFUc
@@ -7243,6 +7287,7 @@ main:
   - ClearScriptRoadBlocks__11CRoadBlocksFv
   - ClearSpaceForRoadBlockObject__11CRoadBlocksF7CVector7CVector
   - GenerateRoadBlockPedsForCar__11CRoadBlocksFP8CVehiclei8ePedType
+  - GenerateRoadBlocks__11CRoadBlocksFv
   - GetHeightAboveRoad__11CAutomobileCFv
   - GetRoadBlockNodeInfo__11CRoadBlocksF12CNodeAddressRfR7CVector
   - Init__11CRoadBlocksFv
@@ -7261,6 +7306,7 @@ main:
   - InitialiseAllConnectLodObjects__11CTheScriptsFv
   - Initialise__16CStreamedScriptsFv
   - Initialise__22CScriptResourceManagerFv
+  - LoadStreamedScript__16CStreamedScriptsFP8RwStreami
   - PlayAnimScriptCommand__14CRunningScriptFi
   - ReInitialise__16CStreamedScriptsFv
   - RegisterScript__16CStreamedScriptsFPCc
@@ -7270,6 +7316,8 @@ main:
   - ScriptConnectLodsFunction__11CTheScriptsFii
   - StartNewStreamedScript__16CStreamedScriptsFi
   - UseSwitchJumpTable__11CTheScriptsFPi
+  constants:
+    '@14960': 0x00668588
 - src: src/Game/Control/script8.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -8792,7 +8840,6 @@ main:
     '@10251': 0x00663328
     '@10252': 0x0066332C
     '@11146': 0x00663AD8
-    '@11577': 0x00663848
     '@11578': 0x00663AC4
     '@11582': 0x00663B00
     '@11583': 0x006637F0
@@ -9088,6 +9135,7 @@ main:
     WellBufferMe__FfPfPfffb:
       '@10076:WellBufferMe__FfPfPfffb:44': 0x00663B10
   shared:
+    '@11577': 0x00663848
     '@11581': 0x006637E0
 - src: src/Game/Core/Entity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -9792,6 +9840,7 @@ main:
   - GetVolumeForDummyIdle__21CAEVehicleAudioEntityFff
   - GetVolumeForDummyRev__21CAEVehicleAudioEntityFff
   - Initialise__21CAEVehicleAudioEntityFP7CEntity
+  - JustFinishedAccelerationLoop__21CAEVehicleAudioEntityFv
   - JustGotInVehicleAsDriver__21CAEVehicleAudioEntityFv
   - JustGotOutOfVehicleAsDriver__21CAEVehicleAudioEntityFv
   - JustWreckedVehicle__21CAEVehicleAudioEntityFv
@@ -9850,7 +9899,7 @@ main:
   - VirtualChannelSoundAllocated__21CAEVehicleAudioEntityFsP8CAESound
   - __ct__21CAEVehicleAudioEntityFv
   constants:
-    '@12571': 0x006579C0
+    '@12567': 0x006579C0
     '@5910': 0x006577B0
     '@6537': 0x006578A0
     '@6538': 0x00657870
@@ -10034,6 +10083,7 @@ main:
     AE_STEAM_FREQ_RANGE: 0x0066CB14
     AE_STEAM_ROLL_OFF: 0x00668CD8
     AE_STEAM_VOL_RANGE: 0x0066CB10
+    AE_TIME_BEFORE_END_TO_STOP_ACC: 0x00668A84
     AE_TOWING_VOLUME_INCREASE: 0x00668A04
     AE_TRAIN_BRAKE_ROLL_OFF: 0x00668C38
     AE_TRAIN_DISTANT_ROLL_OFF: 0x00668C34
@@ -10066,11 +10116,11 @@ main:
     AE_WHEELSPIN_FREQ_RANGE: 0x0066CA90
     AE_WHEELSPIN_MIN_FREQ: 0x00668A78
     AE_Z_OVER_SPEED_FREQ_RANGE: 0x00668B00
-    BicycleTyreVol$12863: 0x006495A0
+    BicycleTyreVol$12859: 0x006495A0
     GearFreqAdj$8922: 0x006494D0
     HornPattern: 0x006579E0
     IdleFreqAdj$9100: 0x006494F0
-    RandomClangValues$12913: 0x006495D0
+    RandomClangValues$12909: 0x006495D0
     TailRotorID: 0x00668B0C
     bDriveSkidOn: 0x00668B48
     bNonDriveSkidOn: 0x00668B4C
@@ -10087,10 +10137,10 @@ main:
     fSkiddingFactor: 0x00668B50
     fSpinningFactor: 0x00668B54
     gVehicleAudioSettings: 0x00655AD0
-    s_VolumeSprintIncrease$12761: 0x0066CAD8
-    s_bFreeWheelLastFrame$12646: 0x0066CACC
-    s_bFreeWheelLastFrame$12759: 0x0066CAD0
-    s_fPrevCrankAngle$12760: 0x0066CAD4
+    s_VolumeSprintIncrease$12757: 0x0066CAD8
+    s_bFreeWheelLastFrame$12642: 0x0066CACC
+    s_bFreeWheelLastFrame$12755: 0x0066CAD0
+    s_fPrevCrankAngle$12756: 0x0066CAD4
 - src: src/Game/Control/script12.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -10162,6 +10212,7 @@ main:
   - Init__11FxEmitter_cFP10FxPrimBP_cP10FxSystem_c
   - IsFxInfoPresent__13FxEmitterBP_cFi
   - Reset__11FxEmitter_cFv
+  - RotateVecIntoVec__FP5RwV3dP5RwV3dP5RwV3d
   - UpdateParticle__13FxEmitterBP_cFfP14FxEmitterPrt_c
   - Update__11FxEmitter_cFff
   - Update__13FxEmitterBP_cFf
@@ -10170,6 +10221,8 @@ main:
   - __dt__13FxEmitterBP_cFv
   - __nw__13FxEmitterBP_cFUi
   - __nwa__14FxEmitterPrt_cFUi
+  constants:
+    '@1896': 0x00624B58
 - src: src/Game/Effects/fxPrim.cpp
   matched:
   - Enable__8FxPrim_cFUc
@@ -10538,6 +10591,7 @@ main:
   - AddPoliceCarOccupants__6CCarAIFP8CVehicleb
   - CarHasReasonToStop__6CCarAIFP8CVehicle
   - FindPoliceBikeMissionForWantedLevel__6CCarAIFv
+  - FindPoliceBoatMissionForWantedLevel__6CCarAIFv
   - FindPoliceCarMissionForWantedLevel__6CCarAIFv
   - FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle
   - GetCarToGoToCoorsAccurate__6CCarAIFP8CVehicleP7CVectorib
@@ -10553,8 +10607,9 @@ main:
   - TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
   constants:
     '@13277': 0x0064C120
-    '@13330': 0x0064C160
-    '@13344': 0x0064C180
+    '@13310': 0x0064C140
+    '@13332': 0x0064C160
+    '@13346': 0x0064C180
 - src: src/Game/Objects/HandObject.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -10612,6 +10667,7 @@ main:
   - GetNameOfLoadedMissionText__5CTextFPc
   - Get__5CTextFPCc
   - GxtCharToAsciiForSaveLoad__FPc
+  - LoadMissionText__5CTextFPc
   - Load__19CMissionTextOffsetsFUiiPUii
   - Load__5CTextFUc
   - TextCopy__FPcPCc
@@ -10629,6 +10685,16 @@ main:
     '@1925': 0x00665010
     '@1926': 0x00665018
     '@1927': 0x00665020
+    '@2219': 0x00665048
+    '@2220': 0x005F8D28
+    '@2221': 0x005F8D38
+    '@2222': 0x005F8D48
+    '@2223': 0x005F8D58
+    '@2224': 0x005F8D68
+    '@2225': 0x00665050
+    '@2226': 0x00665058
+    '@2227': 0x00665060
+    '@2228': 0x00665068
     '@2367': 0x0066506C
     '@2368': 0x00665070
     aStr$1733: 0x006A0200
@@ -10901,6 +10967,7 @@ main:
   - Init__8CCarCtrlFv
   - IsAnyoneParking__8CCarCtrlFv
   - IsCriminalEvent__6CEventCFv
+  - IsThisAnAppropriateNode__8CCarCtrlFP8CVehicle12CNodeAddress12CNodeAddress12CNodeAddressbb
   - IsThisVehicleInteresting__8CCarCtrlFP8CVehicle
   - JoinCarWithRoadAccordingToMission__8CCarCtrlFP8CVehicle
   - JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
@@ -10971,8 +11038,9 @@ main:
     '@11153': 0x0064C1A0
     '@14885': 0x00665240
     '@15904': 0x005F91F0
-    '@25745': 0x0064C200
-    '@27407': 0x0064C4B0
+    '@21873': 0x0064C1D0
+    '@25748': 0x0064C200
+    '@27410': 0x0064C4B0
 - src: src/Game/Control/conversations.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -10995,9 +11063,17 @@ main:
   - StartSettingUpConversation__14CConversationsFP4CPed
   - Update__14CConversationsFv
   - Update__19CConversationForPedFv
+  - Update__25CPedToPlayerConversationsFv
   constants:
     '@11830': 0x00668290
     '@11831': 0x00668294
+    '@13218': 0x00626830
+    '@13219': 0x00626850
+    '@13220': 0x00651DC0
+    '@13221': 0x00651D90
+    '@13222': 0x00651D60
+    RandomPed$12255: 0x0066C698
+    pLastVehicle$12254: 0x0066C694
 - src: src/Game/Control/gamelogic.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -11024,11 +11100,20 @@ main:
   - SortOutStreamingAndMemory__10CGameLogicFRC7CVectorf
   - StopPlayerMovingFromDirection__10CGameLogicFi7CVector
   - StorePedsWeapons__10CGameLogicFP4CPed
+  - UpdateSkip__10CGameLogicFv
+  - Update__10CGameLogicFv
   - __ct__7CWeaponFv
   - __dt__7CWeaponFv
   constants:
+    '@7748': 0x00666DB0
+    '@7749': 0x00666DB8
+    '@7750': 0x00666DC0
+    '@7751': 0x00666DC8
+    '@7752': 0x0064D4E0
+    '@8567': 0x00666DD0
     AreaLasVegas: 0x007C1B90
     AreaSanFran: 0x007C1B20
+    OldDistBetweenPlayers$7088: 0x0066BCDC
 - src: src/Game/Core/FileMgr.cpp
   matched:
   - ChangeDir__8CFileMgrFPCc
@@ -11224,9 +11309,17 @@ main:
 - src: src/Game/FrontEnd/loadingscreen.cpp
   matched:
   - GetClockTime__14CLoadingScreenFb
+  - LoadSplashes__14CLoadingScreenFv
   - SetLoadingBarMsg__14CLoadingScreenFPCcPCc
   - StartFading__14CLoadingScreenFv
   flags: -O4,p -pragma 'cpp_extensions on'
+  constants:
+    '@3267': 0x0064A560
+    '@3268': 0x00668DB0
+    '@3269': 0x0064A570
+    '@3270': 0x0064A580
+    '@3271': 0x0064A590
+    '@3272': 0x00668DB8
 - src: src/Game/ModelInfo/VehicleModelInfo.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -11513,9 +11606,14 @@ main:
   - IsPointWithin__9CBoundBoxFRC7CVector
   - New__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_Fv
   - ShutdownForRestart__17CStuntJumpManagerFv
+  - Update__17CStuntJumpManagerFv
   - __ct__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_FiPCc
   constants:
     '@4664': 0x006274F8
+    '@4939': 0x00663848
+    '@4940': 0x006685B8
+    '@4941': 0x006685C0
+    '@4942': 0x006685C8
 - src: src/Game/Core/EntryInfoList.cpp
   matched:
   - Delete__40CPool_LT_14CEntryInfoNode_CM_14CEntryInfoNode_GT_FP14CEntryInfoNode

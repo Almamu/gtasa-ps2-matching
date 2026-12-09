@@ -138,20 +138,22 @@ void CLoadingScreen::RenderSplash()
     }
 }
 
-void CLoadingScreen::LoadSplashes(bool8 use_splash_id, uint8 id)
+// The PS2's (0x592C20) has no PC splashes to pick (nvidia, eax, the PC title): its first is loadscuk, and it frees the
+// txd once the textures are set
+void CLoadingScreen::LoadSplashes()
 {
     uint8 splashOrder[NUM_LOADSCS_SPLASHES];
     uint8 choices[NUM_LOADSCS_SPLASHES];
     int32 i, j;
-    int32 lastChoice;
+    int32 lastChoice = NUM_LOADSCS_SPLASHES;  // set first on the PS2 (0x592C38)
     int32 choice;
     char texName[20];
     int32 txdId;
 
     CFileMgr::SetDir("MODELS\\TXD\\");
 
-    txdId = CTxdStore::AddTxdSlot("loadscs");
-    CTxdStore::LoadTxd(txdId, "loadscs.txd");
+    txdId = CTxdStore::AddTxdSlot("loadsuk");  // the PS2's txd (0x668DB0, 0x64A570)
+    CTxdStore::LoadTxd(txdId, "loadsuk.txd");
 
     CTxdStore::AddRef(txdId);
 
@@ -163,15 +165,16 @@ void CLoadingScreen::LoadSplashes(bool8 use_splash_id, uint8 id)
 
     // (the PC seeds rand from QueryPerformanceCounter here: no PS2 counterpart found, the PS2 loading screen differs)
 
-    for (i = 0, lastChoice = NUM_LOADSCS_SPLASHES - 1; i < NUM_LOADSCS_SPLASHES; lastChoice--, i++)
+    // the count of choices left, where PC's has the last one's index (0x592D1C)
+    for (i = 0; i < NUM_LOADSCS_SPLASHES; lastChoice--, i++)
     {
         if (i == 0)
             choice = 0;
         else
-            choice = CGeneral::GetRandomNumberInRange(0, lastChoice + 1);
+            choice = CGeneral::GetRandomNumberInRange(0, lastChoice);
 
         splashOrder[i] = choices[choice];
-        for (j = choice; j < lastChoice; j++)
+        for (j = choice; j < lastChoice - 1; j++)
             choices[j] = choices[j + 1];
     }
 
@@ -179,15 +182,8 @@ void CLoadingScreen::LoadSplashes(bool8 use_splash_id, uint8 id)
 
     for (i = 0; i < NUM_LOADING_SPLASHES; i++)
     {
-        if (use_splash_id)
-        {
-            if (id == 1)
-                sprintf(texName, "nvidia");
-            else
-                sprintf(texName, "eax");
-        }
-        else if (i == 0)
-            sprintf(texName, "title_pc_US");
+        if (i == 0)
+            sprintf(texName, "loadscuk");
         else
             sprintf(texName, "loadsc%d", splashOrder[i]);
 
@@ -195,6 +191,8 @@ void CLoadingScreen::LoadSplashes(bool8 use_splash_id, uint8 id)
     }
 
     CTxdStore::PopCurrentTxd();
+    CTxdStore::RemoveTxd(txdId);
+    CTxdStore::RemoveTxdSlot(txdId);
 
     CFileMgr::SetDir("");
 }
@@ -241,7 +239,7 @@ void CLoadingScreen::Init(bool bLegalScreen, bool dont_reload)
         return;
 
     if (!dont_reload)
-        LoadSplashes(false, 0);
+        LoadSplashes();
 
     m_currDisplayedSplash = -1;
     m_timeSinceLastScreen = GetClockTime(true);

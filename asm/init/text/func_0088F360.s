@@ -20,7 +20,7 @@ glabel func_0088F360
     /* 19FC 0088F37C 2D804000 */  daddu      $s0, $v0, $zero
     /* 1A00 0088F380 8A00053C */  lui        $a1, %hi(D_008A2168)
     /* 1A04 0088F384 6821A524 */  addiu      $a1, $a1, %lo(D_008A2168)
-    /* 1A08 0088F388 20040C0C */  jal        func_00301080
+    /* 1A08 0088F388 20040C0C */  jal        LoadTxd__9CTxdStoreFiPCc
     /* 1A0C 0088F38C 2D200002 */   daddu     $a0, $s0, $zero
     /* 1A10 0088F390 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 1A14 0088F394 2D200002 */   daddu     $a0, $s0, $zero

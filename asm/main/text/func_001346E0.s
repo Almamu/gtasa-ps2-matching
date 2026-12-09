@@ -1420,7 +1420,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 35D38 00135BB8 00000000 */   nop
   .L00135BBC:
     /* 35D3C 00135BBC 8004A527 */  addiu      $a1, $sp, 0x480
-    /* 35D40 00135BC0 BCED040C */  jal        func_0013B6F0
+    /* 35D40 00135BC0 BCED040C */  jal        DoDoomAiming__7CWeaponFP7CEntityP7CVectorP7CVector
     /* 35D44 00135BC4 9004A627 */   addiu     $a2, $sp, 0x490
   .L00135BC8:
     /* 35D48 00135BC8 0A000012 */  beqz       $s0, .L00135BF4

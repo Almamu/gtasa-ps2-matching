@@ -771,7 +771,7 @@ glabel func_002F0C30
     /* 1F18D4 002F1754 2A106202 */  slt        $v0, $s3, $v0
     /* 1F18D8 002F1758 B5FE4014 */  bnez       $v0, .L002F1230
     /* 1F18DC 002F175C 00000000 */   nop
-    /* 1F18E0 002F1760 A4130F0C */  jal        func_003C4E90
+    /* 1F18E0 002F1760 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 1F18E4 002F1764 00000000 */   nop
     /* 1F18E8 002F1768 144B140C */  jal        ImmediateModeRenderStatesReStore__12CPostEffectsFv
     /* 1F18EC 002F176C 00000000 */   nop

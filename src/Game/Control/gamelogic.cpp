@@ -381,8 +381,8 @@ void CGameLogic::Update()
         }
 
         // once per arrest off a mission: one time in four, status 1 and the next of the 28 bust messages (1-28),
-        // else status 2
-        if (!CTheScripts::IsPlayerOnAMission() && !pPlayerInfo->m_nBustedAudioStatus)
+        // else status 2 (the PS2 masks the mission byte, 0x2A0D50)
+        if (CTheScripts::IsPlayerOnAMission() == false && !pPlayerInfo->m_nBustedAudioStatus)
         {
             Int32 RandomInt;
 
@@ -410,6 +410,11 @@ void CGameLogic::Update()
                 Int32 Bribe;
                 switch (pPlayerInfo->PlayerPedData.m_Wanted->m_WantedLevel)
                 {
+                // the default first, with a case for one star, on the PS2: a jump table from no stars up (0x2A0E1C)
+                case WANTED_LEVEL1:
+                default:
+                    Bribe = ARREST_BRIBE_DEFAULT;
+                    break;
                 case WANTED_LEVEL2:
                     Bribe = ARREST_BRIBE_LEVEL2;
                     break;
@@ -424,9 +429,6 @@ void CGameLogic::Update()
                     break;
                 case WANTED_LEVEL6:
                     Bribe = ARREST_BRIBE_LEVEL6;
-                    break;
-                default:
-                    Bribe = ARREST_BRIBE_DEFAULT;
                     break;
                 }
 
@@ -974,6 +976,8 @@ bool CGameLogic::SkipCanBeActivated()
     return false;
 }
 
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor here (0x2A2A68)
 void CGameLogic::UpdateSkip()
 {
     if (SkipState == SK_READY_TO_GO && (FindPlayerCoors() - SkipDestination).Magnitude2D() < SKIP_ARRIVED_DISTANCE)
@@ -990,6 +994,8 @@ void CGameLogic::UpdateSkip()
 
     switch (SkipState)
     {
+    case SK_INACTIVE:  // a case of its own on the PS2 (0x2A27A4)
+        break;
     case SK_READY_TO_GO:
     case SK_READY_TO_GO_AFTER_MISSION:
         // PC takes the skip on the d-pad's right, where Android only asks SkipCanBeActivated
@@ -1010,6 +1016,9 @@ void CGameLogic::UpdateSkip()
             float Distance = 0.0f;
             CVector2D Temp;
 
+            // the PS2 copies the destination into the unused Temp (0x2A28B0)
+            Temp.x = SkipDestination.x;
+            Temp.y = SkipDestination.y;
             CTimer::Suspend();
             CStreaming::LoadSceneCollision(SkipDestination);
             CStreaming::LoadScene(SkipDestination);
@@ -1066,6 +1075,7 @@ void CGameLogic::UpdateSkip()
         break;
     }
 }
+#pragma pop
 
 bool CGameLogic::IsSkipWaitingForScriptToFadeIn()
 {

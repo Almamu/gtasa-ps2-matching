@@ -4065,11 +4065,7 @@ Bool8 CAEVehicleAudioEntity::JustFinishedAccelerationLoop()
         return false;
     }
 
-    if (!m_EngineSounds[AE_SOUND_PLAYER_AC].SoundPtr)
-    {
-        return false;
-    }
-
+    // the PS2 reads the sound's length without testing for one (0x575678)
     if (m_ACPlayPositionThisFrame >
         m_EngineSounds[AE_SOUND_PLAYER_AC].SoundPtr->m_nLength - AE_TIME_BEFORE_END_TO_STOP_ACC)
     {

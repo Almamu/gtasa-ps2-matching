@@ -2284,20 +2284,20 @@ void CAERadioTrackManager::CheckForPause()
             fFrequencyScalingFactor = 0.0f;
         m_bPausedLastFrame = true;
     }
-    else if (IsVehicleRadioActive() || AudioEngine.IsAmbienceRadioActive())
-    {
-        fFrequencyScalingFactor = 1.0f;
-        m_bPausedLastFrame = false;
-    }
-    else
+    else if (!IsVehicleRadioActive() && !AudioEngine.IsAmbienceRadioActive())  // the stop first on the PS2 (0x569D98)
     {
         StopRadio(NULL, false);
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_STOP, 0.0f, 1.0f);
         m_bPausedLastFrame = false;
         return;
     }
-    // the radio channel's one stream
-    for (int StreamIndex = 0; StreamIndex < 1; StreamIndex++)
+    else
+    {
+        fFrequencyScalingFactor = 1.0f;
+        m_bPausedLastFrame = false;
+    }
+    // the radio channel's four streams on the PS2 (0x569DE8)
+    for (int StreamIndex = 0; StreamIndex < 4; StreamIndex++)
         AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, StreamIndex, fFrequencyScalingFactor);
 }
 

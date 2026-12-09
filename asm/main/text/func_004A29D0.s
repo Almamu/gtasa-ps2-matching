@@ -48,7 +48,7 @@ glabel Render__13BreakObject_cFUc
   .L004A2A58:
     /* 3A2BD8 004A2A58 0900F012 */  beq        $s7, $s0, .L004A2A80
     /* 3A2BDC 004A2A5C 00000000 */   nop
-    /* 3A2BE0 004A2A60 A4130F0C */  jal        func_003C4E90
+    /* 3A2BE0 004A2A60 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 3A2BE4 004A2A64 00000000 */   nop
     /* 3A2BE8 004A2A68 0000C28F */  lw         $v0, 0x0($fp)
     /* 3A2BEC 004A2A6C 2D280002 */  daddu      $a1, $s0, $zero
@@ -122,7 +122,7 @@ glabel Render__13BreakObject_cFUc
     /* 3A2CE0 004A2B60 80003126 */   addiu     $s1, $s1, 0x80
     /* 3A2CE4 004A2B64 00000000 */  nop
   .L004A2B68:
-    /* 3A2CE8 004A2B68 A4130F0C */  jal        func_003C4E90
+    /* 3A2CE8 004A2B68 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 3A2CEC 004A2B6C 00000000 */   nop
   .L004A2B70:
     /* 3A2CF0 004A2B70 9000BFDF */  ld         $ra, 0x90($sp)

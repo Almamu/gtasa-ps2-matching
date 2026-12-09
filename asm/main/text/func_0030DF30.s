@@ -2100,7 +2100,7 @@ glabel func_0030DF30
     /* 20FF14 0030FD94 7000013C */   lui       $at, %hi(ScriptParams)
     /* 20FF18 0030FD98 2D202002 */  daddu      $a0, $s1, $zero
     /* 20FF1C 0030FD9C B0E02590 */  lbu        $a1, %lo(ScriptParams)($at)
-    /* 20FF20 0030FDA0 848F0B0C */  jal        func_002E3E10
+    /* 20FF20 0030FDA0 848F0B0C */  jal        ChangeGarageType__8CGaragesFsUcUi
     /* 20FF24 0030FDA4 2D300000 */   daddu     $a2, $zero, $zero
   .L0030FDA8:
     /* 20FF28 0030FDA8 31010010 */  b          .L00310270

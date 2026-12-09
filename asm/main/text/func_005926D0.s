@@ -55,9 +55,9 @@ glabel func_005926D0
     /* 4928F8 00592778 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4928FC 0059277C B002160C */  jal        InitialisePostLoading__12CAudioEngineFv
     /* 492900 00592780 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
-    /* 492904 00592784 8900103C */  lui        $s0, %hi(D_0088D180)
+    /* 492904 00592784 8900103C */  lui        $s0, %hi(m_aSplashes__14CLoadingScreen)
     /* 492908 00592788 2D880000 */  daddu      $s1, $zero, $zero
-    /* 49290C 0059278C 80D11026 */  addiu      $s0, $s0, %lo(D_0088D180)
+    /* 49290C 0059278C 80D11026 */  addiu      $s0, $s0, %lo(m_aSplashes__14CLoadingScreen)
   .L00592790:
     /* 492910 00592790 0000038E */  lw         $v1, 0x0($s0)
     /* 492914 00592794 04006010 */  beqz       $v1, .L005927A8

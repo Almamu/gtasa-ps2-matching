@@ -1487,7 +1487,7 @@ glabel func_004D1080
     /* 3D26D8 004D2558 B5070010 */  b          .L004D4430
     /* 3D26DC 004D255C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D2560
-    /* 3D26E0 004D2560 40260C0C */  jal        func_00309900
+    /* 3D26E0 004D2560 40260C0C */  jal        FlameInAngledAreaCheckCommand__14CRunningScriptFi
     /* 3D26E4 004D2564 00000000 */   nop
     /* 3D26E8 004D2568 B1070010 */  b          .L004D4430
     /* 3D26EC 004D256C 2D100000 */   daddu     $v0, $zero, $zero
@@ -2877,7 +2877,7 @@ glabel func_004D1080
     /* 3D3A80 004D3900 B4E027C4 */  lwc1       $f7, %lo(D_006FE0B4)($at)
     /* 3D3A84 004D3904 44048D97 */  lhu        $t5, %gp_rel(D_0066B634)($gp)
     /* 3D3A88 004D3908 00108244 */  mtc1       $v0, $f2
-    /* 3D3A8C 004D390C 70000B3C */  lui        $t3, %hi(D_006FAEE0)
+    /* 3D3A8C 004D390C 70000B3C */  lui        $t3, %hi(IntroRectangles__11CTheScripts)
     /* 3D3A90 004D3910 70000A3C */  lui        $t2, %hi(D_006FAEE6)
     /* 3D3A94 004D3914 7000093C */  lui        $t1, %hi(D_006FAEE8)
     /* 3D3A98 004D3918 4940023C */  lui        $v0, (0x40490FDB >> 16)
@@ -2891,7 +2891,7 @@ glabel func_004D1080
     /* 3D3AB8 004D3938 B8E026C4 */  lwc1       $f6, %lo(D_006FE0B8)($at)
     /* 3D3ABC 004D393C 23608D01 */  subu       $t4, $t4, $t5
     /* 3D3AC0 004D3940 3443033C */  lui        $v1, (0x43340000 >> 16)
-    /* 3D3AC4 004D3944 E0AE6B25 */  addiu      $t3, $t3, %lo(D_006FAEE0)
+    /* 3D3AC4 004D3944 E0AE6B25 */  addiu      $t3, $t3, %lo(IntroRectangles__11CTheScripts)
     /* 3D3AC8 004D3948 80600C00 */  sll        $t4, $t4, 2
     /* 3D3ACC 004D394C 05000E24 */  addiu      $t6, $zero, 0x5
     /* 3D3AD0 004D3950 21586C01 */  addu       $t3, $t3, $t4
@@ -2968,10 +2968,10 @@ glabel func_004D1080
     /* 3D3BEC 004D3A6C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 3D3BF0 004D3A70 6C02A427 */   addiu     $a0, $sp, 0x26C
     /* 3D3BF4 004D3A74 44048797 */  lhu        $a3, %gp_rel(D_0066B634)($gp)
-    /* 3D3BF8 004D3A78 7000053C */  lui        $a1, %hi(D_006FAEE0)
+    /* 3D3BF8 004D3A78 7000053C */  lui        $a1, %hi(IntroRectangles__11CTheScripts)
     /* 3D3BFC 004D3A7C 7000033C */  lui        $v1, %hi(D_006FAF00)
     /* 3D3C00 004D3A80 6C02A493 */  lbu        $a0, 0x26C($sp)
-    /* 3D3C04 004D3A84 E0AEA524 */  addiu      $a1, $a1, %lo(D_006FAEE0)
+    /* 3D3C04 004D3A84 E0AEA524 */  addiu      $a1, $a1, %lo(IntroRectangles__11CTheScripts)
     /* 3D3C08 004D3A88 00AF6324 */  addiu      $v1, $v1, %lo(D_006FAF00)
     /* 3D3C0C 004D3A8C 2D100000 */  daddu      $v0, $zero, $zero
     /* 3D3C10 004D3A90 00310700 */  sll        $a2, $a3, 4

@@ -83,7 +83,10 @@ void CStuntJumpManager::Update()
         if (pPlayerInfo->PlayerState != CPlayerInfo::PLAYERSTATE_PLAYING)
             return;
 
-        if (!pPlayerPed->m_nPedFlags.bInVehicle || pVehicle == NULL)
+        // a return per test on the PS2 (0x50DDE8)
+        if (!pPlayerPed->m_nPedFlags.bInVehicle)
+            return;
+        if (pVehicle == NULL)
             return;
 
         if (pVehicle->GetVehicleAppearance() == APR_BOAT)
@@ -92,7 +95,9 @@ void CStuntJumpManager::Update()
         if (pVehicle->pDriver != pPlayerPed)
             return;
 
-        if (pVehicle->GetVehicleAppearance() == APR_PLANE || pVehicle->GetVehicleAppearance() == APR_HELI)
+        if (pVehicle->GetVehicleAppearance() == APR_PLANE)
+            return;
+        if (pVehicle->GetVehicleAppearance() == APR_HELI)
             return;
 
         if (pVehicle->m_nNoOfCollisionRecords != 0)
@@ -116,9 +121,9 @@ void CStuntJumpManager::Update()
                     m_iTimer = 0;
                     m_bHitReward = false;
 
-                    if (!p_stuntJump->m_bFound)
+                    if (!mp_Active->m_bFound)  // read back on the PS2 (0x50DEF4)
                     {
-                        p_stuntJump->m_bFound = true;
+                        mp_Active->m_bFound = true;
                         CStats::IncrementStat(UNIQUE_JUMPS_FOUND, 1.0f);
                     }
 
@@ -140,16 +145,14 @@ void CStuntJumpManager::Update()
 
         bool bRestore = false;
 
-        if (pVehicle->m_nNoOfCollisionRecords != 0 && m_iTimer >= STUNTJUMP_MIN_JUMP_TIME)
-        {
-            bRestore = true;
-        }
-        else
+        // the PS2 tests the flight first, with no vehicle a reason to stop too (0x50DFA0), and keeps the score from going
+        // under zero (0x50E230)
+        if (pVehicle->m_nNoOfCollisionRecords == 0 || m_iTimer < STUNTJUMP_MIN_JUMP_TIME)
         {
             if (pPlayerInfo->PlayerState != CPlayerInfo::PLAYERSTATE_PLAYING)
                 bRestore = true;
 
-            if (!pPlayerPed->m_nPedFlags.bInVehicle)
+            if (!pPlayerPed->m_nPedFlags.bInVehicle || pVehicle == NULL)
                 bRestore = true;
 
             if (pVehicle->GetStatus() == STATUS_WRECKED || pVehicle->m_nVehicleFlags.bIsDrowning ||
@@ -158,6 +161,10 @@ void CStuntJumpManager::Update()
 
             if (mp_Active->m_bbEnd.IsPointWithin(pVehicle->GetPosition()))
                 m_bHitReward = true;
+        }
+        else
+        {
+            bRestore = true;
         }
 
         if (bRestore)
@@ -202,6 +209,8 @@ void CStuntJumpManager::Update()
                 iScore = mp_Active->m_iScore;
 
             pPlayerInfo->Score += iScore;
+            if (pPlayerInfo->Score < 0)
+                pPlayerInfo->Score = 0;
 
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_PART_MISSION_COMPLETE, 0.0f, 1.0f);
 

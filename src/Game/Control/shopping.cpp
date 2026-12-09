@@ -147,8 +147,10 @@ void CShopping::LoadStats()
     ms_numBuyableItems = 0;
 
     const char *pSectionName;
-    while ((pSectionName = GetNextSection(fid)) != NULL)
+    while (true)  // the test at the top on the PS2 (0x4F19B0), and the weapons' case before the others (0x4F1A5C)
     {
+        if ((pSectionName = GetNextSection(fid)) == NULL)
+            break;
         int32 priceSection = GetPriceSectionFromName(pSectionName);
         char *pLine;
         char *pItem;
@@ -179,14 +181,14 @@ void CShopping::LoadStats()
 
             switch (priceSection)
             {
+            case WeaponsPrices:
+                pExtra1 = strtok(NULL, " \t,");
+                break;
             case ClothesPrices:
             case HaircutPrices:
             case TattoosPrices:
                 pExtra1 = strtok(NULL, " \t,");
                 pExtra2 = strtok(NULL, " \t,");
-                break;
-            case WeaponsPrices:
-                pExtra1 = strtok(NULL, " \t,");
                 break;
             }
 
@@ -553,6 +555,7 @@ const char *CShopping::GetNextSection(s_native fid)
     // inSection and inParentSection are unused: libGTASA's DWARF (742/743, const 0)
     int32 inSection = 0;
     int32 inParentSection = 0;
+    const char *pDelimiters = " \t";  // one string kept in a register on the PS2 (0x4F2638)
     char *pLine;
 
     while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
@@ -562,12 +565,12 @@ const char *CShopping::GetNextSection(s_native fid)
 
         if (!strncmp(pLine, "section", 7))
         {
-            strtok(pLine, " \t");
-            return strtok(NULL, " \t");
+            strtok(pLine, pDelimiters);
+            return strtok(NULL, pDelimiters);
         }
 
         if (pLine[0] == 'e' && pLine[1] == 'n' && pLine[2] == 'd')
-            break;
+            return NULL;
     }
 
     return NULL;

@@ -1711,6 +1711,10 @@ void CRunningScript::LocateObjectCommand(Int32 CurrCommand)
 // derived); a position is inside when its projections onto both sides fall within them.
 // Points 3 and 4 add -DistanceFrom1To4 times the cosine: the original negates the product once and adds it to both.
 // LatestCmpFlagResult is cleared where the ped isn't stopped and again after its position is read.
+// On the PS2 (0x308D70) the cosine is negated before the product, the headers' inlines go deeper (Normalise's rsqrt.s),
+// and the unused distance to the ped is worked out.
+#pragma push
+#pragma inline_depth(8)
 void CRunningScript::CharInAngledAreaCheckCommand(Int32 CurrCommand)
 {
     CPed *pPed;
@@ -1726,7 +1730,7 @@ void CRunningScript::CharInAngledAreaCheckCommand(Int32 CurrCommand)
     Bool8 SkipRestOfCheck = FALSE;
     Bool8 Do3dCheck;
     Bool8 LatestCmpFlagResult;
-    Bool8 IsWithinRange = FALSE;
+    Bool8 IsWithinRange;
 
     Int32 HighlightArea;
     float CentreZ;
@@ -1823,10 +1827,10 @@ void CRunningScript::CharInAngledAreaCheckCommand(Int32 CurrCommand)
         RadiansBetweenPoints1and4 -= TWOPI;
 
     TargetX3 = (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4)) + TargetX2;
-    TargetY3 = TargetY2 + (-DistanceFrom1To4 * CMaths::Cos(RadiansBetweenPoints1and4));
+    TargetY3 = TargetY2 + (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4));
 
     TargetX4 = TargetX1 + (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4));
-    TargetY4 = TargetY1 + (-DistanceFrom1To4 * CMaths::Cos(RadiansBetweenPoints1and4));
+    TargetY4 = TargetY1 + (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4));
 
     vec1To2 = CVector2D(TargetX2 - TargetX1, (TargetY2 - TargetY1));
     vec1To4 = CVector2D(TargetX4 - TargetX1, TargetY4 - TargetY1);
@@ -1834,7 +1838,7 @@ void CRunningScript::CharInAngledAreaCheckCommand(Int32 CurrCommand)
     DistanceFrom1To2 = vec1To2.Magnitude();
     DistanceFrom1To4Test = vec1To4.Magnitude();
 
-    if (SkipRestOfCheck == FALSE)
+    if (!SkipRestOfCheck)
     {
         if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle)
             CharPos = pPed->m_pMyVehicle->GetPosition();
@@ -1843,9 +1847,11 @@ void CRunningScript::CharInAngledAreaCheckCommand(Int32 CurrCommand)
 
         LatestCmpFlagResult = FALSE;
         vec1ToPed = CVector2D(CharPos.x - TargetX1, CharPos.y - TargetY1);
+        DistanceFrom1ToPed = vec1ToPed.Magnitude();  // unused, but worked out on the PS2
 
         vec1To2.Normalise();
         TestDistance = DotProduct(vec1ToPed, vec1To2);
+        IsWithinRange = FALSE;  // cleared here, and only looked at when the check isn't skipped, on the PS2 (0x309194)
 
         if (TestDistance >= 0.0f && TestDistance <= DistanceFrom1To2)
         {
@@ -1863,32 +1869,32 @@ void CRunningScript::CharInAngledAreaCheckCommand(Int32 CurrCommand)
                     IsWithinRange = TRUE;
             }
         }
-    }
 
-    if (IsWithinRange)
-    {
-        switch (CurrCommand)
+        if (IsWithinRange)
         {
-        case COMMAND_IS_CHAR_IN_ANGLED_AREA_2D:
-        case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_2D:
-        case COMMAND_IS_CHAR_IN_ANGLED_AREA_3D:
-        case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_3D:
-            LatestCmpFlagResult = TRUE;
-            break;
-        case COMMAND_IS_CHAR_IN_ANGLED_AREA_ON_FOOT_2D:
-        case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_ON_FOOT_2D:
-        case COMMAND_IS_CHAR_IN_ANGLED_AREA_ON_FOOT_3D:
-        case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_ON_FOOT_3D:
-            if (!pPed->m_nPedFlags.bInVehicle)
+            switch (CurrCommand)
+            {
+            case COMMAND_IS_CHAR_IN_ANGLED_AREA_2D:
+            case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_2D:
+            case COMMAND_IS_CHAR_IN_ANGLED_AREA_3D:
+            case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_3D:
                 LatestCmpFlagResult = TRUE;
-            break;
-        case COMMAND_IS_CHAR_IN_ANGLED_AREA_IN_CAR_2D:
-        case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_IN_CAR_2D:
-        case COMMAND_IS_CHAR_IN_ANGLED_AREA_IN_CAR_3D:
-        case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_IN_CAR_3D:
-            if (pPed->m_nPedFlags.bInVehicle)
-                LatestCmpFlagResult = TRUE;
-            break;
+                break;
+            case COMMAND_IS_CHAR_IN_ANGLED_AREA_ON_FOOT_2D:
+            case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_ON_FOOT_2D:
+            case COMMAND_IS_CHAR_IN_ANGLED_AREA_ON_FOOT_3D:
+            case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_ON_FOOT_3D:
+                if (!pPed->m_nPedFlags.bInVehicle)
+                    LatestCmpFlagResult = TRUE;
+                break;
+            case COMMAND_IS_CHAR_IN_ANGLED_AREA_IN_CAR_2D:
+            case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_IN_CAR_2D:
+            case COMMAND_IS_CHAR_IN_ANGLED_AREA_IN_CAR_3D:
+            case COMMAND_IS_CHAR_STOPPED_IN_ANGLED_AREA_IN_CAR_3D:
+                if (pPed->m_nPedFlags.bInVehicle)
+                    LatestCmpFlagResult = TRUE;
+                break;
+            }
         }
     }
 
@@ -1919,9 +1925,12 @@ void CRunningScript::CharInAngledAreaCheckCommand(Int32 CurrCommand)
                                                TargetY4);
     }
 }
+#pragma pop
 
 // As CharInAngledAreaCheckCommand: the negated cosine, and LatestCmpFlagResult cleared after the object's position is
 // read. The parentheses round vec1To2's y and vec1To4's x get the original's x87 order for the two temporaries
+#pragma push
+#pragma inline_depth(8)
 void CRunningScript::ObjectInAngledAreaCheckCommand(Int32 CurrCommand)
 {
     CObject *pObject;
@@ -2004,10 +2013,10 @@ void CRunningScript::ObjectInAngledAreaCheckCommand(Int32 CurrCommand)
         RadiansBetweenPoints1and4 -= TWOPI;
 
     TargetX3 = (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4)) + TargetX2;
-    TargetY3 = TargetY2 + (-DistanceFrom1To4 * CMaths::Cos(RadiansBetweenPoints1and4));
+    TargetY3 = TargetY2 + (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4));
 
     TargetX4 = TargetX1 + (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4));
-    TargetY4 = TargetY1 + (-DistanceFrom1To4 * CMaths::Cos(RadiansBetweenPoints1and4));
+    TargetY4 = TargetY1 + (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4));
 
     vec1To2 = CVector2D(TargetX2 - TargetX1, (TargetY2 - TargetY1));
     vec1To4 = CVector2D((TargetX4 - TargetX1), TargetY4 - TargetY1);
@@ -2019,6 +2028,7 @@ void CRunningScript::ObjectInAngledAreaCheckCommand(Int32 CurrCommand)
 
     LatestCmpFlagResult = FALSE;
     vec1ToObject = CVector2D(ObjectPos.x - TargetX1, ObjectPos.y - TargetY1);
+    DistanceFrom1ToObject = vec1ToObject.Magnitude();  // unused, but worked out on the PS2 (0x3096EC)
 
     vec1To2.Normalise();
     TestDistance = DotProduct(vec1ToObject, vec1To2);
@@ -2067,7 +2077,11 @@ void CRunningScript::ObjectInAngledAreaCheckCommand(Int32 CurrCommand)
                                                TargetY4);
     }
 }
+#pragma pop
 
+// as CharInAngledAreaCheckCommand on the PS2 (0x309900)
+#pragma push
+#pragma inline_depth(8)
 void CRunningScript::FlameInAngledAreaCheckCommand(Int32 CurrCommand)
 {
     CVector FlamePos;
@@ -2148,10 +2162,10 @@ void CRunningScript::FlameInAngledAreaCheckCommand(Int32 CurrCommand)
         RadiansBetweenPoints1and4 -= TWOPI;
 
     TargetX3 = (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4)) + TargetX2;
-    TargetY3 = TargetY2 + (-DistanceFrom1To4 * CMaths::Cos(RadiansBetweenPoints1and4));
+    TargetY3 = TargetY2 + (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4));
 
     TargetX4 = TargetX1 + (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4));
-    TargetY4 = TargetY1 + (-DistanceFrom1To4 * CMaths::Cos(RadiansBetweenPoints1and4));
+    TargetY4 = TargetY1 + (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4));
 
     vec1To2 = CVector2D(TargetX2 - TargetX1, TargetY2 - TargetY1);
     vec1To4 = CVector2D(TargetX4 - TargetX1, TargetY4 - TargetY1);
@@ -2166,6 +2180,7 @@ void CRunningScript::FlameInAngledAreaCheckCommand(Int32 CurrCommand)
         if (CShotInfo::GetPositionOfPossibleFlame(FlameLoop, FlamePos))
         {
             vec1ToFlame = CVector2D(FlamePos.x - TargetX1, FlamePos.y - TargetY1);
+            DistanceFrom1ToFlame = vec1ToFlame.Magnitude();  // unused, but worked out on the PS2
 
             vec1To2.Normalise();
             TestDistance = DotProduct(vec1ToFlame, vec1To2);
@@ -2218,6 +2233,7 @@ void CRunningScript::FlameInAngledAreaCheckCommand(Int32 CurrCommand)
                                                TargetY4);
     }
 }
+#pragma pop
 
 void CRunningScript::CharInAreaCheckCommand(Int32 CurrCommand)
 {

@@ -1677,7 +1677,7 @@ glabel DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 384A8 00138328 04002DC6 */  lwc1       $f13, 0x4($s1)
     /* 384AC 0013832C F0000524 */  addiu      $a1, $zero, 0xF0
     /* 384B0 00138330 08000EC6 */  lwc1       $f14, 0x8($s0)
-    /* 384B4 00138334 301E090C */  jal        func_002478C0
+    /* 384B4 00138334 301E090C */  jal        StartShake_Distance__4CPadFsUcfff
     /* 384B8 00138338 80000624 */   addiu     $a2, $zero, 0x80
   .L0013833C:
     /* 384BC 0013833C A000BFDF */  ld         $ra, 0xA0($sp)

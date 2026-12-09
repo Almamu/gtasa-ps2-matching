@@ -44,7 +44,7 @@ glabel func_00233780
   .L002337FC:
     /* 13397C 002337FC 6000053C */  lui        $a1, %hi(D_005F9F10)
     /* 133980 00233800 2D200002 */  daddu      $a0, $s0, $zero
-    /* 133984 00233804 20040C0C */  jal        func_00301080
+    /* 133984 00233804 20040C0C */  jal        LoadTxd__9CTxdStoreFiPCc
     /* 133988 00233808 109FA524 */   addiu     $a1, $a1, %lo(D_005F9F10)
     /* 13398C 0023380C 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 133990 00233810 2D200002 */   daddu     $a0, $s0, $zero
@@ -95,7 +95,7 @@ glabel func_00233780
   .L002338C0:
     /* 133A40 002338C0 6000053C */  lui        $a1, %hi(D_005F9F50)
     /* 133A44 002338C4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 133A48 002338C8 20040C0C */  jal        func_00301080
+    /* 133A48 002338C8 20040C0C */  jal        LoadTxd__9CTxdStoreFiPCc
     /* 133A4C 002338CC 509FA524 */   addiu     $a1, $a1, %lo(D_005F9F50)
     /* 133A50 002338D0 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 133A54 002338D4 2D200002 */   daddu     $a0, $s0, $zero

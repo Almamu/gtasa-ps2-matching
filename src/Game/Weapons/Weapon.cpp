@@ -435,32 +435,34 @@ bool CWeapon::FireFromCar(CVehicle *pVehicle, bool LeftIsTrue_FalseIsRight, bool
         return false;
 
     // PC's FireInstantHitFromCar says whether it fired, and nothing else happens when it didn't (no haptics either)
-    if (!FireInstantHitFromCar(pVehicle, LeftIsTrue_FalseIsRight, RightIsTrue_ForceForBikes))
-        return true;
-
-    if (pVehicle->pDriver)
-        pVehicle->pDriver->m_PedWeaponAudioEntity.AddAudioEvent(AUDIO_EVENT_WEAPON_FIRE);
-
-    if (!CCheat::IsCheatActive(CCheat::AMMO_CHEAT))
+    // the rest only when it fired, every way out the one return on the PS2 (0x1345C4), which tests for a vehicle
+    // before its status (0x134620)
+    if (FireInstantHitFromCar(pVehicle, LeftIsTrue_FalseIsRight, RightIsTrue_ForceForBikes) != false)
     {
-        if (m_nAmmoInClip > 0)
-            m_nAmmoInClip--;
-        if (m_nAmmoTotal < WEAPON_UNLIMITED_AMMO && m_nAmmoTotal > 0 &&
-            (pVehicle->GetStatus() != STATUS_PLAYER || CStats::GetPercentageProgress() < 100.0f))
-            m_nAmmoTotal--;
-    }
+        if (pVehicle->pDriver)
+            pVehicle->pDriver->m_PedWeaponAudioEntity.AddAudioEvent(AUDIO_EVENT_WEAPON_FIRE);
 
-    m_eState = WEAPONSTATE_FIRING;
-    if (m_nAmmoInClip == 0)
-    {
-        if (m_nAmmoTotal == 0)
+        if (!CCheat::IsCheatActive(CCheat::AMMO_CHEAT))
+        {
+            if (m_nAmmoInClip > 0)
+                m_nAmmoInClip--;
+            if (m_nAmmoTotal < WEAPON_UNLIMITED_AMMO && m_nAmmoTotal > 0 &&
+                (!pVehicle || pVehicle->GetStatus() != STATUS_PLAYER || CStats::GetPercentageProgress() < 100.0f))
+                m_nAmmoTotal--;
+        }
+
+        m_eState = WEAPONSTATE_FIRING;
+        if (m_nAmmoInClip == 0)
+        {
+            if (m_nAmmoTotal == 0)
+                return true;
+            m_eState = WEAPONSTATE_RELOADING;
+            m_nTimer = CTimer::GetTimeInMilliseconds() +
+                       CWeaponInfo::GetWeaponInfo(m_eWeaponType, WEAPONSKILL_STD)->GetWeaponReloadTime();
             return true;
-        m_eState = WEAPONSTATE_RELOADING;
-        m_nTimer = CTimer::GetTimeInMilliseconds() +
-                   CWeaponInfo::GetWeaponInfo(m_eWeaponType, WEAPONSKILL_STD)->GetWeaponReloadTime();
-        return true;
+        }
+        m_nTimer = CTimer::GetTimeInMilliseconds() + WEAPON_CAR_FIRE_TIME;
     }
-    m_nTimer = CTimer::GetTimeInMilliseconds() + WEAPON_CAR_FIRE_TIME;
     return true;
 }
 
@@ -1689,27 +1691,37 @@ bool CWeapon::FireSniper(CPed *pEntity, CEntity *pTargetEnt, CVector *pTargetPos
     CVector vecShotVelocity, vecShotOrigin;
     bool bFiredByPlayer = false;
 
+    // The PS2 sets bFiredByPlayer and tests it on its own (0x139354), each mode a compare of its own in PC's order, and
+    // reads it again where the shot starts: the same camera vectors in both arms (0x1393FC)
     if (FindPlayerPed() == pEntity)
-    {
         bFiredByPlayer = true;
 
-        // PC tests the modes in another order than Android's
-        if (!(TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_M16_1STPERSON ||
-              TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_SNIPER ||
-              TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_CAMERA ||
-              TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_ROCKETLAUNCHER ||
-              TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_ROCKETLAUNCHER_HS ||
-              TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_M16_1STPERSON_RUNABOUT ||
-              TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_SNIPER_RUNABOUT ||
-              TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_ROCKETLAUNCHER_RUNABOUT ||
-              TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_ROCKETLAUNCHER_RUNABOUT_HS))
+    if (bFiredByPlayer)
+    {
+        if (TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_M16_1STPERSON &&
+            TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_SNIPER &&
+            TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_CAMERA &&
+            TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_ROCKETLAUNCHER &&
+            TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_ROCKETLAUNCHER_HS &&
+            TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_M16_1STPERSON_RUNABOUT &&
+            TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_SNIPER_RUNABOUT &&
+            TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_ROCKETLAUNCHER_RUNABOUT &&
+            TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_ROCKETLAUNCHER_RUNABOUT_HS)
             return false;
     }
 
     pWeaponInfo = CWeaponInfo::GetWeaponInfo(m_eWeaponType, WEAPONSKILL_STD);
 
-    vecShotOrigin = TheCamera.Cams[TheCamera.ActiveCam].Source;
-    vecShotVelocity = TheCamera.Cams[TheCamera.ActiveCam].Front;
+    if (bFiredByPlayer)
+    {
+        vecShotOrigin = TheCamera.Cams[TheCamera.ActiveCam].Source;
+        vecShotVelocity = TheCamera.Cams[TheCamera.ActiveCam].Front;
+    }
+    else
+    {
+        vecShotOrigin = TheCamera.Cams[TheCamera.ActiveCam].Source;
+        vecShotVelocity = TheCamera.Cams[TheCamera.ActiveCam].Front;
+    }
 
     if (DotProduct(TheCamera.Cams[TheCamera.ActiveCam].Front, CVector(0.0f, -0.9894f, 0.145f)) > 0.997f)
     {
@@ -1717,15 +1729,7 @@ bool CWeapon::FireSniper(CPed *pEntity, CEntity *pTargetEnt, CVector *pTargetPos
     }
 
     vecShotVelocity.Normalise();
-    // A stand-in for code the PC binary proves was there and neither binary's text recovers (was FAKEMATCH #2269),
-    // accepted on class K's footing (#3296, 2026-11-20); libGTASA's 2431-2440 are code-less and its bFiredByPlayer is
-    // const 0, so mobile compiled the reader out: the same scale in both arms. The original keeps bFiredByPlayer in bl
-    // and nothing reads it, so a test of it was there until its arms were merged, after the registers were given out;
-    // that it's this statement is a guess (the player's bullet speed and everyone else's)
-    if (bFiredByPlayer)
-        vecShotVelocity *= SNIPER_BULLET_SPEED;
-    else
-        vecShotVelocity *= SNIPER_BULLET_SPEED;
+    vecShotVelocity *= SNIPER_BULLET_SPEED;
 
     CBulletInfo::AddBullet(pEntity, m_eWeaponType, vecShotOrigin, vecShotVelocity);
 
@@ -1763,7 +1767,7 @@ bool CWeapon::TakePhotograph(CEntity *pEntity, CVector *cameraPos)
 
     if (cameraPos)
     {
-        CVector offset;
+        CVector offset(0.0f, 0.0f, 0.0f);  // zeroed, though unused, on the PS2 (0x139800)
         FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("camflash", (RwV3d *)cameraPos, NULL, false);
         if (pFxSys)
         {
@@ -1794,10 +1798,8 @@ bool CWeapon::TakePhotograph(CEntity *pEntity, CVector *cameraPos)
         pPed = pool.GetSlot(i);
         if (pPed)
         {
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #1164).
-            // Android's (ped - camera).Magnitude() sums y*y first here
-            CVector vecDist = pPed->GetPosition() - TheCamera.GetPosition();
-            Distance = CMaths::Sqrt(vecDist.x * vecDist.x + vecDist.y * vecDist.y + vecDist.z * vecDist.z);
+            // Android's (ped - camera).Magnitude(), as the PS2 has it (0x1398F8)
+            Distance = (pPed->GetPosition() - TheCamera.GetPosition()).Magnitude();
 
             if (Distance < PHOTOGRAPH_RANGE)
             {
@@ -1840,13 +1842,8 @@ bool CWeapon::TakePhotograph(CEntity *pEntity, CVector *cameraPos)
         if (pObject)
         {
             ObjectCoors = pObject->GetPosition();
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
-            // libGTASA's DWARF has no vecObjectCoors (Android's `CVector(ObjectCoors) - ...` is a
-            // temporary). The original copies the coordinates before it reads the camera's position: cl evaluates
-            // operator-'s arguments right to left, so Android's temporary is copied after it (the code differs from
-            // +358)
-            CVector vecObjectCoors = ObjectCoors;
-            Distance = (vecObjectCoors - TheCamera.GetPosition()).Magnitude();
+            // Android's temporary, as the PS2 has it (0x139C3C; libGTASA's DWARF has no vecObjectCoors)
+            Distance = (CVector(ObjectCoors) - TheCamera.GetPosition()).Magnitude();
 
             if (Distance < PHOTOGRAPH_RANGE)
             {
@@ -1902,8 +1899,9 @@ bool CWeapon::FireM16_1stPerson(CPed *pEntity)
     CWorld::bIncludeCarTyres = true;
     CWorld::bIncludeBikers = true;
     CWorld::pIgnoreEntity = pEntity;
+    // seeing through things on the PS2 (0x13A028)
     if (ProcessLineOfSight(vecShotOrigin, vecShotTarget, colPoint, pHitEntity, m_eWeaponType, pEntity, true, true, true,
-                           true, true, false, false))
+                           true, true, true, false))
     {
         CheckForShootingVehicleOccupant(&pHitEntity, &colPoint, m_eWeaponType, vecShotOrigin, vecShotTarget);
     }
@@ -1911,6 +1909,11 @@ bool CWeapon::FireM16_1stPerson(CPed *pEntity)
     CWorld::bIncludeCarTyres = false;
     CWorld::bIncludeBikers = false;
     CWorld::pIgnoreEntity = NULL;
+
+    // the PS2 works out the camera's heading on the ground, though nothing reads it (0x13A06C)
+    vec2DShotVector.x = TheCamera.Cams[TheCamera.ActiveCam].Front.x;
+    vec2DShotVector.y = TheCamera.Cams[TheCamera.ActiveCam].Front.y;
+    vec2DShotVector.Normalise();
 
     if (pHitEntity)
     {
@@ -1948,7 +1951,8 @@ bool CWeapon::FireM16_1stPerson(CPed *pEntity)
         TheCamera.Cams[TheCamera.ActiveCam].Beta += ((CGeneral::GetRandomNumber() & 127) - 64) * fCameraShakeMult;
         TheCamera.Cams[TheCamera.ActiveCam].Alpha += ((CGeneral::GetRandomNumber() & 127) - 64) * fCameraShakeMult;
 
-        uint8 nFreq = 130 + MIN(1.0, MAX(0.0, (20.0 - pWeaponInfo->GetWeaponFiringRate()) / 80.0)) * 80.0;
+        // floats on the PS2 (0x13A2E0)
+        uint8 nFreq = 130 + MIN(1.0f, MAX(0.0f, (20.0f - pWeaponInfo->GetWeaponFiringRate()) / 80.0f)) * 80.0f;
         uint16 nLength = CTimer::GetTimeStep() * 20000.0f / nFreq;
         CPad::GetPad(pEntity->GetPedType())->StartShake(nLength, nFreq, 0);
     }
@@ -2192,7 +2196,12 @@ void CWeapon::DoDoomAiming(CEntity *pEntity, CVector *pShotOrigin, CVector *pSho
             if (ppResults[i]->GetStatus() != STATUS_TRAIN_MOVING && ppResults[i]->GetStatus() != STATUS_TRAIN_NOT_MOVING &&
                 ppResults[i]->GetStatus() != STATUS_WRECKED)
             {
+                // the PS2 tests for a dying or dead ped, but nothing reads bIgnore (0x13B830), and sums the vertical
+                // distance's square first (0x13BB68)
                 bool bIgnore = false;
+                if (ppResults[i]->GetIsTypePed() &&
+                    (((CPed *)ppResults[i])->GetPedState() == PED_DIE || ((CPed *)ppResults[i])->GetPedState() == PED_DEAD))
+                    bIgnore = true;
 
                 HorizontalDist = CMaths::Sqrt((pEntity->GetMatrix().tx - ppResults[i]->GetMatrix().tx) *
                                                   (pEntity->GetMatrix().tx - ppResults[i]->GetMatrix().tx) +
@@ -2200,9 +2209,9 @@ void CWeapon::DoDoomAiming(CEntity *pEntity, CVector *pShotOrigin, CVector *pSho
                                                   (pEntity->GetMatrix().ty - ppResults[i]->GetMatrix().ty));
                 VerticalDist = ABS(pEntity->GetMatrix().tz - ppResults[i]->GetMatrix().tz);
 
-                if (VerticalDist * 1.5f < HorizontalDist && !bIgnore)
+                if (VerticalDist * 1.5f < HorizontalDist)
                 {
-                    Dist = CMaths::Sqrt(HorizontalDist * HorizontalDist + VerticalDist * VerticalDist);
+                    Dist = CMaths::Sqrt(VerticalDist * VerticalDist + HorizontalDist * HorizontalDist);
                     if (Dist < BestDist)
                     {
                         BestDist = Dist;

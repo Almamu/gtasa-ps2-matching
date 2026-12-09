@@ -227,7 +227,7 @@ glabel func_00182850
     /* 82CEC 00182B6C 2A108202 */  slt        $v0, $s4, $v0
     /* 82CF0 00182B70 6FFF4014 */  bnez       $v0, .L00182930
     /* 82CF4 00182B74 00000000 */   nop
-    /* 82CF8 00182B78 A4130F0C */  jal        func_003C4E90
+    /* 82CF8 00182B78 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 82CFC 00182B7C 00000000 */   nop
     /* 82D00 00182B80 8200013C */  lui        $at, %hi(D_008250D0)
     /* 82D04 00182B84 08000424 */  addiu      $a0, $zero, 0x8

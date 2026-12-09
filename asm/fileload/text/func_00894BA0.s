@@ -33,7 +33,7 @@ glabel func_00894BA0
   .L00894BF0:
     /* 7270 00894BF0 8900053C */  lui        $a1, %hi(D_00897900)
     /* 7274 00894BF4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 7278 00894BF8 20040C0C */  jal        func_00301080
+    /* 7278 00894BF8 20040C0C */  jal        LoadTxd__9CTxdStoreFiPCc
     /* 727C 00894BFC 0079A524 */   addiu     $a1, $a1, %lo(D_00897900)
     /* 7280 00894C00 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 7284 00894C04 2D200002 */   daddu     $a0, $s0, $zero

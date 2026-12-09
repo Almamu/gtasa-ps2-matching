@@ -1898,7 +1898,7 @@ glabel ProcessPlayerVehicleEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 4724D8 00572358 A50043A2 */   sb        $v1, 0xA5($s2)
     /* 4724DC 0057235C 00000000 */  nop
   .L00572360:
-    /* 4724E0 00572360 8CD5150C */  jal        func_00575630
+    /* 4724E0 00572360 8CD5150C */  jal        JustFinishedAccelerationLoop__21CAEVehicleAudioEntityFv
     /* 4724E4 00572364 2D204002 */   daddu     $a0, $s2, $zero
     /* 4724E8 00572368 59004010 */  beqz       $v0, .L005724D0
     /* 4724EC 0057236C 00000000 */   nop

@@ -521,7 +521,7 @@ glabel func_002C1F10
     /* 1C2814 002C2694 6F00043C */  lui        $a0, %hi(StreamedScripts__11CTheScripts)
     /* 1C2818 002C2698 30B28626 */  addiu      $a2, $s4, -0x4DD0
     /* 1C281C 002C269C A0598424 */  addiu      $a0, $a0, %lo(StreamedScripts__11CTheScripts)
-    /* 1C2820 002C26A0 0C05140C */  jal        func_00501430
+    /* 1C2820 002C26A0 0C05140C */  jal        LoadStreamedScript__16CStreamedScriptsFP8RwStreami
     /* 1C2824 002C26A4 2D282002 */   daddu     $a1, $s1, $zero
     /* 1C2828 002C26A8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C282C 002C26AC 00000000 */   nop

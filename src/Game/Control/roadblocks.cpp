@@ -879,7 +879,12 @@ void CRoadBlocks::GenerateRoadBlocks()
     CColPoint TestColPoint;
     CEntity *pEntity;
 
-    if (FindPlayerWanted()->m_nChanceOnRoadBlock && FindPlayerVehicle())
+    // the PS2 tests for no road block first (0x1F1F70)
+    if (!FindPlayerWanted()->m_nChanceOnRoadBlock || !FindPlayerVehicle())
+    {
+        bGenerateDynamicRoadBlocks = false;
+    }
+    else
     {
         if (!bGenerateDynamicRoadBlocks)
         {
@@ -889,10 +894,6 @@ void CRoadBlocks::GenerateRoadBlocks()
             }
         }
         bGenerateDynamicRoadBlocks = true;
-    }
-    else
-    {
-        bGenerateDynamicRoadBlocks = false;
     }
 
     if (bGenerateDynamicRoadBlocks)
@@ -935,14 +936,15 @@ void CRoadBlocks::GenerateRoadBlocks()
                                 {
                                     if (pNode->Width)
                                     {
+                                        // added after the half width on the PS2 (0x1F22C8)
                                         float Reservation = pNode->Width / PF_HALF_WIDTH_SCALE;
 
                                         CreateRoadBlockBetween2Points(
-                                            pNode->GetCoors() + (Reservation + Width * 0.5f) * VecAlongRoadBlock,
+                                            pNode->GetCoors() + (Width * 0.5f + Reservation) * VecAlongRoadBlock,
                                             pNode->GetCoors() + Reservation * VecAlongRoadBlock, false);
                                         CreateRoadBlockBetween2Points(
                                             pNode->GetCoors() - Reservation * VecAlongRoadBlock,
-                                            pNode->GetCoors() - (Reservation + Width * 0.5f) * VecAlongRoadBlock,
+                                            pNode->GetCoors() - (Width * 0.5f + Reservation) * VecAlongRoadBlock,
                                             false);
                                     }
                                     else

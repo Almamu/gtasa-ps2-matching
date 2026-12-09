@@ -18,7 +18,7 @@ glabel func_0088F0A0
     /* 1734 0088F0B4 2D804000 */  daddu      $s0, $v0, $zero
     /* 1738 0088F0B8 8A00053C */  lui        $a1, %hi(D_008A2020)
     /* 173C 0088F0BC 2020A524 */  addiu      $a1, $a1, %lo(D_008A2020)
-    /* 1740 0088F0C0 20040C0C */  jal        func_00301080
+    /* 1740 0088F0C0 20040C0C */  jal        LoadTxd__9CTxdStoreFiPCc
     /* 1744 0088F0C4 2D200002 */   daddu     $a0, $s0, $zero
     /* 1748 0088F0C8 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 174C 0088F0CC 2D200002 */   daddu     $a0, $s0, $zero
@@ -99,7 +99,7 @@ glabel func_0088F0A0
     /* 1878 0088F1F8 2D804000 */  daddu      $s0, $v0, $zero
     /* 187C 0088F1FC 8A00053C */  lui        $a1, %hi(D_008A2040)
     /* 1880 0088F200 4020A524 */  addiu      $a1, $a1, %lo(D_008A2040)
-    /* 1884 0088F204 20040C0C */  jal        func_00301080
+    /* 1884 0088F204 20040C0C */  jal        LoadTxd__9CTxdStoreFiPCc
     /* 1888 0088F208 2D200002 */   daddu     $a0, $s0, $zero
     /* 188C 0088F20C 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 1890 0088F210 2D200002 */   daddu     $a0, $s0, $zero

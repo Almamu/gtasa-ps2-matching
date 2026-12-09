@@ -208,7 +208,7 @@ glabel func_005662B0
     /* 466704 00566584 7C0060E6 */  swc1       $f0, 0x7C($s3)
   .L00566588:
     /* 466708 00566588 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 46670C 0056658C BC05160C */  jal        func_005816F0
+    /* 46670C 0056658C BC05160C */  jal        IsAmbienceRadioActive__12CAudioEngineFv
     /* 466710 00566590 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 466714 00566594 06004010 */  beqz       $v0, .L005665B0
     /* 466718 00566598 00000000 */   nop

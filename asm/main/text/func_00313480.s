@@ -194,14 +194,14 @@ glabel func_00313480
     /* 2138B0 00313730 B4E035C4 */  lwc1       $f21, %lo(D_006FE0B4)($at)
     /* 2138B4 00313734 44048B97 */  lhu        $t3, %gp_rel(D_0066B634)($gp)
     /* 2138B8 00313738 00108244 */  mtc1       $v0, $f2
-    /* 2138BC 0031373C 7000093C */  lui        $t1, %hi(D_006FAEE0)
+    /* 2138BC 0031373C 7000093C */  lui        $t1, %hi(IntroRectangles__11CTheScripts)
     /* 2138C0 00313740 7000083C */  lui        $t0, %hi(D_006FAEE6)
     /* 2138C4 00313744 7000073C */  lui        $a3, %hi(D_006FAEE8)
     /* 2138C8 00313748 7000063C */  lui        $a2, %hi(D_006FAEEC)
     /* 2138CC 0031374C 7000053C */  lui        $a1, %hi(D_006FAEF0)
     /* 2138D0 00313750 7000033C */  lui        $v1, %hi(D_006FAEF4)
     /* 2138D4 00313754 7000023C */  lui        $v0, %hi(D_006FAEF8)
-    /* 2138D8 00313758 E0AE2925 */  addiu      $t1, $t1, %lo(D_006FAEE0)
+    /* 2138D8 00313758 E0AE2925 */  addiu      $t1, $t1, %lo(IntroRectangles__11CTheScripts)
     /* 2138DC 0031375C 04000C24 */  addiu      $t4, $zero, 0x4
     /* 2138E0 00313760 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 2138E4 00313764 00510B00 */  sll        $t2, $t3, 4
@@ -276,10 +276,10 @@ glabel func_00313480
     /* 2139F8 00313878 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 2139FC 0031387C 9802A427 */   addiu     $a0, $sp, 0x298
     /* 213A00 00313880 44048797 */  lhu        $a3, %gp_rel(D_0066B634)($gp)
-    /* 213A04 00313884 7000053C */  lui        $a1, %hi(D_006FAEE0)
+    /* 213A04 00313884 7000053C */  lui        $a1, %hi(IntroRectangles__11CTheScripts)
     /* 213A08 00313888 7000033C */  lui        $v1, %hi(D_006FAF00)
     /* 213A0C 0031388C 9802A493 */  lbu        $a0, 0x298($sp)
-    /* 213A10 00313890 E0AEA524 */  addiu      $a1, $a1, %lo(D_006FAEE0)
+    /* 213A10 00313890 E0AEA524 */  addiu      $a1, $a1, %lo(IntroRectangles__11CTheScripts)
     /* 213A14 00313894 00AF6324 */  addiu      $v1, $v1, %lo(D_006FAF00)
     /* 213A18 00313898 2D100000 */  daddu      $v0, $zero, $zero
     /* 213A1C 0031389C 00310700 */  sll        $a2, $a3, 4
@@ -311,14 +311,14 @@ glabel func_00313480
     /* 213A80 00313900 B0E035C4 */  lwc1       $f21, %lo(ScriptParams)($at)
     /* 213A84 00313904 44048C97 */  lhu        $t4, %gp_rel(D_0066B634)($gp)
     /* 213A88 00313908 00108244 */  mtc1       $v0, $f2
-    /* 213A8C 0031390C 7000093C */  lui        $t1, %hi(D_006FAEE0)
+    /* 213A8C 0031390C 7000093C */  lui        $t1, %hi(IntroRectangles__11CTheScripts)
     /* 213A90 00313910 7000083C */  lui        $t0, %hi(D_006FAEE6)
     /* 213A94 00313914 7000073C */  lui        $a3, %hi(D_006FAEE8)
     /* 213A98 00313918 7000063C */  lui        $a2, %hi(D_006FAEEC)
     /* 213A9C 0031391C 7000053C */  lui        $a1, %hi(D_006FAEF0)
     /* 213AA0 00313920 7000033C */  lui        $v1, %hi(D_006FAEF4)
     /* 213AA4 00313924 7000023C */  lui        $v0, %hi(D_006FAEF8)
-    /* 213AA8 00313928 E0AE2925 */  addiu      $t1, $t1, %lo(D_006FAEE0)
+    /* 213AA8 00313928 E0AE2925 */  addiu      $t1, $t1, %lo(IntroRectangles__11CTheScripts)
     /* 213AAC 0031392C 03000D24 */  addiu      $t5, $zero, 0x3
     /* 213AB0 00313930 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 213AB4 00313934 00510C00 */  sll        $t2, $t4, 4
@@ -391,10 +391,10 @@ glabel func_00313480
     /* 213BC0 00313A40 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 213BC4 00313A44 9402A427 */   addiu     $a0, $sp, 0x294
     /* 213BC8 00313A48 44048797 */  lhu        $a3, %gp_rel(D_0066B634)($gp)
-    /* 213BCC 00313A4C 7000053C */  lui        $a1, %hi(D_006FAEE0)
+    /* 213BCC 00313A4C 7000053C */  lui        $a1, %hi(IntroRectangles__11CTheScripts)
     /* 213BD0 00313A50 7000033C */  lui        $v1, %hi(D_006FAF00)
     /* 213BD4 00313A54 9402A493 */  lbu        $a0, 0x294($sp)
-    /* 213BD8 00313A58 E0AEA524 */  addiu      $a1, $a1, %lo(D_006FAEE0)
+    /* 213BD8 00313A58 E0AEA524 */  addiu      $a1, $a1, %lo(IntroRectangles__11CTheScripts)
     /* 213BDC 00313A5C 00AF6324 */  addiu      $v1, $v1, %lo(D_006FAF00)
     /* 213BE0 00313A60 2D100000 */  daddu      $v0, $zero, $zero
     /* 213BE4 00313A64 00310700 */  sll        $a2, $a3, 4
@@ -504,7 +504,7 @@ glabel func_00313480
     /* 213D6C 00313BEC 00000000 */  nop
   .L00313BF0:
     /* 213D70 00313BF0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 213D74 00313BF4 20040C0C */  jal        func_00301080
+    /* 213D74 00313BF4 20040C0C */  jal        LoadTxd__9CTxdStoreFiPCc
     /* 213D78 00313BF8 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 213D7C 00313BFC 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 213D80 00313C00 2D202002 */   daddu     $a0, $s1, $zero

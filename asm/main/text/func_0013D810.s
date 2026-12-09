@@ -292,7 +292,7 @@ glabel func_0013D810
     /* 3DD9C 0013DC1C 2D28A002 */  daddu      $a1, $s5, $zero
     /* 3DDA0 0013DC20 2D30C002 */  daddu      $a2, $s6, $zero
     /* 3DDA4 0013DC24 2D38E002 */  daddu      $a3, $s7, $zero
-    /* 3DDA8 0013DC28 5CD1040C */  jal        func_00134570
+    /* 3DDA8 0013DC28 5CD1040C */  jal        FireFromCar__7CWeaponFP8CVehiclebb
     /* 3DDAC 0013DC2C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3DDB0 0013DC30 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3DDB4 0013DC34 46006324 */  addiu      $v1, $v1, 0x46

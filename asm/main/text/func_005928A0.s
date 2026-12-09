@@ -38,8 +38,8 @@ glabel func_005928A0
     /* 492A84 00592904 48006014 */  bnez       $v1, .L00592A28
     /* 492A88 00592908 00000000 */   nop
     /* 492A8C 0059290C A0DB838F */  lw         $v1, %gp_rel(D_00668D90)($gp)
-    /* 492A90 00592910 8900023C */  lui        $v0, %hi(D_0088D180)
-    /* 492A94 00592914 80D14224 */  addiu      $v0, $v0, %lo(D_0088D180)
+    /* 492A90 00592910 8900023C */  lui        $v0, %hi(m_aSplashes__14CLoadingScreen)
+    /* 492A94 00592914 80D14224 */  addiu      $v0, $v0, %lo(m_aSplashes__14CLoadingScreen)
     /* 492A98 00592918 2000A527 */  addiu      $a1, $sp, 0x20
     /* 492A9C 0059291C 3C00A627 */  addiu      $a2, $sp, 0x3C
     /* 492AA0 00592920 80180300 */  sll        $v1, $v1, 2
@@ -66,9 +66,9 @@ glabel func_005928A0
     /* 492AEC 0059296C 00000000 */  nop
   .L00592970:
     /* 492AF0 00592970 A0DB838F */  lw         $v1, %gp_rel(D_00668D90)($gp)
-    /* 492AF4 00592974 8900023C */  lui        $v0, %hi(D_0088D180)
+    /* 492AF4 00592974 8900023C */  lui        $v0, %hi(m_aSplashes__14CLoadingScreen)
     /* 492AF8 00592978 2000A527 */  addiu      $a1, $sp, 0x20
-    /* 492AFC 0059297C 80D14224 */  addiu      $v0, $v0, %lo(D_0088D180)
+    /* 492AFC 0059297C 80D14224 */  addiu      $v0, $v0, %lo(m_aSplashes__14CLoadingScreen)
     /* 492B00 00592980 3C00A627 */  addiu      $a2, $sp, 0x3C
     /* 492B04 00592984 80180300 */  sll        $v1, $v1, 2
     /* 492B08 00592988 94C20A0C */  jal        Draw__9CSprite2dFRC5CRectRC5CRGBA
@@ -103,8 +103,8 @@ glabel func_005928A0
   .L005929F0:
     /* 492B70 005929F0 CC198393 */  lbu        $v1, %gp_rel(m_FadeAlpha__14CLoadingScreen)($gp)
     /* 492B74 005929F4 FF000424 */  addiu      $a0, $zero, 0xFF
-    /* 492B78 005929F8 8900023C */  lui        $v0, %hi(D_0088D180)
-    /* 492B7C 005929FC 80D14224 */  addiu      $v0, $v0, %lo(D_0088D180)
+    /* 492B78 005929F8 8900023C */  lui        $v0, %hi(m_aSplashes__14CLoadingScreen)
+    /* 492B7C 005929FC 80D14224 */  addiu      $v0, $v0, %lo(m_aSplashes__14CLoadingScreen)
     /* 492B80 00592A00 2000A527 */  addiu      $a1, $sp, 0x20
     /* 492B84 00592A04 3C00A627 */  addiu      $a2, $sp, 0x3C
     /* 492B88 00592A08 23188300 */  subu       $v1, $a0, $v1
