@@ -29,7 +29,7 @@ glabel func_004BB070
     /* 3BB230 004BB0B0 04000624 */   addiu     $a2, $zero, 0x4
     /* 3BB234 004BB0B4 00000000 */  nop
   .L004BB0B8:
-    /* 3BB238 004BB0B8 141482AF */  sw         $v0, %gp_rel(D_0066C604)($gp)
+    /* 3BB238 004BB0B8 141482AF */  sw         $v0, %gp_rel(mp_QuadTree__17CEntryExitManager)($gp)
     /* 3BB23C 004BB0BC 14000424 */  addiu      $a0, $zero, 0x14
     /* 3BB240 004BB0C0 281480AF */  sw         $zero, %gp_rel(ms_exitEnterState__17CEntryExitManager)($gp)
     /* 3BB244 004BB0C4 2C1480A3 */  sb         $zero, %gp_rel(ms_bDisabled__17CEntryExitManager)($gp)

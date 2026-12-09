@@ -158,7 +158,7 @@ glabel func_0030D3E0
     /* 20D784 0030D604 2D100000 */   daddu     $v0, $zero, $zero
   .L0030D608:
     /* 20D788 0030D608 9000A527 */  addiu      $a1, $sp, 0x90
-    /* 20D78C 0030D60C 80DC070C */  jal        func_001F7200
+    /* 20D78C 0030D60C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 20D790 0030D610 08000624 */   addiu     $a2, $zero, 0x8
     /* 20D794 0030D614 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 20D798 0030D618 9000A427 */   addiu     $a0, $sp, 0x90
@@ -772,7 +772,7 @@ glabel func_0030D3E0
     /* 20E03C 0030DEBC 2D100000 */   daddu     $v0, $zero, $zero
   .L0030DEC0:
     /* 20E040 0030DEC0 9000A527 */  addiu      $a1, $sp, 0x90
-    /* 20E044 0030DEC4 80DC070C */  jal        func_001F7200
+    /* 20E044 0030DEC4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 20E048 0030DEC8 08000624 */   addiu     $a2, $zero, 0x8
     /* 20E04C 0030DECC 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 20E050 0030DED0 9000A427 */   addiu     $a0, $sp, 0x90

@@ -94,7 +94,7 @@ glabel func_00501780
     /* 401A24 005018A4 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
     /* 401A28 005018A8 2D208002 */  daddu      $a0, $s4, $zero
     /* 401A2C 005018AC A803A527 */  addiu      $a1, $sp, 0x3A8
-    /* 401A30 005018B0 80DC070C */  jal        func_001F7200
+    /* 401A30 005018B0 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 401A34 005018B4 08000624 */   addiu     $a2, $zero, 0x8
     /* 401A38 005018B8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 401A3C 005018BC 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
@@ -1581,7 +1581,7 @@ glabel func_00501780
     /* 402F84 00502E04 00000000 */  nop
   jlabel .L00502E08
     /* 402F88 00502E08 B803A527 */  addiu      $a1, $sp, 0x3B8
-    /* 402F8C 00502E0C 80DC070C */  jal        func_001F7200
+    /* 402F8C 00502E0C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 402F90 00502E10 08000624 */   addiu     $a2, $zero, 0x8
     /* 402F94 00502E14 2D208002 */  daddu      $a0, $s4, $zero
     /* 402F98 00502E18 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -1607,7 +1607,7 @@ glabel func_00501780
     /* 402FDC 00502E5C 02000524 */   addiu     $a1, $zero, 0x2
     /* 402FE0 00502E60 2D208002 */  daddu      $a0, $s4, $zero
     /* 402FE4 00502E64 B803A527 */  addiu      $a1, $sp, 0x3B8
-    /* 402FE8 00502E68 80DC070C */  jal        func_001F7200
+    /* 402FE8 00502E68 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 402FEC 00502E6C 08000624 */   addiu     $a2, $zero, 0x8
     /* 402FF0 00502E70 6A00043C */  lui        $a0, %hi(TheText)
     /* 402FF4 00502E74 B803A527 */  addiu      $a1, $sp, 0x3B8
@@ -1876,11 +1876,11 @@ glabel func_00501780
   .L00503240:
     /* 4033C0 00503240 2D208002 */  daddu      $a0, $s4, $zero
     /* 4033C4 00503244 F000A527 */  addiu      $a1, $sp, 0xF0
-    /* 4033C8 00503248 80DC070C */  jal        func_001F7200
+    /* 4033C8 00503248 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 4033CC 0050324C 18000624 */   addiu     $a2, $zero, 0x18
     /* 4033D0 00503250 2D208002 */  daddu      $a0, $s4, $zero
     /* 4033D4 00503254 E000A527 */  addiu      $a1, $sp, 0xE0
-    /* 4033D8 00503258 80DC070C */  jal        func_001F7200
+    /* 4033D8 00503258 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 4033DC 0050325C 10000624 */   addiu     $a2, $zero, 0x10
     /* 4033E0 00503260 2D208002 */  daddu      $a0, $s4, $zero
     /* 4033E4 00503264 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -2068,7 +2068,7 @@ glabel func_00501780
     /* 403674 005034F4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L005034F8
     /* 403678 005034F8 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 40367C 005034FC 80DC070C */  jal        func_001F7200
+    /* 40367C 005034FC 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 403680 00503500 10000624 */   addiu     $a2, $zero, 0x10
     /* 403684 00503504 F4030010 */  b          .L005044D8
     /* 403688 00503508 2D100000 */   daddu     $v0, $zero, $zero
@@ -3019,11 +3019,11 @@ glabel func_00501780
     /* 40443C 005042BC 2D208002 */  daddu      $a0, $s4, $zero
     /* 404440 005042C0 B0E0318C */  lw         $s1, %lo(ScriptParams)($at)
     /* 404444 005042C4 F000A527 */  addiu      $a1, $sp, 0xF0
-    /* 404448 005042C8 80DC070C */  jal        func_001F7200
+    /* 404448 005042C8 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 40444C 005042CC 18000624 */   addiu     $a2, $zero, 0x18
     /* 404450 005042D0 2D208002 */  daddu      $a0, $s4, $zero
     /* 404454 005042D4 E000A527 */  addiu      $a1, $sp, 0xE0
-    /* 404458 005042D8 80DC070C */  jal        func_001F7200
+    /* 404458 005042D8 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 40445C 005042DC 10000624 */   addiu     $a2, $zero, 0x10
     /* 404460 005042E0 2D208002 */  daddu      $a0, $s4, $zero
     /* 404464 005042E4 F4DD070C */  jal        CollectParameters__14CRunningScriptFs

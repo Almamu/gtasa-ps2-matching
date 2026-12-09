@@ -294,7 +294,7 @@ glabel MoveBonesToTarget__9IKChain_cFv
     /* 3FA2B4 004FA134 04004010 */  beqz       $v0, .L004FA148
     /* 3FA2B8 004FA138 00000000 */   nop
     /* 3FA2BC 004FA13C 18008CC6 */  lwc1       $f12, 0x18($s4)
-    /* 3FA2C0 004FA140 A4E3130C */  jal        func_004F8E90
+    /* 3FA2C0 004FA140 A4E3130C */  jal        Limit__10BoneNode_cFf
     /* 3FA2C4 004FA144 2D204002 */   daddu     $a0, $s2, $zero
   .L004FA148:
     /* 3FA2C8 004FA148 2C00428E */  lw         $v0, 0x2C($s2)

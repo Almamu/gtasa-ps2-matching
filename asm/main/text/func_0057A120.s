@@ -474,7 +474,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A954 0057A7D4 000D0046 */  add.s      $f20, $f1, $f0
     /* 47A958 0057A7D8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 47A95C 0057A7DC 00688244 */  mtc1       $v0, $f13
-    /* 47A960 0057A7E0 B4ED150C */  jal        func_0057B6D0
+    /* 47A960 0057A7E0 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47A964 0057A7E4 06A30046 */   mov.s     $f12, $f20
     /* 47A968 0057A7E8 3F000010 */  b          .L0057A8E8
     /* 47A96C 0057A7EC 00000000 */   nop
@@ -497,7 +497,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A9AC 0057A82C 00108244 */  mtc1       $v0, $f2
     /* 47A9B0 0057A830 46C30046 */  mov.s      $f13, $f24
     /* 47A9B4 0057A834 C0150046 */  add.s      $f23, $f2, $f0
-    /* 47A9B8 0057A838 B4ED150C */  jal        func_0057B6D0
+    /* 47A9B8 0057A838 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47A9BC 0057A83C 00BB0146 */   add.s     $f12, $f23, $f1
     /* 47A9C0 0057A840 78D980C7 */  lwc1       $f0, %gp_rel(D_00668B68)($gp)
     /* 47A9C4 0057A844 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -506,7 +506,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A9D0 0057A850 01000524 */  addiu      $a1, $zero, 0x1
     /* 47A9D4 0057A854 13000624 */  addiu      $a2, $zero, 0x13
     /* 47A9D8 0057A858 2D380000 */  daddu      $a3, $zero, $zero
-    /* 47A9DC 0057A85C B4ED150C */  jal        func_0057B6D0
+    /* 47A9DC 0057A85C B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47A9E0 0057A860 00A30046 */   add.s     $f12, $f20, $f0
     /* 47A9E4 0057A864 20000010 */  b          .L0057A8E8
     /* 47A9E8 0057A868 00000000 */   nop
@@ -517,14 +517,14 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47A9F8 0057A878 02000524 */  addiu      $a1, $zero, 0x2
     /* 47A9FC 0057A87C 14000624 */  addiu      $a2, $zero, 0x14
     /* 47AA00 0057A880 05000724 */  addiu      $a3, $zero, 0x5
-    /* 47AA04 0057A884 B4ED150C */  jal        func_0057B6D0
+    /* 47AA04 0057A884 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47AA08 0057A888 46C30046 */   mov.s     $f13, $f24
     /* 47AA0C 0057A88C 06B30046 */  mov.s      $f12, $f22
     /* 47AA10 0057A890 2D202002 */  daddu      $a0, $s1, $zero
     /* 47AA14 0057A894 46C30046 */  mov.s      $f13, $f24
     /* 47AA18 0057A898 04000524 */  addiu      $a1, $zero, 0x4
     /* 47AA1C 0057A89C 14000624 */  addiu      $a2, $zero, 0x14
-    /* 47AA20 0057A8A0 B4ED150C */  jal        func_0057B6D0
+    /* 47AA20 0057A8A0 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47AA24 0057A8A4 12000724 */   addiu     $a3, $zero, 0x12
     /* 47AA28 0057A8A8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 47AA2C 0057A8AC 2D202002 */  daddu      $a0, $s1, $zero
@@ -532,7 +532,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47AA34 0057A8B4 03000524 */  addiu      $a1, $zero, 0x3
     /* 47AA38 0057A8B8 06AB0046 */  mov.s      $f12, $f21
     /* 47AA3C 0057A8BC 14000624 */  addiu      $a2, $zero, 0x14
-    /* 47AA40 0057A8C0 B4ED150C */  jal        func_0057B6D0
+    /* 47AA40 0057A8C0 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47AA44 0057A8C4 17000724 */   addiu     $a3, $zero, 0x17
     /* 47AA48 0057A8C8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 47AA4C 0057A8CC 2D202002 */  daddu      $a0, $s1, $zero
@@ -540,7 +540,7 @@ glabel ProcessAIHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47AA54 0057A8D4 01000524 */  addiu      $a1, $zero, 0x1
     /* 47AA58 0057A8D8 06A30046 */  mov.s      $f12, $f20
     /* 47AA5C 0057A8DC 14000624 */  addiu      $a2, $zero, 0x14
-    /* 47AA60 0057A8E0 B4ED150C */  jal        func_0057B6D0
+    /* 47AA60 0057A8E0 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47AA64 0057A8E4 03000724 */   addiu     $a3, $zero, 0x3
   .L0057A8E8:
     /* 47AA68 0057A8E8 5000A427 */  addiu      $a0, $sp, 0x50

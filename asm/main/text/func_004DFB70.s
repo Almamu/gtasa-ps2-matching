@@ -94,13 +94,13 @@ glabel func_004DFB70
     /* 3DFE28 004DFCA8 A040033C */  lui        $v1, (0x40A00000 >> 16)
     /* 3DFE2C 004DFCAC 00688344 */  mtc1       $v1, $f13
     /* 3DFE30 004DFCB0 03030146 */  div.s      $f12, $f0, $f1
-    /* 3DFE34 004DFCB4 6500013C */  lui        $at, %hi(D_0064D600)
-    /* 3DFE38 004DFCB8 00D6268C */  lw         $a2, %lo(D_0064D600)($at)
+    /* 3DFE34 004DFCB4 6500013C */  lui        $at, %hi(ms_iMaxSeekTime__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 3DFE38 004DFCB8 00D6268C */  lw         $a2, %lo(ms_iMaxSeekTime__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3DFE3C 004DFCBC 6500013C */  lui        $at, %hi(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3DFE40 004DFCC0 08D6278C */  lw         $a3, %lo(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3DFE44 004DFCC4 00000000 */  nop
     /* 3DFE48 004DFCC8 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
-    /* 3DFE4C 004DFCCC B4EB0A0C */  jal        func_002BAED0
+    /* 3DFE4C 004DFCCC B4EB0A0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP7CEntityiifffUcUc
     /* 3DFE50 004DFCD0 20D62EC4 */   lwc1      $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
   .L004DFCD4:
     /* 3DFE54 004DFCD4 6600033C */  lui        $v1, %hi(__vt__32CEntitySeekPosCalculatorXYOffset)

@@ -277,11 +277,11 @@ glabel ProcessDummyTrainEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47DF5C 0057DDDC 34080046 */  c.lt.s     $f1, $f0
     /* 47DF60 0057DDE0 0D000045 */  bc1f       .L0057DE18
     /* 47DF64 0057DDE4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 47DF68 0057DDE8 3828090C */  jal        func_0024A0E0
+    /* 47DF68 0057DDE8 3828090C */  jal        GetAccelerate__4CPadFv
     /* 47DF6C 0057DDEC 00000000 */   nop
     /* 47DF70 0057DDF0 2D200002 */  daddu      $a0, $s0, $zero
     /* 47DF74 0057DDF4 3C840200 */  dsll32     $s0, $v0, 16
-    /* 47DF78 0057DDF8 8826090C */  jal        func_00249A20
+    /* 47DF78 0057DDF8 8826090C */  jal        GetBrake__4CPadFv
     /* 47DF7C 0057DDFC 3F841000 */   dsra32    $s0, $s0, 16
     /* 47DF80 0057DE00 3C140200 */  dsll32     $v0, $v0, 16
     /* 47DF84 0057DE04 3F140200 */  dsra32     $v0, $v0, 16
@@ -295,13 +295,13 @@ glabel ProcessDummyTrainEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47DFA0 0057DE20 36B80046 */  c.le.s     $f23, $f0
     /* 47DFA4 0057DE24 06000145 */  bc1t       .L0057DE40
     /* 47DFA8 0057DE28 2D200002 */   daddu     $a0, $s0, $zero
-    /* 47DFAC 0057DE2C 3828090C */  jal        func_0024A0E0
+    /* 47DFAC 0057DE2C 3828090C */  jal        GetAccelerate__4CPadFv
     /* 47DFB0 0057DE30 00000000 */   nop
     /* 47DFB4 0057DE34 00008244 */  mtc1       $v0, $f0
     /* 47DFB8 0057DE38 09000010 */  b          .L0057DE60
     /* 47DFBC 0057DE3C A0008046 */   cvt.s.w   $f2, $f0
   .L0057DE40:
-    /* 47DFC0 0057DE40 8826090C */  jal        func_00249A20
+    /* 47DFC0 0057DE40 8826090C */  jal        GetBrake__4CPadFv
     /* 47DFC4 0057DE44 2D200002 */   daddu     $a0, $s0, $zero
     /* 47DFC8 0057DE48 3C140200 */  dsll32     $v0, $v0, 16
     /* 47DFCC 0057DE4C 3F140200 */  dsra32     $v0, $v0, 16

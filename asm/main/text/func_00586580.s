@@ -418,7 +418,7 @@ glabel ComputeRouteRoundEntityBoundingBox__20CPedGeometryAnalyserFRC4CPedRC7CVec
     /* 486CF0 00586B70 00000000 */   nop
     /* 486CF4 00586B74 0C01A58F */  lw         $a1, 0x10C($sp)
     /* 486CF8 00586B78 2D20E002 */  daddu      $a0, $s7, $zero
-    /* 486CFC 00586B7C 0419160C */  jal        func_00586410
+    /* 486CFC 00586B7C 0419160C */  jal        ComputeEntityBoundingSphere__20CPedGeometryAnalyserFRC4CPedR7CEntityR10CColSphere
     /* 486D00 00586B80 F001A627 */   addiu     $a2, $sp, 0x1F0
     /* 486D04 00586B84 040043C6 */  lwc1       $f3, 0x4($s2)
     /* 486D08 00586B88 9804A427 */  addiu      $a0, $sp, 0x498

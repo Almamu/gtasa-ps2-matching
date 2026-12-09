@@ -259,7 +259,7 @@ glabel RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 1A2434 002A22B4 2D202002 */   daddu     $a0, $s1, $zero
   .L002A22B8:
     /* 1A2438 002A22B8 01000424 */  addiu      $a0, $zero, 0x1
-    /* 1A243C 002A22BC C806160C */  jal        func_00581B20
+    /* 1A243C 002A22BC C806160C */  jal        Update__11CAudioZonesFb7CVector
     /* 1A2440 002A22C0 5000A527 */   addiu     $a1, $sp, 0x50
     /* 1A2444 002A22C4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1A2448 002A22C8 01000524 */  addiu      $a1, $zero, 0x1

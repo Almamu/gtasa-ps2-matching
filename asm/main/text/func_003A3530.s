@@ -238,9 +238,9 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3A04 003A3884 B8000424 */   addiu     $a0, $zero, 0xB8
     /* 2A3A08 003A3888 19004010 */  beqz       $v0, .L003A38F0
     /* 2A3A0C 003A388C 2DA84000 */   daddu     $s5, $v0, $zero
-    /* 2A3A10 003A3890 6500013C */  lui        $at, %hi(D_00650340)
+    /* 2A3A10 003A3890 6500013C */  lui        $at, %hi(ms_iMaxSlots__20CPedShelterAttractor)
     /* 2A3A14 003A3894 2D286002 */  daddu      $a1, $s3, $zero
-    /* 2A3A18 003A3898 4003288C */  lw         $t0, %lo(D_00650340)($at)
+    /* 2A3A18 003A3898 4003288C */  lw         $t0, %lo(ms_iMaxSlots__20CPedShelterAttractor)($at)
     /* 2A3A1C 003A389C 2D304002 */  daddu      $a2, $s2, $zero
     /* 2A3A20 003A38A0 2D382002 */  daddu      $a3, $s1, $zero
     /* 2A3A24 003A38A4 6500013C */  lui        $at, %hi(D_00650348)

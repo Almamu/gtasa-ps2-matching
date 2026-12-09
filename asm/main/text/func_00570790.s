@@ -44,10 +44,10 @@ glabel func_00570790
     /* 470980 00570800 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 470984 00570804 C018848F */   lw        $a0, %gp_rel(s_pPlayerDriver__21CAEVehicleAudioEntity)($gp)
     /* 470988 00570808 2D804000 */  daddu      $s0, $v0, $zero
-    /* 47098C 0057080C 3828090C */  jal        func_0024A0E0
+    /* 47098C 0057080C 3828090C */  jal        GetAccelerate__4CPadFv
     /* 470990 00570810 2D200002 */   daddu     $a0, $s0, $zero
     /* 470994 00570814 2D200002 */  daddu      $a0, $s0, $zero
-    /* 470998 00570818 8826090C */  jal        func_00249A20
+    /* 470998 00570818 8826090C */  jal        GetBrake__4CPadFv
     /* 47099C 0057081C 200022A6 */   sh        $v0, 0x20($s1)
     /* 4709A0 00570820 220022A6 */  sh         $v0, 0x22($s1)
     /* 4709A4 00570824 00000000 */  nop

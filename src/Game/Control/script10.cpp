@@ -125,10 +125,10 @@ void CRunningScript::ScriptTaskPickUpObject(Int32 CurrCommand)
 
     Int32 flags;
     CollectParameters(1);
-    // PC sets it and then overrides it, where Android has an if/else
+    // PC sets it and then overrides it, where Android has an if/else; the PS2 ors the flag in
     flags = ABA_FLAG_ISPARTIAL;
     if (!ScriptParams[0])
-        flags = ABA_FLAG_ISPARTIAL | ABA_FLAG_ISFINISHAUTOREMOVE;
+        flags |= ABA_FLAG_ISFINISHAUTOREMOVE;  // an ori (0x4CFC5C)
 
     if (bUseBlankId)
         pTaskSecond = new CTaskSimpleHoldEntity(pObj, &TempVec, nBone, nOrientateFlags, nAnimId, ANIM_STD_PED, false);

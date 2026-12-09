@@ -14,7 +14,7 @@ dlabel __vt__21CEventSeenPanickedPed
     /* 55DB40 0065D9C0 B0BF3E00 */ .word func_003EBFB0
     /* 55DB44 0065D9C4 C0BF3E00 */ .word func_003EBFC0
     /* 55DB48 0065D9C8 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55DB4C 0065D9CC 80B33E00 */ .word func_003EB380
+    /* 55DB4C 0065D9CC 80B33E00 */ .word AffectsPed__21CEventSeenPanickedPedCFP4CPed
     /* 55DB50 0065D9D0 A0F31300 */ .word func_0013F3A0
     /* 55DB54 0065D9D4 B0F31300 */ .word func_0013F3B0
     /* 55DB58 0065D9D8 C0F31300 */ .word nullsub_479__Fv

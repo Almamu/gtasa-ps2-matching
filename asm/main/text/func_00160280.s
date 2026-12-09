@@ -26,7 +26,7 @@ glabel func_00160280
     /* 60430 001602B0 FF00B030 */  andi       $s0, $a1, 0xFF
     /* 60434 001602B4 D823090C */  jal        GetPad__4CPadFi
     /* 60438 001602B8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 6043C 001602BC 8826090C */  jal        func_00249A20
+    /* 6043C 001602BC 8826090C */  jal        GetBrake__4CPadFv
     /* 60440 001602C0 2D204000 */   daddu     $a0, $v0, $zero
     /* 60444 001602C4 00088244 */  mtc1       $v0, $f1
     /* 60448 001602C8 A80423C6 */  lwc1       $f3, 0x4A8($s1)
@@ -79,7 +79,7 @@ glabel func_00160280
     /* 604F0 00160370 2D200002 */  daddu      $a0, $s0, $zero
     /* 604F4 00160374 D823090C */  jal        GetPad__4CPadFi
     /* 604F8 00160378 A80420AE */   sw        $zero, 0x4A8($s1)
-    /* 604FC 0016037C 3828090C */  jal        func_0024A0E0
+    /* 604FC 0016037C 3828090C */  jal        GetAccelerate__4CPadFv
     /* 60500 00160380 2D204000 */   daddu     $a0, $v0, $zero
     /* 60504 00160384 00088244 */  mtc1       $v0, $f1
     /* 60508 00160388 00000000 */  nop

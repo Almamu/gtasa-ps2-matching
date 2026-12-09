@@ -22,8 +22,8 @@ glabel func_004718E0
     /* 371A84 00471904 0800108E */  lw         $s0, 0x8($s0)
     /* 371A88 00471908 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 371A8C 0047190C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 371A90 00471910 6600023C */  lui        $v0, %hi(D_006617E0)
-    /* 371A94 00471914 E0174224 */  addiu      $v0, $v0, %lo(D_006617E0)
+    /* 371A90 00471910 6600023C */  lui        $v0, %hi(__vt__20CTaskSimpleArrestPed)
+    /* 371A94 00471914 E0174224 */  addiu      $v0, $v0, %lo(__vt__20CTaskSimpleArrestPed)
     /* 371A98 00471918 000022AE */  sw         $v0, 0x0($s1)
     /* 371A9C 0047191C 080030AE */  sw         $s0, 0x8($s1)
     /* 371AA0 00471920 0C0020A2 */  sb         $zero, 0xC($s1)

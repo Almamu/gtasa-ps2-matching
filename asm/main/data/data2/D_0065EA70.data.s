@@ -16,7 +16,7 @@ dlabel __vt__23CTaskSimpleRunNamedAnim
     /* 55EC08 0065EA88 A0F23F00 */ .word func_003FF2A0
     /* 55EC0C 0065EA8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EC10 0065EA90 10CF3F00 */ .word MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
-    /* 55EC14 0065EA94 A0D53F00 */ .word func_003FD5A0
+    /* 55EC14 0065EA94 A0D53F00 */ .word ProcessPed__23CTaskSimpleRunNamedAnimFP4CPed
     /* 55EC18 0065EA98 B0FA1F00 */ .word func_001FFAB0
     /* 55EC1C 0065EA9C 00000000 */ .word 0x00000000
 enddlabel __vt__23CTaskSimpleRunNamedAnim

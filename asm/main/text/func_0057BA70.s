@@ -175,7 +175,7 @@ glabel ProcessDummyBicycle__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47BE44 0057BCC4 06004010 */  beqz       $v0, .L0057BCE0
     /* 47BE48 0057BCC8 C2BD0046 */   mul.s     $f23, $f23, $f0
     /* 47BE4C 0057BCCC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 47BE50 0057BCD0 40F0150C */  jal        func_0057C100
+    /* 47BE50 0057BCD0 40F0150C */  jal        GetBaseVolumeForBicycleTyre__21CAEVehicleAudioEntityFf
     /* 47BE54 0057BCD4 06A30046 */   mov.s     $f12, $f20
     /* 47BE58 0057BCD8 03000010 */  b          .L0057BCE8
     /* 47BE5C 0057BCDC 01001064 */   daddiu    $s0, $zero, 0x1

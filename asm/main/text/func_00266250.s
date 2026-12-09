@@ -17,7 +17,7 @@ glabel CheckPoolsEmpty__6CPoolsFv
     /* 1663E0 00266260 2000B27F */  sq         $s2, 0x20($sp)
     /* 1663E4 00266264 1000B17F */  sq         $s1, 0x10($sp)
     /* 1663E8 00266268 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1663EC 0026626C F8C1060C */  jal        func_001B07E0
+    /* 1663EC 0026626C F8C1060C */  jal        GetNoOfUsedSpaces__21CPool_LT_4CPed_CM_7CCopPed_GT_Fv
     /* 1663F0 00266270 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 1663F4 00266274 5891070C */  jal        GetNoOfUsedSpaces__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fv
     /* 1663F8 00266278 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)

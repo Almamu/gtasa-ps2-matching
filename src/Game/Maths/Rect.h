@@ -105,10 +105,11 @@ public:
         return true;
     }
 
+    // halved by a division on the PS2 (CEntryExitManager::FindNearestDoor, 0x4BE2BC)
     void GetCentre(float &x, float &y) const
     {
-        x = (left + right) * 0.5f;
-        y = (top + bottom) * 0.5f;
+        x = (left + right) / 2.0f;
+        y = (top + bottom) / 2.0f;
     }
 
     // Android's; libGTASA's DWARF declares it at its Rect.h:37 and defines it at :180, inlined in 30 units

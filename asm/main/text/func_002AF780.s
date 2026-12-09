@@ -159,7 +159,7 @@ glabel func_002AF780
     /* 1AFB40 002AF9C0 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 1AFB44 002AF9C4 102B8424 */   addiu     $a0, $a0, %lo(D_007C2B10)
   .L002AF9C8:
-    /* 1AFB48 002AF9C8 D40B81C7 */  lwc1       $f1, %gp_rel(D_0066BDC4)($gp)
+    /* 1AFB48 002AF9C8 D40B81C7 */  lwc1       $f1, %gp_rel(OddJob2OffTimer)($gp)
     /* 1AFB4C 002AF9CC 00008044 */  mtc1       $zero, $f0
     /* 1AFB50 002AF9D0 00000000 */  nop
     /* 1AFB54 002AF9D4 36080046 */  c.le.s     $f1, $f0
@@ -203,21 +203,21 @@ glabel func_002AF780
     /* 1AFBE0 002AFA60 60008046 */  cvt.s.w    $f1, $f0
     /* 1AFBE4 002AFA64 40080146 */  add.s      $f1, $f1, $f1
   .L002AFA68:
-    /* 1AFBE8 002AFA68 D40B80C7 */  lwc1       $f0, %gp_rel(D_0066BDC4)($gp)
+    /* 1AFBE8 002AFA68 D40B80C7 */  lwc1       $f0, %gp_rel(OddJob2OffTimer)($gp)
     /* 1AFBEC 002AFA6C 01000146 */  sub.s      $f0, $f0, $f1
-    /* 1AFBF0 002AFA70 D40B80E7 */  swc1       $f0, %gp_rel(D_0066BDC4)($gp)
+    /* 1AFBF0 002AFA70 D40B80E7 */  swc1       $f0, %gp_rel(OddJob2OffTimer)($gp)
   .L002AFA74:
     /* 1AFBF4 002AFA74 7C00013C */  lui        $at, %hi(D_007C2C10)
     /* 1AFBF8 002AFA78 102C2390 */  lbu        $v1, %lo(D_007C2C10)($at)
     /* 1AFBFC 002AFA7C 99006010 */  beqz       $v1, .L002AFCE4
     /* 1AFC00 002AFA80 00000000 */   nop
-    /* 1AFC04 002AFA84 D40B81C7 */  lwc1       $f1, %gp_rel(D_0066BDC4)($gp)
+    /* 1AFC04 002AFA84 D40B81C7 */  lwc1       $f1, %gp_rel(OddJob2OffTimer)($gp)
     /* 1AFC08 002AFA88 00008044 */  mtc1       $zero, $f0
     /* 1AFC0C 002AFA8C 00000000 */  nop
     /* 1AFC10 002AFA90 36080046 */  c.le.s     $f1, $f0
     /* 1AFC14 002AFA94 93000045 */  bc1f       .L002AFCE4
     /* 1AFC18 002AFA98 00000000 */   nop
-    /* 1AFC1C 002AFA9C C80B8587 */  lh         $a1, %gp_rel(D_0066BDB8)($gp)
+    /* 1AFC1C 002AFA9C C80B8587 */  lh         $a1, %gp_rel(OddJob2On)($gp)
     /* 1AFC20 002AFAA0 03000324 */  addiu      $v1, $zero, 0x3
     /* 1AFC24 002AFAA4 4A00A310 */  beq        $a1, $v1, .L002AFBD0
     /* 1AFC28 002AFAA8 02000424 */   addiu     $a0, $zero, 0x2
@@ -230,7 +230,7 @@ glabel func_002AF780
     /* 1AFC44 002AFAC4 5D000010 */  b          .L002AFC3C
     /* 1AFC48 002AFAC8 00000000 */   nop
   .L002AFACC:
-    /* 1AFC4C 002AFACC C80B83A7 */  sh         $v1, %gp_rel(D_0066BDB8)($gp)
+    /* 1AFC4C 002AFACC C80B83A7 */  sh         $v1, %gp_rel(OddJob2On)($gp)
     /* 1AFC50 002AFAD0 BE43033C */  lui        $v1, (0x43BE0000 >> 16)
     /* 1AFC54 002AFAD4 59000010 */  b          .L002AFC3C
     /* 1AFC58 002AFAD8 D00B83AF */   sw        $v1, %gp_rel(D_0066BDC0)($gp)
@@ -260,7 +260,7 @@ glabel func_002AF780
     /* 1AFCB0 002AFB30 42000010 */  b          .L002AFC3C
     /* 1AFCB4 002AFB34 D00B80E7 */   swc1      $f0, %gp_rel(D_0066BDC0)($gp)
   .L002AFB38:
-    /* 1AFCB8 002AFB38 C80B84A7 */  sh         $a0, %gp_rel(D_0066BDB8)($gp)
+    /* 1AFCB8 002AFB38 C80B84A7 */  sh         $a0, %gp_rel(OddJob2On)($gp)
     /* 1AFCBC 002AFB3C 3F000010 */  b          .L002AFC3C
     /* 1AFCC0 002AFB40 CC0B80A7 */   sh        $zero, %gp_rel(D_0066BDBC)($gp)
   .L002AFB44:
@@ -300,7 +300,7 @@ glabel func_002AF780
     /* 1AFD40 002AFBC0 00000000 */   nop
     /* 1AFD44 002AFBC4 03000324 */  addiu      $v1, $zero, 0x3
     /* 1AFD48 002AFBC8 1C000010 */  b          .L002AFC3C
-    /* 1AFD4C 002AFBCC C80B83A7 */   sh        $v1, %gp_rel(D_0066BDB8)($gp)
+    /* 1AFD4C 002AFBCC C80B83A7 */   sh        $v1, %gp_rel(OddJob2On)($gp)
   .L002AFBD0:
     /* 1AFD50 002AFBD0 D00B81C7 */  lwc1       $f1, %gp_rel(D_0066BDC0)($gp)
     /* 1AFD54 002AFBD4 A040033C */  lui        $v1, (0x40A00000 >> 16)
@@ -325,11 +325,11 @@ glabel func_002AF780
     /* 1AFD9C 002AFC1C 07000045 */  bc1f       .L002AFC3C
     /* 1AFDA0 002AFC20 D00B81E7 */   swc1      $f1, %gp_rel(D_0066BDC0)($gp)
     /* 1AFDA4 002AFC24 88130324 */  addiu      $v1, $zero, 0x1388
-    /* 1AFDA8 002AFC28 C80B80A7 */  sh         $zero, %gp_rel(D_0066BDB8)($gp)
+    /* 1AFDA8 002AFC28 C80B80A7 */  sh         $zero, %gp_rel(OddJob2On)($gp)
     /* 1AFDAC 002AFC2C 00008344 */  mtc1       $v1, $f0
     /* 1AFDB0 002AFC30 00000000 */  nop
     /* 1AFDB4 002AFC34 20008046 */  cvt.s.w    $f0, $f0
-    /* 1AFDB8 002AFC38 D40B80E7 */  swc1       $f0, %gp_rel(D_0066BDC4)($gp)
+    /* 1AFDB8 002AFC38 D40B80E7 */  swc1       $f0, %gp_rel(OddJob2OffTimer)($gp)
   .L002AFC3C:
     /* 1AFDBC 002AFC3C 7C00013C */  lui        $at, %hi(D_007C2A10)
     /* 1AFDC0 002AFC40 102A2390 */  lbu        $v1, %lo(D_007C2A10)($at)

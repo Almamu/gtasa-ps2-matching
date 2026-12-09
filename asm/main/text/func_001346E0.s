@@ -1775,7 +1775,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 36250 001360D0 E001A927 */  addiu      $t1, $sp, 0x1E0
     /* 36254 001360D4 2001AA27 */  addiu      $t2, $sp, 0x120
     /* 36258 001360D8 2C01A0AF */  sw         $zero, 0x12C($sp)
-    /* 3625C 001360DC 30E9040C */  jal        func_0013A4C0
+    /* 3625C 001360DC 30E9040C */  jal        SetUpPelletCol__7CWeaponFiP7CEntityP7CEntityR7CVectorR9CColPointR7CMatrix
     /* 36260 001360E0 3C01A0AF */   sw        $zero, 0x13C($sp)
     /* 36264 001360E4 2D900000 */  daddu      $s2, $zero, $zero
     /* 36268 001360E8 05000010 */  b          .L00136100
@@ -1822,11 +1822,11 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
   .L0013617C:
     /* 362FC 0013617C 1400068E */  lw         $a2, 0x14($s0)
     /* 36300 00136180 7200083C */  lui        $t0, %hi(m_aTempColPts__6CWorld)
-    /* 36304 00136184 6900053C */  lui        $a1, %hi(D_00688320)
+    /* 36304 00136184 6900053C */  lui        $a1, %hi(ms_PelletTestCol__7CWeapon)
     /* 36308 00136188 80760825 */  addiu      $t0, $t0, %lo(m_aTempColPts__6CWorld)
     /* 3630C 0013618C 2D384002 */  daddu      $a3, $s2, $zero
     /* 36310 00136190 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 36314 00136194 2083A524 */  addiu      $a1, $a1, %lo(D_00688320)
+    /* 36314 00136194 2083A524 */  addiu      $a1, $a1, %lo(ms_PelletTestCol__7CWeapon)
     /* 36318 00136198 E000AA27 */  addiu      $t2, $sp, 0xE0
     /* 3631C 0013619C 2D480001 */  daddu      $t1, $t0, $zero
     /* 36320 001361A0 788E040C */  jal        ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModelP9CColPointP9CColPointPfb

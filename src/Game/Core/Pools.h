@@ -33,7 +33,7 @@ class CVehicle;
 #define NUM_PTRNODE_SINGLES 70000  // real name unknown
 #define NUM_PTRNODE_DOUBLES 3200  // real name unknown
 #define NUM_ENTRYINFONODES 500  // real name unknown
-#define NUM_PEDS 140  // real name unknown
+#define NUM_PEDS 74  // real name unknown; the PS2's pool (CPools::Initialise, 26608c: 0x4a)
 #define NUM_VEHICLES 110  // real name unknown
 #define NUM_BUILDINGS 13000  // real name unknown
 #define NUM_OBJECTS 350  // real name unknown

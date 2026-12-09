@@ -48,7 +48,7 @@ float CAEAudioEnvironment::GetDopplerRelativeFrequency(float fOldDistance, float
 
     TimeStep = TimeNewDistanceUpdated - TimeOldDistanceUpdated;
 
-    fRelativeVelocityMpS = fDistanceChange * 1000.0 / (float)TimeStep * fDopplerScale;
+    fRelativeVelocityMpS = fDistanceChange * 1000.0f / (float)TimeStep * fDopplerScale;
 
     fAbsRelativeVelocityMpS = CMaths::Abs(fRelativeVelocityMpS);
     if (fAbsRelativeVelocityMpS >= AE_SPEED_OF_SOUND)

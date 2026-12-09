@@ -468,7 +468,7 @@ glabel func_003DB210
     /* 2DBA60 003DB8E0 45000010 */  b          .L003DB9F8
     /* 2DBA64 003DB8E4 740860E6 */   swc1      $f0, 0x874($s3)
   .L003DB8E8:
-    /* 2DBA68 003DB8E8 3828090C */  jal        func_0024A0E0
+    /* 2DBA68 003DB8E8 3828090C */  jal        GetAccelerate__4CPadFv
     /* 2DBA6C 003DB8EC 2D202002 */   daddu     $a0, $s1, $zero
     /* 2DBA70 003DB8F0 00088244 */  mtc1       $v0, $f1
     /* 2DBA74 003DB8F4 003F043C */  lui        $a0, (0x3F000000 >> 16)
@@ -544,7 +544,7 @@ glabel func_003DB210
     /* 2DBB7C 003DB9FC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2DBB80 003DBA00 BC160200 */  dsll32     $v0, $v0, 26
     /* 2DBB84 003DBA04 FE170200 */  dsrl32     $v0, $v0, 31
-    /* 2DBB88 003DBA08 BC5E0B0C */  jal        func_002D7AF0
+    /* 2DBB88 003DBA08 BC5E0B0C */  jal        UpdateStatsWhenCycling__6CStatsFbP4CBmx
     /* 2DBB8C 003DBA0C 2B200200 */   sltu      $a0, $zero, $v0
     /* 2DBB90 003DBA10 2826090C */  jal        CarGunJustDown__4CPadFv
     /* 2DBB94 003DBA14 2D202002 */   daddu     $a0, $s1, $zero

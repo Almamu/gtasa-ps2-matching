@@ -150,14 +150,14 @@ glabel func_0043C940
     /* 33CCBC 0043CB3C 00000000 */   nop
     /* 33CCC0 0043CB40 1400258E */  lw         $a1, 0x14($s1)
     /* 33CCC4 0043CB44 2D200002 */  daddu      $a0, $s0, $zero
-    /* 33CCC8 0043CB48 BCF9100C */  jal        func_0043E6F0
+    /* 33CCC8 0043CB48 BCF9100C */  jal        SayJacked__FP4CPedP8CVehicleUi
     /* 33CCCC 0043CB4C 2D300000 */   daddu     $a2, $zero, $zero
     /* 33CCD0 0043CB50 13004014 */  bnez       $v0, .L0043CBA0
     /* 33CCD4 0043CB54 00000000 */   nop
     /* 33CCD8 0043CB58 2000248E */  lw         $a0, 0x20($s1)
     /* 33CCDC 0043CB5C 2D280002 */  daddu      $a1, $s0, $zero
     /* 33CCE0 0043CB60 1400268E */  lw         $a2, 0x14($s1)
-    /* 33CCE4 0043CB64 E8F9100C */  jal        func_0043E7A0
+    /* 33CCE4 0043CB64 E8F9100C */  jal        SayJacking__FP4CPedP4CPedP8CVehicleUi
     /* 33CCE8 0043CB68 2D380000 */   daddu     $a3, $zero, $zero
     /* 33CCEC 0043CB6C 0D000010 */  b          .L0043CBA4
     /* 33CCF0 0043CB70 1400248E */   lw        $a0, 0x14($s1)
@@ -165,13 +165,13 @@ glabel func_0043C940
     /* 33CCF4 0043CB74 2000248E */  lw         $a0, 0x20($s1)
     /* 33CCF8 0043CB78 2D280002 */  daddu      $a1, $s0, $zero
     /* 33CCFC 0043CB7C 1400268E */  lw         $a2, 0x14($s1)
-    /* 33CD00 0043CB80 E8F9100C */  jal        func_0043E7A0
+    /* 33CD00 0043CB80 E8F9100C */  jal        SayJacking__FP4CPedP4CPedP8CVehicleUi
     /* 33CD04 0043CB84 2D380000 */   daddu     $a3, $zero, $zero
     /* 33CD08 0043CB88 05004014 */  bnez       $v0, .L0043CBA0
     /* 33CD0C 0043CB8C 00000000 */   nop
     /* 33CD10 0043CB90 1400258E */  lw         $a1, 0x14($s1)
     /* 33CD14 0043CB94 2D200002 */  daddu      $a0, $s0, $zero
-    /* 33CD18 0043CB98 BCF9100C */  jal        func_0043E6F0
+    /* 33CD18 0043CB98 BCF9100C */  jal        SayJacked__FP4CPedP8CVehicleUi
     /* 33CD1C 0043CB9C 2D300000 */   daddu     $a2, $zero, $zero
   .L0043CBA0:
     /* 33CD20 0043CBA0 1400248E */  lw         $a0, 0x14($s1)
@@ -200,7 +200,7 @@ glabel func_0043C940
     /* 33CD78 0043CBF8 2D300000 */  daddu      $a2, $zero, $zero
     /* 33CD7C 0043CBFC 2D380000 */  daddu      $a3, $zero, $zero
     /* 33CD80 0043CC00 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33CD84 0043CC04 5870150C */  jal        func_0055C160
+    /* 33CD84 0043CC04 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 33CD88 0043CC08 2D480000 */   daddu     $t1, $zero, $zero
   .L0043CC0C:
     /* 33CD8C 0043CC0C 2800228E */  lw         $v0, 0x28($s1)

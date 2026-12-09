@@ -629,7 +629,7 @@ glabel SlowCarDownForPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
     /* C81DC 001C805C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* C81E0 001C8060 68004424 */   addiu     $a0, $v0, 0x68
     /* C81E4 001C8064 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* C81E8 001C8068 D0950F0C */  jal        func_003E5740
+    /* C81E8 001C8068 D0950F0C */  jal        __dt__25CEventPotentialGetRunOverFv
     /* C81EC 001C806C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001C8070:
     /* C81F0 001C8070 6B00C012 */  beqz       $s6, .L001C8220
@@ -745,7 +745,7 @@ glabel SlowCarDownForPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPff
     /* C838C 001C820C 00000000 */  nop
   .L001C8210:
     /* C8390 001C8210 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* C8394 001C8214 D0950F0C */  jal        func_003E5740
+    /* C8394 001C8214 D0950F0C */  jal        __dt__25CEventPotentialGetRunOverFv
     /* C8398 001C8218 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* C839C 001C821C 00000000 */  nop
   .L001C8220:

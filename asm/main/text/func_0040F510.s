@@ -235,17 +235,17 @@ glabel func_0040F510
     /* 30F9C4 0040F844 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 30F9C8 0040F848 0F004010 */  beqz       $v0, .L0040F888
     /* 30F9CC 0040F84C 2D804000 */   daddu     $s0, $v0, $zero
-    /* 30F9D0 0040F850 6500013C */  lui        $at, %hi(D_00650A68)
+    /* 30F9D0 0040F850 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
     /* 30F9D4 0040F854 C040033C */  lui        $v1, (0x40C00000 >> 16)
-    /* 30F9D8 0040F858 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
+    /* 30F9D8 0040F858 680A2DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 30F9DC 0040F85C 01000824 */  addiu      $t0, $zero, 0x1
     /* 30F9E0 0040F860 0C00458E */  lw         $a1, 0xC($s2)
     /* 30F9E4 0040F864 00608344 */  mtc1       $v1, $f12
     /* 30F9E8 0040F868 2D204000 */  daddu      $a0, $v0, $zero
     /* 30F9EC 0040F86C 50C30634 */  ori        $a2, $zero, 0xC350
     /* 30F9F0 0040F870 E8030724 */  addiu      $a3, $zero, 0x3E8
-    /* 30F9F4 0040F874 6500013C */  lui        $at, %hi(D_00650A70)
-    /* 30F9F8 0040F878 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
+    /* 30F9F4 0040F874 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 30F9F8 0040F878 700A2EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 30F9FC 0040F87C 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 30FA00 0040F880 2D480001 */   daddu     $t1, $t0, $zero
     /* 30FA04 0040F884 2D804000 */  daddu      $s0, $v0, $zero
@@ -416,17 +416,17 @@ glabel func_0040F510
     /* 30FC54 0040FAD4 00000000 */   nop
     /* 30FC58 0040FAD8 0F004010 */  beqz       $v0, .L0040FB18
     /* 30FC5C 0040FADC 2D804000 */   daddu     $s0, $v0, $zero
-    /* 30FC60 0040FAE0 6500013C */  lui        $at, %hi(D_00650A68)
+    /* 30FC60 0040FAE0 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
     /* 30FC64 0040FAE4 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 30FC68 0040FAE8 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
+    /* 30FC68 0040FAE8 680A2DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 30FC6C 0040FAEC 01000824 */  addiu      $t0, $zero, 0x1
     /* 30FC70 0040FAF0 0C00458E */  lw         $a1, 0xC($s2)
     /* 30FC74 0040FAF4 00608344 */  mtc1       $v1, $f12
     /* 30FC78 0040FAF8 2D204000 */  daddu      $a0, $v0, $zero
     /* 30FC7C 0040FAFC 50C30634 */  ori        $a2, $zero, 0xC350
     /* 30FC80 0040FB00 E8030724 */  addiu      $a3, $zero, 0x3E8
-    /* 30FC84 0040FB04 6500013C */  lui        $at, %hi(D_00650A70)
-    /* 30FC88 0040FB08 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
+    /* 30FC84 0040FB04 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 30FC88 0040FB08 700A2EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 30FC8C 0040FB0C 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 30FC90 0040FB10 2D480001 */   daddu     $t1, $t0, $zero
     /* 30FC94 0040FB14 2D804000 */  daddu      $s0, $v0, $zero
@@ -451,16 +451,16 @@ glabel func_0040F510
     /* 30FCD8 0040FB58 00050146 */   add.s     $f20, $f0, $f1
     /* 30FCDC 0040FB5C 0E004010 */  beqz       $v0, .L0040FB98
     /* 30FCE0 0040FB60 2D804000 */   daddu     $s0, $v0, $zero
-    /* 30FCE4 0040FB64 6500013C */  lui        $at, %hi(D_00650A68)
+    /* 30FCE4 0040FB64 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
     /* 30FCE8 0040FB68 01000824 */  addiu      $t0, $zero, 0x1
-    /* 30FCEC 0040FB6C 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
+    /* 30FCEC 0040FB6C 680A2DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 30FCF0 0040FB70 0C00458E */  lw         $a1, 0xC($s2)
     /* 30FCF4 0040FB74 06A30046 */  mov.s      $f12, $f20
     /* 30FCF8 0040FB78 2D204000 */  daddu      $a0, $v0, $zero
     /* 30FCFC 0040FB7C 50C30634 */  ori        $a2, $zero, 0xC350
     /* 30FD00 0040FB80 E8030724 */  addiu      $a3, $zero, 0x3E8
-    /* 30FD04 0040FB84 6500013C */  lui        $at, %hi(D_00650A70)
-    /* 30FD08 0040FB88 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
+    /* 30FD04 0040FB84 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 30FD08 0040FB88 700A2EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 30FD0C 0040FB8C 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 30FD10 0040FB90 2D480001 */   daddu     $t1, $t0, $zero
     /* 30FD14 0040FB94 2D804000 */  daddu      $s0, $v0, $zero

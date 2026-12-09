@@ -315,7 +315,7 @@ glabel func_00263110
     /* 1636EC 0026356C 36A00046 */  c.le.s     $f20, $f0
     /* 1636F0 00263570 0B000045 */  bc1f       .L002635A0
     /* 1636F4 00263574 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1636F8 00263578 D0440B0C */  jal        func_002D1340
+    /* 1636F8 00263578 D0440B0C */  jal        IsThisCarPickedUp__7CCranesFffP8CVehicle
     /* 1636FC 0026357C 00000000 */   nop
     /* 163700 00263580 07004014 */  bnez       $v0, .L002635A0
     /* 163704 00263584 2D282002 */   daddu     $a1, $s1, $zero

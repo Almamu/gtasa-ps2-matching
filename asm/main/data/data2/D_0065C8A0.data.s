@@ -61,7 +61,7 @@ dlabel __vt__5CBike
     /* 55CAEC 0065C96C 40231600 */ .word AddMovingCollisionSpeed__8CVehicleFR7CVector
     /* 55CAF0 0065C970 A0DA3200 */ .word Fix__5CBikeFv
     /* 55CAF4 0065C974 E0DA3200 */ .word func_0032DAE0
-    /* 55CAF8 0065C978 F0CF3200 */ .word func_0032CFF0
+    /* 55CAF8 0065C978 F0CF3200 */ .word DoBurstAndSoftGroundRatios__5CBikeFv
     /* 55CAFC 0065C97C 30E13200 */ .word func_0032E130
     /* 55CB00 0065C980 F0DA3200 */ .word func_0032DAF0
     /* 55CB04 0065C984 F0FD3200 */ .word func_0032FDF0

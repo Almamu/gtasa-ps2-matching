@@ -128,7 +128,7 @@ glabel func_0043C4F0
     /* 33C820 0043C6A0 2D300000 */  daddu      $a2, $zero, $zero
     /* 33C824 0043C6A4 2D380000 */  daddu      $a3, $zero, $zero
     /* 33C828 0043C6A8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33C82C 0043C6AC 5870150C */  jal        func_0055C160
+    /* 33C82C 0043C6AC 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 33C830 0043C6B0 2D480000 */   daddu     $t1, $zero, $zero
     /* 33C834 0043C6B4 23000010 */  b          .L0043C744
     /* 33C838 0043C6B8 00000000 */   nop
@@ -143,7 +143,7 @@ glabel func_0043C4F0
     /* 33C858 0043C6D8 2D300000 */  daddu      $a2, $zero, $zero
     /* 33C85C 0043C6DC 2D380000 */  daddu      $a3, $zero, $zero
     /* 33C860 0043C6E0 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33C864 0043C6E4 5870150C */  jal        func_0055C160
+    /* 33C864 0043C6E4 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 33C868 0043C6E8 2D480000 */   daddu     $t1, $zero, $zero
     /* 33C86C 0043C6EC 15000010 */  b          .L0043C744
     /* 33C870 0043C6F0 00000000 */   nop
@@ -155,7 +155,7 @@ glabel func_0043C4F0
     /* 33C884 0043C704 2D300000 */  daddu      $a2, $zero, $zero
     /* 33C888 0043C708 2D380000 */  daddu      $a3, $zero, $zero
     /* 33C88C 0043C70C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33C890 0043C710 5870150C */  jal        func_0055C160
+    /* 33C890 0043C710 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 33C894 0043C714 2D480000 */   daddu     $t1, $zero, $zero
     /* 33C898 0043C718 0A000010 */  b          .L0043C744
     /* 33C89C 0043C71C 00000000 */   nop
@@ -167,7 +167,7 @@ glabel func_0043C4F0
     /* 33C8B0 0043C730 2D300000 */  daddu      $a2, $zero, $zero
     /* 33C8B4 0043C734 2D380000 */  daddu      $a3, $zero, $zero
     /* 33C8B8 0043C738 2D400000 */  daddu      $t0, $zero, $zero
-    /* 33C8BC 0043C73C 5870150C */  jal        func_0055C160
+    /* 33C8BC 0043C73C 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 33C8C0 0043C740 2D480000 */   daddu     $t1, $zero, $zero
   .L0043C744:
     /* 33C8C4 0043C744 2D202002 */  daddu      $a0, $s1, $zero

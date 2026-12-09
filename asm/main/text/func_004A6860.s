@@ -361,7 +361,7 @@ glabel PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
     /* 3A6F10 004A6D90 2D984000 */  daddu      $s3, $v0, $zero
     /* 3A6F14 004A6D94 54006012 */  beqz       $s3, .L004A6EE8
     /* 3A6F18 004A6D98 38000424 */   addiu     $a0, $zero, 0x38
-    /* 3A6F1C 004A6D9C C805080C */  jal        func_00201720
+    /* 3A6F1C 004A6D9C C805080C */  jal        __nw__9CBuildingFUi
     /* 3A6F20 004A6DA0 00000000 */   nop
     /* 3A6F24 004A6DA4 04004010 */  beqz       $v0, .L004A6DB8
     /* 3A6F28 004A6DA8 2D204000 */   daddu     $a0, $v0, $zero

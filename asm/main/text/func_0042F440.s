@@ -308,7 +308,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FA0C 0042F88C 00000000 */   nop
     /* 32FA10 0042F890 1C006012 */  beqz       $s3, .L0042F904
     /* 32FA14 0042F894 2D206002 */   daddu     $a0, $s3, $zero
-    /* 32FA18 0042F898 3828090C */  jal        func_0024A0E0
+    /* 32FA18 0042F898 3828090C */  jal        GetAccelerate__4CPadFv
     /* 32FA1C 0042F89C 00000000 */   nop
     /* 32FA20 0042F8A0 00088244 */  mtc1       $v0, $f1
     /* 32FA24 0042F8A4 00008044 */  mtc1       $zero, $f0
@@ -326,7 +326,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FA54 0042F8D4 32000146 */  c.eq.s     $f0, $f1
     /* 32FA58 0042F8D8 0E010045 */  bc1f       .L0042FD14
     /* 32FA5C 0042F8DC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 32FA60 0042F8E0 8826090C */  jal        func_00249A20
+    /* 32FA60 0042F8E0 8826090C */  jal        GetBrake__4CPadFv
     /* 32FA64 0042F8E4 00000000 */   nop
     /* 32FA68 0042F8E8 00088244 */  mtc1       $v0, $f1
     /* 32FA6C 0042F8EC 00008044 */  mtc1       $zero, $f0
@@ -395,7 +395,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FB60 0042F9E0 00000000 */   nop
     /* 32FB64 0042F9E4 1C006012 */  beqz       $s3, .L0042FA58
     /* 32FB68 0042F9E8 2D206002 */   daddu     $a0, $s3, $zero
-    /* 32FB6C 0042F9EC 3828090C */  jal        func_0024A0E0
+    /* 32FB6C 0042F9EC 3828090C */  jal        GetAccelerate__4CPadFv
     /* 32FB70 0042F9F0 00000000 */   nop
     /* 32FB74 0042F9F4 00088244 */  mtc1       $v0, $f1
     /* 32FB78 0042F9F8 00008044 */  mtc1       $zero, $f0
@@ -413,7 +413,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FBA8 0042FA28 32000146 */  c.eq.s     $f0, $f1
     /* 32FBAC 0042FA2C 18000045 */  bc1f       .L0042FA90
     /* 32FBB0 0042FA30 2D206002 */   daddu     $a0, $s3, $zero
-    /* 32FBB4 0042FA34 8826090C */  jal        func_00249A20
+    /* 32FBB4 0042FA34 8826090C */  jal        GetBrake__4CPadFv
     /* 32FBB8 0042FA38 00000000 */   nop
     /* 32FBBC 0042FA3C 00088244 */  mtc1       $v0, $f1
     /* 32FBC0 0042FA40 00008044 */  mtc1       $zero, $f0

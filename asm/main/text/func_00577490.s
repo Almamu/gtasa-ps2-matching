@@ -636,14 +636,14 @@ glabel ProcessPlayerProp__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 477F0C 00577D8C 29000624 */  addiu      $a2, $zero, 0x29
     /* 477F10 00577D90 2D380000 */  daddu      $a3, $zero, $zero
     /* 477F14 00577D94 46D30046 */  mov.s      $f13, $f26
-    /* 477F18 00577D98 B4ED150C */  jal        func_0057B6D0
+    /* 477F18 00577D98 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 477F1C 00577D9C 38027AE6 */   swc1      $f26, 0x238($s3)
     /* 477F20 00577DA0 00B31846 */  add.s      $f12, $f22, $f24
     /* 477F24 00577DA4 2D206002 */  daddu      $a0, $s3, $zero
     /* 477F28 00577DA8 04000524 */  addiu      $a1, $zero, 0x4
     /* 477F2C 00577DAC 29000624 */  addiu      $a2, $zero, 0x29
     /* 477F30 00577DB0 01000724 */  addiu      $a3, $zero, 0x1
-    /* 477F34 00577DB4 B4ED150C */  jal        func_0057B6D0
+    /* 477F34 00577DB4 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 477F38 00577DB8 46D30046 */   mov.s     $f13, $f26
     /* 477F3C 00577DBC 00AB1846 */  add.s      $f12, $f21, $f24
     /* 477F40 00577DC0 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -651,7 +651,7 @@ glabel ProcessPlayerProp__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 477F48 00577DC8 03000524 */  addiu      $a1, $zero, 0x3
     /* 477F4C 00577DCC 14000624 */  addiu      $a2, $zero, 0x14
     /* 477F50 00577DD0 00688244 */  mtc1       $v0, $f13
-    /* 477F54 00577DD4 B4ED150C */  jal        func_0057B6D0
+    /* 477F54 00577DD4 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 477F58 00577DD8 11000724 */   addiu     $a3, $zero, 0x11
     /* 477F5C 00577DDC 00A31846 */  add.s      $f12, $f20, $f24
     /* 477F60 00577DE0 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -659,7 +659,7 @@ glabel ProcessPlayerProp__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 477F68 00577DE8 01000524 */  addiu      $a1, $zero, 0x1
     /* 477F6C 00577DEC 14000624 */  addiu      $a2, $zero, 0x14
     /* 477F70 00577DF0 00688244 */  mtc1       $v0, $f13
-    /* 477F74 00577DF4 B4ED150C */  jal        func_0057B6D0
+    /* 477F74 00577DF4 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 477F78 00577DF8 10000724 */   addiu     $a3, $zero, 0x10
     /* 477F7C 00577DFC 8000A427 */  addiu      $a0, $sp, 0x80
     /* 477F80 00577E00 E83A040C */  jal        __dt__7CMatrixFv

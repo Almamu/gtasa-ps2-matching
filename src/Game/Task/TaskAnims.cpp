@@ -222,10 +222,11 @@ bool CTaskSimpleRunNamedAnim::ProcessPed(CPed *pPed)
     {
         CAnimBlendAssociation *pAnim =
             RpAnimBlendClumpGetAssociation((RpClump *)pPed->m_pRwObject, true, m_pAnimHierarchy);
-        if (pAnim && pAnim->HasCallBackDataPtr())
+        // StartAnim first, the return after it (3fd870)
+        if (!pAnim || !pAnim->HasCallBackDataPtr())
+            StartAnim(pPed);
+        else
             return true;
-
-        StartAnim(pPed);
     }
 
     return m_bIsFinished;

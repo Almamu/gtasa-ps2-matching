@@ -383,9 +383,9 @@ void CPedGroupMembership::AppointNewLeader()
 
 void CPedGroupMembership::RemoveMember(const int iSlot)
 {
-    CPed *pPed = m_pMembers[iSlot];
-    if (pPed)
-        TIDYREF(pPed, (CEntity **)&m_pMembers[iSlot]);
+    // tested once on the PS2 (48ed40)
+    if (m_pMembers[iSlot])
+        CLEAN_UP_REFERENCE(m_pMembers[iSlot], (CEntity **)&m_pMembers[iSlot]);
 
     if (!m_pMembers[iSlot]->IsPlayer())
     {
@@ -973,13 +973,16 @@ bool CPedGroupIntelligence::ReportFinishedTask(const CPed *pPed, const CTask &fi
     int i;
     for (i = 0; i < CPedGroupMembership::MAX_NUM_MEMBERS; i++)
     {
-        if (pPedTaskPairs[i].m_pPed == pPed && pPedTaskPairs[i].m_pTask &&
-            finishedTask.GetTaskType() == pPedTaskPairs[i].m_pTask->GetTaskType())
+        // the task tested twice on the PS2 (490558): a test of its own round the type test
+        if (pPedTaskPairs[i].m_pPed == pPed && pPedTaskPairs[i].m_pTask)
         {
-            delete pPedTaskPairs[i].m_pTask;
-            pPedTaskPairs[i].m_pTask = NULL;
-            bFoundTask = true;
-            break;
+            if (pPedTaskPairs[i].m_pTask && finishedTask.GetTaskType() == pPedTaskPairs[i].m_pTask->GetTaskType())
+            {
+                delete pPedTaskPairs[i].m_pTask;
+                pPedTaskPairs[i].m_pTask = NULL;
+                bFoundTask = true;
+                break;
+            }
         }
     }
     return bFoundTask;
@@ -1471,7 +1474,7 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseLeaderEnteredCar(const CEvent
             {
                 if (iGroupTaskType == CTaskTypes::TASK_GROUP_ENTER_CAR_AND_PERFORM_SEQUENCE && iSequenceTaskID >= 0 &&
                     iSequenceTaskID < CTaskSequences::MAX_NUM_SEQUENCE_TASKS &&
-                    !CTaskSequences::ms_taskSequence[iSequenceTaskID].IsEmpty())
+                    CTaskSequences::ms_taskSequence[iSequenceTaskID].IsEmpty() == false)  // masked (4915b8)
                 {
                     // a lone follower takes the front passenger seat of a car (not of a bike or quad) unless another
                     // group member or a ped that can't be dragged out already sits there
@@ -2154,7 +2157,9 @@ CTaskAllocator *CGroupEventHandler::ComputeResponseGather(const CEvent &rEvent, 
         CPed *pMember = membership.GetMember(i);
         if (pMember)
         {
-            TTaskComplexSeekEntityStandard task(pOriginatorPed, 50000, 1000, 7.5f,
+            // the seek time and period are the template's statics, read from memory on the PS2 (493370)
+            TTaskComplexSeekEntityStandard task(pOriginatorPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime,
+                                                TTaskComplexSeekEntityStandard::ms_iPeriod, 7.5f,
                                                 TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                 TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true,
                                                 true);
@@ -2450,8 +2455,9 @@ CTaskAllocator *CGroupEventHandler::ComputeDoDealResponse(CPedGroup *pPedGroup, 
             float distSq = vec.MagnitudeSqr();
             if (distSq < smallestDistSq)
             {
-                smallestDistSq = distSq;
+                // the member first: the PS2 moves it before the mov.s (49415c)
                 pMemberClosest = pMember;
+                smallestDistSq = distSq;
             }
         }
     }
@@ -2528,8 +2534,9 @@ CTaskAllocator *CGroupEventHandler::ComputeGreetResponse(CPedGroup *pPedGroup, C
             float distSq = vec.MagnitudeSqr();
             if (distSq < smallestDistSq)
             {
-                smallestDistSq = distSq;
+                // the member first: the PS2 moves it before the mov.s (49415c)
                 pMemberClosest = pMember;
+                smallestDistSq = distSq;
             }
         }
     }
@@ -2614,8 +2621,9 @@ CTaskAllocator *CGroupEventHandler::ComputeWalkAlongsideResponse(CPedGroup *pPed
             float distSq = vec.MagnitudeSqr();
             if (distSq < smallestDistSq)
             {
-                smallestDistSq = distSq;
+                // the member first: the PS2 moves it before the mov.s (49415c)
                 pMemberClosest = pMember;
+                smallestDistSq = distSq;
             }
         }
     }
@@ -2836,15 +2844,16 @@ CPed *CPedGroup::GetClosestGroupPed(CPed *pPed, float *retDistSqr)
     float closestDistSqr = 100000000.0f;
     for (int32 i = 0; i < CPedGroupMembership::MAX_NUM_MEMBERS; i++)
     {
-        CPed *pPedThis = m_membership.GetMember(i);
+        // through GetGroupMembership(), the ped before the distance (4951c0, 495274)
+        CPed *pPedThis = GetGroupMembership()->GetMember(i);
         if (pPedThis && pPedThis != pPed)
         {
             CVector vec = pPed->GetPosition() - pPedThis->GetPosition();
             float distSqr = vec.MagnitudeSqr();
             if (distSqr < closestDistSqr)
             {
-                closestDistSqr = distSqr;
                 pClosestPed = pPedThis;
+                closestDistSqr = distSqr;
             }
         }
     }
@@ -2888,15 +2897,16 @@ bool CPedGroup::IsAnyoneUsingCar(const CVehicle &vehicle) const
     return false;
 }
 
+// Both through GetGroupMembership(): the PS2 keeps &m_membership in a register for the loop (4953c0)
 float CPedGroup::FindDistanceToFurthestMember()
 {
     float GreatestDistance = 0.0f;
-    CPed *pLeader = m_membership.GetLeader();
+    CPed *pLeader = GetGroupMembership()->GetLeader();
     if (pLeader)
     {
         for (Int32 M = 0; M < CPedGroupMembership::LEADER; M++)
         {
-            CPed *pPed = m_membership.GetMember(M);
+            CPed *pPed = GetGroupMembership()->GetMember(M);
             if (pPed)
             {
                 GreatestDistance =
@@ -2910,12 +2920,12 @@ float CPedGroup::FindDistanceToFurthestMember()
 float CPedGroup::FindDistanceToNearestMember(CPed **ppNearestPed)
 {
     float SmallestDistance = 10000000000.0f;
-    CPed *pLeader = m_membership.GetLeader();
+    CPed *pLeader = GetGroupMembership()->GetLeader();
     if (pLeader)
     {
         for (Int32 M = 0; M < CPedGroupMembership::LEADER; M++)
         {
-            CPed *pPed = m_membership.GetMember(M);
+            CPed *pPed = GetGroupMembership()->GetMember(M);
             if (pPed)
             {
                 SmallestDistance =

@@ -94,7 +94,7 @@ glabel CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30B3A0 0040B220 04004010 */  beqz       $v0, .L0040B234
     /* 30B3A4 0040B224 00000000 */   nop
     /* 30B3A8 0040B228 1000458E */  lw         $a1, 0x10($s2)
-    /* 30B3AC 0040B22C 0032100C */  jal        func_0040C800
+    /* 30B3AC 0040B22C 0032100C */  jal        __ct__30CTaskComplexKillPedOnFootMeleeFP4CPed
     /* 30B3B0 0040B230 2D204000 */   daddu     $a0, $v0, $zero
   .L0040B234:
     /* 30B3B4 0040B234 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

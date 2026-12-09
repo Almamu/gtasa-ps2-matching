@@ -245,7 +245,7 @@ glabel func_00197B80
     /* 9804C 00197ECC 020B0046 */  mul.s      $f12, $f1, $f0
     /* 98050 00197ED0 2D380000 */  daddu      $a3, $zero, $zero
     /* 98054 00197ED4 2D400000 */  daddu      $t0, $zero, $zero
-    /* 98058 00197ED8 5870150C */  jal        func_0055C160
+    /* 98058 00197ED8 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 9805C 00197EDC 2D480000 */   daddu     $t1, $zero, $zero
     /* 98060 00197EE0 35010010 */  b          .L001983B8
     /* 98064 00197EE4 A5042392 */   lbu       $v1, 0x4A5($s1)
@@ -284,7 +284,7 @@ glabel func_00197B80
     /* 980E0 00197F60 020B0046 */  mul.s      $f12, $f1, $f0
     /* 980E4 00197F64 2D380000 */  daddu      $a3, $zero, $zero
     /* 980E8 00197F68 2D400000 */  daddu      $t0, $zero, $zero
-    /* 980EC 00197F6C 5870150C */  jal        func_0055C160
+    /* 980EC 00197F6C 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 980F0 00197F70 2D480000 */   daddu     $t1, $zero, $zero
     /* 980F4 00197F74 0F010010 */  b          .L001983B4
     /* 980F8 00197F78 00000000 */   nop
@@ -517,7 +517,7 @@ glabel func_00197B80
     /* 9842C 001982AC 2D300000 */  daddu      $a2, $zero, $zero
     /* 98430 001982B0 2D380000 */  daddu      $a3, $zero, $zero
     /* 98434 001982B4 2D400000 */  daddu      $t0, $zero, $zero
-    /* 98438 001982B8 5870150C */  jal        func_0055C160
+    /* 98438 001982B8 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 9843C 001982BC 2D480000 */   daddu     $t1, $zero, $zero
     /* 98440 001982C0 2D300002 */  daddu      $a2, $s0, $zero
   .L001982C4:
@@ -582,7 +582,7 @@ glabel func_00197B80
     /* 98510 00198390 2D300000 */  daddu      $a2, $zero, $zero
     /* 98514 00198394 2D380000 */  daddu      $a3, $zero, $zero
     /* 98518 00198398 2D400000 */  daddu      $t0, $zero, $zero
-    /* 9851C 0019839C 5870150C */  jal        func_0055C160
+    /* 9851C 0019839C 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 98520 001983A0 2D480000 */   daddu     $t1, $zero, $zero
     /* 98524 001983A4 2D300002 */  daddu      $a2, $s0, $zero
   .L001983A8:

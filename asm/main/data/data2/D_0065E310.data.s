@@ -9,7 +9,7 @@ nonmatching __vt__29CEventPotentialWalkIntoObject
 dlabel __vt__29CEventPotentialWalkIntoObject
     /* 55E490 0065E310 00000000 */ .word 0x00000000
     /* 55E494 0065E314 00000000 */ .word 0x00000000
-    /* 55E498 0065E318 505C3E00 */ .word func_003E5C50
+    /* 55E498 0065E318 505C3E00 */ .word __dt__29CEventPotentialWalkIntoObjectFv
     /* 55E49C 0065E31C B0CE3E00 */ .word func_003ECEB0
     /* 55E4A0 0065E320 C0CE3E00 */ .word func_003ECEC0
     /* 55E4A4 0065E324 D0CE3E00 */ .word func_003ECED0

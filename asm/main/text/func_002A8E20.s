@@ -123,12 +123,12 @@ glabel func_002A8E20
     /* 1A9144 002A8FC4 2338E800 */  subu       $a3, $a3, $t0
     /* 1A9148 002A8FC8 C40B80A3 */  sb         $zero, %gp_rel(D_0066BDB4)($gp)
     /* 1A914C 002A8FCC 80380700 */  sll        $a3, $a3, 2
-    /* 1A9150 002A8FD0 C80B80A7 */  sh         $zero, %gp_rel(D_0066BDB8)($gp)
+    /* 1A9150 002A8FD0 C80B80A7 */  sh         $zero, %gp_rel(OddJob2On)($gp)
     /* 1A9154 002A8FD4 CC0B80A7 */  sh         $zero, %gp_rel(D_0066BDBC)($gp)
     /* 1A9158 002A8FD8 2130C700 */  addu       $a2, $a2, $a3
     /* 1A915C 002A8FDC D00B80AF */  sw         $zero, %gp_rel(D_0066BDC0)($gp)
     /* 1A9160 002A8FE0 21208700 */  addu       $a0, $a0, $a3
-    /* 1A9164 002A8FE4 D40B80AF */  sw         $zero, %gp_rel(D_0066BDC4)($gp)
+    /* 1A9164 002A8FE4 D40B80AF */  sw         $zero, %gp_rel(OddJob2OffTimer)($gp)
     /* 1A9168 002A8FE8 01000324 */  addiu      $v1, $zero, 0x1
     /* 1A916C 002A8FEC 0000C68C */  lw         $a2, 0x0($a2)
     /* 1A9170 002A8FF0 700B86AF */  sw         $a2, %gp_rel(D_0066BD60)($gp)

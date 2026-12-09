@@ -100,7 +100,7 @@ glabel func_004BB1F0
     /* 3BB4B8 004BB338 000082DC */  ld         $v0, 0x0($a0)
     /* 3BB4BC 004BB33C 000062FC */  sd         $v0, 0x0($v1)
     /* 3BB4C0 004BB340 A000A1C7 */  lwc1       $f1, 0xA0($sp)
-    /* 3BB4C4 004BB344 1414848F */  lw         $a0, %gp_rel(D_0066C604)($gp)
+    /* 3BB4C4 004BB344 1414848F */  lw         $a0, %gp_rel(mp_QuadTree__17CEntryExitManager)($gp)
     /* 3BB4C8 004BB348 A400A2C7 */  lwc1       $f2, 0xA4($sp)
     /* 3BB4CC 004BB34C 01080346 */  sub.s      $f0, $f1, $f3
     /* 3BB4D0 004BB350 9000A0E7 */  swc1       $f0, 0x90($sp)
@@ -109,7 +109,7 @@ glabel func_004BB1F0
     /* 3BB4DC 004BB35C 41100346 */  sub.s      $f1, $f2, $f3
     /* 3BB4E0 004BB360 00100346 */  add.s      $f0, $f2, $f3
     /* 3BB4E4 004BB364 9C00A1E7 */  swc1       $f1, 0x9C($sp)
-    /* 3BB4E8 004BB368 BC67130C */  jal        func_004D9EF0
+    /* 3BB4E8 004BB368 BC67130C */  jal        GetAllMatching__13CQuadTreeNodeFRC5CRectR18CPtrListSingleLink
     /* 3BB4EC 004BB36C 9400A0E7 */   swc1      $f0, 0x94($sp)
     /* 3BB4F0 004BB370 19010010 */  b          .L004BB7D8
     /* 3BB4F4 004BB374 0C01B28F */   lw        $s2, 0x10C($sp)
@@ -477,7 +477,7 @@ glabel func_004BB1F0
     /* 3BBA20 004BB8A0 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 3BBA24 004BB8A4 E000A0E7 */  swc1       $f0, 0xE0($sp)
   .L004BB8A8:
-    /* 3BBA28 004BB8A8 1414848F */  lw         $a0, %gp_rel(D_0066C604)($gp)
+    /* 3BBA28 004BB8A8 1414848F */  lw         $a0, %gp_rel(mp_QuadTree__17CEntryExitManager)($gp)
     /* 3BBA2C 004BB8AC D800A1C7 */  lwc1       $f1, 0xD8($sp)
     /* 3BBA30 004BB8B0 A800A527 */  addiu      $a1, $sp, 0xA8
     /* 3BBA34 004BB8B4 DC00A0C7 */  lwc1       $f0, 0xDC($sp)
@@ -492,7 +492,7 @@ glabel func_004BB1F0
   .L004BB8D8:
     /* 3BBA58 004BB8D8 0000728E */  lw         $s2, 0x0($s3)
     /* 3BBA5C 004BB8DC D800A527 */  addiu      $a1, $sp, 0xD8
-    /* 3BBA60 004BB8E0 F4F0120C */  jal        func_004BC3D0
+    /* 3BBA60 004BB8E0 F4F0120C */  jal        IsInArea__10CEntryExitFRC7CVector
     /* 3BBA64 004BB8E4 2D204002 */   daddu     $a0, $s2, $zero
     /* 3BBA68 004BB8E8 0F004010 */  beqz       $v0, .L004BB928
     /* 3BBA6C 004BB8EC 00000000 */   nop

@@ -4599,7 +4599,7 @@ CTask *CTaskComplexKillPedOnFootStealth::ControlSubTask(CPed *pPed)
 CTaskComplexKillPedOnFootMelee::CTaskComplexKillPedOnFootMelee(CPed *pTargetPed)
     : CTaskComplex(),
       m_pTargetPed(pTargetPed),
-      m_vecTargetPos(0.0f, 0.0f, 0.0f),
+      m_vecTargetPos(CVector(0.0f, 0.0f, 0.0f)),  // a temporary copied on the PS2
       m_fArriveRange(0.0f),
       m_fAttackRange(0.0f),
       m_fAttackAngle(0.0f),
@@ -4729,7 +4729,7 @@ CTask *CTaskComplexKillPedOnFootMelee::CreateSubTask(int iSubTaskType, CPed *pPe
     }
     case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
         m_pauseTimer = -1;
-        pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetPed, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, TTaskComplexSeekEntityStandard::ms_fTargetRadius,
+        pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, TTaskComplexSeekEntityStandard::ms_fTargetRadius,
                                                       TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                       TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
                                                       true, true);
@@ -4947,7 +4947,7 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateNextSubTask(CPed *pPed)
                 if (!pPed->m_nPedFlags.bKindaStayInSamePlace)
                 {
                     SeekDist = MIN(WeaponRange * KILL_PED_ARMED_SEEK_DIST_FRAC, KILL_PED_ARMED_MAX_SEEK_DIST);
-                    p = new TTaskComplexSeekEntityStandard(m_pTargetPed, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, SeekDist,
+                    p = new TTaskComplexSeekEntityStandard(m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, SeekDist,
                                                        TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                        TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
                                                        true, true);
@@ -4960,7 +4960,7 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateNextSubTask(CPed *pPed)
                     !pPed->m_nPedFlags.bStayInSamePlace && !pPed->m_nPedFlags.bKindaStayInSamePlace)
                 {
                     pPed->Say(CONTEXT_GLOBAL_MOVE_IN, 0, 1.0f, false, false, false);
-                    p = new TTaskComplexSeekEntityStandard(m_pTargetPed, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, 2.0f, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance, TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
+                    p = new TTaskComplexSeekEntityStandard(m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, 2.0f, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance, TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
                 }
                 else if (bPlayerHasRangeWeapon)
                 {
@@ -5058,7 +5058,7 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateNextSubTask(CPed *pPed)
                                 SeekDist = CurrentDist - KILL_PED_ARMED_MOVE_IN_DIST;
                                 pPed->Say(CONTEXT_GLOBAL_MOVE_IN, 0, 1.0f, false, false, false);
                                 p = new TTaskComplexSeekEntityStandard(
-                                    m_pTargetPed, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, SeekDist, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance, TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
+                                    m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, SeekDist, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance, TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
                             }
                             break;
                         case 1:
@@ -5429,7 +5429,7 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateSubTask(int iSubTaskType, CPed *pPe
             fTimeLapsed = CTimer::GetTimeInMilliseconds() - m_iNeedToMoveInCloserTime;
         float fRadius;
         if (fTimeLapsed < fMinTime)
-            pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetPed, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD,
+            pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod,
                                                           fMaxRadius,
                                                           TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                           TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
@@ -5458,14 +5458,14 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateSubTask(int iSubTaskType, CPed *pPe
                     CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance, false, false);
             else
                 pSubTask = new TTaskComplexSeekEntityStandard(
-                    m_pTargetPed, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, fMinRadius,
+                    m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, fMinRadius,
                     TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                     TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
         }
         else
         {
             fRadius = fMaxRadius + (fMinRadius - fMaxRadius) * (fTimeLapsed - fMinTime) / (fMaxTime - fMinTime);
-            pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetPed, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, fRadius,
+            pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, fRadius,
                                                           TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                           TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
                                                           true, true);
@@ -6470,7 +6470,7 @@ CTask *CTaskComplexDestroyCar::ControlSubTask(CPed *pPed)
 CTaskComplexDestroyCarMelee::CTaskComplexDestroyCarMelee(CVehicle *pTargetVehicle)
     : CTaskComplex(),
       m_pTargetVehicle(pTargetVehicle),
-      m_vecTargetPos(0.0f, 0.0f, 0.0f),
+      m_vecTargetPos(CVector(0.0f, 0.0f, 0.0f)),  // a temporary copied on the PS2 (413408)
       m_fAttackRange(0.0f),
       m_fArriveRange(0.0f),
       m_nLastAttackTime(0),
@@ -6662,7 +6662,7 @@ CTask *CTaskComplexDestroyCarMelee::CreateSubTask(int iSubTaskType, CPed *pPed)
         break;
     case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
         m_pauseTimer = -1;
-        pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetVehicle, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, TTaskComplexSeekEntityStandard::ms_fTargetRadius,
+        pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetVehicle, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, TTaskComplexSeekEntityStandard::ms_fTargetRadius,
                                                       TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                       TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
                                                       true, true);
@@ -6685,9 +6685,9 @@ CTaskComplexDestroyCarArmed::CTaskComplexDestroyCarArmed(CVehicle *pTargetVehicl
                                                          uint32 nTimeToDuck, uint32 nPercentageDuckChance)
     : CTaskComplex(),
       m_pTargetVehicle(pTargetVehicle),
-      m_vecAttackerPos(0.0f, 0.0f, 0.0f),
-      m_vecTargetPos(0.0f, 0.0f, 0.0f),
-      m_vecToTarget(0.0f, 0.0f, 0.0f),
+      m_vecAttackerPos(CVector(0.0f, 0.0f, 0.0f)),  // temporaries copied on the PS2 (413fe4)
+      m_vecTargetPos(CVector(0.0f, 0.0f, 0.0f)),
+      m_vecToTarget(CVector(0.0f, 0.0f, 0.0f)),
       m_fAttackRange(0.0f),
       m_nShootTimer(0),
       m_fArriveRange(0.0f),
@@ -6836,7 +6836,7 @@ CTask *CTaskComplexDestroyCarArmed::CreateSubTask(int iSubTaskType, CPed *pPed)
                                                           false);
         break;
     case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
-        pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetVehicle, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, TTaskComplexSeekEntityStandard::ms_fTargetRadius,
+        pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetVehicle, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, TTaskComplexSeekEntityStandard::ms_fTargetRadius,
                                                       TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                       TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
                                                       true, true);
@@ -6897,7 +6897,7 @@ CTaskComplexRoadRage::CTaskComplexRoadRage(CPed *pTargetPed)
 CTaskComplexRoadRage::~CTaskComplexRoadRage()
 {
     if (m_pTargetPed)
-        CLEAN_UP_REFERENCE(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 bool CTaskComplexRoadRage::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -7143,7 +7143,7 @@ CTask *CTaskComplexKillPedGroupOnFoot::CreateNextSubTask(CPed *pPed)
 {
     if (m_pCurrentPed)
     {
-        CLEAN_UP_REFERENCE(m_pCurrentPed, (CEntity **)&m_pCurrentPed);
+        TIDYREF(m_pCurrentPed, (CEntity **)&m_pCurrentPed);
         m_pCurrentPed = NULL;
     }
     CTask *pNextSubTask = NULL;
@@ -7406,7 +7406,7 @@ CTaskComplexKillPedFromBoat::CTaskComplexKillPedFromBoat(CPed *pTargetPed)
 CTaskComplexKillPedFromBoat::~CTaskComplexKillPedFromBoat()
 {
     if (m_pTargetPed)
-        CLEAN_UP_REFERENCE(m_pTargetPed, (CEntity **)&m_pTargetPed);
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 }
 
 CTask *CTaskComplexKillPedFromBoat::CreateNextSubTask(CPed *pPed)
@@ -7507,7 +7507,7 @@ CTask *CTaskComplexSeekCoverUntilTargetDead::CreateFirstSubTask(CPed *pPed)
         REGREF(m_pCoverPed, (CEntity **)&m_pCoverPed);
         CTaskComplexSequence *pTaskSeq = new CTaskComplexSequence();
         TTaskComplexSeekEntityRadiusAngleOffset *p = new TTaskComplexSeekEntityRadiusAngleOffset(
-            m_pCoverPed, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, 1.0f,
+            m_pCoverPed, TTaskComplexSeekEntityRadiusAngleOffset::ms_iMaxSeekTime, TTaskComplexSeekEntityRadiusAngleOffset::ms_iPeriod, 1.0f,
             TTaskComplexSeekEntityRadiusAngleOffset::ms_fSlowDownDistance,
             TTaskComplexSeekEntityRadiusAngleOffset::ms_fFollowNodeThresholdHeightChange, true, true);
         CEntitySeekPosCalculatorRadiusAngleOffset r(SEEK_COVER_RADIUS, PI);
@@ -7606,7 +7606,7 @@ CTask *CTaskComplexSeekCoverUntilTargetDead::ControlSubTask(CPed *pPed)
         {
             CTaskComplexSequence *pTaskSeq = new CTaskComplexSequence();
             TTaskComplexSeekEntityRadiusAngleOffset *p = new TTaskComplexSeekEntityRadiusAngleOffset(
-                m_pCoverPed, ATTACK_SEEK_TIME, ATTACK_SEEK_PERIOD, 1.0f,
+                m_pCoverPed, TTaskComplexSeekEntityRadiusAngleOffset::ms_iMaxSeekTime, TTaskComplexSeekEntityRadiusAngleOffset::ms_iPeriod, 1.0f,
                 TTaskComplexSeekEntityRadiusAngleOffset::ms_fSlowDownDistance,
                 TTaskComplexSeekEntityRadiusAngleOffset::ms_fFollowNodeThresholdHeightChange, true, true);
             CEntitySeekPosCalculatorRadiusAngleOffset r(SEEK_COVER_RADIUS, PI);

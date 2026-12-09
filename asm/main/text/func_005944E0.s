@@ -72,9 +72,9 @@ glabel func_005944E0
     /* 494740 005945C0 00000000 */   nop
     /* 494744 005945C4 4819828F */  lw         $v0, %gp_rel(m_NumActiveSpheres__11CAudioZones)($gp)
     /* 494748 005945C8 13004018 */  blez       $v0, .L00594618
-    /* 49474C 005945CC 8900013C */   lui       $at, %hi(D_0088C800)
+    /* 49474C 005945CC 8900013C */   lui       $at, %hi(m_aActiveSpheres__11CAudioZones)
     /* 494750 005945D0 8900033C */  lui        $v1, %hi(D_0088B9C8)
-    /* 494754 005945D4 00C8258C */  lw         $a1, %lo(D_0088C800)($at)
+    /* 494754 005945D4 00C8258C */  lw         $a1, %lo(m_aActiveSpheres__11CAudioZones)($at)
     /* 494758 005945D8 8900023C */  lui        $v0, %hi(m_aSpheres__11CAudioZones)
     /* 49475C 005945DC C8B96324 */  addiu      $v1, $v1, %lo(D_0088B9C8)
     /* 494760 005945E0 C0B94224 */  addiu      $v0, $v0, %lo(m_aSpheres__11CAudioZones)
@@ -94,9 +94,9 @@ glabel func_005944E0
   .L00594618:
     /* 494798 00594618 4C19828F */  lw         $v0, %gp_rel(m_NumActiveBoxes__11CAudioZones)($gp)
     /* 49479C 0059461C 0A004018 */  blez       $v0, .L00594648
-    /* 4947A0 00594620 8900013C */   lui       $at, %hi(D_0088C830)
+    /* 4947A0 00594620 8900013C */   lui       $at, %hi(m_aActiveBoxes__11CAudioZones)
     /* 4947A4 00594624 8900023C */  lui        $v0, %hi(D_0088BA28)
-    /* 4947A8 00594628 30C8248C */  lw         $a0, %lo(D_0088C830)($at)
+    /* 4947A8 00594628 30C8248C */  lw         $a0, %lo(m_aActiveBoxes__11CAudioZones)($at)
     /* 4947AC 0059462C 28BA4224 */  addiu      $v0, $v0, %lo(D_0088BA28)
     /* 4947B0 00594630 40180400 */  sll        $v1, $a0, 1
     /* 4947B4 00594634 21186400 */  addu       $v1, $v1, $a0

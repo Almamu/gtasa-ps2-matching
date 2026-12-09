@@ -764,6 +764,8 @@ void CTheScripts::ClearSpaceForMissionEntity(const CVector &Coors, CEntity *pEnt
                 CColModel &colModel = pEnt->GetColModel();
                 CCollisionData *pColData = colModel.GetCollisionData();
 
+                // the PS2 tests the count after the collision data's block, 0 without one (0x30AC34, 0x30ACE8)
+                NumOfCollisionsForCurrentEnt = 0;
                 if (pColData)
                 {
                     float nStoreLines = pColData->m_nNoOfLines;
@@ -776,48 +778,48 @@ void CTheScripts::ClearSpaceForMissionEntity(const CVector &Coors, CEntity *pEnt
 
                     if (nStoreLines > 0)
                         pColData->m_nNoOfLines = nStoreLines;
+                }
 
-                    if (NumOfCollisionsForCurrentEnt > 0)
+                if (NumOfCollisionsForCurrentEnt > 0)
+                {
+                    switch (pCurrentEnt->GetType())
                     {
-                        switch (pCurrentEnt->GetType())
+                    case 2:  // ENTITY_TYPE_VEHICLE
+                        pVehicle = (CVehicle *)pCurrentEnt;
+
+                        if (!pVehicle->m_nVehicleFlags.bIsLocked && pVehicle->CanBeDeleted())
                         {
-                        case 2:  // ENTITY_TYPE_VEHICLE
-                            pVehicle = (CVehicle *)pCurrentEnt;
-
-                            if (!pVehicle->m_nVehicleFlags.bIsLocked && pVehicle->CanBeDeleted())
+                            if (pVehicle->pDriver)
                             {
-                                if (pVehicle->pDriver)
-                                {
-                                    CPopulation::RemovePed(pVehicle->pDriver);
-                                    TIDYREF(pVehicle->pDriver, (CEntity **)&pVehicle->pDriver);
-                                    pVehicle->pDriver = NULL;
-                                }
-
-                                for (int i = 0; i < pVehicle->m_nMaxPassengers; i++)
-                                {
-                                    if (pVehicle->pPassengers[i])
-                                    {
-                                        CPed *pTempPed = pVehicle->pPassengers[i];
-
-                                        pVehicle->RemovePassenger(pTempPed);
-                                        CPopulation::RemovePed(pTempPed);
-                                    }
-                                }
-
-                                CCarCtrl::RemoveFromInterestingVehicleList(pVehicle);
-
-                                CWorld::Remove(pVehicle);
-                                delete pVehicle;
+                                CPopulation::RemovePed(pVehicle->pDriver);
+                                TIDYREF(pVehicle->pDriver, (CEntity **)&pVehicle->pDriver);
+                                pVehicle->pDriver = NULL;
                             }
-                            break;
 
-                        case ENTITY_TYPE_PED:
-                            pPed = (CPed *)pCurrentEnt;
+                            for (int i = 0; i < pVehicle->m_nMaxPassengers; i++)
+                            {
+                                if (pVehicle->pPassengers[i])
+                                {
+                                    CPed *pTempPed = pVehicle->pPassengers[i];
 
-                            if (!pPed->IsPlayer() && pPed->CanBeDeleted())
-                                CPopulation::RemovePed(pPed);
-                            break;
+                                    pVehicle->RemovePassenger(pTempPed);
+                                    CPopulation::RemovePed(pTempPed);
+                                }
+                            }
+
+                            CCarCtrl::RemoveFromInterestingVehicleList(pVehicle);
+
+                            CWorld::Remove(pVehicle);
+                            delete pVehicle;
                         }
+                        break;
+
+                    case ENTITY_TYPE_PED:
+                        pPed = (CPed *)pCurrentEnt;
+
+                        if (!pPed->IsPlayer() && pPed->CanBeDeleted())
+                            CPopulation::RemovePed(pPed);
+                        break;
                     }
                 }
             }

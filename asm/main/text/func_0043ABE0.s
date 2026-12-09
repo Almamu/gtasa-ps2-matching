@@ -85,27 +85,27 @@ glabel func_0043ABE0
     /* 33AE64 0043ACE4 1000268E */  lw         $a2, 0x10($s1)
     /* 33AE68 0043ACE8 2D200002 */  daddu      $a0, $s0, $zero
     /* 33AE6C 0043ACEC 2D284002 */  daddu      $a1, $s2, $zero
-    /* 33AE70 0043ACF0 E8F9100C */  jal        func_0043E7A0
+    /* 33AE70 0043ACF0 E8F9100C */  jal        SayJacking__FP4CPedP4CPedP8CVehicleUi
     /* 33AE74 0043ACF4 2D380000 */   daddu     $a3, $zero, $zero
     /* 33AE78 0043ACF8 12004014 */  bnez       $v0, .L0043AD44
     /* 33AE7C 0043ACFC 00000000 */   nop
     /* 33AE80 0043AD00 1000258E */  lw         $a1, 0x10($s1)
     /* 33AE84 0043AD04 2D204002 */  daddu      $a0, $s2, $zero
-    /* 33AE88 0043AD08 BCF9100C */  jal        func_0043E6F0
+    /* 33AE88 0043AD08 BCF9100C */  jal        SayJacked__FP4CPedP8CVehicleUi
     /* 33AE8C 0043AD0C 2D300000 */   daddu     $a2, $zero, $zero
     /* 33AE90 0043AD10 0C000010 */  b          .L0043AD44
     /* 33AE94 0043AD14 00000000 */   nop
   .L0043AD18:
     /* 33AE98 0043AD18 1000258E */  lw         $a1, 0x10($s1)
     /* 33AE9C 0043AD1C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 33AEA0 0043AD20 BCF9100C */  jal        func_0043E6F0
+    /* 33AEA0 0043AD20 BCF9100C */  jal        SayJacked__FP4CPedP8CVehicleUi
     /* 33AEA4 0043AD24 2D300000 */   daddu     $a2, $zero, $zero
     /* 33AEA8 0043AD28 06004014 */  bnez       $v0, .L0043AD44
     /* 33AEAC 0043AD2C 00000000 */   nop
     /* 33AEB0 0043AD30 1000268E */  lw         $a2, 0x10($s1)
     /* 33AEB4 0043AD34 2D284002 */  daddu      $a1, $s2, $zero
     /* 33AEB8 0043AD38 2D200002 */  daddu      $a0, $s0, $zero
-    /* 33AEBC 0043AD3C E8F9100C */  jal        func_0043E7A0
+    /* 33AEBC 0043AD3C E8F9100C */  jal        SayJacking__FP4CPedP4CPedP8CVehicleUi
     /* 33AEC0 0043AD40 2D380000 */   daddu     $a3, $zero, $zero
   .L0043AD44:
     /* 33AEC4 0043AD44 2D202002 */  daddu      $a0, $s1, $zero

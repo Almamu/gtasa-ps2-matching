@@ -477,7 +477,7 @@ glabel func_004D1080
     /* 3D1888 004D1708 490B0010 */  b          .L004D4430
     /* 3D188C 004D170C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D1710
-    /* 3D1890 004D1710 D83E130C */  jal        func_004CFB60
+    /* 3D1890 004D1710 D83E130C */  jal        ScriptTaskPickUpObject__14CRunningScriptFi
     /* 3D1894 004D1714 00000000 */   nop
     /* 3D1898 004D1718 450B0010 */  b          .L004D4430
     /* 3D189C 004D171C 2D100000 */   daddu     $v0, $zero, $zero
@@ -971,7 +971,7 @@ glabel func_004D1080
     /* 3D1F90 004D1E10 2D884000 */  daddu      $s1, $v0, $zero
     /* 3D1F94 004D1E14 2D208002 */  daddu      $a0, $s4, $zero
     /* 3D1F98 004D1E18 2002A527 */  addiu      $a1, $sp, 0x220
-    /* 3D1F9C 004D1E1C 80DC070C */  jal        func_001F7200
+    /* 3D1F9C 004D1E1C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D1FA0 004D1E20 08000624 */   addiu     $a2, $zero, 0x8
     /* 3D1FA4 004D1E24 2D282002 */  daddu      $a1, $s1, $zero
     /* 3D1FA8 004D1E28 2002A427 */  addiu      $a0, $sp, 0x220
@@ -1534,7 +1534,7 @@ glabel func_004D1080
     /* 3D2780 004D2600 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 3D2784 004D2604 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3D2788 004D2608 B4E02CC4 */  lwc1       $f12, %lo(D_006FE0B4)($at)
-    /* 3D278C 004D260C 9CDB070C */  jal        func_001F6E70
+    /* 3D278C 004D260C 9CDB070C */  jal        AddCarToCheck__14CStuckCarCheckFifUiUcUcUcUcSc
     /* 3D2790 004D2610 01000724 */   addiu     $a3, $zero, 0x1
     /* 3D2794 004D2614 86070010 */  b          .L004D4430
     /* 3D2798 004D2618 2D100000 */   daddu     $v0, $zero, $zero
@@ -3202,11 +3202,11 @@ glabel func_004D1080
     /* 3D3F58 004D3DD8 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 3D3F5C 004D3DDC B8E020C4 */  lwc1       $f0, %lo(D_006FE0B8)($at)
     /* 3D3F60 004D3DE0 FC01A1E7 */  swc1       $f1, 0x1FC($sp)
-    /* 3D3F64 004D3DE4 80DC070C */  jal        func_001F7200
+    /* 3D3F64 004D3DE4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D3F68 004D3DE8 0002A0E7 */   swc1      $f0, 0x200($sp)
     /* 3D3F6C 004D3DEC 2D208002 */  daddu      $a0, $s4, $zero
     /* 3D3F70 004D3DF0 6001A527 */  addiu      $a1, $sp, 0x160
-    /* 3D3F74 004D3DF4 80DC070C */  jal        func_001F7200
+    /* 3D3F74 004D3DF4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D3F78 004D3DF8 10000624 */   addiu     $a2, $zero, 0x10
     /* 3D3F7C 004D3DFC 7001A427 */  addiu      $a0, $sp, 0x170
     /* 3D3F80 004D3E00 9645150C */  jal        strcmp
@@ -3320,11 +3320,11 @@ glabel func_004D1080
     /* 3D4118 004D3F98 2D804000 */  daddu      $s0, $v0, $zero
     /* 3D411C 004D3F9C 2D208002 */  daddu      $a0, $s4, $zero
     /* 3D4120 004D3FA0 7001A527 */  addiu      $a1, $sp, 0x170
-    /* 3D4124 004D3FA4 80DC070C */  jal        func_001F7200
+    /* 3D4124 004D3FA4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D4128 004D3FA8 18000624 */   addiu     $a2, $zero, 0x18
     /* 3D412C 004D3FAC 2D208002 */  daddu      $a0, $s4, $zero
     /* 3D4130 004D3FB0 6001A527 */  addiu      $a1, $sp, 0x160
-    /* 3D4134 004D3FB4 80DC070C */  jal        func_001F7200
+    /* 3D4134 004D3FB4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D4138 004D3FB8 10000624 */   addiu     $a2, $zero, 0x10
     /* 3D413C 004D3FBC 2D208002 */  daddu      $a0, $s4, $zero
     /* 3D4140 004D3FC0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -3414,7 +3414,7 @@ glabel func_004D1080
     /* 3D426C 004D40EC 00000000 */  nop
   jlabel .L004D40F0
     /* 3D4270 004D40F0 D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 3D4274 004D40F4 80DC070C */  jal        func_001F7200
+    /* 3D4274 004D40F4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D4278 004D40F8 10000624 */   addiu     $a2, $zero, 0x10
     /* 3D427C 004D40FC F0C6130C */  jal        LoadPrices__9CShoppingFPCc
     /* 3D4280 004D4100 D000A427 */   addiu     $a0, $sp, 0xD0
@@ -3423,7 +3423,7 @@ glabel func_004D1080
     /* 3D428C 004D410C 00000000 */  nop
   jlabel .L004D4110
     /* 3D4290 004D4110 C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 3D4294 004D4114 80DC070C */  jal        func_001F7200
+    /* 3D4294 004D4114 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D4298 004D4118 10000624 */   addiu     $a2, $zero, 0x10
     /* 3D429C 004D411C E8C7130C */  jal        LoadShop__9CShoppingFPCc
     /* 3D42A0 004D4120 C000A427 */   addiu     $a0, $sp, 0xC0
@@ -3546,7 +3546,7 @@ glabel func_004D1080
     /* 3D444C 004D42CC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D42D0
     /* 3D4450 004D42D0 3002A527 */  addiu      $a1, $sp, 0x230
-    /* 3D4454 004D42D4 80DC070C */  jal        func_001F7200
+    /* 3D4454 004D42D4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D4458 004D42D8 08000624 */   addiu     $a2, $zero, 0x8
     /* 3D445C 004D42DC 2D208002 */  daddu      $a0, $s4, $zero
     /* 3D4460 004D42E0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -3580,7 +3580,7 @@ glabel func_004D1080
     /* 3D44CC 004D434C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D4350
     /* 3D44D0 004D4350 3002A527 */  addiu      $a1, $sp, 0x230
-    /* 3D44D4 004D4354 80DC070C */  jal        func_001F7200
+    /* 3D44D4 004D4354 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D44D8 004D4358 08000624 */   addiu     $a2, $zero, 0x8
     /* 3D44DC 004D435C 2D208002 */  daddu      $a0, $s4, $zero
     /* 3D44E0 004D4360 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -3610,7 +3610,7 @@ glabel func_004D1080
     /* 3D453C 004D43BC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D43C0
     /* 3D4540 004D43C0 3002A527 */  addiu      $a1, $sp, 0x230
-    /* 3D4544 004D43C4 80DC070C */  jal        func_001F7200
+    /* 3D4544 004D43C4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 3D4548 004D43C8 08000624 */   addiu     $a2, $zero, 0x8
     /* 3D454C 004D43CC 3002A427 */  addiu      $a0, $sp, 0x230
     /* 3D4550 004D43D0 88500A0C */  jal        func_00294220

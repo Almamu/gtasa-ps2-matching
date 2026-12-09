@@ -517,7 +517,7 @@ glabel func_00165790
     /* 660B8 00165F38 2D300000 */  daddu      $a2, $zero, $zero
     /* 660BC 00165F3C 2D380000 */  daddu      $a3, $zero, $zero
     /* 660C0 00165F40 2D400000 */  daddu      $t0, $zero, $zero
-    /* 660C4 00165F44 5870150C */  jal        func_0055C160
+    /* 660C4 00165F44 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 660C8 00165F48 2D480000 */   daddu     $t1, $zero, $zero
     /* 660CC 00165F4C 00000000 */  nop
   .L00165F50:

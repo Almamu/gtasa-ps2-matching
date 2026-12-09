@@ -16,7 +16,7 @@ dlabel __vt__35CTaskSimpleAffectSecondaryBehaviour
     /* 561AA8 00661928 20634700 */ .word func_00476320
     /* 561AAC 0066192C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561AB0 00661930 30634700 */ .word func_00476330
-    /* 561AB4 00661934 A0264700 */ .word func_004726A0
+    /* 561AB4 00661934 A0264700 */ .word ProcessPed__35CTaskSimpleAffectSecondaryBehaviourFP4CPed
     /* 561AB8 00661938 B0FA1F00 */ .word func_001FFAB0
     /* 561ABC 0066193C 00000000 */ .word 0x00000000
 enddlabel __vt__35CTaskSimpleAffectSecondaryBehaviour

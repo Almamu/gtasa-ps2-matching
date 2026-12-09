@@ -76,7 +76,7 @@ glabel func_00892270
     /* 49E8 00892368 9400B1C7 */  lwc1       $f17, 0x94($sp)
     /* 49EC 0089236C 9000B2C7 */  lwc1       $f18, 0x90($sp)
     /* 49F0 00892370 8C00B3C7 */  lwc1       $f19, 0x8C($sp)
-    /* 49F4 00892374 CCC30E0C */  jal        func_003B0F30
+    /* 49F4 00892374 CCC30E0C */  jal        AddOne__10COcclusionFfffffffffUib
     /* 49F8 00892378 2D284002 */   daddu     $a1, $s2, $zero
     /* 49FC 0089237C 6000BFDF */  ld         $ra, 0x60($sp)
     /* 4A00 00892380 5000B37B */  lq         $s3, 0x50($sp)

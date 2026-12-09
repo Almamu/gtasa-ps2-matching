@@ -18,7 +18,7 @@ dlabel __vt__29CTaskComplexFollowPatrolRoute
     /* 561210 00661090 A0B54500 */ .word MakeAbortable__29CTaskComplexFollowPatrolRouteFP4CPediPC6CEvent
     /* 561214 00661094 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561218 00661098 80BE4500 */ .word CreateNextSubTask__29CTaskComplexFollowPatrolRouteFP4CPed
-    /* 56121C 0066109C 90BF4500 */ .word func_0045BF90
+    /* 56121C 0066109C 90BF4500 */ .word CreateFirstSubTask__29CTaskComplexFollowPatrolRouteFP4CPed
     /* 561220 006610A0 40C34500 */ .word ControlSubTask__29CTaskComplexFollowPatrolRouteFP4CPed
     /* 561224 006610A4 00000000 */ .word 0x00000000
     /* 561228 006610A8 00000000 */ .word 0x00000000

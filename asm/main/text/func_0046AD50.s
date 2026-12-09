@@ -17,8 +17,8 @@ glabel func_0046AD50
     /* 36AEE0 0046AD60 2D888000 */  daddu      $s1, $a0, $zero
     /* 36AEE4 0046AD64 2F002012 */  beqz       $s1, .L0046AE24
     /* 36AEE8 0046AD68 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 36AEEC 0046AD6C 6600023C */  lui        $v0, %hi(D_006617E0)
-    /* 36AEF0 0046AD70 E0174224 */  addiu      $v0, $v0, %lo(D_006617E0)
+    /* 36AEEC 0046AD6C 6600023C */  lui        $v0, %hi(__vt__20CTaskSimpleArrestPed)
+    /* 36AEF0 0046AD70 E0174224 */  addiu      $v0, $v0, %lo(__vt__20CTaskSimpleArrestPed)
     /* 36AEF4 0046AD74 000022AE */  sw         $v0, 0x0($s1)
     /* 36AEF8 0046AD78 1000248E */  lw         $a0, 0x10($s1)
     /* 36AEFC 0046AD7C 04008010 */  beqz       $a0, .L0046AD90

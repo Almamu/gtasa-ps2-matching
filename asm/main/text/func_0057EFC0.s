@@ -259,7 +259,7 @@ glabel func_0057EFC0
     /* 47F4B4 0057F334 38022DE6 */  swc1       $f13, 0x238($s1)
     /* 47F4B8 0057F338 02000524 */  addiu      $a1, $zero, 0x2
     /* 47F4BC 0057F33C DC002686 */  lh         $a2, 0xDC($s1)
-    /* 47F4C0 0057F340 B4ED150C */  jal        func_0057B6D0
+    /* 47F4C0 0057F340 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47F4C4 0057F344 2D380000 */   daddu     $a3, $zero, $zero
   .L0057F348:
     /* 47F4C8 0057F348 3000BFDF */  ld         $ra, 0x30($sp)

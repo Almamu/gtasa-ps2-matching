@@ -51,13 +51,13 @@ glabel CreateSubTask__28CTaskComplexWalkAlongsidePedCFiP4CPed
     /* 3EBFC0 004EBE40 A040033C */  lui        $v1, (0x40A00000 >> 16)
     /* 3EBFC4 004EBE44 00688344 */  mtc1       $v1, $f13
     /* 3EBFC8 004EBE48 03030146 */  div.s      $f12, $f0, $f1
-    /* 3EBFCC 004EBE4C 6500013C */  lui        $at, %hi(D_0064D600)
-    /* 3EBFD0 004EBE50 00D6268C */  lw         $a2, %lo(D_0064D600)($at)
+    /* 3EBFCC 004EBE4C 6500013C */  lui        $at, %hi(ms_iMaxSeekTime__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
+    /* 3EBFD0 004EBE50 00D6268C */  lw         $a2, %lo(ms_iMaxSeekTime__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3EBFD4 004EBE54 6500013C */  lui        $at, %hi(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3EBFD8 004EBE58 08D6278C */  lw         $a3, %lo(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3EBFDC 004EBE5C 00000000 */  nop
     /* 3EBFE0 004EBE60 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
-    /* 3EBFE4 004EBE64 B4EB0A0C */  jal        func_002BAED0
+    /* 3EBFE4 004EBE64 B4EB0A0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP7CEntityiifffUcUc
     /* 3EBFE8 004EBE68 20D62EC4 */   lwc1      $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3EBFEC 004EBE6C 00000000 */  nop
   .L004EBE70:

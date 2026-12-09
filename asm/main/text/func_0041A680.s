@@ -76,7 +76,7 @@ glabel func_0041A680
     /* 31A8EC 0041A76C 77000524 */  addiu      $a1, $zero, 0x77
     /* 31A8F0 0041A770 2D380000 */  daddu      $a3, $zero, $zero
     /* 31A8F4 0041A774 2D400000 */  daddu      $t0, $zero, $zero
-    /* 31A8F8 0041A778 5870150C */  jal        func_0055C160
+    /* 31A8F8 0041A778 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 31A8FC 0041A77C 2D480000 */   daddu     $t1, $zero, $zero
     /* 31A900 0041A780 09000010 */  b          .L0041A7A8
     /* 31A904 0041A784 00000000 */   nop

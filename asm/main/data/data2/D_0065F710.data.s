@@ -15,7 +15,7 @@ dlabel __vt__21CTaskComplexUseEffect
     /* 55F8A4 0065F724 80B02B00 */ .word func_002BB080
     /* 55F8A8 0065F728 E04F4200 */ .word func_00424FE0
     /* 55F8AC 0065F72C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55F8B0 0065F730 00E14100 */ .word func_0041E100
+    /* 55F8B0 0065F730 00E14100 */ .word MakeAbortable__21CTaskComplexUseEffectFP4CPediPC6CEvent
     /* 55F8B4 0065F734 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55F8B8 0065F738 E0E24100 */ .word func_0041E2E0
     /* 55F8BC 0065F73C 10E34100 */ .word func_0041E310

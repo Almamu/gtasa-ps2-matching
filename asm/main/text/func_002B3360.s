@@ -114,7 +114,7 @@ glabel PointGunInDirection__6CPedIKFffbf
     /* 1B3670 002B34F0 2D206002 */  daddu      $a0, $s3, $zero
     /* 1B3674 002B34F4 46AB0046 */  mov.s      $f13, $f21
     /* 1B3678 002B34F8 04006526 */  addiu      $a1, $s3, 0x4
-    /* 1B367C 002B34FC B8CB0A0C */  jal        func_002B2EE0
+    /* 1B367C 002B34FC B8CB0A0C */  jal        MoveLimb__6CPedIKFR15LimbOrientationffR16LimbMovementInfo
     /* 1B3680 002B3500 80EAC624 */   addiu     $a2, $a2, %lo(D_005FEA80)
     /* 1B3684 002B3504 00000000 */  nop
   .L002B3508:

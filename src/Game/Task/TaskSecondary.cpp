@@ -369,17 +369,12 @@ bool CTaskSimpleAffectSecondaryBehaviour::ProcessPed(CPed *pPed)
     }
     else
     {
-        if (pTask)
-        {
-            pTask->MakeAbortable(pPed, ABORT_PRIORITY_LEISURE, NULL);
-            // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #1751).
-            // The redundant store keeps the original's bl for the urgent abort's false and the constant
-            // for this one (3 bytes at +37 without it). The single return is the original's: libGTASA's return row is
-            // 702:2, a return one tab in, where Android's four returns give the closing brace's row
-            bReturn = false;
-        }
-        else
+        // the PS2 tests for no task first (4726f4); PC's redundant `bReturn = false` after the abort (FAKEMATCH #1751,
+        // accepted on #3296) isn't the PS2's. The single return is the original's: libGTASA's return row is 702:2
+        if (!pTask)
             bReturn = true;
+        else
+            pTask->MakeAbortable(pPed, ABORT_PRIORITY_LEISURE, NULL);
     }
     return bReturn;
 }

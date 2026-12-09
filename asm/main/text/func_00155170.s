@@ -155,13 +155,13 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 55508 00155388 FF004432 */  andi       $a0, $s2, 0xFF
     /* 5550C 0015538C D823090C */  jal        GetPad__4CPadFi
     /* 55510 00155390 C80561E6 */   swc1      $f1, 0x5C8($s3)
-    /* 55514 00155394 3828090C */  jal        func_0024A0E0
+    /* 55514 00155394 3828090C */  jal        GetAccelerate__4CPadFv
     /* 55518 00155398 2D204000 */   daddu     $a0, $v0, $zero
     /* 5551C 0015539C 3C840200 */  dsll32     $s0, $v0, 16
     /* 55520 001553A0 FF004432 */  andi       $a0, $s2, 0xFF
     /* 55524 001553A4 D823090C */  jal        GetPad__4CPadFi
     /* 55528 001553A8 3F841000 */   dsra32    $s0, $s0, 16
-    /* 5552C 001553AC 8826090C */  jal        func_00249A20
+    /* 5552C 001553AC 8826090C */  jal        GetBrake__4CPadFv
     /* 55530 001553B0 2D204000 */   daddu     $a0, $v0, $zero
     /* 55534 001553B4 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 55538 001553B8 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -273,7 +273,7 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 556C8 00155548 FF004432 */   andi      $a0, $s2, 0xFF
     /* 556CC 0015554C D823090C */  jal        GetPad__4CPadFi
     /* 556D0 00155550 00000000 */   nop
-    /* 556D4 00155554 3828090C */  jal        func_0024A0E0
+    /* 556D4 00155554 3828090C */  jal        GetAccelerate__4CPadFv
     /* 556D8 00155558 2D204000 */   daddu     $a0, $v0, $zero
     /* 556DC 0015555C 00088244 */  mtc1       $v0, $f1
     /* 556E0 00155560 00000000 */  nop
@@ -286,7 +286,7 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 556FC 0015557C FF004432 */   andi      $a0, $s2, 0xFF
     /* 55700 00155580 D823090C */  jal        GetPad__4CPadFi
     /* 55704 00155584 00000000 */   nop
-    /* 55708 00155588 8826090C */  jal        func_00249A20
+    /* 55708 00155588 8826090C */  jal        GetBrake__4CPadFv
     /* 5570C 0015558C 2D204000 */   daddu     $a0, $v0, $zero
     /* 55710 00155590 00088244 */  mtc1       $v0, $f1
     /* 55714 00155594 00000000 */  nop
@@ -299,7 +299,7 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 55730 001555B0 FF004432 */   andi      $a0, $s2, 0xFF
     /* 55734 001555B4 D823090C */  jal        GetPad__4CPadFi
     /* 55738 001555B8 00000000 */   nop
-    /* 5573C 001555BC 3828090C */  jal        func_0024A0E0
+    /* 5573C 001555BC 3828090C */  jal        GetAccelerate__4CPadFv
     /* 55740 001555C0 2D204000 */   daddu     $a0, $v0, $zero
     /* 55744 001555C4 00088244 */  mtc1       $v0, $f1
     /* 55748 001555C8 7F43033C */  lui        $v1, (0x437F0000 >> 16)
@@ -311,7 +311,7 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 55760 001555E0 00000000 */  nop
     /* 55764 001555E4 D823090C */  jal        GetPad__4CPadFi
     /* 55768 001555E8 A40460E6 */   swc1      $f0, 0x4A4($s3)
-    /* 5576C 001555EC 8826090C */  jal        func_00249A20
+    /* 5576C 001555EC 8826090C */  jal        GetBrake__4CPadFv
     /* 55770 001555F0 2D204000 */   daddu     $a0, $v0, $zero
     /* 55774 001555F4 00088244 */  mtc1       $v0, $f1
     /* 55778 001555F8 00000000 */  nop

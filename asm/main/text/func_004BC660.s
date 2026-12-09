@@ -177,7 +177,7 @@ glabel func_004BC660
     /* 3BCA3C 004BC8BC 4001A427 */   addiu     $a0, $sp, 0x140
     /* 3BCA40 004BC8C0 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 3BCA44 004BC8C4 00608244 */  mtc1       $v0, $f12
-    /* 3BCA48 004BC8C8 9CF8120C */  jal        func_004BE270
+    /* 3BCA48 004BC8C8 9CF8120C */  jal        FindNearestDoor__17CEntryExitManagerFRC10CEntryExitf
     /* 3BCA4C 004BC8CC 2D202002 */   daddu     $a0, $s1, $zero
     /* 3BCA50 004BC8D0 2D904000 */  daddu      $s2, $v0, $zero
     /* 3BCA54 004BC8D4 32004012 */  beqz       $s2, .L004BC9A0

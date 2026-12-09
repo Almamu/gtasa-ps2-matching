@@ -79,7 +79,7 @@ glabel func_0059BF00
     /* 49C17C 0059BFFC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0059C000
     /* 49C180 0059C000 D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 49C184 0059C004 80DC070C */  jal        func_001F7200
+    /* 49C184 0059C004 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 49C188 0059C008 08000624 */   addiu     $a2, $zero, 0x8
     /* 49C18C 0059C00C 6A00043C */  lui        $a0, %hi(TheText)
     /* 49C190 0059C010 D000A527 */  addiu      $a1, $sp, 0xD0
@@ -393,7 +393,7 @@ glabel func_0059BF00
     /* 49C5F4 0059C474 9C0066AC */   sw        $a2, 0x9C($v1)
   jlabel .L0059C478
     /* 49C5F8 0059C478 A800A527 */  addiu      $a1, $sp, 0xA8
-    /* 49C5FC 0059C47C 80DC070C */  jal        func_001F7200
+    /* 49C5FC 0059C47C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 49C600 0059C480 08000624 */   addiu     $a2, $zero, 0x8
     /* 49C604 0059C484 2D208002 */  daddu      $a0, $s4, $zero
     /* 49C608 0059C488 F4DD070C */  jal        CollectParameters__14CRunningScriptFs

@@ -55,7 +55,7 @@ glabel func_00242F30
     /* 14314C 00242FCC 345C0C0C */  jal        UndoEntityInvisibilitySettings__11CTheScriptsFv
     /* 143150 00242FD0 00000000 */   nop
     /* 143154 00242FD4 8500043C */  lui        $a0, %hi(g_interiorMan)
-    /* 143158 00242FD8 1CA8120C */  jal        func_004AA070
+    /* 143158 00242FD8 1CA8120C */  jal        Exit__17InteriorManager_cFv
     /* 14315C 00242FDC 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 143160 00242FE0 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 143164 00242FE4 B045140C */  jal        Exit__15ProcObjectMan_cFv

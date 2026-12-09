@@ -198,7 +198,7 @@ glabel func_00574E70
     /* 475294 00575114 00000000 */  nop
   .L00575118:
     /* 475298 00575118 2C002CC6 */  lwc1       $f12, 0x2C($s1)
-    /* 47529C 0057511C D4D4150C */  jal        func_00575350
+    /* 47529C 0057511C D4D4150C */  jal        GetFreqForIdle__21CAEVehicleAudioEntityFf
     /* 4752A0 00575120 2D204002 */   daddu     $a0, $s2, $zero
     /* 4752A4 00575124 781884C7 */  lwc1       $f4, %gp_rel(D_0066CA68)($gp)
     /* 4752A8 00575128 803F023C */  lui        $v0, (0x3F800000 >> 16)

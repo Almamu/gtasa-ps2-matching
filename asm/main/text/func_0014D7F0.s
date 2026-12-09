@@ -834,7 +834,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E588 0014E408 55000010 */  b          .L0014E560
     /* 4E58C 0014E40C 00000000 */   nop
   .L0014E410:
-    /* 4E590 0014E410 3828090C */  jal        func_0024A0E0
+    /* 4E590 0014E410 3828090C */  jal        GetAccelerate__4CPadFv
     /* 4E594 0014E414 2D206002 */   daddu     $a0, $s3, $zero
     /* 4E598 0014E418 51004014 */  bnez       $v0, .L0014E560
     /* 4E59C 0014E41C 00000000 */   nop
@@ -921,7 +921,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E6D8 0014E558 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 4E6DC 0014E55C 1001A0E7 */   swc1      $f0, 0x110($sp)
   .L0014E560:
-    /* 4E6E0 0014E560 3828090C */  jal        func_0024A0E0
+    /* 4E6E0 0014E560 3828090C */  jal        GetAccelerate__4CPadFv
     /* 4E6E4 0014E564 2D206002 */   daddu     $a0, $s3, $zero
     /* 4E6E8 0014E568 53004014 */  bnez       $v0, .L0014E6B8
     /* 4E6EC 0014E56C 00000000 */   nop

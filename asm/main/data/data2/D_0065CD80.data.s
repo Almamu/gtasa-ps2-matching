@@ -9,7 +9,7 @@ nonmatching __vt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard
 dlabel __vt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_
     /* 55CF00 0065CD80 00000000 */ .word 0x00000000
     /* 55CF04 0065CD84 00000000 */ .word 0x00000000
-    /* 55CF08 0065CD88 00E63B00 */ .word func_003BE600
+    /* 55CF08 0065CD88 00E63B00 */ .word __dt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_Fv
     /* 55CF0C 0065CD8C 50F93B00 */ .word func_003BF950
     /* 55CF10 0065CD90 70B02B00 */ .word func_002BB070
     /* 55CF14 0065CD94 80B02B00 */ .word func_002BB080

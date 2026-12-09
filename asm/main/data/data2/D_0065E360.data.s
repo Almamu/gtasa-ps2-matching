@@ -9,7 +9,7 @@ nonmatching __vt__30CEventPotentialWalkIntoVehicle
 dlabel __vt__30CEventPotentialWalkIntoVehicle
     /* 55E4E0 0065E360 00000000 */ .word 0x00000000
     /* 55E4E4 0065E364 00000000 */ .word 0x00000000
-    /* 55E4E8 0065E368 C0583E00 */ .word func_003E58C0
+    /* 55E4E8 0065E368 C0583E00 */ .word __dt__30CEventPotentialWalkIntoVehicleFv
     /* 55E4EC 0065E36C 20CF3E00 */ .word func_003ECF20
     /* 55E4F0 0065E370 30CF3E00 */ .word func_003ECF30
     /* 55E4F4 0065E374 40CF3E00 */ .word func_003ECF40

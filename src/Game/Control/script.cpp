@@ -1805,6 +1805,10 @@ void CUpsideDownCarCheck::UpdateTimers()
     }
 }
 
+// for size too, as CStuckCarCheck's functions above (AddCarToCheck at 0x1F6E70 is -O4's)
+#pragma optimize_for_size on
+#pragma auto_inline off
+
 // The original loads all three members of each CVector FindNodeCoorsForScript returns before storing them, as cl does
 // once it can read the three-argument CCamera::IsSphereVisible that AttemptToWarpVehicle passes NewCoords to: a
 // Camera.h inline, as in Android's header (docs/symptoms/2026-11-12-1651)
@@ -1978,6 +1982,9 @@ void CStuckCarCheck::AddCarToCheck(Int32 NewCarID, float StuckRad, UInt32 CheckE
         Cars[loop].NumberOfNodesToCheck = NumberOfNodesToCheck;
     }
 }
+
+#pragma optimize_for_size reset
+#pragma auto_inline on
 
 void CTheScripts::RemoveScriptTextureDictionary()
 {

@@ -20,7 +20,7 @@ dlabel __vt__30CTaskComplexFollowPedFootsteps
     /* 5620D8 00661F58 E0F54A00 */ .word CreateNextSubTask__30CTaskComplexFollowPedFootstepsFP4CPed
     /* 5620DC 00661F5C 20F84A00 */ .word CreateFirstSubTask__30CTaskComplexFollowPedFootstepsFP4CPed
     /* 5620E0 00661F60 30F94A00 */ .word func_004AF930
-    /* 5620E4 00661F64 C0F34A00 */ .word func_004AF3C0
+    /* 5620E4 00661F64 C0F34A00 */ .word CreateSubTask__30CTaskComplexFollowPedFootstepsFiPC4CPed
     /* 5620E8 00661F68 00000000 */ .word 0x00000000
     /* 5620EC 00661F6C 00000000 */ .word 0x00000000
 enddlabel __vt__30CTaskComplexFollowPedFootsteps

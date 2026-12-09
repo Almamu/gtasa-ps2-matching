@@ -19,7 +19,7 @@ glabel func_004172A0
     /* 317438 004172B8 05004010 */  beqz       $v0, .L004172D0
     /* 31743C 004172BC 00000000 */   nop
     /* 317440 004172C0 0C00058E */  lw         $a1, 0xC($s0)
-    /* 317444 004172C4 0032100C */  jal        func_0040C800
+    /* 317444 004172C4 0032100C */  jal        __ct__30CTaskComplexKillPedOnFootMeleeFP4CPed
     /* 317448 004172C8 2D204000 */   daddu     $a0, $v0, $zero
     /* 31744C 004172CC 00000000 */  nop
   .L004172D0:

@@ -211,7 +211,8 @@ void CEventGroup::RemoveInvalidEvents(bool bEverythingButScriptEvents)
         CEvent *pEvent = m_events[i];
         if (pEvent)
         {
-            if (!pEvent->IsValid(m_pPed) ||
+            // `== false`: the PS2 masks the result (3edf08: andi)
+            if (pEvent->IsValid(m_pPed) == false ||
                 (bEverythingButScriptEvents && pEvent->GetEventType() != CEventTypes::EVENT_SCRIPT_COMMAND))
             {
                 delete pEvent;

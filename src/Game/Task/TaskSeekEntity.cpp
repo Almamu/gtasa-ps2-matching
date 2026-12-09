@@ -303,7 +303,7 @@ CTask *CTaskComplexFollowLeaderInFormation::CreateSubTask(const int iSubTaskType
     {
     case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
     {
-        pSubTask = new TTaskComplexSeekEntityXYOffset(m_pLeader, SEEK_ENTITY_MAX_SEEK_TIME, SEEK_ENTITY_PERIOD, TTaskComplexSeekEntityXYOffset::ms_fTargetRadius, 2.0f,
+        pSubTask = new TTaskComplexSeekEntityXYOffset(m_pLeader, TTaskComplexSeekEntityXYOffset::ms_iMaxSeekTime, TTaskComplexSeekEntityXYOffset::ms_iPeriod, TTaskComplexSeekEntityXYOffset::ms_fTargetRadius, 2.0f,
                                                       TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange,
                                                       false, true);
         CEntitySeekPosCalculatorXYOffset seekPosCalculator(m_vOffset);
@@ -503,7 +503,7 @@ CTask *CTaskComplexSeekEntityAiming::CreateNextSubTask(CPed *pPed)
             break;
         }
         pNextSubTask = new TTaskComplexSeekEntityStandard(
-            m_pTargetEntity, SEEK_ENTITY_MAX_SEEK_TIME, SEEK_ENTITY_PERIOD, m_fSeekRadius, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
+            m_pTargetEntity, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, m_fSeekRadius, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
             TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
         break;
     default:
@@ -516,7 +516,7 @@ CTask *CTaskComplexSeekEntityAiming::CreateFirstSubTask(CPed *pPed)
 {
     if (m_pTargetEntity)
     {
-        return new TTaskComplexSeekEntityStandard(m_pTargetEntity, SEEK_ENTITY_MAX_SEEK_TIME, SEEK_ENTITY_PERIOD, m_fSeekRadius,
+        return new TTaskComplexSeekEntityStandard(m_pTargetEntity, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, m_fSeekRadius,
                                                   TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                   TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
                                                   true, true);
@@ -633,7 +633,7 @@ CTask *CTaskComplexFollowPedFootsteps::CreateSubTask(const int iTaskType, const 
         float seek_radius = m_pTargetPed->m_nPedFlags.bInVehicle
                                       ? TTaskComplexSeekEntityStandard::ms_fTargetRadius * 4.0f
                                       : TTaskComplexSeekEntityStandard::ms_fTargetRadius;
-        p = new TTaskComplexSeekEntityStandard(m_pTargetPed, SEEK_ENTITY_MAX_SEEK_TIME, SEEK_ENTITY_PERIOD, seek_radius,
+        p = new TTaskComplexSeekEntityStandard(m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, seek_radius,
                                                TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
                                                true, true);

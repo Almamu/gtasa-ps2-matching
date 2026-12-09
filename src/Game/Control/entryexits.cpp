@@ -613,7 +613,8 @@ bool CEntryExit::IsInArea(const CVector &posn)
     }
     else
     {
-        CVector centre(rect.left + (rect.right - rect.left) * 0.5f, rect.bottom + (rect.top - rect.bottom) * 0.5f,
+        // halved by a division on the PS2 (0x4BC4BC)
+        CVector centre(rect.left + (rect.right - rect.left) / 2.0f, rect.bottom + (rect.top - rect.bottom) / 2.0f,
                        0.0f);
         CVector relpos = posn - centre;
         CMatrix mat;
@@ -1258,8 +1259,8 @@ int32 CEntryExitManager::FindNearestEntryExit(const CVector2D &pos, float range,
 
         if (fNewDist < fDistance)
         {
+            fDistance = fNewDist;  // the distance first on the PS2 (0x4BE208)
             pClosest = pEntryExit;
-            fDistance = fNewDist;
         }
     }
 
@@ -1293,8 +1294,8 @@ CEntity *CEntryExitManager::FindNearestDoor(const CEntryExit &entryExit, float r
 
             if (distance < nearestDist)
             {
+                nearestDist = distance;  // the distance first on the PS2 (0x4BE394)
                 pResult = pEntity;
-                nearestDist = distance;
             }
         }
     }

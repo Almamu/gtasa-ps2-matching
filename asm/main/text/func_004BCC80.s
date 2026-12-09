@@ -355,7 +355,7 @@ glabel func_004BCC80
     /* 3BD2DC 004BD15C 4C80080C */  jal        RestoreWithJumpCut__7CCameraFv
     /* 3BD2E0 004BD160 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 3BD2E4 004BD164 01000424 */  addiu      $a0, $zero, 0x1
-    /* 3BD2E8 004BD168 C806160C */  jal        func_00581B20
+    /* 3BD2E8 004BD168 C806160C */  jal        Update__11CAudioZonesFb7CVector
     /* 3BD2EC 004BD16C A000A527 */   addiu     $a1, $sp, 0xA0
     /* 3BD2F0 004BD170 C421060C */  jal        FindNearestWaterAndItsFlow__11CWaterLevelFv
     /* 3BD2F4 004BD174 00000000 */   nop
@@ -396,7 +396,7 @@ glabel func_004BCC80
     /* 3BD37C 004BD1FC E4F5120C */  jal        GenerateAmbientPeds__10CEntryExitFRC7CVector
     /* 3BD380 004BD200 A000A527 */   addiu     $a1, $sp, 0xA0
     /* 3BD384 004BD204 8500043C */  lui        $a0, %hi(g_interiorMan)
-    /* 3BD388 004BD208 38A8120C */  jal        func_004AA0E0
+    /* 3BD388 004BD208 38A8120C */  jal        Update__17InteriorManager_cFv
     /* 3BD38C 004BD20C 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3BD390 004BD210 07004010 */  beqz       $v0, .L004BD230
     /* 3BD394 004BD214 2D200000 */   daddu     $a0, $zero, $zero
@@ -591,14 +591,14 @@ glabel func_004BCC80
     /* 3BD65C 004BD4DC 0300C010 */  beqz       $a2, .L004BD4EC
     /* 3BD660 004BD4E0 2D800000 */   daddu     $s0, $zero, $zero
     /* 3BD664 004BD4E4 07000010 */  b          .L004BD504
-    /* 3BD668 004BD4E8 1414848F */   lw        $a0, %gp_rel(D_0066C604)($gp)
+    /* 3BD668 004BD4E8 1414848F */   lw        $a0, %gp_rel(mp_QuadTree__17CEntryExitManager)($gp)
   .L004BD4EC:
     /* 3BD66C 004BD4EC 0000A38C */  lw         $v1, 0x0($a1)
     /* 3BD670 004BD4F0 00210200 */  sll        $a0, $v0, 4
     /* 3BD674 004BD4F4 23108200 */  subu       $v0, $a0, $v0
     /* 3BD678 004BD4F8 80100200 */  sll        $v0, $v0, 2
     /* 3BD67C 004BD4FC 21806200 */  addu       $s0, $v1, $v0
-    /* 3BD680 004BD500 1414848F */  lw         $a0, %gp_rel(D_0066C604)($gp)
+    /* 3BD680 004BD500 1414848F */  lw         $a0, %gp_rel(mp_QuadTree__17CEntryExitManager)($gp)
   .L004BD504:
     /* 3BD684 004BD504 806B130C */  jal        DeleteItem__13CQuadTreeNodeFPv
     /* 3BD688 004BD508 2D280002 */   daddu     $a1, $s0, $zero

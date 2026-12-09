@@ -838,7 +838,7 @@ glabel func_003102A0
     /* 21102C 00310EAC 02000524 */   addiu     $a1, $zero, 0x2
     /* 211030 00310EB0 2D202002 */  daddu      $a0, $s1, $zero
     /* 211034 00310EB4 0804A527 */  addiu      $a1, $sp, 0x408
-    /* 211038 00310EB8 80DC070C */  jal        func_001F7200
+    /* 211038 00310EB8 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 21103C 00310EBC 08000624 */   addiu     $a2, $zero, 0x8
     /* 211040 00310EC0 6A00043C */  lui        $a0, %hi(TheText)
     /* 211044 00310EC4 0804A527 */  addiu      $a1, $sp, 0x408
@@ -2721,7 +2721,7 @@ glabel func_003102A0
     /* 212ADC 0031295C 00000000 */  nop
   .L00312960:
     /* 212AE0 00312960 1804A527 */  addiu      $a1, $sp, 0x418
-    /* 212AE4 00312964 80DC070C */  jal        func_001F7200
+    /* 212AE4 00312964 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 212AE8 00312968 08000624 */   addiu     $a2, $zero, 0x8
     /* 212AEC 0031296C 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 212AF0 00312970 1804A427 */   addiu     $a0, $sp, 0x418
@@ -2747,7 +2747,7 @@ glabel func_003102A0
     /* 212B3C 003129BC 2D100002 */   daddu     $v0, $s0, $zero
   .L003129C0:
     /* 212B40 003129C0 1804A527 */  addiu      $a1, $sp, 0x418
-    /* 212B44 003129C4 80DC070C */  jal        func_001F7200
+    /* 212B44 003129C4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 212B48 003129C8 08000624 */   addiu     $a2, $zero, 0x8
     /* 212B4C 003129CC 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 212B50 003129D0 1804A427 */   addiu     $a0, $sp, 0x418
@@ -3116,7 +3116,7 @@ glabel func_003102A0
     /* 2130A4 00312F24 2D100002 */   daddu     $v0, $s0, $zero
   .L00312F28:
     /* 2130A8 00312F28 0804A527 */  addiu      $a1, $sp, 0x408
-    /* 2130AC 00312F2C 80DC070C */  jal        func_001F7200
+    /* 2130AC 00312F2C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 2130B0 00312F30 08000624 */   addiu     $a2, $zero, 0x8
     /* 2130B4 00312F34 6A00043C */  lui        $a0, %hi(TheText)
     /* 2130B8 00312F38 0804A527 */  addiu      $a1, $sp, 0x408

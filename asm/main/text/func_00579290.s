@@ -479,14 +479,14 @@ glabel ProcessPlayerHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 479AD0 00579950 02000524 */  addiu      $a1, $zero, 0x2
     /* 479AD4 00579954 29000624 */  addiu      $a2, $zero, 0x29
     /* 479AD8 00579958 2D380000 */  daddu      $a3, $zero, $zero
-    /* 479ADC 0057995C B4ED150C */  jal        func_0057B6D0
+    /* 479ADC 0057995C B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 479AE0 00579960 46BB0046 */   mov.s     $f13, $f23
     /* 479AE4 00579964 06AB0046 */  mov.s      $f12, $f21
     /* 479AE8 00579968 2D202002 */  daddu      $a0, $s1, $zero
     /* 479AEC 0057996C 46BB0046 */  mov.s      $f13, $f23
     /* 479AF0 00579970 04000524 */  addiu      $a1, $zero, 0x4
     /* 479AF4 00579974 29000624 */  addiu      $a2, $zero, 0x29
-    /* 479AF8 00579978 B4ED150C */  jal        func_0057B6D0
+    /* 479AF8 00579978 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 479AFC 0057997C 01000724 */   addiu     $a3, $zero, 0x1
     /* 479B00 00579980 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 479B04 00579984 03000524 */  addiu      $a1, $zero, 0x3
@@ -494,7 +494,7 @@ glabel ProcessPlayerHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 479B0C 0057998C 2D202002 */  daddu      $a0, $s1, $zero
     /* 479B10 00579990 06A30046 */  mov.s      $f12, $f20
     /* 479B14 00579994 29000624 */  addiu      $a2, $zero, 0x29
-    /* 479B18 00579998 B4ED150C */  jal        func_0057B6D0
+    /* 479B18 00579998 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 479B1C 0057999C 2D38A000 */   daddu     $a3, $a1, $zero
     /* 479B20 005799A0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 479B24 005799A4 2D202002 */  daddu      $a0, $s1, $zero
@@ -502,7 +502,7 @@ glabel ProcessPlayerHeli__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 479B2C 005799AC 01000524 */  addiu      $a1, $zero, 0x1
     /* 479B30 005799B0 06C30046 */  mov.s      $f12, $f24
     /* 479B34 005799B4 14000624 */  addiu      $a2, $zero, 0x14
-    /* 479B38 005799B8 B4ED150C */  jal        func_0057B6D0
+    /* 479B38 005799B8 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 479B3C 005799BC 03000724 */   addiu     $a3, $zero, 0x3
     /* 479B40 005799C0 5000A427 */  addiu      $a0, $sp, 0x50
     /* 479B44 005799C4 E83A040C */  jal        __dt__7CMatrixFv

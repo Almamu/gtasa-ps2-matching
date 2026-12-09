@@ -10,7 +10,7 @@
 nonmatching func_004D9DF0, 0x8
 
 glabel func_004D9DF0
-    /* 3D9F70 004D9DF0 C46B1308 */  j          func_004DAF10
+    /* 3D9F70 004D9DF0 C46B1308 */  j          New__26CPool_LT_8COctTree_CM_8COctTree_GT_Fv
     /* 3D9F74 004D9DF4 AC14848F */   lw        $a0, %gp_rel(D_0066C69C)($gp)
 endlabel func_004D9DF0
     /* 3D9F78 004D9DF8 00000000 */  nop

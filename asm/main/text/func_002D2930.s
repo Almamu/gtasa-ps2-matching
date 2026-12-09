@@ -84,7 +84,7 @@ glabel func_002D2930
     /* 1D2BB8 002D2A38 285B0B0C */  jal        LoadStatUpdateConditions__6CStatsFv
     /* 1D2BBC 002D2A3C 00000000 */   nop
     /* 1D2BC0 002D2A40 100E80AF */  sw         $zero, %gp_rel(D_0066C000)($gp)
-    /* 1D2BC4 002D2A44 140E80AF */  sw         $zero, %gp_rel(D_0066C004)($gp)
+    /* 1D2BC4 002D2A44 140E80AF */  sw         $zero, %gp_rel(m_CycleStaminaCounter__6CStats)($gp)
     /* 1D2BC8 002D2A48 1C0E80AF */  sw         $zero, %gp_rel(m_SwimStaminaCounter__6CStats)($gp)
     /* 1D2BCC 002D2A4C 240E80AF */  sw         $zero, %gp_rel(m_DrivingCounter__6CStats)($gp)
     /* 1D2BD0 002D2A50 280E80AF */  sw         $zero, %gp_rel(m_FlyingCounter__6CStats)($gp)

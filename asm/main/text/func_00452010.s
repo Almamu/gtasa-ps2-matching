@@ -83,7 +83,7 @@ glabel func_00452010
     /* 352290 00452110 00000000 */   nop
     /* 352294 00452114 18000CC6 */  lwc1       $f12, 0x18($s0)
     /* 352298 00452118 0C000526 */  addiu      $a1, $s0, 0xC
-    /* 35229C 0045211C A427160C */  jal        func_00589E90
+    /* 35229C 0045211C A427160C */  jal        IsEntityBlockingTarget__20CPedGeometryAnalyserFP7CEntityRC7CVectorf
     /* 3522A0 00452120 2D202002 */   daddu     $a0, $s1, $zero
     /* 3522A4 00452124 1F004010 */  beqz       $v0, .L004521A4
     /* 3522A8 00452128 00000000 */   nop

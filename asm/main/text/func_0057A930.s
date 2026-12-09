@@ -430,14 +430,14 @@ glabel ProcessPlayerSeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47B0C0 0057AF40 02000524 */  addiu      $a1, $zero, 0x2
     /* 47B0C4 0057AF44 29000624 */  addiu      $a2, $zero, 0x29
     /* 47B0C8 0057AF48 2D380000 */  daddu      $a3, $zero, $zero
-    /* 47B0CC 0057AF4C B4ED150C */  jal        func_0057B6D0
+    /* 47B0CC 0057AF4C B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47B0D0 0057AF50 46BB0046 */   mov.s     $f13, $f23
     /* 47B0D4 0057AF54 06AB0046 */  mov.s      $f12, $f21
     /* 47B0D8 0057AF58 2D202002 */  daddu      $a0, $s1, $zero
     /* 47B0DC 0057AF5C 46BB0046 */  mov.s      $f13, $f23
     /* 47B0E0 0057AF60 04000524 */  addiu      $a1, $zero, 0x4
     /* 47B0E4 0057AF64 29000624 */  addiu      $a2, $zero, 0x29
-    /* 47B0E8 0057AF68 B4ED150C */  jal        func_0057B6D0
+    /* 47B0E8 0057AF68 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47B0EC 0057AF6C 01000724 */   addiu     $a3, $zero, 0x1
     /* 47B0F0 0057AF70 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 47B0F4 0057AF74 2D202002 */  daddu      $a0, $s1, $zero
@@ -445,7 +445,7 @@ glabel ProcessPlayerSeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47B0FC 0057AF7C 03000524 */  addiu      $a1, $zero, 0x3
     /* 47B100 0057AF80 06A30046 */  mov.s      $f12, $f20
     /* 47B104 0057AF84 14000624 */  addiu      $a2, $zero, 0x14
-    /* 47B108 0057AF88 B4ED150C */  jal        func_0057B6D0
+    /* 47B108 0057AF88 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47B10C 0057AF8C 11000724 */   addiu     $a3, $zero, 0x11
     /* 47B110 0057AF90 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 47B114 0057AF94 2D202002 */  daddu      $a0, $s1, $zero
@@ -453,7 +453,7 @@ glabel ProcessPlayerSeaPlane__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47B11C 0057AF9C 01000524 */  addiu      $a1, $zero, 0x1
     /* 47B120 0057AFA0 06C30046 */  mov.s      $f12, $f24
     /* 47B124 0057AFA4 14000624 */  addiu      $a2, $zero, 0x14
-    /* 47B128 0057AFA8 B4ED150C */  jal        func_0057B6D0
+    /* 47B128 0057AFA8 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47B12C 0057AFAC 10000724 */   addiu     $a3, $zero, 0x10
     /* 47B130 0057AFB0 5000A427 */  addiu      $a0, $sp, 0x50
     /* 47B134 0057AFB4 E83A040C */  jal        __dt__7CMatrixFv

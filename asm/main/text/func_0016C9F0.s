@@ -701,11 +701,11 @@ glabel FlyingControl__8CVehicleF12eFlightModelffff
     /* 6D5D0 0016D450 00C08044 */  mtc1       $zero, $f24
     /* 6D5D4 0016D454 10002012 */  beqz       $s1, .L0016D498
     /* 6D5D8 0016D458 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6D5DC 0016D45C 3828090C */  jal        func_0024A0E0
+    /* 6D5DC 0016D45C 3828090C */  jal        GetAccelerate__4CPadFv
     /* 6D5E0 0016D460 00000000 */   nop
     /* 6D5E4 0016D464 3C840200 */  dsll32     $s0, $v0, 16
     /* 6D5E8 0016D468 2D202002 */  daddu      $a0, $s1, $zero
-    /* 6D5EC 0016D46C 8826090C */  jal        func_00249A20
+    /* 6D5EC 0016D46C 8826090C */  jal        GetBrake__4CPadFv
     /* 6D5F0 0016D470 3F841000 */   dsra32    $s0, $s0, 16
     /* 6D5F4 0016D474 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 6D5F8 0016D478 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -1829,11 +1829,11 @@ glabel FlyingControl__8CVehicleF12eFlightModelffff
     /* 6E65C 0016E4DC 00C08044 */  mtc1       $zero, $f24
     /* 6E660 0016E4E0 10002012 */  beqz       $s1, .L0016E524
     /* 6E664 0016E4E4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6E668 0016E4E8 3828090C */  jal        func_0024A0E0
+    /* 6E668 0016E4E8 3828090C */  jal        GetAccelerate__4CPadFv
     /* 6E66C 0016E4EC 00000000 */   nop
     /* 6E670 0016E4F0 3C840200 */  dsll32     $s0, $v0, 16
     /* 6E674 0016E4F4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 6E678 0016E4F8 8826090C */  jal        func_00249A20
+    /* 6E678 0016E4F8 8826090C */  jal        GetBrake__4CPadFv
     /* 6E67C 0016E4FC 3F841000 */   dsra32    $s0, $s0, 16
     /* 6E680 0016E500 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 6E684 0016E504 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -2199,11 +2199,11 @@ glabel FlyingControl__8CVehicleF12eFlightModelffff
     /* 6EBD8 0016EA58 00C08044 */  mtc1       $zero, $f24
     /* 6EBDC 0016EA5C 28002012 */  beqz       $s1, .L0016EB00
     /* 6EBE0 0016EA60 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6EBE4 0016EA64 3828090C */  jal        func_0024A0E0
+    /* 6EBE4 0016EA64 3828090C */  jal        GetAccelerate__4CPadFv
     /* 6EBE8 0016EA68 00000000 */   nop
     /* 6EBEC 0016EA6C 3C840200 */  dsll32     $s0, $v0, 16
     /* 6EBF0 0016EA70 2D202002 */  daddu      $a0, $s1, $zero
-    /* 6EBF4 0016EA74 8826090C */  jal        func_00249A20
+    /* 6EBF4 0016EA74 8826090C */  jal        GetBrake__4CPadFv
     /* 6EBF8 0016EA78 3F841000 */   dsra32    $s0, $s0, 16
     /* 6EBFC 0016EA7C 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 6EC00 0016EA80 2D202002 */  daddu      $a0, $s1, $zero

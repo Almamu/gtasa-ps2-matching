@@ -1079,11 +1079,11 @@ glabel func_003F2450
   .L003F33EC:
     /* 2F356C 003F33EC 2D30C002 */  daddu      $a2, $s6, $zero
     /* 2F3570 003F33F0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2F3574 003F33F4 0C7D100C */  jal        func_0041F430
+    /* 2F3574 003F33F4 0C7D100C */  jal        AddTask__20CTaskComplexSequenceFiP5CTask
     /* 2F3578 003F33F8 2D280000 */   daddu     $a1, $zero, $zero
     /* 2F357C 003F33FC DC00A68F */  lw         $a2, 0xDC($sp)
     /* 2F3580 003F3400 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2F3584 003F3404 0C7D100C */  jal        func_0041F430
+    /* 2F3584 003F3404 0C7D100C */  jal        AddTask__20CTaskComplexSequenceFiP5CTask
     /* 2F3588 003F3408 01000524 */   addiu     $a1, $zero, 0x1
     /* 2F358C 003F340C 0B000010 */  b          .L003F343C
     /* 2F3590 003F3410 240090AE */   sw        $s0, 0x24($s4)

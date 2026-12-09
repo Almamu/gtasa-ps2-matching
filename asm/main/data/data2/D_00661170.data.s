@@ -20,7 +20,7 @@ dlabel __vt__28CEventAcquaintancePedRespect
     /* 561318 00661198 C0F31300 */ .word nullsub_479__Fv
     /* 56131C 0066119C 90F31300 */ .word func_0013F390
     /* 561320 006611A0 B0F91900 */ .word func_0019F9B0
-    /* 561324 006611A4 40743E00 */ .word func_003E7440
+    /* 561324 006611A4 40743E00 */ .word TakesPriorityOver__21CEventAcquaintancePedCFRC6CEvent
     /* 561328 006611A8 D0F91900 */ .word func_0019F9D0
     /* 56132C 006611AC 20F41300 */ .word func_0013F420
     /* 561330 006611B0 E0E23D00 */ .word IsValid__6CEventCFP4CPed

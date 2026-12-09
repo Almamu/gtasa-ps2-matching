@@ -76,7 +76,7 @@ CTaskComplexGoToCarDoorAndStandStill::CTaskComplexGoToCarDoorAndStandStill(
       m_fMaxSeekDistance(fMaxSeekDistance),
       m_iMaxSeekTime(iMaxSeekTime),
       m_iTargetDoor(0),
-      m_vTarget(0.0f, 0.0f, 0.0f),
+      m_vTarget(CVector(0.0f, 0.0f, 0.0f)),  // a temporary copied on the PS2
       m_iTargetSeat(iTargetSeat),
       m_bTryingToEnterInWater(false),
       m_bAchievedTargetDoor(false),
@@ -3402,30 +3402,29 @@ bool CTaskSimpleWaitUntilPedIsInCar::ProcessPed(CPed *pPed)
 // PC has a Say call in each branch, where Android picks the context first and has one
 bool SayJacked(CPed *pJackee, CVehicle *pVehicle, UInt32 StartTimeDelay)
 {
-    Int16 nSpeechVariant;  // unused: libGTASA's DWARF declares it here, with no location
+    // the PS2 keeps the variant and tests it once after both calls (43e74c)
+    Int16 nSpeechVariant;
     if (pVehicle->m_VehicleAudioEntity.GetVehicleTypeForAudio() == AE_CAR)
-        return (pJackee->Say(CONTEXT_GLOBAL_JACKED_CAR, StartTimeDelay, 1.0f, false, false, false) != -1) ? true
-                                                                                                           : false;
-    return (pJackee->Say(CONTEXT_GLOBAL_JACKED_GENERIC, StartTimeDelay, 1.0f, false, false, false) != -1) ? true
-                                                                                                           : false;
+        nSpeechVariant = pJackee->Say(CONTEXT_GLOBAL_JACKED_CAR, StartTimeDelay, 1.0f, false, false, false);
+    else
+        nSpeechVariant = pJackee->Say(CONTEXT_GLOBAL_JACKED_GENERIC, StartTimeDelay, 1.0f, false, false, false);
+    return (nSpeechVariant != -1) ? true : false;
 }
 
 bool SayJacking(CPed *pJacker, CPed *pJackee, CVehicle *pVehicle, UInt32 StartTimeDelay)
 {
-    Int16 nSpeechVariant;  // unused: libGTASA's DWARF declares it here, with no location
+    // one test of the variant after the calls, as SayJacked has it on the PS2
+    Int16 nSpeechVariant;
     if (pVehicle->m_VehicleAudioEntity.GetVehicleTypeForAudio() == AE_BIKE)
-        return (pJacker->Say(CONTEXT_GLOBAL_JACKING_BIKE, StartTimeDelay, 1.0f, false, false, false) != -1) ? true
-                                                                                                             : false;
+        nSpeechVariant = pJacker->Say(CONTEXT_GLOBAL_JACKING_BIKE, StartTimeDelay, 1.0f, false, false, false);
     else if (pVehicle->m_VehicleAudioEntity.GetVehicleTypeForAudio() == AE_CAR)
     {
         if (pJackee->m_PedSpeechAudioEntity.IsPedFemaleForAudio())
-            return (pJacker->Say(CONTEXT_GLOBAL_JACKING_CAR_FEM, StartTimeDelay, 1.0f, false, false, false) != -1)
-                       ? true
-                       : false;
-        return (pJacker->Say(CONTEXT_GLOBAL_JACKING_CAR_MALE, StartTimeDelay, 1.0f, false, false, false) != -1)
-                   ? true
-                   : false;
+            nSpeechVariant = pJacker->Say(CONTEXT_GLOBAL_JACKING_CAR_FEM, StartTimeDelay, 1.0f, false, false, false);
+        else
+            nSpeechVariant = pJacker->Say(CONTEXT_GLOBAL_JACKING_CAR_MALE, StartTimeDelay, 1.0f, false, false, false);
     }
-    return (pJacker->Say(CONTEXT_GLOBAL_JACKING_GENERIC, StartTimeDelay, 1.0f, false, false, false) != -1) ? true
-                                                                                                           : false;
+    else
+        nSpeechVariant = pJacker->Say(CONTEXT_GLOBAL_JACKING_GENERIC, StartTimeDelay, 1.0f, false, false, false);
+    return (nSpeechVariant != -1) ? true : false;
 }

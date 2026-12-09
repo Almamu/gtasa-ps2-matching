@@ -62,7 +62,7 @@ glabel func_00243370
   .L00243430:
     /* 1435B0 00243430 34E6A524 */  addiu      $a1, $a1, %lo(D_006FE634)
   .L00243434:
-    /* 1435B4 00243434 C806160C */  jal        func_00581B20
+    /* 1435B4 00243434 C806160C */  jal        Update__11CAudioZonesFb7CVector
     /* 1435B8 00243438 2D200000 */   daddu     $a0, $zero, $zero
     /* 1435BC 0024343C 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 1435C0 00243440 E9004014 */  bnez       $v0, .L002437E8
@@ -251,7 +251,7 @@ glabel func_00243370
     /* 14387C 002436FC 00000000 */   nop
     /* 143880 00243700 6416070C */  jal        RemoveDistantCars__8CCarCtrlFv
     /* 143884 00243704 00000000 */   nop
-    /* 143888 00243708 E416070C */  jal        func_001C5B90
+    /* 143888 00243708 E416070C */  jal        RemoveCarsIfThePoolGetsFull__8CCarCtrlFv
     /* 14388C 0024370C 00000000 */   nop
     /* 143890 00243710 B005040C */  jal        func_001016C0
     /* 143894 00243714 00000000 */   nop
@@ -282,7 +282,7 @@ glabel func_00243370
     /* 1438F8 00243778 9C05040C */  jal        func_00101670
     /* 1438FC 0024377C 1A000424 */   addiu     $a0, $zero, 0x1A
     /* 143900 00243780 8500043C */  lui        $a0, %hi(g_interiorMan)
-    /* 143904 00243784 38A8120C */  jal        func_004AA0E0
+    /* 143904 00243784 38A8120C */  jal        Update__17InteriorManager_cFv
     /* 143908 00243788 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 14390C 0024378C B005040C */  jal        func_001016C0
     /* 143910 00243790 00000000 */   nop

@@ -3478,7 +3478,7 @@ void CPed::ShoulderBoneRotation(RpClump *pClump)
     mat.ConvertToEulerAngles(rx, ry, rz, rotationOrder);
 
     if (bPlayerShoulderRotation)
-        rx *= 0.5f;
+        rx /= 2.0f;  // a division on the PS2 (19a4b0)
 
     mat.ConvertFromEulerAngles(rx, ry, rz, rotationOrder);
     mat = pedMat * mat;
@@ -3501,7 +3501,7 @@ void CPed::ShoulderBoneRotation(RpClump *pClump)
     mat.ConvertToEulerAngles(rx, ry, rz, rotationOrder);
 
     if (bPlayerShoulderRotation)
-        rx *= 0.5f;
+        rx /= 2.0f;
 
     mat.ConvertFromEulerAngles(rx, ry, rz, rotationOrder);
     mat = pedMat * mat;

@@ -633,7 +633,7 @@ glabel func_00407F10
     /* 308950 004087D0 08006214 */  bne        $v1, $v0, .L004087F4
     /* 308954 004087D4 2DA80000 */   daddu     $s5, $zero, $zero
     /* 308958 004087D8 0C00858E */  lw         $a1, 0xC($s4)
-    /* 30895C 004087DC 0C17100C */  jal        func_00405C30
+    /* 30895C 004087DC 0C17100C */  jal        RequirePistolWhip__17CTaskSimpleUseGunFP4CPedP7CEntity
     /* 308960 004087E0 2D206002 */   daddu     $a0, $s3, $zero
     /* 308964 004087E4 03004010 */  beqz       $v0, .L004087F4
     /* 308968 004087E8 00000000 */   nop

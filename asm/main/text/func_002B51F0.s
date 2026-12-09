@@ -127,11 +127,11 @@ glabel func_002B51F0
     /* 1B5518 002B5398 10000045 */  bc1f       .L002B53DC
     /* 1B551C 002B539C 00000000 */   nop
     /* 1B5520 002B53A0 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1B5524 002B53A4 3828090C */  jal        func_0024A0E0
+    /* 1B5524 002B53A4 3828090C */  jal        GetAccelerate__4CPadFv
     /* 1B5528 002B53A8 F40540AE */   sw        $zero, 0x5F4($s2)
     /* 1B552C 002B53AC 2D206002 */  daddu      $a0, $s3, $zero
     /* 1B5530 002B53B0 3C9C0200 */  dsll32     $s3, $v0, 16
-    /* 1B5534 002B53B4 8826090C */  jal        func_00249A20
+    /* 1B5534 002B53B4 8826090C */  jal        GetBrake__4CPadFv
     /* 1B5538 002B53B8 3F9C1300 */   dsra32    $s3, $s3, 16
     /* 1B553C 002B53BC 3C140200 */  dsll32     $v0, $v0, 16
     /* 1B5540 002B53C0 3F140200 */  dsra32     $v0, $v0, 16
@@ -148,12 +148,12 @@ glabel func_002B51F0
     /* 1B5568 002B53E8 36080046 */  c.le.s     $f1, $f0
     /* 1B556C 002B53EC 0E000145 */  bc1t       .L002B5428
     /* 1B5570 002B53F0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1B5574 002B53F4 8826090C */  jal        func_00249A20
+    /* 1B5574 002B53F4 8826090C */  jal        GetBrake__4CPadFv
     /* 1B5578 002B53F8 2D206002 */   daddu     $a0, $s3, $zero
     /* 1B557C 002B53FC 00008244 */  mtc1       $v0, $f0
     /* 1B5580 002B5400 2D206002 */  daddu      $a0, $s3, $zero
     /* 1B5584 002B5404 20008046 */  cvt.s.w    $f0, $f0
-    /* 1B5588 002B5408 3828090C */  jal        func_0024A0E0
+    /* 1B5588 002B5408 3828090C */  jal        GetAccelerate__4CPadFv
     /* 1B558C 002B540C F40540E6 */   swc1      $f0, 0x5F4($s2)
     /* 1B5590 002B5410 00008244 */  mtc1       $v0, $f0
     /* 1B5594 002B5414 00000000 */  nop
@@ -162,7 +162,7 @@ glabel func_002B51F0
     /* 1B55A0 002B5420 F00540E6 */   swc1      $f0, 0x5F0($s2)
     /* 1B55A4 002B5424 2D206002 */  daddu      $a0, $s3, $zero
   .L002B5428:
-    /* 1B55A8 002B5428 8826090C */  jal        func_00249A20
+    /* 1B55A8 002B5428 8826090C */  jal        GetBrake__4CPadFv
     /* 1B55AC 002B542C 00000000 */   nop
     /* 1B55B0 002B5430 3C140200 */  dsll32     $v0, $v0, 16
     /* 1B55B4 002B5434 2D206002 */  daddu      $a0, $s3, $zero
@@ -171,7 +171,7 @@ glabel func_002B51F0
     /* 1B55C0 002B5440 00008244 */  mtc1       $v0, $f0
     /* 1B55C4 002B5444 00000000 */  nop
     /* 1B55C8 002B5448 20008046 */  cvt.s.w    $f0, $f0
-    /* 1B55CC 002B544C 3828090C */  jal        func_0024A0E0
+    /* 1B55CC 002B544C 3828090C */  jal        GetAccelerate__4CPadFv
     /* 1B55D0 002B5450 F00540E6 */   swc1      $f0, 0x5F0($s2)
     /* 1B55D4 002B5454 00008244 */  mtc1       $v0, $f0
     /* 1B55D8 002B5458 00000000 */  nop

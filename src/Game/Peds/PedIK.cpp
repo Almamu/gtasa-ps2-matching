@@ -313,9 +313,10 @@ void CPedIK::RotateTorsoForArm(const CVector &vecTarget)
         static bool bTestMoveNeck = true;
         if (bTestMoveNeck)
         {
-            fTargetHeading *= 0.5f;
+            // the neck turned by half first, the heading halved after (2b3910, 2b3960)
             RpHAnimBlendInterpFrame *iFrame2 = m_pPed->m_aPedFrames[PED_NECK]->pStdKeyFrame;
-            RtQuatRotate(&iFrame2->q, &XaxisIK, RADTODEG(fTargetHeading), rwCOMBINEPOSTCONCAT);
+            RtQuatRotate(&iFrame2->q, &XaxisIK, RADTODEG(0.5f * fTargetHeading), rwCOMBINEPOSTCONCAT);
+            fTargetHeading *= 0.5f;
         }
 
         RpHAnimBlendInterpFrame *iFrame = m_pPed->m_aPedFrames[PED_TORSO]->pStdKeyFrame;

@@ -76,7 +76,7 @@ glabel func_00504520
     /* 404790 00504610 2D904000 */  daddu      $s2, $v0, $zero
     /* 404794 00504614 2D200002 */  daddu      $a0, $s0, $zero
     /* 404798 00504618 4001A527 */  addiu      $a1, $sp, 0x140
-    /* 40479C 0050461C 80DC070C */  jal        func_001F7200
+    /* 40479C 0050461C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 4047A0 00504620 18000624 */   addiu     $a2, $zero, 0x18
     /* 4047A4 00504624 1800448E */  lw         $a0, 0x18($s2)
     /* 4047A8 00504628 1809040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpPCc
@@ -102,7 +102,7 @@ glabel func_00504520
     /* 4047F0 00504670 2D904000 */  daddu      $s2, $v0, $zero
     /* 4047F4 00504674 2D200002 */  daddu      $a0, $s0, $zero
     /* 4047F8 00504678 4001A527 */  addiu      $a1, $sp, 0x140
-    /* 4047FC 0050467C 80DC070C */  jal        func_001F7200
+    /* 4047FC 0050467C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 404800 00504680 18000624 */   addiu     $a2, $zero, 0x18
     /* 404804 00504684 1800448E */  lw         $a0, 0x18($s2)
     /* 404808 00504688 11008010 */  beqz       $a0, .L005046D0
@@ -143,7 +143,7 @@ glabel func_00504520
     /* 404888 00504708 2D904000 */  daddu      $s2, $v0, $zero
     /* 40488C 0050470C 2D200002 */  daddu      $a0, $s0, $zero
     /* 404890 00504710 4001A527 */  addiu      $a1, $sp, 0x140
-    /* 404894 00504714 80DC070C */  jal        func_001F7200
+    /* 404894 00504714 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 404898 00504718 18000624 */   addiu     $a2, $zero, 0x18
     /* 40489C 0050471C 1800448E */  lw         $a0, 0x18($s2)
     /* 4048A0 00504720 1809040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpPCc
@@ -177,7 +177,7 @@ glabel func_00504520
     /* 404908 00504788 2D904000 */  daddu      $s2, $v0, $zero
     /* 40490C 0050478C 2D200002 */  daddu      $a0, $s0, $zero
     /* 404910 00504790 4001A527 */  addiu      $a1, $sp, 0x140
-    /* 404914 00504794 80DC070C */  jal        func_001F7200
+    /* 404914 00504794 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 404918 00504798 18000624 */   addiu     $a2, $zero, 0x18
     /* 40491C 0050479C 1800448E */  lw         $a0, 0x18($s2)
     /* 404920 005047A0 1809040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpPCc
@@ -825,7 +825,7 @@ glabel func_00504520
     /* 405250 005050D0 2041033C */   lui       $v1, (0x41200000 >> 16)
     /* 405254 005050D4 2D282002 */  daddu      $a1, $s1, $zero
     /* 405258 005050D8 00608344 */  mtc1       $v1, $f12
-    /* 40525C 005050DC C8AE130C */  jal        func_004EBB20
+    /* 40525C 005050DC C8AE130C */  jal        __ct__28CTaskComplexWalkAlongsidePedFP4CPedf
     /* 405260 005050E0 2D204000 */   daddu     $a0, $v0, $zero
     /* 405264 005050E4 00000000 */  nop
   .L005050E8:
@@ -1372,7 +1372,7 @@ glabel func_00504520
     /* 405A04 00505884 00000000 */  nop
   jlabel .L00505888
     /* 405A08 00505888 D802A527 */  addiu      $a1, $sp, 0x2D8
-    /* 405A0C 0050588C 80DC070C */  jal        func_001F7200
+    /* 405A0C 0050588C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 405A10 00505890 08000624 */   addiu     $a2, $zero, 0x8
     /* 405A14 00505894 2D200002 */  daddu      $a0, $s0, $zero
     /* 405A18 00505898 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -1546,11 +1546,11 @@ glabel func_00504520
     /* 405C84 00505B04 00190300 */  sll        $v1, $v1, 4
     /* 405C88 00505B08 23186700 */  subu       $v1, $v1, $a3
     /* 405C8C 00505B0C 80180300 */  sll        $v1, $v1, 2
-    /* 405C90 00505B10 80DC070C */  jal        func_001F7200
+    /* 405C90 00505B10 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 405C94 00505B14 21884300 */   addu      $s1, $v0, $v1
     /* 405C98 00505B18 2D200002 */  daddu      $a0, $s0, $zero
     /* 405C9C 00505B1C 2001A527 */  addiu      $a1, $sp, 0x120
-    /* 405CA0 00505B20 80DC070C */  jal        func_001F7200
+    /* 405CA0 00505B20 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 405CA4 00505B24 10000624 */   addiu     $a2, $zero, 0x10
     /* 405CA8 00505B28 2D200002 */  daddu      $a0, $s0, $zero
     /* 405CAC 00505B2C F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -1760,7 +1760,7 @@ glabel func_00504520
     /* 405F84 00505E04 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
     /* 405F88 00505E08 2D200002 */  daddu      $a0, $s0, $zero
     /* 405F8C 00505E0C 8802A527 */  addiu      $a1, $sp, 0x288
-    /* 405F90 00505E10 80DC070C */  jal        func_001F7200
+    /* 405F90 00505E10 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 405F94 00505E14 08000624 */   addiu     $a2, $zero, 0x8
     /* 405F98 00505E18 7000013C */  lui        $at, %hi(ScriptParams)
     /* 405F9C 00505E1C 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)

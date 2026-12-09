@@ -36,7 +36,7 @@ glabel PossiblyRemoveVehicle__8CCarCtrlFP8CVehicle
     /* C5F58 001C5DD8 00000000 */   nop
     /* C5F5C 001C5DDC 0E014010 */  beqz       $v0, .L001C6218
     /* C5F60 001C5DE0 2D200002 */   daddu     $a0, $s0, $zero
-    /* C5F64 001C5DE4 D4440B0C */  jal        func_002D1350
+    /* C5F64 001C5DE4 D4440B0C */  jal        IsThisCarBeingTargettedByAnyCrane__7CCranesFP8CVehicle
     /* C5F68 001C5DE8 00000000 */   nop
     /* C5F6C 001C5DEC 0A014014 */  bnez       $v0, .L001C6218
     /* C5F70 001C5DF0 00000000 */   nop

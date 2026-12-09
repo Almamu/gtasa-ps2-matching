@@ -100,7 +100,7 @@ glabel func_00480350
     /* 380614 00480494 1801A0AF */   sw        $zero, 0x118($sp)
   .L00480498:
     /* 380618 00480498 1C008426 */  addiu      $a0, $s4, 0x1C
-    /* 38061C 0048049C E0E5110C */  jal        func_00479780
+    /* 38061C 0048049C E0E5110C */  jal        ScanForAttractorsInRange__17CAttractorScannerFRC4CPed
     /* 380620 004804A0 2D286002 */   daddu     $a1, $s3, $zero
     /* 380624 004804A4 C8008426 */  addiu      $a0, $s4, 0xC8
     /* 380628 004804A8 ACF2110C */  jal        ScanForNearbyFires__18CNearbyFireScannerFRC4CPed
@@ -218,7 +218,7 @@ glabel func_00480350
     /* 3807C8 00480648 BC008426 */  addiu      $a0, $s4, 0xBC
     /* 3807CC 0048064C 2D300002 */  daddu      $a2, $s0, $zero
     /* 3807D0 00480650 2D286002 */  daddu      $a1, $s3, $zero
-    /* 3807D4 00480654 D0F1110C */  jal        func_0047C740
+    /* 3807D4 00480654 D0F1110C */  jal        ScanForSexyPedEvents__15CSexyPedScannerFRC4CPedPP7CEntityi
     /* 3807D8 00480658 10000724 */   addiu     $a3, $zero, 0x10
     /* 3807DC 0048065C B404648E */  lw         $a0, 0x4B4($s3)
     /* 3807E0 00480660 E8030524 */  addiu      $a1, $zero, 0x3E8

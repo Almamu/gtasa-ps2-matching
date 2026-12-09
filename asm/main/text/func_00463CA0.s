@@ -768,7 +768,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
   .L00464798:
     /* 364918 00464798 5C07858E */  lw         $a1, 0x75C($s4)
     /* 36491C 0046479C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 364920 004647A0 0C17100C */  jal        func_00405C30
+    /* 364920 004647A0 0C17100C */  jal        RequirePistolWhip__17CTaskSimpleUseGunFP4CPedP7CEntity
     /* 364924 004647A4 02001024 */   addiu     $s0, $zero, 0x2
     /* 364928 004647A8 03004010 */  beqz       $v0, .L004647B8
     /* 36492C 004647AC 00000000 */   nop
@@ -1572,7 +1572,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
   .L00465340:
     /* 3654C0 00465340 04008526 */  addiu      $a1, $s4, 0x4
   .L00465344:
-    /* 3654C4 00465344 A003120C */  jal        func_00480E80
+    /* 3654C4 00465344 A003120C */  jal        IsInSeeingRange__16CPedIntelligenceCFRC7CVector
     /* 3654C8 00465348 00000000 */   nop
     /* 3654CC 0046534C 4C004010 */  beqz       $v0, .L00465480
     /* 3654D0 00465350 00000000 */   nop

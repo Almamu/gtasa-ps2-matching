@@ -17,8 +17,8 @@ glabel func_00201810
     /* 1019A0 00201820 2D888000 */  daddu      $s1, $a0, $zero
     /* 1019A4 00201824 12002012 */  beqz       $s1, .L00201870
     /* 1019A8 00201828 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 1019AC 0020182C 6600023C */  lui        $v0, %hi(D_0065C0C0)
-    /* 1019B0 00201830 C0C04224 */  addiu      $v0, $v0, %lo(D_0065C0C0)
+    /* 1019AC 0020182C 6600023C */  lui        $v0, %hi(__vt__17CAnimatedBuilding)
+    /* 1019B0 00201830 C0C04224 */  addiu      $v0, $v0, %lo(__vt__17CAnimatedBuilding)
     /* 1019B4 00201834 06002012 */  beqz       $s1, .L00201850
     /* 1019B8 00201838 000022AE */   sw        $v0, 0x0($s1)
     /* 1019BC 0020183C 6600023C */  lui        $v0, %hi(__vt__9CBuilding)

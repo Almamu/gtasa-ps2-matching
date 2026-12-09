@@ -1505,7 +1505,7 @@ CTaskComplexEnterCarAsPassengerTimed::CTaskComplexEnterCarAsPassengerTimed(CVehi
 CTaskComplexEnterCarAsPassengerTimed::~CTaskComplexEnterCarAsPassengerTimed()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskComplexEnterCarAsPassengerTimed::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -1593,7 +1593,7 @@ CTaskComplexEnterCarAsPassengerWait::~CTaskComplexEnterCarAsPassengerWait()
 {
     TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pWaitForPed)
-        CLEAN_UP_REFERENCE(m_pWaitForPed, (CEntity **)&m_pWaitForPed);
+        TIDYREF(m_pWaitForPed, (CEntity **)&m_pWaitForPed);
 }
 
 CTask *CTaskComplexEnterCarAsPassengerWait::CreateNextSubTask(CPed *pPed)
@@ -1785,7 +1785,7 @@ CTaskComplexLeaveCarAsPassengerWait::CTaskComplexLeaveCarAsPassengerWait(CVehicl
 CTaskComplexLeaveCarAsPassengerWait::~CTaskComplexLeaveCarAsPassengerWait()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 CTask *CTaskComplexLeaveCarAsPassengerWait::CreateNextSubTask(CPed *pPed)
@@ -1903,7 +1903,7 @@ CTaskComplexEnterBoatAsDriver::CTaskComplexEnterBoatAsDriver(CVehicle *pVehicle)
 CTaskComplexEnterBoatAsDriver::~CTaskComplexEnterBoatAsDriver()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 CTask *CTaskComplexEnterBoatAsDriver::CreateNextSubTask(CPed *pPed)
@@ -1976,7 +1976,7 @@ CTaskComplexStealCar::~CTaskComplexStealCar()
 {
     TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
     if (m_pOriginalDriver)
-        CLEAN_UP_REFERENCE(m_pOriginalDriver, (CEntity **)&m_pOriginalDriver);
+        TIDYREF(m_pOriginalDriver, (CEntity **)&m_pOriginalDriver);
 }
 
 CTask *CTaskComplexStealCar::CreateNextSubTask(CPed *pPed)
@@ -2543,7 +2543,7 @@ void CTaskComplexLeaveCar::PrepareVehicleForPedExit(CPed *pPed)
     m_nDoorFlagsSet = nDoorFlags;
     m_pTargetVehicle->SetGettingOutFlags(nDoorFlags);
     m_nNumGettingInSet = 1;
-    m_pTargetVehicle->m_nNumGettingIn++;
+    m_pTargetVehicle->m_nNumGettingIn += m_nNumGettingInSet;  // the count read back on the PS2 (42ddc4)
     if (m_pTargetVehicle->pDriver && !m_pTargetVehicle->pDriver->IsPlayer() && pPed == m_pTargetVehicle->pDriver &&
         m_bSensibleLeaveCar)
     {
@@ -2586,7 +2586,7 @@ CTaskComplexLeaveBoat::CTaskComplexLeaveBoat(CVehicle *pTargetVehicle, const int
 CTaskComplexLeaveBoat::~CTaskComplexLeaveBoat()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 CTask *CTaskComplexLeaveBoat::CreateNextSubTask(CPed *pPed)
@@ -2809,7 +2809,7 @@ CTaskComplexScreamInCarThenLeave::CTaskComplexScreamInCarThenLeave(CVehicle *pTa
 CTaskComplexScreamInCarThenLeave::~CTaskComplexScreamInCarThenLeave()
 {
     if (m_pTargetVehicle)
-        CLEAN_UP_REFERENCE(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
+        TIDYREF(m_pTargetVehicle, (CEntity **)&m_pTargetVehicle);
 }
 
 bool CTaskComplexScreamInCarThenLeave::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)

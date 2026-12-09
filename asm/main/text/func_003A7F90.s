@@ -187,7 +187,7 @@ glabel func_003A7F90
   .L003A8240:
     /* 2A83C0 003A8240 2D200002 */  daddu      $a0, $s0, $zero
     /* 2A83C4 003A8244 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 2A83C8 003A8248 80DC070C */  jal        func_001F7200
+    /* 2A83C8 003A8248 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 2A83CC 003A824C 08000624 */   addiu     $a2, $zero, 0x8
     /* 2A83D0 003A8250 6A00043C */  lui        $a0, %hi(TheText)
     /* 2A83D4 003A8254 1001A527 */  addiu      $a1, $sp, 0x110
@@ -239,7 +239,7 @@ glabel func_003A7F90
   .L003A8308:
     /* 2A8488 003A8308 2D200002 */  daddu      $a0, $s0, $zero
     /* 2A848C 003A830C 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 2A8490 003A8310 80DC070C */  jal        func_001F7200
+    /* 2A8490 003A8310 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 2A8494 003A8314 08000624 */   addiu     $a2, $zero, 0x8
     /* 2A8498 003A8318 6A00043C */  lui        $a0, %hi(TheText)
     /* 2A849C 003A831C 1001A527 */  addiu      $a1, $sp, 0x110
@@ -860,7 +860,7 @@ glabel func_003A7F90
     /* 2A8D6C 003A8BEC 2D100000 */   daddu     $v0, $zero, $zero
   .L003A8BF0:
     /* 2A8D70 003A8BF0 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 2A8D74 003A8BF4 80DC070C */  jal        func_001F7200
+    /* 2A8D74 003A8BF4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 2A8D78 003A8BF8 08000624 */   addiu     $a2, $zero, 0x8
     /* 2A8D7C 003A8BFC 6A00043C */  lui        $a0, %hi(TheText)
     /* 2A8D80 003A8C00 1001A527 */  addiu      $a1, $sp, 0x110

@@ -257,7 +257,9 @@ void CPedGeometryAnalyser::ComputeEntityBoundingSphere(const CPed &ped, CEntity 
         if (fRadiusSquared > fRadius)
             fRadius = fRadiusSquared;
     }
-    fRadius = CMaths::Sqrt(fRadius) * 1.1f;
+    // two statements: the PS2 takes the root in place (5864f0: sqrt.s $f12, $f12, then the product)
+    fRadius = CMaths::Sqrt(fRadius);
+    fRadius *= 1.1f;
     sphere.Set(fRadius, vCentre, 0, 0, COL_LIGHTING_FULL);
 }
 

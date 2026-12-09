@@ -1650,8 +1650,9 @@ public:
     }
     virtual ~CEventCreatePartnerTask()  // vtable 0
     {
+        // tested twice on the PS2 (CGroupEventHandler::ComputeGreetResponse, 494848)
         if (m_pPartner)
-            CLEAN_UP_REFERENCE(m_pPartner, (CEntity **)&m_pPartner);
+            TIDYREF(m_pPartner, (CEntity **)&m_pPartner);
     }
     virtual int GetEventType() const { return CEventTypes::EVENT_CREATE_PARTNER_TASK; }  // vtable 1
     virtual int GetEventPriority() const;  // vtable 2

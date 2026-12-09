@@ -22,7 +22,7 @@ glabel func_0045CF50
     /* 35D0F4 0045CF74 FE170200 */  dsrl32     $v0, $v0, 31
     /* 35D0F8 0045CF78 04004010 */  beqz       $v0, .L0045CF8C
     /* 35D0FC 0045CF7C 01001064 */   daddiu    $s0, $zero, 0x1
-    /* 35D100 0045CF80 68F50F0C */  jal        func_003FD5A0
+    /* 35D100 0045CF80 68F50F0C */  jal        ProcessPed__23CTaskSimpleRunNamedAnimFP4CPed
     /* 35D104 0045CF84 00000000 */   nop
     /* 35D108 0045CF88 FF005030 */  andi       $s0, $v0, 0xFF
   .L0045CF8C:

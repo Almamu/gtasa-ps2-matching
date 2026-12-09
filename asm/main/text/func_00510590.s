@@ -120,7 +120,7 @@ glabel AddObject__17ProcSurfaceInfo_cF7CVector7CVectorUc
     /* 4108A8 00510728 3008828F */  lw         $v0, %gp_rel(ms_pBuildingPool__6CPools)($gp)
     /* 4108AC 0051072C 01000324 */  addiu      $v1, $zero, 0x1
     /* 4108B0 00510730 38000424 */  addiu      $a0, $zero, 0x38
-    /* 4108B4 00510734 C805080C */  jal        func_00201720
+    /* 4108B4 00510734 C805080C */  jal        __nw__9CBuildingFUi
     /* 4108B8 00510738 110043A0 */   sb        $v1, 0x11($v0)
     /* 4108BC 0051073C 04004010 */  beqz       $v0, .L00510750
     /* 4108C0 00510740 2D204000 */   daddu     $a0, $v0, $zero

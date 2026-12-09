@@ -870,7 +870,8 @@ public:
         }
         return false;
     }
-    bool IsEmpty() const { return m_tasks[0] == NULL; }
+    // a bool8 of !m_tasks[0] on the PS2 (CTaskSequences::GetAvailableSlot, 41f554)
+    bool8 IsEmpty() const { return !m_tasks[0]; }
     // libGTASA's DWARF defines this in the class here (TaskBasic.h:2185, parameter i; inlined only, no symbol) and
     // inlines it only into the mobile CTaskSequences::Save (TaskBasic.cpp:3769). PC has no Save and nothing else calls
     // it, so no unit writes out a copy. The body is Android's

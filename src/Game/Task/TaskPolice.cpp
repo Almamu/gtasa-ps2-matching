@@ -415,7 +415,7 @@ CTask *CTaskComplexArrestPed::CreateSubTask(int iSubTaskType, CPed *pPed)
         float fTargetRadius = ms_fArrestRange;
         if (m_pTargetPed->m_nPedFlags.bIsBeingArrested)
             fTargetRadius = ms_fArrestAssistRange;
-        pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetPed, SEEK_ENTITY_MAX_SEEK_TIME, SEEK_ENTITY_PERIOD,
+        pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod,
                                                       fTargetRadius,
                                                       TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                       TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
@@ -808,7 +808,7 @@ CTask *CTaskComplexPolicePursuit::CreateSubTask(const int iSubTaskType, CPed *pP
         break;
     case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
         pSubTask = new TTaskComplexSeekEntityStandard(
-            pPed->m_pMyVehicle, SEEK_ENTITY_MAX_SEEK_TIME, SEEK_ENTITY_PERIOD,
+            pPed->m_pMyVehicle, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod,
             CModelInfo::GetColModel(pPed->m_pMyVehicle->GetModelIndex()).GetBoundRadius() +
                 POLICE_PURSUIT_CAR_SEEK_MARGIN,
             TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,

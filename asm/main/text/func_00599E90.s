@@ -729,7 +729,7 @@ glabel func_00599E90
     /* 49AA90 0059A910 2D804000 */  daddu      $s0, $v0, $zero
     /* 49AA94 0059A914 2D206002 */  daddu      $a0, $s3, $zero
     /* 49AA98 0059A918 1002A527 */  addiu      $a1, $sp, 0x210
-    /* 49AA9C 0059A91C 80DC070C */  jal        func_001F7200
+    /* 49AA9C 0059A91C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 49AAA0 0059A920 09000624 */   addiu     $a2, $zero, 0x9
     /* 49AAA4 0059A924 2D280000 */  daddu      $a1, $zero, $zero
     /* 49AAA8 0059A928 5F000424 */  addiu      $a0, $zero, 0x5F
@@ -1373,7 +1373,7 @@ glabel func_00599E90
     /* 49B3AC 0059B22C 00000000 */  nop
   jlabel .L0059B230
     /* 49B3B0 0059B230 0002A527 */  addiu      $a1, $sp, 0x200
-    /* 49B3B4 0059B234 80DC070C */  jal        func_001F7200
+    /* 49B3B4 0059B234 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 49B3B8 0059B238 08000624 */   addiu     $a2, $zero, 0x8
     /* 49B3BC 0059B23C 6A00043C */  lui        $a0, %hi(TheText)
     /* 49B3C0 0059B240 0002A527 */  addiu      $a1, $sp, 0x200
@@ -1522,7 +1522,7 @@ glabel func_00599E90
     /* 49B5C4 0059B444 00000000 */  nop
   jlabel .L0059B448
     /* 49B5C8 0059B448 F001A527 */  addiu      $a1, $sp, 0x1F0
-    /* 49B5CC 0059B44C 80DC070C */  jal        func_001F7200
+    /* 49B5CC 0059B44C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 49B5D0 0059B450 08000624 */   addiu     $a2, $zero, 0x8
     /* 49B5D4 0059B454 6A00043C */  lui        $a0, %hi(TheText)
     /* 49B5D8 0059B458 F001A527 */  addiu      $a1, $sp, 0x1F0
@@ -1809,15 +1809,15 @@ glabel func_00599E90
     /* 49B9F4 0059B874 00000000 */  nop
   jlabel .L0059B878
     /* 49B9F8 0059B878 E801A527 */  addiu      $a1, $sp, 0x1E8
-    /* 49B9FC 0059B87C 80DC070C */  jal        func_001F7200
+    /* 49B9FC 0059B87C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 49BA00 0059B880 08000624 */   addiu     $a2, $zero, 0x8
     /* 49BA04 0059B884 2D206002 */  daddu      $a0, $s3, $zero
     /* 49BA08 0059B888 E001A527 */  addiu      $a1, $sp, 0x1E0
-    /* 49BA0C 0059B88C 80DC070C */  jal        func_001F7200
+    /* 49BA0C 0059B88C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 49BA10 0059B890 08000624 */   addiu     $a2, $zero, 0x8
     /* 49BA14 0059B894 2D206002 */  daddu      $a0, $s3, $zero
     /* 49BA18 0059B898 D801A527 */  addiu      $a1, $sp, 0x1D8
-    /* 49BA1C 0059B89C 80DC070C */  jal        func_001F7200
+    /* 49BA1C 0059B89C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 49BA20 0059B8A0 08000624 */   addiu     $a2, $zero, 0x8
     /* 49BA24 0059B8A4 2D206002 */  daddu      $a0, $s3, $zero
     /* 49BA28 0059B8A8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -1840,7 +1840,7 @@ glabel func_00599E90
     /* 49BA6C 0059B8EC 00000000 */  nop
   jlabel .L0059B8F0
     /* 49BA70 0059B8F0 D001A527 */  addiu      $a1, $sp, 0x1D0
-    /* 49BA74 0059B8F4 80DC070C */  jal        func_001F7200
+    /* 49BA74 0059B8F4 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 49BA78 0059B8F8 08000624 */   addiu     $a2, $zero, 0x8
     /* 49BA7C 0059B8FC 6A00043C */  lui        $a0, %hi(TheText)
     /* 49BA80 0059B900 D001A527 */  addiu      $a1, $sp, 0x1D0

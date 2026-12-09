@@ -25,14 +25,14 @@ glabel DeleteOne__17CEntryExitManagerFi
     /* 3BC070 004BBEF0 0300E010 */  beqz       $a3, .L004BBF00
     /* 3BC074 004BBEF4 2D800000 */   daddu     $s0, $zero, $zero
     /* 3BC078 004BBEF8 07000010 */  b          .L004BBF18
-    /* 3BC07C 004BBEFC 1414848F */   lw        $a0, %gp_rel(D_0066C604)($gp)
+    /* 3BC07C 004BBEFC 1414848F */   lw        $a0, %gp_rel(mp_QuadTree__17CEntryExitManager)($gp)
   .L004BBF00:
     /* 3BC080 004BBF00 0000C28C */  lw         $v0, 0x0($a2)
     /* 3BC084 004BBF04 00190400 */  sll        $v1, $a0, 4
     /* 3BC088 004BBF08 23186400 */  subu       $v1, $v1, $a0
     /* 3BC08C 004BBF0C 80180300 */  sll        $v1, $v1, 2
     /* 3BC090 004BBF10 21804300 */  addu       $s0, $v0, $v1
-    /* 3BC094 004BBF14 1414848F */  lw         $a0, %gp_rel(D_0066C604)($gp)
+    /* 3BC094 004BBF14 1414848F */  lw         $a0, %gp_rel(mp_QuadTree__17CEntryExitManager)($gp)
   .L004BBF18:
     /* 3BC098 004BBF18 806B130C */  jal        DeleteItem__13CQuadTreeNodeFPv
     /* 3BC09C 004BBF1C 2D280002 */   daddu     $a1, $s0, $zero

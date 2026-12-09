@@ -662,7 +662,8 @@ UInt8 CRadar::CalculateBlipAlpha(float AlphaMultiplier)
 {
     if (FrontEndMenuManager.DisplayingMap)
         return 255;
-    UInt32 FadeVal = 255.0f * (AlphaMultiplier / 6.0f);
+    AlphaMultiplier /= 6.0f;  // into the argument's register on the PS2 (0x26AE18)
+    UInt32 FadeVal = 255.0f * AlphaMultiplier;
     FadeVal = CMaths::Max(70.0f, 255 - FadeVal);
     return FadeVal;
 }

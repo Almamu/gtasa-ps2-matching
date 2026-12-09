@@ -483,7 +483,8 @@ const CVector &CPedShelterAttractor::GetDisplacement(const int iSlot)
 {
     if (ms_displacements.size() == 0)
     {
-        for (int i = 0; i < 5; i++)
+        // the PS2 reads the slot count from memory (3a1c30: lw from ms_iMaxSlots, defined further down)
+        for (int i = 0; i < ms_iMaxSlots; i++)
         {
             bool bDegeneratePoint = true;
             CVector v;
@@ -494,7 +495,7 @@ const CVector &CPedShelterAttractor::GetDisplacement(const int iSlot)
                 const float fCosTheta = CMaths::Cos(fTheta);
                 const float fSinTheta = CMaths::Sin(fTheta);
                 const float fRadius = CGeneral::GetRandomNumberInRange(0.0f, 2.0f);
-                v = CVector(fCosTheta * fRadius, fSinTheta * fRadius, 0.0f);
+                v = CVector(fRadius * fCosTheta, fRadius * fSinTheta, 0.0f);
                 int j;
                 const int N = (int)ms_displacements.size();
                 for (j = 0; j < N; j++)

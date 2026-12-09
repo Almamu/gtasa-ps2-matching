@@ -9,7 +9,7 @@ nonmatching __vt__25CEventPotentialGetRunOver
 dlabel __vt__25CEventPotentialGetRunOver
     /* 55E530 0065E3B0 00000000 */ .word 0x00000000
     /* 55E534 0065E3B4 00000000 */ .word 0x00000000
-    /* 55E538 0065E3B8 40573E00 */ .word func_003E5740
+    /* 55E538 0065E3B8 40573E00 */ .word __dt__25CEventPotentialGetRunOverFv
     /* 55E53C 0065E3BC 90CF3E00 */ .word func_003ECF90
     /* 55E540 0065E3C0 A0CF3E00 */ .word func_003ECFA0
     /* 55E544 0065E3C4 B0CF3E00 */ .word func_003ECFB0

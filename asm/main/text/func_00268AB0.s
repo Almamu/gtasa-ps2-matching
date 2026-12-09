@@ -420,7 +420,7 @@ glabel func_00268AB0
     /* 169228 002690A8 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 16922C 002690AC 00000000 */   nop
     /* 169230 002690B0 46050046 */  mov.s      $f21, $f0
-    /* 169234 002690B4 7CAB090C */  jal        func_0026ADF0
+    /* 169234 002690B4 7CAB090C */  jal        CalculateBlipAlpha__6CRadarFf
     /* 169238 002690B8 06AB0046 */   mov.s     $f12, $f21
     /* 16923C 002690BC 1C000010 */  b          .L00269130
     /* 169240 002690C0 00000000 */   nop
@@ -514,7 +514,7 @@ glabel func_00268AB0
     /* 169388 00269208 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 16938C 0026920C 4801A427 */   addiu     $a0, $sp, 0x148
     /* 169390 00269210 46050046 */  mov.s      $f21, $f0
-    /* 169394 00269214 7CAB090C */  jal        func_0026ADF0
+    /* 169394 00269214 7CAB090C */  jal        CalculateBlipAlpha__6CRadarFf
     /* 169398 00269218 06AB0046 */   mov.s     $f12, $f21
     /* 16939C 0026921C 4001A427 */  addiu      $a0, $sp, 0x140
     /* 1693A0 00269220 BCAB090C */  jal        func_0026AEF0
@@ -893,7 +893,7 @@ glabel func_00268AB0
     /* 169940 002697C0 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 169944 002697C4 4801A427 */   addiu     $a0, $sp, 0x148
     /* 169948 002697C8 46050046 */  mov.s      $f21, $f0
-    /* 16994C 002697CC 7CAB090C */  jal        func_0026ADF0
+    /* 16994C 002697CC 7CAB090C */  jal        CalculateBlipAlpha__6CRadarFf
     /* 169950 002697D0 06AB0046 */   mov.s     $f12, $f21
     /* 169954 002697D4 4001A427 */  addiu      $a0, $sp, 0x140
     /* 169958 002697D8 BCAB090C */  jal        func_0026AEF0

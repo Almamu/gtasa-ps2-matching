@@ -81,10 +81,10 @@ glabel ProcessBoatEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47D2FC 0057D17C 00000000 */  nop
   .L0057D180:
     /* 47D300 0057D180 2D204002 */  daddu      $a0, $s2, $zero
-    /* 47D304 0057D184 08F6150C */  jal        func_0057D820
+    /* 47D304 0057D184 08F6150C */  jal        StopGenericEngineSound__21CAEVehicleAudioEntityFs
     /* 47D308 0057D188 02000524 */   addiu     $a1, $zero, 0x2
     /* 47D30C 0057D18C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 47D310 0057D190 08F6150C */  jal        func_0057D820
+    /* 47D310 0057D190 08F6150C */  jal        StopGenericEngineSound__21CAEVehicleAudioEntityFs
     /* 47D314 0057D194 03000524 */   addiu     $a1, $zero, 0x3
     /* 47D318 0057D198 F3000010 */  b          .L0057D568
     /* 47D31C 0057D19C 00000000 */   nop
@@ -324,7 +324,7 @@ glabel ProcessBoatEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47D65C 0057D4DC 00608344 */  mtc1       $v1, $f12
     /* 47D660 0057D4E0 02000524 */  addiu      $a1, $zero, 0x2
     /* 47D664 0057D4E4 00688244 */  mtc1       $v0, $f13
-    /* 47D668 0057D4E8 64F5150C */  jal        func_0057D590
+    /* 47D668 0057D4E8 64F5150C */  jal        UpdateBoatSound__21CAEVehicleAudioEntityFsssff
     /* 47D66C 0057D4EC 2D380000 */   daddu     $a3, $zero, $zero
     /* 47D670 0057D4F0 C040023C */  lui        $v0, (0x40C00000 >> 16)
     /* 47D674 0057D4F4 2D204002 */  daddu      $a0, $s2, $zero
@@ -333,7 +333,7 @@ glabel ProcessBoatEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47D680 0057D500 14000624 */  addiu      $a2, $zero, 0x14
     /* 47D684 0057D504 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 47D688 0057D508 40031446 */  add.s      $f13, $f0, $f20
-    /* 47D68C 0057D50C 64F5150C */  jal        func_0057D590
+    /* 47D68C 0057D50C 64F5150C */  jal        UpdateBoatSound__21CAEVehicleAudioEntityFsssff
     /* 47D690 0057D510 06AB0046 */   mov.s     $f12, $f21
     /* 47D694 0057D514 12000010 */  b          .L0057D560
     /* 47D698 0057D518 00000000 */   nop
@@ -344,7 +344,7 @@ glabel ProcessBoatEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47D6A8 0057D528 02000524 */  addiu      $a1, $zero, 0x2
     /* 47D6AC 0057D52C 2D380000 */  daddu      $a3, $zero, $zero
     /* 47D6B0 0057D530 06AB0046 */  mov.s      $f12, $f21
-    /* 47D6B4 0057D534 64F5150C */  jal        func_0057D590
+    /* 47D6B4 0057D534 64F5150C */  jal        UpdateBoatSound__21CAEVehicleAudioEntityFsssff
     /* 47D6B8 0057D538 46A30046 */   mov.s     $f13, $f20
     /* 47D6BC 0057D53C 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 47D6C0 0057D540 CEC2023C */  lui        $v0, (0xC2CE0000 >> 16)
@@ -353,7 +353,7 @@ glabel ProcessBoatEngine__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47D6CC 0057D54C 00688244 */  mtc1       $v0, $f13
     /* 47D6D0 0057D550 03000524 */  addiu      $a1, $zero, 0x3
     /* 47D6D4 0057D554 14000624 */  addiu      $a2, $zero, 0x14
-    /* 47D6D8 0057D558 64F5150C */  jal        func_0057D590
+    /* 47D6D8 0057D558 64F5150C */  jal        UpdateBoatSound__21CAEVehicleAudioEntityFsssff
     /* 47D6DC 0057D55C 1C000724 */   addiu     $a3, $zero, 0x1C
   .L0057D560:
     /* 47D6E0 0057D560 3C0254E6 */  swc1       $f20, 0x23C($s2)

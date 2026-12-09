@@ -286,7 +286,7 @@ glabel ProcessMovingParts__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 480918 00580798 2D382002 */  daddu      $a3, $s1, $zero
     /* 48091C 0058079C 2D400002 */  daddu      $t0, $s0, $zero
     /* 480920 005807A0 06A30046 */  mov.s      $f12, $f20
-    /* 480924 005807A4 40FF150C */  jal        func_0057FD00
+    /* 480924 005807A4 40FF150C */  jal        UpdateGenericVehicleSound__21CAEVehicleAudioEntityFssssfff
     /* 480928 005807A8 0B000524 */   addiu     $a1, $zero, 0xB
     /* 48092C 005807AC 16000010 */  b          .L00580808
     /* 480930 005807B0 00000000 */   nop

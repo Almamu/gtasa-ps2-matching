@@ -179,7 +179,7 @@ glabel func_00890680
     /* 2F74 008908F4 01000224 */  addiu      $v0, $zero, 0x1
     /* 2F78 008908F8 09006214 */  bne        $v1, $v0, .L00890920
     /* 2F7C 008908FC 00000000 */   nop
-    /* 2F80 00890900 CC68060C */  jal        func_0019A330
+    /* 2F80 00890900 CC68060C */  jal        ShoulderBoneRotation__4CPedFP7RpClump
     /* 2F84 00890904 1800248E */   lw        $a0, 0x18($s1)
     /* 2F88 00890908 1E002492 */  lbu        $a0, 0x1E($s1)
     /* 2F8C 0089090C 7FFF0224 */  addiu      $v0, $zero, -0x81

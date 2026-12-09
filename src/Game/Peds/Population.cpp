@@ -2811,8 +2811,8 @@ Int32 CLoadedCarGroup::CountMembers()
     {
         if (aMembers[C] >= 0)
             Result++;
-        else
-            break;
+        else if (aMembers[C] < 0)  // tested again on the PS2, and a return there (1b01a0)
+            return Result;
     }
 
     return Result;

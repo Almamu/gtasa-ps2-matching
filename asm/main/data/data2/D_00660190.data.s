@@ -9,7 +9,7 @@ nonmatching __vt__35CTaskComplexEnterCarAsPassengerWait
 dlabel __vt__35CTaskComplexEnterCarAsPassengerWait
     /* 560310 00660190 00000000 */ .word 0x00000000
     /* 560314 00660194 00000000 */ .word 0x00000000
-    /* 560318 00660198 C0AC4200 */ .word func_0042ACC0
+    /* 560318 00660198 C0AC4200 */ .word __dt__35CTaskComplexEnterCarAsPassengerWaitFv
     /* 56031C 0066019C 003C4300 */ .word Clone__35CTaskComplexEnterCarAsPassengerWaitCFv
     /* 560320 006601A0 70B02B00 */ .word func_002BB070
     /* 560324 006601A4 80B02B00 */ .word func_002BB080

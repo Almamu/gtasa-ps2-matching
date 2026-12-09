@@ -97,7 +97,7 @@ glabel func_002687D0
     /* 168A88 00268908 24AB090C */  jal        LimitRadarPoint__6CRadarFR9CVector2D
     /* 168A8C 0026890C 9800A427 */   addiu     $a0, $sp, 0x98
     /* 168A90 00268910 06050046 */  mov.s      $f20, $f0
-    /* 168A94 00268914 7CAB090C */  jal        func_0026ADF0
+    /* 168A94 00268914 7CAB090C */  jal        CalculateBlipAlpha__6CRadarFf
     /* 168A98 00268918 06A30046 */   mov.s     $f12, $f20
     /* 168A9C 0026891C FF005030 */  andi       $s0, $v0, 0xFF
     /* 168AA0 00268920 90048293 */  lbu        $v0, %gp_rel(D_0066B680)($gp)

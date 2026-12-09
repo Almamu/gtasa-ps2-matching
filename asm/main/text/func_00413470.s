@@ -17,8 +17,8 @@ glabel func_00413470
     /* 313600 00413480 2D888000 */  daddu      $s1, $a0, $zero
     /* 313604 00413484 12002012 */  beqz       $s1, .L004134D0
     /* 313608 00413488 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 31360C 0041348C 6600023C */  lui        $v0, %hi(D_0065ECA0)
-    /* 313610 00413490 A0EC4224 */  addiu      $v0, $v0, %lo(D_0065ECA0)
+    /* 31360C 0041348C 6600023C */  lui        $v0, %hi(__vt__27CTaskComplexDestroyCarMelee)
+    /* 313610 00413490 A0EC4224 */  addiu      $v0, $v0, %lo(__vt__27CTaskComplexDestroyCarMelee)
     /* 313614 00413494 000022AE */  sw         $v0, 0x0($s1)
     /* 313618 00413498 1000248E */  lw         $a0, 0x10($s1)
     /* 31361C 0041349C 03008010 */  beqz       $a0, .L004134AC

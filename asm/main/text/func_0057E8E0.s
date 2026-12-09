@@ -56,7 +56,7 @@ glabel ProcessSpecialVehicle__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47EB08 0057E988 3D000010 */  b          .L0057EA80
     /* 47EB0C 0057E98C 00000000 */   nop
   .L0057E990:
-    /* 47EB10 0057E990 DCFC150C */  jal        func_0057F370
+    /* 47EB10 0057E990 DCFC150C */  jal        ProcessDummyRCCar__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47EB14 0057E994 00000000 */   nop
     /* 47EB18 0057E998 39000010 */  b          .L0057EA80
     /* 47EB1C 0057E99C 00000000 */   nop
@@ -71,12 +71,12 @@ glabel ProcessSpecialVehicle__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47EB38 0057E9B8 31000010 */  b          .L0057EA80
     /* 47EB3C 0057E9BC 00000000 */   nop
   .L0057E9C0:
-    /* 47EB40 0057E9C0 DCFC150C */  jal        func_0057F370
+    /* 47EB40 0057E9C0 DCFC150C */  jal        ProcessDummyRCCar__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47EB44 0057E9C4 00000000 */   nop
     /* 47EB48 0057E9C8 2D000010 */  b          .L0057EA80
     /* 47EB4C 0057E9CC 00000000 */   nop
   .L0057E9D0:
-    /* 47EB50 0057E9D0 70FD150C */  jal        func_0057F5C0
+    /* 47EB50 0057E9D0 70FD150C */  jal        ProcessDummyHovercraft__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47EB54 0057E9D4 00000000 */   nop
     /* 47EB58 0057E9D8 2D202002 */  daddu      $a0, $s1, $zero
     /* 47EB5C 0057E9DC 38DB150C */  jal        ProcessRainOnVehicle__21CAEVehicleAudioEntityFR14cVehicleParams
@@ -99,7 +99,7 @@ glabel ProcessSpecialVehicle__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47EB9C 0057EA1C 98F1150C */  jal        ProcessVehicleSirenAlarmHorn__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47EBA0 0057EA20 2D280002 */   daddu     $a1, $s0, $zero
     /* 47EBA4 0057EA24 2D202002 */  daddu      $a0, $s1, $zero
-    /* 47EBA8 0057EA28 88FE150C */  jal        func_0057FA20
+    /* 47EBA8 0057EA28 88FE150C */  jal        ProcessDummyGolfCart__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47EBAC 0057EA2C 2D280002 */   daddu     $a1, $s0, $zero
     /* 47EBB0 0057EA30 2D202002 */  daddu      $a0, $s1, $zero
     /* 47EBB4 0057EA34 38DB150C */  jal        ProcessRainOnVehicle__21CAEVehicleAudioEntityFR14cVehicleParams

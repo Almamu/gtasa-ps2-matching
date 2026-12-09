@@ -585,12 +585,12 @@ glabel func_004E72F0
   .L004E7B68:
     /* 3E7CE8 004E7B68 7000043C */  lui        $a0, %hi(Pads)
     /* 3E7CEC 004E7B6C 01001064 */  daddiu     $s0, $zero, 0x1
-    /* 3E7CF0 004E7B70 3828090C */  jal        func_0024A0E0
+    /* 3E7CF0 004E7B70 3828090C */  jal        GetAccelerate__4CPadFv
     /* 3E7CF4 004E7B74 400C8424 */   addiu     $a0, $a0, %lo(Pads)
     /* 3E7CF8 004E7B78 08004014 */  bnez       $v0, .L004E7B9C
     /* 3E7CFC 004E7B7C FF001532 */   andi      $s5, $s0, 0xFF
     /* 3E7D00 004E7B80 7000043C */  lui        $a0, %hi(Pads)
-    /* 3E7D04 004E7B84 8826090C */  jal        func_00249A20
+    /* 3E7D04 004E7B84 8826090C */  jal        GetBrake__4CPadFv
     /* 3E7D08 004E7B88 400C8424 */   addiu     $a0, $a0, %lo(Pads)
     /* 3E7D0C 004E7B8C 02004014 */  bnez       $v0, .L004E7B98
     /* 3E7D10 004E7B90 00000000 */   nop

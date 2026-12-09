@@ -3002,7 +3002,7 @@ void CCarCtrl::SlowCarDownForObjectsSectorList(CPtrList &list, CVehicle *pVehicl
 void CCarCtrl::SlowCarDownForObject(CEntity *pEntity, CVehicle *pVehicle, float *pMaxSpeed, float OriginalMaxSpeed)
 {
     CVector Diff = pEntity->GetPosition() - pVehicle->GetPosition();
-    float Forward = DotProduct(Diff, pVehicle->m_pMat->GetForward());
+    float Forward = DotProduct(pVehicle->m_pMat->GetForward(), Diff);  // the matrix first (0x1C94B0)
 
     if (Forward > 0.0f && Forward < OBJECT_SLOW_DOWN_DIST)
     {
@@ -3027,15 +3027,16 @@ void CCarCtrl::SlowCarDownForObject(CEntity *pEntity, CVehicle *pVehicle, float 
 float CCarCtrl::FindAngleToWeaveThroughTraffic(CVehicle *pVehicle, CPhysical *pException, float Direction,
                                                float CarOrientation, float CheckDistMult)
 {
-    float MinX, MinY, MaxX, MaxY;
+    float MinX, MaxX, MinY, MaxY;
     Int32 nLeft, nTop, nRight, nBottom;
     Int32 LoopX, LoopY;
     float LeftAngle, RightAngle, OrientationDiff, Diff1, Diff2;
     float LeftAngleOld, RightAngleOld;
     float Speed, SpeedMult;
 
-    Speed = CMaths::Sqrt(pVehicle->m_vecMoveSpeed.x * pVehicle->m_vecMoveSpeed.x +
-                         pVehicle->m_vecMoveSpeed.y * pVehicle->m_vecMoveSpeed.y);
+    // y first on the PS2 (0x1C9604)
+    Speed = CMaths::Sqrt(pVehicle->m_vecMoveSpeed.y * pVehicle->m_vecMoveSpeed.y +
+                         pVehicle->m_vecMoveSpeed.x * pVehicle->m_vecMoveSpeed.x);
     SpeedMult = 1.0f + Speed / 0.4f;
     SpeedMult = MIN(SpeedMult, 2.0f);
 
@@ -3088,7 +3089,7 @@ float CCarCtrl::FindAngleToWeaveThroughTraffic(CVehicle *pVehicle, CPhysical *pE
         OrientationDiff += TWOPI;
     while (OrientationDiff > PI)
         OrientationDiff -= TWOPI;
-    Direction += OrientationDiff * 0.5f;
+    Direction += OrientationDiff / 2.0f;  // a division on the PS2 (0x1C9B38)
     while (Direction < -PI)
         Direction += TWOPI;
     while (Direction > PI)
@@ -3442,8 +3443,9 @@ void CCarCtrl::WeaveForOtherCar(CEntity *pEntity, CVehicle *pVehicle, float *pLe
         bSwapRound = true;
     }
 
-    float OurMoveSpeed = CMaths::Sqrt(pVehicle->m_vecMoveSpeed.x * pVehicle->m_vecMoveSpeed.x +
-                                      pVehicle->m_vecMoveSpeed.y * pVehicle->m_vecMoveSpeed.y);
+    // y first on the PS2 (0x1CADC8)
+    float OurMoveSpeed = CMaths::Sqrt(pVehicle->m_vecMoveSpeed.y * pVehicle->m_vecMoveSpeed.y +
+                                      pVehicle->m_vecMoveSpeed.x * pVehicle->m_vecMoveSpeed.x);
 
     // Turn each free angle outwards 6 degrees at a time (at most 8 times) until we'd miss the other car
     Int32 Tests;

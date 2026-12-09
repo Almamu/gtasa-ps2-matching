@@ -20,7 +20,7 @@ dlabel __vt__13CEventGunShot
     /* 55E878 0065E6F8 F0063E00 */ .word func_003E06F0
     /* 55E87C 0065E6FC 90F31300 */ .word func_0013F390
     /* 55E880 0065E700 B0C03E00 */ .word func_003EC0B0
-    /* 55E884 0065E704 00023E00 */ .word func_003E0200
+    /* 55E884 0065E704 00023E00 */ .word TakesPriorityOver__13CEventGunShotCFRC6CEvent
     /* 55E888 0065E708 C0C03E00 */ .word GetLocalSoundLevel__13CEventGunShotCFv
     /* 55E88C 0065E70C 20F41300 */ .word func_0013F420
     /* 55E890 0065E710 E0E23D00 */ .word IsValid__6CEventCFP4CPed

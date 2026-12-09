@@ -19,11 +19,11 @@ glabel func_002FC1F0
     /* 1FC388 002FC208 D823090C */  jal        GetPad__4CPadFi
     /* 1FC38C 002FC20C FF00A430 */   andi      $a0, $a1, 0xFF
     /* 1FC390 002FC210 2D804000 */  daddu      $s0, $v0, $zero
-    /* 1FC394 002FC214 3828090C */  jal        func_0024A0E0
+    /* 1FC394 002FC214 3828090C */  jal        GetAccelerate__4CPadFv
     /* 1FC398 002FC218 2D200002 */   daddu     $a0, $s0, $zero
     /* 1FC39C 002FC21C 3C940200 */  dsll32     $s2, $v0, 16
     /* 1FC3A0 002FC220 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1FC3A4 002FC224 8826090C */  jal        func_00249A20
+    /* 1FC3A4 002FC224 8826090C */  jal        GetBrake__4CPadFv
     /* 1FC3A8 002FC228 3F941200 */   dsra32    $s2, $s2, 16
     /* 1FC3AC 002FC22C 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 1FC3B0 002FC230 3F1C0300 */  dsra32     $v1, $v1, 16

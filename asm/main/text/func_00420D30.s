@@ -77,7 +77,7 @@ glabel func_00420D30
     /* 320F94 00420E14 9000A527 */  addiu      $a1, $sp, 0x90
     /* 320F98 00420E18 9900A0A3 */  sb         $zero, 0x99($sp)
     /* 320F9C 00420E1C 9A00A0A3 */  sb         $zero, 0x9A($sp)
-    /* 320FA0 00420E20 B882100C */  jal        func_00420AE0
+    /* 320FA0 00420E20 B882100C */  jal        ComputeFireDamage__18CTaskComplexOnFireFP4CPedR18CPedDamageResponse
     /* 320FA4 00420E24 9B00A0A3 */   sb        $zero, 0x9B($sp)
     /* 320FA8 00420E28 00004292 */  lbu        $v0, 0x0($s2)
     /* 320FAC 00420E2C 36004010 */  beqz       $v0, .L00420F08

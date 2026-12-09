@@ -309,9 +309,8 @@ bool CTaskSimpleEvasiveDive::ProcessPed(CPed *pPed)
 {
     if (m_bIsFinished)
         return true;
-    if (m_pAnim)
-        return false;
-    StartAnim(pPed);
+    if (!m_pAnim)  // one return false after the start (445958)
+        StartAnim(pPed);
     return false;
 }
 
@@ -452,7 +451,7 @@ CTaskComplexHitPedWithCar::CTaskComplexHitPedWithCar(CVehicle *pVehicle, const f
 CTaskComplexHitPedWithCar::~CTaskComplexHitPedWithCar()
 {
     if (m_pVehicle)
-        CLEAN_UP_REFERENCE(m_pVehicle, (CEntity **)&m_pVehicle);
+        TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
 }
 
 CTask *CTaskComplexHitPedWithCar::CreateNextSubTask(CPed *pPed)
@@ -625,7 +624,7 @@ CTaskSimpleKillPedWithCar::CTaskSimpleKillPedWithCar(CVehicle *pVehicle, const f
 CTaskSimpleKillPedWithCar::~CTaskSimpleKillPedWithCar()
 {
     if (m_pVehicle)
-        CLEAN_UP_REFERENCE(m_pVehicle, (CEntity **)&m_pVehicle);
+        TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
 }
 
 // PC's clamps the float with a conditional expression and converts it once
@@ -826,7 +825,7 @@ CTaskSimpleHurtPedWithCar::CTaskSimpleHurtPedWithCar(CVehicle *pVehicle, const f
 CTaskSimpleHurtPedWithCar::~CTaskSimpleHurtPedWithCar()
 {
     if (m_pVehicle)
-        CLEAN_UP_REFERENCE(m_pVehicle, (CEntity **)&m_pVehicle);
+        TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
 }
 
 // PC's scales the whole move speed, then zeroes its z
@@ -1795,7 +1794,7 @@ CTaskComplexEvasiveCower::CTaskComplexEvasiveCower(CEntity *pTargetEntity, const
 CTaskComplexEvasiveCower::~CTaskComplexEvasiveCower()
 {
     if (m_pTargetEntity)
-        CLEAN_UP_REFERENCE(m_pTargetEntity, &m_pTargetEntity);
+        TIDYREF(m_pTargetEntity, &m_pTargetEntity);
 }
 
 float CTaskComplexEvasiveCower::ComputeTargetHeading() const

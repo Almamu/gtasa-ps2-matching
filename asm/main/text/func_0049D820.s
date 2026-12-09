@@ -1467,7 +1467,7 @@ glabel func_0049D820
     /* 39EEB8 0049ED38 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EEBC 0049ED3C 2D204002 */  daddu      $a0, $s2, $zero
     /* 39EEC0 0049ED40 F001A527 */  addiu      $a1, $sp, 0x1F0
-    /* 39EEC4 0049ED44 80DC070C */  jal        func_001F7200
+    /* 39EEC4 0049ED44 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 39EEC8 0049ED48 10000624 */   addiu     $a2, $zero, 0x10
     /* 39EECC 0049ED4C 2D200002 */  daddu      $a0, $s0, $zero
     /* 39EED0 0049ED50 F001A527 */  addiu      $a1, $sp, 0x1F0
@@ -1482,7 +1482,7 @@ glabel func_0049D820
     /* 39EEF0 0049ED70 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EEF4 0049ED74 2D204002 */  daddu      $a0, $s2, $zero
     /* 39EEF8 0049ED78 F001A527 */  addiu      $a1, $sp, 0x1F0
-    /* 39EEFC 0049ED7C 80DC070C */  jal        func_001F7200
+    /* 39EEFC 0049ED7C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 39EF00 0049ED80 10000624 */   addiu     $a2, $zero, 0x10
     /* 39EF04 0049ED84 2D200002 */  daddu      $a0, $s0, $zero
     /* 39EF08 0049ED88 F001A527 */  addiu      $a1, $sp, 0x1F0
@@ -1797,17 +1797,17 @@ glabel func_0049D820
     /* 39F380 0049F200 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 39F384 0049F204 0E004010 */  beqz       $v0, .L0049F240
     /* 39F388 0049F208 00000000 */   nop
-    /* 39F38C 0049F20C 6500013C */  lui        $at, %hi(D_00650A60)
+    /* 39F38C 0049F20C 6500013C */  lui        $at, %hi(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
     /* 39F390 0049F210 01000824 */  addiu      $t0, $zero, 0x1
-    /* 39F394 0049F214 600A278C */  lw         $a3, %lo(D_00650A60)($at)
+    /* 39F394 0049F214 600A278C */  lw         $a3, %lo(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 39F398 0049F218 2D286002 */  daddu      $a1, $s3, $zero
     /* 39F39C 0049F21C 2D300002 */  daddu      $a2, $s0, $zero
     /* 39F3A0 0049F220 2D204000 */  daddu      $a0, $v0, $zero
     /* 39F3A4 0049F224 06A30046 */  mov.s      $f12, $f20
-    /* 39F3A8 0049F228 6500013C */  lui        $at, %hi(D_00650A68)
-    /* 39F3AC 0049F22C 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
-    /* 39F3B0 0049F230 6500013C */  lui        $at, %hi(D_00650A70)
-    /* 39F3B4 0049F234 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
+    /* 39F3A8 0049F228 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 39F3AC 0049F22C 680A2DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
+    /* 39F3B0 0049F230 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 39F3B4 0049F234 700A2EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 39F3B8 0049F238 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 39F3BC 0049F23C 2D480001 */   daddu     $t1, $t0, $zero
   .L0049F240:

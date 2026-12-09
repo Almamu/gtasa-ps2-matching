@@ -39,8 +39,8 @@ void InteriorManager_c::Exit()
         pInteriorGroup = (InteriorGroup_c *)m_interiorGroupList.GetNext(pInteriorGroup);
     }
 
+    // the PS2 empties no interior pool here (4aa0b0: the group list and the group pool only)
     m_interiorGroupList.RemoveAll();
-    m_interiorPool.RemoveAll();
     m_interiorGroupPool.RemoveAll();
     g_furnitureMan.Exit();
 }
@@ -251,16 +251,6 @@ void InteriorManager_c::AddSameGroupEffectInfos(InteriorEffectInfo_t *pInteriorE
             pInteriorEffectInfo->numEffects++;
         }
     }
-}
-
-Interior_c *InteriorManager_c::GetInteriorFromPool()
-{
-    return (Interior_c *)m_interiorPool.RemoveHead();
-}
-
-void InteriorManager_c::ReturnInteriorToPool(Interior_c *pInterior)
-{
-    m_interiorPool.AddItem(pInterior);
 }
 
 Interior_c *InteriorManager_c::GetPedsInterior(CPed *pPed)
@@ -522,10 +512,11 @@ bool InteriorManager_c::Update()
 
             if (pInterior)
             {
+                // stored, then the id added (4aa378)
                 pInterior->m_id =
                     (int32)(visibleEffects[i].pEntity->GetPosition().x * visibleEffects[i].pEntity->GetPosition().y *
-                            visibleEffects[i].pEntity->GetPosition().z) +
-                    visibleEffects[i].effectIds[j];
+                            visibleEffects[i].pEntity->GetPosition().z);
+                pInterior->m_id += visibleEffects[i].effectIds[j];
                 pInterior->m_box = &visibleEffects[i].pEffects[j]->attr.i;
                 pInterior->m_areaCode = visibleEffects[i].pEntity->GetAreaCode();
                 pInterior->m_pInteriorGroup = pInteriorGroup;
@@ -548,4 +539,15 @@ bool InteriorManager_c::Update()
     }
 
     return bCreatedInterior;
+}
+
+// After Update, as the PS2 has them (4ab790, 4ab830): Update calls GetInteriorFromPool, not inlined
+Interior_c *InteriorManager_c::GetInteriorFromPool()
+{
+    return (Interior_c *)m_interiorPool.RemoveHead();
+}
+
+void InteriorManager_c::ReturnInteriorToPool(Interior_c *pInterior)
+{
+    m_interiorPool.AddItem(pInterior);
 }

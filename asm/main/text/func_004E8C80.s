@@ -672,7 +672,7 @@ glabel func_004E8C80
     /* 3E978C 004E960C 2D282002 */   daddu     $a1, $s1, $zero
     /* 3E9790 004E9610 2D204002 */  daddu      $a0, $s2, $zero
     /* 3E9794 004E9614 40004626 */  addiu      $a2, $s2, 0x40
-    /* 3E9798 004E9618 40A6130C */  jal        func_004E9900
+    /* 3E9798 004E9618 40A6130C */  jal        CalcTargetPositions__19CTaskComplexPartnerFP4CPedP7CVectorP7CVector
     /* 3E979C 004E961C 4C004726 */   addiu     $a3, $s2, 0x4C
     /* 3E97A0 004E9620 3800428E */  lw         $v0, 0x38($s2)
     /* 3E97A4 004E9624 3400458E */  lw         $a1, 0x34($s2)

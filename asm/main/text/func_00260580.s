@@ -1711,7 +1711,7 @@ glabel func_00260580
     /* 161F20 00261DA0 FC00A28C */  lw         $v0, 0xFC($a1)
     /* 161F24 00261DA4 FA014014 */  bnez       $v0, .L00262590
     /* 161F28 00261DA8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 161F2C 00261DAC EC8D090C */  jal        func_002637B0
+    /* 161F2C 00261DAC EC8D090C */  jal        FindObjectToSteal__11CPlayerInfoFP4CPed
     /* 161F30 00261DB0 00000000 */   nop
     /* 161F34 00261DB4 2D884000 */  daddu      $s1, $v0, $zero
     /* 161F38 00261DB8 0000828E */  lw         $v0, 0x0($s4)
@@ -2748,7 +2748,7 @@ glabel func_00260580
     /* 162E38 00262CB8 2D200000 */   daddu     $a0, $zero, $zero
     /* 162E3C 00262CBC D823090C */  jal        GetPad__4CPadFi
     /* 162E40 00262CC0 00000000 */   nop
-    /* 162E44 00262CC4 3828090C */  jal        func_0024A0E0
+    /* 162E44 00262CC4 3828090C */  jal        GetAccelerate__4CPadFv
     /* 162E48 00262CC8 2D204000 */   daddu     $a0, $v0, $zero
     /* 162E4C 00262CCC 1E004010 */  beqz       $v0, .L00262D48
     /* 162E50 00262CD0 00000000 */   nop

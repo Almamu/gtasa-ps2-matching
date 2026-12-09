@@ -1646,7 +1646,7 @@ glabel Service__15CAESoundManagerFv
     /* 46BFD0 0056BE50 48000DC6 */  lwc1       $f13, 0x48($s0)
     /* 46BFD4 0056BE54 4C000CC6 */  lwc1       $f12, 0x4C($s0)
     /* 46BFD8 0056BE58 640014C6 */  lwc1       $f20, 0x64($s0)
-    /* 46BFDC 0056BE5C C05B150C */  jal        func_00556F00
+    /* 46BFDC 0056BE5C C05B150C */  jal        GetDopplerRelativeFrequency__19CAEAudioEnvironmentFffUiUif
     /* 46BFE0 0056BE60 4400048E */   lw        $a0, 0x44($s0)
     /* 46BFE4 0056BE64 02A50046 */  mul.s      $f20, $f20, $f0
   .L0056BE68:
@@ -1782,7 +1782,7 @@ glabel Service__15CAESoundManagerFv
     /* 46C1B8 0056C038 48000DC6 */  lwc1       $f13, 0x48($s0)
     /* 46C1BC 0056C03C 4C000CC6 */  lwc1       $f12, 0x4C($s0)
     /* 46C1C0 0056C040 640014C6 */  lwc1       $f20, 0x64($s0)
-    /* 46C1C4 0056C044 C05B150C */  jal        func_00556F00
+    /* 46C1C4 0056C044 C05B150C */  jal        GetDopplerRelativeFrequency__19CAEAudioEnvironmentFffUiUif
     /* 46C1C8 0056C048 4400048E */   lw        $a0, 0x44($s0)
     /* 46C1CC 0056C04C 02A50046 */  mul.s      $f20, $f20, $f0
   .L0056C050:
@@ -1888,7 +1888,7 @@ glabel Service__15CAESoundManagerFv
     /* 46C330 0056C1B0 48000DC6 */  lwc1       $f13, 0x48($s0)
     /* 46C334 0056C1B4 4C000CC6 */  lwc1       $f12, 0x4C($s0)
     /* 46C338 0056C1B8 640014C6 */  lwc1       $f20, 0x64($s0)
-    /* 46C33C 0056C1BC C05B150C */  jal        func_00556F00
+    /* 46C33C 0056C1BC C05B150C */  jal        GetDopplerRelativeFrequency__19CAEAudioEnvironmentFffUiUif
     /* 46C340 0056C1C0 4400048E */   lw        $a0, 0x44($s0)
     /* 46C344 0056C1C4 02A50046 */  mul.s      $f20, $f20, $f0
   .L0056C1C8:

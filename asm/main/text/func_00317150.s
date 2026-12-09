@@ -333,7 +333,7 @@ glabel func_00317150
     /* 217798 00317618 2D884000 */  daddu      $s1, $v0, $zero
     /* 21779C 0031761C 2D206002 */  daddu      $a0, $s3, $zero
     /* 2177A0 00317620 1801A527 */  addiu      $a1, $sp, 0x118
-    /* 2177A4 00317624 80DC070C */  jal        func_001F7200
+    /* 2177A4 00317624 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 2177A8 00317628 08000624 */   addiu     $a2, $zero, 0x8
     /* 2177AC 0031762C 1001A427 */  addiu      $a0, $sp, 0x110
     /* 2177B0 00317630 1801A527 */  addiu      $a1, $sp, 0x118

@@ -3797,8 +3797,9 @@ CTask *CTaskComplexFollowPatrolRoute::CreateFirstSubTask(CPed *pPed)
                 const float f2 = vDiff.MagnitudeSqr();
                 if (f2 < fMinDist * fMinDist)
                 {
-                    fMinDist = f2;
+                    // the index first: the PS2 moves s6 before the mov.s (45c1e8)
                     iBestProgress = i1;
+                    fMinDist = f2;
                 }
             }
         }

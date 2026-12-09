@@ -233,7 +233,7 @@ glabel func_00407320
     /* 3077C8 00407648 04006524 */   addiu     $a1, $v1, 0x4
     /* 3077CC 0040764C 30004524 */  addiu      $a1, $v0, 0x30
   .L00407650:
-    /* 3077D0 00407650 F0CD0A0C */  jal        func_002B37C0
+    /* 3077D0 00407650 F0CD0A0C */  jal        RotateTorsoForArm__6CPedIKFRC7CVector
     /* 3077D4 00407654 44054426 */   addiu     $a0, $s2, 0x544
     /* 3077D8 00407658 46010010 */  b          .L00407B74
     /* 3077DC 0040765C 3000638E */   lw        $v1, 0x30($s3)
@@ -369,7 +369,7 @@ glabel func_00407320
   .L0040784C:
     /* 3079CC 0040784C 44054426 */  addiu      $a0, $s2, 0x544
     /* 3079D0 00407850 390062A2 */  sb         $v0, 0x39($s3)
-    /* 3079D4 00407854 F0CD0A0C */  jal        func_002B37C0
+    /* 3079D4 00407854 F0CD0A0C */  jal        RotateTorsoForArm__6CPedIKFRC7CVector
     /* 3079D8 00407858 A000A527 */   addiu     $a1, $sp, 0xA0
     /* 3079DC 0040785C C4000010 */  b          .L00407B70
     /* 3079E0 00407860 00000000 */   nop

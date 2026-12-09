@@ -424,7 +424,7 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC4B8 001AC338 4C90090C */  jal        FindPlayerPed__Fi
     /* AC4BC 001AC33C 00000000 */   nop
     /* AC4C0 001AC340 2D284000 */  daddu      $a1, $v0, $zero
-    /* AC4C4 001AC344 B0990F0C */  jal        func_003E66C0
+    /* AC4C4 001AC344 B0990F0C */  jal        __ct__13CEventSexyPedFP4CPed
     /* AC4C8 001AC348 A000A427 */   addiu     $a0, $sp, 0xA0
     /* AC4CC 001AC34C BC040224 */  addiu      $v0, $zero, 0x4BC
     /* AC4D0 001AC350 A000A527 */  addiu      $a1, $sp, 0xA0

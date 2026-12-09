@@ -685,15 +685,15 @@ void CAEScriptAudioEntity::ProcessMissionAudioEvent(UInt16 Event, CVector &vPosi
     case SOUND_TEMPEST_TRACK_STOP:
         AEAmbienceTrackManager.StopSpecialMissionAmbienceTrack();
         break;
-    case SOUND_SHUTTER_DOOR_START:
     case SOUND_GARAGE_DOOR_START:
+    case SOUND_SHUTTER_DOOR_START:
         if (pPhysical)
             m_DoorAudioEntity.AddAudioEvent(AUDIO_EVENT_GARAGE_DOOR_OPENING, pPhysical->GetPosition(), 0.0f, 1.0f);
         else
             m_DoorAudioEntity.AddAudioEvent(AUDIO_EVENT_GARAGE_DOOR_OPENING, vPosition, 0.0f, 1.0f);
         break;
-    case SOUND_SHUTTER_DOOR_STOP:
     case SOUND_GARAGE_DOOR_STOP:
+    case SOUND_SHUTTER_DOOR_STOP:
         if (pPhysical)
             m_DoorAudioEntity.AddAudioEvent(AUDIO_EVENT_GARAGE_DOOR_OPENED, pPhysical->GetPosition(), 0.0f, 1.0f);
         else
@@ -767,6 +767,9 @@ void CAEScriptAudioEntity::ProcessMissionAudioEvent(UInt16 Event, CVector &vPosi
             SND_BANK_SLOT_COLLISIONS, SND_BANK_GENRL_COLLISIONS,
             CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_COLCAR01, SND_GENRL_COLLISIONS_COLCAR12),
             Event, vPosition, pPhysical, 0.0f, 1.0f, 0, 1.0f);
+        break;
+    case SOUND_FREEFALL_START:
+    case SOUND_FREEFALL_STOP:
         break;
     case SOUND_PED_DEATH_CRUNCH:
         if (CLocalisation::Blood() && pPhysical && pPhysical->GetIsTypePed())
@@ -993,6 +996,10 @@ void CAEScriptAudioEntity::ProcessMissionAudioEvent(UInt16 Event, CVector &vPosi
                              true, -18.0f, 2.0f, 1.0f);
         m_fMissionSoundEnvelopePhase = 1.0f;
         break;
+    // the PS2 has a body of its own for each stop (0x5912F8, 0x5913D0)
+    case SOUND_GYM_BIKE_STOP:
+        m_fMissionSoundEnvelopePhase = 2.0f;
+        break;
     case SOUND_GYM_BOXING_BELL:
         PlayMissionBankSound(Event, vPosition, pPhysical, SND_SCRIPT_GYM__GYM_BOXING_BELL, MISSION_AUDIO_BANK_SLOT_2,
                              false, 0.0f, 2.0f, 1.0f);
@@ -1010,7 +1017,6 @@ void CAEScriptAudioEntity::ProcessMissionAudioEvent(UInt16 Event, CVector &vPosi
                              MISSION_AUDIO_BANK_SLOT_2, true, -18.0f, 2.0f, 1.0f);
         m_fMissionSoundEnvelopePhase = 1.0f;
         break;
-    case SOUND_GYM_BIKE_STOP:
     case SOUND_GYM_RUNNING_MACHINE_STOP:
         m_fMissionSoundEnvelopePhase = 2.0f;
         break;
@@ -1228,6 +1234,7 @@ void CAEScriptAudioEntity::ProcessMissionAudioEvent(UInt16 Event, CVector &vPosi
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_PICKUP_MONEY, 0.0f, 1.0f);
         break;
     // PC's SOUND_SPANK plays the weapon bank's smacks, which the PS2's bank doesn't have
+    // the PS2 compares the freefall events and returns (0x58F60C)
     }
 }
 

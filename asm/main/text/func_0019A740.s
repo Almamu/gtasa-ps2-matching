@@ -163,7 +163,7 @@ glabel PreRenderAfterTest__4CPedFv
     /* 9AB00 0019A980 22000286 */  lh         $v0, 0x22($s0)
     /* 9AB04 0019A984 09004014 */  bnez       $v0, .L0019A9AC
     /* 9AB08 0019A988 00000000 */   nop
-    /* 9AB0C 0019A98C CC68060C */  jal        func_0019A330
+    /* 9AB0C 0019A98C CC68060C */  jal        ShoulderBoneRotation__4CPedFP7RpClump
     /* 9AB10 0019A990 1800048E */   lw        $a0, 0x18($s0)
     /* 9AB14 0019A994 1E000492 */  lbu        $a0, 0x1E($s0)
     /* 9AB18 0019A998 7FFF0224 */  addiu      $v0, $zero, -0x81

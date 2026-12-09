@@ -1,4 +1,6 @@
 #pragma auto_inline on
+// inline_depth(8): CTaskComplexBeInCouple::ControlSubTask (4ecf00) has the CVector constructor in pedToTarget * 0.5f inlined
+#pragma inline_depth(8)
 // FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
 // precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
 #include "../Audio/AEUserRadioTrackManager.h"
@@ -900,7 +902,7 @@ CTaskComplexWalkAlongsidePed::CTaskComplexWalkAlongsidePed(CPed *pPed, float giv
     : CTaskComplex(),
       m_pTargetPed(pPed),
       m_giveUpDist(giveUpDist),
-      m_Offset(0.0f, 0.0f, 0.0f)
+      m_Offset(CVector(0.0f, 0.0f, 0.0f))  // a temporary copied on the PS2
 {
     REGREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
 

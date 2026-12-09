@@ -1849,10 +1849,11 @@ bool CTaskComplexUseEffect::MakeAbortable(CPed *pPed, const int iPriority, const
             if (eventType == CEventTypes::EVENT_PED_COLLISION_WITH_PED ||
                 eventType == CEventTypes::EVENT_PED_COLLISION_WITH_PLAYER)
             {
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3473).
-                // contradicted: libGTASA's DWARF has CVector::FromSubtract inlined here (3059), no
-                // operator-; `vDiff.FromSubtract(pPed->GetPosition(), vAttractPos);` is 4 bytes off (+a4)
-                CVector vDiff = pPed->GetPosition() - vAttractPos;
+                // The PS2 subtracts and stores x, then y, and computes no z (41e1bc): the two members spelled out
+                const CVector &vPos = pPed->GetPosition();
+                CVector vDiff;
+                vDiff.x = vPos.x - vAttractPos.x;
+                vDiff.y = vPos.y - vAttractPos.y;
                 vDiff.z = 0.0f;
                 float f2 = vDiff.MagnitudeSqr();
                 if (f2 < USE_EFFECT_COLLISION_RANGE * USE_EFFECT_COLLISION_RANGE)
@@ -2322,8 +2323,8 @@ void CTaskComplexSequence::AddTask(const int index, CTask *pTask)
             delete m_tasks[index];
         m_tasks[index] = pTask;
     }
-    else if (pTask)
-        delete pTask;
+    else
+        delete pTask;  // tested once on the PS2 (41f480), by delete
 }
 
 void CTaskSequences::Init()
@@ -2369,7 +2370,8 @@ int32 CTaskSequences::GetAvailableSlot(Bool8 bSequenceForMission)
         if (!ms_bIsOpened[i])
         {
             const CTaskComplexSequence &sequence = ms_taskSequence[i];
-            if (sequence.IsEmpty())
+            // tested as a bool8 on the PS2 (41f554: sltu, xori, andi)
+            if (sequence.IsEmpty() != false)
             {
                 iSequenceID = i;
                 break;
@@ -2929,7 +2931,8 @@ void CTaskComplexOnFire::ComputeFireDamage(CPed *pPed, CPedDamageResponse &damag
         CEntity *pInflictor = NULL;
         if (pPed->m_pFire)
             pInflictor = pPed->m_pFire->m_pEntityStartedFire;
-        const float fDamage = CTimer::GetTimeStep() * pPed->FireDamageMultiplier * ms_fHealthRate / 1000.0f;
+        // the rate times the multiplier first (420b40)
+        const float fDamage = ms_fHealthRate * pPed->FireDamageMultiplier * CTimer::GetTimeStep() / 1000.0f;
         CPedDamageResponseCalculator damageResponseCalculator(pInflictor, fDamage, WEAPONTYPE_FLAMETHROWER,
                                                               PED_SPHERE_CHEST, false);
         damageResponseCalculator.ComputeDamageResponse(pPed, damageResponse, false);

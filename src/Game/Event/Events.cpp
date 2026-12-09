@@ -644,19 +644,19 @@ bool CEventGunShot::TakesPriorityOver(const CEvent &otherEvent) const
     if (otherEvent.GetEventType() == GetEventType())
     {
         const CEventGunShot &otherGunShotEvent = (const CEventGunShot &)otherEvent;
+        // an int 0 in the ?: : the PS2 masks IsPlayer()'s byte, then tests it (3e027c, 3e749c)
         const bool bIsPlayer = (m_pFiringEntity && m_pFiringEntity->GetType() == ENTITY_TYPE_PED)
                                    ? ((CPed *)m_pFiringEntity)->IsPlayer()
-                                   : false;
+                                   : 0;
         const bool bIsOtherPlayer =
             (otherGunShotEvent.m_pFiringEntity && otherGunShotEvent.m_pFiringEntity->GetType() == ENTITY_TYPE_PED)
                 ? ((CPed *)otherGunShotEvent.m_pFiringEntity)->IsPlayer()
-                : false;
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3464).
-        // contradicted: r15c gives libGTASA's code, and its epilogue on the test's row (881:16, the
-        // `&&`), only with Android's `if (bIsPlayer && bIsOtherPlayer == false) return true; return false;`; this
-        // form compiles to other code there. Kept for cl's sete, which none of 12 `&&` forms gives (#3403)
-        if (bIsPlayer)
-            return bIsOtherPlayer ? false : true;
+                : 0;
+        // the PS2's tests (3e02bc): both players first, then the firer
+        if (bIsPlayer && bIsOtherPlayer)
+            return false;
+        else if (bIsPlayer)
+            return true;
         return false;
     }
     return CEvent::TakesPriorityOver(otherEvent);
@@ -2284,7 +2284,8 @@ bool CEventDeadPed::AffectsPed(CPed *pPed) const
     const float f2 = vDiff.MagnitudeSqr();
     if (m_pDeadPed->m_nPedFlags.bKilledByStealth)
     {
-        const float fDot = DotProduct(vDiff, pPed->GetMatrix().GetForward());
+        // the forward vector first: the PS2 loads it into the products' first operands (3e5410)
+        const float fDot = DotProduct(pPed->GetMatrix().GetForward(), vDiff);
         if (fDot < 0.0f || f2 > ms_fNoticeStealthDeadPedRange * ms_fNoticeStealthDeadPedRange)
             return false;
     }
@@ -2871,16 +2872,16 @@ bool CEventAcquaintancePed::TakesPriorityOver(const CEvent &otherEvent) const
     if (otherEvent.GetEventType() == GetEventType())
     {
         const CEventAcquaintancePed &otherAcquaintanceEvent = (const CEventAcquaintancePed &)otherEvent;
-        const bool bIsPlayer = m_pAcquaintancePed ? m_pAcquaintancePed->IsPlayer() : false;
+        // an int 0 in the ?: : the PS2 masks IsPlayer()'s byte, then tests it (3e027c, 3e749c)
+        const bool bIsPlayer = m_pAcquaintancePed ? m_pAcquaintancePed->IsPlayer() : 0;
         const bool bIsOtherPlayer = otherAcquaintanceEvent.m_pAcquaintancePed
                                         ? otherAcquaintanceEvent.m_pAcquaintancePed->IsPlayer()
-                                        : false;
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3464).
-        // contradicted, as in CEventGunShot's: r15c gives libGTASA's code (epilogue on 4826:16, the
-        // `&&`) only with Android's `if (bIsPlayer && bIsOtherPlayer == false) return true; return false;`. Kept for
-        // cl's sete
-        if (bIsPlayer)
-            return bIsOtherPlayer ? false : true;
+                                        : 0;
+        // the PS2's tests (3e74c0): both players first, then this one
+        if (bIsPlayer && bIsOtherPlayer)
+            return false;
+        else if (bIsPlayer)
+            return true;
         return false;
     }
     return CEvent::TakesPriorityOver(otherEvent);
@@ -3510,9 +3511,10 @@ bool CEventVehicleDied::AffectsPed(CPed *pPed) const
 {
     if (!pPed->IsAlive())
         return false;
+    // the test converted to bool twice on the PS2 (3e97bc: two sltu): an int on the way
     if (!m_bLeavingVehicle)
         m_bLeavingVehicle =
-            pPed->GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR) != NULL;
+            (int)(pPed->GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR) != NULL);
     if (!m_bLeavingVehicle && !pPed->m_nPedFlags.bInVehicle)
         return false;
     if (!m_pDeadVehicle)
@@ -3748,7 +3750,7 @@ bool CEventInWater::AffectsPed(CPed *pPed) const
     CTask *pTask = pPed->GetPedIntelligence()->GetTaskActive();
     if (!pPed->IsPlayer() && pTask && pTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_IN_WATER)
         return false;
-    return pPed->IsAlive() ? true : false;
+    return pPed->IsAlive();  // returned as it is on the PS2 (3ea024: no andi)
 }
 
 bool CEventInWater::TakesPriorityOver(const CEvent &otherEvent) const
@@ -4158,13 +4160,14 @@ bool CEventSeenPanickedPed::AffectsPed(CPed *pPed) const
 {
     if (pPed->IsPlayer())
         return false;
-    if (!m_pPanickedPed || m_pPanickedPed == pPed)
+    // two tests, then one for the event and its source (3eb3b0, 3eb3e8)
+    if (!m_pPanickedPed)
+        return false;
+    if (m_pPanickedPed == pPed)
         return false;
     // a ped panicking at something, within 10m
     CEvent *pSourceEvent = m_pPanickedPed->GetPedIntelligence()->GetCurrentEvent();
-    if (!pSourceEvent)
-        return false;
-    if (!pSourceEvent->GetSourceEntity())
+    if (!pSourceEvent || !pSourceEvent->GetSourceEntity())
         return false;
     CVector vDiff;
     vDiff.FromSubtract(pPed->GetPosition(), m_pPanickedPed->GetPosition());

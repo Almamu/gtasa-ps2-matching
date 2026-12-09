@@ -32,7 +32,8 @@ public:
     CPedScriptedTaskRecordData();
     // inline: the array's destructor call compiles to nothing and there's no out-of-line copy
     ~CPedScriptedTaskRecordData() {}
-    bool IsVacant() const { return m_pEvent == NULL && m_pTask == NULL && m_pPed == NULL; }
+    // !p, not == NULL: the PS2 forms each test as sltu (GetVacantSlot, 48e064)
+    bool IsVacant() const { return !m_pEvent && !m_pTask && !m_pPed; }
     void Flush();
     void Set(CPed *pPed, const int iCommandType, const CEventScriptCommand *pEvent);
     void Set(CPed *pPed, const int iCommandType, const CTask *pTask);

@@ -210,7 +210,7 @@ glabel func_00401800
     /* 301C74 00401AF4 2118A300 */  addu       $v1, $a1, $v1
     /* 301C78 00401AF8 21104300 */  addu       $v0, $v0, $v1
     /* 301C7C 00401AFC 5C00458C */  lw         $a1, 0x5C($v0)
-    /* 301C80 00401B00 5870150C */  jal        func_0055C160
+    /* 301C80 00401B00 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 301C84 00401B04 2D480000 */   daddu     $t1, $zero, $zero
   .L00401B08:
     /* 301C88 00401B08 8400043C */  lui        $a0, %hi(g_fx)

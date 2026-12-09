@@ -153,9 +153,9 @@ glabel CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E8560 004E83E0 58000424 */   addiu     $a0, $zero, 0x58
     /* 3E8564 004E83E4 11004010 */  beqz       $v0, .L004E842C
     /* 3E8568 004E83E8 00000000 */   nop
-    /* 3E856C 004E83EC 6500013C */  lui        $at, %hi(D_0064D600)
+    /* 3E856C 004E83EC 6500013C */  lui        $at, %hi(ms_iMaxSeekTime__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3E8570 004E83F0 0C00438E */  lw         $v1, 0xC($s2)
-    /* 3E8574 004E83F4 00D6268C */  lw         $a2, %lo(D_0064D600)($at)
+    /* 3E8574 004E83F4 00D6268C */  lw         $a2, %lo(ms_iMaxSeekTime__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3E8578 004E83F8 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E857C 004E83FC 2D400000 */  daddu      $t0, $zero, $zero
     /* 3E8580 004E8400 CC05658C */  lw         $a1, 0x5CC($v1)
@@ -167,7 +167,7 @@ glabel CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed
     /* 3E8598 004E8418 18D62DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
     /* 3E859C 004E841C 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)
     /* 3E85A0 004E8420 20D62EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_)($at)
-    /* 3E85A4 004E8424 B4EB0A0C */  jal        func_002BAED0
+    /* 3E85A4 004E8424 B4EB0A0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP7CEntityiifffUcUc
     /* 3E85A8 004E8428 2D480000 */   daddu     $t1, $zero, $zero
   .L004E842C:
     /* 3E85AC 004E842C 6600073C */  lui        $a3, %hi(__vt__24CEntitySeekPosCalculator)

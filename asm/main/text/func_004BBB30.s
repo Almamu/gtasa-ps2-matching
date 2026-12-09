@@ -43,7 +43,7 @@ glabel func_004BBB30
     /* 3BBD28 004BBBA8 467E0046 */  mov.s      $f25, $f15
     /* 3BBD2C 004BBBAC 06860046 */  mov.s      $f24, $f16
     /* 3BBD30 004BBBB0 C68D0046 */  mov.s      $f23, $f17
-    /* 3BBD34 004BBBB4 98F9120C */  jal        func_004BE660
+    /* 3BBD34 004BBBB4 98F9120C */  jal        New__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_Fv
     /* 3BBD38 004BBBB8 869D0046 */   mov.s     $f22, $f19
     /* 3BBD3C 004BBBBC 2D804000 */  daddu      $s0, $v0, $zero
     /* 3BBD40 004BBBC0 03000016 */  bnez       $s0, .L004BBBD0
@@ -212,7 +212,7 @@ glabel func_004BBB30
     /* 3BBFA0 004BBE20 000080E4 */  swc1       $f0, 0x0($a0)
     /* 3BBFA4 004BBE24 000061E4 */  swc1       $f1, 0x0($v1)
   .L004BBE28:
-    /* 3BBFA8 004BBE28 1414848F */  lw         $a0, %gp_rel(D_0066C604)($gp)
+    /* 3BBFA8 004BBE28 1414848F */  lw         $a0, %gp_rel(mp_QuadTree__17CEntryExitManager)($gp)
     /* 3BBFAC 004BBE2C 2D280002 */  daddu      $a1, $s0, $zero
     /* 3BBFB0 004BBE30 F86A130C */  jal        AddItem__13CQuadTreeNodeFPvRC5CRect
     /* 3BBFB4 004BBE34 C000A627 */   addiu     $a2, $sp, 0xC0

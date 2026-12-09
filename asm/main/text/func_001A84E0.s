@@ -48,7 +48,7 @@ glabel func_001A84E0
   .L001A8560:
     /* A86E0 001A8560 DCA4060C */  jal        func_001A9370
     /* A86E4 001A8564 00000000 */   nop
-    /* A86E8 001A8568 ACA5060C */  jal        func_001A96B0
+    /* A86E8 001A8568 ACA5060C */  jal        RemovePedsIfThePoolGetsFull__11CPopulationFv
     /* A86EC 001A856C 00000000 */   nop
     /* A86F0 001A8570 44B8060C */  jal        func_001AE110
     /* A86F4 001A8574 00000000 */   nop

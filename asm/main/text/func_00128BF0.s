@@ -344,7 +344,7 @@ glabel func_00128BF0
     /* 29280 00129100 00000000 */  nop
     /* 29284 00129104 20008046 */  cvt.s.w    $f0, $f0
     /* 29288 00129108 02080046 */  mul.s      $f0, $f1, $f0
-    /* 2928C 0012910C 1CA2040C */  jal        func_00128870
+    /* 2928C 0012910C 1CA2040C */  jal        PointInPoly__10CCollisionFP7CVectorP12CColTriangleP7CVectorP7CVector
     /* 29290 00129110 A001A0E7 */   swc1      $f0, 0x1A0($sp)
     /* 29294 00129114 9E024014 */  bnez       $v0, .L00129B90
     /* 29298 00129118 00000000 */   nop
@@ -1031,7 +1031,7 @@ glabel func_00128BF0
     /* 29CE4 00129B64 2D284002 */   daddu     $a1, $s2, $zero
     /* 29CE8 00129B68 6003A427 */  addiu      $a0, $sp, 0x360
     /* 29CEC 00129B6C 9003A627 */  addiu      $a2, $sp, 0x390
-    /* 29CF0 00129B70 1CA2040C */  jal        func_00128870
+    /* 29CF0 00129B70 1CA2040C */  jal        PointInPoly__10CCollisionFP7CVectorP12CColTriangleP7CVectorP7CVector
     /* 29CF4 00129B74 8001A727 */   addiu     $a3, $sp, 0x180
     /* 29CF8 00129B78 03004010 */  beqz       $v0, .L00129B88
     /* 29CFC 00129B7C 00000000 */   nop

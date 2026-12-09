@@ -244,7 +244,7 @@ glabel func_0044D130
     /* 34D614 0044D494 0C008010 */  beqz       $a0, .L0044D4C8
     /* 34D618 0044D498 003E023C */   lui       $v0, (0x3E000000 >> 16)
     /* 34D61C 0044D49C 00608244 */  mtc1       $v0, $f12
-    /* 34D620 0044D4A0 A427160C */  jal        func_00589E90
+    /* 34D620 0044D4A0 A427160C */  jal        IsEntityBlockingTarget__20CPedGeometryAnalyserFP7CEntityRC7CVectorf
     /* 34D624 0044D4A4 1C004526 */   addiu     $a1, $s2, 0x1C
     /* 34D628 0044D4A8 07004010 */  beqz       $v0, .L0044D4C8
     /* 34D62C 0044D4AC 2D204002 */   daddu     $a0, $s2, $zero

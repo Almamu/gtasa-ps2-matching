@@ -120,9 +120,9 @@ glabel CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 3153E4 00415264 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 3153E8 00415268 4E004010 */  beqz       $v0, .L004153A4
     /* 3153EC 0041526C 00000000 */   nop
-    /* 3153F0 00415270 6500013C */  lui        $at, %hi(D_00650A68)
+    /* 3153F0 00415270 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
     /* 3153F4 00415274 0C00258E */  lw         $a1, 0xC($s1)
-    /* 3153F8 00415278 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
+    /* 3153F8 00415278 680A2DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 3153FC 0041527C 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 315400 00415280 00008344 */  mtc1       $v1, $f0
     /* 315404 00415284 01000824 */  addiu      $t0, $zero, 0x1
@@ -131,8 +131,8 @@ glabel CreateSubTask__20CTaskComplexRoadRageCFiP4CPed
     /* 315410 00415290 00031446 */  add.s      $f12, $f0, $f20
     /* 315414 00415294 E8030724 */  addiu      $a3, $zero, 0x3E8
     /* 315418 00415298 CC05A58C */  lw         $a1, 0x5CC($a1)
-    /* 31541C 0041529C 6500013C */  lui        $at, %hi(D_00650A70)
-    /* 315420 004152A0 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
+    /* 31541C 0041529C 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 315420 004152A0 700A2EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 315424 004152A4 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 315428 004152A8 2D480001 */   daddu     $t1, $t0, $zero
     /* 31542C 004152AC 3D000010 */  b          .L004153A4

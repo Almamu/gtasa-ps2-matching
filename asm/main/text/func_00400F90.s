@@ -76,7 +76,7 @@ glabel func_00400F90
     /* 301208 00401088 2180A300 */  addu       $s0, $a1, $v1
     /* 30120C 0040108C 21105000 */  addu       $v0, $v0, $s0
     /* 301210 00401090 7000458C */  lw         $a1, 0x70($v0)
-    /* 301214 00401094 5870150C */  jal        func_0055C160
+    /* 301214 00401094 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 301218 00401098 2D480000 */   daddu     $t1, $zero, $zero
     /* 30121C 0040109C 24008382 */  lb         $v1, 0x24($s4)
     /* 301220 004010A0 05000224 */  addiu      $v0, $zero, 0x5
@@ -100,7 +100,7 @@ glabel func_00400F90
     /* 301268 004010E8 18524224 */  addiu      $v0, $v0, %lo(D_00625218)
     /* 30126C 004010EC 21104300 */  addu       $v0, $v0, $v1
     /* 301270 004010F0 0000498C */  lw         $t1, 0x0($v0)
-    /* 301274 004010F4 5870150C */  jal        func_0055C160
+    /* 301274 004010F4 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 301278 004010F8 2D400000 */   daddu     $t0, $zero, $zero
   .L004010FC:
     /* 30127C 004010FC 2D100000 */  daddu      $v0, $zero, $zero
@@ -187,7 +187,7 @@ glabel func_00400F90
     /* 3013B0 00401230 46A30046 */  mov.s      $f13, $f20
     /* 3013B4 00401234 2D380000 */  daddu      $a3, $zero, $zero
     /* 3013B8 00401238 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3013BC 0040123C 5870150C */  jal        func_0055C160
+    /* 3013BC 0040123C 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 3013C0 00401240 2D480000 */   daddu     $t1, $zero, $zero
     /* 3013C4 00401244 25008582 */  lb         $a1, 0x25($s4)
     /* 3013C8 00401248 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -203,7 +203,7 @@ glabel func_00400F90
     /* 3013F0 00401270 2118B000 */  addu       $v1, $a1, $s0
     /* 3013F4 00401274 5C00658C */  lw         $a1, 0x5C($v1)
     /* 3013F8 00401278 0000498C */  lw         $t1, 0x0($v0)
-    /* 3013FC 0040127C 5870150C */  jal        func_0055C160
+    /* 3013FC 0040127C 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 301400 00401280 2D400000 */   daddu     $t0, $zero, $zero
     /* 301404 00401284 7C000010 */  b          .L00401478
     /* 301408 00401288 2D206002 */   daddu     $a0, $s3, $zero
@@ -229,7 +229,7 @@ glabel func_00400F90
     /* 301450 004012D0 18524224 */  addiu      $v0, $v0, %lo(D_00625218)
     /* 301454 004012D4 21104300 */  addu       $v0, $v0, $v1
     /* 301458 004012D8 0000498C */  lw         $t1, 0x0($v0)
-    /* 30145C 004012DC 5870150C */  jal        func_0055C160
+    /* 30145C 004012DC 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 301460 004012E0 2D400000 */   daddu     $t0, $zero, $zero
     /* 301464 004012E4 25008382 */  lb         $v1, 0x25($s4)
     /* 301468 004012E8 6200023C */  lui        $v0, %hi(D_00625218)
@@ -278,7 +278,7 @@ glabel func_00400F90
     /* 301504 00401384 34016426 */  addiu      $a0, $s3, 0x134
     /* 301508 00401388 2D304002 */  daddu      $a2, $s2, $zero
     /* 30150C 0040138C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 301510 00401390 5870150C */  jal        func_0055C160
+    /* 301510 00401390 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 301514 00401394 2D400000 */   daddu     $t0, $zero, $zero
     /* 301518 00401398 36000010 */  b          .L00401474
     /* 30151C 0040139C 00000000 */   nop
@@ -295,7 +295,7 @@ glabel func_00400F90
     /* 301544 004013C4 80100200 */  sll        $v0, $v0, 2
     /* 301548 004013C8 21105000 */  addu       $v0, $v0, $s0
     /* 30154C 004013CC 5C00458C */  lw         $a1, 0x5C($v0)
-    /* 301550 004013D0 5870150C */  jal        func_0055C160
+    /* 301550 004013D0 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 301554 004013D4 2D480000 */   daddu     $t1, $zero, $zero
     /* 301558 004013D8 26000010 */  b          .L00401474
     /* 30155C 004013DC 00000000 */   nop
@@ -312,7 +312,7 @@ glabel func_00400F90
     /* 301584 00401404 80100200 */  sll        $v0, $v0, 2
     /* 301588 00401408 21105000 */  addu       $v0, $v0, $s0
     /* 30158C 0040140C 7000458C */  lw         $a1, 0x70($v0)
-    /* 301590 00401410 5870150C */  jal        func_0055C160
+    /* 301590 00401410 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 301594 00401414 2D480000 */   daddu     $t1, $zero, $zero
     /* 301598 00401418 24008382 */  lb         $v1, 0x24($s4)
     /* 30159C 0040141C 05000224 */  addiu      $v0, $zero, 0x5
@@ -335,7 +335,7 @@ glabel func_00400F90
     /* 3015E0 00401460 0000498C */  lw         $t1, 0x0($v0)
     /* 3015E4 00401464 00608044 */  mtc1       $zero, $f12
     /* 3015E8 00401468 2D400000 */  daddu      $t0, $zero, $zero
-    /* 3015EC 0040146C 5870150C */  jal        func_0055C160
+    /* 3015EC 0040146C 5870150C */  jal        AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
     /* 3015F0 00401470 34016426 */   addiu     $a0, $s3, 0x134
   .L00401474:
     /* 3015F4 00401474 2D206002 */  daddu      $a0, $s3, $zero

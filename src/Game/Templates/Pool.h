@@ -49,8 +49,9 @@ public:
     int32 GetSize() { return m_nSize; }
     int32 GetFreeIndex();
     int32 GetNoOfUsedSpaces();
-    // the DWARF records GetNoOfUsedSpaces inlined in it (CEscalator::Update)
-    int32 GetNoOfFreeSpaces() { return m_nSize - GetNoOfUsedSpaces(); }
+    // the DWARF records GetNoOfUsedSpaces inlined in it (CEscalator::Update). Out of line on the PS2:
+    // CPopulation::RemovePedsIfThePoolGetsFull calls Population's copy (1b07b0)
+    int32 GetNoOfFreeSpaces();
     void Init(int32 nSize, ReturnType *pPool, uint8 *pFlags);
     void Flush();
     void Empty();
@@ -67,8 +68,9 @@ public:
     void CopyBackFromMem(UInt8 **, UInt8 **);
     void RemoveTempMem(UInt8 **, UInt8 **);
     T *GetSlot(int32 index);
-    // the original has mov al, [flags + index]; shr al, 7 in every pool
-    bool GetIsFree(int32 index) { return m_aFlags[index] >> POOL_FLAG_IS_FREE_SHIFT; }
+    // the original has mov al, [flags + index]; shr al, 7 in every pool; the PS2 tests the mask (CPool<CPed>::GetNoOfUsedSpaces,
+    // 1b07fc: andi 0x80)
+    int32 GetIsFree(int32 index) { return m_aFlags[index] & POOL_FLAG_IS_FREE; }
     int32 GetReference(int32 index) { return m_aFlags[index] & POOL_FLAG_REFERENCE_MASK; }
     UInt8 GetFlags(int32);
     bool IsValidPtr(T *pPtr);
@@ -83,7 +85,8 @@ protected:
     }
     void SetReference(int32 index, int32 nReference)
     {
-        m_aFlags[index] = (m_aFlags[index] & POOL_FLAG_IS_FREE) | (nReference & POOL_FLAG_REFERENCE_MASK);
+        // the reference's bits cleared (and with -128 on the PS2, 3ed64c), not the free bit kept
+        m_aFlags[index] = (m_aFlags[index] & ~POOL_FLAG_REFERENCE_MASK) | (nReference & POOL_FLAG_REFERENCE_MASK);
     }
 };
 
@@ -127,6 +130,12 @@ int32 CPool<T, S>::GetNoOfUsedSpaces()
             nNoOfUsedSpaces++;
     }
     return nNoOfUsedSpaces;
+}
+
+template <typename T, typename S>
+int32 CPool<T, S>::GetNoOfFreeSpaces()
+{
+    return m_nSize - GetNoOfUsedSpaces();
 }
 
 template <typename T, typename S>
@@ -180,7 +189,8 @@ T *CPool<T, S>::New()
     bool wrap = false;
     do
     {
-        if (++m_nFreeIndex == m_nSize)
+        m_nFreeIndex++;  // stored and read back before the compare on the PS2 (CPool<CEvent>::New, 3ed5e8)
+        if (m_nFreeIndex == m_nSize)
         {
             m_nFreeIndex = 0;
             if (wrap)

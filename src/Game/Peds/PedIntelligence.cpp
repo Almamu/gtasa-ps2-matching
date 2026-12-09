@@ -1511,7 +1511,8 @@ void CSexyPedScanner::ScanForSexyPedEvents(const CPed &ped, CEntity **ppNearbyPe
 
                                     if (distSq < closestDistSq)
                                     {
-                                        if (DotProduct(vDiff, ped.GetMatrix().GetForward()) > 0.0f)
+                                        // the forward vector first (47c9b0)
+                                        if (DotProduct(ped.GetMatrix().GetForward(), vDiff) > 0.0f)
                                         {
                                             if (CWorld::GetIsLineOfSightClear(vPedPos, vOtherPedPos, true, false, false,
                                                                               true, false, false, false))
@@ -2784,8 +2785,9 @@ bool CPedIntelligence::IsInSeeingRange(const CVector &vTarget) const
 {
     CVector vDiff;
     vDiff.FromSubtract(vTarget, m_pPed->GetPosition());
+    // the forward vector first: the PS2 loads it into the products' first operands (480f2c)
     return vDiff.MagnitudeSqr() < m_fSeeingRange * m_fSeeingRange &&
-           DotProduct(vDiff, m_pPed->GetMatrix().GetForward()) > 0.0f;
+           DotProduct(m_pPed->GetMatrix().GetForward(), vDiff) > 0.0f;
 }
 
 // PC reads the bound radius again for the second test, where Android's keeps it in a local

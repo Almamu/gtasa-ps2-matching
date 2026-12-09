@@ -51,15 +51,16 @@ void CAudioZones::Update(bool bForceUpdate, CVector TestCoors)
         }
     }
 
+    // the point compared first in each test on the PS2 (0x581DC4)
     for (Int32 b = 0; b < m_NumBoxes; b++)
     {
         if (m_aBoxes[b].m_bActive)
         {
-            if (m_aBoxes[b].GetMinX() < TestCoors.x && m_aBoxes[b].GetMaxX() > TestCoors.x)
+            if (TestCoors.x > m_aBoxes[b].GetMinX() && TestCoors.x < m_aBoxes[b].GetMaxX())
             {
-                if (m_aBoxes[b].GetMinY() < TestCoors.y && m_aBoxes[b].GetMaxY() > TestCoors.y)
+                if (TestCoors.y > m_aBoxes[b].GetMinY() && TestCoors.y < m_aBoxes[b].GetMaxY())
                 {
-                    if (m_aBoxes[b].GetMinZ() < TestCoors.z && m_aBoxes[b].GetMaxZ() > TestCoors.z &&
+                    if (TestCoors.z > m_aBoxes[b].GetMinZ() && TestCoors.z < m_aBoxes[b].GetMaxZ() &&
                         m_NumActiveBoxes < NUM_ACTIVE_AUDIO_ZONES)
                     {
                         m_aActiveBoxes[m_NumActiveBoxes++] = b;

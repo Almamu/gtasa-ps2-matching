@@ -149,14 +149,14 @@ glabel ComputeResponsePedFriend__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
   .L00492728:
     /* 3928A8 00492728 2D208002 */  daddu      $a0, $s4, $zero
     /* 3928AC 0049272C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3928B0 00492730 0C50120C */  jal        func_00494030
+    /* 3928B0 00492730 0C50120C */  jal        ComputeDoDealResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
     /* 3928B4 00492734 2D306002 */   daddu     $a2, $s3, $zero
     /* 3928B8 00492738 07000010 */  b          .L00492758
     /* 3928BC 0049273C 2D904000 */   daddu     $s2, $v0, $zero
   .L00492740:
     /* 3928C0 00492740 2D208002 */  daddu      $a0, $s4, $zero
     /* 3928C4 00492744 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3928C8 00492748 2451120C */  jal        func_00494490
+    /* 3928C8 00492748 2451120C */  jal        ComputeGreetResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
     /* 3928CC 0049274C 2D306002 */   daddu     $a2, $s3, $zero
     /* 3928D0 00492750 2D904000 */  daddu      $s2, $v0, $zero
     /* 3928D4 00492754 00000000 */  nop

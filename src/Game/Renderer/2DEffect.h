@@ -318,12 +318,14 @@ public:
         }
         return bFoundSlot;
     }
+    // i declared before b in both: the PS2's CAttractorScanner::ScanForAttractorsInRange (479d20) has b in $a1, i in $a2
     bool IsUserModel(const int iModelIndex)
     {
         if (!m_bUseList)
             return true;
+        int i;
         bool b = false;
-        for (int i = 0; i < MAX_NUM_USER_TYPES; i++)
+        for (i = 0; i < MAX_NUM_USER_TYPES; i++)
         {
             // the model index first: CTaskComplexUseClosestFreeScriptedAttractor::ComputeClosestFreeScriptedEffect
             // compares `cmp ecx, [esi + eax*4]`
@@ -342,8 +344,9 @@ public:
     {
         if (!m_bUseList)
             return true;
+        int i;
         bool b = false;
-        for (int i = 0; i < MAX_NUM_USER_TYPES; i++)
+        for (i = 0; i < MAX_NUM_USER_TYPES; i++)
         {
             if (m_userTypes[i] == SLOT_IS_PEDTYPE && m_userTypesByPedType[i] == iPedType)
             {

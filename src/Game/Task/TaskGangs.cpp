@@ -2092,9 +2092,10 @@ CTask *CTaskComplexStareAtPed::ControlSubTask(CPed *pPed)
         }
         else
         {
-            bool8 triggerLook = false;
-            if (g_ikChainMan.GetLookAtEntity(pPed) != m_pPed)
-                triggerLook = true;
+            // the PS2 sets it and clears it on the test (4e46dc: daddiu s0,zero,1 then bne)
+            bool8 triggerLook = true;
+            if (g_ikChainMan.GetLookAtEntity(pPed) == m_pPed)
+                triggerLook = false;
             if (triggerLook)
                 g_ikChainMan.LookAt("TaskStareAtPed", pPed, m_pPed, STARE_AT_PED_LOOK_TIME, BONETAG_HEAD, NULL, true,
                                     0.15f, LOOK_AT_DEFAULT_BLEND_TIME, LOOK_AT_DEFAULT_PRIORITY, false);
@@ -2852,22 +2853,19 @@ CTaskComplexProstituteSolicit::CTaskComplexProstituteSolicit(CPed *pPunterPed)
 
 CTaskComplexProstituteSolicit::~CTaskComplexProstituteSolicit()
 {
+    // the PS2 doesn't test the player, and tests the reference twice (4e6ac4)
     CPlayerPed *pPlayerPed = FindPlayerPed();
 
-    if (pPlayerPed)
+    CPlayerPedData *pPlayerData = pPlayerPed->GetPlayerData();
+    if (pPlayerData->m_pCurrentProstitutePed)
     {
-        CPlayerPedData *pPlayerData = pPlayerPed->GetPlayerData();
-        if (pPlayerData->m_pCurrentProstitutePed)
-        {
-            CLEAN_UP_REFERENCE(pPlayerData->m_pCurrentProstitutePed,
-                (CEntity **)&pPlayerData->m_pCurrentProstitutePed);
-            pPlayerData->m_pCurrentProstitutePed = NULL;
-        }
+        TIDYREF(pPlayerData->m_pCurrentProstitutePed, (CEntity **)&pPlayerData->m_pCurrentProstitutePed);
+        pPlayerData->m_pCurrentProstitutePed = NULL;
+    }
 
-        if (m_bSexCamModeEnabled)
-        {
-            m_bSexCamModeEnabled = false;
-        }
+    if (m_bSexCamModeEnabled)
+    {
+        m_bSexCamModeEnabled = false;
     }
 }
 
@@ -3004,8 +3002,9 @@ CTask *CTaskComplexProstituteSolicit::CreateFirstSubTask(CPed *pPed)
     REGREF(pPlayerData->m_pCurrentProstitutePed, (CEntity **)&pPlayerData->m_pCurrentProstitutePed);
     if (m_pPunterPed->GetPlayerData()->m_pLastProstituteShagged != pPed)
     {
+        // tested twice on the PS2 (4e6f4c)
         if (m_pPunterPed->GetPlayerData()->m_pLastProstituteShagged)
-            CLEAN_UP_REFERENCE(m_pPunterPed->GetPlayerData()->m_pLastProstituteShagged,
+            TIDYREF(m_pPunterPed->GetPlayerData()->m_pLastProstituteShagged,
                 (CEntity **)&m_pPunterPed->GetPlayerData()->m_pLastProstituteShagged);
         m_pPunterPed->GetPlayerData()->m_pLastProstituteShagged = pPed;
         REGREF(m_pPunterPed->GetPlayerData()->m_pLastProstituteShagged,

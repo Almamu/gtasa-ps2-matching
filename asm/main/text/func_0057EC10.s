@@ -256,7 +256,7 @@ glabel func_0057EC10
     /* 47F0FC 0057EF7C 38022DE6 */  swc1       $f13, 0x238($s1)
     /* 47F100 0057EF80 02000524 */  addiu      $a1, $zero, 0x2
     /* 47F104 0057EF84 DC002686 */  lh         $a2, 0xDC($s1)
-    /* 47F108 0057EF88 B4ED150C */  jal        func_0057B6D0
+    /* 47F108 0057EF88 B4ED150C */  jal        PlayAircraftSound__21CAEVehicleAudioEntityFsssff
     /* 47F10C 0057EF8C 2D380000 */   daddu     $a3, $zero, $zero
   .L0057EF90:
     /* 47F110 0057EF90 3000BFDF */  ld         $ra, 0x30($sp)

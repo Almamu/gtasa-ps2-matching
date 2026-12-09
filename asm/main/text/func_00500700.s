@@ -31,11 +31,11 @@ glabel func_00500700
     /* 4008C8 00500748 2D208002 */  daddu      $a0, $s4, $zero
     /* 4008CC 0050074C B0E0378C */  lw         $s7, %lo(ScriptParams)($at)
     /* 4008D0 00500750 C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 4008D4 00500754 80DC070C */  jal        func_001F7200
+    /* 4008D4 00500754 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 4008D8 00500758 18000624 */   addiu     $a2, $zero, 0x18
     /* 4008DC 0050075C 2D208002 */  daddu      $a0, $s4, $zero
     /* 4008E0 00500760 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 4008E4 00500764 80DC070C */  jal        func_001F7200
+    /* 4008E4 00500764 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 4008E8 00500768 10000624 */   addiu     $a2, $zero, 0x10
     /* 4008EC 0050076C 8A080224 */  addiu      $v0, $zero, 0x88A
     /* 4008F0 00500770 17006212 */  beq        $s3, $v0, .L005007D0

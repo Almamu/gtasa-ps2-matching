@@ -116,9 +116,9 @@ glabel ProcessPlayerTrainBrakes__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47E72C 0057E5AC 08000045 */  bc1f       .L0057E5D0
     /* 47E730 0057E5B0 00000000 */   nop
     /* 47E734 0057E5B4 00A88044 */  mtc1       $zero, $f21
-    /* 47E738 0057E5B8 8826090C */  jal        func_00249A20
+    /* 47E738 0057E5B8 8826090C */  jal        GetBrake__4CPadFv
     /* 47E73C 0057E5BC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 47E740 0057E5C0 3828090C */  jal        func_0024A0E0
+    /* 47E740 0057E5C0 3828090C */  jal        GetAccelerate__4CPadFv
     /* 47E744 0057E5C4 2D200002 */   daddu     $a0, $s0, $zero
     /* 47E748 0057E5C8 17000010 */  b          .L0057E628
     /* 47E74C 0057E5CC 00000000 */   nop
@@ -128,19 +128,19 @@ glabel ProcessPlayerTrainBrakes__21CAEVehicleAudioEntityFR14cVehicleParams
     /* 47E758 0057E5D8 36100046 */  c.le.s     $f2, $f0
     /* 47E75C 0057E5DC 0A000145 */  bc1t       .L0057E608
     /* 47E760 0057E5E0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 47E764 0057E5E4 8826090C */  jal        func_00249A20
+    /* 47E764 0057E5E4 8826090C */  jal        GetBrake__4CPadFv
     /* 47E768 0057E5E8 00000000 */   nop
     /* 47E76C 0057E5EC 00008244 */  mtc1       $v0, $f0
     /* 47E770 0057E5F0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 47E774 0057E5F4 3828090C */  jal        func_0024A0E0
+    /* 47E774 0057E5F4 3828090C */  jal        GetAccelerate__4CPadFv
     /* 47E778 0057E5F8 60058046 */   cvt.s.w   $f21, $f0
     /* 47E77C 0057E5FC 0A000010 */  b          .L0057E628
     /* 47E780 0057E600 00000000 */   nop
     /* 47E784 0057E604 00000000 */  nop
   .L0057E608:
-    /* 47E788 0057E608 8826090C */  jal        func_00249A20
+    /* 47E788 0057E608 8826090C */  jal        GetBrake__4CPadFv
     /* 47E78C 0057E60C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 47E790 0057E610 3828090C */  jal        func_0024A0E0
+    /* 47E790 0057E610 3828090C */  jal        GetAccelerate__4CPadFv
     /* 47E794 0057E614 2D200002 */   daddu     $a0, $s0, $zero
     /* 47E798 0057E618 00008244 */  mtc1       $v0, $f0
     /* 47E79C 0057E61C 00000000 */  nop

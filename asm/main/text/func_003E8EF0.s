@@ -47,7 +47,7 @@ glabel func_003E8EF0
   .L003E8F74:
     /* 2E90F4 003E8F74 04006524 */  addiu      $a1, $v1, 0x4
   .L003E8F78:
-    /* 2E90F8 003E8F78 A003120C */  jal        func_00480E80
+    /* 2E90F8 003E8F78 A003120C */  jal        IsInSeeingRange__16CPedIntelligenceCFRC7CVector
     /* 2E90FC 003E8F7C 00000000 */   nop
     /* 2E9100 003E8F80 FF004230 */  andi       $v0, $v0, 0xFF
     /* 2E9104 003E8F84 06004010 */  beqz       $v0, .L003E8FA0

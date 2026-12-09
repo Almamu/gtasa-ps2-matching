@@ -16,7 +16,7 @@ dlabel __vt__22CTaskSimpleEvasiveDive
     /* 560E98 00660D18 80C04400 */ .word func_0044C080
     /* 560E9C 00660D1C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560EA0 00660D20 70584400 */ .word MakeAbortable__22CTaskSimpleEvasiveDiveFP4CPediPC6CEvent
-    /* 560EA4 00660D24 20594400 */ .word func_00445920
+    /* 560EA4 00660D24 20594400 */ .word ProcessPed__22CTaskSimpleEvasiveDiveFP4CPed
     /* 560EA8 00660D28 B0FA1F00 */ .word func_001FFAB0
     /* 560EAC 00660D2C 00000000 */ .word 0x00000000
 enddlabel __vt__22CTaskSimpleEvasiveDive

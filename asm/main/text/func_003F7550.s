@@ -21,17 +21,17 @@ glabel func_003F7550
     /* 2F76F0 003F7570 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 2F76F4 003F7574 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F76F8 003F7578 0E008010 */  beqz       $a0, .L003F75B4
-    /* 2F76FC 003F757C 6500013C */   lui       $at, %hi(D_00650A60)
+    /* 2F76FC 003F757C 6500013C */   lui       $at, %hi(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
     /* 2F7700 003F7580 01000824 */  addiu      $t0, $zero, 0x1
-    /* 2F7704 003F7584 600A278C */  lw         $a3, %lo(D_00650A60)($at)
+    /* 2F7704 003F7584 600A278C */  lw         $a3, %lo(ms_iPeriod__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 2F7708 003F7588 2D280002 */  daddu      $a1, $s0, $zero
     /* 2F770C 003F758C 30750624 */  addiu      $a2, $zero, 0x7530
-    /* 2F7710 003F7590 6500013C */  lui        $at, %hi(D_00651070)
-    /* 2F7714 003F7594 70102CC4 */  lwc1       $f12, %lo(D_00651070)($at)
-    /* 2F7718 003F7598 6500013C */  lui        $at, %hi(D_00650A68)
-    /* 2F771C 003F759C 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
-    /* 2F7720 003F75A0 6500013C */  lui        $at, %hi(D_00650A70)
-    /* 2F7724 003F75A4 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
+    /* 2F7710 003F7590 6500013C */  lui        $at, %hi(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 2F7714 003F7594 70102CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
+    /* 2F7718 003F7598 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 2F771C 003F759C 680A2DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
+    /* 2F7720 003F75A0 6500013C */  lui        $at, %hi(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 2F7724 003F75A4 700A2EC4 */  lwc1       $f14, %lo(ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)($at)
     /* 2F7728 003F75A8 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 2F772C 003F75AC 2D480001 */   daddu     $t1, $t0, $zero
     /* 2F7730 003F75B0 2D204000 */  daddu      $a0, $v0, $zero

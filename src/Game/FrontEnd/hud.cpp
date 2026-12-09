@@ -466,6 +466,7 @@ void CHud::SetBigMessage(char *pMessage, UInt16 Row)
         }
 
         m_BigMessage[Row][loop] = 0;
+        m_BigMessage[Row][loop] = 0;  // twice on the PS2 (0x2A9868)
         LastBigMessage[Row][loop] = 0;
     }
 }

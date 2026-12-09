@@ -92,6 +92,7 @@ inline float CMaths::Sqrt(float f)
     return r;
 }
 
+// rsqrt.s on the PS2 (CVector::Normalise, 0x1103D4)
 inline float CMaths::RecipSqrt(float n, float d)
 {
     float r;
@@ -113,9 +114,13 @@ inline float CMaths::MultNorm(float a, float b)
     return r;
 }
 
+// The PS2's is an abs.s of its own too: GetVehicleNonDriveWheelSkidValue (0x576C18) works it out again for MIN's
+// second use
 inline float CMaths::Abs(float f)
 {
-    return fabsf(f);
+    float r;
+    asm volatile("abs.s %0, %1" : "=f"(r) : "f"(f));
+    return r;
 }
 
 // The PS2's are the R5900's min.s and max.s (CPedGroup::FindDistanceToFurthestMember, 495470: max.s $f0,$f0,$f1)

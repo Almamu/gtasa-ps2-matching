@@ -114,7 +114,7 @@ glabel AddItem__13CQuadTreeNodeFPvRC5CRect
     /* 3DAED8 004DAD58 83050146 */  div.s      $f22, $f0, $f1
     /* 3DAEDC 004DAD5C 00000000 */  nop
   .L004DAD60:
-    /* 3DAEE0 004DAD60 C46B130C */  jal        func_004DAF10
+    /* 3DAEE0 004DAD60 C46B130C */  jal        New__26CPool_LT_8COctTree_CM_8COctTree_GT_Fv
     /* 3DAEE4 004DAD64 AC14848F */   lw        $a0, %gp_rel(D_0066C69C)($gp)
     /* 3DAEE8 004DAD68 0D004010 */  beqz       $v0, .L004DADA0
     /* 3DAEEC 004DAD6C 00000000 */   nop

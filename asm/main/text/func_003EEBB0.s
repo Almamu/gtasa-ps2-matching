@@ -226,7 +226,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF01C 003EEE9C DCB60F0C */  jal        Remove__11CEventGroupFP6CEvent
     /* 2EF020 003EEEA0 68006426 */   addiu     $a0, $s3, 0x68
     /* 2EF024 003EEEA4 68006426 */  addiu      $a0, $s3, 0x68
-    /* 2EF028 003EEEA8 ACB70F0C */  jal        func_003EDEB0
+    /* 2EF028 003EEEA8 ACB70F0C */  jal        RemoveInvalidEvents__11CEventGroupFb
     /* 2EF02C 003EEEAC 2D280000 */   daddu     $a1, $zero, $zero
     /* 2EF030 003EEEB0 84B70F0C */  jal        Reorganise__11CEventGroupFv
     /* 2EF034 003EEEB4 68006426 */   addiu     $a0, $s3, 0x68
@@ -437,7 +437,7 @@ glabel HandleEvents__13CEventHandlerFv
     /* 2EF31C 003EF19C 00000000 */  nop
   .L003EF1A0:
     /* 2EF320 003EF1A0 68006426 */  addiu      $a0, $s3, 0x68
-    /* 2EF324 003EF1A4 ACB70F0C */  jal        func_003EDEB0
+    /* 2EF324 003EF1A4 ACB70F0C */  jal        RemoveInvalidEvents__11CEventGroupFb
     /* 2EF328 003EF1A8 2D280000 */   daddu     $a1, $zero, $zero
     /* 2EF32C 003EF1AC 84B70F0C */  jal        Reorganise__11CEventGroupFv
     /* 2EF330 003EF1B0 68006426 */   addiu     $a0, $s3, 0x68

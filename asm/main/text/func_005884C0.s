@@ -41,7 +41,7 @@ glabel func_005884C0
     /* 4886A8 00588528 000042E4 */  swc1       $f2, 0x0($v0)
     /* 4886AC 0058852C 2D282002 */  daddu      $a1, $s1, $zero
     /* 4886B0 00588530 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 4886B4 00588534 0419160C */  jal        func_00586410
+    /* 4886B4 00588534 0419160C */  jal        ComputeEntityBoundingSphere__20CPedGeometryAnalyserFRC4CPedR7CEntityR10CColSphere
     /* 4886B8 00588538 080040E4 */   swc1      $f0, 0x8($v0)
     /* 4886BC 0058853C F000A5C7 */  lwc1       $f5, 0xF0($sp)
     /* 4886C0 00588540 E000A427 */  addiu      $a0, $sp, 0xE0
