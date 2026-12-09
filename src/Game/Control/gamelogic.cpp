@@ -66,6 +66,7 @@
 #include "../Vehicles/Vehicle.h"
 #include "../Weapons/WeaponInfo.h"
 #include "../Core/Renderer.h"
+#include "../RwStuff/setup.h"
 
 // (the PC's d3d9.h and ddraw.h GUIDs, under <initguid.h>, are gone: the PS2 has none)
 
@@ -749,6 +750,13 @@ bool CGameLogic::Disable2ndControllerForDebug()
 void CGameLogic::SortOutStreamingAndMemory(const CVector &posn, float heading)
 {
     CTimer::Stop();
+    // the PS2's shows two empty frames first (0x2A1E50)
+    for (Int32 i = 0; i < 2; i++)
+    {
+        (RwCameraBeginUpdate)(Scene.camera);
+        (RwCameraEndUpdate)(Scene.camera);
+        RwCameraShowRaster(Scene.camera, NULL, 0);
+    }
     float farClip = CTimeCycle::FindFarClipForCoors(posn);
     RwCameraSetFarClipPlane(TheCamera, farClip);
     CStreaming::FlushRequestList();

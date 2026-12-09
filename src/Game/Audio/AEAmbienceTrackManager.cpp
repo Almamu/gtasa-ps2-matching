@@ -556,12 +556,19 @@ void CAEAmbienceTrackManager::UpdateAmbienceTrackAndVolume()
     }
 }
 
+// The PS2 plays the track's two channels as sounds 0 and 1, panned left and right, as the cutscene track's (0x595290)
 void CAEAmbienceTrackManager::StartTrackPlayback()
 {
-    AEAudioHardware.DisableBassEq();
+    CVector vLeft(-1.0f, 0.0f, 0.0f);
+    CVector vRight(1.0f, 0.0f, 0.0f);
+
     AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, AMBIENCE_STREAM, m_fAmbienceVolume, false);
-    AEAudioHardware.SetChannelFlags(m_nHardwareClientHandle, AMBIENCE_STREAM, AE_CHANNEL_FRONT_END | AE_CHANNEL_STREAM);
-    AEAudioHardware.StartTrackPlayback();
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, AMBIENCE_STREAM, &vLeft, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, AMBIENCE_STREAM, 0, 0, 0, AE_CHANNEL_FRONT_END | AE_CHANNEL_STREAM);
+    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, AMBIENCE_STREAM_RIGHT, m_fAmbienceVolume, false);
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, AMBIENCE_STREAM_RIGHT, &vRight, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, AMBIENCE_STREAM_RIGHT, 1, 0, 0,
+                              AE_CHANNEL_FRONT_END | AE_CHANNEL_STREAM);
 }
 
 void CAEAmbienceTrackManager::CheckForPause()

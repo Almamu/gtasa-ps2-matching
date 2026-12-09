@@ -3,6 +3,9 @@
 #include "../Maths/Maths.h"
 #include "../Maths/Vector.h"
 
+// the PS2 inlines the bend helpers into CalcSpeedScaleFactor and CalcCurvePoint (0x1E45B0, 0x1E4860): none of them has
+// code of its own
+#pragma auto_inline on
 void CCurves::TestCurves()
 {
 }
@@ -64,9 +67,9 @@ float CCurves::CalcSpeedScaleFactor(const CVector &startCoors, const CVector &en
     }
     else
     {
-        // set here and not where they're declared, as Android has them: the original stores the zeros in this arm only
-        StraightDist1 = 0.0f;
-        StraightDist2 = 0.0f;
+        // set here and not where they're declared, as Android has them: the original stores the zeros in this arm only,
+        // the one copied to the other on the PS2 (0x1E4810)
+        StraightDist1 = StraightDist2 = 0.0f;
         BendDist = (startCoors - endCoors).Magnitude2D();
         BendDist_Time = BendDist / (1.0f - SpeedVariation);
     }

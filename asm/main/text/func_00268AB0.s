@@ -465,7 +465,7 @@ glabel func_00268AB0
     /* 1692CC 0026914C 25004290 */  lbu        $v0, 0x25($v0)
     /* 1692D0 00269150 01004530 */  andi       $a1, $v0, 0x1
     /* 1692D4 00269154 3C170200 */  dsll32     $v0, $v0, 28
-    /* 1692D8 00269158 8CB3090C */  jal        func_0026CE30
+    /* 1692D8 00269158 8CB3090C */  jal        GetRadarTraceColour__6CRadarFUiUcUc
     /* 1692DC 0026915C FE370200 */   dsrl32    $a2, $v0, 31
     /* 1692E0 00269160 80181400 */  sll        $v1, $s4, 2
     /* 1692E4 00269164 7000043C */  lui        $a0, %hi(ms_RadarTrace__6CRadar)

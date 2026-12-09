@@ -34,7 +34,7 @@ glabel Draw3dMarkers__6CRadarFv
     /* 16A910 0026A790 0000448E */  lw         $a0, 0x0($s2)
     /* 16A914 0026A794 0100C530 */  andi       $a1, $a2, 0x1
     /* 16A918 0026A798 3C170600 */  dsll32     $v0, $a2, 28
-    /* 16A91C 0026A79C 8CB3090C */  jal        func_0026CE30
+    /* 16A91C 0026A79C 8CB3090C */  jal        GetRadarTraceColour__6CRadarFUiUcUc
     /* 16A920 0026A7A0 FE370200 */   dsrl32    $a2, $v0, 31
     /* 16A924 0026A7A4 26004592 */  lbu        $a1, 0x26($s2)
     /* 16A928 0026A7A8 2D804000 */  daddu      $s0, $v0, $zero

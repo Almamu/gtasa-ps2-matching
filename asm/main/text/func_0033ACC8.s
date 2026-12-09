@@ -57,7 +57,7 @@ glabel func_0033ACC8
     /* 23AEF8 0033AD78 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 23AEFC 0033AD7C 2D200002 */   daddu     $a0, $s0, $zero
     /* 23AF00 0033AD80 1400ACC7 */  lwc1       $f12, 0x14($sp)
-    /* 23AF04 0033AD84 3EF70C0C */  jal        func_0033DCF8
+    /* 23AF04 0033AD84 3EF70C0C */  jal        RwCameraSetFarClipPlane
     /* 23AF08 0033AD88 2D200002 */   daddu     $a0, $s0, $zero
     /* 23AF0C 0033AD8C 1800A0C7 */  lwc1       $f0, 0x18($sp)
     /* 23AF10 0033AD90 2D200002 */  daddu      $a0, $s0, $zero

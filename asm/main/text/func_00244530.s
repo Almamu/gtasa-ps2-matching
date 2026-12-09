@@ -29,13 +29,13 @@ glabel TidyUpMemory__5CGameFbb
     /* 1446F0 00244570 2D800000 */  daddu      $s0, $zero, $zero
     /* 1446F4 00244574 00000000 */  nop
   .L00244578:
-    /* 1446F8 00244578 54F60C0C */  jal        func_0033D950
+    /* 1446F8 00244578 54F60C0C */  jal        RwCameraBeginUpdate
     /* 1446FC 0024457C 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 144700 00244580 5CF60C0C */  jal        func_0033D970
+    /* 144700 00244580 5CF60C0C */  jal        RwCameraEndUpdate
     /* 144704 00244584 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 144708 00244588 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 14470C 0024458C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 144710 00244590 72F60C0C */  jal        func_0033D9C8
+    /* 144710 00244590 72F60C0C */  jal        RwCameraShowRaster
     /* 144714 00244594 2D300000 */   daddu     $a2, $zero, $zero
     /* 144718 00244598 01001026 */  addiu      $s0, $s0, 0x1
     /* 14471C 0024459C 0200022A */  slti       $v0, $s0, 0x2

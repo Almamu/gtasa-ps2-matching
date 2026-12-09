@@ -23,7 +23,7 @@ glabel func_0088EE80
     /* 1528 0088EEA8 AC300B0C */  jal        RemoveCurrentZonesModels__10CStreamingFv
     /* 152C 0088EEAC 00000000 */   nop
   .L0088EEB0:
-    /* 1530 0088EEB0 60140B0C */  jal        func_002C5180
+    /* 1530 0088EEB0 60140B0C */  jal        RemoveUnusedModelsInLoadedList__10CStreamingFv
     /* 1534 0088EEB4 00000000 */   nop
     /* 1538 0088EEB8 0411090C */  jal        DrasticTidyUpMemory__5CGameFb
     /* 153C 0088EEBC 01000424 */   addiu     $a0, $zero, 0x1

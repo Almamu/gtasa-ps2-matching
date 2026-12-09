@@ -56,7 +56,7 @@ glabel func_003C7000
     /* 2C7228 003C70A8 1400A2AF */  sw         $v0, 0x14($sp)
     /* 2C722C 003C70AC 60C80A0C */  jal        DrawRect__9CSprite2dFRC5CRectRC5CRGBA
     /* 2C7230 003C70B0 1C00A0AF */   sw        $zero, 0x1C($sp)
-    /* 2C7234 003C70B4 CC18090C */  jal        func_00246330
+    /* 2C7234 003C70B4 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 2C7238 003C70B8 00000000 */   nop
     /* 2C723C 003C70BC 00000000 */  nop
   .L003C70C0:

@@ -161,50 +161,6 @@ CSprite2d CRadar::RadarBlipSprites[MAX_RADAR_SPRITE_BLIPS];
 // Maths.h's DEGTORAD: libGTASA's rows 1169:38 and 1325:98 put the multiply and the divide in one column (was written
 // out, `x * PI / 180.0f`)
 
-// The mask's numbers are its shape: the radar's square has 4 corners, and each corner's rounding is a fan of 8 points,
-// the corner and 7 on its quarter circle (6 steps of HALFPI / 6)
-void CRadar::DrawRadarMask()
-{
-    CVector2D radarCorners[4] = {CVector2D(-1.0f, 1.0f), CVector2D(1.0f, 1.0f), CVector2D(1.0f, -1.0f),
-                                 CVector2D(-1.0f, -1.0f)};
-    CVector2D screenPt[8];
-    CVector2D radarPt;
-    int32 i, j;
-
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
-    RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEFLAT);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONALWAYS);
-
-    for (i = 0; i < 4; i++)
-        TransformRadarPointToScreenSpace(screenPt[i], radarCorners[i]);
-
-    CSprite2d::SetMaskVertices(4, (float *)screenPt, RwIm2DGetFarScreenZ());
-    RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRIFAN, CSprite2d::maVertices, 4);
-
-    for (i = 0; i < 4; i++)
-    {
-        radarPt = radarCorners[i];
-        TransformRadarPointToScreenSpace(screenPt[0], radarPt);
-        for (j = 0; j < 7; j++)
-        {
-            radarPt.x = CMaths::Cos(j * HALFPI / 6.0f) * radarCorners[i].x;
-            radarPt.y = CMaths::Sin(j * HALFPI / 6.0f) * radarCorners[i].y;
-            TransformRadarPointToScreenSpace(screenPt[j + 1], radarPt);
-        }
-        CSprite2d::SetMaskVertices(8, (float *)screenPt, CSprite2d::NearScreenZ);
-        RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRIFAN, CSprite2d::maVertices, 8);
-    }
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONGREATER);
-}
-
 void CRadar::StreamRadarSections(const CVector &posn)
 {
     int32 tileX = CMaths::Floor((posn.x + WORLD_HALF_SIZE) / RADAR_TILE_SIZE);
@@ -254,7 +210,10 @@ void CRadar::AddBlipToLegendList(bool8 ArrowBlip, int32 BlipIndex)
             {
             case BLIPTYPE_CAR:
             case BLIPTYPE_CHAR:
-                type_of_blip = ms_RadarTrace[BlipIndex].bFriendly ? LEGEND_ARROW_FRIEND : LEGEND_ARROW_ENEMY;
+                if (ms_RadarTrace[BlipIndex].bFriendly)
+                    type_of_blip = LEGEND_ARROW_FRIEND;
+                else
+                    type_of_blip = LEGEND_ARROW_ENEMY;
                 break;
             case BLIPTYPE_COORDS:
                 type_of_blip = LEGEND_ARROW_COORDS;
@@ -268,6 +227,7 @@ void CRadar::AddBlipToLegendList(bool8 ArrowBlip, int32 BlipIndex)
             }
         }
 
+        if (FrontEndMenuManager.DisplayingMap)  // tested again on the PS2 (0x269B58)
         {
             bool8 IsFound = false;
             for (UInt16 c = 0; c < NUM_RADAR_TRACES; c++)
@@ -684,6 +644,48 @@ void CRadar::TransformRadarPointToScreenSpace(CVector2D &screenPt, const CVector
         float height = SCALE_HUD_Y(RADAR_HEIGHT);
         float centreY = (HUD_BOTTOM_Y(RADAR_TOP_FROM_BOTTOM)) + height * 0.5f;
         screenPt.y = centreY - height * radarPt.y / 2.0f;
+    }
+}
+
+// The mask's numbers are its shape: the radar's square has 4 corners, and each corner's rounding is a fan of 8 points,
+// the corner and 7 on its quarter circle (6 steps of HALFPI / 6). After TransformRadarPointToScreenSpace, which the
+// PS2's inlines (0x26ECF0); its mask is drawn with zero/one blending and no alpha test function set or restored
+void CRadar::DrawRadarMask()
+{
+    CVector2D radarCorners[4] = {CVector2D(-1.0f, 1.0f), CVector2D(1.0f, 1.0f), CVector2D(1.0f, -1.0f),
+                                 CVector2D(-1.0f, -1.0f)};
+    CVector2D screenPt[8];
+    CVector2D radarPt;
+    int32 i, j;
+
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDZERO);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
+    RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEFLAT);
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
+    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
+
+    for (i = 0; i < 4; i++)
+        TransformRadarPointToScreenSpace(screenPt[i], radarCorners[i]);
+
+    CSprite2d::SetMaskVertices(4, (float *)screenPt, RwIm2DGetFarScreenZ());
+    RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRIFAN, CSprite2d::maVertices, 4);
+
+    for (i = 0; i < 4; i++)
+    {
+        radarPt = radarCorners[i];
+        TransformRadarPointToScreenSpace(screenPt[0], radarPt);
+        for (j = 0; j < 7; j++)
+        {
+            radarPt.x = CMaths::Cos(j * HALFPI / 6.0f) * radarCorners[i].x;
+            radarPt.y = CMaths::Sin(j * HALFPI / 6.0f) * radarCorners[i].y;
+            TransformRadarPointToScreenSpace(screenPt[j + 1], radarPt);
+        }
+        CSprite2d::SetMaskVertices(8, (float *)screenPt, CSprite2d::NearScreenZ);
+        RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRIFAN, CSprite2d::maVertices, 8);
     }
 }
 

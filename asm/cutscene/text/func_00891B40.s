@@ -238,7 +238,7 @@ glabel func_00891B40
     /* 4508 00891E88 00008244 */  mtc1       $v0, $f0
     /* 450C 00891E8C 00000000 */  nop
     /* 4510 00891E90 02150146 */  mul.s      $f20, $f2, $f1
-    /* 4514 00891E94 3EF70C0C */  jal        func_0033DCF8
+    /* 4514 00891E94 3EF70C0C */  jal        RwCameraSetFarClipPlane
     /* 4518 00891E98 02031446 */   mul.s     $f12, $f0, $f20
     /* 451C 00891E9C 833A023C */  lui        $v0, (0x3A83126F >> 16)
     /* 4520 00891EA0 0000048E */  lw         $a0, 0x0($s0)
@@ -263,7 +263,7 @@ glabel func_00891B40
     /* 4568 00891EE8 00008244 */  mtc1       $v0, $f0
     /* 456C 00891EEC 00000000 */  nop
     /* 4570 00891EF0 02150146 */  mul.s      $f20, $f2, $f1
-    /* 4574 00891EF4 3EF70C0C */  jal        func_0033DCF8
+    /* 4574 00891EF4 3EF70C0C */  jal        RwCameraSetFarClipPlane
     /* 4578 00891EF8 02031446 */   mul.s     $f12, $f0, $f20
     /* 457C 00891EFC 833A023C */  lui        $v0, (0x3A83126F >> 16)
     /* 4580 00891F00 0000048E */  lw         $a0, 0x0($s0)

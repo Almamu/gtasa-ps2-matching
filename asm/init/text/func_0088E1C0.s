@@ -48,7 +48,7 @@ glabel func_0088E1C0
     /* 8C8 0088E248 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 8CC 0088E24C FA44023C */  lui        $v0, (0x44FA0000 >> 16)
     /* 8D0 0088E250 00608244 */  mtc1       $v0, $f12
-    /* 8D4 0088E254 3EF70C0C */  jal        func_0033DCF8
+    /* 8D4 0088E254 3EF70C0C */  jal        RwCameraSetFarClipPlane
     /* 8D8 0088E258 0C12848F */   lw        $a0, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8DC 0088E25C 663F023C */  lui        $v0, (0x3F666666 >> 16)
     /* 8E0 0088E260 66664234 */  ori        $v0, $v0, (0x3F666666 & 0xFFFF)

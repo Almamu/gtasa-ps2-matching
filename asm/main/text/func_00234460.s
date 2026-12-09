@@ -574,7 +574,7 @@ glabel func_00234460
     /* 134E10 00234C90 E43C220C */  jal        func_88F390
     /* 134E14 00234C94 FFFF0426 */   addiu     $a0, $s0, -0x1
     /* 134E18 00234C98 2D204000 */  daddu      $a0, $v0, $zero
-    /* 134E1C 00234C9C 1837060C */  jal        func_0018DC60
+    /* 134E1C 00234C9C 1837060C */  jal        GxtCharToAscii__FPcUc
     /* 134E20 00234CA0 03000524 */   addiu     $a1, $zero, 0x3
     /* 134E24 00234CA4 7000043C */  lui        $a0, %hi(gString)
     /* 134E28 00234CA8 2D304000 */  daddu      $a2, $v0, $zero

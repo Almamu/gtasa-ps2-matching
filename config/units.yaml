@@ -228,7 +228,9 @@ main:
   - Init__8CClothesFv
   - Initialise__15CPedClothesDescFv
   - LoadClothesFile__8CClothesFv
+  - RebuildCutscenePlayer__8CClothesFP10CPlayerPedi
   - RebuildPlayerIfNeeded__8CClothesFP10CPlayerPed
+  - RebuildPlayer__8CClothesFP10CPlayerPed
   - RequestMotionGroupAnims__8CClothesFv
   - SetModel__15CPedClothesDescFPCci
   - SetModel__15CPedClothesDescFUii
@@ -272,6 +274,8 @@ main:
     '@5287': 0x006261E0
     '@5307': 0x006681C0
     '@5308': 0x00626268
+    '@5404': 0x00626248
+    '@5453': 0x00626258
 - src: src/Game/Collision/ColSphere.cpp
   matched:
   - IntersectPoint__10CColSphereCFRC7CVector
@@ -428,12 +432,14 @@ main:
   - SetAlphaInArea__11CTagManagerFR5CRectUc
   - SetAlpha__11CTagManagerFP7CEntityUc
   - SetAlpha__11CTagManagerFP8RpAtomicUc
+  - SetupAtomic__11CTagManagerFP8RpAtomic
   - ShutdownForRestart__11CTagManagerFv
   - UpdateNumTagged__11CTagManagerFv
   flags: -O4,p -pragma 'cpp_extensions on'
   constants:
     '@2659': 0x006681C8
     '@2660': 0x006681D0
+    gpTagMaterialPipe: 0x0066C644
 - src: src/Game/Core/Crime.cpp
   matched:
   - FindImmediateDetectionRange__6CCrimeF10eCrimeType
@@ -2012,6 +2018,7 @@ main:
   - AddNodeToList__9CPathFindFP9CPathNodei
   - AddNodeToNewInterior__9CPathFindFfffbScScScScScSc
   - AreNodesLoadedForArea__9CPathFindFffff
+  - CompleteNewInterior__9CPathFindFP12CNodeAddress
   - ComputeRoute__9CPathFindFUcRC7CVectorRC7CVectorRC12CNodeAddressR10CNodeRoute
   - CountNeighboursToBeSwitchedOff__9CPathFindFP9CPathNode
   - Find2NodesForCarCreation__9CPathFindF7CVectorP12CNodeAddressP12CNodeAddressb
@@ -2021,6 +2028,7 @@ main:
   - FindNodeClosestToCoors__9CPathFindF7CVectorUcfbbbbb
   - FindNodeCoorsForScript__9CPathFindF12CNodeAddress12CNodeAddressPfPb
   - FindNodeOrientationForCarPlacement__9CPathFindF12CNodeAddress
+  - FindNthNodeClosestToCoors__9CPathFindF7CVectorUcfbbibbP12CNodeAddress
   - FindRegionForCoors__9CPathFindFff
   - FindXCoorsForRegion__9CPathFindFi
   - FindXRegionForCoors__9CPathFindFf
@@ -2033,6 +2041,7 @@ main:
   - MarkRoadNodeAsDontWander__9CPathFindFfff
   - OneWayLaneOffset__12CCarPathLinkFv
   - ReInit__9CPathFindFv
+  - RecordNodesClosestToCoors__9CPathFindF7CVectorUciP12CNodeAddressfbbbb
   - ReleaseRequestedNodes__9CPathFindFv
   - RemoveBadStartNode__9CPathFindF7CVectorP12CNodeAddressPs
   - RemoveInteriorLinks__9CPathFindFi
@@ -2087,6 +2096,7 @@ main:
   - PedCanPickUpPickUp__4CPedFv
   - PickedUpHorseShoe__8CPickupsFv
   - PickedUpOyster__8CPickupsFv
+  - PictureTaken__8CPickupsFv
   - PlayerCanPickUpThisWeaponTypeAtThisMoment__8CPickupsF11eWeaponType
   - ReInit__8CPickupsFv
   - RemoveMissionPickUps__8CPickupsFv
@@ -2100,6 +2110,8 @@ main:
   - Update__8CPickupsFv
   constants:
     '@14096': 0x0064D9A0
+    '@14296': 0x00667418
+    '@14297': 0x00667420
     '@14310': 0x00667428
     '@14311': 0x00667430
     '@14323': 0x00667438
@@ -2204,6 +2216,7 @@ main:
   - ProcessPed__24CTaskSimpleCarDriveTimedFP4CPed
   - RemoveFromWaitingForScriptBrainArray__11CTheScriptsFP7CEntitys
   - ScriptTaskPickUpObject__14CRunningScriptFi
+  - StartAttractorScriptBrainWithThisName__17CScriptsForBrainsFPCcP7CEntityUc
   - StartNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityUc
   - StartOrRequestNewStreamedScriptBrainWithThisName__17CScriptsForBrainsFPCcP7CEntitySc
   - SwitchAllObjectBrainsWithThisID__17CScriptsForBrainsFScb
@@ -2514,6 +2527,8 @@ main:
     debrisId$4691: 0x0066C51C
 - src: src/Game/Effects/fxManager.cpp
   matched:
+  - CreateFxSystem__11FxManager_cFP12FxSystemBP_cP11RwMatrixTagP11RwMatrixTagUc
+  - CreateFxSystem__11FxManager_cFP12FxSystemBP_cP5RwV3dP11RwMatrixTagUc
   - CreateFxSystem__11FxManager_cFPcP11RwMatrixTagP11RwMatrixTagUc
   - CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
   - DestroyAllFxSystems__11FxManager_cFv
@@ -2530,7 +2545,7 @@ main:
   - __ct__14FxEmitterPrt_cFv
   - __dt__14FxEmitterPrt_cFv
   constants:
-    '@1775': 0x00624B70
+    '@1782': 0x00624B70
 - src: src/Game/Event/Events.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
@@ -5292,6 +5307,7 @@ main:
   - ClearPreviousBriefArray__9CMessagesFv
   - ClearSmallMessagesOnly__9CMessagesFv
   - ClearThisBigPrintNow__9CMessagesFUi
+  - ClearThisBigPrint__9CMessagesFPc
   - ClearThisPrint__9CMessagesFPc
   - Display__9CMessagesFUc
   - GetGxtStringLength__9CMessagesFPc
@@ -5300,6 +5316,7 @@ main:
   - Init__9CMessagesFv
   - InsertNumberInString__9CMessagesFPciiiiiiPc
   - InsertPlayerControlKeysInString__9CMessagesFPc
+  - InsertStringInString__9CMessagesFPcPc
   - Process__9CMessagesFv
   constants:
     '@2154': 0x00664FD8
@@ -5470,6 +5487,7 @@ main:
   - PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
   - Reset__23CAEAmbienceTrackManagerFv
   - Service__23CAEAmbienceTrackManagerFi
+  - StartTrackPlayback__23CAEAmbienceTrackManagerFv
   - StopAmbienceTrack__23CAEAmbienceTrackManagerFv
   - StopSpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFv
   constants:
@@ -5526,6 +5544,7 @@ main:
   - BlowUpCarsCheat__6CCheatFv
   - ClearVehiclePopulationCheats__6CCheatFQ26CCheat6eCheat
   - CloudyWeatherCheat__6CCheatFv
+  - CountrysideInvasionCheat__6CCheatFv
   - DozerCheat__6CCheatFv
   - DrivebyCheat__6CCheatFv
   - DuskCheat__6CCheatFv
@@ -5650,6 +5669,13 @@ main:
     '@10565': 0x0064AA10
     '@10566': 0x0064AA20
     '@10567': 0x00668E28
+    '@10589': 0x0064AA30
+    '@10593': 0x0064AA58
+    '@10594': 0x00668E30
+    '@10595': 0x0064AA68
+    '@10596': 0x0064AA78
+    '@10597': 0x0064AA88
+    '@10598': 0x0064AA98
     '@10643': 0x00663A44
 - src: src/Game/Control/darkel.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -5706,25 +5732,30 @@ main:
   - SetEntryExitFlagWithIndex__17CEntryExitManagerFiUib
   - SetEntryExitFlag__17CEntryExitManagerFPCcUib
   - ShutdownForRestart__17CEntryExitManagerFv
+  - TransitionFinished__10CEntryExitFP4CPed
+  - TransitionStarted__10CEntryExitFP4CPed
   - WarpGangWithPlayer__10CEntryExitFP4CPed
   - WeAreInInteriorTransition__17CEntryExitManagerFv
   - __ct__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FiPCc
   constants:
     '@14239': 0x00626080
-    '@16124': 0x00626090
-    '@16128': 0x006260B0
-    '@16132': 0x006260D0
-    '@16136': 0x006260F0
-    '@16140': 0x00626110
-    '@16142': 0x006680D0
-    '@16143': 0x006680D8
-    '@16144': 0x006680E0
-    '@16145': 0x006680E8
-    '@16146': 0x006680F0
-    '@16167': 0x006680F8
-    '@16168': 0x00668100
-    '@16169': 0x00668108
-    '@16170': 0x00668110
+    '@16125': 0x00626090
+    '@16129': 0x006260B0
+    '@16133': 0x006260D0
+    '@16137': 0x006260F0
+    '@16141': 0x00626110
+    '@16143': 0x006680D0
+    '@16144': 0x006680D8
+    '@16145': 0x006680E0
+    '@16146': 0x006680E8
+    '@16147': 0x006680F0
+    '@16168': 0x006680F8
+    '@16169': 0x00668100
+    '@16170': 0x00668108
+    '@16171': 0x00668110
+    fBehind$15536: 0x006680C0
+    fInfront$15535: 0x006680C8
+    fUp$15534: 0x006680C4
 - src: src/Game/Control/garages.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6065,6 +6096,7 @@ main:
 - src: src/Game/FrontEnd/Radar.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
+  - AddBlipToLegendList__6CRadarFUci
   - CalculateBlipAlpha__6CRadarFf
   - CalculateCachedSinCos__6CRadarFv
   - ChangeBlipDisplay__6CRadarFi12eBlipDisplay
@@ -6076,6 +6108,7 @@ main:
   - DrawAreaOnRadar__6CRadarFRC5CRectRC5CRGBAb
   - DrawLegend__6CRadarFiii
   - DrawRadarMap__6CRadarFv
+  - DrawRadarMask__6CRadarFv
   - DrawRadarSectionMap__6CRadarFii5CRect
   - DrawRadarSection__6CRadarFii
   - DrawRadarSprite__6CRadarFUsffUc
@@ -6104,86 +6137,86 @@ main:
   - TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
   - TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
   constants:
-    '@10922': 0x00666690
-    '@10945': 0x005FAD50
-    '@6014': 0x0066648C
-    '@6305': 0x00666490
-    '@6306': 0x00666498
-    '@6307': 0x006664A0
-    '@6308': 0x006664A8
-    '@6309': 0x006664B0
-    '@6310': 0x006664B8
-    '@6311': 0x006664C0
-    '@6312': 0x006664C8
-    '@6313': 0x006664D0
-    '@6314': 0x006664D8
-    '@6315': 0x006664E0
-    '@6316': 0x006664E8
-    '@6317': 0x006664F0
-    '@6318': 0x006664F8
-    '@6319': 0x00666500
-    '@6320': 0x00666508
-    '@6321': 0x00666510
-    '@6322': 0x00666518
-    '@6323': 0x00666520
-    '@6324': 0x00666528
-    '@6325': 0x00666530
-    '@6326': 0x00666538
-    '@6327': 0x00666540
-    '@6328': 0x00666548
-    '@6329': 0x00666550
-    '@6330': 0x00666558
-    '@6331': 0x00666560
-    '@6332': 0x00666568
-    '@6333': 0x00666570
-    '@6334': 0x00666578
-    '@6335': 0x00666580
-    '@6336': 0x00666588
-    '@6337': 0x00666590
-    '@6338': 0x00666598
-    '@6339': 0x006665A0
-    '@6340': 0x006665A8
-    '@6341': 0x006665B0
-    '@6342': 0x006665B8
-    '@6343': 0x006665C0
-    '@6344': 0x006665C8
-    '@6345': 0x006665D0
-    '@6346': 0x006665D8
-    '@6347': 0x006665E0
-    '@6348': 0x006665E8
-    '@6349': 0x006665F0
-    '@6350': 0x006665F8
-    '@6351': 0x00666600
-    '@6352': 0x00666608
-    '@6353': 0x00666610
-    '@6354': 0x00666618
-    '@6355': 0x00666620
-    '@6356': 0x00666628
-    '@6357': 0x00666630
-    '@6358': 0x00666638
-    '@6359': 0x00666640
-    '@6360': 0x00666648
-    '@6361': 0x00666650
-    '@6362': 0x00666658
-    '@6363': 0x00666660
-    '@6364': 0x00666668
-    '@6365': 0x00666670
-    '@6366': 0x00666678
-    '@6367': 0x00666680
-    '@6368': 0x00666688
-    '@6369': 0x0064D150
-    '@7892': 0x00663C34
-    LastFlash$6122: 0x0066BA88
-    LastFlash$7910: 0x0066BA90
-    ToDisplayPlayer$7911: 0x00666698
-    WhichToDisplay$6123: 0x0066BA8C
+    '@11030': 0x00666690
+    '@11053': 0x005FAD50
+    '@5928': 0x0066648C
+    '@6219': 0x00666490
+    '@6220': 0x00666498
+    '@6221': 0x006664A0
+    '@6222': 0x006664A8
+    '@6223': 0x006664B0
+    '@6224': 0x006664B8
+    '@6225': 0x006664C0
+    '@6226': 0x006664C8
+    '@6227': 0x006664D0
+    '@6228': 0x006664D8
+    '@6229': 0x006664E0
+    '@6230': 0x006664E8
+    '@6231': 0x006664F0
+    '@6232': 0x006664F8
+    '@6233': 0x00666500
+    '@6234': 0x00666508
+    '@6235': 0x00666510
+    '@6236': 0x00666518
+    '@6237': 0x00666520
+    '@6238': 0x00666528
+    '@6239': 0x00666530
+    '@6240': 0x00666538
+    '@6241': 0x00666540
+    '@6242': 0x00666548
+    '@6243': 0x00666550
+    '@6244': 0x00666558
+    '@6245': 0x00666560
+    '@6246': 0x00666568
+    '@6247': 0x00666570
+    '@6248': 0x00666578
+    '@6249': 0x00666580
+    '@6250': 0x00666588
+    '@6251': 0x00666590
+    '@6252': 0x00666598
+    '@6253': 0x006665A0
+    '@6254': 0x006665A8
+    '@6255': 0x006665B0
+    '@6256': 0x006665B8
+    '@6257': 0x006665C0
+    '@6258': 0x006665C8
+    '@6259': 0x006665D0
+    '@6260': 0x006665D8
+    '@6261': 0x006665E0
+    '@6262': 0x006665E8
+    '@6263': 0x006665F0
+    '@6264': 0x006665F8
+    '@6265': 0x00666600
+    '@6266': 0x00666608
+    '@6267': 0x00666610
+    '@6268': 0x00666618
+    '@6269': 0x00666620
+    '@6270': 0x00666628
+    '@6271': 0x00666630
+    '@6272': 0x00666638
+    '@6273': 0x00666640
+    '@6274': 0x00666648
+    '@6275': 0x00666650
+    '@6276': 0x00666658
+    '@6277': 0x00666660
+    '@6278': 0x00666668
+    '@6279': 0x00666670
+    '@6280': 0x00666678
+    '@6281': 0x00666680
+    '@6282': 0x00666688
+    '@6283': 0x0064D150
+    '@8000': 0x00663C34
+    LastFlash$6036: 0x0066BA88
+    LastFlash$8018: 0x0066BA90
+    ToDisplayPlayer$8019: 0x00666698
+    WhichToDisplay$6037: 0x0066BA8C
     gTransformCos: 0x0066BA64
     gTransformHeading: 0x0066BA5C
     gTransformSin: 0x0066BA60
   shared:
-    '@5863': 0x006637E0
-    '@6529': 0x00663C74
-    '@7961': 0x00663BA8
+    '@6587': 0x006637E0
+    '@6637': 0x00663C74
+    '@8069': 0x00663BA8
 - src: src/Game/FrontEnd/hud.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6200,6 +6233,7 @@ main:
   - DrawSubtitles__4CHudFv
   - DrawSuccessFailedMessage__4CHudFv
   - DrawVehicleName__4CHudFv
+  - DrawVitalStats__4CHudFv
   - DrawWanted__4CHudFv
   - DrawWeaponAmmo__4CHudFP4CPediif
   - DrawWeaponIcon__4CHudFP4CPediif
@@ -6223,53 +6257,53 @@ main:
   - drawTripSkipText__Fv
   - nullsub_344__Fv
   constants:
-    '@10051': 0x00663D18
-    '@10052': 0x00663D1C
-    '@10053': 0x00663D20
-    '@10230': 0x00663D68
-    '@10231': 0x00663774
-    '@10232': 0x00663CC4
-    '@10234': 0x005FEA70
-    '@10235': 0x00666EC0
-    '@10236': 0x00666EC8
-    '@10237': 0x00666ED0
-    '@10412': 0x00663D58
-    '@10413': 0x00663D5C
-    '@10414': 0x00663D60
-    '@10415': 0x00663D64
-    '@10495': 0x00663D80
-    '@10496': 0x00663D84
-    '@10497': 0x00663D88
-    '@10499': 0x00663D74
-    '@10540': 0x00663D8C
-    '@10677': 0x00663D6C
-    '@10678': 0x00663D70
-    '@10679': 0x00663D78
-    '@10680': 0x00663D7C
-    '@10724': 0x00663DA8
-    '@10725': 0x00663DAC
-    '@10843': 0x00666E30
-    '@10844': 0x00663CEC
-    '@10845': 0x00663CF0
-    '@10949': 0x00663D04
-    '@10950': 0x00663D00
-    '@10951': 0x00663D08
-    '@10953': 0x00663D10
-    '@10954': 0x00663D0C
-    '@11650': 0x00663CC8
-    '@11651': 0x005FEA60
-    '@11652': 0x00663CCC
-    '@11653': 0x00663CD0
-    '@11654': 0x00663CD4
-    '@11655': 0x00663CD8
-    '@11656': 0x00663CDC
-    '@11657': 0x00663CE0
-    '@11658': 0x00663CE4
-    '@11659': 0x00666E50
-    '@11660': 0x00666E58
-    '@11661': 0x00663CE8
-    '@11662': 0x00663CF4
-    '@11663': 0x00663CFC
+    '@10049': 0x00663D18
+    '@10050': 0x00663D1C
+    '@10051': 0x00663D20
+    '@10228': 0x00663D68
+    '@10229': 0x00663774
+    '@10230': 0x00663CC4
+    '@10232': 0x005FEA70
+    '@10233': 0x00666EC0
+    '@10234': 0x00666EC8
+    '@10235': 0x00666ED0
+    '@10410': 0x00663D58
+    '@10411': 0x00663D5C
+    '@10412': 0x00663D60
+    '@10413': 0x00663D64
+    '@10493': 0x00663D80
+    '@10494': 0x00663D84
+    '@10495': 0x00663D88
+    '@10497': 0x00663D74
+    '@10538': 0x00663D8C
+    '@10675': 0x00663D6C
+    '@10676': 0x00663D70
+    '@10677': 0x00663D78
+    '@10678': 0x00663D7C
+    '@10722': 0x00663DA8
+    '@10723': 0x00663DAC
+    '@10841': 0x00666E30
+    '@10842': 0x00663CEC
+    '@10843': 0x00663CF0
+    '@10947': 0x00663D04
+    '@10948': 0x00663D00
+    '@10949': 0x00663D08
+    '@10951': 0x00663D10
+    '@10952': 0x00663D0C
+    '@11648': 0x00663CC8
+    '@11649': 0x005FEA60
+    '@11650': 0x00663CCC
+    '@11651': 0x00663CD0
+    '@11652': 0x00663CD4
+    '@11653': 0x00663CD8
+    '@11654': 0x00663CDC
+    '@11655': 0x00663CE0
+    '@11656': 0x00663CE4
+    '@11657': 0x00666E50
+    '@11658': 0x00666E58
+    '@11659': 0x00663CE8
+    '@11660': 0x00663CF4
+    '@11661': 0x00663CFC
     '@8497': 0x00666E20
     '@8711': 0x00666E24
     '@8712': 0x00666E28
@@ -6277,31 +6311,47 @@ main:
     '@9135': 0x00666E40
     '@9136': 0x00666E48
     '@9138': 0x00663CF8
-    '@9433': 0x00663D3C
-    '@9434': 0x00663D40
-    '@9435': 0x00663D44
-    '@9436': 0x00663D48
-    '@9437': 0x00663D50
-    '@9438': 0x00666EB8
-    '@9809': 0x00663B84
-    '@9810': 0x00663DA4
-    '@9889': 0x00663D14
-    AreWeInCutScene$10380: 0x0066BDE8
-    LastFlashTime$9350: 0x0066BDE4
-    bShowHigh$9351: 0x00666EB0
-    complete_y_position$10423: 0x00666ED4
-    wait_frame$10853: 0x0066BDE0
-    wasted_y_position$10509: 0x00666ED8
+    '@9328': 0x00663D24
+    '@9329': 0x00663D28
+    '@9330': 0x00666E60
+    '@9331': 0x00663D2C
+    '@9332': 0x00666E68
+    '@9335': 0x00666E70
+    '@9336': 0x00666E78
+    '@9337': 0x00666E80
+    '@9339': 0x00666E88
+    '@9340': 0x00666E90
+    '@9341': 0x00666E98
+    '@9342': 0x00666EA0
+    '@9344': 0x00666EA8
+    '@9431': 0x00663D3C
+    '@9432': 0x00663D40
+    '@9433': 0x00663D44
+    '@9434': 0x00663D48
+    '@9435': 0x00663D50
+    '@9436': 0x00666EB8
+    '@9807': 0x00663B84
+    '@9808': 0x00663DA4
+    '@9887': 0x00663D14
+    AreWeInCutScene$10378: 0x0066BDE8
+    LastFlashTime$9348: 0x0066BDE4
+    bShowHigh$9349: 0x00666EB0
+    complete_y_position$10421: 0x00666ED4
+    wait_frame$10851: 0x0066BDE0
+    wasted_y_position$10507: 0x00666ED8
   shared:
-    '@10233': 0x00663360
-    '@10498': 0x00663B88
-    '@10538': 0x00663A70
-    '@10539': 0x00663580
-    '@10952': 0x00663308
+    '@10231': 0x00663360
+    '@10496': 0x00663B88
+    '@10536': 0x00663A70
+    '@10537': 0x00663580
+    '@10950': 0x00663308
     '@9137': 0x00663848
-    '@9345': 0x00663B8C
-    '@9671': 0x00663C34
-    '@9672': 0x006637E0
+    '@9333': 0x006634A4
+    '@9334': 0x00663978
+    '@9338': 0x00663BD0
+    '@9343': 0x00663B8C
+    '@9669': 0x00663C34
+    '@9670': 0x006637E0
   copies:
     drawTripSkipText__Fv:
       '@9138': 0x00663D4C
@@ -8557,6 +8607,7 @@ main:
   - GetCarToGoToCoorsStraightLine__6CCarAIFP8CVehicleP7CVectorib
   - GetCarToGoToCoors__6CCarAIFP8CVehicleP7CVectorib
   - GetCarToParkAtCoors__6CCarAIFP8CVehicleP7CVector
+  - MakeWayForCarWithSiren__6CCarAIFP8CVehicle
   - MellowOutChaseSpeedBoat__6CCarAIFP8CVehicle
   - MellowOutChaseSpeed__6CCarAIFP8CVehicle
   - TellCarToFollowOtherCar__6CCarAIFP8CVehicleP8CVehiclef
@@ -8616,15 +8667,29 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
 - src: src/Game/Text/text.cpp
   matched:
+  - BinarySearch__9CKeyArrayFUiP9CKeyEntryss
   - GetNameOfLoadedMissionText__5CTextFPc
   - Get__5CTextFPCc
   - GxtCharToAsciiForSaveLoad__FPc
+  - Load__5CTextFUc
   - TextCopy__FPcPCc
   - Unload__5CTextFUc
   constants:
-    '@2361': 0x0066506C
-    '@2362': 0x00665070
-    aStr$1726: 0x006A0200
+    '@1911': 0x00664FF0
+    '@1912': 0x005F8CA8
+    '@1913': 0x005F8CB8
+    '@1914': 0x005F8CC8
+    '@1915': 0x005F8CD8
+    '@1916': 0x005F8CE8
+    '@1917': 0x00664FF8
+    '@1918': 0x00665000
+    '@1919': 0x00665008
+    '@1920': 0x00665010
+    '@1921': 0x00665018
+    '@1922': 0x00665020
+    '@2362': 0x0066506C
+    '@2363': 0x00665070
+    aStr$1728: 0x006A0200
 - src: src/Game/Vehicles/QuadBike.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -8666,6 +8731,7 @@ main:
   matched:
   - AddBullet__11CBulletInfoFP7CEntity11eWeaponType7CVector7CVector
   - Initialise__11CBulletInfoFv
+  - Update__11CBulletInfoFv
   constants:
     gaBulletInfo: 0x006862E0
 - src: src/Game/Weapons/Explosion.cpp
@@ -8968,6 +9034,7 @@ main:
   - SetPlayerWantedLevelForForbiddenTerritories__10CGameLogicFb
   - SetUpSkip__10CGameLogicF7CVectorfbP8CVehicleb
   - SkipCanBeActivated__10CGameLogicFv
+  - SortOutStreamingAndMemory__10CGameLogicFRC7CVectorf
   - StopPlayerMovingFromDirection__10CGameLogicFi7CVector
   - StorePedsWeapons__10CGameLogicFP4CPed
   - __ct__7CWeaponFv
@@ -9346,6 +9413,7 @@ main:
   - CalculateMapLimits__12CMenuManagerFPfPfPfPf
   - DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc
   - HasLanguageChanged__12CMenuManagerFv
+  - MessageScreen__12CMenuManagerFPCcbb
   - ProcessStreaming__12CMenuManagerFUc
   - SetFrontEndRenderStates__12CMenuManagerFv
   shared:
@@ -9532,3 +9600,9 @@ main:
   matched:
   - ComputeTaskCategory__15CTaskCategoriesFPC5CTask
   - IsFollowPedTask__15CTaskCategoriesFPC5CTaskRbRb
+- src: src/Game/Control/curves.cpp
+  matched:
+  - CalcSpeedScaleFactor__7CCurvesFRC7CVectorRC7CVectorffff
+- src: src/Game/Renderer/rubbish.cpp
+  matched:
+  - SetVisibility__8CRubbishFb

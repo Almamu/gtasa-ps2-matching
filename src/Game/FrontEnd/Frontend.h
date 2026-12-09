@@ -564,7 +564,9 @@ public:
     // declared only: libGTASA's DWARF (Frontend.h:319) and Android's Frontend.h:265
     void ChangeLanguage(int8 newLang);
     void ProcessStreaming(bool8 bLoadAllModels);
-    void SmallMessageScreen(const char *pMsg);
+    // the PS2's takes two more flags (MessageScreen passes false, false: 0x23EB2C); the second renders the font buffer
+    // first when m_field5c is set (0x23EB10)
+    void SmallMessageScreen(const char *pMsg, bool bFlag2 = false, bool bRenderFontBuffer = false);
     // libGTASA DWARF: Frontend.cpp:1711 (was PrintRadioIcons, the label's name)
     void PrintRadioStationList();
     void PrintStats();

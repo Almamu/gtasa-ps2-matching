@@ -3388,14 +3388,21 @@ void CMenuManager::DrawWindowedText(float x, float y, float width, char *Header,
     }
 }
 
+// The PS2's (0x23E960): nothing on screen 6 in the options menu; the frame begun and ended with DoRWStuffStartOfFrame
+// and DoRWStuffEndOfFrame (black when clearing) instead of the camera's update and the first DrawRect
 void CMenuManager::MessageScreen(const char *pMsg, bool bClearScreen, bool bLoadingScreen)
 {
+    if (CurrentScreen == SCR_NEWGAME && InOptionsMenu)
+        return;
     if (!bLoadingScreen)
     {
-        if (!RsCameraBeginUpdate(Scene.camera))
-            return;
         if (bClearScreen)
-            CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        {
+            if (!DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255))
+                return;
+        }
+        else if (!DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0))
+            return;
     }
     CSprite2d::SetRecipNearClip();
     CSprite2d::InitPerFrame();
@@ -3405,8 +3412,10 @@ void CMenuManager::MessageScreen(const char *pMsg, bool bClearScreen, bool bLoad
     CRGBA ScreenColor(255, 255, 255, 255);
     if (bClearScreen)
         CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
-    SmallMessageScreen(pMsg);
+    SmallMessageScreen(pMsg, false, false);
     RenderFontBuffer();
+    if (!bLoadingScreen)
+        DoRWStuffEndOfFrame();
 }
 
 // SCALE_HUD_X: libGTASA has the conversion, divide and multiply of each `10.0f` margin in
@@ -3417,7 +3426,7 @@ CMenuManager::~CMenuManager()
     UnloadTextures();
 }
 
-void CMenuManager::SmallMessageScreen(const char *pMsg)
+void CMenuManager::SmallMessageScreen(const char *pMsg, bool bFlag2, bool bRenderFontBuffer)
 {
     CFont::SetBackground(false, false);
     CFont::SetProportional(true);

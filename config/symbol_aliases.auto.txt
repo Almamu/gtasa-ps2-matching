@@ -45,7 +45,6 @@ ImGonnaUseStreamingMemory__10CStreamingFv = 0x002CD460;
 LoadInitialVehicles__10CStreamingFv = 0x002CD460;
 RemoveModelsNotVisibleFromCullzoneInSectorList__10CStreamingFR8CPtrList = 0x002CD460;
 RemoveModelsNotVisibleFromCullzone__10CStreamingFv = 0x002CD460;
-RemoveUnusedModelsInLoadedList__10CStreamingFv = 0x002CD460;
 UpdateMemoryUsed__10CStreamingFv = 0x002CD460;
 IsThisCarBeingCarriedByAnyCrane__7CCranesFP8CVehicle = 0x002D1340;
 Init__12CPlaneBannerFv = 0x002E0E80;

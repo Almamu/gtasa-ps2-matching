@@ -140,7 +140,7 @@ glabel func_00139E50
     /* 3A1C8 0013A048 1C01A427 */  addiu      $a0, $sp, 0x11C
     /* 3A1CC 0013A04C 8000A527 */  addiu      $a1, $sp, 0x80
     /* 3A1D0 0013A050 0001A727 */  addiu      $a3, $sp, 0x100
-    /* 3A1D4 0013A054 ACF8040C */  jal        func_0013E2B0
+    /* 3A1D4 0013A054 ACF8040C */  jal        CheckForShootingVehicleOccupant__7CWeaponFPP7CEntityP9CColPoint11eWeaponTypeRC7CVectorRC7CVector
     /* 3A1D8 0013A058 1001A827 */   addiu     $t0, $sp, 0x110
   .L0013A05C:
     /* 3A1DC 0013A05C 7000013C */  lui        $at, %hi(D_006FE689)

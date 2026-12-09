@@ -129,12 +129,12 @@ glabel func_00246C90
     /* 146FCC 00246E4C 42100146 */  mul.s      $f1, $f2, $f1
     /* 146FD0 00246E50 C0180146 */  add.s      $f3, $f3, $f1
     /* 146FD4 00246E54 01001546 */  sub.s      $f0, $f0, $f21
-    /* 146FD8 00246E58 5CF60C0C */  jal        func_0033D970
+    /* 146FD8 00246E58 5CF60C0C */  jal        RwCameraEndUpdate
     /* 146FDC 00246E5C 021D0046 */   mul.s     $f20, $f3, $f0
     /* 146FE0 00246E60 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146FE4 00246E64 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 146FE8 00246E68 00AB1446 */   add.s     $f12, $f21, $f20
-    /* 146FEC 00246E6C 54F60C0C */  jal        func_0033D950
+    /* 146FEC 00246E6C 54F60C0C */  jal        RwCameraBeginUpdate
     /* 146FF0 00246E70 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146FF4 00246E74 846E040C */  jal        UpdateStaticShadows__8CShadowsFv
     /* 146FF8 00246E78 00000000 */   nop
@@ -142,12 +142,12 @@ glabel func_00246C90
     /* 147000 00246E80 00000000 */   nop
     /* 147004 00246E84 6058040C */  jal        func_00116180
     /* 147008 00246E88 00000000 */   nop
-    /* 14700C 00246E8C 5CF60C0C */  jal        func_0033D970
+    /* 14700C 00246E8C 5CF60C0C */  jal        RwCameraEndUpdate
     /* 147010 00246E90 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 147014 00246E94 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 147018 00246E98 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 14701C 00246E9C 06AB0046 */   mov.s     $f12, $f21
-    /* 147020 00246EA0 54F60C0C */  jal        func_0033D950
+    /* 147020 00246EA0 54F60C0C */  jal        RwCameraBeginUpdate
     /* 147024 00246EA4 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
   .L00246EA8:
     /* 147028 00246EA8 8500043C */  lui        $a0, %hi(g_breakMan)

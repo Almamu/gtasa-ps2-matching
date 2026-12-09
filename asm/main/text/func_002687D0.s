@@ -43,7 +43,7 @@ glabel func_002687D0
     /* 1689C4 00268844 01000624 */   addiu     $a2, $zero, 0x1
     /* 1689C8 00268848 0000448E */  lw         $a0, 0x0($s2)
     /* 1689CC 0026884C 01006530 */  andi       $a1, $v1, 0x1
-    /* 1689D0 00268850 8CB3090C */  jal        func_0026CE30
+    /* 1689D0 00268850 8CB3090C */  jal        GetRadarTraceColour__6CRadarFUiUcUc
     /* 1689D4 00268854 2D300000 */   daddu     $a2, $zero, $zero
     /* 1689D8 00268858 0C000010 */  b          .L0026888C
     /* 1689DC 0026885C 2D884000 */   daddu     $s1, $v0, $zero
@@ -51,13 +51,13 @@ glabel func_002687D0
     /* 1689E0 00268860 06004614 */  bne        $v0, $a2, .L0026887C
     /* 1689E4 00268864 01006530 */   andi      $a1, $v1, 0x1
     /* 1689E8 00268868 01006530 */  andi       $a1, $v1, 0x1
-    /* 1689EC 0026886C 8CB3090C */  jal        func_0026CE30
+    /* 1689EC 0026886C 8CB3090C */  jal        GetRadarTraceColour__6CRadarFUiUcUc
     /* 1689F0 00268870 07000424 */   addiu     $a0, $zero, 0x7
     /* 1689F4 00268874 05000010 */  b          .L0026888C
     /* 1689F8 00268878 2D884000 */   daddu     $s1, $v0, $zero
   .L0026887C:
     /* 1689FC 0026887C 07000424 */  addiu      $a0, $zero, 0x7
-    /* 168A00 00268880 8CB3090C */  jal        func_0026CE30
+    /* 168A00 00268880 8CB3090C */  jal        GetRadarTraceColour__6CRadarFUiUcUc
     /* 168A04 00268884 2D300000 */   daddu     $a2, $zero, $zero
     /* 168A08 00268888 2D884000 */  daddu      $s1, $v0, $zero
   .L0026888C:

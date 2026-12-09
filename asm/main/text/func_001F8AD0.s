@@ -184,7 +184,7 @@ glabel func_001F8AD0
     /* F8EEC 001F8D6C 2D880000 */  daddu      $s1, $zero, $zero
   .L001F8D70:
     /* F8EF0 001F8D70 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
-    /* F8EF4 001F8D74 6C03090C */  jal        func_00240DB0
+    /* F8EF4 001F8D74 6C03090C */  jal        CheckMissionPackValidMenu__12CMenuManagerFv
     /* F8EF8 001F8D78 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* F8EFC 001F8D7C 22004010 */  beqz       $v0, .L001F8E08
     /* F8F00 001F8D80 2D200000 */   daddu     $a0, $zero, $zero

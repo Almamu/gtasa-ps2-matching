@@ -478,6 +478,7 @@ void CScriptsForBrains::StartOrRequestNewStreamedScriptBrain(UInt8 ScriptBrainIn
     }
 }
 
+#pragma auto_inline off
 void CScriptsForBrains::StartNewStreamedScriptBrain(UInt8 ScriptBrainIndex, CEntity *pEntity,
                                                     Bool8 bPedCreatedAtAttractor)
 {
@@ -508,6 +509,7 @@ void CScriptsForBrains::StartNewStreamedScriptBrain(UInt8 ScriptBrainIndex, CEnt
 
 // Equivalent: the original encodes cmp cl, bl as 38 d9 and or ax, 0xffff as 66 83 c8 ff, where cl emits 3a cb and 66 0d ff ff: bytes
 // the copy protection rewrote (docs/symptoms/*the-protected-code-was-rewritten*), and otherwise the same
+#pragma auto_inline on
 Int16 CScriptsForBrains::GetIndexOfScriptBrainWithThisName(const Char *pScriptName, const Int8 BrainType)
 {
     UInt16 loop;

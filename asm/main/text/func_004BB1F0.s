@@ -427,7 +427,7 @@ glabel func_004BB1F0
     /* 3BB970 004BB7F0 1814848F */  lw         $a0, %gp_rel(mp_Active__17CEntryExitManager)($gp)
     /* 3BB974 004BB7F4 08008010 */  beqz       $a0, .L004BB818
     /* 3BB978 004BB7F8 2DA04000 */   daddu     $s4, $v0, $zero
-    /* 3BB97C 004BB7FC 20F3120C */  jal        func_004BCC80
+    /* 3BB97C 004BB7FC 20F3120C */  jal        TransitionFinished__10CEntryExitFP4CPed
     /* 3BB980 004BB800 2D288002 */   daddu     $a1, $s4, $zero
     /* 3BB984 004BB804 58004010 */  beqz       $v0, .L004BB968
     /* 3BB988 004BB808 00000000 */   nop
@@ -503,7 +503,7 @@ glabel func_004BB1F0
     /* 3BBA80 004BB900 09000016 */  bnez       $s0, .L004BB928
     /* 3BBA84 004BB904 01001164 */   daddiu    $s1, $zero, 0x1
     /* 3BBA88 004BB908 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3BBA8C 004BB90C 98F1120C */  jal        func_004BC660
+    /* 3BBA8C 004BB90C 98F1120C */  jal        TransitionStarted__10CEntryExitFP4CPed
     /* 3BBA90 004BB910 2D288002 */   daddu     $a1, $s4, $zero
     /* 3BBA94 004BB914 04004010 */  beqz       $v0, .L004BB928
     /* 3BBA98 004BB918 00000000 */   nop

@@ -1678,7 +1678,7 @@ glabel func_0021C780
     /* 11E1AC 0021E02C 03030146 */  div.s      $f12, $f0, $f1
     /* 11E1B0 0021E030 00000000 */  nop
     /* 11E1B4 0021E034 00000000 */  nop
-    /* 11E1B8 0021E038 3EF70C0C */  jal        func_0033DCF8
+    /* 11E1B8 0021E038 3EF70C0C */  jal        RwCameraSetFarClipPlane
     /* 11E1BC 0021E03C 00000000 */   nop
     /* 11E1C0 0021E040 5409228E */  lw         $v0, 0x954($s1)
     /* 11E1C4 0021E044 01000324 */  addiu      $v1, $zero, 0x1

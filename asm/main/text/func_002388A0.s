@@ -232,7 +232,7 @@ glabel func_002388A0
     /* 138D60 00238BE0 2D204002 */  daddu      $a0, $s2, $zero
     /* 138D64 00238BE4 E8A78527 */  addiu      $a1, $gp, %gp_rel(D_006659D8)
     /* 138D68 00238BE8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 138D6C 00238BEC B4FA080C */  jal        func_0023EAD0
+    /* 138D6C 00238BEC B4FA080C */  jal        SmallMessageScreen__12CMenuManagerFPCcbb
     /* 138D70 00238BF0 2D380000 */   daddu     $a3, $zero, $zero
     /* 138D74 00238BF4 01000224 */  addiu      $v0, $zero, 0x1
     /* 138D78 00238BF8 1F010010 */  b          .L00239078

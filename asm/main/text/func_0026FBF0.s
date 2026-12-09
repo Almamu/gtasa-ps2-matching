@@ -231,14 +231,14 @@ glabel func_0026FBF0
     /* 1700A0 0026FF20 4BFF4014 */  bnez       $v0, .L0026FC50
     /* 1700A4 0026FF24 00000000 */   nop
     /* 1700A8 0026FF28 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 1700AC 0026FF2C 5CF60C0C */  jal        func_0033D970
+    /* 1700AC 0026FF2C 5CF60C0C */  jal        RwCameraEndUpdate
     /* 1700B0 0026FF30 900094C4 */   lwc1      $f20, 0x90($a0)
     /* 1700B4 0026FF34 0C12828F */  lw         $v0, %gp_rel(D_0066C3FC)($gp)
     /* 1700B8 0026FF38 C0B480C7 */  lwc1       $f0, %gp_rel(D_006666B0)($gp)
     /* 1700BC 0026FF3C 900041C4 */  lwc1       $f1, 0x90($v0)
     /* 1700C0 0026FF40 00080046 */  add.s      $f0, $f1, $f0
     /* 1700C4 0026FF44 900040E4 */  swc1       $f0, 0x90($v0)
-    /* 1700C8 0026FF48 54F60C0C */  jal        func_0033D950
+    /* 1700C8 0026FF48 54F60C0C */  jal        RwCameraBeginUpdate
     /* 1700CC 0026FF4C 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 1700D0 0026FF50 09000010 */  b          .L0026FF78
     /* 1700D4 0026FF54 2D800000 */   daddu     $s0, $zero, $zero
@@ -256,11 +256,11 @@ glabel func_0026FBF0
     /* 1700FC 0026FF7C 2A100202 */  slt        $v0, $s0, $v0
     /* 170100 0026FF80 F5FF4014 */  bnez       $v0, .L0026FF58
     /* 170104 0026FF84 00000000 */   nop
-    /* 170108 0026FF88 5CF60C0C */  jal        func_0033D970
+    /* 170108 0026FF88 5CF60C0C */  jal        RwCameraEndUpdate
     /* 17010C 0026FF8C 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 170110 0026FF90 0C12828F */  lw         $v0, %gp_rel(D_0066C3FC)($gp)
     /* 170114 0026FF94 900054E4 */  swc1       $f20, 0x90($v0)
-    /* 170118 0026FF98 54F60C0C */  jal        func_0033D950
+    /* 170118 0026FF98 54F60C0C */  jal        RwCameraBeginUpdate
     /* 17011C 0026FF9C 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 170120 0026FFA0 4000BFDF */  ld         $ra, 0x40($sp)
     /* 170124 0026FFA4 0000B4C7 */  lwc1       $f20, 0x0($sp)

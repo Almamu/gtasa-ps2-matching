@@ -1905,6 +1905,7 @@ void CPickups::PictureTaken()
         {
             CGarages::TriggerMessage("SN_ONE", CStats::GetStatValue(SNAPSHOTS_TAKEN), 5000, CStats::GetStatValue(TOTAL_SNAPSHOTS));
         }
+        return;  // the PS2 branches to the epilogue here (0x2E06C8)
     }
 }
 

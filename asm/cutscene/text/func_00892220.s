@@ -107,7 +107,7 @@ glabel func_00892220
     /* 4A00 00892380 4C00A527 */  addiu      $a1, $sp, 0x4C
     /* 4A04 00892384 64F60C0C */  jal        RwCameraClear
     /* 4A08 00892388 03000624 */   addiu     $a2, $zero, 0x3
-    /* 4A0C 0089238C 54F60C0C */  jal        func_0033D950
+    /* 4A0C 0089238C 54F60C0C */  jal        RwCameraBeginUpdate
     /* 4A10 00892390 0000048E */   lw        $a0, 0x0($s0)
     /* 4A14 00892394 16004010 */  beqz       $v0, .L008923F0
     /* 4A18 00892398 2D202002 */   daddu     $a0, $s1, $zero
@@ -124,7 +124,7 @@ glabel func_00892220
     /* 4A44 008923C4 72E40D0C */  jal        RpClumpForAllAtomics
     /* 4A48 008923C8 080042AE */   sw        $v0, 0x8($s2)
     /* 4A4C 008923CC 080051AE */  sw         $s1, 0x8($s2)
-    /* 4A50 008923D0 5CF60C0C */  jal        func_0033D970
+    /* 4A50 008923D0 5CF60C0C */  jal        RwCameraEndUpdate
     /* 4A54 008923D4 0000048E */   lw        $a0, 0x0($s0)
     /* 4A58 008923D8 05000010 */  b          .L008923F0
     /* 4A5C 008923DC 00000000 */   nop

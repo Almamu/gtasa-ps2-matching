@@ -621,6 +621,10 @@ extern RwCamera *RwCameraCreate(void);
 extern RwBool RwCameraDestroy(RwCamera *camera);
 extern RwCamera *RwCameraClear(RwCamera *camera, RwRGBA *colour, RwInt32 clearMode);
 extern RwCamera *RwCameraShowRaster(RwCamera *camera, void *pDev, RwUInt32 flags);
+/* the function forms of the update macros: the PS2's game code calls them (0x33D950, 0x33D970) where it isn't given
+   the macros' direct calls through the camera; written (RwCameraBeginUpdate)(c) there */
+extern RwCamera *(RwCameraBeginUpdate)(RwCamera *camera);
+extern RwCamera *(RwCameraEndUpdate)(RwCamera *camera);
 extern RwCamera *RwCameraSetNearClipPlane(RwCamera *camera, RwReal nearClip);
 extern RwCamera *RwCameraSetFarClipPlane(RwCamera *camera, RwReal farClip);
 extern RwCamera *RwCameraSetViewWindow(RwCamera *camera, const RwV2d *viewWindow);

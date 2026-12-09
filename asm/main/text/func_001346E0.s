@@ -1134,7 +1134,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 358F0 00135770 9C04A427 */  addiu      $a0, $sp, 0x49C
     /* 358F4 00135774 E001A527 */  addiu      $a1, $sp, 0x1E0
     /* 358F8 00135778 3004A727 */  addiu      $a3, $sp, 0x430
-    /* 358FC 0013577C ACF8040C */  jal        func_0013E2B0
+    /* 358FC 0013577C ACF8040C */  jal        CheckForShootingVehicleOccupant__7CWeaponFPP7CEntityP9CColPoint11eWeaponTypeRC7CVectorRC7CVector
     /* 35900 00135780 9004A827 */   addiu     $t0, $sp, 0x490
     /* 35904 00135784 37010010 */  b          .L00135C64
     /* 35908 00135788 00000000 */   nop

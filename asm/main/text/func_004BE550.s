@@ -19,8 +19,8 @@ glabel func_004BE550
     /* 3BE6E8 004BE568 2D804000 */   daddu     $s0, $v0, $zero
     /* 3BE6EC 004BE56C ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 3BE6F0 004BE570 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3BE6F4 004BE574 6600023C */  lui        $v0, %hi(D_00662310)
-    /* 3BE6F8 004BE578 10234224 */  addiu      $v0, $v0, %lo(D_00662310)
+    /* 3BE6F4 004BE574 6600023C */  lui        $v0, %hi(__vt__26CTaskSimpleUninterruptable)
+    /* 3BE6F8 004BE578 10234224 */  addiu      $v0, $v0, %lo(__vt__26CTaskSimpleUninterruptable)
     /* 3BE6FC 004BE57C 000002AE */  sw         $v0, 0x0($s0)
   .L004BE580:
     /* 3BE700 004BE580 2D100002 */  daddu      $v0, $s0, $zero

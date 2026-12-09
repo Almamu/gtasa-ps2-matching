@@ -161,7 +161,7 @@ glabel func_0088DA90
     /* 33C 0088DCBC 00608244 */  mtc1       $v0, $f12
     /* 340 0088DCC0 A881080C */  jal        SetNearClipScript__7CCameraFf
     /* 344 0088DCC4 040060AC */   sw        $zero, 0x4($v1)
-    /* 348 0088DCC8 10AE0B0C */  jal        func_002EB840
+    /* 348 0088DCC8 10AE0B0C */  jal        SetVisibility__8CRubbishFb
     /* 34C 0088DCCC 2D200000 */   daddu     $a0, $zero, $zero
     /* 350 0088DCD0 4C90090C */  jal        FindPlayerPed__Fi
     /* 354 0088DCD4 FFFF0424 */   addiu     $a0, $zero, -0x1

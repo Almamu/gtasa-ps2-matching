@@ -89,8 +89,9 @@ typedef enum
 // DrawVitalStats' window: its left (in pixels, unscaled), top (from the bottom), width and height, then the lines in it
 #define HUD_STATS_X 40.0f  // real name unknown
 #define HUD_STATS_Y 140.0f  // real name unknown
-// the PS2's window top: 298.67 (663d24), 320 scaled from 480 lines
-#define HUD_STATS_TOP HUD_480_Y(320.0f)  // real name unknown
+// the PS2's window top: 298.67 (663d24), 320 scaled from 480 lines; 0x43955555 is 320 * 448 / 480 (HUD_480_Y's divide
+// by 480 / 448 rounds it to ...56), and 425.67 and 313.67 (663d28, 663d2c) follow from it
+#define HUD_STATS_TOP (320.0f * 448.0f / 480.0f)  // real name unknown
 #define HUD_STATS_WIDTH 170.0f  // real name unknown
 #define HUD_STATS_HEIGHT 127.0f  // real name unknown
 #define HUD_STATS_WINDOW_ALPHA 190  // real name unknown

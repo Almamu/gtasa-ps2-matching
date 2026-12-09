@@ -1306,7 +1306,7 @@ glabel SetupPaths__15InteriorGroup_cFv
     /* 40AEEC 0050AD6C B0FF4014 */  bnez       $v0, .L0050AC30
     /* 40AEF0 0050AD70 6A00043C */   lui       $a0, %hi(ThePaths)
     /* 40AEF4 0050AD74 2D280000 */  daddu      $a1, $zero, $zero
-    /* 40AEF8 0050AD78 CCB9070C */  jal        func_001EE730
+    /* 40AEF8 0050AD78 CCB9070C */  jal        CompleteNewInterior__9CPathFindFP12CNodeAddress
     /* 40AEFC 0050AD7C 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 40AF00 0050AD80 01000324 */  addiu      $v1, $zero, 0x1
     /* 40AF04 0050AD84 B80023A2 */  sb         $v1, 0xB8($s1)

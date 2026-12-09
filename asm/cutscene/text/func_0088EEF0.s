@@ -96,7 +96,7 @@ glabel func_0088EEF0
     /* 1698 0088F018 2D200000 */  daddu      $a0, $zero, $zero
     /* 169C 0088F01C D02E060C */  jal        ClearMessages__9CMessagesFUc
     /* 16A0 0088F020 EC1A80AF */   sw        $zero, 0x1AEC($gp) /* Failed to symbolize address 0x0066CCDC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 16A4 0088F024 10AE0B0C */  jal        func_002EB840
+    /* 16A4 0088F024 10AE0B0C */  jal        SetVisibility__8CRubbishFb
     /* 16A8 0088F028 01000424 */   addiu     $a0, $zero, 0x1
     /* 16AC 0088F02C D01A838F */  lw         $v1, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 16B0 0088F030 8C0F80A3 */  sb         $zero, 0xF8C($gp) /* Failed to symbolize address 0x0066C17C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

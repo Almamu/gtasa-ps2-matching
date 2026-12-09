@@ -201,7 +201,7 @@ glabel func_0032FF10
     /* 230364 003301E4 23186400 */  subu       $v1, $v1, $a0
     /* 230368 003301E8 80180300 */  sll        $v1, $v1, 2
     /* 23036C 003301EC 21104300 */  addu       $v0, $v0, $v1
-    /* 230370 003301F0 F482060C */  jal        func_001A0BD0
+    /* 230370 003301F0 F482060C */  jal        CanPlayerStartMission__10CPlayerPedFv
     /* 230374 003301F4 0000448C */   lw        $a0, 0x0($v0)
     /* 230378 003301F8 2B280200 */  sltu       $a1, $zero, $v0
     /* 23037C 003301FC 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
@@ -586,7 +586,7 @@ glabel func_0032FF10
     /* 2308EC 0033076C 2D900000 */  daddu      $s2, $zero, $zero
   .L00330770:
     /* 2308F0 00330770 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
-    /* 2308F4 00330774 6C03090C */  jal        func_00240DB0
+    /* 2308F4 00330774 6C03090C */  jal        CheckMissionPackValidMenu__12CMenuManagerFv
     /* 2308F8 00330778 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 2308FC 0033077C 30004010 */  beqz       $v0, .L00330840
     /* 230900 00330780 2D200000 */   daddu     $a0, $zero, $zero

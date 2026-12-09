@@ -120,7 +120,7 @@ glabel func_00246700
     /* 146A18 00246898 00000000 */   nop
     /* 146A1C 0024689C 90D480C7 */  lwc1       $f0, %gp_rel(D_00668680)($gp)
     /* 146A20 002468A0 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 146A24 002468A4 3EF70C0C */  jal        func_0033DCF8
+    /* 146A24 002468A4 3EF70C0C */  jal        RwCameraSetFarClipPlane
     /* 146A28 002468A8 20038046 */   cvt.s.w   $f12, $f0
     /* 146A2C 002468AC 90D480C7 */  lwc1       $f0, %gp_rel(D_00668680)($gp)
     /* 146A30 002468B0 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
@@ -156,7 +156,7 @@ glabel func_00246700
   .L00246920:
     /* 146AA0 00246920 7000013C */  lui        $at, %hi(D_00706904)
     /* 146AA4 00246924 04692CC4 */  lwc1       $f12, %lo(D_00706904)($at)
-    /* 146AA8 00246928 3EF70C0C */  jal        func_0033DCF8
+    /* 146AA8 00246928 3EF70C0C */  jal        RwCameraSetFarClipPlane
     /* 146AAC 0024692C 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146AB0 00246930 7000013C */  lui        $at, %hi(D_00706908)
     /* 146AB4 00246934 0C12828F */  lw         $v0, %gp_rel(D_0066C3FC)($gp)
@@ -321,7 +321,7 @@ glabel func_00246700
     /* 146D10 00246B90 00000000 */   nop
     /* 146D14 00246B94 2841040C */  jal        func_001104A0
     /* 146D18 00246B98 00000000 */   nop
-    /* 146D1C 00246B9C 5CF60C0C */  jal        func_0033D970
+    /* 146D1C 00246B9C 5CF60C0C */  jal        RwCameraEndUpdate
     /* 146D20 00246BA0 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146D24 00246BA4 086D0E0C */  jal        func_0039B420
     /* 146D28 00246BA8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)

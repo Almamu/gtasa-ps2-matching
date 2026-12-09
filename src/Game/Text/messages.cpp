@@ -530,15 +530,15 @@ void CMessages::InsertStringInString(char *pBigString, char *pSmallString)
     char TotalString[MAX_MESSAGE_LENGTH];
     UInt8 NumberOfSubstringsInserted;
     UInt16 BigStringLength, SmallStringLength, TotalLength;
-    UInt16 CharLoop, NewCharLoop, SmallStringCharLoop;
+    UInt16 CharLoop, SmallStringCharLoop, NewCharLoop;
     char *pCurrChar;
 
     if (pBigString == NULL || pSmallString == NULL)
         return;
 
-    pCurrChar = pBigString;
     BigStringLength = 0;
     SmallStringLength = 0;
+    pCurrChar = pBigString;
     while (*pCurrChar != 0)
     {
         BigStringLength++;
@@ -564,9 +564,10 @@ void CMessages::InsertStringInString(char *pBigString, char *pSmallString)
             NumberOfSubstringsInserted++;
             CharLoop += 3;
 
-            for (SmallStringCharLoop = 0; SmallStringCharLoop < SmallStringLength; SmallStringCharLoop++)
+            // the PS2 steps NewCharLoop in the loop's increment, with the declarations' and the lengths' order (0x18C998)
+            for (SmallStringCharLoop = 0; SmallStringCharLoop < SmallStringLength; SmallStringCharLoop++, NewCharLoop++)
             {
-                TotalString[NewCharLoop++] = pSmallString[SmallStringCharLoop];
+                TotalString[NewCharLoop] = pSmallString[SmallStringCharLoop];
             }
         }
         else
@@ -883,9 +884,10 @@ void CMessages::ClearThisPrint(char *pText)
 // bytes as the do-while
 void CMessages::ClearThisBigPrint(char *pText)
 {
-    Int16 CopyIndex, Index, RowIndex;
+    // declared in the PS2's order (its registers, 0x18D680)
+    Int16 CopyIndex, RowIndex, Index;
     Bool8 bAStringHasBeenCleared, bStringsMatch;
-    char *HandyTextToClearPointer, *HandyBIGPointer;
+    char *HandyBIGPointer, *HandyTextToClearPointer;
 
     bAStringHasBeenCleared = true;
 

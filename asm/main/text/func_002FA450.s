@@ -44,7 +44,7 @@ glabel func_002FA450
     /* 1FA64C 002FA4CC 241B090C */  jal        func_00246C90
     /* 1FA650 002FA4D0 00000000 */   nop
     /* 1FA654 002FA4D4 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 1FA658 002FA4D8 5CF60C0C */  jal        func_0033D970
+    /* 1FA658 002FA4D8 5CF60C0C */  jal        RwCameraEndUpdate
     /* 1FA65C 002FA4DC 440F80A3 */   sb        $zero, %gp_rel(D_0066C134)($gp)
     /* 1FA660 002FA4E0 0C12828F */  lw         $v0, %gp_rel(D_0066C3FC)($gp)
     /* 1FA664 002FA4E4 7000043C */  lui        $a0, %hi(TheCamera)

@@ -206,17 +206,21 @@ CEntity *CTagManager::GetNearestTag(const CVector &posn)
     return ms_tagDesc[nearestTag].m_pEntity;
 }
 
+// The PS2's builds its tag pipe the first time an atomic is set up: the file's static at 0x4C2600 (still asm, named
+// here as an extern) fills gpTagMaterialPipe from a pipeline description (0x626280) whose render callback is 0x4C1DE0.
+// No geometry flags are changed (0x4C1D80)
+RxPipeline *CreateTagMaterialPipe();
+
 void CTagManager::SetupAtomic(RpAtomic *pAtomic)
 {
     RpGeometry *pGeom = RpAtomicGetGeometry(pAtomic);
 
     RpMaterial *pMaterial = RpGeometryGetMaterial(pGeom, TAG_MATERIAL_INDEX);
 
-    pMaterial->pipeline = gpTagMaterialPipe;
+    if (!gpTagMaterialPipe)
+        CreateTagMaterialPipe();
 
-    RwUInt32 flags = RpGeometryGetFlags(pGeom);
-    flags |= rpGEOMETRYMODULATEMATERIALCOLOR;
-    RpGeometrySetFlags(pGeom, flags);
+    pMaterial->pipeline = gpTagMaterialPipe;
 
     SetAlpha(pAtomic, 0);
 }

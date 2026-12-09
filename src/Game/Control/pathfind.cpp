@@ -1275,7 +1275,7 @@ CNodeAddress CPathFind::FindNthNodeClosestToCoors(CVector SearchCoors, UInt8 Gra
                                                   bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, Int32 N,
                                                   bool bWaterNode, bool bIgnoreInteriors, CNodeAddress *pNMinus1th)
 {
-    Int32 Region, StartNode, EndNode, Node;
+    Int32 Node, StartNode, Region, EndNode;  // in the PS2's register order
     CNodeAddress NodeFound;
 
     for (Region = 0; Region < NUM_PATH_MAP_AREAS + NUM_PATH_INTERIOR_AREAS; Region++)
@@ -1380,7 +1380,7 @@ void CPathFind::RecordNodesClosestToCoors(CVector SearchCoors, UInt8 GraphType, 
                                           CNodeAddress *ClosestNodes, float CutoffDist, bool bIgnoreSwitchedOff,
                                           bool bIgnoreBetweenLevels, bool bWaterNode, bool bIgnoreInteriors)
 {
-    Int32 Region, StartNode, EndNode, Node;
+    Int32 Node, StartNode, EndNode, Region;  // in the PS2's register order
     CNodeAddress NodeFound;
 
     for (Region = 0; Region < NUM_PATH_MAP_AREAS + NUM_PATH_INTERIOR_AREAS; Region++)
@@ -2697,7 +2697,7 @@ void SetOneAdjacentNodeForThisNode(Int32 Region, Int8 Node, Int32 AdjRegion, Int
 
 void CPathFind::CompleteNewInterior(CNodeAddress *pNearestExteriorNode)
 {
-    Int32 TotalAdjacentNodes, Node, C, CurrentAdjacentNode;
+    Int32 CurrentAdjacentNode, Node, TotalAdjacentNodes, C;  // in the PS2's register order
 
     if (pNearestExteriorNode)
     {

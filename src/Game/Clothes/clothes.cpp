@@ -5,6 +5,7 @@
 #include "../Animation/AnimManager.h"
 #include "../Animation/RpAnimBlend.h"
 #include "../Core/FileLoader.h"
+#include "../Core/CodeOverlay.h"
 #include "../Core/FileMgr.h"
 #include "../Core/KeyGen.h"
 #include "../Core/Stats.h"
@@ -16,6 +17,7 @@
 #include "../Peds/PedIntelligence.h"
 #include "../Peds/PlayerPed.h"
 #include "../Renderer/Streaming.h"
+#include "../RwStuff/MemoryMgr.h"
 #include "../RwStuff/TxdStore.h"
 #include "../Task/Task.h"
 #include <stdlib.h>
@@ -390,6 +392,8 @@ AssocGroupId CClothes::GetDefaultPlayerMotionGroup()
     return ANIM_PLAYER_PED;
 }
 
+// called, not inlined, by the PS2's rebuilds (0x4C0F5C, 0x4C1058)
+#pragma auto_inline off
 void CClothes::ConstructPedModel(uint32 modelId, CPedClothesDesc &clothesDesc, const CPedClothesDesc *pOldClothesDesc,
                                  bool bCutsceneVersion)
 {
@@ -415,11 +419,16 @@ void CClothes::ConstructPedModel(uint32 modelId, CPedClothesDesc &clothesDesc, c
     CTimer::Resume();
 }
 
+// The PS2's rebuilds load the clothes code as an overlay and build in memory id 7 (0x4C0F08, 0x4C1000)
 void CClothes::RebuildCutscenePlayer(CPlayerPed *pPlayer, int32 modelId)
 {
+    LoadCodeOverlay("clothes.pm", _overlay_load);
+    CMemoryMgr::PushMemId(7);
     pPlayer->GetPlayerData()->m_pClothes->SetFatStat(CStats::GetStatValue(STAT_FAT));
     pPlayer->GetPlayerData()->m_pClothes->SetStrengthStat(CStats::GetStatValue(STAT_MUSCLE));
     ConstructPedModel(modelId, *pPlayer->GetPlayerData()->m_pClothes, NULL, true);
+    ForgetCodeOverlay();
+    CMemoryMgr::PopMemId();
 }
 
 #pragma auto_inline off
@@ -434,12 +443,16 @@ void CClothes::RebuildPlayer(CPlayerPed *pPlayer)
     pPlayer->DeleteRwObject();
     CWorld::Remove(pPlayer);
 
+    LoadCodeOverlay("clothes.pm", _overlay_load);
+    CMemoryMgr::PushMemId(7);
     pPlayer->GetPlayerData()->m_pClothes->SetFatStat(CStats::GetStatValue(STAT_FAT));
     pPlayer->GetPlayerData()->m_pClothes->SetStrengthStat(CStats::GetStatValue(STAT_MUSCLE));
 
     ConstructPedModel(pPlayer->GetModelIndex(), *pPlayer->GetPlayerData()->m_pClothes, &gOldClothesState, false);
+    ForgetCodeOverlay();
     pPlayer->Dress();
     RpAnimBlendClumpGiveAssociations((RpClump *)pPlayer->GetRwObject(), pAnims);
+    CMemoryMgr::PopMemId();
     gOldClothesState = *pPlayer->GetPlayerData()->m_pClothes;
 }
 #pragma auto_inline on

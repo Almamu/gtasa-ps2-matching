@@ -1019,7 +1019,7 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DADC8 002DAC48 00000000 */   nop
     /* 1DADCC 002DAC4C 00000000 */  nop
   .L002DAC50:
-    /* 1DADD0 002DAC50 F482060C */  jal        func_001A0BD0
+    /* 1DADD0 002DAC50 F482060C */  jal        CanPlayerStartMission__10CPlayerPedFv
     /* 1DADD4 002DAC54 2D206002 */   daddu     $a0, $s3, $zero
     /* 1DADD8 002DAC58 A5004010 */  beqz       $v0, .L002DAEF0
     /* 1DADDC 002DAC5C 00000000 */   nop

@@ -11,7 +11,7 @@ nonmatching func_0039B390, 0xC
 
 glabel func_0039B390
     /* 29B510 0039B390 2D280000 */  daddu      $a1, $zero, $zero
-    /* 29B514 0039B394 72F60C08 */  j          func_0033D9C8
+    /* 29B514 0039B394 72F60C08 */  j          RwCameraShowRaster
     /* 29B518 0039B398 2D300000 */   daddu     $a2, $zero, $zero
 endlabel func_0039B390
     /* 29B51C 0039B39C 00000000 */  nop

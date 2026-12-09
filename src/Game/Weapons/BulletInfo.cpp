@@ -82,7 +82,7 @@ bool CBulletInfo::AddBullet(CEntity *pEntBulletOwner, eWeaponType BulletType, CV
 
 void CBulletInfo::Update()
 {
-    bool bHit;
+    bool bSniperSound = true;  // tested before the sniper's ReportBulletHit (0x12DF0C)
     CColPoint colPoint;
     CEntity *pHitEntity = NULL;
     CVector vecStartCoord, vecEndCoord;
@@ -119,9 +119,8 @@ void CBulletInfo::Update()
         CWorld::bIncludeCarTyres = true;
         CWorld::bIncludeBikers = true;
         CWorld::pIgnoreEntity = pBullet->m_pEntBulletOwner;
-        bHit = CWorld::ProcessLineOfSight(vecStartCoord, vecEndCoord, colPoint, pHitEntity, true, true, true, true,
-                                          true, false, false, true);
-        if (bHit)
+        if (CWorld::ProcessLineOfSight(vecStartCoord, vecEndCoord, colPoint, pHitEntity, true, true, true, true,
+                                          true, false, false, true))
         {
             CWeapon::CheckForShootingVehicleOccupant(&pHitEntity, &colPoint, pBullet->m_eBulletType, vecStartCoord,
                                                      vecEndCoord);
@@ -265,7 +264,7 @@ void CBulletInfo::Update()
                 }
             }
 
-            if (pBullet->m_eBulletType == WEAPONTYPE_SNIPERRIFLE)
+            if (pBullet->m_eBulletType == WEAPONTYPE_SNIPERRIFLE && bSniperSound == true)
             {
                 CVector vBulletPath = vecEndCoord - vecStartCoord;
                 vBulletPath.Normalise();

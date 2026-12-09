@@ -62,7 +62,7 @@ bool8 CKeyArray::Load(const UInt32 Bytes, s_native FileId, UInt32 *pNumCharsRead
         if (SizeRead != 1)
             return false;
 
-        ((char *)pBuffer)[C] = CharacterFromFile;
+        ((char *)pBuffer)[C] = CharacterFromFile;  // the index first on the PS2 (0x18E264, inlined in CText::Load)
         (*pNumCharsRead)++;
     }
 
@@ -87,7 +87,7 @@ void CKeyArray::Update(char *pDataBuffer)
     CKeyEntry *p;
     for (p = pBuffer; I < Count; I++, p++)
     {
-        p->pData = (char *)((u_native)p->pData + (u_native)pDataBuffer);
+        p->pData = (char *)((u_native)pDataBuffer + (u_native)p->pData);
     }
 }
 
@@ -106,27 +106,28 @@ char *CKeyArray::Search(const Char *pSearchKey, Bool8 *bFoundTheText)
     return pFound->pData;
 }
 
+// the PS2's is recursive, comparing the keys into -1, 0 or 1 first (0x18DA40)
 CKeyEntry *CKeyArray::BinarySearch(const UInt32 hash_key, CKeyEntry *pBuffer, Int16 StartIndex, Int16 EndIndex)
 {
     UInt16 MiddleIndex;
+    Int32 Result;
 
-    while (StartIndex <= EndIndex)
-    {
-        MiddleIndex = (StartIndex + EndIndex) / 2;
+    if (StartIndex > EndIndex)
+        return NULL;
 
-        if (pBuffer[MiddleIndex].TextHashKey == hash_key)
-        {
-            return &pBuffer[MiddleIndex];
-        }
-        else if (hash_key <= pBuffer[MiddleIndex].TextHashKey)
-        {
-            EndIndex = MiddleIndex - 1;
-        }
-        else
-        {
-            StartIndex = MiddleIndex + 1;
-        }
-    }
+    MiddleIndex = (StartIndex + EndIndex) / 2;
+    if (pBuffer[MiddleIndex].TextHashKey == hash_key)
+        Result = 0;
+    else if (pBuffer[MiddleIndex].TextHashKey < hash_key)
+        Result = 1;
+    else
+        Result = -1;
+    if (Result == 0)
+        return &pBuffer[MiddleIndex];
+    else if (Result < 0)
+        return BinarySearch(hash_key, pBuffer, StartIndex, MiddleIndex - 1);
+    else if (Result > 0)
+        return BinarySearch(hash_key, pBuffer, MiddleIndex + 1, EndIndex);
 
     return NULL;
 }
@@ -139,7 +140,7 @@ bool8 CData::Load(const UInt32 Bytes, s_native FileId, UInt32 *pNumCharsRead, bo
 
     Count = Bytes;
 
-    pBuffer = new char[Bytes];
+    pBuffer = new char[Count];  // Count read back on the PS2 (0x18E22C)
 
     for (C = 0; C < Bytes; C++)
     {
@@ -149,7 +150,7 @@ bool8 CData::Load(const UInt32 Bytes, s_native FileId, UInt32 *pNumCharsRead, bo
         if (SizeRead != 1)
             return false;
 
-        pBuffer[C] = CharacterFromFile;
+        ((char *)pBuffer)[C] = CharacterFromFile;  // the index first on the PS2 (0x18E264, inlined in CText::Load)
         (*pNumCharsRead)++;
     }
 
@@ -376,12 +377,15 @@ void CText::Load(bool8 bKeepMissionText)
         break;
     }
 
-    s_native FileId = CFileMgr::OpenFile(Filename, "rb");
+    s_native FileId = CFileMgr::OpenFile(Filename, "r");  // "r" on the PS2 (0x664FF8)
 
+    // the PS2 counts the header's two reads (0x18E0A8) and loads the mission pack's text once before waiting for the
+    // menu (0x18E37C)
+    NumOfCharactersRead = 0;
     CFileMgr::Read(FileId, (char *)&TempUInt16, sizeof(UInt16));
+    NumOfCharactersRead += sizeof(UInt16);
     CFileMgr::Read(FileId, (char *)&TempUInt16, sizeof(UInt16));
-
-    NumOfCharactersRead = GXT_HEADER_SIZE;
+    NumOfCharactersRead += sizeof(UInt16);
 
     while (!bReadKeyChunk || !bReadTextChunk)
     {
@@ -426,13 +430,15 @@ void CText::Load(bool8 bKeepMissionText)
 
     if (!bKeepMissionText && CGame::bMissionPackGame)
     {
+        CTimer::Suspend();
+        LoadMissionPackText();
+        CTimer::Resume();
         while (!bMissionTextIsLoaded && CGame::bMissionPackGame > 0)
         {
             if (FrontEndMenuManager.CheckMissionPackValidMenu())
             {
                 CTimer::Suspend();
                 LoadMissionPackText();
-                CFileMgr::SetDir("");
                 CTimer::Resume();
             }
         }
@@ -614,7 +620,7 @@ void CText::LoadMissionText(char *pMissionTextStem)
 
         SeekPosition = MissionTextOffsets.OffsetEntries[MissionTextIndexToLoad].Offset;
 
-        s_native FileId = CFileMgr::OpenFile(Filename, "rb");
+        s_native FileId = CFileMgr::OpenFile(Filename, "r");  // "r" on the PS2 (0x665050)
 
         CFileMgr::Seek(FileId, SeekPosition, 0);
 

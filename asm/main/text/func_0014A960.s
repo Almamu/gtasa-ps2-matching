@@ -2062,7 +2062,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4C890 0014C710 2D280000 */   daddu     $a1, $zero, $zero
     /* 4C894 0014C714 04005414 */  bne        $v0, $s4, .L0014C728
     /* 4C898 0014C718 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4C89C 0014C71C 50F8060C */  jal        func_001BE140
+    /* 4C89C 0014C71C 50F8060C */  jal        MakeWayForCarWithSiren__6CCarAIFP8CVehicle
     /* 4C8A0 0014C720 00000000 */   nop
     /* 4C8A4 0014C724 00000000 */  nop
   .L0014C728:

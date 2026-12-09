@@ -52,7 +52,7 @@ glabel func_00890E10
     /* 3528 00890EA8 2D100000 */   daddu     $v0, $zero, $zero
     /* 352C 00890EAC 00000000 */  nop
   .L00890EB0:
-    /* 3530 00890EB0 54F60C0C */  jal        func_0033D950
+    /* 3530 00890EB0 54F60C0C */  jal        RwCameraBeginUpdate
     /* 3534 00890EB4 0000A48E */   lw        $a0, 0x0($s5)
     /* 3538 00890EB8 5D004010 */  beqz       $v0, .L00891030
     /* 353C 00890EBC 8200103C */   lui       $s0, %hi(D_008250D0)
@@ -148,7 +148,7 @@ glabel func_00890E10
     /* 369C 0089101C 07000424 */  addiu      $a0, $zero, 0x7
     /* 36A0 00891020 09F84000 */  jalr       $v0
     /* 36A4 00891024 02000524 */   addiu     $a1, $zero, 0x2
-    /* 36A8 00891028 5CF60C0C */  jal        func_0033D970
+    /* 36A8 00891028 5CF60C0C */  jal        RwCameraEndUpdate
     /* 36AC 0089102C 0000A48E */   lw        $a0, 0x0($s5)
   .L00891030:
     /* 36B0 00891030 2D10C002 */  daddu      $v0, $s6, $zero

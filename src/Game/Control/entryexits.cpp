@@ -705,7 +705,7 @@ bool CEntryExit::TransitionStarted(CPed *pPed)
         }
         else if (!ms_bWarping)
         {
-            CTask *pTask = new CTaskComplexGotoDoorAndOpen(posn, vec * ENTRYEXIT_WALK_IN_DIST + posn);
+            CTask *pTask = new CTaskComplexGotoDoorAndOpen(posn, posn + vec * ENTRYEXIT_WALK_IN_DIST);  // posn first (0x4BC9F8)
             CEventScriptCommand event(TASK_PRIORITY_PRIMARY, pTask, false);
             pPed->GetPedIntelligence()->AddEvent(event, false);
         }
@@ -904,7 +904,9 @@ bool CEntryExit::TransitionFinished(CPed *pPed)
     else
         CTimeCycle::StartExtraColour(ms_spawnPoint->extracol - 1, false);
 
-    CRubbish::SetVisibility(ms_spawnPoint->flags & EEFLAG_RUBBISH_VISIBLE);
+    // the PS2 converts the flag to a bool twice (0x4BD27C, 0x4BD284)
+    bool bVisible = (ms_spawnPoint->flags & EEFLAG_RUBBISH_VISIBLE) != 0;
+    CRubbish::SetVisibility(bVisible != false);
 
     if (pPed->m_nPedFlags.bInVehicle)
     {

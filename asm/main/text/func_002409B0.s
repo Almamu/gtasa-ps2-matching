@@ -71,11 +71,11 @@ glabel func_002409B0
     /* 140C18 00240A98 2D208002 */  daddu      $a0, $s4, $zero
     /* 140C1C 00240A9C 38AD8527 */  addiu      $a1, $gp, %gp_rel(D_00665F28)
     /* 140C20 00240AA0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 140C24 00240AA4 B4FA080C */  jal        func_0023EAD0
+    /* 140C24 00240AA4 B4FA080C */  jal        SmallMessageScreen__12CMenuManagerFPCcbb
     /* 140C28 00240AA8 01000724 */   addiu     $a3, $zero, 0x1
     /* 140C2C 00240AAC C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 140C30 00240AB0 00000000 */   nop
-    /* 140C34 00240AB4 CC18090C */  jal        func_00246330
+    /* 140C34 00240AB4 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 140C38 00240AB8 00000000 */   nop
   .L00240ABC:
     /* 140C3C 00240ABC 2CED090C */  jal        Initialise__6CTimerFv
@@ -216,7 +216,7 @@ glabel func_002409B0
     /* 140E38 00240CB8 2D208002 */   daddu     $a0, $s4, $zero
     /* 140E3C 00240CBC 2D286002 */  daddu      $a1, $s3, $zero
     /* 140E40 00240CC0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 140E44 00240CC4 B4FA080C */  jal        func_0023EAD0
+    /* 140E44 00240CC4 B4FA080C */  jal        SmallMessageScreen__12CMenuManagerFPCcbb
     /* 140E48 00240CC8 01000724 */   addiu     $a3, $zero, 0x1
     /* 140E4C 00240CCC 38B1140C */  jal        Process__11CMenuSystemFSc
     /* 140E50 00240CD0 9DFF0424 */   addiu     $a0, $zero, -0x63
@@ -248,7 +248,7 @@ glabel func_002409B0
   .L00240D2C:
     /* 140EAC 00240D2C C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 140EB0 00240D30 00000000 */   nop
-    /* 140EB4 00240D34 CC18090C */  jal        func_00246330
+    /* 140EB4 00240D34 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 140EB8 00240D38 00000000 */   nop
     /* 140EBC 00240D3C FF003532 */  andi       $s5, $s1, 0xFF
   .L00240D40:

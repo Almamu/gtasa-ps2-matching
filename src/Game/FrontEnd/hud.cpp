@@ -707,7 +707,8 @@ void CHud::DrawVitalStats()
             fSkillRatio = 1.0f;
         else
         {
-            fSkillRatio = (fSkillRatio + CStats::StatReactionValue[nSkill + STAT_INC_PISTOL_SKILL] * 0.1f) / fWeaponStatIncrement;
+            fSkillRatio += CStats::StatReactionValue[nSkill + STAT_INC_PISTOL_SKILL] * 0.1f;
+            fSkillRatio /= fWeaponStatIncrement;
             fSkillRatio = CMaths::Floor(fSkillRatio);
             fSkillRatio = fSkillRatio * (fWeaponStatIncrement / 1000.0f);
         }

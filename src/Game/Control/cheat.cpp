@@ -1155,8 +1155,9 @@ void CCheat::CountrysideInvasionCheat()
 
     if (m_aCheatsActive[COUNTRYSIDEINVASION_CHEAT])
     {
-        Int32 Array[8] = {MODEL_CWFOFR, MODEL_CWFOHB,  MODEL_CWFYFR1, MODEL_CWFYHB,
-                          MODEL_CWMOFR, MODEL_CWMOHB1, MODEL_CWMOHB2, MODEL_CWMYFR};
+        // nine on the PS2, with MODEL_CWMYHB2 last (0x64AA30)
+        Int32 Array[9] = {MODEL_CWFOFR, MODEL_CWFOHB,  MODEL_CWFYFR1, MODEL_CWFYHB,
+                          MODEL_CWMOFR, MODEL_CWMOHB1, MODEL_CWMOHB2, MODEL_CWMYFR, MODEL_CWMYHB2};
         CStreaming::StreamPedsIntoRandomSlots(Array);
 
         FindPlayerPed()->GetPlayerData()->m_pClothes->SetTextureAndModel("timberfawn", "bask1", CLOTHES_TEX_SHOES);

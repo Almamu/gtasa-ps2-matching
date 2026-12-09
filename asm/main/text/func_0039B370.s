@@ -12,7 +12,7 @@ nonmatching psCameraBeginUpdate__FP8RwCamera, 0x20
 glabel psCameraBeginUpdate__FP8RwCamera
     /* 29B4F0 0039B370 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 29B4F4 0039B374 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 29B4F8 0039B378 54F60C0C */  jal        func_0033D950
+    /* 29B4F8 0039B378 54F60C0C */  jal        RwCameraBeginUpdate
     /* 29B4FC 0039B37C 00000000 */   nop
     /* 29B500 0039B380 0000BFDF */  ld         $ra, 0x0($sp)
     /* 29B504 0039B384 2B100200 */  sltu       $v0, $zero, $v0

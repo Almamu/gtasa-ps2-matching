@@ -559,8 +559,10 @@ void CCarAI::MakeWayForCarWithSiren(CVehicle *pVehicleWithSiren)
     float SirenCarForwardX, SirenCarForwardY;
     float DeltaX, DeltaY, CarSpeedX, CarSpeedY, CarSpeed;
 
-    SirenCarSpeed = CMaths::Sqrt(pVehicleWithSiren->m_vecMoveSpeed.x * pVehicleWithSiren->m_vecMoveSpeed.x +
-                                 pVehicleWithSiren->m_vecMoveSpeed.y * pVehicleWithSiren->m_vecMoveSpeed.y);
+    // the PS2's squares y first (0x1BE164), reads each car's speed through GetMoveSpeed (its address kept, 0x1BE4F8)
+    // and has the cross product's deltas first (0x1BE57C)
+    SirenCarSpeed = CMaths::Sqrt(pVehicleWithSiren->m_vecMoveSpeed.y * pVehicleWithSiren->m_vecMoveSpeed.y +
+                                 pVehicleWithSiren->m_vecMoveSpeed.x * pVehicleWithSiren->m_vecMoveSpeed.x);
 
     if (SirenCarSpeed < CARAI_SIREN_MIN_SPEED)
         return;
@@ -591,8 +593,8 @@ void CCarAI::MakeWayForCarWithSiren(CVehicle *pVehicleWithSiren)
 
                 if (Distance < SirenCarSpeed * CARAI_SIREN_REACH_PER_SPEED + CARAI_SIREN_REACH)
                 {
-                    CarSpeedX = pVehicle->m_vecMoveSpeed.x;
-                    CarSpeedY = pVehicle->m_vecMoveSpeed.y;
+                    CarSpeedX = pVehicle->GetMoveSpeed().x;
+                    CarSpeedY = pVehicle->GetMoveSpeed().y;
                     CarSpeed = CMaths::Sqrt(CarSpeedX * CarSpeedX + CarSpeedY * CarSpeedY);
 
                     if (CarSpeed > CARAI_SIREN_CAR_MIN_SPEED)
@@ -607,7 +609,7 @@ void CCarAI::MakeWayForCarWithSiren(CVehicle *pVehicleWithSiren)
                                 if (pVehicle->AutoPilot.TempAction != CAutoPilot::TEMPACT_SWIRVELEFT_STOP &&
                                     pVehicle->AutoPilot.TempAction != CAutoPilot::TEMPACT_SWIRVERIGHT_STOP)
                                 {
-                                    if (SirenCarForwardY * DeltaX - SirenCarForwardX * DeltaY > 0.0f)
+                                    if (DeltaX * SirenCarForwardY - DeltaY * SirenCarForwardX > 0.0f)
                                         pVehicle->AutoPilot.TempAction = CAutoPilot::TEMPACT_SWIRVELEFT_STOP;
                                     else
                                         pVehicle->AutoPilot.TempAction = CAutoPilot::TEMPACT_SWIRVERIGHT_STOP;
@@ -628,7 +630,7 @@ void CCarAI::MakeWayForCarWithSiren(CVehicle *pVehicleWithSiren)
                                 }
                                 if (pVehicle->GetStatus() != STATUS_GHOST) pVehicle->SetStatus(STATUS_PHYSICS);
                             }
-                            else if (DeltaX * pVehicle->m_vecMoveSpeed.x + DeltaY * pVehicle->m_vecMoveSpeed.y < 0.0f)
+                            else if (DeltaX * pVehicle->GetMoveSpeed().x + DeltaY * pVehicle->GetMoveSpeed().y < 0.0f)
                             {
                                 if (pVehicle->AutoPilot.TempAction != CAutoPilot::TEMPACT_WAIT &&
                                     pVehicle->AutoPilot.TempAction != CAutoPilot::TEMPACT_BRAKE)
@@ -639,7 +641,7 @@ void CCarAI::MakeWayForCarWithSiren(CVehicle *pVehicleWithSiren)
                                 }
                             }
                         }
-                        else if (DeltaX * pVehicle->m_vecMoveSpeed.x + DeltaY * pVehicle->m_vecMoveSpeed.y < 0.0f)
+                        else if (DeltaX * pVehicle->GetMoveSpeed().x + DeltaY * pVehicle->GetMoveSpeed().y < 0.0f)
                         {
                             if (pVehicle->AutoPilot.TempAction != CAutoPilot::TEMPACT_WAIT &&
                                 pVehicle->AutoPilot.TempAction != CAutoPilot::TEMPACT_BRAKE)

@@ -35,7 +35,7 @@ glabel Render__12CPostEffectsFv
     /* 413DD0 00513C50 00000000 */   nop
     /* 413DD4 00513C54 00000000 */  nop
   .L00513C58:
-    /* 413DD8 00513C58 5CF60C0C */  jal        func_0033D970
+    /* 413DD8 00513C58 5CF60C0C */  jal        RwCameraEndUpdate
     /* 413DDC 00513C5C 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 413DE0 00513C60 3C00A327 */  addiu      $v1, $sp, 0x3C
     /* 413DE4 00513C64 08006010 */  beqz       $v1, .L00513C88
@@ -2473,7 +2473,7 @@ glabel Render__12CPostEffectsFv
     /* 415FF8 00515E78 00000000 */   nop
     /* 415FFC 00515E7C 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
     /* 416000 00515E80 2D280000 */  daddu      $a1, $zero, $zero
-    /* 416004 00515E84 72F60C0C */  jal        func_0033D9C8
+    /* 416004 00515E84 72F60C0C */  jal        RwCameraShowRaster
     /* 416008 00515E88 2D300000 */   daddu     $a2, $zero, $zero
     /* 41600C 00515E8C 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 416010 00515E90 E0D48427 */  addiu      $a0, $gp, %gp_rel(D_006686D0)

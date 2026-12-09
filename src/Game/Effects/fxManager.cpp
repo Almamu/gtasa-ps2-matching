@@ -51,6 +51,9 @@ void FxManager_c::Exit()
     m_fxMemPool.Exit();
 }
 
+// the PS2 inlines GetFrustumInfo and ShouldCreate into the CreateFxSystems (0x3D47A0, 0x3D49D0), which create no
+// systems at a lower rate for the effects quality and leave the identity matrix's flags as RwMatrixSetIdentity sets them
+#pragma auto_inline on
 FxFrustumInfo_c *FxManager_c::GetFrustumInfo()
 {
     return &m_frustumInfo;
@@ -175,15 +178,14 @@ bool8 FxManager_c::ShouldCreate(FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, R
     if (fxSysBPPtr->m_boundingSphere)
     {
         RwMatrix compositeMat;
-        RwMatrix *pCompositeMat = &compositeMat;
 
         if (parentMat == NULL)
-            *pCompositeMat = *offsetMat;
+            compositeMat = *offsetMat;
         else
-            RwMatrixMultiply(pCompositeMat, offsetMat, parentMat);
+            RwMatrixMultiply(&compositeMat, offsetMat, parentMat);
 
         FxSphere_c sphere;
-        RwV3dTransformPoints(&sphere.m_center, &fxSysBPPtr->m_boundingSphere->m_center, 1, pCompositeMat);
+        RwV3dTransformPoints(&sphere.m_center, &fxSysBPPtr->m_boundingSphere->m_center, 1, &compositeMat);
         sphere.m_radius = fxSysBPPtr->m_boundingSphere->m_radius;
 
 
@@ -208,13 +210,6 @@ FxSystem_c *FxManager_c::CreateFxSystem(FxSystemBP_c *fxSysBPPtr, RwMatrix *offs
 
     m_fxSystemList.AddItem(fxSysPtr);
 
-    if (g_fx.GetFxQuality() == FX_QUALITY_LOW)
-        fxSysPtr->SetRateMult(FX_LOW_QUALITY_RATE);
-    else if (g_fx.GetFxQuality() == FX_QUALITY_MEDIUM)
-        fxSysPtr->SetRateMult(FX_MEDIUM_QUALITY_RATE);
-    else if (g_fx.GetFxQuality() >= FX_QUALITY_HIGH)
-        fxSysPtr->SetRateMult(1.0f);
-
     return fxSysPtr;
 }
 
@@ -225,31 +220,21 @@ FxSystem_c *FxManager_c::CreateFxSystem(FxSystemBP_c *fxSysBPPtr, RwV3d *offsetP
         return NULL;
 
     RwMatrix fxSysMat;
-    RwMatrix *pFxSysMat = &fxSysMat;
 
-    RwMatrixSetIdentityMacro(pFxSysMat);
-    pFxSysMat->pos.x = offsetPos->x;
-    pFxSysMat->pos.y = offsetPos->y;
-    pFxSysMat->pos.z = offsetPos->z;
-    RwMatrixUpdate(pFxSysMat);
+    RwMatrixSetIdentityMacro(&fxSysMat);
+    fxSysMat.pos.x = offsetPos->x;
+    fxSysMat.pos.y = offsetPos->y;
+    fxSysMat.pos.z = offsetPos->z;
 
-    if (!ShouldCreate(fxSysBPPtr, pFxSysMat, parentMat, forceCreation))
+    if (!ShouldCreate(fxSysBPPtr, &fxSysMat, parentMat, forceCreation))
     {
         return NULL;
     }
 
     FxSystem_c *fxSysPtr = new FxSystem_c;
-    fxSysPtr->Init(fxSysBPPtr, pFxSysMat, parentMat);
+    fxSysPtr->Init(fxSysBPPtr, &fxSysMat, parentMat);
 
     m_fxSystemList.AddItem(fxSysPtr);
-
-    if (g_fx.GetFxQuality() == FX_QUALITY_LOW)
-        fxSysPtr->SetRateMult(FX_LOW_QUALITY_RATE);
-    else if (g_fx.GetFxQuality() == FX_QUALITY_MEDIUM)
-        fxSysPtr->SetRateMult(FX_MEDIUM_QUALITY_RATE);
-    else if (g_fx.GetFxQuality() >= FX_QUALITY_HIGH)
-        fxSysPtr->SetRateMult(1.0f);
-
 
     return fxSysPtr;
 }

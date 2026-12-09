@@ -255,7 +255,7 @@ glabel func_0023ADA0
     /* 13B29C 0023B11C 2D480000 */  daddu      $t1, $zero, $zero
     /* 13B2A0 0023B120 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13B2A4 0023B124 FF000A24 */   addiu     $t2, $zero, 0xFF
-    /* 13B2A8 0023B128 CC18090C */  jal        func_00246330
+    /* 13B2A8 0023B128 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 13B2AC 0023B12C 00000000 */   nop
     /* 13B2B0 0023B130 2D200000 */  daddu      $a0, $zero, $zero
     /* 13B2B4 0023B134 2D280000 */  daddu      $a1, $zero, $zero
@@ -265,7 +265,7 @@ glabel func_0023ADA0
     /* 13B2C4 0023B144 2D480000 */  daddu      $t1, $zero, $zero
     /* 13B2C8 0023B148 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13B2CC 0023B14C FF000A24 */   addiu     $t2, $zero, 0xFF
-    /* 13B2D0 0023B150 CC18090C */  jal        func_00246330
+    /* 13B2D0 0023B150 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 13B2D4 0023B154 00000000 */   nop
     /* 13B2D8 0023B158 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 13B2DC 0023B15C 28A88427 */  addiu      $a0, $gp, %gp_rel(D_00665A18)
@@ -293,7 +293,7 @@ glabel func_0023ADA0
     /* 13B32C 0023B1AC 2D480000 */  daddu      $t1, $zero, $zero
     /* 13B330 0023B1B0 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13B334 0023B1B4 FF000A24 */   addiu     $t2, $zero, 0xFF
-    /* 13B338 0023B1B8 CC18090C */  jal        func_00246330
+    /* 13B338 0023B1B8 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 13B33C 0023B1BC 00000000 */   nop
     /* 13B340 0023B1C0 2D200000 */  daddu      $a0, $zero, $zero
     /* 13B344 0023B1C4 2D280000 */  daddu      $a1, $zero, $zero
@@ -303,7 +303,7 @@ glabel func_0023ADA0
     /* 13B354 0023B1D4 2D480000 */  daddu      $t1, $zero, $zero
     /* 13B358 0023B1D8 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 13B35C 0023B1DC FF000A24 */   addiu     $t2, $zero, 0xFF
-    /* 13B360 0023B1E0 CC18090C */  jal        func_00246330
+    /* 13B360 0023B1E0 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 13B364 0023B1E4 00000000 */   nop
     /* 13B368 0023B1E8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 13B36C 0023B1EC 8900043C */  lui        $a0, %hi(AudioEngine)

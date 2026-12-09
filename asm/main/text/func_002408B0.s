@@ -47,7 +47,7 @@ glabel func_002408B0
   .L00240934:
     /* 140AB4 00240934 C4A10A0C */  jal        RenderFontBuffer__Fv
     /* 140AB8 00240938 00000000 */   nop
-    /* 140ABC 0024093C CC18090C */  jal        func_00246330
+    /* 140ABC 0024093C CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 140AC0 00240940 00000000 */   nop
     /* 140AC4 00240944 2D800000 */  daddu      $s0, $zero, $zero
   .L00240948:
