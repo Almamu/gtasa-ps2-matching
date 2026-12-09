@@ -29,10 +29,10 @@ glabel func_00894E50
     /* 7510 00894E90 1859150C */  jal        __construct_array
     /* 7514 00894E94 0D000824 */   addiu     $t0, $zero, 0xD
     /* 7518 00894E98 5802A427 */  addiu      $a0, $sp, 0x258
-    /* 751C 00894E9C AC3A220C */  jal        func_0088EAB0
+    /* 751C 00894E9C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 7520 00894EA0 04000524 */   addiu     $a1, $zero, 0x4
     /* 7524 00894EA4 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 7528 00894EA8 AC3A220C */  jal        func_0088EAB0
+    /* 7528 00894EA8 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 752C 00894EAC 8C010524 */   addiu     $a1, $zero, 0x18C
     /* 7530 00894EB0 4000A427 */  addiu      $a0, $sp, 0x40
     /* 7534 00894EB4 8451220C */  jal        func_00894610
@@ -44,10 +44,10 @@ glabel func_00894E50
     /* 754C 00894ECC FC58150C */  jal        __destroy_arr
     /* 7550 00894ED0 0D000724 */   addiu     $a3, $zero, 0xD
     /* 7554 00894ED4 5C02A427 */  addiu      $a0, $sp, 0x25C
-    /* 7558 00894ED8 AC3A220C */  jal        func_0088EAB0
+    /* 7558 00894ED8 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 755C 00894EDC 04000524 */   addiu     $a1, $zero, 0x4
     /* 7560 00894EE0 D001A427 */  addiu      $a0, $sp, 0x1D0
-    /* 7564 00894EE4 AC3A220C */  jal        func_0088EAB0
+    /* 7564 00894EE4 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 7568 00894EE8 84000524 */   addiu     $a1, $zero, 0x84
     /* 756C 00894EEC B804508E */  lw         $s0, 0x4B8($s2)
     /* 7570 00894EF0 2D282002 */  daddu      $a1, $s1, $zero

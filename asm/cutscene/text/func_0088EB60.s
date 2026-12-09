@@ -204,7 +204,7 @@ glabel func_0088EB60
     /* 14A4 0088EE24 21108200 */  addu       $v0, $a0, $v0
     /* 14A8 0088EE28 0000648C */  lw         $a0, 0x0($v1)
     /* 14AC 0088EE2C 0000458C */  lw         $a1, 0x0($v0)
-    /* 14B0 0088EE30 043E220C */  jal        func_0088F810
+    /* 14B0 0088EE30 043E220C */  jal        AttachObjectToBone__12CCutsceneMgrFP7CObjectP7CObjecti
     /* 14B4 0088EE34 0800268E */   lw        $a2, 0x8($s1)
     /* 14B8 0088EE38 E41A838F */  lw         $v1, 0x1AE4($gp) /* Failed to symbolize address 0x0066CCD4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 14BC 0088EE3C 01001026 */  addiu      $s0, $s0, 0x1

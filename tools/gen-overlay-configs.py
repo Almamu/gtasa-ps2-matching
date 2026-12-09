@@ -37,6 +37,7 @@ options:
   symbol_addrs_path:
     - build/main/main_symbols.txt
     - config/symbol_addrs.{name}.txt
+    - config/symbol_addrs.{name}.auto.txt
   undefined_funcs_auto_path: build/analysis/{name}/undefined_funcs_auto.txt
   undefined_syms_auto_path: build/analysis/{name}/undefined_syms_auto.txt
 

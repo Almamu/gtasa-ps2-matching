@@ -57,7 +57,7 @@ glabel func_00895410
     /* 7B2C 008954AC 00000000 */  nop
   .L008954B0:
     /* 7B30 008954B0 DC00A427 */  addiu      $a0, $sp, 0xDC
-    /* 7B34 008954B4 2039220C */  jal        func_0088E480
+    /* 7B34 008954B4 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 7B38 008954B8 04000524 */   addiu     $a1, $zero, 0x4
     /* 7B3C 008954BC 2B081400 */  sltu       $at, $zero, $s4
     /* 7B40 008954C0 47002010 */  beqz       $at, .L008955E0
@@ -94,10 +94,10 @@ glabel func_00895410
     /* 7BB0 00895530 D800A427 */  addiu      $a0, $sp, 0xD8
     /* 7BB4 00895534 22006286 */  lh         $v0, 0x22($s3)
     /* 7BB8 00895538 04000524 */  addiu      $a1, $zero, 0x4
-    /* 7BBC 0089553C 2039220C */  jal        func_0088E480
+    /* 7BBC 0089553C 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 7BC0 00895540 D400A2AF */   sw        $v0, 0xD4($sp)
     /* 7BC4 00895544 D400A427 */  addiu      $a0, $sp, 0xD4
-    /* 7BC8 00895548 2039220C */  jal        func_0088E480
+    /* 7BC8 00895548 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 7BCC 0089554C 04000524 */   addiu     $a1, $zero, 0x4
     /* 7BD0 00895550 30000224 */  addiu      $v0, $zero, 0x30
     /* 7BD4 00895554 D000A2AF */  sw         $v0, 0xD0($sp)
@@ -126,10 +126,10 @@ glabel func_00895410
     /* 7C30 008955B0 000043A0 */  sb         $v1, 0x0($v0)
     /* 7C34 008955B4 41016392 */  lbu        $v1, 0x141($s3)
     /* 7C38 008955B8 CE00A227 */  addiu      $v0, $sp, 0xCE
-    /* 7C3C 008955BC 2039220C */  jal        func_0088E480
+    /* 7C3C 008955BC 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 7C40 008955C0 000043A0 */   sb        $v1, 0x0($v0)
     /* 7C44 008955C4 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 7C48 008955C8 2039220C */  jal        func_0088E480
+    /* 7C48 008955C8 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 7C4C 008955CC 30000524 */   addiu     $a1, $zero, 0x30
   .L008955D0:
     /* 7C50 008955D0 01001026 */  addiu      $s0, $s0, 0x1

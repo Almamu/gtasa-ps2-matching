@@ -17,10 +17,10 @@ glabel func_00895030
     /* 76C0 00895040 2D808000 */  daddu      $s0, $a0, $zero
     /* 76C4 00895044 2C00A0AF */  sw         $zero, 0x2C($sp)
     /* 76C8 00895048 8C00A427 */  addiu      $a0, $sp, 0x8C
-    /* 76CC 0089504C AC3A220C */  jal        func_0088EAB0
+    /* 76CC 0089504C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 76D0 00895050 3C00A0AF */   sw        $zero, 0x3C($sp)
     /* 76D4 00895054 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 76D8 00895058 AC3A220C */  jal        func_0088EAB0
+    /* 76D8 00895058 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 76DC 0089505C 60000524 */   addiu     $a1, $zero, 0x60
     /* 76E0 00895060 2D200002 */  daddu      $a0, $s0, $zero
     /* 76E4 00895064 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix

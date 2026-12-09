@@ -39,7 +39,7 @@ glabel func_0088EC20
     /* 1308 0088EC88 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 130C 0088EC8C 1A000424 */   addiu     $a0, $zero, 0x1A
     /* 1310 0088EC90 8500043C */  lui        $a0, %hi(g_interiorMan)
-    /* 1314 0088EC94 347D220C */  jal        func_0089F4D0
+    /* 1314 0088EC94 347D220C */  jal        Init__17InteriorManager_cFv
     /* 1318 0088EC98 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 131C 0088EC9C B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1320 0088ECA0 00000000 */   nop

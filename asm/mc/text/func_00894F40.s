@@ -56,10 +56,10 @@ glabel func_00894F40
     /* 766C 00894FEC 36040292 */  lbu        $v0, 0x436($s0)
     /* 7670 00894FF0 7E00A2A3 */  sb         $v0, 0x7E($sp)
     /* 7674 00894FF4 37040292 */  lbu        $v0, 0x437($s0)
-    /* 7678 00894FF8 2039220C */  jal        func_0088E480
+    /* 7678 00894FF8 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 767C 00894FFC 7F00A2A3 */   sb        $v0, 0x7F($sp)
     /* 7680 00895000 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 7684 00895004 2039220C */  jal        func_0088E480
+    /* 7684 00895004 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 7688 00895008 60000524 */   addiu     $a1, $zero, 0x60
     /* 768C 0089500C 2000A427 */  addiu      $a0, $sp, 0x20
     /* 7690 00895010 E83A040C */  jal        __dt__7CMatrixFv

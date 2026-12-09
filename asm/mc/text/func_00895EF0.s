@@ -18,25 +18,25 @@ glabel func_00895EF0
     /* 8584 00895F04 A8A90B0C */  jal        CloseHideOutGaragesBeforeSave__8CGaragesFv
     /* 8588 00895F08 0000B07F */   sq        $s0, 0x0($sp)
     /* 858C 00895F0C 780E8427 */  addiu      $a0, $gp, %gp_rel(NumGarages__8CGarages)
-    /* 8590 00895F10 2039220C */  jal        func_0088E480
+    /* 8590 00895F10 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8594 00895F14 04000524 */   addiu     $a1, $zero, 0x4
     /* 8598 00895F18 9C0E8427 */  addiu      $a0, $gp, %gp_rel(BombsAreFree__8CGarages)
-    /* 859C 00895F1C 2039220C */  jal        func_0088E480
+    /* 859C 00895F1C 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 85A0 00895F20 01000524 */   addiu     $a1, $zero, 0x1
     /* 85A4 00895F24 A00E8427 */  addiu      $a0, $gp, %gp_rel(D_0066C090)
-    /* 85A8 00895F28 2039220C */  jal        func_0088E480
+    /* 85A8 00895F28 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 85AC 00895F2C 01000524 */   addiu     $a1, $zero, 0x1
     /* 85B0 00895F30 A40E8427 */  addiu      $a0, $gp, %gp_rel(NoResprays__8CGarages)
-    /* 85B4 00895F34 2039220C */  jal        func_0088E480
+    /* 85B4 00895F34 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 85B8 00895F38 01000524 */   addiu     $a1, $zero, 0x1
     /* 85BC 00895F3C A80E8427 */  addiu      $a0, $gp, %gp_rel(CarsCollected__8CGarages)
-    /* 85C0 00895F40 2039220C */  jal        func_0088E480
+    /* 85C0 00895F40 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 85C4 00895F44 04000524 */   addiu     $a1, $zero, 0x4
     /* 85C8 00895F48 AC0E8427 */  addiu      $a0, $gp, %gp_rel(BankVansCollected__8CGarages)
-    /* 85CC 00895F4C 2039220C */  jal        func_0088E480
+    /* 85CC 00895F4C 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 85D0 00895F50 04000524 */   addiu     $a1, $zero, 0x4
     /* 85D4 00895F54 B00E8427 */  addiu      $a0, $gp, %gp_rel(PoliceCarsCollected__8CGarages)
-    /* 85D8 00895F58 2039220C */  jal        func_0088E480
+    /* 85D8 00895F58 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 85DC 00895F5C 04000524 */   addiu     $a1, $zero, 0x4
     /* 85E0 00895F60 8100103C */  lui        $s0, %hi(CarTypesCollected__8CGarages)
     /* 85E4 00895F64 2D880000 */  daddu      $s1, $zero, $zero
@@ -44,14 +44,14 @@ glabel func_00895EF0
     /* 85EC 00895F6C 00000000 */  nop
   .L00895F70:
     /* 85F0 00895F70 2D200002 */  daddu      $a0, $s0, $zero
-    /* 85F4 00895F74 2039220C */  jal        func_0088E480
+    /* 85F4 00895F74 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 85F8 00895F78 04000524 */   addiu     $a1, $zero, 0x4
     /* 85FC 00895F7C 01003126 */  addiu      $s1, $s1, 0x1
     /* 8600 00895F80 0400222A */  slti       $v0, $s1, 0x4
     /* 8604 00895F84 FAFF4014 */  bnez       $v0, .L00895F70
     /* 8608 00895F88 04001026 */   addiu     $s0, $s0, 0x4
     /* 860C 00895F8C BC0E8427 */  addiu      $a0, $gp, %gp_rel(LastTimeHelpMessage__8CGarages)
-    /* 8610 00895F90 2039220C */  jal        func_0088E480
+    /* 8610 00895F90 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8614 00895F94 04000524 */   addiu     $a1, $zero, 0x4
     /* 8618 00895F98 2D800000 */  daddu      $s0, $zero, $zero
     /* 861C 00895F9C 2D900000 */  daddu      $s2, $zero, $zero
@@ -62,7 +62,7 @@ glabel func_00895EF0
     /* 862C 00895FAC 00000000 */  nop
   .L00895FB0:
     /* 8630 00895FB0 21203202 */  addu       $a0, $s1, $s2
-    /* 8634 00895FB4 2039220C */  jal        func_0088E480
+    /* 8634 00895FB4 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8638 00895FB8 40000524 */   addiu     $a1, $zero, 0x40
     /* 863C 00895FBC 01007326 */  addiu      $s3, $s3, 0x1
     /* 8640 00895FC0 1400622A */  slti       $v0, $s3, 0x14
@@ -81,10 +81,10 @@ glabel func_00895EF0
     /* 8674 00895FF4 00000000 */  nop
   .L00895FF8:
     /* 8678 00895FF8 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 867C 00895FFC 4C57220C */  jal        func_00895D30
+    /* 867C 00895FFC 4C57220C */  jal        CopyGarageIntoSaveGarage__11CSaveGarageFP7CGarage
     /* 8680 00896000 2D280002 */   daddu     $a1, $s0, $zero
     /* 8684 00896004 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 8688 00896008 2039220C */  jal        func_0088E480
+    /* 8688 00896008 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 868C 0089600C 50000524 */   addiu     $a1, $zero, 0x50
     /* 8690 00896010 780E828F */  lw         $v0, 0xE78($gp) /* Failed to symbolize address 0x0066C068 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8694 00896014 01003126 */  addiu      $s1, $s1, 0x1

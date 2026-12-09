@@ -44,7 +44,7 @@ glabel func_008A02C0
   .L008A0338:
     /* 129B8 008A0338 0400058E */  lw         $a1, 0x4($s0)
     /* 129BC 008A033C 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
-    /* 129C0 008A0340 3084220C */  jal        func_008A10C0
+    /* 129C0 008A0340 3084220C */  jal        Initialise__23CAECutsceneTrackManagerFi
     /* 129C4 008A0344 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 129C8 008A0348 FF004230 */  andi       $v0, $v0, 0xFF
     /* 129CC 008A034C 04004014 */  bnez       $v0, .L008A0360
@@ -55,7 +55,7 @@ glabel func_008A02C0
   .L008A0360:
     /* 129E0 008A0360 0400058E */  lw         $a1, 0x4($s0)
     /* 129E4 008A0364 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
-    /* 129E8 008A0368 4084220C */  jal        func_008A1100
+    /* 129E8 008A0368 4084220C */  jal        Initialise__23CAEAmbienceTrackManagerFi
     /* 129EC 008A036C 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 129F0 008A0370 FF004230 */  andi       $v0, $v0, 0xFF
     /* 129F4 008A0374 04004014 */  bnez       $v0, .L008A0388
@@ -133,19 +133,19 @@ glabel func_008A02C0
   .L008A0480:
     /* 12B00 008A0480 0085220C */  jal        func_008A1400
     /* 12B04 008A0484 00000000 */   nop
-    /* 12B08 008A0488 3485220C */  jal        func_008A14D0
+    /* 12B08 008A0488 3485220C */  jal        StaticInitialise__17CAEPedAudioEntityFv
     /* 12B0C 008A048C 00000000 */   nop
     /* 12B10 008A0490 4485220C */  jal        func_008A1510
     /* 12B14 008A0494 00000000 */   nop
-    /* 12B18 008A0498 C885220C */  jal        func_008A1720
+    /* 12B18 008A0498 C885220C */  jal        StaticInitialise__21CAEVehicleAudioEntityFv
     /* 12B1C 008A049C 00000000 */   nop
-    /* 12B20 008A04A0 F885220C */  jal        func_008A17E0
+    /* 12B20 008A04A0 F885220C */  jal        StaticInitialise__23CAEExplosionAudioEntityFv
     /* 12B24 008A04A4 00000000 */   nop
-    /* 12B28 008A04A8 0086220C */  jal        func_008A1800
+    /* 12B28 008A04A8 0086220C */  jal        StaticInitialise__21CAEWeatherAudioEntityFv
     /* 12B2C 008A04AC 00000000 */   nop
-    /* 12B30 008A04B0 0886220C */  jal        func_008A1820
+    /* 12B30 008A04B0 0886220C */  jal        StaticInitialise__18CAEDoorAudioEntityFv
     /* 12B34 008A04B4 00000000 */   nop
-    /* 12B38 008A04B8 1086220C */  jal        func_008A1840
+    /* 12B38 008A04B8 1086220C */  jal        StaticInitialise__18CAEFireAudioEntityFv
     /* 12B3C 008A04BC 00000000 */   nop
     /* 12B40 008A04C0 1886220C */  jal        func_008A1860
     /* 12B44 008A04C4 00000000 */   nop

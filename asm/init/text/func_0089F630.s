@@ -50,7 +50,7 @@ glabel func_0089F630
     /* 11D40 0089F6C0 2A44150C */  jal        sscanf
     /* 11D44 0089F6C4 8001A727 */   addiu     $a3, $sp, 0x180
     /* 11D48 0089F6C8 2D208002 */  daddu      $a0, $s4, $zero
-    /* 11D4C 0089F6CC 187E220C */  jal        func_0089F860
+    /* 11D4C 0089F6CC 187E220C */  jal        GetGroupId__18FurnitureManager_cFPc
     /* 11D50 0089F6D0 8001A527 */   addiu     $a1, $sp, 0x180
     /* 11D54 0089F6D4 52000010 */  b          .L0089F820
     /* 11D58 0089F6D8 2D884000 */   daddu     $s1, $v0, $zero
@@ -79,7 +79,7 @@ glabel func_0089F630
     /* 11DB0 0089F730 2A44150C */  jal        sscanf
     /* 11DB4 0089F734 0002AB27 */   addiu     $t3, $sp, 0x200
     /* 11DB8 0089F738 2D208002 */  daddu      $a0, $s4, $zero
-    /* 11DBC 0089F73C 507E220C */  jal        func_0089F940
+    /* 11DBC 0089F73C 507E220C */  jal        GetSubGroupId__18FurnitureManager_cFPc
     /* 11DC0 0089F740 4001A527 */   addiu     $a1, $sp, 0x140
     /* 11DC4 0089F744 F401A393 */  lbu        $v1, 0x1F4($sp)
     /* 11DC8 0089F748 2D804000 */  daddu      $s0, $v0, $zero
@@ -127,7 +127,7 @@ glabel func_0089F630
     /* 11E6C 0089F7EC E801A993 */  lbu        $t1, 0x1E8($sp)
     /* 11E70 0089F7F0 21208202 */  addu       $a0, $s4, $v0
     /* 11E74 0089F7F4 E401AA93 */  lbu        $t2, 0x1E4($sp)
-    /* 11E78 0089F7F8 F07F220C */  jal        func_0089FFC0
+    /* 11E78 0089F7F8 F07F220C */  jal        AddFurniture__16FurnitureGroup_cFiUssUcUcUc
     /* 11E7C 0089F7FC 2D280002 */   daddu     $a1, $s0, $zero
     /* 11E80 0089F800 07000010 */  b          .L0089F820
     /* 11E84 0089F804 00000000 */   nop

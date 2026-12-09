@@ -33,14 +33,14 @@ glabel func_008910D0
     /* 37A0 00891120 86650046 */  mov.s      $f22, $f12
     /* 37A4 00891124 F800A5AF */  sw         $a1, 0xF8($sp)
     /* 37A8 00891128 466D0046 */  mov.s      $f21, $f13
-    /* 37AC 0089112C 8900053C */  lui        $a1, %hi(func_00891070)
+    /* 37AC 0089112C 8900053C */  lui        $a1, %hi(FindAtomicFromNameCB__FP8RpAtomicPv)
     /* 37B0 00891130 06750046 */  mov.s      $f20, $f14
     /* 37B4 00891134 72E40D0C */  jal        RpClumpForAllAtomics
-    /* 37B8 00891138 7010A524 */   addiu     $a1, $a1, %lo(func_00891070)
+    /* 37B8 00891138 7010A524 */   addiu     $a1, $a1, %lo(FindAtomicFromNameCB__FP8RpAtomicPv)
     /* 37BC 0089113C 0000428E */  lw         $v0, 0x0($s2)
-    /* 37C0 00891140 8900053C */  lui        $a1, %hi(func_00891070)
+    /* 37C0 00891140 8900053C */  lui        $a1, %hi(FindAtomicFromNameCB__FP8RpAtomicPv)
     /* 37C4 00891144 2D202002 */  daddu      $a0, $s1, $zero
-    /* 37C8 00891148 7010A524 */  addiu      $a1, $a1, %lo(func_00891070)
+    /* 37C8 00891148 7010A524 */  addiu      $a1, $a1, %lo(FindAtomicFromNameCB__FP8RpAtomicPv)
     /* 37CC 0089114C F000A627 */  addiu      $a2, $sp, 0xF0
     /* 37D0 00891150 F400B227 */  addiu      $s2, $sp, 0xF4
     /* 37D4 00891154 7001A2AF */  sw         $v0, 0x170($sp)
@@ -49,9 +49,9 @@ glabel func_008910D0
     /* 37E0 00891160 F000B3AF */   sw        $s3, 0xF0($sp)
     /* 37E4 00891164 0000428E */  lw         $v0, 0x0($s2)
     /* 37E8 00891168 2D202002 */  daddu      $a0, $s1, $zero
-    /* 37EC 0089116C 8900053C */  lui        $a1, %hi(func_00891070)
+    /* 37EC 0089116C 8900053C */  lui        $a1, %hi(FindAtomicFromNameCB__FP8RpAtomicPv)
     /* 37F0 00891170 EC00B127 */  addiu      $s1, $sp, 0xEC
-    /* 37F4 00891174 7010A524 */  addiu      $a1, $a1, %lo(func_00891070)
+    /* 37F4 00891174 7010A524 */  addiu      $a1, $a1, %lo(FindAtomicFromNameCB__FP8RpAtomicPv)
     /* 37F8 00891178 E800A627 */  addiu      $a2, $sp, 0xE8
     /* 37FC 0089117C 7401A2AF */  sw         $v0, 0x174($sp)
     /* 3800 00891180 000020AE */  sw         $zero, 0x0($s1)

@@ -251,7 +251,7 @@ glabel func_0088DA90
     /* 498 0088DE18 8001A527 */  addiu      $a1, $sp, 0x180
     /* 49C 0088DE1C 00040624 */  addiu      $a2, $zero, 0x400
     /* 4A0 0088DE20 2D980000 */  daddu      $s3, $zero, $zero
-    /* 4A4 0088DE24 8036220C */  jal        func_0088DA00
+    /* 4A4 0088DE24 8036220C */  jal        GetNextLine__FPCcPcUi
     /* 4A8 0088DE28 2D900000 */   daddu     $s2, $zero, $zero
     /* 4AC 0088DE2C E2014010 */  beqz       $v0, .L0088E5B8
     /* 4B0 0088DE30 2DB04000 */   daddu     $s6, $v0, $zero
@@ -759,7 +759,7 @@ glabel func_0088DA90
   .L0088E5A0:
     /* C20 0088E5A0 2D20C002 */  daddu      $a0, $s6, $zero
     /* C24 0088E5A4 8001A527 */  addiu      $a1, $sp, 0x180
-    /* C28 0088E5A8 8036220C */  jal        func_0088DA00
+    /* C28 0088E5A8 8036220C */  jal        GetNextLine__FPCcPcUi
     /* C2C 0088E5AC 00040624 */   addiu     $a2, $zero, 0x400
     /* C30 0088E5B0 21FE4014 */  bnez       $v0, .L0088DE38
     /* C34 0088E5B4 2DB04000 */   daddu     $s6, $v0, $zero

@@ -51,7 +51,7 @@ glabel func_008961C0
     /* 88D8 00896258 4000A28F */  lw         $v0, 0x40($sp)
     /* 88DC 0089625C 5800A427 */  addiu      $a0, $sp, 0x58
     /* 88E0 00896260 04000524 */  addiu      $a1, $zero, 0x4
-    /* 88E4 00896264 2039220C */  jal        func_0088E480
+    /* 88E4 00896264 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 88E8 00896268 5800A2AF */   sw        $v0, 0x58($sp)
     /* 88EC 0089626C 5800B18F */  lw         $s1, 0x58($sp)
     /* 88F0 00896270 0B000010 */  b          .L008962A0
@@ -60,7 +60,7 @@ glabel func_008961C0
     /* 88F8 00896278 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
     /* 88FC 0089627C F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
     /* 8900 00896280 00C80534 */  ori        $a1, $zero, 0xC800
-    /* 8904 00896284 2039220C */  jal        func_0088E480
+    /* 8904 00896284 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8908 00896288 21205000 */   addu      $a0, $v0, $s0
     /* 890C 0089628C FF7F0326 */  addiu      $v1, $s0, 0x7FFF
     /* 8910 00896290 00802226 */  addiu      $v0, $s1, -0x8000
@@ -74,7 +74,7 @@ glabel func_008961C0
     /* 892C 008962AC 6B00023C */   lui       $v0, %hi(ScriptSpace__11CTheScripts)
     /* 8930 008962B0 2D282002 */  daddu      $a1, $s1, $zero
     /* 8934 008962B4 F0204224 */  addiu      $v0, $v0, %lo(ScriptSpace__11CTheScripts)
-    /* 8938 008962B8 2039220C */  jal        func_0088E480
+    /* 8938 008962B8 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 893C 008962BC 21205000 */   addu      $a0, $v0, $s0
     /* 8940 008962C0 0B000010 */  b          .L008962F0
     /* 8944 008962C4 2D900000 */   daddu     $s2, $zero, $zero
@@ -85,7 +85,7 @@ glabel func_008961C0
     /* 8954 008962D4 6F00023C */  lui        $v0, %hi(ScriptsForBrains__11CTheScripts)
     /* 8958 008962D8 80180300 */  sll        $v1, $v1, 2
     /* 895C 008962DC 90504224 */  addiu      $v0, $v0, %lo(ScriptsForBrains__11CTheScripts)
-    /* 8960 008962E0 2039220C */  jal        func_0088E480
+    /* 8960 008962E0 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8964 008962E4 21204300 */   addu      $a0, $v0, $v1
     /* 8968 008962E8 01005226 */  addiu      $s2, $s2, 0x1
     /* 896C 008962EC 00000000 */  nop
@@ -93,10 +93,10 @@ glabel func_008961C0
     /* 8970 008962F0 4600422E */  sltiu      $v0, $s2, 0x46
     /* 8974 008962F4 F4FF4014 */  bnez       $v0, .L008962C8
     /* 8978 008962F8 20048427 */   addiu     $a0, $gp, %gp_rel(OnAMissionFlag__11CTheScripts)
-    /* 897C 008962FC 2039220C */  jal        func_0088E480
+    /* 897C 008962FC 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8980 00896300 04000524 */   addiu     $a1, $zero, 0x4
     /* 8984 00896304 24048427 */  addiu      $a0, $gp, %gp_rel(LastMissionPassedTime__11CTheScripts)
-    /* 8988 00896308 2039220C */  jal        func_0088E480
+    /* 8988 00896308 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 898C 0089630C 04000524 */   addiu     $a1, $zero, 0x4
     /* 8990 00896310 2F000010 */  b          .L008963D0
     /* 8994 00896314 2D900000 */   daddu     $s2, $zero, $zero
@@ -124,10 +124,10 @@ glabel func_008961C0
     /* 89E4 00896364 4C00A0AF */  sw         $zero, 0x4C($sp)
   .L00896368:
     /* 89E8 00896368 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 89EC 0089636C 2039220C */  jal        func_0088E480
+    /* 89EC 0089636C 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 89F0 00896370 04000524 */   addiu     $a1, $zero, 0x4
     /* 89F4 00896374 4C00A427 */  addiu      $a0, $sp, 0x4C
-    /* 89F8 00896378 2039220C */  jal        func_0088E480
+    /* 89F8 00896378 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 89FC 0089637C 04000524 */   addiu     $a1, $zero, 0x4
     /* 8A00 00896380 40181200 */  sll        $v1, $s2, 1
     /* 8A04 00896384 7000023C */  lui        $v0, %hi(BuildingSwapArray__11CTheScripts)
@@ -136,7 +136,7 @@ glabel func_008961C0
     /* 8A10 00896390 80180300 */  sll        $v1, $v1, 2
     /* 8A14 00896394 04000524 */  addiu      $a1, $zero, 0x4
     /* 8A18 00896398 21104300 */  addu       $v0, $v0, $v1
-    /* 8A1C 0089639C 2039220C */  jal        func_0088E480
+    /* 8A1C 0089639C 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8A20 008963A0 04004424 */   addiu     $a0, $v0, 0x4
     /* 8A24 008963A4 40181200 */  sll        $v1, $s2, 1
     /* 8A28 008963A8 7000023C */  lui        $v0, %hi(BuildingSwapArray__11CTheScripts)
@@ -145,7 +145,7 @@ glabel func_008961C0
     /* 8A34 008963B4 80180300 */  sll        $v1, $v1, 2
     /* 8A38 008963B8 04000524 */  addiu      $a1, $zero, 0x4
     /* 8A3C 008963BC 21104300 */  addu       $v0, $v0, $v1
-    /* 8A40 008963C0 2039220C */  jal        func_0088E480
+    /* 8A40 008963C0 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8A44 008963C4 08004424 */   addiu     $a0, $v0, 0x8
     /* 8A48 008963C8 01005226 */  addiu      $s2, $s2, 0x1
     /* 8A4C 008963CC 00000000 */  nop
@@ -185,7 +185,7 @@ glabel func_008961C0
     /* 8AC8 00896448 03000224 */   addiu     $v0, $zero, 0x3
     /* 8ACC 0089644C 5000A2AF */  sw         $v0, 0x50($sp)
     /* 8AD0 00896450 0000A58C */  lw         $a1, 0x0($a1)
-    /* 8AD4 00896454 0463220C */  jal        func_00898C10
+    /* 8AD4 00896454 0463220C */  jal        GetJustIndex_NoFreeAssert__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
     /* 8AD8 00896458 3408848F */   lw        $a0, 0x834($gp) /* Failed to symbolize address 0x0066BA24 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8ADC 0089645C 4800A2AF */  sw         $v0, 0x48($sp)
     /* 8AE0 00896460 4800A28F */  lw         $v0, 0x48($sp)
@@ -210,10 +210,10 @@ glabel func_008961C0
     /* 8B24 008964A4 4800A0AF */  sw         $zero, 0x48($sp)
   .L008964A8:
     /* 8B28 008964A8 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 8B2C 008964AC 2039220C */  jal        func_0088E480
+    /* 8B2C 008964AC 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8B30 008964B0 04000524 */   addiu     $a1, $zero, 0x4
     /* 8B34 008964B4 4800A427 */  addiu      $a0, $sp, 0x48
-    /* 8B38 008964B8 2039220C */  jal        func_0088E480
+    /* 8B38 008964B8 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8B3C 008964BC 04000524 */   addiu     $a1, $zero, 0x4
     /* 8B40 008964C0 01005226 */  addiu      $s2, $s2, 0x1
     /* 8B44 008964C4 00000000 */  nop
@@ -229,7 +229,7 @@ glabel func_008961C0
     /* 8B64 008964E4 80181200 */  sll        $v1, $s2, 2
     /* 8B68 008964E8 00D14224 */  addiu      $v0, $v0, %lo(VehicleModelsBlockedByScript__11CTheScripts)
     /* 8B6C 008964EC 04000524 */  addiu      $a1, $zero, 0x4
-    /* 8B70 008964F0 2039220C */  jal        func_0088E480
+    /* 8B70 008964F0 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8B74 008964F4 21204300 */   addu      $a0, $v0, $v1
     /* 8B78 008964F8 01005226 */  addiu      $s2, $s2, 0x1
     /* 8B7C 008964FC 00000000 */  nop
@@ -245,7 +245,7 @@ glabel func_008961C0
     /* 8B9C 0089651C C0181200 */  sll        $v1, $s2, 3
     /* 8BA0 00896520 F0D14224 */  addiu      $v0, $v0, %lo(ScriptConnectLodsObjects__11CTheScripts)
     /* 8BA4 00896524 08000524 */  addiu      $a1, $zero, 0x8
-    /* 8BA8 00896528 2039220C */  jal        func_0088E480
+    /* 8BA8 00896528 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8BAC 0089652C 21204300 */   addu      $a0, $v0, $v1
     /* 8BB0 00896530 01005226 */  addiu      $s2, $s2, 0x1
     /* 8BB4 00896534 00000000 */  nop
@@ -263,7 +263,7 @@ glabel func_008961C0
     /* 8BDC 0089655C 7000023C */  lui        $v0, %hi(ScriptAttachedAnimGroups__11CTheScripts)
     /* 8BE0 00896560 80180300 */  sll        $v1, $v1, 2
     /* 8BE4 00896564 50D14224 */  addiu      $v0, $v0, %lo(ScriptAttachedAnimGroups__11CTheScripts)
-    /* 8BE8 00896568 2039220C */  jal        func_0088E480
+    /* 8BE8 00896568 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8BEC 0089656C 21204300 */   addu      $a0, $v0, $v1
     /* 8BF0 00896570 01005226 */  addiu      $s2, $s2, 0x1
     /* 8BF4 00896574 00000000 */  nop
@@ -271,25 +271,25 @@ glabel func_008961C0
     /* 8BF8 00896578 0800422E */  sltiu      $v0, $s2, 0x8
     /* 8BFC 0089657C F4FF4014 */  bnez       $v0, .L00896550
     /* 8C00 00896580 58048427 */   addiu     $a0, $gp, %gp_rel(D_0066B648)
-    /* 8C04 00896584 2039220C */  jal        func_0088E480
+    /* 8C04 00896584 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C08 00896588 01000524 */   addiu     $a1, $zero, 0x1
     /* 8C0C 0089658C 84048427 */  addiu      $a0, $gp, %gp_rel(D_0066B674)
-    /* 8C10 00896590 2039220C */  jal        func_0088E480
+    /* 8C10 00896590 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C14 00896594 01000524 */   addiu     $a1, $zero, 0x1
     /* 8C18 00896598 5C048427 */  addiu      $a0, $gp, %gp_rel(D_0066B64C)
-    /* 8C1C 0089659C 2039220C */  jal        func_0088E480
+    /* 8C1C 0089659C 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C20 008965A0 04000524 */   addiu     $a1, $zero, 0x4
     /* 8C24 008965A4 60048427 */  addiu      $a0, $gp, %gp_rel(D_0066B650)
-    /* 8C28 008965A8 2039220C */  jal        func_0088E480
+    /* 8C28 008965A8 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C2C 008965AC 04000524 */   addiu     $a1, $zero, 0x4
     /* 8C30 008965B0 64048427 */  addiu      $a0, $gp, %gp_rel(D_0066B654)
-    /* 8C34 008965B4 2039220C */  jal        func_0088E480
+    /* 8C34 008965B4 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C38 008965B8 02000524 */   addiu     $a1, $zero, 0x2
     /* 8C3C 008965BC 68048427 */  addiu      $a0, $gp, %gp_rel(D_0066B658)
-    /* 8C40 008965C0 2039220C */  jal        func_0088E480
+    /* 8C40 008965C0 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C44 008965C4 02000524 */   addiu     $a1, $zero, 0x2
     /* 8C48 008965C8 6C048427 */  addiu      $a0, $gp, %gp_rel(D_0066B65C)
-    /* 8C4C 008965CC 2039220C */  jal        func_0088E480
+    /* 8C4C 008965CC 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C50 008965D0 04000524 */   addiu     $a1, $zero, 0x4
     /* 8C54 008965D4 1804918F */  lw         $s1, 0x418($gp) /* Failed to symbolize address 0x0066B608 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8C58 008965D8 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -313,7 +313,7 @@ glabel func_008961C0
   .L00896618:
     /* 8C98 00896618 F3FF2016 */  bnez       $s1, .L008965E8
     /* 8C9C 0089661C 5400A427 */   addiu     $a0, $sp, 0x54
-    /* 8CA0 00896620 2039220C */  jal        func_0088E480
+    /* 8CA0 00896620 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8CA4 00896624 04000524 */   addiu     $a1, $zero, 0x4
     /* 8CA8 00896628 03000010 */  b          .L00896638
     /* 8CAC 0089662C 1804918F */   lw        $s1, 0x418($gp) /* Failed to symbolize address 0x0066B608 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -341,10 +341,10 @@ glabel func_008961C0
     /* 8CF8 00896678 00000000 */   nop
     /* 8CFC 0089667C 5E00A2A7 */  sh         $v0, 0x5E($sp)
     /* 8D00 00896680 5E00A427 */  addiu      $a0, $sp, 0x5E
-    /* 8D04 00896684 2039220C */  jal        func_0088E480
+    /* 8D04 00896684 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8D08 00896688 02000524 */   addiu     $a1, $zero, 0x2
     /* 8D0C 0089668C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 8D10 00896690 2039220C */  jal        func_0088E480
+    /* 8D10 00896690 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8D14 00896694 E0000524 */   addiu     $a1, $zero, 0xE0
     /* 8D18 00896698 1400238E */  lw         $v1, 0x14($s1)
     /* 8D1C 0089669C 6B00023C */  lui        $v0, %hi(ScriptSpace__11CTheScripts)
@@ -352,7 +352,7 @@ glabel func_008961C0
     /* 8D24 008966A4 4400A427 */  addiu      $a0, $sp, 0x44
     /* 8D28 008966A8 04000524 */  addiu      $a1, $zero, 0x4
     /* 8D2C 008966AC 23106200 */  subu       $v0, $v1, $v0
-    /* 8D30 008966B0 2039220C */  jal        func_0088E480
+    /* 8D30 008966B0 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8D34 008966B4 4400A2AF */   sw        $v0, 0x44($sp)
     /* 8D38 008966B8 11000010 */  b          .L00896700
     /* 8D3C 008966BC 2D900000 */   daddu     $s2, $zero, $zero
@@ -372,7 +372,7 @@ glabel func_008961C0
     /* 8D6C 008966EC 4400A2AF */  sw         $v0, 0x44($sp)
   .L008966F0:
     /* 8D70 008966F0 4400A427 */  addiu      $a0, $sp, 0x44
-    /* 8D74 008966F4 2039220C */  jal        func_0088E480
+    /* 8D74 008966F4 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8D78 008966F8 04000524 */   addiu     $a1, $zero, 0x4
     /* 8D7C 008966FC 01005226 */  addiu      $s2, $s2, 0x1
   .L00896700:

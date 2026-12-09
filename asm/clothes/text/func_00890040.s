@@ -218,9 +218,9 @@ glabel func_00890040
   .L00890330:
     /* 29B0 00890330 FF002232 */  andi       $v0, $s1, 0xFF
     /* 29B4 00890334 0C004014 */  bnez       $v0, .L00890368
-    /* 29B8 00890338 8900053C */   lui       $a1, %hi(func_0088FB40)
+    /* 29B8 00890338 8900053C */   lui       $a1, %hi(RemoveTexturesCB__FP9RwTexturePv)
     /* 29BC 0089033C 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 29C0 00890340 40FBA524 */  addiu      $a1, $a1, %lo(func_0088FB40)
+    /* 29C0 00890340 40FBA524 */  addiu      $a1, $a1, %lo(RemoveTexturesCB__FP9RwTexturePv)
     /* 29C4 00890344 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 29C8 00890348 2D300000 */   daddu     $a2, $zero, $zero
     /* 29CC 0089034C AC01ACC7 */  lwc1       $f12, 0x1AC($sp)
@@ -315,7 +315,7 @@ glabel func_00890040
     /* 2B20 008904A0 EED10D0C */  jal        func_003747B8
     /* 2B24 008904A4 2D284000 */   daddu     $a1, $v0, $zero
     /* 2B28 008904A8 9401A58F */  lw         $a1, 0x194($sp)
-    /* 2B2C 008904AC DC48220C */  jal        func_00892370
+    /* 2B2C 008904AC DC48220C */  jal        DestroySkinArrays__15CClothesBuilderFP15RwMatrixWeightsPUi
     /* 2B30 008904B0 9801A48F */   lw        $a0, 0x198($sp)
     /* 2B34 008904B4 2000628E */  lw         $v0, 0x20($s3)
     /* 2B38 008904B8 0000658E */  lw         $a1, 0x0($s3)

@@ -11925,3 +11925,342 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - ComputeEventSourceType__12CEventSourceFRC6CEventRC4CPed
+init:
+- src: src/Game/Audio/AudioEngineInit_overlay.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - Initialise__23CAEAmbienceTrackManagerFi
+  - Initialise__23CAECutsceneTrackManagerFi
+  - StaticInitialise__17CAEPedAudioEntityFv
+  - StaticInitialise__18CAEDoorAudioEntityFv
+  - StaticInitialise__18CAEFireAudioEntityFv
+  - StaticInitialise__21CAEVehicleAudioEntityFv
+  - StaticInitialise__21CAEWeatherAudioEntityFv
+  - StaticInitialise__23CAEExplosionAudioEntityFv
+- src: src/Game/Core/Init_overlay.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - GetHitLevel__16CTaskSimpleFightFPCc
+  - GetHitSound__16CTaskSimpleFightFi
+  - Initialise__11CWeaponInfoFv
+  - Initialise__12CAnimManagerFv
+  - Initialise__16cHandlingDataMgrFv
+  - LoadCarGroups__11CPopulationFv
+  - LoadEventIndices__19CDecisionMakerTypesFPiPCc
+  - LoadMeleeData__16CTaskSimpleFightFv
+  - LoadPedGroups__11CPopulationFv
+  - LoadPedStats__9CPedStatsFv
+  constants:
+    '@14383': 0x008A21A0
+    '@14385': 0x008A21C0
+    '@14430': 0x008A21E8
+    '@15921': 0x008A2610
+    '@16029': 0x008A2620
+    '@16232': 0x008A2630
+    '@16234': 0x008A2640
+    '@16235': 0x008A2650
+    '@16236': 0x008A2660
+    '@16239': 0x008A2670
+    '@16240': 0x008A2690
+    '@16242': 0x008A26A0
+    '@16243': 0x008A26B0
+    '@16244': 0x008A4890
+    '@16296': 0x008A48C0
+  shared:
+    '@14384': 0x0066A260
+    '@14429': 0x0066A264
+    '@14431': 0x0066A268
+    '@14432': 0x0066A26C
+    '@14433': 0x0066A270
+    '@15211': 0x0066A2A0
+    '@15920': 0x0066A308
+    '@15922': 0x0066A310
+    '@15923': 0x0066A314
+    '@16028': 0x0066A318
+    '@16030': 0x0066A320
+    '@16031': 0x0066A324
+    '@16233': 0x0066A328
+    '@16237': 0x0066A330
+    '@16238': 0x0066A338
+    '@16241': 0x0066A340
+- src: src/Game/Effects/fxLoad.cpp
+  matched:
+  - LoadTextures__13FxEmitterBP_cFP10FxName32_ti
+  shared:
+    '@1469': 0x0066A3B8
+    '@1470': 0x0066A3C0
+    '@1471': 0x0066A3C8
+    '@1472': 0x0066A3D0
+    '@1473': 0x0066A3D8
+    '@1474': 0x0066A3E0
+    '@1475': 0x0066A3E8
+- src: src/Game/Interiors/InteriorInit_overlay.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - AddFurniture__16FurnitureGroup_cFiUssUcUcUc
+  - GetGroupId__18FurnitureManager_cFPc
+  - GetSubGroupId__18FurnitureManager_cFPc
+  - Init__17InteriorManager_cFv
+  constants:
+    '@2191': 0x008A3418
+    '@2192': 0x008A3428
+    '@2193': 0x008A3438
+    '@2194': 0x008A3448
+    '@2355': 0x008A3458
+    '@2356': 0x008A3468
+    '@2357': 0x008A3478
+    '@2358': 0x008A3488
+    '@2359': 0x008A3498
+    '@2360': 0x008A34A8
+    '@2361': 0x008A34B8
+    '@2362': 0x008A34C8
+    '@2363': 0x008A34D8
+    '@2364': 0x008A34E8
+    '@2365': 0x008A34F8
+    '@2366': 0x008A3508
+    '@2367': 0x008A3518
+    '@2368': 0x008A3528
+    '@2369': 0x008A3538
+    '@2370': 0x008A3548
+    '@2371': 0x008A3558
+    '@2372': 0x008A3570
+    '@2373': 0x008A3590
+    '@2374': 0x008A35A8
+    '@2375': 0x008A35B8
+    '@2376': 0x008A35D0
+    '@2377': 0x008A35E0
+    '@2378': 0x008A35F0
+    '@2379': 0x008A3600
+    '@2380': 0x008A3610
+    '@2381': 0x008A3628
+    '@2382': 0x008A3638
+    '@2383': 0x008A3650
+    '@2384': 0x008A3660
+    '@2385': 0x008A3670
+    '@2386': 0x008A3680
+    '@2387': 0x008A3690
+    '@2388': 0x008A36A8
+    '@2389': 0x008A36B8
+    '@2390': 0x008A36C8
+    '@2391': 0x008A36E0
+    '@2392': 0x008A3700
+    '@2393': 0x008A3720
+    '@2394': 0x008A3740
+    '@2395': 0x008A3760
+    '@2396': 0x008A3780
+    '@2397': 0x008A37A0
+    '@2398': 0x008A37B8
+    '@2399': 0x008A37C8
+    '@2400': 0x008A37D8
+    '@2401': 0x008A37E8
+    '@2402': 0x008A37F8
+    '@2403': 0x008A3808
+    '@2404': 0x008A3818
+    '@2405': 0x008A3828
+  shared:
+    '@2190': 0x0066A648
+    '@2195': 0x0066A650
+- src: src/Game/Pipes/CustomBuildingRenderer.cpp
+  matched:
+  - Initialise__23CCustomBuildingRendererFv
+clothes:
+- src: src/Game/Clothes/ClothesBuilder.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - AddColour__15CClothesBuilderFP6RwRGBA
+  - BuildBoneIndexConversionTable__15CClothesBuilderFPUcP16RpHAnimHierarchyi
+  - DestroySkinArrays__15CClothesBuilderFP15RwMatrixWeightsPUi
+  - FindAtomicFromNameCB__FP8RpAtomicPv
+  - InitPaletteOctTree__15CClothesBuilderFi
+  - RemoveTexturesCB__FP9RwTexturePv
+  constants:
+    gOctTree: 0x008948A0
+- src: src/Game/Clothes/OctTree.cpp
+  matched:
+  - Delete__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
+  - GetJustIndex__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
+  - InitPool__8COctTreeFPvi
+  - Init__26CPool_LT_8COctTree_CM_8COctTree_GT_FiP8COctTreePUc
+  constants:
+    octTreePool: 0x00894880
+fileload:
+- src: src/Game/Core/FileLoader_overlay.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - AddTexDictionaries__11CFileLoaderFP15RwTexDictionaryP15RwTexDictionary
+  - FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
+  - Load2dEffect__11CFileLoaderFPCc
+  - LoadAtomicFile__11CFileLoaderFPCc
+  - LoadAudioZone__11CFileLoaderFPCc
+  - LoadCarGenerator__11CFileLoaderFPCci
+  - LoadClumpFile__11CFileLoaderFPCc
+  - LoadCullZone__11CFileLoaderFPCc
+  - LoadGarage__11CFileLoaderFPCc
+  - LoadPathHeader__11CFileLoaderFPCcRi
+  - LoadPickup__11CFileLoaderFPCc
+  - LoadTXDParent__11CFileLoaderFPCc
+  - LoadTexDictionary__11CFileLoaderFPCc
+  - LoadTimeCyclesModifier__11CFileLoaderFPCc
+  - LoadVehicleColours__17CVehicleModelInfoFv
+  - LoadVehicleObject__11CFileLoaderFPCc
+  - __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
+  constants:
+    '@6528': 0x00896840
+    '@6610': 0x00896CB0
+    '@6744': 0x00896D40
+    '@6817': 0x00896D68
+    '@6818': 0x00897BA0
+    '@6867': 0x00896DA0
+    '@6868': 0x00896DD0
+    '@6914': 0x00896E20
+    '@6915': 0x00896E40
+    '@7766': 0x00896780
+    '@7780': 0x008967B0
+    '@7781': 0x008967C0
+    '@7782': 0x008967D0
+    '@7787': 0x008967E0
+    '@7788': 0x008967F0
+    '@7789': 0x00896800
+    '@7916': 0x008968B0
+    '@7918': 0x008968E0
+    '@7920': 0x00896910
+    '@7922': 0x00896940
+    '@7994': 0x00896968
+    '@7996': 0x00896978
+    '@7998': 0x00896988
+    '@8000': 0x00896998
+    '@8104': 0x008969A8
+    '@8105': 0x008969B8
+    '@8106': 0x008969D0
+    '@8107': 0x00896A00
+    '@8108': 0x00896A20
+    '@8109': 0x00896A50
+    '@8110': 0x00896A70
+    '@8111': 0x00896AB0
+    '@8112': 0x00896B30
+    '@8113': 0x00896B60
+    '@8114': 0x00896B80
+    '@8115': 0x00896BA0
+    '@8116': 0x00897B30
+    '@8419': 0x00896CE0
+    '@8921': 0x008979B0
+    '@8923': 0x008979C8
+    '@8924': 0x008979E0
+    '@8925': 0x00897A20
+    MoveTexturesCB__FP9RwTexturePv: 0x0088E0E0
+  shared:
+    '@7764': 0x0066A900
+    '@7765': 0x0066A908
+    '@7767': 0x0066A910
+    '@7768': 0x0066A918
+    '@7769': 0x0066A920
+    '@7770': 0x0066A928
+    '@7771': 0x0066A930
+    '@7772': 0x0066A938
+    '@7773': 0x0066A940
+    '@7774': 0x0066A948
+    '@7775': 0x0066A950
+    '@7776': 0x0066A958
+    '@7777': 0x0066A960
+    '@7778': 0x0066A968
+    '@7779': 0x0066A970
+    '@7783': 0x0066A978
+    '@7784': 0x0066A980
+    '@7785': 0x0066A988
+    '@7786': 0x0066A990
+    '@7790': 0x0066A998
+    '@7791': 0x0066A9A0
+    '@7891': 0x0066A9A8
+    '@8922': 0x0066AB04
+mc:
+- src: src/Game/SaveLoad/GenericGameStorage_overlap.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError
+  constants:
+    '@4498': 0x00898E00
+    '@4502': 0x00898E18
+    '@4505': 0x00898E28
+    '@4510': 0x00898E38
+    '@4511': 0x00898E48
+    '@4512': 0x00898E60
+    '@4513': 0x00898E78
+    '@4515': 0x00898E88
+    '@4516': 0x00898E98
+    '@4517': 0x00898EA8
+    '@4520': 0x00898EB8
+    '@4521': 0x00898EC8
+    '@4522': 0x00898ED8
+    '@4523': 0x00898EE8
+    '@4524': 0x00898F00
+    '@4525': 0x00898F20
+    '@4526': 0x00898F40
+    '@4527': 0x008997E0
+  shared:
+    '@4499': 0x0066AB10
+    '@4500': 0x0066AB18
+    '@4501': 0x0066AB20
+    '@4503': 0x0066AB28
+    '@4504': 0x0066AB30
+    '@4506': 0x0066AB38
+    '@4507': 0x0066AB40
+    '@4508': 0x0066AB48
+    '@4509': 0x0066AB50
+    '@4514': 0x0066AB58
+    '@4518': 0x0066AB60
+    '@4519': 0x0066AB68
+- src: src/Game/SaveLoad/savegame_overlay.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - Construct__24CPlayerInfoSaveStructureFP11CPlayerInfo
+  - CopyGarageIntoSaveGarage__11CSaveGarageFP7CGarage
+  - CopyGarageOutOfSaveGarage__11CSaveGarageFP7CGarage
+  - DoScriptSetupAfterPoolsHaveLoaded__11CTheScriptsFv
+  - Extract__24CPlayerInfoSaveStructureFP11CPlayerInfo
+  - GetJustIndex_NoFreeAssert__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
+  - GetJustIndex_NoFreeAssert__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
+  - IsValidPtr__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
+  - Load__10CSetPiecesFv
+  - Load__10CStreamingFv
+  - Load__11CPlayerInfoFv
+  - Load__11CTagManagerFv
+  - Load__17CEntryExitManagerFv
+  - Load__6CGangsFv
+  - Load__6CRadarFv
+  - Load__6CStatsFv
+  - Load__8CPedTypeFv
+  - Load__8CPickupsFv
+  - Load__8CRestartFv
+  - Load__9CGangWarsFv
+  - Load__9CIplStoreFv
+  - Load__9CPathFindFv
+  - Load__9CShoppingFv
+  - Save__10CSetPiecesFv
+  - Save__10CStreamingFv
+  - Save__11CPlayerInfoFv
+  - Save__11CTagManagerFv
+  - Save__17CStuntJumpManagerFv
+  - Save__17CTheCarGeneratorsFv
+  - Save__20CAERadioTrackManagerFv
+  - Save__6CGangsFv
+  - Save__6CRadarFv
+  - Save__6CStatsFv
+  - Save__8CPedTypeFv
+  - Save__8CPickupsFv
+  - Save__8CRestartFv
+  - Save__9CGangWarsFv
+  - Save__9CIplStoreFv
+  - Save__9CPathFindFv
+  - Save__9CShoppingFv
+  - Save__9CTheZonesFv
+cutscene:
+- src: src/Game/Animation/CutsceneMgr_overlay.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - AttachObjectToBone__12CCutsceneMgrFP7CObjectP7CObjecti
+  - CalculateBoundingSphereRadiusCB__FP8RpAtomicPv
+  - GetNextLine__FPCcPcUi
+- src: src/Game/Renderer/RealTimeShadow.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - Im2DRenderQuad__Ffffffff

@@ -16,19 +16,19 @@ glabel func_00896E30
     /* 94BC 00896E3C 04000524 */  addiu      $a1, $zero, 0x4
     /* 94C0 00896E40 2000B27F */  sq         $s2, 0x20($sp)
     /* 94C4 00896E44 1000B17F */  sq         $s1, 0x10($sp)
-    /* 94C8 00896E48 AC3A220C */  jal        func_0088EAB0
+    /* 94C8 00896E48 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 94CC 00896E4C 0000B07F */   sq        $s0, 0x0($sp)
     /* 94D0 00896E50 A8BB8427 */  addiu      $a0, $gp, %gp_rel(bPenaltyForDeathApplies__10CGameLogic)
-    /* 94D4 00896E54 AC3A220C */  jal        func_0088EAB0
+    /* 94D4 00896E54 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 94D8 00896E58 01000524 */   addiu     $a1, $zero, 0x1
     /* 94DC 00896E5C ACBB8427 */  addiu      $a0, $gp, %gp_rel(bPenaltyForArrestApplies__10CGameLogic)
-    /* 94E0 00896E60 AC3A220C */  jal        func_0088EAB0
+    /* 94E0 00896E60 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 94E4 00896E64 01000524 */   addiu     $a1, $zero, 0x1
     /* 94E8 00896E68 B40A8427 */  addiu      $a0, $gp, %gp_rel(GameState__10CGameLogic)
-    /* 94EC 00896E6C AC3A220C */  jal        func_0088EAB0
+    /* 94EC 00896E6C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 94F0 00896E70 01000524 */   addiu     $a1, $zero, 0x1
     /* 94F4 00896E74 B80A8427 */  addiu      $a0, $gp, %gp_rel(TimeOfLastEvent__10CGameLogic)
-    /* 94F8 00896E78 AC3A220C */  jal        func_0088EAB0
+    /* 94F8 00896E78 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 94FC 00896E7C 04000524 */   addiu     $a1, $zero, 0x4
     /* 9500 00896E80 D40A828F */  lw         $v0, 0xAD4($gp) /* Failed to symbolize address 0x0066BCC4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 9504 00896E84 2A080200 */  slt        $at, $zero, $v0
@@ -40,10 +40,10 @@ glabel func_00896E30
     /* 951C 00896E9C 60191026 */  addiu      $s0, $s0, %lo(D_007C1960)
   .L00896EA0:
     /* 9520 00896EA0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 9524 00896EA4 AC3A220C */  jal        func_0088EAB0
+    /* 9524 00896EA4 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 9528 00896EA8 0C000524 */   addiu     $a1, $zero, 0xC
     /* 952C 00896EAC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 9530 00896EB0 AC3A220C */  jal        func_0088EAB0
+    /* 9530 00896EB0 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 9534 00896EB4 04000524 */   addiu     $a1, $zero, 0x4
     /* 9538 00896EB8 D40A828F */  lw         $v0, 0xAD4($gp) /* Failed to symbolize address 0x0066BCC4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 953C 00896EBC 01005226 */  addiu      $s2, $s2, 0x1

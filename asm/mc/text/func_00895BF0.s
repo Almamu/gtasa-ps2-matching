@@ -16,16 +16,16 @@ glabel func_00895BF0
     /* 827C 00895BFC D04C0A0C */  jal        func_00293340
     /* 8280 00895C00 0000B07F */   sq        $s0, 0x0($sp)
     /* 8284 00895C04 440A8427 */  addiu      $a0, $gp, %gp_rel(m_CurrLevel__9CTheZones)
-    /* 8288 00895C08 AC3A220C */  jal        func_0088EAB0
+    /* 8288 00895C08 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 828C 00895C0C 04000524 */   addiu     $a1, $zero, 0x4
     /* 8290 00895C10 340A8427 */  addiu      $a0, $gp, %gp_rel(TotalNumberOfNavigationZones__9CTheZones)
-    /* 8294 00895C14 AC3A220C */  jal        func_0088EAB0
+    /* 8294 00895C14 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 8298 00895C18 02000524 */   addiu     $a1, $zero, 0x2
     /* 829C 00895C1C 3C0A8427 */  addiu      $a0, $gp, %gp_rel(TotalNumberOfZoneInfos__9CTheZones)
-    /* 82A0 00895C20 AC3A220C */  jal        func_0088EAB0
+    /* 82A0 00895C20 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 82A4 00895C24 02000524 */   addiu     $a1, $zero, 0x2
     /* 82A8 00895C28 400A8427 */  addiu      $a0, $gp, %gp_rel(TotalNumberOfMapZones__9CTheZones)
-    /* 82AC 00895C2C AC3A220C */  jal        func_0088EAB0
+    /* 82AC 00895C2C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 82B0 00895C30 02000524 */   addiu     $a1, $zero, 0x2
     /* 82B4 00895C34 340A8297 */  lhu        $v0, 0xA34($gp) /* Failed to symbolize address 0x0066BC24 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 82B8 00895C38 2A080200 */  slt        $at, $zero, $v0
@@ -36,7 +36,7 @@ glabel func_00895BF0
     /* 82CC 00895C4C 00000000 */  nop
   .L00895C50:
     /* 82D0 00895C50 2D200002 */  daddu      $a0, $s0, $zero
-    /* 82D4 00895C54 AC3A220C */  jal        func_0088EAB0
+    /* 82D4 00895C54 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 82D8 00895C58 20000524 */   addiu     $a1, $zero, 0x20
     /* 82DC 00895C5C 01002226 */  addiu      $v0, $s1, 0x1
     /* 82E0 00895C60 FFFF5130 */  andi       $s1, $v0, 0xFFFF
@@ -54,7 +54,7 @@ glabel func_00895BF0
     /* 830C 00895C8C F0A83126 */  addiu      $s1, $s1, %lo(ZoneInfoArray__9CTheZones)
   .L00895C90:
     /* 8310 00895C90 2D202002 */  daddu      $a0, $s1, $zero
-    /* 8314 00895C94 AC3A220C */  jal        func_0088EAB0
+    /* 8314 00895C94 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 8318 00895C98 11000524 */   addiu     $a1, $zero, 0x11
     /* 831C 00895C9C 01000226 */  addiu      $v0, $s0, 0x1
     /* 8320 00895CA0 FFFF5030 */  andi       $s0, $v0, 0xFFFF
@@ -72,7 +72,7 @@ glabel func_00895BF0
     /* 834C 00895CCC 30C23126 */  addiu      $s1, $s1, %lo(MapZoneArray__9CTheZones)
   .L00895CD0:
     /* 8350 00895CD0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 8354 00895CD4 AC3A220C */  jal        func_0088EAB0
+    /* 8354 00895CD4 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 8358 00895CD8 20000524 */   addiu     $a1, $zero, 0x20
     /* 835C 00895CDC 01000226 */  addiu      $v0, $s0, 0x1
     /* 8360 00895CE0 FFFF5030 */  andi       $s0, $v0, 0xFFFF
@@ -84,10 +84,10 @@ glabel func_00895BF0
   .L00895CF8:
     /* 8378 00895CF8 7C00043C */  lui        $a0, %hi(ZonesVisited__9CTheZones)
     /* 837C 00895CFC 80A88424 */  addiu      $a0, $a0, %lo(ZonesVisited__9CTheZones)
-    /* 8380 00895D00 AC3A220C */  jal        func_0088EAB0
+    /* 8380 00895D00 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 8384 00895D04 64000524 */   addiu     $a1, $zero, 0x64
     /* 8388 00895D08 380A8427 */  addiu      $a0, $gp, %gp_rel(ZonesRevealed__9CTheZones)
-    /* 838C 00895D0C AC3A220C */  jal        func_0088EAB0
+    /* 838C 00895D0C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 8390 00895D10 04000524 */   addiu     $a1, $zero, 0x4
     /* 8394 00895D14 2000BFDF */  ld         $ra, 0x20($sp)
     /* 8398 00895D18 01000224 */  addiu      $v0, $zero, 0x1

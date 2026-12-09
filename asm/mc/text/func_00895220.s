@@ -17,10 +17,10 @@ glabel func_00895220
     /* 78B0 00895230 2D808000 */  daddu      $s0, $a0, $zero
     /* 78B4 00895234 2C00A0AF */  sw         $zero, 0x2C($sp)
     /* 78B8 00895238 8C00A427 */  addiu      $a0, $sp, 0x8C
-    /* 78BC 0089523C AC3A220C */  jal        func_0088EAB0
+    /* 78BC 0089523C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 78C0 00895240 3C00A0AF */   sw        $zero, 0x3C($sp)
     /* 78C4 00895244 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 78C8 00895248 AC3A220C */  jal        func_0088EAB0
+    /* 78C8 00895248 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 78CC 0089524C 60000524 */   addiu     $a1, $zero, 0x60
     /* 78D0 00895250 2D200002 */  daddu      $a0, $s0, $zero
     /* 78D4 00895254 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
@@ -63,7 +63,7 @@ glabel func_00895220
     /* 7968 008952E8 E83A040C */  jal        __dt__7CMatrixFv
     /* 796C 008952EC 370402A2 */   sb        $v0, 0x437($s0)
     /* 7970 008952F0 E0050426 */  addiu      $a0, $s0, 0x5E0
-    /* 7974 008952F4 AC3A220C */  jal        func_0088EAB0
+    /* 7974 008952F4 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 7978 008952F8 18000524 */   addiu     $a1, $zero, 0x18
     /* 797C 008952FC 1000BFDF */  ld         $ra, 0x10($sp)
     /* 7980 00895300 01000224 */  addiu      $v0, $zero, 0x1

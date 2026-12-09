@@ -14,7 +14,7 @@ glabel func_00898240
     /* A8C4 00898244 04000524 */  addiu      $a1, $zero, 0x4
     /* A8C8 00898248 1000BFFF */  sd         $ra, 0x10($sp)
     /* A8CC 0089824C 2C00A427 */  addiu      $a0, $sp, 0x2C
-    /* A8D0 00898250 AC3A220C */  jal        func_0088EAB0
+    /* A8D0 00898250 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* A8D4 00898254 0000B07F */   sq        $s0, 0x0($sp)
     /* A8D8 00898258 2C00A38F */  lw         $v1, 0x2C($sp)
     /* A8DC 0089825C 2A080300 */  slt        $at, $zero, $v1
@@ -24,7 +24,7 @@ glabel func_00898240
     /* A8E8 00898268 3863220C */  jal        func_00898CE0
     /* A8EC 0089826C E015848F */   lw        $a0, 0x15E0($gp) /* Failed to symbolize address 0x0066C7D0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* A8F0 00898270 2D204000 */  daddu      $a0, $v0, $zero
-    /* A8F4 00898274 AC3A220C */  jal        func_0088EAB0
+    /* A8F4 00898274 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* A8F8 00898278 44000524 */   addiu     $a1, $zero, 0x44
     /* A8FC 0089827C 2C00A38F */  lw         $v1, 0x2C($sp)
     /* A900 00898280 01001026 */  addiu      $s0, $s0, 0x1

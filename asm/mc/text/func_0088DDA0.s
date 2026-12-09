@@ -35,7 +35,7 @@ glabel func_0088DDA0
     /* 474 0088DDF4 00000000 */  nop
   .L0088DDF8:
     /* 478 0088DDF8 E002A427 */  addiu      $a0, $sp, 0x2E0
-    /* 47C 0088DDFC AC3A220C */  jal        func_0088EAB0
+    /* 47C 0088DDFC AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 480 0088DE00 05000524 */   addiu     $a1, $zero, 0x5
     /* 484 0088DE04 06004014 */  bnez       $v0, .L0088DE20
     /* 488 0088DE08 00000000 */   nop
@@ -53,7 +53,7 @@ glabel func_0088DDA0
     /* 4B4 0088DE34 00000000 */   nop
     /* 4B8 0088DE38 0300001A */  blez       $s0, .L0088DE48
     /* 4BC 0088DE3C FFFF0426 */   addiu     $a0, $s0, -0x1
-    /* 4C0 0088DE40 5438220C */  jal        func_0088E150
+    /* 4C0 0088DE40 5438220C */  jal        ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError
     /* 4C4 0088DE44 02000524 */   addiu     $a1, $zero, 0x2
   .L0088DE48:
     /* 4C8 0088DE48 01000224 */  addiu      $v0, $zero, 0x1
@@ -84,7 +84,7 @@ glabel func_0088DDA0
     /* 520 0088DEA0 8C4F220C */  jal        func_00893E30
     /* 524 0088DEA4 9001A427 */   addiu     $a0, $sp, 0x190
     /* 528 0088DEA8 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 52C 0088DEAC AC3A220C */  jal        func_0088EAB0
+    /* 52C 0088DEAC AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 530 0088DEB0 48010524 */   addiu     $a1, $zero, 0x148
     /* 534 0088DEB4 2B100200 */  sltu       $v0, $zero, $v0
     /* 538 0088DEB8 01004238 */  xori       $v0, $v0, 0x1
@@ -127,7 +127,7 @@ glabel func_0088DDA0
   .L0088DF40:
     /* 5C0 0088DF40 65004010 */  beqz       $v0, .L0088E0D8
     /* 5C4 0088DF44 00000000 */   nop
-    /* 5C8 0088DF48 405B220C */  jal        func_00896D00
+    /* 5C8 0088DF48 405B220C */  jal        DoScriptSetupAfterPoolsHaveLoaded__11CTheScriptsFv
     /* 5CC 0088DF4C 00000000 */   nop
     /* 5D0 0088DF50 61000010 */  b          .L0088E0D8
     /* 5D4 0088DF54 00000000 */   nop
@@ -143,23 +143,23 @@ glabel func_0088DDA0
     /* 5F4 0088DF74 00000000 */   nop
   jlabel .L0088DF78
     /* 5F8 0088DF78 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* 5FC 0088DF7C DC5B220C */  jal        func_00896F70
+    /* 5FC 0088DF7C DC5B220C */  jal        Load__9CPathFindFv
     /* 600 0088DF80 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 604 0088DF84 54000010 */  b          .L0088E0D8
     /* 608 0088DF88 00000000 */   nop
     /* 60C 0088DF8C 00000000 */  nop
   jlabel .L0088DF90
-    /* 610 0088DF90 245C220C */  jal        func_00897090
+    /* 610 0088DF90 245C220C */  jal        Load__8CPickupsFv
     /* 614 0088DF94 00000000 */   nop
     /* 618 0088DF98 4F000010 */  b          .L0088E0D8
     /* 61C 0088DF9C 00000000 */   nop
   jlabel .L0088DFA0
-    /* 620 0088DFA0 CC5C220C */  jal        func_00897330
+    /* 620 0088DFA0 CC5C220C */  jal        Load__8CRestartFv
     /* 624 0088DFA4 00000000 */   nop
     /* 628 0088DFA8 4B000010 */  b          .L0088E0D8
     /* 62C 0088DFAC 00000000 */   nop
   jlabel .L0088DFB0
-    /* 630 0088DFB0 845D220C */  jal        func_00897610
+    /* 630 0088DFB0 845D220C */  jal        Load__6CRadarFv
     /* 634 0088DFB4 00000000 */   nop
     /* 638 0088DFB8 47000010 */  b          .L0088E0D8
     /* 63C 0088DFBC 00000000 */   nop
@@ -169,7 +169,7 @@ glabel func_0088DDA0
     /* 648 0088DFC8 43000010 */  b          .L0088E0D8
     /* 64C 0088DFCC 00000000 */   nop
   jlabel .L0088DFD0
-    /* 650 0088DFD0 585E220C */  jal        func_00897960
+    /* 650 0088DFD0 585E220C */  jal        Load__6CGangsFv
     /* 654 0088DFD4 00000000 */   nop
     /* 658 0088DFD8 3F000010 */  b          .L0088E0D8
     /* 65C 0088DFDC 00000000 */   nop
@@ -187,47 +187,47 @@ glabel func_0088DDA0
     /* 684 0088E004 00190300 */  sll        $v1, $v1, 4
     /* 688 0088E008 23186400 */  subu       $v1, $v1, $a0
     /* 68C 0088E00C 80180300 */  sll        $v1, $v1, 2
-    /* 690 0088E010 845E220C */  jal        func_00897A10
+    /* 690 0088E010 845E220C */  jal        Load__11CPlayerInfoFv
     /* 694 0088E014 21204300 */   addu      $a0, $v0, $v1
     /* 698 0088E018 2F000010 */  b          .L0088E0D8
     /* 69C 0088E01C 00000000 */   nop
   jlabel .L0088E020
-    /* 6A0 0088E020 D05E220C */  jal        func_00897B40
+    /* 6A0 0088E020 D05E220C */  jal        Load__6CStatsFv
     /* 6A4 0088E024 00000000 */   nop
     /* 6A8 0088E028 2B000010 */  b          .L0088E0D8
     /* 6AC 0088E02C 00000000 */   nop
   jlabel .L0088E030
-    /* 6B0 0088E030 0C5F220C */  jal        func_00897C30
+    /* 6B0 0088E030 0C5F220C */  jal        Load__10CSetPiecesFv
     /* 6B4 0088E034 00000000 */   nop
     /* 6B8 0088E038 27000010 */  b          .L0088E0D8
     /* 6BC 0088E03C 00000000 */   nop
   jlabel .L0088E040
-    /* 6C0 0088E040 E454220C */  jal        func_00895390
+    /* 6C0 0088E040 E454220C */  jal        Load__10CStreamingFv
     /* 6C4 0088E044 00000000 */   nop
     /* 6C8 0088E048 23000010 */  b          .L0088E0D8
     /* 6CC 0088E04C 00000000 */   nop
   jlabel .L0088E050
-    /* 6D0 0088E050 405F220C */  jal        func_00897D00
+    /* 6D0 0088E050 405F220C */  jal        Load__8CPedTypeFv
     /* 6D4 0088E054 00000000 */   nop
     /* 6D8 0088E058 1F000010 */  b          .L0088E0D8
     /* 6DC 0088E05C 00000000 */   nop
   jlabel .L0088E060
-    /* 6E0 0088E060 805F220C */  jal        func_00897E00
+    /* 6E0 0088E060 805F220C */  jal        Load__11CTagManagerFv
     /* 6E4 0088E064 00000000 */   nop
     /* 6E8 0088E068 1B000010 */  b          .L0088E0D8
     /* 6EC 0088E06C 00000000 */   nop
   jlabel .L0088E070
-    /* 6F0 0088E070 CC5F220C */  jal        func_00897F30
+    /* 6F0 0088E070 CC5F220C */  jal        Load__9CIplStoreFv
     /* 6F4 0088E074 00000000 */   nop
     /* 6F8 0088E078 17000010 */  b          .L0088E0D8
     /* 6FC 0088E07C 00000000 */   nop
   jlabel .L0088E080
-    /* 700 0088E080 2860220C */  jal        func_008980A0
+    /* 700 0088E080 2860220C */  jal        Load__9CShoppingFv
     /* 704 0088E084 00000000 */   nop
     /* 708 0088E088 13000010 */  b          .L0088E0D8
     /* 70C 0088E08C 00000000 */   nop
   jlabel .L0088E090
-    /* 710 0088E090 5C60220C */  jal        func_00898170
+    /* 710 0088E090 5C60220C */  jal        Load__9CGangWarsFv
     /* 714 0088E094 00000000 */   nop
     /* 718 0088E098 0F000010 */  b          .L0088E0D8
     /* 71C 0088E09C 00000000 */   nop
@@ -237,7 +237,7 @@ glabel func_0088DDA0
     /* 728 0088E0A8 0B000010 */  b          .L0088E0D8
     /* 72C 0088E0AC 00000000 */   nop
   jlabel .L0088E0B0
-    /* 730 0088E0B0 0061220C */  jal        func_00898400
+    /* 730 0088E0B0 0061220C */  jal        Load__17CEntryExitManagerFv
     /* 734 0088E0B4 00000000 */   nop
     /* 738 0088E0B8 07000010 */  b          .L0088E0D8
     /* 73C 0088E0BC 00000000 */   nop
@@ -253,7 +253,7 @@ glabel func_0088DDA0
     /* 758 0088E0D8 DC128293 */  lbu        $v0, 0x12DC($gp) /* Failed to symbolize address 0x0066C4CC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 75C 0088E0DC 08004010 */  beqz       $v0, .L0088E100
     /* 760 0088E0E0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 764 0088E0E4 5438220C */  jal        func_0088E150
+    /* 764 0088E0E4 5438220C */  jal        ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError
     /* 768 0088E0E8 01000524 */   addiu     $a1, $zero, 0x1
     /* 76C 0088E0EC 603C220C */  jal        func_0088F180
     /* 770 0088E0F0 00000000 */   nop

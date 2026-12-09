@@ -195,11 +195,11 @@ glabel func_0088FB80
     /* 24AC 0088FE2C 21184500 */  addu       $v1, $v0, $a1
     /* 24B0 0088FE30 7C00A627 */  addiu      $a2, $sp, 0x7C
     /* 24B4 0088FE34 6800023C */  lui        $v0, %hi(D_00685D10)
-    /* 24B8 0088FE38 8900053C */  lui        $a1, %hi(func_0088F440)
+    /* 24B8 0088FE38 8900053C */  lui        $a1, %hi(CalculateBoundingSphereRadiusCB__FP8RpAtomicPv)
     /* 24BC 0088FE3C 105D4224 */  addiu      $v0, $v0, %lo(D_00685D10)
     /* 24C0 0088FE40 00190300 */  sll        $v1, $v1, 4
     /* 24C4 0088FE44 21884300 */  addu       $s1, $v0, $v1
-    /* 24C8 0088FE48 40F4A524 */  addiu      $a1, $a1, %lo(func_0088F440)
+    /* 24C8 0088FE48 40F4A524 */  addiu      $a1, $a1, %lo(CalculateBoundingSphereRadiusCB__FP8RpAtomicPv)
     /* 24CC 0088FE4C E4C734C6 */  lwc1       $f20, -0x381C($s1)
     /* 24D0 0088FE50 E4C73226 */  addiu      $s2, $s1, -0x381C
     /* 24D4 0088FE54 72E40D0C */  jal        RpClumpForAllAtomics

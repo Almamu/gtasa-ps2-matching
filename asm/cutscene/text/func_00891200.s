@@ -85,7 +85,7 @@ glabel func_00891200
     /* 3994 00891314 C6B30046 */  mov.s      $f15, $f22
     /* 3998 00891318 46630046 */  mov.s      $f13, $f12
     /* 399C 0089131C 46A40046 */  mov.s      $f17, $f20
-    /* 39A0 00891320 3C49220C */  jal        func_008924F0
+    /* 39A0 00891320 3C49220C */  jal        Im2DRenderQuad__Ffffffff
     /* 39A4 00891324 86AC0046 */   mov.s     $f18, $f21
     /* 39A8 00891328 5CF60C0C */  jal        RwCameraEndUpdate
     /* 39AC 0089132C 0000C48E */   lw        $a0, 0x0($s6)
@@ -106,7 +106,7 @@ glabel func_00891200
     /* 39E4 00891364 C6B30046 */  mov.s      $f15, $f22
     /* 39E8 00891368 46630046 */  mov.s      $f13, $f12
     /* 39EC 0089136C 86640046 */  mov.s      $f18, $f12
-    /* 39F0 00891370 3C49220C */  jal        func_008924F0
+    /* 39F0 00891370 3C49220C */  jal        Im2DRenderQuad__Ffffffff
     /* 39F4 00891374 46A40046 */   mov.s     $f17, $f20
     /* 39F8 00891378 FFFF8226 */  addiu      $v0, $s4, -0x1
     /* 39FC 0089137C 0E004216 */  bne        $s2, $v0, .L008913B8

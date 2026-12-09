@@ -136,7 +136,7 @@ glabel func_0088EF60
     /* 17A0 0088F120 8900043C */  lui        $a0, %hi(D_00894880)
     /* 17A4 0088F124 2D286002 */  daddu      $a1, $s3, $zero
     /* 17A8 0088F128 80488424 */  addiu      $a0, $a0, %lo(D_00894880)
-    /* 17AC 0088F12C 4C3D220C */  jal        func_0088F530
+    /* 17AC 0088F12C 4C3D220C */  jal        Delete__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
     /* 17B0 0088F130 080060A2 */   sb        $zero, 0x8($s3)
     /* 17B4 0088F134 00000000 */  nop
   .L0088F138:
@@ -150,7 +150,7 @@ glabel func_0088EF60
     /* 17D0 0088F150 8900043C */  lui        $a0, %hi(D_00894880)
     /* 17D4 0088F154 2D28A002 */  daddu      $a1, $s5, $zero
     /* 17D8 0088F158 80488424 */  addiu      $a0, $a0, %lo(D_00894880)
-    /* 17DC 0088F15C 4C3D220C */  jal        func_0088F530
+    /* 17DC 0088F15C 4C3D220C */  jal        Delete__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
     /* 17E0 0088F160 0800A0A2 */   sb        $zero, 0x8($s5)
     /* 17E4 0088F164 00000000 */  nop
   .L0088F168:

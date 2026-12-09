@@ -57,7 +57,7 @@ glabel func_0088F5F0
     /* 1D20 0088F6A0 E83B220C */  jal        func_0088EFA0
     /* 1D24 0088F6A4 2D280000 */   daddu     $a1, $zero, $zero
     /* 1D28 0088F6A8 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 1D2C 0088F6AC AC3A220C */  jal        func_0088EAB0
+    /* 1D2C 0088F6AC AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 1D30 0088F6B0 48010524 */   addiu     $a1, $zero, 0x148
     /* 1D34 0088F6B4 603C220C */  jal        func_0088F180
     /* 1D38 0088F6B8 00000000 */   nop

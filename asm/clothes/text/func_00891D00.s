@@ -25,11 +25,11 @@ glabel func_00891D00
     /* 43B0 00891D30 1000B07F */  sq         $s0, 0x10($sp)
     /* 43B4 00891D34 2D888000 */  daddu      $s1, $a0, $zero
     /* 43B8 00891D38 0800B6E7 */  swc1       $f22, 0x8($sp)
-    /* 43BC 00891D3C 8A00103C */  lui        $s0, %hi(D_00898DA0)
+    /* 43BC 00891D3C 8A00103C */  lui        $s0, %hi(gBoneIndices)
     /* 43C0 00891D40 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 43C4 00891D44 80885226 */  addiu      $s2, $s2, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 43C8 00891D48 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 43CC 00891D4C A08D1026 */  addiu      $s0, $s0, %lo(D_00898DA0)
+    /* 43CC 00891D4C A08D1026 */  addiu      $s0, $s0, %lo(gBoneIndices)
     /* 43D0 00891D50 86650046 */  mov.s      $f22, $f12
     /* 43D4 00891D54 466D0046 */  mov.s      $f21, $f13
     /* 43D8 00891D58 06750046 */  mov.s      $f20, $f14
@@ -96,10 +96,10 @@ glabel func_00891D00
     /* 44C4 00891E44 3444220C */  jal        func_008910D0
     /* 44C8 00891E48 86A30046 */   mov.s     $f14, $f20
     /* 44CC 00891E4C 000022AE */  sw         $v0, 0x0($s1)
-    /* 44D0 00891E50 8900053C */  lui        $a1, %hi(func_00891070)
+    /* 44D0 00891E50 8900053C */  lui        $a1, %hi(FindAtomicFromNameCB__FP8RpAtomicPv)
     /* 44D4 00891E54 1C00A48E */  lw         $a0, 0x1C($s5)
     /* 44D8 00891E58 B0F68227 */  addiu      $v0, $gp, %gp_rel(D_0066A8A0)
-    /* 44DC 00891E5C 7010A524 */  addiu      $a1, $a1, %lo(func_00891070)
+    /* 44DC 00891E5C 7010A524 */  addiu      $a1, $a1, %lo(FindAtomicFromNameCB__FP8RpAtomicPv)
     /* 44E0 00891E60 9800A627 */  addiu      $a2, $sp, 0x98
     /* 44E4 00891E64 0000C0AE */  sw         $zero, 0x0($s6)
     /* 44E8 00891E68 72E40D0C */  jal        RpClumpForAllAtomics

@@ -25,7 +25,7 @@ glabel func_0088DA00
     /* AC 0088DA2C 2D800000 */  daddu      $s0, $zero, $zero
   .L0088DA30:
     /* B0 0088DA30 98CB8427 */  addiu      $a0, $gp, %gp_rel(D_00667D88)
-    /* B4 0088DA34 2039220C */  jal        func_0088E480
+    /* B4 0088DA34 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* B8 0088DA38 05000524 */   addiu     $a1, $zero, 0x5
     /* BC 0088DA3C 06004014 */  bnez       $v0, .L0088DA58
     /* C0 0088DA40 00000000 */   nop
@@ -49,7 +49,7 @@ glabel func_0088DA00
     /* 100 0088DA80 8C4F220C */  jal        func_00893E30
     /* 104 0088DA84 2000A427 */   addiu     $a0, $sp, 0x20
     /* 108 0088DA88 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 10C 0088DA8C 2039220C */  jal        func_0088E480
+    /* 10C 0088DA8C 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 110 0088DA90 48010524 */   addiu     $a1, $zero, 0x148
     /* 114 0088DA94 2B100200 */  sltu       $v0, $zero, $v0
     /* 118 0088DA98 01004238 */  xori       $v0, $v0, 0x1
@@ -82,38 +82,38 @@ glabel func_0088DA00
     /* 174 0088DAF4 00000000 */   nop
   jlabel .L0088DAF8
     /* 178 0088DAF8 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* 17C 0088DAFC BC5B220C */  jal        func_00896EF0
+    /* 17C 0088DAFC BC5B220C */  jal        Save__9CPathFindFv
     /* 180 0088DB00 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 184 0088DB04 54000010 */  b          .L0088DC58
     /* 188 0088DB08 00000000 */   nop
     /* 18C 0088DB0C 00000000 */  nop
   jlabel .L0088DB10
-    /* 190 0088DB10 FC5B220C */  jal        func_00896FF0
+    /* 190 0088DB10 FC5B220C */  jal        Save__8CPickupsFv
     /* 194 0088DB14 00000000 */   nop
     /* 198 0088DB18 4F000010 */  b          .L0088DC58
     /* 19C 0088DB1C 00000000 */   nop
   jlabel .L0088DB20
-    /* 1A0 0088DB20 5C5C220C */  jal        func_00897170
+    /* 1A0 0088DB20 5C5C220C */  jal        Save__8CRestartFv
     /* 1A4 0088DB24 00000000 */   nop
     /* 1A8 0088DB28 4B000010 */  b          .L0088DC58
     /* 1AC 0088DB2C 00000000 */   nop
   jlabel .L0088DB30
-    /* 1B0 0088DB30 3C5D220C */  jal        func_008974F0
+    /* 1B0 0088DB30 3C5D220C */  jal        Save__6CRadarFv
     /* 1B4 0088DB34 00000000 */   nop
     /* 1B8 0088DB38 47000010 */  b          .L0088DC58
     /* 1BC 0088DB3C 00000000 */   nop
   jlabel .L0088DB40
-    /* 1C0 0088DB40 AC56220C */  jal        func_00895AB0
+    /* 1C0 0088DB40 AC56220C */  jal        Save__9CTheZonesFv
     /* 1C4 0088DB44 00000000 */   nop
     /* 1C8 0088DB48 43000010 */  b          .L0088DC58
     /* 1CC 0088DB4C 00000000 */   nop
   jlabel .L0088DB50
-    /* 1D0 0088DB50 405E220C */  jal        func_00897900
+    /* 1D0 0088DB50 405E220C */  jal        Save__6CGangsFv
     /* 1D4 0088DB54 00000000 */   nop
     /* 1D8 0088DB58 3F000010 */  b          .L0088DC58
     /* 1DC 0088DB5C 00000000 */   nop
   jlabel .L0088DB60
-    /* 1E0 0088DB60 B05D220C */  jal        func_008976C0
+    /* 1E0 0088DB60 B05D220C */  jal        Save__17CTheCarGeneratorsFv
     /* 1E4 0088DB64 00000000 */   nop
     /* 1E8 0088DB68 3B000010 */  b          .L0088DC58
     /* 1EC 0088DB6C 00000000 */   nop
@@ -126,52 +126,52 @@ glabel func_0088DA00
     /* 204 0088DB84 00190300 */  sll        $v1, $v1, 4
     /* 208 0088DB88 23186400 */  subu       $v1, $v1, $a0
     /* 20C 0088DB8C 80180300 */  sll        $v1, $v1, 2
-    /* 210 0088DB90 705E220C */  jal        func_008979C0
+    /* 210 0088DB90 705E220C */  jal        Save__11CPlayerInfoFv
     /* 214 0088DB94 21204300 */   addu      $a0, $v0, $v1
     /* 218 0088DB98 2F000010 */  b          .L0088DC58
     /* 21C 0088DB9C 00000000 */   nop
   jlabel .L0088DBA0
-    /* 220 0088DBA0 985E220C */  jal        func_00897A60
+    /* 220 0088DBA0 985E220C */  jal        Save__6CStatsFv
     /* 224 0088DBA4 00000000 */   nop
     /* 228 0088DBA8 2B000010 */  b          .L0088DC58
     /* 22C 0088DBAC 00000000 */   nop
   jlabel .L0088DBB0
-    /* 230 0088DBB0 FC5E220C */  jal        func_00897BF0
+    /* 230 0088DBB0 FC5E220C */  jal        Save__10CSetPiecesFv
     /* 234 0088DBB4 00000000 */   nop
     /* 238 0088DBB8 27000010 */  b          .L0088DC58
     /* 23C 0088DBBC 00000000 */   nop
   jlabel .L0088DBC0
-    /* 240 0088DBC0 C454220C */  jal        func_00895310
+    /* 240 0088DBC0 C454220C */  jal        Save__10CStreamingFv
     /* 244 0088DBC4 00000000 */   nop
     /* 248 0088DBC8 23000010 */  b          .L0088DC58
     /* 24C 0088DBCC 00000000 */   nop
   jlabel .L0088DBD0
-    /* 250 0088DBD0 1C5F220C */  jal        func_00897C70
+    /* 250 0088DBD0 1C5F220C */  jal        Save__8CPedTypeFv
     /* 254 0088DBD4 00000000 */   nop
     /* 258 0088DBD8 1F000010 */  b          .L0088DC58
     /* 25C 0088DBDC 00000000 */   nop
   jlabel .L0088DBE0
-    /* 260 0088DBE0 645F220C */  jal        func_00897D90
+    /* 260 0088DBE0 645F220C */  jal        Save__11CTagManagerFv
     /* 264 0088DBE4 00000000 */   nop
     /* 268 0088DBE8 1B000010 */  b          .L0088DC58
     /* 26C 0088DBEC 00000000 */   nop
   jlabel .L0088DBF0
-    /* 270 0088DBF0 9C5F220C */  jal        func_00897E70
+    /* 270 0088DBF0 9C5F220C */  jal        Save__9CIplStoreFv
     /* 274 0088DBF4 00000000 */   nop
     /* 278 0088DBF8 17000010 */  b          .L0088DC58
     /* 27C 0088DBFC 00000000 */   nop
   jlabel .L0088DC00
-    /* 280 0088DC00 0460220C */  jal        func_00898010
+    /* 280 0088DC00 0460220C */  jal        Save__9CShoppingFv
     /* 284 0088DC04 00000000 */   nop
     /* 288 0088DC08 13000010 */  b          .L0088DC58
     /* 28C 0088DC0C 00000000 */   nop
   jlabel .L0088DC10
-    /* 290 0088DC10 4C60220C */  jal        func_00898130
+    /* 290 0088DC10 4C60220C */  jal        Save__9CGangWarsFv
     /* 294 0088DC14 00000000 */   nop
     /* 298 0088DC18 0F000010 */  b          .L0088DC58
     /* 29C 0088DC1C 00000000 */   nop
   jlabel .L0088DC20
-    /* 2A0 0088DC20 6C60220C */  jal        func_008981B0
+    /* 2A0 0088DC20 6C60220C */  jal        Save__17CStuntJumpManagerFv
     /* 2A4 0088DC24 00000000 */   nop
     /* 2A8 0088DC28 0B000010 */  b          .L0088DC58
     /* 2AC 0088DC2C 00000000 */   nop
@@ -181,7 +181,7 @@ glabel func_0088DA00
     /* 2B8 0088DC38 07000010 */  b          .L0088DC58
     /* 2BC 0088DC3C 00000000 */   nop
   jlabel .L0088DC40
-    /* 2C0 0088DC40 7061220C */  jal        func_008985C0
+    /* 2C0 0088DC40 7061220C */  jal        Save__20CAERadioTrackManagerFv
     /* 2C4 0088DC44 00000000 */   nop
     /* 2C8 0088DC48 03000010 */  b          .L0088DC58
     /* 2CC 0088DC4C 00000000 */   nop

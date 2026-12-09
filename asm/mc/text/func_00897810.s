@@ -16,13 +16,13 @@ glabel func_00897810
     /* 9E9C 0089781C 7C5A0A0C */  jal        Init__17CTheCarGeneratorsFv
     /* 9EA0 00897820 0000B07F */   sq        $s0, 0x0($sp)
     /* 9EA4 00897824 5C0A8427 */  addiu      $a0, $gp, %gp_rel(NumOfCarGenerators__17CTheCarGenerators)
-    /* 9EA8 00897828 AC3A220C */  jal        func_0088EAB0
+    /* 9EA8 00897828 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 9EAC 0089782C 04000524 */   addiu     $a1, $zero, 0x4
     /* 9EB0 00897830 600A8427 */  addiu      $a0, $gp, %gp_rel(ProcessCounter__17CTheCarGenerators)
-    /* 9EB4 00897834 AC3A220C */  jal        func_0088EAB0
+    /* 9EB4 00897834 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 9EB8 00897838 01000524 */   addiu     $a1, $zero, 0x1
     /* 9EBC 0089783C 640A8427 */  addiu      $a0, $gp, %gp_rel(GenerateEvenIfPlayerIsCloseCounter__17CTheCarGenerators)
-    /* 9EC0 00897840 AC3A220C */  jal        func_0088EAB0
+    /* 9EC0 00897840 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 9EC4 00897844 01000524 */   addiu     $a1, $zero, 0x1
     /* 9EC8 00897848 5C0A828F */  lw         $v0, 0xA5C($gp) /* Failed to symbolize address 0x0066BC4C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 9ECC 0089784C 2A080200 */  slt        $at, $zero, $v0
@@ -30,7 +30,7 @@ glabel func_00897810
     /* 9ED4 00897854 2D800000 */   daddu     $s0, $zero, $zero
   .L00897858:
     /* 9ED8 00897858 3E00A427 */  addiu      $a0, $sp, 0x3E
-    /* 9EDC 0089785C AC3A220C */  jal        func_0088EAB0
+    /* 9EDC 0089785C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 9EE0 00897860 02000524 */   addiu     $a1, $zero, 0x2
     /* 9EE4 00897864 3E00A297 */  lhu        $v0, 0x3E($sp)
     /* 9EE8 00897868 09004004 */  bltz       $v0, .L00897890
@@ -40,7 +40,7 @@ glabel func_00897810
     /* 9EF8 00897878 20000524 */  addiu      $a1, $zero, 0x20
     /* 9EFC 0089787C 7C00023C */  lui        $v0, %hi(CarGeneratorArray__17CTheCarGenerators)
     /* 9F00 00897880 70C84224 */  addiu      $v0, $v0, %lo(CarGeneratorArray__17CTheCarGenerators)
-    /* 9F04 00897884 AC3A220C */  jal        func_0088EAB0
+    /* 9F04 00897884 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 9F08 00897888 21204300 */   addu      $a0, $v0, $v1
     /* 9F0C 0089788C 00000000 */  nop
   .L00897890:
@@ -53,7 +53,7 @@ glabel func_00897810
   .L008978A8:
     /* 9F28 008978A8 7C00043C */  lui        $a0, %hi(D_007BFB60)
     /* 9F2C 008978AC 60FB8424 */  addiu      $a0, $a0, %lo(D_007BFB60)
-    /* 9F30 008978B0 AC3A220C */  jal        func_0088EAB0
+    /* 9F30 008978B0 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 9F34 008978B4 04000524 */   addiu     $a1, $zero, 0x4
     /* 9F38 008978B8 7C00113C */  lui        $s1, %hi(m_SpecialPlateHandler__17CTheCarGenerators)
     /* 9F3C 008978BC 2D800000 */  daddu      $s0, $zero, $zero
@@ -61,7 +61,7 @@ glabel func_00897810
     /* 9F44 008978C4 00000000 */  nop
   .L008978C8:
     /* 9F48 008978C8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 9F4C 008978CC AC3A220C */  jal        func_0088EAB0
+    /* 9F4C 008978CC AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 9F50 008978D0 10000524 */   addiu     $a1, $zero, 0x10
     /* 9F54 008978D4 01000226 */  addiu      $v0, $s0, 0x1
     /* 9F58 008978D8 FFFF5030 */  andi       $s0, $v0, 0xFFFF

@@ -175,7 +175,7 @@ glabel func_0088E530
     /* E24 0088E7A4 00000000 */   nop
     /* E28 0088E7A8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* E2C 0088E7AC 03000424 */   addiu     $a0, $zero, 0x3
-    /* E30 0088E7B0 F452220C */  jal        func_00894BD0
+    /* E30 0088E7B0 F452220C */  jal        Initialise__12CAnimManagerFv
     /* E34 0088E7B4 00000000 */   nop
     /* E38 0088E7B8 38110C0C */  jal        Initialise__12CCutsceneMgrFv
     /* E3C 0088E7BC 00000000 */   nop
@@ -215,7 +215,7 @@ glabel func_0088E530
     /* EC4 0088E844 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* EC8 0088E848 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* ECC 0088E84C 00000000 */   nop
-    /* ED0 0088E850 3458220C */  jal        func_008960D0
+    /* ED0 0088E850 3458220C */  jal        LoadMeleeData__16CTaskSimpleFightFv
     /* ED4 0088E854 00000000 */   nop
     /* ED8 0088E858 D074160C */  jal        ResetCheats__6CCheatFv
     /* EDC 0088E85C 00000000 */   nop

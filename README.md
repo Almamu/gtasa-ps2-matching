@@ -134,6 +134,16 @@ A name auto-match derived is kept on later runs, even one read through a layout 
 `python tools/auto-match.py --fresh` derives `symbol_addrs.auto.txt` anew (then run it once more without `--fresh`:
 short functions are only matched at names already known).
 
+The overlays are matched the same way, one at a time: `python tools/auto-match.py --target cutscene [files]`
+searches that overlay's code (its text, after the MWo3 header), tries every source file by default (which files an
+overlay has code of isn't known by name; only what's found in its code is taken, `*_overlay.cpp` included), and
+writes its units under its key in `config/units.yaml` and its names in `config/symbol_addrs.<overlay>.auto.txt`
+(and `symbol_aliases.<overlay>.auto.txt`). Its references into main go to main's names (`build/main/main_symbols.txt`,
+so build main first): a match whose code uses a main address main has no name for yet is skipped. Its constants and
+static variables the Metrowerks linker put in main's small data (overlays share main's `$gp`) stay main's, under
+main's name for the address (`shared:`). An overlay is small enough for common code (a trivial destructor) of any
+file to be in it once, so code main also has at a function start isn't placed in an overlay.
+
 `python tools/auto-match.py -v` says why each function found isn't matched, and `python tools/near-misses.py`
 lists the functions whose address is known but whose code doesn't match yet, closest first (`--guess` adds
 those whose address isn't known, at the closest code among the unmatched functions in their file's range): one or two
@@ -211,6 +221,7 @@ libraries carry the same version strings as 3.0.3's (`PsIIlibgraph 3000`...); 3.
 | `symbol_addrs.overlay-refs.txt` | main's addresses only overlays reference (`tools/gen-overlay-refs.py`) |
 | `symbol_addrs.sdk.txt` | Sony SDK and libc functions found in the game (`tools/match-sdk.py`) |
 | `symbol_addrs.<overlay>.txt` | per-overlay names |
+| `symbol_addrs.auto.txt`, `symbol_addrs.<overlay>.auto.txt` | names `tools/auto-match.py` derived (`symbol_aliases*.auto.txt`: folded functions' other names) |
 | `SLES_525.41.syms.ld` | linker symbols derived from the layout (`_overlay_load`, `_end`) |
 
 ### Checks

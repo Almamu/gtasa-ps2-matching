@@ -39,9 +39,9 @@ glabel func_0088F530
     /* 1C18 0088F598 0000048E */  lw         $a0, 0x0($s0)
     /* 1C1C 0088F59C 40101200 */  sll        $v0, $s2, 1
     /* 1C20 0088F5A0 21185200 */  addu       $v1, $v0, $s2
-    /* 1C24 0088F5A4 8900053C */  lui        $a1, %hi(func_0088F440)
+    /* 1C24 0088F5A4 8900053C */  lui        $a1, %hi(CalculateBoundingSphereRadiusCB__FP8RpAtomicPv)
     /* 1C28 0088F5A8 6800023C */  lui        $v0, %hi(D_006824F4)
-    /* 1C2C 0088F5AC 40F4A524 */  addiu      $a1, $a1, %lo(func_0088F440)
+    /* 1C2C 0088F5AC 40F4A524 */  addiu      $a1, $a1, %lo(CalculateBoundingSphereRadiusCB__FP8RpAtomicPv)
     /* 1C30 0088F5B0 F4244224 */  addiu      $v0, $v0, %lo(D_006824F4)
     /* 1C34 0088F5B4 5C00A627 */  addiu      $a2, $sp, 0x5C
     /* 1C38 0088F5B8 1C00848C */  lw         $a0, 0x1C($a0)

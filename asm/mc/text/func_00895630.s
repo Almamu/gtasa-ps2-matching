@@ -24,7 +24,7 @@ glabel func_00895630
     /* 7CDC 0089565C 2000B27F */  sq         $s2, 0x20($sp)
     /* 7CE0 00895660 1000B17F */  sq         $s1, 0x10($sp)
     /* 7CE4 00895664 0000B07F */  sq         $s0, 0x0($sp)
-    /* 7CE8 00895668 AC3A220C */  jal        func_0088EAB0
+    /* 7CE8 00895668 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 7CEC 0089566C D400A0AF */   sw        $zero, 0xD4($sp)
     /* 7CF0 00895670 D400A28F */  lw         $v0, 0xD4($sp)
     /* 7CF4 00895674 2A080200 */  slt        $at, $zero, $v0
@@ -38,10 +38,10 @@ glabel func_00895630
     /* 7D14 00895694 CD00BE27 */  addiu      $fp, $sp, 0xCD
   .L00895698:
     /* 7D18 00895698 DC00A427 */  addiu      $a0, $sp, 0xDC
-    /* 7D1C 0089569C AC3A220C */  jal        func_0088EAB0
+    /* 7D1C 0089569C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 7D20 008956A0 04000524 */   addiu     $a1, $zero, 0x4
     /* 7D24 008956A4 D800A427 */  addiu      $a0, $sp, 0xD8
-    /* 7D28 008956A8 AC3A220C */  jal        func_0088EAB0
+    /* 7D28 008956A8 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 7D2C 008956AC 04000524 */   addiu     $a1, $zero, 0x4
     /* 7D30 008956B0 DC00A28F */  lw         $v0, 0xDC($sp)
     /* 7D34 008956B4 3408858F */  lw         $a1, 0x834($gp) /* Failed to symbolize address 0x0066BA24 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -90,10 +90,10 @@ glabel func_00895630
     /* 7DCC 0089574C 00000000 */  nop
   .L00895750:
     /* 7DD0 00895750 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 7DD4 00895754 AC3A220C */  jal        func_0088EAB0
+    /* 7DD4 00895754 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 7DD8 00895758 04000524 */   addiu     $a1, $zero, 0x4
     /* 7DDC 0089575C A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 7DE0 00895760 AC3A220C */  jal        func_0088EAB0
+    /* 7DE0 00895760 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 7DE4 00895764 30000524 */   addiu     $a1, $zero, 0x30
     /* 7DE8 00895768 1400658E */  lw         $a1, 0x14($s3)
     /* 7DEC 0089576C A43F040C */  jal        DecompressIntoFullMatrix__27CCompressedMatrixNotAlignedFR7CMatrix

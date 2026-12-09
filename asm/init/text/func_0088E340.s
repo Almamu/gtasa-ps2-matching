@@ -32,7 +32,7 @@ glabel func_0088E340
     /* A08 0088E388 1F000010 */  b          .L0088E408
     /* A0C 0088E38C 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E390:
-    /* A10 0088E390 3074220C */  jal        func_0089D0C0
+    /* A10 0088E390 3074220C */  jal        Initialise__23CCustomBuildingRendererFv
     /* A14 0088E394 00000000 */   nop
     /* A18 0088E398 03004014 */  bnez       $v0, .L0088E3A8
     /* A1C 0088E39C 00000000 */   nop

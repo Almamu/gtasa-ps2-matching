@@ -226,7 +226,7 @@ glabel func_00891F40
     /* 48E8 00892268 2DB84000 */  daddu      $s7, $v0, $zero
     /* 48EC 0089226C 14001E8E */  lw         $fp, 0x14($s0)
     /* 48F0 00892270 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 48F4 00892274 E848220C */  jal        func_008923A0
+    /* 48F4 00892274 E848220C */  jal        BuildBoneIndexConversionTable__15CClothesBuilderFPUcP16RpHAnimHierarchyi
     /* 48F8 00892278 2D302002 */   daddu     $a2, $s1, $zero
     /* 48FC 0089227C 2A081E00 */  slt        $at, $zero, $fp
     /* 4900 00892280 29002010 */  beqz       $at, .L00892328

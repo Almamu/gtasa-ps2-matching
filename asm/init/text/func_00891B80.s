@@ -64,7 +64,7 @@ glabel func_00891B80
     /* 42C8 00891C48 320020A1 */  sb         $zero, 0x32($t1)
     /* 42CC 00891C4C D8FF0015 */  bnez       $t0, .L00891BB0
     /* 42D0 00891C50 3400C624 */   addiu     $a2, $a2, 0x34
-    /* 42D4 00891C54 2047220C */  jal        func_00891C80
+    /* 42D4 00891C54 2047220C */  jal        LoadPedStats__9CPedStatsFv
     /* 42D8 00891C58 00000000 */   nop
     /* 42DC 00891C5C 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 42E0 00891C60 18000424 */   addiu     $a0, $zero, 0x18

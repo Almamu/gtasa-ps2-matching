@@ -16,6 +16,7 @@ options:
   symbol_addrs_path:
     - build/main/main_symbols.txt
     - config/symbol_addrs.credits.txt
+    - config/symbol_addrs.credits.auto.txt
   undefined_funcs_auto_path: build/analysis/credits/undefined_funcs_auto.txt
   undefined_syms_auto_path: build/analysis/credits/undefined_syms_auto.txt
 

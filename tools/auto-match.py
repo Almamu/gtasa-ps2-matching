@@ -2,6 +2,7 @@
 """Finds the PC version's functions in the PS2 game by compiling them, and names what they use.
 
     python tools/auto-match.py src/Game/Core/Clock.cpp ...      # or no files: every file that compiles
+    python tools/auto-match.py --target cutscene [files]        # an overlay's code (default: every file)
 
 Each source file is compiled with the game's compiler (at -O4,p and -O4: the flags differ per file, the one
 that matches more is kept), and each of its global functions is looked for in the main executable's code,
@@ -13,12 +14,17 @@ executable byte for byte: the final check.
 
 The file's anonymous constants (floats, string literals) and static variables a match uses are placed by
 address too (the unit's `constants`), once their bytes are the original's and they fit the asm file they
-replace. Not matched yet: functions that call static functions, inline copies (weak symbols, one per file), and
+replace.
+
+`--target <overlay>` searches an overlay's code instead (every file by default): its units go under its key in
+config/units.yaml and its names in config/symbol_addrs.<overlay>.auto.txt; its references into main need main's
+names (build/main/main_symbols.txt). Not matched yet: functions that call static functions, inline copies (weak symbols, one per file), and
 functions under 4 instructions.
 """
 import argparse
 import collections
 import importlib.util
+import os
 import re
 import struct
 import subprocess
@@ -36,8 +42,11 @@ _spec.loader.exec_module(build)
 
 OBJDUMP = build.PREFIX + "objdump"
 AUTO = ROOT / "config/symbol_addrs.auto.txt"
-GP = 0x0066B1F0
+GP = 0x0066B1F0  # main's, which the overlays use too
 TEXT = (0x00100000, 0x005A2280)
+TARGET = "main"
+# an overlay's whole slot, from its MWo3 header (its code, data and .bss): names outside it are main's
+SLOT = None
 FLAG_SETS = ["-O4,p", "-O4"]
 # Metrowerks' C++ extensions (anonymous structs, which the PC version's headers use) change some of the code
 # (CBox::Recalc only matches without them): tried only for files that don't compile without
@@ -55,6 +64,18 @@ AUTO_NAME = re.compile(r"(func|D|jtbl|vu)_[0-9A-F]+$")
 LINKER_NAMES = {"_fbss"}
 # what splat accepts as a symbol's name: Metrowerks mangles template arguments literally (CLinkList<...>)
 VALID_NAME = re.compile(r"[A-Za-z_$.][A-Za-z0-9_$.]*$")
+
+
+def select_target(target: str) -> None:
+    """search an overlay's code instead of main's: its text (after the MWo3 header), names in its own generated
+    files (config/symbol_addrs.<target>.auto.txt, symbol_aliases.<target>.auto.txt)"""
+    global TARGET, TEXT, SLOT, AUTO, ALIASES
+    t = build.TARGETS[target]
+    TARGET, AUTO, ALIASES = target, t["auto"], t["aliases"]
+    if target != "main":
+        img = load_image(str(t["original"]))
+        TEXT = (img.vram + 0x40, img.vram + 0x40 + img.text_size)
+        SLOT = (img.vram, img.vram + len(img.data) + img.bss_size)
 
 
 def is_overlay(src: str) -> bool:
@@ -87,7 +108,25 @@ def functions(obj: Path):
     return funcs, binding
 
 
+_COMPILED: dict[tuple[str, str], Path | None] = {}
+
+
+def precompile(sources: list[str]) -> None:
+    """every file at each flag set (and with the C++ extensions where one doesn't compile without), all at once:
+    each compile is a process of its own, and the search that follows takes them from here"""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        jobs = [(src, flags) for src in sources for flags in FLAG_SETS]
+        for job, obj in zip(jobs, pool.map(lambda j: compile_obj(*j), jobs)):
+            _COMPILED[job] = obj
+        retry = [(src, f + EXTENSIONS) for src in sources if _COMPILED[src, FLAG_SETS[0]] is None for f in FLAG_SETS]
+        for job, obj in zip(retry, pool.map(lambda j: compile_obj(*j), retry)):
+            _COMPILED[job] = obj
+
+
 def compile_obj(src: str, flags: str) -> Path | None:
+    if (src, flags) in _COMPILED:
+        return _COMPILED[src, flags]
     tag = re.sub(r"[^A-Za-z0-9]+", "_", flags)
     obj = ROOT / "build/automatch" / f"{src}.{tag}.o"
     try:
@@ -100,7 +139,7 @@ def compile_obj(src: str, flags: str) -> Path | None:
 
 class Game:
     def __init__(self):
-        t = build.TARGETS["main"]
+        t = build.TARGETS[TARGET]
         img = load_image(str(t["original"]))
         self.words = struct.unpack_from(f"<{(TEXT[1] - TEXT[0]) // 4}I", img.data, TEXT[0] - img.vram)
         self.index = collections.defaultdict(list)
@@ -114,6 +153,8 @@ class Game:
         self.hints: dict[str, int] = {}
         self.by_addr = {a: n for n, a in self.known.items()}
         self.image = img
+        self.main_image = img if TARGET == "main" else None
+        self.main = None  # main's code, for an overlay's (in_main)
         # the asm files of data, and the address each one ends at (the next one's start)
         self.data_objects = {a: sec for a, (_, sec) in objects.items() if sec != ".text"}
         starts = sorted(objects)
@@ -122,6 +163,8 @@ class Game:
     def constant_fits(self, addr: int, section: str, body: bytes, size: int, relocs=(), resolve=None) -> bool:
         """a unit's constant or static variable can take the place of the asm file at addr: it starts one, has
         the original's bytes, and ends where it does (up to the next file's alignment, zeros in between)"""
+        if SLOT and not SLOT[0] <= addr < SLOT[1]:
+            return self.main_constant(addr, section, body, size, relocs)
         own = self.data_objects.get(addr)
         # the game's 0x5A2280 region is .data typed rodata (tools/gen-split.py); the literal pools are small data
         kind = {"data": "rodata", "lit4": "sdata", "lit8": "sdata"}
@@ -162,6 +205,19 @@ class Game:
             return False
         return not any(self.image.data[end - self.image.vram:nxt - self.image.vram])
 
+    def main_constant(self, addr: int, section: str, body: bytes, size: int, relocs) -> bool:
+        """an overlay's constant or static variable the Metrowerks linker put in main's small data (overlays share
+        main's $gp): it stays main's, under the name main has for the address (the unit's `shared`), once its bytes
+        are main's there"""
+        if addr not in self.by_addr or relocs or not section.lstrip(".").split(".")[0] in ("sdata", "sbss", "lit4", "lit8"):
+            return False
+        if section.startswith(".sbss"):
+            return True
+        if self.main_image is None:
+            self.main_image = load_image(str(build.TARGETS["main"]["original"]))
+        off = addr - self.main_image.vram
+        return self.main_image.data[off:off + size] == body
+
     def word(self, addr: int) -> int:
         return self.words[(addr - TEXT[0]) // 4]
 
@@ -183,6 +239,29 @@ class Game:
             if addr in self.starts and self.matches(addr, words) and self.fits(addr, words):
                 hits.append(addr)
         return hits
+
+    def in_main(self, words) -> bool:
+        """an overlay's function: the same code is at a function start in main"""
+        if self.main is None:
+            t = build.TARGETS["main"]
+            img = load_image(str(t["original"]))
+            text = (0x00100000, 0x005A2280)
+            main_words = struct.unpack_from(f"<{(text[1] - text[0]) // 4}I", img.data, text[0] - img.vram)
+            index = collections.defaultdict(list)
+            for i, w in enumerate(main_words):
+                index[w].append(i)
+            starts = {(a - text[0]) // 4 for a, (_, sec) in build.asm_objects(t).items() if sec == ".text"}
+            self.main = (main_words, index, starts)
+        main_words, index, starts = self.main
+        anchor = next((i for i, (w, m) in enumerate(words) if m == 0xFFFFFFFF and w), None)
+        if anchor is None:
+            return True
+        for pos in index.get(words[anchor][0], []):
+            start = pos - anchor
+            if start in starts and start + len(words) <= len(main_words) and \
+                    all((main_words[start + i] ^ w) & m == 0 for i, (w, m) in enumerate(words)):
+                return True
+        return False
 
     def matches(self, addr: int, words) -> bool:
         start = (addr - TEXT[0]) // 4
@@ -295,6 +374,12 @@ class Game:
         end = addr + 4 * len(words)
         if nxt is None or end > nxt:
             return False
+        # the last function's: the next file's alignment has to take it there (an overlay's text ends padded to 0x40,
+        # which its last function's asm file has and the data after it doesn't make up). (Between functions, the
+        # object's function has its padding at the end)
+        align = build.lowest_bit_alignment(nxt)
+        if nxt not in self.starts and (end + align - 1) & ~(align - 1) != nxt:
+            return False
         return all(self.word(a) == 0 for a in range(end, nxt, 4) if TEXT[0] <= a < TEXT[1])
 
 
@@ -308,6 +393,9 @@ def trim(words):
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("sources", nargs="*")
+    ap.add_argument("--target", default="main", choices=list(build.TARGETS),
+                    help="the executable whose code to search (an overlay: every source file by default, matches only "
+                         "accepted in its code; units under its key in config/units.yaml)")
     ap.add_argument("-v", "--verbose", action="store_true", help="say why each function found isn't matched")
     ap.add_argument("--fresh", action="store_true",
                     help="derive config/symbol_addrs.auto.txt anew instead of keeping its names: one derived from a "
@@ -316,9 +404,13 @@ def main() -> None:
     args = ap.parse_args()
     if args.fresh and args.sources:
         ap.error("--fresh derives the names from every file")
+    select_target(args.target)
+    main_target = TARGET == "main"
     # the overlays' sources (*_overlay.cpp: code the .PM files load) are no part of main: an inline copy one of
-    # them placed would link its object, whose other functions main calls in the overlay
-    sources = args.sources or sorted(str(p) for p in (ROOT / "src/Game").rglob("*.cpp") if not is_overlay(str(p)))
+    # them placed would link its object, whose other functions main calls in the overlay. An overlay tries every
+    # file: which ones it has code of isn't known by name (only what's found in its code is taken)
+    sources = args.sources or sorted(str(p) for p in (ROOT / "src/Game").rglob("*.cpp")
+                                     if not main_target or not is_overlay(str(p)))
     sources = [str(Path(s).resolve().relative_to(ROOT)) for s in sources]
     game = Game()
     if args.fresh:
@@ -363,15 +455,17 @@ def main() -> None:
         if args.verbose and name:
             print(f"  {src}: {name}: {reason}{': ' + detail if detail else ''}")
     # inline copies and template instances other units already place (when only some files are processed)
-    previous = {u["src"]: u.get("matched") or [] for u in build.units("main")}
+    previous = {u["src"]: u.get("matched") or [] for u in build.units(TARGET)}
     claimed: dict[str, str] = {}
     # constants' addresses: the Metrowerks linker merges files' literal pools (one 1.0f for all), but a file's
     # constants are its own symbols, so an address is placed by one file
     const_owner: dict[int, str] = {}
-    for unit in build.units("main"):
-        if unit["src"] not in sources and (ROOT / unit["src"]).exists() and not is_overlay(unit["src"]):
+    for unit in build.units(TARGET):
+        if unit["src"] not in sources and (ROOT / unit["src"]).exists() and \
+                (not main_target or not is_overlay(unit["src"])):
             claimed.update({sym: unit["src"] for sym in unit.get("matched") or []})
             const_owner.update({a: unit["src"] for a in build.unit_constants(unit).values()})
+    precompile(sources)
     for src in sources:
         best = None
         flag_sets = list(FLAG_SETS)
@@ -399,6 +493,13 @@ def main() -> None:
                 if not words:
                     continue
                 hits = game.find(name, words)
+                # an overlay's code is small enough for common code (a trivial destructor, a task's `return false`)
+                # of any file to be in it once: code main has at a function start too isn't placed in an overlay,
+                # unless a vtable or a call already put the name there
+                if hits and SLOT and name not in game.hints and \
+                        not SLOT[0] <= game.known.get(name, 0) < SLOT[1] and game.in_main(words):
+                    skip("code main has too (too common to place in an overlay)", src, name)
+                    continue
                 # a short function's code is in too many places to find, but one whose name is known already (code
                 # calls it) only has to be at its address
                 if len(hits) != 1 or (len(words) < MIN_WORDS and name not in game.known and name not in game.hints):
@@ -466,7 +567,8 @@ def main() -> None:
             consts = {c: a for c, a in consts.items() if c not in second and c not in lent}
             # the linker merged this file's literal with another file's (one 1.0f for all): that file places it, and
             # this one refers to it by the name it has there (tools/build.py's shared constants)
-            borrowed = {c: a for c, a in consts.items() if const_owner.get(a, src) != src}
+            borrowed = {c: a for c, a in consts.items() if const_owner.get(a, src) != src or
+                        (SLOT and not SLOT[0] <= a < SLOT[1])}  # (an overlay's in main's small data: main's)
             consts = {c: a for c, a in consts.items() if c not in borrowed}
             # code has one owner: a static function at an address another file's static function or a named function
             # has, or a function at a static function's address (callbacks differ only in the relocated fields)
@@ -482,6 +584,13 @@ def main() -> None:
             proposed = {name: addr, **refs}
             if not all(VALID_NAME.match(n) for n in proposed):
                 skip("a name splat can't take (template arguments)", src, name)
+                continue
+            # an overlay's references into main go to main's names (its link takes main's symbols): one main
+            # doesn't have at that address yet can't be given from here
+            if SLOT and (unnamed := [n for n, a in proposed.items()
+                                     if not SLOT[0] <= a < SLOT[1] and game.known.get(n) != a]):
+                skip("references main by a name main doesn't have there", src, name,
+                     ", ".join(f"{n}=0x{proposed[n]:08X} ({by_addr.get(proposed[n])})" for n in unnamed[:3]))
                 continue
             # the Metrowerks linker folds identical functions into one copy (every CPool<...>::Flush is
             # 0x301870): a function whose address another name already has is an alias of it, which
@@ -534,7 +643,7 @@ def main() -> None:
 
     write_names(names, game, args.fresh)
     write_aliases(aliases, names, game)
-    write_units(unit_matches, game)
+    write_units(unit_matches, game, TARGET)
     total = sum(len(v[1]) for v in unit_matches.values())
     print(f"{total} functions matched in {sum(1 for v in unit_matches.values() if v[1])} files; {len(names)} names; skipped: {dict(skipped)}")
 
@@ -570,10 +679,10 @@ def read_auto_names() -> dict[str, int]:
 
 
 def other_names() -> list[set[str]]:
-    """the names the symbol files other than the generated one give"""
+    """the names the symbol files other than the generated ones give"""
     out = []
     for f in sorted((ROOT / "config").glob("symbol_addrs*.txt")):
-        if f != AUTO:
+        if f != AUTO and not f.name.endswith(".auto.txt"):
             out.append({m.group(1) for l in f.read_text().splitlines()
                         if (m := re.match(r"\s*(\S+)\s*=\s*0x[0-9A-Fa-f]+", l))})
     return out
@@ -585,7 +694,7 @@ def write_names(names: dict[str, int], game: Game, fresh: bool = False) -> None:
     new = {n: a for n, a in names.items() if n not in game.known}
     taken = set(new.values())
     for f in sorted((ROOT / "config").glob("symbol_addrs.*.txt")):
-        if f == AUTO:
+        if f == AUTO or f.name.endswith(".auto.txt"):
             continue
         lines = f.read_text().splitlines()
         kept = [l for l in lines if not ((m := re.match(r"\s*(\S+)\s*=\s*(0x[0-9A-Fa-f]+)", l)) and
@@ -594,18 +703,23 @@ def write_names(names: dict[str, int], game: Game, fresh: bool = False) -> None:
             f.write_text("\n".join(kept) + "\n")
     old = {} if fresh else read_auto_names()
     old.update(new)
-    lines = ["// Generated by tools/auto-match.py: names of the PC version's symbols, from the functions found in the",
-             "// game and what they reference"]
+    if TARGET == "main":
+        lines = ["// Generated by tools/auto-match.py: names of the PC version's symbols, from the functions found in the",
+                 "// game and what they reference"]
+    else:
+        lines = [f"// Generated by tools/auto-match.py --target {TARGET}: names of the PC version's symbols, from the "
+                 "functions found in the", "// overlay and what they reference"]
     for n, a in sorted(old.items(), key=lambda kv: kv[1]):
         kind = " // type:func" if TEXT[0] <= a < TEXT[1] else ""
         lines.append(f"{n} = 0x{a:08X};{kind}")
     AUTO.write_text("\n".join(lines) + "\n")
 
 
-def write_units(unit_matches: dict, game: "Game") -> None:
+def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
     import yaml
     cfg = yaml.safe_load(build.UNITS.read_text()) or {}
-    units = cfg.setdefault("main", [])
+    units = cfg.get(target) or []
+    cfg[target] = units
     for src, (flags, funcs, defined, constants, shared, copies, borrows) in unit_matches.items():
         unit = next((u for u in units if u["src"] == src), None)
         if unit is None:
@@ -642,9 +756,12 @@ def write_units(unit_matches: dict, game: "Game") -> None:
             unit["borrows"] = {f: dict(sorted(borrows[f].items())) for f in sorted(borrows)}
         else:
             unit.pop("borrows", None)
-    units[:] = [u for u in units if u.get("matched") and (ROOT / u["src"]).exists() and not is_overlay(u["src"])]
+    units[:] = [u for u in units if u.get("matched") and (ROOT / u["src"]).exists() and
+                (target != "main" or not is_overlay(u["src"]))]
     header = build.UNITS.read_text().split("\nmain:")[0]
-    body = yaml.safe_dump({"main": units}, sort_keys=False, width=120)
+    # main first, then the overlays that have units (in tools/build.py's order)
+    order = [t for t in build.TARGETS if t == "main" or cfg.get(t)]
+    body = "".join(yaml.safe_dump({t: cfg.get(t) or []}, sort_keys=False, width=120) for t in order)
     # constants' addresses in hex (YAML reads 0x... as a number too)
     body = re.sub(r"^( {4,}\S+: )(\d+)$", lambda m: f"{m.group(1)}0x{int(m.group(2)):08X}", body, flags=re.M)
     build.UNITS.write_text(header.rstrip() + "\n\n" + body)

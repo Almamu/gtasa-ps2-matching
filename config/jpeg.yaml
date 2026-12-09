@@ -17,6 +17,7 @@ options:
   symbol_addrs_path:
     - build/main/main_symbols.txt
     - config/symbol_addrs.jpeg.txt
+    - config/symbol_addrs.jpeg.auto.txt
   undefined_funcs_auto_path: linker/jpeg/undefined_funcs_auto.txt
   undefined_syms_auto_path: linker/jpeg/undefined_syms_auto.txt
 

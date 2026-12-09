@@ -20,7 +20,7 @@ glabel func_00898B20
     /* B1BC 00898B3C 00000000 */  nop
   .L00898B40:
     /* B1C0 00898B40 2D200002 */  daddu      $a0, $s0, $zero
-    /* B1C4 00898B44 2039220C */  jal        func_0088E480
+    /* B1C4 00898B44 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* B1C8 00898B48 1C000524 */   addiu     $a1, $zero, 0x1C
     /* B1CC 00898B4C 01003126 */  addiu      $s1, $s1, 0x1
     /* B1D0 00898B50 0500222A */  slti       $v0, $s1, 0x5

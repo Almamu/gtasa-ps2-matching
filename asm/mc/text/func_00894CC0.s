@@ -25,10 +25,10 @@ glabel func_00894CC0
     /* 7370 00894CF0 1859150C */  jal        __construct_array
     /* 7374 00894CF4 0D000824 */   addiu     $t0, $zero, 0xD
     /* 7378 00894CF8 BC01A427 */  addiu      $a0, $sp, 0x1BC
-    /* 737C 00894CFC AC3A220C */  jal        func_0088EAB0
+    /* 737C 00894CFC AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 7380 00894D00 04000524 */   addiu     $a1, $zero, 0x4
     /* 7384 00894D04 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 7388 00894D08 AC3A220C */  jal        func_0088EAB0
+    /* 7388 00894D08 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 738C 00894D0C 8C010524 */   addiu     $a1, $zero, 0x18C
     /* 7390 00894D10 2D282002 */  daddu      $a1, $s1, $zero
     /* 7394 00894D14 8451220C */  jal        func_00894610

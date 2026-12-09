@@ -57,6 +57,9 @@ TARGETS = {
         # MW defines _gp as the start of .sdata + 0x7FF0; derive it so it follows .sdata when code moves
         "gp": "small_VRAM + 0x7FF0",
         "ld_extra": ["-T", str(ROOT / "config/SLES_525.41.syms.ld")],
+        # tools/auto-match.py's names and folded functions' other names
+        "auto": ROOT / "config/symbol_addrs.auto.txt",
+        "aliases": ROOT / "config/symbol_aliases.auto.txt",
     },
 }
 # MWo3 overlays: loaded at main's _overlay_load and linked against main's symbols (its functions, data and _gp)
@@ -75,6 +78,8 @@ for _pm in ("MPEG", "CREDITS", "INIT", "CLOTHES", "JPEG", "FILELOAD", "MC", "CUT
         "ld_extra": ["--just-symbols", str(ROOT / "build/main/SLES_525.41.elf")],
         # the code follows the 0x40 byte header at the start of the overlay slot
         "vram": [(0x0088D9C0, "_overlay_load + 0x40")],
+        "auto": ROOT / f"config/symbol_addrs.{_n}.auto.txt",
+        "aliases": ROOT / f"config/symbol_aliases.{_n}.auto.txt",
     }
 
 
@@ -150,7 +155,7 @@ OVERLAY_SLOT = (0x0088D980, 0x008A5200)
 AUTO = re.compile(r"^(\S+) = (0x[0-9A-Fa-f]+);", re.M)
 
 
-def auto_symbols(build: Path, out: Path, main: bool) -> None:
+def auto_symbols(build: Path, out: Path, aliases: Path) -> None:
     """splat's undefined_*_auto.txt as PROVIDEs: some of their symbols are defined by objects too (a plain
     assignment would silently override those and pin them to their original address). Addresses in the
     overlay slot are written relative to it, so they follow it."""
@@ -162,9 +167,13 @@ def auto_symbols(build: Path, out: Path, main: bool) -> None:
                 val = f"_overlay_load + 0x{addr - OVERLAY_SLOT[0]:X}"
             lines.append(f"PROVIDE({sym} = {val});")
     # folded functions' other names (tools/auto-match.py): a plain assignment, over the weak copies units have
-    aliases = ROOT / "config/symbol_aliases.auto.txt"
-    if main and aliases.exists():
-        lines += [l for l in aliases.read_text().splitlines() if l and not l.startswith("//")]
+    # (an overlay's own, relative to the slot as well)
+    if aliases.exists():
+        for sym, val in AUTO.findall(aliases.read_text()):
+            addr = int(val, 16)
+            if OVERLAY_SLOT[0] <= addr < OVERLAY_SLOT[1]:
+                val = f"_overlay_load + 0x{addr - OVERLAY_SLOT[0]:X}"
+            lines.append(f"{sym} = {val};")
     out.write_text("\n".join(lines) + "\n")
 
 
@@ -189,6 +198,20 @@ def export_symbols(elf: Path, out: Path) -> None:
         names = sorted(by_addr[a], key=lambda n: (bool(re.match(r"(func|D|jtbl|vu)_[0-9A-F]+$", n)), n))
         lines.append(f"{names[0]} = 0x{a:08X}; // absolute:True")
     out.write_text("\n".join(lines) + "\n")
+
+
+def main_symbols_for_overlays(elf: Path, out_dir: Path) -> Path:
+    """main's executable without the names main gives to addresses in the overlay slot (the overlay functions main
+    calls, named by tools/auto-match.py or splat): those are the overlay's to define, which an overlay's unit does
+    once it matches them (two definitions otherwise)"""
+    res = subprocess.run([PREFIX + "nm", "--defined-only", str(elf)], capture_output=True, text=True, check=True)
+    strip = [sym for addr, kind, sym in (l.split(maxsplit=2) for l in res.stdout.splitlines())
+             if kind == "A" and OVERLAY_SLOT[0] <= int(addr, 16) < OVERLAY_SLOT[1]]
+    out = out_dir / "main_symbols.elf"
+    names = out_dir / "main_symbols.strip.txt"
+    names.write_text("".join(f"{s}\n" for s in strip))
+    run([PREFIX + "objcopy", f"--strip-symbols={names}", str(elf), str(out)])
+    return out
 
 
 def units(target: str) -> list[dict]:
@@ -489,7 +512,9 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     out_dir = t["build"] / "nonmatching" if nonmatching else t["build"]
     out_dir.mkdir(parents=True, exist_ok=True)
     def unit_object(unit: dict) -> tuple[dict, Path, dict]:
-        obj = (ROOT / "build" / ("nonmatching" if nonmatching else "") / (unit["src"] + ".o")).resolve()
+        # (an overlay's objects apart from main's: the same file can be a unit of both, prepared differently)
+        obj = (ROOT / "build" / ("nonmatching" if nonmatching else "") / ("" if name == "main" else name) /
+               (unit["src"] + ".o")).resolve()
         compile_unit(unit, obj, nonmatching)
         return unit, obj, prepare_unit(unit, obj, t, nonmatching)
 
@@ -516,12 +541,15 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     out = out_dir / t["out"]
     print(f"[{name}] linking")
     auto = t["build"] / "auto_symbols.ld"
-    auto_symbols(t["linker"], auto, name == "main")
+    auto_symbols(t["linker"], auto, t["aliases"])
     ld_extra = t["ld_extra"]
     if nonmatching:
         # overlays link against the non-matching main executable
         ld_extra = [str(ROOT / "build/main/nonmatching/SLES_525.41.elf") if x.endswith("SLES_525.41.elf") else x
                     for x in ld_extra]
+    if "--just-symbols" in ld_extra:
+        i = ld_extra.index("--just-symbols") + 1
+        ld_extra = [*ld_extra[:i], str(main_symbols_for_overlays(Path(ld_extra[i]), out_dir)), *ld_extra[i + 1:]]
     # the headers' sizes (tools/gen-headers.py)
     header_syms = t["linker"] / "header_symbols.ld"
     ld_extra = [*ld_extra, *(["-T", str(header_syms)] if header_syms.exists() else [])]

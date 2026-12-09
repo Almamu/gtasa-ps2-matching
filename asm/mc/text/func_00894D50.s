@@ -48,10 +48,10 @@ glabel func_00894D50
     /* 745C 00894DDC 4C51220C */  jal        func_00894530
     /* 7460 00894DE0 3000A427 */   addiu     $a0, $sp, 0x30
     /* 7464 00894DE4 4802A427 */  addiu      $a0, $sp, 0x248
-    /* 7468 00894DE8 2039220C */  jal        func_0088E480
+    /* 7468 00894DE8 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 746C 00894DEC 04000524 */   addiu     $a1, $zero, 0x4
     /* 7470 00894DF0 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 7474 00894DF4 2039220C */  jal        func_0088E480
+    /* 7474 00894DF4 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 7478 00894DF8 8C010524 */   addiu     $a1, $zero, 0x18C
     /* 747C 00894DFC 8900053C */  lui        $a1, %hi(func_00894C50)
     /* 7480 00894E00 2D202002 */  daddu      $a0, $s1, $zero
@@ -60,10 +60,10 @@ glabel func_00894D50
     /* 748C 00894E0C FC58150C */  jal        __destroy_arr
     /* 7490 00894E10 0D000724 */   addiu     $a3, $zero, 0xD
     /* 7494 00894E14 4C02A427 */  addiu      $a0, $sp, 0x24C
-    /* 7498 00894E18 2039220C */  jal        func_0088E480
+    /* 7498 00894E18 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 749C 00894E1C 04000524 */   addiu     $a1, $zero, 0x4
     /* 74A0 00894E20 C001A427 */  addiu      $a0, $sp, 0x1C0
-    /* 74A4 00894E24 2039220C */  jal        func_0088E480
+    /* 74A4 00894E24 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 74A8 00894E28 84000524 */   addiu     $a1, $zero, 0x84
     /* 74AC 00894E2C 2000BFDF */  ld         $ra, 0x20($sp)
     /* 74B0 00894E30 01000224 */  addiu      $v0, $zero, 0x1

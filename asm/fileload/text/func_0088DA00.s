@@ -74,11 +74,11 @@ glabel func_0088DA00
     /* 168 0088DAE8 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 16C 0088DAEC B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 170 0088DAF0 2D300000 */   daddu     $a2, $zero, $zero
-    /* 174 0088DAF4 1038220C */  jal        func_0088E040
+    /* 174 0088DAF4 1038220C */  jal        LoadTexDictionary__11CFileLoaderFPCc
     /* 178 0088DAF8 5000A427 */   addiu     $a0, $sp, 0x50
     /* 17C 0088DAFC 2D904000 */  daddu      $s2, $v0, $zero
     /* 180 0088DB00 2D202002 */  daddu      $a0, $s1, $zero
-    /* 184 0088DB04 4438220C */  jal        func_0088E110
+    /* 184 0088DB04 4438220C */  jal        AddTexDictionaries__11CFileLoaderFP15RwTexDictionaryP15RwTexDictionary
     /* 188 0088DB08 2D284002 */   daddu     $a1, $s2, $zero
     /* 18C 0088DB0C 16190D0C */  jal        RwTexDictionaryDestroy
     /* 190 0088DB10 2D204002 */   daddu     $a0, $s2, $zero
@@ -165,7 +165,7 @@ glabel func_0088DA00
     /* 2C0 0088DC40 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 2C4 0088DC44 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 2C8 0088DC48 2D300000 */   daddu     $a2, $zero, $zero
-    /* 2CC 0088DC4C 8C38220C */  jal        func_0088E230
+    /* 2CC 0088DC4C 8C38220C */  jal        LoadAtomicFile__11CFileLoaderFPCc
     /* 2D0 0088DC50 2D204002 */   daddu     $a0, $s2, $zero
     /* 2D4 0088DC54 DE000010 */  b          .L0088DFD0
     /* 2D8 0088DC58 00000000 */   nop
@@ -197,7 +197,7 @@ glabel func_0088DA00
     /* 338 0088DCB8 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 33C 0088DCBC B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 340 0088DCC0 2D300000 */   daddu     $a2, $zero, $zero
-    /* 344 0088DCC4 B038220C */  jal        func_0088E2C0
+    /* 344 0088DCC4 B038220C */  jal        LoadClumpFile__11CFileLoaderFPCc
     /* 348 0088DCC8 2D204002 */   daddu     $a0, $s2, $zero
     /* 34C 0088DCCC C0000010 */  b          .L0088DFD0
     /* 350 0088DCD0 00000000 */   nop

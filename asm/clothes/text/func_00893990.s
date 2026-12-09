@@ -78,7 +78,7 @@ glabel func_00893990
     /* 6114 00893A94 180D0D0C */  jal        func_00343460
     /* 6118 00893A98 B400A2AF */   sw        $v0, 0xB4($sp)
     /* 611C 00893A9C B000A2AF */  sw         $v0, 0xB0($sp)
-    /* 6120 00893AA0 6051220C */  jal        func_00894580
+    /* 6120 00893AA0 6051220C */  jal        InitPaletteOctTree__15CClothesBuilderFi
     /* 6124 00893AA4 00010424 */   addiu     $a0, $zero, 0x100
     /* 6128 00893AA8 1800A38E */  lw         $v1, 0x18($s5)
     /* 612C 00893AAC 1000A28E */  lw         $v0, 0x10($s5)
@@ -326,7 +326,7 @@ glabel func_00893990
     /* 64A8 00893E28 C3110200 */  sra        $v0, $v0, 7
     /* 64AC 00893E2C FF004230 */  andi       $v0, $v0, 0xFF
     /* 64B0 00893E30 2110A200 */  addu       $v0, $a1, $v0
-    /* 64B4 00893E34 7851220C */  jal        func_008945E0
+    /* 64B4 00893E34 7851220C */  jal        AddColour__15CClothesBuilderFP6RwRGBA
     /* 64B8 00893E38 000002A2 */   sb        $v0, 0x0($s0)
     /* 64BC 00893E3C 1800A38E */  lw         $v1, 0x18($s5)
     /* 64C0 00893E40 01009426 */  addiu      $s4, $s4, 0x1

@@ -314,7 +314,7 @@ glabel func_00890DA0
     /* 3890 00891210 2F010010 */  b          .L008916D0
     /* 3894 00891214 00000000 */   nop
   jlabel .L00891218
-    /* 3898 00891218 4048220C */  jal        func_00892100
+    /* 3898 00891218 4048220C */  jal        LoadCullZone__11CFileLoaderFPCc
     /* 389C 0089121C 2D204000 */   daddu     $a0, $v0, $zero
     /* 38A0 00891220 2B010010 */  b          .L008916D0
     /* 38A4 00891224 00000000 */   nop
@@ -326,7 +326,7 @@ glabel func_00890DA0
     /* 38B8 00891238 00000000 */   nop
     /* 38BC 0089123C 00000000 */  nop
   jlabel .L00891240
-    /* 38C0 00891240 E848220C */  jal        func_008923A0
+    /* 38C0 00891240 E848220C */  jal        LoadAudioZone__11CFileLoaderFPCc
     /* 38C4 00891244 2D204000 */   daddu     $a0, $v0, $zero
     /* 38C8 00891248 21010010 */  b          .L008916D0
     /* 38CC 0089124C 00000000 */   nop
@@ -336,7 +336,7 @@ glabel func_00890DA0
     /* 38D8 00891258 1D010010 */  b          .L008916D0
     /* 38DC 0089125C 00000000 */   nop
   jlabel .L00891260
-    /* 38E0 00891260 8046220C */  jal        func_00891A00
+    /* 38E0 00891260 8046220C */  jal        LoadGarage__11CFileLoaderFPCc
     /* 38E4 00891264 2D204000 */   daddu     $a0, $v0, $zero
     /* 38E8 00891268 19010010 */  b          .L008916D0
     /* 38EC 0089126C 00000000 */   nop
@@ -616,13 +616,13 @@ glabel func_00890DA0
     /* 3D08 00891688 11000010 */  b          .L008916D0
     /* 3D0C 0089168C FFFF1224 */   addiu     $s2, $zero, -0x1
   jlabel .L00891690
-    /* 3D10 00891690 8447220C */  jal        func_00891E10
+    /* 3D10 00891690 8447220C */  jal        LoadPickup__11CFileLoaderFPCc
     /* 3D14 00891694 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D18 00891698 0D000010 */  b          .L008916D0
     /* 3D1C 0089169C 00000000 */   nop
   jlabel .L008916A0
     /* 3D20 008916A0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3D24 008916A4 6047220C */  jal        func_00891D80
+    /* 3D24 008916A4 6047220C */  jal        LoadCarGenerator__11CFileLoaderFPCci
     /* 3D28 008916A8 2D280000 */   daddu     $a1, $zero, $zero
     /* 3D2C 008916AC 08000010 */  b          .L008916D0
     /* 3D30 008916B0 00000000 */   nop
@@ -633,7 +633,7 @@ glabel func_00890DA0
     /* 3D40 008916C0 03000010 */  b          .L008916D0
     /* 3D44 008916C4 00000000 */   nop
   jlabel .L008916C8
-    /* 3D48 008916C8 AC46220C */  jal        func_00891AB0
+    /* 3D48 008916C8 AC46220C */  jal        LoadTimeCyclesModifier__11CFileLoaderFPCc
     /* 3D4C 008916CC 2D204000 */   daddu     $a0, $v0, $zero
   jlabel .L008916D0
     /* 3D50 008916D0 01000224 */  addiu      $v0, $zero, 0x1

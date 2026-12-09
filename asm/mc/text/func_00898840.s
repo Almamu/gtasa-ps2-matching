@@ -33,7 +33,7 @@ glabel func_00898840
     /* AF0C 0089888C 00000000 */  nop
   .L00898890:
     /* AF10 00898890 21205402 */  addu       $a0, $s2, $s4
-    /* AF14 00898894 AC3A220C */  jal        func_0088EAB0
+    /* AF14 00898894 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* AF18 00898898 01000524 */   addiu     $a1, $zero, 0x1
     /* AF1C 0089889C 01009426 */  addiu      $s4, $s4, 0x1
     /* AF20 008988A0 1400822A */  slti       $v0, $s4, 0x14
@@ -44,7 +44,7 @@ glabel func_00898840
     /* AF34 008988B4 00000000 */  nop
   .L008988B8:
     /* AF38 008988B8 2D20A002 */  daddu      $a0, $s5, $zero
-    /* AF3C 008988BC AC3A220C */  jal        func_0088EAB0
+    /* AF3C 008988BC AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* AF40 008988C0 04000524 */   addiu     $a1, $zero, 0x4
     /* AF44 008988C4 01009426 */  addiu      $s4, $s4, 0x1
     /* AF48 008988C8 0800822A */  slti       $v0, $s4, 0x8
@@ -55,7 +55,7 @@ glabel func_00898840
     /* AF5C 008988DC 00000000 */  nop
   .L008988E0:
     /* AF60 008988E0 2D20A002 */  daddu      $a0, $s5, $zero
-    /* AF64 008988E4 AC3A220C */  jal        func_0088EAB0
+    /* AF64 008988E4 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* AF68 008988E8 04000524 */   addiu     $a1, $zero, 0x4
     /* AF6C 008988EC 01009426 */  addiu      $s4, $s4, 0x1
     /* AF70 008988F0 2800822A */  slti       $v0, $s4, 0x28
@@ -66,7 +66,7 @@ glabel func_00898840
     /* AF84 00898904 00000000 */  nop
   .L00898908:
     /* AF88 00898908 2D20A002 */  daddu      $a0, $s5, $zero
-    /* AF8C 0089890C AC3A220C */  jal        func_0088EAB0
+    /* AF8C 0089890C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* AF90 00898910 04000524 */   addiu     $a1, $zero, 0x4
     /* AF94 00898914 01009426 */  addiu      $s4, $s4, 0x1
     /* AF98 00898918 0F00822A */  slti       $v0, $s4, 0xF
@@ -80,88 +80,88 @@ glabel func_00898840
     /* AFB8 00898938 D3FF4014 */  bnez       $v0, .L00898888
     /* AFBC 0089893C 3C00D626 */   addiu     $s6, $s6, 0x3C
     /* AFC0 00898940 E8178427 */  addiu      $a0, $gp, %gp_rel(m_nStatsCitiesPassed__20CAERadioTrackManager)
-    /* AFC4 00898944 AC3A220C */  jal        func_0088EAB0
+    /* AFC4 00898944 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* AFC8 00898948 01000524 */   addiu     $a1, $zero, 0x1
     /* AFCC 0089894C EC178427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedCasino3__20CAERadioTrackManager)
-    /* AFD0 00898950 AC3A220C */  jal        func_0088EAB0
+    /* AFD0 00898950 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* AFD4 00898954 01000524 */   addiu     $a1, $zero, 0x1
     /* AFD8 00898958 F0178427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedCasino6__20CAERadioTrackManager)
-    /* AFDC 0089895C AC3A220C */  jal        func_0088EAB0
+    /* AFDC 0089895C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* AFE0 00898960 01000524 */   addiu     $a1, $zero, 0x1
     /* AFE4 00898964 F4178427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedCasino10__20CAERadioTrackManager)
-    /* AFE8 00898968 AC3A220C */  jal        func_0088EAB0
+    /* AFE8 00898968 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* AFEC 0089896C 01000524 */   addiu     $a1, $zero, 0x1
     /* AFF0 00898970 F8178427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedCat1__20CAERadioTrackManager)
-    /* AFF4 00898974 AC3A220C */  jal        func_0088EAB0
+    /* AFF4 00898974 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* AFF8 00898978 01000524 */   addiu     $a1, $zero, 0x1
     /* AFFC 0089897C FC178427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedDesert1__20CAERadioTrackManager)
-    /* B000 00898980 AC3A220C */  jal        func_0088EAB0
+    /* B000 00898980 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B004 00898984 01000524 */   addiu     $a1, $zero, 0x1
     /* B008 00898988 00188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedDesert3__20CAERadioTrackManager)
-    /* B00C 0089898C AC3A220C */  jal        func_0088EAB0
+    /* B00C 0089898C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B010 00898990 01000524 */   addiu     $a1, $zero, 0x1
     /* B014 00898994 04188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedDesert5__20CAERadioTrackManager)
-    /* B018 00898998 AC3A220C */  jal        func_0088EAB0
+    /* B018 00898998 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B01C 0089899C 01000524 */   addiu     $a1, $zero, 0x1
     /* B020 008989A0 08188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedDesert8__20CAERadioTrackManager)
-    /* B024 008989A4 AC3A220C */  jal        func_0088EAB0
+    /* B024 008989A4 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B028 008989A8 01000524 */   addiu     $a1, $zero, 0x1
     /* B02C 008989AC 0C188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedDesert10__20CAERadioTrackManager)
-    /* B030 008989B0 AC3A220C */  jal        func_0088EAB0
+    /* B030 008989B0 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B034 008989B4 01000524 */   addiu     $a1, $zero, 0x1
     /* B038 008989B8 10188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedFarlie3__20CAERadioTrackManager)
-    /* B03C 008989BC AC3A220C */  jal        func_0088EAB0
+    /* B03C 008989BC AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B040 008989C0 01000524 */   addiu     $a1, $zero, 0x1
     /* B044 008989C4 14188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedLAFin2__20CAERadioTrackManager)
-    /* B048 008989C8 AC3A220C */  jal        func_0088EAB0
+    /* B048 008989C8 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B04C 008989CC 01000524 */   addiu     $a1, $zero, 0x1
     /* B050 008989D0 18188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedMansion2__20CAERadioTrackManager)
-    /* B054 008989D4 AC3A220C */  jal        func_0088EAB0
+    /* B054 008989D4 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B058 008989D8 01000524 */   addiu     $a1, $zero, 0x1
     /* B05C 008989DC 1C188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedRyder2__20CAERadioTrackManager)
-    /* B060 008989E0 AC3A220C */  jal        func_0088EAB0
+    /* B060 008989E0 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B064 008989E4 01000524 */   addiu     $a1, $zero, 0x1
     /* B068 008989E8 20188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedRiot1__20CAERadioTrackManager)
-    /* B06C 008989EC AC3A220C */  jal        func_0088EAB0
+    /* B06C 008989EC AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B070 008989F0 01000524 */   addiu     $a1, $zero, 0x1
     /* B074 008989F4 24188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedSCrash1__20CAERadioTrackManager)
-    /* B078 008989F8 AC3A220C */  jal        func_0088EAB0
+    /* B078 008989F8 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B07C 008989FC 01000524 */   addiu     $a1, $zero, 0x1
     /* B080 00898A00 28188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedStrap4__20CAERadioTrackManager)
-    /* B084 00898A04 AC3A220C */  jal        func_0088EAB0
+    /* B084 00898A04 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B088 00898A08 01000524 */   addiu     $a1, $zero, 0x1
     /* B08C 00898A0C 2C188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedSweet2__20CAERadioTrackManager)
-    /* B090 00898A10 AC3A220C */  jal        func_0088EAB0
+    /* B090 00898A10 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B094 00898A14 01000524 */   addiu     $a1, $zero, 0x1
     /* B098 00898A18 30188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedTruth2__20CAERadioTrackManager)
-    /* B09C 00898A1C AC3A220C */  jal        func_0088EAB0
+    /* B09C 00898A1C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B0A0 00898A20 01000524 */   addiu     $a1, $zero, 0x1
     /* B0A4 00898A24 34188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsPassedVCrash2__20CAERadioTrackManager)
-    /* B0A8 00898A28 AC3A220C */  jal        func_0088EAB0
+    /* B0A8 00898A28 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B0AC 00898A2C 01000524 */   addiu     $a1, $zero, 0x1
     /* B0B0 00898A30 38188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsStartedBadlands__20CAERadioTrackManager)
-    /* B0B4 00898A34 AC3A220C */  jal        func_0088EAB0
+    /* B0B4 00898A34 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B0B8 00898A38 01000524 */   addiu     $a1, $zero, 0x1
     /* B0BC 00898A3C 3C188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsStartedCat2__20CAERadioTrackManager)
-    /* B0C0 00898A40 AC3A220C */  jal        func_0088EAB0
+    /* B0C0 00898A40 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B0C4 00898A44 01000524 */   addiu     $a1, $zero, 0x1
     /* B0C8 00898A48 40188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsStartedCrash1__20CAERadioTrackManager)
-    /* B0CC 00898A4C AC3A220C */  jal        func_0088EAB0
+    /* B0CC 00898A4C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B0D0 00898A50 01000524 */   addiu     $a1, $zero, 0x1
     /* B0D4 00898A54 44188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsLastHitGameClockDays__20CAERadioTrackManager)
-    /* B0D8 00898A58 AC3A220C */  jal        func_0088EAB0
+    /* B0D8 00898A58 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B0DC 00898A5C 01000524 */   addiu     $a1, $zero, 0x1
     /* B0E0 00898A60 48188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsLastHitGameClockHours__20CAERadioTrackManager)
-    /* B0E4 00898A64 AC3A220C */  jal        func_0088EAB0
+    /* B0E4 00898A64 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B0E8 00898A68 01000524 */   addiu     $a1, $zero, 0x1
     /* B0EC 00898A6C 4C188427 */  addiu      $a0, $gp, %gp_rel(m_nStatsLastHitTimeOutHours__20CAERadioTrackManager)
-    /* B0F0 00898A70 AC3A220C */  jal        func_0088EAB0
+    /* B0F0 00898A70 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B0F4 00898A74 01000524 */   addiu     $a1, $zero, 0x1
     /* B0F8 00898A78 E0178427 */  addiu      $a0, $gp, %gp_rel(m_nSpecialDJBanterPending__20CAERadioTrackManager)
-    /* B0FC 00898A7C AC3A220C */  jal        func_0088EAB0
+    /* B0FC 00898A7C AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B100 00898A80 01000524 */   addiu     $a1, $zero, 0x1
     /* B104 00898A84 E4178427 */  addiu      $a0, $gp, %gp_rel(m_nSpecialDJBanterIndex__20CAERadioTrackManager)
-    /* B108 00898A88 AC3A220C */  jal        func_0088EAB0
+    /* B108 00898A88 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* B10C 00898A8C 01000524 */   addiu     $a1, $zero, 0x1
     /* B110 00898A90 7000BFDF */  ld         $ra, 0x70($sp)
     /* B114 00898A94 01000224 */  addiu      $v0, $zero, 0x1

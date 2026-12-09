@@ -12,7 +12,7 @@ nonmatching func_00894BA0, 0x168
 glabel func_00894BA0
     /* 7220 00894BA0 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 7224 00894BA4 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 7228 00894BA8 1054220C */  jal        func_00895040
+    /* 7228 00894BA8 1054220C */  jal        LoadVehicleColours__17CVehicleModelInfoFv
     /* 722C 00894BAC 0000B07F */   sq        $s0, 0x0($sp)
     /* 7230 00894BB0 4453220C */  jal        func_00894D10
     /* 7234 00894BB4 00000000 */   nop
@@ -95,7 +95,7 @@ glabel func_00894BA0
     /* 7358 00894CD8 8900063C */   lui       $a2, %hi(D_00897958)
     /* 735C 00894CDC 2D204000 */  daddu      $a0, $v0, $zero
     /* 7360 00894CE0 14000524 */  addiu      $a1, $zero, 0x14
-    /* 7364 00894CE4 3458220C */  jal        func_008960D0
+    /* 7364 00894CE4 3458220C */  jal        __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
     /* 7368 00894CE8 5879C624 */   addiu     $a2, $a2, %lo(D_00897958)
     /* 736C 00894CEC 00000000 */  nop
   .L00894CF0:

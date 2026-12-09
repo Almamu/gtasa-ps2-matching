@@ -30,10 +30,10 @@ glabel func_00894BB0
     /* 7274 00894BF4 4C51220C */  jal        func_00894530
     /* 7278 00894BF8 3000A427 */   addiu     $a0, $sp, 0x30
     /* 727C 00894BFC BC01A427 */  addiu      $a0, $sp, 0x1BC
-    /* 7280 00894C00 2039220C */  jal        func_0088E480
+    /* 7280 00894C00 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 7284 00894C04 04000524 */   addiu     $a1, $zero, 0x4
     /* 7288 00894C08 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 728C 00894C0C 2039220C */  jal        func_0088E480
+    /* 728C 00894C0C 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 7290 00894C10 8C010524 */   addiu     $a1, $zero, 0x18C
     /* 7294 00894C14 8900053C */  lui        $a1, %hi(func_00894C50)
     /* 7298 00894C18 2D200002 */  daddu      $a0, $s0, $zero
