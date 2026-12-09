@@ -49493,6 +49493,7 @@ SECTIONS
         build/asm/main/data/data/D_006260D0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006260F0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00626110.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_00626130.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006261B0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006261C0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006261D0.rodata.s.o(.rodata);

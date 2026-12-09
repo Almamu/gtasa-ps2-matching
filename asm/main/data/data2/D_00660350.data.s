@@ -9,7 +9,7 @@ nonmatching __vt__28CTaskComplexEnterCarAsDriver
 dlabel __vt__28CTaskComplexEnterCarAsDriver
     /* 5604D0 00660350 00000000 */ .word 0x00000000
     /* 5604D4 00660354 00000000 */ .word 0x00000000
-    /* 5604D8 00660358 609E4200 */ .word func_00429E60
+    /* 5604D8 00660358 609E4200 */ .word __dt__28CTaskComplexEnterCarAsDriverFv
     /* 5604DC 0066035C A03E4300 */ .word func_00433EA0
     /* 5604E0 00660360 70B02B00 */ .word func_002BB070
     /* 5604E4 00660364 80B02B00 */ .word func_002BB080

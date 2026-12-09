@@ -471,7 +471,7 @@ glabel SetMissionDoesntRequireModel__10CStreamingFi
     /* 1C8028 002C7EA8 08000524 */   addiu     $a1, $zero, 0x8
     /* 1C802C 002C7EAC 18004014 */  bnez       $v0, .L002C7F10
     /* 1C8030 002C7EB0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1C8034 002C7EB4 D81F0B0C */  jal        func_002C7F60
+    /* 1C8034 002C7EB4 D81F0B0C */  jal        GetStatus__14CStreamingInfoFv
     /* 1C8038 002C7EB8 00000000 */   nop
     /* 1C803C 002C7EBC 01000324 */  addiu      $v1, $zero, 0x1
     /* 1C8040 002C7EC0 0B004314 */  bne        $v0, $v1, .L002C7EF0

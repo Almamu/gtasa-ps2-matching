@@ -207,7 +207,7 @@ glabel func_002D9E40
     /* 1DA2A0 002DA120 00000000 */   nop
     /* 1DA2A4 002DA124 2D208002 */  daddu      $a0, $s4, $zero
     /* 1DA2A8 002DA128 04008526 */  addiu      $a1, $s4, 0x4
-    /* 1DA2AC 002DA12C 8C7E0B0C */  jal        func_002DFA30
+    /* 1DA2AC 002DA12C 8C7E0B0C */  jal        GiveUsAPickUpObject__7CPickupFPP7CObjecti
     /* 1DA2B0 002DA130 FFFF0624 */   addiu     $a2, $zero, -0x1
     /* 1DA2B4 002DA134 0400848E */  lw         $a0, 0x4($s4)
     /* 1DA2B8 002DA138 03008010 */  beqz       $a0, .L002DA148
@@ -2455,7 +2455,7 @@ glabel func_002D9E40
   .L002DC0F0:
     /* 1DC270 002DC0F0 2D208002 */  daddu      $a0, $s4, $zero
     /* 1DC274 002DC0F4 04008526 */  addiu      $a1, $s4, 0x4
-    /* 1DC278 002DC0F8 8C7E0B0C */  jal        func_002DFA30
+    /* 1DC278 002DC0F8 8C7E0B0C */  jal        GiveUsAPickUpObject__7CPickupFPP7CObjecti
     /* 1DC27C 002DC0FC FFFF0624 */   addiu     $a2, $zero, -0x1
     /* 1DC280 002DC100 0400848E */  lw         $a0, 0x4($s4)
     /* 1DC284 002DC104 0A008010 */  beqz       $a0, .L002DC130

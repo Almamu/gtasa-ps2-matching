@@ -261,7 +261,7 @@ glabel func_00494030
     /* 39453C 004943BC 9C780F0C */  jal        __dt__6CEventFv
     /* 394540 004943C0 2D280000 */   daddu     $a1, $zero, $zero
     /* 394544 004943C4 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 394548 004943C8 E0A7130C */  jal        func_004E9F80
+    /* 394548 004943C8 E0A7130C */  jal        __dt__23CTaskComplexPartnerDealFv
     /* 39454C 004943CC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 394550 004943D0 2D100002 */  daddu      $v0, $s0, $zero
     /* 394554 004943D4 00000000 */  nop

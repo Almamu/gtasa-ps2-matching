@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default
 #include "../Peds/PedIntelligence.h"
 #include <string.h>
 #include "Weapon.h"
@@ -2859,12 +2860,13 @@ bool CWeapon::HasWeaponAmmoToBeUsed()
 {
     switch (m_eWeaponType)
     {
+    // the PS2 tests the bat second (compared from the last case up: 0x13E284)
     case WEAPONTYPE_UNARMED:
+    case WEAPONTYPE_BASEBALLBAT:
     case WEAPONTYPE_BRASSKNUCKLE:
     case WEAPONTYPE_GOLFCLUB:
     case WEAPONTYPE_NIGHTSTICK:
     case WEAPONTYPE_KNIFE:
-    case WEAPONTYPE_BASEBALLBAT:
     case WEAPONTYPE_KATANA:
     case WEAPONTYPE_CHAINSAW:
     case WEAPONTYPE_DILDO1:

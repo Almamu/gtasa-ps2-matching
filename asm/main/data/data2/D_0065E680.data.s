@@ -9,7 +9,7 @@ nonmatching __vt__22CEventVehicleCollision
 dlabel __vt__22CEventVehicleCollision
     /* 55E800 0065E680 00000000 */ .word 0x00000000
     /* 55E804 0065E684 00000000 */ .word 0x00000000
-    /* 55E808 0065E688 F0073E00 */ .word func_003E07F0
+    /* 55E808 0065E688 F0073E00 */ .word __dt__22CEventVehicleCollisionFv
     /* 55E80C 0065E68C 70D43E00 */ .word func_003ED470
     /* 55E810 0065E690 80D43E00 */ .word func_003ED480
     /* 55E814 0065E694 90D43E00 */ .word func_003ED490

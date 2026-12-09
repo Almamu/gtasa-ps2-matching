@@ -18,7 +18,7 @@ glabel FindCriminalRatingNumber__6CStatsFv
     /* 1D3E34 002D3CB4 B4978424 */  addiu      $a0, $a0, %lo(D_007097B4)
     /* 1D3E38 002D3CB8 00488244 */  mtc1       $v0, $f9
     /* 1D3E3C 002D3CBC 2041073C */  lui        $a3, (0x41200000 >> 16)
-    /* 1D3E40 002D3CC0 181A8393 */  lbu        $v1, %gp_rel(D_0066CC08)($gp)
+    /* 1D3E40 002D3CC0 181A8393 */  lbu        $v1, %gp_rel(m_bHasPlayerCheated__6CCheat)($gp)
     /* 1D3E44 002D3CC4 F041023C */  lui        $v0, (0x41F00000 >> 16)
     /* 1D3E48 002D3CC8 C0280600 */  sll        $a1, $a2, 3
     /* 1D3E4C 002D3CCC 8000013C */  lui        $at, %hi(D_008023E4)

@@ -224,7 +224,7 @@ glabel func_004BBB30
     /* 3BBFCC 004BBE4C 00000000 */   nop
   .L004BBE50:
     /* 3BBFD0 004BBE50 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
-    /* 3BBFD4 004BBE54 74F9120C */  jal        func_004BE5D0
+    /* 3BBFD4 004BBE54 74F9120C */  jal        GetJustIndex__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
     /* 3BBFD8 004BBE58 2D280002 */   daddu     $a1, $s0, $zero
     /* 3BBFDC 004BBE5C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3BBFE0 004BBE60 D000A427 */  addiu      $a0, $sp, 0xD0

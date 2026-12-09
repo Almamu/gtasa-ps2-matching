@@ -10,7 +10,7 @@ dlabel __vt__12FxInfoWind_c
     /* 55D2C0 0065D140 00000000 */ .word 0x00000000
     /* 55D2C4 0065D144 00000000 */ .word 0x00000000
     /* 55D2C8 0065D148 C0273D00 */ .word func_003D27C0
-    /* 55D2CC 0065D14C 700B3D00 */ .word func_003D0B70
+    /* 55D2CC 0065D14C 700B3D00 */ .word Load__12FxInfoWind_cFii
     /* 55D2D0 0065D150 900B3D00 */ .word GetValue__12FxInfoWind_cFffffUcPv
     /* 55D2D4 0065D154 00000000 */ .word 0x00000000
     /* 55D2D8 0065D158 00000000 */ .word 0x00000000

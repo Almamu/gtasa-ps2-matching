@@ -391,7 +391,7 @@ glabel func_003EF540
     /* 2EFC08 003EFA88 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFC0C 003EFA8C 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFC10 003EFA90 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFC14 003EFA94 30E80F0C */  jal        func_003FA0C0
+    /* 2EFC14 003EFA94 30E80F0C */  jal        ComputeLowHealthResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFC18 003EFA98 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFC1C 003EFA9C D8000010 */  b          .L003EFE00
     /* 2EFC20 003EFAA0 00000000 */   nop
@@ -400,7 +400,7 @@ glabel func_003EF540
     /* 2EFC28 003EFAA8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFC2C 003EFAAC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFC30 003EFAB0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFC34 003EFAB4 58E80F0C */  jal        func_003FA160
+    /* 2EFC34 003EFAB4 58E80F0C */  jal        ComputeReallyLowHealthResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFC38 003EFAB8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFC3C 003EFABC D0000010 */  b          .L003EFE00
     /* 2EFC40 003EFAC0 00000000 */   nop
@@ -409,7 +409,7 @@ glabel func_003EF540
     /* 2EFC48 003EFAC8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFC4C 003EFACC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFC50 003EFAD0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFC54 003EFAD4 80E80F0C */  jal        func_003FA200
+    /* 2EFC54 003EFAD4 80E80F0C */  jal        ComputeLowAngerAtPlayerResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFC58 003EFAD8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFC5C 003EFADC C8000010 */  b          .L003EFE00
     /* 2EFC60 003EFAE0 00000000 */   nop
@@ -418,7 +418,7 @@ glabel func_003EF540
     /* 2EFC68 003EFAE8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2EFC6C 003EFAEC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2EFC70 003EFAF0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2EFC74 003EFAF4 CCE80F0C */  jal        func_003FA330
+    /* 2EFC74 003EFAF4 CCE80F0C */  jal        ComputeHighAngerAtPlayerResponse__13CEventHandlerFP6CEventP5CTaskP5CTask
     /* 2EFC78 003EFAF8 2D380002 */   daddu     $a3, $s0, $zero
     /* 2EFC7C 003EFAFC C0000010 */  b          .L003EFE00
     /* 2EFC80 003EFB00 00000000 */   nop

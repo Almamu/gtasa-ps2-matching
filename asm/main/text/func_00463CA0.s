@@ -1655,7 +1655,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 3655EC 0046546C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3655F0 00465470 68004424 */   addiu     $a0, $v0, 0x68
     /* 3655F4 00465474 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 3655F8 00465478 50A30F0C */  jal        func_003E8D40
+    /* 3655F8 00465478 50A30F0C */  jal        __dt__16CEventGunAimedAtFv
     /* 3655FC 0046547C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00465480:
     /* 365600 00465480 5C07838E */  lw         $v1, 0x75C($s4)

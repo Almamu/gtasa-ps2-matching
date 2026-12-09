@@ -35,25 +35,25 @@ glabel func_0059D3E0
     /* 49D5B4 0059D434 FDFF62A0 */  sb         $v0, -0x3($v1)
     /* 49D5B8 0059D438 F3FF2010 */  beqz       $at, .L0059D408
     /* 49D5BC 0059D43C FBFF6324 */   addiu     $v1, $v1, -0x5
-    /* 49D5C0 0059D440 8900053C */  lui        $a1, %hi(D_0088D860)
+    /* 49D5C0 0059D440 8900053C */  lui        $a1, %hi(m_CheatString__6CCheat)
     /* 49D5C4 0059D444 8900023C */  lui        $v0, %hi(D_0088D861)
-    /* 49D5C8 0059D448 60D8A524 */  addiu      $a1, $a1, %lo(D_0088D860)
+    /* 49D5C8 0059D448 60D8A524 */  addiu      $a1, $a1, %lo(m_CheatString__6CCheat)
     /* 49D5CC 0059D44C 61D84224 */  addiu      $v0, $v0, %lo(D_0088D861)
     /* 49D5D0 0059D450 2118A600 */  addu       $v1, $a1, $a2
     /* 49D5D4 0059D454 21104600 */  addu       $v0, $v0, $a2
     /* 49D5D8 0059D458 00006390 */  lbu        $v1, 0x0($v1)
-    /* 49D5DC 0059D45C 8900013C */  lui        $at, %hi(D_0088D860)
+    /* 49D5DC 0059D45C 8900013C */  lui        $at, %hi(m_CheatString__6CCheat)
     /* 49D5E0 0059D460 000043A0 */  sb         $v1, 0x0($v0)
-    /* 49D5E4 0059D464 60D824A0 */  sb         $a0, %lo(D_0088D860)($at)
+    /* 49D5E4 0059D464 60D824A0 */  sb         $a0, %lo(m_CheatString__6CCheat)($at)
     /* 49D5E8 0059D468 2E46150C */  jal        strlen
     /* 49D5EC 0059D46C 2D20A000 */   daddu     $a0, $a1, $zero
     /* 49D5F0 0059D470 2D884000 */  daddu      $s1, $v0, $zero
     /* 49D5F4 0059D474 0600232E */  sltiu      $v1, $s1, 0x6
     /* 49D5F8 0059D478 55006014 */  bnez       $v1, .L0059D5D0
-    /* 49D5FC 0059D47C 8900053C */   lui       $a1, %hi(D_0088D860)
+    /* 49D5FC 0059D47C 8900053C */   lui       $a1, %hi(m_CheatString__6CCheat)
     /* 49D600 0059D480 4000A427 */  addiu      $a0, $sp, 0x40
     /* 49D604 0059D484 E845150C */  jal        strcpy
-    /* 49D608 0059D488 60D8A524 */   addiu     $a1, $a1, %lo(D_0088D860)
+    /* 49D608 0059D488 60D8A524 */   addiu     $a1, $a1, %lo(m_CheatString__6CCheat)
     /* 49D60C 0059D48C 0600232A */  slti       $v1, $s1, 0x6
     /* 49D610 0059D490 4F006014 */  bnez       $v1, .L0059D5D0
     /* 49D614 0059D494 00000000 */   nop
@@ -105,7 +105,7 @@ glabel func_0059D3E0
     /* 49D6BC 0059D53C 89000424 */   addiu     $a0, $zero, 0x89
     /* 49D6C0 0059D540 01000324 */  addiu      $v1, $zero, 0x1
     /* 49D6C4 0059D544 80201200 */  sll        $a0, $s2, 2
-    /* 49D6C8 0059D548 181A83A3 */  sb         $v1, %gp_rel(D_0066CC08)($gp)
+    /* 49D6C8 0059D548 181A83A3 */  sb         $v1, %gp_rel(m_bHasPlayerCheated__6CCheat)($gp)
     /* 49D6CC 0059D54C 6500033C */  lui        $v1, %hi(D_0064A5E0)
     /* 49D6D0 0059D550 E0A56324 */  addiu      $v1, $v1, %lo(D_0064A5E0)
     /* 49D6D4 0059D554 21186400 */  addu       $v1, $v1, $a0
@@ -127,9 +127,9 @@ glabel func_0059D3E0
     /* 49D710 0059D590 000083A0 */  sb         $v1, 0x0($a0)
     /* 49D714 0059D594 00000000 */  nop
   .L0059D598:
-    /* 49D718 0059D598 8900013C */  lui        $at, %hi(D_0088D860)
+    /* 49D718 0059D598 8900013C */  lui        $at, %hi(m_CheatString__6CCheat)
     /* 49D71C 0059D59C 0C000010 */  b          .L0059D5D0
-    /* 49D720 0059D5A0 60D820A0 */   sb        $zero, %lo(D_0088D860)($at)
+    /* 49D720 0059D5A0 60D820A0 */   sb        $zero, %lo(m_CheatString__6CCheat)($at)
     /* 49D724 0059D5A4 00000000 */  nop
   .L0059D5A8:
     /* 49D728 0059D5A8 01005226 */  addiu      $s2, $s2, 0x1

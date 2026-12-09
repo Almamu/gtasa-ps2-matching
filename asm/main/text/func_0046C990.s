@@ -159,7 +159,7 @@ glabel func_0046C990
     /* 36CD28 0046CBA8 13002216 */  bne        $s1, $v0, .L0046CBF8
     /* 36CD2C 0046CBAC 2D206002 */   daddu     $a0, $s3, $zero
     /* 36CD30 0046CBB0 CC05458E */  lw         $a1, 0x5CC($s2)
-    /* 36CD34 0046CBB4 509C0F0C */  jal        func_003E7140
+    /* 36CD34 0046CBB4 509C0F0C */  jal        __ct__20CEventVehicleToStealFP8CVehicle
     /* 36CD38 0046CBB8 5000A427 */   addiu     $a0, $sp, 0x50
     /* 36CD3C 0046CBBC B404428E */  lw         $v0, 0x4B4($s2)
     /* 36CD40 0046CBC0 5000A527 */  addiu      $a1, $sp, 0x50

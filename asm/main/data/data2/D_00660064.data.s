@@ -12,9 +12,9 @@ dlabel D_00660064
     /* 5601EC 0066006C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5601F0 00660070 C0F71900 */ .word func_0019F7C0
     /* 5601F4 00660074 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 5601F8 00660078 10E04200 */ .word func_0042E010
+    /* 5601F8 00660078 10E04200 */ .word CreateNextSubTask__21CTaskComplexLeaveBoatFP4CPed
     /* 5601FC 0066007C 20E04200 */ .word CreateFirstSubTask__21CTaskComplexLeaveBoatFP4CPed
-    /* 560200 00660080 30E04200 */ .word func_0042E030
+    /* 560200 00660080 30E04200 */ .word ControlSubTask__21CTaskComplexLeaveBoatFP4CPed
     /* 560204 00660084 00000000 */ .word 0x00000000
     /* 560208 00660088 00000000 */ .word 0x00000000
     /* 56020C 0066008C 00000000 */ .word 0x00000000

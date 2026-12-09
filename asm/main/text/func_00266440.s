@@ -11,7 +11,7 @@ nonmatching func_00266440, 0xC
 
 glabel func_00266440
     /* 1665C0 00266440 2D288000 */  daddu      $a1, $a0, $zero
-    /* 1665C4 00266444 887E0608 */  j          func_0019FA20
+    /* 1665C4 00266444 887E0608 */  j          GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 1665C8 00266448 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
 endlabel func_00266440
     /* 1665CC 0026644C 00000000 */  nop

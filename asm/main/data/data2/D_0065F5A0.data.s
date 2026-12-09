@@ -17,8 +17,8 @@ dlabel __vt__20CTaskComplexSequence
     /* 55F73C 0065F5BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F740 0065F5C0 104E4200 */ .word func_00424E10
     /* 55F744 0065F5C4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 55F748 0065F5C8 30F24100 */ .word func_0041F230
-    /* 55F74C 0065F5CC 50F34100 */ .word func_0041F350
+    /* 55F748 0065F5C8 30F24100 */ .word CreateNextSubTask__20CTaskComplexSequenceFP4CPed
+    /* 55F74C 0065F5CC 50F34100 */ .word CreateFirstSubTask__20CTaskComplexSequenceFP4CPed
     /* 55F750 0065F5D0 B0F34100 */ .word func_0041F3B0
     /* 55F754 0065F5D4 00000000 */ .word 0x00000000
     /* 55F758 0065F5D8 00000000 */ .word 0x00000000

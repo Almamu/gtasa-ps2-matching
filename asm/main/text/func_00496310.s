@@ -71,7 +71,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 39656C 004963EC FE170200 */  dsrl32     $v0, $v0, 31
     /* 396570 004963F0 11004010 */  beqz       $v0, .L00496438
     /* 396574 004963F4 00000000 */   nop
-    /* 396578 004963F8 887E060C */  jal        func_0019FA20
+    /* 396578 004963F8 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 39657C 004963FC 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 396580 00496400 2D284000 */  daddu      $a1, $v0, $zero
     /* 396584 00496404 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
@@ -822,7 +822,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 39700C 00496E8C FE170200 */  dsrl32     $v0, $v0, 31
     /* 397010 00496E90 11004010 */  beqz       $v0, .L00496ED8
     /* 397014 00496E94 00000000 */   nop
-    /* 397018 00496E98 887E060C */  jal        func_0019FA20
+    /* 397018 00496E98 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 39701C 00496E9C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 397020 00496EA0 2D284000 */  daddu      $a1, $v0, $zero
     /* 397024 00496EA4 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
@@ -884,7 +884,7 @@ glabel PlaceFormationGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3970F4 00496F74 FE170200 */  dsrl32     $v0, $v0, 31
     /* 3970F8 00496F78 0F004010 */  beqz       $v0, .L00496FB8
     /* 3970FC 00496F7C 00000000 */   nop
-    /* 397100 00496F80 887E060C */  jal        func_0019FA20
+    /* 397100 00496F80 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 397104 00496F84 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 397108 00496F88 2D284000 */  daddu      $a1, $v0, $zero
     /* 39710C 00496F8C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei

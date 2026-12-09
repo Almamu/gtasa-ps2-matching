@@ -18,7 +18,7 @@ glabel func_0088DDA0
     /* 434 0088DDB4 2D888000 */  daddu      $s1, $a0, $zero
     /* 438 0088DDB8 000080A0 */  sb         $zero, 0x0($a0)
     /* 43C 0088DDBC DC1280A3 */  sb         $zero, 0x12DC($gp) /* Failed to symbolize address 0x0066C4CC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 440 0088DDC0 D074160C */  jal        func_0059D340
+    /* 440 0088DDC0 D074160C */  jal        ResetCheats__6CCheatFv
     /* 444 0088DDC4 C01280AF */   sw        $zero, 0x12C0($gp) /* Failed to symbolize address 0x0066C4B0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 448 0088DDC8 2D200000 */  daddu      $a0, $zero, $zero
     /* 44C 0088DDCC E83B220C */  jal        func_0088EFA0

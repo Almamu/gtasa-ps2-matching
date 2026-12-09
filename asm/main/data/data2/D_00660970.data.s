@@ -15,8 +15,8 @@ dlabel D_00660970
     /* 560B04 00660984 A0FA1F00 */ .word func_001FFAA0
     /* 560B08 00660988 70F34300 */ .word func_0043F370
     /* 560B0C 0066098C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560B10 00660990 E0624300 */ .word func_004362E0
-    /* 560B14 00660994 10634300 */ .word func_00436310
-    /* 560B18 00660998 70634300 */ .word func_00436370
+    /* 560B10 00660990 E0624300 */ .word MakeAbortable__39CTaskSimpleCarOpenLockedDoorFromOutsideFP4CPediPC6CEvent
+    /* 560B14 00660994 10634300 */ .word ProcessPed__39CTaskSimpleCarOpenLockedDoorFromOutsideFP4CPed
+    /* 560B18 00660998 70634300 */ .word SetPedPosition__39CTaskSimpleCarOpenLockedDoorFromOutsideFP4CPed
     /* 560B1C 0066099C 00000000 */ .word 0x00000000
 enddlabel D_00660970

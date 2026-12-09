@@ -521,7 +521,7 @@ glabel func_0024CF30
     /* 14D830 0024D6B0 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 14D834 0024D6B4 F8030524 */  addiu      $a1, $zero, 0x3F8
     /* 14D838 0024D6B8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 14D83C 0024D6BC F005160C */  jal        func_005817C0
+    /* 14D83C 0024D6BC F005160C */  jal        ReportMissionAudioEvent__12CAudioEngineFUsP7CObject
     /* 14D840 0024D6C0 2D302002 */   daddu     $a2, $s1, $zero
     /* 14D844 0024D6C4 44012382 */  lb         $v1, 0x144($s1)
     /* 14D848 0024D6C8 FFFF0224 */  addiu      $v0, $zero, -0x1

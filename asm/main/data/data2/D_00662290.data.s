@@ -9,8 +9,8 @@ nonmatching __vt__23CTaskInteriorBeInOffice
 dlabel __vt__23CTaskInteriorBeInOffice
     /* 562410 00662290 00000000 */ .word 0x00000000
     /* 562414 00662294 00000000 */ .word 0x00000000
-    /* 562418 00662298 901B4B00 */ .word func_004B1B90
-    /* 56241C 0066229C F01B4B00 */ .word func_004B1BF0
+    /* 562418 00662298 901B4B00 */ .word __dt__23CTaskInteriorBeInOfficeFv
+    /* 56241C 0066229C F01B4B00 */ .word Clone__23CTaskInteriorBeInOfficeCFv
     /* 562420 006622A0 70B02B00 */ .word func_002BB070
     /* 562424 006622A4 80B02B00 */ .word func_002BB080
     /* 562428 006622A8 D0504B00 */ .word func_004B50D0
@@ -19,7 +19,7 @@ dlabel __vt__23CTaskInteriorBeInOffice
     /* 562434 006622B4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562438 006622B8 301C4B00 */ .word CreateNextSubTask__23CTaskInteriorBeInOfficeFP4CPed
     /* 56243C 006622BC A01C4B00 */ .word CreateFirstSubTask__23CTaskInteriorBeInOfficeFP4CPed
-    /* 562440 006622C0 F01C4B00 */ .word func_004B1CF0
+    /* 562440 006622C0 F01C4B00 */ .word ControlSubTask__23CTaskInteriorBeInOfficeFP4CPed
     /* 562444 006622C4 00000000 */ .word 0x00000000
     /* 562448 006622C8 00000000 */ .word 0x00000000
     /* 56244C 006622CC 00000000 */ .word 0x00000000

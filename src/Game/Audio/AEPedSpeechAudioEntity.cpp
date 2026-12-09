@@ -1001,8 +1001,17 @@ Bool8 CAEPedSpeechAudioEntity::IsGlobalContextImportantForStreaming(Int16 Global
 
     switch (GlobalContext)
     {
-    case CONTEXT_GLOBAL_ARREST:
-    case CONTEXT_GLOBAL_ARRESTED:
+    case CONTEXT_GLOBAL_PCONV_AGREE_BAD:  // the PS2 compares the gang contexts first (0x562AF8)
+    case CONTEXT_GLOBAL_PCONV_AGREE_GOOD:
+    case CONTEXT_GLOBAL_PCONV_ANS_NO:
+    case CONTEXT_GLOBAL_PCONV_DISMISS:
+    case CONTEXT_GLOBAL_PCONV_GREET_FEM:
+    case CONTEXT_GLOBAL_PCONV_GREET_MALE:
+    case CONTEXT_GLOBAL_PCONV_PART_FEM:
+    case CONTEXT_GLOBAL_PCONV_PART_MALE:
+    case CONTEXT_GLOBAL_PCONV_QUESTION:
+    case CONTEXT_GLOBAL_PCONV_STATE_BAD:
+    case CONTEXT_GLOBAL_PCONV_STATE_GOOD:
     case CONTEXT_GLOBAL_CONV_DISL_CAR:
     case CONTEXT_GLOBAL_CONV_DISL_CLOTHES:
     case CONTEXT_GLOBAL_CONV_DISL_HAIR:
@@ -1020,20 +1029,11 @@ Bool8 CAEPedSpeechAudioEntity::IsGlobalContextImportantForStreaming(Int16 Global
     case CONTEXT_GLOBAL_CONV_LIKE_SMELL:
     case CONTEXT_GLOBAL_CONV_LIKE_TATTOO:
     case CONTEXT_GLOBAL_CONV_LIKE_WEATHER:
+    case CONTEXT_GLOBAL_ARREST:
+    case CONTEXT_GLOBAL_ARRESTED:
     case CONTEXT_GLOBAL_JOIN_GANG_NO:
     case CONTEXT_GLOBAL_JOIN_GANG_YES:
     case CONTEXT_GLOBAL_JOIN_ME_ASK:
-    case CONTEXT_GLOBAL_PCONV_AGREE_BAD:
-    case CONTEXT_GLOBAL_PCONV_AGREE_GOOD:
-    case CONTEXT_GLOBAL_PCONV_ANS_NO:
-    case CONTEXT_GLOBAL_PCONV_DISMISS:
-    case CONTEXT_GLOBAL_PCONV_GREET_FEM:
-    case CONTEXT_GLOBAL_PCONV_GREET_MALE:
-    case CONTEXT_GLOBAL_PCONV_PART_FEM:
-    case CONTEXT_GLOBAL_PCONV_PART_MALE:
-    case CONTEXT_GLOBAL_PCONV_QUESTION:
-    case CONTEXT_GLOBAL_PCONV_STATE_BAD:
-    case CONTEXT_GLOBAL_PCONV_STATE_GOOD:
         return true;
     default:
         return false;
@@ -1592,21 +1592,21 @@ Int16 CAEPedSpeechAudioEntity::GetCurrentCJMood()
         for (i = 0; i < CPedGroupMembership::MAX_NUM_MEMBERS; i++)
         {
             CPed *pMember = pMembership->GetMember(i);
-            if (pMember)
+            // the PS2 tests pMember again for the homies (0x561210)
             {
-                if (pMember->GetPedType() == PEDTYPE_GANG2)
+                if (pMember && pMember->GetPedType() == PEDTYPE_GANG2)
                     bGangBanging = true;
                 // CJ's homies count as gang members too. The voice pairs start on line 1292, column 7, in the
                 // original, with m_VoiceID's load at column 39 and the first pair's `&&` at 66: VOICE_GNG_RYDER
                 // fits with no spaces around its `==`. Only Ryder first gives the original's code (armv7 and arm64);
                 // the other two pairs' order can't be told apart (their compares are on line 0 in both). PC's has
                 // Sweet before Smoke.
-                else if ((pMember->m_PedSpeechAudioEntity.m_VoiceID == VOICE_GNG_RYDER &&
+                else if (pMember && ((pMember->m_PedSpeechAudioEntity.m_VoiceID == VOICE_GNG_RYDER &&
                           pMember->m_PedSpeechAudioEntity.m_PedType == PED_TYPE_GANG) ||
                          (pMember->m_PedSpeechAudioEntity.m_VoiceID == VOICE_GNG_SWEET &&
                           pMember->m_PedSpeechAudioEntity.m_PedType == PED_TYPE_GANG) ||
                          (pMember->m_PedSpeechAudioEntity.m_VoiceID == VOICE_GNG_SMOKE &&
-                          pMember->m_PedSpeechAudioEntity.m_PedType == PED_TYPE_GANG))
+                          pMember->m_PedSpeechAudioEntity.m_PedType == PED_TYPE_GANG)))
                     bGangBanging = true;
             }
         }
@@ -1615,8 +1615,12 @@ Int16 CAEPedSpeechAudioEntity::GetCurrentCJMood()
     if (IsCJDressedInForGangSpeech())
         bGangBanging = true;
 
-    bFat = CStats::GetStatValue(FAT) >= AE_FAT &&
-           CStats::GetStatValue(BODY_MUSCLE) < (CStats::GetStatValue(FAT) - AE_FAT_MINUS_MUSCLE);
+    // an if on the PS2: both tests branch to the stores (0x5612C8)
+    if (CStats::GetStatValue(FAT) >= AE_FAT &&
+        CStats::GetStatValue(BODY_MUSCLE) < (CStats::GetStatValue(FAT) - AE_FAT_MINUS_MUSCLE))
+        bFat = true;
+    else
+        bFat = false;
 
     if (pPlayerPed->GetWantedLevel() > 3)
     {
@@ -1714,6 +1718,7 @@ void CAEPedSpeechAudioEntity::Terminate()
     m_bSpeechDisabled = false;
     m_bSpeechDisabledForScriptSpeech = false;
 
+    m_nPS2SoundChannel = -1;  // (0x5616B8)
     m_pSound = NULL;
     m_SoundID = -1;
     m_BankID = -1;

@@ -130,16 +130,16 @@ glabel func_005694B0
     /* 4697DC 0056965C 6400063C */   lui       $a2, %hi(D_00646C00)
     /* 4697E0 00569660 2D206002 */  daddu      $a0, $s3, $zero
     /* 4697E4 00569664 2D284002 */  daddu      $a1, $s2, $zero
-    /* 4697E8 00569668 4CA6150C */  jal        func_00569930
+    /* 4697E8 00569668 4CA6150C */  jal        ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
     /* 4697EC 0056966C 006CC624 */   addiu     $a2, $a2, %lo(D_00646C00)
     /* 4697F0 00569670 A5000010 */  b          .L00569908
     /* 4697F4 00569674 2D884000 */   daddu     $s1, $v0, $zero
   .L00569678:
-    /* 4697F8 00569678 6400063C */  lui        $a2, %hi(D_00646AE0)
+    /* 4697F8 00569678 6400063C */  lui        $a2, %hi(gRadioDJBanterGN)
     /* 4697FC 0056967C 2D206002 */  daddu      $a0, $s3, $zero
     /* 469800 00569680 2D284002 */  daddu      $a1, $s2, $zero
-    /* 469804 00569684 4CA6150C */  jal        func_00569930
-    /* 469808 00569688 E06AC624 */   addiu     $a2, $a2, %lo(D_00646AE0)
+    /* 469804 00569684 4CA6150C */  jal        ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
+    /* 469808 00569688 E06AC624 */   addiu     $a2, $a2, %lo(gRadioDJBanterGN)
     /* 46980C 0056968C 9E000010 */  b          .L00569908
     /* 469810 00569690 2D884000 */   daddu     $s1, $v0, $zero
     /* 469814 00569694 00000000 */  nop
@@ -173,7 +173,7 @@ glabel func_005694B0
     /* 46987C 005696FC 6400063C */   lui       $a2, %hi(D_00646C60)
     /* 469880 00569700 2D206002 */  daddu      $a0, $s3, $zero
     /* 469884 00569704 2D284002 */  daddu      $a1, $s2, $zero
-    /* 469888 00569708 4CA6150C */  jal        func_00569930
+    /* 469888 00569708 4CA6150C */  jal        ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
     /* 46988C 0056970C 606CC624 */   addiu     $a2, $a2, %lo(D_00646C60)
     /* 469890 00569710 3D000010 */  b          .L00569808
     /* 469894 00569714 2D884000 */   daddu     $s1, $v0, $zero
@@ -218,7 +218,7 @@ glabel func_005694B0
     /* 469928 005697A8 6400063C */   lui       $a2, %hi(D_00646CC0)
     /* 46992C 005697AC 2D206002 */  daddu      $a0, $s3, $zero
     /* 469930 005697B0 2D284002 */  daddu      $a1, $s2, $zero
-    /* 469934 005697B4 4CA6150C */  jal        func_00569930
+    /* 469934 005697B4 4CA6150C */  jal        ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
     /* 469938 005697B8 C06CC624 */   addiu     $a2, $a2, %lo(D_00646CC0)
     /* 46993C 005697BC 12000010 */  b          .L00569808
     /* 469940 005697C0 2D884000 */   daddu     $s1, $v0, $zero
@@ -237,7 +237,7 @@ glabel func_005694B0
     /* 469970 005697F0 6400063C */   lui       $a2, %hi(D_00646D20)
     /* 469974 005697F4 2D206002 */  daddu      $a0, $s3, $zero
     /* 469978 005697F8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 46997C 005697FC 4CA6150C */  jal        func_00569930
+    /* 46997C 005697FC 4CA6150C */  jal        ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
     /* 469980 00569800 206DC624 */   addiu     $a2, $a2, %lo(D_00646D20)
     /* 469984 00569804 2D884000 */  daddu      $s1, $v0, $zero
   .L00569808:
@@ -257,7 +257,7 @@ glabel func_005694B0
     /* 4699BC 0056983C 6400063C */   lui       $a2, %hi(D_00646BA0)
     /* 4699C0 00569840 2D206002 */  daddu      $a0, $s3, $zero
     /* 4699C4 00569844 2D284002 */  daddu      $a1, $s2, $zero
-    /* 4699C8 00569848 4CA6150C */  jal        func_00569930
+    /* 4699C8 00569848 4CA6150C */  jal        ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
     /* 4699CC 0056984C A06BC624 */   addiu     $a2, $a2, %lo(D_00646BA0)
     /* 4699D0 00569850 25000010 */  b          .L005698E8
     /* 4699D4 00569854 2D884000 */   daddu     $s1, $v0, $zero
@@ -275,7 +275,7 @@ glabel func_005694B0
     /* 469A00 00569880 6400063C */   lui       $a2, %hi(D_00646B40)
     /* 469A04 00569884 2D206002 */  daddu      $a0, $s3, $zero
     /* 469A08 00569888 2D284002 */  daddu      $a1, $s2, $zero
-    /* 469A0C 0056988C 4CA6150C */  jal        func_00569930
+    /* 469A0C 0056988C 4CA6150C */  jal        ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
     /* 469A10 00569890 406BC624 */   addiu     $a2, $a2, %lo(D_00646B40)
     /* 469A14 00569894 14000010 */  b          .L005698E8
     /* 469A18 00569898 2D884000 */   daddu     $s1, $v0, $zero
@@ -297,17 +297,17 @@ glabel func_005694B0
     /* 469A50 005698D0 6400063C */   lui       $a2, %hi(D_00646C00)
     /* 469A54 005698D4 2D206002 */  daddu      $a0, $s3, $zero
     /* 469A58 005698D8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 469A5C 005698DC 4CA6150C */  jal        func_00569930
+    /* 469A5C 005698DC 4CA6150C */  jal        ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
     /* 469A60 005698E0 006CC624 */   addiu     $a2, $a2, %lo(D_00646C00)
     /* 469A64 005698E4 2D884000 */  daddu      $s1, $v0, $zero
   .L005698E8:
     /* 469A68 005698E8 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 469A6C 005698EC 06002216 */  bne        $s1, $v0, .L00569908
-    /* 469A70 005698F0 6400063C */   lui       $a2, %hi(D_00646AE0)
+    /* 469A70 005698F0 6400063C */   lui       $a2, %hi(gRadioDJBanterGN)
     /* 469A74 005698F4 2D206002 */  daddu      $a0, $s3, $zero
     /* 469A78 005698F8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 469A7C 005698FC 4CA6150C */  jal        func_00569930
-    /* 469A80 00569900 E06AC624 */   addiu     $a2, $a2, %lo(D_00646AE0)
+    /* 469A7C 005698FC 4CA6150C */  jal        ChooseDJBanterIndexFromList__20CAERadioTrackManagerFScPA2_i
+    /* 469A80 00569900 E06AC624 */   addiu     $a2, $a2, %lo(gRadioDJBanterGN)
     /* 469A84 00569904 2D884000 */  daddu      $s1, $v0, $zero
   .L00569908:
     /* 469A88 00569908 2D102002 */  daddu      $v0, $s1, $zero

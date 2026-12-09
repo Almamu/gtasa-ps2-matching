@@ -360,7 +360,7 @@ glabel ReportCrimeNow__7CWantedF10eCrimeTypeRC7CVectorb
     /* 17D20C 0027D08C 1C028426 */  addiu      $a0, $s4, 0x21C
     /* 17D210 0027D090 2D306002 */  daddu      $a2, $s3, $zero
     /* 17D214 0027D094 2D384002 */  daddu      $a3, $s2, $zero
-    /* 17D218 0027D098 7881160C */  jal        func_005A05E0
+    /* 17D218 0027D098 7881160C */  jal        AddAudioEvent__27CAEPoliceScannerAudioEntityFiiRC7CVector
     /* 17D21C 0027D09C A4000524 */   addiu     $a1, $zero, 0xA4
   .L0027D0A0:
     /* 17D220 0027D0A0 6000BFDF */  ld         $ra, 0x60($sp)

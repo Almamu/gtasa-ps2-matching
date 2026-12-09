@@ -1375,7 +1375,7 @@ glabel func_001D3760
     /* D4D20 001D4BA0 17000010 */  b          .L001D4C00
     /* D4D24 001D4BA4 00000000 */   nop
   .L001D4BA8:
-    /* D4D28 001D4BA8 2C1B070C */  jal        func_001C6CB0
+    /* D4D28 001D4BA8 2C1B070C */  jal        FindMaximumSpeedForThisCarInTraffic__8CCarCtrlFP8CVehicle
     /* D4D2C 001D4BAC 2D208002 */   daddu     $a0, $s4, $zero
     /* D4D30 001D4BB0 D8038292 */  lbu        $v0, 0x3D8($s4)
     /* D4D34 001D4BB4 04004004 */  bltz       $v0, .L001D4BC8

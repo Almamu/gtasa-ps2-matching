@@ -441,7 +441,7 @@ glabel func_002E3EB0
     /* 1E466C 002E44EC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1E4670 002E44F0 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E4674 002E44F4 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1E4678 002E44F8 C89E0B0C */  jal        func_002E7B20
+    /* 1E4678 002E44F8 C89E0B0C */  jal        ThrowCarsNearDoorOutOfGarage__7CGarageFP8CVehicle
     /* 1E467C 002E44FC 2D208002 */   daddu     $a0, $s4, $zero
   .L002E4500:
     /* 1E4680 002E4500 048F0B0C */  jal        SlideDoorClosed__7CGarageFv
@@ -738,7 +738,7 @@ glabel func_002E3EB0
     /* 1E4AE0 002E4960 0D03A293 */  lbu        $v0, 0x30D($sp)
     /* 1E4AE4 002E4964 3E0422A2 */  sb         $v0, 0x43E($s1)
     /* 1E4AE8 002E4968 0C03A293 */  lbu        $v0, 0x30C($sp)
-    /* 1E4AEC 002E496C 389F050C */  jal        func_00167CE0
+    /* 1E4AEC 002E496C 389F050C */  jal        SetRemap__8CVehicleFi
     /* 1E4AF0 002E4970 3F0422A2 */   sb        $v0, 0x43F($s1)
     /* 1E4AF4 002E4974 AC004012 */  beqz       $s2, .L002E4C28
     /* 1E4AF8 002E4978 193F023C */   lui       $v0, (0x3F19999A >> 16)
@@ -1220,7 +1220,7 @@ glabel func_002E3EB0
     /* 1E51F4 002E5074 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1E51F8 002E5078 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E51FC 002E507C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1E5200 002E5080 C89E0B0C */  jal        func_002E7B20
+    /* 1E5200 002E5080 C89E0B0C */  jal        ThrowCarsNearDoorOutOfGarage__7CGarageFP8CVehicle
     /* 1E5204 002E5084 2D208002 */   daddu     $a0, $s4, $zero
   .L002E5088:
     /* 1E5208 002E5088 048F0B0C */  jal        SlideDoorClosed__7CGarageFv
@@ -1689,7 +1689,7 @@ glabel func_002E3EB0
     /* 1E58D0 002E5750 4000858E */  lw         $a1, 0x40($s4)
     /* 1E58D4 002E5754 0400A010 */  beqz       $a1, .L002E5768
     /* 1E58D8 002E5758 2D208002 */   daddu     $a0, $s4, $zero
-    /* 1E58DC 002E575C C89E0B0C */  jal        func_002E7B20
+    /* 1E58DC 002E575C C89E0B0C */  jal        ThrowCarsNearDoorOutOfGarage__7CGarageFP8CVehicle
     /* 1E58E0 002E5760 00000000 */   nop
     /* 1E58E4 002E5764 00000000 */  nop
   .L002E5768:
@@ -1955,7 +1955,7 @@ glabel func_002E3EB0
     /* 1E5CA8 002E5B28 4000858E */  lw         $a1, 0x40($s4)
     /* 1E5CAC 002E5B2C 0400A010 */  beqz       $a1, .L002E5B40
     /* 1E5CB0 002E5B30 2D208002 */   daddu     $a0, $s4, $zero
-    /* 1E5CB4 002E5B34 C89E0B0C */  jal        func_002E7B20
+    /* 1E5CB4 002E5B34 C89E0B0C */  jal        ThrowCarsNearDoorOutOfGarage__7CGarageFP8CVehicle
     /* 1E5CB8 002E5B38 00000000 */   nop
     /* 1E5CBC 002E5B3C 00000000 */  nop
   .L002E5B40:
@@ -2684,7 +2684,7 @@ glabel func_002E3EB0
     /* 1E6700 002E6580 4000858E */  lw         $a1, 0x40($s4)
     /* 1E6704 002E6584 0400A010 */  beqz       $a1, .L002E6598
     /* 1E6708 002E6588 2D208002 */   daddu     $a0, $s4, $zero
-    /* 1E670C 002E658C C89E0B0C */  jal        func_002E7B20
+    /* 1E670C 002E658C C89E0B0C */  jal        ThrowCarsNearDoorOutOfGarage__7CGarageFP8CVehicle
     /* 1E6710 002E6590 00000000 */   nop
     /* 1E6714 002E6594 00000000 */  nop
   .L002E6598:
@@ -2936,7 +2936,7 @@ glabel func_002E3EB0
     /* 1E6AAC 002E692C 2D208002 */  daddu      $a0, $s4, $zero
     /* 1E6AB0 002E6930 8100023C */  lui        $v0, %hi(aCarsInSafeHouse__8CGarages)
     /* 1E6AB4 002E6934 D0D94224 */  addiu      $v0, $v0, %lo(aCarsInSafeHouse__8CGarages)
-    /* 1E6AB8 002E6938 04A60B0C */  jal        func_002E9810
+    /* 1E6AB8 002E6938 04A60B0C */  jal        NeatlyLineUpStoredCars__7CGarageFP10CStoredCar
     /* 1E6ABC 002E693C 21284300 */   addu      $a1, $v0, $v1
     /* 1E6AC0 002E6940 B8AA0B0C */  jal        FindSafeHouseIndexForGarageType__8CGaragesFi
     /* 1E6AC4 002E6944 4C008492 */   lbu       $a0, 0x4C($s4)
@@ -3027,7 +3027,7 @@ glabel func_002E3EB0
     /* 1E6C10 002E6A90 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1E6C14 002E6A94 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E6C18 002E6A98 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1E6C1C 002E6A9C 689B0B0C */  jal        func_002E6DA0
+    /* 1E6C1C 002E6A9C 689B0B0C */  jal        RightModTypeForThisGarage__7CGarageFP8CVehicle
     /* 1E6C20 002E6AA0 2D284000 */   daddu     $a1, $v0, $zero
     /* 1E6C24 002E6AA4 08004010 */  beqz       $v0, .L002E6AC8
     /* 1E6C28 002E6AA8 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -3062,7 +3062,7 @@ glabel func_002E3EB0
     /* 1E6C94 002E6B14 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1E6C98 002E6B18 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E6C9C 002E6B1C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1E6CA0 002E6B20 C89E0B0C */  jal        func_002E7B20
+    /* 1E6CA0 002E6B20 C89E0B0C */  jal        ThrowCarsNearDoorOutOfGarage__7CGarageFP8CVehicle
     /* 1E6CA4 002E6B24 2D208002 */   daddu     $a0, $s4, $zero
   .L002E6B28:
     /* 1E6CA8 002E6B28 048F0B0C */  jal        SlideDoorClosed__7CGarageFv
@@ -3076,7 +3076,7 @@ glabel func_002E3EB0
     /* 1E6CC4 002E6B44 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1E6CC8 002E6B48 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E6CCC 002E6B4C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1E6CD0 002E6B50 689B0B0C */  jal        func_002E6DA0
+    /* 1E6CD0 002E6B50 689B0B0C */  jal        RightModTypeForThisGarage__7CGarageFP8CVehicle
     /* 1E6CD4 002E6B54 2D284000 */   daddu     $a1, $v0, $zero
     /* 1E6CD8 002E6B58 85004010 */  beqz       $v0, .L002E6D70
     /* 1E6CDC 002E6B5C FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -3206,7 +3206,7 @@ glabel func_002E3EB0
     /* 1E6EAC 002E6D2C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1E6EB0 002E6D30 2D280000 */   daddu     $a1, $zero, $zero
     /* 1E6EB4 002E6D34 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1E6EB8 002E6D38 C89E0B0C */  jal        func_002E7B20
+    /* 1E6EB8 002E6D38 C89E0B0C */  jal        ThrowCarsNearDoorOutOfGarage__7CGarageFP8CVehicle
     /* 1E6EBC 002E6D3C 2D208002 */   daddu     $a0, $s4, $zero
   .L002E6D40:
     /* 1E6EC0 002E6D40 048F0B0C */  jal        SlideDoorClosed__7CGarageFv

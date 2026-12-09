@@ -23,7 +23,7 @@ glabel func_00265030
     /* 1651D8 00265058 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1651DC 0026505C 14006014 */  bnez       $v1, .L002650B0
     /* 1651E0 00265060 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1651E4 00265064 44020C0C */  jal        func_00300910
+    /* 1651E4 00265064 44020C0C */  jal        TakeRemoteControlledCarFromPlayer__7CRemoteFb
     /* 1651E8 00265068 00000000 */   nop
     /* 1651EC 0026506C 10000012 */  beqz       $s0, .L002650B0
     /* 1651F0 00265070 00000000 */   nop

@@ -226,7 +226,7 @@ public:
 // 0x118 bytes: CAudioEngine has it at 0x1e38 and m_GlobalDoorAudioEntity at 0x1f50
 class CAEPedlessSpeechAudioEntity : public CAEPedSpeechAudioEntity
 {
-    CAESound *SoundPtrs[5];  // #4452: likewise
+    CAESound *SoundPtrs[8];  // #4452: likewise, eight on the PS2 (m_pEntityAttachedTo at 0x12c: 0x563FF8)
     CEntity *m_pEntityAttachedTo;
 public:
     CAEPedlessSpeechAudioEntity();

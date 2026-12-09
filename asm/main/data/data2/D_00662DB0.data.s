@@ -9,7 +9,7 @@ nonmatching __vt__26CTaskComplexSmartFleePoint
 dlabel __vt__26CTaskComplexSmartFleePoint
     /* 562F30 00662DB0 00000000 */ .word 0x00000000
     /* 562F34 00662DB4 00000000 */ .word 0x00000000
-    /* 562F38 00662DB8 80EC4E00 */ .word func_004EEC80
+    /* 562F38 00662DB8 80EC4E00 */ .word __dt__26CTaskComplexSmartFleePointFv
     /* 562F3C 00662DBC 30134F00 */ .word Clone__26CTaskComplexSmartFleePointCFv
     /* 562F40 00662DC0 70B02B00 */ .word func_002BB070
     /* 562F44 00662DC4 80B02B00 */ .word func_002BB080

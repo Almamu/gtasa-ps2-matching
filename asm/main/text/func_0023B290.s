@@ -29,7 +29,7 @@ glabel func_0023B290
     /* 13B44C 0023B2CC 05004010 */  beqz       $v0, .L0023B2E4
     /* 13B450 0023B2D0 01000424 */   addiu     $a0, $zero, 0x1
     /* 13B454 0023B2D4 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 13B458 0023B2D8 BC02160C */  jal        func_00580AF0
+    /* 13B458 0023B2D8 BC02160C */  jal        Reset__12CAudioEngineFv
     /* 13B45C 0023B2DC 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13B460 0023B2E0 01000424 */  addiu      $a0, $zero, 0x1
   .L0023B2E4:
@@ -54,7 +54,7 @@ glabel func_0023B290
     /* 13B4A8 0023B328 2D300000 */  daddu      $a2, $zero, $zero
     /* 13B4AC 0023B32C 2D380000 */  daddu      $a3, $zero, $zero
     /* 13B4B0 0023B330 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
-    /* 13B4B4 0023B334 181A80A3 */   sb        $zero, %gp_rel(D_0066CC08)($gp)
+    /* 13B4B4 0023B334 181A80A3 */   sb        $zero, %gp_rel(m_bHasPlayerCheated__6CCheat)($gp)
     /* 13B4B8 0023B338 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B4BC 0023B33C 2D280000 */  daddu      $a1, $zero, $zero
     /* 13B4C0 0023B340 00608044 */  mtc1       $zero, $f12

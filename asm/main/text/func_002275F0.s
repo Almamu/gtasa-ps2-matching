@@ -25,7 +25,7 @@ glabel GetNearestDistanceOfPedSphereToCameraNearClip__FP4CPed
     /* 1277A0 00227620 80180300 */  sll        $v1, $v1, 2
     /* 1277A4 00227624 21104300 */  addu       $v0, $v0, $v1
     /* 1277A8 00227628 0000508C */  lw         $s0, 0x0($v0)
-    /* 1277AC 0022762C 88330A0C */  jal        func_0028CE20
+    /* 1277AC 0022762C 88330A0C */  jal        AnimatePedColModelSkinnedWorld__13CPedModelInfoFP7RpClump
     /* 1277B0 00227630 2D200002 */   daddu     $a0, $s0, $zero
     /* 1277B4 00227634 3400048E */  lw         $a0, 0x34($s0)
     /* 1277B8 00227638 7000013C */  lui        $at, %hi(D_006FE689)

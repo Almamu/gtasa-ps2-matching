@@ -102,14 +102,23 @@ void CAECutsceneTrackManager::PauseTrack(Bool8 On)
     m_bManuallyPauseTrack = On;
 }
 
+// The PS2 plays the track's two channels as sounds 0 and 1, panned left and right (0x559C50); Service calls it
+#pragma auto_inline off
 void CAECutsceneTrackManager::StartTrackPlayback()
 {
-    AEAudioHardware.DisableBassEq();
-    AEAudioHardware.SetChannelFlags(m_nHardwareClientHandle, CUTSCENE_STREAM,
-                                    AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
-                                        AE_CHANNEL_STREAM);
+    CVector vLeft(-1.0f, 0.0f, 0.0f);
+    CVector vRight(1.0f, 0.0f, 0.0f);
+
     AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, CUTSCENE_STREAM, -3.0f, false);
-    AEAudioHardware.StartTrackPlayback();
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, CUTSCENE_STREAM, &vLeft, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, CUTSCENE_STREAM, 0, 0, 0,
+                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
+                                  AE_CHANNEL_STREAM);
+    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT, -3.0f, false);
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT, &vRight, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT, 1, 0, 0,
+                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
+                                  AE_CHANNEL_STREAM);
 }
 
 void CAECutsceneTrackManager::CheckForPause()
@@ -125,6 +134,7 @@ void CAECutsceneTrackManager::CheckForPause()
     AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT,
                                                      fFrequencyScalingFactor);
 }
+#pragma auto_inline on
 
 void CAECutsceneTrackManager::Service(int TrackPlayTime)
 {
@@ -156,12 +166,15 @@ void CAECutsceneTrackManager::Service(int TrackPlayTime)
             m_bStartCutscenePlayback = false;
         }
         break;
+    // the PS2 silences both channels, stops them, then the track, and only checks the pause while playing (0x5599A0)
     case CUTSCENE_STOPPING:
-        AEAudioHardware.StopTrack();
-        m_nCutsceneStatus = CUTSCENE_WAITING_TO_STOP;
+        for (int i = 0; i < 2; i++)
+            AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, i, -103.0f, false);
+        m_nCutsceneStatus = CUTSCENE_STOPPING_SILENCED;
         break;
     case CUTSCENE_STOPPING_SILENCED:
-        AEAudioHardware.StopSound(m_nHardwareClientHandle, CUTSCENE_STREAM);
+        for (int i = 0; i < 2; i++)
+            AEAudioHardware.StopSound(m_nHardwareClientHandle, i);
         m_nCutsceneStatus = CUTSCENE_STOPPING_CHANNELS_STOPPED;
         break;
     case CUTSCENE_STOPPING_CHANNELS_STOPPED:
@@ -169,18 +182,11 @@ void CAECutsceneTrackManager::Service(int TrackPlayTime)
         m_nCutsceneStatus = CUTSCENE_WAITING_TO_STOP;
         break;
     case CUTSCENE_WAITING_TO_STOP:
-        // An if chain, where Android has a switch: the original tests STOPPED, READY and then PAUSED, and cl compares
-        // a switch's cases in value order whatever their order, default or type
         if (m_ActiveSettings.PlayTime == STREAM_STATUS_STOPPED)
             m_nCutsceneStatus = CUTSCENE_STOPPED;
-        // the stream is still prepared or paused, so the stop hasn't taken yet: send it again
-        else if (m_ActiveSettings.PlayTime == STREAM_STATUS_READY || m_ActiveSettings.PlayTime == STREAM_STATUS_PAUSED)
-            AEAudioHardware.StopTrack();
         break;
     case CUTSCENE_PLAYING:
         CheckForPause();
-        if (m_ActiveSettings.PlayTime == STREAM_STATUS_STOPPED)
-            m_nCutsceneStatus = CUTSCENE_STOPPED;
         break;
     }
 }

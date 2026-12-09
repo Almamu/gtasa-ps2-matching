@@ -404,7 +404,7 @@ glabel func_0088DA90
     /* 6C4 0088E044 8900013C */  lui        $at, %hi(D_00893CA0)
     /* 6C8 0088E048 0C70130C */  jal        AddIplsNeededAtPosn__9CIplStoreFRC7CVector
     /* 6CC 0088E04C A03C20E4 */   swc1      $f0, %lo(D_00893CA0)($at)
-    /* 6D0 0088E050 04100B0C */  jal        func_002C4010
+    /* 6D0 0088E050 04100B0C */  jal        SetLoadVehiclesInLoadScene__10CStreamingFb
     /* 6D4 0088E054 2D200000 */   daddu     $a0, $zero, $zero
     /* 6D8 0088E058 D005A1C7 */  lwc1       $f1, 0x5D0($sp)
     /* 6DC 0088E05C 8C05A227 */  addiu      $v0, $sp, 0x58C
@@ -416,7 +416,7 @@ glabel func_0088DA90
     /* 6F4 0088E074 9005A227 */  addiu      $v0, $sp, 0x590
     /* 6F8 0088E078 A4100B0C */  jal        func_002C4290
     /* 6FC 0088E07C 000040E4 */   swc1      $f0, 0x0($v0)
-    /* 700 0088E080 04100B0C */  jal        func_002C4010
+    /* 700 0088E080 04100B0C */  jal        SetLoadVehiclesInLoadScene__10CStreamingFb
     /* 704 0088E084 01000424 */   addiu     $a0, $zero, 0x1
     /* 708 0088E088 45010010 */  b          .L0088E5A0
     /* 70C 0088E08C 00000000 */   nop

@@ -9,7 +9,7 @@ nonmatching __vt__25CTaskComplexTreatAccident
 dlabel __vt__25CTaskComplexTreatAccident
     /* 5610D0 00660F50 00000000 */ .word 0x00000000
     /* 5610D4 00660F54 00000000 */ .word 0x00000000
-    /* 5610D8 00660F58 F0C54400 */ .word func_0044C5F0
+    /* 5610D8 00660F58 F0C54400 */ .word __dt__25CTaskComplexTreatAccidentFv
     /* 5610DC 00660F5C 30F34400 */ .word func_0044F330
     /* 5610E0 00660F60 70B02B00 */ .word func_002BB070
     /* 5610E4 00660F64 80B02B00 */ .word func_002BB080

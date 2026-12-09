@@ -61,7 +61,7 @@ glabel StartAttractorScriptBrainWithThisName__17CScriptsForBrainsFPCcP7CEntityUc
     /* 3D0CBC 004D0B3C FF008530 */   andi      $a1, $a0, 0xFF
     /* 3D0CC0 004D0B40 2D306002 */  daddu      $a2, $s3, $zero
     /* 3D0CC4 004D0B44 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 3D0CC8 004D0B48 5C41130C */  jal        func_004D0570
+    /* 3D0CC8 004D0B48 5C41130C */  jal        StartNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityUc
     /* 3D0CCC 004D0B4C 2D384002 */   daddu     $a3, $s2, $zero
   .L004D0B50:
     /* 3D0CD0 004D0B50 6000BFDF */  ld         $ra, 0x60($sp)

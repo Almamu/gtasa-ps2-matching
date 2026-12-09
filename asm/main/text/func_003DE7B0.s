@@ -10,7 +10,7 @@
 nonmatching func_003DE7B0, 0x8
 
 glabel func_003DE7B0
-    /* 2DE930 003DE7B0 407A0F08 */  j          func_003DE900
+    /* 2DE930 003DE7B0 407A0F08 */  j          Flush__24CInformFriendsEventQueueFv
     /* 2DE934 003DE7B4 00000000 */   nop
 endlabel func_003DE7B0
     /* 2DE938 003DE7B8 00000000 */  nop

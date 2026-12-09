@@ -9,7 +9,7 @@ nonmatching __vt__23CTaskComplexPartnerDeal
 dlabel __vt__23CTaskComplexPartnerDeal
     /* 562DF0 00662C70 00000000 */ .word 0x00000000
     /* 562DF4 00662C74 00000000 */ .word 0x00000000
-    /* 562DF8 00662C78 809F4E00 */ .word func_004E9F80
+    /* 562DF8 00662C78 809F4E00 */ .word __dt__23CTaskComplexPartnerDealFv
     /* 562DFC 00662C7C 90DB4E00 */ .word Clone__23CTaskComplexPartnerDealCFv
     /* 562E00 00662C80 70B02B00 */ .word func_002BB070
     /* 562E04 00662C84 80B02B00 */ .word func_002BB080
@@ -20,7 +20,7 @@ dlabel __vt__23CTaskComplexPartnerDeal
     /* 562E18 00662C98 808C4E00 */ .word func_004E8C80
     /* 562E1C 00662C9C 30A04E00 */ .word func_004EA030
     /* 562E20 00662CA0 A0974E00 */ .word ControlSubTask__19CTaskComplexPartnerFP4CPed
-    /* 562E24 00662CA4 F0A04E00 */ .word func_004EA0F0
+    /* 562E24 00662CA4 F0A04E00 */ .word StreamRequiredAnims__23CTaskComplexPartnerDealFv
     /* 562E28 00662CA8 909E4E00 */ .word RemoveStreamedAnims__19CTaskComplexPartnerFv
     /* 562E2C 00662CAC A0A14E00 */ .word GetPartnerSequence__23CTaskComplexPartnerDealFv
 enddlabel __vt__23CTaskComplexPartnerDeal

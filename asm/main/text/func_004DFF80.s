@@ -558,7 +558,7 @@ glabel func_004DFF80
     /* 3E0904 004E0784 00000000 */   nop
     /* 3E0908 004E0788 2D200002 */  daddu      $a0, $s0, $zero
     /* 3E090C 004E078C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 3E0910 004E0790 64560F0C */  jal        func_003D5990
+    /* 3E0910 004E0790 64560F0C */  jal        AttachToBone__10FxSystem_cFP7CEntityi
     /* 3E0914 004E0794 05000624 */   addiu     $a2, $zero, 0x5
     /* 3E0918 004E0798 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 3E091C 004E079C 2D200002 */   daddu     $a0, $s0, $zero

@@ -17,6 +17,6 @@ dlabel D_00660940
     /* 560ADC 0066095C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560AE0 00660960 90654300 */ .word MakeAbortable__21CTaskSimplePickUpBikeFP4CPediPC6CEvent
     /* 560AE4 00660964 E0654300 */ .word ProcessPed__21CTaskSimplePickUpBikeFP4CPed
-    /* 560AE8 00660968 F0664300 */ .word func_004366F0
+    /* 560AE8 00660968 F0664300 */ .word SetPedPosition__21CTaskSimplePickUpBikeFP4CPed
     /* 560AEC 0066096C 00000000 */ .word 0x00000000
 enddlabel D_00660940

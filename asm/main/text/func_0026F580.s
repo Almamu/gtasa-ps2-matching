@@ -24,7 +24,7 @@ glabel func_0026F580
     /* 16F728 0026F5A8 7000043C */  lui        $a0, %hi(D_006FE634)
     /* 16F72C 0026F5AC 34E68424 */  addiu      $a0, $a0, %lo(D_006FE634)
   .L0026F5B0:
-    /* 16F730 0026F5B0 641B0C0C */  jal        func_00306D90
+    /* 16F730 0026F5B0 641B0C0C */  jal        FindTunnelAttributesForCoors__10CCullZonesF7CVector
     /* 16F734 0026F5B4 00000000 */   nop
     /* 16F738 0026F5B8 80084330 */  andi       $v1, $v0, 0x880
     /* 16F73C 0026F5BC 01000564 */  daddiu     $a1, $zero, 0x1

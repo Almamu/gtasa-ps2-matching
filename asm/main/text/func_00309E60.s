@@ -69,7 +69,7 @@ glabel func_00309E60
   .L00309F30:
     /* 20A0B0 00309F30 7000013C */  lui        $at, %hi(ScriptParams)
     /* 20A0B4 00309F34 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
-    /* 20A0B8 00309F38 ECFE070C */  jal        func_001FFBB0
+    /* 20A0B8 00309F38 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 20A0BC 00309F3C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 20A0C0 00309F40 2DB04000 */  daddu      $s6, $v0, $zero
     /* 20A0C4 00309F44 A5044290 */  lbu        $v0, 0x4A5($v0)

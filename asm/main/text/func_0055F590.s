@@ -198,7 +198,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F9B4 0055F834 FFFF0224 */   addiu     $v0, $zero, -0x1
   .L0055F838:
     /* 45F9B8 0055F838 2D208002 */  daddu      $a0, $s4, $zero
-    /* 45F9BC 0055F83C B08A150C */  jal        func_00562AC0
+    /* 45F9BC 0055F83C B08A150C */  jal        IsGlobalContextImportantForStreaming__23CAEPedSpeechAudioEntityFs
     /* 45F9C0 0055F840 2D284002 */   daddu     $a1, $s2, $zero
     /* 45F9C4 0055F844 06004014 */  bnez       $v0, .L0055F860
     /* 45F9C8 0055F848 00000000 */   nop

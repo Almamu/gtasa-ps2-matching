@@ -2058,7 +2058,7 @@ glabel func_002B51F0
     /* 1B7148 002B6FC8 04004226 */  addiu      $v0, $s2, 0x4
   .L002B6FCC:
     /* 1B714C 002B6FCC 04004DC4 */  lwc1       $f13, 0x4($v0)
-    /* 1B7150 002B6FD0 D489070C */  jal        func_001E2750
+    /* 1B7150 002B6FD0 D489070C */  jal        MapCouldMoveInThisArea__8CCarCtrlFff
     /* 1B7154 002B6FD4 00006CC4 */   lwc1      $f12, 0x0($v1)
     /* 1B7158 002B6FD8 1C004014 */  bnez       $v0, .L002B704C
     /* 1B715C 002B6FDC 00000000 */   nop
@@ -2320,7 +2320,7 @@ glabel func_002B51F0
     /* 1B751C 002B739C FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1B7520 002B73A0 03006014 */  bnez       $v1, .L002B73B0
     /* 1B7524 002B73A4 00000000 */   nop
-    /* 1B7528 002B73A8 841C070C */  jal        func_001C7210
+    /* 1B7528 002B73A8 841C070C */  jal        ScanForPedDanger__8CCarCtrlFP8CVehicle
     /* 1B752C 002B73AC 2D204002 */   daddu     $a0, $s2, $zero
   .L002B73B0:
     /* 1B7530 002B73B0 7000BFDF */  ld         $ra, 0x70($sp)

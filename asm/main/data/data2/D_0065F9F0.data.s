@@ -15,8 +15,8 @@ dlabel __vt__18CTaskSimpleSitDown
     /* 55FB84 0065FA04 A0FA1F00 */ .word func_001FFAA0
     /* 55FB88 0065FA08 30574200 */ .word func_00425730
     /* 55FB8C 0065FA0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55FB90 0065FA10 70B84100 */ .word func_0041B870
-    /* 55FB94 0065FA14 30B94100 */ .word func_0041B930
+    /* 55FB90 0065FA10 70B84100 */ .word MakeAbortable__18CTaskSimpleSitDownFP4CPediPC6CEvent
+    /* 55FB94 0065FA14 30B94100 */ .word ProcessPed__18CTaskSimpleSitDownFP4CPed
     /* 55FB98 0065FA18 B0FA1F00 */ .word func_001FFAB0
     /* 55FB9C 0065FA1C 00000000 */ .word 0x00000000
 enddlabel __vt__18CTaskSimpleSitDown

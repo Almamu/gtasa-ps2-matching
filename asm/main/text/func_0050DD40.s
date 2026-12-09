@@ -118,7 +118,7 @@ glabel func_0050DD40
     /* 40E054 0050DED4 04004526 */   addiu     $a1, $s2, 0x4
     /* 40E058 0050DED8 30004524 */  addiu      $a1, $v0, 0x30
   .L0050DEDC:
-    /* 40E05C 0050DEDC 0C37140C */  jal        func_0050DC30
+    /* 40E05C 0050DEDC 0C37140C */  jal        IsPointWithin__9CBoundBoxFRC7CVector
     /* 40E060 0050DEE0 2D202002 */   daddu     $a0, $s1, $zero
     /* 40E064 0050DEE4 20004010 */  beqz       $v0, .L0050DF68
     /* 40E068 0050DEE8 00000000 */   nop
@@ -215,7 +215,7 @@ glabel func_0050DD40
     /* 40E1A8 0050E028 30004524 */  addiu      $a1, $v0, 0x30
   .L0050E02C:
     /* 40E1AC 0050E02C E415828F */  lw         $v0, %gp_rel(mp_Active__17CStuntJumpManager)($gp)
-    /* 40E1B0 0050E030 0C37140C */  jal        func_0050DC30
+    /* 40E1B0 0050E030 0C37140C */  jal        IsPointWithin__9CBoundBoxFRC7CVector
     /* 40E1B4 0050E034 18004424 */   addiu     $a0, $v0, 0x18
     /* 40E1B8 0050E038 04004010 */  beqz       $v0, .L0050E04C
     /* 40E1BC 0050E03C 01000324 */   addiu     $v1, $zero, 0x1

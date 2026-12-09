@@ -9,7 +9,7 @@ nonmatching __vt__21CTaskInteriorLieInBed
 dlabel __vt__21CTaskInteriorLieInBed
     /* 562250 006620D0 00000000 */ .word 0x00000000
     /* 562254 006620D4 00000000 */ .word 0x00000000
-    /* 562258 006620D8 603B4B00 */ .word func_004B3B60
+    /* 562258 006620D8 603B4B00 */ .word __dt__21CTaskInteriorLieInBedFv
     /* 56225C 006620DC E03B4B00 */ .word Clone__21CTaskInteriorLieInBedCFv
     /* 562260 006620E0 90FA1F00 */ .word func_001FFA90
     /* 562264 006620E4 A0FA1F00 */ .word func_001FFAA0

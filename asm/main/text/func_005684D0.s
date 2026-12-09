@@ -157,7 +157,7 @@ glabel func_005684D0
     /* 468870 005686F0 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 468874 005686F4 E0000892 */  lbu        $t0, 0xE0($s0)
     /* 468878 005686F8 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 46887C 005686FC 7C61150C */  jal        func_005585F0
+    /* 46887C 005686FC 7C61150C */  jal        PlayTrack__16CAEAudioHardwareFUiiUic
     /* 468880 00568700 2D380000 */   daddu     $a3, $zero, $zero
     /* 468884 00568704 00000000 */  nop
   .L00568708:

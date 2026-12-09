@@ -39,8 +39,8 @@ dlabel __vt__6CPlane
     /* 55C964 0065C7E4 80DB3100 */ .word OpenDoor__6CPlaneFP4CPedi6eDoorsfb
     /* 55C968 0065C7E8 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
     /* 55C96C 0065C7EC 50541400 */ .word func_00145450
-    /* 55C970 0065C7F0 70541400 */ .word func_00145470
-    /* 55C974 0065C7F4 F0541400 */ .word func_001454F0
+    /* 55C970 0065C7F0 70541400 */ .word IsDoorReady__11CAutomobileCF6eDoors
+    /* 55C974 0065C7F4 F0541400 */ .word IsDoorFullyOpen__11CAutomobileCF6eDoors
     /* 55C978 0065C7F8 70551400 */ .word func_00145570
     /* 55C97C 0065C7FC 90551400 */ .word IsDoorMissing__11CAutomobileCF6eDoors
     /* 55C980 0065C800 00E71500 */ .word GetDooorAngleOpenRatio__11CAutomobileCFUi

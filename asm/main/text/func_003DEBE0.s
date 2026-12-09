@@ -10,7 +10,7 @@
 nonmatching func_003DEBE0, 0x8
 
 glabel func_003DEBE0
-    /* 2DED60 003DEBE0 707B0F08 */  j          func_003DEDC0
+    /* 2DED60 003DEBE0 707B0F08 */  j          Flush__22CInformGroupEventQueueFv
     /* 2DED64 003DEBE4 00000000 */   nop
 endlabel func_003DEBE0
     /* 2DED68 003DEBE8 00000000 */  nop

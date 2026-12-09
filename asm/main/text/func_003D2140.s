@@ -21,7 +21,7 @@ glabel func_003D2140
     /* 2D22E0 003D2160 08002426 */  addiu      $a0, $s1, 0x8
     /* 2D22E4 003D2164 A0CF4224 */  addiu      $v0, $v0, %lo(__vt__19FxInfoColourRange_c)
     /* 2D22E8 003D2168 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 2D22EC 003D216C 804D0F0C */  jal        func_003D3600
+    /* 2D22EC 003D216C 804D0F0C */  jal        __dt__18FxInterpInfoU255_cFv
     /* 2D22F0 003D2170 000022AE */   sw        $v0, 0x0($s1)
     /* 2D22F4 003D2174 04002012 */  beqz       $s1, .L003D2188
     /* 2D22F8 003D2178 6600023C */   lui       $v0, %hi(__vt__8FxInfo_c)

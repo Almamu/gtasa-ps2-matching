@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default
 // the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
 #pragma auto_inline on
 #include "pathfind.h"
@@ -1999,10 +2000,11 @@ Int32 CPathFind::CountNeighboursToBeSwitchedOff(CPathNode *pNode)
 
 bool CPathFind::ThisNodeHasToBeSwitchedOff(CPathNode *pNode)
 {
-    if (pNode->SpecialFunction == CPathNode::SPECIAL_PARKING_PARALLEL ||
-        pNode->SpecialFunction == CPathNode::SPECIAL_PARKING_PERPENDICULAR)
-        return false;
-    return true;
+    // the PS2 branches to the false return (0x1EB368)
+    if (pNode->SpecialFunction != CPathNode::SPECIAL_PARKING_PARALLEL &&
+        pNode->SpecialFunction != CPathNode::SPECIAL_PARKING_PERPENDICULAR)
+        return true;
+    return false;
 }
 
 // Equivalent: differs only in forms of the original's bytes that were rewritten after compiling (the moved functions of

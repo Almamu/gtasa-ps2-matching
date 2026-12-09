@@ -281,7 +281,7 @@ glabel func_001D0D40
     /* D12CC 001D114C 1F0002A2 */  sb         $v0, 0x1F($s0)
     /* D12D0 001D1150 E90300A2 */  sb         $zero, 0x3E9($s0)
     /* D12D4 001D1154 EC01A28F */  lw         $v0, 0x1EC($sp)
-    /* D12D8 001D1158 D089070C */  jal        func_001E2740
+    /* D12D8 001D1158 D089070C */  jal        ThisRoadObjectCouldMove__8CCarCtrlFUi
     /* D12DC 001D115C 22004484 */   lh        $a0, 0x22($v0)
     /* D12E0 001D1160 3F004010 */  beqz       $v0, .L001D1260
     /* D12E4 001D1164 00000000 */   nop
@@ -335,7 +335,7 @@ glabel func_001D0D40
     /* D13A0 001D1220 1F0002A2 */  sb         $v0, 0x1F($s0)
     /* D13A4 001D1224 E90300A2 */  sb         $zero, 0x3E9($s0)
     /* D13A8 001D1228 EC01A28F */  lw         $v0, 0x1EC($sp)
-    /* D13AC 001D122C D089070C */  jal        func_001E2740
+    /* D13AC 001D122C D089070C */  jal        ThisRoadObjectCouldMove__8CCarCtrlFUi
     /* D13B0 001D1230 22004484 */   lh        $a0, 0x22($v0)
     /* D13B4 001D1234 0A004010 */  beqz       $v0, .L001D1260
     /* D13B8 001D1238 00000000 */   nop
@@ -438,7 +438,7 @@ glabel func_001D0D40
     /* D1528 001D13A8 1F0002A2 */  sb         $v0, 0x1F($s0)
     /* D152C 001D13AC E90300A2 */  sb         $zero, 0x3E9($s0)
     /* D1530 001D13B0 EC01A28F */  lw         $v0, 0x1EC($sp)
-    /* D1534 001D13B4 D089070C */  jal        func_001E2740
+    /* D1534 001D13B4 D089070C */  jal        ThisRoadObjectCouldMove__8CCarCtrlFUi
     /* D1538 001D13B8 22004484 */   lh        $a0, 0x22($v0)
     /* D153C 001D13BC 40004010 */  beqz       $v0, .L001D14C0
     /* D1540 001D13C0 00000000 */   nop
@@ -493,7 +493,7 @@ glabel func_001D0D40
     /* D1600 001D1480 1F0002A2 */  sb         $v0, 0x1F($s0)
     /* D1604 001D1484 E90300A2 */  sb         $zero, 0x3E9($s0)
     /* D1608 001D1488 EC01A28F */  lw         $v0, 0x1EC($sp)
-    /* D160C 001D148C D089070C */  jal        func_001E2740
+    /* D160C 001D148C D089070C */  jal        ThisRoadObjectCouldMove__8CCarCtrlFUi
     /* D1610 001D1490 22004484 */   lh        $a0, 0x22($v0)
     /* D1614 001D1494 0A004010 */  beqz       $v0, .L001D14C0
     /* D1618 001D1498 00000000 */   nop

@@ -30,7 +30,7 @@ glabel func_001F6E70
     /* F7034 001F6EB4 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* F7038 001F6EB8 2D802001 */  daddu      $s0, $t1, $zero
     /* F703C 001F6EBC 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* F7040 001F6EC0 DCFE070C */  jal        func_001FFB70
+    /* F7040 001F6EC0 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* F7044 001F6EC4 06650046 */   mov.s     $f20, $f12
     /* F7048 001F6EC8 2D004010 */  beqz       $v0, .L001F6F80
     /* F704C 001F6ECC 2D280000 */   daddu     $a1, $zero, $zero

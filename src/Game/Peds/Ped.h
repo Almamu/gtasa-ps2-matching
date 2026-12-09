@@ -334,6 +334,7 @@ private:
     friend class CTaskSimpleCarSetPedSlowDraggedOut;
     friend class CTaskSimpleCarSlowDragPedOut;
     friend class CEventHandler;  // ComputeReviveResponse stores m_nPedState
+    friend class CCheat;  // the PS2's cheats read m_nPedState, where they call the other getters (0x59F27C)
     ePedState m_nPedState;  // 0x530 (SetPedState)
 public:
     // The PS2 has two more words before m_nHealth (its constructor stores m_nPedState at 0x568, 0 at 0x56c,

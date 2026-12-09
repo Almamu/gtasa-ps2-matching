@@ -568,8 +568,9 @@ void CCarCtrl::GenerateRandomCars()
     CTrain::DoTrainGenerationAndRemoval();
     CPlane::DoPlaneGenerationAndRemoval();
 
-    if (CTimer::GetTimeInMilliseconds() / EMERGENCY_GEN_INTERVAL !=
-        CTimer::GetPreviousTimeInMilliseconds() / EMERGENCY_GEN_INTERVAL)
+    // masked rather than divided on the PS2 (0x1C0604)
+    if ((CTimer::GetTimeInMilliseconds() & ~(EMERGENCY_GEN_INTERVAL - 1)) !=
+        (CTimer::GetPreviousTimeInMilliseconds() & ~(EMERGENCY_GEN_INTERVAL - 1)))
     {
         GenerateEmergencyServicesCar();
     }
@@ -2283,8 +2284,8 @@ void CCarCtrl::UpdateCarOnRails(CVehicle *pVehicle)
 
 float CCarCtrl::FindMaximumSpeedForThisCarInTraffic(CVehicle *pVehicle)
 {
-    float MinX, MinY, MaxX, MaxY, MaxSpeed;
-    Int32 nLeft, nTop, nRight, nBottom;
+    float MinX, MaxX, MinY, MaxY, MaxSpeed;
+    Int32 nLeft, nRight, nTop, nBottom;
     Int32 LoopX, LoopY;
 
     if (pVehicle->AutoPilot.DrivingMode == CAutoPilot::DRIVINGMODE_AVOIDCARS ||
@@ -2342,8 +2343,8 @@ float CCarCtrl::FindMaximumSpeedForThisCarInTraffic(CVehicle *pVehicle)
 
 void CCarCtrl::ScanForPedDanger(CVehicle *pVehicle)
 {
-    float MinX, MinY, MaxX, MaxY, MaxSpeed;
-    Int32 nLeft, nTop, nRight, nBottom;
+    float MinX, MaxX, MinY, MaxY, MaxSpeed;
+    Int32 nLeft, nRight, nTop, nBottom;
     Int32 LoopX, LoopY;
 
     float fAvoidBlockSize = (pVehicle == FindPlayerVehicle()) ? PED_DANGER_SCAN_RANGE_PLAYER : PED_DANGER_SCAN_RANGE;
@@ -8093,7 +8094,7 @@ void CCarCtrl::SteerAIPlaneToCrashAndBurn(CAutomobile *pVeh)
         pPlane->m_fRollControl = -1.0f;
     }
 
-    pPlane->m_fThrottleControl = 0.0f;
+    pPlane->m_fThrottleControl = -0.0f; // -0.0f on the PS2 (0x1DD480)
 }
 
 void CCarCtrl::SteerAIHeliToCrashAndBurn(CAutomobile *pVeh)

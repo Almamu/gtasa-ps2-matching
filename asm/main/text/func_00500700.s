@@ -199,7 +199,7 @@ glabel func_00500700
     /* 400B18 00500998 2D208002 */  daddu      $a0, $s4, $zero
     /* 400B1C 0050099C 2D28E002 */  daddu      $a1, $s7, $zero
     /* 400B20 005009A0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 400B24 005009A4 18E9070C */  jal        func_001FA460
+    /* 400B24 005009A4 18E9070C */  jal        GivePedScriptedTask__14CRunningScriptFiP5CTaski
     /* 400B28 005009A8 2D386002 */   daddu     $a3, $s3, $zero
     /* 400B2C 005009AC A000BFDF */  ld         $ra, 0xA0($sp)
     /* 400B30 005009B0 1000B4C7 */  lwc1       $f20, 0x10($sp)

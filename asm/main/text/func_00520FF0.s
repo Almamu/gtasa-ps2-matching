@@ -574,7 +574,7 @@ glabel func_00520FF0
     /* 4219CC 0052184C 2518C300 */  or         $v1, $a2, $v1
     /* 4219D0 00521850 00120200 */  sll        $v0, $v0, 8
     /* 4219D4 00521854 25104300 */  or         $v0, $v0, $v1
-    /* 4219D8 00521858 887E060C */  jal        func_0019FA20
+    /* 4219D8 00521858 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 4219DC 0052185C FF005434 */   ori       $s4, $v0, 0xFF
     /* 4219E0 00521860 02000424 */  addiu      $a0, $zero, 0x2
     /* 4219E4 00521864 2D284000 */  daddu      $a1, $v0, $zero

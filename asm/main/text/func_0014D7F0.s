@@ -455,7 +455,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E000 0014DE80 AC00398F */  lw         $t9, 0xAC($t9)
     /* 4E004 0014DE84 09F82003 */  jalr       $t9
     /* 4E008 0014DE88 2D300000 */   daddu     $a2, $zero, $zero
-    /* 4E00C 0014DE8C 44020C0C */  jal        func_00300910
+    /* 4E00C 0014DE8C 44020C0C */  jal        TakeRemoteControlledCarFromPlayer__7CRemoteFb
     /* 4E010 0014DE90 01000424 */   addiu     $a0, $zero, 0x1
     /* 4E014 0014DE94 00000000 */  nop
   .L0014DE98:
@@ -494,7 +494,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E090 0014DF10 0B004010 */  beqz       $v0, .L0014DF40
     /* 4E094 0014DF14 00000000 */   nop
   .L0014DF18:
-    /* 4E098 0014DF18 44020C0C */  jal        func_00300910
+    /* 4E098 0014DF18 44020C0C */  jal        TakeRemoteControlledCarFromPlayer__7CRemoteFb
     /* 4E09C 0014DF1C 01000424 */   addiu     $a0, $zero, 0x1
     /* 4E0A0 0014DF20 4C90090C */  jal        FindPlayerPed__Fi
     /* 4E0A4 0014DF24 FFFF0424 */   addiu     $a0, $zero, -0x1

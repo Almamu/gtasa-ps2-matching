@@ -294,7 +294,7 @@ glabel func_00139320
     /* 398C8 00139748 000000C6 */  lwc1       $f0, 0x0($s0)
     /* 398CC 0013974C 42200146 */  mul.s      $f1, $f4, $f1
     /* 398D0 00139750 00000146 */  add.s      $f0, $f0, $f1
-    /* 398D4 00139754 88AB0F0C */  jal        func_003EAE20
+    /* 398D4 00139754 88AB0F0C */  jal        __ct__22CEventGunShotWhizzedByFP7CEntityRC7CVectorRC7CVectorb
     /* 398D8 00139758 F800A0E7 */   swc1      $f0, 0xF8($sp)
     /* 398DC 0013975C 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 398E0 00139760 00000000 */   nop
@@ -311,7 +311,7 @@ glabel func_00139320
     /* 3990C 0013978C 98AB0F0C */  jal        func_003EAE60
     /* 39910 00139790 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 39914 00139794 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 39918 00139798 60800F0C */  jal        func_003E0180
+    /* 39918 00139798 60800F0C */  jal        __dt__13CEventGunShotFv
     /* 3991C 0013979C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 39920 001397A0 01000224 */  addiu      $v0, $zero, 0x1
     /* 39924 001397A4 6000BFDF */  ld         $ra, 0x60($sp)

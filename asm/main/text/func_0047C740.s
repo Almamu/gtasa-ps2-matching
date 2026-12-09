@@ -228,7 +228,7 @@ glabel func_0047C740
     /* 37CBE8 0047CA68 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 37CBEC 0047CA6C 000086AE */  sw         $a2, 0x0($s4)
     /* 37CBF0 0047CA70 040083AE */  sw         $v1, 0x4($s4)
-    /* 37CBF4 0047CA74 C8990F0C */  jal        func_003E6720
+    /* 37CBF4 0047CA74 C8990F0C */  jal        __dt__19CEventVehicleThreatFv
     /* 37CBF8 0047CA78 080082A2 */   sb        $v0, 0x8($s4)
     /* 37CBFC 0047CA7C 00000000 */  nop
   .L0047CA80:

@@ -26,7 +26,7 @@ glabel Add__22CInformGroupEventQueueFP4CPedP9CPedGroupP6CEvent
     /* 2DEDA4 003DEC24 2D880000 */   daddu     $s1, $zero, $zero
   .L003DEC28:
     /* 2DEDA8 003DEC28 00191100 */  sll        $v1, $s1, 4
-    /* 2DEDAC 003DEC2C 70E74224 */  addiu      $v0, $v0, %lo(D_0083E770)
+    /* 2DEDAC 003DEC2C 70E74224 */  addiu      $v0, $v0, %lo(ms_informGroupEvents__22CInformGroupEventQueue)
     /* 2DEDB0 003DEC30 21804300 */  addu       $s0, $v0, $v1
     /* 2DEDB4 003DEC34 0000028E */  lw         $v0, 0x0($s0)
     /* 2DEDB8 003DEC38 0E005514 */  bne        $v0, $s5, .L003DEC74
@@ -56,7 +56,7 @@ glabel Add__22CInformGroupEventQueueFP4CPedP9CPedGroupP6CEvent
   .L003DEC90:
     /* 2DEE10 003DEC90 0800222A */  slti       $v0, $s1, 0x8
     /* 2DEE14 003DEC94 E4FF4014 */  bnez       $v0, .L003DEC28
-    /* 2DEE18 003DEC98 8400023C */   lui       $v0, %hi(D_0083E770)
+    /* 2DEE18 003DEC98 8400023C */   lui       $v0, %hi(ms_informGroupEvents__22CInformGroupEventQueue)
     /* 2DEE1C 003DEC9C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 2DEE20 003DECA0 3D004212 */  beq        $s2, $v0, .L003DED98
     /* 2DEE24 003DECA4 2D100000 */   daddu     $v0, $zero, $zero
@@ -114,9 +114,9 @@ glabel Add__22CInformGroupEventQueueFP4CPedP9CPedGroupP6CEvent
   .L003DED6C:
     /* 2DEEEC 003DED6C 2D800000 */  daddu      $s0, $zero, $zero
   .L003DED70:
-    /* 2DEEF0 003DED70 8400023C */  lui        $v0, %hi(D_0083E770)
+    /* 2DEEF0 003DED70 8400023C */  lui        $v0, %hi(ms_informGroupEvents__22CInformGroupEventQueue)
     /* 2DEEF4 003DED74 00191200 */  sll        $v1, $s2, 4
-    /* 2DEEF8 003DED78 70E74224 */  addiu      $v0, $v0, %lo(D_0083E770)
+    /* 2DEEF8 003DED78 70E74224 */  addiu      $v0, $v0, %lo(ms_informGroupEvents__22CInformGroupEventQueue)
     /* 2DEEFC 003DED7C 2D28A002 */  daddu      $a1, $s5, $zero
     /* 2DEF00 003DED80 2D308002 */  daddu      $a2, $s4, $zero
     /* 2DEF04 003DED84 2D386002 */  daddu      $a3, $s3, $zero

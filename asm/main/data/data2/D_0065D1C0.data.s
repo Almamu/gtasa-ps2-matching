@@ -10,7 +10,7 @@ dlabel __vt__16FxInfoFriction_c
     /* 55D340 0065D1C0 00000000 */ .word 0x00000000
     /* 55D344 0065D1C4 00000000 */ .word 0x00000000
     /* 55D348 0065D1C8 C0293D00 */ .word func_003D29C0
-    /* 55D34C 0065D1CC B0013D00 */ .word func_003D01B0
+    /* 55D34C 0065D1CC B0013D00 */ .word Load__16FxInfoFriction_cFii
     /* 55D350 0065D1D0 D0013D00 */ .word GetValue__16FxInfoFriction_cFffffUcPv
     /* 55D354 0065D1D4 00000000 */ .word 0x00000000
     /* 55D358 0065D1D8 00000000 */ .word 0x00000000

@@ -21,8 +21,8 @@ dlabel __vt__19CLodAtomicModelInfo
     /* 55D64C 0065D4CC 30C72800 */ .word func_0028C730
     /* 55D650 0065D4D0 F0703D00 */ .word CreateInstance__16CAtomicModelInfoFv
     /* 55D654 0065D4D4 F06F3D00 */ .word CreateInstance__16CAtomicModelInfoFP11RwMatrixTag
-    /* 55D658 0065D4D8 40C72800 */ .word func_0028C740
-    /* 55D65C 0065D4DC 50C72800 */ .word func_0028C750
+    /* 55D658 0065D4D8 40C72800 */ .word AddXtraAtomics__13CPedModelInfoFP7RpClump
+    /* 55D65C 0065D4DC 50C72800 */ .word SetFaceTexture__13CPedModelInfoFP9RwTexture
     /* 55D660 0065D4E0 60C72800 */ .word func_0028C760
     /* 55D664 0065D4E4 B06D3D00 */ .word func_003D6DB0
     /* 55D668 0065D4E8 00000000 */ .word 0x00000000

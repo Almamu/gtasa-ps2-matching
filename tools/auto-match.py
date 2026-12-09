@@ -373,10 +373,18 @@ def main() -> None:
                   [game.known[n] for n in previous.get(src, ()) if n in game.known and n in binding]
             if own and ambiguous:
                 lo, hi = min(own) - LOCALITY, max(own) + LOCALITY
+                twins = collections.defaultdict(list)
                 for name, words, relocs, hits in ambiguous:
-                    near = [h for h in hits if lo <= h <= hi]
+                    near = sorted(h for h in hits if lo <= h <= hi)
                     if len(near) == 1:
                         found.append((name, near[0], words, relocs))
+                    elif near and binding.get(name) == "g":
+                        twins[tuple(map(tuple, words)), tuple(near)].append((name, words, relocs))
+                # functions of the file that compile alike (a cheat and its twin), as many as the places: in the
+                # order the file defines them, which is the order the linker lays them out in
+                for (_, near), group in twins.items():
+                    if len(group) == len(near):
+                        found += [(name, h, words, relocs) for (name, words, relocs), h in zip(group, near)]
             resolved = []
             for name, addr, words, relocs in found:
                 result = game.references(addr, words, relocs, binding, data_syms, funcs, None, data_relocs, name)

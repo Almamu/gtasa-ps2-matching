@@ -258,7 +258,7 @@ glabel func_002409B0
     /* 140ECC 00240D4C 7FFF4012 */  beqz       $s2, .L00240B4C
     /* 140ED0 00240D50 00000000 */   nop
   .L00240D54:
-    /* 140ED4 00240D54 74EE090C */  jal        func_0027B9D0
+    /* 140ED4 00240D54 74EE090C */  jal        EndUserPause__6CTimerFv
     /* 140ED8 00240D58 00000000 */   nop
     /* 140EDC 00240D5C 5CEE090C */  jal        Stop__6CTimerFv
     /* 140EE0 00240D60 00000000 */   nop

@@ -32,7 +32,7 @@ glabel func_001F66F0
     /* F68B8 001F6738 0000658C */  lw         $a1, 0x0($v1)
     /* F68BC 001F673C BD01A004 */  bltz       $a1, .L001F6E34
     /* F68C0 001F6740 00000000 */   nop
-    /* F68C4 001F6744 DCFE070C */  jal        func_001FFB70
+    /* F68C4 001F6744 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* F68C8 001F6748 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* F68CC 001F674C 2D884000 */  daddu      $s1, $v0, $zero
     /* F68D0 001F6750 B6012012 */  beqz       $s1, .L001F6E2C
@@ -461,7 +461,7 @@ glabel func_001F66F0
     /* F6EEC 001F6D6C 0001A0E7 */   swc1      $f0, 0x100($sp)
     /* F6EF0 001F6D70 2401A58F */  lw         $a1, 0x124($sp)
     /* F6EF4 001F6D74 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* F6EF8 001F6D78 0CA9070C */  jal        func_001EA430
+    /* F6EF8 001F6D78 0CA9070C */  jal        FindNodeOrientationForCarPlacement__9CPathFindF12CNodeAddress
     /* F6EFC 001F6D7C 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* F6F00 001F6D80 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* F6F04 001F6D84 2D208002 */  daddu      $a0, $s4, $zero

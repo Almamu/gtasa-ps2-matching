@@ -9,7 +9,7 @@ nonmatching __vt__27CTaskComplexMoveBackAndJump
 dlabel __vt__27CTaskComplexMoveBackAndJump
     /* 560C40 00660AC0 00000000 */ .word 0x00000000
     /* 560C44 00660AC4 00000000 */ .word 0x00000000
-    /* 560C48 00660AC8 D0AD4400 */ .word func_0044ADD0
+    /* 560C48 00660AC8 D0AD4400 */ .word __dt__27CTaskComplexMoveBackAndJumpFv
     /* 560C4C 00660ACC 50B94400 */ .word func_0044B950
     /* 560C50 00660AD0 70B02B00 */ .word func_002BB070
     /* 560C54 00660AD4 80B02B00 */ .word func_002BB080

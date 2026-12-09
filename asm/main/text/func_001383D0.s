@@ -743,7 +743,7 @@ glabel func_001383D0
     /* 38FD8 00138E58 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 38FDC 00138E5C 2D300000 */   daddu     $a2, $zero, $zero
     /* 38FE0 00138E60 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 38FE4 00138E64 60800F0C */  jal        func_003E0180
+    /* 38FE4 00138E64 60800F0C */  jal        __dt__13CEventGunShotFv
     /* 38FE8 00138E68 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 38FEC 00138E6C 01000224 */  addiu      $v0, $zero, 0x1
   .L00138E70:

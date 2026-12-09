@@ -28,7 +28,7 @@ glabel func_004CCD50
     /* 3CCF0C 004CCD8C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3CCF10 004CCD90 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3CCF14 004CCD94 1800448E */   lw        $a0, 0x18($s2)
-    /* 3CCF18 004CCD98 84790E0C */  jal        func_0039E610
+    /* 3CCF18 004CCD98 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 3CCF1C 004CCD9C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3CCF20 004CCDA0 4000638E */  lw         $v1, 0x40($s3)
     /* 3CCF24 004CCDA4 6200053C */  lui        $a1, %hi(D_00626330)

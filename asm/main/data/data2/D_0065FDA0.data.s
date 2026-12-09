@@ -19,7 +19,7 @@ dlabel __vt__27CTaskComplexDrivePointRoute
     /* 55FF44 0065FDC4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FF48 0065FDC8 C0264300 */ .word CreateNextSubTask__27CTaskComplexDrivePointRouteFP4CPed
     /* 55FF4C 0065FDCC 50274300 */ .word CreateFirstSubTask__27CTaskComplexDrivePointRouteFP4CPed
-    /* 55FF50 0065FDD0 C0274300 */ .word func_004327C0
+    /* 55FF50 0065FDD0 C0274300 */ .word ControlSubTask__27CTaskComplexDrivePointRouteFP4CPed
     /* 55FF54 0065FDD4 00000000 */ .word 0x00000000
     /* 55FF58 0065FDD8 00000000 */ .word 0x00000000
     /* 55FF5C 0065FDDC 00000000 */ .word 0x00000000

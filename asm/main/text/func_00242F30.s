@@ -69,7 +69,7 @@ glabel func_00242F30
     /* 143184 00243004 00000000 */   nop
     /* 143188 00243008 30890A0C */  jal        ClearSkip__10CGameLogicFb
     /* 14318C 0024300C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 143190 00243010 4CED090C */  jal        func_0027B530
+    /* 143190 00243010 4CED090C */  jal        Shutdown__6CTimerFv
     /* 143194 00243014 00000000 */   nop
     /* 143198 00243018 3CFF0A0C */  jal        func_002BFCF0
     /* 14319C 0024301C 00000000 */   nop

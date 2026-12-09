@@ -9,7 +9,7 @@ nonmatching __vt__24CTaskComplexFleeAnyMeans
 dlabel __vt__24CTaskComplexFleeAnyMeans
     /* 562E70 00662CF0 00000000 */ .word 0x00000000
     /* 562E74 00662CF4 00000000 */ .word 0x00000000
-    /* 562E78 00662CF8 F0054F00 */ .word func_004F05F0
+    /* 562E78 00662CF8 F0054F00 */ .word __dt__24CTaskComplexFleeAnyMeansFv
     /* 562E7C 00662CFC B00F4F00 */ .word Clone__24CTaskComplexFleeAnyMeansCFv
     /* 562E80 00662D00 70B02B00 */ .word func_002BB070
     /* 562E84 00662D04 80B02B00 */ .word func_002BB080

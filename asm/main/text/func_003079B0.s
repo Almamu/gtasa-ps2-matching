@@ -63,7 +63,7 @@ glabel func_003079B0
   .L00307A68:
     /* 207BE8 00307A68 7000013C */  lui        $at, %hi(ScriptParams)
     /* 207BEC 00307A6C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
-    /* 207BF0 00307A70 ECFE070C */  jal        func_001FFBB0
+    /* 207BF0 00307A70 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 207BF4 00307A74 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 207BF8 00307A78 2DB04000 */  daddu      $s6, $v0, $zero
     /* 207BFC 00307A7C A5044290 */  lbu        $v0, 0x4A5($v0)

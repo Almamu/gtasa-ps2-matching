@@ -140,11 +140,11 @@ glabel func_001C4C00
     /* C4F60 001C4DE0 09002012 */  beqz       $s1, .L001C4E08
     /* C4F64 001C4DE4 00000000 */   nop
     /* C4F68 001C4DE8 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* C4F6C 001C4DEC C8FB050C */  jal        func_0017EF20
+    /* C4F6C 001C4DEC C8FB050C */  jal        GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle
     /* C4F70 001C4DF0 2D280002 */   daddu     $a1, $s0, $zero
-    /* C4F74 001C4DF4 6F00043C */  lui        $a0, %hi(D_006F4BC0)
+    /* C4F74 001C4DF4 6F00043C */  lui        $a0, %hi(MissionCleanUp__11CTheScripts)
     /* C4F78 001C4DF8 2D284000 */  daddu      $a1, $v0, $zero
-    /* C4F7C 001C4DFC C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
+    /* C4F7C 001C4DFC C04B8424 */  addiu      $a0, $a0, %lo(MissionCleanUp__11CTheScripts)
     /* C4F80 001C4E00 48D5070C */  jal        AddEntityToList__15CMissionCleanupFiUc
     /* C4F84 001C4E04 01000624 */   addiu     $a2, $zero, 0x1
   .L001C4E08:
@@ -292,11 +292,11 @@ glabel func_001C4C00
     /* C5190 001C5010 09002012 */  beqz       $s1, .L001C5038
     /* C5194 001C5014 00000000 */   nop
     /* C5198 001C5018 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* C519C 001C501C C8FB050C */  jal        func_0017EF20
+    /* C519C 001C501C C8FB050C */  jal        GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle
     /* C51A0 001C5020 2D280002 */   daddu     $a1, $s0, $zero
-    /* C51A4 001C5024 6F00043C */  lui        $a0, %hi(D_006F4BC0)
+    /* C51A4 001C5024 6F00043C */  lui        $a0, %hi(MissionCleanUp__11CTheScripts)
     /* C51A8 001C5028 2D284000 */  daddu      $a1, $v0, $zero
-    /* C51AC 001C502C C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
+    /* C51AC 001C502C C04B8424 */  addiu      $a0, $a0, %lo(MissionCleanUp__11CTheScripts)
     /* C51B0 001C5030 48D5070C */  jal        AddEntityToList__15CMissionCleanupFiUc
     /* C51B4 001C5034 01000624 */   addiu     $a2, $zero, 0x1
   .L001C5038:

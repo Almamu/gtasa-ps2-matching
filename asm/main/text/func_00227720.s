@@ -270,7 +270,7 @@ glabel func_00227720
     /* 127C80 00227B00 21104300 */  addu       $v0, $v0, $v1
     /* 127C84 00227B04 0000518C */  lw         $s1, 0x0($v0)
     /* 127C88 00227B08 20058046 */  cvt.s.w    $f20, $f0
-    /* 127C8C 00227B0C 88330A0C */  jal        func_0028CE20
+    /* 127C8C 00227B0C 88330A0C */  jal        AnimatePedColModelSkinnedWorld__13CPedModelInfoFP7RpClump
     /* 127C90 00227B10 2D202002 */   daddu     $a0, $s1, $zero
     /* 127C94 00227B14 3400248E */  lw         $a0, 0x34($s1)
     /* 127C98 00227B18 7000023C */  lui        $v0, %hi(TheCamera)

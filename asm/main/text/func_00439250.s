@@ -64,7 +64,7 @@ glabel func_00439250
     /* 33948C 0043930C 0C00228E */  lw         $v0, 0xC($s1)
     /* 339490 00439310 0D004014 */  bnez       $v0, .L00439348
     /* 339494 00439314 00000000 */   nop
-    /* 339498 00439318 14E5100C */  jal        func_00439450
+    /* 339498 00439318 14E5100C */  jal        StartAnim__20CTaskSimpleCarGetOutFPC4CPed
     /* 33949C 0043931C 00000000 */   nop
     /* 3394A0 00439320 6073060C */  jal        SetPedPositionInCar__4CPedFv
     /* 3394A4 00439324 2D200002 */   daddu     $a0, $s0, $zero

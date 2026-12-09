@@ -11,7 +11,7 @@ dlabel __vt__41CTaskAllocatorKillThreatsBasicRandomGroup
     /* 563064 00662EE4 00000000 */ .word 0x00000000
     /* 563068 00662EE8 10884F00 */ .word func_004F8810
     /* 56306C 00662EEC F0784F00 */ .word AllocateTasks__41CTaskAllocatorKillThreatsBasicRandomGroupFP21CPedGroupIntelligence
-    /* 563070 00662EF0 E0744F00 */ .word func_004F74E0
+    /* 563070 00662EF0 E0744F00 */ .word ProcessGroup__30CTaskAllocatorKillThreatsBasicFP21CPedGroupIntelligence
     /* 563074 00662EF4 F06D4F00 */ .word IsFinished__14CTaskAllocatorFP21CPedGroupIntelligence
     /* 563078 00662EF8 00884F00 */ .word func_004F8800
     /* 56307C 00662EFC B0884F00 */ .word func_004F88B0

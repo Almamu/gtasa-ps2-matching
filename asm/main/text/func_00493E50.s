@@ -118,7 +118,7 @@ glabel ComputeFleePedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 394154 00493FD4 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 394158 00493FD8 B800A2AF */   sw        $v0, 0xB8($sp)
     /* 39415C 00493FDC 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 394160 00493FE0 6CBD130C */  jal        func_004EF5B0
+    /* 394160 00493FE0 6CBD130C */  jal        __dt__27CTaskComplexSmartFleeEntityFv
     /* 394164 00493FE4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00493FE8:
     /* 394168 00493FE8 01005226 */  addiu      $s2, $s2, 0x1

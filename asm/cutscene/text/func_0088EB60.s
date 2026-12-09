@@ -156,7 +156,7 @@ glabel func_0088EB60
     /* 13F4 0088ED74 86790E0C */  jal        RpHAnimIDGetIndex
     /* 13F8 0088ED78 2D206002 */   daddu     $a0, $s3, $zero
     /* 13FC 0088ED7C 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1400 0088ED80 84790E0C */  jal        func_0039E610
+    /* 1400 0088ED80 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 1404 0088ED84 2D984000 */   daddu     $s3, $v0, $zero
     /* 1408 0088ED88 80191300 */  sll        $v1, $s3, 6
     /* 140C 0088ED8C 0A000010 */  b          .L0088EDB8

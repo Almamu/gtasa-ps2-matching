@@ -826,7 +826,7 @@ glabel func_0046E7C0
     /* 36F4F4 0046F374 7000A427 */  addiu      $a0, $sp, 0x70
     /* 36F4F8 0046F378 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
     /* 36F4FC 0046F37C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 36F500 0046F380 F09C0F0C */  jal        func_003E73C0
+    /* 36F500 0046F380 F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* 36F504 0046F384 7000A2AF */   sw        $v0, 0x70($sp)
     /* 36F508 0046F388 D5000010 */  b          .L0046F6E0
     /* 36F50C 0046F38C 00000000 */   nop

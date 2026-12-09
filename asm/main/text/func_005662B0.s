@@ -80,7 +80,7 @@ glabel func_005662B0
   .L005663A8:
     /* 466528 005663A8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 46652C 005663AC FF000532 */  andi       $a1, $s0, 0xFF
-    /* 466530 005663B0 CC05160C */  jal        func_00581730
+    /* 466530 005663B0 CC05160C */  jal        IsMissionAudioSampleFinished__12CAudioEngineFUc
     /* 466534 005663B4 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 466538 005663B8 23004014 */  bnez       $v0, .L00566448
     /* 46653C 005663BC 8900043C */   lui       $a0, %hi(AudioEngine)
@@ -262,28 +262,28 @@ glabel func_005662B0
     /* 4667C0 00566640 2D300000 */  daddu      $a2, $zero, $zero
     /* 4667C4 00566644 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 4667C8 00566648 2D382002 */  daddu      $a3, $s1, $zero
-    /* 4667CC 0056664C EC60150C */  jal        func_005583B0
+    /* 4667CC 0056664C EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 4667D0 00566650 06A30046 */   mov.s     $f12, $f20
     /* 4667D4 00566654 60006586 */  lh         $a1, 0x60($s3)
     /* 4667D8 00566658 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 4667DC 0056665C 06A30046 */  mov.s      $f12, $f20
     /* 4667E0 00566660 2D382002 */  daddu      $a3, $s1, $zero
     /* 4667E4 00566664 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 4667E8 00566668 EC60150C */  jal        func_005583B0
+    /* 4667E8 00566668 EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 4667EC 0056666C 01000624 */   addiu     $a2, $zero, 0x1
     /* 4667F0 00566670 60006586 */  lh         $a1, 0x60($s3)
     /* 4667F4 00566674 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 4667F8 00566678 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 4667FC 0056667C 02000624 */  addiu      $a2, $zero, 0x2
     /* 466800 00566680 06AB0046 */  mov.s      $f12, $f21
-    /* 466804 00566684 EC60150C */  jal        func_005583B0
+    /* 466804 00566684 EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 466808 00566688 2D380000 */   daddu     $a3, $zero, $zero
     /* 46680C 0056668C 60006586 */  lh         $a1, 0x60($s3)
     /* 466810 00566690 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 466814 00566694 06AB0046 */  mov.s      $f12, $f21
     /* 466818 00566698 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 46681C 0056669C 03000624 */  addiu      $a2, $zero, 0x3
-    /* 466820 005666A0 EC60150C */  jal        func_005583B0
+    /* 466820 005666A0 EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 466824 005666A4 2D380000 */   daddu     $a3, $zero, $zero
     /* 466828 005666A8 5000BFDF */  ld         $ra, 0x50($sp)
     /* 46682C 005666AC 0800B6C7 */  lwc1       $f22, 0x8($sp)

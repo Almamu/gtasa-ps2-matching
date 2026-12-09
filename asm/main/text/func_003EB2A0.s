@@ -17,8 +17,8 @@ glabel func_003EB2A0
     /* 2EB430 003EB2B0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2EB434 003EB2B4 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 2EB438 003EB2B8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2EB43C 003EB2BC 6600023C */  lui        $v0, %hi(D_0065D9B0)
-    /* 2EB440 003EB2C0 B0D94224 */  addiu      $v0, $v0, %lo(D_0065D9B0)
+    /* 2EB43C 003EB2BC 6600023C */  lui        $v0, %hi(__vt__21CEventSeenPanickedPed)
+    /* 2EB440 003EB2C0 B0D94224 */  addiu      $v0, $v0, %lo(__vt__21CEventSeenPanickedPed)
     /* 2EB444 003EB2C4 000022AE */  sw         $v0, 0x0($s1)
     /* 2EB448 003EB2C8 140030AE */  sw         $s0, 0x14($s1)
     /* 2EB44C 003EB2CC 1400248E */  lw         $a0, 0x14($s1)

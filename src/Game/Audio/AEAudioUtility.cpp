@@ -86,7 +86,7 @@ Bool8 CAEAudioUtility::GetBankAndSoundFromScriptSlotAudioEvent(tAudioEvent *pScr
     {
         *pBankID = (int)CMaths::Floor((*pScriptSlotAudioEvent - AE_SCRIPT_SOUND_EVENTS_START) /
                                       (float)AE_SCRIPT_SOUND_EVENTS_PER_BANK) +
-                   SND_BANK_SCRIPT_SCANNER_AREAS;
+                   AE_SCRIPT_SOUND_FIRST_BANK;
         *pSoundID = (*pScriptSlotAudioEvent - AE_SCRIPT_SOUND_EVENTS_START) % AE_SCRIPT_SOUND_EVENTS_PER_BANK;
     }
 
@@ -137,10 +137,11 @@ CVehicle *CAEAudioUtility::FindVehicleOfPlayer()
 
 float CAEAudioUtility::AudioLog10(float fRatio)
 {
-    if (fRatio >= 0.00001f)
+    // the PS2's floor is 0.000007079 (log10: -5.15) (0x559880)
+    if (fRatio >= 0.000007079f)
         return CMaths::Log10(fRatio);
 
-    return -5.0f;
+    return -5.15f;
 }
 
 // (the PC's GetCurrentTimeInMilliseconds, on QueryPerformanceCounter for its streaming threads, is gone: PC-only)

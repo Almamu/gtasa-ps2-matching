@@ -121,8 +121,8 @@ glabel GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 216738 003165B8 00006394 */  lhu        $v1, 0x0($v1)
     /* 21673C 003165BC 08004316 */  bne        $s2, $v1, .L003165E0
     /* 216740 003165C0 00000000 */   nop
-    /* 216744 003165C4 7000033C */  lui        $v1, %hi(D_006FDD50)
-    /* 216748 003165C8 50DD6324 */  addiu      $v1, $v1, %lo(D_006FDD50)
+    /* 216744 003165C4 7000033C */  lui        $v1, %hi(ScriptSequenceTaskArray__11CTheScripts)
+    /* 216748 003165C8 50DD6324 */  addiu      $v1, $v1, %lo(ScriptSequenceTaskArray__11CTheScripts)
     /* 21674C 003165CC 21186400 */  addu       $v1, $v1, $a0
     /* 216750 003165D0 00006390 */  lbu        $v1, 0x0($v1)
     /* 216754 003165D4 0A884300 */  movz       $s1, $v0, $v1

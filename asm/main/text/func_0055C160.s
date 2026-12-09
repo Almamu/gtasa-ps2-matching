@@ -138,7 +138,7 @@ glabel func_0055C160
     /* 45C4B8 0055C338 7D000010 */  b          .L0055C530
     /* 45C4BC 0055C33C 00000000 */   nop
   .L0055C340:
-    /* 45C4C0 0055C340 F879150C */  jal        func_0055E7E0
+    /* 45C4C0 0055C340 F879150C */  jal        HandlePedJacked__17CAEPedAudioEntityFi
     /* 45C4C4 0055C344 2D202002 */   daddu     $a0, $s1, $zero
     /* 45C4C8 0055C348 79000010 */  b          .L0055C530
     /* 45C4CC 0055C34C 00000000 */   nop

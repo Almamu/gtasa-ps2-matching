@@ -20,13 +20,13 @@ glabel func_001B6700
     /* B689C 001B671C 6600023C */  lui        $v0, %hi(D_0065BFF0)
     /* B68A0 001B6720 2D280000 */  daddu      $a1, $zero, $zero
     /* B68A4 001B6724 F0BF4224 */  addiu      $v0, $v0, %lo(D_0065BFF0)
-    /* B68A8 001B6728 48C3060C */  jal        func_001B0D20
+    /* B68A8 001B6728 48C3060C */  jal        __dt__7CObjectFv
     /* B68AC 001B672C 000022AE */   sw        $v0, 0x0($s1)
     /* B68B0 001B6730 3C141000 */  dsll32     $v0, $s0, 16
     /* B68B4 001B6734 3F140200 */  dsra32     $v0, $v0, 16
     /* B68B8 001B6738 03004018 */  blez       $v0, .L001B6748
     /* B68BC 001B673C 2D202002 */   daddu     $a0, $s1, $zero
-    /* B68C0 001B6740 D8C3060C */  jal        func_001B0F60
+    /* B68C0 001B6740 D8C3060C */  jal        __dl__7CObjectFPv
     /* B68C4 001B6744 00000000 */   nop
   .L001B6748:
     /* B68C8 001B6748 2D102002 */  daddu      $v0, $s1, $zero

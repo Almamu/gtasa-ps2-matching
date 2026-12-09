@@ -22,5 +22,5 @@ dlabel __vt__20CTaskComplexCarDrive
     /* 560050 0065FED0 C0164300 */ .word func_004316C0
     /* 560054 0065FED4 C0194300 */ .word SetUpCar__20CTaskComplexCarDriveCFv
     /* 560058 0065FED8 A0194300 */ .word CreateSubTaskCannotGetInCar__20CTaskComplexCarDriveCFP4CPed
-    /* 56005C 0065FEDC B0194300 */ .word func_004319B0
+    /* 56005C 0065FEDC B0194300 */ .word Drive__20CTaskComplexCarDriveFP4CPed
 enddlabel __vt__20CTaskComplexCarDrive

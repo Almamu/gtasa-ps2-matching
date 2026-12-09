@@ -32,14 +32,14 @@ glabel TurnOnRadioForVehicle__21CAEVehicleAudioEntityFv
     /* 474A5C 005748DC 00000000 */  nop
   jlabel .L005748E0
     /* 474A60 005748E0 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 474A64 005748E4 EC03160C */  jal        func_00580FB0
+    /* 474A64 005748E4 EC03160C */  jal        StartRadio__12CAudioEngineFP21tVehicleAudioSettings
     /* 474A68 005748E8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 474A6C 005748EC 06000010 */  b          .L00574908
     /* 474A70 005748F0 00000000 */   nop
     /* 474A74 005748F4 00000000 */  nop
   jlabel .L005748F8
     /* 474A78 005748F8 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 474A7C 005748FC EC03160C */  jal        func_00580FB0
+    /* 474A7C 005748FC EC03160C */  jal        StartRadio__12CAudioEngineFP21tVehicleAudioSettings
     /* 474A80 00574900 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 474A84 00574904 00000000 */  nop
   jlabel .L00574908

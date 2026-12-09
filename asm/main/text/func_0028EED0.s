@@ -16,11 +16,11 @@ glabel ChooseComponent__17CVehicleModelInfoFv
     /* 18F05C 0028EEDC 1000B17F */  sq         $s1, 0x10($sp)
     /* 18F060 0028EEE0 0000B07F */  sq         $s0, 0x0($sp)
     /* 18F064 0028EEE4 FFFF1124 */  addiu      $s1, $zero, -0x1
-    /* 18F068 0028EEE8 B8B68283 */  lb         $v0, %gp_rel(D_006668A8)($gp)
+    /* 18F068 0028EEE8 B8B68283 */  lb         $v0, %gp_rel(ms_compsToUse__17CVehicleModelInfo)($gp)
     /* 18F06C 0028EEEC 04004310 */  beq        $v0, $v1, .L0028EF00
     /* 18F070 0028EEF0 2D808000 */   daddu     $s0, $a0, $zero
     /* 18F074 0028EEF4 DC000010 */  b          .L0028F268
-    /* 18F078 0028EEF8 B8B683A3 */   sb        $v1, %gp_rel(D_006668A8)($gp)
+    /* 18F078 0028EEF8 B8B683A3 */   sb        $v1, %gp_rel(ms_compsToUse__17CVehicleModelInfo)($gp)
     /* 18F07C 0028EEFC 00000000 */  nop
   .L0028EF00:
     /* 18F080 0028EF00 5400058E */  lw         $a1, 0x54($s0)

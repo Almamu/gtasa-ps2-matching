@@ -845,7 +845,7 @@ glabel __ct__4CPedFUi
     /* 90B74 001909F4 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 90B78 001909F8 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
     /* 90B7C 001909FC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 90B80 00190A00 F09C0F0C */  jal        func_003E73C0
+    /* 90B80 00190A00 F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* 90B84 00190A04 A000A2AF */   sw        $v0, 0xA0($sp)
   .L00190A08:
     /* 90B88 00190A08 2D100002 */  daddu      $v0, $s0, $zero

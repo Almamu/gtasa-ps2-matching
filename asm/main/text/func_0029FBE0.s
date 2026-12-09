@@ -111,8 +111,8 @@ glabel func_0029FBE0
     /* 19FED8 0029FD58 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 19FEDC 0029FD5C B5000424 */   addiu     $a0, $zero, 0xB5
     /* 19FEE0 0029FD60 FFFF2432 */  andi       $a0, $s1, 0xFFFF
-    /* 19FEE4 0029FD64 7C00033C */  lui        $v1, %hi(D_007C1740)
-    /* 19FEE8 0029FD68 40176324 */  addiu      $v1, $v1, %lo(D_007C1740)
+    /* 19FEE4 0029FD64 7C00033C */  lui        $v1, %hi(HospitalRestartWhenToUse__8CRestart)
+    /* 19FEE8 0029FD68 40176324 */  addiu      $v1, $v1, %lo(HospitalRestartWhenToUse__8CRestart)
     /* 19FEEC 0029FD6C 80200400 */  sll        $a0, $a0, 2
     /* 19FEF0 0029FD70 21186400 */  addu       $v1, $v1, $a0
     /* 19FEF4 0029FD74 000061C4 */  lwc1       $f1, 0x0($v1)

@@ -457,7 +457,7 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC53C 001AC3BC EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* AC540 001AC3C0 2D206002 */   daddu     $a0, $s3, $zero
     /* AC544 001AC3C4 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* AC548 001AC3C8 C8990F0C */  jal        func_003E6720
+    /* AC548 001AC3C8 C8990F0C */  jal        __dt__19CEventVehicleThreatFv
     /* AC54C 001AC3CC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001AC3D0:
     /* AC550 001AC3D0 8900013C */  lui        $at, %hi(D_0088D80E)
@@ -564,7 +564,7 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC6C0 001AC540 2D200002 */  daddu      $a0, $s0, $zero
     /* AC6C4 001AC544 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
     /* AC6C8 001AC548 2D280000 */  daddu      $a1, $zero, $zero
-    /* AC6CC 001AC54C F09C0F0C */  jal        func_003E73C0
+    /* AC6CC 001AC54C F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* AC6D0 001AC550 8000A2AF */   sw        $v0, 0x80($sp)
     /* AC6D4 001AC554 00000000 */  nop
   .L001AC558:

@@ -34,7 +34,7 @@ glabel func_00411CB0
     /* 311E84 00411D04 86790E0C */  jal        RpHAnimIDGetIndex
     /* 311E88 00411D08 2D200002 */   daddu     $a0, $s0, $zero
     /* 311E8C 00411D0C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 311E90 00411D10 84790E0C */  jal        func_0039E610
+    /* 311E90 00411D10 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 311E94 00411D14 2D804000 */   daddu     $s0, $v0, $zero
     /* 311E98 00411D18 80191000 */  sll        $v1, $s0, 6
     /* 311E9C 00411D1C 7001A427 */  addiu      $a0, $sp, 0x170

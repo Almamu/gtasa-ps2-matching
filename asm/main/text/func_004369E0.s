@@ -69,7 +69,7 @@ glabel func_004369E0
     /* 336C34 00436AB4 1D000010 */  b          .L00436B2C
     /* 336C38 00436AB8 2000BFDF */   ld        $ra, 0x20($sp)
   .L00436ABC:
-    /* 336C3C 00436ABC 08DB100C */  jal        func_00436C20
+    /* 336C3C 00436ABC 08DB100C */  jal        StartAnim__33CTaskSimpleCarCloseDoorFromInsideFPC4CPed
     /* 336C40 00436AC0 00000000 */   nop
   .L00436AC4:
     /* 336C44 00436AC4 1000248E */  lw         $a0, 0x10($s1)

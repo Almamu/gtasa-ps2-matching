@@ -401,7 +401,7 @@ glabel func_001A4E30
     /* A5524 001A53A4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* A5528 001A53A8 68004424 */   addiu     $a0, $v0, 0x68
     /* A552C 001A53AC 8000A427 */  addiu      $a0, $sp, 0x80
-    /* A5530 001A53B0 50A30F0C */  jal        func_003E8D40
+    /* A5530 001A53B0 50A30F0C */  jal        __dt__16CEventGunAimedAtFv
     /* A5534 001A53B4 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001A53B8:
     /* A5538 001A53B8 5C07248E */  lw         $a0, 0x75C($s1)

@@ -11,7 +11,7 @@ dlabel D_0064A5E0
     /* 54A764 0064A5E4 10D95900 */ .word WeaponCheat2__6CCheatFv
     /* 54A768 0064A5E8 F0DB5900 */ .word WeaponCheat3__6CCheatFv
     /* 54A76C 0064A5EC B0DF5900 */ .word MoneyArmourHealthCheat__6CCheatFv
-    /* 54A770 0064A5F0 50E05900 */ .word func_0059E050
+    /* 54A770 0064A5F0 50E05900 */ .word WantedLevelUpCheat__6CCheatFv
     /* 54A774 0064A5F4 20E15900 */ .word WantedLevelDownCheat__6CCheatFv
     /* 54A778 0064A5F8 50E15900 */ .word SunnyWeatherCheat__6CCheatFv
     /* 54A77C 0064A5FC 60E15900 */ .word ExtraSunnyWeatherCheat__6CCheatFv
@@ -19,9 +19,9 @@ dlabel D_0064A5E0
     /* 54A784 0064A604 80E15900 */ .word RainyWeatherCheat__6CCheatFv
     /* 54A788 0064A608 90E15900 */ .word FoggyWeatherCheat__6CCheatFv
     /* 54A78C 0064A60C 00000000 */ .word 0x00000000
-    /* 54A790 0064A610 A0E15900 */ .word func_0059E1A0
-    /* 54A794 0064A614 10E25900 */ .word func_0059E210
-    /* 54A798 0064A618 60E25900 */ .word func_0059E260
+    /* 54A790 0064A610 A0E15900 */ .word FastTimeCheat__6CCheatFv
+    /* 54A794 0064A614 10E25900 */ .word SlowTimeCheat__6CCheatFv
+    /* 54A798 0064A618 60E25900 */ .word MayhemCheat__6CCheatFv
     /* 54A79C 0064A61C 90E45900 */ .word EverybodyAttacksPlayerCheat__6CCheatFv
     /* 54A7A0 0064A620 00000000 */ .word 0x00000000
     /* 54A7A4 0064A624 90EC5900 */ .word TankCheat__6CCheatFv
@@ -33,14 +33,14 @@ dlabel D_0064A5E0
     /* 54A7BC 0064A63C F0EC5900 */ .word LovefistCheat__6CCheatFv
     /* 54A7C0 0064A640 00ED5900 */ .word TrashmasterCheat__6CCheatFv
     /* 54A7C4 0064A644 10ED5900 */ .word GolfcartCheat__6CCheatFv
-    /* 54A7C8 0064A648 20ED5900 */ .word func_0059ED20
+    /* 54A7C8 0064A648 20ED5900 */ .word BlowUpCarsCheat__6CCheatFv
     /* 54A7CC 0064A64C 00000000 */ .word 0x00000000
     /* 54A7D0 0064A650 00000000 */ .word 0x00000000
-    /* 54A7D4 0064A654 00EE5900 */ .word func_0059EE00
+    /* 54A7D4 0064A654 00EE5900 */ .word SuicideCheat__6CCheatFv
     /* 54A7D8 0064A658 00000000 */ .word 0x00000000
     /* 54A7DC 0064A65C 00000000 */ .word 0x00000000
     /* 54A7E0 0064A660 30EF5900 */ .word func_0059EF30
-    /* 54A7E4 0064A664 70EF5900 */ .word func_0059EF70
+    /* 54A7E4 0064A664 70EF5900 */ .word BlackCarsCheat__6CCheatFv
     /* 54A7E8 0064A668 00000000 */ .word 0x00000000
     /* 54A7EC 0064A66C 00000000 */ .word 0x00000000
     /* 54A7F0 0064A670 B0EF5900 */ .word FatCheat__6CCheatFv
@@ -48,13 +48,13 @@ dlabel D_0064A5E0
     /* 54A7F8 0064A678 50F05900 */ .word SkinnyCheat__6CCheatFv
     /* 54A7FC 0064A67C B0F05900 */ .word func_0059F0B0
     /* 54A800 0064A680 10F15900 */ .word VillagePeopleCheat__6CCheatFv
-    /* 54A804 0064A684 90F15900 */ .word func_0059F190
+    /* 54A804 0064A684 90F15900 */ .word BeachPartyCheat__6CCheatFv
     /* 54A808 0064A688 A0F35900 */ .word func_0059F3A0
     /* 54A80C 0064A68C 00F45900 */ .word GangLandCheat__6CCheatFv
-    /* 54A810 0064A690 30F45900 */ .word func_0059F430
+    /* 54A810 0064A690 30F45900 */ .word NinjaCheat__6CCheatFv
     /* 54A814 0064A694 20F55900 */ .word func_0059F520
-    /* 54A818 0064A698 D0F55900 */ .word func_0059F5D0
-    /* 54A81C 0064A69C 20F65900 */ .word func_0059F620
+    /* 54A818 0064A698 D0F55900 */ .word AllCarsAreShitCheat__6CCheatFv
+    /* 54A81C 0064A69C 20F65900 */ .word AllCarsAreGreatCheat__6CCheatFv
     /* 54A820 0064A6A0 00000000 */ .word 0x00000000
     /* 54A824 0064A6A4 00000000 */ .word 0x00000000
     /* 54A828 0064A6A8 70F65900 */ .word FlyboyCheat__6CCheatFv
@@ -71,14 +71,14 @@ dlabel D_0064A5E0
     /* 54A854 0064A6D4 00000000 */ .word 0x00000000
     /* 54A858 0064A6D8 00000000 */ .word 0x00000000
     /* 54A85C 0064A6DC 60F75900 */ .word ParachuteCheat__6CCheatFv
-    /* 54A860 0064A6E0 C0F75900 */ .word func_0059F7C0
+    /* 54A860 0064A6E0 C0F75900 */ .word JetpackCheat__6CCheatFv
     /* 54A864 0064A6E4 00000000 */ .word 0x00000000
     /* 54A868 0064A6E8 60F85900 */ .word WantedCheat__6CCheatFv
     /* 54A86C 0064A6EC 00000000 */ .word 0x00000000
     /* 54A870 0064A6F0 00000000 */ .word 0x00000000
     /* 54A874 0064A6F4 90F85900 */ .word RiotCheat__6CCheatFv
-    /* 54A878 0064A6F8 B0F85900 */ .word func_0059F8B0
-    /* 54A87C 0064A6FC 30FA5900 */ .word func_0059FA30
+    /* 54A878 0064A6F8 B0F85900 */ .word FunhouseCheat__6CCheatFv
+    /* 54A87C 0064A6FC 30FA5900 */ .word AdrenalineCheat__6CCheatFv
     /* 54A880 0064A700 00000000 */ .word 0x00000000
     /* 54A884 0064A704 B0FA5900 */ .word DrivebyCheat__6CCheatFv
     /* 54A888 0064A708 00000000 */ .word 0x00000000
@@ -93,7 +93,7 @@ dlabel D_0064A5E0
     /* 54A8AC 0064A72C B0FD5900 */ .word VehicleSkillsCheat__6CCheatFv
     /* 54A8B0 0064A730 10FE5900 */ .word ApacheCheat__6CCheatFv
     /* 54A8B4 0064A734 20FE5900 */ .word QuadCheat__6CCheatFv
-    /* 54A8B8 0064A738 30FE5900 */ .word func_0059FE30
+    /* 54A8B8 0064A738 30FE5900 */ .word TankerCheat__6CCheatFv
     /* 54A8BC 0064A73C 10FF5900 */ .word DozerCheat__6CCheatFv
     /* 54A8C0 0064A740 20FF5900 */ .word StuntPlaneCheat__6CCheatFv
     /* 54A8C4 0064A744 30FF5900 */ .word MonsterTruckCheat__6CCheatFv

@@ -96,7 +96,7 @@ glabel func_001A3210
     /* A34D4 001A3354 E005628C */  lw         $v0, 0x5E0($v1)
     /* A34D8 001A3358 13004010 */  beqz       $v0, .L001A33A8
     /* A34DC 001A335C 00000000 */   nop
-    /* A34E0 001A3360 80F8040C */  jal        func_0013E200
+    /* A34E0 001A3360 80F8040C */  jal        HasWeaponAmmoToBeUsed__7CWeaponFv
     /* A34E4 001A3364 E0056424 */   addiu     $a0, $v1, 0x5E0
     /* A34E8 001A3368 0F004010 */  beqz       $v0, .L001A33A8
     /* A34EC 001A336C 00000000 */   nop
@@ -167,7 +167,7 @@ glabel func_001A3210
     /* A35E0 001A3460 E005628C */  lw         $v0, 0x5E0($v1)
     /* A35E4 001A3464 13004010 */  beqz       $v0, .L001A34B4
     /* A35E8 001A3468 00000000 */   nop
-    /* A35EC 001A346C 80F8040C */  jal        func_0013E200
+    /* A35EC 001A346C 80F8040C */  jal        HasWeaponAmmoToBeUsed__7CWeaponFv
     /* A35F0 001A3470 E0056424 */   addiu     $a0, $v1, 0x5E0
     /* A35F4 001A3474 0F004010 */  beqz       $v0, .L001A34B4
     /* A35F8 001A3478 00000000 */   nop

@@ -56,7 +56,7 @@ glabel func_00495750
     /* 395974 004957F4 FE170200 */  dsrl32     $v0, $v0, 31
     /* 395978 004957F8 0F004010 */  beqz       $v0, .L00495838
     /* 39597C 004957FC 00000000 */   nop
-    /* 395980 00495800 887E060C */  jal        func_0019FA20
+    /* 395980 00495800 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 395984 00495804 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 395988 00495808 2D284000 */  daddu      $a1, $v0, $zero
     /* 39598C 0049580C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei

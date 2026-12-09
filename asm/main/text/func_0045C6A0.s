@@ -33,7 +33,7 @@ glabel func_0045C6A0
     /* 35C870 0045C6F0 340022A2 */  sb         $v0, 0x34($s1)
     /* 35C874 0045C6F4 3000A427 */  addiu      $a0, $sp, 0x30
   .L0045C6F8:
-    /* 35C878 0045C6F8 2CAD0F0C */  jal        func_003EB4B0
+    /* 35C878 0045C6F8 2CAD0F0C */  jal        __ct__15CEventAreaCodesFP4CPed
     /* 35C87C 0045C6FC 2D280002 */   daddu     $a1, $s0, $zero
     /* 35C880 0045C700 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 35C884 0045C704 00000000 */   nop

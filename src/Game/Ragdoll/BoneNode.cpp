@@ -320,9 +320,9 @@ void BoneNode_c::EulerToQuat(RwV3d *euler, RtQuat *quat)
     float cc, cs, sc, ss;
     float magnitude;
 
-    rx = (euler->x * PI) / 180.0f;
-    ry = (euler->y * PI) / 180.0f;
-    rz = (euler->z * PI) / 180.0f;
+    rx = (euler->x * PI) * (1.0f / 180.0f);  // multiplied on the PS2 (0x4F9870)
+    ry = (euler->y * PI) * (1.0f / 180.0f);
+    rz = (euler->z * PI) * (1.0f / 180.0f);
 
     tx = rx * 0.5f;
     ty = ry * 0.5f;
@@ -337,11 +337,11 @@ void BoneNode_c::EulerToQuat(RwV3d *euler, RtQuat *quat)
 
     cc = cx * cz;
     cs = cx * sz;
-    sc = cz * sx;
+    sc = sx * cz;  // (0x4F98D0)
     ss = sx * sz;
 
     quat->imag.x = (cy * sc) - (sy * cs);
-    quat->imag.y = (cc * sy) + (cy * ss);
+    quat->imag.y = (cy * ss) + (sy * cc);  // (0x4F98EC)
     quat->imag.z = (cy * cs) - (sy * sc);
     quat->real = (cy * cc) + (sy * ss);
 

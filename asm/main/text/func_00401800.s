@@ -51,7 +51,7 @@ glabel func_00401800
     /* 301A18 00401898 86790E0C */  jal        RpHAnimIDGetIndex
     /* 301A1C 0040189C 2D20C002 */   daddu     $a0, $s6, $zero
     /* 301A20 004018A0 2D20C002 */  daddu      $a0, $s6, $zero
-    /* 301A24 004018A4 84790E0C */  jal        func_0039E610
+    /* 301A24 004018A4 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 301A28 004018A8 80B10200 */   sll       $s6, $v0, 6
     /* 301A2C 004018AC 21185600 */  addu       $v1, $v0, $s6
     /* 301A30 004018B0 8400043C */  lui        $a0, %hi(g_fx)

@@ -692,7 +692,7 @@ glabel func_001E3460
     /* E3FD0 001E3E50 2418E300 */  and        $v1, $a3, $v1
     /* E3FD4 001E3E54 25186600 */  or         $v1, $v1, $a2
     /* E3FD8 001E3E58 340423A2 */  sb         $v1, 0x434($s1)
-    /* E3FDC 001E3E5C F09C0F0C */  jal        func_003E73C0
+    /* E3FDC 001E3E5C F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* E3FE0 001E3E60 9000A2AF */   sw        $v0, 0x90($sp)
     /* E3FE4 001E3E64 04000010 */  b          .L001E3E78
     /* E3FE8 001E3E68 2D100002 */   daddu     $v0, $s0, $zero

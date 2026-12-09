@@ -46,17 +46,17 @@ glabel CheckPoolsEmpty__6CPoolsFv
     /* 166450 002662D0 F498090C */  jal        func_002663D0
     /* 166454 002662D4 2D204002 */   daddu     $a0, $s2, $zero
     /* 166458 002662D8 2DA04000 */  daddu      $s4, $v0, $zero
-    /* 16645C 002662DC DC98090C */  jal        func_00266370
+    /* 16645C 002662DC DC98090C */  jal        GetPosition__10CPlaceableFv
     /* 166460 002662E0 2D204002 */   daddu     $a0, $s2, $zero
     /* 166464 002662E4 8CC4140C */  jal        func_00531230
     /* 166468 002662E8 00004CC4 */   lwc1      $f12, 0x0($v0)
     /* 16646C 002662EC 2D984000 */  daddu      $s3, $v0, $zero
-    /* 166470 002662F0 DC98090C */  jal        func_00266370
+    /* 166470 002662F0 DC98090C */  jal        GetPosition__10CPlaceableFv
     /* 166474 002662F4 2D204002 */   daddu     $a0, $s2, $zero
     /* 166478 002662F8 8CC4140C */  jal        func_00531230
     /* 16647C 002662FC 04004CC4 */   lwc1      $f12, 0x4($v0)
     /* 166480 00266300 2D204002 */  daddu      $a0, $s2, $zero
-    /* 166484 00266304 DC98090C */  jal        func_00266370
+    /* 166484 00266304 DC98090C */  jal        GetPosition__10CPlaceableFv
     /* 166488 00266308 2D904000 */   daddu     $s2, $v0, $zero
     /* 16648C 0026630C 8CC4140C */  jal        func_00531230
     /* 166490 00266310 08004CC4 */   lwc1      $f12, 0x8($v0)

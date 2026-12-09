@@ -903,7 +903,7 @@ glabel func_001604E0
     /* 61350 001611D0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 61354 001611D4 2D300000 */   daddu     $a2, $zero, $zero
     /* 61358 001611D8 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 6135C 001611DC ECA60F0C */  jal        func_003E9BB0
+    /* 6135C 001611DC ECA60F0C */  jal        __dt__19CEventVehicleOnFireFv
     /* 61360 001611E0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 61364 001611E4 00000000 */  nop
   .L001611E8:

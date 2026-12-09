@@ -18,10 +18,10 @@ glabel Render__10C3dMarkersFv
     /* 1F76E4 002F7564 9446040C */  jal        ActivateDirectional__Fv
     /* 1F76E8 002F7568 080F80AF */   sw        $zero, %gp_rel(NumActiveMarkers__10C3dMarkers)($gp)
     /* 1F76EC 002F756C 8200043C */  lui        $a0, %hi(D_0081B050)
-    /* 1F76F0 002F7570 9C46040C */  jal        func_00111A70
+    /* 1F76F0 002F7570 9C46040C */  jal        SetAmbientColours__FP10RwRGBAReal
     /* 1F76F4 002F7574 50B08424 */   addiu     $a0, $a0, %lo(D_0081B050)
     /* 1F76F8 002F7578 8200043C */  lui        $a0, %hi(D_0081B060)
-    /* 1F76FC 002F757C A046040C */  jal        func_00111A80
+    /* 1F76FC 002F757C A046040C */  jal        SetDirectionalColours__FP10RwRGBAReal
     /* 1F7700 002F7580 60B08424 */   addiu     $a0, $a0, %lo(D_0081B060)
     /* 1F7704 002F7584 3CC90B0C */  jal        User3dMarkersDraw__10C3dMarkersFv
     /* 1F7708 002F7588 00000000 */   nop

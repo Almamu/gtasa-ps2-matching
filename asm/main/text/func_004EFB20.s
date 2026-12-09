@@ -181,7 +181,7 @@ glabel ControlSubTask__27CTaskComplexSmartFleeEntityFP4CPed
     /* 3EFF10 004EFD90 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3EFF14 004EFD94 2D300000 */   daddu     $a2, $zero, $zero
     /* 3EFF18 004EFD98 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 3EFF1C 004EFD9C C0AC0F0C */  jal        func_003EB300
+    /* 3EFF1C 004EFD9C C0AC0F0C */  jal        __dt__21CEventSeenPanickedPedFv
     /* 3EFF20 004EFDA0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3EFF24 004EFDA4 00000000 */  nop
   .L004EFDA8:

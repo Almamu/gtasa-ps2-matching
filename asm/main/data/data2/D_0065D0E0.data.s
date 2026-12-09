@@ -10,7 +10,7 @@ dlabel __vt__13FxInfoFloat_c
     /* 55D260 0065D0E0 00000000 */ .word 0x00000000
     /* 55D264 0065D0E4 00000000 */ .word 0x00000000
     /* 55D268 0065D0E8 40263D00 */ .word func_003D2640
-    /* 55D26C 0065D0EC D00F3D00 */ .word func_003D0FD0
+    /* 55D26C 0065D0EC D00F3D00 */ .word Load__13FxInfoFloat_cFii
     /* 55D270 0065D0F0 F00F3D00 */ .word GetValue__13FxInfoFloat_cFffffUcPv
     /* 55D274 0065D0F4 00000000 */ .word 0x00000000
     /* 55D278 0065D0F8 00000000 */ .word 0x00000000

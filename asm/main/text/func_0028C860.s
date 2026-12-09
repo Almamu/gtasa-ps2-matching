@@ -53,9 +53,9 @@ glabel CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
     /* 18CA7C 0028C8FC EAD20C0C */  jal        func_00334BA8
     /* 18CA80 0028C900 10004524 */   addiu     $a1, $v0, 0x10
     /* 18CA84 0028C904 2C00E28E */  lw         $v0, 0x2C($s7)
-    /* 18CA88 0028C908 6000113C */  lui        $s1, %hi(D_005FBBA0)
+    /* 18CA88 0028C908 6000113C */  lui        $s1, %hi(m_pColNodeInfos__13CPedModelInfo)
     /* 18CA8C 0028C90C 2D900000 */  daddu      $s2, $zero, $zero
-    /* 18CA90 0028C910 A0BB3126 */  addiu      $s1, $s1, %lo(D_005FBBA0)
+    /* 18CA90 0028C910 A0BB3126 */  addiu      $s1, $s1, %lo(m_pColNodeInfos__13CPedModelInfo)
     /* 18CA94 0028C914 E400BE27 */  addiu      $fp, $sp, 0xE4
     /* 18CA98 0028C918 0800558C */  lw         $s5, 0x8($v0)
     /* 18CA9C 0028C91C 00000000 */  nop
@@ -103,7 +103,7 @@ glabel CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
     /* 18CB40 0028C9C0 86790E0C */  jal        RpHAnimIDGetIndex
     /* 18CB44 0028C9C4 2D20C002 */   daddu     $a0, $s6, $zero
     /* 18CB48 0028C9C8 80810200 */  sll        $s0, $v0, 6
-    /* 18CB4C 0028C9CC 84790E0C */  jal        func_0039E610
+    /* 18CB4C 0028C9CC 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 18CB50 0028C9D0 2D20C002 */   daddu     $a0, $s6, $zero
     /* 18CB54 0028C9D4 21285000 */  addu       $a1, $v0, $s0
     /* 18CB58 0028C9D8 2D206002 */  daddu      $a0, $s3, $zero

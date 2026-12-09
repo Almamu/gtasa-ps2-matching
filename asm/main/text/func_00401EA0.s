@@ -253,7 +253,7 @@ glabel func_00401EA0
     /* 3023B0 00402230 80180300 */  sll        $v1, $v1, 2
     /* 3023B4 00402234 21104300 */  addu       $v0, $v0, $v1
     /* 3023B8 00402238 0000448C */  lw         $a0, 0x0($v0)
-    /* 3023BC 0040223C 88330A0C */  jal        func_0028CE20
+    /* 3023BC 0040223C 88330A0C */  jal        AnimatePedColModelSkinnedWorld__13CPedModelInfoFP7RpClump
     /* 3023C0 00402240 2D880000 */   daddu     $s1, $zero, $zero
     /* 3023C4 00402244 71000010 */  b          .L0040240C
     /* 3023C8 00402248 2C00578C */   lw        $s7, 0x2C($v0)

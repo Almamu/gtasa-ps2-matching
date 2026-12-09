@@ -78,12 +78,12 @@ glabel func_001F9DD0
     /* FA044 001F9EC4 204E1026 */  addiu      $s0, $s0, %lo(D_006F4E20)
   .L001F9EC8:
     /* FA048 001F9EC8 0000058E */  lw         $a1, 0x0($s0)
-    /* FA04C 001F9ECC DCFE070C */  jal        func_001FFB70
+    /* FA04C 001F9ECC DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* FA050 001F9ED0 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* FA054 001F9ED4 32004010 */  beqz       $v0, .L001F9FA0
     /* FA058 001F9ED8 00000000 */   nop
     /* FA05C 001F9EDC 0000058E */  lw         $a1, 0x0($s0)
-    /* FA060 001F9EE0 DCFE070C */  jal        func_001FFB70
+    /* FA060 001F9EE0 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* FA064 001F9EE4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* FA068 001F9EE8 CC05448C */  lw         $a0, 0x5CC($v0)
     /* FA06C 001F9EEC 04008014 */  bnez       $a0, .L001F9F00
@@ -149,12 +149,12 @@ glabel func_001F9DD0
     /* FA138 001F9FB8 0600422A */  slti       $v0, $s2, 0x6
     /* FA13C 001F9FBC C2FF4014 */  bnez       $v0, .L001F9EC8
     /* FA140 001F9FC0 08001026 */   addiu     $s0, $s0, 0x8
-    /* FA144 001F9FC4 6F00043C */  lui        $a0, %hi(D_006F4E50)
+    /* FA144 001F9FC4 6F00043C */  lui        $a0, %hi(StuckCars__11CTheScripts)
     /* FA148 001F9FC8 BCD9070C */  jal        func_001F66F0
-    /* FA14C 001F9FCC 504E8424 */   addiu     $a0, $a0, %lo(D_006F4E50)
-    /* FA150 001F9FD0 6F00043C */  lui        $a0, %hi(D_006F4BC0)
+    /* FA14C 001F9FCC 504E8424 */   addiu     $a0, $a0, %lo(StuckCars__11CTheScripts)
+    /* FA150 001F9FD0 6F00043C */  lui        $a0, %hi(MissionCleanUp__11CTheScripts)
     /* FA154 001F9FD4 74D4070C */  jal        func_001F51D0
-    /* FA158 001F9FD8 C04B8424 */   addiu     $a0, $a0, %lo(D_006F4BC0)
+    /* FA158 001F9FD8 C04B8424 */   addiu     $a0, $a0, %lo(MissionCleanUp__11CTheScripts)
     /* FA15C 001F9FDC F45A0C0C */  jal        DrawScriptSpheres__11CTheScriptsFv
     /* FA160 001F9FE0 00000000 */   nop
     /* FA164 001F9FE4 D467120C */  jal        func_00499F50

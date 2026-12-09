@@ -1,3 +1,8 @@
+// The PS2 compiled cheat.cpp for size but for speed around ResetCheats, whose loop has -O4,p's nop (0x59D354), and
+// without inlining but for ResetCheats: its cheats call the file's own copies of the headers' inline functions
+// (GetPlayerData at 0x59F390, after BeachPartyCheat), and read m_nPedState directly (FatCheat, 0x59EFB0)
+#pragma optimize_for_size on
+#pragma dont_inline on
 #include "cheat.h"
 // Placeable.h here, ahead of the rest: the original's layout places it. Its copy CSimpleTransform::SetHeading (4383a0)
 // is the original's first header copy, right after ActivateCheat, and with its bodies parsed this early
@@ -266,6 +271,7 @@ void CCheat::DoCheats()
 
 // The rest of the PS2's cheat.cpp is compiled for size (-O4), ResetCheats for speed: its loop is unrolled by 8 (0x59D340)
 #pragma optimize_for_size off
+#pragma dont_inline off
 void CCheat::ResetCheats()
 {
     for (int32 i = 0; i < NUM_CHEATS; i++)
@@ -279,7 +285,8 @@ void CCheat::ResetCheats()
     m_CheatString[0] = 0;
     m_bHasPlayerCheated = false;
 }
-#pragma optimize_for_size reset
+#pragma dont_inline on
+#pragma optimize_for_size on
 
 void CCheat::AddToCheatString(char NewChar)
 {
@@ -817,7 +824,7 @@ void CCheat::FatCheat()
 {
     // the fat stat
     CStats::SetStatValue(FAT, CHEAT_STAT_MAX);
-    if (FindPlayerPed()->GetPedState() != PED_DRIVING)
+    if (FindPlayerPed()->m_nPedState != PED_DRIVING)
     {
         CClothes::RebuildPlayer(FindPlayerPed());
     }
@@ -827,7 +834,7 @@ void CCheat::MuscleCheat()
 {
     // the muscle stat
     CStats::SetStatValue(BODY_MUSCLE, CHEAT_STAT_MAX);
-    if (FindPlayerPed()->GetPedState() != PED_DRIVING)
+    if (FindPlayerPed()->m_nPedState != PED_DRIVING)
     {
         CClothes::RebuildPlayer(FindPlayerPed());
     }
@@ -838,7 +845,7 @@ void CCheat::SkinnyCheat()
     CStats::SetStatValue(FAT, 0.0f);
     CStats::SetStatValue(BODY_MUSCLE, 0.0f);
 
-    if (FindPlayerPed()->GetPedState() != PED_DRIVING)
+    if (FindPlayerPed()->m_nPedState != PED_DRIVING)
     {
         CClothes::RebuildPlayer(FindPlayerPed());
     }
@@ -889,7 +896,7 @@ void CCheat::BeachPartyCheat()
         FindPlayerPed()->GetPlayerData()->m_pClothes->SetTextureAndModel("flipflop", "flipflop", CLOTHES_TEX_SHOES);
         FindPlayerPed()->GetPlayerData()->m_pClothes->SetTextureAndModel("glasses04dark", "glasses04", CLOTHES_TEX_GLASSES);
 
-        if (FindPlayerPed()->GetPedState() != PED_DRIVING)
+        if (FindPlayerPed()->m_nPedState != PED_DRIVING)
         {
             CClothes::RebuildPlayer(FindPlayerPed());
         }
@@ -965,7 +972,7 @@ void CCheat::LoveConquersAllCheat()
 
         FindPlayerPed()->GetPlayerData()->m_pClothes->SetTextureAndModel("gimpleg", "gimpleg", CLOTHES_TEX_EXTRA1);
 
-        if (FindPlayerPed()->GetPedState() != PED_DRIVING)
+        if (FindPlayerPed()->m_nPedState != PED_DRIVING)
         {
             CClothes::RebuildPlayer(FindPlayerPed());
         }
@@ -1094,7 +1101,7 @@ void CCheat::FunhouseCheat()
         FindPlayerPed()->GetPlayerData()->m_pClothes->SetTextureAndModel("groucho", "grouchos", CLOTHES_TEX_GLASSES);
         FindPlayerPed()->GetPlayerData()->m_pClothes->SetTextureAndModel("hairpink", "head", CLOTHES_TEX_HEAD);
 
-        if (FindPlayerPed()->GetPedState() != PED_DRIVING)
+        if (FindPlayerPed()->m_nPedState != PED_DRIVING)
         {
             CClothes::RebuildPlayer(FindPlayerPed());
         }
@@ -1154,7 +1161,7 @@ void CCheat::CountrysideInvasionCheat()
         FindPlayerPed()->GetPlayerData()->m_pClothes->SetTextureAndModel("captruck", "captruck", CLOTHES_TEX_HAT);
         FindPlayerPed()->GetPlayerData()->m_pClothes->SetTextureAndModel("countrytr", "countrytr", CLOTHES_TEX_EXTRA1);
 
-        if (FindPlayerPed()->GetPedState() != PED_DRIVING)
+        if (FindPlayerPed()->m_nPedState != PED_DRIVING)
         {
             CClothes::RebuildPlayer(FindPlayerPed());
         }

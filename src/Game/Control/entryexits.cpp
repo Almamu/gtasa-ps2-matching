@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default
 // the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
 #pragma auto_inline on
 #include <new>
@@ -1028,14 +1029,16 @@ void CEntryExit::RequestAmbientPeds()
 
 void CEntryExit::GenerateAmbientPeds(const CVector &spawn)
 {
-    CPopulation::bInPoliceStation = false;
+    // the PS2 clears bInPoliceStation in each branch (0x4BD7C0, 0x4BD804)
     if (CGame::currArea == AREA_MAIN_MAP)
     {
         CPopulation::NumberOfPedsInUseInterior = 0;
+        CPopulation::bInPoliceStation = false;
         CPopulation::CreateWaitingCoppers(spawn, DEGTORAD(ms_spawnPoint->spawnrot));
     }
     else
     {
+        CPopulation::bInPoliceStation = false;
         if (!stricmp("POLICE1", cTitle) || !stricmp("POLICE2", cTitle) || !stricmp("POLICE3", cTitle) ||
             !stricmp("POLICE4", cTitle))
             CPopulation::bInPoliceStation = true;
@@ -1100,13 +1103,14 @@ void CEntryExit::GetPositionRelativeToOutsideWorld(CVector &posn)
 // real name unknown: named from its use in CEntryExit::FindValidTeleportPoint (was UNK_MACRO_43EAF0)
 #define EIGHTH_TURN_ANGLE(i) (((i) * PI * 2.0f) / 8.0f)
 
+// the PS2 branches to the true case on a clear line of sight (0x4BDD7C)
 bool IsTeleportPointValid(const CVector &initPosn, const CVector &posn)
 {
-    if (!CWorld::TestSphereAgainstWorld(posn, ENTRYEXIT_TELEPORT_TEST_RADIUS, NULL, true, true, true, true, true,
-                                        false) &&
-        CWorld::GetIsLineOfSightClear(initPosn, posn, true, true, false, true, true, false, false))
-        return true;
-    return false;
+    if (CWorld::TestSphereAgainstWorld(posn, ENTRYEXIT_TELEPORT_TEST_RADIUS, NULL, true, true, true, true, true,
+                                       false) ||
+        !CWorld::GetIsLineOfSightClear(initPosn, posn, true, true, false, true, true, false, false))
+        return false;
+    return true;
 }
 
 void CEntryExit::FindValidTeleportPoint(CVector &posn)
@@ -1209,8 +1213,9 @@ void CEntryExit::WarpGangWithPlayer(CPed *pPed)
                 float fDesiredHeading = CGeneral::GetRadianAngleBetweenPoints(vDir.x, vDir.y, 0.0f, 0.0f);
                 fDesiredHeading = CGeneral::LimitRadianAngle(fDesiredHeading);
 
-                pMember->Teleport(posn, false);
+                // the PS2 flushes the tasks before the teleport (0x4BDF0C)
                 pMember->GetPedIntelligence()->FlushImmediately(false);
+                pMember->Teleport(posn, false);
                 pMember->m_fCurrentHeading = fDesiredHeading;
                 pMember->m_fDesiredHeading = fDesiredHeading;
                 pMember->SetHeading(fDesiredHeading);

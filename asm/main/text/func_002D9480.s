@@ -52,7 +52,7 @@ glabel func_002D9480
     /* 1D9690 002D9510 1C002292 */  lbu        $v0, 0x1C($s1)
     /* 1D9694 002D9514 28004010 */  beqz       $v0, .L002D95B8
     /* 1D9698 002D9518 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1D969C 002D951C E4700B0C */  jal        func_002DC390
+    /* 1D969C 002D951C E4700B0C */  jal        IsPickUpCloseEnoughForObjects__7CPickupFv
     /* 1D96A0 002D9520 00000000 */   nop
     /* 1D96A4 002D9524 18004010 */  beqz       $v0, .L002D9588
     /* 1D96A8 002D9528 00000000 */   nop
@@ -70,7 +70,7 @@ glabel func_002D9480
     /* 1D96D8 002D9558 17004014 */  bnez       $v0, .L002D95B8
     /* 1D96DC 002D955C 2D202002 */   daddu     $a0, $s1, $zero
     /* 1D96E0 002D9560 04002526 */  addiu      $a1, $s1, 0x4
-    /* 1D96E4 002D9564 8C7E0B0C */  jal        func_002DFA30
+    /* 1D96E4 002D9564 8C7E0B0C */  jal        GiveUsAPickUpObject__7CPickupFPP7CObjecti
     /* 1D96E8 002D9568 FFFF0624 */   addiu     $a2, $zero, -0x1
     /* 1D96EC 002D956C 0400248E */  lw         $a0, 0x4($s1)
     /* 1D96F0 002D9570 11008010 */  beqz       $a0, .L002D95B8

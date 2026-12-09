@@ -543,7 +543,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B29C 0014B11C 00000000 */  nop
   .L0014B120:
     /* 4B2A0 0014B120 04004DC4 */  lwc1       $f13, 0x4($v0)
-    /* 4B2A4 0014B124 D489070C */  jal        func_001E2750
+    /* 4B2A4 0014B124 D489070C */  jal        MapCouldMoveInThisArea__8CCarCtrlFff
     /* 4B2A8 0014B128 00006CC4 */   lwc1      $f12, 0x0($v1)
     /* 4B2AC 0014B12C 20004014 */  bnez       $v0, .L0014B1B0
     /* 4B2B0 0014B130 00000000 */   nop
@@ -2527,7 +2527,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4CF40 0014CDC0 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 4CF44 0014CDC4 04006014 */  bnez       $v1, .L0014CDD8
     /* 4CF48 0014CDC8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4CF4C 0014CDCC 841C070C */  jal        func_001C7210
+    /* 4CF4C 0014CDCC 841C070C */  jal        ScanForPedDanger__8CCarCtrlFP8CVehicle
     /* 4CF50 0014CDD0 00000000 */   nop
     /* 4CF54 0014CDD4 00000000 */  nop
   .L0014CDD8:

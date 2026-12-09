@@ -117,7 +117,7 @@ glabel StartOrRequestNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityScUc
     /* 3D0628 004D04A8 2D208002 */   daddu     $a0, $s4, $zero
     /* 3D062C 004D04AC 2D286002 */  daddu      $a1, $s3, $zero
     /* 3D0630 004D04B0 2D304002 */  daddu      $a2, $s2, $zero
-    /* 3D0634 004D04B4 5C41130C */  jal        func_004D0570
+    /* 3D0634 004D04B4 5C41130C */  jal        StartNewStreamedScriptBrain__17CScriptsForBrainsFUcP7CEntityUc
     /* 3D0638 004D04B8 2D380000 */   daddu     $a3, $zero, $zero
     /* 3D063C 004D04BC 22000010 */  b          .L004D0548
     /* 3D0640 004D04C0 00000000 */   nop

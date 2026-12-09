@@ -542,12 +542,12 @@ glabel func_0043DB60
     /* 33E478 0043E2F8 182E0C0C */  jal        CleanUpThisVehicle__11CTheScriptsFP8CVehicle
     /* 33E47C 0043E2FC 1800248E */   lw        $a0, 0x18($s1)
     /* 33E480 0043E300 1800258E */  lw         $a1, 0x18($s1)
-    /* 33E484 0043E304 C8FB050C */  jal        func_0017EF20
+    /* 33E484 0043E304 C8FB050C */  jal        GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle
     /* 33E488 0043E308 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* 33E48C 0043E30C 6F00043C */  lui        $a0, %hi(D_006F4BC0)
+    /* 33E48C 0043E30C 6F00043C */  lui        $a0, %hi(MissionCleanUp__11CTheScripts)
     /* 33E490 0043E310 2D284000 */  daddu      $a1, $v0, $zero
-    /* 33E494 0043E314 C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
-    /* 33E498 0043E318 60D5070C */  jal        func_001F5580
+    /* 33E494 0043E314 C04B8424 */  addiu      $a0, $a0, %lo(MissionCleanUp__11CTheScripts)
+    /* 33E498 0043E318 60D5070C */  jal        RemoveEntityFromList__15CMissionCleanupFiUc
     /* 33E49C 0043E31C 01000624 */   addiu     $a2, $zero, 0x1
     /* 33E4A0 0043E320 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 33E4A4 0043E324 FFFF0524 */  addiu      $a1, $zero, -0x1

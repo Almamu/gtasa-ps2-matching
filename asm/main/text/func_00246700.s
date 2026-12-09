@@ -340,7 +340,7 @@ glabel func_00246700
     /* 146D58 00246BD8 00000000 */   nop
     /* 146D5C 00246BDC 00000000 */  nop
   .L00246BE0:
-    /* 146D60 00246BE0 D074160C */  jal        func_0059D340
+    /* 146D60 00246BE0 D074160C */  jal        ResetCheats__6CCheatFv
     /* 146D64 00246BE4 00000000 */   nop
     /* 146D68 00246BE8 B423090C */  jal        func_00248ED0
     /* 146D6C 00246BEC 00000000 */   nop

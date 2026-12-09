@@ -9,7 +9,7 @@ nonmatching __vt__29CTaskComplexOpenPassengerDoor
 dlabel __vt__29CTaskComplexOpenPassengerDoor
     /* 560410 00660290 00000000 */ .word 0x00000000
     /* 560414 00660294 00000000 */ .word 0x00000000
-    /* 560418 00660298 90A04200 */ .word func_0042A090
+    /* 560418 00660298 90A04200 */ .word __dt__29CTaskComplexOpenPassengerDoorFv
     /* 56041C 0066029C 703D4300 */ .word Clone__29CTaskComplexOpenPassengerDoorCFv
     /* 560420 006602A0 70B02B00 */ .word func_002BB070
     /* 560424 006602A4 80B02B00 */ .word func_002BB080

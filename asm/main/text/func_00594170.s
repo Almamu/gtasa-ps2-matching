@@ -83,7 +83,7 @@ glabel Service__23CAEAmbienceTrackManagerFi
     /* 4943F0 00594270 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 4943F4 00594274 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 4943F8 00594278 FFFF0624 */  addiu      $a2, $zero, -0x1
-    /* 4943FC 0059427C 7C61150C */  jal        func_005585F0
+    /* 4943FC 0059427C 7C61150C */  jal        PlayTrack__16CAEAudioHardwareFUiiUic
     /* 494400 00594280 2D384000 */   daddu     $a3, $v0, $zero
     /* 494404 00594284 01000324 */  addiu      $v1, $zero, 0x1
     /* 494408 00594288 57000010 */  b          .L005943E8
@@ -113,7 +113,7 @@ glabel Service__23CAEAmbienceTrackManagerFi
     /* 494458 005942D8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 49445C 005942DC FFFF0632 */  andi       $a2, $s0, 0xFFFF
     /* 494460 005942E0 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 494464 005942E4 EC60150C */  jal        func_005583B0
+    /* 494464 005942E4 EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 494468 005942E8 2D380000 */   daddu     $a3, $zero, $zero
     /* 49446C 005942EC 01001026 */  addiu      $s0, $s0, 0x1
     /* 494470 005942F0 0200032A */  slti       $v1, $s0, 0x2
@@ -147,7 +147,7 @@ glabel Service__23CAEAmbienceTrackManagerFi
     /* 4944D0 00594350 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 4944D4 00594354 FFFF0632 */  andi       $a2, $s0, 0xFFFF
     /* 4944D8 00594358 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 4944DC 0059435C EC60150C */  jal        func_005583B0
+    /* 4944DC 0059435C EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 4944E0 00594360 2D380000 */   daddu     $a3, $zero, $zero
     /* 4944E4 00594364 01001026 */  addiu      $s0, $s0, 0x1
     /* 4944E8 00594368 0200032A */  slti       $v1, $s0, 0x2
@@ -163,7 +163,7 @@ glabel Service__23CAEAmbienceTrackManagerFi
     /* 494508 00594388 04002586 */  lh         $a1, 0x4($s1)
     /* 49450C 0059438C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 494510 00594390 FFFF0632 */  andi       $a2, $s0, 0xFFFF
-    /* 494514 00594394 D060150C */  jal        func_00558340
+    /* 494514 00594394 D060150C */  jal        StopSound__16CAEAudioHardwareFsUs
     /* 494518 00594398 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 49451C 0059439C 01001026 */  addiu      $s0, $s0, 0x1
     /* 494520 005943A0 0200032A */  slti       $v1, $s0, 0x2
@@ -174,7 +174,7 @@ glabel Service__23CAEAmbienceTrackManagerFi
     /* 494534 005943B4 080023AE */   sw        $v1, 0x8($s1)
   jlabel .L005943B8
     /* 494538 005943B8 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 49453C 005943BC 9061150C */  jal        func_00558640
+    /* 49453C 005943BC 9061150C */  jal        StopTrack__16CAEAudioHardwareFv
     /* 494540 005943C0 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 494544 005943C4 07000324 */  addiu      $v1, $zero, 0x7
     /* 494548 005943C8 07000010 */  b          .L005943E8

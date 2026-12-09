@@ -1186,7 +1186,7 @@ glabel func_001D2210
     /* D3488 001D3308 95000010 */  b          .L001D3560
     /* D348C 001D330C 00000000 */   nop
   jlabel .L001D3310
-    /* D3490 001D3310 0C75070C */  jal        func_001DD430
+    /* D3490 001D3310 0C75070C */  jal        SteerAIPlaneToCrashAndBurn__8CCarCtrlFP11CAutomobile
     /* D3494 001D3314 00000000 */   nop
     /* D3498 001D3318 91000010 */  b          .L001D3560
     /* D349C 001D331C 00000000 */   nop

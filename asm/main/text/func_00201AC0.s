@@ -877,7 +877,7 @@ glabel func_00201AC0
     /* 1028DC 0020275C 2D200000 */   daddu     $a0, $zero, $zero
     /* 1028E0 00202760 D823090C */  jal        GetPad__4CPadFi
     /* 1028E4 00202764 00000000 */   nop
-    /* 1028E8 00202768 7C25090C */  jal        func_002495F0
+    /* 1028E8 00202768 7C25090C */  jal        GetLookBehindForPed__4CPadFv
     /* 1028EC 0020276C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1028F0 00202770 0A004010 */  beqz       $v0, .L0020279C
     /* 1028F4 00202774 00000000 */   nop
@@ -1212,12 +1212,12 @@ glabel func_00201AC0
     /* 102D9C 00202C1C 30000010 */  b          .L00202CE0
     /* 102DA0 00202C20 00000000 */   nop
   .L00202C24:
-    /* 102DA4 00202C24 3CAE080C */  jal        func_0022B8F0
+    /* 102DA4 00202C24 3CAE080C */  jal        Process_DW_DogFightCam__4CCamFb
     /* 102DA8 00202C28 2D280000 */   daddu     $a1, $zero, $zero
     /* 102DAC 00202C2C 2C000010 */  b          .L00202CE0
     /* 102DB0 00202C30 00000000 */   nop
   .L00202C34:
-    /* 102DB4 00202C34 40AE080C */  jal        func_0022B900
+    /* 102DB4 00202C34 40AE080C */  jal        Process_DW_FishCam__4CCamFb
     /* 102DB8 00202C38 2D280000 */   daddu     $a1, $zero, $zero
     /* 102DBC 00202C3C 28000010 */  b          .L00202CE0
     /* 102DC0 00202C40 00000000 */   nop

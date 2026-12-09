@@ -33,7 +33,7 @@ glabel func_001F51D0
     /* F539C 001F521C 00000000 */  nop
   jlabel .L001F5220
     /* F53A0 001F5220 0400258E */  lw         $a1, 0x4($s1)
-    /* F53A4 001F5224 DCFE070C */  jal        func_001FFB70
+    /* F53A4 001F5224 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* F53A8 001F5228 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* F53AC 001F522C 2D804000 */  daddu      $s0, $v0, $zero
     /* F53B0 001F5230 AF000012 */  beqz       $s0, .L001F54F0
@@ -117,7 +117,7 @@ glabel func_001F51D0
     /* F54C4 001F5344 00000000 */   nop
   jlabel .L001F5348
     /* F54C8 001F5348 0400258E */  lw         $a1, 0x4($s1)
-    /* F54CC 001F534C ECFE070C */  jal        func_001FFBB0
+    /* F54CC 001F534C ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* F54D0 001F5350 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* F54D4 001F5354 2D804000 */  daddu      $s0, $v0, $zero
     /* F54D8 001F5358 65000012 */  beqz       $s0, .L001F54F0
@@ -177,7 +177,7 @@ glabel func_001F51D0
     /* F559C 001F541C 00000000 */   nop
   jlabel .L001F5420
     /* F55A0 001F5420 0400258E */  lw         $a1, 0x4($s1)
-    /* F55A4 001F5424 CCFE070C */  jal        func_001FFB30
+    /* F55A4 001F5424 CCFE070C */  jal        GetAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
     /* F55A8 001F5428 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* F55AC 001F542C 2D804000 */  daddu      $s0, $v0, $zero
     /* F55B0 001F5430 2F000012 */  beqz       $s0, .L001F54F0

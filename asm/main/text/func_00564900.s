@@ -19,11 +19,11 @@ glabel Service__20CAERadioTrackManagerFi
     /* 464A98 00564918 98D782AF */  sw         $v0, %gp_rel(D_00668988)($gp)
     /* 464A9C 0056491C D80085AC */  sw         $a1, 0xD8($a0)
     /* 464AA0 00564920 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 464AA4 00564924 185F150C */  jal        func_00557C60
+    /* 464AA4 00564924 185F150C */  jal        GetTrackLengthMs__16CAEAudioHardwareFv
     /* 464AA8 00564928 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 464AAC 0056492C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 464AB0 00564930 DC0002AE */  sw         $v0, 0xDC($s0)
-    /* 464AB4 00564934 745F150C */  jal        func_00557DD0
+    /* 464AB4 00564934 745F150C */  jal        GetPlayingTrackID__16CAEAudioHardwareFv
     /* 464AB8 00564938 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 464ABC 0056493C D00002AE */  sw         $v0, 0xD0($s0)
     /* 464AC0 00564940 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
@@ -101,7 +101,7 @@ glabel Service__20CAERadioTrackManagerFi
     /* 464BC0 00564A40 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 464BC4 00564A44 C000068E */  lw         $a2, 0xC0($s0)
     /* 464BC8 00564A48 E0000892 */  lbu        $t0, 0xE0($s0)
-    /* 464BCC 00564A4C 7C61150C */  jal        func_005585F0
+    /* 464BCC 00564A4C 7C61150C */  jal        PlayTrack__16CAEAudioHardwareFUiiUic
     /* 464BD0 00564A50 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 464BD4 00564A54 01000324 */  addiu      $v1, $zero, 0x1
     /* 464BD8 00564A58 B5000010 */  b          .L00564D30
@@ -262,7 +262,7 @@ glabel Service__20CAERadioTrackManagerFi
     /* 464E04 00564C84 00608244 */  mtc1       $v0, $f12
     /* 464E08 00564C88 FFFF2632 */  andi       $a2, $s1, 0xFFFF
     /* 464E0C 00564C8C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 464E10 00564C90 EC60150C */  jal        func_005583B0
+    /* 464E10 00564C90 EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 464E14 00564C94 2D380000 */   daddu     $a3, $zero, $zero
     /* 464E18 00564C98 01003126 */  addiu      $s1, $s1, 0x1
     /* 464E1C 00564C9C 0400232A */  slti       $v1, $s1, 0x4
@@ -277,7 +277,7 @@ glabel Service__20CAERadioTrackManagerFi
     /* 464E38 00564CB8 60000586 */  lh         $a1, 0x60($s0)
     /* 464E3C 00564CBC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 464E40 00564CC0 FFFF2632 */  andi       $a2, $s1, 0xFFFF
-    /* 464E44 00564CC4 D060150C */  jal        func_00558340
+    /* 464E44 00564CC4 D060150C */  jal        StopSound__16CAEAudioHardwareFsUs
     /* 464E48 00564CC8 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 464E4C 00564CCC 60000586 */  lh         $a1, 0x60($s0)
     /* 464E50 00564CD0 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -294,7 +294,7 @@ glabel Service__20CAERadioTrackManagerFi
     /* 464E7C 00564CFC 640003AE */   sw        $v1, 0x64($s0)
   jlabel .L00564D00
     /* 464E80 00564D00 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 464E84 00564D04 9061150C */  jal        func_00558640
+    /* 464E84 00564D04 9061150C */  jal        StopTrack__16CAEAudioHardwareFv
     /* 464E88 00564D08 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 464E8C 00564D0C 06000324 */  addiu      $v1, $zero, 0x6
     /* 464E90 00564D10 07000010 */  b          .L00564D30

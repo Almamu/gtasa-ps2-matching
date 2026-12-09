@@ -38,7 +38,7 @@ glabel SetRadarMarkerState__6CRadarFiUc
     /* 16D210 0026D090 04204224 */  addiu      $v0, $v0, %lo(D_00702004)
     /* 16D214 0026D094 21104500 */  addu       $v0, $v0, $a1
     /* 16D218 0026D098 0000458C */  lw         $a1, 0x0($v0)
-    /* 16D21C 0026D09C DCFE070C */  jal        func_001FFB70
+    /* 16D21C 0026D09C DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 16D220 0026D0A0 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 16D224 0026D0A4 0F000010 */  b          .L0026D0E4
     /* 16D228 0026D0A8 00000000 */   nop
@@ -47,7 +47,7 @@ glabel SetRadarMarkerState__6CRadarFiUc
     /* 16D230 0026D0B0 04204224 */  addiu      $v0, $v0, %lo(D_00702004)
     /* 16D234 0026D0B4 21104500 */  addu       $v0, $v0, $a1
     /* 16D238 0026D0B8 0000458C */  lw         $a1, 0x0($v0)
-    /* 16D23C 0026D0BC ECFE070C */  jal        func_001FFBB0
+    /* 16D23C 0026D0BC ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 16D240 0026D0C0 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 16D244 0026D0C4 07000010 */  b          .L0026D0E4
     /* 16D248 0026D0C8 00000000 */   nop
@@ -56,7 +56,7 @@ glabel SetRadarMarkerState__6CRadarFiUc
     /* 16D250 0026D0D0 04204224 */  addiu      $v0, $v0, %lo(D_00702004)
     /* 16D254 0026D0D4 21104500 */  addu       $v0, $v0, $a1
     /* 16D258 0026D0D8 0000458C */  lw         $a1, 0x0($v0)
-    /* 16D25C 0026D0DC CCFE070C */  jal        func_001FFB30
+    /* 16D25C 0026D0DC CCFE070C */  jal        GetAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
     /* 16D260 0026D0E0 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
   .L0026D0E4:
     /* 16D264 0026D0E4 0000BFDF */  ld         $ra, 0x0($sp)

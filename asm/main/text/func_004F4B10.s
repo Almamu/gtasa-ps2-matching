@@ -11,9 +11,9 @@ nonmatching func_004F4B10, 0x114
 
 glabel func_004F4B10
     /* 3F4C90 004F4B10 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 3F4C94 004F4B14 8600053C */  lui        $a1, %hi(D_0085C510)
+    /* 3F4C94 004F4B14 8600053C */  lui        $a1, %hi(m_nPercOther__9CPopCycle)
     /* 3F4C98 004F4B18 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 3F4C9C 004F4B1C 10C5A524 */  addiu      $a1, $a1, %lo(D_0085C510)
+    /* 3F4C9C 004F4B1C 10C5A524 */  addiu      $a1, $a1, %lo(m_nPercOther__9CPopCycle)
     /* 3F4CA0 004F4B20 1000B07F */  sq         $s0, 0x10($sp)
     /* 3F4CA4 004F4B24 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 3F4CA8 004F4B28 E014868F */  lw         $a2, %gp_rel(m_nCurrentTimeIndex__9CPopCycle)($gp)

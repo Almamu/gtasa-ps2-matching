@@ -46,7 +46,7 @@ glabel func_00890410
     /* 2B10 00890490 8001028E */  lw         $v0, 0x180($s0)
     /* 2B14 00890494 6443040C */  jal        GetAnimHierarchyFromClump__FP7RpClump
     /* 2B18 00890498 1800448C */   lw        $a0, 0x18($v0)
-    /* 2B1C 0089049C 84790E0C */  jal        func_0039E610
+    /* 2B1C 0089049C 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 2B20 008904A0 2D204000 */   daddu     $a0, $v0, $zero
     /* 2B24 008904A4 7C01038E */  lw         $v1, 0x17C($s0)
     /* 2B28 008904A8 6000A427 */  addiu      $a0, $sp, 0x60

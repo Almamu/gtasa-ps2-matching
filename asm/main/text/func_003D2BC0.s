@@ -21,7 +21,7 @@ glabel func_003D2BC0
     /* 2D2D60 003D2BE0 08002426 */  addiu      $a0, $s1, 0x8
     /* 2D2D64 003D2BE4 40D24224 */  addiu      $v0, $v0, %lo(__vt__17FxInfoEmWeather_c)
     /* 2D2D68 003D2BE8 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 2D2D6C 003D2BEC 104C0F0C */  jal        func_003D3040
+    /* 2D2D6C 003D2BEC 104C0F0C */  jal        __dt__19FxInterpInfoFloat_cFv
     /* 2D2D70 003D2BF0 000022AE */   sw        $v0, 0x0($s1)
     /* 2D2D74 003D2BF4 04002012 */  beqz       $s1, .L003D2C08
     /* 2D2D78 003D2BF8 6600023C */   lui       $v0, %hi(__vt__8FxInfo_c)

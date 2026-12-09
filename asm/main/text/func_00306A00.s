@@ -34,7 +34,7 @@ glabel func_00306A00
     /* 206BD0 00306A50 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 206BD4 00306A54 2400A0E7 */  swc1       $f0, 0x24($sp)
     /* 206BD8 00306A58 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 206BDC 00306A5C EC1A0C0C */  jal        func_00306BB0
+    /* 206BDC 00306A5C EC1A0C0C */  jal        FindAttributesForCoors__10CCullZonesF7CVector
     /* 206BE0 00306A60 2800A0E7 */   swc1      $f0, 0x28($sp)
     /* 206BE4 00306A64 20000010 */  b          .L00306AE8
     /* 206BE8 00306A68 BC0F82AF */   sw        $v0, %gp_rel(CurrentFlags_Camera__10CCullZones)($gp)
@@ -49,7 +49,7 @@ glabel func_00306A00
     /* 206C08 00306A88 1800A0C7 */  lwc1       $f0, 0x18($sp)
     /* 206C0C 00306A8C 2000A2E7 */  swc1       $f2, 0x20($sp)
     /* 206C10 00306A90 2400A1E7 */  swc1       $f1, 0x24($sp)
-    /* 206C14 00306A94 EC1A0C0C */  jal        func_00306BB0
+    /* 206C14 00306A94 EC1A0C0C */  jal        FindAttributesForCoors__10CCullZonesF7CVector
     /* 206C18 00306A98 2800A0E7 */   swc1      $f0, 0x28($sp)
     /* 206C1C 00306A9C C40F8393 */  lbu        $v1, %gp_rel(D_0066C1B4)($gp)
     /* 206C20 00306AA0 11006014 */  bnez       $v1, .L00306AE8

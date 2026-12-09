@@ -131,12 +131,12 @@ glabel AddPedInCar__11CPopulationFP8CVehiclebiibb
     /* ADEE8 001ADD68 05000224 */   addiu     $v0, $zero, 0x5
     /* ADEEC 001ADD6C 00000000 */  nop
   .L001ADD70:
-    /* ADEF0 001ADD70 60230B0C */  jal        func_002C8D80
+    /* ADEF0 001ADD70 60230B0C */  jal        GetDefaultMedicModel__10CStreamingFv
     /* ADEF4 001ADD74 12001524 */   addiu     $s5, $zero, 0x12
     /* ADEF8 001ADD78 33000010 */  b          .L001ADE48
     /* ADEFC 001ADD7C 00000000 */   nop
   .L001ADD80:
-    /* ADF00 001ADD80 70230B0C */  jal        func_002C8DC0
+    /* ADF00 001ADD80 70230B0C */  jal        GetDefaultFiremanModel__10CStreamingFv
     /* ADF04 001ADD84 13001524 */   addiu     $s5, $zero, 0x13
     /* ADF08 001ADD88 2F000010 */  b          .L001ADE48
     /* ADF0C 001ADD8C 00000000 */   nop

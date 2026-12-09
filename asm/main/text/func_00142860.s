@@ -578,7 +578,7 @@ glabel func_00142860
     /* 43244 001430C4 2D208002 */   daddu     $a0, $s4, $zero
     /* 43248 001430C8 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 4324C 001430CC 00000000 */   nop
-    /* 43250 001430D0 F025090C */  jal        func_002497C0
+    /* 43250 001430D0 F025090C */  jal        GetHydraulicJump__4CPadFv
     /* 43254 001430D4 2D204000 */   daddu     $a0, $v0, $zero
     /* 43258 001430D8 31004014 */  bnez       $v0, .L001431A0
     /* 4325C 001430DC 2D208002 */   daddu     $a0, $s4, $zero

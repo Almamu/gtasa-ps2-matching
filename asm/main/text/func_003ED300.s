@@ -24,7 +24,7 @@ glabel func_003ED300
     /* 2ED4AC 003ED32C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2ED4B0 003ED330 1400068E */  lw         $a2, 0x14($s0)
     /* 2ED4B4 003ED334 18000726 */  addiu      $a3, $s0, 0x18
-    /* 2ED4B8 003ED338 B0840F0C */  jal        func_003E12C0
+    /* 2ED4B8 003ED338 B0840F0C */  jal        __ct__23CEventBuildingCollisionFUsfPC9CBuildingRC7CVectorRC7CVectori
     /* 2ED4BC 003ED33C 24000826 */   addiu     $t0, $s0, 0x24
   .L003ED340:
     /* 2ED4C0 003ED340 1000BFDF */  ld         $ra, 0x10($sp)

@@ -213,7 +213,7 @@ Int32 CPickups::GenerateNewOne(CVector Coors, UInt32 ModelIndex, UInt8 Type, UIn
     Int32 FreeSlot;
     bool bFoundFreeSlot = false;
 
-    if (!(Type != PICKUP_FLOATINGPACKAGE && Type != PICKUP_NAUTICAL_MINE_INACTIVE && bPingOutOfPlayer == false))
+    if (!(Type != PICKUP_FLOATINGPACKAGE && Type != PICKUP_NAUTICAL_MINE_INACTIVE && !bPingOutOfPlayer)) // not masked (0x2D98A8)
     {
         FreeSlot = NUMPICKUPS - 1;
         while (FreeSlot >= 0 && aPickUps[FreeSlot].Type != PICKUP_NONE)
@@ -261,8 +261,8 @@ Int32 CPickups::GenerateNewOne(CVector Coors, UInt32 ModelIndex, UInt8 Type, UIn
     aPickUps[FreeSlot].MoneyPerDay = ArgMoneyPerDay;
     aPickUps[FreeSlot].CurrentValue = 0.0f;
     aPickUps[FreeSlot].RegenerationTime = CTimer::GetTimeInMilliseconds();
+    aPickUps[FreeSlot].bNoAmmo = bPingOutOfPlayer; // ahead of bHelpMessageDisplayed on the PS2 (0x2D9A50)
     aPickUps[FreeSlot].bHelpMessageDisplayed = false;
-    aPickUps[FreeSlot].bNoAmmo = bPingOutOfPlayer;
 
     if (Type == PICKUP_ONCE_TIMEOUT)
     {

@@ -9,7 +9,7 @@ nonmatching __vt__22CTaskInteriorSitAtDesk
 dlabel __vt__22CTaskInteriorSitAtDesk
     /* 562220 006620A0 00000000 */ .word 0x00000000
     /* 562224 006620A4 00000000 */ .word 0x00000000
-    /* 562228 006620A8 30444B00 */ .word func_004B4430
+    /* 562228 006620A8 30444B00 */ .word __dt__22CTaskInteriorSitAtDeskFv
     /* 56222C 006620AC B0444B00 */ .word Clone__22CTaskInteriorSitAtDeskCFv
     /* 562230 006620B0 90FA1F00 */ .word func_001FFA90
     /* 562234 006620B4 A0FA1F00 */ .word func_001FFAA0

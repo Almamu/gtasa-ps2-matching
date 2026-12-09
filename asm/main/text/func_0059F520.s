@@ -33,7 +33,7 @@ glabel func_0059F520
     /* 49F6F0 0059F570 180080E4 */   swc1      $f0, 0x18($a0)
     /* 49F6F4 0059F574 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F6F8 0059F578 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49F6FC 0059F57C E47C160C */  jal        func_0059F390
+    /* 49F6FC 0059F57C E47C160C */  jal        GetPlayerData__4CPedCFv
     /* 49F700 0059F580 2D204000 */   daddu     $a0, $v0, $zero
     /* 49F704 0059F584 0400448C */  lw         $a0, 0x4($v0)
     /* 49F708 0059F588 00DC8527 */  addiu      $a1, $gp, %gp_rel(D_00668DF0)

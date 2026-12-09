@@ -53,7 +53,7 @@ glabel func_003093E0
   .L00309470:
     /* 2095F0 00309470 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2095F4 00309474 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
-    /* 2095F8 00309478 CCFE070C */  jal        func_001FFB30
+    /* 2095F8 00309478 CCFE070C */  jal        GetAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
     /* 2095FC 0030947C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 209600 00309480 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 209604 00309484 B4E03CC4 */  lwc1       $f28, %lo(D_006FE0B4)($at)

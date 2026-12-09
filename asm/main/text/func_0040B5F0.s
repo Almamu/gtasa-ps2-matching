@@ -759,7 +759,7 @@ glabel ControlSubTask__25CTaskComplexKillPedOnFootFP4CPed
     /* 30C250 0040C0D0 2F008290 */  lbu        $v0, 0x2F($a0)
     /* 30C254 0040C0D4 0B004310 */  beq        $v0, $v1, .L0040C104
     /* 30C258 0040C0D8 00000000 */   nop
-    /* 30C25C 0040C0DC 2CAD0F0C */  jal        func_003EB4B0
+    /* 30C25C 0040C0DC 2CAD0F0C */  jal        __ct__15CEventAreaCodesFP4CPed
     /* 30C260 0040C0E0 5000A427 */   addiu     $a0, $sp, 0x50
     /* 30C264 0040C0E4 B404428E */  lw         $v0, 0x4B4($s2)
     /* 30C268 0040C0E8 5000A527 */  addiu      $a1, $sp, 0x50

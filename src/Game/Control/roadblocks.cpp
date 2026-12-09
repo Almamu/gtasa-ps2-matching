@@ -108,17 +108,15 @@ bool CRoadBlocks::GetRoadBlockNodeInfo(CNodeAddress Node, float &Width, CVector 
     CLinkAddress Link1 = ThePaths.pAdjacentLinks[Node.GetRegion()][pNode->IndexAdjacentNodes];
     CLinkAddress Link2 = ThePaths.pAdjacentLinks[Node.GetRegion()][pNode->IndexAdjacentNodes + 1];
 
-    if (!ThePaths.IsRegionLoaded(Link1) || !ThePaths.IsRegionLoaded(Link2))
-    {
-        return false;
-    }
-    else
+    // the PS2's shared return false is the last block (0x1F4FC8)
+    if (ThePaths.IsRegionLoaded(Link1) && ThePaths.IsRegionLoaded(Link2))
     {
         CCarPathLink *pLink1 = ThePaths.FindLinkPointer(Link1);
         CCarPathLink *pLink2 = ThePaths.FindLinkPointer(Link2);
 
-        Width = MAX(pLink1->LanesTo + pLink1->LanesFro, pLink2->LanesTo + pLink2->LanesFro) * ROADBLOCK_LANE_WIDTH +
-                ROADBLOCK_WIDTH_MARGIN;
+        // stored and read back on the PS2 (0x1F4F48)
+        Width = MAX(pLink1->LanesTo + pLink1->LanesFro, pLink2->LanesTo + pLink2->LanesFro);
+        Width = Width * ROADBLOCK_LANE_WIDTH + ROADBLOCK_WIDTH_MARGIN;
 
         VecAlongRoad.x = pLink2->GetCoorsX() - pLink1->GetCoorsX();
         VecAlongRoad.y = pLink2->GetCoorsY() - pLink1->GetCoorsY();
@@ -129,6 +127,7 @@ bool CRoadBlocks::GetRoadBlockNodeInfo(CNodeAddress Node, float &Width, CVector 
 
         return true;
     }
+    return false;
 }
 
 bool CRoadBlocks::ClearSpaceForRoadBlockObject(CVector BoxMinTrans, CVector BoxMaxTrans)

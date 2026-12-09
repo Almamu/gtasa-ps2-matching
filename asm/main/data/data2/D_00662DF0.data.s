@@ -9,7 +9,7 @@ nonmatching __vt__22CTaskComplexFleeEntity
 dlabel __vt__22CTaskComplexFleeEntity
     /* 562F70 00662DF0 00000000 */ .word 0x00000000
     /* 562F74 00662DF4 00000000 */ .word 0x00000000
-    /* 562F78 00662DF8 40E64E00 */ .word func_004EE640
+    /* 562F78 00662DF8 40E64E00 */ .word __dt__22CTaskComplexFleeEntityFv
     /* 562F7C 00662DFC 20144F00 */ .word Clone__22CTaskComplexFleeEntityCFv
     /* 562F80 00662E00 70B02B00 */ .word func_002BB070
     /* 562F84 00662E04 80B02B00 */ .word func_002BB080

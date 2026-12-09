@@ -378,11 +378,8 @@ public:
     static RpAtomic *SetRenderPipelinesCB(RpAtomic *pAtomic, void *pData);
     // SetComponentsToUse at libGTASA's DWARF place (VehicleModelInfo.h:423, ahead of :424); garages.cpp's copies run
     // GetHandlingId 447080, GetVehicleColour 447090, SetComponentsToUse 4470a0
-    static void SetComponentsToUse(int8 comp1, int8 comp2)
-    {
-        ms_compsToUse[0] = comp1;
-        ms_compsToUse[1] = comp2;
-    }
+    // not inline on the PS2: garages.cpp has it after RestoreCar, which calls it (0x2E91C0)
+    static void SetComponentsToUse(int8 comp1, int8 comp2);
     static void GetComponentsUsed(int8 &comp1, int8 &comp2)
     {
         comp1 = ms_compsUsed[0];

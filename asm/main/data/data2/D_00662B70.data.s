@@ -9,7 +9,7 @@ nonmatching __vt__24CTaskComplexPartnerShove
 dlabel __vt__24CTaskComplexPartnerShove
     /* 562CF0 00662B70 00000000 */ .word 0x00000000
     /* 562CF4 00662B74 00000000 */ .word 0x00000000
-    /* 562CF8 00662B78 60B94E00 */ .word func_004EB960
+    /* 562CF8 00662B78 60B94E00 */ .word __dt__24CTaskComplexPartnerShoveFv
     /* 562CFC 00662B7C 30D94E00 */ .word Clone__24CTaskComplexPartnerShoveCFv
     /* 562D00 00662B80 70B02B00 */ .word func_002BB070
     /* 562D04 00662B84 80B02B00 */ .word func_002BB080

@@ -241,7 +241,7 @@ glabel func_00480350
     /* 380820 004806A0 0D008310 */  beq        $a0, $v1, .L004806D8
     /* 380824 004806A4 00000000 */   nop
     /* 380828 004806A8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 38082C 004806AC 2CAD0F0C */  jal        func_003EB4B0
+    /* 38082C 004806AC 2CAD0F0C */  jal        __ct__15CEventAreaCodesFP4CPed
     /* 380830 004806B0 D000A427 */   addiu     $a0, $sp, 0xD0
     /* 380834 004806B4 B404628E */  lw         $v0, 0x4B4($s3)
     /* 380838 004806B8 D000A527 */  addiu      $a1, $sp, 0xD0

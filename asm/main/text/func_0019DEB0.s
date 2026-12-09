@@ -64,7 +64,7 @@ glabel GetBonePosition__4CPedFR5RwV3dUib
     /* 9E0F4 0019DF74 86790E0C */  jal        RpHAnimIDGetIndex
     /* 9E0F8 0019DF78 2D200002 */   daddu     $a0, $s0, $zero
     /* 9E0FC 0019DF7C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 9E100 0019DF80 84790E0C */  jal        func_0039E610
+    /* 9E100 0019DF80 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 9E104 0019DF84 2D804000 */   daddu     $s0, $v0, $zero
     /* 9E108 0019DF88 80191000 */  sll        $v1, $s0, 6
     /* 9E10C 0019DF8C 21184300 */  addu       $v1, $v0, $v1

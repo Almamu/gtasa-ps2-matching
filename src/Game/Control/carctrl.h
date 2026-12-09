@@ -60,7 +60,7 @@
 // generators' close-generation count then), how often (ms, a power of two) an emergency vehicle is considered, the
 // creation distances, the cop cars' creation intervals (ms), the riots' chance of a cop car (in 128) and the direction
 // tests
-#define CAR_GEN_MAX_RANDOM_CARS 45  // real name unknown
+#define CAR_GEN_MAX_RANDOM_CARS 30  // real name unknown; 30 on the PS2 (0x1C0580, 0x313xxx)
 #define CAR_GEN_NUM_AT_START 100  // real name unknown
 #define CAR_GEN_CLOSE_COUNTER_AT_START 20  // real name unknown
 #define EMERGENCY_GEN_INTERVAL 4096  // real name unknown

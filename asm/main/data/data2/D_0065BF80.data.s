@@ -9,7 +9,7 @@ nonmatching __vt__7CObject
 dlabel __vt__7CObject
     /* 55C100 0065BF80 00000000 */ .word 0x00000000
     /* 55C104 0065BF84 00000000 */ .word 0x00000000
-    /* 55C108 0065BF88 200D1B00 */ .word func_001B0D20
+    /* 55C108 0065BF88 200D1B00 */ .word __dt__7CObjectFv
     /* 55C10C 0065BF8C F0BB2400 */ .word Add__9CPhysicalFv
     /* 55C110 0065BF90 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55C114 0065BF94 A0BE2400 */ .word Remove__9CPhysicalFv

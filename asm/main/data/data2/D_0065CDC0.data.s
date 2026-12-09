@@ -39,8 +39,8 @@ dlabel __vt__13CMonsterTruck
     /* 55CFB4 0065CE34 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 55CFB8 0065CE38 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
     /* 55CFBC 0065CE3C 50541400 */ .word func_00145450
-    /* 55CFC0 0065CE40 70541400 */ .word func_00145470
-    /* 55CFC4 0065CE44 F0541400 */ .word func_001454F0
+    /* 55CFC0 0065CE40 70541400 */ .word IsDoorReady__11CAutomobileCF6eDoors
+    /* 55CFC4 0065CE44 F0541400 */ .word IsDoorFullyOpen__11CAutomobileCF6eDoors
     /* 55CFC8 0065CE48 70551400 */ .word func_00145570
     /* 55CFCC 0065CE4C 90551400 */ .word IsDoorMissing__11CAutomobileCF6eDoors
     /* 55CFD0 0065CE50 00E71500 */ .word GetDooorAngleOpenRatio__11CAutomobileCFUi

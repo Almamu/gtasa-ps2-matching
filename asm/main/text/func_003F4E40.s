@@ -1029,7 +1029,7 @@ glabel func_003F4E40
     /* 2F5E40 003F5CC0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 2F5E44 003F5CC4 68004424 */   addiu     $a0, $v0, 0x68
     /* 2F5E48 003F5CC8 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 2F5E4C 003F5CCC 0CAA0F0C */  jal        func_003EA830
+    /* 2F5E4C 003F5CCC 0CAA0F0C */  jal        __dt__25CEventGotKnockedOverByCarFv
     /* 2F5E50 003F5CD0 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L003F5CD4:
     /* 2F5E54 003F5CD4 8000BFDF */  ld         $ra, 0x80($sp)

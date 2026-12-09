@@ -213,6 +213,7 @@ void COnscreenTimer::AddCounter(UInt32 NewCounterIndex, UInt16 DisplayMethod, Ch
         pTempEntry->CounterDisplayMethod = DisplayMethod;
         pTempEntry->bFlashWhenFirstDisplayed = true;
         pTempEntry->SetColourID(HUD_COLOUR_LIGHTBLUE);
+        return;  // the PS2 branches to the end here (0x293204)
     }
 }
 

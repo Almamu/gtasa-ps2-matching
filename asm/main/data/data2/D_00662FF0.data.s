@@ -12,7 +12,7 @@ dlabel D_00662FF0
     /* 563178 00662FF8 60FD5500 */ .word func_0055FD60
     /* 56317C 00662FFC D0FF5500 */ .word VirtualChannelSoundAllocated__23CAEPedSpeechAudioEntityFsP8CAESound
     /* 563180 00663000 80FB5500 */ .word AddScriptSayEvent__23CAEPedSpeechAudioEntityFiiUcUcUc
-    /* 563184 00663004 80165600 */ .word func_00561680
+    /* 563184 00663004 80165600 */ .word Terminate__23CAEPedSpeechAudioEntityFv
     /* 563188 00663008 60305600 */ .word func_00563060
     /* 56318C 0066300C 101A5600 */ .word GetAllocatedVoice__23CAEPedSpeechAudioEntityFv
     /* 563190 00663010 D01B5600 */ .word WillPedChatAboutTopic__23CAEPedSpeechAudioEntityFs

@@ -22,7 +22,7 @@ glabel func_003EC050
     /* 2EC1F4 003EC074 2D204000 */  daddu      $a0, $v0, $zero
     /* 2EC1F8 003EC078 30000892 */  lbu        $t0, 0x30($s0)
     /* 2EC1FC 003EC07C 18000626 */  addiu      $a2, $s0, 0x18
-    /* 2EC200 003EC080 88AB0F0C */  jal        func_003EAE20
+    /* 2EC200 003EC080 88AB0F0C */  jal        __ct__22CEventGunShotWhizzedByFP7CEntityRC7CVectorRC7CVectorb
     /* 2EC204 003EC084 24000726 */   addiu     $a3, $s0, 0x24
   .L003EC088:
     /* 2EC208 003EC088 1000BFDF */  ld         $ra, 0x10($sp)

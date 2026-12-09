@@ -1060,9 +1060,10 @@ void CAEPedAudioEntity::HandlePedHit(tAudioEvent AudioEvent, CPhysical *pTargetP
 
 void CAEPedAudioEntity::HandlePedJacked(tAudioEvent AudioEvent)
 {
-    short AttackedSoundID, AttackingSoundID = -1;
+    // both set at their declarations on the PS2, ahead of the bank test (0x55E80C)
+    short AttackingSoundID = -1, AttackedSoundID = -1;
     float fEventVolume;
-    UInt32 LandTimeMs, HitTimeMs;
+    UInt32 HitTimeMs, LandTimeMs;
 
     if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_WEAPONS, SND_BANK_SLOT_WEAPON_GEN))
     {
@@ -1072,8 +1073,6 @@ void CAEPedAudioEntity::HandlePedJacked(tAudioEvent AudioEvent)
     }
 
     fEventVolume = m_pAudioEventVolumes[AudioEvent];
-    AttackedSoundID = -1;
-    AttackingSoundID = -1;
     LandTimeMs = HitTimeMs = CTimer::GetTimeInMilliseconds();
 
     // Each event's blows and the victim's fall are timed to its animation: every sound below starts silent (frequency

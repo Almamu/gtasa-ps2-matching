@@ -19,7 +19,7 @@ dlabel __vt__25CTaskComplexGetOnBoatSeat
     /* 560654 006604D4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560658 006604D8 90D94300 */ .word func_0043D990
     /* 56065C 006604DC A0D94300 */ .word CreateFirstSubTask__25CTaskComplexGetOnBoatSeatFP4CPed
-    /* 560660 006604E0 30DA4300 */ .word func_0043DA30
+    /* 560660 006604E0 30DA4300 */ .word ControlSubTask__25CTaskComplexGetOnBoatSeatFP4CPed
     /* 560664 006604E4 00000000 */ .word 0x00000000
     /* 560668 006604E8 00000000 */ .word 0x00000000
     /* 56066C 006604EC 00000000 */ .word 0x00000000

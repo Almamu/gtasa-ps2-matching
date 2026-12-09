@@ -235,7 +235,7 @@ glabel func_00138EB0
   .L001391DC:
     /* 3935C 001391DC 2D206002 */  daddu      $a0, $s3, $zero
     /* 39360 001391E0 A000A627 */  addiu      $a2, $sp, 0xA0
-    /* 39364 001391E4 74CB040C */  jal        func_00132DD0
+    /* 39364 001391E4 74CB040C */  jal        AddShot__9CShotInfoFP7CEntity11eWeaponType7CVector7CVector
     /* 39368 001391E8 B000A727 */   addiu     $a3, $sp, 0xB0
     /* 3936C 001391EC 2D208002 */  daddu      $a0, $s4, $zero
     /* 39370 001391F0 A000A527 */  addiu      $a1, $sp, 0xA0

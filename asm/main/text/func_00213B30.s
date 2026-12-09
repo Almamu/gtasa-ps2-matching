@@ -163,7 +163,7 @@ glabel func_00213B30
     /* 113EE0 00213D60 2D200000 */   daddu     $a0, $zero, $zero
     /* 113EE4 00213D64 D823090C */  jal        GetPad__4CPadFi
     /* 113EE8 00213D68 00000000 */   nop
-    /* 113EEC 00213D6C 7C25090C */  jal        func_002495F0
+    /* 113EEC 00213D6C 7C25090C */  jal        GetLookBehindForPed__4CPadFv
     /* 113EF0 00213D70 2D204000 */   daddu     $a0, $v0, $zero
     /* 113EF4 00213D74 13004014 */  bnez       $v0, .L00213DC4
     /* 113EF8 00213D78 2D200000 */   daddu     $a0, $zero, $zero

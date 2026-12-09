@@ -752,7 +752,7 @@ glabel func_001B1870
     /* B24F8 001B2378 05006010 */  beqz       $v1, .L001B2390
     /* B24FC 001B237C 8900043C */   lui       $a0, %hi(AudioEngine)
     /* B2500 001B2380 2D284002 */  daddu      $a1, $s2, $zero
-    /* B2504 001B2384 D003160C */  jal        func_00580F40
+    /* B2504 001B2384 D003160C */  jal        ReportDoorMovement__12CAudioEngineFP9CPhysical
     /* B2508 001B2388 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* B250C 001B238C 00000000 */  nop
   .L001B2390:

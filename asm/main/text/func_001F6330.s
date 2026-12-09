@@ -227,7 +227,7 @@ glabel func_001F6330
     /* F67D0 001F6650 04000DC6 */  lwc1       $f13, 0x4($s0)
     /* F67D4 001F6654 2D202002 */  daddu      $a0, $s1, $zero
     /* F67D8 001F6658 08000EC6 */  lwc1       $f14, 0x8($s0)
-    /* F67DC 001F665C 2814070C */  jal        func_001C50A0
+    /* F67DC 001F665C 2814070C */  jal        SetCoordsOfScriptCar__8CCarCtrlFP8CVehiclefffUcUc
     /* F67E0 001F6660 2D30A000 */   daddu     $a2, $a1, $zero
     /* F67E4 001F6664 1400248E */  lw         $a0, 0x14($s1)
     /* F67E8 001F6668 0D008010 */  beqz       $a0, .L001F66A0

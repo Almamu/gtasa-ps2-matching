@@ -15,8 +15,8 @@ dlabel __vt__28CTaskSimpleCarSlowDragPedOut
     /* 560834 006606B4 A0FA1F00 */ .word func_001FFAA0
     /* 560838 006606B8 A0ED4300 */ .word func_0043EDA0
     /* 56083C 006606BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560840 006606C0 40AB4300 */ .word func_0043AB40
+    /* 560840 006606C0 40AB4300 */ .word MakeAbortable__28CTaskSimpleCarSlowDragPedOutFP4CPediPC6CEvent
     /* 560844 006606C4 E0AB4300 */ .word func_0043ABE0
-    /* 560848 006606C8 A0AD4300 */ .word func_0043ADA0
+    /* 560848 006606C8 A0AD4300 */ .word SetPedPosition__28CTaskSimpleCarSlowDragPedOutFP4CPed
     /* 56084C 006606CC 00000000 */ .word 0x00000000
 enddlabel __vt__28CTaskSimpleCarSlowDragPedOut

@@ -20,7 +20,7 @@ dlabel __vt__15CEventAreaCodes
     /* 55DB08 0065D988 C0F31300 */ .word nullsub_479__Fv
     /* 55DB0C 0065D98C B0821A00 */ .word func_001A82B0
     /* 55DB10 0065D990 C0821A00 */ .word func_001A82C0
-    /* 55DB14 0065D994 00B73E00 */ .word func_003EB700
+    /* 55DB14 0065D994 00B73E00 */ .word TakesPriorityOver__15CEventAreaCodesCFRC6CEvent
     /* 55DB18 0065D998 D0F91900 */ .word func_0019F9D0
     /* 55DB1C 0065D99C 20F41300 */ .word func_0013F420
     /* 55DB20 0065D9A0 E0E23D00 */ .word IsValid__6CEventCFP4CPed

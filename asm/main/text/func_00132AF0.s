@@ -40,7 +40,7 @@ glabel RemoveAllProjectiles__15CProjectileInfoFv
     /* 32CD8 00132B58 200040AE */  sw         $zero, 0x20($s2)
   .L00132B5C:
     /* 32CDC 00132B5C 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
-    /* 32CE0 00132B60 30CB040C */  jal        func_00132CC0
+    /* 32CE0 00132B60 30CB040C */  jal        GetIndex__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
     /* 32CE4 00132B64 2D280002 */   daddu     $a1, $s0, $zero
     /* 32CE8 00132B68 2D284000 */  daddu      $a1, $v0, $zero
     /* 32CEC 00132B6C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei

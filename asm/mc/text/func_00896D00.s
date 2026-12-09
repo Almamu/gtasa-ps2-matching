@@ -26,7 +26,7 @@ glabel func_00896D00
     /* 93B0 00896D30 0400058E */  lw         $a1, 0x4($s0)
     /* 93B4 00896D34 0400A310 */  beq        $a1, $v1, .L00896D48
     /* 93B8 00896D38 00000000 */   nop
-    /* 93BC 00896D3C C005140C */  jal        func_00501700
+    /* 93BC 00896D3C C005140C */  jal        ScriptConnectLodsFunction__11CTheScriptsFii
     /* 93C0 00896D40 00000000 */   nop
     /* 93C4 00896D44 00000000 */  nop
   .L00896D48:

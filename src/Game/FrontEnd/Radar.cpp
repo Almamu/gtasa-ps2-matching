@@ -1381,8 +1381,8 @@ int32 LineRadarBoxCollision(CVector2D &result, const CVector2D &start, const CVe
             rt = CLIP_LEFT;
         }
     }
-    fDistance1 = start.x + -1.0f;
-    fDistance2 = end.x + -1.0f;
+    fDistance1 = start.x - 1.0f; // a subtraction on the PS2 (0x26DA28)
+    fDistance2 = end.x - 1.0f;
     if (fDistance1 * fDistance2 < 0.0f)
     {
         float fRatio = fDistance1 / (fDistance1 - fDistance2);
@@ -1409,8 +1409,8 @@ int32 LineRadarBoxCollision(CVector2D &result, const CVector2D &start, const CVe
             rt = CLIP_DOWN;
         }
     }
-    fDistance1 = start.y + -1.0f;
-    fDistance2 = end.y + -1.0f;
+    fDistance1 = start.y - 1.0f;
+    fDistance2 = end.y - 1.0f;
     if (fDistance1 * fDistance2 < 0.0f)
     {
         float fRatio = fDistance1 / (fDistance1 - fDistance2);

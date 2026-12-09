@@ -86,12 +86,12 @@ void CAEWeaponAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
             }
             else
             {
+                // the PS2 computes the limit once (0x595C74)
+                float fMaxVolume = -14.0f + m_pAudioEventVolumes[AUDIO_EVENT_WEAPON_FIRE];
                 fOldEmittedVolume = pSound->GetEmittedVolume();
-                if (fOldEmittedVolume < m_pAudioEventVolumes[AUDIO_EVENT_WEAPON_FIRE] - 14.0f)
+                if (fOldEmittedVolume < fMaxVolume)
                 {
-                    pSound->SetEmittedVolume(
-                        MIN(fOldEmittedVolume + AE_WEAPON_SOUND_STEP(2.0f),
-                            m_pAudioEventVolumes[AUDIO_EVENT_WEAPON_FIRE] - 14.0f));
+                    pSound->SetEmittedVolume(MIN(fOldEmittedVolume + AE_WEAPON_SOUND_STEP(2.0f), fMaxVolume));
                 }
             }
             break;
@@ -206,9 +206,8 @@ void CAEWeaponAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
     }
     else if (PlayTime == -1)
     {
-        if (pSound == m_pFlameThrowerIdleGasLoopSound)
-            m_pFlameThrowerIdleGasLoopSound = NULL;
-        else if (pSound->GetAudioEvent() == AE_WEAPON_SOUND_CAT_MINIGUN_STOP &&
+        // the PS2 has no flame thrower idle gas loop (0x596064)
+        if (pSound->GetAudioEvent() == AE_WEAPON_SOUND_CAT_MINIGUN_STOP &&
                  m_nMiniGunState == AE_WEAPON_MINIGUN_STATE_STOPPING)
             m_nMiniGunState = AE_WEAPON_MINIGUN_STATE_STOPPED;
     }

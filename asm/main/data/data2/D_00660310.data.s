@@ -9,7 +9,7 @@ nonmatching __vt__31CTaskComplexEnterCarAsPassenger
 dlabel __vt__31CTaskComplexEnterCarAsPassenger
     /* 560490 00660310 00000000 */ .word 0x00000000
     /* 560494 00660314 00000000 */ .word 0x00000000
-    /* 560498 00660318 209F4200 */ .word func_00429F20
+    /* 560498 00660318 209F4200 */ .word __dt__31CTaskComplexEnterCarAsPassengerFv
     /* 56049C 0066031C 303E4300 */ .word Clone__31CTaskComplexEnterCarAsPassengerCFv
     /* 5604A0 00660320 70B02B00 */ .word func_002BB070
     /* 5604A4 00660324 80B02B00 */ .word func_002BB080

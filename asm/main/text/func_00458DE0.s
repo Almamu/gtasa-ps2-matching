@@ -134,7 +134,7 @@ glabel LookForGangMembers__26CTaskComplexWanderStandardFP4CPed
     /* 359130 00458FB0 B0124224 */  addiu      $v0, $v0, %lo(D_006612B0)
     /* 359134 00458FB4 2D280000 */  daddu      $a1, $zero, $zero
     /* 359138 00458FB8 8000A2AF */  sw         $v0, 0x80($sp)
-    /* 35913C 00458FBC F09C0F0C */  jal        func_003E73C0
+    /* 35913C 00458FBC F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* 359140 00458FC0 01001064 */   daddiu    $s0, $zero, 0x1
     /* 359144 00458FC4 05000010 */  b          .L00458FDC
     /* 359148 00458FC8 2D100002 */   daddu     $v0, $s0, $zero

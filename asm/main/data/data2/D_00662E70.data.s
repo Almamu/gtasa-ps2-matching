@@ -9,7 +9,7 @@ nonmatching __vt__22CTaskComplexWanderFlee
 dlabel __vt__22CTaskComplexWanderFlee
     /* 562FF0 00662E70 00000000 */ .word 0x00000000
     /* 562FF4 00662E74 00000000 */ .word 0x00000000
-    /* 562FF8 00662E78 40DC4E00 */ .word func_004EDC40
+    /* 562FF8 00662E78 40DC4E00 */ .word __dt__22CTaskComplexWanderFleeFv
     /* 562FFC 00662E7C F0154F00 */ .word Clone__22CTaskComplexWanderFleeCFv
     /* 563000 00662E80 70B02B00 */ .word func_002BB070
     /* 563004 00662E84 80B02B00 */ .word func_002BB080

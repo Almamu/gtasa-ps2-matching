@@ -1064,7 +1064,7 @@ glabel func_0051FB40
     /* 420C04 00520A84 2518C300 */  or         $v1, $a2, $v1
     /* 420C08 00520A88 00120200 */  sll        $v0, $v0, 8
     /* 420C0C 00520A8C 25104300 */  or         $v0, $v0, $v1
-    /* 420C10 00520A90 887E060C */  jal        func_0019FA20
+    /* 420C10 00520A90 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 420C14 00520A94 FF005034 */   ori       $s0, $v0, 0xFF
     /* 420C18 00520A98 02000424 */  addiu      $a0, $zero, 0x2
     /* 420C1C 00520A9C 2D284000 */  daddu      $a1, $v0, $zero
@@ -1385,7 +1385,7 @@ glabel func_0051FB40
     /* 4210CC 00520F4C 001A0300 */  sll        $v1, $v1, 8
     /* 4210D0 00520F50 25186500 */  or         $v1, $v1, $a1
     /* 4210D4 00520F54 6804458C */  lw         $a1, 0x468($v0)
-    /* 4210D8 00520F58 887E060C */  jal        func_0019FA20
+    /* 4210D8 00520F58 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 4210DC 00520F5C FF007134 */   ori       $s1, $v1, 0xFF
     /* 4210E0 00520F60 02000424 */  addiu      $a0, $zero, 0x2
     /* 4210E4 00520F64 2D284000 */  daddu      $a1, $v0, $zero

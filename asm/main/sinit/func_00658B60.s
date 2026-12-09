@@ -11,12 +11,12 @@ nonmatching func_00658B60, 0x16C
 
 glabel func_00658B60
     /* 558CE0 00658B60 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 558CE4 00658B64 6F00033C */  lui        $v1, %hi(D_006F4BC0)
+    /* 558CE4 00658B64 6F00033C */  lui        $v1, %hi(MissionCleanUp__11CTheScripts)
     /* 558CE8 00658B68 0000BFFF */  sd         $ra, 0x0($sp)
     /* 558CEC 00658B6C 6F00013C */  lui        $at, %hi(D_006F4E18)
     /* 558CF0 00658B70 184E20A0 */  sb         $zero, %lo(D_006F4E18)($at)
     /* 558CF4 00658B74 2D200000 */  daddu      $a0, $zero, $zero
-    /* 558CF8 00658B78 C04B6324 */  addiu      $v1, $v1, %lo(D_006F4BC0)
+    /* 558CF8 00658B78 C04B6324 */  addiu      $v1, $v1, %lo(MissionCleanUp__11CTheScripts)
     /* 558CFC 00658B7C 00000000 */  nop
   .L00658B80:
     /* 558D00 00658B80 000060A0 */  sb         $zero, 0x0($v1)
@@ -40,9 +40,9 @@ glabel func_00658B60
     /* 558D48 00658BC8 3C0060AC */  sw         $zero, 0x3C($v1)
     /* 558D4C 00658BCC ECFF4014 */  bnez       $v0, .L00658B80
     /* 558D50 00658BD0 40006324 */   addiu     $v1, $v1, 0x40
-    /* 558D54 00658BD4 6F00023C */  lui        $v0, %hi(D_006F4BC0)
+    /* 558D54 00658BD4 6F00023C */  lui        $v0, %hi(MissionCleanUp__11CTheScripts)
     /* 558D58 00658BD8 C0200400 */  sll        $a0, $a0, 3
-    /* 558D5C 00658BDC C04B4224 */  addiu      $v0, $v0, %lo(D_006F4BC0)
+    /* 558D5C 00658BDC C04B4224 */  addiu      $v0, $v0, %lo(MissionCleanUp__11CTheScripts)
     /* 558D60 00658BE0 21184400 */  addu       $v1, $v0, $a0
     /* 558D64 00658BE4 6F00023C */  lui        $v0, %hi(D_006F4BC4)
     /* 558D68 00658BE8 000060A0 */  sb         $zero, 0x0($v1)

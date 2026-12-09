@@ -52,7 +52,7 @@ glabel func_0042C7E0
     /* 32C9F4 0042C874 2D302002 */  daddu      $a2, $s1, $zero
     /* 32C9F8 0042C878 2D380002 */  daddu      $a3, $s0, $zero
     /* 32C9FC 0042C87C C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 32CA00 0042C880 8CDB100C */  jal        func_00436E30
+    /* 32CA00 0042C880 8CDB100C */  jal        MakeAbortable__34CTaskSimpleCarCloseDoorFromOutsideFP4CPediPC6CEvent
     /* 32CA04 0042C884 2D284002 */   daddu     $a1, $s2, $zero
     /* 32CA08 0042C888 0C00658E */  lw         $a1, 0xC($s3)
     /* 32CA0C 0042C88C 1000668E */  lw         $a2, 0x10($s3)

@@ -20,13 +20,13 @@ glabel func_003FE060
     /* 2FE1FC 003FE07C 6600023C */  lui        $v0, %hi(__vt__11CHandObject)
     /* 2FE200 003FE080 2D280000 */  daddu      $a1, $zero, $zero
     /* 2FE204 003FE084 50264224 */  addiu      $v0, $v0, %lo(__vt__11CHandObject)
-    /* 2FE208 003FE088 48C3060C */  jal        func_001B0D20
+    /* 2FE208 003FE088 48C3060C */  jal        __dt__7CObjectFv
     /* 2FE20C 003FE08C 000022AE */   sw        $v0, 0x0($s1)
     /* 2FE210 003FE090 3C141000 */  dsll32     $v0, $s0, 16
     /* 2FE214 003FE094 3F140200 */  dsra32     $v0, $v0, 16
     /* 2FE218 003FE098 03004018 */  blez       $v0, .L003FE0A8
     /* 2FE21C 003FE09C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2FE220 003FE0A0 D8C3060C */  jal        func_001B0F60
+    /* 2FE220 003FE0A0 D8C3060C */  jal        __dl__7CObjectFPv
     /* 2FE224 003FE0A4 00000000 */   nop
   .L003FE0A8:
     /* 2FE228 003FE0A8 2D102002 */  daddu      $v0, $s1, $zero

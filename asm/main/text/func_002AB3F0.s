@@ -116,7 +116,7 @@ glabel func_002AB3F0
     /* 1AB700 002AB580 00000000 */   nop
     /* 1AB704 002AB584 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1AB708 002AB588 E08A8CC7 */  lwc1       $f12, %gp_rel(D_00663CD0)($gp)
-    /* 1AB70C 002AB58C 68A40A0C */  jal        func_002A91A0
+    /* 1AB70C 002AB58C 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1AB710 002AB590 0A000524 */   addiu     $a1, $zero, 0xA
     /* 1AB714 002AB594 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AB718 002AB598 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
@@ -129,11 +129,11 @@ glabel func_002AB3F0
     /* 1AB734 002AB5B4 00000000 */   nop
     /* 1AB738 002AB5B8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1AB73C 002AB5BC E48A8CC7 */  lwc1       $f12, %gp_rel(D_00663CD4)($gp)
-    /* 1AB740 002AB5C0 68A40A0C */  jal        func_002A91A0
+    /* 1AB740 002AB5C0 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1AB744 002AB5C4 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1AB748 002AB5C8 01000424 */  addiu      $a0, $zero, 0x1
     /* 1AB74C 002AB5CC 0C000524 */  addiu      $a1, $zero, 0xC
-    /* 1AB750 002AB5D0 68A40A0C */  jal        func_002A91A0
+    /* 1AB750 002AB5D0 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1AB754 002AB5D4 06030046 */   mov.s     $f12, $f0
     /* 1AB758 002AB5D8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AB75C 002AB5DC 01000424 */  addiu      $a0, $zero, 0x1
@@ -143,7 +143,7 @@ glabel func_002AB3F0
   .L002AB5EC:
     /* 1AB76C 002AB5EC 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1AB770 002AB5F0 E88A8CC7 */  lwc1       $f12, %gp_rel(D_00663CD8)($gp)
-    /* 1AB774 002AB5F4 68A40A0C */  jal        func_002A91A0
+    /* 1AB774 002AB5F4 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1AB778 002AB5F8 03000524 */   addiu     $a1, $zero, 0x3
     /* 1AB77C 002AB5FC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AB780 002AB600 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
@@ -156,11 +156,11 @@ glabel func_002AB3F0
     /* 1AB79C 002AB61C 00000000 */   nop
     /* 1AB7A0 002AB620 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1AB7A4 002AB624 EC8A8CC7 */  lwc1       $f12, %gp_rel(D_00663CDC)($gp)
-    /* 1AB7A8 002AB628 68A40A0C */  jal        func_002A91A0
+    /* 1AB7A8 002AB628 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1AB7AC 002AB62C 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1AB7B0 002AB630 01000424 */  addiu      $a0, $zero, 0x1
     /* 1AB7B4 002AB634 0C000524 */  addiu      $a1, $zero, 0xC
-    /* 1AB7B8 002AB638 68A40A0C */  jal        func_002A91A0
+    /* 1AB7B8 002AB638 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1AB7BC 002AB63C 06030046 */   mov.s     $f12, $f0
     /* 1AB7C0 002AB640 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AB7C4 002AB644 01000424 */  addiu      $a0, $zero, 0x1
@@ -251,7 +251,7 @@ glabel func_002AB3F0
     /* 1AB8FC 002AB77C 00000000 */   nop
     /* 1AB900 002AB780 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1AB904 002AB784 F08A8CC7 */  lwc1       $f12, %gp_rel(D_00663CE0)($gp)
-    /* 1AB908 002AB788 68A40A0C */  jal        func_002A91A0
+    /* 1AB908 002AB788 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1AB90C 002AB78C 06000524 */   addiu     $a1, $zero, 0x6
     /* 1AB910 002AB790 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AB914 002AB794 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
@@ -266,11 +266,11 @@ glabel func_002AB3F0
     /* 1AB934 002AB7B4 00000000 */   nop
     /* 1AB938 002AB7B8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1AB93C 002AB7BC F48A8CC7 */  lwc1       $f12, %gp_rel(D_00663CE4)($gp)
-    /* 1AB940 002AB7C0 68A40A0C */  jal        func_002A91A0
+    /* 1AB940 002AB7C0 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1AB944 002AB7C4 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1AB948 002AB7C8 01000424 */  addiu      $a0, $zero, 0x1
     /* 1AB94C 002AB7CC 0C000524 */  addiu      $a1, $zero, 0xC
-    /* 1AB950 002AB7D0 68A40A0C */  jal        func_002A91A0
+    /* 1AB950 002AB7D0 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1AB954 002AB7D4 06030046 */   mov.s     $f12, $f0
     /* 1AB958 002AB7D8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1AB95C 002AB7DC 01000424 */  addiu      $a0, $zero, 0x1
@@ -463,7 +463,7 @@ glabel func_002AB3F0
     /* 1ABC14 002ABA94 FC01A427 */   addiu     $a0, $sp, 0x1FC
     /* 1ABC18 002ABA98 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ABC1C 002ABA9C F88A8CC7 */  lwc1       $f12, %gp_rel(D_00663CE8)($gp)
-    /* 1ABC20 002ABAA0 68A40A0C */  jal        func_002A91A0
+    /* 1ABC20 002ABAA0 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1ABC24 002ABAA4 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1ABC28 002ABAA8 1844023C */  lui        $v0, (0x44180000 >> 16)
     /* 1ABC2C 002ABAAC 6000A427 */  addiu      $a0, $sp, 0x60
@@ -512,7 +512,7 @@ glabel func_002AB3F0
     /* 1ABCCC 002ABB4C 2D204002 */   daddu     $a0, $s2, $zero
     /* 1ABCD0 002ABB50 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ABCD4 002ABB54 048B8CC7 */  lwc1       $f12, %gp_rel(D_00663CF4)($gp)
-    /* 1ABCD8 002ABB58 68A40A0C */  jal        func_002A91A0
+    /* 1ABCD8 002ABB58 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1ABCDC 002ABB5C 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1ABCE0 002ABB60 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1ABCE4 002ABB64 7100013C */  lui        $at, %hi(D_0070988C)
@@ -533,7 +533,7 @@ glabel func_002AB3F0
     /* 1ABD1C 002ABB9C 00000000 */   nop
     /* 1ABD20 002ABBA0 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ABD24 002ABBA4 0C8B8CC7 */  lwc1       $f12, %gp_rel(D_00663CFC)($gp)
-    /* 1ABD28 002ABBA8 68A40A0C */  jal        func_002A91A0
+    /* 1ABD28 002ABBA8 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1ABD2C 002ABBAC 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1ABD30 002ABBB0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1ABD34 002ABBB4 7100013C */  lui        $at, %hi(D_0070988C)

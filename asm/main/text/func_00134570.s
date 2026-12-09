@@ -30,7 +30,7 @@ glabel func_00134570
     /* 34730 001345B0 46000010 */  b          .L001346CC
     /* 34734 001345B4 2D100000 */   daddu     $v0, $zero, $zero
   .L001345B8:
-    /* 34738 001345B8 BCEA040C */  jal        func_0013AAF0
+    /* 34738 001345B8 BCEA040C */  jal        FireInstantHitFromCar__7CWeaponFP8CVehiclebb
     /* 3473C 001345BC 2D280002 */   daddu     $a1, $s0, $zero
     /* 34740 001345C0 FF004230 */  andi       $v0, $v0, 0xFF
     /* 34744 001345C4 40004010 */  beqz       $v0, .L001346C8

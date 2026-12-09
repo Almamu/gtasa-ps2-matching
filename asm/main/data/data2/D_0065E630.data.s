@@ -9,7 +9,7 @@ nonmatching __vt__25CEventPedCollisionWithPed
 dlabel __vt__25CEventPedCollisionWithPed
     /* 55E7B0 0065E630 00000000 */ .word 0x00000000
     /* 55E7B4 0065E634 00000000 */ .word 0x00000000
-    /* 55E7B8 0065E638 A00C3E00 */ .word func_003E0CA0
+    /* 55E7B8 0065E638 A00C3E00 */ .word __dt__25CEventPedCollisionWithPedFv
     /* 55E7BC 0065E63C E0D33E00 */ .word func_003ED3E0
     /* 55E7C0 0065E640 F0D33E00 */ .word func_003ED3F0
     /* 55E7C4 0065E644 00D43E00 */ .word func_003ED400
@@ -20,7 +20,7 @@ dlabel __vt__25CEventPedCollisionWithPed
     /* 55E7D8 0065E658 C0F31300 */ .word nullsub_479__Fv
     /* 55E7DC 0065E65C B0821A00 */ .word func_001A82B0
     /* 55E7E0 0065E660 C0821A00 */ .word func_001A82C0
-    /* 55E7E4 0065E664 200D3E00 */ .word func_003E0D20
+    /* 55E7E4 0065E664 200D3E00 */ .word TakesPriorityOver__25CEventPedCollisionWithPedCFRC6CEvent
     /* 55E7E8 0065E668 D0F91900 */ .word func_0019F9D0
     /* 55E7EC 0065E66C 20F41300 */ .word func_0013F420
     /* 55E7F0 0065E670 E0E23D00 */ .word IsValid__6CEventCFP4CPed

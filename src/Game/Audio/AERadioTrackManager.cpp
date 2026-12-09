@@ -2189,7 +2189,7 @@ Int32 CAERadioTrackManager::ChooseDJBanterIndex(Int8 Station)
 Int32 CAERadioTrackManager::ChooseDJBanterIndexFromList(Int8 Station, int (*DJBanterList)[2])
 {
     Bool8 bDuplicateTrack;  // not initialised: with no variations the original reads whatever is in its slot
-    Int32 DJBanterIndex = -1, DJBanterOffsetIndex, DJBanterStartOffset, NumDJBanterVariations, i;
+    Int32 NumDJBanterVariations, DJBanterOffsetIndex, DJBanterStartOffset, DJBanterIndex = -1, i;
 
     // NUM_AUDIO_TRACKS marks a station with no banter of this kind
     if (DJBanterList[Station][0] != NUM_AUDIO_TRACKS)
@@ -2200,7 +2200,7 @@ Int32 CAERadioTrackManager::ChooseDJBanterIndexFromList(Int8 Station, int (*DJBa
         for (DJBanterOffsetIndex = 0; DJBanterOffsetIndex < NumDJBanterVariations; DJBanterOffsetIndex++)
         {
             DJBanterIndex =
-                DJBanterList[Station][0] + (DJBanterOffsetIndex + DJBanterStartOffset) % NumDJBanterVariations;
+                DJBanterList[Station][0] + (DJBanterStartOffset + DJBanterOffsetIndex) % NumDJBanterVariations;
             bDuplicateTrack = FALSE;
             // the history check bounds itself by the general banter list's size, whatever list it was given
             for (i = 0;

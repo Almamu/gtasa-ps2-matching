@@ -1255,7 +1255,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11C4E4 0021C364 23104300 */  subu       $v0, $v0, $v1
     /* 11C4E8 0021C368 C0100200 */  sll        $v0, $v0, 3
     /* 11C4EC 0021C36C 21104202 */  addu       $v0, $s2, $v0
-    /* 11C4F0 0021C370 3CAE080C */  jal        func_0022B8F0
+    /* 11C4F0 0021C370 3CAE080C */  jal        Process_DW_DogFightCam__4CCamFb
     /* 11C4F4 0021C374 74014424 */   addiu     $a0, $v0, 0x174
     /* 11C4F8 0021C378 42004014 */  bnez       $v0, .L0021C484
     /* 11C4FC 0021C37C 00000000 */   nop
@@ -1270,7 +1270,7 @@ glabel IsItTimeForNewcam__7CCameraFii
     /* 11C51C 0021C39C 23104300 */  subu       $v0, $v0, $v1
     /* 11C520 0021C3A0 C0100200 */  sll        $v0, $v0, 3
     /* 11C524 0021C3A4 21104202 */  addu       $v0, $s2, $v0
-    /* 11C528 0021C3A8 40AE080C */  jal        func_0022B900
+    /* 11C528 0021C3A8 40AE080C */  jal        Process_DW_FishCam__4CCamFb
     /* 11C52C 0021C3AC 74014424 */   addiu     $a0, $v0, 0x174
     /* 11C530 0021C3B0 34004014 */  bnez       $v0, .L0021C484
     /* 11C534 0021C3B4 00000000 */   nop

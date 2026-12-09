@@ -164,7 +164,7 @@ void CAudioEngine::Reset()
 
     m_ScriptAudioEntity.Reset();
 
-    m_GlobalWeaponAudioEntity.Reset();
+    // (the PS2 doesn't reset m_GlobalWeaponAudioEntity here: 0x580C90)
 
     CAEWeatherAudioEntity::StaticReset();
 

@@ -278,7 +278,7 @@ glabel func_0088FB70
     /* 25B0 0088FF30 00000000 */   nop
     /* 25B4 0088FF34 0600E016 */  bnez       $s7, .L0088FF50
     /* 25B8 0088FF38 2D202002 */   daddu     $a0, $s1, $zero
-    /* 25BC 0088FF3C 0805130C */  jal        func_004C1420
+    /* 25BC 0088FF3C 0805130C */  jal        GetDependentTexture__8CClothesFi
     /* 25C0 0088FF40 00000000 */   nop
     /* 25C4 0088FF44 80100200 */  sll        $v0, $v0, 2
     /* 25C8 0088FF48 21108202 */  addu       $v0, $s4, $v0
@@ -289,7 +289,7 @@ glabel func_0088FB70
     /* 25D8 0088FF58 A000A28F */  lw         $v0, 0xA0($sp)
     /* 25DC 0088FF5C 0000558C */  lw         $s5, 0x0($v0)
   .L0088FF60:
-    /* 25E0 0088FF60 0805130C */  jal        func_004C1420
+    /* 25E0 0088FF60 0805130C */  jal        GetDependentTexture__8CClothesFi
     /* 25E4 0088FF64 2D202002 */   daddu     $a0, $s1, $zero
     /* 25E8 0088FF68 2D208002 */  daddu      $a0, $s4, $zero
     /* 25EC 0088FF6C 2D28E002 */  daddu      $a1, $s7, $zero
@@ -310,7 +310,7 @@ glabel func_0088FB70
     /* 2620 0088FFA0 0000038E */  lw         $v1, 0x0($s0)
     /* 2624 0088FFA4 10004316 */  bne        $s2, $v1, .L0088FFE8
     /* 2628 0088FFA8 2D206002 */   daddu     $a0, $s3, $zero
-    /* 262C 0088FFAC 0805130C */  jal        func_004C1420
+    /* 262C 0088FFAC 0805130C */  jal        GetDependentTexture__8CClothesFi
     /* 2630 0088FFB0 00000000 */   nop
     /* 2634 0088FFB4 2D208002 */  daddu      $a0, $s4, $zero
     /* 2638 0088FFB8 2D28E002 */  daddu      $a1, $s7, $zero

@@ -700,7 +700,7 @@ glabel ProcessControl__5CBikeFv
     /* 225EBC 00325D3C 00000000 */  nop
   .L00325D40:
     /* 225EC0 00325D40 04004DC4 */  lwc1       $f13, 0x4($v0)
-    /* 225EC4 00325D44 D489070C */  jal        func_001E2750
+    /* 225EC4 00325D44 D489070C */  jal        MapCouldMoveInThisArea__8CCarCtrlFff
     /* 225EC8 00325D48 00006CC4 */   lwc1      $f12, 0x0($v1)
     /* 225ECC 00325D4C 20004014 */  bnez       $v0, .L00325DD0
     /* 225ED0 00325D50 00000000 */   nop
@@ -3822,7 +3822,7 @@ glabel ProcessControl__5CBikeFv
     /* 228C98 00328B18 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 228C9C 00328B1C 2D300000 */   daddu     $a2, $zero, $zero
     /* 228CA0 00328B20 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 228CA4 00328B24 ECA60F0C */  jal        func_003E9BB0
+    /* 228CA4 00328B24 ECA60F0C */  jal        __dt__19CEventVehicleOnFireFv
     /* 228CA8 00328B28 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 228CAC 00328B2C 00000000 */  nop
   .L00328B30:
@@ -4244,7 +4244,7 @@ glabel ProcessControl__5CBikeFv
     /* 2292A8 00329128 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 2292AC 0032912C 04006014 */  bnez       $v1, .L00329140
     /* 2292B0 00329130 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2292B4 00329134 841C070C */  jal        func_001C7210
+    /* 2292B4 00329134 841C070C */  jal        ScanForPedDanger__8CCarCtrlFP8CVehicle
     /* 2292B8 00329138 00000000 */   nop
     /* 2292BC 0032913C 00000000 */  nop
   .L00329140:

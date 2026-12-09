@@ -25,10 +25,10 @@ glabel func_00897170
     /* 9820 008971A0 2D980000 */   daddu     $s3, $zero, $zero
     /* 9824 008971A4 7C00123C */  lui        $s2, %hi(HospitalRestartPoints__8CRestart)
     /* 9828 008971A8 7C00113C */  lui        $s1, %hi(HospitalRestartHeadings__8CRestart)
-    /* 982C 008971AC 7C00103C */  lui        $s0, %hi(D_007C1740)
+    /* 982C 008971AC 7C00103C */  lui        $s0, %hi(HospitalRestartWhenToUse__8CRestart)
     /* 9830 008971B0 90165226 */  addiu      $s2, $s2, %lo(HospitalRestartPoints__8CRestart)
     /* 9834 008971B4 10173126 */  addiu      $s1, $s1, %lo(HospitalRestartHeadings__8CRestart)
-    /* 9838 008971B8 40171026 */  addiu      $s0, $s0, %lo(D_007C1740)
+    /* 9838 008971B8 40171026 */  addiu      $s0, $s0, %lo(HospitalRestartWhenToUse__8CRestart)
     /* 983C 008971BC 00000000 */  nop
   .L008971C0:
     /* 9840 008971C0 2D204002 */  daddu      $a0, $s2, $zero
@@ -59,10 +59,10 @@ glabel func_00897170
     /* 98A0 00897220 2D800000 */   daddu     $s0, $zero, $zero
     /* 98A4 00897224 7C00133C */  lui        $s3, %hi(PoliceRestartPoints__8CRestart)
     /* 98A8 00897228 7C00123C */  lui        $s2, %hi(PoliceRestartHeadings__8CRestart)
-    /* 98AC 0089722C 7C00113C */  lui        $s1, %hi(D_007C1820)
+    /* 98AC 0089722C 7C00113C */  lui        $s1, %hi(PoliceRestartWhenToUse__8CRestart)
     /* 98B0 00897230 70177326 */  addiu      $s3, $s3, %lo(PoliceRestartPoints__8CRestart)
     /* 98B4 00897234 F0175226 */  addiu      $s2, $s2, %lo(PoliceRestartHeadings__8CRestart)
-    /* 98B8 00897238 20183126 */  addiu      $s1, $s1, %lo(D_007C1820)
+    /* 98B8 00897238 20183126 */  addiu      $s1, $s1, %lo(PoliceRestartWhenToUse__8CRestart)
     /* 98BC 0089723C 00000000 */  nop
   .L00897240:
     /* 98C0 00897240 2D206002 */  daddu      $a0, $s3, $zero

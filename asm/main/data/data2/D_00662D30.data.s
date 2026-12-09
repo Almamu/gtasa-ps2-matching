@@ -9,7 +9,7 @@ nonmatching __vt__24CTaskComplexFleeShooting
 dlabel __vt__24CTaskComplexFleeShooting
     /* 562EB0 00662D30 00000000 */ .word 0x00000000
     /* 562EB4 00662D34 00000000 */ .word 0x00000000
-    /* 562EB8 00662D38 D0FD4E00 */ .word func_004EFDD0
+    /* 562EB8 00662D38 D0FD4E00 */ .word __dt__24CTaskComplexFleeShootingFv
     /* 562EBC 00662D3C F0104F00 */ .word Clone__24CTaskComplexFleeShootingCFv
     /* 562EC0 00662D40 70B02B00 */ .word func_002BB070
     /* 562EC4 00662D44 80B02B00 */ .word func_002BB080

@@ -22,7 +22,7 @@ glabel func_00516B50
     /* 416CF0 00516B70 03000010 */  b          .L00516B80
     /* 416CF4 00516B74 00000000 */   nop
   .L00516B78:
-    /* 416CF8 00516B78 3C47040C */  jal        func_00111CF0
+    /* 416CF8 00516B78 3C47040C */  jal        SetLightsForInfraredVisionDefaultObjects__Fv
     /* 416CFC 00516B7C 00000000 */   nop
   .L00516B80:
     /* 416D00 00516B80 0000BFDF */  ld         $ra, 0x0($sp)

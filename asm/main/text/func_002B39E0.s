@@ -353,7 +353,7 @@ glabel func_002B39E0
     /* 1B4068 002B3EE8 86790E0C */  jal        RpHAnimIDGetIndex
     /* 1B406C 002B3EEC A904E2A0 */   sb        $v0, 0x4A9($a3)
     /* 1B4070 002B3EF0 80990200 */  sll        $s3, $v0, 6
-    /* 1B4074 002B3EF4 84790E0C */  jal        func_0039E610
+    /* 1B4074 002B3EF4 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 1B4078 002B3EF8 2D200002 */   daddu     $a0, $s0, $zero
     /* 1B407C 002B3EFC 21105300 */  addu       $v0, $v0, $s3
     /* 1B4080 002B3F00 04ED140C */  jal        asinf
@@ -442,7 +442,7 @@ glabel func_002B39E0
     /* 1B41C4 002B4044 86790E0C */  jal        RpHAnimIDGetIndex
     /* 1B41C8 002B4048 29000524 */   addiu     $a1, $zero, 0x29
     /* 1B41CC 002B404C 80990200 */  sll        $s3, $v0, 6
-    /* 1B41D0 002B4050 84790E0C */  jal        func_0039E610
+    /* 1B41D0 002B4050 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 1B41D4 002B4054 2D200002 */   daddu     $a0, $s0, $zero
     /* 1B41D8 002B4058 21105300 */  addu       $v0, $v0, $s3
     /* 1B41DC 002B405C 04ED140C */  jal        asinf
@@ -647,7 +647,7 @@ glabel func_002B39E0
     /* 1B44DC 002B435C C0100200 */  sll        $v0, $v0, 3
     /* 1B44E0 002B4360 21104500 */  addu       $v0, $v0, $a1
     /* 1B44E4 002B4364 1000538C */  lw         $s3, 0x10($v0)
-    /* 1B44E8 002B4368 84790E0C */  jal        func_0039E610
+    /* 1B44E8 002B4368 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 1B44EC 002B436C 2D200002 */   daddu     $a0, $s0, $zero
     /* 1B44F0 002B4370 80191400 */  sll        $v1, $s4, 6
     /* 1B44F4 002B4374 21104300 */  addu       $v0, $v0, $v1
@@ -704,7 +704,7 @@ glabel func_002B39E0
     /* 1B45B8 002B4438 C0100200 */  sll        $v0, $v0, 3
     /* 1B45BC 002B443C 21104500 */  addu       $v0, $v0, $a1
     /* 1B45C0 002B4440 1000538C */  lw         $s3, 0x10($v0)
-    /* 1B45C4 002B4444 84790E0C */  jal        func_0039E610
+    /* 1B45C4 002B4444 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 1B45C8 002B4448 2D200002 */   daddu     $a0, $s0, $zero
     /* 1B45CC 002B444C 80191400 */  sll        $v1, $s4, 6
     /* 1B45D0 002B4450 21104300 */  addu       $v0, $v0, $v1

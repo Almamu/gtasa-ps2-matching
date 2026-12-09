@@ -150,8 +150,8 @@ glabel LoadCollision__9CColStoreF7CVectorb
     /* 29FC50 0039FAD0 5C00A0E7 */   swc1      $f0, 0x5C($sp)
     /* 29FC54 0039FAD4 00000000 */  nop
   .L0039FAD8:
-    /* 29FC58 0039FAD8 6F00133C */  lui        $s3, %hi(D_006F4BC0)
-    /* 29FC5C 0039FADC C04B7326 */  addiu      $s3, $s3, %lo(D_006F4BC0)
+    /* 29FC58 0039FAD8 6F00133C */  lui        $s3, %hi(MissionCleanUp__11CTheScripts)
+    /* 29FC5C 0039FADC C04B7326 */  addiu      $s3, $s3, %lo(MissionCleanUp__11CTheScripts)
     /* 29FC60 0039FAE0 2D900000 */  daddu      $s2, $zero, $zero
     /* 29FC64 0039FAE4 7C00B127 */  addiu      $s1, $sp, 0x7C
   .L0039FAE8:
@@ -160,7 +160,7 @@ glabel LoadCollision__9CColStoreF7CVectorb
     /* 29FC70 0039FAF0 0F008314 */  bne        $a0, $v1, .L0039FB30
     /* 29FC74 0039FAF4 00000000 */   nop
     /* 29FC78 0039FAF8 0400658E */  lw         $a1, 0x4($s3)
-    /* 29FC7C 0039FAFC DCFE070C */  jal        func_001FFB70
+    /* 29FC7C 0039FAFC DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 29FC80 0039FB00 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 29FC84 0039FB04 18004010 */  beqz       $v0, .L0039FB68
     /* 29FC88 0039FB08 00000000 */   nop
@@ -178,7 +178,7 @@ glabel LoadCollision__9CColStoreF7CVectorb
     /* 29FCB4 0039FB34 28008314 */  bne        $a0, $v1, .L0039FBD8
     /* 29FCB8 0039FB38 00000000 */   nop
     /* 29FCBC 0039FB3C 0400658E */  lw         $a1, 0x4($s3)
-    /* 29FCC0 0039FB40 ECFE070C */  jal        func_001FFBB0
+    /* 29FCC0 0039FB40 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 29FCC4 0039FB44 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 29FCC8 0039FB48 07004010 */  beqz       $v0, .L0039FB68
     /* 29FCCC 0039FB4C 00000000 */   nop

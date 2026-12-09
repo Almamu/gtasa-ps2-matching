@@ -9,7 +9,7 @@ nonmatching __vt__21CTaskInteriorGoToInfo
 dlabel __vt__21CTaskInteriorGoToInfo
     /* 5622F0 00662170 00000000 */ .word 0x00000000
     /* 5622F4 00662174 00000000 */ .word 0x00000000
-    /* 5622F8 00662178 70254B00 */ .word func_004B2570
+    /* 5622F8 00662178 70254B00 */ .word __dt__21CTaskInteriorGoToInfoFv
     /* 5622FC 0066217C D0254B00 */ .word Clone__21CTaskInteriorGoToInfoCFv
     /* 562300 00662180 70B02B00 */ .word func_002BB070
     /* 562304 00662184 80B02B00 */ .word func_002BB080

@@ -9,7 +9,7 @@ nonmatching __vt__21CTaskInteriorBeInShop
 dlabel __vt__21CTaskInteriorBeInShop
     /* 5623C0 00662240 00000000 */ .word 0x00000000
     /* 5623C4 00662244 00000000 */ .word 0x00000000
-    /* 5623C8 00662248 201F4B00 */ .word func_004B1F20
+    /* 5623C8 00662248 201F4B00 */ .word __dt__21CTaskInteriorBeInShopFv
     /* 5623CC 0066224C 801F4B00 */ .word Clone__21CTaskInteriorBeInShopCFv
     /* 5623D0 00662250 70B02B00 */ .word func_002BB070
     /* 5623D4 00662254 80B02B00 */ .word func_002BB080

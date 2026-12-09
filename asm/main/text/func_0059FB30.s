@@ -39,7 +39,7 @@ glabel func_0059FB30
     /* 49FD14 0059FB94 0000A0E4 */   swc1      $f0, 0x0($a1)
     /* 49FD18 0059FB98 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD1C 0059FB9C FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49FD20 0059FBA0 E47C160C */  jal        func_0059F390
+    /* 49FD20 0059FBA0 E47C160C */  jal        GetPlayerData__4CPedCFv
     /* 49FD24 0059FBA4 2D204000 */   daddu     $a0, $v0, $zero
     /* 49FD28 0059FBA8 0400448C */  lw         $a0, 0x4($v0)
     /* 49FD2C 0059FBAC 6500053C */  lui        $a1, %hi(D_0064AA58)
@@ -49,7 +49,7 @@ glabel func_0059FB30
     /* 49FD3C 0059FBBC 03000724 */   addiu     $a3, $zero, 0x3
     /* 49FD40 0059FBC0 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD44 0059FBC4 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49FD48 0059FBC8 E47C160C */  jal        func_0059F390
+    /* 49FD48 0059FBC8 E47C160C */  jal        GetPlayerData__4CPedCFv
     /* 49FD4C 0059FBCC 2D204000 */   daddu     $a0, $v0, $zero
     /* 49FD50 0059FBD0 0400448C */  lw         $a0, 0x4($v0)
     /* 49FD54 0059FBD4 6500053C */  lui        $a1, %hi(D_0064AA68)
@@ -60,7 +60,7 @@ glabel func_0059FB30
     /* 49FD68 0059FBE8 10000724 */   addiu     $a3, $zero, 0x10
     /* 49FD6C 0059FBEC 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD70 0059FBF0 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49FD74 0059FBF4 E47C160C */  jal        func_0059F390
+    /* 49FD74 0059FBF4 E47C160C */  jal        GetPlayerData__4CPedCFv
     /* 49FD78 0059FBF8 2D204000 */   daddu     $a0, $v0, $zero
     /* 49FD7C 0059FBFC 0400448C */  lw         $a0, 0x4($v0)
     /* 49FD80 0059FC00 6500053C */  lui        $a1, %hi(D_0064AA88)
@@ -81,7 +81,7 @@ glabel func_0059FB30
     /* 49FDBC 0059FC3C 2D204000 */   daddu     $a0, $v0, $zero
     /* 49FDC0 0059FC40 4B000424 */  addiu      $a0, $zero, 0x4B
   .L0059FC44:
-    /* 49FDC4 0059FC44 B47C160C */  jal        func_0059F2D0
+    /* 49FDC4 0059FC44 B47C160C */  jal        ClearVehiclePopulationCheats__6CCheatFQ26CCheat6eCheat
     /* 49FDC8 0059FC48 00000000 */   nop
     /* 49FDCC 0059FC4C 502F0B0C */  jal        ReclassifyLoadedCars__10CStreamingFv
     /* 49FDD0 0059FC50 00000000 */   nop

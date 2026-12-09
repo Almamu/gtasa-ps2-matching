@@ -75,7 +75,7 @@ glabel func_004BCC80
     /* 3BCEEC 004BCD6C 08004010 */  beqz       $v0, .L004BCD90
     /* 3BCEF0 004BCD70 2D804000 */   daddu     $s0, $v0, $zero
     /* 3BCEF4 004BCD74 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3BCEF8 004BCD78 2CAD0F0C */  jal        func_003EB4B0
+    /* 3BCEF8 004BCD78 2CAD0F0C */  jal        __ct__15CEventAreaCodesFP4CPed
     /* 3BCEFC 004BCD7C 2D284002 */   daddu     $a1, $s2, $zero
     /* 3BCF00 004BCD80 6600023C */  lui        $v0, %hi(D_0065D910)
     /* 3BCF04 004BCD84 10D94224 */  addiu      $v0, $v0, %lo(D_0065D910)
@@ -173,7 +173,7 @@ glabel func_004BCC80
     /* 3BD050 004BCED0 07004010 */  beqz       $v0, .L004BCEF0
     /* 3BD054 004BCED4 2D804000 */   daddu     $s0, $v0, $zero
     /* 3BD058 004BCED8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3BD05C 004BCEDC 2CAD0F0C */  jal        func_003EB4B0
+    /* 3BD05C 004BCEDC 2CAD0F0C */  jal        __ct__15CEventAreaCodesFP4CPed
     /* 3BD060 004BCEE0 2D284002 */   daddu     $a1, $s2, $zero
     /* 3BD064 004BCEE4 6600023C */  lui        $v0, %hi(D_0065D910)
     /* 3BD068 004BCEE8 10D94224 */  addiu      $v0, $v0, %lo(D_0065D910)
@@ -369,7 +369,7 @@ glabel func_004BCC80
     /* 3BD314 004BD194 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3BD318 004BD198 18A6060C */  jal        RemoveAllRandomPeds__11CPopulationFv
     /* 3BD31C 004BD19C 00000000 */   nop
-    /* 3BD320 004BD1A0 90F5120C */  jal        func_004BD640
+    /* 3BD320 004BD1A0 90F5120C */  jal        RequestAmbientPeds__10CEntryExitFv
     /* 3BD324 004BD1A4 2D206002 */   daddu     $a0, $s3, $zero
     /* 3BD328 004BD1A8 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3BD32C 004BD1AC 2D200000 */   daddu     $a0, $zero, $zero
@@ -393,18 +393,18 @@ glabel func_004BCC80
     /* 3BD370 004BD1F0 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3BD374 004BD1F4 2D200000 */   daddu     $a0, $zero, $zero
     /* 3BD378 004BD1F8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3BD37C 004BD1FC E4F5120C */  jal        func_004BD790
+    /* 3BD37C 004BD1FC E4F5120C */  jal        GenerateAmbientPeds__10CEntryExitFRC7CVector
     /* 3BD380 004BD200 A000A527 */   addiu     $a1, $sp, 0xA0
     /* 3BD384 004BD204 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 3BD388 004BD208 38A8120C */  jal        func_004AA0E0
     /* 3BD38C 004BD20C 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3BD390 004BD210 07004010 */  beqz       $v0, .L004BD230
     /* 3BD394 004BD214 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3BD398 004BD218 04100B0C */  jal        func_002C4010
+    /* 3BD398 004BD218 04100B0C */  jal        SetLoadVehiclesInLoadScene__10CStreamingFb
     /* 3BD39C 004BD21C 00000000 */   nop
     /* 3BD3A0 004BD220 A4100B0C */  jal        func_002C4290
     /* 3BD3A4 004BD224 A000A427 */   addiu     $a0, $sp, 0xA0
-    /* 3BD3A8 004BD228 04100B0C */  jal        func_002C4010
+    /* 3BD3A8 004BD228 04100B0C */  jal        SetLoadVehiclesInLoadScene__10CStreamingFb
     /* 3BD3AC 004BD22C 01000424 */   addiu     $a0, $zero, 0x1
   .L004BD230:
     /* 3BD3B0 004BD230 34EE090C */  jal        Resume__6CTimerFv
@@ -561,7 +561,7 @@ glabel func_004BCC80
     /* 3BD5E8 004BD468 00014230 */  andi       $v0, $v0, 0x100
     /* 3BD5EC 004BD46C 04004010 */  beqz       $v0, .L004BD480
     /* 3BD5F0 004BD470 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3BD5F4 004BD474 00F7120C */  jal        func_004BDC00
+    /* 3BD5F4 004BD474 00F7120C */  jal        WarpGangWithPlayer__10CEntryExitFP4CPed
     /* 3BD5F8 004BD478 2D284002 */   daddu     $a1, $s2, $zero
     /* 3BD5FC 004BD47C 00000000 */  nop
   .L004BD480:
@@ -577,7 +577,7 @@ glabel func_004BCC80
     /* 3BD624 004BD4A4 00804230 */  andi       $v0, $v0, 0x8000
     /* 3BD628 004BD4A8 1B004010 */  beqz       $v0, .L004BD518
     /* 3BD62C 004BD4AC 00000000 */   nop
-    /* 3BD630 004BD4B0 74F9120C */  jal        func_004BE5D0
+    /* 3BD630 004BD4B0 74F9120C */  jal        GetJustIndex__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
     /* 3BD634 004BD4B4 1C14848F */   lw        $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BD638 004BD4B8 1C14858F */  lw         $a1, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BD63C 004BD4BC 01000324 */  addiu      $v1, $zero, 0x1

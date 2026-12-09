@@ -283,7 +283,7 @@ glabel func_0047AED0
     /* 37B438 0047B2B8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 37B43C 0047B2BC 68004424 */   addiu     $a0, $v0, 0x68
     /* 37B440 0047B2C0 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 37B444 0047B2C4 30960F0C */  jal        func_003E58C0
+    /* 37B444 0047B2C4 30960F0C */  jal        __dt__29CEventPotentialWalkIntoObjectFv
     /* 37B448 0047B2C8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37B44C 0047B2CC 00000000 */  nop
   .L0047B2D0:

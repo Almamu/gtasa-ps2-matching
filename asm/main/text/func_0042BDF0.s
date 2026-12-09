@@ -17,8 +17,8 @@ glabel func_0042BDF0
     /* 32BF80 0042BE00 2D888000 */  daddu      $s1, $a0, $zero
     /* 32BF84 0042BE04 14002012 */  beqz       $s1, .L0042BE58
     /* 32BF88 0042BE08 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 32BF8C 0042BE0C 6600023C */  lui        $v0, %hi(D_00660110)
-    /* 32BF90 0042BE10 10014224 */  addiu      $v0, $v0, %lo(D_00660110)
+    /* 32BF8C 0042BE0C 6600023C */  lui        $v0, %hi(__vt__29CTaskComplexEnterBoatAsDriver)
+    /* 32BF90 0042BE10 10014224 */  addiu      $v0, $v0, %lo(__vt__29CTaskComplexEnterBoatAsDriver)
     /* 32BF94 0042BE14 000022AE */  sw         $v0, 0x0($s1)
     /* 32BF98 0042BE18 0C00248E */  lw         $a0, 0xC($s1)
     /* 32BF9C 0042BE1C 05008010 */  beqz       $a0, .L0042BE34

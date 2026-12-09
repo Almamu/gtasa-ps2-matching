@@ -69,7 +69,7 @@ glabel func_0050E310
     /* 40E568 0050E3E8 F815828F */  lw         $v0, %gp_rel(m_iNumJumps__17CStuntJumpManager)($gp)
     /* 40E56C 0050E3EC E015848F */  lw         $a0, %gp_rel(mp_poolStuntJumps__17CStuntJumpManager)($gp)
     /* 40E570 0050E3F0 01004224 */  addiu      $v0, $v0, 0x1
-    /* 40E574 0050E3F4 0839140C */  jal        func_0050E420
+    /* 40E574 0050E3F4 0839140C */  jal        GetJustIndex__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_FP10CStuntJump
     /* 40E578 0050E3F8 F81582AF */   sw        $v0, %gp_rel(m_iNumJumps__17CStuntJumpManager)($gp)
   .L0050E3FC:
     /* 40E57C 0050E3FC 4000BFDF */  ld         $ra, 0x40($sp)

@@ -50,7 +50,7 @@ glabel __dt__4CPedFv
     /* 90CD0 00190B50 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 90CD4 00190B54 00000000 */   nop
     /* 90CD8 00190B58 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* 90CDC 00190B5C 887E060C */  jal        func_0019FA20
+    /* 90CDC 00190B5C 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 90CE0 00190B60 2D282002 */   daddu     $a1, $s1, $zero
     /* 90CE4 00190B64 2D284000 */  daddu      $a1, $v0, $zero
     /* 90CE8 00190B68 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei

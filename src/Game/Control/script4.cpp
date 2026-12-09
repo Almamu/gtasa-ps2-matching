@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default
 // ahead of AudioEngine.h's handlingMgr.h: the original's file works out MIN_HORIZONTAL_ACCEL first (84ac60)
 #include "../Core/Camera.h"
 #include "script.h"
@@ -189,7 +190,7 @@ void CTheScripts::AddToInvisibilitySwapArray(CEntity *pEnt, bool bVisible)
     }
     else
     {
-        if (bVisible == false)
+        if (!bVisible) // tested without masking (0x316FC0)
         {
             loop = 0;
             while (loop < NUM_INVISIBILITY_SETTINGS && !Found)

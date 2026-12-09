@@ -119,7 +119,7 @@ public:
     void GetVirtualChannelSoundLengths(Int16 *pSoundLengths);
     void GetVirtualChannelSoundLoopStartTimes(Int16 *pSoundLoopStartTimes);
     int GetTrackPlayTime();  // the PS2's long is 64 bits: callers pass it on as an int unconverted (0x559AB4)
-    long int GetTrackLengthMs();
+    int GetTrackLengthMs();  // an int on the PS2, like GetTrackPlayTime: stored unconverted (0x55993C)
     int GetActiveTrackID();
     int GetPlayingTrackID();
     void LoadSoundBank(UInt16 BankID, Int16 BankSlotID);
@@ -128,8 +128,10 @@ public:
     void LoadSound(UInt16 BankID, UInt16 SoundID, Int16 BankSlotID);
     Bool8 IsSoundLoaded(UInt16 BankID, UInt16 SoundID, Int16 BankSlotID);
     UInt8 GetSoundLoadingStatus(UInt16 BankID, UInt16 SoundID, Int16 BankSlotID);
+    // the PS2's takes no frequency (0x558240: CAECutsceneTrackManager::StartTrackPlayback and CAESoundManager::Service
+    // pass none)
     void PlaySound(Int16 ClientHandle, UInt16 Channel, UInt16 SoundID, UInt16 BankSlotID, Int16 StartOffsetMs,
-                   Int16 SoundFlags, float FrequencyFac);
+                   Int16 SoundFlags);
     void StopSound(Int16 ClientHandle, UInt16 Channel);
     void SetChannelVolume(Int16 ClientHandle, UInt16 Channel, float fVolume, Bool8 bInvertPhase);
     void SetChannelPosition(Int16 ClientHandle, UInt16 Channel, CVector *pPosition, Bool8 bForceFront);

@@ -220,7 +220,7 @@ glabel func_0046A510
     /* 36A998 0046A818 86790E0C */  jal        RpHAnimIDGetIndex
     /* 36A99C 0046A81C 2D202002 */   daddu     $a0, $s1, $zero
     /* 36A9A0 0046A820 2DA84000 */  daddu      $s5, $v0, $zero
-    /* 36A9A4 0046A824 84790E0C */  jal        func_0039E610
+    /* 36A9A4 0046A824 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 36A9A8 0046A828 2D202002 */   daddu     $a0, $s1, $zero
     /* 36A9AC 0046A82C 80191500 */  sll        $v1, $s5, 6
     /* 36A9B0 0046A830 2D202002 */  daddu      $a0, $s1, $zero
@@ -229,7 +229,7 @@ glabel func_0046A510
     /* 36A9BC 0046A83C 86790E0C */  jal        RpHAnimIDGetIndex
     /* 36A9C0 0046A840 30005424 */   addiu     $s4, $v0, 0x30
     /* 36A9C4 0046A844 2DA84000 */  daddu      $s5, $v0, $zero
-    /* 36A9C8 0046A848 84790E0C */  jal        func_0039E610
+    /* 36A9C8 0046A848 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 36A9CC 0046A84C 2D202002 */   daddu     $a0, $s1, $zero
     /* 36A9D0 0046A850 80191500 */  sll        $v1, $s5, 6
     /* 36A9D4 0046A854 2D202002 */  daddu      $a0, $s1, $zero
@@ -238,7 +238,7 @@ glabel func_0046A510
     /* 36A9E0 0046A860 86790E0C */  jal        RpHAnimIDGetIndex
     /* 36A9E4 0046A864 30005324 */   addiu     $s3, $v0, 0x30
     /* 36A9E8 0046A868 2DA84000 */  daddu      $s5, $v0, $zero
-    /* 36A9EC 0046A86C 84790E0C */  jal        func_0039E610
+    /* 36A9EC 0046A86C 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 36A9F0 0046A870 2D202002 */   daddu     $a0, $s1, $zero
     /* 36A9F4 0046A874 80191500 */  sll        $v1, $s5, 6
     /* 36A9F8 0046A878 2D202002 */  daddu      $a0, $s1, $zero
@@ -247,7 +247,7 @@ glabel func_0046A510
     /* 36AA04 0046A884 86790E0C */  jal        RpHAnimIDGetIndex
     /* 36AA08 0046A888 30005224 */   addiu     $s2, $v0, 0x30
     /* 36AA0C 0046A88C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 36AA10 0046A890 84790E0C */  jal        func_0039E610
+    /* 36AA10 0046A890 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 36AA14 0046A894 2DA84000 */   daddu     $s5, $v0, $zero
     /* 36AA18 0046A898 1400038E */  lw         $v1, 0x14($s0)
     /* 36AA1C 0046A89C 80211500 */  sll        $a0, $s5, 6
@@ -455,7 +455,7 @@ glabel func_0046A510
     /* 36AD24 0046ABA4 00000000 */   nop
     /* 36AD28 0046ABA8 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 36AD2C 0046ABAC 1800048E */   lw        $a0, 0x18($s0)
-    /* 36AD30 0046ABB0 84790E0C */  jal        func_0039E610
+    /* 36AD30 0046ABB0 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 36AD34 0046ABB4 2D204000 */   daddu     $a0, $v0, $zero
     /* 36AD38 0046ABB8 F00040C4 */  lwc1       $f0, 0xF0($v0)
     /* 36AD3C 0046ABBC 10138383 */  lb         $v1, %gp_rel(D_0066C500)($gp)

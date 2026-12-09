@@ -783,7 +783,7 @@ glabel Update__15CProjectileInfoFv
     /* 32338 001321B8 B001A0E7 */  swc1       $f0, 0x1B0($sp)
     /* 3233C 001321BC 94898CC7 */  lwc1       $f12, %gp_rel(D_00663B84)($gp)
     /* 32340 001321C0 0800448E */  lw         $a0, 0x8($s2)
-    /* 32344 001321C4 54FB040C */  jal        func_0013ED50
+    /* 32344 001321C4 54FB040C */  jal        EvaluateTargetForHeatSeekingMissile__7CWeaponFP7CEntityR7CVectorR7CVectorfbP7CEntity
     /* 32348 001321C8 2D400000 */   daddu     $t0, $zero, $zero
     /* 3234C 001321CC 00A08044 */  mtc1       $zero, $f20
     /* 32350 001321D0 2D880000 */  daddu      $s1, $zero, $zero
@@ -813,7 +813,7 @@ glabel Update__15CProjectileInfoFv
     /* 323AC 0013222C B001A527 */  addiu      $a1, $sp, 0x1B0
     /* 323B0 00132230 C001A627 */  addiu      $a2, $sp, 0x1C0
     /* 323B4 00132234 01000724 */  addiu      $a3, $zero, 0x1
-    /* 323B8 00132238 54FB040C */  jal        func_0013ED50
+    /* 323B8 00132238 54FB040C */  jal        EvaluateTargetForHeatSeekingMissile__7CWeaponFP7CEntityR7CVectorR7CVectorfbP7CEntity
     /* 323BC 0013223C 2D400000 */   daddu     $t0, $zero, $zero
     /* 323C0 00132240 34001446 */  c.lt.s     $f0, $f20
     /* 323C4 00132244 03000145 */  bc1t       .L00132254

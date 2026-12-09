@@ -20,7 +20,7 @@ glabel func_00480220
     /* 3803BC 0048023C 6600023C */  lui        $v0, %hi(D_00661B60)
     /* 3803C0 00480240 2D280000 */  daddu      $a1, $zero, $zero
     /* 3803C4 00480244 601B4224 */  addiu      $v0, $v0, %lo(D_00661B60)
-    /* 3803C8 00480248 28830F0C */  jal        func_003E0CA0
+    /* 3803C8 00480248 28830F0C */  jal        __dt__25CEventPedCollisionWithPedFv
     /* 3803CC 0048024C 000022AE */   sw        $v0, 0x0($s1)
     /* 3803D0 00480250 3C141000 */  dsll32     $v0, $s0, 16
     /* 3803D4 00480254 3F140200 */  dsra32     $v0, $v0, 16

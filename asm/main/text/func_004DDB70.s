@@ -173,7 +173,7 @@ glabel func_004DDB70
     /* 3DDF44 004DDDC4 00000000 */   nop
     /* 3DDF48 004DDDC8 2D200002 */  daddu      $a0, $s0, $zero
     /* 3DDF4C 004DDDCC 2D286002 */  daddu      $a1, $s3, $zero
-    /* 3DDF50 004DDDD0 64560F0C */  jal        func_003D5990
+    /* 3DDF50 004DDDD0 64560F0C */  jal        AttachToBone__10FxSystem_cFP7CEntityi
     /* 3DDF54 004DDDD4 05000624 */   addiu     $a2, $zero, 0x5
     /* 3DDF58 004DDDD8 EC550F0C */  jal        PlayAndKill__10FxSystem_cFv
     /* 3DDF5C 004DDDDC 2D200002 */   daddu     $a0, $s0, $zero

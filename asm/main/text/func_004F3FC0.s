@@ -222,7 +222,7 @@ glabel UpdatePercentages__9CPopCycleFv
     /* 3F4430 004F42B0 01000446 */  sub.s      $f0, $f0, $f4
     /* 3F4434 004F42B4 081580E7 */  swc1       $f0, %gp_rel(D_0066C6F8)($gp)
   .L004F42B8:
-    /* 3F4438 004F42B8 94D2130C */  jal        func_004F4A50
+    /* 3F4438 004F42B8 94D2130C */  jal        GetCurrentPercDealers__9CPopCycleFv
     /* 3F443C 004F42BC 00000000 */   nop
     /* 3F4440 004F42C0 00088244 */  mtc1       $v0, $f1
     /* 3F4444 004F42C4 FC1480C7 */  lwc1       $f0, %gp_rel(D_0066C6EC)($gp)
@@ -231,7 +231,7 @@ glabel UpdatePercentages__9CPopCycleFv
     /* 3F4450 004F42D0 0AD74234 */  ori        $v0, $v0, (0x3C23D70A & 0xFFFF)
     /* 3F4454 004F42D4 42000146 */  mul.s      $f1, $f0, $f1
     /* 3F4458 004F42D8 00008244 */  mtc1       $v0, $f0
-    /* 3F445C 004F42DC A4D2130C */  jal        func_004F4A90
+    /* 3F445C 004F42DC A4D2130C */  jal        GetCurrentPercGangs__9CPopCycleFv
     /* 3F4460 004F42E0 02060146 */   mul.s     $f24, $f0, $f1
     /* 3F4464 004F42E4 00088244 */  mtc1       $v0, $f1
     /* 3F4468 004F42E8 001580C7 */  lwc1       $f0, %gp_rel(D_0066C6F0)($gp)
@@ -240,7 +240,7 @@ glabel UpdatePercentages__9CPopCycleFv
     /* 3F4474 004F42F4 0AD74234 */  ori        $v0, $v0, (0x3C23D70A & 0xFFFF)
     /* 3F4478 004F42F8 42000146 */  mul.s      $f1, $f0, $f1
     /* 3F447C 004F42FC 00008244 */  mtc1       $v0, $f0
-    /* 3F4480 004F4300 B4D2130C */  jal        func_004F4AD0
+    /* 3F4480 004F4300 B4D2130C */  jal        GetCurrentPercCops__9CPopCycleFv
     /* 3F4484 004F4304 C2050146 */   mul.s     $f23, $f0, $f1
     /* 3F4488 004F4308 00088244 */  mtc1       $v0, $f1
     /* 3F448C 004F430C 041580C7 */  lwc1       $f0, %gp_rel(D_0066C6F4)($gp)
@@ -249,7 +249,7 @@ glabel UpdatePercentages__9CPopCycleFv
     /* 3F4498 004F4318 0AD74234 */  ori        $v0, $v0, (0x3C23D70A & 0xFFFF)
     /* 3F449C 004F431C 42000146 */  mul.s      $f1, $f0, $f1
     /* 3F44A0 004F4320 00008244 */  mtc1       $v0, $f0
-    /* 3F44A4 004F4324 0CD3130C */  jal        func_004F4C30
+    /* 3F44A4 004F4324 0CD3130C */  jal        GetCurrentPercOther_Cars__9CPopCycleFv
     /* 3F44A8 004F4328 82050146 */   mul.s     $f22, $f0, $f1
     /* 3F44AC 004F432C 00088244 */  mtc1       $v0, $f1
     /* 3F44B0 004F4330 081580C7 */  lwc1       $f0, %gp_rel(D_0066C6F8)($gp)
@@ -267,7 +267,7 @@ glabel UpdatePercentages__9CPopCycleFv
     /* 3F44E0 004F4360 0AD74234 */  ori        $v0, $v0, (0x3C23D70A & 0xFFFF)
     /* 3F44E4 004F4364 42000146 */  mul.s      $f1, $f0, $f1
     /* 3F44E8 004F4368 00008244 */  mtc1       $v0, $f0
-    /* 3F44EC 004F436C 74D2130C */  jal        func_004F49D0
+    /* 3F44EC 004F436C 74D2130C */  jal        GetCurrentMaxNumPeds__9CPopCycleFv
     /* 3F44F0 004F4370 02050146 */   mul.s     $f20, $f0, $f1
     /* 3F44F4 004F4374 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* 3F44F8 004F4378 2D804000 */   daddu     $s0, $v0, $zero
@@ -334,25 +334,25 @@ glabel UpdatePercentages__9CPopCycleFv
     /* 3F45DC 004F445C 02B80146 */  mul.s      $f0, $f23, $f1
     /* 3F45E0 004F4460 101580E7 */  swc1       $f0, %gp_rel(m_NumGangs_Peds__9CPopCycle)($gp)
     /* 3F45E4 004F4464 02B00146 */  mul.s      $f0, $f22, $f1
-    /* 3F45E8 004F4468 84D2130C */  jal        func_004F4A10
+    /* 3F45E8 004F4468 84D2130C */  jal        GetCurrentMaxNumCars__9CPopCycleFv
     /* 3F45EC 004F446C 141580E7 */   swc1      $f0, %gp_rel(m_NumCops_Peds__9CPopCycle)($gp)
     /* 3F45F0 004F4470 00008244 */  mtc1       $v0, $f0
     /* 3F45F4 004F4474 00000000 */  nop
     /* 3F45F8 004F4478 20008046 */  cvt.s.w    $f0, $f0
     /* 3F45FC 004F447C 02C00046 */  mul.s      $f0, $f24, $f0
-    /* 3F4600 004F4480 84D2130C */  jal        func_004F4A10
+    /* 3F4600 004F4480 84D2130C */  jal        GetCurrentMaxNumCars__9CPopCycleFv
     /* 3F4604 004F4484 1C1580E7 */   swc1      $f0, %gp_rel(m_NumDealers_Cars__9CPopCycle)($gp)
     /* 3F4608 004F4488 00008244 */  mtc1       $v0, $f0
     /* 3F460C 004F448C 00000000 */  nop
     /* 3F4610 004F4490 20008046 */  cvt.s.w    $f0, $f0
     /* 3F4614 004F4494 02B80046 */  mul.s      $f0, $f23, $f0
-    /* 3F4618 004F4498 84D2130C */  jal        func_004F4A10
+    /* 3F4618 004F4498 84D2130C */  jal        GetCurrentMaxNumCars__9CPopCycleFv
     /* 3F461C 004F449C 201580E7 */   swc1      $f0, %gp_rel(m_NumGangs_Cars__9CPopCycle)($gp)
     /* 3F4620 004F44A0 00008244 */  mtc1       $v0, $f0
     /* 3F4624 004F44A4 00000000 */  nop
     /* 3F4628 004F44A8 20008046 */  cvt.s.w    $f0, $f0
     /* 3F462C 004F44AC 02B00046 */  mul.s      $f0, $f22, $f0
-    /* 3F4630 004F44B0 84D2130C */  jal        func_004F4A10
+    /* 3F4630 004F44B0 84D2130C */  jal        GetCurrentMaxNumCars__9CPopCycleFv
     /* 3F4634 004F44B4 241580E7 */   swc1      $f0, %gp_rel(m_NumCops_Cars__9CPopCycle)($gp)
     /* 3F4638 004F44B8 00008244 */  mtc1       $v0, $f0
     /* 3F463C 004F44BC 00000000 */  nop

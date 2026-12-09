@@ -13,20 +13,20 @@ glabel func_0065A310
     /* 55A490 0065A310 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 55A494 0065A314 8400043C */  lui        $a0, %hi(ms_informFriendsEvents__24CInformFriendsEventQueue)
     /* 55A498 0065A318 3E00053C */  lui        $a1, %hi(__ct__19CInformFriendsEventFv)
-    /* 55A49C 0065A31C 3E00063C */  lui        $a2, %hi(func_003DE610)
+    /* 55A49C 0065A31C 3E00063C */  lui        $a2, %hi(__dt__19CInformFriendsEventFv)
     /* 55A4A0 0065A320 0000BFFF */  sd         $ra, 0x0($sp)
     /* 55A4A4 0065A324 10E78424 */  addiu      $a0, $a0, %lo(ms_informFriendsEvents__24CInformFriendsEventQueue)
     /* 55A4A8 0065A328 F0E5A524 */  addiu      $a1, $a1, %lo(__ct__19CInformFriendsEventFv)
-    /* 55A4AC 0065A32C 10E6C624 */  addiu      $a2, $a2, %lo(func_003DE610)
+    /* 55A4AC 0065A32C 10E6C624 */  addiu      $a2, $a2, %lo(__dt__19CInformFriendsEventFv)
     /* 55A4B0 0065A330 0C000724 */  addiu      $a3, $zero, 0xC
     /* 55A4B4 0065A334 1859150C */  jal        __construct_array
     /* 55A4B8 0065A338 08000824 */   addiu     $t0, $zero, 0x8
-    /* 55A4BC 0065A33C 8400043C */  lui        $a0, %hi(D_0083E770)
+    /* 55A4BC 0065A33C 8400043C */  lui        $a0, %hi(ms_informGroupEvents__22CInformGroupEventQueue)
     /* 55A4C0 0065A340 3E00053C */  lui        $a1, %hi(__ct__17CInformGroupEventFv)
-    /* 55A4C4 0065A344 3E00063C */  lui        $a2, %hi(func_003DE9C0)
-    /* 55A4C8 0065A348 70E78424 */  addiu      $a0, $a0, %lo(D_0083E770)
+    /* 55A4C4 0065A344 3E00063C */  lui        $a2, %hi(__dt__17CInformGroupEventFv)
+    /* 55A4C8 0065A348 70E78424 */  addiu      $a0, $a0, %lo(ms_informGroupEvents__22CInformGroupEventQueue)
     /* 55A4CC 0065A34C A0E9A524 */  addiu      $a1, $a1, %lo(__ct__17CInformGroupEventFv)
-    /* 55A4D0 0065A350 C0E9C624 */  addiu      $a2, $a2, %lo(func_003DE9C0)
+    /* 55A4D0 0065A350 C0E9C624 */  addiu      $a2, $a2, %lo(__dt__17CInformGroupEventFv)
     /* 55A4D4 0065A354 10000724 */  addiu      $a3, $zero, 0x10
     /* 55A4D8 0065A358 1859150C */  jal        __construct_array
     /* 55A4DC 0065A35C 08000824 */   addiu     $t0, $zero, 0x8

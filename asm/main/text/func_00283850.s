@@ -54,9 +54,9 @@ glabel func_00283850
     /* 183A60 002838E0 01003126 */  addiu      $s1, $s1, 0x1
     /* 183A64 002838E4 F4FF4014 */  bnez       $v0, .L002838B8
     /* 183A68 002838E8 D4021026 */   addiu     $s0, $s0, 0x2D4
-    /* 183A6C 002838EC 547A0F0C */  jal        func_003DE950
+    /* 183A6C 002838EC 547A0F0C */  jal        Process__24CInformFriendsEventQueueFv
     /* 183A70 002838F0 00000000 */   nop
-    /* 183A74 002838F4 847B0F0C */  jal        func_003DEE10
+    /* 183A74 002838F4 847B0F0C */  jal        Process__22CInformGroupEventQueueFv
     /* 183A78 002838F8 00000000 */   nop
     /* 183A7C 002838FC 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 183A80 00283900 00000000 */   nop
@@ -512,7 +512,7 @@ glabel func_00283850
     /* 1840CC 00283F4C 03030146 */  div.s      $f12, $f0, $f1
     /* 1840D0 00283F50 00000000 */  nop
     /* 1840D4 00283F54 00000000 */  nop
-    /* 1840D8 00283F58 BCE9130C */  jal        func_004FA6F0
+    /* 1840D8 00283F58 BCE9130C */  jal        Update__16IKChainManager_cFf
     /* 1840DC 00283F5C 00000000 */   nop
     /* 1840E0 00283F60 28100A0C */  jal        func_002840A0
     /* 1840E4 00283F64 00000000 */   nop

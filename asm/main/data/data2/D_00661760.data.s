@@ -15,7 +15,7 @@ dlabel __vt__25CTaskComplexPolicePursuit
     /* 5618F4 00661774 80B02B00 */ .word func_002BB080
     /* 5618F8 00661778 50184700 */ .word func_00471850
     /* 5618FC 0066177C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 561900 00661780 E0C84600 */ .word func_0046C8E0
+    /* 561900 00661780 E0C84600 */ .word MakeAbortable__25CTaskComplexPolicePursuitFP4CPediPC6CEvent
     /* 561904 00661784 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 561908 00661788 00C94600 */ .word func_0046C900
     /* 56190C 0066178C 10C94600 */ .word CreateFirstSubTask__25CTaskComplexPolicePursuitFP4CPed

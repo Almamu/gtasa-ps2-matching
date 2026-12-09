@@ -122,7 +122,7 @@ glabel func_004F8E90
     /* 3F91AC 004F902C 00000000 */  nop
   .L004F9030:
     /* 3F91B0 004F9030 10000526 */  addiu      $a1, $s0, 0x10
-    /* 3F91B4 004F9034 04E6130C */  jal        func_004F9810
+    /* 3F91B4 004F9034 04E6130C */  jal        EulerToQuat__10BoneNode_cFP5RwV3dP6RtQuat
     /* 3F91B8 004F9038 6000A427 */   addiu     $a0, $sp, 0x60
     /* 3F91BC 004F903C 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3F91C0 004F9040 0400B5C7 */  lwc1       $f21, 0x4($sp)

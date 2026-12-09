@@ -53,7 +53,7 @@ glabel func_0088E340
     /* A50 0088E3D0 0D000010 */  b          .L0088E408
     /* A54 0088E3D4 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E3D8:
-    /* A58 0088E3D8 8039140C */  jal        func_0050E600
+    /* A58 0088E3D8 8039140C */  jal        RegisterPlugins__14CCarFXRendererFv
     /* A5C 0088E3DC 00000000 */   nop
     /* A60 0088E3E0 03004014 */  bnez       $v0, .L0088E3F0
     /* A64 0088E3E4 00000000 */   nop

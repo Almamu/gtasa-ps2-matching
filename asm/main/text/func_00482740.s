@@ -137,7 +137,7 @@ glabel ProcessAfterPreRender__16CPedIntelligenceFv
     /* 382A98 00482918 86790E0C */  jal        RpHAnimIDGetIndex
     /* 382A9C 0048291C 2D202002 */   daddu     $a0, $s1, $zero
     /* 382AA0 00482920 2D202002 */  daddu      $a0, $s1, $zero
-    /* 382AA4 00482924 84790E0C */  jal        func_0039E610
+    /* 382AA4 00482924 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 382AA8 00482928 2D884000 */   daddu     $s1, $v0, $zero
     /* 382AAC 0048292C 80211100 */  sll        $a0, $s1, 6
     /* 382AB0 00482930 4C3D033C */  lui        $v1, (0x3D4CCCCD >> 16)

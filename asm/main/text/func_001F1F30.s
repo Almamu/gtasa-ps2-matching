@@ -213,7 +213,7 @@ glabel func_001F1F30
     /* F23B4 001F2234 00000000 */   nop
     /* F23B8 001F2238 7404A48F */  lw         $a0, 0x474($sp)
     /* F23BC 001F223C 7C04A527 */  addiu      $a1, $sp, 0x47C
-    /* F23C0 001F2240 6CD3070C */  jal        func_001F4DB0
+    /* F23C0 001F2240 6CD3070C */  jal        GetRoadBlockNodeInfo__11CRoadBlocksF12CNodeAddressRfR7CVector
     /* F23C4 001F2244 5004A627 */   addiu     $a2, $sp, 0x450
     /* F23C8 001F2248 AD024010 */  beqz       $v0, .L001F2D00
     /* F23CC 001F224C 00000000 */   nop
@@ -548,7 +548,7 @@ glabel func_001F1F30
     /* F28E0 001F2760 00000000 */   nop
     /* F28E4 001F2764 7004A48F */  lw         $a0, 0x470($sp)
     /* F28E8 001F2768 7804A527 */  addiu      $a1, $sp, 0x478
-    /* F28EC 001F276C 6CD3070C */  jal        func_001F4DB0
+    /* F28EC 001F276C 6CD3070C */  jal        GetRoadBlockNodeInfo__11CRoadBlocksF12CNodeAddressRfR7CVector
     /* F28F0 001F2770 4004A627 */   addiu     $a2, $sp, 0x440
     /* F28F4 001F2774 F8004010 */  beqz       $v0, .L001F2B58
     /* F28F8 001F2778 00000000 */   nop

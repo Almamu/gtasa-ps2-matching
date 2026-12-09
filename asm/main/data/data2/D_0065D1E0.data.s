@@ -10,7 +10,7 @@ dlabel __vt__13FxInfoForce_c
     /* 55D360 0065D1E0 00000000 */ .word 0x00000000
     /* 55D364 0065D1E4 00000000 */ .word 0x00000000
     /* 55D368 0065D1E8 402A3D00 */ .word func_003D2A40
-    /* 55D36C 0065D1EC 80003D00 */ .word func_003D0080
+    /* 55D36C 0065D1EC 80003D00 */ .word Load__13FxInfoForce_cFii
     /* 55D370 0065D1F0 A0003D00 */ .word GetValue__13FxInfoForce_cFffffUcPv
     /* 55D374 0065D1F4 00000000 */ .word 0x00000000
     /* 55D378 0065D1F8 00000000 */ .word 0x00000000

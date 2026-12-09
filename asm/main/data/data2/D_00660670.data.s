@@ -15,7 +15,7 @@ dlabel __vt__30CTaskSimpleCarSlowBeDraggedOut
     /* 560804 00660684 A0FA1F00 */ .word func_001FFAA0
     /* 560808 00660688 40ED4300 */ .word func_0043ED40
     /* 56080C 0066068C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560810 00660690 10B14300 */ .word func_0043B110
+    /* 560810 00660690 10B14300 */ .word MakeAbortable__30CTaskSimpleCarSlowBeDraggedOutFP4CPediPC6CEvent
     /* 560814 00660694 B0B14300 */ .word func_0043B1B0
     /* 560818 00660698 20B34300 */ .word func_0043B320
     /* 56081C 0066069C 00000000 */ .word 0x00000000

@@ -53,3 +53,7 @@ IncrementStat__6CStatsFUsf = 0x002D2B00; // type:func
 // "@@@@(#)$Id:", data of its own after CTaskSimpleCower's "Cower" (0x650AA8), which then fills its asm file
 // (tools/gen-split.py splits the analysis at every symbol)
 D_00650AB0 = 0x00650AB0;
+
+// a table of vu_005D8120 pointers after CPopulation::RequestAmbientPeds' TRICAS model IDs (0x626110, 8 words), which
+// then fill their asm file
+D_00626130 = 0x00626130;

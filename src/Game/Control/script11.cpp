@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default
 // the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
 #pragma auto_inline on
 #include "../Objects/CutsceneObject.h"
@@ -190,13 +191,13 @@ void CTheScripts::UseSwitchJumpTable(Int32 *pJumpAddress)
 
     *pJumpAddress = 0;
 
+    bFound = FALSE;
     Lowest = 0;
     Highest = NumberOfEntriesInSwitchTable - 1;
-    bFound = FALSE;
 
-    while (!bFound && Highest - Lowest > 1)
+    while (bFound == FALSE && Highest - Lowest > 1) // masked (0x500A88)
     {
-        CurrentCheckIndex = (Lowest + Highest) / 2;
+        CurrentCheckIndex = (Highest + Lowest) / 2;
         if (ValueToCheckInSwitchStatement == SwitchJumpTable[CurrentCheckIndex].Value)
         {
             *pJumpAddress = SwitchJumpTable[CurrentCheckIndex].Address;
@@ -212,7 +213,7 @@ void CTheScripts::UseSwitchJumpTable(Int32 *pJumpAddress)
         }
     }
 
-    if (!bFound)
+    if (bFound == FALSE)
     {
         if (ValueToCheckInSwitchStatement == SwitchJumpTable[Highest].Value)
         {

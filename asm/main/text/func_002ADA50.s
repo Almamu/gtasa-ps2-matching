@@ -30,20 +30,20 @@ glabel func_002ADA50
     /* 1ADC10 002ADA90 00000000 */   nop
     /* 1ADC14 002ADA94 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ADC18 002ADA98 288B8CC7 */  lwc1       $f12, %gp_rel(D_00663D18)($gp)
-    /* 1ADC1C 002ADA9C 68A40A0C */  jal        func_002A91A0
+    /* 1ADC1C 002ADA9C 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1ADC20 002ADAA0 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1ADC24 002ADAA4 01000424 */  addiu      $a0, $zero, 0x1
     /* 1ADC28 002ADAA8 0C000524 */  addiu      $a1, $zero, 0xC
-    /* 1ADC2C 002ADAAC 68A40A0C */  jal        func_002A91A0
+    /* 1ADC2C 002ADAAC 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1ADC30 002ADAB0 06030046 */   mov.s     $f12, $f0
     /* 1ADC34 002ADAB4 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ADC38 002ADAB8 2C8B8CC7 */  lwc1       $f12, %gp_rel(D_00663D1C)($gp)
     /* 1ADC3C 002ADABC 46050046 */  mov.s      $f21, $f0
-    /* 1ADC40 002ADAC0 68A40A0C */  jal        func_002A91A0
+    /* 1ADC40 002ADAC0 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1ADC44 002ADAC4 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1ADC48 002ADAC8 01000424 */  addiu      $a0, $zero, 0x1
     /* 1ADC4C 002ADACC 0C000524 */  addiu      $a1, $zero, 0xC
-    /* 1ADC50 002ADAD0 68A40A0C */  jal        func_002A91A0
+    /* 1ADC50 002ADAD0 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1ADC54 002ADAD4 06030046 */   mov.s     $f12, $f0
     /* 1ADC58 002ADAD8 7100013C */  lui        $at, %hi(D_0070988C)
     /* 1ADC5C 002ADADC 8C98228C */  lw         $v0, %lo(D_0070988C)($at)
@@ -184,11 +184,11 @@ glabel func_002ADA50
   .L002ADCD8:
     /* 1ADE58 002ADCD8 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1ADE5C 002ADCDC 288B8CC7 */  lwc1       $f12, %gp_rel(D_00663D18)($gp)
-    /* 1ADE60 002ADCE0 68A40A0C */  jal        func_002A91A0
+    /* 1ADE60 002ADCE0 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1ADE64 002ADCE4 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1ADE68 002ADCE8 01000424 */  addiu      $a0, $zero, 0x1
     /* 1ADE6C 002ADCEC 0C000524 */  addiu      $a1, $zero, 0xC
-    /* 1ADE70 002ADCF0 68A40A0C */  jal        func_002A91A0
+    /* 1ADE70 002ADCF0 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1ADE74 002ADCF4 06030046 */   mov.s     $f12, $f0
     /* 1ADE78 002ADCF8 7100013C */  lui        $at, %hi(D_0070988C)
     /* 1ADE7C 002ADCFC 8C98238C */  lw         $v1, %lo(D_0070988C)($at)

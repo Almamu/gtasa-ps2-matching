@@ -44,7 +44,7 @@ glabel func_0023B950
   .L0023B9C4:
     /* 13BB44 0023B9C4 5B000582 */  lb         $a1, 0x5B($s0)
     /* 13BB48 0023B9C8 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 13BB4C 0023B9CC 0004160C */  jal        func_00581000
+    /* 13BB4C 0023B9CC 0004160C */  jal        RetuneRadio__12CAudioEngineFSc
     /* 13BB50 0023B9D0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
   .L0023B9D4:
     /* 13BB54 0023B9D4 2000BFDF */  ld         $ra, 0x20($sp)

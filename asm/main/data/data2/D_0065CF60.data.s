@@ -10,7 +10,7 @@ dlabel __vt__20FxInfoColourBright_c
     /* 55D0E0 0065CF60 00000000 */ .word 0x00000000
     /* 55D0E4 0065CF64 00000000 */ .word 0x00000000
     /* 55D0E8 0065CF68 40203D00 */ .word func_003D2040
-    /* 55D0EC 0065CF6C B01C3D00 */ .word func_003D1CB0
+    /* 55D0EC 0065CF6C B01C3D00 */ .word Load__20FxInfoColourBright_cFii
     /* 55D0F0 0065CF70 D01C3D00 */ .word GetValue__20FxInfoColourBright_cFffffUcPv
     /* 55D0F4 0065CF74 00000000 */ .word 0x00000000
     /* 55D0F8 0065CF78 00000000 */ .word 0x00000000

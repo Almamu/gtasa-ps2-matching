@@ -160,7 +160,7 @@ glabel func_001346E0
     /* 34A88 00134908 86790E0C */  jal        RpHAnimIDGetIndex
     /* 34A8C 0013490C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 34A90 00134910 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 34A94 00134914 84790E0C */  jal        func_0039E610
+    /* 34A94 00134914 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 34A98 00134918 2DA84000 */   daddu     $s5, $v0, $zero
     /* 34A9C 0013491C 80191500 */  sll        $v1, $s5, 6
     /* 34AA0 00134920 9004A427 */  addiu      $a0, $sp, 0x490
@@ -1222,7 +1222,7 @@ glabel func_001346E0
     /* 35A38 001358B8 2D40A002 */  daddu      $t0, $s5, $zero
     /* 35A3C 001358BC 2D286002 */  daddu      $a1, $s3, $zero
     /* 35A40 001358C0 8004A627 */  addiu      $a2, $sp, 0x480
-    /* 35A44 001358C4 80F1040C */  jal        func_0013C600
+    /* 35A44 001358C4 80F1040C */  jal        DoDriveByAutoAiming__7CWeaponFP7CEntityP8CVehicleP7CVectorP7CVectorb
     /* 35A48 001358C8 9004A727 */   addiu     $a3, $sp, 0x490
     /* 35A4C 001358CC 9004A5C7 */  lwc1       $f5, 0x490($sp)
     /* 35A50 001358D0 9004A427 */  addiu      $a0, $sp, 0x490
@@ -1494,7 +1494,7 @@ glabel func_001346E0
     /* 35E3C 00135CBC 8004A627 */  addiu      $a2, $sp, 0x480
     /* 35E40 00135CC0 9004A727 */  addiu      $a3, $sp, 0x490
     /* 35E44 00135CC4 17004238 */  xori       $v0, $v0, 0x17
-    /* 35E48 00135CC8 88AB0F0C */  jal        func_003EAE20
+    /* 35E48 00135CC8 88AB0F0C */  jal        __ct__22CEventGunShotWhizzedByFP7CEntityRC7CVectorRC7CVectorb
     /* 35E4C 00135CCC 0100482C */   sltiu     $t0, $v0, 0x1
     /* 35E50 00135CD0 6CB80F0C */  jal        GetEventGlobalGroup__Fv
     /* 35E54 00135CD4 00000000 */   nop
@@ -1997,7 +1997,7 @@ glabel func_001346E0
     /* 36570 001363F0 98AB0F0C */  jal        func_003EAE60
     /* 36574 001363F4 01001064 */   daddiu    $s0, $zero, 0x1
     /* 36578 001363F8 A001A427 */  addiu      $a0, $sp, 0x1A0
-    /* 3657C 001363FC 60800F0C */  jal        func_003E0180
+    /* 3657C 001363FC 60800F0C */  jal        __dt__13CEventGunShotFv
     /* 36580 00136400 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 36584 00136404 2D100002 */  daddu      $v0, $s0, $zero
     /* 36588 00136408 D000BFDF */  ld         $ra, 0xD0($sp)

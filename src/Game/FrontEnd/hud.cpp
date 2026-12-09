@@ -299,7 +299,7 @@ float CHud::GetYPosBasedOnHealth(uint8 player, float initial_pos, int8 adjuster)
     // with the default maximum health of 100 (CPlayerInfo's), the item moves up by the caller's adjuster
 
     if (CWorld::Players[player].MaxHealth < 101.0f)
-        y_position -= adjuster * HUD_MULT_Y;
+        y_position -= adjuster;  // not scaled to the screen on the PS2 (0x2A9208)
 
     return y_position;
 }

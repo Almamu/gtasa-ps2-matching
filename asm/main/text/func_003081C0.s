@@ -55,12 +55,12 @@ glabel func_003081C0
   .L00308258:
     /* 2083D8 00308258 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2083DC 0030825C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
-    /* 2083E0 00308260 ECFE070C */  jal        func_001FFBB0
+    /* 2083E0 00308260 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 2083E4 00308264 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 2083E8 00308268 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2083EC 0030826C 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 2083F0 00308270 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 2083F4 00308274 DCFE070C */  jal        func_001FFB70
+    /* 2083F4 00308274 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 2083F8 00308278 2D804000 */   daddu     $s0, $v0, $zero
     /* 2083FC 0030827C A5040392 */  lbu        $v1, 0x4A5($s0)
     /* 208400 00308280 01006430 */  andi       $a0, $v1, 0x1

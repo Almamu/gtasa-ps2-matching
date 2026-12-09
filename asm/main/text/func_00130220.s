@@ -1007,7 +1007,7 @@ glabel func_00130220
     /* 31230 001310B0 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 31234 001310B4 21104300 */  addu       $v0, $v0, $v1
     /* 31238 001310B8 0000458C */  lw         $a1, 0x0($v0)
-    /* 3123C 001310BC 30CB040C */  jal        func_00132CC0
+    /* 3123C 001310BC 30CB040C */  jal        GetIndex__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
     /* 31240 001310C0 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 31244 001310C4 2D284000 */  daddu      $a1, $v0, $zero
     /* 31248 001310C8 03000424 */  addiu      $a0, $zero, 0x3

@@ -222,8 +222,10 @@ inline T *CPool<T, S>::GetSlot(int32 index)
 
 // No test of the index for being negative, which Android's has: CPools::GetVehicle and CCarGenerator::Process go
 // straight to the flags
+// GetAt, GetIndex and GetJustIndex aren't inline on the PS2 either: the script files, ProjectileInfo.cpp
+// (RemoveProjectile's GetIndex, 0x132CC0) and stuntjump.cpp call their own copies, as with New and Delete below
 template <typename T, typename S>
-inline T *CPool<T, S>::GetAt(int32 index)
+T *CPool<T, S>::GetAt(int32 index)
 {
     if (m_aFlags[index >> POOL_INDEX_SHIFT] == (index & POOL_INDEX_FLAGS_MASK))
         return (T *)&m_aStorage[index >> POOL_INDEX_SHIFT];
@@ -246,14 +248,14 @@ inline void CPool<T, S>::SetNotFreeAt(int32 index)
 // matches with it. The out-of-line copy (424160) and CRemote's have the flags' address as [index + flags], which
 // nothing here gives yet
 template <typename T, typename S>
-inline int32 CPool<T, S>::GetIndex(T *pT)
+int32 CPool<T, S>::GetIndex(T *pT)
 {
     int32 index = (int32)((StorageType *)pT - m_aStorage);
     return (index << POOL_INDEX_SHIFT) + m_aFlags[index];
 }
 
 template <typename T, typename S>
-inline int32 CPool<T, S>::GetJustIndex(T *pT)
+int32 CPool<T, S>::GetJustIndex(T *pT)
 {
     int32 index = (int32)((StorageType *)pT - m_aStorage);
     return index;

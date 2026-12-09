@@ -19,7 +19,7 @@ dlabel __vt__29CTaskComplexLeaveCarAndWander
     /* 560134 0065FFB4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560138 0065FFB8 90E24200 */ .word CreateNextSubTask__29CTaskComplexLeaveCarAndWanderFP4CPed
     /* 56013C 0065FFBC 80E34200 */ .word CreateFirstSubTask__29CTaskComplexLeaveCarAndWanderFP4CPed
-    /* 560140 0065FFC0 C0E34200 */ .word func_0042E3C0
+    /* 560140 0065FFC0 C0E34200 */ .word ControlSubTask__29CTaskComplexLeaveCarAndWanderFP4CPed
     /* 560144 0065FFC4 00000000 */ .word 0x00000000
     /* 560148 0065FFC8 00000000 */ .word 0x00000000
     /* 56014C 0065FFCC 00000000 */ .word 0x00000000

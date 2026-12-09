@@ -10,7 +10,7 @@ dlabel __vt__19FxInfoColourRange_c
     /* 55D120 0065CFA0 00000000 */ .word 0x00000000
     /* 55D124 0065CFA4 00000000 */ .word 0x00000000
     /* 55D128 0065CFA8 40213D00 */ .word func_003D2140
-    /* 55D12C 0065CFAC 60193D00 */ .word func_003D1960
+    /* 55D12C 0065CFAC 60193D00 */ .word Load__19FxInfoColourRange_cFii
     /* 55D130 0065CFB0 80193D00 */ .word GetValue__19FxInfoColourRange_cFffffUcPv
     /* 55D134 0065CFB4 00000000 */ .word 0x00000000
     /* 55D138 0065CFB8 00000000 */ .word 0x00000000

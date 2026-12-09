@@ -34,7 +34,7 @@ glabel func_001C7610
     /* C77E0 001C7660 05000010 */  b          .L001C7678
     /* C77E4 001C7664 D40300AE */   sw        $zero, 0x3D4($s0)
   .L001C7668:
-    /* C77E8 001C7668 2C1B070C */  jal        func_001C6CB0
+    /* C77E8 001C7668 2C1B070C */  jal        FindMaximumSpeedForThisCarInTraffic__8CCarCtrlFP8CVehicle
     /* C77EC 001C766C 2D200002 */   daddu     $a0, $s0, $zero
     /* C77F0 001C7670 D40300E6 */  swc1       $f0, 0x3D4($s0)
     /* C77F4 001C7674 00000000 */  nop

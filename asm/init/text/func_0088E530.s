@@ -217,7 +217,7 @@ glabel func_0088E530
     /* ECC 0088E84C 00000000 */   nop
     /* ED0 0088E850 3458220C */  jal        func_008960D0
     /* ED4 0088E854 00000000 */   nop
-    /* ED8 0088E858 D074160C */  jal        func_0059D340
+    /* ED8 0088E858 D074160C */  jal        ResetCheats__6CCheatFv
     /* EDC 0088E85C 00000000 */   nop
     /* EE0 0088E860 01000224 */  addiu      $v0, $zero, 0x1
     /* EE4 0088E864 00000000 */  nop

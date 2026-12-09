@@ -55,12 +55,12 @@ glabel func_00308500
   .L00308598:
     /* 208718 00308598 7000013C */  lui        $at, %hi(ScriptParams)
     /* 20871C 0030859C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
-    /* 208720 003085A0 ECFE070C */  jal        func_001FFBB0
+    /* 208720 003085A0 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 208724 003085A4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 208728 003085A8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 20872C 003085AC 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 208730 003085B0 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 208734 003085B4 CCFE070C */  jal        func_001FFB30
+    /* 208734 003085B4 CCFE070C */  jal        GetAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
     /* 208738 003085B8 2D804000 */   daddu     $s0, $v0, $zero
     /* 20873C 003085BC A5040392 */  lbu        $v1, 0x4A5($s0)
     /* 208740 003085C0 01006430 */  andi       $a0, $v1, 0x1

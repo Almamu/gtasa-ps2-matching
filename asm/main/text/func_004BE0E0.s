@@ -93,7 +93,7 @@ glabel FindNearestEntryExit__17CEntryExitManagerFRC9CVector2Dfi
     /* 3BE394 004BE214 00000000 */   nop
     /* 3BE398 004BE218 0900A010 */  beqz       $a1, .L004BE240
     /* 3BE39C 004BE21C 00000000 */   nop
-    /* 3BE3A0 004BE220 74F9120C */  jal        func_004BE5D0
+    /* 3BE3A0 004BE220 74F9120C */  jal        GetJustIndex__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
     /* 3BE3A4 004BE224 1C14848F */   lw        $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)
     /* 3BE3A8 004BE228 2D804000 */  daddu      $s0, $v0, $zero
     /* 3BE3AC 004BE22C EC9D090C */  jal        Flush__18CPtrListSingleLinkFv

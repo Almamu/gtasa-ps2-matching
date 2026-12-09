@@ -19,14 +19,14 @@ dlabel __vt__11CHandObject
     /* 5627F4 00662674 B0171B00 */ .word func_001B17B0
     /* 5627F8 00662678 B0ED2200 */ .word DeleteRwObject__7CEntityFv
     /* 5627FC 0066267C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
-    /* 562800 00662680 F09A4D00 */ .word func_004D9AF0
+    /* 562800 00662680 F09A4D00 */ .word ProcessControl__11CHandObjectFv
     /* 562804 00662684 40E52400 */ .word func_0024E540
     /* 562808 00662688 E0F52400 */ .word func_0024F5E0
     /* 56280C 0066268C 10FC2400 */ .word func_0024FC10
     /* 562810 00662690 60561B00 */ .word Teleport__7CObjectF7CVectorUc
     /* 562814 00662694 302E1B00 */ .word func_001B2E30
     /* 562818 00662698 F0331B00 */ .word func_001B33F0
-    /* 56281C 0066269C 809B4D00 */ .word func_004D9B80
+    /* 56281C 0066269C 809B4D00 */ .word PreRender__11CHandObjectFv
     /* 562820 006626A0 509D4D00 */ .word Render__11CHandObjectFv
     /* 562824 006626A4 D0032700 */ .word func_002703D0
     /* 562828 006626A8 70042700 */ .word func_00270470

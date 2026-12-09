@@ -10,7 +10,7 @@ dlabel __vt__14FxInfoJitter_c
     /* 55D2A0 0065D120 00000000 */ .word 0x00000000
     /* 55D2A4 0065D124 00000000 */ .word 0x00000000
     /* 55D2A8 0065D128 40273D00 */ .word func_003D2740
-    /* 55D2AC 0065D12C D00C3D00 */ .word func_003D0CD0
+    /* 55D2AC 0065D12C D00C3D00 */ .word Load__14FxInfoJitter_cFii
     /* 55D2B0 0065D130 F00C3D00 */ .word GetValue__14FxInfoJitter_cFffffUcPv
     /* 55D2B4 0065D134 00000000 */ .word 0x00000000
     /* 55D2B8 0065D138 00000000 */ .word 0x00000000

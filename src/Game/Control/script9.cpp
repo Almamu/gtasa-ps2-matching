@@ -384,21 +384,22 @@ void CTheScripts::AttachSearchlightToSearchlightObject(int32 ScriptSearchLightIn
         pSearchLight->pSearchLightBase = pBaseObject;
         if (pBaseObject)
         {
-            REGREF(pBaseObject, (CEntity **)&pSearchLight->pSearchLightBase);
+            REGREF(pSearchLight->pSearchLightBase, // read back (0x499EB0)
+                   (CEntity **)&pSearchLight->pSearchLightBase);
         }
 
         TIDYREF(pSearchLight->pSearchLightHousing, (CEntity **)&pSearchLight->pSearchLightHousing);
         pSearchLight->pSearchLightHousing = pHousingObject;
         if (pHousingObject)
         {
-            REGREF(pHousingObject, (CEntity **)&pSearchLight->pSearchLightHousing);
+            REGREF(pSearchLight->pSearchLightHousing, (CEntity **)&pSearchLight->pSearchLightHousing);
         }
 
         TIDYREF(pSearchLight->pSearchLightBulb, (CEntity **)&pSearchLight->pSearchLightBulb);
         pSearchLight->pSearchLightBulb = pBulbObject;
         if (pBulbObject)
         {
-            REGREF(pBulbObject, (CEntity **)&pSearchLight->pSearchLightBulb);
+            REGREF(pSearchLight->pSearchLightBulb, (CEntity **)&pSearchLight->pSearchLightBulb);
         }
     }
 }

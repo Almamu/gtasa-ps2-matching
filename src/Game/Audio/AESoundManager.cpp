@@ -819,8 +819,7 @@ void CAESoundManager::Service()
                             (pSoundPlaying->GetSmoothDucking() * AE_CHANNEL_SMOOTH_DUCKING) |
                             (pSoundPlaying->GetForcedFront() * AE_CHANNEL_FORCED_FRONT) |
                             ((pSoundPlaying->GetFrontEnd() && pSoundPlaying->GetUnpausable()) *
-                             AE_CHANNEL_FRONT_END_UNPAUSABLE),
-                        pSoundPlaying->GetRelativeFrequency());
+                             AE_CHANNEL_FRONT_END_UNPAUSABLE));
 
                     AEAudioHardware.SetChannelVolume(m_AudioHardwareHandle, NextPotentialPhysicalSlot,
                                                      pSoundPlaying->GetListenerVolume(), FALSE);

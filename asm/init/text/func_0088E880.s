@@ -22,7 +22,7 @@ glabel func_0088E880
     /* F24 0088E8A4 0000B07F */   sq        $s0, 0x0($sp)
     /* F28 0088E8A8 8C4F0A0C */  jal        func_00293E30
     /* F2C 0088E8AC 00000000 */   nop
-    /* F30 0088E8B0 1CF0120C */  jal        func_004BC070
+    /* F30 0088E8B0 1CF0120C */  jal        PostEntryExitsCreation__17CEntryExitManagerFv
     /* F34 0088E8B4 00000000 */   nop
     /* F38 0088E8B8 B005040C */  jal        func_001016C0
     /* F3C 0088E8BC 00000000 */   nop

@@ -19,7 +19,7 @@ glabel func_00433B60
     /* 333CF8 00433B78 05004010 */  beqz       $v0, .L00433B90
     /* 333CFC 00433B7C 00000000 */   nop
     /* 333D00 00433B80 0C00058E */  lw         $a1, 0xC($s0)
-    /* 333D04 00433B84 64AF100C */  jal        func_0042BD90
+    /* 333D04 00433B84 64AF100C */  jal        __ct__29CTaskComplexEnterBoatAsDriverFP8CVehicle
     /* 333D08 00433B88 2D204000 */   daddu     $a0, $v0, $zero
     /* 333D0C 00433B8C 00000000 */  nop
   .L00433B90:

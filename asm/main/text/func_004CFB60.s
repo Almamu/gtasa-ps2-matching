@@ -27,7 +27,7 @@ glabel func_004CFB60
     /* 3CFD18 004CFB98 B0E0328C */  lw         $s2, %lo(ScriptParams)($at)
     /* 3CFD1C 004CFB9C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3CFD20 004CFBA0 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 3CFD24 004CFBA4 CCFE070C */  jal        func_001FFB30
+    /* 3CFD24 004CFBA4 CCFE070C */  jal        GetAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
     /* 3CFD28 004CFBA8 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 3CFD2C 004CFBAC 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 3CFD30 004CFBB0 2D984000 */  daddu      $s3, $v0, $zero
@@ -119,7 +119,7 @@ glabel func_004CFB60
     /* 3CFE6C 004CFCEC 24004312 */  beq        $s2, $v1, .L004CFD80
     /* 3CFE70 004CFCF0 00000000 */   nop
     /* 3CFE74 004CFCF4 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* 3CFE78 004CFCF8 ECFE070C */  jal        func_001FFBB0
+    /* 3CFE78 004CFCF8 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 3CFE7C 004CFCFC 2D284002 */   daddu     $a1, $s2, $zero
     /* 3CFE80 004CFD00 2D884000 */  daddu      $s1, $v0, $zero
     /* 3CFE84 004CFD04 0A070224 */  addiu      $v0, $zero, 0x70A
@@ -141,7 +141,7 @@ glabel func_004CFB60
     /* 3CFEC0 004CFD40 04004424 */   addiu     $a0, $v0, 0x4
     /* 3CFEC4 004CFD44 00000000 */  nop
   .L004CFD48:
-    /* 3CFEC8 004CFD48 1438120C */  jal        func_0048E050
+    /* 3CFEC8 004CFD48 1438120C */  jal        GetVacantSlot__22CPedScriptedTaskRecordFv
     /* 3CFECC 004CFD4C 00000000 */   nop
     /* 3CFED0 004CFD50 80180200 */  sll        $v1, $v0, 2
     /* 3CFED4 004CFD54 2D282002 */  daddu      $a1, $s1, $zero

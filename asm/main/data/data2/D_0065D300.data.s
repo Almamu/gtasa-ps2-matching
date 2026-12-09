@@ -10,7 +10,7 @@ dlabel __vt__14FxInfoEmSize_c
     /* 55D480 0065D300 00000000 */ .word 0x00000000
     /* 55D484 0065D304 00000000 */ .word 0x00000000
     /* 55D488 0065D308 C02E3D00 */ .word func_003D2EC0
-    /* 55D48C 0065D30C F0F63C00 */ .word func_003CF6F0
+    /* 55D48C 0065D30C F0F63C00 */ .word Load__14FxInfoEmSize_cFii
     /* 55D490 0065D310 10F73C00 */ .word GetValue__14FxInfoEmSize_cFffffUcPv
     /* 55D494 0065D314 00000000 */ .word 0x00000000
     /* 55D498 0065D318 00000000 */ .word 0x00000000

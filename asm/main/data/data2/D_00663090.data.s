@@ -9,6 +9,6 @@ nonmatching D_00663090
 dlabel D_00663090
     /* 563210 00663090 00000000 */ .word 0x00000000
     /* 563214 00663094 00000000 */ .word 0x00000000
-    /* 563218 00663098 D05B5900 */ .word func_00595BD0
+    /* 563218 00663098 D05B5900 */ .word UpdateParameters__20CAEWeaponAudioEntityFP8CAESounds
     /* 56321C 0066309C 905B5900 */ .word VirtualChannelSoundAllocated__20CAEWeaponAudioEntityFsP8CAESound
 enddlabel D_00663090

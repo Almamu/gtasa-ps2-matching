@@ -75,7 +75,7 @@ glabel func_00194B00
     /* 94D6C 00194BEC 86790E0C */  jal        RpHAnimIDGetIndex
     /* 94D70 00194BF0 2D204002 */   daddu     $a0, $s2, $zero
     /* 94D74 00194BF4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 94D78 00194BF8 84790E0C */  jal        func_0039E610
+    /* 94D78 00194BF8 84790E0C */  jal        RpHAnimHierarchyGetMatrixArray
     /* 94D7C 00194BFC 2D904000 */   daddu     $s2, $v0, $zero
     /* 94D80 00194C00 80191200 */  sll        $v1, $s2, 6
     /* 94D84 00194C04 8400043C */  lui        $a0, %hi(g_fxMan)

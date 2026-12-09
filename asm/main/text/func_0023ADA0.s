@@ -204,7 +204,7 @@ glabel func_0023ADA0
     /* 13B1D8 0023B058 2D200002 */  daddu      $a0, $s0, $zero
     /* 13B1DC 0023B05C 58CE080C */  jal        func_00233960
     /* 13B1E0 0023B060 080100AE */   sw        $zero, 0x108($s0)
-    /* 13B1E4 0023B064 74EE090C */  jal        func_0027B9D0
+    /* 13B1E4 0023B064 74EE090C */  jal        EndUserPause__6CTimerFv
     /* 13B1E8 0023B068 00000000 */   nop
     /* 13B1EC 0023B06C 50ED090C */  jal        Update__6CTimerFv
     /* 13B1F0 0023B070 00000000 */   nop
@@ -328,7 +328,7 @@ glabel func_0023ADA0
     /* 13B3B8 0023B238 840002A2 */   sb        $v0, 0x84($s0)
     /* 13B3BC 0023B23C E0CD080C */  jal        func_00233780
     /* 13B3C0 0023B240 2D200002 */   daddu     $a0, $s0, $zero
-    /* 13B3C4 0023B244 181A8393 */  lbu        $v1, %gp_rel(D_0066CC08)($gp)
+    /* 13B3C4 0023B244 181A8393 */  lbu        $v1, %gp_rel(m_bHasPlayerCheated__6CCheat)($gp)
     /* 13B3C8 0023B248 05006010 */  beqz       $v1, .L0023B260
     /* 13B3CC 0023B24C 00000000 */   nop
     /* 13B3D0 0023B250 600000AE */  sw         $zero, 0x60($s0)

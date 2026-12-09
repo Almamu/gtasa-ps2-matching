@@ -9,7 +9,7 @@ nonmatching __vt__26CTaskComplexUseWaterCannon
 dlabel __vt__26CTaskComplexUseWaterCannon
     /* 560F50 00660DD0 00000000 */ .word 0x00000000
     /* 560F54 00660DD4 00000000 */ .word 0x00000000
-    /* 560F58 00660DD8 F0EB4400 */ .word func_0044EBF0
+    /* 560F58 00660DD8 F0EB4400 */ .word __dt__26CTaskComplexUseWaterCannonFv
     /* 560F5C 00660DDC 20EE4400 */ .word func_0044EE20
     /* 560F60 00660DE0 70B02B00 */ .word func_002BB070
     /* 560F64 00660DE4 80B02B00 */ .word func_002BB080

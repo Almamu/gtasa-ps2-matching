@@ -58,7 +58,7 @@ glabel func_004958D0
     /* 395AFC 0049597C FE170200 */  dsrl32     $v0, $v0, 31
     /* 395B00 00495980 0F004010 */  beqz       $v0, .L004959C0
     /* 395B04 00495984 00000000 */   nop
-    /* 395B08 00495988 887E060C */  jal        func_0019FA20
+    /* 395B08 00495988 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 395B0C 0049598C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 395B10 00495990 2D284000 */  daddu      $a1, $v0, $zero
     /* 395B14 00495994 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei

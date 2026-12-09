@@ -279,7 +279,7 @@ glabel func_00494490
     /* 3949E4 00494864 9C780F0C */  jal        __dt__6CEventFv
     /* 3949E8 00494868 2D280000 */   daddu     $a1, $zero, $zero
     /* 3949EC 0049486C D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 3949F0 00494870 E4A8130C */  jal        func_004EA390
+    /* 3949F0 00494870 E4A8130C */  jal        __dt__24CTaskComplexPartnerGreetFv
     /* 3949F4 00494874 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3949F8 00494878 2D100002 */  daddu      $v0, $s0, $zero
     /* 3949FC 0049487C 00000000 */  nop

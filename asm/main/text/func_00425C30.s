@@ -19,7 +19,7 @@ glabel func_00425C30
     /* 325DC8 00425C48 05004010 */  beqz       $v0, .L00425C60
     /* 325DCC 00425C4C 00000000 */   nop
     /* 325DD0 00425C50 08000592 */  lbu        $a1, 0x8($s0)
-    /* 325DD4 00425C54 C463100C */  jal        func_00418F10
+    /* 325DD4 00425C54 C463100C */  jal        __ct__29CTaskSimpleSetStayInSamePlaceFb
     /* 325DD8 00425C58 2D204000 */   daddu     $a0, $v0, $zero
     /* 325DDC 00425C5C 00000000 */  nop
   .L00425C60:

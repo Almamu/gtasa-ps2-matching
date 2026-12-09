@@ -186,7 +186,7 @@ glabel func_00240DB0
     /* 1411C8 00241048 02000224 */  addiu      $v0, $zero, 0x2
     /* 1411CC 0024104C 9DFF6212 */  beq        $s3, $v0, .L00240EC4
     /* 1411D0 00241050 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1411D4 00241054 74EE090C */  jal        func_0027B9D0
+    /* 1411D4 00241054 74EE090C */  jal        EndUserPause__6CTimerFv
     /* 1411D8 00241058 00000000 */   nop
     /* 1411DC 0024105C 0CB1140C */  jal        SwitchOffMenu__11CMenuSystemFUc
     /* 1411E0 00241060 2D200002 */   daddu     $a0, $s0, $zero

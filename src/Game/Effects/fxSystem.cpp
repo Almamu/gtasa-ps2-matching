@@ -277,7 +277,7 @@ void FxSystem_c::SetOffsetPos(RwV3d *pos)
     m_offsetMat.pos.x = pos->x;
     m_offsetMat.pos.y = pos->y;
     m_offsetMat.pos.z = pos->z;
-    RwMatrixUpdate(&m_offsetMat);
+    // (the PS2 doesn't update the matrix: 0x3D5BD0)
 }
 
 void FxSystem_c::AddOffsetPos(RwV3d *pos)

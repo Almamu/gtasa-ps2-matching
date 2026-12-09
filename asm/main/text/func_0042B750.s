@@ -17,8 +17,8 @@ glabel func_0042B750
     /* 32B8E0 0042B760 2D888000 */  daddu      $s1, $a0, $zero
     /* 32B8E4 0042B764 14002012 */  beqz       $s1, .L0042B7B8
     /* 32B8E8 0042B768 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 32B8EC 0042B76C 6600023C */  lui        $v0, %hi(D_00660150)
-    /* 32B8F0 0042B770 50014224 */  addiu      $v0, $v0, %lo(D_00660150)
+    /* 32B8EC 0042B76C 6600023C */  lui        $v0, %hi(__vt__35CTaskComplexLeaveCarAsPassengerWait)
+    /* 32B8F0 0042B770 50014224 */  addiu      $v0, $v0, %lo(__vt__35CTaskComplexLeaveCarAsPassengerWait)
     /* 32B8F4 0042B774 000022AE */  sw         $v0, 0x0($s1)
     /* 32B8F8 0042B778 0C00248E */  lw         $a0, 0xC($s1)
     /* 32B8FC 0042B77C 05008010 */  beqz       $a0, .L0042B794

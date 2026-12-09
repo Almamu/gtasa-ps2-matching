@@ -299,6 +299,8 @@ ePlayerClothesTextures CClothes::GetDependentTexture(int32 model)
         return CLOTHES_TEX_HAT;
     case CLOTHES_EXTRA1:
         return CLOTHES_TEX_EXTRA1;
+    case CLOTHES_HANDS:  // a case of its own on the PS2 (0x4C1490)
+        return CLOTHES_MAX_TEXTURES;
     default:
         return CLOTHES_MAX_TEXTURES;
     }

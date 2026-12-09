@@ -17,6 +17,6 @@ dlabel D_00660910
     /* 560AAC 0066092C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560AB0 00660930 50694300 */ .word MakeAbortable__33CTaskSimpleCarCloseDoorFromInsideFP4CPediPC6CEvent
     /* 560AB4 00660934 E0694300 */ .word func_004369E0
-    /* 560AB8 00660938 406B4300 */ .word func_00436B40
+    /* 560AB8 00660938 406B4300 */ .word SetPedPosition__33CTaskSimpleCarCloseDoorFromInsideFP4CPed
     /* 560ABC 0066093C 00000000 */ .word 0x00000000
 enddlabel D_00660910

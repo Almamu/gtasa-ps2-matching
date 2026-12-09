@@ -174,7 +174,7 @@ glabel func_001312C0
     /* 31688 00131508 200020AE */  sw         $zero, 0x20($s1)
   .L0013150C:
     /* 3168C 0013150C 3408848F */  lw         $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
-    /* 31690 00131510 30CB040C */  jal        func_00132CC0
+    /* 31690 00131510 30CB040C */  jal        GetIndex__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
     /* 31694 00131514 2D280002 */   daddu     $a1, $s0, $zero
     /* 31698 00131518 2D284000 */  daddu      $a1, $v0, $zero
     /* 3169C 0013151C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei

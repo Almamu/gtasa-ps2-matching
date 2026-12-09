@@ -9,7 +9,7 @@ nonmatching __vt__13CEventGunShot
 dlabel __vt__13CEventGunShot
     /* 55E850 0065E6D0 00000000 */ .word 0x00000000
     /* 55E854 0065E6D4 00000000 */ .word 0x00000000
-    /* 55E858 0065E6D8 80013E00 */ .word func_003E0180
+    /* 55E858 0065E6D8 80013E00 */ .word __dt__13CEventGunShotFv
     /* 55E85C 0065E6DC 30033E00 */ .word func_003E0330
     /* 55E860 0065E6E0 00D53E00 */ .word func_003ED500
     /* 55E864 0065E6E4 10D53E00 */ .word func_003ED510

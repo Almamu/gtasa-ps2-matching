@@ -2650,7 +2650,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1250E8 00224F68 23104300 */  subu       $v0, $v0, $v1
     /* 1250EC 00224F6C C0100200 */  sll        $v0, $v0, 3
     /* 1250F0 00224F70 21108202 */  addu       $v0, $s4, $v0
-    /* 1250F4 00224F74 3CAE080C */  jal        func_0022B8F0
+    /* 1250F4 00224F74 3CAE080C */  jal        Process_DW_DogFightCam__4CCamFb
     /* 1250F8 00224F78 74014424 */   addiu     $a0, $v0, 0x174
     /* 1250FC 00224F7C 11004010 */  beqz       $v0, .L00224FC4
     /* 125100 00224F80 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -2683,7 +2683,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 125160 00224FE0 23104300 */  subu       $v0, $v0, $v1
     /* 125164 00224FE4 C0100200 */  sll        $v0, $v0, 3
     /* 125168 00224FE8 21108202 */  addu       $v0, $s4, $v0
-    /* 12516C 00224FEC 40AE080C */  jal        func_0022B900
+    /* 12516C 00224FEC 40AE080C */  jal        Process_DW_FishCam__4CCamFb
     /* 125170 00224FF0 74014424 */   addiu     $a0, $v0, 0x174
     /* 125174 00224FF4 0B004010 */  beqz       $v0, .L00225024
     /* 125178 00224FF8 FFFF0424 */   addiu     $a0, $zero, -0x1

@@ -95,7 +95,7 @@ glabel func_008961C0
     /* 8978 008962F8 20048427 */   addiu     $a0, $gp, %gp_rel(OnAMissionFlag__11CTheScripts)
     /* 897C 008962FC 2039220C */  jal        func_0088E480
     /* 8980 00896300 04000524 */   addiu     $a1, $zero, 0x4
-    /* 8984 00896304 24048427 */  addiu      $a0, $gp, %gp_rel(D_0066B614)
+    /* 8984 00896304 24048427 */  addiu      $a0, $gp, %gp_rel(LastMissionPassedTime__11CTheScripts)
     /* 8988 00896308 2039220C */  jal        func_0088E480
     /* 898C 0089630C 04000524 */   addiu     $a1, $zero, 0x4
     /* 8990 00896310 2F000010 */  b          .L008963D0

@@ -19,7 +19,7 @@ glabel func_003EC950
     /* 2ECAE8 003EC968 05004010 */  beqz       $v0, .L003EC980
     /* 2ECAEC 003EC96C 00000000 */   nop
     /* 2ECAF0 003EC970 0C00058E */  lw         $a1, 0xC($s0)
-    /* 2ECAF4 003EC974 CC9A0F0C */  jal        func_003E6B30
+    /* 2ECAF4 003EC974 CC9A0F0C */  jal        __ct__15CEventPedToFleeFP4CPed
     /* 2ECAF8 003EC978 2D204000 */   daddu     $a0, $v0, $zero
     /* 2ECAFC 003EC97C 00000000 */  nop
   .L003EC980:

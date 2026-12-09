@@ -9,7 +9,7 @@ nonmatching __vt__26CTaskComplexCarDriveWander
 dlabel __vt__26CTaskComplexCarDriveWander
     /* 55FFE0 0065FE60 00000000 */ .word 0x00000000
     /* 55FFE4 0065FE64 00000000 */ .word 0x00000000
-    /* 55FFE8 0065FE68 301A4300 */ .word func_00431A30
+    /* 55FFE8 0065FE68 301A4300 */ .word __dt__26CTaskComplexCarDriveWanderFv
     /* 55FFEC 0065FE6C 40364300 */ .word func_00433640
     /* 55FFF0 0065FE70 70B02B00 */ .word func_002BB070
     /* 55FFF4 0065FE74 80B02B00 */ .word func_002BB080
@@ -22,5 +22,5 @@ dlabel __vt__26CTaskComplexCarDriveWander
     /* 560010 0065FE90 C0164300 */ .word func_004316C0
     /* 560014 0065FE94 901A4300 */ .word SetUpCar__26CTaskComplexCarDriveWanderCFv
     /* 560018 0065FE98 E01B4300 */ .word CreateSubTaskCannotGetInCar__26CTaskComplexCarDriveWanderCFP4CPed
-    /* 56001C 0065FE9C B0194300 */ .word func_004319B0
+    /* 56001C 0065FE9C B0194300 */ .word Drive__20CTaskComplexCarDriveFP4CPed
 enddlabel __vt__26CTaskComplexCarDriveWander

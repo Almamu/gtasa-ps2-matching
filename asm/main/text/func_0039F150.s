@@ -36,7 +36,7 @@ glabel Initialise__9CColStoreFv
     /* 29F328 0039F1A8 241282AF */  sw         $v0, %gp_rel(ms_pColPool__9CColStore)($gp)
     /* 29F32C 0039F1AC 00000000 */  nop
   .L0039F1B0:
-    /* 29F330 0039F1B0 7C7C0E0C */  jal        func_0039F1F0
+    /* 29F330 0039F1B0 7C7C0E0C */  jal        AddColSlot__9CColStoreFPCc
     /* 29F334 0039F1B4 A8CA8427 */   addiu     $a0, $gp, %gp_rel(D_00667C98)
     /* 29F338 0039F1B8 7C67130C */  jal        func_004D9DF0
     /* 29F33C 0039F1BC 28000424 */   addiu     $a0, $zero, 0x28

@@ -133,10 +133,13 @@ void CConversations::Update()
         }
         return;
     case AWKWARDSAY_PLAYING:
-        if (!AudioEngine.IsMissionAudioSampleFinished(0))
-            return;
-        m_AwkwardSayStatus = AWKWARDSAY_INACTIVE;
-        break;
+        // the finished arm first on the PS2 (0x4D6BF0)
+        if (AudioEngine.IsMissionAudioSampleFinished(0))
+        {
+            m_AwkwardSayStatus = AWKWARDSAY_INACTIVE;
+            break;
+        }
+        return;
     }
 
     for (Int32 C = 0; C < NUM_CONVERSATIONS; C++)

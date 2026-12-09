@@ -127,7 +127,7 @@ glabel func_0045A190
     /* 35A4C8 0045A348 2D200002 */  daddu      $a0, $s0, $zero
     /* 35A4CC 0045A34C 70114224 */  addiu      $v0, $v0, %lo(D_00661170)
     /* 35A4D0 0045A350 2D280000 */  daddu      $a1, $zero, $zero
-    /* 35A4D4 0045A354 F09C0F0C */  jal        func_003E73C0
+    /* 35A4D4 0045A354 F09C0F0C */  jal        __dt__21CEventAcquaintancePedFv
     /* 35A4D8 0045A358 5000A2AF */   sw        $v0, 0x50($sp)
   .L0045A35C:
     /* 35A4DC 0045A35C 01003126 */  addiu      $s1, $s1, 0x1

@@ -55,12 +55,12 @@ glabel func_00307E20
   .L00307EB8:
     /* 208038 00307EB8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 20803C 00307EBC B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
-    /* 208040 00307EC0 ECFE070C */  jal        func_001FFBB0
+    /* 208040 00307EC0 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 208044 00307EC4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 208048 00307EC8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 20804C 00307ECC 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 208050 00307ED0 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 208054 00307ED4 ECFE070C */  jal        func_001FFBB0
+    /* 208054 00307ED4 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 208058 00307ED8 2D804000 */   daddu     $s0, $v0, $zero
     /* 20805C 00307EDC A5040392 */  lbu        $v1, 0x4A5($s0)
     /* 208060 00307EE0 01006430 */  andi       $a0, $v1, 0x1

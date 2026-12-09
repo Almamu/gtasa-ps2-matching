@@ -421,7 +421,7 @@ glabel func_005944E0
     /* 494C08 00594A88 03004282 */  lb         $v0, 0x3($s2)
     /* 494C0C 00594A8C 1A004004 */  bltz       $v0, .L00594AF8
     /* 494C10 00594A90 8900043C */   lui       $a0, %hi(AudioEngine)
-    /* 494C14 00594A94 2004160C */  jal        func_00581080
+    /* 494C14 00594A94 2004160C */  jal        IsRadioOn__12CAudioEngineFv
     /* 494C18 00594A98 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 494C1C 00594A9C 08004014 */  bnez       $v0, .L00594AC0
     /* 494C20 00594AA0 00000000 */   nop
@@ -453,7 +453,7 @@ glabel func_005944E0
     /* 494C7C 00594AFC 3F160200 */  dsra32     $v0, $v0, 24
     /* 494C80 00594B00 0B004004 */  bltz       $v0, .L00594B30
     /* 494C84 00594B04 8900043C */   lui       $a0, %hi(AudioEngine)
-    /* 494C88 00594B08 2004160C */  jal        func_00581080
+    /* 494C88 00594B08 2004160C */  jal        IsRadioOn__12CAudioEngineFv
     /* 494C8C 00594B0C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 494C90 00594B10 05004010 */  beqz       $v0, .L00594B28
     /* 494C94 00594B14 8900043C */   lui       $a0, %hi(AudioEngine)
@@ -466,7 +466,7 @@ glabel func_005944E0
     /* 494CAC 00594B2C 00000000 */   nop
   .L00594B30:
     /* 494CB0 00594B30 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 494CB4 00594B34 2004160C */  jal        func_00581080
+    /* 494CB4 00594B34 2004160C */  jal        IsRadioOn__12CAudioEngineFv
     /* 494CB8 00594B38 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 494CBC 00594B3C 14004010 */  beqz       $v0, .L00594B90
     /* 494CC0 00594B40 00000000 */   nop
@@ -975,7 +975,7 @@ glabel func_005944E0
     /* 4953C0 00595240 00000000 */   nop
     /* 4953C4 00595244 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4953C8 00595248 2D284000 */  daddu      $a1, $v0, $zero
-    /* 4953CC 0059524C EC03160C */  jal        func_00580FB0
+    /* 4953CC 0059524C EC03160C */  jal        StartRadio__12CAudioEngineFP21tVehicleAudioSettings
     /* 4953D0 00595250 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 4953D4 00595254 00000000 */  nop
   .L00595258:

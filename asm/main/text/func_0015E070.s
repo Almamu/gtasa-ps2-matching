@@ -231,7 +231,7 @@ glabel DoHeliDustEffect__11CAutomobileFff
     /* 5E4FC 0015E37C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 5E500 0015E380 2D300000 */   daddu     $a2, $zero, $zero
     /* 5E504 0015E384 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 5E508 0015E388 C4AE0F0C */  jal        func_003EBB10
+    /* 5E508 0015E388 C4AE0F0C */  jal        __dt__12CEventDangerFv
     /* 5E50C 0015E38C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0015E390:
     /* 5E510 0015E390 BC05438E */  lw         $v1, 0x5BC($s2)

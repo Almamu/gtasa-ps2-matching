@@ -28,7 +28,7 @@ glabel VehicleCheat__6CCheatFi
     /* 49E74C 0059E5CC DE000010 */  b          .L0059E948
     /* 49E750 0059E5D0 2D100000 */   daddu     $v0, $zero, $zero
   .L0059E5D4:
-    /* 49E754 0059E5D4 1C7B160C */  jal        func_0059EC70
+    /* 49E754 0059E5D4 1C7B160C */  jal        GetVehiclePool__6CPoolsFv
     /* 49E758 0059E5D8 00000000 */   nop
     /* 49E75C 0059E5DC 5891070C */  jal        func_001E4560
     /* 49E760 0059E5E0 2D204000 */   daddu     $a0, $v0, $zero
@@ -38,7 +38,7 @@ glabel VehicleCheat__6CCheatFi
     /* 49E770 0059E5F0 D5000010 */  b          .L0059E948
     /* 49E774 0059E5F4 2D100000 */   daddu     $v0, $zero, $zero
   .L0059E5F8:
-    /* 49E778 0059E5F8 047B160C */  jal        func_0059EC10
+    /* 49E778 0059E5F8 047B160C */  jal        GetModelFlags__10CStreamingFi
     /* 49E77C 0059E5FC 00000000 */   nop
     /* 49E780 0059E600 2D904000 */  daddu      $s2, $v0, $zero
     /* 49E784 0059E604 2D202002 */  daddu      $a0, $s1, $zero
@@ -46,7 +46,7 @@ glabel VehicleCheat__6CCheatFi
     /* 49E78C 0059E60C 08000524 */   addiu     $a1, $zero, 0x8
     /* 49E790 0059E610 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 49E794 0059E614 2D200000 */   daddu     $a0, $zero, $zero
-    /* 49E798 0059E618 F47A160C */  jal        func_0059EBD0
+    /* 49E798 0059E618 F47A160C */  jal        HasModelLoaded__10CStreamingFi
     /* 49E79C 0059E61C 2D202002 */   daddu     $a0, $s1, $zero
     /* 49E7A0 0059E620 C8004010 */  beqz       $v0, .L0059E944
     /* 49E7A4 0059E624 00000000 */   nop
@@ -208,10 +208,10 @@ glabel VehicleCheat__6CCheatFi
     /* 49E9C8 0059E848 06050046 */  mov.s      $f20, $f0
     /* 49E9CC 0059E84C 4C90090C */  jal        FindPlayerPed__Fi
     /* 49E9D0 0059E850 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49E9D4 0059E854 DC98090C */  jal        func_00266370
+    /* 49E9D4 0059E854 DC98090C */  jal        GetPosition__10CPlaceableFv
     /* 49E9D8 0059E858 2D204000 */   daddu     $a0, $v0, $zero
     /* 49E9DC 0059E85C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 49E9E0 0059E860 D47A160C */  jal        func_0059EB50
+    /* 49E9E0 0059E860 D47A160C */  jal        __ct__7CVectorFRC7CVector
     /* 49E9E4 0059E864 6000A427 */   addiu     $a0, $sp, 0x60
     /* 49E9E8 0059E868 4C90090C */  jal        FindPlayerPed__Fi
     /* 49E9EC 0059E86C FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -226,10 +226,10 @@ glabel VehicleCheat__6CCheatFi
     /* 49EA10 0059E890 D07A160C */  jal        func_0059EB40
     /* 49EA14 0059E894 00031446 */   add.s     $f12, $f0, $f20
     /* 49EA18 0059E898 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 49EA1C 0059E89C C07A160C */  jal        func_0059EB00
+    /* 49EA1C 0059E89C C07A160C */  jal        __apl__7CVectorFRC7CVector
     /* 49EA20 0059E8A0 5000A527 */   addiu     $a1, $sp, 0x50
     /* 49EA24 0059E8A4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 49EA28 0059E8A8 A47A160C */  jal        func_0059EA90
+    /* 49EA28 0059E8A8 A47A160C */  jal        SetPosition__10CPlaceableFRC7CVector
     /* 49EA2C 0059E8AC 6000A527 */   addiu     $a1, $sp, 0x60
     /* 49EA30 0059E8B0 4C90090C */  jal        FindPlayerPed__Fi
     /* 49EA34 0059E8B4 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -239,10 +239,10 @@ glabel VehicleCheat__6CCheatFi
     /* 49EA44 0059E8C4 00608044 */  mtc1       $zero, $f12
     /* 49EA48 0059E8C8 00000000 */  nop
     /* 49EA4C 0059E8CC 46630046 */  mov.s      $f13, $f12
-    /* 49EA50 0059E8D0 687A160C */  jal        func_0059E9A0
+    /* 49EA50 0059E8D0 687A160C */  jal        SetOrientation__10CPlaceableFfff
     /* 49EA54 0059E8D4 80030146 */   add.s     $f14, $f0, $f1
     /* 49EA58 0059E8D8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 49EA5C 0059E8DC 607A160C */  jal        func_0059E980
+    /* 49EA5C 0059E8DC 607A160C */  jal        SetStatus__7CEntityFi
     /* 49EA60 0059E8E0 04000524 */   addiu     $a1, $zero, 0x4
     /* 49EA64 0059E8E4 2D200002 */  daddu      $a0, $s0, $zero
     /* 49EA68 0059E8E8 5C7A160C */  jal        func_0059E970
@@ -252,7 +252,7 @@ glabel VehicleCheat__6CCheatFi
     /* 49EA78 0059E8F8 6000A427 */  addiu      $a0, $sp, 0x60
     /* 49EA7C 0059E8FC C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* 49EA80 0059E900 2D280002 */   daddu     $a1, $s0, $zero
-    /* 49EA84 0059E904 E877160C */  jal        func_0059DFA0
+    /* 49EA84 0059E904 E877160C */  jal        GetBaseVehicleType__8CVehicleCFv
     /* 49EA88 0059E908 2D200002 */   daddu     $a0, $s0, $zero
     /* 49EA8C 0059E90C 09000324 */  addiu      $v1, $zero, 0x9
     /* 49EA90 0059E910 05004314 */  bne        $v0, $v1, .L0059E928
@@ -262,7 +262,7 @@ glabel VehicleCheat__6CCheatFi
     /* 49EAA0 0059E920 08000010 */  b          .L0059E944
     /* 49EAA4 0059E924 00000000 */   nop
   .L0059E928:
-    /* 49EAA8 0059E928 E877160C */  jal        func_0059DFA0
+    /* 49EAA8 0059E928 E877160C */  jal        GetBaseVehicleType__8CVehicleCFv
     /* 49EAAC 0059E92C 00000000 */   nop
     /* 49EAB0 0059E930 05000324 */  addiu      $v1, $zero, 0x5
     /* 49EAB4 0059E934 03004310 */  beq        $v0, $v1, .L0059E944

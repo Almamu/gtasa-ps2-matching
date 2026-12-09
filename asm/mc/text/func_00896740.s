@@ -65,7 +65,7 @@ glabel func_00896740
     /* 8E84 00896804 20048427 */  addiu      $a0, $gp, %gp_rel(OnAMissionFlag__11CTheScripts)
     /* 8E88 00896808 AC3A220C */  jal        func_0088EAB0
     /* 8E8C 0089680C 04000524 */   addiu     $a1, $zero, 0x4
-    /* 8E90 00896810 24048427 */  addiu      $a0, $gp, %gp_rel(D_0066B614)
+    /* 8E90 00896810 24048427 */  addiu      $a0, $gp, %gp_rel(LastMissionPassedTime__11CTheScripts)
     /* 8E94 00896814 AC3A220C */  jal        func_0088EAB0
     /* 8E98 00896818 04000524 */   addiu     $a1, $zero, 0x4
     /* 8E9C 0089681C 7000113C */  lui        $s1, %hi(BuildingSwapArray__11CTheScripts)

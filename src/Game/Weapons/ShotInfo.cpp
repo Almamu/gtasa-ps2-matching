@@ -92,7 +92,7 @@ bool CShotInfo::AddShot(CEntity *pEntShotOwner, eWeaponType eShotType, CVector v
         gaShotInfo[i].m_vecShotVelocity *= pWeaponInfo->GetWeaponSpeed();
 
     gaShotInfo[i].m_pEntShotOwner = pEntShotOwner;
-    gaShotInfo[i].m_fTimeExpires = (int32)(pWeaponInfo->GetWeaponLifeSpan() + CTimer::GetTimeInMilliseconds());
+    gaShotInfo[i].m_fTimeExpires = (int32)(CTimer::GetTimeInMilliseconds() + pWeaponInfo->GetWeaponLifeSpan()); // (0x133118)
 
     return true;
 }

@@ -19,7 +19,7 @@ glabel func_00433BB0
     /* 333D48 00433BC8 05004010 */  beqz       $v0, .L00433BE0
     /* 333D4C 00433BCC 00000000 */   nop
     /* 333D50 00433BD0 0C00058E */  lw         $a1, 0xC($s0)
-    /* 333D54 00433BD4 BCAD100C */  jal        func_0042B6F0
+    /* 333D54 00433BD4 BCAD100C */  jal        __ct__35CTaskComplexLeaveCarAsPassengerWaitFP8CVehicle
     /* 333D58 00433BD8 2D204000 */   daddu     $a0, $v0, $zero
     /* 333D5C 00433BDC 00000000 */  nop
   .L00433BE0:

@@ -15,7 +15,7 @@ glabel IsPointerValid__4CPedFv
     /* 9CE88 0019CD08 0000B07F */  sq         $s0, 0x0($sp)
     /* 9CE8C 0019CD0C 2D808000 */  daddu      $s0, $a0, $zero
     /* 9CE90 0019CD10 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* 9CE94 0019CD14 887E060C */  jal        func_0019FA20
+    /* 9CE94 0019CD14 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 9CE98 0019CD18 2D280002 */   daddu     $a1, $s0, $zero
     /* 9CE9C 0019CD1C 03120200 */  sra        $v0, $v0, 8
     /* 9CEA0 0019CD20 04004004 */  bltz       $v0, .L0019CD34

@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default
 // the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
 #pragma auto_inline on
 #include <string.h>
@@ -1489,7 +1490,8 @@ bool CGarage::RightModTypeForThisGarage(CVehicle *pVeh)
             return true;
         break;
     case GARAGE_OPEN_FOR_NORMAL_CARS:
-        if (!(pHandling->hFlags & (HF_LOW_RIDER | HF_STREET_RACER)))
+        // two tests on the PS2 (0x2E6E50)
+        if (!(pHandling->hFlags & HF_STREET_RACER) && !(pHandling->hFlags & HF_LOW_RIDER))
             return true;
         break;
     }
@@ -2247,6 +2249,12 @@ CVehicle *CStoredCar::RestoreCar()
     }
 
     return NULL;
+}
+
+void CVehicleModelInfo::SetComponentsToUse(int8 comp1, int8 comp2)
+{
+    ms_compsToUse[0] = comp1;
+    ms_compsToUse[1] = comp2;
 }
 
 void CGarage::StoreAndRemoveCarsForThisHideOut(CStoredCar *aStoredCars, Int32 MaxNumStored)

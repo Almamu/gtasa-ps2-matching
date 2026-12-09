@@ -84,7 +84,7 @@ glabel ComputeResponseLeaderExitedCar__18CGroupEventHandlerFRC6CEventP9CPedGroup
     /* 391E28 00491CA8 10000424 */   addiu     $a0, $zero, 0x10
     /* 391E2C 00491CAC 04004010 */  beqz       $v0, .L00491CC0
     /* 391E30 00491CB0 2D204000 */   daddu     $a0, $v0, $zero
-    /* 391E34 00491CB4 BCAD100C */  jal        func_0042B6F0
+    /* 391E34 00491CB4 BCAD100C */  jal        __ct__35CTaskComplexLeaveCarAsPassengerWaitFP8CVehicle
     /* 391E38 00491CB8 2D286002 */   daddu     $a1, $s3, $zero
     /* 391E3C 00491CBC 00000000 */  nop
   .L00491CC0:
@@ -135,7 +135,7 @@ glabel ComputeResponseLeaderExitedCar__18CGroupEventHandlerFRC6CEventP9CPedGroup
     /* 391EEC 00491D6C 00000000 */   nop
   .L00491D70:
     /* 391EF0 00491D70 2D286002 */  daddu      $a1, $s3, $zero
-    /* 391EF4 00491D74 BCAD100C */  jal        func_0042B6F0
+    /* 391EF4 00491D74 BCAD100C */  jal        __ct__35CTaskComplexLeaveCarAsPassengerWaitFP8CVehicle
     /* 391EF8 00491D78 1001A427 */   addiu     $a0, $sp, 0x110
     /* 391EFC 00491D7C ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 391F00 00491D80 7001A427 */   addiu     $a0, $sp, 0x170

@@ -100,22 +100,22 @@ glabel func_002D1510
     /* 1D17E0 002D1660 0A43023C */  lui        $v0, (0x430A2222 >> 16)
     /* 1D17E4 002D1664 22224234 */  ori        $v0, $v0, (0x430A2222 & 0xFFFF)
     /* 1D17E8 002D1668 00608244 */  mtc1       $v0, $f12
-    /* 1D17EC 002D166C 68A40A0C */  jal        func_002A91A0
+    /* 1D17EC 002D166C 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1D17F0 002D1670 0C000524 */   addiu     $a1, $zero, 0xC
     /* 1D17F4 002D1674 01000424 */  addiu      $a0, $zero, 0x1
     /* 1D17F8 002D1678 0C000524 */  addiu      $a1, $zero, 0xC
-    /* 1D17FC 002D167C 68A40A0C */  jal        func_002A91A0
+    /* 1D17FC 002D167C 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1D1800 002D1680 06030046 */   mov.s     $f12, $f0
     /* 1D1804 002D1684 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 1D1808 002D1688 1C43023C */  lui        $v0, (0x431CCCCD >> 16)
     /* 1D180C 002D168C CDCC4234 */  ori        $v0, $v0, (0x431CCCCD & 0xFFFF)
     /* 1D1810 002D1690 0C000524 */  addiu      $a1, $zero, 0xC
     /* 1D1814 002D1694 00608244 */  mtc1       $v0, $f12
-    /* 1D1818 002D1698 68A40A0C */  jal        func_002A91A0
+    /* 1D1818 002D1698 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1D181C 002D169C 46050046 */   mov.s     $f21, $f0
     /* 1D1820 002D16A0 01000424 */  addiu      $a0, $zero, 0x1
     /* 1D1824 002D16A4 0C000524 */  addiu      $a1, $zero, 0xC
-    /* 1D1828 002D16A8 68A40A0C */  jal        func_002A91A0
+    /* 1D1828 002D16A8 68A40A0C */  jal        GetYPosBasedOnHealth__4CHudFUcfSc
     /* 1D182C 002D16AC 06030046 */   mov.s     $f12, $f0
     /* 1D1830 002D16B0 7100013C */  lui        $at, %hi(D_0070988C)
     /* 1D1834 002D16B4 8C98228C */  lw         $v0, %lo(D_0070988C)($at)

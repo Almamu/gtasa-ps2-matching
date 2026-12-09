@@ -386,7 +386,7 @@ glabel CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 32727C 004270FC 05004010 */  beqz       $v0, .L00427114
     /* 327280 00427100 2D804000 */   daddu     $s0, $v0, $zero
     /* 327284 00427104 0C00458E */  lw         $a1, 0xC($s2)
-    /* 327288 00427108 64AF100C */  jal        func_0042BD90
+    /* 327288 00427108 64AF100C */  jal        __ct__29CTaskComplexEnterBoatAsDriverFP8CVehicle
     /* 32728C 0042710C 2D204000 */   daddu     $a0, $v0, $zero
     /* 327290 00427110 2D804000 */  daddu      $s0, $v0, $zero
   .L00427114:

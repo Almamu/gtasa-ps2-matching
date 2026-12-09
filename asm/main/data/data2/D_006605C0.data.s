@@ -19,7 +19,7 @@ dlabel __vt__41CTaskComplexCarSlowBeDraggedOutAndStandUp
     /* 560764 006605E4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560768 006605E8 A0C34300 */ .word CreateNextSubTask__41CTaskComplexCarSlowBeDraggedOutAndStandUpFP4CPed
     /* 56076C 006605EC F0C44300 */ .word func_0043C4F0
-    /* 560770 006605F0 70C74300 */ .word func_0043C770
+    /* 560770 006605F0 70C74300 */ .word ControlSubTask__41CTaskComplexCarSlowBeDraggedOutAndStandUpFP4CPed
     /* 560774 006605F4 00000000 */ .word 0x00000000
     /* 560778 006605F8 00000000 */ .word 0x00000000
     /* 56077C 006605FC 00000000 */ .word 0x00000000

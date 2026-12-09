@@ -10,7 +10,7 @@ dlabel __vt__17FxInfoEmWeather_c
     /* 55D3C0 0065D240 00000000 */ .word 0x00000000
     /* 55D3C4 0065D244 00000000 */ .word 0x00000000
     /* 55D3C8 0065D248 C02B3D00 */ .word func_003D2BC0
-    /* 55D3CC 0065D24C 20FC3C00 */ .word func_003CFC20
+    /* 55D3CC 0065D24C 20FC3C00 */ .word Load__17FxInfoEmWeather_cFii
     /* 55D3D0 0065D250 40FC3C00 */ .word GetValue__17FxInfoEmWeather_cFffffUcPv
     /* 55D3D4 0065D254 00000000 */ .word 0x00000000
     /* 55D3D8 0065D258 00000000 */ .word 0x00000000

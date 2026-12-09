@@ -148,7 +148,7 @@ glabel Service__15CAESoundManagerFv
     /* 46AA54 0056A8D4 02006586 */  lh         $a1, 0x2($s3)
     /* 46AA58 0056A8D8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 46AA5C 0056A8DC FFFF4632 */  andi       $a2, $s2, 0xFFFF
-    /* 46AA60 0056A8E0 D060150C */  jal        func_00558340
+    /* 46AA60 0056A8E0 D060150C */  jal        StopSound__16CAEAudioHardwareFsUs
     /* 46AA64 0056A8E4 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
   .L0056A8E8:
     /* 46AA68 0056A8E8 01004226 */  addiu      $v0, $s2, 0x1
@@ -1406,7 +1406,7 @@ glabel Service__15CAESoundManagerFv
     /* 46BC7C 0056BAFC 21186700 */  addu       $v1, $v1, $a3
     /* 46BC80 0056BB00 000062A4 */  sh         $v0, 0x0($v1)
     /* 46BC84 0056BB04 02006586 */  lh         $a1, 0x2($s3)
-    /* 46BC88 0056BB08 D060150C */  jal        func_00558340
+    /* 46BC88 0056BB08 D060150C */  jal        StopSound__16CAEAudioHardwareFsUs
     /* 46BC8C 0056BB0C 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
   .L0056BB10:
     /* 46BC90 0056BB10 01004226 */  addiu      $v0, $s2, 0x1
@@ -1584,14 +1584,14 @@ glabel Service__15CAESoundManagerFv
     /* 46BEF4 0056BD74 25104300 */  or         $v0, $v0, $v1
     /* 46BEF8 0056BD78 FFFF2632 */  andi       $a2, $s1, 0xFFFF
     /* 46BEFC 0056BD7C FFFF4A30 */  andi       $t2, $v0, 0xFFFF
-    /* 46BF00 0056BD80 9060150C */  jal        func_00558240
+    /* 46BF00 0056BD80 9060150C */  jal        PlaySound__16CAEAudioHardwareFsUsUsUsss
     /* 46BF04 0056BD84 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 46BF08 0056BD88 60000CC6 */  lwc1       $f12, 0x60($s0)
     /* 46BF0C 0056BD8C 02006586 */  lh         $a1, 0x2($s3)
     /* 46BF10 0056BD90 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 46BF14 0056BD94 FFFF2632 */  andi       $a2, $s1, 0xFFFF
     /* 46BF18 0056BD98 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 46BF1C 0056BD9C EC60150C */  jal        func_005583B0
+    /* 46BF1C 0056BD9C EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 46BF20 0056BDA0 2D380000 */   daddu     $a3, $zero, $zero
     /* 46BF24 0056BDA4 56000296 */  lhu        $v0, 0x56($s0)
     /* 46BF28 0056BDA8 01004230 */  andi       $v0, $v0, 0x1
@@ -1623,7 +1623,7 @@ glabel Service__15CAESoundManagerFv
     /* 46BF80 0056BE00 FFFF2632 */  andi       $a2, $s1, 0xFFFF
     /* 46BF84 0056BE04 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 46BF88 0056BE08 7000A727 */  addiu      $a3, $sp, 0x70
-    /* 46BF8C 0056BE0C 0461150C */  jal        func_00558410
+    /* 46BF8C 0056BE0C 0461150C */  jal        SetChannelPosition__16CAEAudioHardwareFsUsP7CVectorUc
     /* 46BF90 0056BE10 2D400000 */   daddu     $t0, $zero, $zero
     /* 46BF94 0056BE14 56000296 */  lhu        $v0, 0x56($s0)
     /* 46BF98 0056BE18 01004230 */  andi       $v0, $v0, 0x1
@@ -1760,7 +1760,7 @@ glabel Service__15CAESoundManagerFv
     /* 46C16C 0056BFEC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 46C170 0056BFF0 FFFF4632 */  andi       $a2, $s2, 0xFFFF
     /* 46C174 0056BFF4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 46C178 0056BFF8 EC60150C */  jal        func_005583B0
+    /* 46C178 0056BFF8 EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 46C17C 0056BFFC 2D380000 */   daddu     $a3, $zero, $zero
     /* 46C180 0056C000 56000296 */  lhu        $v0, 0x56($s0)
     /* 46C184 0056C004 01004230 */  andi       $v0, $v0, 0x1
@@ -1865,7 +1865,7 @@ glabel Service__15CAESoundManagerFv
     /* 46C2E0 0056C160 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 46C2E4 0056C164 FFFF4632 */  andi       $a2, $s2, 0xFFFF
     /* 46C2E8 0056C168 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 46C2EC 0056C16C EC60150C */  jal        func_005583B0
+    /* 46C2EC 0056C16C EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 46C2F0 0056C170 2D380000 */   daddu     $a3, $zero, $zero
     /* 46C2F4 0056C174 56000296 */  lhu        $v0, 0x56($s0)
     /* 46C2F8 0056C178 01004230 */  andi       $v0, $v0, 0x1
@@ -1948,7 +1948,7 @@ glabel Service__15CAESoundManagerFv
     /* 46C404 0056C284 00608244 */  mtc1       $v0, $f12
     /* 46C408 0056C288 FFFF4632 */  andi       $a2, $s2, 0xFFFF
     /* 46C40C 0056C28C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 46C410 0056C290 EC60150C */  jal        func_005583B0
+    /* 46C410 0056C290 EC60150C */  jal        SetChannelVolume__16CAEAudioHardwareFsUsfUc
     /* 46C414 0056C294 2D380000 */   daddu     $a3, $zero, $zero
     /* 46C418 0056C298 02006586 */  lh         $a1, 0x2($s3)
     /* 46C41C 0056C29C 8700043C */  lui        $a0, %hi(AEAudioHardware)
@@ -1986,7 +1986,7 @@ glabel Service__15CAESoundManagerFv
     /* 46C488 0056C308 FFFF4632 */  andi       $a2, $s2, 0xFFFF
     /* 46C48C 0056C30C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 46C490 0056C310 7000A727 */  addiu      $a3, $sp, 0x70
-    /* 46C494 0056C314 0461150C */  jal        func_00558410
+    /* 46C494 0056C314 0461150C */  jal        SetChannelPosition__16CAEAudioHardwareFsUsP7CVectorUc
     /* 46C498 0056C318 2D400000 */   daddu     $t0, $zero, $zero
     /* 46C49C 0056C31C 00000000 */  nop
   .L0056C320:

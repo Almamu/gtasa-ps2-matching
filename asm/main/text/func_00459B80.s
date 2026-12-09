@@ -132,7 +132,7 @@ glabel LookForCriminals__21CTaskComplexWanderCopFP4CPed
     /* 359EC4 00459D44 0000A0FF */   sd        $zero, 0x0($sp)
     /* 359EC8 00459D48 1D004010 */  beqz       $v0, .L00459DC0
     /* 359ECC 00459D4C B000A427 */   addiu     $a0, $sp, 0xB0
-    /* 359ED0 00459D50 909A0F0C */  jal        func_003E6A40
+    /* 359ED0 00459D50 909A0F0C */  jal        __ct__16CEventPedToChaseFP4CPed
     /* 359ED4 00459D54 2D280002 */   daddu     $a1, $s0, $zero
     /* 359ED8 00459D58 B404628E */  lw         $v0, 0x4B4($s3)
     /* 359EDC 00459D5C B000A527 */  addiu      $a1, $sp, 0xB0
@@ -140,7 +140,7 @@ glabel LookForCriminals__21CTaskComplexWanderCopFP4CPed
     /* 359EE4 00459D64 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 359EE8 00459D68 68004424 */   addiu     $a0, $v0, 0x68
     /* 359EEC 00459D6C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 359EF0 00459D70 CC9A0F0C */  jal        func_003E6B30
+    /* 359EF0 00459D70 CC9A0F0C */  jal        __ct__15CEventPedToFleeFP4CPed
     /* 359EF4 00459D74 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 359EF8 00459D78 B404028E */  lw         $v0, 0x4B4($s0)
     /* 359EFC 00459D7C A000A527 */  addiu      $a1, $sp, 0xA0

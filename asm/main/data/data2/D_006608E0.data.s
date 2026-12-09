@@ -15,8 +15,8 @@ dlabel D_006608E0
     /* 560A74 006608F4 A0FA1F00 */ .word func_001FFAA0
     /* 560A78 006608F8 50F24300 */ .word func_0043F250
     /* 560A7C 006608FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560A80 00660900 306E4300 */ .word func_00436E30
+    /* 560A80 00660900 306E4300 */ .word MakeAbortable__34CTaskSimpleCarCloseDoorFromOutsideFP4CPediPC6CEvent
     /* 560A84 00660904 D06E4300 */ .word func_00436ED0
-    /* 560A88 00660908 D06F4300 */ .word func_00436FD0
+    /* 560A88 00660908 D06F4300 */ .word SetPedPosition__34CTaskSimpleCarCloseDoorFromOutsideFP4CPed
     /* 560A8C 0066090C 00000000 */ .word 0x00000000
 enddlabel D_006608E0

@@ -44,7 +44,7 @@ glabel func_004DB290
     /* 3DB48C 004DB30C 2F0002A2 */  sb         $v0, 0x2F($s0)
     /* 3DB490 004DB310 300000A2 */  sb         $zero, 0x30($s0)
     /* 3DB494 004DB314 B014848F */  lw         $a0, %gp_rel(ms_pPool__9CIplStore)($gp)
-    /* 3DB498 004DB318 1075130C */  jal        func_004DD440
+    /* 3DB498 004DB318 1075130C */  jal        GetJustIndex__22CPool_LT_6IplDef_CM_6IplDef_GT_FP6IplDef
     /* 3DB49C 004DB31C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3DB4A0 004DB320 1000BFDF */  ld         $ra, 0x10($sp)
     /* 3DB4A4 004DB324 0000B07B */  lq         $s0, 0x0($sp)

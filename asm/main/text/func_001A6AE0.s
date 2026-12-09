@@ -290,7 +290,7 @@ glabel func_001A6AE0
     /* A7078 001A6EF8 2518C300 */  or         $v1, $a2, $v1
     /* A707C 001A6EFC 00120200 */  sll        $v0, $v0, 8
     /* A7080 001A6F00 25104300 */  or         $v0, $v0, $v1
-    /* A7084 001A6F04 887E060C */  jal        func_0019FA20
+    /* A7084 001A6F04 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* A7088 001A6F08 FF005334 */   ori       $s3, $v0, 0xFF
     /* A708C 001A6F0C 02000424 */  addiu      $a0, $zero, 0x2
     /* A7090 001A6F10 2D284000 */  daddu      $a1, $v0, $zero

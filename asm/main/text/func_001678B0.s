@@ -24,7 +24,7 @@ glabel __dt__8CVehicleFv
     /* 67A5C 001678DC E89E050C */  jal        DeleteRwObject__8CVehicleFv
     /* 67A60 001678E0 640440A6 */   sh        $zero, 0x464($s2)
     /* 67A64 001678E4 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* 67A68 001678E8 C8FB050C */  jal        func_0017EF20
+    /* 67A68 001678E8 C8FB050C */  jal        GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle
     /* 67A6C 001678EC 2D284002 */   daddu     $a1, $s2, $zero
     /* 67A70 001678F0 2D284000 */  daddu      $a1, $v0, $zero
     /* 67A74 001678F4 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei

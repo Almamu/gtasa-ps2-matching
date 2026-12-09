@@ -17,8 +17,8 @@ glabel func_003E71A0
     /* 2E7330 003E71B0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2E7334 003E71B4 12002012 */  beqz       $s1, .L003E7200
     /* 2E7338 003E71B8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2E733C 003E71BC 6600023C */  lui        $v0, %hi(D_0065DFA0)
-    /* 2E7340 003E71C0 A0DF4224 */  addiu      $v0, $v0, %lo(D_0065DFA0)
+    /* 2E733C 003E71BC 6600023C */  lui        $v0, %hi(__vt__20CEventVehicleToSteal)
+    /* 2E7340 003E71C0 A0DF4224 */  addiu      $v0, $v0, %lo(__vt__20CEventVehicleToSteal)
     /* 2E7344 003E71C4 000022AE */  sw         $v0, 0x0($s1)
     /* 2E7348 003E71C8 0C00248E */  lw         $a0, 0xC($s1)
     /* 2E734C 003E71CC 03008010 */  beqz       $a0, .L003E71DC

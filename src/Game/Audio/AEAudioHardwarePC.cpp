@@ -195,8 +195,9 @@ void CAEAudioHardware::Service()
 }
 
 void CAEAudioHardware::PlaySound(Int16 ClientHandle, UInt16 Channel, UInt16 SoundID, UInt16 BankSlotID,
-                                 Int16 StartOffsetMs, Int16 SoundFlags, float FrequencyFac)
+                                 Int16 StartOffsetMs, Int16 SoundFlags)
 {
+    float FrequencyFac = 1.0f;  // (PC's argument: the PS2 passes none)
     UInt32 numBytes;
     UInt16 freq, channel;
     void *buf;
@@ -552,7 +553,7 @@ int CAEAudioHardware::GetTrackPlayTime()
     return m_streamThread.GetTrackPlayTime();
 }
 
-long int CAEAudioHardware::GetTrackLengthMs()
+int CAEAudioHardware::GetTrackLengthMs()
 {
     return m_streamThread.GetTrackLengthMs();
 }

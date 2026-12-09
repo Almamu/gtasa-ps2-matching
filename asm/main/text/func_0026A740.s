@@ -108,7 +108,7 @@ glabel func_0026A740
     /* 16AA28 0026A8A8 01003126 */   addiu     $s1, $s1, 0x1
   jlabel .L0026A8AC
     /* 16AA2C 0026A8AC 0400458E */  lw         $a1, 0x4($s2)
-    /* 16AA30 0026A8B0 DCFE070C */  jal        func_001FFB70
+    /* 16AA30 0026A8B0 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 16AA34 0026A8B4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 16AA38 0026A8B8 00006492 */  lbu        $a0, 0x0($s3)
     /* 16AA3C 0026A8BC 03000324 */  addiu      $v1, $zero, 0x3
@@ -180,7 +180,7 @@ glabel func_0026A740
     /* 16AB34 0026A9B4 00000000 */   nop
   jlabel .L0026A9B8
     /* 16AB38 0026A9B8 0400458E */  lw         $a1, 0x4($s2)
-    /* 16AB3C 0026A9BC ECFE070C */  jal        func_001FFBB0
+    /* 16AB3C 0026A9BC ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 16AB40 0026A9C0 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 16AB44 0026A9C4 2D284000 */  daddu      $a1, $v0, $zero
     /* 16AB48 0026A9C8 0C00A010 */  beqz       $a1, .L0026A9FC
@@ -265,7 +265,7 @@ glabel func_0026A740
     /* 16AC60 0026AAE0 1800C214 */  bne        $a2, $v0, .L0026AB44
     /* 16AC64 0026AAE4 000060AE */   sw        $zero, 0x0($s3)
     /* 16AC68 0026AAE8 0400458E */  lw         $a1, 0x4($s2)
-    /* 16AC6C 0026AAEC CCFE070C */  jal        func_001FFB30
+    /* 16AC6C 0026AAEC CCFE070C */  jal        GetAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
     /* 16AC70 0026AAF0 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 16AC74 0026AAF4 22004484 */  lh         $a0, 0x22($v0)
     /* 16AC78 0026AAF8 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
