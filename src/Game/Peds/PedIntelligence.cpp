@@ -3021,12 +3021,13 @@ bool CPedIntelligence::GetUsingParachute() const
     {
         CAnimBlendAssociation *pAnim =
             RpAnimBlendClumpGetFirstAssociation((RpClump *)m_pPed->m_pRwObject, ABA_FLAG_ISPARTIAL);
-        for (; pAnim; pAnim = RpAnimBlendGetNextAssociation(pAnim))
-        {
-            if (!_stricmp(CAnimManager::GetAnimationBlock(pAnim->GetAnimHierarchy()->GetAnimBlock())->m_name,
-                            "parachute"))
-                return true;
-        }
+        // the search as a loop of its own, the anim tested after it (4818c0)
+        while (pAnim &&
+               _stricmp(CAnimManager::GetAnimationBlock(pAnim->GetAnimHierarchy()->GetAnimBlock())->m_name,
+                        "parachute"))
+            pAnim = RpAnimBlendGetNextAssociation(pAnim);
+        if (pAnim)
+            return true;
     }
     return false;
 }
@@ -3314,17 +3315,15 @@ void CPedIntelligence::ProcessAfterPreRender()
             int32 boneId = RpHAnimIDGetIndex(pHierarchy, BONETAG_R_HAND);
             RwMatrix *pPedHandMat = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[boneId];
 
-            RwV3d offsetPos = {0.05f, 0.05f, 0.14f};
-            RwV3d newOffsetPos;
-            RwV3dTransformPoint(&newOffsetPos, &offsetPos, pPedHandMat);
-
-            RwMatrix fxMat = *m_pPed->GetRwMatrix();
-            fxMat.pos.x = newOffsetPos.x;
-            fxMat.pos.y = newOffsetPos.y;
-            fxMat.pos.z = newOffsetPos.z;
-
-            RwMatrixUpdate(&fxMat);
-            pWeapon->m_pWeaponFxSys->SetMatrix(&fxMat);
+            // CMatrixes on the PS2: the ped's copied, the hand's attached (482950-4829a0)
+            CVector offsetPos(0.05f, 0.05f, 0.14f);
+            CMatrix fxMat(m_pPed->GetMatrix());
+            CMatrix handMat(pPedHandMat, false);
+            CVector vPos = handMat * offsetPos;
+            fxMat.tx = vPos.x;
+            fxMat.ty = vPos.y;
+            fxMat.tz = vPos.z;
+            pWeapon->m_pWeaponFxSys->SetMatrix((RwMatrix *)&fxMat);
         }
     }
 

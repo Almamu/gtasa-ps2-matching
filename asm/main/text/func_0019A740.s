@@ -81,7 +81,7 @@ glabel PreRenderAfterTest__4CPedFv
     /* 9A9C4 0019A844 00000000 */   nop
     /* 9A9C8 0019A848 44050426 */  addiu      $a0, $s0, 0x544
   .L0019A84C:
-    /* 9A9CC 0019A84C 78CE0A0C */  jal        func_002B39E0
+    /* 9A9CC 0019A84C 78CE0A0C */  jal        PitchForSlope__6CPedIKFv
     /* 9A9D0 0019A850 00000000 */   nop
   .L0019A854:
     /* 9A9D4 0019A854 AD040592 */  lbu        $a1, 0x4AD($s0)

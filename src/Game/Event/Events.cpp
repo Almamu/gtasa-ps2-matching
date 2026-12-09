@@ -1745,6 +1745,16 @@ void CEventDamage::ComputeHeadShot(bool &bHeadShot) const
         if (m_pedDamageResponse.m_bInstantKill && m_eHitZone == PED_SPHERE_HEAD)
             bHeadShot = true;
         break;
+    // Empty cases: the PS2's switch is a jump table up to 55 (650d30), which these give it, as in
+    // ComputeBodyPartToRemove; which values they are is a guess (any the table sends to its default will do)
+    case WEAPONTYPE_GRENADE:
+    case WEAPONTYPE_TEARGAS:
+    case WEAPONTYPE_MOLOTOV:
+    case WEAPONTYPE_ROCKETLAUNCHER:
+    case WEAPONTYPE_ROCKETLAUNCHER_HS:
+    case WEAPONTYPE_FLAMETHROWER:
+    case WEAPONTYPE_EXPLOSION:
+    case WEAPONTYPE_UNIDENTIFIED:
     default:
         break;
     }

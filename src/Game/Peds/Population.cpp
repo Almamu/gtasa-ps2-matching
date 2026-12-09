@@ -1,4 +1,7 @@
 #pragma auto_inline on
+// deeper than the default: TestSafeForRealObject (1a9e10) inlines GetIsTouching down to CVector(const RwV3d &)'s
+// RwV3d copy
+#pragma inline_depth(6)
 #include "population.h"
 #include "copped.h"
 #include "Gangs.h"
@@ -716,17 +719,22 @@ bool CPopulation::TestRoomForDummyObject(CObject *pObject)
     return true;
 }
 
+// the touching test inlined to the end (GetIsTouching, GetBoundCentre, TransformIntoWorldSpace, CVector(const RwV3d &):
+// 1aa170-1aa1a0 copies the offset with lwc1/swc1), and the centre a CVuVector (no conversion in the loop, 1aa2b8)
 bool CPopulation::TestSafeForRealObject(CDummyObject *pDummy)
 {
     CColModel &cCol = CModelInfo::GetColModel(pDummy->GetModelIndex());
-    int32 nLeft = MAX((Int32)CMaths::Floor((pDummy->GetPosition().x - cCol.GetBoundRadius()) / 50.0f + 60.0f), 0);
-    int32 nBottom = MAX((Int32)CMaths::Floor((pDummy->GetPosition().y - cCol.GetBoundRadius()) / 50.0f + 60.0f), 0);
-    int32 nRight =
-        MIN((Int32)CMaths::Floor((pDummy->GetPosition().x + cCol.GetBoundRadius()) / 50.0f + 60.0f), NUM_SECTORS_X);
-    int32 nTop =
-        MIN((Int32)CMaths::Floor((pDummy->GetPosition().y + cCol.GetBoundRadius()) / 50.0f + 60.0f), NUM_SECTORS_Y);
+    // the radius read through the sphere's address each time (addiu v1, s3, 24; lwc1 f2, 12(v1): 1a9e6c)
+    int32 nLeft =
+        MAX((Int32)CMaths::Floor((pDummy->GetPosition().x - cCol.GetBoundSphere().m_fRadius) / 50.0f + 60.0f), 0);
+    int32 nBottom =
+        MAX((Int32)CMaths::Floor((pDummy->GetPosition().y - cCol.GetBoundSphere().m_fRadius) / 50.0f + 60.0f), 0);
+    int32 nRight = MIN((Int32)CMaths::Floor((pDummy->GetPosition().x + cCol.GetBoundSphere().m_fRadius) / 50.0f + 60.0f),
+                       NUM_SECTORS_X);
+    int32 nTop = MIN((Int32)CMaths::Floor((pDummy->GetPosition().y + cCol.GetBoundSphere().m_fRadius) / 50.0f + 60.0f),
+                     NUM_SECTORS_Y);
 
-    CVector centre;
+    CVuVector centre;
     float radius = pDummy->GetBoundRadius();
     pDummy->GetBoundCentre(centre);
 

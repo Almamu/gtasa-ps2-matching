@@ -564,9 +564,10 @@ CEntity *Interior_c::PlaceFurniture(Furniture_c *pFurn, int32 x, int32 y, float 
             }
             else if (heightInfo == 0)
             {
+                // the height converted as a signed int (cvt.s.w, no unsigned fix-up: 4a6cd0)
                 objMat.Translate((-m_box->m_width  * 0.5f) + x + xOff + 0.5f,
                                  (-m_box->m_depth  * 0.5f) + y + yOff + 0.5f,
-                                 m_box->m_height * 0.5f - z);
+                                 (int32)m_box->m_height * 0.5f - z);
             }
 
             finalMat = entityMat * objMat * rotMat;
@@ -1031,10 +1032,11 @@ int32 Interior_c::GetNumEmptyTiles(int32 x, int32 y, int32 dir, int32 size)
                 }
             }
 
-            if (fail)
-                break;
-            numEmpty++;
-            currX += increment;
+            if (!fail)
+            {
+                numEmpty++;
+                currX += increment;
+            }
         }
     }
     else
@@ -1053,10 +1055,11 @@ int32 Interior_c::GetNumEmptyTiles(int32 x, int32 y, int32 dir, int32 size)
                 }
             }
 
-            if (fail)
-                break;
-            numEmpty++;
-            currY += increment;
+            if (!fail)
+            {
+                numEmpty++;
+                currY += increment;
+            }
         }
     }
 

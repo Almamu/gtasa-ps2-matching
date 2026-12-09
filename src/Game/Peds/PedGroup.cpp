@@ -106,8 +106,10 @@ void CPedGroupMembership::Flush()
     int i;
     for (i = 0; i < MAX_NUM_MEMBERS; i++)
     {
+        // inlined (AddGroup 495590, RemoveGroup 495750), RemoveMember's slot isn't strength-reduced with the loop's:
+        // the index goes through a conversion
         if (m_pMembers[i])
-            RemoveMember(i);
+            RemoveMember((uint32)i);
     }
 }
 
@@ -272,9 +274,10 @@ bool CPedGroupMembership::IsFollower(const CPed *pFollower) const
     // libGTASA's b has no location (declared, unused): Android's early returns, which are 41 bytes
     // off with cl (and move the three functions that inline this). Its i is at function scope, as here (fmrn: same
     // bytes). That mobile's text declares an unused b at all hints that an earlier revision used it as the result
-    bool b = false;
+    bool b;
     int i;
-    // the PS2 returns at once for none and clears b again for the loop (48e980)
+    // the PS2 returns at once for none and clears b for the loop (48e980): not ahead of the test, where this is inlined
+    // (PlaceChatGroup, 497d0c)
     if (!pFollower)
         return false;
     b = false;
@@ -409,10 +412,11 @@ void CPedGroupMembership::AddMember(CPed *pPed, const int iSlot)
     // the member read back for the reference, the group compared first (48ee3c, 48ee50)
     REGREF(m_pMembers[iSlot], (CEntity **)&m_pMembers[iSlot]);
 
-    // the original looks through the player group's followers and does nothing with the result: probably an assert
+    // the original asks whether the ped is in the player group and does nothing with the result: probably an assert.
+    // IsMember: where this is inlined, its IsLeader's test of the ped is left over (PlaceChatGroup, 497fd4)
     if (CPedGroups::ms_groups[0].GetGroupMembership() != this)
 
-        CPedGroups::ms_groups[0].GetGroupMembership()->IsFollower(pPed);
+        CPedGroups::ms_groups[0].GetGroupMembership()->IsMember(pPed);
 
     if (!m_pMembers[iSlot]->IsPlayer())
     {
@@ -728,22 +732,28 @@ void CPedGroupIntelligence::Flush()
         m_scriptCommandPedTaskPairs[i].Flush();
     }
 
+    // each delete behind a test of its own on the PS2 (48fd58)
     if (m_pHighestPriorityEvent == m_pCurrentEvent)
     {
-        delete m_pHighestPriorityEvent;
+        if (m_pHighestPriorityEvent)
+            delete m_pHighestPriorityEvent;
         m_pCurrentEvent = m_pHighestPriorityEvent = NULL;
     }
     else
     {
-        delete m_pCurrentEvent;
+        if (m_pCurrentEvent)
+            delete m_pCurrentEvent;
         m_pCurrentEvent = NULL;
-        delete m_pHighestPriorityEvent;
+        if (m_pHighestPriorityEvent)
+            delete m_pHighestPriorityEvent;
         m_pHighestPriorityEvent = NULL;
     }
 
-    delete m_pPrimaryTaskAllocator;
+    if (m_pPrimaryTaskAllocator)
+        delete m_pPrimaryTaskAllocator;
     m_pPrimaryTaskAllocator = NULL;
-    delete m_pEventResponseTaskAllocator;
+    if (m_pEventResponseTaskAllocator)
+        delete m_pEventResponseTaskAllocator;
     m_pEventResponseTaskAllocator = NULL;
     m_iDecisionMaker = CDecisionMakerTypes::DEFAULT_DECISION_MAKER;
     m_iSequenceTaskID = -1;
@@ -3231,8 +3241,10 @@ bool CPedGroupPlacer::PlaceFormationGroup(const ePedType eGroupType, const int i
     }
 
     CPed *gangMembers[CPedGroupMembership::MAX_NUM_MEMBERS];
-    gangMembers[0] = pLeaderPed;
-    int iNoOfSuccessfulPedSpawns = 1;
+    // stored at the count, then counted (496970)
+    int iNoOfSuccessfulPedSpawns = 0;
+    gangMembers[iNoOfSuccessfulPedSpawns] = pLeaderPed;
+    iNoOfSuccessfulPedSpawns++;
 
     int i;
     for (i = 1; i < iGroupSize; i++)
@@ -3350,7 +3362,7 @@ bool CPedGroupPlacer::PlaceChatGroup(const ePedType eGroupType, const int iGroup
     {
         const float fRandomTheta = dTheta * CGeneral::GetRandomNumberInRange(-0.2f, 0.2f);
         const float fRandomRadius = fRadius * CGeneral::GetRandomNumberInRange(-0.2f, 0.2f);
-        const float fTheta = ii * dTheta + fRandomTheta;
+        const float fTheta = dTheta * ii + fRandomTheta;
         const float dx = (fRadius + fRandomRadius) * CMaths::Cos(fTheta);
         const float dy = (fRadius + fRandomRadius) * CMaths::Sin(fTheta);
 
@@ -3403,19 +3415,18 @@ bool CPedGroupPlacer::PlaceChatGroup(const ePedType eGroupType, const int iGroup
                     }
                 }
 
+                // ii tested once for each, the height as an int (sltu: 497b60)
                 bool bCanSeeZerothGangMember;
-                bool bIsSameHeightAsZerothGangMember;
                 if (ii == 0)
-                {
                     bCanSeeZerothGangMember = true;
-                    bIsSameHeightAsZerothGangMember = true;
-                }
                 else
-                {
                     bCanSeeZerothGangMember = CWorld::GetIsLineOfSightClear(vPedPos, vZerothGangMemberPos, true, false,
                                                                             false, false, false, false, false);
-                    bIsSameHeightAsZerothGangMember = CMaths::Abs(vPedPos.z - vZerothGangMemberPos.z) < 1.0f;
-                }
+                bool bIsSameHeightAsZerothGangMember;
+                if (ii == 0)
+                    bIsSameHeightAsZerothGangMember = true;
+                else
+                    bIsSameHeightAsZerothGangMember = CMaths::Abs(vPedPos.z - vZerothGangMemberPos.z) < 1.0f ? 1 : 0;
 
                 if (!bHitObject && bCanSeeZerothGangMember && bIsSameHeightAsZerothGangMember)
                 {
@@ -3512,7 +3523,7 @@ bool CPedGroupPlacer::PlaceRandomGroup(const ePedType eGroupType, const int iGro
     {
         const float fRandomTheta = dTheta * CGeneral::GetRandomNumberInRange(-0.2f, 0.2f);
         const float fRandomRadius = fRadius * CGeneral::GetRandomNumberInRange(-0.2f, 0.2f);
-        const float fTheta = ii * dTheta + fRandomTheta;
+        const float fTheta = dTheta * ii + fRandomTheta;
         const float dx = (fRadius + fRandomRadius) * CMaths::Cos(fTheta);
         const float dy = (fRadius + fRandomRadius) * CMaths::Sin(fTheta);
 
@@ -3565,19 +3576,18 @@ bool CPedGroupPlacer::PlaceRandomGroup(const ePedType eGroupType, const int iGro
                     }
                 }
 
+                // ii tested once for each, the height as an int (sltu: 497b60)
                 bool bCanSeeZerothGangMember;
-                bool bIsSameHeightAsZerothGangMember;
                 if (ii == 0)
-                {
                     bCanSeeZerothGangMember = true;
-                    bIsSameHeightAsZerothGangMember = true;
-                }
                 else
-                {
                     bCanSeeZerothGangMember = CWorld::GetIsLineOfSightClear(vPedPos, vZerothGangMemberPos, true, false,
                                                                             false, false, false, false, false);
-                    bIsSameHeightAsZerothGangMember = CMaths::Abs(vPedPos.z - vZerothGangMemberPos.z) < 1.0f;
-                }
+                bool bIsSameHeightAsZerothGangMember;
+                if (ii == 0)
+                    bIsSameHeightAsZerothGangMember = true;
+                else
+                    bIsSameHeightAsZerothGangMember = CMaths::Abs(vPedPos.z - vZerothGangMemberPos.z) < 1.0f ? 1 : 0;
 
                 if (!bHitObject && bCanSeeZerothGangMember && bIsSameHeightAsZerothGangMember)
                 {

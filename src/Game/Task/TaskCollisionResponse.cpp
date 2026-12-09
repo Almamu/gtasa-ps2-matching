@@ -1310,7 +1310,8 @@ void CTaskComplexWalkRoundBuildingAttempt::AddNormalToMoveDir(CVector &vMoveDir)
 void CTaskComplexWalkRoundBuildingAttempt::ComputeRoute(const CPed &ped)
 {
     CVector vHeightOffset(0.0f, 0.0f, WALK_ROUND_BUILDING_HEIGHT_OFFSET);
-    CVector vMoveDir, n, v1, v2, v1Prime, v2Prime, vInitialMoveDir, vMoveDirNormalised;
+    // in this order on the PS2: its stack slots (449110) go up from the last declared
+    CVector v1, v2, v1Prime, v2Prime, n, vInitialMoveDir, vMoveDir, vMoveDirNormalised;
     int iBlockedSides = 0;
     int iMaxBlockedSides = m_bIsHeadOnCollision ? 2 : 1;
 

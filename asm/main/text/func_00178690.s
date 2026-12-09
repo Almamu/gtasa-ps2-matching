@@ -132,7 +132,7 @@ glabel UpdateTrailerLink__8CVehicleFbb
     /* 789D8 00178858 00000000 */   nop
   .L0017885C:
     /* 789DC 0017885C CC04448E */  lw         $a0, 0x4CC($s2)
-    /* 789E0 00178860 EC9B8397 */  lhu        $v1, %gp_rel(D_00664DDC)($gp)
+    /* 789E0 00178860 EC9B8397 */  lhu        $v1, %gp_rel(TOWTRUCK_HOIST_DOWN_LIMIT)($gp)
     /* 789E4 00178864 C8088494 */  lhu        $a0, 0x8C8($a0)
     /* 789E8 00178868 9CFF6324 */  addiu      $v1, $v1, -0x64
     /* 789EC 0017886C 2A086400 */  slt        $at, $v1, $a0

@@ -426,7 +426,7 @@ def main() -> None:
             second = {c: a for c, a in second.items() if c not in lent}
             if any(const_addrs.get(a, c.split(":")[0]) != c.split(":")[0] for c, a in consts.items() if c not in lent) or \
                     any(not c.startswith("@") for c, a in second.items()) or \
-                    any(not c.startswith("@") or ":" in c or TEXT[0] <= a < TEXT[1] for c, a in lent.items()):
+                    any(not c.startswith("@") or TEXT[0] <= a < TEXT[1] for c, a in lent.items()):
                 skip("a constant another function of the file has elsewhere", src, name,
                      ", ".join(f"{c} 0x{a:08X} (0x{mine.get(c, 0):08X}; {const_addrs.get(a, c)}, {const_owner.get(a, src)})"
                                for c, a in consts.items() if c in mine or a in const_addrs))
@@ -494,6 +494,8 @@ def main() -> None:
                     copies.setdefault(st, {}).update({c: a for c, a in second.items() if ":" not in c})
             if lent:
                 borrows[name] = lent
+                for st in statics:  # (as its copies, the static functions it calls use these too)
+                    borrows.setdefault(st, {}).update({c: a for c, a in lent.items() if ":" not in c})
         unit_matches[src] = (flags, accepted, defined, constants, shared, copies, borrows)
         if accepted:
             print(f"{src} ({flags}): {len(accepted)} of {len(found)} found functions")

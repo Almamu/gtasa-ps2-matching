@@ -223,7 +223,7 @@ glabel func_00410520
     /* 310994 00410814 04000010 */  b          .L00410828
     /* 310998 00410818 2800238E */   lw        $v1, 0x28($s1)
   .L0041081C:
-    /* 31099C 0041081C 0844100C */  jal        func_00411020
+    /* 31099C 0041081C 0844100C */  jal        LookForTarget__22CTaskSimpleGangDriveByFP4CPed
     /* 3109A0 00410820 2D280002 */   daddu     $a1, $s0, $zero
     /* 3109A4 00410824 2800238E */  lw         $v1, 0x28($s1)
   .L00410828:
@@ -239,7 +239,7 @@ glabel func_00410520
   .L0041084C:
     /* 3109CC 0041084C 2D202002 */  daddu      $a0, $s1, $zero
   .L00410850:
-    /* 3109D0 00410850 7C46100C */  jal        func_004119F0
+    /* 3109D0 00410850 7C46100C */  jal        ManageAnim__22CTaskSimpleGangDriveByFP4CPed
     /* 3109D4 00410854 2D280002 */   daddu     $a1, $s0, $zero
     /* 3109D8 00410858 F6004010 */  beqz       $v0, .L00410C34
     /* 3109DC 0041085C 00000000 */   nop
@@ -367,7 +367,7 @@ glabel func_00410520
     /* 310BA8 00410A28 11008314 */  bne        $a0, $v1, .L00410A70
     /* 310BAC 00410A2C 00000000 */   nop
     /* 310BB0 00410A30 1C00A2C4 */  lwc1       $f2, 0x1C($a1)
-    /* 310BB4 00410A34 7CCD81C7 */  lwc1       $f1, %gp_rel(D_00667F6C)($gp)
+    /* 310BB4 00410A34 7CCD81C7 */  lwc1       $f1, %gp_rel(ANIM_LOOP_START__22CTaskSimpleGangDriveBy)($gp)
     /* 310BB8 00410A38 36100146 */  c.le.s     $f2, $f1
     /* 310BBC 00410A3C 0C000145 */  bc1t       .L00410A70
     /* 310BC0 00410A40 00000000 */   nop
@@ -379,7 +379,7 @@ glabel func_00410520
     /* 310BD8 00410A58 00004394 */  lhu        $v1, 0x0($v0)
     /* 310BDC 00410A5C FEFF6330 */  andi       $v1, $v1, 0xFFFE
     /* 310BE0 00410A60 000043A4 */  sh         $v1, 0x0($v0)
-    /* 310BE4 00410A64 7CCD8CC7 */  lwc1       $f12, %gp_rel(D_00667F6C)($gp)
+    /* 310BE4 00410A64 7CCD8CC7 */  lwc1       $f12, %gp_rel(ANIM_LOOP_START__22CTaskSimpleGangDriveBy)($gp)
     /* 310BE8 00410A68 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 310BEC 00410A6C 2C00248E */   lw        $a0, 0x2C($s1)
   .L00410A70:
@@ -433,7 +433,7 @@ glabel func_00410520
     /* 310CA4 00410B24 35004010 */  beqz       $v0, .L00410BFC
     /* 310CA8 00410B28 00000000 */   nop
     /* 310CAC 00410B2C 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
-    /* 310CB0 00410B30 7CCD8CC7 */   lwc1      $f12, %gp_rel(D_00667F6C)($gp)
+    /* 310CB0 00410B30 7CCD8CC7 */   lwc1      $f12, %gp_rel(ANIM_LOOP_START__22CTaskSimpleGangDriveBy)($gp)
     /* 310CB4 00410B34 2C00238E */  lw         $v1, 0x2C($s1)
     /* 310CB8 00410B38 2A006294 */  lhu        $v0, 0x2A($v1)
     /* 310CBC 00410B3C 01004234 */  ori        $v0, $v0, 0x1
@@ -493,7 +493,7 @@ glabel func_00410520
     /* 310D80 00410C00 0C00A214 */  bne        $a1, $v0, .L00410C34
     /* 310D84 00410C04 00000000 */   nop
     /* 310D88 00410C08 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
-    /* 310D8C 00410C0C 7CCD8CC7 */   lwc1      $f12, %gp_rel(D_00667F6C)($gp)
+    /* 310D8C 00410C0C 7CCD8CC7 */   lwc1      $f12, %gp_rel(ANIM_LOOP_START__22CTaskSimpleGangDriveBy)($gp)
     /* 310D90 00410C10 2C00258E */  lw         $a1, 0x2C($s1)
     /* 310D94 00410C14 01000324 */  addiu      $v1, $zero, 0x1
     /* 310D98 00410C18 FFFF0224 */  addiu      $v0, $zero, -0x1

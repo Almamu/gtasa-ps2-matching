@@ -358,9 +358,9 @@ glabel func_00404810
     /* 304E84 00404D04 34000146 */  c.lt.s     $f0, $f1
     /* 304E88 00404D08 20000045 */  bc1f       .L00404D8C
     /* 304E8C 00404D0C 21184402 */   addu      $v1, $s2, $a0
-    /* 304E90 00404D10 8400023C */  lui        $v0, %hi(D_0083EEE0)
+    /* 304E90 00404D10 8400023C */  lui        $v0, %hi(m_aHitOffset__16CTaskSimpleFight)
     /* 304E94 00404D14 50006690 */  lbu        $a2, 0x50($v1)
-    /* 304E98 00404D18 E0EE4224 */  addiu      $v0, $v0, %lo(D_0083EEE0)
+    /* 304E98 00404D18 E0EE4224 */  addiu      $v0, $v0, %lo(m_aHitOffset__16CTaskSimpleFight)
     /* 304E9C 00404D1C 1400058E */  lw         $a1, 0x14($s0)
     /* 304EA0 00404D20 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 304EA4 00404D24 40180600 */  sll        $v1, $a2, 1
@@ -383,7 +383,7 @@ glabel func_00404810
     /* 304EE8 00404D68 2D280002 */  daddu      $a1, $s0, $zero
     /* 304EEC 00404D6C 2C00228E */  lw         $v0, 0x2C($s1)
     /* 304EF0 00404D70 D000A627 */  addiu      $a2, $sp, 0xD0
-    /* 304EF4 00404D74 A807100C */  jal        func_00401EA0
+    /* 304EF4 00404D74 A807100C */  jal        FightStrike__16CTaskSimpleFightFP4CPedR7CVector
     /* 304EF8 00404D78 000042AE */   sw        $v0, 0x0($s2)
     /* 304EFC 00404D7C 6000A427 */  addiu      $a0, $sp, 0x60
     /* 304F00 00404D80 FFFF0524 */  addiu      $a1, $zero, -0x1

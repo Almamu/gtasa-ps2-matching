@@ -11,22 +11,30 @@ uint8 CTaskCategories::ComputeTaskCategory(const CTask *pTask)
     if (pTask)
         iTaskCategory = TASK_CATEGORY_ANY;
 
-    bool bIsKillPedTask;
-    bool bIsKillPlayerTask;
+    // The PS2's flags start cleared, and a task against the player has categories of its own, tested first (4780a0):
+    // 5 to kill it, 3 to follow it and 7 to flee it
+    bool bIsKillPedTask = false;
+    bool bIsKillPlayerTask = false;
     IsKillPedTask(pTask, bIsKillPedTask, bIsKillPlayerTask);
-    if (bIsKillPedTask)
+    if (bIsKillPlayerTask)
+        iTaskCategory = 5;
+    else if (bIsKillPedTask)
         iTaskCategory = TASK_CATEGORY_KILL_OR_FLEE;
 
-    bool bIsFollowPedTask;
-    bool bIsFollowPlayerTask;
+    bool bIsFollowPedTask = false;
+    bool bIsFollowPlayerTask = false;
     IsKillPedTask(pTask, bIsFollowPedTask, bIsFollowPlayerTask);
-    if (bIsFollowPedTask)
+    if (bIsFollowPlayerTask)
+        iTaskCategory = 3;
+    else if (bIsFollowPedTask)
         iTaskCategory = TASK_CATEGORY_FOLLOW;
 
-    bool bIsFleePedTask;
-    bool bIsFleePlayerTask;
+    bool bIsFleePedTask = false;
+    bool bIsFleePlayerTask = false;
     IsKillPedTask(pTask, bIsFleePedTask, bIsFleePlayerTask);
-    if (bIsFleePedTask)
+    if (bIsFleePlayerTask)
+        iTaskCategory = 7;
+    else if (bIsFleePedTask)
         iTaskCategory = TASK_CATEGORY_KILL_OR_FLEE;
 
     return iTaskCategory;

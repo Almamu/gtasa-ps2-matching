@@ -870,8 +870,9 @@ public:
         }
         return false;
     }
-    // a bool8 of !m_tasks[0] on the PS2 (CTaskSequences::GetAvailableSlot, 41f554)
-    bool8 IsEmpty() const { return !m_tasks[0]; }
+    // an int from a ?: on the PS2: ComputePedThreatResponse's inlined copy stores 0 or 1 (li, 3f81c4) and tests that
+    // (CTaskSequences::GetAvailableSlot, 41f554, is the same either way)
+    int32 IsEmpty() const { return m_tasks[0] ? 0 : 1; }
     // libGTASA's DWARF defines this in the class here (TaskBasic.h:2185, parameter i; inlined only, no symbol) and
     // inlines it only into the mobile CTaskSequences::Save (TaskBasic.cpp:3769). PC has no Save and nothing else calls
     // it, so no unit writes out a copy. The body is Android's

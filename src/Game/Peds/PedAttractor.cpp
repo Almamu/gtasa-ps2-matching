@@ -35,7 +35,8 @@ std::vector<const CTask *> CPedAttractor::ms_tasks;
 void CPedTaskPair::Flush()
 {
     m_pPed = NULL;
-    delete m_pTask;
+    if (m_pTask)  // tested again ahead of delete's own test on the PS2 (3a08d8)
+        delete m_pTask;
     m_pTask = NULL;
     m_iSlot = -1;
 }

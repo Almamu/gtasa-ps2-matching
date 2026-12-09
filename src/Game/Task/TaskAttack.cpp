@@ -342,10 +342,9 @@ bool CTaskSimpleFight::ProcessPed(CPed *pPed)
                     pPed->m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_SWING, 0.0f, 1.0f, NULL, 0,
                                                          currentCombo.aHitSound[m_nCurrentMove],
                                                          AE_DOUBLE_HIT_DELAYS_MS[m_nCurrentMove]);
-                    if (m_nNextCommand >= MCOMMAND_ATTACK_1 && m_nNextCommand <= MCOMMAND_ATTACK_4)
-                        m_nNextCommand = MCOMMAND_IDLE;
                 }
-                else if (m_nNextCommand >= MCOMMAND_ATTACK_1 && m_nNextCommand <= MCOMMAND_ATTACK_4)
+                // after the swing's sound, once (3ffd9c)
+                if (m_nNextCommand >= MCOMMAND_ATTACK_1 && m_nNextCommand <= MCOMMAND_ATTACK_4)
                     m_nNextCommand = MCOMMAND_IDLE;
 
                 // MHIT_LEVEL_NUM: a move that doesn't strike
@@ -395,12 +394,7 @@ bool CTaskSimpleFight::ProcessPed(CPed *pPed)
         CVector vecDir = m_pTargetEntity->GetPosition() - pPed->GetPosition();
         pPed->m_fDesiredHeading = CMaths::ATan2(-vecDir.x, vecDir.y);
     }
-    else if (pPed->IsPlayer() && CCamera::m_bUseMouse3rdPerson &&
-             ((CPlayerPed *)pPed)->GetPadFromPlayer()->GetTarget())
-    {
-        CVector vecCamFwd = TheCamera.Cams[0].Front;
-        pPed->m_fDesiredHeading = CMaths::ATan2(-vecCamFwd.x, vecCamFwd.y);
-    }
+    // no mouse on the PS2: PC's camera-facing branch for the 3rd person mouse isn't there (40003c)
 
     m_bIsInControl = false;
     return false;
@@ -1178,12 +1172,15 @@ int16 CTaskSimpleFight::ChooseAttackPlayer(CPed *pPed)
     bool bLookForTarget = true;
     if (m_pTargetEntity)
         bLookForTarget = false;
-    if (m_nNextCommand < MCOMMAND_ATTACK_1 || m_nNextCommand > MCOMMAND_ATTACK_4 || m_nComboSet < MCOMBO_UNARMED_1)
+    // the combo set's test with a store of its own on the PS2 (402830-402860)
+    if (m_nNextCommand < MCOMMAND_ATTACK_1 || m_nNextCommand > MCOMMAND_ATTACK_4)
+        nChosenMove = MATTACK_2;
+    else if (m_nComboSet < MCOMBO_UNARMED_1)
         nChosenMove = MATTACK_2;
 
     uint8 nCurrentComboFlags = m_aComboData[m_nComboSet - MCOMBO_UNARMED_1].nFlags;
     if (m_nComboSet > MCOMBO_UNARMED_1 && m_nComboSet <= MCOMBO_UNARMED_4)
-        nCurrentComboFlags &= pPed->m_nExtraMeleeComboFlags;
+        nCurrentComboFlags = pPed->m_nExtraMeleeComboFlags & nCurrentComboFlags;
 
     if (nChosenMove < 0)
     {
@@ -1231,18 +1228,13 @@ int16 CTaskSimpleFight::ChooseAttackPlayer(CPed *pPed)
                     nChosenMove = -1;
                 else
                 {
-                    if (nCurrentComboFlags & MCOMBO_FLAG_GROUND_ATTACK)
-                    {
-                        if (m_pTargetEntity && m_pTargetEntity->GetIsTypePed() &&
-                            ((CPed *)m_pTargetEntity)->m_nPedFlags.bIsDucking)
-                            m_nComboSet = MCOMBO_UNARMED_1;
-                        nChosenMove = MATTACK_GROUND;
-                    }
-                    else
-                    {
+                    // the flag's test first and one store of the move on the PS2 (402a44)
+                    if (!(nCurrentComboFlags & MCOMBO_FLAG_GROUND_ATTACK))
                         m_nComboSet = MCOMBO_UNARMED_1;
-                        nChosenMove = MATTACK_GROUND;
-                    }
+                    else if (m_pTargetEntity && m_pTargetEntity->GetIsTypePed() &&
+                             ((CPed *)m_pTargetEntity)->m_nPedFlags.bIsDucking)
+                        m_nComboSet = MCOMBO_UNARMED_1;
+                    nChosenMove = MATTACK_GROUND;
                 }
                 // libGTASA has one return (its epilogue on 1647:2, the last line), so this arm clears the flag where
                 // Android's text returns; bLookForTarget stays the DWARF's const 1 either way
@@ -1292,18 +1284,18 @@ int16 CTaskSimpleFight::ChooseAttackAI(CPed *pPed)
 {
     uint8 nCurrentComboFlags = m_aComboData[m_nComboSet - MCOMBO_UNARMED_1].nFlags;
     if (m_nComboSet > MCOMBO_UNARMED_1 && m_nComboSet <= MCOMBO_UNARMED_4)
-        nCurrentComboFlags &= pPed->m_nExtraMeleeComboFlags;
+        nCurrentComboFlags = pPed->m_nExtraMeleeComboFlags & nCurrentComboFlags;  // the ped's flags first (402d64)
     float fRandAttack = CGeneral::GetRandomNumberInRange(0.0f, 1.0f);
     if (fRandAttack > FIGHT_PLAYER_ATTACK_3_ROLL && (nCurrentComboFlags & MCOMBO_FLAG_ATTACK_3))
     {
         // an attack 3 that knocks down isn't used on a wanted player with health left
         if (nCurrentComboFlags & (MCOMBO_FLAG_HIT_FALL << MATTACK_3))
         {
-            // RV (#3296): libGTASA has no pTargetPed and one wrapped test (rows 1666-1668, Android's text), but that
-            // form gives other bytes: cl reloads m_pTargetEntity after the out-of-line GetWantedLevel (spl, 2026-11-21)
-            CPed *pTargetPed = (CPed *)m_pTargetEntity;
-            if (pTargetPed && pTargetPed->GetIsTypePed() && pTargetPed->GetPlayerData() &&
-                ((CPlayerPed *)pTargetPed)->GetWantedLevel() > 0 && pTargetPed->m_nHealth > FIGHT_KNOCKDOWN_MIN_TARGET_HEALTH)
+            // libGTASA has no pTargetPed and one wrapped test (rows 1666-1668, Android's text), as the PS2 (402dd0: the
+            // member read for each test); PC's cl reloads m_pTargetEntity after the out-of-line GetWantedLevel
+            if (m_pTargetEntity && m_pTargetEntity->GetIsTypePed() && ((CPed *)m_pTargetEntity)->GetPlayerData() &&
+                ((CPlayerPed *)m_pTargetEntity)->GetWantedLevel() > 0 &&
+                ((CPed *)m_pTargetEntity)->m_nHealth > FIGHT_KNOCKDOWN_MIN_TARGET_HEALTH)
             {
                 if (fRandAttack > 0.5f && (nCurrentComboFlags & MCOMBO_FLAG_ATTACK_2))
                     return MATTACK_2;
@@ -5927,18 +5919,19 @@ void CTaskSimpleGangDriveBy::LookForTarget(CPed *pPed)
     int8 nChosenFireDirection = -1;
     switch (m_nDrivebyStyle)
     {
-    // FAKEMATCH (#2686): FIXED_RHS written ahead of FIXED_LHS, and leaving by a goto to AI_SIDE's break. cl 13's
-    // cross-jumper keeps FIXED_RHS's `= 3` copy (the original's 62793c) only when its jump is first in the switch
-    // end's list; a copy right after the table jump is deleted as the later jump of a pair, and a direct break always
-    // comes behind the threaded groups, so only a jump written at AI_SIDE's join gets there (cfl, c13). Plain breaks
-    // in any order, braces, a block local or do/while(0) (inert in cl 13) are 393 bytes off from +32a; a `return`
-    // case only works where the switch ends the function, and a second switch follows. libGTASA's rows can't show the
-    // fixed cases (clang merged them): #2686 7206765567
-    case DRIVEBY_FIXED_RHS:
-        nChosenFireDirection = 3;
-        goto rhs_join;
+    // The PS2 has the fixed styles first and plain breaks (jump table 651130: 411450-411468), and the sides as
+    // constants (the compare's, extended: 411504)
     case DRIVEBY_FIXED_LHS:
         nChosenFireDirection = 1;
+        break;
+    case DRIVEBY_FIXED_RHS:
+        nChosenFireDirection = 3;
+        break;
+    case DRIVEBY_FIXED_FWD:
+        nChosenFireDirection = 0;
+        break;
+    case DRIVEBY_FIXED_BAK:
+        nChosenFireDirection = 2;
         break;
     case DRIVEBY_START_FROM_LHS:
         if (m_nRequiredAnim == ANIM_STD_NUM)
@@ -5963,16 +5956,9 @@ void CTaskSimpleGangDriveBy::LookForTarget(CPed *pPed)
                 nChosenFireDirection = 3;
         }
         else if (nChooseSide == 1)
-            nChosenFireDirection = nChooseSide;
+            nChosenFireDirection = 1;
         else if (nChooseSide == 3)
-            nChosenFireDirection = nChooseSide;
-    rhs_join: // FAKEMATCH (#2686)
-        break;
-    case DRIVEBY_FIXED_FWD:
-        nChosenFireDirection = 0;
-        break;
-    case DRIVEBY_FIXED_BAK:
-        nChosenFireDirection = 2;
+            nChosenFireDirection = 3;
         break;
     case DRIVEBY_AI_FWD_BAK:
         if (m_nRequiredAnim == ANIM_STD_NUM)
@@ -5983,9 +5969,9 @@ void CTaskSimpleGangDriveBy::LookForTarget(CPed *pPed)
                 nChosenFireDirection = 2;
         }
         else if (nChooseSide == 0)
-            nChosenFireDirection = nChooseSide;
+            nChosenFireDirection = 0;
         else if (nChooseSide == 2)
-            nChosenFireDirection = nChooseSide;
+            nChosenFireDirection = 2;
         break;
     case DRIVEBY_AI_ALL_DIRN:
         nChosenFireDirection = nChooseSide;
@@ -6126,7 +6112,8 @@ bool CTaskSimpleGangDriveBy::ManageAnim(CPed *pPed)
             CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, m_nRequiredAnimGroup, m_nRequiredAnim, 4.0f);
         m_pAnim->SetDeleteCallback(FinishAnimGangDriveByCB, this);
         if (m_nNextCommand == GCOMMAND_FIREBURST && m_nBurstShots <= 1)
-            m_nBurstShots = CGeneral::GetRandomNumberInRange(2, m_pWeaponInfo->m_nAmmo);
+            // through the getter: its int16 extended again (dsll32/dsra32, 411bb4)
+            m_nBurstShots = CGeneral::GetRandomNumberInRange(2, m_pWeaponInfo->GetWeaponAmmo());
         if (bStraightToStart)
         {
             m_pAnim->SetCurrentTime(ANIM_LOOP_START);

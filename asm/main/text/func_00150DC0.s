@@ -2959,7 +2959,7 @@ glabel PreRender__11CAutomobileFv
     /* 53A30 001538B0 40080146 */  add.s      $f1, $f1, $f1
   .L001538B4:
     /* 53A34 001538B4 F49B80C7 */  lwc1       $f0, %gp_rel(D_00664DE4)($gp)
-    /* 53A38 001538B8 EC9B8297 */  lhu        $v0, %gp_rel(D_00664DDC)($gp)
+    /* 53A38 001538B8 EC9B8297 */  lhu        $v0, %gp_rel(TOWTRUCK_HOIST_DOWN_LIMIT)($gp)
     /* 53A3C 001538BC 04004004 */  bltz       $v0, .L001538D0
     /* 53A40 001538C0 42000146 */   mul.s     $f1, $f0, $f1
     /* 53A44 001538C4 00008244 */  mtc1       $v0, $f0
@@ -3117,7 +3117,7 @@ glabel PreRender__11CAutomobileFv
     /* 53C90 00153B10 40080146 */  add.s      $f1, $f1, $f1
   .L00153B14:
     /* 53C94 00153B14 F49B80C7 */  lwc1       $f0, %gp_rel(D_00664DE4)($gp)
-    /* 53C98 00153B18 EC9B8297 */  lhu        $v0, %gp_rel(D_00664DDC)($gp)
+    /* 53C98 00153B18 EC9B8297 */  lhu        $v0, %gp_rel(TOWTRUCK_HOIST_DOWN_LIMIT)($gp)
     /* 53C9C 00153B1C 04004004 */  bltz       $v0, .L00153B30
     /* 53CA0 00153B20 42000146 */   mul.s     $f1, $f0, $f1
     /* 53CA4 00153B24 00008244 */  mtc1       $v0, $f0

@@ -15,13 +15,13 @@ public:
         this->y = y;
         this->z = z;
     }
-    // member by member on the PS2: each load is stored before the next, as CObject::Explode (0x1B4FC0) and
-    // CAutomobile::GetTowBarPos (0x15A290) copy their RwV3ds
+    // a copy of the RwV3d on the PS2: each load is stored before the next, as CObject::Explode (0x1B4FC0) and
+    // CAutomobile::GetTowBarPos (0x15A290) copy their RwV3ds, and the copy stays in memory, read back from there
+    // (Interior_c::Exit 4a5550, CTaskSimpleHoldEntity::SetPedPosition 4735f0). Its assignment is RwV3d's implicit
+    // one, an inline level of its own (CPopulation::TestSafeForRealObject needs inline_depth(6))
     CVector(const RwV3d &v)
     {
-        x = v.x;
-        y = v.y;
-        z = v.z;
+        *(RwV3d *)this = v;
     }
 
     void Normalise();

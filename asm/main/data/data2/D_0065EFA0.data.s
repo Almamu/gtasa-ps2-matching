@@ -16,7 +16,7 @@ dlabel __vt__16CTaskSimpleFight
     /* 55F138 0065EFB8 D0764100 */ .word func_004176D0
     /* 55F13C 0065EFBC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F140 0065EFC0 90F53F00 */ .word func_003FF590
-    /* 55F144 0065EFC4 10F73F00 */ .word func_003FF710
+    /* 55F144 0065EFC4 10F73F00 */ .word ProcessPed__16CTaskSimpleFightFP4CPed
     /* 55F148 0065EFC8 B0FA1F00 */ .word func_001FFAB0
     /* 55F14C 0065EFCC 00000000 */ .word 0x00000000
 enddlabel __vt__16CTaskSimpleFight

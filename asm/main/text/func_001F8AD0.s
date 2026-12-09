@@ -753,7 +753,7 @@ glabel func_001F8AD0
     /* F9774 001F95F4 00000000 */   nop
     /* F9778 001F95F8 2C7D100C */  jal        Init__14CTaskSequencesFv
     /* F977C 001F95FC 00000000 */   nop
-    /* F9780 001F9600 9056120C */  jal        func_00495A40
+    /* F9780 001F9600 9056120C */  jal        Init__10CPedGroupsFv
     /* F9784 001F9604 00000000 */   nop
     /* F9788 001F9608 EC790F0C */  jal        func_003DE7B0
     /* F978C 001F960C 00000000 */   nop

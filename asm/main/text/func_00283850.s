@@ -577,7 +577,7 @@ glabel func_00283850
     /* 1841B4 00284034 BC011026 */   addiu     $s0, $s0, 0x1BC
     /* 1841B8 00284038 4438120C */  jal        Process__22CPedScriptedTaskRecordFv
     /* 1841BC 0028403C 00000000 */   nop
-    /* 1841C0 00284040 F456120C */  jal        func_00495BD0
+    /* 1841C0 00284040 F456120C */  jal        Process__10CPedGroupsFv
     /* 1841C4 00284044 00000000 */   nop
     /* 1841C8 00284048 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1841CC 0028404C 01000324 */  addiu      $v1, $zero, 0x1

@@ -231,7 +231,7 @@ def section_sizes(path: Path) -> dict[str, int]:
     return {obj.section_name(i): sh[5] for i, sh in enumerate(obj.sections) if i}
 
 
-def externalize(path: Path, symbols: dict[str, str], section: str | None = None) -> None:
+def externalize(path: Path, symbols: dict[str, str], section: str | None = None, offset: int | None = None) -> None:
     """Point every relocation against these (local) symbols at an undefined global of the given name instead: a
     literal the Metrowerks linker merged with another file's, which that file places under that name (only those in
     `section`, a function's, when given: the function's copy of a constant the file has elsewhere). The new
@@ -257,7 +257,7 @@ def externalize(path: Path, symbols: dict[str, str], section: str | None = None)
         for k in range(sh[5] // 8):
             off = sh[4] + 8 * k
             r_off, r_info = struct.unpack_from("<II", obj.data, off)
-            if (r_info >> 8) in redirect:
+            if (r_info >> 8) in redirect and (offset is None or r_off == offset):
                 struct.pack_into("<I", obj.data, off + 4, (redirect[r_info >> 8] << 8) | (r_info & 0xFF))
     for table, blob in ((symtab, entries), (strtab, names)):
         while len(obj.data) % 4:

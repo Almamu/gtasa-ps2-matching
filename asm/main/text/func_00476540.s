@@ -44,7 +44,7 @@ glabel RecordRelationshipWithPlayer__27CPlayerRelationshipRecorderFPC4CPed
     /* 376730 004765B0 4F00A527 */  addiu      $a1, $sp, 0x4F
     /* 376734 004765B4 4E00A627 */  addiu      $a2, $sp, 0x4E
     /* 376738 004765B8 4F00A0A3 */  sb         $zero, 0x4F($sp)
-    /* 37673C 004765BC 68E0110C */  jal        func_004781A0
+    /* 37673C 004765BC 68E0110C */  jal        IsKillPedTask__15CTaskCategoriesFPC5CTaskRbRb
     /* 376740 004765C0 4E00A0A3 */   sb        $zero, 0x4E($sp)
     /* 376744 004765C4 4E00A393 */  lbu        $v1, 0x4E($sp)
     /* 376748 004765C8 11006010 */  beqz       $v1, .L00476610
@@ -73,7 +73,7 @@ glabel RecordRelationshipWithPlayer__27CPlayerRelationshipRecorderFPC4CPed
     /* 376794 00476614 4D00A527 */  addiu      $a1, $sp, 0x4D
     /* 376798 00476618 4C00A627 */  addiu      $a2, $sp, 0x4C
     /* 37679C 0047661C 4D00A0A3 */  sb         $zero, 0x4D($sp)
-    /* 3767A0 00476620 84E0110C */  jal        func_00478210
+    /* 3767A0 00476620 84E0110C */  jal        IsFollowPedTask__15CTaskCategoriesFPC5CTaskRbRb
     /* 3767A4 00476624 4C00A0A3 */   sb        $zero, 0x4C($sp)
     /* 3767A8 00476628 4C00A393 */  lbu        $v1, 0x4C($sp)
     /* 3767AC 0047662C 12006010 */  beqz       $v1, .L00476678
@@ -103,7 +103,7 @@ glabel RecordRelationshipWithPlayer__27CPlayerRelationshipRecorderFPC4CPed
     /* 3767FC 0047667C 4B00A527 */  addiu      $a1, $sp, 0x4B
     /* 376800 00476680 4A00A627 */  addiu      $a2, $sp, 0x4A
     /* 376804 00476684 4B00A0A3 */  sb         $zero, 0x4B($sp)
-    /* 376808 00476688 68E0110C */  jal        func_004781A0
+    /* 376808 00476688 68E0110C */  jal        IsKillPedTask__15CTaskCategoriesFPC5CTaskRbRb
     /* 37680C 0047668C 4A00A0A3 */   sb        $zero, 0x4A($sp)
     /* 376810 00476690 4A00A393 */  lbu        $v1, 0x4A($sp)
     /* 376814 00476694 12006010 */  beqz       $v1, .L004766E0

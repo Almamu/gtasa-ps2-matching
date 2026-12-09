@@ -51,7 +51,7 @@ glabel func_00410350
   .L004103DC:
     /* 31055C 004103DC 2D206002 */  daddu      $a0, $s3, $zero
     /* 310560 004103E0 0F0062A2 */  sb         $v0, 0xF($s3)
-    /* 310564 004103E4 7C46100C */  jal        func_004119F0
+    /* 310564 004103E4 7C46100C */  jal        ManageAnim__22CTaskSimpleGangDriveByFP4CPed
     /* 310568 004103E8 2D284002 */   daddu     $a1, $s2, $zero
     /* 31056C 004103EC 10004010 */  beqz       $v0, .L00410430
     /* 310570 004103F0 00000000 */   nop

@@ -111,7 +111,7 @@ glabel func_00159DB0
     /* 5A0A4 00159F24 C80803A6 */   sh        $v1, 0x8C8($s0)
   .L00159F28:
     /* 5A0A8 00159F28 C8080396 */  lhu        $v1, 0x8C8($s0)
-    /* 5A0AC 00159F2C EC9B9197 */  lhu        $s1, %gp_rel(D_00664DDC)($gp)
+    /* 5A0AC 00159F2C EC9B9197 */  lhu        $s1, %gp_rel(TOWTRUCK_HOIST_DOWN_LIMIT)($gp)
     /* 5A0B0 00159F30 2A087100 */  slt        $at, $v1, $s1
     /* 5A0B4 00159F34 2C002010 */  beqz       $at, .L00159FE8
     /* 5A0B8 00159F38 00000000 */   nop
@@ -136,7 +136,7 @@ glabel func_00159DB0
     /* 5A104 00159F84 04002010 */  beqz       $at, .L00159F98
     /* 5A108 00159F88 00000000 */   nop
     /* 5A10C 00159F8C 14000010 */  b          .L00159FE0
-    /* 5A110 00159F90 EC9B8397 */   lhu       $v1, %gp_rel(D_00664DDC)($gp)
+    /* 5A110 00159F90 EC9B8397 */   lhu       $v1, %gp_rel(TOWTRUCK_HOIST_DOWN_LIMIT)($gp)
     /* 5A114 00159F94 00000000 */  nop
   .L00159F98:
     /* 5A118 00159F98 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
@@ -162,7 +162,7 @@ glabel func_00159DB0
     /* 5A164 00159FE4 00000000 */  nop
   .L00159FE8:
     /* 5A168 00159FE8 C8080496 */  lhu        $a0, 0x8C8($s0)
-    /* 5A16C 00159FEC EC9B8397 */  lhu        $v1, %gp_rel(D_00664DDC)($gp)
+    /* 5A16C 00159FEC EC9B8397 */  lhu        $v1, %gp_rel(TOWTRUCK_HOIST_DOWN_LIMIT)($gp)
     /* 5A170 00159FF0 6D008314 */  bne        $a0, $v1, .L0015A1A8
     /* 5A174 00159FF4 00000000 */   nop
     /* 5A178 00159FF8 D004038E */  lw         $v1, 0x4D0($s0)

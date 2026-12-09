@@ -16,7 +16,7 @@ dlabel __vt__15CTaskSimpleSwim
     /* 561818 00661698 C0AC4600 */ .word func_0046ACC0
     /* 56181C 0066169C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561820 006616A0 A0794600 */ .word func_004679A0
-    /* 561824 006616A4 C07A4600 */ .word func_00467AC0
+    /* 561824 006616A4 C07A4600 */ .word ProcessPed__15CTaskSimpleSwimFP4CPed
     /* 561828 006616A8 B0FA1F00 */ .word func_001FFAB0
     /* 56182C 006616AC 00000000 */ .word 0x00000000
 enddlabel __vt__15CTaskSimpleSwim

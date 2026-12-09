@@ -387,6 +387,14 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     # one): a copy of the constant in a section of its own, which that function's relocations go to
     # (a key constant:function:offset is one load's copy: the same literal loaded from two addresses in a function,
     # or in a static function it calls)
+    # one load's borrow (a key constant:function:offset) first: the function's other loads of it may be a copy's
+    by_addr_ = {a: n for n, a in addrs.items()}
+    for f, syms in (unit.get("borrows") or {}).items():
+        for key, a in syms.items():
+            if ":" in key:
+                s, fn, off = key.split(":")
+                if fn in sections:
+                    mwobj.externalize(obj, {s: by_addr_.get(a, f"D_{a:08X}")}, sections[fn], int(off, 16))
     copies = []
     for f, syms in (unit.get("copies") or {}).items():
         for key, a in syms.items():
@@ -433,8 +441,9 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     # them under the asm's name for the address, which this file's references go to
     # (first those one function uses where the file has the constant elsewhere: the rest go to the file's)
     for f, syms in (unit.get("borrows") or {}).items():
-        if f in sections:
-            mwobj.externalize(obj, {s: by_addr.get(a, f"D_{a:08X}") for s, a in syms.items()}, sections[f])
+        for key, a in syms.items():
+            if ":" not in key and f in sections:
+                mwobj.externalize(obj, {key: by_addr.get(a, f"D_{a:08X}")}, sections[f])
     if shared := unit.get("shared"):
         mwobj.externalize(obj, {s: by_addr.get(a, f"D_{a:08X}") for s, a in shared.items()})
     if nonmatching:

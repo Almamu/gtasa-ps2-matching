@@ -671,11 +671,12 @@ CTask *CTaskComplexGangFollower::CreateNextSubTask(CPed *pPed)
     if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_DRIVE)
         return CreateFirstSubTask(pPed);
 
-    if (m_followLeader)
+    // the stuck test here too on the PS2 (4dfa54), and the seek task's own time and period, read from memory
+    if (m_followLeader && !stuck)
     {
         CTask *pSubTask = new CTaskComplexSeekEntity<CEntitySeekPosCalculatorXYOffset>(
-            m_pLeader, GANG_FOLLOWER_SEEK_TIME, GANG_FOLLOWER_SEEK_PERIOD,
-            TTaskComplexSeekEntityXYOffset::ms_fTargetRadius * 0.5f, ms_fTargetSlowDownDist,
+            m_pLeader, TTaskComplexSeekEntityXYOffset::ms_iMaxSeekTime, TTaskComplexSeekEntityXYOffset::ms_iPeriod,
+            TTaskComplexSeekEntityXYOffset::ms_fTargetRadius / 2.0f, ms_fTargetSlowDownDist,  // divided (4dfa84)
             TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange, false, false);
         CEntitySeekPosCalculatorXYOffset seekPosCalculator(m_offsetPos);
         ((CTaskComplexSeekEntity<CEntitySeekPosCalculatorXYOffset> *)pSubTask)

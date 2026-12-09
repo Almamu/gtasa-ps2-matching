@@ -307,6 +307,13 @@ CTask *CTaskComplexMedicTreatInjuredPed::CreateNextSubTask(CPed *pPed)
             }
         }
         break;
+    // second on the PS2: its body follows the leave car's (44cdb0)
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+        if (m_bIsDriver)
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER);
+        else
+            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER);
+        break;
     case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
     {
         CVector diff = pPed->GetPosition() - m_vTarget;
@@ -333,12 +340,6 @@ CTask *CTaskComplexMedicTreatInjuredPed::CreateNextSubTask(CPed *pPed)
             else
                 pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER);
         }
-        break;
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-        if (m_bIsDriver)
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER);
-        else
-            pNextSubTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER);
         break;
     case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER:
         if (pPed->m_nPedFlags.bInVehicle)

@@ -164,8 +164,8 @@ glabel func_008960D0
     /* 8994 00896314 0001A0C7 */  lwc1       $f0, 0x100($sp)
     /* 8998 00896318 40181200 */  sll        $v1, $s2, 1
     /* 899C 0089631C 21187200 */  addu       $v1, $v1, $s2
-    /* 89A0 00896320 8400023C */  lui        $v0, %hi(D_0083EEE0)
-    /* 89A4 00896324 E0EE4224 */  addiu      $v0, $v0, %lo(D_0083EEE0)
+    /* 89A0 00896320 8400023C */  lui        $v0, %hi(m_aHitOffset__16CTaskSimpleFight)
+    /* 89A4 00896324 E0EE4224 */  addiu      $v0, $v0, %lo(m_aHitOffset__16CTaskSimpleFight)
     /* 89A8 00896328 80180300 */  sll        $v1, $v1, 2
     /* 89AC 0089632C 21184300 */  addu       $v1, $v0, $v1
     /* 89B0 00896330 01005226 */  addiu      $s2, $s2, 0x1

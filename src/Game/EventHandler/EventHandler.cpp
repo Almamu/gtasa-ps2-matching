@@ -1994,8 +1994,9 @@ void CEventHandler::ComputeBuildingCollisionResponse(CEvent *pEvent, CTask *pTas
                                                         NULL, true, LOOK_AT_DEFAULT_SPEED, LOOK_AT_DEFAULT_BLEND_TIME,
                                                         LOOK_AT_DEFAULT_PRIORITY, false);
                                 }
-                                // the test is left with no body (a Say that was taken out?)
-                                if (m_pPed->GetPedIntelligence()->GetTaskSecondarySay())
+                                // the test is left with no body (a Say that was taken out?); the PS2 tests the kill
+                                // task first (3f4188)
+                                if (!killTask && m_pPed->GetPedIntelligence()->GetTaskSecondarySay())
                                 {
                                 }
                             }
@@ -2061,7 +2062,12 @@ void CEventHandler::ComputeBuildingCollisionResponse(CEvent *pEvent, CTask *pTas
         else if (bIsHeadOnCollision)
         {
             bool can_jump = CPedGeometryAnalyser::CanPedJumpObstacle(*m_pPed, *pBuildingEntity, vNormal, vPos);
-            if (!can_jump && iMoveState > PEDMOVE_WALK)
+            // the jump tested on its own first (3f43ec)
+            if (can_jump)
+            {
+                m_pTaskEventResponse = NULL;
+            }
+            else if (iMoveState > PEDMOVE_WALK)
             {
                 m_pTaskEventResponse = new CTaskSimpleHitHead();
             }

@@ -34,7 +34,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CFA0 0065CE20 B09F3C00 */ .word ProcessEntityCollision__13CMonsterTruckFP7CEntityP9CColPoint
     /* 55CFA4 0065CE24 90963C00 */ .word ProcessControlCollisionCheck__13CMonsterTruckFb
     /* 55CFA8 0065CE28 70511500 */ .word ProcessControlInputs__11CAutomobileFUc
-    /* 55CFAC 0065CE2C 704E1400 */ .word func_00144E70
+    /* 55CFAC 0065CE2C 704E1400 */ .word GetComponentWorldPosition__11CAutomobileFiR7CVector
     /* 55CFB0 0065CE30 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55CFB4 0065CE34 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 55CFB8 0065CE38 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
@@ -69,7 +69,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D02C 0065CEAC 00BE1600 */ .word func_0016BE00
     /* 55D030 0065CEB0 90BF1600 */ .word func_0016BF90
     /* 55D034 0065CEB4 E0A11500 */ .word func_0015A1E0
-    /* 55D038 0065CEB8 90A21500 */ .word func_0015A290
+    /* 55D038 0065CEB8 90A21500 */ .word GetTowBarPos__11CAutomobileFR7CVectorbP8CVehicle
     /* 55D03C 0065CEBC E0A51500 */ .word SetTowLink__11CAutomobileFP8CVehicleb
     /* 55D040 0065CEC0 C0A81500 */ .word func_0015A8C0
     /* 55D044 0065CEC4 E0DE1500 */ .word func_0015DEE0

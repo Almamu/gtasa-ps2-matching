@@ -63,7 +63,7 @@ glabel UpdateTractorLink__8CVehicleFbb
     /* 78E08 00178C88 07008314 */  bne        $a0, $v1, .L00178CA8
     /* 78E0C 00178C8C 00000000 */   nop
   .L00178C90:
-    /* 78E10 00178C90 EC9B8397 */  lhu        $v1, %gp_rel(D_00664DDC)($gp)
+    /* 78E10 00178C90 EC9B8397 */  lhu        $v1, %gp_rel(TOWTRUCK_HOIST_DOWN_LIMIT)($gp)
     /* 78E14 00178C94 C8084496 */  lhu        $a0, 0x8C8($s2)
     /* 78E18 00178C98 9CFF6324 */  addiu      $v1, $v1, -0x64
     /* 78E1C 00178C9C 2A086400 */  slt        $at, $v1, $a0

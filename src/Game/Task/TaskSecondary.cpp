@@ -951,9 +951,8 @@ CTaskComplexGoPickUpEntity::~CTaskComplexGoPickUpEntity()
 
 CTask *CTaskComplexGoPickUpEntity::CreateFirstSubTask(CPed *pPed)
 {
-    if (m_pHoldEntity == NULL)
-        return NULL;
-    else
+    // the NULL return last (474420)
+    if (m_pHoldEntity)
     {
         m_nStartTime = CTimer::GetTimeInMilliseconds();
         CVector vecDelta = pPed->GetPosition() - m_pHoldEntity->GetPosition();
@@ -992,11 +991,17 @@ CTask *CTaskComplexGoPickUpEntity::CreateFirstSubTask(CPed *pPed)
         }
         else
         {
-            m_vecGoTargetOffset.x = 0.0f;
+            // x cleared in each branch, from the compare's zero (4747dc, 4747f4)
             if (fFrontDot > 0.0f)
+            {
+                m_vecGoTargetOffset.x = 0.0f;
                 m_vecGoTargetOffset.y = HoldCol.GetBoundBoxMax().y + DEFAULT_PICKUP_GOTO_YOFFSET;
+            }
             else
+            {
+                m_vecGoTargetOffset.x = 0.0f;
                 m_vecGoTargetOffset.y = HoldCol.GetBoundBoxMin().y - DEFAULT_PICKUP_GOTO_YOFFSET;
+            }
         }
         m_vecGoTargetOffset.z = HoldCol.GetBoundBoxMin().z + 1.0f;
 
@@ -1004,6 +1009,7 @@ CTask *CTaskComplexGoPickUpEntity::CreateFirstSubTask(CPed *pPed)
         return new CTaskComplexGoToPointAndStandStill(PEDMOVE_WALK, vecDelta, PICKUP_GOTO_TARGET_RADIUS, 0.0f, false,
                                                       true);
     }
+    return NULL;
 }
 
 CTask *CTaskComplexGoPickUpEntity::CreateNextSubTask(CPed *pPed)

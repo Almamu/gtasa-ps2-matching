@@ -34,7 +34,7 @@ dlabel __vt__4CBmx
     /* 55D930 0065D7B0 D0BA3200 */ .word ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
     /* 55D934 0065D7B4 40A53200 */ .word ProcessControlCollisionCheck__5CBikeFb
     /* 55D938 0065D7B8 70C03200 */ .word func_0032C070
-    /* 55D93C 0065D7BC 403E3200 */ .word func_00323E40
+    /* 55D93C 0065D7BC 403E3200 */ .word GetComponentWorldPosition__5CBikeFiR7CVector
     /* 55D940 0065D7C0 D03E3200 */ .word IsComponentPresent__5CBikeCFi
     /* 55D944 0065D7C4 40221600 */ .word func_00162240
     /* 55D948 0065D7C8 10FE3200 */ .word func_0032FE10

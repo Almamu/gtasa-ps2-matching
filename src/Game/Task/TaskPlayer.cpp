@@ -70,7 +70,8 @@ float CTaskSimpleSwim::SWIM_UWATER_RELEASESUB = 0.5f;
 
 // .rdata, before the swim ranges
 const float FIGHTER_LOCKON_BREAKFIGHT_DISTSQR = 16.0f;
-const float FIGHTER_NOLOCK_BREAKFIGHT_COUNTER = 2000.0f;
+// defined after PlayerControlFighter, which reads it from memory (466dd0: lwc1 from 6513b0)
+extern const float FIGHTER_NOLOCK_BREAKFIGHT_COUNTER;
 
 // .rdata, by this file's vtables: Android's are TweakFloats
 static const float SWIM_AI_TARGET_RANGE = 1.0f;
@@ -781,7 +782,7 @@ void CTaskSimplePlayerOnFoot::PlayIdleAnimations(CPlayerPed *pPlayerPed)
     static int32 timeLastIdlePlayed = 0;
     static int32 lastIdlePlayed = -1;
     CAnimBlock *pAnimBlock = &CAnimManager::ms_aAnimBlocks[m_nPlayerIdlesAnimBlock];
-    bool bFoundAnim;
+    bool bFoundAnim = false;  // cleared ahead of the pad's call on the PS2 (465f0c)
     int32 howLongAgo = pPad->InputHowLongAgo();
 
     if (howLongAgo > PLAYER_IDLES_INPUT_TIME)
@@ -789,7 +790,6 @@ void CTaskSimplePlayerOnFoot::PlayIdleAnimations(CPlayerPed *pPlayerPed)
         CStreaming::RequestAnimations(m_nPlayerIdlesAnimBlock, STRFLAG_DONTDELETE);
         if (pAnimBlock->m_loaded)
         {
-            bFoundAnim = false;
             pAnim = RpAnimBlendClumpGetFirstAssociation((RpClump *)pPlayerPed->GetRwObject());
             while (pAnim)
             {
@@ -818,8 +818,8 @@ void CTaskSimplePlayerOnFoot::PlayIdleAnimations(CPlayerPed *pPlayerPed)
                 pAnim->SetFlag(ABA_FLAG_USER2);
                 timeLastIdlePlayed = howLongAgo;
                 lastIdlePlayed = anim;
-                // PASSED_STRAP3, CONTEXT_GLOBAL_SINGING
-                if (CStats::GetStatValue(PASSED_STRAP3) != 0.0f &&
+                // PASSED_STRAP3, CONTEXT_GLOBAL_SINGING. The stat tested as it is (c.eq.s stat, 0: 466094)
+                if (CStats::GetStatValue(PASSED_STRAP3) &&
                     CTimer::GetTimeInMilliseconds() > PLAYER_SING_MIN_GAME_TIME)
                     pPlayerPed->Say(CONTEXT_GLOBAL_SINGING, 0, PLAYER_SING_PROBABILITY, false, false, false);
                 }
@@ -898,23 +898,24 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
                 vec2dStickVector.x =
                     moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetRight());
                 vec2dStickVector.y =
-                    -(moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetForward()));
+                    -moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetForward());
             }
             else
-                vec2dStickVector = CVector2D(0.0f, 0.0f);
+            {
+                vec2dStickVector.x = 0.0f;
+                vec2dStickVector.y = 0.0f;
+            }
         }
     }
-    // PC's mouse aiming where Android tests for a keyboard
+    // PC's mouse aiming where Android tests for a keyboard: neither on the PS2 (466398), nor the clamp to 1
     // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
     // libGTASA calls GetWeaponLockOnTarget() here (inlined record at 1072, no main-file row at the
     // member's column; an r15c splice of the member adds one); with the getter cl 13 is 1151 bytes off from +20
-    else if (pPlayerPed->m_pEntLockOnTarget || (CCamera::m_bUseMouse3rdPerson && pPad->GetTarget()))
+    else if (pPlayerPed->m_pEntLockOnTarget)
     {
         moveBlendRatio = vec2dStickVector.Magnitude();
         if (moveBlendRatio > 0.0f)
         {
-            if (moveBlendRatio > 1.0f)
-                moveBlendRatio = 1.0f;
             float fStickAngle =
                 CGeneral::GetRadianAngleBetweenPoints(0.0f, 0.0f, -vec2dStickVector.x, vec2dStickVector.y) -
                 TheCamera.Orientation;
@@ -922,7 +923,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
             CVector vecDesiredDirection(-CMaths::Sin(fStickAngle), CMaths::Cos(fStickAngle), 0.0f);
             vec2dStickVector.x = moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetRight());
             vec2dStickVector.y =
-                -(moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetForward()));
+                -moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetForward());
         }
     }
 
@@ -931,7 +932,8 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
     // member's column; an r15c splice of the member adds one); with the getter here, or at any one, any pair or all
     // of the three tagged reads below, cl 13 is 6 bytes off at +56c: the break-fight MagnitudeSqr sum loads its
     // terms in another order
-    if (pPlayerPed->m_pEntLockOnTarget || (CCamera::m_bUseMouse3rdPerson && pPad->GetTarget()))
+    // no mouse test on the PS2 (466490); nor the lock-on's test again for the break-fight distance below (4664ec)
+    if (pPlayerPed->m_pEntLockOnTarget)
     {
         diff = vec2dStickVector.y - pPlayerPed->GetPlayerData()->m_vecFightMovement.y;
         if (CMaths::Abs(diff) > maxAccel)
@@ -958,8 +960,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
         // libGTASA calls GetWeaponLockOnTarget() for the first test (inlined record at 1118; our
         // text's r15c compile has none, as clang folds the second call into this read; no row at the member's
         // column); see the tag on the first lock-on test
-        if ((pPlayerPed->m_pEntLockOnTarget &&
-             (pPlayerPed->GetWeaponLockOnTarget()->GetPosition() - pPlayerPed->GetPosition()).MagnitudeSqr() >
+        if (((pPlayerPed->GetWeaponLockOnTarget()->GetPosition() - pPlayerPed->GetPosition()).MagnitudeSqr() >
                  FIGHTER_LOCKON_BREAKFIGHT_DISTSQR &&
              pFightTask->GetCurrentCommand() < MCOMMAND_ATTACK_1) ||
             pPad->GetSprint() || bForceEndFight)
@@ -976,9 +977,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
     else
     {
         fStickAngle = CGeneral::GetRadianAngleBetweenPoints(0.0f, 0.0f, -fStickX, fStickY);
-        moveBlendRatio = vec2dStickVector.Magnitude();
-        if (moveBlendRatio > 1.0f)
-            moveBlendRatio = 1.0f;
+        moveBlendRatio = vec2dStickVector.Magnitude();  // not clamped on the PS2 (466604)
         if (moveBlendRatio == 0.0f)
         {
             pPlayerPed->GetPlayerData()->m_vecFightMovement.x = 0.0f;
@@ -1061,6 +1060,8 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
 // Its first-person flag read (`shr ecx, 2; test cl, 1`) is Android's IsWeaponFlagSet(WEAPONINFO_FIRSTPERSON). The
 // 2-player heading branch builds its own vecDesiredDirection: cl keeps the sine and cosine in memory for it and
 // reuses the outer one's slot.
+const float FIGHTER_NOLOCK_BREAKFIGHT_COUNTER = 2000.0f;
+
 void CTaskSimplePlayerOnFoot::PlayerControlZeldaWeapon(CPlayerPed *pPlayerPed)
 {
     CTaskSimpleUseGun *pGunTask = pPlayerPed->GetPedIntelligence()->GetTaskUseGun();
@@ -1099,13 +1100,13 @@ void CTaskSimplePlayerOnFoot::PlayerControlZeldaWeapon(CPlayerPed *pPlayerPed)
                 vec2dStickVector.x =
                     moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetRight());
                 vec2dStickVector.y =
-                    -(moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetForward()));
+                    -moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetForward());
             }
             else
             {
                 pPlayerPed->m_fDesiredHeading = fStickAngle;
-                CVector vecDesiredDirection(-CMaths::Sin(fStickAngle), CMaths::Cos(fStickAngle), 0.0f);
-                if (!CGameLogic::IsPlayerAllowedToGoInThisDirection(pPlayerPed, vecDesiredDirection, 0.0f))
+                if (!CGameLogic::IsPlayerAllowedToGoInThisDirection(
+                        pPlayerPed, CVector(-CMaths::Sin(fStickAngle), CMaths::Cos(fStickAngle), 0.0f), 0.0f))
                     moveBlendRatio = 0.0f;
                 vec2dStickVector.x = 0.0f;
                 vec2dStickVector.y = -moveBlendRatio;
@@ -1118,9 +1119,8 @@ void CTaskSimplePlayerOnFoot::PlayerControlZeldaWeapon(CPlayerPed *pPlayerPed)
         }
     }
 
-    float fTempMag = vec2dStickVector.Magnitude();
-    if (fTempMag > 1.0f)
-        vec2dStickVector /= fTempMag;
+    // the stick isn't clamped to 1 on the PS2 (466c68); above, the y is the negated ratio times the dot (466b48) and the
+    // direction a temporary
     pGunTask->ControlGunMove(&vec2dStickVector);
 
     if (pPad->DuckJustDown() && CTaskSimpleDuck::CanPedDuck(pPlayerPed))
@@ -1143,12 +1143,13 @@ void CTaskSimplePlayerOnFoot::PlayerControlDucked(CPlayerPed *pPlayerPed)
     CVector2D vec2dStickVector = CVector2D(pPad->GetPedWalkLeftRight(), pPad->GetPedWalkUpDown());
     vec2dStickVector /= PAD_STICK_RANGE;
     float moveBlendRatio = vec2dStickVector.Magnitude();
+    // not clamped to 1 on the PS2 (466d7c)
     if (pPlayerPed->m_pAttachToEntity)
         moveBlendRatio = 0.0f;
-    else if (moveBlendRatio > 1.0f)
-        moveBlendRatio = 1.0f;
 
-    if (pDuckTask->GetIsFinished() || pDuckTask->GetIsAborting())
+    if (pDuckTask->GetIsFinished())
+        return;
+    if (pDuckTask->GetIsAborting())
         return;
 
     // PC also stands up on sprint, and its pad calls take no arguments
@@ -1159,7 +1160,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlDucked(CPlayerPed *pPlayerPed)
         pPlayerPed->GetPedIntelligence()->ClearTaskDuckSecondary();
         // RV (#3296): libGTASA's TEST_PLAYER_BLEND_RUN_FROM_DUCK_SPEED is a function-local static (DIE order), but PC
         // stores the 1.5f as an immediate, and `static float` gives other bytes (nol5, rvn2, 2026-11-21)
-        float TEST_PLAYER_BLEND_RUN_FROM_DUCK_SPEED = 1.5f;
+        const float TEST_PLAYER_BLEND_RUN_FROM_DUCK_SPEED = 1.5f;
         if (pPlayerPed->GetPedIntelligence()->GetTaskUseGun() &&
             !pPlayerPed->GetPedIntelligence()->GetTaskUseGun()->GetWeaponInfo()->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM))
         {
@@ -1209,7 +1210,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlDucked(CPlayerPed *pPlayerPed)
                 moveBlendRatio = 0.0f;
             vec2dStickVector.x = moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetRight());
             vec2dStickVector.y =
-                -(moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetForward()));
+                -moveBlendRatio * DotProduct(vecDesiredDirection, pPlayerPed->GetMatrix().GetForward());
             if (pPlayerPed->GetWeaponLockOnTarget())
             {
                 CVector vecToTarget = pPlayerPed->GetWeaponLockOnTarget()->GetPosition() - pPlayerPed->GetPosition();
@@ -1223,7 +1224,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlDucked(CPlayerPed *pPlayerPed)
     }
     else
     {
-        if (moveBlendRatio > 0.0)
+        if (moveBlendRatio > 0.0f)  // a float compare on the PS2 (4670f8)
         {
             float fStickAngle =
                 CGeneral::GetRadianAngleBetweenPoints(0.0f, 0.0f, -vec2dStickVector.x, vec2dStickVector.y) -
@@ -1513,7 +1514,7 @@ bool CTaskSimpleSwim::ProcessPed(CPed *pPed)
                 DestroyFxSystem();
                 return true;
             }
-            if (pPed->GetPlayerData()->m_moveBlendRatio > 1.0)
+            if (pPed->GetPlayerData()->m_moveBlendRatio > 1.0f)  // a float compare on the PS2 (467dd4)
                 pPed->GetPlayerData()->m_moveBlendRatio = 1.0f;
         }
         else
@@ -1530,7 +1531,7 @@ bool CTaskSimpleSwim::ProcessPed(CPed *pPed)
             CAnimBlendAssociation *pAnim =
                 RpAnimBlendClumpGetAssociation((RpClump *)pPed->m_pRwObject, ANIM_SWIM_UWATER);
             if (pAnim)
-                fUseBreathRate = 1.0f + pAnim->GetSpeed() * pAnim->GetBlendAmount();
+                fUseBreathRate += pAnim->GetSpeed() * pAnim->GetBlendAmount();  // added to the 1 (467e48)
         }
         ((CPlayerPed *)pPed)->HandlePlayerBreath(bUnderWater, fUseBreathRate);
 

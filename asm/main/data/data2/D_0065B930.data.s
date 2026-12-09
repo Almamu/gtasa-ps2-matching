@@ -34,7 +34,7 @@ dlabel __vt__5CBoat
     /* 55BB10 0065B990 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
     /* 55BB14 0065B994 30221600 */ .word func_00162230
     /* 55BB18 0065B998 80021600 */ .word func_00160280
-    /* 55BB1C 0065B99C 80F11500 */ .word func_0015F180
+    /* 55BB1C 0065B99C 80F11500 */ .word GetComponentWorldPosition__5CBoatFiR7CVector
     /* 55BB20 0065B9A0 E0F11500 */ .word func_0015F1E0
     /* 55BB24 0065B9A4 40221600 */ .word func_00162240
     /* 55BB28 0065B9A8 20221600 */ .word func_00162220

@@ -220,7 +220,7 @@ glabel func_0088E880
     /* 1234 0088EBB4 00000000 */   nop
     /* 1238 0088EBB8 148A0C0C */  jal        func_00322850
     /* 123C 0088EBBC 00000000 */   nop
-    /* 1240 0088EBC0 9056120C */  jal        func_00495A40
+    /* 1240 0088EBC0 9056120C */  jal        Init__10CPedGroupsFv
     /* 1244 0088EBC4 00000000 */   nop
     /* 1248 0088EBC8 EC790F0C */  jal        func_003DE7B0
     /* 124C 0088EBCC 00000000 */   nop

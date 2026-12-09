@@ -1273,7 +1273,7 @@ void CPed::CalculateNewVelocity()
                 m_fHeadingChangeRateAccel = 1.0f;
             bTurningAFAP = true;
         }
-        else if (fHeadingDiff < -1.0f * (fMaxHeadingChange * CMaths::Abs(m_fHeadingChangeRateAccel)))
+        else if (fHeadingDiff < fMaxHeadingChange * (-1.0f * CMaths::Abs(m_fHeadingChangeRateAccel)))
         {
             m_fCurrentHeading -= fMaxHeadingChange * CMaths::Abs(m_fHeadingChangeRateAccel);
             m_fHeadingChangeRateAccel -= CTimer::GetTimeStep() * PED_HEADING_RATE_ACCEL_ADD;
@@ -1335,8 +1335,8 @@ void CPed::CalculateNewVelocity()
         }
         else
         {
-            // a double 0: PC compares the slope angle with a qword, where Android's text has 0.0f
-            if (m_ik.GetSlopeAngle() != 0.0 || m_ik.GetSlopeRollAngle() != 0.0f)
+            // a double 0: PC compares the slope angle with a qword, where Android's text has 0.0f, as the PS2 (193760)
+            if (m_ik.GetSlopeAngle() != 0.0f || m_ik.GetSlopeRollAngle() != 0.0f)
                 fRate = CMaths::Pow(PED_SLOPE_RETURN_RATE, CTimer::GetTimeStep());
 
             if (CMaths::Abs(m_ik.GetSlopeAngle()) > 0.01f)

@@ -34,7 +34,7 @@ dlabel __vt__8CTrailer
     /* 55D800 0065D680 00A83D00 */ .word ProcessEntityCollision__8CTrailerFP7CEntityP9CColPoint
     /* 55D804 0065D684 60EE1400 */ .word ProcessControlCollisionCheck__11CAutomobileFb
     /* 55D808 0065D688 70511500 */ .word ProcessControlInputs__11CAutomobileFUc
-    /* 55D80C 0065D68C 704E1400 */ .word func_00144E70
+    /* 55D80C 0065D68C 704E1400 */ .word GetComponentWorldPosition__11CAutomobileFiR7CVector
     /* 55D810 0065D690 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55D814 0065D694 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
     /* 55D818 0065D698 20E31700 */ .word ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
