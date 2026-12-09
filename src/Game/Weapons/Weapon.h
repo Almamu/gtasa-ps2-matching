@@ -170,6 +170,7 @@ public:
     bool FireSniper(CPed *pEntity, CEntity *pTargetEnt, CVector *pTargetPosn);
     bool FireM16_1stPerson(CPed *pEntity);
     static void DoDoomAiming(CEntity *pEntity, CVector *pShotOrigin, CVector *pShotTarget);
+    static void MakePedsJumpAtShot(CEntity *pShooter, CVector *pShotOrigin, CVector *pShotTarget);  // PS2: see Weapon.cpp
     static void DoDriveByAutoAiming(CEntity *pEntity, CVehicle *pVehicle, CVector *pShotOrigin, CVector *pShotTarget,
                                     bool bDoVehicles);
 };

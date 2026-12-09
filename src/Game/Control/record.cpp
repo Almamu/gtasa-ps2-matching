@@ -281,9 +281,6 @@ void CVehicleRecording::SkipToEndAndStopPlaybackRecordedCar(CVehicle *pCar)
 
 void CVehicleRecording::SaveOrRetrieveDataForThisFrame()
 {
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
     for (Int32 C = 0; C < MAX_PLAYBACKS; C++)
     {
         if (bPlaybackGoingOn[C])

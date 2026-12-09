@@ -20,7 +20,7 @@ glabel func_002208B0
     /* 120A4C 002208CC 20004524 */  addiu      $a1, $v0, 0x20
     /* 120A50 002208D0 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 120A54 002208D4 000A0426 */   addiu     $a0, $s0, 0xA00
-    /* 120A58 002208D8 1C81160C */  jal        func_005A0470
+    /* 120A58 002208D8 1C81160C */  jal        MotionBlurOpen__6CMBlurFP8RwCamera
     /* 120A5C 002208DC 5409048E */   lw        $a0, 0x954($s0)
     /* 120A60 002208E0 1000BFDF */  ld         $ra, 0x10($sp)
     /* 120A64 002208E4 0000B07B */  lq         $s0, 0x0($sp)

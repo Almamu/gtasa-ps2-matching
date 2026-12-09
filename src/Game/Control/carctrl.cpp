@@ -2192,7 +2192,7 @@ void CCarCtrl::UpdateCarOnRails(CVehicle *pVehicle)
             pVehicle->AutoPilot.LastTimeNotStuck = CTimer::GetTimeInMilliseconds();
             pVehicle->AutoPilot.LastTimeMoving = CTimer::GetTimeInMilliseconds();
         }
-        break;
+        return; // PS2 0x1C6634: the time test's false branch goes to its own jump to the end
     case CAutoPilot::TEMPACT_STUCKINTRAFFIC:
         pVehicle->SetMoveSpeed(CVector(0.0f, 0.0f, 0.0f));
         pVehicle->AutoPilot.ModifySpeed(0.0f);
@@ -3028,7 +3028,7 @@ float CCarCtrl::FindAngleToWeaveThroughTraffic(CVehicle *pVehicle, CPhysical *pE
                                                float CarOrientation, float CheckDistMult)
 {
     float MinX, MaxX, MinY, MaxY;
-    Int32 nLeft, nTop, nRight, nBottom;
+    Int32 nLeft, nBottom, nRight, nTop;  // this order for the PS2's registers (0x1C97F4)
     Int32 LoopX, LoopY;
     float LeftAngle, RightAngle, OrientationDiff, Diff1, Diff2;
     float LeftAngleOld, RightAngleOld;
@@ -5374,8 +5374,9 @@ void CCarCtrl::SteerAICarWithPhysics_OnlyMission(CVehicle *pVehicle, float *pSte
 
             if (DotPr < 0.0f)
             {
-                RamCoors.x += FindPlayerSpeed().x * (DotPr * -0.02f);
-                RamCoors.y += FindPlayerSpeed().y * (DotPr * -0.02f);
+                // the dot product negated on the PS2 (0x1D2674)
+                RamCoors.x += FindPlayerSpeed().x * (-DotPr * 0.02f);
+                RamCoors.y += FindPlayerSpeed().y * (-DotPr * 0.02f);
             }
 
             if (pVehicle->GetIsLawEnforcer() && FindPlayerVehicle()->GetMoveSpeed().Magnitude2D() > 0.4f)
@@ -5425,7 +5426,7 @@ void CCarCtrl::SteerAICarWithPhysics_OnlyMission(CVehicle *pVehicle, float *pSte
                 if (SpeedDiff < 0.0f)
                 {
                     *pGasPedal = 0.0f;
-                    *pBrakePedal = MIN(1.0f, SpeedDiff / -10.0f);
+                    *pBrakePedal = MIN(1.0f, -SpeedDiff / 10.0f); // negated first on the PS2 (0x1D2A54)
                 }
                 else
                 {
@@ -5450,9 +5451,10 @@ void CCarCtrl::SteerAICarWithPhysics_OnlyMission(CVehicle *pVehicle, float *pSte
             if (FindPlayerVehicle())
             {
                 CVector Delta = pVehicle->GetPosition() - FindPlayerCoors();
-                // original bug: the second product uses Delta.x where Delta.y is meant
+                // original bug: the second product uses Delta.x where Delta.y is meant; the PS2 reads its y
+                // straight from the matrix (0x1D2C04)
                 if (Delta.x * FindPlayerVehicle()->GetMatrix().GetForward().x +
-                        Delta.x * FindPlayerVehicle()->GetMatrix().GetForward().y >
+                        Delta.x * FindPlayerVehicle()->GetMatrix().yy >
                     0.0f)
                 {
                     // we're in front of the player's car: aim for the closer side of it
@@ -5531,7 +5533,7 @@ void CCarCtrl::SteerAICarWithPhysics_OnlyMission(CVehicle *pVehicle, float *pSte
     case CAutoPilot::MISSION_APPROACHPLAYER_FARAWAY:
     case CAutoPilot::MISSION_FOLLOWCAR_FARAWAY:
     case CAutoPilot::MISSION_KILLPED_FARAWAY:
-    case CAutoPilot::MISSION_DO_DRIVEBY_FARAWAY:
+    // no drive-by far away case on the PS2 (its table at 0x64C4B0)
     case CAutoPilot::MISSION_ESCORT_LEFT_FARAWAY:
     case CAutoPilot::MISSION_ESCORT_RIGHT_FARAWAY:
     case CAutoPilot::MISSION_ESCORT_REAR_FARAWAY:
@@ -6651,8 +6653,8 @@ void CCarCtrl::ClipTargetOrientationToLink(CVehicle *pVehicle, CLinkAddress Link
     else
     {
         // original bug: InvertDirLink is 1 or -1, never 0, so the second branch is always taken whichever way the car
-        // drives along the link
-        if (InvertDirLink == 0)
+        // drives along the link. Tested with ! on the PS2, which tests the register as it came (0x1D7BA8)
+        if (!InvertDirLink)
         {
             RoadWidthLeft = pLink->LanesTo;
             RoadWidthRight = pLink->LanesFro;
@@ -6782,7 +6784,15 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPreRecordedPath(CVehicle *pVehicle, fl
     while (AngleDiff > PI)
         AngleDiff -= TWOPI;
 
-    float MaxSteerAngle = FindMaxSteerAngle(pVehicle);
+    // FindMaxSteerAngle written out on the PS2 (0x1D8468), and the pedals divided (0x1D8678)
+    float MoveSpeed = pVehicle->GetMoveSpeed().Magnitude();
+    float MaxForSpeed;
+    if (MoveSpeed > 0.7f)
+        MaxForSpeed = 0.2f;
+    else
+        MaxForSpeed = 0.9f - MoveSpeed;
+    float BaseVal = 0.7f;
+    float MaxSteerAngle = MIN(BaseVal, MaxForSpeed);
     if (AngleDiff < -MaxSteerAngle)
         AngleDiff = -MaxSteerAngle;
     if (AngleDiff > MaxSteerAngle)
@@ -6809,17 +6819,17 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPreRecordedPath(CVehicle *pVehicle, fl
     {
         if (Speed < 2.0f)
         {
-            *pGasPedal = MIN(1.0f, SpeedDiff * 0.25f);
+            *pGasPedal = MIN(1.0f, SpeedDiff / 4.0f);
         }
         else
         {
-            *pGasPedal = MIN(1.0f, SpeedDiff * 0.125f);
+            *pGasPedal = MIN(1.0f, SpeedDiff / 8.0f);
         }
     }
     else
     {
         *pGasPedal = 0.0f;
-        *pBrakePedal = MIN(0.5f, SpeedDiff / -20.0f);
+        *pBrakePedal = MIN(0.5f, -SpeedDiff / 20.0f);
     }
 
     *pSteerAngle = AngleDiff;
@@ -6827,11 +6837,13 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPreRecordedPath(CVehicle *pVehicle, fl
 }
 
 // Unlike Android's: the BMX's vehicle type is tested before the speed difference
+// FindMaxSteerAngle and FindSpeedMultiplier written out on the PS2 (0x1D88C8, 0x1D8A00), the length tested as a bool
+// and the brake's speed negated first
 void CCarCtrl::SteerAICarWithPhysicsHeadingForTarget(CVehicle *pVehicle, CPhysical *pException, float TargetX,
                                                      float TargetY, float *pSteerAngle, float *pGasPedal,
                                                      float *pBrakePedal, bool *pHandBrake)
 {
-    float TargetOrientation, CarOrientation, AngleDiff, Speed, SpeedDiff;
+    float TargetOrientation, CarOrientation, AngleDiff, SpeedDiff, Speed;  // this order for the PS2's registers
     float CarDirX, CarDirY, Length, CarToTarget, SpeedMultiplier, ReqSpeed;
     float MaxSteerAngle;
     CVector SpeedVector;
@@ -6841,7 +6853,7 @@ void CCarCtrl::SteerAICarWithPhysicsHeadingForTarget(CVehicle *pVehicle, CPhysic
     CarDirX = pVehicle->GetMatrix().GetForward().x;
     CarDirY = pVehicle->GetMatrix().GetForward().y;
     Length = CMaths::Sqrt(CarDirX * CarDirX + CarDirY * CarDirY);
-    if (Length != 0.0f)
+    if (Length)
     {
         CarDirX /= Length;
         CarDirY /= Length;
@@ -6874,7 +6886,14 @@ void CCarCtrl::SteerAICarWithPhysicsHeadingForTarget(CVehicle *pVehicle, CPhysic
         *pHandBrake = true;
     }
 
-    MaxSteerAngle = FindMaxSteerAngle(pVehicle);
+    float MoveSpeed = pVehicle->GetMoveSpeed().Magnitude();
+    float MaxForSpeed;
+    if (MoveSpeed > 0.7f)
+        MaxForSpeed = 0.2f;
+    else
+        MaxForSpeed = 0.9f - MoveSpeed;
+    float BaseVal = 0.7f;
+    MaxSteerAngle = MIN(BaseVal, MaxForSpeed);
     if (AngleDiff < -MaxSteerAngle)
         AngleDiff = -MaxSteerAngle;
     if (AngleDiff > MaxSteerAngle)
@@ -6882,7 +6901,16 @@ void CCarCtrl::SteerAICarWithPhysicsHeadingForTarget(CVehicle *pVehicle, CPhysic
 
     CarToTarget = CGeneral::GetATanOfXY(TargetX - pVehicle->GetPosition().x, TargetY - pVehicle->GetPosition().y);
 
-    SpeedMultiplier = FindSpeedMultiplier(CarToTarget - CarOrientation, 0.4f, 1.2f, 0.4f);
+    float Angle = CarToTarget - CarOrientation;
+    while (Angle < -PI)
+        Angle += TWOPI;
+    while (Angle > PI)
+        Angle -= TWOPI;
+    Angle = ABS(Angle);
+    Angle = MAX(0.0f, Angle - 0.4f);
+    SpeedMultiplier = 1.0f - (Angle / (1.2f - 0.4f)) * (1.0f - 0.4f);
+    if (Angle > 1.2f - 0.4f)
+        SpeedMultiplier = 0.4f;
 
     ReqSpeed = pVehicle->AutoPilot.CruiseSpeed * SpeedMultiplier;
 
@@ -6920,7 +6948,7 @@ void CCarCtrl::SteerAICarWithPhysicsHeadingForTarget(CVehicle *pVehicle, CPhysic
     else
     {
         *pGasPedal = 0.0f;
-        *pBrakePedal = MIN(0.5f, SpeedDiff / -20.0f);
+        *pBrakePedal = MIN(0.5f, -SpeedDiff / 20.0f);
     }
 
     *pSteerAngle = AngleDiff;
@@ -7205,6 +7233,8 @@ void CCarCtrl::SteerAICarTowardsPointInEscort(CVehicle *pCar, CVehicle *pTargetC
     *pSteerAngle = AngleDiff;
 }
 
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor here
 void CCarCtrl::SteerAICarParkParallel(CVehicle *pCar, float *pSteerAngle, float *pGasPedal, float *pBrakePedal,
                                       bool *pHandBrake)
 {
@@ -7267,6 +7297,7 @@ void CCarCtrl::SteerAICarParkParallel(CVehicle *pCar, float *pSteerAngle, float 
         }
     }
 }
+#pragma pop
 
 void CCarCtrl::SteerAICarParkPerpendicular(CVehicle *pCar, float *pSteerAngle, float *pGasPedal, float *pBrakePedal,
                                            bool *pHandBrake)
@@ -7345,7 +7376,7 @@ void CCarCtrl::SteerAIBoatWithPhysicsHeadingForTarget(CVehicle *pBoat, float Tar
     BoatDirX = pBoat->GetMatrix().GetForward().x;
     BoatDirY = pBoat->GetMatrix().GetForward().y;
     Length = CMaths::Sqrt(BoatDirX * BoatDirX + BoatDirY * BoatDirY);
-    if (Length != 0.0f)
+    if (Length)  // the PS2 tests the length itself (0x1DAA80: c.eq.s length, 0)
     {
         BoatDirX /= Length;
         BoatDirY /= Length;
@@ -7380,7 +7411,8 @@ void CCarCtrl::SteerAIBoatWithPhysicsHeadingForTarget(CVehicle *pBoat, float Tar
     // the original waits on CVector::Magnitude's late copy, as this form does (#3750)
     SpeedVector = pBoat->GetMoveSpeed();
     SpeedVector.z = 0.0f;
-    Speed = SpeedVector.Magnitude() * CARCTRL_SPEED_SCALE;
+    Speed = SpeedVector.Magnitude();  // scaled in a statement of its own: the PS2 multiplies magnitude * scale (0x1DABFC)
+    Speed *= CARCTRL_SPEED_SCALE;
 
     SpeedDiff = pBoat->AutoPilot.CruiseSpeed - Speed;
 
@@ -7424,7 +7456,7 @@ void CCarCtrl::SteerAIBoatWithPhysicsAttackingPlayer(CVehicle *pVehicle, float *
     BoatDirX = pVehicle->GetMatrix().GetForward().x;
     BoatDirY = pVehicle->GetMatrix().GetForward().y;
     Length = CMaths::Sqrt(BoatDirX * BoatDirX + BoatDirY * BoatDirY);
-    if (Length != 0.0f)
+    if (Length)  // the PS2 tests the length itself (0x1DAA80: c.eq.s length, 0)
     {
         BoatDirX /= Length;
         BoatDirY /= Length;
@@ -7451,7 +7483,8 @@ void CCarCtrl::SteerAIBoatWithPhysicsAttackingPlayer(CVehicle *pVehicle, float *
     // from x, y and 0, which gives other bytes)
     SpeedVector = pVehicle->GetMoveSpeed();
     SpeedVector.z = 0.0f;
-    Speed = SpeedVector.Magnitude() * CARCTRL_SPEED_SCALE;
+    Speed = SpeedVector.Magnitude();  // scaled in a statement of its own: the PS2 multiplies magnitude * scale (0x1DABFC)
+    Speed *= CARCTRL_SPEED_SCALE;
 
     SpeedDiff = pVehicle->AutoPilot.CruiseSpeed - Speed;
 
@@ -7514,7 +7547,7 @@ void CCarCtrl::SteerAIBoatWithPhysicsCirclingPlayer(CVehicle *pVehicle, float *p
     BoatDirX = pVehicle->GetMatrix().GetForward().x;
     BoatDirY = pVehicle->GetMatrix().GetForward().y;
     Length = CMaths::Sqrt(BoatDirX * BoatDirX + BoatDirY * BoatDirY);
-    if (Length != 0.0f)
+    if (Length)  // the PS2 tests the length itself (0x1DAA80: c.eq.s length, 0)
     {
         BoatDirX /= Length;
         BoatDirY /= Length;
@@ -7540,7 +7573,8 @@ void CCarCtrl::SteerAIBoatWithPhysicsCirclingPlayer(CVehicle *pVehicle, float *p
     // the original waits on CVector::Magnitude's late copy, as this form does (#3750)
     SpeedVector = pVehicle->GetMoveSpeed();
     SpeedVector.z = 0.0f;
-    Speed = SpeedVector.Magnitude() * CARCTRL_SPEED_SCALE;
+    Speed = SpeedVector.Magnitude();  // scaled in a statement of its own: the PS2 multiplies magnitude * scale (0x1DABFC)
+    Speed *= CARCTRL_SPEED_SCALE;
 
     SpeedDiff = pVehicle->AutoPilot.CruiseSpeed - Speed;
 
@@ -8502,6 +8536,8 @@ void CCarCtrl::GetAIHeliToFlyInDirection(CAutomobile *pVeh)
 }
 
 // PC passes true to FlyAIHeliToTarget_FixedOrientation, where Android passes false
+#pragma push
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor here
 void CCarCtrl::SteerAIHeliToFollowEntity(CAutomobile *pVeh)
 {
     CHeli *pHeli = (CHeli *)pVeh;
@@ -8582,6 +8618,7 @@ void CCarCtrl::SteerAIHeliToFollowEntity(CAutomobile *pVeh)
         pVeh->AutoPilot.Mission = CAutoPilot::MISSION_HELI_FLY_AWAY_FROM_PLAYER;
     }
 }
+#pragma pop
 
 void CCarCtrl::SteerAIHeliAsPoliceHeli(CAutomobile *pVeh)
 {
@@ -8633,7 +8670,7 @@ void CCarCtrl::SteerAIHeliToLand(CAutomobile *pVeh)
     FlyAIHeliInCertainDirection(pHeli, FlightDirection, Distance, true);
 
     // hovering over the spot: come down, and cut the controls once a wheel touches the ground
-    if (Distance < 10.0f && pVeh->m_vecMoveSpeed.Magnitude2D() < 0.05f)
+    if (Distance < 10.0f && pVeh->GetMoveSpeed().Magnitude2D() < 0.05f)  // through GetMoveSpeed() (0x1DFC84)
     {
         pHeli->m_MinHeightAboveTerrain = 0.0f;
         pHeli->m_LowestFlightHeight = 0.0f;
@@ -8690,7 +8727,7 @@ void CCarCtrl::SteerAIHeliToKeepEntityInView(CAutomobile *pVeh)
     pHeli->m_DesiredHeight = pHeli->m_LowestFlightHeight;
     // libGTASA's columns (11595) and the later DotProduct's v1 location list (an r15c splice): the product is
     // bracketed and reads through pVeh
-    float PredictedHeight = pHeli->GetPosition().z + (pVeh->m_vecMoveSpeed.z * 100.0f);
+    float PredictedHeight = pHeli->GetPosition().z + (pVeh->GetMoveSpeed().z * 100.0f);  // the move speed through GetMoveSpeed() here (0x1E0118)
     float HeightDiff = pHeli->m_DesiredHeight - PredictedHeight;
 
     pHeli->m_fThrottleControl = 0.3f;
@@ -8715,14 +8752,14 @@ void CCarCtrl::SteerAIHeliToKeepEntityInView(CAutomobile *pVeh)
     }
     else
     {
-        float SideSpeed = DotProduct(pVeh->m_vecMoveSpeed, pVeh->GetMatrix().GetRight());
+        float SideSpeed = DotProduct(pVeh->GetMoveSpeed(), pVeh->GetMatrix().GetRight());
         pHeli->m_fRollControl = SideSpeed;
     }
 
     pHeli->m_fPitchControl = 0.0f;
     if (Distance < pVeh->AutoPilot.HooverDistFromTarget * 1.5f)
     {
-        float ForwardSpeed = DotProduct(pVeh->m_vecMoveSpeed, pVeh->GetMatrix().GetForward());
+        float ForwardSpeed = DotProduct(pVeh->GetMoveSpeed(), pVeh->GetMatrix().GetForward());
         pHeli->m_fPitchControl = ForwardSpeed;
     }
 }
@@ -8942,39 +8979,42 @@ void CCarCtrl::JoinCarWithRoadSystem(CVehicle *pVehicle)
         }
     }
 
-    if (SecondClosestNode.IsEmpty())
+    // the rest in an if with the return in an else: the PS2 branches to that return's own jump to the end (0x1E0FF4)
+    if (!SecondClosestNode.IsEmpty())
+    {
+        CarFrontX = pVehicle->GetMatrix().GetForward().x;
+        CarFrontY = pVehicle->GetMatrix().GetForward().y;
+
+        if (CarFrontX == 0.0f && CarFrontY == 0.0f)
+        {
+            CarFrontX = 1.0f;
+        }
+
+        if ((ThePaths.FindNodePointer(ClosestNode)->GetCoors().x -
+             ThePaths.FindNodePointer(SecondClosestNode)->GetCoors().x) *
+                    CarFrontX +
+                (ThePaths.FindNodePointer(ClosestNode)->GetCoors().y -
+                 ThePaths.FindNodePointer(SecondClosestNode)->GetCoors().y) *
+                    CarFrontY <
+            0.0f)
+        {
+            Buffer = SecondClosestNode;
+            SecondClosestNode = ClosestNode;
+            ClosestNode = Buffer;
+        }
+
+        pVehicle->AutoPilot.VeryOldNode.SetEmpty();
+        pVehicle->AutoPilot.OldNode = SecondClosestNode;
+        pVehicle->AutoPilot.NewNode = ClosestNode;
+
+        FindLinksToGoWithTheseNodes(pVehicle);
+
+        pVehicle->AutoPilot.NewLane = pVehicle->AutoPilot.OldLane = 0;
+    }
+    else
     {
         return;
     }
-
-    CarFrontX = pVehicle->GetMatrix().GetForward().x;
-    CarFrontY = pVehicle->GetMatrix().GetForward().y;
-
-    if (CarFrontX == 0.0f && CarFrontY == 0.0f)
-    {
-        CarFrontX = 1.0f;
-    }
-
-    if ((ThePaths.FindNodePointer(ClosestNode)->GetCoors().x -
-         ThePaths.FindNodePointer(SecondClosestNode)->GetCoors().x) *
-                CarFrontX +
-            (ThePaths.FindNodePointer(ClosestNode)->GetCoors().y -
-             ThePaths.FindNodePointer(SecondClosestNode)->GetCoors().y) *
-                CarFrontY <
-        0.0f)
-    {
-        Buffer = SecondClosestNode;
-        SecondClosestNode = ClosestNode;
-        ClosestNode = Buffer;
-    }
-
-    pVehicle->AutoPilot.VeryOldNode.SetEmpty();
-    pVehicle->AutoPilot.OldNode = SecondClosestNode;
-    pVehicle->AutoPilot.NewNode = ClosestNode;
-
-    FindLinksToGoWithTheseNodes(pVehicle);
-
-    pVehicle->AutoPilot.NewLane = pVehicle->AutoPilot.OldLane = 0;
 }
 
 UInt8 CCarCtrl::JoinCarWithRoadSystemGotoCoors(CVehicle *pVehicle, const CVector &TargetCoors, bool bUseClosestLane,

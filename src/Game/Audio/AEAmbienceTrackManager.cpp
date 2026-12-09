@@ -26,6 +26,8 @@
 enum eAmbienceStreams
 {
     AMBIENCE_STREAM,
+    AMBIENCE_STREAM_RIGHT,  // the PS2's second channel
+    AMBIENCE_NUM_STREAMS
 };
 
 CAEAmbienceTrackManager AEAmbienceTrackManager;
@@ -39,9 +41,13 @@ CAEAmbienceTrackManager AEAmbienceTrackManager;
 void CAEAmbienceTrackManager::Service(int TrackPlayTime)
 {
     int PlayTime, StreamIndex;
+    int Channel;
 
-    if (!AudioEngine.IsCutsceneTrackActive() && TIMER_NOT_PAUSED &&
-        !FrontEndMenuManager.m_MainMenu)
+    // the PS2 returns while the IOP's streaming is paused (0x594170), and has no front end test
+    if (AEAudioHardware.IsStreamingPaused())
+        return;
+
+    if (!AudioEngine.IsCutsceneTrackActive() && TIMER_NOT_PAUSED)
         UpdateAmbienceTrackAndVolume();
 
     switch (m_nAmbienceStatus)
@@ -73,7 +79,9 @@ void CAEAmbienceTrackManager::Service(int TrackPlayTime)
         break;
     case AMBIENCE_PLAYING:
         CheckForPause();
-        AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, AMBIENCE_STREAM, m_fAmbienceVolume, false);
+        // the PS2's tracks are two channels, set one by one (0x5942D0)
+        for (Channel = 0; Channel < AMBIENCE_NUM_STREAMS; Channel++)
+            AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, Channel, m_fAmbienceVolume, false);
         break;
     case AMBIENCE_STOPPING:
         if (m_RequestedSettings.TrackID == m_nSpecialMissionAmbienceTrackID)
@@ -87,11 +95,13 @@ void CAEAmbienceTrackManager::Service(int TrackPlayTime)
             m_nPreviousAmbienceStopTimeMs = CTimer::GetTimeInMilliseconds();
         }
         m_fAmbienceVolume = AE_VOLUME_SILENT;
-        AEAudioHardware.StopTrack();
-        m_nAmbienceStatus = AMBIENCE_WAITING_TO_STOP;
+        for (Channel = 0; Channel < AMBIENCE_NUM_STREAMS; Channel++)
+            AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, Channel, m_fAmbienceVolume, false);
+        m_nAmbienceStatus = AMBIENCE_STOPPING_SILENCED;
         break;
     case AMBIENCE_STOPPING_SILENCED:
-        AEAudioHardware.StopSound(m_nHardwareClientHandle, AMBIENCE_STREAM);
+        for (Channel = 0; Channel < AMBIENCE_NUM_STREAMS; Channel++)
+            AEAudioHardware.StopSound(m_nHardwareClientHandle, Channel);
         m_nAmbienceStatus = AMBIENCE_STOPPING_CHANNELS_STOPPED;
         break;
     case AMBIENCE_STOPPING_CHANNELS_STOPPED:
@@ -99,10 +109,9 @@ void CAEAmbienceTrackManager::Service(int TrackPlayTime)
         m_nAmbienceStatus = AMBIENCE_WAITING_TO_STOP;
         break;
     case AMBIENCE_WAITING_TO_STOP:
+        // nothing stops the track again on the PS2
         if (TrackPlayTime == STREAM_STATUS_STOPPED)
             m_nAmbienceStatus = AMBIENCE_STOPPED;
-        else if (TrackPlayTime == STREAM_STATUS_PAUSED || TrackPlayTime == STREAM_STATUS_READY)
-            AEAudioHardware.StopTrack();
         break;
     }
 }

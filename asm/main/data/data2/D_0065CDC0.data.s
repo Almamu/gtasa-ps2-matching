@@ -63,7 +63,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D014 0065CE94 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
     /* 55D018 0065CE98 F0B61500 */ .word func_0015B6F0
     /* 55D01C 0065CE9C F0B11500 */ .word func_0015B1F0
-    /* 55D020 0065CEA0 50701500 */ .word func_00157050
+    /* 55D020 0065CEA0 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D024 0065CEA4 F0E61500 */ .word func_0015E6F0
     /* 55D028 0065CEA8 10661400 */ .word func_00146610
     /* 55D02C 0065CEAC 00BE1600 */ .word func_0016BE00

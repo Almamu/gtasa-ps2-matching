@@ -84,7 +84,7 @@ glabel func_00243370
     /* 143600 00243480 00000000 */   nop
     /* 143604 00243484 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143608 00243488 13000424 */   addiu     $a0, $zero, 0x13
-    /* 14360C 0024348C 74E7070C */  jal        func_001F9DD0
+    /* 14360C 0024348C 74E7070C */  jal        Process__11CTheScriptsFv
     /* 143610 00243490 00000000 */   nop
     /* 143614 00243494 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143618 00243498 00000000 */   nop
@@ -172,7 +172,7 @@ glabel func_00243370
     /* 143754 002435D4 58098293 */  lbu        $v0, %gp_rel(bSkipProcessThisFrame__6CTimer)($gp)
     /* 143758 002435D8 11004014 */  bnez       $v0, .L00243620
     /* 14375C 002435DC 00000000 */   nop
-    /* 143760 002435E0 20650B0C */  jal        func_002D9480
+    /* 143760 002435E0 20650B0C */  jal        Update__8CPickupsFv
     /* 143764 002435E4 00000000 */   nop
     /* 143768 002435E8 4482070C */  jal        PruneVehiclesOfInterest__8CCarCtrlFv
     /* 14376C 002435EC 00000000 */   nop

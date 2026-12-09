@@ -27,13 +27,13 @@ glabel func_00233C70
     /* 133E28 00233CA8 6A00043C */   lui       $a0, %hi(TheText)
     /* 133E2C 00233CAC 6A00043C */  lui        $a0, %hi(TheText)
     /* 133E30 00233CB0 01000524 */  addiu      $a1, $zero, 0x1
-    /* 133E34 00233CB4 E437060C */  jal        func_0018DF90
+    /* 133E34 00233CB4 E437060C */  jal        Load__5CTextFUc
     /* 133E38 00233CB8 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 133E3C 00233CBC 05000010 */  b          .L00233CD4
     /* 133E40 00233CC0 2800A293 */   lbu       $v0, 0x28($sp)
   .L00233CC4:
     /* 133E44 00233CC4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 133E48 00233CC8 E437060C */  jal        func_0018DF90
+    /* 133E48 00233CC8 E437060C */  jal        Load__5CTextFUc
     /* 133E4C 00233CCC 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 133E50 00233CD0 2800A293 */  lbu        $v0, 0x28($sp)
   .L00233CD4:

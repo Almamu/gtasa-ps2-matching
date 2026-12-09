@@ -1595,8 +1595,15 @@ void CAEVehicleAudioEntity::Initialise(CEntity *pVehicle)
     m_VehicleAudioSetting = GetVehicleAudioSettings(pVehicle->GetModelIndex());
     m_bUsesSiren = ((CVehicle *)pVehicle)->UsesSiren();
 
+    // every type a case on the PS2 (0x56F484: a table from -1)
     switch (m_VehicleAudioSetting.RadioType)
     {
+    case -1:
+    case AE_RADIO:
+    case AE_RADIO_NONE:
+    case AE_RADIO_ES:
+    case AE_RADIO_TAXI:
+        break;
     case AE_RADIO_OFF:
         m_VehicleAudioSetting.RadioStation = RS_OFF;
         break;
@@ -1606,16 +1613,17 @@ void CAEVehicleAudioEntity::Initialise(CEntity *pVehicle)
 
     switch (pVehicle->GetModelIndex())
     {
-    case MODEL_PIZZABOY:
+    // in this order for the PS2's tests (0x56F4C0, from the vortex)
     case MODEL_CADDY:
-    case MODEL_FAGGIO:
-    case MODEL_BAGGAGE:
     case MODEL_FORKLIFT:
-    case MODEL_VORTEX:
+    case MODEL_BAGGAGE:
+    case MODEL_TUG:
     case MODEL_KART:
     case MODEL_MOWER:
+    case MODEL_FAGGIO:
+    case MODEL_PIZZABOY:
     case MODEL_SWEEPER:
-    case MODEL_TUG:
+    case MODEL_VORTEX:
         m_bSingleGear = TRUE;
         break;
     default:
@@ -1626,18 +1634,18 @@ void CAEVehicleAudioEntity::Initialise(CEntity *pVehicle)
     switch (m_VehicleAudioSetting.VehicleAudioType)
     {
     case AE_CAR:
+        m_fEventVolume -= AE_DUMMY_VEHICLE_VOLUME_REDUCTION;  // first on the PS2 (0x56F580)
         m_DummyEngineBank = m_VehicleAudioSetting.DummyBank;
         m_PlayerEngineBank = m_VehicleAudioSetting.PlayerBank;
-        m_fEventVolume -= AE_DUMMY_VEHICLE_VOLUME_REDUCTION;
         if (!m_bInitialised && m_DummyEngineBank != -1 && m_DummyEngineBank != SND_BANK_GENRL_TEMP_D)
         {
             m_DummySlot = RequestBankSlot(m_DummyEngineBank);
         }
         break;
     case AE_BIKE:
+        m_fEventVolume -= AE_DUMMY_VEHICLE_VOLUME_REDUCTION;  // first on the PS2 (0x56F580)
         m_DummyEngineBank = m_VehicleAudioSetting.DummyBank;
         m_PlayerEngineBank = m_VehicleAudioSetting.PlayerBank;
-        m_fEventVolume -= AE_DUMMY_VEHICLE_VOLUME_REDUCTION;
         if (!m_bInitialised && m_DummyEngineBank != -1)
         {
             m_DummySlot = RequestBankSlot(m_DummyEngineBank);
@@ -1651,10 +1659,12 @@ void CAEVehicleAudioEntity::Initialise(CEntity *pVehicle)
             m_DummySlot = RequestBankSlot(m_DummyEngineBank);
         }
         break;
-    case AE_BOAT:
+    // the PS2 has the plane's case ahead of the helicopter's and the boat's (its table at 0x657870), and tests the bank
+    // against -1 a second time (0x56F684)
+    case AE_AIRCRAFT_PLANE:
         m_DummyEngineBank = m_VehicleAudioSetting.DummyBank;
         m_PlayerEngineBank = m_VehicleAudioSetting.PlayerBank;
-        if (!m_bInitialised && m_DummyEngineBank != -1 && m_DummyEngineBank != SND_BANK_GENRL_TEMP_D)
+        if (m_DummyEngineBank != -1 && !m_bInitialised && m_DummyEngineBank != -1)
         {
             m_DummySlot = RequestBankSlot(m_DummyEngineBank);
         }
@@ -1663,10 +1673,10 @@ void CAEVehicleAudioEntity::Initialise(CEntity *pVehicle)
         m_DummyEngineBank = m_VehicleAudioSetting.DummyBank;
         m_PlayerEngineBank = m_VehicleAudioSetting.PlayerBank;
         break;
-    case AE_AIRCRAFT_PLANE:
+    case AE_BOAT:
         m_DummyEngineBank = m_VehicleAudioSetting.DummyBank;
         m_PlayerEngineBank = m_VehicleAudioSetting.PlayerBank;
-        if (m_DummyEngineBank != -1 && !m_bInitialised)
+        if (!m_bInitialised && m_DummyEngineBank != -1 && m_DummyEngineBank != SND_BANK_GENRL_TEMP_D)
         {
             m_DummySlot = RequestBankSlot(m_DummyEngineBank);
         }
@@ -1675,9 +1685,7 @@ void CAEVehicleAudioEntity::Initialise(CEntity *pVehicle)
         m_DummyEngineBank = m_VehicleAudioSetting.DummyBank;
         m_PlayerEngineBank = m_VehicleAudioSetting.PlayerBank;
         break;
-    case AE_ONE_GEAR:
-        return;
-    case AE_TRAIN:
+    case AE_TRAIN:  // no one gear case on the PS2: the default's return
         m_DummyEngineBank = m_VehicleAudioSetting.DummyBank;
         m_PlayerEngineBank = m_VehicleAudioSetting.PlayerBank;
         if (!m_bInitialised && m_DummyEngineBank != -1 && m_DummyEngineBank != SND_BANK_GENRL_TEMP_D)
@@ -1686,9 +1694,9 @@ void CAEVehicleAudioEntity::Initialise(CEntity *pVehicle)
         }
         break;
     case AE_SPECIAL:
+        m_fEventVolume -= AE_DUMMY_VEHICLE_VOLUME_REDUCTION;  // first on the PS2 (0x56F580)
         m_DummyEngineBank = m_VehicleAudioSetting.DummyBank;
         m_PlayerEngineBank = m_VehicleAudioSetting.PlayerBank;
-        m_fEventVolume -= AE_DUMMY_VEHICLE_VOLUME_REDUCTION;
         if (!m_bInitialised && m_DummyEngineBank != -1)
         {
             m_DummySlot = RequestBankSlot(m_DummyEngineBank);
@@ -2267,14 +2275,7 @@ void CAEVehicleAudioEntity::InhibitCrzForTime(UInt32 Time)
 
 void CAEVehicleAudioEntity::GetAccelAndBrake(cVehicleParams &vp)
 {
-    // a replay plays back the vehicle's pedals, as there's no pad to read (CReplay::Mode 1)
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-    {
-        vp.ThisAccel = CLAMP(vp.pVehicle->m_fGasPedal, 0.0f, 1.0f) * 255.0f;
-        vp.ThisBrake = CLAMP(vp.pVehicle->m_fBrakePedal, 0.0f, 1.0f) * 255.0f;
-        return;
-    }
-
+    // the PS2 has no replays (0x570790)
     if (!s_pPlayerDriver)
     {
         vp.ThisAccel = 0;

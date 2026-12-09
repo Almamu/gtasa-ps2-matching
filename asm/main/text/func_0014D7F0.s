@@ -307,7 +307,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4DDC8 0014DC48 01004230 */  andi       $v0, $v0, 0x1
     /* 4DDCC 0014DC4C 04004010 */  beqz       $v0, .L0014DC60
     /* 4DDD0 0014DC50 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4DDD4 0014DC54 845C050C */  jal        func_00157210
+    /* 4DDD4 0014DC54 845C050C */  jal        ScanForCrimes__11CAutomobileFv
     /* 4DDD8 0014DC58 00000000 */   nop
     /* 4DDDC 0014DC5C 00000000 */  nop
   .L0014DC60:
@@ -1021,7 +1021,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E854 0014E6D4 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E858 0014E6D8 8038090C */  jal        func_0024E200
     /* 4E85C 0014E6DC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4E860 0014E6E0 6819070C */  jal        func_001C65A0
+    /* 4E860 0014E6E0 6819070C */  jal        UpdateCarOnRails__8CCarCtrlFP8CVehicle
     /* 4E864 0014E6E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E868 0014E6E8 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 4E86C 0014E6EC 04000324 */  addiu      $v1, $zero, 0x4

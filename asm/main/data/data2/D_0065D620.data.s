@@ -63,7 +63,7 @@ dlabel __vt__8CTrailer
     /* 55D874 0065D6F4 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
     /* 55D878 0065D6F8 F0B61500 */ .word func_0015B6F0
     /* 55D87C 0065D6FC F0B11500 */ .word func_0015B1F0
-    /* 55D880 0065D700 50701500 */ .word func_00157050
+    /* 55D880 0065D700 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D884 0065D704 F0E61500 */ .word func_0015E6F0
     /* 55D888 0065D708 10661400 */ .word func_00146610
     /* 55D88C 0065D70C 00BE1600 */ .word func_0016BE00

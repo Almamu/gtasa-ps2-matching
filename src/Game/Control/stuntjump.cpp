@@ -66,7 +66,7 @@ void CStuntJumpManager::ShutdownForRestart()
 
 void CStuntJumpManager::Update()
 {
-    if (mp_poolStuntJumps == NULL || CReplay::Mode == REPLAY_MODE_PLAYBACK)
+    if (mp_poolStuntJumps == NULL)  // the PS2 has no replays
         return;
 
     CPed *pPlayerPed = FindPlayerPed();

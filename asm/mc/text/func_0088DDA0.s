@@ -272,7 +272,7 @@ glabel func_0088DDA0
     /* 7A0 0088E120 05000010 */  b          .L0088E138
     /* 7A4 0088E124 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E128:
-    /* 7A8 0088E128 841B0F0C */  jal        func_003C6E10
+    /* 7A8 0088E128 841B0F0C */  jal        DoGameSpecificStuffAfterSucessLoad__19CGenericGameStorageFv
     /* 7AC 0088E12C 00000000 */   nop
     /* 7B0 0088E130 01000224 */  addiu      $v0, $zero, 0x1
     /* 7B4 0088E134 00000000 */  nop

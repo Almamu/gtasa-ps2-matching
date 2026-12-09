@@ -152,10 +152,7 @@ void CGarages::Update()
     Int32 Index;
     static UInt32 GarageToBeTidied = 0;
 
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
-    if (CGameLogic::IsCoopGameGoingOn())
+    if (CGameLogic::IsCoopGameGoingOn())  // the PS2 has no replays
         return;
 
     bCamShouldBeOutside = false;
@@ -1945,7 +1942,7 @@ bool CGarages::IsCarSprayable(CVehicle *pCar)
 
 void CGarage::BuildRotatedDoorMatrix(CEntity *pDoor, float RotationAmount)
 {
-    float Rotation = RotationAmount * -HALFPI;
+    float Rotation = -RotationAmount * HALFPI;  // the PS2 negates the amount (0x2EB350)
     float SinRot = CMaths::Sin(Rotation);
     float CosRot = CMaths::Cos(Rotation);
 
@@ -3085,8 +3082,9 @@ void CObject::ProcessGarageDoorBehaviour()
             }
             else if (CGarages::aGarages[m_Garage].Type == CGarage::GARAGE_HIDEOUT_EIGHTEEN)
             {
-                GetMatrix().tx = BaseCoors.x + CGarages::aGarages[m_Garage].Openness * GetMatrix().xx *
-                                                   -GARAGE_SLIDING_DOOR_DISTANCE;
+                // a subtraction on the PS2 (0x2EB5A8)
+                GetMatrix().tx = BaseCoors.x - CGarages::aGarages[m_Garage].Openness * GetMatrix().xx *
+                                                   GARAGE_SLIDING_DOOR_DISTANCE;
             }
             else
             {

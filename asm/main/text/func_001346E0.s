@@ -1518,7 +1518,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 35E9C 00135D1C 04004014 */  bnez       $v0, .L00135D30
     /* 35EA0 00135D20 2D206002 */   daddu     $a0, $s3, $zero
     /* 35EA4 00135D24 8004A527 */  addiu      $a1, $sp, 0x480
-    /* 35EA8 00135D28 7CF8040C */  jal        nullsub_478__Fv
+    /* 35EA8 00135D28 7CF8040C */  jal        MakePedsJumpAtShot__7CWeaponFP7CEntityP7CVectorP7CVector
     /* 35EAC 00135D2C 9004A627 */   addiu     $a2, $sp, 0x490
   .L00135D30:
     /* 35EB0 00135D30 0000C0C6 */  lwc1       $f0, 0x0($s6)
@@ -1875,7 +1875,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 363BC 0013623C 2D208002 */  daddu      $a0, $s4, $zero
     /* 363C0 00136240 2D286002 */  daddu      $a1, $s3, $zero
     /* 363C4 00136244 2D480001 */  daddu      $t1, $t0, $zero
-    /* 363C8 00136248 BCDA040C */  jal        func_00136AF0
+    /* 363C8 00136248 BCDA040C */  jal        DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 363CC 0013624C 7004A727 */   addiu     $a3, $sp, 0x470
     /* 363D0 00136250 0F000010 */  b          .L00136290
     /* 363D4 00136254 01005226 */   addiu     $s2, $s2, 0x1
@@ -1891,7 +1891,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 363F8 00136278 2D286002 */  daddu      $a1, $s3, $zero
     /* 363FC 0013627C 2D480001 */  daddu      $t1, $t0, $zero
     /* 36400 00136280 7004A727 */  addiu      $a3, $sp, 0x470
-    /* 36404 00136284 BCDA040C */  jal        func_00136AF0
+    /* 36404 00136284 BCDA040C */  jal        DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 36408 00136288 01000A24 */   addiu     $t2, $zero, 0x1
   .L0013628C:
     /* 3640C 0013628C 01005226 */  addiu      $s2, $s2, 0x1
@@ -1965,7 +1965,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 36508 00136388 7004A727 */  addiu      $a3, $sp, 0x470
     /* 3650C 0013638C 9004A827 */  addiu      $t0, $sp, 0x490
     /* 36510 00136390 E001A927 */  addiu      $t1, $sp, 0x1E0
-    /* 36514 00136394 BCDA040C */  jal        func_00136AF0
+    /* 36514 00136394 BCDA040C */  jal        DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 36518 00136398 2D500000 */   daddu     $t2, $zero, $zero
     /* 3651C 0013639C 9C04A0AF */  sw         $zero, 0x49C($sp)
   .L001363A0:
@@ -1987,7 +1987,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 3654C 001363CC 7004A727 */  addiu      $a3, $sp, 0x470
     /* 36550 001363D0 9004A827 */  addiu      $t0, $sp, 0x490
     /* 36554 001363D4 E001A927 */  addiu      $t1, $sp, 0x1E0
-    /* 36558 001363D8 BCDA040C */  jal        func_00136AF0
+    /* 36558 001363D8 BCDA040C */  jal        DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 3655C 001363DC 2D500000 */   daddu     $t2, $zero, $zero
   .L001363E0:
     /* 36560 001363E0 88F7090C */  jal        ResetLineTestOptions__6CWorldFv

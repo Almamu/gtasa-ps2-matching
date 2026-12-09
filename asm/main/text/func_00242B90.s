@@ -51,7 +51,7 @@ glabel func_00242B90
     /* 142DA8 00242C28 00000000 */   nop
     /* 142DAC 00242C2C D0E8070C */  jal        StartTestScript__11CTheScriptsFv
     /* 142DB0 00242C30 00000000 */   nop
-    /* 142DB4 00242C34 74E7070C */  jal        func_001F9DD0
+    /* 142DB4 00242C34 74E7070C */  jal        Process__11CTheScriptsFv
     /* 142DB8 00242C38 00000000 */   nop
     /* 142DBC 00242C3C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 142DC0 00242C40 E071080C */  jal        func_0021C780

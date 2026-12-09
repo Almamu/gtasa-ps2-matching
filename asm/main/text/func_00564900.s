@@ -40,7 +40,7 @@ glabel Service__20CAERadioTrackManagerFi
   .L00564968:
     /* 464AE8 00564968 B499150C */  jal        func_005666D0
     /* 464AEC 0056496C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 464AF0 00564970 909C150C */  jal        func_00567240
+    /* 464AF0 00564970 909C150C */  jal        CheckForStationRetune__20CAERadioTrackManagerFv
     /* 464AF4 00564974 2D200002 */   daddu     $a0, $s0, $zero
   .L00564978:
     /* 464AF8 00564978 00000392 */  lbu        $v1, 0x0($s0)

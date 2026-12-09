@@ -158,7 +158,7 @@ void CEntryExitManager::ShutdownForRestart()
 void CEntryExitManager::Update()
 {
     bool bDisabled = CCutsceneMgr::IsCutsceneProcessing() || CPad::GetPad(0)->IsDisabled() ||
-                     CGameLogic::IsCoopGameGoingOn() || CReplay::Mode == REPLAY_MODE_PLAYBACK || ms_bDisabled;
+                     CGameLogic::IsCoopGameGoingOn() || ms_bDisabled;  // the PS2 has no replays
 
     if (ms_exitEnterState == EE_DOING_NOTHING)
     {

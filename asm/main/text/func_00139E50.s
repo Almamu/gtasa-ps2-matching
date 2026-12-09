@@ -225,7 +225,7 @@ glabel func_00139E50
     /* 3A30C 0013A18C 0001A727 */  addiu      $a3, $sp, 0x100
     /* 3A310 0013A190 1001A827 */  addiu      $t0, $sp, 0x110
     /* 3A314 0013A194 8000A927 */  addiu      $t1, $sp, 0x80
-    /* 3A318 0013A198 BCDA040C */  jal        func_00136AF0
+    /* 3A318 0013A198 BCDA040C */  jal        DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi
     /* 3A31C 0013A19C 2D500000 */   daddu     $t2, $zero, $zero
     /* 3A320 0013A1A0 D805238E */  lw         $v1, 0x5D8($s1)
     /* 3A324 0013A1A4 03006010 */  beqz       $v1, .L0013A1B4

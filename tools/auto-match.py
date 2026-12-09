@@ -583,7 +583,7 @@ def write_units(unit_matches: dict, game: "Game") -> None:
         # the file's functions as found now (a match that no longer holds goes); its variables, listed by hand, stay
         # (a function the file no longer defines goes: it was deleted from the source)
         kept = [s for s in unit.get("matched") or [] if s not in defined and
-                not TEXT[0] <= game.known.get(s, 0) < TEXT[1]]
+                s in game.known and not TEXT[0] <= game.known[s] < TEXT[1]]  # (variables have a data address)
         unit["matched"] = sorted(set(kept) | set(funcs))
         # the anonymous constants and static variables they use, by address: their names are the object's own
         if constants:

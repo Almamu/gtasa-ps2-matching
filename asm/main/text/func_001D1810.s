@@ -288,7 +288,7 @@ glabel func_001D1810
     /* D1D8C 001D1C0C 5800A527 */  addiu      $a1, $sp, 0x58
     /* D1D90 001D1C10 5400A627 */  addiu      $a2, $sp, 0x54
     /* D1D94 001D1C14 5000A727 */  addiu      $a3, $sp, 0x50
-    /* D1D98 001D1C18 8448070C */  jal        func_001D2210
+    /* D1D98 001D1C18 8448070C */  jal        SteerAICarWithPhysics_OnlyMission__8CCarCtrlFP8CVehiclePfPfPfPb
     /* D1D9C 001D1C1C 5F00A827 */   addiu     $t0, $sp, 0x5F
     /* D1DA0 001D1C20 5800A1C7 */  lwc1       $f1, 0x58($sp)
     /* D1DA4 001D1C24 233D033C */  lui        $v1, (0x3D23D70A >> 16)
@@ -671,7 +671,7 @@ glabel func_001D1810
     /* D230C 001D218C 5800A527 */  addiu      $a1, $sp, 0x58
     /* D2310 001D2190 5400A627 */  addiu      $a2, $sp, 0x54
     /* D2314 001D2194 5000A727 */  addiu      $a3, $sp, 0x50
-    /* D2318 001D2198 8448070C */  jal        func_001D2210
+    /* D2318 001D2198 8448070C */  jal        SteerAICarWithPhysics_OnlyMission__8CCarCtrlFP8CVehiclePfPfPfPb
     /* D231C 001D219C 5F00A827 */   addiu     $t0, $sp, 0x5F
   jlabel .L001D21A0
     /* D2320 001D21A0 DFFF0424 */  addiu      $a0, $zero, -0x21

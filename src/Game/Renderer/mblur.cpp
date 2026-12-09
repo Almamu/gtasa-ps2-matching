@@ -68,7 +68,8 @@ void CMBlur::MotionBlurRender(RwCamera *camera, RwUInt32 m_BlurRed, RwUInt32 m_B
 
 RwBool CMBlur::MotionBlurOpen(RwCamera *camera)
 {
-    RwRect rect;
+    // the PS2 clears it, a byte at a time (0x5A0470)
+    RwRect rect = {0, 0, 0, 0};
 
     return TRUE;
 }

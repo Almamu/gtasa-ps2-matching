@@ -15,7 +15,7 @@ glabel func_00294D50
     /* 194ED8 00294D58 D8520A0C */  jal        func_00294B60
     /* 194EDC 00294D5C 500A8427 */   addiu     $a0, $gp, %gp_rel(PlaceName__12CUserDisplay)
     /* 194EE0 00294D60 7C00043C */  lui        $a0, %hi(OnscnTimer__12CUserDisplay)
-    /* 194EE4 00294D64 384C0A0C */  jal        func_002930E0
+    /* 194EE4 00294D64 384C0A0C */  jal        Process__14COnscreenTimerFv
     /* 194EE8 00294D68 10C78424 */   addiu     $a0, $a0, %lo(OnscnTimer__12CUserDisplay)
     /* 194EEC 00294D6C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 194EF0 00294D70 7100023C */  lui        $v0, %hi(Players__6CWorld)

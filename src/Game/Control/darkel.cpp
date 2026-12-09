@@ -70,9 +70,6 @@ void CDarkel::DrawMessages()
 {
     UInt32 TimeExpired;
 
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
     switch (Status)
     {
     case DARKSTAT_FRENZYONGOING:

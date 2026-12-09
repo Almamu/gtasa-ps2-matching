@@ -151,7 +151,7 @@ glabel func_001F57C0
     /* F5B58 001F59D8 F40C80A3 */  sb         $zero, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* F5B5C 001F59DC B80B80A3 */  sb         $zero, %gp_rel(D_0066BDA8)($gp)
     /* F5B60 001F59E0 C00B80A3 */  sb         $zero, %gp_rel(D_0066BDB0)($gp)
-    /* F5B64 001F59E4 C40B80A3 */  sb         $zero, %gp_rel(D_0066BDB4)($gp)
+    /* F5B64 001F59E4 C40B80A3 */  sb         $zero, %gp_rel(bScriptDontDisplayAreaName__4CHud)($gp)
     /* F5B68 001F59E8 BC0B80A3 */  sb         $zero, %gp_rel(D_0066BDAC)($gp)
     /* F5B6C 001F59EC 78FA20A0 */  sb         $zero, %lo(D_006FFA78)($at)
     /* F5B70 001F59F0 900480A3 */  sb         $zero, %gp_rel(D_0066B680)($gp)

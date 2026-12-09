@@ -7,6 +7,7 @@
 #include "../Control/script.h"
 #include "../Control/tag.h"
 #include "../Core/Camera.h"
+#include "../Core/CodeOverlay.h"
 #include "../Core/Game.h"
 #include "../Core/Stats.h"
 #include "../Core/World.h"
@@ -17,6 +18,8 @@
 #include "../Peds/PlayerPed.h"
 #include "../Peds/PopCycle.h"
 #include "../Renderer/Streaming.h"
+#include "../Renderer/mblur.h"
+#include "../RwStuff/setup.h"
 #include "../Text/text.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (851b70-851c10, #383)
 #include "../Vehicles/handlingMgr.h"
@@ -192,6 +195,11 @@ void CGenericGameStorage::DoGameSpecificStuffAfterSucessLoad()
     CStreaming::LoadScene(TheCamera.GetPosition());
     CStreaming::LoadAllRequestedModels(false);
     CGame::TidyUpMemory(true, false);
+    // the PS2 opens or closes the motion blur here (0x3C6E8C)
+    if (CMBlur::BlurOn)
+        CMBlur::MotionBlurOpen(Scene.camera);
+    else
+        CMBlur::MotionBlurClose();
     JustLoadedDontFadeInYet = true;
     StillToFadeOut = true;
     TheCamera.Fade(0.0f, CCamera::FADE_OUT);
@@ -208,6 +216,9 @@ void CGenericGameStorage::DoGameSpecificStuffAfterSucessLoad()
     // bGangWarsActive itself
     bool bSwitchOff = CGangWars::bGangWarsActive;
     CTheZones::FillZonesWithGangColours(bSwitchOff);
+
+    // the PS2 reloads the memory card code overlay (0x3C6F14)
+    LoadCodeOverlay("mc.pm", _overlay_load);
 }
 
 void CGenericGameStorage::DoGameSpecificStuffBeforeSave()

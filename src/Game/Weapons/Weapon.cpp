@@ -2154,9 +2154,13 @@ void CWeapon::FireInstantHitFromCar2(CVector vecShotOrigin, CVector vecShotTarge
 
     CWorld::bIncludeBikers = true;
     CWorld::pIgnoreEntity = pVehicle;
+    // the PS2 sees through things here (0x13B660), and makes the peds jump every fourth frame (0x13B680)
     ProcessLineOfSight(vecShotOrigin, vecShotTarget, colPoint, pHitEntity, m_eWeaponType, pShotOwner, true, true, true,
-                       true, true, false, false);
+                       true, true, true, false);
     CWorld::ResetLineTestOptions();
+
+    if (!(CTimer::m_FrameCounter & 3))
+        MakePedsJumpAtShot(pVehicle, &vecShotOrigin, &vecShotTarget);
 
     DoBulletImpact(pShotOwner, pHitEntity, &vecShotOrigin, &vecShotTarget, &colPoint, 0);
 }
@@ -2645,10 +2649,10 @@ bool CWeapon::CanBeUsedFor2Player(eWeaponType WeaponType)
     }
 }
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2927; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_478 is written as a free function with its placeholder name: nothing in
-// the exe refers to it, so its class, name and parameters are unknown, and only its address puts it here.
-void nullsub_478()
+// An empty stub (PC's nullsub_478, which nothing calls there). The PS2's FireInstantHitFromCar2 calls it with the
+// vehicle and the shot's two ends (0x13B694); named after Vice City's CWeapon::MakePedsJumpAtShot, which takes those
+// (real name unknown)
+void CWeapon::MakePedsJumpAtShot(CEntity *pShooter, CVector *pShotOrigin, CVector *pShotTarget)
 {
 }
 

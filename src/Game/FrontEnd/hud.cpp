@@ -314,22 +314,33 @@ void CHud::SetZoneName(char *pZoneName, bool8 forced)
         m_pZoneName = pZoneName;
 }
 
+// the PS2's: no replay test, each test returning, the buffers cleared in one loop and the stores in another order
+// (0x2A9260)
 void CHud::SetHelpMessage(const char *pString, bool bQuick, bool bPermanent, bool bBrief)
 {
-    if (m_BigMessage[BIG_MESSAGE_5][0] || CGarages::MessageIDString[0] || CReplay::Mode == REPLAY_MODE_PLAYBACK ||
-        CCutsceneMgr::IsCutsceneRunning())
+    UInt16 i;
+
+    if (m_BigMessage[BIG_MESSAGE_5][0])
+        return;
+    if (CGarages::MessageIDString[0])
+        return;
+    if (CCutsceneMgr::IsCutsceneRunning())
         return;
 
-    memset(m_HelpMessageToPrint, 0, sizeof(m_HelpMessageToPrint));
-    memset(m_LastHelpMessage, 0, sizeof(m_LastHelpMessage));
-    memset(m_HelpMessage, 0, sizeof(m_HelpMessage));
+    for (i = 0; i < MAX_MESSAGE_LENGTH; i++)
+    {
+        m_HelpMessage[i] = 0;
+        m_LastHelpMessage[i] = 0;
+        m_HelpMessageToPrint[i] = 0;
+    }
     CMessages::GxtStringCopy(m_HelpMessage, (char *)pString, MAX_MESSAGE_LENGTH);
     CMessages::InsertPlayerControlKeysInString(m_HelpMessage);
 
     if (m_HelpMessageState != ZONE_OFF && CMessages::GxtStringCompare(m_HelpMessage, m_HelpMessageToPrint, MAX_MESSAGE_LENGTH))
         return;
 
-    memset(m_LastHelpMessage, 0, sizeof(m_LastHelpMessage));
+    for (i = 0; i < MAX_MESSAGE_LENGTH; i++)
+        m_LastHelpMessage[i] = 0;
     if (pString == NULL)
     {
         m_HelpMessage[0] = 0;
@@ -348,27 +359,37 @@ void CHud::SetHelpMessage(const char *pString, bool bQuick, bool bPermanent, boo
     if (bBrief)
         CMessages::AddToPreviousBriefArray((char *)pString, -1, -1, -1, -1, -1, -1, NULL);
 
-    CHud__HelpMessagePermanence = bPermanent;
     CHud__HelpMessageSound = bQuick;
-    statid = 0;
+    CHud__HelpMessagePermanence = bPermanent;
     nStatMaxValue = STAT_CAPPED_MAX;
+    statid = 0;
     fStatValue = 0.0f;
 }
 
+// as SetHelpMessage on the PS2 (0x2A9420)
 void CHud::SetHelpMessageStatUpdate(bool8 bIncrement, UInt16 nStatID, float fValue, float fMaxValue)
 {
-    if (m_BigMessage[BIG_MESSAGE_5][0] || CGarages::MessageIDString[0] || CReplay::Mode == REPLAY_MODE_PLAYBACK ||
-        CCutsceneMgr::IsCutsceneProcessing())
+    UInt16 i;
+
+    if (m_BigMessage[BIG_MESSAGE_5][0])
+        return;
+    if (CGarages::MessageIDString[0])
+        return;
+    if (CCutsceneMgr::IsCutsceneProcessing())
         return;
 
-    memset(m_HelpMessageToPrint, 0, sizeof(m_HelpMessageToPrint));
-    memset(m_LastHelpMessage, 0, sizeof(m_LastHelpMessage));
-    memset(m_HelpMessage, 0, sizeof(m_HelpMessage));
+    for (i = 0; i < MAX_MESSAGE_LENGTH; i++)
+    {
+        m_HelpMessage[i] = 0;
+        m_LastHelpMessage[i] = 0;
+        m_HelpMessageToPrint[i] = 0;
+    }
 
     if (m_HelpMessageState != ZONE_OFF && CMessages::GxtStringCompare(m_HelpMessage, m_HelpMessageToPrint, MAX_MESSAGE_LENGTH))
         return;
 
-    memset(m_LastHelpMessage, 0, sizeof(m_LastHelpMessage));
+    for (i = 0; i < MAX_MESSAGE_LENGTH; i++)
+        m_LastHelpMessage[i] = 0;
     m_HelpMessageState = ZONE_OFF;
     CHud__HelpMessageSound = false;
     CHud__HelpMessagePermanence = false;
@@ -377,7 +398,7 @@ void CHud::SetHelpMessageStatUpdate(bool8 bIncrement, UInt16 nStatID, float fVal
     nStatMaxValue = fMaxValue;
     if (bIncrement)
         strcpy(gString, "+");
-    if (!bIncrement)
+    else
         strcpy(gString, "-");
     AsciiToGxtChar(gString, m_HelpMessage);
 }
@@ -387,7 +408,7 @@ void SetHelpMessageWithNumber(char *pText, Int32 Number, bool bQuick, bool bPerm
 {
     char String[800];  // twice MAX_MESSAGE_LENGTH: as long as the strings CMessages's Add functions test
 
-    if (CHud::m_BigMessage[BIG_MESSAGE_5][0] || CGarages::MessageIDString[0] || CReplay::Mode == REPLAY_MODE_PLAYBACK ||
+    if (CHud::m_BigMessage[BIG_MESSAGE_5][0] || CGarages::MessageIDString[0] ||  // the PS2 has no replays
         CCutsceneMgr::IsCutsceneProcessing())
         return;
 
@@ -591,7 +612,7 @@ void CHud::DrawWeaponAmmo(CPed *pPed, Int32 x, Int32 y, float fAlpha)
 // PC only (Android draws a CWidgetVitalStats): the stats window shown while the vital stats key is held
 void CHud::DrawVitalStats()
 {
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK || TheCamera.m_WideScreenOn)
+    if (TheCamera.m_WideScreenOn)  // the PS2 has no replays
         return;
 
     eWeaponType CurrentWeaponType = FindPlayerPed()->GetWeapon()->m_eWeaponType;
@@ -1715,7 +1736,8 @@ void CHud::DrawBustedWastedMessage()
 
 void CHud::Draw()
 {
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK || CWeapon::ms_bTakePhoto || FrontEndMenuManager.m_field33 ||
+    if (CWeapon::ms_bTakePhoto || FrontEndMenuManager.m_field33 ||  // the PS2 has no replays
+       
         gbCineyCamProcessedOnFrame == CTimer::m_FrameCounter)
         return;
 
@@ -1992,7 +2014,10 @@ void CHud::DrawAfterFade()
 
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
 
-    if (CTimer::m_UserPause || CReplay::Mode == REPLAY_MODE_PLAYBACK || CWeapon::ms_bTakePhoto)
+    // no replay test on the PS2, and a return for each test (0x2B0364)
+    if (CTimer::m_UserPause)
+        return;
+    if (CWeapon::ms_bTakePhoto)
         return;
 
     if ((!FindPlayerVehicle() || (FindPlayerVehicle()->GetVehicleType() != VEHICLE_TYPE_PLANE &&

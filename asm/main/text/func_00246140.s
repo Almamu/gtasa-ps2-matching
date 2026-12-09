@@ -22,16 +22,16 @@ glabel func_00246140
     /* 1462E0 00246160 6D000010 */  b          .L00246318
     /* 1462E4 00246164 00000000 */   nop
   .L00246168:
-    /* 1462E8 00246168 B4128493 */  lbu        $a0, %gp_rel(D_0066C4A4)($gp)
+    /* 1462E8 00246168 B4128493 */  lbu        $a0, %gp_rel(JustLoadedDontFadeInYet)($gp)
     /* 1462EC 0024616C 01000324 */  addiu      $v1, $zero, 0x1
     /* 1462F0 00246170 05008314 */  bne        $a0, $v1, .L00246188
     /* 1462F4 00246174 00000000 */   nop
     /* 1462F8 00246178 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 1462FC 0024617C B41280A3 */  sb         $zero, %gp_rel(D_0066C4A4)($gp)
+    /* 1462FC 0024617C B41280A3 */  sb         $zero, %gp_rel(JustLoadedDontFadeInYet)($gp)
     /* 146300 00246180 BC1283AF */  sw         $v1, %gp_rel(D_0066C4AC)($gp)
     /* 146304 00246184 00000000 */  nop
   .L00246188:
-    /* 146308 00246188 B8128393 */  lbu        $v1, %gp_rel(D_0066C4A8)($gp)
+    /* 146308 00246188 B8128393 */  lbu        $v1, %gp_rel(StillToFadeOut)($gp)
     /* 14630C 0024618C 01000524 */  addiu      $a1, $zero, 0x1
     /* 146310 00246190 23006514 */  bne        $v1, $a1, .L00246220
     /* 146314 00246194 00000000 */   nop
@@ -46,7 +46,7 @@ glabel func_00246140
     /* 146338 002461B8 00608244 */  mtc1       $v0, $f12
     /* 14633C 002461BC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 146340 002461C0 486A080C */  jal        Fade__7CCameraFfs
-    /* 146344 002461C4 B81280A3 */   sb        $zero, %gp_rel(D_0066C4A8)($gp)
+    /* 146344 002461C4 B81280A3 */   sb        $zero, %gp_rel(StillToFadeOut)($gp)
     /* 146348 002461C8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 14634C 002461CC 5C7C080C */  jal        ProcessFade__7CCameraFv
     /* 146350 002461D0 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)

@@ -19,7 +19,7 @@ glabel func_0023B950
     /* 13BAE8 0023B968 1A006010 */  beqz       $v1, .L0023B9D4
     /* 13BAEC 0023B96C 2D808000 */   daddu     $s0, $a0, $zero
     /* 13BAF0 0023B970 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 13BAF4 0023B974 FC04160C */  jal        func_005813F0
+    /* 13BAF4 0023B974 FC04160C */  jal        IsCutsceneTrackActive__12CAudioEngineFv
     /* 13BAF8 0023B978 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13BAFC 0023B97C 03004010 */  beqz       $v0, .L0023B98C
     /* 13BB00 0023B980 00000000 */   nop

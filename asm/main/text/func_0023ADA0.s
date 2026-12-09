@@ -166,15 +166,15 @@ glabel func_0023ADA0
   .L0023AFD0:
     /* 13B150 0023AFD0 390000A2 */  sb         $zero, 0x39($s0)
     /* 13B154 0023AFD4 3A0000A2 */  sb         $zero, 0x3A($s0)
-    /* 13B158 0023AFD8 6CDC8293 */  lbu        $v0, %gp_rel(D_00668E5C)($gp)
+    /* 13B158 0023AFD8 6CDC8293 */  lbu        $v0, %gp_rel(BlurOn__6CMBlur)($gp)
     /* 13B15C 0023AFDC 05004010 */  beqz       $v0, .L0023AFF4
     /* 13B160 0023AFE0 00000000 */   nop
-    /* 13B164 0023AFE4 1C81160C */  jal        func_005A0470
+    /* 13B164 0023AFE4 1C81160C */  jal        MotionBlurOpen__6CMBlurFP8RwCamera
     /* 13B168 0023AFE8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 13B16C 0023AFEC 04000010 */  b          .L0023B000
     /* 13B170 0023AFF0 10010292 */   lbu       $v0, 0x110($s0)
   .L0023AFF4:
-    /* 13B174 0023AFF4 2C81160C */  jal        MotionBlurOpen__6CMBlurFP8RwCamera
+    /* 13B174 0023AFF4 2C81160C */  jal        MotionBlurClose__6CMBlurFv
     /* 13B178 0023AFF8 00000000 */   nop
     /* 13B17C 0023AFFC 10010292 */  lbu        $v0, 0x110($s0)
   .L0023B000:

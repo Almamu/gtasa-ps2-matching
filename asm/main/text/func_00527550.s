@@ -2099,10 +2099,10 @@ glabel func_00527550
     /* 429498 00529318 03004010 */  beqz       $v0, .L00529328
     /* 42949C 0052931C 00000000 */   nop
     /* 4294A0 00529320 03000010 */  b          .L00529330
-    /* 4294A4 00529324 C40B80A3 */   sb        $zero, %gp_rel(D_0066BDB4)($gp)
+    /* 4294A4 00529324 C40B80A3 */   sb        $zero, %gp_rel(bScriptDontDisplayAreaName__4CHud)($gp)
   .L00529328:
     /* 4294A8 00529328 01000224 */  addiu      $v0, $zero, 0x1
-    /* 4294AC 0052932C C40B82A3 */  sb         $v0, %gp_rel(D_0066BDB4)($gp)
+    /* 4294AC 0052932C C40B82A3 */  sb         $v0, %gp_rel(bScriptDontDisplayAreaName__4CHud)($gp)
   .L00529330:
     /* 4294B0 00529330 31010010 */  b          .L005297F8
     /* 4294B4 00529334 2D100000 */   daddu     $v0, $zero, $zero

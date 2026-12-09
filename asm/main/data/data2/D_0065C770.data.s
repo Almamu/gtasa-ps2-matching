@@ -63,7 +63,7 @@ dlabel __vt__6CPlane
     /* 55C9C4 0065C844 20D33100 */ .word SetupDamageAfterLoad__6CPlaneFv
     /* 55C9C8 0065C848 F0B61500 */ .word func_0015B6F0
     /* 55C9CC 0065C84C F0B11500 */ .word func_0015B1F0
-    /* 55C9D0 0065C850 50701500 */ .word func_00157050
+    /* 55C9D0 0065C850 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55C9D4 0065C854 F0E61500 */ .word func_0015E6F0
     /* 55C9D8 0065C858 40D33100 */ .word func_0031D340
     /* 55C9DC 0065C85C 00BE1600 */ .word func_0016BE00

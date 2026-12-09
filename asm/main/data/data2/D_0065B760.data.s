@@ -63,7 +63,7 @@ dlabel __vt__11CAutomobile
     /* 55B9B4 0065B834 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
     /* 55B9B8 0065B838 F0B61500 */ .word func_0015B6F0
     /* 55B9BC 0065B83C F0B11500 */ .word func_0015B1F0
-    /* 55B9C0 0065B840 50701500 */ .word func_00157050
+    /* 55B9C0 0065B840 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55B9C4 0065B844 F0E61500 */ .word func_0015E6F0
     /* 55B9C8 0065B848 10661400 */ .word func_00146610
     /* 55B9CC 0065B84C 00BE1600 */ .word func_0016BE00

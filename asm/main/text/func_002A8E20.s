@@ -121,7 +121,7 @@ glabel func_002A8E20
     /* 1A913C 002A8FBC 00390700 */  sll        $a3, $a3, 4
     /* 1A9140 002A8FC0 C00B80A3 */  sb         $zero, %gp_rel(D_0066BDB0)($gp)
     /* 1A9144 002A8FC4 2338E800 */  subu       $a3, $a3, $t0
-    /* 1A9148 002A8FC8 C40B80A3 */  sb         $zero, %gp_rel(D_0066BDB4)($gp)
+    /* 1A9148 002A8FC8 C40B80A3 */  sb         $zero, %gp_rel(bScriptDontDisplayAreaName__4CHud)($gp)
     /* 1A914C 002A8FCC 80380700 */  sll        $a3, $a3, 2
     /* 1A9150 002A8FD0 C80B80A7 */  sh         $zero, %gp_rel(OddJob2On)($gp)
     /* 1A9154 002A8FD4 CC0B80A7 */  sh         $zero, %gp_rel(D_0066BDBC)($gp)

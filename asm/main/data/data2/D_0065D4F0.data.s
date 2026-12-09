@@ -63,7 +63,7 @@ dlabel __vt__9CQuadBike
     /* 55D744 0065D5C4 108E3D00 */ .word SetupDamageAfterLoad__9CQuadBikeFv
     /* 55D748 0065D5C8 F0B61500 */ .word func_0015B6F0
     /* 55D74C 0065D5CC F0B11500 */ .word func_0015B1F0
-    /* 55D750 0065D5D0 50701500 */ .word func_00157050
+    /* 55D750 0065D5D0 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D754 0065D5D4 F0E61500 */ .word func_0015E6F0
     /* 55D758 0065D5D8 10661400 */ .word func_00146610
     /* 55D75C 0065D5DC 00BE1600 */ .word func_0016BE00

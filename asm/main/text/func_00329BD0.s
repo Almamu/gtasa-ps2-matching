@@ -349,7 +349,7 @@ glabel func_00329BD0
     /* 22A25C 0032A0DC 2D204002 */   daddu     $a0, $s2, $zero
     /* 22A260 0032A0E0 8038090C */  jal        func_0024E200
     /* 22A264 0032A0E4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 22A268 0032A0E8 6819070C */  jal        func_001C65A0
+    /* 22A268 0032A0E8 6819070C */  jal        UpdateCarOnRails__8CCarCtrlFP8CVehicle
     /* 22A26C 0032A0EC 2D204002 */   daddu     $a0, $s2, $zero
     /* 22A270 0032A0F0 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 22A274 0032A0F4 02000324 */  addiu      $v1, $zero, 0x2

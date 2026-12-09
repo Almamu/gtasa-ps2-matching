@@ -564,7 +564,7 @@ glabel func_003DB210
     /* 2DBBC4 003DBA44 00000000 */   nop
     /* 2DBBC8 003DBA48 8038090C */  jal        func_0024E200
     /* 2DBBCC 003DBA4C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2DBBD0 003DBA50 6819070C */  jal        func_001C65A0
+    /* 2DBBD0 003DBA50 6819070C */  jal        UpdateCarOnRails__8CCarCtrlFP8CVehicle
     /* 2DBBD4 003DBA54 2D206002 */   daddu     $a0, $s3, $zero
     /* 2DBBD8 003DBA58 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 2DBBDC 003DBA5C 02000324 */  addiu      $v1, $zero, 0x2

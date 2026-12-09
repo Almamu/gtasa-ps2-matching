@@ -22,7 +22,7 @@ glabel func_002ADF50
     /* 1AE0F4 002ADF74 7C00053C */  lui        $a1, %hi(m_LastHelpMessage__4CHud)
     /* 1AE0F8 002ADF78 90308424 */  addiu      $a0, $a0, %lo(m_HelpMessage__4CHud)
     /* 1AE0FC 002ADF7C 9031A524 */  addiu      $a1, $a1, %lo(m_LastHelpMessage__4CHud)
-    /* 1AE100 002ADF80 3C2C060C */  jal        func_0018B0F0
+    /* 1AE100 002ADF80 3C2C060C */  jal        GxtStringCompare__9CMessagesFPcPcUs
     /* 1AE104 002ADF84 00010624 */   addiu     $a2, $zero, 0x100
     /* 1AE108 002ADF88 FF004330 */  andi       $v1, $v0, 0xFF
     /* 1AE10C 002ADF8C 52006014 */  bnez       $v1, .L002AE0D8

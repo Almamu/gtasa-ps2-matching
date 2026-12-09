@@ -3180,7 +3180,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C3764 001C35E4 1CC81646 */  madd.s     $f0, $f25, $f22
     /* C3768 001C35E8 5802A0E7 */  swc1       $f0, 0x258($sp)
     /* C376C 001C35EC A803688E */  lw         $t0, 0x3A8($s3)
-    /* C3770 001C35F0 1892070C */  jal        func_001E4860
+    /* C3770 001C35F0 1892070C */  jal        CalcCurvePoint__7CCurvesFRC7CVectorRC7CVectorRC7CVectorRC7CVectorfiR7CVectorR7CVector
     /* C3774 001C35F4 B804AA27 */   addiu     $t2, $sp, 0x4B8
     /* C3778 001C35F8 1006A227 */  addiu      $v0, $sp, 0x610
     /* C377C 001C35FC 0040033C */  lui        $v1, (0x40000000 >> 16)

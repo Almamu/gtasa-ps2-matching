@@ -688,7 +688,8 @@ public:
     void DoHeadLightReflection(CMatrix &matVehicle, uint32 nLightFlags, bool8 doLeft, bool8 doRight);
     bool IsAlarmActivated() const
     {
-        return CarAlarmState != 0 && CarAlarmState != CAR_ALARM_FITTED && GetStatus() != STATUS_WRECKED;
+        // the state tested as a bool: the PS2 masks it again for the second test (0x57C6B4)
+        return CarAlarmState && CarAlarmState != CAR_ALARM_FITTED && GetStatus() != STATUS_WRECKED;
     }
     void DoHeadLightBeam(int32 lightId, CMatrix &matVehicle, bool8 isRight);
     void ProcessCarAlarm();

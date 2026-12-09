@@ -815,8 +815,6 @@ Int8 CRunningScript::ProcessCommands1800To1899(Int32 CurrCommand)
     case COMMAND_BUILD_PLAYER_MODEL:
         CollectParameters(1);
         CClothes::RebuildPlayer(CWorld::Players[ScriptParams[0]].pPed);
-        // PC starts the replay buffer again
-        CReplay::Init();
         return 0;
     case COMMAND_PLANE_ATTACK_PLAYER:
         CollectParameters(3);

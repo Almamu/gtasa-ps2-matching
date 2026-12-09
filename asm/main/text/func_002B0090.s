@@ -82,7 +82,7 @@ glabel func_002B0090
     /* 1B0324 002B01A4 F0A80A0C */  jal        func_002AA3C0
     /* 1B0328 002B01A8 00000000 */   nop
   .L002B01AC:
-    /* 1B032C 002B01AC A0B30A0C */  jal        func_002ACE80
+    /* 1B032C 002B01AC A0B30A0C */  jal        nullsub_344__Fv
     /* 1B0330 002B01B0 00000000 */   nop
     /* 1B0334 002B01B4 C00B8293 */  lbu        $v0, %gp_rel(D_0066BDB0)($gp)
     /* 1B0338 002B01B8 03004014 */  bnez       $v0, .L002B01C8
@@ -166,18 +166,18 @@ glabel func_002B0090
     /* 1B044C 002B02CC 9DFF0424 */   addiu     $a0, $zero, -0x63
     /* 1B0450 002B02D0 01000424 */  addiu      $a0, $zero, 0x1
   .L002B02D4:
-    /* 1B0454 002B02D4 14BB0A0C */  jal        func_002AEC50
+    /* 1B0454 002B02D4 14BB0A0C */  jal        DrawScriptText__4CHudFUc
     /* 1B0458 002B02D8 00000000 */   nop
   .L002B02DC:
     /* 1B045C 002B02DC C8048293 */  lbu        $v0, %gp_rel(bDrawSubtitlesBeforeFade__11CTheScripts)($gp)
     /* 1B0460 002B02E0 03004010 */  beqz       $v0, .L002B02F0
     /* 1B0464 002B02E4 00000000 */   nop
-    /* 1B0468 002B02E8 9CBB0A0C */  jal        func_002AEE70
+    /* 1B0468 002B02E8 9CBB0A0C */  jal        DrawSubtitles__4CHudFv
     /* 1B046C 002B02EC 00000000 */   nop
   .L002B02F0:
     /* 1B0470 002B02F0 D4B70A0C */  jal        func_002ADF50
     /* 1B0474 002B02F4 00000000 */   nop
-    /* 1B0478 002B02F8 E0BD0A0C */  jal        func_002AF780
+    /* 1B0478 002B02F8 E0BD0A0C */  jal        DrawOddJobMessage__4CHudFUc
     /* 1B047C 002B02FC 01000424 */   addiu     $a0, $zero, 0x1
     /* 1B0480 002B0300 44BC0A0C */  jal        func_002AF110
     /* 1B0484 002B0304 00000000 */   nop

@@ -217,7 +217,7 @@ glabel func_001F8AD0
     /* F8F68 001F8DE8 0500201A */  blez       $s1, .L001F8E00
     /* F8F6C 001F8DEC 6A00043C */   lui       $a0, %hi(TheText)
     /* F8F70 001F8DF0 2D280000 */  daddu      $a1, $zero, $zero
-    /* F8F74 001F8DF4 E437060C */  jal        func_0018DF90
+    /* F8F74 001F8DF4 E437060C */  jal        Load__5CTextFUc
     /* F8F78 001F8DF8 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* F8F7C 001F8DFC 00000000 */  nop
   .L001F8E00:

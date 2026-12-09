@@ -812,8 +812,7 @@ void CAERadioTrackManager::DisplayRadioStationName()
     char *pStationName;
 
     // PC tests the replay where Android tests the vehicle for a BMX or a train
-    if (TIMER_NOT_PAUSED && !TheCamera.m_WideScreenOn && FindPlayerVehicle() &&
-        CReplay::Mode != REPLAY_MODE_PLAYBACK)
+    if (TIMER_NOT_PAUSED && !TheCamera.m_WideScreenOn && FindPlayerVehicle())  // the PS2 has no replays
     {
         if (m_bDisplayNewStationName && IsVehicleRadioActive())
         {
@@ -1285,7 +1284,7 @@ void CAERadioTrackManager::CheckForStationRetune()
     if ((m_nRadioStatus == RADIO_STARTING || m_nRadioStatus == RADIO_WAITING_TO_PLAY ||
          m_nRadioStatus == RADIO_PLAYING || m_bStationChangePending || m_nRetunesPending || m_nPreviousRetunesPending ||
          m_ActiveSettings.StationID == RS_OFF) &&
-        AudioEngine.GetCutsceneTrackStatus() == CUTSCENE_TRACK_STOPPED && IsVehicleRadioActive() && CReplay::Mode != REPLAY_MODE_PLAYBACK)
+        AudioEngine.GetCutsceneTrackStatus() == CUTSCENE_TRACK_STOPPED && IsVehicleRadioActive())  // the PS2 has no replays
     {
         if (CAEVehicleAudioEntity::StaticGetPlayerVehicleAudioSettingsForRadio()->RadioType != AE_RADIO)
             return;
@@ -1325,8 +1324,8 @@ void CAERadioTrackManager::CheckForStationRetune()
         else if (NewStationID >= NUM_RADIO_STATIONS)
             NewStationID -= RS_OFF;
 
-        // PC turns the radio off on the MP3 player when there are no user tracks, where Android skips it
-        if (NewStationID == RS_OFF || (NewStationID == RS_MP3 && !userTracksStuff.HasTracks()))
+        // PC turns the radio off on the MP3 player when there are no user tracks; the PS2 has none (0x567410)
+        if (NewStationID == RS_OFF)
         {
             StopRadio(NULL, false);
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_CLICK_OFF, 0.0f, 1.0f);

@@ -835,7 +835,7 @@ glabel func_00234460
     /* 1351DC 0023505C D0000010 */  b          .L002353A0
     /* 1351E0 00235060 2DA04000 */   daddu     $s4, $v0, $zero
   .L00235064:
-    /* 1351E4 00235064 6CDC8293 */  lbu        $v0, %gp_rel(D_00668E5C)($gp)
+    /* 1351E4 00235064 6CDC8293 */  lbu        $v0, %gp_rel(BlurOn__6CMBlur)($gp)
     /* 1351E8 00235068 07004010 */  beqz       $v0, .L00235088
     /* 1351EC 0023506C 6A00043C */   lui       $a0, %hi(TheText)
     /* 1351F0 00235070 6A00043C */  lui        $a0, %hi(TheText)

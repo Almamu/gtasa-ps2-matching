@@ -95,7 +95,7 @@ glabel func_0059BF00
     /* 49C1B8 0059C038 7C00053C */  lui        $a1, %hi(m_HelpMessageToPrint__4CHud)
     /* 49C1BC 0059C03C 2D202002 */  daddu      $a0, $s1, $zero
     /* 49C1C0 0059C040 9032A524 */  addiu      $a1, $a1, %lo(m_HelpMessageToPrint__4CHud)
-    /* 49C1C4 0059C044 3C2C060C */  jal        func_0018B0F0
+    /* 49C1C4 0059C044 3C2C060C */  jal        GxtStringCompare__9CMessagesFPcPcUs
     /* 49C1C8 0059C048 2D304000 */   daddu     $a2, $v0, $zero
     /* 49C1CC 0059C04C FF005030 */  andi       $s0, $v0, 0xFF
   .L0059C050:

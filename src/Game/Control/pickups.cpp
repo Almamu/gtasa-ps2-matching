@@ -145,9 +145,6 @@ void CPickups::Update()
 {
     Int32 Batch, Index;
 
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK)
-        return;
-
     Batch = CTimer::m_FrameCounter % 32;
     for (Index = Batch * NUMPICKUPS / 32; Index < (Batch + 1) * NUMPICKUPS / 32; Index++)
     {
@@ -184,7 +181,7 @@ void CPickups::Update()
     if (CPad::GetPad(0)->GetTarget())
         CollectPickupBuffer = 0;
 
-    bool bPlayer1CanPickUp = false, bPlayer0CanPickUp;
+    bool bPlayer0CanPickUp, bPlayer1CanPickUp = false;  // this order for the PS2's registers (0x2D9664)
     bPlayer0CanPickUp = CWorld::Players[0].pPed->PedCanPickUpPickUp();
     if (CWorld::Players[1].pPed) bPlayer1CanPickUp = CWorld::Players[1].pPed->PedCanPickUpPickUp();
 

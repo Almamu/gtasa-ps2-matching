@@ -554,7 +554,7 @@ glabel func_004BCC80
   .L004BD450:
     /* 3BD5D0 004BD450 3CA4060C */  jal        ManageAllPopulation__11CPopulationFv
     /* 3BD5D4 004BD454 00000000 */   nop
-    /* 3BD5D8 004BD458 74E7070C */  jal        func_001F9DD0
+    /* 3BD5D8 004BD458 74E7070C */  jal        Process__11CTheScriptsFv
     /* 3BD5DC 004BD45C 00000000 */   nop
     /* 3BD5E0 004BD460 0814828F */  lw         $v0, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
     /* 3BD5E4 004BD464 30004294 */  lhu        $v0, 0x30($v0)

@@ -32,6 +32,7 @@ Shutdown__16CTaskSimpleClimbFv = 0x00292190;
 InsertAtomicIntoReallyDrawLastList__18CVisibilityPluginsFP8RpAtomicf = 0x00292300;
 GetMapZone__9CTheZonesFUs = 0x00294960;
 Disable2ndControllerForDebug__10CGameLogicFv = 0x002A1D60;
+nullsub_345__Fv = 0x002ACE80;
 Draw__9CSprite2dFRC5CRectRC5CRGBAffffffff = 0x002B0A50;
 AddHeatHaze__8CWeatherFv = 0x002BF6A0;
 DeleteFarAwayRwObjects__10CStreamingFRC7CVector = 0x002CD460;
@@ -135,5 +136,4 @@ CreateImmediateModeData__6CMBlurFP8RwCameraP6RwRectP12RwIm2DVertex6RwRGBAfffffi 
 MotionBlurRender__6CMBlurFP8RwCameraUiUiUiUiiUi = 0x005A0460;
 OverlayRenderFx__6CMBlurFP8RwCameraP8RwRaster = 0x005A0460;
 OverlayRender__6CMBlurFP8RwCameraP8RwRaster6RwRGBAii = 0x005A0460;
-MotionBlurClose__6CMBlurFv = 0x005A04B0;
 m_memUsed__10CMemoryMgr = 0x0066B280;

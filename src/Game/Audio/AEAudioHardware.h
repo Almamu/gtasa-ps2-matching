@@ -147,6 +147,9 @@ public:
     void EnableBassEq();
     Bool8 IsInitialised();
     Bool8 IsStreamingFromDVD();
+    // PS2 only, real name unknown (0x558680): a status byte of the IOP's reply block (+0xAC4, next to the track's
+    // play time at +0xAC0) as a bool. The ambience tracks wait while it's set
+    Bool8 IsStreamingPaused();
     char GetDVDDriveLetter();
     Bool8 CheckDVD();
     // the copy at 4d7880, which AEAudioChannel.cpp's two EAX checks call; PC only, and nothing names it, so the name

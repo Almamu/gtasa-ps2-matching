@@ -55,20 +55,20 @@ glabel func_0023B3A0
     /* 13B5C8 0023B448 59000010 */  b          .L0023B5B0
     /* 13B5CC 0023B44C 1000BFDF */   ld        $ra, 0x10($sp)
   .L0023B450:
-    /* 13B5D0 0023B450 6CDC8293 */  lbu        $v0, %gp_rel(D_00668E5C)($gp)
+    /* 13B5D0 0023B450 6CDC8293 */  lbu        $v0, %gp_rel(BlurOn__6CMBlur)($gp)
     /* 13B5D4 0023B454 2B100200 */  sltu       $v0, $zero, $v0
     /* 13B5D8 0023B458 01004238 */  xori       $v0, $v0, 0x1
     /* 13B5DC 0023B45C 9C04090C */  jal        func_00241270
-    /* 13B5E0 0023B460 6CDC82A3 */   sb        $v0, %gp_rel(D_00668E5C)($gp)
-    /* 13B5E4 0023B464 6CDC8293 */  lbu        $v0, %gp_rel(D_00668E5C)($gp)
+    /* 13B5E0 0023B460 6CDC82A3 */   sb        $v0, %gp_rel(BlurOn__6CMBlur)($gp)
+    /* 13B5E4 0023B464 6CDC8293 */  lbu        $v0, %gp_rel(BlurOn__6CMBlur)($gp)
     /* 13B5E8 0023B468 05004010 */  beqz       $v0, .L0023B480
     /* 13B5EC 0023B46C 00000000 */   nop
-    /* 13B5F0 0023B470 1C81160C */  jal        func_005A0470
+    /* 13B5F0 0023B470 1C81160C */  jal        MotionBlurOpen__6CMBlurFP8RwCamera
     /* 13B5F4 0023B474 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 13B5F8 0023B478 4C000010 */  b          .L0023B5AC
     /* 13B5FC 0023B47C 00000000 */   nop
   .L0023B480:
-    /* 13B600 0023B480 2C81160C */  jal        MotionBlurOpen__6CMBlurFP8RwCamera
+    /* 13B600 0023B480 2C81160C */  jal        MotionBlurClose__6CMBlurFv
     /* 13B604 0023B484 00000000 */   nop
     /* 13B608 0023B488 48000010 */  b          .L0023B5AC
     /* 13B60C 0023B48C 00000000 */   nop
