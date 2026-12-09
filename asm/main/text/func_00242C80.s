@@ -64,7 +64,7 @@ glabel func_00242C80
     /* 142EC8 00242D48 00000000 */   nop
     /* 142ECC 00242D4C F042023C */  lui        $v0, (0x42F00000 >> 16)
     /* 142ED0 00242D50 00608244 */  mtc1       $v0, $f12
-    /* 142ED4 00242D54 304C040C */  jal        func_001130C0
+    /* 142ED4 00242D54 304C040C */  jal        SetFOV__5CDrawFf
     /* 142ED8 00242D58 00000000 */   nop
     /* 142EDC 00242D5C FA43023C */  lui        $v0, (0x43FA0000 >> 16)
     /* 142EE0 00242D60 780780AF */  sw         $zero, %gp_rel(currArea__5CGame)($gp)
@@ -90,7 +90,7 @@ glabel func_00242C80
     /* 142F2C 00242DAC 840980A3 */   sb        $zero, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 142F30 00242DB0 13000424 */  addiu      $a0, $zero, 0x13
     /* 142F34 00242DB4 A00780A3 */  sb         $zero, %gp_rel(D_0066B990)($gp)
-    /* 142F38 00242DB8 9C05040C */  jal        func_00101670
+    /* 142F38 00242DB8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 142F3C 00242DBC 9C0780A3 */   sb        $zero, %gp_rel(gbLARiots)($gp)
     /* 142F40 00242DC0 B4E2070C */  jal        func_001F8AD0
     /* 142F44 00242DC4 00000000 */   nop
@@ -102,7 +102,7 @@ glabel func_00242C80
     /* 142F5C 00242DDC 00000000 */   nop
     /* 142F60 00242DE0 CC000C0C */  jal        Initialise__6CGangsFv
     /* 142F64 00242DE4 00000000 */   nop
-    /* 142F68 00242DE8 B005040C */  jal        func_001016C0
+    /* 142F68 00242DE8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 142F6C 00242DEC 00000000 */   nop
     /* 142F70 00242DF0 2CED090C */  jal        Initialise__6CTimerFv
     /* 142F74 00242DF4 00000000 */   nop
@@ -116,7 +116,7 @@ glabel func_00242C80
     /* 142F94 00242E14 00000000 */   nop
     /* 142F98 00242E18 D8440B0C */  jal        func_002D1360
     /* 142F9C 00242E1C 00000000 */   nop
-    /* 142FA0 00242E20 4C4A0B0C */  jal        func_002D2930
+    /* 142FA0 00242E20 4C4A0B0C */  jal        Init__6CStatsFv
     /* 142FA4 00242E24 00000000 */   nop
     /* 142FA8 00242E28 2C8B0B0C */  jal        Init_AfterRestart__8CGaragesFv
     /* 142FAC 00242E2C 00000000 */   nop

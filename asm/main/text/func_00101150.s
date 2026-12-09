@@ -18,9 +18,9 @@ glabel func_00101150
     /* 12E4 00101164 0000B07F */  sq         $s0, 0x0($sp)
     /* 12E8 00101168 2D808000 */  daddu      $s0, $a0, $zero
     /* 12EC 0010116C 900080AF */  sw         $zero, %gp_rel(_fbss)($gp)
-    /* 12F0 00101170 9C05040C */  jal        func_00101670
+    /* 12F0 00101170 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 12F4 00101174 01000424 */   addiu     $a0, $zero, 0x1
-    /* 12F8 00101178 9C05040C */  jal        func_00101670
+    /* 12F8 00101178 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 12FC 0010117C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1300 00101180 8C00040C */  jal        func_00100230
     /* 1304 00101184 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
@@ -217,7 +217,7 @@ glabel func_00101150
     /* 15B8 00101438 2D280000 */   daddu     $a1, $zero, $zero
     /* 15BC 0010143C 9000040C */  jal        func_00100240
     /* 15C0 00101440 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
-    /* 15C4 00101444 B005040C */  jal        func_001016C0
+    /* 15C4 00101444 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 15C8 00101448 A00092AF */   sw        $s2, %gp_rel(m_pBlockArray__10CMemoryMgr)($gp)
     /* 15CC 0010144C 2A081000 */  slt        $at, $zero, $s0
     /* 15D0 00101450 47002010 */  beqz       $at, .L00101570

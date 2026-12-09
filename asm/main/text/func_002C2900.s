@@ -60,7 +60,7 @@ glabel func_002C2900
     /* 1C2B34 002C29B4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 1C2B38 002C29B8 21104300 */  addu       $v0, $v0, $v1
     /* 1C2B3C 002C29BC 0000528C */  lw         $s2, 0x0($v0)
-    /* 1C2B40 002C29C0 9C05040C */  jal        func_00101670
+    /* 1C2B40 002C29C0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C2B44 002C29C4 08000424 */   addiu     $a0, $zero, 0x8
     /* 1C2B48 002C29C8 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1C2B4C 002C29CC 0A004486 */   lh        $a0, 0xA($s2)
@@ -75,7 +75,7 @@ glabel func_002C2900
     /* 1C2B70 002C29F0 FF005430 */  andi       $s4, $v0, 0xFF
     /* 1C2B74 002C29F4 00000000 */  nop
   .L002C29F8:
-    /* 1C2B78 002C29F8 B005040C */  jal        func_001016C0
+    /* 1C2B78 002C29F8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C2B7C 002C29FC 00000000 */   nop
     /* 1C2B80 002C2A00 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 1C2B84 002C2A04 2D204002 */   daddu     $a0, $s2, $zero
@@ -105,12 +105,12 @@ glabel func_002C2900
     /* 1C2BE0 002C2A60 18C50426 */   addiu     $a0, $s0, -0x3AE8
     /* 1C2BE4 002C2A64 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 1C2BE8 002C2A68 00000000 */   nop
-    /* 1C2BEC 002C2A6C 9C05040C */  jal        func_00101670
+    /* 1C2BEC 002C2A6C 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C2BF0 002C2A70 0B000424 */   addiu     $a0, $zero, 0xB
     /* 1C2BF4 002C2A74 18C50426 */  addiu      $a0, $s0, -0x3AE8
     /* 1C2BF8 002C2A78 BC040C0C */  jal        FinishLoadTxd__9CTxdStoreFiP8RwStream
     /* 1C2BFC 002C2A7C 2D286002 */   daddu     $a1, $s3, $zero
-    /* 1C2C00 002C2A80 B005040C */  jal        func_001016C0
+    /* 1C2C00 002C2A80 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C2C04 002C2A84 FF005430 */   andi      $s4, $v0, 0xFF
     /* 1C2C08 002C2A88 A8050C0C */  jal        RemoveRefWithoutDelete__9CTxdStoreFi
     /* 1C2C0C 002C2A8C 18C50426 */   addiu     $a0, $s0, -0x3AE8

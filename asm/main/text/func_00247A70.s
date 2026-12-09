@@ -342,7 +342,7 @@ glabel func_00247A70
     /* 1480AC 00247F2C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1480B0 00247F30 D0078627 */  addiu      $a2, $gp, %gp_rel(D_0066B9C0)
     /* 1480B4 00247F34 D00780A3 */  sb         $zero, %gp_rel(D_0066B9C0)($gp)
-    /* 1480B8 00247F38 74CB140C */  jal        func_00532DD0
+    /* 1480B8 00247F38 74CB140C */  jal        scePadSetActDirect
     /* 1480BC 00247F3C D10780A3 */   sb        $zero, %gp_rel(D_0066B9C1)($gp)
     /* 1480C0 00247F40 15000010 */  b          .L00247F98
     /* 1480C4 00247F44 00000000 */   nop
@@ -365,7 +365,7 @@ glabel func_00247A70
     /* 148104 00247F84 21104700 */  addu       $v0, $v0, $a3
     /* 148108 00247F88 C3110200 */  sra        $v0, $v0, 7
     /* 14810C 00247F8C 21104300 */  addu       $v0, $v0, $v1
-    /* 148110 00247F90 74CB140C */  jal        func_00532DD0
+    /* 148110 00247F90 74CB140C */  jal        scePadSetActDirect
     /* 148114 00247F94 D10782A3 */   sb        $v0, %gp_rel(D_0066B9C1)($gp)
   .L00247F98:
     /* 148118 00247F98 2D206002 */  daddu      $a0, $s3, $zero

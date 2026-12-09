@@ -21,6 +21,7 @@ public:
     static void Shutdown();
     static RpClump *CustomCarPipeClumpSetup(RpClump *pClump);
     static RpAtomic *CustomCarPipeAtomicSetup(RpAtomic *pAtomic);
+    static RpMaterial *CustomCarPipeMaterialSetup(RpMaterial *pMaterial, void *data);  // the PS2's
     static RwBool IsCCPCPipelineAttached(RpAtomic *pAtomic);
     static RpAtomic *SetCustomFXAtomicRenderPipelinesVMICB(RpAtomic *pAtomic, void *pData);
     // inline on the PS2: CRenderer::SetupVehiclePedLights stores the multiplier itself (0x2704e4), and the game has no

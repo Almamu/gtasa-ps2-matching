@@ -13,7 +13,7 @@ glabel func_00112FD0
     /* 13150 00112FD0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 13154 00112FD4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 13158 00112FD8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1315C 00112FDC EACC0C0C */  jal        func_003333A8
+    /* 1315C 00112FDC EACC0C0C */  jal        RwOsGetFileInterface
     /* 13160 00112FE0 2D808000 */   daddu     $s0, $a0, $zero
     /* 13164 00112FE4 E000838F */  lw         $v1, %gp_rel(D_0066B2D0)($gp)
     /* 13168 00112FE8 8200043C */  lui        $a0, %hi(ourGlobals)

@@ -12,7 +12,7 @@ nonmatching UpdateFatAndMuscleStats__6CStatsFUi, 0x2FC
 glabel UpdateFatAndMuscleStats__6CStatsFUi
     /* 1D76D0 002D7550 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1D76D4 002D7554 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1D76D8 002D7558 340E838F */  lw         $v1, %gp_rel(D_0066C024)($gp)
+    /* 1D76D8 002D7558 340E838F */  lw         $v1, %gp_rel(m_FatCounter__6CStats)($gp)
     /* 1D76DC 002D755C 04006004 */  bltz       $v1, .L002D7570
     /* 1D76E0 002D7560 42280300 */   srl       $a1, $v1, 1
     /* 1D76E4 002D7564 00008344 */  mtc1       $v1, $f0
@@ -40,7 +40,7 @@ glabel UpdateFatAndMuscleStats__6CStatsFUi
     /* 1D7734 002D75B4 00000000 */  nop
     /* 1D7738 002D75B8 36100046 */  c.le.s     $f2, $f0
     /* 1D773C 002D75BC 1A000145 */  bc1t       .L002D7628
-    /* 1D7740 002D75C0 340E80AF */   sw        $zero, %gp_rel(D_0066C024)($gp)
+    /* 1D7740 002D75C0 340E80AF */   sw        $zero, %gp_rel(m_FatCounter__6CStats)($gp)
     /* 1D7744 002D75C4 8000013C */  lui        $at, %hi(D_0080278C)
     /* 1D7748 002D75C8 8C2721C4 */  lwc1       $f1, %lo(D_0080278C)($at)
     /* 1D774C 002D75CC 36080046 */  c.le.s     $f1, $f0
@@ -146,14 +146,14 @@ glabel UpdateFatAndMuscleStats__6CStatsFUi
     /* 1D78B8 002D7738 2528A300 */  or         $a1, $a1, $v1
     /* 1D78BC 002D773C 18288500 */  mult       $a1, $a0, $a1
   .L002D7740:
-    /* 1D78C0 002D7740 340E838F */  lw         $v1, %gp_rel(D_0066C024)($gp)
+    /* 1D78C0 002D7740 340E838F */  lw         $v1, %gp_rel(m_FatCounter__6CStats)($gp)
     /* 1D78C4 002D7744 0A000424 */  addiu      $a0, $zero, 0xA
     /* 1D78C8 002D7748 1B00A400 */  divu       $zero, $a1, $a0
     /* 1D78CC 002D774C 00000000 */  nop
     /* 1D78D0 002D7750 00000000 */  nop
     /* 1D78D4 002D7754 12200000 */  mflo       $a0
     /* 1D78D8 002D7758 21186400 */  addu       $v1, $v1, $a0
-    /* 1D78DC 002D775C 340E83AF */  sw         $v1, %gp_rel(D_0066C024)($gp)
+    /* 1D78DC 002D775C 340E83AF */  sw         $v1, %gp_rel(m_FatCounter__6CStats)($gp)
   .L002D7760:
     /* 1D78E0 002D7760 440E838F */  lw         $v1, %gp_rel(D_0066C034)($gp)
   .L002D7764:

@@ -34,7 +34,7 @@ glabel ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
     /* 1B4D94 002B4C14 2D202002 */  daddu      $a0, $s1, $zero
     /* 1B4D98 002B4C18 2D280002 */  daddu      $a1, $s0, $zero
     /* 1B4D9C 002B4C1C 30B50634 */  ori        $a2, $zero, 0xB530
-    /* 1B4DA0 002B4C20 50CC080C */  jal        func_00233140
+    /* 1B4DA0 002B4C20 50CC080C */  jal        LoadFile__8CFileMgrFPCcPUciPCc
     /* 1B4DA4 002B4C24 FCBC8727 */   addiu     $a3, $gp, %gp_rel(D_00666EEC)
     /* 1B4DA8 002B4C28 7000053C */  lui        $a1, %hi(gString)
     /* 1B4DAC 002B4C2C 2D880000 */  daddu      $s1, $zero, $zero

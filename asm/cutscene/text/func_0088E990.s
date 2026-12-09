@@ -96,7 +96,7 @@ glabel func_0088E990
     /* 1154 0088EAD4 2800A28F */  lw         $v0, 0x28($sp)
     /* 1158 0088EAD8 2D200002 */  daddu      $a0, $s0, $zero
     /* 115C 0088EADC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1160 0088EAE0 ACCC080C */  jal        func_002332B0
+    /* 1160 0088EAE0 ACCC080C */  jal        Seek__8CFileMgrFiii
     /* 1164 0088EAE4 C02A0200 */   sll       $a1, $v0, 11
     /* 1168 0088EAE8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 116C 0088EAEC 2D280002 */  daddu      $a1, $s0, $zero

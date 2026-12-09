@@ -653,7 +653,7 @@ glabel func_0032FF10
     /* 2309E8 00330868 2D884000 */  daddu      $s1, $v0, $zero
     /* 2309EC 0033086C 2D280002 */  daddu      $a1, $s0, $zero
     /* 2309F0 00330870 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2309F4 00330874 ACCC080C */  jal        func_002332B0
+    /* 2309F4 00330874 ACCC080C */  jal        Seek__8CFileMgrFiii
     /* 2309F8 00330878 2D300000 */   daddu     $a2, $zero, $zero
     /* 2309FC 0033087C 6E00053C */  lui        $a1, %hi(D_006E2E30)
     /* 230A00 00330880 0100023C */  lui        $v0, (0x10D88 >> 16)

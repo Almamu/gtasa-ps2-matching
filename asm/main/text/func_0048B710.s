@@ -32,12 +32,12 @@ glabel func_0048B710
     /* 38B8D8 0048B758 04001086 */  lh         $s0, 0x4($s0)
     /* 38B8DC 0048B75C 3E00001A */  blez       $s0, .L0048B858
     /* 38B8E0 0048B760 07000424 */   addiu     $a0, $zero, 0x7
-    /* 38B8E4 0048B764 9C05040C */  jal        func_00101670
+    /* 38B8E4 0048B764 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 38B8E8 0048B768 080030A6 */   sh        $s0, 0x8($s1)
     /* 38B8EC 0048B76C 80201000 */  sll        $a0, $s0, 2
     /* 38B8F0 0048B770 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 38B8F4 0048B774 2D280000 */   daddu     $a1, $zero, $zero
-    /* 38B8F8 0048B778 B005040C */  jal        func_001016C0
+    /* 38B8F8 0048B778 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 38B8FC 0048B77C 040022AE */   sw        $v0, 0x4($s1)
     /* 38B900 0048B780 2A081000 */  slt        $at, $zero, $s0
     /* 38B904 0048B784 2E002010 */  beqz       $at, .L0048B840

@@ -34,7 +34,7 @@ glabel func_002D7850
   .L002D78A0:
     /* 1D7A20 002D78A0 545D0B0C */  jal        UpdateFatAndMuscleStats__6CStatsFUi
     /* 1D7A24 002D78A4 00000000 */   nop
-    /* 1D7A28 002D78A8 100E838F */  lw         $v1, %gp_rel(D_0066C000)($gp)
+    /* 1D7A28 002D78A8 100E838F */  lw         $v1, %gp_rel(m_SprintStaminaCounter__6CStats)($gp)
     /* 1D7A2C 002D78AC 04006004 */  bltz       $v1, .L002D78C0
     /* 1D7A30 002D78B0 42200300 */   srl       $a0, $v1, 1
     /* 1D7A34 002D78B4 00008344 */  mtc1       $v1, $f0
@@ -60,7 +60,7 @@ glabel func_002D7850
     /* 1D7A7C 002D78FC 16000424 */  addiu      $a0, $zero, 0x16
     /* 1D7A80 002D7900 38272CC4 */  lwc1       $f12, %lo(D_00802738)($at)
     /* 1D7A84 002D7904 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
-    /* 1D7A88 002D7908 100E80AF */   sw        $zero, %gp_rel(D_0066C000)($gp)
+    /* 1D7A88 002D7908 100E80AF */   sw        $zero, %gp_rel(m_SprintStaminaCounter__6CStats)($gp)
     /* 1D7A8C 002D790C 8000013C */  lui        $at, %hi(D_00802738)
     /* 1D7A90 002D7910 01000424 */  addiu      $a0, $zero, 0x1
     /* 1D7A94 002D7914 38272CC4 */  lwc1       $f12, %lo(D_00802738)($at)
@@ -84,7 +84,7 @@ glabel func_002D7850
     /* 1D7AD8 002D7958 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D7ADC 002D795C 00080444 */  mfc1       $a0, $f1
     /* 1D7AE0 002D7960 08000010 */  b          .L002D7984
-    /* 1D7AE4 002D7964 100E838F */   lw        $v1, %gp_rel(D_0066C000)($gp)
+    /* 1D7AE4 002D7964 100E838F */   lw        $v1, %gp_rel(m_SprintStaminaCounter__6CStats)($gp)
   .L002D7968:
     /* 1D7AE8 002D7968 41080046 */  sub.s      $f1, $f1, $f0
     /* 1D7AEC 002D796C 0080033C */  lui        $v1, (0x80000000 >> 16)
@@ -92,10 +92,10 @@ glabel func_002D7850
     /* 1D7AF4 002D7974 00080444 */  mfc1       $a0, $f1
     /* 1D7AF8 002D7978 00000000 */  nop
     /* 1D7AFC 002D797C 25208300 */  or         $a0, $a0, $v1
-    /* 1D7B00 002D7980 100E838F */  lw         $v1, %gp_rel(D_0066C000)($gp)
+    /* 1D7B00 002D7980 100E838F */  lw         $v1, %gp_rel(m_SprintStaminaCounter__6CStats)($gp)
   .L002D7984:
     /* 1D7B04 002D7984 21186400 */  addu       $v1, $v1, $a0
-    /* 1D7B08 002D7988 100E83AF */  sw         $v1, %gp_rel(D_0066C000)($gp)
+    /* 1D7B08 002D7988 100E83AF */  sw         $v1, %gp_rel(m_SprintStaminaCounter__6CStats)($gp)
     /* 1D7B0C 002D798C 0000BFDF */  ld         $ra, 0x0($sp)
   .L002D7990:
     /* 1D7B10 002D7990 0800E003 */  jr         $ra

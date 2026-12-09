@@ -36,7 +36,7 @@ glabel func_00112E50
     /* 13028 00112EA8 1800838C */  lw         $v1, 0x18($a0)
     /* 1302C 00112EAC FDFF0224 */  addiu      $v0, $zero, -0x3
     /* 13030 00112EB0 24106200 */  and        $v0, $v1, $v0
-    /* 13034 00112EB4 EACC0C0C */  jal        func_003333A8
+    /* 13034 00112EB4 EACC0C0C */  jal        RwOsGetFileInterface
     /* 13038 00112EB8 180082AC */   sw        $v0, 0x18($a0)
     /* 1303C 00112EBC E000858F */  lw         $a1, %gp_rel(D_0066B2D0)($gp)
     /* 13040 00112EC0 8200033C */  lui        $v1, %hi(ourGlobals)

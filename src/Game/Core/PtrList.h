@@ -161,21 +161,18 @@ inline void CPtrNodeSingleLink::Add(CPtrListSingleLink &list)
     list.m_pHead = this;
 }
 
+// The PS2 looks for the previous node with a while and links past it after (CPtrListSingleLink::Flush, 0x2677E8)
 inline void CPtrNodeSingleLink::Remove(CPtrListSingleLink &list)
 {
     if (list.m_pHead == this)
         list.m_pHead = m_pNext;
     else
     {
-        for (CPtrNodeSingleLink *pPrev = (CPtrNodeSingleLink *)list.m_pHead; pPrev;
-             pPrev = (CPtrNodeSingleLink *)pPrev->m_pNext)
-        {
-            if (pPrev->m_pNext == this)
-            {
-                pPrev->m_pNext = m_pNext;
-                break;
-            }
-        }
+        CPtrNodeSingleLink *pPrev = (CPtrNodeSingleLink *)list.m_pHead;
+        while (pPrev != NULL && pPrev->m_pNext != this)
+            pPrev = (CPtrNodeSingleLink *)pPrev->m_pNext;
+        if (pPrev != NULL)
+            pPrev->m_pNext = m_pNext;
     }
 }
 

@@ -18,7 +18,7 @@ glabel GetInteriorFromPool__17InteriorManager_cFv
     /* 3AB924 004AB7A4 0000828C */  lw         $v0, 0x0($a0)
     /* 3AB928 004AB7A8 19004014 */  bnez       $v0, .L004AB810
     /* 3AB92C 004AB7AC 2D908000 */   daddu     $s2, $a0, $zero
-    /* 3AB930 004AB7B0 9C05040C */  jal        func_00101670
+    /* 3AB930 004AB7B0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 3AB934 004AB7B4 07000424 */   addiu     $a0, $zero, 0x7
     /* 3AB938 004AB7B8 8006040C */  jal        __nwa__FUi
     /* 3AB93C 004AB7BC 103D0424 */   addiu     $a0, $zero, 0x3D10
@@ -30,7 +30,7 @@ glabel GetInteriorFromPool__17InteriorManager_cFv
     /* 3AB954 004AB7D4 A0070724 */  addiu      $a3, $zero, 0x7A0
     /* 3AB958 004AB7D8 6459150C */  jal        __construct_new_array
     /* 3AB95C 004AB7DC 08000824 */   addiu     $t0, $zero, 0x8
-    /* 3AB960 004AB7E0 B005040C */  jal        func_001016C0
+    /* 3AB960 004AB7E0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 3AB964 004AB7E4 000042AE */   sw        $v0, 0x0($s2)
     /* 3AB968 004AB7E8 2D880000 */  daddu      $s1, $zero, $zero
     /* 3AB96C 004AB7EC 2D800000 */  daddu      $s0, $zero, $zero

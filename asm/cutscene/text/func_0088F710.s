@@ -35,7 +35,7 @@ glabel func_0088F710
     /* 1DE4 0088F764 00000000 */   nop
     /* 1DE8 0088F768 8900043C */  lui        $a0, %hi(D_00893C80)
     /* 1DEC 0088F76C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 1DF0 0088F770 F02D040C */  jal        func_0010B7C0
+    /* 1DF0 0088F770 F02D040C */  jal        CopyAnimation__20CAnimBlendAssocGroupFPCc
     /* 1DF4 0088F774 803C8424 */   addiu     $a0, $a0, %lo(D_00893C80)
     /* 1DF8 0088F778 441D0B0C */  jal        func_002C7510
     /* 1DFC 0088F77C 2D804000 */   daddu     $s0, $v0, $zero

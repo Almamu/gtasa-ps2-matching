@@ -958,7 +958,7 @@ glabel func_00143870
     /* 447E8 00144668 C0301300 */  sll        $a2, $s3, 3
     /* 447EC 0014466C 1400058E */  lw         $a1, 0x14($s0)
     /* 447F0 00144670 21206600 */  addu       $a0, $v1, $a2
-    /* 447F4 00144674 D4B2040C */  jal        func_0012CB50
+    /* 447F4 00144674 D4B2040C */  jal        Set__17CColTrianglePlaneFPC16CompressedVectorR12CColTriangle
     /* 447F8 00144678 21304600 */   addu      $a2, $v0, $a2
     /* 447FC 0014467C 01007326 */  addiu      $s3, $s3, 0x1
   .L00144680:

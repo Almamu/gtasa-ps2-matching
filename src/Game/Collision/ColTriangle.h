@@ -59,13 +59,13 @@ enum ePrincipalAxis
     COLTRIANGLE_AXIS_NEGZ,
 };
 
-// 10 bytes here (CCollisionData::CalculateTrianglePlanes's stride)
+// 8 bytes on the PS2, with no principal axis: CCollisionData::CalculateTrianglePlanes's stride (0x12BD18) and
+// CColTrianglePlane::Set, which stores the normal and its offset and nothing after them (0x12CD9C)
 class CColTrianglePlane
 {
 public:
     CollisionVector m_compressedNormal;
     CompressedFloat m_compressedNormalOffset;
-    uint8 m_nPrincipalAxis;  // ePrincipalAxis
     void Set(const CollisionVector *aVectors, CColTriangle &tri);
     void GetNormal(CVector &normal) const
     {

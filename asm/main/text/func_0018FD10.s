@@ -745,7 +745,7 @@ glabel __ct__4CPedFUi
     /* 909F4 00190874 420500A6 */  sh         $zero, 0x542($s0)
     /* 909F8 00190878 C80700AE */  sw         $zero, 0x7C8($s0)
     /* 909FC 0019087C CC0700AE */  sw         $zero, 0x7CC($s0)
-    /* 90A00 00190880 9C05040C */  jal        func_00101670
+    /* 90A00 00190880 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 90A04 00190884 D80702AE */   sw        $v0, 0x7D8($s0)
     /* 90A08 00190888 C005040C */  jal        __nw__FUi
     /* 90A0C 0019088C 94020424 */   addiu     $a0, $zero, 0x294
@@ -755,7 +755,7 @@ glabel __ct__4CPedFUi
     /* 90A1C 0019089C 2D280002 */   daddu     $a1, $s0, $zero
   .L001908A0:
     /* 90A20 001908A0 B40402AE */  sw         $v0, 0x4B4($s0)
-    /* 90A24 001908A4 B005040C */  jal        func_001016C0
+    /* 90A24 001908A4 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 90A28 001908A8 B80400AE */   sw        $zero, 0x4B8($s0)
     /* 90A2C 001908AC 1073060C */  jal        IsPlayer__4CPedCFv
     /* 90A30 001908B0 2D200002 */   daddu     $a0, $s0, $zero

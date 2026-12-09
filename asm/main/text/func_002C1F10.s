@@ -92,7 +92,7 @@ glabel func_002C1F10
     /* 1C21C0 002C2040 00000000 */   nop
     /* 1C21C4 002C2044 00000000 */  nop
   .L002C2048:
-    /* 1C21C8 002C2048 9C05040C */  jal        func_00101670
+    /* 1C21C8 002C2048 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C21CC 002C204C 08000424 */   addiu     $a0, $zero, 0x8
     /* 1C21D0 002C2050 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1C21D4 002C2054 0A006486 */   lh        $a0, 0xA($s3)
@@ -149,7 +149,7 @@ glabel func_002C1F10
     /* 1C2298 002C2118 2D288002 */   daddu     $a1, $s4, $zero
     /* 1C229C 002C211C FF005730 */  andi       $s7, $v0, 0xFF
   .L002C2120:
-    /* 1C22A0 002C2120 B005040C */  jal        func_001016C0
+    /* 1C22A0 002C2120 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C22A4 002C2124 00000000 */   nop
     /* 1C22A8 002C2128 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C22AC 002C212C 07000424 */   addiu     $a0, $zero, 0x7
@@ -299,7 +299,7 @@ glabel func_002C1F10
     /* 1C24C8 002C2348 5F010010 */  b          .L002C28C8
     /* 1C24CC 002C234C 2D100000 */   daddu     $v0, $zero, $zero
   .L002C2350:
-    /* 1C24D0 002C2350 9C05040C */  jal        func_00101670
+    /* 1C24D0 002C2350 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C24D4 002C2354 0B000424 */   addiu     $a0, $zero, 0xB
     /* 1C24D8 002C2358 600D8293 */  lbu        $v0, %gp_rel(ms_bLoadingBigModel__10CStreaming)($gp)
     /* 1C24DC 002C235C 0E004010 */  beqz       $v0, .L002C2398
@@ -323,7 +323,7 @@ glabel func_002C1F10
     /* 1C2520 002C23A0 2D282002 */   daddu     $a1, $s1, $zero
     /* 1C2524 002C23A4 FF005030 */  andi       $s0, $v0, 0xFF
   .L002C23A8:
-    /* 1C2528 002C23A8 B005040C */  jal        func_001016C0
+    /* 1C2528 002C23A8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C252C 002C23AC 00000000 */   nop
     /* 1C2530 002C23B0 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C2534 002C23B4 07000424 */   addiu     $a0, $zero, 0x7
@@ -380,13 +380,13 @@ glabel func_002C1F10
     /* 1C25F8 002C2478 014A812A */   slti      $at, $s4, 0x4A01
     /* 1C25FC 002C247C 1C002010 */  beqz       $at, .L002C24F0
     /* 1C2600 002C2480 0C000424 */   addiu     $a0, $zero, 0xC
-    /* 1C2604 002C2484 9C05040C */  jal        func_00101670
+    /* 1C2604 002C2484 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C2608 002C2488 00000000 */   nop
     /* 1C260C 002C248C 2D28C002 */  daddu      $a1, $s6, $zero
     /* 1C2610 002C2490 2D30A002 */  daddu      $a2, $s5, $zero
     /* 1C2614 002C2494 087D0E0C */  jal        LoadCol__9CColStoreFiPUci
     /* 1C2618 002C2498 FEB68426 */   addiu     $a0, $s4, -0x4902
-    /* 1C261C 002C249C B005040C */  jal        func_001016C0
+    /* 1C261C 002C249C B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C2620 002C24A0 FF005530 */   andi      $s5, $v0, 0xFF
     /* 1C2624 002C24A4 FF00A232 */  andi       $v0, $s5, 0xFF
     /* 1C2628 002C24A8 81004014 */  bnez       $v0, .L002C26B0
@@ -413,13 +413,13 @@ glabel func_002C1F10
     /* 1C2678 002C24F8 014B812A */   slti      $at, $s4, 0x4B01
     /* 1C267C 002C24FC 1C002010 */  beqz       $at, .L002C2570
     /* 1C2680 002C2500 0C000424 */   addiu     $a0, $zero, 0xC
-    /* 1C2684 002C2504 9C05040C */  jal        func_00101670
+    /* 1C2684 002C2504 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C2688 002C2508 00000000 */   nop
     /* 1C268C 002C250C 2D28C002 */  daddu      $a1, $s6, $zero
     /* 1C2690 002C2510 2D30A002 */  daddu      $a2, $s5, $zero
     /* 1C2694 002C2514 FC6C130C */  jal        LoadIpl__9CIplStoreFiPUci
     /* 1C2698 002C2518 FFB58426 */   addiu     $a0, $s4, -0x4A01
-    /* 1C269C 002C251C B005040C */  jal        func_001016C0
+    /* 1C269C 002C251C B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C26A0 002C2520 FF005530 */   andi      $s5, $v0, 0xFF
     /* 1C26A4 002C2524 FF00A232 */  andi       $v0, $s5, 0xFF
     /* 1C26A8 002C2528 61004014 */  bnez       $v0, .L002C26B0
@@ -446,14 +446,14 @@ glabel func_002C1F10
     /* 1C26F8 002C2578 414B812A */   slti      $at, $s4, 0x4B41
     /* 1C26FC 002C257C 0C002010 */  beqz       $at, .L002C25B0
     /* 1C2700 002C2580 0C000424 */   addiu     $a0, $zero, 0xC
-    /* 1C2704 002C2584 9C05040C */  jal        func_00101670
+    /* 1C2704 002C2584 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C2708 002C2588 00000000 */   nop
     /* 1C270C 002C258C 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 1C2710 002C2590 FFB48626 */  addiu      $a2, $s4, -0x4B01
     /* 1C2714 002C2594 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* 1C2718 002C2598 E094070C */  jal        LoadPathFindData__9CPathFindFP8RwStreami
     /* 1C271C 002C259C 2D282002 */   daddu     $a1, $s1, $zero
-    /* 1C2720 002C25A0 B005040C */  jal        func_001016C0
+    /* 1C2720 002C25A0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C2724 002C25A4 00000000 */   nop
     /* 1C2728 002C25A8 41000010 */  b          .L002C26B0
     /* 1C272C 002C25AC 00000000 */   nop
@@ -483,7 +483,7 @@ glabel func_002C1F10
     /* 1C2788 002C2608 AF000010 */  b          .L002C28C8
     /* 1C278C 002C260C 2D100000 */   daddu     $v0, $zero, $zero
   .L002C2610:
-    /* 1C2790 002C2610 9C05040C */  jal        func_00101670
+    /* 1C2790 002C2610 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C2794 002C2614 0D000424 */   addiu     $a0, $zero, 0xD
     /* 1C2798 002C2618 2D202002 */  daddu      $a0, $s1, $zero
     /* 1C279C 002C261C 01000524 */  addiu      $a1, $zero, 0x1
@@ -491,7 +491,7 @@ glabel func_002C1F10
     /* 1C27A4 002C2624 2D300000 */   daddu     $a2, $zero, $zero
     /* 1C27A8 002C2628 B421040C */  jal        CreateAnimAssocGroups__12CAnimManagerFv
     /* 1C27AC 002C262C 00000000 */   nop
-    /* 1C27B0 002C2630 B005040C */  jal        func_001016C0
+    /* 1C27B0 002C2630 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C27B4 002C2634 00000000 */   nop
     /* 1C27B8 002C2638 1D000010 */  b          .L002C26B0
     /* 1C27BC 002C263C 00000000 */   nop
@@ -501,13 +501,13 @@ glabel func_002C1F10
     /* 1C27C8 002C2648 D04D812A */   slti      $at, $s4, 0x4DD0
     /* 1C27CC 002C264C 0C002010 */  beqz       $at, .L002C2680
     /* 1C27D0 002C2650 0D000424 */   addiu     $a0, $zero, 0xD
-    /* 1C27D4 002C2654 9C05040C */  jal        func_00101670
+    /* 1C27D4 002C2654 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C27D8 002C2658 00000000 */   nop
     /* 1C27DC 002C265C 2D30A002 */  daddu      $a2, $s5, $zero
     /* 1C27E0 002C2660 0BB48526 */  addiu      $a1, $s4, -0x4BF5
     /* 1C27E4 002C2664 30C7070C */  jal        func_001F1CC0
     /* 1C27E8 002C2668 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1C27EC 002C266C B005040C */  jal        func_001016C0
+    /* 1C27EC 002C266C B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C27F0 002C2670 00000000 */   nop
     /* 1C27F4 002C2674 0E000010 */  b          .L002C26B0
     /* 1C27F8 002C2678 00000000 */   nop
@@ -516,14 +516,14 @@ glabel func_002C1F10
     /* 1C2800 002C2680 D04D822A */  slti       $v0, $s4, 0x4DD0
     /* 1C2804 002C2684 0A004014 */  bnez       $v0, .L002C26B0
     /* 1C2808 002C2688 0E000424 */   addiu     $a0, $zero, 0xE
-    /* 1C280C 002C268C 9C05040C */  jal        func_00101670
+    /* 1C280C 002C268C 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1C2810 002C2690 00000000 */   nop
     /* 1C2814 002C2694 6F00043C */  lui        $a0, %hi(StreamedScripts__11CTheScripts)
     /* 1C2818 002C2698 30B28626 */  addiu      $a2, $s4, -0x4DD0
     /* 1C281C 002C269C A0598424 */  addiu      $a0, $a0, %lo(StreamedScripts__11CTheScripts)
     /* 1C2820 002C26A0 0C05140C */  jal        func_00501430
     /* 1C2824 002C26A4 2D282002 */   daddu     $a1, $s1, $zero
-    /* 1C2828 002C26A8 B005040C */  jal        func_001016C0
+    /* 1C2828 002C26A8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C282C 002C26AC 00000000 */   nop
   .L002C26B0:
     /* 1C2830 002C26B0 2D202002 */  daddu      $a0, $s1, $zero

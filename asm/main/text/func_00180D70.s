@@ -10,7 +10,7 @@
 nonmatching func_00180D70, 0x8
 
 glabel func_00180D70
-    /* 80EF0 00180D70 200F0608 */  j          func_00183C80
+    /* 80EF0 00180D70 200F0608 */  j          CalculateWavesOnlyForCoordinate__11CWaterLevelFiiffPf
     /* 80EF4 00180D74 00000000 */   nop
 endlabel func_00180D70
     /* 80EF8 00180D78 00000000 */  nop

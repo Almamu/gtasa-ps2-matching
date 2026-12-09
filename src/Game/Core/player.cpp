@@ -871,18 +871,13 @@ CPlayerPedData::CPlayerPedData()
     m_bLastHSMissileLOS = true;
 }
 
+// the PS2's leaves the pointers as they are (0x265CC0)
 CPlayerPedData::~CPlayerPedData()
 {
     if (m_Wanted)
-    {
         delete m_Wanted;
-        m_Wanted = NULL;
-    }
     if (m_pClothes)
-    {
         delete m_pClothes;
-        m_pClothes = NULL;
-    }
 }
 
 void CPlayerPedData::SetInitialState()

@@ -247,6 +247,8 @@ void CAnimBlendAssocGroup::DestroyAssociations()
     }
 }
 
+// the PS2 inlines the lookups into the copies, which test for a found one (0x10B7C0, 0x10B880)
+#pragma auto_inline on
 CAnimBlendStaticAssociation *CAnimBlendAssocGroup::GetAnimation(const char *pName)
 {
     uint32 hashKey = CKeyGen::GetUppercaseKey(pName);
@@ -271,23 +273,26 @@ CAnimBlendAssociation *CAnimBlendAssocGroup::CopyAnimation(const char *pName)
 {
     CAnimBlendStaticAssociation *pAssoc = GetAnimation(pName);
 
-    if (pAssoc == NULL)
-        return NULL;
-
-    CAnimManager::UncompressAnimation(pAssoc->GetAnimHierarchy());
-    return new CAnimBlendAssociation(*pAssoc);
+    if (pAssoc)
+    {
+        CAnimManager::UncompressAnimation(pAssoc->GetAnimHierarchy());
+        return new CAnimBlendAssociation(*pAssoc);
+    }
+    return NULL;
 }
 
 CAnimBlendAssociation *CAnimBlendAssocGroup::CopyAnimation(uint32 id)
 {
     CAnimBlendStaticAssociation *pAssoc = GetAnimation(id);
 
-    if (pAssoc == NULL)
-        return NULL;
-
-    CAnimManager::UncompressAnimation(pAssoc->GetAnimHierarchy());
-    return new CAnimBlendAssociation(*pAssoc);
+    if (pAssoc)
+    {
+        CAnimManager::UncompressAnimation(pAssoc->GetAnimHierarchy());
+        return new CAnimBlendAssociation(*pAssoc);
+    }
+    return NULL;
 }
+#pragma auto_inline reset
 
 uint32 CAnimBlendAssocGroup::GetAnimationId(const char *pName)
 {

@@ -16,9 +16,9 @@ glabel func_00894BA0
     /* 722C 00894BAC 0000B07F */   sq        $s0, 0x0($sp)
     /* 7230 00894BB0 4453220C */  jal        func_00894D10
     /* 7234 00894BB4 00000000 */   nop
-    /* 7238 00894BB8 C83E0A0C */  jal        func_0028FB20
+    /* 7238 00894BB8 C83E0A0C */  jal        LoadEnvironmentMaps__17CVehicleModelInfoFv
     /* 723C 00894BBC 00000000 */   nop
-    /* 7240 00894BC0 9C05040C */  jal        func_00101670
+    /* 7240 00894BC0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 7244 00894BC4 0F000424 */   addiu     $a0, $zero, 0xF
     /* 7248 00894BC8 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 724C 00894BCC C8F88427 */   addiu     $a0, $gp, %gp_rel(D_0066AAB8)
@@ -87,7 +87,7 @@ glabel func_00894BA0
     /* 7338 00894CB8 2800A68F */  lw         $a2, 0x28($sp)
     /* 733C 00894CBC F2A50D0C */  jal        func_003697C8
     /* 7340 00894CC0 2C00A58F */   lw        $a1, 0x2C($sp)
-    /* 7344 00894CC4 B005040C */  jal        func_001016C0
+    /* 7344 00894CC4 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 7348 00894CC8 00000000 */   nop
     /* 734C 00894CCC C005040C */  jal        __nw__FUi
     /* 7350 00894CD0 14000424 */   addiu     $a0, $zero, 0x14

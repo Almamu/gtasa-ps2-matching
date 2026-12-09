@@ -1131,7 +1131,7 @@ glabel func_00201AC0
     /* 102C8C 00202B0C 2D202002 */  daddu      $a0, $s1, $zero
     /* 102C90 00202B10 06A30046 */  mov.s      $f12, $f20
     /* 102C94 00202B14 E001A527 */  addiu      $a1, $sp, 0x1E0
-    /* 102C98 00202B18 60B2080C */  jal        func_0022C980
+    /* 102C98 00202B18 60B2080C */  jal        Process_SpecialFixedForSyphon__4CCamFRC7CVectorfff
     /* 102C9C 00202B1C 86AB0046 */   mov.s     $f14, $f21
     /* 102CA0 00202B20 6F000010 */  b          .L00202CE0
     /* 102CA4 00202B24 00000000 */   nop

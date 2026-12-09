@@ -22,11 +22,11 @@ glabel func_0088E1C0
     /* 864 0088E1E4 01000424 */   addiu     $a0, $zero, 0x1
     /* 868 0088E1E8 D46B0D0C */  jal        func_0035AF50
     /* 86C 0088E1EC 01000424 */   addiu     $a0, $zero, 0x1
-    /* 870 0088E1F0 9C05040C */  jal        func_00101670
+    /* 870 0088E1F0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 874 0088E1F4 1E000424 */   addiu     $a0, $zero, 0x1E
     /* 878 0088E1F8 343B220C */  jal        func_0088ECD0
     /* 87C 0088E1FC 00000000 */   nop
-    /* 880 0088E200 B005040C */  jal        func_001016C0
+    /* 880 0088E200 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 884 0088E204 00000000 */   nop
     /* 888 0088E208 80020424 */  addiu      $a0, $zero, 0x280
     /* 88C 0088E20C C0010524 */  addiu      $a1, $zero, 0x1C0
@@ -92,13 +92,13 @@ glabel func_0088E1C0
     /* 974 0088E2F4 0812848F */   lw        $a0, 0x1208($gp) /* Failed to symbolize address 0x0066C3F8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 978 0088E2F8 2041040C */  jal        func_00110480
     /* 97C 0088E2FC 00000000 */   nop
-    /* 980 0088E300 9C05040C */  jal        func_00101670
+    /* 980 0088E300 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 984 0088E304 0F000424 */   addiu     $a0, $zero, 0xF
     /* 988 0088E308 283C220C */  jal        func_0088F0A0
     /* 98C 0088E30C 00000000 */   nop
     /* 990 0088E310 D83C220C */  jal        func_0088F360
     /* 994 0088E314 00000000 */   nop
-    /* 998 0088E318 B005040C */  jal        func_001016C0
+    /* 998 0088E318 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 99C 0088E31C 00000000 */   nop
     /* 9A0 0088E320 C846140C */  jal        func_00511B20
     /* 9A4 0088E324 00000000 */   nop

@@ -5719,8 +5719,10 @@ int32 CAutomobile::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoint
             for (int32 i = 0; i < MAX_WHEELS; i++)
             {
                 float oldRatio = 1.0f - m_fSuspensionLength[i] / m_fLineLength[i];
-                oldRatio = oldRatio + (1.0f - oldRatio) * m_aRatioHistory[i];
-                oldRatio = MIN(aOldWheelRatios[i], oldRatio);
+                // the PS2's product is history first and the MIN an if (0x154EA4: mul.s $f1, $f1, $f2, no else)
+                oldRatio = oldRatio + m_aRatioHistory[i] * (1.0f - oldRatio);
+                if (aOldWheelRatios[i] < oldRatio)
+                    oldRatio = aOldWheelRatios[i];
 
                 if ((oldRatio - m_aWheelRatios[i]) * m_fLineLength[i] > TEST_CAR_LINE_COL_MIN_CHANGE &&
                     Damage.GetWheelStatus(i) == DT_WHEEL_INTACT &&
@@ -5735,8 +5737,7 @@ int32 CAutomobile::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoint
                     fChange *= CMaths::Abs(DotProduct(aColPoints[nNoOfCollisions].GetNormal(), GetMatrix().GetUp())) *
                                MIN(0.3f, CMaths::Abs(DotProduct(m_vecMoveSpeed, GetMatrix().GetForward()))) /
                                0.3f;
-                    aColPoints[nNoOfCollisions].SetDepth(1.0f *
-                                                         pHandling->fSuspensionHighSpdComDamp * fChange);
+                    aColPoints[nNoOfCollisions].SetDepth(fChange * pHandling->fSuspensionHighSpdComDamp);
 
                     if (i == FRONT_LEFT_WHEEL)
                         aColPoints[nNoOfCollisions].SetPieceTypeA(COLPOINT_PIECETYPE_FRONTLEFTWHEEL);
@@ -7606,11 +7607,12 @@ void CAutomobile::PlaceOnRoadProperly()
     // front wheels
     VecAlongLength = GetMatrix().GetForward();
 
-    RearPoint.x = GetPosition().x - CarLengthRear * VecAlongLength.x;
-    RearPoint.y = GetPosition().y - CarLengthRear * VecAlongLength.y;
+    // the PS2 multiplies the vector by the lengths (0x15AA78: mul.s $f0, $f0, $f20)
+    RearPoint.x = GetPosition().x - VecAlongLength.x * CarLengthRear;
+    RearPoint.y = GetPosition().y - VecAlongLength.y * CarLengthRear;
 
-    FrontPoint.x = GetPosition().x + CarLengthFront * VecAlongLength.x;
-    FrontPoint.y = GetPosition().y + CarLengthFront * VecAlongLength.y;
+    FrontPoint.x = GetPosition().x + VecAlongLength.x * CarLengthFront;
+    FrontPoint.y = GetPosition().y + VecAlongLength.y * CarLengthFront;
 
     FrontPoint.z = GetPosition().z;
 
@@ -7720,7 +7722,7 @@ void CAutomobile::PlaceOnRoadProperly()
     GetMatrix().GetUp().y = Up.y;
     GetMatrix().GetUp().z = Up.z;
 
-    ResultCoors = (FrontPoint * CarLengthRear + RearPoint * CarLengthFront) / (CarLengthFront + CarLengthRear);
+    ResultCoors = (FrontPoint * CarLengthRear + RearPoint * CarLengthFront) / (CarLengthRear + CarLengthFront);
     SetPosition(ResultCoors);
 
     if (GetVehicleType() == VEHICLE_TYPE_PLANE)

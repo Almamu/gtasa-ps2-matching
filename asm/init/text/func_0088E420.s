@@ -34,12 +34,12 @@ glabel func_0088E420
     /* AF4 0088E474 601BA524 */  addiu      $a1, $a1, %lo(D_008A1B60)
     /* AF8 0088E478 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* AFC 0088E47C 2D300000 */   daddu     $a2, $zero, $zero
-    /* B00 0088E480 9C05040C */  jal        func_00101670
+    /* B00 0088E480 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* B04 0088E484 1F000424 */   addiu     $a0, $zero, 0x1F
     /* B08 0088E488 8900043C */  lui        $a0, %hi(AudioEngine)
     /* B0C 0088E48C B080220C */  jal        func_008A02C0
     /* B10 0088E490 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
-    /* B14 0088E494 B005040C */  jal        func_001016C0
+    /* B14 0088E494 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* B18 0088E498 00000000 */   nop
     /* B1C 0088E49C 8A00043C */  lui        $a0, %hi(D_008A1B80)
     /* B20 0088E4A0 8A00053C */  lui        $a1, %hi(D_008A1B98)
@@ -47,12 +47,12 @@ glabel func_0088E420
     /* B28 0088E4A8 981BA524 */  addiu      $a1, $a1, %lo(D_008A1B98)
     /* B2C 0088E4AC B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* B30 0088E4B0 2D300000 */   daddu     $a2, $zero, $zero
-    /* B34 0088E4B4 9C05040C */  jal        func_00101670
+    /* B34 0088E4B4 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* B38 0088E4B8 17000424 */   addiu     $a0, $zero, 0x17
     /* B3C 0088E4BC 8400043C */  lui        $a0, %hi(g_fx)
     /* B40 0088E4C0 7C13120C */  jal        Init__4Fx_cFv
     /* B44 0088E4C4 60078424 */   addiu     $a0, $a0, %lo(g_fx)
-    /* B48 0088E4C8 B005040C */  jal        func_001016C0
+    /* B48 0088E4C8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* B4C 0088E4CC 00000000 */   nop
     /* B50 0088E4D0 8A00043C */  lui        $a0, %hi(D_008A1BB0)
     /* B54 0088E4D4 8A00053C */  lui        $a1, %hi(D_008A1BD0)
@@ -60,12 +60,12 @@ glabel func_0088E420
     /* B5C 0088E4DC D01BA524 */  addiu      $a1, $a1, %lo(D_008A1BD0)
     /* B60 0088E4E0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* B64 0088E4E4 2D300000 */   daddu     $a2, $zero, $zero
-    /* B68 0088E4E8 9C05040C */  jal        func_00101670
+    /* B68 0088E4E8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* B6C 0088E4EC 19000424 */   addiu     $a0, $zero, 0x19
     /* B70 0088E4F0 8500043C */  lui        $a0, %hi(g_breakMan)
     /* B74 0088E4F4 E88A120C */  jal        Init__14BreakManager_cFv
     /* B78 0088E4F8 60CC8424 */   addiu     $a0, $a0, %lo(g_breakMan)
-    /* B7C 0088E4FC B005040C */  jal        func_001016C0
+    /* B7C 0088E4FC B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* B80 0088E500 00000000 */   nop
     /* B84 0088E504 8600043C */  lui        $a0, %hi(g_boneNodeMan)
     /* B88 0088E508 64E6130C */  jal        Init__17BoneNodeManager_cFv

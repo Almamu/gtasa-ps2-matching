@@ -106,20 +106,22 @@ int32 CStats::m_LastWeaponTypeFired = 0;
 // used once with no meaning beyond it. Android's Stats.cpp has 106 of their 106 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
 
+// The PS2's clears the two flags first, counts unsigned, passes the health as an int and clears the mission name
+// a byte at a time (0x2D2930)
 void CStats::Init()
 {
-    Int32 i;
-
-    for (i = 0; i < MAX_FLOAT_STATS; i++)
-        StatTypesFloat[i] = 0.0f;
+    UInt32 i;
 
     m_byteB794D4 = false;
     CTimer::m_snTimeInMilliseconds = 0;
 
+    for (i = 0; i < MAX_FLOAT_STATS; i++)
+        StatTypesFloat[i] = 0.0f;
+
     for (i = 0; i < MAX_INT_STATS; i++)
         StatTypesInt[i] = 0;
 
-    SetStatValue(MAX_HEALTH, 569.0f);
+    SetStatValue(MAX_HEALTH, 569);
     SetStatValue(STAMINA, 100.0f);
 
     for (i = 0; i < PEDTYPE_LAST_PEDTYPE; i++)
@@ -128,7 +130,8 @@ void CStats::Init()
     for (i = 0; i < NUM_STAT_MISSIONS; i++)
         TimesMissionAttempted[i] = 0;
 
-    memset(LastMissionPassedName, 0, sizeof(LastMissionPassedName));
+    for (i = 0; i < sizeof(LastMissionPassedName); i++)
+        LastMissionPassedName[i] = 0;
 
     PopulateFavoriteRadioStationList();
 
@@ -533,7 +536,8 @@ Int32 CStats::FindCriminalRatingNumber()
     if (GetStatValue(ROUNDS_FIRED) > 100)
         CriminalRating += GetStatValue(BULLETS_HIT) / GetStatValue(ROUNDS_FIRED) * 500.0f;
 
-    if (GetStatValue(TOTAL_PROGRESS) != 0)
+    // a float tested for itself: the PS2 compares it against zero, not zero against it (0x2D3E94: c.eq.s $f3, $f0)
+    if (GetStatValue(TOTAL_PROGRESS))
         CriminalRating += GetStatValue(PROGRESS_MADE) / GetStatValue(TOTAL_PROGRESS) * 1000.0f;
 
     return CriminalRating;

@@ -771,7 +771,7 @@ glabel func_003F4E40
     /* 2F5A94 003F5914 C0000224 */  addiu      $v0, $zero, 0xC0
     /* 2F5A98 003F5918 5800A210 */  beq        $a1, $v0, .L003F5A7C
     /* 2F5A9C 003F591C 00000000 */   nop
-    /* 2F5AA0 003F5920 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
+    /* 2F5AA0 003F5920 DC1E040C */  jal        GetAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 2F5AA4 003F5924 2800848E */   lw        $a0, 0x28($s4)
     /* 2F5AA8 003F5928 06004294 */  lhu        $v0, 0x6($v0)
     /* 2F5AAC 003F592C 00044230 */  andi       $v0, $v0, 0x400

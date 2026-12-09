@@ -940,8 +940,8 @@ glabel func_002D3F40
   .L002D4C48:
     /* 1D4DC8 002D4C48 2D280000 */  daddu      $a1, $zero, $zero
     /* 1D4DCC 002D4C4C 07000424 */  addiu      $a0, $zero, 0x7
-    /* 1D4DD0 002D4C50 8000033C */  lui        $v1, %hi(D_00802820)
-    /* 1D4DD4 002D4C54 20286324 */  addiu      $v1, $v1, %lo(D_00802820)
+    /* 1D4DD0 002D4C50 8000033C */  lui        $v1, %hi(PedsKilledOfThisType__6CStats)
+    /* 1D4DD4 002D4C54 20286324 */  addiu      $v1, $v1, %lo(PedsKilledOfThisType__6CStats)
     /* 1D4DD8 002D4C58 80100400 */  sll        $v0, $a0, 2
   .L002D4C5C:
     /* 1D4DDC 002D4C5C 21106200 */  addu       $v0, $v1, $v0

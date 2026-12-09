@@ -430,8 +430,7 @@ void CVisibilityPlugins::RenderAtomicWithAlpha(RpAtomic *pAtomic, int32 alpha)
     {
         RwRGBA *pColor = (RwRGBA *)RpMaterialGetColor(RpGeometryGetMaterial(pGeometry, i));
         materialAlphas[i] = pColor->alpha;
-        if (pColor->alpha > alpha)
-            pColor->alpha = alpha;
+        pColor->alpha = alpha;  // whatever the material's on the PS2 (0x290D74)
     }
 
     AtomicDefaultRenderCallBack(pAtomic);
@@ -504,10 +503,9 @@ void CVisibilityPlugins::RenderFadingClump(CBaseModelInfo *pModelInfo, RpClump *
 
 RpAtomic *CVisibilityPlugins::RenderVehicleReallyLowDetailCB(RpAtomic *pAtomic)
 {
+    // no pipe flag set on the PS2 (0x290E50)
     if (gVehicleDistanceFromCamera >= ms_vehicleLod0Dist)
     {
-        SetAtomicFlag(pAtomic, VEHICLE_ATOMIC_PIPE_NO_EXTRA_PASSES_LOD);
-
         uint32 alpha = GetClumpAlpha(RpAtomicGetClump(pAtomic));
 
         if (alpha == 255)
@@ -805,10 +803,9 @@ RpAtomic *CVisibilityPlugins::RenderVehicleHiDetailAlphaCB_BigVehicle(RpAtomic *
 
 RpAtomic *CVisibilityPlugins::RenderVehicleLoDetailCB_Boat(RpAtomic *pAtomic)
 {
+    // no pipe flag set on the PS2 (0x291B30)
     if (gVehicleDistanceFromCamera >= ms_vehicleLod0Dist)
     {
-        SetAtomicFlag(pAtomic, VEHICLE_ATOMIC_PIPE_NO_EXTRA_PASSES_LOD);
-
         RpClump *pClump = RpAtomicGetClump(pAtomic);
         uint32 alpha = GetClumpAlpha(pClump);
 
@@ -932,13 +929,14 @@ void CVisibilityPlugins::SetRenderWareCamera(RwCamera *pCamera)
     ms_cullCompsDist = SQR(TheCamera.LODDistMultiplier * 20.0f);
     ms_cullBigCompsDist = SQR(TheCamera.LODDistMultiplier * 50.0f);
 
-    ms_vehicleLod0RenderMultiPassDist = 2.0f * SQR(TheCamera.GenerationDistMultiplier * 45.0f);
-    ms_vehicleLod0Dist = 2.0f * SQR(TheCamera.GenerationDistMultiplier * 70.0f);
-    ms_vehicleLod1Dist = 2.0f * SQR(TheCamera.GenerationDistMultiplier * 150.0f);
-    ms_bigVehicleLod0Dist = 2.0f * SQR(TheCamera.GenerationDistMultiplier * 150.0f);
+    // no doubling on the PS2 (0x291E70)
+    ms_vehicleLod0RenderMultiPassDist = SQR(TheCamera.GenerationDistMultiplier * 45.0f);
+    ms_vehicleLod0Dist = SQR(TheCamera.GenerationDistMultiplier * 70.0f);
+    ms_vehicleLod1Dist = SQR(TheCamera.GenerationDistMultiplier * 150.0f);
+    ms_bigVehicleLod0Dist = SQR(TheCamera.GenerationDistMultiplier * 150.0f);
 
-    ms_pedLodDist = 2.0f * SQR(TheCamera.LODDistMultiplier * 60.0f);
-    ms_pedFadeDist = 2.0f * SQR(TheCamera.LODDistMultiplier * 70.0f);
+    ms_pedLodDist = SQR(TheCamera.LODDistMultiplier * 60.0f);
+    ms_pedFadeDist = SQR(TheCamera.LODDistMultiplier * 70.0f);
 }
 
 RwBool CVisibilityPlugins::IsAtomicVisible(RpAtomic *pAtomic)

@@ -157,20 +157,20 @@ glabel func_0088DDD0
     /* 678 0088DFF8 4CEF8427 */   addiu     $a0, $gp, %gp_rel(D_0066A13C)
     /* 67C 0088DFFC 00000000 */  nop
   .L0088E000:
-    /* 680 0088E000 9C05040C */  jal        func_00101670
+    /* 680 0088E000 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 684 0088E004 15000424 */   addiu     $a0, $zero, 0x15
     /* 688 0088E008 806D0E0C */  jal        func_0039B600
     /* 68C 0088E00C 2D200000 */   daddu     $a0, $zero, $zero
     /* 690 0088E010 07004010 */  beqz       $v0, .L0088E030
     /* 694 0088E014 00000000 */   nop
-    /* 698 0088E018 B005040C */  jal        func_001016C0
+    /* 698 0088E018 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 69C 0088E01C 00000000 */   nop
     /* 6A0 0088E020 7038220C */  jal        func_0088E1C0
     /* 6A4 0088E024 00000000 */   nop
     /* 6A8 0088E028 03000010 */  b          .L0088E038
     /* 6AC 0088E02C 00000000 */   nop
   .L0088E030:
-    /* 6B0 0088E030 B005040C */  jal        func_001016C0
+    /* 6B0 0088E030 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 6B4 0088E034 00000000 */   nop
   .L0088E038:
     /* 6B8 0088E038 9A77140C */  jal        sceCdReadClock

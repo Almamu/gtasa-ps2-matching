@@ -22,21 +22,21 @@ glabel func_00897B40
     /* A1E4 00897B64 7C030524 */  addiu      $a1, $zero, 0x37C
     /* A1E8 00897B68 AC3A220C */  jal        func_0088EAB0
     /* A1EC 00897B6C B0238424 */   addiu     $a0, $a0, %lo(StatTypesInt__6CStats)
-    /* A1F0 00897B70 8000043C */  lui        $a0, %hi(D_00802820)
+    /* A1F0 00897B70 8000043C */  lui        $a0, %hi(PedsKilledOfThisType__6CStats)
     /* A1F4 00897B74 80000524 */  addiu      $a1, $zero, 0x80
     /* A1F8 00897B78 AC3A220C */  jal        func_0088EAB0
-    /* A1FC 00897B7C 20288424 */   addiu     $a0, $a0, %lo(D_00802820)
-    /* A200 00897B80 000E8427 */  addiu      $a0, $gp, %gp_rel(D_0066BFF0)
+    /* A1FC 00897B7C 20288424 */   addiu     $a0, $a0, %lo(PedsKilledOfThisType__6CStats)
+    /* A200 00897B80 000E8427 */  addiu      $a0, $gp, %gp_rel(LastMissionPassedName__6CStats)
     /* A204 00897B84 AC3A220C */  jal        func_0088EAB0
     /* A208 00897B88 08000524 */   addiu     $a1, $zero, 0x8
     /* A20C 00897B8C 8000043C */  lui        $a0, %hi(FavoriteRadioStationList__6CStats)
     /* A210 00897B90 34000524 */  addiu      $a1, $zero, 0x34
     /* A214 00897B94 AC3A220C */  jal        func_0088EAB0
     /* A218 00897B98 A0288424 */   addiu     $a0, $a0, %lo(FavoriteRadioStationList__6CStats)
-    /* A21C 00897B9C 8000043C */  lui        $a0, %hi(D_008028E0)
+    /* A21C 00897B9C 8000043C */  lui        $a0, %hi(TimesMissionAttempted__6CStats)
     /* A220 00897BA0 90010524 */  addiu      $a1, $zero, 0x190
     /* A224 00897BA4 AC3A220C */  jal        func_0088EAB0
-    /* A228 00897BA8 E0288424 */   addiu     $a0, $a0, %lo(D_008028E0)
+    /* A228 00897BA8 E0288424 */   addiu     $a0, $a0, %lo(TimesMissionAttempted__6CStats)
     /* A22C 00897BAC 8000103C */  lui        $s0, %hi(StatMessage__6CStats)
     /* A230 00897BB0 2D880000 */  daddu      $s1, $zero, $zero
     /* A234 00897BB4 702A1026 */  addiu      $s0, $s0, %lo(StatMessage__6CStats)

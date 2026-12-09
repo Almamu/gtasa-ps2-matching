@@ -8,6 +8,7 @@
 #include "../Renderer/clouds.h"
 #include "../RwStuff/PipelinePlugin.h"
 #include "../RwStuff/TxdStore.h"
+#include "../RwStuff/handy.h"
 // FAKEMATCH (#4966): fxManager.h is read here only for its IL: the unit's functions then come after the precompiled
 // CCustomCarEnvMapPipeline::SetEnvMapLightingMult and GetEnvMapLightingMult (5d5aa0, 5d5ab0), as the original's do
 #include "../Effects/fxManager.h"
@@ -52,8 +53,18 @@ void DoRWRenderHorizon()
     CClouds::RenderHorizon();
 }
 
+// The PS2's sets each material's pipe and the textures' filtering up before the atomic's pipe (0x50E940-0x50EA30),
+// and its atomic callback has the setup inlined (0x50E9A0)
+static RpMaterial *customCarPipelineSetupMaterialCB(RpMaterial *pMaterial, void *data)
+{
+    return CCarFXRenderer::CustomCarPipeMaterialSetup(pMaterial, data);
+}
+
+#pragma auto_inline on
 RpAtomic *CCarFXRenderer::CustomCarPipeAtomicSetup(RpAtomic *pAtomic)
 {
+    RpGeometryForAllMaterials(RpAtomicGetGeometry(pAtomic), customCarPipelineSetupMaterialCB, NULL);
+    SetFilterModeOnAtomicsTextures(pAtomic, rwFILTERLINEAR);
     return CCustomCarEnvMapPipeline::CustomPipeAtomicSetup(pAtomic);
 }
 
@@ -61,12 +72,19 @@ static RpAtomic *customCarPipelineSetupAtomicCB(RpAtomic *pAtomic, void *data)
 {
     return CCarFXRenderer::CustomCarPipeAtomicSetup(pAtomic);
 }
+#pragma auto_inline reset
 
 RpClump *CCarFXRenderer::CustomCarPipeClumpSetup(RpClump *pClump)
 {
     RpClumpForAllAtomics(pClump, customCarPipelineSetupAtomicCB, NULL);
 
     return pClump;
+}
+
+// real name unknown: the PS2's material setup, after the clump's (0x50EA30)
+RpMaterial *CCarFXRenderer::CustomCarPipeMaterialSetup(RpMaterial *pMaterial, void *data)
+{
+    return CCustomCarEnvMapPipeline::CustomPipeMaterialSetup(pMaterial, data);
 }
 
 RpAtomic *CCarFXRenderer::SetCustomFXAtomicRenderPipelinesVMICB(RpAtomic *pAtomic, void *pData)

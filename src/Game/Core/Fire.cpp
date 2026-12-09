@@ -531,7 +531,8 @@ int32 CFireManager::GetNumFiresInRange(CVector *pos, float range)
 
     for (int32 i = 0; i < MAX_NUM_FIRES; i++)
     {
-        if (m_Fires[i].m_bActive && !m_Fires[i].m_bCreatedByScript)
+        // tested against 1 on the PS2 (0x29F624: bne $v1, $a2 with $a2 = 1)
+        if (m_Fires[i].m_bActive == TRUE && !m_Fires[i].m_bCreatedByScript)
         {
             CVector2D vecNewFire = CVector2D::ConvertTo2D(m_Fires[i].m_vLocation) - CVector2D::ConvertTo2D(*pos);
 

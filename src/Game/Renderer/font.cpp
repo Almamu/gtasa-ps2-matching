@@ -136,12 +136,13 @@ char *GxtCharMakeUpperCase(char *Dest, const char *Src)
     return Dest;
 }
 
+// the PS2 tests against the NUL and adds the difference (0x2A5600: addiu $v1, $v1, 0xE0)
 void MakeUpperCase(char *pString)
 {
-    while (*pString)
+    while (*pString != '\0')
     {
         if (*pString >= 'a' && *pString <= 'z')
-            *pString -= 'a' - 'A';
+            *pString += 'A' - 'a';
         pString++;
     }
 }
@@ -1105,14 +1106,17 @@ char *CFont::ParseToken(char *pCharacters, CRGBA &color, bool8 shadow, char *lat
     case 'n':
         NewLine = true;
         break;
+    case 'z':  // an empty case on the PS2: its jump table runs to 'z' (0x2A8038: sltiu $at, $v0, 0x3F)
+        break;
     }
 
     while (*pCharacters != '~')
         pCharacters++;
 
     if (*pCharacters == '\0')
-        return pCharacters + 2;
-    return pCharacters + 1;
+        pCharacters++;
+    pCharacters++;
+    return pCharacters;
 }
 
 void CFont::FilterOutTokensFromString(char *String)

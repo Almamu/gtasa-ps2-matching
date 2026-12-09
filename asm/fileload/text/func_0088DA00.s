@@ -51,7 +51,7 @@ glabel func_0088DA00
     /* 110 0088DA90 0A000624 */   addiu     $a2, $zero, 0xA
     /* 114 0088DA94 24004014 */  bnez       $v0, .L0088DB28
     /* 118 0088DA98 0F000424 */   addiu     $a0, $zero, 0xF
-    /* 11C 0088DA9C 9C05040C */  jal        func_00101670
+    /* 11C 0088DA9C 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 120 0088DAA0 00000000 */   nop
     /* 124 0088DAA4 0B004526 */  addiu      $a1, $s2, 0xB
     /* 128 0088DAA8 E845150C */  jal        strcpy
@@ -82,7 +82,7 @@ glabel func_0088DA00
     /* 188 0088DB08 2D284002 */   daddu     $a1, $s2, $zero
     /* 18C 0088DB0C 16190D0C */  jal        RwTexDictionaryDestroy
     /* 190 0088DB10 2D204002 */   daddu     $a0, $s2, $zero
-    /* 194 0088DB14 B005040C */  jal        func_001016C0
+    /* 194 0088DB14 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 198 0088DB18 00000000 */   nop
     /* 19C 0088DB1C 2C010010 */  b          .L0088DFD0
     /* 1A0 0088DB20 00000000 */   nop
@@ -271,7 +271,7 @@ glabel func_0088DA00
     /* 44C 0088DDCC 00F7A524 */  addiu      $a1, $a1, %lo(gString)
     /* 450 0088DDD0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 454 0088DDD4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 458 0088DDD8 9C05040C */  jal        func_00101670
+    /* 458 0088DDD8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 45C 0088DDDC 02000424 */   addiu     $a0, $zero, 0x2
     /* 460 0088DDE0 8900043C */  lui        $a0, %hi(D_00896500)
     /* 464 0088DDE4 2D280000 */  daddu      $a1, $zero, $zero
@@ -323,9 +323,9 @@ glabel func_0088DA00
     /* 514 0088DE94 2D300000 */   daddu     $a2, $zero, $zero
     /* 518 0088DE98 E84F220C */  jal        func_00893FA0
     /* 51C 0088DE9C 00000000 */   nop
-    /* 520 0088DEA0 B005040C */  jal        func_001016C0
+    /* 520 0088DEA0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 524 0088DEA4 00000000 */   nop
-    /* 528 0088DEA8 9C05040C */  jal        func_00101670
+    /* 528 0088DEA8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 52C 0088DEAC 10000424 */   addiu     $a0, $zero, 0x10
     /* 530 0088DEB0 8900103C */  lui        $s0, %hi(D_00896598)
     /* 534 0088DEB4 5C000524 */  addiu      $a1, $zero, 0x5C
@@ -350,7 +350,7 @@ glabel func_0088DA00
     /* 57C 0088DEFC 2D300000 */   daddu     $a2, $zero, $zero
     /* 580 0088DF00 F4800E0C */  jal        LoadAllBoundingBoxes__9CColStoreFv
     /* 584 0088DF04 00000000 */   nop
-    /* 588 0088DF08 B005040C */  jal        func_001016C0
+    /* 588 0088DF08 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 58C 0088DF0C 00000000 */   nop
     /* 590 0088DF10 7B00103C */  lui        $s0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 594 0088DF14 2D900000 */  daddu      $s2, $zero, $zero
@@ -373,7 +373,7 @@ glabel func_0088DA00
     /* 5D0 0088DF50 01001064 */  daddiu     $s0, $zero, 0x1
     /* 5D4 0088DF54 00000000 */  nop
   .L0088DF58:
-    /* 5D8 0088DF58 9C05040C */  jal        func_00101670
+    /* 5D8 0088DF58 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 5DC 0088DF5C 02000424 */   addiu     $a0, $zero, 0x2
     /* 5E0 0088DF60 5000A427 */  addiu      $a0, $sp, 0x50
     /* 5E4 0088DF64 1048150C */  jal        strrchr
@@ -395,7 +395,7 @@ glabel func_0088DA00
     /* 620 0088DFA0 2D300000 */   daddu     $a2, $zero, $zero
     /* 624 0088DFA4 6843220C */  jal        func_00890DA0
     /* 628 0088DFA8 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 62C 0088DFAC B005040C */  jal        func_001016C0
+    /* 62C 0088DFAC B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 630 0088DFB0 00000000 */   nop
     /* 634 0088DFB4 06000010 */  b          .L0088DFD0
     /* 638 0088DFB8 00000000 */   nop

@@ -10,7 +10,7 @@
 nonmatching func_00266230, 0x8
 
 glabel func_00266230
-    /* 1663B0 00266230 B0050408 */  j          func_001016C0
+    /* 1663B0 00266230 B0050408 */  j          PopMemId__10CMemoryMgrFv
     /* 1663B4 00266234 00000000 */   nop
 endlabel func_00266230
     /* 1663B8 00266238 00000000 */  nop

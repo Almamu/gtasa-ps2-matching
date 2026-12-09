@@ -161,7 +161,7 @@ glabel func_0018E7F0
     /* 8EB90 0018EA10 2DB04000 */  daddu      $s6, $v0, $zero
     /* 8EB94 0018EA14 2D280002 */  daddu      $a1, $s0, $zero
     /* 8EB98 0018EA18 2D20C002 */  daddu      $a0, $s6, $zero
-    /* 8EB9C 0018EA1C ACCC080C */  jal        func_002332B0
+    /* 8EB9C 0018EA1C ACCC080C */  jal        Seek__8CFileMgrFiii
     /* 8EBA0 0018EA20 2D300000 */   daddu     $a2, $zero, $zero
     /* 8EBA4 0018EA24 2D800000 */  daddu      $s0, $zero, $zero
     /* 8EBA8 0018EA28 B000B127 */  addiu      $s1, $sp, 0xB0

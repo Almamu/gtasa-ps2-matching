@@ -2319,7 +2319,7 @@ glabel func_0030DF30
     /* 210258 003100D8 A001A527 */  addiu      $a1, $sp, 0x1A0
     /* 21025C 003100DC 643B060C */  jal        Get__5CTextFPCc
     /* 210260 003100E0 90F38424 */   addiu     $a0, $a0, %lo(TheText)
-    /* 210264 003100E4 000E8427 */  addiu      $a0, $gp, %gp_rel(D_0066BFF0)
+    /* 210264 003100E4 000E8427 */  addiu      $a0, $gp, %gp_rel(LastMissionPassedName__6CStats)
     /* 210268 003100E8 A001A527 */  addiu      $a1, $sp, 0x1A0
     /* 21026C 003100EC A047150C */  jal        strncpy
     /* 210270 003100F0 08000624 */   addiu     $a2, $zero, 0x8

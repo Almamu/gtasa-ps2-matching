@@ -23,7 +23,7 @@ glabel CreateEffects__7CEntityFv
     /* 12DE78 0022DCF8 2D908000 */  daddu      $s2, $a0, $zero
     /* 12DE7C 0022DCFC 3000B07F */  sq         $s0, 0x30($sp)
     /* 12DE80 0022DD00 07000424 */  addiu      $a0, $zero, 0x7
-    /* 12DE84 0022DD04 9C05040C */  jal        func_00101670
+    /* 12DE84 0022DD04 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 12DE88 0022DD08 2000B4E7 */   swc1      $f20, 0x20($sp)
     /* 12DE8C 0022DD0C 1F004592 */  lbu        $a1, 0x1F($s2)
     /* 12DE90 0022DD10 FEFF0324 */  addiu      $v1, $zero, -0x2
@@ -578,7 +578,7 @@ glabel CreateEffects__7CEntityFv
     /* 12E6B0 0022E530 0BFE4014 */  bnez       $v0, .L0022DD60
     /* 12E6B4 0022E534 00000000 */   nop
   .L0022E538:
-    /* 12E6B8 0022E538 B005040C */  jal        func_001016C0
+    /* 12E6B8 0022E538 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 12E6BC 0022E53C 00000000 */   nop
     /* 12E6C0 0022E540 C000BFDF */  ld         $ra, 0xC0($sp)
     /* 12E6C4 0022E544 2000B4C7 */  lwc1       $f20, 0x20($sp)

@@ -16,7 +16,7 @@ glabel func_0088E340
     /* 9CC 0088E34C 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 9D0 0088E350 E437060C */  jal        func_0018DF90
     /* 9D4 0088E354 2D280000 */   daddu     $a1, $zero, $zero
-    /* 9D8 0088E358 9C05040C */  jal        func_00101670
+    /* 9D8 0088E358 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 9DC 0088E35C 1E000424 */   addiu     $a0, $zero, 0x1E
     /* 9E0 0088E360 7C63220C */  jal        func_00898DF0
     /* 9E4 0088E364 00000000 */   nop
@@ -60,7 +60,7 @@ glabel func_0088E340
     /* A68 0088E3E8 07000010 */  b          .L0088E408
     /* A6C 0088E3EC 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E3F0:
-    /* A70 0088E3F0 B005040C */  jal        func_001016C0
+    /* A70 0088E3F0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* A74 0088E3F4 00000000 */   nop
     /* A78 0088E3F8 2CED090C */  jal        Initialise__6CTimerFv
     /* A7C 0088E3FC 00000000 */   nop

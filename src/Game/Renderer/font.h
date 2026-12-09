@@ -138,14 +138,15 @@ class CRect;
 enum
 {
     FO_PS2_NONE,
-    FO_PS2_DPAD_UP,
-    FO_PS2_DPAD_DOWN,
-    FO_PS2_DPAD_LEFT,
-    FO_PS2_DPAD_RIGHT,
+    // the PS2's order: CFont::ParseToken's ~x~ stores 1, ~o~ 2, ~q~ 3, ~t~ 4, ~u~ 5, ~d~ 6, ~<~ 7, ~>~ 8 (0x2A8510-0x2A8580)
     FO_PS2_CROSS,
     FO_PS2_CIRCLE,
     FO_PS2_SQUARE,
     FO_PS2_TRIANGLE,
+    FO_PS2_DPAD_UP,
+    FO_PS2_DPAD_DOWN,
+    FO_PS2_DPAD_LEFT,
+    FO_PS2_DPAD_RIGHT,
     FO_PS2_L1,
     FO_PS2_L2,
     FO_PS2_L3,

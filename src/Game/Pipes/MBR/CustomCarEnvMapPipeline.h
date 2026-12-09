@@ -83,6 +83,7 @@ typedef class CPool<CustomSpecMapPipeMaterialData, CustomSpecMapPipeMaterialData
 
 class CCustomCarEnvMapPipeline
 {
+    friend class CCarFXRenderer;  // the PS2's CustomCarPipeMaterialSetup calls CustomPipeMaterialSetup
     static RxPipeline *ObjPipeline;
 public:
     static int32 ms_envMapPluginOffset;

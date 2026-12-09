@@ -62,28 +62,34 @@ void CFileMgr::SetDirMyDocuments()
 
 int32 CFileMgr::LoadFile(const char *pFilename, uint8 *pBuffer, int32 bufferSize, const char *pReadString)
 {
-    FILE *fp = fopen(pFilename, pReadString);
+    // through RenderWare's file interface on the PS2 (0x233140)
+    int32 numRead;
+    RwFileFunctions *pFileFuncs;
+    int32 total;
+    void *fp;
+    pFileFuncs = RwOsGetFileInterface();
+    fp = pFileFuncs->rwfopen(pFilename, pReadString);
     if (fp == NULL)
         return -1;
 
-    int32 total = 0;
-    int32 numRead;
+    total = 0;
     do
     {
-        numRead = (int32)fread(&pBuffer[total], 1, FILEMGR_READ_CHUNK_SIZE, fp);
+        numRead = (int32)pFileFuncs->rwfread(&pBuffer[total], 1, FILEMGR_READ_CHUNK_SIZE, fp);
         if (numRead < 0)
             return -1;
         total += numRead;
     } while (numRead == FILEMGR_READ_CHUNK_SIZE);
 
     pBuffer[total] = 0;
-    fclose(fp);
+    pFileFuncs->rwfclose(fp);
     return total;
 }
 
+// The PS2's file functions go through RenderWare's file interface (0x233210-0x2333A0)
 s_native CFileMgr::OpenFile(const char *pFilename, const char *pReadString)
 {
-    return FILE_HANDLE(fopen(pFilename, pReadString));
+    return FILE_HANDLE(RwOsGetFileInterface()->rwfopen(pFilename, pReadString));
 }
 
 s_native CFileMgr::OpenFileForWriting(const char *pFilename)
@@ -98,7 +104,7 @@ s_native CFileMgr::OpenFileForAppending(const char *pFilename)
 
 int32 CFileMgr::Read(s_native id, char *pData, int32 size)
 {
-    return (int32)fread(pData, 1, size, HANDLE_FILE(id));
+    return (int32)RwOsGetFileInterface()->rwfread(pData, 1, size, HANDLE_FILE(id));
 }
 
 int32 CFileMgr::Write(s_native id, char *pData, int32 size)
@@ -108,17 +114,18 @@ int32 CFileMgr::Write(s_native id, char *pData, int32 size)
 
 bool CFileMgr::Seek(s_native id, int32 offset, int32 origin)
 {
-    return fseek(HANDLE_FILE(id), offset, origin);
+    return RwOsGetFileInterface()->rwfseek(HANDLE_FILE(id), offset, origin);
 }
 
 bool CFileMgr::ReadLine(s_native id, char *pLine, int32 maxLen)
 {
-    return fgets(pLine, maxLen, HANDLE_FILE(id));
+    pLine = RwOsGetFileInterface()->rwfgets(pLine, maxLen, HANDLE_FILE(id));  // into pLine on the PS2 (0x233348)
+    return pLine != NULL;
 }
 
 int32 CFileMgr::CloseFile(s_native id)
 {
-    return fclose(HANDLE_FILE(id));
+    return RwOsGetFileInterface()->rwfclose(HANDLE_FILE(id));
 }
 
 int32 CFileMgr::GetTotalSize(s_native id)

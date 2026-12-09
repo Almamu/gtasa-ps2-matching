@@ -205,8 +205,8 @@ glabel RegisterKillByPlayer__7CDarkelFPC4CPed11eWeaponTypebi
     /* 1D1DD4 002D1C54 702822AC */   sw        $v0, %lo(D_00802870)($at)
   .L002D1C58:
     /* 1D1DD8 002D1C58 D805838E */  lw         $v1, 0x5D8($s4)
-    /* 1D1DDC 002D1C5C 8000023C */  lui        $v0, %hi(D_00802820)
-    /* 1D1DE0 002D1C60 20284224 */  addiu      $v0, $v0, %lo(D_00802820)
+    /* 1D1DDC 002D1C5C 8000023C */  lui        $v0, %hi(PedsKilledOfThisType__6CStats)
+    /* 1D1DE0 002D1C60 20284224 */  addiu      $v0, $v0, %lo(PedsKilledOfThisType__6CStats)
     /* 1D1DE4 002D1C64 80180300 */  sll        $v1, $v1, 2
     /* 1D1DE8 002D1C68 21184300 */  addu       $v1, $v0, $v1
     /* 1D1DEC 002D1C6C 0000628C */  lw         $v0, 0x0($v1)

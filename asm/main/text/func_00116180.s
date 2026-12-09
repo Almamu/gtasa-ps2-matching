@@ -560,7 +560,7 @@ glabel func_00116180
     /* 16B14 00116994 30004890 */  lbu        $t0, 0x30($v0)
     /* 16B18 00116998 180053C4 */  lwc1       $f19, 0x18($v0)
     /* 16B1C 0011699C 31004990 */  lbu        $t1, 0x31($v0)
-    /* 16B20 001169A0 A460040C */  jal        func_00118290
+    /* 16B20 001169A0 A460040C */  jal        CastShadowSectorList__8CShadowsFR8CPtrListffffP7CVectorffffsUcUcUcffPP10CPolyBunchPUci
     /* 16B24 001169A4 C6A30046 */   mov.s     $f15, $f20
   .L001169A8:
     /* 16B28 001169A8 01001026 */  addiu      $s0, $s0, 0x1

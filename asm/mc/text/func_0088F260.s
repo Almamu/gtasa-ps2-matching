@@ -20,7 +20,7 @@ glabel func_0088F260
     /* 18FC 0088F27C 000E8293 */  lbu        $v0, 0xE00($gp) /* Failed to symbolize address 0x0066BFF0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1900 0088F280 0B004010 */  beqz       $v0, .L0088F2B0
     /* 1904 0088F284 6A00043C */   lui       $a0, %hi(TheText)
-    /* 1908 0088F288 000E8527 */  addiu      $a1, $gp, %gp_rel(D_0066BFF0)
+    /* 1908 0088F288 000E8527 */  addiu      $a1, $gp, %gp_rel(LastMissionPassedName__6CStats)
     /* 190C 0088F28C 643B060C */  jal        Get__5CTextFPCc
     /* 1910 0088F290 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1914 0088F294 A837060C */  jal        GxtCharToAsciiForSaveLoad__FPc

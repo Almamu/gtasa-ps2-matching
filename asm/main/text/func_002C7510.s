@@ -12,7 +12,7 @@ nonmatching func_002C7510, 0x60
 glabel func_002C7510
     /* 1C7690 002C7510 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1C7694 002C7514 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 1C7698 002C7518 B005040C */  jal        func_001016C0
+    /* 1C7698 002C7518 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1C769C 002C751C 0000B07F */   sq        $s0, 0x0($sp)
     /* 1C76A0 002C7520 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C76A4 002C7524 07000424 */   addiu     $a0, $zero, 0x7

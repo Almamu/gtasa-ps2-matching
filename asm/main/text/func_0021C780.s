@@ -1631,7 +1631,7 @@ glabel func_0021C780
     /* 11E0F8 0021DF78 2D280000 */  daddu      $a1, $zero, $zero
     /* 11E0FC 0021DF7C 187C080C */  jal        CalculateDerivedValues__7CCameraFbb
     /* 11E100 0021DF80 01000624 */   addiu     $a2, $zero, 0x1
-    /* 11E104 0021DF84 304C040C */  jal        func_001130C0
+    /* 11E104 0021DF84 304C040C */  jal        SetFOV__5CDrawFf
     /* 11E108 0021DF88 8C03ACC7 */   lwc1      $f12, 0x38C($sp)
     /* 11E10C 0021DF8C 2D202002 */  daddu      $a0, $s1, $zero
     /* 11E110 0021DF90 4479080C */  jal        CopyCameraMatrixToRWCam__7CCameraFb

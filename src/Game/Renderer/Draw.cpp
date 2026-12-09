@@ -31,14 +31,11 @@ void CDraw::SetFOV(float fFOV)
 
 float CDraw::CalculateAspectRatio()
 {
+    // the PS2 clears it first and doesn't test m_WideScreenOn under the widescreen setting (0x1130DC)
+    ms_fAspectRatio = 0.0f;
     if (FrontEndMenuManager.m_PrefsUseWideScreen)
     {
-        // both arms are the same, but the original still reads m_WideScreenOn on this path, which only identical arms
-        // give (CCamera::AvoidTheGeometry has identical arms on m_PrefsUseWideScreen, docs/symptoms 2026-11-09-0313)
-        if (TheCamera.m_WideScreenOn)
-            ms_fAspectRatio = WIDESCREEN_ASPECTRATIO;
-        else
-            ms_fAspectRatio = WIDESCREEN_ASPECTRATIO;
+        ms_fAspectRatio = WIDESCREEN_ASPECTRATIO;
     }
     else
     {

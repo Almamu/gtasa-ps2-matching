@@ -82,21 +82,21 @@ glabel func_00243370
     /* 1435F8 00243478 00000000 */   nop
     /* 1435FC 0024347C 78F10A0C */  jal        func_002BC5E0
     /* 143600 00243480 00000000 */   nop
-    /* 143604 00243484 9C05040C */  jal        func_00101670
+    /* 143604 00243484 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143608 00243488 13000424 */   addiu     $a0, $zero, 0x13
     /* 14360C 0024348C 74E7070C */  jal        func_001F9DD0
     /* 143610 00243490 00000000 */   nop
-    /* 143614 00243494 B005040C */  jal        func_001016C0
+    /* 143614 00243494 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143618 00243498 00000000 */   nop
     /* 14361C 0024349C B07B040C */  jal        func_0011EEC0
     /* 143620 002434A0 00000000 */   nop
-    /* 143624 002434A4 9C05040C */  jal        func_00101670
+    /* 143624 002434A4 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143628 002434A8 1D000424 */   addiu     $a0, $zero, 0x1D
     /* 14362C 002434AC 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 143630 002434B0 2D280000 */  daddu      $a1, $zero, $zero
     /* 143634 002434B4 98B3070C */  jal        UpdateStreaming__9CPathFindFb
     /* 143638 002434B8 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
-    /* 14363C 002434BC B005040C */  jal        func_001016C0
+    /* 14363C 002434BC B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143640 002434C0 00000000 */   nop
     /* 143644 002434C4 78D40A0C */  jal        func_002B51E0
     /* 143648 002434C8 00000000 */   nop
@@ -236,7 +236,7 @@ glabel func_00243370
   .L002436C8:
     /* 143848 002436C8 6824120C */  jal        func_004891A0
     /* 14384C 002436CC 00000000 */   nop
-    /* 143850 002436D0 9C05040C */  jal        func_00101670
+    /* 143850 002436D0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143854 002436D4 14000424 */   addiu     $a0, $zero, 0x14
     /* 143858 002436D8 48FF120C */  jal        func_004BFD20
     /* 14385C 002436DC 00000000 */   nop
@@ -253,9 +253,9 @@ glabel func_00243370
     /* 143884 00243704 00000000 */   nop
     /* 143888 00243708 E416070C */  jal        RemoveCarsIfThePoolGetsFull__8CCarCtrlFv
     /* 14388C 0024370C 00000000 */   nop
-    /* 143890 00243710 B005040C */  jal        func_001016C0
+    /* 143890 00243710 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143894 00243714 00000000 */   nop
-    /* 143898 00243718 9C05040C */  jal        func_00101670
+    /* 143898 00243718 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 14389C 0024371C 17000424 */   addiu     $a0, $zero, 0x17
     /* 1438A0 00243720 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1438A4 00243724 4842023C */  lui        $v0, (0x42480000 >> 16)
@@ -269,31 +269,31 @@ glabel func_00243370
     /* 1438C4 00243744 00000000 */  nop
     /* 1438C8 00243748 9813120C */  jal        func_00484E60
     /* 1438CC 0024374C 00000000 */   nop
-    /* 1438D0 00243750 B005040C */  jal        func_001016C0
+    /* 1438D0 00243750 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1438D4 00243754 00000000 */   nop
-    /* 1438D8 00243758 9C05040C */  jal        func_00101670
+    /* 1438D8 00243758 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1438DC 0024375C 19000424 */   addiu     $a0, $zero, 0x19
     /* 1438E0 00243760 40098CC7 */  lwc1       $f12, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1438E4 00243764 8500043C */  lui        $a0, %hi(g_breakMan)
     /* 1438E8 00243768 EC8A120C */  jal        Update__14BreakManager_cFf
     /* 1438EC 0024376C 60CC8424 */   addiu     $a0, $a0, %lo(g_breakMan)
-    /* 1438F0 00243770 B005040C */  jal        func_001016C0
+    /* 1438F0 00243770 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1438F4 00243774 00000000 */   nop
-    /* 1438F8 00243778 9C05040C */  jal        func_00101670
+    /* 1438F8 00243778 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1438FC 0024377C 1A000424 */   addiu     $a0, $zero, 0x1A
     /* 143900 00243780 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 143904 00243784 38A8120C */  jal        Update__17InteriorManager_cFv
     /* 143908 00243788 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
-    /* 14390C 0024378C B005040C */  jal        func_001016C0
+    /* 14390C 0024378C B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143910 00243790 00000000 */   nop
-    /* 143914 00243794 9C05040C */  jal        func_00101670
+    /* 143914 00243794 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143918 00243798 1B000424 */   addiu     $a0, $zero, 0x1B
     /* 14391C 0024379C 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 143920 002437A0 EC45140C */  jal        Update__15ProcObjectMan_cFv
     /* 143924 002437A4 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
-    /* 143928 002437A8 B005040C */  jal        func_001016C0
+    /* 143928 002437A8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 14392C 002437AC 00000000 */   nop
-    /* 143930 002437B0 9C05040C */  jal        func_00101670
+    /* 143930 002437B0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143934 002437B4 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 143938 002437B8 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14393C 002437BC 4842023C */  lui        $v0, (0x42480000 >> 16)
@@ -305,7 +305,7 @@ glabel func_00243370
     /* 143954 002437D4 00000000 */  nop
     /* 143958 002437D8 D0DF0E0C */  jal        func_003B7F40
     /* 14395C 002437DC 00000000 */   nop
-    /* 143960 002437E0 B005040C */  jal        func_001016C0
+    /* 143960 002437E0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143964 002437E4 00000000 */   nop
   .L002437E8:
     /* 143968 002437E8 4C08060C */  jal        PreRenderWater__11CWaterLevelFv

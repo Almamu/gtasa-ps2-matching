@@ -372,14 +372,12 @@ bool CAnimBlendNode::SetupKeyFrameCompressed()
         m_iCurrentFrame = 0;
         m_fTimeRemaining = 0.0f;
         CalcDeltasCompressed();
-    }
-    else
-    {
-        m_fTimeRemaining =
-            DecompressKeyframeTimeFloat(m_pSequence->GetCompressedKeyFrame(m_iCurrentFrame).m_fDeltaTime);
-        CalcDeltasCompressed();
+        return true;  // each branch returns on the PS2 (0x106D4C)
     }
 
+    m_fTimeRemaining =
+        DecompressKeyframeTimeFloat(m_pSequence->GetCompressedKeyFrame(m_iCurrentFrame).m_fDeltaTime);
+    CalcDeltasCompressed();
     return true;
 }
 

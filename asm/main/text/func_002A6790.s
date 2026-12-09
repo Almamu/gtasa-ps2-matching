@@ -341,7 +341,7 @@ glabel func_002A6790
     /* 1A6E14 002A6C94 2D208002 */  daddu      $a0, $s4, $zero
     /* 1A6E18 002A6C98 0000A0E4 */  swc1       $f0, 0x0($a1)
     /* 1A6E1C 002A6C9C 78242690 */  lbu        $a2, %lo(D_007C2478)($at)
-    /* 1A6E20 002A6CA0 04A00A0C */  jal        func_002A8010
+    /* 1A6E20 002A6CA0 04A00A0C */  jal        ParseToken__5CFontFPcR5CRGBAUcPc
     /* 1A6E24 002A6CA4 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A6E28 002A6CA8 7C00013C */  lui        $at, %hi(D_007C242E)
     /* 1A6E2C 002A6CAC 2E242390 */  lbu        $v1, %lo(D_007C242E)($at)

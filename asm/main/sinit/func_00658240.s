@@ -11,7 +11,7 @@ nonmatching func_00658240, 0x138
 
 glabel func_00658240
     /* 5583C0 00658240 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 5583C4 00658244 6900043C */  lui        $a0, %hi(D_0068A8D0)
+    /* 5583C4 00658244 6900043C */  lui        $a0, %hi(aAutomobileColPoints)
     /* 5583C8 00658248 0000BFFF */  sd         $ra, 0x0($sp)
     /* 5583CC 0065824C 6900013C */  lui        $at, %hi(D_0068A8A8)
     /* 5583D0 00658250 A8A820AC */  sw         $zero, %lo(D_0068A8A8)($at)
@@ -19,7 +19,7 @@ glabel func_00658240
     /* 5583D8 00658258 6900013C */  lui        $at, %hi(D_0068A8AC)
     /* 5583DC 0065825C 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 5583E0 00658260 ACA820AC */  sw         $zero, %lo(D_0068A8AC)($at)
-    /* 5583E4 00658264 D0A88424 */  addiu      $a0, $a0, %lo(D_0068A8D0)
+    /* 5583E4 00658264 D0A88424 */  addiu      $a0, $a0, %lo(aAutomobileColPoints)
     /* 5583E8 00658268 6900013C */  lui        $at, %hi(D_0068A8B0)
     /* 5583EC 0065826C C0ECA524 */  addiu      $a1, $a1, %lo(func_0015ECC0)
     /* 5583F0 00658270 B0A822AC */  sw         $v0, %lo(D_0068A8B0)($at)

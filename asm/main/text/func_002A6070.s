@@ -247,7 +247,7 @@ glabel RenderFontBuffer__5CFontFv
     /* 1A6584 002A6404 78242690 */  lbu        $a2, %lo(D_007C2478)($at)
     /* 1A6588 002A6408 2D206002 */  daddu      $a0, $s3, $zero
     /* 1A658C 002A640C AC00A527 */  addiu      $a1, $sp, 0xAC
-    /* 1A6590 002A6410 04A00A0C */  jal        func_002A8010
+    /* 1A6590 002A6410 04A00A0C */  jal        ParseToken__5CFontFPcR5CRGBAUcPc
     /* 1A6594 002A6414 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A6598 002A6418 2D984000 */  daddu      $s3, $v0, $zero
     /* 1A659C 002A641C 7C00013C */  lui        $at, %hi(D_007C2478)

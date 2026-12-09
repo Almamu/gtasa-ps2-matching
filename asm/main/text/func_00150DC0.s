@@ -566,7 +566,7 @@ glabel PreRender__11CAutomobileFv
     /* 51770 001515F0 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 51774 001515F4 04004014 */  bnez       $v0, .L00151608
     /* 51778 001515F8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 5177C 001515FC 5CD1050C */  jal        func_00174570
+    /* 5177C 001515FC 5CD1050C */  jal        AddWaterSplashParticles__8CVehicleFv
     /* 51780 00151600 00000000 */   nop
     /* 51784 00151604 00000000 */  nop
   .L00151608:

@@ -350,8 +350,30 @@ void nullsub_330()
 {
 }
 
+// Ahead of StopShaking and GetPad, as the PS2 has it (0x248ED0): it calls both
+void CPad::StopPadsShaking()
+{
+    GetPad(0)->StopShaking(0);
+    GetPad(1)->StopShaking(1);
+}
+
+// libpad's (the SDK's libpad.h): the PS2's motors are driven directly, from the actuator bytes below
+extern "C" int scePadSetActDirect(int port, int slot, const unsigned char *data);
+// the actuator bytes CPad::Update and StopShaking hand scePadSetActDirect (0x66B9C0: small motor, large motor; the
+// six libpad reads). Real name unknown
+static UInt8 PadActDirect[6];
+
+// The PS2's stops the shake and, once the pad is set up, both motors (0x248F10)
 void CPad::StopShaking(Int16 PadNum)
 {
+    ShakeDur = 0;
+    ShakeFreq = 0;
+    if (Phase == PAD_PHASE_END)
+    {
+        PadActDirect[0] = 0;
+        PadActDirect[1] = 0;
+        scePadSetActDirect(PadNum, 0, PadActDirect);
+    }
 }
 
 // PC-only accessors with no name or use in any source (was FAKEMATCH #2977; unimprovable, maintainer 2026-11-19)
@@ -690,6 +712,7 @@ Int16 CPad::GetHandBrake()
     return 0;
 }
 
+// The PS2 shares mode 2's return with mode 0's (its compares run 3, 1, 2, 0: 0x249A38) and clamps with MAX (0x249A84)
 Int16 CPad::GetBrake()
 {
     if (DisablePlayerControls)
@@ -698,13 +721,12 @@ Int16 CPad::GetBrake()
     switch (Mode)
     {
     case 0:
+    case 2:
         return NewState.ButtonSquare;
     case 1:
         return NewState.ButtonSquare;
-    case 2:
-        return NewState.ButtonSquare;
     case 3:
-        return NewState.RightStickY * 2 < 0 ? 0 : NewState.RightStickY * 2;
+        return MAX(0, NewState.RightStickY * 2);
     }
     return 0;
 }
@@ -879,13 +901,12 @@ Int16 CPad::GetAccelerate()
     switch (Mode)
     {
     case 0:
+    case 2:
         return NewState.ButtonCross;
     case 1:
         return NewState.ButtonCross;
-    case 2:
-        return NewState.ButtonCross;
     case 3:
-        return -NewState.RightStickY * 2 < 0 ? 0 : -NewState.RightStickY * 2;
+        return MAX(0, -NewState.RightStickY * 2);
     }
     return 0;
 }
@@ -1811,9 +1832,6 @@ void CPad::Update(Int16 PadNum)
         JustOutOfFrontEnd--;
 }
 
-void CPad::StopPadsShaking()
-{
-}
 
 // not in Android's source: from this binary
 CPad::CPad()

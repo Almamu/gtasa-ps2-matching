@@ -363,7 +363,7 @@ glabel func_00890040
     /* 2BE0 00890560 2D200002 */  daddu      $a0, $s0, $zero
     /* 2BE4 00890564 0800628C */  lw         $v0, 0x8($v1)
     /* 2BE8 00890568 02004234 */  ori        $v0, $v0, 0x2
-    /* 2BEC 0089056C 7C3A140C */  jal        func_0050E9F0
+    /* 2BEC 0089056C 7C3A140C */  jal        CustomCarPipeClumpSetup__14CCarFXRendererFP7RpClump
     /* 2BF0 00890570 080062AC */   sw        $v0, 0x8($v1)
     /* 2BF4 00890574 081A0D0C */  jal        RwTexDictionarySetCurrent
     /* 2BF8 00890578 2D20A002 */   daddu     $a0, $s5, $zero

@@ -206,12 +206,15 @@ CCollisionData &CCollisionData::Copy(const CCollisionData &cCol)
 
 void CCollisionData::CalculateTrianglePlanes()
 {
+    // the PS2 counts the planes under memory id 16 (0x12BCB8), the collision's (name unknown)
+    CMemoryMgr::PushMemId(16);
     // room for the link pointer after the planes (SetLinkPtr)
     m_pTrianglePlaneArray = (CColTrianglePlane *)CMemoryMgr::Malloc(
-        m_nNoOfTriangles * sizeof(CColTrianglePlane) + sizeof(CColTrianglePlane), 0);
+        (m_nNoOfTriangles + 1) * sizeof(CColTrianglePlane), 0);
 
     for (int32 i = 0; i < m_nNoOfTriangles; i++)
         m_pTrianglePlaneArray[i].Set(m_pTriCompressedVectorArray, m_pTriangleArray[i]);
+    CMemoryMgr::PopMemId();
 }
 
 // the vectors are compressed here, 1/128 to a unit (CompressedFloat.h)

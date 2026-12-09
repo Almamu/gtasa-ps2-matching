@@ -18,7 +18,7 @@ glabel GetPedAttractorManager__Fv
     /* 2A2094 003A1F14 3412828F */  lw         $v0, %gp_rel(D_0066C424)($gp)
     /* 2A2098 003A1F18 45004014 */  bnez       $v0, .L003A2030
     /* 2A209C 003A1F1C 16000424 */   addiu     $a0, $zero, 0x16
-    /* 2A20A0 003A1F20 9C05040C */  jal        func_00101670
+    /* 2A20A0 003A1F20 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 2A20A4 003A1F24 00000000 */   nop
     /* 2A20A8 003A1F28 C005040C */  jal        __nw__FUi
     /* 2A20AC 003A1F2C 78000424 */   addiu     $a0, $zero, 0x78
@@ -85,7 +85,7 @@ glabel GetPedAttractorManager__Fv
     /* 2A21A0 003A2020 080020AE */  sw         $zero, 0x8($s1)
     /* 2A21A4 003A2024 00000000 */  nop
   .L003A2028:
-    /* 2A21A8 003A2028 B005040C */  jal        func_001016C0
+    /* 2A21A8 003A2028 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 2A21AC 003A202C 341290AF */   sw        $s0, %gp_rel(D_0066C424)($gp)
   .L003A2030:
     /* 2A21B0 003A2030 3000BFDF */  ld         $ra, 0x30($sp)

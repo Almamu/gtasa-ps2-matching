@@ -34,6 +34,7 @@
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/BaseModelInfo.h"
 
+
 // libGTASA's DWARF has this class (Collision.cpp:51, size 0x32c) and an unused file static of it (Collision.cpp:85,
 // _ZL9loopTimer, no location); Android's text leaves both out. Nothing reads loopTimer, but its constructor's copy is
 // what the original emits at 411e10, the last of this file's inline copies. UpdateAverage's body isn't known (nothing
@@ -183,6 +184,10 @@ void CCollision::CalculateTrianglePlanes(CCollisionData *pColData)
     }
 }
 
+// instantiated here, after their first use: the PS2's CLinkList Init, Insert and Remove have CLink's Insert and
+// Remove inlined (0x12B330), CalculateTrianglePlanes calls them
+template class CLink<CCollisionData *>;
+
 void CCollision::RemoveTrianglePlanes(CColModel *pModel)
 {
     CCollisionData *pColData = pModel->GetCollisionData();
@@ -282,6 +287,7 @@ bool CCollision::TestSphereBox(const CSphere &sphere, const CBox &box)
         return false;
     return true;
 }
+// The PS2 adds the radius to the centre everywhere here (0x11F534: add.s $f1, $f6, $f0)
 bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, CColPoint &colPoint,
                                   float &fDistanceSqr)
 {
@@ -292,12 +298,12 @@ bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, 
         return false;
     if (sphere.m_vecCentre.x < box.m_vecMin.x)
     {
-        if (sphere.m_fRadius + sphere.m_vecCentre.y < box.m_vecMin.y ||
+        if (sphere.m_vecCentre.y + sphere.m_fRadius < box.m_vecMin.y ||
             sphere.m_vecCentre.y - sphere.m_fRadius > box.m_vecMax.y)
             return false;
         if (sphere.m_vecCentre.y < box.m_vecMin.y)
         {
-            if (sphere.m_fRadius + sphere.m_vecCentre.z < box.m_vecMin.z ||
+            if (sphere.m_vecCentre.z + sphere.m_fRadius < box.m_vecMin.z ||
                 sphere.m_vecCentre.z - sphere.m_fRadius > box.m_vecMax.z)
                 return false;
             if (sphere.m_vecCentre.z < box.m_vecMin.z)
@@ -315,7 +321,7 @@ bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, 
         }
         else if (sphere.m_vecCentre.y > box.m_vecMax.y)
         {
-            if (sphere.m_fRadius + sphere.m_vecCentre.z < box.m_vecMin.z ||
+            if (sphere.m_vecCentre.z + sphere.m_fRadius < box.m_vecMin.z ||
                 sphere.m_vecCentre.z - sphere.m_fRadius > box.m_vecMax.z)
                 return false;
             if (sphere.m_vecCentre.z < box.m_vecMin.z)
@@ -333,7 +339,7 @@ bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, 
         }
         else
         {
-            if (sphere.m_fRadius + sphere.m_vecCentre.z < box.m_vecMin.z ||
+            if (sphere.m_vecCentre.z + sphere.m_fRadius < box.m_vecMin.z ||
                 sphere.m_vecCentre.z - sphere.m_fRadius > box.m_vecMax.z)
                 return false;
             if (sphere.m_vecCentre.z < box.m_vecMin.z)
@@ -352,12 +358,12 @@ bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, 
     }
     else if (sphere.m_vecCentre.x > box.m_vecMax.x)
     {
-        if (sphere.m_fRadius + sphere.m_vecCentre.y < box.m_vecMin.y ||
+        if (sphere.m_vecCentre.y + sphere.m_fRadius < box.m_vecMin.y ||
             sphere.m_vecCentre.y - sphere.m_fRadius > box.m_vecMax.y)
             return false;
         if (sphere.m_vecCentre.y < box.m_vecMin.y)
         {
-            if (sphere.m_fRadius + sphere.m_vecCentre.z < box.m_vecMin.z ||
+            if (sphere.m_vecCentre.z + sphere.m_fRadius < box.m_vecMin.z ||
                 sphere.m_vecCentre.z - sphere.m_fRadius > box.m_vecMax.z)
                 return false;
             if (sphere.m_vecCentre.z < box.m_vecMin.z)
@@ -375,7 +381,7 @@ bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, 
         }
         else if (sphere.m_vecCentre.y > box.m_vecMax.y)
         {
-            if (sphere.m_fRadius + sphere.m_vecCentre.z < box.m_vecMin.z ||
+            if (sphere.m_vecCentre.z + sphere.m_fRadius < box.m_vecMin.z ||
                 sphere.m_vecCentre.z - sphere.m_fRadius > box.m_vecMax.z)
                 return false;
             if (sphere.m_vecCentre.z < box.m_vecMin.z)
@@ -393,7 +399,7 @@ bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, 
         }
         else
         {
-            if (sphere.m_fRadius + sphere.m_vecCentre.z < box.m_vecMin.z ||
+            if (sphere.m_vecCentre.z + sphere.m_fRadius < box.m_vecMin.z ||
                 sphere.m_vecCentre.z - sphere.m_fRadius > box.m_vecMax.z)
                 return false;
             if (sphere.m_vecCentre.z < box.m_vecMin.z)
@@ -412,12 +418,12 @@ bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, 
     }
     else
     {
-        if (sphere.m_fRadius + sphere.m_vecCentre.y < box.m_vecMin.y ||
+        if (sphere.m_vecCentre.y + sphere.m_fRadius < box.m_vecMin.y ||
             sphere.m_vecCentre.y - sphere.m_fRadius > box.m_vecMax.y)
             return false;
         if (sphere.m_vecCentre.y < box.m_vecMin.y)
         {
-            if (sphere.m_fRadius + sphere.m_vecCentre.z < box.m_vecMin.z ||
+            if (sphere.m_vecCentre.z + sphere.m_fRadius < box.m_vecMin.z ||
                 sphere.m_vecCentre.z - sphere.m_fRadius > box.m_vecMax.z)
                 return false;
             if (sphere.m_vecCentre.z < box.m_vecMin.z)
@@ -435,7 +441,7 @@ bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, 
         }
         else if (sphere.m_vecCentre.y > box.m_vecMax.y)
         {
-            if (sphere.m_fRadius + sphere.m_vecCentre.z < box.m_vecMin.z ||
+            if (sphere.m_vecCentre.z + sphere.m_fRadius < box.m_vecMin.z ||
                 sphere.m_vecCentre.z - sphere.m_fRadius > box.m_vecMax.z)
                 return false;
             if (sphere.m_vecCentre.z < box.m_vecMin.z)
@@ -453,7 +459,7 @@ bool CCollision::ProcessSphereBox(const CColSphere &sphere, const CColBox &box, 
         }
         else
         {
-            if (sphere.m_fRadius + sphere.m_vecCentre.z < box.m_vecMin.z ||
+            if (sphere.m_vecCentre.z + sphere.m_fRadius < box.m_vecMin.z ||
                 sphere.m_vecCentre.z - sphere.m_fRadius > box.m_vecMax.z)
                 return false;
             if (sphere.m_vecCentre.z < box.m_vecMin.z)
@@ -1364,6 +1370,17 @@ bool ProcessDiscCollision(CColPoint &tempTriCol, const CMatrix &matBA, const CCo
     return bCollided;
 }
 
+// The PS2's planes keep no principal axis (ColTriangle.h): worked out here from the normal as PC's
+// CColTrianglePlane::Set does, for the triangle tests below (not the PS2's code: it tests with PointInPoly)
+static ePrincipalAxis GetPrincipalAxis(const CVector &normal)
+{
+    if (ABS(normal.x) > ABS(normal.y) && ABS(normal.x) > ABS(normal.z))
+        return normal.x > 0.0f ? COLTRIANGLE_AXIS_POSX : COLTRIANGLE_AXIS_NEGX;
+    if (ABS(normal.y) > ABS(normal.z))
+        return normal.y > 0.0f ? COLTRIANGLE_AXIS_POSY : COLTRIANGLE_AXIS_NEGY;
+    return normal.z > 0.0f ? COLTRIANGLE_AXIS_POSZ : COLTRIANGLE_AXIS_NEGZ;
+}
+
 // The macro's parentheses round each vertex's quotient in the switch give the original's scheduling: without them cl
 // copies fInterA and fInterB after the third vertex's loads, where the original does it between the second and third
 bool CCollision::TestLineTriangle(const CColLine &line, const CollisionVector *aVectors, const CColTriangle &triangle,
@@ -1390,7 +1407,7 @@ bool CCollision::TestLineTriangle(const CColLine &line, const CollisionVector *a
 
         float fInterA, fInterB;
         float fVertex1A, fVertex1B, fVertex3A, fVertex3B, fVertex2A, fVertex2B;
-        switch (plane.m_nPrincipalAxis)
+        switch (GetPrincipalAxis(normal))
         {
         case COLTRIANGLE_AXIS_POSX:
             fVertex1A = DECOMPRESS_COL_COORD(aVectors[triangle.m_nIndex1].y);
@@ -1493,7 +1510,7 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
 
         float fInterA, fInterB;
         float fVertex1A, fVertex1B, fVertex3A, fVertex3B, fVertex2A, fVertex2B;
-        switch (plane.m_nPrincipalAxis)
+        switch (GetPrincipalAxis(normal))
         {
         case COLTRIANGLE_AXIS_POSX:
             fVertex1A = DECOMPRESS_COL_COORD(aVectors[triangle.m_nIndex1].y);
@@ -1765,7 +1782,7 @@ bool CCollision::ProcessVerticalLineTriangle(const CColLine &line, const Collisi
 
         float fInterA, fInterB;
         float fVertex1A, fVertex1B, fVertex2A, fVertex2B, fVertex3A, fVertex3B;
-        switch (plane.m_nPrincipalAxis)
+        switch (GetPrincipalAxis(normal))
         {
         case COLTRIANGLE_AXIS_POSX:
             fVertex1A = vec1.y;

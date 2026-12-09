@@ -18,7 +18,7 @@ glabel func_00893E30
     /* 64C4 00893E44 08004010 */  beqz       $v0, .L00893E68
     /* 64C8 00893E48 2D808000 */   daddu     $s0, $a0, $zero
     /* 64CC 00893E4C 6A00043C */  lui        $a0, %hi(TheText)
-    /* 64D0 00893E50 000E8527 */  addiu      $a1, $gp, %gp_rel(D_0066BFF0)
+    /* 64D0 00893E50 000E8527 */  addiu      $a1, $gp, %gp_rel(LastMissionPassedName__6CStats)
     /* 64D4 00893E54 643B060C */  jal        Get__5CTextFPCc
     /* 64D8 00893E58 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 64DC 00893E5C 10000010 */  b          .L00893EA0

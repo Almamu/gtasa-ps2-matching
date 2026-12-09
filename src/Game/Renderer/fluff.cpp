@@ -309,13 +309,11 @@ void CEscalators::Update()
 {
     Int32 C;
 
-    if (CReplay::Mode != REPLAY_MODE_PLAYBACK)
+    // no replay test on the PS2 (0x2E19E0)
+    for (C = 0; C < NUM_ESCALATORS; C++)
     {
-        for (C = 0; C < NUM_ESCALATORS; C++)
-        {
-            if (aArray[C].bUsed)
-                aArray[C].Update();
-        }
+        if (aArray[C].bUsed)
+            aArray[C].Update();
     }
 }
 

@@ -21,7 +21,7 @@ glabel RebuildCutscenePlayer__8CClothesFP10CPlayerPedi
     /* 3C1090 004C0F10 48628424 */  addiu      $a0, $a0, %lo(D_00626248)
     /* 3C1094 004C0F14 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 3C1098 004C0F18 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
-    /* 3C109C 004C0F1C 9C05040C */  jal        func_00101670
+    /* 3C109C 004C0F1C 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 3C10A0 004C0F20 07000424 */   addiu     $a0, $zero, 0x7
     /* 3C10A4 004C0F24 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 3C10A8 004C0F28 15000424 */   addiu     $a0, $zero, 0x15
@@ -41,7 +41,7 @@ glabel RebuildCutscenePlayer__8CClothesFP10CPlayerPedi
     /* 3C10E0 004C0F60 01000724 */   addiu     $a3, $zero, 0x1
     /* 3C10E4 004C0F64 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 3C10E8 004C0F68 00000000 */   nop
-    /* 3C10EC 004C0F6C B005040C */  jal        func_001016C0
+    /* 3C10EC 004C0F6C B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 3C10F0 004C0F70 00000000 */   nop
     /* 3C10F4 004C0F74 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3C10F8 004C0F78 1000B17B */  lq         $s1, 0x10($sp)

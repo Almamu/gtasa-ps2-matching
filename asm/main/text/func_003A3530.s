@@ -52,7 +52,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3740 003A35C0 7C00A28F */  lw         $v0, 0x7C($sp)
     /* 2A3744 003A35C4 9E014014 */  bnez       $v0, .L003A3C40
     /* 2A3748 003A35C8 16000424 */   addiu     $a0, $zero, 0x16
-    /* 2A374C 003A35CC 9C05040C */  jal        func_00101670
+    /* 2A374C 003A35CC 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 2A3750 003A35D0 00000000 */   nop
     /* 2A3754 003A35D4 34006292 */  lbu        $v0, 0x34($s3)
     /* 2A3758 003A35D8 0A00412C */  sltiu      $at, $v0, 0xA
@@ -484,7 +484,7 @@ glabel RegisterPed__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityiRQ23std60v
     /* 2A3DB0 003A3C30 21284300 */   addu      $a1, $v0, $v1
     /* 2A3DB4 003A3C34 00000000 */  nop
   .L003A3C38:
-    /* 2A3DB8 003A3C38 B005040C */  jal        func_001016C0
+    /* 2A3DB8 003A3C38 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 2A3DBC 003A3C3C 00000000 */   nop
   .L003A3C40:
     /* 2A3DC0 003A3C40 7C00A48F */  lw         $a0, 0x7C($sp)

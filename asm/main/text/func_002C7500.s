@@ -10,7 +10,7 @@
 nonmatching func_002C7500, 0x8
 
 glabel func_002C7500
-    /* 1C7680 002C7500 9C050408 */  j          func_00101670
+    /* 1C7680 002C7500 9C050408 */  j          PushMemId__10CMemoryMgrFi
     /* 1C7684 002C7504 07000424 */   addiu     $a0, $zero, 0x7
 endlabel func_002C7500
     /* 1C7688 002C7508 00000000 */  nop

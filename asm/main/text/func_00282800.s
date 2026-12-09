@@ -534,7 +534,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183128 00282FA8 3C03A727 */  addiu      $a3, $sp, 0x33C
     /* 18312C 00282FAC 0003A0AF */  sw         $zero, 0x300($sp)
     /* 183130 00282FB0 0403A0AF */  sw         $zero, 0x304($sp)
-    /* 183134 00282FB4 307D040C */  jal        func_0011F4C0
+    /* 183134 00282FB4 307D040C */  jal        ProcessSphereBox__10CCollisionFRC10CColSphereRC7CColBoxR9CColPointRf
     /* 183138 00282FB8 0803A0AF */   sw        $zero, 0x308($sp)
     /* 18313C 00282FBC 9C004010 */  beqz       $v0, .L00283230
     /* 183140 00282FC0 00000000 */   nop

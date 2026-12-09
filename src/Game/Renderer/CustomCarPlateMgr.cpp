@@ -9,6 +9,7 @@
 #include "../Core/General.h"
 #include "../RwStuff/TxdStore.h"
 #include "color.h"
+#include "../RwStuff/MemoryMgr.h"
 
 #include "../RwStuff/handy.h"
 
@@ -522,10 +523,13 @@ bool8 CCustomCarPlateMgr::SetupClumpAfterVehicleUpgrade(RpClump *pClump, RpMater
     if (!pCarPlateMaterial)
         return FALSE;
 
+    // the PS2 counts the plates under memory id 7 (0x4A46B0)
+    CMemoryMgr::PushMemId(7);
     currentCarPlateDesign = plateDesign;
     pPlateMaterial = pCarPlateMaterial;
 
     RpClumpForAllAtomics(pClump, SetCustomCarPlateAfterUpgradeCB, NULL);
+    CMemoryMgr::PopMemId();
 
     return TRUE;
 }

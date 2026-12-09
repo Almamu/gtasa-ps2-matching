@@ -1735,7 +1735,7 @@ void CVehicleModelInfo::LoadEnvironmentMaps()
     {
         gpWhiteTexture = RwTextureRead("white", NULL);
         gpWhiteTexture->name[0] = '@';
-        *(uint8 *)&gpWhiteTexture->filterAddressing = rwFILTERLINEAR;
+        RwTextureSetFilterMode(gpWhiteTexture, rwFILTERLINEAR);  // the PS2 masks the word (0x28FB68)
     }
 
     CTxdStore::PopCurrentTxd();

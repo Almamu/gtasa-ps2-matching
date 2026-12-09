@@ -22,7 +22,7 @@ glabel func_0050E950
     /* 40EAF4 0050E974 2D200002 */  daddu      $a0, $s0, $zero
     /* 40EAF8 0050E978 6844040C */  jal        SetFilterModeOnAtomicsTextures__FP8RpAtomic19RwTextureFilterMode
     /* 40EAFC 0050E97C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 40EB00 0050E980 9440140C */  jal        func_00510250
+    /* 40EB00 0050E980 9440140C */  jal        CustomPipeAtomicSetup__24CCustomCarEnvMapPipelineFP8RpAtomic
     /* 40EB04 0050E984 2D200002 */   daddu     $a0, $s0, $zero
     /* 40EB08 0050E988 1000BFDF */  ld         $ra, 0x10($sp)
     /* 40EB0C 0050E98C 0000B07B */  lq         $s0, 0x0($sp)

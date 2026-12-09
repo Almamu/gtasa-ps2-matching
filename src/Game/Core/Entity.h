@@ -216,7 +216,13 @@ public:
     // ahead of IsInCurrentArea, where libGTASA's DWARF declares it after SetLod (:197): streaming.cpp's copies run
     // GetRwObject 406fe0, GetLod 406ff0, IsInCurrentArea 407000
     CEntity *GetLod() { return m_pLod; }
-    bool IsInCurrentArea() { return m_areaCode == CGame::currArea || m_areaCode == AREA_CODE_ALL ? true : false; }
+    // an if on the PS2: CStreaming::InstanceLoadedModelsInSectorList (0x2C1450) materialises the bool from it
+    bool IsInCurrentArea()
+    {
+        if (m_areaCode == CGame::currArea || m_areaCode == AREA_CODE_ALL)
+            return true;
+        return false;
+    }
     bool IsInArea(int32 area) { return (GetAreaCode() == area || GetAreaCode() == AREA_CODE_ALL) ? true : false; }
     bool IsVisible();
     // libGTASA's DWARF declares this (Entity.h:276); no libGTASA unit defines it

@@ -270,6 +270,9 @@ RpHAnimHierarchy *GetAnimHierarchyFromSkinClump(RpClump *pClump)
 }
 
 // libGTASA DWARF: handy.cpp:462 (was frameGetHAnimHierarchyCB, the label's name)
+// Inlined on the PS2: GetAnimHierarchyFromFrame has this one's first level (0x110D10 calls RpHAnimFrameGetHierarchy
+// itself) and GetAnimHierarchyFromClump has GetAnimHierarchyFromFrame's (0x110D90); each branch returns on its own
+#pragma auto_inline on
 static RwFrame *GetChildFrameHierarchy(RwFrame *pFrame, void *data)
 {
     RpHAnimHierarchy *hierarchy = RpHAnimFrameGetHierarchy(pFrame);
@@ -277,14 +280,10 @@ static RwFrame *GetChildFrameHierarchy(RwFrame *pFrame, void *data)
     if (hierarchy == NULL)
     {
         RwFrameForAllChildren(pFrame, GetChildFrameHierarchy, data);
+        return pFrame;
     }
-    else
-    {
-        *(RpHAnimHierarchy **)data = hierarchy;
-        pFrame = NULL;
-    }
-
-    return pFrame;
+    *(RpHAnimHierarchy **)data = hierarchy;
+    return NULL;
 }
 
 RpHAnimHierarchy *GetAnimHierarchyFromFrame(RwFrame *pFrame)
@@ -307,6 +306,7 @@ RpHAnimHierarchy *GetAnimHierarchyFromClump(RpClump *pClump)
 {
     return GetAnimHierarchyFromFrame(RpClumpGetFrame(pClump));
 }
+#pragma auto_inline reset
 
 static void SkinGetSkinToBoneMatrix(RwMatrix *target, RpSkin *pSkin, RwInt32 index)
 {

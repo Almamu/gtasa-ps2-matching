@@ -43,7 +43,7 @@ glabel func_0088E530
     /* C24 0088E5A4 00000000 */   nop
     /* C28 0088E5A8 0F000424 */  addiu      $a0, $zero, 0xF
     /* C2C 0088E5AC 740780AF */  sw         $zero, 0x774($gp) /* Failed to symbolize address 0x0066B964 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* C30 0088E5B0 9C05040C */  jal        func_00101670
+    /* C30 0088E5B0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* C34 0088E5B4 780780AF */   sw        $zero, 0x778($gp) /* Failed to symbolize address 0x0066B968 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C38 0088E5B8 8A00043C */  lui        $a0, %hi(D_008A1BF0)
     /* C3C 0088E5BC 8A00053C */  lui        $a1, %hi(D_008A1C10)
@@ -82,7 +82,7 @@ glabel func_0088E530
     /* CC0 0088E640 C01CA524 */  addiu      $a1, $a1, %lo(D_008A1CC0)
     /* CC4 0088E644 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* CC8 0088E648 2D300000 */   daddu     $a2, $zero, $zero
-    /* CCC 0088E64C B005040C */  jal        func_001016C0
+    /* CCC 0088E64C B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* CD0 0088E650 00000000 */   nop
     /* CD4 0088E654 5F00013C */  lui        $at, (0x5F7790 >> 16)
     /* CD8 0088E658 9077228C */  lw         $v0, (0x5F7790 & 0xFFFF)($at)
@@ -167,27 +167,27 @@ glabel func_0088E530
     /* E04 0088E784 00000000 */   nop
     /* E08 0088E788 6C7E0A0C */  jal        Initialise__8CRestartFv
     /* E0C 0088E78C 00000000 */   nop
-    /* E10 0088E790 9C05040C */  jal        func_00101670
+    /* E10 0088E790 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* E14 0088E794 02000424 */   addiu     $a0, $zero, 0x2
     /* E18 0088E798 90F7090C */  jal        func_0027DE40
     /* E1C 0088E79C 00000000 */   nop
-    /* E20 0088E7A0 B005040C */  jal        func_001016C0
+    /* E20 0088E7A0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* E24 0088E7A4 00000000 */   nop
-    /* E28 0088E7A8 9C05040C */  jal        func_00101670
+    /* E28 0088E7A8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* E2C 0088E7AC 03000424 */   addiu     $a0, $zero, 0x3
     /* E30 0088E7B0 F452220C */  jal        func_00894BD0
     /* E34 0088E7B4 00000000 */   nop
     /* E38 0088E7B8 38110C0C */  jal        Initialise__12CCutsceneMgrFv
     /* E3C 0088E7BC 00000000 */   nop
-    /* E40 0088E7C0 B005040C */  jal        func_001016C0
+    /* E40 0088E7C0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* E44 0088E7C4 00000000 */   nop
-    /* E48 0088E7C8 9C05040C */  jal        func_00101670
+    /* E48 0088E7C8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* E4C 0088E7CC 14000424 */   addiu     $a0, $zero, 0x14
     /* E50 0088E7D0 B8F9060C */  jal        Init__8CCarCtrlFv
     /* E54 0088E7D4 00000000 */   nop
-    /* E58 0088E7D8 B005040C */  jal        func_001016C0
+    /* E58 0088E7D8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* E5C 0088E7DC 00000000 */   nop
-    /* E60 0088E7E0 9C05040C */  jal        func_00101670
+    /* E60 0088E7E0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* E64 0088E7E4 06000424 */   addiu     $a0, $zero, 0x6
     /* E68 0088E7E8 5453220C */  jal        func_00894D50
     /* E6C 0088E7EC 00000000 */   nop
@@ -205,7 +205,7 @@ glabel func_0088E530
     /* E9C 0088E81C 00000000 */   nop
     /* EA0 0088E820 CC53220C */  jal        func_00894F30
     /* EA4 0088E824 00000000 */   nop
-    /* EA8 0088E828 9C05040C */  jal        func_00101670
+    /* EA8 0088E828 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* EAC 0088E82C 1D000424 */   addiu     $a0, $zero, 0x1D
     /* EB0 0088E830 6A00043C */  lui        $a0, %hi(ThePaths)
     /* EB4 0088E834 8494070C */  jal        Init__9CPathFindFv
@@ -213,7 +213,7 @@ glabel func_0088E530
     /* EBC 0088E83C 6A00043C */  lui        $a0, %hi(ThePaths)
     /* EC0 0088E840 A8A9070C */  jal        func_001EA6A0
     /* EC4 0088E844 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
-    /* EC8 0088E848 B005040C */  jal        func_001016C0
+    /* EC8 0088E848 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* ECC 0088E84C 00000000 */   nop
     /* ED0 0088E850 3458220C */  jal        func_008960D0
     /* ED4 0088E854 00000000 */   nop

@@ -36,12 +36,12 @@ glabel func_0088EC20
     /* 12FC 0088EC7C 301FA524 */  addiu      $a1, $a1, %lo(D_008A1F30)
     /* 1300 0088EC80 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1304 0088EC84 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1308 0088EC88 9C05040C */  jal        func_00101670
+    /* 1308 0088EC88 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 130C 0088EC8C 1A000424 */   addiu     $a0, $zero, 0x1A
     /* 1310 0088EC90 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 1314 0088EC94 347D220C */  jal        func_0089F4D0
     /* 1318 0088EC98 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
-    /* 131C 0088EC9C B005040C */  jal        func_001016C0
+    /* 131C 0088EC9C B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1320 0088ECA0 00000000 */   nop
     /* 1324 0088ECA4 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 1328 0088ECA8 9445140C */  jal        Init__15ProcObjectMan_cFv

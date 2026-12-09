@@ -24,7 +24,7 @@ glabel func_0088E880
     /* F2C 0088E8AC 00000000 */   nop
     /* F30 0088E8B0 1CF0120C */  jal        PostEntryExitsCreation__17CEntryExitManagerFv
     /* F34 0088E8B4 00000000 */   nop
-    /* F38 0088E8B8 B005040C */  jal        func_001016C0
+    /* F38 0088E8B8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* F3C 0088E8BC 00000000 */   nop
     /* F40 0088E8C0 8A00043C */  lui        $a0, %hi(D_008A1D10)
     /* F44 0088E8C4 8A00053C */  lui        $a1, %hi(D_008A1D28)
@@ -32,12 +32,12 @@ glabel func_0088E880
     /* F4C 0088E8CC 281DA524 */  addiu      $a1, $a1, %lo(D_008A1D28)
     /* F50 0088E8D0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* F54 0088E8D4 2D300000 */   daddu     $a2, $zero, $zero
-    /* F58 0088E8D8 9C05040C */  jal        func_00101670
+    /* F58 0088E8D8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* F5C 0088E8DC 1D000424 */   addiu     $a0, $zero, 0x1D
     /* F60 0088E8E0 6A00043C */  lui        $a0, %hi(ThePaths)
     /* F64 0088E8E4 DC94070C */  jal        func_001E5370
     /* F68 0088E8E8 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
-    /* F6C 0088E8EC B005040C */  jal        func_001016C0
+    /* F6C 0088E8EC B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* F70 0088E8F0 00000000 */   nop
     /* F74 0088E8F4 7100103C */  lui        $s0, %hi(Players__6CWorld)
     /* F78 0088E8F8 2D880000 */  daddu      $s1, $zero, $zero
@@ -66,7 +66,7 @@ glabel func_0088E880
     /* FD0 0088E950 00000000 */   nop
     /* FD4 0088E954 F042023C */  lui        $v0, (0x42F00000 >> 16)
     /* FD8 0088E958 00608244 */  mtc1       $v0, $f12
-    /* FDC 0088E95C 304C040C */  jal        func_001130C0
+    /* FDC 0088E95C 304C040C */  jal        SetFOV__5CDrawFf
     /* FE0 0088E960 00000000 */   nop
     /* FE4 0088E964 FA43023C */  lui        $v0, (0x43FA0000 >> 16)
     /* FE8 0088E968 A88F120C */  jal        func_004A3EA0
@@ -94,11 +94,11 @@ glabel func_0088E880
     /* 103C 0088E9BC C01DA524 */  addiu      $a1, $a1, %lo(D_008A1DC0)
     /* 1040 0088E9C0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1044 0088E9C4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1048 0088E9C8 9C05040C */  jal        func_00101670
+    /* 1048 0088E9C8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 104C 0088E9CC 03000424 */   addiu     $a0, $zero, 0x3
     /* 1050 0088E9D0 D820040C */  jal        LoadAnimFiles__12CAnimManagerFv
     /* 1054 0088E9D4 00000000 */   nop
-    /* 1058 0088E9D8 B005040C */  jal        func_001016C0
+    /* 1058 0088E9D8 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 105C 0088E9DC 00000000 */   nop
     /* 1060 0088E9E0 8A00043C */  lui        $a0, %hi(D_008A1DD0)
     /* 1064 0088E9E4 8A00053C */  lui        $a1, %hi(D_008A1DF0)
@@ -170,13 +170,13 @@ glabel func_0088E880
     /* 116C 0088EAEC 881EA524 */  addiu      $a1, $a1, %lo(D_008A1E88)
     /* 1170 0088EAF0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1174 0088EAF4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1178 0088EAF8 9C05040C */  jal        func_00101670
+    /* 1178 0088EAF8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 117C 0088EAFC 13000424 */   addiu     $a0, $zero, 0x13
     /* 1180 0088EB00 B4E2070C */  jal        func_001F8AD0
     /* 1184 0088EB04 00000000 */   nop
     /* 1188 0088EB08 CC000C0C */  jal        Initialise__6CGangsFv
     /* 118C 0088EB0C 00000000 */   nop
-    /* 1190 0088EB10 B005040C */  jal        func_001016C0
+    /* 1190 0088EB10 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 1194 0088EB14 00000000 */   nop
     /* 1198 0088EB18 8A00043C */  lui        $a0, %hi(D_008A1EA0)
     /* 119C 0088EB1C 8A00053C */  lui        $a1, %hi(D_008A1EC0)
@@ -204,7 +204,7 @@ glabel func_0088E880
     /* 11F4 0088EB74 2D300000 */   daddu     $a2, $zero, $zero
     /* 11F8 0088EB78 1465120C */  jal        Init__8CGridRefFv
     /* 11FC 0088EB7C 00000000 */   nop
-    /* 1200 0088EB80 4C4A0B0C */  jal        func_002D2930
+    /* 1200 0088EB80 4C4A0B0C */  jal        Init__6CStatsFv
     /* 1204 0088EB84 00000000 */   nop
     /* 1208 0088EB88 60B00B0C */  jal        Init__7CCloudsFv
     /* 120C 0088EB8C 00000000 */   nop

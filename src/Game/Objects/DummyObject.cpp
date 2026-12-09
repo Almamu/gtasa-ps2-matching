@@ -30,9 +30,7 @@ CDummyObject::~CDummyObject()
 
 CObject *CDummyObject::CreateObject()
 {
-    m_nFlags.bImBeingRendered = true;
-    CObject *pObject = CObject::Create(this);
-    m_nFlags.bImBeingRendered = false;
+    CObject *pObject = CObject::Create(this);  // no bImBeingRendered around it on the PS2 (0x1B08D0)
 
     if (pObject == NULL)
         return NULL;
@@ -54,9 +52,7 @@ void CDummyObject::UpdateFromObject(CObject *pObject)
     m_nFlags.bIsVisible = true;
     m_nFlags.bUsesCollision = true;
 
-    pObject->m_nFlags.bImBeingRendered = true;
-    AttachToRwObject(pObject->GetRwObject(), false);
-    pObject->m_nFlags.bImBeingRendered = false;
+    AttachToRwObject(pObject->GetRwObject(), false);  // no bImBeingRendered around it on the PS2 (0x1B09B4)
 
     UpdateRwMatrix();
 

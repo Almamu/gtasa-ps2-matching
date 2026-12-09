@@ -72,6 +72,9 @@ void CAnimManager::UncompressAnimation(CAnimBlendHierarchy *pAnim)
     }
     else
     {
+        // the PS2's counts the uncompressed data under memory id 4 and drops the oldest animation while they take more
+        // than 0x4B000 bytes (0x107828, 0x1078DC)
+        CMemoryMgr::PushMemId(4);
         pLink = ms_animCache.Insert(pAnim);
         if (pLink == NULL)
         {
@@ -83,8 +86,23 @@ void CAnimManager::UncompressAnimation(CAnimBlendHierarchy *pAnim)
         }
         pAnim->SetLinkPtr(pLink);
         pAnim->Uncompress();
+        if (CMemoryMgr::GetMemoryUsed(4) > 0x4B000)
+        {
+            CLink<CAnimBlendHierarchy *> *pOldLink = ms_animCache.GetLast()->GetPrevious();
+            if (pOldLink->item != pAnim)
+            {
+                pOldLink->item->RemoveUncompressedData();
+                ms_animCache.Remove(pOldLink);
+                pOldLink->item->SetLinkPtr(NULL);
+            }
+        }
+        CMemoryMgr::PopMemId();
     }
 }
+
+// instantiated here, after their first use: the PS2's CLinkList Remove has CLink's Insert and Remove inlined
+// (0x10A140), UncompressAnimation calls them
+template class CLink<CAnimBlendHierarchy *>;
 
 void CAnimManager::RemoveFromUncompressedCache(CAnimBlendHierarchy *pAnim)
 {
@@ -178,7 +196,7 @@ CAnimBlendStaticAssociation *CAnimManager::GetAnimAssociation(AssocGroupId group
 CAnimBlendAssociation *CAnimManager::AddAnimation(RpClump *pClump, AssocGroupId groupId, AnimationId animId)
 {
     CAnimBlendAssociation *pAssociation = CreateAnimAssociation(groupId, animId);
-    CAnimBlendAssociation *pSyncAnim;
+    CAnimBlendAssociation *pSyncAnim = NULL;  // initialised on the PS2 (0x107BDC)
 
     CAnimBlendClumpData *pAnimBlendClump = RPANIMBLENDCLUMPDATAPTR(pClump);
 
@@ -214,7 +232,7 @@ CAnimBlendAssociation *CAnimManager::AddAnimation(RpClump *pClump, AssocGroupId 
 CAnimBlendAssociation *CAnimManager::AddAnimation(RpClump *pClump, CAnimBlendHierarchy *pHier, int32 flags)
 {
     CAnimBlendAssociation *pAssociation = new CAnimBlendAssociation(pClump, pHier);
-    CAnimBlendAssociation *pSyncAnim;
+    CAnimBlendAssociation *pSyncAnim = NULL;  // initialised on the PS2 (0x107C90)
 
     pAssociation->SetFlags(flags);
     pAssociation->ReferenceAnimBlock();
@@ -282,8 +300,8 @@ CAnimBlendAssociation *CAnimManager::BlendAnimation(RpClump *pClump, CAnimBlendH
     CAnimBlendClumpData *pAnimBlendClump = RPANIMBLENDCLUMPDATAPTR(pClump);
     bool isPartial = (flags & ABA_FLAG_ISPARTIAL) != 0;
 
-    ListLink *pList = pAnimBlendClump->GetList();
-    while ((pList = pList->pNext) != NULL)
+    // a for loop on the PS2: the first link is loaded ahead of the test (0x107E2C)
+    for (ListLink *pList = pAnimBlendClump->GetList()->pNext; pList; pList = pList->pNext)
     {
         pAnim = ANIMBLENDASSOC_FROM_LINK(pList);
 

@@ -625,12 +625,12 @@ void CVehicle::SetRemap(int32 index)
     int32 txdName;
 
     if (index == -1)
-        SetRemapTexDictionary(-1);
-    else
     {
-        txdName = ((CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex()))->GetRemapTxdIndex(index);
-        SetRemapTexDictionary(txdName);
+        SetRemapTexDictionary(-1);
+        return;  // the PS2's branches to the return with its ld in the delay slot (0x167D20)
     }
+    txdName = ((CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex()))->GetRemapTxdIndex(index);
+    SetRemapTexDictionary(txdName);
 }
 
 // m_storedCollisionLighting holds four lightings, the first two from StoredCollPolys[0] and the last two from [1]
@@ -1027,16 +1027,18 @@ Bool8 CVehicle::CanBeDeleted() const
             return false;
     }
 
+    // the PS2 compares from the last case up: unused, mission, permanent, random, parked (0x168F44)
     switch (VehicleCreatedBy)
     {
-    case RANDOM_VEHICLE:
-        return true;
-    case MISSION_VEHICLE:
-        return false;
     case PARKED_VEHICLE:
         return true;
+    case RANDOM_VEHICLE:
+        return true;
     case PERMANENT_VEHICLE:
+    case MISSION_VEHICLE:
         return false;
+    case UNUSED_VEHICLE:
+        break;
     }
     return true;
 }
@@ -1081,12 +1083,12 @@ void CVehicle::ProcessWheel(CVector &vecForward, CVector &vecRight, CVector &vec
 
     float fSpeedAlongForward = DotProduct(vecSpeed, vecForward);
 
-    bBraking = fDriveDeceleration != 0.0f;
+    bBraking = fDriveDeceleration;
 
     if (bBraking)
         bDriving = false;
     else
-        bDriving = fDriveAcceleration != 0.0f;
+        bDriving = fDriveAcceleration;
 
     fAdhesiveLimit *= CTimer::GetTimeStep();
 
@@ -1167,7 +1169,7 @@ void CVehicle::ProcessWheel(CVector &vecForward, CVector &vecRight, CVector &vec
     }
 
     float fAdhesiveLimitSqr = CMaths::Sqr(fAdhesiveLimit);
-    float fMagnitudeSqr = CMaths::Sqr(fStopSpeedAlongRight) + CMaths::Sqr(fStopSpeedAlongForward);
+    float fMagnitudeSqr = CMaths::Sqr(fStopSpeedAlongForward) + CMaths::Sqr(fStopSpeedAlongRight);
 
     if (fMagnitudeSqr > fAdhesiveLimitSqr)
     {
@@ -1177,7 +1179,7 @@ void CVehicle::ProcessWheel(CVector &vecForward, CVector &vecRight, CVector &vec
             if (fSpeedAlongForward > 0.15f && (WheelNum == FRONT_LEFT_WHEEL || WheelNum == FRONT_RIGHT_WHEEL))
                 fSpinupLimit *= 2.0f;
 
-            if (bDriving && CMaths::Abs(fStopSpeedAlongForward) > fAdhesiveLimit * fSpinupLimit)
+            if (bDriving && CMaths::Abs(fStopSpeedAlongForward) > fSpinupLimit * fAdhesiveLimit)
                 *pWheelState = WS_SPINNING;
             else
                 *pWheelState = WS_SKIDDING;
@@ -2466,7 +2468,7 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         fRudderForceMag = vecAirSpeed.MagnitudeSqr() * fRudderForceMag * fRudderForceMag;
         CVector vecRudderForce = GetMatrix().GetRight();
         vecRudderForce *=
-            (fAngleOfAttack * 0.003 + m_fSteerAngle * 0.001) * fRudderForceMag * m_fTurnMass * CTimer::GetTimeStep();
+            (fAngleOfAttack * 0.003f + m_fSteerAngle * 0.001f) * fRudderForceMag * m_fTurnMass * CTimer::GetTimeStep();
         vecRudderArm *= -4.0f;
         ApplyTurnForce(vecRudderForce, vecRudderArm);
 
@@ -2485,13 +2487,13 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
             (fAngleOfAttack * 0.002f + fTailPlane * 0.001f) * fRudderForceMag * m_fTurnMass * CTimer::GetTimeStep();
         ApplyTurnForce(vecRudderForce, vecRudderArm);
 
-        fRudderForceMag = (fAngleOfAttack * 3.5 + 0.5) * 0.05 * fRudderForceMag * m_fMass * CTimer::GetTimeStep();
+        fRudderForceMag = (fAngleOfAttack * 3.5f + 0.5f) * 0.05f * fRudderForceMag * m_fMass * CTimer::GetTimeStep();
         if ((GetStatus() == STATUS_PLAYER || GetStatus() == STATUS_PLAYER_REMOTE) &&
             fRudderForceMag > CTimer::GetTimeStep() * PHYSICAL_GRAVITY * m_fMass &&
             HeightAboveCeiling(GetPosition().z, nType) > 0.0f)
             // Capped at 90% of gravity: the original multiplies the double-converted time step by 0.9 * 0.008f folded
             // in double (0.0072000003) and the mass.
-            fRudderForceMag = 0.9 * PHYSICAL_GRAVITY * CTimer::GetTimeStep() * m_fMass;
+            fRudderForceMag = 0.9f * PHYSICAL_GRAVITY * CTimer::GetTimeStep() * m_fMass;
         vecRudderForce = fRudderForceMag * GetMatrix().GetUp();
         vecRudderArm = 2.0f * GetMatrix().GetUp() + vecCOM;
         ApplyMoveForce(vecRudderForce);
@@ -3280,13 +3282,14 @@ bool CVehicle::BladeColSectorList(CPtrList &list, CColModel &TestColModel, CMatr
 
 RwObject *SetVehicleAtomicVisibilityCB(RwObject *pObject, void *data)
 {
-    if (CVisibilityPlugins::GetAtomicId((RpAtomic *)pObject) & VEHICLE_ATOMIC_MASK)
-    {
-        if ((CVisibilityPlugins::GetAtomicId((RpAtomic *)pObject) & VEHICLE_ATOMIC_MASK) == (int32)(u_native)data)
-            RpAtomicSetFlags(pObject, rpATOMICRENDER);
-        else
-            RpAtomicSetFlags(pObject, 0);
-    }
+    // an early return on the PS2 (0x171430)
+    if (!(CVisibilityPlugins::GetAtomicId((RpAtomic *)pObject) & VEHICLE_ATOMIC_MASK))
+        return pObject;
+
+    if ((CVisibilityPlugins::GetAtomicId((RpAtomic *)pObject) & VEHICLE_ATOMIC_MASK) == (int32)(u_native)data)
+        RpAtomicSetFlags(pObject, rpATOMICRENDER);
+    else
+        RpAtomicSetFlags(pObject, 0);
 
     return pObject;
 }
@@ -3356,7 +3359,7 @@ void CVehicle::SetTransmissionRotation(RwFrame *pFrame, float fHeightLeft, float
     matrix.Attach(RwFrameGetMatrix(pFrame), false);
     posn = matrix.GetTranslate();
 
-    float fAveWheelZ = (fHeightLeft + fHeightRight) * 0.5f;
+    float fAveWheelZ = (fHeightLeft + fHeightRight) / 2.0f;  // a division on the PS2 (0x17175C)
     float fDiffWheelZ = fHeightLeft - fHeightRight;
 
     float fAngX = -CMaths::ATan2(fAveWheelZ - vecWheelPos.z, posn.y - vecWheelPos.y);
@@ -3398,8 +3401,8 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
             m_nPhysicalFlags.bIsInWater = true;
             bBoatInWater = true;
 
-            if (GetMatrix().GetUp().z < -0.6f && CMaths::Abs(m_vecMoveSpeed.x) < 0.05 &&
-                CMaths::Abs(m_vecMoveSpeed.y) < 0.05)
+            if (GetMatrix().GetUp().z < -0.6f && CMaths::Abs(m_vecMoveSpeed.x) < 0.05f &&
+                CMaths::Abs(m_vecMoveSpeed.y) < 0.05f)
             {
                 m_nVehicleFlags.bIsDrowning = true;
                 if (pDriver)
@@ -3505,7 +3508,7 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
         if (GetMatrix().GetUp().z > -0.6f &&
             (CMaths::Abs(GetGasPedal()) > 0.05f || (vec2DSpeed = m_vecMoveSpeed.Magnitude2D()) > 0.01f))
         {
-            if (pBoat && bBoatInWater && vec2DSpeed > 0.05)
+            if (pBoat && bBoatInWater && vec2DSpeed > 0.05f)
             {
                 CVector boatPos = GetPosition();
                 CVector boatForward = GetMatrix().GetForward();
@@ -4212,7 +4215,7 @@ bool32 CVehicle::AddWheelDirtAndWater(CColPoint &WheelColPoint, bool32 bProduceW
 void CVehicle::AddWaterSplashParticles()
 {
     CVector vec = TheCamera.GetPosition() - GetPosition();
-    if (vec.MagnitudeSqr() > 100.0)
+    if (vec.MagnitudeSqr() > 100.0f)
         return;
 
     CVehicleModelInfo *pModelInfo;
@@ -5238,8 +5241,7 @@ void CVehicle::AddUpgrade(int32 modelId, int32 upgrade)
         pUpgradeDesc = &pModelInfo->GetUpgradeDescriptor(VEH_UPGRADE_FRONTLIGHTS_DAMAGED);
     CreateUpgradeAtomic(pUpgradeModel, pUpgradeDesc, pParentFrame, true);
 
-    if (pParentFrame)
-        SetComponentVisibility(pParentFrame, 1);
+    SetComponentVisibility(pParentFrame, 1);  // no test of its own on the PS2 (0x177BC4)
 
     CVehicleModelInfo *pVehicleModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex());
     CCustomCarPlateMgr::SetupClumpAfterVehicleUpgrade(
@@ -5334,7 +5336,8 @@ void CVehicle::AddReplacementUpgrade(int32 modelId, int32 component)
             RwMatrixUpdate(pMatrix);
         }
     }
-    else if (component == CAR_BUMPFRONT || component == CAR_BUMPREAR)  // the number plates
+    // not an else on the PS2, and the visibility below has no test of its own (0x178000, 0x178070)
+    if (component == CAR_BUMPFRONT || component == CAR_BUMPREAR)  // the number plates
     {
         CVehicleModelInfo *pVehicleModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);
         CCustomCarPlateMgr::SetupClumpAfterVehicleUpgrade(
@@ -5343,8 +5346,7 @@ void CVehicle::AddReplacementUpgrade(int32 modelId, int32 component)
     if (pUpgradeModel->AsDamageAtomicModelInfoPtr())
     {
         CreateReplacementAtomic(pUpgradeModel, pParentFrame, flags, true, false);
-        if (pParentFrame)
-            SetComponentVisibility(pParentFrame, VEHICLE_ATOMIC_OK);
+        SetComponentVisibility(pParentFrame, VEHICLE_ATOMIC_OK);
     }
 }
 

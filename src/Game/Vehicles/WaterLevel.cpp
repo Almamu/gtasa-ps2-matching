@@ -760,11 +760,12 @@ void CWaterLevel::AddWaveToResult(float x, float y, float *pWaterZ, float BigWav
 {
     float Val1 = 0.0f, Val2 = 0.0f, Val3 = 0.0f;
 
-    float AlongX = x * 0.5f - CMaths::Floor(x * 0.5f);
-    float AlongY = y * 0.5f - CMaths::Floor(y * 0.5f);
+    // divisions on the PS2 (0x1809AC: div.s $f20, $f12, $f0 by 2.0f)
+    float AlongX = x / 2.0f - CMaths::Floor(x / 2.0f);
+    float AlongY = y / 2.0f - CMaths::Floor(y / 2.0f);
 
-    Int32 BaseX = CMaths::Floor(x * 0.5f) * 2.0f;
-    Int32 BaseY = CMaths::Floor(y * 0.5f) * 2.0f;
+    Int32 BaseX = CMaths::Floor(x / 2.0f) * 2.0f;
+    Int32 BaseY = CMaths::Floor(y / 2.0f) * 2.0f;
 
     if (pNormal)
     {

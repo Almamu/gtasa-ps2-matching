@@ -68,7 +68,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A732C 002A71AC 2D204002 */  daddu      $a0, $s2, $zero
     /* 1A7330 002A71B0 9401A527 */  addiu      $a1, $sp, 0x194
     /* 1A7334 002A71B4 01000624 */  addiu      $a2, $zero, 0x1
-    /* 1A7338 002A71B8 04A00A0C */  jal        func_002A8010
+    /* 1A7338 002A71B8 04A00A0C */  jal        ParseToken__5CFontFPcR5CRGBAUcPc
     /* 1A733C 002A71BC 9F01A727 */   addiu     $a3, $sp, 0x19F
     /* 1A7340 002A71C0 2D904000 */  daddu      $s2, $v0, $zero
     /* 1A7344 002A71C4 00000000 */  nop

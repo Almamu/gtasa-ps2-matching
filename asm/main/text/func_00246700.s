@@ -18,7 +18,7 @@ glabel func_00246700
     /* 146894 00246714 1000B07F */  sq         $s0, 0x10($sp)
     /* 146898 00246718 343E150C */  jal        printf
     /* 14689C 0024671C 0000B4E7 */   swc1      $f20, 0x0($sp)
-    /* 1468A0 00246720 9C05040C */  jal        func_00101670
+    /* 1468A0 00246720 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1468A4 00246724 01000424 */   addiu     $a0, $zero, 0x1
     /* 1468A8 00246728 2CED090C */  jal        Initialise__6CTimerFv
     /* 1468AC 0024672C 00000000 */   nop
@@ -72,18 +72,18 @@ glabel func_00246700
     /* 146958 002467D8 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 14695C 002467DC 00000000 */   nop
     /* 146960 002467E0 12000424 */  addiu      $a0, $zero, 0x12
-    /* 146964 002467E4 9C05040C */  jal        func_00101670
+    /* 146964 002467E4 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 146968 002467E8 F00A80AF */   sw        $zero, %gp_rel(NumLights__12CPointLights)($gp)
     /* 14696C 002467EC DC0C090C */  jal        func_00243370
     /* 146970 002467F0 00000000 */   nop
-    /* 146974 002467F4 B005040C */  jal        func_001016C0
+    /* 146974 002467F4 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 146978 002467F8 00000000 */   nop
-    /* 14697C 002467FC 9C05040C */  jal        func_00101670
+    /* 14697C 002467FC 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 146980 00246800 1F000424 */   addiu     $a0, $zero, 0x1F
     /* 146984 00246804 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 146988 00246808 0C02160C */  jal        Service__12CAudioEngineFv
     /* 14698C 0024680C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
-    /* 146990 00246810 B005040C */  jal        func_001016C0
+    /* 146990 00246810 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 146994 00246814 00000000 */   nop
     /* 146998 00246818 7000013C */  lui        $at, %hi(D_006FFAA9)
     /* 14699C 0024681C 01000224 */  addiu      $v0, $zero, 0x1
@@ -94,7 +94,7 @@ glabel func_00246700
     /* 1469B0 00246830 00000000 */   nop
     /* 1469B4 00246834 CC44040C */  jal        SetLightsWithTimeOfDayColour__FP7RpWorld
     /* 1469B8 00246838 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
-    /* 1469BC 0024683C 9C05040C */  jal        func_00101670
+    /* 1469BC 0024683C 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1469C0 00246840 15000424 */   addiu     $a0, $zero, 0x15
     /* 1469C4 00246844 60BD090C */  jal        func_0026F580
     /* 1469C8 00246848 00000000 */   nop
@@ -304,7 +304,7 @@ glabel func_00246700
     /* 146CD0 00246B50 ACFA2390 */  lbu        $v1, %lo(D_006FFAAC)($at)
     /* 146CD4 00246B54 06006214 */  bne        $v1, $v0, .L00246B70
     /* 146CD8 00246B58 00000000 */   nop
-    /* 146CDC 00246B5C B005040C */  jal        func_001016C0
+    /* 146CDC 00246B5C B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 146CE0 00246B60 00000000 */   nop
     /* 146CE4 00246B64 1E000010 */  b          .L00246BE0
     /* 146CE8 00246B68 00000000 */   nop
@@ -327,7 +327,7 @@ glabel func_00246700
     /* 146D28 00246BA8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 146D2C 00246BAC 50ED090C */  jal        Update__6CTimerFv
     /* 146D30 00246BB0 00000000 */   nop
-    /* 146D34 00246BB4 B005040C */  jal        func_001016C0
+    /* 146D34 00246BB4 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 146D38 00246BB8 00000000 */   nop
     /* 146D3C 00246BBC 00000000 */  nop
   .L00246BC0:

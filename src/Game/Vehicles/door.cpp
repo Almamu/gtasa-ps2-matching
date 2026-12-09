@@ -283,7 +283,7 @@ bool CDoor::IsClosed() const
 
 bool CDoor::IsFullyOpen() const
 {
-    if (CMaths::Abs(RetDoorAngle()) >= CMaths::Abs(RetAngleWhenOpen()) - 0.5)
+    if (CMaths::Abs(RetDoorAngle()) >= CMaths::Abs(RetAngleWhenOpen()) - 0.5f)
         return true;
 
     return false;
@@ -299,7 +299,7 @@ bool CTrainDoor::IsClosed() const
 
 bool CTrainDoor::IsFullyOpen() const
 {
-    if (CMaths::Abs(RetDoorTrans()) >= CMaths::Abs(RetTranslationWhenOpen()) - 0.5)
+    if (CMaths::Abs(RetDoorTrans()) >= CMaths::Abs(RetTranslationWhenOpen()) - 0.5f)
         return true;
 
     return false;

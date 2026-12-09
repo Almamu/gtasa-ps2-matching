@@ -192,7 +192,8 @@ bool CShadows::StoreStaticShadow(u_native ID, UInt8 Type, RwTexture *pTexture, C
     DistSqr = (pCoors->x - TheCamera.GetPosition().x) * (pCoors->x - TheCamera.GetPosition().x) +
               (pCoors->y - TheCamera.GetPosition().y) * (pCoors->y - TheCamera.GetPosition().y);
 
-    if (MaxDist * MaxDist > DistSqr || MaxDist == 0.0f)
+    // the distance first on the PS2 (0x1138AC: c.lt.s $f1, $f0)
+    if (DistSqr < MaxDist * MaxDist || MaxDist == 0.0f)
     {
         if (MaxDist != 0.0f)
         {
@@ -1076,7 +1077,8 @@ void CShadows::GeneratePolysForStaticShadow(Int16 ShadowNum)
 {
     CVector ShadowPos;
     float MaxDeltaX, MaxDeltaY;
-    Int32 nLeft, nRight, nTop, nBottom, LoopX, LoopY;
+    // in the order the PS2 allocates them (0x117F84: nBottom in $s2, nTop in $s0)
+    Int32 nLeft, nBottom, nRight, nTop, LoopX, LoopY;
     float XMin, XMax, YMin, YMax;
 
     MaxDeltaX = CMaths::Abs(aStaticShadows[ShadowNum].ForwardX) + CMaths::Abs(aStaticShadows[ShadowNum].SideX);

@@ -13,7 +13,7 @@ glabel func_001126A0
     /* 12820 001126A0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 12824 001126A4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 12828 001126A8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1282C 001126AC EACC0C0C */  jal        func_003333A8
+    /* 1282C 001126AC EACC0C0C */  jal        RwOsGetFileInterface
     /* 12830 001126B0 2D808000 */   daddu     $s0, $a0, $zero
     /* 12834 001126B4 0400428C */  lw         $v0, 0x4($v0)
     /* 12838 001126B8 2D200002 */  daddu      $a0, $s0, $zero
@@ -22,7 +22,7 @@ glabel func_001126A0
     /* 12844 001126C4 2D804000 */  daddu      $s0, $v0, $zero
     /* 12848 001126C8 09000012 */  beqz       $s0, .L001126F0
     /* 1284C 001126CC 00000000 */   nop
-    /* 12850 001126D0 EACC0C0C */  jal        func_003333A8
+    /* 12850 001126D0 EACC0C0C */  jal        RwOsGetFileInterface
     /* 12854 001126D4 00000000 */   nop
     /* 12858 001126D8 0800428C */  lw         $v0, 0x8($v0)
     /* 1285C 001126DC 09F84000 */  jalr       $v0

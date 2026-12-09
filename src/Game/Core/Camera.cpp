@@ -1443,7 +1443,7 @@ void CIdleCam::ProcessIdleCamTicker()
 {
     if (lastTimePadTouched == CPad::GetPad(0)->LastTimeTouched)
     {
-        idleTickerFrames += CTimer::GetTimeElapsedInMilliseconds();
+        idleTickerFrames++;  // a frame at a time on the PS2 (0x207BCC)
     }
     else
     {
@@ -1452,10 +1452,11 @@ void CIdleCam::ProcessIdleCamTicker()
     }
 }
 
-// PC's has a body: idle for longer than timeControlsIdleForIdleToKickIn (Android's returns false)
+// PC's has a body: idle for longer than timeControlsIdleForIdleToKickIn (Android's returns false); the PS2 counts the
+// ticker in frames, the time in ms at 30 frames a second (0x207C00)
 bool CIdleCam::IsItTimeForIdleCam()
 {
-    if (idleTickerFrames > timeControlsIdleForIdleToKickIn)
+    if (idleTickerFrames > 30.0f * (timeControlsIdleForIdleToKickIn / 1000.0f))
         return true;
     return false;
 }
@@ -5234,9 +5235,10 @@ void CCamera::CalculateDerivedValues(bool bMirror, bool bUpdateOrientation)
 
     CalculateFrustumPlanes(bMirror);
 
-    if (m_cameraMatrix.xy == 0.0f && m_cameraMatrix.yy == 0.0f)
+    // through GetMatrix() on the PS2: the matrix's address kept for the second test and the store (0x21F0C4)
+    if (GetMatrix().xy == 0.0f && GetMatrix().yy == 0.0f)
     {
-        m_cameraMatrix.xy = 0.0001f;
+        GetMatrix().xy = 0.0001f;
     }
     else if (bUpdateOrientation)
     {
@@ -7480,6 +7482,7 @@ void CHeliCamSettings::RandomiseABit()
 void CHeliCamSettings::Reset()
 {
     gbLockDest = false;
+    gLockDestTimeOut = 0;  // cleared first on the PS2 too (0x228C64)
 
     gbHeliCollided = false;
     gbWeLostTheCar = false;
@@ -8801,8 +8804,9 @@ void CCam::Process_SpecialFixedForSyphon(const CVector &ThisCamsTarget, float Ta
     m_cvecTargetCoorsForFudgeInter = ThisCamsTarget;
     m_cvecTargetCoorsForFudgeInter.z += m_fSyphonModeTargetZOffSet;
     Front = ThisCamsTarget - Source;
-    // the source before the change as a temporary: Android's named copy would keep a slot of its own to the end
-    TheCamera.AvoidTheGeometry(CVector(Source), m_cvecTargetCoorsForFudgeInter, Source, FOV);
+    // the source before the change, named as Android has it: its slot is above TempRight's (0x22C9F8: addiu $a1, $sp, 0x50)
+    CVector SourceBefore = Source;
+    TheCamera.AvoidTheGeometry(SourceBefore, m_cvecTargetCoorsForFudgeInter, Source, FOV);
     Front.z += m_fSyphonModeTargetZOffSet;
 
     GetVectorsReadyForRW();

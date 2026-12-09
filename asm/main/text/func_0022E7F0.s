@@ -26,7 +26,7 @@ glabel func_0022E7F0
     /* 12E9A4 0022E824 80180300 */  sll        $v1, $v1, 2
     /* 12E9A8 0022E828 21104300 */  addu       $v0, $v0, $v1
     /* 12E9AC 0022E82C 0000508C */  lw         $s0, 0x0($v0)
-    /* 12E9B0 0022E830 9C05040C */  jal        func_00101670
+    /* 12E9B0 0022E830 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 12E9B4 0022E834 02000424 */   addiu     $a0, $zero, 0x2
     /* 12E9B8 0022E838 1D002292 */  lbu        $v0, 0x1D($s1)
     /* 12E9BC 0022E83C BC170200 */  dsll32     $v0, $v0, 30
@@ -50,7 +50,7 @@ glabel func_0022E7F0
     /* 12EA00 0022E880 180022AE */  sw         $v0, 0x18($s1)
     /* 12EA04 0022E884 00000000 */  nop
   .L0022E888:
-    /* 12EA08 0022E888 B005040C */  jal        func_001016C0
+    /* 12EA08 0022E888 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 12EA0C 0022E88C 00000000 */   nop
     /* 12EA10 0022E890 1800238E */  lw         $v1, 0x18($s1)
     /* 12EA14 0022E894 8E006010 */  beqz       $v1, .L0022EAD0

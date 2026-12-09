@@ -10,7 +10,7 @@
 nonmatching func_00266240, 0x8
 
 glabel func_00266240
-    /* 1663C0 00266240 9C050408 */  j          func_00101670
+    /* 1663C0 00266240 9C050408 */  j          PushMemId__10CMemoryMgrFi
     /* 1663C4 00266244 00000000 */   nop
 endlabel func_00266240
     /* 1663C8 00266248 00000000 */  nop

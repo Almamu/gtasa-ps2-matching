@@ -371,6 +371,10 @@ int32 CDamageManager::GetCarNodeIndexFromPanel(ePanels PanelIndex)
     case FRONT_RIGHT_PANEL:
         CarNodeIndex = CAR_WING_RF;
         break;
+    // the PS2's has the rear panels as empty cases: a jump table over 0-6 (0x64BB00)
+    case REAR_LEFT_PANEL:
+    case REAR_RIGHT_PANEL:
+        break;
     case WINDSCREEN_PANEL:
         CarNodeIndex = CAR_WINDSCREEN;
         break;
