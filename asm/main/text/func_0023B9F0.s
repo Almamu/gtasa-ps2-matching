@@ -135,7 +135,7 @@ glabel func_0023B9F0
     /* 13BD28 0023BBA8 0F004010 */  beqz       $v0, .L0023BBE8
     /* 13BD2C 0023BBAC 2D200002 */   daddu     $a0, $s0, $zero
     /* 13BD30 0023BBB0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 13BD34 0023BBB4 ECED080C */  jal        func_0023B7B0
+    /* 13BD34 0023BBB4 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13BD38 0023BBB8 06000524 */   addiu     $a1, $zero, 0x6
     /* 13BD3C 0023BBBC 01000224 */  addiu      $v0, $zero, 0x1
     /* 13BD40 0023BBC0 8400043C */  lui        $a0, %hi(D_0083D780)
@@ -149,14 +149,14 @@ glabel func_0023B9F0
     /* 13BD60 0023BBE0 50050010 */  b          .L0023D124
     /* 13BD64 0023BBE4 100003AE */   sw        $v1, 0x10($s0)
   .L0023BBE8:
-    /* 13BD68 0023BBE8 88CE080C */  jal        func_00233A20
+    /* 13BD68 0023BBE8 88CE080C */  jal        SwapTexturesRound__12CMenuManagerFUc
     /* 13BD6C 0023BBEC 2D280000 */   daddu     $a1, $zero, $zero
     /* 13BD70 0023BBF0 140000AE */  sw         $zero, 0x14($s0)
     /* 13BD74 0023BBF4 2D200002 */  daddu      $a0, $s0, $zero
     /* 13BD78 0023BBF8 180000AE */  sw         $zero, 0x18($s0)
     /* 13BD7C 0023BBFC 28000524 */  addiu      $a1, $zero, 0x28
     /* 13BD80 0023BC00 1C0000AE */  sw         $zero, 0x1C($s0)
-    /* 13BD84 0023BC04 ECED080C */  jal        func_0023B7B0
+    /* 13BD84 0023BC04 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13BD88 0023BC08 100000AE */   sw        $zero, 0x10($s0)
     /* 13BD8C 0023BC0C 45050010 */  b          .L0023D124
     /* 13BD90 0023BC10 00000000 */   nop
@@ -181,7 +181,7 @@ glabel func_0023B9F0
     /* 13BDD4 0023BC54 000000AE */  sw         $zero, 0x0($s0)
   .L0023BC58:
     /* 13BDD8 0023BC58 2D200002 */  daddu      $a0, $s0, $zero
-    /* 13BDDC 0023BC5C 88CE080C */  jal        func_00233A20
+    /* 13BDDC 0023BC5C 88CE080C */  jal        SwapTexturesRound__12CMenuManagerFUc
     /* 13BDE0 0023BC60 2D280000 */   daddu     $a1, $zero, $zero
     /* 13BDE4 0023BC64 01000324 */  addiu      $v1, $zero, 0x1
     /* 13BDE8 0023BC68 2E050010 */  b          .L0023D124

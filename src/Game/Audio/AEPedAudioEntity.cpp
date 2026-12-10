@@ -1428,6 +1428,8 @@ void CAEPedAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fVolumeOffse
 // real name unknown: named from what it does, clamping a ratio to [0, 1]. Its argument isn't bracketed, so each use
 // expands to the tokens the bytes need (a bracket is a scheduler node of its own)
 #define CLAMP_TO_UNIT(x) 0.0f > (!(1.0f < x) ? x : 1.0f) ? 0.0f : (!(1.0f < x) == 0 ? 1.0f : x)
+// The PS2's (0x55ca40): the ratios clamped after their ifs, with CLAMP, and the frequencies' multiplies the other way
+// round
 void CAEPedAudioEntity::Service()
 {
     float fRatio = 0.0f;
@@ -1452,9 +1454,11 @@ void CAEPedAudioEntity::Service()
         (m_pParentPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
          (m_pParentPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
           m_pParentPed->m_pMyVehicle->IsOpenTopCar())))
-    {
         bOnBike = true;
 
+    // the PS2 tests bOnBike for the shirt flap (0x55cb48)
+    if (bOnBike)
+    {
         float fForwardSpeed = 0.0f;
 
         fForwardSpeed = m_pParentPed->m_pMyVehicle->m_vecMoveSpeed.Magnitude();
@@ -1472,7 +1476,7 @@ void CAEPedAudioEntity::Service()
             fLogRatio = CAEAudioUtility::AudioLog10(fRatio);
 
             fShirtFlapVolume = fShirtFlapMaxVol + fLogRatio * 20.0f;
-            fShirtFlapFrequency = AE_SHIRT_FLAP_BIKE_FREQ_RANGE * fRatio + AE_SHIRT_FLAP_BIKE_MIN_FREQ;
+            fShirtFlapFrequency = fRatio * AE_SHIRT_FLAP_BIKE_FREQ_RANGE + AE_SHIRT_FLAP_BIKE_MIN_FREQ;
         }
     }
 
@@ -1488,10 +1492,7 @@ void CAEPedAudioEntity::Service()
             if (fRatio < MIN_AUDIO_FLAP_SPEED_ON_FOOT)
                 fRatio = 0.0f;
             else
-            {
                 fRatio = (fRatio - MIN_AUDIO_FLAP_SPEED_ON_FOOT) / AUDIO_FLAP_SPEED_RANGE_ON_FOOT;
-                fRatio = CLAMP_TO_UNIT(fRatio);
-            }
         }
         else
         {
@@ -1500,25 +1501,20 @@ void CAEPedAudioEntity::Service()
             CAnimBlendAssociation *pAnim =
                 RpAnimBlendClumpGetAssociation((RpClump *)m_pParentPed->m_pRwObject, "FALL_SkyDive_accel");
             if (pAnim)
-            {
                 fSkydiveRatio = pAnim->GetBlendAmount();
-                fSkydiveRatio = CLAMP_TO_UNIT(fSkydiveRatio);
-            }
+            fSkydiveRatio = CLAMP(fSkydiveRatio, 0.0f, 1.0f);
 
             pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pParentPed->m_pRwObject, "Para_decel");
             if (pAnim)
-            {
                 fParaDecelRatio = pAnim->GetBlendAmount();
-                fParaDecelRatio = CLAMP_TO_UNIT(fParaDecelRatio);
-            }
-
-            fRatio = CLAMP_TO_UNIT(fRatio);
+            fParaDecelRatio = CLAMP(fParaDecelRatio, 0.0f, 1.0f);
         }
+        fRatio = CLAMP(fRatio, 0.0f, 1.0f);
 
         fLogRatio = CAEAudioUtility::AudioLog10(fRatio);
 
         fShirtFlapVolume = fShirtFlapMaxVol + fLogRatio * 20.0f;
-        fShirtFlapFrequency = AE_SHIRT_FLAP_PARACHUTE_FREQ_RANGE * fRatio + AE_SHIRT_FLAP_PARACHUTE_MIN_FREQ;
+        fShirtFlapFrequency = fRatio * AE_SHIRT_FLAP_PARACHUTE_FREQ_RANGE + AE_SHIRT_FLAP_PARACHUTE_MIN_FREQ;
     }
 
     fShirtFlapFrequency *= AE_SHIRT_FLAP_SKYDIVE_FREQ * fSkydiveRatio + 1.0f;

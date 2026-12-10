@@ -16,7 +16,7 @@ glabel func_0088F530
     /* 1BBC 0088F53C 2000B17F */  sq         $s1, 0x20($sp)
     /* 1BC0 0088F540 2D908000 */  daddu      $s2, $a0, $zero
     /* 1BC4 0088F544 1000B07F */  sq         $s0, 0x10($sp)
-    /* 1BC8 0088F548 401D0B0C */  jal        func_002C7500
+    /* 1BC8 0088F548 401D0B0C */  jal        ImGonnaUseStreamingMemory__10CStreamingFv
     /* 1BCC 0088F54C 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 1BD0 0088F550 2C01422A */  slti       $v0, $s2, 0x12C
     /* 1BD4 0088F554 48004014 */  bnez       $v0, .L0088F678
@@ -123,7 +123,7 @@ glabel func_0088F530
     /* 1D54 0088F6D4 000050AC */  sw         $s0, 0x0($v0)
     /* 1D58 0088F6D8 D01A828F */  lw         $v0, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1D5C 0088F6DC 01004224 */  addiu      $v0, $v0, 0x1
-    /* 1D60 0088F6E0 441D0B0C */  jal        func_002C7510
+    /* 1D60 0088F6E0 441D0B0C */  jal        IHaveUsedStreamingMemory__10CStreamingFv
     /* 1D64 0088F6E4 D01A82AF */   sw        $v0, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1D68 0088F6E8 2D100002 */  daddu      $v0, $s0, $zero
     /* 1D6C 0088F6EC 4000BFDF */  ld         $ra, 0x40($sp)

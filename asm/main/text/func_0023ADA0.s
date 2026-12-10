@@ -279,7 +279,7 @@ glabel func_0023ADA0
     /* 13B2FC 0023B17C 04006010 */  beqz       $v1, .L0023B190
     /* 13B300 0023B180 01000524 */   addiu     $a1, $zero, 0x1
     /* 13B304 0023B184 2D200002 */  daddu      $a0, $s0, $zero
-    /* 13B308 0023B188 88CE080C */  jal        func_00233A20
+    /* 13B308 0023B188 88CE080C */  jal        SwapTexturesRound__12CMenuManagerFUc
     /* 13B30C 0023B18C 5E0005A2 */   sb        $a1, 0x5E($s0)
   .L0023B190:
     /* 13B310 0023B190 6B000392 */  lbu        $v1, 0x6B($s0)

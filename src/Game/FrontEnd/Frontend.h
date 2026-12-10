@@ -186,7 +186,8 @@ enum
 // that remember the last one)
 #define FRONTEND_NONE (-99)  // real name unknown
 
-// SwitchToNewScreen's screen for going back: the current screen's parent (aScreens's m_nParentScreen)
+// SwitchToNewScreen's screen for going back: PC's goes to the current screen's parent (aScreens's m_nParentScreen),
+// the PS2's does nothing with it (its screens have no parent)
 #define SCREEN_GO_BACK (-2)  // real name unknown
 
 // m_ControlMethod's values; the menu shows the default (anything else) as the mouse
@@ -394,6 +395,8 @@ public:
     bool8 m_field33;  // 0x37: CGame::InitAfterLostFocus sets it
     bool8 bPauseWhenInWidescreen;  // 0x38: lets the pause menu open while the camera is in widescreen (SwitchMenuOnAndOff)
     bool8 m_field35;  // 0x39: with m_field33, SwitchMenuOnAndOff opens the menu without its start sound
+    // PS2 only, unknown: with m_field35, JumpToGenericMessageScreen's gallery message goes on to screen 44 (0x239eb8)
+    bool8 m_fieldps2_3a;  // 0x3a
     RwInt32 m_KeyPressedCode;  // 0x3c
     int32 m_field3c;  // 0x40: the brightness; LoadSettings sets the gamma to it / 512
     float m_PrefsLOD;  // 0x44
@@ -472,6 +475,9 @@ private:
 
 public:
     bool8 m_field1ade;  // LoadSettings sets it
+    uint8 _padps2_176[0x178 - 0x176];
+    // PS2 only, unknown: DrawFrontEnd opens the screen it picks (1-8, 0x233e2c) when no options menu is up
+    Int8 m_fieldps2_178;
 private:
     eMouseButtons MouseButtonJustClicked;
     eJOY_BUTTONS JoyButtonJustClicked;

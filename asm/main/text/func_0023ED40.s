@@ -68,7 +68,7 @@ glabel func_0023ED40
     /* 13EF8C 0023EE0C 1D000324 */   addiu     $v1, $zero, 0x1D
     /* 13EF90 0023EE10 15008310 */  beq        $a0, $v1, .L0023EE68
     /* 13EF94 0023EE14 00000000 */   nop
-    /* 13EF98 0023EE18 10F9080C */  jal        func_0023E440
+    /* 13EF98 0023EE18 10F9080C */  jal        GetNumberOfMenuOptions__12CMenuManagerFv
     /* 13EF9C 0023EE1C 2D208002 */   daddu     $a0, $s4, $zero
     /* 13EFA0 0023EE20 FF004330 */  andi       $v1, $v0, 0xFF
     /* 13EFA4 0023EE24 02006128 */  slti       $at, $v1, 0x2
@@ -87,7 +87,7 @@ glabel func_0023ED40
     /* 13EFD8 0023EE58 02000524 */   addiu     $a1, $zero, 0x2
     /* 13EFDC 0023EE5C 2D208002 */  daddu      $a0, $s4, $zero
   .L0023EE60:
-    /* 13EFE0 0023EE60 ECED080C */  jal        func_0023B7B0
+    /* 13EFE0 0023EE60 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13EFE4 0023EE64 20000524 */   addiu     $a1, $zero, 0x20
   .L0023EE68:
     /* 13EFE8 0023EE68 84008392 */  lbu        $v1, 0x84($s4)
@@ -201,7 +201,7 @@ glabel func_0023ED40
     /* 13F178 0023EFF8 03006214 */  bne        $v1, $v0, .L0023F008
     /* 13F17C 0023EFFC 00000000 */   nop
   .L0023F000:
-    /* 13F180 0023F000 88CE080C */  jal        func_00233A20
+    /* 13F180 0023F000 88CE080C */  jal        SwapTexturesRound__12CMenuManagerFUc
     /* 13F184 0023F004 01000524 */   addiu     $a1, $zero, 0x1
   .L0023F008:
     /* 13F188 0023F008 2D200000 */  daddu      $a0, $zero, $zero
@@ -480,7 +480,7 @@ glabel func_0023ED40
     /* 13F514 0023F394 10018292 */  lbu        $v0, 0x110($s4)
     /* 13F518 0023F398 74024014 */  bnez       $v0, .L0023FD6C
     /* 13F51C 0023F39C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 13F520 0023F3A0 ECED080C */  jal        func_0023B7B0
+    /* 13F520 0023F3A0 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13F524 0023F3A4 2D280000 */   daddu     $a1, $zero, $zero
     /* 13F528 0023F3A8 78018282 */  lb         $v0, 0x178($s4)
     /* 13F52C 0023F3AC 0900412C */  sltiu      $at, $v0, 0x9
@@ -641,7 +641,7 @@ glabel func_0023ED40
   .L0023F5D4:
     /* 13F754 0023F5D4 2D208002 */  daddu      $a0, $s4, $zero
   .L0023F5D8:
-    /* 13F758 0023F5D8 ECED080C */  jal        func_0023B7B0
+    /* 13F758 0023F5D8 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13F75C 0023F5DC 20000524 */   addiu     $a1, $zero, 0x20
     /* 13F760 0023F5E0 71000010 */  b          .L0023F7A8
     /* 13F764 0023F5E4 76018292 */   lbu       $v0, 0x176($s4)
@@ -870,7 +870,7 @@ glabel func_0023ED40
     /* 13FA7C 0023F8FC 29000224 */   addiu     $v0, $zero, 0x29
     /* 13FA80 0023F900 44006210 */  beq        $v1, $v0, .L0023FA14
     /* 13FA84 0023F904 2D208002 */   daddu     $a0, $s4, $zero
-    /* 13FA88 0023F908 10F9080C */  jal        func_0023E440
+    /* 13FA88 0023F908 10F9080C */  jal        GetNumberOfMenuOptions__12CMenuManagerFv
     /* 13FA8C 0023F90C 00000000 */   nop
     /* 13FA90 0023F910 FF004230 */  andi       $v0, $v0, 0xFF
     /* 13FA94 0023F914 02004128 */  slti       $at, $v0, 0x2
@@ -925,7 +925,7 @@ glabel func_0023ED40
     /* 13FB50 0023F9D0 2D208002 */  daddu      $a0, $s4, $zero
   .L0023F9D4:
     /* 13FB54 0023F9D4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13FB58 0023F9D8 88CE080C */  jal        func_00233A20
+    /* 13FB58 0023F9D8 88CE080C */  jal        SwapTexturesRound__12CMenuManagerFUc
     /* 13FB5C 0023F9DC 840080A2 */   sb        $zero, 0x84($s4)
     /* 13FB60 0023F9E0 0C000010 */  b          .L0023FA14
     /* 13FB64 0023F9E4 00000000 */   nop

@@ -621,7 +621,7 @@ glabel func_00241290
   .L00241B84:
     /* 141D04 00241B84 2D202002 */  daddu      $a0, $s1, $zero
   .L00241B88:
-    /* 141D08 00241B88 10F9080C */  jal        func_0023E440
+    /* 141D08 00241B88 10F9080C */  jal        GetNumberOfMenuOptions__12CMenuManagerFv
     /* 141D0C 00241B8C 00000000 */   nop
     /* 141D10 00241B90 FF004230 */  andi       $v0, $v0, 0xFF
     /* 141D14 00241B94 02004128 */  slti       $at, $v0, 0x2
@@ -785,7 +785,7 @@ glabel func_00241290
     /* 141F70 00241DF0 84002292 */  lbu        $v0, 0x84($s1)
     /* 141F74 00241DF4 13004010 */  beqz       $v0, .L00241E44
     /* 141F78 00241DF8 00000000 */   nop
-    /* 141F7C 00241DFC 10F9080C */  jal        func_0023E440
+    /* 141F7C 00241DFC 10F9080C */  jal        GetNumberOfMenuOptions__12CMenuManagerFv
     /* 141F80 00241E00 2D202002 */   daddu     $a0, $s1, $zero
     /* 141F84 00241E04 FF004330 */  andi       $v1, $v0, 0xFF
     /* 141F88 00241E08 02006128 */  slti       $at, $v1, 0x2

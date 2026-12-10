@@ -168,31 +168,8 @@ RwBool CCarFXRenderer::InitialiseDirtTexture()
     return TRUE;
 }
 
-// pData is the dirt level: the index of the dirt texture to use
-RpMaterial *CCarFXRenderer::MaterialRemapDirtCB(RpMaterial *pMaterial, void *pData)
-{
-    UInt32 dirtLevel = (UInt32)(u_native)pData;
-    RwTexture *pTexture = RpMaterialGetTexture(pMaterial);
-
-    if (pTexture)
-    {
-        if (rwstrcmp(RwTextureGetName(pTexture), "vehiclegrunge256") == 0)
-        {
-            RpMaterialSetTexture(pMaterial, ms_aDirtTextures[dirtLevel]);
-        }
-    }
-
-    return pMaterial;
-}
-
-RpAtomic *CCarFXRenderer::AtomicRemapDirtCB(RpAtomic *pAtomic, void *pData)
-{
-    RpGeometry *pGeom = RpAtomicGetGeometry(pAtomic);
-    RpGeometryForAllMaterials(pGeom, MaterialRemapDirtCB, pData);
-
-    return pAtomic;
-}
-
+// PC's MaterialRemapDirtCB and AtomicRemapDirtCB aren't the PS2's: its main has no "vehiclegrunge256" for the material
+// callback to compare with, and the atomic callback's code is CCustomCarPlateMgr's SetCustomCarPlateCB's (0x4a4520)
 void CCarFXRenderer::RemapDirt(CVehicleModelInfo *pModelInfo, UInt32 dirtLevel)
 {
     // every slot of the model's dirt materials (m_aDirtMaterials): 16 here, where Android has 64

@@ -419,7 +419,7 @@ glabel AddToPopulation__11CPopulationFffff
     /* AABF0 001AAA70 5402A727 */  addiu      $a3, $sp, 0x254
     /* AABF4 001AAA74 46AC0046 */  mov.s      $f17, $f21
     /* AABF8 001AAA78 5002A827 */  addiu      $t0, $sp, 0x250
-    /* AABFC 001AAA7C B89C070C */  jal        func_001E72E0
+    /* AABFC 001AAA7C B89C070C */  jal        GeneratePedCreationCoors__9CPathFindFffffffP7CVectorP12CNodeAddressP12CNodeAddressPfbP7CMatrix
     /* AAC00 001AAA80 2D500000 */   daddu     $t2, $zero, $zero
     /* AAC04 001AAA84 2B100200 */  sltu       $v0, $zero, $v0
     /* AAC08 001AAA88 9F044010 */  beqz       $v0, .L001ABD08

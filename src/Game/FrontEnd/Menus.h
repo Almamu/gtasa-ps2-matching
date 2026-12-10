@@ -1,11 +1,13 @@
-// The menu screens' table (aScreens, 0x8ce008): 0xe2 bytes a screen, twelve entries of 0x12 bytes from 0xa, as
-// Android's Menus.h lays it out (the member names are Android's, which are its own guesses).
+// The menu screens' table (aScreens, the PS2's at 0x601640, PC's at 0x8ce008): 0xe0 bytes a screen on the PS2 (PC's
+// 0xe2), twelve entries of 0x12 bytes from 8 (PC's 0xa), as Android's Menus.h lays the entries out (the member names
+// are Android's, which are its own guesses).
 #pragma once
 
 #include "../Core/dma.h"
 
 // the menu screens, aScreens's indices. PC's follow Android's up to SCR_QUITTING_TO_OS, less Android's SCR_GAMEOPT
-// after SCR_QUIT
+// after SCR_QUIT. The PS2's are PC's up to SCR_SAVE_AND_CHEAT_SCR (23 here) with its SCR_GALLERY; the names after
+// it are PC's (the PS2's 24 is the controller screen, and it has 56 screens)
 enum
 {
     SCR_STATS,
@@ -14,6 +16,7 @@ enum
     SCR_AUDIO,
     SCR_DISPLAY,
     SCR_MAP,
+    SCR_GALLERY,  // PS2 only (name ours): its title is FEH_GAL, and GetNumberOfMenuOptions treats it as SCR_MAP
     SCR_NEWGAME,
     SCR_MISSIONPACKLIST,
     SCR_LOADMISSION,
@@ -77,11 +80,11 @@ struct sMenuEntry
     int8 m_Unknown10[2];
 };
 
+// The PS2's screen is 0xe0 bytes: its title, then the entries at +8 (GetNumberOfMenuOptions, 0x23e440). It has none of
+// PC's parent screen and option: going back isn't SwitchToNewScreen's (0x23b7b0)
 typedef struct
 {
     char m_szTitle[MENU_TEXT_KEY_LENGTH];
-    int8 m_nParentScreen;
-    int8 m_nParentOption;
     sMenuEntry m_aEntries[NUM_MENU_ENTRIES];
 } sMenuScreen;
 
@@ -156,6 +159,12 @@ enum
     MENUOPT_ONOFF_MP3_MEDIA_SCAN,
     MENUOPT_ONOFF_GALLERY,
 };
+
+// The PS2's actions aren't PC's (its table's yes and no are 4 and 5, its jumps 6). What its code shows, real names
+// unknown: GetNumberOfMenuOptions doesn't count 3, the table's subtitles (the questions' lines), nor 1, which no entry
+// has (PC's MENUOPT_SKIP, by its place in the test)
+#define MENUOPT_PS2_SKIP 1  // real name unknown
+#define MENU_PS2_SUBTITLE 3  // real name unknown
 
 // what a menu entry shows (sMenuEntry's m_nTextType): Android's up to the slots. PC has no SLOTAUTO and CP slots,
 // so its TI_OPTION is 12 (ProcessUserInput)

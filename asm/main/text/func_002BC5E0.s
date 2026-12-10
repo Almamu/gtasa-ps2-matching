@@ -1649,7 +1649,7 @@ glabel func_002BC5E0
     /* 1BDE98 002BDD18 ECFD0A0C */  jal        UpdateInTunnelness__8CWeatherFv
     /* 1BDE9C 002BDD1C 00000000 */   nop
     /* 1BDEA0 002BDD20 7C00043C */  lui        $a0, %hi(D_007C3C90)
-    /* 1BDEA4 002BDD24 5C62160C */  jal        func_00598970
+    /* 1BDEA4 002BDD24 5C62160C */  jal        Service__21CAEWeatherAudioEntityFv
     /* 1BDEA8 002BDD28 903C8424 */   addiu     $a0, $a0, %lo(D_007C3C90)
     /* 1BDEAC 002BDD2C 5000BFDF */  ld         $ra, 0x50($sp)
     /* 1BDEB0 002BDD30 0000B4C7 */  lwc1       $f20, 0x0($sp)

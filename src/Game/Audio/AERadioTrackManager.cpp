@@ -196,9 +196,9 @@ Int32 CAERadioTrackManager::m_nDJBanterIndexHistory[NUM_RADIO_STATIONS][RADIO_DJ
 // tracking periods), calendar arithmetic (12 months, 24 hours, 168 hours a week for the stats' timeouts) and the
 // station name's scale and place
 
+// The PS2's (0x564900) has no MP3 station or user tracks to queue
 void CAERadioTrackManager::Service(int TrackPlayTime)
 {
-    Int8 TrackIndex;
     static int OldPlayTime = -1;  // written and never read
 
     OldPlayTime = m_ActiveSettings.PlayTime;
@@ -214,18 +214,20 @@ void CAERadioTrackManager::Service(int TrackPlayTime)
         CheckForStationRetune();
     }
 
-    if (m_bStationChangePending && m_nRadioStatus == RADIO_STOPPED)
+    // the PS2 waits for the ambience track to end before either change, and copies the settings with memcpy
+    // (0x564990-0x5649e8)
+    if (m_bStationChangePending && m_nRadioStatus == RADIO_STOPPED && !AudioEngine.IsAmbienceTrackActive())
     {
         if (m_RequestedSettings.StationID == RS_OFF)
         {
-            m_ActiveSettings = m_RequestedSettings;
+            memcpy(&m_ActiveSettings, &m_RequestedSettings, sizeof(tRadioSettings));
             if (IsVehicleRadioActive())
                 m_bDisplayNewStationName = true;
             m_bStationChangePending = false;
         }
-        else if (!AudioEngine.IsAmbienceTrackActive())
+        else
         {
-            m_ActiveSettings = m_RequestedSettings;
+            memcpy(&m_ActiveSettings, &m_RequestedSettings, sizeof(tRadioSettings));
             m_nRadioStatus = RADIO_STARTING;
             if (IsVehicleRadioActive())
                 m_bDisplayNewStationName = true;
@@ -252,47 +254,13 @@ void CAERadioTrackManager::Service(int TrackPlayTime)
                 CTimer::GetCurrentTimeInPauseMode();
             m_nRadioStatus = RADIO_PLAYING;
         }
-        else if (m_ActiveSettings.PlayTime == STREAM_STATUS_NO_TRACK)
-        {
-            // PC: a user track that couldn't be opened gives way to an advert and the next user track
-            if (m_ActiveSettings.PlayingTrackID == m_ActiveSettings.TrackIDs[1] ||
-                (m_ActiveSettings.PlayingTrackID == m_ActiveSettings.TrackIDs[0] && m_ActiveSettings.TrackIDs[1] == -1))
-            {
-                TrackIndex = 0;
-                QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_ADVERT, &m_ActiveSettings);
-                QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_ActiveSettings);
-                m_nRadioStatus = RADIO_STARTING;
-            }
-        }
         break;
     case RADIO_PLAYING:
-        // PC: only the MP3 player's user tracks get here when one ends
-        if (m_ActiveSettings.StationID == RS_MP3 && m_ActiveSettings.PlayTime == STREAM_STATUS_STOPPED)
-        {
-            if (AEAudioHardware.GetActiveTrackID() == m_ActiveSettings.TrackIDs[0] &&
-                m_ActiveSettings.TrackIDs[1] != -1)
-            {
-                m_ActiveSettings.TrackIDs[0] = m_ActiveSettings.TrackIDs[1];
-                m_ActiveSettings.TrackTypes[0] = m_ActiveSettings.TrackTypes[1];
-                m_ActiveSettings.MusicTrackIndices[0] = m_ActiveSettings.MusicTrackIndices[1];
-                TrackIndex = 1;
-                QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_ActiveSettings);
-            }
-            else
-            {
-                TrackIndex = 0;
-                QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_ActiveSettings);
-                QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_ActiveSettings);
-            }
-            m_nRadioStatus = RADIO_STARTING;
-        }
-
         if (m_ActiveSettings.TrackIDs[0] == m_ActiveSettings.PlayingTrackID)
         {
             if (m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_INTRO ||
                 m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_MUSIC ||
-                m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_OUTRO ||
-                m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_USER)
+                m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_OUTRO)
                 AddMusicTrackIndexToHistory(m_ActiveSettings.StationID, m_ActiveSettings.MusicTrackIndices[0]);
             else if (m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_IDENT)
                 AddIdentIndexToHistory(m_ActiveSettings.StationID, m_ActiveSettings.TrackIDs[0]);
@@ -307,8 +275,7 @@ void CAERadioTrackManager::Service(int TrackPlayTime)
         {
             if (m_ActiveSettings.PreviousTrackType == RADIO_TRACK_TYPE_INTRO ||
                 m_ActiveSettings.PreviousTrackType == RADIO_TRACK_TYPE_MUSIC ||
-                m_ActiveSettings.PreviousTrackType == RADIO_TRACK_TYPE_OUTRO ||
-                m_ActiveSettings.PreviousTrackType == RADIO_TRACK_TYPE_USER)
+                m_ActiveSettings.PreviousTrackType == RADIO_TRACK_TYPE_OUTRO)
                 AddMusicTrackIndexToHistory(m_ActiveSettings.StationID, m_ActiveSettings.PreviousMusicTrackIndex);
             else if (m_ActiveSettings.PreviousTrackType == RADIO_TRACK_TYPE_IDENT)
                 AddIdentIndexToHistory(m_ActiveSettings.StationID, m_ActiveSettings.PreviousTrackID);
@@ -327,11 +294,18 @@ void CAERadioTrackManager::Service(int TrackPlayTime)
         CheckForTrackConcatenation();
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_STOP, 0.0f, 1.0f);
         break;
+    // the PS2's silences the radio's four channels, then stops their sounds, before the track (0x564c70-0x564d2c)
     case RADIO_STOPPING:
-        AEAudioHardware.StopTrack();
-        m_nRadioStatus = RADIO_WAITING_TO_STOP;
+        for (int i = 0; i < 4; i++)
+            AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, i, AE_VOLUME_SILENT, false);
+        m_nRadioStatus = RADIO_STOPPING_SILENCED;
         break;
     case RADIO_STOPPING_SILENCED:
+        for (int i = 0; i < 4; i++)
+        {
+            AEAudioHardware.StopSound(m_nHardwareClientHandle, i);
+            AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, i, 1.0f);
+        }
         m_nRadioStatus = RADIO_STOPPING_CHANNELS_STOPPED;
         break;
     case RADIO_STOPPING_CHANNELS_STOPPED:
@@ -339,10 +313,8 @@ void CAERadioTrackManager::Service(int TrackPlayTime)
         m_nRadioStatus = RADIO_WAITING_TO_STOP;
         break;
     case RADIO_WAITING_TO_STOP:
-        if (m_ActiveSettings.PlayTime == STREAM_STATUS_STOPPED || m_ActiveSettings.PlayTime == STREAM_STATUS_NO_TRACK)
+        if (m_ActiveSettings.PlayTime == STREAM_STATUS_STOPPED)
             m_nRadioStatus = RADIO_STOPPED;
-        else if (m_ActiveSettings.PlayTime == STREAM_STATUS_PAUSED || m_ActiveSettings.PlayTime == STREAM_STATUS_READY)
-            AEAudioHardware.StopTrack();
         break;
     }
 }
@@ -874,12 +846,29 @@ void CAERadioTrackManager::PlayRadioAnnouncement(UInt32 AnnouncementID)
 {
 }
 
+// The PS2's (0x566160) plays the track's four channels as sounds 0-3, the radio's (2, 3) and the bass's (0, 1) panned
+// left and right
 void CAERadioTrackManager::StartTrackPlayback()
 {
-    AEAudioHardware.SetChannelFlags(m_nHardwareClientHandle, RADIO_STREAM_FULL,
-                                    AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
-                                        AE_CHANNEL_MUSIC_MASTERED | AE_CHANNEL_STREAM);
-    AEAudioHardware.StartTrackPlayback();
+    CVector vLeft(-1.0f, 0.0f, 0.0f);
+    CVector vRight(1.0f, 0.0f, 0.0f);
+
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, 2, &vLeft, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, 2, 2, 0, 0,
+                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
+                                  AE_CHANNEL_MUSIC_MASTERED | AE_CHANNEL_STREAM);
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, 3, &vRight, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, 3, 3, 0, 0,
+                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
+                                  AE_CHANNEL_MUSIC_MASTERED | AE_CHANNEL_STREAM);
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, 0, &vLeft, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, 0, 0, 0, 0,
+                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
+                                  AE_CHANNEL_MUSIC_MASTERED | AE_CHANNEL_STREAM);
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, 1, &vRight, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, 1, 1, 0, 0,
+                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
+                                  AE_CHANNEL_MUSIC_MASTERED | AE_CHANNEL_STREAM);
     UpdateRadioVolumes();
 }
 
@@ -1407,12 +1396,13 @@ void CAERadioTrackManager::CheckForStationRetuneDuringPause()
     }
 }
 
+// The PS2's (0x5676f0) has no MP3 station or user tracks
 Bool8 CAERadioTrackManager::TrackRadioStation(Int8 Station, Bool8 bSkipTrack)
 {
     int i;
     Int8 TrackIndex = 0, LastMonth;
     Int32 GameClockDaysPassed, GameClockHoursPassed;
-    Int32 TotalTrackingPeriodMs = 0, CurrentTimeMs, TrackingTimeMs;
+    Int32 TrackingTimeMs, TotalTrackingPeriodMs = 0, CurrentTimeMs;
 
     // Pick the station up where it would be had it played on since StopRadio (at most 5 game hours ago): inside one of
     // the tracks it remembered, or else in the music that would follow them
@@ -1427,8 +1417,8 @@ Bool8 CAERadioTrackManager::TrackRadioStation(Int8 Station, Bool8 bSkipTrack)
                 LastMonth += 12;
             GameClockDaysPassed += CClock::daysInMonth[LastMonth];
         }
-        GameClockHoursPassed = CClock::GetGameClockHours() + GameClockDaysPassed * 24 -
-                               m_StationTrackingList[Station].GameClockHoursWhenStopped;
+        GameClockHoursPassed = GameClockDaysPassed * 24 +
+                               (CClock::GetGameClockHours() - m_StationTrackingList[Station].GameClockHoursWhenStopped);
         if (GameClockHoursPassed > 5)
             return false;
     }
@@ -1462,18 +1452,15 @@ Bool8 CAERadioTrackManager::TrackRadioStation(Int8 Station, Bool8 bSkipTrack)
             case RADIO_TRACK_TYPE_IDENT:
             case RADIO_TRACK_TYPE_ADVERT:
             case RADIO_TRACK_TYPE_DJ:
-                m_RequestedSettings.TrackIDs[0] = m_StationTrackingList[Station].OldTrackIDs[i];
-                m_RequestedSettings.TrackTypes[0] = m_StationTrackingList[Station].OldTrackTypes[i];
-                TrackIndex = 1;
-                if (Station == RS_MP3)
-                    QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_RequestedSettings);
-                else
-                    QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_INTRO, &m_RequestedSettings);
+                m_RequestedSettings.TrackIDs[TrackIndex] = m_StationTrackingList[Station].OldTrackIDs[i];
+                m_RequestedSettings.TrackTypes[TrackIndex] = m_StationTrackingList[Station].OldTrackTypes[i];
+                TrackIndex++;
+                QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_INTRO, &m_RequestedSettings);
                 break;
             case RADIO_TRACK_TYPE_OUTRO:
-                m_RequestedSettings.TrackIDs[0] = m_StationTrackingList[Station].OldTrackIDs[i];
-                m_RequestedSettings.TrackTypes[0] = m_StationTrackingList[Station].OldTrackTypes[i];
-                TrackIndex = 1;
+                m_RequestedSettings.TrackIDs[TrackIndex] = m_StationTrackingList[Station].OldTrackIDs[i];
+                m_RequestedSettings.TrackTypes[TrackIndex] = m_StationTrackingList[Station].OldTrackTypes[i];
+                TrackIndex++;
                 if (Station == RS_POLICE_BAND)
                     QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_DJ, &m_RequestedSettings);
                 else
@@ -1489,18 +1476,6 @@ Bool8 CAERadioTrackManager::TrackRadioStation(Int8 Station, Bool8 bSkipTrack)
                 {
                     m_RequestedSettings.TrackIDs[i2] = m_StationTrackingList[Station].OldTrackIDs[i + i2];
                     m_RequestedSettings.TrackTypes[i2] = m_StationTrackingList[Station].OldTrackTypes[i + i2];
-                }
-                break;
-            case RADIO_TRACK_TYPE_USER:
-                for (int i2 = 0; i2 < 2; i2++)
-                {
-                    m_RequestedSettings.TrackIDs[i2] = m_StationTrackingList[Station].OldTrackIDs[i + i2];
-                    m_RequestedSettings.TrackTypes[i2] = m_StationTrackingList[Station].OldTrackTypes[i + i2];
-                }
-                if (m_RequestedSettings.TrackIDs[1] == -1)
-                {
-                    TrackIndex = 1;
-                    QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_RequestedSettings);
                 }
                 break;
             case RADIO_TRACK_TYPE_MUSIC:
@@ -1519,13 +1494,7 @@ Bool8 CAERadioTrackManager::TrackRadioStation(Int8 Station, Bool8 bSkipTrack)
 
     if (TrackingTimeMs <= (TotalTrackingPeriodMs + 7000))
     {
-        if (Station == RS_MP3)
-        {
-            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_RequestedSettings);
-            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_RequestedSettings);
-        }
-        else
-            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_INTRO, &m_RequestedSettings);
+        QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_INTRO, &m_RequestedSettings);
         m_RequestedSettings.PlayTime = MIN(TrackingTimeMs - TotalTrackingPeriodMs, 5000);
     }
     else if (TrackingTimeMs <= (TotalTrackingPeriodMs + 155000))
@@ -1535,31 +1504,22 @@ Bool8 CAERadioTrackManager::TrackRadioStation(Int8 Station, Bool8 bSkipTrack)
     }
     else if (TrackingTimeMs <= (TotalTrackingPeriodMs + 160000))
     {
-        if (Station == RS_MP3)
+        QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_OUTRO, &m_RequestedSettings);
+        AddMusicTrackIndexToHistory(Station, m_RequestedSettings.MusicTrackIndices[TrackIndex - 1]);
+        if (Station == RS_POLICE_BAND)
+            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_DJ, &m_RequestedSettings);
+        else if (CAEAudioUtility::ResolveProbability(0.5f))
         {
-            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_RequestedSettings);
-            if (FrontEndMenuManager.m_PrefsPlayMode == AE_PLAY_MODE_RADIO && CAEAudioUtility::ResolveProbability(0.17f))
-                QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_ADVERT, &m_RequestedSettings);
+            if (CAEAudioUtility::ResolveProbability(0.5f))
+                QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_IDENT, &m_RequestedSettings);
+            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_INTRO, &m_RequestedSettings);
         }
         else
         {
-            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_OUTRO, &m_RequestedSettings);
-            AddMusicTrackIndexToHistory(Station, m_RequestedSettings.MusicTrackIndices[TrackIndex - 1]);
-            if (Station == RS_POLICE_BAND)
-                QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_DJ, &m_RequestedSettings);
-            else if (CAEAudioUtility::ResolveProbability(0.5f))
-            {
-                if (CAEAudioUtility::ResolveProbability(0.5f))
-                    QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_IDENT, &m_RequestedSettings);
-                QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_INTRO, &m_RequestedSettings);
-            }
-            else
-            {
-                if (CAEAudioUtility::ResolveProbability(0.5f))
-                    QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_IDENT, &m_RequestedSettings);
-                if (!QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_DJ, &m_RequestedSettings))
-                    QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_ADVERT, &m_RequestedSettings);
-            }
+            if (CAEAudioUtility::ResolveProbability(0.5f))
+                QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_IDENT, &m_RequestedSettings);
+            if (!QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_DJ, &m_RequestedSettings))
+                QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_ADVERT, &m_RequestedSettings);
         }
         m_RequestedSettings.PlayTime = TrackingTimeMs - TotalTrackingPeriodMs - 155000;
     }
@@ -1569,6 +1529,7 @@ Bool8 CAERadioTrackManager::TrackRadioStation(Int8 Station, Bool8 bSkipTrack)
     return true;
 }
 
+// The PS2's (0x567d60) has no MP3 station's tracks to choose
 void CAERadioTrackManager::ChooseTracksForStation(Int8 Station)
 {
     Int8 TrackIndex = 0;
@@ -1582,14 +1543,7 @@ void CAERadioTrackManager::ChooseTracksForStation(Int8 Station)
 
     if (CAEAudioUtility::ResolveProbability(0.95f))
     {
-        if (Station == RS_MP3)
-        {
-            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_RequestedSettings);
-            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_RequestedSettings);
-            if (FrontEndMenuManager.m_PrefsPlayMode == AE_PLAY_MODE_RADIO && CAEAudioUtility::ResolveProbability(0.17f))
-                QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_ADVERT, &m_RequestedSettings);
-        }
-        else if (CAEAudioUtility::ResolveProbability(0.9f))
+        if (CAEAudioUtility::ResolveProbability(0.9f))
             QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_RequestedSettings);
         else if (CAEAudioUtility::ResolveProbability(0.5f))
         {
@@ -1629,28 +1583,17 @@ void CAERadioTrackManager::ChooseTracksForStation(Int8 Station)
             if (!QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_DJ, &m_RequestedSettings))
                 QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_ADVERT, &m_RequestedSettings);
         }
-        if (Station == RS_MP3)
-            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_RequestedSettings);
-        else
-            QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_INTRO, &m_RequestedSettings);
+        QueueUpTracksForStation(Station, &TrackIndex, RADIO_TRACK_TYPE_INTRO, &m_RequestedSettings);
     }
 }
 
+// The PS2's (0x568080) has no MP3 station to test for
 Bool8 CAERadioTrackManager::QueueUpTracksForStation(Int8 Station, Int8 *pTrackIndex, Int8 TrackType,
                                                     tRadioSettings *pSettings)
 {
     switch (TrackType)
     {
     case RADIO_TRACK_TYPE_MUSIC:
-        // PC's MP3 player plays the user's tracks
-        if (Station == RS_MP3)
-        {
-            pSettings->TrackIDs[*pTrackIndex] = userTracksStuff.GetNextTrackID();
-            pSettings->TrackTypes[*pTrackIndex] = RADIO_TRACK_TYPE_USER;
-            pSettings->MusicTrackIndices[*pTrackIndex] = pSettings->TrackIDs[*pTrackIndex];
-            (*pTrackIndex)++;
-            break;
-        }
         pSettings->MusicTrackIndices[*pTrackIndex] = ChooseMusicTrackIndex(Station);
         pSettings->TrackIDs[*pTrackIndex] = gRadioMusicTracks[Station][pSettings->MusicTrackIndices[*pTrackIndex]];
         pSettings->TrackTypes[*pTrackIndex] = RADIO_TRACK_TYPE_MUSIC;
@@ -1663,8 +1606,6 @@ Bool8 CAERadioTrackManager::QueueUpTracksForStation(Int8 Station, Int8 *pTrackIn
         (*pTrackIndex)++;
         break;
     case RADIO_TRACK_TYPE_INTRO:
-        if (Station == RS_MP3)
-            return false;
         pSettings->MusicTrackIndices[*pTrackIndex] = ChooseMusicTrackIndex(Station);
         pSettings->TrackIDs[*pTrackIndex] = CAEAudioUtility::GetRandomNumberInRange(
             gRadioMusicIntros[Station][pSettings->MusicTrackIndices[*pTrackIndex]][0],
@@ -1683,8 +1624,6 @@ Bool8 CAERadioTrackManager::QueueUpTracksForStation(Int8 Station, Int8 *pTrackIn
         (*pTrackIndex)++;
         break;
     case RADIO_TRACK_TYPE_OUTRO:
-        if (Station == RS_MP3)
-            return false;
         pSettings->MusicTrackIndices[*pTrackIndex] = ChooseMusicTrackIndex(Station);
         pSettings->TrackIDs[*pTrackIndex] = CAEAudioUtility::GetRandomNumberInRange(
             gRadioMusicOutros[Station][pSettings->MusicTrackIndices[*pTrackIndex]][0],
@@ -1693,8 +1632,6 @@ Bool8 CAERadioTrackManager::QueueUpTracksForStation(Int8 Station, Int8 *pTrackIn
         (*pTrackIndex)++;
         break;
     case RADIO_TRACK_TYPE_IDENT:
-        if (Station == RS_MP3)
-            return false;
         if ((pSettings->TrackIDs[*pTrackIndex] = ChooseIdentIndex(Station)) == -1)
             return false;
         pSettings->TrackTypes[*pTrackIndex] = RADIO_TRACK_TYPE_IDENT;
@@ -1706,8 +1643,6 @@ Bool8 CAERadioTrackManager::QueueUpTracksForStation(Int8 Station, Int8 *pTrackIn
         (*pTrackIndex)++;
         break;
     case RADIO_TRACK_TYPE_DJ:
-        if (Station == RS_MP3)
-            return false;
         if ((pSettings->TrackIDs[*pTrackIndex] = ChooseDJBanterIndex(Station)) == -1)
             return false;
         pSettings->TrackTypes[*pTrackIndex] = RADIO_TRACK_TYPE_DJ;
@@ -1717,27 +1652,10 @@ Bool8 CAERadioTrackManager::QueueUpTracksForStation(Int8 Station, Int8 *pTrackIn
     return true;
 }
 
+// The PS2's (0x5684d0) has no MP3 station: no user tracks to queue again or to choose
 void CAERadioTrackManager::CheckForTrackConcatenation()
 {
-    Int8 TrackIndex = 1, OldRadioMode;
-
-    // PC: when the user track player's play mode changes to or from sequential, the next user track is chosen again
-    if (m_ActiveSettings.StationID == RS_MP3)
-    {
-        OldRadioMode = m_lastRadioMode;
-        if (OldRadioMode != userTracksStuff.GetPlayMode())
-        {
-            if ((OldRadioMode == AE_PLAY_MODE_SEQUENTIAL || userTracksStuff.GetPlayMode() == AE_PLAY_MODE_SEQUENTIAL) &&
-                m_ActiveSettings.PlayTime != -4)
-            {
-                userTracksStuff.SetLastTrackID(m_ActiveSettings.TrackIDs[0]);
-                QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_ActiveSettings);
-                AEAudioHardware.PlayTrack(m_ActiveSettings.TrackIDs[0], m_ActiveSettings.TrackIDs[1], 0,
-                                          m_ActiveSettings.TrackFlags);
-            }
-            m_lastRadioMode = userTracksStuff.GetPlayMode();
-        }
-    }
+    Int8 TrackIndex = 1;
 
     if (AEAudioHardware.GetActiveTrackID() == m_ActiveSettings.TrackIDs[1] && m_ActiveSettings.TrackIDs[1] >= 0)
     {
@@ -1756,46 +1674,36 @@ void CAERadioTrackManager::CheckForTrackConcatenation()
 
         if (m_ActiveSettings.TrackIDs[1] == -1)
         {
-            if (m_ActiveSettings.StationID == RS_MP3)
+            if (m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_INTRO ||
+                m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_MUSIC ||
+                m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_OUTRO)
             {
-                if (FrontEndMenuManager.m_PrefsPlayMode == AE_PLAY_MODE_RADIO &&
-                    CAEAudioUtility::ResolveProbability(0.17f))
-                    QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_ADVERT, &m_ActiveSettings);
-                QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_ActiveSettings);
-                QueueUpTracksForStation(RS_MP3, &TrackIndex, RADIO_TRACK_TYPE_MUSIC, &m_ActiveSettings);
-            }
-            else
-            {
-                if (m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_INTRO ||
-                    m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_MUSIC ||
-                    m_ActiveSettings.TrackTypes[0] == RADIO_TRACK_TYPE_OUTRO)
+                if (m_ActiveSettings.StationID == RS_POLICE_BAND)
+                    QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_DJ,
+                                            &m_ActiveSettings);
+                else if (m_nTracksSinceLastAdvertOrDJList[m_ActiveSettings.StationID] >= 2 ||
+                         !CAEAudioUtility::ResolveProbability(0.5f))
                 {
-                    if (m_ActiveSettings.StationID == RS_POLICE_BAND)
-                        QueueUpTracksForStation(RS_POLICE_BAND, &TrackIndex, RADIO_TRACK_TYPE_DJ, &m_ActiveSettings);
-                    else if (m_nTracksSinceLastAdvertOrDJList[m_ActiveSettings.StationID] >= 2 ||
-                             !CAEAudioUtility::ResolveProbability(0.5f))
-                    {
-                        if (CAEAudioUtility::ResolveProbability(0.5f))
-                            QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_IDENT,
-                                                    &m_ActiveSettings);
-                        if (!QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_DJ,
-                                                     &m_ActiveSettings))
-                            QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_ADVERT,
-                                                    &m_ActiveSettings);
-                    }
-                    else
-                    {
-                        if (CAEAudioUtility::ResolveProbability(0.5f))
-                            QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_IDENT,
-                                                    &m_ActiveSettings);
-                        QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_INTRO,
+                    if (CAEAudioUtility::ResolveProbability(0.5f))
+                        QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_IDENT,
                                                 &m_ActiveSettings);
-                    }
+                    if (!QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_DJ,
+                                                 &m_ActiveSettings))
+                        QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_ADVERT,
+                                                &m_ActiveSettings);
                 }
                 else
+                {
+                    if (CAEAudioUtility::ResolveProbability(0.5f))
+                        QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_IDENT,
+                                                &m_ActiveSettings);
                     QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_INTRO,
                                             &m_ActiveSettings);
+                }
             }
+            else
+                QueueUpTracksForStation(m_ActiveSettings.StationID, &TrackIndex, RADIO_TRACK_TYPE_INTRO,
+                                        &m_ActiveSettings);
         }
 
         AEAudioHardware.PlayTrack(m_ActiveSettings.TrackIDs[0], m_ActiveSettings.TrackIDs[1], 0,

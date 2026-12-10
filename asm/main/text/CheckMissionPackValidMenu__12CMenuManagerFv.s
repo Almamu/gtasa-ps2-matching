@@ -170,7 +170,7 @@ glabel CheckMissionPackValidMenu__12CMenuManagerFv
     /* 141198 00241018 00000000 */   nop
   .L0024101C:
     /* 14119C 0024101C 700780A3 */  sb         $zero, %gp_rel(bMissionPackGame__5CGame)($gp)
-    /* 1411A0 00241020 A4EC080C */  jal        func_0023B290
+    /* 1411A0 00241020 A4EC080C */  jal        DoSettingsBeforeStartingAGame__12CMenuManagerFv
     /* 1411A4 00241024 2D880000 */   daddu     $s1, $zero, $zero
     /* 1411A8 00241028 02000010 */  b          .L00241034
     /* 1411AC 0024102C 00000000 */   nop
@@ -212,7 +212,7 @@ glabel CheckMissionPackValidMenu__12CMenuManagerFv
     /* 141230 002410B0 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 141234 002410B4 00000000 */   nop
     /* 141238 002410B8 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
-    /* 14123C 002410BC A4EC080C */  jal        func_0023B290
+    /* 14123C 002410BC A4EC080C */  jal        DoSettingsBeforeStartingAGame__12CMenuManagerFv
     /* 141240 002410C0 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 141244 002410C4 370040A2 */  sb         $zero, 0x37($s2)
     /* 141248 002410C8 12000010 */  b          .L00241114

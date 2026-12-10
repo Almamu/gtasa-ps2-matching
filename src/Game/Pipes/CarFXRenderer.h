@@ -30,9 +30,6 @@ public:
     static float GetFxEnvMapLightMult();
     static RwBool InitialiseDirtTexture();
     static void RemapDirt(CVehicleModelInfo *pModelInfo, UInt32 dirtLevel);
-private:
-    static RpMaterial *MaterialRemapDirtCB(RpMaterial *pMaterial, void *pData);
-    static RpAtomic *AtomicRemapDirtCB(RpAtomic *pAtomic, void *pData);
 };
 
 // Real names unknown (invented): the PS2's other vehicle renderer, the unit between CFileLoader's and CMonsterTruck's

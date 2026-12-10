@@ -23,13 +23,13 @@ glabel func_00238320
     /* 1384C8 00238348 2DA08000 */   daddu     $s4, $a0, $zero
     /* 1384CC 0023834C 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* 1384D0 00238350 00608244 */  mtc1       $v0, $f12
-    /* 1384D4 00238354 E4EC080C */  jal        func_0023B390
+    /* 1384D4 00238354 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 1384D8 00238358 00000000 */   nop
     /* 1384DC 0023835C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1384E0 00238360 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* 1384E4 00238364 00001344 */  mfc1       $s3, $f0
     /* 1384E8 00238368 00608244 */  mtc1       $v0, $f12
-    /* 1384EC 0023836C E4EC080C */  jal        func_0023B390
+    /* 1384EC 0023836C E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 1384F0 00238370 2D208002 */   daddu     $a0, $s4, $zero
     /* 1384F4 00238374 E043033C */  lui        $v1, (0x43E00000 >> 16)
     /* 1384F8 00238378 7042023C */  lui        $v0, (0x42700000 >> 16)
@@ -38,13 +38,13 @@ glabel func_00238320
     /* 138504 00238384 01080046 */  sub.s      $f0, $f1, $f0
     /* 138508 00238388 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 13850C 0023838C 00001244 */  mfc1       $s2, $f0
-    /* 138510 00238390 E0EC080C */  jal        func_0023B380
+    /* 138510 00238390 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138514 00238394 2D208002 */   daddu     $a0, $s4, $zero
     /* 138518 00238398 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 13851C 0023839C 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* 138520 002383A0 00001144 */  mfc1       $s1, $f0
     /* 138524 002383A4 00608244 */  mtc1       $v0, $f12
-    /* 138528 002383A8 E0EC080C */  jal        func_0023B380
+    /* 138528 002383A8 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 13852C 002383AC 2D208002 */   daddu     $a0, $s4, $zero
     /* 138530 002383B0 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 138534 002383B4 5C01A427 */  addiu      $a0, $sp, 0x15C
@@ -278,7 +278,7 @@ glabel func_00238320
     /* 1388C4 00238744 2D40A000 */   daddu     $t0, $a1, $zero
     /* 1388C8 00238748 E242023C */  lui        $v0, (0x42E20000 >> 16)
     /* 1388CC 0023874C 00608244 */  mtc1       $v0, $f12
-    /* 1388D0 00238750 E4EC080C */  jal        func_0023B390
+    /* 1388D0 00238750 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 1388D4 00238754 2D208002 */   daddu     $a0, $s4, $zero
     /* 1388D8 00238758 FCFF6226 */  addiu      $v0, $s3, -0x4
     /* 1388DC 0023875C 04000326 */  addiu      $v1, $s0, 0x4
@@ -316,11 +316,11 @@ glabel func_00238320
     /* 13895C 002387DC 3001A427 */   addiu     $a0, $sp, 0x130
     /* 138960 002387E0 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 138964 002387E4 00608244 */  mtc1       $v0, $f12
-    /* 138968 002387E8 E0EC080C */  jal        func_0023B380
+    /* 138968 002387E8 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 13896C 002387EC 2D208002 */   daddu     $a0, $s4, $zero
     /* 138970 002387F0 A08B8CC7 */  lwc1       $f12, %gp_rel(D_00663D90)($gp)
     /* 138974 002387F4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 138978 002387F8 E4EC080C */  jal        func_0023B390
+    /* 138978 002387F8 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 13897C 002387FC 06050046 */   mov.s     $f20, $f0
     /* 138980 00238800 06A30046 */  mov.s      $f12, $f20
     /* 138984 00238804 44A20A0C */  jal        SetScaleLang__5CFontFff
@@ -339,7 +339,7 @@ glabel func_00238320
     /* 1389B8 00238838 2D200000 */   daddu     $a0, $zero, $zero
     /* 1389BC 0023883C A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 1389C0 00238840 00608244 */  mtc1       $v0, $f12
-    /* 1389C4 00238844 E4EC080C */  jal        func_0023B390
+    /* 1389C4 00238844 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 1389C8 00238848 2D208002 */   daddu     $a0, $s4, $zero
     /* 1389CC 0023884C 00089244 */  mtc1       $s2, $f1
     /* 1389D0 00238850 6A00043C */  lui        $a0, %hi(TheText)

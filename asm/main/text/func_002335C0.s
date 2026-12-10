@@ -94,14 +94,14 @@ glabel func_002335C0
     /* 133874 002336F4 08004014 */  bnez       $v0, .L00233718
     /* 133878 002336F8 2D200002 */   daddu     $a0, $s0, $zero
     /* 13387C 002336FC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 133880 00233700 ECED080C */  jal        func_0023B7B0
+    /* 133880 00233700 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 133884 00233704 05000524 */   addiu     $a1, $zero, 0x5
     /* 133888 00233708 840000A2 */  sb         $zero, 0x84($s0)
     /* 13388C 0023370C 03000224 */  addiu      $v0, $zero, 0x3
     /* 133890 00233710 07000010 */  b          .L00233730
     /* 133894 00233714 780102A2 */   sb        $v0, 0x178($s0)
   .L00233718:
-    /* 133898 00233718 ECED080C */  jal        func_0023B7B0
+    /* 133898 00233718 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13389C 0023371C 26000524 */   addiu     $a1, $zero, 0x26
     /* 1338A0 00233720 01000324 */  addiu      $v1, $zero, 0x1
     /* 1338A4 00233724 07000224 */  addiu      $v0, $zero, 0x7

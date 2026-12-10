@@ -47,16 +47,13 @@ void CAEWeatherAudioEntity::StaticReset()
         m_sRainSoundR.StopSoundAndForget();
 }
 
+// The PS2's (0x598970): no wind sounds of its own, and the drops' other positions made where they're used
 void CAEWeatherAudioEntity::Service()
 {
     Int16 RainDropSoundID;
     float fNewRainVolume, fRainDropVolume;
-    CVector vLeft(-1.0f, 0.0f, 0.0f);
     CVector vLeft65(-0.906f, 0.423f, 0.0f);
-    CVector vLeft115(-0.906f, -0.423f, 0.0f);
-    CVector vRight(1.0f, 0.0f, 0.0f);
     CVector vRight65(0.906f, 0.423f, 0.0f);
-    CVector vRight115(0.906f, -0.423f, 0.0f);
     CVector vRainDropPosition;
     CAESound newSound;
 
@@ -79,32 +76,6 @@ void CAEWeatherAudioEntity::Service()
             else
                 AEAudioHardware.LoadSoundBank(SND_BANK_GENRL_FRONTEND_GAME, SND_BANK_SLOT_FRONTEND_GAME);
         }
-
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AE_WEATHER_SOUND_WIND_LEFT, this))
-        {
-            if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_FRONTEND_GAME, SND_BANK_SLOT_FRONTEND_GAME))
-            {
-                newSound.Initialise(SND_BANK_SLOT_FRONTEND_GAME, SND_GENRL_FRONTEND_GAME_WIND_L, this,
-                                    vLeft65, -50.0f, 1.0f, 1.0f, 1.0f, 0, 0x1005, 0.0f, 0);
-                newSound.SetAudioEvent(AE_WEATHER_SOUND_WIND_LEFT);
-                AESoundManager.RequestNewSound(&newSound);
-            }
-            else
-                AEAudioHardware.LoadSoundBank(SND_BANK_GENRL_FRONTEND_GAME, SND_BANK_SLOT_FRONTEND_GAME);
-        }
-
-        if (!AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AE_WEATHER_SOUND_WIND_RIGHT, this))
-        {
-            if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_FRONTEND_GAME, SND_BANK_SLOT_FRONTEND_GAME))
-            {
-                newSound.Initialise(SND_BANK_SLOT_FRONTEND_GAME, SND_GENRL_FRONTEND_GAME_WIND_R, this,
-                                    vRight65, -50.0f, 1.0f, 1.0f, 1.0f, 0, 0x1025, 0.0f, 50);
-                newSound.SetAudioEvent(AE_WEATHER_SOUND_WIND_RIGHT);
-                AESoundManager.RequestNewSound(&newSound);
-            }
-            else
-                AEAudioHardware.LoadSoundBank(SND_BANK_GENRL_FRONTEND_GAME, SND_BANK_SLOT_FRONTEND_GAME);
-        }
     }
 
     if (CWeather::Rain <= 0.0f || CCullZones::PlayerNoRain() || CCullZones::CamNoRain() || CGame::currArea)
@@ -114,8 +85,8 @@ void CAEWeatherAudioEntity::Service()
         // MAX and MIN as macros here and at the two steps below: libGTASA's rows 205, 217 and 219 have no column for
         // the compare (written out, each compare adds one)
         m_sfRainVolume = MAX(m_sfRainVolume, -50.0f);
-        fNewRainVolume = m_pAudioEventVolumes[AUDIO_EVENT_RAIN] +
-                         CMaths::Log10((CWeather::Rain - 0.2f > 0.0f ? CWeather::Rain - 0.2f : 0.0f) / 0.8f) * 20.0f;
+        // the PS2's volume follows the rain itself (0x598b54)
+        fNewRainVolume = m_pAudioEventVolumes[AUDIO_EVENT_RAIN] + CMaths::Log10(CWeather::Rain) * 20.0f;
     }
 
     if (fNewRainVolume < m_sfRainVolume)
@@ -161,7 +132,7 @@ void CAEWeatherAudioEntity::Service()
                 if (CAEAudioUtility::ResolveProbability(0.5f))
                     vRainDropPosition = vLeft65;
                 else
-                    vRainDropPosition = vLeft115;
+                    vRainDropPosition = CVector(-0.906f, -0.423f, 0.0f);
 
                 newSound.Initialise(SND_BANK_SLOT_WEATHER, RainDropSoundID, this,
                                     vRainDropPosition, fRainDropVolume, 1.0f, 1.0f, 1.0f, 0,
@@ -200,7 +171,7 @@ void CAEWeatherAudioEntity::Service()
                 if (CAEAudioUtility::ResolveProbability(0.5f))
                     vRainDropPosition = vRight65;
                 else
-                    vRainDropPosition = vRight115;
+                    vRainDropPosition = CVector(0.906f, -0.423f, 0.0f);
 
                 newSound.Initialise(SND_BANK_SLOT_WEATHER, RainDropSoundID, this,
                                     vRainDropPosition, fRainDropVolume, 1.0f, 1.0f, 1.0f, 0,

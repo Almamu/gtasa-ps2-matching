@@ -18,7 +18,7 @@ glabel func_00233960
     /* 133AF4 00233974 70018390 */  lbu        $v1, 0x170($a0)
     /* 133AF8 00233978 22006010 */  beqz       $v1, .L00233A04
     /* 133AFC 0023397C 2D808000 */   daddu     $s0, $a0, $zero
-    /* 133B00 00233980 88CE080C */  jal        func_00233A20
+    /* 133B00 00233980 88CE080C */  jal        SwapTexturesRound__12CMenuManagerFUc
     /* 133B04 00233984 2D280000 */   daddu     $a1, $zero, $zero
     /* 133B08 00233988 6000043C */  lui        $a0, %hi(D_005F9F68)
     /* 133B0C 0023398C D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc

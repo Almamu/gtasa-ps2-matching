@@ -13,6 +13,10 @@
    3c7b3c: move $s4, $v0 after CColModel's constructor), which Metrowerks does only with exceptions off */
 #pragma exceptions off
 
+/* and without static objects' destructors: the game registers none (no __register_global_object in its code), a
+   function's static object (CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire's CPhysical, 598490) included */
+#pragma no_static_dtors on
+
 #define __int64 long long
 #define __forceinline inline
 #define __inline inline

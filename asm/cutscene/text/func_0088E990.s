@@ -40,7 +40,7 @@ glabel func_0088E990
     /* 107C 0088E9FC 2C00A28F */  lw         $v0, 0x2C($sp)
     /* 1080 0088EA00 D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 1084 0088EA04 80220200 */   sll       $a0, $v0, 10
-    /* 1088 0088EA08 401D0B0C */  jal        func_002C7500
+    /* 1088 0088EA08 401D0B0C */  jal        ImGonnaUseStreamingMemory__10CStreamingFv
     /* 108C 0088EA0C 00000000 */   nop
     /* 1090 0088EA10 2800A28F */  lw         $v0, 0x28($sp)
     /* 1094 0088EA14 2D200002 */  daddu      $a0, $s0, $zero
@@ -60,7 +60,7 @@ glabel func_0088E990
     /* 10CC 0088EA4C 803DE724 */  addiu      $a3, $a3, %lo(D_00893D80)
     /* 10D0 0088EA50 BC2C040C */  jal        CreateAssociations__20CAnimBlendAssocGroupFPCcPCcPCci
     /* 10D4 0088EA54 20000824 */   addiu     $t0, $zero, 0x20
-    /* 10D8 0088EA58 441D0B0C */  jal        func_002C7510
+    /* 10D8 0088EA58 441D0B0C */  jal        IHaveUsedStreamingMemory__10CStreamingFv
     /* 10DC 0088EA5C 00000000 */   nop
     /* 10E0 0088EA60 01000224 */  addiu      $v0, $zero, 0x1
     /* 10E4 0088EA64 04000010 */  b          .L0088EA78
@@ -91,7 +91,7 @@ glabel func_0088E990
     /* 1140 0088EAC0 2C00A727 */   addiu     $a3, $sp, 0x2C
     /* 1144 0088EAC4 12004010 */  beqz       $v0, .L0088EB10
     /* 1148 0088EAC8 00000000 */   nop
-    /* 114C 0088EACC 401D0B0C */  jal        func_002C7500
+    /* 114C 0088EACC 401D0B0C */  jal        ImGonnaUseStreamingMemory__10CStreamingFv
     /* 1150 0088EAD0 00000000 */   nop
     /* 1154 0088EAD4 2800A28F */  lw         $v0, 0x28($sp)
     /* 1158 0088EAD8 2D200002 */  daddu      $a0, $s0, $zero
@@ -102,7 +102,7 @@ glabel func_0088E990
     /* 116C 0088EAEC 2D280002 */  daddu      $a1, $s0, $zero
     /* 1170 0088EAF0 B049220C */  jal        func_008926C0
     /* 1174 0088EAF4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
-    /* 1178 0088EAF8 441D0B0C */  jal        func_002C7510
+    /* 1178 0088EAF8 441D0B0C */  jal        IHaveUsedStreamingMemory__10CStreamingFv
     /* 117C 0088EAFC 00000000 */   nop
     /* 1180 0088EB00 01000224 */  addiu      $v0, $zero, 0x1
     /* 1184 0088EB04 04000010 */  b          .L0088EB18

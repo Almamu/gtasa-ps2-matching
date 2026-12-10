@@ -39,18 +39,18 @@ glabel func_00239880
     /* 139A68 002398E8 B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 139A6C 002398EC 01000424 */   addiu     $a0, $zero, 0x1
     /* 139A70 002398F0 A48B8CC7 */  lwc1       $f12, %gp_rel(D_00663D94)($gp)
-    /* 139A74 002398F4 E0EC080C */  jal        func_0023B380
+    /* 139A74 002398F4 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139A78 002398F8 2D202002 */   daddu     $a0, $s1, $zero
     /* 139A7C 002398FC 9C898CC7 */  lwc1       $f12, %gp_rel(D_00663B8C)($gp)
     /* 139A80 00239900 2D202002 */  daddu      $a0, $s1, $zero
-    /* 139A84 00239904 E4EC080C */  jal        func_0023B390
+    /* 139A84 00239904 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139A88 00239908 06050046 */   mov.s     $f20, $f0
     /* 139A8C 0023990C 06A30046 */  mov.s      $f12, $f20
     /* 139A90 00239910 44A20A0C */  jal        SetScaleLang__5CFontFff
     /* 139A94 00239914 46030046 */   mov.s     $f13, $f0
     /* 139A98 00239918 0C44023C */  lui        $v0, (0x440C0000 >> 16)
     /* 139A9C 0023991C 00608244 */  mtc1       $v0, $f12
-    /* 139AA0 00239920 E0EC080C */  jal        func_0023B380
+    /* 139AA0 00239920 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139AA4 00239924 2D202002 */   daddu     $a0, $s1, $zero
     /* 139AA8 00239928 D4A20A0C */  jal        SetWrapx__5CFontFf
     /* 139AAC 0023992C 06030046 */   mov.s     $f12, $f0
@@ -87,11 +87,11 @@ glabel func_00239880
     /* 139B24 002399A4 20FE8424 */   addiu     $a0, $a0, %lo(gGxtString)
     /* 139B28 002399A8 8C42023C */  lui        $v0, (0x428C0000 >> 16)
     /* 139B2C 002399AC 00608244 */  mtc1       $v0, $f12
-    /* 139B30 002399B0 E0EC080C */  jal        func_0023B380
+    /* 139B30 002399B0 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139B34 002399B4 2D202002 */   daddu     $a0, $s1, $zero
     /* 139B38 002399B8 06050046 */  mov.s      $f20, $f0
     /* 139B3C 002399BC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 139B40 002399C0 E4EC080C */  jal        func_0023B390
+    /* 139B40 002399C0 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139B44 002399C4 06AB0046 */   mov.s     $f12, $f21
     /* 139B48 002399C8 6A00043C */  lui        $a0, %hi(gGxtString)
     /* 139B4C 002399CC 06A30046 */  mov.s      $f12, $f20
@@ -100,7 +100,7 @@ glabel func_00239880
     /* 139B58 002399D8 46030046 */   mov.s     $f13, $f0
     /* 139B5C 002399DC 8C42023C */  lui        $v0, (0x428C0000 >> 16)
     /* 139B60 002399E0 00608244 */  mtc1       $v0, $f12
-    /* 139B64 002399E4 E4EC080C */  jal        func_0023B390
+    /* 139B64 002399E4 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139B68 002399E8 2D202002 */   daddu     $a0, $s1, $zero
     /* 139B6C 002399EC 40AD0046 */  add.s      $f21, $f21, $f0
   .L002399F0:

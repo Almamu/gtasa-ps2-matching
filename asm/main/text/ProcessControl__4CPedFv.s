@@ -17,7 +17,7 @@ glabel ProcessControl__4CPedFv
     /* 94C90 00194B10 2D888000 */  daddu      $s1, $a0, $zero
     /* 94C94 00194B14 1000B07F */  sq         $s0, 0x10($sp)
     /* 94C98 00194B18 34012426 */  addiu      $a0, $s1, 0x134
-    /* 94C9C 00194B1C 9072150C */  jal        func_0055CA40
+    /* 94C9C 00194B1C 9072150C */  jal        Service__17CAEPedAudioEntityFv
     /* 94CA0 00194B20 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 94CA4 00194B24 1073060C */  jal        IsPlayer__4CPedCFv
     /* 94CA8 00194B28 2D202002 */   daddu     $a0, $s1, $zero

@@ -894,15 +894,19 @@ UInt8 CPathFind::GeneratePedCreationCoors(float CentreX, float CentreY, float Mi
                                         DiffY = Coors.y - CentreY;
                                         Dist = CMaths::Sqrt(DiffX * DiffX + DiffY * DiffY);
 
+                                        // the PS2 clears bOnScreen first and sets it on a hit (0x1e79f8, the clear in
+                                        // pInvCam's test's delay slot)
+                                        bOnScreen = false;
                                         if (pInvCam)
                                         {
-                                            bOnScreen = TheCamera.IsSphereVisible(
-                                                Coors, PF_PED_CREATION_VISIBLE_RADIUS, pInvCam);
+                                            if (TheCamera.IsSphereVisible(Coors, PF_PED_CREATION_VISIBLE_RADIUS,
+                                                                          pInvCam))
+                                                bOnScreen = true;
                                         }
                                         else
                                         {
-                                            bOnScreen = TheCamera.IsSphereVisible(
-                                                Coors, PF_PED_CREATION_VISIBLE_RADIUS);
+                                            if (TheCamera.IsSphereVisible(Coors, PF_PED_CREATION_VISIBLE_RADIUS))
+                                                bOnScreen = true;
                                         }
 
                                         if ((bOnScreen && Dist > MinRad && Dist < MaxRad) ||

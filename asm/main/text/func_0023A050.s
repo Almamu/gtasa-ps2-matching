@@ -26,7 +26,7 @@ glabel func_0023A050
     /* 13A204 0023A084 0000B07F */  sq         $s0, 0x0($sp)
     /* 13A208 0023A088 2D88C000 */  daddu      $s1, $a2, $zero
     /* 13A20C 0023A08C 2D80E000 */  daddu      $s0, $a3, $zero
-    /* 13A210 0023A090 10F9080C */  jal        func_0023E440
+    /* 13A210 0023A090 10F9080C */  jal        GetNumberOfMenuOptions__12CMenuManagerFv
     /* 13A214 0023A094 AF00A8A3 */   sb        $t0, 0xAF($sp)
     /* 13A218 0023A098 FF004230 */  andi       $v0, $v0, 0xFF
     /* 13A21C 0023A09C 02004128 */  slti       $at, $v0, 0x2
@@ -49,8 +49,8 @@ glabel func_0023A050
     /* 13A260 0023A0E0 03000524 */   addiu     $a1, $zero, 0x3
   .L0023A0E4:
     /* 13A264 0023A0E4 6000838E */  lw         $v1, 0x60($s4)
-    /* 13A268 0023A0E8 6000043C */  lui        $a0, %hi(D_00601640)
-    /* 13A26C 0023A0EC 40168424 */  addiu      $a0, $a0, %lo(D_00601640)
+    /* 13A268 0023A0E8 6000043C */  lui        $a0, %hi(aScreens)
+    /* 13A26C 0023A0EC 40168424 */  addiu      $a0, $a0, %lo(aScreens)
     /* 13A270 0023A0F0 01000224 */  addiu      $v0, $zero, 0x1
     /* 13A274 0023A0F4 01006324 */  addiu      $v1, $v1, 0x1
     /* 13A278 0023A0F8 04000010 */  b          .L0023A10C
@@ -96,7 +96,7 @@ glabel func_0023A050
   .L0023A188:
     /* 13A308 0023A188 2D208002 */  daddu      $a0, $s4, $zero
   .L0023A18C:
-    /* 13A30C 0023A18C 10F9080C */  jal        func_0023E440
+    /* 13A30C 0023A18C 10F9080C */  jal        GetNumberOfMenuOptions__12CMenuManagerFv
     /* 13A310 0023A190 00000000 */   nop
     /* 13A314 0023A194 FF004330 */  andi       $v1, $v0, 0xFF
     /* 13A318 0023A198 02006128 */  slti       $at, $v1, 0x2
@@ -132,9 +132,9 @@ glabel func_0023A050
     /* 13A38C 0023A20C 2A086600 */  slt        $at, $v1, $a2
     /* 13A390 0023A210 1B002010 */  beqz       $at, .L0023A280
     /* 13A394 0023A214 FFFFC324 */   addiu     $v1, $a2, -0x1
-    /* 13A398 0023A218 6000063C */  lui        $a2, %hi(D_00601640)
+    /* 13A398 0023A218 6000063C */  lui        $a2, %hi(aScreens)
     /* 13A39C 0023A21C 600083AE */  sw         $v1, 0x60($s4)
-    /* 13A3A0 0023A220 4016C624 */  addiu      $a2, $a2, %lo(D_00601640)
+    /* 13A3A0 0023A220 4016C624 */  addiu      $a2, $a2, %lo(aScreens)
     /* 13A3A4 0023A224 04000010 */  b          .L0023A238
     /* 13A3A8 0023A228 01000324 */   addiu     $v1, $zero, 0x1
   .L0023A22C:
@@ -169,8 +169,8 @@ glabel func_0023A050
     /* 13A410 0023A290 71018682 */  lb         $a2, 0x171($s4)
     /* 13A414 0023A294 C0180500 */  sll        $v1, $a1, 3
     /* 13A418 0023A298 21186500 */  addu       $v1, $v1, $a1
-    /* 13A41C 0023A29C 6000043C */  lui        $a0, %hi(D_00601640)
-    /* 13A420 0023A2A0 40168424 */  addiu      $a0, $a0, %lo(D_00601640)
+    /* 13A41C 0023A29C 6000043C */  lui        $a0, %hi(aScreens)
+    /* 13A420 0023A2A0 40168424 */  addiu      $a0, $a0, %lo(aScreens)
     /* 13A424 0023A2A4 40180300 */  sll        $v1, $v1, 1
     /* 13A428 0023A2A8 C0280600 */  sll        $a1, $a2, 3
     /* 13A42C 0023A2AC 2328A600 */  subu       $a1, $a1, $a2
@@ -189,9 +189,9 @@ glabel func_0023A050
   .L0023A2DC:
     /* 13A45C 0023A2DC 71018782 */  lb         $a3, 0x171($s4)
   .L0023A2E0:
-    /* 13A460 0023A2E0 6000063C */  lui        $a2, %hi(D_00601640)
+    /* 13A460 0023A2E0 6000063C */  lui        $a2, %hi(aScreens)
     /* 13A464 0023A2E4 6000858E */  lw         $a1, 0x60($s4)
-    /* 13A468 0023A2E8 4016C624 */  addiu      $a2, $a2, %lo(D_00601640)
+    /* 13A468 0023A2E8 4016C624 */  addiu      $a2, $a2, %lo(aScreens)
     /* 13A46C 0023A2EC 01000324 */  addiu      $v1, $zero, 0x1
     /* 13A470 0023A2F0 C0200700 */  sll        $a0, $a3, 3
     /* 13A474 0023A2F4 23388700 */  subu       $a3, $a0, $a3
@@ -274,10 +274,10 @@ glabel func_0023A050
     /* 13A5A0 0023A420 3A0082A2 */   sb        $v0, 0x3A($s4)
     /* 13A5A4 0023A424 11004010 */  beqz       $v0, .L0023A46C
     /* 13A5A8 0023A428 2D208002 */   daddu     $a0, $s4, $zero
-    /* 13A5AC 0023A42C ECED080C */  jal        func_0023B7B0
+    /* 13A5AC 0023A42C ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13A5B0 0023A430 06000524 */   addiu     $a1, $zero, 0x6
     /* 13A5B4 0023A434 2D208002 */  daddu      $a0, $s4, $zero
-    /* 13A5B8 0023A438 88CE080C */  jal        func_00233A20
+    /* 13A5B8 0023A438 88CE080C */  jal        SwapTexturesRound__12CMenuManagerFUc
     /* 13A5BC 0023A43C 01000524 */   addiu     $a1, $zero, 0x1
     /* 13A5C0 0023A440 01000224 */  addiu      $v0, $zero, 0x1
     /* 13A5C4 0023A444 8400043C */  lui        $a0, %hi(D_0083D780)
@@ -296,7 +296,7 @@ glabel func_0023A050
     /* 13A5F4 0023A474 180080AE */  sw         $zero, 0x18($s4)
     /* 13A5F8 0023A478 28000524 */  addiu      $a1, $zero, 0x28
     /* 13A5FC 0023A47C 1C0080AE */  sw         $zero, 0x1C($s4)
-    /* 13A600 0023A480 ECED080C */  jal        func_0023B7B0
+    /* 13A600 0023A480 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13A604 0023A484 100080AE */   sw        $zero, 0x10($s4)
     /* 13A608 0023A488 50010010 */  b          .L0023A9CC
     /* 13A60C 0023A48C 00000000 */   nop
@@ -304,10 +304,10 @@ glabel func_0023A050
     /* 13A610 0023A490 3A008292 */  lbu        $v0, 0x3A($s4)
     /* 13A614 0023A494 10004014 */  bnez       $v0, .L0023A4D8
     /* 13A618 0023A498 2D208002 */   daddu     $a0, $s4, $zero
-    /* 13A61C 0023A49C ECED080C */  jal        func_0023B7B0
+    /* 13A61C 0023A49C ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13A620 0023A4A0 00000000 */   nop
     /* 13A624 0023A4A4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 13A628 0023A4A8 88CE080C */  jal        func_00233A20
+    /* 13A628 0023A4A8 88CE080C */  jal        SwapTexturesRound__12CMenuManagerFUc
     /* 13A62C 0023A4AC 01000524 */   addiu     $a1, $zero, 0x1
     /* 13A630 0023A4B0 01000224 */  addiu      $v0, $zero, 0x1
     /* 13A634 0023A4B4 8400043C */  lui        $a0, %hi(D_0083D780)
@@ -358,7 +358,7 @@ glabel func_0023A050
     /* 13A6D0 0023A550 2118A300 */  addu       $v1, $a1, $v1
     /* 13A6D4 0023A554 21104300 */  addu       $v0, $v0, $v1
     /* 13A6D8 0023A558 00004580 */  lb         $a1, 0x0($v0)
-    /* 13A6DC 0023A55C ECED080C */  jal        func_0023B7B0
+    /* 13A6DC 0023A55C ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13A6E0 0023A560 2D208002 */   daddu     $a0, $s4, $zero
     /* 13A6E4 0023A564 19010010 */  b          .L0023A9CC
     /* 13A6E8 0023A568 00000000 */   nop
@@ -368,7 +368,7 @@ glabel func_0023A050
     /* 13A6F4 0023A574 09000524 */  addiu      $a1, $zero, 0x9
     /* 13A6F8 0023A578 21105400 */  addu       $v0, $v0, $s4
     /* 13A6FC 0023A57C 77FF4290 */  lbu        $v0, -0x89($v0)
-    /* 13A700 0023A580 ECED080C */  jal        func_0023B7B0
+    /* 13A700 0023A580 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13A704 0023A584 750182A2 */   sb        $v0, 0x175($s4)
     /* 13A708 0023A588 10010010 */  b          .L0023A9CC
     /* 13A70C 0023A58C 00000000 */   nop
@@ -482,19 +482,19 @@ glabel func_0023A050
     /* 13A894 0023A714 0600E012 */  beqz       $s7, .L0023A730
     /* 13A898 0023A718 2D208002 */   daddu     $a0, $s4, $zero
     /* 13A89C 0023A71C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 13A8A0 0023A720 ECED080C */  jal        func_0023B7B0
+    /* 13A8A0 0023A720 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13A8A4 0023A724 08000524 */   addiu     $a1, $zero, 0x8
     /* 13A8A8 0023A728 A8000010 */  b          .L0023A9CC
     /* 13A8AC 0023A72C 00000000 */   nop
   .L0023A730:
-    /* 13A8B0 0023A730 ECED080C */  jal        func_0023B7B0
+    /* 13A8B0 0023A730 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13A8B4 0023A734 07000524 */   addiu     $a1, $zero, 0x7
     /* 13A8B8 0023A738 70078293 */  lbu        $v0, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 13A8BC 0023A73C 0E004018 */  blez       $v0, .L0023A778
     /* 13A8C0 0023A740 00000000 */   nop
     /* 13A8C4 0023A744 71018482 */  lb         $a0, 0x171($s4)
-    /* 13A8C8 0023A748 6000023C */  lui        $v0, %hi(D_00601640)
-    /* 13A8CC 0023A74C 40164224 */  addiu      $v0, $v0, %lo(D_00601640)
+    /* 13A8C8 0023A748 6000023C */  lui        $v0, %hi(aScreens)
+    /* 13A8CC 0023A74C 40164224 */  addiu      $v0, $v0, %lo(aScreens)
     /* 13A8D0 0023A750 00A88527 */  addiu      $a1, $gp, %gp_rel(D_006659F0)
     /* 13A8D4 0023A754 08000624 */  addiu      $a2, $zero, 0x8
     /* 13A8D8 0023A758 C0180400 */  sll        $v1, $a0, 3
@@ -507,8 +507,8 @@ glabel func_0023A050
     /* 13A8F4 0023A774 00000000 */   nop
   .L0023A778:
     /* 13A8F8 0023A778 71018482 */  lb         $a0, 0x171($s4)
-    /* 13A8FC 0023A77C 6000023C */  lui        $v0, %hi(D_00601640)
-    /* 13A900 0023A780 40164224 */  addiu      $v0, $v0, %lo(D_00601640)
+    /* 13A8FC 0023A77C 6000023C */  lui        $v0, %hi(aScreens)
+    /* 13A900 0023A780 40164224 */  addiu      $v0, $v0, %lo(aScreens)
     /* 13A904 0023A784 08A88527 */  addiu      $a1, $gp, %gp_rel(D_006659F8)
     /* 13A908 0023A788 08000624 */  addiu      $a2, $zero, 0x8
     /* 13A90C 0023A78C C0180400 */  sll        $v1, $a0, 3
@@ -521,7 +521,7 @@ glabel func_0023A050
     /* 13A928 0023A7A8 00000000 */   nop
   .L0023A7AC:
     /* 13A92C 0023A7AC 2D208002 */  daddu      $a0, $s4, $zero
-    /* 13A930 0023A7B0 ECED080C */  jal        func_0023B7B0
+    /* 13A930 0023A7B0 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13A934 0023A7B4 03000524 */   addiu     $a1, $zero, 0x3
     /* 13A938 0023A7B8 84000010 */  b          .L0023A9CC
     /* 13A93C 0023A7BC 00000000 */   nop
@@ -533,14 +533,14 @@ glabel func_0023A050
     /* 13A950 0023A7D0 760182A2 */   sb        $v0, 0x176($s4)
   .L0023A7D4:
     /* 13A954 0023A7D4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 13A958 0023A7D8 ECED080C */  jal        func_0023B7B0
+    /* 13A958 0023A7D8 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13A95C 0023A7DC 1D000524 */   addiu     $a1, $zero, 0x1D
     /* 13A960 0023A7E0 10018292 */  lbu        $v0, 0x110($s4)
     /* 13A964 0023A7E4 79004014 */  bnez       $v0, .L0023A9CC
     /* 13A968 0023A7E8 00000000 */   nop
     /* 13A96C 0023A7EC 71018482 */  lb         $a0, 0x171($s4)
-    /* 13A970 0023A7F0 6000023C */  lui        $v0, %hi(D_00601640)
-    /* 13A974 0023A7F4 40164224 */  addiu      $v0, $v0, %lo(D_00601640)
+    /* 13A970 0023A7F0 6000023C */  lui        $v0, %hi(aScreens)
+    /* 13A974 0023A7F4 40164224 */  addiu      $v0, $v0, %lo(aScreens)
     /* 13A978 0023A7F8 10A88527 */  addiu      $a1, $gp, %gp_rel(D_00665A00)
     /* 13A97C 0023A7FC 08000624 */  addiu      $a2, $zero, 0x8
     /* 13A980 0023A800 C0180400 */  sll        $v1, $a0, 3
@@ -580,7 +580,7 @@ glabel func_0023A050
     /* 13AA00 0023A880 0200412C */  sltiu      $at, $v0, 0x2
     /* 13AA04 0023A884 51002014 */  bnez       $at, .L0023A9CC
     /* 13AA08 0023A888 2D208002 */   daddu     $a0, $s4, $zero
-    /* 13AA0C 0023A88C ECED080C */  jal        func_0023B7B0
+    /* 13AA0C 0023A88C ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13AA10 0023A890 0C000524 */   addiu     $a1, $zero, 0xC
     /* 13AA14 0023A894 4D000010 */  b          .L0023A9CC
     /* 13AA18 0023A898 00000000 */   nop
@@ -594,7 +594,7 @@ glabel func_0023A050
     /* 13AA34 0023A8B4 0000638C */  lw         $v1, 0x0($v1)
     /* 13AA38 0023A8B8 44006210 */  beq        $v1, $v0, .L0023A9CC
     /* 13AA3C 0023A8BC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 13AA40 0023A8C0 ECED080C */  jal        func_0023B7B0
+    /* 13AA40 0023A8C0 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13AA44 0023A8C4 0D000524 */   addiu     $a1, $zero, 0xD
     /* 13AA48 0023A8C8 40000010 */  b          .L0023A9CC
     /* 13AA4C 0023A8CC 00000000 */   nop
@@ -612,7 +612,7 @@ glabel func_0023A050
     /* 13AA78 0023A8F8 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 13AA7C 0023A8FC 2D208002 */  daddu      $a0, $s4, $zero
     /* 13AA80 0023A900 730182A2 */  sb         $v0, 0x173($s4)
-    /* 13AA84 0023A904 ECED080C */  jal        func_0023B7B0
+    /* 13AA84 0023A904 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13AA88 0023A908 12000524 */   addiu     $a1, $zero, 0x12
     /* 13AA8C 0023A90C 2F000010 */  b          .L0023A9CC
     /* 13AA90 0023A910 00000000 */   nop
@@ -635,7 +635,7 @@ glabel func_0023A050
     /* 13AAD0 0023A950 2D500000 */   daddu     $t2, $zero, $zero
     /* 13AAD4 0023A954 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 13AAD8 0023A958 00000000 */   nop
-    /* 13AADC 0023A95C A4EC080C */  jal        func_0023B290
+    /* 13AADC 0023A95C A4EC080C */  jal        DoSettingsBeforeStartingAGame__12CMenuManagerFv
     /* 13AAE0 0023A960 2D208002 */   daddu     $a0, $s4, $zero
     /* 13AAE4 0023A964 19000010 */  b          .L0023A9CC
     /* 13AAE8 0023A968 00000000 */   nop
@@ -657,7 +657,7 @@ glabel func_0023A050
     /* 13AB24 0023A9A4 2D500000 */   daddu     $t2, $zero, $zero
     /* 13AB28 0023A9A8 CC18090C */  jal        DoRWStuffEndOfFrame__Fv
     /* 13AB2C 0023A9AC 00000000 */   nop
-    /* 13AB30 0023A9B0 A4EC080C */  jal        func_0023B290
+    /* 13AB30 0023A9B0 A4EC080C */  jal        DoSettingsBeforeStartingAGame__12CMenuManagerFv
     /* 13AB34 0023A9B4 2D208002 */   daddu     $a0, $s4, $zero
     /* 13AB38 0023A9B8 01000224 */  addiu      $v0, $zero, 0x1
     /* 13AB3C 0023A9BC 03000010 */  b          .L0023A9CC

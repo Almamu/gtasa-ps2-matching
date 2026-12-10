@@ -138,13 +138,13 @@ glabel func_002388A0
     /* 138BF8 00238A78 83150046 */  div.s      $f22, $f2, $f0
     /* 138BFC 00238A7C 00000000 */  nop
     /* 138C00 00238A80 00000000 */  nop
-    /* 138C04 00238A84 E4EC080C */  jal        func_0023B390
+    /* 138C04 00238A84 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 138C08 00238A88 00000000 */   nop
     /* 138C0C 00238A8C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 138C10 00238A90 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* 138C14 00238A94 00001544 */  mfc1       $s5, $f0
     /* 138C18 00238A98 00608244 */  mtc1       $v0, $f12
-    /* 138C1C 00238A9C E4EC080C */  jal        func_0023B390
+    /* 138C1C 00238A9C E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 138C20 00238AA0 2D204002 */   daddu     $a0, $s2, $zero
     /* 138C24 00238AA4 E043033C */  lui        $v1, (0x43E00000 >> 16)
     /* 138C28 00238AA8 7042023C */  lui        $v0, (0x42700000 >> 16)
@@ -153,13 +153,13 @@ glabel func_002388A0
     /* 138C34 00238AB4 01080046 */  sub.s      $f0, $f1, $f0
     /* 138C38 00238AB8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 138C3C 00238ABC 00001144 */  mfc1       $s1, $f0
-    /* 138C40 00238AC0 E0EC080C */  jal        func_0023B380
+    /* 138C40 00238AC0 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138C44 00238AC4 2D204002 */   daddu     $a0, $s2, $zero
     /* 138C48 00238AC8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 138C4C 00238ACC 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* 138C50 00238AD0 00001644 */  mfc1       $s6, $f0
     /* 138C54 00238AD4 00608244 */  mtc1       $v0, $f12
-    /* 138C58 00238AD8 E0EC080C */  jal        func_0023B380
+    /* 138C58 00238AD8 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138C5C 00238ADC 2D204002 */   daddu     $a0, $s2, $zero
     /* 138C60 00238AE0 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 138C64 00238AE4 2D204002 */  daddu      $a0, $s2, $zero
@@ -169,13 +169,13 @@ glabel func_002388A0
     /* 138C74 00238AF4 700041C6 */  lwc1       $f1, 0x70($s2)
     /* 138C78 00238AF8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 138C7C 00238AFC 00001044 */  mfc1       $s0, $f0
-    /* 138C80 00238B00 E0EC080C */  jal        func_0023B380
+    /* 138C80 00238B00 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138C84 00238B04 01130146 */   sub.s     $f12, $f2, $f1
     /* 138C88 00238B08 46050046 */  mov.s      $f21, $f0
     /* 138C8C 00238B0C 2D204002 */  daddu      $a0, $s2, $zero
     /* 138C90 00238B10 780041C6 */  lwc1       $f1, 0x78($s2)
     /* 138C94 00238B14 700040C6 */  lwc1       $f0, 0x70($s2)
-    /* 138C98 00238B18 E4EC080C */  jal        func_0023B390
+    /* 138C98 00238B18 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 138C9C 00238B1C 010B0046 */   sub.s     $f12, $f1, $f0
     /* 138CA0 00238B20 84004292 */  lbu        $v0, 0x84($s2)
     /* 138CA4 00238B24 12004010 */  beqz       $v0, .L00238B70
@@ -257,14 +257,14 @@ glabel func_002388A0
   .L00238C40:
     /* 138DC0 00238C40 2D204002 */  daddu      $a0, $s2, $zero
   .L00238C44:
-    /* 138DC4 00238C44 E0EC080C */  jal        func_0023B380
+    /* 138DC4 00238C44 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138DC8 00238C48 06BB0046 */   mov.s     $f12, $f23
     /* 138DCC 00238C4C 00089444 */  mtc1       $s4, $f1
     /* 138DD0 00238C50 2D204002 */  daddu      $a0, $s2, $zero
     /* 138DD4 00238C54 06BB0046 */  mov.s      $f12, $f23
     /* 138DD8 00238C58 60088046 */  cvt.s.w    $f1, $f1
     /* 138DDC 00238C5C 02080046 */  mul.s      $f0, $f1, $f0
-    /* 138DE0 00238C60 E0EC080C */  jal        func_0023B380
+    /* 138DE0 00238C60 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138DE4 00238C64 00AE0046 */   add.s     $f24, $f21, $f0
     /* 138DE8 00238C68 00089644 */  mtc1       $s6, $f1
     /* 138DEC 00238C6C 00000000 */  nop
@@ -273,14 +273,14 @@ glabel func_002388A0
     /* 138DF8 00238C78 36C00046 */  c.le.s     $f24, $f0
     /* 138DFC 00238C7C 58000145 */  bc1t       .L00238DE0
     /* 138E00 00238C80 2D204002 */   daddu     $a0, $s2, $zero
-    /* 138E04 00238C84 E0EC080C */  jal        func_0023B380
+    /* 138E04 00238C84 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138E08 00238C88 06BB0046 */   mov.s     $f12, $f23
     /* 138E0C 00238C8C 00089344 */  mtc1       $s3, $f1
     /* 138E10 00238C90 2D204002 */  daddu      $a0, $s2, $zero
     /* 138E14 00238C94 06BB0046 */  mov.s      $f12, $f23
     /* 138E18 00238C98 60088046 */  cvt.s.w    $f1, $f1
     /* 138E1C 00238C9C 02080046 */  mul.s      $f0, $f1, $f0
-    /* 138E20 00238CA0 E0EC080C */  jal        func_0023B380
+    /* 138E20 00238CA0 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138E24 00238CA4 00A60046 */   add.s     $f24, $f20, $f0
     /* 138E28 00238CA8 00089544 */  mtc1       $s5, $f1
     /* 138E2C 00238CAC 00000000 */  nop
@@ -289,7 +289,7 @@ glabel func_002388A0
     /* 138E38 00238CB8 36C00046 */  c.le.s     $f24, $f0
     /* 138E3C 00238CBC 48000145 */  bc1t       .L00238DE0
     /* 138E40 00238CC0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 138E44 00238CC4 E0EC080C */  jal        func_0023B380
+    /* 138E44 00238CC4 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138E48 00238CC8 06BB0046 */   mov.s     $f12, $f23
     /* 138E4C 00238CCC 01008226 */  addiu      $v0, $s4, 0x1
     /* 138E50 00238CD0 2D204002 */  daddu      $a0, $s2, $zero
@@ -297,7 +297,7 @@ glabel func_002388A0
     /* 138E58 00238CD8 06BB0046 */  mov.s      $f12, $f23
     /* 138E5C 00238CDC 60088046 */  cvt.s.w    $f1, $f1
     /* 138E60 00238CE0 02080046 */  mul.s      $f0, $f1, $f0
-    /* 138E64 00238CE4 E0EC080C */  jal        func_0023B380
+    /* 138E64 00238CE4 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138E68 00238CE8 00AE0046 */   add.s     $f24, $f21, $f0
     /* 138E6C 00238CEC 00089044 */  mtc1       $s0, $f1
     /* 138E70 00238CF0 00000000 */  nop
@@ -306,7 +306,7 @@ glabel func_002388A0
     /* 138E7C 00238CFC 34C00046 */  c.lt.s     $f24, $f0
     /* 138E80 00238D00 37000045 */  bc1f       .L00238DE0
     /* 138E84 00238D04 2D204002 */   daddu     $a0, $s2, $zero
-    /* 138E88 00238D08 E0EC080C */  jal        func_0023B380
+    /* 138E88 00238D08 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138E8C 00238D0C 06BB0046 */   mov.s     $f12, $f23
     /* 138E90 00238D10 01006226 */  addiu      $v0, $s3, 0x1
     /* 138E94 00238D14 2D204002 */  daddu      $a0, $s2, $zero
@@ -314,7 +314,7 @@ glabel func_002388A0
     /* 138E9C 00238D1C 06BB0046 */  mov.s      $f12, $f23
     /* 138EA0 00238D20 60088046 */  cvt.s.w    $f1, $f1
     /* 138EA4 00238D24 02080046 */  mul.s      $f0, $f1, $f0
-    /* 138EA8 00238D28 E0EC080C */  jal        func_0023B380
+    /* 138EA8 00238D28 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138EAC 00238D2C 00A60046 */   add.s     $f24, $f20, $f0
     /* 138EB0 00238D30 00089144 */  mtc1       $s1, $f1
     /* 138EB4 00238D34 00000000 */  nop
@@ -323,7 +323,7 @@ glabel func_002388A0
     /* 138EC0 00238D40 34C00046 */  c.lt.s     $f24, $f0
     /* 138EC4 00238D44 26000045 */  bc1f       .L00238DE0
     /* 138EC8 00238D48 2D204002 */   daddu     $a0, $s2, $zero
-    /* 138ECC 00238D4C E0EC080C */  jal        func_0023B380
+    /* 138ECC 00238D4C E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138ED0 00238D50 06BB0046 */   mov.s     $f12, $f23
     /* 138ED4 00238D54 01006226 */  addiu      $v0, $s3, 0x1
     /* 138ED8 00238D58 2D204002 */  daddu      $a0, $s2, $zero
@@ -331,7 +331,7 @@ glabel func_002388A0
     /* 138EE0 00238D60 06BB0046 */  mov.s      $f12, $f23
     /* 138EE4 00238D64 60088046 */  cvt.s.w    $f1, $f1
     /* 138EE8 00238D68 02080046 */  mul.s      $f0, $f1, $f0
-    /* 138EEC 00238D6C E0EC080C */  jal        func_0023B380
+    /* 138EEC 00238D6C E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138EF0 00238D70 00A60046 */   add.s     $f24, $f20, $f0
     /* 138EF4 00238D74 01008226 */  addiu      $v0, $s4, 0x1
     /* 138EF8 00238D78 2D204002 */  daddu      $a0, $s2, $zero
@@ -339,14 +339,14 @@ glabel func_002388A0
     /* 138F00 00238D80 06BB0046 */  mov.s      $f12, $f23
     /* 138F04 00238D84 60088046 */  cvt.s.w    $f1, $f1
     /* 138F08 00238D88 02080046 */  mul.s      $f0, $f1, $f0
-    /* 138F0C 00238D8C E0EC080C */  jal        func_0023B380
+    /* 138F0C 00238D8C E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138F10 00238D90 40AE0046 */   add.s     $f25, $f21, $f0
     /* 138F14 00238D94 00089344 */  mtc1       $s3, $f1
     /* 138F18 00238D98 2D204002 */  daddu      $a0, $s2, $zero
     /* 138F1C 00238D9C 06BB0046 */  mov.s      $f12, $f23
     /* 138F20 00238DA0 60088046 */  cvt.s.w    $f1, $f1
     /* 138F24 00238DA4 02080046 */  mul.s      $f0, $f1, $f0
-    /* 138F28 00238DA8 E0EC080C */  jal        func_0023B380
+    /* 138F28 00238DA8 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138F2C 00238DAC 80A60046 */   add.s     $f26, $f20, $f0
     /* 138F30 00238DB0 00089444 */  mtc1       $s4, $f1
     /* 138F34 00238DB4 2D208002 */  daddu      $a0, $s4, $zero
@@ -381,28 +381,28 @@ glabel func_002388A0
     /* 138FA0 00238E20 1143023C */  lui        $v0, (0x43110000 >> 16)
     /* 138FA4 00238E24 00008244 */  mtc1       $v0, $f0
     /* 138FA8 00238E28 2D204002 */  daddu      $a0, $s2, $zero
-    /* 138FAC 00238E2C E4EC080C */  jal        func_0023B390
+    /* 138FAC 00238E2C E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 138FB0 00238E30 00030146 */   add.s     $f12, $f0, $f1
     /* 138FB4 00238E34 740041C6 */  lwc1       $f1, 0x74($s2)
     /* 138FB8 00238E38 1143023C */  lui        $v0, (0x43110000 >> 16)
     /* 138FBC 00238E3C C6050046 */  mov.s      $f23, $f0
     /* 138FC0 00238E40 2D204002 */  daddu      $a0, $s2, $zero
     /* 138FC4 00238E44 00008244 */  mtc1       $v0, $f0
-    /* 138FC8 00238E48 E0EC080C */  jal        func_0023B380
+    /* 138FC8 00238E48 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 138FCC 00238E4C 00030146 */   add.s     $f12, $f0, $f1
     /* 138FD0 00238E50 780041C6 */  lwc1       $f1, 0x78($s2)
     /* 138FD4 00238E54 1143023C */  lui        $v0, (0x43110000 >> 16)
     /* 138FD8 00238E58 06060046 */  mov.s      $f24, $f0
     /* 138FDC 00238E5C 2D204002 */  daddu      $a0, $s2, $zero
     /* 138FE0 00238E60 00008244 */  mtc1       $v0, $f0
-    /* 138FE4 00238E64 E4EC080C */  jal        func_0023B390
+    /* 138FE4 00238E64 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 138FE8 00238E68 010B0046 */   sub.s     $f12, $f1, $f0
     /* 138FEC 00238E6C 740041C6 */  lwc1       $f1, 0x74($s2)
     /* 138FF0 00238E70 1143023C */  lui        $v0, (0x43110000 >> 16)
     /* 138FF4 00238E74 46060046 */  mov.s      $f25, $f0
     /* 138FF8 00238E78 2D204002 */  daddu      $a0, $s2, $zero
     /* 138FFC 00238E7C 00008244 */  mtc1       $v0, $f0
-    /* 139000 00238E80 E0EC080C */  jal        func_0023B380
+    /* 139000 00238E80 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139004 00238E84 010B0046 */   sub.s     $f12, $f1, $f0
     /* 139008 00238E88 8001A0E7 */  swc1       $f0, 0x180($sp)
     /* 13900C 00238E8C 8001A427 */  addiu      $a0, $sp, 0x180
@@ -421,28 +421,28 @@ glabel func_002388A0
     /* 139040 00238EC0 0D43023C */  lui        $v0, (0x430D0000 >> 16)
     /* 139044 00238EC4 00008244 */  mtc1       $v0, $f0
     /* 139048 00238EC8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 13904C 00238ECC E4EC080C */  jal        func_0023B390
+    /* 13904C 00238ECC E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139050 00238ED0 00030146 */   add.s     $f12, $f0, $f1
     /* 139054 00238ED4 740041C6 */  lwc1       $f1, 0x74($s2)
     /* 139058 00238ED8 0D43023C */  lui        $v0, (0x430D0000 >> 16)
     /* 13905C 00238EDC C6050046 */  mov.s      $f23, $f0
     /* 139060 00238EE0 2D204002 */  daddu      $a0, $s2, $zero
     /* 139064 00238EE4 00008244 */  mtc1       $v0, $f0
-    /* 139068 00238EE8 E0EC080C */  jal        func_0023B380
+    /* 139068 00238EE8 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 13906C 00238EEC 00030146 */   add.s     $f12, $f0, $f1
     /* 139070 00238EF0 780041C6 */  lwc1       $f1, 0x78($s2)
     /* 139074 00238EF4 0D43023C */  lui        $v0, (0x430D0000 >> 16)
     /* 139078 00238EF8 06060046 */  mov.s      $f24, $f0
     /* 13907C 00238EFC 2D204002 */  daddu      $a0, $s2, $zero
     /* 139080 00238F00 00008244 */  mtc1       $v0, $f0
-    /* 139084 00238F04 E4EC080C */  jal        func_0023B390
+    /* 139084 00238F04 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139088 00238F08 010B0046 */   sub.s     $f12, $f1, $f0
     /* 13908C 00238F0C 740041C6 */  lwc1       $f1, 0x74($s2)
     /* 139090 00238F10 0D43023C */  lui        $v0, (0x430D0000 >> 16)
     /* 139094 00238F14 46060046 */  mov.s      $f25, $f0
     /* 139098 00238F18 2D204002 */  daddu      $a0, $s2, $zero
     /* 13909C 00238F1C 00008244 */  mtc1       $v0, $f0
-    /* 1390A0 00238F20 E0EC080C */  jal        func_0023B380
+    /* 1390A0 00238F20 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 1390A4 00238F24 010B0046 */   sub.s     $f12, $f1, $f0
     /* 1390A8 00238F28 7001A0E7 */  swc1       $f0, 0x170($sp)
     /* 1390AC 00238F2C 7001A427 */  addiu      $a0, $sp, 0x170
@@ -461,28 +461,28 @@ glabel func_002388A0
     /* 1390E0 00238F60 0C43023C */  lui        $v0, (0x430C0000 >> 16)
     /* 1390E4 00238F64 00008244 */  mtc1       $v0, $f0
     /* 1390E8 00238F68 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1390EC 00238F6C E4EC080C */  jal        func_0023B390
+    /* 1390EC 00238F6C E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 1390F0 00238F70 00030146 */   add.s     $f12, $f0, $f1
     /* 1390F4 00238F74 740041C6 */  lwc1       $f1, 0x74($s2)
     /* 1390F8 00238F78 0C43023C */  lui        $v0, (0x430C0000 >> 16)
     /* 1390FC 00238F7C C6050046 */  mov.s      $f23, $f0
     /* 139100 00238F80 2D204002 */  daddu      $a0, $s2, $zero
     /* 139104 00238F84 00008244 */  mtc1       $v0, $f0
-    /* 139108 00238F88 E0EC080C */  jal        func_0023B380
+    /* 139108 00238F88 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 13910C 00238F8C 00030146 */   add.s     $f12, $f0, $f1
     /* 139110 00238F90 780041C6 */  lwc1       $f1, 0x78($s2)
     /* 139114 00238F94 0C43023C */  lui        $v0, (0x430C0000 >> 16)
     /* 139118 00238F98 06060046 */  mov.s      $f24, $f0
     /* 13911C 00238F9C 2D204002 */  daddu      $a0, $s2, $zero
     /* 139120 00238FA0 00008244 */  mtc1       $v0, $f0
-    /* 139124 00238FA4 E4EC080C */  jal        func_0023B390
+    /* 139124 00238FA4 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139128 00238FA8 010B0046 */   sub.s     $f12, $f1, $f0
     /* 13912C 00238FAC 740041C6 */  lwc1       $f1, 0x74($s2)
     /* 139130 00238FB0 0C43023C */  lui        $v0, (0x430C0000 >> 16)
     /* 139134 00238FB4 46060046 */  mov.s      $f25, $f0
     /* 139138 00238FB8 2D204002 */  daddu      $a0, $s2, $zero
     /* 13913C 00238FBC 00008244 */  mtc1       $v0, $f0
-    /* 139140 00238FC0 E0EC080C */  jal        func_0023B380
+    /* 139140 00238FC0 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139144 00238FC4 010B0046 */   sub.s     $f12, $f1, $f0
     /* 139148 00238FC8 6001A0E7 */  swc1       $f0, 0x160($sp)
     /* 13914C 00238FCC 6001A427 */  addiu      $a0, $sp, 0x160
@@ -500,25 +500,25 @@ glabel func_002388A0
     /* 13917C 00238FFC 780041C6 */  lwc1       $f1, 0x78($s2)
     /* 139180 00239000 2D204002 */  daddu      $a0, $s2, $zero
     /* 139184 00239004 700040C6 */  lwc1       $f0, 0x70($s2)
-    /* 139188 00239008 E4EC080C */  jal        func_0023B390
+    /* 139188 00239008 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 13918C 0023900C 000B0046 */   add.s     $f12, $f1, $f0
     /* 139190 00239010 C6050046 */  mov.s      $f23, $f0
     /* 139194 00239014 2D204002 */  daddu      $a0, $s2, $zero
     /* 139198 00239018 740041C6 */  lwc1       $f1, 0x74($s2)
     /* 13919C 0023901C 700040C6 */  lwc1       $f0, 0x70($s2)
-    /* 1391A0 00239020 E0EC080C */  jal        func_0023B380
+    /* 1391A0 00239020 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 1391A4 00239024 000B0046 */   add.s     $f12, $f1, $f0
     /* 1391A8 00239028 06060046 */  mov.s      $f24, $f0
     /* 1391AC 0023902C 2D204002 */  daddu      $a0, $s2, $zero
     /* 1391B0 00239030 780041C6 */  lwc1       $f1, 0x78($s2)
     /* 1391B4 00239034 700040C6 */  lwc1       $f0, 0x70($s2)
-    /* 1391B8 00239038 E4EC080C */  jal        func_0023B390
+    /* 1391B8 00239038 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 1391BC 0023903C 010B0046 */   sub.s     $f12, $f1, $f0
     /* 1391C0 00239040 46060046 */  mov.s      $f25, $f0
     /* 1391C4 00239044 2D204002 */  daddu      $a0, $s2, $zero
     /* 1391C8 00239048 740041C6 */  lwc1       $f1, 0x74($s2)
     /* 1391CC 0023904C 700040C6 */  lwc1       $f0, 0x70($s2)
-    /* 1391D0 00239050 E0EC080C */  jal        func_0023B380
+    /* 1391D0 00239050 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 1391D4 00239054 010B0046 */   sub.s     $f12, $f1, $f0
     /* 1391D8 00239058 5001A0E7 */  swc1       $f0, 0x150($sp)
     /* 1391DC 0023905C 64014426 */  addiu      $a0, $s2, 0x164
@@ -562,7 +562,7 @@ glabel func_002388A0
     /* 139260 002390E0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 139264 002390E4 C8000824 */   addiu     $t0, $zero, 0xC8
     /* 139268 002390E8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 13926C 002390EC E0EC080C */  jal        func_0023B380
+    /* 13926C 002390EC E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139270 002390F0 06B30046 */   mov.s     $f12, $f22
     /* 139274 002390F4 01006226 */  addiu      $v0, $s3, 0x1
     /* 139278 002390F8 2D204002 */  daddu      $a0, $s2, $zero
@@ -570,7 +570,7 @@ glabel func_002388A0
     /* 139280 00239100 06B30046 */  mov.s      $f12, $f22
     /* 139284 00239104 60088046 */  cvt.s.w    $f1, $f1
     /* 139288 00239108 02080046 */  mul.s      $f0, $f1, $f0
-    /* 13928C 0023910C E0EC080C */  jal        func_0023B380
+    /* 13928C 0023910C E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139290 00239110 C0A50046 */   add.s     $f23, $f20, $f0
     /* 139294 00239114 01008226 */  addiu      $v0, $s4, 0x1
     /* 139298 00239118 2D204002 */  daddu      $a0, $s2, $zero
@@ -578,14 +578,14 @@ glabel func_002388A0
     /* 1392A0 00239120 06B30046 */  mov.s      $f12, $f22
     /* 1392A4 00239124 60088046 */  cvt.s.w    $f1, $f1
     /* 1392A8 00239128 02080046 */  mul.s      $f0, $f1, $f0
-    /* 1392AC 0023912C E0EC080C */  jal        func_0023B380
+    /* 1392AC 0023912C E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 1392B0 00239130 00AE0046 */   add.s     $f24, $f21, $f0
     /* 1392B4 00239134 00089344 */  mtc1       $s3, $f1
     /* 1392B8 00239138 2D204002 */  daddu      $a0, $s2, $zero
     /* 1392BC 0023913C 06B30046 */  mov.s      $f12, $f22
     /* 1392C0 00239140 60088046 */  cvt.s.w    $f1, $f1
     /* 1392C4 00239144 02080046 */  mul.s      $f0, $f1, $f0
-    /* 1392C8 00239148 E0EC080C */  jal        func_0023B380
+    /* 1392C8 00239148 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 1392CC 0023914C 40A60046 */   add.s     $f25, $f20, $f0
     /* 1392D0 00239150 00089444 */  mtc1       $s4, $f1
     /* 1392D4 00239154 4001A427 */  addiu      $a0, $sp, 0x140
@@ -828,11 +828,11 @@ glabel func_002388A0
     /* 139678 002394F8 E4A20A0C */  jal        SetDropColor__5CFontF5CRGBA
     /* 13967C 002394FC 0002A427 */   addiu     $a0, $sp, 0x200
     /* 139680 00239500 A08B8CC7 */  lwc1       $f12, %gp_rel(D_00663D90)($gp)
-    /* 139684 00239504 E0EC080C */  jal        func_0023B380
+    /* 139684 00239504 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139688 00239508 2D204002 */   daddu     $a0, $s2, $zero
     /* 13968C 0023950C A08B8CC7 */  lwc1       $f12, %gp_rel(D_00663D90)($gp)
     /* 139690 00239510 2D204002 */  daddu      $a0, $s2, $zero
-    /* 139694 00239514 E4EC080C */  jal        func_0023B390
+    /* 139694 00239514 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139698 00239518 06050046 */   mov.s     $f20, $f0
     /* 13969C 0023951C 06A30046 */  mov.s      $f12, $f20
     /* 1396A0 00239520 3CA20A0C */  jal        SetScale__5CFontFff
@@ -871,7 +871,7 @@ glabel func_002388A0
   .L002395A0:
     /* 139720 002395A0 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 139724 002395A4 00608244 */  mtc1       $v0, $f12
-    /* 139728 002395A8 E4EC080C */  jal        func_0023B390
+    /* 139728 002395A8 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 13972C 002395AC 2D204002 */   daddu     $a0, $s2, $zero
     /* 139730 002395B0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 139734 002395B4 00001344 */  mfc1       $s3, $f0
@@ -879,7 +879,7 @@ glabel func_002388A0
     /* 13973C 002395BC 2D880000 */   daddu     $s1, $zero, $zero
   .L002395C0:
     /* 139740 002395C0 00608244 */  mtc1       $v0, $f12
-    /* 139744 002395C4 E4EC080C */  jal        func_0023B390
+    /* 139744 002395C4 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139748 002395C8 2D204002 */   daddu     $a0, $s2, $zero
     /* 13974C 002395CC 00089344 */  mtc1       $s3, $f1
     /* 139750 002395D0 01003126 */  addiu      $s1, $s1, 0x1
@@ -901,17 +901,17 @@ glabel func_002388A0
     /* 13978C 0023960C 2B020224 */  addiu      $v0, $zero, 0x22B
     /* 139790 00239610 2D204002 */  daddu      $a0, $s2, $zero
     /* 139794 00239614 00008244 */  mtc1       $v0, $f0
-    /* 139798 00239618 E0EC080C */  jal        func_0023B380
+    /* 139798 00239618 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 13979C 0023961C 20038046 */   cvt.s.w   $f12, $f0
     /* 1397A0 00239620 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 1397A4 00239624 2D204002 */  daddu      $a0, $s2, $zero
     /* 1397A8 00239628 00608244 */  mtc1       $v0, $f12
-    /* 1397AC 0023962C E4EC080C */  jal        func_0023B390
+    /* 1397AC 0023962C E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 1397B0 00239630 06050046 */   mov.s     $f20, $f0
     /* 1397B4 00239634 BE42023C */  lui        $v0, (0x42BE0000 >> 16)
     /* 1397B8 00239638 2D204002 */  daddu      $a0, $s2, $zero
     /* 1397BC 0023963C 00608244 */  mtc1       $v0, $f12
-    /* 1397C0 00239640 E0EC080C */  jal        func_0023B380
+    /* 1397C0 00239640 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 1397C4 00239644 46050046 */   mov.s     $f21, $f0
     /* 1397C8 00239648 B000A0E7 */  swc1       $f0, 0xB0($sp)
     /* 1397CC 0023964C 2D204002 */  daddu      $a0, $s2, $zero
@@ -950,11 +950,11 @@ glabel func_002388A0
     /* 139850 002396D0 B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 139854 002396D4 02000424 */   addiu     $a0, $zero, 0x2
     /* 139858 002396D8 58868CC7 */  lwc1       $f12, %gp_rel(D_00663848)($gp)
-    /* 13985C 002396DC E0EC080C */  jal        func_0023B380
+    /* 13985C 002396DC E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139860 002396E0 2D204002 */   daddu     $a0, $s2, $zero
     /* 139864 002396E4 D88A8CC7 */  lwc1       $f12, %gp_rel(D_00663CC8)($gp)
     /* 139868 002396E8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 13986C 002396EC E4EC080C */  jal        func_0023B390
+    /* 13986C 002396EC E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139870 002396F0 06050046 */   mov.s     $f20, $f0
     /* 139874 002396F4 06A30046 */  mov.s      $f12, $f20
     /* 139878 002396F8 3CA20A0C */  jal        SetScale__5CFontFff
@@ -969,13 +969,13 @@ glabel func_002388A0
     /* 13989C 0023971C F001A427 */   addiu     $a0, $sp, 0x1F0
     /* 1398A0 00239720 FE42023C */  lui        $v0, (0x42FE0000 >> 16)
     /* 1398A4 00239724 00608244 */  mtc1       $v0, $f12
-    /* 1398A8 00239728 E4EC080C */  jal        func_0023B390
+    /* 1398A8 00239728 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 1398AC 0023972C 2D204002 */   daddu     $a0, $s2, $zero
     /* 1398B0 00239730 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1398B4 00239734 2043023C */  lui        $v0, (0x43200000 >> 16)
     /* 1398B8 00239738 00001444 */  mfc1       $s4, $f0
     /* 1398BC 0023973C 00608244 */  mtc1       $v0, $f12
-    /* 1398C0 00239740 E0EC080C */  jal        func_0023B380
+    /* 1398C0 00239740 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 1398C4 00239744 2D204002 */   daddu     $a0, $s2, $zero
     /* 1398C8 00239748 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1398CC 0023974C 00001344 */  mfc1       $s3, $f0
@@ -993,13 +993,13 @@ glabel func_002388A0
     /* 1398F8 00239778 9841023C */   lui       $v0, (0x41980000 >> 16)
     /* 1398FC 0023977C AF43023C */  lui        $v0, (0x43AF0000 >> 16)
     /* 139900 00239780 00608244 */  mtc1       $v0, $f12
-    /* 139904 00239784 E0EC080C */  jal        func_0023B380
+    /* 139904 00239784 E0EC080C */  jal        StretchX__12CMenuManagerFf
     /* 139908 00239788 2D204002 */   daddu     $a0, $s2, $zero
     /* 13990C 0023978C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 139910 00239790 FE42023C */  lui        $v0, (0x42FE0000 >> 16)
     /* 139914 00239794 00001344 */  mfc1       $s3, $f0
     /* 139918 00239798 00608244 */  mtc1       $v0, $f12
-    /* 13991C 0023979C E4EC080C */  jal        func_0023B390
+    /* 13991C 0023979C E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 139920 002397A0 2D204002 */   daddu     $a0, $s2, $zero
     /* 139924 002397A4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 139928 002397A8 00001444 */  mfc1       $s4, $f0
@@ -1007,7 +1007,7 @@ glabel func_002388A0
     /* 139930 002397B0 01003126 */   addiu     $s1, $s1, 0x1
   .L002397B4:
     /* 139934 002397B4 00608244 */  mtc1       $v0, $f12
-    /* 139938 002397B8 E4EC080C */  jal        func_0023B390
+    /* 139938 002397B8 E4EC080C */  jal        StretchY__12CMenuManagerFf
     /* 13993C 002397BC 2D204002 */   daddu     $a0, $s2, $zero
     /* 139940 002397C0 00089444 */  mtc1       $s4, $f1
     /* 139944 002397C4 00000000 */  nop

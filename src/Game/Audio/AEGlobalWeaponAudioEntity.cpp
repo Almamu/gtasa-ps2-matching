@@ -47,19 +47,20 @@ void CAEGlobalWeaponAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTi
     }
 }
 
+// The PS2's (0x5987d0) picks with CGeneral's random numbers, and each weapon's delay is fixed
 void CAEGlobalWeaponAudioEntity::PickAmbientGunFire(Int32 &GunShots, eWeaponType &Weapon, Int32 &Delay)
 {
-    switch (CAEAudioUtility::GetRandomNumberInRange(0, 1))
+    switch (CGeneral::GetRandomNumberInRange(0, 2))
     {
     case 0:
-        GunShots = CAEAudioUtility::GetRandomNumberInRange(4, 14);
+        GunShots = CGeneral::GetRandomNumberInRange(4, 15);
         Weapon = WEAPONTYPE_AK47;
-        Delay = CAEAudioUtility::GetRandomNumberInRange(90, 350);
+        Delay = 250;
         break;
     case 1:
-        GunShots = CAEAudioUtility::GetRandomNumberInRange(2, 4);
+        GunShots = CGeneral::GetRandomNumberInRange(2, 5);
         Weapon = WEAPONTYPE_PISTOL;
-        Delay = CAEAudioUtility::GetRandomNumberInRange(500, 1200);
+        Delay = 800;
         break;
     }
 }
@@ -115,9 +116,7 @@ void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
     static Int32 State = 0;
     static Int32 GunShots;
     static eWeaponType Weapon;
-    static Int32 Delay, LastTime = CTimer::GetTimeInMilliseconds();
-    CVector playerPos;
-    float fMag;
+    static Int32 Delay;
 
 #define AE_AMBIENT_SOUND_DUE() EVERY_N_FRAMES(1024)
     // State: 0 idle (starts ambient gunfire in LA), 1 gunfire
@@ -140,44 +139,19 @@ void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
         }
         break;
     case 1:
-        if (LastTime + Delay <= CTimer::GetTimeInMilliseconds())
+        // the PS2's fires a shot each Delay ms, wherever the player is (0x5986c8)
+        if (CTimer::GetTimeInMilliseconds() / Delay != CTimer::GetPreviousTimeInMilliseconds() / Delay)
         {
-            playerPos = FindPlayerCoors();
-            playerPos -= GunFirePhysical.GetPosition();
-            fMag = playerPos.Magnitude();
-
-            if (fMag <= 24.0f)
+            GunFirePhysical.SetType(ENTITY_TYPE_NOTINPOOLS);
+            AudioEngine.ReportWeaponEvent(AUDIO_EVENT_WEAPON_FIRE, Weapon, &GunFirePhysical);
+            GunShots--;
+            if (GunShots == 0)
             {
-                State = 0;
-            }
-            else
-            {
-                GunFirePhysical.SetType(ENTITY_TYPE_NOTINPOOLS);
-                AudioEngine.ReportWeaponEvent(AUDIO_EVENT_WEAPON_FIRE, Weapon, &GunFirePhysical);
-                GunShots--;
-                if (GunShots == 0)
-                {
-                    if (CGeneral::GetRandomNumberInRange(0, 100) < 40)
-                        PickAmbientGunFire(GunShots, Weapon, Delay);
-                    else
-                        State = 0;
-                }
+                if (CGeneral::GetRandomNumberInRange(0, 100) < 40)
+                    PickAmbientGunFire(GunShots, Weapon, Delay);
                 else
-                {
-                    switch (Weapon)
-                    {
-                    case WEAPONTYPE_AK47:
-                        Delay = CAEAudioUtility::GetRandomNumberInRange(90, 450);
-                        break;
-                    case WEAPONTYPE_PISTOL:
-                        Delay = CAEAudioUtility::GetRandomNumberInRange(500, 1200);
-                        break;
-                    default:
-                        break;
-                    }
-                }
+                    State = 0;
             }
-            LastTime = CTimer::GetTimeInMilliseconds();
         }
         break;
     }

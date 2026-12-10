@@ -312,7 +312,8 @@ void CMenuManager::SwapTexturesRound(bool8 loadMap)
 
     int32 FrontEndTxdId;
 
-    if (!loadMap && CTxdStore::FindTxdSlot("frontend3"))
+    // the PS2's tests loadMap alone (0x233a48)
+    if (!loadMap)
     {
         FrontEndTxdId = CTxdStore::FindTxdSlot("frontend3");
         for (int32 Counter = SPRITEI_MENU_BACKGROUND8_A; Counter < SPRITEI_MOUSE_POINTER; Counter++)
@@ -406,6 +407,7 @@ void CMenuManager::InitialiseChangedLanguageSettings(bool ReInitControls)
     }
 }
 
+// The PS2's (0x233d90): no quitting test or main screen to resolve, and the screen m_fieldps2_178 picks
 void CMenuManager::DrawFrontEnd()
 {
     if (m_field32)
@@ -416,18 +418,38 @@ void CMenuManager::DrawFrontEnd()
     CFont::InitPerFrame();
     DefinedState2d();
     SetFrontEndRenderStates();
-    MenuIsAbleToQuit = true;
-    if (AudioEngine.IsRadioRetuneInProgress())
-        MenuIsAbleToQuit = false;
-    if (CurrentScreen == SCR_MAIN)
-    {
-        if (m_MainMenu)
-            CurrentScreen = SCR_MAINMENU;
-        else
-            CurrentScreen = SCR_PAUSEMENU;
-    }
-    if (CurrentOption == 0 && aScreens[CurrentScreen].m_aEntries[0].m_nAction == MENU_SUBTITLE)
+    if (CurrentOption == 0 && aScreens[CurrentScreen].m_aEntries[0].m_nAction == MENU_PS2_SUBTITLE)
         CurrentOption = 1;
+    if (!InOptionsMenu && !m_fieldf4)
+    {
+        switch (m_fieldps2_178)
+        {
+        case 1:
+            CurrentScreen = SCR_GAME;
+            break;
+        case 2:
+            CurrentScreen = SCR_BRIEF;
+            break;
+        case 3:
+            CurrentScreen = SCR_MAP;
+            break;
+        case 4:
+            CurrentScreen = SCR_STATS;
+            break;
+        case 5:
+            CurrentScreen = 24;  // the PS2's controller screen
+            break;
+        case 6:
+            CurrentScreen = SCR_AUDIO;
+            break;
+        case 7:
+            CurrentScreen = SCR_GALLERY;
+            break;
+        case 8:
+            CurrentScreen = SCR_DISPLAY;
+            break;
+        }
+    }
     DrawBackground();
 }
 
@@ -1955,9 +1977,10 @@ Int32 CMenuManager::DisplaySlider(float ScreenX, float ScreenY, float StartHeigh
     Int32 xpos_value = 0;
     for (Segment = 0; Segment < SEGMENTS_IN_SLIDER; Segment++)
     {
-        BarX = Segment * Length / SEGMENTS_IN_SLIDER + ScreenX;
+        // the PS2's operands the other way round (0x239bf0, 0x239c04)
+        BarX = Length * Segment / SEGMENTS_IN_SLIDER + ScreenX;
         BarHeight = (Segment * EndHeight + (SEGMENTS_IN_SLIDER - Segment) * StartHeight) / SEGMENTS_IN_SLIDER;
-        if (Segment / (float)SEGMENTS_IN_SLIDER + 1.0f / (SEGMENTS_IN_SLIDER * 2) < Value)
+        if (1.0f / (SEGMENTS_IN_SLIDER * 2) + Segment / (float)SEGMENTS_IN_SLIDER < Value)
         {
             Colour = CRGBA(172, 203, 241, 255);
             xpos_value = BarX;
@@ -1975,17 +1998,30 @@ Int32 CMenuManager::DisplaySlider(float ScreenX, float ScreenY, float StartHeigh
     return xpos_value;
 }
 
+// The PS2's (0x239e00): its gallery's message (screen 37) goes on to screen 44 or back to the gallery
 void CMenuManager::JumpToGenericMessageScreen(int8 NewScreen, const char *HeadingText, const char *ErrorText)
 {
     SwitchToNewScreen(NewScreen);
     // the message's OK entry goes back to where the load or save started
     switch (NewScreen)
     {
+    case SCR_SAVE_INFO:
+        aScreens[CurrentScreen].m_aEntries[1].m_nTargetMenu = SCR_SAVEGAMELIST;
+        break;
     case SCR_LOAD_INFO:
         aScreens[CurrentScreen].m_aEntries[1].m_nTargetMenu = SCR_GAME;
         break;
-    case SCR_SAVE_INFO:
-        aScreens[CurrentScreen].m_aEntries[1].m_nTargetMenu = SCR_SAVEGAMELIST;
+    case 37:
+        if (m_field35 || m_fieldps2_3a)
+        {
+            aScreens[CurrentScreen].m_aEntries[1].m_nAction = 6;
+            aScreens[CurrentScreen].m_aEntries[1].m_nTargetMenu = 44;
+        }
+        else
+        {
+            aScreens[CurrentScreen].m_aEntries[1].m_nAction = 40;
+            aScreens[CurrentScreen].m_aEntries[1].m_nTargetMenu = SCR_GALLERY;
+        }
         break;
     }
     strncpy(aScreens[CurrentScreen].m_szTitle, HeadingText, MENU_TEXT_KEY_LENGTH);
@@ -2245,7 +2281,7 @@ void CMenuManager::DoSettingsBeforeStartingAGame()
     }
     CStats::UpdateRespectStat(true);
     CCheat::m_bHasPlayerCheated = false;
-    CHud::SetZoneName(NULL, true);
+    // no zone name to clear on the PS2 (0x23b31c)
     TheCamera.SetFadeColour(0, 0, 0);
     TheCamera.Fade(0.0f, CCamera::FADE_OUT);
     TheCamera.ProcessFade();
@@ -2491,16 +2527,11 @@ void CMenuManager::CheckSliderMovement(int8 LeftRight)
     }
 }
 
+// The PS2's (0x23b7b0): no parent screens to go back to, and none of PC's settings, sounds or new games here. Screen
+// 44 (FEH_GAL) is 38 after SwapTexturesRound, or 39
 void CMenuManager::SwitchToNewScreen(int8 newCurrentScreen)
 {
     PreviousScreen = CurrentScreen;
-    DisplayWarningScreenForUnboundControls = REDEFINE_ERROR_UNBOUND_OK;
-    ResetHelperText();
-    if (CurrentScreen == SCR_DISPLAY)
-    {
-        m_PrefsAntiAliasingDisp = m_PrefsAntiAliasing;
-        m_PrefsResolutionDisp = m_PrefsResolution;
-    }
 
     if (newCurrentScreen && newCurrentScreen != SCREEN_GO_BACK)
     {
@@ -2508,66 +2539,25 @@ void CMenuManager::SwitchToNewScreen(int8 newCurrentScreen)
         CurrentScreen = newCurrentScreen;
     }
 
-    if (newCurrentScreen == SCREEN_GO_BACK)
-    {
-        if (m_MainMenu)
-        {
-            switch (CurrentScreen)
-            {
-            case SCR_GAME:
-                CurrentOption = 0;
-                break;
-            case SCR_OPTIONS:
-                CurrentOption = 1;
-                break;
-            case SCR_QUIT:
-                CurrentOption = 2;
-                break;
-            default:
-                CurrentOption = aScreens[CurrentScreen].m_nParentOption;
-                break;
-            }
-        }
-        else
-            CurrentOption = aScreens[CurrentScreen].m_nParentOption;
-        CurrentScreen = aScreens[CurrentScreen].m_nParentScreen;
-    }
-    else if (!newCurrentScreen)
+    if (!newCurrentScreen)
     {
         CurrentScreen = aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTargetMenu;
         CurrentOption = 0;
     }
 
+    if (CurrentScreen == 44)
+    {
+        if (m_field35)
+        {
+            SwapTexturesRound(true);
+            CurrentScreen = 38;
+        }
+        else
+            CurrentScreen = 39;
+    }
+
     if (CurrentScreen == SCR_SAVEGAMELIST)
         CurrentOption = 9;
-
-    if (PreviousScreen == SCR_AUDIO)
-    {
-        AudioEngine.StopRadio(NULL, false);
-        AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_STOP, 0.0f, 1.0f);
-    }
-    if (CurrentScreen == SCR_AUDIO)
-        AudioEngine.StartRadio(m_PrefsRadioStation, 0);
-
-    if (m_MainMenu)
-    {
-        switch (CurrentScreen)
-        {
-        case SCR_NEWGAME:
-            CGame::bMissionPackGame = 0;
-            DoSettingsBeforeStartingAGame();
-            m_field32 = true;
-            break;
-        case SCR_LOADMISSION:
-            CGame::bMissionPackGame = CurrentSelectedMissionPack;
-            DoSettingsBeforeStartingAGame();
-            m_field32 = true;
-            break;
-        case SCR_SURETOLOAD:
-            CurrentScreen = SCR_LOAD_WARNING;
-            break;
-        }
-    }
 }
 
 bool8 CMenuManager::CheckFrontEndUpInput()
@@ -3298,24 +3288,24 @@ uint8 CMenuManager::GetNumberOfMenuOptions()
     static int32 oldCurrentScreen = FRONTEND_NONE;
     static uint8 num_options = 0;
 
-    if (CurrentScreen != SCR_MAP && CurrentScreen != SCR_BRIEF)
+    // the PS2's (0x23e440): the gallery is one of the screens of two options, and its actions are its own
+    if (CurrentScreen == SCR_MAP || CurrentScreen == SCR_GALLERY || CurrentScreen == SCR_BRIEF)
+        return 2;
+
+    if (oldCurrentScreen != CurrentScreen)
     {
-        if (oldCurrentScreen != CurrentScreen)
+        num_options = 0;
+        for (uint8 c = 0; c < NUM_MENU_ENTRIES; c++)
         {
-            num_options = 0;
-            for (uint8 c = 0; c < NUM_MENU_ENTRIES; c++)
-            {
-                if (aScreens[CurrentScreen].m_aEntries[c].m_nAction == MENUOPT_NONE)
-                    break;
-                if (aScreens[CurrentScreen].m_aEntries[c].m_nAction != MENU_SUBTITLE &&
-                    aScreens[CurrentScreen].m_aEntries[c].m_nAction != MENUOPT_SKIP)
-                    num_options++;
-            }
-            oldCurrentScreen = CurrentScreen;
+            if (aScreens[CurrentScreen].m_aEntries[c].m_nAction == MENUOPT_NONE)
+                break;
+            if (aScreens[CurrentScreen].m_aEntries[c].m_nAction != MENU_PS2_SUBTITLE &&
+                aScreens[CurrentScreen].m_aEntries[c].m_nAction != MENUOPT_PS2_SKIP)
+                num_options++;
         }
-        return num_options;
+        oldCurrentScreen = CurrentScreen;
     }
-    return 2;
+    return num_options;
 }
 
 // The parentheses round SetScaleLang's first argument decide where cl puts its `add esp, 8` (after the load of
@@ -3392,7 +3382,8 @@ void CMenuManager::DrawWindowedText(float x, float y, float width, char *Header,
 // and DoRWStuffEndOfFrame (black when clearing) instead of the camera's update and the first DrawRect
 void CMenuManager::MessageScreen(const char *pMsg, bool bClearScreen, bool bLoadingScreen)
 {
-    if (CurrentScreen == SCR_NEWGAME && InOptionsMenu)
+    // the PS2's tests its screen 6, the gallery (0x23e964), where PC's tests SCR_NEWGAME (6 on PC)
+    if (CurrentScreen == SCR_GALLERY && InOptionsMenu)
         return;
     if (!bLoadingScreen)
     {
@@ -3426,26 +3417,35 @@ CMenuManager::~CMenuManager()
     UnloadTextures();
 }
 
+// The PS2's (0x23ead0): it renders the font buffer and clears the screen itself when m_field5c is set, and draws the window before setting up the
+// font; the window's far corner in whole pixels
 void CMenuManager::SmallMessageScreen(const char *pMsg, bool bFlag2, bool bRenderFontBuffer)
 {
     CFont::SetBackground(false, false);
     CFont::SetProportional(true);
+    if (m_field5c)
+    {
+        if (bRenderFontBuffer)
+        {
+            RenderFontBuffer();
+            CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        }
+    }
+    DrawWindow(CRect(95.0f, 125.0f, (float)(DEFAULT_SCREEN_WIDTH - 95), (float)(DEFAULT_SCREEN_HEIGHT - 165)), NULL, 0,
+               CRGBA(0, 0, 0, 255), SWIRLS_NONE, true);
     CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
-    CFont::SetCentreSize(430.0f * (DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH));
+    CFont::SetCentreSize(430.0f);
     CFont::SetOrientation(FO_CENTRE);
     CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_WHITE));
     CFont::SetDropShadowPosition(0);
-    CFont::SetScale(StretchX(0.56f), StretchY(1.0f));
-    DrawWindow(CRect(StretchX(95.0f), StretchY(125.0f), DEFAULT_SCREEN_WIDTH - StretchX(95.0f),
-                     DEFAULT_SCREEN_HEIGHT - StretchY(165.0f)),
-               NULL, 0, CRGBA(0, 0, 0, 255), SWIRLS_NONE, true);
+    CFont::SetScale(0.56f, 1.0f);
 
-    Int32 num_lines = CFont::GetNumberLines(StretchX(320.0f), StretchY(135.0f), TheText.Get(pMsg));
+    Int16 num_lines = CFont::GetNumberLines(320.0f, 135.0f, TheText.Get(pMsg));
     Int32 y_position;
     if (num_lines > 1)
-        y_position = StretchY(200.0f) - num_lines * StretchY(9.0f);
+        y_position = 200.0f - 9.0f * num_lines;
     else
-        y_position = StretchY(190.0f);
+        y_position = 190;
 
     char *pMessageString = TheText.Get(pMsg);
     if (!TheText.IsBasicTextLoaded())
@@ -3454,5 +3454,5 @@ void CMenuManager::SmallMessageScreen(const char *pMsg, bool bFlag2, bool bRende
             _stricmp("CDERROR", pMsg))
             AsciiToGxtChar(TheText.GetLoadedCDErrorText(), pMessageString);
     }
-    CFont::PrintString(StretchX(320.0f), y_position, pMessageString);
+    CFont::PrintString(320.0f, y_position, pMessageString);
 }

@@ -23,7 +23,7 @@ glabel func_00233780
     /* 133928 002337A8 0200023C */  lui        $v0, (0x21000 >> 16)
     /* 13392C 002337AC D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 133930 002337B0 00104434 */   ori       $a0, $v0, (0x21000 & 0xFFFF)
-    /* 133934 002337B4 401D0B0C */  jal        func_002C7500
+    /* 133934 002337B4 401D0B0C */  jal        ImGonnaUseStreamingMemory__10CStreamingFv
     /* 133938 002337B8 00000000 */   nop
     /* 13393C 002337BC 2D200000 */  daddu      $a0, $zero, $zero
     /* 133940 002337C0 4C11090C */  jal        TidyUpMemory__5CGameFbb
@@ -52,9 +52,9 @@ glabel func_00233780
     /* 133998 00233818 2D200002 */   daddu     $a0, $s0, $zero
     /* 13399C 0023381C 2D800000 */  daddu      $s0, $zero, $zero
   .L00233820:
-    /* 1339A0 00233820 6000023C */  lui        $v0, %hi(D_005F9E30)
+    /* 1339A0 00233820 6000023C */  lui        $v0, %hi(FrontEndFilenames)
     /* 1339A4 00233824 C0181000 */  sll        $v1, $s0, 3
-    /* 1339A8 00233828 309E4224 */  addiu      $v0, $v0, %lo(D_005F9E30)
+    /* 1339A8 00233828 309E4224 */  addiu      $v0, $v0, %lo(FrontEndFilenames)
     /* 1339AC 0023382C 21184300 */  addu       $v1, $v0, $v1
     /* 1339B0 00233830 0000658C */  lw         $a1, 0x0($v1)
     /* 1339B4 00233834 80101000 */  sll        $v0, $s0, 2
@@ -64,7 +64,7 @@ glabel func_00233780
     /* 1339C4 00233844 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 1339C8 00233848 2D204002 */   daddu     $a0, $s2, $zero
     /* 1339CC 0023384C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1339D0 00233850 4CC20A0C */  jal        func_002B0930
+    /* 1339D0 00233850 4CC20A0C */  jal        SetAddressing__9CSprite2dF20RwTextureAddressMode
     /* 1339D4 00233854 03000524 */   addiu     $a1, $zero, 0x3
     /* 1339D8 00233858 01001026 */  addiu      $s0, $s0, 0x1
     /* 1339DC 0023385C 0D00022A */  slti       $v0, $s0, 0xD
@@ -72,12 +72,12 @@ glabel func_00233780
     /* 1339E4 00233864 00000000 */   nop
     /* 1339E8 00233868 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 1339EC 0023386C 00000000 */   nop
-    /* 1339F0 00233870 441D0B0C */  jal        func_002C7510
+    /* 1339F0 00233870 441D0B0C */  jal        IHaveUsedStreamingMemory__10CStreamingFv
     /* 1339F4 00233874 00000000 */   nop
     /* 1339F8 00233878 0400023C */  lui        $v0, (0x4C000 >> 16)
     /* 1339FC 0023387C D8150B0C */  jal        MakeSpaceFor__10CStreamingFi
     /* 133A00 00233880 00C04434 */   ori       $a0, $v0, (0x4C000 & 0xFFFF)
-    /* 133A04 00233884 401D0B0C */  jal        func_002C7500
+    /* 133A04 00233884 401D0B0C */  jal        ImGonnaUseStreamingMemory__10CStreamingFv
     /* 133A08 00233888 00000000 */   nop
     /* 133A0C 0023388C 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 133A10 00233890 00000000 */   nop
@@ -103,9 +103,9 @@ glabel func_00233780
     /* 133A5C 002338DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 133A60 002338E0 0D001024 */  addiu      $s0, $zero, 0xD
   .L002338E4:
-    /* 133A64 002338E4 6000023C */  lui        $v0, %hi(D_005F9E30)
+    /* 133A64 002338E4 6000023C */  lui        $v0, %hi(FrontEndFilenames)
     /* 133A68 002338E8 C0181000 */  sll        $v1, $s0, 3
-    /* 133A6C 002338EC 309E4224 */  addiu      $v0, $v0, %lo(D_005F9E30)
+    /* 133A6C 002338EC 309E4224 */  addiu      $v0, $v0, %lo(FrontEndFilenames)
     /* 133A70 002338F0 21184300 */  addu       $v1, $v0, $v1
     /* 133A74 002338F4 0000658C */  lw         $a1, 0x0($v1)
     /* 133A78 002338F8 80101000 */  sll        $v0, $s0, 2
@@ -115,7 +115,7 @@ glabel func_00233780
     /* 133A88 00233908 3CC20A0C */  jal        SetTexture__9CSprite2dFPcPc
     /* 133A8C 0023390C 2D204002 */   daddu     $a0, $s2, $zero
     /* 133A90 00233910 2D204002 */  daddu      $a0, $s2, $zero
-    /* 133A94 00233914 4CC20A0C */  jal        func_002B0930
+    /* 133A94 00233914 4CC20A0C */  jal        SetAddressing__9CSprite2dF20RwTextureAddressMode
     /* 133A98 00233918 03000524 */   addiu     $a1, $zero, 0x3
     /* 133A9C 0023391C 01001026 */  addiu      $s0, $s0, 0x1
     /* 133AA0 00233920 1500022A */  slti       $v0, $s0, 0x15
@@ -123,7 +123,7 @@ glabel func_00233780
     /* 133AA8 00233928 00000000 */   nop
     /* 133AAC 0023392C 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 133AB0 00233930 00000000 */   nop
-    /* 133AB4 00233934 441D0B0C */  jal        func_002C7510
+    /* 133AB4 00233934 441D0B0C */  jal        IHaveUsedStreamingMemory__10CStreamingFv
     /* 133AB8 00233938 00000000 */   nop
     /* 133ABC 0023393C 01000224 */  addiu      $v0, $zero, 0x1
     /* 133AC0 00233940 50ED090C */  jal        Update__6CTimerFv
