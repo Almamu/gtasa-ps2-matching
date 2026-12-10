@@ -244,7 +244,7 @@ glabel func_001604E0
     /* 609D0 00160850 25186500 */  or         $v1, $v1, $a1
     /* 609D4 00160854 300423A2 */  sb         $v1, 0x430($s1)
     /* 609D8 00160858 A80422AE */  sw         $v0, 0x4A8($s1)
-    /* 609DC 0016085C C490090C */  jal        func_00264310
+    /* 609DC 0016085C C490090C */  jal        FindPlayerCentreOfWorld_NoSniperShift__Fi
     /* 609E0 00160860 A40420AE */   sw        $zero, 0x4A4($s1)
     /* 609E4 00160864 1400238E */  lw         $v1, 0x14($s1)
     /* 609E8 00160868 03006010 */  beqz       $v1, .L00160878

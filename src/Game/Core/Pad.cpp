@@ -387,6 +387,14 @@ bool CPad::IsPhaseEnded()
     return Phase == PAD_PHASE_END ? true : false;
 }
 
+// the PS2's (0x247A30): only the two pads' updates, no mouse or keyboard; defined before GetPad and Update,
+// which the game calls here (0x248F60, 0x247A70) rather than inlines
+void CPad::UpdatePads()
+{
+    GetPad(0)->Update(0);
+    GetPad(1)->Update(1);
+}
+
 CPad *CPad::GetPad(int32 nPadNumber)
 {
     return &Pads[nPadNumber];
@@ -1858,25 +1866,6 @@ void CPad::Initialise()
 
     SetMapPadOneToPadTwo(false);
     SetDebugCamPC(false);
-}
-
-void CPad::UpdatePads()
-{
-    // ME (#3296): libGTASA's bLoriderGame, bSteeringSelection and static bLastLock belong to mobile's touch-widget and
-    // pointer-lock code ahead of the pad updates (Android's text), which PC doesn't have (rvn, 2026-11-21)
-    Pads[0].UpdateMouse();
-    CapturePad(0);
-
-
-    ControlsManager.ClearSimButtonPressCheckers();
-    ControlsManager.AffectPadFromKeyBoard();
-    ControlsManager.AffectPadFromMouse();
-
-    Pads[0].Update(0);
-    Pads[1].Update(1);
-
-    OldKeyState = NewKeyState;
-    NewKeyState = TempKeyState;
 }
 
 void CPad::FixPadsAfterSave()

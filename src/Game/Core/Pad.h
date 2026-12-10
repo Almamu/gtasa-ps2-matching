@@ -360,6 +360,8 @@ public:
     bool RightShoulder1JustDown() { return NewState.RightShoulder1 && !OldState.RightShoulder1; }
     bool RightShoulder2JustDown() { return !!(NewState.RightShoulder2 && !OldState.RightShoulder2); }
     bool RightShoulder2JustUp() { return !NewState.RightShoulder2 && OldState.RightShoulder2; }
+    // the PS2's menu opens with it (CMenuManager::SwitchMenuOnAndOff, 0x23ADE8)
+    bool StartJustDown() { return NewState.Start && !OldState.Start; }
     bool DPadUpJustDown() { return NewState.DPadUp && !OldState.DPadUp; }
     bool DPadUpJustUp() { return !NewState.DPadUp && OldState.DPadUp; }
     bool DPadDownJustDown() { return NewState.DPadDown && !OldState.DPadDown; }
@@ -422,6 +424,10 @@ public:
     // and PC has none of the three. #3499 declared all three as a payment; the other two are given back for Init's body
     Bool8 GetStoppie();
     static bool8 bInvertLook4Pad;
+    // the PS2's (invented names): each pad isn't connected (0x66B9A8) or was lost (0x66B9AC), as the pad's update
+    // (0x247A70) finds it; the menus' no controller messages (0x241130) show for them
+    static bool8 bPadNotConnected[2];
+    static bool8 bPadLost[2];
     CControllerState ReconcileTwoControllersInput(const CControllerState &From1rstController,
                                                   const CControllerState &From2ndController);
     void StartShake_Train(float X, float Y);

@@ -28,10 +28,10 @@ glabel CheckControllerDisconnected__12CMenuManagerFUc
   .L00241168:
     /* 1412E8 00241168 0B00C010 */  beqz       $a2, .L00241198
     /* 1412EC 0024116C 00000000 */   nop
-    /* 1412F0 00241170 B8078293 */  lbu        $v0, %gp_rel(D_0066B9A8)($gp)
+    /* 1412F0 00241170 B8078293 */  lbu        $v0, %gp_rel(bPadNotConnected__4CPad)($gp)
     /* 1412F4 00241174 05004014 */  bnez       $v0, .L0024118C
     /* 1412F8 00241178 01000224 */   addiu     $v0, $zero, 0x1
-    /* 1412FC 0024117C BC078293 */  lbu        $v0, %gp_rel(D_0066B9AC)($gp)
+    /* 1412FC 0024117C BC078293 */  lbu        $v0, %gp_rel(bPadLost__4CPad)($gp)
     /* 141300 00241180 04004010 */  beqz       $v0, .L00241194
     /* 141304 00241184 00000000 */   nop
     /* 141308 00241188 01000224 */  addiu      $v0, $zero, 0x1

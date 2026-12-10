@@ -13,7 +13,7 @@ glabel func_00243370
     /* 1434F0 00243370 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 1434F4 00243374 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1434F8 00243378 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1434FC 0024337C 8C1E090C */  jal        CheckPadsConnected__Fv
+    /* 1434FC 0024337C 8C1E090C */  jal        UpdatePads__4CPadFv
     /* 143500 00243380 0000B07F */   sq        $s0, 0x0($sp)
     /* 143504 00243384 6812090C */  jal        func_002449A0
     /* 143508 00243388 00000000 */   nop
@@ -46,7 +46,7 @@ glabel func_00243370
     /* 143574 002433F4 50098293 */  lbu        $v0, %gp_rel(m_CodePause__6CTimer)($gp)
     /* 143578 002433F8 03004014 */  bnez       $v0, .L00243408
     /* 14357C 002433FC 7000043C */   lui       $a0, %hi(FrontEndMenuManager)
-    /* 143580 00243400 F4E7080C */  jal        func_00239FD0
+    /* 143580 00243400 F4E7080C */  jal        Process__12CMenuManagerFv
     /* 143584 00243404 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
   .L00243408:
     /* 143588 00243408 884D0A0C */  jal        Update__9CTheZonesFv

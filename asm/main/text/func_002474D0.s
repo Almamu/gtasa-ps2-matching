@@ -31,8 +31,8 @@ glabel func_002474D0
     /* 147698 00247518 7000123C */  lui        $s2, %hi(Pads)
     /* 14769C 0024751C 2D980000 */  daddu      $s3, $zero, $zero
     /* 1476A0 00247520 400C5226 */  addiu      $s2, $s2, %lo(Pads)
-    /* 1476A4 00247524 B8079127 */  addiu      $s1, $gp, %gp_rel(D_0066B9A8)
-    /* 1476A8 00247528 BC079027 */  addiu      $s0, $gp, %gp_rel(D_0066B9AC)
+    /* 1476A4 00247524 B8079127 */  addiu      $s1, $gp, %gp_rel(bPadNotConnected__4CPad)
+    /* 1476A8 00247528 BC079027 */  addiu      $s0, $gp, %gp_rel(bPadLost__4CPad)
     /* 1476AC 0024752C 00000000 */  nop
   .L00247530:
     /* 1476B0 00247530 01000524 */  addiu      $a1, $zero, 0x1

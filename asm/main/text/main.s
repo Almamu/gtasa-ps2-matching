@@ -40,7 +40,7 @@ glabel main
     /* 1458F8 00245778 D038220C */  jal        func_88E340
     /* 1458FC 0024577C 00000000 */   nop
     /* 145900 00245780 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
-    /* 145904 00245784 6C02090C */  jal        func_002409B0
+    /* 145904 00245784 6C02090C */  jal        CheckMemoryCardAtStartUp__12CMenuManagerFv
     /* 145908 00245788 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 14590C 0024578C 01000224 */  addiu      $v0, $zero, 0x1
     /* 145910 00245790 6416090C */  jal        func_00245990

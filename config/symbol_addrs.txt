@@ -114,3 +114,5 @@ __dt__15InteriorGroup_cFv = 0x004AB890;
 // the loading thread's static DMA-wait callback, in the same asm file as CLoadingScreen's thread (0x593370), which
 // then fills its own
 func_00593490 = 0x00593490; // type:func
+// main's libmc init wrapper (src/Game/SaveLoad/MemoryCardCalls.cpp, invented name): only mc's CMemoryCard::Init (0x88F5E0) calls it
+McInit__Fv = 0x003D7940; // type:func

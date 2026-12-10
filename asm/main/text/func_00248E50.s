@@ -15,20 +15,20 @@ glabel FixPadsAfterSave__4CPadFv
     /* 148FD8 00248E58 D823090C */  jal        GetPad__4CPadFi
     /* 148FDC 00248E5C 2D200000 */   daddu     $a0, $zero, $zero
     /* 148FE0 00248E60 2D204000 */  daddu      $a0, $v0, $zero
-    /* 148FE4 00248E64 9C1E090C */  jal        func_00247A70
+    /* 148FE4 00248E64 9C1E090C */  jal        Update__4CPadFs
     /* 148FE8 00248E68 2D280000 */   daddu     $a1, $zero, $zero
     /* 148FEC 00248E6C D823090C */  jal        GetPad__4CPadFi
     /* 148FF0 00248E70 01000424 */   addiu     $a0, $zero, 0x1
     /* 148FF4 00248E74 2D204000 */  daddu      $a0, $v0, $zero
-    /* 148FF8 00248E78 9C1E090C */  jal        func_00247A70
+    /* 148FF8 00248E78 9C1E090C */  jal        Update__4CPadFs
     /* 148FFC 00248E7C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 149000 00248E80 BC078393 */  lbu        $v1, %gp_rel(D_0066B9AC)($gp)
+    /* 149000 00248E80 BC078393 */  lbu        $v1, %gp_rel(bPadLost__4CPad)($gp)
     /* 149004 00248E84 06006010 */  beqz       $v1, .L00248EA0
     /* 149008 00248E88 2D200000 */   daddu     $a0, $zero, $zero
     /* 14900C 00248E8C D823090C */  jal        GetPad__4CPadFi
     /* 149010 00248E90 00000000 */   nop
     /* 149014 00248E94 680040A0 */  sb         $zero, 0x68($v0)
-    /* 149018 00248E98 BC0780A3 */  sb         $zero, %gp_rel(D_0066B9AC)($gp)
+    /* 149018 00248E98 BC0780A3 */  sb         $zero, %gp_rel(bPadLost__4CPad)($gp)
     /* 14901C 00248E9C 00000000 */  nop
   .L00248EA0:
     /* 149020 00248EA0 BD078393 */  lbu        $v1, %gp_rel(D_0066B9AD)($gp)

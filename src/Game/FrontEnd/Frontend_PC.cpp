@@ -191,70 +191,7 @@ void CMenuManager::DisplayNoCDScreen()
     }
 }
 
-void CMenuManager::SaveSettings()
-{
-    CFileMgr::SetDirMyDocuments();
-
-    s_native fid = CFileMgr::OpenFile("gta_sa.set", "w+b");
-
-    // three bytes spread through the file, which LoadSettings checks
-    uint8 Check1 = SETTINGS_CHECK1;
-    uint8 Check2 = SETTINGS_CHECK2;
-    uint8 Check3 = SETTINGS_CHECK3;
-
-    if (fid)
-    {
-        CFileMgr::Write(fid, (char *)&SETTINGS_FILE_VERSION, sizeof(SETTINGS_FILE_VERSION));
-        ControlsManager.SaveSettings(fid);
-        CFileMgr::Write(fid, (char *)&CCamera::m_fMouseAccelHorzntl, sizeof(CCamera::m_fMouseAccelHorzntl));
-        CFileMgr::Write(fid, (char *)&MousePointerStateHelper.m_bUpAndDownInverted,
-                       sizeof(MousePointerStateHelper.m_bUpAndDownInverted));
-        CFileMgr::Write(fid, (char *)&CVehicle::m_bEnableMouseSteering, sizeof(CVehicle::m_bEnableMouseSteering));
-        CFileMgr::Write(fid, (char *)&CVehicle::m_bEnableMouseFlying, sizeof(CVehicle::m_bEnableMouseFlying));
-        CFileMgr::Write(fid, (char *)&m_PrefsSfxVolume, sizeof(m_PrefsSfxVolume));
-        CFileMgr::Write(fid, (char *)&m_PrefsMusicVolume, sizeof(m_PrefsMusicVolume));
-        CFileMgr::Write(fid, (char *)&m_PrefsRadioStation, sizeof(m_PrefsRadioStation));
-        CFileMgr::Write(fid, (char *)&m_PrefsAutoRetune, sizeof(m_PrefsAutoRetune));
-        CFileMgr::Write(fid, (char *)&m_PrefsUseBass, sizeof(m_PrefsUseBass));
-        CFileMgr::Write(fid, (char *)&m_field3c, sizeof(m_field3c));
-        CFileMgr::Write(fid, (char *)&m_PrefsMipMap, sizeof(m_PrefsMipMap));
-        CFileMgr::Write(fid, (char *)&m_PrefsAutoMediaScan, sizeof(m_PrefsAutoMediaScan));
-        CFileMgr::Write(fid, (char *)&m_PrefsAntiAliasing, sizeof(m_PrefsAntiAliasing));
-
-        int32 FxQuality = g_fx.GetFxQuality();
-
-        CFileMgr::Write(fid, (char *)&FxQuality, sizeof(FxQuality));
-        CFileMgr::Write(fid, (char *)&Check1, sizeof(Check1));
-        CFileMgr::Write(fid, (char *)&m_PrefsLOD, sizeof(m_PrefsLOD));
-        CFileMgr::Write(fid, (char *)&m_PrefsShowSubtitles, sizeof(m_PrefsShowSubtitles));
-        CFileMgr::Write(fid, (char *)&m_PrefsUseWideScreen, sizeof(m_PrefsUseWideScreen));
-        CFileMgr::Write(fid, (char *)&m_PrefsFrameLimiter, sizeof(m_PrefsFrameLimiter));
-        CFileMgr::Write(fid, (char *)&m_PrefsResolution, sizeof(m_PrefsResolution));
-        CFileMgr::Write(fid, (char *)&m_ControlMethod, sizeof(m_ControlMethod));
-        CFileMgr::Write(fid, (char *)&m_PrefsLanguage, sizeof(m_PrefsLanguage));
-        CFileMgr::Write(fid, (char *)&m_PrefsDisplayHud, sizeof(m_PrefsDisplayHud));
-        CFileMgr::Write(fid, (char *)&m_field24, sizeof(m_field24));
-        CFileMgr::Write(fid, (char *)&m_PrefsPlayMode, sizeof(m_PrefsPlayMode));
-        CFileMgr::Write(fid, (char *)&m_PrefsSavePhotosToGallery, sizeof(m_PrefsSavePhotosToGallery));
-        CFileMgr::Write(fid, (char *)&Check2, sizeof(Check2));
-        CFileMgr::Write(fid, (char *)&m_PrefsJoyLeftXInvert, sizeof(m_PrefsJoyLeftXInvert));
-        CFileMgr::Write(fid, (char *)&m_PrefsJoyLeftYInvert, sizeof(m_PrefsJoyLeftYInvert));
-        CFileMgr::Write(fid, (char *)&m_PrefsJoyRightXInvert, sizeof(m_PrefsJoyRightXInvert));
-        CFileMgr::Write(fid, (char *)&m_PrefsJoyRightYInvert, sizeof(m_PrefsJoyRightYInvert));
-        CFileMgr::Write(fid, (char *)&m_PrefsJoyLeftAxisInvert, sizeof(m_PrefsJoyLeftAxisInvert));
-        CFileMgr::Write(fid, (char *)&m_PrefsJoyRightAxisInvert, sizeof(m_PrefsJoyRightAxisInvert));
-        CFileMgr::Write(fid, (char *)&m_PrefsShowLegend, sizeof(m_PrefsShowLegend));
-        CFileMgr::Write(fid, (char *)&m_PrefsLastUserTrackID, sizeof(m_PrefsLastUserTrackID));
-
-        int32 SubSystem = RwEngineGetCurrentSubSystem();
-
-        CFileMgr::Write(fid, (char *)&SubSystem, sizeof(SubSystem));
-        CFileMgr::Write(fid, (char *)&Check3, sizeof(Check3));
-        CFileMgr::CloseFile(fid);
-    }
-
-    CFileMgr::SetDir("");
-}
+// (PC's SaveSettings, the settings file, is gone: the PS2's is empty, Frontend.cpp)
 
 void CMenuManager::LoadSettings()
 {

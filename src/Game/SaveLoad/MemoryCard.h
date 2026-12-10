@@ -67,6 +67,11 @@ struct sceMcIconSys
     unsigned char Reserve3[512];
 };
 
+// the save directory (our name)
+#define SAVE_CARD_DIRECTORY "/BESLES-52541GTA50000"
+// a gallery picture's room in GALLERY.DAT (JPEG.PM's JPEG_CARD_SLOT_SIZE; our name)
+#define MC_GALLERY_PICTURE_SIZE 0x14000
+
 // the memory card errors (nError): their names are invented
 enum
 {
@@ -157,7 +162,7 @@ public:
     int8 CreateDirectory(int8 cardID, const char *dir);
     bool8 FindFileInTable(int8 cardID, const char *filename);
     char *GetSlotSaveDate(int8 slot);
-    int32 CheckCardStateAtGameStartUp(int8 cardID);
+    int8 CheckCardStateAtGameStartUp(int8 cardID);  // main's callers take a byte (0x240A18)
     bool8 ValidateSaveDirectory();
     void SaveSlot(int8 slot);
     void DeleteSlot(int8 slot, bool bKeepDirectory);

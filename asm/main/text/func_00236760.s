@@ -95,13 +95,13 @@ glabel func_00236760
     /* 136A24 002368A4 D8A20A0C */  jal        SetCentreSize__5CFontFf
     /* 136A28 002368A8 00000000 */   nop
     /* 136A2C 002368AC 2D208002 */  daddu      $a0, $s4, $zero
-    /* 136A30 002368B0 6CFF080C */  jal        func_0023FDB0
+    /* 136A30 002368B0 6CFF080C */  jal        PollMemoryCardSlotInfo__12CMenuManagerFUi
     /* 136A34 002368B4 2D280000 */   daddu     $a1, $zero, $zero
     /* 136A38 002368B8 FF004230 */  andi       $v0, $v0, 0xFF
     /* 136A3C 002368BC 08004010 */  beqz       $v0, .L002368E0
     /* 136A40 002368C0 00000000 */   nop
     /* 136A44 002368C4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 136A48 002368C8 6CFF080C */  jal        func_0023FDB0
+    /* 136A48 002368C8 6CFF080C */  jal        PollMemoryCardSlotInfo__12CMenuManagerFUi
     /* 136A4C 002368CC 2D280000 */   daddu     $a1, $zero, $zero
     /* 136A50 002368D0 FF004330 */  andi       $v1, $v0, 0xFF
     /* 136A54 002368D4 01000224 */  addiu      $v0, $zero, 0x1
@@ -137,7 +137,7 @@ glabel func_00236760
     /* 136AC8 00236948 7CA20A0C */  jal        SetColor__5CFontF5CRGBA
     /* 136ACC 0023694C E802A427 */   addiu     $a0, $sp, 0x2E8
     /* 136AD0 00236950 2D208002 */  daddu      $a0, $s4, $zero
-    /* 136AD4 00236954 6CFF080C */  jal        func_0023FDB0
+    /* 136AD4 00236954 6CFF080C */  jal        PollMemoryCardSlotInfo__12CMenuManagerFUi
     /* 136AD8 00236958 2D280000 */   daddu     $a1, $zero, $zero
     /* 136ADC 0023695C FF004230 */  andi       $v0, $v0, 0xFF
     /* 136AE0 00236960 15004014 */  bnez       $v0, .L002369B8
@@ -194,7 +194,7 @@ glabel func_00236760
     /* 136BA0 00236A20 00000000 */   nop
     /* 136BA4 00236A24 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 136BA8 00236A28 2D280000 */  daddu      $a1, $zero, $zero
-    /* 136BAC 00236A2C A042220C */  jal        func_890A80
+    /* 136BAC 00236A2C A042220C */  jal        GetNumberOfGalleryPictures__11CMemoryCardFUc
     /* 136BB0 00236A30 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 136BB4 00236A34 1500412C */  sltiu      $at, $v0, 0x15
     /* 136BB8 00236A38 28002014 */  bnez       $at, .L00236ADC
@@ -248,10 +248,10 @@ glabel func_00236760
     /* 136C70 00236AF0 03000424 */   addiu     $a0, $zero, 0x3
     /* 136C74 00236AF4 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 136C78 00236AF8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 136C7C 00236AFC A042220C */  jal        func_890A80
+    /* 136C7C 00236AFC A042220C */  jal        GetNumberOfGalleryPictures__11CMemoryCardFUc
     /* 136C80 00236B00 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 136C84 00236B04 140082AE */  sw         $v0, 0x14($s4)
-    /* 136C88 00236B08 A407090C */  jal        func_00241E90
+    /* 136C88 00236B08 A407090C */  jal        CountGalleryPhotos__12CMenuManagerFv
     /* 136C8C 00236B0C 2D208002 */   daddu     $a0, $s4, $zero
     /* 136C90 00236B10 180082AE */  sw         $v0, 0x18($s4)
     /* 136C94 00236B14 1400828E */  lw         $v0, 0x14($s4)
@@ -391,12 +391,12 @@ glabel func_00236760
     /* 136E94 00236D14 5E008292 */  lbu        $v0, 0x5E($s4)
     /* 136E98 00236D18 09004010 */  beqz       $v0, .L00236D40
     /* 136E9C 00236D1C 00000000 */   nop
-    /* 136EA0 00236D20 A407090C */  jal        func_00241E90
+    /* 136EA0 00236D20 A407090C */  jal        CountGalleryPhotos__12CMenuManagerFv
     /* 136EA4 00236D24 2D208002 */   daddu     $a0, $s4, $zero
     /* 136EA8 00236D28 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 136EAC 00236D2C 180082AE */  sw         $v0, 0x18($s4)
     /* 136EB0 00236D30 80D78424 */  addiu      $a0, $a0, %lo(TheMemoryCard)
-    /* 136EB4 00236D34 A042220C */  jal        func_890A80
+    /* 136EB4 00236D34 A042220C */  jal        GetNumberOfGalleryPictures__11CMemoryCardFUc
     /* 136EB8 00236D38 2D280000 */   daddu     $a1, $zero, $zero
     /* 136EBC 00236D3C 140082AE */  sw         $v0, 0x14($s4)
   .L00236D40:
@@ -425,7 +425,7 @@ glabel func_00236760
     /* 136F0C 00236D8C 08004010 */  beqz       $v0, .L00236DB0
     /* 136F10 00236D90 01000224 */   addiu     $v0, $zero, 0x1
     /* 136F14 00236D94 2D208002 */  daddu      $a0, $s4, $zero
-    /* 136F18 00236D98 6CFF080C */  jal        func_0023FDB0
+    /* 136F18 00236D98 6CFF080C */  jal        PollMemoryCardSlotInfo__12CMenuManagerFUi
     /* 136F1C 00236D9C 2D280000 */   daddu     $a1, $zero, $zero
     /* 136F20 00236DA0 FF004230 */  andi       $v0, $v0, 0xFF
     /* 136F24 00236DA4 3D004014 */  bnez       $v0, .L00236E9C
@@ -514,7 +514,7 @@ glabel func_00236760
     /* 137058 00236ED8 07002010 */  beqz       $at, .L00236EF8
     /* 13705C 00236EDC 2A086200 */   slt       $at, $v1, $v0
     /* 137060 00236EE0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 137064 00236EE4 6CD9080C */  jal        func_002365B0
+    /* 137064 00236EE4 6CD9080C */  jal        SkipEmptyGallerySlots__12CMenuManagerFSc
     /* 137068 00236EE8 01000524 */   addiu     $a1, $zero, 0x1
     /* 13706C 00236EEC 08000010 */  b          .L00236F10
     /* 137070 00236EF0 1400828E */   lw        $v0, 0x14($s4)
@@ -523,7 +523,7 @@ glabel func_00236760
     /* 137078 00236EF8 04002010 */  beqz       $at, .L00236F0C
     /* 13707C 00236EFC 00000000 */   nop
     /* 137080 00236F00 2D208002 */  daddu      $a0, $s4, $zero
-    /* 137084 00236F04 6CD9080C */  jal        func_002365B0
+    /* 137084 00236F04 6CD9080C */  jal        SkipEmptyGallerySlots__12CMenuManagerFSc
     /* 137088 00236F08 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00236F0C:
     /* 13708C 00236F0C 1400828E */  lw         $v0, 0x14($s4)
@@ -1061,7 +1061,7 @@ glabel func_00236760
     /* 137890 00237710 EF020010 */  b          .L002382D0
     /* 137894 00237714 2B181100 */   sltu      $v1, $zero, $s1
   .L00237718:
-    /* 137898 00237718 8C1E090C */  jal        CheckPadsConnected__Fv
+    /* 137898 00237718 8C1E090C */  jal        UpdatePads__4CPadFv
     /* 13789C 0023771C 00000000 */   nop
     /* 1378A0 00237720 50ED090C */  jal        Update__6CTimerFv
     /* 1378A4 00237724 00000000 */   nop
@@ -1149,20 +1149,20 @@ glabel func_00236760
   .L00237864:
     /* 1379E4 00237864 14006014 */  bnez       $v1, .L002378B8
     /* 1379E8 00237868 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1379EC 0023786C B8078293 */  lbu        $v0, %gp_rel(D_0066B9A8)($gp)
+    /* 1379EC 0023786C B8078293 */  lbu        $v0, %gp_rel(bPadNotConnected__4CPad)($gp)
     /* 1379F0 00237870 10004014 */  bnez       $v0, .L002378B4
     /* 1379F4 00237874 00000000 */   nop
     /* 1379F8 00237878 B9078293 */  lbu        $v0, %gp_rel(D_0066B9A9)($gp)
     /* 1379FC 0023787C 0D004014 */  bnez       $v0, .L002378B4
     /* 137A00 00237880 00000000 */   nop
-    /* 137A04 00237884 BC078293 */  lbu        $v0, %gp_rel(D_0066B9AC)($gp)
+    /* 137A04 00237884 BC078293 */  lbu        $v0, %gp_rel(bPadLost__4CPad)($gp)
     /* 137A08 00237888 0A004014 */  bnez       $v0, .L002378B4
     /* 137A0C 0023788C 00000000 */   nop
     /* 137A10 00237890 BD078293 */  lbu        $v0, %gp_rel(D_0066B9AD)($gp)
     /* 137A14 00237894 07004014 */  bnez       $v0, .L002378B4
     /* 137A18 00237898 00000000 */   nop
     /* 137A1C 0023789C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 137A20 002378A0 6CFF080C */  jal        func_0023FDB0
+    /* 137A20 002378A0 6CFF080C */  jal        PollMemoryCardSlotInfo__12CMenuManagerFUi
     /* 137A24 002378A4 32000524 */   addiu     $a1, $zero, 0x32
     /* 137A28 002378A8 FF004230 */  andi       $v0, $v0, 0xFF
     /* 137A2C 002378AC 62004014 */  bnez       $v0, .L00237A38
@@ -1373,7 +1373,7 @@ glabel func_00236760
   .L00237BB4:
     /* 137D34 00237BB4 2D208002 */  daddu      $a0, $s4, $zero
   .L00237BB8:
-    /* 137D38 00237BB8 F007090C */  jal        func_00241FC0
+    /* 137D38 00237BB8 F007090C */  jal        FindFreeGalleryPhotoSlot__12CMenuManagerFv
     /* 137D3C 00237BBC 00000000 */   nop
     /* 137D40 00237BC0 100082AE */  sw         $v0, 0x10($s4)
     /* 137D44 00237BC4 2D208002 */  daddu      $a0, $s4, $zero
@@ -1474,7 +1474,7 @@ glabel func_00236760
     /* 137EB0 00237D30 0C0780A3 */   sb        $zero, %gp_rel(D_0066B8FC)($gp)
     /* 137EB4 00237D34 2D208002 */  daddu      $a0, $s4, $zero
   .L00237D38:
-    /* 137EB8 00237D38 6CFF080C */  jal        func_0023FDB0
+    /* 137EB8 00237D38 6CFF080C */  jal        PollMemoryCardSlotInfo__12CMenuManagerFUi
     /* 137EBC 00237D3C 32000524 */   addiu     $a1, $zero, 0x32
     /* 137EC0 00237D40 FF004230 */  andi       $v0, $v0, 0xFF
     /* 137EC4 00237D44 4E004014 */  bnez       $v0, .L00237E80
@@ -1563,7 +1563,7 @@ glabel func_00236760
   .L00237E80:
     /* 138000 00237E80 2D208002 */  daddu      $a0, $s4, $zero
   .L00237E84:
-    /* 138004 00237E84 24EE080C */  jal        func_0023B890
+    /* 138004 00237E84 24EE080C */  jal        CheckFrontEndLeftInput__12CMenuManagerFv
     /* 138008 00237E88 2D800000 */   daddu     $s0, $zero, $zero
     /* 13800C 00237E8C 04004014 */  bnez       $v0, .L00237EA0
     /* 138010 00237E90 00000000 */   nop
@@ -1599,7 +1599,7 @@ glabel func_00236760
   .L00237EFC:
     /* 13807C 00237EFC 2D208002 */  daddu      $a0, $s4, $zero
   .L00237F00:
-    /* 138080 00237F00 3CEE080C */  jal        func_0023B8F0
+    /* 138080 00237F00 3CEE080C */  jal        CheckFrontEndRightInput__12CMenuManagerFv
     /* 138084 00237F04 00000000 */   nop
     /* 138088 00237F08 04004014 */  bnez       $v0, .L00237F1C
     /* 13808C 00237F0C 00000000 */   nop
@@ -1748,7 +1748,7 @@ glabel func_00236760
     /* 138288 00238108 07002010 */  beqz       $at, .L00238128
     /* 13828C 0023810C 2A088300 */   slt       $at, $a0, $v1
     /* 138290 00238110 2D208002 */  daddu      $a0, $s4, $zero
-    /* 138294 00238114 6CD9080C */  jal        func_002365B0
+    /* 138294 00238114 6CD9080C */  jal        SkipEmptyGallerySlots__12CMenuManagerFSc
     /* 138298 00238118 01000524 */   addiu     $a1, $zero, 0x1
     /* 13829C 0023811C 07000010 */  b          .L0023813C
     /* 1382A0 00238120 00000000 */   nop
@@ -1757,7 +1757,7 @@ glabel func_00236760
     /* 1382A8 00238128 04002010 */  beqz       $at, .L0023813C
     /* 1382AC 0023812C 00000000 */   nop
     /* 1382B0 00238130 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1382B4 00238134 6CD9080C */  jal        func_002365B0
+    /* 1382B4 00238134 6CD9080C */  jal        SkipEmptyGallerySlots__12CMenuManagerFSc
     /* 1382B8 00238138 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0023813C:
     /* 1382BC 0023813C 5A002016 */  bnez       $s1, .L002382A8

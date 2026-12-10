@@ -165,6 +165,21 @@ enum
 // has (PC's MENUOPT_SKIP, by its place in the test)
 #define MENUOPT_PS2_SKIP 1  // real name unknown
 #define MENU_PS2_SUBTITLE 3  // real name unknown
+// the PS2's on/off options and sliders (ProcessOnOffMenuOptions, 0x23B3A0; CheckSliderMovement, 0x23B5C0), in PC's
+// order with its motion blur, vibration and three more between the channel and the legend. Real names unknown
+#define MENUOPT_PS2_ONOFF_INVERT_CONTROLS 7  // real name unknown
+#define MENUOPT_PS2_ONOFF_CONTDISPLAY 8  // real name unknown
+#define MENUOPT_PS2_ONOFF_BLUR 11  // real name unknown
+#define MENUOPT_PS2_ONOFF_SUBTITLES 12  // real name unknown
+#define MENUOPT_PS2_ONOFF_WIDESCREEN 13  // real name unknown
+#define MENUOPT_PS2_SLIDER_BRIGHTNESS 14  // real name unknown
+#define MENUOPT_PS2_SLIDER_MUSICVOLUME 15  // real name unknown
+#define MENUOPT_PS2_SLIDER_SFXVOLUME 16  // real name unknown
+#define MENUOPT_PS2_ONOFF_BASS 17  // real name unknown
+#define MENUOPT_PS2_AUTO_RETUNE 18  // real name unknown
+#define MENUOPT_PS2_ONOFF_LEGEND 28  // real name unknown
+#define MENUOPT_PS2_HUD_MODE 30  // real name unknown
+#define MENUOPT_PS2_ONOFF_VIBRATION 36  // real name unknown
 
 // what a menu entry shows (sMenuEntry's m_nTextType): Android's up to the slots. PC has no SLOTAUTO and CP slots,
 // so its TI_OPTION is 12 (ProcessUserInput)

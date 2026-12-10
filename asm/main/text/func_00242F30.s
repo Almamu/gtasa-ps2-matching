@@ -76,7 +76,7 @@ glabel func_00242F30
     /* 1431A0 00243020 D8B5090C */  jal        RemoveRadarSections__6CRadarFv
     /* 1431A4 00243024 00000000 */   nop
     /* 1431A8 00243028 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
-    /* 1431AC 0024302C 58CE080C */  jal        func_00233960
+    /* 1431AC 0024302C 58CE080C */  jal        UnloadTextures__12CMenuManagerFv
     /* 1431B0 00243030 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 1431B4 00243034 FCBB0E0C */  jal        Init__10CSetPiecesFv
     /* 1431B8 00243038 00000000 */   nop

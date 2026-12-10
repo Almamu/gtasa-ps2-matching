@@ -427,6 +427,8 @@ public:
     // PS2 only, unknown: the constructor sets them to 1 and -1
     uint8 m_fieldps2_5c;  // 0x5c
     int8 m_fieldps2_5d;  // 0x5d
+    // PS2 only, unknown: set when the card's slot info finds no card (0x23FEDC)
+    uint8 m_fieldps2_5e;  // 0x5e
     Int32 CurrentOption;  // 0x60
     bool8 ExitToOS;  // 0x64
     bool8 DisplayingMap;  // 0x65: Android's name
@@ -460,7 +462,10 @@ public:
     int32 m_fieldps2_fc;
     int32 m_fieldps2_100;
     bool8 m_fieldps2_104;  // 0x104: PS2 only, unknown: the constructor clears it
-    uint8 _pad105[0x110 - 0x105];
+    uint8 _pad105[0x108 - 0x105];
+    // 0x108, 0x10c: PS2 only, unknown: SwitchMenuOnAndOff clears them as the menu closes (0x23B054)
+    int32 m_fieldps2_108;
+    int32 m_fieldps2_10c;
     // 0x110: the PS2's constructor clears it between WantsToLoad and the map's scale, as PC's does m_fieldf4
     bool8 m_fieldf4;  // Initialise only goes back to the first screen when it's clear
 private:
@@ -504,6 +509,9 @@ private:
     bool8 CanBeDefined;
     bool8 JustExitedRedefine;
     int CurrentHelperMessage;
+    // the PS2's members up to 0x780 aren't mapped yet
+    uint8 _padps2_1b8[0x780 - 0x1b8];
+    // 0x780 on the PS2: Process and ProcessOnOffMenuOptions (0x239FE8, 0x23B560)
     uint32 TimeToStopPadShaking;
 
 public:
@@ -600,6 +608,20 @@ public:
     // memory card menus (FE_HLPH...; 0x241290)
     bool8 CheckControllerDisconnected(bool8 bTimed);
     void DisplayHelperTextPS2(int8 type, bool8 bFlag);
+    // the PS2's: the on/off options (0x23B3A0; reVC's name for VC's), and (invented names) the memory card's slot
+    // info, read again when it's older than the interval (0x23FDB0), the load's result message (0x2408B0) and the
+    // gallery's photos on the card and its first free one (0x241E90, 0x241FC0)
+    void ProcessOnOffMenuOptions();
+    uint8 PollMemoryCardSlotInfo(uint32 interval);
+    void DisplayLoadResultMessage(bool8 bLoaded);
+    int32 CountGalleryPhotos();
+    uint32 FindFreeGalleryPhotoSlot();
+    // the PS2's (invented name): the screen the memory card's state calls for (0x23FE40)
+    void ProcessMemoryCardStatus();
+    // the PS2's (invented name): moves the gallery's selection past its EMPTY slots (0x2365B0)
+    void SkipEmptyGallerySlots(int8 direction);
+    // the PS2's (invented name): main's check of the memory card at start-up (0x2409B0)
+    void CheckMemoryCardAtStartUp();
     void ProcessMissionPackNewGame();
     void UserInput();
     void DoSettingsBeforeStartingAGame();
@@ -650,7 +672,5 @@ public:
 };
 
 extern CMenuManager FrontEndMenuManager;
-// the PS2's (0x247A30, invented name): checks both pads' connection
-void CheckPadsConnected();
 // Frontend.cpp's
 extern bool gbModelViewer;

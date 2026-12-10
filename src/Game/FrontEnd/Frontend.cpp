@@ -71,6 +71,8 @@ void EmptyFrontendFunction2() // real name unknown: an empty function nothing ca
 #include "../Audio/AEUserRadioTrackManager.h"
 #include "../Core/CodeOverlay.h"
 #include "../SaveLoad/MemoryCard.h"
+#include "../Renderer/mblur.h"
+#include "../Renderer/credits.h"
 
 // The numbers left bare in this file (#4452) are the menus' layout: places and sizes on the DEFAULT_HUD_WIDTH x
 // DEFAULT_HUD_HEIGHT screen that StretchX/StretchY scale, font scales, CRGBA components and full alpha, and fade steps,
@@ -679,6 +681,49 @@ void CMenuManager::DrawBackground()
             FrontEndSprites[SPRITEI_MOUSE_POINTER].Draw(
                 CRect(MousePosX, MousePosY, MousePosX + StretchX(18.0f), MousePosY + StretchY(18.0f)),
                 CRGBA(255, 255, 255, 255));
+        }
+    }
+}
+
+// The PS2's (0x2365B0, invented name): moves the gallery's selection the way it's going past the gallery file's EMPTY
+// slots, turning at the ends
+void CMenuManager::SkipEmptyGallerySlots(int8 direction)
+{
+    char tag[8];
+
+    if (TheMemoryCard.PopulateSlotInfo(0) == 0)
+        return;
+    McChangeDirectory(0, SAVE_CARD_DIRECTORY);
+    TheMemoryCard.PopulateFileTable(0, "*.DAT");
+    strcpy(tag, "EMPTY");
+    while (strncmp(tag, "EMPTY", 5) == 0 && TheMemoryCard.PopulateSlotInfo(0) != 0)
+    {
+        int32 file = McOpenFile(0, "GALLERY.DAT", SCE_RDONLY);
+        if (file >= 0)
+        {
+            McSeek(file, CurrentGallerySelected * MC_GALLERY_PICTURE_SIZE + MC_GALLERY_PICTURE_SIZE - 5, 0);
+            McRead(file, tag, 5);
+            McCloseFile(file);
+        }
+        if (strncmp(tag, "EMPTY", 5) == 0)
+        {
+            CurrentGallerySelected += direction;
+            if (CurrentGallerySelected < 0)
+            {
+                CurrentSelectedRealPhoto = 0;
+                direction = 1;
+                CurrentGallerySelected = 0;
+            }
+            if (CurrentGallerySelected > CurrentMaxGalleryImages - 1)
+            {
+                if (m_field35)
+                    return;
+                if (m_fieldps2_3a)
+                    return;
+                direction = -1;
+                CurrentSelectedRealPhoto = CurrentMaxRealPhotos - 1;
+                CurrentGallerySelected = CurrentMaxGalleryImages - 1;
+            }
         }
     }
 }
@@ -1389,15 +1434,16 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
 
 void CMenuManager::PrintRadioStationList()
 {
-    for (uint8 c = RS_CLASSIC_HIP_HOP; c < RS_OFF; c++)
+    // the PS2's places and sizes (0x235C80)
+    for (uint8 c = RS_CLASSIC_HIP_HOP; c <= RS_OFF - 1; c++)
     {
         if (m_PrefsRadioStation != c)
-            FrontEndSprites[c].Draw(StretchX(47 * c - 3), StretchY(300.0f), StretchX(35.0f), StretchY(35.0f),
-                                    CRGBA(255, 255, 255, 30));
+            FrontEndSprites[c].Draw(StretchX(52 * (c - 1) + 44), StretchY(294.0f), StretchX(40.0f), StretchY(40.0f),
+                                    CRGBA(255, 255, 255, 70));
     }
     if (m_PrefsRadioStation > 0 && m_PrefsRadioStation < RS_OFF)
-        FrontEndSprites[m_PrefsRadioStation].Draw(StretchX(47 * m_PrefsRadioStation - 15), StretchY(290.0f),
-                                                  StretchX(60.0f), StretchY(60.0f), CRGBA(255, 255, 255, 255));
+        FrontEndSprites[m_PrefsRadioStation].Draw(StretchX(52 * (m_PrefsRadioStation - 1) + 32), StretchY(284.0f),
+                                                  StretchX(65.0f), StretchY(65.0f), CRGBA(255, 255, 255, 255));
 }
 
 // PC only: Android's is empty. The current category's stats scroll up the screen (m_field0 picks the way, m_field4
@@ -1934,7 +1980,7 @@ void CMenuManager::PrintBrief()
             CMessages::InsertStringInString(gGxtString, CMessages::PreviousBriefs[i].pShortMessage);
             CMessages::InsertPlayerControlKeysInString(gGxtString);
             CFont::PrintString(StretchX(70.0f), StretchY(y), gGxtString);
-            y += 70.0f;
+            y += StretchY(70.0f);  // the PS2's (0x2399E4)
         }
     }
     CFont::SetJustify(false);
@@ -1953,13 +1999,12 @@ void CMenuManager::PrintBrief()
         }
         if (bBriefHistoryAllowedToUpdate)
         {
+            // the PS2's arrows aren't stretched (0x239A90)
             if (BriefDisplay < BRIEF_DISPLAY_MAX && CMessages::PreviousBriefs[BriefDisplay + 1].pMessage)
-                CSprite2d::Draw2DPolygon(StretchX(50.0f), StretchY(100.0f), StretchX(55.0f), StretchY(110.0f),
-                                         StretchX(45.0f), StretchY(110.0f), StretchX(50.0f), StretchY(100.0f),
+                CSprite2d::Draw2DPolygon(50.0f, 100.0f, 55.0f, 110.0f, 45.0f, 110.0f, 50.0f, 100.0f,
                                          CRGBA(225, 225, 225, 255));
             if (BriefDisplay > NUM_BRIEFS_SHOWN - 1)
-                CSprite2d::Draw2DPolygon(StretchX(50.0f), StretchY(348.0f), StretchX(55.0f), StretchY(338.0f),
-                                         StretchX(45.0f), StretchY(338.0f), StretchX(50.0f), StretchY(348.0f),
+                CSprite2d::Draw2DPolygon(50.0f, 348.0f, 55.0f, 338.0f, 45.0f, 338.0f, 50.0f, 348.0f,
                                          CRGBA(225, 225, 225, 255));
         }
     }
@@ -2030,15 +2075,16 @@ void CMenuManager::JumpToGenericMessageScreen(int8 NewScreen, const char *Headin
     strncpy(aScreens[CurrentScreen].m_aEntries[0].m_szName, ErrorText, MENU_TEXT_KEY_LENGTH);
 }
 
+// The PS2's (0x239FD0): the pad stops shaking half a second after the vibration option started it
 void CMenuManager::Process()
 {
     if (m_field5c)
     {
+        if (TimeToStopPadShaking && CTimer::m_snTimeInMillisecondsPauseMode - TimeToStopPadShaking > 500)
+            CPad::StopPadsShaking();
         ProcessStreaming(m_field5b);
         UserInput();
         ProcessFileActions();
-        D3DPoolsReleaseIndexBuffers(1);
-        D3DPoolsReleaseTextures(1);
     }
     SwitchMenuOnAndOff();
 }
@@ -2130,23 +2176,35 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
 }
 
 // PC only: Android's is empty
+// The PS2's (0x23ADA0): the start button opens the menu (not from the gallery's options), and so does a pad going
+// missing (m_fieldps2_f8); not on the memory card's busy screens. The menus' code is the mc.pm overlay's
 void CMenuManager::SwitchMenuOnAndOff()
 {
-    static UInt16 SavedDisablePlayerControls;
-
-    if (((!m_field5c || CurrentScreen == SCR_PAUSEMENU || CurrentScreen == SCR_SAVEGAMELIST ||
-          CurrentScreen == SCR_SAVE_AND_CHEAT_SCR) &&
-         CPad::GetPad(CurrentPadInUse)->GetEscapeJustDown() &&
-         (!TheCamera.m_WideScreenOn || bPauseWhenInWidescreen)) ||
-        m_field32 || m_field33)
+    if ((!TheCamera.m_WideScreenOn || bPauseWhenInWidescreen) && !CCredits::bCreditsGoing &&
+        !AudioEngine.IsRadioRetuneInProgress())
     {
-        if (!AudioEngine.IsRadioRetuneInProgress())
+        if ((CPad::GetPad(0)->StartJustDown() && (CurrentScreen != SCR_GALLERY || !InOptionsMenu)) || m_field32 ||
+            m_field33 || m_fieldps2_f8)
         {
-            if (CurrentScreen == SCR_SAVE_WARNING_SCR || CurrentScreen == SCR_DELETE_WARNING)
+            if (CurrentScreen == SCR_SAVE_WARNING_SCR || CurrentScreen == SCR_DELETE_WARNING || CurrentScreen == 29 ||
+                CurrentScreen == 40 || CurrentScreen == 42 || CurrentScreen == 43 || CurrentScreen == 41)
             {
                 m_field32 = false;
                 return;
             }
+            if (m_fieldps2_f8)
+            {
+                if (!CPad::bPadNotConnected[0] && !CPad::bPadLost[0] && !CPad::bPadNotConnected[1] &&
+                    !CPad::bPadLost[1])
+                {
+                    m_fieldps2_f8 = false;
+                    return;
+                }
+                m_fieldps2_f8 = false;
+                m_field33 = true;
+            }
+            if (!m_field5c && !m_field33 && !m_field32)
+                CUserDisplay::PlaceName.ProcessAfterFrontEndShutDown();
             if ((!m_field35 || !m_field33) && !WantsToLoad)
             {
                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_START, 0.0f, 1.0f);
@@ -2162,50 +2220,43 @@ void CMenuManager::SwitchMenuOnAndOff()
             if (!m_field5c)
             {
                 AudioEngine.StopRadio(NULL, false);
-                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_STOP, 0.0f, 1.0f);
                 if (m_field30 >= 0)
                 {
                     CMenuSystem::SwitchOffMenu(m_field30);
                     m_field30 = MENU_NONE;
                 }
-                CPad::GetPad(CurrentPadInUse)->Clear(false, true);
-                CPad::GetPad(CurrentPadInUse)->ClearKeyBoardHistory();
-                CPad::GetPad(CurrentPadInUse)->ClearMouseHistory();
-                if (isCurrentModeFullscreen())
+                m_field35 = false;
+                m_fieldps2_3a = false;
+                if (CMBlur::BlurOn)
+                    CMBlur::MotionBlurOpen(Scene.camera);
+                else
+                    CMBlur::MotionBlurClose();
+                if (!m_fieldf4)
                 {
-                    DIReleaseMouse();
-                    DInput_InitMouseDevice(true);
+                    AudioEngine.Service();
+                    CVector pos = FindPlayerCentreOfWorld_NoSniperShift(0);
+                    CRadar::StreamRadarSections(pos);
+                    CStreaming::LoadAllRequestedModels(false);
                 }
                 m_field4 = STATS_SCROLL_SPEED_NORMAL;
                 SaveSettings();
-                pControlEdit = NULL;
-                m_fieldec = NULL;
-                m_field1ae8 = false;
-                m_field32 = false;
-                m_field33 = false;
-                m_EditingControlOptions = false;
-                m_field5f = false;
+                m_fieldps2_10c = 0;
+                m_fieldps2_108 = 0;
                 UnloadTextures();
                 CTimer::EndUserPause();
                 CTimer::Update();
-                CPad::GetPad(CurrentPadInUse)->JustOutOfFrontEnd = true;
-                CPad::GetPad(CurrentPadInUse)->LastTimeTouched = 0;
+                CPad::GetPad(0)->JustOutOfFrontEnd = 25;
+                CPad::GetPad(0)->LastTimeTouched = 0;
                 CPad::GetPad(1)->LastTimeTouched = 0;
-                gamma.setGamma(m_field3c / BRIGHTNESS_GAMMA_SCALE, true);
                 if (m_fieldf4)
                 {
-                    CPlayerPed *pPlayer = FindPlayerPed();
-                    if (pPlayer->GetWeapon()->m_eWeaponType != WEAPONTYPE_CAMERA ||
-                        CTimer::m_snTimeInMilliseconds >= pPlayer->GetWeapon()->m_nTimer)
-                    {
-                        TheCamera.SetFadeColour(0, 0, 0);
-                        TheCamera.Fade(0.0f, CCamera::FADE_OUT);
-                        TheCamera.ProcessFade();
-                        TheCamera.Fade(0.2f, CCamera::FADE_IN);
-                    }
+                    TheCamera.SetFadeColour(0, 0, 0);
+                    TheCamera.Fade(0.0f, CCamera::FADE_OUT);
+                    TheCamera.ProcessFade();
+                    TheCamera.Fade(0.2f, CCamera::FADE_IN);
                 }
                 m_fieldf4 = false;
-                CPad::GetPad(CurrentPadInUse)->DisablePlayerControls = SavedDisablePlayerControls;
+                ForgetCodeOverlay();
             }
             else if (!m_fieldf4)
             {
@@ -2213,19 +2264,14 @@ void CMenuManager::SwitchMenuOnAndOff()
                 DoRWStuffEndOfFrame();
                 DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255);
                 DoRWStuffEndOfFrame();
-                SavedDisablePlayerControls = CPad::GetPad(CurrentPadInUse)->DisablePlayerControls;
-                CPad::GetPad(CurrentPadInUse)->DisablePlayerControls = 1;
-                CPad::GetPad(CurrentPadInUse)->Clear(false, true);
-                CPad::GetPad(CurrentPadInUse)->ClearKeyBoardHistory();
-                CPad::GetPad(CurrentPadInUse)->ClearMouseHistory();
-                if (isCurrentModeFullscreen())
-                {
-                    DIReleaseMouse();
-                    DInput_InitMouseDevice(false);
-                }
+                LoadCodeOverlay("mc.pm", _overlay_load);
                 Initialise();
                 LoadAllTextures();
-                gamma.setGamma(m_field3c / BRIGHTNESS_GAMMA_SCALE, true);
+                if (m_field35)
+                {
+                    m_fieldps2_5e = 1;
+                    SwapTexturesRound(true);
+                }
             }
         }
     }
@@ -2238,33 +2284,26 @@ void CMenuManager::SwitchMenuOnAndOff()
         DoRWStuffEndOfFrame();
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_START, 0.0f, 1.0f);
         AudioEngine.Service();
-        SavedDisablePlayerControls = CPad::GetPad(CurrentPadInUse)->DisablePlayerControls;
-        CPad::GetPad(CurrentPadInUse)->DisablePlayerControls = 1;
+        LoadCodeOverlay("mc.pm", _overlay_load);
         m_field5f = false;
         m_field5c = true;
         m_fieldf4 = true;
-        if (isCurrentModeFullscreen())
-        {
-            DIReleaseMouse();
-            DInput_InitMouseDevice(false);
-        }
+        InOptionsMenu = true;
         Initialise();
         LoadAllTextures();
-        // Both arms reset the option: cl hoists a store the two arms share to between the test and its jump, as the
-        // original has it, where one store ahead of the if comes before the test and one after it gives a select
         if (CCheat::m_bHasPlayerCheated)
         {
-            CurrentScreen = SCR_SAVE_AND_CHEAT_SCR;
             CurrentOption = 0;
+            CurrentScreen = SCR_SAVE_AND_CHEAT_SCR;
         }
         else
         {
-            CurrentScreen = SCR_SAVEGAMELIST;
             CurrentOption = 0;
+            CurrentScreen = 32;
         }
     }
-    m_field33 = false;
     m_field32 = false;
+    m_field33 = false;
 }
 
 void CMenuManager::DoSettingsBeforeStartingAGame()
@@ -2480,6 +2519,59 @@ void CMenuManager::ProcessMenuOptions(int8 LeftRight, bool8 *GoBackOneMenu, bool
     }
 }
 
+// The PS2's (0x23B3A0; reVC's name for VC's): the on/off options
+void CMenuManager::ProcessOnOffMenuOptions()
+{
+    switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
+    {
+    case MENUOPT_PS2_ONOFF_BLUR:
+        CMBlur::BlurOn = !CMBlur::BlurOn;
+        SaveSettings();
+        if (CMBlur::BlurOn)
+            CMBlur::MotionBlurOpen(Scene.camera);
+        else
+            CMBlur::MotionBlurClose();
+        break;
+    case MENUOPT_PS2_ONOFF_SUBTITLES:
+        m_PrefsShowSubtitles = !m_PrefsShowSubtitles;
+        SaveSettings();
+        break;
+    case MENUOPT_PS2_ONOFF_LEGEND:
+        m_PrefsShowLegend = !m_PrefsShowLegend;
+        break;
+    case MENUOPT_PS2_ONOFF_WIDESCREEN:
+        m_PrefsUseWideScreen = !m_PrefsUseWideScreen;
+        SaveSettings();
+        break;
+    case MENUOPT_PS2_HUD_MODE:
+        m_PrefsDisplayHud = !m_PrefsDisplayHud;
+        SaveSettings();
+        break;
+    case MENUOPT_PS2_ONOFF_INVERT_CONTROLS:
+        CPad::bInvertLook4Pad = !CPad::bInvertLook4Pad;
+        break;
+    case MENUOPT_PS2_ONOFF_CONTDISPLAY:
+        m_DisplayControllerOnFoot = !m_DisplayControllerOnFoot;
+        break;
+    case MENUOPT_PS2_ONOFF_VIBRATION:
+        m_PrefsUseVibration = !m_PrefsUseVibration;
+        if (m_PrefsUseVibration)
+        {
+            CPad::GetPad(0)->StartShake(300, 150, 0);
+            TimeToStopPadShaking = CTimer::m_snTimeInMillisecondsPauseMode;
+        }
+        break;
+    case MENUOPT_PS2_AUTO_RETUNE:
+        m_PrefsAutoRetune = !m_PrefsAutoRetune;
+        AudioEngine.SetRadioAutoRetuneOnOff(m_PrefsAutoRetune);
+        break;
+    case MENUOPT_PS2_ONOFF_BASS:
+        m_PrefsUseBass = !m_PrefsUseBass;
+        AudioEngine.SetBassEnhanceOnOff(m_PrefsUseBass);
+        break;
+    }
+}
+
 // Android's handles only the brief. PC's also saves the stats (S) and has the map's controls, which Android's
 // Menu_MapUpdate (MobileMenuMap.cpp) took over, hence its names: zooming, moving the map and the cursor (MAP_AREA,
 // m_field70) with the keys, the pad or the mouse, the waypoint and the legend's blip menu
@@ -2487,43 +2579,25 @@ void CMenuManager::CheckSliderMovement(int8 LeftRight)
 {
     switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
     {
-    case MENUOPT_SLIDER_BRIGHTNESS:
+    case MENUOPT_PS2_SLIDER_BRIGHTNESS:
+        // no gamma here on the PS2
         m_field3c += LeftRight * BRIGHTNESS_STEP;
         m_field3c = MAX(0, m_field3c);
         m_field3c = MIN(m_field3c, BRIGHTNESS_MAX);
-        gamma.setGamma(m_field3c / BRIGHTNESS_GAMMA_SCALE, false);
         SaveSettings();
         break;
-    case MENUOPT_SLIDER_MUSICVOLUME:
+    case MENUOPT_PS2_SLIDER_MUSICVOLUME:
         m_PrefsMusicVolume += LeftRight * VOLUME_STEP;
         m_PrefsMusicVolume = MAX(0, m_PrefsMusicVolume);
         m_PrefsMusicVolume = MIN(m_PrefsMusicVolume, VOLUME_MAX);
         AudioEngine.SetMusicMasterVolume(m_PrefsMusicVolume);
         SaveSettings();
         break;
-    case MENUOPT_SLIDER_SFXVOLUME:
+    case MENUOPT_PS2_SLIDER_SFXVOLUME:
         m_PrefsSfxVolume += LeftRight * VOLUME_STEP;
         m_PrefsSfxVolume = MAX(0, m_PrefsSfxVolume);
         m_PrefsSfxVolume = MIN(m_PrefsSfxVolume, VOLUME_MAX);
         AudioEngine.SetEffectsMasterVolume(m_PrefsSfxVolume);
-        SaveSettings();
-        break;
-    case MENUOPT_SLIDER_LOD:
-        if (LeftRight > 0)
-            m_PrefsLOD += (LOD_MAX - LOD_MIN) / LOD_NUM_STEPS;
-        else
-            m_PrefsLOD -= (LOD_MAX - LOD_MIN) / LOD_NUM_STEPS;
-        if (m_PrefsLOD > LOD_MAX)
-            m_PrefsLOD = LOD_MAX;
-        if (m_PrefsLOD < LOD_MIN)
-            m_PrefsLOD = LOD_MIN;
-        CRenderer::SetLodDistanceScale(m_PrefsLOD);
-        SaveSettings();
-        break;
-    case MENUOPT_SLIDER_MS_SPD_HORIZONTAL:
-        CCamera::m_fMouseAccelHorzntl += LeftRight * MAX_HORIZ_MOUSE_ACCEL / MOUSE_ACCEL_NUM_STEPS;
-        CCamera::m_fMouseAccelHorzntl = MAX(MIN_HORIZONTAL_ACCEL, CCamera::m_fMouseAccelHorzntl);
-        CCamera::m_fMouseAccelHorzntl = MIN(CCamera::m_fMouseAccelHorzntl, MAX_HORIZ_MOUSE_ACCEL);
         SaveSettings();
         break;
     }
@@ -2574,30 +2648,33 @@ bool8 CMenuManager::CheckFrontEndDownInput()
            CPad::GetPad(CurrentPadInUse)->GetAnaloguePadDown() || CPad::GetPad(CurrentPadInUse)->DPadDownJustDown();
 }
 
+// The PS2's (0x23B890, 0x23B8F0): the first pad, no keyboard
 bool8 CMenuManager::CheckFrontEndLeftInput()
 {
-    return CPad::GetPad(CurrentPadInUse)->GetLeftArrowJustDown() ||
-           CPad::GetPad(CurrentPadInUse)->GetAnaloguePadLeft() || CPad::GetPad(CurrentPadInUse)->DPadLeftJustDown();
+    if (CPad::GetPad(0)->GetAnaloguePadLeft() || CPad::GetPad(0)->DPadLeftJustDown())
+        return true;
+    return false;
 }
 
 bool8 CMenuManager::CheckFrontEndRightInput()
 {
-    return CPad::GetPad(CurrentPadInUse)->GetRightArrowJustDown() ||
-           CPad::GetPad(CurrentPadInUse)->GetAnaloguePadRight() || CPad::GetPad(CurrentPadInUse)->DPadRightJustDown();
+    if (CPad::GetPad(0)->GetAnaloguePadRight() || CPad::GetPad(0)->DPadRightJustDown())
+        return true;
+    return false;
 }
 
+// The PS2's (0x23B950): no settings file to save; the returns leave the original's branch to the epilogue
 void CMenuManager::ScrollRadioStations(Int8 direction)
 {
-    if (m_PrefsRadioStation && !AudioEngine.IsCutsceneTrackActive())
-    {
-        m_PrefsRadioStation += direction;
-        if (m_PrefsRadioStation <= 0)
-            m_PrefsRadioStation = RS_OFF;
-        if (m_PrefsRadioStation >= NUM_RADIO_STATIONS)
-            m_PrefsRadioStation = RS_CLASSIC_HIP_HOP;
-        AudioEngine.RetuneRadio(m_PrefsRadioStation);
-        SaveSettings();
-    }
+    if (m_PrefsRadioStation == 0 || AudioEngine.IsCutsceneTrackActive())
+        return;
+    m_PrefsRadioStation += direction;
+    if (m_PrefsRadioStation <= 0)
+        m_PrefsRadioStation = RS_OFF;
+    if (m_PrefsRadioStation >= NUM_RADIO_STATIONS)
+        m_PrefsRadioStation = RS_CLASSIC_HIP_HOP;
+    AudioEngine.RetuneRadio(m_PrefsRadioStation);
+    return;
 }
 
 void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
@@ -3460,6 +3537,204 @@ void CMenuManager::SmallMessageScreen(const char *pMsg, bool bFlag2, bool bRende
     CFont::PrintString(320.0f, y_position, pMessageString);
 }
 
+#pragma auto_inline on
+// The PS2's (0x23FDB0, invented name): the memory card's slot info (PopulateSlotInfo's result), read the first time
+// and again once it's older than the interval (200ms for 0)
+uint8 CMenuManager::PollMemoryCardSlotInfo(uint32 interval)
+{
+    static uint8 SlotInfoResult;
+    static int8 bSlotInfoRead;
+    static uint32 SlotInfoTime;
+
+    if (!interval)
+        interval = 200;
+    if (!bSlotInfoRead)
+    {
+        SlotInfoResult = TheMemoryCard.PopulateSlotInfo(0);
+        bSlotInfoRead = true;
+    }
+    if (CTimer::m_snTimeInMillisecondsPauseMode - SlotInfoTime > interval)
+    {
+        SlotInfoResult = TheMemoryCard.PopulateSlotInfo(0);
+        SlotInfoTime = CTimer::m_snTimeInMillisecondsPauseMode;
+    }
+    return SlotInfoResult;
+}
+
+// The PS2's (0x23FE40, invented name): the screen the memory card's state calls for: with no card, the card screens'
+// own (the pause menu's when m_fieldf4 is set), and a message screen when the state changes
+void CMenuManager::ProcessMemoryCardStatus()
+{
+    static int32 PreviousCardScreen = FRONTEND_NONE;
+
+    switch (PollMemoryCardSlotInfo(0))
+    {
+    case MC_ERR_NONE:
+        m_fieldps2_5e = 1;
+        if (m_fieldf4)
+        {
+            SwitchToNewScreen(33);
+            break;
+        }
+        switch (CurrentScreen)
+        {
+        case SCR_DELETEGAME:
+        case SCR_SURETODELETE:
+            SwitchToNewScreen(36);
+            break;
+        case 46:
+        case 47:
+        case 45:
+            SwitchToNewScreen(51);
+            break;
+        case 48:
+            SwitchToNewScreen(49);
+            break;
+        case 38:
+            SwapTexturesRound(false);
+        case 54:
+            SwitchToNewScreen(50);
+            break;
+        case 26:
+            SwitchToNewScreen(50);
+            break;
+        case SCR_MISSIONPACKLIST:
+        case SCR_LOADMISSION:
+            SwitchToNewScreen(34);
+            break;
+        case SCR_LOADGAME:
+        case SCR_SURETOLOAD:
+        default:
+            SwitchToNewScreen(35);
+            break;
+        }
+    case MC_ERR_SPACE:
+    case MC_ERR_WRITE_FULL:
+        if (m_fieldf4 && PreviousCardScreen != CurrentScreen)
+            SwitchToNewScreen(30);
+        break;
+    case MC_ERR_DELETE:
+        if (m_fieldf4 && PreviousCardScreen != CurrentScreen)
+            SwitchToNewScreen(31);
+        break;
+    case MC_ERR_NOFORMAT:
+        if (m_fieldf4 && CurrentScreen == SCR_SAVEGAMELIST)
+            SwitchToNewScreen(25);
+        break;
+    }
+    PreviousCardScreen = CurrentScreen;
+}
+#pragma auto_inline reset
+
+// The PS2's (0x2408B0, invented name): the load's result (FES_LOC loaded, FES_LOE not), for a hundred frames
+void CMenuManager::DisplayLoadResultMessage(bool8 bLoaded)
+{
+    DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0);
+    if (!CheckControllerDisconnected(true))
+    {
+        if (!bLoaded)
+            MessageScreen("FES_LOE", true, false);
+        else
+            MessageScreen("FES_LOC", true, false);
+    }
+    RenderFontBuffer();
+    DoRWStuffEndOfFrame();
+    for (int32 i = 0; i < 100; i++)
+    {
+        if (!bLoaded)
+            MessageScreen("FES_LOE", true, false);
+        else
+            MessageScreen("FES_LOC", true, false);
+    }
+}
+
+// The PS2's (0x2409B0, invented name): main's check of the memory card at start-up. Without a card, or without room on
+// it, a menu offers to go on without saving (FEM_RET) or to look again (FEM_YES)
+void CMenuManager::CheckMemoryCardAtStartUp()
+{
+    static uint32 CardCheckTime = 200;
+
+    const char *pMessage = NULL;
+    LoadCodeOverlay("mc.pm", _overlay_load);
+    bool8 bCardReady = false;
+    uint8 result = 0;
+    CFont::SetAlphaFade(255.0f);
+    DefinedState2d();
+    if (TheMemoryCard.CheckCardStateAtGameStartUp(0) != 0)
+    {
+        DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255);
+        CRGBA white(255, 255, 255, 255);  // made and unused (0x240A54)
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, 640.0f, 448.0f), CRGBA(0, 0, 0, 255));
+        SmallMessageScreen("MCDNCK", false, true);
+        RenderFontBuffer();
+        DoRWStuffEndOfFrame();
+    }
+    CTimer::Initialise();
+    CTimer::StartUserPause();
+
+    uint8 menu = CMenuSystem::CreateNewMenu(0, NULL, 170.0f, 310.0f, 300.0f, 1, 1, 1, 0);
+    CMenuSystem::InsertMenu(menu, 0, NULL, "FEM_RET", "FEM_YES", NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+                            NULL);
+    while (result != 1 && !bCardReady)
+    {
+        CTimer::Update();
+        CPad::UpdatePads();
+        if (!CheckControllerDisconnected(true))
+        {
+            if (CTimer::GetCurrentTimeInMilleseconds() - CardCheckTime > 200 || result == 2)
+            {
+                switch (TheMemoryCard.CheckCardStateAtGameStartUp(0))
+                {
+                case 3:
+                    pMessage = "MCDNSP";
+                    break;
+                case 0:
+                    bCardReady = true;
+                    break;
+                case 1:
+                    pMessage = "MCGNDP";
+                    break;
+                case 2:
+                    pMessage = "MCGNDP";
+                    break;
+                }
+                CardCheckTime = CTimer::GetCurrentTimeInMilleseconds();
+                result = 0;
+            }
+            DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255);
+            CRGBA white(255, 255, 255, 255);  // made and unused (0x240C68)
+            CSprite2d::DrawRect(CRect(0.0f, 0.0f, 640.0f, 448.0f), CRGBA(0, 0, 0, 255));
+            if (!bCardReady && pMessage)
+            {
+                SmallMessageScreen(pMessage, false, true);
+                CMenuSystem::Process(-99);
+                DisplayHelperTextPS2(0, true);
+                switch (CMenuSystem::CheckForAccept(menu))
+                {
+                case 1:
+                    result = 1;
+                    break;
+                case 0:
+                    result = 2;
+                    break;
+                case -99:  // nothing chosen yet
+                    break;
+                }
+            }
+        }
+        else
+            bCardReady = false;
+        RenderFontBuffer();
+        DoRWStuffEndOfFrame();
+    }
+
+    CTimer::EndUserPause();
+    CTimer::Stop();
+    CMenuSystem::SwitchOffMenu(menu);
+    CPad::GetPad(0)->JustOutOfFrontEnd = 0;
+    m_field33 = false;
+}
+
 // The PS2's (0x240DB0): the mission pack's script (SCR<n>.SCM) has to be on the memory card. Without it a menu asks
 // for the card (INSMCP) until the script is found, or the player picks the main game
 bool8 CMenuManager::CheckMissionPackValidMenu()
@@ -3489,7 +3764,7 @@ bool8 CMenuManager::CheckMissionPackValidMenu()
         CRGBA black(0, 0, 0, 255);
         CSprite2d::DrawRect(CRect(0.0f, 0.0f, 640.0f, 448.0f), black);
         SmallMessageScreen("INSMCP", false, true);
-        CheckPadsConnected();
+        CPad::UpdatePads();
         AudioEngine.Service();
         if (!CheckControllerDisconnected(false))
         {
@@ -3544,4 +3819,130 @@ bool8 CMenuManager::CheckMissionPackValidMenu()
     DoRWStuffEndOfFrame();
     m_field33 = false;
     return true;
+}
+
+// the time of CheckControllerDisconnected's last timed check (0x665F88)
+static uint32 ControllerCheckTime = 2000;
+// the pads' disconnection, as CheckControllerDisconnected last found it (0x66B958, 0x66B95C)
+static bool8 bPad1Disconnected;
+static bool8 bPad2Disconnected;
+
+// The PS2's (0x241130): the no controller messages; timed, the pads are checked every two seconds. Not on the screens
+// that use the memory card
+// NONMATCHING: the original shares the final return false (0x241260) with the screens' cases; here they get their own
+// block ahead of the pad tests
+bool8 CMenuManager::CheckControllerDisconnected(bool8 bTimed)
+{
+    bool8 bCheck = false;
+    if (bTimed)
+    {
+        if (CTimer::m_snTimeInMillisecondsPauseMode - ControllerCheckTime > 2000)
+        {
+            ControllerCheckTime = CTimer::m_snTimeInMillisecondsPauseMode;
+            bCheck = true;
+        }
+    }
+    else
+        bCheck = true;
+
+    if (bCheck)
+    {
+        if (CPad::bPadNotConnected[0] || CPad::bPadLost[0])
+            bPad1Disconnected = true;
+        else
+            bPad1Disconnected = false;
+    }
+    if (bCheck)
+    {
+        if (CPad::bPadNotConnected[1] || CPad::bPadLost[1])
+            bPad2Disconnected = true;
+        else
+            bPad2Disconnected = false;
+    }
+
+    switch (CurrentScreen)
+    {
+    case 41:
+    case 43:
+    case 42:
+    case 40:
+    case 29:
+    case SCR_LOAD_WARNING:
+    case SCR_DELETE_WARNING:
+    case SCR_SAVE_WARNING_SCR:
+        return false;
+    }
+
+    if (bPad1Disconnected)
+    {
+        MessageScreen("NOCONTE", true, false);
+        return bPad1Disconnected;
+    }
+    if (bPad2Disconnected)
+    {
+        MessageScreen("NOCNT2E", true, false);
+        return bPad2Disconnected;
+    }
+    return false;
+}
+
+// The PS2's (0x241270): the settings go with the saves
+void CMenuManager::SaveSettings()
+{
+}
+
+// The PS2's (0x241E90, invented name): the gallery's photos on the card (its slots that aren't EMPTY)
+int32 CMenuManager::CountGalleryPhotos()
+{
+    int32 count = 0;
+    char tag[5];
+
+    if (TheMemoryCard.PopulateSlotInfo(0) == 0)
+        return 0;
+
+    uint32 numSlots = TheMemoryCard.GetNumberOfGalleryPictures(0);
+    McChangeDirectory(0, SAVE_CARD_DIRECTORY);
+    TheMemoryCard.PopulateFileTable(0, "*.DAT");
+    int32 file = McOpenFile(0, "GALLERY.DAT", SCE_RDONLY);
+    if (file >= 0)
+    {
+        for (uint32 i = 0; i < numSlots; i++)
+        {
+            McSeek(file, i * MC_GALLERY_PICTURE_SIZE + MC_GALLERY_PICTURE_SIZE - 5, 0);
+            McRead(file, tag, 5);
+            if (strncmp(tag, "EMPTY", 5) != 0)
+                count++;
+        }
+    }
+    McCloseFile(file);
+    return count;
+}
+
+// The PS2's (0x241FC0, invented name): the gallery's first EMPTY slot, or one past its slots (0 without a card)
+uint32 CMenuManager::FindFreeGalleryPhotoSlot()
+{
+    char tag[5];
+
+    if (TheMemoryCard.PopulateSlotInfo(0) == 0)
+        return 0;
+
+    uint32 numSlots = TheMemoryCard.GetNumberOfGalleryPictures(0);
+    McChangeDirectory(0, SAVE_CARD_DIRECTORY);
+    TheMemoryCard.PopulateFileTable(0, "*.DAT");
+    int32 file = McOpenFile(0, "GALLERY.DAT", SCE_RDONLY);
+    if (file >= 0)
+    {
+        for (uint32 i = 0; i < numSlots; i++)
+        {
+            McSeek(file, i * MC_GALLERY_PICTURE_SIZE + MC_GALLERY_PICTURE_SIZE - 5, 0);
+            McRead(file, tag, 5);
+            if (strncmp(tag, "EMPTY", 5) == 0)
+            {
+                McCloseFile(file);
+                return i;
+            }
+        }
+        McCloseFile(file);
+    }
+    return numSlots + 1;
 }

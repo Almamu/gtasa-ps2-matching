@@ -270,7 +270,7 @@ glabel func_0023A050
     /* 13A594 0023A414 2D208002 */   daddu     $a0, $s4, $zero
   .L0023A418:
     /* 13A598 0023A418 2D208002 */  daddu      $a0, $s4, $zero
-    /* 13A59C 0023A41C A407090C */  jal        func_00241E90
+    /* 13A59C 0023A41C A407090C */  jal        CountGalleryPhotos__12CMenuManagerFv
     /* 13A5A0 0023A420 3A0082A2 */   sb        $v0, 0x3A($s4)
     /* 13A5A4 0023A424 11004010 */  beqz       $v0, .L0023A46C
     /* 13A5A8 0023A428 2D208002 */   daddu     $a0, $s4, $zero
@@ -284,7 +284,7 @@ glabel func_0023A050
     /* 13A5C8 0023A448 840082A2 */  sb         $v0, 0x84($s4)
     /* 13A5CC 0023A44C 80D78424 */  addiu      $a0, $a0, %lo(TheMemoryCard)
     /* 13A5D0 0023A450 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13A5D4 0023A454 A042220C */  jal        func_890A80
+    /* 13A5D4 0023A454 A042220C */  jal        GetNumberOfGalleryPictures__11CMemoryCardFUc
     /* 13A5D8 0023A458 5E0082A2 */   sb        $v0, 0x5E($s4)
     /* 13A5DC 0023A45C 01004224 */  addiu      $v0, $v0, 0x1
     /* 13A5E0 0023A460 1C0082AE */  sw         $v0, 0x1C($s4)
@@ -314,7 +314,7 @@ glabel func_0023A050
     /* 13A638 0023A4B8 840082A2 */  sb         $v0, 0x84($s4)
     /* 13A63C 0023A4BC 80D78424 */  addiu      $a0, $a0, %lo(TheMemoryCard)
     /* 13A640 0023A4C0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13A644 0023A4C4 A042220C */  jal        func_890A80
+    /* 13A644 0023A4C4 A042220C */  jal        GetNumberOfGalleryPictures__11CMemoryCardFUc
     /* 13A648 0023A4C8 5E0082A2 */   sb        $v0, 0x5E($s4)
     /* 13A64C 0023A4CC 1C0082AE */  sw         $v0, 0x1C($s4)
     /* 13A650 0023A4D0 3E010010 */  b          .L0023A9CC
@@ -668,7 +668,7 @@ glabel func_0023A050
   .L0023A9CC:
     /* 13AB4C 0023A9CC 2D208002 */  daddu      $a0, $s4, $zero
   .L0023A9D0:
-    /* 13AB50 0023A9D0 E8EC080C */  jal        func_0023B3A0
+    /* 13AB50 0023A9D0 E8EC080C */  jal        ProcessOnOffMenuOptions__12CMenuManagerFv
     /* 13AB54 0023A9D4 00000000 */   nop
     /* 13AB58 0023A9D8 AF00A393 */  lbu        $v1, 0xAF($sp)
     /* 13AB5C 0023A9DC 2C006014 */  bnez       $v1, .L0023AA90
@@ -835,7 +835,7 @@ glabel func_0023A050
     /* 13ADAC 0023AC2C 4B000010 */  b          .L0023AD5C
     /* 13ADB0 0023AC30 040080A2 */   sb        $zero, 0x4($s4)
   .L0023AC34:
-    /* 13ADB4 0023AC34 54EE080C */  jal        func_0023B950
+    /* 13ADB4 0023AC34 54EE080C */  jal        ScrollRadioStations__12CMenuManagerFSc
     /* 13ADB8 0023AC38 2D286002 */   daddu     $a1, $s3, $zero
     /* 13ADBC 0023AC3C 47000010 */  b          .L0023AD5C
     /* 13ADC0 0023AC40 00000000 */   nop
@@ -873,7 +873,7 @@ glabel func_0023A050
     /* 13AE24 0023ACA4 2D208002 */  daddu      $a0, $s4, $zero
     /* 13AE28 0023ACA8 1CCF080C */  jal        func_00233C70
     /* 13AE2C 0023ACAC 040182A2 */   sb        $v0, 0x104($s4)
-    /* 13AE30 0023ACB0 9C04090C */  jal        func_00241270
+    /* 13AE30 0023ACB0 9C04090C */  jal        SaveSettings__12CMenuManagerFv
     /* 13AE34 0023ACB4 2D208002 */   daddu     $a0, $s4, $zero
     /* 13AE38 0023ACB8 28000010 */  b          .L0023AD5C
     /* 13AE3C 0023ACBC 00000000 */   nop
@@ -894,7 +894,7 @@ glabel func_0023A050
     /* 13AE70 0023ACF0 2D208002 */   daddu     $a0, $s4, $zero
     /* 13AE74 0023ACF4 280080AE */  sw         $zero, 0x28($s4)
   .L0023ACF8:
-    /* 13AE78 0023ACF8 9C04090C */  jal        func_00241270
+    /* 13AE78 0023ACF8 9C04090C */  jal        SaveSettings__12CMenuManagerFv
     /* 13AE7C 0023ACFC 00000000 */   nop
     /* 13AE80 0023AD00 16000010 */  b          .L0023AD5C
     /* 13AE84 0023AD04 00000000 */   nop
@@ -920,14 +920,14 @@ glabel func_0023A050
     /* 13AEC8 0023AD48 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 13AECC 0023AD4C 7003160C */  jal        func_00580DC0
     /* 13AED0 0023AD50 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
-    /* 13AED4 0023AD54 9C04090C */  jal        func_00241270
+    /* 13AED4 0023AD54 9C04090C */  jal        SaveSettings__12CMenuManagerFv
     /* 13AED8 0023AD58 2D208002 */   daddu     $a0, $s4, $zero
   .L0023AD5C:
     /* 13AEDC 0023AD5C 2D286002 */  daddu      $a1, $s3, $zero
   .L0023AD60:
-    /* 13AEE0 0023AD60 70ED080C */  jal        func_0023B5C0
+    /* 13AEE0 0023AD60 70ED080C */  jal        CheckSliderMovement__12CMenuManagerFSc
     /* 13AEE4 0023AD64 2D208002 */   daddu     $a0, $s4, $zero
-    /* 13AEE8 0023AD68 E8EC080C */  jal        func_0023B3A0
+    /* 13AEE8 0023AD68 E8EC080C */  jal        ProcessOnOffMenuOptions__12CMenuManagerFv
     /* 13AEEC 0023AD6C 2D208002 */   daddu     $a0, $s4, $zero
   .L0023AD70:
     /* 13AEF0 0023AD70 9000BFDF */  ld         $ra, 0x90($sp)

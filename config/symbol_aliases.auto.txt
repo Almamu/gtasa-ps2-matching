@@ -19,6 +19,7 @@ CanSolicitPlayerOnFoot__11CPopulationFi = 0x001A8380;
 DealWithZoneChange__11CPopulationF10eLevelName10eLevelNameb = 0x001A8410;
 CanJeerAtStripper__11CPopulationFi = 0x001AD2E0;
 SetNotFreeAt__44CPool_LT_16CPedIntelligence_CM_16CPedIntelligence_GT_Fi = 0x001B6140;
+EmptyFrontendFunction2__Fv = 0x00241270;
 IsVertexBufferEmpty__9CSprite2dFv = 0x00244ED0;
 CreateIdleThread__Fv = 0x00246F60;
 EmptyMainFunction3__Fv = 0x00246F60;

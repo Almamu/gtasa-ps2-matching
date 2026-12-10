@@ -130,7 +130,7 @@ glabel func_0023B9F0
     /* 13BD14 0023BB94 2D200000 */   daddu     $a0, $zero, $zero
     /* 13BD18 0023BB98 01000224 */  addiu      $v0, $zero, 0x1
     /* 13BD1C 0023BB9C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 13BD20 0023BBA0 A407090C */  jal        func_00241E90
+    /* 13BD20 0023BBA0 A407090C */  jal        CountGalleryPhotos__12CMenuManagerFv
     /* 13BD24 0023BBA4 3A0002A2 */   sb        $v0, 0x3A($s0)
     /* 13BD28 0023BBA8 0F004010 */  beqz       $v0, .L0023BBE8
     /* 13BD2C 0023BBAC 2D200002 */   daddu     $a0, $s0, $zero
@@ -142,7 +142,7 @@ glabel func_0023B9F0
     /* 13BD44 0023BBC4 840002A2 */  sb         $v0, 0x84($s0)
     /* 13BD48 0023BBC8 80D78424 */  addiu      $a0, $a0, %lo(TheMemoryCard)
     /* 13BD4C 0023BBCC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13BD50 0023BBD0 A042220C */  jal        func_890A80
+    /* 13BD50 0023BBD0 A042220C */  jal        GetNumberOfGalleryPictures__11CMemoryCardFUc
     /* 13BD54 0023BBD4 5E0002A2 */   sb        $v0, 0x5E($s0)
     /* 13BD58 0023BBD8 01004324 */  addiu      $v1, $v0, 0x1
     /* 13BD5C 0023BBDC 1C0003AE */  sw         $v1, 0x1C($s0)

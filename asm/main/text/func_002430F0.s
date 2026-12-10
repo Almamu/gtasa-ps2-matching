@@ -101,7 +101,7 @@ glabel func_002430F0
   .L00243240:
     /* 1433C0 00243240 2F00A593 */  lbu        $a1, 0x2F($sp)
     /* 1433C4 00243244 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
-    /* 1433C8 00243248 2C02090C */  jal        func_002408B0
+    /* 1433C8 00243248 2C02090C */  jal        DisplayLoadResultMessage__12CMenuManagerFUc
     /* 1433CC 0024324C 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 1433D0 00243250 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1433D4 00243254 2D280000 */  daddu      $a1, $zero, $zero
@@ -148,22 +148,22 @@ glabel func_002430F0
     /* 143474 002432F4 7000013C */  lui        $at, %hi(D_006FFA99)
     /* 143478 002432F8 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 14347C 002432FC 99FA2580 */  lb         $a1, %lo(D_006FFA99)($at)
-    /* 143480 00243300 7403160C */  jal        func_00580DD0
+    /* 143480 00243300 7403160C */  jal        SetMusicMasterVolume__12CAudioEngineFSc
     /* 143484 00243304 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 143488 00243308 7000013C */  lui        $at, %hi(D_006FFA98)
     /* 14348C 0024330C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 143490 00243310 98FA2580 */  lb         $a1, %lo(D_006FFA98)($at)
-    /* 143494 00243314 8003160C */  jal        func_00580E00
+    /* 143494 00243314 8003160C */  jal        SetEffectsMasterVolume__12CAudioEngineFSc
     /* 143498 00243318 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 14349C 0024331C 7000013C */  lui        $at, %hi(D_006FFA9A)
     /* 1434A0 00243320 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1434A4 00243324 9AFA2590 */  lbu        $a1, %lo(D_006FFA9A)($at)
-    /* 1434A8 00243328 1404160C */  jal        func_00581050
+    /* 1434A8 00243328 1404160C */  jal        SetBassEnhanceOnOff__12CAudioEngineFUc
     /* 1434AC 0024332C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1434B0 00243330 7000013C */  lui        $at, %hi(D_006FFA95)
     /* 1434B4 00243334 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1434B8 00243338 95FA2590 */  lbu        $a1, %lo(D_006FFA95)($at)
-    /* 1434BC 0024333C 1004160C */  jal        func_00581040
+    /* 1434BC 0024333C 1004160C */  jal        SetRadioAutoRetuneOnOff__12CAudioEngineFUc
     /* 1434C0 00243340 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1434C4 00243344 7000013C */  lui        $at, %hi(D_006FFA9B)
     /* 1434C8 00243348 8900043C */  lui        $a0, %hi(AudioEngine)

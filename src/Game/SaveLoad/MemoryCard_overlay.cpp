@@ -15,14 +15,10 @@
 #include <stdio.h>
 #include <string.h>
 
-// the save directory (our name)
-#define SAVE_CARD_DIRECTORY "/BESLES-52541GTA50000"
 // the file names the directory listing finds (our name)
 #define MC_FILENAME_LENGTH 100
 // the icon's size (saicon.icn; our name)
 #define MC_ICON_FILE_SIZE 0x10108
-// a gallery picture's room in GALLERY.DAT (JPEG.PM's JPEG_CARD_SLOT_SIZE; our name)
-#define MC_GALLERY_PICTURE_SIZE 0x14000
 // CreateDummyFile's file (our name)
 #define MC_DUMMY_FILE_SIZE 0x400
 
@@ -1097,7 +1093,7 @@ char *CMemoryCard::GetSlotSaveDate(int8 slot)
 #define MC_SAVE_SPACE 199
 
 // 0x892DE0: the card at start-up: 0 ready, 1 too full for the save directory, 2 too full for a save, 3 no card
-int32 CMemoryCard::CheckCardStateAtGameStartUp(int8 cardID)
+int8 CMemoryCard::CheckCardStateAtGameStartUp(int8 cardID)
 {
     char FileName[MC_FILENAME_LENGTH];
 

@@ -48,7 +48,7 @@ glabel func_002388A0
     /* 138AA8 00238928 2D200000 */  daddu      $a0, $zero, $zero
     /* 138AAC 0023892C 0C43023C */  lui        $v0, (0x430C0000 >> 16)
     /* 138AB0 00238930 780043AE */  sw         $v1, 0x78($s2)
-    /* 138AB4 00238934 C490090C */  jal        func_00264310
+    /* 138AB4 00238934 C490090C */  jal        FindPlayerCentreOfWorld_NoSniperShift__Fi
     /* 138AB8 00238938 700042AE */   sw        $v0, 0x70($s2)
     /* 138ABC 0023893C 000042C4 */  lwc1       $f2, 0x0($v0)
     /* 138AC0 00238940 D001A327 */  addiu      $v1, $sp, 0x1D0
