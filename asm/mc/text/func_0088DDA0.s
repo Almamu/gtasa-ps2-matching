@@ -21,7 +21,7 @@ glabel func_0088DDA0
     /* 440 0088DDC0 D074160C */  jal        ResetCheats__6CCheatFv
     /* 444 0088DDC4 C01280AF */   sw        $zero, 0x12C0($gp) /* Failed to symbolize address 0x0066C4B0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 448 0088DDC8 2D200000 */  daddu      $a0, $zero, $zero
-    /* 44C 0088DDCC E83B220C */  jal        func_0088EFA0
+    /* 44C 0088DDCC E83B220C */  jal        OpenFileForReading__19CGenericGameStorageFPcUi
     /* 450 0088DDD0 2D280000 */   daddu     $a1, $zero, $zero
     /* 454 0088DDD4 04004014 */  bnez       $v0, .L0088DDE8
     /* 458 0088DDD8 00000000 */   nop

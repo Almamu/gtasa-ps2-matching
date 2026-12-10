@@ -6,6 +6,8 @@
 #include "../Core/Game.h"
 #include "../Core/KeyGen.h"
 #include "../Core/Timer.h"
+#include "../Core/CodeOverlay.h"
+#include "../SaveLoad/MemoryCardCalls.h"
 #include "../FrontEnd/Frontend.h"
 #include <new>
 #include <stdio.h>
@@ -56,7 +58,9 @@ bool8 CKeyArray::Load(const UInt32 Bytes, s_native FileId, UInt32 *pNumCharsRead
 
     for (C = 0; C < Bytes; C++)
     {
-        if (!LoadFromMemoryCard)
+        if (LoadFromMemoryCard)  // the PS2 reads the memory card (LoadMissionPackText's inlined copies, 0x18E588)
+            SizeRead = McRead(FileId, &CharacterFromFile, 1);
+        else
             SizeRead = CFileMgr::Read(FileId, &CharacterFromFile, 1);
 
         if (SizeRead != 1)
@@ -144,7 +148,9 @@ bool8 CData::Load(const UInt32 Bytes, s_native FileId, UInt32 *pNumCharsRead, bo
 
     for (C = 0; C < Bytes; C++)
     {
-        if (!LoadFromMemoryCard)
+        if (LoadFromMemoryCard)  // the PS2 reads the memory card (LoadMissionPackText's inlined copies, 0x18E588)
+            SizeRead = McRead(FileId, &CharacterFromFile, 1);
+        else
             SizeRead = CFileMgr::Read(FileId, &CharacterFromFile, 1);
 
         if (SizeRead != 1)
@@ -326,7 +332,9 @@ bool8 CText::ReadChunkHeader(ChunkHeader *pHead, s_native FileId, UInt32 *pNumCh
 
     for (loop = 0; loop < sizeof(ChunkHeader); loop++)
     {
-        if (!LoadFromMemoryCard)
+        if (LoadFromMemoryCard)  // the PS2 reads the memory card (LoadMissionPackText's inlined copies, 0x18E588)
+            SizeRead = McRead(FileId, &CharacterFromFile, 1);
+        else
             SizeRead = CFileMgr::Read(FileId, &CharacterFromFile, 1);
 
         if (SizeRead != 1)
@@ -451,7 +459,7 @@ void CText::LoadMissionPackText()
     ChunkHeader Head;
     Bool8 Found = FALSE;
     Bool8 bReadKeyChunk, bReadTextChunk;
-    Char Filename[50];
+    Char Filename[32];  // the PS2's file name is shorter (0x18E500)
     Int16 MissionTextIndexToLoad = -1;
     UInt16 IgnoreLoop;
     UInt32 NumOfCharactersRead;
@@ -469,25 +477,35 @@ void CText::LoadMissionPackText()
     bMissionTextIsLoaded = false;
     bReadKeyChunk = false;
     bReadTextChunk = false;
-    memset(LoadedMissionTextName, 0, sizeof(LoadedMissionTextName));
+    for (Int32 loop = 0; loop < 8; loop++)  // a loop on the PS2, unrolled (0x18E494): sizeof(LoadedMissionTextName)
+        LoadedMissionTextName[loop] = 0;
 
-    CFileMgr::SetDirMyDocuments();
-    sprintf(Filename, "MPACK//MPACK%d//TEXT.GXT", CGame::bMissionPackGame);
-    s_native FileId = CFileMgr::OpenFile(Filename, "rb");
-
-    if (FileId <= 0)
+    // the PS2 reads the mission pack's text from the memory card's save directory, with the memory card code's
+    // overlay loaded (0x18E4C8)
+    LoadCodeOverlay("mc.pm", _overlay_load);
+    McCheckCard(0);
+    if (McChangeDirectory(0, "/BESLES-52541GTA50000") != sceMcResSucceed)
     {
         bMissionTextIsLoaded = false;
         return;
     }
 
-    if (CFileMgr::Read(FileId, (char *)&TempUInt16, sizeof(UInt16)) != sizeof(UInt16))
+    sprintf(Filename, "TEXT%d.GXT", CGame::bMissionPackGame);
+    s_native FileId = McOpenFile(0, Filename, SCE_RDONLY);
+
+    if (FileId < 0)
     {
         bMissionTextIsLoaded = false;
         return;
     }
 
-    if (CFileMgr::Read(FileId, (char *)&TempUInt16, sizeof(UInt16)) != sizeof(UInt16))
+    if (McRead(FileId, &TempUInt16, sizeof(UInt16)) != sizeof(UInt16))
+    {
+        bMissionTextIsLoaded = false;
+        return;
+    }
+
+    if (McRead(FileId, &TempUInt16, sizeof(UInt16)) != sizeof(UInt16))
     {
         bMissionTextIsLoaded = false;
         return;
@@ -497,7 +515,7 @@ void CText::LoadMissionPackText()
 
     while (!bReadKeyChunk || !bReadTextChunk)
     {
-        if (!ReadChunkHeader(&Head, FileId, &NumOfCharactersRead, false))
+        if (!ReadChunkHeader(&Head, FileId, &NumOfCharactersRead, true))
         {
             bMissionTextIsLoaded = false;
             return;
@@ -507,19 +525,19 @@ void CText::LoadMissionPackText()
         {
             if (strncmp(Head.Type, "TKEY", sizeof(Head.Type)) == 0)
             {
-                MissionTextKeyArray.Load(Head.Size, FileId, &NumOfCharactersRead, false);
+                MissionTextKeyArray.Load(Head.Size, FileId, &NumOfCharactersRead, true);
                 bReadKeyChunk = true;
             }
             else if (strncmp(Head.Type, "TDAT", sizeof(Head.Type)) == 0)
             {
-                MissionTextData.Load(Head.Size, FileId, &NumOfCharactersRead, false);
+                MissionTextData.Load(Head.Size, FileId, &NumOfCharactersRead, true);
                 bReadTextChunk = true;
             }
             else
             {
                 for (IgnoreLoop = 0; IgnoreLoop < Head.Size; IgnoreLoop++)
                 {
-                    if (CFileMgr::Read(FileId, &CharacterFromFile, 1) != 1)
+                    if (McRead(FileId, &CharacterFromFile, 1) != 1)
                     {
                         bMissionTextIsLoaded = false;
                         return;
@@ -532,9 +550,13 @@ void CText::LoadMissionPackText()
 
     MissionTextKeyArray.Update(MissionTextData.pBuffer);
 
+    McCloseFile(FileId);
+
     strcpy(LoadedMissionTextName, "MPNAME");
 
     bMissionTextIsLoaded = true;
+
+    ForgetCodeOverlay();
 }
 
 void CText::GetNameOfLoadedMissionText(char *pStringToFill)

@@ -21,10 +21,10 @@ glabel CheckMissionPackValidMenu__12CMenuManagerFv
     /* 140F50 00240DD0 68AD8427 */  addiu      $a0, $gp, %gp_rel(D_00665F58)
     /* 140F54 00240DD4 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 140F58 00240DD8 4000B07F */   sq        $s0, 0x40($sp)
-    /* 140F5C 00240DDC 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 140F5C 00240DDC 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 140F60 00240DE0 2D280000 */  daddu      $a1, $zero, $zero
     /* 140F64 00240DE4 C049220C */  jal        func_892700
-    /* 140F68 00240DE8 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 140F68 00240DE8 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 140F6C 00240DEC 70078693 */  lbu        $a2, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 140F70 00240DF0 7000043C */  lui        $a0, %hi(gString)
     /* 140F74 00240DF4 6000053C */  lui        $a1, %hi(D_005FA1B8)
@@ -34,11 +34,11 @@ glabel CheckMissionPackValidMenu__12CMenuManagerFv
     /* 140F84 00240E04 7000053C */  lui        $a1, %hi(gString)
     /* 140F88 00240E08 2D200000 */  daddu      $a0, $zero, $zero
     /* 140F8C 00240E0C 00F7A524 */  addiu      $a1, $a1, %lo(gString)
-    /* 140F90 00240E10 705E0F0C */  jal        func_003D79C0
+    /* 140F90 00240E10 705E0F0C */  jal        McOpenFile__FiPCci
     /* 140F94 00240E14 01000624 */   addiu     $a2, $zero, 0x1
     /* 140F98 00240E18 07004004 */  bltz       $v0, .L00240E38
     /* 140F9C 00240E1C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 140FA0 00240E20 A45E0F0C */  jal        func_003D7A90
+    /* 140FA0 00240E20 A45E0F0C */  jal        McCloseFile__Fi
     /* 140FA4 00240E24 00000000 */   nop
     /* 140FA8 00240E28 E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 140FAC 00240E2C 00000000 */   nop
@@ -130,10 +130,10 @@ glabel CheckMissionPackValidMenu__12CMenuManagerFv
     /* 1410FC 00240F7C 2D280000 */  daddu      $a1, $zero, $zero
     /* 141100 00240F80 A404090C */  jal        func_00241290
     /* 141104 00240F84 01000624 */   addiu     $a2, $zero, 0x1
-    /* 141108 00240F88 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 141108 00240F88 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 14110C 00240F8C 2D280000 */  daddu      $a1, $zero, $zero
     /* 141110 00240F90 C049220C */  jal        func_892700
-    /* 141114 00240F94 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 141114 00240F94 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 141118 00240F98 70078693 */  lbu        $a2, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 14111C 00240F9C 7000043C */  lui        $a0, %hi(gString)
     /* 141120 00240FA0 6000053C */  lui        $a1, %hi(D_005FA1C8)
@@ -143,12 +143,12 @@ glabel CheckMissionPackValidMenu__12CMenuManagerFv
     /* 141130 00240FB0 7000053C */  lui        $a1, %hi(gString)
     /* 141134 00240FB4 2D200000 */  daddu      $a0, $zero, $zero
     /* 141138 00240FB8 00F7A524 */  addiu      $a1, $a1, %lo(gString)
-    /* 14113C 00240FBC 705E0F0C */  jal        func_003D79C0
+    /* 14113C 00240FBC 705E0F0C */  jal        McOpenFile__FiPCci
     /* 141140 00240FC0 01000624 */   addiu     $a2, $zero, 0x1
     /* 141144 00240FC4 05004004 */  bltz       $v0, .L00240FDC
     /* 141148 00240FC8 FF002332 */   andi      $v1, $s1, 0xFF
     /* 14114C 00240FCC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 141150 00240FD0 A45E0F0C */  jal        func_003D7A90
+    /* 141150 00240FD0 A45E0F0C */  jal        McCloseFile__Fi
     /* 141154 00240FD4 01001164 */   daddiu    $s1, $zero, 0x1
     /* 141158 00240FD8 FF002332 */  andi       $v1, $s1, 0xFF
   .L00240FDC:

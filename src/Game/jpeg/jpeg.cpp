@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "../Core/FileMgr.h"
+#include "../SaveLoad/MemoryCardCalls.h"
 #include "../FrontEnd/Frontend.h"
 #include "../skeleton/skeleton.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (850560-850600, #383)
@@ -81,9 +82,10 @@ void BufferSkipInputData(j_decompress_ptr cinfo, long int numBytes)
 {
 }
 
+// the PS2's reads the memory card (JPEG.PM, 0x8A1B1C), and its skip seeks there (0x8A1B7C)
 boolean HDFillInputBuffer(j_decompress_ptr cinfo)
 {
-    int32 bytes = CFileMgr::Read(gFileId, (char *)jpegBuffer, sizeof(jpegBuffer));
+    int32 bytes = McRead(gFileId, jpegBuffer, sizeof(jpegBuffer));
 
     if (bytes <= 0)
         return FALSE;
@@ -95,7 +97,7 @@ boolean HDFillInputBuffer(j_decompress_ptr cinfo)
 
 void HDSkipInputData(j_decompress_ptr cinfo, long int numBytes)
 {
-    CFileMgr::Seek(gFileId, numBytes, SEEK_CUR);
+    McSeek(gFileId, numBytes, SEEK_CUR);
 }
 
 void InitDestination(j_compress_ptr cinfo)
@@ -275,6 +277,44 @@ bool8 JPegDecompressToVramFromBuffer(RwRaster *pRaster, char **buffer)
 
     JPegDecompressToRaster(pRaster, src_mgr);
 
+    return true;
+}
+
+// The PS2's (JPEG.PM, 0x8A2210; our name): picture Index of the gallery's memory card file pFilename, each in a
+// slot of JPEG_CARD_SLOT_SIZE bytes
+#define JPEG_CARD_DIRECTORY "/BESLES-52541GTA50000"  // our name
+#define JPEG_CARD_SLOT_SIZE 0x14000  // our name
+bool8 JPegDecompressToVramFromMemoryCard(RwRaster *pRaster, const char *pFilename, int32 Index)
+{
+    jpeg_source_mgr src_mgr;
+
+    if (McChangeDirectory(0, JPEG_CARD_DIRECTORY) != sceMcResSucceed)
+        return false;
+
+    gFileId = McOpenFile(0, pFilename, SCE_RDONLY);
+    if (gFileId < 0)
+        return false;
+
+    McSeek(gFileId, Index * JPEG_CARD_SLOT_SIZE, SEEK_SET);
+
+    src_mgr.init_source = InitSource;
+    src_mgr.fill_input_buffer = HDFillInputBuffer;
+    if (src_mgr.fill_input_buffer == NULL)
+    {
+        McCloseFile(gFileId);
+        return false;
+    }
+    src_mgr.skip_input_data = HDSkipInputData;
+    src_mgr.resync_to_restart = jpeg_resync_to_restart;
+    src_mgr.term_source = TermSource;
+
+    if (!JPegDecompressToRaster(pRaster, src_mgr))
+    {
+        McCloseFile(gFileId);
+        return false;
+    }
+
+    McCloseFile(gFileId);
     return true;
 }
 

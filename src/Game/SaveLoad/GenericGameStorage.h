@@ -132,6 +132,7 @@ private:
     // not in the DWARF (friends never are): these read the private statics
     friend char *GetSavedGameDateAndTime(int SlotNumber);
     friend class C_PcSave;
+    friend class CMemoryCard;  // the PS2's (MC.PM's CheckForValidSave reads a save through these)
     static UInt32 ms_CheckSum;
     // PC's are 100 bytes (c15fc8 and c15f60, 8-aligned, 0x68 apart), Android's 260
     static char ms_LoadFileName[SAVE_FILE_NAME_LENGTH];
@@ -155,7 +156,7 @@ private:
     static bool LoadWorkBuffer();
     static void ReportError(CGenericGameStorage::eBlocks block, CGenericGameStorage::eSaveLoadError error);
     static int32 ms_Slots[NUM_SAVE_SLOTS];
-    static char ms_SlotFileName[NUM_SAVE_SLOTS][MAX_PATH];
+    static char ms_SlotFileName[NUM_SAVE_SLOTS][SAVE_CARD_NAME_LENGTH];  // 30-byte rows on the PS2 (MC.PM, 0x88F390)
     static char ms_SlotSaveDate[NUM_SAVE_SLOTS][SAVE_SLOT_DATE_LENGTH];
 };
 

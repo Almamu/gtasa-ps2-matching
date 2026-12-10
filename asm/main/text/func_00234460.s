@@ -96,10 +96,10 @@ glabel func_00234460
   .L00234598:
     /* 134718 00234598 74012292 */  lbu        $v0, 0x174($s1)
     /* 13471C 0023459C 0C004014 */  bnez       $v0, .L002345D0
-    /* 134720 002345A0 8400043C */   lui       $a0, %hi(D_0083D780)
+    /* 134720 002345A0 8400043C */   lui       $a0, %hi(TheMemoryCard)
     /* 134724 002345A4 2D280000 */  daddu      $a1, $zero, $zero
     /* 134728 002345A8 C049220C */  jal        func_892700
-    /* 13472C 002345AC 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 13472C 002345AC 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 134730 002345B0 3C160200 */  dsll32     $v0, $v0, 24
     /* 134734 002345B4 3F160200 */  dsra32     $v0, $v0, 24
     /* 134738 002345B8 05004010 */  beqz       $v0, .L002345D0
@@ -248,8 +248,8 @@ glabel func_00234460
     /* 134964 002347E4 C0180500 */   sll       $v1, $a1, 3
   .L002347E8:
     /* 134968 002347E8 73012482 */  lb         $a0, 0x173($s1)
-    /* 13496C 002347EC 8400033C */  lui        $v1, %hi(D_0083D470)
-    /* 134970 002347F0 70D46324 */  addiu      $v1, $v1, %lo(D_0083D470)
+    /* 13496C 002347EC 8400033C */  lui        $v1, %hi(ms_Slots__19CGenericGameStorage)
+    /* 134970 002347F0 70D46324 */  addiu      $v1, $v1, %lo(ms_Slots__19CGenericGameStorage)
     /* 134974 002347F4 02000224 */  addiu      $v0, $zero, 0x2
     /* 134978 002347F8 80200400 */  sll        $a0, $a0, 2
     /* 13497C 002347FC 21186400 */  addu       $v1, $v1, $a0
@@ -564,9 +564,9 @@ glabel func_00234460
     /* 134DE8 00234C68 01000424 */  addiu      $a0, $zero, 0x1
     /* 134DEC 00234C6C 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 134DF0 00234C70 1400C2A4 */   sh        $v0, 0x14($a2)
-    /* 134DF4 00234C74 8400023C */  lui        $v0, %hi(D_0083D470)
+    /* 134DF4 00234C74 8400023C */  lui        $v0, %hi(ms_Slots__19CGenericGameStorage)
     /* 134DF8 00234C78 80181000 */  sll        $v1, $s0, 2
-    /* 134DFC 00234C7C 70D44224 */  addiu      $v0, $v0, %lo(D_0083D470)
+    /* 134DFC 00234C7C 70D44224 */  addiu      $v0, $v0, %lo(ms_Slots__19CGenericGameStorage)
     /* 134E00 00234C80 21104300 */  addu       $v0, $v0, $v1
     /* 134E04 00234C84 FCFF438C */  lw         $v1, -0x4($v0)
     /* 134E08 00234C88 2B006014 */  bnez       $v1, .L00234D38
@@ -607,9 +607,9 @@ glabel func_00234460
     /* 134E94 00234D14 80FFA524 */   addiu     $a1, $a1, %lo(D_0069FF80)
   .L00234D18:
     /* 134E98 00234D18 FFFF0226 */  addiu      $v0, $s0, -0x1
-    /* 134E9C 00234D1C 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 134E9C 00234D1C 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 134EA0 00234D20 3C2E0200 */  dsll32     $a1, $v0, 24
-    /* 134EA4 00234D24 80D78424 */  addiu      $a0, $a0, %lo(D_0083D780)
+    /* 134EA4 00234D24 80D78424 */  addiu      $a0, $a0, %lo(TheMemoryCard)
     /* 134EA8 00234D28 6C4B220C */  jal        func_892DB0
     /* 134EAC 00234D2C 3F2E0500 */   dsra32    $a1, $a1, 24
     /* 134EB0 00234D30 08000010 */  b          .L00234D54

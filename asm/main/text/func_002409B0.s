@@ -32,10 +32,10 @@ glabel func_002409B0
     /* 140B7C 002409FC 2D880000 */   daddu     $s1, $zero, $zero
     /* 140B80 00240A00 7441040C */  jal        DefinedState2d__Fv
     /* 140B84 00240A04 00000000 */   nop
-    /* 140B88 00240A08 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 140B88 00240A08 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 140B8C 00240A0C 2D280000 */  daddu      $a1, $zero, $zero
     /* 140B90 00240A10 784B220C */  jal        func_892DE0
-    /* 140B94 00240A14 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 140B94 00240A14 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 140B98 00240A18 3C160200 */  dsll32     $v0, $v0, 24
     /* 140B9C 00240A1C 3F160200 */  dsra32     $v0, $v0, 24
     /* 140BA0 00240A20 26004010 */  beqz       $v0, .L00240ABC
@@ -135,14 +135,14 @@ glabel func_002409B0
     /* 140D10 00240B90 23106200 */  subu       $v0, $v1, $v0
     /* 140D14 00240B94 C900412C */  sltiu      $at, $v0, 0xC9
     /* 140D18 00240B98 04002010 */  beqz       $at, .L00240BAC
-    /* 140D1C 00240B9C 8400043C */   lui       $a0, %hi(D_0083D780)
+    /* 140D1C 00240B9C 8400043C */   lui       $a0, %hi(TheMemoryCard)
     /* 140D20 00240BA0 02000224 */  addiu      $v0, $zero, 0x2
     /* 140D24 00240BA4 2400A216 */  bne        $s5, $v0, .L00240C38
     /* 140D28 00240BA8 00000000 */   nop
   .L00240BAC:
     /* 140D2C 00240BAC 2D280000 */  daddu      $a1, $zero, $zero
     /* 140D30 00240BB0 784B220C */  jal        func_892DE0
-    /* 140D34 00240BB4 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 140D34 00240BB4 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 140D38 00240BB8 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 140D3C 00240BBC 3F1E0300 */  dsra32     $v1, $v1, 24
     /* 140D40 00240BC0 02000224 */  addiu      $v0, $zero, 0x2

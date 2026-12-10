@@ -37,14 +37,14 @@ glabel func_00246700
     /* 1468DC 0024675C B0B08427 */  addiu      $a0, $gp, %gp_rel(D_006662A0)
     /* 1468E0 00246760 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 1468E4 00246764 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
-    /* 1468E8 00246768 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 1468E8 00246768 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 1468EC 0024676C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1468F0 00246770 7C3D220C */  jal        func_88F5F0
-    /* 1468F4 00246774 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 1468F4 00246774 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 1468F8 00246778 07004010 */  beqz       $v0, .L00246798
-    /* 1468FC 0024677C 8400043C */   lui       $a0, %hi(D_0083D780)
+    /* 1468FC 0024677C 8400043C */   lui       $a0, %hi(TheMemoryCard)
     /* 146900 00246780 FC45220C */  jal        func_8917F0
-    /* 146904 00246784 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 146904 00246784 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 146908 00246788 740782AF */  sw         $v0, %gp_rel(currLevel__5CGame)($gp)
     /* 14690C 0024678C 04000010 */  b          .L002467A0
     /* 146910 00246790 01000264 */   daddiu    $v0, $zero, 0x1

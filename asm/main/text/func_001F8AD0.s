@@ -188,7 +188,7 @@ glabel func_001F8AD0
     /* F8EF8 001F8D78 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* F8EFC 001F8D7C 22004010 */  beqz       $v0, .L001F8E08
     /* F8F00 001F8D80 2D200000 */   daddu     $a0, $zero, $zero
-    /* F8F04 001F8D84 245E0F0C */  jal        func_003D7890
+    /* F8F04 001F8D84 245E0F0C */  jal        McCheckCard__Fi
     /* F8F08 001F8D88 00000000 */   nop
     /* F8F0C 001F8D8C 70078693 */  lbu        $a2, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* F8F10 001F8D90 7000043C */  lui        $a0, %hi(gString)
@@ -199,7 +199,7 @@ glabel func_001F8AD0
     /* F8F24 001F8DA4 7000053C */  lui        $a1, %hi(gString)
     /* F8F28 001F8DA8 2D200000 */  daddu      $a0, $zero, $zero
     /* F8F2C 001F8DAC 00F7A524 */  addiu      $a1, $a1, %lo(gString)
-    /* F8F30 001F8DB0 705E0F0C */  jal        func_003D79C0
+    /* F8F30 001F8DB0 705E0F0C */  jal        McOpenFile__FiPCci
     /* F8F34 001F8DB4 01000624 */   addiu     $a2, $zero, 0x1
     /* F8F38 001F8DB8 2D804000 */  daddu      $s0, $v0, $zero
     /* F8F3C 001F8DBC 0A000006 */  bltz       $s0, .L001F8DE8
@@ -207,10 +207,10 @@ glabel func_001F8AD0
     /* F8F44 001F8DC4 0300023C */  lui        $v0, (0x30D40 >> 16)
     /* F8F48 001F8DC8 2D200002 */  daddu      $a0, $s0, $zero
     /* F8F4C 001F8DCC F020A524 */  addiu      $a1, $a1, %lo(ScriptSpace__11CTheScripts)
-    /* F8F50 001F8DD0 805E0F0C */  jal        func_003D7A00
+    /* F8F50 001F8DD0 805E0F0C */  jal        McRead__FiPvi
     /* F8F54 001F8DD4 400D4634 */   ori       $a2, $v0, (0x30D40 & 0xFFFF)
     /* F8F58 001F8DD8 2D884000 */  daddu      $s1, $v0, $zero
-    /* F8F5C 001F8DDC A45E0F0C */  jal        func_003D7A90
+    /* F8F5C 001F8DDC A45E0F0C */  jal        McCloseFile__Fi
     /* F8F60 001F8DE0 2D200002 */   daddu     $a0, $s0, $zero
     /* F8F64 001F8DE4 00000000 */  nop
   .L001F8DE8:

@@ -138,9 +138,9 @@ glabel func_0023B9F0
     /* 13BD34 0023BBB4 ECED080C */  jal        SwitchToNewScreen__12CMenuManagerFSc
     /* 13BD38 0023BBB8 06000524 */   addiu     $a1, $zero, 0x6
     /* 13BD3C 0023BBBC 01000224 */  addiu      $v0, $zero, 0x1
-    /* 13BD40 0023BBC0 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 13BD40 0023BBC0 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 13BD44 0023BBC4 840002A2 */  sb         $v0, 0x84($s0)
-    /* 13BD48 0023BBC8 80D78424 */  addiu      $a0, $a0, %lo(D_0083D780)
+    /* 13BD48 0023BBC8 80D78424 */  addiu      $a0, $a0, %lo(TheMemoryCard)
     /* 13BD4C 0023BBCC 2D280000 */  daddu      $a1, $zero, $zero
     /* 13BD50 0023BBD0 A042220C */  jal        func_890A80
     /* 13BD54 0023BBD4 5E0002A2 */   sb        $v0, 0x5E($s0)

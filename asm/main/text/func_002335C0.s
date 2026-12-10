@@ -116,10 +116,10 @@ glabel func_002335C0
     /* 1338C4 00233744 9DFF0224 */  addiu      $v0, $zero, -0x63
     /* 1338C8 00233748 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 1338CC 0023374C 340002A2 */   sb        $v0, 0x34($s0)
-    /* 1338D0 00233750 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 1338D0 00233750 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 1338D4 00233754 2D280000 */  daddu      $a1, $zero, $zero
     /* 1338D8 00233758 C049220C */  jal        func_892700
-    /* 1338DC 0023375C 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 1338DC 0023375C 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 1338E0 00233760 70EE090C */  jal        StartUserPause__6CTimerFv
     /* 1338E4 00233764 00000000 */   nop
     /* 1338E8 00233768 1000BFDF */  ld         $ra, 0x10($sp)

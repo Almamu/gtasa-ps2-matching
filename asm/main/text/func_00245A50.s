@@ -16,9 +16,9 @@ glabel func_00245A50
     /* 145BDC 00245A5C 60B08427 */  addiu      $a0, $gp, %gp_rel(D_00666250)
     /* 145BE0 00245A60 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 145BE4 00245A64 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
-    /* 145BE8 00245A68 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 145BE8 00245A68 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 145BEC 00245A6C 783D220C */  jal        func_88F5E0
-    /* 145BF0 00245A70 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 145BF0 00245A70 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 145BF4 00245A74 0000BFDF */  ld         $ra, 0x0($sp)
     /* 145BF8 00245A78 2D100000 */  daddu      $v0, $zero, $zero
     /* 145BFC 00245A7C 0800E003 */  jr         $ra

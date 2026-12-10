@@ -10,8 +10,8 @@
 nonmatching func_0065A1E0, 0x60
 
 glabel func_0065A1E0
-    /* 55A360 0065A1E0 8400043C */  lui        $a0, %hi(D_0083D780)
-    /* 55A364 0065A1E4 80D78424 */  addiu      $a0, $a0, %lo(D_0083D780)
+    /* 55A360 0065A1E0 8400043C */  lui        $a0, %hi(TheMemoryCard)
+    /* 55A364 0065A1E4 80D78424 */  addiu      $a0, $a0, %lo(TheMemoryCard)
     /* 55A368 0065A1E8 8400033C */  lui        $v1, %hi(D_0083E400)
     /* 55A36C 0065A1EC 00E46324 */  addiu      $v1, $v1, %lo(D_0083E400)
   .L0065A1F0:

@@ -17,12 +17,14 @@
 #include "../Control/stuntjump.h"
 #include "../Control/tag.h"
 #include "../Core/FileMgr.h"
+#include "../Core/Game.h"
 #include "../Core/General.h"
 #include "../Core/KeyGen.h"
 #include "../Core/Pad.h"
 #include "../Core/Pools.h"
 #include "pcsave.h"
 #include "GenericGameStorage.h"
+#include "MemoryCard.h"
 #include "../Core/Stats.h"
 #include "../Core/World.h"
 #include "../Core/player.h"
@@ -32,6 +34,7 @@
 #include "../Peds/PedType.h"
 #include "../Renderer/Streaming.h"
 #include "../Renderer/specialfx.h"
+#include "../Text/text.h"
 #include "../Vehicles/cargen.h"
 #include <stdio.h>
 #include <string.h>
@@ -39,7 +42,11 @@
 // PC's save is always this long (198 KB), the checksum in its last 4 bytes. Our name, not the original's
 #define SAVE_FILE_SIZE 0x31800
 
-static void MakeSaveNameSave(char *pName);
+// the PS2's save directory on the memory card (our name)
+#define SAVE_CARD_DIRECTORY "/BESLES-52541GTA50000"
+
+// inline on the PS2: MakeValidSaveName has its code (MC.PM, 0x88F32C)
+static inline void MakeSaveNameSave(char *pName);
 
 // The end is `if (!bCloseSuccess) return false;` with FixPadsAfterSave after it: Android's line table (libGTASA.so) has
 // the test at line 392 and FixPadsAfterSave at 395 with one indent, outside the test. Written as
@@ -486,7 +493,7 @@ bool CGenericGameStorage::SaveWorkBuffer(bool bWithChecksum)
 
     if (ms_WorkBufferPos > 0)
     {
-        for (int32 i = 0; i < ms_WorkBufferPos; i++)
+        for (uint32 i = 0; i < ms_WorkBufferPos; i++)
             ms_CheckSum += ms_WorkBuffer[i];
 
         if (bWithChecksum)
@@ -495,19 +502,15 @@ bool CGenericGameStorage::SaveWorkBuffer(bool bWithChecksum)
             if (ms_WorkBufferPos > SAVE_WORK_BUFFER_SIZE - SAVE_CHECKSUM_SIZE)
                 SaveWorkBuffer(false);
 
-            *(UInt32 *)&ms_WorkBuffer[ms_WorkBufferPos] = ms_CheckSum;
+            memcpy(&ms_WorkBuffer[ms_WorkBufferPos], &ms_CheckSum, SAVE_CHECKSUM_SIZE);
             ms_WorkBufferPos += SAVE_CHECKSUM_SIZE;
         }
 
-        int32 amountWritten = CFileMgr::Write(ms_FileHandle, (char *)ms_WorkBuffer, ms_WorkBufferPos);
+        // the PS2 writes to the memory card (MC.PM, 0x88EA38)
+        TheMemoryCard.WritetoMemCard(ms_FileHandle, ms_WorkBuffer, ms_WorkBufferPos);
 
-        if (CFileMgr::GetErrorReadWrite(ms_FileHandle) || amountWritten != ms_WorkBufferPos)
+        if (TheMemoryCard.GetError() != MC_ERR_SUCCESS)
         {
-            // the load codes, on the save path too
-            PcSaveHelper.SetErrorCode(LOAD_NOT_SUCCESS_WRITE_ERR);
-            if (!CloseFile())
-                PcSaveHelper.SetErrorCode(LOAD_NOT_SUCCESS_CLOSE_ERR);
-
             strncpy(ms_SaveFileNameJustSaved, ms_ValidSaveName, SAVE_CARD_NAME_LENGTH - 1);
             ms_bFailed = true;
             return false;
@@ -563,22 +566,13 @@ bool CGenericGameStorage::LoadWorkBuffer()
     if (SizeOfData <= 0)
         return false;
 
-    // Android's align4bytes
-    if (SizeOfData != ((SizeOfData + 3) & ~3))
-        return false;
+    // the PS2 reads from the memory card (MC.PM, 0x88EF50)
+    TheMemoryCard.ReadFromMemCard(ms_FileHandle, ms_WorkBuffer, SizeOfData);
 
+    if (TheMemoryCard.GetError() != MC_ERR_SUCCESS)
     {
-        int32 AmountRead = CFileMgr::Read(ms_FileHandle, (char *)ms_WorkBuffer, SizeOfData);
-
-        if (CFileMgr::GetErrorReadWrite(ms_FileHandle) || AmountRead != SizeOfData)
-        {
-            PcSaveHelper.SetErrorCode(LOAD_NOT_SUCCESS_READ_ERR);
-            if (!CloseFile())
-                PcSaveHelper.SetErrorCode(LOAD_NOT_SUCCESS_CLOSE_ERR);
-
-            ms_bFailed = true;
-            return false;
-        }
+        ms_bFailed = true;
+        return false;
     }
 
     ms_FilePos += SizeOfData;
@@ -588,23 +582,26 @@ bool CGenericGameStorage::LoadWorkBuffer()
     return true;
 }
 
+// the PS2's opens the file in the memory card's save directory (MC.PM, 0x88EFA0)
 bool CGenericGameStorage::OpenFileForReading(char *FileName, UInt32 SlotNumber)
 {
     if (FileName)
     {
         strcpy(ms_LoadFileName, FileName);
-        sprintf(ms_LoadFileNameWithPath, "%s%i%s", DefaultPCSaveFileName, SlotNumber + 1, ".b");
+        strncpy(ms_LoadFileNameWithPath, SAVE_CARD_DIRECTORY, SAVE_FILE_NAME_LENGTH - 1);
+        strncat(ms_LoadFileNameWithPath, "/", SAVE_FILE_NAME_LENGTH - 1);
+        strcat(ms_LoadFileNameWithPath, FileName);
     }
 
-    ms_FileHandle = CFileMgr::OpenFile(ms_LoadFileName, "rb");
-
-    if (ms_FileHandle == 0)
-    {
-        PcSaveHelper.SetErrorCode(LOAD_NOT_SUCCESS_OPEN_ERR);
+    TheMemoryCard.ChangeDirectory(TheMemoryCard.CurrentCard, SAVE_CARD_DIRECTORY);
+    if (TheMemoryCard.GetError() != MC_ERR_SUCCESS)
         return false;
-    }
 
-    ms_FileSize = CFileMgr::GetTotalSize(ms_FileHandle);
+    ms_FileHandle = TheMemoryCard.OpenMemCardFile(TheMemoryCard.CurrentCard, ms_LoadFileNameWithPath, SCE_RDONLY);
+    if (TheMemoryCard.GetError() != MC_ERR_SUCCESS)
+        return false;
+
+    ms_FileSize = TheMemoryCard.GetFileSize(TheMemoryCard.CurrentCard, ms_LoadFileName);
 
     ms_FilePos = 0;
     ms_WorkBufferPos = ms_WorkBufferSize = SAVE_WORK_BUFFER_SIZE;
@@ -617,12 +614,9 @@ bool CGenericGameStorage::OpenFileForReading(char *FileName, UInt32 SlotNumber)
 
 bool CGenericGameStorage::OpenFileForWriting()
 {
-    ms_FileHandle = CFileMgr::OpenFile(ms_ValidSaveName, "wb");
-    if (ms_FileHandle == 0)
-    {
-        PcSaveHelper.SetErrorCode(LOAD_NOT_SUCCESS_OPEN_ERR);
+    ms_FileHandle = TheMemoryCard.OpenMemCardFile(TheMemoryCard.CurrentCard, ms_ValidSaveName, SCE_RDWR | SCE_CREAT);
+    if (TheMemoryCard.GetError() != MC_ERR_SUCCESS)
         return false;
-    }
 
     ms_FilePos = 0;
     ms_WorkBufferPos = 0;
@@ -633,7 +627,8 @@ bool CGenericGameStorage::OpenFileForWriting()
     return true;
 }
 
-bool CGenericGameStorage::CloseFile()
+// inline on the PS2: CheckDataNotCorrupt has its code twice (MC.PM, 0x88F508 and 0x88F594)
+inline bool CGenericGameStorage::CloseFile()
 {
     if (ms_WorkBuffer)
     {
@@ -641,24 +636,20 @@ bool CGenericGameStorage::CloseFile()
         ms_WorkBuffer = NULL;
     }
 
-    if (CFileMgr::CloseFile(ms_FileHandle) != 0)
+    TheMemoryCard.CloseMemCardFile(ms_FileHandle);
+    if (TheMemoryCard.GetError() != MC_ERR_SUCCESS)
         return false;
     return true;
 }
 
 bool CGenericGameStorage::CheckSlotDataValid(int SlotNumber)
 {
-    char fileName[MAX_PATH];
-
-    PcSaveHelper.GenerateGameFilename(SlotNumber, fileName);
-
-    if (CheckDataNotCorrupt(SlotNumber, fileName))
+    if (CheckDataNotCorrupt(SlotNumber, GxtCharToAsciiForSaveLoad(ms_SlotFileName[SlotNumber])))
     {
         CStreaming::DeleteAllRwObjects();
         return true;
     }
 
-    PcSaveHelper.SetErrorCode(LOAD_NOT_SUCCESS_FILE_CORRUPT);
     return false;
 }
 
@@ -672,16 +663,23 @@ static void MakeSaveNameSave(char *pName)
     }
 }
 
+// the PS2's names the save after its slot and the last mission passed (MC.PM, 0x88F260)
 void CGenericGameStorage::MakeValidSaveName(int SlotNumber)
 {
-    char BuildSaveName[MAX_PATH];
+    char BuildSaveName[256];
 
     BuildSaveName[0] = '\0';
 
-    sprintf(BuildSaveName, "%s%i", DefaultPCSaveFileName, SlotNumber + 1);
+    sprintf(BuildSaveName, "%i  ", SlotNumber + 1);
 
-    if (strlen(BuildSaveName) >= MAX_PATH - 3)
-        BuildSaveName[MAX_PATH - 3] = '\0';
+    if (CStats::LastMissionPassedName[0])
+        strcat(BuildSaveName, GxtCharToAsciiForSaveLoad(TheText.Get(CStats::LastMissionPassedName)));
+    else
+        strcat(BuildSaveName,
+               GxtCharToAsciiForSaveLoad(CGame::bMissionPackGame ? TheText.Get("MPACKID") : TheText.Get("ITBEG")));
+
+    if (strlen(BuildSaveName) >= SAVE_CARD_NAME_LENGTH - 3)
+        BuildSaveName[SAVE_CARD_NAME_LENGTH - 3] = '\0';
 
     strcat(BuildSaveName, ".b");
 
@@ -711,12 +709,13 @@ bool CGenericGameStorage::CheckDataNotCorrupt(int SlotNumber, char *FileName)
 {
     int32 OurCheckSum = 0;
     int32 RealCheckSum;
-    int32 i;
+    uint32 i;
     bool bFailed = false;
 
     ms_bFailed = false;
 
-    if (!OpenFileForReading(FileName, SlotNumber))
+    // the PS2's opens the file without its slot (MC.PM, 0x88F400)
+    if (!OpenFileForReading(FileName, 0))
         return false;
 
     while (LoadWorkBuffer())
@@ -725,7 +724,7 @@ bool CGenericGameStorage::CheckDataNotCorrupt(int SlotNumber, char *FileName)
             OurCheckSum += ms_WorkBuffer[i];
     }
 
-    if (PcSaveHelper.GetErrorCode() != NO_ERR_SUCCESS)
+    if (TheMemoryCard.GetError() != MC_ERR_SUCCESS)
         bFailed = true;
 
     // the file's last four bytes are the checksum of all the bytes before them: take them out of the sum
@@ -738,7 +737,7 @@ bool CGenericGameStorage::CheckDataNotCorrupt(int SlotNumber, char *FileName)
         return false;
     }
 
-    RealCheckSum = *(int32 *)&ms_WorkBuffer[ms_WorkBufferSize - SAVE_CHECKSUM_SIZE];
+    memcpy(&RealCheckSum, &ms_WorkBuffer[ms_WorkBufferSize - SAVE_CHECKSUM_SIZE], SAVE_CHECKSUM_SIZE);
 
     for (i = 1; i <= SAVE_CHECKSUM_SIZE; i++)
         OurCheckSum -= ms_WorkBuffer[ms_WorkBufferSize - i];
@@ -749,4 +748,3 @@ bool CGenericGameStorage::CheckDataNotCorrupt(int SlotNumber, char *FileName)
         return true;
     return false;
 }
-

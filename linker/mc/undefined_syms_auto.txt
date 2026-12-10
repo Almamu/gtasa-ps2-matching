@@ -1,7 +1,11 @@
+ms_WorkBufferSize__19CGenericGameStorage = 0x667D90;
 currLevel__5CGame = 0x66B964;
 gbLARiots_NoPoliceCars = 0x66B990;
+ms_WorkBuffer__19CGenericGameStorage = 0x66C4B8;
 ms_WorkBufferPos__19CGenericGameStorage = 0x66C4BC;
+ms_FileHandle__19CGenericGameStorage = 0x66C4C0;
 ms_FilePos__19CGenericGameStorage = 0x66C4C4;
+ms_FileSize__19CGenericGameStorage = 0x66C4C8;
 ms_bFailed__19CGenericGameStorage = 0x66C4CC;
 D_00899341 = 0x899341;
 D_00899441 = 0x899441;

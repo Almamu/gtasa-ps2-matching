@@ -10,7 +10,7 @@
 nonmatching func_003D7940, 0x8
 
 glabel func_003D7940
-    /* 2D7AC0 003D7940 1ACF1408 */  j          func_00533C68
+    /* 2D7AC0 003D7940 1ACF1408 */  j          sceMcInit
     /* 2D7AC4 003D7944 00000000 */   nop
 endlabel func_003D7940
     /* 2D7AC8 003D7948 00000000 */  nop

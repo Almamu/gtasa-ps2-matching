@@ -11,9 +11,9 @@ nonmatching func_00241FC0, 0x124
 
 glabel func_00241FC0
     /* 142140 00241FC0 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 142144 00241FC4 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 142144 00241FC4 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 142148 00241FC8 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 14214C 00241FCC 80D78424 */  addiu      $a0, $a0, %lo(D_0083D780)
+    /* 14214C 00241FCC 80D78424 */  addiu      $a0, $a0, %lo(TheMemoryCard)
     /* 142150 00241FD0 2000B27F */  sq         $s2, 0x20($sp)
     /* 142154 00241FD4 2D280000 */  daddu      $a1, $zero, $zero
     /* 142158 00241FD8 1000B17F */  sq         $s1, 0x10($sp)
@@ -22,27 +22,27 @@ glabel func_00241FC0
     /* 142164 00241FE4 3C160200 */  dsll32     $v0, $v0, 24
     /* 142168 00241FE8 3F160200 */  dsra32     $v0, $v0, 24
     /* 14216C 00241FEC 03004014 */  bnez       $v0, .L00241FFC
-    /* 142170 00241FF0 8400043C */   lui       $a0, %hi(D_0083D780)
+    /* 142170 00241FF0 8400043C */   lui       $a0, %hi(TheMemoryCard)
     /* 142174 00241FF4 35000010 */  b          .L002420CC
     /* 142178 00241FF8 2D100000 */   daddu     $v0, $zero, $zero
   .L00241FFC:
     /* 14217C 00241FFC 2D280000 */  daddu      $a1, $zero, $zero
     /* 142180 00242000 A042220C */  jal        func_890A80
-    /* 142184 00242004 80D78424 */   addiu     $a0, $a0, %lo(D_0083D780)
+    /* 142184 00242004 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 142188 00242008 6000053C */  lui        $a1, %hi(D_005FA210)
     /* 14218C 0024200C 2D904000 */  daddu      $s2, $v0, $zero
     /* 142190 00242010 2D200000 */  daddu      $a0, $zero, $zero
-    /* 142194 00242014 545E0F0C */  jal        func_003D7950
+    /* 142194 00242014 545E0F0C */  jal        McChangeDirectory__FiPCc
     /* 142198 00242018 10A2A524 */   addiu     $a1, $a1, %lo(D_005FA210)
-    /* 14219C 0024201C 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 14219C 0024201C 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 1421A0 00242020 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1421A4 00242024 80D78424 */  addiu      $a0, $a0, %lo(D_0083D780)
+    /* 1421A4 00242024 80D78424 */  addiu      $a0, $a0, %lo(TheMemoryCard)
     /* 1421A8 00242028 803E220C */  jal        func_88FA00
     /* 1421AC 0024202C D0AE8627 */   addiu     $a2, $gp, %gp_rel(D_006660C0)
     /* 1421B0 00242030 6000053C */  lui        $a1, %hi(D_005FA228)
     /* 1421B4 00242034 2D200000 */  daddu      $a0, $zero, $zero
     /* 1421B8 00242038 28A2A524 */  addiu      $a1, $a1, %lo(D_005FA228)
-    /* 1421BC 0024203C 705E0F0C */  jal        func_003D79C0
+    /* 1421BC 0024203C 705E0F0C */  jal        McOpenFile__FiPCci
     /* 1421C0 00242040 01000624 */   addiu     $a2, $zero, 0x1
     /* 1421C4 00242044 2D884000 */  daddu      $s1, $v0, $zero
     /* 1421C8 00242048 1F002006 */  bltz       $s1, .L002420C8
@@ -56,11 +56,11 @@ glabel func_00241FC0
     /* 1421E4 00242064 801B0300 */  sll        $v1, $v1, 14
     /* 1421E8 00242068 2D202002 */  daddu      $a0, $s1, $zero
     /* 1421EC 0024206C 21286200 */  addu       $a1, $v1, $v0
-    /* 1421F0 00242070 985E0F0C */  jal        func_003D7A60
+    /* 1421F0 00242070 985E0F0C */  jal        McSeek__Fiii
     /* 1421F4 00242074 2D300000 */   daddu     $a2, $zero, $zero
     /* 1421F8 00242078 2D202002 */  daddu      $a0, $s1, $zero
     /* 1421FC 0024207C 4800A527 */  addiu      $a1, $sp, 0x48
-    /* 142200 00242080 805E0F0C */  jal        func_003D7A00
+    /* 142200 00242080 805E0F0C */  jal        McRead__FiPvi
     /* 142204 00242084 05000624 */   addiu     $a2, $zero, 0x5
     /* 142208 00242088 4800A427 */  addiu      $a0, $sp, 0x48
     /* 14220C 0024208C D8AE8527 */  addiu      $a1, $gp, %gp_rel(D_006660C8)
@@ -68,7 +68,7 @@ glabel func_00241FC0
     /* 142214 00242094 05000624 */   addiu     $a2, $zero, 0x5
     /* 142218 00242098 05004014 */  bnez       $v0, .L002420B0
     /* 14221C 0024209C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 142220 002420A0 A45E0F0C */  jal        func_003D7A90
+    /* 142220 002420A0 A45E0F0C */  jal        McCloseFile__Fi
     /* 142224 002420A4 00000000 */   nop
     /* 142228 002420A8 08000010 */  b          .L002420CC
     /* 14222C 002420AC 2D100002 */   daddu     $v0, $s0, $zero
@@ -78,7 +78,7 @@ glabel func_00241FC0
   .L002420B8:
     /* 142238 002420B8 E7FF4014 */  bnez       $v0, .L00242058
     /* 14223C 002420BC 80181000 */   sll       $v1, $s0, 2
-    /* 142240 002420C0 A45E0F0C */  jal        func_003D7A90
+    /* 142240 002420C0 A45E0F0C */  jal        McCloseFile__Fi
     /* 142244 002420C4 2D202002 */   daddu     $a0, $s1, $zero
   .L002420C8:
     /* 142248 002420C8 01004226 */  addiu      $v0, $s2, 0x1

@@ -112,7 +112,7 @@ glabel LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
   .L0088EC20:
     /* 12A0 0088EC20 21109002 */  addu       $v0, $s4, $s0
     /* 12A4 0088EC24 A000A2AF */  sw         $v0, 0xA0($sp)
-    /* 12A8 0088EC28 B83B220C */  jal        func_0088EEE0
+    /* 12A8 0088EC28 B83B220C */  jal        LoadWorkBuffer__19CGenericGameStorageFv
     /* 12AC 0088EC2C 23F0D003 */   subu      $fp, $fp, $s0
     /* 12B0 0088EC30 03004014 */  bnez       $v0, .L0088EC40
     /* 12B4 0088EC34 00000000 */   nop
@@ -139,7 +139,7 @@ glabel LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 12FC 0088EC7C 2D100000 */   daddu     $v0, $zero, $zero
   .L0088EC80:
     /* 1300 0088EC80 23B8F002 */  subu       $s7, $s7, $s0
-    /* 1304 0088EC84 B83B220C */  jal        func_0088EEE0
+    /* 1304 0088EC84 B83B220C */  jal        LoadWorkBuffer__19CGenericGameStorageFv
     /* 1308 0088EC88 21F09002 */   addu      $fp, $s4, $s0
     /* 130C 0088EC8C 04004014 */  bnez       $v0, .L0088ECA0
     /* 1310 0088EC90 00000000 */   nop
@@ -167,7 +167,7 @@ glabel LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 135C 0088ECDC 2D100000 */   daddu     $v0, $zero, $zero
   .L0088ECE0:
     /* 1360 0088ECE0 23B0D002 */  subu       $s6, $s6, $s0
-    /* 1364 0088ECE4 B83B220C */  jal        func_0088EEE0
+    /* 1364 0088ECE4 B83B220C */  jal        LoadWorkBuffer__19CGenericGameStorageFv
     /* 1368 0088ECE8 21B89002 */   addu      $s7, $s4, $s0
     /* 136C 0088ECEC 04004014 */  bnez       $v0, .L0088ED00
     /* 1370 0088ECF0 00000000 */   nop
@@ -195,7 +195,7 @@ glabel LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 13BC 0088ED3C 2D100000 */   daddu     $v0, $zero, $zero
   .L0088ED40:
     /* 13C0 0088ED40 23A8B002 */  subu       $s5, $s5, $s0
-    /* 13C4 0088ED44 B83B220C */  jal        func_0088EEE0
+    /* 13C4 0088ED44 B83B220C */  jal        LoadWorkBuffer__19CGenericGameStorageFv
     /* 13C8 0088ED48 21B09002 */   addu      $s6, $s4, $s0
     /* 13CC 0088ED4C 04004014 */  bnez       $v0, .L0088ED60
     /* 13D0 0088ED50 00000000 */   nop
@@ -223,7 +223,7 @@ glabel LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 141C 0088ED9C 2D100000 */   daddu     $v0, $zero, $zero
   .L0088EDA0:
     /* 1420 0088EDA0 23883002 */  subu       $s1, $s1, $s0
-    /* 1424 0088EDA4 B83B220C */  jal        func_0088EEE0
+    /* 1424 0088EDA4 B83B220C */  jal        LoadWorkBuffer__19CGenericGameStorageFv
     /* 1428 0088EDA8 21A89002 */   addu      $s5, $s4, $s0
     /* 142C 0088EDAC 04004014 */  bnez       $v0, .L0088EDC0
     /* 1430 0088EDB0 00000000 */   nop
@@ -251,7 +251,7 @@ glabel LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 147C 0088EDFC 2D100000 */   daddu     $v0, $zero, $zero
   .L0088EE00:
     /* 1480 0088EE00 23905002 */  subu       $s2, $s2, $s0
-    /* 1484 0088EE04 B83B220C */  jal        func_0088EEE0
+    /* 1484 0088EE04 B83B220C */  jal        LoadWorkBuffer__19CGenericGameStorageFv
     /* 1488 0088EE08 21889002 */   addu      $s1, $s4, $s0
     /* 148C 0088EE0C 04004014 */  bnez       $v0, .L0088EE20
     /* 1490 0088EE10 00000000 */   nop
@@ -279,7 +279,7 @@ glabel LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 14DC 0088EE5C 2D100000 */   daddu     $v0, $zero, $zero
   .L0088EE60:
     /* 14E0 0088EE60 23987002 */  subu       $s3, $s3, $s0
-    /* 14E4 0088EE64 B83B220C */  jal        func_0088EEE0
+    /* 14E4 0088EE64 B83B220C */  jal        LoadWorkBuffer__19CGenericGameStorageFv
     /* 14E8 0088EE68 21A09002 */   addu      $s4, $s4, $s0
     /* 14EC 0088EE6C 04004014 */  bnez       $v0, .L0088EE80
     /* 14F0 0088EE70 00000000 */   nop

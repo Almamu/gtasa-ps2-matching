@@ -24,7 +24,7 @@ glabel func_00892DE0
     /* 548C 00892E0C 2D80A000 */  daddu      $s0, $a1, $zero
     /* 5490 00892E10 80110200 */  sll        $v0, $v0, 6
     /* 5494 00892E14 21108200 */  addu       $v0, $a0, $v0
-    /* 5498 00892E18 BC3D220C */  jal        func_0088F6F0
+    /* 5498 00892E18 BC3D220C */  jal        CheckCardInserted__11CMemoryCardFSc
     /* 549C 00892E1C 000040A0 */   sb        $zero, 0x0($v0)
     /* 54A0 00892E20 880C228E */  lw         $v0, 0xC88($s1)
     /* 54A4 00892E24 01000524 */  addiu      $a1, $zero, 0x1
@@ -69,7 +69,7 @@ glabel func_00892DE0
     /* 5530 00892EB0 2D280002 */  daddu      $a1, $s0, $zero
     /* 5534 00892EB4 2D300000 */  daddu      $a2, $zero, $zero
     /* 5538 00892EB8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 553C 00892EBC F43D220C */  jal        func_0088F7D0
+    /* 553C 00892EBC F43D220C */  jal        PopulateCardFlags__11CMemoryCardFScbbbb
     /* 5540 00892EC0 2D480001 */   daddu     $t1, $t0, $zero
     /* 5544 00892EC4 880C228E */  lw         $v0, 0xC88($s1)
     /* 5548 00892EC8 03004014 */  bnez       $v0, .L00892ED8
@@ -82,7 +82,7 @@ glabel func_00892DE0
     /* 5560 00892EE0 2D280002 */  daddu      $a1, $s0, $zero
     /* 5564 00892EE4 2D300000 */  daddu      $a2, $zero, $zero
     /* 5568 00892EE8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 556C 00892EEC F43D220C */  jal        func_0088F7D0
+    /* 556C 00892EEC F43D220C */  jal        PopulateCardFlags__11CMemoryCardFScbbbb
     /* 5570 00892EF0 2D480001 */   daddu     $t1, $t0, $zero
     /* 5574 00892EF4 AC00A0AF */  sw         $zero, 0xAC($sp)
     /* 5578 00892EF8 8A00063C */  lui        $a2, %hi(D_008994A0)
@@ -157,7 +157,7 @@ glabel func_00892DE0
     /* 5674 00892FF4 01000224 */   addiu     $v0, $zero, 0x1
   .L00892FF8:
     /* 5678 00892FF8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 567C 00892FFC BC3D220C */  jal        func_0088F6F0
+    /* 567C 00892FFC BC3D220C */  jal        CheckCardInserted__11CMemoryCardFSc
     /* 5680 00893000 2D280002 */   daddu     $a1, $s0, $zero
     /* 5684 00893004 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 5688 00893008 3F1E0300 */  dsra32     $v1, $v1, 24
@@ -173,7 +173,7 @@ glabel func_00892DE0
     /* 56B0 00893030 80110200 */  sll        $v0, $v0, 6
     /* 56B4 00893034 21105100 */  addu       $v0, $v0, $s1
     /* 56B8 00893038 0400448C */  lw         $a0, 0x4($v0)
-    /* 56BC 0089303C 545E0F0C */  jal        func_003D7950
+    /* 56BC 0089303C 545E0F0C */  jal        McChangeDirectory__FiPCc
     /* 56C0 00893040 C094A524 */   addiu     $a1, $a1, %lo(D_008994C0)
     /* 56C4 00893044 FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 56C8 00893048 0F004310 */  beq        $v0, $v1, .L00893088
@@ -206,7 +206,7 @@ glabel func_00892DE0
     /* 5720 008930A0 53004010 */  beqz       $v0, .L008931F0
     /* 5724 008930A4 2D202002 */   daddu     $a0, $s1, $zero
     /* 5728 008930A8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 572C 008930AC 1C44220C */  jal        func_00891070
+    /* 572C 008930AC 1C44220C */  jal        FindMostRecentFileName__11CMemoryCardFScPc
     /* 5730 008930B0 3000A627 */   addiu     $a2, $sp, 0x30
     /* 5734 008930B4 4E004014 */  bnez       $v0, .L008931F0
     /* 5738 008930B8 01000824 */   addiu     $t0, $zero, 0x1
@@ -214,14 +214,14 @@ glabel func_00892DE0
     /* 5740 008930C0 2D280002 */  daddu      $a1, $s0, $zero
     /* 5744 008930C4 2D300000 */  daddu      $a2, $zero, $zero
     /* 5748 008930C8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 574C 008930CC F43D220C */  jal        func_0088F7D0
+    /* 574C 008930CC F43D220C */  jal        PopulateCardFlags__11CMemoryCardFScbbbb
     /* 5750 008930D0 2D480001 */   daddu     $t1, $t0, $zero
     /* 5754 008930D4 01000824 */  addiu      $t0, $zero, 0x1
     /* 5758 008930D8 2D202002 */  daddu      $a0, $s1, $zero
     /* 575C 008930DC 2D280002 */  daddu      $a1, $s0, $zero
     /* 5760 008930E0 2D300000 */  daddu      $a2, $zero, $zero
     /* 5764 008930E4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 5768 008930E8 F43D220C */  jal        func_0088F7D0
+    /* 5768 008930E8 F43D220C */  jal        PopulateCardFlags__11CMemoryCardFScbbbb
     /* 576C 008930EC 2D480001 */   daddu     $t1, $t0, $zero
     /* 5770 008930F0 A800A0AF */  sw         $zero, 0xA8($sp)
     /* 5774 008930F4 8A00063C */  lui        $a2, %hi(D_008994E0)
@@ -295,7 +295,7 @@ glabel func_00892DE0
     /* 586C 008931EC 02000224 */   addiu     $v0, $zero, 0x2
   .L008931F0:
     /* 5870 008931F0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 5874 008931F4 BC3D220C */  jal        func_0088F6F0
+    /* 5874 008931F4 BC3D220C */  jal        CheckCardInserted__11CMemoryCardFSc
     /* 5878 008931F8 2D280002 */   daddu     $a1, $s0, $zero
     /* 587C 008931FC 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 5880 00893200 3F1E0300 */  dsra32     $v1, $v1, 24

@@ -20,7 +20,7 @@ glabel func_00893950
     /* 5FEC 0089396C 0400848C */  lw         $a0, 0x4($a0)
     /* 5FF0 00893970 8A00053C */  lui        $a1, %hi(D_008995C0)
     /* 5FF4 00893974 2D80C000 */  daddu      $s0, $a2, $zero
-    /* 5FF8 00893978 545E0F0C */  jal        func_003D7950
+    /* 5FF8 00893978 545E0F0C */  jal        McChangeDirectory__FiPCc
     /* 5FFC 0089397C C095A524 */   addiu     $a1, $a1, %lo(D_008995C0)
     /* 6000 00893980 FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 6004 00893984 10004310 */  beq        $v0, $v1, .L008939C8
@@ -55,9 +55,9 @@ glabel func_00893950
     /* 6064 008939E4 1B000324 */  addiu      $v1, $zero, 0x1B
     /* 6068 008939E8 0D008314 */  bne        $a0, $v1, .L00893A20
     /* 606C 008939EC 3C261100 */   dsll32    $a0, $s1, 24
-    /* 6070 008939F0 8400023C */  lui        $v0, %hi(D_0083D490)
+    /* 6070 008939F0 8400023C */  lui        $v0, %hi(ms_SlotFileName__19CGenericGameStorage)
     /* 6074 008939F4 3F260400 */  dsra32     $a0, $a0, 24
-    /* 6078 008939F8 90D44224 */  addiu      $v0, $v0, %lo(D_0083D490)
+    /* 6078 008939F8 90D44224 */  addiu      $v0, $v0, %lo(ms_SlotFileName__19CGenericGameStorage)
     /* 607C 008939FC 00190400 */  sll        $v1, $a0, 4
     /* 6080 00893A00 23186400 */  subu       $v1, $v1, $a0
     /* 6084 00893A04 40180300 */  sll        $v1, $v1, 1
@@ -65,13 +65,13 @@ glabel func_00893950
     /* 608C 00893A0C 21204300 */   addu      $a0, $v0, $v1
     /* 6090 00893A10 2D204002 */  daddu      $a0, $s2, $zero
     /* 6094 00893A14 2D280000 */  daddu      $a1, $zero, $zero
-    /* 6098 00893A18 4841220C */  jal        func_00890520
+    /* 6098 00893A18 4841220C */  jal        DeleteMemoryCardFile__11CMemoryCardFScPCc
     /* 609C 00893A1C 2D304000 */   daddu     $a2, $v0, $zero
   .L00893A20:
     /* 60A0 00893A20 65000016 */  bnez       $s0, .L00893BB8
     /* 60A4 00893A24 2D204002 */   daddu     $a0, $s2, $zero
     /* 60A8 00893A28 2D280000 */  daddu      $a1, $zero, $zero
-    /* 60AC 00893A2C 0443220C */  jal        func_00890C10
+    /* 60AC 00893A2C 0443220C */  jal        CheckForExistingFiles__11CMemoryCardFUcUc
     /* 60B0 00893A30 2D300000 */   daddu     $a2, $zero, $zero
     /* 60B4 00893A34 FF004330 */  andi       $v1, $v0, 0xFF
     /* 60B8 00893A38 5F006014 */  bnez       $v1, .L00893BB8
@@ -85,7 +85,7 @@ glabel func_00893950
     /* 60D8 00893A58 80110200 */  sll        $v0, $v0, 6
     /* 60DC 00893A5C 21105200 */  addu       $v0, $v0, $s2
     /* 60E0 00893A60 0400448C */  lw         $a0, 0x4($v0)
-    /* 60E4 00893A64 545E0F0C */  jal        func_003D7950
+    /* 60E4 00893A64 545E0F0C */  jal        McChangeDirectory__FiPCc
     /* 60E8 00893A68 E095A524 */   addiu     $a1, $a1, %lo(D_008995E0)
     /* 60EC 00893A6C FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 60F0 00893A70 0F004310 */  beq        $v0, $v1, .L00893AB0
@@ -120,7 +120,7 @@ glabel func_00893950
     /* 6150 00893AD0 39008314 */  bne        $a0, $v1, .L00893BB8
     /* 6154 00893AD4 2D204002 */   daddu     $a0, $s2, $zero
     /* 6158 00893AD8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 615C 00893ADC 803E220C */  jal        func_0088FA00
+    /* 615C 00893ADC 803E220C */  jal        PopulateFileTable__11CMemoryCardFScPCc
     /* 6160 00893AE0 8CFA8627 */   addiu     $a2, $gp, %gp_rel(D_0066AC7C)
     /* 6164 00893AE4 17001124 */  addiu      $s1, $zero, 0x17
     /* 6168 00893AE8 C0055026 */  addiu      $s0, $s2, 0x5C0
@@ -130,7 +130,7 @@ glabel func_00893950
     /* 6174 00893AF4 04004010 */  beqz       $v0, .L00893B08
     /* 6178 00893AF8 2D204002 */   daddu     $a0, $s2, $zero
     /* 617C 00893AFC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 6180 00893B00 4841220C */  jal        func_00890520
+    /* 6180 00893B00 4841220C */  jal        DeleteMemoryCardFile__11CMemoryCardFScPCc
     /* 6184 00893B04 60000626 */   addiu     $a2, $s0, 0x60
   .L00893B08:
     /* 6188 00893B08 FFFF3126 */  addiu      $s1, $s1, -0x1
@@ -145,7 +145,7 @@ glabel func_00893950
     /* 61AC 00893B2C 80110200 */  sll        $v0, $v0, 6
     /* 61B0 00893B30 21105200 */  addu       $v0, $v0, $s2
     /* 61B4 00893B34 0400448C */  lw         $a0, 0x4($v0)
-    /* 61B8 00893B38 545E0F0C */  jal        func_003D7950
+    /* 61B8 00893B38 545E0F0C */  jal        McChangeDirectory__FiPCc
     /* 61BC 00893B3C 90FA8527 */   addiu     $a1, $gp, %gp_rel(D_0066AC80)
     /* 61C0 00893B40 FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 61C4 00893B44 10004310 */  beq        $v0, $v1, .L00893B88
@@ -179,7 +179,7 @@ glabel func_00893950
     /* 6220 00893BA0 8A00063C */  lui        $a2, %hi(D_00899600)
     /* 6224 00893BA4 2D204002 */  daddu      $a0, $s2, $zero
     /* 6228 00893BA8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 622C 00893BAC 4841220C */  jal        func_00890520
+    /* 622C 00893BAC 4841220C */  jal        DeleteMemoryCardFile__11CMemoryCardFScPCc
     /* 6230 00893BB0 0096C624 */   addiu     $a2, $a2, %lo(D_00899600)
     /* 6234 00893BB4 00000000 */  nop
   .L00893BB8:

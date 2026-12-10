@@ -37,7 +37,7 @@ UInt32 CGenericGameStorage::ms_CheckSum;
 char CGenericGameStorage::ms_SaveFileNameJustSaved[SAVE_CARD_NAME_LENGTH];
 char CGenericGameStorage::ms_LoadFileName[SAVE_FILE_NAME_LENGTH];
 char CGenericGameStorage::ms_LoadFileNameWithPath[SAVE_FILE_NAME_LENGTH];
-char CGenericGameStorage::ms_SlotFileName[NUM_SAVE_SLOTS][MAX_PATH];
+char CGenericGameStorage::ms_SlotFileName[NUM_SAVE_SLOTS][SAVE_CARD_NAME_LENGTH];
 char CGenericGameStorage::ms_SlotSaveDate[NUM_SAVE_SLOTS][SAVE_SLOT_DATE_LENGTH];
 // Android's (9 slots there), which nothing reads here either
 char SlotSaveDate[NUM_SAVE_SLOTS][SAVE_SLOT_DATE_LENGTH] = {0};

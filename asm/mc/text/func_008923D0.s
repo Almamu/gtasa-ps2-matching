@@ -21,7 +21,7 @@ glabel func_008923D0
     /* 4A70 008923F0 1000B17F */  sq         $s1, 0x10($sp)
     /* 4A74 008923F4 2D908000 */  daddu      $s2, $a0, $zero
     /* 4A78 008923F8 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 4A7C 008923FC F43D220C */  jal        func_0088F7D0
+    /* 4A7C 008923FC F43D220C */  jal        PopulateCardFlags__11CMemoryCardFScbbbb
     /* 4A80 00892400 0000B07F */   sq        $s0, 0x0($sp)
     /* 4A84 00892404 880C438E */  lw         $v1, 0xC88($s2)
     /* 4A88 00892408 1B000224 */  addiu      $v0, $zero, 0x1B
@@ -41,7 +41,7 @@ glabel func_008923D0
     /* 4ABC 0089243C 80810200 */  sll        $s0, $v0, 6
     /* 4AC0 00892440 21101202 */  addu       $v0, $s0, $s2
     /* 4AC4 00892444 0400448C */  lw         $a0, 0x4($v0)
-    /* 4AC8 00892448 545E0F0C */  jal        func_003D7950
+    /* 4AC8 00892448 545E0F0C */  jal        McChangeDirectory__FiPCc
     /* 4ACC 0089244C E093A524 */   addiu     $a1, $a1, %lo(D_008993E0)
     /* 4AD0 00892450 FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 4AD4 00892454 10004310 */  beq        $v0, $v1, .L00892498
@@ -81,7 +81,7 @@ glabel func_008923D0
   .L008924C8:
     /* 4B48 008924C8 2D282002 */  daddu      $a1, $s1, $zero
     /* 4B4C 008924CC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 4B50 008924D0 803E220C */  jal        func_0088FA00
+    /* 4B50 008924D0 803E220C */  jal        PopulateFileTable__11CMemoryCardFScPCc
     /* 4B54 008924D4 0CFA8627 */   addiu     $a2, $gp, %gp_rel(D_0066ABFC)
     /* 4B58 008924D8 880C438E */  lw         $v1, 0xC88($s2)
     /* 4B5C 008924DC 1B000224 */  addiu      $v0, $zero, 0x1B

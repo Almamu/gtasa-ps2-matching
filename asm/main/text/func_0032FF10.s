@@ -590,7 +590,7 @@ glabel func_0032FF10
     /* 2308F8 00330778 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 2308FC 0033077C 30004010 */  beqz       $v0, .L00330840
     /* 230900 00330780 2D200000 */   daddu     $a0, $zero, $zero
-    /* 230904 00330784 245E0F0C */  jal        func_003D7890
+    /* 230904 00330784 245E0F0C */  jal        McCheckCard__Fi
     /* 230908 00330788 00000000 */   nop
     /* 23090C 0033078C 70078693 */  lbu        $a2, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 230910 00330790 7000043C */  lui        $a0, %hi(gString)
@@ -601,22 +601,22 @@ glabel func_0032FF10
     /* 230924 003307A4 7000053C */  lui        $a1, %hi(gString)
     /* 230928 003307A8 2D200000 */  daddu      $a0, $zero, $zero
     /* 23092C 003307AC 00F7A524 */  addiu      $a1, $a1, %lo(gString)
-    /* 230930 003307B0 705E0F0C */  jal        func_003D79C0
+    /* 230930 003307B0 705E0F0C */  jal        McOpenFile__FiPCci
     /* 230934 003307B4 01000624 */   addiu     $a2, $zero, 0x1
     /* 230938 003307B8 2D884000 */  daddu      $s1, $v0, $zero
     /* 23093C 003307BC 1E002006 */  bltz       $s1, .L00330838
     /* 230940 003307C0 2D202002 */   daddu     $a0, $s1, $zero
     /* 230944 003307C4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 230948 003307C8 985E0F0C */  jal        func_003D7A60
+    /* 230948 003307C8 985E0F0C */  jal        McSeek__Fiii
     /* 23094C 003307CC 2D300000 */   daddu     $a2, $zero, $zero
     /* 230950 003307D0 6E00053C */  lui        $a1, %hi(D_006E2E30)
     /* 230954 003307D4 0100023C */  lui        $v0, (0x10D88 >> 16)
     /* 230958 003307D8 2D202002 */  daddu      $a0, $s1, $zero
     /* 23095C 003307DC 302EA524 */  addiu      $a1, $a1, %lo(D_006E2E30)
-    /* 230960 003307E0 805E0F0C */  jal        func_003D7A00
+    /* 230960 003307E0 805E0F0C */  jal        McRead__FiPvi
     /* 230964 003307E4 880D4634 */   ori       $a2, $v0, (0x10D88 & 0xFFFF)
     /* 230968 003307E8 2D904000 */  daddu      $s2, $v0, $zero
-    /* 23096C 003307EC A45E0F0C */  jal        func_003D7A90
+    /* 23096C 003307EC A45E0F0C */  jal        McCloseFile__Fi
     /* 230970 003307F0 2D202002 */   daddu     $a0, $s1, $zero
     /* 230974 003307F4 1000401A */  blez       $s2, .L00330838
     /* 230978 003307F8 00000000 */   nop
