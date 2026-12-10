@@ -37,7 +37,7 @@ glabel func_0088E420
     /* B00 0088E480 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* B04 0088E484 1F000424 */   addiu     $a0, $zero, 0x1F
     /* B08 0088E488 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* B0C 0088E48C B080220C */  jal        func_008A02C0
+    /* B0C 0088E48C B080220C */  jal        Initialise__12CAudioEngineFv
     /* B10 0088E490 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* B14 0088E494 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* B18 0088E498 00000000 */   nop

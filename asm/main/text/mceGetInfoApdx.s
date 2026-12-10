@@ -33,6 +33,6 @@ glabel mceGetInfoApdx
     /* 434948 005347C8 000062AC */  sw         $v0, 0x0($v1)
     /* 43494C 005347CC 6300023C */  lui        $v0, %hi(D_00629500)
   .L005347D0:
-    /* 434950 005347D0 34EE1408 */  j          func_0053B8D0
+    /* 434950 005347D0 34EE1408 */  j          iSignalSema
     /* 434954 005347D4 0095448C */   lw        $a0, %lo(D_00629500)($v0)
 endlabel mceGetInfoApdx

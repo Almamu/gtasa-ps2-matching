@@ -128,3 +128,9 @@ SkyInstallFileSystem__Fv = 0x00113080; // type:func
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
+// libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
+iSignalSema = 0x0053B8D0; // type:func
+// credits.cpp's: calls ForgetCodeOverlay, two instructions
+Stop__8CCreditsFv = 0x00322F70; // type:func
+// the power-off thread's handler, split out of 0x584C00 (j iSignalSema; nop, then padding)
+func_00584C70 = 0x00584C70; // type:func

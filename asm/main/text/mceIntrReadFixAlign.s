@@ -57,6 +57,6 @@ glabel mceIntrReadFixAlign
     /* 434598 00534418 F7FF4014 */  bnez       $v0, .L005343F8
     /* 43459C 0053441C 0100E724 */   addiu     $a3, $a3, %lo(D_20000001)
   .L00534420:
-    /* 4345A0 00534420 34EE1408 */  j          func_0053B8D0
+    /* 4345A0 00534420 34EE1408 */  j          iSignalSema
     /* 4345A4 00534424 0095248D */   lw        $a0, %lo(D_00629500)($t1)
 endlabel mceIntrReadFixAlign

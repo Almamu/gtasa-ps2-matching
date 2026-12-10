@@ -11476,6 +11476,7 @@ segments:
       - [0x484CC0, asm, text/AddCollisionSoundIDToHistory__23CAECollisionAudioEntityFUcs]
       - [0x484CE0, asm, text/AddCollisionSoundToList__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcsi]
       - [0x484D80, asm, text/func_00584C00]
+      - [0x484DF0, asm, text/func_00584C70]
       - [0x484E00, asm, text/func_00584C80]
       - [0x484EA0, asm, text/ComputePedShotSide__20CPedGeometryAnalyserFRC4CPedRC7CVector]
       - [0x484F50, asm, text/ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC9CPhysical]

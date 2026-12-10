@@ -13,7 +13,7 @@ nonmatching LoadingScreenVBlankHandler__Fi, 0x28
 glabel LoadingScreenVBlankHandler__Fi
     /* 493660 005934E0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 493664 005934E4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 493668 005934E8 34EE140C */  jal        func_0053B8D0
+    /* 493668 005934E8 34EE140C */  jal        iSignalSema
     /* 49366C 005934EC B0DB848F */   lw        $a0, %gp_rel(m_VBlankSema__14CLoadingScreen)($gp)
     /* 493670 005934F0 0F000000 */  sync
     /* 493674 005934F4 38000042 */  ei /* handwritten instruction */

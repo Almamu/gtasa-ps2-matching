@@ -30,7 +30,7 @@ glabel func_00245820
     /* 1459E4 00245864 00000000 */   nop
     /* 1459E8 00245868 E417090C */  jal        CreateIdleThread__Fv
     /* 1459EC 0024586C 00000000 */   nop
-    /* 1459F0 00245870 2013160C */  jal        func_00584C80
+    /* 1459F0 00245870 2013160C */  jal        PreparePowerOff__Fv
     /* 1459F4 00245874 00000000 */   nop
     /* 1459F8 00245878 341D090C */  jal        Initialise__4CPadFv
     /* 1459FC 0024587C 00000000 */   nop

@@ -435,7 +435,7 @@ glabel UpdateAmbienceTrackAndVolume__23CAEAmbienceTrackManagerFv
   .L00594AC0:
     /* 494C40 00594AC0 03005082 */  lb         $s0, 0x3($s2)
     /* 494C44 00594AC4 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 494C48 00594AC8 3C04160C */  jal        func_005810F0
+    /* 494C48 00594AC8 3C04160C */  jal        GetCurrentRadioStationID__12CAudioEngineFv
     /* 494C4C 00594ACC 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 494C50 00594AD0 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 494C54 00594AD4 3F1E0300 */  dsra32     $v1, $v1, 24
@@ -955,7 +955,7 @@ glabel UpdateAmbienceTrackAndVolume__23CAEAmbienceTrackManagerFv
     /* 495374 005951F4 01004292 */  lbu        $v0, 0x1($s2)
     /* 495378 005951F8 0B004010 */  beqz       $v0, .L00595228
     /* 49537C 005951FC 8900043C */   lui       $a0, %hi(AudioEngine)
-    /* 495380 00595200 3C04160C */  jal        func_005810F0
+    /* 495380 00595200 3C04160C */  jal        GetCurrentRadioStationID__12CAudioEngineFv
     /* 495384 00595204 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 495388 00595208 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 49538C 0059520C 2D284000 */  daddu      $a1, $v0, $zero

@@ -30,7 +30,7 @@ glabel _sceCd_cd_callback
     /* 41C684 0051C504 1000BFDF */   ld        $ra, 0x10($sp)
   .L0051C508:
     /* 41C688 0051C508 A877448C */  lw         $a0, %lo(D_006277A8)($v0)
-    /* 41C68C 0051C50C 34EE140C */  jal        func_0053B8D0
+    /* 41C68C 0051C50C 34EE140C */  jal        iSignalSema
     /* 41C690 0051C510 00000000 */   nop
     /* 41C694 0051C514 6200033C */  lui        $v1, %hi(D_00627794)
     /* 41C698 0051C518 9477628C */  lw         $v0, %lo(D_00627794)($v1)
@@ -40,7 +40,7 @@ glabel _sceCd_cd_callback
     /* 41C6A8 0051C528 06006010 */  beqz       $v1, .L0051C544
     /* 41C6AC 0051C52C 6200023C */   lui       $v0, %hi(D_006277A0)
     /* 41C6B0 0051C530 A077448C */  lw         $a0, %lo(D_006277A0)($v0)
-    /* 41C6B4 0051C534 34EE140C */  jal        func_0053B8D0
+    /* 41C6B4 0051C534 34EE140C */  jal        iSignalSema
     /* 41C6B8 0051C538 00000000 */   nop
     /* 41C6BC 0051C53C 03000010 */  b          .L0051C54C
     /* 41C6C0 0051C540 00000000 */   nop

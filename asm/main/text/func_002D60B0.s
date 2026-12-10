@@ -257,10 +257,10 @@ glabel func_002D60B0
     /* 1D65B8 002D6438 94A10A0C */  jal        FilterOutTokensFromString__5CFontFPc
     /* 1D65BC 002D643C 20FE8424 */   addiu     $a0, $a0, %lo(gGxtString)
     /* 1D65C0 002D6440 7000043C */  lui        $a0, %hi(D_006FF860)
-    /* 1D65C4 002D6444 6A00053C */  lui        $a1, %hi(D_0069FF80)
+    /* 1D65C4 002D6444 6A00053C */  lui        $a1, %hi(gGxtString2)
     /* 1D65C8 002D6448 60F88424 */  addiu      $a0, $a0, %lo(D_006FF860)
     /* 1D65CC 002D644C 34950A0C */  jal        AsciiToGxtChar__FPCcPc
-    /* 1D65D0 002D6450 80FFA524 */   addiu     $a1, $a1, %lo(D_0069FF80)
+    /* 1D65D0 002D6450 80FFA524 */   addiu     $a1, $a1, %lo(gGxtString2)
   .L002D6454:
     /* 1D65D4 002D6454 3000BFDF */  ld         $ra, 0x30($sp)
     /* 1D65D8 002D6458 2000B27B */  lq         $s2, 0x20($sp)

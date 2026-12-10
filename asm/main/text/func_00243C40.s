@@ -77,7 +77,7 @@ glabel func_00243C40
     /* 143EB0 00243D30 2000628C */  lw         $v0, 0x20($v1)
     /* 143EB4 00243D34 23288200 */  subu       $a1, $a0, $v0
     /* 143EB8 00243D38 200064AC */  sw         $a0, 0x20($v1)
-    /* 143EBC 00243D3C E80E090C */  jal        func_00243BA0
+    /* 143EBC 00243D3C E80E090C */  jal        RelocateDmaChain__FPUii
     /* 143EC0 00243D40 2000648C */   lw        $a0, 0x20($v1)
     /* 143EC4 00243D44 04008012 */  beqz       $s4, .L00243D58
     /* 143EC8 00243D48 01000224 */   addiu     $v0, $zero, 0x1

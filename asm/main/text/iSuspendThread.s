@@ -45,7 +45,7 @@ glabel iSuspendThread
     /* 43CA70 0053C8F0 040062AC */  sw         $v0, 0x4($v1)
     /* 43CA74 0053C8F4 0800A7A0 */  sb         $a3, 0x8($a1)
     /* 43CA78 0053C8F8 2D18A000 */  daddu      $v1, $a1, $zero
-    /* 43CA7C 0053C8FC 34EE140C */  jal        func_0053B8D0
+    /* 43CA7C 0053C8FC 34EE140C */  jal        iSignalSema
     /* 43CA80 0053C900 090070A0 */   sb        $s0, 0x9($v1)
     /* 43CA84 0053C904 2D100002 */  daddu      $v0, $s0, $zero
   .L0053C908:

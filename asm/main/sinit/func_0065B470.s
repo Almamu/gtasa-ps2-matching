@@ -11,7 +11,7 @@ nonmatching func_0065B470, 0xC
 
 glabel func_0065B470
     /* 55B5F0 0065B470 8900043C */  lui        $a0, %hi(g_LoadMonitor)
-    /* 55B5F4 0065B474 08551608 */  j          func_00595420
+    /* 55B5F4 0065B474 08551608 */  j          __ct__12CLoadMonitorFv
     /* 55B5F8 0065B478 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
 endlabel func_0065B470
     /* 55B5FC 0065B47C 00000000 */  nop

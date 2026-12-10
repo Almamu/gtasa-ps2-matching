@@ -492,7 +492,7 @@ glabel func_003A7F90
     /* 2A8834 003A86B4 2D100000 */   daddu     $v0, $zero, $zero
   .L003A86B8:
     /* 2A8838 003A86B8 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 2A883C 003A86BC 3C04160C */  jal        func_005810F0
+    /* 2A883C 003A86BC 3C04160C */  jal        GetCurrentRadioStationID__12CAudioEngineFv
     /* 2A8840 003A86C0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 2A8844 003A86C4 3C160200 */  dsll32     $v0, $v0, 24
     /* 2A8848 003A86C8 7000013C */  lui        $at, %hi(ScriptParams)

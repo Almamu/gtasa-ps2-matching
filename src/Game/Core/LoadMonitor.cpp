@@ -23,7 +23,8 @@ CLoadMonitor::CLoadMonitor()
     {
         m_iMaxCycles[t] = 0;
         m_fAveragedCyclesThisSecond[t] = 0.0f;
-        memset(m_iCyclesHistory[t], 0, sizeof(m_iCyclesHistory[t]));
+        for (int i = 0; i < LOADMONITOR_HISTORY_SIZE; i++)  // the PS2's has no memset
+            m_iCyclesHistory[t][i] = 0;
     }
 
     m_fPeakLevels[ePedAI] = LOADMONITOR_PEAK_PED_AI;
@@ -31,6 +32,8 @@ CLoadMonitor::CLoadMonitor()
     m_fPeakLevels[eNumStreamingRequests] = LOADMONITOR_PEAK_STREAMING_REQUESTS;
     m_fPeakLevels[eMoveSpeed] = LOADMONITOR_PEAK_MOVE_SPEED;
 
+    // the PS2's (0x595420) stores the display type twice
+    m_DisplayType = eNone;
     m_DisplayType = eNone;
     m_VarConsoleDisplayType = eNone;
 }

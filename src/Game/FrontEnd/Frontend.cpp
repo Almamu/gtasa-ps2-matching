@@ -171,20 +171,22 @@ CMenuManager::CMenuManager()
     MAP_OFFSET_Y = MAP_CENTRE_Y;
 }
 
+// The PS2's (0x2335C0) clears the gallery's state and unlocks the zone the player's in, opens the map (or, with
+// m_field35, screen 38) and reads the memory card's slots
 void CMenuManager::Initialise()
 {
-    CurrentPadInUse = 0;
     TimeToStopPadShaking = 0;
+    m_fieldps2_5e = true;
+    CurrentSelectedMissionPack = 0;
+    CurrentSelectedRealPhoto = 0;
+    CurrentMaxRealPhotos = 0;
+    CurrentMaxGalleryImages = 0;
+    CurrentGallerySelected = 0;
+    CTheZones::SetCurrentZoneAsUnlocked();
+    TimeToStopPadShaking = 0;
+    CCamera::m_bUseMouse3rdPerson = false;
     CurrentOption = 0;
     m_field15f = 0;
-    if (m_field1ade)
-    {
-        // (the PC's RwD3D9ChangeMultiSamplingLevels is gone: Direct3D only)
-        CSettings__SetCurrentVideoMode(m_PrefsResolution);
-        m_field1ade = false;
-    }
-    CentreMousePointer();
-    DisplayTheMouse = false;
     BriefDisplay = NUM_BRIEFS_SHOWN - 1;
     NEW_MAP_SCALE = MAP_MAX_SCALE;
 
@@ -203,19 +205,27 @@ void CMenuManager::Initialise()
     CPad::StopPadsShaking();
     if (!m_fieldf4)
     {
-        CurrentScreen = SCR_MAIN;
-        InOptionsMenu = true;
-        oldMousePosX = 0;
-        oldMousePosY = 0;
-        DisplayTheMouse = false;
+        if (!m_field35)
+        {
+            SwitchToNewScreen(SCR_MAP);
+            InOptionsMenu = false;
+            m_fieldps2_178 = 3;
+        }
+        else
+        {
+            SwitchToNewScreen(38);  // the PS2's screen 38, unnamed yet
+            InOptionsMenu = true;
+            m_fieldps2_178 = 7;
+        }
     }
     m_PrefsRadioStation = AudioEngine.GetCurrentRadioStationID();
     m_field30 = MENU_NONE;
     CFileMgr::SetDir("");
-    PcSaveHelper.PopulateSlotInfo();
+    TheMemoryCard.PopulateSlotInfo(0);
     CTimer::StartUserPause();
 }
 
+// The PS2's (0x233780) has no frontend_pc TXD, and its paths' separators are slashes
 void CMenuManager::LoadAllTextures()
 {
     int32 FrontEndTxdId = -1;
@@ -231,28 +241,10 @@ void CMenuManager::LoadAllTextures()
     FrontEndTxdId = CTxdStore::FindTxdSlot("frontend1");
     if (FrontEndTxdId == -1)
         FrontEndTxdId = CTxdStore::AddTxdSlot("frontend1");
-    CTxdStore::LoadTxd(FrontEndTxdId, "MODELS\\FRONTEN1.TXD");
+    CTxdStore::LoadTxd(FrontEndTxdId, "MODELS/FRONTEN1.TXD");
     CTxdStore::AddRef(FrontEndTxdId);
     CTxdStore::SetCurrentTxd(FrontEndTxdId);
     for (int32 Counter = SPRITEI_MENU_ARROW; Counter < SPRITEI_MENU_BACKGROUND2; Counter++)
-    {
-        FrontEndSprites[Counter].SetTexture(FrontEndFilenames[Counter][0], FrontEndFilenames[Counter][1]);
-        FrontEndSprites[Counter].SetAddressing(rwTEXTUREADDRESSCLAMP);
-    }
-    CTxdStore::PopCurrentTxd();
-    CStreaming::IHaveUsedStreamingMemory();
-
-    CStreaming::MakeSpaceFor(FRONTEND_PC_TXD_SIZE);
-    CStreaming::ImGonnaUseStreamingMemory();
-    CGame::TidyUpMemory(false, true);
-    CTxdStore::PushCurrentTxd();
-    FrontEndTxdId = CTxdStore::FindTxdSlot("frontend_pc");
-    if (FrontEndTxdId == -1)
-        FrontEndTxdId = CTxdStore::AddTxdSlot("frontend_pc");
-    CTxdStore::LoadTxd(FrontEndTxdId, "MODELS/FRONTEN_pc.TXD");
-    CTxdStore::AddRef(FrontEndTxdId);
-    CTxdStore::SetCurrentTxd(FrontEndTxdId);
-    for (int32 Counter = SPRITEI_MOUSE_POINTER; Counter < SPRITEI_MAX_NUM; Counter++)
     {
         FrontEndSprites[Counter].SetTexture(FrontEndFilenames[Counter][0], FrontEndFilenames[Counter][1]);
         FrontEndSprites[Counter].SetAddressing(rwTEXTUREADDRESSCLAMP);
@@ -266,7 +258,7 @@ void CMenuManager::LoadAllTextures()
     FrontEndTxdId = CTxdStore::FindTxdSlot("frontend2");
     if (FrontEndTxdId == -1)
         FrontEndTxdId = CTxdStore::AddTxdSlot("frontend2");
-    CTxdStore::LoadTxd(FrontEndTxdId, "MODELS\\FRONTEN2.TXD");
+    CTxdStore::LoadTxd(FrontEndTxdId, "MODELS/FRONTEN2.TXD");
     CTxdStore::AddRef(FrontEndTxdId);
     CTxdStore::SetCurrentTxd(FrontEndTxdId);
     for (int32 Counter = SPRITEI_MENU_BACKGROUND2; Counter < SPRITEI_MENU_BACKGROUND8_A; Counter++)
@@ -281,30 +273,27 @@ void CMenuManager::LoadAllTextures()
     CTimer::Update();
 }
 
+// The PS2's (0x233960) has two TXDs to let go, and clears m_fieldps2_176 either way
 void CMenuManager::UnloadTextures()
 {
     int32 FrontEndTxdId;
 
-    if (!TexturesLoaded)
-        return;
+    if (TexturesLoaded)
+    {
+        SwapTexturesRound(false);
+        FrontEndTxdId = CTxdStore::FindTxdSlot("frontend1");
+        for (int32 Counter = SPRITEI_MENU_ARROW; Counter < SPRITEI_MENU_BACKGROUND2; Counter++)
+            FrontEndSprites[Counter].Delete();
+        CTxdStore::RemoveTxd(FrontEndTxdId);
 
-    SwapTexturesRound(false);
-    FrontEndTxdId = CTxdStore::FindTxdSlot("frontend1");
-    for (int32 Counter = SPRITEI_MENU_ARROW; Counter < SPRITEI_MENU_BACKGROUND2; Counter++)
-        FrontEndSprites[Counter].Delete();
-    CTxdStore::RemoveTxd(FrontEndTxdId);
+        FrontEndTxdId = CTxdStore::FindTxdSlot("frontend2");
+        for (int32 Counter = SPRITEI_MENU_BACKGROUND2; Counter < SPRITEI_MENU_BACKGROUND8_A; Counter++)
+            FrontEndSprites[Counter].Delete();
+        CTxdStore::RemoveTxd(FrontEndTxdId);
 
-    FrontEndTxdId = CTxdStore::FindTxdSlot("frontend_pc");
-    for (int32 Counter = SPRITEI_MOUSE_POINTER; Counter < SPRITEI_MAX_NUM; Counter++)
-        FrontEndSprites[Counter].Delete();
-    CTxdStore::RemoveTxd(FrontEndTxdId);
-
-    FrontEndTxdId = CTxdStore::FindTxdSlot("frontend2");
-    for (int32 Counter = SPRITEI_MENU_BACKGROUND2; Counter < SPRITEI_MENU_BACKGROUND8_A; Counter++)
-        FrontEndSprites[Counter].Delete();
-    CTxdStore::RemoveTxd(FrontEndTxdId);
-
-    TexturesLoaded = false;
+        TexturesLoaded = false;
+    }
+    m_fieldps2_176 = false;
 }
 
 void CMenuManager::SwapTexturesRound(bool8 loadMap)
@@ -457,64 +446,79 @@ void CMenuManager::DrawFrontEnd()
     DrawBackground();
 }
 
+// The PS2's (0x233ED0): nothing while a pad's out (the no controller message is up instead), a background for each
+// screen (screens 6, 37 and 39-54 have the eighth; screen 38 draws none), the map kept where the menu had it, and the
+// helper text but on the memory card's screens
 void CMenuManager::DrawBackground()
 {
+    uint8 backgroundToDraw;
+
+    if (CheckControllerDisconnected(true))
+    {
+        CurrentSelectedMissionPack = 0;
+        return;
+    }
+
     if (!TexturesLoaded)
         return;
-
-    static uint8 backgroundToDraw;
 
     switch (CurrentScreen)
     {
     case SCR_MAP:
-    case SCR_CONTROLLER_REDEFINE:
         backgroundToDraw = 0;
         break;
     case SCR_BRIEF:
-    case SCR_LOADGAME:
-    case SCR_DELETEGAME:
-    case SCR_SAVEGAMELIST:
         backgroundToDraw = SPRITEI_MENU_BACKGROUND2;
         break;
+    case SCR_GALLERY:
+    case 37:
+    case 39:
+    case 40:
+    case 41:
+    case 42:
+    case 43:
+    case 44:
+    case 45:
+    case 46:
+    case 47:
+    case 48:
+    case 49:
+    case 50:
+    case 51:
+    case 52:
+    case 53:
+    case 54:
+        backgroundToDraw = SPRITEI_MENU_BACKGROUND8;
+        break;
     case SCR_GAME:
-    case SCR_AUDIO_MP3:
-    case SCR_OPTIONS:
+    case 32:
         backgroundToDraw = SPRITEI_MENU_BACKGROUND3;
         break;
     case SCR_STATS:
-    case SCR_LANGUAGE:
-    case SCR_QUIT:
         backgroundToDraw = SPRITEI_MENU_BACKGROUND4;
         break;
-    case SCR_CONTROLLER_CONFIG_PC:
-    case SCR_CONTROLLER_MOUSESETTINGS:
+    case 24:
         backgroundToDraw = SPRITEI_MENU_BACKGROUND6;
         break;
     case SCR_AUDIO:
         backgroundToDraw = SPRITEI_MENU_BACKGROUND5;
         break;
     case SCR_DISPLAY:
-    case SCR_DISPLAY_ADVANCED:
-        backgroundToDraw = SPRITEI_MENU_BACKGROUND7;
-        break;
     default:
-        backgroundToDraw = SPRITEI_MENU_BACKGROUND8;
+        backgroundToDraw = SPRITEI_MENU_BACKGROUND7;
         break;
     }
 
     CRect BackGroundBox;
     if (backgroundToDraw)
     {
-        // one case per background, in the enum's order: the five identical rectangles come out with the screen width in
-        // ecx, eax, edx, edx and ecx, as cl's scratch registers rotate from one block to the next, so only 2 and 7, 4
-        // and 6, and the ends of 3 and 8 are the same code (docs/symptoms/2026-11-13-0350-identical-case-bodies-*)
         switch (backgroundToDraw)
         {
         case SPRITEI_MENU_BACKGROUND2:
-            BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(256.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(256.0f));
+            BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(325), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(325));
             break;
         case SPRITEI_MENU_BACKGROUND3:
-            BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(256.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(256.0f));
+            BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(309), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(309));
             break;
         case SPRITEI_MENU_BACKGROUND4:
             BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(256.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(256.0f));
@@ -527,17 +531,20 @@ void CMenuManager::DrawBackground()
             BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(256.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(256.0f));
             break;
         case SPRITEI_MENU_BACKGROUND7:
-            BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(256.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(256.0f));
+            BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(408.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(128.0f));
             break;
         case SPRITEI_MENU_BACKGROUND8:
-            BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(300.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(200.0f));
+            BackGroundBox = CRect(DEFAULT_SCREEN_WIDTH - StretchX(440.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(128.0f));
             break;
         }
     }
 
-    CSprite2d::DrawRect(CRect(-5.0f, -5.0f, DEFAULT_SCREEN_WIDTH + 5, DEFAULT_SCREEN_HEIGHT + 5), CRGBA(0, 0, 0, 255));
-    if (backgroundToDraw)
-        FrontEndSprites[backgroundToDraw].Draw(BackGroundBox, CRGBA(255, 255, 255, 255));
+    if (CurrentScreen != 38)
+    {
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        if (backgroundToDraw)
+            FrontEndSprites[backgroundToDraw].Draw(BackGroundBox, CRGBA(255, 255, 255, 255));
+    }
 
     if (CurrentScreen == SCR_MAP)
     {
@@ -551,138 +558,12 @@ void CMenuManager::DrawBackground()
         MAP_OFFSET_Y = OldMapOffsetY;
     }
 
-    switch (CurrentScreen)
-    {
-    case SCR_CONTROLLER_REDEFINE:
-        DrawControllerSetupScreen();
-        break;
-    case SCR_QUITTING_TO_OS:
-        DrawQuitGameScreen();
-        break;
-    default:
-        DrawStandardMenus(true);
-        break;
-    }
+    DrawStandardMenus(true);
 
-    if (DisplayWarningScreenForUnboundControls)
-    {
-        static UInt32 LastFrame = GETTIMEINMILLISECONDS();
-        static bool8 GetNewTime;
-        if (GetNewTime)
-        {
-            LastFrame = GETTIMEINMILLISECONDS();
-            GetNewTime = false;
-        }
-
-        switch (DisplayWarningScreenForUnboundControls)
-        {
-        case REDEFINE_ERROR_UNBOUND_FOOT:
-            MessageScreen("FEC_ER3", false, false);
-            break;
-        case REDEFINE_ERROR_UNBOUND_VEHICLE:
-            MessageScreen("FEC_ER2", false, false);
-            break;
-        default:
-            MessageScreen("FEC_ERI", false, false);
-            break;
-        }
-
-        RenderFontBuffer();
-        if (GETTIMEINMILLISECONDS() - LastFrame > UNBOUND_WARNING_TIME ||
-            (CPad::GetPad(CurrentPadInUse)->GetEscapeJustDown() && GETTIMEINMILLISECONDS() - LastFrame > UNBOUND_WARNING_MIN_TIME))
-        {
-            DisplayWarningScreenForUnboundControls = REDEFINE_ERROR_UNBOUND_OK;
-            GetNewTime = true;
-        }
-    }
-    else if (DisplayWarningScreenForUserTrackScanning)
-    {
-        static UInt32 LastFrame = GETTIMEINMILLISECONDS();
-        static bool8 GetNewTime = true;
-        MessageScreen("FEA_SMP", false, false);
-
-        static int anim_x = 320;
-        static int dir = -1;
-        if (FLASH_EVERY_N_FRAME(4))
-        {
-            anim_x -= dir;
-            if (anim_x >= 370)
-                dir = 1;
-            if (anim_x <= 270)
-                dir = -1;
-        }
-        CSprite2d::DrawRect(CRect(StretchX(270.0f), StretchY(245.0f), StretchX(375.0f), StretchY(250.0f)),
-                            CRGBA(50, 50, 50, 255));
-        CSprite2d::DrawRect(CRect(StretchX(anim_x), StretchY(245.0f), StretchX(anim_x + 5), StretchY(250.0f)),
-                            CRGBA(225, 225, 225, 255));
-        RenderFontBuffer();
-        ResetHelperText();
-        if (GetNewTime)
-        {
-            LastFrame = GETTIMEINMILLISECONDS();
-            GetNewTime = false;
-        }
-
-        if (userTracksStuff.startUtraxThread() || CPad::GetPad(CurrentPadInUse)->GetEscapeJustDown())
-        {
-            if (GETTIMEINMILLISECONDS() - LastFrame > USER_TRACK_SCAN_MIN_TIME || CPad::GetPad(CurrentPadInUse)->GetEscapeJustDown())
-            {
-                // the scan's result is read and cleared twice, as by an inline of the user track player's
-                int32 ScanResult = userTracksStuff.m_nScanState;
-                if (ScanResult >= USER_TRACKS_SCAN_DONE && ScanResult <= USER_TRACKS_SCAN_FAILED)
-                    userTracksStuff.m_nScanState = USER_TRACKS_SCAN_IDLE;
-                if (ScanResult == USER_TRACKS_SCAN_DONE && !CPad::GetPad(CurrentPadInUse)->GetEscapeJustDown())
-                {
-                    userTracksStuff.InitializeUtrax();
-                    DisplayWarningScreenForUserTrackScanning = false;
-                    GetNewTime = true;
-                    SetHelperText(HELPER_SCAN_SUCCESS);
-                }
-                else
-                {
-                    ScanResult = userTracksStuff.m_nScanState;
-                    if (ScanResult >= USER_TRACKS_SCAN_DONE && ScanResult <= USER_TRACKS_SCAN_FAILED)
-                        userTracksStuff.m_nScanState = USER_TRACKS_SCAN_IDLE;
-                    if (ScanResult == USER_TRACKS_SCAN_FAILED || CPad::GetPad(CurrentPadInUse)->GetEscapeJustDown())
-                    {
-                        DisplayWarningScreenForUserTrackScanning = false;
-                        GetNewTime = true;
-                        SetHelperText(HELPER_SCAN_FAILED);
-                    }
-                }
-                DisplayHelperText(NULL);
-            }
-        }
-    }
-    else if (DisplayTheMouse)
-    {
-        CFont::RenderFontBuffer();
-        Int32 MouseTop = StretchY(MAP_WINDOW_TOP);
-        Int32 MouseBottom = DEFAULT_SCREEN_HEIGHT - StretchY(MAP_WINDOW_TOP);
-        Int32 MouseLeft = StretchX(MAP_WINDOW_LEFT);
-        Int32 MouseRight = DEFAULT_SCREEN_WIDTH - StretchX(MAP_WINDOW_LEFT);
-        // the map's crosshair, while it's being dragged
-        if (CurrentScreen == SCR_MAP && CPad::GetPad(CurrentPadInUse)->GetLeftMouseButtonOn() && MousePosY > MouseTop &&
-            MousePosY < MouseBottom && MousePosX > MouseLeft && MousePosX < MouseRight)
-        {
-            FrontEndSprites[SPRITEI_MOUSE_POINTER_CROSSHAIR].Draw(
-                CRect(MousePosX + StretchX(6.0f), MousePosY + StretchY(3.0f), MousePosX + StretchX(24.0f),
-                      MousePosY + StretchY(21.0f)),
-                CRGBA(100, 100, 100, 50));
-            FrontEndSprites[SPRITEI_MOUSE_POINTER_CROSSHAIR].Draw(
-                CRect(MousePosX, MousePosY, MousePosX + StretchX(18.0f), MousePosY + StretchY(18.0f)),
-                CRGBA(255, 255, 255, 255));
-        }
-        else
-        {
-            FrontEndSprites[SPRITEI_MOUSE_POINTER].Draw(CRect(MousePosX + StretchX(6.0f), MousePosY + StretchY(3.0f),
-                                                              MousePosX + StretchX(24.0f), MousePosY + StretchY(21.0f)),
-                                                        CRGBA(100, 100, 100, 50));
-            FrontEndSprites[SPRITEI_MOUSE_POINTER].Draw(
-                CRect(MousePosX, MousePosY, MousePosX + StretchX(18.0f), MousePosY + StretchY(18.0f)),
-                CRGBA(255, 255, 255, 255));
-        }
-    }
+    if (CurrentScreen != SCR_SAVE_WARNING_SCR && CurrentScreen != SCR_DELETE_WARNING &&
+        CurrentScreen != SCR_LOAD_WARNING && CurrentScreen != 29 && CurrentScreen != 40 && CurrentScreen != 42 &&
+        CurrentScreen != 43 && CurrentScreen != 41 && CurrentScreen != 38)
+        DisplayHelperTextPS2(0, false);
 }
 
 // The PS2's (0x2365B0, invented name): moves the gallery's selection the way it's going past the gallery file's EMPTY
@@ -1448,20 +1329,24 @@ void CMenuManager::PrintRadioStationList()
 
 // PC only: Android's is empty. The current category's stats scroll up the screen (m_field0 picks the way, m_field4
 // the speed) and fade in and out at the edges, with the criminal rating above them
+#pragma opt_loop_invariants off  // the PS2 works out the lines' wrap in the loops (0x235FD0)
 void CMenuManager::PrintStats()
 {
     static uint8 OldStatCategory = 15;
     static float StatScroll = STATS_SCROLL_START;
     static UInt32 LastScrollTime;
 
-    uint8 StatCategory = MIN(CurrentOption, (float)NUM_STATS_CATEGORIES);
-    if (OldStatCategory != StatCategory)
+    // the PS2's (0x235E60) goes back to the first category past the last
+    if (CurrentOption >= NUM_STATS_CATEGORIES)
+        CurrentOption = 0;
+    if (OldStatCategory != CurrentOption)
     {
         StatScroll = STATS_SCROLL_START;
-        OldStatCategory = StatCategory;
+        OldStatCategory = CurrentOption;
     }
 
-    Int32 NumLines = CStats::ConstructStatLine(STATS_COUNT_LINES, StatCategory);
+    Int32 i;
+    Int32 NumLines = CStats::ConstructStatLine(STATS_COUNT_LINES, CurrentOption);
     CFont::SetFontStyle(FO_FONT_STYLE_SPACEAGE);
     CFont::SetScale(StretchX(0.3f), StretchY(0.75f));
 
@@ -1477,8 +1362,9 @@ void CMenuManager::PrintStats()
         LastScrollTime = CTimer::m_snTimeInMillisecondsPauseMode;
     }
 
-    for (Int32 i = 0; i < NumLines; i++)
+    for (i = 0; i < NumLines; i++)
     {
+        float fAlpha;
         float y = StretchY(STATS_LINE_SPACING) * i + StretchY(STATS_TOP) - StatScroll;
         // the lines wrap round, with a gap of seven lines
         while (y < StretchY(STATS_TOP))
@@ -1486,10 +1372,10 @@ void CMenuManager::PrintStats()
         while (y > DEFAULT_SCREEN_HEIGHT - StretchY(STATS_TOP))
             y -= StretchY((NumLines + STATS_GAP_LINES) * STATS_LINE_SPACING);
 
-        float fAlpha = 0.0f;
+        fAlpha = 0.0f;
         if (y > StretchY(STATS_TOP) && y < StretchY(STATS_BOTTOM))
         {
-            CStats::ConstructStatLine(i, StatCategory);
+            CStats::ConstructStatLine(i, CurrentOption);
             if (gGxtString[0] == '\0')
                 y -= StretchY(37.0f);
 
@@ -1514,11 +1400,10 @@ void CMenuManager::PrintStats()
             }
             else
             {
-                float Value = CStats::GetStatValue(CStats::m_ThisStatIsABarChart) / 1000.0f;
-                float Percentage = MIN(Value * 100.0f, 1000.0f);
                 CSprite2d::DrawBarChart(StretchX(400.0f), StretchY(17.0f) + y,
                                         (DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH) * 100.0f,
-                                        (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT) * 10.0f, Percentage, 0, false,
+                                        (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT) * 10.0f,
+                                        CMaths::Min(CStats::GetStatValue(CStats::m_ThisStatIsABarChart) / 1000.0f * 100.0f, 1000.0f), 0, false,
                                         true, CRGBA(172, 203, 241, (uint8)fAlpha), CRGBA(0, 0, 0, 0));
             }
         }
@@ -1537,6 +1422,7 @@ void CMenuManager::PrintStats()
     CFont::PrintString(StretchX(STATS_X), StretchY(40.0f), gGxtString);
     CFont::PrintString(StretchX(STATS_X), StretchY(57.0f), RatingNumber);
 }
+#pragma opt_loop_invariants reset
 
 // (x57d, 2026-11-16) MATCHES, with invented parts tagged FAKEMATCH (#2970). The requirement below was met from the
 // other side: seven `KeepIt(i);` probes in the section test's block move the test's last $T to 1057 and the CRect's to
@@ -3828,9 +3714,7 @@ static bool8 bPad1Disconnected;
 static bool8 bPad2Disconnected;
 
 // The PS2's (0x241130): the no controller messages; timed, the pads are checked every two seconds. Not on the screens
-// that use the memory card
-// NONMATCHING: the original shares the final return false (0x241260) with the screens' cases; here they get their own
-// block ahead of the pad tests
+// that use the memory card (one test, so that they share the final return false, 0x241260)
 bool8 CMenuManager::CheckControllerDisconnected(bool8 bTimed)
 {
     bool8 bCheck = false;
@@ -3860,28 +3744,20 @@ bool8 CMenuManager::CheckControllerDisconnected(bool8 bTimed)
             bPad2Disconnected = false;
     }
 
-    switch (CurrentScreen)
+    if (CurrentScreen != SCR_SAVE_WARNING_SCR && CurrentScreen != SCR_DELETE_WARNING &&
+        CurrentScreen != SCR_LOAD_WARNING && CurrentScreen != 29 && CurrentScreen != 40 && CurrentScreen != 42 &&
+        CurrentScreen != 43 && CurrentScreen != 41)
     {
-    case 41:
-    case 43:
-    case 42:
-    case 40:
-    case 29:
-    case SCR_LOAD_WARNING:
-    case SCR_DELETE_WARNING:
-    case SCR_SAVE_WARNING_SCR:
-        return false;
-    }
-
-    if (bPad1Disconnected)
-    {
-        MessageScreen("NOCONTE", true, false);
-        return bPad1Disconnected;
-    }
-    if (bPad2Disconnected)
-    {
-        MessageScreen("NOCNT2E", true, false);
-        return bPad2Disconnected;
+        if (bPad1Disconnected)
+        {
+            MessageScreen("NOCONTE", true, false);
+            return bPad1Disconnected;
+        }
+        if (bPad2Disconnected)
+        {
+            MessageScreen("NOCNT2E", true, false);
+            return bPad2Disconnected;
+        }
     }
     return false;
 }

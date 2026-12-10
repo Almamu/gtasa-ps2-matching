@@ -179,6 +179,37 @@ void CRadar::Shutdown()
     RemoveRadarSections();
 }
 
+// The PS2's (0x26A660) has no player test, and is defined ahead of the transform and the limit, which it calls
+void CRadar::SetMapCentreToPlayerCoords()
+{
+    float x, y;
+
+    FrontEndMenuManager.DisplayingMap = true;
+    InitFrontEndMap();
+
+    CVector2D screenPt;
+    CVector2D radarPt;
+
+    CVector playerPosn = FindPlayerCentreOfWorldForMap(0);
+
+    if (CTheScripts::HideAllFrontEndMapBlips || CTheScripts::bPlayerIsOffTheMap)
+    {
+        playerPosn.x = playerPosn.y = 0.0f;
+    }
+
+    TransformRealWorldPointToRadarSpace(radarPt, CVector2D(playerPosn));
+    LimitRadarPoint(radarPt);
+
+    x = DEFAULT_HUD_WIDTH / 2.0f - radarPt.x * FrontEndMenuManager.NEW_MAP_SCALE;
+    y = radarPt.y * FrontEndMenuManager.NEW_MAP_SCALE + DEFAULT_HUD_HEIGHT / 2.0f;
+
+    FrontEndMenuManager.m_field70 = playerPosn.x;
+    FrontEndMenuManager.m_field74 = playerPosn.y;
+    FrontEndMenuManager.MAP_OFFSET_X = x;
+    FrontEndMenuManager.MAP_OFFSET_Y = y;
+    FrontEndMenuManager.DisplayingMap = false;
+}
+
 // between Shutdown and AddBlipToLegendList, as libGTASA's :471 between :248 and :1410 and the original's 585960. It
 // calls CalculateCachedSinCos, defined further down, so it waits, and comes out with the file's held functions in
 // definition order: after Shutdown (585940), ahead of AddBlipToLegendList (5859f0)
@@ -1578,39 +1609,6 @@ void CRadar::DrawAreaOnRadar(const CRect &rect, const CRGBA &rgba, bool bFullMap
     CSprite2d::SetVertices(num, (float *)sc, (float *)tc, rgba);
     if (num > 2)
         RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRIFAN, CSprite2d::maVertices, num);
-}
-
-void CRadar::SetMapCentreToPlayerCoords()
-{
-    if (!FindPlayerPed())
-        return;
-
-    float x, y;
-
-    FrontEndMenuManager.DisplayingMap = true;
-    InitFrontEndMap();
-
-    CVector2D screenPt;
-    CVector2D radarPt;
-
-    CVector playerPosn = FindPlayerCentreOfWorldForMap(0);
-
-    if (CTheScripts::HideAllFrontEndMapBlips || CTheScripts::bPlayerIsOffTheMap)
-    {
-        playerPosn.x = playerPosn.y = 0.0f;
-    }
-
-    TransformRealWorldPointToRadarSpace(radarPt, CVector2D(playerPosn));
-    LimitRadarPoint(radarPt);
-
-    x = DEFAULT_HUD_WIDTH / 2.0f - radarPt.x * FrontEndMenuManager.NEW_MAP_SCALE;
-    y = radarPt.y * FrontEndMenuManager.NEW_MAP_SCALE + DEFAULT_HUD_HEIGHT / 2.0f;
-
-    FrontEndMenuManager.m_field70 = playerPosn.x;
-    FrontEndMenuManager.m_field74 = playerPosn.y;
-    FrontEndMenuManager.MAP_OFFSET_X = x;
-    FrontEndMenuManager.MAP_OFFSET_Y = y;
-    FrontEndMenuManager.DisplayingMap = false;
 }
 
 void CRadar::Draw3dMarkers()

@@ -1047,12 +1047,12 @@ glabel func_0032FF10
     /* 230F88 00330E08 D9000010 */  b          .L00331170
     /* 230F8C 00330E0C 2D100000 */   daddu     $v0, $zero, $zero
   .L00330E10:
-    /* 230F90 00330E10 CC8B0C0C */  jal        func_00322F30
+    /* 230F90 00330E10 CC8B0C0C */  jal        Start__8CCreditsFv
     /* 230F94 00330E14 00000000 */   nop
     /* 230F98 00330E18 D5000010 */  b          .L00331170
     /* 230F9C 00330E1C 2D100000 */   daddu     $v0, $zero, $zero
   .L00330E20:
-    /* 230FA0 00330E20 DC8B0C0C */  jal        func_00322F70
+    /* 230FA0 00330E20 DC8B0C0C */  jal        Stop__8CCreditsFv
     /* 230FA4 00330E24 00000000 */   nop
     /* 230FA8 00330E28 D1000010 */  b          .L00331170
     /* 230FAC 00330E2C 2D100000 */   daddu     $v0, $zero, $zero

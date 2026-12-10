@@ -54,7 +54,7 @@ glabel _request_end
   .L0053F1F8:
     /* 43F378 0053F1F8 03008004 */  bltz       $a0, .L0053F208
     /* 43F37C 0053F1FC 00000000 */   nop
-    /* 43F380 0053F200 34EE140C */  jal        func_0053B8D0
+    /* 43F380 0053F200 34EE140C */  jal        iSignalSema
     /* 43F384 0053F204 00000000 */   nop
   .L0053F208:
     /* 43F388 0053F208 34FC140C */  jal        func_0053F0D0

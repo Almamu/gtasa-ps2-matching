@@ -45,7 +45,7 @@ glabel mceStorePwd
     /* 434D10 00534B90 2000B2DF */  ld         $s2, 0x20($sp)
     /* 434D14 00534B94 1000B1DF */  ld         $s1, 0x10($sp)
     /* 434D18 00534B98 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 434D1C 00534B9C 34EE1408 */  j          func_0053B8D0
+    /* 434D1C 00534B9C 34EE1408 */  j          iSignalSema
     /* 434D20 00534BA0 4000BD27 */   addiu     $sp, $sp, 0x40
 endlabel mceStorePwd
     /* 434D24 00534BA4 00000000 */  nop

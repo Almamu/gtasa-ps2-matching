@@ -13,7 +13,7 @@ nonmatching _DelayThreadHandler, 0x28
 glabel _DelayThreadHandler
     /* 43CCD8 0053CB58 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 43CCDC 0053CB5C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 43CCE0 0053CB60 34EE140C */  jal        func_0053B8D0
+    /* 43CCE0 0053CB60 34EE140C */  jal        iSignalSema
     /* 43CCE4 0053CB64 2D20E000 */   daddu     $a0, $a3, $zero
     /* 43CCE8 0053CB68 0F000000 */  sync
     /* 43CCEC 0053CB6C 38000042 */  ei /* handwritten instruction */

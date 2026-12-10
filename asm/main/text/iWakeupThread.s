@@ -44,7 +44,7 @@ glabel iWakeupThread
     /* 43C954 0053C7D4 040062AC */  sw         $v0, 0x4($v1)
     /* 43C958 0053C7D8 2D18A000 */  daddu      $v1, $a1, $zero
     /* 43C95C 0053C7DC 0800A0A0 */  sb         $zero, 0x8($a1)
-    /* 43C960 0053C7E0 34EE140C */  jal        func_0053B8D0
+    /* 43C960 0053C7E0 34EE140C */  jal        iSignalSema
     /* 43C964 0053C7E4 090070A0 */   sb        $s0, 0x9($v1)
     /* 43C968 0053C7E8 2D100002 */  daddu      $v0, $s0, $zero
   .L0053C7EC:

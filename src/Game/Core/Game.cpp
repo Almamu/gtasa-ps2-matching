@@ -821,6 +821,48 @@ void CGame::DrasticTidyUpMemory(bool bWait)
     bInsideFunction = false;
 }
 
+// 0x243BA0 (name invented): a moved geometry's DMA chain (its tags' qword pointers, the DMA's tag ids in bits 28-30
+// and qword counts in the low half) has its ref tags' addresses moved by Offset too; 0 once one is. It stops at
+// an end, ret or refe tag
+int RelocateDmaChain(uint32 *pTag, s_native Offset)
+{
+    int bDone = false;
+    int bNoRefs = true;
+
+    do
+    {
+        uint32 Tag = pTag[0];
+        uint32 Qwc = Tag & 0xFFFF;
+
+        switch ((Tag >> 28) & 7)
+        {
+        case 0:  // refe
+            bDone = true;
+            break;
+        case 1:  // cnt: the tag and its data
+            pTag += (Qwc + 1) * 4;
+            break;
+        case 2:  // next
+        case 4:  // refs
+        case 5:  // call
+            break;
+        case 3:  // ref
+            pTag[1] += Offset;
+            bNoRefs = false;
+            pTag += 4;
+            break;
+        case 6:  // ret
+            bDone = true;
+            break;
+        case 7:  // end
+            bDone = true;
+            break;
+        }
+    } while (!bDone);
+
+    return bNoRefs;
+}
+
 // the PS2's helpers TidyUpMemory calls (244130, 243fd0); their code isn't written yet, and the names are invented
 RwTexture *MoveTextureMemoryCB(RwTexture *pTexture, void *pData);
 bool TidyUpModelInfo(CBaseModelInfo *pModelInfo, bool bQuit);

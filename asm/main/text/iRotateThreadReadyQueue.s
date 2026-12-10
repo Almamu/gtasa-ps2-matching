@@ -36,7 +36,7 @@ glabel iRotateThreadReadyQueue
     /* 43C9D4 0053C854 040062AC */  sw         $v0, 0x4($v1)
     /* 43C9D8 0053C858 0800A7A0 */  sb         $a3, 0x8($a1)
     /* 43C9DC 0053C85C 2D18A000 */  daddu      $v1, $a1, $zero
-    /* 43C9E0 0053C860 34EE140C */  jal        func_0053B8D0
+    /* 43C9E0 0053C860 34EE140C */  jal        iSignalSema
     /* 43C9E4 0053C864 090070A0 */   sb        $s0, 0x9($v1)
     /* 43C9E8 0053C868 2D100002 */  daddu      $v0, $s0, $zero
   .L0053C86C:

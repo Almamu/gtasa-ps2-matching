@@ -482,7 +482,9 @@ private:
 
 public:
     bool8 m_field1ade;  // LoadSettings sets it
-    uint8 _padps2_176[0x178 - 0x176];
+    // PS2 only, unknown: UnloadTextures clears it (0x233A04), the options' input and the helper text test it
+    bool8 m_fieldps2_176;
+    uint8 _padps2_177;
     // PS2 only, unknown: DrawFrontEnd opens the screen it picks (1-8, 0x233e2c) when no options menu is up
     Int8 m_fieldps2_178;
 private:

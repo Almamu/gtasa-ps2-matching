@@ -1,3 +1,4 @@
+#pragma auto_inline on  // CAESoundManager::Initialise inlines AllocateChannels (0x8A1140)
 #include <windows.h>
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (8502c0-850360, #383)
 #include "../Core/Camera.h"
@@ -31,18 +32,15 @@
 #include "PC/GlobalSpeechContexts.h"
 #include "PC/SoundBankSlots.h"
 #include "PC/SoundBanks.h"
+#include "PC/GameAudioEvents.h"
 #include "../Core/FileMgr.h"
 #include "../Core/Timer.h"
 #include "../FrontEnd/loadingscreen.h"
 #include "../Maths/Maths.h"
 
-// Not in Android: PC sets the radio mode from the user track player (the asm's userTracksStuff) and its function at
-// 4f3330, which returns a byte of FrontEndMenuManager
-#include "AEUserRadioTrackManager.h"
-
 #include "PC/ModelToVoice.h"
 
-#define AUDIO_EVENT_VOLUMES_SIZE 45401
+#define AUDIO_EVENT_VOLUMES_SIZE 45402  // the PS2's; PC reads 45401
 
 // The numbers left bare in this file (#4452) are Android's literals too: CAESoundManager::Initialise wants more than 10
 // hardware channels, the log lookup's 1.2 steps down from 10 by rows (the `49 - i`, kept as Android writes it) above its
@@ -50,6 +48,80 @@
 // (two sounds each, the bank's even and odd ids)
 
 signed char *CAEAudioEntity::m_pAudioEventVolumes;
+
+// The PS2's (0x8A02C0) is defined first, so it inlines none of the initialisers it calls (CAESoundManager's inlines
+// AllocateChannels). The handle is an int, as Android has it. It gives the streams 4 channels, reads a byte more of
+// event volumes and plays the loading tune until it's under way before the entities start
+Bool8 CAudioEngine::Initialise()
+{
+    s_native hFile;
+
+    CLoadingScreen::Pause();
+
+    if (AEAudioHardware.Initialise() == false)
+        return false;
+
+    m_nAudioStreamClientHandle = AEAudioHardware.AllocateChannels(4);
+
+    // PC stops if the radio doesn't start
+    if (AERadioTrackManager.Initialise(m_nAudioStreamClientHandle) == false)
+        return false;
+
+    if (AECutsceneTrackManager.Initialise(m_nAudioStreamClientHandle) == false)
+        return false;
+
+    if (AEAmbienceTrackManager.Initialise(m_nAudioStreamClientHandle) == false)
+        return false;
+
+    if (AESoundManager.Initialise() == false)
+        return false;
+
+    CAEAudioEntity::m_pAudioEventVolumes = new signed char[AUDIO_EVENT_VOLUMES_SIZE];
+
+    hFile = CFileMgr::OpenFile("AUDIO\\CONFIG\\EVENTVOL.DAT", "r");
+    if (!hFile)
+        return false;
+
+    if (CFileMgr::Read(hFile, (char *)CAEAudioEntity::m_pAudioEventVolumes, AUDIO_EVENT_VOLUMES_SIZE) !=
+        AUDIO_EVENT_VOLUMES_SIZE)
+    {
+        CFileMgr::CloseFile(hFile);
+        return false;
+    }
+    CFileMgr::CloseFile(hFile);
+
+    m_FrontendAudioEntity.Initialise();
+
+    SetEffectsFaderScalingFactor(0.0f);
+
+    while (!m_FrontendAudioEntity.IsLoadingTuneActive())
+    {
+        m_FrontendAudioEntity.AddAudioEvent(AUDIO_EVENT_FRONTEND_LOADING_TUNE_START, 0.0f, 1.0f);
+        AESoundManager.Service();
+    }
+
+    CAEAudioUtility::StaticInitialise();
+    CAEPedAudioEntity::StaticInitialise();
+    CAEPedSpeechAudioEntity::StaticInitialise();
+    CAEVehicleAudioEntity::StaticInitialise();
+    CAEExplosionAudioEntity::StaticInitialise();
+    CAEWeatherAudioEntity::StaticInitialise();
+    CAEDoorAudioEntity::StaticInitialise();
+    CAEFireAudioEntity::StaticInitialise();
+    CAEWaterCannonAudioEntity::StaticInitialise();
+    CAEPoliceScannerAudioEntity::StaticInitialise();
+    m_ScriptAudioEntity.Initialise();
+    m_PedlessSpeechAudioEntity.Initialise();
+    m_CollisionAudioEntity.Initialise();
+
+    m_nActiveRadioStationBeforeCutscene = -1;
+    m_bPlayingMissionCompleteTrack = false;
+    m_bStoppingMissionCompleteTrack = false;
+
+    CLoadingScreen::Continue();
+
+    return true;
+}
 
 // The PS2's (0x8A0520): no requests yet and the module's state the same, then the module started up. The channels'
 // positions start a metre to the right of the listener
@@ -232,16 +304,18 @@ Bool8 CAERadioTrackManager::Initialise(int HardwareClientHandle)
         m_RequestedSettings.TrackIDs[i2] = -1;
         m_RequestedSettings.TrackTypes[i2] = RADIO_TRACK_TYPE_NONE;
     }
+    // the PS2's sets the playing track's fields before the previous one's and copies the settings with memcpy
+    // (0x8A0F58)
     m_RequestedSettings.PlayingTrackID = -1;
-    m_RequestedSettings.PreviousTrackID = -1;
     m_RequestedSettings.PlayingTrackType = RADIO_TRACK_TYPE_NONE;
     m_RequestedSettings.PlayingTrackMusicTrackIndex = -1;
+    m_RequestedSettings.PreviousTrackID = -1;
     m_RequestedSettings.PreviousTrackType = RADIO_TRACK_TYPE_NONE;
     m_RequestedSettings.PreviousMusicTrackIndex = -1;
     m_RequestedSettings.PlayTime = 0;
     m_RequestedSettings.TrackLengthMs = 0;
 
-    m_ActiveSettings = m_RequestedSettings;
+    memcpy(&m_ActiveSettings, &m_RequestedSettings, sizeof(tRadioSettings));
 
     m_nRetunesPending = 0;
     m_nPreviousRetunesPending = 0;
@@ -255,8 +329,8 @@ Bool8 CAERadioTrackManager::Initialise(int HardwareClientHandle)
     m_nLastPlayStartTimeMs = 0;
     m_nRetuneTimeMs = 0;
     m_nRetuneStationID = -1;
-    m_bPlayRadioDuringPause = false;
     m_nScriptRetuneStationID = -1;
+    m_bPlayRadioDuringPause = false;
     m_bUseRadioAutoRetune = true;
     m_bUseBassEnhance = true;
     m_nSpecialDJBanterPending = DJ_BANTER_TYPE_NONE;
@@ -292,9 +366,6 @@ Bool8 CAERadioTrackManager::Initialise(int HardwareClientHandle)
     m_nStatsStartedBadlands = 0;
     m_nStatsStartedCat2 = 0;
     m_nStatsStartedCrash1 = 0;
-
-    m_numInvalidTracks = 0;
-    m_lastRadioMode = userTracksStuff.GetPlayMode();
 
     return true;
 }
@@ -352,6 +423,7 @@ Bool8 CAESoundManager::Initialise()
     for (i = 0; i < m_AllocatedPhysicalChannels; i++)
         m_PhysicallyPlayingSoundList[i].SetSoundReference(-1);
 
+    m_nNumRequestedSounds = 0;  // the PS2's (0x8A1358)
     m_TimeLastCalled = CTimer::GetTimeInMilliseconds();
     m_GamePausedLastFrame = false;
     m_TimeLastCalledUnpaused = 0;
@@ -368,7 +440,7 @@ void CAEAudioUtility::StaticInitialise()
 
     m_sfLogLookup[0][0] = 0.0f;
     m_sfLogLookup[0][1] = AE_VOLUME_SILENT;
-    m_sfLogLookup[1][0] = 0.00001f;
+    m_sfLogLookup[1][0] = 0.000007079f;  // the PS2's (0x8A1400): -103 dB as a ratio; Android has 0.00001f
     m_sfLogLookup[1][1] = AE_VOLUME_SILENT;
 
     for (i = 2; i < AE_LOG_LOOKUP_SIZE; i++)
@@ -487,6 +559,7 @@ void CAEFrontendAudioEntity::Initialise()
     m_nResprayStartTimeMs = 0;
     m_nLastFrontendTimerCountTimeMs = 0;
     m_bWakeupAmplifierEventTriggered = false;
+    m_nPS2WakeupAmplifierChannel = -1;  // the PS2's (0x8A18B4)
     m_pWakeupAmplifierSound = NULL;
 
     AEAudioHardware.LoadSoundBank(SND_BANK_GENRL_FRONTEND_MENU, SND_BANK_SLOT_FRONTEND_MENU);
@@ -525,6 +598,7 @@ void CAECollisionAudioEntity::Initialise()
         m_CollisionSoundList[i].SurfaceA = AE_SURFACE_TYPE_LAST;
         m_CollisionSoundList[i].SurfaceB = AE_SURFACE_TYPE_LAST;
         m_CollisionSoundList[i].pSound = NULL;
+        m_CollisionSoundList[i].nPS2VirtualChannel = -1;  // the PS2's (0x8A19E4)
         m_CollisionSoundList[i].SoundStatus = COLLISION_SOUND_INACTIVE;
         m_CollisionSoundList[i].LoopStopTimeMs = 0;
     }
@@ -544,70 +618,3 @@ void CAEPoliceScannerAudioEntity::StaticInitialise()
     s_fVolumeOffset = 0.0f;
 }
 
-// The handle is an int, as Android has it; AllocateChannels' early return and the cutscene manager's TrackFlags
-// stored before TrackID give their inlined copies the original's layout and order.
-Bool8 CAudioEngine::Initialise()
-{
-    s_native hFile = 0;
-    int BytesRead = 0;
-
-    CLoadingScreen::Pause();
-
-    if (!AEAudioHardware.Initialise())
-        return false;
-
-    m_nAudioStreamClientHandle = AEAudioHardware.AllocateChannels(1);
-
-    // PC stops if the radio doesn't start
-    if (!AERadioTrackManager.Initialise(m_nAudioStreamClientHandle))
-        return false;
-
-    if (!AECutsceneTrackManager.Initialise(m_nAudioStreamClientHandle))
-        return false;
-
-    if (!AEAmbienceTrackManager.Initialise(m_nAudioStreamClientHandle))
-        return false;
-
-    if (!AESoundManager.Initialise())
-        return false;
-
-    CAEAudioEntity::m_pAudioEventVolumes = new signed char[AUDIO_EVENT_VOLUMES_SIZE];
-
-    hFile = CFileMgr::OpenFile("AUDIO\\CONFIG\\EVENTVOL.DAT", "r");
-    if (!hFile)
-        return false;
-
-    BytesRead = CFileMgr::Read(hFile, (char *)CAEAudioEntity::m_pAudioEventVolumes, AUDIO_EVENT_VOLUMES_SIZE);
-    if (BytesRead != AUDIO_EVENT_VOLUMES_SIZE)
-    {
-        CFileMgr::CloseFile(hFile);
-        return false;
-    }
-    CFileMgr::CloseFile(hFile);
-
-    m_FrontendAudioEntity.Initialise();
-
-    SetEffectsFaderScalingFactor(0.0f);
-
-    CAEAudioUtility::StaticInitialise();
-    CAEPedAudioEntity::StaticInitialise();
-    CAEPedSpeechAudioEntity::StaticInitialise();
-    CAEVehicleAudioEntity::StaticInitialise();
-    CAEExplosionAudioEntity::StaticInitialise();
-    CAEWeatherAudioEntity::StaticInitialise();
-    CAEDoorAudioEntity::StaticInitialise();
-    CAEFireAudioEntity::StaticInitialise();
-    CAEWaterCannonAudioEntity::StaticInitialise();
-    CAEPoliceScannerAudioEntity::StaticInitialise();
-    m_ScriptAudioEntity.Initialise();
-    m_PedlessSpeechAudioEntity.Initialise();
-    m_CollisionAudioEntity.Initialise();
-
-    m_nActiveRadioStationBeforeCutscene = -1;
-    m_bPlayingMissionCompleteTrack = false;
-    m_bStoppingMissionCompleteTrack = false;
-
-    CLoadingScreen::Continue();
-
-    return true;
-}

@@ -11443,6 +11443,7 @@ SECTIONS
         build/asm/main/text/AddCollisionSoundIDToHistory__23CAECollisionAudioEntityFUcs.s.o(.text);
         build/asm/main/text/AddCollisionSoundToList__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcsi.s.o(.text);
         build/asm/main/text/func_00584C00.s.o(.text);
+        build/asm/main/text/func_00584C70.s.o(.text);
         build/asm/main/text/func_00584C80.s.o(.text);
         build/asm/main/text/ComputePedShotSide__20CPedGeometryAnalyserFRC4CPedRC7CVector.s.o(.text);
         build/asm/main/text/ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC9CPhysical.s.o(.text);
@@ -23177,6 +23178,7 @@ SECTIONS
         build/asm/main/text/AddCollisionSoundIDToHistory__23CAECollisionAudioEntityFUcs.s.o(.data);
         build/asm/main/text/AddCollisionSoundToList__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcsi.s.o(.data);
         build/asm/main/text/func_00584C00.s.o(.data);
+        build/asm/main/text/func_00584C70.s.o(.data);
         build/asm/main/text/func_00584C80.s.o(.data);
         build/asm/main/text/ComputePedShotSide__20CPedGeometryAnalyserFRC4CPedRC7CVector.s.o(.data);
         build/asm/main/text/ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC9CPhysical.s.o(.data);
@@ -34911,6 +34913,7 @@ SECTIONS
         build/asm/main/text/AddCollisionSoundIDToHistory__23CAECollisionAudioEntityFUcs.s.o(.rodata);
         build/asm/main/text/AddCollisionSoundToList__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcsi.s.o(.rodata);
         build/asm/main/text/func_00584C00.s.o(.rodata);
+        build/asm/main/text/func_00584C70.s.o(.rodata);
         build/asm/main/text/func_00584C80.s.o(.rodata);
         build/asm/main/text/ComputePedShotSide__20CPedGeometryAnalyserFRC4CPedRC7CVector.s.o(.rodata);
         build/asm/main/text/ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC9CPhysical.s.o(.rodata);
@@ -46650,6 +46653,7 @@ SECTIONS
         build/asm/main/text/AddCollisionSoundIDToHistory__23CAECollisionAudioEntityFUcs.s.o(.bss);
         build/asm/main/text/AddCollisionSoundToList__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcsi.s.o(.bss);
         build/asm/main/text/func_00584C00.s.o(.bss);
+        build/asm/main/text/func_00584C70.s.o(.bss);
         build/asm/main/text/func_00584C80.s.o(.bss);
         build/asm/main/text/ComputePedShotSide__20CPedGeometryAnalyserFRC4CPedRC7CVector.s.o(.bss);
         build/asm/main/text/ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC9CPhysical.s.o(.bss);

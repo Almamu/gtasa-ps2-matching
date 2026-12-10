@@ -504,6 +504,7 @@ main:
   - BeginFrame__12CLoadMonitorFv
   - EndTimer__12CLoadMonitorF9ELoadType
   - StartTimer__12CLoadMonitorF9ELoadType
+  - __ct__12CLoadMonitorFv
   flags: -O4,p -pragma 'cpp_extensions on'
 - src: src/Game/Core/Placeable.cpp
   matched:
@@ -2072,6 +2073,7 @@ main:
   - EnableEffectsLoading__12CAudioEngineFv
   - GetBeatInfo__12CAudioEngineFv
   - GetBeatTrackStatus__12CAudioEngineFv
+  - GetCurrentRadioStationID__12CAudioEngineFv
   - GetCutsceneTrackStatus__12CAudioEngineFv
   - GetMissionAudioEvent__12CAudioEngineFUc
   - GetMissionAudioLoadingStatus__12CAudioEngineFUc
@@ -7825,6 +7827,7 @@ main:
   - SetBlipSprite__6CRadarFii
   - SetCoordBlipAppearance__6CRadarFiUc
   - SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
+  - SetMapCentreToPlayerCoords__6CRadarFv
   - SetRadarMarkerState__6CRadarFiUc
   - SetShortRangeCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
   - SetupAirstripBlips__6CRadarFv
@@ -7834,97 +7837,97 @@ main:
   - TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
   - TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
   constants:
-    '@10008': 0x00663D30
-    '@11069': 0x00666690
-    '@11092': 0x005FAD50
-    '@5943': 0x0066648C
-    '@6234': 0x00666490
-    '@6235': 0x00666498
-    '@6236': 0x006664A0
-    '@6237': 0x006664A8
-    '@6238': 0x006664B0
-    '@6239': 0x006664B8
-    '@6240': 0x006664C0
-    '@6241': 0x006664C8
-    '@6242': 0x006664D0
-    '@6243': 0x006664D8
-    '@6244': 0x006664E0
-    '@6245': 0x006664E8
-    '@6246': 0x006664F0
-    '@6247': 0x006664F8
-    '@6248': 0x00666500
-    '@6249': 0x00666508
-    '@6250': 0x00666510
-    '@6251': 0x00666518
-    '@6252': 0x00666520
-    '@6253': 0x00666528
-    '@6254': 0x00666530
-    '@6255': 0x00666538
-    '@6256': 0x00666540
-    '@6257': 0x00666548
-    '@6258': 0x00666550
-    '@6259': 0x00666558
-    '@6260': 0x00666560
-    '@6261': 0x00666568
-    '@6262': 0x00666570
-    '@6263': 0x00666578
-    '@6264': 0x00666580
-    '@6265': 0x00666588
-    '@6266': 0x00666590
-    '@6267': 0x00666598
-    '@6268': 0x006665A0
-    '@6269': 0x006665A8
-    '@6270': 0x006665B0
-    '@6271': 0x006665B8
-    '@6272': 0x006665C0
-    '@6273': 0x006665C8
-    '@6274': 0x006665D0
-    '@6275': 0x006665D8
-    '@6276': 0x006665E0
-    '@6277': 0x006665E8
-    '@6278': 0x006665F0
-    '@6279': 0x006665F8
-    '@6280': 0x00666600
-    '@6281': 0x00666608
-    '@6282': 0x00666610
-    '@6283': 0x00666618
-    '@6284': 0x00666620
-    '@6285': 0x00666628
-    '@6286': 0x00666630
-    '@6287': 0x00666638
-    '@6288': 0x00666640
-    '@6289': 0x00666648
-    '@6290': 0x00666650
-    '@6291': 0x00666658
-    '@6292': 0x00666660
-    '@6293': 0x00666668
-    '@6294': 0x00666670
-    '@6295': 0x00666678
-    '@6296': 0x00666680
-    '@6297': 0x00666688
-    '@6298': 0x0064D150
-    '@7907': 0x0064D3A0
-    '@8027': 0x00663C34
-    '@9144': 0x00663B84
-    '@9145': 0x00663D54
-    '@9147': 0x0064D270
+    '@11028': 0x00666690
+    '@11051': 0x005FAD50
+    '@5963': 0x0066648C
+    '@6254': 0x00666490
+    '@6255': 0x00666498
+    '@6256': 0x006664A0
+    '@6257': 0x006664A8
+    '@6258': 0x006664B0
+    '@6259': 0x006664B8
+    '@6260': 0x006664C0
+    '@6261': 0x006664C8
+    '@6262': 0x006664D0
+    '@6263': 0x006664D8
+    '@6264': 0x006664E0
+    '@6265': 0x006664E8
+    '@6266': 0x006664F0
+    '@6267': 0x006664F8
+    '@6268': 0x00666500
+    '@6269': 0x00666508
+    '@6270': 0x00666510
+    '@6271': 0x00666518
+    '@6272': 0x00666520
+    '@6273': 0x00666528
+    '@6274': 0x00666530
+    '@6275': 0x00666538
+    '@6276': 0x00666540
+    '@6277': 0x00666548
+    '@6278': 0x00666550
+    '@6279': 0x00666558
+    '@6280': 0x00666560
+    '@6281': 0x00666568
+    '@6282': 0x00666570
+    '@6283': 0x00666578
+    '@6284': 0x00666580
+    '@6285': 0x00666588
+    '@6286': 0x00666590
+    '@6287': 0x00666598
+    '@6288': 0x006665A0
+    '@6289': 0x006665A8
+    '@6290': 0x006665B0
+    '@6291': 0x006665B8
+    '@6292': 0x006665C0
+    '@6293': 0x006665C8
+    '@6294': 0x006665D0
+    '@6295': 0x006665D8
+    '@6296': 0x006665E0
+    '@6297': 0x006665E8
+    '@6298': 0x006665F0
+    '@6299': 0x006665F8
+    '@6300': 0x00666600
+    '@6301': 0x00666608
+    '@6302': 0x00666610
+    '@6303': 0x00666618
+    '@6304': 0x00666620
+    '@6305': 0x00666628
+    '@6306': 0x00666630
+    '@6307': 0x00666638
+    '@6308': 0x00666640
+    '@6309': 0x00666648
+    '@6310': 0x00666650
+    '@6311': 0x00666658
+    '@6312': 0x00666660
+    '@6313': 0x00666668
+    '@6314': 0x00666670
+    '@6315': 0x00666678
+    '@6316': 0x00666680
+    '@6317': 0x00666688
+    '@6318': 0x0064D150
+    '@7927': 0x0064D3A0
+    '@8047': 0x00663C34
+    '@9103': 0x00663B84
+    '@9104': 0x00663D54
+    '@9106': 0x0064D270
+    '@9967': 0x00663D30
     COLMISSIONMARKER: 0x0064D0B0
-    LastFlash$6051: 0x0066BA88
-    LastFlash$8045: 0x0066BA90
-    ToDisplayPlayer$8046: 0x00666698
-    WhichToDisplay$6052: 0x0066BA8C
+    LastFlash$6071: 0x0066BA88
+    LastFlash$8065: 0x0066BA90
+    ToDisplayPlayer$8066: 0x00666698
+    WhichToDisplay$6072: 0x0066BA8C
     gTransformCos: 0x0066BA64
     gTransformHeading: 0x0066BA5C
     gTransformSin: 0x0066BA60
   shared:
-    '@10006': 0x00663848
-    '@10007': 0x00663978
-    '@6602': 0x006637E0
-    '@6652': 0x00663C74
-    '@8096': 0x00663BA8
-    '@9142': 0x00663CB0
-    '@9143': 0x00663360
-    '@9146': 0x00663308
+    '@6622': 0x006637E0
+    '@6672': 0x00663C74
+    '@8116': 0x00663BA8
+    '@9101': 0x00663CB0
+    '@9102': 0x00663360
+    '@9105': 0x00663308
+    '@9965': 0x00663848
+    '@9966': 0x00663978
 - src: src/Game/FrontEnd/hud.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -9439,9 +9442,11 @@ main:
   - CanSeeWaterFromCurrArea__5CGameFv
   - DrasticTidyUpMemory__5CGameFb
   - InitialiseOnceBeforeRW__5CGameFv
+  - RelocateDmaChain__FPUii
   - TidyUpMemory__5CGameFbb
   constants:
-    '@14921': 0x00666220
+    '@14608': 0x0064CF50
+    '@14952': 0x00666220
     bInsideFunction$14542: 0x0066B974
 - src: src/Game/Objects/BreakObject.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -11916,6 +11921,7 @@ main:
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
   - CalculateMapLimits__12CMenuManagerFPfPfPfPf
+  - CheckControllerDisconnected__12CMenuManagerFUc
   - CheckFrontEndLeftInput__12CMenuManagerFv
   - CheckFrontEndRightInput__12CMenuManagerFv
   - CheckMemoryCardAtStartUp__12CMenuManagerFv
@@ -11925,16 +11931,20 @@ main:
   - DisplayLoadResultMessage__12CMenuManagerFUc
   - DisplaySlider__12CMenuManagerFffffffi
   - DoSettingsBeforeStartingAGame__12CMenuManagerFv
+  - DrawBackground__12CMenuManagerFv
   - DrawFrontEnd__12CMenuManagerFv
   - DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc
   - FindFreeGalleryPhotoSlot__12CMenuManagerFv
   - GetNumberOfMenuOptions__12CMenuManagerFv
   - HasLanguageChanged__12CMenuManagerFv
+  - Initialise__12CMenuManagerFv
   - JumpToGenericMessageScreen__12CMenuManagerFScPCcPCc
+  - LoadAllTextures__12CMenuManagerFv
   - MessageScreen__12CMenuManagerFPCcbb
   - PollMemoryCardSlotInfo__12CMenuManagerFUi
   - PrintBrief__12CMenuManagerFv
   - PrintRadioStationList__12CMenuManagerFv
+  - PrintStats__12CMenuManagerFv
   - ProcessMemoryCardStatus__12CMenuManagerFv
   - ProcessOnOffMenuOptions__12CMenuManagerFv
   - ProcessStreaming__12CMenuManagerFUc
@@ -11949,72 +11959,95 @@ main:
   - SwapTexturesRound__12CMenuManagerFUc
   - SwitchMenuOnAndOff__12CMenuManagerFv
   - SwitchToNewScreen__12CMenuManagerFSc
+  - UnloadTextures__12CMenuManagerFv
   shared:
-    '@10697': 0x0066331C
-    '@7796': 0x00663B8C
+    '@10275': 0x0066331C
+    '@7476': 0x00663B8C
+    '@7702': 0x00663848
+    '@7703': 0x00663360
   constants:
-    '@10886': 0x00665C68
-    '@10887': 0x00665C70
-    '@10888': 0x00665C78
-    '@10889': 0x00665C80
-    '@10977': 0x00665EF8
-    '@10978': 0x00665F00
-    '@10979': 0x00665F08
-    '@10980': 0x00665F10
-    '@11057': 0x00665F20
-    '@11058': 0x00665F28
-    '@11059': 0x00665F30
-    '@11060': 0x00665F38
-    '@11061': 0x00665F40
-    '@11062': 0x00665F48
-    '@11063': 0x00665F50
-    '@11118': 0x00665F58
-    '@11119': 0x005FA1B8
-    '@11120': 0x00665F60
-    '@11121': 0x00665F68
-    '@11122': 0x00665F70
-    '@11123': 0x005FA1C8
-    '@11124': 0x00665F78
-    '@11125': 0x00665F80
-    '@11203': 0x005FA1E0
-    '@11204': 0x006660B0
-    '@11205': 0x005FA1F8
-    '@11206': 0x006660B8
-    '@11235': 0x005FA210
-    '@11236': 0x006660C0
-    '@11237': 0x005FA228
-    '@11238': 0x006660C8
-    '@6308': 0x005F9F88
-    '@6309': 0x005F9F98
-    '@6310': 0x005F9FA8
-    '@6311': 0x005F9FC0
-    '@6312': 0x005F9FD8
-    '@6313': 0x005F9FE8
-    '@6314': 0x005F9FF8
-    '@6315': 0x005FA010
-    '@6367': 0x0064CD20
-    '@6990': 0x005FA040
-    '@6991': 0x006658F8
-    '@6992': 0x00665900
-    '@6993': 0x005FA058
-    '@6994': 0x00665908
-    '@6995': 0x00665910
-    '@7787': 0x00663D94
-    '@7860': 0x006633E4
-    '@9068': 0x00663C4C
-    '@9069': 0x00665A18
-    '@9070': 0x00665A20
-    '@9334': 0x00663C8C
-    CardCheckTime$10985: 0x00665F18
-    LastFlash$8628: 0x0066B90C
-    PreviousCardScreen$10913: 0x00665C88
-    SlotInfoResult$10899: 0x0066B940
-    SlotInfoTime$10901: 0x0066B948
-    TexturesSwapped$6238: 0x0066B8E8
-    bBriefHistoryAllowedToUpdate$8629: 0x006659E8
-    bSlotInfoRead$10900: 0x0066B944
-    num_options$10618: 0x0066B934
-    oldCurrentScreen$10617: 0x00665C60
+    '@10464': 0x00665C68
+    '@10465': 0x00665C70
+    '@10466': 0x00665C78
+    '@10467': 0x00665C80
+    '@10555': 0x00665EF8
+    '@10556': 0x00665F00
+    '@10557': 0x00665F08
+    '@10558': 0x00665F10
+    '@10635': 0x00665F20
+    '@10636': 0x00665F28
+    '@10637': 0x00665F30
+    '@10638': 0x00665F38
+    '@10639': 0x00665F40
+    '@10640': 0x00665F48
+    '@10641': 0x00665F50
+    '@10696': 0x00665F58
+    '@10697': 0x005FA1B8
+    '@10698': 0x00665F60
+    '@10699': 0x00665F68
+    '@10700': 0x00665F70
+    '@10701': 0x005FA1C8
+    '@10702': 0x00665F78
+    '@10703': 0x00665F80
+    '@10749': 0x00665F90
+    '@10750': 0x00665F98
+    '@10785': 0x005FA1E0
+    '@10786': 0x006660B0
+    '@10787': 0x005FA1F8
+    '@10788': 0x006660B8
+    '@10817': 0x005FA210
+    '@10818': 0x006660C0
+    '@10819': 0x005FA228
+    '@10820': 0x006660C8
+    '@6113': 0x00665784
+    '@6164': 0x005F9EE8
+    '@6165': 0x005F9EF8
+    '@6166': 0x005F9F10
+    '@6167': 0x005F9F28
+    '@6168': 0x005F9F38
+    '@6169': 0x005F9F50
+    '@6196': 0x005F9F68
+    '@6197': 0x005F9F78
+    '@6273': 0x005F9F88
+    '@6274': 0x005F9F98
+    '@6275': 0x005F9FA8
+    '@6276': 0x005F9FC0
+    '@6277': 0x005F9FD8
+    '@6278': 0x005F9FE8
+    '@6279': 0x005F9FF8
+    '@6280': 0x005FA010
+    '@6332': 0x0064CD20
+    '@6631': 0x0064CD50
+    '@6670': 0x005FA040
+    '@6671': 0x006658F8
+    '@6672': 0x00665900
+    '@6673': 0x005FA058
+    '@6674': 0x00665908
+    '@6675': 0x00665910
+    '@7467': 0x00663D94
+    '@7540': 0x006633E4
+    '@7704': 0x00663D90
+    '@7705': 0x006658F0
+    '@8646': 0x00663C4C
+    '@8647': 0x00665A18
+    '@8648': 0x00665A20
+    '@8912': 0x00663C8C
+    CardCheckTime$10563: 0x00665F18
+    ControllerCheckTime: 0x00665F88
+    LastFlash$8206: 0x0066B90C
+    LastScrollTime$7609: 0x0066B8EC
+    OldStatCategory$7607: 0x006658EC
+    PreviousCardScreen$10491: 0x00665C88
+    SlotInfoResult$10477: 0x0066B940
+    SlotInfoTime$10479: 0x0066B948
+    StatScroll$7608: 0x006658E8
+    TexturesSwapped$6203: 0x0066B8E8
+    bBriefHistoryAllowedToUpdate$8207: 0x006659E8
+    bPad1Disconnected: 0x0066B958
+    bPad2Disconnected: 0x0066B95C
+    bSlotInfoRead$10478: 0x0066B944
+    num_options$10196: 0x0066B934
+    oldCurrentScreen$10195: 0x00665C60
 - src: src/Game/RwStuff/TxdLoad.cpp
   matched:
   - RwTexDictionaryGtaStreamRead1__FP8RwStream
@@ -12424,6 +12457,20 @@ main:
   constants:
     aPanVolumes: 0x0062CAD0
     aSurroundAngles: 0x0062C800
+- src: src/Game/Core/PowerOff.cpp
+  matched:
+  - PreparePowerOff__Fv
+  constants:
+    '@27': 0x00668D78
+    PowerOffHandler__FPv: 0x00584C70
+    PowerOffThreadStack: 0x0088C870
+    PowerOffThread__FPv: 0x00584C00
+- src: src/Game/Renderer/credits.cpp
+  matched:
+  - Start__8CCreditsFv
+  - Stop__8CCreditsFv
+  constants:
+    '@1747': 0x00600218
 credits:
 - src: src/Game/Renderer/credits_overlay.cpp
   matched:
@@ -12434,10 +12481,16 @@ init:
   matched:
   - AllocateChannels__16CAEAudioHardwareFUs
   - InitialiseIOP__16CAEAudioHardwareFUc
+  - Initialise__12CAudioEngineFv
+  - Initialise__15CAESoundManagerFv
   - Initialise__16CAEAudioHardwareFv
+  - Initialise__20CAERadioTrackManagerFi
   - Initialise__20CAEScriptAudioEntityFv
+  - Initialise__22CAEFrontendAudioEntityFv
   - Initialise__23CAEAmbienceTrackManagerFi
+  - Initialise__23CAECollisionAudioEntityFv
   - Initialise__23CAECutsceneTrackManagerFi
+  - StaticInitialise__15CAEAudioUtilityFv
   - StaticInitialise__17CAEPedAudioEntityFv
   - StaticInitialise__18CAEDoorAudioEntityFv
   - StaticInitialise__18CAEFireAudioEntityFv
@@ -12445,6 +12498,13 @@ init:
   - StaticInitialise__21CAEWeatherAudioEntityFv
   - StaticInitialise__23CAEExplosionAudioEntityFv
   - StaticInitialise__23CAEPedSpeechAudioEntityFv
+  - StaticInitialise__25CAEWaterCannonAudioEntityFv
+  - __ct__25CAEPhysicallyPlayingSoundFv
+  constants:
+    '@3234': 0x008A4640
+    '@3723': 0x008A4660
+  shared:
+    '@3235': 0x0066A738
 - src: src/Game/Core/Init_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -12682,6 +12742,10 @@ init:
 - src: src/Game/Pipes/PC_PlantsMgr_overlay.cpp
   matched:
   - ReloadConfig__9CPlantMgrFv
+- src: src/Game/Audio/AESoundManager.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - __dt__25CAEPhysicallyPlayingSoundFv
 clothes:
 - src: src/Game/Clothes/ClothesBuilder.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
