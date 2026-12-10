@@ -1,0 +1,4 @@
+src: src/Game/Interiors/InteriorKitchen.cpp
+matched:
+- FurnishKitchen__10Interior_cFv
+- Kitchen_FurnishEdges__10Interior_cFv

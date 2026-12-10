@@ -1,0 +1,213 @@
+src: src/Game/Task/TaskJumpFall.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ApplyRollAndPitch__18CTaskSimpleJetPackFP4CPed
+- Clone__15CTaskSimpleFallCFv
+- Clone__15CTaskSimpleJumpCFv
+- Clone__15CTaskSimpleLandCFv
+- Clone__16CTaskComplexJumpCFv
+- Clone__16CTaskSimpleClimbCFv
+- Clone__16CTaskSimpleGetUpCFv
+- Clone__16CTaskSimpleInAirCFv
+- Clone__18CTaskSimpleJetPackCFv
+- Clone__22CTaskComplexStuckInAirCFv
+- Clone__23CTaskComplexFallToDeathCFv
+- Clone__24CTaskComplexInAirAndLandCFv
+- Clone__30CTaskComplexGetUpAndStandStillCFv
+- ControlSubTask__16CTaskComplexJumpFP4CPed
+- ControlSubTask__22CTaskComplexStuckInAirFP4CPed
+- ControlSubTask__23CTaskComplexFallToDeathFP4CPed
+- ControlSubTask__24CTaskComplexFallAndGetUpFP4CPed
+- ControlSubTask__24CTaskComplexInAirAndLandFP4CPed
+- ControlSubTask__30CTaskComplexGetUpAndStandStillFP4CPed
+- CreateColModel__16CTaskSimpleClimbFv
+- CreateFirstSubTask__16CTaskComplexJumpFP4CPed
+- CreateFirstSubTask__22CTaskComplexStuckInAirFP4CPed
+- CreateFirstSubTask__23CTaskComplexFallToDeathFP4CPed
+- CreateFirstSubTask__24CTaskComplexFallAndGetUpFP4CPed
+- CreateFirstSubTask__24CTaskComplexInAirAndLandFP4CPed
+- CreateFirstSubTask__30CTaskComplexGetUpAndStandStillFP4CPed
+- CreateNextSubTask__16CTaskComplexJumpFP4CPed
+- CreateNextSubTask__22CTaskComplexStuckInAirFP4CPed
+- CreateNextSubTask__23CTaskComplexFallToDeathFP4CPed
+- CreateNextSubTask__24CTaskComplexFallAndGetUpFP4CPed
+- CreateNextSubTask__24CTaskComplexInAirAndLandFP4CPed
+- CreateNextSubTask__30CTaskComplexGetUpAndStandStillFP4CPed
+- CreateSubTask__16CTaskComplexJumpFiP4CPed
+- CreateSubTask__22CTaskComplexStuckInAirFiP4CPed
+- CreateSubTask__24CTaskComplexFallAndGetUpFi
+- CreateSubTask__30CTaskComplexGetUpAndStandStillFi
+- DeleteAnimClimbCB__16CTaskSimpleClimbFP21CAnimBlendAssociationPv
+- DeleteInAirAnimCB__16CTaskSimpleInAirFP21CAnimBlendAssociationPv
+- DoJetPackEffect__18CTaskSimpleJetPackFP4CPed
+- DropJetPack__18CTaskSimpleJetPackFP4CPed
+- FinishAnimGetUpCB__16CTaskSimpleGetUpFP21CAnimBlendAssociationPv
+- FinishAnimLandCB__15CTaskSimpleLandFP21CAnimBlendAssociationPv
+- FinishAnimLaunchCB__15CTaskSimpleJumpFP21CAnimBlendAssociationPv
+- GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf
+- GetCameraTargetPos__16CTaskSimpleClimbFP4CPedR7CVector
+- GetTaskType__15CTaskSimpleFallCFv
+- GetTaskType__15CTaskSimpleJumpCFv
+- GetTaskType__15CTaskSimpleLandCFv
+- GetTaskType__16CTaskComplexJumpCFv
+- GetTaskType__16CTaskSimpleClimbCFv
+- GetTaskType__16CTaskSimpleGetUpCFv
+- GetTaskType__16CTaskSimpleInAirCFv
+- GetTaskType__18CTaskSimpleJetPackCFv
+- GetTaskType__22CTaskComplexStuckInAirCFv
+- GetTaskType__23CTaskComplexFallToDeathCFv
+- GetTaskType__24CTaskComplexFallAndGetUpCFv
+- GetTaskType__24CTaskComplexInAirAndLandCFv
+- GetTaskType__30CTaskComplexGetUpAndStandStillCFv
+- HasPedHitHead__15CTaskSimpleJumpFP4CPed
+- IsFalling__24CTaskComplexFallAndGetUpCFv
+- Launch__15CTaskSimpleJumpFP4CPed
+- LeftFootLanded__15CTaskSimpleLandFv
+- MakeAbortable__15CTaskSimpleFallFP4CPediPC6CEvent
+- MakeAbortable__15CTaskSimpleJumpFP4CPediPC6CEvent
+- MakeAbortable__15CTaskSimpleLandFP4CPediPC6CEvent
+- MakeAbortable__16CTaskComplexJumpFP4CPediPC6CEvent
+- MakeAbortable__16CTaskSimpleClimbFP4CPediPC6CEvent
+- MakeAbortable__16CTaskSimpleGetUpFP4CPediPC6CEvent
+- MakeAbortable__16CTaskSimpleInAirFP4CPediPC6CEvent
+- MakeAbortable__18CTaskSimpleJetPackFP4CPediPC6CEvent
+- MakeAbortable__23CTaskComplexFallToDeathFP4CPediPC6CEvent
+- MakeAbortable__24CTaskComplexFallAndGetUpFP4CPediPC6CEvent
+- ProcessAnims__18CTaskSimpleJetPackFP4CPed
+- ProcessControlAI__18CTaskSimpleJetPackFP4CPed
+- ProcessFall__15CTaskSimpleFallFP4CPed
+- ProcessPed__15CTaskSimpleFallFP4CPed
+- ProcessPed__15CTaskSimpleJumpFP4CPed
+- ProcessPed__15CTaskSimpleLandFP4CPed
+- ProcessPed__16CTaskSimpleGetUpFP4CPed
+- ProcessPed__18CTaskSimpleJetPackFP4CPed
+- RenderJetPack__18CTaskSimpleJetPackFP4CPed
+- RightFootLanded__15CTaskSimpleLandFv
+- ScanToGrab__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcbbbP7CVector
+- SetDownTime__24CTaskComplexFallAndGetUpFi
+- StartAnim__16CTaskSimpleClimbFP4CPed
+- StartAnim__16CTaskSimpleGetUpFP4CPed
+- StartLaunchAnim__15CTaskSimpleJumpFP4CPed
+- StartSpeech__16CTaskSimpleClimbCFP4CPed
+- StopJetPackEffect__18CTaskSimpleJetPackFv
+- TestForClimb__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcb
+- TestForStandUp__16CTaskSimpleClimbFP4CPedR7CVectorf
+- TestForVault__16CTaskSimpleClimbFP4CPedR7CVectorf
+- __ct__15CTaskSimpleFallF11AnimationId12AssocGroupIdUi
+- __ct__15CTaskSimpleJumpFb
+- __ct__15CTaskSimpleLandF11AnimationId
+- __ct__16CTaskComplexJumpFi
+- __ct__16CTaskSimpleClimbFP7CEntityRC7CVectorfUcScb
+- __ct__16CTaskSimpleGetUpFv
+- __ct__16CTaskSimpleInAirFbbb
+- __ct__18CTaskSimpleJetPackFPC7CVectorfiP7CEntity
+- __ct__22CTaskComplexStuckInAirFv
+- __ct__23CTaskComplexFallToDeathFiRC7CVectorbb
+- __ct__24CTaskComplexFallAndGetUpF11AnimationId12AssocGroupIdi
+- __ct__24CTaskComplexFallAndGetUpFii
+- __ct__24CTaskComplexInAirAndLandFbb
+- __ct__30CTaskComplexGetUpAndStandStillFv
+- __dt__15CTaskSimpleFallFv
+- __dt__15CTaskSimpleJumpFv
+- __dt__15CTaskSimpleLandFv
+- __dt__16CTaskComplexJumpFv
+- __dt__16CTaskSimpleClimbFv
+- __dt__16CTaskSimpleGetUpFv
+- __dt__16CTaskSimpleInAirFv
+- __dt__18CTaskSimpleJetPackFv
+- __dt__22CTaskComplexStuckInAirFv
+- __dt__23CTaskComplexFallToDeathFv
+- __dt__24CTaskComplexFallAndGetUpFv
+- __dt__24CTaskComplexInAirAndLandFv
+- __dt__30CTaskComplexGetUpAndStandStillFv
+constants:
+  ControlSubTask__23CTaskComplexFallToDeathFP4CPed+0x10c: 0x00663868
+  CreateColModel__16CTaskSimpleClimbFv+0x38: 0x00663548
+  CreateColModel__16CTaskSimpleClimbFv+0x40: 0x006634C8
+  CreateColModel__16CTaskSimpleClimbFv+0xa4: 0x00663550
+  CreateColModel__16CTaskSimpleClimbFv+0x104: 0x00663554
+  CreateColModel__16CTaskSimpleClimbFv+0x138: 0x00663270
+  CreateColModel__16CTaskSimpleClimbFv+0x16c: 0x00663558
+  CreateColModel__16CTaskSimpleClimbFv+0x1a0: 0x0066355C
+  CreateColModel__16CTaskSimpleClimbFv+0x4a0: 0x00663560
+  CreateColModel__16CTaskSimpleClimbFv+0x4a8: 0x00663564
+  CreateColModel__16CTaskSimpleClimbFv+0x4d8: 0x00663568
+  CreateColModel__16CTaskSimpleClimbFv+0x4e0: 0x006635E8
+  CreateColModel__16CTaskSimpleClimbFv+0x4e8: 0x00663570
+  CreateColModel__16CTaskSimpleClimbFv+0x5dc: 0x006634B8
+  CreateColModel__16CTaskSimpleClimbFv+0x668: 0x00663578
+  CreateColModel__16CTaskSimpleClimbFv+0x6c4: 0x0066357C
+  CreateColModel__16CTaskSimpleClimbFv+0x6e4: 0x00663584
+  CreateColModel__16CTaskSimpleClimbFv+0x740: 0x00663588
+  CreateColModel__16CTaskSimpleClimbFv+0x8b0: 0x00663A98
+  CreateColModel__16CTaskSimpleClimbFv+0x998: 0x006635E4
+  CreateColModel__16CTaskSimpleClimbFv+0xc70: 0x00663528
+  DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0x34: 0x00668260
+  DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0x98: 0x00668268
+  DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0xdc: 0x0066C654
+  DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0xe8: 0x00663804
+  DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0xec: 0x00857C70
+  DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0x11c: 0x00626370
+  DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0x15c: 0x00626380
+  GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x230: 0x006635E0
+  GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x34c: 0x00663AA0
+  Launch__15CTaskSimpleJumpFP4CPed+0x58: 0x006635B8
+  Launch__15CTaskSimpleJumpFP4CPed+0x5c: 0x006635BC
+  MAX_PLAYER_DOWNTIME: 0x006681D8
+  ProcessFall__15CTaskSimpleFallFP4CPed+0x17c: 0x006635EC
+  ProcessPed__15CTaskSimpleLandFP4CPed+0x5c: 0x00626308
+  RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x14c: 0x00668254
+  RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x180: 0x00626350
+  RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x19c: 0x00668258
+  RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x210: 0x0066825C
+  RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x338: 0x00626360
+  StartAnim__16CTaskSimpleClimbFP4CPed+0x24: 0x00651A20
+  StartLaunchAnim__15CTaskSimpleJumpFP4CPed+0x194: 0x006635D0
+  aTempPedColPts: 0x00857570
+shared:
+  ApplyRollAndPitch__18CTaskSimpleJetPackFP4CPed+0x50: 0x006632C0
+  ControlSubTask__24CTaskComplexInAirAndLandFP4CPed+0x8c: 0x00663320
+  CreateColModel__16CTaskSimpleClimbFv+0x48: 0x00663500
+  CreateColModel__16CTaskSimpleClimbFv+0x70: 0x0066354C
+  CreateColModel__16CTaskSimpleClimbFv+0x1d4: 0x00663508
+  CreateColModel__16CTaskSimpleClimbFv+0x53c: 0x00663360
+  CreateColModel__16CTaskSimpleClimbFv+0x548: 0x006634A4
+  CreateColModel__16CTaskSimpleClimbFv+0x574: 0x00663318
+  CreateColModel__16CTaskSimpleClimbFv+0x5a8: 0x00663574
+  CreateColModel__16CTaskSimpleClimbFv+0x638: 0x00663764
+  CreateColModel__16CTaskSimpleClimbFv+0x6a0: 0x00663304
+  CreateColModel__16CTaskSimpleClimbFv+0x6d4: 0x0066352C
+  CreateColModel__16CTaskSimpleClimbFv+0x6dc: 0x00663580
+  CreateColModel__16CTaskSimpleClimbFv+0x738: 0x006633F0
+  CreateColModel__16CTaskSimpleClimbFv+0x770: 0x00663798
+  CreateColModel__16CTaskSimpleClimbFv+0x870: 0x00663590
+  CreateColModel__16CTaskSimpleClimbFv+0xc60: 0x00663308
+  GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x288: 0x006637E0
+  GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x2b0: 0x00663A88
+  GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x2f4: 0x00663A58
+  Launch__15CTaskSimpleJumpFP4CPed+0x84: 0x0066353C
+  Launch__15CTaskSimpleJumpFP4CPed+0x3ec: 0x006635C8
+  Launch__15CTaskSimpleJumpFP4CPed+0x3f8: 0x006635CC
+  TestForClimb__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcb+0x188: 0x006635B0
+copies:
+  CreateColModel__16CTaskSimpleClimbFv:
+    CreateColModel__16CTaskSimpleClimbFv+0x4e0: 0x0066356C
+    CreateColModel__16CTaskSimpleClimbFv+0x770: 0x0066358C
+    CreateColModel__16CTaskSimpleClimbFv+0x8b0: 0x00663598
+    CreateColModel__16CTaskSimpleClimbFv+0x998: 0x0066359C
+    CreateColModel__16CTaskSimpleClimbFv:0x8a0: 0x00663594
+    CreateColModel__16CTaskSimpleClimbFv:0xc58: 0x006635A0
+    CreateColModel__16CTaskSimpleClimbFv:0xc74: 0x006635A4
+  GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf:
+    CreateColModel__16CTaskSimpleClimbFv+0x998: 0x00663A74
+    GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x230: 0x00663A9C
+  Launch__15CTaskSimpleJumpFP4CPed:
+    CreateColModel__16CTaskSimpleClimbFv+0x638: 0x006635B4
+    CreateColModel__16CTaskSimpleClimbFv+0x770: 0x006635C4
+borrows:
+  CreateColModel__16CTaskSimpleClimbFv:
+    CreateColModel__16CTaskSimpleClimbFv+0x638: 0x006634FC
+  ProcessPed__18CTaskSimpleJetPackFP4CPed:
+    CreateColModel__16CTaskSimpleClimbFv+0x638: 0x00663988
+  RenderJetPack__18CTaskSimpleJetPackFP4CPed:
+    GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x2b0: 0x006636EC

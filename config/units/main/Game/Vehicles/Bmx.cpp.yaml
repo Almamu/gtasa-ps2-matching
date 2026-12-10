@@ -1,0 +1,11 @@
+src: src/Game/Vehicles/Bmx.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- BlowUpCar__4CBmxFP7CEntityUc
+- BurstTyre__4CBmxFUcb
+- FindWheelWidth__4CBmxFb
+- LaunchBunnyHopCB__4CBmxFP21CAnimBlendAssociationPv
+- ProcessControl__4CBmxFv
+- SetUpWheelColModel__4CBmxFP9CColModel
+- __ct__4CBmxFiUc
+- __dt__4CBmxFv

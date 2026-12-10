@@ -1,0 +1,6 @@
+src: src/Game/Effects/fxUtils.cpp
+matched:
+- ReadLine__FiPci
+- SetUp__11FxPrtMult_cFfffffff
+- __ct__11FxPrtMult_cFfffffff
+- __ct__11FxPrtMult_cFv

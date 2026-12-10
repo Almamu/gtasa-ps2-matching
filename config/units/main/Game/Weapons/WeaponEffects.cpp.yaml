@@ -1,0 +1,20 @@
+src: src/Game/Weapons/WeaponEffects.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ClearCrossHairImmediately__14CWeaponEffectsFi
+- ClearCrossHair__14CWeaponEffectsFi
+- ClearCrossHairs__14CWeaponEffectsFv
+- Init__14CWeaponEffectsFv
+- IsLockedOn__14CWeaponEffectsFi
+- MarkTarget__14CWeaponEffectsFi7CVectorUcUcUcUcfUc
+- __ct__14CWeaponEffectsFv
+- __dt__14CWeaponEffectsFv
+- nullsub_479__Fv
+constants:
+  Init__14CWeaponEffectsFv+0x6c: 0x005F7A18
+  Init__14CWeaponEffectsFv+0x80: 0x005F7A28
+  Init__14CWeaponEffectsFv+0x84: 0x005F7A38
+  Init__14CWeaponEffectsFv+0x98: 0x00664CE0
+  Init__14CWeaponEffectsFv+0xa0: 0x00664CE8
+  Init__14CWeaponEffectsFv+0xa4: 0x005F7A48
+  Init__14CWeaponEffectsFv+0xa8: 0x005F7A58

@@ -1,0 +1,12 @@
+src: src/Game/Control/onsctime.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddClock__14COnscreenTimerFUiPcb
+- AddCounter__14COnscreenTimerFUiUsPcUs
+- ClearClock__14COnscreenTimerFUi
+- ClearCounter__14COnscreenTimerFUi
+- Init__14COnscreenTimerFv
+- Process__14COnscreenTimerFv
+- Process__19COnscreenTimerEntryFv
+- SetClockBeepCountdownSecs__14COnscreenTimerFUiUi
+- SetCounterFlashWhenFirstDisplayed__14COnscreenTimerFUiUc

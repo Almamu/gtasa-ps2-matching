@@ -1,0 +1,3 @@
+src: src/Game/Renderer/color.cpp
+matched:
+- __ct__5CRGBAFUcUcUcUc

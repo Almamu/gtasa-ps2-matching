@@ -1,0 +1,12 @@
+src: src/Game/Pipes/PC_PlantsMgr.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddEntry__17CPlantColEntEntryFP7CEntity
+- MoveColEntToList__9CPlantMgrFPP17CPlantColEntEntryPP17CPlantColEntEntryP17CPlantColEntEntry
+- MoveLocTriToList__9CPlantMgrFPP12CPlantLocTriPP12CPlantLocTriP12CPlantLocTri
+- ReleaseEntry__17CPlantColEntEntryFv
+- Release__12CPlantLocTriFv
+- SetPlantFriendlyFlagInAtomicMI__9CPlantMgrFP16CAtomicModelInfo
+- _ColEntityCache_Add__9CPlantMgrFP7CEntityUc
+- _ColEntityCache_FindInCache__9CPlantMgrFP7CEntity
+- _UpdateLocTris__9CPlantMgrFRC7CVectori

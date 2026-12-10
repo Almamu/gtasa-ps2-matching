@@ -1,0 +1,13 @@
+src: src/Game/Weapons/Explosion.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ClearAllExplosions__10CExplosionFv
+- Initialise__10CExplosionFv
+- RemoveAllExplosionsInArea__10CExplosionF7CVectorf
+- Shutdown__10CExplosionFv
+- TestForExplosionInArea__10CExplosionFiffffff
+- Update__10CExplosionFv
+constants:
+  Update__10CExplosionFv+0x180: 0x0064B890
+  Update__10CExplosionFv+0x61c: 0x005F79B0
+  gaExplosion: 0x006864E0

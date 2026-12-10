@@ -1,0 +1,7 @@
+src: src/Game/Core/EntryInfoList.cpp
+matched:
+- Delete__40CPool_LT_14CEntryInfoNode_CM_14CEntryInfoNode_GT_FP14CEntryInfoNode
+- Flush__14CEntryInfoListFv
+- New__40CPool_LT_14CEntryInfoNode_CM_14CEntryInfoNode_GT_Fv
+- __dl__14CEntryInfoNodeFPv
+- __nw__14CEntryInfoNodeFUi

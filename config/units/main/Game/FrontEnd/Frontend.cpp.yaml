@@ -1,0 +1,455 @@
+src: src/Game/FrontEnd/Frontend.cpp
+flags: -O4 -pragma 'cpp_extensions on'
+matched:
+- AdditionalOptionInput__12CMenuManagerFPUcPUc
+- CalculateMapLimits__12CMenuManagerFPfPfPfPf
+- CheckControllerDisconnected__12CMenuManagerFUc
+- CheckFrontEndLeftInput__12CMenuManagerFv
+- CheckFrontEndRightInput__12CMenuManagerFv
+- CheckMemoryCardAtStartUp__12CMenuManagerFv
+- CheckMissionPackValidMenu__12CMenuManagerFv
+- CheckSliderMovement__12CMenuManagerFSc
+- CountGalleryPhotos__12CMenuManagerFv
+- DisplayHelperTextPS2__12CMenuManagerFUcUc
+- DisplayLoadResultMessage__12CMenuManagerFUc
+- DisplaySlider__12CMenuManagerFffffffi
+- DoSettingsBeforeStartingAGame__12CMenuManagerFv
+- DrawBackground__12CMenuManagerFv
+- DrawFrontEnd__12CMenuManagerFv
+- DrawStandardMenus__12CMenuManagerFUc
+- DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc
+- FindFreeGalleryPhotoSlot__12CMenuManagerFv
+- GetNumberOfMenuOptions__12CMenuManagerFv
+- HasLanguageChanged__12CMenuManagerFv
+- InitialiseChangedLanguageSettings__12CMenuManagerFv
+- Initialise__12CMenuManagerFv
+- JumpToGenericMessageScreen__12CMenuManagerFScPCcPCc
+- LoadAllTextures__12CMenuManagerFv
+- MessageScreen__12CMenuManagerFPCcbb
+- PollMemoryCardSlotInfo__12CMenuManagerFUi
+- PrintBrief__12CMenuManagerFv
+- PrintController__12CMenuManagerFv
+- PrintGalleryPicture__12CMenuManagerFv
+- PrintGallery__12CMenuManagerFv
+- PrintMap__12CMenuManagerFv
+- PrintRadioStationList__12CMenuManagerFv
+- PrintStats__12CMenuManagerFv
+- ProcessFileActions__12CMenuManagerFv
+- ProcessMemoryCardStatus__12CMenuManagerFv
+- ProcessOnOffMenuOptions__12CMenuManagerFv
+- ProcessStreaming__12CMenuManagerFUc
+- ProcessUserInput__12CMenuManagerFUcUcUcUcSc
+- Process__12CMenuManagerFv
+- SaveSettings__12CMenuManagerFv
+- ScrollRadioStations__12CMenuManagerFSc
+- SetFrontEndRenderStates__12CMenuManagerFv
+- SetScreenPosition__12CMenuManagerFii
+- SkipEmptyGallerySlots__12CMenuManagerFSc
+- SmallMessageScreen__12CMenuManagerFPCcbb
+- StretchX__12CMenuManagerFf
+- StretchY__12CMenuManagerFf
+- SwapTexturesRound__12CMenuManagerFUc
+- SwitchMenuOnAndOff__12CMenuManagerFv
+- SwitchToNewScreen__12CMenuManagerFSc
+- UnloadTextures__12CMenuManagerFv
+- UserInput__12CMenuManagerFv
+constants:
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x3a0: 0x00665A28
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x3f4: 0x0066B910
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x11bc: 0x00665A30
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x11e8: 0x00665A38
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x11f0: 0x00665A40
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x11f8: 0x00665A48
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1200: 0x00665A50
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1214: 0x00665A58
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x122c: 0x00665A60
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x123c: 0x00665A68
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1250: 0x00665A70
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1264: 0x00665A78
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1280: 0x00665A80
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1294: 0x00665A88
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x12b0: 0x00665A90
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x12c4: 0x00665A98
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x12e0: 0x00665AA0
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x12f4: 0x00665AA8
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x138c: 0x00665AB0
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x139c: 0x00665AB8
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x13b0: 0x00665AC0
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x13c4: 0x00665AC8
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x13e0: 0x00665AD0
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x13f4: 0x00665AD8
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1410: 0x00665AE0
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1424: 0x00665AE8
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1440: 0x00665AF0
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x1454: 0x00665AF8
+  CheckControllerDisconnected__12CMenuManagerFUc+0xf8: 0x00665F90
+  CheckControllerDisconnected__12CMenuManagerFUc+0x118: 0x00665F98
+  CheckMemoryCardAtStartUp__12CMenuManagerFv+0x28: 0x00665F20
+  CheckMemoryCardAtStartUp__12CMenuManagerFv+0xec: 0x00665F28
+  CheckMemoryCardAtStartUp__12CMenuManagerFv+0x174: 0x00665F30
+  CheckMemoryCardAtStartUp__12CMenuManagerFv+0x17c: 0x00665F38
+  CheckMemoryCardAtStartUp__12CMenuManagerFv+0x1d4: 0x00665F18
+  CheckMemoryCardAtStartUp__12CMenuManagerFv+0x248: 0x00665F40
+  CheckMemoryCardAtStartUp__12CMenuManagerFv+0x258: 0x00665F48
+  CheckMemoryCardAtStartUp__12CMenuManagerFv+0x25c: 0x00665F50
+  CheckMissionPackValidMenu__12CMenuManagerFv+0x20: 0x00665F58
+  CheckMissionPackValidMenu__12CMenuManagerFv+0x44: 0x005FA1B8
+  CheckMissionPackValidMenu__12CMenuManagerFv+0xe4: 0x00665F60
+  CheckMissionPackValidMenu__12CMenuManagerFv+0xec: 0x00665F68
+  CheckMissionPackValidMenu__12CMenuManagerFv+0x188: 0x00665F70
+  CheckMissionPackValidMenu__12CMenuManagerFv+0x1f0: 0x005FA1C8
+  CheckMissionPackValidMenu__12CMenuManagerFv+0x2c8: 0x00665F78
+  CheckMissionPackValidMenu__12CMenuManagerFv+0x320: 0x00665F80
+  CheckSliderMovement__12CMenuManagerFSc+0x70: 0x00663C8C
+  ControllerCheckTime: 0x00665F88
+  CountGalleryPhotos__12CMenuManagerFv+0x50: 0x005FA1E0
+  CountGalleryPhotos__12CMenuManagerFv+0x74: 0x006660B0
+  CountGalleryPhotos__12CMenuManagerFv+0x78: 0x005FA1F8
+  CountGalleryPhotos__12CMenuManagerFv+0xd4: 0x006660B8
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0xbc: 0x00665FA0
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0xe8: 0x00665FA8
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x140: 0x00665FB0
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x174: 0x00665FB8
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x1fc: 0x00665FC0
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x244: 0x00665FC8
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x2bc: 0x00665FD0
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x304: 0x00665FD8
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x34c: 0x00665FE0
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x3a8: 0x00665FE8
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x3dc: 0x00665FF0
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x434: 0x00665FF8
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x468: 0x00666000
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x494: 0x00666008
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x4e4: 0x00666010
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x518: 0x00666018
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x534: 0x00666020
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x57c: 0x00666028
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x5bc: 0x00666030
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x608: 0x00666038
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x630: 0x00666040
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x66c: 0x0064CF00
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x6a4: 0x00666048
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x6f0: 0x00666050
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x760: 0x00666058
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x79c: 0x00666060
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x820: 0x00666068
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x898: 0x00666070
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x8cc: 0x00666078
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x928: 0x00666080
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x9e8: 0x00666088
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0xa54: 0x00666090
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0xa98: 0x00666098
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0xb88: 0x006660A0
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0xbb8: 0x006660A8
+  DisplayLoadResultMessage__12CMenuManagerFUc+0x5c: 0x00665EF8
+  DisplayLoadResultMessage__12CMenuManagerFUc+0x74: 0x00665F00
+  DisplayLoadResultMessage__12CMenuManagerFUc+0xa4: 0x00665F08
+  DisplayLoadResultMessage__12CMenuManagerFUc+0xbc: 0x00665F10
+  DrawBackground__12CMenuManagerFv+0x1fc: 0x0064CD50
+  DrawFrontEnd__12CMenuManagerFv+0xa8: 0x0064CD20
+  DrawStandardMenus__12CMenuManagerFUc+0x1d4: 0x00663D9C
+  DrawStandardMenus__12CMenuManagerFUc+0x2e0: 0x00663D94
+  DrawStandardMenus__12CMenuManagerFUc+0x2ec: 0x00663B84
+  DrawStandardMenus__12CMenuManagerFUc+0x3bc: 0x00665788
+  DrawStandardMenus__12CMenuManagerFUc+0x3d0: 0x00665790
+  DrawStandardMenus__12CMenuManagerFUc+0x558: 0x00663D98
+  DrawStandardMenus__12CMenuManagerFUc+0x854: 0x00665798
+  DrawStandardMenus__12CMenuManagerFUc+0x89c: 0x0066579C
+  DrawStandardMenus__12CMenuManagerFUc+0x8e4: 0x006657A0
+  DrawStandardMenus__12CMenuManagerFUc+0x908: 0x005FA028
+  DrawStandardMenus__12CMenuManagerFUc+0xb40: 0x006657A8
+  DrawStandardMenus__12CMenuManagerFUc+0xb54: 0x006657B0
+  DrawStandardMenus__12CMenuManagerFUc+0xb68: 0x006657B8
+  DrawStandardMenus__12CMenuManagerFUc+0xb8c: 0x006657C0
+  DrawStandardMenus__12CMenuManagerFUc+0xba0: 0x006657C8
+  DrawStandardMenus__12CMenuManagerFUc+0xbc4: 0x006657D0
+  DrawStandardMenus__12CMenuManagerFUc+0xbd8: 0x006657D8
+  DrawStandardMenus__12CMenuManagerFUc+0xc14: 0x006657E0
+  DrawStandardMenus__12CMenuManagerFUc+0xc28: 0x006657E8
+  DrawStandardMenus__12CMenuManagerFUc+0xc4c: 0x006657F0
+  DrawStandardMenus__12CMenuManagerFUc+0xc60: 0x006657F8
+  DrawStandardMenus__12CMenuManagerFUc+0xc84: 0x00665800
+  DrawStandardMenus__12CMenuManagerFUc+0xc98: 0x00665808
+  DrawStandardMenus__12CMenuManagerFUc+0xcbc: 0x00665810
+  DrawStandardMenus__12CMenuManagerFUc+0xcd0: 0x00665818
+  DrawStandardMenus__12CMenuManagerFUc+0xd28: 0x00665820
+  DrawStandardMenus__12CMenuManagerFUc+0xd3c: 0x00665828
+  DrawStandardMenus__12CMenuManagerFUc+0xd50: 0x00665830
+  DrawStandardMenus__12CMenuManagerFUc+0xd64: 0x00665838
+  DrawStandardMenus__12CMenuManagerFUc+0xd78: 0x00665840
+  DrawStandardMenus__12CMenuManagerFUc+0xdb8: 0x00665848
+  DrawStandardMenus__12CMenuManagerFUc+0xdcc: 0x00665850
+  DrawStandardMenus__12CMenuManagerFUc+0xde0: 0x00665858
+  DrawStandardMenus__12CMenuManagerFUc+0xe04: 0x00665860
+  DrawStandardMenus__12CMenuManagerFUc+0xe18: 0x00665868
+  DrawStandardMenus__12CMenuManagerFUc+0xe3c: 0x00665870
+  DrawStandardMenus__12CMenuManagerFUc+0xe50: 0x00665878
+  DrawStandardMenus__12CMenuManagerFUc+0xe74: 0x00665880
+  DrawStandardMenus__12CMenuManagerFUc+0xe88: 0x00665888
+  DrawStandardMenus__12CMenuManagerFUc+0xeac: 0x00665890
+  DrawStandardMenus__12CMenuManagerFUc+0xec0: 0x00665898
+  DrawStandardMenus__12CMenuManagerFUc+0xee4: 0x006658A0
+  DrawStandardMenus__12CMenuManagerFUc+0xef8: 0x006658A8
+  DrawStandardMenus__12CMenuManagerFUc+0xf1c: 0x006658B0
+  DrawStandardMenus__12CMenuManagerFUc+0xf30: 0x006658B8
+  DrawStandardMenus__12CMenuManagerFUc+0x1064: 0x006633E4
+  DrawStandardMenus__12CMenuManagerFUc+0x1740: 0x006658C0
+  DrawStandardMenus__12CMenuManagerFUc+0x175c: 0x006658C8
+  DrawStandardMenus__12CMenuManagerFUc+0x1778: 0x006658D0
+  DrawStandardMenus__12CMenuManagerFUc+0x1794: 0x006658D8
+  DrawStandardMenus__12CMenuManagerFUc+0x17c0: 0x006658E0
+  FindFreeGalleryPhotoSlot__12CMenuManagerFv+0x48: 0x005FA210
+  FindFreeGalleryPhotoSlot__12CMenuManagerFv+0x6c: 0x006660C0
+  FindFreeGalleryPhotoSlot__12CMenuManagerFv+0x70: 0x005FA228
+  FindFreeGalleryPhotoSlot__12CMenuManagerFv+0xcc: 0x006660C8
+  GetNumberOfMenuOptions__12CMenuManagerFv+0x2c: 0x00665C60
+  GetNumberOfMenuOptions__12CMenuManagerFv+0x38: 0x0066B934
+  Initialise__12CMenuManagerFv+0x180: 0x00665784
+  LoadAllTextures__12CMenuManagerFv+0x50: 0x005F9EE8
+  LoadAllTextures__12CMenuManagerFv+0x6c: 0x005F9EF8
+  LoadAllTextures__12CMenuManagerFv+0x7c: 0x005F9F10
+  LoadAllTextures__12CMenuManagerFv+0x114: 0x005F9F28
+  LoadAllTextures__12CMenuManagerFv+0x130: 0x005F9F38
+  LoadAllTextures__12CMenuManagerFv+0x140: 0x005F9F50
+  PollMemoryCardSlotInfo__12CMenuManagerFUi+0x1c: 0x0066B944
+  PollMemoryCardSlotInfo__12CMenuManagerFUi+0x34: 0x0066B940
+  PollMemoryCardSlotInfo__12CMenuManagerFUi+0x44: 0x0066B948
+  PrintBrief__12CMenuManagerFv+0x1a0: 0x0066B90C
+  PrintBrief__12CMenuManagerFv+0x1b4: 0x006659E8
+  PrintController__12CMenuManagerFv+0x1dc: 0x0066B954
+  PrintController__12CMenuManagerFv+0x1f4: 0x0066B950
+  PrintController__12CMenuManagerFv+0x210: 0x0066B94C
+  PrintController__12CMenuManagerFv+0x26c: 0x00665C90
+  PrintController__12CMenuManagerFv+0x278: 0x00665C98
+  PrintController__12CMenuManagerFv+0x284: 0x00665CA0
+  PrintController__12CMenuManagerFv+0x290: 0x00665CA8
+  PrintController__12CMenuManagerFv+0x29c: 0x00665CB0
+  PrintController__12CMenuManagerFv+0x2a8: 0x00665CB8
+  PrintController__12CMenuManagerFv+0x2b4: 0x00665CC0
+  PrintController__12CMenuManagerFv+0x2c0: 0x00665CC8
+  PrintController__12CMenuManagerFv+0x2cc: 0x00665CD0
+  PrintController__12CMenuManagerFv+0x2d8: 0x00665CD8
+  PrintController__12CMenuManagerFv+0x2e4: 0x00665CE0
+  PrintController__12CMenuManagerFv+0x2f0: 0x00665CE8
+  PrintController__12CMenuManagerFv+0x2fc: 0x00665CF0
+  PrintController__12CMenuManagerFv+0x308: 0x00665CF8
+  PrintController__12CMenuManagerFv+0x314: 0x00665D00
+  PrintController__12CMenuManagerFv+0x320: 0x00665D08
+  PrintController__12CMenuManagerFv+0x32c: 0x00665D10
+  PrintController__12CMenuManagerFv+0x338: 0x00665D18
+  PrintController__12CMenuManagerFv+0x344: 0x00665D20
+  PrintController__12CMenuManagerFv+0x350: 0x00665D28
+  PrintController__12CMenuManagerFv+0x35c: 0x00665D30
+  PrintController__12CMenuManagerFv+0x368: 0x00665D38
+  PrintController__12CMenuManagerFv+0x374: 0x00665D40
+  PrintController__12CMenuManagerFv+0x380: 0x00665D48
+  PrintController__12CMenuManagerFv+0x38c: 0x00665D50
+  PrintController__12CMenuManagerFv+0x398: 0x00665D58
+  PrintController__12CMenuManagerFv+0x3a4: 0x00665D60
+  PrintController__12CMenuManagerFv+0x3b0: 0x00665D68
+  PrintController__12CMenuManagerFv+0x3bc: 0x00665D70
+  PrintController__12CMenuManagerFv+0x3c8: 0x00665D78
+  PrintController__12CMenuManagerFv+0x3d4: 0x00665D80
+  PrintController__12CMenuManagerFv+0x3e0: 0x00665D88
+  PrintController__12CMenuManagerFv+0x3ec: 0x00665D90
+  PrintController__12CMenuManagerFv+0x3f8: 0x00665D98
+  PrintController__12CMenuManagerFv+0x404: 0x00665DA0
+  PrintController__12CMenuManagerFv+0x410: 0x00665DA8
+  PrintController__12CMenuManagerFv+0x41c: 0x00665DB0
+  PrintController__12CMenuManagerFv+0x428: 0x00665DB8
+  PrintController__12CMenuManagerFv+0x434: 0x00665DC0
+  PrintController__12CMenuManagerFv+0x440: 0x00665DC8
+  PrintController__12CMenuManagerFv+0x44c: 0x00665DD0
+  PrintController__12CMenuManagerFv+0x458: 0x00665DD8
+  PrintController__12CMenuManagerFv+0x464: 0x00665DE0
+  PrintController__12CMenuManagerFv+0x470: 0x00665DE8
+  PrintController__12CMenuManagerFv+0x47c: 0x00665DF0
+  PrintController__12CMenuManagerFv+0x488: 0x00665DF8
+  PrintController__12CMenuManagerFv+0x494: 0x00665E00
+  PrintController__12CMenuManagerFv+0x4a0: 0x00665E08
+  PrintController__12CMenuManagerFv+0x4f4: 0x00665E10
+  PrintController__12CMenuManagerFv+0x500: 0x00665E18
+  PrintController__12CMenuManagerFv+0x50c: 0x00665E20
+  PrintController__12CMenuManagerFv+0x518: 0x00665E28
+  PrintController__12CMenuManagerFv+0x524: 0x00665E30
+  PrintController__12CMenuManagerFv+0x530: 0x00665E38
+  PrintController__12CMenuManagerFv+0x53c: 0x00665E40
+  PrintController__12CMenuManagerFv+0x548: 0x00665E48
+  PrintController__12CMenuManagerFv+0x554: 0x00665E50
+  PrintController__12CMenuManagerFv+0x560: 0x00665E58
+  PrintController__12CMenuManagerFv+0x56c: 0x00665E60
+  PrintController__12CMenuManagerFv+0x578: 0x00665E68
+  PrintController__12CMenuManagerFv+0x584: 0x00665E70
+  PrintController__12CMenuManagerFv+0x590: 0x00665E78
+  PrintController__12CMenuManagerFv+0x59c: 0x00665E80
+  PrintController__12CMenuManagerFv+0x5a8: 0x00665E88
+  PrintController__12CMenuManagerFv+0x5b4: 0x00665E90
+  PrintController__12CMenuManagerFv+0x5c0: 0x00665E98
+  PrintController__12CMenuManagerFv+0x5cc: 0x00665EA0
+  PrintController__12CMenuManagerFv+0x5d8: 0x00665EA8
+  PrintController__12CMenuManagerFv+0x5e4: 0x00665EB0
+  PrintController__12CMenuManagerFv+0x5f0: 0x00665EB8
+  PrintController__12CMenuManagerFv+0x5fc: 0x00665EC0
+  PrintController__12CMenuManagerFv+0x608: 0x00665EC8
+  PrintController__12CMenuManagerFv+0x614: 0x00665ED0
+  PrintController__12CMenuManagerFv+0x620: 0x00665ED8
+  PrintController__12CMenuManagerFv+0x62c: 0x00665EE0
+  PrintController__12CMenuManagerFv+0x638: 0x00665EE8
+  PrintController__12CMenuManagerFv+0x644: 0x00665EF0
+  PrintGalleryPicture__12CMenuManagerFv+0xe4: 0x006659C0
+  PrintGalleryPicture__12CMenuManagerFv+0x110: 0x006659C8
+  PrintGalleryPicture__12CMenuManagerFv+0x4d0: 0x00663D90
+  PrintGalleryPicture__12CMenuManagerFv+0x538: 0x006659D0
+  PrintGallery__12CMenuManagerFv+0x34: 0x0066B8F0
+  PrintGallery__12CMenuManagerFv+0x10c: 0x00665920
+  PrintGallery__12CMenuManagerFv+0x230: 0x00665928
+  PrintGallery__12CMenuManagerFv+0x280: 0x00665930
+  PrintGallery__12CMenuManagerFv+0x2ac: 0x0066B900
+  PrintGallery__12CMenuManagerFv+0x358: 0x00665938
+  PrintGallery__12CMenuManagerFv+0x3e4: 0x00665940
+  PrintGallery__12CMenuManagerFv+0x48c: 0x0066B8F4
+  PrintGallery__12CMenuManagerFv+0x490: 0x0066B8F8
+  PrintGallery__12CMenuManagerFv+0x498: 0x0066B8FC
+  PrintGallery__12CMenuManagerFv+0x56c: 0x00665918
+  PrintGallery__12CMenuManagerFv+0x590: 0x00665948
+  PrintGallery__12CMenuManagerFv+0x8b8: 0x00665950
+  PrintGallery__12CMenuManagerFv+0x8c0: 0x00665958
+  PrintGallery__12CMenuManagerFv+0x910: 0x00665960
+  PrintGallery__12CMenuManagerFv+0x92c: 0x005FA068
+  PrintGallery__12CMenuManagerFv+0xa14: 0x00665968
+  PrintGallery__12CMenuManagerFv+0xa1c: 0x00665970
+  PrintGallery__12CMenuManagerFv+0xa70: 0x00665978
+  PrintGallery__12CMenuManagerFv+0xac8: 0x00665980
+  PrintGallery__12CMenuManagerFv+0xf2c: 0x00665988
+  PrintGallery__12CMenuManagerFv+0xf5c: 0x005FA078
+  PrintGallery__12CMenuManagerFv+0x1278: 0x00665990
+  PrintGallery__12CMenuManagerFv+0x1280: 0x00665998
+  PrintGallery__12CMenuManagerFv+0x16c8: 0x006659A0
+  PrintGallery__12CMenuManagerFv+0x16d0: 0x006659A8
+  PrintGallery__12CMenuManagerFv+0x1af0: 0x006659B0
+  PrintGallery__12CMenuManagerFv+0x1af8: 0x006659B8
+  PrintMap__12CMenuManagerFv+0x2a8: 0x0066B904
+  PrintMap__12CMenuManagerFv+0x2ac: 0x0066B908
+  PrintMap__12CMenuManagerFv+0x344: 0x006659D8
+  PrintMap__12CMenuManagerFv+0xdb8: 0x006659E0
+  PrintMap__12CMenuManagerFv+0xe44: 0x00663CC8
+  PrintStats__12CMenuManagerFv+0x34: 0x006658EC
+  PrintStats__12CMenuManagerFv+0x44: 0x006658E8
+  PrintStats__12CMenuManagerFv+0x9c: 0x0066B8EC
+  PrintStats__12CMenuManagerFv+0x68c: 0x006658F0
+  ProcessFileActions__12CMenuManagerFv+0x2c: 0x0064CD70
+  ProcessFileActions__12CMenuManagerFv+0x264: 0x0066B914
+  ProcessFileActions__12CMenuManagerFv+0x27c: 0x005FA0A0
+  ProcessFileActions__12CMenuManagerFv+0x29c: 0x00665B00
+  ProcessFileActions__12CMenuManagerFv+0x2a0: 0x005FA0B8
+  ProcessFileActions__12CMenuManagerFv+0x38c: 0x00665B08
+  ProcessFileActions__12CMenuManagerFv+0x394: 0x00665B10
+  ProcessFileActions__12CMenuManagerFv+0x3e0: 0x0066B918
+  ProcessFileActions__12CMenuManagerFv+0x440: 0x005FA0D0
+  ProcessFileActions__12CMenuManagerFv+0x468: 0x00665B18
+  ProcessFileActions__12CMenuManagerFv+0x47c: 0x005FA0F0
+  ProcessFileActions__12CMenuManagerFv+0x49c: 0x00665B20
+  ProcessFileActions__12CMenuManagerFv+0x4a0: 0x005FA108
+  ProcessFileActions__12CMenuManagerFv+0x4c4: 0x00665B28
+  ProcessFileActions__12CMenuManagerFv+0x558: 0x00665B30
+  ProcessFileActions__12CMenuManagerFv+0x560: 0x005FA118
+  ProcessFileActions__12CMenuManagerFv+0x610: 0x00665B38
+  ProcessFileActions__12CMenuManagerFv+0x618: 0x00665B40
+  ProcessFileActions__12CMenuManagerFv+0x640: 0x00665B48
+  ProcessFileActions__12CMenuManagerFv+0x648: 0x00665B50
+  ProcessFileActions__12CMenuManagerFv+0x658: 0x00665B58
+  ProcessFileActions__12CMenuManagerFv+0x660: 0x00665B60
+  ProcessFileActions__12CMenuManagerFv+0x680: 0x0066B91C
+  ProcessFileActions__12CMenuManagerFv+0x6b4: 0x005FA130
+  ProcessFileActions__12CMenuManagerFv+0x6fc: 0x00665B68
+  ProcessFileActions__12CMenuManagerFv+0x714: 0x005FA148
+  ProcessFileActions__12CMenuManagerFv+0x7b4: 0x00665B70
+  ProcessFileActions__12CMenuManagerFv+0x7bc: 0x00665B78
+  ProcessFileActions__12CMenuManagerFv+0x7e0: 0x00665B80
+  ProcessFileActions__12CMenuManagerFv+0x7e8: 0x00665B88
+  ProcessFileActions__12CMenuManagerFv+0x808: 0x0066B920
+  ProcessFileActions__12CMenuManagerFv+0x928: 0x005FA160
+  ProcessFileActions__12CMenuManagerFv+0x974: 0x00665B90
+  ProcessFileActions__12CMenuManagerFv+0x980: 0x005FA188
+  ProcessFileActions__12CMenuManagerFv+0x984: 0x005FA178
+  ProcessFileActions__12CMenuManagerFv+0x9b8: 0x005FA198
+  ProcessFileActions__12CMenuManagerFv+0x9e0: 0x00665B98
+  ProcessFileActions__12CMenuManagerFv+0xafc: 0x00665BA0
+  ProcessFileActions__12CMenuManagerFv+0xb04: 0x00665BA8
+  ProcessFileActions__12CMenuManagerFv+0xb38: 0x00665BB0
+  ProcessFileActions__12CMenuManagerFv+0xb40: 0x00665BB8
+  ProcessFileActions__12CMenuManagerFv+0xb50: 0x00665BC0
+  ProcessFileActions__12CMenuManagerFv+0xb58: 0x00665BC8
+  ProcessFileActions__12CMenuManagerFv+0xb8c: 0x0066B924
+  ProcessFileActions__12CMenuManagerFv+0xc0c: 0x00665BD0
+  ProcessFileActions__12CMenuManagerFv+0xc14: 0x00665BD8
+  ProcessFileActions__12CMenuManagerFv+0xc24: 0x00665BE0
+  ProcessFileActions__12CMenuManagerFv+0xc2c: 0x00665BE8
+  ProcessFileActions__12CMenuManagerFv+0xc3c: 0x0066B928
+  ProcessFileActions__12CMenuManagerFv+0xcbc: 0x00665BF0
+  ProcessFileActions__12CMenuManagerFv+0xcc4: 0x00665BF8
+  ProcessFileActions__12CMenuManagerFv+0xcd0: 0x0066B92C
+  ProcessFileActions__12CMenuManagerFv+0xd00: 0x005FA1A8
+  ProcessFileActions__12CMenuManagerFv+0xdc0: 0x00665C00
+  ProcessFileActions__12CMenuManagerFv+0xdc8: 0x00665C08
+  ProcessFileActions__12CMenuManagerFv+0xe20: 0x00665C10
+  ProcessFileActions__12CMenuManagerFv+0xe28: 0x00665C18
+  ProcessFileActions__12CMenuManagerFv+0xe7c: 0x00665C20
+  ProcessFileActions__12CMenuManagerFv+0xe84: 0x00665C28
+  ProcessFileActions__12CMenuManagerFv+0xea4: 0x00665C30
+  ProcessFileActions__12CMenuManagerFv+0xeb4: 0x00665C38
+  ProcessFileActions__12CMenuManagerFv+0xebc: 0x00665C40
+  ProcessFileActions__12CMenuManagerFv+0xecc: 0x0066B930
+  ProcessFileActions__12CMenuManagerFv+0xf04: 0x00665C48
+  ProcessFileActions__12CMenuManagerFv+0xf38: 0x00665C50
+  ProcessFileActions__12CMenuManagerFv+0xf40: 0x00665C58
+  ProcessMemoryCardStatus__12CMenuManagerFv+0x1e8: 0x00665C88
+  ProcessUserInput__12CMenuManagerFUcUcUcUcSc+0x588: 0x005FA088
+  ProcessUserInput__12CMenuManagerFUcUcUcUcSc+0x700: 0x006659F0
+  ProcessUserInput__12CMenuManagerFUcUcUcUcSc+0x734: 0x006659F8
+  ProcessUserInput__12CMenuManagerFUcUcUcUcSc+0x7a8: 0x00665A00
+  ProcessUserInput__12CMenuManagerFUcUcUcUcSc+0x8d0: 0x00665A08
+  ProcessUserInput__12CMenuManagerFUcUcUcUcSc+0x920: 0x00665A10
+  SkipEmptyGallerySlots__12CMenuManagerFSc+0x38: 0x005FA040
+  SkipEmptyGallerySlots__12CMenuManagerFSc+0x58: 0x006658F8
+  SkipEmptyGallerySlots__12CMenuManagerFSc+0x64: 0x00665900
+  SkipEmptyGallerySlots__12CMenuManagerFSc+0x74: 0x005FA058
+  SkipEmptyGallerySlots__12CMenuManagerFSc+0xd0: 0x00665908
+  SkipEmptyGallerySlots__12CMenuManagerFSc+0x160: 0x00665910
+  SmallMessageScreen__12CMenuManagerFPCcbb+0x1dc: 0x00665C68
+  SmallMessageScreen__12CMenuManagerFPCcbb+0x1f0: 0x00665C70
+  SmallMessageScreen__12CMenuManagerFPCcbb+0x204: 0x00665C78
+  SmallMessageScreen__12CMenuManagerFPCcbb+0x220: 0x00665C80
+  SwapTexturesRound__12CMenuManagerFUc+0x1c: 0x0066B8E8
+  SwapTexturesRound__12CMenuManagerFUc+0x30: 0x005F9F88
+  SwapTexturesRound__12CMenuManagerFUc+0x88: 0x005F9F98
+  SwapTexturesRound__12CMenuManagerFUc+0xa4: 0x005F9FA8
+  SwapTexturesRound__12CMenuManagerFUc+0xb4: 0x005F9FC0
+  SwapTexturesRound__12CMenuManagerFUc+0x138: 0x005F9FD8
+  SwapTexturesRound__12CMenuManagerFUc+0x18c: 0x005F9FE8
+  SwapTexturesRound__12CMenuManagerFUc+0x1a8: 0x005F9FF8
+  SwapTexturesRound__12CMenuManagerFUc+0x1b8: 0x005FA010
+  SwitchMenuOnAndOff__12CMenuManagerFv+0x33c: 0x00663C4C
+  SwitchMenuOnAndOff__12CMenuManagerFv+0x3bc: 0x00665A18
+  SwitchMenuOnAndOff__12CMenuManagerFv+0x474: 0x00665A20
+  UnloadTextures__12CMenuManagerFv+0x28: 0x005F9F68
+  UnloadTextures__12CMenuManagerFv+0x64: 0x005F9F78
+  UserInput__12CMenuManagerFv+0x35c: 0x0064CED0
+  UserInput__12CMenuManagerFv+0x46c: 0x0064CEA0
+  UserInput__12CMenuManagerFv+0x5d0: 0x0064CE70
+  UserInput__12CMenuManagerFv+0x674: 0x0064CE40
+  UserInput__12CMenuManagerFv+0xcf0: 0x0066B938
+  UserInput__12CMenuManagerFv+0xd88: 0x0066B93C
+  bPad1Disconnected: 0x0066B958
+  bPad2Disconnected: 0x0066B95C
+shared:
+  AdditionalOptionInput__12CMenuManagerFPUcPUc+0x7ec: 0x00663360
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x34: 0x00663978
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x3c: 0x006634A4
+  DrawStandardMenus__12CMenuManagerFUc+0x1e0: 0x00663B04
+  DrawStandardMenus__12CMenuManagerFUc+0x564: 0x0066352C
+  DrawStandardMenus__12CMenuManagerFUc+0x5b4: 0x00663B8C
+  DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc+0xc0: 0x0066331C
+  PrintController__12CMenuManagerFv+0x8c: 0x00663A70
+  PrintGallery__12CMenuManagerFv+0x3fc: 0x00663580
+  PrintMap__12CMenuManagerFv+0xe38: 0x00663848

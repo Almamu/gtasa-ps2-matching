@@ -1,0 +1,27 @@
+src: src/Game/Control/carai.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddAmbulanceOccupants__6CCarAIFP8CVehicle
+- AddFiretruckOccupants__6CCarAIFP8CVehicle
+- AddPoliceCarOccupants__6CCarAIFP8CVehicleb
+- CarHasReasonToStop__6CCarAIFP8CVehicle
+- FindPoliceBikeMissionForWantedLevel__6CCarAIFv
+- FindPoliceBoatMissionForWantedLevel__6CCarAIFv
+- FindPoliceCarMissionForWantedLevel__6CCarAIFv
+- FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle
+- GetCarToGoToCoorsAccurate__6CCarAIFP8CVehicleP7CVectorib
+- GetCarToGoToCoorsRacing__6CCarAIFP8CVehicleP7CVectorib
+- GetCarToGoToCoorsStraightLine__6CCarAIFP8CVehicleP7CVectorib
+- GetCarToGoToCoors__6CCarAIFP8CVehicleP7CVectorib
+- GetCarToParkAtCoors__6CCarAIFP8CVehicleP7CVector
+- MakeWayForCarWithSiren__6CCarAIFP8CVehicle
+- MellowOutChaseSpeedBoat__6CCarAIFP8CVehicle
+- MellowOutChaseSpeed__6CCarAIFP8CVehicle
+- PlayCarHorn__8CVehicleFv
+- TellCarToFollowOtherCar__6CCarAIFP8CVehicleP8CVehiclef
+- TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
+constants:
+  FindPoliceBoatMissionForWantedLevel__6CCarAIFv+0x1c: 0x0064C140
+  FindPoliceCarMissionForWantedLevel__6CCarAIFv+0x1c: 0x0064C120
+  FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle+0x24: 0x0064C160
+  MellowOutChaseSpeedBoat__6CCarAIFP8CVehicle+0x24: 0x0064C180

@@ -1,0 +1,16 @@
+src: src/Game/Vehicles/MonsterTruck.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- BurstTyre__13CMonsterTruckFUcb
+- ExtendSuspension__13CMonsterTruckFv
+- PreRender__13CMonsterTruckFv
+- ProcessControlCollisionCheck__13CMonsterTruckFb
+- ProcessControl__13CMonsterTruckFv
+- ProcessEntityCollision__13CMonsterTruckFP7CEntityP9CColPoint
+- ResetSuspension__13CMonsterTruckFv
+- SetUpWheelColModel__13CMonsterTruckFP9CColModel
+- SetupSuspensionLines__13CMonsterTruckFv
+- __ct__13CMonsterTruckFiUc
+- __dt__13CMonsterTruckFv
+constants:
+  ProcessControl__13CMonsterTruckFv+0x10: 0x00667DC0

@@ -1,0 +1,7 @@
+src: src/Game/Core/Crime.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- FindImmediateDetectionRange__6CCrimeF10eCrimeType
+- ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed
+constants:
+  ReportCrime__6CCrimeF10eCrimeTypeP7CEntityP4CPed+0xf4: 0x006656B8

@@ -1,0 +1,14 @@
+src: src/Game/Task/Task.cpp
+matched:
+- Delete__20CPool_LT_5CTask_CM_A128_c_GT_FP5CTask
+- IsGoToTask__5CTaskFPC5CTask
+- IsTaskPtr__5CTaskFPv
+- New__20CPool_LT_5CTask_CM_A128_c_GT_Fv
+- SetSubTask__12CTaskComplexFP5CTask
+- __ct__11CTaskSimpleFv
+- __ct__12CTaskComplexFv
+- __dl__5CTaskFPv
+- __dt__11CTaskSimpleFv
+- __dt__12CTaskComplexFv
+- __dt__5CTaskFv
+- __nw__5CTaskFUi

@@ -1,0 +1,6 @@
+src: src/Game/RwStuff/ClumpLoad.cpp
+matched:
+- RpClumpGtaCancelStream__Fv
+constants:
+  gFrameList: 0x0066C1D8
+  gGeomList: 0x0066C1E0

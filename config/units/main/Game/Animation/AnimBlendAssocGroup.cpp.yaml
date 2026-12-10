@@ -1,0 +1,13 @@
+src: src/Game/Animation/AnimBlendAssocGroup.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CopyAnimation__20CAnimBlendAssocGroupFPCc
+- CopyAnimation__20CAnimBlendAssocGroupFUi
+- CreateAssociations__20CAnimBlendAssocGroupFPCc
+- CreateAssociations__20CAnimBlendAssocGroupFPCcP7RpClumpPPCci
+- CreateAssociations__20CAnimBlendAssocGroupFPCcPCcPCci
+- DestroyAssociations__20CAnimBlendAssocGroupFv
+- GetAnimation__20CAnimBlendAssocGroupFPCc
+- GetAnimation__20CAnimBlendAssocGroupFUi
+- __ct__20CAnimBlendAssocGroupFv
+- __dt__20CAnimBlendAssocGroupFv

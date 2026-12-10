@@ -1,0 +1,20 @@
+src: src/Game/Core/Game.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CanSeeOutSideFromCurrArea__5CGameFv
+- CanSeeWaterFromCurrArea__5CGameFv
+- DrasticTidyUpMemory__5CGameFb
+- InitialiseOnceBeforeRW__5CGameFv
+- MoveAtomicMemoryCB__FP8RpAtomicPv
+- MoveAtomicMemory__FP8RpAtomicb
+- MoveColModelMemory__FR9CColModelb
+- MoveGeometryInstanceMemory__FP10RpGeometryb
+- MoveTextureMemoryCB__FP9RwTexturePv
+- RelocateDmaChain__FPUii
+- TidyUpMemory__5CGameFbb
+- TidyUpModelInfo__FP14CBaseModelInfob
+constants:
+  DrasticTidyUpMemory__5CGameFb+0x1c: 0x0066B974
+  RelocateDmaChain__FPUii+0x8: 0x0064CF50
+  TidyUpMemory__5CGameFbb+0x7c: 0x00666220
+  gNumMemMoved: 0x0066B970

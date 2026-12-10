@@ -1,0 +1,13 @@
+src: src/Game/Core/accident.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ComputeNoOfFreeAccidents__16CAccidentManagerCFv
+- GetAccidentManager__Fv
+- GetNearestFreeAccidentExceptThisOne__16CAccidentManagerFRC7CVectorP9CAccidentb
+- GetNearestFreeAccident__16CAccidentManagerFRC7CVectorb
+- ReportAccident__16CAccidentManagerFP4CPed
+- __ct__16CAccidentManagerFv
+- __ct__9CAccidentFv
+- __dt__9CAccidentFv
+constants:
+  GetAccidentManager__Fv+0x8: 0x0066C16C

@@ -1,0 +1,8 @@
+src: src/Game/Core/PowerOff.cpp
+matched:
+- PreparePowerOff__Fv
+constants:
+  PowerOffHandler__FPv: 0x00584C70
+  PowerOffThreadStack: 0x0088C870
+  PowerOffThread__FPv: 0x00584C00
+  PowerOffThread__FPv+0x18: 0x00668D78

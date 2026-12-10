@@ -1,5 +1,5 @@
 # Reports progress to https://decompilati.onl on every push to main, through its API. Progress only needs the configs
-# (config/units.yaml, the per-symbol configs), not the game: matched symbols are verified by the build.
+# (config/units/, the per-symbol configs), not the game: matched symbols are verified by the build.
 # Needs the project's API key as the DECOMPILATIONL_API_KEY repository secret.
 name: progress
 

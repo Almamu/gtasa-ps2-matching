@@ -1,0 +1,18 @@
+src: src/Game/Collision/ColAccel.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- __ct__13CColAccelItemFv
+- __ct__16CColDefAccelItemFv
+- __ct__6IplDefFv
+- addColDef__9CColAccelF6ColDef
+- addIPLEntity__9CColAccelFPP7CEntityii
+- cacheIPLSection__9CColAccelFPP7CEntityi
+- cacheLoadCol__9CColAccelFv
+- endCache__9CColAccelFv
+- getColDef__9CColAccelFR6ColDef
+- getIplDef__9CColAccelFi
+- isCacheLoading__9CColAccelFv
+- setIplDef__9CColAccelFi6IplDef
+- startCache__9CColAccelFv
+constants:
+  startCache__9CColAccelFv+0x78: 0x00668D8C

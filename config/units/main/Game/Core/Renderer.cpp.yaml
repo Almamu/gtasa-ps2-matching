@@ -1,0 +1,48 @@
+src: src/Game/Core/Renderer.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddEntityToRenderList__9CRendererFP7CEntityf
+- AddToLodRenderList__9CRendererFP7CEntityf
+- GetModelType__19CLodAtomicModelInfoFv
+- GetObjectsInFrustum__9CRendererFPP7CEntityfP11RwMatrixTag
+- GetTimeInfo__14CBaseModelInfoFv
+- ProcessLodRenderLists__9CRendererFv
+- RemoveLighting__15CCutsceneObjectFb
+- RemoveLighting__4CPedFb
+- RemoveLighting__7CEntityFb
+- RemoveLighting__7CObjectFb
+- RemoveLighting__8CVehicleFb
+- RemoveVehiclePedLights__9CRendererFP9CPhysicalb
+- RenderFadingInEntities__9CRendererFv
+- RenderFadingInUnderwaterEntities__9CRendererFv
+- RenderFirstPersonVehicle__9CRendererFv
+- RenderOneNonRoad__9CRendererFP7CEntity
+- RenderOneRoad__9CRendererFP7CEntity
+- RenderRoads__9CRendererFv
+- RequestObjectsInDirection__9CRendererFRC7CVectorfi
+- RequestObjectsInFrustum__9CRendererFP11RwMatrixTagi
+- ResetLodRenderLists__9CRendererFv
+- ScanBigBuildingList__9CRendererFii
+- ScanPtrList_RequestModels__9CRendererFR8CPtrList
+- ScanSectorList_ListModelsVisible__9CRendererFii
+- ScanSectorList_ListModels__9CRendererFii
+- ScanSectorList_RequestModels__9CRendererFii
+- ScanSectorList__9CRendererFii
+- ScanWorld__9CRendererFv
+- SetupLighting__15CCutsceneObjectFv
+- SetupLighting__4CPedFv
+- SetupLighting__7CEntityFv
+- SetupLighting__7CObjectFv
+- SetupLighting__8CVehicleFv
+- SetupVehiclePedLights__9CRendererFP9CPhysical
+- ShouldModelBeStreamed__9CRendererFP7CEntityRC7CVectorf
+constants:
+  RequestObjectsInDirection__9CRendererFRC7CVectorfi+0x4: 0x005FAD60
+  RequestObjectsInDirection__9CRendererFRC7CVectorfi+0xc: 0x005FAD70
+  ScanWorld__9CRendererFv+0x10: 0x0066BAD4
+  ScanWorld__9CRendererFv+0x20: 0x0066BAD8
+  ScanWorld__9CRendererFv+0x150: 0x00705F98
+  ScanWorld__9CRendererFv+0x1d0: 0x00705FA8
+  gStreamingFlags: 0x0066BAC8
+  gbCameraStill: 0x0066BAC4
+  gpEntityList: 0x0066BADC

@@ -1,0 +1,9 @@
+src: src/Game/Collision/ColSphere.cpp
+matched:
+- IntersectEdge__10CColSphereCFRC7CVectorRC7CVectorR7CVectorR7CVector
+- IntersectPoint__10CColSphereCFRC7CVector
+- IntersectRay__10CColSphereCFRC7CVectorRC7CVectorR7CVectorR7CVector
+- IntersectSphere__10CColSphereCFRC10CColSphere
+- Set__10CColSphereFfRC7CVectorUcUcUc
+- Set__7CSphereFfRC7CVector
+- Set__8CColDiskFfRC7CVectorRC7CVectorfUcUcUc

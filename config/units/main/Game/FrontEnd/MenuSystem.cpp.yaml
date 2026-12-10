@@ -1,0 +1,25 @@
+src: src/Game/FrontEnd/MenuSystem.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ActivateItems__11CMenuSystemFUcUcUcUcUcUcUcUcUcUcUcUcUc
+- ActivateOneItem__11CMenuSystemFUcUcUc
+- CheckForAccept__11CMenuSystemFUc
+- CheckForSelected__11CMenuSystemFUc
+- CreateNewMenu__11CMenuSystemFUcPcfffUcUcUcUc
+- DisplayGridMenu__11CMenuSystemFUcUc
+- Display__11CMenuSystemFUcUc
+- FillGridWithCarColours__11CMenuSystemFUc
+- GetCarColourFromGrid__11CMenuSystemFUcUc
+- HighlightOneItem__11CMenuSystemFUcUcUc
+- Initialise__11CMenuSystemFv
+- InputGridMenu__11CMenuSystemFUc
+- InputStandardMenu__11CMenuSystemFUc
+- Input__11CMenuSystemFUc
+- InsertMenu__11CMenuSystemFUcUcPcPcPcPcPcPcPcPcPcPcPcPcPc
+- InsertOneMenuItemWithNumber__11CMenuSystemFUcUcUcPcii
+- Process__11CMenuSystemFSc
+- SetActiveMenuItem__11CMenuSystemFUcSc
+- SetColumnOrientation__11CMenuSystemFUcUcUc
+- SetColumnWidth__11CMenuSystemFUcUcUs
+- SwitchOffMenu__11CMenuSystemFUc
+- __ct__5CRGBAFv

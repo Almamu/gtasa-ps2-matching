@@ -1,0 +1,9 @@
+src: src/Game/Audio/AEPedWeaponAudioEntity.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddAudioEvent__23CAEPedWeaponAudioEntityFi
+- Initialise__23CAEPedWeaponAudioEntityFP7CEntity
+- Service__23CAEPedWeaponAudioEntityFv
+- Terminate__23CAEPedWeaponAudioEntityFv
+constants:
+  AddAudioEvent__23CAEPedWeaponAudioEntityFi+0x48: 0x00655A20

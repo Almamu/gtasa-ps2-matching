@@ -1,0 +1,9 @@
+src: src/Game/Audio/AEFireAudioEntity.cpp
+matched:
+- AddAudioEvent__18CAEFireAudioEntityFiR7CVector
+- Initialise__18CAEFireAudioEntityFP10FxSystem_c
+- PlayFireSounds__18CAEFireAudioEntityFiR7CVector
+- PlayWaterSounds__18CAEFireAudioEntityFiR7CVector
+- Terminate__18CAEFireAudioEntityFv
+- UpdateParameters__18CAEFireAudioEntityFP8CAESounds
+- VirtualChannelSoundAllocated__18CAEFireAudioEntityFsP8CAESound

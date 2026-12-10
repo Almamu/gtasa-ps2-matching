@@ -1,0 +1,123 @@
+src: src/Game/Renderer/streaming.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddEntity__10CStreamingFP7CEntity
+- AddImageToList__10CStreamingFPCcb
+- AddLodsToRequestList__10CStreamingFRC7CVectorUi
+- AddModelsToRequestList__10CStreamingFRC7CVectorUi
+- AddToList__14CStreamingInfoFP14CStreamingInfo
+- AddToLoadedVehiclesList__10CStreamingFi
+- AreAnimsUsedByRequestedModels__10CStreamingFi
+- ClearFlagForAll__10CStreamingFUi
+- ClearFlag__14CStreamingInfoFi
+- DeleteAllRwObjects__10CStreamingFv
+- DeleteLeastUsedEntityRwObject__10CStreamingFbUi
+- DeleteRwObjectsAfterDeath__10CStreamingFRC7CVector
+- DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
+- DeleteRwObjectsBehindCamera__10CStreamingFi
+- DeleteRwObjectsInSectorList__10CStreamingFR8CPtrListii
+- DeleteRwObjectsNotInFrustumInSectorList__10CStreamingFR8CPtrListi
+- DisableCopBikes__10CStreamingFb
+- EmptyStreamingFunction0__Fv
+- FindMIPedSlotForInterior__10CStreamingFi
+- FlushChannels__10CStreamingFv
+- FlushRequestList__10CStreamingFv
+- ForceLayerToRead__10CStreamingFi
+- GetCdImageOffset__10CStreamingFi
+- GetCdPosnAndSize__14CStreamingInfoFRUiRUi
+- GetDefaultAmbulanceModel__10CStreamingFv
+- GetDefaultCabDriverModel__10CStreamingFv
+- GetDefaultCopCarModel__10CStreamingFUi
+- GetDefaultCopModel__10CStreamingFv
+- GetDefaultFireEngineModel__10CStreamingFv
+- GetDefaultFiremanModel__10CStreamingFv
+- GetDefaultMedicModel__10CStreamingFv
+- HasSpecialCharLoaded__10CStreamingFi
+- HasVehicleUpgradeLoaded__10CStreamingFi
+- IHaveUsedStreamingMemory__10CStreamingFv
+- ImGonnaUseStreamingMemory__10CStreamingFv
+- InList__14CStreamingInfoFv
+- InitImageList__10CStreamingFv
+- Init__14CStreamingInfoFv
+- Insert__16CLink_LT_P7CEntity_GT_FP16CLink_LT_P7CEntity_GT_
+- Insert__20CLinkList_LT_P7CEntity_GT_FRCP7CEntity
+- InstanceLoadedModelsInSectorList__10CStreamingFR8CPtrList
+- InstanceLoadedModels__10CStreamingFRC7CVector
+- IsCarModelNeededInCurrentZone__10CStreamingFi
+- IsFlagSet__14CStreamingInfoFi
+- IsInitialised__10CStreamingFv
+- IsObjectInCdImage__10CStreamingFi
+- IsVeryBusy__10CStreamingFv
+- LoadAllRequestedModels__10CStreamingFb
+- LoadInitialPeds__10CStreamingFv
+- LoadInitialWeapons__10CStreamingFv
+- LoadRequestedModels__10CStreamingFv
+- LoadSceneCollision__10CStreamingFRC7CVector
+- LoadScene__10CStreamingFRC7CVector
+- LoadZoneVehicle__10CStreamingFRC7CVector
+- MakeSpaceFor__10CStreamingFi
+- PossiblyStreamCarOutAfterCreation__10CStreamingFi
+- ProcessEntitiesInSectorList__10CStreamingFR8CPtrListUi
+- ProcessEntitiesInSectorList__10CStreamingFR8CPtrListfffffffUi
+- PurgeRequestList__10CStreamingFv
+- ReclassifyLoadedCars__10CStreamingFv
+- RemoveAllUnusedModels__10CStreamingFv
+- RemoveBigBuildings__10CStreamingFv
+- RemoveCarModel__10CStreamingFi
+- RemoveCurrentZonesModels__10CStreamingFv
+- RemoveDodgyPedsFromRandomSlots__10CStreamingFv
+- RemoveEntity__10CStreamingFP16CLink_LT_P7CEntity_GT_
+- RemoveInappropriatePedModels__10CStreamingFv
+- RemoveLeastUsedTxds__10CStreamingFi
+- RemoveLoadedVehicle__10CStreamingFv
+- RemoveLoadedZoneModel__10CStreamingFv
+- RemoveModel__10CStreamingFi
+- RemoveUnusedModelsInLoadedList__10CStreamingFv
+- Remove__16CLink_LT_P7CEntity_GT_Fv
+- Remove__20CLinkList_LT_P7CEntity_GT_FP16CLink_LT_P7CEntity_GT_
+- RenderEntity__10CStreamingFP16CLink_LT_P7CEntity_GT_
+- RequestBigBuildings__10CStreamingFRC7CVector
+- RequestFile__10CStreamingFiiiii
+- RequestModel__10CStreamingFii
+- RequestSpecialChar__10CStreamingFiPCci
+- RequestSpecialModel__10CStreamingFiPCci
+- RequestVehicleUpgrade__10CStreamingFii
+- SetCdPosnAndSize__14CStreamingInfoFUiUi
+- SetLoadVehiclesInLoadScene__10CStreamingFb
+- SetModelIsDeletable__10CStreamingFi
+- SetModelTxdIsDeletable__10CStreamingFi
+- StartRenderEntities__10CStreamingFv
+- StreamAmbulanceAndMedic__10CStreamingFb
+- StreamCopModels__10CStreamingFi
+- StreamFireEngineAndFireman__10CStreamingFb
+- StreamOneNewCar__10CStreamingFv
+- StreamPedsForInterior__10CStreamingFi
+- StreamPedsIntoRandomSlots__10CStreamingFPi
+- StreamVehiclesAndPeds__10CStreamingFv
+- StreamZoneModels_Gangs__10CStreamingFRC7CVector
+- WeAreTryingToPhaseVehicleOut__10CStreamingFi
+constants:
+  GetDefaultCabDriverModel__10CStreamingFv+0x18: 0x0066BF88
+  InitImageList__10CStreamingFv+0x4: 0x005FF190
+  InitImageList__10CStreamingFv+0x98: 0x005FF1A0
+  LoadAllRequestedModels__10CStreamingFb+0x20: 0x0066BF80
+  LoadRequestedModels__10CStreamingFv+0x14: 0x0066BF7C
+  RequestSpecialModel__10CStreamingFiPCci+0x36c: 0x00666F38
+  StreamOneNewCar__10CStreamingFv+0x170: 0x0066BF98
+  StreamVehiclesAndPeds__10CStreamingFv+0xca0: 0x0066BFA0
+  bLoadVehiclesWhenLoadingScene: 0x00666F10
+  gAmbulanceList: 0x005FF200
+  gCabDriverList: 0x005FF240
+  gCopCarList: 0x005FF1C0
+  gCopList: 0x005FF1E0
+  gDisableCopsOnBikes: 0x0066BF6C
+  gFireEngineList: 0x005FF220
+  gFiremanList: 0x005FF230
+  gForcedLayer: 0x0066BF78
+  gGenerateCopsOnBikes: 0x0066BF68
+  gGta3ImageIndex: 0x0066BF60
+  gGtaIntImageIndex: 0x0066BF64
+  gMedicList: 0x005FF210
+  gTimeBeforeChangeVehicles: 0x0066BF70
+  gbForceLayerRead: 0x0066BF74
+  pCurrentRenderLink: 0x0066BF84

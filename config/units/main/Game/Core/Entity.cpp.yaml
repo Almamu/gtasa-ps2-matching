@@ -1,0 +1,41 @@
+src: src/Game/Core/Entity.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Add__7CEntityFRC5CRect
+- Add__7CEntityFv
+- AttachToRwObject__7CEntityFP8RwObjectb
+- BuildWindSockMatrix__7CEntityFv
+- CreateEffects__7CEntityFv
+- DeleteRwObject__7CEntityFv
+- DestroyEffects__7CEntityFv
+- DetachFromRwObject__7CEntityFv
+- DoesNotCollideWithFlyers__7CEntityFv
+- FindTriggerPointCoors__7CEntityFi
+- GetBoundCentre__7CEntityCFv
+- GetColModel__7CEntityFv
+- GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
+- GetIsOnScreen__7CEntityFv
+- GetRandom2dEffect__7CEntityFiUc
+- HasPreRenderEffects__7CEntityFv
+- IsEntityPointerValid__FP7CEntity
+- IsVisible__7CEntityFv
+- LivesInThisNonOverlapSector__7CEntityFii
+- MaterialUpdateUVAnimCB__FP10RpMaterialPv
+- ModifyMatrixForCrane__7CEntityFv
+- ModifyMatrixForTreeInWind__7CEntityFv
+- PreRenderForGlassWindow__7CEntityFv
+- Remove__7CEntityFv
+- Render__7CEntityFv
+- SetModelIndexNoCreate__7CEntityFUi
+- SetModelIndex__7CEntityFUi
+- SetupBigBuilding__7CEntityFv
+- UpdateAnim__7CEntityFv
+- UpdateRpHAnim__7CEntityFv
+- UpdateRwFrame__7CEntityFv
+- __ct__7CEntityFv
+- __dt__7CEntityFv
+constants:
+  CreateEffects__7CEntityFv+0x1bc: 0x005F9C80
+  CreateEffects__7CEntityFv+0x1c0: 0x005F9C90
+  CreateEffects__7CEntityFv+0x1e8: 0x005F9CA0
+  IsEntityPointerValid__FP7CEntity+0x28: 0x0064CD00

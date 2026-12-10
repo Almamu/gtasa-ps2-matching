@@ -1,0 +1,6 @@
+src: src/Game/ModelInfo/LodAtomicModelInfo.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AsLodAtomicModelInfoPtr__19CLodAtomicModelInfoFv
+- Init__19CLodAtomicModelInfoFv
+- __dt__19CLodAtomicModelInfoFv

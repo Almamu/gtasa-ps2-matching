@@ -1,0 +1,16 @@
+src: src/Game/Audio/AEAmbienceTrackManager.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CheckForPause__23CAEAmbienceTrackManagerFv
+- GetAmbienceTrackStatus__23CAEAmbienceTrackManagerFv
+- IsAmbienceRadioActive__23CAEAmbienceTrackManagerFv
+- IsAmbienceTrackActive__23CAEAmbienceTrackManagerFv
+- PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
+- Reset__23CAEAmbienceTrackManagerFv
+- Service__23CAEAmbienceTrackManagerFi
+- StartTrackPlayback__23CAEAmbienceTrackManagerFv
+- StopAmbienceTrack__23CAEAmbienceTrackManagerFv
+- StopSpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFv
+constants:
+  GetAmbienceTrackStatus__23CAEAmbienceTrackManagerFv+0xc: 0x00655690
+  Service__23CAEAmbienceTrackManagerFi+0x70: 0x00657B60

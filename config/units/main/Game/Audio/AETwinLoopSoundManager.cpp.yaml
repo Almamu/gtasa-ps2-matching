@@ -1,0 +1,11 @@
+src: src/Game/Audio/AETwinLoopSoundManager.cpp
+matched:
+- DoSoundsSwitchThisFrame__22CAETwinLoopSoundEntityFv
+- Initialise__22CAETwinLoopSoundEntityFsssP14CAEAudioEntityUsUsss
+- PlayTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorffffUs
+- StopSoundAndForget__22CAETwinLoopSoundEntityFv
+- SwapSounds__22CAETwinLoopSoundEntityFv
+- UpdateParameters__22CAETwinLoopSoundEntityFP8CAESounds
+- UpdateTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorff
+- VirtualChannelSoundAllocated__22CAETwinLoopSoundEntityFsP8CAESound
+- __dt__22CAETwinLoopSoundEntityFv

@@ -1,0 +1,11 @@
+src: src/Game/Core/Dummy.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Delete__22CPool_LT_6CDummy_CM_6CDummy_GT_FP6CDummy
+- IsDummyPointerValid_NotInWorld__FP6CDummy
+- IsDummyPointerValid__FP6CDummy
+- New__22CPool_LT_6CDummy_CM_6CDummy_GT_Fv
+- __ct__6CDummyFv
+- __dl__6CDummyFPv
+- __dt__6CDummyFv
+- __nw__6CDummyFUi

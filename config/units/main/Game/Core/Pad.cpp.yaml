@@ -1,0 +1,98 @@
+src: src/Game/Core/Pad.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AimWeaponLeftRight__4CPadFP4CPed
+- AimWeaponUpDown__4CPadFP4CPed
+- CarGunJustDown__4CPadFv
+- CheckForInput__16CControllerStateFv
+- Clear__4CPadFbb
+- CollectPickupJustDown__4CPadFv
+- ConversationNoJustDown__4CPadFv
+- ConversationYesJustDown__4CPadFv
+- CycleCameraModeDownJustDown__4CPadFv
+- CycleCameraModeJustDown__4CPadFv
+- CycleCameraModeUpJustDown__4CPadFv
+- CycleWeaponLeftJustDown__4CPadFv
+- CycleWeaponRightJustDown__4CPadFv
+- DuckJustDown__4CPadFv
+- ExitVehicleJustDown__4CPadFv
+- FixPadsAfterSave__4CPadFv
+- GetAccelerateJustDown__4CPadFv
+- GetAccelerate__4CPadFv
+- GetAnalogueLeftRight__4CPadFv
+- GetAnaloguePadDown__4CPadFv
+- GetAnaloguePadLeftJustUp__4CPadFv
+- GetAnaloguePadLeft__4CPadFv
+- GetAnaloguePadRightJustUp__4CPadFv
+- GetAnaloguePadRight__4CPadFv
+- GetAnaloguePadUp__4CPadFv
+- GetAnalogueUpDown__4CPadFv
+- GetBrake__4CPadFv
+- GetCarGunFired__4CPadFv
+- GetCarGunLeftRight__4CPadFv
+- GetCarGunUpDown__4CPadFv
+- GetDisplayVitalStats__4CPadFP4CPed
+- GetDuck__4CPadFv
+- GetExitVehicle__4CPadFv
+- GetForceCameraBehindPlayer__4CPadFv
+- GetGroupControlBack__4CPadFv
+- GetGroupControlForward__4CPadFv
+- GetHandBrake__4CPadFv
+- GetHorn__4CPadFv
+- GetHydraulicJump__4CPadFv
+- GetJump__4CPadFv
+- GetLookBehindForCar__4CPadFv
+- GetLookBehindForPed__4CPadFv
+- GetLookLeft__4CPadFv
+- GetLookRight__4CPadFv
+- GetMeleeAttack__4CPadFb
+- GetPad__4CPadFi
+- GetPedWalkLeftRight__4CPadFv
+- GetPedWalkUpDown__4CPadFv
+- GetSprint__4CPadFv
+- GetSteeringLeftRight__4CPadFv
+- GetSteeringUpDown__4CPadFv
+- GetTarget__4CPadFv
+- GetWeapon__4CPadFP10CPlayerPed
+- HornJustDown__4CPadFv
+- Initialise__4CPadFv
+- InputHowLongAgo__4CPadFv
+- JumpJustDown__4CPadFv
+- LastStationJustUp__4CPadFv
+- LittleTest__Fv
+- LookAroundLeftRight__4CPadFv
+- LookAroundUpDown__4CPadFv
+- MeleeAttackJustDown__4CPadFb
+- NextStationJustUp__4CPadFv
+- SetDrunkInputDelay__4CPadFi
+- SetInputOccured__4CPadFv
+- ShiftTargetLeftJustDown__4CPadFv
+- ShiftTargetRightJustDown__4CPadFv
+- SniperModeLookLeftRight__4CPadFP4CPed
+- SniperModeLookUpDown__4CPadFP4CPed
+- SniperModeMoveLeftRight__4CPadFP4CPed
+- SniperModeMoveUpDown__4CPadFP4CPed
+- SniperZoomIn__4CPadFv
+- SniperZoomOut__4CPadFv
+- SprintJustDown__4CPadFv
+- StartShake_Distance__4CPadFsUcfff
+- StartShake__4CPadFsUcUi
+- StopPadsShaking__4CPadFv
+- StopShaking__4CPadFs
+- TargetJustDown__4CPadFv
+- UpdatePads__4CPadFv
+- Update__4CPadFs
+- WeaponJustDown__4CPadFP10CPlayerPed
+- __ct__4CPadFv
+- __dt__4CPadFv
+constants:
+  GetAnaloguePadDown__4CPadFv+0x14: 0x0066B9D4
+  GetAnaloguePadLeftJustUp__4CPadFv+0x10: 0x0066B9E0
+  GetAnaloguePadLeft__4CPadFv+0x14: 0x0066B9D8
+  GetAnaloguePadRightJustUp__4CPadFv+0x10: 0x0066B9E4
+  GetAnaloguePadRight__4CPadFv+0x14: 0x0066B9DC
+  GetAnaloguePadUp__4CPadFv+0x14: 0x0066B9D0
+  LittleTest__Fv+0x0: 0x0066B9E8
+  PadActAlign: 0x0066B9C8
+  PadActDirect: 0x0066B9C0
+  Update__4CPadFs+0xec: 0x0064CF70

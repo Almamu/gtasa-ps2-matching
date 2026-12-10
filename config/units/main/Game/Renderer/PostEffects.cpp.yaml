@@ -1,0 +1,26 @@
+src: src/Game/Renderer/PostEffects.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- DrawQuadSetDefaultUVs__12CPostEffectsFv
+- DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
+- FilterFX_RestoreDayNightBalance__12CPostEffectsFv
+- FilterFX_StoreAndSetDayNightBalance__12CPostEffectsFv
+- HeatHazeFXInit__12CPostEffectsFv
+- ImmediateModeRenderStatesReStore__12CPostEffectsFv
+- ImmediateModeRenderStatesSet__12CPostEffectsFv
+- ImmediateModeRenderStatesStore__12CPostEffectsFv
+- InfraredVisionRestoreLightsForHeatObjects__12CPostEffectsFv
+- InfraredVisionSetLightsForDefaultObjects__12CPostEffectsFv
+- InfraredVisionStoreAndSetLightsForHeatObjects__12CPostEffectsFP4CPed
+- IsVisionFXActive__12CPostEffectsFv
+- NightVisionSetLights__12CPostEffectsFv
+- ScriptDarknessFilterSwitch__12CPostEffectsFbi
+- ScriptHeatHazeFXSwitch__12CPostEffectsFb
+- ScriptInfraredVisionSwitch__12CPostEffectsFb
+- ScriptNightVisionSwitch__12CPostEffectsFb
+- ScriptResetForEffects__12CPostEffectsFv
+constants:
+  fDayNightBalanceParamOld: 0x0066C890
+  hpS: 0x0086A750
+  hpX: 0x0086A390
+  hpY: 0x0086A570

@@ -1,0 +1,20 @@
+src: src/Game/Renderer/sprite2d.cpp
+matched:
+- Delete__9CSprite2dFv
+- Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
+- DrawRect__9CSprite2dFRC5CRectRC5CRGBA
+- DrawRect__9CSprite2dFRC5CRectRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
+- Draw__9CSprite2dFRC5CRectRC5CRGBA
+- Draw__9CSprite2dFffffRC5CRGBA
+- Draw__9CSprite2dFffffffffRC5CRGBA
+- InitPerFrame__9CSprite2dFv
+- SetMaskVertices__9CSprite2dFiPff
+- SetRecipNearClip__9CSprite2dFv
+- SetRenderState__9CSprite2dFv
+- SetTexture__9CSprite2dFPc
+- SetTexture__9CSprite2dFPcPc
+- SetVertices__9CSprite2dFRC5CRectRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
+- SetVertices__9CSprite2dFffffffffRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
+- SetVertices__9CSprite2dFiPfPfRC5CRGBA
+- __ct__9CSprite2dFv
+- __dt__9CSprite2dFv

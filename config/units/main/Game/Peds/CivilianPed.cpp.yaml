@@ -1,0 +1,6 @@
+src: src/Game/Peds/CivilianPed.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ProcessControl__12CCivilianPedFv
+- __ct__12CCivilianPedF8ePedTypeUi
+- __dt__12CCivilianPedFv

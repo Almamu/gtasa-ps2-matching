@@ -1,0 +1,24 @@
+src: src/Game/FrontEnd/loadingscreen.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Continue__14CLoadingScreenFv
+- DisplayNextSplash__14CLoadingScreenFv
+- GetClockTime__14CLoadingScreenFb
+- Init__14CLoadingScreenFbb
+- LoadSplashes__14CLoadingScreenFv
+- LoadingScreenThread__FPv
+- LoadingThreadDMAWait__Fii
+- Pause__14CLoadingScreenFv
+- RenderLoadingBar__14CLoadingScreenFv
+- RenderSplash__14CLoadingScreenFv
+- SetLoadingBarMsg__14CLoadingScreenFPCcPCc
+- Shutdown__14CLoadingScreenFb
+- StartFading__14CLoadingScreenFv
+- Update__14CLoadingScreenFv
+constants:
+  LoadSplashes__14CLoadingScreenFv+0x4: 0x0064A560
+  LoadSplashes__14CLoadingScreenFv+0x30: 0x00668DB0
+  LoadSplashes__14CLoadingScreenFv+0x38: 0x0064A570
+  LoadSplashes__14CLoadingScreenFv+0x164: 0x0064A580
+  LoadSplashes__14CLoadingScreenFv+0x184: 0x0064A590
+  LoadSplashes__14CLoadingScreenFv+0x1d4: 0x00668DB8

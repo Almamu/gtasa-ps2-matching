@@ -1,0 +1,21 @@
+src: src/Game/Audio/AEWaterCannonAudioEntity.cpp
+matched:
+- AddAudioEvent__25CAEWaterCannonAudioEntityFiR7CVector
+- ClearSplashInfo__25CAEWaterCannonAudioEntityFv
+- Initialise__25CAEWaterCannonAudioEntityFP12CWaterCannon
+- Service__25CAEWaterCannonAudioEntityFv
+- SetSplashInfo__25CAEWaterCannonAudioEntityF7CVectorf
+- Terminate__25CAEWaterCannonAudioEntityFv
+- UpdateGenericWaterCannonSound__25CAEWaterCannonAudioEntityFUcsssff7CVectorf
+- UpdateParameters__25CAEWaterCannonAudioEntityFP8CAESounds
+- VirtualChannelSoundAllocated__25CAEWaterCannonAudioEntityFsP8CAESound
+constants:
+  AE_WATER_CANNON_SPLASH_FREQUENCY: 0x00668E54
+  AE_WATER_CANNON_SPLASH_ROLL_OFF: 0x00668E58
+  AE_WATER_CANNON_SPLASH_VOLUME: 0x00668E50
+  AE_WATER_CANNON_SQUIRT_1_FREQUENCY: 0x00668E3C
+  AE_WATER_CANNON_SQUIRT_1_ROLL_OFF: 0x00668E40
+  AE_WATER_CANNON_SQUIRT_1_VOLUME: 0x00668E38
+  AE_WATER_CANNON_SQUIRT_2_FREQUENCY: 0x00668E48
+  AE_WATER_CANNON_SQUIRT_2_ROLL_OFF: 0x00668E4C
+  AE_WATER_CANNON_SQUIRT_2_VOLUME: 0x00668E44

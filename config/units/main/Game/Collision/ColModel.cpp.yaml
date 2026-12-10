@@ -1,0 +1,22 @@
+src: src/Game/Collision/ColModel.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AllocateData__9CColModelFiiiiib
+- AllocateData__9CColModelFv
+- CalculateTrianglePlanes__14CCollisionDataFv
+- Copy__14CCollisionDataFRC14CCollisionData
+- Delete__28CPool_LT_9CColModel_CM_9CColModel_GT_FP9CColModel
+- GetLinkPtr__14CCollisionDataFv
+- GetTrianglePoint__14CCollisionDataCFR7CVectori
+- New__28CPool_LT_9CColModel_CM_9CColModel_GT_Fv
+- RemoveCollisionVolumes__14CCollisionDataFv
+- RemoveCollisionVolumes__9CColModelFv
+- RemoveTrianglePlanes__14CCollisionDataFv
+- SetLinkPtr__14CCollisionDataFP24CLink_LT_P14CCollisionData_GT_
+- __as__9CColModelFRC9CColModel
+- __ct__12CBoundingBoxFv
+- __ct__14CCollisionDataFv
+- __ct__9CColModelFv
+- __dl__9CColModelFPv
+- __dt__9CColModelFv
+- __nw__9CColModelFUi

@@ -1,0 +1,25 @@
+src: src/Game/RwStuff/lights.cpp
+matched:
+- ActivateDirectional__Fv
+- AddAnExtraDirectionalLight__FP7RpWorldffffff
+- DeActivateDirectional__Fv
+- LightsDestroy__FP7RpWorld
+- ReSetAmbientAndDirectionalColours__Fv
+- RemoveExtraDirectionalLights__FP7RpWorld
+- RestoreLightsForInfraredVisionHeatObjects__Fv
+- SetAmbientColours__FP10RwRGBAReal
+- SetAmbientColours__Fv
+- SetBrightMarkerColours__Ff
+- SetDirectionalColours__FP10RwRGBAReal
+- SetLightsForInfraredVisionDefaultObjects__Fv
+- SetLightsForNightVision__Fv
+- SetLightsWithTimeOfDayColour__FP7RpWorld
+- StoreAndSetLightsForInfraredVisionHeatObjects__Fv
+- WorldReplaceNormalLightsWithScorched__FP7RpWorldf
+constants:
+  AmbientLightColour: 0x006795C0
+  DirectionalLightColour: 0x006795D0
+  SetLightsForInfraredVisionDefaultObjects__Fv+0x4: 0x005F7720
+  SetLightsForNightVision__Fv+0x4: 0x005F7730
+  originalAmbientColour: 0x00679600
+  originalDirectionalColour: 0x00679610

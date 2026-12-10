@@ -1,0 +1,20 @@
+src: src/Game/Core/Timer.cpp
+matched:
+- EndUserPause__6CTimerFv
+- GetCurrentTimeInCycles__6CTimerFv
+- GetCyclesPerMillisecond__6CTimerFv
+- GetIsSlowMotionActive__6CTimerFv
+- GetPerformanceTime__Fv
+- Initialise__6CTimerFv
+- Resume__6CTimerFv
+- Shutdown__6CTimerFv
+- StartUserPause__6CTimerFv
+- Stop__6CTimerFv
+- Suspend__6CTimerFv
+- UpdateVariables__6CTimerFf
+- Update__6CTimerFv
+constants:
+  gSuspendDepth: 0x0066BB4C
+  gTimerRunning: 0x0066BB50
+  oldTimerValue: 0x0066BB58
+  suspendTimerValue: 0x0066BB60

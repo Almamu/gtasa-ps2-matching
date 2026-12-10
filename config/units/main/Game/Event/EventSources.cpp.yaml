@@ -1,0 +1,4 @@
+src: src/Game/Event/EventSources.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ComputeEventSourceType__12CEventSourceFRC6CEventRC4CPed

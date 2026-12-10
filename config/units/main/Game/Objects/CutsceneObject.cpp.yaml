@@ -1,0 +1,4 @@
+src: src/Game/Objects/CutsceneObject.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- __dt__15CCutsceneObjectFv

@@ -1,0 +1,10 @@
+src: src/Game/RwStuff/TxdLoad.cpp
+matched:
+- RwTexDictionaryGtaStreamRead1__FP8RwStream
+- RwTexDictionaryGtaStreamRead2__FP8RwStreamP15RwTexDictionary
+- RwTexDictionaryGtaStreamRead__FP8RwStream
+- WriteVideoCardCapsFile__Fv
+- destroyTexture__FP9RwTexturePv
+constants:
+  numberTextures: 0x00667C80
+  streamPosition: 0x0066C400

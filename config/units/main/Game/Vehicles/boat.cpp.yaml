@@ -1,0 +1,15 @@
+src: src/Game/Vehicles/boat.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddWakePoint__5CBoatF7CVector
+- BlowUpCar__5CBoatFP7CEntityUc
+- GetBoatAtomicObjectCB__FP8RwObjectPv
+- GetComponentWorldPosition__5CBoatFiR7CVector
+- IsComponentPresent__5CBoatCFi
+- ProcessOpenDoor__5CBoatFP4CPedUiUiUif
+- PruneWakeTrail__5CBoatFv
+- SetModelIndex__5CBoatFUi
+- SetupModelNodes__5CBoatFv
+- Teleport__5CBoatF7CVectorUc
+- __ct__5CBoatFiUc
+- __dt__5CBoatFv

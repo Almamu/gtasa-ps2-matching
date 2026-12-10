@@ -1,0 +1,35 @@
+src: src/Game/Text/messages.cpp
+matched:
+- AddBigMessageQ__9CMessagesFPcUiUs
+- AddBigMessageWithNumber__9CMessagesFPcUiUsiiiiii
+- AddBigMessage__9CMessagesFPcUiUs
+- AddMessageJumpQWithNumber__9CMessagesFPcUiUsiiiiiib
+- AddMessageJumpQWithString__9CMessagesFPcUiUsPcb
+- AddMessageJumpQ__9CMessagesFPcUiUsb
+- AddMessageWithNumber__9CMessagesFPcUiUsiiiiiib
+- AddMessage__9CMessagesFPcUiUsb
+- AddToPreviousBriefArray__9CMessagesFPciiiiiiPc
+- ClearAllMessagesDisplayedByGame__9CMessagesFUc
+- ClearMessages__9CMessagesFUc
+- ClearPreviousBriefArray__9CMessagesFv
+- ClearSmallMessagesOnly__9CMessagesFv
+- ClearThisBigPrintNow__9CMessagesFUi
+- ClearThisBigPrint__9CMessagesFPc
+- ClearThisPrint__9CMessagesFPc
+- Display__9CMessagesFUc
+- GetGxtStringLength__9CMessagesFPc
+- GxtStringCompare__9CMessagesFPcPcUs
+- GxtStringCopy__9CMessagesFPcPcUs
+- Init__9CMessagesFv
+- InsertNumberInString__9CMessagesFPciiiiiiPc
+- InsertPlayerControlKeysInString__9CMessagesFPc
+- InsertStringInString__9CMessagesFPcPc
+- Process__9CMessagesFv
+constants:
+  InsertNumberInString__9CMessagesFPciiiiiiPc+0x60: 0x00664FD8
+  InsertNumberInString__9CMessagesFPciiiiiiPc+0x1e8: 0x0064BE00
+  InsertNumberInString__9CMessagesFPciiiiiiPc+0x20c: 0x00664FDC
+  InsertNumberInString__9CMessagesFPciiiiiiPc+0x224: 0x00664FE0
+  InsertNumberInString__9CMessagesFPciiiiiiPc+0x23c: 0x00664FE4
+  InsertNumberInString__9CMessagesFPciiiiiiPc+0x25c: 0x00664FE8
+  InsertNumberInString__9CMessagesFPciiiiiiPc+0x274: 0x00664FEC

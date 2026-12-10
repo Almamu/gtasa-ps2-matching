@@ -1,0 +1,158 @@
+src: src/Game/Control/cheat.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ActivateCheat__6CCheatFUi
+- AddEvent__16CPedIntelligenceFR6CEventb
+- AdrenalineCheat__6CCheatFv
+- AllCarsAreGreatCheat__6CCheatFv
+- AllCarsAreShitCheat__6CCheatFv
+- ApacheCheat__6CCheatFv
+- BeachPartyCheat__6CCheatFv
+- BlackCarsCheat__6CCheatFv
+- BlowUpCar__8CVehicleFP7CEntityUc
+- BlowUpCarsCheat__6CCheatFv
+- ClearVehiclePopulationCheats__6CCheatFQ26CCheat6eCheat
+- CloudyWeatherCheat__6CCheatFv
+- CountrysideInvasionCheat__6CCheatFv
+- DozerCheat__6CCheatFv
+- DrivebyCheat__6CCheatFv
+- DuskCheat__6CCheatFv
+- ElvisLivesCheat__6CCheatFv
+- EverybodyAttacksPlayerCheat__6CCheatFv
+- ExtraSunnyWeatherCheat__6CCheatFv
+- FastTimeCheat__6CCheatFv
+- FatCheat__6CCheatFv
+- Fix__8CVehicleFv
+- FlyboyCheat__6CCheatFv
+- FoggyWeatherCheat__6CCheatFv
+- FunhouseCheat__6CCheatFv
+- GangLandCheat__6CCheatFv
+- GangsCheat__6CCheatFv
+- GetAreaCode__7CEntityCFv
+- GetBaseVehicleType__8CVehicleCFv
+- GetBoundRadius__12CBoundingBoxCFv
+- GetClosestPedInRange__16CPedIntelligenceCFv
+- GetColModel__10CModelInfoFi
+- GetColModel__14CBaseModelInfoFv
+- GetDamageResponseData__12CEventDamageFv
+- GetFlags__14CStreamingInfoFv
+- GetMatrix__9CPhysicalFv
+- GetModelFlags__10CStreamingFi
+- GetModelIndex__7CEntityCFv
+- GetModelInfo__10CModelInfoFi
+- GetPedIntelligence__4CPedCFv
+- GetPedPool__6CPoolsFv
+- GetPlayerData__4CPedCFv
+- GetPlayerWanted__4CPedCFv
+- GetPosition__10CPlaceableFv
+- GetSize__21CPool_LT_4CPed_CM_7CCopPed_GT_Fv
+- GetSize__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fv
+- GetSlot__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
+- GetSlot__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
+- GetStatus__14CStreamingInfoFv
+- GetTimeInMilliseconds__6CTimerFv
+- GetTimeScale__6CTimerFv
+- GetTranslate__16CSimpleTransformFv
+- GetTranslate__7CMatrixFv
+- GetVehicleClass__17CVehicleModelInfoCFv
+- GetVehiclePool__6CPoolsFv
+- GetWantedLevel__10CPlayerPedFv
+- GetWantedLevel__7CWantedFv
+- GolfcartCheat__6CCheatFv
+- HasModelLoaded__10CStreamingFi
+- HealthCheat__6CCheatFv
+- HearseCheat__6CCheatFv
+- JetpackCheat__6CCheatFv
+- LoveConquersAllCheat__6CCheatFv
+- LovefistCheat__6CCheatFv
+- MayhemCheat__6CCheatFv
+- MidnightCheat__6CCheatFv
+- MoneyArmourHealthCheat__6CCheatFv
+- MonsterTruckCheat__6CCheatFv
+- MuscleCheat__6CCheatFv
+- NinjaCheat__6CCheatFv
+- ParachuteCheat__6CCheatFv
+- PinkCarsCheat__6CCheatFv
+- PredatorCheat__6CCheatFv
+- QuadCheat__6CCheatFv
+- RainyWeatherCheat__6CCheatFv
+- ResetCheats__6CCheatFv
+- RiotCheat__6CCheatFv
+- SandstormCheat__6CCheatFv
+- SetCarDoorLocks__8CVehicleF13eCarLockState
+- SetDamageCalculated__18CPedDamageResponseFv
+- SetHeading__16CSimpleTransformFf
+- SetOrientation__10CPlaceableFfff
+- SetPosition__10CPlaceableFRC7CVector
+- SetPosition__10CPlaceableFfff
+- SetResponseTaskType__22CEventEditableResponseFi
+- SetStatus__7CEntityFi
+- SetTimeScale__6CTimerFf
+- SetTowLink__8CVehicleFP8CVehicleb
+- SetTranslate__16CSimpleTransformFfff
+- SkinnyCheat__6CCheatFv
+- SlowTimeCheat__6CCheatFv
+- StockCar2Cheat__6CCheatFv
+- StockCar3Cheat__6CCheatFv
+- StockCar4Cheat__6CCheatFv
+- StockCarCheat__6CCheatFv
+- StormCheat__6CCheatFv
+- StuntPlaneCheat__6CCheatFv
+- SuicideCheat__6CCheatFv
+- SunnyWeatherCheat__6CCheatFv
+- TankCheat__6CCheatFv
+- TankerCheat__6CCheatFv
+- Translate__7CMatrixFfff
+- TrashmasterCheat__6CCheatFv
+- VehicleCheat__6CCheatFi
+- VehicleSkillsCheat__6CCheatFv
+- VillagePeopleCheat__6CCheatFv
+- VortexCheat__6CCheatFv
+- WantedCheat__6CCheatFv
+- WantedLevelDownCheat__6CCheatFv
+- WantedLevelUpCheat__6CCheatFv
+- WeaponCheat1__6CCheatFv
+- WeaponCheat2__6CCheatFv
+- WeaponCheat3__6CCheatFv
+- WeaponSkillsCheat__6CCheatFv
+- __apl__7CVectorFRC7CVector
+- __ct__25CEventAcquaintancePedHateFP4CPed
+- __ct__7CVectorFRC7CVector
+- __ml__FRC7CVectorf
+constants:
+  BeachPartyCheat__6CCheatFv+0x30: 0x0064A900
+  BeachPartyCheat__6CCheatFv+0x64: 0x00668DE0
+  BeachPartyCheat__6CCheatFv+0x88: 0x0064A920
+  BeachPartyCheat__6CCheatFv+0x90: 0x00668DE8
+  BeachPartyCheat__6CCheatFv+0xb0: 0x0064A930
+  BeachPartyCheat__6CCheatFv+0xb4: 0x0064A940
+  BeachPartyCheat__6CCheatFv+0xdc: 0x0064A950
+  BeachPartyCheat__6CCheatFv+0xe0: 0x0064A960
+  CountrysideInvasionCheat__6CCheatFv+0x2c: 0x0064AA30
+  CountrysideInvasionCheat__6CCheatFv+0x7c: 0x0064AA58
+  CountrysideInvasionCheat__6CCheatFv+0x84: 0x00668E30
+  CountrysideInvasionCheat__6CCheatFv+0xa4: 0x0064AA68
+  CountrysideInvasionCheat__6CCheatFv+0xa8: 0x0064AA78
+  CountrysideInvasionCheat__6CCheatFv+0xd0: 0x0064AA88
+  CountrysideInvasionCheat__6CCheatFv+0xd4: 0x0064AA98
+  ElvisLivesCheat__6CCheatFv+0x30: 0x0064A8C0
+  FunhouseCheat__6CCheatFv+0x30: 0x0064A9D0
+  FunhouseCheat__6CCheatFv+0x64: 0x00668E00
+  FunhouseCheat__6CCheatFv+0x68: 0x00668E08
+  FunhouseCheat__6CCheatFv+0x88: 0x0064A9F0
+  FunhouseCheat__6CCheatFv+0x90: 0x00668E10
+  FunhouseCheat__6CCheatFv+0xb0: 0x0064AA00
+  FunhouseCheat__6CCheatFv+0xb8: 0x00668E18
+  FunhouseCheat__6CCheatFv+0xd8: 0x0064AA10
+  FunhouseCheat__6CCheatFv+0xdc: 0x00668E20
+  FunhouseCheat__6CCheatFv+0x100: 0x0064AA20
+  FunhouseCheat__6CCheatFv+0x108: 0x00668E28
+  GangsCheat__6CCheatFv+0x30: 0x0064A970
+  LoveConquersAllCheat__6CCheatFv+0x2c: 0x0064A9B0
+  LoveConquersAllCheat__6CCheatFv+0x68: 0x00668DF0
+  LoveConquersAllCheat__6CCheatFv+0x6c: 0x00668DF8
+  NinjaCheat__6CCheatFv+0x30: 0x0064A990
+  TankerCheat__6CCheatFv+0x88: 0x00663A44
+  VehicleCheat__6CCheatFi+0xd4: 0x00657E80
+  VehicleCheat__6CCheatFi+0x330: 0x006637E0
+  VillagePeopleCheat__6CCheatFv+0x30: 0x0064A8E0

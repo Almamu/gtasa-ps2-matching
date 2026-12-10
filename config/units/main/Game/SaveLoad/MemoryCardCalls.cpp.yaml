@@ -1,0 +1,20 @@
+src: src/Game/SaveLoad/MemoryCardCalls.cpp
+matched:
+- McChangeDirectory__FiPCc
+- McCheckCard__Fi
+- McCloseFile__Fi
+- McCreateDirectory__FiPCc
+- McInit__Fv
+- McOpenFile__FiPCci
+- McRead__FiPvi
+- McSeek__Fiii
+- McWrite__FiPCvi
+constants:
+  McChangeDirectory__FiPCc+0x18: 0x00624D40
+  McCloseFile__Fi+0x10: 0x00624D70
+  McCreateDirectory__FiPCc+0x14: 0x00624D50
+  McOpenFile__FiPCci+0x1c: 0x00624D60
+  McRead__FiPvi+0x18: 0x00667E98
+  McSeek__Fiii+0x18: 0x00667EA8
+  McWaitForResult__FiPCc: 0x003D7AC0
+  McWrite__FiPCvi+0x18: 0x00667EA0

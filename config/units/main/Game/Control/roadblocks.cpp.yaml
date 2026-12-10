@@ -1,0 +1,14 @@
+src: src/Game/Control/roadblocks.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ClearScriptRoadBlocks__11CRoadBlocksFv
+- ClearSpaceForRoadBlockObject__11CRoadBlocksF7CVector7CVector
+- GenerateRoadBlockPedsForCar__11CRoadBlocksFP8CVehiclei8ePedType
+- GenerateRoadBlocks__11CRoadBlocksFv
+- GetHeightAboveRoad__11CAutomobileCFv
+- GetRoadBlockNodeInfo__11CRoadBlocksF12CNodeAddressRfR7CVector
+- Init__11CRoadBlocksFv
+- RegisterScriptRoadBlock__11CRoadBlocksF7CVector7CVectorb
+constants:
+  Init__11CRoadBlocksFv+0x90: 0x005F9270
+  Init__11CRoadBlocksFv+0x9c: 0x00665258

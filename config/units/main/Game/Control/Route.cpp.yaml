@@ -1,0 +1,14 @@
+src: src/Game/Control/Route.cpp
+matched:
+- Delete__32CPool_LT_10CNodeRoute_CM_10CNodeRoute_GT_FP10CNodeRoute
+- Delete__34CPool_LT_11CPointRoute_CM_11CPointRoute_GT_FP11CPointRoute
+- Delete__36CPool_LT_12CPatrolRoute_CM_12CPatrolRoute_GT_FP12CPatrolRoute
+- New__32CPool_LT_10CNodeRoute_CM_10CNodeRoute_GT_Fv
+- New__34CPool_LT_11CPointRoute_CM_11CPointRoute_GT_Fv
+- New__36CPool_LT_12CPatrolRoute_CM_12CPatrolRoute_GT_Fv
+- __dl__10CNodeRouteFPv
+- __dl__11CPointRouteFPv
+- __dl__12CPatrolRouteFPv
+- __nw__10CNodeRouteFUi
+- __nw__11CPointRouteFUi
+- __nw__12CPatrolRouteFUi

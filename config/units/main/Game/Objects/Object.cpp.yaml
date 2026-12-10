@@ -1,0 +1,50 @@
+src: src/Game/Objects/Object.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddToControlCodeList__7CObjectFv
+- CanBeDeleted__7CObjectFv
+- CanBeTargetted__7CObjectFv
+- CanBeUsedToTakeCoverBehind__7CObjectFv
+- Create__7CObjectFP12CDummyObject
+- Create__7CObjectFib
+- DeleteAllMissionObjects__7CObjectFv
+- DeleteAllTempObjectsInArea__7CObjectF7CVectorf
+- DeleteAllTempObjects__7CObjectFv
+- Delete__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
+- DoBurnEffect__7CObjectFv
+- Explode__7CObjectFv
+- GetObjectCarriedWithRope__7CObjectFv
+- GetRopeHeight__7CObjectFv
+- Init__7CObjectFv
+- IsObjectPointerValid_NotInWorld__FP7CObject
+- IsObjectPointerValid__FP7CObject
+- IsValidPtr__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
+- New__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
+- New__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
+- ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
+- ObjectFireDamage__7CObjectFfP7CEntity
+- ProcessControlLogic__7CObjectFv
+- ProcessSamSiteBehaviour__7CObjectFv
+- ProcessTrainCrossingBehaviour__7CObjectFv
+- RefModelInfo__7CObjectFi
+- ReleaseObjectCarriedWithRope__7CObjectFv
+- RemoveFromControlCodeList__7CObjectFv
+- Render__7CObjectFv
+- SetMatrixForTrainCrossing__7CObjectFP7CMatrixf
+- SetNotFreeAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
+- SetObjectTargettable__7CObjectFUc
+- SetRelatedDummy__7CObjectFP12CDummyObject
+- SetRemapTexture__7CObjectFP9RwTexturei
+- SetRopeHeight__7CObjectFf
+- Teleport__7CObjectF7CVectorUc
+- TryToExplode__7CObjectFv
+- TryToFreeUpTempObjects__7CObjectFi
+- __ct__7CObjectFP12CDummyObject
+- __ct__7CObjectFib
+- __ct__7CObjectFv
+- __dl__7CObjectFPv
+- __dt__7CObjectFv
+- __nw__7CObjectFUi
+- __nw__7CObjectFUii
+constants:
+  CanBeDeleted__7CObjectFv+0xc: 0x0064C0C0

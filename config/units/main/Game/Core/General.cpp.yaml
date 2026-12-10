@@ -1,0 +1,9 @@
+src: src/Game/Core/General.cpp
+matched:
+- GetATanOfXY__8CGeneralFff
+- GetAngleBetweenPoints__8CGeneralFffff
+- GetNodeHeadingFromVector__8CGeneralFff
+- GetRadianAngleBetweenPoints__8CGeneralFffff
+- LimitAngle__8CGeneralFf
+- LimitRadianAngle__8CGeneralFf
+- SolveQuadratic__8CGeneralFfffRfRf

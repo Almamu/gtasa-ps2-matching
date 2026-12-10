@@ -1,0 +1,4 @@
+src: src/Game/Control/script2.cpp
+flags: -O4 -pragma 'cpp_extensions on'
+matched:
+- GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed

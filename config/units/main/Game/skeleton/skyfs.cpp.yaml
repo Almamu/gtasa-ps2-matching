@@ -1,0 +1,38 @@
+src: src/Game/skeleton/skyfs.cpp
+matched:
+- CdAddFileToTable__FPCcUiUi
+- CdSearchFileTable__FP10sceCdlFILEPCc
+- MakeCdFileName__FPcPCc
+- SkyInstallFileSystem__Fv
+- chdir
+constants:
+  CdAddFileToTable__FPCcUiUi+0x18: 0x005F7740
+  MakeCdFileName__FPcPCc+0xa8: 0x00664C58
+  SkyFSClose__FPvii: 0x00112FD0
+  SkyFSModule: 0x0066B2D0
+  SkyFSOpen__FPvii: 0x00112E50
+  cdCurrentDirectory: 0x00679620
+  cdFileTable: 0x00679660
+  numCdFiles: 0x0066B2DC
+  numOpenFiles: 0x0066B2CC
+  skyFSInstalled: 0x0066B2D8
+  skyFSPluginID: 0x00664C54
+  skyOpenCdFile__FPCc: 0x00112450
+  skyOpenCdFile__FPCc+0x120: 0x005F7770
+  skyRetryCdRead__FPvUiUi: 0x00112710
+  skyRetryCdRead__FPvUiUi+0x68: 0x00664C60
+  skyRetryCdRead__FPvUiUi+0xa0: 0x00664C68
+  skyRetryCdRead__FPvUiUi+0xc4: 0x00664C70
+  skyRetryCdRead__FPvUiUi+0xe8: 0x00664C78
+  skyfclose__FPv: 0x00112620
+  skyfeof__FPv: 0x00112DF0
+  skyfexist__FPCc: 0x001126A0
+  skyfexist__FPCc+0x20: 0x00664C5C
+  skyfflush__FPv: 0x00112E10
+  skyfgets__FPciPv: 0x00112CD0
+  skyfopen__FPCcPCc: 0x001125F0
+  skyfputs__FPCcPv: 0x00112DE0
+  skyfread__FPvUiUiPv: 0x00112860
+  skyfseek__FPvli: 0x00112B40
+  skyftell__FPv: 0x00112CB0
+  skyfwrite__FPCvUiUiPv: 0x00112B30

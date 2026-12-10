@@ -1,0 +1,21 @@
+src: src/Game/Effects/fxEmitter.cpp
+matched:
+- AddParticle__11FxEmitter_cFP11RwMatrixTagP5RwV3dfP11FxPrtMult_cffUc
+- AddParticle__11FxEmitter_cFP5RwV3dP5RwV3dfP11FxPrtMult_cffUc
+- CreateInstance__13FxEmitterBP_cFv
+- CreateParticles__11FxEmitter_cFff
+- FreePrtFromPrim__13FxEmitterBP_cFP10FxSystem_c
+- Init__11FxEmitter_cFP10FxPrimBP_cP10FxSystem_c
+- IsFxInfoPresent__13FxEmitterBP_cFi
+- Reset__11FxEmitter_cFv
+- RotateVecIntoVec__FP5RwV3dP5RwV3dP5RwV3d
+- UpdateParticle__13FxEmitterBP_cFfP14FxEmitterPrt_c
+- Update__11FxEmitter_cFff
+- Update__13FxEmitterBP_cFf
+- __ct__13FxEmitterBP_cFv
+- __dt__11FxEmitter_cFv
+- __dt__13FxEmitterBP_cFv
+- __nw__13FxEmitterBP_cFUi
+- __nwa__14FxEmitterPrt_cFUi
+constants:
+  RotateVecIntoVec__FP5RwV3dP5RwV3dP5RwV3d+0x1c: 0x00624B58

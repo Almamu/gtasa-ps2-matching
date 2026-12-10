@@ -1,0 +1,22 @@
+src: src/Game/Task/TaskManager.cpp
+matched:
+- AddSubTasks__12CTaskManagerFP5CTask
+- ClearTaskEventResponse__12CTaskManagerFv
+- FindActiveTaskByType__12CTaskManagerCFi
+- FindTaskByType__12CTaskManagerCFii
+- FlushImmediately__12CTaskManagerFv
+- Flush__12CTaskManagerFv
+- GetActiveTask__12CTaskManagerCFv
+- GetParent__5CTaskCFv
+- GetSimplestActiveTask__12CTaskManagerCFv
+- GetSimplestTask__12CTaskManagerCFi
+- GetSimplestTask__12CTaskManagerFP5CTask
+- GetTaskSecondary__12CTaskManagerCFi
+- HasTaskSecondary__12CTaskManagerCFPC5CTask
+- ManageTasks__12CTaskManagerFv
+- SetNextSubTask__12CTaskManagerFP5CTask
+- SetTaskSecondary__12CTaskManagerFP5CTaski
+- SetTask__12CTaskManagerFP5CTaskib
+- StopTimers__12CTaskManagerFPC6CEvent
+- __ct__12CTaskManagerFP4CPed
+- __dt__12CTaskManagerFv

@@ -1,0 +1,20 @@
+src: src/Game/Core/Ropes.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CreateHookObjectForRope__5CRopeFv
+- CreateRopeForSwatPed__6CRopesFRC7CVector
+- FindCoorsAlongRope__6CRopesFUifP7CVectorP7CVector
+- FindRope__6CRopesFUi
+- Init__6CRopesFv
+- RegisterRope__6CRopesFUiUi7CVectorbUcbP9CPhysicali
+- ReleasePickedUpObject__5CRopeFv
+- Remove__5CRopeFv
+- Render__5CRopeFv
+- Render__6CRopesFv
+- SetSpeedOfTopNode__6CRopesFUi7CVector
+- Shutdown__6CRopesFv
+- Update__6CRopesFv
+constants:
+  CreateHookObjectForRope__5CRopeFv+0x28: 0x006506E0
+  CreateRopeForSwatPed__6CRopesFRC7CVector+0x18: 0x0066C438
+  RegisterRope__6CRopesFUiUi7CVectorbUcbP9CPhysicali+0x4a4: 0x006506C0

@@ -1,0 +1,11 @@
+src: src/Game/Peds/CopPed.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddCriminalToKill__7CCopPedFP4CPed
+- ClearCriminalsToKill__7CCopPedFv
+- ProcessControl__7CCopPedFv
+- SetPartner__7CCopPedFP7CCopPed
+- __ct__7CCopPedF8eCopType
+- __dt__7CCopPedFv
+constants:
+  __ct__7CCopPedF8eCopType+0x38: 0x0064BE20

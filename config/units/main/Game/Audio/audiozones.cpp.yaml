@@ -1,0 +1,7 @@
+src: src/Game/Audio/audiozones.cpp
+matched:
+- Init__11CAudioZonesFv
+- RegisterAudioBox__11CAudioZonesFPcibffffff
+- RegisterAudioSphere__11CAudioZonesFPcibffff
+- SwitchAudioZone__11CAudioZonesFPcb
+- Update__11CAudioZonesFb7CVector

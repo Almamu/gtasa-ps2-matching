@@ -1,0 +1,13 @@
+src: src/Game/Interiors/InteriorShop.cpp
+matched:
+- FurnishShop__10Interior_cFi
+- Shop_AddShelfInfo__10Interior_cFiii
+- Shop_FurnishCeiling__10Interior_cFv
+- Shop_FurnishEdges__10Interior_cFv
+- Shop_Place3PieceUnit__10Interior_cFiiiii
+- Shop_PlaceCounter__10Interior_cFUc
+- Shop_PlaceEdgeUnits__10Interior_cFiiii
+- Shop_PlaceFixedUnits__10Interior_cFv
+constants:
+  Shop_AddShelfInfo__10Interior_cFiii+0x24: 0x006680B8
+  Shop_PlaceEdgeUnits__10Interior_cFiiii+0x104: 0x0066C5B0

@@ -86,13 +86,32 @@ unchanged. Game code is compiled with Metrowerks CodeWarrior for PS2 3.0 build 5
   removed.
 - `include/` for system headers until the PS2 SDK's are set up (`stdint.h` for now).
 
+### Units (`config/units/`)
+
+A decompiled source file is a *unit*, with one file per target it has code in:
+`config/units/<target>/<its path under src/>.yaml` (`config/units/main/Game/Core/Clock.cpp.yaml`; a file with code
+in an overlay too, `GenericGameStorage_overlap.cpp`, has one under that overlay's folder as well):
+
+    src: src/Game/Core/Clock.cpp
+    flags: -O4,p -pragma 'cpp_extensions on'   # Metrowerks flags, when not the default -O4,p
+    matched:                                   # functions and variables (mangled, as in config/symbol_addrs*.txt)
+    - Update__6CClockFv                        #   whose code/data is byte-identical: the matching build links them
+    constants:                                 #   from the unit's object in place of their asm
+      Update__6CClockFv+0x34: 0x00663764       # what auto-match placed by address (below): constants, shared,
+                                               #   copies, borrows, own
+
+`tools/auto-match.py` writes them (only the files it processed); `matched` may also list variables by hand, which
+it keeps. Fields come in a fixed order, lists and maps sorted, addresses in hex, so changes to different units (or
+different entries of one) merge cleanly. Nothing depends on the units' order: each matched symbol takes the place
+of its asm in the linker script, which is in address order.
+
 ### Matching the PC sources automatically
 
 `python tools/auto-match.py [files]` compiles the PC sources (all of them by default) and looks for each global
 function in the game, byte for byte with relocated fields masked. A function found at exactly one function start
 is a match. The original's relocated fields then name everything it references: calls, `%hi`/`%lo` and `$gp`
-variables (`config/symbol_addrs.auto.txt`). Matches go into `config/units.yaml`, and `tools/build.py --split`
-rebuilds the executable to confirm them. Each file is tried at `-O4,p` and `-O4`; files that only compile with
+variables (`config/symbol_addrs.auto.txt`). Matches go into the file's unit (`config/units/`, below), and
+`tools/build.py --split` rebuilds the executable to confirm them. Each file is tried at `-O4,p` and `-O4`; files that only compile with
 Metrowerks' C++ extensions (the PC headers' anonymous structs) get `-pragma "cpp_extensions on"`, which changes
 some code (`CBox::Recalc` only matches without it), so it's only used where needed.
 
@@ -150,7 +169,7 @@ short functions are only matched at names already known).
 The overlays are matched the same way, one at a time: `python tools/auto-match.py --target cutscene [files]`
 searches that overlay's code (its text, after the MWo3 header), tries every source file by default (which files an
 overlay has code of isn't known by name; only what's found in its code is taken, `*_overlay.cpp` included), and
-writes its units under its key in `config/units.yaml` and its names in `config/symbol_addrs.<overlay>.auto.txt`
+writes its units in `config/units/<overlay>/` and its names in `config/symbol_addrs.<overlay>.auto.txt`
 (and `symbol_aliases.<overlay>.auto.txt`). Its references into main go to main's names (`build/main/main_symbols.txt`,
 so build main first): a match whose code uses a main address main has no name for yet is skipped. Its constants and
 static variables the Metrowerks linker put in main's small data (overlays share main's `$gp`) stay main's, under
@@ -197,7 +216,8 @@ rest of the file stays asm.
    (`NormaliseGameClock__6CClockFv`, `m_aCheatsActive__6CCheat`), then `tools/build.py --split` so the asm uses
    them. Overlays take the main executable's names from its last build, so split every target after renaming
    in main.
-2. List the source file in `config/units.yaml`.
+2. Give the source file a unit: `config/units/<target>/<path under src/>.yaml` with its `src:` (auto-match makes
+   it for any file with a match).
 3. `python tools/unit-report.py` compiles every unit and compares each function with the original
    (`--diff NAME` to see one next to it). MATCH means it can go in the unit's `matched` list.
 4. Add the matched functions and variables to `matched` and run `tools/build.py --split`: their asm is deleted

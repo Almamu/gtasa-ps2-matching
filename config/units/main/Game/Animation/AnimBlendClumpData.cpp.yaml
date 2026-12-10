@@ -1,0 +1,6 @@
+src: src/Game/Animation/AnimBlendClumpData.cpp
+matched:
+- ForAllFrames__19CAnimBlendClumpDataFPFP18AnimBlendFrameDataPv_vPv
+- SetNumberOfBones__19CAnimBlendClumpDataFi
+- __ct__19CAnimBlendClumpDataFv
+- __dt__19CAnimBlendClumpDataFv

@@ -1,0 +1,48 @@
+src: src/Game/Effects/fxSystem.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddParticle__10FxSystem_cFP5RwV3dP5RwV3dfP11FxPrtMult_cfffUc
+- AttachToBone__10FxSystem_cFP7CEntityi
+- CopyParentMatrix__10FxSystem_cFv
+- DoFxAudio__10FxSystem_cF7CVector
+- EnablePrim__10FxSystem_cFiUc
+- Exit__10FxSystem_cFv
+- FreePrtFromSystem__12FxSystemBP_cFP10FxSystem_c
+- GetBoundingSphereWld__10FxSystem_cFP10FxSphere_c
+- GetCompositeMatrix__10FxSystem_cFP11RwMatrixTag
+- GetPlayStatus__10FxSystem_cFv
+- Init__10FxSystem_cFP12FxSystemBP_cP11RwMatrixTagP11RwMatrixTag
+- IsCollision__15FxFrustumInfo_cFP10FxSphere_c
+- Kill__10FxSystem_cFv
+- PlayAndKill__10FxSystem_cFv
+- Play__10FxSystem_cFv
+- Render__12FxSystemBP_cFP8RwCamerafUc
+- SetBoundingSphere__12FxSystemBP_cFP5RwV3df
+- SetConstTime__10FxSystem_cFUcf
+- SetLocalParticles__10FxSystem_cFUc
+- SetMatrix__10FxSystem_cFP11RwMatrixTag
+- SetMustCreatePrts__10FxSystem_cFUc
+- SetOffsetPos__10FxSystem_cFP5RwV3d
+- SetVelAdd__10FxSystem_cFP5RwV3d
+- Stop__10FxSystem_cFv
+- Update__10FxSystem_cFP8RwCameraf
+- Update__12FxSystemBP_cFf
+- __ct__10FxSphere_cFv
+- __ct__10FxSystem_cFv
+- __ct__12FxSystemBP_cFv
+- __dt__10FxSystem_cFv
+- __nw__12FxSystemBP_cFUi
+constants:
+  DoFxAudio__10FxSystem_cF7CVector+0x30: 0x00667DD0
+  DoFxAudio__10FxSystem_cF7CVector+0x54: 0x00624BD0
+  DoFxAudio__10FxSystem_cF7CVector+0x64: 0x00624BE0
+  DoFxAudio__10FxSystem_cF7CVector+0x74: 0x00624BF0
+  DoFxAudio__10FxSystem_cF7CVector+0x84: 0x00624C00
+  DoFxAudio__10FxSystem_cF7CVector+0x9c: 0x00667DD8
+  DoFxAudio__10FxSystem_cF7CVector+0xa0: 0x00624C10
+  DoFxAudio__10FxSystem_cF7CVector+0xb0: 0x00624C20
+  DoFxAudio__10FxSystem_cF7CVector+0xc0: 0x00624C30
+  DoFxAudio__10FxSystem_cF7CVector+0xd0: 0x00624C40
+  DoFxAudio__10FxSystem_cF7CVector+0xe0: 0x00624C50
+  DoFxAudio__10FxSystem_cF7CVector+0xf8: 0x00667DE0
+  DoFxAudio__10FxSystem_cF7CVector+0xfc: 0x00624C60

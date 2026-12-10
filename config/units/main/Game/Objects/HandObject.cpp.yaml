@@ -1,0 +1,8 @@
+src: src/Game/Objects/HandObject.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- PreRender__11CHandObjectFv
+- ProcessControl__11CHandObjectFv
+- Render__11CHandObjectFv
+- __ct__11CHandObjectFiP4CPedb
+- __dt__11CHandObjectFv

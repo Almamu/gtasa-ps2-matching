@@ -1,0 +1,27 @@
+src: src/Game/Clothes/OctTree.cpp
+matched:
+- Delete__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
+- FillPalette__12COctTreeBaseFPUc
+- FillPalette__8COctTreeFPUc
+- FindNearestColour__8COctTreeFUcUcUc
+- GetJustIndex__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
+- GetSlot__26CPool_LT_8COctTree_CM_8COctTree_GT_Fi
+- InitPool__8COctTreeFPvi
+- Init__12COctTreeBaseFi
+- Init__26CPool_LT_8COctTree_CM_8COctTree_GT_FiP8COctTreePUc
+- InsertTree__12COctTreeBaseFUcUcUc
+- InsertTree__8COctTreeFUcUcUc
+- Insert__12COctTreeBaseFUcUcUc
+- ReduceBranches__12COctTreeBaseFi
+- ReduceTree__8COctTreeFv
+- __ct__12COctTreeBaseFv
+- __dl__8COctTreeFPv
+- __dt__8COctTreeFv
+- empty__8COctTreeFv
+constants:
+  octTreePool: 0x00894880
+shared:
+  octNumber: 0x0066CC8C
+  octReducible: 0x0066CC88
+own:
+  New__26CPool_LT_8COctTree_CM_8COctTree_GT_Fv: 0x0088F590

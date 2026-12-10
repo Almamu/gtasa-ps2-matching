@@ -1,0 +1,28 @@
+src: src/Game/Audio/AEPoliceScannerAudioEntity.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddAudioEvent__27CAEPoliceScannerAudioEntityFiiRC7CVector
+- CanWePlayNewScannerDialogue__27CAEPoliceScannerAudioEntityFv
+- FinishedPlayingScannerDialogue__27CAEPoliceScannerAudioEntityFv
+- LoadSlots__27CAEPoliceScannerAudioEntityFv
+- PlayLoadedDialogue__27CAEPoliceScannerAudioEntityFv
+- PlayPoliceScannerDialogue__27CAEPoliceScannerAudioEntityFP12tScannerSlotP12tScannerSlot
+- PopulateScannerDialogueLists__27CAEPoliceScannerAudioEntityFP12tScannerSlotP12tScannerSlot
+- PrepSlots__27CAEPoliceScannerAudioEntityFv
+- Reset__27CAEPoliceScannerAudioEntityFv
+- Service__27CAEPoliceScannerAudioEntityFv
+- StopScanner__27CAEPoliceScannerAudioEntityFUc
+- UpdateParameters__27CAEPoliceScannerAudioEntityFP8CAESounds
+- VirtualChannelSoundAllocated__27CAEPoliceScannerAudioEntityFsP8CAESound
+- __dt__27CAEPoliceScannerAudioEntityFv
+constants:
+  AddAudioEvent__27CAEPoliceScannerAudioEntityFiiRC7CVector+0x4: 0x0064B4E0
+  AddAudioEvent__27CAEPoliceScannerAudioEntityFiiRC7CVector+0x2c: 0x0064B500
+  gbColouredVehicleTypeLookup: 0x0064B3B0
+  gbCrimeAreaWithDirectionsLookup: 0x0064B280
+  gnCrimeAreaSoundLookup: 0x0064B0F0
+  gnCrimeInstructions: 0x00668E80
+  gnCrimeNumberLookup: 0x0064AAB0
+  gnPlayerVehicleColourLookup: 0x0064B3E0
+  gnPlayerVehicleTypeLookup: 0x0064B350
+  gszCrimeAreaNameLookup: 0x0064AAE0

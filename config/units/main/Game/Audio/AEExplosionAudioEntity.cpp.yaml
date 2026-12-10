@@ -1,0 +1,4 @@
+src: src/Game/Audio/AEExplosionAudioEntity.cpp
+matched:
+- AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
+- UpdateParameters__23CAEExplosionAudioEntityFP8CAESounds

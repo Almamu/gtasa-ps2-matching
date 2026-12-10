@@ -1,0 +1,31 @@
+src: src/Game/RwStuff/handy.cpp
+matched:
+- AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv
+- DefinedState2d__Fv
+- DefinedState__Fv
+- FlushObrsPrintfs__Fv
+- Get2DEffectAtomicCallback__FP8RpAtomicPv
+- Get2DEffectAtomic__FP7RpClump
+- GetAnimHierarchyFromClump__FP7RpClump
+- GetAnimHierarchyFromFrame__FP7RwFrame
+- GetAnimHierarchyFromSkinClump__FP7RpClump
+- GetFirstAtomicCallback__FP8RpAtomicPv
+- GetFirstAtomic__FP7RpClump
+- GetFirstChild__FP7RwFrame
+- GetFirstFrameCallback__FP7RwFramePv
+- GetFirstObjectCallback__FP8RwObjectPv
+- GetFirstObject__FP7RwFrame
+- GetFirstTextureCallback__FP9RwTexturePv
+- GetFirstTexture__FP15RwTexDictionary
+- RpClumpGetBoundingSphere__FP7RpClumpP8RwSphereb
+- RpGeometryReplaceOldMaterialWithNewMaterial__FP10RpGeometryP10RpMaterialP10RpMaterial
+- RwTexDictionaryFindHashNamedTexture__FP15RwTexDictionaryUi
+- SetFilterModeOnAtomicsTextures__FP8RpAtomic19RwTextureFilterMode
+- SkinGetBonePositionsToTable__FP7RpClumpP5RwV3d
+- forceLinearFilteringMatTexturesCB__FP10RpMaterialPv
+constants:
+  GetChildFrameHierarchy__FP7RwFramePv: 0x00110CB0
+  GetSkinHierarchy__FP8RpAtomicPv: 0x00110C50
+  b_cbsUseLTM: 0x00664C50
+  cbsCalcMeanBSphereCenterCB__FP8RpAtomicPv: 0x00110830
+  cbsCalcMeanBSphereRadiusCB__FP8RpAtomicPv: 0x00110920

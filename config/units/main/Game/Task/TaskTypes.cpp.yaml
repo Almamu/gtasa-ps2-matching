@@ -1,0 +1,6 @@
+src: src/Game/Task/TaskTypes.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ComputeTaskCategory__15CTaskCategoriesFPC5CTask
+- IsFollowPedTask__15CTaskCategoriesFPC5CTaskRbRb
+- IsKillPedTask__15CTaskCategoriesFPC5CTaskRbRb

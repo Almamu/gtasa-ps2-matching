@@ -1,0 +1,22 @@
+src: src/Game/Effects/fxManager.cpp
+matched:
+- CalcFrustumInfo__11FxManager_cFP8RwCamera
+- CreateFxSystem__11FxManager_cFP12FxSystemBP_cP11RwMatrixTagP11RwMatrixTagUc
+- CreateFxSystem__11FxManager_cFP12FxSystemBP_cP5RwV3dP11RwMatrixTagUc
+- CreateFxSystem__11FxManager_cFPcP11RwMatrixTagP11RwMatrixTagUc
+- CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
+- DestroyAllFxSystems__11FxManager_cFv
+- DestroyFxSystem__11FxManager_cFP10FxSystem_c
+- FindFxSystemBP__11FxManager_cFPc
+- FreeUpParticle__11FxManager_cFv
+- GetFrustumInfo__11FxManager_cFv
+- GetParticle__11FxManager_cFSc
+- Init__11FxManager_cFv
+- Render__11FxManager_cFP8RwCameraUc
+- ReturnParticle__11FxManager_cFP14FxEmitterPrt_c
+- SetWindData__11FxManager_cFP5RwV3dPf
+- Update__11FxManager_cFP8RwCameraf
+- __ct__14FxEmitterPrt_cFv
+- __dt__14FxEmitterPrt_cFv
+constants:
+  FindFxSystemBP__11FxManager_cFPc+0x58: 0x00624B70

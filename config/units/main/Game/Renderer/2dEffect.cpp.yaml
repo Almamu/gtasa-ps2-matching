@@ -1,0 +1,27 @@
+src: src/Game/Renderer/2dEffect.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddScripted2DEffect__18CScripted2dEffectsFf
+- Flush__19CScriptedEffectPairFv
+- Flush__20CScriptedEffectPairsFv
+- GetEffectPairs__18CScripted2dEffectsFPC9C2dEffect
+- GetIndex__18CScripted2dEffectsFPC9C2dEffect
+- Init__18CScripted2dEffectsFv
+- PluginAttach__9C2dEffectFv
+- Roadsign_GetNumLettersFromFlags__9C2dEffectF18CRoadsignAttrFlags
+- Roadsign_GetNumLinesFromFlags__9C2dEffectF18CRoadsignAttrFlags
+- Roadsign_GetPaletteIDFromFlags__9C2dEffectF18CRoadsignAttrFlags
+- __ct__15CEffectUserListFv
+- __ct__19CScriptedEffectPairFv
+- __ct__20CScriptedEffectPairsFv
+- __dt__19CScriptedEffectPairFv
+- __dt__20CScriptedEffectPairsFv
+constants:
+  RpGeometry2dEffectConstructor__FPvii: 0x004A32F0
+  RpGeometry2dEffectCopy__FPvPCvii: 0x004A3460
+  RpGeometry2dEffectDestructor__FPvii: 0x004A3310
+  RpGeometry2dEffectStreamGetSize__FPCvii: 0x004A3C40
+  RpGeometry2dEffectStreamRead__FP8RwStreamiPvii: 0x004A3480
+  RpGeometry2dEffectStreamRead__FP8RwStreamiPvii+0x34: 0x00668090
+  RpGeometry2dEffectStreamRead__FP8RwStreamiPvii+0x40: 0x00625C50
+  RpGeometry2dEffectStreamWrite__FP8RwStreamiPCvii: 0x004A3C30

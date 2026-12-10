@@ -1,0 +1,15 @@
+src: src/Game/Peds/PedIK.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ExtractYawAndPitchWorld__6CPedIKFP11RwMatrixTagRfRf
+- MoveLimb__6CPedIKFR15LimbOrientationffR16LimbMovementInfo
+- MoveLimb__6CPedIKFR15LimbOrientationffR16LimbMovementInfof
+- PitchForSlope__6CPedIKFv
+- PointGunAtPosition__6CPedIKFRC7CVectorf
+- PointGunInDirection__6CPedIKFffbf
+- RotateTorsoForArm__6CPedIKFRC7CVector
+- RotateTorso__6CPedIKFP18AnimBlendFrameDataR15LimbOrientationb
+- __ct__6CPedIKFP4CPed
+constants:
+  PitchForSlope__6CPedIKFv+0x528: 0x0066BDFC
+  RotateTorsoForArm__6CPedIKFRC7CVector+0x14c: 0x00666EE8

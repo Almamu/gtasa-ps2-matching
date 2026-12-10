@@ -1,0 +1,16 @@
+src: src/Game/Core/TimeCycle.cpp
+matched:
+- AddOne__10CTimeCycleFR4CBoxsifff
+- FindFarClipForCoors__10CTimeCycleF7CVector
+- FindTimeCycleBox__10CTimeCycleF7CVectorPP13CTimeCycleBoxPfbbP13CTimeCycleBox
+- GetAmbientBlue_Obj__10CTimeCycleFv
+- GetAmbientBlue__10CTimeCycleFv
+- GetAmbientGreen_Obj__10CTimeCycleFv
+- GetAmbientGreen__10CTimeCycleFv
+- GetAmbientRed_Obj__10CTimeCycleFv
+- GetAmbientRed__10CTimeCycleFv
+- InitForRestart__10CTimeCycleFv
+- SetConstantParametersForPostFX__10CTimeCycleFv
+- StartExtraColour__10CTimeCycleFib
+- StopExtraColour__10CTimeCycleFb
+- __ct__10CColourSetFii

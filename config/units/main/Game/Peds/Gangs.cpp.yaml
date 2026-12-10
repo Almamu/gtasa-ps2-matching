@@ -1,0 +1,8 @@
+src: src/Game/Peds/Gangs.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ChooseGangPedModel__6CGangsFs
+- Initialise__6CGangsFv
+- SetGangWeapons__6CGangsFsiii
+- __ct__9CGangInfoFv
+- __dt__9CGangInfoFv

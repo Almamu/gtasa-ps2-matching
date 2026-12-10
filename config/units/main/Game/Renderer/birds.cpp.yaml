@@ -1,0 +1,16 @@
+src: src/Game/Renderer/birds.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CreateNumberOfBirds__6CBirdsF7CVector7CVectoriib
+- HandleGunShot__6CBirdsFPC7CVectorPC7CVector
+- Init__6CBirdsFv
+- Render__6CBirdsFv
+constants:
+  BirdOffsetInFlockX: 0x00625F40
+  BirdOffsetInFlockY: 0x00625F60
+  BirdOffsetInFlockZ: 0x00625F80
+  Render__6CBirdsFv+0x230: 0x00625FA0
+  Render__6CBirdsFv+0x608: 0x00651930
+  Render__6CBirdsFv+0x698: 0x00626020
+  Render__6CBirdsFv+0x6cc: 0x00626040
+  Render__6CBirdsFv+0x6e8: 0x00626060

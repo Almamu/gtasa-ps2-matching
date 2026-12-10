@@ -1,0 +1,102 @@
+src: src/Game/Peds/PlayerPed.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AffectsPed__19CEventNewGangMemberCFP4CPed
+- AffectsPed__25CEventDontJoinPlayerGroupCFP4CPed
+- AnnoyPlayerPed__10CPlayerPedFb
+- CanIKReachThisTarget__10CPlayerPedF7CVectorP7CWeaponb
+- CanPlayerStartMission__10CPlayerPedFv
+- CheatWantedLevel__10CPlayerPedFi
+- ClearAdrenaline__10CPlayerPedFv
+- ClearWeaponTarget__10CPlayerPedFv
+- CloneEditable__32CEventPlayerCommandToGroupGatherCFv
+- Clone__19CEventNewGangMemberCFv
+- Clone__25CEventDontJoinPlayerGroupCFv
+- ControlButtonSprint__10CPlayerPedF11eSprintType
+- DeactivatePlayerPed__10CPlayerPedFi
+- DisbandPlayerGroup__10CPlayerPedFv
+- DoStuffToGoOnFire__10CPlayerPedFv
+- DoesPlayerWantNewWeapon__10CPlayerPedF11eWeaponTypeb
+- DoesTargetHaveToBeBroken__10CPlayerPedFP7CEntityP7CWeapon
+- EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb
+- EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb
+- FindNextWeaponLockOnTarget__10CPlayerPedFP7CEntityb
+- FindPedToAttack__10CPlayerPedFv
+- FindTargetPriority__10CPlayerPedFP7CEntity
+- ForceGroupToAlwaysFollow__10CPlayerPedFb
+- ForceGroupToNeverFollow__10CPlayerPedFb
+- GetButtonSprintResults__10CPlayerPedF11eSprintType
+- GetEventPriority__19CEventNewGangMemberCFv
+- GetEventPriority__25CEventDontJoinPlayerGroupCFv
+- GetEventPriority__32CEventPlayerCommandToGroupGatherCFv
+- GetEventType__19CEventNewGangMemberCFv
+- GetEventType__25CEventDontJoinPlayerGroupCFv
+- GetEventType__32CEventPlayerCommandToGroupGatherCFv
+- GetPadFromPlayer__10CPlayerPedFv
+- GetPlayerInfoForThisPlayerPed__10CPlayerPedFv
+- GetWeaponRadiusOnScreen__10CPlayerPedFv
+- HandlePlayerBreath__10CPlayerPedFbf
+- HandleSprintEnergy__10CPlayerPedFbf
+- IsHidden__10CPlayerPedCFv
+- KeepAreaAroundPlayerClear__10CPlayerPedFv
+- LOSBlockedBetweenPeds__FP7CEntityP7CEntity
+- MakeChangesForNewWeapon__10CPlayerPedF11eWeaponType
+- MakeChangesForNewWeapon__10CPlayerPedFi
+- MakeGroupRespondToPlayerTakingDamage__10CPlayerPedFRC12CEventDamage
+- MakePlayerGroupDisappear__10CPlayerPedFv
+- MakePlayerGroupReappear__10CPlayerPedFv
+- MakeThisPedJoinOurGroup__10CPlayerPedFv
+- MovementDisabledBecauseOfTargeting__10CPlayerPedFv
+- PedCanBeTargettedVehicleWise__10CPlayerPedFP4CPed
+- PickWeaponAllowedFor2Player__10CPlayerPedFv
+- ProcessAnimGroups__10CPlayerPedFv
+- ProcessWeaponSwitch__10CPlayerPedFP4CPad
+- ReactivatePlayerPed__10CPlayerPedFi
+- RemovePlayerPed__10CPlayerPedFi
+- ResetPlayerBreath__10CPlayerPedFv
+- ResetSprintEnergy__10CPlayerPedFv
+- SetInitialState__10CPlayerPedFv
+- SetPlayerMoveBlendRatio__10CPlayerPedFP7CVector
+- SetWantedLevelNoDrop__10CPlayerPedFi
+- SetWantedLevel__10CPlayerPedFi
+- SetupPlayerPed__10CPlayerPedFi
+- TellGroupToStartFollowingPlayer__10CPlayerPedFbbb
+- __ct__10CPlayerPedFi
+- __dt__10CPlayerPedFv
+- __dt__19CEventNewGangMemberFv
+- __dt__25CEventDontJoinPlayerGroupFv
+- __dt__32CEventPlayerCommandToGroupGatherFv
+constants:
+  EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x15c: 0x00663668
+  EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x17c: 0x0066366C
+  EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x1bc: 0x00663680
+  FindPedToAttack__10CPlayerPedFv+0x30: 0x006634F8
+  FindTargetPriority__10CPlayerPedFP7CEntity+0x64: 0x0066333C
+  GetWeaponRadiusOnScreen__10CPlayerPedFv+0x84: 0x00665190
+  GetWeaponRadiusOnScreen__10CPlayerPedFv+0x94: 0x00665194
+  GetWeaponRadiusOnScreen__10CPlayerPedFv+0xcc: 0x00665198
+  MakeThisPedJoinOurGroup__10CPlayerPedFv+0x440: 0x006651A0
+  ProcessAnimGroups__10CPlayerPedFv+0x20: 0x00663A30
+  ProcessAnimGroups__10CPlayerPedFv+0x224: 0x005F8F90
+  SetPlayerMoveBlendRatio__10CPlayerPedFP7CVector+0xe8: 0x00663688
+  __ct__10CPlayerPedFi+0xa0: 0x005F8F80
+shared:
+  EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x154: 0x006632C0
+  EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x198: 0x0066321C
+  FindPedToAttack__10CPlayerPedFv+0x1dc: 0x00663CB0
+  FindTargetPriority__10CPlayerPedFP7CEntity+0x20: 0x00663988
+  FindTargetPriority__10CPlayerPedFP7CEntity+0x78: 0x006639E8
+  FindTargetPriority__10CPlayerPedFP7CEntity+0xac: 0x00663308
+  LOSBlockedBetweenPeds__FP7CEntityP7CEntity+0x50: 0x006634A4
+copies:
+  EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:
+    EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x15c: 0x00663670
+    EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x17c: 0x00663678
+    EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:0x184: 0x0066367C
+  EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:
+    EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:0x178: 0x00663670
+  FindPedToAttack__10CPlayerPedFv:
+    FindPedToAttack__10CPlayerPedFv+0x1dc: 0x006635FC
+  FindTargetPriority__10CPlayerPedFP7CEntity:
+    FindTargetPriority__10CPlayerPedFP7CEntity+0x20: 0x0066364C
+    FindTargetPriority__10CPlayerPedFP7CEntity+0x78: 0x00663674

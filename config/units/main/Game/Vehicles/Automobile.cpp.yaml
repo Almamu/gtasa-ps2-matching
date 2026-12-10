@@ -1,0 +1,100 @@
+src: src/Game/Vehicles/Automobile.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddMovingCollisionSpeed__11CAutomobileFR7CVector
+- BoostJumpControl__11CAutomobileFv
+- BreakTowLink__11CAutomobileFv
+- BurstTyre__11CAutomobileFUcb
+- ClearHeliOrientation__11CAutomobileFv
+- CloneEditable__28CEventVehicleDamageCollisionCFv
+- CloseAllDoors__11CAutomobileFv
+- CustomCarPlate_AfterRenderingStop__11CAutomobileFP17CVehicleModelInfo
+- CustomCarPlate_BeforeRenderingStart__11CAutomobileFP17CVehicleModelInfo
+- DeadPedMakesTyresBloody__4CPedFv
+- DoHeliDustEffect__11CAutomobileFff
+- DoHoverSuspensionRatios__11CAutomobileFv
+- DoSoftGroundResistance__11CAutomobileFRUi
+- FixDoor__11CAutomobileFi6eDoors
+- FixPanel__11CAutomobileFi7ePanels
+- FixTyre__11CAutomobileF7eWheels
+- Fix__11CAutomobileFv
+- FlagToDestroyWhenNextProcessed__8CVehicleFv
+- GetCarPitch__11CAutomobileFv
+- GetCarRoll__11CAutomobileFv
+- GetComponentWorldPosition__11CAutomobileFiR7CVector
+- GetCurrentAtomicObjectCB__FP8RwObjectPv
+- GetDooorAngleOpenRatio__11CAutomobileCF6eDoors
+- GetDooorAngleOpenRatio__11CAutomobileCFUi
+- GetEventType__28CEventVehicleDamageCollisionCFv
+- GetMovingCollisionOffset__11CAutomobileFv
+- GetNumContactWheels__11CAutomobileFv
+- GetTowBarPos__11CAutomobileFR7CVectorbP8CVehicle
+- GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle
+- HideAllComps__11CAutomobileFv
+- IsComponentPresent__11CAutomobileCFi
+- IsDoorClosed__11CAutomobileCF6eDoors
+- IsDoorClosed__11CAutomobileCFUi
+- IsDoorFullyOpen__11CAutomobileCF6eDoors
+- IsDoorFullyOpen__11CAutomobileCFUi
+- IsDoorMissing__11CAutomobileCF6eDoors
+- IsDoorMissing__11CAutomobileCFUi
+- IsDoorReady__11CAutomobileCF6eDoors
+- IsDoorReady__11CAutomobileCFUi
+- IsInAir__11CAutomobileFv
+- IsOpenTopCar__11CAutomobileCFv
+- IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
+- MakeTyresMuddySectorList__4CPedFR8CPtrList
+- NitrousControl__11CAutomobileFSc
+- OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
+- PlaceOnRoadProperly__11CAutomobileFv
+- PlayCarHorn__11CAutomobileFv
+- PlayHornIfNecessary__11CAutomobileFv
+- PopBoot__11CAutomobileFv
+- PopDoor__11CAutomobileFi6eDoorsb
+- ProcessAutoBusDoors__11CAutomobileFv
+- ProcessControlCollisionCheck__11CAutomobileFb
+- ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint
+- ProcessFlyingCarStuff__11CAutomobileFv
+- ProcessSuspension__11CAutomobileFv
+- RcbanditCheck1CarWheels__11CAutomobileCFR8CPtrList
+- RcbanditCheckHitWheels__11CAutomobileCFv
+- ReduceHornCounter__11CAutomobileFv
+- RemoveBonnetInPedCollision__11CAutomobileFv
+- RemoveRefsToVehicle__11CAutomobileFP7CEntity
+- ResetSuspension__11CAutomobileFv
+- ScanForCrimes__11CAutomobileFv
+- SetBumperDamage__11CAutomobileF7ePanelsb
+- SetDoorDamage__11CAutomobileF6eDoorsb
+- SetHeliOrientation__11CAutomobileFf
+- SetModelIndex__11CAutomobileFUi
+- SetPanelDamage__11CAutomobileF7ePanelsb
+- SetTaxiLight__11CAutomobileFb
+- SetTotalDamage__11CAutomobileFb
+- SetTowLink__11CAutomobileFP8CVehicleb
+- SetUpWheelColModel__11CAutomobileFP9CColModel
+- SetupDamageAfterLoad__11CAutomobileFv
+- SetupModelNodes__11CAutomobileFv
+- SetupSuspensionLines__11CAutomobileFv
+- ShowAllComps__11CAutomobileFv
+- SpawnFlyingComponent__11CAutomobileFiUi
+- StopNitroEffect__11CAutomobileFv
+- TankControl__11CAutomobileFv
+- Teleport__11CAutomobileF7CVectorUc
+- TellHeliToGoToCoors__11CAutomobileFfffff
+- TellPlaneToGoToCoors__11CAutomobileFfffff
+- __ct__11CAutomobileFiUcUc
+- __dt__11CAutomobileFv
+- __dt__28CEventVehicleDamageCollisionFv
+constants:
+  AddMovingCollisionSpeed__11CAutomobileFR7CVector+0x298: 0x00664E00
+  DoHeliDustEffect__11CAutomobileFff+0x32c: 0x005F7D00
+  ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint+0x740: 0x00664E58
+  ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint+0x7d4: 0x0066B3D0
+  ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint+0x7d8: 0x00664E5C
+  ProcessSuspension__11CAutomobileFv+0x68c: 0x005F7CF0
+  RcbanditCheck1CarWheels__11CAutomobileCFR8CPtrList+0x3c: 0x0066B3DC
+  RcbanditCheck1CarWheels__11CAutomobileCFR8CPtrList+0x58: 0x0068AB10
+  SpawnFlyingComponent__11CAutomobileFiUi+0x118: 0x0064BA00
+  pOldMatTexture: 0x0066B3CC
+  vecTURBAR: 0x0064BAC0
+  vecTURRET_CENTRE: 0x0064BAA0

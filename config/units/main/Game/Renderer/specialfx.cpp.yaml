@@ -1,0 +1,70 @@
+src: src/Game/Renderer/specialfx.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddMarker__9C3dMarkerFUiUsfUcUcUcUcUsfs
+- AddTrace__13CBulletTracesFP7CVectorP7CVectoriP7CEntity
+- BuildCamMatrix__8CMirrorsFP7CMatrix7CVector7CVector
+- BuildCameraMatrixForScreens__8CMirrorsFP7CMatrix
+- DeleteCP__12CCheckpointsFUiUs
+- DirectionArrowSet__10C3dMarkersF7CVectorfiiiifff
+- DirectionArrowsDraw__10C3dMarkersFv
+- ForceRender__10C3dMarkersFUc
+- Init__10C3dMarkersFv
+- Init__10CSpecialFXFv
+- Init__11CShinyTextsFv
+- Init__12CCheckpointsFv
+- Init__13CBrightLightsFv
+- Init__13CBulletTracesFv
+- Init__18CMotionBlurStreaksFv
+- Init__8CMirrorsFv
+- LoadMarker__10C3dMarkersFPCc
+- MarkerAtomicCB__FP8RpAtomicPv
+- PlaceMarkerCone__10C3dMarkersFUiR7CVectorfUcUcUcUcUsfsUc
+- PlaceMarkerSet__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfs
+- PlaceMarker__12CCheckpointsFUiUsR7CVectorR7CVectorfUcUcUcUcUsfs
+- RegisterOne__11CShinyTextsF7CVector7CVector7CVector7CVectorffffffffUcUcUcUcf
+- RegisterStreak__18CMotionBlurStreaksFUiUcUcUcUc7CVector7CVector
+- RemoveRefsCB__FP8RpAtomicPv
+- RenderOutGeometryBuffer__11CShinyTextsFv
+- RenderOutGeometryBuffer__13CBrightLightsFv
+- Render__10C3dMarkersFv
+- Render__10CSpecialFXFv
+- Render__11CCheckpointFv
+- Render__11CShinyTextsFv
+- Render__12CCheckpointsFv
+- Render__13CBrightLightsFv
+- Render__13CBulletTracesFv
+- Render__18CMotionBlurStreaksFv
+- Render__27CRegisteredMotionBlurStreakFv
+- Render__9C3dMarkerFv
+- ShutDown__8CMirrorsFv
+- Shutdown__10C3dMarkersFv
+- Shutdown__10CSpecialFXFv
+- UpdatePos__12CCheckpointsFUiR7CVector
+- Update__10C3dMarkersFv
+- Update__10CSpecialFXFv
+- Update__12CBulletTraceFv
+- Update__12CCheckpointsFv
+- Update__13CBulletTracesFv
+- Update__18CMotionBlurStreaksFv
+- Update__27CRegisteredMotionBlurStreakFv
+- User3dMarkerAtomicCB__10C3dMarkersFP8RpAtomicPv
+- User3dMarkerDelete__10C3dMarkersFi
+- User3dMarkerSet__10C3dMarkersFfffi
+- User3dMarkersDraw__10C3dMarkersFv
+constants:
+  Init__10C3dMarkersFv+0xb8: 0x005FFFE8
+  Init__10C3dMarkersFv+0x114: 0x00667544
+  Init__10C3dMarkersFv+0x118: 0x005FFFF8
+  Init__10C3dMarkersFv+0x128: 0x00667548
+  Init__10C3dMarkersFv+0x138: 0x00600008
+  Init__10CSpecialFXFv+0x148: 0x005FFF48
+  Init__10CSpecialFXFv+0x164: 0x005FFF58
+  Render__10C3dMarkersFv+0x1c: 0x0081B050
+  Render__10C3dMarkersFv+0x28: 0x0081B060
+  Render__11CCheckpointFv+0x3c: 0x0064DC90
+  Render__13CBrightLightsFv+0x644: 0x00667540
+  Render__13CBulletTracesFv+0x4: 0x005FFF70
+  StreakIndexList: 0x0081AE20
+  StreakVertices: 0x0081AE40
+  Update__12CCheckpointsFv+0x40c: 0x00667550

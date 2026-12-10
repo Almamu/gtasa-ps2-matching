@@ -1,0 +1,14 @@
+src: src/Game/Audio/AEGlobalWeaponAudioEntity.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddAudioEvent__26CAEGlobalWeaponAudioEntityFi11eWeaponTypeP9CPhysical
+- PickAmbientGunFire__26CAEGlobalWeaponAudioEntityFRiR11eWeaponTypeRi
+- ProjectileFire__26CAEGlobalWeaponAudioEntityF11eWeaponTypeP9CPhysicali
+- ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv
+constants:
+  ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv+0x10: 0x0066CBF0
+  ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv+0x18: 0x0088D560
+  ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv+0x30: 0x0066CBEC
+  ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv+0x218: 0x0066CBF4
+  ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv+0x220: 0x0066CBF8
+  ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv+0x228: 0x0066CBFC

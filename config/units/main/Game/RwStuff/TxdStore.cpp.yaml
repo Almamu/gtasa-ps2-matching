@@ -1,0 +1,35 @@
+src: src/Game/RwStuff/TxdStore.cpp
+matched:
+- AddRef__9CTxdStoreFi
+- AddTxdSlot__9CTxdStoreFPCc
+- Create__9CTxdStoreFi
+- Delete__22CPool_LT_6TxdDef_CM_6TxdDef_GT_FP6TxdDef
+- FindTxdSlot__9CTxdStoreFPCc
+- FinishLoadTxd__9CTxdStoreFiP8RwStream
+- GetJustIndex__22CPool_LT_6TxdDef_CM_6TxdDef_GT_FP6TxdDef
+- GetNumRefs__9CTxdStoreFi
+- GetSpecialTxdSlot__9CTxdStoreFi
+- Initialise__9CTxdStoreFv
+- LoadTxd__9CTxdStoreFiP8RwStream
+- New__22CPool_LT_6TxdDef_CM_6TxdDef_GT_Fv
+- PluginAttach__9CTxdStoreFv
+- PopCurrentTxd__9CTxdStoreFv
+- PushCurrentTxd__9CTxdStoreFv
+- RemoveIfRefCountIsGreaterThanOne__FP9RwTexturePv
+- RemoveRefWithoutDelete__9CTxdStoreFi
+- RemoveRef__9CTxdStoreFi
+- RemoveTxdSlot__9CTxdStoreFi
+- RemoveTxd__9CTxdStoreFi
+- SetCurrentTxd__9CTxdStoreFi
+- SetTxdParent__9CTxdStoreFP15RwTexDictionaryP15RwTexDictionary
+- StartLoadTxd__9CTxdStoreFiP8RwStream
+- TxdParentConstructor__FPvii
+- TxdParentCopyConstructor__FPvPCvii
+- TxdParentDestructor__FPvii
+- TxdStoreFindCB__9CTxdStoreFPCc
+- TxdStoreLoadCB__FPCcPCc
+constants:
+  Initialise__9CTxdStoreFv+0x28: 0x006000C0
+  Initialise__9CTxdStoreFv+0x54: 0x006677F8
+  gSpecialSlots: 0x0066C160
+  ms_txdPluginOffset: 0x0066C168

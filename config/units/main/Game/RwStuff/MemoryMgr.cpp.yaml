@@ -1,0 +1,33 @@
+src: src/Game/RwStuff/MemoryMgr.cpp
+matched:
+- FreeAlign__10CMemoryMgrFPv
+- Free__10CMemoryMgrFPv
+- GetLargestFreeBlock__10CMemoryMgrFv
+- GetMemoryUsed__10CMemoryMgrFi
+- InitScratchPad__10CMemoryMgrFv
+- Init__10CMemoryMgrFv
+- InternalRealloc__10CMemoryMgrFPvUi
+- LockScratchPad__10CMemoryMgrFv
+- MallocFromScratchPad__10CMemoryMgrFUi
+- Malloc__10CMemoryMgrFUiUi
+- MoveMemory__10CMemoryMgrFPv
+- MoveMemory__10CMemoryMgrFPvPPvi
+- ObtainMemoryMgrSema__Fi
+- PopMemId__10CMemoryMgrFv
+- PushMemId__10CMemoryMgrFi
+- Realloc__10CMemoryMgrFPvUiUi
+- RegisterFree__10CMemoryMgrFPv
+- RegisterMalloc__10CMemoryMgrFPv
+- ReleaseMemoryMgrSema__Fi
+- ReleaseScratchPad__10CMemoryMgrFv
+- SetRestrictMemoryMove__10CMemoryMgrFb
+- __dl__FPv
+- __dla__FPv
+- __nw__FUi
+- __nwa__FUi
+- pop__12CStack_LT_i_CM_16_GT_Fv
+- push__12CStack_LT_i_CM_16_GT_FRCi
+constants:
+  gMainHeap: 0x0066CD80
+  gScratchPadHeap: 0x0066CE20
+  gSmallHeap: 0x0066CDD0

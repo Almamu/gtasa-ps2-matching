@@ -1,0 +1,45 @@
+src: src/Game/Control/gangwars.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddKillToProvocation__9CGangWarsFi
+- AttackWaveOvercome__9CGangWarsFv
+- CalculateTimeTillNextAttack__9CGangWarsFv
+- CanPlayerStartAGangWarHere__9CGangWarsFP9CZoneInfo
+- CheerVictory__9CGangWarsFv
+- ClearSpecificZonesToTriggerGangWar__9CGangWarsFv
+- ClearTheStreets__9CGangWarsFv
+- DoesPlayerControlThisZone__9CGangWarsFP9CZoneInfo
+- DontCreateCivilians__9CGangWarsFv
+- EndGangWar__9CGangWarsFb
+- GangWarFightingGoingOn__9CGangWarsFv
+- GangWarGoingOn__9CGangWarsFv
+- InitAtStartOfGame__9CGangWarsFv
+- MakeEnemyGainInfluenceInZone__9CGangWarsFii
+- MakePlayerGainInfluenceInZone__9CGangWarsFf
+- PickZoneToAttack__9CGangWarsFv
+- ReleaseCarsInAttackWave__9CGangWarsFv
+- ReleasePedsInAttackWave__9CGangWarsFbb
+- SetSpecificZoneToTriggerGangWar__9CGangWarsFi
+- StartDefensiveGangWar__9CGangWarsFv
+- StartOffensiveGangWar__9CGangWarsFv
+- StrengthenPlayerInfluenceInZone__9CGangWarsFi
+- TellGangMembersTo__9CGangWarsFi
+- TellStreamingWhichGangsAreNeeded__9CGangWarsFPi
+- UpdateTerritoryUnderControlPercentage__9CGangWarsFv
+constants:
+  CheerVictory__9CGangWarsFv+0x4c: 0x006687C0
+  CheerVictory__9CGangWarsFv+0x90: 0x006687C4
+  CheerVictory__9CGangWarsFv+0xd0: 0x006687C8
+  CheerVictory__9CGangWarsFv+0x110: 0x006687CC
+  CheerVictory__9CGangWarsFv+0x150: 0x006687D0
+  CheerVictory__9CGangWarsFv+0x190: 0x006687D4
+  CheerVictory__9CGangWarsFv+0x1d0: 0x006687D8
+  CheerVictory__9CGangWarsFv+0x210: 0x006687DC
+  CheerVictory__9CGangWarsFv+0x250: 0x006687E0
+  CheerVictory__9CGangWarsFv+0x290: 0x006687E8
+  CheerVictory__9CGangWarsFv+0x2d0: 0x006687F0
+  CheerVictory__9CGangWarsFv+0x310: 0x006687F4
+  StartDefensiveGangWar__9CGangWarsFv+0x24: 0x006686F8
+  StartDefensiveGangWar__9CGangWarsFv+0xec: 0x00668700
+  StartOffensiveGangWar__9CGangWarsFv+0x10c: 0x006686E8
+  StartOffensiveGangWar__9CGangWarsFv+0x130: 0x006686F0

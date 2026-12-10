@@ -1,0 +1,286 @@
+src: src/Game/Core/FileLoader_overlay.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddTexDictionaries__11CFileLoaderFP15RwTexDictionaryP15RwTexDictionary
+- FindPedRaceFromName__11CPopulationFPc
+- FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
+- Init__20CLinkList_LT_P7CEntity_GT_Fi
+- Load2dEffect__11CFileLoaderFPCc
+- LoadAnimatedClumpObject__11CFileLoaderFPCc
+- LoadAtomicFile__11CFileLoaderFPCc
+- LoadAudioZone__11CFileLoaderFPCc
+- LoadCarGenerator__11CFileLoaderFPCci
+- LoadCarPathNode__11CFileLoaderFPCciib
+- LoadClumpFile__11CFileLoaderFPCc
+- LoadClumpObject__11CFileLoaderFPCc
+- LoadCollisionFileFirstTime__11CFileLoaderFPUcUiUc
+- LoadCullZone__11CFileLoaderFPCc
+- LoadEntryExit__11CFileLoaderFPCc
+- LoadGarage__11CFileLoaderFPCc
+- LoadObject__11CFileLoaderFPCc
+- LoadOcclusionVolume__11CFileLoaderFPCcPCc
+- LoadPathHeader__11CFileLoaderFPCcRi
+- LoadPedObject__11CFileLoaderFPCc
+- LoadPedPathNode__11CFileLoaderFPCcii
+- LoadPickup__11CFileLoaderFPCc
+- LoadTXDParent__11CFileLoaderFPCc
+- LoadTexDictionary__11CFileLoaderFPCc
+- LoadTimeCyclesModifier__11CFileLoaderFPCc
+- LoadTimeObject__11CFileLoaderFPCc
+- LoadVehicleColours__17CVehicleModelInfoFv
+- LoadVehicleObject__11CFileLoaderFPCc
+- LoadWeaponObject__11CFileLoaderFPCc
+- LoadZone__11CFileLoaderFPCc
+- MatchAllModelStrings__Fv
+- __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
+constants:
+  Load2dEffect__11CFileLoaderFPCc+0x4: 0x008969A8
+  Load2dEffect__11CFileLoaderFPCc+0x58: 0x008969B8
+  Load2dEffect__11CFileLoaderFPCc+0xd8: 0x00897B30
+  Load2dEffect__11CFileLoaderFPCc+0xf8: 0x008968B0
+  Load2dEffect__11CFileLoaderFPCc+0x100: 0x008968E0
+  Load2dEffect__11CFileLoaderFPCc+0x108: 0x00896910
+  Load2dEffect__11CFileLoaderFPCc+0x110: 0x00896940
+  Load2dEffect__11CFileLoaderFPCc+0x120: 0x008969D0
+  Load2dEffect__11CFileLoaderFPCc+0x280: 0x00896A00
+  Load2dEffect__11CFileLoaderFPCc+0x378: 0x00896A20
+  Load2dEffect__11CFileLoaderFPCc+0x480: 0x00896A50
+  Load2dEffect__11CFileLoaderFPCc+0x504: 0x00896A70
+  Load2dEffect__11CFileLoaderFPCc+0x56c: 0x00896968
+  Load2dEffect__11CFileLoaderFPCc+0x570: 0x00896978
+  Load2dEffect__11CFileLoaderFPCc+0x580: 0x00896988
+  Load2dEffect__11CFileLoaderFPCc+0x588: 0x00896998
+  Load2dEffect__11CFileLoaderFPCc+0x62c: 0x00896AB0
+  Load2dEffect__11CFileLoaderFPCc+0x92c: 0x00896B30
+  Load2dEffect__11CFileLoaderFPCc+0x990: 0x00896B60
+  Load2dEffect__11CFileLoaderFPCc+0x9cc: 0x00896B80
+  Load2dEffect__11CFileLoaderFPCc+0xa5c: 0x00896BA0
+  LoadAnimatedClumpObject__11CFileLoaderFPCc+0x4: 0x00896760
+  LoadAnimatedClumpObject__11CFileLoaderFPCc+0x20: 0x00896750
+  LoadAudioZone__11CFileLoaderFPCc+0x4: 0x00896E20
+  LoadAudioZone__11CFileLoaderFPCc+0x94: 0x00896E40
+  LoadCarGenerator__11CFileLoaderFPCci+0x34: 0x00896D40
+  LoadCarPathNode__11CFileLoaderFPCciib+0x3c: 0x00896880
+  LoadClumpObject__11CFileLoaderFPCc+0x4: 0x00896738
+  LoadCullZone__11CFileLoaderFPCc+0x4: 0x00896DA0
+  LoadCullZone__11CFileLoaderFPCc+0xf4: 0x00896DD0
+  LoadEntryExit__11CFileLoaderFPCc+0x4: 0x00896C70
+  LoadGarage__11CFileLoaderFPCc+0x4: 0x00896CB0
+  LoadObject__11CFileLoaderFPCc+0x4: 0x00896608
+  LoadObject__11CFileLoaderFPCc+0x58: 0x00896618
+  LoadObject__11CFileLoaderFPCc+0xc0: 0x00896630
+  LoadObject__11CFileLoaderFPCc+0xf4: 0x00896650
+  LoadObject__11CFileLoaderFPCc+0x12c: 0x00896670
+  LoadOcclusionVolume__11CFileLoaderFPCcPCc+0x20: 0x00896E00
+  LoadPathHeader__11CFileLoaderFPCcRi+0x8: 0x00896840
+  LoadPedObject__11CFileLoaderFPCc+0x4: 0x00896810
+  LoadPedPathNode__11CFileLoaderFPCcii+0x34: 0x00896850
+  LoadPickup__11CFileLoaderFPCc+0x4: 0x00896D68
+  LoadPickup__11CFileLoaderFPCc+0x58: 0x00897BA0
+  LoadTimeCyclesModifier__11CFileLoaderFPCc+0x4: 0x00896CE0
+  LoadTimeObject__11CFileLoaderFPCc+0x4: 0x00896690
+  LoadTimeObject__11CFileLoaderFPCc+0x68: 0x008966A8
+  LoadTimeObject__11CFileLoaderFPCc+0xd4: 0x008966C0
+  LoadTimeObject__11CFileLoaderFPCc+0x11c: 0x008966E0
+  LoadTimeObject__11CFileLoaderFPCc+0x16c: 0x00896700
+  LoadVehicleColours__17CVehicleModelInfoFv+0x4: 0x008979B0
+  LoadVehicleColours__17CVehicleModelInfoFv+0x220: 0x008979C8
+  LoadVehicleColours__17CVehicleModelInfoFv+0x2a4: 0x008979E0
+  LoadVehicleColours__17CVehicleModelInfoFv+0x394: 0x00897A20
+  LoadVehicleObject__11CFileLoaderFPCc+0x84: 0x00896780
+  LoadVehicleObject__11CFileLoaderFPCc+0x430: 0x008967B0
+  LoadVehicleObject__11CFileLoaderFPCc+0x458: 0x008967C0
+  LoadVehicleObject__11CFileLoaderFPCc+0x480: 0x008967D0
+  LoadVehicleObject__11CFileLoaderFPCc+0x528: 0x008967E0
+  LoadVehicleObject__11CFileLoaderFPCc+0x550: 0x008967F0
+  LoadVehicleObject__11CFileLoaderFPCc+0x578: 0x00896800
+  LoadWeaponObject__11CFileLoaderFPCc+0x4: 0x00896720
+  LoadZone__11CFileLoaderFPCc+0x4: 0x00896D80
+  MatchAllModelStrings__Fv+0x4: 0x00896EA8
+  MatchAllModelStrings__Fv+0x18: 0x00896EB8
+  MatchAllModelStrings__Fv+0x28: 0x00896EC8
+  MatchAllModelStrings__Fv+0x38: 0x00896ED8
+  MatchAllModelStrings__Fv+0x48: 0x00896EF0
+  MatchAllModelStrings__Fv+0x58: 0x00896F08
+  MatchAllModelStrings__Fv+0x68: 0x00896F18
+  MatchAllModelStrings__Fv+0x84: 0x00896F28
+  MatchAllModelStrings__Fv+0x94: 0x00896F38
+  MatchAllModelStrings__Fv+0xa4: 0x00896F48
+  MatchAllModelStrings__Fv+0xc0: 0x00896F58
+  MatchAllModelStrings__Fv+0xd0: 0x00896F68
+  MatchAllModelStrings__Fv+0xe0: 0x00896F78
+  MatchAllModelStrings__Fv+0xf0: 0x00896F88
+  MatchAllModelStrings__Fv+0x100: 0x00896F98
+  MatchAllModelStrings__Fv+0x110: 0x00896FB0
+  MatchAllModelStrings__Fv+0x120: 0x00896FD0
+  MatchAllModelStrings__Fv+0x130: 0x00896FE8
+  MatchAllModelStrings__Fv+0x140: 0x00896FF8
+  MatchAllModelStrings__Fv+0x150: 0x00897008
+  MatchAllModelStrings__Fv+0x160: 0x00897018
+  MatchAllModelStrings__Fv+0x170: 0x00897030
+  MatchAllModelStrings__Fv+0x180: 0x00897048
+  MatchAllModelStrings__Fv+0x190: 0x00897058
+  MatchAllModelStrings__Fv+0x1a0: 0x00897068
+  MatchAllModelStrings__Fv+0x1b0: 0x00897078
+  MatchAllModelStrings__Fv+0x1c0: 0x00897090
+  MatchAllModelStrings__Fv+0x1d0: 0x008970A8
+  MatchAllModelStrings__Fv+0x1e0: 0x008970B8
+  MatchAllModelStrings__Fv+0x1f0: 0x008970C8
+  MatchAllModelStrings__Fv+0x200: 0x008970E0
+  MatchAllModelStrings__Fv+0x210: 0x008970F0
+  MatchAllModelStrings__Fv+0x220: 0x00897100
+  MatchAllModelStrings__Fv+0x230: 0x00897110
+  MatchAllModelStrings__Fv+0x240: 0x00897120
+  MatchAllModelStrings__Fv+0x250: 0x00897130
+  MatchAllModelStrings__Fv+0x284: 0x00897140
+  MatchAllModelStrings__Fv+0x294: 0x00897150
+  MatchAllModelStrings__Fv+0x2a4: 0x00897160
+  MatchAllModelStrings__Fv+0x2b4: 0x00897170
+  MatchAllModelStrings__Fv+0x2c4: 0x00897180
+  MatchAllModelStrings__Fv+0x2d4: 0x00897190
+  MatchAllModelStrings__Fv+0x314: 0x008971A0
+  MatchAllModelStrings__Fv+0x324: 0x008971B0
+  MatchAllModelStrings__Fv+0x334: 0x008971C0
+  MatchAllModelStrings__Fv+0x344: 0x008971D0
+  MatchAllModelStrings__Fv+0x354: 0x008971E0
+  MatchAllModelStrings__Fv+0x364: 0x008971F0
+  MatchAllModelStrings__Fv+0x374: 0x00897200
+  MatchAllModelStrings__Fv+0x384: 0x00897210
+  MatchAllModelStrings__Fv+0x394: 0x00897220
+  MatchAllModelStrings__Fv+0x3a4: 0x00897230
+  MatchAllModelStrings__Fv+0x3c0: 0x00897240
+  MatchAllModelStrings__Fv+0x3d0: 0x00897250
+  MatchAllModelStrings__Fv+0x3e0: 0x00897260
+  MatchAllModelStrings__Fv+0x3fc: 0x00897270
+  MatchAllModelStrings__Fv+0x40c: 0x00897280
+  MatchAllModelStrings__Fv+0x41c: 0x00897290
+  MatchAllModelStrings__Fv+0x42c: 0x008972A0
+  MatchAllModelStrings__Fv+0x454: 0x008972B0
+  MatchAllModelStrings__Fv+0x464: 0x008972C0
+  MatchAllModelStrings__Fv+0x474: 0x008972D0
+  MatchAllModelStrings__Fv+0x484: 0x008972E0
+  MatchAllModelStrings__Fv+0x494: 0x00897300
+  MatchAllModelStrings__Fv+0x4a4: 0x00897310
+  MatchAllModelStrings__Fv+0x4b4: 0x00897320
+  MatchAllModelStrings__Fv+0x4c4: 0x00897330
+  MatchAllModelStrings__Fv+0x4e0: 0x00897340
+  MatchAllModelStrings__Fv+0x4f0: 0x00897350
+  MatchAllModelStrings__Fv+0x50c: 0x00897360
+  MatchAllModelStrings__Fv+0x51c: 0x00897370
+  MatchAllModelStrings__Fv+0x52c: 0x00897380
+  MatchAllModelStrings__Fv+0x53c: 0x00897390
+  MatchAllModelStrings__Fv+0x54c: 0x008973A0
+  MatchAllModelStrings__Fv+0x55c: 0x008973B0
+  MatchAllModelStrings__Fv+0x578: 0x008973C0
+  MatchAllModelStrings__Fv+0x594: 0x008973D0
+  MatchAllModelStrings__Fv+0x5d4: 0x008973E0
+  MatchAllModelStrings__Fv+0x5e4: 0x008973F0
+  MatchAllModelStrings__Fv+0x5f4: 0x00897400
+  MatchAllModelStrings__Fv+0x604: 0x00897410
+  MatchAllModelStrings__Fv+0x614: 0x00897420
+  MatchAllModelStrings__Fv+0x624: 0x00897430
+  MatchAllModelStrings__Fv+0x640: 0x00897440
+  MatchAllModelStrings__Fv+0x650: 0x00897450
+  MatchAllModelStrings__Fv+0x660: 0x00897460
+  MatchAllModelStrings__Fv+0x670: 0x00897470
+  MatchAllModelStrings__Fv+0x680: 0x00897480
+  MatchAllModelStrings__Fv+0x690: 0x00897490
+  MatchAllModelStrings__Fv+0x6a0: 0x008974A0
+  MatchAllModelStrings__Fv+0x6b0: 0x008974B0
+  MatchAllModelStrings__Fv+0x6c0: 0x008974C0
+  MatchAllModelStrings__Fv+0x6d0: 0x008974D0
+  MatchAllModelStrings__Fv+0x6e0: 0x008974E0
+  MatchAllModelStrings__Fv+0x6f0: 0x008974F0
+  MatchAllModelStrings__Fv+0x700: 0x00897500
+  MatchAllModelStrings__Fv+0x710: 0x00897510
+  MatchAllModelStrings__Fv+0x720: 0x00897520
+  MatchAllModelStrings__Fv+0x730: 0x00897530
+  MatchAllModelStrings__Fv+0x740: 0x00897550
+  MatchAllModelStrings__Fv+0x750: 0x00897570
+  MatchAllModelStrings__Fv+0x76c: 0x00897590
+  MatchAllModelStrings__Fv+0x77c: 0x008975A8
+  MatchAllModelStrings__Fv+0x78c: 0x008975C0
+  MatchAllModelStrings__Fv+0x79c: 0x008975D0
+  MatchAllModelStrings__Fv+0x7ac: 0x008975E0
+  MatchAllModelStrings__Fv+0x7bc: 0x008975F0
+  MatchAllModelStrings__Fv+0x7cc: 0x00897600
+  MatchAllModelStrings__Fv+0x7dc: 0x00897610
+  MatchAllModelStrings__Fv+0x7ec: 0x00897620
+  MatchAllModelStrings__Fv+0x7fc: 0x00897630
+  MatchAllModelStrings__Fv+0x80c: 0x00897640
+  MatchAllModelStrings__Fv+0x81c: 0x00897660
+  MatchAllModelStrings__Fv+0x82c: 0x00897680
+  MatchAllModelStrings__Fv+0x83c: 0x008976A0
+  MatchAllModelStrings__Fv+0x84c: 0x008976B8
+  MatchAllModelStrings__Fv+0x85c: 0x008976C8
+  MatchAllModelStrings__Fv+0x86c: 0x008976E0
+  MatchAllModelStrings__Fv+0x87c: 0x008976F0
+  MatchAllModelStrings__Fv+0x898: 0x00897708
+  MatchAllModelStrings__Fv+0x8a8: 0x00897718
+  MatchAllModelStrings__Fv+0x8b8: 0x00897728
+  MatchAllModelStrings__Fv+0x8c8: 0x00897738
+  MatchAllModelStrings__Fv+0x8d8: 0x00897748
+  MatchAllModelStrings__Fv+0x8e8: 0x00897760
+  MatchAllModelStrings__Fv+0x8f8: 0x00897780
+  MatchAllModelStrings__Fv+0x908: 0x008977A0
+  MatchAllModelStrings__Fv+0x918: 0x008977C0
+  MatchAllModelStrings__Fv+0x928: 0x008977D8
+  MatchAllModelStrings__Fv+0x944: 0x008977E8
+  MatchAllModelStrings__Fv+0x960: 0x008977F8
+  MatchAllModelStrings__Fv+0x970: 0x00897808
+  MatchAllModelStrings__Fv+0x980: 0x00897818
+  MatchAllModelStrings__Fv+0x990: 0x00897828
+  MoveTexturesCB__FP9RwTexturePv: 0x0088E0E0
+shared:
+  LoadAnimatedClumpObject__11CFileLoaderFPCc+0x1e8: 0x0066A8F8
+  LoadTXDParent__11CFileLoaderFPCc+0x4: 0x0066A9A8
+  LoadVehicleColours__17CVehicleModelInfoFv+0x14: 0x0066AB04
+  LoadVehicleObject__11CFileLoaderFPCc+0x18: 0x0066A900
+  LoadVehicleObject__11CFileLoaderFPCc+0x34: 0x0066A908
+  LoadVehicleObject__11CFileLoaderFPCc+0x188: 0x0066A910
+  LoadVehicleObject__11CFileLoaderFPCc+0x1d0: 0x0066A918
+  LoadVehicleObject__11CFileLoaderFPCc+0x208: 0x0066A920
+  LoadVehicleObject__11CFileLoaderFPCc+0x240: 0x0066A928
+  LoadVehicleObject__11CFileLoaderFPCc+0x278: 0x0066A930
+  LoadVehicleObject__11CFileLoaderFPCc+0x2b0: 0x0066A938
+  LoadVehicleObject__11CFileLoaderFPCc+0x2d0: 0x0066A940
+  LoadVehicleObject__11CFileLoaderFPCc+0x2f0: 0x0066A948
+  LoadVehicleObject__11CFileLoaderFPCc+0x310: 0x0066A950
+  LoadVehicleObject__11CFileLoaderFPCc+0x348: 0x0066A958
+  LoadVehicleObject__11CFileLoaderFPCc+0x388: 0x0066A960
+  LoadVehicleObject__11CFileLoaderFPCc+0x3c8: 0x0066A968
+  LoadVehicleObject__11CFileLoaderFPCc+0x414: 0x0066A970
+  LoadVehicleObject__11CFileLoaderFPCc+0x4b0: 0x0066A978
+  LoadVehicleObject__11CFileLoaderFPCc+0x4d0: 0x0066A980
+  LoadVehicleObject__11CFileLoaderFPCc+0x4f0: 0x0066A988
+  LoadVehicleObject__11CFileLoaderFPCc+0x510: 0x0066A990
+  LoadVehicleObject__11CFileLoaderFPCc+0x5a8: 0x0066A998
+  LoadVehicleObject__11CFileLoaderFPCc+0x5c8: 0x0066A9A0
+  MatchAllModelStrings__Fv+0x78: 0x0066A9C0
+  MatchAllModelStrings__Fv+0xb4: 0x0066A9C8
+  MatchAllModelStrings__Fv+0x260: 0x0066A9D0
+  MatchAllModelStrings__Fv+0x26c: 0x0066A9D8
+  MatchAllModelStrings__Fv+0x278: 0x0066A9E0
+  MatchAllModelStrings__Fv+0x2e4: 0x0066A9E8
+  MatchAllModelStrings__Fv+0x2f0: 0x0066A9F0
+  MatchAllModelStrings__Fv+0x2fc: 0x0066A9F8
+  MatchAllModelStrings__Fv+0x308: 0x0066AA00
+  MatchAllModelStrings__Fv+0x3b4: 0x0066AA08
+  MatchAllModelStrings__Fv+0x3f0: 0x0066AA10
+  MatchAllModelStrings__Fv+0x43c: 0x0066AA18
+  MatchAllModelStrings__Fv+0x448: 0x0066AA20
+  MatchAllModelStrings__Fv+0x4d4: 0x0066AA28
+  MatchAllModelStrings__Fv+0x500: 0x0066AA30
+  MatchAllModelStrings__Fv+0x56c: 0x0066AA38
+  MatchAllModelStrings__Fv+0x588: 0x0066AA40
+  MatchAllModelStrings__Fv+0x5a4: 0x0066AA48
+  MatchAllModelStrings__Fv+0x5b0: 0x0066AA50
+  MatchAllModelStrings__Fv+0x5bc: 0x0066AA58
+  MatchAllModelStrings__Fv+0x5c8: 0x0066AA60
+  MatchAllModelStrings__Fv+0x634: 0x0066AA68
+  MatchAllModelStrings__Fv+0x760: 0x0066AA70
+  MatchAllModelStrings__Fv+0x88c: 0x0066AA78
+  MatchAllModelStrings__Fv+0x938: 0x0066AA80
+  MatchAllModelStrings__Fv+0x954: 0x0066AA88
+own:
+  Insert__16CLink_LT_P7CEntity_GT_FP16CLink_LT_P7CEntity_GT_: 0x008962F0

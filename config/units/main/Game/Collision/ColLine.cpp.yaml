@@ -1,0 +1,4 @@
+src: src/Game/Collision/ColLine.cpp
+matched:
+- Set__8CColLineFRC7CVectorRC7CVector
+- __ct__8CColLineFRC7CVectorRC7CVector

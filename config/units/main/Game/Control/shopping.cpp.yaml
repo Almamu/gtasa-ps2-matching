@@ -1,0 +1,90 @@
+src: src/Game/Control/shopping.cpp
+flags: -O4 -pragma 'cpp_extensions on'
+matched:
+- AddPriceModifier__9CShoppingFUii
+- Buy__9CShoppingFUii
+- FindItem__9CShoppingFUi
+- FindSectionInSection__9CShoppingFiPCcPCc
+- FindSection__9CShoppingFiPCc
+- GetChangingStatIndex__FPCc
+- GetExtraInfo__9CShoppingFUii
+- GetItemIndex__9CShoppingFUi
+- GetKey__9CShoppingFPCci
+- GetNameTag__9CShoppingFUi
+- GetNextSection__9CShoppingFi
+- GetPriceSectionFromName__9CShoppingFPCc
+- GetPrice__9CShoppingFUi
+- GetStatFromChangingStatIndex__Fi
+- HasPlayerBought__9CShoppingFUi
+- IncrementStat2__9CShoppingFii
+- IncrementStat__9CShoppingFii
+- IsValidModForVehicle__FUiP8CVehicle
+- LoadPrices__9CShoppingFPCc
+- LoadShop__9CShoppingFPCc
+- LoadStats__9CShoppingFv
+- RemoveLoadedPrices__9CShoppingFv
+- RemoveLoadedShop__9CShoppingFv
+- RemovePriceModifier__9CShoppingFUi
+- RestoreClothesState__9CShoppingFv
+- RestoreVehicleMods__9CShoppingFv
+- SetPlayerHasBought__9CShoppingFUi
+- ShutdownForRestart__9CShoppingFv
+- StoreClothesState__9CShoppingFv
+- StoreVehicleMods__9CShoppingFv
+- UpdateStats__9CShoppingFib
+constants:
+  BuyCarMod__FUi: 0x004F2A20
+  Buy__9CShoppingFUii+0x104: 0x00651ED0
+  FindSection__9CShoppingFiPCc+0x20: 0x0066853C
+  FindSection__9CShoppingFiPCc+0x48: 0x00668540
+  GetChangingStatIndex__FPCc+0x10: 0x00668468
+  GetChangingStatIndex__FPCc+0x20: 0x0066846C
+  GetChangingStatIndex__FPCc+0x38: 0x00668470
+  GetChangingStatIndex__FPCc+0x50: 0x00668478
+  GetChangingStatIndex__FPCc+0x68: 0x00668480
+  GetChangingStatIndex__FPCc+0x80: 0x00668488
+  GetChangingStatIndex__FPCc+0x98: 0x00626BA8
+  GetNextSection__9CShoppingFi+0x1c: 0x00668548
+  GetNextSection__9CShoppingFi+0x38: 0x00668550
+  GetStatFromChangingStatIndex__Fi+0x0: 0x00626B90
+  LoadPrices__9CShoppingFPCc+0x4c: 0x00626BE0
+  LoadPrices__9CShoppingFPCc+0x50: 0x006684C4
+  LoadPrices__9CShoppingFPCc+0x6c: 0x006684C8
+  LoadPrices__9CShoppingFPCc+0x94: 0x006684D0
+  LoadPrices__9CShoppingFPCc+0xe0: 0x006684D4
+  LoadPrices__9CShoppingFPCc+0x14c: 0x006684DC
+  LoadPrices__9CShoppingFPCc+0x168: 0x006684D8
+  LoadPrices__9CShoppingFPCc+0x1b0: 0x006684E0
+  LoadPrices__9CShoppingFPCc+0x210: 0x006684E4
+  LoadPrices__9CShoppingFPCc+0x220: 0x006684E8
+  LoadPrices__9CShoppingFPCc+0x2b8: 0x006684EC
+  LoadPrices__9CShoppingFPCc+0x2c4: 0x006684F0
+  LoadPrices__9CShoppingFPCc+0x2d0: 0x006684F4
+  LoadPrices__9CShoppingFPCc+0x2dc: 0x006684F8
+  LoadPrices__9CShoppingFPCc+0x2e8: 0x006684FC
+  LoadShop__9CShoppingFPCc+0x3c: 0x00668500
+  LoadShop__9CShoppingFPCc+0x50: 0x00626C00
+  LoadShop__9CShoppingFPCc+0xd4: 0x00668508
+  LoadShop__9CShoppingFPCc+0xf0: 0x00668510
+  LoadShop__9CShoppingFPCc+0x118: 0x00668518
+  LoadShop__9CShoppingFPCc+0x14c: 0x00668520
+  LoadShop__9CShoppingFPCc+0x168: 0x00668528
+  LoadShop__9CShoppingFPCc+0x18c: 0x00668530
+  LoadShop__9CShoppingFPCc+0x19c: 0x00668538
+  LoadStats__9CShoppingFv+0x4: 0x00626BC0
+  LoadStats__9CShoppingFv+0x14: 0x00668490
+  LoadStats__9CShoppingFv+0x30: 0x00668498
+  LoadStats__9CShoppingFv+0x7c: 0x006684A0
+  LoadStats__9CShoppingFv+0xc8: 0x006684A4
+  LoadStats__9CShoppingFv+0x124: 0x006684A8
+  LoadStats__9CShoppingFv+0x138: 0x006684AC
+  LoadStats__9CShoppingFv+0x144: 0x006684B0
+  LoadStats__9CShoppingFv+0x150: 0x006684B4
+  LoadStats__9CShoppingFv+0x160: 0x006684B8
+  LoadStats__9CShoppingFv+0x170: 0x006684BC
+  LoadStats__9CShoppingFv+0x180: 0x006684C0
+  gClothesHaveBeenStored: 0x0066C6CC
+  gComponentDamageState: 0x0085BB90
+  gPriceMultipliers: 0x00626B80
+  gStoredClothesState: 0x0085BAF0
+  gStoredVehicleMods: 0x0085BB70

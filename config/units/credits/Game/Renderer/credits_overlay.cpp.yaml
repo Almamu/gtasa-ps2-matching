@@ -1,0 +1,3 @@
+src: src/Game/Renderer/credits_overlay.cpp
+matched:
+- PrintCreditSpace__8CCreditsFfRUi

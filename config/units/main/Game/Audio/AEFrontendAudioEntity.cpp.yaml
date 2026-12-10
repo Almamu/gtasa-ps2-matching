@@ -1,0 +1,8 @@
+src: src/Game/Audio/AEFrontendAudioEntity.cpp
+matched:
+- AddAudioEvent__22CAEFrontendAudioEntityFiff
+- IsLoadingTuneActive__22CAEFrontendAudioEntityFv
+- IsRadioTuneSoundActive__22CAEFrontendAudioEntityFv
+- Reset__22CAEFrontendAudioEntityFv
+- UpdateParameters__22CAEFrontendAudioEntityFP8CAESounds
+- VirtualChannelSoundAllocated__22CAEFrontendAudioEntityFsP8CAESound

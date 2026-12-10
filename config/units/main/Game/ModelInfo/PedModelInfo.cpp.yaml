@@ -1,0 +1,12 @@
+src: src/Game/ModelInfo/PedModelInfo.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddXtraAtomics__13CPedModelInfoFP7RpClump
+- AnimatePedColModelSkinnedWorld__13CPedModelInfoFP7RpClump
+- AnimatePedColModelSkinned__13CPedModelInfoFP7RpClump
+- CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
+- DeleteRwObject__13CPedModelInfoFv
+- GetModelType__13CPedModelInfoFv
+- IncrementVoice__13CPedModelInfoFv
+- SetClump__13CPedModelInfoFP7RpClump
+- SetFaceTexture__13CPedModelInfoFP9RwTexture

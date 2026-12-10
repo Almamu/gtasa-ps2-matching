@@ -1,0 +1,10 @@
+src: src/Game/Animation/RpAnimBlend.cpp
+matched:
+- RpAnimBlendAllocateData__FP7RpClump
+- RpAnimBlendCreateAnimationForHierarchy__FP16RpHAnimHierarchy
+- RpAnimBlendKeyFrameInterpolate__FPvPvPvfPv
+- RpAnimBlendPluginAttach__Fv
+constants:
+  AnimBlendClumpCopy__FPvPCvii: 0x0010E8C0
+  AnimBlendClumpCreate__FPvii: 0x0010E860
+  AnimBlendClumpDestroy__FPvii: 0x0010E800

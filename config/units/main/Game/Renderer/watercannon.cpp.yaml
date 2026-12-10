@@ -1,0 +1,14 @@
+src: src/Game/Renderer/watercannon.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Init__12CWaterCannonFv
+- Init__13CWaterCannonsFv
+- Render__12CWaterCannonFv
+- Render__13CWaterCannonsFv
+- Update_OncePerFrame__12CWaterCannonFs
+- Update__13CWaterCannonsFv
+- __ct__12CWaterCannonFv
+- __dt__12CWaterCannonFv
+constants:
+  WaterCannonIndexList: 0x0081BFC0
+  WaterCannonVertices: 0x0081BFF0

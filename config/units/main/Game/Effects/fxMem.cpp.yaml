@@ -1,0 +1,6 @@
+src: src/Game/Effects/fxMem.cpp
+matched:
+- GetMem__14FxMemoryPool_cFii
+- Init__14FxMemoryPool_cFv
+- Optimise__14FxMemoryPool_cFv
+- __ct__14FxMemoryPool_cFv

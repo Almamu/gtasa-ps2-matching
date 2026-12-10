@@ -1,0 +1,59 @@
+src: src/Game/Effects/fx.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddBlood__4Fx_cFR7CVectorR7CVectorif
+- AddBulletImpact__4Fx_cFR7CVectorR7CVectoriif
+- AddDebris__4Fx_cFR7CVectorR6RwRGBAfi
+- AddGlass__4Fx_cFR7CVectorR6RwRGBAfi
+- AddPunchImpact__4Fx_cFR7CVectorR7CVectori
+- AddSparks__4Fx_cFR7CVectorR7CVectorfi7CVectorUcff
+- AddTyreBurst__4Fx_cFR7CVectorR7CVector
+- AddWheelDust__4Fx_cFP8CVehicle7CVectorUcf
+- AddWheelGrass__4Fx_cFP8CVehicle7CVectorUcf
+- AddWheelGravel__4Fx_cFP8CVehicle7CVectorUcf
+- AddWheelMud__4Fx_cFP8CVehicle7CVectorUcf
+- AddWheelSand__4Fx_cFP8CVehicle7CVectorUcf
+- AddWheelSpray__4Fx_cFP8CVehicle7CVectorUcUcf
+- AddWood__4Fx_cFR7CVectorR7CVectorif
+- CreateEntityFx__4Fx_cFP7CEntityPcP5RwV3dP11RwMatrixTag
+- CreateMatFromVec__4Fx_cFP11RwMatrixTagP7CVectorP7CVector
+- DestroyEntityFx__4Fx_cFP7CEntity
+- InitEntitySystems__4Fx_cFv
+- InitStaticSystems__4Fx_cFv
+- Init__4Fx_cFv
+- Render__4Fx_cFP8RwCameraUc
+- Reset__4Fx_cFv
+- TriggerBulletSplash__4Fx_cFR7CVector
+- TriggerFootSplash__4Fx_cFR7CVector
+- TriggerGunshot__4Fx_cFP7CEntityR7CVectorR7CVectorb
+- TriggerTankFire__4Fx_cFR7CVectorR7CVector
+- TriggerWaterHydrant__4Fx_cFR7CVector
+- TriggerWaterSplash__4Fx_cFR7CVector
+constants:
+  AddDebris__4Fx_cFR7CVectorR6RwRGBAfi+0x364: 0x0066C51C
+  CreateMatFromVec__4Fx_cFP11RwMatrixTagP7CVectorP7CVector+0x4: 0x00625AE0
+  InitStaticSystems__4Fx_cFv+0x3c: 0x00625928
+  InitStaticSystems__4Fx_cFv+0x5c: 0x00625938
+  InitStaticSystems__4Fx_cFv+0x80: 0x00625948
+  InitStaticSystems__4Fx_cFv+0xa4: 0x00625958
+  InitStaticSystems__4Fx_cFv+0xc8: 0x00625970
+  InitStaticSystems__4Fx_cFv+0xec: 0x00625988
+  InitStaticSystems__4Fx_cFv+0x110: 0x00625998
+  InitStaticSystems__4Fx_cFv+0x134: 0x006259A8
+  InitStaticSystems__4Fx_cFv+0x158: 0x006259B8
+  InitStaticSystems__4Fx_cFv+0x17c: 0x006259D0
+  InitStaticSystems__4Fx_cFv+0x1a0: 0x006259E8
+  InitStaticSystems__4Fx_cFv+0x1c4: 0x006259F8
+  InitStaticSystems__4Fx_cFv+0x1e8: 0x00625A08
+  InitStaticSystems__4Fx_cFv+0x20c: 0x00625A18
+  InitStaticSystems__4Fx_cFv+0x230: 0x00625A30
+  InitStaticSystems__4Fx_cFv+0x254: 0x00625A40
+  InitStaticSystems__4Fx_cFv+0x278: 0x00625A50
+  Init__4Fx_cFv+0x20: 0x00625910
+  TriggerBulletSplash__4Fx_cFR7CVector+0x90: 0x00625AB8
+  TriggerFootSplash__4Fx_cFR7CVector+0x90: 0x00625AD0
+  TriggerGunshot__4Fx_cFP7CEntityR7CVectorR7CVectorb+0x1c8: 0x00625A70
+  TriggerGunshot__4Fx_cFP7CEntityR7CVectorR7CVectorb+0x20c: 0x00625A80
+  TriggerTankFire__4Fx_cFR7CVectorR7CVector+0xcc: 0x00625A90
+  TriggerWaterHydrant__4Fx_cFR7CVector+0x90: 0x00625A60
+  TriggerWaterSplash__4Fx_cFR7CVector+0x90: 0x00625AA0

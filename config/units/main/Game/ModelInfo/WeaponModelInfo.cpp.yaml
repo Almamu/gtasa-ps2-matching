@@ -1,0 +1,8 @@
+src: src/Game/ModelInfo/WeaponModelInfo.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- GetModelType__16CWeaponModelInfoFv
+- Init__16CWeaponModelInfoFv
+- SetClump__16CWeaponModelInfoFP7RpClump
+constants:
+  SetClump__16CWeaponModelInfoFP7RpClump+0x2c: 0x00604740

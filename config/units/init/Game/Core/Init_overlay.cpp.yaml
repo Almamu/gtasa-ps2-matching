@@ -1,0 +1,127 @@
+src: src/Game/Core/Init_overlay.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CameraCreate__Fiii
+- FindWeaponFireType__11CWeaponInfoFPCc
+- GetHitLevel__16CTaskSimpleFightFPCc
+- GetHitSound__16CTaskSimpleFightFi
+- Init3__5CGameFPCc
+- InitModelIndices__Fv
+- Init__33CLinkList_LT_P19CAnimBlendHierarchy_GT_Fi
+- Initialise__11CWeaponInfoFv
+- Initialise__12CAnimManagerFv
+- Initialise__14CTempColModelsFv
+- Initialise__16cHandlingDataMgrFv
+- Initialise__4CHudFv
+- Initialise__5CFontFv
+- LightsCreate__FP7RpWorld
+- LoadCarGroups__11CPopulationFv
+- LoadEventIndices__19CDecisionMakerTypesFPiPCc
+- LoadMeleeData__16CTaskSimpleFightFv
+- LoadPedGroups__11CPopulationFv
+- LoadPedStats__9CPedStatsFv
+- ReadAnimAssociationDefinitions__12CAnimManagerFv
+constants:
+  FindWeaponFireType__11CWeaponInfoFPCc+0x28: 0x008A25E0
+  FindWeaponFireType__11CWeaponInfoFPCc+0x48: 0x008A25F0
+  FindWeaponFireType__11CWeaponInfoFPCc+0x68: 0x008A2600
+  GetHitSound__16CTaskSimpleFightFi+0x8: 0x008A48C0
+  Init3__5CGameFPCc+0x4: 0x008A1EE0
+  Init3__5CGameFPCc+0x8: 0x008A1EF8
+  Init3__5CGameFPCc+0x50: 0x008A1F10
+  Init3__5CGameFPCc+0x54: 0x008A1F30
+  Initialise__4CHudFv+0x20: 0x008A2168
+  Initialise__5CFontFv+0x18: 0x008A2020
+  Initialise__5CFontFv+0x15c: 0x008A2040
+  Initialise__5CFontFv+0x1b0: 0x008A2058
+  Initialise__5CFontFv+0x1b4: 0x008A2068
+  LoadCarGroups__11CPopulationFv+0x30: 0x008A2620
+  LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x60: 0x008A21E8
+  LoadMeleeData__16CTaskSimpleFightFv+0xbc: 0x008A2630
+  LoadMeleeData__16CTaskSimpleFightFv+0x1bc: 0x008A2640
+  LoadMeleeData__16CTaskSimpleFightFv+0x1e8: 0x008A2650
+  LoadMeleeData__16CTaskSimpleFightFv+0x224: 0x008A2660
+  LoadMeleeData__16CTaskSimpleFightFv+0x28c: 0x008A4890
+  LoadMeleeData__16CTaskSimpleFightFv+0x340: 0x008A2670
+  LoadMeleeData__16CTaskSimpleFightFv+0x488: 0x008A2690
+  LoadMeleeData__16CTaskSimpleFightFv+0x4f0: 0x008A26A0
+  LoadMeleeData__16CTaskSimpleFightFv+0x518: 0x008A26B0
+  LoadPedGroups__11CPopulationFv+0x30: 0x008A2610
+  LoadPedStats__9CPedStatsFv+0x4: 0x008A21A0
+  LoadPedStats__9CPedStatsFv+0x5c: 0x008A21C0
+  ReadAnimAssociationDefinitions__12CAnimManagerFv+0x20: 0x008A23F0
+  ReadAnimAssociationDefinitions__12CAnimManagerFv+0x64: 0x008A2408
+  WeaponFilenames: 0x008A2130
+  WeaponFilenames+0xc: 0x008A2078
+  WeaponFilenames+0x10: 0x008A2088
+  WeaponFilenames+0x14: 0x008A2098
+  WeaponFilenames+0x18: 0x008A20A8
+  WeaponFilenames+0x1c: 0x008A20B8
+  WeaponFilenames+0x20: 0x008A20C8
+  WeaponFilenames+0x24: 0x008A20E0
+  WeaponFilenames+0x28: 0x008A20F0
+  WeaponFilenames+0x2c: 0x008A2100
+  WeaponFilenames+0x30: 0x008A2110
+  WeaponFilenames+0x34: 0x008A2120
+shared:
+  FindWeaponFireType__11CWeaponInfoFPCc+0x4: 0x0066A2F0
+  FindWeaponFireType__11CWeaponInfoFPCc+0x90: 0x0066A2F8
+  FindWeaponFireType__11CWeaponInfoFPCc+0xb0: 0x0066A300
+  Initialise__12CAnimManagerFv+0x34: 0x0066A2A0
+  Initialise__4CHudFv+0x4: 0x0066A230
+  Initialise__5CFontFv+0x4: 0x0066A150
+  Initialise__5CFontFv+0x44: 0x0066A158
+  Initialise__5CFontFv+0x4c: 0x0066A160
+  Initialise__5CFontFv+0x54: 0x0066A168
+  Initialise__5CFontFv+0x5c: 0x0066A170
+  Initialise__5CFontFv+0x154: 0x0066A178
+  Initialise__5CFontFv+0x188: 0x0066A180
+  Initialise__5CFontFv+0x194: 0x0066A188
+  Initialise__5CFontFv+0x19c: 0x0066A190
+  Initialise__5CFontFv+0x1a8: 0x0066A198
+  Initialise__5CFontFv+0x1cc: 0x0066A1A0
+  Initialise__5CFontFv+0x1d8: 0x0066A1A8
+  Initialise__5CFontFv+0x1e0: 0x0066A1B0
+  Initialise__5CFontFv+0x1ec: 0x0066A1B4
+  Initialise__5CFontFv+0x1f4: 0x0066A1B8
+  Initialise__5CFontFv+0x200: 0x0066A1C0
+  Initialise__5CFontFv+0x208: 0x0066A1C8
+  Initialise__5CFontFv+0x214: 0x0066A1D0
+  Initialise__5CFontFv+0x21c: 0x0066A1D8
+  Initialise__5CFontFv+0x228: 0x0066A1E0
+  Initialise__5CFontFv+0x230: 0x0066A1E8
+  Initialise__5CFontFv+0x23c: 0x0066A1EC
+  Initialise__5CFontFv+0x244: 0x0066A1F0
+  Initialise__5CFontFv+0x250: 0x0066A1F4
+  Initialise__5CFontFv+0x258: 0x0066A1F8
+  Initialise__5CFontFv+0x264: 0x0066A1FC
+  Initialise__5CFontFv+0x26c: 0x0066A200
+  Initialise__5CFontFv+0x278: 0x0066A204
+  Initialise__5CFontFv+0x280: 0x0066A208
+  Initialise__5CFontFv+0x28c: 0x0066A20C
+  Initialise__5CFontFv+0x294: 0x0066A210
+  Initialise__5CFontFv+0x2a0: 0x0066A214
+  LoadCarGroups__11CPopulationFv+0x4: 0x0066A318
+  LoadCarGroups__11CPopulationFv+0x34: 0x0066A320
+  LoadCarGroups__11CPopulationFv+0x48: 0x0066A324
+  LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x5c: 0x0066A264
+  LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x74: 0x0066A268
+  LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x80: 0x0066A26C
+  LoadEventIndices__19CDecisionMakerTypesFPiPCc+0xb4: 0x0066A270
+  LoadMeleeData__16CTaskSimpleFightFv+0xd4: 0x0066A328
+  LoadMeleeData__16CTaskSimpleFightFv+0x2ac: 0x0066A330
+  LoadMeleeData__16CTaskSimpleFightFv+0x31c: 0x0066A338
+  LoadMeleeData__16CTaskSimpleFightFv+0x4d4: 0x0066A340
+  LoadPedGroups__11CPopulationFv+0x4: 0x0066A308
+  LoadPedGroups__11CPopulationFv+0x34: 0x0066A310
+  LoadPedGroups__11CPopulationFv+0x48: 0x0066A314
+  LoadPedStats__9CPedStatsFv+0x14: 0x0066A260
+  ReadAnimAssociationDefinitions__12CAnimManagerFv+0x4: 0x0066A2A4
+  ReadAnimAssociationDefinitions__12CAnimManagerFv+0x24: 0x0066A2A8
+  ReadAnimAssociationDefinitions__12CAnimManagerFv+0xb4: 0x0066A2AC
+  ReadAnimAssociationDefinitions__12CAnimManagerFv+0xd0: 0x0066A2B0
+  WeaponFilenames+0x0: 0x0066A218
+  WeaponFilenames+0x4: 0x0066A220
+  WeaponFilenames+0x8: 0x0066A228
+own:
+  Insert__29CLink_LT_P19CAnimBlendHierarchy_GT_FP29CLink_LT_P19CAnimBlendHierarchy_GT_: 0x00896840

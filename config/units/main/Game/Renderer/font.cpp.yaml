@@ -1,0 +1,55 @@
+src: src/Game/Renderer/font.cpp
+matched:
+- AsciiToGxtChar__FPCcPc
+- FilterOutTokensFromString__5CFontFPc
+- GetNextSpace__5CFontFPc
+- GetNumberLines__5CFontFffPc
+- GetTextRect__5CFontFP5CRectffPc
+- GxtCharStrcat__FPcPc
+- GxtCharStrcpy__FPcPCc
+- GxtCharStrlen__FPCc
+- InitPerFrame__5CFontFv
+- LoadFontValues__5CFontFv
+- MakeUpperCase__FPc
+- ParseToken__5CFontFPcR5CRGBAUcPc
+- PrintStringFromBottom__5CFontFffPc
+- PrintString__5CFontFffPc
+- ProcessStringToDisplay__5CFontFffPc
+- RenderFontBuffer__Fv
+- RenderString__5CFontFffPcPcf
+- SetAlphaFade__5CFontFf
+- SetBackgroundColor__5CFontF5CRGBA
+- SetBackground__5CFontFUcUc
+- SetCentreSize__5CFontFf
+- SetColor__5CFontF5CRGBA
+- SetDropColor__5CFontF5CRGBA
+- SetDropShadowPosition__5CFontFSc
+- SetEdge__5CFontFSc
+- SetFontStyle__5CFontFUc
+- SetJustify__5CFontFUc
+- SetOrientation__5CFontFUc
+- SetProportional__5CFontFUc
+- SetRightJustifyWrap__5CFontFf
+- SetScaleLang__5CFontFff
+- SetScale__5CFontFff
+- SetSlantRefPoint__5CFontFff
+- SetSlant__5CFontFf
+- SetWrapx__5CFontFf
+constants:
+  LoadFontValues__5CFontFv+0x4: 0x00666DD8
+  LoadFontValues__5CFontFv+0x38: 0x005FE9D0
+  LoadFontValues__5CFontFv+0x3c: 0x00666DDC
+  LoadFontValues__5CFontFv+0x8c: 0x00666DE0
+  LoadFontValues__5CFontFv+0x98: 0x005FE9E0
+  LoadFontValues__5CFontFv+0xbc: 0x00666DE4
+  LoadFontValues__5CFontFv+0xd0: 0x005FE9F0
+  LoadFontValues__5CFontFv+0xf4: 0x00666DE8
+  LoadFontValues__5CFontFv+0x110: 0x005FEA00
+  LoadFontValues__5CFontFv+0x134: 0x00666DEC
+  LoadFontValues__5CFontFv+0x180: 0x00666DF0
+  LoadFontValues__5CFontFv+0x1c0: 0x005FEA20
+  LoadFontValues__5CFontFv+0x250: 0x005FEA40
+  LoadFontValues__5CFontFv+0x274: 0x00666DF8
+  ParseToken__5CFontFPcR5CRGBAUcPc+0x34: 0x0064D500
+  fontBuffer: 0x007C2670
+  pFontBufferPosn: 0x0066BCF8

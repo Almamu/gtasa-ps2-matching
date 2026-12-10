@@ -5,7 +5,7 @@
     python tools/build.py main mc    # only some targets
     python tools/build.py --split    # run splat first
     python tools/build.py --analyze  # rerun the analysis split and regenerate the per-symbol config first
-    python tools/build.py --nonmatching  # link every decompiled unit (config/units.yaml), matching or not
+    python tools/build.py --nonmatching  # link every decompiled unit (config/units/), matching or not
 
 The linker script places every segment at its file offset (AT(...)), so `objcopy -O binary` of the linked ELF
 reproduces the original file byte for byte when the disassembly is complete and correct.
@@ -42,7 +42,6 @@ MWCC_FLAGS = ["-nostdinc", "-gccinc", "-wchar_t", "on", "-str", "noreuse", "-Iin
               f"-I{MSL}/MSL_C/MSL_MIPS/Include/PS2/cname", "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/ee/include",
               "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921/include", "-Isrc", "-prefix", "ps2_prefix.h"]
 DEFAULT_CFLAGS = "-O4,p"
-UNITS = ROOT / "config/units.yaml"
 
 TARGETS = {
     "main": {
@@ -214,10 +213,76 @@ def main_symbols_for_overlays(elf: Path, out_dir: Path) -> Path:
     return out
 
 
-def units(target: str) -> list[dict]:
-    """the decompiled units (config/units.yaml) of a target"""
+UNITS_DIR = ROOT / "config/units"
+# a unit file's fields, in this order (anything else after them, sorted)
+UNIT_FIELDS = ("src", "flags", "matched", "constants", "shared", "copies", "borrows", "own")
+
+
+def unit_path(target: str, src: str) -> Path:
+    """config/units/<target>/<the source's path under src/>.yaml"""
+    rel = Path(src).relative_to("src")
+    return UNITS_DIR / target / (str(rel) + ".yaml")
+
+
+_UNIT_CACHE: dict[Path, tuple[int, dict]] = {}
+
+
+def _load_unit(path: Path) -> dict:
     import yaml
-    return (yaml.safe_load(UNITS.read_text()) or {}).get(target) or []
+    mtime = path.stat().st_mtime_ns
+    cached = _UNIT_CACHE.get(path)
+    if cached is None or cached[0] != mtime:
+        loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+        cached = _UNIT_CACHE[path] = (mtime, yaml.load(path.read_text(), Loader=loader) or {})
+    return cached[1]
+
+
+def read_unit(path: Path) -> dict:
+    """a unit's file (a copy, to change and write_unit)"""
+    import copy
+    return copy.deepcopy(_load_unit(path))
+
+
+def units(target: str) -> list[dict]:
+    """the decompiled units of a target (config/units/<target>/), by source path (not to be changed: read_unit for
+    that). Nothing depends on their order: each matched symbol takes its asm's place in the linker script, which is
+    in address order."""
+    folder = UNITS_DIR / target
+    found = [_load_unit(p) for p in sorted(folder.rglob("*.yaml"))] if folder.exists() else []
+    return sorted(found, key=lambda u: u["src"])
+
+
+def dump_unit(unit: dict) -> str:
+    """a unit's file, deterministic: fields in UNIT_FIELDS' order, lists sorted, maps sorted by key, addresses in
+    hex. Independent changes to different fields or entries merge without conflicts."""
+    import yaml
+    def norm(v):
+        if isinstance(v, dict):
+            return {k: norm(v[k]) for k in sorted(v, key=mwobj.key_order)}
+        if isinstance(v, list):
+            return sorted(v)
+        return v
+    ordered = {k: norm(unit[k]) for k in UNIT_FIELDS if unit.get(k)}
+    ordered |= {k: norm(unit[k]) for k in sorted(unit) if k not in UNIT_FIELDS and unit[k]}
+    text = yaml.safe_dump(ordered, sort_keys=False, width=120)
+    # addresses in hex (YAML reads 0x... as a number too)
+    return re.sub(r"^( +[^\s-].*: )(\d+)$", lambda m: f"{m.group(1)}0x{int(m.group(2)):08X}", text, flags=re.M)
+
+
+def write_unit(target: str, unit: dict) -> bool:
+    """write a unit's file (or delete it when it matches nothing); whether it changed"""
+    path = unit_path(target, unit["src"])
+    if not unit.get("matched"):
+        if path.exists():
+            path.unlink()
+            return True
+        return False
+    text = dump_unit(unit)
+    if path.exists() and path.read_text() == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    return True
 
 
 def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:

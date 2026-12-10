@@ -1,0 +1,11 @@
+src: src/Game/Interiors/InteriorOffice.cpp
+matched:
+- FurnishOffice__10Interior_cFv
+- Office_FurnishCenter__10Interior_cFv
+- Office_FurnishEdges__10Interior_cFv
+- Office_PlaceDeskQuad__10Interior_cFiiii
+- Office_PlaceDesk__10Interior_cFiiiiUci
+- Office_PlaceEdgeDesks__10Interior_cFiiiii
+- Office_PlaceEdgeFillers__10Interior_cFiiiii
+constants:
+  Office_PlaceEdgeFillers__10Interior_cFiiiii+0x11c: 0x0066C5EC

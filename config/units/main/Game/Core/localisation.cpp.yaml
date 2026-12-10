@@ -1,0 +1,14 @@
+src: src/Game/Core/localisation.cpp
+matched:
+- Blood__13CLocalisationFv
+- GermanGame__13CLocalisationFv
+- Initialise__13CLocalisationFv
+- KillFrenzy__13CLocalisationFv
+- KillPeds__13CLocalisationFv
+- KnockDownPeds__13CLocalisationFv
+- PedsOnFire__13CLocalisationFv
+- Porn__13CLocalisationFv
+- SetFrenchGame__13CLocalisationFv
+- SetNormalGame__13CLocalisationFv
+- ShootLimbs__13CLocalisationFv
+- StealFromDeadPed__13CLocalisationFv

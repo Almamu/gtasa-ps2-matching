@@ -1,0 +1,26 @@
+src: src/Game/Event/EventGroup.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddEventsToGroup__17CEventGlobalGroupFP9CPedGroup
+- AddEventsToPed__17CEventGlobalGroupFP4CPed
+- Add__11CEventGroupFR6CEventb
+- AffectsPed__6CEventCFP4CPed
+- Flush__11CEventGroupFb
+- GetEventGlobalGroup__Fv
+- GetEventOfType__11CEventGroupCFi
+- GetHighestPriorityEvent__11CEventGroupCFv
+- GetSoundLevel__17CEventGlobalGroupFP7CEntityR7CVector
+- HasEditableResponse__6CEventCFv
+- HasEventOfType__11CEventGroupCFPC6CEvent
+- HasEvent__11CEventGroupCFPC6CEvent
+- HasScriptCommandOfTaskType__11CEventGroupCFi
+- RemoveInvalidEvents__11CEventGroupFb
+- Remove__11CEventGroupFP6CEvent
+- Reorganise__11CEventGroupFv
+- TickEvents__11CEventGroupFv
+- __ct__11CEventGroupFP4CPed
+- __ct__17CEventGlobalGroupFv
+- __dt__11CEventGroupFv
+- __dt__17CEventGlobalGroupFv
+constants:
+  GetEventGlobalGroup__Fv+0x8: 0x0066C4F0

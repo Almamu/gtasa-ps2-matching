@@ -1,0 +1,14 @@
+src: src/Game/Audio/AECutsceneTrackManager.cpp
+matched:
+- CheckForPause__23CAECutsceneTrackManagerFv
+- IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
+- PauseTrack__23CAECutsceneTrackManagerFUc
+- PlayPreloadedCutsceneTrack__23CAECutsceneTrackManagerFv
+- PreloadBeatTrack__23CAECutsceneTrackManagerFsUc
+- PreloadCutsceneTrack__23CAECutsceneTrackManagerFsUc
+- Service__23CAECutsceneTrackManagerFi
+- StartTrackPlayback__23CAECutsceneTrackManagerFv
+- StopCutsceneTrack__23CAECutsceneTrackManagerFv
+constants:
+  Service__23CAECutsceneTrackManagerFi+0x18: 0x00668880
+  Service__23CAECutsceneTrackManagerFi+0x4c: 0x00655670

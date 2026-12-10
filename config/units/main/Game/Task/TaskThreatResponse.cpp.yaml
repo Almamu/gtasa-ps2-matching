@@ -1,0 +1,33 @@
+src: src/Game/Task/TaskThreatResponse.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Clone__27CTaskComplexExtinguishFiresCFv
+- Clone__29CTaskComplexReactToGunAimedAtCFv
+- Clone__30CTaskComplexInvestigateDeadPedCFv
+- ControlSubTask__27CTaskComplexExtinguishFiresFP4CPed
+- ControlSubTask__29CTaskComplexReactToGunAimedAtFP4CPed
+- ControlSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
+- CreateFirstSubTask__27CTaskComplexExtinguishFiresFP4CPed
+- CreateFirstSubTask__29CTaskComplexReactToGunAimedAtFP4CPed
+- CreateFirstSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
+- CreateNextSubTask__27CTaskComplexExtinguishFiresFP4CPed
+- CreateNextSubTask__29CTaskComplexReactToGunAimedAtFP4CPed
+- CreateNextSubTask__30CTaskComplexInvestigateDeadPedFP4CPed
+- CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
+- CreateSubTask__30CTaskComplexInvestigateDeadPedFiP4CPed
+- GetNearestFire__27CTaskComplexExtinguishFiresCFP4CPed
+- GetTaskType__27CTaskComplexExtinguishFiresCFv
+- GetTaskType__29CTaskComplexReactToGunAimedAtCFv
+- GetTaskType__30CTaskComplexInvestigateDeadPedCFv
+- __ct__27CTaskComplexExtinguishFiresFv
+- __ct__29CTaskComplexReactToGunAimedAtFP4CPed
+- __ct__30CTaskComplexInvestigateDeadPedFP4CPed
+- __dt__27CTaskComplexExtinguishFiresFv
+- __dt__29CTaskComplexReactToGunAimedAtFv
+- __dt__30CTaskComplexInvestigateDeadPedFv
+constants:
+  CreateNextSubTask__30CTaskComplexInvestigateDeadPedFP4CPed+0x110: 0x006256C0
+  CreateSubTask__30CTaskComplexInvestigateDeadPedFiP4CPed+0xa8: 0x006256D0
+shared:
+  '@STRING@__ct__16CTaskSimpleCowerFv': 0x00650AA8
+  '@STRING@__ct__18CTaskSimpleHandsUpFi': 0x00650A88

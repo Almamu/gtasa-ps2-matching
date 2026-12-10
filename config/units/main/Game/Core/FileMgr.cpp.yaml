@@ -1,0 +1,17 @@
+src: src/Game/Core/FileMgr.cpp
+matched:
+- ChangeDir__8CFileMgrFPCc
+- CloseFile__8CFileMgrFi
+- GetCdFile__8CFileMgrFPCcRUiRUi
+- InitCdSystem__8CFileMgrFv
+- InitCd__8CFileMgrFv
+- Initialise__8CFileMgrFv
+- LoadFile__8CFileMgrFPCcPUciPCc
+- OpenFile__8CFileMgrFPCcPCc
+- ReadLine__8CFileMgrFiPci
+- Read__8CFileMgrFiPci
+- Seek__8CFileMgrFiii
+- SetDir__8CFileMgrFPCc
+constants:
+  ChangeDir__8CFileMgrFPCc+0x6c: 0x006656C0
+  SetDir__8CFileMgrFPCc+0x58: 0x006656C4

@@ -1,0 +1,11 @@
+src: src/Game/Interiors/FurnitureManager.cpp
+matched:
+- AddSubGroup__16FurnitureGroup_cFiiiiiUcUcUc
+- Exit__18FurnitureManager_cFv
+- GetFurniture__18FurnitureManager_cFiisUc
+- GetFurniture__19FurnitureSubGroup_cFsUc
+- GetRandomId__18FurnitureManager_cFiiUc
+- GetRandomId__19FurnitureSubGroup_cFUc
+- Init__16FurnitureGroup_cFv
+- __ct__19FurnitureSubGroup_cFv
+- __dt__19FurnitureSubGroup_cFv

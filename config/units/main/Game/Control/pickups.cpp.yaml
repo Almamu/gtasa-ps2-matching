@@ -1,0 +1,55 @@
+src: src/Game/Control/pickups.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddToCollectedPickupsArray__8CPickupsFi
+- CreateDeadPedMoney__4CPedFv
+- CreateDeadPedPickupCoors__4CPedFPfPfPf
+- CreateDeadPedWeaponPickups__4CPedFv
+- CreateSomeMoney__8CPickupsF7CVectori
+- DoCollectableEffects__8CPickupsFP7CEntity
+- DoMineEffects__8CPickupsFP7CEntity
+- DoMoneyEffects__8CPickupsFP7CEntity
+- FindPickUpForThisObject__8CPickupsFP7CObject
+- FindStringForTextIndex__7CPickupFi
+- FindTextIndexForString__7CPickupFPc
+- GenerateNewOne_WeaponType__8CPickupsF7CVector11eWeaponTypeUcUibPc
+- GenerateNewOne__8CPickupsF7CVectorUiUcUiUibPc
+- GetActualPickupIndex__8CPickupsFi
+- GetNewUniquePickupIndex__8CPickupsFi
+- GetRidOfObjects__7CPickupFv
+- GetUniquePickupIndex__8CPickupsFi
+- GivePlayerGoodiesWithPickUpMI__8CPickupsFUsi
+- GiveUsAPickUpObject__7CPickupFPP7CObjecti
+- Init__8CPickupsFv
+- IsPickUpCloseEnoughForObjects__7CPickupFv
+- IsPickUpPickedUp__8CPickupsFi
+- ModelForWeapon__8CPickupsF11eWeaponType
+- PassTime__8CPickupsFUi
+- PedCanPickUpPickUp__4CPedFv
+- PickedUpHorseShoe__8CPickupsFv
+- PickedUpOyster__8CPickupsFv
+- PictureTaken__8CPickupsFv
+- PlayerCanPickUpThisWeaponTypeAtThisMoment__8CPickupsF11eWeaponType
+- ReInit__8CPickupsFv
+- RemoveMissionPickUps__8CPickupsFv
+- RemovePickUp__8CPickupsFi
+- RemovePickUpsInArea__8CPickupsFffffff
+- RemovePickupObjects__8CPickupsFv
+- RemoveUnnecessaryPickups__8CPickupsFRC7CVectorf
+- Remove__7CPickupFv
+- TestForPickupsInBubble__8CPickupsF7CVectorf
+- UpdateMoneyPerDay__8CPickupsFiUs
+- Update__8CPickupsFv
+constants:
+  FindStringForTextIndex__7CPickupFi+0x24: 0x00667458
+  FindStringForTextIndex__7CPickupFi+0x2c: 0x00667460
+  FindStringForTextIndex__7CPickupFi+0x30: 0x00667468
+  FindTextIndexForString__7CPickupFPc+0x20: 0x00667448
+  FindTextIndexForString__7CPickupFPc+0x48: 0x00667450
+  GiveUsAPickUpObject__7CPickupFPP7CObjecti+0x3e4: 0x0064D9A0
+  PickedUpHorseShoe__8CPickupsFv+0x9c: 0x00667438
+  PickedUpHorseShoe__8CPickupsFv+0xf0: 0x00667440
+  PickedUpOyster__8CPickupsFv+0x70: 0x00667428
+  PickedUpOyster__8CPickupsFv+0xc0: 0x00667430
+  PictureTaken__8CPickupsFv+0x648: 0x00667418
+  PictureTaken__8CPickupsFv+0x6b8: 0x00667420

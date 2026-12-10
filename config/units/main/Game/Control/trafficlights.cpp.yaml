@@ -1,0 +1,17 @@
+src: src/Game/Control/trafficlights.cpp
+flags: -O4 -pragma 'cpp_extensions on'
+matched:
+- FindOrientationForTrafficLightType__14CTrafficLightsFP7CEntity
+- FindTrafficLightTypeFromOrientation__14CTrafficLightsFf
+- FindTrafficLightType__14CTrafficLightsFP7CEntity
+- IsMITrafficLight__14CTrafficLightsFi
+- LightForCars1_Visual__14CTrafficLightsFv
+- LightForCars1__14CTrafficLightsFv
+- LightForCars2_Visual__14CTrafficLightsFv
+- LightForCars2__14CTrafficLightsFv
+- LightForPeds__14CTrafficLightsFv
+- ShouldCarStopForBridge__14CTrafficLightsFP8CVehicle
+- ShouldCarStopForLight__14CTrafficLightsFP8CVehicleb
+constants:
+  FindOrientationForTrafficLightType__14CTrafficLightsFP7CEntity+0x60: 0x0066321C
+  ShouldCarStopForLight__14CTrafficLightsFP8CVehicleb+0x208: 0x00663788

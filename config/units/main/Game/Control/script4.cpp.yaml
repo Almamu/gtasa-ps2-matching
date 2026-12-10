@@ -1,0 +1,17 @@
+src: src/Game/Control/script4.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddScriptSphere__11CTheScriptsFUi7CVectorf
+- AddToBuildingSwapArray__11CTheScriptsFP9CBuildingii
+- AddToInvisibilitySwapArray__11CTheScriptsFP7CEntityb
+- DrawScriptSpheres__11CTheScriptsFv
+- GetActualScriptThingIndex__11CTheScriptsFiUc
+- GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
+- GetUniqueScriptThingIndex__11CTheScriptsFiUc
+- RemoveScriptSphere__11CTheScriptsFi
+- UndoBuildingSwaps__11CTheScriptsFv
+- UndoEntityInvisibilitySettings__11CTheScriptsFv
+constants:
+  COLMISSIONMARKER: 0x0064DE10
+  GetActualScriptThingIndex__11CTheScriptsFiUc+0x4c: 0x0064E010
+  GetNewUniqueScriptThingIndex__11CTheScriptsFiUc+0x30: 0x0064DFE0

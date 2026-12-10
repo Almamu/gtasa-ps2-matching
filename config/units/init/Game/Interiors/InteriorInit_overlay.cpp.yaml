@@ -1,0 +1,79 @@
+src: src/Game/Interiors/InteriorInit_overlay.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddFurniture__16FurnitureGroup_cFiUssUcUcUc
+- AddFurniture__19FurnitureSubGroup_cFUssUcUcUc
+- GetGroupId__18FurnitureManager_cFPc
+- GetSubGroupId__18FurnitureManager_cFPc
+- Init__17InteriorManager_cFv
+- Init__18FurnitureManager_cFv
+- LoadFurniture__18FurnitureManager_cFv
+constants:
+  GetGroupId__18FurnitureManager_cFPc+0x30: 0x008A3418
+  GetGroupId__18FurnitureManager_cFPc+0x50: 0x008A3428
+  GetGroupId__18FurnitureManager_cFPc+0x70: 0x008A3438
+  GetGroupId__18FurnitureManager_cFPc+0x90: 0x008A3448
+  GetSubGroupId__18FurnitureManager_cFPc+0x10: 0x008A3458
+  GetSubGroupId__18FurnitureManager_cFPc+0x30: 0x008A3468
+  GetSubGroupId__18FurnitureManager_cFPc+0x50: 0x008A3478
+  GetSubGroupId__18FurnitureManager_cFPc+0x70: 0x008A3488
+  GetSubGroupId__18FurnitureManager_cFPc+0x90: 0x008A3498
+  GetSubGroupId__18FurnitureManager_cFPc+0xb0: 0x008A34A8
+  GetSubGroupId__18FurnitureManager_cFPc+0xd0: 0x008A34B8
+  GetSubGroupId__18FurnitureManager_cFPc+0xf0: 0x008A34C8
+  GetSubGroupId__18FurnitureManager_cFPc+0x110: 0x008A34D8
+  GetSubGroupId__18FurnitureManager_cFPc+0x130: 0x008A34E8
+  GetSubGroupId__18FurnitureManager_cFPc+0x150: 0x008A34F8
+  GetSubGroupId__18FurnitureManager_cFPc+0x170: 0x008A3508
+  GetSubGroupId__18FurnitureManager_cFPc+0x190: 0x008A3518
+  GetSubGroupId__18FurnitureManager_cFPc+0x1b0: 0x008A3528
+  GetSubGroupId__18FurnitureManager_cFPc+0x1d0: 0x008A3538
+  GetSubGroupId__18FurnitureManager_cFPc+0x1f0: 0x008A3548
+  GetSubGroupId__18FurnitureManager_cFPc+0x210: 0x008A3558
+  GetSubGroupId__18FurnitureManager_cFPc+0x230: 0x008A3570
+  GetSubGroupId__18FurnitureManager_cFPc+0x250: 0x008A3590
+  GetSubGroupId__18FurnitureManager_cFPc+0x270: 0x008A35A8
+  GetSubGroupId__18FurnitureManager_cFPc+0x290: 0x008A35B8
+  GetSubGroupId__18FurnitureManager_cFPc+0x2b0: 0x008A35D0
+  GetSubGroupId__18FurnitureManager_cFPc+0x2d0: 0x008A35E0
+  GetSubGroupId__18FurnitureManager_cFPc+0x2f0: 0x008A35F0
+  GetSubGroupId__18FurnitureManager_cFPc+0x310: 0x008A3600
+  GetSubGroupId__18FurnitureManager_cFPc+0x330: 0x008A3610
+  GetSubGroupId__18FurnitureManager_cFPc+0x350: 0x008A3628
+  GetSubGroupId__18FurnitureManager_cFPc+0x370: 0x008A3638
+  GetSubGroupId__18FurnitureManager_cFPc+0x390: 0x008A3650
+  GetSubGroupId__18FurnitureManager_cFPc+0x3b0: 0x008A3660
+  GetSubGroupId__18FurnitureManager_cFPc+0x3d0: 0x008A3670
+  GetSubGroupId__18FurnitureManager_cFPc+0x3f0: 0x008A3680
+  GetSubGroupId__18FurnitureManager_cFPc+0x410: 0x008A3690
+  GetSubGroupId__18FurnitureManager_cFPc+0x430: 0x008A36A8
+  GetSubGroupId__18FurnitureManager_cFPc+0x450: 0x008A36B8
+  GetSubGroupId__18FurnitureManager_cFPc+0x470: 0x008A36C8
+  GetSubGroupId__18FurnitureManager_cFPc+0x490: 0x008A36E0
+  GetSubGroupId__18FurnitureManager_cFPc+0x4b0: 0x008A3700
+  GetSubGroupId__18FurnitureManager_cFPc+0x4d0: 0x008A3720
+  GetSubGroupId__18FurnitureManager_cFPc+0x4f0: 0x008A3740
+  GetSubGroupId__18FurnitureManager_cFPc+0x510: 0x008A3760
+  GetSubGroupId__18FurnitureManager_cFPc+0x530: 0x008A3780
+  GetSubGroupId__18FurnitureManager_cFPc+0x550: 0x008A37A0
+  GetSubGroupId__18FurnitureManager_cFPc+0x570: 0x008A37B8
+  GetSubGroupId__18FurnitureManager_cFPc+0x590: 0x008A37C8
+  GetSubGroupId__18FurnitureManager_cFPc+0x5b0: 0x008A37D8
+  GetSubGroupId__18FurnitureManager_cFPc+0x5d0: 0x008A37E8
+  GetSubGroupId__18FurnitureManager_cFPc+0x5f0: 0x008A37F8
+  GetSubGroupId__18FurnitureManager_cFPc+0x610: 0x008A3808
+  GetSubGroupId__18FurnitureManager_cFPc+0x630: 0x008A3818
+  GetSubGroupId__18FurnitureManager_cFPc+0x650: 0x008A3828
+  LoadFurniture__18FurnitureManager_cFv+0x1c: 0x008A3390
+  LoadFurniture__18FurnitureManager_cFv+0xb0: 0x008A33A8
+  LoadFurniture__18FurnitureManager_cFv+0xcc: 0x008A33C0
+  LoadFurniture__18FurnitureManager_cFv+0x168: 0x008A33E0
+  LoadFurniture__18FurnitureManager_cFv+0x1d8: 0x008A3400
+shared:
+  GetGroupId__18FurnitureManager_cFPc+0x18: 0x0066A648
+  GetGroupId__18FurnitureManager_cFPc+0xb8: 0x0066A650
+  LoadFurniture__18FurnitureManager_cFv+0x4: 0x0066A628
+  LoadFurniture__18FurnitureManager_cFv+0x68: 0x0066A62C
+  LoadFurniture__18FurnitureManager_cFv+0x7c: 0x0066A630
+  LoadFurniture__18FurnitureManager_cFv+0x88: 0x0066A638
+  LoadFurniture__18FurnitureManager_cFv+0x160: 0x0066A640

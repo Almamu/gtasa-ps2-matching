@@ -1,0 +1,14 @@
+src: src/Game/Pipes/PC_GrassRenderer.cpp
+matched:
+- AddTriPlant__14CGrassRendererFP10PPTriPlantUi
+- ChangeCurrentPlantModelsSet__17CPPTriPlantBufferFi
+- GetPPTriPlantPtr__17CPPTriPlantBufferFi
+- IncreaseBufferIndex__17CPPTriPlantBufferFii
+- SetCurrentScanCode__14CGrassRendererFUs
+- SetGlobalCameraPos__14CGrassRendererFRC7CVector
+- SetGlobalWindBending__14CGrassRendererFf
+- SetPlantModelsTab__14CGrassRendererFUiPP8RpAtomic
+- SetPlantModelsTab__17CPPTriPlantBufferFUiPP8RpAtomic
+constants:
+  PPTriPlantBuffer: 0x00846B80
+  m_currScanCode: 0x00668054

@@ -1,0 +1,11 @@
+src: src/Game/Control/restart.cpp
+matched:
+- AddHospitalRestartPoint__8CRestartFRC7CVectorfi
+- AddPoliceRestartPoint__8CRestartFRC7CVectorfi
+- CancelOverrideRestart__8CRestartFv
+- ClearRespawnPointForDurationOfMission__8CRestartFv
+- FindClosestHospitalRestartPoint__8CRestartF7CVectorP7CVectorPf
+- FindClosestPoliceRestartPoint__8CRestartF7CVectorP7CVectorPf
+- Initialise__8CRestartFv
+- OverrideNextRestart__8CRestartFRC7CVectorf
+- SetRespawnPointForDurationOfMission__8CRestartF7CVector

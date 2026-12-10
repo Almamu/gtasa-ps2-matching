@@ -1,0 +1,36 @@
+src: src/Game/Core/Wanted.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddCrimeToQ__7CWantedF10eCrimeTypeiRC7CVectorbb
+- AreArmyRequired__7CWantedFv
+- AreFbiRequired__7CWantedFv
+- AreSwatRequired__7CWantedFv
+- CanCopJoinPursuit__7CWantedCFP7CCopPed
+- CanCopJoinPursuit__7CWantedFP7CCopPedUcPP7CCopPedRUc
+- CheatWantedLevel__7CWantedFi
+- ClearQdCrimes__7CWantedFv
+- ClearWantedLevelAndGoOnParole__7CWantedFv
+- ComputePursuitCopToDisplace__7CWantedFP7CCopPedPP7CCopPed
+- InitialiseStaticVariables__7CWantedFv
+- Initialise__7CWantedFv
+- IsClosestCop__7CWantedCFP4CPedi
+- IsInPursuit__7CWantedFP7CCopPed
+- NumOfHelisRequired__7CWantedFv
+- RegisterCrime_Immediately__7CWantedF10eCrimeTypeRC7CVectorib
+- RegisterCrime__7CWantedF10eCrimeTypeRC7CVectorib
+- RemoveExcessPursuitCops__7CWantedFv
+- RemovePursuitCop__7CWantedFP7CCopPed
+- RemovePursuitCop__7CWantedFP7CCopPedPP7CCopPedRUc
+- ResetPolicePursuit__7CWantedFv
+- Reset__7CWantedFv
+- SetMaximumWantedLevel__7CWantedFi
+- SetPursuitCop__7CWantedFP7CCopPed
+- SetWantedLevelNoDrop__7CWantedFi
+- SetWantedLevel__7CWantedFi
+- UpdateCrimesQ__7CWantedFv
+- UpdateEachFrame__7CWantedFv
+- UpdateWantedLevel__7CWantedFv
+- WorkOutPolicePresence__7CWantedF7CVectorf
+constants:
+  SetMaximumWantedLevel__7CWantedFi+0xc: 0x0064D3F0
+  SetWantedLevel__7CWantedFi+0x48: 0x0064D3D0

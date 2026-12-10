@@ -1,0 +1,3 @@
+src: src/Game/Audio/AEPCBankLoader.cpp
+matched:
+- GetSoundLoadingStatus__16CAEMP3BankLoaderFUsUss

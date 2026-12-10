@@ -1,0 +1,25 @@
+src: src/Game/Effects/fxLoad.cpp
+matched:
+- LoadFxSystemBP__11FxManager_cFPci
+- LoadTextures__13FxEmitterBP_cFP10FxName32_ti
+- Load__10FxPrimBP_cFiiP10FxName32_t
+constants:
+  Load__10FxPrimBP_cFiiP10FxName32_t+0xbc: 0x008A2700
+shared:
+  LoadFxSystemBP__11FxManager_cFPci+0x38: 0x0066A358
+  LoadTextures__13FxEmitterBP_cFP10FxName32_ti+0x24: 0x0066A3B8
+  LoadTextures__13FxEmitterBP_cFP10FxName32_ti+0x68: 0x0066A3C0
+  LoadTextures__13FxEmitterBP_cFP10FxName32_ti+0x74: 0x0066A3C8
+  LoadTextures__13FxEmitterBP_cFP10FxName32_ti+0xb0: 0x0066A3D0
+  LoadTextures__13FxEmitterBP_cFP10FxName32_ti+0xbc: 0x0066A3D8
+  LoadTextures__13FxEmitterBP_cFP10FxName32_ti+0xf8: 0x0066A3E0
+  LoadTextures__13FxEmitterBP_cFP10FxName32_ti+0x104: 0x0066A3E8
+  Load__10FxPrimBP_cFiiP10FxName32_t+0x50: 0x0066A400
+  Load__10FxPrimBP_cFiiP10FxName32_t+0x74: 0x0066A408
+  Load__10FxPrimBP_cFiiP10FxName32_t+0x2fc: 0x0066A410
+  Load__10FxPrimBP_cFiiP10FxName32_t+0x328: 0x0066A418
+  Load__10FxPrimBP_cFiiP10FxName32_t+0x34c: 0x0066A420
+  Load__10FxPrimBP_cFiiP10FxName32_t+0x374: 0x0066A428
+  Load__10FxPrimBP_cFiiP10FxName32_t+0x394: 0x0066A430
+  Load__10FxPrimBP_cFiiP10FxName32_t+0x3c0: 0x0066A438
+  Load__10FxPrimBP_cFiiP10FxName32_t+0x3ec: 0x0066A440

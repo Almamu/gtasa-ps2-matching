@@ -1,0 +1,47 @@
+src: src/Game/Vehicles/Bike.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- BlowUpCar__5CBikeFP7CEntityUc
+- BurstTyre__5CBikeFUcb
+- CalculateLeanMatrix__5CBikeFv
+- DamageKnockOffRider__5CBikeFP8CVehiclefUsP7CEntityR7CVectorR7CVector
+- DoBurstAndSoftGroundRatios__5CBikeFv
+- DoSoftGroundResistance__5CBikeFRUi
+- FindWheelWidth__5CBikeFb
+- Fix__5CBikeFv
+- GetComponentWorldPosition__5CBikeFiR7CVector
+- GetCorrectedWorldDoorPosition__5CBikeFR7CVector7CVector7CVector
+- GetHeightAboveRoad__5CBikeCFv
+- GetNumContactWheels__5CBikeFv
+- GetRideAnimData__5CBikeFv
+- IsComponentPresent__5CBikeCFi
+- IsDoorClosed__5CBikeCF6eDoors
+- IsDoorClosed__5CBikeCFUi
+- IsDoorFullyOpen__5CBikeCF6eDoors
+- IsDoorFullyOpen__5CBikeCFUi
+- IsDoorMissing__5CBikeCF6eDoors
+- IsDoorMissing__5CBikeCFUi
+- IsDoorReady__5CBikeCF6eDoors
+- IsDoorReady__5CBikeCFUi
+- IsRoomForPedToLeaveCar__5CBikeFUiP7CVector
+- PlaceOnRoadProperly__5CBikeFv
+- PlayCarHorn__5CBikeFv
+- PlayHornIfNecessary__5CBikeFv
+- ProcessControlCollisionCheck__5CBikeFb
+- ProcessDrivingAnims__5CBikeFP4CPedUc
+- ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
+- ProcessOpenDoor__5CBikeFP4CPedUiUiUif
+- RemoveRefsToVehicle__5CBikeFP7CEntity
+- ResetSuspension__5CBikeFv
+- SetModelIndex__5CBikeFUi
+- SetUpWheelColModel__5CBikeFP9CColModel
+- SetupDamageAfterLoad__5CBikeFv
+- SetupModelNodes__5CBikeFv
+- Teleport__5CBikeF7CVectorUc
+- __ct__5CBikeFiUc
+- __dt__5CBikeFv
+constants:
+  DoBurstAndSoftGroundRatios__5CBikeFv+0x44: 0x006678E4
+  GetComponentWorldPosition__5CBikeFiR7CVector+0x68: 0x00600230
+  ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint+0x170: 0x0066C1F4
+  ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint+0x280: 0x00824970

@@ -1,0 +1,21 @@
+src: src/Game/Animation/CutsceneMgr.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AppendToNextCutscene__12CCutsceneMgrFPCcPCc
+- BuildCutscenePlayer__12CCutsceneMgrFv
+- DeleteCutsceneData__12CCutsceneMgrFv
+- Initialise__12CCutsceneMgrFv
+- IsCutsceneSkipButtonBeingPressed__12CCutsceneMgrFv
+- LoadAnimationUncompressed__12CCutsceneMgrFPCc
+- LoadCutsceneData__12CCutsceneMgrFPCc
+- LoadEverythingBecauseCutsceneDeletedAllOfIt__12CCutsceneMgrFv
+- RemoveCutscenePlayer__12CCutsceneMgrFv
+- RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
+- Update__12CCutsceneMgrFv
+constants:
+  LoadCutsceneData__12CCutsceneMgrFPCc+0x14: 0x006000D0
+  LoadCutsceneData__12CCutsceneMgrFPCc+0x34: 0x006000E0
+  bEverythingRemoved: 0x0066C198
+  gNumPlayerWeapons: 0x0066C19C
+  gPlayerAmmo: 0x0081CE60
+  gPlayerWeapons: 0x0081CE20

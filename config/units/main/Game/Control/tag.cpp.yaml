@@ -1,0 +1,24 @@
+src: src/Game/Control/tag.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddTag__11CTagManagerFP7CEntity
+- AsAtomicModelInfoPtr__16CAtomicModelInfoFv
+- GetAlpha__11CTagManagerFP7CEntity
+- GetAlpha__11CTagManagerFP8RpAtomic
+- GetNearestTag__11CTagManagerFRC7CVector
+- GetPercentageTaggedInArea__11CTagManagerFR5CRect
+- GetPercentageTagged__11CTagManagerFv
+- GetRwModelType__16CAtomicModelInfoFv
+- Init__11CTagManagerFv
+- IsTag__11CTagManagerFPC7CEntity
+- ResetAlpha__11CTagManagerFP7CEntity
+- SetAlphaInArea__11CTagManagerFR5CRectUc
+- SetAlpha__11CTagManagerFP7CEntityUc
+- SetAlpha__11CTagManagerFP8RpAtomicUc
+- SetupAtomic__11CTagManagerFP8RpAtomic
+- ShutdownForRestart__11CTagManagerFv
+- UpdateNumTagged__11CTagManagerFv
+constants:
+  SetAlpha__11CTagManagerFP7CEntityUc+0xdc: 0x006681C8
+  SetAlpha__11CTagManagerFP7CEntityUc+0x108: 0x006681D0
+  gpTagMaterialPipe: 0x0066C644

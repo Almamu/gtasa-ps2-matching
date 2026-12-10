@@ -1,0 +1,18 @@
+src: src/Game/Renderer/weather.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddStreamAfterRain__8CWeatherFv
+- FindWeatherTypesList__8CWeatherFv
+- ForceWeatherNow__8CWeatherFs
+- ForceWeather__8CWeatherFs
+- ForecastWeather__8CWeatherFii
+- Init__8CWeatherFv
+- ReleaseWeather__8CWeatherFv
+- SetWeatherToAppropriateTypeNow__8CWeatherFv
+- UpdateInTunnelness__8CWeatherFv
+- UpdateWeatherRegion__8CWeatherFP7CVector
+constants:
+  UpdateInTunnelness__8CWeatherFv+0xfc: 0x0066BED8
+  UpdateInTunnelness__8CWeatherFv+0x148: 0x007C3D48
+  UpdateInTunnelness__8CWeatherFv+0x170: 0x0066BEDC
+  UpdateInTunnelness__8CWeatherFv+0x178: 0x007C3D58

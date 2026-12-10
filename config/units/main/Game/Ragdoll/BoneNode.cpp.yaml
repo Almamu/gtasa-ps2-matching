@@ -1,0 +1,21 @@
+src: src/Game/Ragdoll/BoneNode.cpp
+matched:
+- AddChild__10BoneNode_cFP10BoneNode_c
+- CalcWldMat__10BoneNode_cFP11RwMatrixTag
+- ClampLimitsCurrent__10BoneNode_cFUcUcUc
+- ClampLimitsDefault__10BoneNode_cFUcUcUc
+- EulerToQuat__10BoneNode_cFP5RwV3dP6RtQuat
+- GetBoneNode__17BoneNodeManager_cFv
+- GetIdFromBoneTag__10BoneNode_cFi
+- GetSpeed__10BoneNode_cFv
+- InitLimits__10BoneNode_cFv
+- Init__10BoneNode_cFiP23RpHAnimBlendInterpFrame
+- Init__17BoneNodeManager_cFv
+- Limit__10BoneNode_cFf
+- Reset__17BoneNodeManager_cFv
+- ReturnBoneNode__17BoneNodeManager_cFP10BoneNode_c
+- __ct__10BoneNode_cFv
+- __dt__10BoneNode_cFv
+constants:
+  ClampLimitsCurrent__10BoneNode_cFUcUcUc+0x24: 0x0066855C
+  ClampLimitsDefault__10BoneNode_cFUcUcUc+0x24: 0x00668558

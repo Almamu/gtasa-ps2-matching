@@ -1,0 +1,8 @@
+src: src/Game/Peds/PedFight.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- IsPedHeadAbovePos__4CPedFf
+- RemoveBodyPart__4CPedFiSc
+- RemoveWeaponAnims__4CPedFif
+constants:
+  RemoveBodyPart__4CPedFiSc+0x2c: 0x00600150

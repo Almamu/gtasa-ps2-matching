@@ -1,0 +1,184 @@
+src: src/Game/Peds/Ped.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddWeaponModel__4CPedFi
+- AttachPedToBike__4CPedFP7CEntity7CVectorUsff11eWeaponType
+- AttachPedToEntity__4CPedFP7CEntity7CVectorUsf11eWeaponType
+- CalculateNewOrientation__4CPedFv
+- CalculateNewVelocity__4CPedFv
+- CanBeDeletedEvenInVehicle__4CPedFv
+- CanBeDeleted__4CPedFv
+- CanBeInterruptedBySameEvent__16CEventSoundQuietCFv
+- CanSeeEntity__4CPedFP7CEntityf
+- CanSetPedState__4CPedFv
+- CanStrafeOrMouseControl__4CPedFv
+- CanUseTorsoWhenLooking__4CPedFv
+- CanWeRunAndFireWithWeapon__4CPedFv
+- ClearAimFlag__4CPedFv
+- ClearAll__4CPedFv
+- ClearLookFlag__4CPedFv
+- ClearLook__4CPedFv
+- ClearWeapon__4CPedF11eWeaponType
+- ClearWeapons__4CPedFv
+- DeleteRwObject__4CPedFv
+- Delete__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
+- DettachPedFromEntity__4CPedFv
+- DoFootLanded__4CPedFbUc
+- DoGunFlash__4CPedFib
+- DoWeHaveWeaponAvailable__4CPedF11eWeaponType
+- Dress__4CPedFv
+- DropEntityThatThisPedIsHolding__4CPedFUc
+- FlagToDestroyWhenNextProcessed__4CPedFv
+- GetBikeRidingSkill__4CPedFv
+- GetBonePosition__4CPedFR5RwV3dUib
+- GetEntityThatThisPedIsHolding__4CPedFv
+- GetEventPriority__16CEventSoundQuietCFv
+- GetEventType__16CEventSoundQuietCFv
+- GetLifeTime__16CEventSoundQuietCFv
+- GetLocalDirection__4CPedFRC9CVector2D
+- GetLocalSoundLevel__16CEventSoundQuietCFv
+- GetTransformedBonePosition__4CPedFR5RwV3dUib
+- GetWalkAnimSpeed__4CPedFv
+- GetWeaponSkill__4CPedF11eWeaponType
+- GetWeaponSkill__4CPedFv
+- GetWeaponSlot__4CPedF11eWeaponType
+- GiveDelayedWeapon__4CPedF11eWeaponTypeUi
+- GiveObjectToPedToHold__4CPedFiUc
+- GiveWeaponAtStartOfFight__4CPedFv
+- GiveWeaponWhenJoiningGang__4CPedFv
+- GiveWeapon__4CPedF11eWeaponTypeUib
+- GrantAmmo__4CPedF11eWeaponTypeUi
+- Initialise__4CPedFv
+- IsAlive__4CPedCFv
+- IsPedInControl__4CPedFv
+- IsPedPointerValid_NotInWorld__FP4CPed
+- IsPedPointerValid__FP4CPed
+- IsPedShootable__4CPedFv
+- IsPlayer__4CPedCFv
+- IsPlayingHandSignal__4CPedFv
+- IsPointerValid__4CPedFv
+- IsValidPtr__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
+- New__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
+- New__21CPool_LT_4CPed_CM_7CCopPed_GT_Fv
+- OurPedCanSeeThisEntity__4CPedFP7CEntityb
+- PlayFootSteps__4CPedFv
+- PositionAnyPedOutOfCollision__4CPedFv
+- PositionAttachedPed__4CPedFv
+- PreRender__4CPedFv
+- PutOnGoggles__4CPedFv
+- ReleaseCoverPoint__4CPedFv
+- RemoveWeaponForScriptedCutscene__4CPedFv
+- RemoveWeaponModel__4CPedFi
+- RemoveWeaponWhenEnteringVehicle__4CPedFi
+- ReplaceWeaponForScriptedCutscene__4CPedFv
+- ReplaceWeaponWhenExitingVehicle__4CPedFv
+- RequestDelayedWeapon__4CPedFv
+- RestartNonPartialAnims__4CPedFv
+- RestoreHeadingRateCB__4CPedFP21CAnimBlendAssociationPv
+- RestoreHeadingRate__4CPedFv
+- RestorePreviousState__4CPedFv
+- SetAmmo__4CPedF11eWeaponTypeUi
+- SetCharCreatedBy__4CPedFUc
+- SetCurrentWeapon__4CPedF11eWeaponType
+- SetCurrentWeapon__4CPedFi
+- SetGunFlashAlpha__4CPedFb
+- SetLookFlag__4CPedFfbb
+- SetLookTimer__4CPedFUi
+- SetModelIndex__4CPedFUi
+- SetMoveAnimSpeed__4CPedFP21CAnimBlendAssociation
+- SetMoveAnim__4CPedFv
+- SetMoveState__4CPedF10eMoveState
+- SetNotFreeAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
+- SetPedDefaultDecisionMaker__4CPedFv
+- SetPedPositionInCar__4CPedFv
+- SetPedState__4CPedF9ePedState
+- SetPedStats__4CPedF9ePedStats
+- SetRadioStation__4CPedFv
+- ShoulderBoneRotation__4CPedFP7RpClump
+- SpecialEntityCalcCollisionSteps__4CPedFRbRb
+- StopNonPartialAnims__4CPedFv
+- StopPlayingHandSignal__4CPedFv
+- TakeOffGoggles__4CPedFv
+- Teleport__4CPedF7CVectorUc
+- UpdatePosition__4CPedFv
+- UpdateStatEnteringVehicle__4CPedFv
+- UpdateStatLeavingVehicle__4CPedFv
+- WorkOutHeadingForMovingFirstPerson__4CPedFf
+- __dl__4CPedFPv
+- __dt__4CPedFv
+- __nw__4CPedFUi
+- __nw__4CPedFUii
+constants:
+  AddWeaponModel__4CPedFi+0x84: 0x005F8D88
+  AddWeaponModel__4CPedFi+0x120: 0x005F8D98
+  CalculateNewVelocity__4CPedFv+0x88: 0x00663440
+  CalculateNewVelocity__4CPedFv+0x124: 0x00663908
+  CalculateNewVelocity__4CPedFv+0x56c: 0x006638DC
+  CalculateNewVelocity__4CPedFv+0x580: 0x0066390C
+  CalculateNewVelocity__4CPedFv+0x5a4: 0x006638F0
+  DoFootLanded__4CPedFbUc+0x148: 0x006635C8
+  DoFootLanded__4CPedFbUc+0x160: 0x006635CC
+  DoFootLanded__4CPedFbUc+0x2ac: 0x00663828
+  DoFootLanded__4CPedFbUc+0x344: 0x00663750
+  DoFootLanded__4CPedFbUc+0x390: 0x006638D0
+  DoFootLanded__4CPedFbUc+0x528: 0x00665088
+  DoFootLanded__4CPedFbUc+0x53c: 0x00665084
+  GetLocalDirection__4CPedFRC9CVector2D+0x24: 0x00663438
+  GetLocalDirection__4CPedFRC9CVector2D+0x5c: 0x00663498
+  GiveWeaponAtStartOfFight__4CPedFv+0x58: 0x0064BE80
+  PlayFootSteps__4CPedFv+0x184: 0x0066381C
+  PlayFootSteps__4CPedFv+0x1dc: 0x00663820
+  PlayFootSteps__4CPedFv+0x1e0: 0x00663544
+  PlayFootSteps__4CPedFv+0x204: 0x0064BE60
+  PlayFootSteps__4CPedFv+0x4c8: 0x006636F4
+  PlayFootSteps__4CPedFv+0x6e4: 0x006637A4
+  PositionAttachedPed__4CPedFv+0x200: 0x006636E8
+  SetGunFlashAlpha__4CPedFb+0x6c: 0x0066508C
+  SetMoveAnimSpeed__4CPedFP21CAnimBlendAssociation+0x28: 0x00663928
+  SetMoveAnim__4CPedFv+0x94: 0x00663924
+  SetMoveAnim__4CPedFv+0x1b4: 0x0064BE40
+  SetPedPositionInCar__4CPedFv+0x3b0: 0x006635C0
+  ShoulderBoneRotation__4CPedFP7RpClump+0x164: 0x00665090
+  UpdatePosition__4CPedFv+0x440: 0x00663910
+  UpdatePosition__4CPedFv+0x560: 0x006637C0
+  UpdatePosition__4CPedFv+0x5b0: 0x00663914
+  particleProduceFootDust__FP4CPedRC7CVectorfi: 0x00197320
+  particleProduceFootDust__FP4CPedRC7CVectorfi+0x178: 0x00663830
+  particleProduceFootSplash__FP4CPedRC7CVectorfi: 0x001970E0
+shared:
+  CalculateNewVelocity__4CPedFv+0x2c: 0x006632C0
+  CalculateNewVelocity__4CPedFv+0xf4: 0x00663764
+  DoFootLanded__4CPedFbUc+0xc4: 0x00663798
+  PlayFootSteps__4CPedFv+0x2a8: 0x00663848
+  PlayFootSteps__4CPedFv+0x6ac: 0x00663308
+  PositionAnyPedOutOfCollision__4CPedFv+0x17c: 0x00663360
+  SetPedPositionInCar__4CPedFv+0xdc: 0x00663420
+  UpdatePosition__4CPedFv+0x59c: 0x00663854
+copies:
+  CalculateNewVelocity__4CPedFv:
+    CalculateNewVelocity__4CPedFv+0x88: 0x00663904
+  DoFootLanded__4CPedFbUc:
+    CalculateNewVelocity__4CPedFv+0x88: 0x006636EC
+    CalculateNewVelocity__4CPedFv+0x124: 0x0066382C
+    DoFootLanded__4CPedFbUc+0x390: 0x0066371C
+    PlayFootSteps__4CPedFv+0x2a8: 0x00663834
+    particleProduceFootDust__FP4CPedRC7CVectorfi:0x1c0: 0x00663838
+  PlayFootSteps__4CPedFv:
+    CalculateNewVelocity__4CPedFv+0x56c: 0x00663508
+    PlayFootSteps__4CPedFv+0x2a8: 0x00663824
+  PositionAttachedPed__4CPedFv:
+    CalculateNewVelocity__4CPedFv+0x88: 0x006636E4
+    PositionAttachedPed__4CPedFv:0x210: 0x006636EC
+  SetPedPositionInCar__4CPedFv:
+    GetLocalDirection__4CPedFRC9CVector2D+0x5c: 0x006632C4
+    SetPedPositionInCar__4CPedFv+0x3b0: 0x00663424
+  particleProduceFootDust__FP4CPedRC7CVectorfi:
+    CalculateNewVelocity__4CPedFv+0x88: 0x006636EC
+    CalculateNewVelocity__4CPedFv+0x124: 0x0066382C
+    DoFootLanded__4CPedFbUc+0x390: 0x0066371C
+    PlayFootSteps__4CPedFv+0x2a8: 0x00663834
+  particleProduceFootSplash__FP4CPedRC7CVectorfi:
+    CalculateNewVelocity__4CPedFv+0x88: 0x006636EC
+    CalculateNewVelocity__4CPedFv+0x124: 0x0066382C
+    DoFootLanded__4CPedFbUc+0x390: 0x0066371C
+    PlayFootSteps__4CPedFv+0x2a8: 0x00663834

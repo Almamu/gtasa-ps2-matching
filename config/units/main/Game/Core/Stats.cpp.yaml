@@ -1,0 +1,135 @@
+src: src/Game/Core/Stats.cpp
+flags: -O4 -pragma 'cpp_extensions on'
+matched:
+- CheckForStatsMessage__6CStatsFv
+- ConvertToMins__6CStatsFi
+- ConvertToSecs__6CStatsFi
+- DecrementStat__6CStatsFUsf
+- DisplayScriptStatUpdateMessage__6CStatsFUcUif
+- FindCriminalRatingNumber__6CStatsFv
+- FindCriminalRatingString__6CStatsFv
+- FindMaxNumberOfGroupMembers__6CStatsFv
+- FindMostFavoriteRadioStation__6CStatsFv
+- GetFullFavoriteRadioStationList__6CStatsFv
+- GetPercentageProgress__6CStatsFv
+- GetStatValue__6CStatsFUs
+- IncrementStat__6CStatsFUsf
+- Init__6CStatsFv
+- IsStatCapped__6CStatsFUs
+- LoadActionReactionStats__6CStatsFv
+- LoadStatUpdateConditions__6CStatsFv
+- ModifyStat__6CStatsFUsf
+- PopulateFavoriteRadioStationList__6CStatsFv
+- ProcessReactionStatsOnDecrement__6CStatsFUc
+- ProcessReactionStatsOnIncrement__6CStatsFUc
+- RegisterBestPosition__6CStatsFii
+- RegisterFastestTime__6CStatsFii
+- SafeToShowThisStat__6CStatsFUc
+- SetNewRecordStat__6CStatsFUsf
+- SetStatValue__6CStatsFUsf
+- UpdateFatAndMuscleStats__6CStatsFUi
+- UpdateRespectStat__6CStatsFUc
+- UpdateSexAppealStat__6CStatsFv
+- UpdateStatsAddToHealth__6CStatsFUi
+- UpdateStatsOnRespawn__6CStatsFv
+- UpdateStatsWhenCycling__6CStatsFbP4CBmx
+- UpdateStatsWhenDriving__6CStatsFP8CVehicle
+- UpdateStatsWhenFlying__6CStatsFP8CVehicle
+- UpdateStatsWhenOnMotorBike__6CStatsFP5CBike
+- UpdateStatsWhenRunning__6CStatsFv
+- UpdateStatsWhenSprinting__6CStatsFv
+- UpdateStatsWhenSwimming__6CStatsFbb
+- UpdateStatsWhenWeaponHit__6CStatsFi
+constants:
+  FindCriminalRatingString__6CStatsFv+0x28: 0x00666F80
+  FindCriminalRatingString__6CStatsFv+0x44: 0x00666F88
+  FindCriminalRatingString__6CStatsFv+0x68: 0x00666F90
+  FindCriminalRatingString__6CStatsFv+0x88: 0x00666F98
+  FindCriminalRatingString__6CStatsFv+0x9c: 0x00666FA0
+  FindCriminalRatingString__6CStatsFv+0xb8: 0x00666FA8
+  FindCriminalRatingString__6CStatsFv+0xdc: 0x00666FB0
+  FindCriminalRatingString__6CStatsFv+0xf8: 0x00666FB8
+  FindCriminalRatingString__6CStatsFv+0x11c: 0x00666FC0
+  FindCriminalRatingString__6CStatsFv+0x138: 0x00666FC8
+  FindCriminalRatingString__6CStatsFv+0x15c: 0x00666FD0
+  FindCriminalRatingString__6CStatsFv+0x178: 0x00666FD8
+  FindCriminalRatingString__6CStatsFv+0x19c: 0x00666FE0
+  FindCriminalRatingString__6CStatsFv+0x1b8: 0x00666FE8
+  FindCriminalRatingString__6CStatsFv+0x1dc: 0x00666FF0
+  FindCriminalRatingString__6CStatsFv+0x1f8: 0x00666FF8
+  FindCriminalRatingString__6CStatsFv+0x21c: 0x00667000
+  FindCriminalRatingString__6CStatsFv+0x238: 0x00667008
+  FindCriminalRatingString__6CStatsFv+0x25c: 0x00667010
+  FindCriminalRatingString__6CStatsFv+0x278: 0x00667018
+  FindCriminalRatingString__6CStatsFv+0x29c: 0x00667020
+  FindCriminalRatingString__6CStatsFv+0x2b8: 0x00667028
+  FindCriminalRatingString__6CStatsFv+0x2dc: 0x00667030
+  FindCriminalRatingString__6CStatsFv+0x2f8: 0x00667038
+  FindCriminalRatingString__6CStatsFv+0x31c: 0x00667040
+  FindCriminalRatingString__6CStatsFv+0x338: 0x00667048
+  FindCriminalRatingString__6CStatsFv+0x35c: 0x00667050
+  FindCriminalRatingString__6CStatsFv+0x378: 0x00667058
+  FindCriminalRatingString__6CStatsFv+0x39c: 0x00667060
+  FindCriminalRatingString__6CStatsFv+0x3dc: 0x00667068
+  FindCriminalRatingString__6CStatsFv+0x3f0: 0x00667070
+  FindCriminalRatingString__6CStatsFv+0x414: 0x00667078
+  FindCriminalRatingString__6CStatsFv+0x430: 0x00667080
+  FindCriminalRatingString__6CStatsFv+0x454: 0x00667088
+  FindCriminalRatingString__6CStatsFv+0x470: 0x00667090
+  FindCriminalRatingString__6CStatsFv+0x494: 0x00667098
+  FindCriminalRatingString__6CStatsFv+0x4b0: 0x006670A0
+  FindCriminalRatingString__6CStatsFv+0x4d4: 0x006670A8
+  FindCriminalRatingString__6CStatsFv+0x4f0: 0x006670B0
+  FindCriminalRatingString__6CStatsFv+0x514: 0x006670B8
+  FindCriminalRatingString__6CStatsFv+0x530: 0x006670C0
+  FindCriminalRatingString__6CStatsFv+0x554: 0x006670C8
+  FindCriminalRatingString__6CStatsFv+0x570: 0x006670D0
+  FindCriminalRatingString__6CStatsFv+0x594: 0x006670D8
+  FindCriminalRatingString__6CStatsFv+0x5b0: 0x006670E0
+  FindCriminalRatingString__6CStatsFv+0x5d4: 0x006670E8
+  FindCriminalRatingString__6CStatsFv+0x5f4: 0x006670F0
+  FindCriminalRatingString__6CStatsFv+0x61c: 0x006670F8
+  FindCriminalRatingString__6CStatsFv+0x63c: 0x00667100
+  FindCriminalRatingString__6CStatsFv+0x668: 0x00667108
+  FindCriminalRatingString__6CStatsFv+0x68c: 0x00667110
+  FindCriminalRatingString__6CStatsFv+0x6b8: 0x00667118
+  FindCriminalRatingString__6CStatsFv+0x6dc: 0x00667120
+  FindCriminalRatingString__6CStatsFv+0x708: 0x00667128
+  FindCriminalRatingString__6CStatsFv+0x72c: 0x00667130
+  FindCriminalRatingString__6CStatsFv+0x79c: 0x00667138
+  FindCriminalRatingString__6CStatsFv+0x7b0: 0x00667140
+  FindCriminalRatingString__6CStatsFv+0x7d4: 0x00667148
+  FindCriminalRatingString__6CStatsFv+0x828: 0x00667150
+  FindCriminalRatingString__6CStatsFv+0x83c: 0x00667158
+  LoadActionReactionStats__6CStatsFv+0x4: 0x00667360
+  LoadActionReactionStats__6CStatsFv+0x1c: 0x005FF930
+  LoadActionReactionStats__6CStatsFv+0x20: 0x00667364
+  LoadActionReactionStats__6CStatsFv+0x48: 0x005FF948
+  LoadStatUpdateConditions__6CStatsFv+0x4: 0x00667358
+  LoadStatUpdateConditions__6CStatsFv+0x24: 0x005FF8E0
+  LoadStatUpdateConditions__6CStatsFv+0x28: 0x0066735C
+  LoadStatUpdateConditions__6CStatsFv+0x58: 0x005FF8F8
+  LoadStatUpdateConditions__6CStatsFv+0x7c: 0x005FF908
+  LoadStatUpdateConditions__6CStatsFv+0xa8: 0x005FF918
+  UpdateFatAndMuscleStats__6CStatsFUi+0xb4: 0x0066C044
+  UpdateRespectStat__6CStatsFUc+0x1c: 0x0066736C
+  UpdateRespectStat__6CStatsFUc+0x24: 0x00667368
+  UpdateRespectStat__6CStatsFUc+0x30: 0x006639B0
+  UpdateRespectStat__6CStatsFUc+0x70: 0x00663A1C
+  UpdateRespectStat__6CStatsFUc+0xb0: 0x00663308
+  UpdateRespectStat__6CStatsFUc+0xf0: 0x006639E8
+  UpdateSexAppealStat__6CStatsFv+0x54: 0x0066C040
+  UpdateStatsWhenCycling__6CStatsFbP4CBmx+0x230: 0x0066398C
+  UpdateStatsWhenCycling__6CStatsFbP4CBmx+0x268: 0x00663854
+shared:
+  UpdateRespectStat__6CStatsFUc+0x78: 0x00663504
+  UpdateRespectStat__6CStatsFUc+0x80: 0x00663798
+  UpdateSexAppealStat__6CStatsFv+0x20c: 0x00663848
+  UpdateSexAppealStat__6CStatsFv+0x218: 0x00663BD0
+  UpdateStatsWhenFlying__6CStatsFP8CVehicle+0xbc: 0x00663B88
+  UpdateStatsWhenOnMotorBike__6CStatsFP5CBike+0xa8: 0x00663360
+copies:
+  UpdateStatsWhenDriving__6CStatsFP8CVehicle:
+    UpdateRespectStat__6CStatsFUc+0x80: 0x00663CB0
+  UpdateStatsWhenOnMotorBike__6CStatsFP5CBike:
+    UpdateRespectStat__6CStatsFUc+0x80: 0x00663CB0

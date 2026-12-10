@@ -1,0 +1,15 @@
+src: src/Game/Vehicles/cargen.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Add__20CSpecialPlateHandlerFiPc
+- CalcNextGen__13CCarGeneratorFv
+- CheckForBlockage__13CCarGeneratorFi
+- CheckIfWithinRangeOfAnyPlayers__13CCarGeneratorFv
+- CreateCarGenerator__17CTheCarGeneratorsFffffissUcUcUcUsUsUcUc
+- Init__17CTheCarGeneratorsFv
+- Process__13CCarGeneratorFv
+- Process__17CTheCarGeneratorsFv
+- RemoveCarGenerators__17CTheCarGeneratorsFUc
+- Setup__13CCarGeneratorFffffissUcUcUcUsUsUcUc
+- SwitchOff__13CCarGeneratorFv
+- SwitchOn__13CCarGeneratorFv

@@ -1,0 +1,11 @@
+src: src/Game/Maths/EulerAng.cpp
+matched:
+- ConvertFromEulerAngles__7CMatrixFfffi
+- ConvertToEulerAngles__7CMatrixFRfRfRfi
+constants:
+  ConvertFromEulerAngles__7CMatrixFfffi+0x34: 0x00668850
+  ConvertFromEulerAngles__7CMatrixFfffi+0x54: 0x00668858
+  ConvertFromEulerAngles__7CMatrixFfffi+0x5c: 0x00668860
+  ConvertToEulerAngles__7CMatrixFRfRfRfi+0x4: 0x00668840
+  ConvertToEulerAngles__7CMatrixFRfRfRfi+0xc: 0x00668848
+  ConvertToEulerAngles__7CMatrixFRfRfRfi+0x54: 0x00668838

@@ -1,0 +1,28 @@
+src: src/Game/Interiors/InteriorManager.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ActivatePeds__17InteriorManager_cFUc
+- AddSameGroupEffectInfos__17InteriorManager_cFP20InteriorEffectInfo_ti
+- AreAnimsLoaded__17InteriorManager_cFi
+- Exit__17InteriorManager_cFv
+- FindStealableObjectId__17InteriorManager_cFP7CEntity
+- FindStealableObjectId__17InteriorManager_cFii7CVector
+- GetBoundingBox__17InteriorManager_cFP7CEntityP7CVector
+- GetInteriorFromPool__17InteriorManager_cFv
+- GetPedsInteriorGroup__17InteriorManager_cFP4CPed
+- GetPedsInterior__17InteriorManager_cFP4CPed
+- GetVectorsInterior__17InteriorManager_cFP7CVector
+- GetVisibleEffects__17InteriorManager_cFP20InteriorEffectInfo_ti
+- HasInteriorHadStealDataSetup__17InteriorManager_cFP10Interior_c
+- IsGroupActive__17InteriorManager_cFi
+- IsInteriorEffectVisible__17InteriorManager_cFP9C2dEffectP7CEntity
+- PruneVisibleEffects__17InteriorManager_cFP20InteriorEffectInfo_tiif
+- ReturnInteriorToPool__17InteriorManager_cFP10Interior_c
+- SetEntryExitPtr__17InteriorManager_cFP10CEntryExit
+- SetStealableObjectStolen__17InteriorManager_cFP7CEntityUc
+- Update__17InteriorManager_cFv
+- __dt__15InteriorGroup_cFv
+constants:
+  AreAnimsLoaded__17InteriorManager_cFi+0xc: 0x00625D10
+  AreAnimsLoaded__17InteriorManager_cFi+0x28: 0x00625D20
+  AreAnimsLoaded__17InteriorManager_cFi+0x48: 0x00625D30

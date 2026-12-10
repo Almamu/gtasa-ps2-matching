@@ -1,0 +1,3 @@
+src: src/Game/Maths/Maths.cpp
+matched:
+- InitMathsTables__6CMathsFv

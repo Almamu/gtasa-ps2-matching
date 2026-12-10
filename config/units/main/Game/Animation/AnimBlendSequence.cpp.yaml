@@ -1,0 +1,12 @@
+src: src/Game/Animation/AnimBlendSequence.cpp
+matched:
+- CompressKeyframes__18CAnimBlendSequenceFPUc
+- GetDataSize__18CAnimBlendSequenceFb
+- MoveMemory__18CAnimBlendSequenceFv
+- RemoveQuaternionFlips__18CAnimBlendSequenceFv
+- RemoveUncompressedData__18CAnimBlendSequenceFPUc
+- SetBoneTag__18CAnimBlendSequenceFi
+- SetName__18CAnimBlendSequenceFPCc
+- Uncompress__18CAnimBlendSequenceFPUc
+- __ct__18CAnimBlendSequenceFv
+- __dt__18CAnimBlendSequenceFv

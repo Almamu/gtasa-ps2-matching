@@ -1,0 +1,23 @@
+src: src/Game/Control/script9.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddScriptCheckpoint__11CTheScriptsFfffffffi
+- AddScriptSearchLight__11CTheScriptsFfffP7CEntityfffff
+- AttachSearchlightToSearchlightObject__11CTheScriptsFiP7CObjectP7CObjectP7CObjectfff
+- ComputeSeekPos__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFPC4CPed
+- GetTaskType__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_CFv
+- IsDoorMissing__8CVehicleCF6eDoors
+- IsEntityWithinAnySearchLight__11CTheScriptsFP7CEntityPi
+- IsPointWithinSearchLight__11CTheScriptsFR7CVectori
+- MoveSearchLightBetweenTwoPoints__11CTheScriptsFifffffff
+- OpenDoor__8CVehicleFP4CPedi6eDoorsfb
+- ProcessAllSearchLights__11CTheScriptsFv
+- RemoveScriptCheckpoint__11CTheScriptsFi
+- RemoveScriptEffectSystem__11CTheScriptsFi
+- RemoveScriptSearchLight__11CTheScriptsFi
+- RenderAllSearchLights__11CTheScriptsFv
+- __dt__33CTaskSimpleTogglePedThreatScannerFv
+constants:
+  AddScriptCheckpoint__11CTheScriptsFfffffffi+0xdc: 0x006514E0
+  COLMISSIONTORUS: 0x006514D8
+  COLMISSIONTUBE: 0x006514D0

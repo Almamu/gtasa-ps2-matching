@@ -1,0 +1,36 @@
+src: src/Game/Vehicles/Planes.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AreWeInNoBigPlaneZone__6CPlaneFv
+- AreWeInNoPlaneZone__6CPlaneFv
+- BlowUpCar__6CPlaneFP7CEntityUc
+- BurstTyre__6CPlaneFUcb
+- CountPlanesAndHelis__6CPlaneFv
+- FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb
+- Fix__6CPlaneFv
+- InitPlaneGenerationAndRemoval__6CPlaneFv
+- IsAlreadyFlying__6CPlaneFv
+- OpenDoor__6CPlaneFP4CPedi6eDoorsfb
+- ProcessControl__6CPlaneFv
+- Render__6CPlaneFv
+- SetGearDown__6CPlaneFv
+- SetGearUp__6CPlaneFv
+- SetUpWheelColModel__6CPlaneFP9CColModel
+- SetupDamageAfterLoad__6CPlaneFv
+- SwitchAmbientPlanes__6CPlaneFb
+- __ct__6CPlaneFiUc
+- __dt__6CPlaneFv
+constants:
+  OpenDoor__6CPlaneFP4CPedi6eDoorsfb+0x34: 0x0066C1C8
+  ProcessControl__6CPlaneFv+0x25c: 0x006639AC
+  __ct__6CPlaneFiUc+0x138: 0x00663A00
+  __ct__6CPlaneFiUc+0x1cc: 0x00663954
+shared:
+  BlowUpCar__6CPlaneFP7CEntityUc+0x340: 0x006639B0
+  BlowUpCar__6CPlaneFP7CEntityUc+0x448: 0x00663308
+  FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb+0x94: 0x00663BA8
+  ProcessControl__6CPlaneFv+0x230: 0x00663798
+  ProcessControl__6CPlaneFv+0x234: 0x00663988
+  ProcessControl__6CPlaneFv+0x260: 0x00663360
+  ProcessControl__6CPlaneFv+0x28c: 0x006639E8
+  __ct__6CPlaneFiUc+0x178: 0x0066346C

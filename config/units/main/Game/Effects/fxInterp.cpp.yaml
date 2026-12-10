@@ -1,0 +1,16 @@
+src: src/Game/Effects/fxInterp.cpp
+matched:
+- GetVal__16FxInterpInfo32_cFPff
+- GetVal__17FxInterpInfo255_cFPff
+- GetVal__18FxInterpInfoU255_cFPff
+- GetVal__19FxInterpInfoFloat_cFPff
+- GetVal__19FxInterpInfoFloat_cFiff
+- __ct__16FxInterpInfo32_cFv
+- __ct__17FxInterpInfo255_cFv
+- __ct__18FxInterpInfoU255_cFv
+- __ct__19FxInterpInfoFloat_cFv
+- __dt__14FxInterpInfo_cFv
+- __dt__16FxInterpInfo32_cFv
+- __dt__17FxInterpInfo255_cFv
+- __dt__18FxInterpInfoU255_cFv
+- __dt__19FxInterpInfoFloat_cFv

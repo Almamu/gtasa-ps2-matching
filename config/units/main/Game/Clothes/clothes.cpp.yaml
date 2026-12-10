@@ -1,0 +1,62 @@
+src: src/Game/Clothes/clothes.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ConstructPedModel__8CClothesFUiR15CPedClothesDescPC15CPedClothesDescb
+- GetClothesModelFromName__FPCc
+- GetDefaultPlayerMotionGroup__8CClothesFv
+- GetDependentTexture__8CClothesFi
+- GetIsWearingBalaclava__15CPedClothesDescFv
+- GetPlayerMotionGroupToLoad__8CClothesFv
+- GetTextureDependency__8CClothesFi
+- HasVisibleNewHairCut__15CPedClothesDescFi
+- HasVisibleTattoo__15CPedClothesDescFv
+- Init__8CClothesFv
+- Initialise__15CPedClothesDescFv
+- LoadClothesFile__8CClothesFv
+- RebuildCutscenePlayer__8CClothesFP10CPlayerPedi
+- RebuildPlayerIfNeeded__8CClothesFP10CPlayerPed
+- RebuildPlayer__8CClothesFP10CPlayerPed
+- RequestMotionGroupAnims__8CClothesFv
+- SetModel__15CPedClothesDescFPCci
+- SetModel__15CPedClothesDescFUii
+- SetTextureAndModel__15CPedClothesDescFPCcPCci
+- SetTextureAndModel__15CPedClothesDescFUiUii
+- __ct__15CPedClothesDescFv
+constants:
+  GetClothesModelFromName__FPCc+0x4: 0x00668130
+  GetClothesModelFromName__FPCc+0x30: 0x00668138
+  GetClothesModelFromName__FPCc+0x50: 0x00668140
+  GetClothesModelFromName__FPCc+0x70: 0x00668148
+  GetClothesModelFromName__FPCc+0x90: 0x00668150
+  GetClothesModelFromName__FPCc+0xa8: 0x006261D0
+  GetClothesModelFromName__FPCc+0xd0: 0x00668158
+  GetClothesModelFromName__FPCc+0xf0: 0x00668160
+  GetClothesModelFromName__FPCc+0x110: 0x00668168
+  GetClothesModelFromName__FPCc+0x130: 0x00668170
+  GetDependentTexture__8CClothesFi+0x8: 0x006519C0
+  GetIsWearingBalaclava__15CPedClothesDescFv+0x10: 0x006261B0
+  GetTextureDependency__8CClothesFi+0x8: 0x00651970
+  HasVisibleNewHairCut__15CPedClothesDescFi+0x20: 0x006261C0
+  HasVisibleNewHairCut__15CPedClothesDescFi+0x50: 0x00668120
+  HasVisibleNewHairCut__15CPedClothesDescFi+0x94: 0x00668128
+  Init__8CClothesFv+0x60: 0x006261E0
+  LoadClothesFile__8CClothesFv+0x4: 0x00626200
+  LoadClothesFile__8CClothesFv+0x1c: 0x0066817C
+  LoadClothesFile__8CClothesFv+0x34: 0x00668178
+  LoadClothesFile__8CClothesFv+0x78: 0x00668180
+  LoadClothesFile__8CClothesFv+0x98: 0x00668188
+  LoadClothesFile__8CClothesFv+0xd4: 0x00668190
+  LoadClothesFile__8CClothesFv+0xf0: 0x00668198
+  LoadClothesFile__8CClothesFv+0x110: 0x006681A0
+  LoadClothesFile__8CClothesFv+0x130: 0x006681A8
+  LoadClothesFile__8CClothesFv+0x150: 0x006681B0
+  LoadClothesFile__8CClothesFv+0x168: 0x00626218
+  LoadClothesFile__8CClothesFv+0x188: 0x00626228
+  LoadClothesFile__8CClothesFv+0x1a8: 0x00626238
+  LoadClothesFile__8CClothesFv+0x214: 0x00651950
+  LoadClothesFile__8CClothesFv+0x2f0: 0x006681B8
+  LoadClothesFile__8CClothesFv+0x378: 0x006681BC
+  RebuildCutscenePlayer__8CClothesFP10CPlayerPedi+0x18: 0x00626248
+  RebuildPlayer__8CClothesFP10CPlayerPed+0x70: 0x00626258
+  RequestMotionGroupAnims__8CClothesFv+0x20: 0x006681C0
+  RequestMotionGroupAnims__8CClothesFv+0x24: 0x00626268

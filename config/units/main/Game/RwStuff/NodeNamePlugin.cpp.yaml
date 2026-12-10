@@ -1,0 +1,12 @@
+src: src/Game/RwStuff/NodeNamePlugin.cpp
+matched:
+- GetFrameNodeName__FP7RwFrame
+- NodeNamePluginAttach__Fv
+constants:
+  NodeNameConstructor__FPvii: 0x00111D70
+  NodeNameCopy__FPvPCvii: 0x00111DA0
+  NodeNameDestructor__FPvii: 0x00111D90
+  NodeNameStreamGetSize__FPCvii: 0x00111E80
+  NodeNameStreamRead__FP8RwStreamiPvii: 0x00111E20
+  NodeNameStreamWrite__FP8RwStreamiPCvii: 0x00111DE0
+  gPluginOffset: 0x0066B2C8

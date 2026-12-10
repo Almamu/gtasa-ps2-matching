@@ -1,0 +1,4 @@
+src: src/Game/Renderer/RealTimeShadow.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Im2DRenderQuad__Ffffffff

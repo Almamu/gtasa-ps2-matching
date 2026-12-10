@@ -1,0 +1,31 @@
+src: src/Game/Ragdoll/IKChain.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AbortLookAt__16IKChainManager_cFP4CPedi
+- AbortPointArm__16IKChainManager_cFiP4CPedi
+- AddIKChain__16IKChainManager_cFPciP4CPedi5RwV3diP7CEntityi5RwV3dfi
+- CanAcceptLookAt__16IKChainManager_cFP4CPed
+- ClampLimits__9IKChain_cFiUcUcUci
+- GetBoneNodeFromTag__9IKChain_cFi
+- GetLookAtEntity__16IKChainManager_cFP4CPed
+- Init__16IKChainManager_cFv
+- Init__9IKChain_cFPciP4CPedi5RwV3diP7CEntityi5RwV3dfi
+- IsArmPointing__16IKChainManager_cFiP4CPed
+- IsFacingTarget__16IKChainManager_cFP4CPedi
+- IsLooking__16IKChainManager_cFP4CPed
+- LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
+- MoveBonesToTarget__9IKChain_cFv
+- PointArm__16IKChainManager_cFPciP4CPedP7CEntityiP5RwV3dfif
+- RemoveIKChain__16IKChainManager_cFP9IKChain_c
+- Reset__16IKChainManager_cFv
+- SetBlend__9IKChain_cFf
+- SetupBones__9IKChain_cFi5RwV3diP18AnimBlendFrameData
+- UpdateEntity__9IKChain_cFP7CEntity
+- UpdateOffset__9IKChain_cFi5RwV3d
+- UpdateTarget__9IKChain_cFUc
+- Update__16IKChainManager_cFf
+- __ct__9IKChain_cFv
+- __dt__9IKChain_cFv
+constants:
+  LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc+0x6c: 0x0066C720
+  MoveBonesToTarget__9IKChain_cFv+0x440: 0x00668560

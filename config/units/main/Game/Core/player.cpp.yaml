@@ -1,0 +1,42 @@
+src: src/Game/Core/player.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddHealth__11CPlayerInfoFi
+- AllocateData__14CPlayerPedDataFv
+- ArrestPlayer__11CPlayerInfoFv
+- CancelPlayerEnteringCars__11CPlayerInfoFP8CVehicle
+- Clear__11CPlayerInfoFv
+- EvaluateCarPosition__11CPlayerInfoFP7CEntityP4CPedfPfPP8CVehicle
+- FindClosestCarSectorList__11CPlayerInfoFR8CPtrListP4CPedffffPfPP8CVehicle
+- FindObjectToSteal__11CPlayerInfoFP4CPed
+- FindPlayerCentreOfWorldForMap__Fi
+- FindPlayerCentreOfWorld__Fi
+- FindPlayerCoors__Fi
+- FindPlayerEntity__Fi
+- FindPlayerHeading__Fi
+- FindPlayerPed__Fi
+- FindPlayerSpeed__Fi
+- FindPlayerTrain__Fi
+- FindPlayerVehicle__Fib
+- FindPlayerWanted__Fi
+- GetPos__11CPlayerInfoFv
+- GivePlayerParachute__11CPlayerInfoFv
+- IsPlayerInRemoteMode__11CPlayerInfoFv
+- IsRestartingAfterArrest__11CPlayerInfoFv
+- IsRestartingAfterDeath__11CPlayerInfoFv
+- KillPlayer__11CPlayerInfoFv
+- MakePlayerSafe__11CPlayerInfoFbf
+- SetInitialState__14CPlayerPedDataFv
+- SetLastTargetVehicle__11CPlayerInfoFP8CVehicle
+- StreamParachuteWeapon__11CPlayerInfoFb
+- WorkOutEnergyFromHunger__11CPlayerInfoFv
+- __ct__11CPlayerInfoFv
+- __ct__14CPlayerPedDataFv
+- __dt__14CPlayerPedDataFv
+constants:
+  KillPlayer__11CPlayerInfoFv+0x24: 0x00666338
+  WorkOutEnergyFromHunger__11CPlayerInfoFv+0x20: 0x0066BA04
+  WorkOutEnergyFromHunger__11CPlayerInfoFv+0x38: 0x0066BA00
+  WorkOutEnergyFromHunger__11CPlayerInfoFv+0xc8: 0x0066BA08
+  WorkOutEnergyFromHunger__11CPlayerInfoFv+0x13c: 0x0066B9FC
+  WorkOutEnergyFromHunger__11CPlayerInfoFv+0x148: 0x00666340

@@ -1,0 +1,10 @@
+src: src/Game/Task/PlayerRelationships.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ClearRelationshipWithPlayer__27CPlayerRelationshipRecorderFPC4CPed
+- Flush__27CPlayerRelationshipRecorderFv
+- GetPlayerRelationshipRecorder__Fv
+- RecordRelationshipWithPlayer__27CPlayerRelationshipRecorderFPC4CPed
+- __ct__27CPlayerRelationshipRecorderFv
+constants:
+  GetPlayerRelationshipRecorder__Fv+0x8: 0x0066C504

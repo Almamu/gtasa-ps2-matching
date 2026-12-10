@@ -1,0 +1,16 @@
+src: src/Game/Audio/AEAudioEnvironment.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- GetDirectionalMikeAttenuation__19CAEAudioEnvironmentFRC7CVector
+- GetDistanceAttenuation__19CAEAudioEnvironmentFf
+- GetDopplerRelativeFrequency__19CAEAudioEnvironmentFffUiUif
+- GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP10CPlaceable
+- GetPositionRelativeToCamera__19CAEAudioEnvironmentFP7CVectorP7CVector
+constants:
+  AE_1ST_PERSON_PULLBACK_DIST: 0x0066887C
+  AE_BOOM_MIKE_LENGTH: 0x00668874
+  AE_COS_CONE_ANGLE: 0x00668868
+  AE_COS_REAR_CONE_ANGLE: 0x0066886C
+  AE_MAX_DIRNL_MIKE_ATTN: 0x00668870
+  AE_MIN_MIKE_DIST_TO_PLAYER: 0x00668878
+  gAudioFreeSpacePathLoss: 0x0062B400

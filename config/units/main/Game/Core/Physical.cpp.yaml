@@ -1,0 +1,63 @@
+src: src/Game/Core/Physical.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddCollisionRecord__9CPhysicalFP7CEntity
+- AddMovingCollisionSpeed__8CVehicleFR7CVector
+- AddToMovingList__9CPhysicalFv
+- Add__9CPhysicalFv
+- ApplyAirResistance__9CPhysicalFv
+- ApplyCollision__9CPhysicalFP7CEntityR9CColPointRf
+- ApplyForce__9CPhysicalF7CVector7CVectorb
+- ApplyFrictionForce__9CPhysicalF7CVector7CVector
+- ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint
+- ApplyFriction__9CPhysicalFfR9CColPoint
+- ApplyFriction__9CPhysicalFv
+- ApplyMoveForce__9CPhysicalF7CVector
+- ApplyMoveSpeed__9CPhysicalFv
+- ApplySpeed__9CPhysicalFv
+- ApplySpringCollisionAlt__9CPhysicalFfR7CVectorR7CVectorffR7CVectorRf
+- ApplySpringCollision__9CPhysicalFfR7CVectorR7CVectorffRf
+- ApplySpringDampening__9CPhysicalFffR7CVectorR7CVectorR7CVector
+- ApplyTurnForce__9CPhysicalF7CVector7CVector
+- ApplyTurnSpeed__9CPhysicalFv
+- AttachEntityToEntity__9CPhysicalFP7CEntity7CVector7CVector
+- AttachEntityToEntity__9CPhysicalFP7CEntityP7CVectorP6RtQuat
+- CanPhysicalBeDamaged__9CPhysicalF11eWeaponTypePUc
+- CheckCollision_SimpleCar__9CPhysicalFv
+- CheckCollision__9CPhysicalFv
+- DettachAutoAttachedEntity__9CPhysicalFv
+- DettachEntityFromEntity__9CPhysicalFfffb
+- GetBoundRect__9CPhysicalCFv
+- GetHasCollidedWith__9CPhysicalFP7CEntity
+- GetLightingFromCol__9CPhysicalCFb
+- GetLightingTotal__9CPhysicalCFv
+- GetSpeed__9CPhysicalF7CVector
+- PlacePhysicalRelativeToOtherPhysical__9CPhysicalFP9CPhysicalP9CPhysical7CVector
+- PositionAttachedEntity__9CPhysicalFv
+- ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
+- ProcessCollision__9CPhysicalFv
+- ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
+- ProcessShift__9CPhysicalFv
+- RemoveAndAdd__9CPhysicalFv
+- RemoveFromMovingList__9CPhysicalFv
+- RemoveRefsToEntity__9CPhysicalFP7CEntity
+- Remove__9CPhysicalFv
+- SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
+- SkipPhysics__9CPhysicalFv
+- TestCollision__9CPhysicalFb
+- __ct__9CPhysicalFv
+- __dt__9CPhysicalFv
+constants:
+  ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint+0x1120: 0x00666300
+  ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint+0x1124: 0x00666304
+  ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint+0x11d4: 0x006662FC
+  ApplyFriction__9CPhysicalFv+0x270: 0x006662C4
+  ApplyFriction__9CPhysicalFv+0x2a4: 0x006662C8
+  ApplyFriction__9CPhysicalFv+0x2bc: 0x006662CC
+  ApplySpeed__9CPhysicalFv+0x8a8: 0x006662BC
+  ApplySpeed__9CPhysicalFv+0x94c: 0x006662C0
+  CanPhysicalBeDamaged__9CPhysicalF11eWeaponTypePUc+0x18: 0x0064CFA0
+  PositionAttachedEntity__9CPhysicalFv+0xfb0: 0x00666328
+  PositionAttachedEntity__9CPhysicalFv+0xfe4: 0x00666324
+  ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector+0x30: 0x0066B9F0
+  ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector+0x3c: 0x00701370

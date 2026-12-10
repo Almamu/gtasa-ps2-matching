@@ -1,0 +1,30 @@
+src: src/Game/Control/darkel.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CheckDamagedWeaponType__7CDarkelFii
+- DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
+- DrawMessages__7CDarkelFv
+- FailKillFrenzy__7CDarkelFv
+- FindTotalPedsKilledByPlayer__7CDarkelFi
+- FrenzyOnGoing__7CDarkelFv
+- Init__7CDarkelFv
+- QueryModelsKilledByPlayer__7CDarkelFii
+- ReadStatus__7CDarkelFv
+- RegisterCarBlownUpByPlayer__7CDarkelFP8CVehiclei
+- RegisterKillByPlayer__7CDarkelFPC4CPed11eWeaponTypebi
+- RegisterKillNotByPlayer__7CDarkelFPC4CPed11eWeaponType
+- ResetModelsKilledByPlayer__7CDarkelFi
+- ResetOnPlayerDeath__7CDarkelFv
+- StartFrenzy__7CDarkelF11eWeaponTypeiUsiPUsiiibb
+- ThisPedShouldBeKilledForFrenzy__7CDarkelFPC4CPed
+- ThisVehicleShouldBeKilledForFrenzy__7CDarkelFPC8CVehicle
+- Update__7CDarkelFv
+constants:
+  CheckDamagedWeaponType__7CDarkelFii+0x28: 0x0064D780
+  CheckDamagedWeaponType__7CDarkelFii+0x68: 0x0064D690
+  DrawMessages__7CDarkelFv+0x1f8: 0x00666F58
+  DrawMessages__7CDarkelFv+0x2a0: 0x00666F60
+  DrawMessages__7CDarkelFv+0x304: 0x00666F68
+  RegisterKillByPlayer__7CDarkelFPC4CPed11eWeaponTypebi+0x3c: 0x0064D630
+  RegisterKillNotByPlayer__7CDarkelFPC4CPed11eWeaponType+0xb0: 0x0064D660
+  StartFrenzy__7CDarkelF11eWeaponTypeiUsiPUsiiibb+0xbc: 0x00666F70

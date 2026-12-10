@@ -1,0 +1,27 @@
+src: src/Game/Peds/PopCycle.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Display__9CPopCycleFv
+- FindNewPedType__9CPopCycleFP8ePedTypePibb
+- GetCurrentMaxNumCars__9CPopCycleFv
+- GetCurrentMaxNumPeds__9CPopCycleFv
+- GetCurrentPercCops__9CPopCycleFv
+- GetCurrentPercDealers__9CPopCycleFv
+- GetCurrentPercGangs__9CPopCycleFv
+- GetCurrentPercOther_Cars__9CPopCycleFv
+- GetCurrentPercOther_Peds__9CPopCycleFv
+- IsPedAppropriateForCurrentZone__9CPopCycleFi
+- IsPedInGroup__9CPopCycleFii
+- PedIsAcceptableInCurrentZone__9CPopCycleFi
+- PickARandomGroupOfOtherPeds__9CPopCycleFv
+- PickGangToCreateMembersOf__9CPopCycleFv
+- PickPedMIToStreamInForCurrentZone__9CPopCycleFv
+- PlayerKilledADealer__9CPopCycleFv
+- UpdateAreaDodgyness__9CPopCycleFv
+- UpdateDealerStrengths__9CPopCycleFv
+- UpdateIsGangArea__9CPopCycleFv
+- UpdatePercentages__9CPopCycleFv
+- Update__9CPopCycleFv
+constants:
+  Update__9CPopCycleFv+0x14: 0x00651F00
+  aDealerIncreaseOdds: 0x00626C20

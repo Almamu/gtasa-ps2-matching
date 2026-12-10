@@ -1,0 +1,14 @@
+src: src/Game/Renderer/Coronas.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- DoSunAndMoon__8CCoronasFv
+- Init__8CCoronasFv
+- RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb
+- RenderReflections__8CCoronasFv
+- UpdateCoronaCoors__8CCoronasFUiRC7CVectorff
+- Update__8CCoronasFv
+constants:
+  Init__8CCoronasFv+0x20: 0x005FE8C0
+  Update__8CCoronasFv+0xe0: 0x0066BC70
+  aCoronaSpriteNames: 0x005FE260
+  aCoronaSpriteNamesm: 0x005FE370

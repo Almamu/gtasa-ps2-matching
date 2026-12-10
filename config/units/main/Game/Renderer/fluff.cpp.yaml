@@ -1,0 +1,19 @@
+src: src/Game/Renderer/fluff.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddOne__11CEscalatorsFRC7CVectorRC7CVectorRC7CVectorRC7CVectorbP7CEntity
+- AddThisOne__10CEscalatorFRC7CVectorRC7CVectorRC7CVectorRC7CVectorbP7CEntity
+- Init__11CEscalatorsFv
+- Init__12CPlaneTrailsFv
+- Init__13CMovingThingsFv
+- RegisterPoint__11CPlaneTrailF7CVector
+- RemoveEscalatorsForEntity__7CEntityFv
+- Render__11CPlaneTrailFf
+- Render__12CPlaneTrailsFv
+- Render__13CMovingThingsFv
+- Shutdown__11CEscalatorsFv
+- SwitchOff__10CEscalatorFv
+- Update__11CEscalatorsFv
+- Update__13CMovingThingsFv
+- __ct__10CEscalatorFv
+- __dt__10CEscalatorFv

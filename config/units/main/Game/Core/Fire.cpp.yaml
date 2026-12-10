@@ -1,0 +1,43 @@
+src: src/Game/Core/Fire.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ClearAllScriptFireFlags__12CFireManagerFv
+- CreateFxSysForStrength__5CFireFP5RwV3dP11RwMatrixTag
+- ExtinguishPointWithWater__12CFireManagerF7CVectorff
+- ExtinguishPoint__12CFireManagerF7CVectorf
+- Extinguish__5CFireFv
+- FindNearestFire__12CFireManagerFRC7CVectorbb
+- GetNextFreeFire__12CFireManagerFUc
+- GetNumFiresInRange__12CFireManagerFP7CVectorf
+- GetNumOfNonScriptFires__12CFireManagerFv
+- GetScriptFireCoords__12CFireManagerFs
+- Init__12CFireManagerFv
+- Initialise__5CFireFv
+- IsScriptFireExtinguished__12CFireManagerFs
+- ProcessFire__5CFireFv
+- RemoveAllScriptFires__12CFireManagerFv
+- RemoveScriptFire__12CFireManagerFs
+- Shutdown__12CFireManagerFv
+- StartFire__12CFireManagerF7CVectorfUcP7CEntityUiScUc
+- StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci
+- Update__13CCreepingFireFv
+- __ct__5CFireFv
+- __dt__5CFireFv
+constants:
+  CreateFxSysForStrength__5CFireFP5RwV3dP11RwMatrixTag+0x60: 0x00666D70
+  CreateFxSysForStrength__5CFireFP5RwV3dP11RwMatrixTag+0x90: 0x005FE8F0
+  CreateFxSysForStrength__5CFireFP5RwV3dP11RwMatrixTag+0xbc: 0x005FE900
+  ExtinguishPointWithWater__12CFireManagerF7CVectorff+0x158: 0x005FE910
+  ExtinguishPointWithWater__12CFireManagerF7CVectorff+0x168: 0x005FE920
+  ExtinguishPointWithWater__12CFireManagerF7CVectorff+0x304: 0x00666D78
+  ExtinguishPointWithWater__12CFireManagerF7CVectorff+0x340: 0x005FE930
+  ExtinguishPointWithWater__12CFireManagerF7CVectorff+0x36c: 0x005FE940
+  StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x2c0: 0x00666D80
+  StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x2fc: 0x005FE950
+  StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x324: 0x005FE960
+  StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x3e0: 0x00666D88
+  StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x41c: 0x005FE970
+  StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x444: 0x005FE980
+  StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x4c8: 0x00666D90
+  StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x4fc: 0x005FE990
+  StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x524: 0x005FE9A0

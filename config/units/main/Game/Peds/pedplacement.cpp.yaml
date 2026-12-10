@@ -1,0 +1,8 @@
+src: src/Game/Peds/pedplacement.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- FindZCoorForPed__13CPedPlacementFP7CVector
+- IsPositionClearForPed__13CPedPlacementFRC7CVectorfiPP7CEntityUcUcUc
+- IsPositionClearOfCars__13CPedPlacementFPC4CPed
+constants:
+  aTempPedColPts: 0x007C35F0

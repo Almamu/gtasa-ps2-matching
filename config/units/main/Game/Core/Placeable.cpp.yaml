@@ -1,0 +1,16 @@
+src: src/Game/Core/Placeable.cpp
+matched:
+- AllocateMatrix__10CPlaceableFv
+- AllocateStaticMatrix__10CPlaceableFv
+- InitMatrixArray__10CPlaceableFv
+- IsWithinArea__10CPlaceableCFffff
+- IsWithinArea__10CPlaceableCFffffff
+- RemoveMatrix__10CPlaceableFv
+- SetMatrix__10CPlaceableFRC7CMatrix
+- TransformPoint__FR5RwV3dRC16CSimpleTransformRC5RwV3d
+- UpdateMatrix__16CSimpleTransformCFP7CMatrix
+- UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
+- __ct__10CPlaceableFv
+- __ct__11CMatrixLinkFv
+- __dt__10CPlaceableFv
+- __dt__11CMatrixLinkFv

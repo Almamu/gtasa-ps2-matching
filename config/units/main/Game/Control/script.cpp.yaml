@@ -1,0 +1,64 @@
+src: src/Game/Control/script.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddCarToCheck__14CStuckCarCheckFifUiUcUcUcUcSc
+- AddCarToCheck__19CUpsideDownCarCheckFi
+- AddEntityToList__15CMissionCleanupFiUc
+- AddScriptToList__14CRunningScriptFPP14CRunningScript
+- AsLodAtomicModelInfoPtr__14CBaseModelInfoFv
+- CheckIfCollisionHasLoadedForMissionObjects__15CMissionCleanupFv
+- CheckScriptVersion__11CTheScriptsFiPc
+- CheckStreamedScriptVersion__11CTheScriptsFP8RwStreamPc
+- ClearStuckFlagForCar__14CStuckCarCheckFi
+- Clone__15CTaskSimpleNoneCFv
+- Clone__22CTaskSimpleFinishBrainCFv
+- DoFadeScrewUpCheck__15CMissionCleanupFv
+- DrawScriptSpritesAndRectangles__11CTheScriptsFUc
+- EmptyScriptFunction2__Fv
+- GetAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
+- GetCorrectPedModelIndexForEmergencyServiceType__14CRunningScriptFiPi
+- GetScriptIndexFromPointer__11CTheScriptsFP14CRunningScript
+- GetTaskType__15CTaskSimpleNoneCFv
+- GetTaskType__22CTaskSimpleFinishBrainCFv
+- GivePedScriptedTask__14CRunningScriptFiP5CTaski
+- HasCarBeenStuckForAWhile__14CStuckCarCheckFi
+- HasCarBeenUpsideDownForAWhile__19CUpsideDownCarCheckFi
+- Init__14CRunningScriptFv
+- Init__14CStuckCarCheckFv
+- Init__19CUpsideDownCarCheckFv
+- IsCarInStuckCarArray__14CStuckCarCheckFi
+- IsCarUpsideDown__19CUpsideDownCarCheckFPC8CVehicle
+- IsPedDead__14CRunningScriptFP4CPed
+- IsPlayerOnAMission__11CTheScriptsFv
+- MakeAbortable__15CTaskSimpleNoneFP4CPediPC6CEvent
+- ProcessCommands0To99__14CRunningScriptFi
+- ProcessPed__15CTaskSimpleNoneFP4CPed
+- Process__15CMissionCleanupFv
+- RemoveCarFromCheck__14CStuckCarCheckFi
+- RemoveCarFromCheck__19CUpsideDownCarCheckFi
+- RemoveEntityFromList__15CMissionCleanupFiUc
+- RemoveScriptFromList__14CRunningScriptFPP14CRunningScript
+- RemoveScriptTextureDictionary__11CTheScriptsFv
+- ResetArrayElement__14CStuckCarCheckFUs
+- SetCharCoordinates__14CRunningScriptFP4CPedfffbb
+- ShutdownThisScript__14CRunningScriptFv
+- StartNewScript__11CTheScriptsFPUc
+- StartNewScript__11CTheScriptsFPUcUs
+- StartTestScript__11CTheScriptsFv
+- UpdatePC__14CRunningScriptFi
+- WipeLocalVariableMemoryForMissionScript__11CTheScriptsFv
+- __ct__14CDecisionMakerFv
+- __dt__14CDecisionMakerFv
+- __dt__15CTaskSimpleNoneFv
+- __dt__22CTaskSimpleFinishBrainFv
+constants:
+  CheckIfCollisionHasLoadedForMissionObjects__15CMissionCleanupFv+0x30: 0x0064C600
+  DrawScriptSpritesAndRectangles__11CTheScriptsFUc+0x94: 0x0064C7B0
+  GetCorrectPedModelIndexForEmergencyServiceType__14CRunningScriptFiPi+0x10: 0x0064CB10
+  Init__14CRunningScriptFv+0x4: 0x00665260
+  ProcessCommands0To99__14CRunningScriptFi+0x2c: 0x0064C7F0
+  ProcessCommands0To99__14CRunningScriptFi+0x11b8: 0x00665298
+  Process__15CMissionCleanupFv+0x5d0: 0x0064C680
+  RemoveEntityFromList__15CMissionCleanupFiUc+0x54: 0x0064C640
+  RemoveScriptTextureDictionary__11CTheScriptsFv+0x40: 0x00665268
+  ShutdownThisScript__14CRunningScriptFv+0x5c: 0x0064C7D0

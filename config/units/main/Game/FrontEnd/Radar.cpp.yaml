@@ -1,0 +1,143 @@
+src: src/Game/FrontEnd/Radar.cpp
+flags: -O4 -pragma 'cpp_extensions on'
+matched:
+- AddBlipToLegendList__6CRadarFUci
+- CalculateBlipAlpha__6CRadarFf
+- CalculateCachedSinCos__6CRadarFv
+- ChangeBlipColour__6CRadarFiUi
+- ChangeBlipDisplay__6CRadarFi12eBlipDisplay
+- ChangeBlipScale__6CRadarFii
+- ClearActualBlip__6CRadarFi
+- ClearBlipForEntity__6CRadarF9eBlipTypei
+- ClearBlip__6CRadarFi
+- ClipRadarPoly__6CRadarFP9CVector2DPC9CVector2D
+- Draw3dMarkers__6CRadarFv
+- DrawAreaOnRadar__6CRadarFRC5CRectRC5CRGBAb
+- DrawLegend__6CRadarFiii
+- DrawMap__6CRadarFv
+- DrawRadarMap__6CRadarFv
+- DrawRadarMask__6CRadarFv
+- DrawRadarSectionMap__6CRadarFii5CRect
+- DrawRadarSection__6CRadarFii
+- DrawRadarSprite__6CRadarFUsffUc
+- DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA
+- DrawYouAreHereSprite__6CRadarFff
+- GetActualBlipArrayIndex__6CRadarFi
+- GetRadarTraceColour__6CRadarFUiUcUc
+- HasThisBlipBeenRevealed__6CRadarFi
+- InitFrontEndMap__6CRadarFv
+- Initialise__6CRadarFv
+- LimitRadarPoint__6CRadarFR9CVector2D
+- LimitToMap__6CRadarFPfPf
+- LineRadarBoxCollision__FR9CVector2DRC9CVector2DRC9CVector2D
+- LoadTextures__6CRadarFv
+- RemoveMapSection__6CRadarFii
+- RemoveRadarSections__6CRadarFv
+- RequestMapSection__6CRadarFii
+- SetBlipAlwaysDisplayInZoom__6CRadarFiUc
+- SetBlipEntryExit__6CRadarFiP10CEntryExit
+- SetBlipFriendly__6CRadarFiUc
+- SetBlipSprite__6CRadarFii
+- SetCoordBlipAppearance__6CRadarFiUc
+- SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
+- SetMapCentreToPlayerCoords__6CRadarFv
+- SetRadarMarkerState__6CRadarFiUc
+- SetShortRangeCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
+- SetupAirstripBlips__6CRadarFv
+- ShowRadarTraceWithHeight__6CRadarFffUiUcUcUcUcUc
+- StreamRadarSections__6CRadarFRC7CVector
+- StreamRadarSections__6CRadarFii
+- TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
+- TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
+constants:
+  COLMISSIONMARKER: 0x0064D0B0
+  Draw3dMarkers__6CRadarFv+0x80: 0x0064D270
+  Draw3dMarkers__6CRadarFv+0x338: 0x00663D54
+  DrawLegend__6CRadarFiii+0x2c: 0x0064D150
+  DrawLegend__6CRadarFiii+0x4c: 0x00666490
+  DrawLegend__6CRadarFiii+0x64: 0x00666498
+  DrawLegend__6CRadarFiii+0x7c: 0x006664A0
+  DrawLegend__6CRadarFiii+0x94: 0x006664A8
+  DrawLegend__6CRadarFiii+0xac: 0x006664B0
+  DrawLegend__6CRadarFiii+0xc4: 0x006664B8
+  DrawLegend__6CRadarFiii+0xdc: 0x006664C0
+  DrawLegend__6CRadarFiii+0xf4: 0x006664C8
+  DrawLegend__6CRadarFiii+0x10c: 0x006664D0
+  DrawLegend__6CRadarFiii+0x124: 0x006664D8
+  DrawLegend__6CRadarFiii+0x13c: 0x006664E0
+  DrawLegend__6CRadarFiii+0x154: 0x006664E8
+  DrawLegend__6CRadarFiii+0x16c: 0x006664F0
+  DrawLegend__6CRadarFiii+0x184: 0x006664F8
+  DrawLegend__6CRadarFiii+0x19c: 0x00666500
+  DrawLegend__6CRadarFiii+0x1b4: 0x00666508
+  DrawLegend__6CRadarFiii+0x1cc: 0x00666510
+  DrawLegend__6CRadarFiii+0x1e4: 0x00666518
+  DrawLegend__6CRadarFiii+0x1fc: 0x00666520
+  DrawLegend__6CRadarFiii+0x214: 0x00666528
+  DrawLegend__6CRadarFiii+0x22c: 0x00666530
+  DrawLegend__6CRadarFiii+0x244: 0x00666538
+  DrawLegend__6CRadarFiii+0x25c: 0x00666540
+  DrawLegend__6CRadarFiii+0x274: 0x00666548
+  DrawLegend__6CRadarFiii+0x28c: 0x00666550
+  DrawLegend__6CRadarFiii+0x2a4: 0x00666558
+  DrawLegend__6CRadarFiii+0x2bc: 0x00666560
+  DrawLegend__6CRadarFiii+0x2d4: 0x00666568
+  DrawLegend__6CRadarFiii+0x2ec: 0x00666570
+  DrawLegend__6CRadarFiii+0x304: 0x00666578
+  DrawLegend__6CRadarFiii+0x31c: 0x00666580
+  DrawLegend__6CRadarFiii+0x334: 0x00666588
+  DrawLegend__6CRadarFiii+0x34c: 0x00666590
+  DrawLegend__6CRadarFiii+0x364: 0x00666598
+  DrawLegend__6CRadarFiii+0x37c: 0x006665A0
+  DrawLegend__6CRadarFiii+0x394: 0x006665A8
+  DrawLegend__6CRadarFiii+0x3ac: 0x006665B0
+  DrawLegend__6CRadarFiii+0x3c4: 0x006665B8
+  DrawLegend__6CRadarFiii+0x3dc: 0x006665C0
+  DrawLegend__6CRadarFiii+0x3f4: 0x006665C8
+  DrawLegend__6CRadarFiii+0x40c: 0x006665D0
+  DrawLegend__6CRadarFiii+0x424: 0x006665D8
+  DrawLegend__6CRadarFiii+0x43c: 0x006665E0
+  DrawLegend__6CRadarFiii+0x454: 0x006665E8
+  DrawLegend__6CRadarFiii+0x46c: 0x006665F0
+  DrawLegend__6CRadarFiii+0x484: 0x006665F8
+  DrawLegend__6CRadarFiii+0x49c: 0x00666600
+  DrawLegend__6CRadarFiii+0x4b4: 0x00666608
+  DrawLegend__6CRadarFiii+0x4cc: 0x00666610
+  DrawLegend__6CRadarFiii+0x4e4: 0x00666618
+  DrawLegend__6CRadarFiii+0x4fc: 0x00666620
+  DrawLegend__6CRadarFiii+0x514: 0x00666628
+  DrawLegend__6CRadarFiii+0x52c: 0x00666630
+  DrawLegend__6CRadarFiii+0x544: 0x00666638
+  DrawLegend__6CRadarFiii+0x55c: 0x00666640
+  DrawLegend__6CRadarFiii+0x574: 0x00666648
+  DrawLegend__6CRadarFiii+0x58c: 0x00666650
+  DrawLegend__6CRadarFiii+0x5a4: 0x00666658
+  DrawLegend__6CRadarFiii+0x5bc: 0x00666660
+  DrawLegend__6CRadarFiii+0x5d4: 0x00666668
+  DrawLegend__6CRadarFiii+0x5ec: 0x00666670
+  DrawLegend__6CRadarFiii+0x604: 0x00666678
+  DrawLegend__6CRadarFiii+0x61c: 0x00666680
+  DrawLegend__6CRadarFiii+0x634: 0x00666688
+  DrawLegend__6CRadarFiii+0x720: 0x0066BA88
+  DrawLegend__6CRadarFiii+0x73c: 0x0066BA8C
+  DrawMap__6CRadarFv+0x110: 0x00663D30
+  DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA+0x10c: 0x00663C34
+  DrawYouAreHereSprite__6CRadarFff+0x1c: 0x00666698
+  DrawYouAreHereSprite__6CRadarFff+0x30: 0x0066BA90
+  GetRadarTraceColour__6CRadarFUiUcUc+0x10: 0x0064D3A0
+  Initialise__6CRadarFv+0x58: 0x005FAD50
+  LoadTextures__6CRadarFv+0x14: 0x0066648C
+  SetupAirstripBlips__6CRadarFv+0x2dc: 0x00666690
+  gTransformCos: 0x0066BA64
+  gTransformHeading: 0x0066BA5C
+  gTransformSin: 0x0066BA60
+shared:
+  Draw3dMarkers__6CRadarFv+0x134: 0x00663CB0
+  Draw3dMarkers__6CRadarFv+0x1e8: 0x00663360
+  Draw3dMarkers__6CRadarFv+0x20c: 0x00663B84
+  Draw3dMarkers__6CRadarFv+0x498: 0x00663308
+  DrawMap__6CRadarFv+0xbc: 0x00663848
+  DrawMap__6CRadarFv+0xf0: 0x00663978
+  DrawRadarMap__6CRadarFv+0x2c4: 0x00663BA8
+  DrawRadarMask__6CRadarFv+0x28c: 0x006637E0
+  DrawRadarSection__6CRadarFii+0x370: 0x00663C74

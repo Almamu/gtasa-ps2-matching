@@ -1,0 +1,24 @@
+src: src/Game/Buildings/Building.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Delete__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FP9CBuilding
+- FlagToDestroyWhenNextProcessed__7CEntityFv
+- IsBuildingPointerValid__FP9CBuilding
+- IsValidPtr__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FP9CBuilding
+- New__28CPool_LT_9CBuilding_CM_9CBuilding_GT_Fv
+- PreRender__17CAnimatedBuildingFv
+- ProcessCollision__17CAnimatedBuildingFv
+- ProcessCollision__7CEntityFv
+- ProcessControl__17CAnimatedBuildingFv
+- ProcessControl__7CEntityFv
+- ProcessShift__7CEntityFv
+- ReplaceWithNewModel__9CBuildingFi
+- SetIsStatic__7CEntityFb
+- SpecialEntityCalcCollisionSteps__7CEntityFRbRb
+- SpecialEntityPreCollisionStuff__7CEntityFP9CPhysicalbRbRbRbRb
+- Teleport__7CEntityF7CVectorUc
+- TestCollision__7CEntityFb
+- __ct__9CBuildingFv
+- __dt__17CAnimatedBuildingFv
+- __dt__9CBuildingFv
+- __nw__9CBuildingFUi

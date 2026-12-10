@@ -1,0 +1,10 @@
+src: src/Game/Control/script12.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddToListOfSpecialAnimGroupsAttachedToCharModels__11CTheScriptsFiPc
+- BlowUpCarCutSceneNoExtras__8CVehicleFbbbb
+- GetAnimFileIndex__14CBaseModelInfoFv
+- InitialiseSpecialAnimGroupsAttachedToCharModels__11CTheScriptsFv
+- IsDoorFullyOpen__8CVehicleCFUi
+- IsVecIn2dAngledArea__FR7CVectorfffff
+- ScriptAttachAnimGroupToCharModel__11CTheScriptsFiPc

@@ -1,0 +1,131 @@
+src: src/Game/SaveLoad/MemoryCard_overlay.cpp
+matched:
+- AsciiToSjisString__FPCcPUs
+- ChangeDirectory__11CMemoryCardFScPCc
+- CheckCardInserted__11CMemoryCardFSc
+- CheckCardStateAtGameStartUp__11CMemoryCardFSc
+- CheckForExistingFiles__11CMemoryCardFUcUc
+- CheckForValidSave__11CMemoryCardFSc
+- CheckSaveDirectory__11CMemoryCardFSc
+- CheckSpaceForFile__11CMemoryCardFScUi
+- ClearFileTableBuffer__11CMemoryCardFSc
+- CloseMemCardFile__11CMemoryCardFi
+- CopyString__11CMemoryCardFPCcPc
+- CreateDummyFile__11CMemoryCardFScPCc
+- CreateIconFile__11CMemoryCardFSc
+- CreateSaveDirectory__11CMemoryCardFSc
+- DeleteMemoryCardFile__11CMemoryCardFScPCc
+- DeleteSaveDirectory__11CMemoryCardFSc
+- DeleteSlot__11CMemoryCardFScb
+- DoesFileExist__11CMemoryCardFUcPCc
+- FindMostRecentFileName__11CMemoryCardFScPc
+- FormatCard__11CMemoryCardFSc
+- GetEntSpace__11CMemoryCardFScPi
+- GetFileSize__11CMemoryCardFScPCc
+- GetLocalFileDate__11CMemoryCardFiR5CDate
+- GetNumberOfGalleryPictures__11CMemoryCardFUc
+- GetSlotSaveDate__11CMemoryCardFSc
+- GetSlotStatus__11CMemoryCardFSc
+- Init__11CMemoryCardFv
+- LoadIconFiles__11CMemoryCardFSc
+- OpenMemCardFile__11CMemoryCardFScPCci
+- PopulateCardFlags__11CMemoryCardFScbbbb
+- PopulateFileTable__11CMemoryCardFScPCc
+- ReadDirectory__11CMemoryCardFScPCc
+- ReadFromMemCard__11CMemoryCardFiPvi
+- SaveSlot__11CMemoryCardFSc
+- SetErrorMessage__11CMemoryCardFv
+- ValidateSaveDirectory__11CMemoryCardFSc
+- WritetoMemCard__11CMemoryCardFiPvi
+- ascii2sjis__FUc
+constants:
+  CheckCardStateAtGameStartUp__11CMemoryCardFSc+0x118: 0x008994A0
+  CheckCardStateAtGameStartUp__11CMemoryCardFSc+0x238: 0x008994C0
+  CheckCardStateAtGameStartUp__11CMemoryCardFSc+0x314: 0x008994E0
+  CheckForExistingFiles__11CMemoryCardFUcUc+0x50: 0x008991A0
+  CheckForExistingFiles__11CMemoryCardFUcUc+0x98: 0x008991B8
+  CheckForExistingFiles__11CMemoryCardFUcUc+0x140: 0x008991C8
+  CheckForValidSave__11CMemoryCardFSc+0x58: 0x00898FA0
+  CheckSaveDirectory__11CMemoryCardFSc+0x58: 0x008993E0
+  CheckSaveDirectory__11CMemoryCardFSc+0x124: 0x008993F8
+  CheckSaveDirectory__11CMemoryCardFSc+0x188: 0x00899408
+  CheckSaveDirectory__11CMemoryCardFSc+0x1e8: 0x00899418
+  CheckSaveDirectory__11CMemoryCardFSc+0x248: 0x00899428
+  CheckSaveDirectory__11CMemoryCardFSc+0x2a8: 0x00899440
+  CreateIconFile__11CMemoryCardFSc+0x2c: 0x00898FB8
+  CreateIconFile__11CMemoryCardFSc+0x34: 0x00898FD0
+  CreateIconFile__11CMemoryCardFSc+0x3c: 0x00899010
+  CreateIconFile__11CMemoryCardFSc+0x40: 0x00899040
+  CreateIconFile__11CMemoryCardFSc+0x140: 0x00899070
+  CreateIconFile__11CMemoryCardFSc+0x170: 0x00899080
+  CreateIconFile__11CMemoryCardFSc+0x184: 0x00899090
+  CreateIconFile__11CMemoryCardFSc+0x198: 0x008990A0
+  CreateIconFile__11CMemoryCardFSc+0x1c0: 0x008990B0
+  CreateSaveDirectory__11CMemoryCardFSc+0x78: 0x00899240
+  CreateSaveDirectory__11CMemoryCardFSc+0x248: 0x00899260
+  CreateSaveDirectory__11CMemoryCardFSc+0x284: 0x00899280
+  CreateSaveDirectory__11CMemoryCardFSc+0x340: 0x008992A0
+  CreateSaveDirectory__11CMemoryCardFSc+0x4c8: 0x008992C0
+  CreateSaveDirectory__11CMemoryCardFSc+0x4f0: 0x008992E0
+  CreateSaveDirectory__11CMemoryCardFSc+0x5b8: 0x008992F8
+  CreateSaveDirectory__11CMemoryCardFSc+0x650: 0x00899308
+  CreateSaveDirectory__11CMemoryCardFSc+0x6e8: 0x00899318
+  CreateSaveDirectory__11CMemoryCardFSc+0x780: 0x00899328
+  CreateSaveDirectory__11CMemoryCardFSc+0x818: 0x00899340
+  CreateSaveDirectory__11CMemoryCardFSc+0x83c: 0x00899360
+  CreateSaveDirectory__11CMemoryCardFSc+0x9c0: 0x00899380
+  CreateSaveDirectory__11CMemoryCardFSc+0xa00: 0x008993A0
+  CreateSaveDirectory__11CMemoryCardFSc+0xb88: 0x008993C0
+  DeleteSaveDirectory__11CMemoryCardFSc+0x24: 0x00899200
+  DeleteSaveDirectory__11CMemoryCardFSc+0x1a8: 0x00899220
+  DeleteSlot__11CMemoryCardFScb+0x20: 0x008995C0
+  DeleteSlot__11CMemoryCardFScb+0xf4: 0x008995E0
+  DeleteSlot__11CMemoryCardFScb+0x250: 0x00899600
+  GetEntSpace__11CMemoryCardFScPi+0x28: 0x008991E0
+  GetNumberOfGalleryPictures__11CMemoryCardFUc+0x54: 0x00899160
+  GetNumberOfGalleryPictures__11CMemoryCardFUc+0x88: 0x00899178
+  GetNumberOfGalleryPictures__11CMemoryCardFUc+0xb8: 0x00899188
+  LoadIconFiles__11CMemoryCardFSc+0x30: 0x008990C0
+  LoadIconFiles__11CMemoryCardFSc+0x48: 0x008990D0
+  LoadIconFiles__11CMemoryCardFSc+0x5c: 0x008990E0
+  LoadIconFiles__11CMemoryCardFSc+0x70: 0x008990F0
+  LoadIconFiles__11CMemoryCardFSc+0x7c: 0x00899100
+  LoadIconFiles__11CMemoryCardFSc+0x94: 0x00899110
+  LoadIconFiles__11CMemoryCardFSc+0xa8: 0x00899120
+  LoadIconFiles__11CMemoryCardFSc+0xc8: 0x00899130
+  LoadIconFiles__11CMemoryCardFSc+0xe0: 0x00899140
+  LoadIconFiles__11CMemoryCardFSc+0xf8: 0x00899150
+  SaveSlot__11CMemoryCardFSc+0x88: 0x00899540
+  SaveSlot__11CMemoryCardFSc+0x18c: 0x00899560
+  SaveSlot__11CMemoryCardFSc+0x2f0: 0x00899580
+  SaveSlot__11CMemoryCardFSc+0x3ac: 0x008995A0
+  ValidateSaveDirectory__11CMemoryCardFSc+0x30: 0x00899500
+  ValidateSaveDirectory__11CMemoryCardFSc+0x190: 0x00899520
+  ascii_special: 0x00899620
+  ascii_table: 0x008996A8
+shared:
+  CheckSaveDirectory__11CMemoryCardFSc+0x104: 0x0066ABFC
+  CreateIconFile__11CMemoryCardFSc+0x20: 0x0066ABA0
+  CreateSaveDirectory__11CMemoryCardFSc+0x1a8: 0x0066ABDC
+  CreateSaveDirectory__11CMemoryCardFSc+0x3e0: 0x0066ABE0
+  CreateSaveDirectory__11CMemoryCardFSc+0x468: 0x0066ABE4
+  CreateSaveDirectory__11CMemoryCardFSc+0x59c: 0x0066ABE8
+  CreateSaveDirectory__11CMemoryCardFSc+0x8d8: 0x0066ABEC
+  CreateSaveDirectory__11CMemoryCardFSc+0x960: 0x0066ABF0
+  CreateSaveDirectory__11CMemoryCardFSc+0xaa0: 0x0066ABF4
+  CreateSaveDirectory__11CMemoryCardFSc+0xb28: 0x0066ABF8
+  DeleteSaveDirectory__11CMemoryCardFSc+0xcc: 0x0066ABD4
+  DeleteSaveDirectory__11CMemoryCardFSc+0x144: 0x0066ABD8
+  DeleteSlot__11CMemoryCardFScb+0x190: 0x0066AC7C
+  DeleteSlot__11CMemoryCardFScb+0x1ec: 0x0066AC80
+  FindMostRecentFileName__11CMemoryCardFScPc+0x68: 0x0066ABD0
+  GetNumberOfGalleryPictures__11CMemoryCardFUc+0x84: 0x0066ABC8
+  LoadIconFiles__11CMemoryCardFSc+0x114: 0x0066ABA8
+  SaveSlot__11CMemoryCardFSc+0x228: 0x0066AC74
+  SaveSlot__11CMemoryCardFSc+0x290: 0x0066AC78
+  SetErrorMessage__11CMemoryCardFv+0x38: 0x0066ABB0
+  SetErrorMessage__11CMemoryCardFv+0x48: 0x0066ABB8
+  SetErrorMessage__11CMemoryCardFv+0x58: 0x0066ABC0
+  ValidateSaveDirectory__11CMemoryCardFSc+0xd0: 0x0066AC6C
+  ValidateSaveDirectory__11CMemoryCardFSc+0x12c: 0x0066AC70
+  ms_SavedLevel: 0x0066C4B4

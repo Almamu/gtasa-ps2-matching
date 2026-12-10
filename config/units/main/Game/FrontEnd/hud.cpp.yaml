@@ -1,0 +1,142 @@
+src: src/Game/FrontEnd/hud.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- DrawAfterFade__4CHudFv
+- DrawAreaName__4CHudFv
+- DrawBustedWastedMessage__4CHudFv
+- DrawCrossHairs__4CHudFv
+- DrawHelpText__4CHudFv
+- DrawMissionTimers__4CHudFv
+- DrawMissionTitle__4CHudFv
+- DrawOddJobMessage__4CHudFUc
+- DrawPlayerInfo__4CHudFv
+- DrawRadar__4CHudFv
+- DrawScriptText__4CHudFUc
+- DrawSubtitles__4CHudFv
+- DrawSuccessFailedMessage__4CHudFv
+- DrawVehicleName__4CHudFv
+- DrawVitalStats__4CHudFv
+- DrawWanted__4CHudFv
+- DrawWeaponAmmo__4CHudFP4CPediif
+- DrawWeaponIcon__4CHudFP4CPediif
+- Draw__4CHudFv
+- GetRidOfAllHudMessages__4CHudFUc
+- GetYPosBasedOnHealth__4CHudFUcfSc
+- HelpMessageShown__4CHudFv
+- PrintArmourForPlayer__4CHudFiii
+- PrintBreathForPlayer__4CHudFiii
+- PrintHealthForPlayer__4CHudFiii
+- ReInitialise__4CHudFv
+- ResetWastedText__4CHudFv
+- SetBigMessage__4CHudFPcUs
+- SetHelpMessageStatUpdate__4CHudFUcUsff
+- SetHelpMessageWithNumber__FPcibb
+- SetHelpMessage__4CHudFPCcbbb
+- SetMessage__4CHudFPc
+- SetVehicleName__4CHudFPc
+- SetZoneName__4CHudFPcUc
+- Shutdown__4CHudFv
+- drawTripSkipText__Fv
+- nullsub_344__Fv
+constants:
+  DrawAreaName__4CHudFv+0x4f4: 0x00663DA4
+  DrawBustedWastedMessage__4CHudFv+0x68: 0x00666ED8
+  DrawBustedWastedMessage__4CHudFv+0x134: 0x00663D8C
+  DrawCrossHairs__4CHudFv+0x874: 0x005FEA50
+  DrawCrossHairs__4CHudFv+0x994: 0x00663CC0
+  DrawHelpText__4CHudFv+0xe4: 0x00663D68
+  DrawHelpText__4CHudFv+0x520: 0x00663CC4
+  DrawHelpText__4CHudFv+0x528: 0x00663774
+  DrawHelpText__4CHudFv+0x748: 0x005FEA70
+  DrawHelpText__4CHudFv+0x76c: 0x00666EC0
+  DrawHelpText__4CHudFv+0x780: 0x00666EC8
+  DrawHelpText__4CHudFv+0x8dc: 0x00666ED0
+  DrawMissionTimers__4CHudFv+0x48: 0x00663D18
+  DrawMissionTimers__4CHudFv+0x68: 0x00663D1C
+  DrawMissionTimers__4CHudFv+0x3c8: 0x00663D20
+  DrawMissionTitle__4CHudFv+0xa8: 0x00663DA8
+  DrawMissionTitle__4CHudFv+0x354: 0x00663DAC
+  DrawOddJobMessage__4CHudFUc+0x4c: 0x00663D6C
+  DrawOddJobMessage__4CHudFUc+0xc4: 0x00663D70
+  DrawOddJobMessage__4CHudFUc+0x10c: 0x00663D74
+  DrawOddJobMessage__4CHudFUc+0x230: 0x00663D78
+  DrawOddJobMessage__4CHudFUc+0x54c: 0x00663D7C
+  DrawPlayerInfo__4CHudFv+0xb8: 0x005FEA60
+  DrawPlayerInfo__4CHudFv+0xf4: 0x00663CCC
+  DrawPlayerInfo__4CHudFv+0x198: 0x00663CD0
+  DrawPlayerInfo__4CHudFv+0x1cc: 0x00663CD4
+  DrawPlayerInfo__4CHudFv+0x200: 0x00663CD8
+  DrawPlayerInfo__4CHudFv+0x234: 0x00663CDC
+  DrawPlayerInfo__4CHudFv+0x394: 0x00663CE0
+  DrawPlayerInfo__4CHudFv+0x3cc: 0x00663CE4
+  DrawPlayerInfo__4CHudFv+0x550: 0x00666E50
+  DrawPlayerInfo__4CHudFv+0x5f0: 0x00666E58
+  DrawPlayerInfo__4CHudFv+0x6ac: 0x00663CE8
+  DrawPlayerInfo__4CHudFv+0x764: 0x00663CF4
+  DrawPlayerInfo__4CHudFv+0x7b4: 0x00663CFC
+  DrawSubtitles__4CHudFv+0x104: 0x0066BDE8
+  DrawSubtitles__4CHudFv+0x12c: 0x00663D58
+  DrawSubtitles__4CHudFv+0x168: 0x00663D5C
+  DrawSubtitles__4CHudFv+0x21c: 0x00663D60
+  DrawSubtitles__4CHudFv+0x224: 0x00663D64
+  DrawSuccessFailedMessage__4CHudFv+0x70: 0x00663D80
+  DrawSuccessFailedMessage__4CHudFv+0x78: 0x00666ED4
+  DrawSuccessFailedMessage__4CHudFv+0x8c: 0x00663D84
+  DrawSuccessFailedMessage__4CHudFv+0xb8: 0x00663D88
+  DrawVehicleName__4CHudFv+0x3d8: 0x00663D14
+  DrawVitalStats__4CHudFv+0x10c: 0x00663D24
+  DrawVitalStats__4CHudFv+0x114: 0x00663D28
+  DrawVitalStats__4CHudFv+0x130: 0x00666E60
+  DrawVitalStats__4CHudFv+0x16c: 0x00663D2C
+  DrawVitalStats__4CHudFv+0x190: 0x00666E68
+  DrawVitalStats__4CHudFv+0x204: 0x00666E70
+  DrawVitalStats__4CHudFv+0x324: 0x00666E78
+  DrawVitalStats__4CHudFv+0x424: 0x00666E80
+  DrawVitalStats__4CHudFv+0x598: 0x00666E88
+  DrawVitalStats__4CHudFv+0x654: 0x00666E90
+  DrawVitalStats__4CHudFv+0x73c: 0x00666E98
+  DrawVitalStats__4CHudFv+0x824: 0x00666EA0
+  DrawVitalStats__4CHudFv+0x99c: 0x00666EA8
+  DrawWanted__4CHudFv+0x60: 0x0066BDE0
+  DrawWanted__4CHudFv+0x8c: 0x00663D00
+  DrawWanted__4CHudFv+0x94: 0x00663D04
+  DrawWanted__4CHudFv+0x204: 0x00663D08
+  DrawWanted__4CHudFv+0x4a0: 0x00663D0C
+  DrawWanted__4CHudFv+0x4a8: 0x00663D10
+  DrawWeaponAmmo__4CHudFP4CPediif+0x74: 0x00666E48
+  DrawWeaponAmmo__4CHudFP4CPediif+0xe8: 0x00666E38
+  DrawWeaponAmmo__4CHudFP4CPediif+0x110: 0x00666E40
+  DrawWeaponAmmo__4CHudFP4CPediif+0x154: 0x00663CF8
+  DrawWeaponIcon__4CHudFP4CPediif+0xd0: 0x00666E30
+  DrawWeaponIcon__4CHudFP4CPediif+0x138: 0x00663CEC
+  DrawWeaponIcon__4CHudFP4CPediif+0x1ec: 0x00663CF0
+  SetHelpMessageStatUpdate__4CHudFUcUsff+0x134: 0x00666E24
+  SetHelpMessageStatUpdate__4CHudFUcUsff+0x148: 0x00666E28
+  Shutdown__4CHudFv+0x38: 0x00666E20
+  drawTripSkipText__Fv+0x20: 0x00663D3C
+  drawTripSkipText__Fv+0x28: 0x00663D40
+  drawTripSkipText__Fv+0xb8: 0x00663D44
+  drawTripSkipText__Fv+0x13c: 0x0066BDE4
+  drawTripSkipText__Fv+0x150: 0x00666EB0
+  drawTripSkipText__Fv+0x188: 0x00663D48
+  drawTripSkipText__Fv+0x244: 0x00666EB8
+  drawTripSkipText__Fv+0x250: 0x00663D50
+shared:
+  DrawAreaName__4CHudFv+0x4fc: 0x00663B84
+  DrawBustedWastedMessage__4CHudFv+0xf4: 0x00663A70
+  DrawBustedWastedMessage__4CHudFv+0x13c: 0x00663580
+  DrawCrossHairs__4CHudFv+0x3e4: 0x00663CB0
+  DrawHelpText__4CHudFv+0x6f8: 0x00663360
+  DrawMissionTitle__4CHudFv+0x154: 0x00663848
+  DrawPlayerInfo__4CHudFv+0x64: 0x00663CC8
+  DrawRadar__4CHudFv+0x144: 0x00663C34
+  DrawRadar__4CHudFv+0x160: 0x006637E0
+  DrawSuccessFailedMessage__4CHudFv+0xe0: 0x00663B88
+  DrawVitalStats__4CHudFv+0x1c4: 0x00663978
+  DrawVitalStats__4CHudFv+0x1cc: 0x006634A4
+  DrawVitalStats__4CHudFv+0x4b0: 0x00663BD0
+  DrawVitalStats__4CHudFv+0x938: 0x00663B8C
+  DrawWanted__4CHudFv+0x278: 0x00663308
+copies:
+  drawTripSkipText__Fv:
+    DrawWeaponAmmo__4CHudFP4CPediif+0x154: 0x00663D4C

@@ -1,0 +1,9 @@
+src: src/Game/Core/QuadTree.cpp
+matched:
+- DeleteItem__13CQuadTreeNodeFPv
+- InitPool__13CQuadTreeNodeFv
+- __ct__13CQuadTreeNodeFRC5CRecti
+- __ct__38CPool_LT_13CQuadTreeNode_CM_13CQuadTreeNode_GT_FiPCc
+- __nw__13CQuadTreeNodeFUi
+constants:
+  InitPool__13CQuadTreeNodeFv+0x24: 0x00626868

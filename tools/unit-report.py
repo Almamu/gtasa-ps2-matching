@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compares every function of every decompiled unit (config/units.yaml) with the original, like objdiff.
+"""Compares every function of every decompiled unit (config/units/) with the original, like objdiff.
 
     python tools/unit-report.py [main] [--diff NAME]
 

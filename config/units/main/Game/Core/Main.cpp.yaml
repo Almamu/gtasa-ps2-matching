@@ -1,0 +1,63 @@
+src: src/Game/Core/Main.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CreateIdleThread__Fv
+- DoFade__Fv
+- DoRWStuffEndOfFrame__Fv
+- DoRWStuffStartOfFrame__Fsssssss
+- EmptyMainFunction2__Fv
+- IdleThread__FPv
+- InitialiseMemoryCard__Fv
+- LoadGameIopModules__Fv
+- LoadIopModules__Fv
+- LoadingScreen__FPCcPCcPCc
+- Render2dStuffAfterFade__Fv
+- RenderEffects__Fv
+- ResetIop__Fv
+- drawMenu__Fv
+constants:
+  IdleThreadStack: 0x007001F0
+  InitialiseMemoryCard__Fv+0xc: 0x00666250
+  LoadGameIopModules__Fv+0x4: 0x005FA4E8
+  LoadGameIopModules__Fv+0x18: 0x005FA4D8
+  LoadGameIopModules__Fv+0x2c: 0x00666290
+  LoadGameIopModules__Fv+0x3c: 0x005FA4F8
+  LoadGameIopModules__Fv+0x68: 0x005FA510
+  LoadGameIopModules__Fv+0x90: 0x005FA538
+  LoadGameIopModules__Fv+0x94: 0x005FA528
+  LoadGameIopModules__Fv+0xb0: 0x00666298
+  LoadGameIopModules__Fv+0xc0: 0x005FA548
+  LoadGameIopModules__Fv+0xe8: 0x005FA560
+  LoadIopModules__Fv+0x4: 0x005FA308
+  LoadIopModules__Fv+0x18: 0x005FA2F8
+  LoadIopModules__Fv+0x2c: 0x00666260
+  LoadIopModules__Fv+0x3c: 0x005FA318
+  LoadIopModules__Fv+0x68: 0x005FA330
+  LoadIopModules__Fv+0x90: 0x005FA358
+  LoadIopModules__Fv+0x94: 0x005FA348
+  LoadIopModules__Fv+0xb0: 0x00666268
+  LoadIopModules__Fv+0xc0: 0x005FA368
+  LoadIopModules__Fv+0xe8: 0x005FA380
+  LoadIopModules__Fv+0x110: 0x005FA3A8
+  LoadIopModules__Fv+0x114: 0x005FA398
+  LoadIopModules__Fv+0x130: 0x00666270
+  LoadIopModules__Fv+0x140: 0x005FA3B8
+  LoadIopModules__Fv+0x168: 0x005FA3D0
+  LoadIopModules__Fv+0x190: 0x005FA3F8
+  LoadIopModules__Fv+0x194: 0x005FA3E8
+  LoadIopModules__Fv+0x1b0: 0x00666278
+  LoadIopModules__Fv+0x1c0: 0x005FA408
+  LoadIopModules__Fv+0x1e8: 0x005FA420
+  LoadIopModules__Fv+0x210: 0x005FA448
+  LoadIopModules__Fv+0x214: 0x005FA438
+  LoadIopModules__Fv+0x230: 0x00666280
+  LoadIopModules__Fv+0x240: 0x005FA458
+  LoadIopModules__Fv+0x268: 0x005FA470
+  LoadIopModules__Fv+0x290: 0x005FA498
+  LoadIopModules__Fv+0x294: 0x005FA488
+  LoadIopModules__Fv+0x2b0: 0x00666288
+  LoadIopModules__Fv+0x2c0: 0x005FA4A8
+  LoadIopModules__Fv+0x2e8: 0x005FA4C0
+  ResetIop__Fv+0x4: 0x005FA2D8
+  ResetIop__Fv+0x8: 0x005FA2E8
+  ResetIop__Fv+0x18: 0x00666258

@@ -1,0 +1,38 @@
+src: src/Game/Control/script5.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CarInAreaCheckCommand__14CRunningScriptFi
+- CharInAngledAreaCheckCommand__14CRunningScriptFi
+- CharInAreaCheckCommand__14CRunningScriptFi
+- CleanUpThisObject__11CTheScriptsFP7CObject
+- CleanUpThisPed__11CTheScriptsFP4CPed
+- CleanUpThisVehicle__11CTheScriptsFP8CVehicle
+- ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
+- DoDeatharrestCheck__14CRunningScriptFv
+- FlameInAngledAreaCheckCommand__14CRunningScriptFi
+- GetPadState__14CRunningScriptFUsUs
+- HighlightImportantAngledArea__11CTheScriptsFUifffffffff
+- HighlightImportantArea__11CTheScriptsFUifffff
+- IsPedStopped__11CTheScriptsFP4CPed
+- IsVehicleStopped__11CTheScriptsFP8CVehicle
+- LocateCarCommand__14CRunningScriptFi
+- LocateCharCarCommand__14CRunningScriptFi
+- LocateCharCharCommand__14CRunningScriptFi
+- LocateCharCommand__14CRunningScriptFi
+- LocateCharObjectCommand__14CRunningScriptFi
+- LocateObjectCommand__14CRunningScriptFi
+- ObjectInAngledAreaCheckCommand__14CRunningScriptFi
+- ObjectInAreaCheckCommand__14CRunningScriptFi
+- RemoveThisPed__11CTheScriptsFP4CPed
+- UpdateCompareFlag__14CRunningScriptFUc
+- UpdateObjectIndices__11CTheScriptsFv
+constants:
+  CharInAngledAreaCheckCommand__14CRunningScriptFi+0x64: 0x0064DDA0
+  CharInAngledAreaCheckCommand__14CRunningScriptFi+0xd8: 0x0064DD70
+  CharInAngledAreaCheckCommand__14CRunningScriptFi+0x530: 0x0064DD40
+  ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity+0x2c: 0x0066C1B8
+  ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity+0x19c: 0x00822AD0
+  GetPadState__14CRunningScriptFUsUs+0x24: 0x0064DDC0
+  LocateCharCarCommand__14CRunningScriptFi+0x24c: 0x0064DD00
+  LocateCharCommand__14CRunningScriptFi+0x60: 0x0064DCE0
+  LocateCharObjectCommand__14CRunningScriptFi+0x24c: 0x0064DD20

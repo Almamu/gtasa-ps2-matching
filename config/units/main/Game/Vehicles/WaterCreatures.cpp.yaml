@@ -1,0 +1,11 @@
+src: src/Game/Vehicles/WaterCreatures.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CanAddWaterCreatureAtPos__22WaterCreatureManager_cFi7CVector
+- Exit__22WaterCreatureManager_cFv
+- GetRandomWaterCreatureId__22WaterCreatureManager_cFv
+- Init__22WaterCreatureManager_cFv
+- TryToExitGroup__22WaterCreatureManager_cFP15WaterCreature_c
+- TryToFreeUpWaterCreatures__22WaterCreatureManager_cFi
+- __ct__15WaterCreature_cFv
+- __dt__15WaterCreature_cFv

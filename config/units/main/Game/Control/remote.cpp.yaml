@@ -1,0 +1,6 @@
+src: src/Game/Control/remote.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- GivePlayerRemoteControlledCar__7CRemoteFffffUs
+- TakeRemoteControlOfCar__7CRemoteFP8CVehicle
+- TakeRemoteControlledCarFromPlayer__7CRemoteFb

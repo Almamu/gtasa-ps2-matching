@@ -1,0 +1,10 @@
+src: src/Game/Audio/AEAudioUtility.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AudioLog10__15CAEAudioUtilityFf
+- FindVehicleOfPlayer__15CAEAudioUtilityFv
+- GetBankAndSoundFromScriptSlotAudioEvent__15CAEAudioUtilityFPiPiPii
+- GetPiecewiseLinear__15CAEAudioUtilityFfsPA2_f
+- GetRandomNumberInRange__15CAEAudioUtilityFff
+- GetRandomNumberInRange__15CAEAudioUtilityFii
+- ResolveProbability__15CAEAudioUtilityFf

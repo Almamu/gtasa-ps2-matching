@@ -1,0 +1,32 @@
+src: src/Game/Peds/PedType.cpp
+matched:
+- ClearAcquaintances__13CAcquaintanceFi
+- ClearAsAcquaintance__13CAcquaintanceFiUi
+- ClearPedTypeAcquaintances__8CPedTypeFii
+- ClearPedTypeAsAcquaintance__8CPedTypeFiiUi
+- FindPedType__8CPedTypeFPc
+- GetAcquaintances__13CAcquaintanceCFi
+- GetPedFlag__8CPedTypeFi
+- GetPedStatType__9CPedStatsFPc
+- GetPedTypeAcquaintances__8CPedTypeFi
+- GetPedTypeAcquaintances__8CPedTypeFii
+- Initialise__8CPedTypeFv
+- LoadPedData__8CPedTypeFv
+- PoliceDontCareAboutCrimesAgainstPedType__8CPedTypeFi
+- SetAcquaintances__13CAcquaintanceFiUi
+- SetAsAcquaintance__13CAcquaintanceFiUi
+- SetPedTypeAsAcquaintance__8CPedTypeFiiUi
+- Shutdown__8CPedTypeFv
+- __ct__8CPedTypeFv
+- __dt__8CPedTypeFv
+constants:
+  FindPedType__8CPedTypeFPc+0x58: 0x005F8F60
+  FindPedType__8CPedTypeFPc+0x78: 0x005F8F70
+  LoadPedData__8CPedTypeFv+0x4: 0x005F8F50
+  LoadPedData__8CPedTypeFv+0x14: 0x00665154
+  LoadPedData__8CPedTypeFv+0x24: 0x00665150
+  LoadPedData__8CPedTypeFv+0x60: 0x00665158
+  LoadPedData__8CPedTypeFv+0x74: 0x00665160
+  LoadPedData__8CPedTypeFv+0xf8: 0x00665168
+  LoadPedData__8CPedTypeFv+0x180: 0x00665170
+  LoadPedData__8CPedTypeFv+0x208: 0x00665178

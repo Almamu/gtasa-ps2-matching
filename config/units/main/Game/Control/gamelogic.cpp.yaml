@@ -1,0 +1,40 @@
+src: src/Game/Control/gamelogic.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CalcDistanceToForbiddenTrainCrossing__10CGameLogicF7CVector7CVectorbP7CVector
+- ClearSkip__10CGameLogicFb
+- DoWeaponStuffAtStartOf2PlayerGame__10CGameLogicFb
+- FindCityClosestToPoint__10CGameLogicF7CVector
+- ForceDeathRestart__10CGameLogicFv
+- InitAtStartOfGame__10CGameLogicFv
+- IsCoopGameGoingOn__10CGameLogicFv
+- IsPlayerAllowedToGoInThisDirection__10CGameLogicFP10CPlayerPed7CVectorf
+- IsPlayerUse2PlayerControls__10CGameLogicFP10CPlayerPed
+- IsScriptCoopGameGoingOn__10CGameLogicFv
+- IsSkipWaitingForScriptToFadeIn__10CGameLogicFv
+- LaRiotsActiveHere__10CGameLogicFv
+- PassTime__10CGameLogicFUi
+- Remove2ndPlayerIfPresent__10CGameLogicFv
+- ResetStuffUponResurrection__10CGameLogicFv
+- RestorePedsWeapons__10CGameLogicFP4CPed
+- RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
+- SetPlayerWantedLevelForForbiddenTerritories__10CGameLogicFb
+- SetUpSkip__10CGameLogicF7CVectorfbP8CVehicleb
+- SkipCanBeActivated__10CGameLogicFv
+- SortOutStreamingAndMemory__10CGameLogicFRC7CVectorf
+- StopPlayerMovingFromDirection__10CGameLogicFi7CVector
+- StorePedsWeapons__10CGameLogicFP4CPed
+- UpdateSkip__10CGameLogicFv
+- Update__10CGameLogicFv
+- __ct__7CWeaponFv
+- __dt__7CWeaponFv
+constants:
+  AreaLasVegas: 0x007C1B90
+  AreaSanFran: 0x007C1B20
+  UpdateSkip__10CGameLogicFv+0x1d8: 0x00666DD0
+  Update__10CGameLogicFv+0x140: 0x0066BCDC
+  Update__10CGameLogicFv+0x150: 0x00666DB0
+  Update__10CGameLogicFv+0x1bc: 0x00666DB8
+  Update__10CGameLogicFv+0x20c: 0x00666DC0
+  Update__10CGameLogicFv+0x388: 0x00666DC8
+  Update__10CGameLogicFv+0x924: 0x0064D4E0

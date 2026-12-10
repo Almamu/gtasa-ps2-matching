@@ -1,0 +1,8 @@
+src: src/Game/Effects/fxPrim.cpp
+matched:
+- Enable__8FxPrim_cFUc
+- GetRWMatrix__10FxPrimBP_cFP11RwMatrixTag
+- __ct__10FxPrimBP_cFv
+- __ct__8FxPrim_cFv
+- __dt__10FxPrimBP_cFv
+- __dt__8FxPrim_cFv

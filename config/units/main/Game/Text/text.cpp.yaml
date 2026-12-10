@@ -1,0 +1,45 @@
+src: src/Game/Text/text.cpp
+matched:
+- BinarySearch__9CKeyArrayFUiP9CKeyEntryss
+- GetNameOfLoadedMissionText__5CTextFPc
+- Get__5CTextFPCc
+- GxtCharToAsciiForSaveLoad__FPc
+- LoadMissionPackText__5CTextFv
+- LoadMissionText__5CTextFPc
+- Load__19CMissionTextOffsetsFUiiPUii
+- Load__5CTextFUc
+- TextCopy__FPcPCc
+- Unload__5CTextFUc
+constants:
+  Get__5CTextFPCc+0x38: 0x0066506C
+  Get__5CTextFPCc+0x1b0: 0x00665070
+  GxtCharToAsciiForSaveLoad__FPc+0x0: 0x006A0200
+  LoadMissionPackText__5CTextFv+0x34: 0x00665024
+  LoadMissionPackText__5CTextFv+0x80: 0x00665028
+  LoadMissionPackText__5CTextFv+0xb8: 0x005F8D00
+  LoadMissionPackText__5CTextFv+0xdc: 0x005F8D18
+  LoadMissionPackText__5CTextFv+0x1cc: 0x00665030
+  LoadMissionPackText__5CTextFv+0x254: 0x00665038
+  LoadMissionPackText__5CTextFv+0x380: 0x00665040
+  LoadMissionText__5CTextFPc+0x138: 0x00665048
+  LoadMissionText__5CTextFPc+0x180: 0x005F8D28
+  LoadMissionText__5CTextFPc+0x198: 0x005F8D38
+  LoadMissionText__5CTextFPc+0x1b0: 0x005F8D48
+  LoadMissionText__5CTextFPc+0x1c8: 0x005F8D58
+  LoadMissionText__5CTextFPc+0x1e0: 0x005F8D68
+  LoadMissionText__5CTextFPc+0x21c: 0x00665050
+  LoadMissionText__5CTextFPc+0x2cc: 0x00665058
+  LoadMissionText__5CTextFPc+0x354: 0x00665060
+  LoadMissionText__5CTextFPc+0x46c: 0x00665068
+  Load__5CTextFUc+0x44: 0x00664FF0
+  Load__5CTextFUc+0x88: 0x005F8CA8
+  Load__5CTextFUc+0xa0: 0x005F8CB8
+  Load__5CTextFUc+0xb8: 0x005F8CC8
+  Load__5CTextFUc+0xd0: 0x005F8CD8
+  Load__5CTextFUc+0xe8: 0x005F8CE8
+  Load__5CTextFUc+0x100: 0x00664FF8
+  Load__5CTextFUc+0x1ac: 0x00665000
+  Load__5CTextFUc+0x1ec: 0x00665008
+  Load__5CTextFUc+0x27c: 0x00665010
+  Load__5CTextFUc+0x3a4: 0x00665018
+  Load__5CTextFUc+0x3cc: 0x00665020

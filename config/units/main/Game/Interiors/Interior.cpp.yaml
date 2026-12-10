@@ -1,0 +1,33 @@
+src: src/Game/Interiors/Interior.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddGotoPt__10Interior_cFiiff
+- AddInteriorInfo__10Interior_cFiffiP7CEntity
+- AddPickups__10Interior_cFv
+- CalcExitPts__10Interior_cFv
+- CalcMatrix__10Interior_cFP5RwV3d
+- CheckTilesEmpty__10Interior_cFiiiiUc
+- Exit__10Interior_cFv
+- FindBoundingBox__10Interior_cFiiPiPiPiPiPi
+- FindEmptyTiles__10Interior_cFiiPiPi
+- Furnish__10Interior_cFv
+- GetBoundingBox__10Interior_cFP17FurnitureEntity_cP7CVector
+- GetFurnitureEntity__10Interior_cFP7CEntity
+- GetRandomTile__10Interior_cFiPiPi
+- GetTileCentre__10Interior_cFffP5RwV3d
+- GetTileStatus__10Interior_cFii
+- Init__10Interior_cFP5RwV3d
+- IsPtInside__10Interior_cFP5RwV3dfff
+- IsVisible__10Interior_cFv
+- PlaceFurnitureInCorner__10Interior_cFiiifiiiPiPiPiPiPi
+- PlaceFurnitureOnWall__10Interior_cFiiifiiiiPiPiPiPiPiPi
+- PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
+- PlaceObject__10Interior_cFUcP11Furniture_cffff
+- ResetTiles__10Interior_cFv
+- SetCornerTiles__10Interior_cFiiiUc
+- SetTilesStatus__10Interior_cFiiiiiUc
+- Unfurnish__10Interior_cFv
+- __ct__10Interior_cFv
+- __dt__10Interior_cFv
+constants:
+  CalcMatrix__10Interior_cFP5RwV3d+0x4: 0x00625D00

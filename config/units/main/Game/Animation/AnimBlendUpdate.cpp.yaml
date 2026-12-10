@@ -1,0 +1,8 @@
+src: src/Game/Animation/AnimBlendUpdate.cpp
+flags: -O4
+matched:
+- DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv
+- RpAnimBlendClumpGetFirstAssociation__FP7RpClump
+- UpdateBlend__21CAnimBlendAssociationFf
+- UpdateTime__21CAnimBlendAssociationFff
+- __ct__7CVectorFfff

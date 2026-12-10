@@ -1,0 +1,6 @@
+src: src/Game/Collision/ColBox.cpp
+matched:
+- Recalc__4CBoxFv
+- Set__4CBoxFRC7CVectorRC7CVector
+- Set__7CColBoxFRC7CVectorRC7CVectorUcUcUc
+- __as__7CColBoxFRC7CColBox

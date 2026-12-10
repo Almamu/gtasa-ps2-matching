@@ -1,0 +1,3 @@
+src: src/Game/RwStuff/RwCam.cpp
+matched:
+- CameraDestroy__FP8RwCamera

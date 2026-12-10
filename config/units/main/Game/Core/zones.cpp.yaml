@@ -1,0 +1,26 @@
+src: src/Game/Core/zones.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AssignZoneInfoForThisZone__9CTheZonesFUs
+- Calc2DDistanceBetween2Zones__9CTheZonesFP5CZoneP5CZone
+- CreateZone__9CTheZonesFPc9eZoneTypeffffff10eLevelNamePc
+- FillZonesWithGangColours__9CTheZonesFb
+- FindSmallestZoneForPosition__9CTheZonesFPC7CVectorUc
+- GetCurrentZoneLockedOrUnlocked__9CTheZonesFff
+- GetLevelFromPosition__9CTheZonesFPC7CVector
+- GetNavigationZone__9CTheZonesFUs
+- GetTranslatedName__5CZoneFv
+- GetZoneInfo__9CTheZonesFPC7CVectorPP5CZone
+- InitZonesPopulationSettings__9CTheZonesFv
+- Init__9CTheZonesFv
+- ResetZonesRevealed__9CTheZonesFv
+- SetCurrentZoneAsUnlocked__9CTheZonesFv
+- Update__9CTheZonesFv
+- ZoneIsEntirelyContainedWithinOtherZone__9CTheZonesFP5CZoneP5CZone
+constants:
+  Init__9CTheZonesFv+0xb8: 0x00666D28
+  Init__9CTheZonesFv+0xc8: 0x00666D30
+  Init__9CTheZonesFv+0x1a0: 0x00666D38
+  Init__9CTheZonesFv+0x1a8: 0x00666D40
+  Update__9CTheZonesFv+0x8: 0x0066BC3C
+  Update__9CTheZonesFv+0x24: 0x0066BC38

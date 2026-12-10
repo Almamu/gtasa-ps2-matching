@@ -1,0 +1,7 @@
+src: src/Game/Renderer/CustomRoadsignMgr.cpp
+matched:
+- CreateRoadsignAtomic__18CCustomRoadsignMgrFffiPcPcPcPciUc
+- RenderRoadsignAtomic__18CCustomRoadsignMgrFP8RpAtomicRC7CVector
+constants:
+  CreateRoadsignAtomic__18CCustomRoadsignMgrFffiPcPcPcPciUc+0x4: 0x00627270
+  SetMaterialAlphaCB__FP10RpMaterialPv: 0x004FB860

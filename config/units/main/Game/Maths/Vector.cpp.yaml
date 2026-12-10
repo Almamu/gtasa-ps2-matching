@@ -1,0 +1,10 @@
+src: src/Game/Maths/Vector.cpp
+matched:
+- CrossProduct__FRC7CVectorRC7CVector
+- FromMultiply3X3__7CVectorFRC7CMatrixRC7CVector
+- FromMultiply__7CVectorFRC7CMatrixRC7CVector
+- Multiply3x3__FRC7CMatrixRC7CVector
+- Multiply3x3__FRC7CVectorRC7CMatrix
+- NormaliseAndMag__7CVectorFv
+- Normalise__7CVectorFv
+- __ml__FRC7CMatrixRC7CVector

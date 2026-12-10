@@ -1,0 +1,5 @@
+src: src/Game/Core/cutscenecamera.cpp
+matched:
+- DeleteCutSceneCamDataMemory__7CCameraFv
+- FindSplinePathPositionFloat__FPfPffRUi
+- FindSplinePathPositionVector__FP7CVectorPffRUi

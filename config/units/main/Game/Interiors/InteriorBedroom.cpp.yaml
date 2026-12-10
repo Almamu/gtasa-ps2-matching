@@ -1,0 +1,4 @@
+src: src/Game/Interiors/InteriorBedroom.cpp
+matched:
+- Bedroom_AddTableItem__10Interior_cFiiiiii
+- FurnishBedroom__10Interior_cFv

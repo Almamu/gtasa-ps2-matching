@@ -1,0 +1,52 @@
+src: src/Game/ModelInfo/ModelInfo.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddAtomicModel__10CModelInfoFi
+- AddClumpModel__10CModelInfoFi
+- AddDamageAtomicModel__10CModelInfoFi
+- AddPedModel__10CModelInfoFi
+- AddTimeModel__10CModelInfoFi
+- AddVehicleModel__10CModelInfoFi
+- AddWeaponModel__10CModelInfoFi
+- Get2dEffectStore__10CModelInfoFv
+- GetModelInfoFromHashKey__10CModelInfoFUiPi
+- GetModelInfoUInt16__10CModelInfoFPCcPUs
+- GetModelInfo__10CModelInfoFPCcPi
+- GetModelInfo__10CModelInfoFPCcii
+- GetModelType__14CTimeModelInfoFv
+- GetModelType__17CLodTimeModelInfoFv
+- GetTimeInfo__14CTimeModelInfoFv
+- GetTimeInfo__17CLodTimeModelInfoFv
+- Init__17CVehicleModelInfoFv
+- Initialise__10CModelInfoFv
+- IsBoatModel__10CModelInfoFi
+- IsCarModel__10CModelInfoFi
+- IsHeliModel__10CModelInfoFi
+- IsPlaneModel__10CModelInfoFi
+- __ct__13CPedModelInfoFv
+- __ct__14CTimeModelInfoFv
+- __ct__17CLodTimeModelInfoFv
+- __ct__19CLodAtomicModelInfoFv
+- __dt__13CPedModelInfoFv
+- __dt__14CTimeModelInfoFv
+- __dt__16CWeaponModelInfoFv
+- __dt__17CLodTimeModelInfoFv
+- __dt__17CVehicleModelInfoFv
+constants:
+  Initialise__10CModelInfoFv+0xc0: 0x00666838
+  Initialise__10CModelInfoFv+0xf4: 0x00666840
+  Initialise__10CModelInfoFv+0x128: 0x00666848
+  Initialise__10CModelInfoFv+0x15c: 0x00666850
+  Initialise__10CModelInfoFv+0x190: 0x00666858
+  Initialise__10CModelInfoFv+0x1c4: 0x00666860
+  Initialise__10CModelInfoFv+0x1f8: 0x00666868
+  Initialise__10CModelInfoFv+0x22c: 0x00666870
+  ms_atomicModelStore: 0x00728280
+  ms_clumpModelStore: 0x00798020
+  ms_damageAtomicModelStore: 0x00795610
+  ms_lodModelStore: 0x00795FF0
+  ms_lodTimeModelStore: 0x007977F0
+  ms_pedModelStore: 0x007A2590
+  ms_timeModelStore: 0x00796020
+  ms_vehicleModelStore: 0x00798D20
+  ms_weaponModelStore: 0x00797820

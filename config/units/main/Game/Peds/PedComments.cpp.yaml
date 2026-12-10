@@ -1,0 +1,11 @@
+src: src/Game/Peds/PedComments.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- CanPedHoldConversation__4CPedFv
+- DisablePedSpeechForScriptSpeech__4CPedFs
+- DisablePedSpeech__4CPedFs
+- EnablePedSpeechForScriptSpeech__4CPedFv
+- EnablePedSpeech__4CPedFv
+- GetPedTalking__4CPedFv
+- SayScript__4CPedFiUcUcUc
+- Say__4CPedFUsUifUcUcUc

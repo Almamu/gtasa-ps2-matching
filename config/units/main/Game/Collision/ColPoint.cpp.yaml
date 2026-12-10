@@ -1,0 +1,3 @@
+src: src/Game/Collision/ColPoint.cpp
+matched:
+- __as__9CColPointFRC9CColPoint

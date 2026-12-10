@@ -1,0 +1,21 @@
+src: src/Game/Objects/ProcObjects.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddObject__17ProcSurfaceInfo_cF7CVector7CVectorUc
+- AddObjects__17ProcSurfaceInfo_cFP12CPlantLocTri
+- Exit__15ProcObjectMan_cFv
+- GetEntityFromPool__15ProcObjectMan_cFv
+- Init__15ProcObjectMan_cFv
+- Init__17ProcSurfaceInfo_cFPcPcffiiffffffUcUc
+- LoadDataFile__15ProcObjectMan_cFv
+- ProcessTriangleAdded__15ProcObjectMan_cFP12CPlantLocTri
+- ProcessTriangleRemoved__15ProcObjectMan_cFP12CPlantLocTri
+- ReturnEntityToPool__15ProcObjectMan_cFP12EntityItem_c
+- Update__15ProcObjectMan_cFv
+- __ct__17ProcSurfaceInfo_cFv
+- __dt__17ProcSurfaceInfo_cFv
+constants:
+  AddObject__17ProcSurfaceInfo_cF7CVector7CVectorUc+0xb8: 0x00627640
+  LoadDataFile__15ProcObjectMan_cFv+0x4: 0x006685D8
+  LoadDataFile__15ProcObjectMan_cFv+0x18: 0x00627690
+  LoadDataFile__15ProcObjectMan_cFv+0x54: 0x006276B0

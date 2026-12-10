@@ -1,0 +1,6 @@
+src: src/Game/Renderer/mblur.cpp
+matched:
+- ClearDrunkBlur__6CMBlurFv
+- MotionBlurClose__6CMBlurFv
+- MotionBlurOpen__6CMBlurFP8RwCamera
+- SetDrunkBlur__6CMBlurFf

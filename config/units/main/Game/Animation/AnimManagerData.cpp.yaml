@@ -1,0 +1,38 @@
+src: src/Game/Animation/AnimManagerData.cpp
+matched:
+- ConvertBoneTag2BoneName__Fi
+- ConvertPedNode2BoneTag__Fi
+constants:
+  ConvertBoneTag2BoneName__Fi+0x14c: 0x00664BB0
+  ConvertBoneTag2BoneName__Fi+0x154: 0x00664BB8
+  ConvertBoneTag2BoneName__Fi+0x15c: 0x00664BC0
+  ConvertBoneTag2BoneName__Fi+0x164: 0x00664BC8
+  ConvertBoneTag2BoneName__Fi+0x16c: 0x00664BD0
+  ConvertBoneTag2BoneName__Fi+0x174: 0x00664BD8
+  ConvertBoneTag2BoneName__Fi+0x17c: 0x00664BE0
+  ConvertBoneTag2BoneName__Fi+0x184: 0x00664BE8
+  ConvertBoneTag2BoneName__Fi+0x18c: 0x00664BF0
+  ConvertBoneTag2BoneName__Fi+0x190: 0x005F71E0
+  ConvertBoneTag2BoneName__Fi+0x1a0: 0x005F71F8
+  ConvertBoneTag2BoneName__Fi+0x1b0: 0x005F7208
+  ConvertBoneTag2BoneName__Fi+0x1c4: 0x00664BF8
+  ConvertBoneTag2BoneName__Fi+0x1c8: 0x005F7218
+  ConvertBoneTag2BoneName__Fi+0x1d8: 0x005F7228
+  ConvertBoneTag2BoneName__Fi+0x1e8: 0x005F7240
+  ConvertBoneTag2BoneName__Fi+0x1f8: 0x005F7258
+  ConvertBoneTag2BoneName__Fi+0x208: 0x005F7268
+  ConvertBoneTag2BoneName__Fi+0x21c: 0x00664C00
+  ConvertBoneTag2BoneName__Fi+0x220: 0x005F7278
+  ConvertBoneTag2BoneName__Fi+0x230: 0x005F7288
+  ConvertBoneTag2BoneName__Fi+0x244: 0x00664C08
+  ConvertBoneTag2BoneName__Fi+0x24c: 0x00664C10
+  ConvertBoneTag2BoneName__Fi+0x254: 0x00664C18
+  ConvertBoneTag2BoneName__Fi+0x25c: 0x00664C20
+  ConvertBoneTag2BoneName__Fi+0x264: 0x00664C28
+  ConvertBoneTag2BoneName__Fi+0x26c: 0x00664C30
+  ConvertBoneTag2BoneName__Fi+0x274: 0x00664C38
+  ConvertBoneTag2BoneName__Fi+0x27c: 0x00664C40
+  ConvertBoneTag2BoneName__Fi+0x280: 0x005F7298
+  ConvertBoneTag2BoneName__Fi+0x290: 0x005F72A8
+  ConvertBoneTag2BoneName__Fi+0x2a4: 0x00664C48
+  ConvertPedNode2BoneTag__Fi+0x10: 0x0064B700

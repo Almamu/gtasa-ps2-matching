@@ -1,0 +1,6 @@
+src: src/Game/Renderer/PointLights.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
+- ProcessVerticalLineUsingCache__12CPointLightsF7CVectorPf
+- RemoveLightsAffectingObject__12CPointLightsFv

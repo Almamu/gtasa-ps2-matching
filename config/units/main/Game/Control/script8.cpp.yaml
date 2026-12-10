@@ -1,0 +1,46 @@
+src: src/Game/Control/script8.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AffectsPed__30CEventLeaderEnteredCarAsDriverCFP4CPed
+- CanBeInterruptedBySameEvent__30CEventLeaderEnteredCarAsDriverCFv
+- CloneEditable__30CEventLeaderEnteredCarAsDriverCFv
+- Clone__14CTaskSimpleSayCFv
+- Clone__16CTaskSimpleCowerCFv
+- Clone__16CTaskSimplePauseCFv
+- Clone__17CTaskSimpleUseAtmCFv
+- Clone__18CTaskSimpleHandsUpCFv
+- Clone__20CTaskSimpleLookAboutCFv
+- Clone__22CTaskSimpleScratchHeadCFv
+- GetEventPriority__30CEventLeaderEnteredCarAsDriverCFv
+- GetEventType__30CEventLeaderEnteredCarAsDriverCFv
+- GetLifeTime__30CEventLeaderEnteredCarAsDriverCFv
+- GetSourceEntity__6CEventCFv
+- GetTaskType__14CTaskSimpleSayCFv
+- GetTaskType__16CTaskSimplePauseCFv
+- GetTaskType__18CTaskSimpleRunAnimCFv
+- GetTaskType__23CTaskSimpleRunTimedAnimCFv
+- IsInterruptable__16CTaskSimpleCowerCFPC4CPed
+- IsInterruptable__17CTaskSimpleUseAtmCFPC4CPed
+- IsInterruptable__18CTaskSimpleHandsUpCFPC4CPed
+- IsInterruptable__20CTaskSimpleLookAboutCFPC4CPed
+- IsInterruptable__22CTaskSimpleScratchHeadCFPC4CPed
+- MakeAbortable__14CTaskSimpleSayFP4CPediPC6CEvent
+- MakeAbortable__16CTaskSimplePauseFP4CPediPC6CEvent
+- ProcessPed__14CTaskSimpleSayFP4CPed
+- ProcessPed__16CTaskSimplePauseFP4CPed
+- __dt__14CTaskSimpleSayFv
+- __dt__16CTaskSimpleCowerFv
+- __dt__16CTaskSimplePauseFv
+- __dt__17CTaskSimpleUseAtmFv
+- __dt__18CTaskSimpleHandsUpFv
+- __dt__18CTaskSimpleRunAnimFv
+- __dt__20CTaskSimpleLookAboutFv
+- __dt__22CTaskSimpleScratchHeadFv
+- __dt__23CTaskSimpleRunTimedAnimFv
+- __dt__30CEventLeaderEnteredCarAsDriverFv
+constants:
+  '@STRING@__ct__16CTaskSimpleCowerFv': 0x00650AA8
+  '@STRING@__ct__17CTaskSimpleUseAtmFv': 0x00650A90
+  '@STRING@__ct__18CTaskSimpleHandsUpFi': 0x00650A88
+  '@STRING@__ct__20CTaskSimpleLookAboutFi': 0x00650A78
+  '@STRING@__ct__22CTaskSimpleScratchHeadFv': 0x00650A98

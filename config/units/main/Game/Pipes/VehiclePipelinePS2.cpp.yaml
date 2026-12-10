@@ -1,0 +1,4 @@
+src: src/Game/Pipes/VehiclePipelinePS2.cpp
+matched:
+- CustomPipeAtomicSetup__19CVehiclePipelinePS2FP8RpAtomic
+- CustomPipeMaterialSetup__19CVehiclePipelinePS2FP10RpMaterialPv

@@ -1,0 +1,4 @@
+src: src/Game/ModelInfo/ModelInfoAccel.cpp
+matched:
+- GetNextModelInfoId__21CModelInfoAcceleratorFv
+- __dt__21CModelInfoAcceleratorFv

@@ -1,0 +1,18 @@
+src: src/Game/Control/stuntjump.cpp
+flags: -O4 -pragma 'cpp_extensions on'
+matched:
+- AddOne__17CStuntJumpManagerFRC9CBoundBoxRC9CBoundBoxRC7CVectori
+- Empty__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_Fv
+- GetJustIndex__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_FP10CStuntJump
+- Init__17CStuntJumpManagerFv
+- IsPointWithin__9CBoundBoxFRC7CVector
+- New__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_Fv
+- ShutdownForRestart__17CStuntJumpManagerFv
+- Update__17CStuntJumpManagerFv
+- __ct__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_FiPCc
+constants:
+  Init__17CStuntJumpManagerFv+0x1c: 0x006274F8
+  Update__17CStuntJumpManagerFv+0x1e0: 0x00663848
+  Update__17CStuntJumpManagerFv+0x518: 0x006685B8
+  Update__17CStuntJumpManagerFv+0x54c: 0x006685C0
+  Update__17CStuntJumpManagerFv+0x574: 0x006685C8

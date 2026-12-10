@@ -1,0 +1,23 @@
+src: src/Game/Control/script11.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddToListOfConnectedLodObjects__11CTheScriptsFP7CObjectP7CObject
+- AddToResourceManager__22CScriptResourceManagerFiUiP14CRunningScript
+- GetProperIndexFromIndexUsedByScript__16CStreamedScriptsFs
+- GetStreamedScriptWithThisStartAddress__16CStreamedScriptsFPUc
+- HasResourceBeenRequested__22CScriptResourceManagerFiUi
+- InitialiseAllConnectLodObjects__11CTheScriptsFv
+- Initialise__16CStreamedScriptsFv
+- Initialise__22CScriptResourceManagerFv
+- LoadStreamedScript__16CStreamedScriptsFP8RwStreami
+- PlayAnimScriptCommand__14CRunningScriptFi
+- ReInitialise__16CStreamedScriptsFv
+- RegisterScript__16CStreamedScriptsFPCc
+- ReinitialiseSwitchStatementData__11CTheScriptsFv
+- RemoveFromResourceManager__22CScriptResourceManagerFiUiP14CRunningScript
+- RemoveStreamedScriptFromMemory__16CStreamedScriptsFi
+- ScriptConnectLodsFunction__11CTheScriptsFii
+- StartNewStreamedScript__16CStreamedScriptsFi
+- UseSwitchJumpTable__11CTheScriptsFPi
+constants:
+  LoadStreamedScript__16CStreamedScriptsFP8RwStreami+0x28: 0x00668588

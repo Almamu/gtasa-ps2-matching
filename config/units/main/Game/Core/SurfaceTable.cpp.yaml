@@ -1,0 +1,256 @@
+src: src/Game/Core/SurfaceTable.cpp
+matched:
+- CanClimb__14SurfaceInfos_cFUi
+- CantSprintOn__14SurfaceInfos_cFUi
+- CreatesObjects__14SurfaceInfos_cFUi
+- CreatesPlants__14SurfaceInfos_cFUi
+- CreatesWheelDust__14SurfaceInfos_cFUi
+- CreatesWheelGrass__14SurfaceInfos_cFUi
+- CreatesWheelGravel__14SurfaceInfos_cFUi
+- CreatesWheelMud__14SurfaceInfos_cFUi
+- CreatesWheelSand__14SurfaceInfos_cFUi
+- CreatesWheelSpray__14SurfaceInfos_cFUi
+- GetAdhesionGroup__14SurfaceInfos_cFUi
+- GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint
+- GetBulletFx__14SurfaceInfos_cFUi
+- GetFrictionEffect__14SurfaceInfos_cFUi
+- GetRoughness__14SurfaceInfos_cFUi
+- GetSkidmarkType__14SurfaceInfos_cFUi
+- GetSurfaceIdFromName__14SurfaceInfos_cFPc
+- GetWetMultiplier__14SurfaceInfos_cFUi
+- Init__14SurfaceInfos_cFv
+- IsAudioConcrete__14SurfaceInfos_cFUi
+- IsAudioGrass__14SurfaceInfos_cFUi
+- IsAudioGravel__14SurfaceInfos_cFUi
+- IsAudioLongGrass__14SurfaceInfos_cFUi
+- IsAudioMetal__14SurfaceInfos_cFUi
+- IsAudioSand__14SurfaceInfos_cFUi
+- IsAudioTile__14SurfaceInfos_cFUi
+- IsAudioWater__14SurfaceInfos_cFUi
+- IsAudioWood__14SurfaceInfos_cFUi
+- IsBeach__14SurfaceInfos_cFUi
+- IsGlass__14SurfaceInfos_cFUi
+- IsPavement__14SurfaceInfos_cFUi
+- IsSand__14SurfaceInfos_cFUi
+- IsSeeThrough__14SurfaceInfos_cFUi
+- IsShallowWater__14SurfaceInfos_cFUi
+- IsShootThrough__14SurfaceInfos_cFUi
+- IsSkateable__14SurfaceInfos_cFUi
+- IsSoftLanding__14SurfaceInfos_cFUi
+- IsStairs__14SurfaceInfos_cFUi
+- IsSteepSlope__14SurfaceInfos_cFUi
+- IsWater__14SurfaceInfos_cFUi
+- LeavesFootsteps__14SurfaceInfos_cFUi
+- LoadAdhesiveLimits__14SurfaceInfos_cFv
+- LoadSurfaceAudioInfos__14SurfaceInfos_cFv
+- LoadSurfaceInfos__14SurfaceInfos_cFv
+- MakesCarClean__14SurfaceInfos_cFUi
+- MakesCarDirty__14SurfaceInfos_cFUi
+- ProducesFootDust__14SurfaceInfos_cFUi
+constants:
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x18: 0x00666750
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x38: 0x00666758
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x50: 0x005FAE70
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x70: 0x005FAE80
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x90: 0x005FAE98
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xb0: 0x005FAEB0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xd8: 0x00666760
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xf0: 0x005FAEC0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x110: 0x005FAED0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x130: 0x005FAEE0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x150: 0x005FAF00
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x170: 0x005FAF20
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x190: 0x005FAF30
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1b0: 0x005FAF40
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1d0: 0x005FAF58
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1f0: 0x005FAF70
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x210: 0x005FAF80
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x230: 0x005FAFA0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x250: 0x005FAFB8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x270: 0x005FAFC8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x298: 0x00666768
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x2b0: 0x005FAFD8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x2d0: 0x005FAFE8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x2f0: 0x005FAFF8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x318: 0x00666770
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x338: 0x00666778
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x358: 0x00666780
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x370: 0x005FB008
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x390: 0x005FB018
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x3b0: 0x005FB028
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x3d0: 0x005FB038
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x3f0: 0x005FB048
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x410: 0x005FB058
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x430: 0x005FB068
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x450: 0x005FB078
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x470: 0x005FB088
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x490: 0x005FB098
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x4b0: 0x005FB0A8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x4d0: 0x005FB0B8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x4f0: 0x005FB0C8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x510: 0x005FB0D8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x538: 0x00666788
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x550: 0x005FB0E8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x570: 0x005FB0F8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x590: 0x005FB108
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x5b8: 0x00666790
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x5d0: 0x005FB120
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x5f0: 0x005FB140
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x618: 0x00666798
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x638: 0x006667A0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x650: 0x005FB158
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x670: 0x005FB170
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x690: 0x005FB188
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x6b0: 0x005FB198
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x6d0: 0x005FB1A8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x6f0: 0x005FB1C0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x718: 0x006667A8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x730: 0x005FB1D8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x750: 0x005FB1E8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x770: 0x005FB1F8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x790: 0x005FB208
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x7b0: 0x005FB218
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x7d8: 0x006667B0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x7f8: 0x006667B4
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x810: 0x005FB228
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x830: 0x005FB240
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x850: 0x005FB260
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x878: 0x006667B8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x898: 0x006667C0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x8b0: 0x005FB280
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x8d0: 0x005FB298
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x8f8: 0x006667C8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x910: 0x005FB2A8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x930: 0x005FB2B8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x958: 0x006667D0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x970: 0x005FB2C8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x990: 0x005FB2D8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x9b0: 0x005FB2E8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x9d0: 0x005FB2F8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x9f0: 0x005FB308
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xa10: 0x005FB318
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xa30: 0x005FB328
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xa50: 0x005FB338
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xa70: 0x005FB348
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xa90: 0x005FB358
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xab0: 0x005FB368
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xad0: 0x005FB378
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xaf0: 0x005FB388
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xb10: 0x005FB398
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xb30: 0x005FB3A8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xb50: 0x005FB3B8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xb70: 0x005FB3C8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xb90: 0x005FB3D8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xbb0: 0x005FB3E8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xbd0: 0x005FB400
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xbf0: 0x005FB418
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xc10: 0x005FB430
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xc30: 0x005FB450
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xc50: 0x005FB470
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xc70: 0x005FB490
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xc90: 0x005FB4A8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xcb0: 0x005FB4B8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xcd0: 0x005FB4C8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xcf0: 0x005FB4D8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xd10: 0x005FB4F0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xd30: 0x005FB500
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xd50: 0x005FB510
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xd70: 0x005FB520
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xd90: 0x005FB530
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xdb0: 0x005FB540
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xdd8: 0x006667D8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xdf8: 0x006667E0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xe10: 0x005FB550
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xe30: 0x005FB560
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xe50: 0x005FB570
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xe70: 0x005FB580
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xe90: 0x005FB598
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xeb0: 0x005FB5B0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xed0: 0x005FB5C0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xef0: 0x005FB5D0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xf10: 0x005FB5E0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xf30: 0x005FB5F0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xf50: 0x005FB600
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xf70: 0x005FB618
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xf90: 0x005FB628
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xfb0: 0x005FB638
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xfd0: 0x005FB648
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0xff0: 0x005FB658
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1010: 0x005FB668
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1030: 0x005FB678
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1050: 0x005FB690
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1070: 0x005FB6A0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1090: 0x005FB6B0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x10b0: 0x005FB6C0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x10d0: 0x005FB6D0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x10f0: 0x005FB6E0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1110: 0x005FB6F0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1130: 0x005FB700
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1150: 0x005FB710
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1170: 0x005FB728
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1190: 0x005FB740
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x11b0: 0x005FB750
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x11d8: 0x006667E8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x11f0: 0x005FB760
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1210: 0x005FB770
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1230: 0x005FB780
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1250: 0x005FB790
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1270: 0x005FB7A0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1290: 0x005FB7B0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x12b0: 0x005FB7C0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x12d0: 0x005FB7D0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x12f0: 0x005FB7E0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1310: 0x005FB7F0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1330: 0x005FB800
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1350: 0x005FB810
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1370: 0x005FB820
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1390: 0x005FB840
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x13b0: 0x005FB850
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x13d8: 0x006667F0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x13f0: 0x005FB860
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1410: 0x005FB870
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1430: 0x005FB880
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1450: 0x005FB890
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1470: 0x005FB8A0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1490: 0x005FB8B0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x14b0: 0x005FB8C0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x14d8: 0x006667F8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x14f0: 0x005FB8D0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1510: 0x005FB8E8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1530: 0x005FB8F8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1550: 0x005FB910
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1570: 0x005FB928
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1590: 0x005FB940
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x15b0: 0x005FB960
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x15d0: 0x005FB980
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x15f0: 0x005FB9A0
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1610: 0x005FB9B8
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1638: 0x00666800
+  GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x1650: 0x005FB9C8
+  LoadAdhesiveLimits__14SurfaceInfos_cFv+0x20: 0x006666B4
+  LoadAdhesiveLimits__14SurfaceInfos_cFv+0x30: 0x005FAD80
+  LoadAdhesiveLimits__14SurfaceInfos_cFv+0x34: 0x006666B8
+  LoadAdhesiveLimits__14SurfaceInfos_cFv+0x78: 0x006666BC
+  LoadAdhesiveLimits__14SurfaceInfos_cFv+0xf4: 0x006666C0
+  LoadSurfaceAudioInfos__14SurfaceInfos_cFv+0x4: 0x00666748
+  LoadSurfaceAudioInfos__14SurfaceInfos_cFv+0x18: 0x005FAE30
+  LoadSurfaceAudioInfos__14SurfaceInfos_cFv+0x54: 0x005FAE50
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x4: 0x006666C4
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x18: 0x005FADA0
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x5c: 0x005FADC0
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x188: 0x006666C8
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x1c8: 0x006666D0
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x208: 0x006666D8
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x248: 0x006666E0
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x288: 0x006666E8
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x2c8: 0x006666F0
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x320: 0x006666F8
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x390: 0x00666700
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x3c0: 0x00666708
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x3f0: 0x00666710
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x428: 0x00666718
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x458: 0x00666720
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x488: 0x00666728
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x4b8: 0x00666730
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x4e8: 0x00666738
+  LoadSurfaceInfos__14SurfaceInfos_cFv+0x518: 0x00666740

@@ -1,0 +1,16 @@
+src: src/Game/Vehicles/Trailer.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- BreakTowLink__8CTrailerFv
+- GetTowBarPos__8CTrailerFR7CVectorbP8CVehicle
+- GetTowHitchPos__8CTrailerFR7CVectorbP8CVehicle
+- ProcessAI__8CTrailerFRUi
+- ProcessControl__8CTrailerFv
+- ProcessEntityCollision__8CTrailerFP7CEntityP9CColPoint
+- ProcessSuspension__8CTrailerFv
+- ResetSuspension__8CTrailerFv
+- ScanForTowLink__8CTrailerFv
+- SetTowLink__8CTrailerFP8CVehicleb
+- SetupSuspensionLines__8CTrailerFv
+- __ct__8CTrailerFiUc
+- __dt__8CTrailerFv

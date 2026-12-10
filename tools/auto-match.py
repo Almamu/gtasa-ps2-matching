@@ -9,15 +9,15 @@ that matches more is kept), and each of its global functions is looked for in th
 byte for byte with relocated fields masked. One found at exactly one function start is a match, and the
 original's relocated fields then give the addresses of everything it references: the functions it calls,
 the variables it reads (%hi/%lo, $gp). Those become names (config/symbol_addrs.auto.txt), the matched
-functions go into the file's unit (config/units.yaml), and `tools/build.py --split` then has to rebuild the
+functions go into the file's unit (config/units/main/<file>.yaml), and `tools/build.py --split` then has to rebuild the
 executable byte for byte: the final check.
 
 The file's anonymous constants (floats, string literals) and static variables a match uses are placed by
 address too (the unit's `constants`), once their bytes are the original's and they fit the asm file they
 replace.
 
-`--target <overlay>` searches an overlay's code instead (every file by default): its units go under its key in
-config/units.yaml and its names in config/symbol_addrs.<overlay>.auto.txt; its references into main need main's
+`--target <overlay>` searches an overlay's code instead (every file by default): its units go in
+config/units/<overlay>/ and its names in config/symbol_addrs.<overlay>.auto.txt; its references into main need main's
 names (build/main/main_symbols.txt). Not matched yet: functions that call static functions, inline copies (weak symbols, one per file), and
 functions under 4 instructions.
 """
@@ -442,7 +442,7 @@ def main() -> None:
     ap.add_argument("sources", nargs="*")
     ap.add_argument("--target", default="main", choices=list(build.TARGETS),
                     help="the executable whose code to search (an overlay: every source file by default, matches only "
-                         "accepted in its code; units under its key in config/units.yaml)")
+                         "accepted in its code; units in config/units/<target>/)")
     ap.add_argument("-v", "--verbose", action="store_true", help="say why each function found isn't matched")
     ap.add_argument("--fresh", action="store_true",
                     help="derive config/symbol_addrs.auto.txt anew instead of keeping its names: one derived from a "
@@ -901,17 +901,12 @@ def stable_keys(obj: Path, matched: list[str], constants: dict, shared: dict, co
 
 
 def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
-    import yaml
-    cfg = yaml.safe_load(build.UNITS.read_text()) or {}
-    units = cfg.get(target) or []
-    cfg[target] = units
+    """each processed file's unit (config/units/<target>/<file>.yaml): only those, so a run over some files leaves
+    every other unit's file as it is"""
+    changed = 0
     for src, (flags, funcs, defined, constants, shared, copies, borrows, own, obj) in unit_matches.items():
-        unit = next((u for u in units if u["src"] == src), None)
-        if unit is None:
-            if not funcs:
-                continue
-            unit = {"src": src}
-            units.append(unit)
+        path = build.unit_path(target, src)
+        unit = build.read_unit(path) if path.exists() else {"src": src}
         if flags != build.DEFAULT_CFLAGS:
             unit["flags"] = flags
         else:
@@ -922,40 +917,25 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
                 s in game.known and not TEXT[0] <= game.known[s] < TEXT[1]]  # (variables have a data address)
         unit["matched"] = sorted(set(kept) | set(funcs))
         constants, shared, copies, borrows = stable_keys(obj, unit["matched"], constants, shared, copies, borrows)
-        # the anonymous constants and static variables they use, by address: their names are the object's own
-        if constants:
-            unit["constants"] = {sym: constants[sym] for sym in sorted(constants, key=mwobj.key_order)}
-        else:
-            unit.pop("constants", None)
-        # those another file places (merged literals): this file's references go to that file's
-        if shared:
-            unit["shared"] = {sym: shared[sym] for sym in sorted(shared, key=mwobj.key_order)}
-        else:
-            unit.pop("shared", None)
-        # second copies of a constant, by the function using them
-        if copies:
-            unit["copies"] = {f: {k: copies[f][k] for k in sorted(copies[f], key=mwobj.key_order)} for f in sorted(copies)}
-        else:
-            unit.pop("copies", None)
-        # and those another file places (merged literals), by the function using them
-        if borrows:
-            unit["borrows"] = {f: {k: borrows[f][k] for k in sorted(borrows[f], key=mwobj.key_order)} for f in sorted(borrows)}
-        else:
-            unit.pop("borrows", None)
-        # an overlay's own copies of inline functions main has too, by address (tools/build.py's own_name)
-        if own:
-            unit["own"] = {sym: own[sym] for sym in sorted(own)}
-        else:
-            unit.pop("own", None)
-    units[:] = [u for u in units if u.get("matched") and (ROOT / u["src"]).exists() and
-                (target != "main" or not is_overlay(u["src"]))]
-    header = build.UNITS.read_text().split("\nmain:")[0]
-    # main first, then the overlays that have units (in tools/build.py's order)
-    order = [t for t in build.TARGETS if t == "main" or cfg.get(t)]
-    body = "".join(yaml.safe_dump({t: cfg.get(t) or []}, sort_keys=False, width=120) for t in order)
-    # constants' addresses in hex (YAML reads 0x... as a number too)
-    body = re.sub(r"^( {4,}\S+: )(\d+)$", lambda m: f"{m.group(1)}0x{int(m.group(2)):08X}", body, flags=re.M)
-    build.UNITS.write_text(header.rstrip() + "\n\n" + body)
+        # the anonymous constants and static variables they use, by address (keyed by a relocation to each), those
+        # another file places (merged literals: this file's references go to that file's), second copies of a
+        # constant and other files' copies by the function using them, and an overlay's own copies of inline
+        # functions main has too (tools/build.py's own_name)
+        for field, value in (("constants", constants), ("shared", shared), ("copies", copies),
+                             ("borrows", borrows), ("own", own)):
+            if value:
+                unit[field] = value
+            else:
+                unit.pop(field, None)
+        if target == "main" and is_overlay(src):
+            unit["matched"] = []  # (the overlays' sources are no part of main)
+        changed += build.write_unit(target, unit)
+    # units whose source is gone
+    for unit in build.units(target):
+        if not (ROOT / unit["src"]).exists():
+            build.unit_path(target, unit["src"]).unlink()
+            changed += 1
+    print(f"{changed} unit file(s) written")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,34 @@
+src: src/Game/Interiors/InteriorGroup.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddInterior__15InteriorGroup_cFP10Interior_c
+- ArePathsLoaded__15InteriorGroup_cFv
+- CalcIsVisible__15InteriorGroup_cFv
+- ContainsInteriorType__15InteriorGroup_cFi
+- DereferenceAnims__15InteriorGroup_cFv
+- Exit__15InteriorGroup_cFv
+- FindClosestInteriorInfo__15InteriorGroup_cFi7CVectorfPP14InteriorInfo_tPP10Interior_cPf
+- FindInteriorInfo__15InteriorGroup_cFiPP14InteriorInfo_tPP10Interior_c
+- GetEntity__15InteriorGroup_cFv
+- GetPed__15InteriorGroup_cFi
+- Init__15InteriorGroup_cFP7CEntityi
+- ReferenceAnims__15InteriorGroup_cFv
+- RemovePed__15InteriorGroup_cFP4CPed
+- SetupHousePeds__15InteriorGroup_cFv
+- SetupOfficePeds__15InteriorGroup_cFv
+- SetupPeds__15InteriorGroup_cFv
+- SetupShopPeds__15InteriorGroup_cFv
+- Setup__15InteriorGroup_cFv
+- UpdateHousePeds__15InteriorGroup_cFv
+- UpdateOfficePeds__15InteriorGroup_cFv
+- UpdatePeds__15InteriorGroup_cFv
+- UpdateShopPeds__15InteriorGroup_cFv
+- Update__15InteriorGroup_cFv
+constants:
+  DereferenceAnims__15InteriorGroup_cFv+0x24: 0x006274C8
+  DereferenceAnims__15InteriorGroup_cFv+0x44: 0x006274D8
+  DereferenceAnims__15InteriorGroup_cFv+0x64: 0x006274E8
+  ReferenceAnims__15InteriorGroup_cFv+0x24: 0x00627498
+  ReferenceAnims__15InteriorGroup_cFv+0x44: 0x006274A8
+  ReferenceAnims__15InteriorGroup_cFv+0x64: 0x006274B8
+  SetupHousePeds__15InteriorGroup_cFv+0x28c: 0x006685B0

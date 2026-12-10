@@ -1,0 +1,35 @@
+src: src/Game/Animation/CutsceneMgr_overlay.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AttachObjectToBone__12CCutsceneMgrFP7CObjectP7CObjecti
+- CalculateBoundingSphereRadiusCB__FP8RpAtomicPv
+- CreateCutsceneObject__12CCutsceneMgrFi
+- DeleteCutsceneData_overlay__12CCutsceneMgrFv
+- FinishCutscene__12CCutsceneMgrFv
+- GetCutsceneTimeInMilleseconds__12CCutsceneMgrFv
+- GetNextLine__FPCcPcUi
+- HasCutsceneFinished__12CCutsceneMgrFv
+- HideRequestedObjects__12CCutsceneMgrFv
+- LoadCutsceneData_loading__12CCutsceneMgrFv
+- LoadCutsceneData_overlay__12CCutsceneMgrFPCc
+- LoadCutsceneData_postload__12CCutsceneMgrFv
+- SetCutsceneAnim__12CCutsceneMgrFPCcP7CObject
+- SetupCutsceneToStart__12CCutsceneMgrFv
+- StartCutscene__12CCutsceneMgrFv
+- Update_overlay__12CCutsceneMgrFv
+constants:
+  LoadCutsceneData_postload__12CCutsceneMgrFv+0x14: 0x00893B30
+  LoadCutsceneData_postload__12CCutsceneMgrFv+0xf4: 0x00893B40
+  gPlayerAmmo: 0x00895F80
+  gPlayerWeapons: 0x00895F40
+shared:
+  DeleteCutsceneData_overlay__12CCutsceneMgrFv+0x2d8: 0x0066B220
+  LoadCutsceneData_postload__12CCutsceneMgrFv+0x40: 0x0066B208
+  LoadCutsceneData_postload__12CCutsceneMgrFv+0xf8: 0x0066B210
+  LoadCutsceneData_postload__12CCutsceneMgrFv+0x110: 0x0066B218
+  Update_overlay__12CCutsceneMgrFv+0xd0: 0x0066B228
+  Update_overlay__12CCutsceneMgrFv+0x360: 0x0066B230
+  bCameraAvailable: 0x0066CCF4
+  bEverythingRemoved: 0x0066CCF0
+  gNumPlayerWeapons: 0x0066CCF8
+  g_bCutSceneFinishing: 0x0066CCFC

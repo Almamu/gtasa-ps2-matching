@@ -1,0 +1,4 @@
+src: src/Game/Audio/AESoundManager.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- __dt__25CAEPhysicallyPlayingSoundFv

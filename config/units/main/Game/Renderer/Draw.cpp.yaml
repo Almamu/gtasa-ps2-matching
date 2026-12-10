@@ -1,0 +1,4 @@
+src: src/Game/Renderer/Draw.cpp
+matched:
+- CalculateAspectRatio__5CDrawFv
+- SetFOV__5CDrawFf

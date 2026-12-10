@@ -1,0 +1,12 @@
+src: src/Game/SaveLoad/GenericGameStorage.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- DoGameSpecificStuffAfterSucessLoad__19CGenericGameStorageFv
+- DoGameSpecificStuffBeforeSave__19CGenericGameStorageFv
+- InitRadioStationPositionList__19CGenericGameStorageFv
+- PopulateDateFields__5CDateFRCcRCcRCcRCcRCcs
+- __ct__5CDateFv
+- __gt__5CDateCFRC5CDate
+- __lt__5CDateCFRC5CDate
+constants:
+  DoGameSpecificStuffAfterSucessLoad__19CGenericGameStorageFv+0x104: 0x00667D98

@@ -1,0 +1,29 @@
+src: src/Game/Audio/AudioEngineInit_overlay.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AllocateChannels__16CAEAudioHardwareFUs
+- InitialiseIOP__16CAEAudioHardwareFUc
+- Initialise__12CAudioEngineFv
+- Initialise__15CAESoundManagerFv
+- Initialise__16CAEAudioHardwareFv
+- Initialise__20CAERadioTrackManagerFi
+- Initialise__20CAEScriptAudioEntityFv
+- Initialise__22CAEFrontendAudioEntityFv
+- Initialise__23CAEAmbienceTrackManagerFi
+- Initialise__23CAECollisionAudioEntityFv
+- Initialise__23CAECutsceneTrackManagerFi
+- StaticInitialise__15CAEAudioUtilityFv
+- StaticInitialise__17CAEPedAudioEntityFv
+- StaticInitialise__18CAEDoorAudioEntityFv
+- StaticInitialise__18CAEFireAudioEntityFv
+- StaticInitialise__21CAEVehicleAudioEntityFv
+- StaticInitialise__21CAEWeatherAudioEntityFv
+- StaticInitialise__23CAEExplosionAudioEntityFv
+- StaticInitialise__23CAEPedSpeechAudioEntityFv
+- StaticInitialise__25CAEWaterCannonAudioEntityFv
+- __ct__25CAEPhysicallyPlayingSoundFv
+constants:
+  Initialise__12CAudioEngineFv+0xf0: 0x008A4640
+  Initialise__15CAESoundManagerFv+0x220: 0x008A4660
+shared:
+  Initialise__12CAudioEngineFv+0x100: 0x0066A738

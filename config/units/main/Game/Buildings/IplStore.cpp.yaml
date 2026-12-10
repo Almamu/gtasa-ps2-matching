@@ -1,0 +1,61 @@
+src: src/Game/Buildings/IplStore.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddIplSlot__9CIplStoreFPCc
+- AddIplsNeededAtPosn__9CIplStoreFRC7CVector
+- ClearIplsNeededAtPosn__9CIplStoreFv
+- EnsureIplsAreInMemory__9CIplStoreFRC7CVector
+- FindIplSlot__9CIplStoreFPCc
+- Flush__22CPool_LT_6IplDef_CM_6IplDef_GT_Fv
+- GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
+- GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
+- GetIplEntityIndexArray__9CIplStoreFi
+- GetJustIndex__22CPool_LT_6CDummy_CM_6CDummy_GT_FP6CDummy
+- GetJustIndex__22CPool_LT_6IplDef_CM_6IplDef_GT_FP6IplDef
+- GetJustIndex__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FP9CBuilding
+- GetNewIplEntityIndexArray__9CIplStoreFi
+- HaveIplsLoaded__9CIplStoreFRC7CVectori
+- IncludeEntity__9CIplStoreFiP7CEntity
+- Initialise__9CIplStoreFv
+- LoadAllRemainingIpls__9CIplStoreFv
+- LoadIplBoundingBox__9CIplStoreFiPUci
+- LoadIpl__9CIplStoreFiPUci
+- LoadIpls__9CIplStoreF7CVectorb
+- New__22CPool_LT_6IplDef_CM_6IplDef_GT_Fv
+- RemoveIplAndIgnore__9CIplStoreFi
+- RemoveIplWhenFarAway__9CIplStoreFi
+- RemoveIpl__9CIplStoreFi
+- RemoveRelatedIpls__9CIplStoreFi
+- RequestIplAndIgnore__9CIplStoreFi
+- SetIfInteriorIplIsRequired__FRC9CVector2DPv
+- SetIfIplIsRequiredReducedBB__FRC9CVector2DPv
+- SetIfIplIsRequired__FRC9CVector2DPv
+- SetIplsRequired__9CIplStoreFRC7CVectori
+- SetupRelatedIpls__9CIplStoreFPCciPP7CEntity
+- __ct__22CPool_LT_6IplDef_CM_6IplDef_GT_FiPCc
+constants:
+  EnsureIplsAreInMemory__9CIplStoreFRC7CVector+0x16c: 0x006682D8
+  Initialise__9CIplStoreFv+0x40: 0x00626878
+  Initialise__9CIplStoreFv+0x64: 0x00668298
+  LoadIplBoundingBox__9CIplStoreFiPUci+0x9c: 0x006682A8
+  LoadIpl__9CIplStoreFiPUci+0x1ac: 0x006682A0
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0xac: 0x00626888
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0xc8: 0x00626898
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0xdc: 0x006268A8
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0xf0: 0x006268B8
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x104: 0x006268C8
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x118: 0x006268D8
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x12c: 0x006268E8
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x148: 0x006682B0
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x158: 0x006682B8
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x168: 0x006682C0
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x178: 0x006682C8
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x180: 0x006268F8
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x194: 0x00626908
+  SetupRelatedIpls__9CIplStoreFPCciPP7CEntity+0x1c0: 0x006682D0
+  entityAreaCode: 0x0066C6B4
+  gCheckIplPosn: 0x0066C6A8
+  gIplPosn: 0x008584F8
+  numEntityIndexArrays: 0x0066C6AC
+  ppEntityArrayToUpdate: 0x0066C6B0
+  ppEntityIndexArray: 0x00858510

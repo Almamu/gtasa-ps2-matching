@@ -1,0 +1,26 @@
+src: src/Game/Objects/BreakObject.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Add__14BreakManager_cFP7CObjectP5RwV3dfi
+- BreakableConstructor__FPvii
+- BreakableDestructor__FPvii
+- BreakablePluginAttach__Fv
+- BreakableStreamGetSize__FPCvii
+- BreakableStreamRead__FP8RwStreamiPvii
+- BreakableStreamWrite__FP8RwStreamiPCvii
+- CalcGroupCenter__13BreakObject_cFP12BreakGroup_t
+- DoCollisionResponse__13BreakObject_cFP12BreakGroup_tfP5RwV3df
+- GetFirstFreeSlot__14BreakManager_cFv
+- Init__13BreakObject_cFP7CObjectP5RwV3dfi
+- Init__14BreakManager_cFv
+- Render__14BreakManager_cFUc
+- ResetAll__14BreakManager_cFv
+- SetGroupData__13BreakObject_cFP11RwMatrixTagP5RwV3df
+- Update__13BreakObject_cFf
+- Update__14BreakManager_cFf
+- __ct__13BreakObject_cFv
+- __dt__13BreakObject_cFv
+constants:
+  DoCollisionResponse__13BreakObject_cFP12BreakGroup_tfP5RwV3df+0xa8: 0x00668084
+  DoCollisionResponse__13BreakObject_cFP12BreakGroup_tfP5RwV3df+0x1bc: 0x0066808C
+  DoCollisionResponse__13BreakObject_cFP12BreakGroup_tfP5RwV3df+0x268: 0x00668088

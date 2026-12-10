@@ -1,0 +1,10 @@
+src: src/Game/Renderer/Sprite.cpp
+matched:
+- CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
+- FlushSpriteBuffer__7CSpriteFv
+- InitSpriteBuffer__7CSpriteFv
+- RenderOneXLUSprite_Triangle__7CSpriteFfffffffUcUcUcsfUc
+- RenderOneXLUSprite__7CSpriteFfffffUcUcUcsfUcUcUc
+constants:
+  nSpriteBufferIndex: 0x0066B34C
+  verts: 0x00685840

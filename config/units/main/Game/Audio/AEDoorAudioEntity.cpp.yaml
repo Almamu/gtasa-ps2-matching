@@ -1,0 +1,8 @@
+src: src/Game/Audio/AEDoorAudioEntity.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddAudioEvent__18CAEDoorAudioEntityFiP9CPhysical
+- AddAudioEvent__18CAEDoorAudioEntityFiR7CVectorff
+- PlayDoorSound__18CAEDoorAudioEntityFsiR7CVectorff
+- Reset__18CAEDoorAudioEntityFv
+- UpdateParameters__18CAEDoorAudioEntityFP8CAESounds

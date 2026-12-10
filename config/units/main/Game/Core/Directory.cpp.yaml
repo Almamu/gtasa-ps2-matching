@@ -1,0 +1,13 @@
+src: src/Game/Core/Directory.cpp
+matched:
+- AddItem__10CDirectoryFRCQ210CDirectory13DirectoryInfo
+- FindItem__10CDirectoryFPCcRUiRUi
+- FindItem__10CDirectoryFUiRUiRUi
+- Init__10CDirectoryFiPv
+- ReadDirFile__10CDirectoryFPCc
+- __ct__10CDirectoryFi
+- __ct__10CDirectoryFv
+constants:
+  AddItem__10CDirectoryFRCQ210CDirectory13DirectoryInfo+0x78: 0x006000F0
+  ReadDirFile__10CDirectoryFPCc+0x20: 0x006677FC
+  ReadDirFile__10CDirectoryFPCc+0x118: 0x00600120

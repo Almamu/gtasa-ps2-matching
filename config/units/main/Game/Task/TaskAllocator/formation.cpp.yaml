@@ -1,0 +1,15 @@
+src: src/Game/Task/TaskAllocator/formation.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddMember__8CPedListFP4CPed
+- BuildListFromGroup_NoLeader__8CPedListFP19CPedGroupMembership
+- BuildListOfPedsOfPedType__8CPedListFi
+- DistributeDestinations_CoverPoints__10CFormationFP8CPedList7CVector
+- DistributeDestinations_PedsToAttack__10CFormationFP8CPedList
+- Empty__10CPointListFv
+- Empty__8CPedListFv
+- ExtractPedsWithGuns__8CPedListFR8CPedList
+- FillUpHoles__8CPedListFv
+- RemovePedsAttackingPedType__8CPedListFi
+- RemovePedsThatDontListenToPlayer__8CPedListFv
+- ReturnTargetPedForPed__10CFormationFP4CPedPP4CPed

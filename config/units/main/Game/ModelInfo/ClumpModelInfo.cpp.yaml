@@ -1,0 +1,28 @@
+src: src/Game/ModelInfo/ClumpModelInfo.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ConvertAnimFileIndex__15CClumpModelInfoFv
+- CreateInstance__15CClumpModelInfoFP11RwMatrixTag
+- CreateInstance__15CClumpModelInfoFv
+- DeleteRwObject__15CClumpModelInfoFv
+- FillFrameArrayCB__15CClumpModelInfoFP7RwFramePv
+- FillFrameArray__15CClumpModelInfoFP7RpClumpPP7RwFrame
+- FindFrameFromIdCB__15CClumpModelInfoFP7RwFramePv
+- FindFrameFromNameCB__15CClumpModelInfoFP7RwFramePv
+- FindFrameFromNameWithoutIdCB__15CClumpModelInfoFP7RwFramePv
+- GetAnimFileIndex__15CClumpModelInfoFv
+- GetBoundingBox__15CClumpModelInfoFv
+- GetFrameFromId__15CClumpModelInfoFP7RpClumpi
+- GetFrameFromName__15CClumpModelInfoFP7RpClumpPCc
+- GetRwModelType__15CClumpModelInfoFv
+- Init__15CClumpModelInfoFv
+- SetAnimFile__15CClumpModelInfoFPCc
+- SetAtomicRendererCB__15CClumpModelInfoFP8RpAtomicPv
+- SetClump__15CClumpModelInfoFP7RpClump
+- SetFrameIds__15CClumpModelInfoFP24RwObjectNameIdAssocation
+- Shutdown__15CClumpModelInfoFv
+- __dt__15CClumpModelInfoFv
+constants:
+  SetAnimFile__15CClumpModelInfoFPCc+0x20: 0x00666830
+  SetAtomicPipeCB__FP8RpAtomicPv: 0x0028AC40
+  SetHierarchyForSkinAtomic__FP8RpAtomicPv: 0x0028ABF0

@@ -1,0 +1,3 @@
+src: src/Game/Pipes/PC_PlantsMgr_overlay.cpp
+matched:
+- ReloadConfig__9CPlantMgrFv

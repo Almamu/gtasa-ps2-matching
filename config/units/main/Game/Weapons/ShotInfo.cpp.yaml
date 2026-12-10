@@ -1,0 +1,9 @@
+src: src/Game/Weapons/ShotInfo.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddShot__9CShotInfoFP7CEntity11eWeaponType7CVector7CVector
+- GetPositionOfPossibleFlame__9CShotInfoFUcR7CVector
+- Initialise__9CShotInfoFv
+- Update__9CShotInfoFv
+constants:
+  gaShotInfo: 0x006871A0

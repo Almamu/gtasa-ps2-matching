@@ -1,0 +1,9 @@
+src: src/Game/skeleton/skeleton.cpp
+matched:
+- RsCameraBeginUpdate__FP8RwCamera
+- RsCameraShowRaster__FP8RwCamera
+- RsInitialize__Fv
+- RsRwTerminate__Fv
+- nullsub_415__Fv
+constants:
+  RsInitialize__Fv+0x4: 0x00601630

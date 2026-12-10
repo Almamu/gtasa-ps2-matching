@@ -1,0 +1,58 @@
+src: src/Game/Vehicles/train.cpp
+flags: -O4 -pragma 'cpp_extensions on'
+matched:
+- DisableRandomTrains__6CTrainFb
+- FindCaboose__6CTrainFP6CTrain
+- FindCarriage__6CTrainFP6CTrainUc
+- FindClosestTrackNode__6CTrainF7CVectorPi
+- FindMaximumSpeedToStopAtStations__6CTrainFPf
+- FindNearestTrain__6CTrainF7CVectorb
+- FindNextStationPositionInDirection__6CTrainFbfPfPi
+- FindNumCarriagesPulled__6CTrainFv
+- FindPositionOnTrackFromCoors__6CTrainFv
+- FindSideStationIsOn__6CTrainFv
+- GetDooorAngleOpenRatio__6CTrainCF6eDoors
+- GetDooorAngleOpenRatio__6CTrainCFUi
+- GetLightingFromCollision__10CTrainNodeFv
+- InitTrains__6CTrainFv
+- IsNextStationAllowed__6CTrainFP6CTrain
+- IsRoomForPedToLeaveCar__6CTrainFUiP7CVector
+- OpenDoor__6CTrainFP4CPedi6eDoorsfb
+- PreRender__6CTrainFv
+- ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
+- ReleaseMissionTrains__6CTrainFv
+- ReleaseOneMissionTrain__6CTrainFP6CTrain
+- RemoveAllTrains__6CTrainFv
+- RemoveMissionTrains__6CTrainFv
+- Render__6CTrainFv
+- SetModelIndex__6CTrainFUi
+- SetNewTrainPosition__6CTrainFP6CTrain7CVector
+- SetTrainCruiseSpeed__6CTrainFP6CTrainf
+- SetTrainSpeed__6CTrainFP6CTrainf
+- SkipToNextAllowedStation__6CTrainFP6CTrain
+- Teleport__6CTrainF7CVectorUc
+- TrainHitStuff__FR8CPtrListP7CEntity
+- UpdateTrains__6CTrainFv
+- __ct__10CTrainNodeFv
+- __ct__6CTrainFiUc
+- __dt__6CTrainFv
+constants:
+  FindPositionOnTrackFromCoors__6CTrainFv+0x248: 0x00663A54
+  InitTrains__6CTrainFv+0x20: 0x005FEAF0
+  InitTrains__6CTrainFv+0x58: 0x005FEB10
+  InitTrains__6CTrainFv+0x90: 0x005FEB30
+  InitTrains__6CTrainFv+0xc8: 0x005FEB50
+  ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi+0x64: 0x00666EEC
+  ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi+0xa8: 0x005FEAC8
+  ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi+0x11c: 0x00666EF0
+  ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi+0x1a4: 0x005FEAD8
+  TotalLengthOfTrack: 0x007C3C40
+  __ct__6CTrainFiUc+0x138: 0x00663958
+  __ct__6CTrainFiUc+0x310: 0x0066395C
+shared:
+  FindClosestTrackNode__6CTrainF7CVectorPi+0x38: 0x006634F8
+  FindPositionOnTrackFromCoors__6CTrainFv+0x238: 0x006639F4
+  SkipToNextAllowedStation__6CTrainFP6CTrain+0xdc: 0x00663988
+  SkipToNextAllowedStation__6CTrainFP6CTrain+0x100: 0x00663A74
+  __ct__6CTrainFiUc+0x110: 0x00663954
+  __ct__6CTrainFiUc+0x2f8: 0x00663930

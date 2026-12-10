@@ -1,0 +1,17 @@
+src: src/Game/Task/cover.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddCoverPoint__6CCoverFiP7CEntityP7CVectorScUc
+- CanAccomodateAnotherPed__11CCoverPointFv
+- FindAndReserveCoverPoint__6CCoverFP4CPedR7CVectorb
+- FindCoordinatesCoverPoint__6CCoverFP11CCoverPointP4CPedR7CVectorR7CVector
+- FindCoverPointsForThisBuilding__6CCoverFP9CBuilding
+- FindDirFromVector__6CCoverF7CVector
+- FindVectorFromDir__6CCoverFUc
+- Init__6CCoverFv
+- ReleaseCoverPointForPed__11CCoverPointFP4CPed
+- RemoveCoverPointIfEntityLost__6CCoverFP11CCoverPoint
+- RemoveCoverPointsForThisEntity__6CCoverFP7CEntity
+- ReserveCoverPointForPed__11CCoverPointFP4CPed
+- ShouldThisBuildingHaveItsCoverPointsCreated__6CCoverFP9CBuilding
+- Update__6CCoverFv

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decompilation progress: how much of each executable's code and data is matched C/C++ (config/units.yaml).
+"""Decompilation progress: how much of each executable's code and data is matched C/C++ (config/units/).
 
     python tools/progress.py                 # summary
     python tools/progress.py --json out.json # also write a report for a progress tracker

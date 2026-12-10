@@ -1,0 +1,8 @@
+src: src/Game/Weapons/WeaponInfo.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- FindWeaponType__11CWeaponInfoFPCc
+- GetSkillStatIndex__11CWeaponInfoF11eWeaponType
+- GetTargetHeadRange__11CWeaponInfoFv
+- GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
+- GetWeaponReloadTime__11CWeaponInfoFv

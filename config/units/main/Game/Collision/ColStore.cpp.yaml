@@ -1,0 +1,51 @@
+src: src/Game/Collision/ColStore.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddColSlot__9CColStoreFPCc
+- AddCollisionNeededAtPosn__9CColStoreFRC7CVector
+- AddRef__9CColStoreFi
+- BoundingBoxesPostProcess__9CColStoreFv
+- EnsureCollisionIsInMemory__9CColStoreFRC7CVector
+- FindColSlot__9CColStoreFPCc
+- GetBoundingBox__9CColStoreFi
+- GetJustIndex__22CPool_LT_6ColDef_CM_6ColDef_GT_FP6ColDef
+- HasCollisionLoaded__9CColStoreFRC7CVectori
+- IncludeModelIndex__9CColStoreFii
+- Initialise__9CColStoreFv
+- LoadAllBoundingBoxes__9CColStoreFv
+- LoadAllCollision__9CColStoreFv
+- LoadCol__9CColStoreFiPUci
+- LoadCollision__9CColStoreF7CVectorb
+- New__22CPool_LT_6ColDef_CM_6ColDef_GT_Fv
+- RemoveAllCollision__9CColStoreFv
+- RemoveCol__9CColStoreFi
+- RemoveRef__9CColStoreFi
+- RequestCollision__9CColStoreFRC7CVectori
+- SetIfCollisionIsRequiredReducedBB__FRC9CVector2DPv
+- SetIfCollisionIsRequired__FRC9CVector2DPv
+- __ct__22CPool_LT_6ColDef_CM_6ColDef_GT_FiPCc
+constants:
+  AddColSlot__9CColStoreFPCc+0x64: 0x00667CA0
+  AddColSlot__9CColStoreFPCc+0x74: 0x00604760
+  AddColSlot__9CColStoreFPCc+0x88: 0x00604770
+  AddColSlot__9CColStoreFPCc+0xac: 0x00667CA8
+  AddColSlot__9CColStoreFPCc+0xc0: 0x00667CB0
+  AddColSlot__9CColStoreFPCc+0xd4: 0x00667CB8
+  AddColSlot__9CColStoreFPCc+0xe4: 0x00604780
+  AddColSlot__9CColStoreFPCc+0xfc: 0x00604790
+  AddColSlot__9CColStoreFPCc+0x114: 0x006047A0
+  AddColSlot__9CColStoreFPCc+0x12c: 0x006047B0
+  AddColSlot__9CColStoreFPCc+0x144: 0x006047C0
+  AddColSlot__9CColStoreFPCc+0x15c: 0x006047D0
+  AddColSlot__9CColStoreFPCc+0x174: 0x006047E0
+  AddColSlot__9CColStoreFPCc+0x18c: 0x006047F0
+  AddColSlot__9CColStoreFPCc+0x1ac: 0x00667CC0
+  AddColSlot__9CColStoreFPCc+0x1bc: 0x00667CC8
+  AddColSlot__9CColStoreFPCc+0x1c4: 0x00604800
+  AddColSlot__9CColStoreFPCc+0x1e0: 0x00667CD0
+  EnsureCollisionIsInMemory__9CColStoreFRC7CVector+0x1e4: 0x00667CD8
+  Initialise__9CColStoreFv+0x40: 0x00604750
+  Initialise__9CColStoreFv+0x64: 0x00667C98
+  entityAreaCode: 0x0066C420
+  gCheckCollisionPosn: 0x0066C41C
+  gCollisionPosn: 0x0082B430

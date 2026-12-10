@@ -1,0 +1,8 @@
+src: src/Game/IOP/cdstream/eecdstream_osw.cpp
+matched:
+- CdStreamGetLastPosn__Fv
+- CdStreamGetStatus__Fi
+- CdStreamInit__Fi
+- CdStreamRead__FiPvUiUi
+- CdStreamShutdown__Fv
+- CdStreamSync__Fi

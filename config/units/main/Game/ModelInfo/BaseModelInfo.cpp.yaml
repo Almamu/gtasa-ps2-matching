@@ -1,0 +1,17 @@
+src: src/Game/ModelInfo/BaseModelInfo.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Add2dEffect__14CBaseModelInfoFP9C2dEffect
+- AddRef__14CBaseModelInfoFv
+- AddTexDictionaryRef__14CBaseModelInfoFv
+- ClearTexDictionary__14CBaseModelInfoFv
+- DeleteCollisionModel__14CBaseModelInfoFv
+- Get2dEffect__14CBaseModelInfoFi
+- Init__14CBaseModelInfoFv
+- RemoveRef__14CBaseModelInfoFv
+- RemoveTexDictionaryRef__14CBaseModelInfoFv
+- SetColModel__14CBaseModelInfoFP9CColModelb
+- SetTexDictionary__14CBaseModelInfoFPCc
+- Shutdown__14CBaseModelInfoFv
+- __ct__14CBaseModelInfoFv
+- __dt__14CBaseModelInfoFv

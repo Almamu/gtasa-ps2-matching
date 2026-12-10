@@ -1,0 +1,4 @@
+src: src/Game/Core/Debug.cpp
+matched:
+- DebugDisplayTextBuffer__6CDebugFv
+- DebugInitTextBuffer__6CDebugFv

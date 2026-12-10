@@ -1,0 +1,3 @@
+src: src/Game/Renderer/windmodifiers.cpp
+matched:
+- RegisterOne__14CWindModifiersF7CVectorif

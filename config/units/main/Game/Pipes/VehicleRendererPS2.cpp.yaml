@@ -1,0 +1,6 @@
+src: src/Game/Pipes/VehicleRendererPS2.cpp
+matched:
+- AtomicSetup__19CVehicleRendererPS2FP8RpAtomicPv
+- IsPipelineAttached__19CVehicleRendererPS2FP8RpAtomic
+- PreRenderUpdate__14CCarFXRendererFv
+- RegisterPlugins__14CCarFXRendererFv

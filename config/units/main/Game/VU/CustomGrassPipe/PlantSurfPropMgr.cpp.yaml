@@ -1,0 +1,4 @@
+src: src/Game/VU/CustomGrassPipe/PlantSurfPropMgr.cpp
+matched:
+- GetSurfProperties__17CPlantSurfPropMgrFUs
+- __ct__17CPlantSurfPropMgrFv

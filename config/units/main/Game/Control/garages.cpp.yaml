@@ -1,0 +1,70 @@
+src: src/Game/Control/garages.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddOne__8CGaragesFffffffffUcUiPcUi
+- AllRespraysCloseOrOpen__8CGaragesFb
+- AsAtomicModelInfoPtr__14CBaseModelInfoFv
+- CalcDistToGarageRectangleSquared__7CGarageFff
+- CameraShouldBeOutside__8CGaragesFv
+- ChangeGarageType__8CGaragesFsUcUi
+- CloseHideOutGaragesBeforeSave__8CGaragesFv
+- CloseThisGarage__7CGarageFv
+- CountCarsInHideoutGarage__8CGaragesFUc
+- CountCarsWithCenterPointWithinGarage__7CGarageFP7CEntity
+- DeActivateGarage__8CGaragesFs
+- FindDoorsWithGarage__7CGarageFPP7CObjectPP7CObject
+- FindGarageIndex__8CGaragesFPc
+- FindMaxNumStoredCarsForGarage__7CGarageFv
+- FindSafeHouseIndexForGarageType__8CGaragesFi
+- GivePlayerDetonator__8CGaragesFv
+- InitDoorsAtStart__7CGarageFv
+- Init_AfterRestart__8CGaragesFv
+- Init__8CGaragesFv
+- IsAnyCarBlockingDoor__7CGarageFv
+- IsAnyOtherCarTouchingGarage__7CGarageFP8CVehicle
+- IsCarSprayable__8CGaragesFP8CVehicle
+- IsEntityEntirelyInside3D__7CGarageFP7CEntityf
+- IsEntityEntirelyOutside__7CGarageFP7CEntityf
+- IsEntityTouching3D__7CGarageFP7CEntity
+- IsGarageClosed__8CGaragesFs
+- IsGarageEmpty__7CGarageFv
+- IsGarageOpen__8CGaragesFs
+- IsModelIndexADoor__8CGaragesFi
+- IsPlayerOutsideGarage__7CGarageFf
+- IsPointInAGarageCameraZone__8CGaragesF7CVector
+- IsPointInsideGarage__7CGarageF7CVector
+- IsPointInsideGarage__7CGarageF7CVectorf
+- IsPointWithinAnyGarage__8CGaragesFR7CVector
+- IsPointWithinHideOutGarage__8CGaragesFR7CVector
+- IsStaticPlayerCarEntirelyInside__7CGarageFv
+- NeatlyLineUpStoredCars__7CGarageFP10CStoredCar
+- OpenThisGarage__7CGarageFv
+- PlayerArrestedOrDied__7CGarageFv
+- PlayerArrestedOrDied__8CGaragesFv
+- PrintMessages__8CGaragesFv
+- ProcessGarageDoorBehaviour__7CObjectFv
+- RemoveCarsBlockingDoorNotInside__7CGarageFv
+- RestoreCar__10CStoredCarFv
+- RestoreCarsForThisHideOut__7CGarageFP10CStoredCar
+- RestoreCarsForThisImpoundingGarage__7CGarageFP10CStoredCar
+- RightModTypeForThisGarage__7CGarageFP8CVehicle
+- SetComponentsToUse__17CVehicleModelInfoFScSc
+- SetTargetCarForMissionGarage__8CGaragesFsP11CAutomobile
+- SlideDoorClosed__7CGarageFv
+- SlideDoorOpen__7CGarageFv
+- StoreAndRemoveCarsForThisHideOut__7CGarageFP10CStoredCari
+- StoreAndRemoveCarsForThisImpoundingGarage__7CGarageFP10CStoredCari
+- StoreCarInNearestImpoundingGarage__8CGaragesFP8CVehicle
+- StoreCar__10CStoredCarFP8CVehicle
+- ThrowCarsNearDoorOutOfGarage__7CGarageFP8CVehicle
+- TidyUpGarageClose__7CGarageFv
+- TidyUpGarage__7CGarageFv
+- TriggerMessage__8CGaragesFPcsUss
+- Update__8CGaragesFv
+- __ct__7CGarageFv
+- __dt__7CGarageFv
+constants:
+  InitDoorsAtStart__7CGarageFv+0x7c: 0x0064DA00
+  PlayerArrestedOrDied__7CGarageFv+0xc: 0x0064DBD0
+  RestoreCar__10CStoredCarFv+0xf8: 0x0064DBA0
+  Update__8CGaragesFv+0x84: 0x0066C0B8

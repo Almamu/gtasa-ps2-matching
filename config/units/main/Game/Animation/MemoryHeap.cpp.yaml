@@ -1,0 +1,5 @@
+src: src/Game/Animation/MemoryHeap.cpp
+matched:
+- RegisterFree__11CMemoryHeapFP17HeapFreeBlockDesc
+- RegisterMalloc__11CMemoryHeapFP13HeapBlockDesc
+- SetDebugInfo__11CMemoryHeapFPvUi

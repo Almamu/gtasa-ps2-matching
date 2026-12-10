@@ -1,0 +1,12 @@
+src: src/Game/Effects/fxList.cpp
+matched:
+- AddItem__6List_cFP10ListItem_c
+- GetItemOffset__6List_cFUci
+- GetNumItems__6List_cFv
+- RemoveAll__6List_cFv
+- RemoveHead__6List_cFv
+- RemoveItem__6List_cFP10ListItem_c
+- __ct__10ListItem_cFv
+- __ct__6List_cFv
+- __dt__10ListItem_cFv
+- __dt__6List_cFv

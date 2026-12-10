@@ -1,0 +1,14 @@
+src: src/Game/Collision/CollisionPlugin.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- ClumpCollisionConstructor__FPvii
+- ClumpCollisionCopyConstructor__FPvPCvii
+- ClumpCollisionDestructor__FPvii
+- PluginAttach__16CCollisionPluginFv
+- SetModelInfo__16CCollisionPluginFP15CClumpModelInfo
+constants:
+  ClumpCollisionStreamGetSize__FPCvii: 0x004D6450
+  ClumpCollisionStreamRead__FP8RwStreamiPvii: 0x004D63A0
+  ClumpCollisionStreamWrite__FP8RwStreamiPCvii: 0x004D6440
+  gPluginOffset: 0x0066C664
+  gpCollisionModelInfo: 0x0066C668

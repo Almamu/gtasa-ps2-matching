@@ -1,0 +1,15 @@
+src: src/Game/Peds/PedTaskRecord.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AssociateWithEvent__26CPedScriptedTaskRecordDataFP19CEventScriptCommand
+- AssociateWithTask__26CPedScriptedTaskRecordDataFP5CTask
+- GetRecordAssociatedWithEvent__22CPedScriptedTaskRecordFP19CEventScriptCommand
+- GetStatus__22CPedScriptedTaskRecordFPC4CPed
+- GetStatus__22CPedScriptedTaskRecordFPC4CPedi
+- GetVacantSlot__22CPedScriptedTaskRecordFv
+- Process__22CPedScriptedTaskRecordFv
+- SetAsAttractorScriptTask__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
+- SetAsGroupTask__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
+- Set__26CPedScriptedTaskRecordDataFP4CPediPC19CEventScriptCommand
+- Set__26CPedScriptedTaskRecordDataFP4CPediPC5CTask
+- __ct__26CPedScriptedTaskRecordDataFv

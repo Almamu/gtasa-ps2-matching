@@ -1,0 +1,39 @@
+src: src/Game/Task/TaskPlayer.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- Clone__15CTaskSimpleSwimCFv
+- Clone__23CTaskSimplePlayerOnFootCFv
+- DestroyFxSystem__15CTaskSimpleSwimFv
+- GetTaskType__15CTaskSimpleSwimCFv
+- GetTaskType__23CTaskSimplePlayerOnFootCFv
+- MakeAbortable__15CTaskSimpleSwimFP4CPediPC6CEvent
+- MakeAbortable__23CTaskSimplePlayerOnFootFP4CPediPC6CEvent
+- PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed
+- PlayerControlDucked__23CTaskSimplePlayerOnFootFP10CPlayerPed
+- PlayerControlFighter__23CTaskSimplePlayerOnFootFP10CPlayerPed
+- PlayerControlZeldaWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
+- PlayerControlZelda__23CTaskSimplePlayerOnFootFP10CPlayerPedb
+- ProcessControlAI__15CTaskSimpleSwimFP4CPed
+- ProcessPed__15CTaskSimpleSwimFP4CPed
+- ProcessPed__23CTaskSimplePlayerOnFootFP4CPed
+- ProcessSwimAnims__15CTaskSimpleSwimFP4CPed
+- __ct__15CTaskSimpleSwimFPC7CVectorP4CPed
+- __ct__23CTaskSimplePlayerOnFootFv
+- __dt__15CTaskSimpleSwimFv
+- __dt__23CTaskSimplePlayerOnFootFv
+constants:
+  Clone__23CTaskSimplePlayerOnFootCFv+0x28: 0x006256B0
+  PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0xe8: 0x00625640
+  PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x1ec: 0x0066C4FC
+  PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x224: 0x00667FE4
+  PlayerControlDucked__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x170: 0x00667FE8
+  ProcessControlAI__15CTaskSimpleSwimFP4CPed+0x5c4: 0x00667FF4
+  ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x2a8: 0x006513E0
+  ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x5f4: 0x006638A4
+  __ct__23CTaskSimplePlayerOnFootFv+0x18: 0x00625620
+shared:
+  PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x2b0: 0x006635FC
+  PlayerControlFighter__23CTaskSimplePlayerOnFootFP10CPlayerPed+0xc4: 0x0066353C
+  ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x5cc: 0x00663540
+  ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x600: 0x006632C0
+  ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x6e4: 0x00663758

@@ -1,0 +1,13 @@
+src: src/Game/Core/PtrList.cpp
+matched:
+- Delete__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_FP18CPtrNodeDoubleLink
+- Delete__48CPool_LT_18CPtrNodeSingleLink_CM_18CPtrNodeSingleLink_GT_FP18CPtrNodeSingleLink
+- Flush__18CPtrListDoubleLinkFv
+- Flush__18CPtrListSingleLinkFv
+- IsMemberOfList__8CPtrListFPv
+- New__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_Fv
+- New__48CPool_LT_18CPtrNodeSingleLink_CM_18CPtrNodeSingleLink_GT_Fv
+- __dl__18CPtrNodeDoubleLinkFPv
+- __dl__18CPtrNodeSingleLinkFPv
+- __nw__18CPtrNodeDoubleLinkFUi
+- __nw__18CPtrNodeSingleLinkFUi

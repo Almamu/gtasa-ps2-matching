@@ -1,0 +1,15 @@
+src: src/Game/Control/setpieces.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddOne__10CSetPiecesFUc9CVector2D9CVector2D9CVector2D9CVector2D9CVector2D9CVector2D
+- Clone__17CTaskComplexBeCopCFv
+- GetTaskType__17CTaskComplexBeCopCFv
+- GetWanderType__21CTaskComplexWanderCopCFv
+- Init__10CSetPiecesFv
+- MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
+- TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
+- TryToGenerateCopPed__9CSetPieceF9CVector2D
+- Update__10CSetPiecesFv
+- __ct__9CSetPieceFv
+- __dt__17CTaskComplexBeCopFv
+- __dt__21CTaskComplexWanderCopFv

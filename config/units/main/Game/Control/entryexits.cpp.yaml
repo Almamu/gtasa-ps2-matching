@@ -1,0 +1,62 @@
+src: src/Game/Control/entryexits.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AddEntryExitToStack__17CEntryExitManagerFP10CEntryExit
+- AddOne__17CEntryExitManagerFfffffffffffiiiiiiPCc
+- Clone__26CTaskSimpleUninterruptableCFv
+- DeleteOne__17CEntryExitManagerFi
+- Delete__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
+- EnableBurglaryHouses__17CEntryExitManagerFb
+- FindNearestDoor__17CEntryExitManagerFRC10CEntryExitf
+- FindNearestEntryExit__17CEntryExitManagerFRC9CVector2Dfi
+- GenerateAmbientPeds__10CEntryExitFRC7CVector
+- GetEntryExitToDisplayNameOf__10CEntryExitFv
+- GetJustIndex__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
+- GetPositionRelativeToOutsideWorld__10CEntryExitFR7CVector
+- GetPositionRelativeToOutsideWorld__17CEntryExitManagerFR7CVector
+- GetSubTask__11CTaskSimpleCFv
+- GetTaskType__26CTaskSimpleUninterruptableCFv
+- Init__17CEntryExitManagerFv
+- IsInArea__10CEntryExitFRC7CVector
+- IsSimpleTask__11CTaskSimpleCFv
+- LinkEntryExit__17CEntryExitManagerFP10CEntryExit
+- MakeAbortable__26CTaskSimpleUninterruptableFP4CPediPC6CEvent
+- New__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_Fv
+- PostEntryExitsCreation__17CEntryExitManagerFv
+- ProcessPed__26CTaskSimpleUninterruptableFP4CPed
+- ProcessStealableObjects__10CEntryExitFP4CPed
+- RequestAmbientPeds__10CEntryExitFv
+- RequestObjectsInFrustum__10CEntryExitFv
+- ResetAreaCodeForVisibleObjects__17CEntryExitManagerFv
+- SetAreaCodeForVisibleObjects__17CEntryExitManagerFv
+- SetEnabledByName__17CEntryExitManagerFPCcb
+- SetEntryExitFlagWithIndex__17CEntryExitManagerFiUib
+- SetEntryExitFlag__17CEntryExitManagerFPCcUib
+- SetPedPosition__11CTaskSimpleFP4CPed
+- ShutdownForRestart__17CEntryExitManagerFv
+- TransitionFinished__10CEntryExitFP4CPed
+- TransitionStarted__10CEntryExitFP4CPed
+- Update__17CEntryExitManagerFv
+- WarpGangWithPlayer__10CEntryExitFP4CPed
+- WeAreInInteriorTransition__17CEntryExitManagerFv
+- __ct__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FiPCc
+- __dt__26CTaskSimpleUninterruptableFv
+constants:
+  GenerateAmbientPeds__10CEntryExitFRC7CVector+0x68: 0x006680F8
+  GenerateAmbientPeds__10CEntryExitFRC7CVector+0x7c: 0x00668100
+  GenerateAmbientPeds__10CEntryExitFRC7CVector+0x8c: 0x00668108
+  GenerateAmbientPeds__10CEntryExitFRC7CVector+0x9c: 0x00668110
+  Init__17CEntryExitManagerFv+0x6c: 0x00626080
+  RequestAmbientPeds__10CEntryExitFv+0x28: 0x006680D0
+  RequestAmbientPeds__10CEntryExitFv+0x3c: 0x00626090
+  RequestAmbientPeds__10CEntryExitFv+0x60: 0x006680D8
+  RequestAmbientPeds__10CEntryExitFv+0x74: 0x006260B0
+  RequestAmbientPeds__10CEntryExitFv+0x98: 0x006680E0
+  RequestAmbientPeds__10CEntryExitFv+0xac: 0x006260D0
+  RequestAmbientPeds__10CEntryExitFv+0xd0: 0x006680E8
+  RequestAmbientPeds__10CEntryExitFv+0xe4: 0x006260F0
+  RequestAmbientPeds__10CEntryExitFv+0x110: 0x006680F0
+  RequestAmbientPeds__10CEntryExitFv+0x11c: 0x00626110
+  TransitionStarted__10CEntryExitFP4CPed+0x424: 0x006680C0
+  TransitionStarted__10CEntryExitFP4CPed+0x478: 0x006680C4
+  TransitionStarted__10CEntryExitFP4CPed+0x47c: 0x006680C8

@@ -1,0 +1,5 @@
+src: src/Game/Core/KeyGen.cpp
+matched:
+- AppendStringToKey__7CKeyGenFUiPCc
+- GetKey__7CKeyGenFPCc
+- GetUppercaseKey__7CKeyGenFPCc

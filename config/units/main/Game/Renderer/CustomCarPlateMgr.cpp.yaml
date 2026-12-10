@@ -1,0 +1,22 @@
+src: src/Game/Renderer/CustomCarPlateMgr.cpp
+matched:
+- CreatePlateTexture__18CCustomCarPlateMgrFPcUc
+- GetMapRegionPlateDesign__18CCustomCarPlateMgrFv
+- SetupClumpAfterVehicleUpgrade__18CCustomCarPlateMgrFP7RpClumpP10RpMaterialUc
+- SetupClump__18CCustomCarPlateMgrFP7RpClumpPcUc
+- SetupMaterialPlateTexture__18CCustomCarPlateMgrFP10RpMaterialPcUc
+- SetupMaterialPlatebackTexture__18CCustomCarPlateMgrFP10RpMaterialUc
+constants:
+  SetCarPlateMatAfterUpgradeCB__FP10RpMaterialPv: 0x004A4590
+  SetCarPlateMatAfterUpgradeCB__FP10RpMaterialPv+0x2c: 0x00625CD0
+  SetCarPlateMatAfterUpgradeCB__FP10RpMaterialPv+0x60: 0x00625CE0
+  SetCarPlateMatCB__FP10RpMaterialPv: 0x004A4470
+  SetCarPlateMatCB__FP10RpMaterialPv+0x2c: 0x00625CB0
+  SetCarPlateMatCB__FP10RpMaterialPv+0x60: 0x00625CC0
+  SetCustomCarPlateAfterUpgradeCB__FP8RpAtomicPv: 0x004A4640
+  SetCustomCarPlateCB__FP8RpAtomicPv: 0x004A4520
+  currentCarPlateDesign: 0x0066C5AC
+  drawPlateTextEE__FPcP8RwRasterPUsP8RwRaster: 0x004A5090
+  getCharPXPY__FUcPiPi: 0x004A49C0
+  pLockedCharsetRaster: 0x0066C5A4
+  pPlateMaterial: 0x0066C5A8

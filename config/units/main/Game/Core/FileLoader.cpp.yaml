@@ -1,0 +1,19 @@
+src: src/Game/Core/FileLoader.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- AsDamageAtomicModelInfoPtr__14CBaseModelInfoFv
+- FinishLoadClumpFile__11CFileLoaderFP8RwStreamUi
+- GetModelType__15CClumpModelInfoFv
+- GetNameAndDamage__FPCcPcRb
+- LoadAtomicFile__11CFileLoaderFP8RwStreamUi
+- LoadCarGenerator__11CFileLoaderFP17CFileCarGeneratori
+- LoadCollisionFile__11CFileLoaderFPUcUiUc
+- LoadCollisionModelVer2__11CFileLoaderFPUcUiR9CColModelPCc
+- LoadCollisionModel__11CFileLoaderFPUcR9CColModelPCc
+- LoadLine__11CFileLoaderFPPUcRi
+- LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
+- LoadObjectInstance__11CFileLoaderFPCc
+- SetRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
+constants:
+  LoadObjectInstance__11CFileLoaderFPCc+0x4: 0x00624B20
+  gpRelatedModelInfoIndex: 0x0066C4D4
