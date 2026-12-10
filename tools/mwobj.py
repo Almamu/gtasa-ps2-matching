@@ -283,3 +283,102 @@ def retarget(path: Path, old: str, new: str, section: str, offset: int | None = 
             if (r_info >> 8) == index[old] and (offset is None or r_off == offset):
                 struct.pack_into("<I", obj.data, off + 4, (index[new] << 8) | (r_info & 0xFF))
     obj.save()
+
+
+# Stable keys for a file's numbered symbols (config/units/: `constants`, `shared`, `copies`, `borrows`).
+# Metrowerks numbers a file's anonymous constants (`@12286`) and function-local statics (`speed$22320`,
+# `@GUARD@speed$22320`) through everything the file includes, so a header edit renumbers them. The configs name each
+# by a relocation that refers to it instead: `<referrer>+0x<offset>`, the symbol the relocation at that offset in the
+# referrer (a function or variable with a name of its own, normally a matched one: its bytes, and so its relocations'
+# offsets, are the original's) points to. A referrer can be numbered in turn (a table of anonymous strings that is
+# anonymous itself): `<its key>+0x<offset>`. `<function key>:0x<offset>` is one load (`copies`, `borrows`).
+NUMBERED = re.compile(r"^@\d+$|\$\d+$")
+KEY = re.compile(r"(.+)([+:])0x([0-9A-Fa-f]+)$")
+
+
+def is_numbered(sym: str) -> bool:
+    return bool(NUMBERED.search(sym))
+
+
+def relocation_map(path: Path) -> dict[str, dict[int, str]]:
+    """every function's and variable's relocations: name -> {offset in it: the symbol the relocation names}. Names
+    defined twice (two local statics alike) aren't referrers: which one is meant would be ambiguous."""
+    obj = Object(path)
+    names: dict[int, str] = {}
+    by_section: dict[int, list[tuple[int, int, str]]] = {}
+    seen: dict[str, int] = {}
+    symtab_i = None
+    for i, sh in enumerate(obj.sections):
+        if sh[1] == SHT_SYMTAB:
+            symtab_i = i
+    for n, name, info, shndx, off in obj.symbols():
+        names[n] = name
+        if info & 0xF in (STT_FUNC, STT_OBJECT) and 0 < shndx < obj.shnum and name:
+            value, size = struct.unpack_from("<II", obj.data, off + 4)
+            by_section.setdefault(shndx, []).append((value, size, name))
+            seen[name] = seen.get(name, 0) + 1
+    out: dict[str, dict[int, str]] = {}
+    for sh in obj.sections:
+        if sh[1] != SHT_REL or sh[6] != symtab_i or sh[7] not in by_section:
+            continue
+        owners = by_section[sh[7]]
+        for k in range(sh[5] // 8):
+            r_off, r_info = struct.unpack_from("<II", obj.data, sh[4] + 8 * k)
+            owner = next(((v, nm) for v, sz, nm in owners if v <= r_off < v + max(sz, 1)), None)
+            if owner is None:
+                owner = max(((v, nm) for v, sz, nm in owners if v <= r_off), default=None)
+            target = names.get(r_info >> 8, "")
+            if owner is None or not target or seen[owner[1]] > 1:
+                continue
+            out.setdefault(owner[1], {})[r_off - owner[0]] = target
+    return out
+
+
+def resolve_key(key: str, refs: dict[str, dict[int, str]]) -> str:
+    """the object's name for a constant's key (a plain name is itself); KeyError if the object has no such
+    relocation"""
+    m = KEY.match(key)
+    if not m:
+        return key
+    if m.group(2) != "+":
+        raise KeyError(key)
+    referrer = resolve_key(m.group(1), refs)
+    try:
+        return refs[referrer][int(m.group(3), 16)]
+    except KeyError:
+        raise KeyError(key) from None
+
+
+def resolve_load(key: str, refs: dict[str, dict[int, str]]) -> tuple[str, str, int] | None:
+    """(constant, function, offset) for one load's key `<function key>:0x<offset>`, None for a constant's key"""
+    m = KEY.match(key)
+    if not m or m.group(2) != ":":
+        return None
+    fn = resolve_key(m.group(1), refs)
+    off = int(m.group(3), 16)
+    try:
+        return refs[fn][off], fn, off
+    except KeyError:
+        raise KeyError(key) from None
+
+
+def constant_key(sym: str, refs: dict[str, dict[int, str]], prefer: set[str] = frozenset(),
+                 _seen: frozenset = frozenset()) -> str | None:
+    """the key a config gives a symbol: its name, unless Metrowerks numbered it; then the first relocation to it,
+    from the symbols in `prefer` (the unit's matched functions and placed constants: their code is the original's,
+    so it doesn't change) over the others, and from named ones over numbered ones. None if nothing refers to it."""
+    if not is_numbered(sym):
+        return sym
+    found = sorted((referrer not in prefer, is_numbered(referrer), referrer, off)
+                   for referrer, relocs in refs.items() if referrer != sym and referrer not in _seen
+                   for off, target in relocs.items() if target == sym)
+    for _, numbered, referrer, off in found:
+        base = constant_key(referrer, refs, prefer, _seen | {sym}) if numbered else referrer
+        if base is not None:
+            return f"{base}+0x{off:x}"
+    return None
+
+
+def key_order(key: str) -> str:
+    """sorts keys by referrer, then by offset as a number"""
+    return re.sub(r"0x([0-9A-Fa-f]+)", lambda m: f"0x{int(m.group(1), 16):08x}", key)

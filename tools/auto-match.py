@@ -652,11 +652,11 @@ def main() -> None:
                 resolved.append((name, addr, refs, consts, statics, own))
             found = resolved
             if best is None or len(found) > len(best[1]):
-                best = (flags, found, set(funcs))
+                best = (flags, found, set(funcs), obj)
         if not best:
             continue  # doesn't compile: its unit (if any) is left as it is
         # a file that compiles always gets its unit refreshed, even when nothing matches any more
-        flags, found, defined = best
+        flags, found, defined, obj = best
         accepted, constants, shared, copies, borrows, own_placed = [], {}, {}, {}, {}, {}
         for name, addr, refs, consts, statics, own in found:
             # the file's constants have one address each, but the game can have a second copy of an anonymous one
@@ -769,7 +769,7 @@ def main() -> None:
                 borrows[name] = lent
                 for st in statics:  # (as its copies, the static functions it calls use these too)
                     borrows.setdefault(st, {}).update({c: a for c, a in lent.items() if ":" not in c})
-        unit_matches[src] = (flags, accepted, defined, constants, shared, copies, borrows, own_placed)
+        unit_matches[src] = (flags, accepted, defined, constants, shared, copies, borrows, own_placed, obj)
         if accepted:
             print(f"{src} ({flags}): {len(accepted)} of {len(found)} found functions")
 
@@ -877,12 +877,35 @@ def write_names(names: dict[str, int], game: Game, fresh: bool = False) -> None:
     AUTO.write_text("\n".join(lines) + "\n")
 
 
+def stable_keys(obj: Path, matched: list[str], constants: dict, shared: dict, copies: dict, borrows: dict):
+    """the unit's constants under keys that don't depend on Metrowerks' numbering (mwobj.constant_key: a relocation
+    from the unit's matched code or placed constants to each); one load's `constant:function:off` becomes
+    `<function>:0x<off>`"""
+    refs = mwobj.relocation_map(obj)
+    prefer = {*matched, *constants, *copies, *borrows}
+
+    def key(sym: str) -> str:
+        k = mwobj.constant_key(sym, refs, prefer)
+        if k is None:
+            raise SystemExit(f"{obj}: nothing refers to {sym}, which a match places")
+        return k
+
+    def load(k: str) -> str:
+        if ":" not in k:
+            return key(k)
+        _, fn, off = k.split(":")
+        return f"{key(fn)}:0x{int(off, 16):x}"
+    return ({key(s): a for s, a in constants.items()}, {key(s): a for s, a in shared.items()},
+            {key(f): {load(k): a for k, a in m.items()} for f, m in copies.items()},
+            {key(f): {load(k): a for k, a in m.items()} for f, m in borrows.items()})
+
+
 def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
     import yaml
     cfg = yaml.safe_load(build.UNITS.read_text()) or {}
     units = cfg.get(target) or []
     cfg[target] = units
-    for src, (flags, funcs, defined, constants, shared, copies, borrows, own) in unit_matches.items():
+    for src, (flags, funcs, defined, constants, shared, copies, borrows, own, obj) in unit_matches.items():
         unit = next((u for u in units if u["src"] == src), None)
         if unit is None:
             if not funcs:
@@ -898,24 +921,25 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
         kept = [s for s in unit.get("matched") or [] if s not in defined and
                 s in game.known and not TEXT[0] <= game.known[s] < TEXT[1]]  # (variables have a data address)
         unit["matched"] = sorted(set(kept) | set(funcs))
+        constants, shared, copies, borrows = stable_keys(obj, unit["matched"], constants, shared, copies, borrows)
         # the anonymous constants and static variables they use, by address: their names are the object's own
         if constants:
-            unit["constants"] = {sym: constants[sym] for sym in sorted(constants)}
+            unit["constants"] = {sym: constants[sym] for sym in sorted(constants, key=mwobj.key_order)}
         else:
             unit.pop("constants", None)
         # those another file places (merged literals): this file's references go to that file's
         if shared:
-            unit["shared"] = {sym: shared[sym] for sym in sorted(shared)}
+            unit["shared"] = {sym: shared[sym] for sym in sorted(shared, key=mwobj.key_order)}
         else:
             unit.pop("shared", None)
         # second copies of a constant, by the function using them
         if copies:
-            unit["copies"] = {f: dict(sorted(copies[f].items())) for f in sorted(copies)}
+            unit["copies"] = {f: {k: copies[f][k] for k in sorted(copies[f], key=mwobj.key_order)} for f in sorted(copies)}
         else:
             unit.pop("copies", None)
         # and those another file places (merged literals), by the function using them
         if borrows:
-            unit["borrows"] = {f: dict(sorted(borrows[f].items())) for f in sorted(borrows)}
+            unit["borrows"] = {f: {k: borrows[f][k] for k in sorted(borrows[f], key=mwobj.key_order)} for f in sorted(borrows)}
         else:
             unit.pop("borrows", None)
         # an overlay's own copies of inline functions main has too, by address (tools/build.py's own_name)

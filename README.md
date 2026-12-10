@@ -97,9 +97,18 @@ Metrowerks' C++ extensions (the PC headers' anonymous structs) get `-pragma "cpp
 some code (`CBox::Recalc` only matches without it), so it's only used where needed.
 
 The file's anonymous constants (floats, string literals: Metrowerks' `@NNNN`) and static variables that matched
-functions use are placed by address too, in the unit's `constants` (their names are the object's own, so the
-address is recorded): only when their bytes are the original's and they fill the asm file they replace exactly
-(up to the next file's alignment). The unit's object also gets the asm's name for each (`D_XXXXXXXX`), which
+functions use are placed by address too, in the unit's `constants`: only when their bytes are the original's and
+they fill the asm file they replace exactly (up to the next file's alignment). Metrowerks numbers a file's anonymous
+constants and function-local statics (`@12286`, `speed$22320`, `@GUARD@speed$22320`) through everything the file
+includes, so any header edit renumbers them: the config names each by a relocation that refers to it instead,
+`<referrer>+0x<offset>` (`Update__6CClockFv+0x34: 0x00663764`, the symbol the relocation at offset 0x34 of
+`CClock::Update` names). The referrer is one of the unit's matched functions or placed constants where there is one
+(their bytes, so their relocations' offsets, are the original's), else another symbol with a name of its own, or a
+numbered one's key in turn (`<key>+0x<offset>`, for a table of anonymous strings that is anonymous itself).
+`mwobj.constant_key` chooses the key and `tools/build.py` resolves it in the freshly compiled object
+(`mwobj.relocation_map`) before anything else edits it; named symbols (`gbTryDoubleSidedCollision`,
+`@STRING@...`) keep their names. So a header edit doesn't break the build: only a unit whose matched code it really
+changes needs auto-match again. The unit's object also gets the asm's name for each (`D_XXXXXXXX`), which
 code still in asm refers to. Inline copies and template instances (Metrowerks' binding 13: one per file that uses
 them) are matched too, by the first file found with them: the game has one copy of each, and the build makes that
 unit's the global definition over the others' weak ones. Template instances' names have their arguments in them
@@ -113,8 +122,8 @@ constants are its own symbols, so an address the Metrowerks linker shares betwee
 placed by the first; the others list it under `shared:` and `tools/build.py` points their relocations at that
 file's name for it (`mwobj.externalize`). The game also has second copies of a file's float for some of its functions
 (`copies:`, a copy of the constant placed there, which `mwobj.retarget` points that function at), or a function
-using another file's copy where the file has its own (`borrows:`); a key `constant:function:offset` is one
-load's copy, where a function loads the same literal from two addresses. Every `%hi`/`%lo` has to agree with the address it names (a member at another offset in the
+using another file's copy where the file has its own (`borrows:`); a key `function:0x<offset>` is one
+load's copy (the load at that offset of the function), where a function loads the same literal from two addresses. Every `%hi`/`%lo` has to agree with the address it names (a member at another offset in the
 PS2's class shows there), and a match has to fill its asm file. Functions under 4 instructions are only matched
 where their name is known already (code calls them): short code is in too many places to find. A vtable whose
 address is known names every function in its slots (the game's entry is the function's address), so virtual
@@ -161,8 +170,8 @@ instructions off is usually a PS2 difference in the source (a field's signedness
 size). One to know: Metrowerks puts a class's vtable pointer where its first virtual function is declared, after
 the data members declared before it (MSVC always puts it first), so the game's offset for it says where the
 members were (`CEvent`'s came after its functions). Source changes for the PS2 go straight into `src/`.
-After changing a header, run `tools/auto-match.py` again before building: Metrowerks numbers a file's anonymous
-constants through everything it includes.
+A header edit doesn't renumber anything the configs depend on (the constants' keys above); the build says which
+units' matched code it changed (rerun `tools/auto-match.py` on those).
 
 The headers the PC sources need that the PS2 SDK doesn't provide, or provides only for gcc, are in `include/`:
 RenderWare 3.6's public API (`rwcore.h`, `rwplcore.h`, `rpworld.h`, the animation and skin plugins, written from

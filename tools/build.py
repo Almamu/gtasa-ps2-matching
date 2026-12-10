@@ -304,6 +304,37 @@ def unit_constants(unit: dict) -> dict[str, int]:
     return {**(unit.get("constants") or {}), **copies, **own}
 
 
+def resolve_unit(unit: dict, refs: dict[str, dict[int, str]]) -> dict:
+    """the unit with its constants' keys (mwobj.constant_key: a relocation that refers to each, which doesn't depend
+    on Metrowerks' numbering) turned into the compiled object's names for them; one load's key `function:0xOFF` becomes
+    `constant:function:off`"""
+    def fail(key: str):
+        raise SystemExit(f"{unit['src']}: no relocation {key} in the compiled object (the code naming that constant "
+                         f"changed): run tools/auto-match.py {unit['src']} again")
+
+    def name(key: str) -> str:
+        try:
+            return mwobj.resolve_key(key, refs)
+        except KeyError:
+            fail(key)
+
+    def load(key: str) -> str:
+        try:
+            found = mwobj.resolve_load(key, refs)
+        except KeyError:
+            fail(key)
+        return name(key) if found is None else f"{found[0]}:{found[1]}:{found[2]:x}"
+
+    out = dict(unit)
+    for field in ("constants", "shared"):
+        if unit.get(field):
+            out[field] = {name(k): a for k, a in unit[field].items()}
+    for field in ("copies", "borrows"):
+        if unit.get(field):
+            out[field] = {name(f): {load(k): a for k, a in m.items()} for f, m in unit[field].items()}
+    return out
+
+
 def lowest_bit_alignment(addr: int) -> int:
     return min(16, addr & -addr) if addr else 16
 
@@ -358,9 +389,7 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
         section_sizes = mwobj.section_sizes(obj)
         starts = sorted(objects)
         if missing := [s for s in constants if s not in sections]:
-            # Metrowerks numbers a file's anonymous constants (@NNNN) through everything it includes: a header that
-            # changed renumbers them
-            raise SystemExit(f"{unit['src']}: doesn't define {', '.join(missing[:3])}: the headers changed since "
+            raise SystemExit(f"{unit['src']}: doesn't define {', '.join(missing[:3])}: the source changed since "
                              f"tools/auto-match.py matched it; run it again")
         placed = {**placed, **{s: sections[s] for s in constants}}
         kinds = set()
@@ -406,10 +435,13 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
     return script
 
 
-def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str, str]:
+def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dict, dict[str, str]]:
     """Split the compiled object into a section per symbol. In the matching build, give each matched symbol the
-    alignment of its original address and weaken the rest, which the asm still defines."""
+    alignment of its original address and weaken the rest, which the asm still defines. Returns the unit with its
+    constants under the object's names (resolve_unit), and symbol -> section."""
     mwobj.rename_symbols(obj)  # template instances' names (mwobj.linker_name)
+    # the config names numbered constants by a relocation to each: resolved before anything here redirects relocations
+    unit = resolve_unit(unit, mwobj.relocation_map(obj))
     sections = mwobj.split_sections(obj)
     mwobj.weaken_inline_copies(obj)
     # an overlay's own copies of inline functions the main executable has too (CLink::Insert: tools/auto-match.py's
@@ -486,7 +518,7 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
         mwobj.externalize(obj, {s: by_addr.get(a, f"D_{a:08X}") for s, a in shared.items()})
     if nonmatching:
         mwobj.raise_data_alignment(obj)
-        return sections
+        return unit, sections
     matched = set(unit.get("matched") or [])
     alignment = {sections[s]: lowest_bit_alignment(addrs[s]) for s in matched if s in sections and s in addrs}
     alignment |= {sections[s]: lowest_bit_alignment(a) for s, a in constants.items() if s in sections}
@@ -495,7 +527,7 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     # an inline copy or template instance this unit places: every other unit using it has a weak copy, in a section
     # that isn't placed (discarded), so this one has to be the definition the linker takes
     mwobj.strengthen(obj, matched | set(constants))  # inline functions' strings (@STRING@...) too
-    return sections
+    return unit, sections
 
 
 def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = False) -> bool:
@@ -531,7 +563,8 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
         obj = (ROOT / "build" / ("nonmatching" if nonmatching else "") / ("" if name == "main" else name) /
                (unit["src"] + ".o")).resolve()
         compile_unit(unit, obj, nonmatching)
-        return unit, obj, prepare_unit(unit, obj, t, nonmatching)
+        resolved, sections = prepare_unit(unit, obj, t, nonmatching)
+        return resolved, obj, sections
 
     # each compile is its own process (the compiler under wibo): all of them at once, in the units' order
     todo = [u for u in units(name) if nonmatching or u.get("matched")]
