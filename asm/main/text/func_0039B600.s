@@ -36,7 +36,7 @@ glabel func_0039B600
     /* 29B7D8 0039B658 03000424 */  addiu      $a0, $zero, 0x3
     /* 29B7DC 0039B65C 106D0E0C */  jal        func_0039B440
     /* 29B7E0 0039B660 2D280000 */   daddu     $a1, $zero, $zero
-    /* 29B7E4 0039B664 F46C0E0C */  jal        func_0039B3D0
+    /* 29B7E4 0039B664 F46C0E0C */  jal        GetSoundLoadingStatus__16CAEMP3BankLoaderFUsUss
     /* 29B7E8 0039B668 00000000 */   nop
     /* 29B7EC 0039B66C 09000424 */  addiu      $a0, $zero, 0x9
     /* 29B7F0 0039B670 106D0E0C */  jal        func_0039B440

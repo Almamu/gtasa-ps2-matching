@@ -19,9 +19,9 @@ glabel func_008A2340
   .L008A2358:
     /* 149D8 008A2358 8A00023C */  lui        $v0, %hi(func_008A1A60)
     /* 149DC 008A235C 601A4224 */  addiu      $v0, $v0, %lo(func_008A1A60)
-    /* 149E0 008A2360 8A00033C */  lui        $v1, %hi(func_008A1A80)
+    /* 149E0 008A2360 8A00033C */  lui        $v1, %hi(BufferFillInputBuffer__FP22jpeg_decompress_struct)
     /* 149E4 008A2364 1800A2AF */  sw         $v0, 0x18($sp)
-    /* 149E8 008A2368 801A6324 */  addiu      $v1, $v1, %lo(func_008A1A80)
+    /* 149E8 008A2368 801A6324 */  addiu      $v1, $v1, %lo(BufferFillInputBuffer__FP22jpeg_decompress_struct)
     /* 149EC 008A236C 8A00023C */  lui        $v0, %hi(func_008A1AF0)
     /* 149F0 008A2370 1C00A3AF */  sw         $v1, 0x1C($sp)
     /* 149F4 008A2374 F01A4224 */  addiu      $v0, $v0, %lo(func_008A1AF0)

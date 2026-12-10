@@ -39,6 +39,7 @@ import mwobj  # noqa: E402
 _spec = importlib.util.spec_from_file_location("build", ROOT / "tools/build.py")
 build = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build)
+own_name = build.own_name
 
 OBJDUMP = build.PREFIX + "objdump"
 AUTO = ROOT / "config/symbol_addrs.auto.txt"
@@ -52,7 +53,8 @@ FLAG_SETS = ["-O4,p", "-O4"]
 # (CBox::Recalc only matches without them): tried only for files that don't compile without
 EXTENSIONS = " -pragma 'cpp_extensions on'"
 MIN_WORDS = 4
-LOCALITY = 0x400  # how far before or after a file's other functions one of its functions can be
+LOCALITY = 0x400
+SECTION_END_ALIGN = 0x80  # an overlay's text, initialised data and .bss each end at a multiple of 0x80  # how far before or after a file's other functions one of its functions can be
 SYMBOL = re.compile(r"^[0-9a-f]+ <(\S+)>:$")
 INSN = re.compile(r"^\s*([0-9a-f]+):\s+([0-9a-f]{8})\s")
 RELOC = re.compile(r"^\s*([0-9a-f]+): (R_MIPS_\w+)\s+(\S+)")
@@ -159,8 +161,30 @@ class Game:
         self.data_objects = {a: sec for a, (_, sec) in objects.items() if sec != ".text"}
         starts = sorted(objects)
         self.next_start = {a: b for a, b in zip(starts, starts[1:])}
+        # an overlay's sections end padded to 0x80 (its code, its initialised data, its .bss: tools/build.py aligns
+        # them so): the last file of each ends there, which no file starts
+        self.ends = set()
+        if TARGET != "main":
+            data_end = img.vram + len(img.data)
+            self.ends = {TEXT[1], data_end, data_end + img.bss_size}
+            # its static initialisers' code, after its read-only data (the first one the table names), starts at a
+            # multiple of 0x80 too: the read-only data ends padded to it
+            if img.ctors and img.ctors[0] != img.ctors[1]:
+                self.ends.add(self.data_word(img.ctors[0]))
 
-    def constant_fits(self, addr: int, section: str, body: bytes, size: int, relocs=(), resolve=None) -> bool:
+    def next_of(self, addr: int) -> int | None:
+        """where the asm file at addr ends: the next one's start, or its section's end"""
+        nxt = self.next_start.get(addr)
+        end = min((e for e in self.ends if e > addr), default=None)
+        if nxt is None or (end is not None and end < nxt):
+            return end
+        return nxt
+
+    def alignment(self, nxt: int) -> int:
+        return SECTION_END_ALIGN if nxt in self.ends else build.lowest_bit_alignment(nxt)
+
+    def constant_fits(self, addr: int, section: str, body: bytes, size: int, relocs=(), resolve=None,
+                      place=None) -> bool:
         """a unit's constant or static variable can take the place of the asm file at addr: it starts one, has
         the original's bytes, and ends where it does (up to the next file's alignment, zeros in between)"""
         if SLOT and not SLOT[0] <= addr < SLOT[1]:
@@ -171,7 +195,7 @@ class Game:
         if own is None or kind.get(own.lstrip("."), own.lstrip(".")) != \
                 kind.get(section.lstrip(".").split(".")[0], section.lstrip(".").split(".")[0]):
             return False
-        nxt = self.next_start.get(addr)
+        nxt = self.next_of(addr)
         if nxt is None:
             return False
         end = addr + size
@@ -181,10 +205,10 @@ class Game:
             if self.data_objects.get(nxt) != own or \
                     (nxt in self.by_addr and not AUTO_NAME.match(self.by_addr[nxt])):
                 return False
-            nxt = self.next_start.get(nxt)
+            nxt = self.next_of(nxt)
         if nxt is None:
             return False
-        align = build.lowest_bit_alignment(nxt)
+        align = self.alignment(nxt)
         if (end + align - 1) & ~(align - 1) != nxt:
             return False  # anything else moves what follows
         if own in (".sbss", ".bss"):
@@ -195,10 +219,18 @@ class Game:
             # a jump table's entries (or a pointer): the address of what each relocation names, plus its addend
             body = bytearray(body)
             for r_off, r_type, sym in relocs:
-                target = resolve(sym) if resolve else None
-                if r_type != 2 or target is None or r_off + 4 > size:  # R_MIPS_32
+                if r_type != 2 or r_off + 4 > size:  # R_MIPS_32
                     return False
                 addend, = struct.unpack_from("<I", body, r_off)
+                target = resolve(sym) if resolve else None
+                if target is None and place is not None:
+                    # a constant of the file's this one points to (a table's anonymous strings): where the
+                    # original's pointer says, once it fits there in turn
+                    target = (int.from_bytes(orig[r_off:r_off + 4], "little") - addend) & 0xFFFFFFFF
+                    if not place(sym, target):
+                        return False
+                if target is None:
+                    return False
                 struct.pack_into("<I", body, r_off, (target + addend) & 0xFFFFFFFF)
             body = bytes(body)
         if orig != body:
@@ -341,10 +373,25 @@ class Game:
         for key, value in list(consts.items()):
             sym = key.split(":")[0]
             if sym in data_syms:
-                _, section, body, size = data_syms[sym]
                 known = {name: addr, **out, **consts}
                 resolve = lambda s: known.get(s, self.known.get(s))
-                if not self.constant_fits(value, section, body, size, (data_relocs or {}).get(sym, ()), resolve):
+                placing = set()
+
+                def place(s: str, a: int) -> bool:
+                    # (a local constant a placed one points to: placed with it, at the original's pointer)
+                    if consts.get(s, a) != a or s not in data_syms or binding.get(s, "l") != "l" and \
+                            not s.startswith("@"):
+                        return False
+                    if s in placing or s in consts:
+                        return True
+                    placing.add(s)
+                    _, sec, b, sz = data_syms[s]
+                    if not self.constant_fits(a, sec, b, sz, (data_relocs or {}).get(s, ()), resolve, place):
+                        return False
+                    consts[s] = known[s] = a
+                    return True
+                _, section, body, size = data_syms[sym]
+                if not self.constant_fits(value, section, body, size, (data_relocs or {}).get(sym, ()), resolve, place):
                     self.why = f'{sym}: constant does not fit 0x{value:08X}'
                     return None
                 continue
@@ -370,14 +417,14 @@ class Game:
 
     def fits(self, addr: int, words) -> bool:
         """code ends where the asm file at addr does (up to the next one's alignment, nops in between)"""
-        nxt = self.next_start.get(addr)
+        nxt = self.next_of(addr)
         end = addr + 4 * len(words)
         if nxt is None or end > nxt:
             return False
-        # the last function's: the next file's alignment has to take it there (an overlay's text ends padded to 0x40,
-        # which its last function's asm file has and the data after it doesn't make up). (Between functions, the
-        # object's function has its padding at the end)
-        align = build.lowest_bit_alignment(nxt)
+        # the last function's: the next file's alignment has to take it there (an overlay's text ends padded to 0x80,
+        # which tools/build.py's link aligns it to). (Between functions, the object's function has its padding at
+        # the end)
+        align = self.alignment(nxt)
         if nxt not in self.starts and (end + align - 1) & ~(align - 1) != nxt:
             return False
         return all(self.word(a) == 0 for a in range(end, nxt, 4) if TEXT[0] <= a < TEXT[1])
@@ -425,6 +472,7 @@ def main() -> None:
     by_addr: dict[int, str] = {a: n for n, a in game.known.items()}
     unit_matches: dict[str, tuple[str, list[str]]] = {}
     skipped = collections.Counter()
+    main_aliases = read_aliases(build.TARGETS["main"]["aliases"]) if SLOT else {}
     aliases: dict[str, int] = {} if args.fresh else read_aliases()  # derived anew too: a fold found with masked
     # relocations can be wrong (two classes' destructors differ only in their vtables)
 
@@ -461,10 +509,12 @@ def main() -> None:
     # constants' addresses: the Metrowerks linker merges files' literal pools (one 1.0f for all), but a file's
     # constants are its own symbols, so an address is placed by one file
     const_owner: dict[int, str] = {}
+    own_owner: dict[str, tuple[int, str]] = {}  # an overlay's own copies of main's inline functions: (address, unit)
     for unit in build.units(TARGET):
         if unit["src"] not in sources and (ROOT / unit["src"]).exists() and \
                 (not main_target or not is_overlay(unit["src"])):
             claimed.update({sym: unit["src"] for sym in unit.get("matched") or []})
+            own_owner.update({sym: (a, unit["src"]) for sym, a in (unit.get("own") or {}).items()})
             const_owner.update({a: unit["src"] for a in build.unit_constants(unit).values()})
     precompile(sources)
     for src in sources:
@@ -515,6 +565,32 @@ def main() -> None:
             own = [a for n, a, _, _ in found if n in binding and
                    (by_addr.get(a, n) == n or AUTO_NAME.match(by_addr[a]))] + \
                   [game.known[n] for n in previous.get(src, ()) if n in game.known and n in binding]
+
+            def agrees(name, words, relocs, h, named=True) -> bool:
+                """what the code at h references is where the names known already are (the functions it calls):
+                identical code but for its calls (a class's Load and Save) is told apart by them"""
+                if named and by_addr.get(h, name) != name and not AUTO_NAME.match(by_addr[h]):
+                    return False
+                result = game.references(h, words, relocs, binding, data_syms, funcs, None, data_relocs, name)
+                if result is None:
+                    return False
+                return all(names.get(n, game.known.get(n, a)) == a for n, a in result[0].items())
+
+            # of several places, the one whose calls agree with the names known
+            told = []
+            for item in ambiguous:
+                name, words, relocs, hits = item
+                if not any(k == "R_MIPS_26" for _, k, _ in relocs):
+                    continue
+                agree = [h for h in hits if agrees(name, words, relocs, h)]
+                if len(agree) == 1:
+                    found.append((name, agree[0], words, relocs))
+                    told.append(item)
+                    # (an alias from the code with its calls masked, where the calls don't agree, was wrong)
+                    if aliases.get(name, agree[0]) != agree[0] and \
+                            not agrees(name, words, relocs, aliases[name], named=False):
+                        del aliases[name]
+            ambiguous = [item for item in ambiguous if item not in told]
             if own and ambiguous:
                 lo, hi = min(own) - LOCALITY, max(own) + LOCALITY
                 twins = collections.defaultdict(list)
@@ -531,6 +607,36 @@ def main() -> None:
                 for (_, near), group in twins.items():
                     if len(group) == len(near):
                         found += [(name, h, words, relocs) for (name, words, relocs), h in zip(group, near)]
+            def own_copies(refs, consts):
+                """an overlay's own copies of inline functions main has too (CLink::Insert, a template's): the
+                overlay's link has one of its own, at an address of its own, which its code calls. {name: address}
+                once each one's code is the original's there (and what it references agrees), else None"""
+                own = {}
+                todo = list(refs.items())
+                while todo:
+                    n, a = todo.pop()
+                    if not SLOT or not SLOT[0] <= a < SLOT[1] or n not in funcs or binding.get(n, "w") != "w" or \
+                            n not in game.known or SLOT[0] <= game.known[n] < SLOT[1] or n in own:
+                        continue
+                    body = trim(funcs[n][0])
+                    if a not in game.starts or not game.matches(a, body) or not game.fits(a, body):
+                        game.why = f"{n}: the overlay's copy is not the code at 0x{a:08X}"
+                        return None
+                    inner = game.references(a, body, funcs[n][1], binding, data_syms, funcs, None, data_relocs, n)
+                    if inner is None:
+                        game.why = f'{n}: ' + game.why
+                        return None
+                    for table, extra in ((refs, inner[0]), (consts, inner[1])):
+                        if any(table.get(k, v) != v for k, v in extra.items()):
+                            game.why = f"{n}: what the overlay's copy references clashes"
+                            return None
+                        table.update(extra)
+                    own[n] = a
+                    todo += inner[0].items()
+                for n in own:
+                    del refs[n]
+                return own
+
             resolved = []
             for name, addr, words, relocs in found:
                 result = game.references(addr, words, relocs, binding, data_syms, funcs, None, data_relocs, name)
@@ -538,7 +644,12 @@ def main() -> None:
                     skip("uses a constant or static function that doesn't fit", src, name, game.why)
                     continue
                 refs, consts = result
-                resolved.append((name, addr, refs, consts, set(game.reached)))
+                statics = set(game.reached)
+                own = own_copies(refs, consts)
+                if own is None:
+                    skip("uses a constant or static function that doesn't fit", src, name, game.why)
+                    continue
+                resolved.append((name, addr, refs, consts, statics, own))
             found = resolved
             if best is None or len(found) > len(best[1]):
                 best = (flags, found, set(funcs))
@@ -546,8 +657,8 @@ def main() -> None:
             continue  # doesn't compile: its unit (if any) is left as it is
         # a file that compiles always gets its unit refreshed, even when nothing matches any more
         flags, found, defined = best
-        accepted, constants, shared, copies, borrows = [], {}, {}, {}, {}
-        for name, addr, refs, consts, statics in found:
+        accepted, constants, shared, copies, borrows, own_placed = [], {}, {}, {}, {}, {}
+        for name, addr, refs, consts, statics, own in found:
             # the file's constants have one address each, but the game can have a second copy of an anonymous one
             # (a float the compiler pools into one) for a function: tools/build.py gives that function a copy of
             # its own (`copies`). Not a constant another file places, nor two constants at one address
@@ -583,6 +694,9 @@ def main() -> None:
                 skip("an inline copy another file places", src, name)
                 continue
             proposed = {name: addr, **refs}
+            # (a folded function's other name main's link assigns, config/symbol_aliases.auto.txt, is main's: an
+            # overlay's reference to it resolves against main's symbols)
+            proposed = {n: a for n, a in proposed.items() if not SLOT or main_aliases.get(n) != a or n == name}
             if not all(VALID_NAME.match(n) for n in proposed):
                 skip("a name splat can't take (template arguments)", src, name)
                 continue
@@ -622,9 +736,19 @@ def main() -> None:
                      if not folded(n, a) and (names.get(n, a) != a or game.known.get(n, a) != a or
                                               aliases.get(n, a) != a or
                                               (by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a])))]
+            # an overlay's own copy of an inline function main has: one address, which no other name has
+            clash += [f"{n}=0x{a:08X} (the overlay's copy) vs " +
+                      (f"0x{own_owner[n][0]:08X}" if own_owner.get(n, (a,))[0] != a else f"{by_addr.get(a)}")
+                      for n, a in own.items()
+                      if own_owner.get(n, (a,))[0] != a or
+                      (by_addr.get(a, own_name(n)) != own_name(n) and not AUTO_NAME.match(by_addr[a]))]
             if clash:
                 skip("name or address taken differently", src, name, "; ".join(clash[:3]))
                 continue
+            for n, a in own.items():
+                if own_owner.setdefault(n, (a, src))[1] == src:
+                    own_placed[n] = a
+                by_addr[a] = own_name(n)
             for n, a in proposed.items():
                 if folded(n, a):
                     aliases[n] = a
@@ -645,7 +769,7 @@ def main() -> None:
                 borrows[name] = lent
                 for st in statics:  # (as its copies, the static functions it calls use these too)
                     borrows.setdefault(st, {}).update({c: a for c, a in lent.items() if ":" not in c})
-        unit_matches[src] = (flags, accepted, defined, constants, shared, copies, borrows)
+        unit_matches[src] = (flags, accepted, defined, constants, shared, copies, borrows, own_placed)
         if accepted:
             print(f"{src} ({flags}): {len(accepted)} of {len(found)} found functions")
 
@@ -661,10 +785,11 @@ def main() -> None:
 ALIASES = ROOT / "config/symbol_aliases.auto.txt"
 
 
-def read_aliases() -> dict[str, int]:
+def read_aliases(path: Path | None = None) -> dict[str, int]:
+    path = path or ALIASES
     out = {}
-    if ALIASES.exists():
-        for l in ALIASES.read_text().splitlines():
+    if path.exists():
+        for l in path.read_text().splitlines():
             if m := re.match(r"(\S+) = (0x[0-9A-Fa-f]+);", l):
                 out[m.group(1)] = int(m.group(2), 16)
     return out
@@ -757,7 +882,7 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
     cfg = yaml.safe_load(build.UNITS.read_text()) or {}
     units = cfg.get(target) or []
     cfg[target] = units
-    for src, (flags, funcs, defined, constants, shared, copies, borrows) in unit_matches.items():
+    for src, (flags, funcs, defined, constants, shared, copies, borrows, own) in unit_matches.items():
         unit = next((u for u in units if u["src"] == src), None)
         if unit is None:
             if not funcs:
@@ -793,6 +918,11 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
             unit["borrows"] = {f: dict(sorted(borrows[f].items())) for f in sorted(borrows)}
         else:
             unit.pop("borrows", None)
+        # an overlay's own copies of inline functions main has too, by address (tools/build.py's own_name)
+        if own:
+            unit["own"] = {sym: own[sym] for sym in sorted(own)}
+        else:
+            unit.pop("own", None)
     units[:] = [u for u in units if u.get("matched") and (ROOT / u["src"]).exists() and
                 (target != "main" or not is_overlay(u["src"]))]
     header = build.UNITS.read_text().split("\nmain:")[0]

@@ -15,7 +15,7 @@ glabel func_0038C5F0
     /* 28C778 0038C5F8 2D808000 */  daddu      $s0, $a0, $zero
     /* 28C77C 0038C5FC 0000BFFF */  sd         $ra, 0x0($sp)
     /* 28C780 0038C600 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 28C784 0038C604 822D0E0C */  jal        func_0038B608
+    /* 28C784 0038C604 822D0E0C */  jal        RpWorldAddLight
     /* 28C788 0038C608 2D280002 */   daddu     $a1, $s0, $zero
     /* 28C78C 0038C60C 2D100002 */  daddu      $v0, $s0, $zero
     /* 28C790 0038C610 0000BFDF */  ld         $ra, 0x0($sp)

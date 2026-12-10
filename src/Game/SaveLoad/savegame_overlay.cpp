@@ -12,6 +12,7 @@
 #include "../Core/Stats.h"
 #include "../Core/zones.h"
 #include "../FrontEnd/Radar.h"
+#include "../Renderer/mblur.h"
 #include "../Buildings/IplStore.h"
 #include "../Control/entryexits.h"
 #include "../Control/pickups.h"
@@ -85,6 +86,12 @@
 // declared in the file, as Android's savegame_overlay.cpp:195 declares it (no Android header declares it). An extern in
 // Camera.h would number it ahead of Camera.cpp's gHandShaker, and Process_DW_BirdyCam (51b850) differs (cmk)
 extern int8 gbCineyCamMessageDisplayed;
+
+// the PS2 copies the map legend's five bytes as a block (a byte loop)
+struct CSavedLegend
+{
+    bool8 Groups[5];
+};
 
 void CSimpleVariablesSaveStructure::Construct()
 {
@@ -166,9 +173,26 @@ void CSimpleVariablesSaveStructure::Construct()
     m_frenchGame = CLocalisation::frenchGame;
     m_nastyGame = CLocalisation::nastyGame;
 
-    // (the PC's GetLocalTime(&m_SaveTime) is gone: the PS2 has no Win32 clock)
-
+    // the PS2 saves the menu's settings here (no save time)
+    m_bBlurOn = CMBlur::BlurOn;
+    m_PrefsMusicVolume = FrontEndMenuManager.m_PrefsMusicVolume;
+    m_PrefsSfxVolume = FrontEndMenuManager.m_PrefsSfxVolume;
+    m_PrefsUseVibration = FrontEndMenuManager.m_PrefsUseVibration;
+    m_PrefsRadioStation = FrontEndMenuManager.m_PrefsRadioStation;
+    m_PrefsBrightness = FrontEndMenuManager.m_field3c;
+    m_PrefsShowSubtitles = FrontEndMenuManager.m_PrefsShowSubtitles;
+    m_PrefsLanguage = FrontEndMenuManager.m_PrefsLanguage;
+    m_PrefsUseWideScreen = FrontEndMenuManager.m_PrefsUseWideScreen;
+    m_fieldps2_fc = FrontEndMenuManager.m_fieldps2_fc;
+    m_fieldps2_100 = FrontEndMenuManager.m_fieldps2_100;
+    m_PrefsDisplayHud = FrontEndMenuManager.m_PrefsDisplayHud;
+    m_PrefsRadarMode = FrontEndMenuManager.m_field24;
+    m_PrefsUseBass = FrontEndMenuManager.m_PrefsUseBass;
+    m_PrefsAutoRetune = FrontEndMenuManager.m_PrefsAutoRetune;
+    m_PrefsAudioOutputMode = FrontEndMenuManager.m_PrefsAudioOutputMode;
+    *(CSavedLegend *)m_MapLegend = *(CSavedLegend *)FrontEndMenuManager.m_field45;
     m_waypoint_blip = FrontEndMenuManager.m_field2c;
+
     m_bHasDisplayedPlayerQuitEnterCarHelpText = CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText;
     m_bTaxiNitroCheat = CCheat::IsCheatActive(CCheat::TAXINITRO_CHEAT);
     m_bPimpCheat = CCheat::IsCheatActive(CCheat::PIMP_CHEAT);
@@ -233,6 +257,23 @@ void CSimpleVariablesSaveStructure::Extract(uint32 &versionNum)
     CLocalisation::frenchGame = m_frenchGame;
     CLocalisation::nastyGame = m_nastyGame;
 
+    CMBlur::BlurOn = m_bBlurOn;
+    FrontEndMenuManager.m_PrefsMusicVolume = m_PrefsMusicVolume;
+    FrontEndMenuManager.m_PrefsSfxVolume = m_PrefsSfxVolume;
+    FrontEndMenuManager.m_PrefsUseVibration = m_PrefsUseVibration;
+    FrontEndMenuManager.m_PrefsRadioStation = m_PrefsRadioStation;
+    FrontEndMenuManager.m_field3c = m_PrefsBrightness;
+    FrontEndMenuManager.m_PrefsShowSubtitles = m_PrefsShowSubtitles;
+    FrontEndMenuManager.m_PrefsLanguage = m_PrefsLanguage;
+    FrontEndMenuManager.m_PrefsUseWideScreen = m_PrefsUseWideScreen;
+    FrontEndMenuManager.m_fieldps2_fc = m_fieldps2_fc;
+    FrontEndMenuManager.m_fieldps2_100 = m_fieldps2_100;
+    FrontEndMenuManager.m_PrefsDisplayHud = m_PrefsDisplayHud;
+    FrontEndMenuManager.m_field24 = m_PrefsRadarMode;
+    FrontEndMenuManager.m_PrefsUseBass = m_PrefsUseBass;
+    FrontEndMenuManager.m_PrefsAutoRetune = m_PrefsAutoRetune;
+    FrontEndMenuManager.m_PrefsAudioOutputMode = m_PrefsAudioOutputMode;
+    *(CSavedLegend *)FrontEndMenuManager.m_field45 = *(CSavedLegend *)m_MapLegend;
     FrontEndMenuManager.m_field2c = m_waypoint_blip;
 
     CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText = m_bHasDisplayedPlayerQuitEnterCarHelpText;

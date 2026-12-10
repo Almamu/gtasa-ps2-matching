@@ -128,9 +128,9 @@ glabel func_001F8AD0
     /* F8E10 001F8C90 6F00043C */  lui        $a0, %hi(ScriptsForBrains__11CTheScripts)
     /* F8E14 001F8C94 D83F130C */  jal        Init__17CScriptsForBrainsFv
     /* F8E18 001F8C98 90508424 */   addiu     $a0, $a0, %lo(ScriptsForBrains__11CTheScripts)
-    /* F8E1C 001F8C9C 6F00043C */  lui        $a0, %hi(D_006F5610)
+    /* F8E1C 001F8C9C 6F00043C */  lui        $a0, %hi(ScriptResourceManager__11CTheScripts)
     /* F8E20 001F8CA0 D002140C */  jal        Initialise__22CScriptResourceManagerFv
-    /* F8E24 001F8CA4 10568424 */   addiu     $a0, $a0, %lo(D_006F5610)
+    /* F8E24 001F8CA4 10568424 */   addiu     $a0, $a0, %lo(ScriptResourceManager__11CTheScripts)
     /* F8E28 001F8CA8 6F00053C */  lui        $a1, %hi(EntitiesWaitingForScriptBrain__11CTheScripts)
     /* F8E2C 001F8CAC 2D200000 */  daddu      $a0, $zero, $zero
     /* F8E30 001F8CB0 F063A524 */  addiu      $a1, $a1, %lo(EntitiesWaitingForScriptBrain__11CTheScripts)

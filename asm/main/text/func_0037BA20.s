@@ -69,7 +69,7 @@ glabel func_0037BA20
     /* 27BC74 0037BAF4 2D100000 */   daddu     $v0, $zero, $zero
     /* 27BC78 0037BAF8 0800A48F */  lw         $a0, 0x8($sp)
     /* 27BC7C 0037BAFC 0400A58F */  lw         $a1, 0x4($sp)
-    /* 27BC80 0037BB00 06EC0D0C */  jal        func_0037B018
+    /* 27BC80 0037BB00 06EC0D0C */  jal        RpGeometryCreate
     /* 27BC84 0037BB04 0000A68F */   lw        $a2, 0x0($sp)
     /* 27BC88 0037BB08 2D884000 */  daddu      $s1, $v0, $zero
     /* 27BC8C 0037BB0C E0012012 */  beqz       $s1, .L0037C290
@@ -714,7 +714,7 @@ glabel func_0037BA20
     /* 27C5A0 0037C420 9BFF0010 */  b          .L0037C290
     /* 27C5A4 0037C424 0E0022A6 */   sh        $v0, 0xE($s1)
   .L0037C428:
-    /* 27C5A8 0037C428 52EB0D0C */  jal        func_0037AD48
+    /* 27C5A8 0037C428 52EB0D0C */  jal        RpGeometryUnlock
     /* 27C5AC 0037C42C 2D202002 */   daddu     $a0, $s1, $zero
     /* 27C5B0 0037C430 26004014 */  bnez       $v0, .L0037C4CC
     /* 27C5B4 0037C434 2D102002 */   daddu     $v0, $s1, $zero

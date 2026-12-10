@@ -338,7 +338,8 @@ extern RpLight *RpLightCreate(RwInt32 type);
 extern RwBool RpLightDestroy(RpLight *light);
 extern RpLight *RpLightSetRadius(RpLight *light, RwReal radius);
 extern RpLight *RpLightSetColor(RpLight *light, const RwRGBAReal *color);
-extern RpLight *RpLightSetFrame(RpLight *light, RwFrame *frame);
+/* a macro, as RwCameraSetFrame: the game calls _rwObjectHasFrameSetFrame (0x346B88; INIT.PM's LightsCreate) */
+#define RpLightSetFrame(l, f) (_rwObjectHasFrameSetFrame((l), (f)), (l))
 extern RpWorld *RpWorldAddCamera(RpWorld *world, RwCamera *camera);
 extern RpWorld *RpWorldRemoveCamera(RpWorld *world, RwCamera *camera);
 extern RpWorld *RpWorldAddLight(RpWorld *world, RpLight *light);

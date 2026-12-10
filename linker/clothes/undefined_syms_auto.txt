@@ -1,2 +1,2 @@
-ms_level__8COctTree = 0x66CC80;
+ms_bFailed__8COctTree = 0x66CC84;
 D_70000020 = 0x70000020;

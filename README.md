@@ -120,8 +120,12 @@ where their name is known already (code calls them): short code is in too many p
 address is known names every function in its slots (the game's entry is the function's address), so virtual
 functions too short or too common to find are matched there.
 
-Code that's in several places in the game (or short code, at an unknown address) is placed by locality: the
-linker lays a file's code out in one piece, so the one place among the file's other functions is its. A variable
+Code that's in several places in the game (or short code, at an unknown address) is placed by what it calls first:
+of the places, the one whose calls go where the names known already are (a class's `Load` and `Save` compile alike
+but for them). Otherwise by locality: the
+linker lays a file's code out in one piece, so the one place among the file's other functions is its. A table of
+pointers to the file's anonymous constants (`WeaponFilenames`' strings) places them where the original's pointers
+say, once each one's bytes are there too. A variable
 splat split at its members (a static `CColLine` is two asm files) covers them all, as long as none has a name of
 its own: the build gives each covered file's name to its offset in the variable. The game was compiled with
 `-str noreuse` (a string written twice is two objects).
@@ -142,7 +146,13 @@ writes its units under its key in `config/units.yaml` and its names in `config/s
 so build main first): a match whose code uses a main address main has no name for yet is skipped. Its constants and
 static variables the Metrowerks linker put in main's small data (overlays share main's `$gp`) stay main's, under
 main's name for the address (`shared:`). An overlay is small enough for common code (a trivial destructor) of any
-file to be in it once, so code main also has at a function start isn't placed in an overlay.
+file to be in it once, so code main also has at a function start isn't placed in an overlay. An overlay's link has
+its own copies of the inline functions and template instances its code uses (`CLink::Insert`, the `CWeapon`
+constructor), at addresses of its own while main's name is main's copy: once a match's calls reach one, its unit
+places it (`own:`, by address), and `tools/build.py` renames it in every unit of the overlay (`<name>$overlay`), so
+their calls go to the overlay's copy. An overlay's code, initialised data and .bss each end padded to a multiple of
+0x80 (its read-only data too, before its static initialisers' code), which the build aligns to, so the last
+function or variable of each can be a unit's.
 
 `python tools/auto-match.py -v` says why each function found isn't matched, and `python tools/near-misses.py`
 lists the functions whose address is known but whose code doesn't match yet, closest first (`--guess` adds

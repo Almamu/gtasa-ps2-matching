@@ -123,7 +123,7 @@ glabel func_002430F0
     /* 143414 00243294 ACFA20A0 */   sb        $zero, %lo(D_006FFAAC)($at)
     /* 143418 00243298 200B090C */  jal        func_00242C80
     /* 14341C 0024329C 00000000 */   nop
-    /* 143420 002432A0 740780AF */  sw         $zero, %gp_rel(D_0066B964)($gp)
+    /* 143420 002432A0 740780AF */  sw         $zero, %gp_rel(currLevel__5CGame)($gp)
     /* 143424 002432A4 B47B040C */  jal        SortOutCollisionAfterLoad__10CCollisionFv
     /* 143428 002432A8 700780A3 */   sb        $zero, %gp_rel(bMissionPackGame__5CGame)($gp)
     /* 14342C 002432AC 00000000 */  nop

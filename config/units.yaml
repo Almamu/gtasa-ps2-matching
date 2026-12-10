@@ -2062,7 +2062,9 @@ main:
   - AttachMissionAudioToPed__12CAudioEngineFUcP4CPed
   - AttachMissionAudioToPhysical__12CAudioEngineFUcP9CPhysical
   - ClearMissionAudio__12CAudioEngineFUc
+  - DisablePoliceScanner__12CAudioEngineFUcUc
   - DoesAmbienceTrackOverrideRadio__12CAudioEngineFv
+  - EnableEffectsLoading__12CAudioEngineFv
   - GetBeatInfo__12CAudioEngineFv
   - GetBeatTrackStatus__12CAudioEngineFv
   - GetCutsceneTrackStatus__12CAudioEngineFv
@@ -12096,6 +12098,23 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - ComputeEventSourceType__12CEventSourceFRC6CEventRC4CPed
+- src: src/Game/Audio/AEPCBankLoader.cpp
+  matched:
+  - GetSoundLoadingStatus__16CAEMP3BankLoaderFUsUss
+- src: src/Game/Objects/CutsceneObject.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - __dt__15CCutsceneObjectFv
+- src: src/Game/Peds/EmergencyPed.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - EmptyEmergencyPedFunction__Fv
+  - __ct__13CEmergencyPedFUiUi
+  - __dt__13CEmergencyPedFv
+credits:
+- src: src/Game/Renderer/credits_overlay.cpp
+  matched:
+  - PrintCreditSpace__8CCreditsFfRUi
 init:
 - src: src/Game/Audio/AudioEngineInit_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -12119,11 +12138,14 @@ init:
   - GetHitSound__16CTaskSimpleFightFi
   - Init3__5CGameFPCc
   - InitModelIndices__Fv
+  - Init__33CLinkList_LT_P19CAnimBlendHierarchy_GT_Fi
   - Initialise__11CWeaponInfoFv
   - Initialise__12CAnimManagerFv
   - Initialise__14CTempColModelsFv
   - Initialise__16cHandlingDataMgrFv
+  - Initialise__4CHudFv
   - Initialise__5CFontFv
+  - LightsCreate__FP7RpWorld
   - LoadCarGroups__11CPopulationFv
   - LoadEventIndices__19CDecisionMakerTypesFPiPCc
   - LoadMeleeData__16CTaskSimpleFightFv
@@ -12131,6 +12153,17 @@ init:
   - LoadPedStats__9CPedStatsFv
   - ReadAnimAssociationDefinitions__12CAnimManagerFv
   constants:
+    '@12781': 0x008A2078
+    '@12782': 0x008A2088
+    '@12783': 0x008A2098
+    '@12784': 0x008A20A8
+    '@12785': 0x008A20B8
+    '@12786': 0x008A20C8
+    '@12787': 0x008A20E0
+    '@12788': 0x008A20F0
+    '@12789': 0x008A2100
+    '@12790': 0x008A2110
+    '@12791': 0x008A2120
     '@12970': 0x008A1EE0
     '@12971': 0x008A1EF8
     '@12972': 0x008A1F10
@@ -12139,6 +12172,7 @@ init:
     '@13080': 0x008A2040
     '@13085': 0x008A2058
     '@13086': 0x008A2068
+    '@13129': 0x008A2168
     '@14407': 0x008A21A0
     '@14409': 0x008A21C0
     '@14454': 0x008A21E8
@@ -12159,7 +12193,11 @@ init:
     '@16268': 0x008A26B0
     '@16269': 0x008A4890
     '@16321': 0x008A48C0
+    WeaponFilenames: 0x008A2130
   shared:
+    '@12778': 0x0066A218
+    '@12779': 0x0066A220
+    '@12780': 0x0066A228
     '@13073': 0x0066A150
     '@13075': 0x0066A158
     '@13076': 0x0066A160
@@ -12192,6 +12230,7 @@ init:
     '@13106': 0x0066A20C
     '@13107': 0x0066A210
     '@13108': 0x0066A214
+    '@13128': 0x0066A230
     '@14408': 0x0066A260
     '@14453': 0x0066A264
     '@14455': 0x0066A268
@@ -12215,6 +12254,8 @@ init:
     '@16262': 0x0066A330
     '@16263': 0x0066A338
     '@16266': 0x0066A340
+  own:
+    Insert__29CLink_LT_P19CAnimBlendHierarchy_GT_FP29CLink_LT_P19CAnimBlendHierarchy_GT_: 0x00896840
 - src: src/Game/Effects/fxLoad.cpp
   matched:
   - LoadFxSystemBP__11FxManager_cFPci
@@ -12331,37 +12372,54 @@ clothes:
   matched:
   - AddColour__15CClothesBuilderFP6RwRGBA
   - BuildBoneIndexConversionTable__15CClothesBuilderFPUcP16RpHAnimHierarchyi
+  - ConstructGeometryAndSkinArrays__15CClothesBuilderFP16RpHAnimHierarchyPP10RpGeometryPP15RwMatrixWeightsPPUiUiPP10RpGeometryPP10RpMaterial
   - DestroySkinArrays__15CClothesBuilderFP15RwMatrixWeightsPUi
   - FindAtomicFromNameCB__FP8RpAtomicPv
+  - FindNearestColour__15CClothesBuilderFP6RwRGBA
   - InitPaletteOctTree__15CClothesBuilderFi
+  - PreprocessClothesDesc__15CClothesBuilderFR15CPedClothesDescb
   - RemoveTexturesCB__FP9RwTexturePv
   constants:
+    '@4019': 0x00894790
     gOctTree: 0x008948A0
 - src: src/Game/Clothes/OctTree.cpp
   matched:
   - Delete__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
+  - FillPalette__12COctTreeBaseFPUc
   - FillPalette__8COctTreeFPUc
+  - FindNearestColour__8COctTreeFUcUcUc
   - GetJustIndex__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
+  - GetSlot__26CPool_LT_8COctTree_CM_8COctTree_GT_Fi
   - InitPool__8COctTreeFPvi
+  - Init__12COctTreeBaseFi
   - Init__26CPool_LT_8COctTree_CM_8COctTree_GT_FiP8COctTreePUc
   - InsertTree__12COctTreeBaseFUcUcUc
+  - InsertTree__8COctTreeFUcUcUc
+  - ReduceBranches__12COctTreeBaseFi
   - ReduceTree__8COctTreeFv
+  - __ct__12COctTreeBaseFv
   - __dl__8COctTreeFPv
   - __dt__8COctTreeFv
+  - empty__8COctTreeFv
   constants:
     octTreePool: 0x00894880
   shared:
     octNumber: 0x0066CC8C
     octReducible: 0x0066CC88
+  own:
+    New__26CPool_LT_8COctTree_CM_8COctTree_GT_Fv: 0x0088F590
 jpeg:
 - src: src/Game/jpeg/jpeg.cpp
   matched:
   - BufferEmptyOutputBuffer__FP20jpeg_compress_struct
+  - BufferFillInputBuffer__FP22jpeg_decompress_struct
   - BufferInitDestination__FP20jpeg_compress_struct
   - BufferTermDestination__FP20jpeg_compress_struct
   - JPegCompressScreenToBuffer__FP8RwCameraPPcPUi
   constants:
     jpegBuffer: 0x008A2B80
+  shared:
+    gBufferId: 0x0066CCA8
 fileload:
 - src: src/Game/Core/FileLoader_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -12369,6 +12427,7 @@ fileload:
   - AddTexDictionaries__11CFileLoaderFP15RwTexDictionaryP15RwTexDictionary
   - FindPedRaceFromName__11CPopulationFPc
   - FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
+  - Init__20CLinkList_LT_P7CEntity_GT_Fi
   - Load2dEffect__11CFileLoaderFPCc
   - LoadAnimatedClumpObject__11CFileLoaderFPCc
   - LoadAtomicFile__11CFileLoaderFPCc
@@ -12646,12 +12705,16 @@ fileload:
     '@7877': 0x0066A9A0
     '@7977': 0x0066A9A8
     '@9008': 0x0066AB04
+  own:
+    Insert__16CLink_LT_P7CEntity_GT_FP16CLink_LT_P7CEntity_GT_: 0x008962F0
 mc:
 - src: src/Game/SaveLoad/GenericGameStorage_overlap.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - GenericSave__19CGenericGameStorageFi
   - ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError
   constants:
+    '@4379': 0x00899700
     '@4498': 0x00898E00
     '@4502': 0x00898E18
     '@4505': 0x00898E28
@@ -12686,8 +12749,10 @@ mc:
 - src: src/Game/SaveLoad/savegame_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - Construct__17CPedSaveStructureFP4CPed
   - Construct__22CGangWarsSaveStructureFv
   - Construct__24CPlayerInfoSaveStructureFP11CPlayerInfo
+  - Construct__29CSimpleVariablesSaveStructureFv
   - CopyGarageIntoSaveGarage__11CSaveGarageFP7CGarage
   - CopyGarageOutOfSaveGarage__11CSaveGarageFP7CGarage
   - DoScriptSetupAfterPoolsHaveLoaded__11CTheScriptsFv
@@ -12698,13 +12763,17 @@ mc:
   - GetJustIndex_NoFreeAssert__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
   - IsValidPtr__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
   - LoadPedPool__6CPoolsFv
+  - LoadUser3dMarkers__10C3dMarkersFv
   - Load__10CGameLogicFv
   - Load__10CSetPiecesFv
   - Load__10CStreamingFv
   - Load__11CPlayerInfoFv
   - Load__11CTagManagerFv
   - Load__17CEntryExitManagerFv
+  - Load__17CStuntJumpManagerFv
   - Load__17CTheCarGeneratorsFv
+  - Load__20CAERadioTrackManagerFv
+  - Load__4CPedFv
   - Load__6CGangsFv
   - Load__6CRadarFv
   - Load__6CStatsFv
@@ -12718,14 +12787,17 @@ mc:
   - Load__9CShoppingFv
   - Load__9CTheZonesFv
   - SavePedPool__6CPoolsFv
+  - SaveUser3dMarkers__10C3dMarkersFv
   - Save__10CGameLogicFv
   - Save__10CSetPiecesFv
   - Save__10CStreamingFv
   - Save__11CPlayerInfoFv
   - Save__11CTagManagerFv
+  - Save__17CEntryExitManagerFv
   - Save__17CStuntJumpManagerFv
   - Save__17CTheCarGeneratorsFv
   - Save__20CAERadioTrackManagerFv
+  - Save__4CPedFv
   - Save__6CGangsFv
   - Save__6CRadarFv
   - Save__6CStatsFv
@@ -12738,6 +12810,15 @@ mc:
   - Save__9CPathFindFv
   - Save__9CShoppingFv
   - Save__9CTheZonesFv
+  shared:
+    '@6523': 0x0066AC88
+    '@6548': 0x0066AC90
+    '@6549': 0x0066AC98
+  own:
+    GetJustIndex__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit: 0x00898B80
+    New__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_Fv: 0x00898CE0
+    __ct__7CWeaponFv: 0x00894CA0
+    __dt__7CWeaponFv: 0x00894C50
 cutscene:
 - src: src/Game/Animation/CutsceneMgr_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -12745,6 +12826,7 @@ cutscene:
   - AttachObjectToBone__12CCutsceneMgrFP7CObjectP7CObjecti
   - CalculateBoundingSphereRadiusCB__FP8RpAtomicPv
   - CreateCutsceneObject__12CCutsceneMgrFi
+  - DeleteCutsceneData_overlay__12CCutsceneMgrFv
   - FinishCutscene__12CCutsceneMgrFv
   - GetCutsceneTimeInMilleseconds__12CCutsceneMgrFv
   - GetNextLine__FPCcPcUi
@@ -12761,18 +12843,24 @@ cutscene:
     '@7019': 0x0066B208
     '@7021': 0x0066B210
     '@7022': 0x0066B218
+    '@7293': 0x0066B220
     '@7923': 0x0066B228
     '@7924': 0x0066B230
     bCameraAvailable: 0x0066CCF4
     bEverythingRemoved: 0x0066CCF0
+    gNumPlayerWeapons: 0x0066CCF8
     g_bCutSceneFinishing: 0x0066CCFC
   constants:
     '@7018': 0x00893B30
     '@7020': 0x00893B40
+    gPlayerAmmo: 0x00895F80
+    gPlayerWeapons: 0x00895F40
 - src: src/Game/Renderer/RealTimeShadow.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - Im2DRenderQuad__Ffffffff
 - src: src/Game/Core/cutscenecamera.cpp
   matched:
+  - DeleteCutSceneCamDataMemory__7CCameraFv
   - FindSplinePathPositionFloat__FPfPffRUi
+  - FindSplinePathPositionVector__FP7CVectorPffRUi

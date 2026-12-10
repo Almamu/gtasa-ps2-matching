@@ -619,7 +619,7 @@ glabel func_00318A00
     /* 219448 003192C8 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 21944C 003192CC 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 219450 003192D0 B8E0268C */  lw         $a2, %lo(D_006FE0B8)($at)
-    /* 219454 003192D4 DC3E060C */  jal        func_0018FB70
+    /* 219454 003192D4 DC3E060C */  jal        __ct__13CEmergencyPedFUiUi
     /* 219458 003192D8 2D204000 */   daddu     $a0, $v0, $zero
     /* 21945C 003192DC 00000000 */  nop
   .L003192E0:

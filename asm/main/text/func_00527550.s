@@ -827,8 +827,8 @@ glabel func_00527550
   .L005280E0:
     /* 428260 005280E0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 428264 005280E4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
-    /* 428268 005280E8 6F00043C */  lui        $a0, %hi(D_006F5610)
-    /* 42826C 005280EC 10568424 */  addiu      $a0, $a0, %lo(D_006F5610)
+    /* 428268 005280E8 6F00043C */  lui        $a0, %hi(ScriptResourceManager__11CTheScripts)
+    /* 42826C 005280EC 10568424 */  addiu      $a0, $a0, %lo(ScriptResourceManager__11CTheScripts)
     /* 428270 005280F0 03000624 */  addiu      $a2, $zero, 0x3
     /* 428274 005280F4 0003140C */  jal        AddToResourceManager__22CScriptResourceManagerFiUiP14CRunningScript
     /* 428278 005280F8 2D384002 */   daddu     $a3, $s2, $zero

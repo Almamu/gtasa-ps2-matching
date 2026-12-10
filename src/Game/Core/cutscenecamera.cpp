@@ -42,9 +42,11 @@ void FindSplinePathPositionVector(CVector *pResult, float *pPath, float Timer, U
     float PsuedoTime;
     UInt32 PointsInPath = pPath[0];
     CVector VectorDiff;
-    UInt32 LastMarker = (PointsInPath - 1) * NO_OF_ELEMENTS_IN_VECTOR_PATH;
 
     float TimeBetClosestPoints = (pPath[ArrayMarker] - pPath[ArrayMarker - NO_OF_ELEMENTS_IN_VECTOR_PATH]) * 1000.0f;
+    // after TimeBetClosestPoints on the PS2, which works out PointsInPath - 1 after loading the 1000.0f (0x8928D8).
+    // Not a match yet: the PS2 has two nops after each multu and div.s, which this compiler doesn't put there
+    UInt32 LastMarker = (PointsInPath - 1) * NO_OF_ELEMENTS_IN_VECTOR_PATH;
     // the PS2 indexes it as it does ArrayMarker's last value (0x8928F0)
     float TotalFinishTime = pPath[LastMarker + 1] * 1000.0f;
 

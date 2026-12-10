@@ -188,7 +188,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0A64 001C08E4 00000000 */   nop
     /* C0A68 001C08E8 0F004010 */  beqz       $v0, .L001C0928
     /* C0A6C 001C08EC 00000000 */   nop
-    /* C0A70 001C08F0 A0078293 */  lbu        $v0, %gp_rel(D_0066B990)($gp)
+    /* C0A70 001C08F0 A0078293 */  lbu        $v0, %gp_rel(gbLARiots_NoPoliceCars)($gp)
     /* C0A74 001C08F4 0C004014 */  bnez       $v0, .L001C0928
     /* C0A78 001C08F8 00000000 */   nop
     /* C0A7C 001C08FC D240150C */  jal        rand

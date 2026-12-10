@@ -184,7 +184,7 @@ bool CGenericGameStorage::GenericSave(int SlotNum)
 
     bool bCloseSuccess = CloseFile();
 
-    strncpy(ms_SaveFileNameJustSaved, ms_ValidSaveName, MAX_PATH - 1);
+    strncpy(ms_SaveFileNameJustSaved, ms_ValidSaveName, SAVE_CARD_NAME_LENGTH - 1);
 
     if (!bCloseSuccess)
         return false;
@@ -508,7 +508,7 @@ bool CGenericGameStorage::SaveWorkBuffer(bool bWithChecksum)
             if (!CloseFile())
                 PcSaveHelper.SetErrorCode(LOAD_NOT_SUCCESS_CLOSE_ERR);
 
-            strncpy(ms_SaveFileNameJustSaved, ms_ValidSaveName, MAX_PATH - 1);
+            strncpy(ms_SaveFileNameJustSaved, ms_ValidSaveName, SAVE_CARD_NAME_LENGTH - 1);
             ms_bFailed = true;
             return false;
         }

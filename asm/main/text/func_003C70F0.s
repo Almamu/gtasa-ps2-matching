@@ -33,16 +33,16 @@ glabel func_003C70F0
     /* 2C72BC 003C713C 8400ADC7 */  lwc1       $f13, 0x84($sp)
     /* 2C72C0 003C7140 8800AEC7 */  lwc1       $f14, 0x88($sp)
     /* 2C72C4 003C7144 F03B040C */  jal        SetTranslate__7CMatrixFfff
-    /* 2C72C8 003C7148 740782AF */   sw        $v0, %gp_rel(D_0066B964)($gp)
+    /* 2C72C8 003C7148 740782AF */   sw        $v0, %gp_rel(currLevel__5CGame)($gp)
     /* 2C72CC 003C714C 603C220C */  jal        func_88F180
     /* 2C72D0 003C7150 00000000 */   nop
     /* 2C72D4 003C7154 04004010 */  beqz       $v0, .L003C7168
     /* 2C72D8 003C7158 00000000 */   nop
-    /* 2C72DC 003C715C DC128293 */  lbu        $v0, %gp_rel(D_0066C4CC)($gp)
+    /* 2C72DC 003C715C DC128293 */  lbu        $v0, %gp_rel(ms_bFailed__19CGenericGameStorage)($gp)
     /* 2C72E0 003C7160 05004010 */  beqz       $v0, .L003C7178
     /* 2C72E4 003C7164 00000000 */   nop
   .L003C7168:
-    /* 2C72E8 003C7168 DC1280A3 */  sb         $zero, %gp_rel(D_0066C4CC)($gp)
+    /* 2C72E8 003C7168 DC1280A3 */  sb         $zero, %gp_rel(ms_bFailed__19CGenericGameStorage)($gp)
     /* 2C72EC 003C716C 04000010 */  b          .L003C7180
     /* 2C72F0 003C7170 2D100000 */   daddu     $v0, $zero, $zero
     /* 2C72F4 003C7174 00000000 */  nop

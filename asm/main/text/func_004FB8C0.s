@@ -183,7 +183,7 @@ glabel func_004FB8C0
   .L004FBB28:
     /* 3FBCA8 004FBB28 80201000 */  sll        $a0, $s0, 2
     /* 3FBCAC 004FBB2C 40281000 */  sll        $a1, $s0, 1
-    /* 3FBCB0 004FBB30 06EC0D0C */  jal        func_0037B018
+    /* 3FBCB0 004FBB30 06EC0D0C */  jal        RpGeometryCreate
     /* 3FBCB4 004FBB34 4E000624 */   addiu     $a2, $zero, 0x4E
     /* 3FBCB8 004FBB38 2DA84000 */  daddu      $s5, $v0, $zero
     /* 3FBCBC 004FBB3C 1200A016 */  bnez       $s5, .L004FBB88
@@ -623,11 +623,11 @@ glabel func_004FB8C0
     /* 3FC308 004FC188 FFFF6832 */  andi       $t0, $s3, 0xFFFF
     /* 3FC30C 004FC18C 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3FC310 004FC190 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 3FC314 004FC194 BEF10D0C */  jal        func_0037C6F8
+    /* 3FC314 004FC194 BEF10D0C */  jal        RpGeometryTriangleSetVertexIndices
     /* 3FC318 004FC198 2D384000 */   daddu     $a3, $v0, $zero
     /* 3FC31C 004FC19C 0000268E */  lw         $a2, 0x0($s1)
     /* 3FC320 004FC1A0 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 3FC324 004FC1A4 C4F10D0C */  jal        func_0037C710
+    /* 3FC324 004FC1A4 C4F10D0C */  jal        RpGeometryTriangleSetMaterial
     /* 3FC328 004FC1A8 2D28C002 */   daddu     $a1, $s6, $zero
     /* 3FC32C 004FC1AC D000A28F */  lw         $v0, 0xD0($sp)
     /* 3FC330 004FC1B0 C0181E00 */  sll        $v1, $fp, 3
@@ -637,11 +637,11 @@ glabel func_004FB8C0
     /* 3FC340 004FC1C0 21104300 */  addu       $v0, $v0, $v1
     /* 3FC344 004FC1C4 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 3FC348 004FC1C8 B000A58F */  lw         $a1, 0xB0($sp)
-    /* 3FC34C 004FC1CC BEF10D0C */  jal        func_0037C6F8
+    /* 3FC34C 004FC1CC BEF10D0C */  jal        RpGeometryTriangleSetVertexIndices
     /* 3FC350 004FC1D0 2D20A002 */   daddu     $a0, $s5, $zero
     /* 3FC354 004FC1D4 B000A58F */  lw         $a1, 0xB0($sp)
     /* 3FC358 004FC1D8 0000268E */  lw         $a2, 0x0($s1)
-    /* 3FC35C 004FC1DC C4F10D0C */  jal        func_0037C710
+    /* 3FC35C 004FC1DC C4F10D0C */  jal        RpGeometryTriangleSetMaterial
     /* 3FC360 004FC1E0 2D20A002 */   daddu     $a0, $s5, $zero
     /* 3FC364 004FC1E4 28F80D0C */  jal        RpMaterialDestroy
     /* 3FC368 004FC1E8 0000248E */   lw        $a0, 0x0($s1)
@@ -660,7 +660,7 @@ glabel func_004FB8C0
     /* 3FC39C 004FC21C 0200DE27 */   addiu     $fp, $fp, 0x2
   .L004FC220:
     /* 3FC3A0 004FC220 E000A48F */  lw         $a0, 0xE0($sp)
-    /* 3FC3A4 004FC224 FAE80D0C */  jal        func_0037A3E8
+    /* 3FC3A4 004FC224 FAE80D0C */  jal        RpMorphTargetCalcBoundingSphere
     /* 3FC3A8 004FC228 0001A527 */   addiu     $a1, $sp, 0x100
     /* 3FC3AC 004FC22C 0001A227 */  addiu      $v0, $sp, 0x100
     /* 3FC3B0 004FC230 2D20A002 */  daddu      $a0, $s5, $zero
@@ -675,7 +675,7 @@ glabel func_004FB8C0
     /* 3FC3D4 004FC254 0C0040E4 */  swc1       $f0, 0xC($v0)
     /* 3FC3D8 004FC258 0C01A0C7 */  lwc1       $f0, 0x10C($sp)
     /* 3FC3DC 004FC25C E000A28F */  lw         $v0, 0xE0($sp)
-    /* 3FC3E0 004FC260 52EB0D0C */  jal        func_0037AD48
+    /* 3FC3E0 004FC260 52EB0D0C */  jal        RpGeometryUnlock
     /* 3FC3E4 004FC264 100040E4 */   swc1      $f0, 0x10($v0)
     /* 3FC3E8 004FC268 DEDE0D0C */  jal        func_00377B78
     /* 3FC3EC 004FC26C 00000000 */   nop

@@ -17,9 +17,9 @@ glabel func_001B6610
     /* B67A0 001B6620 2D888000 */  daddu      $s1, $a0, $zero
     /* B67A4 001B6624 BCC2060C */  jal        __ct__7CObjectFv
     /* B67A8 001B6628 2D80A000 */   daddu     $s0, $a1, $zero
-    /* B67AC 001B662C 6600023C */  lui        $v0, %hi(D_0065BFF0)
+    /* B67AC 001B662C 6600023C */  lui        $v0, %hi(__vt__15CCutsceneObject)
     /* B67B0 001B6630 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* B67B4 001B6634 F0BF4224 */  addiu      $v0, $v0, %lo(D_0065BFF0)
+    /* B67B4 001B6634 F0BF4224 */  addiu      $v0, $v0, %lo(__vt__15CCutsceneObject)
     /* B67B8 001B6638 2D280000 */  daddu      $a1, $zero, $zero
     /* B67BC 001B663C 000022AE */  sw         $v0, 0x0($s1)
     /* B67C0 001B6640 7F3F023C */  lui        $v0, (0x3F7FFF58 >> 16)

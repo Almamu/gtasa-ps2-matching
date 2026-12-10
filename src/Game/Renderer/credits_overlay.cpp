@@ -12,6 +12,8 @@
 
 // CCredits::Render is inline on PC: main.cpp's callers inline it, and its out-of-line copy at 0x53d5b0 is main.cpp's (#161)
 
+// The PS2's list (CREDITS.PM, 0x88DA00) is PC's without the PC port's lines CRED991-CRED997
+
 void CCredits::RenderCredits()
 {
     DefinedState2d();
@@ -135,7 +137,6 @@ void CCredits::RenderCredits()
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED043"), PixelsDown, PixelsScrolled, false);
     PrintCreditSpace(CREDIT_SECTION_SPACE, PixelsDown);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED044"), PixelsDown, PixelsScrolled, true);
-    PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED991"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED045"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED046"), PixelsDown, PixelsScrolled, false);
     PrintCreditSpace(CREDIT_SECTION_SPACE, PixelsDown);
@@ -192,17 +193,13 @@ void CCredits::RenderCredits()
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED117"), PixelsDown, PixelsScrolled, false);
     PrintCreditSpace(CREDIT_SECTION_SPACE, PixelsDown);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED118"), PixelsDown, PixelsScrolled, true);
-    PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED997"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRD118A"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED119"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED120"), PixelsDown, PixelsScrolled, false);
-    PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED996"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRD120A"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED121"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRD121A"), PixelsDown, PixelsScrolled, false);
-    PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED995"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED122"), PixelsDown, PixelsScrolled, false);
-    PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED994"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED123"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED124"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED125"), PixelsDown, PixelsScrolled, false);
@@ -218,7 +215,6 @@ void CCredits::RenderCredits()
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED132"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED133"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED134"), PixelsDown, PixelsScrolled, false);
-    PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED992"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRD134A"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED135"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED136"), PixelsDown, PixelsScrolled, false);
@@ -229,7 +225,6 @@ void CCredits::RenderCredits()
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED139"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED140"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED141"), PixelsDown, PixelsScrolled, false);
-    PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED993"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED142"), PixelsDown, PixelsScrolled, false);
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED143"), PixelsDown, PixelsScrolled, false);
     PrintCreditSpace(CREDIT_SECTION_SPACE, PixelsDown);

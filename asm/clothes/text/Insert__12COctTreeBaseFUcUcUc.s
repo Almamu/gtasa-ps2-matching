@@ -131,7 +131,7 @@ glabel Insert__12COctTreeBaseFUcUcUc
     /* 1320 0088ECA0 0A000586 */  lh         $a1, 0xA($s0)
     /* 1324 0088ECA4 0800A004 */  bltz       $a1, .L0088ECC8
     /* 1328 0088ECA8 8900043C */   lui       $a0, %hi(D_00894880)
-    /* 132C 0088ECAC 6C37220C */  jal        func_0088DDB0
+    /* 132C 0088ECAC 6C37220C */  jal        GetSlot__26CPool_LT_8COctTree_CM_8COctTree_GT_Fi
     /* 1330 0088ECB0 80488424 */   addiu     $a0, $a0, %lo(D_00894880)
     /* 1334 0088ECB4 2D204000 */  daddu      $a0, $v0, $zero
     /* 1338 0088ECB8 8036220C */  jal        __dt__8COctTreeFv
@@ -267,7 +267,7 @@ glabel Insert__12COctTreeBaseFUcUcUc
     /* 1500 0088EE80 0A000586 */  lh         $a1, 0xA($s0)
     /* 1504 0088EE84 0800A004 */  bltz       $a1, .L0088EEA8
     /* 1508 0088EE88 8900043C */   lui       $a0, %hi(D_00894880)
-    /* 150C 0088EE8C 6C37220C */  jal        func_0088DDB0
+    /* 150C 0088EE8C 6C37220C */  jal        GetSlot__26CPool_LT_8COctTree_CM_8COctTree_GT_Fi
     /* 1510 0088EE90 80488424 */   addiu     $a0, $a0, %lo(D_00894880)
     /* 1514 0088EE94 2D204000 */  daddu      $a0, $v0, $zero
     /* 1518 0088EE98 8036220C */  jal        __dt__8COctTreeFv

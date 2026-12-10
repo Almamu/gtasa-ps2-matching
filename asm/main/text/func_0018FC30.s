@@ -57,7 +57,7 @@ glabel func_0018FC30
     /* 8FE5C 0018FCDC 2D200002 */   daddu     $a0, $s0, $zero
     /* 8FE60 0018FCE0 03004010 */  beqz       $v0, .L0018FCF0
     /* 8FE64 0018FCE4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 8FE68 0018FCE8 403F060C */  jal        func_0018FD00
+    /* 8FE68 0018FCE8 403F060C */  jal        EmptyEmergencyPedFunction__Fv
     /* 8FE6C 0018FCEC 00000000 */   nop
   .L0018FCF0:
     /* 8FE70 0018FCF0 1000BFDF */  ld         $ra, 0x10($sp)

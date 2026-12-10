@@ -1178,10 +1178,10 @@ glabel func_003A62E0
     /* 2A7558 003A73D8 10000524 */  addiu      $a1, $zero, 0x10
     /* 2A755C 003A73DC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2A7560 003A73E0 414B2426 */   addiu     $a0, $s1, 0x4B41
-    /* 2A7564 003A73E4 6F00043C */  lui        $a0, %hi(D_006F5610)
+    /* 2A7564 003A73E4 6F00043C */  lui        $a0, %hi(ScriptResourceManager__11CTheScripts)
     /* 2A7568 003A73E8 2D282002 */  daddu      $a1, $s1, $zero
     /* 2A756C 003A73EC 2D380002 */  daddu      $a3, $s0, $zero
-    /* 2A7570 003A73F0 10568424 */  addiu      $a0, $a0, %lo(D_006F5610)
+    /* 2A7570 003A73F0 10568424 */  addiu      $a0, $a0, %lo(ScriptResourceManager__11CTheScripts)
     /* 2A7574 003A73F4 0003140C */  jal        AddToResourceManager__22CScriptResourceManagerFiUiP14CRunningScript
     /* 2A7578 003A73F8 01000624 */   addiu     $a2, $zero, 0x1
     /* 2A757C 003A73FC DA020010 */  b          .L003A7F68
@@ -1212,9 +1212,9 @@ glabel func_003A62E0
     /* 2A75D4 003A7454 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 2A75D8 003A7458 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 2A75DC 003A745C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 2A75E0 003A7460 6F00043C */  lui        $a0, %hi(D_006F5610)
+    /* 2A75E0 003A7460 6F00043C */  lui        $a0, %hi(ScriptResourceManager__11CTheScripts)
     /* 2A75E4 003A7464 2D380002 */  daddu      $a3, $s0, $zero
-    /* 2A75E8 003A7468 10568424 */  addiu      $a0, $a0, %lo(D_006F5610)
+    /* 2A75E8 003A7468 10568424 */  addiu      $a0, $a0, %lo(ScriptResourceManager__11CTheScripts)
     /* 2A75EC 003A746C 2D282002 */  daddu      $a1, $s1, $zero
     /* 2A75F0 003A7470 2403140C */  jal        RemoveFromResourceManager__22CScriptResourceManagerFiUiP14CRunningScript
     /* 2A75F4 003A7474 01000624 */   addiu     $a2, $zero, 0x1

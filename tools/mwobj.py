@@ -62,9 +62,10 @@ def linker_name(sym: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.$@]", lambda m: _ESCAPES.get(m.group(), f"_x{ord(m.group()):02X}_"), sym)
 
 
-def rename_symbols(path: Path) -> None:
-    """Give every symbol its linker_name, in place (objcopy --redefine-sym would turn Metrowerks' binding 13 into
-    local): the new names go at the end of a copy of the string table, moved to the end of the file. Idempotent."""
+def rename_symbols(path: Path, mapping: dict[str, str] | None = None) -> None:
+    """Give every symbol its linker_name (or the name `mapping` gives it), in place (objcopy --redefine-sym would turn
+    Metrowerks' binding 13 into local): the new names go at the end of a copy of the string table, moved to the end
+    of the file. Idempotent."""
     obj = Object(path)
     for i, sh in enumerate(obj.sections):
         if sh[1] != SHT_SYMTAB:
@@ -77,7 +78,7 @@ def rename_symbols(path: Path) -> None:
             name_off, = struct.unpack_from("<I", obj.data, off)
             end = names.index(b"\0", name_off)
             name = names[name_off:end].decode()
-            new = linker_name(name)
+            new = mapping.get(name, name) if mapping is not None else linker_name(name)
             if new != name:
                 struct.pack_into("<I", obj.data, off, len(names))
                 names += new.encode() + b"\0"

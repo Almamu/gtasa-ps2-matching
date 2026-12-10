@@ -369,7 +369,9 @@ enum
 class CMenuManager
 {
 public:
-    uint8 _pad00[4];  // 0x00: PS2 only, unknown (the constructor leaves it)
+    // 0x00 on the PS2: JPEG.PM's BufferFillInputBuffer (0x8A1A80) reads it at FrontEndMenuManager+0 (0x6FFA40);
+    // the constructor leaves it
+    char *gallery_image_buffer;
     bool8 m_field0;  // 0x04: the stats' scroll direction (ProcessMenuOptions)
     float m_field4;  // 0x08: the stats' scroll speed: 150, 20 faster, 0 stopped
     uint8 BriefDisplay;  // 0x0c: Android's name: PrintBrief and AdditionalOptionInput use it as Android's does
@@ -454,7 +456,7 @@ public:
 public:
     bool8 m_fieldps2_f8;  // 0xf8: PS2 only, unknown: the constructor clears it and 0x247A70 sets it
     // 0xfc, 0x100: PS2 only, unknown: the constructor clears them; 0x3C7000 calls a menu function (0x241280) with them
-    // unless both are -9999
+    // unless both are -9999. MC.PM's CSimpleVariablesSaveStructure saves them (0x893E30)
     int32 m_fieldps2_fc;
     int32 m_fieldps2_100;
     bool8 m_fieldps2_104;  // 0x104: PS2 only, unknown: the constructor clears it
@@ -510,7 +512,6 @@ public:
     Int32 ListSelection;
     // libGTASA's DWARF member after ListSelection and before gallery_image_buffer, as here (was _pad94)
     Int32 RenderScreenOnce;
-    char *gallery_image_buffer;  // jpeg.cpp's BufferFillInputBuffer reads it at ba67e0
     // libGTASA's DWARF members (Frontend.h:371-375) between gallery_image_buffer and m_PrefsLastUserTrackID, as here, the
     // same four bytes apart (Android's Frontend.h:177-180; was _pad9c)
     RwRaster *gpJpgTex;

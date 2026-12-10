@@ -186,7 +186,7 @@ glabel func_00892E00
   .L00893080:
     /* 5700 00893080 9C010426 */  addiu      $a0, $s0, 0x19C
     /* 5704 00893084 06AB0046 */  mov.s      $f12, $f21
-    /* 5708 00893088 2C4A220C */  jal        func_008928B0
+    /* 5708 00893088 2C4A220C */  jal        FindSplinePathPositionVector__FP7CVectorPffRUi
     /* 570C 0089308C 101B8627 */   addiu     $a2, $gp, %gp_rel(D_0066CD00)
     /* 5710 00893090 141B828F */  lw         $v0, 0x1B14($gp) /* Failed to symbolize address 0x0066CD04 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 5714 00893094 7000013C */  lui        $at, (0x700000 >> 16)
@@ -216,7 +216,7 @@ glabel func_00892E00
   .L008930F0:
     /* 5770 008930F0 90010426 */  addiu      $a0, $s0, 0x190
     /* 5774 008930F4 06AB0046 */  mov.s      $f12, $f21
-    /* 5778 008930F8 2C4A220C */  jal        func_008928B0
+    /* 5778 008930F8 2C4A220C */  jal        FindSplinePathPositionVector__FP7CVectorPffRUi
     /* 577C 008930FC 141B8627 */   addiu     $a2, $gp, %gp_rel(D_0066CD04)
     /* 5780 00893100 181B828F */  lw         $v0, 0x1B18($gp) /* Failed to symbolize address 0x0066CD08 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 5784 00893104 7000013C */  lui        $at, (0x700000 >> 16)
@@ -404,13 +404,13 @@ glabel func_00892E00
     /* 5A40 008933C0 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 5A44 008933C4 80100200 */  sll        $v0, $v0, 2
     /* 5A48 008933C8 01004224 */  addiu      $v0, $v0, 0x1
-    /* 5A4C 008933CC 2C4A220C */  jal        func_008928B0
+    /* 5A4C 008933CC 2C4A220C */  jal        FindSplinePathPositionVector__FP7CVectorPffRUi
     /* 5A50 008933D0 1C1B82AF */   sw        $v0, 0x1B1C($gp) /* Failed to symbolize address 0x0066CD0C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 5A54 008933D4 7000013C */  lui        $at, (0x700000 >> 16)
     /* 5A58 008933D8 90010426 */  addiu      $a0, $s0, 0x190
     /* 5A5C 008933DC 9CEF258C */  lw         $a1, -0x1064($at)
     /* 5A60 008933E0 06AB0046 */  mov.s      $f12, $f21
-    /* 5A64 008933E4 2C4A220C */  jal        func_008928B0
+    /* 5A64 008933E4 2C4A220C */  jal        FindSplinePathPositionVector__FP7CVectorPffRUi
     /* 5A68 008933E8 141B8627 */   addiu     $a2, $gp, %gp_rel(D_0066CD04)
     /* 5A6C 008933EC 7000013C */  lui        $at, (0x700000 >> 16)
     /* 5A70 008933F0 7C00A427 */  addiu      $a0, $sp, 0x7C

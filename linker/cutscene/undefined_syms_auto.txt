@@ -1,13 +1,6 @@
 D_66B1F0 = 0x66B1F0;
-MAX_CUTJUMP_TIME = 0x66B238;
-ms_useCutsceneShadows__12CCutsceneMgr = 0x66C184;
-ms_cutscenePlayStatus__12CCutsceneMgr = 0x66CCB8;
-ms_cutsceneTimer__12CCutsceneMgr = 0x66CCBC;
-ms_numCutsceneObjs__12CCutsceneMgr = 0x66CCC0;
-ms_numLoadObjectNames__12CCutsceneMgr = 0x66CCC4;
-ms_numTextOutput__12CCutsceneMgr = 0x66CCC8;
-ms_currTextOutput__12CCutsceneMgr = 0x66CCCC;
-ms_numAttachObjectToBones__12CCutsceneMgr = 0x66CCD4;
-ms_iNumHiddenEntities__12CCutsceneMgr = 0x66CCD8;
-ms_iNumParticleEffects__12CCutsceneMgr = 0x66CCDC;
+m_PrevExtraColour__12CCutsceneMgr = 0x66CCE0;
+m_PrevExtraColourOn__12CCutsceneMgr = 0x66CCE4;
+m_fPrevPedDensity__12CCutsceneMgr = 0x66CCE8;
+m_fPrevCarDensity__12CCutsceneMgr = 0x66CCEC;
 D_7FFFFFFF = 0x7FFFFFFF;

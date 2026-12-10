@@ -1621,7 +1621,7 @@ glabel func_0023B9F0
   .L0023D114:
     /* 13D294 0023D114 FC00058E */  lw         $a1, 0xFC($s0)
     /* 13D298 0023D118 0001068E */  lw         $a2, 0x100($s0)
-    /* 13D29C 0023D11C A004090C */  jal        func_00241280
+    /* 13D29C 0023D11C A004090C */  jal        DisablePoliceScanner__12CAudioEngineFUcUc
     /* 13D2A0 0023D120 2D200002 */   daddu     $a0, $s0, $zero
   .L0023D124:
     /* 13D2A4 0023D124 A000BFDF */  ld         $ra, 0xA0($sp)

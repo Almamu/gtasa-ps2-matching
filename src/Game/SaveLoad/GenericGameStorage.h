@@ -24,14 +24,18 @@ extern uint32 TimeStartedCountingForFade;
 // a slot's date and time line (ms_SlotSaveDate), and the load file's names (ms_LoadFileName and
 // ms_LoadFileNameWithPath: PC's 100 bytes, Android's MAX_PATH); the other file names are MAX_PATH long
 #define SAVE_SLOT_DATE_LENGTH 70  // real name unknown
+// the memory card file names (ms_ValidSaveName at 0x83D430, ms_SaveFileNameJustSaved at 0x83D450): GenericSave copies
+// 29 characters (MC.PM, 0x88DD5C) where PC copies MAX_PATH - 1
+#define SAVE_CARD_NAME_LENGTH 30  // real name unknown
 #define SAVE_FILE_NAME_LENGTH 100  // real name unknown
 // the mission name a slot shows (CSimpleVariablesSaveStructure's m_MissionName is cut to it), the 0 included
 #define SAVE_MISSION_NAME_LENGTH 24  // real name unknown
 // the tag ahead of each block ("BLOCK", ms_BlockTagName without its 0), and the checksum at the file's end
 #define SAVE_BLOCK_TAG_LENGTH 5  // real name unknown
 #define SAVE_CHECKSUM_SIZE 4  // real name unknown
-// the radio positions CSimpleVariablesSaveStructure has room for (Android's; nothing here writes them)
-#define NUM_SAVED_RADIO_POSITIONS 11  // real name unknown
+// the radio positions CSimpleVariablesSaveStructure has room for (Android's; nothing here writes them): 10 on the PS2,
+// whose next member is at 0x118
+#define NUM_SAVED_RADIO_POSITIONS 10  // real name unknown
 
 // DoGameSpecificStuffBeforeSave: the player's health is set to his MaxHealth, but no higher than this, and
 // six hours (in game minutes) pass
@@ -132,8 +136,8 @@ private:
     // PC's are 100 bytes (c15fc8 and c15f60, 8-aligned, 0x68 apart), Android's 260
     static char ms_LoadFileName[SAVE_FILE_NAME_LENGTH];
     static char ms_LoadFileNameWithPath[SAVE_FILE_NAME_LENGTH];
-    static char ms_ValidSaveName[MAX_PATH];
-    static char ms_SaveFileNameJustSaved[MAX_PATH];
+    static char ms_ValidSaveName[SAVE_CARD_NAME_LENGTH];
+    static char ms_SaveFileNameJustSaved[SAVE_CARD_NAME_LENGTH];
     static char ms_BlockTagName[SAVE_BLOCK_TAG_LENGTH + 1];
     // PC has no EndianBuffer: Android's _ms_WorkBuffer is this, under the asm's name
     static uint8 *ms_WorkBuffer;
@@ -217,12 +221,30 @@ public:
     bool8 m_germanGame;  // 0xed
     bool8 m_nastyGame;  // 0xee
     UInt32 m_SavedRadioPosition[NUM_SAVED_RADIO_POSITIONS];  // 0xf0: Android's; neither function here writes it
-    int8 m_bCineyCamMessageDisplayed;  // 0x11c
-    SYSTEMTIME m_SaveTime;  // 0x11e
-    int32 m_waypoint_blip;  // 0x130
-    bool m_bHasDisplayedPlayerQuitEnterCarHelpText;  // 0x134
-    bool m_bTaxiNitroCheat;  // 0x135
-    bool m_bPimpCheat;  // 0x136
+    // The PS2's members from here (MC.PM's Construct, 0x893E30, and Extract, 0x8941D0: 0x148 bytes, GenericSave's size):
+    // the menu's settings (PC keeps them in gta_sa.set) and no save time
+    int8 m_bCineyCamMessageDisplayed;  // 0x118
+    bool m_bBlurOn;  // 0x119: CMBlur::BlurOn
+    int8 m_PrefsMusicVolume;  // 0x11a
+    int8 m_PrefsSfxVolume;  // 0x11b
+    bool8 m_PrefsUseVibration;  // 0x11c
+    Int8 m_PrefsRadioStation;  // 0x11d
+    int32 m_PrefsBrightness;  // 0x120: CMenuManager's m_field3c
+    bool8 m_PrefsShowSubtitles;  // 0x124
+    int8 m_PrefsLanguage;  // 0x125
+    bool8 m_PrefsUseWideScreen;  // 0x126
+    int32 m_fieldps2_fc;  // 0x128: CMenuManager's m_fieldps2_fc
+    int32 m_fieldps2_100;  // 0x12c: CMenuManager's m_fieldps2_100
+    bool8 m_PrefsDisplayHud;  // 0x130
+    int32 m_PrefsRadarMode;  // 0x134: CMenuManager's m_field24
+    bool8 m_PrefsUseBass;  // 0x138
+    bool8 m_PrefsAutoRetune;  // 0x139
+    Int8 m_PrefsAudioOutputMode;  // 0x13a
+    bool8 m_MapLegend[5];  // 0x13b: CMenuManager's m_field45 (NUM_MAP_LEGEND_GROUPS)
+    int32 m_waypoint_blip;  // 0x140
+    bool m_bHasDisplayedPlayerQuitEnterCarHelpText;  // 0x144
+    bool m_bTaxiNitroCheat;  // 0x145
+    bool m_bPimpCheat;  // 0x146
 
     void Construct();
     void Extract(uint32 &versionNum);

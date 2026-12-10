@@ -62,13 +62,13 @@ glabel func_0088F260
     /* 1990 0088F310 1000A427 */  addiu      $a0, $sp, 0x10
     /* 1994 0088F314 E644150C */  jal        strcat
     /* 1998 0088F318 A0F98527 */   addiu     $a1, $gp, %gp_rel(D_0066AB90)
-    /* 199C 0088F31C 8400043C */  lui        $a0, %hi(D_0083D430)
+    /* 199C 0088F31C 8400043C */  lui        $a0, %hi(ms_ValidSaveName__19CGenericGameStorage)
     /* 19A0 0088F320 1000A527 */  addiu      $a1, $sp, 0x10
     /* 19A4 0088F324 E845150C */  jal        strcpy
-    /* 19A8 0088F328 30D48424 */   addiu     $a0, $a0, %lo(D_0083D430)
-    /* 19AC 0088F32C 8400073C */  lui        $a3, %hi(D_0083D430)
+    /* 19A8 0088F328 30D48424 */   addiu     $a0, $a0, %lo(ms_ValidSaveName__19CGenericGameStorage)
+    /* 19AC 0088F32C 8400073C */  lui        $a3, %hi(ms_ValidSaveName__19CGenericGameStorage)
     /* 19B0 0088F330 0A000324 */  addiu      $v1, $zero, 0xA
-    /* 19B4 0088F334 30D4E724 */  addiu      $a3, $a3, %lo(D_0083D430)
+    /* 19B4 0088F334 30D4E724 */  addiu      $a3, $a3, %lo(ms_ValidSaveName__19CGenericGameStorage)
     /* 19B8 0088F338 20000424 */  addiu      $a0, $zero, 0x20
     /* 19BC 0088F33C 08000010 */  b          .L0088F360
     /* 19C0 0088F340 3F000524 */   addiu     $a1, $zero, 0x3F

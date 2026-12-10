@@ -1076,12 +1076,13 @@ void CClothesBuilder::ConstructGeometryAndSkinArrays(RpHAnimHierarchy *pBoneHier
     int32 i, j;
     uint8 conversionTable[CLOTHES_MAX_BONES];
 
-    for (i = 0; i < numModels; i++)
+    // a counter of its own: the PS2 keeps the models' counter below in the frame's last slot (CLOTHES.PM, 0x891F40)
+    for (int32 k = 0; k < numModels; k++)
     {
-        if (pGeometrys[i] == NULL)
+        if (pGeometrys[k] == NULL)
             continue;
 
-        RpGeometry *pSrcGeometry = pGeometrys[i];
+        RpGeometry *pSrcGeometry = pGeometrys[k];
 
         numVerts += pSrcGeometry->numVertices;
         numTris += pSrcGeometry->numTriangles;

@@ -39,14 +39,14 @@ glabel func_0088DDA0
     /* 480 0088DE00 05000524 */   addiu     $a1, $zero, 0x5
     /* 484 0088DE04 06004014 */  bnez       $v0, .L0088DE20
     /* 488 0088DE08 00000000 */   nop
-    /* 48C 0088DE0C 603C220C */  jal        func_0088F180
+    /* 48C 0088DE0C 603C220C */  jal        CloseFile__19CGenericGameStorageFv
     /* 490 0088DE10 00000000 */   nop
     /* 494 0088DE14 C8000010 */  b          .L0088E138
     /* 498 0088DE18 2D100000 */   daddu     $v0, $zero, $zero
     /* 49C 0088DE1C 00000000 */  nop
   .L0088DE20:
     /* 4A0 0088DE20 E002A427 */  addiu      $a0, $sp, 0x2E0
-    /* 4A4 0088DE24 98CB8527 */  addiu      $a1, $gp, %gp_rel(D_00667D88)
+    /* 4A4 0088DE24 98CB8527 */  addiu      $a1, $gp, %gp_rel(ms_BlockTagName__19CGenericGameStorage)
     /* 4A8 0088DE28 3247150C */  jal        strncmp
     /* 4AC 0088DE2C 05000624 */   addiu     $a2, $zero, 0x5
     /* 4B0 0088DE30 11004010 */  beqz       $v0, .L0088DE78
@@ -59,11 +59,11 @@ glabel func_0088DDA0
     /* 4C8 0088DE48 01000224 */  addiu      $v0, $zero, 0x1
     /* 4CC 0088DE4C 04000216 */  bne        $s0, $v0, .L0088DE60
     /* 4D0 0088DE50 9001A427 */   addiu     $a0, $sp, 0x190
-    /* 4D4 0088DE54 7450220C */  jal        func_008941D0
+    /* 4D4 0088DE54 7450220C */  jal        Extract__29CSimpleVariablesSaveStructureFRUi
     /* 4D8 0088DE58 EC02A527 */   addiu     $a1, $sp, 0x2EC
     /* 4DC 0088DE5C 00000000 */  nop
   .L0088DE60:
-    /* 4E0 0088DE60 603C220C */  jal        func_0088F180
+    /* 4E0 0088DE60 603C220C */  jal        CloseFile__19CGenericGameStorageFv
     /* 4E4 0088DE64 00000000 */   nop
     /* 4E8 0088DE68 E01280A3 */  sb         $zero, 0x12E0($gp) /* Failed to symbolize address 0x0066C4D0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 4EC 0088DE6C B2000010 */  b          .L0088E138
@@ -81,7 +81,7 @@ glabel func_0088DDA0
     /* 518 0088DE98 00000000 */   nop
     /* 51C 0088DE9C 00000000 */  nop
   jlabel .L0088DEA0
-    /* 520 0088DEA0 8C4F220C */  jal        func_00893E30
+    /* 520 0088DEA0 8C4F220C */  jal        Construct__29CSimpleVariablesSaveStructureFv
     /* 524 0088DEA4 9001A427 */   addiu     $a0, $sp, 0x190
     /* 528 0088DEA8 4000A427 */  addiu      $a0, $sp, 0x40
     /* 52C 0088DEAC AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
@@ -92,15 +92,15 @@ glabel func_0088DDA0
     /* 540 0088DEC0 DC128293 */  lbu        $v0, 0x12DC($gp) /* Failed to symbolize address 0x0066C4CC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 544 0088DEC4 84004014 */  bnez       $v0, .L0088E0D8
     /* 548 0088DEC8 4000A427 */   addiu     $a0, $sp, 0x40
-    /* 54C 0088DECC 7450220C */  jal        func_008941D0
+    /* 54C 0088DECC 7450220C */  jal        Extract__29CSimpleVariablesSaveStructureFRUi
     /* 550 0088DED0 EC02A527 */   addiu     $a1, $sp, 0x2EC
-    /* 554 0088DED4 EC3C220C */  jal        func_0088F3B0
+    /* 554 0088DED4 EC3C220C */  jal        GetCurrentVersionNumber__19CGenericGameStorageFv
     /* 558 0088DED8 EC02B28F */   lw        $s2, 0x2EC($sp)
     /* 55C 0088DEDC 7E004212 */  beq        $s2, $v0, .L0088E0D8
     /* 560 0088DEE0 9001A427 */   addiu     $a0, $sp, 0x190
-    /* 564 0088DEE4 7450220C */  jal        func_008941D0
+    /* 564 0088DEE4 7450220C */  jal        Extract__29CSimpleVariablesSaveStructureFRUi
     /* 568 0088DEE8 EC02A527 */   addiu     $a1, $sp, 0x2EC
-    /* 56C 0088DEEC 603C220C */  jal        func_0088F180
+    /* 56C 0088DEEC 603C220C */  jal        CloseFile__19CGenericGameStorageFv
     /* 570 0088DEF0 00000000 */   nop
     /* 574 0088DEF4 01000324 */  addiu      $v1, $zero, 0x1
     /* 578 0088DEF8 2D100000 */  daddu      $v0, $zero, $zero
@@ -232,7 +232,7 @@ glabel func_0088DDA0
     /* 718 0088E098 0F000010 */  b          .L0088E0D8
     /* 71C 0088E09C 00000000 */   nop
   jlabel .L0088E0A0
-    /* 720 0088E0A0 9060220C */  jal        func_00898240
+    /* 720 0088E0A0 9060220C */  jal        Load__17CStuntJumpManagerFv
     /* 724 0088E0A4 00000000 */   nop
     /* 728 0088E0A8 0B000010 */  b          .L0088E0D8
     /* 72C 0088E0AC 00000000 */   nop
@@ -242,12 +242,12 @@ glabel func_0088DDA0
     /* 738 0088E0B8 07000010 */  b          .L0088E0D8
     /* 73C 0088E0BC 00000000 */   nop
   jlabel .L0088E0C0
-    /* 740 0088E0C0 1062220C */  jal        func_00898840
+    /* 740 0088E0C0 1062220C */  jal        Load__20CAERadioTrackManagerFv
     /* 744 0088E0C4 00000000 */   nop
     /* 748 0088E0C8 03000010 */  b          .L0088E0D8
     /* 74C 0088E0CC 00000000 */   nop
   jlabel .L0088E0D0
-    /* 750 0088E0D0 B062220C */  jal        func_00898AC0
+    /* 750 0088E0D0 B062220C */  jal        LoadUser3dMarkers__10C3dMarkersFv
     /* 754 0088E0D4 00000000 */   nop
   jlabel .L0088E0D8
     /* 758 0088E0D8 DC128293 */  lbu        $v0, 0x12DC($gp) /* Failed to symbolize address 0x0066C4CC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -255,7 +255,7 @@ glabel func_0088DDA0
     /* 760 0088E0E0 2D200002 */   daddu     $a0, $s0, $zero
     /* 764 0088E0E4 5438220C */  jal        ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError
     /* 768 0088E0E8 01000524 */   addiu     $a1, $zero, 0x1
-    /* 76C 0088E0EC 603C220C */  jal        func_0088F180
+    /* 76C 0088E0EC 603C220C */  jal        CloseFile__19CGenericGameStorageFv
     /* 770 0088E0F0 00000000 */   nop
     /* 774 0088E0F4 E01280A3 */  sb         $zero, 0x12E0($gp) /* Failed to symbolize address 0x0066C4D0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 778 0088E0F8 0F000010 */  b          .L0088E138
@@ -265,7 +265,7 @@ glabel func_0088DDA0
     /* 784 0088E104 1C00022A */  slti       $v0, $s0, 0x1C
     /* 788 0088E108 3BFF4014 */  bnez       $v0, .L0088DDF8
     /* 78C 0088E10C 00000000 */   nop
-    /* 790 0088E110 603C220C */  jal        func_0088F180
+    /* 790 0088E110 603C220C */  jal        CloseFile__19CGenericGameStorageFv
     /* 794 0088E114 E01280A3 */   sb        $zero, 0x12E0($gp) /* Failed to symbolize address 0x0066C4D0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 798 0088E118 03004014 */  bnez       $v0, .L0088E128
     /* 79C 0088E11C 00000000 */   nop

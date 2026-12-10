@@ -84,10 +84,10 @@ glabel func_008910D0
     /* 3868 008911E8 000042AE */  sw         $v0, 0x0($s2)
     /* 386C 008911EC 0000828E */  lw         $v0, 0x0($s4)
     /* 3870 008911F0 3400428C */  lw         $v0, 0x34($v0)
-    /* 3874 008911F4 40D20D0C */  jal        func_00374900
+    /* 3874 008911F4 40D20D0C */  jal        RpSkinGetVertexBoneIndices
     /* 3878 008911F8 000022AE */   sw        $v0, 0x0($s1)
     /* 387C 008911FC 2D20E002 */  daddu      $a0, $s7, $zero
-    /* 3880 00891200 3ED20D0C */  jal        func_003748F8
+    /* 3880 00891200 3ED20D0C */  jal        RpSkinGetVertexBoneWeights
     /* 3884 00891204 000002AE */   sw        $v0, 0x0($s0)
     /* 3888 00891208 0000C2AE */  sw         $v0, 0x0($s6)
     /* 388C 0089120C 0100B526 */  addiu      $s5, $s5, 0x1
@@ -822,7 +822,7 @@ glabel func_008910D0
     /* 4328 00891CA8 00000000 */   nop
     /* 432C 00891CAC 00000000 */  nop
   .L00891CB0:
-    /* 4330 00891CB0 52EB0D0C */  jal        func_0037AD48
+    /* 4330 00891CB0 52EB0D0C */  jal        RpGeometryUnlock
     /* 4334 00891CB4 00000000 */   nop
     /* 4338 00891CB8 ACF20D0C */  jal        func_0037CAB0
     /* 433C 00891CBC 6001A48F */   lw        $a0, 0x160($sp)

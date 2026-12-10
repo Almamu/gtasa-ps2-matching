@@ -89,7 +89,7 @@ glabel func_00242C80
     /* 142F28 00242DA8 4C7D0C0C */  jal        Init__6CGlassFv
     /* 142F2C 00242DAC 840980A3 */   sb        $zero, %gp_rel(PlayerInFocus__6CWorld)($gp)
     /* 142F30 00242DB0 13000424 */  addiu      $a0, $zero, 0x13
-    /* 142F34 00242DB4 A00780A3 */  sb         $zero, %gp_rel(D_0066B990)($gp)
+    /* 142F34 00242DB4 A00780A3 */  sb         $zero, %gp_rel(gbLARiots_NoPoliceCars)($gp)
     /* 142F38 00242DB8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 142F3C 00242DBC 9C0780A3 */   sb        $zero, %gp_rel(gbLARiots)($gp)
     /* 142F40 00242DC0 B4E2070C */  jal        func_001F8AD0

@@ -761,9 +761,9 @@ glabel func_0049AB10
     /* 39B740 0049B5C0 0D004006 */  bltz       $s2, .L0049B5F8
     /* 39B744 0049B5C4 1400412A */   slti      $at, $s2, 0x14
     /* 39B748 0049B5C8 0B002010 */  beqz       $at, .L0049B5F8
-    /* 39B74C 0049B5CC 6F00043C */   lui       $a0, %hi(D_006F5610)
+    /* 39B74C 0049B5CC 6F00043C */   lui       $a0, %hi(ScriptResourceManager__11CTheScripts)
     /* 39B750 0049B5D0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 39B754 0049B5D4 10568424 */  addiu      $a0, $a0, %lo(D_006F5610)
+    /* 39B754 0049B5D4 10568424 */  addiu      $a0, $a0, %lo(ScriptResourceManager__11CTheScripts)
     /* 39B758 0049B5D8 03000624 */  addiu      $a2, $zero, 0x3
     /* 39B75C 0049B5DC 2403140C */  jal        RemoveFromResourceManager__22CScriptResourceManagerFiUiP14CRunningScript
     /* 39B760 0049B5E0 2D382002 */   daddu     $a3, $s1, $zero

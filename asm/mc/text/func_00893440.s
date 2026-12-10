@@ -349,7 +349,7 @@ glabel func_00893440
   .L00893900:
     /* 5F80 00893900 CC1B0F0C */  jal        DoGameSpecificStuffBeforeSave__19CGenericGameStorageFv
     /* 5F84 00893904 00000000 */   nop
-    /* 5F88 00893908 8036220C */  jal        func_0088DA00
+    /* 5F88 00893908 8036220C */  jal        GenericSave__19CGenericGameStorageFi
     /* 5F8C 0089390C 00000000 */   nop
   .L00893910:
     /* 5F90 00893910 40100B0C */  jal        FlushRequestList__10CStreamingFv

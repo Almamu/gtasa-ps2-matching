@@ -390,7 +390,7 @@ glabel func_00893FA0
     /* 6BC8 00894548 E8030524 */  addiu      $a1, $zero, 0x3E8
     /* 6BCC 0089454C C01A0300 */  sll        $v1, $v1, 11
     /* 6BD0 00894550 21104300 */  addu       $v0, $v0, $v1
-    /* 6BD4 00894554 0458220C */  jal        func_00896010
+    /* 6BD4 00894554 0458220C */  jal        Init__20CLinkList_LT_P7CEntity_GT_Fi
     /* 6BD8 00894558 5C0D82AF */   sw        $v0, 0xD5C($gp) /* Failed to symbolize address 0x0066BF4C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6BDC 0089455C 01000324 */  addiu      $v1, $zero, 0x1
     /* 6BE0 00894560 07000010 */  b          .L00894580

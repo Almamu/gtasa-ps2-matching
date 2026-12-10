@@ -364,7 +364,7 @@ glabel func_00892750
     /* 52E0 00892C60 00080046 */  add.s      $f0, $f1, $f0
     /* 52E4 00892C64 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 52E8 00892C68 00000244 */  mfc1       $v0, $f0
-    /* 52EC 00892C6C 8851220C */  jal        func_00894620
+    /* 52EC 00892C6C 8851220C */  jal        FindNearestColour__15CClothesBuilderFP6RwRGBA
     /* 52F0 00892C70 000082A2 */   sb        $v0, 0x0($s4)
     /* 52F4 00892C74 000002A2 */  sb         $v0, 0x0($s0)
     /* 52F8 00892C78 01005226 */  addiu      $s2, $s2, 0x1

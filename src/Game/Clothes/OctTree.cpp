@@ -1,4 +1,6 @@
 #include "OctTree.h"
+#pragma auto_inline on  // the PS2 inlines the recursive calls six deep (CLOTHES.PM: empty 0x88DAE0 is 0x2C8 bytes)
+#pragma inline_depth(6)
 #include "../Core/dma.h"
 #include "../Templates/Pool.h"
 
@@ -86,9 +88,10 @@ void COctTree::RemoveChildren()
 
 Int32 COctTree::NoOfChildren()
 {
+    Int32 i;
     Int32 no = 0;
 
-    for (Int32 i = 0; i < OCTTREE_NUM_CHILDREN; i++)
+    for (i = 0; i < OCTTREE_NUM_CHILDREN; i++)
     {
         if (nextIndex[i] >= 0)
             no++;
@@ -135,9 +138,9 @@ void COctTree::ReduceTree()
 
 bool COctTree::InsertTree(UInt8 r, UInt8 g, UInt8 b)
 {
-    Int32 branch = (((r << ms_level) >> (OCTTREE_COLOUR_BITS - 3)) & 4) +
-                   (((g << ms_level) >> (OCTTREE_COLOUR_BITS - 2)) & 2) +
-                   (((b << ms_level) >> (OCTTREE_COLOUR_BITS - 1)) & 1);
+    Int32 branch = (((r << ms_level) & 0x80) >> (OCTTREE_COLOUR_BITS - 3)) +
+                   (((g << ms_level) & 0x80) >> (OCTTREE_COLOUR_BITS - 2)) +
+                   (((b << ms_level) & 0x80) >> (OCTTREE_COLOUR_BITS - 1));
 
     ms_level++;
 
@@ -209,10 +212,11 @@ int32 COctTree::FindNearestColour(UInt8 r, UInt8 g, UInt8 b)
 {
     COctTree *pNode = this;
 
-    while (!pNode->leaf)
+    // the PS2 masks each channel's top bit before shifting it into place (0x88E760), as InsertTree
+    while (pNode->leaf == false)
     {
-        int32 branch = ((r >> (OCTTREE_COLOUR_BITS - 3)) & 4) + ((g >> (OCTTREE_COLOUR_BITS - 2)) & 2) +
-                       (b >> (OCTTREE_COLOUR_BITS - 1));
+        int32 branch = ((r & 0x80) >> (OCTTREE_COLOUR_BITS - 3)) + ((g & 0x80) >> (OCTTREE_COLOUR_BITS - 2)) +
+                       ((b & 0x80) >> (OCTTREE_COLOUR_BITS - 1));
 
         pNode = octTreePool.GetSlot(pNode->nextIndex[branch]);
         r <<= 1;
@@ -263,13 +267,14 @@ bool COctTreeBase::Insert(UInt8 r, UInt8 g, UInt8 b)
             return true;
         }
 
-        if (!ms_bFailed)
-            return false;
-
-        octReducible = NULL;
-        ReduceTree();
-        noOfColsLeft += octReducible->NoOfChildren() - 1;
-        octReducible->Chop();
+        // the PS2 reduces only when the insert failed for want of nodes, and the loop's test ends it otherwise (0x88EAF0)
+        if (ms_bFailed)
+        {
+            octReducible = NULL;
+            ReduceTree();
+            noOfColsLeft += octReducible->NoOfChildren() - 1;
+            octReducible->Chop();
+        }
     } while (ms_bFailed);
 
     return false;

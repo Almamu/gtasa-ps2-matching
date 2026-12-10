@@ -1,6 +1,3 @@
-g_tmp_buffer = 0x66CC98;
-g_tmp_buffer_size = 0x66CC9C;
-g_tmp_buffer_offset = 0x66CCA0;
 D_008A26C1 = 0x8A26C1;
 D_008A26F1 = 0x8A26F1;
 D_008A2721 = 0x8A2721;

@@ -37,7 +37,7 @@ glabel func_0037CEF0
     /* 27D0D0 0037CF50 3000A38F */  lw         $v1, 0x30($sp)
     /* 27D0D4 0037CF54 3F004314 */  bne        $v0, $v1, .L0037D054
     /* 27D0D8 0037CF58 2D100000 */   daddu     $v0, $zero, $zero
-    /* 27D0DC 0037CF5C 5CF40D0C */  jal        func_0037D170
+    /* 27D0DC 0037CF5C 5CF40D0C */  jal        RpLightCreate
     /* 27D0E0 0037CF60 1600A493 */   lbu       $a0, 0x16($sp)
     /* 27D0E4 0037CF64 2D804000 */  daddu      $s0, $v0, $zero
     /* 27D0E8 0037CF68 39000012 */  beqz       $s0, .L0037D050

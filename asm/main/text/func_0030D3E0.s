@@ -110,10 +110,10 @@ glabel func_0030D3E0
     /* 20D6D0 0030D550 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 20D6D4 0030D554 01000524 */   addiu     $a1, $zero, 0x1
     /* 20D6D8 0030D558 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 20D6DC 0030D55C 6F00043C */  lui        $a0, %hi(D_006F5610)
+    /* 20D6DC 0030D55C 6F00043C */  lui        $a0, %hi(ScriptResourceManager__11CTheScripts)
     /* 20D6E0 0030D560 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 20D6E4 0030D564 2D384002 */  daddu      $a3, $s2, $zero
-    /* 20D6E8 0030D568 10568424 */  addiu      $a0, $a0, %lo(D_006F5610)
+    /* 20D6E8 0030D568 10568424 */  addiu      $a0, $a0, %lo(ScriptResourceManager__11CTheScripts)
     /* 20D6EC 0030D56C 02000624 */  addiu      $a2, $zero, 0x2
     /* 20D6F0 0030D570 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 20D6F4 0030D574 7000013C */  lui        $at, %hi(ScriptParams)

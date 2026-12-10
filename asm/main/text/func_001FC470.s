@@ -825,7 +825,7 @@ glabel func_001FC470
     /* FD1A8 001FD028 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* FD1AC 001FD02C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FD1B0 001FD030 B4E0268C */  lw         $a2, %lo(D_006FE0B4)($at)
-    /* FD1B4 001FD034 DC3E060C */  jal        func_0018FB70
+    /* FD1B4 001FD034 DC3E060C */  jal        __ct__13CEmergencyPedFUiUi
     /* FD1B8 001FD038 2D204000 */   daddu     $a0, $v0, $zero
     /* FD1BC 001FD03C 00000000 */  nop
   .L001FD040:

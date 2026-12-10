@@ -43,7 +43,7 @@ glabel LoadPathSplines__7CCameraFi
     /* 4DAC 0089272C FAFF4014 */  bnez       $v0, .L00892718
     /* 4DB0 00892730 00000000 */   nop
   .L00892734:
-    /* 4DB4 00892734 544D220C */  jal        func_00893550
+    /* 4DB4 00892734 544D220C */  jal        DeleteCutSceneCamDataMemory__7CCameraFv
     /* 4DB8 00892738 2D200002 */   daddu     $a0, $s0, $zero
     /* 4DBC 0089273C 2D208002 */  daddu      $a0, $s4, $zero
     /* 4DC0 00892740 8C00A0AF */  sw         $zero, 0x8C($sp)

@@ -62,14 +62,14 @@ glabel func_0037C540
   .L0037C5FC:
     /* 27C77C 0037C5FC 2D206002 */  daddu      $a0, $s3, $zero
     /* 27C780 0037C600 2D808002 */  daddu      $s0, $s4, $zero
-    /* 27C784 0037C604 FAE80D0C */  jal        func_0037A3E8
+    /* 27C784 0037C604 FAE80D0C */  jal        RpMorphTargetCalcBoundingSphere
     /* 27C788 0037C608 04008524 */   addiu     $a1, $a0, 0x4
     /* 27C78C 0037C60C 1800438E */  lw         $v1, 0x18($s2)
     /* 27C790 0037C610 2A180302 */  slt        $v1, $s0, $v1
     /* 27C794 0037C614 DEFF6014 */  bnez       $v1, .L0037C590
     /* 27C798 0037C618 18181602 */   mult      $v1, $s0, $s6
   .L0037C61C:
-    /* 27C79C 0037C61C 52EB0D0C */  jal        func_0037AD48
+    /* 27C79C 0037C61C 52EB0D0C */  jal        RpGeometryUnlock
     /* 27C7A0 0037C620 2D204002 */   daddu     $a0, $s2, $zero
     /* 27C7A4 0037C624 04004014 */  bnez       $v0, .L0037C638
     /* 27C7A8 0037C628 2D104002 */   daddu     $v0, $s2, $zero

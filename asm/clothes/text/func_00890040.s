@@ -202,7 +202,7 @@ glabel func_00890040
     /* 2970 008902F0 2D282002 */  daddu      $a1, $s1, $zero
     /* 2974 008902F4 2001A0E7 */  swc1       $f0, 0x120($sp)
     /* 2978 008902F8 740040C6 */  lwc1       $f0, 0x74($s2)
-    /* 297C 008902FC DC3E220C */  jal        func_0088FB70
+    /* 297C 008902FC DC3E220C */  jal        PreprocessClothesDesc__15CClothesBuilderFR15CPedClothesDescb
     /* 2980 00890300 2401A0E7 */   swc1      $f0, 0x124($sp)
     /* 2984 00890304 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 2988 00890308 AC01A527 */  addiu      $a1, $sp, 0x1AC
@@ -296,7 +296,7 @@ glabel func_00890040
     /* 2AD4 00890454 9401A727 */  addiu      $a3, $sp, 0x194
     /* 2AD8 00890458 0A000824 */  addiu      $t0, $zero, 0xA
     /* 2ADC 0089045C 3001A927 */  addiu      $t1, $sp, 0x130
-    /* 2AE0 00890460 D047220C */  jal        func_00891F40
+    /* 2AE0 00890460 D047220C */  jal        ConstructGeometryAndSkinArrays__15CClothesBuilderFP16RpHAnimHierarchyPP10RpGeometryPP15RwMatrixWeightsPPUiUiPP10RpGeometryPP10RpMaterial
     /* 2AE4 00890464 6001AA27 */   addiu     $t2, $sp, 0x160
     /* 2AE8 00890468 9C01A28F */  lw         $v0, 0x19C($sp)
     /* 2AEC 0089046C 1400518C */  lw         $s1, 0x14($v0)

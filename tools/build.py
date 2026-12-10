@@ -290,11 +290,18 @@ def copy_name(sym: str, addr: int) -> str:
     return f"{mwobj.section_suffix(sym)}$0x{addr:08X}"  # no @ in a global: ld reads it as a symbol version
 
 
+def own_name(sym: str) -> str:
+    """the name an overlay's own copy of an inline function the main executable has too goes by in the overlay's
+    link (main's name is main's copy there)"""
+    return f"{sym}$overlay"
+
+
 def unit_constants(unit: dict) -> dict[str, int]:
     """the unit's constants by address, their copies (tools/auto-match.py's `copies`: function -> constants the game
-    has a second copy of for it) included"""
+    has a second copy of for it) included, and an overlay's own copies of inline functions main has (`own`)"""
     copies = {copy_name(s.split(":")[0], a): a for syms in (unit.get("copies") or {}).values() for s, a in syms.items()}
-    return {**(unit.get("constants") or {}), **copies}
+    own = {own_name(s): a for s, a in (unit.get("own") or {}).items()}
+    return {**(unit.get("constants") or {}), **copies, **own}
 
 
 def lowest_bit_alignment(addr: int) -> int:
@@ -405,6 +412,14 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     mwobj.rename_symbols(obj)  # template instances' names (mwobj.linker_name)
     sections = mwobj.split_sections(obj)
     mwobj.weaken_inline_copies(obj)
+    # an overlay's own copies of inline functions the main executable has too (CLink::Insert: tools/auto-match.py's
+    # `own`, placed by the unit listing them): every unit of the overlay calls the overlay's, under a name of its own
+    # (main's name is main's copy in the overlay's link)
+    target = next(k for k, v in TARGETS.items() if v is t)
+    own = {s: own_name(s) for u in units(target) for s in u.get("own") or {} if s in sections}
+    if own:
+        mwobj.rename_symbols(obj, own)
+        sections.update({own[s]: sections.pop(s) for s in own})
     addrs = symbol_addresses(t)
     # constants the game has a second copy of for one function (two copies of a float the compiler pools into
     # one): a copy of the constant in a section of its own, which that function's relocations go to
@@ -534,6 +549,21 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
         assert n == 1, f"{ld}: no section at 0x{fixed:X}"
     script = link_headers(script, t)
     script = link_units(script, t, unit_objs, nonmatching)
+    if name != "main":
+        # an overlay's code, initialised data and .bss each end padded to 0x80 (all eight's): the asm's last file has
+        # the padding, a unit's object in its place doesn't
+        script = re.sub(rf"^(\s*)({re.escape(name)}_(TEXT|DATA|BSS)_END = \.;)", r"\1. = ALIGN(0x80);\n\1\2", script,
+                        flags=re.M)
+        # and so does its read-only data, before its static initialisers' code (the first one its table names)
+        ctors = t["asm"] / "data/ctors.ctor.s"
+        if ctors.exists() and (m := re.search(r"\.word (\S+)", ctors.read_text())):
+            addr = symbol_addresses(t).get(m.group(1))
+            if addr is None and (d := re.fullmatch(r"D_([0-9A-F]{8})", m.group(1))):
+                addr = int(d.group(1), 16)
+            asm, _ = asm_objects(t).get(addr, (None, None))
+            if asm:
+                script = re.sub(rf"^(\s*)(build/{re.escape(asm)}\.o\()", r"\1. = ALIGN(0x80);\n\1\2", script, count=1,
+                                flags=re.M)
     patched = out_dir / (t["ld"] + ".patched")
     patched.write_text(script)
 

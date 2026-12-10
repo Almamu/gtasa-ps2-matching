@@ -1032,10 +1032,10 @@ glabel func_0030BF90
     /* 20CFC8 0030CE48 60330B0C */  jal        RequestSpecialChar__10CStreamingFiPCci
     /* 20CFCC 0030CE4C 30000624 */   addiu     $a2, $zero, 0x30
     /* 20CFD0 0030CE50 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 20CFD4 0030CE54 6F00043C */  lui        $a0, %hi(D_006F5610)
+    /* 20CFD4 0030CE54 6F00043C */  lui        $a0, %hi(ScriptResourceManager__11CTheScripts)
     /* 20CFD8 0030CE58 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 20CFDC 0030CE5C 2D384002 */  daddu      $a3, $s2, $zero
-    /* 20CFE0 0030CE60 10568424 */  addiu      $a0, $a0, %lo(D_006F5610)
+    /* 20CFE0 0030CE60 10568424 */  addiu      $a0, $a0, %lo(ScriptResourceManager__11CTheScripts)
     /* 20CFE4 0030CE64 02000624 */  addiu      $a2, $zero, 0x2
     /* 20CFE8 0030CE68 0003140C */  jal        AddToResourceManager__22CScriptResourceManagerFiUiP14CRunningScript
     /* 20CFEC 0030CE6C 22014524 */   addiu     $a1, $v0, 0x122
@@ -1174,10 +1174,10 @@ glabel func_0030BF90
     /* 20D1D0 0030D050 2D200002 */  daddu      $a0, $s0, $zero
     /* 20D1D4 0030D054 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 20D1D8 0030D058 30000524 */   addiu     $a1, $zero, 0x30
-    /* 20D1DC 0030D05C 6F00043C */  lui        $a0, %hi(D_006F5610)
+    /* 20D1DC 0030D05C 6F00043C */  lui        $a0, %hi(ScriptResourceManager__11CTheScripts)
     /* 20D1E0 0030D060 2D280002 */  daddu      $a1, $s0, $zero
     /* 20D1E4 0030D064 2D384002 */  daddu      $a3, $s2, $zero
-    /* 20D1E8 0030D068 10568424 */  addiu      $a0, $a0, %lo(D_006F5610)
+    /* 20D1E8 0030D068 10568424 */  addiu      $a0, $a0, %lo(ScriptResourceManager__11CTheScripts)
     /* 20D1EC 0030D06C 0003140C */  jal        AddToResourceManager__22CScriptResourceManagerFiUiP14CRunningScript
     /* 20D1F0 0030D070 02000624 */   addiu     $a2, $zero, 0x2
     /* 20D1F4 0030D074 CE000010 */  b          .L0030D3B0
@@ -1234,9 +1234,9 @@ glabel func_0030BF90
     /* 20D2B0 0030D130 0000508C */  lw         $s0, 0x0($v0)
     /* 20D2B4 0030D134 00000000 */  nop
   .L0030D138:
-    /* 20D2B8 0030D138 6F00043C */  lui        $a0, %hi(D_006F5610)
+    /* 20D2B8 0030D138 6F00043C */  lui        $a0, %hi(ScriptResourceManager__11CTheScripts)
     /* 20D2BC 0030D13C 2D384002 */  daddu      $a3, $s2, $zero
-    /* 20D2C0 0030D140 10568424 */  addiu      $a0, $a0, %lo(D_006F5610)
+    /* 20D2C0 0030D140 10568424 */  addiu      $a0, $a0, %lo(ScriptResourceManager__11CTheScripts)
     /* 20D2C4 0030D144 2D280002 */  daddu      $a1, $s0, $zero
     /* 20D2C8 0030D148 2403140C */  jal        RemoveFromResourceManager__22CScriptResourceManagerFiUiP14CRunningScript
     /* 20D2CC 0030D14C 02000624 */   addiu     $a2, $zero, 0x2

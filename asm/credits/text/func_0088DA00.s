@@ -74,7 +74,7 @@ glabel func_0088DA00
     /* 16C 0088DAEC 46630046 */   mov.s     $f13, $f12
     /* 170 0088DAF0 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 174 0088DAF4 00608244 */  mtc1       $v0, $f12
-    /* 178 0088DAF8 9052220C */  jal        func_00894A40
+    /* 178 0088DAF8 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 17C 0088DAFC 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 180 0088DB00 6A00043C */  lui        $a0, %hi(TheText)
     /* 184 0088DB04 B0DC8527 */  addiu      $a1, $gp, %gp_rel(D_00668EA0)
@@ -100,7 +100,7 @@ glabel func_0088DA00
     /* 1D4 0088DB54 46630046 */   mov.s     $f13, $f12
     /* 1D8 0088DB58 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1DC 0088DB5C 00608244 */  mtc1       $v0, $f12
-    /* 1E0 0088DB60 9052220C */  jal        func_00894A40
+    /* 1E0 0088DB60 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1E4 0088DB64 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1E8 0088DB68 6A00043C */  lui        $a0, %hi(TheText)
     /* 1EC 0088DB6C C0DC8527 */  addiu      $a1, $gp, %gp_rel(D_00668EB0)
@@ -126,7 +126,7 @@ glabel func_0088DA00
     /* 23C 0088DBBC 46630046 */   mov.s     $f13, $f12
     /* 240 0088DBC0 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 244 0088DBC4 00608244 */  mtc1       $v0, $f12
-    /* 248 0088DBC8 9052220C */  jal        func_00894A40
+    /* 248 0088DBC8 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 24C 0088DBCC 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 250 0088DBD0 6A00043C */  lui        $a0, %hi(TheText)
     /* 254 0088DBD4 D0DC8527 */  addiu      $a1, $gp, %gp_rel(D_00668EC0)
@@ -163,7 +163,7 @@ glabel func_0088DA00
     /* 2D0 0088DC50 46630046 */   mov.s     $f13, $f12
     /* 2D4 0088DC54 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2D8 0088DC58 00608244 */  mtc1       $v0, $f12
-    /* 2DC 0088DC5C 9052220C */  jal        func_00894A40
+    /* 2DC 0088DC5C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2E0 0088DC60 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2E4 0088DC64 6A00043C */  lui        $a0, %hi(TheText)
     /* 2E8 0088DC68 E8DC8527 */  addiu      $a1, $gp, %gp_rel(D_00668ED8)
@@ -189,7 +189,7 @@ glabel func_0088DA00
     /* 338 0088DCB8 46630046 */   mov.s     $f13, $f12
     /* 33C 0088DCBC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 340 0088DCC0 00608244 */  mtc1       $v0, $f12
-    /* 344 0088DCC4 9052220C */  jal        func_00894A40
+    /* 344 0088DCC4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 348 0088DCC8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 34C 0088DCCC 6A00043C */  lui        $a0, %hi(TheText)
     /* 350 0088DCD0 F8DC8527 */  addiu      $a1, $gp, %gp_rel(D_00668EE8)
@@ -237,7 +237,7 @@ glabel func_0088DA00
     /* 3F8 0088DD78 46630046 */   mov.s     $f13, $f12
     /* 3FC 0088DD7C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 400 0088DD80 00608244 */  mtc1       $v0, $f12
-    /* 404 0088DD84 9052220C */  jal        func_00894A40
+    /* 404 0088DD84 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 408 0088DD88 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 40C 0088DD8C 6A00043C */  lui        $a0, %hi(TheText)
     /* 410 0088DD90 18DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668F08)
@@ -263,7 +263,7 @@ glabel func_0088DA00
     /* 460 0088DDE0 46630046 */   mov.s     $f13, $f12
     /* 464 0088DDE4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 468 0088DDE8 00608244 */  mtc1       $v0, $f12
-    /* 46C 0088DDEC 9052220C */  jal        func_00894A40
+    /* 46C 0088DDEC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 470 0088DDF0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 474 0088DDF4 6A00043C */  lui        $a0, %hi(TheText)
     /* 478 0088DDF8 28DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668F18)
@@ -289,7 +289,7 @@ glabel func_0088DA00
     /* 4C8 0088DE48 46630046 */   mov.s     $f13, $f12
     /* 4CC 0088DE4C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 4D0 0088DE50 00608244 */  mtc1       $v0, $f12
-    /* 4D4 0088DE54 9052220C */  jal        func_00894A40
+    /* 4D4 0088DE54 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 4D8 0088DE58 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 4DC 0088DE5C 6A00043C */  lui        $a0, %hi(TheText)
     /* 4E0 0088DE60 38DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668F28)
@@ -348,7 +348,7 @@ glabel func_0088DA00
     /* 5B4 0088DF34 46630046 */   mov.s     $f13, $f12
     /* 5B8 0088DF38 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 5BC 0088DF3C 00608244 */  mtc1       $v0, $f12
-    /* 5C0 0088DF40 9052220C */  jal        func_00894A40
+    /* 5C0 0088DF40 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 5C4 0088DF44 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 5C8 0088DF48 6A00043C */  lui        $a0, %hi(TheText)
     /* 5CC 0088DF4C 60DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668F50)
@@ -396,7 +396,7 @@ glabel func_0088DA00
     /* 674 0088DFF4 46630046 */   mov.s     $f13, $f12
     /* 678 0088DFF8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 67C 0088DFFC 00608244 */  mtc1       $v0, $f12
-    /* 680 0088E000 9052220C */  jal        func_00894A40
+    /* 680 0088E000 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 684 0088E004 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 688 0088E008 6A00043C */  lui        $a0, %hi(TheText)
     /* 68C 0088E00C 80DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668F70)
@@ -422,7 +422,7 @@ glabel func_0088DA00
     /* 6DC 0088E05C 46630046 */   mov.s     $f13, $f12
     /* 6E0 0088E060 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 6E4 0088E064 00608244 */  mtc1       $v0, $f12
-    /* 6E8 0088E068 9052220C */  jal        func_00894A40
+    /* 6E8 0088E068 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 6EC 0088E06C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 6F0 0088E070 6A00043C */  lui        $a0, %hi(TheText)
     /* 6F4 0088E074 90DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668F80)
@@ -448,7 +448,7 @@ glabel func_0088DA00
     /* 744 0088E0C4 46630046 */   mov.s     $f13, $f12
     /* 748 0088E0C8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 74C 0088E0CC 00608244 */  mtc1       $v0, $f12
-    /* 750 0088E0D0 9052220C */  jal        func_00894A40
+    /* 750 0088E0D0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 754 0088E0D4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 758 0088E0D8 6A00043C */  lui        $a0, %hi(TheText)
     /* 75C 0088E0DC A0DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668F90)
@@ -507,7 +507,7 @@ glabel func_0088DA00
     /* 830 0088E1B0 46630046 */   mov.s     $f13, $f12
     /* 834 0088E1B4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 838 0088E1B8 00608244 */  mtc1       $v0, $f12
-    /* 83C 0088E1BC 9052220C */  jal        func_00894A40
+    /* 83C 0088E1BC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 840 0088E1C0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 844 0088E1C4 6A00043C */  lui        $a0, %hi(TheText)
     /* 848 0088E1C8 C8DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668FB8)
@@ -533,7 +533,7 @@ glabel func_0088DA00
     /* 898 0088E218 46630046 */   mov.s     $f13, $f12
     /* 89C 0088E21C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 8A0 0088E220 00608244 */  mtc1       $v0, $f12
-    /* 8A4 0088E224 9052220C */  jal        func_00894A40
+    /* 8A4 0088E224 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 8A8 0088E228 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 8AC 0088E22C 6A00043C */  lui        $a0, %hi(TheText)
     /* 8B0 0088E230 D8DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668FC8)
@@ -581,7 +581,7 @@ glabel func_0088DA00
     /* 958 0088E2D8 46630046 */   mov.s     $f13, $f12
     /* 95C 0088E2DC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 960 0088E2E0 00608244 */  mtc1       $v0, $f12
-    /* 964 0088E2E4 9052220C */  jal        func_00894A40
+    /* 964 0088E2E4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 968 0088E2E8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 96C 0088E2EC 6A00043C */  lui        $a0, %hi(TheText)
     /* 970 0088E2F0 F8DD8527 */  addiu      $a1, $gp, %gp_rel(D_00668FE8)
@@ -607,7 +607,7 @@ glabel func_0088DA00
     /* 9C0 0088E340 46630046 */   mov.s     $f13, $f12
     /* 9C4 0088E344 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 9C8 0088E348 00608244 */  mtc1       $v0, $f12
-    /* 9CC 0088E34C 9052220C */  jal        func_00894A40
+    /* 9CC 0088E34C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 9D0 0088E350 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 9D4 0088E354 6A00043C */  lui        $a0, %hi(TheText)
     /* 9D8 0088E358 08DE8527 */  addiu      $a1, $gp, %gp_rel(D_00668FF8)
@@ -644,7 +644,7 @@ glabel func_0088DA00
     /* A54 0088E3D4 46630046 */   mov.s     $f13, $f12
     /* A58 0088E3D8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* A5C 0088E3DC 00608244 */  mtc1       $v0, $f12
-    /* A60 0088E3E0 9052220C */  jal        func_00894A40
+    /* A60 0088E3E0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* A64 0088E3E4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* A68 0088E3E8 6A00043C */  lui        $a0, %hi(TheText)
     /* A6C 0088E3EC 20DE8527 */  addiu      $a1, $gp, %gp_rel(D_00669010)
@@ -670,7 +670,7 @@ glabel func_0088DA00
     /* ABC 0088E43C 46630046 */   mov.s     $f13, $f12
     /* AC0 0088E440 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* AC4 0088E444 00608244 */  mtc1       $v0, $f12
-    /* AC8 0088E448 9052220C */  jal        func_00894A40
+    /* AC8 0088E448 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* ACC 0088E44C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* AD0 0088E450 6A00043C */  lui        $a0, %hi(TheText)
     /* AD4 0088E454 30DE8527 */  addiu      $a1, $gp, %gp_rel(D_00669020)
@@ -718,7 +718,7 @@ glabel func_0088DA00
     /* B7C 0088E4FC 46630046 */   mov.s     $f13, $f12
     /* B80 0088E500 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* B84 0088E504 00608244 */  mtc1       $v0, $f12
-    /* B88 0088E508 9052220C */  jal        func_00894A40
+    /* B88 0088E508 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* B8C 0088E50C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* B90 0088E510 6A00043C */  lui        $a0, %hi(TheText)
     /* B94 0088E514 50DE8527 */  addiu      $a1, $gp, %gp_rel(D_00669040)
@@ -744,7 +744,7 @@ glabel func_0088DA00
     /* BE4 0088E564 46630046 */   mov.s     $f13, $f12
     /* BE8 0088E568 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* BEC 0088E56C 00608244 */  mtc1       $v0, $f12
-    /* BF0 0088E570 9052220C */  jal        func_00894A40
+    /* BF0 0088E570 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* BF4 0088E574 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* BF8 0088E578 6A00043C */  lui        $a0, %hi(TheText)
     /* BFC 0088E57C 60DE8527 */  addiu      $a1, $gp, %gp_rel(D_00669050)
@@ -803,7 +803,7 @@ glabel func_0088DA00
     /* CD0 0088E650 46630046 */   mov.s     $f13, $f12
     /* CD4 0088E654 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* CD8 0088E658 00608244 */  mtc1       $v0, $f12
-    /* CDC 0088E65C 9052220C */  jal        func_00894A40
+    /* CDC 0088E65C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* CE0 0088E660 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* CE4 0088E664 6A00043C */  lui        $a0, %hi(TheText)
     /* CE8 0088E668 88DE8527 */  addiu      $a1, $gp, %gp_rel(D_00669078)
@@ -829,7 +829,7 @@ glabel func_0088DA00
     /* D38 0088E6B8 46630046 */   mov.s     $f13, $f12
     /* D3C 0088E6BC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* D40 0088E6C0 00608244 */  mtc1       $v0, $f12
-    /* D44 0088E6C4 9052220C */  jal        func_00894A40
+    /* D44 0088E6C4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* D48 0088E6C8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* D4C 0088E6CC 6A00043C */  lui        $a0, %hi(TheText)
     /* D50 0088E6D0 98DE8527 */  addiu      $a1, $gp, %gp_rel(D_00669088)
@@ -866,7 +866,7 @@ glabel func_0088DA00
     /* DCC 0088E74C 46630046 */   mov.s     $f13, $f12
     /* DD0 0088E750 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* DD4 0088E754 00608244 */  mtc1       $v0, $f12
-    /* DD8 0088E758 9052220C */  jal        func_00894A40
+    /* DD8 0088E758 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* DDC 0088E75C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* DE0 0088E760 6A00043C */  lui        $a0, %hi(TheText)
     /* DE4 0088E764 B0DE8527 */  addiu      $a1, $gp, %gp_rel(D_006690A0)
@@ -892,7 +892,7 @@ glabel func_0088DA00
     /* E34 0088E7B4 46630046 */   mov.s     $f13, $f12
     /* E38 0088E7B8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* E3C 0088E7BC 00608244 */  mtc1       $v0, $f12
-    /* E40 0088E7C0 9052220C */  jal        func_00894A40
+    /* E40 0088E7C0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* E44 0088E7C4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* E48 0088E7C8 6A00043C */  lui        $a0, %hi(TheText)
     /* E4C 0088E7CC C0DE8527 */  addiu      $a1, $gp, %gp_rel(D_006690B0)
@@ -951,7 +951,7 @@ glabel func_0088DA00
     /* F20 0088E8A0 46630046 */   mov.s     $f13, $f12
     /* F24 0088E8A4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* F28 0088E8A8 00608244 */  mtc1       $v0, $f12
-    /* F2C 0088E8AC 9052220C */  jal        func_00894A40
+    /* F2C 0088E8AC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* F30 0088E8B0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* F34 0088E8B4 6A00043C */  lui        $a0, %hi(TheText)
     /* F38 0088E8B8 E8DE8527 */  addiu      $a1, $gp, %gp_rel(D_006690D8)
@@ -977,7 +977,7 @@ glabel func_0088DA00
     /* F88 0088E908 46630046 */   mov.s     $f13, $f12
     /* F8C 0088E90C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* F90 0088E910 00608244 */  mtc1       $v0, $f12
-    /* F94 0088E914 9052220C */  jal        func_00894A40
+    /* F94 0088E914 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* F98 0088E918 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* F9C 0088E91C 6A00043C */  lui        $a0, %hi(TheText)
     /* FA0 0088E920 F8DE8527 */  addiu      $a1, $gp, %gp_rel(D_006690E8)
@@ -1003,7 +1003,7 @@ glabel func_0088DA00
     /* FF0 0088E970 46630046 */   mov.s     $f13, $f12
     /* FF4 0088E974 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* FF8 0088E978 00608244 */  mtc1       $v0, $f12
-    /* FFC 0088E97C 9052220C */  jal        func_00894A40
+    /* FFC 0088E97C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1000 0088E980 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1004 0088E984 6A00043C */  lui        $a0, %hi(TheText)
     /* 1008 0088E988 08DF8527 */  addiu      $a1, $gp, %gp_rel(D_006690F8)
@@ -1040,7 +1040,7 @@ glabel func_0088DA00
     /* 1084 0088EA04 46630046 */   mov.s     $f13, $f12
     /* 1088 0088EA08 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 108C 0088EA0C 00608244 */  mtc1       $v0, $f12
-    /* 1090 0088EA10 9052220C */  jal        func_00894A40
+    /* 1090 0088EA10 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1094 0088EA14 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1098 0088EA18 6A00043C */  lui        $a0, %hi(TheText)
     /* 109C 0088EA1C 20DF8527 */  addiu      $a1, $gp, %gp_rel(D_00669110)
@@ -1077,7 +1077,7 @@ glabel func_0088DA00
     /* 1118 0088EA98 46630046 */   mov.s     $f13, $f12
     /* 111C 0088EA9C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1120 0088EAA0 00608244 */  mtc1       $v0, $f12
-    /* 1124 0088EAA4 9052220C */  jal        func_00894A40
+    /* 1124 0088EAA4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1128 0088EAA8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 112C 0088EAAC 6A00043C */  lui        $a0, %hi(TheText)
     /* 1130 0088EAB0 38DF8527 */  addiu      $a1, $gp, %gp_rel(D_00669128)
@@ -1224,7 +1224,7 @@ glabel func_0088DA00
     /* 1364 0088ECE4 46630046 */   mov.s     $f13, $f12
     /* 1368 0088ECE8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 136C 0088ECEC 00608244 */  mtc1       $v0, $f12
-    /* 1370 0088ECF0 9052220C */  jal        func_00894A40
+    /* 1370 0088ECF0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1374 0088ECF4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1378 0088ECF8 6A00043C */  lui        $a0, %hi(TheText)
     /* 137C 0088ECFC A0DF8527 */  addiu      $a1, $gp, %gp_rel(D_00669190)
@@ -1382,7 +1382,7 @@ glabel func_0088DA00
     /* 15DC 0088EF5C 46630046 */   mov.s     $f13, $f12
     /* 15E0 0088EF60 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 15E4 0088EF64 00608244 */  mtc1       $v0, $f12
-    /* 15E8 0088EF68 9052220C */  jal        func_00894A40
+    /* 15E8 0088EF68 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 15EC 0088EF6C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 15F0 0088EF70 6A00043C */  lui        $a0, %hi(TheText)
     /* 15F4 0088EF74 10E08527 */  addiu      $a1, $gp, %gp_rel(D_00669200)
@@ -1408,7 +1408,7 @@ glabel func_0088DA00
     /* 1644 0088EFC4 46630046 */   mov.s     $f13, $f12
     /* 1648 0088EFC8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 164C 0088EFCC 00608244 */  mtc1       $v0, $f12
-    /* 1650 0088EFD0 9052220C */  jal        func_00894A40
+    /* 1650 0088EFD0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1654 0088EFD4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1658 0088EFD8 6A00043C */  lui        $a0, %hi(TheText)
     /* 165C 0088EFDC 20E08527 */  addiu      $a1, $gp, %gp_rel(D_00669210)
@@ -1434,7 +1434,7 @@ glabel func_0088DA00
     /* 16AC 0088F02C 46630046 */   mov.s     $f13, $f12
     /* 16B0 0088F030 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 16B4 0088F034 00608244 */  mtc1       $v0, $f12
-    /* 16B8 0088F038 9052220C */  jal        func_00894A40
+    /* 16B8 0088F038 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 16BC 0088F03C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 16C0 0088F040 6A00043C */  lui        $a0, %hi(TheText)
     /* 16C4 0088F044 30E08527 */  addiu      $a1, $gp, %gp_rel(D_00669220)
@@ -1460,7 +1460,7 @@ glabel func_0088DA00
     /* 1714 0088F094 46630046 */   mov.s     $f13, $f12
     /* 1718 0088F098 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 171C 0088F09C 00608244 */  mtc1       $v0, $f12
-    /* 1720 0088F0A0 9052220C */  jal        func_00894A40
+    /* 1720 0088F0A0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1724 0088F0A4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1728 0088F0A8 6A00043C */  lui        $a0, %hi(TheText)
     /* 172C 0088F0AC 40E08527 */  addiu      $a1, $gp, %gp_rel(D_00669230)
@@ -1486,7 +1486,7 @@ glabel func_0088DA00
     /* 177C 0088F0FC 46630046 */   mov.s     $f13, $f12
     /* 1780 0088F100 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1784 0088F104 00608244 */  mtc1       $v0, $f12
-    /* 1788 0088F108 9052220C */  jal        func_00894A40
+    /* 1788 0088F108 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 178C 0088F10C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1790 0088F110 6A00043C */  lui        $a0, %hi(TheText)
     /* 1794 0088F114 50E08527 */  addiu      $a1, $gp, %gp_rel(D_00669240)
@@ -1501,7 +1501,7 @@ glabel func_0088DA00
     /* 17B8 0088F138 46630046 */   mov.s     $f13, $f12
     /* 17BC 0088F13C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 17C0 0088F140 00608244 */  mtc1       $v0, $f12
-    /* 17C4 0088F144 9052220C */  jal        func_00894A40
+    /* 17C4 0088F144 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 17C8 0088F148 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 17CC 0088F14C 6A00043C */  lui        $a0, %hi(TheText)
     /* 17D0 0088F150 58E08527 */  addiu      $a1, $gp, %gp_rel(D_00669248)
@@ -1516,7 +1516,7 @@ glabel func_0088DA00
     /* 17F4 0088F174 46630046 */   mov.s     $f13, $f12
     /* 17F8 0088F178 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 17FC 0088F17C 00608244 */  mtc1       $v0, $f12
-    /* 1800 0088F180 9052220C */  jal        func_00894A40
+    /* 1800 0088F180 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1804 0088F184 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1808 0088F188 6A00043C */  lui        $a0, %hi(TheText)
     /* 180C 0088F18C 60E08527 */  addiu      $a1, $gp, %gp_rel(D_00669250)
@@ -1553,7 +1553,7 @@ glabel func_0088DA00
     /* 1888 0088F208 46630046 */   mov.s     $f13, $f12
     /* 188C 0088F20C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1890 0088F210 00608244 */  mtc1       $v0, $f12
-    /* 1894 0088F214 9052220C */  jal        func_00894A40
+    /* 1894 0088F214 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1898 0088F218 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 189C 0088F21C 6A00043C */  lui        $a0, %hi(TheText)
     /* 18A0 0088F220 78E08527 */  addiu      $a1, $gp, %gp_rel(D_00669268)
@@ -1579,7 +1579,7 @@ glabel func_0088DA00
     /* 18F0 0088F270 46630046 */   mov.s     $f13, $f12
     /* 18F4 0088F274 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 18F8 0088F278 00608244 */  mtc1       $v0, $f12
-    /* 18FC 0088F27C 9052220C */  jal        func_00894A40
+    /* 18FC 0088F27C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1900 0088F280 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1904 0088F284 6A00043C */  lui        $a0, %hi(TheText)
     /* 1908 0088F288 88E08527 */  addiu      $a1, $gp, %gp_rel(D_00669278)
@@ -1968,7 +1968,7 @@ glabel func_0088DA00
     /* 1F04 0088F884 46630046 */   mov.s     $f13, $f12
     /* 1F08 0088F888 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1F0C 0088F88C 00608244 */  mtc1       $v0, $f12
-    /* 1F10 0088F890 9052220C */  jal        func_00894A40
+    /* 1F10 0088F890 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1F14 0088F894 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1F18 0088F898 6A00043C */  lui        $a0, %hi(TheText)
     /* 1F1C 0088F89C A0E18527 */  addiu      $a1, $gp, %gp_rel(D_00669390)
@@ -1994,7 +1994,7 @@ glabel func_0088DA00
     /* 1F6C 0088F8EC 46630046 */   mov.s     $f13, $f12
     /* 1F70 0088F8F0 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1F74 0088F8F4 00608244 */  mtc1       $v0, $f12
-    /* 1F78 0088F8F8 9052220C */  jal        func_00894A40
+    /* 1F78 0088F8F8 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1F7C 0088F8FC 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1F80 0088F900 6A00043C */  lui        $a0, %hi(TheText)
     /* 1F84 0088F904 B0E18527 */  addiu      $a1, $gp, %gp_rel(D_006693A0)
@@ -2020,7 +2020,7 @@ glabel func_0088DA00
     /* 1FD4 0088F954 46630046 */   mov.s     $f13, $f12
     /* 1FD8 0088F958 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1FDC 0088F95C 00608244 */  mtc1       $v0, $f12
-    /* 1FE0 0088F960 9052220C */  jal        func_00894A40
+    /* 1FE0 0088F960 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 1FE4 0088F964 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 1FE8 0088F968 6A00043C */  lui        $a0, %hi(TheText)
     /* 1FEC 0088F96C C0E18527 */  addiu      $a1, $gp, %gp_rel(D_006693B0)
@@ -2046,7 +2046,7 @@ glabel func_0088DA00
     /* 203C 0088F9BC 46630046 */   mov.s     $f13, $f12
     /* 2040 0088F9C0 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2044 0088F9C4 00608244 */  mtc1       $v0, $f12
-    /* 2048 0088F9C8 9052220C */  jal        func_00894A40
+    /* 2048 0088F9C8 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 204C 0088F9CC 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2050 0088F9D0 6A00043C */  lui        $a0, %hi(TheText)
     /* 2054 0088F9D4 D0E18527 */  addiu      $a1, $gp, %gp_rel(D_006693C0)
@@ -2072,7 +2072,7 @@ glabel func_0088DA00
     /* 20A4 0088FA24 46630046 */   mov.s     $f13, $f12
     /* 20A8 0088FA28 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 20AC 0088FA2C 00608244 */  mtc1       $v0, $f12
-    /* 20B0 0088FA30 9052220C */  jal        func_00894A40
+    /* 20B0 0088FA30 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 20B4 0088FA34 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 20B8 0088FA38 6A00043C */  lui        $a0, %hi(TheText)
     /* 20BC 0088FA3C E0E18527 */  addiu      $a1, $gp, %gp_rel(D_006693D0)
@@ -2131,7 +2131,7 @@ glabel func_0088DA00
     /* 2190 0088FB10 46630046 */   mov.s     $f13, $f12
     /* 2194 0088FB14 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2198 0088FB18 00608244 */  mtc1       $v0, $f12
-    /* 219C 0088FB1C 9052220C */  jal        func_00894A40
+    /* 219C 0088FB1C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 21A0 0088FB20 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 21A4 0088FB24 6A00043C */  lui        $a0, %hi(TheText)
     /* 21A8 0088FB28 08E28527 */  addiu      $a1, $gp, %gp_rel(D_006693F8)
@@ -2157,7 +2157,7 @@ glabel func_0088DA00
     /* 21F8 0088FB78 46630046 */   mov.s     $f13, $f12
     /* 21FC 0088FB7C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2200 0088FB80 00608244 */  mtc1       $v0, $f12
-    /* 2204 0088FB84 9052220C */  jal        func_00894A40
+    /* 2204 0088FB84 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2208 0088FB88 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 220C 0088FB8C 6A00043C */  lui        $a0, %hi(TheText)
     /* 2210 0088FB90 18E28527 */  addiu      $a1, $gp, %gp_rel(D_00669408)
@@ -2194,11 +2194,11 @@ glabel func_0088DA00
     /* 228C 0088FC0C 46630046 */   mov.s     $f13, $f12
     /* 2290 0088FC10 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2294 0088FC14 00608244 */  mtc1       $v0, $f12
-    /* 2298 0088FC18 9052220C */  jal        func_00894A40
+    /* 2298 0088FC18 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 229C 0088FC1C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 22A0 0088FC20 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 22A4 0088FC24 00608244 */  mtc1       $v0, $f12
-    /* 22A8 0088FC28 9052220C */  jal        func_00894A40
+    /* 22A8 0088FC28 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 22AC 0088FC2C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 22B0 0088FC30 6A00043C */  lui        $a0, %hi(TheText)
     /* 22B4 0088FC34 30E28527 */  addiu      $a1, $gp, %gp_rel(D_00669420)
@@ -2213,7 +2213,7 @@ glabel func_0088DA00
     /* 22D8 0088FC58 46630046 */   mov.s     $f13, $f12
     /* 22DC 0088FC5C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 22E0 0088FC60 00608244 */  mtc1       $v0, $f12
-    /* 22E4 0088FC64 9052220C */  jal        func_00894A40
+    /* 22E4 0088FC64 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 22E8 0088FC68 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 22EC 0088FC6C 6A00043C */  lui        $a0, %hi(TheText)
     /* 22F0 0088FC70 38E28527 */  addiu      $a1, $gp, %gp_rel(D_00669428)
@@ -2239,7 +2239,7 @@ glabel func_0088DA00
     /* 2340 0088FCC0 46630046 */   mov.s     $f13, $f12
     /* 2344 0088FCC4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2348 0088FCC8 00608244 */  mtc1       $v0, $f12
-    /* 234C 0088FCCC 9052220C */  jal        func_00894A40
+    /* 234C 0088FCCC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2350 0088FCD0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2354 0088FCD4 6A00043C */  lui        $a0, %hi(TheText)
     /* 2358 0088FCD8 48E28527 */  addiu      $a1, $gp, %gp_rel(D_00669438)
@@ -2265,7 +2265,7 @@ glabel func_0088DA00
     /* 23A8 0088FD28 46630046 */   mov.s     $f13, $f12
     /* 23AC 0088FD2C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 23B0 0088FD30 00608244 */  mtc1       $v0, $f12
-    /* 23B4 0088FD34 9052220C */  jal        func_00894A40
+    /* 23B4 0088FD34 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 23B8 0088FD38 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 23BC 0088FD3C 6A00043C */  lui        $a0, %hi(TheText)
     /* 23C0 0088FD40 58E28527 */  addiu      $a1, $gp, %gp_rel(D_00669448)
@@ -2291,7 +2291,7 @@ glabel func_0088DA00
     /* 2410 0088FD90 46630046 */   mov.s     $f13, $f12
     /* 2414 0088FD94 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2418 0088FD98 00608244 */  mtc1       $v0, $f12
-    /* 241C 0088FD9C 9052220C */  jal        func_00894A40
+    /* 241C 0088FD9C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2420 0088FDA0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2424 0088FDA4 6A00043C */  lui        $a0, %hi(TheText)
     /* 2428 0088FDA8 68E28527 */  addiu      $a1, $gp, %gp_rel(D_00669458)
@@ -2317,7 +2317,7 @@ glabel func_0088DA00
     /* 2478 0088FDF8 46630046 */   mov.s     $f13, $f12
     /* 247C 0088FDFC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2480 0088FE00 00608244 */  mtc1       $v0, $f12
-    /* 2484 0088FE04 9052220C */  jal        func_00894A40
+    /* 2484 0088FE04 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2488 0088FE08 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 248C 0088FE0C 6A00043C */  lui        $a0, %hi(TheText)
     /* 2490 0088FE10 78E28527 */  addiu      $a1, $gp, %gp_rel(D_00669468)
@@ -2343,7 +2343,7 @@ glabel func_0088DA00
     /* 24E0 0088FE60 46630046 */   mov.s     $f13, $f12
     /* 24E4 0088FE64 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 24E8 0088FE68 00608244 */  mtc1       $v0, $f12
-    /* 24EC 0088FE6C 9052220C */  jal        func_00894A40
+    /* 24EC 0088FE6C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 24F0 0088FE70 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 24F4 0088FE74 6A00043C */  lui        $a0, %hi(TheText)
     /* 24F8 0088FE78 88E28527 */  addiu      $a1, $gp, %gp_rel(D_00669478)
@@ -2369,7 +2369,7 @@ glabel func_0088DA00
     /* 2548 0088FEC8 46630046 */   mov.s     $f13, $f12
     /* 254C 0088FECC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2550 0088FED0 00608244 */  mtc1       $v0, $f12
-    /* 2554 0088FED4 9052220C */  jal        func_00894A40
+    /* 2554 0088FED4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2558 0088FED8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 255C 0088FEDC 6A00043C */  lui        $a0, %hi(TheText)
     /* 2560 0088FEE0 98E28527 */  addiu      $a1, $gp, %gp_rel(D_00669488)
@@ -2395,7 +2395,7 @@ glabel func_0088DA00
     /* 25B0 0088FF30 46630046 */   mov.s     $f13, $f12
     /* 25B4 0088FF34 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 25B8 0088FF38 00608244 */  mtc1       $v0, $f12
-    /* 25BC 0088FF3C 9052220C */  jal        func_00894A40
+    /* 25BC 0088FF3C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 25C0 0088FF40 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 25C4 0088FF44 6A00043C */  lui        $a0, %hi(TheText)
     /* 25C8 0088FF48 A8E28527 */  addiu      $a1, $gp, %gp_rel(D_00669498)
@@ -2443,7 +2443,7 @@ glabel func_0088DA00
     /* 2670 0088FFF0 46630046 */   mov.s     $f13, $f12
     /* 2674 0088FFF4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2678 0088FFF8 00608244 */  mtc1       $v0, $f12
-    /* 267C 0088FFFC 9052220C */  jal        func_00894A40
+    /* 267C 0088FFFC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2680 00890000 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2684 00890004 6A00043C */  lui        $a0, %hi(TheText)
     /* 2688 00890008 C8E28527 */  addiu      $a1, $gp, %gp_rel(D_006694B8)
@@ -2634,7 +2634,7 @@ glabel func_0088DA00
     /* 296C 008902EC 46630046 */   mov.s     $f13, $f12
     /* 2970 008902F0 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2974 008902F4 00608244 */  mtc1       $v0, $f12
-    /* 2978 008902F8 9052220C */  jal        func_00894A40
+    /* 2978 008902F8 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 297C 008902FC 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2980 00890300 6A00043C */  lui        $a0, %hi(TheText)
     /* 2984 00890304 50E38527 */  addiu      $a1, $gp, %gp_rel(D_00669540)
@@ -2660,7 +2660,7 @@ glabel func_0088DA00
     /* 29D4 00890354 46630046 */   mov.s     $f13, $f12
     /* 29D8 00890358 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 29DC 0089035C 00608244 */  mtc1       $v0, $f12
-    /* 29E0 00890360 9052220C */  jal        func_00894A40
+    /* 29E0 00890360 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 29E4 00890364 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 29E8 00890368 6A00043C */  lui        $a0, %hi(TheText)
     /* 29EC 0089036C 60E38527 */  addiu      $a1, $gp, %gp_rel(D_00669550)
@@ -2697,7 +2697,7 @@ glabel func_0088DA00
     /* 2A68 008903E8 46630046 */   mov.s     $f13, $f12
     /* 2A6C 008903EC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2A70 008903F0 00608244 */  mtc1       $v0, $f12
-    /* 2A74 008903F4 9052220C */  jal        func_00894A40
+    /* 2A74 008903F4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2A78 008903F8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2A7C 008903FC 6A00043C */  lui        $a0, %hi(TheText)
     /* 2A80 00890400 78E38527 */  addiu      $a1, $gp, %gp_rel(D_00669568)
@@ -2767,7 +2767,7 @@ glabel func_0088DA00
     /* 2B80 00890500 46630046 */   mov.s     $f13, $f12
     /* 2B84 00890504 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2B88 00890508 00608244 */  mtc1       $v0, $f12
-    /* 2B8C 0089050C 9052220C */  jal        func_00894A40
+    /* 2B8C 0089050C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2B90 00890510 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2B94 00890514 6A00043C */  lui        $a0, %hi(TheText)
     /* 2B98 00890518 A8E38527 */  addiu      $a1, $gp, %gp_rel(D_00669598)
@@ -2793,7 +2793,7 @@ glabel func_0088DA00
     /* 2BE8 00890568 46630046 */   mov.s     $f13, $f12
     /* 2BEC 0089056C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2BF0 00890570 00608244 */  mtc1       $v0, $f12
-    /* 2BF4 00890574 9052220C */  jal        func_00894A40
+    /* 2BF4 00890574 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2BF8 00890578 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2BFC 0089057C 6A00043C */  lui        $a0, %hi(TheText)
     /* 2C00 00890580 B8E38527 */  addiu      $a1, $gp, %gp_rel(D_006695A8)
@@ -2830,7 +2830,7 @@ glabel func_0088DA00
     /* 2C7C 008905FC 46630046 */   mov.s     $f13, $f12
     /* 2C80 00890600 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2C84 00890604 00608244 */  mtc1       $v0, $f12
-    /* 2C88 00890608 9052220C */  jal        func_00894A40
+    /* 2C88 00890608 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2C8C 0089060C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2C90 00890610 6A00043C */  lui        $a0, %hi(TheText)
     /* 2C94 00890614 D0E38527 */  addiu      $a1, $gp, %gp_rel(D_006695C0)
@@ -2867,7 +2867,7 @@ glabel func_0088DA00
     /* 2D10 00890690 46630046 */   mov.s     $f13, $f12
     /* 2D14 00890694 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2D18 00890698 00608244 */  mtc1       $v0, $f12
-    /* 2D1C 0089069C 9052220C */  jal        func_00894A40
+    /* 2D1C 0089069C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2D20 008906A0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2D24 008906A4 6A00043C */  lui        $a0, %hi(TheText)
     /* 2D28 008906A8 E8E38527 */  addiu      $a1, $gp, %gp_rel(D_006695D8)
@@ -2904,7 +2904,7 @@ glabel func_0088DA00
     /* 2DA4 00890724 46630046 */   mov.s     $f13, $f12
     /* 2DA8 00890728 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2DAC 0089072C 00608244 */  mtc1       $v0, $f12
-    /* 2DB0 00890730 9052220C */  jal        func_00894A40
+    /* 2DB0 00890730 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2DB4 00890734 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2DB8 00890738 6A00043C */  lui        $a0, %hi(TheText)
     /* 2DBC 0089073C 00E48527 */  addiu      $a1, $gp, %gp_rel(D_006695F0)
@@ -2930,7 +2930,7 @@ glabel func_0088DA00
     /* 2E0C 0089078C 46630046 */   mov.s     $f13, $f12
     /* 2E10 00890790 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2E14 00890794 00608244 */  mtc1       $v0, $f12
-    /* 2E18 00890798 9052220C */  jal        func_00894A40
+    /* 2E18 00890798 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2E1C 0089079C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2E20 008907A0 6A00043C */  lui        $a0, %hi(TheText)
     /* 2E24 008907A4 10E48527 */  addiu      $a1, $gp, %gp_rel(D_00669600)
@@ -2956,7 +2956,7 @@ glabel func_0088DA00
     /* 2E74 008907F4 46630046 */   mov.s     $f13, $f12
     /* 2E78 008907F8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2E7C 008907FC 00608244 */  mtc1       $v0, $f12
-    /* 2E80 00890800 9052220C */  jal        func_00894A40
+    /* 2E80 00890800 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2E84 00890804 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2E88 00890808 6A00043C */  lui        $a0, %hi(TheText)
     /* 2E8C 0089080C 20E48527 */  addiu      $a1, $gp, %gp_rel(D_00669610)
@@ -2971,7 +2971,7 @@ glabel func_0088DA00
     /* 2EB0 00890830 46630046 */   mov.s     $f13, $f12
     /* 2EB4 00890834 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2EB8 00890838 00608244 */  mtc1       $v0, $f12
-    /* 2EBC 0089083C 9052220C */  jal        func_00894A40
+    /* 2EBC 0089083C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2EC0 00890840 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2EC4 00890844 6A00043C */  lui        $a0, %hi(TheText)
     /* 2EC8 00890848 28E48527 */  addiu      $a1, $gp, %gp_rel(D_00669618)
@@ -2986,7 +2986,7 @@ glabel func_0088DA00
     /* 2EEC 0089086C 46630046 */   mov.s     $f13, $f12
     /* 2EF0 00890870 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2EF4 00890874 00608244 */  mtc1       $v0, $f12
-    /* 2EF8 00890878 9052220C */  jal        func_00894A40
+    /* 2EF8 00890878 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2EFC 0089087C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2F00 00890880 6A00043C */  lui        $a0, %hi(TheText)
     /* 2F04 00890884 30E48527 */  addiu      $a1, $gp, %gp_rel(D_00669620)
@@ -3012,7 +3012,7 @@ glabel func_0088DA00
     /* 2F54 008908D4 46630046 */   mov.s     $f13, $f12
     /* 2F58 008908D8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2F5C 008908DC 00608244 */  mtc1       $v0, $f12
-    /* 2F60 008908E0 9052220C */  jal        func_00894A40
+    /* 2F60 008908E0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2F64 008908E4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2F68 008908E8 6A00043C */  lui        $a0, %hi(TheText)
     /* 2F6C 008908EC 40E48527 */  addiu      $a1, $gp, %gp_rel(D_00669630)
@@ -3049,7 +3049,7 @@ glabel func_0088DA00
     /* 2FE8 00890968 46630046 */   mov.s     $f13, $f12
     /* 2FEC 0089096C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 2FF0 00890970 00608244 */  mtc1       $v0, $f12
-    /* 2FF4 00890974 9052220C */  jal        func_00894A40
+    /* 2FF4 00890974 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 2FF8 00890978 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 2FFC 0089097C 6A00043C */  lui        $a0, %hi(TheText)
     /* 3000 00890980 58E48527 */  addiu      $a1, $gp, %gp_rel(D_00669648)
@@ -3064,7 +3064,7 @@ glabel func_0088DA00
     /* 3024 008909A4 46630046 */   mov.s     $f13, $f12
     /* 3028 008909A8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 302C 008909AC 00608244 */  mtc1       $v0, $f12
-    /* 3030 008909B0 9052220C */  jal        func_00894A40
+    /* 3030 008909B0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 3034 008909B4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 3038 008909B8 6A00043C */  lui        $a0, %hi(TheText)
     /* 303C 008909BC 60E48527 */  addiu      $a1, $gp, %gp_rel(D_00669650)
@@ -3079,7 +3079,7 @@ glabel func_0088DA00
     /* 3060 008909E0 46630046 */   mov.s     $f13, $f12
     /* 3064 008909E4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 3068 008909E8 00608244 */  mtc1       $v0, $f12
-    /* 306C 008909EC 9052220C */  jal        func_00894A40
+    /* 306C 008909EC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 3070 008909F0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 3074 008909F4 6A00043C */  lui        $a0, %hi(TheText)
     /* 3078 008909F8 68E48527 */  addiu      $a1, $gp, %gp_rel(D_00669658)
@@ -3149,7 +3149,7 @@ glabel func_0088DA00
     /* 3178 00890AF8 46630046 */   mov.s     $f13, $f12
     /* 317C 00890AFC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 3180 00890B00 00608244 */  mtc1       $v0, $f12
-    /* 3184 00890B04 9052220C */  jal        func_00894A40
+    /* 3184 00890B04 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 3188 00890B08 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 318C 00890B0C 6A00043C */  lui        $a0, %hi(TheText)
     /* 3190 00890B10 98E48527 */  addiu      $a1, $gp, %gp_rel(D_00669688)
@@ -3186,11 +3186,11 @@ glabel func_0088DA00
     /* 320C 00890B8C 46630046 */   mov.s     $f13, $f12
     /* 3210 00890B90 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 3214 00890B94 00608244 */  mtc1       $v0, $f12
-    /* 3218 00890B98 9052220C */  jal        func_00894A40
+    /* 3218 00890B98 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 321C 00890B9C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 3220 00890BA0 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 3224 00890BA4 00608244 */  mtc1       $v0, $f12
-    /* 3228 00890BA8 9052220C */  jal        func_00894A40
+    /* 3228 00890BA8 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 322C 00890BAC 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 3230 00890BB0 6A00043C */  lui        $a0, %hi(TheText)
     /* 3234 00890BB4 B0E48527 */  addiu      $a1, $gp, %gp_rel(D_006696A0)
@@ -3205,7 +3205,7 @@ glabel func_0088DA00
     /* 3258 00890BD8 46630046 */   mov.s     $f13, $f12
     /* 325C 00890BDC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 3260 00890BE0 00608244 */  mtc1       $v0, $f12
-    /* 3264 00890BE4 9052220C */  jal        func_00894A40
+    /* 3264 00890BE4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 3268 00890BE8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 326C 00890BEC 6A00043C */  lui        $a0, %hi(TheText)
     /* 3270 00890BF0 B8E48527 */  addiu      $a1, $gp, %gp_rel(D_006696A8)
@@ -3231,7 +3231,7 @@ glabel func_0088DA00
     /* 32C0 00890C40 46630046 */   mov.s     $f13, $f12
     /* 32C4 00890C44 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 32C8 00890C48 00608244 */  mtc1       $v0, $f12
-    /* 32CC 00890C4C 9052220C */  jal        func_00894A40
+    /* 32CC 00890C4C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 32D0 00890C50 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 32D4 00890C54 6A00043C */  lui        $a0, %hi(TheText)
     /* 32D8 00890C58 C8E48527 */  addiu      $a1, $gp, %gp_rel(D_006696B8)
@@ -3686,7 +3686,7 @@ glabel func_0088DA00
     /* 39DC 0089135C 46630046 */   mov.s     $f13, $f12
     /* 39E0 00891360 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 39E4 00891364 00608244 */  mtc1       $v0, $f12
-    /* 39E8 00891368 9052220C */  jal        func_00894A40
+    /* 39E8 00891368 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 39EC 0089136C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 39F0 00891370 6A00043C */  lui        $a0, %hi(TheText)
     /* 39F4 00891374 10E68527 */  addiu      $a1, $gp, %gp_rel(D_00669800)
@@ -3701,11 +3701,11 @@ glabel func_0088DA00
     /* 3A18 00891398 46630046 */   mov.s     $f13, $f12
     /* 3A1C 0089139C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 3A20 008913A0 00608244 */  mtc1       $v0, $f12
-    /* 3A24 008913A4 9052220C */  jal        func_00894A40
+    /* 3A24 008913A4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 3A28 008913A8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 3A2C 008913AC 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 3A30 008913B0 00608244 */  mtc1       $v0, $f12
-    /* 3A34 008913B4 9052220C */  jal        func_00894A40
+    /* 3A34 008913B4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 3A38 008913B8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 3A3C 008913BC 6A00043C */  lui        $a0, %hi(TheText)
     /* 3A40 008913C0 18E68527 */  addiu      $a1, $gp, %gp_rel(D_00669808)
@@ -3720,7 +3720,7 @@ glabel func_0088DA00
     /* 3A64 008913E4 46630046 */   mov.s     $f13, $f12
     /* 3A68 008913E8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 3A6C 008913EC 00608244 */  mtc1       $v0, $f12
-    /* 3A70 008913F0 9052220C */  jal        func_00894A40
+    /* 3A70 008913F0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 3A74 008913F4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 3A78 008913F8 6A00043C */  lui        $a0, %hi(TheText)
     /* 3A7C 008913FC 20E68527 */  addiu      $a1, $gp, %gp_rel(D_00669810)
@@ -3746,7 +3746,7 @@ glabel func_0088DA00
     /* 3ACC 0089144C 46630046 */   mov.s     $f13, $f12
     /* 3AD0 00891450 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 3AD4 00891454 00608244 */  mtc1       $v0, $f12
-    /* 3AD8 00891458 9052220C */  jal        func_00894A40
+    /* 3AD8 00891458 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 3ADC 0089145C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 3AE0 00891460 6A00043C */  lui        $a0, %hi(TheText)
     /* 3AE4 00891464 30E68527 */  addiu      $a1, $gp, %gp_rel(D_00669820)
@@ -3783,7 +3783,7 @@ glabel func_0088DA00
     /* 3B60 008914E0 46630046 */   mov.s     $f13, $f12
     /* 3B64 008914E4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 3B68 008914E8 00608244 */  mtc1       $v0, $f12
-    /* 3B6C 008914EC 9052220C */  jal        func_00894A40
+    /* 3B6C 008914EC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 3B70 008914F0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 3B74 008914F4 6A00043C */  lui        $a0, %hi(TheText)
     /* 3B78 008914F8 48E68527 */  addiu      $a1, $gp, %gp_rel(D_00669838)
@@ -4711,7 +4711,7 @@ glabel func_0088DA00
     /* 49E0 00892360 46630046 */   mov.s     $f13, $f12
     /* 49E4 00892364 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 49E8 00892368 00608244 */  mtc1       $v0, $f12
-    /* 49EC 0089236C 9052220C */  jal        func_00894A40
+    /* 49EC 0089236C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 49F0 00892370 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 49F4 00892374 6A00043C */  lui        $a0, %hi(TheText)
     /* 49F8 00892378 E8E88527 */  addiu      $a1, $gp, %gp_rel(D_00669AD8)
@@ -4737,7 +4737,7 @@ glabel func_0088DA00
     /* 4A48 008923C8 46630046 */   mov.s     $f13, $f12
     /* 4A4C 008923CC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 4A50 008923D0 00608244 */  mtc1       $v0, $f12
-    /* 4A54 008923D4 9052220C */  jal        func_00894A40
+    /* 4A54 008923D4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 4A58 008923D8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 4A5C 008923DC 6A00043C */  lui        $a0, %hi(TheText)
     /* 4A60 008923E0 F8E88527 */  addiu      $a1, $gp, %gp_rel(D_00669AE8)
@@ -4774,7 +4774,7 @@ glabel func_0088DA00
     /* 4ADC 0089245C 46630046 */   mov.s     $f13, $f12
     /* 4AE0 00892460 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 4AE4 00892464 00608244 */  mtc1       $v0, $f12
-    /* 4AE8 00892468 9052220C */  jal        func_00894A40
+    /* 4AE8 00892468 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 4AEC 0089246C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 4AF0 00892470 6A00043C */  lui        $a0, %hi(TheText)
     /* 4AF4 00892474 10E98527 */  addiu      $a1, $gp, %gp_rel(D_00669B00)
@@ -4855,7 +4855,7 @@ glabel func_0088DA00
     /* 4C20 008925A0 46630046 */   mov.s     $f13, $f12
     /* 4C24 008925A4 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 4C28 008925A8 00608244 */  mtc1       $v0, $f12
-    /* 4C2C 008925AC 9052220C */  jal        func_00894A40
+    /* 4C2C 008925AC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 4C30 008925B0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 4C34 008925B4 6A00043C */  lui        $a0, %hi(TheText)
     /* 4C38 008925B8 48E98527 */  addiu      $a1, $gp, %gp_rel(D_00669B38)
@@ -4936,7 +4936,7 @@ glabel func_0088DA00
     /* 4D64 008926E4 46630046 */   mov.s     $f13, $f12
     /* 4D68 008926E8 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 4D6C 008926EC 00608244 */  mtc1       $v0, $f12
-    /* 4D70 008926F0 9052220C */  jal        func_00894A40
+    /* 4D70 008926F0 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 4D74 008926F4 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 4D78 008926F8 6A00043C */  lui        $a0, %hi(TheText)
     /* 4D7C 008926FC 80E98527 */  addiu      $a1, $gp, %gp_rel(D_00669B70)
@@ -5303,7 +5303,7 @@ glabel func_0088DA00
     /* 5320 00892CA0 46630046 */   mov.s     $f13, $f12
     /* 5324 00892CA4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 5328 00892CA8 00608244 */  mtc1       $v0, $f12
-    /* 532C 00892CAC 9052220C */  jal        func_00894A40
+    /* 532C 00892CAC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 5330 00892CB0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 5334 00892CB4 6A00043C */  lui        $a0, %hi(TheText)
     /* 5338 00892CB8 88EA8527 */  addiu      $a1, $gp, %gp_rel(D_00669C78)
@@ -5329,7 +5329,7 @@ glabel func_0088DA00
     /* 5388 00892D08 46630046 */   mov.s     $f13, $f12
     /* 538C 00892D0C C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 5390 00892D10 00608244 */  mtc1       $v0, $f12
-    /* 5394 00892D14 9052220C */  jal        func_00894A40
+    /* 5394 00892D14 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 5398 00892D18 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 539C 00892D1C 6A00043C */  lui        $a0, %hi(TheText)
     /* 53A0 00892D20 98EA8527 */  addiu      $a1, $gp, %gp_rel(D_00669C88)
@@ -5355,7 +5355,7 @@ glabel func_0088DA00
     /* 53F0 00892D70 46630046 */   mov.s     $f13, $f12
     /* 53F4 00892D74 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 53F8 00892D78 00608244 */  mtc1       $v0, $f12
-    /* 53FC 00892D7C 9052220C */  jal        func_00894A40
+    /* 53FC 00892D7C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 5400 00892D80 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 5404 00892D84 6A00043C */  lui        $a0, %hi(TheText)
     /* 5408 00892D88 A8EA8527 */  addiu      $a1, $gp, %gp_rel(D_00669C98)
@@ -5381,7 +5381,7 @@ glabel func_0088DA00
     /* 5458 00892DD8 46630046 */   mov.s     $f13, $f12
     /* 545C 00892DDC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 5460 00892DE0 00608244 */  mtc1       $v0, $f12
-    /* 5464 00892DE4 9052220C */  jal        func_00894A40
+    /* 5464 00892DE4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 5468 00892DE8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 546C 00892DEC 6A00043C */  lui        $a0, %hi(TheText)
     /* 5470 00892DF0 B8EA8527 */  addiu      $a1, $gp, %gp_rel(D_00669CA8)
@@ -5407,7 +5407,7 @@ glabel func_0088DA00
     /* 54C0 00892E40 46630046 */   mov.s     $f13, $f12
     /* 54C4 00892E44 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 54C8 00892E48 00608244 */  mtc1       $v0, $f12
-    /* 54CC 00892E4C 9052220C */  jal        func_00894A40
+    /* 54CC 00892E4C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 54D0 00892E50 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 54D4 00892E54 6A00043C */  lui        $a0, %hi(TheText)
     /* 54D8 00892E58 C8EA8527 */  addiu      $a1, $gp, %gp_rel(D_00669CB8)
@@ -5433,7 +5433,7 @@ glabel func_0088DA00
     /* 5528 00892EA8 46630046 */   mov.s     $f13, $f12
     /* 552C 00892EAC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 5530 00892EB0 00608244 */  mtc1       $v0, $f12
-    /* 5534 00892EB4 9052220C */  jal        func_00894A40
+    /* 5534 00892EB4 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 5538 00892EB8 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 553C 00892EBC 6A00043C */  lui        $a0, %hi(TheText)
     /* 5540 00892EC0 D8EA8527 */  addiu      $a1, $gp, %gp_rel(D_00669CC8)
@@ -5910,7 +5910,7 @@ glabel func_0088DA00
     /* 5C9C 0089361C 46630046 */   mov.s     $f13, $f12
     /* 5CA0 00893620 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 5CA4 00893624 00608244 */  mtc1       $v0, $f12
-    /* 5CA8 00893628 9052220C */  jal        func_00894A40
+    /* 5CA8 00893628 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 5CAC 0089362C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 5CB0 00893630 6A00043C */  lui        $a0, %hi(TheText)
     /* 5CB4 00893634 30EC8527 */  addiu      $a1, $gp, %gp_rel(D_00669E20)
@@ -5947,7 +5947,7 @@ glabel func_0088DA00
     /* 5D30 008936B0 46630046 */   mov.s     $f13, $f12
     /* 5D34 008936B4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 5D38 008936B8 00608244 */  mtc1       $v0, $f12
-    /* 5D3C 008936BC 9052220C */  jal        func_00894A40
+    /* 5D3C 008936BC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 5D40 008936C0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 5D44 008936C4 6A00043C */  lui        $a0, %hi(TheText)
     /* 5D48 008936C8 48EC8527 */  addiu      $a1, $gp, %gp_rel(D_00669E38)
@@ -5984,7 +5984,7 @@ glabel func_0088DA00
     /* 5DC4 00893744 46630046 */   mov.s     $f13, $f12
     /* 5DC8 00893748 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 5DCC 0089374C 00608244 */  mtc1       $v0, $f12
-    /* 5DD0 00893750 9052220C */  jal        func_00894A40
+    /* 5DD0 00893750 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 5DD4 00893754 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 5DD8 00893758 6A00043C */  lui        $a0, %hi(TheText)
     /* 5DDC 0089375C 60EC8527 */  addiu      $a1, $gp, %gp_rel(D_00669E50)
@@ -6395,7 +6395,7 @@ glabel func_0088DA00
     /* 6430 00893DB0 46630046 */   mov.s     $f13, $f12
     /* 6434 00893DB4 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 6438 00893DB8 00608244 */  mtc1       $v0, $f12
-    /* 643C 00893DBC 9052220C */  jal        func_00894A40
+    /* 643C 00893DBC 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 6440 00893DC0 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 6444 00893DC4 6A00043C */  lui        $a0, %hi(TheText)
     /* 6448 00893DC8 88ED8527 */  addiu      $a1, $gp, %gp_rel(D_00669F78)
@@ -6443,11 +6443,11 @@ glabel func_0088DA00
     /* 64F0 00893E70 46630046 */   mov.s     $f13, $f12
     /* 64F4 00893E74 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 64F8 00893E78 00608244 */  mtc1       $v0, $f12
-    /* 64FC 00893E7C 9052220C */  jal        func_00894A40
+    /* 64FC 00893E7C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 6500 00893E80 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 6504 00893E84 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 6508 00893E88 00608244 */  mtc1       $v0, $f12
-    /* 650C 00893E8C 9052220C */  jal        func_00894A40
+    /* 650C 00893E8C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 6510 00893E90 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 6514 00893E94 6A00043C */  lui        $a0, %hi(TheText)
     /* 6518 00893E98 A8ED8527 */  addiu      $a1, $gp, %gp_rel(D_00669F98)
@@ -6462,7 +6462,7 @@ glabel func_0088DA00
     /* 653C 00893EBC 46630046 */   mov.s     $f13, $f12
     /* 6540 00893EC0 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 6544 00893EC4 00608244 */  mtc1       $v0, $f12
-    /* 6548 00893EC8 9052220C */  jal        func_00894A40
+    /* 6548 00893EC8 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 654C 00893ECC 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 6550 00893ED0 6A00043C */  lui        $a0, %hi(TheText)
     /* 6554 00893ED4 B0ED8527 */  addiu      $a1, $gp, %gp_rel(D_00669FA0)
@@ -6488,7 +6488,7 @@ glabel func_0088DA00
     /* 65A4 00893F24 46630046 */   mov.s     $f13, $f12
     /* 65A8 00893F28 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 65AC 00893F2C 00608244 */  mtc1       $v0, $f12
-    /* 65B0 00893F30 9052220C */  jal        func_00894A40
+    /* 65B0 00893F30 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 65B4 00893F34 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 65B8 00893F38 6A00043C */  lui        $a0, %hi(TheText)
     /* 65BC 00893F3C C0ED8527 */  addiu      $a1, $gp, %gp_rel(D_00669FB0)
@@ -6514,7 +6514,7 @@ glabel func_0088DA00
     /* 660C 00893F8C 46630046 */   mov.s     $f13, $f12
     /* 6610 00893F90 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 6614 00893F94 00608244 */  mtc1       $v0, $f12
-    /* 6618 00893F98 9052220C */  jal        func_00894A40
+    /* 6618 00893F98 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 661C 00893F9C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 6620 00893FA0 6A00043C */  lui        $a0, %hi(TheText)
     /* 6624 00893FA4 D0ED8527 */  addiu      $a1, $gp, %gp_rel(D_00669FC0)
@@ -6562,7 +6562,7 @@ glabel func_0088DA00
     /* 66CC 0089404C 46630046 */   mov.s     $f13, $f12
     /* 66D0 00894050 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 66D4 00894054 00608244 */  mtc1       $v0, $f12
-    /* 66D8 00894058 9052220C */  jal        func_00894A40
+    /* 66D8 00894058 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 66DC 0089405C 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 66E0 00894060 6A00043C */  lui        $a0, %hi(TheText)
     /* 66E4 00894064 F0ED8527 */  addiu      $a1, $gp, %gp_rel(D_00669FE0)
@@ -6687,7 +6687,7 @@ glabel func_0088DA00
     /* 68C0 00894240 46630046 */   mov.s     $f13, $f12
     /* 68C4 00894244 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 68C8 00894248 00608244 */  mtc1       $v0, $f12
-    /* 68CC 0089424C 9052220C */  jal        func_00894A40
+    /* 68CC 0089424C 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 68D0 00894250 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 68D4 00894254 6A00043C */  lui        $a0, %hi(TheText)
     /* 68D8 00894258 48EE8527 */  addiu      $a1, $gp, %gp_rel(D_0066A038)
@@ -6790,7 +6790,7 @@ glabel func_0088DA00
     /* 6A5C 008943DC 46630046 */   mov.s     $f13, $f12
     /* 6A60 008943E0 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 6A64 008943E4 00608244 */  mtc1       $v0, $f12
-    /* 6A68 008943E8 9052220C */  jal        func_00894A40
+    /* 6A68 008943E8 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 6A6C 008943EC 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 6A70 008943F0 6A00043C */  lui        $a0, %hi(TheText)
     /* 6A74 008943F4 90EE8527 */  addiu      $a1, $gp, %gp_rel(D_0066A080)
@@ -6816,7 +6816,7 @@ glabel func_0088DA00
     /* 6AC4 00894444 46630046 */   mov.s     $f13, $f12
     /* 6AC8 00894448 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 6ACC 0089444C 00608244 */  mtc1       $v0, $f12
-    /* 6AD0 00894450 9052220C */  jal        func_00894A40
+    /* 6AD0 00894450 9052220C */  jal        PrintCreditSpace__8CCreditsFfRUi
     /* 6AD4 00894454 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 6AD8 00894458 6A00043C */  lui        $a0, %hi(TheText)
     /* 6ADC 0089445C A0EE8527 */  addiu      $a1, $gp, %gp_rel(D_0066A090)

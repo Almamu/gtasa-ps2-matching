@@ -266,7 +266,7 @@ glabel func_0038CE08
     /* 28D328 0038D1A8 2D20C002 */  daddu      $a0, $s6, $zero
     /* 28D32C 0038D1AC 1000658E */  lw         $a1, 0x10($s3)
     /* 28D330 0038D1B0 00340600 */  sll        $a2, $a2, 16
-    /* 28D334 0038D1B4 06EC0D0C */  jal        func_0037B018
+    /* 28D334 0038D1B4 06EC0D0C */  jal        RpGeometryCreate
     /* 28D338 0038D1B8 25304600 */   or        $a2, $v0, $a2
     /* 28D33C 0038D1BC 2D204000 */  daddu      $a0, $v0, $zero
     /* 28D340 0038D1C0 56F20D0C */  jal        func_0037C958
@@ -752,7 +752,7 @@ glabel func_0038CE08
     /* 28DA24 0038D8A4 01003126 */  addiu      $s1, $s1, 0x1
     /* 28DA28 0038D8A8 21801202 */  addu       $s0, $s0, $s2
     /* 28DA2C 0038D8AC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 28DA30 0038D8B0 FAE80D0C */  jal        func_0037A3E8
+    /* 28DA30 0038D8B0 FAE80D0C */  jal        RpMorphTargetCalcBoundingSphere
     /* 28DA34 0038D8B4 1C005226 */   addiu     $s2, $s2, 0x1C
     /* 28DA38 0038D8B8 0700A76B */  ldl        $a3, 0x7($sp)
     /* 28DA3C 0038D8BC 0000A76F */  ldr        $a3, 0x0($sp)
@@ -823,7 +823,7 @@ glabel func_0038CE08
     /* 28DB28 0038D9A8 3801628C */  lw         $v0, 0x138($v1)
     /* 28DB2C 0038D9AC 09F84000 */  jalr       $v0
     /* 28DB30 0038D9B0 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 28DB34 0038D9B4 52EB0D0C */  jal        func_0037AD48
+    /* 28DB34 0038D9B4 52EB0D0C */  jal        RpGeometryUnlock
     /* 28DB38 0038D9B8 2D208002 */   daddu     $a0, $s4, $zero
     /* 28DB3C 0038D9BC 04004014 */  bnez       $v0, .L0038D9D0
     /* 28DB40 0038D9C0 2D108002 */   daddu     $v0, $s4, $zero

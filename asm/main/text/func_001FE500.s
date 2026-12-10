@@ -1112,7 +1112,7 @@ glabel func_001FE500
     /* FF620 001FF4A0 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* FF624 001FF4A4 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* FF628 001FF4A8 B8E0268C */  lw         $a2, %lo(D_006FE0B8)($at)
-    /* FF62C 001FF4AC DC3E060C */  jal        func_0018FB70
+    /* FF62C 001FF4AC DC3E060C */  jal        __ct__13CEmergencyPedFUiUi
     /* FF630 001FF4B0 2D204000 */   daddu     $a0, $v0, $zero
     /* FF634 001FF4B4 00000000 */  nop
   .L001FF4B8:
