@@ -62,14 +62,14 @@ glabel sceSifBindRpc
     /* 43F848 0053F6C8 00000000 */   nop
     /* 43F84C 0053F6CC 34FC140C */  jal        func_0053F0D0
     /* 43F850 0053F6D0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 43F854 0053F6D4 2CEE140C */  jal        func_0053B8B0
+    /* 43F854 0053F6D4 2CEE140C */  jal        DeleteSema
     /* 43F858 0053F6D8 0800248E */   lw        $a0, 0x8($s1)
     /* 43F85C 0053F6DC 16000010 */  b          .L0053F738
     /* 43F860 0053F6E0 FEFF0224 */   addiu     $v0, $zero, -0x2
   .L0053F6E4:
     /* 43F864 0053F6E4 38EE140C */  jal        WaitSema
     /* 43F868 0053F6E8 0800248E */   lw        $a0, 0x8($s1)
-    /* 43F86C 0053F6EC 2CEE140C */  jal        func_0053B8B0
+    /* 43F86C 0053F6EC 2CEE140C */  jal        DeleteSema
     /* 43F870 0053F6F0 0800248E */   lw        $a0, 0x8($s1)
     /* 43F874 0053F6F4 10000010 */  b          .L0053F738
     /* 43F878 0053F6F8 2D100000 */   daddu     $v0, $zero, $zero

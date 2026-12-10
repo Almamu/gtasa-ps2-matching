@@ -320,7 +320,7 @@ glabel func_00329BD0
     /* 22A1F8 0032A078 FE160200 */  dsrl32     $v0, $v0, 27
     /* 22A1FC 0032A07C 04004014 */  bnez       $v0, .L0032A090
     /* 22A200 0032A080 2D204002 */   daddu     $a0, $s2, $zero
-    /* 22A204 0032A084 04F6040C */  jal        func_0013D810
+    /* 22A204 0032A084 04F6040C */  jal        DoDriveByShootings__8CVehicleFv
     /* 22A208 0032A088 00000000 */   nop
     /* 22A20C 0032A08C 00000000 */  nop
   .L0032A090:

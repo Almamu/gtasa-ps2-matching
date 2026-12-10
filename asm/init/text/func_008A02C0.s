@@ -14,7 +14,7 @@ glabel func_008A02C0
     /* 12944 008A02C4 2000BFFF */  sd         $ra, 0x20($sp)
     /* 12948 008A02C8 1000B17F */  sq         $s1, 0x10($sp)
     /* 1294C 008A02CC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 12950 008A02D0 F449160C */  jal        func_005927D0
+    /* 12950 008A02D0 F449160C */  jal        Pause__14CLoadingScreenFv
     /* 12954 008A02D4 2D808000 */   daddu     $s0, $a0, $zero
     /* 12958 008A02D8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 1295C 008A02DC 4881220C */  jal        func_008A0520
@@ -160,7 +160,7 @@ glabel func_008A02C0
     /* 12B68 008A04E8 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 12B6C 008A04EC 020002A2 */  sb         $v0, 0x2($s0)
     /* 12B70 008A04F0 000000A2 */  sb         $zero, 0x0($s0)
-    /* 12B74 008A04F4 104A160C */  jal        func_00592840
+    /* 12B74 008A04F4 104A160C */  jal        Continue__14CLoadingScreenFv
     /* 12B78 008A04F8 010000A2 */   sb        $zero, 0x1($s0)
     /* 12B7C 008A04FC 01000224 */  addiu      $v0, $zero, 0x1
   .L008A0500:

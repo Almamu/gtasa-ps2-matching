@@ -21,7 +21,7 @@ glabel func_003C7000
     /* 2C71A0 003C7020 2F006410 */  beq        $v1, $a0, .L003C70E0
     /* 2C71A4 003C7024 00000000 */   nop
   .L003C7028:
-    /* 2C71A8 003C7028 AC198293 */  lbu        $v0, %gp_rel(D_0066CB9C)($gp)
+    /* 2C71A8 003C7028 AC198293 */  lbu        $v0, %gp_rel(m_bActive__14CLoadingScreen)($gp)
     /* 2C71AC 003C702C 24004014 */  bnez       $v0, .L003C70C0
     /* 2C71B0 003C7030 2D200000 */   daddu     $a0, $zero, $zero
     /* 2C71B4 003C7034 2D280000 */  daddu      $a1, $zero, $zero

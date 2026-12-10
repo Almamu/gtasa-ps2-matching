@@ -2,6 +2,7 @@ func_0010012C = 0x10012C;
 func_00100158 = 0x100158;
 func_00100178 = 0x100178;
 func_00245F70 = 0x245F70;
+func_00593490 = 0x593490;
 RenderCredits__8CCreditsFv = 0x88DA00;
 func_88DDA0 = 0x88DDA0;
 func_88DDD0 = 0x88DDD0;

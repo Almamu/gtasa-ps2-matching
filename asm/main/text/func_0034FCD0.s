@@ -43,7 +43,7 @@ glabel func_0034FCD0
     /* 24FEBC 0034FD3C F0C790AF */   sw        $s0, %gp_rel(D_006679E0)($gp)
     /* 24FEC0 0034FD40 E8C7858F */  lw         $a1, %gp_rel(D_006679D8)($gp)
     /* 24FEC4 0034FD44 02000424 */  addiu      $a0, $zero, 0x2
-    /* 24FEC8 0034FD48 68ED140C */  jal        func_0053B5A0
+    /* 24FEC8 0034FD48 68ED140C */  jal        RemoveIntcHandler
     /* 24FECC 0034FD4C ECC790AF */   sw        $s0, %gp_rel(D_006679DC)($gp)
     /* 24FED0 0034FD50 E8C790AF */  sw         $s0, %gp_rel(D_006679D8)($gp)
     /* 24FED4 0034FD54 1000B07B */  lq         $s0, 0x10($sp)

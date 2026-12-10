@@ -19,7 +19,7 @@ glabel func_0034F3E0
     /* 24F578 0034F3F8 3500053C */  lui        $a1, %hi(func_0034D688)
     /* 24F57C 0034F3FC 02000424 */  addiu      $a0, $zero, 0x2
     /* 24F580 0034F400 88D6A524 */  addiu      $a1, $a1, %lo(func_0034D688)
-    /* 24F584 0034F404 60ED140C */  jal        func_0053B580
+    /* 24F584 0034F404 60ED140C */  jal        AddIntcHandler
     /* 24F588 0034F408 2D300000 */   daddu     $a2, $zero, $zero
     /* 24F58C 0034F40C FFFF1124 */  addiu      $s1, $zero, -0x1
     /* 24F590 0034F410 39005110 */  beq        $v0, $s1, .L0034F4F8
@@ -33,7 +33,7 @@ glabel func_0034F3E0
     /* 24F5B0 0034F430 06005114 */  bne        $v0, $s1, .L0034F44C
     /* 24F5B4 0034F434 ECC782AF */   sw        $v0, %gp_rel(D_006679DC)($gp)
     /* 24F5B8 0034F438 E8C7858F */  lw         $a1, %gp_rel(D_006679D8)($gp)
-    /* 24F5BC 0034F43C 68ED140C */  jal        func_0053B5A0
+    /* 24F5BC 0034F43C 68ED140C */  jal        RemoveIntcHandler
     /* 24F5C0 0034F440 02000424 */   addiu     $a0, $zero, 0x2
     /* 24F5C4 0034F444 2C000010 */  b          .L0034F4F8
     /* 24F5C8 0034F448 E8C791AF */   sw        $s1, %gp_rel(D_006679D8)($gp)
@@ -79,7 +79,7 @@ glabel func_0034F3E0
     /* 24F660 0034F4E0 01000424 */   addiu     $a0, $zero, 0x1
     /* 24F664 0034F4E4 E8C7858F */  lw         $a1, %gp_rel(D_006679D8)($gp)
     /* 24F668 0034F4E8 02000424 */  addiu      $a0, $zero, 0x2
-    /* 24F66C 0034F4EC 68ED140C */  jal        func_0053B5A0
+    /* 24F66C 0034F4EC 68ED140C */  jal        RemoveIntcHandler
     /* 24F670 0034F4F0 ECC790AF */   sw        $s0, %gp_rel(D_006679DC)($gp)
     /* 24F674 0034F4F4 E8C790AF */  sw         $s0, %gp_rel(D_006679D8)($gp)
   .L0034F4F8:

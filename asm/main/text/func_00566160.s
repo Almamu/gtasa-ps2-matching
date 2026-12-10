@@ -86,7 +86,7 @@ glabel func_00566160
     /* 466404 00566284 2D480000 */  daddu      $t1, $zero, $zero
     /* 466408 00566288 9060150C */  jal        PlaySound__16CAEAudioHardwareFsUsUsUsss
     /* 46640C 0056628C 37000A24 */   addiu     $t2, $zero, 0x37
-    /* 466410 00566290 AC98150C */  jal        func_005662B0
+    /* 466410 00566290 AC98150C */  jal        UpdateRadioVolumes__20CAERadioTrackManagerFv
     /* 466414 00566294 2D200002 */   daddu     $a0, $s0, $zero
     /* 466418 00566298 1000BFDF */  ld         $ra, 0x10($sp)
     /* 46641C 0056629C 0000B07B */  lq         $s0, 0x0($sp)

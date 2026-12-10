@@ -38,7 +38,7 @@ glabel func_0089BBA0
     /* E284 0089BC04 10B420AC */  sw         $zero, -0x4BF0($at)
     /* E288 0089BC08 0110013C */  lui        $at, (0x10010000 >> 16)
     /* E28C 0089BC0C 30B420AC */  sw         $zero, -0x4BD0($at)
-    /* E290 0089BC10 2CEE140C */  jal        func_0053B8B0
+    /* E290 0089BC10 2CEE140C */  jal        DeleteSema
     /* E294 0089BC14 4000048E */   lw        $a0, 0x40($s0)
     /* E298 0089BC18 1000BFDF */  ld         $ra, 0x10($sp)
     /* E29C 0089BC1C 01000224 */  addiu      $v0, $zero, 0x1

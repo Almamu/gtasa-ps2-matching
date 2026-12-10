@@ -2290,7 +2290,7 @@ glabel func_003BB610
     /* 2BD874 003BD6F4 2D204000 */   daddu     $a0, $v0, $zero
     /* 2BD878 003BD6F8 05004010 */  beqz       $v0, .L003BD710
     /* 2BD87C 003BD6FC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2BD880 003BD700 3456120C */  jal        func_004958D0
+    /* 2BD880 003BD700 3456120C */  jal        RemoveAllFollowersFromGroup__10CPedGroupsFi
     /* 2BD884 003BD704 00000000 */   nop
     /* 2BD888 003BD708 03000010 */  b          .L003BD718
     /* 2BD88C 003BD70C 2D880000 */   daddu     $s1, $zero, $zero

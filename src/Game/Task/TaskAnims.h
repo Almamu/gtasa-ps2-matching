@@ -37,10 +37,11 @@ public:
         return strcmp(m_animName, src.m_animName) == 0 && strcmp(m_animGroupName, src.m_animGroupName) == 0;
     }
     bool operator!=(const CAnimNameDescriptor &src) const { return !(*this == src); }
+    // PS2: strcpy of an empty string into each (the constructor's copy, 45b4c0, and CPatrolRoute's loop, 45b3e0)
     void Clear()
     {
-        m_animName[0] = 0;
-        m_animGroupName[0] = 0;
+        strcpy(m_animName, "");
+        strcpy(m_animGroupName, "");
     }
     // a strcmp with "" here, where Android tests the first char: CTaskComplexFollowPatrolRoute::CreateNextSubTask's copy
     // compares one byte with repe cmpsb against the game's empty string

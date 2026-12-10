@@ -61,7 +61,7 @@ glabel func_00246700
     /* 146930 002467B0 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 146934 002467B4 50ED090C */  jal        Update__6CTimerFv
     /* 146938 002467B8 ACFA20A0 */   sb        $zero, %lo(D_006FFAAC)($at)
-    /* 14693C 002467BC B449160C */  jal        func_005926D0
+    /* 14693C 002467BC B449160C */  jal        Shutdown__14CLoadingScreenFb
     /* 146940 002467C0 2D200000 */   daddu     $a0, $zero, $zero
     /* 146944 002467C4 7000013C */  lui        $at, %hi(D_006FFA77)
     /* 146948 002467C8 FD000010 */  b          .L00246BC0

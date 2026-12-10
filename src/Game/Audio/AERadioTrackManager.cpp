@@ -883,12 +883,11 @@ void CAERadioTrackManager::StartTrackPlayback()
     UpdateRadioVolumes();
 }
 
+// The PS2's (0x5662B0) adds to the -4 dB it starts from, and sets four channels: the first two take the bass volume
+// (silent unless the bass is boosted or cut; inverted when cut), the other two the radio's
 void CAERadioTrackManager::UpdateRadioVolumes()
 {
-    Bool8 bDialogueActive = FALSE, bInvertBass = TRUE;
-    // fBassVolume: libGTASA's DWARF declares it here (1391). Its location list's only entry is empty ([3a19ca,3a19ca) in
-    // D9, fRadioVolume's register), which r15c reproduces neither with Android's `fBassVolume = fRadioVolume;` nor
-    // without it, so leaving the store out is undetermined
+    Bool8 bDialogueActive = FALSE, bInvertBass;
     float fRadioVolume = -4.0f, fBassVolume;
     CVector *pvMissionAudioPosition, vRelativeMissionAudioPosition;
 
@@ -898,7 +897,7 @@ void CAERadioTrackManager::UpdateRadioVolumes()
         if (CTimer::GetIsSlowMotionActive())
             fRadioVolume = AE_VOLUME_SILENT;
         else if (TheCamera.m_WideScreenOn)
-            fRadioVolume = -16.0f;
+            fRadioVolume += -12.0f;
         else if (AEAudioHardware.GetEffectsMasterScalingFactor() > 0.0f &&
                  AEAudioHardware.GetMusicMasterScalingFactor() > 0.0f)
         {
@@ -930,30 +929,27 @@ void CAERadioTrackManager::UpdateRadioVolumes()
                 }
             }
 
-            // MIN, where libGTASA's DWARF has CMaths::Min at both clamps (#2433): PC's first clamp calls both master
-            // scaling factors twice, once for the test and once for the value, which only a macro that names its argument
-            // twice does (libGTASA calls them once). At the second, cl leaves CMaths::Min out of line (weighted 86 against
-            // inlT 74), where PC has it inline
+            // MIN: the PS2 calls both master scaling factors again for the value (0x5664B8)
             if (bDialogueActive)
             {
                 m_fDialogueRadioDuckingVolume =
                     MIN(20.0f * CMaths::Log10(AEAudioHardware.GetEffectsMasterScalingFactor() /
-                                              AEAudioHardware.GetMusicMasterScalingFactor()) -
-                            9.0f,
+                                              AEAudioHardware.GetMusicMasterScalingFactor()) +
+                            -9.0f,
                         0.0f);
-                m_fDialogueRadioDuckingReleaseStep = m_fDialogueRadioDuckingVolume * -0.02f;
-                fRadioVolume = m_fDialogueRadioDuckingVolume - 4.0f;
+                m_fDialogueRadioDuckingReleaseStep = -m_fDialogueRadioDuckingVolume / 50.0f;
+                fRadioVolume += m_fDialogueRadioDuckingVolume;
             }
             else if (m_fDialogueRadioDuckingVolume < 0.0f)
             {
                 m_fDialogueRadioDuckingVolume =
                     MIN(m_fDialogueRadioDuckingVolume + m_fDialogueRadioDuckingReleaseStep, 0.0f);
-                fRadioVolume = m_fDialogueRadioDuckingVolume - 4.0f;
+                fRadioVolume += m_fDialogueRadioDuckingVolume;
             }
         }
 
         if (AudioEngine.IsAmbienceRadioActive())
-            fRadioVolume -= 20.0f;
+            fRadioVolume += -20.0f;
     }
 
     if (m_bUseBassEnhance)
@@ -961,22 +957,31 @@ void CAERadioTrackManager::UpdateRadioVolumes()
         switch (m_ActiveSettings.BassSetting)
         {
         case BASS_NORMAL:
-            // the original tests case 0 on its own, so it held a statement C2 deleted as dead only after lowering the
-            // switch (an empty case's label is joined to the end's before then: no `L@1349` block in the logging
-            // compiler's `order regs`); bInvertBass, which the DWARF has and nothing reads, is left over from a bass
-            // channel this build doesn't have. The value stored is a guess
+            fBassVolume = AE_VOLUME_SILENT;
             bInvertBass = FALSE;
             break;
         case BASS_BOOST:
-            fRadioVolume -= 2.0f;
+            bInvertBass = FALSE;
+            fRadioVolume += -2.0f;
+            fBassVolume = fRadioVolume;
             break;
         case BASS_CUT:
+            bInvertBass = TRUE;
             fRadioVolume += 1.5f;
+            fBassVolume = fRadioVolume;
             break;
         }
     }
+    else
+    {
+        fBassVolume = AE_VOLUME_SILENT;
+        bInvertBass = FALSE;
+    }
 
-    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, RADIO_STREAM_FULL, fRadioVolume, false);
+    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, 0, fBassVolume, bInvertBass);
+    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, 1, fBassVolume, bInvertBass);
+    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, 2, fRadioVolume, false);
+    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, 3, fRadioVolume, false);
 }
 
 void CAERadioTrackManager::CheckForMissionStatsChanges()

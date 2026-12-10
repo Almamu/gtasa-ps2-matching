@@ -202,8 +202,8 @@ void Interior_c::Shop_FurnishCeiling()
     int32 bottom = 0;  // unused
     int32 top;
 }
-#pragma auto_inline on
 
+// called, not inlined, by Shop_FurnishAisles (4a9e88)
 void Interior_c::Shop_AddShelfInfo(int32 tileX, int32 tileY, int32 dir)
 {
     static int32 lastPlacement = 2;
@@ -219,6 +219,7 @@ void Interior_c::Shop_AddShelfInfo(int32 tileX, int32 tileY, int32 dir)
 
     lastPlacement++;
 }
+#pragma auto_inline on
 
 void Interior_c::Shop_FurnishEdges()
 {

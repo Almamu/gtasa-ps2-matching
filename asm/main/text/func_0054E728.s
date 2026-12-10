@@ -14,7 +14,7 @@ glabel func_0054E728
     /* 44E8AC 0054E72C 0000B0FF */  sd         $s0, 0x0($sp)
     /* 44E8B0 0054E730 0800B1FF */  sd         $s1, 0x8($sp)
     /* 44E8B4 0054E734 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 44E8B8 0054E738 E4ED140C */  jal        func_0053B790
+    /* 44E8B8 0054E738 E4ED140C */  jal        GetThreadId
     /* 44E8BC 0054E73C 00000000 */   nop
     /* 44E8C0 0054E740 6300033C */  lui        $v1, %hi(D_0062B3F0)
     /* 44E8C4 0054E744 2D804000 */  daddu      $s0, $v0, $zero

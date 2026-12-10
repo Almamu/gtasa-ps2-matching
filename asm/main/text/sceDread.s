@@ -82,14 +82,14 @@ glabel sceDread
     /* 442940 005427C0 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 442944 005427C4 05000016 */  bnez       $s0, .L005427DC
     /* 442948 005427C8 00000000 */   nop
-    /* 44294C 005427CC 2CEE140C */  jal        func_0053B8B0
+    /* 44294C 005427CC 2CEE140C */  jal        DeleteSema
     /* 442950 005427D0 2D202002 */   daddu     $a0, $s1, $zero
     /* 442954 005427D4 06000010 */  b          .L005427F0
     /* 442958 005427D8 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L005427DC:
     /* 44295C 005427DC 38EE140C */  jal        WaitSema
     /* 442960 005427E0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 442964 005427E4 2CEE140C */  jal        func_0053B8B0
+    /* 442964 005427E4 2CEE140C */  jal        DeleteSema
     /* 442968 005427E8 2D202002 */   daddu     $a0, $s1, $zero
     /* 44296C 005427EC 3000A28F */  lw         $v0, 0x30($sp)
   .L005427F0:

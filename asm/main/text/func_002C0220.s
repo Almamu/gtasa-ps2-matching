@@ -26,7 +26,7 @@ glabel func_002C0220
     /* 1C03D4 002C0254 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C03D8 002C0258 79006210 */  beq        $v1, $v0, .L002C0440
     /* 1C03DC 002C025C 00000000 */   nop
-    /* 1C03E0 002C0260 F449160C */  jal        func_005927D0
+    /* 1C03E0 002C0260 F449160C */  jal        Pause__14CLoadingScreenFv
     /* 1C03E4 002C0264 00000000 */   nop
     /* 1C03E8 002C0268 75000010 */  b          .L002C0440
     /* 1C03EC 002C026C 00000000 */   nop
@@ -156,7 +156,7 @@ glabel func_002C0220
     /* 1C05A4 002C0424 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C05A8 002C0428 91FF6214 */  bne        $v1, $v0, .L002C0270
     /* 1C05AC 002C042C 00000000 */   nop
-    /* 1C05B0 002C0430 104A160C */  jal        func_00592840
+    /* 1C05B0 002C0430 104A160C */  jal        Continue__14CLoadingScreenFv
     /* 1C05B4 002C0434 00000000 */   nop
     /* 1C05B8 002C0438 13000010 */  b          .L002C0488
     /* 1C05BC 002C043C 00000000 */   nop

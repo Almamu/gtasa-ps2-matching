@@ -30,7 +30,7 @@ glabel func_0089A810
     /* CED4 0089A854 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CED8 0089A858 6700013C */  lui        $at, (0x672F40 >> 16)
     /* CEDC 0089A85C 21084100 */  addu       $at, $v0, $at
-    /* CEE0 0089A860 ACED140C */  jal        func_0053B6B0
+    /* CEE0 0089A860 ACED140C */  jal        DeleteThread
     /* CEE4 0089A864 402F248C */   lw        $a0, (0x672F40 & 0xFFFF)($at)
     /* CEE8 0089A868 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CEEC 0089A86C 6700013C */  lui        $at, (0x672F44 >> 16)
@@ -40,7 +40,7 @@ glabel func_0089A810
     /* CEFC 0089A87C 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CF00 0089A880 6700013C */  lui        $at, (0x672F44 >> 16)
     /* CF04 0089A884 21084100 */  addu       $at, $v0, $at
-    /* CF08 0089A888 ACED140C */  jal        func_0053B6B0
+    /* CF08 0089A888 ACED140C */  jal        DeleteThread
     /* CF0C 0089A88C 442F248C */   lw        $a0, (0x672F44 & 0xFFFF)($at)
     /* CF10 0089A890 14F1140C */  jal        func_0053C450
     /* CF14 0089A894 02000424 */   addiu     $a0, $zero, 0x2
@@ -56,7 +56,7 @@ glabel func_0089A810
     /* CF3C 0089A8BC 6700013C */  lui        $at, (0x673034 >> 16)
     /* CF40 0089A8C0 21084100 */  addu       $at, $v0, $at
     /* CF44 0089A8C4 3430258C */  lw         $a1, (0x673034 & 0xFFFF)($at)
-    /* CF48 0089A8C8 68ED140C */  jal        func_0053B5A0
+    /* CF48 0089A8C8 68ED140C */  jal        RemoveIntcHandler
     /* CF4C 0089A8CC 02000424 */   addiu     $a0, $zero, 0x2
     /* CF50 0089A8D0 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CF54 0089A8D4 6700013C */  lui        $at, (0x672F80 >> 16)

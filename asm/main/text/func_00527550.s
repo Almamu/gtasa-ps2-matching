@@ -1457,7 +1457,7 @@ glabel func_00527550
     /* 428B60 005289E0 DCFE070C */  jal        GetAt__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fi
     /* 428B64 005289E4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 428B68 005289E8 2D804000 */  daddu      $s0, $v0, $zero
-    /* 428B6C 005289EC 18C2070C */  jal        func_001F0860
+    /* 428B6C 005289EC 18C2070C */  jal        ChangeCarPlaybackToUseAI__17CVehicleRecordingFP8CVehicle
     /* 428B70 005289F0 2D200002 */   daddu     $a0, $s0, $zero
     /* 428B74 005289F4 80030010 */  b          .L005297F8
     /* 428B78 005289F8 2D100000 */   daddu     $v0, $zero, $zero
@@ -2259,7 +2259,7 @@ glabel func_00527550
     /* 4296D4 00529554 46BB0046 */  mov.s      $f13, $f23
     /* 4296D8 00529558 86B30046 */  mov.s      $f14, $f22
     /* 4296DC 0052955C C6AB0046 */  mov.s      $f15, $f21
-    /* 4296E0 00529560 0CA6140C */  jal        func_00529830
+    /* 4296E0 00529560 0CA6140C */  jal        IsVecIn2dAngledArea__FR7CVectorfffff
     /* 4296E4 00529564 06A40046 */   mov.s     $f16, $f20
     /* 4296E8 00529568 05004010 */  beqz       $v0, .L00529580
     /* 4296EC 0052956C 00000000 */   nop

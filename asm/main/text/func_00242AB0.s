@@ -14,7 +14,7 @@ glabel func_00242AB0
     /* 142C34 00242AB4 2D200000 */  daddu      $a0, $zero, $zero
     /* 142C38 00242AB8 2000BFFF */  sd         $ra, 0x20($sp)
     /* 142C3C 00242ABC 1000B17F */  sq         $s1, 0x10($sp)
-    /* 142C40 00242AC0 B449160C */  jal        func_005926D0
+    /* 142C40 00242AC0 B449160C */  jal        Shutdown__14CLoadingScreenFb
     /* 142C44 00242AC4 0000B07F */   sq        $s0, 0x0($sp)
     /* 142C48 00242AC8 70A30A0C */  jal        Shutdown__4CHudFv
     /* 142C4C 00242ACC 00000000 */   nop

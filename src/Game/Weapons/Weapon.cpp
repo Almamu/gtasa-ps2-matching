@@ -2391,6 +2391,8 @@ void CWeapon::DoDriveByAutoAiming(CEntity *pEntity, CVehicle *pVehicle, CVector 
     }
 }
 
+// inlined into DoDriveByShootings on the PS2 (0x13DC60)
+#pragma auto_inline on
 void CWeapon::Reload(CPed *pOwnerPed)
 {
     if (m_nAmmoTotal == 0)
@@ -2408,6 +2410,7 @@ void CWeapon::Reload(CPed *pOwnerPed)
     else
         m_nAmmoInClip = nClipSize;
 }
+#pragma auto_inline reset
 
 void CWeapon::Update(CPed *pOwnerPed)
 {
@@ -2423,13 +2426,6 @@ void CWeapon::Update(CPed *pOwnerPed)
         m_eState = WEAPONSTATE_READY;
         StopWeaponEffect();
         break;
-    case WEAPONSTATE_OUT_OF_AMMO:
-        StopWeaponEffect();
-        break;
-    default:
-        StopWeaponEffect();
-        break;
-
     case WEAPONSTATE_FIRING:
         if (pOwnerPed && (m_eWeaponType == WEAPONTYPE_SPAS12_SHOTGUN || m_eWeaponType == WEAPONTYPE_SHOTGUN))
         {
@@ -2465,7 +2461,7 @@ void CWeapon::Update(CPed *pOwnerPed)
             bool bForceUseAnim = false;
             CAnimBlendAssociation *pReloadAnim = NULL;
 
-            if (pWeaponInfo->GetReloadAnim() &&
+            if (pOwnerPed && pWeaponInfo->GetReloadAnim() &&  // the ped tested again on the PS2 (0x13CFB8)
                 !(CWorld::Players[CWorld::PlayerInFocus].FastReload && pOwnerPed->IsPlayer()))
             {
                 pReloadAnim =
@@ -2531,6 +2527,13 @@ void CWeapon::Update(CPed *pOwnerPed)
             Reload(pOwnerPed);
             m_eState = WEAPONSTATE_READY;
         }
+        StopWeaponEffect();
+        break;
+    // the PS2 tests out of ammo first (0x13CDCC): its last case
+    case WEAPONSTATE_OUT_OF_AMMO:
+        StopWeaponEffect();
+        break;
+    default:
         StopWeaponEffect();
         break;
     }
@@ -2678,6 +2681,7 @@ void CVehicle::DoDriveByShootings()
     bool bLookRight = false;
     bool bCanShootFwd = false;
     bool bFireWeapon = false;
+    CAnimBlendAssociation *pAnim = NULL;  // the PS2 clears it first (0x13D838)
 
     CPlayerPed *pPlayerPed = (CPlayerPed *)pDriver;
     if (pPlayerPed == NULL)
@@ -2730,8 +2734,6 @@ void CVehicle::DoDriveByShootings()
 
     pWeapon->Update(NULL);
 
-    CAnimBlendAssociation *pAnim = NULL;
-
     if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TOPDOWN || TheCamera.m_bObbeCinematicCarCamOn ||
         TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TWOPLAYER_IN_CAR_AND_SHOOTING)
     {
@@ -2781,7 +2783,8 @@ void CVehicle::DoDriveByShootings()
                     pWeapon->FireFromCar(this, bLookLeft, bLookRight);
                     pWeapon->m_nTimer = CTimer::GetTimeInMilliseconds() + DRIVEBY_FIRE_TIME;
 
-                    pPlayerPed->DoGunFlash(250, false);
+                    if (pPlayerPed)  // the PS2 tests the ped again (0x13DC34)
+                        pPlayerPed->DoGunFlash(250, false);
                 }
             }
         }
@@ -2973,31 +2976,15 @@ void CWeapon::CheckForShootingVehicleOccupant(CEntity **ppHitEntity, CColPoint *
          pHitVehicle->m_nVehicleFlags.bIsBig))
     {
         CColModel &VehicleCol = pHitVehicle->GetColModel();
-        CCollisionData *pColData = VehicleCol.GetCollisionData();
 
-        if (pColData->m_nNoOfTriangles > 0)
+        // the PS2 tests the glass triangles in one call (0x13E610)
+        if (VehicleCol.GetCollisionData()->m_nNoOfTriangles > 0)
         {
             bool bHitWindScreen = false;
 
-            CMatrix &matA = pHitVehicle->GetMatrix();
-            CMatrix matBA = Invert(matA, matBA);
-
-            BulletLine.m_vecStart = matBA * BulletLine.m_vecStart;
-            BulletLine.m_vecEnd = matBA * BulletLine.m_vecEnd;
-
-            CCollision::CalculateTrianglePlanes(&VehicleCol);
-            for (int16 i = 0; i < pColData->m_nNoOfTriangles; i++)
-            {
-                if (g_surfaceInfos.IsGlass(pColData->m_pTriangleArray[i].m_nSurfaceType))
-                {
-                    if (CCollision::TestLineTriangle(BulletLine, pColData->m_pTriCompressedVectorArray,
-                                                     pColData->m_pTriangleArray[i], pColData->m_pTrianglePlaneArray[i]))
-                    {
-                        bHitWindScreen = true;
-                        break;
-                    }
-                }
-            }
+            if (CCollision::TestLineWithSpecificTris(BulletLine, pHitVehicle->GetMatrix(), VehicleCol,
+                                                     SURFACE_TYPE_GLASS))
+                bHitWindScreen = true;
 
             if (bHitWindScreen)
             {

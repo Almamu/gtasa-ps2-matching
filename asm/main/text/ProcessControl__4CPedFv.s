@@ -669,7 +669,7 @@ glabel ProcessControl__4CPedFv
   .L001954A4:
     /* 95624 001954A4 7463060C */  jal        RequestDelayedWeapon__4CPedFv
     /* 95628 001954A8 00000000 */   nop
-    /* 9562C 001954AC E05E060C */  jal        func_00197B80
+    /* 9562C 001954AC E05E060C */  jal        PlayFootSteps__4CPedFv
     /* 95630 001954B0 2D202002 */   daddu     $a0, $s1, $zero
     /* 95634 001954B4 AD042692 */  lbu        $a2, 0x4AD($s1)
     /* 95638 001954B8 01000230 */  andi       $v0, $zero, 0x1
@@ -694,7 +694,7 @@ glabel ProcessControl__4CPedFv
     /* 95684 00195504 2D202002 */   daddu     $a0, $s1, $zero
     /* 95688 00195508 2D202002 */  daddu      $a0, $s1, $zero
   .L0019550C:
-    /* 9568C 0019550C B44E060C */  jal        func_00193AD0
+    /* 9568C 0019550C B44E060C */  jal        UpdatePosition__4CPedFv
     /* 95690 00195510 00000000 */   nop
     /* 95694 00195514 0000398E */  lw         $t9, 0x0($s1)
     /* 95698 00195518 6400398F */  lw         $t9, 0x64($t9)

@@ -49,14 +49,14 @@ glabel DelayThread
     /* 43CB1C 0053C99C 2D884000 */  daddu      $s1, $v0, $zero
     /* 43CB20 0053C9A0 05002106 */  bgez       $s1, .L0053C9B8
     /* 43CB24 0053C9A4 00000000 */   nop
-    /* 43CB28 0053C9A8 2CEE140C */  jal        func_0053B8B0
+    /* 43CB28 0053C9A8 2CEE140C */  jal        DeleteSema
     /* 43CB2C 0053C9AC 2D200002 */   daddu     $a0, $s0, $zero
     /* 43CB30 0053C9B0 06000010 */  b          .L0053C9CC
     /* 43CB34 0053C9B4 2D102002 */   daddu     $v0, $s1, $zero
   .L0053C9B8:
     /* 43CB38 0053C9B8 38EE140C */  jal        WaitSema
     /* 43CB3C 0053C9BC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 43CB40 0053C9C0 2CEE140C */  jal        func_0053B8B0
+    /* 43CB40 0053C9C0 2CEE140C */  jal        DeleteSema
     /* 43CB44 0053C9C4 2D200002 */   daddu     $a0, $s0, $zero
     /* 43CB48 0053C9C8 2D100000 */  daddu      $v0, $zero, $zero
   .L0053C9CC:

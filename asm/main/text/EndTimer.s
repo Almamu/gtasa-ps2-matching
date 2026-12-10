@@ -35,7 +35,7 @@ glabel EndTimer
     /* 446598 00546418 00000000 */   nop
     /* 44659C 0054641C 0800058E */  lw         $a1, 0x8($s0)
     /* 4465A0 00546420 2D884000 */  daddu      $s1, $v0, $zero
-    /* 4465A4 00546424 68ED140C */  jal        func_0053B5A0
+    /* 4465A4 00546424 68ED140C */  jal        RemoveIntcHandler
     /* 4465A8 00546428 0B000424 */   addiu     $a0, $zero, 0xB
     /* 4465AC 0054642C 08004014 */  bnez       $v0, .L00546450
     /* 4465B0 00546430 FFFF0224 */   addiu     $v0, $zero, -0x1

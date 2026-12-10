@@ -162,7 +162,7 @@ glabel func_001604E0
     /* 60898 00160718 4CF7040C */  jal        DoFixedMachineGuns__8CVehicleFv
     /* 6089C 0016071C 00000000 */   nop
   .L00160720:
-    /* 608A0 00160720 04F6040C */  jal        func_0013D810
+    /* 608A0 00160720 04F6040C */  jal        DoDriveByShootings__8CVehicleFv
     /* 608A4 00160724 2D202002 */   daddu     $a0, $s1, $zero
     /* 608A8 00160728 83000010 */  b          .L00160938
     /* 608AC 0016072C 00000000 */   nop

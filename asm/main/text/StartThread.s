@@ -24,7 +24,7 @@ glabel StartThread
     /* 43CB8C 0053CA0C 00000000 */   nop
     /* 43CB90 0053CA10 0F004010 */  beqz       $v0, .L0053CA50
     /* 43CB94 0053CA14 2D202002 */   daddu     $a0, $s1, $zero
-    /* 43CB98 0053CA18 E8ED140C */  jal        func_0053B7A0
+    /* 43CB98 0053CA18 E8ED140C */  jal        ReferThreadStatus
     /* 43CB9C 0053CA1C 2D28A003 */   daddu     $a1, $sp, $zero
     /* 43CBA0 0053CA20 2D804000 */  daddu      $s0, $v0, $zero
     /* 43CBA4 0053CA24 05000106 */  bgez       $s0, .L0053CA3C

@@ -2236,29 +2236,31 @@ CVector CPathFind::FindNodeCoorsForScript(CNodeAddress Node, bool *pSuccess)
     else
     {
         // a node with width: beside it, to the right of the way to its first neighbour (taken eastwards)
-        if (pNode->NumberAdjNodes == 0)
-            return pNode->GetCoors();
-
-        CNodeAddress AdjNode;
-        CVector2D Dir;
-        AdjNode = pAdjacentNodes[Node.GetRegion()][ThePaths.FindNodePointer(Node)->IndexAdjacentNodes];
-        if (!IsRegionLoaded(AdjNode))
+        // the neighbour's side first: the PS2 returns the plain coordinates at the end (0x1EC5A0)
+        if (pNode->NumberAdjNodes != 0)
         {
-            return pNode->GetCoors();
-        }
-        CPathNode *pAdjNode = FindNodePointer(AdjNode);
-        Dir.x = pAdjNode->GetCoors().x - pNode->GetCoors().x;
-        Dir.y = pAdjNode->GetCoors().y - pNode->GetCoors().y;
-        Dir.Normalise();
+            CNodeAddress AdjNode;
+            CVector2D Dir;
+            AdjNode = pAdjacentNodes[Node.GetRegion()][ThePaths.FindNodePointer(Node)->IndexAdjacentNodes];
+            if (!IsRegionLoaded(AdjNode))
+            {
+                return pNode->GetCoors();
+            }
+            CPathNode *pAdjNode = FindNodePointer(AdjNode);
+            Dir.x = pAdjNode->GetCoors().x - pNode->GetCoors().x;
+            Dir.y = pAdjNode->GetCoors().y - pNode->GetCoors().y;
+            Dir.Normalise();
 
-        if (Dir.x < 0.0f)
-        {
-            Dir.x = -Dir.x;
-            Dir.y = -Dir.y;
-        }
+            if (Dir.x < 0.0f)
+            {
+                Dir.x = -Dir.x;
+                Dir.y = -Dir.y;
+            }
 
-        return pNode->GetCoors() +
-               CVector(-Dir.y, Dir.x, 0.0f) * (PF_SCRIPT_NODE_SIDE_OFFSET + pNode->Width / PF_HALF_WIDTH_SCALE);
+            return pNode->GetCoors() +
+                   CVector(-Dir.y, Dir.x, 0.0f) * (PF_SCRIPT_NODE_SIDE_OFFSET + pNode->Width / PF_HALF_WIDTH_SCALE);
+        }
+        return pNode->GetCoors();
     }
 }
 

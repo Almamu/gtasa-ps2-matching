@@ -11583,6 +11583,7 @@ segments:
       - [0x493450, asm, text/StartFading__14CLoadingScreenFv]
       - [0x493480, asm, text/GetClockTime__14CLoadingScreenFb]
       - [0x4934F0, asm, text/func_00593370]
+      - [0x493610, asm, text/func_00593490]
       - [0x493660, asm, text/func_005934E0]
       - [0x493690, asm, text/ScanWorld__10CWorldScanFP5RwV2diPFii_v]
       - [0x4942F0, asm, text/Service__23CAEAmbienceTrackManagerFi]

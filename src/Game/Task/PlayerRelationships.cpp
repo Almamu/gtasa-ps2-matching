@@ -37,6 +37,8 @@ void CPlayerRelationshipRecorder::Flush()
     }
 }
 
+// RecordRelationshipWithPlayer (476540) has both of these inlined
+#pragma auto_inline on
 void CPlayerRelationshipRecorder::ClearRelationshipWithPlayer(const CPed *pPed)
 {
     int i;
@@ -53,17 +55,16 @@ void CPlayerRelationshipRecorder::ClearRelationshipWithPlayer(const CPed *pPed)
 
 void CPlayerRelationshipRecorder::AddRelationship(const CPed *pPed, const int iType)
 {
-    int i;
-    for (i = 0; i < MAX_PLAYER_RELATIONSHIPS; i++)
+    // the loop RecordRelationshipWithPlayer's inlined copies have (4765c8): the first record's test, then i = MAX
+    int i = 0;
+    while (i < MAX_PLAYER_RELATIONSHIPS && m_records[i].m_pPed)
     {
-        if (m_records[i].m_pPed)
-        {
-            m_records[i].m_pPed = pPed;
-            m_records[i].m_iType = iType;
-        }
-        return;
+        m_records[i].m_pPed = pPed;
+        m_records[i].m_iType = iType;
+        i = MAX_PLAYER_RELATIONSHIPS;
     }
 }
+#pragma auto_inline reset
 
 uint8 CPlayerRelationshipRecorder::GetRelationshipWithPlayer(const CPed *pPed) const
 {
@@ -115,5 +116,6 @@ void CPlayerRelationshipRecorder::RecordRelationshipWithPlayer(const CPed *pPed)
     if (bIsFleePlayerTask)
     {
         AddRelationship(pPed, PLAYER_RELATIONSHIP_FLEE);
+        return;  // its branch to the end (4766d8)
     }
 }

@@ -104,7 +104,7 @@ glabel sceReadlink
     /* 443C44 00543AC4 2D580000 */   daddu     $t3, $zero, $zero
     /* 443C48 00543AC8 07004104 */  bgez       $v0, .L00543AE8
     /* 443C4C 00543ACC 0020023C */   lui       $v0, (0x20000000 >> 16)
-    /* 443C50 00543AD0 2CEE140C */  jal        func_0053B8B0
+    /* 443C50 00543AD0 2CEE140C */  jal        DeleteSema
     /* 443C54 00543AD4 2D202002 */   daddu     $a0, $s1, $zero
     /* 443C58 00543AD8 8C01150C */  jal        func_00540630
     /* 443C5C 00543ADC 00000000 */   nop
@@ -116,14 +116,14 @@ glabel sceReadlink
     /* 443C70 00543AF0 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 443C74 00543AF4 05000016 */  bnez       $s0, .L00543B0C
     /* 443C78 00543AF8 00000000 */   nop
-    /* 443C7C 00543AFC 2CEE140C */  jal        func_0053B8B0
+    /* 443C7C 00543AFC 2CEE140C */  jal        DeleteSema
     /* 443C80 00543B00 2D202002 */   daddu     $a0, $s1, $zero
     /* 443C84 00543B04 06000010 */  b          .L00543B20
     /* 443C88 00543B08 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00543B0C:
     /* 443C8C 00543B0C 38EE140C */  jal        WaitSema
     /* 443C90 00543B10 2D202002 */   daddu     $a0, $s1, $zero
-    /* 443C94 00543B14 2CEE140C */  jal        func_0053B8B0
+    /* 443C94 00543B14 2CEE140C */  jal        DeleteSema
     /* 443C98 00543B18 2D202002 */   daddu     $a0, $s1, $zero
     /* 443C9C 00543B1C 3000A28F */  lw         $v0, 0x30($sp)
   .L00543B20:

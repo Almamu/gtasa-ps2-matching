@@ -596,7 +596,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E204 0014E084 B0010224 */   addiu     $v0, $zero, 0x1B0
     /* 4E208 0014E088 03006210 */  beq        $v1, $v0, .L0014E098
     /* 4E20C 0014E08C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4E210 0014E090 04F6040C */  jal        func_0013D810
+    /* 4E210 0014E090 04F6040C */  jal        DoDriveByShootings__8CVehicleFv
     /* 4E214 0014E094 00000000 */   nop
   .L0014E098:
     /* 4E218 0014E098 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)

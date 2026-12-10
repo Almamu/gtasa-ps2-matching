@@ -97,7 +97,9 @@ float FxInterpInfoFloat_c::GetVal(int32 attribId, float t, float dt)
     if (i == m_numKeys)
         return m_keys[attribId][i - 1] * dt;
 
-    for (; i < m_numKeys; i++)
+    // `i = i`: the PS2 tests the loop before its first pass and at the end of each (0x3D33F0), where `for (; ...)`
+    // jumps to a test at the end instead. Possibly a fake match: no other form found gives it
+    for (i = i; i < m_numKeys; i++)
     {
         float timeThis = FX_DIV256(m_times[i]);
         float timeLast = FX_DIV256(m_times[i - 1]);

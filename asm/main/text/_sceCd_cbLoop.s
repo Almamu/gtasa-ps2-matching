@@ -88,7 +88,7 @@ glabel _sceCd_cbLoop
     /* 41C7FC 0051C67C 080048AC */  sw         $t0, 0x8($v0)
     /* 41C800 0051C680 140047AC */  sw         $a3, 0x14($v0)
     /* 41C804 0051C684 200045AC */  sw         $a1, 0x20($v0)
-    /* 41C808 0051C688 A8ED140C */  jal        func_0053B6A0
+    /* 41C808 0051C688 A8ED140C */  jal        CreateThread
     /* 41C80C 0051C68C 100040AC */   sw        $zero, 0x10($v0)
     /* 41C810 0051C690 2D280000 */  daddu      $a1, $zero, $zero
     /* 41C814 0051C694 947722AE */  sw         $v0, %lo(D_00627794)($s1)
@@ -98,7 +98,7 @@ glabel _sceCd_cbLoop
     /* 41C824 0051C6A4 2D100002 */   daddu     $v0, $s0, $zero
   .L0051C6A8:
     /* 41C828 0051C6A8 2D28E000 */  daddu      $a1, $a3, $zero
-    /* 41C82C 0051C6AC CCED140C */  jal        func_0053B730
+    /* 41C82C 0051C6AC CCED140C */  jal        ChangeThreadPriority
     /* 41C830 0051C6B0 2D800000 */   daddu     $s0, $zero, $zero
     /* 41C834 0051C6B4 2D100002 */  daddu      $v0, $s0, $zero
   .L0051C6B8:

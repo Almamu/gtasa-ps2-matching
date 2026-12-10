@@ -19,10 +19,10 @@ glabel func_00584C80
     /* 484E18 00584C98 2800A0AF */  sw         $zero, 0x28($sp)
     /* 484E1C 00584C9C 28EE140C */  jal        CreateSema
     /* 484E20 00584CA0 3400A0AF */   sw        $zero, 0x34($sp)
-    /* 484E24 00584CA4 E4ED140C */  jal        func_0053B790
+    /* 484E24 00584CA4 E4ED140C */  jal        GetThreadId
     /* 484E28 00584CA8 2D804000 */   daddu     $s0, $v0, $zero
     /* 484E2C 00584CAC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 484E30 00584CB0 CCED140C */  jal        func_0053B730
+    /* 484E30 00584CB0 CCED140C */  jal        ChangeThreadPriority
     /* 484E34 00584CB4 02000524 */   addiu     $a1, $zero, 0x2
     /* 484E38 00584CB8 00080224 */  addiu      $v0, $zero, 0x800
     /* 484E3C 00584CBC 4000A427 */  addiu      $a0, $sp, 0x40
@@ -35,7 +35,7 @@ glabel func_00584C80
     /* 484E58 00584CD8 70C84224 */  addiu      $v0, $v0, %lo(D_0088C870)
     /* 484E5C 00584CDC 4800A2AF */  sw         $v0, 0x48($sp)
     /* 484E60 00584CE0 01000224 */  addiu      $v0, $zero, 0x1
-    /* 484E64 00584CE4 A8ED140C */  jal        func_0053B6A0
+    /* 484E64 00584CE4 A8ED140C */  jal        CreateThread
     /* 484E68 00584CE8 5400A2AF */   sw        $v0, 0x54($sp)
     /* 484E6C 00584CEC 2D204000 */  daddu      $a0, $v0, $zero
     /* 484E70 00584CF0 78F2140C */  jal        StartThread

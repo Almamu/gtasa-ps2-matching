@@ -189,7 +189,7 @@ glabel func_0088DDD0
     /* 6EC 0088E06C 2400053C */  lui        $a1, %hi(func_002456F0)
     /* 6F0 0088E070 02000424 */  addiu      $a0, $zero, 0x2
     /* 6F4 0088E074 F056A524 */  addiu      $a1, $a1, %lo(func_002456F0)
-    /* 6F8 0088E078 60ED140C */  jal        func_0053B580
+    /* 6F8 0088E078 60ED140C */  jal        AddIntcHandler
     /* 6FC 0088E07C 2D300000 */   daddu     $a2, $zero, $zero
     /* 700 0088E080 2000BFDF */  ld         $ra, 0x20($sp)
     /* 704 0088E084 1000B17B */  lq         $s1, 0x10($sp)

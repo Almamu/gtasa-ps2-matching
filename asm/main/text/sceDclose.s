@@ -69,7 +69,7 @@ glabel sceDclose
     /* 4427A8 00542628 2D580000 */   daddu     $t3, $zero, $zero
     /* 4427AC 0054262C 07004304 */  bgezl      $v0, .L0054264C
     /* 4427B0 00542630 040000AE */   sw        $zero, 0x4($s0)
-    /* 4427B4 00542634 2CEE140C */  jal        func_0053B8B0
+    /* 4427B4 00542634 2CEE140C */  jal        DeleteSema
     /* 4427B8 00542638 2D202002 */   daddu     $a0, $s1, $zero
     /* 4427BC 0054263C 8C01150C */  jal        func_00540630
     /* 4427C0 00542640 00000000 */   nop
@@ -82,14 +82,14 @@ glabel sceDclose
     /* 4427D8 00542658 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 4427DC 0054265C 05000016 */  bnez       $s0, .L00542674
     /* 4427E0 00542660 00000000 */   nop
-    /* 4427E4 00542664 2CEE140C */  jal        func_0053B8B0
+    /* 4427E4 00542664 2CEE140C */  jal        DeleteSema
     /* 4427E8 00542668 2D202002 */   daddu     $a0, $s1, $zero
     /* 4427EC 0054266C 09000010 */  b          .L00542694
     /* 4427F0 00542670 F5FF0224 */   addiu     $v0, $zero, -0xB
   .L00542674:
     /* 4427F4 00542674 38EE140C */  jal        WaitSema
     /* 4427F8 00542678 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4427FC 0054267C 2CEE140C */  jal        func_0053B8B0
+    /* 4427FC 0054267C 2CEE140C */  jal        DeleteSema
     /* 442800 00542680 2D202002 */   daddu     $a0, $s1, $zero
     /* 442804 00542684 3000A28F */  lw         $v0, 0x30($sp)
     /* 442808 00542688 FFFF0324 */  addiu      $v1, $zero, -0x1

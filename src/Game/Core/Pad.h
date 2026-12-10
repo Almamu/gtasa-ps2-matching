@@ -569,7 +569,7 @@ public:
     // libGTASA's Pad.h:805 (a declaration outside its CPad entry), ahead of DisableControlsPedCode as entryexits.cpp's
     // copies are (43e140, 43e150)
     // the mask itself on the PS2: CCamera::CamControl tests the halfword (21a44c)
-    UInt16 IsDisabled() { return DisablePlayerControls; }
+    bool IsDisabled() { return DisablePlayerControls; }  // a bool: CEntryExitManager::Update tests it with sltu (0x4BB22C)
     // libGTASA inlines EnableControlsCamera from Pad.h:807, among the in-class one-liners of 805-823 (CamControl's calls)
     void DisableControlsCamera() { DisablePlayerControls |= DISABLE_CONTROLS_CAMERA; }
     void EnableControlsCamera() { DisablePlayerControls &= ~DISABLE_CONTROLS_CAMERA; }

@@ -66,14 +66,14 @@ glabel sceSifGetOtherData
     /* 43F590 0053F410 00000000 */   nop
     /* 43F594 0053F414 34FC140C */  jal        func_0053F0D0
     /* 43F598 0053F418 2D200002 */   daddu     $a0, $s0, $zero
-    /* 43F59C 0053F41C 2CEE140C */  jal        func_0053B8B0
+    /* 43F59C 0053F41C 2CEE140C */  jal        DeleteSema
     /* 43F5A0 0053F420 0800248E */   lw        $a0, 0x8($s1)
     /* 43F5A4 0053F424 16000010 */  b          .L0053F480
     /* 43F5A8 0053F428 FEFF0224 */   addiu     $v0, $zero, -0x2
   .L0053F42C:
     /* 43F5AC 0053F42C 38EE140C */  jal        WaitSema
     /* 43F5B0 0053F430 0800248E */   lw        $a0, 0x8($s1)
-    /* 43F5B4 0053F434 2CEE140C */  jal        func_0053B8B0
+    /* 43F5B4 0053F434 2CEE140C */  jal        DeleteSema
     /* 43F5B8 0053F438 0800248E */   lw        $a0, 0x8($s1)
     /* 43F5BC 0053F43C 10000010 */  b          .L0053F480
     /* 43F5C0 0053F440 2D100000 */   daddu     $v0, $zero, $zero

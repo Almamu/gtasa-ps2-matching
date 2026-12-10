@@ -122,7 +122,8 @@ void CPedGroupMembership::RemoveAllFollowers(bool bLeaveMissionPeds)
         {
             if (bLeaveMissionPeds && m_pMembers[i]->GetCharCreatedBy() == MISSION_CHAR)
                 continue;
-            RemoveMember(i);
+            // as in Flush: inlined in RemoveAllFollowersFromGroup (4958d0), the slot isn't strength-reduced
+            RemoveMember((uint32)i);
         }
     }
 }

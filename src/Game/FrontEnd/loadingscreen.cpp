@@ -11,8 +11,57 @@
 #include "../RwStuff/setup.h"
 #include "../skeleton/skeleton.h"
 
+#include "../RwStuff/MemoryMgr.h"
+#include "../Audio/PC/GameAudioEvents.h"
+
 #include <stdio.h>
 #include <stdlib.h>
+
+// libkernl's (eekernel.h)
+struct ThreadParam
+{
+    int status;
+    void (*entry)(void *);
+    void *stack;
+    int stackSize;
+    void *gpReg;
+    int initPriority;
+    int currentPriority;
+    uint32 attr;
+    uint32 option;
+    int waitType;
+    int waitId;
+    int wakeupCount;
+};
+struct SemaParam
+{
+    int currentCount;
+    int maxCount;
+    int initCount;
+    int numWaitThreads;
+    uint32 attr;
+    uint32 option;
+};
+#define INTC_VBLANK_S 2
+extern "C" int CreateThread(struct ThreadParam *);
+extern "C" int DeleteThread(int);
+extern "C" int StartThread(int, void *arg);
+extern "C" void ExitThread(void);
+extern "C" int ChangeThreadPriority(int, int);
+extern "C" int GetThreadId(void);
+extern "C" int ReferThreadStatus(int, struct ThreadParam *);
+extern "C" int CreateSema(struct SemaParam *);
+extern "C" int DeleteSema(int);
+extern "C" int SignalSema(int);
+extern "C" int iSignalSema(int);
+extern "C" int WaitSema(int);
+extern "C" int AddIntcHandler(int, int (*)(int), int);
+extern "C" int RemoveIntcHandler(int, int);
+extern "C" int _gp;
+// the RenderWare driver's: sets the function its DMA waits call (0x34F9E0; real name unknown)
+extern "C" void func_0034F9E0(void (*)(int, int));
+// RpWorld's: the camera's world (0x38B2D8; real name unknown)
+extern "C" void *func_0038B2D8(RwCamera *);
 
 // The numbers left bare in this file (#4452) are Android's literals too: percentages out of 100.0f, alpha out of 255
 // (the fades and the loading tune's volume follow it), seconds as RsTimer's milliseconds / 1000.0f, the white
@@ -46,22 +95,43 @@ char CLoadingScreen::m_PopUpMessage[16];
 int32 CLoadingScreen::m_currDisplayedSplash = -1;
 int CLoadingScreen::m_numChunksLoaded = -1;
 int CLoadingScreen::m_chunkBarAppeared = -1;
+uint8 *CLoadingScreen::m_pThreadStack;
+int32 CLoadingScreen::m_MainThreadId = -1;
+int32 CLoadingScreen::m_ThreadId = -1;
+int32 CLoadingScreen::m_VBlankHandlerId = -1;
+int32 CLoadingScreen::m_VBlankSema = -1;
+int32 CLoadingScreen::m_PauseSema = -1;
+int32 CLoadingScreen::m_FinishedSema = -1;
+float CLoadingScreen::m_BarHiddenTime;
 
+// The PS2's stops the loading screen's thread and frees what Init made for it (0x5926D0)
 void CLoadingScreen::Shutdown(bool bForce)
 {
-    m_bActive = false;
-
-    for (int32 i = 0; i < NUM_LOADING_SPLASHES; i++)
+    if (m_bActive)
     {
-        if (m_aSplashes[i].mpTexture)
-            m_aSplashes[i].Delete();
-    }
+        m_bActive = false;
+        m_bSignalDelete = true;
+        m_bForceShutdown = bForce;
+        WaitSema(m_FinishedSema);
+        DeleteThread(m_ThreadId);
+        m_ThreadId = -1;
+        RemoveIntcHandler(INTC_VBLANK_S, m_VBlankHandlerId);
+        func_0034F9E0(NULL);
+        CMemoryMgr::ReleaseScratchPad();
+        DeleteSema(m_VBlankSema);
+        m_VBlankSema = -1;
+        DeleteSema(m_FinishedSema);
+        m_FinishedSema = -1;
+        CMemoryMgr::FreeAlign(m_pThreadStack);
+        m_pThreadStack = NULL;
+        AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_LOADING_TUNE_STOP, 0.0f, 1.0f);
+        AudioEngine.InitialisePostLoading();
 
-    Int32 txdId = CTxdStore::FindTxdSlot("loadscs");
-    if (txdId != -1)
-    {
-        CTxdStore::RemoveTxd(txdId);
-        CTxdStore::RemoveTxdSlot(txdId);
+        for (int32 i = 0; i < NUM_LOADING_SPLASHES; i++)
+        {
+            if (m_aSplashes[i].mpTexture)
+                m_aSplashes[i].Delete();
+        }
     }
 }
 
@@ -102,22 +172,28 @@ void CLoadingScreen::NewChunkLoaded()
     }
 }
 
+// The PS2's draws the splashes on the screen, no further, and fades the current one in (0x5928A0)
 void CLoadingScreen::RenderSplash()
 {
     CSprite2d::InitPerFrame();
 
-    CRect ScreenRect(-5.0f, -5.0f, DEFAULT_SCREEN_WIDTH + 5, DEFAULT_SCREEN_HEIGHT + 5);
+    CRect ScreenRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
     CRGBA ScreenColor(255, 255, 255, 255);
 
     RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSCLAMP);
 
     if (!m_bFading)
     {
-        if (!m_bReadyToDelete)
-            m_aSplashes[m_currDisplayedSplash].Draw(ScreenRect, ScreenColor);
+        if (m_bReadyToDelete)
+            return;
+        m_aSplashes[m_currDisplayedSplash].Draw(ScreenRect, ScreenColor);
         return;
     }
 
+    if (m_bFadeOutCurrSplashToBlack)
+        ScreenColor.alpha = 255 - m_FadeAlpha;
+    else
+        ScreenColor.alpha = m_FadeAlpha;
     m_aSplashes[m_currDisplayedSplash].Draw(ScreenRect, ScreenColor);
 
     if (m_bFadeInNextSplashFromBlack || m_bFadeOutCurrSplashToBlack)
@@ -233,22 +309,123 @@ float CLoadingScreen::GetClockTime(bool bRealTime)
         return time - m_PauseTime;
 }
 
-void CLoadingScreen::Init(bool bLegalScreen, bool dont_reload)
+// the loading screen's thread's DMA waits: it lets the main thread have the scratchpad until the next vblank (0x593490)
+void LoadingThreadDMAWait(int, int)
 {
-    if (m_bActive)
-        return;
-
-    if (!dont_reload)
-        LoadSplashes();
-
-    m_currDisplayedSplash = -1;
-    m_timeSinceLastScreen = GetClockTime(true);
-
-    m_bActive = true;
+    if (CLoadingScreen::m_ThreadId == GetThreadId())
+    {
+        CMemoryMgr::ReleaseScratchPad();
+        WaitSema(CLoadingScreen::m_VBlankSema);
+        CMemoryMgr::LockScratchPad();
+    }
 }
 
+// the loading screen's thread (0x593370)
+void LoadingScreenThread(void *)
+{
+    func_0034F9E0(LoadingThreadDMAWait);
+    for (;;)
+    {
+        // the camera's begin update as RenderWare's own does it, inlined (0x5933B0)
+        RwCamera *pCamera = Scene.camera;
+        RWSRCGLOBAL(curCamera) = pCamera;
+        RWSRCGLOBAL(curWorld) = func_0038B2D8(pCamera);
+        RWSRCGLOBAL(renderFrame)++;
+        pCamera = RWSRCGLOBAL(stdFunc[rwSTANDARDCAMERABEGINUPDATE])(NULL, pCamera, 0) ? pCamera : NULL;
+        if (pCamera)
+        {
+            DefinedState2d();
+            CLoadingScreen::Update();
+            CLoadingScreen::RenderSplash();
+            CLoadingScreen::RenderLoadingBar();
+            (RwCameraEndUpdate)(Scene.camera);
+            RsCameraShowRaster(Scene.camera);
+        }
+        if (CLoadingScreen::m_bWantToPause)
+        {
+            CLoadingScreen::m_bPaused = true;
+            CMemoryMgr::ReleaseScratchPad();
+            WaitSema(CLoadingScreen::m_PauseSema);
+            CMemoryMgr::LockScratchPad();
+        }
+        if (CLoadingScreen::m_bForceShutdown || (CLoadingScreen::m_bReadyToDelete && !CLoadingScreen::m_bFading))
+        {
+            SignalSema(CLoadingScreen::m_FinishedSema);
+            ExitThread();
+        }
+    }
+}
+
+// the vblank handler (0x5934E0)
+int LoadingScreenVBlankHandler(int)
+{
+    iSignalSema(CLoadingScreen::m_VBlankSema);
+    return 0;
+}
+
+// The PS2's starts the loading screen's thread, a priority under the main thread's (0x592530)
+void CLoadingScreen::Init(bool bLegalScreen, bool dont_reload)
+{
+    if (!m_bActive)
+    {
+        ThreadParam param;
+        ThreadParam status;
+        SemaParam sema;
+
+        m_MainThreadId = GetThreadId();
+        m_pThreadStack = (uint8 *)CMemoryMgr::MallocAlign(0x1000, 16, 0);
+        // the stack's end marks
+        m_pThreadStack[0xFFE] = 0xAB;
+        m_pThreadStack[0xFFF] = 0xCD;
+        ReferThreadStatus(m_MainThreadId, &status);
+        ChangeThreadPriority(m_MainThreadId, status.currentPriority + 1);
+        param.entry = LoadingScreenThread;
+        param.stack = m_pThreadStack;
+        param.stackSize = 0x1000;
+        param.initPriority = status.currentPriority;
+        param.gpReg = &_gp;
+        m_ThreadId = CreateThread(&param);
+        m_bSignalDelete = false;
+        m_bReadyToDelete = false;
+        sema.initCount = 0;
+        sema.maxCount = 255;
+        m_VBlankSema = CreateSema(&sema);
+        sema.maxCount = 1;
+        m_FinishedSema = CreateSema(&sema);
+        sema.maxCount = 1;
+        m_PauseSema = CreateSema(&sema);
+        m_LoadingGxtMsg1[0] = 0;
+        m_LoadingGxtMsg2[0] = 0;
+        m_PopUpMessage[0] = 0;
+        CMemoryMgr::LockScratchPad();
+        m_bForceShutdown = false;
+        m_bLegalScreen = false;
+        LoadSplashes();
+        if (bLegalScreen)
+        {
+            m_currDisplayedSplash = -1;
+            m_TimeStartedLoading = GetClockTime(false);
+            m_PauseTime = 0.0f;
+        }
+        DisplayNextSplash();
+        m_bFadeInNextSplashFromBlack = true;
+        m_bActive = true;
+        m_bLegalScreen = bLegalScreen;
+        m_VBlankHandlerId = AddIntcHandler(INTC_VBLANK_S, LoadingScreenVBlankHandler, 0);
+        StartThread(m_ThreadId, NULL);
+    }
+}
+
+// The PS2's waits for the loading screen's thread to stop (0x5927D0)
 void CLoadingScreen::Pause()
 {
+    if (m_bActive && !m_bWantToPause && !m_bPaused)
+    {
+        m_bWantToPause = true;
+        while (!m_bPaused)
+            ;
+        m_ClockTimeOnPause = GetClockTime(true);
+    }
 }
 
 void CLoadingScreen::Continue()
@@ -262,9 +439,11 @@ void CLoadingScreen::Continue()
     {
         m_bPaused = false;
         m_PauseTime += GetClockTime(true) - m_ClockTimeOnPause;
+        SignalSema(m_PauseSema);  // the PS2 lets the loading screen's thread go on (0x592870)
     }
 }
 
+// The PS2's hides the bar while the next splash fades in from black, and for LOADING_BAR_HIDE_TIME after (0x592A40)
 void CLoadingScreen::RenderLoadingBar()
 {
     CRGBA BarColor;
@@ -273,41 +452,59 @@ void CLoadingScreen::RenderLoadingBar()
     BarColor.green = HudColour.GetRGBA(HUD_COLOUR_WHITE).green;
     BarColor.blue = HudColour.GetRGBA(HUD_COLOUR_WHITE).blue;
 
-    float barXPos = LOADING_BAR_X * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH));
-    float barYPos =
-        DEFAULT_SCREEN_HEIGHT - LOADING_BAR_TOP_FROM_BOTTOM * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
-    int32 barWidth = LOADING_BAR_WIDTH * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH));
-    int32 barHeight = LOADING_BAR_HEIGHT * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
-
-    BarColor.alpha = 255;
-
-    if (!m_bLegalScreen && m_PercentLoaded > 0.0f && m_PercentLoaded < 100.0f)
+    if (!m_bLegalScreen)
     {
-        CSprite2d::DrawBarChart(barXPos, barYPos, barWidth, barHeight, m_PercentLoaded, 0, false, true, BarColor,
-                                CRGBA(0, 0, 0, 0));
+        if (m_bReadyToDelete)
+            BarColor.alpha = 0;
+        else if (m_bFadeInNextSplashFromBlack)
+        {
+            BarColor.alpha = 0;
+            m_BarHiddenTime = -1.0f;
+        }
+        else
+        {
+            if (m_BarHiddenTime == -1.0f)
+                m_BarHiddenTime = GetClockTime(false);
+            BarColor.alpha = 0;
+            if (m_BarHiddenTime > 0.0f)
+            {
+                if (GetClockTime(false) - m_BarHiddenTime > LOADING_BAR_HIDE_TIME)
+                    m_BarHiddenTime = 0.0f;
+            }
+            else
+                BarColor.alpha = 255;
+        }
+    }
+    else
+        BarColor.alpha = 0;
+
+    if (BarColor.alpha > 0 && !m_bLegalScreen)
+    {
+        CSprite2d::DrawBarChart(LOADING_BAR_PS2_X, LOADING_BAR_PS2_Y, LOADING_BAR_PS2_WIDTH, LOADING_BAR_PS2_HEIGHT,
+                                m_PercentLoaded, 0, false, true, BarColor, CRGBA(0, 0, 0, 0));
 
         if (m_TimeBarAppeared == 0.0f)
             m_TimeBarAppeared = GetClockTime(false);
     }
 }
 
+// The PS2's only starts the fade: the loading screen's thread draws (0x592E20). Inlined into Update (0x592FC8)
+#pragma auto_inline on
 void CLoadingScreen::DisplayNextSplash()
 {
-    if (m_currDisplayedSplash == NUM_LOADING_SPLASHES - 1 || m_bFading)
-        return;
-
-    m_FadeAlpha = 255;
-    if (RwCameraBeginUpdate(Scene.camera))
+    if (m_currDisplayedSplash != NUM_LOADING_SPLASHES - 1)
     {
-        DefinedState2d();
-        RenderSplash();
-        RenderLoadingBar();
-        RwCameraEndUpdate(Scene.camera);
-        RsCameraShowRaster(Scene.camera);
+        if (!m_bFading)
+        {
+            StartFading();
+            if (m_bLegalScreen)
+                m_bFadeOutCurrSplashToBlack = true;
+            else
+                m_currDisplayedSplash++;
+        }
     }
-
-    m_currDisplayedSplash++;
 }
+#pragma auto_inline reset
 
 void CLoadingScreen::StartFading()
 {
@@ -337,6 +534,8 @@ void CLoadingScreen::DisplayPCScreen()
 void CLoadingScreen::Update()
 {
     float fLoadingTuneFadeVolume;
+    // a variable: the PS2 multiplies the splash by it, the splash first (0x593000)
+    float fStep = 100.0f / (NUM_LOADING_SPLASHES - 1);
 
     if (m_TimeBarAppeared > 0.0f)
     {
@@ -351,10 +550,10 @@ void CLoadingScreen::Update()
     {
         if (m_bLegalScreen)
         {
-            if (GetClockTime(false) - m_TimeStartedLoading > LOADING_FIRST_SPLASH_TIME)
+            if (GetClockTime(false) - m_TimeStartedLoading > LOADING_PS2_LEGAL_SPLASH_TIME)
                 DisplayNextSplash();
         }
-        else if (m_currDisplayedSplash * (100.0f / (NUM_LOADING_SPLASHES - 1)) < m_PercentLoaded)
+        else if (m_PercentLoaded > m_currDisplayedSplash * fStep)
         {
             DisplayNextSplash();
         }
@@ -372,7 +571,7 @@ void CLoadingScreen::Update()
         float timePassed = GetClockTime(false) - m_StartFadeTime;
         float fadeTime = LOADING_FADE_TIME;
         if (m_currDisplayedSplash >= 0 && (m_bLegalScreen || m_bFadeInNextSplashFromBlack))
-            fadeTime = LOADING_FAST_FADE_TIME;
+            fadeTime *= LOADING_FAST_FADE_SCALE;  // the PS2 scales the slow fade's time (0x593080)
 
         if (timePassed > fadeTime)
         {

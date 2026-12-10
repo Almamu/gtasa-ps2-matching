@@ -11550,6 +11550,7 @@ SECTIONS
         build/asm/main/text/StartFading__14CLoadingScreenFv.s.o(.text);
         build/asm/main/text/GetClockTime__14CLoadingScreenFb.s.o(.text);
         build/asm/main/text/func_00593370.s.o(.text);
+        build/asm/main/text/func_00593490.s.o(.text);
         build/asm/main/text/func_005934E0.s.o(.text);
         build/asm/main/text/ScanWorld__10CWorldScanFP5RwV2diPFii_v.s.o(.text);
         build/asm/main/text/Service__23CAEAmbienceTrackManagerFi.s.o(.text);
@@ -23283,6 +23284,7 @@ SECTIONS
         build/asm/main/text/StartFading__14CLoadingScreenFv.s.o(.data);
         build/asm/main/text/GetClockTime__14CLoadingScreenFb.s.o(.data);
         build/asm/main/text/func_00593370.s.o(.data);
+        build/asm/main/text/func_00593490.s.o(.data);
         build/asm/main/text/func_005934E0.s.o(.data);
         build/asm/main/text/ScanWorld__10CWorldScanFP5RwV2diPFii_v.s.o(.data);
         build/asm/main/text/Service__23CAEAmbienceTrackManagerFi.s.o(.data);
@@ -35016,6 +35018,7 @@ SECTIONS
         build/asm/main/text/StartFading__14CLoadingScreenFv.s.o(.rodata);
         build/asm/main/text/GetClockTime__14CLoadingScreenFb.s.o(.rodata);
         build/asm/main/text/func_00593370.s.o(.rodata);
+        build/asm/main/text/func_00593490.s.o(.rodata);
         build/asm/main/text/func_005934E0.s.o(.rodata);
         build/asm/main/text/ScanWorld__10CWorldScanFP5RwV2diPFii_v.s.o(.rodata);
         build/asm/main/text/Service__23CAEAmbienceTrackManagerFi.s.o(.rodata);
@@ -46754,6 +46757,7 @@ SECTIONS
         build/asm/main/text/StartFading__14CLoadingScreenFv.s.o(.bss);
         build/asm/main/text/GetClockTime__14CLoadingScreenFb.s.o(.bss);
         build/asm/main/text/func_00593370.s.o(.bss);
+        build/asm/main/text/func_00593490.s.o(.bss);
         build/asm/main/text/func_005934E0.s.o(.bss);
         build/asm/main/text/ScanWorld__10CWorldScanFP5RwV2diPFii_v.s.o(.bss);
         build/asm/main/text/Service__23CAEAmbienceTrackManagerFi.s.o(.bss);

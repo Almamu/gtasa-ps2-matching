@@ -31,10 +31,10 @@ glabel InitThread
     /* 43C840 0053C6C0 C0DB42AE */   sw        $v0, %lo(D_0086DBC0)($s2)
     /* 43C844 0053C6C4 5400023C */  lui        $v0, %hi(topThread)
     /* 43C848 0053C6C8 8700033C */  lui        $v1, %hi(D_0086D7C0)
-    /* 43C84C 0053C6CC 6700053C */  lui        $a1, %hi(D_0066B1F0)
+    /* 43C84C 0053C6CC 6700053C */  lui        $a1, %hi(_gp)
     /* 43C850 0053C6D0 A0C54224 */  addiu      $v0, $v0, %lo(topThread)
     /* 43C854 0053C6D4 C0D76324 */  addiu      $v1, $v1, %lo(D_0086D7C0)
-    /* 43C858 0053C6D8 F0B1A524 */  addiu      $a1, $a1, %lo(D_0066B1F0)
+    /* 43C858 0053C6D8 F0B1A524 */  addiu      $a1, $a1, %lo(_gp)
     /* 43C85C 0053C6DC 00040624 */  addiu      $a2, $zero, 0x400
     /* 43C860 0053C6E0 0400A2AF */  sw         $v0, 0x4($sp)
     /* 43C864 0053C6E4 0800A3AF */  sw         $v1, 0x8($sp)
@@ -42,12 +42,12 @@ glabel InitThread
     /* 43C86C 0053C6EC 0C00A6AF */  sw         $a2, 0xC($sp)
     /* 43C870 0053C6F0 1000A5AF */  sw         $a1, 0x10($sp)
     /* 43C874 0053C6F4 2000B1AF */  sw         $s1, 0x20($sp)
-    /* 43C878 0053C6F8 A8ED140C */  jal        func_0053B6A0
+    /* 43C878 0053C6F8 A8ED140C */  jal        CreateThread
     /* 43C87C 0053C6FC 1400A0AF */   sw        $zero, 0x14($sp)
     /* 43C880 0053C700 2D204000 */  daddu      $a0, $v0, $zero
     /* 43C884 0053C704 05008104 */  bgez       $a0, .L0053C71C
     /* 43C888 0053C708 209504AE */   sw        $a0, %lo(D_00629520)($s0)
-    /* 43C88C 0053C70C 2CEE140C */  jal        func_0053B8B0
+    /* 43C88C 0053C70C 2CEE140C */  jal        DeleteSema
     /* 43C890 0053C710 C0DB448E */   lw        $a0, %lo(D_0086DBC0)($s2)
   .L0053C714:
     /* 43C894 0053C714 0D000010 */  b          .L0053C74C
@@ -59,10 +59,10 @@ glabel InitThread
     /* 43C8A8 0053C728 2D286000 */  daddu      $a1, $v1, $zero
     /* 43C8AC 0053C72C 78F2140C */  jal        StartThread
     /* 43C8B0 0053C730 040060AC */   sw        $zero, 0x4($v1)
-    /* 43C8B4 0053C734 E4ED140C */  jal        func_0053B790
+    /* 43C8B4 0053C734 E4ED140C */  jal        GetThreadId
     /* 43C8B8 0053C738 00000000 */   nop
     /* 43C8BC 0053C73C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 43C8C0 0053C740 CCED140C */  jal        func_0053B730
+    /* 43C8C0 0053C740 CCED140C */  jal        ChangeThreadPriority
     /* 43C8C4 0053C744 01000524 */   addiu     $a1, $zero, 0x1
     /* 43C8C8 0053C748 2095028E */  lw         $v0, %lo(D_00629520)($s0)
   .L0053C74C:

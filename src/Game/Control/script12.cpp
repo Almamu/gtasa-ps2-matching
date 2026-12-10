@@ -1,5 +1,6 @@
 // the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
 #pragma auto_inline on
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default (IsVecIn2dAngledArea)
 #include <string.h>
 #include <utility>
 #include "script.h"

@@ -621,11 +621,9 @@ bool CPed::CanSeeEntity(CEntity *pEntity, float viewAngle)
 // that fold away do it (free1, 2026-11-13; FAKEMATCH #2303).
 bool CPed::PositionPedOutOfCollision(int nDoor, CVehicle *pVehicle, bool bUseNodes)
 {
-    CVehicle *pTestVehicle;
-
-    if (pVehicle)
-        pTestVehicle = pVehicle;
-    else
+    // the parameter first, then the ped's vehicle when it's NULL (191220)
+    CVehicle *pTestVehicle = pVehicle;
+    if (pTestVehicle == NULL)
         pTestVehicle = m_pMyVehicle;
 
     if (pTestVehicle == NULL)
@@ -646,7 +644,8 @@ bool CPed::PositionPedOutOfCollision(int nDoor, CVehicle *pVehicle, bool bUseNod
     m_nPhysicalFlags.bForceHitReturnFalse = true;
     m_vecMoveSpeed = vecZero;
 
-    if (pTestVehicle->IsOnItsSide() && pTestVehicle->GetBaseVehicleType() != VEHICLE_TYPE_BIKE)
+    // PS2: the type's negation compared with the bike type (19125c: sltu/xori, then bne 9), never true
+    if (pTestVehicle->IsOnItsSide() && !pTestVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
     {
         vecTestPedPos = vecCarPosition;
         vecTestPedPos.z += ColModel.GetBoundBox().m_vecMax.x + 1.0f;
@@ -847,12 +846,13 @@ bool CPed::PositionAnyPedOutOfCollision()
 
     vecOldPosition = GetPosition();
 
-    vecPosition.y = GetPosition().y - 3.5f;
+    // the PS2 works the 3.5 out from the steps (1923fc)
+    vecPosition.y = GetPosition().y - fAmount * (nSteps - 1) / 2.0f;
     vecPosition.z = GetPosition().z;
 
     for (int y = 0; y < nSteps; y++)
     {
-        vecPosition.x = GetPosition().x - 3.5f;
+        vecPosition.x = GetPosition().x - fAmount * (nSteps - 1) / 2.0f;
 
         for (int x = 0; x < nSteps; x++)
         {
@@ -862,7 +862,8 @@ bool CPed::PositionAnyPedOutOfCollision()
 
             if (!CWorld::TestSphereAgainstWorld(vecPosition, 0.6f, this, true, false, false, true, false, false))
             {
-                fDistance = (vecPosition - GetPosition()).MagnitudeSqr();
+                // the difference copied to a vector of its own on the PS2 (1925a4)
+                fDistance = CVector(vecPosition - GetPosition()).MagnitudeSqr();
                 pCar = CWorld::TestSphereAgainstWorld(vecPosition, 0.6f, this, false, true, false, false, false, false);
                 if (pCar == NULL)
                 {
@@ -1439,11 +1440,21 @@ void CPed::UpdatePosition()
     {
         CVector vecGroundVelocity;
 
+        // PS2 only: a fallen ped on a vehicle (not a boat, not infinite mass) zeroes the change, which the code
+        // below overwrites (193b94-193bec)
+        if (m_nPedFlags.bFallenDown && m_pGroundPhysical->GetIsTypeVehicle() &&
+            !m_pGroundPhysical->m_nPhysicalFlags.bInfiniteMass &&
+            ((CVehicle *)m_pGroundPhysical)->GetBaseVehicleType() != VEHICLE_TYPE_BOAT)
+        {
+            vecChange.x = 0.0f;
+            vecChange.y = 0.0f;
+        }
+
         if (!IsPlayer() && m_pGroundPhysical->GetIsTypeVehicle() &&
             ((CVehicle *)m_pGroundPhysical)->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
         {
             CVector vecBoatOffset = GetPosition();
-            vecBoatOffset.z += -1.0f;
+            vecBoatOffset.z -= 1.0f;  // sub.s on the PS2 (193c68)
             vecBoatOffset -= m_pGroundPhysical->GetPosition();
 
             vecGroundVelocity =
@@ -1478,7 +1489,7 @@ void CPed::UpdatePosition()
         vecChange.x = vecPush.x * 0.02f + m_vecCurrentVelocity.x;
         vecChange.y = vecPush.y * 0.02f + m_vecCurrentVelocity.y;
 
-        float fStopMove = DotProduct(vecChange, vecPush);
+        float fStopMove = DotProduct(vecPush, vecChange);  // vecPush first on the PS2 (193f5c)
         if (fStopMove < 0.0f)
         {
             vecChange.x -= fStopMove * vecPush.x;
@@ -2553,7 +2564,7 @@ void CPed::PlayFootSteps()
     if (pWalk != NULL && walkcycleBlend > 0.5f && partialBlend < 1.0f)
     {
         float leftFootLanded = pWalk->GetTotalTime() * (1.0f / 15.0f);
-        float rightFootLanded = pWalk->GetTotalTime() * 0.5f + leftFootLanded;
+        float rightFootLanded = pWalk->GetTotalTime() / 2.0f + leftFootLanded;  // div.s on the PS2 (197c18)
 
         if (m_nPedFlags.bIsDucking)
         {
@@ -2561,7 +2572,6 @@ void CPed::PlayFootSteps()
             rightFootLanded += 0.2f;
         }
 
-        float rightFootDown;
 
         if (bThisPedIsSkater)
         {
@@ -2569,15 +2579,23 @@ void CPed::PlayFootSteps()
             // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it
             CVector vec;
             float leftFootDown;
+            float rightFootDown;
             // unused: the DWARF lists them (lines 4880 and 4881, static locals at the function's scope, LLVM 5's
             // place for a block's statics) with no location and no value
             static float fWalkLeft;
             static float fWalkRight;
 
+            // the game sets rightFootDown in both arms (mtc1 $zero,$f20 at 197d50 and 197d64), the first sound's time
             if (pWalk->GetAnimId() == ANIM_STD_WALK)
+            {
                 leftFootDown = 8.0f / 15.0f;
+                rightFootDown = 0.0f;
+            }
             else
+            {
                 leftFootDown = 5.0f / 15.0f;
+                rightFootDown = 0.0f;
+            }
 
             float fVolume;
             switch (g_surfaceInfos.GetAdhesionGroup(m_LastMaterialToHaveBeenStandingOn))
@@ -2588,43 +2606,46 @@ void CPed::PlayFootSteps()
                 fVolume = 0.5f;
                 break;
             case ADHESION_GROUP_SAND:
-                fVolume = 0.0f;
                 if (CGeneral::GetRandomNumber() & 63)
                     m_extractedVelocity *= 0.2f;
+                fVolume = 0.2f;
                 break;
             case ADHESION_GROUP_WET:
-                fVolume = 0.0f;
                 m_extractedVelocity *= 0.3f;
+                fVolume = 0.2f;
                 break;
+            // the game's jump table (64be60) has these three at the default's code
+            case ADHESION_GROUP_RUBBER:
+            case ADHESION_GROUP_HARD:
+            case ADHESION_GROUP_ROAD:
             default:
                 fVolume = 1.0f;
                 break;
             }
 
-            if (fVolume > 0.0f)
+            // no enclosing volume test: both tests ask for fVolume > 0.2f (197e58, 197ee8)
+            if (fVolume > 0.2f && pWalk->GetCurrentTime() > rightFootDown &&
+                pWalk->GetCurrentTime() - pWalk->GetTimeStep() <= rightFootDown)
             {
-                if (pWalk->GetCurrentTime() > 0.0f && pWalk->GetCurrentTime() - pWalk->GetTimeStep() <= 0.0f)
+                if (m_PedAudioEntity.IsInitialised())
                 {
-                    if (m_PedAudioEntity.IsInitialised())
-                    {
-                        float fFrequencyScaling = 1.0f;
-                        if (pWalk->GetAnimId() == ANIM_STD_WALK)
-                            fFrequencyScaling = 0.75f;
-                        m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_SKATE_LEFT, 20.0f * CMaths::Log10(fVolume),
-                                                       fFrequencyScaling, NULL, 0, 0, 0);
-                    }
+                    float fFrequencyScaling = 1.0f;
+                    if (pWalk->GetAnimId() == ANIM_STD_WALK)
+                        fFrequencyScaling = 0.75f;
+                    m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_SKATE_LEFT, 20.0f * CMaths::Log10(fVolume),
+                                                   fFrequencyScaling, NULL, 0, 0, 0);
                 }
-                else if (fVolume > 0.2f && pWalk->GetCurrentTime() > leftFootDown &&
-                         pWalk->GetCurrentTime() - pWalk->GetTimeStep() <= leftFootDown)
+            }
+            else if (fVolume > 0.2f && pWalk->GetCurrentTime() > leftFootDown &&
+                     pWalk->GetCurrentTime() - pWalk->GetTimeStep() <= leftFootDown)
+            {
+                if (m_PedAudioEntity.IsInitialised())
                 {
-                    if (m_PedAudioEntity.IsInitialised())
-                    {
-                        float fFrequencyScaling = 1.0f;
-                        if (pWalk->GetAnimId() == ANIM_STD_WALK)
-                            fFrequencyScaling = 0.75f;
-                        m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_SKATE_RIGHT, 20.0f * CMaths::Log10(fVolume),
-                                                       fFrequencyScaling, NULL, 0, 0, 0);
-                    }
+                    float fFrequencyScaling = 1.0f;
+                    if (pWalk->GetAnimId() == ANIM_STD_WALK)
+                        fFrequencyScaling = 0.75f;
+                    m_PedAudioEntity.AddAudioEvent(AUDIO_EVENT_PED_SKATE_RIGHT, 20.0f * CMaths::Log10(fVolume),
+                                                   fFrequencyScaling, NULL, 0, 0, 0);
                 }
             }
         }
@@ -2635,7 +2656,9 @@ void CPed::PlayFootSteps()
             {
                 if (IsPlayer() && GetPlayerData())
                 {
-                    float vol = 0.0f;
+                    // each case sets vol, the sprint's robbery adds 10, and walking has a case of its own at the
+                    // default's code (the game compares 4 to 7: 197fd8)
+                    float vol;
                     bool bDoingRobbery = false;
                     if (GetPlayerData()->m_pClothes->GetIsWearingBalaclava())
                         bDoingRobbery = true;
@@ -2645,19 +2668,27 @@ void CPed::PlayFootSteps()
                     case PEDMOVE_SPRINT:
                         vol = 55.0f;
                         if (bDoingRobbery)
-                            vol = 65.0f;
+                            vol += 10.0f;
                         break;
-                    case PEDMOVE_JOG:
                     case PEDMOVE_RUN:
+                    case PEDMOVE_JOG:
                         if (GetPlayerData()->m_moveBlendRatio < 2.0f)
                         {
                             if (bDoingRobbery && GetPlayerData()->m_moveBlendRatio > 1.1f)
                                 vol = (GetPlayerData()->m_moveBlendRatio - 1.0f) * 20.0f + 30.0f;
                             else if (GetPlayerData()->m_moveBlendRatio > 1.5f)
                                 vol = (GetPlayerData()->m_moveBlendRatio - 1.0f) * 15.0f + 30.0f;
+                            else
+                                vol = 0.0f;
                         }
+                        else if (bDoingRobbery)
+                            vol = 55.0f;
                         else
-                            vol = bDoingRobbery ? 55.0f : 45.0f;
+                            vol = 45.0f;
+                        break;
+                    case PEDMOVE_WALK:
+                    default:
+                        vol = 0.0f;
                         break;
                     }
 
@@ -3111,8 +3142,9 @@ int32 CPed::GiveWeapon(eWeaponType weaponType, UInt32 ammoQuantity, bool Generat
     if (m_WeaponSlots[nSlot].m_eWeaponType == weaponType)
     {
         // a gift (flowers, a cane...) the ped already holds isn't topped up
+        // returns the slot: $v0 still holds it (199054)
         if (nSlot == WEAPONSLOT_TYPE_GIFT)
-            return WEAPONSLOT_TYPE_GIFT;
+            return nSlot;
 
         m_WeaponSlots[nSlot].m_nAmmoTotal += ammoQuantity;
         m_WeaponSlots[nSlot].m_nAmmoTotal = MIN(m_WeaponSlots[nSlot].m_nAmmoTotal, WEAPON_MAX_AMMO);

@@ -231,42 +231,44 @@ char CText::GetUpperCase(const char C)
     return C;
 }
 
+// The PS2's (0x18DC60) steps over the shifted characters one at a time, and keeps the accented letters' runs as
+// tests of both ends; its last three letters are offsets too
 char *GxtCharToAscii(char *pInString, UInt8 amount_to_shift)
 {
     char *pU = pInString;
     static char aStr[GXT_ASCII_STRING_LENGTH];
     Int32 I = 0;
 
-    if (amount_to_shift > 0)
-        pU += amount_to_shift;
+    for (UInt8 i = 0; i < amount_to_shift; i++)
+        pU++;
 
     while (pU && I < GXT_ASCII_STRING_LENGTH - 1 && *pU != 0)
     {
         // the GXT font's accented letters (0x80-0xcf) back to their Latin-1 codes, a run at a time; '#' for the rest
-        if (*pU >= 0x80)
+        if ((UInt8)*pU >= 0x80)
         {
-            if (*pU <= 0x83)
+            if ((UInt8)*pU >= 0x80 && (UInt8)*pU <= 0x83)
                 aStr[I] = *pU + 0x40;
-            else if (*pU >= 0x84 && *pU <= 0x8d)
+            else if ((UInt8)*pU >= 0x84 && (UInt8)*pU <= 0x8d)
                 aStr[I] = *pU + 0x42;
-            else if (*pU >= 0x8e && *pU <= 0x91)
+            else if ((UInt8)*pU >= 0x8e && (UInt8)*pU <= 0x91)
                 aStr[I] = *pU + 0x44;
-            else if (*pU >= 0x92 && *pU <= 0x95)
+            else if ((UInt8)*pU >= 0x92 && (UInt8)*pU <= 0x95)
                 aStr[I] = *pU + 0x47;
-            else if (*pU >= 0x96 && *pU <= 0x9a)
+            else if ((UInt8)*pU >= 0x96 && (UInt8)*pU <= 0x9a)
                 aStr[I] = *pU + 0x49;
-            else if (*pU >= 0x9b && *pU <= 0xa4)
+            else if ((UInt8)*pU >= 0x9b && (UInt8)*pU <= 0xa4)
                 aStr[I] = *pU + 0x4b;
-            else if (*pU >= 0xa5 && *pU <= 0xa8)
+            else if ((UInt8)*pU >= 0xa5 && (UInt8)*pU <= 0xa8)
                 aStr[I] = *pU + 0x4d;
-            else if (*pU >= 0xa9 && *pU <= 0xcc)
+            else if ((UInt8)*pU >= 0xa9 && (UInt8)*pU <= 0xcc)
                 aStr[I] = *pU + 0x50;
-            else if (*pU == 0xcd)
-                aStr[I] = 0xd1;  // Ñ
-            else if (*pU == 0xce)
-                aStr[I] = 0xf1;  // ñ
-            else if (*pU == 0xcf)
-                aStr[I] = 0xbf;  // ¿
+            else if ((UInt8)*pU == 0xcd)
+                aStr[I] = *pU + 4;  // Ñ
+            else if ((UInt8)*pU == 0xce)
+                aStr[I] = *pU + 0x23;  // ñ
+            else if ((UInt8)*pU == 0xcf)
+                aStr[I] = *pU - 0x10;  // ¿
             else
                 aStr[I] = '#';
         }

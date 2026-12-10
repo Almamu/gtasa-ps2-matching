@@ -541,7 +541,7 @@ glabel func_003D8120
     /* 2D8A8C 003D890C 43300146 */  div.s      $f1, $f6, $f1
     /* 2D8A90 003D8910 42100146 */  mul.s      $f1, $f2, $f1
     /* 2D8A94 003D8914 01000146 */  sub.s      $f0, $f0, $f1
-    /* 2D8A98 003D8918 04F6040C */  jal        func_0013D810
+    /* 2D8A98 003D8918 04F6040C */  jal        DoDriveByShootings__8CVehicleFv
     /* 2D8A9C 003D891C FC0920E6 */   swc1      $f0, 0x9FC($s1)
     /* 2D8AA0 003D8920 8900013C */  lui        $at, %hi(D_0088D822)
     /* 2D8AA4 003D8924 22D82290 */  lbu        $v0, %lo(D_0088D822)($at)

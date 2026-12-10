@@ -696,7 +696,7 @@ glabel func_0088DA90
     /* B24 0088E4A4 C6050046 */  mov.s      $f23, $f0
     /* B28 0088E4A8 2D200000 */  daddu      $a0, $zero, $zero
     /* B2C 0088E4AC 204C150C */  jal        strtok
-    /* B30 0088E4B0 00008527 */   addiu     $a1, $gp, %gp_rel(D_0066B1F0)
+    /* B30 0088E4B0 00008527 */   addiu     $a1, $gp, %gp_rel(D_66B1F0)
     /* B34 0088E4B4 1029150C */  jal        func_0054A440
     /* B38 0088E4B8 2D204000 */   daddu     $a0, $v0, $zero
     /* B3C 0088E4BC 9AC7140C */  jal        dptofp

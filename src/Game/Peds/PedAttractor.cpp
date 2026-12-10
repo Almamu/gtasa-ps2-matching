@@ -653,8 +653,6 @@ const float CPedStepAttractor::ms_fDeltaHeading = 0.1f;
 
 const float CPedAttractorManager::ms_fSearchDistance = 15.0f;
 const float CPedAttractorManager::ms_fInfluenceDistance = 10.0f;
-// here, where Android has it second: IsApproachable's 0.25 is the one after ms_fInfluenceDistance (86c534)
-const float CPedAttractorManager::ms_fInfluenceCosTheta = 0.25f;
 
 // PS2: the manager made in memory id 22, the vectors' allocator constructor left out of line (3a2050)
 #pragma push
@@ -1418,6 +1416,13 @@ void CPedAttractorManager::ComputeEffectQueueDir(const C2dEffect *pEffect, const
     vQueueDir = Multiply3x3(mat, CVector(pEffect->attr.q.m_queueDir));
 }
 
+// libGTASA's place, above IsApproachable (PedAttractor.cpp:1739), which inlines it (3a3ef0)
+void CPedAttractorManager::ComputeEffectForwardDir(const C2dEffect *pEffect, const CMatrix &mat,
+                                                   CVector &vForwardDir)
+{
+    vForwardDir = Multiply3x3(mat, CVector(pEffect->attr.q.m_forwardDir));
+}
+
 // The DWARF's text (clangcol, 2026-11-14): the plane distance as `DotProduct(n, vPedPos) + d`, fDot as `DotProduct(w,
 // n)` and the constant first in the wander-path compare. It matches, and VC10 compiles it to the Steam exe's 606ff0
 // byte for byte, where the written-out sums this draft had were 169 bytes off there (Steam keeps d in a slot of its
@@ -1462,16 +1467,9 @@ bool CPedAttractorManager::IsApproachable(C2dEffect *pEffect, const CMatrix &mat
     return false;
 }
 
-// It comes after IsApproachable, where libGTASA has it just above it (PedAttractor.cpp:1739, 1745): the original's
-// IsApproachable (5ea220) waits for the second pass, after ComputeAttractHeading, and inlining an own function defined
-// below it is what holds it there. This one is enough
-// (aud104: the four after IsApproachable, or only this one, give the same layout of the unit's copies; none, as in
-// libGTASA, puts IsApproachable in the first pass). Its copy (5e9780) comes after its siblings' either way.
-void CPedAttractorManager::ComputeEffectForwardDir(const C2dEffect *pEffect, const CMatrix &mat,
-                                                   CVector &vForwardDir)
-{
-    vForwardDir = Multiply3x3(mat, CVector(pEffect->attr.q.m_forwardDir));
-}
+// Android has it second, after ms_fInfluenceDistance (86c534); defined after IsApproachable, which reads it from
+// memory (D_006504C8)
+const float CPedAttractorManager::ms_fInfluenceCosTheta = 0.25f;
 
 std::vector<CVector> CPedShelterAttractor::ms_displacements;
 

@@ -1588,15 +1588,15 @@ Int32 CPopulation::ChooseCivilianOccupation(bool bMustBeMale, bool bMustBeFemale
                                             bool bOnlyOnFoots, bool bTestForUsedOccupations, bool bAtAttractor,
                                             char *pAttractorScriptName)
 {
-    Int32 MaxUsage;
     Int32 Usage, i;
+    Int32 MaxUsage;
     Int32 MI;
 
     // libGTASA: MaxUsage's location list is =3 =5 =7, which r15c gives for the 3 raised by 2 (a plain `= 5` or
     // Android's ternary give a register), and row 2453's columns (6, 39 for the &&, 42) fit `!= AREA_MAIN_MAP`
     MaxUsage = 3;
     if (CGame::currArea != AREA_MAIN_MAP && NumberOfPedsInUseInterior > 20)
-        MaxUsage += 2;
+        MaxUsage = 5;  // a store of 5 on the PS2 (1acbd4)
 
     if (!bTestForUsedOccupations)
         MaxUsage = 7;
@@ -1611,11 +1611,11 @@ Int32 CPopulation::ChooseCivilianOccupation(bool bMustBeMale, bool bMustBeFemale
                 MI != AvoidThisOccupation)
             {
                 if ((CPopCycle::PedIsAcceptableInCurrentZone(MI) || CGame::currArea) &&
-                    (bOnlyOnFoots == false || ((CPedModelInfo *)CModelInfo::GetModelInfo(MI))->CanPedDriveCars(12)))
+                    (!bOnlyOnFoots || ((CPedModelInfo *)CModelInfo::GetModelInfo(MI))->CanPedDriveCars(12)))
                 {
-                    if (bMustBeMale == false || IsMale(MI))
+                    if (!bMustBeMale || IsMale(MI))
                     {
-                        if (bMustBeFemale == false || IsFemale(MI))
+                        if (!bMustBeFemale || IsFemale(MI))
                         {
                             if (MustHaveAnimGroup < 0 ||
                                 MustHaveAnimGroup ==
@@ -1634,7 +1634,10 @@ Int32 CPopulation::ChooseCivilianOccupation(bool bMustBeMale, bool bMustBeFemale
                                                                        compatibleWithThisPedStat))
                                                 continue;
                                         }
-                                        if (CWeather::Rain < 0.1f || !IsSunbather(MI))
+                                        // a return for each test on the PS2 (1ace00)
+                                        if (CWeather::Rain < 0.1f)
+                                            return MI;
+                                        if (!IsSunbather(MI))
                                             return MI;
                                     }
                                 }

@@ -321,7 +321,7 @@ glabel func_003DB210
     /* 2DB828 003DB6A8 FE160200 */  dsrl32     $v0, $v0, 27
     /* 2DB82C 003DB6AC 04004014 */  bnez       $v0, .L003DB6C0
     /* 2DB830 003DB6B0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2DB834 003DB6B4 04F6040C */  jal        func_0013D810
+    /* 2DB834 003DB6B4 04F6040C */  jal        DoDriveByShootings__8CVehicleFv
     /* 2DB838 003DB6B8 00000000 */   nop
     /* 2DB83C 003DB6BC 00000000 */  nop
   .L003DB6C0:

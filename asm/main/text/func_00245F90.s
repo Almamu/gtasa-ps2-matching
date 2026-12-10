@@ -23,8 +23,8 @@ glabel func_00245F90
     /* 146138 00245FB8 1C00A2AF */  sw         $v0, 0x1C($sp)
     /* 14613C 00245FBC 7F000224 */  addiu      $v0, $zero, 0x7F
     /* 146140 00245FC0 2400A2AF */  sw         $v0, 0x24($sp)
-    /* 146144 00245FC4 00008227 */  addiu      $v0, $gp, %gp_rel(D_0066B1F0)
-    /* 146148 00245FC8 A8ED140C */  jal        func_0053B6A0
+    /* 146144 00245FC4 00008227 */  addiu      $v0, $gp, %gp_rel(_gp)
+    /* 146148 00245FC8 A8ED140C */  jal        CreateThread
     /* 14614C 00245FCC 2000A2AF */   sw        $v0, 0x20($sp)
     /* 146150 00245FD0 2D204000 */  daddu      $a0, $v0, $zero
     /* 146154 00245FD4 78F2140C */  jal        StartThread

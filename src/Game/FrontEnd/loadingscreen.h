@@ -27,10 +27,19 @@ extern bool bLoadingScene;
 #define LOADING_BAR_TOP_FROM_BOTTOM 40.0f  // real name unknown
 #define LOADING_BAR_WIDTH 180.0f  // real name unknown
 #define LOADING_BAR_HEIGHT 10.0f  // real name unknown
+// the PS2's bar (0x592BA4; real names unknown), and how long it stays hidden after a fade from black, in seconds
+#define LOADING_BAR_PS2_X 51.0f
+#define LOADING_BAR_PS2_Y (DEFAULT_SCREEN_HEIGHT * 0.9125f)  // 0x43CC6667: 448 * 0.9125f, not 408.8f
+#define LOADING_BAR_PS2_WIDTH 180
+#define LOADING_BAR_PS2_HEIGHT 9
+#define LOADING_BAR_HIDE_TIME 0.3f
 
 // a splash's fade, in seconds (Update): the slow fade, or the fast one for the legal screens and a fade from black
 #define LOADING_FADE_TIME 2.0f  // real name unknown
 #define LOADING_FAST_FADE_TIME 0.6f  // real name unknown
+#define LOADING_FAST_FADE_SCALE 0.3f  // the PS2's: the fast fade as a part of the slow one (real name unknown)
+// the PS2's legal screens' time, in seconds (real name unknown)
+#define LOADING_PS2_LEGAL_SPLASH_TIME 6.0f
 
 // the PC's title and splash changes, in frames: a fade in or out is LOADING_FADE_FRAMES frames of
 // LOADING_FADE_ALPHA_STEP more (or less) alpha; the title stays LOADING_TITLE_HOLD_FRAMES before its fade out, and a
@@ -69,6 +78,19 @@ class CLoadingScreen
     static int m_chunkBarAppeared;
     static float m_timeSinceLastScreen;
 public:
+    // The PS2 draws the loading screen on a thread of its own (0x592530). Real names unknown: its stack, in
+    // m_timeSinceLastScreen's place after m_bReadyToDelete (0x66CBE0), and the ids the kernel gives (0x668D94-0x668DA8)
+    static uint8 *m_pThreadStack;
+    static int32 m_MainThreadId;
+    static int32 m_ThreadId;
+    static int32 m_VBlankHandlerId;
+    static int32 m_VBlankSema;
+    static int32 m_PauseSema;
+    static int32 m_FinishedSema;
+    static float m_BarHiddenTime;  // the PS2's (0x66CBE4): -1 while a splash fades in from black
+    friend void LoadingScreenThread(void *);
+    friend void LoadingThreadDMAWait(int, int);
+
     static bool IsActive() { return m_bActive; }
     static void LoadSplashes();  // the PS2's has no splash id (0x592648 passes none)
     static void Init(bool bLegalScreen, bool dont_reload);

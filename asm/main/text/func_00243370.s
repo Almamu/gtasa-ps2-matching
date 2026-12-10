@@ -178,7 +178,7 @@ glabel func_00243370
     /* 14376C 002435EC 00000000 */   nop
     /* 143770 002435F0 5C8B0B0C */  jal        Update__8CGaragesFv
     /* 143774 002435F4 00000000 */   nop
-    /* 143778 002435F8 7CEC120C */  jal        func_004BB1F0
+    /* 143778 002435F8 7CEC120C */  jal        Update__17CEntryExitManagerFv
     /* 14377C 002435FC 00000000 */   nop
     /* 143780 00243600 5037140C */  jal        Update__17CStuntJumpManagerFv
     /* 143784 00243604 00000000 */   nop

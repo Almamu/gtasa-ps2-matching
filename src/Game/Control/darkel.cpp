@@ -198,6 +198,8 @@ void CDarkel::RegisterKillNotByPlayer(const CPed *pKilledPed, eWeaponType Weapon
 // Equivalent: The same but for one encoding: the original's cmp ax, 1 and cmp ax, 4 are 66 83 F8 imm8, and cl here gives 66 3D imm16, as it
 // does in ResetOnPlayerDeath, which matches. Tried a local copy, casts on either side, enums, char constants, an if, inline
 // functions, and a switch (that goes through movzx)
+// not inlined: the PS2's file defines it after RegisterKillByPlayer, which calls it (0x2D1B70)
+#pragma auto_inline off
 bool CDarkel::ThisPedShouldBeKilledForFrenzy(const CPed *pPed)
 {
     if (Status == DARKSTAT_FRENZYONGOING || Status == DARKSTAT_2PFRENZYONGOING)
@@ -212,6 +214,7 @@ bool CDarkel::ThisPedShouldBeKilledForFrenzy(const CPed *pPed)
     }
     return false;
 }
+#pragma auto_inline on
 
 // Equivalent: The same but for one encoding: the original's cmp ax, 1 and cmp ax, 4 are 66 83 F8 imm8, and cl here gives 66 3D imm16, as it
 // does in ResetOnPlayerDeath, which matches. Tried a local copy, casts on either side, enums, char constants, an if, inline
@@ -422,6 +425,8 @@ void CDarkel::DealWithWeaponChangeAtEndOfFrenzy()
     }
 }
 
+// not inlined: the PS2's file defines it last (0x2D2880)
+#pragma auto_inline off
 bool CDarkel::CheckDamagedWeaponType(Int32 DamagedBy, Int32 GeneralWeaponType)
 {
     if (DamagedBy == -1)
@@ -560,6 +565,7 @@ bool CDarkel::CheckDamagedWeaponType(Int32 DamagedBy, Int32 GeneralWeaponType)
 
     return false;
 }
+#pragma auto_inline on
 
 void CDarkel::Update()
 {
@@ -690,9 +696,12 @@ void CDarkel::RegisterKillByPlayer(const CPed *pKilledPed, eWeaponType WeaponUse
 
     if (Status == DARKSTAT_FRENZYONGOING || Status == DARKSTAT_2PFRENZYONGOING)
     {
-        if (((WeaponType == WEAPONTYPE_ANYMELEE || WeaponType == WEAPONTYPE_ANYWEAPON) &&
-             CheckDamagedWeaponType(WeaponUsed, WeaponType)) ||
-            WeaponUsed == WeaponType || WeaponUsed == WEAPONTYPE_EXPLOSION ||
+        // the PS2 notes the general weapon types' match first (0x2D1AC8)
+        bMatchFound = false;
+        if ((WeaponType == WEAPONTYPE_ANYMELEE || WeaponType == WEAPONTYPE_ANYWEAPON) &&
+            CheckDamagedWeaponType(WeaponUsed, WeaponType))
+            bMatchFound = true;
+        if (bMatchFound || WeaponUsed == WeaponType || WeaponUsed == WEAPONTYPE_EXPLOSION ||
             (WeaponUsed == WEAPONTYPE_UZI_DRIVEBY && WeaponType == WEAPONTYPE_MICRO_UZI) ||
             (WeaponUsed == WEAPONTYPE_RAMMEDBYCAR && WeaponType == WEAPONTYPE_RUNOVERBYCAR) ||
             (WeaponUsed == WEAPONTYPE_RUNOVERBYCAR && WeaponType == WEAPONTYPE_RAMMEDBYCAR) ||

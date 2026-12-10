@@ -20,12 +20,12 @@ glabel func_00533E90
     /* 43402C 00533EAC 2D280000 */  daddu      $a1, $zero, $zero
     /* 434030 00533EB0 AED1140C */  jal        sceMcSync
     /* 434034 00533EB4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 434038 00533EB8 2CEE140C */  jal        func_0053B8B0
+    /* 434038 00533EB8 2CEE140C */  jal        DeleteSema
     /* 43403C 00533EBC FC94048E */   lw        $a0, %lo(D_006294FC)($s0)
     /* 434040 00533EC0 6300033C */  lui        $v1, %hi(D_00629500)
     /* 434044 00533EC4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 434048 00533EC8 0095648C */  lw         $a0, %lo(D_00629500)($v1)
-    /* 43404C 00533ECC 2CEE140C */  jal        func_0053B8B0
+    /* 43404C 00533ECC 2CEE140C */  jal        DeleteSema
     /* 434050 00533ED0 FC9402AE */   sw        $v0, %lo(D_006294FC)($s0)
   .L00533ED4:
     /* 434054 00533ED4 1000BFDF */  ld         $ra, 0x10($sp)

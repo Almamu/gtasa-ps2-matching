@@ -28,15 +28,15 @@ glabel cdvd_exit
     /* 41CA28 0051C8A8 6200103C */  lui        $s0, %hi(D_006277A0)
     /* 41CA2C 0051C8AC 6200023C */  lui        $v0, %hi(D_006277A8)
   .L0051C8B0:
-    /* 41CA30 0051C8B0 2CEE140C */  jal        func_0053B8B0
+    /* 41CA30 0051C8B0 2CEE140C */  jal        DeleteSema
     /* 41CA34 0051C8B4 A877448C */   lw        $a0, %lo(D_006277A8)($v0)
     /* 41CA38 0051C8B8 6200033C */  lui        $v1, %hi(D_006277AC)
-    /* 41CA3C 0051C8BC 2CEE140C */  jal        func_0053B8B0
+    /* 41CA3C 0051C8BC 2CEE140C */  jal        DeleteSema
     /* 41CA40 0051C8C0 AC77648C */   lw        $a0, %lo(D_006277AC)($v1)
     /* 41CA44 0051C8C4 6200033C */  lui        $v1, %hi(D_006277B0)
-    /* 41CA48 0051C8C8 2CEE140C */  jal        func_0053B8B0
+    /* 41CA48 0051C8C8 2CEE140C */  jal        DeleteSema
     /* 41CA4C 0051C8CC B077648C */   lw        $a0, %lo(D_006277B0)($v1)
-    /* 41CA50 0051C8D0 2CEE140C */  jal        func_0053B8B0
+    /* 41CA50 0051C8D0 2CEE140C */  jal        DeleteSema
     /* 41CA54 0051C8D4 A077048E */   lw        $a0, %lo(D_006277A0)($s0)
     /* 41CA58 0051C8D8 5816150C */  jal        DIntr
     /* 41CA5C 0051C8DC 00000000 */   nop
