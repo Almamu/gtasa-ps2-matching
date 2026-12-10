@@ -16,7 +16,7 @@ glabel func_00890A60
     /* 30EC 00890A6C 1000B17F */  sq         $s1, 0x10($sp)
     /* 30F0 00890A70 0000B07F */  sq         $s0, 0x0($sp)
     /* 30F4 00890A74 0488A200 */  sllv       $s1, $v0, $a1
-    /* 30F8 00890A78 A8F50C0C */  jal        func_0033D6A0
+    /* 30F8 00890A78 A8F50C0C */  jal        RwCameraCreate
     /* 30FC 00890A7C 2D808000 */   daddu     $s0, $a0, $zero
     /* 3100 00890A80 000002AE */  sw         $v0, 0x0($s0)
     /* 3104 00890A84 0000028E */  lw         $v0, 0x0($s0)

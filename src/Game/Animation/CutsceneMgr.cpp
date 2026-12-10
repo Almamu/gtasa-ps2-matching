@@ -20,9 +20,10 @@
 static bool bEverythingRemoved;
 int32 CCutsceneMgr::ms_numAppendObjectNames;
 bool CCutsceneMgr::ms_hasFileInfo;
-// this file's only .data (8ac158), where Android has it
-bool CCutsceneMgr::ms_useCutsceneShadows = true;
 bool CCutsceneMgr::ms_wasCutsceneSkipped;
+// PC's is .data (8ac158, true at first); the PS2's is small data after ms_wasCutsceneSkipped (0x66C184), false until
+// a script turns it on: the cutscene overlay clears it in DeleteCutsceneData_overlay (0x88F038)
+bool CCutsceneMgr::ms_useCutsceneShadows;
 bool CCutsceneMgr::ms_useLodMultiplier;
 bool CCutsceneMgr::ms_cutsceneProcessing;
 bool CCutsceneMgr::ms_running;

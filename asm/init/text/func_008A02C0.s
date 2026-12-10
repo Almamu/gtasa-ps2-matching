@@ -135,7 +135,7 @@ glabel func_008A02C0
     /* 12B04 008A0484 00000000 */   nop
     /* 12B08 008A0488 3485220C */  jal        StaticInitialise__17CAEPedAudioEntityFv
     /* 12B0C 008A048C 00000000 */   nop
-    /* 12B10 008A0490 4485220C */  jal        func_008A1510
+    /* 12B10 008A0490 4485220C */  jal        StaticInitialise__23CAEPedSpeechAudioEntityFv
     /* 12B14 008A0494 00000000 */   nop
     /* 12B18 008A0498 C885220C */  jal        StaticInitialise__21CAEVehicleAudioEntityFv
     /* 12B1C 008A049C 00000000 */   nop
@@ -151,7 +151,7 @@ glabel func_008A02C0
     /* 12B44 008A04C4 00000000 */   nop
     /* 12B48 008A04C8 9886220C */  jal        func_008A1A60
     /* 12B4C 008A04CC 00000000 */   nop
-    /* 12B50 008A04D0 5886220C */  jal        func_008A1960
+    /* 12B50 008A04D0 5886220C */  jal        Initialise__20CAEScriptAudioEntityFv
     /* 12B54 008A04D4 AC020426 */   addiu     $a0, $s0, 0x2AC
     /* 12B58 008A04D8 AC90150C */  jal        Initialise__27CAEPedlessSpeechAudioEntityFv
     /* 12B5C 008A04DC 441A0426 */   addiu     $a0, $s0, 0x1A44

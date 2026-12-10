@@ -257,8 +257,8 @@ void CFileLoader::LoadObjectTypes(const char *pFilename)
         LOADING_CAR_PATH,
         LOADING_WATER_PATH,
     };
-    int32 maxIndex = -1;
     int32 minIndex = 0x7ffffff;
+    int32 maxIndex = -1;
     int32 index;
 
     s_native id;
@@ -443,7 +443,8 @@ void CFileLoader::ReloadPaths(const char *pFilename)
     CFileMgr::CloseFile(id);
 }
 
-void SetBaseModelInfoFlags(CBaseModelInfo *pModelInfo, uint32 flags)
+// these three are inlined in their callers on the PS2 (LoadObject, 0x88EA90), which has no copies of them
+inline void SetBaseModelInfoFlags(CBaseModelInfo *pModelInfo, uint32 flags)
 {
     pModelInfo->SetDrawLast(flags & (IDE_FLAG_DRAW_LAST | IDE_FLAG_ADDITIVE));
     pModelInfo->SetDrawAdditive(flags & IDE_FLAG_ADDITIVE);
@@ -452,7 +453,7 @@ void SetBaseModelInfoFlags(CBaseModelInfo *pModelInfo, uint32 flags)
     pModelInfo->SetIsBackFaceCulled(!(flags & IDE_FLAG_NO_BACKFACE_CULLING));
 }
 
-void SetAtomicModelInfoFlags(CAtomicModelInfo *pModelInfo, uint32 flags)
+inline void SetAtomicModelInfoFlags(CAtomicModelInfo *pModelInfo, uint32 flags)
 {
     SetBaseModelInfoFlags(pModelInfo, flags);
     pModelInfo->SetWetRoadReflection(flags & IDE_FLAG_WET_ROAD_REFLECTION);
@@ -467,7 +468,7 @@ void SetAtomicModelInfoFlags(CAtomicModelInfo *pModelInfo, uint32 flags)
     pModelInfo->SetIsDisplayInWetOnly(flags & IDE_FLAG_WET_ONLY);
 }
 
-void SetClumpModelInfoFlags(CClumpModelInfo *pModelInfo, uint32 flags)
+inline void SetClumpModelInfoFlags(CClumpModelInfo *pModelInfo, uint32 flags)
 {
     SetBaseModelInfoFlags(pModelInfo, flags);
     pModelInfo->SetIsDoor(flags & IDE_FLAG_DOOR);
@@ -948,7 +949,7 @@ void CFileLoader::LoadOcclusionVolume(const char *pLine, const char *pFilename)
     sscanf(pLine, "%f %f %f %f %f %f %f %f %f %d ", &posn.x, &posn.y, &posn.z, &width, &length, &height, &zRot, &yRot,
            &xRot, &flags);
 
-    posn.z += height * 0.5f;
+    posn.z += height / 2.0f;  // a div.s on the PS2 (0x8922FC)
 
     bool bInterior = false;
 
@@ -1059,7 +1060,6 @@ bool CFileLoader::LoadCollisionFileFirstTime(uint8 *pBuffer, uint32 size, uint8 
     CBaseModelInfo *pModel = NULL;
     char colModelName[COL_FILE_HEADER_SIZE];
     int32 index;
-    int32 iCollType;
 
     while (size > 8)  // a tag and its size (ColTag) or more left
     {
@@ -1067,18 +1067,14 @@ bool CFileLoader::LoadCollisionFileFirstTime(uint8 *pBuffer, uint32 size, uint8 
         pBuffer += sizeof(ColTag);
         size -= sizeof(ColTag);
 
-        switch (*(uint32 *)tag.tag)
+        // the PS2 reads COLL and COL2 only, with two tests and a flag for COL2 (0x892668)
+        if (*(uint32 *)tag.tag != COL_FILE_TAG_COLL && *(uint32 *)tag.tag != COL_FILE_TAG_COL2)
         {
-        case COL_FILE_TAG_COLL:
-            iCollType = COLLTYPE1;
-            break;
-        case COL_FILE_TAG_COL2:
-            iCollType = COLLTYPE2;
-            break;
-        default:
-            // as in CFileLoader::LoadCollisionFile (the PS2's reads COLL and COL2 only, 892640)
-            return size < 2048;
+            if (size < 2048)
+                break;  // to the loop's return true (0x892800)
+            return false;
         }
+        bool bVersion2 = *(uint32 *)tag.tag == COL_FILE_TAG_COL2;
 
         memcpy(colModelName, pBuffer, COL_FILE_NAME_LENGTH);
         pBuffer += COL_FILE_NAME_LENGTH;
@@ -1100,7 +1096,7 @@ bool CFileLoader::LoadCollisionFileFirstTime(uint8 *pBuffer, uint32 size, uint8 
             {
                 CColModel *pColModel = new CColModel;
 
-                if (iCollType == COLLTYPE2)
+                if (bVersion2)
                     LoadCollisionModelVer2(pBuffer, tag.size - COL_FILE_HEADER_SIZE, *pColModel, colModelName);
                 else
                     LoadCollisionModel(pBuffer, *pColModel, colModelName);
@@ -2188,7 +2184,8 @@ void CFileLoader::LoadEntryExit(const char *pLine)
     if (p_cIndex)
     {
         *p_cIndex = '\0';
-        p_cIndex = &cTemp[1];
+        p_cIndex = cTemp;  // stepped separately on the PS2 (0x891858)
+        p_cIndex++;
     }
 
     int32 index = CEntryExitManager::AddOne(px, py, pz, prot, wx, wy, wz, spawnx, spawny, spawnz, spawnrot, areacode,
@@ -2655,8 +2652,8 @@ Int32 CPopulation::FindPedRaceFromName(char *NameString)
             return RACE_BLACK;
         case 'W':
             return RACE_WHITE;
+        case 'O':  // the PS2 compares 'I' first (0x895CA4)
         case 'I':
-        case 'O':
             return RACE_ORIENTAL;
         case 'H':
             return RACE_HISPANIC;

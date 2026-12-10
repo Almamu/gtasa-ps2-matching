@@ -37,7 +37,7 @@ glabel func_0033ACC8
     /* 23AEA8 0033AD28 3000A38F */  lw         $v1, 0x30($sp)
     /* 23AEAC 0033AD2C 27004314 */  bne        $v0, $v1, .L0033ADCC
     /* 23AEB0 0033AD30 2D100000 */   daddu     $v0, $zero, $zero
-    /* 23AEB4 0033AD34 A8F50C0C */  jal        func_0033D6A0
+    /* 23AEB4 0033AD34 A8F50C0C */  jal        RwCameraCreate
     /* 23AEB8 0033AD38 00000000 */   nop
     /* 23AEBC 0033AD3C 2D804000 */  daddu      $s0, $v0, $zero
     /* 23AEC0 0033AD40 21000012 */  beqz       $s0, .L0033ADC8

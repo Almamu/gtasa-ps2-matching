@@ -1601,7 +1601,7 @@ glabel AddToPopulation__11CPopulationFffff
     /* ABD54 001ABBD4 00000000 */   nop
     /* ABD58 001ABBD8 05004010 */  beqz       $v0, .L001ABBF0
     /* ABD5C 001ABBDC 00000000 */   nop
-    /* ABD60 001ABBE0 30C48597 */  lhu        $a1, %gp_rel(D_00667620)($gp)
+    /* ABD60 001ABBE0 30C48597 */  lhu        $a1, %gp_rel(MI_TELLY)($gp)
     /* ABD64 001ABBE4 2D204000 */  daddu      $a0, $v0, $zero
     /* ABD68 001ABBE8 D0C2060C */  jal        __ct__7CObjectFib
     /* ABD6C 001ABBEC 01000624 */   addiu     $a2, $zero, 0x1

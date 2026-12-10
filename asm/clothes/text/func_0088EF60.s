@@ -32,7 +32,7 @@ glabel func_0088EF60
     /* 162C 0088EFAC 00000000 */  nop
   .L0088EFB0:
     /* 1630 0088EFB0 2D20C003 */  daddu      $a0, $fp, $zero
-    /* 1634 0088EFB4 7C37220C */  jal        func_0088DDF0
+    /* 1634 0088EFB4 7C37220C */  jal        ReduceTree__8COctTreeFv
     /* 1638 0088EFB8 981A80AF */   sw        $zero, 0x1A98($gp) /* Failed to symbolize address 0x0066CC88 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 163C 0088EFBC 981A868F */  lw         $a2, 0x1A98($gp) /* Failed to symbolize address 0x0066CC88 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1640 0088EFC0 2D200000 */  daddu      $a0, $zero, $zero
@@ -77,9 +77,9 @@ glabel func_0088EF60
   .L0088F04C:
     /* 16CC 0088F04C 4600A012 */  beqz       $s5, .L0088F168
     /* 16D0 0088F050 00000000 */   nop
-    /* 16D4 0088F054 6600023C */  lui        $v0, %hi(D_00663100)
+    /* 16D4 0088F054 6600023C */  lui        $v0, %hi(__vt__8COctTree)
     /* 16D8 0088F058 2DA00000 */  daddu      $s4, $zero, $zero
-    /* 16DC 0088F05C 00314224 */  addiu      $v0, $v0, %lo(D_00663100)
+    /* 16DC 0088F05C 00314224 */  addiu      $v0, $v0, %lo(__vt__8COctTree)
     /* 16E0 0088F060 2D88A002 */  daddu      $s1, $s5, $zero
     /* 16E4 0088F064 0000A2AE */  sw         $v0, 0x0($s5)
     /* 16E8 0088F068 0400A0AE */  sw         $zero, 0x4($s5)
@@ -107,9 +107,9 @@ glabel func_0088EF60
     /* 1738 0088F0B8 21984300 */  addu       $s3, $v0, $v1
   .L0088F0BC:
     /* 173C 0088F0BC 1E006012 */  beqz       $s3, .L0088F138
-    /* 1740 0088F0C0 6600023C */   lui       $v0, %hi(D_00663100)
+    /* 1740 0088F0C0 6600023C */   lui       $v0, %hi(__vt__8COctTree)
     /* 1744 0088F0C4 2D900000 */  daddu      $s2, $zero, $zero
-    /* 1748 0088F0C8 00314224 */  addiu      $v0, $v0, %lo(D_00663100)
+    /* 1748 0088F0C8 00314224 */  addiu      $v0, $v0, %lo(__vt__8COctTree)
     /* 174C 0088F0CC 2D806002 */  daddu      $s0, $s3, $zero
     /* 1750 0088F0D0 000062AE */  sw         $v0, 0x0($s3)
     /* 1754 0088F0D4 040060AE */  sw         $zero, 0x4($s3)
@@ -124,7 +124,7 @@ glabel func_0088EF60
     /* 1774 0088F0F4 6C37220C */  jal        func_0088DDB0
     /* 1778 0088F0F8 80488424 */   addiu     $a0, $a0, %lo(D_00894880)
     /* 177C 0088F0FC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1780 0088F100 8036220C */  jal        func_0088DA00
+    /* 1780 0088F100 8036220C */  jal        __dt__8COctTreeFv
     /* 1784 0088F104 01000524 */   addiu     $a1, $zero, 0x1
     /* 1788 0088F108 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 178C 0088F10C 0A0002A6 */  sh         $v0, 0xA($s0)

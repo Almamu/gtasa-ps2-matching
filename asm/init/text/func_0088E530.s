@@ -155,7 +155,7 @@ glabel func_0088E530
     /* DD4 0088E754 00000000 */   nop
     /* DD8 0088E758 FCBB0E0C */  jal        Init__10CSetPiecesFv
     /* DDC 0088E75C 00000000 */   nop
-    /* DE0 0088E760 D04C0A0C */  jal        func_00293340
+    /* DE0 0088E760 D04C0A0C */  jal        Init__9CTheZonesFv
     /* DE4 0088E764 00000000 */   nop
     /* DE8 0088E768 48530A0C */  jal        Init__12CUserDisplayFv
     /* DEC 0088E76C 00000000 */   nop
@@ -189,7 +189,7 @@ glabel func_0088E530
     /* E5C 0088E7DC 00000000 */   nop
     /* E60 0088E7E0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* E64 0088E7E4 06000424 */   addiu     $a0, $zero, 0x6
-    /* E68 0088E7E8 5453220C */  jal        func_00894D50
+    /* E68 0088E7E8 5453220C */  jal        InitModelIndices__Fv
     /* E6C 0088E7EC 00000000 */   nop
     /* E70 0088E7F0 602D0A0C */  jal        Initialise__10CModelInfoFv
     /* E74 0088E7F4 00000000 */   nop

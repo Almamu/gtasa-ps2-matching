@@ -15,11 +15,11 @@ glabel func_00899810
     /* BE98 00899818 1000B17F */  sq         $s1, 0x10($sp)
     /* BE9C 0089981C 0000B07F */  sq         $s0, 0x0($sp)
     /* BEA0 00899820 2D88A000 */  daddu      $s1, $a1, $zero
-    /* BEA4 00899824 3466220C */  jal        func_008998D0
+    /* BEA4 00899824 3466220C */  jal        Load__10FxPrimBP_cFiiP10FxName32_t
     /* BEA8 00899828 2D808000 */   daddu     $s0, $a0, $zero
     /* BEAC 0089982C 2D202002 */  daddu      $a0, $s1, $zero
     /* BEB0 00899830 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* BEB4 00899834 445B0F0C */  jal        func_003D6D10
+    /* BEB4 00899834 445B0F0C */  jal        ReadLine__FiPci
     /* BEB8 00899838 00010624 */   addiu     $a2, $zero, 0x100
     /* BEBC 0089983C B000A427 */  addiu      $a0, $sp, 0xB0
     /* BEC0 00899840 00F28527 */  addiu      $a1, $gp, %gp_rel(D_0066A3F0)
@@ -35,7 +35,7 @@ glabel func_00899810
     /* BEE8 00899868 02080046 */  mul.s      $f0, $f1, $f0
     /* BEEC 0089986C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* BEF0 00899870 00000244 */  mfc1       $v0, $f0
-    /* BEF4 00899874 445B0F0C */  jal        func_003D6D10
+    /* BEF4 00899874 445B0F0C */  jal        ReadLine__FiPci
     /* BEF8 00899878 380002A6 */   sh        $v0, 0x38($s0)
     /* BEFC 0089987C B000A427 */  addiu      $a0, $sp, 0xB0
     /* BF00 00899880 08F28527 */  addiu      $a1, $gp, %gp_rel(D_0066A3F8)

@@ -421,6 +421,7 @@ def main() -> None:
                     del game.by_addr[a]
 
     names: dict[str, int] = {}
+    main_names: dict[str, int] = {}  # (an overlay's run: names its matches give main)
     by_addr: dict[int, str] = {a: n for n, a in game.known.items()}
     unit_matches: dict[str, tuple[str, list[str]]] = {}
     skipped = collections.Counter()
@@ -585,13 +586,20 @@ def main() -> None:
             if not all(VALID_NAME.match(n) for n in proposed):
                 skip("a name splat can't take (template arguments)", src, name)
                 continue
-            # an overlay's references into main go to main's names (its link takes main's symbols): one main
-            # doesn't have at that address yet can't be given from here
+            # an overlay's references into main go to main's names (its link takes main's symbols): where main
+            # has only a func_/D_ name (or none) at the address and the name nowhere else, the overlay's match
+            # gives main that name (written to main's generated names: main's split then exports it)
             if SLOT and (unnamed := [n for n, a in proposed.items()
                                      if not SLOT[0] <= a < SLOT[1] and game.known.get(n) != a]):
-                skip("references main by a name main doesn't have there", src, name,
-                     ", ".join(f"{n}=0x{proposed[n]:08X} ({by_addr.get(proposed[n])})" for n in unnamed[:3]))
-                continue
+                stuck = [n for n in unnamed if n in game.known or main_names.get(n, proposed[n]) != proposed[n] or
+                         not AUTO_NAME.match(by_addr.get(proposed[n], "D_0"))]
+                if stuck:
+                    skip("references main by a name main doesn't have there", src, name,
+                         ", ".join(f"{n}=0x{proposed[n]:08X} ({by_addr.get(proposed[n])})" for n in stuck[:3]))
+                    continue
+                for n in unnamed:
+                    main_names[n] = proposed[n]
+                    by_addr[proposed[n]] = n
             # the Metrowerks linker folds identical functions into one copy (every CPool<...>::Flush is
             # 0x301870): a function whose address another name already has is an alias of it, which
             # config/symbol_aliases.auto.txt gives the linker (splat takes one name an address)
@@ -642,6 +650,8 @@ def main() -> None:
             print(f"{src} ({flags}): {len(accepted)} of {len(found)} found functions")
 
     write_names(names, game, args.fresh)
+    if main_names:
+        write_main_names(main_names)
     write_aliases(aliases, names, game)
     write_units(unit_matches, game, TARGET)
     total = sum(len(v[1]) for v in unit_matches.values())
@@ -686,6 +696,33 @@ def other_names() -> list[set[str]]:
             out.append({m.group(1) for l in f.read_text().splitlines()
                         if (m := re.match(r"\s*(\S+)\s*=\s*0x[0-9A-Fa-f]+", l))})
     return out
+
+
+def write_main_names(main_names: dict[str, int]) -> None:
+    """names an overlay's matches give main (where main had only func_/D_ ones): into main's generated names, and
+    out of the generated files that called the addresses func_/D_"""
+    main_auto = ROOT / "config/symbol_addrs.auto.txt"
+    taken = set(main_names.values())
+    for f in sorted((ROOT / "config").glob("symbol_addrs.*.txt")):
+        if f.name.endswith(".auto.txt"):
+            continue
+        lines = f.read_text().splitlines()
+        kept = [l for l in lines if not ((m := re.match(r"\s*(\S+)\s*=\s*(0x[0-9A-Fa-f]+)", l)) and
+                                         AUTO_NAME.match(m.group(1)) and int(m.group(2), 16) in taken)]
+        if len(kept) != len(lines):
+            f.write_text("\n".join(kept) + "\n")
+    lines = main_auto.read_text().splitlines()
+    head = [l for l in lines if l.startswith("//")]
+    body = {}
+    for l in lines:
+        if m := re.match(r"(\S+) = (0x[0-9A-Fa-f]+);", l):
+            body[m.group(1)] = int(m.group(2), 16)
+    body = {n: a for n, a in body.items() if a not in taken or n in main_names}
+    body.update(main_names)
+    out = head + [f"{n} = 0x{a:08X};{' // type:func' if 0x00100000 <= a < 0x005A2280 else ''}"
+                  for n, a in sorted(body.items(), key=lambda kv: kv[1])]
+    main_auto.write_text("\n".join(out) + "\n")
+    print(f"{len(main_names)} names given to main")
 
 
 def write_names(names: dict[str, int], game: Game, fresh: bool = False) -> None:

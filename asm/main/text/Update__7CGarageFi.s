@@ -269,7 +269,7 @@ glabel Update__7CGarageFi
     /* 1E43F4 002E4274 64004128 */  slti       $at, $v0, 0x64
     /* 1E43F8 002E4278 05002010 */  beqz       $at, .L002E4290
     /* 1E43FC 002E427C 00000000 */   nop
-    /* 1E4400 002E4280 A00E8293 */  lbu        $v0, %gp_rel(D_0066C090)($gp)
+    /* 1E4400 002E4280 A00E8293 */  lbu        $v0, %gp_rel(RespraysAreFree__8CGarages)($gp)
     /* 1E4404 002E4284 0E004010 */  beqz       $v0, .L002E42C0
     /* 1E4408 002E4288 00000000 */   nop
     /* 1E440C 002E428C 00000000 */  nop
@@ -948,7 +948,7 @@ glabel Update__7CGarageFi
   .L002E4C78:
     /* 1E4DF8 002E4C78 33006012 */  beqz       $s3, .L002E4D48
     /* 1E4DFC 002E4C7C 00000000 */   nop
-    /* 1E4E00 002E4C80 A00E8293 */  lbu        $v0, %gp_rel(D_0066C090)($gp)
+    /* 1E4E00 002E4C80 A00E8293 */  lbu        $v0, %gp_rel(RespraysAreFree__8CGarages)($gp)
     /* 1E4E04 002E4C84 30004014 */  bnez       $v0, .L002E4D48
     /* 1E4E08 002E4C88 00000000 */   nop
     /* 1E4E0C 002E4C8C 84098493 */  lbu        $a0, %gp_rel(PlayerInFocus__6CWorld)($gp)

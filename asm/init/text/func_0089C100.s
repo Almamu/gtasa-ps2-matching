@@ -14,7 +14,7 @@ glabel func_0089C100
     /* E784 0089C104 3000BFFF */  sd         $ra, 0x30($sp)
     /* E788 0089C108 2000B27F */  sq         $s2, 0x20($sp)
     /* E78C 0089C10C 1000B17F */  sq         $s1, 0x10($sp)
-    /* E790 0089C110 E070220C */  jal        func_0089C380
+    /* E790 0089C110 E070220C */  jal        ReloadConfig__9CPlantMgrFv
     /* E794 0089C114 0000B07F */   sq        $s0, 0x0($sp)
     /* E798 0089C118 03004014 */  bnez       $v0, .L0089C128
     /* E79C 0089C11C 00000000 */   nop

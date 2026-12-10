@@ -54,9 +54,9 @@ glabel Init__12COctTreeBaseFi
   .L0088E90C:
     /* F8C 0088E90C 4E00C012 */  beqz       $s6, .L0088EA48
     /* F90 0088E910 00000000 */   nop
-    /* F94 0088E914 6600023C */  lui        $v0, %hi(D_00663100)
+    /* F94 0088E914 6600023C */  lui        $v0, %hi(__vt__8COctTree)
     /* F98 0088E918 2DA80000 */  daddu      $s5, $zero, $zero
-    /* F9C 0088E91C 00314224 */  addiu      $v0, $v0, %lo(D_00663100)
+    /* F9C 0088E91C 00314224 */  addiu      $v0, $v0, %lo(__vt__8COctTree)
     /* FA0 0088E920 2D88C002 */  daddu      $s1, $s6, $zero
     /* FA4 0088E924 0000C2AE */  sw         $v0, 0x0($s6)
     /* FA8 0088E928 0400C0AE */  sw         $zero, 0x4($s6)
@@ -84,9 +84,9 @@ glabel Init__12COctTreeBaseFi
     /* FF8 0088E978 21A04300 */  addu       $s4, $v0, $v1
   .L0088E97C:
     /* FFC 0088E97C 26008012 */  beqz       $s4, .L0088EA18
-    /* 1000 0088E980 6600023C */   lui       $v0, %hi(D_00663100)
+    /* 1000 0088E980 6600023C */   lui       $v0, %hi(__vt__8COctTree)
     /* 1004 0088E984 2D980000 */  daddu      $s3, $zero, $zero
-    /* 1008 0088E988 00314224 */  addiu      $v0, $v0, %lo(D_00663100)
+    /* 1008 0088E988 00314224 */  addiu      $v0, $v0, %lo(__vt__8COctTree)
     /* 100C 0088E98C 2D808002 */  daddu      $s0, $s4, $zero
     /* 1010 0088E990 000082AE */  sw         $v0, 0x0($s4)
     /* 1014 0088E994 040080AE */  sw         $zero, 0x4($s4)
@@ -103,12 +103,12 @@ glabel Init__12COctTreeBaseFi
     /* 103C 0088E9BC 2D904000 */  daddu      $s2, $v0, $zero
     /* 1040 0088E9C0 09004012 */  beqz       $s2, .L0088E9E8
     /* 1044 0088E9C4 00000000 */   nop
-    /* 1048 0088E9C8 6600023C */  lui        $v0, %hi(D_00663100)
+    /* 1048 0088E9C8 6600023C */  lui        $v0, %hi(__vt__8COctTree)
     /* 104C 0088E9CC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1050 0088E9D0 00314224 */  addiu      $v0, $v0, %lo(D_00663100)
-    /* 1054 0088E9D4 B836220C */  jal        func_0088DAE0
+    /* 1050 0088E9D0 00314224 */  addiu      $v0, $v0, %lo(__vt__8COctTree)
+    /* 1054 0088E9D4 B836220C */  jal        empty__8COctTreeFv
     /* 1058 0088E9D8 000042AE */   sw        $v0, 0x0($s2)
-    /* 105C 0088E9DC 9836220C */  jal        func_0088DA60
+    /* 105C 0088E9DC 9836220C */  jal        __dl__8COctTreeFPv
     /* 1060 0088E9E0 2D204002 */   daddu     $a0, $s2, $zero
     /* 1064 0088E9E4 00000000 */  nop
   .L0088E9E8:

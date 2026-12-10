@@ -30,7 +30,7 @@ glabel func_0088E1C0
     /* 884 0088E204 00000000 */   nop
     /* 888 0088E208 80020424 */  addiu      $a0, $zero, 0x280
     /* 88C 0088E20C C0010524 */  addiu      $a1, $zero, 0x1C0
-    /* 890 0088E210 743B220C */  jal        func_0088EDD0
+    /* 890 0088E210 743B220C */  jal        CameraCreate__Fiii
     /* 894 0088E214 01000624 */   addiu     $a2, $zero, 0x1
     /* 898 0088E218 0C1282AF */  sw         $v0, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 89C 0088E21C 0C12828F */  lw         $v0, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -94,7 +94,7 @@ glabel func_0088E1C0
     /* 97C 0088E2FC 00000000 */   nop
     /* 980 0088E300 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 984 0088E304 0F000424 */   addiu     $a0, $zero, 0xF
-    /* 988 0088E308 283C220C */  jal        func_0088F0A0
+    /* 988 0088E308 283C220C */  jal        Initialise__5CFontFv
     /* 98C 0088E30C 00000000 */   nop
     /* 990 0088E310 D83C220C */  jal        func_0088F360
     /* 994 0088E314 00000000 */   nop

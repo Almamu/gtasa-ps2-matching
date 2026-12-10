@@ -1568,7 +1568,7 @@ glabel func_00331190
     /* 232998 00332818 E87F0B0C */  jal        GetActualPickupIndex__8CPickupsFi
     /* 23299C 0033281C 2D204000 */   daddu     $a0, $v0, $zero
     /* 2329A0 00332820 7000013C */  lui        $at, %hi(D_006FE0BC)
-    /* 2329A4 00332824 68C48597 */  lhu        $a1, %gp_rel(D_00667658)($gp)
+    /* 2329A4 00332824 68C48597 */  lhu        $a1, %gp_rel(MI_PICKUP_REVENUE)($gp)
     /* 2329A8 00332828 BCE0278C */  lw         $a3, %lo(D_006FE0BC)($at)
     /* 2329AC 0033282C 5001A0C7 */  lwc1       $f0, 0x150($sp)
     /* 2329B0 00332830 5401A1C7 */  lwc1       $f1, 0x154($sp)

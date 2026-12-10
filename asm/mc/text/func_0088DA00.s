@@ -62,7 +62,7 @@ glabel func_0088DA00
     /* 130 0088DAB0 69000010 */  b          .L0088DC58
     /* 134 0088DAB4 00000000 */   nop
   jlabel .L0088DAB8
-    /* 138 0088DAB8 0456220C */  jal        func_00895810
+    /* 138 0088DAB8 0456220C */  jal        SavePedPool__6CPoolsFv
     /* 13C 0088DABC 00000000 */   nop
     /* 140 0088DAC0 65004010 */  beqz       $v0, .L0088DC58
     /* 144 0088DAC4 00000000 */   nop
@@ -71,12 +71,12 @@ glabel func_0088DA00
     /* 150 0088DAD0 61000010 */  b          .L0088DC58
     /* 154 0088DAD4 00000000 */   nop
   jlabel .L0088DAD8
-    /* 158 0088DAD8 BC57220C */  jal        func_00895EF0
+    /* 158 0088DAD8 BC57220C */  jal        Save__8CGaragesFv
     /* 15C 0088DADC 00000000 */   nop
     /* 160 0088DAE0 5D000010 */  b          .L0088DC58
     /* 164 0088DAE4 00000000 */   nop
   jlabel .L0088DAE8
-    /* 168 0088DAE8 5C5B220C */  jal        func_00896D70
+    /* 168 0088DAE8 5C5B220C */  jal        Save__10CGameLogicFv
     /* 16C 0088DAEC 00000000 */   nop
     /* 170 0088DAF0 59000010 */  b          .L0088DC58
     /* 174 0088DAF4 00000000 */   nop

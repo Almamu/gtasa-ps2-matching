@@ -376,10 +376,10 @@ glabel GetSoundAndBankIDs__23CAEPedSpeechAudioEntityFsPs
     /* 462818 00562698 21000010 */  b          .L00562720
     /* 46281C 0056269C 2D506000 */   daddu     $t2, $v1, $zero
   .L005626A0:
-    /* 462820 005626A0 8800083C */  lui        $t0, %hi(D_00880930)
+    /* 462820 005626A0 8800083C */  lui        $t0, %hi(s_PhraseMemory__23CAEPedSpeechAudioEntity)
     /* 462824 005626A4 1A006901 */  div        $zero, $t3, $t1
     /* 462828 005626A8 2D680000 */  daddu      $t5, $zero, $zero
-    /* 46282C 005626AC 30090825 */  addiu      $t0, $t0, %lo(D_00880930)
+    /* 46282C 005626AC 30090825 */  addiu      $t0, $t0, %lo(s_PhraseMemory__23CAEPedSpeechAudioEntity)
     /* 462830 005626B0 10280000 */  mfhi       $a1
     /* 462834 005626B4 21282502 */  addu       $a1, $s1, $a1
     /* 462838 005626B8 B00005A6 */  sh         $a1, 0xB0($s0)
@@ -503,11 +503,11 @@ glabel GetSoundAndBankIDs__23CAEPedSpeechAudioEntityFsPs
     /* 4629E8 00562868 21384800 */  addu       $a3, $v0, $t0
     /* 4629EC 0056286C 2E096324 */  addiu      $v1, $v1, %lo(D_0088092E)
     /* 4629F0 00562870 0000E484 */  lh         $a0, 0x0($a3)
-    /* 4629F4 00562874 8800023C */  lui        $v0, %hi(D_00880930)
-    /* 4629F8 00562878 30094224 */  addiu      $v0, $v0, %lo(D_00880930)
+    /* 4629F4 00562874 8800023C */  lui        $v0, %hi(s_PhraseMemory__23CAEPedSpeechAudioEntity)
+    /* 4629F8 00562878 30094224 */  addiu      $v0, $v0, %lo(s_PhraseMemory__23CAEPedSpeechAudioEntity)
     /* 4629FC 0056287C 21286800 */  addu       $a1, $v1, $t0
     /* 462A00 00562880 21304800 */  addu       $a2, $v0, $t0
-    /* 462A04 00562884 8800013C */  lui        $at, %hi(D_00880930)
+    /* 462A04 00562884 8800013C */  lui        $at, %hi(s_PhraseMemory__23CAEPedSpeechAudioEntity)
     /* 462A08 00562888 8800023C */  lui        $v0, %hi(D_00880932)
     /* 462A0C 0056288C 32094224 */  addiu      $v0, $v0, %lo(D_00880932)
     /* 462A10 00562890 21184800 */  addu       $v1, $v0, $t0
@@ -531,7 +531,7 @@ glabel GetSoundAndBankIDs__23CAEPedSpeechAudioEntityFsPs
     /* 462A58 005628D8 F0FFA284 */  lh         $v0, -0x10($a1)
     /* 462A5C 005628DC F0FF62A4 */  sh         $v0, -0x10($v1)
     /* 462A60 005628E0 B0000286 */  lh         $v0, 0xB0($s0)
-    /* 462A64 005628E4 300922A4 */  sh         $v0, %lo(D_00880930)($at)
+    /* 462A64 005628E4 300922A4 */  sh         $v0, %lo(s_PhraseMemory__23CAEPedSpeechAudioEntity)($at)
     /* 462A68 005628E8 B2000286 */  lh         $v0, 0xB2($s0)
     /* 462A6C 005628EC 8800013C */  lui        $at, %hi(D_00880932)
     /* 462A70 005628F0 320922A4 */  sh         $v0, %lo(D_00880932)($at)

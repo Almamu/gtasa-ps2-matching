@@ -507,11 +507,11 @@ glabel func_0051E4D0
     /* 41EDB4 0051EC34 00000000 */   nop
     /* 41EDB8 0051EC38 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 41EDBC 0051EC3C 46000010 */  b          .L0051ED58
-    /* 41EDC0 0051EC40 E81683AF */   sw        $v1, %gp_rel(D_0066C8D8)($gp)
+    /* 41EDC0 0051EC40 E81683AF */   sw        $v1, %gp_rel(LastTimeInArea__9CGangWars)($gp)
     /* 41EDC4 0051EC44 00000000 */  nop
   .L0051EC48:
     /* 41EDC8 0051EC48 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 41EDCC 0051EC4C E816838F */  lw         $v1, %gp_rel(D_0066C8D8)($gp)
+    /* 41EDCC 0051EC4C E816838F */  lw         $v1, %gp_rel(LastTimeInArea__9CGangWars)($gp)
     /* 41EDD0 0051EC50 3009848F */  lw         $a0, %gp_rel(m_snPreviousTimeInMilliseconds__6CTimer)($gp)
     /* 41EDD4 0051EC54 2328A300 */  subu       $a1, $a1, $v1
     /* 41EDD8 0051EC58 3175A12C */  sltiu      $at, $a1, 0x7531

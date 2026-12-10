@@ -24,6 +24,7 @@ MemoryCardVersionCheck__Fv = 0x00246F60;
 PrintMetrics__Fv = 0x00246F60;
 PrintRwUsageInfo__Fv = 0x00246F60;
 RenderDebugShit__Fv = 0x00246F60;
+GetObject__6CPoolsFi = 0x00266450;
 AddToLodDontRenderList__9CRendererFP7CEntityf = 0x00273DE0;
 SetTextureCB__FP10RpMaterialPv = 0x00290CF0;
 GetExtraVertColourPtr__25CCustomBuildingDNPipelineFP10RpGeometry = 0x00291F40;

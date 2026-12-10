@@ -1,3 +1,4 @@
+#pragma dont_inline on  // the PS2 calls CRGBA's destructor (0x8947D0) after each temporary (0x894910)
 #include "credits.h"
 #include "font.h"
 #include "../Core/Camera.h"
@@ -745,19 +746,19 @@ void CCredits::RenderCredits()
 void CCredits::PrintCreditText(float ScaleX, float ScaleY, char *pString, UInt32 &PixelsDown, float PixelsScrolled,
                                bool bHeader)
 {
-    float OnScreenY = (float)RsGlobal.screenHeight + PixelsDown + CREDIT_START_BELOW_SCREEN - PixelsScrolled;
+    float OnScreenY = SCREEN_HEIGHT + CREDIT_START_BELOW_SCREEN + PixelsDown - PixelsScrolled;
 
-    if (OnScreenY > CREDIT_SCREEN_MARGIN && OnScreenY < (float)RsGlobal.screenHeight - CREDIT_SCREEN_MARGIN)
+    if (OnScreenY > CREDIT_SCREEN_MARGIN && OnScreenY < SCREEN_HEIGHT - CREDIT_SCREEN_MARGIN)
     {
         CFont::SetScale(ScaleX, ScaleY);
         // a black copy as the shadow, then the text a pixel up and left: white for a header, grey for a name
         CFont::SetColor(CRGBA(0, 0, 0, 255));
-        CFont::PrintString(RsGlobal.screenWidth / 2, OnScreenY, pString);
+        CFont::PrintString(SCREEN_WIDTH / 2, OnScreenY, pString);
         if (bHeader)
             CFont::SetColor(CRGBA(255, 255, 255, 255));
         else
             CFont::SetColor(CRGBA(210, 210, 210, 210));
-        CFont::PrintString(RsGlobal.screenWidth / 2 - 1, OnScreenY - 1.0f, pString);
+        CFont::PrintString(DEFAULT_SCREEN_WIDTH / 2 - 1, OnScreenY - 1.0f, pString);
     }
     PixelsDown += ScaleY * CREDIT_LINE_HEIGHT;
 }

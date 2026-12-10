@@ -241,7 +241,7 @@ glabel func_0088DA00
     /* 3DC 0088DD5C 00000000 */   nop
     /* 3E0 0088DD60 03000016 */  bnez       $s0, .L0088DD70
     /* 3E4 0088DD64 00000000 */   nop
-    /* 3E8 0088DD68 7C4D220C */  jal        func_008935F0
+    /* 3E8 0088DD68 7C4D220C */  jal        MatchAllModelStrings__Fv
     /* 3EC 0088DD6C 00000000 */   nop
   .L0088DD70:
     /* 3F0 0088DD70 04004526 */  addiu      $a1, $s2, 0x4

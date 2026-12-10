@@ -22,7 +22,7 @@ glabel func_002DC870
     /* 1DCA14 002DC894 4000B4E7 */   swc1      $f20, 0x40($sp)
     /* 1DCA18 002DC898 DC00A2AF */  sw         $v0, 0xDC($sp)
     /* 1DCA1C 002DC89C 22004486 */  lh         $a0, 0x22($s2)
-    /* 1DCA20 002DC8A0 60C48397 */  lhu        $v1, %gp_rel(D_00667650)($gp)
+    /* 1DCA20 002DC8A0 60C48397 */  lhu        $v1, %gp_rel(MI_PICKUP_CAMERA)($gp)
     /* 1DCA24 002DC8A4 9A006414 */  bne        $v1, $a0, .L002DCB10
     /* 1DCA28 002DC8A8 00000000 */   nop
     /* 1DCA2C 002DC8AC 7000013C */  lui        $at, %hi(D_006FE689)
@@ -247,28 +247,28 @@ glabel func_002DC870
     /* 1DCD50 002DCBD0 49000010 */  b          .L002DCCF8
     /* 1DCD54 002DCBD4 2F001124 */   addiu     $s1, $zero, 0x2F
   .L002DCBD8:
-    /* 1DCD58 002DCBD8 70C48297 */  lhu        $v0, %gp_rel(D_00667660)($gp)
+    /* 1DCD58 002DCBD8 70C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_PROPERTY)($gp)
     /* 1DCD5C 002DCBDC 04004614 */  bne        $v0, $a2, .L002DCBF0
     /* 1DCD60 002DCBE0 00000000 */   nop
     /* 1DCD64 002DCBE4 44000010 */  b          .L002DCCF8
     /* 1DCD68 002DCBE8 00000000 */   nop
     /* 1DCD6C 002DCBEC 00000000 */  nop
   .L002DCBF0:
-    /* 1DCD70 002DCBF0 74C48297 */  lhu        $v0, %gp_rel(D_00667664)($gp)
+    /* 1DCD70 002DCBF0 74C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_PROPERTY_FORSALE)($gp)
     /* 1DCD74 002DCBF4 04004614 */  bne        $v0, $a2, .L002DCC08
     /* 1DCD78 002DCBF8 00000000 */   nop
     /* 1DCD7C 002DCBFC 3E000010 */  b          .L002DCCF8
     /* 1DCD80 002DCC00 2F001124 */   addiu     $s1, $zero, 0x2F
     /* 1DCD84 002DCC04 00000000 */  nop
   .L002DCC08:
-    /* 1DCD88 002DCC08 68C48297 */  lhu        $v0, %gp_rel(D_00667658)($gp)
+    /* 1DCD88 002DCC08 68C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_REVENUE)($gp)
     /* 1DCD8C 002DCC0C 04004614 */  bne        $v0, $a2, .L002DCC20
     /* 1DCD90 002DCC10 00000000 */   nop
     /* 1DCD94 002DCC14 38000010 */  b          .L002DCCF8
     /* 1DCD98 002DCC18 35001124 */   addiu     $s1, $zero, 0x35
     /* 1DCD9C 002DCC1C 00000000 */  nop
   .L002DCC20:
-    /* 1DCDA0 002DCC20 6CC48297 */  lhu        $v0, %gp_rel(D_0066765C)($gp)
+    /* 1DCDA0 002DCC20 6CC48297 */  lhu        $v0, %gp_rel(MI_PICKUP_SAVEGAME)($gp)
     /* 1DCDA4 002DCC24 04004614 */  bne        $v0, $a2, .L002DCC38
     /* 1DCDA8 002DCC28 00000000 */   nop
     /* 1DCDAC 002DCC2C 32000010 */  b          .L002DCCF8
@@ -755,7 +755,7 @@ glabel func_002DC870
     /* 1DD488 002DD308 21104300 */  addu       $v0, $v0, $v1
     /* 1DD48C 002DD30C 000045AC */  sw         $a1, 0x0($v0)
     /* 1DD490 002DD310 22004386 */  lh         $v1, 0x22($s2)
-    /* 1DD494 002DD314 70C48297 */  lhu        $v0, %gp_rel(D_00667660)($gp)
+    /* 1DD494 002DD314 70C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_PROPERTY)($gp)
     /* 1DD498 002DD318 23004314 */  bne        $v0, $v1, .L002DD3A8
     /* 1DD49C 002DD31C 00000000 */   nop
     /* 1DD4A0 002DD320 84790B0C */  jal        FindPickUpForThisObject__8CPickupsFP7CObject
@@ -793,7 +793,7 @@ glabel func_002DC870
     /* 1DD520 002DD3A0 1800A2A0 */   sb        $v0, 0x18($a1)
     /* 1DD524 002DD3A4 00000000 */  nop
   .L002DD3A8:
-    /* 1DD528 002DD3A8 74C48297 */  lhu        $v0, %gp_rel(D_00667664)($gp)
+    /* 1DD528 002DD3A8 74C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_PROPERTY_FORSALE)($gp)
     /* 1DD52C 002DD3AC 22004314 */  bne        $v0, $v1, .L002DD438
     /* 1DD530 002DD3B0 00000000 */   nop
     /* 1DD534 002DD3B4 84790B0C */  jal        FindPickUpForThisObject__8CPickupsFP7CObject

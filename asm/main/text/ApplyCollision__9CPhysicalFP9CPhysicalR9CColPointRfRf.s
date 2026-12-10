@@ -930,10 +930,10 @@ glabel ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
     /* 1513A4 00251224 3C0162A2 */   sb        $v0, 0x13C($s3)
   .L00251228:
     /* 1513A8 00251228 22006386 */  lh         $v1, 0x22($s3)
-    /* 1513AC 0025122C D0C38297 */  lhu        $v0, %gp_rel(D_006675C0)($gp)
+    /* 1513AC 0025122C D0C38297 */  lhu        $v0, %gp_rel(MI_PARKINGMETER)($gp)
     /* 1513B0 00251230 05004310 */  beq        $v0, $v1, .L00251248
     /* 1513B4 00251234 00000000 */   nop
-    /* 1513B8 00251238 D4C38297 */  lhu        $v0, %gp_rel(D_006675C4)($gp)
+    /* 1513B8 00251238 D4C38297 */  lhu        $v0, %gp_rel(miParkingmeterG)($gp)
     /* 1513BC 0025123C 1E004314 */  bne        $v0, $v1, .L002512B8
     /* 1513C0 00251240 00000000 */   nop
     /* 1513C4 00251244 00000000 */  nop

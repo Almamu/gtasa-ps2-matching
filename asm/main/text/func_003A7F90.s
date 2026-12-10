@@ -197,7 +197,7 @@ glabel func_003A7F90
     /* 2A83E4 003A8264 2D200002 */   daddu     $a0, $s0, $zero
     /* 2A83E8 003A8268 E87F0B0C */  jal        GetActualPickupIndex__8CPickupsFi
     /* 2A83EC 003A826C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2A83F0 003A8270 70C48597 */  lhu        $a1, %gp_rel(D_00667660)($gp)
+    /* 2A83F0 003A8270 70C48597 */  lhu        $a1, %gp_rel(MI_PICKUP_PROPERTY)($gp)
     /* 2A83F4 003A8274 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 2A83F8 003A8278 11000624 */  addiu      $a2, $zero, 0x11
     /* 2A83FC 003A827C 2D380000 */  daddu      $a3, $zero, $zero
@@ -250,7 +250,7 @@ glabel func_003A7F90
     /* 2A84B0 003A8330 E87F0B0C */  jal        GetActualPickupIndex__8CPickupsFi
     /* 2A84B4 003A8334 2D204000 */   daddu     $a0, $v0, $zero
     /* 2A84B8 003A8338 7000013C */  lui        $at, %hi(D_006FE0BC)
-    /* 2A84BC 003A833C 74C48597 */  lhu        $a1, %gp_rel(D_00667664)($gp)
+    /* 2A84BC 003A833C 74C48597 */  lhu        $a1, %gp_rel(MI_PICKUP_PROPERTY_FORSALE)($gp)
     /* 2A84C0 003A8340 BCE0278C */  lw         $a3, %lo(D_006FE0BC)($at)
     /* 2A84C4 003A8344 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 2A84C8 003A8348 12000624 */  addiu      $a2, $zero, 0x12

@@ -29,7 +29,7 @@ glabel func_0089B240
   .L0089B280:
     /* D900 0089B280 2D20C002 */  daddu      $a0, $s6, $zero
     /* D904 0089B284 0001A527 */  addiu      $a1, $sp, 0x100
-    /* D908 0089B288 445B0F0C */  jal        func_003D6D10
+    /* D908 0089B288 445B0F0C */  jal        ReadLine__FiPci
     /* D90C 0089B28C 00010624 */   addiu     $a2, $zero, 0x100
     /* D910 0089B290 0001A427 */  addiu      $a0, $sp, 0x100
     /* D914 0089B294 20F38527 */  addiu      $a1, $gp, %gp_rel(D_0066A510)
@@ -37,7 +37,7 @@ glabel func_0089B240
     /* D91C 0089B29C 8000A627 */   addiu     $a2, $sp, 0x80
     /* D920 0089B2A0 2D20C002 */  daddu      $a0, $s6, $zero
     /* D924 0089B2A4 0001A527 */  addiu      $a1, $sp, 0x100
-    /* D928 0089B2A8 445B0F0C */  jal        func_003D6D10
+    /* D928 0089B2A8 445B0F0C */  jal        ReadLine__FiPci
     /* D92C 0089B2AC 00010624 */   addiu     $a2, $zero, 0x100
     /* D930 0089B2B0 0001A427 */  addiu      $a0, $sp, 0x100
     /* D934 0089B2B4 24F38527 */  addiu      $a1, $gp, %gp_rel(D_0066A514)
@@ -45,7 +45,7 @@ glabel func_0089B240
     /* D93C 0089B2BC 8000A627 */   addiu     $a2, $sp, 0x80
     /* D940 0089B2C0 2D20C002 */  daddu      $a0, $s6, $zero
     /* D944 0089B2C4 0001A527 */  addiu      $a1, $sp, 0x100
-    /* D948 0089B2C8 445B0F0C */  jal        func_003D6D10
+    /* D948 0089B2C8 445B0F0C */  jal        ReadLine__FiPci
     /* D94C 0089B2CC 00010624 */   addiu     $a2, $zero, 0x100
     /* D950 0089B2D0 0001A427 */  addiu      $a0, $sp, 0x100
     /* D954 0089B2D4 28F38527 */  addiu      $a1, $gp, %gp_rel(D_0066A518)
@@ -56,7 +56,7 @@ glabel func_0089B240
     /* D968 0089B2E8 2D20C002 */  daddu      $a0, $s6, $zero
     /* D96C 0089B2EC 0001A527 */  addiu      $a1, $sp, 0x100
     /* D970 0089B2F0 00010624 */  addiu      $a2, $zero, 0x100
-    /* D974 0089B2F4 445B0F0C */  jal        func_003D6D10
+    /* D974 0089B2F4 445B0F0C */  jal        ReadLine__FiPci
     /* D978 0089B2F8 040082A2 */   sb        $v0, 0x4($s4)
     /* D97C 0089B2FC 0001A427 */  addiu      $a0, $sp, 0x100
     /* D980 0089B300 30F38527 */  addiu      $a1, $gp, %gp_rel(D_0066A520)
@@ -93,7 +93,7 @@ glabel func_0089B240
   .L0089B378:
     /* D9F8 0089B378 2D20C002 */  daddu      $a0, $s6, $zero
     /* D9FC 0089B37C 0001A527 */  addiu      $a1, $sp, 0x100
-    /* DA00 0089B380 445B0F0C */  jal        func_003D6D10
+    /* DA00 0089B380 445B0F0C */  jal        ReadLine__FiPci
     /* DA04 0089B384 00010624 */   addiu     $a2, $zero, 0x100
     /* DA08 0089B388 0001A427 */  addiu      $a0, $sp, 0x100
     /* DA0C 0089B38C 38F38527 */  addiu      $a1, $gp, %gp_rel(D_0066A528)
@@ -101,7 +101,7 @@ glabel func_0089B240
     /* DA14 0089B394 8000A627 */   addiu     $a2, $sp, 0x80
     /* DA18 0089B398 2D20C002 */  daddu      $a0, $s6, $zero
     /* DA1C 0089B39C 0001A527 */  addiu      $a1, $sp, 0x100
-    /* DA20 0089B3A0 445B0F0C */  jal        func_003D6D10
+    /* DA20 0089B3A0 445B0F0C */  jal        ReadLine__FiPci
     /* DA24 0089B3A4 00010624 */   addiu     $a2, $zero, 0x100
     /* DA28 0089B3A8 0001A427 */  addiu      $a0, $sp, 0x100
     /* DA2C 0089B3AC 40F38527 */  addiu      $a1, $gp, %gp_rel(D_0066A530)
@@ -119,7 +119,7 @@ glabel func_0089B240
     /* DA5C 0089B3DC 21105000 */  addu       $v0, $v0, $s0
     /* DA60 0089B3E0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* DA64 0089B3E4 00000344 */  mfc1       $v1, $f0
-    /* DA68 0089B3E8 445B0F0C */  jal        func_003D6D10
+    /* DA68 0089B3E8 445B0F0C */  jal        ReadLine__FiPci
     /* DA6C 0089B3EC 000043A4 */   sh        $v1, 0x0($v0)
     /* DA70 0089B3F0 0C00828E */  lw         $v0, 0xC($s4)
     /* DA74 0089B3F4 0001A427 */  addiu      $a0, $sp, 0x100

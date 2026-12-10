@@ -75,7 +75,7 @@ glabel LoadWeaponData__11CWeaponInfoFv
     /* 7AF4 00895474 6900023C */  lui        $v0, %hi(aWeaponInfo)
     /* 7AF8 00895478 00190300 */  sll        $v1, $v1, 4
     /* 7AFC 0089547C B0834224 */  addiu      $v0, $v0, %lo(aWeaponInfo)
-    /* 7B00 00895480 D056220C */  jal        func_00895B40
+    /* 7B00 00895480 D056220C */  jal        FindWeaponFireType__11CWeaponInfoFPCc
     /* 7B04 00895484 21884300 */   addu      $s1, $v0, $v1
     /* 7B08 00895488 000022AE */  sw         $v0, 0x0($s1)
     /* 7B0C 0089548C 8001A427 */  addiu      $a0, $sp, 0x180
@@ -240,7 +240,7 @@ glabel LoadWeaponData__11CWeaponInfoFv
     /* 7D64 008956E4 23186400 */  subu       $v1, $v1, $a0
     /* 7D68 008956E8 00190300 */  sll        $v1, $v1, 4
     /* 7D6C 008956EC A001A427 */  addiu      $a0, $sp, 0x1A0
-    /* 7D70 008956F0 D056220C */  jal        func_00895B40
+    /* 7D70 008956F0 D056220C */  jal        FindWeaponFireType__11CWeaponInfoFPCc
     /* 7D74 008956F4 21A04300 */   addu      $s4, $v0, $v1
     /* 7D78 008956F8 000082AE */  sw         $v0, 0x0($s4)
     /* 7D7C 008956FC 6001A427 */  addiu      $a0, $sp, 0x160

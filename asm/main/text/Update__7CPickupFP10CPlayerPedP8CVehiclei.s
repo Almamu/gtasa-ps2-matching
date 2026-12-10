@@ -1001,20 +1001,20 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DAD88 002DAC08 01001564 */   daddiu    $s5, $zero, 0x1
     /* 1DAD8C 002DAC0C 00000000 */  nop
   .L002DAC10:
-    /* 1DAD90 002DAC10 60C48297 */  lhu        $v0, %gp_rel(D_00667650)($gp)
+    /* 1DAD90 002DAC10 60C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_CAMERA)($gp)
     /* 1DAD94 002DAC14 04004314 */  bne        $v0, $v1, .L002DAC28
     /* 1DAD98 002DAC18 00000000 */   nop
     /* 1DAD9C 002DAC1C B4000010 */  b          .L002DAEF0
     /* 1DADA0 002DAC20 00000000 */   nop
     /* 1DADA4 002DAC24 00000000 */  nop
   .L002DAC28:
-    /* 1DADA8 002DAC28 6CC48297 */  lhu        $v0, %gp_rel(D_0066765C)($gp)
+    /* 1DADA8 002DAC28 6CC48297 */  lhu        $v0, %gp_rel(MI_PICKUP_SAVEGAME)($gp)
     /* 1DADAC 002DAC2C 08004310 */  beq        $v0, $v1, .L002DAC50
     /* 1DADB0 002DAC30 00000000 */   nop
-    /* 1DADB4 002DAC34 7CC48297 */  lhu        $v0, %gp_rel(D_0066766C)($gp)
+    /* 1DADB4 002DAC34 7CC48297 */  lhu        $v0, %gp_rel(MI_PICKUP_2P_KILLFRENZY)($gp)
     /* 1DADB8 002DAC38 05004310 */  beq        $v0, $v1, .L002DAC50
     /* 1DADBC 002DAC3C 00000000 */   nop
-    /* 1DADC0 002DAC40 80C48297 */  lhu        $v0, %gp_rel(D_00667670)($gp)
+    /* 1DADC0 002DAC40 80C48297 */  lhu        $v0, %gp_rel(mi2player)($gp)
     /* 1DADC4 002DAC44 06004314 */  bne        $v0, $v1, .L002DAC60
     /* 1DADC8 002DAC48 00000000 */   nop
     /* 1DADCC 002DAC4C 00000000 */  nop
@@ -1686,11 +1686,11 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DB724 002DB5A4 00000000 */   nop
   .L002DB5A8:
     /* 1DB728 002DB5A8 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DB72C 002DB5AC 70C48297 */  lhu        $v0, %gp_rel(D_00667660)($gp)
+    /* 1DB72C 002DB5AC 70C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_PROPERTY)($gp)
     /* 1DB730 002DB5B0 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB734 002DB5B4 10004310 */  beq        $v0, $v1, .L002DB5F8
     /* 1DB738 002DB5B8 00000000 */   nop
-    /* 1DB73C 002DB5BC 74C48297 */  lhu        $v0, %gp_rel(D_00667664)($gp)
+    /* 1DB73C 002DB5BC 74C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_PROPERTY_FORSALE)($gp)
     /* 1DB740 002DB5C0 0D004310 */  beq        $v0, $v1, .L002DB5F8
     /* 1DB744 002DB5C4 00000000 */   nop
     /* 1DB748 002DB5C8 1C008392 */  lbu        $v1, 0x1C($s4)
@@ -1889,7 +1889,7 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DBA1C 002DB89C 00000000 */  nop
   .L002DB8A0:
     /* 1DBA20 002DB8A0 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DBA24 002DB8A4 60C48297 */  lhu        $v0, %gp_rel(D_00667650)($gp)
+    /* 1DBA24 002DB8A4 60C48297 */  lhu        $v0, %gp_rel(MI_PICKUP_CAMERA)($gp)
     /* 1DBA28 002DB8A8 22006384 */  lh         $v1, 0x22($v1)
     /* 1DBA2C 002DB8AC 24004314 */  bne        $v0, $v1, .L002DB940
     /* 1DBA30 002DB8B0 00000000 */   nop
@@ -2044,7 +2044,7 @@ glabel Update__7CPickupFP10CPlayerPedP8CVehiclei
     /* 1DBC54 002DBAD4 200002A2 */  sb         $v0, 0x20($s0)
   .L002DBAD8:
     /* 1DBC58 002DBAD8 0400838E */  lw         $v1, 0x4($s4)
-    /* 1DBC5C 002DBADC 6CC48297 */  lhu        $v0, %gp_rel(D_0066765C)($gp)
+    /* 1DBC5C 002DBADC 6CC48297 */  lhu        $v0, %gp_rel(MI_PICKUP_SAVEGAME)($gp)
     /* 1DBC60 002DBAE0 22006384 */  lh         $v1, 0x22($v1)
     /* 1DBC64 002DBAE4 0E004310 */  beq        $v0, $v1, .L002DBB20
     /* 1DBC68 002DBAE8 00000000 */   nop

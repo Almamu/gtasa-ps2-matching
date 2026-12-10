@@ -540,7 +540,7 @@ void CClothesBuilder::PreprocessClothesDesc(CPedClothesDesc &clothesDesc, bool b
                         clothesDesc.SetTextureAndModel(tex, replace, CClothes::GetDependentTexture(comp));
                     }
                     else
-                        clothesDesc.SetModel(replace, CLOTHES_HANDS);
+                        clothesDesc.SetModel(replace, comp);  // comp, CLOTHES_HANDS here (0x88FF94)
                 }
                 break;
             case CLOTHES_TEXTURE:
@@ -1102,8 +1102,8 @@ void CClothesBuilder::ConstructGeometryAndSkinArrays(RpHAnimHierarchy *pBoneHier
             continue;
 
         RpGeometry *pSrcGeometry = pGeometrys[i];
-        int32 numSrcTris = pSrcGeometry->numTriangles;
         int32 numSrcVerts = pSrcGeometry->numVertices;
+        int32 numSrcTris = pSrcGeometry->numTriangles;
         RpMorphTarget *pSrcMorphTarget = RpGeometryGetMorphTarget(pSrcGeometry, 0);
 
         for (j = 0; j < numSrcVerts; j++)

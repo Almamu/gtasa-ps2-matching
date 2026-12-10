@@ -12,7 +12,7 @@ nonmatching func_0088E420, 0x10C
 glabel func_0088E420
     /* AA0 0088E420 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* AA4 0088E424 0000BFFF */  sd         $ra, 0x0($sp)
-    /* AA8 0088E428 043D220C */  jal        func_0088F410
+    /* AA8 0088E428 043D220C */  jal        Initialise__14CTempColModelsFv
     /* AAC 0088E42C 00000000 */   nop
     /* AB0 0088E430 6900043C */  lui        $a0, %hi(mod_HandlingManager)
     /* AB4 0088E434 D841220C */  jal        Initialise__16cHandlingDataMgrFv

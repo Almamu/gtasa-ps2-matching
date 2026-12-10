@@ -112,9 +112,9 @@ glabel func_002A5A10
   .L002A5B80:
     /* 1A5D00 002A5B80 02080046 */  mul.s      $f0, $f1, $f0
     /* 1A5D04 002A5B84 FC0A8393 */  lbu        $v1, %gp_rel(PS2Symbol__5CFont)($gp)
-    /* 1A5D08 002A5B88 7C00023C */  lui        $v0, %hi(D_007C2480)
+    /* 1A5D08 002A5B88 7C00023C */  lui        $v0, %hi(PS2Sprite__5CFont)
     /* 1A5D0C 002A5B8C 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 1A5D10 002A5B90 80244224 */  addiu      $v0, $v0, %lo(D_007C2480)
+    /* 1A5D10 002A5B90 80244224 */  addiu      $v0, $v0, %lo(PS2Sprite__5CFont)
     /* 1A5D14 002A5B94 8C00A627 */  addiu      $a2, $sp, 0x8C
     /* 1A5D18 002A5B98 00A00046 */  add.s      $f0, $f20, $f0
     /* 1A5D1C 002A5B9C 80180300 */  sll        $v1, $v1, 2

@@ -11,25 +11,25 @@ nonmatching func_00658060, 0xC8
 
 glabel func_00658060
     /* 5581E0 00658060 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 5581E4 00658064 6800043C */  lui        $a0, %hi(D_00685CE0)
+    /* 5581E4 00658064 6800043C */  lui        $a0, %hi(ms_colModelBBox__14CTempColModels)
     /* 5581E8 00658068 0000BFFF */  sd         $ra, 0x0($sp)
     /* 5581EC 0065806C 98AF040C */  jal        __ct__9CColModelFv
-    /* 5581F0 00658070 E05C8424 */   addiu     $a0, $a0, %lo(D_00685CE0)
-    /* 5581F4 00658074 6800043C */  lui        $a0, %hi(D_00685D10)
+    /* 5581F0 00658070 E05C8424 */   addiu     $a0, $a0, %lo(ms_colModelBBox__14CTempColModels)
+    /* 5581F4 00658074 6800043C */  lui        $a0, %hi(ms_colModelCutObj__14CTempColModels)
     /* 5581F8 00658078 1300053C */  lui        $a1, %hi(__ct__9CColModelFv)
     /* 5581FC 0065807C 1300063C */  lui        $a2, %hi(__dt__9CColModelFv)
-    /* 558200 00658080 105D8424 */  addiu      $a0, $a0, %lo(D_00685D10)
+    /* 558200 00658080 105D8424 */  addiu      $a0, $a0, %lo(ms_colModelCutObj__14CTempColModels)
     /* 558204 00658084 60BEA524 */  addiu      $a1, $a1, %lo(__ct__9CColModelFv)
     /* 558208 00658088 C0BEC624 */  addiu      $a2, $a2, %lo(__dt__9CColModelFv)
     /* 55820C 0065808C 30000724 */  addiu      $a3, $zero, 0x30
     /* 558210 00658090 1859150C */  jal        __construct_array
     /* 558214 00658094 14000824 */   addiu     $t0, $zero, 0x14
-    /* 558218 00658098 6800043C */  lui        $a0, %hi(D_006860D0)
+    /* 558218 00658098 6800043C */  lui        $a0, %hi(ms_colModelPed1__14CTempColModels)
     /* 55821C 0065809C 98AF040C */  jal        __ct__9CColModelFv
-    /* 558220 006580A0 D0608424 */   addiu     $a0, $a0, %lo(D_006860D0)
-    /* 558224 006580A4 6800043C */  lui        $a0, %hi(D_00686100)
+    /* 558220 006580A0 D0608424 */   addiu     $a0, $a0, %lo(ms_colModelPed1__14CTempColModels)
+    /* 558224 006580A4 6800043C */  lui        $a0, %hi(ms_colModelPed2__14CTempColModels)
     /* 558228 006580A8 98AF040C */  jal        __ct__9CColModelFv
-    /* 55822C 006580AC 00618424 */   addiu     $a0, $a0, %lo(D_00686100)
+    /* 55822C 006580AC 00618424 */   addiu     $a0, $a0, %lo(ms_colModelPed2__14CTempColModels)
     /* 558230 006580B0 6800043C */  lui        $a0, %hi(ms_colModelDoor1__14CTempColModels)
     /* 558234 006580B4 98AF040C */  jal        __ct__9CColModelFv
     /* 558238 006580B8 30618424 */   addiu     $a0, $a0, %lo(ms_colModelDoor1__14CTempColModels)
@@ -54,9 +54,9 @@ glabel func_00658060
     /* 558284 00658104 6800043C */  lui        $a0, %hi(ms_colModelBodyPart2__14CTempColModels)
     /* 558288 00658108 98AF040C */  jal        __ct__9CColModelFv
     /* 55828C 0065810C 80628424 */   addiu     $a0, $a0, %lo(ms_colModelBodyPart2__14CTempColModels)
-    /* 558290 00658110 6800043C */  lui        $a0, %hi(D_006862B0)
+    /* 558290 00658110 6800043C */  lui        $a0, %hi(ms_colModelWeapon__14CTempColModels)
     /* 558294 00658114 98AF040C */  jal        __ct__9CColModelFv
-    /* 558298 00658118 B0628424 */   addiu     $a0, $a0, %lo(D_006862B0)
+    /* 558298 00658118 B0628424 */   addiu     $a0, $a0, %lo(ms_colModelWeapon__14CTempColModels)
     /* 55829C 0065811C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 5582A0 00658120 0800E003 */  jr         $ra
     /* 5582A4 00658124 1000BD27 */   addiu     $sp, $sp, 0x10

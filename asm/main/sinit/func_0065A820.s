@@ -43,10 +43,10 @@ glabel func_0065A820
     /* 55AA18 0065A898 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 55AA1C 0065A89C 1859150C */  jal        __construct_array
     /* 55AA20 0065A8A0 80000824 */   addiu     $t0, $zero, 0x80
-    /* 55AA24 0065A8A4 8500043C */  lui        $a0, %hi(D_00854F40)
+    /* 55AA24 0065A8A4 8500043C */  lui        $a0, %hi(g_furnitureStore)
     /* 55AA28 0065A8A8 4B00053C */  lui        $a1, %hi(func_004ABEC0)
     /* 55AA2C 0065A8AC 4B00063C */  lui        $a2, %hi(func_004ABE60)
-    /* 55AA30 0065A8B0 404F8424 */  addiu      $a0, $a0, %lo(D_00854F40)
+    /* 55AA30 0065A8B0 404F8424 */  addiu      $a0, $a0, %lo(g_furnitureStore)
     /* 55AA34 0065A8B4 C0BEA524 */  addiu      $a1, $a1, %lo(func_004ABEC0)
     /* 55AA38 0065A8B8 60BEC624 */  addiu      $a2, $a2, %lo(func_004ABE60)
     /* 55AA3C 0065A8BC 14000724 */  addiu      $a3, $zero, 0x14

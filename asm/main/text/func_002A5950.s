@@ -11,7 +11,7 @@ nonmatching func_002A5950, 0x80
 
 glabel func_002A5950
     /* 1A5AD0 002A5950 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 1A5AD4 002A5954 000B8427 */  addiu      $a0, $gp, %gp_rel(D_0066BCF0)
+    /* 1A5AD4 002A5954 000B8427 */  addiu      $a0, $gp, %gp_rel(Sprite__5CFont)
     /* 1A5AD8 002A5958 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1A5ADC 002A595C 1000B17F */  sq         $s1, 0x10($sp)
     /* 1A5AE0 002A5960 10C20A0C */  jal        Delete__9CSprite2dFv

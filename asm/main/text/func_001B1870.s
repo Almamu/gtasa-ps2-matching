@@ -558,7 +558,7 @@ glabel func_001B1870
     /* B2224 001B20A4 2D204002 */   daddu     $a0, $s2, $zero
   .L001B20A8:
     /* B2228 001B20A8 22004486 */  lh         $a0, 0x22($s2)
-    /* B222C 001B20AC BCC48397 */  lhu        $v1, %gp_rel(D_006676AC)($gp)
+    /* B222C 001B20AC BCC48397 */  lhu        $v1, %gp_rel(miRcbomb)($gp)
     /* B2230 001B20B0 37006414 */  bne        $v1, $a0, .L001B2190
     /* B2234 001B20B4 00000000 */   nop
     /* B2238 001B20B8 1400438E */  lw         $v1, 0x14($s2)

@@ -42,8 +42,8 @@ glabel func_0088EEF0
     /* 15DC 0088EF5C 2A080200 */  slt        $at, $zero, $v0
     /* 15E0 0088EF60 19002010 */  beqz       $at, .L0088EFC8
     /* 15E4 0088EF64 2D880000 */   daddu     $s1, $zero, $zero
-    /* 15E8 0088EF68 8900103C */  lui        $s0, %hi(D_00895270)
-    /* 15EC 0088EF6C 70521026 */  addiu      $s0, $s0, %lo(D_00895270)
+    /* 15E8 0088EF68 8900103C */  lui        $s0, %hi(ms_pHiddenEntities__12CCutsceneMgr)
+    /* 15EC 0088EF6C 70521026 */  addiu      $s0, $s0, %lo(ms_pHiddenEntities__12CCutsceneMgr)
   .L0088EF70:
     /* 15F0 0088EF70 0000048E */  lw         $a0, 0x0($s0)
     /* 15F4 0088EF74 0E008010 */  beqz       $a0, .L0088EFB0
@@ -75,8 +75,8 @@ glabel func_0088EEF0
     /* 1650 0088EFD0 2A080200 */  slt        $at, $zero, $v0
     /* 1654 0088EFD4 10002010 */  beqz       $at, .L0088F018
     /* 1658 0088EFD8 2D800000 */   daddu     $s0, $zero, $zero
-    /* 165C 0088EFDC 8900113C */  lui        $s1, %hi(D_00895BE0)
-    /* 1660 0088EFE0 E05B3126 */  addiu      $s1, $s1, %lo(D_00895BE0)
+    /* 165C 0088EFDC 8900113C */  lui        $s1, %hi(ms_pParticleEffects__12CCutsceneMgr)
+    /* 1660 0088EFE0 E05B3126 */  addiu      $s1, $s1, %lo(ms_pParticleEffects__12CCutsceneMgr)
     /* 1664 0088EFE4 00000000 */  nop
   .L0088EFE8:
     /* 1668 0088EFE8 2000258E */  lw         $a1, 0x20($s1)
@@ -107,15 +107,15 @@ glabel func_0088EEF0
     /* 16C4 0088F044 D01A82AF */   sw        $v0, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L0088F048:
     /* 16C8 0088F048 D01A838F */  lw         $v1, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 16CC 0088F04C 8900023C */  lui        $v0, %hi(D_00893CB0)
-    /* 16D0 0088F050 B03C4224 */  addiu      $v0, $v0, %lo(D_00893CB0)
+    /* 16CC 0088F04C 8900023C */  lui        $v0, %hi(ms_pCutsceneObjects__12CCutsceneMgr)
+    /* 16D0 0088F050 B03C4224 */  addiu      $v0, $v0, %lo(ms_pCutsceneObjects__12CCutsceneMgr)
     /* 16D4 0088F054 80180300 */  sll        $v1, $v1, 2
     /* 16D8 0088F058 21104300 */  addu       $v0, $v0, $v1
     /* 16DC 0088F05C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 16E0 0088F060 0000448C */   lw        $a0, 0x0($v0)
     /* 16E4 0088F064 D01A838F */  lw         $v1, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 16E8 0088F068 8900023C */  lui        $v0, %hi(D_00893CB0)
-    /* 16EC 0088F06C B03C4224 */  addiu      $v0, $v0, %lo(D_00893CB0)
+    /* 16E8 0088F068 8900023C */  lui        $v0, %hi(ms_pCutsceneObjects__12CCutsceneMgr)
+    /* 16EC 0088F06C B03C4224 */  addiu      $v0, $v0, %lo(ms_pCutsceneObjects__12CCutsceneMgr)
     /* 16F0 0088F070 80180300 */  sll        $v1, $v1, 2
     /* 16F4 0088F074 21104300 */  addu       $v0, $v0, $v1
     /* 16F8 0088F078 0000448C */  lw         $a0, 0x0($v0)
@@ -124,8 +124,8 @@ glabel func_0088EEF0
     /* 1704 0088F084 09F82003 */  jalr       $t9
     /* 1708 0088F088 00000000 */   nop
     /* 170C 0088F08C D01A838F */  lw         $v1, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1710 0088F090 8900023C */  lui        $v0, %hi(D_00893CB0)
-    /* 1714 0088F094 B03C4224 */  addiu      $v0, $v0, %lo(D_00893CB0)
+    /* 1710 0088F090 8900023C */  lui        $v0, %hi(ms_pCutsceneObjects__12CCutsceneMgr)
+    /* 1714 0088F094 B03C4224 */  addiu      $v0, $v0, %lo(ms_pCutsceneObjects__12CCutsceneMgr)
     /* 1718 0088F098 80180300 */  sll        $v1, $v1, 2
     /* 171C 0088F09C 21104300 */  addu       $v0, $v0, $v1
     /* 1720 0088F0A0 0000448C */  lw         $a0, 0x0($v0)
@@ -138,8 +138,8 @@ glabel func_0088EEF0
     /* 173C 0088F0BC 00000000 */  nop
   .L0088F0C0:
     /* 1740 0088F0C0 D01A838F */  lw         $v1, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1744 0088F0C4 8900023C */  lui        $v0, %hi(D_00893CB0)
-    /* 1748 0088F0C8 B03C4224 */  addiu      $v0, $v0, %lo(D_00893CB0)
+    /* 1744 0088F0C4 8900023C */  lui        $v0, %hi(ms_pCutsceneObjects__12CCutsceneMgr)
+    /* 1748 0088F0C8 B03C4224 */  addiu      $v0, $v0, %lo(ms_pCutsceneObjects__12CCutsceneMgr)
     /* 174C 0088F0CC 80180300 */  sll        $v1, $v1, 2
     /* 1750 0088F0D0 21104300 */  addu       $v0, $v0, $v1
     /* 1754 0088F0D4 000040AC */  sw         $zero, 0x0($v0)
@@ -155,13 +155,13 @@ glabel func_0088EEF0
     /* 1778 0088F0F8 00000000 */   nop
     /* 177C 0088F0FC 00000000 */  nop
   .L0088F100:
-    /* 1780 0088F100 8900043C */  lui        $a0, %hi(D_00893C80)
-    /* 1784 0088F104 803C8424 */  addiu      $a0, $a0, %lo(D_00893C80)
+    /* 1780 0088F100 8900043C */  lui        $a0, %hi(ms_cutsceneAssociations__12CCutsceneMgr)
+    /* 1784 0088F104 803C8424 */  addiu      $a0, $a0, %lo(ms_cutsceneAssociations__12CCutsceneMgr)
     /* 1788 0088F108 B82D040C */  jal        DestroyAssociations__20CAnimBlendAssocGroupFv
     /* 178C 0088F10C 840F80A3 */   sb        $zero, 0xF84($gp) /* Failed to symbolize address 0x0066C174 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1790 0088F110 041B8293 */  lbu        $v0, 0x1B04($gp) /* Failed to symbolize address 0x0066CCF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1794 0088F114 8900013C */  lui        $at, %hi(D_00894ED0)
-    /* 1798 0088F118 D04E20A0 */  sb         $zero, %lo(D_00894ED0)($at)
+    /* 1794 0088F114 8900013C */  lui        $at, %hi(ms_aUncompressedCutsceneAnims__12CCutsceneMgr)
+    /* 1798 0088F118 D04E20A0 */  sb         $zero, %lo(ms_aUncompressedCutsceneAnims__12CCutsceneMgr)($at)
     /* 179C 0088F11C 0A004010 */  beqz       $v0, .L0088F148
     /* 17A0 0088F120 E01A80AF */   sw        $zero, 0x1AE0($gp) /* Failed to symbolize address 0x0066CCD0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 17A4 0088F124 7000043C */  lui        $a0, %hi(TheCamera)
@@ -208,7 +208,7 @@ glabel func_0088EEF0
     /* 1844 0088F1C4 6E0043A4 */   sh        $v1, 0x6E($v0)
     /* 1848 0088F1C8 30008527 */  addiu      $a1, $gp, %gp_rel(D_0066B220)
     /* 184C 0088F1CC B044150C */  jal        strcasecmp
-    /* 1850 0088F1D0 C01A8427 */   addiu     $a0, $gp, %gp_rel(D_0066CCB0)
+    /* 1850 0088F1D0 C01A8427 */   addiu     $a0, $gp, %gp_rel(ms_cutsceneName__12CCutsceneMgr)
     /* 1854 0088F1D4 0A004010 */  beqz       $v0, .L0088F200
     /* 1858 0088F1D8 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 185C 0088F1DC 01000524 */  addiu      $a1, $zero, 0x1
@@ -330,8 +330,8 @@ glabel func_0088EEF0
     /* 1A0C 0088F38C 2A080200 */  slt        $at, $zero, $v0
     /* 1A10 0088F390 13002010 */  beqz       $at, .L0088F3E0
     /* 1A14 0088F394 2D880000 */   daddu     $s1, $zero, $zero
-    /* 1A18 0088F398 8900103C */  lui        $s0, %hi(D_00894A00)
-    /* 1A1C 0088F39C 004A1026 */  addiu      $s0, $s0, %lo(D_00894A00)
+    /* 1A18 0088F398 8900103C */  lui        $s0, %hi(ms_iModelIndex__12CCutsceneMgr)
+    /* 1A1C 0088F39C 004A1026 */  addiu      $s0, $s0, %lo(ms_iModelIndex__12CCutsceneMgr)
   .L0088F3A0:
     /* 1A20 0088F3A0 0000058E */  lw         $a1, 0x0($s0)
     /* 1A24 0088F3A4 6F00043C */  lui        $a0, %hi(D_006F5610)

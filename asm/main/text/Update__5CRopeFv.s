@@ -145,7 +145,7 @@ glabel Update__5CRopeFv
     /* 2ACAC0 003AC940 58C58397 */  lhu        $v1, %gp_rel(MI_OBJECTFORMAGNOCRANE3)($gp)
     /* 2ACAC4 003AC944 04006410 */  beq        $v1, $a0, .L003AC958
     /* 2ACAC8 003AC948 00000000 */   nop
-    /* 2ACACC 003AC94C 60C58397 */  lhu        $v1, %gp_rel(D_00667750)($gp)
+    /* 2ACACC 003AC94C 60C58397 */  lhu        $v1, %gp_rel(MI_OBJECTFORMAGNOCRANE5)($gp)
     /* 2ACAD0 003AC950 0F006414 */  bne        $v1, $a0, .L003AC990
     /* 2ACAD4 003AC954 00000000 */   nop
   .L003AC958:
@@ -1795,10 +1795,10 @@ glabel Update__5CRopeFv
     /* 2AE320 003AE1A0 58C58397 */  lhu        $v1, %gp_rel(MI_OBJECTFORMAGNOCRANE3)($gp)
     /* 2AE324 003AE1A4 3C006410 */  beq        $v1, $a0, .L003AE298
     /* 2AE328 003AE1A8 00000000 */   nop
-    /* 2AE32C 003AE1AC 5CC58397 */  lhu        $v1, %gp_rel(D_0066774C)($gp)
+    /* 2AE32C 003AE1AC 5CC58397 */  lhu        $v1, %gp_rel(MI_OBJECTFORMAGNOCRANE4)($gp)
     /* 2AE330 003AE1B0 39006410 */  beq        $v1, $a0, .L003AE298
     /* 2AE334 003AE1B4 00000000 */   nop
-    /* 2AE338 003AE1B8 60C58397 */  lhu        $v1, %gp_rel(D_00667750)($gp)
+    /* 2AE338 003AE1B8 60C58397 */  lhu        $v1, %gp_rel(MI_OBJECTFORMAGNOCRANE5)($gp)
     /* 2AE33C 003AE1BC 36006410 */  beq        $v1, $a0, .L003AE298
     /* 2AE340 003AE1C0 00000000 */   nop
     /* 2AE344 003AE1C4 00000000 */  nop
@@ -1806,23 +1806,23 @@ glabel Update__5CRopeFv
     /* 2AE348 003AE1C8 0500C013 */  beqz       $fp, .L003AE1E0
     /* 2AE34C 003AE1CC 00000000 */   nop
     /* 2AE350 003AE1D0 22002486 */  lh         $a0, 0x22($s1)
-    /* 2AE354 003AE1D4 64C58397 */  lhu        $v1, %gp_rel(D_00667754)($gp)
+    /* 2AE354 003AE1D4 64C58397 */  lhu        $v1, %gp_rel(MI_OBJECTFORBUILDINGSITECRANE1)($gp)
     /* 2AE358 003AE1D8 2F006410 */  beq        $v1, $a0, .L003AE298
     /* 2AE35C 003AE1DC 00000000 */   nop
   .L003AE1E0:
     /* 2AE360 003AE1E0 0F00E012 */  beqz       $s7, .L003AE220
     /* 2AE364 003AE1E4 00000000 */   nop
     /* 2AE368 003AE1E8 22002486 */  lh         $a0, 0x22($s1)
-    /* 2AE36C 003AE1EC 8CC58397 */  lhu        $v1, %gp_rel(D_0066777C)($gp)
+    /* 2AE36C 003AE1EC 8CC58397 */  lhu        $v1, %gp_rel(MI_QUARY_ROCK1)($gp)
     /* 2AE370 003AE1F0 29006410 */  beq        $v1, $a0, .L003AE298
     /* 2AE374 003AE1F4 00000000 */   nop
-    /* 2AE378 003AE1F8 90C58397 */  lhu        $v1, %gp_rel(D_00667780)($gp)
+    /* 2AE378 003AE1F8 90C58397 */  lhu        $v1, %gp_rel(MI_QUARY_ROCK2)($gp)
     /* 2AE37C 003AE1FC 26006410 */  beq        $v1, $a0, .L003AE298
     /* 2AE380 003AE200 00000000 */   nop
-    /* 2AE384 003AE204 94C58397 */  lhu        $v1, %gp_rel(D_00667784)($gp)
+    /* 2AE384 003AE204 94C58397 */  lhu        $v1, %gp_rel(MI_QUARY_ROCK3)($gp)
     /* 2AE388 003AE208 23006410 */  beq        $v1, $a0, .L003AE298
     /* 2AE38C 003AE20C 00000000 */   nop
-    /* 2AE390 003AE210 9CC58397 */  lhu        $v1, %gp_rel(D_0066778C)($gp)
+    /* 2AE390 003AE210 9CC58397 */  lhu        $v1, %gp_rel(MI_DEAD_TIED_COP)($gp)
     /* 2AE394 003AE214 20006410 */  beq        $v1, $a0, .L003AE298
     /* 2AE398 003AE218 00000000 */   nop
     /* 2AE39C 003AE21C 00000000 */  nop
@@ -1830,7 +1830,7 @@ glabel Update__5CRopeFv
     /* 2AE3A0 003AE220 05004012 */  beqz       $s2, .L003AE238
     /* 2AE3A4 003AE224 00000000 */   nop
     /* 2AE3A8 003AE228 22002486 */  lh         $a0, 0x22($s1)
-    /* 2AE3AC 003AE22C ACC58397 */  lhu        $v1, %gp_rel(D_0066779C)($gp)
+    /* 2AE3AC 003AE22C ACC58397 */  lhu        $v1, %gp_rel(MI_WONG_DISH)($gp)
     /* 2AE3B0 003AE230 19006410 */  beq        $v1, $a0, .L003AE298
     /* 2AE3B4 003AE234 00000000 */   nop
   .L003AE238:
@@ -1892,7 +1892,7 @@ glabel Update__5CRopeFv
     /* 2AE488 003AE308 58C58397 */  lhu        $v1, %gp_rel(MI_OBJECTFORMAGNOCRANE3)($gp)
     /* 2AE48C 003AE30C 04006410 */  beq        $v1, $a0, .L003AE320
     /* 2AE490 003AE310 00000000 */   nop
-    /* 2AE494 003AE314 60C58397 */  lhu        $v1, %gp_rel(D_00667750)($gp)
+    /* 2AE494 003AE314 60C58397 */  lhu        $v1, %gp_rel(MI_OBJECTFORMAGNOCRANE5)($gp)
     /* 2AE498 003AE318 5D006414 */  bne        $v1, $a0, .L003AE490
     /* 2AE49C 003AE31C 00000000 */   nop
   .L003AE320:

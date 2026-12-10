@@ -113,7 +113,7 @@ glabel func_0088DDA0
     /* 590 0088DF10 71000010 */  b          .L0088E0D8
     /* 594 0088DF14 00000000 */   nop
   jlabel .L0088DF18
-    /* 598 0088DF18 7056220C */  jal        func_008959C0
+    /* 598 0088DF18 7056220C */  jal        LoadPedPool__6CPoolsFv
     /* 59C 0088DF1C 00000000 */   nop
     /* 5A0 0088DF20 05004010 */  beqz       $v0, .L0088DF38
     /* 5A4 0088DF24 00000000 */   nop
@@ -132,12 +132,12 @@ glabel func_0088DDA0
     /* 5D0 0088DF50 61000010 */  b          .L0088E0D8
     /* 5D4 0088DF54 00000000 */   nop
   jlabel .L0088DF58
-    /* 5D8 0088DF58 1458220C */  jal        func_00896050
+    /* 5D8 0088DF58 1458220C */  jal        Load__8CGaragesFv
     /* 5DC 0088DF5C 00000000 */   nop
     /* 5E0 0088DF60 5D000010 */  b          .L0088E0D8
     /* 5E4 0088DF64 00000000 */   nop
   jlabel .L0088DF68
-    /* 5E8 0088DF68 8C5B220C */  jal        func_00896E30
+    /* 5E8 0088DF68 8C5B220C */  jal        Load__10CGameLogicFv
     /* 5EC 0088DF6C 00000000 */   nop
     /* 5F0 0088DF70 59000010 */  b          .L0088E0D8
     /* 5F4 0088DF74 00000000 */   nop
@@ -164,7 +164,7 @@ glabel func_0088DDA0
     /* 638 0088DFB8 47000010 */  b          .L0088E0D8
     /* 63C 0088DFBC 00000000 */   nop
   jlabel .L0088DFC0
-    /* 640 0088DFC0 FC56220C */  jal        func_00895BF0
+    /* 640 0088DFC0 FC56220C */  jal        Load__9CTheZonesFv
     /* 644 0088DFC4 00000000 */   nop
     /* 648 0088DFC8 43000010 */  b          .L0088E0D8
     /* 64C 0088DFCC 00000000 */   nop
@@ -174,7 +174,7 @@ glabel func_0088DDA0
     /* 658 0088DFD8 3F000010 */  b          .L0088E0D8
     /* 65C 0088DFDC 00000000 */   nop
   jlabel .L0088DFE0
-    /* 660 0088DFE0 045E220C */  jal        func_00897810
+    /* 660 0088DFE0 045E220C */  jal        Load__17CTheCarGeneratorsFv
     /* 664 0088DFE4 00000000 */   nop
     /* 668 0088DFE8 3B000010 */  b          .L0088E0D8
     /* 66C 0088DFEC 00000000 */   nop

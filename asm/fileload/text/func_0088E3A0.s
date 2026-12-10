@@ -259,27 +259,27 @@ glabel func_0088E3A0
     /* DC8 0088E748 08006000 */  jr         $v1
     /* DCC 0088E74C 00000000 */   nop
   jlabel .L0088E750
-    /* DD0 0088E750 3C3A220C */  jal        func_0088E8F0
+    /* DD0 0088E750 3C3A220C */  jal        LoadObject__11CFileLoaderFPCc
     /* DD4 0088E754 2D204000 */   daddu     $a0, $v0, $zero
     /* DD8 0088E758 49000010 */  b          .L0088E880
     /* DDC 0088E75C 2D884000 */   daddu     $s1, $v0, $zero
   jlabel .L0088E760
-    /* DE0 0088E760 4C3B220C */  jal        func_0088ED30
+    /* DE0 0088E760 4C3B220C */  jal        LoadTimeObject__11CFileLoaderFPCc
     /* DE4 0088E764 2D204000 */   daddu     $a0, $v0, $zero
     /* DE8 0088E768 45000010 */  b          .L0088E880
     /* DEC 0088E76C 2D884000 */   daddu     $s1, $v0, $zero
   jlabel .L0088E770
-    /* DF0 0088E770 783C220C */  jal        func_0088F1E0
+    /* DF0 0088E770 783C220C */  jal        LoadWeaponObject__11CFileLoaderFPCc
     /* DF4 0088E774 2D204000 */   daddu     $a0, $v0, $zero
     /* DF8 0088E778 41000010 */  b          .L0088E880
     /* DFC 0088E77C 2D884000 */   daddu     $s1, $v0, $zero
   jlabel .L0088E780
-    /* E00 0088E780 A03C220C */  jal        func_0088F280
+    /* E00 0088E780 A03C220C */  jal        LoadClumpObject__11CFileLoaderFPCc
     /* E04 0088E784 2D204000 */   daddu     $a0, $v0, $zero
     /* E08 0088E788 3D000010 */  b          .L0088E880
     /* E0C 0088E78C 2D884000 */   daddu     $s1, $v0, $zero
   jlabel .L0088E790
-    /* E10 0088E790 C43C220C */  jal        func_0088F310
+    /* E10 0088E790 C43C220C */  jal        LoadAnimatedClumpObject__11CFileLoaderFPCc
     /* E14 0088E794 2D204000 */   daddu     $a0, $v0, $zero
     /* E18 0088E798 39000010 */  b          .L0088E880
     /* E1C 0088E79C 2D884000 */   daddu     $s1, $v0, $zero
@@ -289,7 +289,7 @@ glabel func_0088E3A0
     /* E28 0088E7A8 35000010 */  b          .L0088E880
     /* E2C 0088E7AC 2D884000 */   daddu     $s1, $v0, $zero
   jlabel .L0088E7B0
-    /* E30 0088E7B0 D03E220C */  jal        func_0088FB40
+    /* E30 0088E7B0 D03E220C */  jal        LoadPedObject__11CFileLoaderFPCc
     /* E34 0088E7B4 2D204000 */   daddu     $a0, $v0, $zero
     /* E38 0088E7B8 31000010 */  b          .L0088E880
     /* E3C 0088E7BC 2D884000 */   daddu     $s1, $v0, $zero
@@ -308,7 +308,7 @@ glabel func_0088E3A0
     /* E68 0088E7E8 00000000 */   nop
     /* E6C 0088E7EC 2D204000 */  daddu      $a0, $v0, $zero
     /* E70 0088E7F0 2D284002 */  daddu      $a1, $s2, $zero
-    /* E74 0088E7F4 503F220C */  jal        func_0088FD40
+    /* E74 0088E7F4 503F220C */  jal        LoadPedPathNode__11CFileLoaderFPCcii
     /* E78 0088E7F8 2D306002 */   daddu     $a2, $s3, $zero
     /* E7C 0088E7FC 14000010 */  b          .L0088E850
     /* E80 0088E800 00000000 */   nop
@@ -320,7 +320,7 @@ glabel func_0088E3A0
     /* E94 0088E814 2D204000 */  daddu      $a0, $v0, $zero
     /* E98 0088E818 2D284002 */  daddu      $a1, $s2, $zero
     /* E9C 0088E81C 2D306002 */  daddu      $a2, $s3, $zero
-    /* EA0 0088E820 D83F220C */  jal        func_0088FF60
+    /* EA0 0088E820 D83F220C */  jal        LoadCarPathNode__11CFileLoaderFPCciib
     /* EA4 0088E824 2D380000 */   daddu     $a3, $zero, $zero
     /* EA8 0088E828 09000010 */  b          .L0088E850
     /* EAC 0088E82C 00000000 */   nop
@@ -330,7 +330,7 @@ glabel func_0088E3A0
     /* EB8 0088E838 00000000 */   nop
     /* EBC 0088E83C 2D204000 */  daddu      $a0, $v0, $zero
     /* EC0 0088E840 2D284002 */  daddu      $a1, $s2, $zero
-    /* EC4 0088E844 D83F220C */  jal        func_0088FF60
+    /* EC4 0088E844 D83F220C */  jal        LoadCarPathNode__11CFileLoaderFPCciib
     /* EC8 0088E848 2D306002 */   daddu     $a2, $s3, $zero
     /* ECC 0088E84C 00000000 */  nop
   .L0088E850:

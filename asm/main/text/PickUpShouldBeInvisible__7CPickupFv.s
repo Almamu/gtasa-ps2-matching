@@ -51,7 +51,7 @@ glabel PickUpShouldBeInvisible__7CPickupFv
     /* 1DC6DC 002DC55C 01000224 */   addiu     $v0, $zero, 0x1
   .L002DC560:
     /* 1DC6E0 002DC560 18000396 */  lhu        $v1, 0x18($s0)
-    /* 1DC6E4 002DC564 7CC48297 */  lhu        $v0, %gp_rel(D_0066766C)($gp)
+    /* 1DC6E4 002DC564 7CC48297 */  lhu        $v0, %gp_rel(MI_PICKUP_2P_KILLFRENZY)($gp)
     /* 1DC6E8 002DC568 73006214 */  bne        $v1, $v0, .L002DC738
     /* 1DC6EC 002DC56C 00000000 */   nop
     /* 1DC6F0 002DC570 3C37120C */  jal        GermanGame__13CLocalisationFv

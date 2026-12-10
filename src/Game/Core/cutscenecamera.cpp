@@ -42,9 +42,11 @@ void FindSplinePathPositionVector(CVector *pResult, float *pPath, float Timer, U
     float PsuedoTime;
     UInt32 PointsInPath = pPath[0];
     CVector VectorDiff;
+    UInt32 LastMarker = (PointsInPath - 1) * NO_OF_ELEMENTS_IN_VECTOR_PATH;
 
     float TimeBetClosestPoints = (pPath[ArrayMarker] - pPath[ArrayMarker - NO_OF_ELEMENTS_IN_VECTOR_PATH]) * 1000.0f;
-    float TotalFinishTime = pPath[PointsInPath * NO_OF_ELEMENTS_IN_VECTOR_PATH - 9] * 1000.0f;
+    // the PS2 indexes it as it does ArrayMarker's last value (0x8928F0)
+    float TotalFinishTime = pPath[LastMarker + 1] * 1000.0f;
 
     if (Timer < TotalFinishTime)
     {
@@ -52,14 +54,14 @@ void FindSplinePathPositionVector(CVector *pResult, float *pPath, float Timer, U
         if ((ArrayMarker - 1) / NO_OF_ELEMENTS_IN_VECTOR_PATH > PointsInPath)
         {
             NotAtEnd = false;
-            ArrayMarker = (PointsInPath - 1) * NO_OF_ELEMENTS_IN_VECTOR_PATH + 1;
+            ArrayMarker = LastMarker + 1;
         }
 
         if (TimeBetClosestPoints <= MAX_CUTJUMP_TIME && NotAtEnd == true)
         {
             ArrayMarker += NO_OF_ELEMENTS_IN_VECTOR_PATH;
             if ((ArrayMarker - 1) / NO_OF_ELEMENTS_IN_VECTOR_PATH > PointsInPath)
-                ArrayMarker = (PointsInPath - 1) * NO_OF_ELEMENTS_IN_VECTOR_PATH + 1;
+                ArrayMarker = LastMarker + 1;
         }
     }
 
@@ -97,13 +99,13 @@ void FindSplinePathPositionVector(CVector *pResult, float *pPath, float Timer, U
 
     float t = TimerFraction;
 
-    if (UseConstantVelocity == false)
+    if (!UseConstantVelocity)
     {
         float t2 = t * t;
-        float t3 = t * t2;
+        float t3 = t2 * t;
         float OMT = 1.0f - t;
         float OMT2 = OMT * OMT;
-        float OMT3 = OMT * OMT2;
+        float OMT3 = OMT2 * OMT;
 
         pResult->x = OMT3 * VPrev.x + 3.0f * t * OMT2 * VP2.x + 3.0f * t2 * VP3.x * OMT + t3 * VCurr.x;
         pResult->y = OMT3 * VPrev.y + 3.0f * t * OMT2 * VP2.y + 3.0f * t2 * VP3.y * OMT + t3 * VCurr.y;
@@ -135,23 +137,24 @@ void FindSplinePathPositionFloat(float *pResult, float *pPath, float Timer, UInt
         if ((ArrayMarker - 1) / NO_OF_ELEMENTS_IN_FLOAT_PATH > PointsInPath)
         {
             NotAtEnd = false;
-            ArrayMarker = PointsInPath * NO_OF_ELEMENTS_IN_FLOAT_PATH - 3;
+            ArrayMarker = (PointsInPath - 1) * NO_OF_ELEMENTS_IN_FLOAT_PATH + 1;  // as the PS2 works it out (0x892C64)
         }
 
         if (TimeBetClosestPoints <= MAX_CUTJUMP_TIME && NotAtEnd == true)
         {
             ArrayMarker += NO_OF_ELEMENTS_IN_FLOAT_PATH;
             if ((ArrayMarker - 1) / NO_OF_ELEMENTS_IN_FLOAT_PATH > PointsInPath)
-                ArrayMarker = PointsInPath * NO_OF_ELEMENTS_IN_FLOAT_PATH - 3;
+                ArrayMarker = (PointsInPath - 1) * NO_OF_ELEMENTS_IN_FLOAT_PATH + 1;
         }
     }
 
     TimeBetClosestPoints = (pPath[ArrayMarker] - pPath[ArrayMarker - NO_OF_ELEMENTS_IN_FLOAT_PATH]) * 1000.0f;
     PsuedoTime = pPath[ArrayMarker - NO_OF_ELEMENTS_IN_FLOAT_PATH] * 1000.0f;
     TimerFraction = (Timer - PsuedoTime) / TimeBetClosestPoints;
+    // two tests on the PS2 (0x892D14)
     if (TimerFraction > 1.0f)
         TimerFraction = 1.0f;
-    else if (TimerFraction < 0.0f)
+    if (TimerFraction < 0.0f)
         TimerFraction = 0.0f;
 
     int NoOfPoints;
@@ -161,7 +164,7 @@ void FindSplinePathPositionFloat(float *pResult, float *pPath, float Timer, UInt
 
     float OneMinusT = 1.0f - TimerFraction;
     float OneMinusTSquared = OneMinusT * OneMinusT;
-    float OneMinusTCubed = OneMinusT * OneMinusTSquared;
+    float OneMinusTCubed = OneMinusTSquared * OneMinusT;
     float SingleP2 = pPath[ArrayMarker - 1];
     float SingleP3 = pPath[ArrayMarker + 2];
 

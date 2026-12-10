@@ -185,7 +185,7 @@ glabel ReportCollision__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcR7CVecto
     /* 482760 005825E0 3B000010 */  b          .L005826D0
     /* 482764 005825E4 BF001364 */   daddiu    $s3, $zero, 0xBF
   .L005825E8:
-    /* 482768 005825E8 F8C58297 */  lhu        $v0, %gp_rel(D_006677E8)($gp)
+    /* 482768 005825E8 F8C58297 */  lhu        $v0, %gp_rel(miBballCol)($gp)
     /* 48276C 005825EC 08004314 */  bne        $v0, $v1, .L00582610
     /* 482770 005825F0 00000000 */   nop
     /* 482774 005825F4 04000016 */  bnez       $s0, .L00582608
@@ -197,7 +197,7 @@ glabel ReportCollision__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcR7CVecto
     /* 482788 00582608 31000010 */  b          .L005826D0
     /* 48278C 0058260C C1001364 */   daddiu    $s3, $zero, 0xC1
   .L00582610:
-    /* 482790 00582610 00C68297 */  lhu        $v0, %gp_rel(D_006677F0)($gp)
+    /* 482790 00582610 00C68297 */  lhu        $v0, %gp_rel(miPunchbagnu)($gp)
     /* 482794 00582614 08004314 */  bne        $v0, $v1, .L00582638
     /* 482798 00582618 00000000 */   nop
     /* 48279C 0058261C 04000016 */  bnez       $s0, .L00582630
@@ -221,7 +221,7 @@ glabel ReportCollision__23CAECollisionAudioEntityFP7CEntityP7CEntityUcUcR7CVecto
     /* 4827D8 00582658 1D000010 */  b          .L005826D0
     /* 4827DC 0058265C AF001364 */   daddiu    $s3, $zero, 0xAF
   .L00582660:
-    /* 4827E0 00582660 04C68297 */  lhu        $v0, %gp_rel(D_006677F4)($gp)
+    /* 4827E0 00582660 04C68297 */  lhu        $v0, %gp_rel(miImyBbox)($gp)
     /* 4827E4 00582664 08004314 */  bne        $v0, $v1, .L00582688
     /* 4827E8 00582668 00000000 */   nop
     /* 4827EC 0058266C 04000016 */  bnez       $s0, .L00582680

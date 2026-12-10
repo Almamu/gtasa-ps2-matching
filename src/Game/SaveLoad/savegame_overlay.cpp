@@ -437,7 +437,8 @@ void CPedSaveStructure::Extract(CPed *pPed)
                 CStreaming::RequestModel(modelId, STRFLAG_FORCE_LOAD);
                 CStreaming::LoadAllRequestedModels(false);
             }
-            modelId = CWeaponInfo::GetWeaponInfo(pWeapon->m_eWeaponType, WEAPONSKILL_STD)->GetModelId2();
+            // the PS2 reads the slot's type through the array here (0x8946F0)
+            modelId = CWeaponInfo::GetWeaponInfo(m_WeaponSlots[i].m_eWeaponType, WEAPONSKILL_STD)->GetModelId2();
             if (modelId != -1)
             {
                 CStreaming::RequestModel(modelId, STRFLAG_FORCE_LOAD);
@@ -1013,11 +1014,13 @@ bool CPools::LoadPedPool()
         CGenericGameStorage::LoadDataFromWorkBuffer(&ModelIndex, sizeof(ModelIndex));
         CGenericGameStorage::LoadDataFromWorkBuffer(&PedType, sizeof(PedType));
 
-        if (PedType == PEDTYPE_PLAYER1)
+        switch (PedType)  // a switch on the PS2: its test jumps past the case (0x895A20)
         {
+        case PEDTYPE_PLAYER1:
             pNewPed = new (IndexNo) CPlayerPed(0);
             pNewPed->SetShootingAccuracy(100);  // a percentage: the player's is full
             CWorld::Players[0].pPed = (CPlayerPed *)pNewPed;
+            break;
         }
 
         pNewPed->Load();
@@ -1800,7 +1803,7 @@ bool CTheCarGenerators::Load()
     for (loop = 0; loop < NumOfCarGenerators; loop++)
     {
         CGenericGameStorage::LoadDataFromWorkBuffer(&slot_to_write_to, sizeof(slot_to_write_to));
-        if (slot_to_write_to < NUM_CAR_GENERATORS)
+        if (slot_to_write_to >= 0 && slot_to_write_to < NUM_CAR_GENERATORS)  // both bounds on the PS2 (0x897870)
             CGenericGameStorage::LoadDataFromWorkBuffer(&CarGeneratorArray[slot_to_write_to], sizeof(CCarGenerator));
     }
     CGenericGameStorage::LoadDataFromWorkBuffer(&m_SpecialPlateHandler.m_nSpecialPlates,

@@ -78,6 +78,7 @@ main:
   - __ct__14FxMemoryPool_cFv
 - src: src/Game/Effects/fxUtils.cpp
   matched:
+  - ReadLine__FiPci
   - SetUp__11FxPrtMult_cFfffffff
   - __ct__11FxPrtMult_cFfffffff
   - __ct__11FxPrtMult_cFv
@@ -2300,6 +2301,10 @@ main:
   - SetLinksBridgeLights__9CPathFindFffffb
   - SetPathsNeededAtPosition__9CPathFindFRC7CVector
   - StartNewInterior__9CPathFindFUi
+  - StoreDetachedNodeInfoCar__9CPathFindFiSciffffScScbbUcbbUcbUc
+  - StoreDetachedNodeInfoPed__9CPathFindFiSciffffbbbUcbUcb
+  - StoreNodeInfoCar__9CPathFindFssScScsssfScScbbUcbbUcUc
+  - StoreNodeInfoPed__9CPathFindFssScScsssfbUcbUc
   - SwitchOffNodeAndNeighbours__9CPathFindFP9CPathNodePP9CPathNodePP9CPathNodebb
   - SwitchPedRoadsOffInArea__9CPathFindFffffffbb
   - SwitchRoadsOffInAreaForOneRegion__9CPathFindFffffffbbib
@@ -3798,7 +3803,10 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - AddAtomicModel__10CModelInfoFi
+  - AddClumpModel__10CModelInfoFi
+  - AddDamageAtomicModel__10CModelInfoFi
   - AddPedModel__10CModelInfoFi
+  - AddTimeModel__10CModelInfoFi
   - AddVehicleModel__10CModelInfoFi
   - AddWeaponModel__10CModelInfoFi
   - Get2dEffectStore__10CModelInfoFv
@@ -8128,6 +8136,7 @@ main:
   - __dl__4CPedFPv
   - __dt__4CPedFv
   - __nw__4CPedFUi
+  - __nw__4CPedFUii
   constants:
     '@14587': 0x006638D0
     '@14884': 0x00663440
@@ -11951,6 +11960,8 @@ main:
   - GetNoOfUsedSpaces__20CPool_LT_5CTask_CM_A128_c_GT_Fv
   - GetNoOfUsedSpaces__20CPool_LT_6CEvent_CM_A68_c_GT_Fv
   - GetObjectPool__6CPoolsFv
+  - GetObjectRef__6CPoolsFP7CObject
+  - GetPedRef__6CPoolsFP4CPed
   - GetSize__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
   - GetSlot__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
   - SetIsFree__20CPool_LT_5CTask_CM_A128_c_GT_Fib
@@ -12059,6 +12070,7 @@ init:
 - src: src/Game/Audio/AudioEngineInit_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - Initialise__20CAEScriptAudioEntityFv
   - Initialise__23CAEAmbienceTrackManagerFi
   - Initialise__23CAECutsceneTrackManagerFi
   - StaticInitialise__17CAEPedAudioEntityFv
@@ -12067,55 +12079,117 @@ init:
   - StaticInitialise__21CAEVehicleAudioEntityFv
   - StaticInitialise__21CAEWeatherAudioEntityFv
   - StaticInitialise__23CAEExplosionAudioEntityFv
+  - StaticInitialise__23CAEPedSpeechAudioEntityFv
 - src: src/Game/Core/Init_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - CameraCreate__Fiii
+  - FindWeaponFireType__11CWeaponInfoFPCc
   - GetHitLevel__16CTaskSimpleFightFPCc
   - GetHitSound__16CTaskSimpleFightFi
+  - Init3__5CGameFPCc
+  - InitModelIndices__Fv
   - Initialise__11CWeaponInfoFv
   - Initialise__12CAnimManagerFv
+  - Initialise__14CTempColModelsFv
   - Initialise__16cHandlingDataMgrFv
+  - Initialise__5CFontFv
   - LoadCarGroups__11CPopulationFv
   - LoadEventIndices__19CDecisionMakerTypesFPiPCc
   - LoadMeleeData__16CTaskSimpleFightFv
   - LoadPedGroups__11CPopulationFv
   - LoadPedStats__9CPedStatsFv
+  - ReadAnimAssociationDefinitions__12CAnimManagerFv
   constants:
-    '@14383': 0x008A21A0
-    '@14385': 0x008A21C0
-    '@14430': 0x008A21E8
-    '@15921': 0x008A2610
-    '@16029': 0x008A2620
-    '@16232': 0x008A2630
-    '@16234': 0x008A2640
-    '@16235': 0x008A2650
-    '@16236': 0x008A2660
-    '@16239': 0x008A2670
-    '@16240': 0x008A2690
-    '@16242': 0x008A26A0
-    '@16243': 0x008A26B0
-    '@16244': 0x008A4890
-    '@16296': 0x008A48C0
+    '@12970': 0x008A1EE0
+    '@12971': 0x008A1EF8
+    '@12972': 0x008A1F10
+    '@12973': 0x008A1F30
+    '@13074': 0x008A2020
+    '@13080': 0x008A2040
+    '@13085': 0x008A2058
+    '@13086': 0x008A2068
+    '@14407': 0x008A21A0
+    '@14409': 0x008A21C0
+    '@14454': 0x008A21E8
+    '@15271': 0x008A23F0
+    '@15273': 0x008A2408
+    '@15835': 0x008A25E0
+    '@15836': 0x008A25F0
+    '@15837': 0x008A2600
+    '@15946': 0x008A2610
+    '@16054': 0x008A2620
+    '@16257': 0x008A2630
+    '@16259': 0x008A2640
+    '@16260': 0x008A2650
+    '@16261': 0x008A2660
+    '@16264': 0x008A2670
+    '@16265': 0x008A2690
+    '@16267': 0x008A26A0
+    '@16268': 0x008A26B0
+    '@16269': 0x008A4890
+    '@16321': 0x008A48C0
   shared:
-    '@14384': 0x0066A260
-    '@14429': 0x0066A264
-    '@14431': 0x0066A268
-    '@14432': 0x0066A26C
-    '@14433': 0x0066A270
-    '@15211': 0x0066A2A0
-    '@15920': 0x0066A308
-    '@15922': 0x0066A310
-    '@15923': 0x0066A314
-    '@16028': 0x0066A318
-    '@16030': 0x0066A320
-    '@16031': 0x0066A324
-    '@16233': 0x0066A328
-    '@16237': 0x0066A330
-    '@16238': 0x0066A338
-    '@16241': 0x0066A340
+    '@13073': 0x0066A150
+    '@13075': 0x0066A158
+    '@13076': 0x0066A160
+    '@13077': 0x0066A168
+    '@13078': 0x0066A170
+    '@13079': 0x0066A178
+    '@13081': 0x0066A180
+    '@13082': 0x0066A188
+    '@13083': 0x0066A190
+    '@13084': 0x0066A198
+    '@13087': 0x0066A1A0
+    '@13088': 0x0066A1A8
+    '@13089': 0x0066A1B0
+    '@13090': 0x0066A1B4
+    '@13091': 0x0066A1B8
+    '@13092': 0x0066A1C0
+    '@13093': 0x0066A1C8
+    '@13094': 0x0066A1D0
+    '@13095': 0x0066A1D8
+    '@13096': 0x0066A1E0
+    '@13097': 0x0066A1E8
+    '@13098': 0x0066A1EC
+    '@13099': 0x0066A1F0
+    '@13100': 0x0066A1F4
+    '@13101': 0x0066A1F8
+    '@13102': 0x0066A1FC
+    '@13103': 0x0066A200
+    '@13104': 0x0066A204
+    '@13105': 0x0066A208
+    '@13106': 0x0066A20C
+    '@13107': 0x0066A210
+    '@13108': 0x0066A214
+    '@14408': 0x0066A260
+    '@14453': 0x0066A264
+    '@14455': 0x0066A268
+    '@14456': 0x0066A26C
+    '@14457': 0x0066A270
+    '@15235': 0x0066A2A0
+    '@15270': 0x0066A2A4
+    '@15272': 0x0066A2A8
+    '@15274': 0x0066A2AC
+    '@15275': 0x0066A2B0
+    '@15834': 0x0066A2F0
+    '@15838': 0x0066A2F8
+    '@15839': 0x0066A300
+    '@15945': 0x0066A308
+    '@15947': 0x0066A310
+    '@15948': 0x0066A314
+    '@16053': 0x0066A318
+    '@16055': 0x0066A320
+    '@16056': 0x0066A324
+    '@16258': 0x0066A328
+    '@16262': 0x0066A330
+    '@16263': 0x0066A338
+    '@16266': 0x0066A340
 - src: src/Game/Effects/fxLoad.cpp
   matched:
+  - LoadFxSystemBP__11FxManager_cFPci
   - LoadTextures__13FxEmitterBP_cFP10FxName32_ti
+  - Load__10FxPrimBP_cFiiP10FxName32_t
   shared:
     '@1469': 0x0066A3B8
     '@1470': 0x0066A3C0
@@ -12124,14 +12198,34 @@ init:
     '@1473': 0x0066A3D8
     '@1474': 0x0066A3E0
     '@1475': 0x0066A3E8
+    '@1936': 0x0066A358
+    '@2018': 0x0066A400
+    '@2019': 0x0066A408
+    '@2021': 0x0066A410
+    '@2022': 0x0066A418
+    '@2023': 0x0066A420
+    '@2024': 0x0066A428
+    '@2025': 0x0066A430
+    '@2026': 0x0066A438
+    '@2027': 0x0066A440
+  constants:
+    '@2020': 0x008A2700
 - src: src/Game/Interiors/InteriorInit_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - AddFurniture__16FurnitureGroup_cFiUssUcUcUc
+  - AddFurniture__19FurnitureSubGroup_cFUssUcUcUc
   - GetGroupId__18FurnitureManager_cFPc
   - GetSubGroupId__18FurnitureManager_cFPc
   - Init__17InteriorManager_cFv
+  - Init__18FurnitureManager_cFv
+  - LoadFurniture__18FurnitureManager_cFv
   constants:
+    '@2162': 0x008A3390
+    '@2167': 0x008A33A8
+    '@2168': 0x008A33C0
+    '@2170': 0x008A33E0
+    '@2171': 0x008A3400
     '@2191': 0x008A3418
     '@2192': 0x008A3428
     '@2193': 0x008A3438
@@ -12188,11 +12282,19 @@ init:
     '@2404': 0x008A3818
     '@2405': 0x008A3828
   shared:
+    '@2163': 0x0066A628
+    '@2164': 0x0066A62C
+    '@2165': 0x0066A630
+    '@2166': 0x0066A638
+    '@2169': 0x0066A640
     '@2190': 0x0066A648
     '@2195': 0x0066A650
 - src: src/Game/Pipes/CustomBuildingRenderer.cpp
   matched:
   - Initialise__23CCustomBuildingRendererFv
+- src: src/Game/Pipes/PC_PlantsMgr_overlay.cpp
+  matched:
+  - ReloadConfig__9CPlantMgrFv
 clothes:
 - src: src/Game/Clothes/ClothesBuilder.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -12208,100 +12310,312 @@ clothes:
 - src: src/Game/Clothes/OctTree.cpp
   matched:
   - Delete__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
+  - FillPalette__8COctTreeFPUc
   - GetJustIndex__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
   - InitPool__8COctTreeFPvi
   - Init__26CPool_LT_8COctTree_CM_8COctTree_GT_FiP8COctTreePUc
+  - InsertTree__12COctTreeBaseFUcUcUc
+  - ReduceTree__8COctTreeFv
+  - __dl__8COctTreeFPv
+  - __dt__8COctTreeFv
   constants:
     octTreePool: 0x00894880
+  shared:
+    octNumber: 0x0066CC8C
+    octReducible: 0x0066CC88
+jpeg:
+- src: src/Game/jpeg/jpeg.cpp
+  matched:
+  - BufferEmptyOutputBuffer__FP20jpeg_compress_struct
+  - BufferInitDestination__FP20jpeg_compress_struct
+  - BufferTermDestination__FP20jpeg_compress_struct
+  - JPegCompressScreenToBuffer__FP8RwCameraPPcPUi
+  constants:
+    jpegBuffer: 0x008A2B80
 fileload:
 - src: src/Game/Core/FileLoader_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - AddTexDictionaries__11CFileLoaderFP15RwTexDictionaryP15RwTexDictionary
+  - FindPedRaceFromName__11CPopulationFPc
   - FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
   - Load2dEffect__11CFileLoaderFPCc
+  - LoadAnimatedClumpObject__11CFileLoaderFPCc
   - LoadAtomicFile__11CFileLoaderFPCc
   - LoadAudioZone__11CFileLoaderFPCc
   - LoadCarGenerator__11CFileLoaderFPCci
+  - LoadCarPathNode__11CFileLoaderFPCciib
   - LoadClumpFile__11CFileLoaderFPCc
+  - LoadClumpObject__11CFileLoaderFPCc
+  - LoadCollisionFileFirstTime__11CFileLoaderFPUcUiUc
   - LoadCullZone__11CFileLoaderFPCc
+  - LoadEntryExit__11CFileLoaderFPCc
   - LoadGarage__11CFileLoaderFPCc
+  - LoadObject__11CFileLoaderFPCc
+  - LoadOcclusionVolume__11CFileLoaderFPCcPCc
   - LoadPathHeader__11CFileLoaderFPCcRi
+  - LoadPedObject__11CFileLoaderFPCc
+  - LoadPedPathNode__11CFileLoaderFPCcii
   - LoadPickup__11CFileLoaderFPCc
   - LoadTXDParent__11CFileLoaderFPCc
   - LoadTexDictionary__11CFileLoaderFPCc
   - LoadTimeCyclesModifier__11CFileLoaderFPCc
+  - LoadTimeObject__11CFileLoaderFPCc
   - LoadVehicleColours__17CVehicleModelInfoFv
   - LoadVehicleObject__11CFileLoaderFPCc
+  - LoadWeaponObject__11CFileLoaderFPCc
+  - LoadZone__11CFileLoaderFPCc
+  - MatchAllModelStrings__Fv
   - __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
   constants:
-    '@6528': 0x00896840
-    '@6610': 0x00896CB0
-    '@6744': 0x00896D40
-    '@6817': 0x00896D68
-    '@6818': 0x00897BA0
-    '@6867': 0x00896DA0
-    '@6868': 0x00896DD0
-    '@6914': 0x00896E20
-    '@6915': 0x00896E40
-    '@7766': 0x00896780
-    '@7780': 0x008967B0
-    '@7781': 0x008967C0
-    '@7782': 0x008967D0
-    '@7787': 0x008967E0
-    '@7788': 0x008967F0
-    '@7789': 0x00896800
-    '@7916': 0x008968B0
-    '@7918': 0x008968E0
-    '@7920': 0x00896910
-    '@7922': 0x00896940
-    '@7994': 0x00896968
-    '@7996': 0x00896978
-    '@7998': 0x00896988
-    '@8000': 0x00896998
-    '@8104': 0x008969A8
-    '@8105': 0x008969B8
-    '@8106': 0x008969D0
-    '@8107': 0x00896A00
-    '@8108': 0x00896A20
-    '@8109': 0x00896A50
-    '@8110': 0x00896A70
-    '@8111': 0x00896AB0
-    '@8112': 0x00896B30
-    '@8113': 0x00896B60
-    '@8114': 0x00896B80
-    '@8115': 0x00896BA0
-    '@8116': 0x00897B30
-    '@8419': 0x00896CE0
-    '@8921': 0x008979B0
-    '@8923': 0x008979C8
-    '@8924': 0x008979E0
-    '@8925': 0x00897A20
+    '@6412': 0x00896608
+    '@6413': 0x00896618
+    '@6414': 0x00896630
+    '@6415': 0x00896650
+    '@6416': 0x00896670
+    '@6508': 0x00896690
+    '@6509': 0x008966A8
+    '@6510': 0x008966C0
+    '@6511': 0x008966E0
+    '@6512': 0x00896700
+    '@6530': 0x00896720
+    '@6544': 0x00896738
+    '@6553': 0x00896750
+    '@6593': 0x00896760
+    '@6603': 0x00896840
+    '@6632': 0x00896850
+    '@6666': 0x00896880
+    '@6685': 0x00896CB0
+    '@6819': 0x00896D40
+    '@6892': 0x00896D68
+    '@6893': 0x00897BA0
+    '@6915': 0x00896D80
+    '@6942': 0x00896DA0
+    '@6943': 0x00896DD0
+    '@6969': 0x00896E00
+    '@6989': 0x00896E20
+    '@6990': 0x00896E40
+    '@7457': 0x00896EA8
+    '@7458': 0x00896EB8
+    '@7459': 0x00896EC8
+    '@7460': 0x00896ED8
+    '@7461': 0x00896EF0
+    '@7462': 0x00896F08
+    '@7463': 0x00896F18
+    '@7465': 0x00896F28
+    '@7466': 0x00896F38
+    '@7467': 0x00896F48
+    '@7469': 0x00896F58
+    '@7470': 0x00896F68
+    '@7471': 0x00896F78
+    '@7472': 0x00896F88
+    '@7473': 0x00896F98
+    '@7474': 0x00896FB0
+    '@7475': 0x00896FD0
+    '@7476': 0x00896FE8
+    '@7477': 0x00896FF8
+    '@7478': 0x00897008
+    '@7479': 0x00897018
+    '@7480': 0x00897030
+    '@7481': 0x00897048
+    '@7482': 0x00897058
+    '@7483': 0x00897068
+    '@7484': 0x00897078
+    '@7485': 0x00897090
+    '@7486': 0x008970A8
+    '@7487': 0x008970B8
+    '@7488': 0x008970C8
+    '@7489': 0x008970E0
+    '@7490': 0x008970F0
+    '@7491': 0x00897100
+    '@7492': 0x00897110
+    '@7493': 0x00897120
+    '@7494': 0x00897130
+    '@7498': 0x00897140
+    '@7499': 0x00897150
+    '@7500': 0x00897160
+    '@7501': 0x00897170
+    '@7502': 0x00897180
+    '@7503': 0x00897190
+    '@7508': 0x008971A0
+    '@7509': 0x008971B0
+    '@7510': 0x008971C0
+    '@7511': 0x008971D0
+    '@7512': 0x008971E0
+    '@7513': 0x008971F0
+    '@7514': 0x00897200
+    '@7515': 0x00897210
+    '@7516': 0x00897220
+    '@7517': 0x00897230
+    '@7519': 0x00897240
+    '@7520': 0x00897250
+    '@7521': 0x00897260
+    '@7523': 0x00897270
+    '@7524': 0x00897280
+    '@7525': 0x00897290
+    '@7526': 0x008972A0
+    '@7529': 0x008972B0
+    '@7530': 0x008972C0
+    '@7531': 0x008972D0
+    '@7532': 0x008972E0
+    '@7533': 0x00897300
+    '@7534': 0x00897310
+    '@7535': 0x00897320
+    '@7536': 0x00897330
+    '@7538': 0x00897340
+    '@7539': 0x00897350
+    '@7541': 0x00897360
+    '@7542': 0x00897370
+    '@7543': 0x00897380
+    '@7544': 0x00897390
+    '@7545': 0x008973A0
+    '@7546': 0x008973B0
+    '@7548': 0x008973C0
+    '@7550': 0x008973D0
+    '@7555': 0x008973E0
+    '@7556': 0x008973F0
+    '@7557': 0x00897400
+    '@7558': 0x00897410
+    '@7559': 0x00897420
+    '@7560': 0x00897430
+    '@7562': 0x00897440
+    '@7563': 0x00897450
+    '@7564': 0x00897460
+    '@7565': 0x00897470
+    '@7566': 0x00897480
+    '@7567': 0x00897490
+    '@7568': 0x008974A0
+    '@7569': 0x008974B0
+    '@7570': 0x008974C0
+    '@7571': 0x008974D0
+    '@7572': 0x008974E0
+    '@7573': 0x008974F0
+    '@7574': 0x00897500
+    '@7575': 0x00897510
+    '@7576': 0x00897520
+    '@7577': 0x00897530
+    '@7578': 0x00897550
+    '@7579': 0x00897570
+    '@7581': 0x00897590
+    '@7582': 0x008975A8
+    '@7583': 0x008975C0
+    '@7584': 0x008975D0
+    '@7585': 0x008975E0
+    '@7586': 0x008975F0
+    '@7587': 0x00897600
+    '@7588': 0x00897610
+    '@7589': 0x00897620
+    '@7590': 0x00897630
+    '@7591': 0x00897640
+    '@7592': 0x00897660
+    '@7593': 0x00897680
+    '@7594': 0x008976A0
+    '@7595': 0x008976B8
+    '@7596': 0x008976C8
+    '@7597': 0x008976E0
+    '@7598': 0x008976F0
+    '@7600': 0x00897708
+    '@7601': 0x00897718
+    '@7602': 0x00897728
+    '@7603': 0x00897738
+    '@7604': 0x00897748
+    '@7605': 0x00897760
+    '@7606': 0x00897780
+    '@7607': 0x008977A0
+    '@7608': 0x008977C0
+    '@7609': 0x008977D8
+    '@7611': 0x008977E8
+    '@7613': 0x008977F8
+    '@7614': 0x00897808
+    '@7615': 0x00897818
+    '@7616': 0x00897828
+    '@7852': 0x00896780
+    '@7866': 0x008967B0
+    '@7867': 0x008967C0
+    '@7868': 0x008967D0
+    '@7873': 0x008967E0
+    '@7874': 0x008967F0
+    '@7875': 0x00896800
+    '@7952': 0x00896810
+    '@8002': 0x008968B0
+    '@8004': 0x008968E0
+    '@8006': 0x00896910
+    '@8008': 0x00896940
+    '@8080': 0x00896968
+    '@8082': 0x00896978
+    '@8084': 0x00896988
+    '@8086': 0x00896998
+    '@8190': 0x008969A8
+    '@8191': 0x008969B8
+    '@8192': 0x008969D0
+    '@8193': 0x00896A00
+    '@8194': 0x00896A20
+    '@8195': 0x00896A50
+    '@8196': 0x00896A70
+    '@8197': 0x00896AB0
+    '@8198': 0x00896B30
+    '@8199': 0x00896B60
+    '@8200': 0x00896B80
+    '@8201': 0x00896BA0
+    '@8202': 0x00897B30
+    '@8445': 0x00896C70
+    '@8505': 0x00896CE0
+    '@9007': 0x008979B0
+    '@9009': 0x008979C8
+    '@9010': 0x008979E0
+    '@9011': 0x00897A20
     MoveTexturesCB__FP9RwTexturePv: 0x0088E0E0
   shared:
-    '@7764': 0x0066A900
-    '@7765': 0x0066A908
-    '@7767': 0x0066A910
-    '@7768': 0x0066A918
-    '@7769': 0x0066A920
-    '@7770': 0x0066A928
-    '@7771': 0x0066A930
-    '@7772': 0x0066A938
-    '@7773': 0x0066A940
-    '@7774': 0x0066A948
-    '@7775': 0x0066A950
-    '@7776': 0x0066A958
-    '@7777': 0x0066A960
-    '@7778': 0x0066A968
-    '@7779': 0x0066A970
-    '@7783': 0x0066A978
-    '@7784': 0x0066A980
-    '@7785': 0x0066A988
-    '@7786': 0x0066A990
-    '@7790': 0x0066A998
-    '@7791': 0x0066A9A0
-    '@7891': 0x0066A9A8
-    '@8922': 0x0066AB04
+    '@6594': 0x0066A8F8
+    '@7464': 0x0066A9C0
+    '@7468': 0x0066A9C8
+    '@7495': 0x0066A9D0
+    '@7496': 0x0066A9D8
+    '@7497': 0x0066A9E0
+    '@7504': 0x0066A9E8
+    '@7505': 0x0066A9F0
+    '@7506': 0x0066A9F8
+    '@7507': 0x0066AA00
+    '@7518': 0x0066AA08
+    '@7522': 0x0066AA10
+    '@7527': 0x0066AA18
+    '@7528': 0x0066AA20
+    '@7537': 0x0066AA28
+    '@7540': 0x0066AA30
+    '@7547': 0x0066AA38
+    '@7549': 0x0066AA40
+    '@7551': 0x0066AA48
+    '@7552': 0x0066AA50
+    '@7553': 0x0066AA58
+    '@7554': 0x0066AA60
+    '@7561': 0x0066AA68
+    '@7580': 0x0066AA70
+    '@7599': 0x0066AA78
+    '@7610': 0x0066AA80
+    '@7612': 0x0066AA88
+    '@7850': 0x0066A900
+    '@7851': 0x0066A908
+    '@7853': 0x0066A910
+    '@7854': 0x0066A918
+    '@7855': 0x0066A920
+    '@7856': 0x0066A928
+    '@7857': 0x0066A930
+    '@7858': 0x0066A938
+    '@7859': 0x0066A940
+    '@7860': 0x0066A948
+    '@7861': 0x0066A950
+    '@7862': 0x0066A958
+    '@7863': 0x0066A960
+    '@7864': 0x0066A968
+    '@7865': 0x0066A970
+    '@7869': 0x0066A978
+    '@7870': 0x0066A980
+    '@7871': 0x0066A988
+    '@7872': 0x0066A990
+    '@7876': 0x0066A998
+    '@7877': 0x0066A9A0
+    '@7977': 0x0066A9A8
+    '@9008': 0x0066AB04
 mc:
 - src: src/Game/SaveLoad/GenericGameStorage_overlap.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -12342,22 +12656,29 @@ mc:
 - src: src/Game/SaveLoad/savegame_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - Construct__22CGangWarsSaveStructureFv
   - Construct__24CPlayerInfoSaveStructureFP11CPlayerInfo
   - CopyGarageIntoSaveGarage__11CSaveGarageFP7CGarage
   - CopyGarageOutOfSaveGarage__11CSaveGarageFP7CGarage
   - DoScriptSetupAfterPoolsHaveLoaded__11CTheScriptsFv
+  - Extract__17CPedSaveStructureFP4CPed
+  - Extract__22CGangWarsSaveStructureFv
   - Extract__24CPlayerInfoSaveStructureFP11CPlayerInfo
   - GetJustIndex_NoFreeAssert__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
   - GetJustIndex_NoFreeAssert__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
   - IsValidPtr__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
+  - LoadPedPool__6CPoolsFv
+  - Load__10CGameLogicFv
   - Load__10CSetPiecesFv
   - Load__10CStreamingFv
   - Load__11CPlayerInfoFv
   - Load__11CTagManagerFv
   - Load__17CEntryExitManagerFv
+  - Load__17CTheCarGeneratorsFv
   - Load__6CGangsFv
   - Load__6CRadarFv
   - Load__6CStatsFv
+  - Load__8CGaragesFv
   - Load__8CPedTypeFv
   - Load__8CPickupsFv
   - Load__8CRestartFv
@@ -12365,6 +12686,9 @@ mc:
   - Load__9CIplStoreFv
   - Load__9CPathFindFv
   - Load__9CShoppingFv
+  - Load__9CTheZonesFv
+  - SavePedPool__6CPoolsFv
+  - Save__10CGameLogicFv
   - Save__10CSetPiecesFv
   - Save__10CStreamingFv
   - Save__11CPlayerInfoFv
@@ -12375,6 +12699,7 @@ mc:
   - Save__6CGangsFv
   - Save__6CRadarFv
   - Save__6CStatsFv
+  - Save__8CGaragesFv
   - Save__8CPedTypeFv
   - Save__8CPickupsFv
   - Save__8CRestartFv
@@ -12389,11 +12714,31 @@ cutscene:
   matched:
   - AttachObjectToBone__12CCutsceneMgrFP7CObjectP7CObjecti
   - CalculateBoundingSphereRadiusCB__FP8RpAtomicPv
+  - CreateCutsceneObject__12CCutsceneMgrFi
+  - FinishCutscene__12CCutsceneMgrFv
+  - GetCutsceneTimeInMilleseconds__12CCutsceneMgrFv
   - GetNextLine__FPCcPcUi
   - HasCutsceneFinished__12CCutsceneMgrFv
+  - HideRequestedObjects__12CCutsceneMgrFv
+  - LoadCutsceneData_loading__12CCutsceneMgrFv
+  - LoadCutsceneData_overlay__12CCutsceneMgrFPCc
+  - LoadCutsceneData_postload__12CCutsceneMgrFv
+  - SetCutsceneAnim__12CCutsceneMgrFPCcP7CObject
+  - SetupCutsceneToStart__12CCutsceneMgrFv
+  - StartCutscene__12CCutsceneMgrFv
   shared:
+    '@7019': 0x0066B208
+    '@7021': 0x0066B210
+    '@7022': 0x0066B218
     bCameraAvailable: 0x0066CCF4
+    bEverythingRemoved: 0x0066CCF0
+  constants:
+    '@7018': 0x00893B30
+    '@7020': 0x00893B40
 - src: src/Game/Renderer/RealTimeShadow.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - Im2DRenderQuad__Ffffffff
+- src: src/Game/Core/cutscenecamera.cpp
+  matched:
+  - FindSplinePathPositionFloat__FPfPffRUi

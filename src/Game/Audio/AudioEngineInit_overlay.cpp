@@ -400,6 +400,7 @@ void CAEScriptAudioEntity::Initialise()
         m_MissionSlotSettings[i].SoundID = -1;
         m_MissionSlotSettings[i].vAudioPosition = CVector(AE_NO_AUDIO_POSITION, AE_NO_AUDIO_POSITION, AE_NO_AUDIO_POSITION);
         m_MissionSlotSettings[i].pAttachedPhysical = NULL;
+        m_MissionSlotSettings[i].nPS2VirtualChannel = -1;  // the PS2's (0x8A1994)
         m_MissionSlotSettings[i].pSound = NULL;
     }
 }

@@ -35,7 +35,7 @@ glabel func_00894E50
     /* 7528 00894EA8 AC3A220C */  jal        LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
     /* 752C 00894EAC 8C010524 */   addiu     $a1, $zero, 0x18C
     /* 7530 00894EB0 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 7534 00894EB4 8451220C */  jal        func_00894610
+    /* 7534 00894EB4 8451220C */  jal        Extract__17CPedSaveStructureFP4CPed
     /* 7538 00894EB8 2D284002 */   daddu     $a1, $s2, $zero
     /* 753C 00894EBC 8900053C */  lui        $a1, %hi(func_00894C50)
     /* 7540 00894EC0 2D200002 */  daddu      $a0, $s0, $zero

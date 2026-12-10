@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines deeper than the default (CVector's copy in UpdateCutsceneObjectBoundingBox)
 #include "CutsceneMgr.h"
 #include "../Core/Camera.h"
 #include "AnimBlendAssocGroup.h"
@@ -98,7 +99,7 @@ Int32 CCutsceneMgr::m_PrevExtraColour = 0;
 bool CCutsceneMgr::m_PrevExtraColourOn = false;
 float CCutsceneMgr::m_fPrevPedDensity;
 float CCutsceneMgr::m_fPrevCarDensity;
-// CCutsceneMgr::ms_useCutsceneShadows (true at first) is CutsceneMgr.cpp's: its .data is far from this unit's
+// CCutsceneMgr::ms_useCutsceneShadows is CutsceneMgr.cpp's
 
 // PC's unit has its own copies of bEverythingRemoved and the player's weapons (CutsceneMgr.cpp has the ones its
 // functions use): DeleteCutsceneData_overlay restores the player's weapons from these, and nothing here sets them
@@ -267,7 +268,8 @@ static AudioTrackNameIdAssoc musicNameIdAssoc[] = {
     {NULL, 0},
 };
 
-Int16 FindCutsceneAudioTrackId(const char *pName)
+// inlined in LoadCutsceneData_preload on the PS2 (0x88DAC8), which has no copy of its own
+inline Int16 FindCutsceneAudioTrackId(const char *pName)
 {
     AudioTrackNameIdAssoc *pAssoc = musicNameIdAssoc;
 
@@ -377,7 +379,7 @@ void CCutsceneMgr::LoadCutsceneData_preload()
 
     sprintf(gString, "%s.CUT", ms_cutsceneName);
 
-    if (ms_pCutsceneDir->FindItem(gString, posn, size) == false)
+    if (!ms_pCutsceneDir->FindItem(gString, posn, size))
     {
         LoadCutsceneData_postload();
         return;
@@ -411,8 +413,8 @@ void CCutsceneMgr::LoadCutsceneData_preload()
         LS_EXTRACOL,
     };
 
-    uint32 loadState = LS_NOTHING;
     bool bFoundExtraCol = false;
+    uint32 loadState = LS_NOTHING;
 
     while ((p_cTempCurr = GetNextLine(p_cTempCurr, cTempLine, CUTSCENE_LINE_LENGTH)) != NULL)
     {
@@ -443,22 +445,20 @@ void CCutsceneMgr::LoadCutsceneData_preload()
                     loadState = LS_EXTRACOL;
                 break;
             case LS_EXTRACOL:
-                if (bFoundExtraCol == false)
+                if (!bFoundExtraCol)
                 {
                     int32 iExtraCol;
                     sscanf(cTempLine, "%d", &iExtraCol);
 
-                    if (iExtraCol)
+                    // not in Android's, but the original stores false here (PC 5b09c4; the PS2 tests it first, 0x88E1A4)
+                    if (!iExtraCol)
+                        bFoundExtraCol = false;
+                    else
                     {
                         iExtraCol--;
                         CTimeCycle::StartExtraColour(iExtraCol, false);
                         bFoundExtraCol = true;
                     }
-                    // not in Android's, but the original stores false here: this path jumps back to the
-                    // `mov byte ptr [esp+13h], 0` of bFoundExtraCol's initialisation before the loop (5b09c4), which
-                    // cl only cross-jumps to from a path that ends in the same store
-                    else
-                        bFoundExtraCol = false;
                 }
                 break;
             case LS_INFO:
@@ -544,7 +544,7 @@ void CCutsceneMgr::LoadCutsceneData_preload()
                 while (loop < strlen(cName))
                 {
                     if ((cName[loop] >= 'a') && (cName[loop] <= 'z'))
-                        cName[loop] -= 'a' - 'A';
+                        cName[loop] += 'A' - 'a';
 
                     loop++;
                 }
@@ -649,7 +649,7 @@ void CCutsceneMgr::LoadCutsceneData_preload()
 
     delete[] p_cTempData;
 
-    if (bFoundExtraCol == false)
+    if (!bFoundExtraCol)
         CTimeCycle::StopExtraColour(false);
 
     for (i = 0; i < ms_numAppendObjectNames; i++)
@@ -681,7 +681,8 @@ void CCutsceneMgr::LoadCutsceneData_preload()
             if (CModelInfo::GetModelInfo(ms_cLoadObjectName[i], &index))
             {
                 ms_iModelIndex[i] = index;
-                CStreaming::RequestModel(index, STRFLAG_MISSION_REQUIRED | STRFLAG_FORCE_LOAD | STRFLAG_PRIORITY_LOAD);
+                // the PS2 reads the index back (0x88E6F0)
+                CStreaming::RequestModel(ms_iModelIndex[i], STRFLAG_MISSION_REQUIRED | STRFLAG_FORCE_LOAD | STRFLAG_PRIORITY_LOAD);
             }
             else
             {
@@ -728,7 +729,8 @@ void CCutsceneMgr::HideRequestedObjects()
                 if (pFoundEnties[i]->GetIsVisible())
                 {
                     ms_pHiddenEntities[ms_iNumHiddenEntities] = pFoundEnties[i];
-                    REGREF(pFoundEnties[i], &ms_pHiddenEntities[ms_iNumHiddenEntities]);
+                    // the PS2 reads the stored pointer back (0x88E8F4)
+                    REGREF(ms_pHiddenEntities[ms_iNumHiddenEntities], &ms_pHiddenEntities[ms_iNumHiddenEntities]);
                     ms_pHiddenEntities[ms_iNumHiddenEntities]->SetIsVisible(false);
                     ms_iNumHiddenEntities++;
                 }
@@ -779,7 +781,7 @@ void CCutsceneMgr::LoadCutsceneData_postload()
 
     RwStreamClose(pStream, NULL);
 
-    fid = CFileMgr::OpenFile("ANIM\\CUTS.IMG", "rb");
+    fid = CFileMgr::OpenFile("ANIM\\CUTS.IMG", "r");  // PS2: "r" (0x66B210)
 
     sprintf(gString, "%s.DAT", ms_cutsceneName);
 
@@ -885,9 +887,7 @@ void CCutsceneMgr::LoadCutsceneData_overlay(const char *pName)
     if (!bEverythingRemoved)
         CStreaming::RemoveCurrentZonesModels();
 
-    ms_pCutsceneDir->Empty();
-    ms_pCutsceneDir->ReadDirFile("ANIM\\CUTS.IMG");
-
+    // the PS2 keeps the directory it read once (0x88EEB0)
     CStreaming::RemoveUnusedModelsInLoadedList();
     CGame::DrasticTidyUpMemory(true);
 
@@ -942,7 +942,7 @@ void CCutsceneMgr::DeleteCutsceneData_overlay()
     ms_cutsceneProcessing = false;
     ms_useLodMultiplier = false;
 
-    ms_useCutsceneShadows = true;
+    ms_useCutsceneShadows = false;  // the PS2 turns them off again (0x88F038)
 
     while (ms_numCutsceneObjs--)
     {
@@ -1013,7 +1013,7 @@ void CCutsceneMgr::DeleteCutsceneData_overlay()
         bEverythingRemoved = false;
 
         CPed *pPed = FindPlayerPed();
-        for (i = 0; i < gNumPlayerWeapons; i++)
+        for (int32 i = 0; i < gNumPlayerWeapons; i++)
         {
             int32 modelId = CWeaponInfo::GetWeaponInfo(gPlayerWeapons[i], 1)->GetModelId();
             int32 flags = CStreaming::GetModelFlags(modelId);
@@ -1070,7 +1070,8 @@ RpAtomic *CalculateBoundingSphereRadiusCB(RpAtomic *pAtomic, void *data)
     return pAtomic;
 }
 
-void UpdateCutsceneObjectBoundingBox(RpClump *pClump, int32 modelIndex)
+// inlined in both callers on the PS2 (0x88F5A4)
+inline void UpdateCutsceneObjectBoundingBox(RpClump *pClump, int32 modelIndex)
 {
     float radius = CTempColModels::ms_colModelCutObj[modelIndex - MODEL_CUTOBJ01].GetBoundRadius();
     float limit = radius;
@@ -1104,6 +1105,9 @@ CObject *CCutsceneMgr::CreateCutsceneObject(int32 id)
     CCutsceneObject *pObj = new CCutsceneObject;
 
     pObj->SetModelIndex(id);
+    // the PS2 gives the objects real-time shadows here (0x88F6AC)
+    if (ms_useCutsceneShadows)
+        pObj->CreateShadow();
 
     ms_pCutsceneObjects[ms_numCutsceneObjs] = pObj;
     ms_numCutsceneObjs++;
@@ -1129,7 +1133,7 @@ void CCutsceneMgr::SetCutsceneAnim(const char *pName, CObject *pObject)
     if (pAssoc == NULL)
         return;
 
-    if (pAssoc->GetAnimHierarchy()->IsUncompressed() == false)
+    if (!pAssoc->GetAnimHierarchy()->IsUncompressed())
         pAssoc->GetAnimHierarchy()->SetRunCompressed(true);
 
     CStreaming::ImGonnaUseStreamingMemory();
@@ -1221,7 +1225,7 @@ void CCutsceneMgr::SetupCutsceneToStart()
                     DecompressAnimTranslationVector(posn, pSeq->GetCompressedKeyFrame(0).m_vecTranslation);
 
                 ms_pCutsceneObjects[numObjs]->SetPosition(ms_cutsceneOffset + posn);
-                CVector vecSet = posn + ms_cutsceneOffset;
+                CVector vecSet = ms_cutsceneOffset + posn;
                 ((CCutsceneObject *)ms_pCutsceneObjects[numObjs])->SetInitialPos(vecSet);
             }
             pAssoc->SetFlag(ABA_FLAG_ISPLAYING);
@@ -1245,6 +1249,14 @@ void CCutsceneMgr::SetupCutsceneToStart()
     ms_running = true;
 }
 
+// inlined in Update_overlay on the PS2 (0x88FF88), which has no copy of its own
+inline void CCutsceneMgr::SkipCutscene()
+{
+    CHud::m_BigMessage[BIG_MESSAGE_TITLE][0] = '\0';
+    ms_wasCutsceneSkipped = true;
+    FinishCutscene();
+}
+
 void CCutsceneMgr::Update_overlay()
 {
     int32 i;
@@ -1264,26 +1276,20 @@ void CCutsceneMgr::Update_overlay()
 
     switch (ms_cutscenePlayStatus)
     {
+    // the PS2 starts the track at CUTS_START_AUDIO, without PC's effects and speech calls (0x88FC50)
     case CUTS_WANT_TO_START:
         SetupCutsceneToStart();
         HideRequestedObjects();
-
-        if (CGeneral::faststricmp(ms_cutsceneName, "finale"))
-        {
-            AudioEngine.DisableEffectsLoading();
-            CAEPedSpeechAudioEntity::DisableAllPedSpeech();
-
-            AudioEngine.PlayPreloadedCutsceneTrack();
-        }
-
         ms_cutscenePlayStatus++;
         break;
-    case CUTS_STARTED:
     case CUTS_STARTED2:
+    case CUTS_STARTED:
         ms_cutscenePlayStatus++;
         break;
     case CUTS_START_AUDIO:
         ms_cutscenePlayStatus = CUTS_DOING_NOTHING;
+        if (CGeneral::faststricmp(ms_cutsceneName, "finale"))
+            AudioEngine.PlayPreloadedCutsceneTrack();
         break;
     }
 
@@ -1298,7 +1304,7 @@ void CCutsceneMgr::Update_overlay()
             if (ms_pParticleEffects[i].m_bPlaying && (ms_pParticleEffects[i].m_iDuration != -1))
             {
                 if ((ms_pParticleEffects[i].mp_fxSystem) &&
-                    (uTimeMilli > ms_pParticleEffects[i].m_iStartTime + ms_pParticleEffects[i].m_iDuration))
+                    (uTimeMilli > ms_pParticleEffects[i].m_iDuration + ms_pParticleEffects[i].m_iStartTime))
                 {
                     ms_pParticleEffects[i].mp_fxSystem->Stop();
                     ms_pParticleEffects[i].m_bPlaying = false;
@@ -1355,13 +1361,6 @@ void CCutsceneMgr::Update_overlay()
             }
         }
     }
-}
-
-void CCutsceneMgr::SkipCutscene()
-{
-    CHud::m_BigMessage[BIG_MESSAGE_TITLE][0] = '\0';
-    ms_wasCutsceneSkipped = true;
-    FinishCutscene();
 }
 
 void CCutsceneMgr::FinishCutscene()

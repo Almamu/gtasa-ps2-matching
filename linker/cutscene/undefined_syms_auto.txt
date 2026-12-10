@@ -1,2 +1,11 @@
 D_66B1F0 = 0x66B1F0;
+MAX_CUTJUMP_TIME = 0x66B238;
+ms_useCutsceneShadows__12CCutsceneMgr = 0x66C184;
+ms_cutscenePlayStatus__12CCutsceneMgr = 0x66CCB8;
+ms_cutsceneTimer__12CCutsceneMgr = 0x66CCBC;
+ms_numCutsceneObjs__12CCutsceneMgr = 0x66CCC0;
+ms_numLoadObjectNames__12CCutsceneMgr = 0x66CCC4;
+ms_numAttachObjectToBones__12CCutsceneMgr = 0x66CCD4;
+ms_iNumHiddenEntities__12CCutsceneMgr = 0x66CCD8;
+ms_iNumParticleEffects__12CCutsceneMgr = 0x66CCDC;
 D_7FFFFFFF = 0x7FFFFFFF;

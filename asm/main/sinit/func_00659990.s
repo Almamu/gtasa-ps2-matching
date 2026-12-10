@@ -14,16 +14,16 @@ glabel func_00659990
     /* 559B14 00659994 2B00053C */  lui        $a1, %hi(__ct__9CSprite2dFv)
     /* 559B18 00659998 2B00063C */  lui        $a2, %hi(__dt__9CSprite2dFv)
     /* 559B1C 0065999C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 559B20 006599A0 000B8427 */  addiu      $a0, $gp, %gp_rel(D_0066BCF0)
+    /* 559B20 006599A0 000B8427 */  addiu      $a0, $gp, %gp_rel(Sprite__5CFont)
     /* 559B24 006599A4 D007A524 */  addiu      $a1, $a1, %lo(__ct__9CSprite2dFv)
     /* 559B28 006599A8 E007C624 */  addiu      $a2, $a2, %lo(__dt__9CSprite2dFv)
     /* 559B2C 006599AC 04000724 */  addiu      $a3, $zero, 0x4
     /* 559B30 006599B0 1859150C */  jal        __construct_array
     /* 559B34 006599B4 02000824 */   addiu     $t0, $zero, 0x2
-    /* 559B38 006599B8 7C00043C */  lui        $a0, %hi(D_007C2480)
+    /* 559B38 006599B8 7C00043C */  lui        $a0, %hi(PS2Sprite__5CFont)
     /* 559B3C 006599BC 2B00053C */  lui        $a1, %hi(__ct__9CSprite2dFv)
     /* 559B40 006599C0 2B00063C */  lui        $a2, %hi(__dt__9CSprite2dFv)
-    /* 559B44 006599C4 80248424 */  addiu      $a0, $a0, %lo(D_007C2480)
+    /* 559B44 006599C4 80248424 */  addiu      $a0, $a0, %lo(PS2Sprite__5CFont)
     /* 559B48 006599C8 D007A524 */  addiu      $a1, $a1, %lo(__ct__9CSprite2dFv)
     /* 559B4C 006599CC E007C624 */  addiu      $a2, $a2, %lo(__dt__9CSprite2dFv)
     /* 559B50 006599D0 04000724 */  addiu      $a3, $zero, 0x4

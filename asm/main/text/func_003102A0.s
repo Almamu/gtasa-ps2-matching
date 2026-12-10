@@ -662,9 +662,9 @@ glabel func_003102A0
     /* 210DA8 00310C28 03004010 */  beqz       $v0, .L00310C38
     /* 210DAC 00310C2C 01000224 */   addiu     $v0, $zero, 0x1
     /* 210DB0 00310C30 03000010 */  b          .L00310C40
-    /* 210DB4 00310C34 A00E82A3 */   sb        $v0, %gp_rel(D_0066C090)($gp)
+    /* 210DB4 00310C34 A00E82A3 */   sb        $v0, %gp_rel(RespraysAreFree__8CGarages)($gp)
   .L00310C38:
-    /* 210DB8 00310C38 A00E80A3 */  sb         $zero, %gp_rel(D_0066C090)($gp)
+    /* 210DB8 00310C38 A00E80A3 */  sb         $zero, %gp_rel(RespraysAreFree__8CGarages)($gp)
     /* 210DBC 00310C3C 00000000 */  nop
   .L00310C40:
     /* 210DC0 00310C40 6001A427 */  addiu      $a0, $sp, 0x160

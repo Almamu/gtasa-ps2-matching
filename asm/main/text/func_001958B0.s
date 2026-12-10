@@ -142,8 +142,8 @@ glabel func_001958B0
     /* 95C28 00195AA8 100080E6 */  swc1       $f0, 0x10($s4)
     /* 95C2C 00195AAC 00000000 */  nop
   .L00195AB0:
-    /* 95C30 00195AB0 6800123C */  lui        $s2, %hi(D_00686100)
-    /* 95C34 00195AB4 00615226 */  addiu      $s2, $s2, %lo(D_00686100)
+    /* 95C30 00195AB0 6800123C */  lui        $s2, %hi(ms_colModelPed2__14CTempColModels)
+    /* 95C34 00195AB4 00615226 */  addiu      $s2, $s2, %lo(ms_colModelPed2__14CTempColModels)
     /* 95C38 00195AB8 2C00518E */  lw         $s1, 0x2C($s2)
     /* 95C3C 00195ABC 00000000 */  nop
   .L00195AC0:

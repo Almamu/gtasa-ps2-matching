@@ -99,7 +99,7 @@ Int32 COctTree::NoOfChildren()
 
 void COctTree::ReduceTree()
 {
-    Int32 children = 0, branches = 0, i;
+    Int32 i, children = 0, branches = 0;
 
     if (leaf == true)
         return;

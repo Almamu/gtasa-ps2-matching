@@ -331,7 +331,7 @@ bool CGame::Init1(const char *pDatFile)
 
     int32 txdSlot;
     txdSlot = CTxdStore::AddTxdSlot("particle");
-    CTxdStore::LoadTxd(txdSlot, "MODELS\\PARTICLE.TXD");
+    CTxdStore::LoadTxd(txdSlot, "MODELS/PARTICLE.TXD");
     CTxdStore::AddRef(txdSlot);
 
     CTxdStore::SetCurrentTxd(gameTxdSlot);
@@ -572,16 +572,15 @@ bool CGame::Init3(const char *pDatFile)
     CPad::GetPad(0)->Clear(true, true);
     CPad::GetPad(1)->Clear(true, true);
 
-    D3DPoolsSetEnabled(1);
-
     LoadingScreen("Loading the Game", "Procedural Interiors", NULL);
+    // the PS2 builds the interiors in memory id 26, without PC's D3D pools and real-time shadows (0x88EC88)
+    CMemoryMgr::PushMemId(26);
     g_interiorMan.Init();
+    CMemoryMgr::PopMemId();
 
     g_procObjMan.Init();
 
     g_waterCreatureMan.Init();
-
-    g_realTimeShadowMan.Init();
 
     return true;
 }
@@ -665,7 +664,7 @@ RpWorld *LightsCreate(RpWorld *world)
 void CFont::Initialise()
 {
     int32 fontTxdId = CTxdStore::AddTxdSlot("fonts");
-    CTxdStore::LoadTxd(fontTxdId, "MODELS\\FONTS.TXD");
+    CTxdStore::LoadTxd(fontTxdId, "MODELS/FONTS.TXD");
     CTxdStore::AddRef(fontTxdId);
     CTxdStore::PushCurrentTxd();
     CTxdStore::SetCurrentTxd(fontTxdId);
@@ -676,13 +675,13 @@ void CFont::Initialise()
     LoadFontValues();
 
     SetScale(1.0f, 1.0f);
-    SetSlantRefPoint(RsGlobal.screenWidth, 0.0f);
+    SetSlantRefPoint(SCREEN_WIDTH, 0.0f);
     SetSlant(0.0f);
     SetColor(CRGBA(255, 255, 255, 0));
     SetOrientation(FO_LEFT);
     SetJustify(false);
-    SetWrapx(RsGlobal.screenWidth);
-    SetCentreSize(RsGlobal.screenWidth);
+    SetWrapx(SCREEN_WIDTH);
+    SetCentreSize(SCREEN_WIDTH);
     SetBackground(false, false);
     SetBackgroundColor(CRGBA(128, 128, 128, 128));
     SetProportional(true);
@@ -694,14 +693,25 @@ void CFont::Initialise()
     CTxdStore::PopCurrentTxd();
 
     fontTxdId = CTxdStore::AddTxdSlot("ps2btns");
-    CTxdStore::LoadTxd(fontTxdId, "MODELS\\PCBTNS.TXD");
+    CTxdStore::LoadTxd(fontTxdId, "MODELS/PS2BTNS.TXD");
     CTxdStore::AddRef(fontTxdId);
     CTxdStore::PushCurrentTxd();
     CTxdStore::SetCurrentTxd(fontTxdId);
+    // the PS2's buttons (0x88F224), triangle ahead of square
+    PS2Sprite[FO_PS2_CROSS].SetTexture((char *)"cross", (char *)"crossA");
+    PS2Sprite[FO_PS2_CIRCLE].SetTexture((char *)"circle", (char *)"circleA");
+    PS2Sprite[FO_PS2_TRIANGLE].SetTexture((char *)"triangle", (char *)"triangleA");
+    PS2Sprite[FO_PS2_SQUARE].SetTexture((char *)"square", (char *)"squareA");
     PS2Sprite[FO_PS2_DPAD_UP].SetTexture((char *)"up", (char *)"upA");
     PS2Sprite[FO_PS2_DPAD_DOWN].SetTexture((char *)"down", (char *)"downA");
     PS2Sprite[FO_PS2_DPAD_LEFT].SetTexture((char *)"left", (char *)"leftA");
     PS2Sprite[FO_PS2_DPAD_RIGHT].SetTexture((char *)"right", (char *)"rightA");
+    PS2Sprite[FO_PS2_L1].SetTexture((char *)"l1", (char *)"l1A");
+    PS2Sprite[FO_PS2_L2].SetTexture((char *)"l2", (char *)"l2A");
+    PS2Sprite[FO_PS2_L3].SetTexture((char *)"l3", (char *)"l3A");
+    PS2Sprite[FO_PS2_R1].SetTexture((char *)"r1", (char *)"r1A");
+    PS2Sprite[FO_PS2_R2].SetTexture((char *)"r2", (char *)"r2A");
+    PS2Sprite[FO_PS2_R3].SetTexture((char *)"r3", (char *)"r3A");
     CTxdStore::PopCurrentTxd();
 }
 
@@ -709,7 +719,7 @@ void CHud::Initialise()
 {
     int32 hudTxdId;
     hudTxdId = CTxdStore::AddTxdSlot("hud");
-    CTxdStore::LoadTxd(hudTxdId, "MODELS\\HUD.TXD");
+    CTxdStore::LoadTxd(hudTxdId, "MODELS/HUD.TXD");
     CTxdStore::AddRef(hudTxdId);
     CTxdStore::PushCurrentTxd();
     CTxdStore::SetCurrentTxd(hudTxdId);
@@ -1994,7 +2004,7 @@ void CAnimManager::ReadAnimAssociationDefinitions()
         if (*pLine == '#' || *pLine == '\0')
             continue;
 
-        if (!loadingAnims)
+        if (loadingAnims == false)  // a byte test on the PS2 (0x894C80)
         {
             sscanf(pLine, "%s %s %s %d", name, file, type, &numAnims);
             // 7 is ModelIds.h's MODEL_MALE01, the default ped, which this file doesn't include
@@ -2487,10 +2497,11 @@ eFireType CWeaponInfo::FindWeaponFireType(const char *pString)
         return FIRETYPE_AREA_EFFECT;
     else if (!strcmp(pString, "CAMERA"))
         return FIRETYPE_CAMERA;
-    else if (!strcmp(pString, "USE"))
+    // the last test as == 0 with an else: the PS2 picks the result with a movn (0x895BFC)
+    else if (strcmp(pString, "USE") == 0)
         return FIRETYPE_USE;
-
-    return FIRETYPE_INSTANT_HIT;
+    else
+        return FIRETYPE_INSTANT_HIT;
 }
 
 void CPopulation::LoadPedGroups()

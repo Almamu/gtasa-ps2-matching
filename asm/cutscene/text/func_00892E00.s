@@ -246,7 +246,7 @@ glabel func_00892E00
   .L00893160:
     /* 57E0 00893160 7C00A427 */  addiu      $a0, $sp, 0x7C
     /* 57E4 00893164 06AB0046 */  mov.s      $f12, $f21
-    /* 57E8 00893168 F44A220C */  jal        func_00892BD0
+    /* 57E8 00893168 F44A220C */  jal        FindSplinePathPositionFloat__FPfPffRUi
     /* 57EC 0089316C 181B8627 */   addiu     $a2, $gp, %gp_rel(D_0066CD08)
     /* 57F0 00893170 7C00A2C7 */  lwc1       $f2, 0x7C($sp)
     /* 57F4 00893174 4940023C */  lui        $v0, (0x40490FDB >> 16)
@@ -296,7 +296,7 @@ glabel func_00892E00
   .L00893220:
     /* 58A0 00893220 201B8427 */  addiu      $a0, $gp, %gp_rel(D_0066CD10)
     /* 58A4 00893224 06AB0046 */  mov.s      $f12, $f21
-    /* 58A8 00893228 F44A220C */  jal        func_00892BD0
+    /* 58A8 00893228 F44A220C */  jal        FindSplinePathPositionFloat__FPfPffRUi
     /* 58AC 0089322C 1C1B8627 */   addiu     $a2, $gp, %gp_rel(D_0066CD0C)
     /* 58B0 00893230 900100C6 */  lwc1       $f0, 0x190($s0)
     /* 58B4 00893234 90010426 */  addiu      $a0, $s0, 0x190
@@ -416,7 +416,7 @@ glabel func_00892E00
     /* 5A70 008933F0 7C00A427 */  addiu      $a0, $sp, 0x7C
     /* 5A74 008933F4 94EF258C */  lw         $a1, -0x106C($at)
     /* 5A78 008933F8 06AB0046 */  mov.s      $f12, $f21
-    /* 5A7C 008933FC F44A220C */  jal        func_00892BD0
+    /* 5A7C 008933FC F44A220C */  jal        FindSplinePathPositionFloat__FPfPffRUi
     /* 5A80 00893400 181B8627 */   addiu     $a2, $gp, %gp_rel(D_0066CD08)
     /* 5A84 00893404 7C00A2C7 */  lwc1       $f2, 0x7C($sp)
     /* 5A88 00893408 4940023C */  lui        $v0, (0x40490FDB >> 16)
@@ -442,7 +442,7 @@ glabel func_00892E00
     /* 5AD8 00893458 90EF258C */  lw         $a1, -0x1070($at)
     /* 5ADC 0089345C 06AB0046 */  mov.s      $f12, $f21
     /* 5AE0 00893460 201B8427 */  addiu      $a0, $gp, %gp_rel(D_0066CD10)
-    /* 5AE4 00893464 F44A220C */  jal        func_00892BD0
+    /* 5AE4 00893464 F44A220C */  jal        FindSplinePathPositionFloat__FPfPffRUi
     /* 5AE8 00893468 1C1B8627 */   addiu     $a2, $gp, %gp_rel(D_0066CD0C)
     /* 5AEC 0089346C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 5AF0 00893470 7000013C */  lui        $at, (0x700000 >> 16)

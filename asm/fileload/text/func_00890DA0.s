@@ -309,7 +309,7 @@ glabel func_00890DA0
     /* 3880 00891200 33010010 */  b          .L008916D0
     /* 3884 00891204 BC1A82AF */   sw        $v0, 0x1ABC($gp) /* Failed to symbolize address 0x0066CCAC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   jlabel .L00891208
-    /* 3888 00891208 1048220C */  jal        func_00892040
+    /* 3888 00891208 1048220C */  jal        LoadZone__11CFileLoaderFPCc
     /* 388C 0089120C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3890 00891210 2F010010 */  b          .L008916D0
     /* 3894 00891214 00000000 */   nop
@@ -320,7 +320,7 @@ glabel func_00890DA0
     /* 38A4 00891224 00000000 */   nop
   jlabel .L00891228
     /* 38A8 00891228 2D204000 */  daddu      $a0, $v0, $zero
-    /* 38AC 0089122C 9C48220C */  jal        func_00892270
+    /* 38AC 0089122C 9C48220C */  jal        LoadOcclusionVolume__11CFileLoaderFPCcPCc
     /* 38B0 00891230 2D280002 */   daddu     $a1, $s0, $zero
     /* 38B4 00891234 26010010 */  b          .L008916D0
     /* 38B8 00891238 00000000 */   nop
@@ -331,7 +331,7 @@ glabel func_00890DA0
     /* 38C8 00891248 21010010 */  b          .L008916D0
     /* 38CC 0089124C 00000000 */   nop
   jlabel .L00891250
-    /* 38D0 00891250 E845220C */  jal        func_008917A0
+    /* 38D0 00891250 E845220C */  jal        LoadEntryExit__11CFileLoaderFPCc
     /* 38D4 00891254 2D204000 */   daddu     $a0, $v0, $zero
     /* 38D8 00891258 1D010010 */  b          .L008916D0
     /* 38DC 0089125C 00000000 */   nop
@@ -431,7 +431,7 @@ glabel func_00890DA0
     /* 3A40 008913C0 5801AFC7 */  lwc1       $f15, 0x158($sp)
     /* 3A44 008913C4 8401A683 */  lb         $a2, 0x184($sp)
     /* 3A48 008913C8 8001A78F */  lw         $a3, 0x180($sp)
-    /* 3A4C 008913CC B4A9070C */  jal        func_001EA6D0
+    /* 3A4C 008913CC B4A9070C */  jal        StoreDetachedNodeInfoPed__9CPathFindFiSciffffbbbUcbUcb
     /* 3A50 008913D0 2B400200 */   sltu      $t0, $zero, $v0
     /* 3A54 008913D4 A8000010 */  b          .L00891678
     /* 3A58 008913D8 00000000 */   nop
@@ -518,7 +518,7 @@ glabel func_00890DA0
     /* 3B90 00891510 4401A883 */  lb         $t0, 0x144($sp)
     /* 3B94 00891514 4001A983 */  lb         $t1, 0x140($sp)
     /* 3B98 00891518 4C01A78F */  lw         $a3, 0x14C($sp)
-    /* 3B9C 0089151C B8A9070C */  jal        func_001EA6E0
+    /* 3B9C 0089151C B8A9070C */  jal        StoreDetachedNodeInfoCar__9CPathFindFiSciffffScScbbUcbbUcbUc
     /* 3BA0 00891520 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 3BA4 00891524 54000010 */  b          .L00891678
     /* 3BA8 00891528 00000000 */   nop
@@ -606,7 +606,7 @@ glabel func_00890DA0
     /* 3CE4 00891664 1001A883 */  lb         $t0, 0x110($sp)
     /* 3CE8 00891668 0C01A983 */  lb         $t1, 0x10C($sp)
     /* 3CEC 0089166C 1801A78F */  lw         $a3, 0x118($sp)
-    /* 3CF0 00891670 B8A9070C */  jal        func_001EA6E0
+    /* 3CF0 00891670 B8A9070C */  jal        StoreDetachedNodeInfoCar__9CPathFindFiSciffffScScbbUcbbUcbUc
     /* 3CF4 00891674 2D284002 */   daddu     $a1, $s2, $zero
   .L00891678:
     /* 3CF8 00891678 01005226 */  addiu      $s2, $s2, 0x1

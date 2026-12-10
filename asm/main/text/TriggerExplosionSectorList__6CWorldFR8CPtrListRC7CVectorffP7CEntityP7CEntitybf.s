@@ -138,10 +138,10 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182B54 002829D4 08000045 */  bc1f       .L002829F8
     /* 182B58 002829D8 00000000 */   nop
     /* 182B5C 002829DC 22000486 */  lh         $a0, 0x22($s0)
-    /* 182B60 002829E0 88C48397 */  lhu        $v1, %gp_rel(D_00667678)($gp)
+    /* 182B60 002829E0 88C48397 */  lhu        $v1, %gp_rel(miBarBarrier10)($gp)
     /* 182B64 002829E4 04006410 */  beq        $v1, $a0, .L002829F8
     /* 182B68 002829E8 00000000 */   nop
-    /* 182B6C 002829EC 8CC48397 */  lhu        $v1, %gp_rel(D_0066767C)($gp)
+    /* 182B6C 002829EC 8CC48397 */  lhu        $v1, %gp_rel(miBarBarrier12)($gp)
     /* 182B70 002829F0 5D006414 */  bne        $v1, $a0, .L00282B68
     /* 182B74 002829F4 00000000 */   nop
   .L002829F8:
@@ -247,7 +247,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182CE4 00282B64 00000000 */  nop
   .L00282B68:
     /* 182CE8 00282B68 22000486 */  lh         $a0, 0x22($s0)
-    /* 182CEC 00282B6C 98C58397 */  lhu        $v1, %gp_rel(D_00667788)($gp)
+    /* 182CEC 00282B6C 98C58397 */  lhu        $v1, %gp_rel(miKmbAtm3)($gp)
     /* 182CF0 00282B70 0B008314 */  bne        $a0, $v1, .L00282BA0
     /* 182CF4 00282B74 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 182CF8 00282B78 4C90090C */  jal        FindPlayerPed__Fi
