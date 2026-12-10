@@ -43,7 +43,7 @@ glabel func_00357970
     /* 257B68 003579E8 06EA0C0C */  jal        func_0033A818
     /* 257B6C 003579EC 2D282002 */   daddu     $a1, $s1, $zero
     /* 257B70 003579F0 14004010 */  beqz       $v0, .L00357A44
-    /* 257B74 003579F4 1811828F */   lw        $v0, %gp_rel(D_0066C308)($gp)
+    /* 257B74 003579F4 1811828F */   lw        $v0, %gp_rel(skyRasterExt)($gp)
     /* 257B78 003579F8 0300073C */  lui        $a3, (0x36003 >> 16)
     /* 257B7C 003579FC 2D202002 */  daddu      $a0, $s1, $zero
     /* 257B80 00357A00 01000524 */  addiu      $a1, $zero, 0x1

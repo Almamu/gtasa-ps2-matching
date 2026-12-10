@@ -742,11 +742,9 @@ void CTrain::ReleaseMissionTrains()
     }
 }
 
+// no test of pEngine ahead of the loop on the PS2 (2b8fd0)
 void CTrain::ReleaseOneMissionTrain(CTrain *pEngine)
 {
-    if (pEngine == NULL)
-        return;
-
     while (pEngine)
     {
         pEngine->m_nTrainFlags.bMissionTrain = false;
@@ -789,12 +787,14 @@ CTrain *CTrain::FindCarriage(CTrain *pEngine, UInt8 CarriageNumber)
     UInt8 CurrentCarriageNumber = 0;
     CTrain *pTrain = pEngine;
 
+    // the count stepped in the test's true arm on the PS2 (2b90e8)
     while (CurrentCarriageNumber < CarriageNumber)
     {
         pTrain = pTrain->pLinkedToBackward;
-        if (pTrain == NULL)
+        if (pTrain)
+            CurrentCarriageNumber++;
+        else
             return NULL;
-        CurrentCarriageNumber++;
     }
     return pTrain;
 }

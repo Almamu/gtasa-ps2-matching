@@ -11,7 +11,7 @@ nonmatching func_00390DF0, 0x164
 
 glabel func_00390DF0
     /* 290F70 00390DF0 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 290F74 00390DF4 F811828F */  lw         $v0, %gp_rel(D_0066C3E8)($gp)
+    /* 290F74 00390DF4 F811828F */  lw         $v0, %gp_rel(meshCacheGeometryOffset)($gp)
     /* 290F78 00390DF8 2D288000 */  daddu      $a1, $a0, $zero
     /* 290F7C 00390DFC 4000B07F */  sq         $s0, 0x40($sp)
     /* 290F80 00390E00 3000B17F */  sq         $s1, 0x30($sp)

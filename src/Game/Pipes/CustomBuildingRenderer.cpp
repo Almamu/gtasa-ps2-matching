@@ -2,6 +2,49 @@
 #include "MBR/CustomBuildingPipeline.h"
 #include "../Core/Clock.h"
 #include "../RwStuff/PipelinePlugin.h"
+#include <rpadc.h>
+#include <rpmatfx.h>
+
+// The PS2's building pipeline's atomic and material setup are this unit's (0x4BFC20, 0x4BFCD0), as the car
+// pipeline's are CarFXRenderer.cpp's
+
+// the materials' PDS pipeline (0x66C628). Name invented
+RxPipeline *CCustomBuildingPipeline::MatPipeline;
+
+// a tristripped geometry gets its ADC flags first
+RpAtomic *CCustomBuildingPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)
+{
+    if (pAtomic && ObjPipeline)
+    {
+        RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
+        if (!(RpGeometryGetFlags(pGeometry) & rpGEOMETRYNATIVE) &&
+            (RpGeometryGetFlags(pGeometry) & rpGEOMETRYTRISTRIP))
+        {
+            if (func_0048D6A0(pGeometry) == NULL)
+            {
+                if (!func_0048D520(pGeometry))
+                    return NULL;
+                func_0048D6A0(pGeometry);
+            }
+        }
+
+        pAtomic->pipeline = ObjPipeline;
+        return pAtomic;
+    }
+
+    return NULL;
+}
+
+RpMaterial *CCustomBuildingPipeline::CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__)
+{
+    if (pMaterial && MatPipeline)
+    {
+        pMaterial->pipeline = MatPipeline;
+        return pMaterial;
+    }
+
+    return NULL;
+}
 
 CCustomBuildingRenderer::CCustomBuildingRenderer()
 {
@@ -36,16 +79,51 @@ RwBool CCustomBuildingRenderer::PluginAttach()
     return TRUE;
 }
 
+// Real names unknown (invented): the PS2's material callbacks AtomicSetup uses. The first material with an effect
+// gives its effects (4bfd50); each material's pipeline is set up by its effects for the day and night pipeline or
+// not (4bfdb0, not written yet), its env map's by whether the geometry has normals
+RpMaterial *CustomBuildingGetMaterialEffectsCB(RpMaterial *pMaterial, void *pData)
+{
+    if (RpMatFXMaterialGetEffects(pMaterial))
+    {
+        *(RpMatFXMaterialFlags *)pData = RpMatFXMaterialGetEffects(pMaterial);
+        return NULL;
+    }
+    return pMaterial;
+}
+RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData);
+// whether the geometry being set up has normals (0x66C630). Name invented
+bool gbCustomBuildingGeometryHasNormals;
+
+// The PS2's sets the materials' pipelines up before the atomic's (4bfef0), the day and night pipeline's for a geometry
+// with extra vertex colours
 RpAtomic *CCustomBuildingRenderer::AtomicSetup(RpAtomic *pAtomic)
 {
-    RpGeometry *pGeom = RpAtomicGetGeometry(pAtomic);
-
-
-    // PC has no test of the geometry's prelit flags here, only the extra vertex colours
-    if (CCustomBuildingDNPipeline::GetExtraVertColourPtr(pGeom) && pGeom->preLitLum)
-        return CCustomBuildingDNPipeline::CustomPipeAtomicSetup(pAtomic);
-
-    return CCustomBuildingPipeline::CustomPipeAtomicSetup(pAtomic);
+    if (CCustomBuildingDNPipeline::GetExtraVertColourPtr(RpAtomicGetGeometry(pAtomic)))
+    {
+        RpMatFXMaterialFlags effects = rpMATFXEFFECTNULL;
+        RpGeometry *pGeom = RpAtomicGetGeometry(pAtomic);
+        RwUInt32 flags = RpGeometryGetFlags(pGeom);
+        RpGeometryForAllMaterials(pGeom, CustomBuildingGetMaterialEffectsCB, &effects);
+        gbCustomBuildingGeometryHasNormals = false;
+        if (flags & rpGEOMETRYNORMALS)
+            gbCustomBuildingGeometryHasNormals = true;
+        RpGeometryForAllMaterials(pGeom, CustomBuildingMaterialSetupCB, (void *)TRUE);
+        CCustomBuildingDNPipeline::CustomPipeAtomicSetup(pAtomic);
+    }
+    else
+    {
+        RpMatFXMaterialFlags effects = rpMATFXEFFECTNULL;
+        RpGeometry *pGeom = RpAtomicGetGeometry(pAtomic);
+        RwUInt32 flags = RpGeometryGetFlags(pGeom);
+        RpGeometryForAllMaterials(pGeom, CustomBuildingGetMaterialEffectsCB, &effects);
+        gbCustomBuildingGeometryHasNormals = false;
+        if (flags & rpGEOMETRYNORMALS)
+            gbCustomBuildingGeometryHasNormals = true;
+        RpGeometryForAllMaterials(pGeom, CustomBuildingMaterialSetupCB, (void *)FALSE);
+        CCustomBuildingPipeline::CustomPipeAtomicSetup(pAtomic);
+    }
+    return pAtomic;
 }
 
 // The PS2's tests the atomic's PDS pipeline for one of the building pipelines' ids (4bfff0)

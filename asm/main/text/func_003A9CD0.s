@@ -22,7 +22,7 @@ glabel func_003A9CD0
     /* 2A9E74 003A9CF4 1800068E */  lw         $a2, 0x18($s0)
     /* 2A9E78 003A9CF8 5400C28C */  lw         $v0, 0x54($a2)
     /* 2A9E7C 003A9CFC 0C0082AC */  sw         $v0, 0xC($a0)
-    /* 2A9E80 003A9D00 F811828F */  lw         $v0, %gp_rel(D_0066C3E8)($gp)
+    /* 2A9E80 003A9D00 F811828F */  lw         $v0, %gp_rel(meshCacheGeometryOffset)($gp)
     /* 2A9E84 003A9D04 2120C200 */  addu       $a0, $a2, $v0
     /* 2A9E88 003A9D08 0000828C */  lw         $v0, 0x0($a0)
     /* 2A9E8C 003A9D0C 08004010 */  beqz       $v0, .L003A9D30

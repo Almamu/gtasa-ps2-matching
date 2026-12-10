@@ -73,12 +73,12 @@ glabel func_00200640
     /* 1008A4 00200724 01000324 */  addiu      $v1, $zero, 0x1
     /* 1008A8 00200728 05004314 */  bne        $v0, $v1, .L00200740
     /* 1008AC 0020072C 00000000 */   nop
-    /* 1008B0 00200730 5C01080C */  jal        func_00200570
+    /* 1008B0 00200730 5C01080C */  jal        LightForCars1_Visual__14CTrafficLightsFv
     /* 1008B4 00200734 00000000 */   nop
     /* 1008B8 00200738 04000010 */  b          .L0020074C
     /* 1008BC 0020073C FF005330 */   andi      $s3, $v0, 0xFF
   .L00200740:
-    /* 1008C0 00200740 7001080C */  jal        func_002005C0
+    /* 1008C0 00200740 7001080C */  jal        LightForCars2_Visual__14CTrafficLightsFv
     /* 1008C4 00200744 00000000 */   nop
     /* 1008C8 00200748 FF005330 */  andi       $s3, $v0, 0xFF
   .L0020074C:

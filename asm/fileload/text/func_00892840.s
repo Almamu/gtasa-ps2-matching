@@ -73,7 +73,7 @@ glabel func_00892840
     /* 4F98 00892918 05004014 */  bnez       $v0, .L00892930
     /* 4F9C 0089291C 8900043C */   lui       $a0, %hi(D_00897C80)
     /* 4FA0 00892920 2D304002 */  daddu      $a2, $s2, $zero
-    /* 4FA4 00892924 C032160C */  jal        func_0058CB00
+    /* 4FA4 00892924 C032160C */  jal        addIPLEntity__9CColAccelFPP7CEntityii
     /* 4FA8 00892928 807C8424 */   addiu     $a0, $a0, %lo(D_00897C80)
     /* 4FAC 0089292C 00000000 */  nop
   .L00892930:

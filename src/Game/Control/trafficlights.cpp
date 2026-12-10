@@ -200,22 +200,24 @@ Int32 CTrafficLights::LightForCars2()
     return LIGHT_RED;
 }
 
-UInt8 CTrafficLights::LightForCars1_Visual()
+Int32 CTrafficLights::LightForCars1_Visual()
 {
     if (CGameLogic::LaRiotsActiveHere())
     {
-        if ((CTimer::GetTimeInMilliseconds() / RIOT_BLINK_INTERVAL_MS) & 1)
+        // the PS2's masks the time's bit (200588)
+        if (CTimer::GetTimeInMilliseconds() & RIOT_BLINK_INTERVAL_MS)
             return LIGHT_OFF;
         return LIGHT_YELLOW;
     }
     return LightForCars1();
 }
 
-UInt8 CTrafficLights::LightForCars2_Visual()
+Int32 CTrafficLights::LightForCars2_Visual()
 {
     if (CGameLogic::LaRiotsActiveHere())
     {
-        if ((CTimer::GetTimeInMilliseconds() / RIOT_BLINK_INTERVAL_MS) & 1)
+        // the PS2's masks the time's bit (2005d8)
+        if (CTimer::GetTimeInMilliseconds() & RIOT_BLINK_INTERVAL_MS)
             return LIGHT_OFF;
         return LIGHT_YELLOW;
     }

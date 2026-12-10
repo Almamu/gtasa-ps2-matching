@@ -34,7 +34,7 @@ glabel func_0035B548
     /* 25B71C 0035B59C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 25B720 0035B5A0 000024AE */  sw         $a0, 0x0($s1)
     /* 25B724 0035B5A4 01000224 */  addiu      $v0, $zero, 0x1
-    /* 25B728 0035B5A8 1811838F */  lw         $v1, %gp_rel(D_0066C308)($gp)
+    /* 25B728 0035B5A8 1811838F */  lw         $v1, %gp_rel(skyRasterExt)($gp)
     /* 25B72C 0035B5AC 2128A300 */  addu       $a1, $a1, $v1
     /* 25B730 0035B5B0 2C00A68C */  lw         $a2, 0x2C($a1)
     /* 25B734 0035B5B4 2800A38C */  lw         $v1, 0x28($a1)

@@ -8,7 +8,10 @@
 
 class CCustomBuildingPipeline
 {
+    friend class CCustomBuildingRenderer;  // the PS2's material callback (4bfdb0) calls CustomPipeMaterialSetup
     static RxPipeline *ObjPipeline;
+    // the PS2's: the materials' PDS pipeline (0x66C628). Name invented
+    static RxPipeline *MatPipeline;
 public:
     CCustomBuildingPipeline();
     ~CCustomBuildingPipeline();

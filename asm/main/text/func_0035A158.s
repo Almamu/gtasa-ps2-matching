@@ -72,7 +72,7 @@ glabel func_0035A158
     /* 25A3B0 0035A230 1000C2AC */  sw         $v0, 0x10($a2)
   .L0035A234:
     /* 25A3B4 0035A234 8300033C */  lui        $v1, %hi(D_008299B0)
-    /* 25A3B8 0035A238 1811848F */  lw         $a0, %gp_rel(D_0066C308)($gp)
+    /* 25A3B8 0035A238 1811848F */  lw         $a0, %gp_rel(skyRasterExt)($gp)
     /* 25A3BC 0035A23C B09962DC */  ld         $v0, %lo(D_008299B0)($v1)
     /* 25A3C0 0035A240 2128C400 */  addu       $a1, $a2, $a0
     /* 25A3C4 0035A244 FB1B0200 */  dsra       $v1, $v0, 15

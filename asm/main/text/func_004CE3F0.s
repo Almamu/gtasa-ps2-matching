@@ -289,7 +289,7 @@ glabel func_004CE3F0
     /* 3CE9A0 004CE820 EDFF4014 */  bnez       $v0, .L004CE7D8
     /* 3CE9A4 004CE824 0400E724 */   addiu     $a3, $a3, 0x4
   .L004CE828:
-    /* 3CE9A8 004CE828 B03E130C */  jal        func_004CFAC0
+    /* 3CE9A8 004CE828 B03E130C */  jal        GetExtraVertColourPtr__25CCustomBuildingDNPipelineFP10RpGeometry
     /* 3CE9AC 004CE82C 2D208002 */   daddu     $a0, $s4, $zero
     /* 3CE9B0 004CE830 08006332 */  andi       $v1, $s3, 0x8
     /* 3CE9B4 004CE834 0000478E */  lw         $a3, 0x0($s2)

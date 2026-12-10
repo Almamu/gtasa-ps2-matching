@@ -3,6 +3,7 @@
 #include "../Core/Entity.h"
 #include "../Core/Pools.h"
 #include "../Core/FileMgr.h"
+#include "../Control/pathfind.h"
 #include "../ModelInfo/BaseModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (850140-8501e0, #383)
@@ -26,6 +27,8 @@ IplDef *CColAccel::m_iplDefs;
 CColDefAccelItem *CColAccel::m_colBounds;
 int32 CColAccel::m_iNumColBounds = 0;
 
+// The PS2's (58c0d0) loads the cache file when there is one and the command line's dontbuildpaths is given, as
+// Android's does; otherwise it gets the arrays a cache is saved from ready
 void CColAccel::startCache()
 {
     m_iCachingColSize = CPools::GetColModelPool().GetSize();
@@ -34,13 +37,39 @@ void CColAccel::startCache()
     m_iplDefs = new IplDef[MAX_IPLDEFS];
     m_colBounds = new CColDefAccelItem[MAX_COL_DEFS];
 
-    // Accepted as the original's: class K, maintainer 2026-11-20 on #3296 (was FAKEMATCH #3017). A stand-in for the
-    // dead use the PC binary proves was there: cl emits CColAccelItem's implicit constructor (5b2ab0) only for a use,
-    // and PC's startCache (5b31a0) has none live. It's Android's own `new CColAccelItem[...]` from the cache-file code
-    // PC compiled out (libGTASA's DWARF inlines the constructor here, at line 63); the `if (0)` stands in for what
-    // removed it. It puts no object in .bss, where the original has none (dat8 placed bc4090-bc40d8, #3603).
-    if (0)
+    s_native fd = CFileMgr::OpenFile(mp_cCacheName, "r");
+    if (fd <= 0 || !bDontBuildPaths)
+    {
         mp_caccColItems = new CColAccelItem[m_iCachingColSize];
+        mp_caccIPLItems = new CIplAccelItem[m_iCachingIPLSize];
+        m_iCacheState = STATE_SAVING;
+        m_iNumIPLItems = 0;
+        if (fd > 0)
+            CFileMgr::CloseFile(fd);
+        return;
+    }
+
+    CFileMgr::Read(fd, (char *)&m_iNumColItems, sizeof(int32));
+    mp_caccColItems = new CColAccelItem[m_iNumColItems];
+    CFileMgr::Read(fd, (char *)mp_caccColItems, m_iNumColItems * sizeof(CColAccelItem));
+
+    CFileMgr::Read(fd, (char *)&m_iNumSections, sizeof(int32));
+    CFileMgr::Read(fd, (char *)m_iSectionSize, m_iNumSections * sizeof(int32));
+
+    CFileMgr::Read(fd, (char *)m_iplDefs, MAX_IPLDEFS * sizeof(IplDef));
+
+    CFileMgr::Read(fd, (char *)&m_iNumColBounds, sizeof(int32));
+    CFileMgr::Read(fd, (char *)m_colBounds, m_iNumColBounds * sizeof(CColDefAccelItem));
+
+    CFileMgr::Read(fd, (char *)&m_iNumIPLItems, sizeof(int32));
+    mp_caccIPLItems = new CIplAccelItem[m_iNumIPLItems];
+    CFileMgr::Read(fd, (char *)mp_caccIPLItems, m_iNumIPLItems * sizeof(CIplAccelItem));
+
+    m_iNumSections = 0;
+    m_iNumIPLItems = 0;
+    m_iNumColBounds = 0;
+    CFileMgr::CloseFile(fd);
+    m_iCacheState = STATE_LOADING;
 }
 
 bool CColAccel::isCacheLoading()
@@ -48,45 +77,13 @@ bool CColAccel::isCacheLoading()
     return m_iCacheState == STATE_LOADING;
 }
 
+// The PS2's (58c3c0) saves nothing
 void CColAccel::endCache()
 {
-    if (m_iCacheState == STATE_SAVING)
-    {
-        s_native fd = CFileMgr::OpenFileForWriting(mp_cCacheName);
-
-        CFileMgr::Write(fd, (char *)&m_iNumColItems, sizeof(int32));
-        int32 writeSize = m_iNumColItems * sizeof(CColAccelItem);
-        int32 outputSize = CFileMgr::Write(fd, (char *)mp_caccColItems, writeSize);
-
-        CFileMgr::Write(fd, (char *)&m_iNumSections, sizeof(int32));
-        writeSize = m_iNumSections * sizeof(int32);
-        outputSize = CFileMgr::Write(fd, (char *)m_iSectionSize, writeSize);
-
-        writeSize = MAX_IPLDEFS * sizeof(IplDef);
-        outputSize = CFileMgr::Write(fd, (char *)m_iplDefs, writeSize);
-
-        CFileMgr::Write(fd, (char *)&m_iNumColBounds, sizeof(int32));
-        writeSize = m_iNumColBounds * sizeof(CColDefAccelItem);
-        outputSize = CFileMgr::Write(fd, (char *)m_colBounds, writeSize);
-
-        CFileMgr::Write(fd, (char *)&m_iNumIPLItems, sizeof(int32));
-        writeSize = m_iNumIPLItems * sizeof(CIplAccelItem);
-        outputSize = CFileMgr::Write(fd, (char *)mp_caccIPLItems, writeSize);
-
-        CFileMgr::CloseFile(fd);
-    }
-
-    if (mp_caccIPLItems)
-    {
-        delete[] mp_caccIPLItems;
-        mp_caccIPLItems = NULL;
-    }
-
-    if (mp_caccColItems)
-    {
-        delete[] mp_caccColItems;
-        mp_caccColItems = NULL;
-    }
+    delete[] mp_caccIPLItems;
+    mp_caccIPLItems = NULL;
+    delete[] mp_caccColItems;
+    mp_caccColItems = NULL;
 
     delete[] m_iSectionSize;
     m_iSectionSize = NULL;
@@ -202,57 +199,7 @@ void CColAccel::cacheIPLSection(CEntity **ppListIn, int32 iListSize)
     // nothing saved here on the PS2 (58c900 returns)
 }
 
+// empty on the PS2 (58cb00), which doesn't save the cache
 void CColAccel::addIPLEntity(CEntity **ppListIn, int32 iListSize, int32 iEntityIndex)
 {
-    CIplAccelItem add;
-
-    if (m_iCacheState != STATE_SAVING)
-        return;
-
-    CEntity *pEntity = ppListIn[iEntityIndex];
-    CEntity *pLod = pEntity->GetLod();
-
-    add.m_iIndex = iEntityIndex;
-    add.m_iActions = 0;
-    add.m_iModelIndex = pEntity->GetModelIndex();
-    add.m_iLodModelIndex = pLod->GetModelIndex();
-
-    if (pEntity->GetNumLodChildren() > 0 ||
-        CModelInfo::GetModelInfo(pEntity->GetModelIndex())->GetLodDistance() > IPL_LOD_MIN_DRAW_DISTANCE)
-        add.m_iActions = IPLACTION_IS_LOD;
-
-    add.m_iLodIndex = -1;
-    for (int32 i = 0; i < iListSize; i++)
-    {
-        if (ppListIn[i] == pLod)
-        {
-            add.m_iLodIndex = i;
-            break;
-        }
-    }
-
-    CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(add.m_iModelIndex);
-    CBaseModelInfo *pLodModelInfo = CModelInfo::GetModelInfo(add.m_iLodModelIndex);
-
-    if (pLod->GetNumLodChildren() == 1)
-    {
-        if (pEntity->m_nFlags.bUnderwater)
-            add.m_iActions |= IPLACTION_UNDERWATER;
-
-        // RV (#3296): libGTASA inlines CBaseModelInfo::HasColModel twice in this test (441, Android's
-        // `pModelInfo->HasColModel() && (!pLodModelInfo->HasColModel() || ...)`), but PC doesn't test the LOD's col
-        // model: Android's form gives other bytes (5b3040 differs) (inl, 2026-11-21)
-        if (&pLodModelInfo->GetColModel() != &pModelInfo->GetColModel() && pModelInfo->HasColModel())
-            add.m_iActions |= IPLACTION_SHARE_LOD_COL;
-    }
-    else if (pModelInfo->GetIsLod())
-    {
-        add.m_iActions |= IPLACTION_LOD_DISTANCE;
-    }
-
-    if (add.m_iActions)
-    {
-        mp_caccIPLItems[m_iNumIPLItems] = add;
-        m_iNumIPLItems++;
-    }
 }

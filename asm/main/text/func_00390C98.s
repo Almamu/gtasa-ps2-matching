@@ -15,7 +15,7 @@ glabel func_00390C98
     /* 290E20 00390CA0 24104300 */  and        $v0, $v0, $v1
     /* 290E24 00390CA4 50004010 */  beqz       $v0, .L00390DE8
     /* 290E28 00390CA8 2D500000 */   daddu     $t2, $zero, $zero
-    /* 290E2C 00390CAC F811828F */  lw         $v0, %gp_rel(D_0066C3E8)($gp)
+    /* 290E2C 00390CAC F811828F */  lw         $v0, %gp_rel(meshCacheGeometryOffset)($gp)
     /* 290E30 00390CB0 10000A24 */  addiu      $t2, $zero, 0x10
     /* 290E34 00390CB4 21108200 */  addu       $v0, $a0, $v0
     /* 290E38 00390CB8 0000448C */  lw         $a0, 0x0($v0)

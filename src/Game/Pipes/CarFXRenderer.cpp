@@ -9,6 +9,7 @@
 #include "../RwStuff/PipelinePlugin.h"
 #include "../RwStuff/TxdStore.h"
 #include "../RwStuff/handy.h"
+#include <rpadc.h>
 // FAKEMATCH (#4966): fxManager.h is read here only for its IL: the unit's functions then come after the precompiled
 // CCustomCarEnvMapPipeline::SetEnvMapLightingMult and GetEnvMapLightingMult (5d5aa0, 5d5ab0), as the original's do
 #include "../Effects/fxManager.h"
@@ -188,10 +189,6 @@ void CCarFXRenderer::RemapDirt(CVehicleModelInfo *pModelInfo, UInt32 dirtLevel)
 // the materials' PDS pipeline (0x66C7F4), which CreatePipe builds ahead of ObjPipeline. Name invented
 RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
 
-// The RenderWare ADC plugin's (rpadc, 0x48CC40-0x48DC30, gcc-built; real names unknown): a geometry's ADC flags, NULL
-// until they're made (0x48D6A0), and making them for its tristrips (0x48D520, TRUE when done)
-extern "C" RwInt8 *func_0048D6A0(RpGeometry *pGeometry);
-extern "C" RwBool func_0048D520(RpGeometry *pGeometry);
 
 // a tristripped geometry gets its ADC flags first
 RpAtomic *CCustomCarEnvMapPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)

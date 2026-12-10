@@ -52,7 +52,7 @@ glabel func_0052A830
     /* 42AA40 0052A8C0 100042AE */   sw        $v0, 0x10($s2)
     /* 42AA44 0052A8C4 00000000 */  nop
   .L0052A8C8:
-    /* 42AA48 0052A8C8 F811828F */  lw         $v0, %gp_rel(D_0066C3E8)($gp)
+    /* 42AA48 0052A8C8 F811828F */  lw         $v0, %gp_rel(meshCacheGeometryOffset)($gp)
     /* 42AA4C 0052A8CC 2120E200 */  addu       $a0, $a3, $v0
     /* 42AA50 0052A8D0 0000828C */  lw         $v0, 0x0($a0)
     /* 42AA54 0052A8D4 08004010 */  beqz       $v0, .L0052A8F8

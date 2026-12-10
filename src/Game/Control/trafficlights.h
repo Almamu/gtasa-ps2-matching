@@ -45,8 +45,8 @@ public:
     static UInt8 ShouldCarStopForLight(CVehicle *pCar, bool bDontCheckLights);
     static Int32 LightForCars1();  // callers test the PS2's whole register (ShouldCarStopForLight, 1fff38)
     static Int32 LightForCars2();
-    static UInt8 LightForCars1_Visual();
-    static UInt8 LightForCars2_Visual();
+    static Int32 LightForCars1_Visual();  // as LightForCars1 on the PS2 (200570)
+    static Int32 LightForCars2_Visual();
     static UInt8 LightForPeds();
     static void DisplayActualLight(CEntity *pEntity);
     static bool ShouldCarStopForBridge(CVehicle *pCar);

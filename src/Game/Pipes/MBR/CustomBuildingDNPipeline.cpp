@@ -8,6 +8,7 @@
 #include "../../RwStuff/PipelinePlugin.h"
 #include "../../RwStuff/MemoryMgr.h"
 #include "../../RwStuff/lights.h"
+#include <rpadc.h>
 #include "../../../RenderWare/plugin/matfx/effectPipes.h"
 #include <math.h>
 #include <string.h>
@@ -42,6 +43,8 @@ float CCustomBuildingDNPipeline::m_fDNBalanceParam = 1.0f;
 // defined last to first of the original's .bss (c02c14-c02c27), as the precompiled header lays out the last defined first
 RwBool CCustomBuildingDNPipeline::m_bDeviceSupportsVS11;
 RxPipeline *CCustomBuildingDNPipeline::ObjPipeline;
+// the materials' PDS pipeline (0x66C658). Name invented
+RxPipeline *CCustomBuildingDNPipeline::MatPipeline;
 uint32 CCustomBuildingDNPipeline::m_AtmDNWorkingIndex;
 RwBool CCustomBuildingDNPipeline::m_bCameraChange;
 
@@ -116,18 +119,14 @@ void UpdateAtomicPrelitColours(RpAtomic *pAtomic, float fBalance)
     RpGeometryUnlock(pLocked);
 }
 
+// The PS2's extension is the night colour table's pointer alone (its plugin is 4 bytes, 4cf870), read and written with
+// the vertices' colours after it, and the stream's size counts the one table (4cf900-4cfa30)
 void *CCustomBuildingDNPipeline::pluginExtraVertColourConstructorCB(void *object, RwInt32 offset, RwInt32 size)
 {
     RpGeometry *pGeom = (RpGeometry *)object;
 
     if (ms_extraVertColourPluginOffset > 0)
-    {
-        // memset, where Android stores NULL three times (#800): its expansion makes its own zero ahead of the address
-        // (`xor edx, edx` before `add ecx, eax` in the scheduler's input), which none of the store forms do. Android's
-        // three stores share the comparison's zero (`cmp ecx, edx`), and a loop of three, unrolled, has a zero of its
-        // own but makes the address first
-        memset((uint8 *)pGeom + ms_extraVertColourPluginOffset, 0, sizeof(CDNGeomExtension));
-    }
+        memset((uint8 *)pGeom + ms_extraVertColourPluginOffset, 0, sizeof(RwRGBA *));
 
     return object;
 }
@@ -138,35 +137,23 @@ void *CCustomBuildingDNPipeline::pluginExtraVertColourDestructorCB(void *object,
 
     RwRGBA *pTable = DNGEOMNIGHTCOLTABLE(pGeom);
     if (pTable)
-    {
         CMemoryMgr::Free(pTable);
-        DNGEOMNIGHTCOLTABLE(pGeom) = NULL;
-    }
-
-    pTable = DNGEOMDAYCOLTABLE(pGeom);
-    if (pTable)
-    {
-        CMemoryMgr::Free(pTable);
-        DNGEOMDAYCOLTABLE(pGeom) = NULL;
-    }
 
     return object;
 }
 
-// PC's writes the table's first four bytes and then treats them as the pointer to write from, where Android's writes from
-// the table itself
 RwStream *CCustomBuildingDNPipeline::pluginExtraVertColourStreamWriteCB(RwStream *pStream, RwInt32 len,
                                                                         const void *pData, RwInt32 offset, RwInt32 size)
 {
     RpGeometry *pGeom = (RpGeometry *)pData;
-    uint8 **pInfo = (uint8 **)DNGEOMNIGHTCOLTABLE(pGeom);
+    RwRGBA **ppTable = &DNGEOMNIGHTCOLTABLE(pGeom);
 
-    RwStreamWrite(pStream, pInfo, sizeof(uint32));
+    RwStreamWrite(pStream, ppTable, sizeof(uint32));
 
-    if (!*pInfo)
+    if (!*ppTable)
         return pStream;
 
-    RwStreamWrite(pStream, *pInfo, pGeom->numVertices * sizeof(RwRGBA));
+    RwStreamWrite(pStream, *ppTable, pGeom->numVertices * sizeof(RwRGBA));
 
     return pStream;
 }
@@ -175,54 +162,46 @@ RwInt32 CCustomBuildingDNPipeline::pluginExtraVertColourStreamGetSizeCB(const vo
 {
     RpGeometry *pGeom = (RpGeometry *)pData;
 
-    if (pGeom == NULL)
-        return 0;
-
-    const uint32 uiSize = sizeof(uint32) + pGeom->numVertices * 2 * sizeof(RwRGBA);
-    return uiSize;
+    if (pGeom)
+        return sizeof(uint32) + pGeom->numVertices * sizeof(RwRGBA);
+    return 0;
 }
 
 RwStream *CCustomBuildingDNPipeline::pluginExtraVertColourStreamReadCB(RwStream *pStream, RwInt32 len, void *pData,
                                                                        RwInt32 offset, RwInt32 size)
 {
     RpGeometry *pGeom = (RpGeometry *)pData;
-    CDNGeomExtension *pGeomExtension = DNGEOMEXTENSION(pGeom);
+    RwRGBA **ppTable = &DNGEOMNIGHTCOLTABLE(pGeom);
 
-    uint32 trash;
-    RwStreamRead(pStream, &trash, sizeof(uint32));
+    RwStreamRead(pStream, ppTable, sizeof(uint32));
 
-    if (trash)
-    {
-        pGeomExtension->m_pNightColTable = (RwRGBA *)CMemoryMgr::Malloc(pGeom->numVertices * sizeof(RwRGBA), 0);
-        pGeomExtension->m_pDayColTable = (RwRGBA *)CMemoryMgr::Malloc(pGeom->numVertices * sizeof(RwRGBA), 0);
-        pGeomExtension->m_fCurrentDNValue = 1.0f;
+    if (!*ppTable)
+        return pStream;
 
-        RwStreamRead(pStream, pGeomExtension->m_pNightColTable, pGeom->numVertices * sizeof(RwRGBA));
-
-        const int32 tableSize = pGeom->numVertices;
-        RwRGBA *pColourTable = pGeom->preLitLum;
-
-        if (pColourTable)
-        {
-            RwRGBA *pDayTable = DNGEOMEXTENSION(pGeom)->m_pDayColTable;
-            RwRGBA *pNightTable = pColourTable;
-
-            for (int32 i = 0; i < tableSize; i++)
-            {
-                pDayTable[i].red = pNightTable[i].red;
-                pDayTable[i].blue = pNightTable[i].blue;
-                pDayTable[i].green = pNightTable[i].green;
-                pDayTable[i].alpha = pNightTable[i].alpha;
-            }
-        }
-    }
+    *ppTable = (RwRGBA *)CMemoryMgr::Malloc(pGeom->numVertices * sizeof(RwRGBA), 0);
+    RwStreamRead(pStream, *ppTable, pGeom->numVertices * sizeof(RwRGBA));
 
     return pStream;
 }
 
+// NULL without the plugin on the PS2 (4cfac0)
 uint8 *CCustomBuildingDNPipeline::GetExtraVertColourPtr(RpGeometry *pGeom)
 {
+    if (ms_extraVertColourPluginOffset == -1)
+        return NULL;
     return (uint8 *)DNGEOMNIGHTCOLTABLE(pGeom);
+}
+
+// the PS2's (4cfaf0): the geometry's night colour table, made for its vertices when it has none. Name invented
+RwRGBA *CCustomBuildingDNPipeline::CreateExtraVertColourPtr(RpGeometry *pGeom)
+{
+    if (ms_extraVertColourPluginOffset == -1)
+        return NULL;
+    RwRGBA **ppTable = &DNGEOMNIGHTCOLTABLE(pGeom);
+    if (*ppTable)
+        return *ppTable;
+    *ppTable = (RwRGBA *)CMemoryMgr::Malloc(pGeom->numVertices * sizeof(RwRGBA), 0);
+    return *ppTable;
 }
 
 // Android's returns the night table: PC's returns the address of what follows the tables. Nothing refers to it
@@ -359,37 +338,40 @@ RwBool CCustomBuildingDNPipeline::CreatePipe()
     return TRUE;
 }
 
-RpMaterial *CCustomBuildingDNPipeline::CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__)
-{
-    CBMATFX_SET_PASS_CFG(pMaterial, 0);
-
-    const RpMatFXMaterialFlags effects = RpMatFXMaterialGetEffects(pMaterial);
-    if (effects == rpMATFXEFFECTENVMAP)
-        SetFxEnvTexture(pMaterial, NULL);
-
-    uint32 passMask = 0;
-
-    if (GetFxEnvShininess(pMaterial) != 0.0f && GetFxEnvTexture(pMaterial))
-        passMask |= CBMATFX_ENVMAP_PASS_BIT;
-
-    uint32 matPassMask = CBMATFX_GET_PASS_CFG(pMaterial);
-    matPassMask &= ~CBMATFX_PASS_BITS;
-    matPassMask |= passMask;
-    CBMATFX_SET_PASS_CFG(pMaterial, matPassMask);
-
-    return pMaterial;
-}
-
+// The PS2's (0x4CF790, 0x4CF840): PC's set the materials' env map passes up and the atomic's Direct3D pipeline
+// a tristripped geometry gets its ADC flags first
 RpAtomic *CCustomBuildingDNPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)
 {
-    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
+    if (pAtomic && ObjPipeline)
+    {
+        RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
+        if (!(RpGeometryGetFlags(pGeometry) & rpGEOMETRYNATIVE) &&
+            (RpGeometryGetFlags(pGeometry) & rpGEOMETRYTRISTRIP))
+        {
+            if (func_0048D6A0(pGeometry) == NULL)
+            {
+                if (!func_0048D520(pGeometry))
+                    return NULL;
+                func_0048D6A0(pGeometry);
+            }
+        }
 
-    RpGeometryForAllMaterials(pGeometry, CustomPipeMaterialSetup, NULL);
-    // (the PC's RpD3D9GeometrySetUsageFlags is gone: Direct3D only)
-    pAtomic->pipeline = ObjPipeline;
-    SetPipelineID(pAtomic, CUSTOM_BUILDING_DN_PIPE_ID);
+        pAtomic->pipeline = ObjPipeline;
+        return pAtomic;
+    }
 
-    return pAtomic;
+    return NULL;
+}
+
+RpMaterial *CCustomBuildingDNPipeline::CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__)
+{
+    if (pMaterial && MatPipeline)
+    {
+        pMaterial->pipeline = MatPipeline;
+        return pMaterial;
+    }
+
+    return NULL;
 }
 
 // 0x5D7200: not in Android's source, so it keeps the asm's name. Takes a share of the atomics each frame, chosen by their
@@ -427,12 +409,11 @@ void nvcClump(RpClump *pClump, RwBool bForce)
     RpClumpForAllAtomics(pClump, nvcCB, &bForce);
 }
 
+// the night table's pointer alone on the PS2 (4cf870), and no -1 stored first
 RwBool CCustomBuildingDNPipeline::ExtraVertColourPluginAttach()
 {
-    ms_extraVertColourPluginOffset = -1;
-
     ms_extraVertColourPluginOffset =
-        RpGeometryRegisterPlugin(sizeof(CDNGeomExtension), rwID_EXTRAVERTCOLOURPLUGIN,
+        RpGeometryRegisterPlugin(sizeof(RwRGBA *), rwID_EXTRAVERTCOLOURPLUGIN,
                                  pluginExtraVertColourConstructorCB, pluginExtraVertColourDestructorCB, NULL);
     if (ms_extraVertColourPluginOffset != -1)
     {

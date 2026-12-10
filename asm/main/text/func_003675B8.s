@@ -11,7 +11,7 @@ nonmatching func_003675B8, 0x910
 
 glabel func_003675B8
     /* 267738 003675B8 F0FEBD27 */  addiu      $sp, $sp, -0x110
-    /* 26773C 003675BC 1811838F */  lw         $v1, %gp_rel(D_0066C308)($gp)
+    /* 26773C 003675BC 1811838F */  lw         $v1, %gp_rel(skyRasterExt)($gp)
     /* 267740 003675C0 8000BE7F */  sq         $fp, 0x80($sp)
     /* 267744 003675C4 D000B37F */  sq         $s3, 0xD0($sp)
     /* 267748 003675C8 2DF08000 */  daddu      $fp, $a0, $zero

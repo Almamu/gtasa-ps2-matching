@@ -29,7 +29,7 @@ glabel func_0035ADF8
     /* 25AFB4 0035AE34 FF070224 */  addiu      $v0, $zero, 0x7FF
     /* 25AFB8 0035AE38 0A284300 */  movz       $a1, $v0, $v1
   .L0035AE3C:
-    /* 25AFBC 0035AE3C 1811838F */  lw         $v1, %gp_rel(D_0066C308)($gp)
+    /* 25AFBC 0035AE3C 1811838F */  lw         $v1, %gp_rel(skyRasterExt)($gp)
     /* 25AFC0 0035AE40 2D108000 */  daddu      $v0, $a0, $zero
     /* 25AFC4 0035AE44 FF0FA530 */  andi       $a1, $a1, 0xFFF
     /* 25AFC8 0035AE48 2118C300 */  addu       $v1, $a2, $v1

@@ -30,7 +30,7 @@ glabel func_003AA0A0
     /* 2AA264 003AA0E4 2D984000 */  daddu      $s3, $v0, $zero
     /* 2AA268 003AA0E8 5400428E */  lw         $v0, 0x54($s2)
     /* 2AA26C 003AA0EC 0C0022AE */  sw         $v0, 0xC($s1)
-    /* 2AA270 003AA0F0 F811828F */  lw         $v0, %gp_rel(D_0066C3E8)($gp)
+    /* 2AA270 003AA0F0 F811828F */  lw         $v0, %gp_rel(meshCacheGeometryOffset)($gp)
     /* 2AA274 003AA0F4 21204202 */  addu       $a0, $s2, $v0
     /* 2AA278 003AA0F8 0000828C */  lw         $v0, 0x0($a0)
     /* 2AA27C 003AA0FC 08004010 */  beqz       $v0, .L003AA120

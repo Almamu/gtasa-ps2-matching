@@ -60,7 +60,7 @@ glabel func_0050FE30
     /* 410060 0050FEE0 100082AE */   sw        $v0, 0x10($s4)
     /* 410064 0050FEE4 00000000 */  nop
   .L0050FEE8:
-    /* 410068 0050FEE8 F811828F */  lw         $v0, %gp_rel(D_0066C3E8)($gp)
+    /* 410068 0050FEE8 F811828F */  lw         $v0, %gp_rel(meshCacheGeometryOffset)($gp)
     /* 41006C 0050FEEC 2120C200 */  addu       $a0, $a2, $v0
     /* 410070 0050FEF0 0000828C */  lw         $v0, 0x0($a0)
     /* 410074 0050FEF4 08004010 */  beqz       $v0, .L0050FF18

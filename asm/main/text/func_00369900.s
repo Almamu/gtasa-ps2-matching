@@ -17,7 +17,7 @@ glabel func_00369900
     /* 269A90 00369910 0800E003 */  jr         $ra
     /* 269A94 00369914 2D100000 */   daddu     $v0, $zero, $zero
   .L00369918:
-    /* 269A98 00369918 1811838F */  lw         $v1, %gp_rel(D_0066C308)($gp)
+    /* 269A98 00369918 1811838F */  lw         $v1, %gp_rel(skyRasterExt)($gp)
     /* 269A9C 0036991C 2B200500 */  sltu       $a0, $zero, $a1
     /* 269AA0 00369920 2D10C000 */  daddu      $v0, $a2, $zero
     /* 269AA4 00369924 2118C300 */  addu       $v1, $a2, $v1

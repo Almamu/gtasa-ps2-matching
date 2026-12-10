@@ -1513,20 +1513,12 @@ void CPlane::IsAlreadyFlying()
     m_OnGroundTimer = CTimer::GetTimeInMilliseconds() - 20000;
 }
 
+// the PS2's (31d2e0) has no doors to take off a plane without them
 void CPlane::Fix()
 {
     Damage.ResetDamageStatus();
 
-    if (pHandling->mFlags & MF_NO_DOORS)
-    {
-        Damage.SetDoorStatus(FRONT_LEFT_DOOR, DT_DOOR_MISSING);
-        Damage.SetDoorStatus(FRONT_RIGHT_DOOR, DT_DOOR_MISSING);
-        Damage.SetDoorStatus(REAR_LEFT_DOOR, DT_DOOR_MISSING);
-        Damage.SetDoorStatus(REAR_RIGHT_DOOR, DT_DOOR_MISSING);
-    }
-
     m_nVehicleFlags.bIsDamaged = false;
-
 }
 
 void CPlane::SetupDamageAfterLoad()

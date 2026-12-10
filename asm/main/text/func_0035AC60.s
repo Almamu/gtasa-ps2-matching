@@ -10,7 +10,7 @@
 nonmatching func_0035AC60, 0x18
 
 glabel func_0035AC60
-    /* 25ADE0 0035AC60 1811828F */  lw         $v0, %gp_rel(D_0066C308)($gp)
+    /* 25ADE0 0035AC60 1811828F */  lw         $v0, %gp_rel(skyRasterExt)($gp)
     /* 25ADE4 0035AC64 21208200 */  addu       $a0, $a0, $v0
     /* 25ADE8 0035AC68 36008290 */  lbu        $v0, 0x36($a0)
     /* 25ADEC 0035AC6C 06004230 */  andi       $v0, $v0, 0x6

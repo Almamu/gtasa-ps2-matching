@@ -10,7 +10,7 @@
 nonmatching func_0035B4E8, 0x5C
 
 glabel func_0035B4E8
-    /* 25B668 0035B4E8 1811828F */  lw         $v0, %gp_rel(D_0066C308)($gp)
+    /* 25B668 0035B4E8 1811828F */  lw         $v0, %gp_rel(skyRasterExt)($gp)
     /* 25B66C 0035B4EC 0400A38C */  lw         $v1, 0x4($a1)
     /* 25B670 0035B4F0 0E006010 */  beqz       $v1, .L0035B52C
     /* 25B674 0035B4F4 2130A200 */   addu      $a2, $a1, $v0

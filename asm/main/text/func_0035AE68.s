@@ -15,7 +15,7 @@ glabel func_0035AE68
     /* 25AFF0 0035AE70 2D38A000 */   daddu     $a3, $a1, $zero
     /* 25AFF4 0035AE74 0000438C */  lw         $v1, 0x0($v0)
     /* 25AFF8 0035AE78 0B006010 */  beqz       $v1, .L0035AEA8
-    /* 25AFFC 0035AE7C 1811868F */   lw        $a2, %gp_rel(D_0066C308)($gp)
+    /* 25AFFC 0035AE7C 1811868F */   lw        $a2, %gp_rel(skyRasterExt)($gp)
     /* 25B000 0035AE80 0400E72C */  sltiu      $a3, $a3, 0x4
     /* 25B004 0035AE84 03000424 */  addiu      $a0, $zero, 0x3
     /* 25B008 0035AE88 21306600 */  addu       $a2, $v1, $a2

@@ -11,7 +11,7 @@ nonmatching func_0035FAF0, 0x1A14
 
 glabel func_0035FAF0
     /* 25FC70 0035FAF0 30FFBD27 */  addiu      $sp, $sp, -0xD0
-    /* 25FC74 0035FAF4 1811838F */  lw         $v1, %gp_rel(D_0066C308)($gp)
+    /* 25FC74 0035FAF4 1811838F */  lw         $v1, %gp_rel(skyRasterExt)($gp)
     /* 25FC78 0035FAF8 8000B47F */  sq         $s4, 0x80($sp)
     /* 25FC7C 0035FAFC 6000B67F */  sq         $s6, 0x60($sp)
     /* 25FC80 0035FB00 2DA08000 */  daddu      $s4, $a0, $zero

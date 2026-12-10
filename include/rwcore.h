@@ -534,6 +534,34 @@ struct RxPipeline
 };
 /* the PS2 driver's PDS plugin (rppds.h), whose pipelines carry its id */
 #define rwID_PDSPLUGIN 0x131
+
+/* RenderWare 3.6's resource arena entry (rwplcore.h): an object's instance data follows it */
+typedef void (*RwResEntryDestroyNotify)(RwResEntry *resEntry);
+struct RwResEntry
+{
+    RwLLLink link;
+    RwInt32 size;
+    void *owner;
+    RwResEntry **ownerRef;
+    RwResEntryDestroyNotify destroyNotify;
+};
+
+/* RenderWare 3.6's mesh cache (rwcore.h): an object's instanced meshes, one resource entry each */
+typedef struct RwMeshCache
+{
+    RwUInt32 lengthOfMeshesArray;
+    RwResEntry *meshes[1];
+} RwMeshCache;
+
+/* RenderWare 3.6's PS2All instance data header (PS2All's p2stdclsw.h / ps2allpipe.h), after each mesh's
+   RwResEntry: only the members the game reads are laid out as the code uses them (refCnt at 0, data at 8, the
+   instanced DMA chain, quadword aligned) */
+typedef struct rwPS2AllResEntryHeader
+{
+    RwInt32 refCnt;
+    RwInt32 clrCnt;
+    RwUInt128 *data;
+} rwPS2AllResEntryHeader;
 enum RwVideoModeFlag
 {
     rwVIDEOMODEEXCLUSIVE = 0x0001,

@@ -11,7 +11,7 @@ nonmatching func_00367EC8, 0x520
 
 glabel func_00367EC8
     /* 268048 00367EC8 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 26804C 00367ECC 1811838F */  lw         $v1, %gp_rel(D_0066C308)($gp)
+    /* 26804C 00367ECC 1811838F */  lw         $v1, %gp_rel(skyRasterExt)($gp)
     /* 268050 00367ED0 1000B37F */  sq         $s3, 0x10($sp)
     /* 268054 00367ED4 4000B07F */  sq         $s0, 0x40($sp)
     /* 268058 00367ED8 2D988000 */  daddu      $s3, $a0, $zero
@@ -247,7 +247,7 @@ glabel func_00367EC8
     /* 2683A4 00368224 21104300 */  addu       $v0, $v0, $v1
     /* 2683A8 00368228 0000438C */  lw         $v1, 0x0($v0)
     /* 2683AC 0036822C 05006010 */  beqz       $v1, .L00368244
-    /* 2683B0 00368230 1811828F */   lw        $v0, %gp_rel(D_0066C308)($gp)
+    /* 2683B0 00368230 1811828F */   lw        $v0, %gp_rel(skyRasterExt)($gp)
     /* 2683B4 00368234 21206200 */  addu       $a0, $v1, $v0
     /* 2683B8 00368238 5800838C */  lw         $v1, 0x58($a0)
     /* 2683BC 0036823C 580080AC */  sw         $zero, 0x58($a0)
@@ -265,7 +265,7 @@ glabel func_00367EC8
     /* 2683E0 00368260 80114626 */  addiu      $a2, $s2, %lo(D_00601180)
     /* 2683E4 00368264 18180701 */  mult       $v1, $t0, $a3
     /* 2683E8 00368268 1400C28C */  lw         $v0, 0x14($a2)
-    /* 2683EC 0036826C 18118D8F */  lw         $t5, %gp_rel(D_0066C308)($gp)
+    /* 2683EC 0036826C 18118D8F */  lw         $t5, %gp_rel(skyRasterExt)($gp)
     /* 2683F0 00368270 FFFF053C */  lui        $a1, (0xFFFFF800 >> 16)
     /* 2683F4 00368274 00F8A534 */  ori        $a1, $a1, (0xFFFFF800 & 0xFFFF)
     /* 2683F8 00368278 2DC0C000 */  daddu      $t8, $a2, $zero

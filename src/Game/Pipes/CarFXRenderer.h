@@ -46,6 +46,18 @@ public:
     static RpAtomic *AtomicSetup(RpAtomic *pAtomic, void *data);  // 3c8fa0
 };
 
+// Real names unknown (invented): the PS2's other vehicle pipeline, the unit after RenderWare's UV animation plugin
+// (4ffce0-500700, VehiclePipelinePS2.cpp), whose render callback (4ffd30) draws with CCarFXRenderer::ms_nDirtLevel.
+// CVehicleRendererPS2::AtomicSetup sets it up; its atomic and material setup are the car pipeline's (510250, 510300)
+class CVehiclePipelinePS2
+{
+public:
+    static RxPipeline *ObjPipeline;  // 0x66C73C
+    static RxPipeline *MatPipeline;  // 0x66C738
+    static RpAtomic *CustomPipeAtomicSetup(RpAtomic *pAtomic);  // 500620
+    static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__);  // 5006d0
+};
+
 // Real name unknown (invented): the PS2's fallback for the model infos' atomics none of the renderers above claims: an
 // atomic with no skin gets the default pipeline (3aaea0, after FlagPipelineLightsChanged)
 void SetDefaultAtomicPipeline(RpAtomic *pAtomic);

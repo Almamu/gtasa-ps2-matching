@@ -53,7 +53,7 @@ glabel func_003C2ED8
     /* 2C30F4 003C2F74 0F000010 */  b          .L003C2FB4
     /* 2C30F8 003C2F78 2120A602 */   addu      $a0, $s5, $a2
   .L003C2F7C:
-    /* 2C30FC 003C2F7C F811828F */  lw         $v0, %gp_rel(D_0066C3E8)($gp)
+    /* 2C30FC 003C2F7C F811828F */  lw         $v0, %gp_rel(meshCacheGeometryOffset)($gp)
     /* 2C3100 003C2F80 5400E48C */  lw         $a0, 0x54($a3)
     /* 2C3104 003C2F84 2128E200 */  addu       $a1, $a3, $v0
     /* 2C3108 003C2F88 0000A38C */  lw         $v1, 0x0($a1)

@@ -45,37 +45,8 @@ void CCustomBuildingPipeline::DestroyPipe()
     }
 }
 
-RpMaterial *CCustomBuildingPipeline::CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__)
-{
-    CBMATFX_SET_PASS_CFG(pMaterial, 0);
-
-    const RpMatFXMaterialFlags effects = RpMatFXMaterialGetEffects(pMaterial);
-    if (effects == rpMATFXEFFECTENVMAP)
-        SetFxEnvTexture(pMaterial, NULL);
-
-    uint32 passMask = 0;
-
-    if (GetFxEnvShininess(pMaterial) != 0.0f && GetFxEnvTexture(pMaterial))
-        passMask |= CBMATFX_ENVMAP_PASS_BIT;
-
-    uint32 matPassMask = CBMATFX_GET_PASS_CFG(pMaterial);
-    matPassMask &= ~CBMATFX_PASS_BITS;
-    matPassMask |= passMask;
-    CBMATFX_SET_PASS_CFG(pMaterial, matPassMask);
-
-    return pMaterial;
-}
-
-RpAtomic *CCustomBuildingPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)
-{
-    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
-
-    RpGeometryForAllMaterials(pGeometry, CustomPipeMaterialSetup, NULL);
-    pAtomic->pipeline = ObjPipeline;
-    SetPipelineID(pAtomic, CUSTOM_BUILDING_PIPE_ID);
-
-    return pAtomic;
-}
+// (CustomPipeMaterialSetup and CustomPipeAtomicSetup are the PS2's own, in CustomBuildingRenderer.cpp's unit
+// (0x4BFC20, 0x4BFCD0): PC's set the materials' env map passes up and the atomic's Direct3D pipeline)
 
 // (the PC's Direct3D pipeline is gone: its instance, reinstance and render callbacks and CreateCustomObjPipe)
 

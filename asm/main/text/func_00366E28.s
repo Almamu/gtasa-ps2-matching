@@ -23,7 +23,7 @@ glabel func_00366E28
     /* 266FD0 00366E50 5000B67F */  sq         $s6, 0x50($sp)
     /* 266FD4 00366E54 3000BE7F */  sq         $fp, 0x30($sp)
     /* 266FD8 00366E58 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 266FDC 00366E5C 1811848F */  lw         $a0, %gp_rel(D_0066C308)($gp)
+    /* 266FDC 00366E5C 1811848F */  lw         $a0, %gp_rel(skyRasterExt)($gp)
     /* 266FE0 00366E60 1400A28E */  lw         $v0, 0x14($s5)
     /* 266FE4 00366E64 2188A402 */  addu       $s1, $s5, $a0
     /* 266FE8 00366E68 0000A2AF */  sw         $v0, 0x0($sp)

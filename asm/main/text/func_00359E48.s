@@ -26,7 +26,7 @@ glabel func_00359E48
   .L00359E78:
     /* 259FF8 00359E78 70C8838F */  lw         $v1, %gp_rel(D_00667A60)($gp)
     /* 259FFC 00359E7C 1D006010 */  beqz       $v1, .L00359EF4
-    /* 25A000 00359E80 1811828F */   lw        $v0, %gp_rel(D_0066C308)($gp)
+    /* 25A000 00359E80 1811828F */   lw        $v0, %gp_rel(skyRasterExt)($gp)
     /* 25A004 00359E84 21486200 */  addu       $t1, $v1, $v0
     /* 25A008 00359E88 5800228D */  lw         $v0, 0x58($t1)
     /* 25A00C 00359E8C 04004050 */  beql       $v0, $zero, .L00359EA0
@@ -59,7 +59,7 @@ glabel func_00359E48
   .L00359EF4:
     /* 25A074 00359EF4 74C8838F */  lw         $v1, %gp_rel(D_00667A64)($gp)
     /* 25A078 00359EF8 1D006010 */  beqz       $v1, .L00359F70
-    /* 25A07C 00359EFC 1811828F */   lw        $v0, %gp_rel(D_0066C308)($gp)
+    /* 25A07C 00359EFC 1811828F */   lw        $v0, %gp_rel(skyRasterExt)($gp)
     /* 25A080 00359F00 21486200 */  addu       $t1, $v1, $v0
     /* 25A084 00359F04 5800228D */  lw         $v0, 0x58($t1)
     /* 25A088 00359F08 04004050 */  beql       $v0, $zero, .L00359F1C

@@ -541,10 +541,10 @@ void CPostEffects::ScriptResetForEffects()
 
 void CPostEffects::ScriptNightVisionSwitch(bool n)
 {
-    if (n != false)
+    if (n)  // the whole register tested on the PS2
     {
+        m_bInfraredVision = false;  // stored first on the PS2 (513228)
         m_bNightVision = true;
-        m_bInfraredVision = false;
     }
     else
         m_bNightVision = false;
@@ -552,10 +552,10 @@ void CPostEffects::ScriptNightVisionSwitch(bool n)
 
 void CPostEffects::ScriptInfraredVisionSwitch(bool n)
 {
-    if (n != false)
+    if (n)  // the whole register tested on the PS2
     {
+        m_bNightVision = false;  // stored first on the PS2 (513258)
         m_bInfraredVision = true;
-        m_bNightVision = false;
     }
     else
         m_bInfraredVision = false;
@@ -1015,8 +1015,10 @@ void CPostEffects::InfraredVisionStoreAndSetLightsForHeatObjects(CPed *pPed)
 
 void CPostEffects::InfraredVisionRestoreLightsForHeatObjects()
 {
-    if (m_bInfraredVision && !m_bInCutscene)
-        RestoreLightsForInfraredVisionHeatObjects();
+    // a return on the PS2 (516b30)
+    if (!m_bInfraredVision || m_bInCutscene)
+        return;
+    RestoreLightsForInfraredVisionHeatObjects();
 }
 
 void CPostEffects::InfraredVisionSetLightsForDefaultObjects()

@@ -20,14 +20,14 @@ glabel func_00242B90
     /* 142D2C 00242BAC 38A28424 */  addiu      $a0, $a0, %lo(D_005FA238)
     /* 142D30 00242BB0 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 142D34 00242BB4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
-    /* 142D38 00242BB8 3430160C */  jal        func_0058C0D0
+    /* 142D38 00242BB8 3430160C */  jal        startCache__9CColAccelFv
     /* 142D3C 00242BBC 00000000 */   nop
     /* 142D40 00242BC0 6000043C */  lui        $a0, %hi(D_005FA250)
     /* 142D44 00242BC4 8036220C */  jal        RenderCredits__8CCreditsFv
     /* 142D48 00242BC8 50A28424 */   addiu     $a0, $a0, %lo(D_005FA250)
     /* 142D4C 00242BCC 8036220C */  jal        RenderCredits__8CCreditsFv
     /* 142D50 00242BD0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 142D54 00242BD4 F030160C */  jal        func_0058C3C0
+    /* 142D54 00242BD4 F030160C */  jal        endCache__9CColAccelFv
     /* 142D58 00242BD8 00000000 */   nop
     /* 142D5C 00242BDC E41A0F0C */  jal        ForgetCodeOverlay__Fv
     /* 142D60 00242BE0 00000000 */   nop

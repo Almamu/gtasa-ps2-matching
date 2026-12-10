@@ -662,19 +662,20 @@ void CGame::GenerateTempPedAtStartOfNetworkGame()
 {
 }
 
-bool MoveMem(void **ppMem)
+// inlined into MoveColModelMemory on the PS2 (243810)
+inline bool MoveMem(void **ppMem)
 {
     void *pNewMem;
 
-    if (*ppMem)
+    if (*ppMem == NULL)
+        return false;
+
+    gNumMemMoved++;
+    pNewMem = CMemoryMgr::MoveMemory(*ppMem);
+    if (pNewMem != *ppMem)
     {
-        gNumMemMoved++;
-        pNewMem = CMemoryMgr::MoveMemory(*ppMem);
-        if (pNewMem != *ppMem)
-        {
-            *ppMem = pNewMem;
-            return true;
-        }
+        *ppMem = pNewMem;
+        return true;
     }
     return false;
 }
@@ -863,9 +864,210 @@ int RelocateDmaChain(uint32 *pTag, s_native Offset)
     return bNoRefs;
 }
 
-// the PS2's helpers TidyUpMemory calls (244130, 243fd0); their code isn't written yet, and the names are invented
-RwTexture *MoveTextureMemoryCB(RwTexture *pTexture, void *pData);
-bool TidyUpModelInfo(CBaseModelInfo *pModelInfo, bool bQuit);
+// the RenderWare PS2 driver's plugin offsets the PS2's memory moving reads (names invented): the mesh cache in each
+// geometry (plugin 0x50f, registered at 396e78) and the sky driver's raster extension, whose first word counts the
+// DMA's references to the raster's pixels
+extern RwInt32 meshCacheGeometryOffset;
+extern RwInt32 skyRasterExt;
+
+// 0x243C40 (name invented): a native geometry's instanced meshes move, those no DMA packet is using (their
+// PS2All header's refCnt), with their DMA chain's data kept quadword aligned and its ref tags moved with it
+bool MoveGeometryInstanceMemory(RpGeometry *pGeom, bool bQuit)
+{
+    RwUInt32 i;
+
+    if (!(pGeom->flags & rpGEOMETRYNATIVE))
+        return false;
+
+    RwMeshCache *pMeshCache = *(RwMeshCache **)((RwUInt8 *)pGeom + meshCacheGeometryOffset);
+    if (pMeshCache == NULL)
+        return false;
+
+    for (i = 0; i < pMeshCache->lengthOfMeshesArray; i++)
+    {
+        RwResEntry **ppEntry = &pMeshCache->meshes[i];
+        if (*ppEntry == NULL)
+            continue;
+
+        rwPS2AllResEntryHeader *pHeader = (rwPS2AllResEntryHeader *)(*ppEntry + 1);
+        if (pHeader->refCnt > 0)
+            continue;
+
+        void *pData = pHeader->data;
+        if (pData == NULL)
+        {
+            RwResEntry *pNewEntry = (RwResEntry *)CMemoryMgr::MoveMemory(*ppEntry);
+            if (*ppEntry != pNewEntry)
+            {
+                *ppEntry = pNewEntry;
+                if (bQuit)
+                    return true;
+            }
+        }
+
+        RwResEntry *pNewEntry = (RwResEntry *)CMemoryMgr::MoveMemory(*ppEntry, &pData, 64);
+        if (pNewEntry != *ppEntry)
+        {
+            *ppEntry = pNewEntry;
+            pHeader = (rwPS2AllResEntryHeader *)(*ppEntry + 1);
+            s_native offset = (RwUInt8 *)pData - (RwUInt8 *)pHeader->data;
+            pHeader->data = (RwUInt128 *)pData;
+            RelocateDmaChain((uint32 *)pHeader->data, offset);
+            if (bQuit)
+                return true;
+        }
+    }
+
+    return false;
+}
+
+// 0x243DA0 (name as Vice City's): an atomic's geometry's materials list, morph target, meshes and instance data
+bool MoveAtomicMemory(RpAtomic *pAtomic, bool bQuit)
+{
+    RpMeshHeader *pOldMesh;
+    RpGeometry *pGeom = pAtomic->geometry;
+
+    if (MoveMem((void **)&pGeom->matList.materials) && bQuit)
+        return true;
+
+    RpMorphTarget *pMorphTarget = (RpMorphTarget *)CMemoryMgr::MoveMemory(pGeom->morphTarget);
+    if (pMorphTarget != pGeom->morphTarget)
+    {
+        s_native offset = (RwUInt8 *)pMorphTarget - (RwUInt8 *)pGeom->morphTarget;
+        pGeom->morphTarget = pMorphTarget;
+        if (pGeom->morphTarget->verts)
+            pGeom->morphTarget->verts = (RwV3d *)((RwUInt8 *)pGeom->morphTarget->verts + offset);
+        if (pGeom->morphTarget->normals)
+            pGeom->morphTarget->normals = (RwV3d *)((RwUInt8 *)pGeom->morphTarget->normals + offset);
+        if (bQuit)
+            return true;
+    }
+
+    pOldMesh = pGeom->mesh;
+    if (MoveMem((void **)&pGeom->mesh))
+    {
+        RpMesh *pMesh;
+        int32 i;
+        s_native offset = (RwUInt8 *)pGeom->mesh - (RwUInt8 *)pOldMesh;
+        pMesh = (RpMesh *)(pGeom->mesh + 1);
+        for (i = 0; i < pGeom->mesh->numMeshes; i++, pMesh++)
+        {
+            if (pMesh->indices)
+                pMesh->indices = (RwImVertexIndex *)((RwUInt8 *)pMesh->indices + offset);
+        }
+        if (bQuit)
+            return true;
+    }
+
+    return MoveGeometryInstanceMemory(pGeom, bQuit);
+}
+
+// 0x243F70 (name as Vice City's): a clump's atomics' callback, which stops at the first move when given a flag
+RpAtomic *MoveAtomicMemoryCB(RpAtomic *pAtomic, void *pData)
+{
+    if (pData)
+    {
+        if (MoveAtomicMemory(pAtomic, true))
+        {
+            *(bool *)pData = true;
+            return NULL;
+        }
+    }
+    else
+        MoveAtomicMemory(pAtomic, false);
+    return pAtomic;
+}
+
+// 0x243FD0 (name as Vice City's): a model's collision, atomic or clump atomics, and a ped's hit collision
+bool TidyUpModelInfo(CBaseModelInfo *pModelInfo, bool bQuit)
+{
+    if (pModelInfo->HasColModel() && pModelInfo->DoesItOwnTheColModel())
+    {
+        if (MoveColModelMemory(pModelInfo->GetColModel(), bQuit))
+            return true;
+    }
+
+    RwObject *pRwObject = pModelInfo->GetRwObject();
+    if (pRwObject)
+    {
+        if (RwObjectGetType(pRwObject) == rpATOMIC)
+        {
+            if (MoveAtomicMemory((RpAtomic *)pRwObject, bQuit))
+                return true;
+        }
+        if (RwObjectGetType(pRwObject) == rpCLUMP)
+        {
+            bool bMoved = false;
+            if (bQuit)
+                RpClumpForAllAtomics((RpClump *)pRwObject, MoveAtomicMemoryCB, &bMoved);
+            else
+                RpClumpForAllAtomics((RpClump *)pRwObject, MoveAtomicMemoryCB, NULL);
+            if (bMoved)
+                return true;
+        }
+    }
+
+    if (pModelInfo->GetModelType() == MI_TYPE_PED)
+    {
+        CPedModelInfo *pPedModelInfo = (CPedModelInfo *)pModelInfo;
+        if (pPedModelInfo->GetHitColModel() && MoveColModelMemory(*pPedModelInfo->GetHitColModel(), bQuit))
+            return true;
+    }
+
+    return false;
+}
+
+// 0x244130 (name as Vice City's): a texture's raster's pixels move, unless they're its own or the DMA is using them;
+// the DMA tags at its start (a qword apart, up to the first's address) have their addresses moved with them
+RwTexture *MoveTextureMemoryCB(RwTexture *pTexture, void *pData)
+{
+    RwRaster *pRaster = pTexture->raster;
+    RwInt32 *pRasterExt = (RwInt32 *)((RwUInt8 *)pRaster + skyRasterExt);
+
+    if (pRaster->originalPixels)
+    {
+        if (pRaster->originalPixels == pRaster->cpPixels)
+            return pTexture;
+        if (*pRasterExt)
+            return pTexture;
+        if (pRaster->privateFlags & 0x1E)
+            return pTexture;
+
+        uint32 *apAddresses[12];
+        int32 numAddresses;
+        RwUInt8 *pTag = pRaster->originalPixels;
+        apAddresses[0] = (uint32 *)(pTag + 4);
+        for (pTag += 64, numAddresses = 1; pTag < (RwUInt8 *)*apAddresses[0]; pTag += 64, numAddresses++)
+        {
+            apAddresses[numAddresses] = (uint32 *)(pTag + 4);
+            if (*apAddresses[numAddresses] < (uint32)pRaster->originalPixels || *apAddresses[numAddresses] > 0x8000000)
+                break;
+        }
+
+        gNumMemMoved++;
+        RwUInt8 *pNewPixels = (RwUInt8 *)CMemoryMgr::MoveMemory(pRaster->originalPixels);
+        if (pNewPixels != pRaster->originalPixels)
+        {
+            s_native offset = pNewPixels - pRaster->originalPixels;
+            for (int32 i = 0; i < numAddresses; i++)
+            {
+                apAddresses[i] += offset >> 2;
+                *apAddresses[i] += offset;
+            }
+            pRaster->cpPixels += offset;
+            if (pRaster->palette)
+                pRaster->palette += offset;
+            pRaster->originalPixels = pNewPixels;
+
+            if (pData)
+            {
+                *(bool *)pData = true;
+                return NULL;
+            }
+        }
+    }
+    return pTexture;
+}
 
 // The PS2's (244530) moves the textures (but the fonts'), the animations, the models and the buildings' and dummies'
 // geometry, as Vice City's does

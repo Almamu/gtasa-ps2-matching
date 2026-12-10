@@ -10,7 +10,7 @@
 nonmatching func_00369878, 0x18
 
 glabel func_00369878
-    /* 2699F8 00369878 1811838F */  lw         $v1, %gp_rel(D_0066C308)($gp)
+    /* 2699F8 00369878 1811838F */  lw         $v1, %gp_rel(skyRasterExt)($gp)
     /* 2699FC 0036987C 2D108000 */  daddu      $v0, $a0, $zero
     /* 269A00 00369880 21208300 */  addu       $a0, $a0, $v1
     /* 269A04 00369884 1C0085AC */  sw         $a1, 0x1C($a0)

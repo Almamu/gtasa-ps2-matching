@@ -32,7 +32,7 @@ glabel func_00396E78
     /* 297044 00396EC4 04000424 */  addiu      $a0, $zero, 0x4
     /* 297048 00396EC8 0F050524 */  addiu      $a1, $zero, 0x50F
     /* 29704C 00396ECC 36E70D0C */  jal        RpAtomicRegisterPlugin
-    /* 297050 00396ED0 F81182AF */   sw        $v0, %gp_rel(D_0066C3E8)($gp)
+    /* 297050 00396ED0 F81182AF */   sw        $v0, %gp_rel(meshCacheGeometryOffset)($gp)
     /* 297054 00396ED4 3900083C */  lui        $t0, %hi(func_003972F0)
     /* 297058 00396ED8 2D300002 */  daddu      $a2, $s0, $zero
     /* 29705C 00396EDC 2D382002 */  daddu      $a3, $s1, $zero
@@ -52,7 +52,7 @@ glabel func_00396E78
     /* 297094 00396F14 26220E0C */  jal        func_00388898
     /* 297098 00396F18 0F050424 */   addiu     $a0, $zero, 0x50F
     /* 29709C 00396F1C 25800202 */  or         $s0, $s0, $v0
-    /* 2970A0 00396F20 F811838F */  lw         $v1, %gp_rel(D_0066C3E8)($gp)
+    /* 2970A0 00396F20 F811838F */  lw         $v1, %gp_rel(meshCacheGeometryOffset)($gp)
     /* 2970A4 00396F24 FC11828F */  lw         $v0, %gp_rel(D_0066C3EC)($gp)
     /* 2970A8 00396F28 0012848F */  lw         $a0, %gp_rel(D_0066C3F0)($gp)
     /* 2970AC 00396F2C 25186200 */  or         $v1, $v1, $v0

@@ -792,12 +792,12 @@ glabel func_005238D0
     /* 424564 005243E4 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 424568 005243E8 05004010 */  beqz       $v0, .L00524400
     /* 42456C 005243EC 01000424 */   addiu     $a0, $zero, 0x1
-    /* 424570 005243F0 884C140C */  jal        func_00513220
+    /* 424570 005243F0 884C140C */  jal        ScriptNightVisionSwitch__12CPostEffectsFb
     /* 424574 005243F4 00000000 */   nop
     /* 424578 005243F8 03000010 */  b          .L00524408
     /* 42457C 005243FC 00000000 */   nop
   .L00524400:
-    /* 424580 00524400 884C140C */  jal        func_00513220
+    /* 424580 00524400 884C140C */  jal        ScriptNightVisionSwitch__12CPostEffectsFb
     /* 424584 00524404 2D200000 */   daddu     $a0, $zero, $zero
   .L00524408:
     /* 424588 00524408 F1040010 */  b          .L005257D0
@@ -809,12 +809,12 @@ glabel func_005238D0
     /* 42459C 0052441C B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 4245A0 00524420 05004010 */  beqz       $v0, .L00524438
     /* 4245A4 00524424 01000424 */   addiu     $a0, $zero, 0x1
-    /* 4245A8 00524428 944C140C */  jal        func_00513250
+    /* 4245A8 00524428 944C140C */  jal        ScriptInfraredVisionSwitch__12CPostEffectsFb
     /* 4245AC 0052442C 00000000 */   nop
     /* 4245B0 00524430 03000010 */  b          .L00524440
     /* 4245B4 00524434 00000000 */   nop
   .L00524438:
-    /* 4245B8 00524438 944C140C */  jal        func_00513250
+    /* 4245B8 00524438 944C140C */  jal        ScriptInfraredVisionSwitch__12CPostEffectsFb
     /* 4245BC 0052443C 2D200000 */   daddu     $a0, $zero, $zero
   .L00524440:
     /* 4245C0 00524440 E3040010 */  b          .L005257D0

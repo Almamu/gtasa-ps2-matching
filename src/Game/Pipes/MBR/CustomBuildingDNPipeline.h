@@ -22,6 +22,8 @@ class CCustomBuildingDNPipeline
     friend class CPlantMgr;
 
     static RxPipeline *ObjPipeline;
+    // the PS2's: the materials' PDS pipeline (0x66C658). Name invented
+    static RxPipeline *MatPipeline;
     static float m_fDNBalanceParam;
     static uint32 m_AtmDNWorkingIndex;
     static RwBool m_bCameraChange;
@@ -31,8 +33,10 @@ class CCustomBuildingDNPipeline
     friend void nvc(RpAtomic *pAtomic, RwBool bForce);
 public:
     static int32 ms_extraVertColourPluginOffset;
-private:
+public:
+    // the PS2's material callback in CCustomBuildingRenderer::AtomicSetup (4bfdb0) calls it
     static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__);
+private:
     static void *pluginExtraVertColourConstructorCB(void *object, RwInt32 offset, RwInt32 size);
     static void *pluginExtraVertColourDestructorCB(void *object, RwInt32 offset, RwInt32 size);
     static RwStream *pluginExtraVertColourStreamReadCB(RwStream *pStream, RwInt32 len, void *pData, RwInt32 offset,
@@ -51,6 +55,7 @@ public:
     static RwBool UsesThisPipeline(RpAtomic *pAtomic);
     static RwBool ExtraVertColourPluginAttach();
     static uint8 *GetExtraVertColourPtr(RpGeometry *pGeom);
+    static RwRGBA *CreateExtraVertColourPtr(RpGeometry *pGeom);  // the PS2's (4cfaf0). Name invented
     static void SetDNBalanceParam(float b) { m_fDNBalanceParam = b; }
     static float GetDNBalanceParam() { return m_fDNBalanceParam; }
     static void SetFxEnvTexture(RpMaterial *pMaterial, RwTexture *fxTexture);

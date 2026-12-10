@@ -2136,13 +2136,21 @@ main:
 - src: src/Game/Collision/ColAccel.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - __ct__13CColAccelItemFv
+  - __ct__16CColDefAccelItemFv
+  - __ct__6IplDefFv
   - addColDef__9CColAccelF6ColDef
+  - addIPLEntity__9CColAccelFPP7CEntityii
   - cacheIPLSection__9CColAccelFPP7CEntityi
   - cacheLoadCol__9CColAccelFv
+  - endCache__9CColAccelFv
   - getColDef__9CColAccelFR6ColDef
   - getIplDef__9CColAccelFi
   - isCacheLoading__9CColAccelFv
   - setIplDef__9CColAccelFi6IplDef
+  - startCache__9CColAccelFv
+  constants:
+    '@2494': 0x00668D8C
 - src: src/Game/Collision/ColModel.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6904,6 +6912,7 @@ main:
   - BurstTyre__6CPlaneFUcb
   - CountPlanesAndHelis__6CPlaneFv
   - FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb
+  - Fix__6CPlaneFv
   - InitPlaneGenerationAndRemoval__6CPlaneFv
   - IsAlreadyFlying__6CPlaneFv
   - OpenDoor__6CPlaneFP4CPedi6eDoorsfb
@@ -6920,7 +6929,7 @@ main:
     '@10688': 0x00663A00
     '@10690': 0x00663954
     '@10885': 0x006639AC
-    TEST_SLIDE_DOOR_CODE$12903: 0x0066C1C8
+    TEST_SLIDE_DOOR_CODE$12901: 0x0066C1C8
   shared:
     '@10689': 0x0066346C
     '@10883': 0x00663798
@@ -6929,7 +6938,7 @@ main:
     '@10887': 0x006639E8
     '@11134': 0x00663BA8
     '@12851': 0x006639B0
-    '@13940': 0x00663308
+    '@13938': 0x00663308
 - src: src/Game/Vehicles/WaterCreatures.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7556,7 +7565,9 @@ main:
   - FindTrafficLightTypeFromOrientation__14CTrafficLightsFf
   - FindTrafficLightType__14CTrafficLightsFP7CEntity
   - IsMITrafficLight__14CTrafficLightsFi
+  - LightForCars1_Visual__14CTrafficLightsFv
   - LightForCars1__14CTrafficLightsFv
+  - LightForCars2_Visual__14CTrafficLightsFv
   - LightForCars2__14CTrafficLightsFv
   - LightForPeds__14CTrafficLightsFv
   - ShouldCarStopForBridge__14CTrafficLightsFP8CVehicle
@@ -8835,6 +8846,7 @@ main:
   matched:
   - DisableRandomTrains__6CTrainFb
   - FindCaboose__6CTrainFP6CTrain
+  - FindCarriage__6CTrainFP6CTrainUc
   - FindClosestTrackNode__6CTrainF7CVectorPi
   - FindMaximumSpeedToStopAtStations__6CTrainFPf
   - FindNearestTrain__6CTrainF7CVectorb
@@ -8852,6 +8864,7 @@ main:
   - PreRender__6CTrainFv
   - ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi
   - ReleaseMissionTrains__6CTrainFv
+  - ReleaseOneMissionTrain__6CTrainFP6CTrain
   - RemoveAllTrains__6CTrainFv
   - RemoveMissionTrains__6CTrainFv
   - Render__6CTrainFv
@@ -8873,19 +8886,19 @@ main:
     '@13912': 0x005FEAC8
     '@13913': 0x00666EF0
     '@13914': 0x005FEAD8
-    '@15872': 0x00663A54
-    '@16248': 0x005FEAF0
-    '@16249': 0x005FEB10
-    '@16250': 0x005FEB30
-    '@16251': 0x005FEB50
+    '@15870': 0x00663A54
+    '@16246': 0x005FEAF0
+    '@16247': 0x005FEB10
+    '@16248': 0x005FEB30
+    '@16249': 0x005FEB50
     TotalLengthOfTrack: 0x007C3C40
   shared:
     '@13665': 0x00663954
     '@13667': 0x00663930
-    '@15536': 0x006634F8
-    '@15871': 0x006639F4
-    '@16149': 0x00663988
-    '@16150': 0x00663A74
+    '@15534': 0x006634F8
+    '@15869': 0x006639F4
+    '@16147': 0x00663988
+    '@16148': 0x00663A74
 - src: src/Game/Weapons/ProjectileInfo.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
@@ -9444,12 +9457,19 @@ main:
   - CanSeeWaterFromCurrArea__5CGameFv
   - DrasticTidyUpMemory__5CGameFb
   - InitialiseOnceBeforeRW__5CGameFv
+  - MoveAtomicMemoryCB__FP8RpAtomicPv
+  - MoveAtomicMemory__FP8RpAtomicb
+  - MoveColModelMemory__FR9CColModelb
+  - MoveGeometryInstanceMemory__FP10RpGeometryb
+  - MoveTextureMemoryCB__FP9RwTexturePv
   - RelocateDmaChain__FPUii
   - TidyUpMemory__5CGameFbb
+  - TidyUpModelInfo__FP14CBaseModelInfob
   constants:
-    '@14616': 0x0064CF50
-    '@14960': 0x00666220
-    bInsideFunction$14550: 0x0066B974
+    '@14657': 0x0064CF50
+    '@15266': 0x00666220
+    bInsideFunction$14591: 0x0066B974
+    gNumMemMoved: 0x0066B970
 - src: src/Game/Objects/BreakObject.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -11817,12 +11837,15 @@ main:
   - ImmediateModeRenderStatesReStore__12CPostEffectsFv
   - ImmediateModeRenderStatesSet__12CPostEffectsFv
   - ImmediateModeRenderStatesStore__12CPostEffectsFv
+  - InfraredVisionRestoreLightsForHeatObjects__12CPostEffectsFv
   - InfraredVisionSetLightsForDefaultObjects__12CPostEffectsFv
   - InfraredVisionStoreAndSetLightsForHeatObjects__12CPostEffectsFP4CPed
   - IsVisionFXActive__12CPostEffectsFv
   - NightVisionSetLights__12CPostEffectsFv
   - ScriptDarknessFilterSwitch__12CPostEffectsFbi
   - ScriptHeatHazeFXSwitch__12CPostEffectsFb
+  - ScriptInfraredVisionSwitch__12CPostEffectsFb
+  - ScriptNightVisionSwitch__12CPostEffectsFb
   - ScriptResetForEffects__12CPostEffectsFv
   constants:
     fDayNightBalanceParamOld: 0x0066C890
@@ -12601,12 +12624,17 @@ main:
   - SetFOV__5CDrawFf
 - src: src/Game/Pipes/CustomBuildingRenderer.cpp
   matched:
+  - AtomicSetup__23CCustomBuildingRendererFP8RpAtomic
+  - CustomBuildingGetMaterialEffectsCB__FP10RpMaterialPv
+  - CustomPipeAtomicSetup__23CCustomBuildingPipelineFP8RpAtomic
+  - CustomPipeMaterialSetup__23CCustomBuildingPipelineFP10RpMaterialPv
   - IsCBPCMaterialPipelineAttached__23CCustomBuildingRendererFP10RpMaterial
   - IsCBPCPipelineAttached__23CCustomBuildingRendererFP8RpAtomic
   - PluginAttach__23CCustomBuildingRendererFv
   - Shutdown__23CCustomBuildingRendererFv
 - src: src/Game/Pipes/VehicleRendererPS2.cpp
   matched:
+  - AtomicSetup__19CVehicleRendererPS2FP8RpAtomicPv
   - IsPipelineAttached__19CVehicleRendererPS2FP8RpAtomic
   - PreRenderUpdate__14CCarFXRendererFv
   - RegisterPlugins__14CCarFXRendererFv
@@ -12797,6 +12825,22 @@ main:
   - Stop__8CCreditsFv
   constants:
     '@1747': 0x00600218
+- src: src/Game/Pipes/MBR/CustomBuildingDNPipeline.cpp
+  matched:
+  - CreateExtraVertColourPtr__25CCustomBuildingDNPipelineFP10RpGeometry
+  - CustomPipeAtomicSetup__25CCustomBuildingDNPipelineFP8RpAtomic
+  - CustomPipeMaterialSetup__25CCustomBuildingDNPipelineFP10RpMaterialPv
+  - ExtraVertColourPluginAttach__25CCustomBuildingDNPipelineFv
+  - GetExtraVertColourPtr__25CCustomBuildingDNPipelineFP10RpGeometry
+  - pluginExtraVertColourConstructorCB__25CCustomBuildingDNPipelineFPvii
+  - pluginExtraVertColourDestructorCB__25CCustomBuildingDNPipelineFPvii
+  - pluginExtraVertColourStreamGetSizeCB__25CCustomBuildingDNPipelineFPCvii
+  - pluginExtraVertColourStreamReadCB__25CCustomBuildingDNPipelineFP8RwStreamiPvii
+  - pluginExtraVertColourStreamWriteCB__25CCustomBuildingDNPipelineFP8RwStreamiPCvii
+- src: src/Game/Pipes/VehiclePipelinePS2.cpp
+  matched:
+  - CustomPipeAtomicSetup__19CVehiclePipelinePS2FP8RpAtomic
+  - CustomPipeMaterialSetup__19CVehiclePipelinePS2FP10RpMaterialPv
 credits:
 - src: src/Game/Renderer/credits_overlay.cpp
   matched:

@@ -11,7 +11,7 @@ nonmatching func_00355938, 0x214
 
 glabel func_00355938
     /* 255AB8 00355938 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 255ABC 0035593C 1811828F */  lw         $v0, %gp_rel(D_0066C308)($gp)
+    /* 255ABC 0035593C 1811828F */  lw         $v0, %gp_rel(skyRasterExt)($gp)
     /* 255AC0 00355940 3000B07F */  sq         $s0, 0x30($sp)
     /* 255AC4 00355944 2000B17F */  sq         $s1, 0x20($sp)
     /* 255AC8 00355948 2D80A000 */  daddu      $s0, $a1, $zero
@@ -30,7 +30,7 @@ glabel func_00355938
     /* 255AF8 00355978 80004230 */  andi       $v0, $v0, 0x80
     /* 255AFC 0035597C 6D004054 */  bnel       $v0, $zero, .L00355B34
     /* 255B00 00355980 3000B07B */   lq        $s0, 0x30($sp)
-    /* 255B04 00355984 1811828F */  lw         $v0, %gp_rel(D_0066C308)($gp)
+    /* 255B04 00355984 1811828F */  lw         $v0, %gp_rel(skyRasterExt)($gp)
     /* 255B08 00355988 21880202 */  addu       $s1, $s0, $v0
     /* 255B0C 0035598C 0000238E */  lw         $v1, 0x0($s1)
     /* 255B10 00355990 09006058 */  blezl      $v1, .L003559B8

@@ -613,7 +613,7 @@ glabel func_004D4470
     /* 3D4E8C 004D4D0C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3D4E90 004D4D10 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3D4E94 004D4D14 B4E02590 */  lbu        $a1, %lo(D_006FE0B4)($at)
-    /* 3D4E98 004D4D18 34E40A0C */  jal        func_002B90D0
+    /* 3D4E98 004D4D18 34E40A0C */  jal        FindCarriage__6CTrainFP6CTrainUc
     /* 3D4E9C 004D4D1C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D4EA0 004D4D20 07004010 */  beqz       $v0, .L004D4D40
     /* 3D4EA4 004D4D24 00000000 */   nop
@@ -1618,7 +1618,7 @@ glabel func_004D4470
     /* 3D5CA4 004D5B24 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3D5CA8 004D5B28 03004010 */  beqz       $v0, .L004D5B38
     /* 3D5CAC 004D5B2C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3D5CB0 004D5B30 F4E30A0C */  jal        func_002B8FD0
+    /* 3D5CB0 004D5B30 F4E30A0C */  jal        ReleaseOneMissionTrain__6CTrainFP6CTrain
     /* 3D5CB4 004D5B34 00000000 */   nop
   .L004D5B38:
     /* 3D5CB8 004D5B38 89010010 */  b          .L004D6160

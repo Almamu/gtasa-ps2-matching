@@ -10,7 +10,7 @@
 nonmatching func_004C0110, 0x8
 
 glabel func_004C0110
-    /* 3C0290 004C0110 BC3E1308 */  j          func_004CFAF0
+    /* 3C0290 004C0110 BC3E1308 */  j          CreateExtraVertColourPtr__25CCustomBuildingDNPipelineFP10RpGeometry
     /* 3C0294 004C0114 00000000 */   nop
 endlabel func_004C0110
     /* 3C0298 004C0118 00000000 */  nop
