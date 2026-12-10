@@ -13,7 +13,7 @@ glabel func_00243370
     /* 1434F0 00243370 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 1434F4 00243374 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1434F8 00243378 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1434FC 0024337C 8C1E090C */  jal        func_00247A30
+    /* 1434FC 0024337C 8C1E090C */  jal        CheckPadsConnected__Fv
     /* 143500 00243380 0000B07F */   sq        $s0, 0x0($sp)
     /* 143504 00243384 6812090C */  jal        func_002449A0
     /* 143508 00243388 00000000 */   nop

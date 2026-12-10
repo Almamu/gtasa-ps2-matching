@@ -21,7 +21,7 @@ glabel DrawBackground__12CMenuManagerFv
     /* 134070 00233EF0 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 134074 00233EF4 2D808000 */  daddu      $s0, $a0, $zero
     /* 134078 00233EF8 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 13407C 00233EFC 4C04090C */  jal        func_00241130
+    /* 13407C 00233EFC 4C04090C */  jal        CheckControllerDisconnected__12CMenuManagerFUc
     /* 134080 00233F00 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 134084 00233F04 03004010 */  beqz       $v0, .L00233F14
     /* 134088 00233F08 00000000 */   nop
@@ -375,7 +375,7 @@ glabel DrawBackground__12CMenuManagerFv
     /* 1345A0 00234420 00000000 */   nop
     /* 1345A4 00234424 2D200002 */  daddu      $a0, $s0, $zero
     /* 1345A8 00234428 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1345AC 0023442C A404090C */  jal        func_00241290
+    /* 1345AC 0023442C A404090C */  jal        DisplayHelperTextPS2__12CMenuManagerFScUc
     /* 1345B0 00234430 2D300000 */   daddu     $a2, $zero, $zero
   .L00234434:
     /* 1345B4 00234434 6000BFDF */  ld         $ra, 0x60($sp)

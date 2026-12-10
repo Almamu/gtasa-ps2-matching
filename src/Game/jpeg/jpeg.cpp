@@ -282,13 +282,14 @@ bool8 JPegDecompressToVramFromBuffer(RwRaster *pRaster, char **buffer)
 
 // The PS2's (JPEG.PM, 0x8A2210; our name): picture Index of the gallery's memory card file pFilename, each in a
 // slot of JPEG_CARD_SLOT_SIZE bytes
-#define JPEG_CARD_DIRECTORY "/BESLES-52541GTA50000"  // our name
+// the directory, in 0x70 bytes: the game's string runs on in zeros up to the next constant (0x8A2410-0x8A2480; our name)
+static const char JpegCardDirectory[0x70] = "/BESLES-52541GTA50000";
 #define JPEG_CARD_SLOT_SIZE 0x14000  // our name
 bool8 JPegDecompressToVramFromMemoryCard(RwRaster *pRaster, const char *pFilename, int32 Index)
 {
     jpeg_source_mgr src_mgr;
 
-    if (McChangeDirectory(0, JPEG_CARD_DIRECTORY) != sceMcResSucceed)
+    if (McChangeDirectory(0, JpegCardDirectory) != sceMcResSucceed)
         return false;
 
     gFileId = McOpenFile(0, pFilename, SCE_RDONLY);

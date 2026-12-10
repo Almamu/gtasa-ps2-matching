@@ -1,1 +1,4 @@
 // Known symbols of MC.PM
+// the card directory strings: the code refers to SAVE_CARD_DIRECTORY + 1 (D_00899341/D_00899441)
+D_00899340 = 0x00899340;
+D_00899440 = 0x00899440;

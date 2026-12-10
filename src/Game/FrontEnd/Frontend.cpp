@@ -69,6 +69,8 @@ void EmptyFrontendFunction2() // real name unknown: an empty function nothing ca
 // original's files before AnimManager.cpp, its first direct reference, call (#3752)
 
 #include "../Audio/AEUserRadioTrackManager.h"
+#include "../Core/CodeOverlay.h"
+#include "../SaveLoad/MemoryCard.h"
 
 // The numbers left bare in this file (#4452) are the menus' layout: places and sizes on the DEFAULT_HUD_WIDTH x
 // DEFAULT_HUD_HEIGHT screen that StretchX/StretchY scale, font scales, CRGBA components and full alpha, and fade steps,
@@ -3456,4 +3458,90 @@ void CMenuManager::SmallMessageScreen(const char *pMsg, bool bFlag2, bool bRende
             AsciiToGxtChar(TheText.GetLoadedCDErrorText(), pMessageString);
     }
     CFont::PrintString(320.0f, y_position, pMessageString);
+}
+
+// The PS2's (0x240DB0): the mission pack's script (SCR<n>.SCM) has to be on the memory card. Without it a menu asks
+// for the card (INSMCP) until the script is found, or the player picks the main game
+bool8 CMenuManager::CheckMissionPackValidMenu()
+{
+    LoadCodeOverlay("mc.pm", _overlay_load);
+    TheMemoryCard.PopulateSlotInfo(0);
+    sprintf(gString, "SCR%d.SCM", CGame::bMissionPackGame);
+    int32 file = McOpenFile(0, gString, SCE_RDONLY);
+    if (file >= 0)
+    {
+        McCloseFile(file);
+        ForgetCodeOverlay();
+        return true;
+    }
+
+    uint8 state = 2;
+    uint8 menu = CMenuSystem::CreateNewMenu(0, NULL, 170.0f, 310.0f, 300.0f, 1, 1, 1, 0);
+    CMenuSystem::InsertMenu(menu, 0, NULL, "FEM_RET", "FEM_SNG", NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+                            NULL);
+    CTimer::StartUserPause();
+
+    uint8 result;
+    while ((result = state) == 2)
+    {
+        DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255);
+        CRGBA white(255, 255, 255, 255);  // made and unused (0x240EF0)
+        CRGBA black(0, 0, 0, 255);
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, 640.0f, 448.0f), black);
+        SmallMessageScreen("INSMCP", false, true);
+        CheckPadsConnected();
+        AudioEngine.Service();
+        if (!CheckControllerDisconnected(false))
+        {
+            CMenuSystem::Process(-99);
+            DisplayHelperTextPS2(0, true);
+            TheMemoryCard.PopulateSlotInfo(0);
+            sprintf(gString, "SCR%d.SCM", CGame::bMissionPackGame);
+            file = McOpenFile(0, gString, SCE_RDONLY);
+            if (file >= 0)
+            {
+                state = 1;
+                McCloseFile(file);
+            }
+            if (state != 1)
+            {
+                switch (CMenuSystem::CheckForAccept(menu))
+                {
+                case 1:
+                    CGame::bMissionPackGame = 0;
+                    state = 0;
+                    DoSettingsBeforeStartingAGame();
+                    break;
+                case 0:
+                    state = 2;
+                    break;
+                case -99:  // nothing chosen yet
+                    break;
+                }
+            }
+        }
+        RenderFontBuffer();
+        DoRWStuffEndOfFrame();
+    }
+
+    CTimer::EndUserPause();
+    CMenuSystem::SwitchOffMenu(menu);
+    ForgetCodeOverlay();
+
+    if (result == 0)
+    {
+        CGame::bMissionPackGame = 0;
+        FrontEndMenuManager.MessageScreen("RESTART", true, false);
+        DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0);
+        DoRWStuffEndOfFrame();
+        FrontEndMenuManager.DoSettingsBeforeStartingAGame();
+        m_field33 = false;
+        return false;
+    }
+
+    FrontEndMenuManager.MessageScreen("FELM_WR", true, false);
+    DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0);
+    DoRWStuffEndOfFrame();
+    m_field33 = false;
+    return true;
 }

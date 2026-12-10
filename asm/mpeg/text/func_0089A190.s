@@ -33,7 +33,7 @@ glabel func_0089A190
     /* C860 0089A1E0 5F000010 */  b          .L0089A360
     /* C864 0089A1E4 23F03E02 */   subu      $fp, $s1, $fp
   .L0089A1E8:
-    /* C868 0089A1E8 8C1E090C */  jal        func_00247A30
+    /* C868 0089A1E8 8C1E090C */  jal        CheckPadsConnected__Fv
     /* C86C 0089A1EC 00000000 */   nop
     /* C870 0089A1F0 0500A016 */  bnez       $s5, .L0089A208
     /* C874 0089A1F4 2A081E02 */   slt       $at, $s0, $fp

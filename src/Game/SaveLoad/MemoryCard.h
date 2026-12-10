@@ -27,6 +27,25 @@ struct sceMcTblGetDir
     unsigned char EntryName[32];
 } __attribute__((aligned(64)));
 
+// the directory entries' attributes (libmc.h)
+#define sceMcFileAttrClosed 0x0080
+
+// libcdvd's (the SDK's libcdvd.h) and libscf's (libscf.h)
+struct sceCdCLOCK
+{
+    unsigned char stat;
+    unsigned char second;
+    unsigned char minute;
+    unsigned char hour;
+    unsigned char pad;
+    unsigned char day;
+    unsigned char month;
+    unsigned char year;
+};
+extern "C" void sceScfGetLocalTimefromRTC(sceCdCLOCK *rtc);
+
+class CDate;
+
 typedef int _iconVu0IVECTOR[4];
 typedef float _iconVu0FVECTOR[4];
 
@@ -66,6 +85,7 @@ enum
     MC_ERR_GETDIR_NOENTRY = 0xE,  // sceMcResNoEntry, listing the directory
     MC_ERR_DELETE = 0xF,  // (SetErrorMessage's)
     MC_ERR_SPACE = 0x18,  // (SetErrorMessage's)
+    MC_ERR_MKDIR_NOENTRY = 0x10,  // sceMcResNoEntry, making a directory
     MC_ERR_FULL = 0x11,  // sceMcResFullDevice, opening
     MC_ERR_NOENTRY = 0x12,  // sceMcResNoEntry
     MC_ERR_DENIED = 0x13,  // sceMcResDeniedPermit, opening
@@ -131,6 +151,17 @@ public:
     int8 PopulateSlotInfo(int8 cardID);
     int32 GetSlotStatus(int8 slot);
     void CopyString(const char *pSrc, char *pDst);
+    // the names from here on are invented (after GTA III's PS2 CMemoryCard's where it has one)
+    void GetLocalFileDate(int32 entry, CDate &date);
+    int32 GetSavedLevel();
+    int8 CreateDirectory(int8 cardID, const char *dir);
+    bool8 FindFileInTable(int8 cardID, const char *filename);
+    char *GetSlotSaveDate(int8 slot);
+    int32 CheckCardStateAtGameStartUp(int8 cardID);
+    bool8 ValidateSaveDirectory();
+    void SaveSlot(int8 slot);
+    void DeleteSlot(int8 slot, bool bKeepDirectory);
+    void SaveToSlot(int8 slot);
 };
 
 extern CMemoryCard TheMemoryCard;

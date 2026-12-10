@@ -596,6 +596,10 @@ public:
     void UnloadTextures();
     void MessageScreen(const char *pMsg, bool bClearScreen, bool bLoadingScreen);
     bool8 CheckMissionPackValidMenu();
+    // the PS2's (invented names): the no controller messages (NOCONTE, NOCNT2E; 0x241130) and the help text under the
+    // memory card menus (FE_HLPH...; 0x241290)
+    bool8 CheckControllerDisconnected(bool8 bTimed);
+    void DisplayHelperTextPS2(int8 type, bool8 bFlag);
     void ProcessMissionPackNewGame();
     void UserInput();
     void DoSettingsBeforeStartingAGame();
@@ -646,5 +650,7 @@ public:
 };
 
 extern CMenuManager FrontEndMenuManager;
+// the PS2's (0x247A30, invented name): checks both pads' connection
+void CheckPadsConnected();
 // Frontend.cpp's
 extern bool gbModelViewer;

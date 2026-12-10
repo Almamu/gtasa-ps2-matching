@@ -298,7 +298,7 @@ glabel func_00238320
     /* 138914 00238794 7000A0E7 */   swc1      $f0, 0x70($sp)
     /* 138918 00238798 2D208002 */  daddu      $a0, $s4, $zero
     /* 13891C 0023879C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 138920 002387A0 A404090C */  jal        func_00241290
+    /* 138920 002387A0 A404090C */  jal        DisplayHelperTextPS2__12CMenuManagerFScUc
     /* 138924 002387A4 2D300000 */   daddu     $a2, $zero, $zero
     /* 138928 002387A8 B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 13892C 002387AC 01000424 */   addiu     $a0, $zero, 0x1

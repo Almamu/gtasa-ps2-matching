@@ -124,6 +124,8 @@ char version_name[64];
 // the movie tool's table, so they're Main.cpp's or LoadMonitor.cpp's; nothing says which
 uint8 MainUnusedData[2] = {1, 1};
 #include "../SaveLoad/GenericGameStorage.h"
+#include "../SaveLoad/MemoryCard.h"
+#include "CodeOverlay.h"
 
 bool DoRWStuffStartOfFrame_Horizon(Int16 TopRed, Int16 TopGreen, Int16 TopBlue, Int16 BottomRed, Int16 BottomGreen,
                                    Int16 BottomBlue, Int16 alpha);
@@ -139,6 +141,14 @@ void EmptyMainFunction2() // real name unknown: an empty function nothing calls 
 
 void EmptyMainFunction3() // real name unknown: an empty function nothing calls (was sub_53D5E0)
 {
+}
+
+// 0x245A50 (real name unknown): loads the memory card's code overlay and initialises the card
+int32 InitialiseMemoryCard()
+{
+    LoadCodeOverlay("mc.pm", _overlay_load);
+    TheMemoryCard.Init();
+    return 0;
 }
 
 void IdleThread(void *pData)

@@ -51,7 +51,8 @@ static inline void MakeSaveNameSave(char *pName);
 // The end is `if (!bCloseSuccess) return false;` with FixPadsAfterSave after it: Android's line table (libGTASA.so) has
 // the test at line 392 and FixPadsAfterSave at 395 with one indent, outside the test. Written as
 // `if (bCloseSuccess) { FixPadsAfterSave(); return true; } return false;` cl kept the wrong copy of the ms_bFailed exit.
-bool CGenericGameStorage::GenericSave(int SlotNum)
+// the PS2 takes no slot: CMemoryCard::SaveSlot calls it without setting a0 (0x893908)
+bool CGenericGameStorage::GenericSave()
 {
     CSimpleVariablesSaveStructure simpleVars;
 

@@ -290,7 +290,7 @@ glabel func_0023D160
   .L0023D554:
     /* 13D6D4 0023D554 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 13D6D8 0023D558 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13D6DC 0023D55C C049220C */  jal        func_892700
+    /* 13D6DC 0023D55C C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 13D6E0 0023D560 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 13D6E4 0023D564 3C160200 */  dsll32     $v0, $v0, 24
     /* 13D6E8 0023D568 3F160200 */  dsra32     $v0, $v0, 24
@@ -479,7 +479,7 @@ glabel func_0023D160
   .L0023D7F8:
     /* 13D978 0023D7F8 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 13D97C 0023D7FC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13D980 0023D800 C049220C */  jal        func_892700
+    /* 13D980 0023D800 C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 13D984 0023D804 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 13D988 0023D808 3C160200 */  dsll32     $v0, $v0, 24
     /* 13D98C 0023D80C 3F160200 */  dsra32     $v0, $v0, 24
@@ -594,7 +594,7 @@ glabel func_0023D160
   .L0023D984:
     /* 13DB04 0023D984 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 13DB08 0023D988 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13DB0C 0023D98C C049220C */  jal        func_892700
+    /* 13DB0C 0023D98C C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 13DB10 0023D990 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 13DB14 0023D994 3C160200 */  dsll32     $v0, $v0, 24
     /* 13DB18 0023D998 3F160200 */  dsra32     $v0, $v0, 24
@@ -606,7 +606,7 @@ glabel func_0023D160
     /* 13DB30 0023D9B0 5E0002A2 */   sb        $v0, 0x5E($s0)
   .L0023D9B4:
     /* 13DB34 0023D9B4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13DB38 0023D9B8 C049220C */  jal        func_892700
+    /* 13DB38 0023D9B8 C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 13DB3C 0023D9BC 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 13DB40 0023D9C0 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 13DB44 0023D9C4 3F1E0300 */  dsra32     $v1, $v1, 24
@@ -903,7 +903,7 @@ glabel func_0023D160
     /* 13DF58 0023DDD8 FF002332 */   andi      $v1, $s1, 0xFF
     /* 13DF5C 0023DDDC 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 13DF60 0023DDE0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13DF64 0023DDE4 C049220C */  jal        func_892700
+    /* 13DF64 0023DDE4 C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 13DF68 0023DDE8 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 13DF6C 0023DDEC 01001164 */  daddiu     $s1, $zero, 0x1
     /* 13DF70 0023DDF0 FF002332 */  andi       $v1, $s1, 0xFF
@@ -1076,7 +1076,7 @@ glabel func_0023D160
     /* 13E1C0 0023E040 400783A3 */   sb        $v1, %gp_rel(D_0066B930)($gp)
   .L0023E044:
     /* 13E1C4 0023E044 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13E1C8 0023E048 C049220C */  jal        func_892700
+    /* 13E1C8 0023E048 C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 13E1CC 0023E04C 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 13E1D0 0023E050 7C3C220C */  jal        func_88F1F0
     /* 13E1D4 0023E054 73010482 */   lb        $a0, 0x173($s0)

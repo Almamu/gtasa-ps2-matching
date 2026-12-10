@@ -170,13 +170,13 @@ glabel PopulateSlotInfo__11CMemoryCardFSc
     /* 4FD4 00892954 8400153C */  lui        $s5, %hi(ms_Slots__19CGenericGameStorage)
     /* 4FD8 00892958 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 4FDC 0089295C 8400163C */  lui        $s6, %hi(ms_SlotFileName__19CGenericGameStorage)
-    /* 4FE0 00892960 8400023C */  lui        $v0, %hi(D_0083D660)
-    /* 4FE4 00892964 84001E3C */  lui        $fp, %hi(D_0083D660 + 0x1)
-    /* 4FE8 00892968 60D64224 */  addiu      $v0, $v0, %lo(D_0083D660)
+    /* 4FE0 00892960 8400023C */  lui        $v0, %hi(ms_SlotSaveDate__19CGenericGameStorage)
+    /* 4FE4 00892964 84001E3C */  lui        $fp, %hi(ms_SlotSaveDate__19CGenericGameStorage + 0x1)
+    /* 4FE8 00892968 60D64224 */  addiu      $v0, $v0, %lo(ms_SlotSaveDate__19CGenericGameStorage)
     /* 4FEC 0089296C D000A0A3 */  sb         $zero, 0xD0($sp)
     /* 4FF0 00892970 70D4B526 */  addiu      $s5, $s5, %lo(ms_Slots__19CGenericGameStorage)
     /* 4FF4 00892974 90D4D626 */  addiu      $s6, $s6, %lo(ms_SlotFileName__19CGenericGameStorage)
-    /* 4FF8 00892978 61D6DE27 */  addiu      $fp, $fp, %lo(D_0083D660 + 0x1)
+    /* 4FF8 00892978 61D6DE27 */  addiu      $fp, $fp, %lo(ms_SlotSaveDate__19CGenericGameStorage + 0x1)
     /* 4FFC 0089297C C000A2AF */  sw         $v0, 0xC0($sp)
   .L00892980:
     /* 5000 00892980 D000A283 */  lb         $v0, 0xD0($sp)
@@ -220,7 +220,7 @@ glabel PopulateSlotInfo__11CMemoryCardFSc
     /* 5090 00892A10 E000A427 */   addiu     $a0, $sp, 0xE0
     /* 5094 00892A14 2D202002 */  daddu      $a0, $s1, $zero
     /* 5098 00892A18 2D280002 */  daddu      $a1, $s0, $zero
-    /* 509C 00892A1C A041220C */  jal        func_00890680
+    /* 509C 00892A1C A041220C */  jal        GetLocalFileDate__11CMemoryCardFiR5CDate
     /* 50A0 00892A20 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 50A4 00892A24 F000A227 */  addiu      $v0, $sp, 0xF0
     /* 50A8 00892A28 E000A38F */  lw         $v1, 0xE0($sp)

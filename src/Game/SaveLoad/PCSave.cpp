@@ -33,7 +33,7 @@ Int8 C_PcSave::SaveSlot(int8 SlotNum)
     InitUserDirectories();
     CGenericGameStorage::DoGameSpecificStuffBeforeSave();
 
-    if (CGenericGameStorage::GenericSave(0))
+    if (CGenericGameStorage::GenericSave())
         return NO_ERR_SUCCESS;
 
     return SAVE_NOT_SUCCESS_WRITE_ERR;

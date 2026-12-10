@@ -117,10 +117,10 @@ glabel func_002409B0
   .L00240B4C:
     /* 140CCC 00240B4C 50ED090C */  jal        Update__6CTimerFv
     /* 140CD0 00240B50 00000000 */   nop
-    /* 140CD4 00240B54 8C1E090C */  jal        func_00247A30
+    /* 140CD4 00240B54 8C1E090C */  jal        CheckPadsConnected__Fv
     /* 140CD8 00240B58 00000000 */   nop
     /* 140CDC 00240B5C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 140CE0 00240B60 4C04090C */  jal        func_00241130
+    /* 140CE0 00240B60 4C04090C */  jal        CheckControllerDisconnected__12CMenuManagerFUc
     /* 140CE4 00240B64 01000524 */   addiu     $a1, $zero, 0x1
     /* 140CE8 00240B68 6F004014 */  bnez       $v0, .L00240D28
     /* 140CEC 00240B6C 00000000 */   nop
@@ -222,7 +222,7 @@ glabel func_002409B0
     /* 140E50 00240CD0 9DFF0424 */   addiu     $a0, $zero, -0x63
     /* 140E54 00240CD4 2D208002 */  daddu      $a0, $s4, $zero
     /* 140E58 00240CD8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 140E5C 00240CDC A404090C */  jal        func_00241290
+    /* 140E5C 00240CDC A404090C */  jal        DisplayHelperTextPS2__12CMenuManagerFScUc
     /* 140E60 00240CE0 01000624 */   addiu     $a2, $zero, 0x1
     /* 140E64 00240CE4 80B1140C */  jal        CheckForAccept__11CMenuSystemFUc
     /* 140E68 00240CE8 2D200002 */   daddu     $a0, $s0, $zero

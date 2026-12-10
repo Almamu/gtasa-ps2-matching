@@ -17,23 +17,23 @@ glabel func_008A2340
     /* 149D0 008A2350 2D100000 */   daddu     $v0, $zero, $zero
     /* 149D4 008A2354 00000000 */  nop
   .L008A2358:
-    /* 149D8 008A2358 8A00023C */  lui        $v0, %hi(func_008A1A60)
-    /* 149DC 008A235C 601A4224 */  addiu      $v0, $v0, %lo(func_008A1A60)
+    /* 149D8 008A2358 8A00023C */  lui        $v0, %hi(InitSource__FP22jpeg_decompress_struct)
+    /* 149DC 008A235C 601A4224 */  addiu      $v0, $v0, %lo(InitSource__FP22jpeg_decompress_struct)
     /* 149E0 008A2360 8A00033C */  lui        $v1, %hi(BufferFillInputBuffer__FP22jpeg_decompress_struct)
     /* 149E4 008A2364 1800A2AF */  sw         $v0, 0x18($sp)
     /* 149E8 008A2368 801A6324 */  addiu      $v1, $v1, %lo(BufferFillInputBuffer__FP22jpeg_decompress_struct)
     /* 149EC 008A236C 8A00023C */  lui        $v0, %hi(func_008A1AF0)
     /* 149F0 008A2370 1C00A3AF */  sw         $v1, 0x1C($sp)
     /* 149F4 008A2374 F01A4224 */  addiu      $v0, $v0, %lo(func_008A1AF0)
-    /* 149F8 008A2378 8A00033C */  lui        $v1, %hi(func_0089DF40)
+    /* 149F8 008A2378 8A00033C */  lui        $v1, %hi(jpeg_resync_to_restart__FP22jpeg_decompress_structi)
     /* 149FC 008A237C 2000A2AF */  sw         $v0, 0x20($sp)
-    /* 14A00 008A2380 40DF6324 */  addiu      $v1, $v1, %lo(func_0089DF40)
-    /* 14A04 008A2384 8A00023C */  lui        $v0, %hi(func_008A1A70)
+    /* 14A00 008A2380 40DF6324 */  addiu      $v1, $v1, %lo(jpeg_resync_to_restart__FP22jpeg_decompress_structi)
+    /* 14A04 008A2384 8A00023C */  lui        $v0, %hi(TermSource__FP22jpeg_decompress_struct)
     /* 14A08 008A2388 2400A3AF */  sw         $v1, 0x24($sp)
-    /* 14A0C 008A238C 701A4224 */  addiu      $v0, $v0, %lo(func_008A1A70)
+    /* 14A0C 008A238C 701A4224 */  addiu      $v0, $v0, %lo(TermSource__FP22jpeg_decompress_struct)
     /* 14A10 008A2390 1000A527 */  addiu      $a1, $sp, 0x10
     /* 14A14 008A2394 2800A2AF */  sw         $v0, 0x28($sp)
-    /* 14A18 008A2398 D487220C */  jal        func_008A1F50
+    /* 14A18 008A2398 D487220C */  jal        JPegDecompressToRaster__FP8RwRasterR15jpeg_source_mgr
     /* 14A1C 008A239C B81A80AF */   sw        $zero, 0x1AB8($gp) /* Failed to symbolize address 0x0066CCA8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 14A20 008A23A0 01000224 */  addiu      $v0, $zero, 0x1
     /* 14A24 008A23A4 00000000 */  nop

@@ -19,7 +19,7 @@ glabel func_00241E90
     /* 142028 00241EA8 2000B27F */  sq         $s2, 0x20($sp)
     /* 14202C 00241EAC 2D980000 */  daddu      $s3, $zero, $zero
     /* 142030 00241EB0 1000B17F */  sq         $s1, 0x10($sp)
-    /* 142034 00241EB4 C049220C */  jal        func_892700
+    /* 142034 00241EB4 C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 142038 00241EB8 0000B07F */   sq        $s0, 0x0($sp)
     /* 14203C 00241EBC 3C160200 */  dsll32     $v0, $v0, 24
     /* 142040 00241EC0 3F160200 */  dsra32     $v0, $v0, 24

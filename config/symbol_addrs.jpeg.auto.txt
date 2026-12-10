@@ -2,6 +2,9 @@
 // overlay and what they reference
 McRead__FiPvi = 0x003D7A00;
 McSeek__Fiii = 0x003D7A60;
+jpeg_resync_to_restart__FP22jpeg_decompress_structi = 0x0089DF40; // type:func
+InitSource__FP22jpeg_decompress_struct = 0x008A1A60; // type:func
+TermSource__FP22jpeg_decompress_struct = 0x008A1A70; // type:func
 BufferFillInputBuffer__FP22jpeg_decompress_struct = 0x008A1A80; // type:func
 HDFillInputBuffer__FP22jpeg_decompress_struct = 0x008A1B00; // type:func
 HDSkipInputData__FP22jpeg_decompress_structl = 0x008A1B70; // type:func
@@ -10,3 +13,5 @@ BufferEmptyOutputBuffer__FP20jpeg_compress_struct = 0x008A1BB0; // type:func
 BufferTermDestination__FP20jpeg_compress_struct = 0x008A1C30; // type:func
 JPegCompressScreen__FP8RwCameraR20jpeg_destination_mgr = 0x008A1C90; // type:func
 JPegCompressScreenToBuffer__FP8RwCameraPPcPUi = 0x008A1EE0; // type:func
+JPegDecompressToRaster__FP8RwRasterR15jpeg_source_mgr = 0x008A1F50; // type:func
+JPegDecompressToVramFromMemoryCard__FP8RwRasterPCci = 0x008A2210; // type:func

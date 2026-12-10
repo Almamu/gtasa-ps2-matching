@@ -26,7 +26,7 @@ glabel func_002408B0
     /* 140A64 002408E4 FC17090C */  jal        DoRWStuffStartOfFrame__Fsssssss
     /* 140A68 002408E8 0000B07F */   sq        $s0, 0x0($sp)
     /* 140A6C 002408EC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 140A70 002408F0 4C04090C */  jal        func_00241130
+    /* 140A70 002408F0 4C04090C */  jal        CheckControllerDisconnected__12CMenuManagerFUc
     /* 140A74 002408F4 01000524 */   addiu     $a1, $zero, 0x1
     /* 140A78 002408F8 0E004014 */  bnez       $v0, .L00240934
     /* 140A7C 002408FC 00000000 */   nop

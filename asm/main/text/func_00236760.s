@@ -532,7 +532,7 @@ glabel func_00236760
     /* 137094 00236F14 01000224 */   addiu     $v0, $zero, 0x1
     /* 137098 00236F18 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 13709C 00236F1C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1370A0 00236F20 C049220C */  jal        func_892700
+    /* 1370A0 00236F20 C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 1370A4 00236F24 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 1370A8 00236F28 3C160200 */  dsll32     $v0, $v0, 24
     /* 1370AC 00236F2C 3F160200 */  dsra32     $v0, $v0, 24
@@ -971,7 +971,7 @@ glabel func_00236760
     /* 137738 002375B8 2B101500 */  sltu       $v0, $zero, $s5
     /* 13773C 002375BC 2D208002 */  daddu      $a0, $s4, $zero
     /* 137740 002375C0 01004538 */  xori       $a1, $v0, 0x1
-    /* 137744 002375C4 A404090C */  jal        func_00241290
+    /* 137744 002375C4 A404090C */  jal        DisplayHelperTextPS2__12CMenuManagerFScUc
     /* 137748 002375C8 2D300000 */   daddu     $a2, $zero, $zero
     /* 13774C 002375CC B8A20A0C */  jal        SetFontStyle__5CFontFUc
     /* 137750 002375D0 03000424 */   addiu     $a0, $zero, 0x3
@@ -1061,7 +1061,7 @@ glabel func_00236760
     /* 137890 00237710 EF020010 */  b          .L002382D0
     /* 137894 00237714 2B181100 */   sltu      $v1, $zero, $s1
   .L00237718:
-    /* 137898 00237718 8C1E090C */  jal        func_00247A30
+    /* 137898 00237718 8C1E090C */  jal        CheckPadsConnected__Fv
     /* 13789C 0023771C 00000000 */   nop
     /* 1378A0 00237720 50ED090C */  jal        Update__6CTimerFv
     /* 1378A4 00237724 00000000 */   nop
@@ -1767,7 +1767,7 @@ glabel func_00236760
     /* 1382CC 0023814C 00000000 */   nop
     /* 1382D0 00238150 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 1382D4 00238154 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1382D8 00238158 C049220C */  jal        func_892700
+    /* 1382D8 00238158 C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 1382DC 0023815C 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 1382E0 00238160 3C1E0200 */  dsll32     $v1, $v0, 24
     /* 1382E4 00238164 3F1E0300 */  dsra32     $v1, $v1, 24

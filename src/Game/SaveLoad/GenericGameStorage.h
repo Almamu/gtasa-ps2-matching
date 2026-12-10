@@ -23,7 +23,7 @@ extern uint32 TimeStartedCountingForFade;
 #define NUM_SAVE_SLOTS 8  // real name unknown
 // a slot's date and time line (ms_SlotSaveDate), and the load file's names (ms_LoadFileName and
 // ms_LoadFileNameWithPath: PC's 100 bytes, Android's MAX_PATH); the other file names are MAX_PATH long
-#define SAVE_SLOT_DATE_LENGTH 70  // real name unknown
+#define SAVE_SLOT_DATE_LENGTH 30  // real name unknown: 30-byte rows on the PS2 (MC.PM, 0x892DB0); PC's are 70
 // the memory card file names (ms_ValidSaveName at 0x83D430, ms_SaveFileNameJustSaved at 0x83D450): GenericSave copies
 // 29 characters (MC.PM, 0x88DD5C) where PC copies MAX_PATH - 1
 #define SAVE_CARD_NAME_LENGTH 30  // real name unknown
@@ -84,7 +84,7 @@ public:
         SLERROR_LOAD,
         SLERROR_SYNC,
     };
-    static bool GenericSave(int SlotNum);
+    static bool GenericSave();
     static bool GenericLoad(bool &bWrongVersion);
     // PC's takes only the slot (CMenuManager::ProcessFileActions pushes one argument)
     static bool CheckSlotDataValid(int SlotNumber);

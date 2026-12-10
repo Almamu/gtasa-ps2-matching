@@ -11418,10 +11418,13 @@ main:
   - DoRWStuffStartOfFrame__Fsssssss
   - EmptyMainFunction2__Fv
   - IdleThread__FPv
+  - InitialiseMemoryCard__Fv
   - LoadingScreen__FPCcPCcPCc
   - Render2dStuffAfterFade__Fv
   - RenderEffects__Fv
   - drawMenu__Fv
+  constants:
+    '@6161': 0x00666250
 - src: src/Game/Core/Pad.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -11846,6 +11849,7 @@ main:
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
   - CalculateMapLimits__12CMenuManagerFPfPfPfPf
+  - CheckMissionPackValidMenu__12CMenuManagerFv
   - DisplaySlider__12CMenuManagerFffffffi
   - DoSettingsBeforeStartingAGame__12CMenuManagerFv
   - DrawFrontEnd__12CMenuManagerFv
@@ -11862,25 +11866,33 @@ main:
   - SwapTexturesRound__12CMenuManagerFUc
   - SwitchToNewScreen__12CMenuManagerFSc
   shared:
-    '@10686': 0x0066331C
+    '@10691': 0x0066331C
   constants:
-    '@10875': 0x00665C68
-    '@10876': 0x00665C70
-    '@10877': 0x00665C78
-    '@10878': 0x00665C80
-    '@6284': 0x005F9F88
-    '@6285': 0x005F9F98
-    '@6286': 0x005F9FA8
-    '@6287': 0x005F9FC0
-    '@6288': 0x005F9FD8
-    '@6289': 0x005F9FE8
-    '@6290': 0x005F9FF8
-    '@6291': 0x005FA010
-    '@6343': 0x0064CD20
-    '@7794': 0x006633E4
-    TexturesSwapped$6214: 0x0066B8E8
-    num_options$10607: 0x0066B934
-    oldCurrentScreen$10606: 0x00665C60
+    '@10880': 0x00665C68
+    '@10881': 0x00665C70
+    '@10882': 0x00665C78
+    '@10883': 0x00665C80
+    '@10942': 0x00665F58
+    '@10943': 0x005FA1B8
+    '@10944': 0x00665F60
+    '@10945': 0x00665F68
+    '@10946': 0x00665F70
+    '@10947': 0x005FA1C8
+    '@10948': 0x00665F78
+    '@10949': 0x00665F80
+    '@6289': 0x005F9F88
+    '@6290': 0x005F9F98
+    '@6291': 0x005F9FA8
+    '@6292': 0x005F9FC0
+    '@6293': 0x005F9FD8
+    '@6294': 0x005F9FE8
+    '@6295': 0x005F9FF8
+    '@6296': 0x005FA010
+    '@6348': 0x0064CD20
+    '@7799': 0x006633E4
+    TexturesSwapped$6219: 0x0066B8E8
+    num_options$10612: 0x0066B934
+    oldCurrentScreen$10611: 0x00665C60
 - src: src/Game/RwStuff/TxdLoad.cpp
   matched:
   - RwTexDictionaryGtaStreamRead1__FP8RwStream
@@ -12501,8 +12513,12 @@ jpeg:
   - BufferTermDestination__FP20jpeg_compress_struct
   - HDFillInputBuffer__FP22jpeg_decompress_struct
   - HDSkipInputData__FP22jpeg_decompress_structl
+  - InitSource__FP22jpeg_decompress_struct
   - JPegCompressScreenToBuffer__FP8RwCameraPPcPUi
+  - JPegDecompressToVramFromMemoryCard__FP8RwRasterPCci
+  - TermSource__FP22jpeg_decompress_struct
   constants:
+    JpegCardDirectory: 0x008A2410
     jpegBuffer: 0x008A2B80
   shared:
     gBufferId: 0x0066CCA8
@@ -12798,52 +12814,57 @@ mc:
 - src: src/Game/SaveLoad/GenericGameStorage_overlap.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - CheckDataNotCorrupt__19CGenericGameStorageFiPc
   - CheckSlotDataValid__19CGenericGameStorageFi
   - CloseFile__19CGenericGameStorageFv
-  - GenericSave__19CGenericGameStorageFi
+  - GenericSave__19CGenericGameStorageFv
   - GetNameOfSavedGame__19CGenericGameStorageFi
   - LoadWorkBuffer__19CGenericGameStorageFv
   - MakeValidSaveName__19CGenericGameStorageFi
+  - OpenFileForReading__19CGenericGameStorageFPcUi
   - OpenFileForWriting__19CGenericGameStorageFv
   - ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError
   - SaveWorkBuffer__19CGenericGameStorageFb
   constants:
-    '@4418': 0x00899700
-    '@4537': 0x00898E00
-    '@4541': 0x00898E18
-    '@4544': 0x00898E28
-    '@4549': 0x00898E38
-    '@4550': 0x00898E48
-    '@4551': 0x00898E60
-    '@4552': 0x00898E78
-    '@4554': 0x00898E88
-    '@4555': 0x00898E98
-    '@4556': 0x00898EA8
-    '@4559': 0x00898EB8
-    '@4560': 0x00898EC8
-    '@4561': 0x00898ED8
-    '@4562': 0x00898EE8
-    '@4563': 0x00898F00
-    '@4564': 0x00898F20
-    '@4565': 0x00898F40
-    '@4566': 0x008997E0
+    '@4417': 0x00899700
+    '@4536': 0x00898E00
+    '@4540': 0x00898E18
+    '@4543': 0x00898E28
+    '@4548': 0x00898E38
+    '@4549': 0x00898E48
+    '@4550': 0x00898E60
+    '@4551': 0x00898E78
+    '@4553': 0x00898E88
+    '@4554': 0x00898E98
+    '@4555': 0x00898EA8
+    '@4558': 0x00898EB8
+    '@4559': 0x00898EC8
+    '@4560': 0x00898ED8
+    '@4561': 0x00898EE8
+    '@4562': 0x00898F00
+    '@4563': 0x00898F20
+    '@4564': 0x00898F40
+    '@4565': 0x008997E0
+    '@4712': 0x00898F60
+    '@4714': 0x00898F80
   shared:
-    '@4538': 0x0066AB10
-    '@4539': 0x0066AB18
-    '@4540': 0x0066AB20
-    '@4542': 0x0066AB28
-    '@4543': 0x0066AB30
-    '@4545': 0x0066AB38
-    '@4546': 0x0066AB40
-    '@4547': 0x0066AB48
-    '@4548': 0x0066AB50
-    '@4553': 0x0066AB58
-    '@4557': 0x0066AB60
-    '@4558': 0x0066AB68
-    '@4785': 0x0066AB78
-    '@4786': 0x0066AB80
-    '@4787': 0x0066AB88
-    '@4788': 0x0066AB90
+    '@4537': 0x0066AB10
+    '@4538': 0x0066AB18
+    '@4539': 0x0066AB20
+    '@4541': 0x0066AB28
+    '@4542': 0x0066AB30
+    '@4544': 0x0066AB38
+    '@4545': 0x0066AB40
+    '@4546': 0x0066AB48
+    '@4547': 0x0066AB50
+    '@4552': 0x0066AB58
+    '@4556': 0x0066AB60
+    '@4557': 0x0066AB68
+    '@4713': 0x0066AB70
+    '@4784': 0x0066AB78
+    '@4785': 0x0066AB80
+    '@4786': 0x0066AB88
+    '@4787': 0x0066AB90
 - src: src/Game/SaveLoad/savegame_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -12923,21 +12944,28 @@ mc:
   - AsciiToSjisString__FPCcPUs
   - ChangeDirectory__11CMemoryCardFScPCc
   - CheckCardInserted__11CMemoryCardFSc
+  - CheckCardStateAtGameStartUp__11CMemoryCardFSc
   - CheckForExistingFiles__11CMemoryCardFUcUc
   - CheckForValidSave__11CMemoryCardFSc
+  - CheckSaveDirectory__11CMemoryCardFSc
   - CheckSpaceForFile__11CMemoryCardFScUi
   - ClearFileTableBuffer__11CMemoryCardFSc
   - CloseMemCardFile__11CMemoryCardFi
   - CopyString__11CMemoryCardFPCcPc
   - CreateDummyFile__11CMemoryCardFScPCc
   - CreateIconFile__11CMemoryCardFSc
+  - CreateSaveDirectory__11CMemoryCardFSc
   - DeleteMemoryCardFile__11CMemoryCardFScPCc
   - DeleteSaveDirectory__11CMemoryCardFSc
+  - DeleteSlot__11CMemoryCardFScb
   - DoesFileExist__11CMemoryCardFUcPCc
+  - FindMostRecentFileName__11CMemoryCardFScPc
   - FormatCard__11CMemoryCardFSc
   - GetEntSpace__11CMemoryCardFScPi
   - GetFileSize__11CMemoryCardFScPCc
+  - GetLocalFileDate__11CMemoryCardFiR5CDate
   - GetNumberOfGalleryPictures__11CMemoryCardFUc
+  - GetSlotSaveDate__11CMemoryCardFSc
   - GetSlotStatus__11CMemoryCardFSc
   - LoadIconFiles__11CMemoryCardFSc
   - OpenMemCardFile__11CMemoryCardFScPCci
@@ -12945,47 +12973,101 @@ mc:
   - PopulateFileTable__11CMemoryCardFScPCc
   - ReadDirectory__11CMemoryCardFScPCc
   - ReadFromMemCard__11CMemoryCardFiPvi
+  - SaveSlot__11CMemoryCardFSc
   - SetErrorMessage__11CMemoryCardFv
+  - ValidateSaveDirectory__11CMemoryCardFv
   - WritetoMemCard__11CMemoryCardFiPvi
+  - ascii2sjis__FUc
   constants:
-    '@365': 0x00898FA0
-    '@577': 0x00898FB8
-    '@580': 0x00898FD0
-    '@582': 0x00899010
-    '@584': 0x00899040
-    '@605': 0x00899080
-    '@606': 0x00899090
-    '@607': 0x008990A0
-    '@608': 0x008990B0
-    '@668': 0x008990C0
-    '@669': 0x008990D0
-    '@670': 0x008990E0
-    '@671': 0x008990F0
-    '@672': 0x00899100
-    '@673': 0x00899110
-    '@674': 0x00899120
-    '@675': 0x00899130
-    '@676': 0x00899140
-    '@677': 0x00899150
-    '@785': 0x00899160
-    '@787': 0x00899178
-    '@788': 0x00899188
-    '@830': 0x008991A0
-    '@831': 0x008991B8
-    '@832': 0x008991C8
-    '@926': 0x008991E0
-    '@965': 0x00899200
-    '@968': 0x00899220
-    ambient$585: 0x00899070
+    '@1051': 0x00899160
+    '@1053': 0x00899178
+    '@1054': 0x00899188
+    '@1096': 0x008991A0
+    '@1097': 0x008991B8
+    '@1098': 0x008991C8
+    '@1396': 0x008991E0
+    '@1435': 0x00899200
+    '@1438': 0x00899220
+    '@1683': 0x00899240
+    '@1684': 0x00899260
+    '@1685': 0x00899280
+    '@1686': 0x008992A0
+    '@1689': 0x008992C0
+    '@1690': 0x008992E0
+    '@1692': 0x008992F8
+    '@1693': 0x00899308
+    '@1694': 0x00899318
+    '@1695': 0x00899328
+    '@1696': 0x00899340
+    '@1697': 0x00899360
+    '@1700': 0x00899380
+    '@1701': 0x008993A0
+    '@1704': 0x008993C0
+    '@1814': 0x008993E0
+    '@1816': 0x008993F8
+    '@1817': 0x00899408
+    '@1818': 0x00899418
+    '@1819': 0x00899428
+    '@1820': 0x00899440
+    '@2144': 0x008994A0
+    '@2145': 0x008994C0
+    '@2146': 0x008994E0
+    '@2183': 0x00899500
+    '@2186': 0x00899520
+    '@2306': 0x00899540
+    '@2307': 0x00899560
+    '@2310': 0x00899580
+    '@2311': 0x008995A0
+    '@2361': 0x008995C0
+    '@2362': 0x008995E0
+    '@2365': 0x00899600
+    '@550': 0x00898FA0
+    '@762': 0x00898FB8
+    '@765': 0x00898FD0
+    '@767': 0x00899010
+    '@769': 0x00899040
+    '@790': 0x00899080
+    '@791': 0x00899090
+    '@792': 0x008990A0
+    '@793': 0x008990B0
+    '@853': 0x008990C0
+    '@854': 0x008990D0
+    '@855': 0x008990E0
+    '@856': 0x008990F0
+    '@857': 0x00899100
+    '@858': 0x00899110
+    '@859': 0x00899120
+    '@860': 0x00899130
+    '@861': 0x00899140
+    '@862': 0x00899150
+    ambient$770: 0x00899070
+    ascii_special: 0x00899620
+    ascii_table: 0x008996A8
   shared:
-    '@575': 0x0066ABA0
-    '@678': 0x0066ABA8
-    '@717': 0x0066ABB0
-    '@718': 0x0066ABB8
-    '@719': 0x0066ABC0
-    '@786': 0x0066ABC8
-    '@966': 0x0066ABD4
-    '@967': 0x0066ABD8
+    '@1052': 0x0066ABC8
+    '@1364': 0x0066ABD0
+    '@1436': 0x0066ABD4
+    '@1437': 0x0066ABD8
+    '@1482': 0x0066ABDC
+    '@1687': 0x0066ABE0
+    '@1688': 0x0066ABE4
+    '@1691': 0x0066ABE8
+    '@1698': 0x0066ABEC
+    '@1699': 0x0066ABF0
+    '@1702': 0x0066ABF4
+    '@1703': 0x0066ABF8
+    '@1815': 0x0066ABFC
+    '@2184': 0x0066AC6C
+    '@2185': 0x0066AC70
+    '@2308': 0x0066AC74
+    '@2309': 0x0066AC78
+    '@2363': 0x0066AC7C
+    '@2364': 0x0066AC80
+    '@760': 0x0066ABA0
+    '@863': 0x0066ABA8
+    '@902': 0x0066ABB0
+    '@903': 0x0066ABB8
+    '@904': 0x0066ABC0
     ms_SavedLevel: 0x0066C4B4
 cutscene:
 - src: src/Game/Animation/CutsceneMgr_overlay.cpp

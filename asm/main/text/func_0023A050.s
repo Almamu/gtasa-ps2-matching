@@ -377,7 +377,7 @@ glabel func_0023A050
     /* 13A714 0023A594 2D200000 */   daddu     $a0, $zero, $zero
     /* 13A718 0023A598 8400043C */  lui        $a0, %hi(TheMemoryCard)
     /* 13A71C 0023A59C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13A720 0023A5A0 C049220C */  jal        func_892700
+    /* 13A720 0023A5A0 C049220C */  jal        PopulateSlotInfo__11CMemoryCardFSc
     /* 13A724 0023A5A4 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 13A728 0023A5A8 2DB80000 */  daddu      $s7, $zero, $zero
     /* 13A72C 0023A5AC 2D200000 */  daddu      $a0, $zero, $zero

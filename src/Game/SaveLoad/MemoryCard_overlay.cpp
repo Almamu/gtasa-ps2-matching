@@ -1,3 +1,6 @@
+// MC.PM inlines calls inside inlined calls too (ValidateSaveDirectory's DeleteSaveDirectory's ChangeDirectory in SaveSlot,
+// 0x8936CC)
+#pragma inline_depth(8)
 // MC.PM inlines the small calls defined ahead of their callers (CloseMemCardFile in LoadIconFiles, 0x890458)
 #pragma auto_inline on
 // The PS2's memory card (MC.PM, from 0x88F5E0). No PC source has it: the names are invented, after GTA III's PS2
@@ -6,6 +9,10 @@
 #include "GenericGameStorage.h"
 #include "../Core/FileMgr.h"
 #include "../Maths/Maths.h"
+#include "../Text/text.h"
+#include "../Renderer/Streaming.h"
+#include "../Core/Game.h"
+#include <stdio.h>
 #include <string.h>
 
 // the save directory (our name)
@@ -496,6 +503,37 @@ void CMemoryCard::SetErrorMessage()
     }
 }
 
+// the RTC's BCD (the SDK's samples' itob and btoi)
+#define DEC_TO_BCD(i) (((uint8)((i) / 10) << 4) + (uint8)((i) % 10))
+#define BCD_TO_DEC(b) (((b) >> 4) * 10 + ((b) & 0xF))
+
+// 0x890680: the creation time of Cards[0]'s directory entry, in local time
+void CMemoryCard::GetLocalFileDate(int32 entry, CDate &date)
+{
+    CDate RtcDate;
+    sceCdCLOCK Clock;
+
+    RtcDate.Sec = Cards[0].table[entry]._Create.Sec;
+    RtcDate.Min = Cards[0].table[entry]._Create.Min;
+    RtcDate.Hour = Cards[0].table[entry]._Create.Hour;
+    RtcDate.Day = Cards[0].table[entry]._Create.Day;
+    RtcDate.Month = Cards[0].table[entry]._Create.Month;
+    RtcDate.Year = Cards[0].table[entry]._Create.Year - 2000;
+    Clock.second = DEC_TO_BCD((uint8)RtcDate.Sec);
+    Clock.minute = DEC_TO_BCD((uint8)RtcDate.Min);
+    Clock.hour = DEC_TO_BCD((uint8)RtcDate.Hour);
+    Clock.day = DEC_TO_BCD((uint8)RtcDate.Day);
+    Clock.month = DEC_TO_BCD((uint8)RtcDate.Month);
+    Clock.year = DEC_TO_BCD((uint8)RtcDate.Year);
+    sceScfGetLocalTimefromRTC(&Clock);
+    date.Sec = BCD_TO_DEC(Clock.second);
+    date.Min = BCD_TO_DEC(Clock.minute);
+    date.Hour = BCD_TO_DEC(Clock.hour);
+    date.Day = BCD_TO_DEC(Clock.day);
+    date.Month = BCD_TO_DEC(Clock.month);
+    date.Year = BCD_TO_DEC(Clock.year) + 2000;
+}
+
 // 0x890970: whether size bytes fit on the card (its free space, and a cluster more if the save directory has room)
 bool8 CMemoryCard::CheckSpaceForFile(int8 cardID, uint32 size)
 {
@@ -616,6 +654,8 @@ int8 CMemoryCard::ReadDirectory(int8 cardID, const char *path)
     return MC_ERR_NONE;
 }
 
+// CreateDummyFile is called where it would be inlined (CreateSaveDirectory, 0x892024)
+#pragma auto_inline off
 // 0x890F10: writes a file of MC_DUMMY_FILE_SIZE bytes (the work buffer's, allocated for it if there's none)
 bool8 CMemoryCard::CreateDummyFile(int8 cardID, const char *filename)
 {
@@ -645,6 +685,87 @@ bool8 CMemoryCard::CreateDummyFile(int8 cardID, const char *filename)
 
     CloseMemCardFile(file);
     return nError == MC_ERR_SUCCESS;
+}
+
+#pragma auto_inline on
+
+// 1 when date1 is later, 2 when it's earlier, 0 when they're the same
+static inline int8 CompareDates(CDate &date1, CDate &date2)
+{
+    if (date1 > date2)
+        return 1;
+    else if (date1 < date2)
+        return 2;
+    return 0;
+}
+
+// the smallest file a save is (FindMostRecentFileName and PopulateSlotInfo skip smaller ones; our name)
+#define MC_SAVE_FILE_MIN_SIZE 0x31800
+
+// 0x891070: the name of the card's most recent save (Cards[0]'s table is the one read)
+bool8 CMemoryCard::FindMostRecentFileName(int8 cardID, char *filename)
+{
+    CDate date1;
+    CDate date2;
+    int32 Command = sceMcFuncNoGetDir;
+    int32 Result;
+
+    ClearFileTableBuffer(cardID);
+    sceMcGetDir(Cards[cardID].port, 0, "*.b", 0, MC_MAX_DIRENTRIES, Cards[cardID].table);
+    sceMcSync(0, &Command, &Result);
+    if (Result >= sceMcResSucceed)
+        nError = MC_ERR_SUCCESS;
+    else if (Result == sceMcResNoFormat)
+    {
+        nError = MC_ERR_NOFORMAT;
+        return false;
+    }
+    else if (Result == sceMcResNoEntry)
+    {
+        nError = MC_ERR_GETDIR_NOENTRY;
+        return false;
+    }
+    else
+    {
+        nError = MC_ERR_NONE;
+        return false;
+    }
+
+    bool found;
+    for (int32 entry = 0; entry < MC_MAX_DIRENTRIES; entry++)
+    {
+        found = false;
+        if (Cards[0].table[entry]._Create.Sec != 0 || Cards[0].table[entry]._Create.Min != 0 ||
+            Cards[0].table[entry]._Create.Hour != 0 || Cards[0].table[entry]._Create.Day != 0 ||
+            Cards[0].table[entry]._Create.Month != 0 || Cards[0].table[entry]._Create.Year != 0)
+        {
+            CDate date;
+            GetLocalFileDate(entry, date);
+            date1.PopulateDateFields(date.Sec, date.Min, date.Hour, date.Day, date.Month, date.Year);
+            if (Cards[cardID].table[entry].FileSizeByte != 0 &&
+                (Cards[cardID].table[entry].AttrFile & sceMcFileAttrClosed) &&
+                Cards[cardID].table[entry].FileSizeByte >= MC_SAVE_FILE_MIN_SIZE)
+                found = true;
+        }
+
+        if (found)
+        {
+            if (CompareDates(date1, date2) == 1)
+            {
+                date2 = date1;
+                strncpy(filename, (char *)Cards[0].table[entry].EntryName, SAVE_CARD_NAME_LENGTH);
+            }
+            else if (CompareDates(date1, date2) == 0)
+            {
+                date2 = date1;
+                strncpy(filename, (char *)Cards[0].table[entry].EntryName, SAVE_CARD_NAME_LENGTH);
+            }
+        }
+    }
+
+    if (date2.Sec == 0 && date2.Min == 0 && date2.Hour == 0 && date2.Day == 0 && date2.Month == 0 && date2.Year == 0)
+        return false;
+    return true;
 }
 
 // 0x8914A0
@@ -711,10 +832,385 @@ bool8 CMemoryCard::DeleteSaveDirectory(int8 cardID)
     return nError == MC_ERR_SUCCESS;
 }
 
+// 0x8917F0: the level of the save CheckForValidSave found
+int32 CMemoryCard::GetSavedLevel()
+{
+    return ms_SavedLevel;
+}
+
+// the space CreateSaveDirectory needs (our name)
+#define MC_SAVE_DIRECTORY_SPACE 201
+
+// makes the directory (MC.PM has no copy of its own: it's inlined, as GTA III's CreateRootDirectory)
+inline int8 CMemoryCard::CreateDirectory(int8 cardID, const char *dir)
+{
+    switch (McCreateDirectory(Cards[cardID].port, dir))
+    {
+    case sceMcResSucceed:
+        nError = MC_ERR_SUCCESS;
+        return MC_ERR_SUCCESS;
+    case sceMcResNoFormat:
+        nError = MC_ERR_NOFORMAT;
+        return MC_ERR_NOFORMAT;
+    case sceMcResFullDevice:
+        nError = MC_ERR_DELETE;
+        return MC_ERR_DELETE;
+    case sceMcResNoEntry:
+        nError = MC_ERR_MKDIR_NOENTRY;
+        return MC_ERR_MKDIR_NOENTRY;
+    default:
+        nError = MC_ERR_NONE;
+        return MC_ERR_NONE;
+    }
+}
+
+// whether the card's table lists filename (inlined, no copy of its own)
+inline bool8 CMemoryCard::FindFileInTable(int8 cardID, const char *filename)
+{
+    for (int32 i = 0; i < MC_MAX_DIRENTRIES; i++)
+    {
+        if (strcmp(filename, (char *)Cards[cardID].table[i].EntryName) == 0)
+            return true;
+    }
+    return false;
+}
+
+// 0x891800: makes the save directory if the card hasn't one, with the icons and the dummy file. Its code is the game's,
+// but its string before SAVE_CARD_DIRECTORY + 1's doesn't fill its asm file (D_00899328 ends at that + 1, 0x899341)
+bool8 CMemoryCard::CreateSaveDirectory(int8 cardID)
+{
+    uint32 Space = MC_SAVE_DIRECTORY_SPACE;
+    bool8 bIconsFound = true;
+
+    PopulateCardFlags(cardID, false, false, true, true);
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+
+    if (!CheckSpaceForFile(cardID, Space))
+    {
+        nError = MC_ERR_DELETE;
+        return false;
+    }
+
+    char root[] = "/";
+    ChangeDirectory(cardID, root);
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+
+    int32 Result = ReadDirectory(cardID, SAVE_CARD_DIRECTORY);
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+
+    if (Result == MC_ERR_NOFILES)
+    {
+        Result = CreateDirectory(cardID, SAVE_CARD_DIRECTORY);
+        if (Result != MC_ERR_SUCCESS)
+        {
+            DeleteSaveDirectory(cardID);
+            return false;
+        }
+    }
+
+    ChangeDirectory(cardID, SAVE_CARD_DIRECTORY);
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+
+    PopulateFileTable(0, "*");
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+
+    if (FindFileInTable(cardID, "icon.sys") == false)
+        bIconsFound = false;
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+    if (FindFileInTable(cardID, "saicon.icn") == false)
+        bIconsFound = false;
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+    if (FindFileInTable(cardID, "saicon2.icn") == false)
+        bIconsFound = false;
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+    if (FindFileInTable(cardID, "saicon3.icn") == false)
+        bIconsFound = false;
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+
+    if (CreateDummyFile(cardID, SAVE_CARD_DIRECTORY + 1) == false)
+    {
+        DeleteSaveDirectory(cardID);
+        return false;
+    }
+
+    if (!bIconsFound)
+    {
+        bIconsFound = CreateIconFile(cardID);
+        if (!bIconsFound)
+        {
+            DeleteSaveDirectory(cardID);
+            return false;
+        }
+    }
+    return true;
+}
+
+// 0x8923D0: whether the card has the save directory with the icons and the dummy file. Its code is the game's, but as
+// with CreateSaveDirectory, D_00899428 ends at SAVE_CARD_DIRECTORY + 1 (0x899441)
+bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
+{
+    PopulateCardFlags(cardID, false, false, true, true);
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+
+    ChangeDirectory(cardID, SAVE_CARD_DIRECTORY);
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+
+    PopulateFileTable(cardID, "*");
+    if (nError != MC_ERR_SUCCESS)
+        return false;
+
+    if (FindFileInTable(cardID, "icon.sys") == false)
+        return false;
+    if (FindFileInTable(cardID, "saicon.icn") == false)
+        return false;
+    if (FindFileInTable(cardID, "saicon2.icn") == false)
+        return false;
+    if (FindFileInTable(cardID, "saicon3.icn") == false)
+        return false;
+    if (FindFileInTable(cardID, SAVE_CARD_DIRECTORY + 1) == false)
+        return false;
+    return true;
+}
+
+// 0x892700: the save slots' states, file names and dates, from the card's save directory
+// NONMATCHING: the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 (0x892788), and its slot loop's registers differ
+int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
+{
+    for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)
+    {
+        *CGenericGameStorage::GetSlotPC(i) = SLOT_FREE;
+        CGenericGameStorage::GetSlotFileNamePC(i)[0] = '\0';
+        CGenericGameStorage::GetSlotSaveDatePC(i)[1] = '\0';
+        CGenericGameStorage::GetSlotSaveDatePC(i)[0] = 1;
+    }
+
+    PopulateCardFlags(cardID, false, false, true, true);
+    if (nError != MC_ERR_SUCCESS)
+        return nError;
+
+    ChangeDirectory(cardID, SAVE_CARD_DIRECTORY);
+    if (nError != MC_ERR_SUCCESS && nError != MC_ERR_NODIR)
+        return nError;
+
+    PopulateFileTable(cardID, "*.b");
+    if (nError != MC_ERR_SUCCESS && nError != MC_ERR_GETDIR_NOENTRY)
+        return nError;
+
+    char SlotName[40];
+    CDate date;
+    char DateString[32];
+    for (int8 slot = 0; slot < NUM_SAVE_SLOTS; slot++)
+    {
+        for (int32 entry = 0; entry < MC_MAX_DIRENTRIES; entry++)
+        {
+            if (Cards[cardID].table[entry].EntryName[0] == '\0')
+                continue;
+
+            if ((Cards[cardID].table[entry].AttrFile & sceMcFileAttrClosed) &&
+                Cards[cardID].table[entry].FileSizeByte >= MC_SAVE_FILE_MIN_SIZE)
+            {
+                bool8 found = false;
+                for (int32 i = 0; i < MC_MAX_DIRENTRIES && found == false; i++)
+                {
+                    sprintf(SlotName, "%d", slot + 1);
+                    if (SlotName[0] == Cards[cardID].table[entry].EntryName[0])
+                    {
+                        CGenericGameStorage::ms_Slots[slot] = SLOT_FILLED;
+                        found = true;
+                        CopyString((char *)Cards[cardID].table[entry].EntryName, CGenericGameStorage::ms_SlotFileName[slot]);
+
+                        CDate FileDate;
+                        GetLocalFileDate(entry, FileDate);
+                        date.PopulateDateFields(FileDate.Sec, FileDate.Min, FileDate.Hour, FileDate.Day, FileDate.Month,
+                                                FileDate.Year);
+
+                        char *pMonth;
+                        CGenericGameStorage::GetSlotSaveDatePC(slot)[1] = '\0';
+                        DateString[1] = '\0';
+                        switch (date.Month)
+                        {
+                        case 1: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH1")); break;
+                        case 2: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH2")); break;
+                        case 3: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH3")); break;
+                        case 4: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH4")); break;
+                        case 5: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH5")); break;
+                        case 6: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH6")); break;
+                        case 7: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH7")); break;
+                        case 8: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH8")); break;
+                        case 9: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH9")); break;
+                        case 10: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH10")); break;
+                        case 11: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH11")); break;
+                        case 12: pMonth = GxtCharToAsciiForSaveLoad(TheText.Get("MONTH12")); break;
+                        }
+                        sprintf(DateString, "%02d %s %04d %02d:%02d:%02d", date.Day, pMonth, date.Year, date.Hour, date.Min,
+                                date.Sec);
+                        CopyString(DateString, CGenericGameStorage::ms_SlotSaveDate[slot]);
+                    }
+                }
+            }
+            else
+            {
+                bool8 found = false;
+                for (int32 i = 0; i < MC_MAX_DIRENTRIES && found == false; i++)
+                {
+                    sprintf(SlotName, "%d", slot + 1);
+                    if (SlotName[0] == Cards[cardID].table[entry].EntryName[0])
+                    {
+                        CGenericGameStorage::ms_Slots[slot] = SLOT_CORRUPTED;
+                        found = true;
+                        CopyString((char *)Cards[cardID].table[entry].EntryName, CGenericGameStorage::ms_SlotFileName[slot]);
+                    }
+                }
+            }
+        }
+    }
+
+    nError = MC_ERR_SUCCESS;
+    return nError;
+}
+
 // 0x892D90
 int32 CMemoryCard::GetSlotStatus(int8 slot)
 {
     return CGenericGameStorage::ms_Slots[slot];
+}
+
+// 0x892DB0
+char *CMemoryCard::GetSlotSaveDate(int8 slot)
+{
+    return CGenericGameStorage::ms_SlotSaveDate[slot];
+}
+
+// the free space (in clusters) a new save directory needs, and a save in it (our names)
+#define MC_NEW_GAME_SPACE 400
+#define MC_SAVE_SPACE 199
+
+// 0x892DE0: the card at start-up: 0 ready, 1 too full for the save directory, 2 too full for a save, 3 no card
+int32 CMemoryCard::CheckCardStateAtGameStartUp(int8 cardID)
+{
+    char FileName[MC_FILENAME_LENGTH];
+
+    Cards[cardID].field_0 = false;
+    CheckCardInserted(cardID);
+    if (nError == MC_ERR_NOFORMAT)
+    {
+        Cards[cardID].field_0 = true;
+        return 0;
+    }
+    if (nError == MC_ERR_NONE)
+        return 3;
+
+    if (CheckSaveDirectory(cardID) == false)
+    {
+        if (nError == MC_ERR_NONE)
+            return 3;
+        if (nError == MC_ERR_NONE)  // tested twice (0x892E98)
+            return 3;
+        PopulateCardFlags(cardID, false, false, true, true);
+        if (nError == MC_ERR_NONE)
+            return 3;
+        if (!CheckSpaceForFile(cardID, MC_NEW_GAME_SPACE))
+            return 1;
+    }
+    else
+    {
+        if (CheckCardInserted(cardID) == MC_ERR_SUCCESS && ChangeDirectory(cardID, SAVE_CARD_DIRECTORY) &&
+            !FindMostRecentFileName(cardID, FileName))
+        {
+            PopulateCardFlags(cardID, false, false, true, true);
+            if (!CheckSpaceForFile(cardID, MC_SAVE_SPACE))
+                return 2;
+        }
+        if (CheckCardInserted(cardID) != MC_ERR_SUCCESS)
+            return 3;
+    }
+    Cards[cardID].field_0 = true;
+    return 0;
+}
+
+// 0x893260: the save directory, made anew if it doesn't check out
+bool8 CMemoryCard::ValidateSaveDirectory()
+{
+    if (CheckSaveDirectory(0) == false)
+    {
+        DeleteSaveDirectory(0);
+        return CreateSaveDirectory(0);
+    }
+    return true;
+}
+
+inline void CMemoryCard::SaveToSlot(int8 slot)
+{
+    if (CGenericGameStorage::ms_Slots[slot] != SLOT_FILLED)
+    {
+        if (!CheckSpaceForFile(0, MC_SAVE_SPACE))
+        {
+            nError = MC_ERR_SPACE;
+            return;
+        }
+    }
+    if (CGenericGameStorage::ms_Slots[slot] != SLOT_FREE)
+        DeleteSlot(slot, true);
+    CGenericGameStorage::DoGameSpecificStuffBeforeSave();
+    CGenericGameStorage::GenericSave();
+}
+
+// 0x893440: saves the game in the slot (the save directory is made first if need be)
+void CMemoryCard::SaveSlot(int8 slot)
+{
+    CGenericGameStorage::MakeValidSaveName(slot);
+    bool bSave = false;
+    if (!CheckSaveDirectory(0))
+    {
+        PopulateCardFlags(0, false, false, true, true);
+        if (nError == MC_ERR_SUCCESS)
+        {
+            if (!CheckSpaceForFile(0, MC_NEW_GAME_SPACE))
+                nError = MC_ERR_DELETE;
+            else if (ValidateSaveDirectory())
+                bSave = true;
+        }
+    }
+    else
+        bSave = true;
+
+    if (bSave)
+    {
+        PopulateCardFlags(0, false, false, true, false);
+        if (nError == MC_ERR_SUCCESS)
+        {
+            SaveToSlot(slot);
+        }
+    }
+
+    CStreaming::FlushRequestList();
+    CStreaming::RemoveUnusedModelsInLoadedList();
+    CGame::DrasticTidyUpMemory(false);
+}
+
+// 0x893950: deletes the slot's save, and the save directory if nothing of the game's is left on the card
+void CMemoryCard::DeleteSlot(int8 slot, bool bKeepDirectory)
+{
+    ChangeDirectory(0, SAVE_CARD_DIRECTORY);
+    if (nError == MC_ERR_SUCCESS)
+        DeleteMemoryCardFile(0, GxtCharToAsciiForSaveLoad(CGenericGameStorage::ms_SlotFileName[slot]));
+
+    if (!bKeepDirectory)
+    {
+        if (CheckForExistingFiles(0, 0) == false)
+            DeleteSaveDirectory(0);
+    }
 }
 
 // 0x893BD0
@@ -737,7 +1233,9 @@ static const unsigned short ascii_special[33][2] = {
     {0x8165, 0x60}, {0x816f, 0x7b}, {0x8162, 0x7c}, {0x8170, 0x7d}, {0x8150, 0x7e},
 };
 
-static const unsigned short ascii_table[3][2] = {
+// 22 rows: the game's table runs on in zeros up to GenericGameStorage's read-only data (0x8996A8-0x899700); the
+// sample's has 3
+static const unsigned short ascii_table[22][2] = {
     {0x824f, 0x30},  // 0-9
     {0x8260, 0x41},  // A-Z
     {0x8281, 0x61},  // a-z

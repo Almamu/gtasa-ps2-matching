@@ -800,7 +800,7 @@ glabel func_002388A0
     /* 13960C 0023948C D7004010 */  beqz       $v0, .L002397EC
     /* 139610 00239490 2D204002 */   daddu     $a0, $s2, $zero
     /* 139614 00239494 2D280000 */  daddu      $a1, $zero, $zero
-    /* 139618 00239498 A404090C */  jal        func_00241290
+    /* 139618 00239498 A404090C */  jal        DisplayHelperTextPS2__12CMenuManagerFScUc
     /* 13961C 0023949C 2D300000 */   daddu     $a2, $zero, $zero
     /* 139620 002394A0 380A828F */  lw         $v0, %gp_rel(ZonesRevealed__9CTheZones)($gp)
     /* 139624 002394A4 5000412C */  sltiu      $at, $v0, 0x50

@@ -25,7 +25,7 @@ glabel main
     /* 1458C0 00245740 2D100000 */   daddu     $v0, $zero, $zero
     /* 1458C4 00245744 00000000 */  nop
   .L00245748:
-    /* 1458C8 00245748 9416090C */  jal        func_00245A50
+    /* 1458C8 00245748 9416090C */  jal        InitialiseMemoryCard__Fv
     /* 1458CC 0024574C 00000000 */   nop
     /* 1458D0 00245750 17004010 */  beqz       $v0, .L002457B0
     /* 1458D4 00245754 8900053C */   lui       $a1, %hi(_overlay_load)
