@@ -46,10 +46,10 @@ dlabel m_aCheatFunctions__6CCheat
     /* 54A7F0 0064A670 B0EF5900 */ .word FatCheat__6CCheatFv
     /* 54A7F4 0064A674 00F05900 */ .word MuscleCheat__6CCheatFv
     /* 54A7F8 0064A678 50F05900 */ .word SkinnyCheat__6CCheatFv
-    /* 54A7FC 0064A67C B0F05900 */ .word func_0059F0B0
+    /* 54A7FC 0064A67C B0F05900 */ .word ElvisLivesCheat__6CCheatFv
     /* 54A800 0064A680 10F15900 */ .word VillagePeopleCheat__6CCheatFv
     /* 54A804 0064A684 90F15900 */ .word BeachPartyCheat__6CCheatFv
-    /* 54A808 0064A688 A0F35900 */ .word func_0059F3A0
+    /* 54A808 0064A688 A0F35900 */ .word GangsCheat__6CCheatFv
     /* 54A80C 0064A68C 00F45900 */ .word GangLandCheat__6CCheatFv
     /* 54A810 0064A690 30F45900 */ .word NinjaCheat__6CCheatFv
     /* 54A814 0064A694 20F55900 */ .word LoveConquersAllCheat__6CCheatFv

@@ -915,7 +915,7 @@ glabel SetRealMoveAnim__10CPlayerPedFv
   .L001A2E80:
     /* A3000 001A2E80 2B002012 */  beqz       $s1, .L001A2F30
     /* A3004 001A2E84 00000000 */   nop
-    /* A3008 001A2E88 145E0B0C */  jal        func_002D7850
+    /* A3008 001A2E88 145E0B0C */  jal        UpdateStatsWhenSprinting__6CStatsFv
     /* A300C 001A2E8C 00000000 */   nop
     /* A3010 001A2E90 28000010 */  b          .L001A2F34
     /* A3014 001A2E94 B804868E */   lw        $a2, 0x4B8($s4)
@@ -958,7 +958,7 @@ glabel SetRealMoveAnim__10CPlayerPedFv
     /* A309C 001A2F1C 140041E6 */  swc1       $f1, 0x14($s2)
     /* A30A0 001A2F20 180060AE */  sw         $zero, 0x18($s3)
     /* A30A4 001A2F24 180040AE */  sw         $zero, 0x18($s2)
-    /* A30A8 001A2F28 685E0B0C */  jal        func_002D79A0
+    /* A30A8 001A2F28 685E0B0C */  jal        UpdateStatsWhenRunning__6CStatsFv
     /* A30AC 001A2F2C 700582AE */   sw        $v0, 0x570($s4)
   .L001A2F30:
     /* A30B0 001A2F30 B804868E */  lw         $a2, 0x4B8($s4)

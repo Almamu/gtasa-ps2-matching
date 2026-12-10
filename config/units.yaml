@@ -7074,6 +7074,7 @@ main:
   - DozerCheat__6CCheatFv
   - DrivebyCheat__6CCheatFv
   - DuskCheat__6CCheatFv
+  - ElvisLivesCheat__6CCheatFv
   - EverybodyAttacksPlayerCheat__6CCheatFv
   - ExtraSunnyWeatherCheat__6CCheatFv
   - FastTimeCheat__6CCheatFv
@@ -7083,6 +7084,7 @@ main:
   - FoggyWeatherCheat__6CCheatFv
   - FunhouseCheat__6CCheatFv
   - GangLandCheat__6CCheatFv
+  - GangsCheat__6CCheatFv
   - GetAreaCode__7CEntityCFv
   - GetBaseVehicleType__8CVehicleCFv
   - GetBoundRadius__12CBoundingBoxCFv
@@ -7177,6 +7179,7 @@ main:
   constants:
     '@10242': 0x006637E0
     '@10243': 0x00657E80
+    '@10411': 0x0064A8C0
     '@10419': 0x0064A8E0
     '@10428': 0x0064A900
     '@10432': 0x00668DE0
@@ -7186,6 +7189,7 @@ main:
     '@10436': 0x0064A940
     '@10437': 0x0064A950
     '@10438': 0x0064A960
+    '@10452': 0x0064A970
     '@10464': 0x0064A990
     '@10477': 0x0064A9B0
     '@10481': 0x00668DF0
@@ -7549,6 +7553,8 @@ main:
   - UpdateStatsWhenDriving__6CStatsFP8CVehicle
   - UpdateStatsWhenFlying__6CStatsFP8CVehicle
   - UpdateStatsWhenOnMotorBike__6CStatsFP5CBike
+  - UpdateStatsWhenRunning__6CStatsFv
+  - UpdateStatsWhenSprinting__6CStatsFv
   - UpdateStatsWhenSwimming__6CStatsFbb
   - UpdateStatsWhenWeaponHit__6CStatsFi
   constants:

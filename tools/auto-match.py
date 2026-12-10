@@ -524,7 +524,7 @@ def main() -> None:
                     if len(near) == 1:
                         found.append((name, near[0], words, relocs))
                     elif near and binding.get(name) == "g":
-                        twins[tuple(map(tuple, words)), tuple(near)].append((name, words, relocs))
+                        twins[tuple(w & m for w, m in words), tuple(near)].append((name, words, relocs))
                 # functions of the file that compile alike (a cheat and its twin), as many as the places: in the
                 # order the file defines them, which is the order the linker lays them out in
                 for (_, near), group in twins.items():
