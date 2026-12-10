@@ -40,7 +40,7 @@ glabel ScanForEvents__13CEventScannerFR4CPed
     /* 380534 004803B4 A4EA110C */  jal        ScanForPedPotentialCollisionEvents__29CPedPotentialCollisionScannerCFRC4CPedP4CPed
     /* 380538 004803B8 2D286002 */   daddu     $a1, $s3, $zero
     /* 38053C 004803BC 10008426 */  addiu      $a0, $s4, 0x10
-    /* 380540 004803C0 BCEC110C */  jal        func_0047B2F0
+    /* 380540 004803C0 BCEC110C */  jal        ScanForObjectPotentialCollisionEvents__32CObjectPotentialCollisionScannerFRC4CPed
     /* 380544 004803C4 2D286002 */   daddu     $a1, $s3, $zero
     /* 380548 004803C8 B4008292 */  lbu        $v0, 0xB4($s4)
     /* 38054C 004803CC 08004014 */  bnez       $v0, .L004803F0

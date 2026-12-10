@@ -14,5 +14,5 @@ dlabel __vt__17CPedStopAttractor
     /* 55CC70 0065CAF0 60143A00 */ .word IsAtHeadOfQueue__13CPedAttractorCFP4CPed
     /* 55CC74 0065CAF4 000F3A00 */ .word ComputeAttractPos__13CPedAttractorCFiR7CVector
     /* 55CC78 0065CAF8 C00F3A00 */ .word ComputeAttractHeading__13CPedAttractorCFiRf
-    /* 55CC7C 0065CAFC 00153A00 */ .word func_003A1500
+    /* 55CC7C 0065CAFC 00153A00 */ .word BroadcastDeparture__13CPedAttractorFP4CPed
 enddlabel __vt__17CPedStopAttractor

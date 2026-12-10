@@ -16,7 +16,7 @@ glabel func_001FA720
     /* FA8AC 001FA72C D800828C */  lw         $v0, 0xD8($a0)
     /* FA8B0 001FA730 13004010 */  beqz       $v0, .L001FA780
     /* FA8B4 001FA734 2D808000 */   daddu     $s0, $a0, $zero
-    /* FA8B8 001FA738 54120C0C */  jal        func_00304950
+    /* FA8B8 001FA738 54120C0C */  jal        IsCutsceneSkipButtonBeingPressed__12CCutsceneMgrFv
     /* FA8BC 001FA73C 00000000 */   nop
     /* FA8C0 001FA740 0F004010 */  beqz       $v0, .L001FA780
     /* FA8C4 001FA744 7C00013C */   lui       $at, %hi(D_007C2A10)

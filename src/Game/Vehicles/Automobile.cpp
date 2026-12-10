@@ -7271,6 +7271,8 @@ void CAutomobile::DoNitroEffect(float keyframeTime)
     }
 }
 
+// inlined into NitrousControl, just below, on the PS2 (159d88)
+#pragma auto_inline on
 void CAutomobile::StopNitroEffect()
 {
     if (m_pFxSysNitro1)
@@ -7291,21 +7293,20 @@ void CAutomobile::NitrousControl(int8 nGiveBoosts)
     if (GetStatus() == STATUS_PLAYER && pDriver->IsPlayer())
         pPad = ((CPlayerPed *)pDriver)->GetPadFromPlayer();
 
-    bool8 killNitroEffect = false;
+    // true to begin with, cleared by the burning and cooling arms, on the PS2 (159ad8, 159cc0, 159d50)
+    bool8 killNitroEffect = true;
 
     if (nGiveBoosts > 0)
     {
         hFlagsLocal |= HF_NOS_INSTALLED;
         m_fTyreTemp = 1.0f;
         m_nNitroBoosts = nGiveBoosts;
-        killNitroEffect = true;
     }
     else if (nGiveBoosts < 0)
     {
         hFlagsLocal &= ~HF_NOS_INSTALLED;
         m_fTyreTemp = 1.0f;
         m_nNitroBoosts = 0;
-        killNitroEffect = true;
     }
     else if (m_fTyreTemp == 1.0f && m_nNitroBoosts > 0)
     {
@@ -7316,9 +7317,8 @@ void CAutomobile::NitrousControl(int8 nGiveBoosts)
             if (m_nNitroBoosts < NITRO_INFINITE_BOOSTS)
                 m_nNitroBoosts--;
         }
-        killNitroEffect = true;
     }
-    else if (m_fTyreTemp < 0.0)
+    else if (m_fTyreTemp < 0.0f)
     {
         m_fTyreTemp -= CTimer::GetTimeStep() * NOS_USE_RATE;
 
@@ -7343,20 +7343,22 @@ void CAutomobile::NitrousControl(int8 nGiveBoosts)
         {
             DoNitroEffect(0.5f);
         }
+        killNitroEffect = false;
     }
     else
     {
-        float fCooling = CMaths::Max(0.25f, 1.0f - m_fGasPedal);
-        m_fTyreTemp += CTimer::GetTimeStep() * NOS_COOL_RATE * fCooling;
+        m_fTyreTemp += NOS_COOL_RATE * CTimer::GetTimeStep() * CMaths::Max(0.25f, 1.0f - m_fGasPedal);
         if (m_fTyreTemp > 1.0f)
             m_fTyreTemp = 1.0f;
 
         DoNitroEffect((1.0f - m_fTyreTemp) * 0.5f);
+        killNitroEffect = false;
     }
 
     if (killNitroEffect)
         StopNitroEffect();
 }
+#pragma auto_inline reset
 
 void CAutomobile::TowTruckControl()
 {

@@ -439,11 +439,11 @@ void CIplStore::RemoveIpl(int32 index)
         pEntity = objectPool.GetSlot(i);
         if (pEntity && pEntity->GetIplIndex() == index)
         {
-            CObject *pObject = (CObject *)pEntity;
-            if (pObject->GetRelatedDummy())
-                CWorld::Add(pObject->GetRelatedDummy());
-            CWorld::Remove(pObject);
-            delete pObject;
+            // pEntity throughout, no CObject local: the three loops' entity shares a register on the PS2 (4dbdf0)
+            if (((CObject *)pEntity)->GetRelatedDummy())
+                CWorld::Add(((CObject *)pEntity)->GetRelatedDummy());
+            CWorld::Remove(pEntity);
+            delete pEntity;
         }
     }
 

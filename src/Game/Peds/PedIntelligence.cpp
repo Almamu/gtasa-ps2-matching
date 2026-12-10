@@ -1066,7 +1066,12 @@ void CObjectPotentialCollisionScanner::ScanForObjectPotentialCollisionEvents(con
                         float fObjMinZ = vObjCentreZ - pObject->GetBoundRadius();
                         float fObjMaxZ = vObjCentreZ + pObject->GetBoundRadius();
 
-                        if (!(fPedMinZ > fObjMaxZ || fPedMaxZ < fObjMinZ))
+                        // an else with a dead store on the PS2: its jump out is left in (47b618, b after the tests)
+                        if (fPedMinZ > fObjMaxZ || fPedMaxZ < fObjMinZ)
+                        {
+                            pObject = NULL;
+                        }
+                        else
                         {
                             float fIntersectionLength = 0.0f;
                             if (!CPedGeometryAnalyser::GetIsLineOfSightClear(ped, vTarget, *pObject,

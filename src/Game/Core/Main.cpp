@@ -98,9 +98,8 @@ class CWorldPeds { public: };
 #define SNIPER_SCOPE_CLEAR_HALF_HEIGHT 210.0f  // real name unknown
 #define ROCKET_SCOPE_CLEAR_TOP 180.0f  // real name unknown
 #define ROCKET_SCOPE_CLEAR_BOTTOM 170.0f  // real name unknown
-// DoFade: the fade in after a load's wait, and the fade rectangle's overlap past each screen edge
+// DoFade: the fade in after a load's wait
 #define LOAD_FADE_IN_TIME 3.0f  // real name unknown
-#define FADE_RECT_MARGIN 5  // real name unknown
 // Idle: the least time (ms) between two frames
 #define MIN_FRAME_TIME 14  // real name unknown
 // The numbers left bare here (#4452) are Android's literals too: PI / 360.0f takes half the field of view in radians,
@@ -821,7 +820,8 @@ void DoFade()
         }
     }
 
-    if (CDraw::FadeValue != 0)
+    // tested as a truth value, the alpha clamped with MAX, on the PS2 (246220, 2462d4)
+    if (CDraw::FadeValue)
     {
         CRGBA FadeColour;
         Int32 FadeVal32 = CDraw::FadeValue;
@@ -842,13 +842,14 @@ void DoFade()
             FadeColour.red = CDraw::FadeRed * FadeVal32 / FadeVal32;
             FadeColour.green = CDraw::FadeGreen * FadeVal32 / FadeVal32;
             FadeColour.blue = CDraw::FadeBlue * FadeVal32 / FadeVal32;
-            FadeColour.alpha = FadeVal32 < 0 ? 0 : FadeVal32;
+            FadeColour.alpha = MAX(0, FadeVal32);
         }
 
-        ScreenRect.left = -FADE_RECT_MARGIN;
-        ScreenRect.right = RsGlobal.screenWidth + FADE_RECT_MARGIN;
-        ScreenRect.top = -FADE_RECT_MARGIN;
-        ScreenRect.bottom = RsGlobal.screenHeight + FADE_RECT_MARGIN;
+        // the PS2's whole screen, no margin (2462e8)
+        ScreenRect.left = 0.0f;
+        ScreenRect.right = SCREEN_WIDTH;
+        ScreenRect.top = 0.0f;
+        ScreenRect.bottom = SCREEN_HEIGHT;
 
         CSprite2d::DrawRect(ScreenRect, FadeColour);
     }

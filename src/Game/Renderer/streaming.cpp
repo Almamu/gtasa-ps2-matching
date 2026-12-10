@@ -1851,15 +1851,15 @@ void CStreaming::DeleteFarAwayRwObjects(const CVector &posn)
 
 void CStreaming::DeleteAllRwObjects()
 {
-    CVector cameraPosn;
+    // initialised from the camera, and floorf, on the PS2 (2c4610: the copy kept on the stack, 53b038)
+    CVector cameraPosn = TheCamera.GetPosition();
     int32 posnSectorX, posnSectorY;
     int32 nLeft, nBottom, nRight, nTop;
     int32 i;
 
-    cameraPosn = TheCamera.GetPosition();
     // the camera's sector, written out: WORLD_TO_SECTOR's brackets (World.h) change 5 bytes of this function's code
-    posnSectorX = floor(cameraPosn.x / 50.0f + 60.0f);
-    posnSectorY = floor(cameraPosn.y / 50.0f + 60.0f);
+    posnSectorX = floorf(cameraPosn.x / 50.0f + 60.0f);
+    posnSectorY = floorf(cameraPosn.y / 50.0f + 60.0f);
 
     for (i = 0; i < NUM_SECTORS_X; i++)
     {

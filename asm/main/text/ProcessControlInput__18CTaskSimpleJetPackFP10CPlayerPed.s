@@ -346,7 +346,7 @@ glabel ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed
   .L004CC004:
     /* 3CC184 004CC004 2D200002 */  daddu      $a0, $s0, $zero
   .L004CC008:
-    /* 3CC188 004CC008 5825090C */  jal        func_00249560
+    /* 3CC188 004CC008 5825090C */  jal        GetLookBehindForCar__4CPadFv
     /* 3CC18C 004CC00C 00000000 */   nop
     /* 3CC190 004CC010 06004010 */  beqz       $v0, .L004CC02C
     /* 3CC194 004CC014 2D200002 */   daddu     $a0, $s0, $zero

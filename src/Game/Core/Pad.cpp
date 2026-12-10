@@ -292,24 +292,25 @@ void CPad::StartShake_Distance(Int16 Duration, UInt8 Frequency, float X, float Y
 {
     float Distance = 0.0f;
 
-    if (!FrontEndMenuManager.m_PrefsUseVibration || CCutsceneMgr::IsCutsceneRunning())
-        return;
-
-    Distance = CMaths::Sqrt((TheCamera.GetPosition().x - X) * (TheCamera.GetPosition().x - X) +
-                            (TheCamera.GetPosition().y - Y) * (TheCamera.GetPosition().y - Y) +
-                            (TheCamera.GetPosition().z - Z) * (TheCamera.GetPosition().z - Z));
-
-    if (Distance < PAD_SHAKE_MAX_DIST)
+    // the body under the test on the PS2, no early return (2478c8, both tests branching to the end)
+    if (FrontEndMenuManager.m_PrefsUseVibration && !CCutsceneMgr::IsCutsceneRunning())
     {
-        if (Frequency == 0)
+        Distance = CMaths::Sqrt((TheCamera.GetPosition().x - X) * (TheCamera.GetPosition().x - X) +
+                                (TheCamera.GetPosition().y - Y) * (TheCamera.GetPosition().y - Y) +
+                                (TheCamera.GetPosition().z - Z) * (TheCamera.GetPosition().z - Z));
+
+        if (Distance < PAD_SHAKE_MAX_DIST)
         {
-            ShakeDur = 0;
-            ShakeFreq = 0;
-        }
-        else if (Duration > ShakeDur)
-        {
-            ShakeDur = Duration;
-            ShakeFreq = Frequency;
+            if (Frequency == 0)
+            {
+                ShakeDur = 0;
+                ShakeFreq = 0;
+            }
+            else if (Duration > ShakeDur)
+            {
+                ShakeDur = Duration;
+                ShakeFreq = Frequency;
+            }
         }
     }
 }

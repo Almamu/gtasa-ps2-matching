@@ -932,26 +932,29 @@ void CPlantLocTri::Release()
 
 CPlantColEntEntry *CPlantColEntEntry::AddEntry(CEntity *pEntity)
 {
-    m_pEntity = pEntity;
-    REGREF(pEntity, &m_pEntity);
-
+    // the PS2's (48b710): the collision data tested first, the triangle array allocated under memory id 7
     CColModel *pColModel = &pEntity->GetColModel();
     CCollisionData *pColData = pColModel->GetCollisionData();
 
-    if (pColData)
+    if (pColData == NULL)
+        return NULL;
+
+    m_pEntity = pEntity;
+    REGREF(m_pEntity, &m_pEntity);
+
+    const int32 numTris = pColData->m_nNoOfTriangles;
+    if (numTris > 0)
     {
-        if (pColData->m_nNoOfTriangles > 0)
-        {
-            const int32 numTris = pColData->m_nNoOfTriangles;
-            m_nNumTris = numTris;
-            m_LocTriArray = (CPlantLocTri **)CMemoryMgr::Malloc(numTris * sizeof(CPlantLocTri *), 0);
+        m_nNumTris = numTris;
+        CMemoryMgr::PushMemId(7);
+        m_LocTriArray = (CPlantLocTri **)CMemoryMgr::Malloc(numTris * sizeof(CPlantLocTri *), 0);
+        CMemoryMgr::PopMemId();
 
-            for (int32 i = 0; i < numTris; i++)
-                m_LocTriArray[i] = NULL;
+        for (int32 i = 0; i < numTris; i++)
+            m_LocTriArray[i] = NULL;
 
-            CPlantMgr::MoveColEntToList(&CPlantMgr::m_UnusedColEntListHead, &CPlantMgr::m_CloseColEntListHead, this);
-            return this;
-        }
+        CPlantMgr::MoveColEntToList(&CPlantMgr::m_UnusedColEntListHead, &CPlantMgr::m_CloseColEntListHead, this);
+        return this;
     }
 
     return NULL;

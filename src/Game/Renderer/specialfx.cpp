@@ -2156,7 +2156,7 @@ void CCheckpoint::Render()
             {
                 CSprite::RenderOneXLUSprite(ScreenCoors.x, ScreenCoors.y, ScreenCoors.z, m_fSize * ScaleX * 0.5f,
                                             m_fSize * ScaleY * 0.5f, rwColour.red, rwColour.green, rwColour.blue, 255,
-                                            1.0f / ScreenCoors.z, rwColour.alpha, 0, 0);
+                                            1.0f / ScreenCoors.z, MAX(0, rwColour.alpha), 0, 0);  // clamped (2f8e00)
             }
 
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
@@ -2177,7 +2177,8 @@ void CCheckpoint::Render()
         {
             if (m_nType == CHECKPOINT_TUBE)
             {
-                C3dMarkers::DirectionArrowSet(m_pos, m_fSize * 0.625f, arrowRed, arrowGreen, arrowBlue, arrowAlpha,
+                // a division by 1.6 on the PS2 (2f8f64, div.s), not PC's multiply by 0.625
+                C3dMarkers::DirectionArrowSet(m_pos, m_fSize / 1.6f, arrowRed, arrowGreen, arrowBlue, arrowAlpha,
                                               -m_pointDir.x, -m_pointDir.y, -m_pointDir.z);
             }
         }

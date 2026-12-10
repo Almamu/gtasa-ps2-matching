@@ -310,7 +310,7 @@ glabel func_00246700
     /* 146CE8 00246B68 00000000 */   nop
     /* 146CEC 00246B6C 00000000 */  nop
   .L00246B70:
-    /* 146CF0 00246B70 5018090C */  jal        func_00246140
+    /* 146CF0 00246B70 5018090C */  jal        DoFade__Fv
     /* 146CF4 00246B74 00000000 */   nop
     /* 146CF8 00246B78 D81C090C */  jal        Render2dStuffAfterFade__Fv
     /* 146CFC 00246B7C 00000000 */   nop

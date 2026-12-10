@@ -14,5 +14,5 @@ dlabel __vt__26CPedTriggerScriptAttractor
     /* 55CC20 0065CAA0 60143A00 */ .word IsAtHeadOfQueue__13CPedAttractorCFP4CPed
     /* 55CC24 0065CAA4 000F3A00 */ .word ComputeAttractPos__13CPedAttractorCFiR7CVector
     /* 55CC28 0065CAA8 C00F3A00 */ .word ComputeAttractHeading__13CPedAttractorCFiRf
-    /* 55CC2C 0065CAAC 00153A00 */ .word func_003A1500
+    /* 55CC2C 0065CAAC 00153A00 */ .word BroadcastDeparture__13CPedAttractorFP4CPed
 enddlabel __vt__26CPedTriggerScriptAttractor

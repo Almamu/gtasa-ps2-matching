@@ -157,7 +157,7 @@ glabel func_00213B30
   .L00213D4C:
     /* 113ECC 00213D4C D823090C */  jal        GetPad__4CPadFi
     /* 113ED0 00213D50 00000000 */   nop
-    /* 113ED4 00213D54 5825090C */  jal        func_00249560
+    /* 113ED4 00213D54 5825090C */  jal        GetLookBehindForCar__4CPadFv
     /* 113ED8 00213D58 2D204000 */   daddu     $a0, $v0, $zero
     /* 113EDC 00213D5C 19004014 */  bnez       $v0, .L00213DC4
     /* 113EE0 00213D60 2D200000 */   daddu     $a0, $zero, $zero

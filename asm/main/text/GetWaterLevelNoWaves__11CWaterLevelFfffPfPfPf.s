@@ -120,7 +120,7 @@ glabel GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 81170 00180FF0 2D304002 */  daddu      $a2, $s2, $zero
     /* 81174 00180FF4 00754224 */  addiu      $v0, $v0, %lo(m_aTriangles__11CWaterLevel)
     /* 81178 00180FF8 2D382002 */  daddu      $a3, $s1, $zero
-    /* 8117C 00180FFC 5005060C */  jal        func_00181540
+    /* 8117C 00180FFC 5005060C */  jal        TestTriangleToGetWaterLevel__11CWaterLevelFP14CWaterTrianglefffPfPfPf
     /* 81180 00181000 21204300 */   addu      $a0, $v0, $v1
     /* 81184 00181004 3C000010 */  b          .L001810F8
     /* 81188 00181008 00000000 */   nop
@@ -167,7 +167,7 @@ glabel GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 8121C 0018109C 21204300 */  addu       $a0, $v0, $v1
     /* 81220 001810A0 06B30046 */  mov.s      $f12, $f22
     /* 81224 001810A4 46AB0046 */  mov.s      $f13, $f21
-    /* 81228 001810A8 5005060C */  jal        func_00181540
+    /* 81228 001810A8 5005060C */  jal        TestTriangleToGetWaterLevel__11CWaterLevelFP14CWaterTrianglefffPfPfPf
     /* 8122C 001810AC 86A30046 */   mov.s     $f14, $f20
     /* 81230 001810B0 03004010 */  beqz       $v0, .L001810C0
     /* 81234 001810B4 00000000 */   nop

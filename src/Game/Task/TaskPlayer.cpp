@@ -38,6 +38,8 @@
 #include "../Core/localisation.h"
 #include "TaskBasic.h"
 #include "../Ragdoll/IKChain.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions for speed (Clone, 46acd0)
+#pragma optimize_for_size on
 
 // Android's (TaskPlayer.cpp:49-55), unread on PC as on mobile: the file's .data opens with them (8d2f94)
 float CTaskSimplePlayerOnFoot::FIGHTER_HEADING_CHANGE_RATE = -0.05f;

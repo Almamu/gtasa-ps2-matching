@@ -649,34 +649,35 @@ void CFont::PrintStringFromBottom(float x, float Bottomy, char *pCharacters)
 
 void CFont::PrintString(float x, float y, char *pCharacters)
 {
-    if (*pCharacters != '*' && *pCharacters != '\0')
+    // an early return on the PS2 (2a6f40)
+    if (*pCharacters == '*' || *pCharacters == '\0')
+        return;
+
+    if (Details.Background)
     {
-        if (Details.Background)
+        RenderState.Colour.red = Details.Color.red;
+        RenderState.Colour.green = Details.Color.green;
+        RenderState.Colour.blue = Details.Color.blue;
+
+        CRect TextBox;
+        GetTextRect(&TextBox, x, y, pCharacters);
+
+        if (Details.BackgroundOutline)
         {
-            RenderState.Colour.red = Details.Color.red;
-            RenderState.Colour.green = Details.Color.green;
-            RenderState.Colour.blue = Details.Color.blue;
+            TextBox.top -= 1.0f;
+            TextBox.bottom += 1.0f;
+            TextBox.left -= 1.0f;
+            TextBox.right += 1.0f;
 
-            CRect TextBox;
-            GetTextRect(&TextBox, x, y, pCharacters);
-
-            if (Details.BackgroundOutline)
-            {
-                TextBox.top -= 1.0f;
-                TextBox.bottom += 1.0f;
-                TextBox.left -= 1.0f;
-                TextBox.right += 1.0f;
-
-                FrontEndMenuManager.DrawWindow(TextBox, NULL, 0, Details.BGColor, false, true);
-            }
-            else
-                CSprite2d::DrawRect(TextBox, Details.BGColor);
-
-            Details.Background = false;
+            FrontEndMenuManager.DrawWindow(TextBox, NULL, 0, Details.BGColor, false, true);
         }
+        else
+            CSprite2d::DrawRect(TextBox, Details.BGColor);
 
-        ProcessStringToDisplay(x, y, pCharacters);
+        Details.Background = false;
     }
+
+    ProcessStringToDisplay(x, y, pCharacters);
 }
 
 Int16 CFont::GetNumberLines(float x, float y, char *pCharacters)

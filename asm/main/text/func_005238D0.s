@@ -1045,7 +1045,7 @@ glabel func_005238D0
     /* 4248F8 00524778 15040010 */  b          .L005257D0
     /* 4248FC 0052477C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00524780
-    /* 424900 00524780 54120C0C */  jal        func_00304950
+    /* 424900 00524780 54120C0C */  jal        IsCutsceneSkipButtonBeingPressed__12CCutsceneMgrFv
     /* 424904 00524784 00000000 */   nop
     /* 424908 00524788 03004010 */  beqz       $v0, .L00524798
     /* 42490C 0052478C 01001064 */   daddiu    $s0, $zero, 0x1

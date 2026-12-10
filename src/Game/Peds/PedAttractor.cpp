@@ -387,7 +387,8 @@ bool CPedAttractor::BroadcastDeparture(CPed *pLeavingPed)
         const CPedTaskPair &r = *it;
         if (r.m_pPed == pLeavingPed)
         {
-            m_pedTaskPairs.erase(it);
+            // the PS2 keeps erase's result (3a1708, 3a1e04: the temporaries' stack slots)
+            it = m_pedTaskPairs.erase(it);
             break;
         }
     }
@@ -532,7 +533,7 @@ bool CPedShelterAttractor::BroadcastDeparture(CPed *pLeavingPed)
         const CPedTaskPair &r = *it;
         if (r.m_pPed == pLeavingPed)
         {
-            m_pedTaskPairs.erase(it);
+            it = m_pedTaskPairs.erase(it);
             break;
         }
     }

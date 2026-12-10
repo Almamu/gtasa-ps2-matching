@@ -278,7 +278,7 @@ glabel func_00201AC0
     /* 102008 00201E88 2D200000 */   daddu     $a0, $zero, $zero
     /* 10200C 00201E8C D823090C */  jal        GetPad__4CPadFi
     /* 102010 00201E90 00000000 */   nop
-    /* 102014 00201E94 5825090C */  jal        func_00249560
+    /* 102014 00201E94 5825090C */  jal        GetLookBehindForCar__4CPadFv
     /* 102018 00201E98 2D204000 */   daddu     $a0, $v0, $zero
     /* 10201C 00201E9C 0D004010 */  beqz       $v0, .L00201ED4
     /* 102020 00201EA0 2D200000 */   daddu     $a0, $zero, $zero
@@ -785,7 +785,7 @@ glabel func_00201AC0
   .L00202610:
     /* 102790 00202610 D823090C */  jal        GetPad__4CPadFi
     /* 102794 00202614 FF001032 */   andi      $s0, $s0, 0xFF
-    /* 102798 00202618 5825090C */  jal        func_00249560
+    /* 102798 00202618 5825090C */  jal        GetLookBehindForCar__4CPadFv
     /* 10279C 0020261C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1027A0 00202620 0E004010 */  beqz       $v0, .L0020265C
     /* 1027A4 00202624 2D200000 */   daddu     $a0, $zero, $zero

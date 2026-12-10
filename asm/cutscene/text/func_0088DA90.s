@@ -541,18 +541,18 @@ glabel LoadCutsceneData_preload__12CCutsceneMgrFv
     /* 8CC 0088E24C 00000000 */   nop
   .L0088E250:
     /* 8D0 0088E250 D81A838F */  lw         $v1, 0x1AD8($gp) /* Failed to symbolize address 0x0066CCC8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 8D4 0088E254 8900023C */  lui        $v0, %hi(D_00894AD0)
+    /* 8D4 0088E254 8900023C */  lui        $v0, %hi(ms_cTextOutput__12CCutsceneMgr)
     /* 8D8 0088E258 9805A527 */  addiu      $a1, $sp, 0x598
-    /* 8DC 0088E25C D04A4224 */  addiu      $v0, $v0, %lo(D_00894AD0)
+    /* 8DC 0088E25C D04A4224 */  addiu      $v0, $v0, %lo(ms_cTextOutput__12CCutsceneMgr)
     /* 8E0 0088E260 C0180300 */  sll        $v1, $v1, 3
     /* 8E4 0088E264 E845150C */  jal        strcpy
     /* 8E8 0088E268 21204300 */   addu      $a0, $v0, $v1
     /* 8EC 0088E26C D81A858F */  lw         $a1, 0x1AD8($gp) /* Failed to symbolize address 0x0066CCC8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 8F0 0088E270 8900033C */  lui        $v1, %hi(D_00894CD0)
-    /* 8F4 0088E274 8900023C */  lui        $v0, %hi(D_00894DD0)
+    /* 8F0 0088E270 8900033C */  lui        $v1, %hi(ms_iTextStartTime__12CCutsceneMgr)
+    /* 8F4 0088E274 8900023C */  lui        $v0, %hi(ms_iTextDuration__12CCutsceneMgr)
     /* 8F8 0088E278 C005A48F */  lw         $a0, 0x5C0($sp)
-    /* 8FC 0088E27C D04C6324 */  addiu      $v1, $v1, %lo(D_00894CD0)
-    /* 900 0088E280 D04D4224 */  addiu      $v0, $v0, %lo(D_00894DD0)
+    /* 8FC 0088E27C D04C6324 */  addiu      $v1, $v1, %lo(ms_iTextStartTime__12CCutsceneMgr)
+    /* 900 0088E280 D04D4224 */  addiu      $v0, $v0, %lo(ms_iTextDuration__12CCutsceneMgr)
     /* 904 0088E284 80280500 */  sll        $a1, $a1, 2
     /* 908 0088E288 21186500 */  addu       $v1, $v1, $a1
     /* 90C 0088E28C 21104500 */  addu       $v0, $v0, $a1

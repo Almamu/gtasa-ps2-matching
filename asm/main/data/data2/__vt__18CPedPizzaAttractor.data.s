@@ -14,7 +14,7 @@ dlabel __vt__18CPedPizzaAttractor
     /* 55CC40 0065CAC0 60143A00 */ .word IsAtHeadOfQueue__13CPedAttractorCFP4CPed
     /* 55CC44 0065CAC4 000F3A00 */ .word ComputeAttractPos__13CPedAttractorCFiR7CVector
     /* 55CC48 0065CAC8 C00F3A00 */ .word ComputeAttractHeading__13CPedAttractorCFiRf
-    /* 55CC4C 0065CACC 00153A00 */ .word func_003A1500
+    /* 55CC4C 0065CACC 00153A00 */ .word BroadcastDeparture__13CPedAttractorFP4CPed
     /* 55CC50 0065CAD0 204B3A00 */ .word GetHeadOfQueueWaitTime__18CPedPizzaAttractorFv
     /* 55CC54 0065CAD4 00000000 */ .word 0x00000000
     /* 55CC58 0065CAD8 00000000 */ .word 0x00000000

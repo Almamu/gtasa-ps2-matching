@@ -30,9 +30,9 @@ glabel func_0065A1E0
     /* 55A3A0 0065A220 C4DD23AC */  sw         $v1, %lo(D_0083DDC4)($at)
     /* 55A3A4 0065A224 D6060324 */  addiu      $v1, $zero, 0x6D6
     /* 55A3A8 0065A228 8400013C */  lui        $at, %hi(D_0083D784)
-    /* 55A3AC 0065A22C 90CB83AF */  sw         $v1, %gp_rel(D_00667D80)($gp)
+    /* 55A3AC 0065A22C 90CB83AF */  sw         $v1, %gp_rel(TimeToStayFadedBeforeFadeOut)($gp)
     /* 55A3B0 0065A230 84D720AC */  sw         $zero, %lo(D_0083D784)($at)
     /* 55A3B4 0065A234 B81280A3 */  sb         $zero, %gp_rel(StillToFadeOut)($gp)
     /* 55A3B8 0065A238 0800E003 */  jr         $ra
-    /* 55A3BC 0065A23C BC1280AF */   sw        $zero, %gp_rel(D_0066C4AC)($gp)
+    /* 55A3BC 0065A23C BC1280AF */   sw        $zero, %gp_rel(TimeStartedCountingForFade)($gp)
 endlabel func_0065A1E0

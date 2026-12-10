@@ -1065,6 +1065,7 @@ main:
     m_currScanCode: 0x00668054
 - src: src/Game/Pipes/PC_PlantsMgr.cpp
   matched:
+  - AddEntry__17CPlantColEntEntryFP7CEntity
   - MoveColEntToList__9CPlantMgrFPP17CPlantColEntEntryPP17CPlantColEntEntryP17CPlantColEntEntry
   - MoveLocTriToList__9CPlantMgrFPP12CPlantLocTriPP12CPlantLocTriP12CPlantLocTri
   - ReleaseEntry__17CPlantColEntEntryFv
@@ -1539,12 +1540,13 @@ main:
   - SplitWaterTriangleAlongYLine__11CWaterLevelFiii7CRenParii7CRenParii7CRenPar
   - SyncWater__11CWaterLevelFv
   - TestQuadToGetWaterLevel__11CWaterLevelFP10CWaterQuadfffPfPfPf
+  - TestTriangleToGetWaterLevel__11CWaterLevelFP14CWaterTrianglefffPfPfPf
   - WaterLevelInitialise__11CWaterLevelFv
   flags: -O4,p -pragma 'cpp_extensions on'
   constants:
-    '@12390': 0x0064BDE0
-    '@12391': 0x0064BDC0
-    '@12392': 0x0064BD90
+    '@12399': 0x0064BDE0
+    '@12400': 0x0064BDC0
+    '@12401': 0x0064BD90
     '@5470': 0x005F8AF0
     '@5471': 0x005F8B00
     '@5472': 0x00664F98
@@ -1555,10 +1557,10 @@ main:
     '@5477': 0x005F8C28
     '@5478': 0x00664FA0
     '@5479': 0x005F8C38
-    '@GUARD@prevBeachBallCreatedPos$12259': 0x0066B4E4
+    '@GUARD@prevBeachBallCreatedPos$12268': 0x0066B4E4
     gWaterFogIndex: 0x0066B4D4
     gbPlayerIsInsideWaterFog: 0x0066B4D8
-    prevBeachBallCreatedPos$12259: 0x0069EA38
+    prevBeachBallCreatedPos$12268: 0x0069EA38
 - src: src/Game/Vehicles/door.cpp
   matched:
   - GetAngleOpenRatio__5CDoorCFv
@@ -4244,6 +4246,7 @@ main:
   - ScanForEventsNow__13CEventScannerFRC4CPedi
   - ScanForNearbyEntities__18CInterestingEventsFv
   - ScanForNearbyFires__18CNearbyFireScannerFRC4CPed
+  - ScanForObjectPotentialCollisionEvents__32CObjectPotentialCollisionScannerFRC4CPed
   - ScanForPedPotentialCollisionEvents__29CPedPotentialCollisionScannerCFRC4CPedP4CPed
   - ScanForSexyPedEvents__15CSexyPedScannerFRC4CPedPP7CEntityi
   - ScanForVehiclePotentialCollisionEvents__33CVehiclePotentialCollisionScannerFRC4CPedPP7CEntityi
@@ -4275,13 +4278,13 @@ main:
   - __dt__28CEventPlayerCollisionWithPedFv
   - __dt__33CEventAcquaintancePedHateBadlyLitFv
   constants:
-    '@17682': 0x006256E0
-    '@18921': 0x00625770
-    '@18922': 0x00668010
-    '@18923': 0x00668014
-    '@18924': 0x00625790
-    '@20998': 0x006258D8
-    '@22213': 0x006258F0
+    '@17683': 0x006256E0
+    '@18922': 0x00625770
+    '@18923': 0x00668010
+    '@18924': 0x00668014
+    '@18925': 0x00625790
+    '@20999': 0x006258D8
+    '@22214': 0x006258F0
 - src: src/Game/Peds/PedTaskRecord.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -4444,6 +4447,7 @@ main:
   - Init__13CMovingThingsFv
   - RegisterPoint__11CPlaneTrailF7CVector
   - RemoveEscalatorsForEntity__7CEntityFv
+  - Render__11CPlaneTrailFf
   - Render__12CPlaneTrailsFv
   - Render__13CMovingThingsFv
   - Shutdown__11CEscalatorsFv
@@ -6714,9 +6718,10 @@ main:
   shared:
     '@STRING@__ct__15CTaskSimpleChatFi': 0x006514C8
 - src: src/Game/Task/TaskPlayer.cpp
-  flags: -O4 -pragma 'cpp_extensions on'
+  flags: -O4,p -pragma 'cpp_extensions on'
   matched:
   - Clone__15CTaskSimpleSwimCFv
+  - Clone__23CTaskSimplePlayerOnFootCFv
   - DestroyFxSystem__15CTaskSimpleSwimFv
   - GetTaskType__15CTaskSimpleSwimCFv
   - GetTaskType__23CTaskSimplePlayerOnFootCFv
@@ -6740,6 +6745,7 @@ main:
     '@13724': 0x00625640
     '@15669': 0x006638A4
     '@16420': 0x006513E0
+    '@17191': 0x006256B0
     SWIM_AI_PED_MOVESPEED_MULT$15724: 0x00667FF4
     fStandUpBlendDelta$14416: 0x00667FE8
     lastIdlePlayed$13726: 0x00667FE4
@@ -8217,8 +8223,10 @@ main:
   - BroadcastArrival__13CPedAttractorFP4CPed
   - BroadcastArrival__20CPedAttractorManagerFP4CPedP13CPedAttractor
   - BroadcastArrival__20CPedAttractorManagerFP4CPedP13CPedAttractorRQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
+  - BroadcastDeparture__13CPedAttractorFP4CPed
   - BroadcastDeparture__20CPedAttractorManagerFP4CPedP13CPedAttractor
   - BroadcastDeparture__20CPedAttractorManagerFP4CPedP13CPedAttractorRQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
+  - BroadcastDeparture__20CPedShelterAttractorFP4CPed
   - ComputeAttractHeading__13CPedAttractorCFiRf
   - ComputeAttractHeading__20CPedShelterAttractorCFiRf
   - ComputeAttractPos__13CPedAttractorCFiR7CVector
@@ -8291,21 +8299,21 @@ main:
   - insert__Q23std64__vector_imp_LT_12CPedTaskPair_CM_Q23std25allocator_LT_12CPedTaskPair_GT__CM_0_GT_FP12CPedTaskPairUiRC12CPedTaskPair
   - second__Q310Metrowerks7details47compressed_pair_imp_LT_Q23std13allocator_LT_Ui_GT__CM_Ui_CM_1_GT_Fv
   constants:
-    '@14338': 0x006500C0
-    '@14361': 0x006500F0
-    '@14447': 0x00650120
-    '@14498': 0x00650150
-    '@14598': 0x00650180
-    '@14630': 0x006501B0
-    '@15597': 0x006501E0
-    '@15616': 0x00650210
-    '@17464': 0x00604810
-    '@17814': 0x00604830
-    '@18117': 0x00604850
+    '@14342': 0x006500C0
+    '@14365': 0x006500F0
+    '@14451': 0x00650120
+    '@14502': 0x00650150
+    '@14602': 0x00650180
+    '@14634': 0x006501B0
+    '@15601': 0x006501E0
+    '@15620': 0x00650210
+    '@17468': 0x00604810
+    '@17818': 0x00604830
+    '@18121': 0x00604850
     '@STRING@allocate__Q23std13allocator_LT_Ui_GT_FUiPCv': 0x00650510
     '@STRING@allocate__Q23std19allocator_LT_7CVector_GT_FUiPCv': 0x006504D0
     '@STRING@allocate__Q23std25allocator_LT_12CPedTaskPair_GT_FUiPCv': 0x006504F0
-    p$13964: 0x0066C424
+    p$13968: 0x0066C424
 - src: src/Game/Renderer/Coronas.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -8341,6 +8349,7 @@ main:
   - MakeUpperCase__FPc
   - ParseToken__5CFontFPcR5CRGBAUcPc
   - PrintStringFromBottom__5CFontFffPc
+  - PrintString__5CFontFffPc
   - ProcessStringToDisplay__5CFontFffPc
   - RenderFontBuffer__Fv
   - RenderString__5CFontFffPcPcf
@@ -9496,6 +9505,7 @@ main:
   - RenderOutGeometryBuffer__13CBrightLightsFv
   - Render__10C3dMarkersFv
   - Render__10CSpecialFXFv
+  - Render__11CCheckpointFv
   - Render__11CShinyTextsFv
   - Render__12CCheckpointsFv
   - Render__18CMotionBlurStreaksFv
@@ -9523,7 +9533,8 @@ main:
     '@8066': 0x005FFFF8
     '@8067': 0x00667548
     '@8068': 0x00600008
-    '@9151': 0x00667550
+    '@8918': 0x0064DC90
+    '@9155': 0x00667550
     AmbientL$8153: 0x0081B050
     DirectL$8154: 0x0081B060
     StreakIndexList: 0x0081AE20
@@ -9539,6 +9550,7 @@ main:
   - AddToLoadedVehiclesList__10CStreamingFi
   - ClearFlagForAll__10CStreamingFUi
   - ClearFlag__14CStreamingInfoFi
+  - DeleteAllRwObjects__10CStreamingFv
   - DeleteLeastUsedEntityRwObject__10CStreamingFbUi
   - DeleteRwObjectsBehindCameraInSectorList__10CStreamingFR8CPtrListi
   - DeleteRwObjectsBehindCamera__10CStreamingFi
@@ -9618,10 +9630,10 @@ main:
   - StreamZoneModels_Gangs__10CStreamingFRC7CVector
   - WeAreTryingToPhaseVehicleOut__10CStreamingFi
   constants:
-    '@12364': 0x00666F38
+    '@12356': 0x00666F38
     '@6280': 0x005FF190
     '@6281': 0x005FF1A0
-    LastLoadedTaxi$16145: 0x0066BF98
+    LastLoadedTaxi$16137: 0x0066BF98
     bInsideLoadAll$8836: 0x0066BF80
     bLoadVehiclesWhenLoadingScene: 0x00666F10
     currentChannel$8801: 0x0066BF7C
@@ -9639,9 +9651,9 @@ main:
     gMedicList: 0x005FF210
     gTimeBeforeChangeVehicles: 0x0066BF70
     gbForceLayerRead: 0x0066BF74
-    lastCabbie$12846: 0x0066BF88
+    lastCabbie$12838: 0x0066BF88
     pCurrentRenderLink: 0x0066BF84
-    timeBeforeNextLoad$16266: 0x0066BFA0
+    timeBeforeNextLoad$16258: 0x0066BFA0
 - src: src/Game/RwStuff/TxdStore.cpp
   matched:
   - AddRef__9CTxdStoreFi
@@ -10666,6 +10678,7 @@ main:
   - IsOpenTopCar__11CAutomobileCFv
   - IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
   - MakeTyresMuddySectorList__4CPedFR8CPtrList
+  - NitrousControl__11CAutomobileFSc
   - OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
   - PlaceOnRoadProperly__11CAutomobileFv
   - PlayCarHorn__11CAutomobileFv
@@ -10708,8 +10721,8 @@ main:
   - __dt__28CEventVehicleDamageCollisionFv
   constants:
     '@14339': 0x0064BA00
-    '@26204': 0x005F7CF0
-    '@27458': 0x005F7D00
+    '@26206': 0x005F7CF0
+    '@27460': 0x005F7D00
     '@GUARD@matW2B$21947': 0x0066B3DC
     TEST_CAR_LINE_COL_MAX_CHANGE$20204: 0x00664E5C
     TEST_CAR_LINE_COL_MIN_CHANGE$20202: 0x00664E58
@@ -11082,6 +11095,7 @@ main:
   - New__22CPool_LT_6IplDef_CM_6IplDef_GT_Fv
   - RemoveIplAndIgnore__9CIplStoreFi
   - RemoveIplWhenFarAway__9CIplStoreFi
+  - RemoveIpl__9CIplStoreFi
   - RemoveRelatedIpls__9CIplStoreFi
   - RequestIplAndIgnore__9CIplStoreFi
   - SetIfInteriorIplIsRequired__FRC9CVector2DPv
@@ -11095,21 +11109,21 @@ main:
     '@5493': 0x00668298
     '@5861': 0x006682A0
     '@6074': 0x006682A8
-    '@6629': 0x00626888
-    '@6630': 0x00626898
-    '@6631': 0x006268A8
-    '@6632': 0x006268B8
-    '@6633': 0x006268C8
-    '@6634': 0x006268D8
-    '@6635': 0x006268E8
-    '@6636': 0x006682B0
-    '@6637': 0x006682B8
-    '@6638': 0x006682C0
-    '@6639': 0x006682C8
-    '@6640': 0x006268F8
-    '@6641': 0x00626908
-    '@6642': 0x006682D0
-    '@7061': 0x006682D8
+    '@6630': 0x00626888
+    '@6631': 0x00626898
+    '@6632': 0x006268A8
+    '@6633': 0x006268B8
+    '@6634': 0x006268C8
+    '@6635': 0x006268D8
+    '@6636': 0x006268E8
+    '@6637': 0x006682B0
+    '@6638': 0x006682B8
+    '@6639': 0x006682C0
+    '@6640': 0x006682C8
+    '@6641': 0x006268F8
+    '@6642': 0x00626908
+    '@6643': 0x006682D0
+    '@7062': 0x006682D8
     entityAreaCode: 0x0066C6B4
     gCheckIplPosn: 0x0066C6A8
     gIplPosn: 0x008584F8
@@ -11336,6 +11350,7 @@ main:
 - src: src/Game/Core/Main.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - DoFade__Fv
   - DoRWStuffEndOfFrame__Fv
   - DoRWStuffStartOfFrame__Fsssssss
   - EmptyMainFunction2__Fv
@@ -11412,6 +11427,7 @@ main:
   - SniperModeMoveLeftRight__4CPadFP4CPed
   - SniperModeMoveUpDown__4CPadFP4CPed
   - SprintJustDown__4CPadFv
+  - StartShake_Distance__4CPadFsUcfff
   - StartShake__4CPadFsUcUi
   - StopPadsShaking__4CPadFv
   - StopShaking__4CPadFs
@@ -11438,6 +11454,7 @@ main:
   - ApplyForce__9CPhysicalF7CVector7CVectorb
   - ApplyFrictionForce__9CPhysicalF7CVector7CVector
   - ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint
+  - ApplyFriction__9CPhysicalFfR9CColPoint
   - ApplyFriction__9CPhysicalFv
   - ApplyMoveForce__9CPhysicalF7CVector
   - ApplyMoveSpeed__9CPhysicalFv
@@ -11476,18 +11493,18 @@ main:
   - __dt__9CPhysicalFv
   constants:
     '@9442': 0x0064CFA0
-    '@GUARD@aColPoints$18211': 0x0066B9F0
-    DOOR_LIMIT_ANGLE$13438: 0x006662BC
-    DOOR_LIMIT_BOUNCE_MULT$13439: 0x006662C0
-    HANGING_ATTACH_APPLY_TURNSPEED_CAP$12724: 0x00666328
-    HANGING_ATTACH_APPLY_TURNSPEED_MULT$12723: 0x00666324
-    TEST_BIKE_FRICTION_SPEED_LIMIT$13764: 0x006662C4
-    TEST_BIKE_FRICTION_SPEED_MULT$13762: 0x006662CC
-    TEST_BIKE_FRICTION_TURN_LIMIT$13763: 0x006662C8
-    TEST_FRICTION_SIDE_LIMIT_DOTPROD$10784: 0x00666300
-    TEST_FRICTION_SIDE_LIMIT_MULT$10783: 0x006662FC
-    TEST_FRICTION_SIDE_LIMIT_SPEED$10785: 0x00666304
-    aColPoints$18211: 0x00701370
+    '@GUARD@aColPoints$18210': 0x0066B9F0
+    DOOR_LIMIT_ANGLE$13437: 0x006662BC
+    DOOR_LIMIT_BOUNCE_MULT$13438: 0x006662C0
+    HANGING_ATTACH_APPLY_TURNSPEED_CAP$12723: 0x00666328
+    HANGING_ATTACH_APPLY_TURNSPEED_MULT$12722: 0x00666324
+    TEST_BIKE_FRICTION_SPEED_LIMIT$13763: 0x006662C4
+    TEST_BIKE_FRICTION_SPEED_MULT$13761: 0x006662CC
+    TEST_BIKE_FRICTION_TURN_LIMIT$13762: 0x006662C8
+    TEST_FRICTION_SIDE_LIMIT_DOTPROD$10783: 0x00666300
+    TEST_FRICTION_SIDE_LIMIT_MULT$10782: 0x006662FC
+    TEST_FRICTION_SIDE_LIMIT_SPEED$10784: 0x00666304
+    aColPoints$18210: 0x00701370
 - src: src/Game/Core/Timer.cpp
   matched:
   - EndUserPause__6CTimerFv
@@ -11551,6 +11568,7 @@ main:
   - FindOtherUpgrade__Q217CVehicleModelInfo18CLinkedUpgradeListCFs
   - FindTextureCB__17CVehicleModelInfoFPCc
   - GetCustomCarPlateText__17CVehicleModelInfoFv
+  - GetListOfComponentsNotUsedByRules__FUiiPi
   - GetMaximumNumberOfPassengersFromNumberOfDoors__17CVehicleModelInfoFi
   - GetModelType__17CVehicleModelInfoFv
   - GetNumRemaps__17CVehicleModelInfoFv
@@ -11610,9 +11628,10 @@ main:
     '@4938': 0x00666CF0
     '@4939': 0x00666CF8
     '@4940': 0x00666D00
-    '@6230': 0x005FE228
-    '@6231': 0x00666D08
-    '@6258': 0x005FE238
+    '@5429': 0x005FE210
+    '@6236': 0x005FE228
+    '@6237': 0x00666D08
+    '@6264': 0x005FE238
     DOUBLE_WHEEL_POS_MULT$5137: 0x00666D04
     gDefaultFindCB: 0x0066BBE4
     wheelIds: 0x005FE1C0
@@ -12726,12 +12745,16 @@ cutscene:
   - SetCutsceneAnim__12CCutsceneMgrFPCcP7CObject
   - SetupCutsceneToStart__12CCutsceneMgrFv
   - StartCutscene__12CCutsceneMgrFv
+  - Update_overlay__12CCutsceneMgrFv
   shared:
     '@7019': 0x0066B208
     '@7021': 0x0066B210
     '@7022': 0x0066B218
+    '@7923': 0x0066B228
+    '@7924': 0x0066B230
     bCameraAvailable: 0x0066CCF4
     bEverythingRemoved: 0x0066CCF0
+    g_bCutSceneFinishing: 0x0066CCFC
   constants:
     '@7018': 0x00893B30
     '@7020': 0x00893B40

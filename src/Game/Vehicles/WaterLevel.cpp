@@ -833,10 +833,8 @@ bool CWaterLevel::GetWaterLevel(float x, float y, float z, float *pWaterZ, bool 
 
 bool CWaterLevel::GetWaterLevelNoWaves(float x, float y, float z, float *pWaterZ, float *pBigWaves, float *pSmallWaves)
 {
-    Int32 BlockX = CMaths::Floor(WATER_BLOCK_COORD(x));
-    Int32 BlockY = CMaths::Floor(WATER_BLOCK_COORD(y));
-
-    if (BlockX < 0 || BlockX >= NUM_WATER_BLOCKS_X || BlockY < 0 || BlockY >= NUM_WATER_BLOCKS_Y)
+    // the PS2 tests the coordinates against the world's edges, then truncates (180e70)
+    if (x <= -WORLD_HALF_SIZE || x >= WORLD_HALF_SIZE || y <= -WORLD_HALF_SIZE || y >= WORLD_HALF_SIZE)
     {
         *pWaterZ = 0.0f;
         if (pBigWaves)
@@ -845,6 +843,9 @@ bool CWaterLevel::GetWaterLevelNoWaves(float x, float y, float z, float *pWaterZ
             *pSmallWaves = 0.0f;
         return true;
     }
+
+    Int32 BlockX = WATER_BLOCK_COORD(x);
+    Int32 BlockY = WATER_BLOCK_COORD(y);
 
     UInt16 Value = m_QuadsAndTrianglesInEachBlock[BlockX][BlockY];
     Int32 Index;
@@ -1005,10 +1006,13 @@ bool CWaterLevel::TestTriangleToGetWaterLevel(CWaterTriangle *pTriangle, float x
                                        (m_aVertices[pTriangle->Index3].m_P.GetSmallWaves() -
                                         m_aVertices[pTriangle->Index1].m_P.GetSmallWaves()) * AlongY;
                     }
-                }
-                else
-                {
-                    return false;
+                    // the PS2 tests the level in each arm, in the quads' order (1817b0, 181930), and falls
+                    // through to the last return false when the point is outside the triangle
+                    if (z < *pWaterZ - WATER_LIMITED_DEPTH && pTriangle->bLimitedDepth)
+                        return false;
+                    if (z > *pWaterZ + WATER_MAX_HEIGHT_ABOVE)
+                        return false;
+                    return true;
                 }
             }
             else
@@ -1041,18 +1045,13 @@ bool CWaterLevel::TestTriangleToGetWaterLevel(CWaterTriangle *pTriangle, float x
                                        (m_aVertices[pTriangle->Index3].m_P.GetSmallWaves() -
                                         m_aVertices[pTriangle->Index2].m_P.GetSmallWaves()) * AlongY;
                     }
-                }
-                else
-                {
-                    return false;
+                    if (z < *pWaterZ - WATER_LIMITED_DEPTH && pTriangle->bLimitedDepth)
+                        return false;
+                    if (z > *pWaterZ + WATER_MAX_HEIGHT_ABOVE)
+                        return false;
+                    return true;
                 }
             }
-
-            if (*pWaterZ - WATER_LIMITED_DEPTH > z && pTriangle->bLimitedDepth)
-                return false;
-            if (*pWaterZ + WATER_MAX_HEIGHT_ABOVE < z)
-                return false;
-            return true;
         }
     }
 

@@ -1365,10 +1365,11 @@ int32 GetListOfComponentsNotUsedByRules(uint32 mask, int32 numComps, int32 *pArr
     int32 count = 0;
 
     // the first rule's extras (and any extra at all for rule 4, any of the first five) are taken
-    if (((mask >> COMPRULE_KIND_SHIFT) & COMPRULE_COMP_MASK) &&
-        IsValidCompRule((mask >> COMPRULE_KIND_SHIFT) & COMPRULE_COMP_MASK))
+    // (each rule's kind masked in place, then shifted, on the PS2: 28ecec, 28edd0)
+    if (((mask & (COMPRULE_COMP_MASK << COMPRULE_KIND_SHIFT)) >> COMPRULE_KIND_SHIFT) &&
+        IsValidCompRule((mask & (COMPRULE_COMP_MASK << COMPRULE_KIND_SHIFT)) >> COMPRULE_KIND_SHIFT))
     {
-        if (((mask >> COMPRULE_KIND_SHIFT) & COMPRULE_COMP_MASK) == COMPRULE_ANY)
+        if (((mask & (COMPRULE_COMP_MASK << COMPRULE_KIND_SHIFT)) >> COMPRULE_KIND_SHIFT) == COMPRULE_ANY)
             return 0;
 
         for (i = 0; i < COMPRULE_MAX_COMPS; i++)
@@ -1380,8 +1381,8 @@ int32 GetListOfComponentsNotUsedByRules(uint32 mask, int32 numComps, int32 *pArr
     }
 
     // and the second rule's
-    if ((mask >> (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT)) &&
-        IsValidCompRule(mask >> (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT)))
+    if (((mask & (COMPRULE_COMP_MASK << (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT))) >> (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT)) &&
+        IsValidCompRule((mask & (COMPRULE_COMP_MASK << (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT))) >> (COMPRULE_SECOND_SHIFT + COMPRULE_KIND_SHIFT)))
     {
         for (i = 0; i < COMPRULE_MAX_COMPS; i++)
         {

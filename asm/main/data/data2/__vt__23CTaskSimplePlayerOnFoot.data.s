@@ -10,7 +10,7 @@ dlabel __vt__23CTaskSimplePlayerOnFoot
     /* 561830 006616B0 00000000 */ .word 0x00000000
     /* 561834 006616B4 00000000 */ .word 0x00000000
     /* 561838 006616B8 50394600 */ .word __dt__23CTaskSimplePlayerOnFootFv
-    /* 56183C 006616BC D0AC4600 */ .word func_0046ACD0
+    /* 56183C 006616BC D0AC4600 */ .word Clone__23CTaskSimplePlayerOnFootCFv
     /* 561840 006616C0 90FA1F00 */ .word GetSubTask__11CTaskSimpleCFv
     /* 561844 006616C4 A0FA1F00 */ .word IsSimpleTask__11CTaskSimpleCFv
     /* 561848 006616C8 40AD4600 */ .word GetTaskType__23CTaskSimplePlayerOnFootCFv

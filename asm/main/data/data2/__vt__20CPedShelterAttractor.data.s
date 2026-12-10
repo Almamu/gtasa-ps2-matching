@@ -14,5 +14,5 @@ dlabel __vt__20CPedShelterAttractor
     /* 55CCD0 0065CB50 D0193A00 */ .word IsAtHeadOfQueue__20CPedShelterAttractorCFP4CPed
     /* 55CCD4 0065CB54 E0193A00 */ .word ComputeAttractPos__20CPedShelterAttractorCFiR7CVector
     /* 55CCD8 0065CB58 801C3A00 */ .word ComputeAttractHeading__20CPedShelterAttractorCFiRf
-    /* 55CCDC 0065CB5C E01C3A00 */ .word func_003A1CE0
+    /* 55CCDC 0065CB5C E01C3A00 */ .word BroadcastDeparture__20CPedShelterAttractorFP4CPed
 enddlabel __vt__20CPedShelterAttractor

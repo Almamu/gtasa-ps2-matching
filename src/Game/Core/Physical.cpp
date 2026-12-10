@@ -1410,9 +1410,12 @@ bool CPhysical::ApplyFriction(float fAdhesiveLimit, CColPoint &colPoint)
                     if (g_surfaceInfos.GetFrictionEffect(colPoint.GetSurfaceTypeA()) == FRICTION_FX_SPARKS ||
                         GetIsTypeVehicle())
                     {
-                        if (!(GetIsTypeVehicle() && ((CVehicle *)this)->GetVehicleType() == VEHICLE_TYPE_BMX &&
-                              ((CVehicle *)this)->pDriver &&
-                              CMaths::Abs(DotProduct(colPoint.GetNormal(), GetMatrix().GetRight())) < 0.8667f))
+                        // the PS2 returns from here for a ridden BMX (2580bc) and from the end of the speed test
+                        // block, its return false after it (258280)
+                        if (GetIsTypeVehicle() && ((CVehicle *)this)->GetVehicleType() == VEHICLE_TYPE_BMX &&
+                            ((CVehicle *)this)->pDriver &&
+                            CMaths::Abs(DotProduct(colPoint.GetNormal(), GetMatrix().GetRight())) < 0.8667f)
+                            return true;
                         {
                             const float TWEAK_FRICTION_SPARK_CREATION_MOVESPEED = 0.25f;
                             CVector vecMoveSpeed =
@@ -1444,12 +1447,10 @@ bool CPhysical::ApplyFriction(float fAdhesiveLimit, CColPoint &colPoint)
                     }
                 }
             }
+            return true;
         }
-        else
-            return false;
+        return false;
     }
-
-    return true;
 }
 
 // Every DotProduct and Magnitude here takes its x87 order from Vector.h: with the bracketed sum inside Magnitude's

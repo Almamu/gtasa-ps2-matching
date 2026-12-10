@@ -126,7 +126,8 @@ void CPlaneTrail::Render(float WeatherAlpha)
             Age = CTimer::GetTimeInMilliseconds() - aTimeWhenAdded[Segment];
             if (Age > PLANE_TRAIL_POINT_LIFE)
                 aTimeWhenAdded[Segment] = 0;
-            else if (aTimeWhenAdded[Segment])
+            // a test of its own on the PS2, the time read again after the store (2e0f14)
+            if (aTimeWhenAdded[Segment])
             {
                 // MIN, not CMaths::Min: libGTASA's DWARF has no inlined call here, and row 2416 has the conversion,
                 // subtract, divide and vmin at one column (24)
@@ -147,7 +148,7 @@ void CPlaneTrail::Render(float WeatherAlpha)
 
             if (RwIm3DTransform(TempVertexBuffer->m_3d, PointsOnLine, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
             {
-                RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, TrailIndices, PointsOnLine * 2 - 2);
+                RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, TrailIndices, (PointsOnLine - 1) * 2);  // (2e1040)
                 RwIm3DEnd();
             }
         }
