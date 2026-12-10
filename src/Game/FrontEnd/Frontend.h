@@ -614,7 +614,8 @@ public:
     // the PS2's (invented names): the no controller messages (NOCONTE, NOCNT2E; 0x241130) and the help text under the
     // memory card menus (FE_HLPH...; 0x241290)
     bool8 CheckControllerDisconnected(bool8 bTimed);
-    void DisplayHelperTextPS2(int8 type, bool8 bFlag);
+    // unsigned: PrintGallery passes a negation unextended (0x2375B8)
+    void DisplayHelperTextPS2(bool8 bShowSelect, bool8 bFlag);
     // the PS2's: the on/off options (0x23B3A0; reVC's name for VC's), and (invented names) the memory card's slot
     // info, read again when it's older than the interval (0x23FDB0), the load's result message (0x2408B0) and the
     // gallery's photos on the card and its first free one (0x241E90, 0x241FC0)
@@ -627,6 +628,8 @@ public:
     void ProcessMemoryCardStatus();
     // the PS2's (invented name): moves the gallery's selection past its EMPTY slots (0x2365B0)
     void SkipEmptyGallerySlots(int8 direction);
+    // the PS2's (invented name): the gallery's screen, its photos read off the memory card (0x236760)
+    void PrintGallery();
     // the PS2's (invented name): the gallery's picture from the memory card (0x238320)
     void PrintGalleryPicture();
     // the PS2's (reVC's name for VC's): the pad's buttons (0x2400B0)
@@ -645,13 +648,17 @@ public:
     void InitialiseChangedLanguageSettings();  // the PS2's has no ReInitControls (0x233C70)
     uint8 GetNumberOfMenuOptions();
     void SaveSettings();
+    // the PS2's (0x241280, invented name): the display option's screen position (m_fieldps2_fc, m_fieldps2_100), passed
+    // on to SetDisplayOffset (0x512340)
+    void SetScreenPosition(int32 x, int32 y);
     // libGTASA's DWARF declares this (Frontend.h:458); no libGTASA unit defines it: a payment (#3499)
     void DoGameResume();
     void LoadSettings();
     // libGTASA's DWARF declares this (Frontend.h:322); no libGTASA unit defines it
     void ReinitControls();
     void SetDefaultPreferences(int8 ScreenToDefault);
-    // libGTASA's DWARF declares this (Frontend.h:461 private); no libGTASA unit defines it
+    // libGTASA's DWARF declares this (Frontend.h:461 private); no libGTASA unit defines it. Taken for the PS2's page
+    // headers (FEH_STA...; 0x2420F0), which DrawStandardMenus calls with DrawingCurrentScreen
 private:
     void RenderHeadingOptionsMenu(bool8);
 public:
@@ -683,5 +690,7 @@ public:
 };
 
 extern CMenuManager FrontEndMenuManager;
+// the PS2's (0x512340, invented name): moves the GS display by (x, y) on top of the base offsets (0x66C86C, 0x66C870)
+void SetDisplayOffset(int32 x, int32 y);
 // Frontend.cpp's
 extern bool gbModelViewer;

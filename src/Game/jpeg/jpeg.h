@@ -37,4 +37,5 @@ bool CopyCameraRasterScanlineToTexture(RwRaster *pRaster, int32 scanline, uint32
 bool8 JPegDecompressToRaster(RwRaster *pRaster, jpeg_source_mgr &src_mgr);
 void JPegCompressScreenToBuffer(RwCamera *pCamera, char **buffer, unsigned int *size);
 bool8 JPegDecompressToVramFromBuffer(RwRaster *pRaster, char **buffer);
+bool8 JPegDecompressToVramFromMemoryCard(RwRaster *pRaster, const char *pFilename, int32 Index);
 void JPegCompressScreenToFile(RwCamera *pCamera, const char *pFilename);
