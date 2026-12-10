@@ -13026,6 +13026,7 @@ mc:
   - GetNumberOfGalleryPictures__11CMemoryCardFUc
   - GetSlotSaveDate__11CMemoryCardFSc
   - GetSlotStatus__11CMemoryCardFSc
+  - Init__11CMemoryCardFv
   - LoadIconFiles__11CMemoryCardFSc
   - OpenMemCardFile__11CMemoryCardFScPCci
   - PopulateCardFlags__11CMemoryCardFScbbbb
