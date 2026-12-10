@@ -3442,9 +3442,10 @@ void CMenuManager::SmallMessageScreen(const char *pMsg, bool bFlag2, bool bRende
 
     Int16 num_lines = CFont::GetNumberLines(320.0f, 135.0f, TheText.Get(pMsg));
     Int32 y_position;
-    if (num_lines > 1)
-        y_position = 200.0f - 9.0f * num_lines;
-    else
+    if (num_lines > 1) {
+        float line_height = 9.0f; // the PS2 loads 9.0f after converting num_lines (0x23ec58)
+        y_position = 200.0f - num_lines * line_height;
+    } else
         y_position = 190;
 
     char *pMessageString = TheText.Get(pMsg);

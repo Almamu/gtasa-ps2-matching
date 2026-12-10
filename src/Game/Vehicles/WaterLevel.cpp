@@ -497,10 +497,10 @@ void CWaterLevel::MarkQuadsAndPolysToBeRendered(Int32 BlockX, Int32 BlockY, bool
         break;
     }
 
-    while (m_QuadsAndTrianglesList[Index] >> QUADSTRIS_TYPE_SHIFT)
+    // as in GetWaterLevelNoWaves (0x17ff78)
+    while ((Value = m_QuadsAndTrianglesList[Index]) >> QUADSTRIS_TYPE_SHIFT)
     {
-        Value = m_QuadsAndTrianglesList[Index];
-        switch (Value >> QUADSTRIS_TYPE_SHIFT)
+        switch (m_QuadsAndTrianglesList[Index] >> QUADSTRIS_TYPE_SHIFT)
         {
         case QUADSTRIS_QUAD:
             if (!m_aQuads[Value & QUADSTRIS_INDEX_MASK].bInvisible)
@@ -868,10 +868,10 @@ bool CWaterLevel::GetWaterLevelNoWaves(float x, float y, float z, float *pWaterZ
         break;
     }
 
-    while (m_QuadsAndTrianglesList[Index] >> QUADSTRIS_TYPE_SHIFT)
+    // the PS2 keeps the entry it tests and switches on the list's entry again (0x1810cc)
+    while ((Value = m_QuadsAndTrianglesList[Index]) >> QUADSTRIS_TYPE_SHIFT)
     {
-        Value = m_QuadsAndTrianglesList[Index];
-        switch (Value >> QUADSTRIS_TYPE_SHIFT)
+        switch (m_QuadsAndTrianglesList[Index] >> QUADSTRIS_TYPE_SHIFT)
         {
         case QUADSTRIS_QUAD:
             if (TestQuadToGetWaterLevel(&m_aQuads[Value & QUADSTRIS_INDEX_MASK], x, y, z, pWaterZ, pBigWaves, pSmallWaves))

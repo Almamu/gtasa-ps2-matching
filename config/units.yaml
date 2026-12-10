@@ -1527,8 +1527,10 @@ main:
   - FillQuadsAndTrianglesList__11CWaterLevelFv
   - FindNearestWaterAndItsFlow__11CWaterLevelFv
   - GetWaterDepth__11CWaterLevelFRC7CVectorPfPfPf
+  - GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
   - GetWaterLevel__11CWaterLevelFfffPfbP7CVector
   - HandleBeachToysStuff__11CWaterLevelFv
+  - MarkQuadsAndPolysToBeRendered__11CWaterLevelFiib
   - PreRenderWater__11CWaterLevelFv
   - RenderFlatWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
   - RenderWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
@@ -1544,9 +1546,9 @@ main:
   - WaterLevelInitialise__11CWaterLevelFv
   flags: -O4,p -pragma 'cpp_extensions on'
   constants:
-    '@12399': 0x0064BDE0
-    '@12400': 0x0064BDC0
-    '@12401': 0x0064BD90
+    '@12403': 0x0064BDE0
+    '@12404': 0x0064BDC0
+    '@12405': 0x0064BD90
     '@5470': 0x005F8AF0
     '@5471': 0x005F8B00
     '@5472': 0x00664F98
@@ -1557,10 +1559,10 @@ main:
     '@5477': 0x005F8C28
     '@5478': 0x00664FA0
     '@5479': 0x005F8C38
-    '@GUARD@prevBeachBallCreatedPos$12268': 0x0066B4E4
+    '@GUARD@prevBeachBallCreatedPos$12272': 0x0066B4E4
     gWaterFogIndex: 0x0066B4D4
     gbPlayerIsInsideWaterFog: 0x0066B4D8
-    prevBeachBallCreatedPos$12268: 0x0069EA38
+    prevBeachBallCreatedPos$12272: 0x0069EA38
 - src: src/Game/Vehicles/door.cpp
   matched:
   - GetAngleOpenRatio__5CDoorCFv
@@ -2080,6 +2082,7 @@ main:
   - IsVehicleRadioActive__12CAudioEngineFv
   - PlayLoadedMissionAudio__12CAudioEngineFUc
   - PlayPreloadedBeatTrack__12CAudioEngineFUc
+  - PlayPreloadedCutsceneTrack__12CAudioEngineFv
   - PreloadBeatTrack__12CAudioEngineFs
   - PreloadCutsceneTrack__12CAudioEngineFsUc
   - PreloadMissionAudio__12CAudioEngineFUci
@@ -7749,6 +7752,8 @@ main:
   - GetForMap__10CPlaceNameFff
   - Init__12CUserDisplayFv
   - ProcessAfterFrontEndShutDown__10CPlaceNameFv
+  - Process__10CPlaceNameFv
+  - Process__12CUserDisplayFv
 - src: src/Game/FrontEnd/Radar.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
@@ -11790,6 +11795,7 @@ main:
   - MessageScreen__12CMenuManagerFPCcbb
   - ProcessStreaming__12CMenuManagerFUc
   - SetFrontEndRenderStates__12CMenuManagerFv
+  - SmallMessageScreen__12CMenuManagerFPCcbb
   - StretchX__12CMenuManagerFf
   - StretchY__12CMenuManagerFf
   - SwapTexturesRound__12CMenuManagerFUc
@@ -11797,6 +11803,10 @@ main:
   shared:
     '@10683': 0x0066331C
   constants:
+    '@10872': 0x00665C68
+    '@10873': 0x00665C70
+    '@10874': 0x00665C78
+    '@10875': 0x00665C80
     '@6281': 0x005F9F88
     '@6282': 0x005F9F98
     '@6283': 0x005F9FA8
@@ -11806,6 +11816,7 @@ main:
     '@6287': 0x005F9FF8
     '@6288': 0x005FA010
     '@6340': 0x0064CD20
+    '@7791': 0x006633E4
     TexturesSwapped$6211: 0x0066B8E8
     num_options$10604: 0x0066B934
     oldCurrentScreen$10603: 0x00665C60

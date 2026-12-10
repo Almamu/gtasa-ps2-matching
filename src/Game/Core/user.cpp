@@ -48,6 +48,46 @@ GxtChar *CPlaceName::GetForMap(float x, float y)
     return CurrNavZone->GetTranslatedName();
 }
 
+// The PS2 has it ahead of Display, which it calls (0x294cb0): it isn't inlined
+void CPlaceName::Process()
+{
+    CPed *pPlayerPed;
+    CVector PlayerPos;
+    CZone *CurrNavZone;
+    Bool8 bNewZone;  // only ever stored: libGTASA's DWARF declares it, its location list 0 then 1 (the stores below)
+
+    pPlayerPed = CWorld::Players[CWorld::PlayerInFocus].pPed;
+    if (pPlayerPed->m_nPedFlags.bInVehicle)
+        PlayerPos = pPlayerPed->m_pMyVehicle->GetPosition();
+    else
+    {
+        PlayerPos = pPlayerPed->GetPosition();
+        CEntryExitManager::GetPositionRelativeToOutsideWorld(PlayerPos);
+    }
+
+    CurrNavZone = CTheZones::FindSmallestZoneForPosition(&PlayerPos, false);
+
+    if (!CurrNavZone)
+        Init();
+
+    // the PS2 sets the new zone first, then counts the timer down where it's not new (0x294c50-0x294ca8)
+    bNewZone = FALSE;
+    if (!(((CurrNavZone == pNavZone || CGame::currArea != AREA_MAIN_MAP) && pNavZone) ||
+          (CurrNavZone && pNavZone && CurrNavZone->TextLabel == pNavZone->TextLabel)))
+    {
+        pNavZone = CurrNavZone;
+        Timer = PLACE_NAME_TIMER_FRAMES;
+        bNewZone = TRUE;
+    }
+    if (!bNewZone)
+    {
+        if (Timer > 0)
+            Timer--;
+    }
+
+    Display();
+}
+
 void CPlaceName::ProcessAfterFrontEndShutDown()
 {
     CHud::m_ZoneState = CHud::ZONE_OFF;
@@ -75,6 +115,9 @@ void CCurrentVehicle::Init()
 // casts are for its byte-wide text). An r15c splice of this form into Android's file gives the same scopes and rows,
 // all but the test's second column (255:22), which no spelling tried (`!= NULL`, `!= 0`, `== NULL` with the arms
 // swapped) gives
+// The PS2 tests the vehicle twice (0x294dbc, 0x294dc4: both to the NULL arm), inlined into CUserDisplay::Process
+// two calls deep
+#pragma inline_depth(8)
 void CCurrentVehicle::Display()
 {
     const char *AsciiDisplayName;
@@ -82,7 +125,7 @@ void CCurrentVehicle::Display()
 
     CBaseModelInfo *pModelInfo;
 
-    if (pCurrentVehicle)
+    if (pCurrentVehicle && pCurrentVehicle)
     {
         pModelInfo = CModelInfo::GetModelInfo(pCurrentVehicle->GetModelIndex());
         AsciiDisplayName = ((CVehicleModelInfo *)pModelInfo)->GetGameName();
@@ -103,44 +146,6 @@ void CUserDisplay::Init()
 CPlaceName::CPlaceName()
 {
     Init();
-}
-
-void CPlaceName::Process()
-{
-    CPed *pPlayerPed;
-    CVector PlayerPos;
-    CZone *CurrNavZone;
-    Bool8 bNewZone;  // only ever stored: libGTASA's DWARF declares it, its location list 0 then 1 (the stores below)
-
-    pPlayerPed = CWorld::Players[CWorld::PlayerInFocus].pPed;
-    if (pPlayerPed->m_nPedFlags.bInVehicle)
-        PlayerPos = pPlayerPed->m_pMyVehicle->GetPosition();
-    else
-    {
-        PlayerPos = pPlayerPed->GetPosition();
-        CEntryExitManager::GetPositionRelativeToOutsideWorld(PlayerPos);
-    }
-
-    CurrNavZone = CTheZones::FindSmallestZoneForPosition(&PlayerPos, false);
-
-    if (!CurrNavZone)
-        Init();
-
-    bNewZone = FALSE;
-    if (((CurrNavZone == pNavZone || CGame::currArea != AREA_MAIN_MAP) && pNavZone) ||
-        (CurrNavZone && pNavZone && CurrNavZone->TextLabel == pNavZone->TextLabel))
-    {
-        if (Timer > 0)
-            Timer--;
-    }
-    else
-    {
-        pNavZone = CurrNavZone;
-        Timer = PLACE_NAME_TIMER_FRAMES;
-        bNewZone = TRUE;
-    }
-
-    Display();
 }
 
 CCurrentVehicle::CCurrentVehicle()
