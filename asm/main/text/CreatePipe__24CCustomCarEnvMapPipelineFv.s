@@ -14,8 +14,8 @@ glabel CreatePipe__24CCustomCarEnvMapPipelineFv
     /* 40EA04 0050E884 0000BFFF */  sd         $ra, 0x0($sp)
     /* 40EA08 0050E888 8839140C */  jal        func_0050E620
     /* 40EA0C 0050E88C 00000000 */   nop
-    /* 40EA10 0050E890 041682AF */  sw         $v0, %gp_rel(D_0066C7F4)($gp)
-    /* 40EA14 0050E894 0416838F */  lw         $v1, %gp_rel(D_0066C7F4)($gp)
+    /* 40EA10 0050E890 041682AF */  sw         $v0, %gp_rel(MatPipeline__24CCustomCarEnvMapPipeline)($gp)
+    /* 40EA14 0050E894 0416838F */  lw         $v1, %gp_rel(MatPipeline__24CCustomCarEnvMapPipeline)($gp)
     /* 40EA18 0050E898 03006014 */  bnez       $v1, .L0050E8A8
     /* 40EA1C 0050E89C 00000000 */   nop
     /* 40EA20 0050E8A0 21000010 */  b          .L0050E928
@@ -51,7 +51,7 @@ glabel CreatePipe__24CCustomCarEnvMapPipelineFv
     /* 40EA8C 0050E90C 00000000 */  nop
   .L0050E910:
     /* 40EA90 0050E910 03004014 */  bnez       $v0, .L0050E920
-    /* 40EA94 0050E914 081682AF */   sw        $v0, %gp_rel(D_0066C7F8)($gp)
+    /* 40EA94 0050E914 081682AF */   sw        $v0, %gp_rel(ObjPipeline__24CCustomCarEnvMapPipeline)($gp)
     /* 40EA98 0050E918 03000010 */  b          .L0050E928
     /* 40EA9C 0050E91C 2D100000 */   daddu     $v0, $zero, $zero
   .L0050E920:

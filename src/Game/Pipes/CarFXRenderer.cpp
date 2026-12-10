@@ -181,3 +181,49 @@ void CCarFXRenderer::RemapDirt(CVehicleModelInfo *pModelInfo, UInt32 dirtLevel)
             RpMaterialSetTexture(pMaterial, ms_aDirtTextures[dirtLevel]);
     }
 }
+
+// The rest of the PS2's car pipeline code (0x50EAA0-0x510330) is CCustomCarEnvMapPipeline's, in this unit: its PDS
+// pipelines and their callbacks, then its atomic and material setup (0x510250, 0x510300)
+
+// the materials' PDS pipeline (0x66C7F4), which CreatePipe builds ahead of ObjPipeline. Name invented
+RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
+
+// The RenderWare ADC plugin's (rpadc, 0x48CC40-0x48DC30, gcc-built; real names unknown): a geometry's ADC flags, NULL
+// until they're made (0x48D6A0), and making them for its tristrips (0x48D520, TRUE when done)
+extern "C" RwInt8 *func_0048D6A0(RpGeometry *pGeometry);
+extern "C" RwBool func_0048D520(RpGeometry *pGeometry);
+
+// a tristripped geometry gets its ADC flags first
+RpAtomic *CCustomCarEnvMapPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)
+{
+    if (pAtomic && ObjPipeline)
+    {
+        RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
+        if (!(RpGeometryGetFlags(pGeometry) & rpGEOMETRYNATIVE) &&
+            (RpGeometryGetFlags(pGeometry) & rpGEOMETRYTRISTRIP))
+        {
+            if (func_0048D6A0(pGeometry) == NULL)
+            {
+                if (!func_0048D520(pGeometry))
+                    return NULL;
+                func_0048D6A0(pGeometry);
+            }
+        }
+
+        pAtomic->pipeline = ObjPipeline;
+        return pAtomic;
+    }
+
+    return NULL;
+}
+
+RpMaterial *CCustomCarEnvMapPipeline::CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__)
+{
+    if (pMaterial && MatPipeline)
+    {
+        pMaterial->pipeline = MatPipeline;
+        return pMaterial;
+    }
+
+    return NULL;
+}

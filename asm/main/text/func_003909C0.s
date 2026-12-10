@@ -186,7 +186,7 @@ glabel func_003909C0
     /* 290DC4 00390C44 0800A28C */  lw         $v0, 0x8($a1)
     /* 290DC8 00390C48 2D20A000 */  daddu      $a0, $a1, $zero
     /* 290DCC 00390C4C 2128A200 */  addu       $a1, $a1, $v0
-    /* 290DD0 00390C50 66F0140C */  jal        func_0053C198
+    /* 290DD0 00390C50 66F0140C */  jal        SyncDCache
     /* 290DD4 00390C54 1800A524 */   addiu     $a1, $a1, 0x18
     /* 290DD8 00390C58 2A107702 */  slt        $v0, $s3, $s7
     /* 290DDC 00390C5C 9CFF4014 */  bnez       $v0, .L00390AD0

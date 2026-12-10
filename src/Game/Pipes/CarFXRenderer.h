@@ -17,6 +17,7 @@ class CCarFXRenderer
     static RwTexture *ms_aDirtTextures[NUM_DIRT_TEXTURES];
 public:
     static RwBool Initialise();
+    static void PreRenderUpdate();  // Android's (the PS2's at 3c8d10)
     static RwBool RegisterPlugins();
     static void Shutdown();
     static RpClump *CustomCarPipeClumpSetup(RpClump *pClump);

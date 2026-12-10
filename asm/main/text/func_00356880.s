@@ -125,7 +125,7 @@ glabel func_00356880
     /* 256B98 00356A18 0400248E */  lw         $a0, 0x4($s1)
     /* 256B9C 00356A1C C3280500 */  sra        $a1, $a1, 3
     /* 256BA0 00356A20 1810A300 */  mult       $v0, $a1, $v1
-    /* 256BA4 00356A24 66F0140C */  jal        func_0053C198
+    /* 256BA4 00356A24 66F0140C */  jal        SyncDCache
     /* 256BA8 00356A28 21284400 */   addu      $a1, $v0, $a0
     /* 256BAC 00356A2C D9008012 */  beqz       $s4, .L00356D94
     /* 256BB0 00356A30 8300023C */   lui       $v0, %hi(D_0082A800)
@@ -154,7 +154,7 @@ glabel func_00356880
     /* 256C08 00356A88 EC23150C */  jal        sceGsSetDefStoreImage
     /* 256C0C 00356A8C FF07C932 */   andi      $t1, $s6, 0x7FF
     /* 256C10 00356A90 2D20E002 */  daddu      $a0, $s7, $zero
-    /* 256C14 00356A94 66F0140C */  jal        func_0053C198
+    /* 256C14 00356A94 66F0140C */  jal        SyncDCache
     /* 256C18 00356A98 7000E526 */   addiu     $a1, $s7, 0x70
     /* 256C1C 00356A9C 00000000 */  nop
   .L00356AA0:
@@ -296,7 +296,7 @@ glabel func_00356880
     /* 256E10 00356C90 0400248E */  lw         $a0, 0x4($s1)
     /* 256E14 00356C94 C3280500 */  sra        $a1, $a1, 3
     /* 256E18 00356C98 1810A300 */  mult       $v0, $a1, $v1
-    /* 256E1C 00356C9C 66F0140C */  jal        func_0053C198
+    /* 256E1C 00356C9C 66F0140C */  jal        SyncDCache
     /* 256E20 00356CA0 21284400 */   addu      $a1, $v0, $a0
     /* 256E24 00356CA4 3B008012 */  beqz       $s4, .L00356D94
     /* 256E28 00356CA8 8300023C */   lui       $v0, %hi(D_0082A800)
@@ -318,7 +318,7 @@ glabel func_00356880
     /* 256E64 00356CE4 EC23150C */  jal        sceGsSetDefStoreImage
     /* 256E68 00356CE8 FF07C932 */   andi      $t1, $s6, 0x7FF
     /* 256E6C 00356CEC 2D20E002 */  daddu      $a0, $s7, $zero
-    /* 256E70 00356CF0 66F0140C */  jal        func_0053C198
+    /* 256E70 00356CF0 66F0140C */  jal        SyncDCache
     /* 256E74 00356CF4 7000E526 */   addiu     $a1, $s7, 0x70
   .L00356CF8:
     /* 256E78 00356CF8 4827150C */  jal        sceDmaGetChan

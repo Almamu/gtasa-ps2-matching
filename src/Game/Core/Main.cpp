@@ -126,6 +126,7 @@ uint8 MainUnusedData[2] = {1, 1};
 #include "../SaveLoad/GenericGameStorage.h"
 #include "../SaveLoad/MemoryCard.h"
 #include "CodeOverlay.h"
+#include "FileMgr.h"
 
 bool DoRWStuffStartOfFrame_Horizon(Int16 TopRed, Int16 TopGreen, Int16 TopBlue, Int16 BottomRed, Int16 BottomGreen,
                                    Int16 BottomBlue, Int16 alpha);
@@ -151,14 +152,103 @@ int32 InitialiseMemoryCard()
     return 0;
 }
 
+// The PS2's IOP set-up, which its start-up (0x245820) runs: libkernl's and libsif's (eekernel.h, sifrpc.h, sifdev.h)
+extern "C" void sceSifInitRpc(unsigned int mode);
+extern "C" int sceSifRebootIop(const char *img);
+extern "C" int sceSifSyncIop(void);
+extern "C" void sceSifLoadFileReset(void);
+extern "C" int sceFsReset(void);
+extern "C" int sceSifLoadModule(const char *filename, int args, const char *argp);
+struct ThreadParam
+{
+    int status;
+    void (*entry)(void *);
+    void *stack;
+    int stackSize;
+    void *gpReg;
+    int initPriority;
+    int currentPriority;
+    uint32 attr;
+    uint32 option;
+    int waitType;
+    int waitId;
+    int wakeupCount;
+};
+extern "C" int CreateThread(struct ThreadParam *);
+extern "C" int StartThread(int, void *arg);
+extern "C" int _gp;
+
+// the disc's folder of IOP modules and replacement IOP image. Names invented
+#define IOP_MODULE_DIR "SYSTEM\\"
+// a module from the disc, asked for again until it loads. Name invented
+#define LOAD_IOP_MODULE(name)                                                                                        \
+    {                                                                                                                \
+        const char *pModuleName = name;                                                                              \
+        char path[256];                                                                                              \
+                                                                                                                     \
+        strcpy(path, "cdrom0:\\");                                                                                    \
+        strcat(path, IOP_MODULE_DIR);                                                                                \
+        strcat(path, pModuleName);                                                                                   \
+        printf("Loading %s\n", path);                                                                               \
+        while (sceSifLoadModule(path, 0, NULL) < 0)                                                                  \
+            printf("Can't Load Module %s\n", path);                                                                 \
+    }
+
+// 0x245A90 (real name unknown): reboots the IOP with the disc's IOP image
+void ResetIop()
+{
+    char path[256];
+
+    sprintf(path, "cdrom0:\\%s%s;1", IOP_MODULE_DIR, "IOPRP300.IMG");
+    sceSifInitRpc(0);
+    while (!sceSifRebootIop(path))
+        ;
+    while (!sceSifSyncIop())
+        ;
+    sceSifInitRpc(0);
+    sceSifLoadFileReset();
+    sceFsReset();
+    CFileMgr::InitCdSystem();
+}
+
+// 0x245B30 (real name unknown): the SDK's modules: pads, sound and the memory card
+void LoadIopModules()
+{
+    LOAD_IOP_MODULE("SIO2MAN.IRX");
+    LOAD_IOP_MODULE("PADMAN.IRX");
+    LOAD_IOP_MODULE("LIBSD.IRX");
+    LOAD_IOP_MODULE("SDRDRV.IRX");
+    LOAD_IOP_MODULE("MCMAN.IRX");
+    LOAD_IOP_MODULE("MCSERV.IRX");
+}
+
+// 0x245E50 (real name unknown): the game's own modules, CdStream's and the audio's
+void LoadGameIopModules()
+{
+    LOAD_IOP_MODULE("CDSTREAM.IRX");
+    LOAD_IOP_MODULE("IOPAUDIO.IRX");
+}
+
 void IdleThread(void *pData)
 {
     while (true)
         ;
 }
 
+// the idle thread's stack (0x7001F0; name invented)
+static uint8 IdleThreadStack[0x800];
+
+// The PS2's starts the idle thread at the lowest priority (0x245F90)
 void CreateIdleThread()
 {
+    struct ThreadParam param;
+
+    param.entry = IdleThread;
+    param.stack = IdleThreadStack;
+    param.stackSize = sizeof(IdleThreadStack);
+    param.initPriority = 127;
+    param.gpReg = &_gp;
+    StartThread(CreateThread(&param), NULL);
 }
 
 RwBool RwGrabScreen(RwCamera *camera, RwChar *filename)

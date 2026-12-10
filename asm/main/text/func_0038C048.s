@@ -56,7 +56,7 @@ glabel func_0038C048
     /* 28C270 0038C0F0 07000010 */  b          .L0038C110
     /* 28C274 0038C0F4 2D102002 */   daddu     $v0, $s1, $zero
   .L0038C0F8:
-    /* 28C278 0038C0F8 46D90C0C */  jal        func_00336518
+    /* 28C278 0038C0F8 46D90C0C */  jal        RwFreeListDestroy
     /* 28C27C 0038C0FC 0000848C */   lw        $a0, 0x0($a0)
     /* 28C280 0038C100 E811838F */  lw         $v1, %gp_rel(D_0066C3D8)($gp)
     /* 28C284 0038C104 2D100000 */  daddu      $v0, $zero, $zero

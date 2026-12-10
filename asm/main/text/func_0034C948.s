@@ -55,7 +55,7 @@ glabel func_0034C948
     /* 24CB5C 0034C9DC 04000624 */  addiu      $a2, $zero, 0x4
     /* 24CB60 0034C9E0 1104E734 */  ori        $a3, $a3, (0x30411 & 0xFFFF)
     /* 24CB64 0034C9E4 5C000424 */  addiu      $a0, $zero, 0x5C
-    /* 24CB68 0034C9E8 74D60C0C */  jal        func_003359D0
+    /* 24CB68 0034C9E8 74D60C0C */  jal        RwFreeListCreate
     /* 24CB6C 0034C9EC 00040524 */   addiu     $a1, $zero, 0x400
     /* 24CB70 0034C9F0 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 24CB74 0034C9F4 0300053C */  lui        $a1, (0x30411 >> 16)

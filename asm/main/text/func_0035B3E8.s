@@ -69,7 +69,7 @@ glabel func_0035B3E8
     /* 25B638 0035B4B8 22000292 */   lbu       $v0, 0x22($s0)
   .L0035B4BC:
     /* 25B63C 0035B4BC 2D20E000 */  daddu      $a0, $a3, $zero
-    /* 25B640 0035B4C0 66F0140C */  jal        func_0053C198
+    /* 25B640 0035B4C0 66F0140C */  jal        SyncDCache
     /* 25B644 0035B4C4 7F00A524 */   addiu     $a1, $a1, 0x7F
     /* 25B648 0035B4C8 22000292 */  lbu        $v0, 0x22($s0)
   .L0035B4CC:

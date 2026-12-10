@@ -21,13 +21,13 @@ glabel func_0037F340
     /* 27F4E0 0037F360 0C000424 */  addiu      $a0, $zero, 0xC
     /* 27F4E4 0037F364 32000524 */  addiu      $a1, $zero, 0x32
     /* 27F4E8 0037F368 04000624 */  addiu      $a2, $zero, 0x4
-    /* 27F4EC 0037F36C 74D60C0C */  jal        func_003359D0
+    /* 27F4EC 0037F36C 74D60C0C */  jal        RwFreeListCreate
     /* 27F4F0 0037F370 0205E734 */   ori       $a3, $a3, (0x40502 & 0xFFFF)
     /* 27F4F4 0037F374 08004014 */  bnez       $v0, .L0037F398
     /* 27F4F8 0037F378 98C982AF */   sw        $v0, %gp_rel(D_00667B88)($gp)
     /* 27F4FC 0037F37C 23004050 */  beql       $v0, $zero, .L0037F40C
     /* 27F500 0037F380 2D100000 */   daddu     $v0, $zero, $zero
-    /* 27F504 0037F384 46D90C0C */  jal        func_00336518
+    /* 27F504 0037F384 46D90C0C */  jal        RwFreeListDestroy
     /* 27F508 0037F388 2D204000 */   daddu     $a0, $v0, $zero
     /* 27F50C 0037F38C 98C980AF */  sw         $zero, %gp_rel(D_00667B88)($gp)
     /* 27F510 0037F390 1E000010 */  b          .L0037F40C

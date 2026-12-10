@@ -91,7 +91,7 @@ glabel func_00345CB8
     /* 245F54 00345DD4 0800448C */  lw         $a0, 0x8($v0)
     /* 245F58 00345DD8 07008010 */  beqz       $a0, .L00345DF8
     /* 245F5C 00345DDC 7810828F */   lw        $v0, %gp_rel(D_0066C268)($gp)
-    /* 245F60 00345DE0 46D90C0C */  jal        func_00336518
+    /* 245F60 00345DE0 46D90C0C */  jal        RwFreeListDestroy
     /* 245F64 00345DE4 00000000 */   nop
     /* 245F68 00345DE8 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
     /* 245F6C 00345DEC 21187000 */  addu       $v1, $v1, $s0
@@ -104,7 +104,7 @@ glabel func_00345CB8
     /* 245F80 00345E00 0C00448C */  lw         $a0, 0xC($v0)
     /* 245F84 00345E04 06008010 */  beqz       $a0, .L00345E20
     /* 245F88 00345E08 00000000 */   nop
-    /* 245F8C 00345E0C 46D90C0C */  jal        func_00336518
+    /* 245F8C 00345E0C 46D90C0C */  jal        RwFreeListDestroy
     /* 245F90 00345E10 00000000 */   nop
     /* 245F94 00345E14 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
     /* 245F98 00345E18 21187000 */  addu       $v1, $v1, $s0

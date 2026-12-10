@@ -274,6 +274,10 @@ struct RwGlobals
     RwFileFunctions fileFuncs;
     RwStringFunctions stringFuncs;
     RwMemoryFunctions memoryFuncs;
+    /* the free lists' allocator, which RwFreeListAlloc and RwFreeListFree go through (8251f4, 8251f8: skyfs's file
+       allocation) */
+    void *(*memoryAlloc)(RwFreeList *freelist, RwUInt32 hint);
+    RwFreeList *(*memoryFree)(RwFreeList *freelist, void *pMem);
 };
 /* the PS2 build's globals are a static struct (8250b0: RwTexDictionaryGtaStreamRead1's native texture read calls
    through 825160, stdFunc[rwSTANDARDNATIVETEXTUREREAD], directly), not the PC's allocated RwEngineInstance */

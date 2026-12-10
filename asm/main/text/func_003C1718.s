@@ -17,7 +17,7 @@ glabel func_003C1718
     /* 2C18A8 003C1728 2D808000 */  daddu      $s0, $a0, $zero
     /* 2C18AC 003C172C 04004010 */  beqz       $v0, .L003C1740
     /* 2C18B0 003C1730 18CB80AF */   sw        $zero, %gp_rel(D_00667D08)($gp)
-    /* 2C18B4 003C1734 46D90C0C */  jal        func_00336518
+    /* 2C18B4 003C1734 46D90C0C */  jal        RwFreeListDestroy
     /* 2C18B8 003C1738 2D204000 */   daddu     $a0, $v0, $zero
     /* 2C18BC 003C173C 781280AF */  sw         $zero, %gp_rel(D_0066C468)($gp)
   .L003C1740:

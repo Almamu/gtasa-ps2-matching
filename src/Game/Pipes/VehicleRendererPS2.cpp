@@ -12,6 +12,12 @@ RwBool CCarFXRenderer::RegisterPlugins()
     return TRUE;
 }
 
+// 3c8d10, which CGame's frame calls (246c90)
+void CCarFXRenderer::PreRenderUpdate()
+{
+    CCustomCarEnvMapPipeline::PreRenderUpdate();
+}
+
 // tests the atomic's PDS pipeline for the renderer's two pipeline ids (3c8d20)
 RwBool CVehicleRendererPS2::IsPipelineAttached(RpAtomic *pAtomic)
 {

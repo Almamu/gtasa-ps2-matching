@@ -79,7 +79,7 @@ glabel func_003387D8
     /* 238A4C 003388CC 00000000 */   nop
     /* 238A50 003388D0 44C780AF */  sw         $zero, %gp_rel(D_00667934)($gp)
   .L003388D4:
-    /* 238A54 003388D4 46D90C0C */  jal        func_00336518
+    /* 238A54 003388D4 46D90C0C */  jal        RwFreeListDestroy
     /* 238A58 003388D8 4010848F */   lw        $a0, %gp_rel(D_0066C230)($gp)
     /* 238A5C 003388DC 401080AF */  sw         $zero, %gp_rel(D_0066C230)($gp)
   .L003388E0:

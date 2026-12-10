@@ -101,7 +101,7 @@ glabel JPegDecompressToRaster__FP8RwRasterR15jpeg_source_mgr
     /* 14720 008A20A0 8A00043C */  lui        $a0, %hi(D_008A2F80)
     /* 14724 008A20A4 8A00053C */  lui        $a1, %hi(D_008A3980)
     /* 14728 008A20A8 802F8424 */  addiu      $a0, $a0, %lo(D_008A2F80)
-    /* 1472C 008A20AC 66F0140C */  jal        func_0053C198
+    /* 1472C 008A20AC 66F0140C */  jal        SyncDCache
     /* 14730 008A20B0 8039A524 */   addiu     $a1, $a1, %lo(D_008A3980)
     /* 14734 008A20B4 E802A28F */  lw         $v0, 0x2E8($sp)
     /* 14738 008A20B8 3C2C1000 */  dsll32     $a1, $s0, 16
@@ -121,7 +121,7 @@ glabel JPegDecompressToRaster__FP8RwRasterR15jpeg_source_mgr
     /* 14770 008A20F0 3F340600 */   dsra32    $a2, $a2, 16
     /* 14774 008A20F4 8A00043C */  lui        $a0, %hi(D_008A3A00)
     /* 14778 008A20F8 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 1477C 008A20FC 66F0140C */  jal        func_0053C198
+    /* 1477C 008A20FC 66F0140C */  jal        SyncDCache
     /* 14780 008A2100 003A8424 */   addiu     $a0, $a0, %lo(D_008A3A00)
     /* 14784 008A2104 00000000 */  nop
   .L008A2108:

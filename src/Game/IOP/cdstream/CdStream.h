@@ -1,5 +1,6 @@
 // The CD image streaming layer's interface (eecdstream_osw.cpp). Android declares these where it calls them; this is
-// their home, with PC's signatures (eecdstream_osw.cpp's matched definitions).
+// their home, with PC's signatures. The PS2 defines CdStreamInit to CdStreamSync (RPCs to CDSTREAM.IRX); the others are
+// PC's, declared for the PC code that still calls them.
 #pragma once
 
 #include "../../Core/dma.h"

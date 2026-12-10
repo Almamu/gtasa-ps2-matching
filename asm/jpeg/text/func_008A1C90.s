@@ -74,7 +74,7 @@ glabel JPegCompressScreen__FP8RwCameraR20jpeg_destination_mgr
     /* 14400 008A1D80 8A00043C */  lui        $a0, %hi(D_008A2F80)
     /* 14404 008A1D84 8A00053C */  lui        $a1, %hi(D_008A3980)
     /* 14408 008A1D88 802F8424 */  addiu      $a0, $a0, %lo(D_008A2F80)
-    /* 1440C 008A1D8C 66F0140C */  jal        func_0053C198
+    /* 1440C 008A1D8C 66F0140C */  jal        SyncDCache
     /* 14410 008A1D90 8039A524 */   addiu     $a1, $a1, %lo(D_008A3980)
     /* 14414 008A1D94 8802A38F */  lw         $v1, 0x288($sp)
     /* 14418 008A1D98 3C2C1300 */  dsll32     $a1, $s3, 16
@@ -94,7 +94,7 @@ glabel JPegCompressScreen__FP8RwCameraR20jpeg_destination_mgr
     /* 14450 008A1DD0 3F340600 */   dsra32    $a2, $a2, 16
     /* 14454 008A1DD4 8A00043C */  lui        $a0, %hi(D_008A3980)
     /* 14458 008A1DD8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1445C 008A1DDC 66F0140C */  jal        func_0053C198
+    /* 1445C 008A1DDC 66F0140C */  jal        SyncDCache
     /* 14460 008A1DE0 80398424 */   addiu     $a0, $a0, %lo(D_008A3980)
     /* 14464 008A1DE4 00000000 */  nop
   .L008A1DE8:

@@ -21,7 +21,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2D40 002C2BC0 2000B27F */  sq         $s2, 0x20($sp)
     /* 1C2D44 002C2BC4 1000B17F */  sq         $s1, 0x10($sp)
     /* 1C2D48 002C2BC8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1C2D4C 002C2BCC 6C000C0C */  jal        func_003001B0
+    /* 1C2D4C 002C2BCC 6C000C0C */  jal        CdStreamGetStatus__Fi
     /* 1C2D50 002C2BD0 2D808000 */   daddu     $s0, $a0, $zero
     /* 1C2D54 002C2BD4 AE004014 */  bnez       $v0, .L002C2E90
     /* 1C2D58 002C2BD8 C0181000 */   sll       $v1, $s0, 3

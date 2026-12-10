@@ -33,11 +33,11 @@ glabel func_00378F40
     /* 279110 00378F90 0000648C */   lw        $a0, 0x0($v1)
     /* 279114 00378F94 A011838F */  lw         $v1, %gp_rel(D_0066C390)($gp)
     /* 279118 00378F98 21187000 */  addu       $v1, $v1, $s0
-    /* 27911C 00378F9C 46D90C0C */  jal        func_00336518
+    /* 27911C 00378F9C 46D90C0C */  jal        RwFreeListDestroy
     /* 279120 00378FA0 0000648C */   lw        $a0, 0x0($v1)
     /* 279124 00378FA4 A011838F */  lw         $v1, %gp_rel(D_0066C390)($gp)
     /* 279128 00378FA8 21187000 */  addu       $v1, $v1, $s0
-    /* 27912C 00378FAC 46D90C0C */  jal        func_00336518
+    /* 27912C 00378FAC 46D90C0C */  jal        RwFreeListDestroy
     /* 279130 00378FB0 0400648C */   lw        $a0, 0x4($v1)
     /* 279134 00378FB4 A011838F */  lw         $v1, %gp_rel(D_0066C390)($gp)
     /* 279138 00378FB8 2D102002 */  daddu      $v0, $s1, $zero

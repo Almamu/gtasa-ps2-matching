@@ -37,6 +37,30 @@ RxPipeline *CCustomCarEnvMapPipeline::ObjPipeline;
 CustomEnvMapPipeMaterialData CCustomCarEnvMapPipeline::fakeEnvMapPipeMatData;
 // (the PC's specularLight, a D3DLIGHT9, is gone: Direct3D only)
 
+// The PS2's: what PreRenderUpdate works out each frame for the pipeline's render callback (0x506DE0). Names invented
+static RwMatrix invCameraMatrix;  // 0x8646E0: the camera's LTM, inverted
+static RwV3d lightDirection;  // 0x864720: the directional light's, in the camera's space
+static RwMatrix invEnvMapMatrix1;  // 0x864730: the two frames' LTMs, inverted
+static RwMatrix invEnvMapMatrix2;  // 0x864770
+// the frames CCustomBuildingPipeline::CreatePipe (init overlay) makes: one turned by 33, -33 and 66 degrees, one
+// identity (0x66C760, 0x66C770; real names unknown)
+extern RwFrame *D_0066C760;
+extern RwFrame *D_0066C770;
+
+// 0x506490. Doesn't match yet: the original keeps &lightDirection in $s0 across RwV3dTransformVector, where this
+// materialises it again for each call (a pointer local, an inline helper and other flags give the same)
+void CCustomCarEnvMapPipeline::PreRenderUpdate()
+{
+    RwMatrixInvert(&invCameraMatrix, RwFrameGetLTM(RwCameraGetFrame((RwCamera *)RWSRCGLOBAL(curCamera))));
+
+    RwV3d at = RwFrameGetMatrix(RpLightGetFrame(pDirect))->at;
+    RwV3dTransformVector(&lightDirection, &at, &invCameraMatrix);
+    RwV3dNormalize(&lightDirection, &lightDirection);
+
+    RwMatrixInvert(&invEnvMapMatrix1, RwFrameGetLTM(D_0066C760));
+    RwMatrixInvert(&invEnvMapMatrix2, RwFrameGetLTM(D_0066C770));
+}
+
 CCustomCarEnvMapPipeline::CCustomCarEnvMapPipeline()
 {
 }
@@ -45,49 +69,8 @@ CCustomCarEnvMapPipeline::~CCustomCarEnvMapPipeline()
 {
 }
 
-RpMaterial *CCustomCarEnvMapPipeline::CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__)
-{
-    CARFX_SET_PASS_CFG(pMaterial, 0);
-
-    const RpMatFXMaterialFlags effects = RpMatFXMaterialGetEffects(pMaterial);
-    if (effects == rpMATFXEFFECTENVMAP)
-        SetFxEnvTexture(pMaterial, NULL);
-
-    uint32 passMask = 0;
-
-    if (GetFxEnvShininess(pMaterial) != 0.0f)
-    {
-        RwTexture *pEnvMapTex = GetFxEnvTexture(pMaterial);
-        if (pEnvMapTex)
-        {
-            if (IsTextureUsingEnvMap2FX(GetFxEnvTexture(pMaterial)))
-                passMask = CARFX_ENVMAP2_PASS_BIT;
-            else
-                passMask = CARFX_ENVMAP1_PASS_BIT;
-        }
-    }
-
-    if (GetFxSpecSpecularity(pMaterial) != 0.0f && GetFxSpecTexture(pMaterial))
-        passMask |= CARFX_SPECMAP_PASS_BIT;
-
-    uint32 matPassMask = CARFX_GET_PASS_CFG(pMaterial);
-    matPassMask &= ~CARFX_PASS_BITS;
-    matPassMask |= passMask;
-    CARFX_SET_PASS_CFG(pMaterial, matPassMask);
-
-    return pMaterial;
-}
-
-RpAtomic *CCustomCarEnvMapPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)
-{
-    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
-
-    RpGeometryForAllMaterials(pGeometry, CustomPipeMaterialSetup, NULL);
-    pAtomic->pipeline = ObjPipeline;
-    SetPipelineID(pAtomic, CUSTOM_CAR_ENVMAP_PIPE_ID);
-
-    return pAtomic;
-}
+// (CustomPipeMaterialSetup and CustomPipeAtomicSetup are the PS2's own, in CarFXRenderer.cpp's unit with the rest of
+// its pipeline code (0x510250, 0x510300): PC's set the material's car FX passes up and the atomic's Direct3D pipeline)
 
 // (the PC's Direct3D pipeline is gone: its instance and render callbacks, CreateCustomD3D9ObjPipe, CreatePipe (the
 // PS2's builds its own pipeline), CClouds::RenderHorizon's specular light and IsEnvirinmentMappingSupprted's caps test)

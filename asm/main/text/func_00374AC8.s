@@ -23,7 +23,7 @@ glabel func_00374AC8
     /* 274C70 00374AF0 200002AE */   sw        $v0, 0x20($s0)
     /* 274C74 00374AF4 14D50D0C */  jal        func_00375450
     /* 274C78 00374AF8 00000000 */   nop
-    /* 274C7C 00374AFC 46D90C0C */  jal        func_00336518
+    /* 274C7C 00374AFC 46D90C0C */  jal        RwFreeListDestroy
     /* 274C80 00374B00 1800048E */   lw        $a0, 0x18($s0)
     /* 274C84 00374B04 8200033C */  lui        $v1, %hi(D_008251E8)
     /* 274C88 00374B08 180000AE */  sw         $zero, 0x18($s0)

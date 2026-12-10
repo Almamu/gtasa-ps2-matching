@@ -22,7 +22,7 @@ glabel func_0038C128
     /* 28C2CC 0038C14C 0400648C */  lw         $a0, 0x4($v1)
     /* 28C2D0 0038C150 07008010 */  beqz       $a0, .L0038C170
     /* 28C2D4 0038C154 E811828F */   lw        $v0, %gp_rel(D_0066C3D8)($gp)
-    /* 28C2D8 0038C158 46D90C0C */  jal        func_00336518
+    /* 28C2D8 0038C158 46D90C0C */  jal        RwFreeListDestroy
     /* 28C2DC 0038C15C 00000000 */   nop
     /* 28C2E0 0038C160 E811838F */  lw         $v1, %gp_rel(D_0066C3D8)($gp)
     /* 28C2E4 0038C164 21187000 */  addu       $v1, $v1, $s0
@@ -33,7 +33,7 @@ glabel func_0038C128
     /* 28C2F4 0038C174 0000448C */  lw         $a0, 0x0($v0)
     /* 28C2F8 0038C178 06008010 */  beqz       $a0, .L0038C194
     /* 28C2FC 0038C17C 00000000 */   nop
-    /* 28C300 0038C180 46D90C0C */  jal        func_00336518
+    /* 28C300 0038C180 46D90C0C */  jal        RwFreeListDestroy
     /* 28C304 0038C184 00000000 */   nop
     /* 28C308 0038C188 E811838F */  lw         $v1, %gp_rel(D_0066C3D8)($gp)
     /* 28C30C 0038C18C 21187000 */  addu       $v1, $v1, $s0

@@ -750,7 +750,7 @@ glabel func_00381A78
     /* 2826A4 00382524 2D280002 */   daddu     $a1, $s0, $zero
     /* 2826A8 00382528 1400A48F */  lw         $a0, 0x14($sp)
   .L0038252C:
-    /* 2826AC 0038252C 46D90C0C */  jal        func_00336518
+    /* 2826AC 0038252C 46D90C0C */  jal        RwFreeListDestroy
     /* 2826B0 00382530 2D880000 */   daddu     $s1, $zero, $zero
     /* 2826B4 00382534 4200C012 */  beqz       $s6, .L00382640
     /* 2826B8 00382538 1400A0AF */   sw        $zero, 0x14($sp)
@@ -825,7 +825,7 @@ glabel func_00381A78
     /* 2827B8 00382638 E7FF4014 */  bnez       $v0, .L003825D8
     /* 2827BC 0038263C 10001026 */   addiu     $s0, $s0, 0x10
   .L00382640:
-    /* 2827C0 00382640 46D90C0C */  jal        func_00336518
+    /* 2827C0 00382640 46D90C0C */  jal        RwFreeListDestroy
     /* 2827C4 00382644 1000A48F */   lw        $a0, 0x10($sp)
     /* 2827C8 00382648 8200063C */  lui        $a2, %hi(ourGlobals)
     /* 2827CC 0038264C 2C00A48F */  lw         $a0, 0x2C($sp)

@@ -74,7 +74,7 @@ glabel func_0034CA70
     /* 24CCDC 0034CB5C 2D288002 */   daddu     $a1, $s4, $zero
     /* 24CCE0 0034CB60 0440448E */  lw         $a0, 0x4004($s2)
   .L0034CB64:
-    /* 24CCE4 0034CB64 46D90C0C */  jal        func_00336518
+    /* 24CCE4 0034CB64 46D90C0C */  jal        RwFreeListDestroy
     /* 24CCE8 0034CB68 004040AE */   sw        $zero, 0x4000($s2)
     /* 24CCEC 0034CB6C 6000B07B */  lq         $s0, 0x60($sp)
     /* 24CCF0 0034CB70 5000B17B */  lq         $s1, 0x50($sp)

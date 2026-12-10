@@ -151,12 +151,12 @@ glabel func_0026F580
     /* 16F8F8 0026F778 7000043C */  lui        $a0, %hi(ms_aVisibleEntityPtrs__9CRenderer)
     /* 16F8FC 0026F77C 7000053C */  lui        $a1, %hi(D_00704C60)
     /* 16F900 0026F780 C03C8424 */  addiu      $a0, $a0, %lo(ms_aVisibleEntityPtrs__9CRenderer)
-    /* 16F904 0026F784 66F0140C */  jal        func_0053C198
+    /* 16F904 0026F784 66F0140C */  jal        SyncDCache
     /* 16F908 0026F788 604CA524 */   addiu     $a1, $a1, %lo(D_00704C60)
     /* 16F90C 0026F78C 7000043C */  lui        $a0, %hi(ms_aInVisibleEntityPtrs__9CRenderer)
     /* 16F910 0026F790 7000053C */  lui        $a1, %hi(D_00705F98)
     /* 16F914 0026F794 405D8424 */  addiu      $a0, $a0, %lo(ms_aInVisibleEntityPtrs__9CRenderer)
-    /* 16F918 0026F798 66F0140C */  jal        func_0053C198
+    /* 16F918 0026F798 66F0140C */  jal        SyncDCache
     /* 16F91C 0026F79C 985FA524 */   addiu     $a1, $a1, %lo(D_00705F98)
     /* 16F920 0026F7A0 7000013C */  lui        $at, %hi(D_006FE644)
     /* 16F924 0026F7A4 B00880AF */  sw         $zero, %gp_rel(ms_nNoOfVisibleEntities__9CRenderer)($gp)

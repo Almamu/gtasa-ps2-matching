@@ -11415,18 +11415,66 @@ main:
 - src: src/Game/Core/Main.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
+  - CreateIdleThread__Fv
   - DoFade__Fv
   - DoRWStuffEndOfFrame__Fv
   - DoRWStuffStartOfFrame__Fsssssss
   - EmptyMainFunction2__Fv
   - IdleThread__FPv
   - InitialiseMemoryCard__Fv
+  - LoadGameIopModules__Fv
+  - LoadIopModules__Fv
   - LoadingScreen__FPCcPCcPCc
   - Render2dStuffAfterFade__Fv
   - RenderEffects__Fv
+  - ResetIop__Fv
   - drawMenu__Fv
   constants:
-    '@6165': 0x00666250
+    '@6174': 0x00666250
+    '@6192': 0x005FA2D8
+    '@6193': 0x00666258
+    '@6194': 0x005FA2E8
+    '@6253': 0x005FA2F8
+    '@6254': 0x005FA308
+    '@6255': 0x00666260
+    '@6256': 0x005FA318
+    '@6257': 0x005FA330
+    '@6258': 0x005FA348
+    '@6259': 0x005FA358
+    '@6260': 0x00666268
+    '@6261': 0x005FA368
+    '@6262': 0x005FA380
+    '@6263': 0x005FA398
+    '@6264': 0x005FA3A8
+    '@6265': 0x00666270
+    '@6266': 0x005FA3B8
+    '@6267': 0x005FA3D0
+    '@6268': 0x005FA3E8
+    '@6269': 0x005FA3F8
+    '@6270': 0x00666278
+    '@6271': 0x005FA408
+    '@6272': 0x005FA420
+    '@6273': 0x005FA438
+    '@6274': 0x005FA448
+    '@6275': 0x00666280
+    '@6276': 0x005FA458
+    '@6277': 0x005FA470
+    '@6278': 0x005FA488
+    '@6279': 0x005FA498
+    '@6280': 0x00666288
+    '@6281': 0x005FA4A8
+    '@6282': 0x005FA4C0
+    '@6305': 0x005FA4D8
+    '@6306': 0x005FA4E8
+    '@6307': 0x00666290
+    '@6308': 0x005FA4F8
+    '@6309': 0x005FA510
+    '@6310': 0x005FA528
+    '@6311': 0x005FA538
+    '@6312': 0x00666298
+    '@6313': 0x005FA548
+    '@6314': 0x005FA560
+    IdleThreadStack: 0x007001F0
 - src: src/Game/Core/Pad.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -12039,6 +12087,8 @@ main:
   - CustomCarPipeAtomicSetup__14CCarFXRendererFP8RpAtomic
   - CustomCarPipeClumpSetup__14CCarFXRendererFP7RpClump
   - CustomCarPipeMaterialSetup__14CCarFXRendererFP10RpMaterialPv
+  - CustomPipeAtomicSetup__24CCustomCarEnvMapPipelineFP8RpAtomic
+  - CustomPipeMaterialSetup__24CCustomCarEnvMapPipelineFP10RpMaterialPv
   - Initialise__14CCarFXRendererFv
   - IsCCPCPipelineAttached__14CCarFXRendererFP8RpAtomic
   constants:
@@ -12183,6 +12233,7 @@ main:
 - src: src/Game/Pipes/VehicleRendererPS2.cpp
   matched:
   - IsPipelineAttached__19CVehicleRendererPS2FP8RpAtomic
+  - PreRenderUpdate__14CCarFXRendererFv
   - RegisterPlugins__14CCarFXRendererFv
 - src: src/Game/Peds/CivilianPed.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -12265,6 +12316,52 @@ main:
     '@73': 0x00667EA8
     '@79': 0x00624D70
     McWaitForResult__FiPCc: 0x003D7AC0
+- src: src/Game/IOP/cdstream/eecdstream_osw.cpp
+  matched:
+  - CdStreamGetLastPosn__Fv
+  - CdStreamGetStatus__Fi
+  - CdStreamInit__Fi
+  - CdStreamRead__FiPvUiUi
+  - CdStreamShutdown__Fv
+  - CdStreamSync__Fi
+- src: src/Game/skeleton/skyfs.cpp
+  matched:
+  - CdAddFileToTable__FPCcUiUi
+  - CdSearchFileTable__FP10sceCdlFILEPCc
+  - MakeCdFileName__FPcPCc
+  - SkyInstallFileSystem__Fv
+  - chdir
+  constants:
+    '@681': 0x005F7740
+    '@716': 0x00664C58
+    '@756': 0x005F7770
+    '@786': 0x00664C5C
+    '@816': 0x00664C60
+    '@817': 0x00664C68
+    '@818': 0x00664C70
+    '@819': 0x00664C78
+    SkyFSClose__FPvii: 0x00112FD0
+    SkyFSModule: 0x0066B2D0
+    SkyFSOpen__FPvii: 0x00112E50
+    cdCurrentDirectory: 0x00679620
+    cdFileTable: 0x00679660
+    numCdFiles: 0x0066B2DC
+    numOpenFiles: 0x0066B2CC
+    skyFSInstalled: 0x0066B2D8
+    skyFSPluginID: 0x00664C54
+    skyOpenCdFile__FPCc: 0x00112450
+    skyRetryCdRead__FPvUiUi: 0x00112710
+    skyfclose__FPv: 0x00112620
+    skyfeof__FPv: 0x00112DF0
+    skyfexist__FPCc: 0x001126A0
+    skyfflush__FPv: 0x00112E10
+    skyfgets__FPciPv: 0x00112CD0
+    skyfopen__FPCcPCc: 0x001125F0
+    skyfputs__FPCcPv: 0x00112DE0
+    skyfread__FPvUiUiPv: 0x00112860
+    skyfseek__FPvli: 0x00112B40
+    skyftell__FPv: 0x00112CB0
+    skyfwrite__FPCvUiUiPv: 0x00112B30
 credits:
 - src: src/Game/Renderer/credits_overlay.cpp
   matched:

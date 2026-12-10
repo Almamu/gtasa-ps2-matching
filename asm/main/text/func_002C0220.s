@@ -95,7 +95,7 @@ glabel func_002C0220
     /* 1C04C8 002C0348 0000628E */  lw         $v0, 0x0($s3)
     /* 1C04CC 002C034C 2D20A002 */  daddu      $a0, $s5, $zero
     /* 1C04D0 002C0350 01004224 */  addiu      $v0, $v0, 0x1
-    /* 1C04D4 002C0354 6C000C0C */  jal        func_003001B0
+    /* 1C04D4 002C0354 6C000C0C */  jal        CdStreamGetStatus__Fi
     /* 1C04D8 002C0358 000062AE */   sw        $v0, 0x0($s3)
     /* 1C04DC 002C035C FF000324 */  addiu      $v1, $zero, 0xFF
     /* 1C04E0 002C0360 0F004314 */  bne        $v0, $v1, .L002C03A0
@@ -107,7 +107,7 @@ glabel func_002C0220
     /* 1C04F8 002C0378 9676140C */  jal        sceCdBreak
     /* 1C04FC 002C037C 000062AE */   sw        $v0, 0x0($s3)
   .L002C0380:
-    /* 1C0500 002C0380 6C000C0C */  jal        func_003001B0
+    /* 1C0500 002C0380 6C000C0C */  jal        CdStreamGetStatus__Fi
     /* 1C0504 002C0384 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1C0508 002C0388 FF000324 */  addiu      $v1, $zero, 0xFF
     /* 1C050C 002C038C 08004314 */  bne        $v0, $v1, .L002C03B0
@@ -124,12 +124,12 @@ glabel func_002C0220
     /* 1C0530 002C03B0 0000428E */  lw         $v0, 0x0($s2)
     /* 1C0534 002C03B4 0000248E */  lw         $a0, 0x0($s1)
     /* 1C0538 002C03B8 C0120200 */  sll        $v0, $v0, 11
-    /* 1C053C 002C03BC 66F0140C */  jal        func_0053C198
+    /* 1C053C 002C03BC 66F0140C */  jal        SyncDCache
     /* 1C0540 002C03C0 21288200 */   addu      $a1, $a0, $v0
     /* 1C0544 002C03C4 0000068E */  lw         $a2, 0x0($s0)
     /* 1C0548 002C03C8 0000478E */  lw         $a3, 0x0($s2)
     /* 1C054C 002C03CC 0000258E */  lw         $a1, 0x0($s1)
-    /* 1C0550 002C03D0 50000C0C */  jal        func_00300140
+    /* 1C0550 002C03D0 50000C0C */  jal        CdStreamRead__FiPvUiUi
     /* 1C0554 002C03D4 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1C0558 002C03D8 01000324 */  addiu      $v1, $zero, 0x1
     /* 1C055C 002C03DC A8FD0224 */  addiu      $v0, $zero, -0x258

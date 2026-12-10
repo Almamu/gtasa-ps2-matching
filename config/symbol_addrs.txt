@@ -116,3 +116,11 @@ __dt__15InteriorGroup_cFv = 0x004AB890;
 func_00593490 = 0x00593490; // type:func
 // main's libmc init wrapper (src/Game/SaveLoad/MemoryCardCalls.cpp, invented name): only mc's CMemoryCard::Init (0x88F5E0) calls it
 McInit__Fv = 0x003D7940; // type:func
+// skyfs's DMA words after "Cannot find %s on CD\n" (SkyInstallFileSystem/SkyFSOpen read them)
+D_005F7790 = 0x005F7790;
+// empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
+CdStreamShutdown__Fv = 0x00300130; // type:func
+// VehicleRendererPS2.cpp's (called by name in Android's code); too short to find unnamed
+PreRenderUpdate__14CCarFXRendererFv = 0x003C8D10; // type:func
+// skyfs.c's (src/Game/skeleton/skyfs.cpp); auto-match kept naming it CAEMP3BankLoader::IsSoundLoaded
+SkyInstallFileSystem__Fv = 0x00113080; // type:func

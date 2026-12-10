@@ -133,7 +133,7 @@ glabel func_00362B80
     /* 262EC0 00362D40 1000828E */  lw         $v0, 0x10($s4)
     /* 262EC4 00362D44 1818A200 */  mult       $v1, $a1, $v0
     /* 262EC8 00362D48 21287000 */  addu       $a1, $v1, $s0
-    /* 262ECC 00362D4C 66F0140C */  jal        func_0053C198
+    /* 262ECC 00362D4C 66F0140C */  jal        SyncDCache
     /* 262ED0 00362D50 7F00A524 */   addiu     $a1, $a1, 0x7F
     /* 262ED4 00362D54 2D208002 */  daddu      $a0, $s4, $zero
     /* 262ED8 00362D58 C2890D0C */  jal        func_00362708
@@ -234,7 +234,7 @@ glabel func_00362B80
     /* 263034 00362EB4 1000828E */  lw         $v0, 0x10($s4)
     /* 263038 00362EB8 1818A200 */  mult       $v1, $a1, $v0
     /* 26303C 00362EBC 21287000 */  addu       $a1, $v1, $s0
-    /* 263040 00362EC0 66F0140C */  jal        func_0053C198
+    /* 263040 00362EC0 66F0140C */  jal        SyncDCache
     /* 263044 00362EC4 7F00A524 */   addiu     $a1, $a1, 0x7F
     /* 263048 00362EC8 2D208002 */  daddu      $a0, $s4, $zero
     /* 26304C 00362ECC C2890D0C */  jal        func_00362708

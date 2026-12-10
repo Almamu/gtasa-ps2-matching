@@ -17,13 +17,13 @@ glabel func_0088DDD0
     /* 460 0088DDE0 1000B17F */  sq         $s1, 0x10($sp)
     /* 464 0088DDE4 80498424 */  addiu      $a0, $a0, %lo(D_008A4980)
     /* 468 0088DDE8 8051A524 */  addiu      $a1, $a1, %lo(D_008A5180)
-    /* 46C 0088DDEC 66F0140C */  jal        func_0053C198
+    /* 46C 0088DDEC 66F0140C */  jal        SyncDCache
     /* 470 0088DDF0 0000B07F */   sq        $s0, 0x0($sp)
     /* 474 0088DDF4 8A00053C */  lui        $a1, %hi(D_008A4980)
     /* 478 0088DDF8 04000424 */  addiu      $a0, $zero, 0x4
     /* 47C 0088DDFC 8049A524 */  addiu      $a1, $a1, %lo(D_008A4980)
     /* 480 0088DE00 10000624 */  addiu      $a2, $zero, 0x10
-    /* 484 0088DE04 50000C0C */  jal        func_00300140
+    /* 484 0088DE04 50000C0C */  jal        CdStreamRead__FiPvUiUi
     /* 488 0088DE08 01000724 */   addiu     $a3, $zero, 0x1
     /* 48C 0088DE0C 0C000010 */  b          .L0088DE40
     /* 490 0088DE10 2D804000 */   daddu     $s0, $v0, $zero
@@ -35,7 +35,7 @@ glabel func_0088DDD0
     /* 4A4 0088DE24 04000424 */  addiu      $a0, $zero, 0x4
     /* 4A8 0088DE28 8049A524 */  addiu      $a1, $a1, %lo(D_008A4980)
     /* 4AC 0088DE2C 10000624 */  addiu      $a2, $zero, 0x10
-    /* 4B0 0088DE30 50000C0C */  jal        func_00300140
+    /* 4B0 0088DE30 50000C0C */  jal        CdStreamRead__FiPvUiUi
     /* 4B4 0088DE34 01000724 */   addiu     $a3, $zero, 0x1
     /* 4B8 0088DE38 2D804000 */  daddu      $s0, $v0, $zero
     /* 4BC 0088DE3C 00000000 */  nop
@@ -90,13 +90,13 @@ glabel func_0088DDD0
     /* 578 0088DEF8 8A00053C */  lui        $a1, %hi(D_008A5180)
     /* 57C 0088DEFC 80498424 */  addiu      $a0, $a0, %lo(D_008A4980)
     /* 580 0088DF00 8051A524 */  addiu      $a1, $a1, %lo(D_008A5180)
-    /* 584 0088DF04 66F0140C */  jal        func_0053C198
+    /* 584 0088DF04 66F0140C */  jal        SyncDCache
     /* 588 0088DF08 10005124 */   addiu     $s1, $v0, 0x10
     /* 58C 0088DF0C 8A00053C */  lui        $a1, %hi(D_008A4980)
     /* 590 0088DF10 04000424 */  addiu      $a0, $zero, 0x4
     /* 594 0088DF14 8049A524 */  addiu      $a1, $a1, %lo(D_008A4980)
     /* 598 0088DF18 2D302002 */  daddu      $a2, $s1, $zero
-    /* 59C 0088DF1C 50000C0C */  jal        func_00300140
+    /* 59C 0088DF1C 50000C0C */  jal        CdStreamRead__FiPvUiUi
     /* 5A0 0088DF20 01000724 */   addiu     $a3, $zero, 0x1
     /* 5A4 0088DF24 0C000010 */  b          .L0088DF58
     /* 5A8 0088DF28 2D804000 */   daddu     $s0, $v0, $zero
@@ -108,7 +108,7 @@ glabel func_0088DDD0
     /* 5BC 0088DF3C 04000424 */  addiu      $a0, $zero, 0x4
     /* 5C0 0088DF40 8049A524 */  addiu      $a1, $a1, %lo(D_008A4980)
     /* 5C4 0088DF44 2D302002 */  daddu      $a2, $s1, $zero
-    /* 5C8 0088DF48 50000C0C */  jal        func_00300140
+    /* 5C8 0088DF48 50000C0C */  jal        CdStreamRead__FiPvUiUi
     /* 5CC 0088DF4C 01000724 */   addiu     $a3, $zero, 0x1
     /* 5D0 0088DF50 2D804000 */  daddu      $s0, $v0, $zero
     /* 5D4 0088DF54 00000000 */  nop

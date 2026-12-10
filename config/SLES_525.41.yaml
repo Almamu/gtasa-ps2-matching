@@ -12875,6 +12875,7 @@ segments:
       - [0x4F78B0, rodata, data/D_005F7730]
       - [0x4F78C0, rodata, data/D_005F7740]
       - [0x4F78F0, rodata, data/D_005F7770]
+      - [0x4F7910, rodata, data/D_005F7790]
       - [0x4F7930, rodata, data/D_005F77B0]
       - [0x4F7934, rodata, data/D_005F77B4]
       - [0x4F7938, rodata, data/D_005F77B8]

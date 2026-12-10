@@ -27,7 +27,7 @@ glabel func_0039AB28
     /* 29ACDC 0039AB5C 0800048E */  lw         $a0, 0x8($s0)
     /* 29ACE0 0039AB60 05008010 */  beqz       $a0, .L0039AB78
     /* 29ACE4 0039AB64 2D102002 */   daddu     $v0, $s1, $zero
-    /* 29ACE8 0039AB68 46D90C0C */  jal        func_00336518
+    /* 29ACE8 0039AB68 46D90C0C */  jal        RwFreeListDestroy
     /* 29ACEC 0039AB6C 00000000 */   nop
     /* 29ACF0 0039AB70 080000AE */  sw         $zero, 0x8($s0)
     /* 29ACF4 0039AB74 2D102002 */  daddu      $v0, $s1, $zero

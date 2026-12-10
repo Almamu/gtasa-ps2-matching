@@ -62,7 +62,7 @@ glabel func_00246C90
     /* 146ECC 00246D4C 07000424 */  addiu      $a0, $zero, 0x7
     /* 146ED0 00246D50 09F84000 */  jalr       $v0
     /* 146ED4 00246D54 02000524 */   addiu     $a1, $zero, 0x2
-    /* 146ED8 00246D58 44230F0C */  jal        func_003C8D10
+    /* 146ED8 00246D58 44230F0C */  jal        PreRenderUpdate__14CCarFXRendererFv
     /* 146EDC 00246D5C 00000000 */   nop
     /* 146EE0 00246D60 B84C140C */  jal        func_005132E0
     /* 146EE4 00246D64 00000000 */   nop

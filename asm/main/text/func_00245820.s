@@ -18,17 +18,17 @@ glabel func_00245820
     /* 1459B4 00245834 00000000 */   nop
     /* 1459B8 00245838 E8CC080C */  jal        InitCdSystem__8CFileMgrFv
     /* 1459BC 0024583C 00000000 */   nop
-    /* 1459C0 00245840 A416090C */  jal        func_00245A90
+    /* 1459C0 00245840 A416090C */  jal        ResetIop__Fv
     /* 1459C4 00245844 00000000 */   nop
     /* 1459C8 00245848 D40E150C */  jal        sceSifInitIopHeap
     /* 1459CC 0024584C 00000000 */   nop
     /* 1459D0 00245850 F4CC080C */  jal        InitCd__8CFileMgrFv
     /* 1459D4 00245854 00000000 */   nop
-    /* 1459D8 00245858 CC16090C */  jal        func_00245B30
+    /* 1459D8 00245858 CC16090C */  jal        LoadIopModules__Fv
     /* 1459DC 0024585C 00000000 */   nop
-    /* 1459E0 00245860 9417090C */  jal        func_00245E50
+    /* 1459E0 00245860 9417090C */  jal        LoadGameIopModules__Fv
     /* 1459E4 00245864 00000000 */   nop
-    /* 1459E8 00245868 E417090C */  jal        func_00245F90
+    /* 1459E8 00245868 E417090C */  jal        CreateIdleThread__Fv
     /* 1459EC 0024586C 00000000 */   nop
     /* 1459F0 00245870 2013160C */  jal        func_00584C80
     /* 1459F4 00245874 00000000 */   nop

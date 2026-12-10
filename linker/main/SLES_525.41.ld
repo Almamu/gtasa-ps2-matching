@@ -48056,6 +48056,7 @@ SECTIONS
         build/asm/main/data/data/D_005F7730.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F7740.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F7770.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F7790.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F77B0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F77B4.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F77B8.rodata.s.o(.rodata);

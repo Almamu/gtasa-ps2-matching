@@ -184,7 +184,7 @@ glabel func_0034F6F0
     /* 24FB08 0034F988 A09D4224 */  addiu      $v0, $v0, %lo(D_00829DA0)
     /* 24FB0C 0034F98C 2128A400 */  addu       $a1, $a1, $a0
     /* 24FB10 0034F990 0000487C */  sq         $t0, 0x0($v0)
-    /* 24FB14 0034F994 66F0140C */  jal        func_0053C198
+    /* 24FB14 0034F994 66F0140C */  jal        SyncDCache
     /* 24FB18 0034F998 FF07A524 */   addiu     $a1, $a1, 0x7FF
     /* 24FB1C 0034F99C 0070023C */  lui        $v0, (0x70000000 >> 16)
     /* 24FB20 0034F9A0 F01080A3 */  sb         $zero, %gp_rel(D_0066C2E0)($gp)

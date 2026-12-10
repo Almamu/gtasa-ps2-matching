@@ -85,6 +85,8 @@ class CCustomCarEnvMapPipeline
 {
     friend class CCarFXRenderer;  // the PS2's CustomCarPipeMaterialSetup calls CustomPipeMaterialSetup
     static RxPipeline *ObjPipeline;
+    // the PS2's: the materials' PDS pipeline (0x66C7F4), which CreatePipe builds ahead of ObjPipeline. Name invented
+    static RxPipeline *MatPipeline;
 public:
     static int32 ms_envMapPluginOffset;
     static CustomEnvMapPipeMaterialDataPool *m_gEnvMapPipeMatDataPool;
@@ -131,6 +133,7 @@ public:
     CCustomCarEnvMapPipeline();
     ~CCustomCarEnvMapPipeline();
     static RwBool CreatePipe();
+    static void PreRenderUpdate();  // Android's; the PS2's (0x506490) works out its pipeline's camera-space values
     static void DestroyPipe();
     static RwBool RegisterPlugin();
     static CustomEnvMapPipeAtomicData *AllocEnvMapPipeAtomicData(RpAtomic *pAtomic);

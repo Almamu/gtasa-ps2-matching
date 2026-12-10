@@ -16,7 +16,7 @@ glabel func_0039E9D8
     /* 29EB64 0039E9E4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 29EB68 0039E9E8 04004010 */  beqz       $v0, .L0039E9FC
     /* 29EB6C 0039E9EC 2D808000 */   daddu     $s0, $a0, $zero
-    /* 29EB70 0039E9F0 46D90C0C */  jal        func_00336518
+    /* 29EB70 0039E9F0 46D90C0C */  jal        RwFreeListDestroy
     /* 29EB74 0039E9F4 2D204000 */   daddu     $a0, $v0, $zero
     /* 29EB78 0039E9F8 1C1280AF */  sw         $zero, %gp_rel(D_0066C40C)($gp)
   .L0039E9FC:

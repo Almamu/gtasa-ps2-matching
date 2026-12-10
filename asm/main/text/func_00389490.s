@@ -18,7 +18,7 @@ glabel func_00389490
     /* 289624 003894A4 10DEC624 */  addiu      $a2, $a2, %lo(func_0037DE10)
     /* 289628 003894A8 A8DDE724 */  addiu      $a3, $a3, %lo(func_0037DDA8)
     /* 28962C 003894AC 04000424 */  addiu      $a0, $zero, 0x4
-    /* 289630 003894B0 BCFA0C0C */  jal        func_0033EAF0
+    /* 289630 003894B0 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 289634 003894B4 01050524 */   addiu     $a1, $zero, 0x501
     /* 289638 003894B8 3800063C */  lui        $a2, %hi(func_0037F340)
     /* 28963C 003894BC 3800073C */  lui        $a3, %hi(func_0037F8F8)
@@ -26,7 +26,7 @@ glabel func_00389490
     /* 289644 003894C4 F8F8E724 */  addiu      $a3, $a3, %lo(func_0037F8F8)
     /* 289648 003894C8 2D804000 */  daddu      $s0, $v0, $zero
     /* 28964C 003894CC 30000424 */  addiu      $a0, $zero, 0x30
-    /* 289650 003894D0 BCFA0C0C */  jal        func_0033EAF0
+    /* 289650 003894D0 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 289654 003894D4 02050524 */   addiu     $a1, $zero, 0x502
     /* 289658 003894D8 3800063C */  lui        $a2, %hi(func_0037C518)
     /* 28965C 003894DC 3800073C */  lui        $a3, %hi(func_0037C500)
@@ -34,7 +34,7 @@ glabel func_00389490
     /* 289664 003894E4 00C5E724 */  addiu      $a3, $a3, %lo(func_0037C500)
     /* 289668 003894E8 25800202 */  or         $s0, $s0, $v0
     /* 28966C 003894EC 04000424 */  addiu      $a0, $zero, 0x4
-    /* 289670 003894F0 BCFA0C0C */  jal        func_0033EAF0
+    /* 289670 003894F0 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 289674 003894F4 03050524 */   addiu     $a1, $zero, 0x503
     /* 289678 003894F8 3800063C */  lui        $a2, %hi(func_00378E70)
     /* 28967C 003894FC 3800073C */  lui        $a3, %hi(func_00378F40)
@@ -42,7 +42,7 @@ glabel func_00389490
     /* 289684 00389504 408FE724 */  addiu      $a3, $a3, %lo(func_00378F40)
     /* 289688 00389508 25800202 */  or         $s0, $s0, $v0
     /* 28968C 0038950C 08000424 */  addiu      $a0, $zero, 0x8
-    /* 289690 00389510 BCFA0C0C */  jal        func_0033EAF0
+    /* 289690 00389510 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 289694 00389514 04050524 */   addiu     $a1, $zero, 0x504
     /* 289698 00389518 3800063C */  lui        $a2, %hi(func_0037D068)
     /* 28969C 0038951C 3800073C */  lui        $a3, %hi(func_0037D0E8)
@@ -50,7 +50,7 @@ glabel func_00389490
     /* 2896A4 00389524 E8D0E724 */  addiu      $a3, $a3, %lo(func_0037D0E8)
     /* 2896A8 00389528 25800202 */  or         $s0, $s0, $v0
     /* 2896AC 0038952C 04000424 */  addiu      $a0, $zero, 0x4
-    /* 2896B0 00389530 BCFA0C0C */  jal        func_0033EAF0
+    /* 2896B0 00389530 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 2896B4 00389534 05050524 */   addiu     $a1, $zero, 0x505
     /* 2896B8 00389538 3900063C */  lui        $a2, %hi(func_00388778)
     /* 2896BC 0038953C 3900073C */  lui        $a3, %hi(func_00388790)
@@ -58,7 +58,7 @@ glabel func_00389490
     /* 2896C4 00389544 9087E724 */  addiu      $a3, $a3, %lo(func_00388790)
     /* 2896C8 00389548 25800202 */  or         $s0, $s0, $v0
     /* 2896CC 0038954C 2D200000 */  daddu      $a0, $zero, $zero
-    /* 2896D0 00389550 BCFA0C0C */  jal        func_0033EAF0
+    /* 2896D0 00389550 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 2896D4 00389554 0A050524 */   addiu     $a1, $zero, 0x50A
     /* 2896D8 00389558 3900063C */  lui        $a2, %hi(func_0038A448)
     /* 2896DC 0038955C 3900073C */  lui        $a3, %hi(func_0038A3D8)
@@ -66,7 +66,7 @@ glabel func_00389490
     /* 2896E4 00389564 D8A3E724 */  addiu      $a3, $a3, %lo(func_0038A3D8)
     /* 2896E8 00389568 25800202 */  or         $s0, $s0, $v0
     /* 2896EC 0038956C 0C000424 */  addiu      $a0, $zero, 0xC
-    /* 2896F0 00389570 BCFA0C0C */  jal        func_0033EAF0
+    /* 2896F0 00389570 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 2896F4 00389574 07050524 */   addiu     $a1, $zero, 0x507
     /* 2896F8 00389578 3700063C */  lui        $a2, %hi(func_00376DC8)
     /* 2896FC 0038957C 3700073C */  lui        $a3, %hi(func_00376DE0)
@@ -74,7 +74,7 @@ glabel func_00389490
     /* 289704 00389584 C86DC624 */  addiu      $a2, $a2, %lo(func_00376DC8)
     /* 289708 00389588 E06DE724 */  addiu      $a3, $a3, %lo(func_00376DE0)
     /* 28970C 0038958C 2D200000 */  daddu      $a0, $zero, $zero
-    /* 289710 00389590 BCFA0C0C */  jal        func_0033EAF0
+    /* 289710 00389590 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 289714 00389594 0B050524 */   addiu     $a1, $zero, 0x50B
     /* 289718 00389598 25800202 */  or         $s0, $s0, $v0
     /* 28971C 0038959C 0C000006 */  bltz       $s0, .L003895D0

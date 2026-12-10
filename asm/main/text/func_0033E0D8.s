@@ -18,7 +18,7 @@ glabel func_0033E0D8
     /* 23E26C 0033E0EC 1832C624 */  addiu      $a2, $a2, %lo(func_00333218)
     /* 23E270 0033E0F0 4832E724 */  addiu      $a3, $a3, %lo(func_00333248)
     /* 23E274 0033E0F4 08000424 */  addiu      $a0, $zero, 0x8
-    /* 23E278 0033E0F8 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E278 0033E0F8 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E27C 0033E0FC 0F040524 */   addiu     $a1, $zero, 0x40F
     /* 23E280 0033E100 3400063C */  lui        $a2, %hi(func_00339250)
     /* 23E284 0033E104 3400073C */  lui        $a3, %hi(func_003392A8)
@@ -26,7 +26,7 @@ glabel func_0033E0D8
     /* 23E28C 0033E10C A892E724 */  addiu      $a3, $a3, %lo(func_003392A8)
     /* 23E290 0033E110 2D804000 */  daddu      $s0, $v0, $zero
     /* 23E294 0033E114 18000424 */  addiu      $a0, $zero, 0x18
-    /* 23E298 0033E118 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E298 0033E118 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E29C 0033E11C 01040524 */   addiu     $a1, $zero, 0x401
     /* 23E2A0 0033E120 3300063C */  lui        $a2, %hi(func_003331A8)
     /* 23E2A4 0033E124 3300073C */  lui        $a3, %hi(func_003331C0)
@@ -34,7 +34,7 @@ glabel func_0033E0D8
     /* 23E2AC 0033E12C C031E724 */  addiu      $a3, $a3, %lo(func_003331C0)
     /* 23E2B0 0033E130 25800202 */  or         $s0, $s0, $v0
     /* 23E2B4 0033E134 2D200000 */  daddu      $a0, $zero, $zero
-    /* 23E2B8 0033E138 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E2B8 0033E138 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E2BC 0033E13C 0D040524 */   addiu     $a1, $zero, 0x40D
     /* 23E2C0 0033E140 3300063C */  lui        $a2, %hi(func_003358B0)
     /* 23E2C4 0033E144 3300073C */  lui        $a3, %hi(func_00335968)
@@ -42,7 +42,7 @@ glabel func_0033E0D8
     /* 23E2CC 0033E14C 6859E724 */  addiu      $a3, $a3, %lo(func_00335968)
     /* 23E2D0 0033E150 25800202 */  or         $s0, $s0, $v0
     /* 23E2D4 0033E154 18000424 */  addiu      $a0, $zero, 0x18
-    /* 23E2D8 0033E158 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E2D8 0033E158 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E2DC 0033E15C 02040524 */   addiu     $a1, $zero, 0x402
     /* 23E2E0 0033E160 3400063C */  lui        $a2, %hi(func_0033FEB8)
     /* 23E2E4 0033E164 3400073C */  lui        $a3, %hi(func_0033FE50)
@@ -50,7 +50,7 @@ glabel func_0033E0D8
     /* 23E2EC 0033E16C 50FEE724 */  addiu      $a3, $a3, %lo(func_0033FE50)
     /* 23E2F0 0033E170 25800202 */  or         $s0, $s0, $v0
     /* 23E2F4 0033E174 04000424 */  addiu      $a0, $zero, 0x4
-    /* 23E2F8 0033E178 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E2F8 0033E178 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E2FC 0033E17C 03040524 */   addiu     $a1, $zero, 0x403
     /* 23E300 0033E180 3400063C */  lui        $a2, %hi(func_003381F8)
     /* 23E304 0033E184 3400073C */  lui        $a3, %hi(func_00338270)
@@ -58,7 +58,7 @@ glabel func_0033E0D8
     /* 23E30C 0033E18C 7082E724 */  addiu      $a3, $a3, %lo(func_00338270)
     /* 23E310 0033E190 25800202 */  or         $s0, $s0, $v0
     /* 23E314 0033E194 04000424 */  addiu      $a0, $zero, 0x4
-    /* 23E318 0033E198 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E318 0033E198 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E31C 0033E19C 04040524 */   addiu     $a1, $zero, 0x404
     /* 23E320 0033E1A0 3400063C */  lui        $a2, %hi(func_0033DF30)
     /* 23E324 0033E1A4 3400073C */  lui        $a3, %hi(func_0033DEC8)
@@ -66,7 +66,7 @@ glabel func_0033E0D8
     /* 23E32C 0033E1AC C8DEE724 */  addiu      $a3, $a3, %lo(func_0033DEC8)
     /* 23E330 0033E1B0 25800202 */  or         $s0, $s0, $v0
     /* 23E334 0033E1B4 04000424 */  addiu      $a0, $zero, 0x4
-    /* 23E338 0033E1B8 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E338 0033E1B8 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E33C 0033E1BC 05040524 */   addiu     $a1, $zero, 0x405
     /* 23E340 0033E1C0 3400063C */  lui        $a2, %hi(func_00340040)
     /* 23E344 0033E1C4 3400073C */  lui        $a3, %hi(func_003401E0)
@@ -74,7 +74,7 @@ glabel func_0033E0D8
     /* 23E34C 0033E1CC E001E724 */  addiu      $a3, $a3, %lo(func_003401E0)
     /* 23E350 0033E1D0 25800202 */  or         $s0, $s0, $v0
     /* 23E354 0033E1D4 20020424 */  addiu      $a0, $zero, 0x220
-    /* 23E358 0033E1D8 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E358 0033E1D8 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E35C 0033E1DC 06040524 */   addiu     $a1, $zero, 0x406
     /* 23E360 0033E1E0 3400063C */  lui        $a2, %hi(func_00342DA8)
     /* 23E364 0033E1E4 3400073C */  lui        $a3, %hi(func_00343558)
@@ -82,7 +82,7 @@ glabel func_0033E0D8
     /* 23E36C 0033E1EC 5835E724 */  addiu      $a3, $a3, %lo(func_00343558)
     /* 23E370 0033E1F0 25800202 */  or         $s0, $s0, $v0
     /* 23E374 0033E1F4 64000424 */  addiu      $a0, $zero, 0x64
-    /* 23E378 0033E1F8 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E378 0033E1F8 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E37C 0033E1FC 07040524 */   addiu     $a1, $zero, 0x407
     /* 23E380 0033E200 3400063C */  lui        $a2, %hi(func_00345E50)
     /* 23E384 0033E204 3400073C */  lui        $a3, %hi(func_00345CB8)
@@ -90,7 +90,7 @@ glabel func_0033E0D8
     /* 23E38C 0033E20C B85CE724 */  addiu      $a3, $a3, %lo(func_00345CB8)
     /* 23E390 0033E210 25800202 */  or         $s0, $s0, $v0
     /* 23E394 0033E214 34000424 */  addiu      $a0, $zero, 0x34
-    /* 23E398 0033E218 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E398 0033E218 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E39C 0033E21C 08040524 */   addiu     $a1, $zero, 0x408
     /* 23E3A0 0033E220 3700063C */  lui        $a2, %hi(func_0036A7E0)
     /* 23E3A4 0033E224 3700073C */  lui        $a3, %hi(func_0036A810)
@@ -98,7 +98,7 @@ glabel func_0033E0D8
     /* 23E3AC 0033E22C 10A8E724 */  addiu      $a3, $a3, %lo(func_0036A810)
     /* 23E3B0 0033E230 25800202 */  or         $s0, $s0, $v0
     /* 23E3B4 0033E234 60000424 */  addiu      $a0, $zero, 0x60
-    /* 23E3B8 0033E238 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E3B8 0033E238 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E3BC 0033E23C 09040524 */   addiu     $a1, $zero, 0x409
     /* 23E3C0 0033E240 3400063C */  lui        $a2, %hi(func_00339ED8)
     /* 23E3C4 0033E244 3400073C */  lui        $a3, %hi(func_00339F50)
@@ -106,7 +106,7 @@ glabel func_0033E0D8
     /* 23E3CC 0033E24C 509FE724 */  addiu      $a3, $a3, %lo(func_00339F50)
     /* 23E3D0 0033E250 04000424 */  addiu      $a0, $zero, 0x4
     /* 23E3D4 0033E254 12040524 */  addiu      $a1, $zero, 0x412
-    /* 23E3D8 0033E258 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E3D8 0033E258 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E3DC 0033E25C 25800202 */   or        $s0, $s0, $v0
     /* 23E3E0 0033E260 0EAA0D0C */  jal        func_0036A838
     /* 23E3E4 0033E264 25800202 */   or        $s0, $s0, $v0
@@ -116,7 +116,7 @@ glabel func_0033E0D8
     /* 23E3F4 0033E274 F8A2E724 */  addiu      $a3, $a3, %lo(func_0036A2F8)
     /* 23E3F8 0033E278 25800202 */  or         $s0, $s0, $v0
     /* 23E3FC 0033E27C 7C000424 */  addiu      $a0, $zero, 0x7C
-    /* 23E400 0033E280 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E400 0033E280 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E404 0033E284 0A040524 */   addiu     $a1, $zero, 0x40A
     /* 23E408 0033E288 3300063C */  lui        $a2, %hi(func_00337160)
     /* 23E40C 0033E28C 3300073C */  lui        $a3, %hi(func_00337838)
@@ -124,7 +124,7 @@ glabel func_0033E0D8
     /* 23E414 0033E294 6071C624 */  addiu      $a2, $a2, %lo(func_00337160)
     /* 23E418 0033E298 3878E724 */  addiu      $a3, $a3, %lo(func_00337838)
     /* 23E41C 0033E29C 28000424 */  addiu      $a0, $zero, 0x28
-    /* 23E420 0033E2A0 BCFA0C0C */  jal        func_0033EAF0
+    /* 23E420 0033E2A0 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E424 0033E2A4 0B040524 */   addiu     $a1, $zero, 0x40B
     /* 23E428 0033E2A8 25800202 */  or         $s0, $s0, $v0
     /* 23E42C 0033E2AC 0000BFDF */  ld         $ra, 0x0($sp)

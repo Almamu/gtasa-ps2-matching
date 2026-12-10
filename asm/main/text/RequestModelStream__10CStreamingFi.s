@@ -22,7 +22,7 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C36F4 002C3574 2000B27F */  sq         $s2, 0x20($sp)
     /* 1C36F8 002C3578 1000B17F */  sq         $s1, 0x10($sp)
     /* 1C36FC 002C357C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1C3700 002C3580 84000C0C */  jal        func_00300210
+    /* 1C3700 002C3580 84000C0C */  jal        CdStreamGetLastPosn__Fv
     /* 1C3704 002C3584 EC00A4AF */   sw        $a0, 0xEC($sp)
     /* 1C3708 002C3588 2D804000 */  daddu      $s0, $v0, $zero
     /* 1C370C 002C358C C000A0A3 */  sb         $zero, 0xC0($sp)
@@ -455,12 +455,12 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C3D44 002C3BC4 21804300 */  addu       $s0, $v0, $v1
     /* 1C3D48 002C3BC8 0000048E */  lw         $a0, 0x0($s0)
     /* 1C3D4C 002C3BCC C0121500 */  sll        $v0, $s5, 11
-    /* 1C3D50 002C3BD0 66F0140C */  jal        func_0053C198
+    /* 1C3D50 002C3BD0 66F0140C */  jal        SyncDCache
     /* 1C3D54 002C3BD4 21288200 */   addu      $a1, $a0, $v0
     /* 1C3D58 002C3BD8 EC00A48F */  lw         $a0, 0xEC($sp)
     /* 1C3D5C 002C3BDC 0000058E */  lw         $a1, 0x0($s0)
     /* 1C3D60 002C3BE0 D000A68F */  lw         $a2, 0xD0($sp)
-    /* 1C3D64 002C3BE4 50000C0C */  jal        func_00300140
+    /* 1C3D64 002C3BE4 50000C0C */  jal        CdStreamRead__FiPvUiUi
     /* 1C3D68 002C3BE8 2D38A002 */   daddu     $a3, $s5, $zero
     /* 1C3D6C 002C3BEC A000A38F */  lw         $v1, 0xA0($sp)
     /* 1C3D70 002C3BF0 8000043C */  lui        $a0, %hi(D_007FE8A0)

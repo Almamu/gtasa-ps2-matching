@@ -194,7 +194,7 @@ glabel func_00358C60
     /* 2590B4 00358F34 9800D4FC */  sd         $s4, 0x98($a2)
     /* 2590B8 00358F38 A000C0FC */  sd         $zero, 0xA0($a2)
     /* 2590BC 00358F3C A800D6FC */  sd         $s6, 0xA8($a2)
-    /* 2590C0 00358F40 66F0140C */  jal        func_0053C198
+    /* 2590C0 00358F40 66F0140C */  jal        SyncDCache
     /* 2590C4 00358F44 B000C0FC */   sd        $zero, 0xB0($a2)
     /* 2590C8 00358F48 7C3F0D0C */  jal        func_0034FDF0
     /* 2590CC 00358F4C 00000000 */   nop
@@ -700,7 +700,7 @@ glabel func_00358C60
     /* 25983C 003596BC 40004AFC */  sd         $t2, 0x40($v0)
   .L003596C0:
     /* 259840 003596C0 A099A426 */  addiu      $a0, $s5, %lo(D_008299A0)
-    /* 259844 003596C4 66F0140C */  jal        func_0053C198
+    /* 259844 003596C4 66F0140C */  jal        SyncDCache
     /* 259848 003596C8 4F048524 */   addiu     $a1, $a0, 0x44F
   .L003596CC:
     /* 25984C 003596CC 4C11848F */  lw         $a0, %gp_rel(D_0066C33C)($gp)
@@ -795,7 +795,7 @@ glabel func_00358C60
     /* 2599AC 0035982C C00147B4 */  sdr        $a3, 0x1C0($v0)
     /* 2599B0 00359830 CF0148B0 */  sdl        $t0, 0x1CF($v0)
     /* 2599B4 00359834 C80148B4 */  sdr        $t0, 0x1C8($v0)
-    /* 2599B8 00359838 66F0140C */  jal        func_0053C198
+    /* 2599B8 00359838 66F0140C */  jal        SyncDCache
     /* 2599BC 0035983C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2599C0 00359840 01000224 */  addiu      $v0, $zero, 0x1
     /* 2599C4 00359844 2D200002 */  daddu      $a0, $s0, $zero

@@ -22,7 +22,7 @@ glabel func_0033FE50
     /* 23FFF4 0033FE74 0000648C */  lw         $a0, 0x0($v1)
     /* 23FFF8 0033FE78 06008010 */  beqz       $a0, .L0033FE94
     /* 23FFFC 0033FE7C 00000000 */   nop
-    /* 240000 0033FE80 46D90C0C */  jal        func_00336518
+    /* 240000 0033FE80 46D90C0C */  jal        RwFreeListDestroy
     /* 240004 0033FE84 00000000 */   nop
     /* 240008 0033FE88 6010838F */  lw         $v1, %gp_rel(D_0066C250)($gp)
     /* 24000C 0033FE8C 21187100 */  addu       $v1, $v1, $s1

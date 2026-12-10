@@ -17,7 +17,7 @@ glabel func_0039E670
     /* 29E800 0039E680 08E9C624 */  addiu      $a2, $a2, %lo(func_0039E908)
     /* 29E804 0039E684 D8E9E724 */  addiu      $a3, $a3, %lo(func_0039E9D8)
     /* 29E808 0039E688 2D200000 */  daddu      $a0, $zero, $zero
-    /* 29E80C 0039E68C BCFA0C0C */  jal        func_0033EAF0
+    /* 29E80C 0039E68C BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 29E810 0039E690 1E010524 */   addiu     $a1, $zero, 0x11E
     /* 29E814 0039E694 03004104 */  bgez       $v0, .L0039E6A4
     /* 29E818 0039E698 3A00063C */   lui       $a2, %hi(func_0039EA10)

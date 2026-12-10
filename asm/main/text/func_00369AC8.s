@@ -114,7 +114,7 @@ glabel func_00369AC8
     /* 269DC8 00369C48 10004A25 */  addiu      $t2, $t2, 0x10
     /* 269DCC 00369C4C 2420A400 */  and        $a0, $a1, $a0
     /* 269DD0 00369C50 0000427D */  sq         $v0, 0x0($t2)
-    /* 269DD4 00369C54 66F0140C */  jal        func_0053C198
+    /* 269DD4 00369C54 66F0140C */  jal        SyncDCache
     /* 269DD8 00369C58 8F004525 */   addiu     $a1, $t2, 0x8F
     /* 269DDC 00369C5C 2D102002 */  daddu      $v0, $s1, $zero
     /* 269DE0 00369C60 4000B07B */  lq         $s0, 0x40($sp)

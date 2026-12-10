@@ -51,7 +51,7 @@ glabel func_0088DA60
     /* 174 0088DAF4 8A00053C */  lui        $a1, %hi(D_008A5180)
     /* 178 0088DAF8 80498424 */  addiu      $a0, $a0, %lo(D_008A4980)
     /* 17C 0088DAFC 8051A524 */  addiu      $a1, $a1, %lo(D_008A5180)
-    /* 180 0088DB00 66F0140C */  jal        func_0053C198
+    /* 180 0088DB00 66F0140C */  jal        SyncDCache
     /* 184 0088DB04 2D980000 */   daddu     $s3, $zero, $zero
     /* 188 0088DB08 C800A28F */  lw         $v0, 0xC8($sp)
     /* 18C 0088DB0C 8A00053C */  lui        $a1, %hi(D_008A4980)
@@ -60,7 +60,7 @@ glabel func_0088DA60
     /* 198 0088DB18 01000724 */  addiu      $a3, $zero, 0x1
     /* 19C 0088DB1C 21105400 */  addu       $v0, $v0, $s4
     /* 1A0 0088DB20 2190E202 */  addu       $s2, $s7, $v0
-    /* 1A4 0088DB24 50000C0C */  jal        func_00300140
+    /* 1A4 0088DB24 50000C0C */  jal        CdStreamRead__FiPvUiUi
     /* 1A8 0088DB28 2D304002 */   daddu     $a2, $s2, $zero
     /* 1AC 0088DB2C 0C000010 */  b          .L0088DB60
     /* 1B0 0088DB30 2D804000 */   daddu     $s0, $v0, $zero
@@ -72,7 +72,7 @@ glabel func_0088DA60
     /* 1C4 0088DB44 04000424 */  addiu      $a0, $zero, 0x4
     /* 1C8 0088DB48 8049A524 */  addiu      $a1, $a1, %lo(D_008A4980)
     /* 1CC 0088DB4C 2D304002 */  daddu      $a2, $s2, $zero
-    /* 1D0 0088DB50 50000C0C */  jal        func_00300140
+    /* 1D0 0088DB50 50000C0C */  jal        CdStreamRead__FiPvUiUi
     /* 1D4 0088DB54 01000724 */   addiu     $a3, $zero, 0x1
     /* 1D8 0088DB58 2D804000 */  daddu      $s0, $v0, $zero
     /* 1DC 0088DB5C 00000000 */  nop
@@ -168,7 +168,7 @@ glabel func_0088DA60
     /* 330 0088DCB0 2D30A002 */  daddu      $a2, $s5, $zero
     /* 334 0088DCB4 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 338 0088DCB8 21104300 */  addu       $v0, $v0, $v1
-    /* 33C 0088DCBC B848040C */  jal        func_001122E0
+    /* 33C 0088DCBC B848040C */  jal        CdAddFileToTable__FPCcUiUi
     /* 340 0088DCC0 010040A0 */   sb        $zero, 0x1($v0)
     /* 344 0088DCC4 00000000 */  nop
   .L0088DCC8:

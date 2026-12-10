@@ -17,13 +17,13 @@ glabel func_00336B78
     /* 236D08 00336B88 06009010 */  beq        $a0, $s0, .L00336BA4
     /* 236D0C 00336B8C 0000BFFF */   sd        $ra, 0x0($sp)
   .L00336B90:
-    /* 236D10 00336B90 46D90C0C */  jal        func_00336518
+    /* 236D10 00336B90 46D90C0C */  jal        RwFreeListDestroy
     /* 236D14 00336B94 E4FF8424 */   addiu     $a0, $a0, -0x1C
     /* 236D18 00336B98 2810848F */  lw         $a0, %gp_rel(D_0066C218)($gp)
     /* 236D1C 00336B9C FCFF9014 */  bne        $a0, $s0, .L00336B90
     /* 236D20 00336BA0 00000000 */   nop
   .L00336BA4:
-    /* 236D24 00336BA4 46D90C0C */  jal        func_00336518
+    /* 236D24 00336BA4 46D90C0C */  jal        RwFreeListDestroy
     /* 236D28 00336BA8 24C7848F */   lw        $a0, %gp_rel(D_00667914)($gp)
     /* 236D2C 00336BAC 1000B07B */  lq         $s0, 0x10($sp)
     /* 236D30 00336BB0 0000BFDF */  ld         $ra, 0x0($sp)
