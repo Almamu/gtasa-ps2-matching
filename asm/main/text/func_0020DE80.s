@@ -90,7 +90,7 @@ glabel func_0020DE80
     /* 10E124 0020DFA4 D823090C */  jal        GetPad__4CPadFi
     /* 10E128 0020DFA8 A40120E6 */   swc1      $f0, 0x1A4($s1)
     /* 10E12C 0020DFAC 1C02258E */  lw         $a1, 0x21C($s1)
-    /* 10E130 0020DFB0 B82B090C */  jal        func_0024AEE0
+    /* 10E130 0020DFB0 B82B090C */  jal        SniperModeLookLeftRight__4CPadFP4CPed
     /* 10E134 0020DFB4 2D204000 */   daddu     $a0, $v0, $zero
     /* 10E138 0020DFB8 3C140200 */  dsll32     $v0, $v0, 16
     /* 10E13C 0020DFBC 2D200000 */  daddu      $a0, $zero, $zero
@@ -100,7 +100,7 @@ glabel func_0020DE80
     /* 10E14C 0020DFCC D823090C */  jal        GetPad__4CPadFi
     /* 10E150 0020DFD0 20058046 */   cvt.s.w   $f20, $f0
     /* 10E154 0020DFD4 1C02258E */  lw         $a1, 0x21C($s1)
-    /* 10E158 0020DFD8 EC2B090C */  jal        func_0024AFB0
+    /* 10E158 0020DFD8 EC2B090C */  jal        SniperModeLookUpDown__4CPadFP4CPed
     /* 10E15C 0020DFDC 2D204000 */   daddu     $a0, $v0, $zero
     /* 10E160 0020DFE0 00008244 */  mtc1       $v0, $f0
     /* 10E164 0020DFE4 00000000 */  nop

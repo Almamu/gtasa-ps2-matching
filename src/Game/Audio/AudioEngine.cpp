@@ -246,14 +246,22 @@ void CAudioEngine::Shutdown()
     userTracksStuff.Func4f2fb0();
 }
 
+// PS2 only, name invented (0x580DC0): the front end's audio output setting (FrontEndMenuManager's
+// m_PrefsAudioOutputMode: mono, stereo or surround)
+void CAudioEngine::SetAudioOutputMode(Int8 Mode)
+{
+    AEAudioHardware.SetAudioOutputMode(Mode);
+}
+
+// the PS2's divide (0x580DD0, 0x580E00)
 void CAudioEngine::SetMusicMasterVolume(Int8 Volume)
 {
-    AEAudioHardware.SetMusicMasterScalingFactor(Volume * (1.0f / 64.0f));
+    AEAudioHardware.SetMusicMasterScalingFactor(Volume / 64.0f);
 }
 
 void CAudioEngine::SetEffectsMasterVolume(Int8 Volume)
 {
-    AEAudioHardware.SetEffectsMasterScalingFactor(Volume * (1.0f / 64.0f));
+    AEAudioHardware.SetEffectsMasterScalingFactor(Volume / 64.0f);
 }
 
 void CAudioEngine::SetMusicFaderScalingFactor(float fScalingFactor)

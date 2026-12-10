@@ -70,7 +70,7 @@ glabel ProcessControlInput__15CTaskSimpleSwimFP10CPlayerPed
     /* 36822C 004680AC 08000010 */  b          .L004680D0
     /* 368230 004680B0 0A0043A6 */   sh        $v1, 0xA($s2)
   .L004680B4:
-    /* 368234 004680B4 6827090C */  jal        func_00249DA0
+    /* 368234 004680B4 6827090C */  jal        WeaponJustDown__4CPadFP10CPlayerPed
     /* 368238 004680B8 2D282002 */   daddu     $a1, $s1, $zero
     /* 36823C 004680BC 04004010 */  beqz       $v0, .L004680D0
     /* 368240 004680C0 03000324 */   addiu     $v1, $zero, 0x3

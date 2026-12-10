@@ -64,7 +64,7 @@ glabel ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed
     /* 3CBD48 004CBBC8 04004128 */  slti       $at, $v0, 0x4
     /* 3CBD4C 004CBBCC 09002010 */  beqz       $at, .L004CBBF4
     /* 3CBD50 004CBBD0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3CBD54 004CBBD4 B026090C */  jal        func_00249AC0
+    /* 3CBD54 004CBBD4 B026090C */  jal        GetExitVehicle__4CPadFv
     /* 3CBD58 004CBBD8 00000000 */   nop
     /* 3CBD5C 004CBBDC 05004010 */  beqz       $v0, .L004CBBF4
     /* 3CBD60 004CBBE0 2D204002 */   daddu     $a0, $s2, $zero

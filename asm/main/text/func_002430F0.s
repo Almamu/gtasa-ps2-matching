@@ -143,7 +143,7 @@ glabel func_002430F0
     /* 143460 002432E0 7000013C */  lui        $at, %hi(D_006FFA97)
     /* 143464 002432E4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 143468 002432E8 97FA2580 */  lb         $a1, %lo(D_006FFA97)($at)
-    /* 14346C 002432EC 7003160C */  jal        func_00580DC0
+    /* 14346C 002432EC 7003160C */  jal        SetAudioOutputMode__12CAudioEngineFSc
     /* 143470 002432F0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 143474 002432F4 7000013C */  lui        $at, %hi(D_006FFA99)
     /* 143478 002432F8 8900043C */  lui        $a0, %hi(AudioEngine)

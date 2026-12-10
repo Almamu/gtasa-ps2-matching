@@ -17,7 +17,7 @@ glabel func_008A02C0
     /* 12950 008A02D0 F449160C */  jal        Pause__14CLoadingScreenFv
     /* 12954 008A02D4 2D808000 */   daddu     $s0, $a0, $zero
     /* 12958 008A02D8 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 1295C 008A02DC 4881220C */  jal        func_008A0520
+    /* 1295C 008A02DC 4881220C */  jal        Initialise__16CAEAudioHardwareFv
     /* 12960 008A02E0 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 12964 008A02E4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 12968 008A02E8 03004014 */  bnez       $v0, .L008A02F8
@@ -27,7 +27,7 @@ glabel func_008A02C0
   .L008A02F8:
     /* 12978 008A02F8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 1297C 008A02FC 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 12980 008A0300 4883220C */  jal        func_008A0D20
+    /* 12980 008A0300 4883220C */  jal        AllocateChannels__16CAEAudioHardwareFUs
     /* 12984 008A0304 04000524 */   addiu     $a1, $zero, 0x4
     /* 12988 008A0308 3C140200 */  dsll32     $v0, $v0, 16
     /* 1298C 008A030C 8800043C */  lui        $a0, %hi(AERadioTrackManager)

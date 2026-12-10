@@ -48,9 +48,9 @@ glabel func_0088DA60
     /* 16C 0088DAEC 00000000 */  nop
   .L0088DAF0:
     /* 170 0088DAF0 8A00043C */  lui        $a0, %hi(D_008A4980)
-    /* 174 0088DAF4 8A00053C */  lui        $a1, %hi(D_008A5180)
+    /* 174 0088DAF4 8A00053C */  lui        $a1, %hi(gIOPAudioInitBuffer)
     /* 178 0088DAF8 80498424 */  addiu      $a0, $a0, %lo(D_008A4980)
-    /* 17C 0088DAFC 8051A524 */  addiu      $a1, $a1, %lo(D_008A5180)
+    /* 17C 0088DAFC 8051A524 */  addiu      $a1, $a1, %lo(gIOPAudioInitBuffer)
     /* 180 0088DB00 66F0140C */  jal        SyncDCache
     /* 184 0088DB04 2D980000 */   daddu     $s3, $zero, $zero
     /* 188 0088DB08 C800A28F */  lw         $v0, 0xC8($sp)

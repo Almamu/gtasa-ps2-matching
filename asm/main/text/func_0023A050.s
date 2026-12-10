@@ -918,7 +918,7 @@ glabel func_0023A050
   .L0023AD44:
     /* 13AEC4 0023AD44 57008582 */  lb         $a1, 0x57($s4)
     /* 13AEC8 0023AD48 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 13AECC 0023AD4C 7003160C */  jal        func_00580DC0
+    /* 13AECC 0023AD4C 7003160C */  jal        SetAudioOutputMode__12CAudioEngineFSc
     /* 13AED0 0023AD50 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13AED4 0023AD54 9C04090C */  jal        SaveSettings__12CMenuManagerFv
     /* 13AED8 0023AD58 2D208002 */   daddu     $a0, $s4, $zero

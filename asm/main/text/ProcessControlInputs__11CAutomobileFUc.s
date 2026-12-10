@@ -67,7 +67,7 @@ glabel ProcessControlInputs__11CAutomobileFUc
     /* 553C8 00155248 FF004432 */   andi      $a0, $s2, 0xFF
     /* 553CC 0015524C D823090C */  jal        GetPad__4CPadFi
     /* 553D0 00155250 00000000 */   nop
-    /* 553D4 00155254 B026090C */  jal        func_00249AC0
+    /* 553D4 00155254 B026090C */  jal        GetExitVehicle__4CPadFv
     /* 553D8 00155258 2D204000 */   daddu     $a0, $v0, $zero
     /* 553DC 0015525C 0A004010 */  beqz       $v0, .L00155288
     /* 553E0 00155260 00000000 */   nop

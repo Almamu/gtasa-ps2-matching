@@ -13,10 +13,10 @@ glabel func_0088DDD0
     /* 450 0088DDD0 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* 454 0088DDD4 8A00043C */  lui        $a0, %hi(D_008A4980)
     /* 458 0088DDD8 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 45C 0088DDDC 8A00053C */  lui        $a1, %hi(D_008A5180)
+    /* 45C 0088DDDC 8A00053C */  lui        $a1, %hi(gIOPAudioInitBuffer)
     /* 460 0088DDE0 1000B17F */  sq         $s1, 0x10($sp)
     /* 464 0088DDE4 80498424 */  addiu      $a0, $a0, %lo(D_008A4980)
-    /* 468 0088DDE8 8051A524 */  addiu      $a1, $a1, %lo(D_008A5180)
+    /* 468 0088DDE8 8051A524 */  addiu      $a1, $a1, %lo(gIOPAudioInitBuffer)
     /* 46C 0088DDEC 66F0140C */  jal        SyncDCache
     /* 470 0088DDF0 0000B07F */   sq        $s0, 0x0($sp)
     /* 474 0088DDF4 8A00053C */  lui        $a1, %hi(D_008A4980)
@@ -87,9 +87,9 @@ glabel func_0088DDD0
     /* 56C 0088DEEC 00000000 */   nop
     /* 570 0088DEF0 F006828F */  lw         $v0, 0x6F0($gp) /* Failed to symbolize address 0x0066B8E0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 574 0088DEF4 8A00043C */  lui        $a0, %hi(D_008A4980)
-    /* 578 0088DEF8 8A00053C */  lui        $a1, %hi(D_008A5180)
+    /* 578 0088DEF8 8A00053C */  lui        $a1, %hi(gIOPAudioInitBuffer)
     /* 57C 0088DEFC 80498424 */  addiu      $a0, $a0, %lo(D_008A4980)
-    /* 580 0088DF00 8051A524 */  addiu      $a1, $a1, %lo(D_008A5180)
+    /* 580 0088DF00 8051A524 */  addiu      $a1, $a1, %lo(gIOPAudioInitBuffer)
     /* 584 0088DF04 66F0140C */  jal        SyncDCache
     /* 588 0088DF08 10005124 */   addiu     $s1, $v0, 0x10
     /* 58C 0088DF0C 8A00053C */  lui        $a1, %hi(D_008A4980)

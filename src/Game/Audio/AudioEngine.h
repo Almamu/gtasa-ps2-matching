@@ -52,6 +52,8 @@ public:
     void ResetStatistics();
     void Restart();
     void Shutdown();
+    // PS2 only, name invented (0x580DC0)
+    void SetAudioOutputMode(Int8 Mode);
     void SetMusicMasterVolume(Int8 Volume);
     void SetEffectsMasterVolume(Int8 Volume);
     void SetMusicFaderScalingFactor(float fScalingFactor);

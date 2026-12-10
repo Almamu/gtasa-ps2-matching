@@ -93,7 +93,7 @@ glabel func_0020C630
   .L0020C760:
     /* 10C8E0 0020C760 D823090C */  jal        GetPad__4CPadFi
     /* 10C8E4 0020C764 2D880000 */   daddu     $s1, $zero, $zero
-    /* 10C8E8 0020C768 942B090C */  jal        func_0024AE50
+    /* 10C8E8 0020C768 942B090C */  jal        SniperZoomOut__4CPadFv
     /* 10C8EC 0020C76C 2D204000 */   daddu     $a0, $v0, $zero
     /* 10C8F0 0020C770 12004010 */  beqz       $v0, .L0020C7BC
     /* 10C8F4 0020C774 2D200000 */   daddu     $a0, $zero, $zero
@@ -117,7 +117,7 @@ glabel func_0020C630
   .L0020C7BC:
     /* 10C93C 0020C7BC D823090C */  jal        GetPad__4CPadFi
     /* 10C940 0020C7C0 00000000 */   nop
-    /* 10C944 0020C7C4 702B090C */  jal        func_0024ADC0
+    /* 10C944 0020C7C4 702B090C */  jal        SniperZoomIn__4CPadFv
     /* 10C948 0020C7C8 2D204000 */   daddu     $a0, $v0, $zero
     /* 10C94C 0020C7CC 12004010 */  beqz       $v0, .L0020C818
     /* 10C950 0020C7D0 00000000 */   nop
@@ -252,7 +252,7 @@ glabel func_0020C630
     /* 10CB18 0020C998 D823090C */  jal        GetPad__4CPadFi
     /* 10CB1C 0020C99C 2D880000 */   daddu     $s1, $zero, $zero
     /* 10CB20 0020C9A0 1C02458E */  lw         $a1, 0x21C($s2)
-    /* 10CB24 0020C9A4 B82B090C */  jal        func_0024AEE0
+    /* 10CB24 0020C9A4 B82B090C */  jal        SniperModeLookLeftRight__4CPadFP4CPed
     /* 10CB28 0020C9A8 2D204000 */   daddu     $a0, $v0, $zero
     /* 10CB2C 0020C9AC 3C140200 */  dsll32     $v0, $v0, 16
     /* 10CB30 0020C9B0 2D200000 */  daddu      $a0, $zero, $zero
@@ -262,7 +262,7 @@ glabel func_0020C630
     /* 10CB40 0020C9C0 D823090C */  jal        GetPad__4CPadFi
     /* 10CB44 0020C9C4 A0068046 */   cvt.s.w   $f26, $f0
     /* 10CB48 0020C9C8 1C02458E */  lw         $a1, 0x21C($s2)
-    /* 10CB4C 0020C9CC EC2B090C */  jal        func_0024AFB0
+    /* 10CB4C 0020C9CC EC2B090C */  jal        SniperModeLookUpDown__4CPadFP4CPed
     /* 10CB50 0020C9D0 2D204000 */   daddu     $a0, $v0, $zero
     /* 10CB54 0020C9D4 00008244 */  mtc1       $v0, $f0
     /* 10CB58 0020C9D8 0E002012 */  beqz       $s1, .L0020CA14

@@ -730,7 +730,7 @@ glabel func_001A0CD0
   .L001A1738:
     /* A18B8 001A1738 35000012 */  beqz       $s0, .L001A1810
     /* A18BC 001A173C 2D200002 */   daddu     $a0, $s0, $zero
-    /* A18C0 001A1740 6827090C */  jal        func_00249DA0
+    /* A18C0 001A1740 6827090C */  jal        WeaponJustDown__4CPadFP10CPlayerPed
     /* A18C4 001A1744 2D282002 */   daddu     $a1, $s1, $zero
     /* A18C8 001A1748 31004010 */  beqz       $v0, .L001A1810
     /* A18CC 001A174C 00000000 */   nop

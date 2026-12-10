@@ -16,6 +16,8 @@
 #include "../skeleton/skeleton.h"
 #include "../win/win.h"
 #include "Camera.h"
+#include "../Control/gamelogic.h"
+#include "../Renderer/Draw.h"
 
 // Android's (Pad.cpp:55)
 #define MAX_PADS 2
@@ -56,9 +58,11 @@ CPad Pads[MAX_PADS];
 
 bool8 CControllerState::CheckForInput()
 {
-    return RightStickX || RightStickY || LeftStickX || LeftStickY || DPadUp || DPadDown || DPadLeft || DPadRight ||
+    if (RightStickX || RightStickY || LeftStickX || LeftStickY || DPadUp || DPadDown || DPadLeft || DPadRight ||
            ButtonTriangle || ButtonCross || ButtonCircle || ButtonSquare || Start || Select || LeftShoulder1 ||
-           LeftShoulder2 || RightShoulder1 || RightShoulder2 || ShockButtonL || ShockButtonR;
+           LeftShoulder2 || RightShoulder1 || RightShoulder2 || ShockButtonL || ShockButtonR)
+        return true;
+    return false;
 }
 
 void CKeyboardState::Clear()
@@ -393,6 +397,445 @@ void CPad::UpdatePads()
 {
     GetPad(0)->Update(0);
     GetPad(1)->Update(1);
+}
+
+// libpad's (the SDK's libpad.h), as the PS2's set-up and read use them
+extern "C" int scePadGetState(int port, int slot);
+extern "C" int scePadInfoMode(int port, int slot, int term, int offs);
+extern "C" int scePadSetMainMode(int port, int slot, int offs, int lock);
+extern "C" int scePadGetReqState(int port, int slot);
+extern "C" int scePadInfoPressMode(int port, int slot);
+extern "C" int scePadEnterPressMode(int port, int slot);
+extern "C" int scePadInfoAct(int port, int slot, int actno, int term);
+extern "C" int scePadSetActAlign(int port, int slot, const unsigned char *data);
+extern "C" int scePadRead(int port, int slot, unsigned char *rdata);
+#define scePadStateDiscon 0
+#define scePadStateFindCTP1 2
+#define scePadStateExecCmd 5
+#define scePadStateStable 6
+#define scePadStateError 7
+#define scePadReqStateComplete 0
+#define scePadReqStateFailed 1
+#define InfoModeCurID 1
+#define InfoModeCurExID 2
+#define InfoModeIdTable 4
+
+// the pad types InfoModeCurID gives and scePadRead's second byte's high nibble: digital and DualShock (2)
+#define PAD_TYPE_DIGITAL 4  // real name unknown
+#define PAD_TYPE_DUALSHOCK 7  // real name unknown
+// the second byte's low nibble in pressure-sensitive mode: 9 more bytes, a button's pressure each
+#define PAD_DATA_PRESSURE 9  // real name unknown
+
+// scePadRead's buttons (the low byte first, active low): the SDK's SCE_PAD* bits of libpad.h
+#define PAD_L2 0x0001
+#define PAD_R2 0x0002
+#define PAD_L1 0x0004
+#define PAD_R1 0x0008
+#define PAD_TRIANGLE 0x0010
+#define PAD_CIRCLE 0x0020
+#define PAD_CROSS 0x0040
+#define PAD_SQUARE 0x0080
+#define PAD_SELECT 0x0100
+#define PAD_L3 0x0200
+#define PAD_R3 0x0400
+#define PAD_START 0x0800
+#define PAD_UP 0x1000
+#define PAD_RIGHT 0x2000
+#define PAD_DOWN 0x4000
+#define PAD_LEFT 0x8000
+
+// the actuator alignment the set-up gives scePadSetActAlign (0x66B9C8: the small motor on byte 0, the large on 1).
+// Real name unknown
+static UInt8 PadActAlign[6];
+
+// Name invented: a stick's 0-255 reading less the dead zone round its centre (42 each way), scaled back to -127..127
+static inline void ApplyStickDeadZone(int16 &Stick)
+{
+    Int16 Offset = Stick - 128;
+
+    if (Offset < 43 && Offset >= -42)
+        Stick = 0;
+    else if (Offset > 0)
+        Stick = MAX(0, Offset - 42) * 127 / 85;
+    else
+        Stick = MIN(0, Offset + 42) * 127 / 85;
+}
+
+// The PS2's (0x247A70): the pad's set-up (Phase: the DualShock 2's analogue mode locked on, its pressure-sensitive
+// mode and its motors), then the frame's read and the motors
+void CPad::Update(Int16 PadNum)
+{
+    Int16 State;
+    Int16 ID, ExID;
+    UInt8 Data[32];
+    UInt16 Buttons;
+
+    OldState = NewState;
+
+    State = scePadGetState(PadNum, 0);
+
+    switch (Phase)
+    {
+    case PAD_PHASE_START:
+        if (State == scePadStateStable || State == scePadStateFindCTP1)
+        {
+            ID = scePadInfoMode(PadNum, 0, InfoModeCurID, 0);
+            if (ID == 0)
+                break;
+            ExID = scePadInfoMode(PadNum, 0, InfoModeCurExID, 0);
+            if (ExID > 0)
+                ID = ExID;
+            switch (ID)
+            {
+            case PAD_TYPE_DIGITAL:
+            case PAD_TYPE_DUALSHOCK:
+                Phase = PAD_PHASE_GET_INFO;
+                break;
+            default:
+                Phase = PAD_PHASE_END;
+                break;
+            }
+        }
+        break;
+    case PAD_PHASE_GET_INFO:
+        if (scePadInfoMode(PadNum, 0, InfoModeIdTable, -1) == 0)
+        {
+            Phase = PAD_PHASE_END;
+            break;
+        }
+        Phase = PAD_PHASE_LOCK_ANALOGUE_BUTTON;
+    case PAD_PHASE_LOCK_ANALOGUE_BUTTON:
+        if (scePadSetMainMode(PadNum, 0, 1, 3) == 1)
+            Phase = PAD_PHASE_LOCK_ANALOGUE_BUTTON_CHECK;
+        break;
+    case PAD_PHASE_LOCK_ANALOGUE_BUTTON_CHECK:
+        if (scePadGetReqState(PadNum, 0) == scePadReqStateFailed)
+            Phase = PAD_PHASE_LOCK_ANALOGUE_BUTTON;
+        if (scePadGetReqState(PadNum, 0) == scePadReqStateComplete)
+            Phase = PAD_PHASE_LOCK_ANALOGUE_BUTTON_2ND_PASS;
+        break;
+    case PAD_PHASE_LOCK_ANALOGUE_BUTTON_2ND_PASS:
+        if (scePadSetMainMode(PadNum, 0, 1, 3) == 1)
+            Phase = PAD_PHASE_LOCK_ANALOGUE_BUTTON_CHECK_2ND_PASS;
+        break;
+    case PAD_PHASE_LOCK_ANALOGUE_BUTTON_CHECK_2ND_PASS:
+        if (scePadGetReqState(PadNum, 0) == scePadReqStateFailed)
+            Phase = PAD_PHASE_LOCK_ANALOGUE_BUTTON;
+        if (scePadGetReqState(PadNum, 0) == scePadReqStateComplete)
+            Phase = PAD_PHASE_FIND_DUALSHOCK_2;
+        break;
+    case PAD_PHASE_FIND_DUALSHOCK_2:
+        if (scePadInfoPressMode(PadNum, 0) == 1)
+            Phase = PAD_PHASE_SET_PRESSURE_SENSITIVE;
+        else
+            Phase = PAD_PHASE_SET_VIBRATION;
+        break;
+    case PAD_PHASE_SET_PRESSURE_SENSITIVE:
+        if (scePadEnterPressMode(PadNum, 0) == 1)
+            Phase = PAD_PHASE_SET_PRESSURE_SENSITIVE_CHECK;
+        break;
+    case PAD_PHASE_SET_PRESSURE_SENSITIVE_CHECK:
+        if (scePadGetReqState(PadNum, 0) == scePadReqStateFailed)
+            Phase = PAD_PHASE_SET_PRESSURE_SENSITIVE;
+        if (scePadGetReqState(PadNum, 0) == scePadReqStateComplete)
+            Phase = PAD_PHASE_SET_VIBRATION;
+        break;
+    case PAD_PHASE_SET_VIBRATION:
+        if (scePadInfoAct(PadNum, 0, -1, 0) == 0)
+            Phase = PAD_PHASE_END;
+        PadActAlign[0] = 0;
+        PadActAlign[1] = 1;
+        PadActAlign[2] = 0xFF;
+        PadActAlign[3] = 0xFF;
+        PadActAlign[4] = 0xFF;
+        PadActAlign[5] = 0xFF;
+        if (scePadSetActAlign(PadNum, 0, PadActAlign))
+            Phase = PAD_PHASE_GET_FINAL_STATE;
+        break;
+    case PAD_PHASE_GET_FINAL_STATE:
+        if (scePadGetState(PadNum, 0) != scePadStateExecCmd)
+            Phase = PAD_PHASE_END;
+        break;
+    case PAD_PHASE_END:
+    default:
+        if (State == scePadStateError)
+            break;
+        if (State != scePadStateStable && State != scePadStateFindCTP1)
+            break;
+
+        if (ShakeDur)
+        {
+            ShakeDur = MAX(0, ShakeDur - (Int32)CTimer::GetTimeElapsedInMilliseconds());
+            if (ShakeDur == 0)
+            {
+                PadActDirect[0] = 0;
+                PadActDirect[1] = 0;
+                scePadSetActDirect(PadNum, 0, PadActDirect);
+            }
+            else
+            {
+                PadActDirect[1] = ShakeFreq * (255 - CDraw::FadeValue) / 255;
+                PadActDirect[0] = 0;
+                scePadSetActDirect(PadNum, 0, PadActDirect);
+            }
+        }
+
+        if (scePadRead(PadNum, 0, Data) == 0)
+        {
+            NewState.Clear();
+            break;
+        }
+
+        if (Data[0] == 0)
+        {
+            Buttons = 0xFFFF ^ ((Data[2] << 8) | Data[3]);
+
+            switch (Data[1] >> 4)
+            {
+            case PAD_TYPE_DIGITAL:
+                NewState.Clear();
+                if (PadNum == 0)
+                {
+                    bPadLost[PadNum] = true;
+                    Phase = PAD_PHASE_START;
+                }
+                else if (PadNum == 1)
+                {
+                    if (CGameLogic::IsCoopGameGoingOn() || CGameLogic::IsScriptCoopGameGoingOn())
+                        bPadLost[PadNum] = true;
+                    Phase = PAD_PHASE_START;
+                }
+                break;
+            case PAD_TYPE_DUALSHOCK:
+                if (PadNum == 0)
+                {
+                    if (bPadLost[PadNum])
+                    {
+                        bPadLost[PadNum] = false;
+                        Phase = PAD_PHASE_START;
+                    }
+                }
+                else if (PadNum == 1)
+                {
+                    if (bPadLost[PadNum])
+                    {
+                        bPadLost[PadNum] = false;
+                        Phase = PAD_PHASE_START;
+                    }
+                }
+
+                if ((Data[1] & 0xF) != PAD_DATA_PRESSURE)
+                {
+                    if (Buttons & PAD_UP)
+                        NewState.DPadUp = 255;
+                    else
+                        NewState.DPadUp = 0;
+                    if (Buttons & PAD_DOWN)
+                        NewState.DPadDown = 255;
+                    else
+                        NewState.DPadDown = 0;
+                    if (Buttons & PAD_LEFT)
+                        NewState.DPadLeft = 255;
+                    else
+                        NewState.DPadLeft = 0;
+                    if (Buttons & PAD_RIGHT)
+                        NewState.DPadRight = 255;
+                    else
+                        NewState.DPadRight = 0;
+                    if (Buttons & PAD_TRIANGLE)
+                        NewState.ButtonTriangle = 255;
+                    else
+                        NewState.ButtonTriangle = 0;
+                    if (Buttons & PAD_CROSS)
+                        NewState.ButtonCross = 255;
+                    else
+                        NewState.ButtonCross = 0;
+                    if (Buttons & PAD_SQUARE)
+                        NewState.ButtonSquare = 255;
+                    else
+                        NewState.ButtonSquare = 0;
+                    if (Buttons & PAD_CIRCLE)
+                        NewState.ButtonCircle = 255;
+                    else
+                        NewState.ButtonCircle = 0;
+                    if (Buttons & PAD_START)
+                        NewState.Start = 255;
+                    else
+                        NewState.Start = 0;
+                    if (Buttons & PAD_SELECT)
+                        NewState.Select = 255;
+                    else
+                        NewState.Select = 0;
+                    if (Buttons & PAD_L1)
+                        NewState.LeftShoulder1 = 255;
+                    else
+                        NewState.LeftShoulder1 = 0;
+                    if (Buttons & PAD_L2)
+                        NewState.LeftShoulder2 = 255;
+                    else
+                        NewState.LeftShoulder2 = 0;
+                    if (Buttons & PAD_R1)
+                        NewState.RightShoulder1 = 255;
+                    else
+                        NewState.RightShoulder1 = 0;
+                    if (Buttons & PAD_R2)
+                        NewState.RightShoulder2 = 255;
+                    else
+                        NewState.RightShoulder2 = 0;
+                    if (Buttons & PAD_L3)
+                        NewState.ShockButtonL = 255;
+                    else
+                        NewState.ShockButtonL = 0;
+                    if (Buttons & PAD_R3)
+                        NewState.ShockButtonR = 255;
+                    else
+                        NewState.ShockButtonR = 0;
+
+                    NewState.RightStickX = Data[4];
+                    NewState.RightStickY = Data[5];
+                    NewState.LeftStickX = Data[6];
+                    NewState.LeftStickY = Data[7];
+                    ApplyStickDeadZone(NewState.RightStickX);
+                    ApplyStickDeadZone(NewState.RightStickY);
+                    ApplyStickDeadZone(NewState.LeftStickX);
+                    ApplyStickDeadZone(NewState.LeftStickY);
+                }
+                else
+                {
+                    NewState.DPadUp = Data[10];
+                    NewState.DPadUp = NewState.DPadUp * 4 > 255 ? 255 : NewState.DPadUp * 4;
+                    NewState.DPadDown = Data[11];
+                    NewState.DPadDown = NewState.DPadDown * 4 > 255 ? 255 : NewState.DPadDown * 4;
+                    NewState.DPadLeft = Data[9];
+                    NewState.DPadLeft = NewState.DPadLeft * 4 > 255 ? 255 : NewState.DPadLeft * 4;
+                    NewState.DPadRight = Data[8];
+                    NewState.DPadRight = NewState.DPadRight * 4 > 255 ? 255 : NewState.DPadRight * 4;
+                    NewState.ButtonTriangle = Data[12];
+                    NewState.ButtonTriangle = NewState.ButtonTriangle * 4 > 255 ? 255 : NewState.ButtonTriangle * 4;
+                    NewState.ButtonCross = Data[14];
+                    NewState.ButtonCross = NewState.ButtonCross * 4 > 255 ? 255 : NewState.ButtonCross * 4;
+                    NewState.ButtonSquare = Data[15];
+                    NewState.ButtonSquare = NewState.ButtonSquare * 4 > 255 ? 255 : NewState.ButtonSquare * 4;
+                    NewState.ButtonCircle = Data[13];
+                    NewState.ButtonCircle = NewState.ButtonCircle * 4 > 255 ? 255 : NewState.ButtonCircle * 4;
+                    if (Buttons & PAD_START)
+                        NewState.Start = 255;
+                    else
+                        NewState.Start = 0;
+                    if (Buttons & PAD_SELECT)
+                        NewState.Select = 255;
+                    else
+                        NewState.Select = 0;
+                    NewState.LeftShoulder1 = Data[16];
+                    NewState.LeftShoulder2 = Data[18];
+                    NewState.RightShoulder1 = Data[17];
+                    NewState.RightShoulder2 = Data[19];
+                    if (Buttons & PAD_L3)
+                        NewState.ShockButtonL = 255;
+                    else
+                        NewState.ShockButtonL = 0;
+                    if (Buttons & PAD_R3)
+                        NewState.ShockButtonR = 255;
+                    else
+                        NewState.ShockButtonR = 0;
+
+                    NewState.RightStickX = Data[4];
+                    NewState.RightStickY = Data[5];
+                    NewState.LeftStickX = Data[6];
+                    NewState.LeftStickY = Data[7];
+                    ApplyStickDeadZone(NewState.RightStickX);
+                    ApplyStickDeadZone(NewState.RightStickY);
+                    ApplyStickDeadZone(NewState.LeftStickX);
+                    ApplyStickDeadZone(NewState.LeftStickY);
+                }
+                break;
+            default:
+                if (PadNum == 0)
+                {
+                    if (bPadLost[PadNum])
+                    {
+                        bPadLost[PadNum] = false;
+                        Phase = PAD_PHASE_START;
+                    }
+                }
+                else if (PadNum == 1)
+                {
+                    if (bPadLost[PadNum])
+                    {
+                        bPadLost[PadNum] = false;
+                        Phase = PAD_PHASE_START;
+                    }
+                }
+                break;
+            }
+
+            if (NewState.CheckForInput())
+                LastTimeTouched = CTimer::GetTimeInMilliseconds();
+        }
+        else
+        {
+            // a bad read: the frame's horn and nothing pressed
+            if (++field_116 >= PAD_HORN_HISTORY_SIZE)
+                field_116 = 0;
+            field_111[field_116] = GetHorn();
+            NewState.Clear();
+            return;
+        }
+        break;
+    }
+
+    if (PadNum == 0)
+    {
+        if (State == scePadStateDiscon)
+        {
+            bPadNotConnected[PadNum] = true;
+            Phase = PAD_PHASE_START;
+        }
+        else
+            bPadNotConnected[PadNum] = false;
+    }
+    else if (PadNum == 1)
+    {
+        if (State == scePadStateDiscon)
+        {
+            if (CGameLogic::IsCoopGameGoingOn() || CGameLogic::IsScriptCoopGameGoingOn())
+                bPadNotConnected[PadNum] = true;
+            Phase = PAD_PHASE_START;
+        }
+        else
+            bPadNotConnected[PadNum] = false;
+    }
+
+    if (!FrontEndMenuManager.m_field5c && (bPadNotConnected[PadNum] || bPadLost[PadNum]))
+        FrontEndMenuManager.m_fieldps2_f8 = true;
+
+    if (++field_116 >= PAD_HORN_HISTORY_SIZE)
+        field_116 = 0;
+
+    field_111[field_116] = GetHorn();
+
+    for (Int32 C = PAD_DRUNK_BUFFER_SIZE - 2; C >= 0; C--)
+        SteeringLeftRightBuffer[C + 1] = SteeringLeftRightBuffer[C];
+
+    if (JustOutOfFrontEnd)
+        JustOutOfFrontEnd--;
+}
+
+// The PS2's (0x248E50) also restarts the set-up of a pad lost meanwhile
+void CPad::FixPadsAfterSave()
+{
+    UpdatePads();
+
+    if (bPadLost[0])
+    {
+        GetPad(0)->Phase = PAD_PHASE_START;
+        bPadLost[0] = false;
+    }
+    if (bPadLost[1])
+    {
+        GetPad(1)->Phase = PAD_PHASE_START;
+        bPadLost[1] = false;
+    }
 }
 
 CPad *CPad::GetPad(int32 nPadNumber)
@@ -739,19 +1182,22 @@ Int16 CPad::GetBrake()
 
 Bool8 CPad::GetExitVehicle()
 {
-    if (DisablePlayerControls || bDisablePlayerEnterCar)
+    if (DisablePlayerControls)
+        return false;
+    // the PS2's: not the frame the front end is left
+    if (JustOutOfFrontEnd)
+        return false;
+    if (bDisablePlayerEnterCar)
         return false;
 
     switch (Mode)
     {
     case 0:
-        return NewState.ButtonTriangle != 0;
     case 1:
+    case 3:
         return NewState.ButtonTriangle != 0;
     case 2:
         return NewState.LeftShoulder1 != 0;
-    case 3:
-        return NewState.ButtonTriangle != 0;
     }
     return false;
 }
@@ -835,11 +1281,16 @@ bool CPad::WeaponJustDown(CPlayerPed *pPed)
         return false;
 
     bool bShoulderPossible = false;
-    if (pPed && (pPed->GetPedIntelligence()->GetTaskUseGun() ||
-                 (pPed->GetPedIntelligence()->GetTaskActiveSimplest() &&
-                  pPed->GetPedIntelligence()->GetTaskActiveSimplest()->GetTaskType() == CTaskTypes::TASK_SIMPLE_GANG_DRIVEBY) ||
-                 pPed->m_pAttachToEntity))
-        bShoulderPossible = true;
+    if (pPed)
+    {
+        if (pPed->GetPedIntelligence()->GetTaskUseGun())
+            bShoulderPossible = true;
+        else if (pPed->GetPedIntelligence()->GetTaskActiveSimplest() &&
+                 pPed->GetPedIntelligence()->GetTaskActiveSimplest()->GetTaskType() == CTaskTypes::TASK_SIMPLE_GANG_DRIVEBY)
+            bShoulderPossible = true;
+        else if (pPed->m_pAttachToEntity)
+            bShoulderPossible = true;
+    }
 
     if (bDisablePlayerFireWeaponWithL1)
         bShoulderPossible = false;
@@ -848,7 +1299,7 @@ bool CPad::WeaponJustDown(CPlayerPed *pPed)
     {
     case 0:
     case 1:
-        return (ButtonCircleJustDown() || (bShoulderPossible && LeftShoulder1JustDown())) ? 1 : 0;
+        return ButtonCircleJustDown() || (bShoulderPossible && LeftShoulder1JustDown());
     case 2:
         return ButtonCrossJustDown();
     case 3:
@@ -1295,7 +1746,7 @@ Bool8 CPad::SniperZoomIn()
     case 0:
     case 1:
     case 3:
-        return (NewState.LeftShoulder2 || NewState.ButtonSquare) ? TRUE : FALSE;
+        return NewState.LeftShoulder2 || NewState.ButtonSquare;
     case 2:
         return NewState.ButtonTriangle != 0;
     }
@@ -1312,7 +1763,7 @@ Bool8 CPad::SniperZoomOut()
     case 0:
     case 1:
     case 3:
-        return (NewState.RightShoulder2 || NewState.ButtonCross) ? TRUE : FALSE;
+        return NewState.RightShoulder2 || NewState.ButtonCross;
     case 2:
         return NewState.ButtonSquare != 0;
     }
@@ -1337,28 +1788,22 @@ Int16 CPad::SniperModeLookLeftRight(CPed *pPed)
         OtherStick = NewState.RightStickX;
     }
 
-    if (!CCamera::m_bUseMouse3rdPerson)
+    // the PS2's has no mouse, and takes the stick as it is (no dead zone)
+    if (bSniperAllowMovement)
     {
-        if (bSniperAllowMovement)
-        {
-            if (pPed && pPed->m_pAttachToEntity)
-            {
-                if (CMaths::Abs(OtherStick) > CMaths::Abs(Stick))
-                    Stick = OtherStick;
-            }
-        }
-        else
+        if (pPed && pPed->m_pAttachToEntity)
         {
             if (CMaths::Abs(OtherStick) > CMaths::Abs(Stick))
                 Stick = OtherStick;
         }
     }
+    else
+    {
+        if (CMaths::Abs(OtherStick) > CMaths::Abs(Stick))
+            Stick = OtherStick;
+    }
 
-    float fStick = Stick;
-    return CMaths::Abs(fStick) > PAD_SNIPER_DEAD_ZONE
-               ? (fStick > 0.0f ? (Int32)((fStick - PAD_SNIPER_DEAD_ZONE) * PAD_SNIPER_STICK_SCALE)
-                                : (Int32)((fStick + PAD_SNIPER_DEAD_ZONE) * PAD_SNIPER_STICK_SCALE))
-               : 0;
+    return Stick;
 }
 
 Int16 CPad::SniperModeLookUpDown(CPed *pPed)
@@ -1378,31 +1823,25 @@ Int16 CPad::SniperModeLookUpDown(CPed *pPed)
         OtherStick = NewState.RightStickY;
     }
 
-    if (!CCamera::m_bUseMouse3rdPerson)
+    // the PS2's has no mouse, and takes the stick as it is (no dead zone)
+    if (bSniperAllowMovement)
     {
-        if (bSniperAllowMovement)
-        {
-            if (pPed && pPed->m_pAttachToEntity)
-            {
-                if (CMaths::Abs(OtherStick) > CMaths::Abs(Stick))
-                    Stick = OtherStick;
-            }
-        }
-        else
+        if (pPed && pPed->m_pAttachToEntity)
         {
             if (CMaths::Abs(OtherStick) > CMaths::Abs(Stick))
                 Stick = OtherStick;
         }
     }
+    else
+    {
+        if (CMaths::Abs(OtherStick) > CMaths::Abs(Stick))
+            Stick = OtherStick;
+    }
 
     if (bInvertLook4Pad)
         Stick = -Stick;
 
-    float fStick = Stick;
-    return CMaths::Abs(fStick) > PAD_SNIPER_DEAD_ZONE
-               ? (fStick > 0.0f ? (Int32)((fStick - PAD_SNIPER_DEAD_ZONE) * PAD_SNIPER_STICK_SCALE)
-                                : (Int32)((fStick + PAD_SNIPER_DEAD_ZONE) * PAD_SNIPER_STICK_SCALE))
-               : 0;
+    return Stick;
 }
 
 // not in Android's source: from this binary. The stick the ped walks with while aiming in first person, the one
@@ -1828,47 +2267,35 @@ void CPad::ClearMouseHistory()
     OldMouseControllerState.Clear();
 }
 
-void CPad::Update(Int16 PadNum)
-{
-    OldState = NewState;
-    // no PC keyboard, joystick and mouse states to reconcile on the PS2
-
-    if (NewState.CheckForInput())
-        LastTimeTouched = CTimer::GetTimeInMilliseconds();
-
-    field_116++;
-    if (field_116 >= PAD_HORN_HISTORY_SIZE)
-        field_116 = 0;
-
-    field_111[field_116] = GetHorn();
-
-    for (Int32 C = PAD_DRUNK_BUFFER_SIZE - 1; C > 0; C--)
-        SteeringLeftRightBuffer[C] = SteeringLeftRightBuffer[C - 1];
-
-    if (JustOutOfFrontEnd)
-        JustOutOfFrontEnd--;
-}
-
-
 // not in Android's source: from this binary
 CPad::CPad()
 {
     Clear(true, true);
 }
 
+// libpad's (the SDK's libpad.h)
+extern "C" int scePadInit(int mode);
+extern "C" int scePadPortOpen(int port, int slot, void *addr);
+
+// Name invented (0x700A40): each port's libpad DMA buffer (scePadDmaBufferMax quadwords), 64-byte aligned. Not static:
+// the asm defines it for now (see eecdstream_osw.cpp's)
+UInt8 PadDmaBuffers[MAX_PADS][256] __attribute__((aligned(64)));
+
+// The PS2's (0x2474D0) starts libpad and opens both ports first
 void CPad::Initialise()
 {
+    scePadInit(0);
+    scePadPortOpen(0, 0, PadDmaBuffers[0]);
+    scePadPortOpen(1, 0, PadDmaBuffers[1]);
+
     for (Int32 C = 0; C < MAX_PADS; C++)
     {
         Pads[C].Clear(true, true);
         Pads[C].Mode = 0;
+        bPadNotConnected[C] = false;
+        bPadLost[C] = false;
     }
 
     SetMapPadOneToPadTwo(false);
     SetDebugCamPC(false);
-}
-
-void CPad::FixPadsAfterSave()
-{
-    UpdatePads();
 }

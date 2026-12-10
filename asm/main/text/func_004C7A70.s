@@ -956,7 +956,7 @@ glabel func_004C7A70
   .L004C8830:
     /* 3C89B0 004C8830 0E004012 */  beqz       $s2, .L004C886C
     /* 3C89B4 004C8834 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3C89B8 004C8838 B026090C */  jal        func_00249AC0
+    /* 3C89B8 004C8838 B026090C */  jal        GetExitVehicle__4CPadFv
     /* 3C89BC 004C883C 00000000 */   nop
     /* 3C89C0 004C8840 0A004010 */  beqz       $v0, .L004C886C
     /* 3C89C4 004C8844 00000000 */   nop

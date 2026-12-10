@@ -1555,7 +1555,7 @@ glabel func_00260580
     /* 161CD8 00261B58 01018292 */  lbu        $v0, 0x101($s4)
     /* 161CDC 00261B5C 8A024010 */  beqz       $v0, .L00262588
     /* 161CE0 00261B60 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 161CE4 00261B64 B026090C */  jal        func_00249AC0
+    /* 161CE4 00261B64 B026090C */  jal        GetExitVehicle__4CPadFv
     /* 161CE8 00261B68 00000000 */   nop
     /* 161CEC 00261B6C 86024010 */  beqz       $v0, .L00262588
     /* 161CF0 00261B70 00000000 */   nop

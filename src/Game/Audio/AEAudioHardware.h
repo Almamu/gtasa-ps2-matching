@@ -4,6 +4,7 @@
 #include "AEStreamThread.h"
 #include "IOPAudioRPC.h"
 #include "../Core/dma.h"
+#include "../Maths/Vector.h"
 #include <windows.h>
 #include <mmsystem.h>
 #include <prerelease/dsound.h>
@@ -13,11 +14,12 @@
 #undef PlaySound
 #endif
 
+extern "C" int DelayThread(int usec);
+
 class CAEAudioChannel;
 class CAEMP3BankLoader;
 class CAEStreamingChannel;
 class CAETrackLoader;
-class CVector;
 
 // real name unknown: named from its use in CAEAudioHardware::PlaySound and RescaleChannelVolumes, the bits of
 // m_nRequestedChannelSoundFlagsList: CAESoundManager::Service ORs them from the CAESound getters of the same names
@@ -35,67 +37,62 @@ class CVector;
 #define AE_CHANNEL_FORCED_FRONT 0x100
 #define AE_CHANNEL_FRONT_END_UNPAUSABLE 0x200  // both CAESound's front end and unpausable
 
-// the physical channels sounds play on: PC's 64, where Android has 30. Real name unknown: Android has the literal
-#define AE_NUM_PHYSICAL_CHANNELS 64  // real name unknown
+// the physical channels sounds play on: the PS2's 48 (PC's 64, Android's 30). Real name unknown: Android has the literal
+#define AE_NUM_PHYSICAL_CHANNELS IOP_AUDIO_NUM_CHANNELS  // real name unknown
+// the bank slots whose sounds' headrooms are kept (the IOP module has more). Real name unknown
+#define AE_NUM_HEADROOM_BANK_SLOTS 46  // real name unknown
 
-// Android's members, with this build's 64 channels where Android has 30, and DirectSound's in place of OpenAL's
+// The PS2's: the channels are the IOP sound module's (IOPAUDIO.IRX), driven by one RPC a frame (Service). The requests
+// build up in m_pRequests, and m_pStatus is the module's state as of the last RPC. Members from the code (0x5576E0-
+// 0x5594B0 and the init overlay's Initialise), with Android's names where Android has the member
 class CAEAudioHardware
 {
 public:
     Bool8 m_bInitialised;  // 0x000
 private:
     Bool8 m_bEffectsLoadingDisabled;  // 0x001
-    Bool8 m_bLoudestFrontendSoundWasSmoothDucking;  // 0x002
-    Bool8 m_bLoudestOverallSoundWasSmoothDucking;  // 0x003
-    Bool8 m_bHardwareMixing;  // 0x004
-    Int8 m_nReverbEnvironment;  // 0x005
-    Int16 m_nRequestedChannelSoundFlagsList[AE_NUM_PHYSICAL_CHANNELS];  // 0x006
-    Int32 m_nReverbDepth;  // 0x088
-    UInt16 m_nAvailableChannels;  // 0x08c
-    UInt16 m_nNumAudioChannels;  // 0x08e
-    UInt16 m_ClientChannelAllocationList[AE_NUM_PHYSICAL_CHANNELS];  // 0x090
-    float m_fRequestedChannelVolumeList[AE_NUM_PHYSICAL_CHANNELS];  // 0x110
-    float m_fLinearChannelVolumeList[AE_NUM_PHYSICAL_CHANNELS];  // 0x210
-    float m_fRequestedChannelFrequencyScalingFactors[AE_NUM_PHYSICAL_CHANNELS];  // 0x310
-    float m_fMusicMasterScalingFactor;  // 0x410
-    float m_fEffectsMasterScalingFactor;  // 0x414
-    float m_fMusicFaderScalingFactor;  // 0x418
-    float m_fEffectsFaderScalingFactor;  // 0x41c
-    float m_fStreamFaderScalingFactor;  // 0x420
-    float m_fNonStreamFaderScalingFactor;  // 0x424
-    float m_fLoudestFrontendSoundVolumeLastFrame;  // 0x428
-    float m_fLoudestOverallSoundVolumeLastFrame;  // 0x42c
-    tVirtualChannelSettings m_VirtualChannelSettings;  // 0x430
-    Int16 m_VirtualChannelLoopTimes[AE_NUM_VIRTUAL_CHANNELS];  // 0x8e0
-    Int16 m_VirtualChannelSoundLengths[AE_NUM_VIRTUAL_CHANNELS];  // 0xb38
-    int m_nBassSetting;  // 0xd90
-    float m_fBassFactor;  // 0xd94
-    CAEMP3BankLoader *m_pBankLoader;  // 0xd98
-    CAETrackLoader *m_pTrackLoader;  // 0xd9c
-public:
-    IDirectSound8 *field_DA0;  // 0xda0: where Android has OpenAL's device and context
-    DWORD field_DA4;  // 0xda4: GetSpeakerConfig's
-    UInt8 m_nDA8;  // 0xda8: tested for 1 before anything from IKsPropertySet
-    uint8 _padDA9[3];  // 0xda9: not declared yet
-    DSCAPS field_DAC;  // 0xdac: GetCaps's
-    IDirectSound3DListener *field_E0C;  // 0xe0c
-private:
-    CAEStreamingChannel *m_pStreamingChannel;  // 0xe10
-    CAEStreamThread m_streamThread;  // 0xe14
-    CAEAudioChannel *m_pPhysicalAudioChannels[AE_NUM_PHYSICAL_CHANNELS];  // 0xe64
-    tBeatInfo gBeatInfo;  // 0xf64
-    Int8 m_cTrackFlags;  // 0x1010
+    Bool8 m_abChannelInvertPhase[AE_NUM_PHYSICAL_CHANNELS];  // 0x002: name invented
+    Bool8 m_abChannelForceFront[AE_NUM_PHYSICAL_CHANNELS];  // 0x032: name invented
+    // name invented: the module's headrooms have been taken since the last RPC (Service clears it)
+    Bool8 m_bStatusSynced;  // 0x062
+    Bool8 m_bLoudestFrontendSoundWasSmoothDucking;  // 0x063
+    Bool8 m_bLoudestOverallSoundWasSmoothDucking;  // 0x064
+    UInt16 m_nRequestedChannelSoundFlagsList[AE_NUM_PHYSICAL_CHANNELS];  // 0x066
+    // name invented: how the channels are panned, 0 mono, 1 stereo, 2 surround (CAudioEngine's 0x580DC0 sets it for
+    // the front end)
+    Int8 m_nAudioOutputMode;  // 0x0C6
+    Int16 m_aSoundHeadrooms[AE_NUM_HEADROOM_BANK_SLOTS][IOP_AUDIO_MAX_SOUNDS];  // 0x0C8: name invented
+    UInt16 m_nAvailableChannels;  // 0x9088
+    UInt16 m_ClientChannelAllocationList[AE_NUM_PHYSICAL_CHANNELS];  // 0x908A
+    // names invented: each channel's last angle (-1 for none yet) and volumes, which its panning turns from
+    int m_anChannelAngles[AE_NUM_PHYSICAL_CHANNELS];  // 0x90EC
+    int m_anChannelLeftVolumes[AE_NUM_PHYSICAL_CHANNELS];  // 0x91AC
+    int m_anChannelRightVolumes[AE_NUM_PHYSICAL_CHANNELS];  // 0x926C
+    float m_fRequestedChannelVolumeList[AE_NUM_PHYSICAL_CHANNELS];  // 0x932C
+    float m_fLinearChannelVolumeList[AE_NUM_PHYSICAL_CHANNELS];  // 0x93EC
+    float m_fMusicMasterScalingFactor;  // 0x94AC
+    float m_fEffectsMasterScalingFactor;  // 0x94B0
+    float m_fMusicFaderScalingFactor;  // 0x94B4
+    float m_fEffectsFaderScalingFactor;  // 0x94B8
+    float m_fStreamFaderScalingFactor;  // 0x94BC
+    float m_fNonStreamFaderScalingFactor;  // 0x94C0
+    float m_fLoudestFrontendSoundVolumeLastFrame;  // 0x94C4
+    float m_fLoudestOverallSoundVolumeLastFrame;  // 0x94C8
+    CVector m_aChannelPositions[AE_NUM_PHYSICAL_CHANNELS];  // 0x94CC: name invented
+    sceSifClientData m_RpcClient;  // 0x970C: name invented
+    tIOPAudioRPCData *m_pRequests;  // 0x9734: name invented
+    tIOPAudioRPCData *m_pStatus;  // 0x9738: name invented
 
 public:
     CAEAudioHardware();
-    // libGTASA's DWARF declares it right after the constructor (AEAudioHardware.h:251-252), and Android's has this
-    // body. AEAudioHardwarePC.obj's copy at 4d83a0 comes where this header is parsed, after AETrackLoader.h's copies
     ~CAEAudioHardware() {}
     Bool8 Initialise();
     void Service();
     void Terminate();
     UInt16 GetNumAvailableChannels();
     Int16 AllocateChannels(UInt16 NumChannels);
+    // PS2 only, name invented (0x557720): m_nAudioOutputMode
+    void SetAudioOutputMode(Int8 Mode);
     void SetMusicMasterScalingFactor(float fScalingFactor);
     void SetEffectsMasterScalingFactor(float fScalingFactor);
     void SetMusicFaderScalingFactor(float fScalingFactor);
@@ -109,10 +106,6 @@ public:
     void GetBeatInfo(tBeatInfo *pComplexBeatInfo);
     void PauseAllSounds();
     void ResumeAllSounds();
-private:
-    // libGTASA's DWARF declares this (AEAudioHardware.h:340 private); no libGTASA unit defines it
-    void InitialiseReverb();
-public:
     float GetEffectsMasterScalingFactor();
     float GetMusicMasterScalingFactor();
     float GetSoundHeadroom(UInt16 SoundID, Int16 BankSlotID);
@@ -129,9 +122,9 @@ public:
     Bool8 IsSoundLoaded(UInt16 BankID, UInt16 SoundID, Int16 BankSlotID);
     UInt8 GetSoundLoadingStatus(UInt16 BankID, UInt16 SoundID, Int16 BankSlotID);
     // the PS2's takes no frequency (0x558240: CAECutsceneTrackManager::StartTrackPlayback and CAESoundManager::Service
-    // pass none)
+    // pass none), and its flags are unsigned (zero-extended for the start percentage's test)
     void PlaySound(Int16 ClientHandle, UInt16 Channel, UInt16 SoundID, UInt16 BankSlotID, Int16 StartOffsetMs,
-                   Int16 SoundFlags);
+                   UInt16 SoundFlags);
     void StopSound(Int16 ClientHandle, UInt16 Channel);
     void SetChannelVolume(Int16 ClientHandle, UInt16 Channel, float fVolume, Bool8 bInvertPhase);
     void SetChannelPosition(Int16 ClientHandle, UInt16 Channel, CVector *pPosition, Bool8 bForceFront);
@@ -147,24 +140,31 @@ public:
     void EnableBassEq();
     Bool8 IsInitialised();
     Bool8 IsStreamingFromDVD();
-    // PS2 only, real name unknown (0x558680): a status byte of the IOP's reply block (+0xAC4, next to the track's
-    // play time at +0xAC0) as a bool. The ambience tracks wait while it's set
+    // PS2 only, real name unknown (0x558680): the module's streaming-paused byte. The ambience tracks wait while it's set
     Bool8 IsStreamingPaused();
     char GetDVDDriveLetter();
     Bool8 CheckDVD();
-    // the copy at 4d7880, which AEAudioChannel.cpp's two EAX checks call; PC only, and nothing names it, so the name
-    // follows #3299's rule and needs no tag (#2977)
-    // real name unknown: named from its use: m_nDA8 is 1 once InitialiseEAX has set the properties (was sub_4D7880)
-    UInt8 GetEAXState() { return m_nDA8; }
 private:
-    // real name unknown: named from what it does: PC only, the primary buffer and the 3D listener (was sub_4d9640)
-    Bool8 InitialisePrimaryBuffer(UInt16 nChannels, UInt32 nSamplesPerSec, UInt32 wBitsPerSample);  // sets the primary buffer's format
-    // real name unknown: named from what it does: PC only, sets EAX's properties through a 3D buffer (was sub_4d8490)
-    void InitialiseEAX();  // AEAudioEnvironment.cpp's: what InitialisePrimaryBuffer calls once the listener is set up
+    // PS2 only, name invented (the init overlay's 0x8A0C40): binds the module's RPC server and starts it up; what the
+    // flag the module is given (0 from Initialise) means isn't known
+    Bool8 InitialiseIOP(Bool8 bFlag);
+    // PS2 only, name invented (0x5586B0): the frame's volumes and pans, then the frame's RPC
+    void UpdateIOP();
     void RescaleChannelVolumes();
-    // libGTASA's DWARF declares this (AEAudioHardware.h:342 private); no libGTASA unit defines it
+    // libGTASA's DWARF declares this (AEAudioHardware.h:342 private); the PS2's pans the channels (0x558D40)
     void ApplyChannelPositions();
-    void UpdateReverbEnvironment();
+    // PS2 only, names invented (0x559020, 0x5590C0): a position's angle around the listener in whole degrees, and the
+    // left and right volumes at an angle, turned at most 15 degrees a frame from the last
+    int GetPositionAngle(CVector *pPosition);
+    void GetPanVolumes(int *pAngle, int LastAngle, int Volume, int LastLeft, int LastRight, int *pLeft, int *pRight);
+    // name invented: waits for the last RPC to finish
+    void WaitForIOP();
+    // name invented: takes the module's headrooms for the slot it last loaded, once a frame
+    void SyncStatus();
 };
 
 extern CAEAudioHardware AEAudioHardware;
+
+// AEAudioHardwarePS2.cpp's: the RPC's send and receive buffers (names invented)
+extern tIOPAudioRPCData gIOPAudioRequests;
+extern tIOPAudioRPCData gIOPAudioStatus;

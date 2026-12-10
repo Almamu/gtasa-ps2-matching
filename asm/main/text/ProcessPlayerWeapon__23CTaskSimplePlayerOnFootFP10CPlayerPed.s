@@ -62,7 +62,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 363EDC 00463D5C 5A0782A2 */  sb         $v0, 0x75A($s4)
   .L00463D60:
     /* 363EE0 00463D60 2D206002 */  daddu      $a0, $s3, $zero
-    /* 363EE4 00463D64 6827090C */  jal        func_00249DA0
+    /* 363EE4 00463D64 6827090C */  jal        WeaponJustDown__4CPadFP10CPlayerPed
     /* 363EE8 00463D68 2D288002 */   daddu     $a1, $s4, $zero
     /* 363EEC 00463D6C 06004010 */  beqz       $v0, .L00463D88
     /* 363EF0 00463D70 00000000 */   nop
@@ -674,7 +674,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 3647B8 00464638 3C006214 */  bne        $v1, $v0, .L0046472C
     /* 3647BC 0046463C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3647C0 00464640 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3647C4 00464644 6827090C */  jal        func_00249DA0
+    /* 3647C4 00464644 6827090C */  jal        WeaponJustDown__4CPadFP10CPlayerPed
     /* 3647C8 00464648 2D280000 */   daddu     $a1, $zero, $zero
     /* 3647CC 0046464C AC014010 */  beqz       $v0, .L00464D00
     /* 3647D0 00464650 00000000 */   nop
@@ -994,7 +994,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 364C5C 00464ADC 04004424 */   addiu     $a0, $v0, 0x4
     /* 364C60 00464AE0 17004014 */  bnez       $v0, .L00464B40
     /* 364C64 00464AE4 2D206002 */   daddu     $a0, $s3, $zero
-    /* 364C68 00464AE8 6827090C */  jal        func_00249DA0
+    /* 364C68 00464AE8 6827090C */  jal        WeaponJustDown__4CPadFP10CPlayerPed
     /* 364C6C 00464AEC 2D288002 */   daddu     $a1, $s4, $zero
     /* 364C70 00464AF0 13004010 */  beqz       $v0, .L00464B40
     /* 364C74 00464AF4 24000424 */   addiu     $a0, $zero, 0x24
@@ -1059,7 +1059,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 364D54 00464BD4 04004424 */   addiu     $a0, $v0, 0x4
     /* 364D58 00464BD8 2D804000 */  daddu      $s0, $v0, $zero
     /* 364D5C 00464BDC 2D206002 */  daddu      $a0, $s3, $zero
-    /* 364D60 00464BE0 6827090C */  jal        func_00249DA0
+    /* 364D60 00464BE0 6827090C */  jal        WeaponJustDown__4CPadFP10CPlayerPed
     /* 364D64 00464BE4 2D288002 */   daddu     $a1, $s4, $zero
     /* 364D68 00464BE8 2D200002 */  daddu      $a0, $s0, $zero
     /* 364D6C 00464BEC 2D284000 */  daddu      $a1, $v0, $zero

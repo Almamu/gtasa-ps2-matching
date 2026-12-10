@@ -51,28 +51,136 @@
 
 signed char *CAEAudioEntity::m_pAudioEventVolumes;
 
+// The PS2's (0x8A0520): no requests yet and the module's state the same, then the module started up. The channels'
+// positions start a metre to the right of the listener
+Bool8 CAEAudioHardware::Initialise()
+{
+    int i, Sound;
+
+    m_pRequests = &gIOPAudioRequests;
+    m_pStatus = &gIOPAudioStatus;
+
+    for (i = 0; i < IOP_AUDIO_NUM_BANK_SLOTS; i++)
+    {
+        m_pRequests->BankSlotBankIDs[i] = -1;
+        m_pRequests->BankSlotSoundIDs[i] = -1;
+    }
+    m_pRequests->SoundHeadroomBankSlot = -1;
+    for (i = 0; i < IOP_AUDIO_MAX_SOUNDS; i++)
+        m_pRequests->SoundHeadrooms[i] = 0;
+
+    for (i = 0; i < AE_NUM_HEADROOM_BANK_SLOTS; i++)
+    {
+        for (Sound = 0; Sound < IOP_AUDIO_MAX_SOUNDS; Sound++)
+            m_aSoundHeadrooms[i][Sound] = 0;
+    }
+    m_bStatusSynced = true;
+
+    for (i = 0; i < AE_NUM_PHYSICAL_CHANNELS; i++)
+    {
+        m_pRequests->ChannelFrequencies[i] = 4096;
+        m_pRequests->ChannelVolumes[i].Left = 0;
+        m_pRequests->ChannelVolumes[i].Right = 0;
+        m_pRequests->ChannelPlayTimes[i] = 0;
+        m_pRequests->ChannelBankSlotIDs[i] = -1;
+        m_pRequests->ChannelSoundIDs[i] = -1;
+        m_pRequests->ChannelStartPercentage[i] = false;
+        m_ClientChannelAllocationList[i] = 0;
+        m_anChannelAngles[i] = -1;
+        m_anChannelLeftVolumes[i] = 0;
+        m_anChannelRightVolumes[i] = 0;
+        m_fRequestedChannelVolumeList[i] = -1000.0f;
+        m_abChannelInvertPhase[i] = false;
+        m_abChannelForceFront[i] = false;
+        m_nRequestedChannelSoundFlagsList[i] = 0;
+        m_aChannelPositions[i].x = 1.0f;
+        m_aChannelPositions[i].y = 0.0f;
+        m_aChannelPositions[i].z = 0.0f;
+    }
+
+    for (i = 0; i < AE_NUM_VIRTUAL_CHANNELS; i++)
+    {
+        m_pRequests->VirtualChannels.BankSlotIDs[i] = -1;
+        m_pRequests->VirtualChannels.SoundIDs[i] = -1;
+    }
+
+    m_pRequests->TrackID = -1;
+    m_pRequests->TrackPlayTime = -6;
+    m_pRequests->bStreamingPaused = false;
+    memcpy(m_pStatus, m_pRequests, sizeof(tIOPAudioRPCData));
+
+    m_nAudioOutputMode = 1;
+    m_fMusicMasterScalingFactor = 1.0f;
+    m_fEffectsMasterScalingFactor = 1.0f;
+    m_fMusicFaderScalingFactor = 1.0f;
+    m_fEffectsFaderScalingFactor = 1.0f;
+    m_fStreamFaderScalingFactor = 1.0f;
+    m_fNonStreamFaderScalingFactor = 1.0f;
+    m_fLoudestFrontendSoundVolumeLastFrame = AE_VOLUME_SILENT;
+    m_fLoudestOverallSoundVolumeLastFrame = AE_VOLUME_SILENT;
+    m_bLoudestFrontendSoundWasSmoothDucking = false;
+    m_bLoudestOverallSoundWasSmoothDucking = false;
+    m_bEffectsLoadingDisabled = false;
+
+    if (!InitialiseIOP(false))
+    {
+        m_nAvailableChannels = 0;
+        m_bInitialised = false;
+        return false;
+    }
+
+    m_nAvailableChannels = AE_NUM_PHYSICAL_CHANNELS;
+    m_bInitialised = true;
+    return true;
+}
+
+// Name invented (0x8A5180): IOP_AUDIO_RPC_INIT's send and receive buffer, 64-byte aligned for the SIF DMA. Not static:
+// the asm defines it for now (see eecdstream_osw.cpp's)
+int gIOPAudioInitBuffer[4] __attribute__((aligned(64)));
+
+// 0x8A0C40: false when the module's RPC server can't be bound or the module doesn't start
+Bool8 CAEAudioHardware::InitialiseIOP(Bool8 bFlag)
+{
+    sceSifInitRpc(0);
+
+    do
+    {
+        if (sceSifBindRpc(&m_RpcClient, IOP_AUDIO_RPC_SERVER, 0) < 0)
+            return false;
+    } while (m_RpcClient.serve == NULL);
+
+    if (bFlag)
+        gIOPAudioInitBuffer[0] = 1;
+    else
+        gIOPAudioInitBuffer[0] = 0;
+
+    sceSifCallRpc(&m_RpcClient, IOP_AUDIO_RPC_INIT, 0, gIOPAudioInitBuffer, sizeof(gIOPAudioInitBuffer),
+                  gIOPAudioInitBuffer, sizeof(gIOPAudioInitBuffer), NULL, NULL);
+
+    if (gIOPAudioInitBuffer[0] == 0)
+        return false;
+    return true;
+}
+
 Int16 CAEAudioHardware::AllocateChannels(UInt16 NumChannels)
 {
     int ChannelsAllocated;
 
-    // an early return when there aren't enough channels: the copy inlined into CAudioEngine::Initialise then keeps the
-    // found-a-slot block right after the loop, as the original does
     if (NumChannels > m_nAvailableChannels || NumChannels < 1)
         return -1;
 
-    // Android tests and steps by the array element itself. The original reads it once (movzx to 32 bits) and tests it
-    // signed (jle) before adding the same register: an int local. On the element itself, even cast to int, cl folds
-    // the <= 0 into an unsigned 16-bit test and reads the element again for the step
-    for (int Channel = 0; Channel < AE_NUM_PHYSICAL_CHANNELS;)
+    // the PS2's (0x8A0D20) skips a client's channels less one, the loop's step the last
+    for (int Channel = 0; Channel < AE_NUM_PHYSICAL_CHANNELS; Channel++)
     {
         ChannelsAllocated = m_ClientChannelAllocationList[Channel];
-        if (ChannelsAllocated <= 0)
+        if (ChannelsAllocated > 0)
+            Channel += ChannelsAllocated - 1;
+        else
         {
             m_ClientChannelAllocationList[Channel] = NumChannels;
             m_nAvailableChannels -= NumChannels;
             return Channel;
         }
-        Channel += ChannelsAllocated;
     }
 
     return -1;

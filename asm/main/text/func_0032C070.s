@@ -32,7 +32,7 @@ glabel func_0032C070
     /* 22C23C 0032C0BC 18200246 */  adda.s     $f4, $f2
     /* 22C240 0032C0C0 D823090C */  jal        GetPad__4CPadFi
     /* 22C244 0032C0C4 1C0D0046 */   madd.s    $f20, $f1, $f0
-    /* 22C248 0032C0C8 B026090C */  jal        func_00249AC0
+    /* 22C248 0032C0C8 B026090C */  jal        GetExitVehicle__4CPadFv
     /* 22C24C 0032C0CC 2D204000 */   daddu     $a0, $v0, $zero
     /* 22C250 0032C0D0 09004010 */  beqz       $v0, .L0032C0F8
     /* 22C254 0032C0D4 00000000 */   nop

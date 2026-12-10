@@ -16,7 +16,7 @@ glabel func_008A1140
     /* 137CC 008A114C 0000B07F */  sq         $s0, 0x0($sp)
     /* 137D0 008A1150 2D808000 */  daddu      $s0, $a0, $zero
     /* 137D4 008A1154 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 137D8 008A1158 C45D150C */  jal        func_00557710
+    /* 137D8 008A1158 C45D150C */  jal        GetNumAvailableChannels__16CAEAudioHardwareFv
     /* 137DC 008A115C 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 137E0 008A1160 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 137E4 008A1164 0B004128 */  slti       $at, $v0, 0xB
