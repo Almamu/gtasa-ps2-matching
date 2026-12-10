@@ -11,6 +11,4 @@ dlabel D_0066A7D8
     /* 56A958 0066A7D8 */ .asciz "face"
     /* 6661636500000000 */
 .align 2
-    /* 56A960 0066A7E0 D8A76600 */ .word D_0066A7D8
-    /* 56A964 0066A7E4 00478900 */ .word 0x00894700
 enddlabel D_0066A7D8

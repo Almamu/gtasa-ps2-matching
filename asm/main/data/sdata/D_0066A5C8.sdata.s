@@ -11,12 +11,4 @@ dlabel D_0066A5C8
     /* 56A748 0066A5C8 */ .asciz "%s %f"
     /* 2573202566000000 */
 .align 2
-.align 2
-    /* 56A750 0066A5D0 */ .asciz " \t"
-    /* 20090000 */
-.align 2
-.align 2
-    /* 56A754 0066A5D4 */ .asciz ""
-    /* 00000000 */
-.align 2
 enddlabel D_0066A5C8

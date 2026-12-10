@@ -11,8 +11,4 @@ dlabel D_0066AB98
     /* 56AD18 0066AB98 */ .asciz "GTASA%d"
     /* 4754415341256400 */
 .align 2
-.align 2
-    /* 56AD20 0066ABA0 */ .asciz "PS2D"
-    /* 5053324400000000 */
-.align 2
 enddlabel D_0066AB98

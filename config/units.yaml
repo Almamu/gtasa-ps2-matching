@@ -12260,6 +12260,9 @@ cutscene:
   - AttachObjectToBone__12CCutsceneMgrFP7CObjectP7CObjecti
   - CalculateBoundingSphereRadiusCB__FP8RpAtomicPv
   - GetNextLine__FPCcPcUi
+  - HasCutsceneFinished__12CCutsceneMgrFv
+  shared:
+    bCameraAvailable: 0x0066CCF4
 - src: src/Game/Renderer/RealTimeShadow.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:

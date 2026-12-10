@@ -11,8 +11,4 @@ dlabel D_0066AAC0
     /* 56AC40 0066AAC0 */ .asciz "vehicle"
     /* 76656869636C6500 */
 .align 2
-.align 2
-    /* 56AC48 0066AAC8 */ .asciz " \t,"
-    /* 20092C00 */
-.align 2
 enddlabel D_0066AAC0

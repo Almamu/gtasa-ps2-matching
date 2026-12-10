@@ -15,8 +15,4 @@ dlabel D_0066AC80
     /* 56AE04 0066AC84 */ .asciz ""
     /* 00000000 */
 .align 2
-.align 2
-    /* 56AE08 0066AC88 */ .asciz "...'"
-    /* 2E2E2E2700000000 */
-.align 2
 enddlabel D_0066AC80

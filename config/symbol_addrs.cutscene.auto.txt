@@ -3,4 +3,5 @@
 GetNextLine__FPCcPcUi = 0x0088DA00; // type:func
 CalculateBoundingSphereRadiusCB__FP8RpAtomicPv = 0x0088F440; // type:func
 AttachObjectToBone__12CCutsceneMgrFP7CObjectP7CObjecti = 0x0088F810; // type:func
+HasCutsceneFinished__12CCutsceneMgrFv = 0x00890110; // type:func
 Im2DRenderQuad__Ffffffff = 0x008924F0; // type:func

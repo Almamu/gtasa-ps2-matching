@@ -8,8 +8,3 @@ nonmatching D_00867778, 0x2808
 
 dlabel D_00867778
     /* 00867778 */ .space 0x2808
-
-nonmatching ms_imf__12CPostEffects, 0x10
-
-dlabel ms_imf__12CPostEffects
-    /* 00869F80 */ .space 0x10

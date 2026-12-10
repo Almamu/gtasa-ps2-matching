@@ -11,5 +11,4 @@ dlabel D_00668E8C
     /* 56900C 00668E8C */ .asciz "1.2"
     /* 312E3200 */
 .align 2
-    /* 569010 00668E90 000001B7 */ .word 0xB7010000
 enddlabel D_00668E8C

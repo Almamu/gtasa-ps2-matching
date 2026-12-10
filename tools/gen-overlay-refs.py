@@ -17,12 +17,17 @@ TEXT = (0x00100000, 0x005A2280)
 MAIN_END = 0x0088D980  # start of the overlay slot
 PROVIDE = re.compile(r"^PROVIDE\((\S+) = (0x[0-9A-Fa-f]+)\);$")
 WORD = re.compile(r"/\* [0-9A-F]+ [0-9A-F]{8} [0-9A-F]{8} \*/ \.word (0x[0-9A-Fa-f]+)\b")
+# overlays share main's $gp, and splat writes their $gp-relative loads of main's small data as raw offsets
+GP = 0x0066B1F0
+GPREL = re.compile(r"\s(-?0x[0-9A-Fa-f]+)\(\$gp\)")
 
 addrs = set()
 for arg in map(Path, sys.argv[1:]):
     if arg.is_dir():
         for path in arg.rglob("*.s"):
-            addrs.update(int(m.group(1), 16) for m in WORD.finditer(path.read_text()))
+            text = path.read_text()
+            addrs.update(int(m.group(1), 16) for m in WORD.finditer(text))
+            addrs.update(GP + int(m.group(1), 16) for m in GPREL.finditer(text))
     else:
         for line in arg.open():
             if m := PROVIDE.match(line.strip()):

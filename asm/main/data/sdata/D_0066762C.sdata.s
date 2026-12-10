@@ -8,5 +8,4 @@ nonmatching D_0066762C
 
 dlabel D_0066762C
     /* 5677AC 0066762C FFFF0000 */ .word D_FFFF
-    /* 5677B0 00667630 FFFF0000 */ .word D_FFFF
 enddlabel D_0066762C

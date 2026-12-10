@@ -11,5 +11,4 @@ dlabel D_0066B230
     /* 56B3B0 0066B230 */ .asciz "finale"
     /* 66696E616C650000 */
 .align 2
-    /* 56B3B8 0066B238 00000042 */ .word 0x42000000
 enddlabel D_0066B230
