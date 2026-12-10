@@ -5505,7 +5505,7 @@ void CAutomobile::Render()
 
 void CAutomobile::CustomCarPlate_BeforeRenderingStart(CVehicleModelInfo *pModelInfo)
 {
-    if (pModelInfo->GetCustomPlateMaterial())
+    if (pModelInfo->HasCustomPlateMaterial())
     {
         RpMaterial *pMaterial = pModelInfo->GetCustomPlateMaterial();
         pOldMatTexture = RpMaterialGetTexture(pMaterial);
@@ -5516,7 +5516,7 @@ void CAutomobile::CustomCarPlate_BeforeRenderingStart(CVehicleModelInfo *pModelI
 
 void CAutomobile::CustomCarPlate_AfterRenderingStop(CVehicleModelInfo *pModelInfo)
 {
-    if (pModelInfo->GetCustomPlateMaterial())
+    if (pModelInfo->HasCustomPlateMaterial())
     {
         RpMaterial *pMaterial = pModelInfo->GetCustomPlateMaterial();
         RpMaterialSetTexture(pMaterial, pOldMatTexture);

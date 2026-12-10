@@ -346,16 +346,13 @@ void CShadows::StoreShadowToBeRendered(UInt8 Type, RwTexture *pTexture, CVector 
 // camera's raster has 32 bits or more. Its name is invented
 #include "StencilShadows.h"
 
-// PC starts with AreStencilShadowsEnabled, has no realtime shadows for cars, fades the shadow its own way and has a model -2 that
-// Android doesn't. The model indices' names aren't in the headers. It only matches with StoreStaticShadow's body
+// PC starts with AreStencilShadowsEnabled, which the PS2 doesn't (1142a0); it has no realtime shadows for cars, fades the
+// shadow its own way and has a model -2 that Android doesn't. The model indices' names aren't in the headers. It only matches with StoreStaticShadow's body
 // earlier in the file
 // Also tried (nr2): both parentheses searches (call arguments and product terms too) and 1-3 levels of
 // parentheses at each site.
 void CShadows::StoreShadowForVehicle(CVehicle *pVehicle, VEH_SHD_TYPE VehicleShadowType)
 {
-    if (AreStencilShadowsEnabled())
-        return;
-
     RwTexture *pShadowTexture = gpShadowCarTex;
 
     if (CTimeCycle::GetShadowStrength())
@@ -412,47 +409,48 @@ void CShadows::StoreShadowForVehicle(CVehicle *pVehicle, VEH_SHD_TYPE VehicleSha
             float ShadowWidth = pColModel->GetBoundBoxMax().x - pColModel->GetBoundBoxMin().x;
             float DisplaceScale = 1.0f;
 
+            // the PS2 compares from the copbike up to the vortex (11453c), so the cases come in the reverse of that
             switch (ModelIndex)
             {
-            case MODEL_RCRAIDER:
-            case MODEL_RCGOBLIN:
-                ShadowLength *= 1.5f;
-                ShadowWidth *= 2.0f;
-                DisplaceScale = 0.2f;
-                break;
-            case MODEL_LEVIATHN:
-            case MODEL_HUNTER:
-            case MODEL_SEASPAR:
-            case MODEL_SPARROW:
-            case MODEL_MAVERICK:
-            case MODEL_POLMAV:
-                ShadowWidth *= 3.0f;
-                ShadowLength *= 1.4f;
-                DisplaceScale = 0.5f;
-                break;
-            case MODEL_PIZZABOY:
-            case MODEL_PCJ600:
-            case MODEL_FAGGIO:
-            case MODEL_BMX:
-            case MODEL_BIKE:
-            case MODEL_MTBIKE:
-            case MODEL_FCR900:
-            case MODEL_NRG500:
-                ShadowLength *= 1.2f;
-                DisplaceScale = 0.05f;
-                break;
-            case MODEL_FREEWAY:
-            case MODEL_SANCHEZ:
-            case MODEL_COPBIKE:
-                ShadowLength *= 1.5f;
-                DisplaceScale = 0.03f;
-                break;
+            case MODEL_VORTEX:
+                return;
             case (UInt32)-2:
                 ShadowLength *= 0.9f;
                 ShadowWidth *= 0.4f;
                 break;
-            case MODEL_VORTEX:
-                return;
+            case MODEL_RCGOBLIN:
+            case MODEL_RCRAIDER:
+                ShadowLength *= 1.5f;
+                ShadowWidth *= 2.0f;
+                DisplaceScale = 0.2f;
+                break;
+            case MODEL_MAVERICK:
+            case MODEL_SPARROW:
+            case MODEL_SEASPAR:
+            case MODEL_HUNTER:
+            case MODEL_POLMAV:
+            case MODEL_LEVIATHN:
+                ShadowWidth *= 3.0f;
+                ShadowLength *= 1.4f;
+                DisplaceScale *= 0.5f;  // a product on the PS2 (114684)
+                break;
+            case MODEL_PIZZABOY:
+            case MODEL_PCJ600:
+            case MODEL_FAGGIO:
+            case MODEL_FCR900:
+            case MODEL_NRG500:
+            case MODEL_BMX:
+            case MODEL_BIKE:
+            case MODEL_MTBIKE:
+                ShadowLength *= 1.2f;
+                DisplaceScale = 0.05f;
+                break;
+            case MODEL_SANCHEZ:
+            case MODEL_FREEWAY:
+            case MODEL_COPBIKE:
+                ShadowLength *= 1.5f;
+                DisplaceScale = 0.03f;
+                break;
             }
 
             float Displace = (ShadowLength * 0.5f - pColModel->GetBoundBoxMax().y) * DisplaceScale;
@@ -567,7 +565,7 @@ void CShadows::StoreShadowForVehicle(CVehicle *pVehicle, VEH_SHD_TYPE VehicleSha
                 {
                     StoreShadowToBeRendered(SHAD_TYPE_DARK, pShadowTexture, &ShadowPos,
                                             ParamL.x * (ShadowLength * 0.5f), ParamL.y * (ShadowLength * 0.5f),
-                                            -(ShadowWidth * 0.5f) * ParamW.x, -(ShadowWidth * 0.5f) * ParamW.y,
+                                            -ParamW.x * (ShadowWidth * 0.5f), -ParamW.y * (ShadowWidth * 0.5f),
                                             ShadowStrength, ShadowStrength, ShadowStrength, ShadowStrength, ShadowDepth,
                                             bIsPlayerVehicle, 1.0f, NULL, bIsPlayerVehicle);
                 }
@@ -585,7 +583,7 @@ void CShadows::StoreShadowForVehicle(CVehicle *pVehicle, VEH_SHD_TYPE VehicleSha
                 {
                     StoreStaticShadow((u_native)pVehicle + 1, SHAD_TYPE_DARK, pShadowTexture, &ShadowPos,
                                       ParamL.x * (ShadowLength * 0.5f), ParamL.y * (ShadowLength * 0.5f),
-                                      -(ShadowWidth * 0.5f) * ParamW.x, -(ShadowWidth * 0.5f) * ParamW.y,
+                                      -ParamW.x * (ShadowWidth * 0.5f), -ParamW.y * (ShadowWidth * 0.5f),
                                       ShadowStrength, ShadowStrength, ShadowStrength, ShadowStrength, 4.5f, 1.0f, 0.0f,
                                       false, 0.1f);
                 }
@@ -603,9 +601,12 @@ void CShadows::StoreCarLightShadow(CVehicle *pCar, s_native ID, RwTexture *pText
     CVector CamPos = TheCamera.GetPosition();
     float DistSqr = (pShadowPos->x - CamPos.x) * (pShadowPos->x - CamPos.x) +
                     (pShadowPos->y - CamPos.y) * (pShadowPos->y - CamPos.y);
-    bool bRenderAlways = TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TOPDOWN ||
-                       TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TOP_DOWN_PED ||
-                       CCutsceneMgr::IsCutsceneRunning();
+    bool bRenderAlways;
+    if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TOPDOWN ||
+        TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TOP_DOWN_PED || CCutsceneMgr::IsCutsceneRunning())
+        bRenderAlways = true;
+    else
+        bRenderAlways = false;
 
     if (DistSqr < CAR_LIGHT_SHADOW_DIST * CAR_LIGHT_SHADOW_DIST || bRenderAlways)
     {
@@ -616,13 +617,13 @@ void CShadows::StoreCarLightShadow(CVehicle *pCar, s_native ID, RwTexture *pText
             float Dist = CMaths::Sqrt(DistSqr);
             if (!(Dist < 27.0f * 0.75f) && !bRenderAlways)
             {
-                float Strength = 1.0f - (Dist - 18.0f) * (1.0f / 9.0f);
+                float Strength = 1.0f - (Dist - 18.0f) / 9.0f;  // a division on the PS2 (114eb0)
                 Red = Red * Strength;
                 Green = Green * Strength;
                 Blue = Blue * Strength;
             }
 
-            if (pCar->m_vecMoveSpeed.Magnitude() * CTimer::ms_fTimeStep > 0.4f || pCar == FindPlayerVehicle())
+            if (pCar->m_vecMoveSpeed.Magnitude() * CTimer::GetTimeStep() > 0.4f || pCar == FindPlayerVehicle())
             {
                 StoreShadowToBeRendered(SHAD_TYPE_ADDITIVE, pTexture, pShadowPos, ForwardX, ForwardY, SideX, SideY,
                                         128, Red, Green, Blue, 6.0f, false, 1.0f, NULL,
@@ -744,16 +745,13 @@ void CShadows::StoreShadowForTree(CEntity *pTree)
 {
 }
 
-// PC starts with AreStencilShadowsEnabled, which Android doesn't have, and the displacements' bracket closes after the half length
+// PC starts with AreStencilShadowsEnabled, which Android and the PS2 (115e50) don't have, and the displacements' bracket closes after the half length
 // (-(Length * 0.5f) * sun) where Android's goes round the whole product: with a bracket round the product cl has a
 // bracket pseudo-instruction between each fmul and its fchs, which holds the x87 chain back in the scheduler and lets
 // the intensity's division in ahead of it (45 bytes).
 void CShadows::StoreShadowForPole(CEntity *pPole, float OffsetX, float OffsetY, float ShiftUp, float Length,
                                   float Width, UInt32 Number)
 {
-    if (AreStencilShadowsEnabled())
-        return;
-
     if (CTimeCycle::GetPoleShadowStrength() == 0)
         return;
 

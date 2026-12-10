@@ -122,16 +122,13 @@ void CWaterCannon::Render()
     bool bOffsetCalculated;
     CVector Offset[NUM_WATERCANNON_QUADS];
 
+    // no z test or alpha test states on the PS2 (301f50)
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONGREATER);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
 
     TextCo = (CGeneral::GetRandomNumber() & 255) / 256.0f;
 
@@ -231,7 +228,8 @@ void CWaterCannon::Render()
                     bFinished = true;
                 }
 
-                if (RwIm3DTransform(WaterCannonVertices, NUM_WATERCANNON_QUADS * 4, NULL, rwIM3D_VERTEXRGBA))
+                LittleTest();  // the PS2's (302958)
+                if (RwIm3DTransform(WaterCannonVertices, NUM_WATERCANNON_QUADS * 4, NULL, rwIM3D_VERTEXUV))  // the PS2's flag (302964)
                 {
                     RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, WaterCannonIndexList, NUM_WATERCANNON_QUADS * 6);
                     RwIm3DEnd();

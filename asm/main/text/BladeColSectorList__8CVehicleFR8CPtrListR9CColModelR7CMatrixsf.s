@@ -180,7 +180,7 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 70BBC 00170A3C 80180300 */  sll        $v1, $v1, 2
     /* 70BC0 00170A40 21104300 */  addu       $v0, $v0, $v1
     /* 70BC4 00170A44 0000448C */  lw         $a0, 0x0($v0)
-    /* 70BC8 00170A48 BC320A0C */  jal        func_0028CAF0
+    /* 70BC8 00170A48 BC320A0C */  jal        AnimatePedColModelSkinned__13CPedModelInfoFP7RpClump
     /* 70BCC 00170A4C 1800258E */   lw        $a1, 0x18($s1)
     /* 70BD0 00170A50 04000010 */  b          .L00170A64
     /* 70BD4 00170A54 2D804000 */   daddu     $s0, $v0, $zero

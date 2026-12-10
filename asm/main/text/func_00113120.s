@@ -39,12 +39,12 @@ glabel func_00113120
     /* 13308 00113188 DC160D0C */  jal        RwTextureRead
     /* 1330C 0011318C 2D280000 */   daddu     $a1, $zero, $zero
     /* 13310 00113190 5F00043C */  lui        $a0, %hi(D_005F7808)
-    /* 13314 00113194 1C0182AF */  sw         $v0, %gp_rel(D_0066B30C)($gp)
+    /* 13314 00113194 1C0182AF */  sw         $v0, %gp_rel(gpShadowBikeTex)($gp)
     /* 13318 00113198 08788424 */  addiu      $a0, $a0, %lo(D_005F7808)
     /* 1331C 0011319C DC160D0C */  jal        RwTextureRead
     /* 13320 001131A0 2D280000 */   daddu     $a1, $zero, $zero
     /* 13324 001131A4 5F00043C */  lui        $a0, %hi(D_005F7818)
-    /* 13328 001131A8 200182AF */  sw         $v0, %gp_rel(D_0066B310)($gp)
+    /* 13328 001131A8 200182AF */  sw         $v0, %gp_rel(gpShadowBaronTex)($gp)
     /* 1332C 001131AC 18788424 */  addiu      $a0, $a0, %lo(D_005F7818)
     /* 13330 001131B0 DC160D0C */  jal        RwTextureRead
     /* 13334 001131B4 2D280000 */   daddu     $a1, $zero, $zero

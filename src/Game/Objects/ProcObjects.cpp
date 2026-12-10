@@ -4,6 +4,7 @@
 #include "ProcObjects.h"
 #include "Object.h"
 #include "CutsceneObject.h"
+#include "../Core/Debug.h"
 #include "../Core/FileLoader.h"
 #include "../Core/FileMgr.h"
 #include "../Core/Camera.h"
@@ -89,11 +90,14 @@ EntityItem_c *ProcSurfaceInfo_c::AddObject(CVector pos, CVector normal, uint8 li
     EntityItem_c *pEntityItem = g_procObjMan.GetEntityFromPool();
     if (pEntityItem)
     {
-        // Android logs "Cannot create procedural object aligned to surface - no matrices left" here; PC has no call
+        // the PS2 logs it as Android does (510644); PC has no call
         if (m_alignObj && normal.z < 0.95f)
         {
             if (g_procObjMan.m_numAllocatedMatrices >= MAX_PROC_ALIGNED_OBJECTS)
+            {
+                CDebug::DebugLog("Cannot create procedural object aligned to surface - no matrices left\n");
                 return NULL;
+            }
         }
 
         bool8 isDynamic = CModelInfo::GetModelInfo(m_modelIndex)->IsDynamic();
@@ -199,7 +203,7 @@ EntityItem_c *ProcSurfaceInfo_c::AddObject(CVector pos, CVector normal, uint8 li
         CWorld::Add(pEntityItem->pData);
         m_entityList.AddItem(pEntityItem);
 
-        if (isDynamic == false)
+        if (!isDynamic)  // not masked on the PS2 (510bbc)
         {
             if (scale != 1.0f || scaleZ != 1.0f)
             {

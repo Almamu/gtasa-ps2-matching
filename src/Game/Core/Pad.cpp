@@ -584,8 +584,9 @@ bool CPad::GetLookBehindForCar()
     if (DisablePlayerControls)
         return false;
 
-    bool bLeft = NewState.LeftShoulder2 || OldState.LeftShoulder2;
-    bool bRight = NewState.RightShoulder2 || OldState.RightShoulder2;
+    // the shoulder held, or just released (249578: the second test is LeftShoulder2JustUp's)
+    bool bLeft = NewState.LeftShoulder2 || LeftShoulder2JustUp();
+    bool bRight = NewState.RightShoulder2 || RightShoulder2JustUp();
     return bLeft && bRight;
 }
 

@@ -18,7 +18,7 @@ class CAnimBlendStaticAssociation;
 struct RpClump;
 
 // CAnimManager's tables. Real names unknown: Android has the literals
-#define NUM_ANIMATIONS 2500  // real name unknown: ms_aAnimations, every loaded animation hierarchy
+#define NUM_ANIMATIONS 1850  // real name unknown: ms_aAnimations, every loaded animation hierarchy (the PS2's: 66d140-677eb0, CGame::TidyUpMemory's loop)
 #define NUM_ANIM_BLOCKS 180  // real name unknown: ms_aAnimBlocks, one per animation file (ped.ifp and the .ifp blocks)
 #define NUM_ANIM_ASSOC_DEFINITIONS 145  // real name unknown: ms_aAnimAssocDefinitions, animgrp.dat's groups
 #define ANIM_NAME_LENGTH 24  // real name unknown: an .ifp file's block, animation and node names

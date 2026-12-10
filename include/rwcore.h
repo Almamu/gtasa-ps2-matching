@@ -488,14 +488,16 @@ typedef RxObjSpace3DVertex RwIm3DVertex;
     ((vert)->objNormal.x = (imx), (vert)->objNormal.y = (imy), (vert)->objNormal.z = (imz))
 #define RwIm3DVertexSetU(vert, imu) ((vert)->u = (imu))
 #define RwIm3DVertexSetV(vert, imv) ((vert)->v = (imv))
+// through a pointer to the colour on the PS2 (CBulletTraces::Render, 2f4780; CRegisteredMotionBlurStreak::Render,
+// 2f50ec: the colour's address kept, its bytes at 0-3)
 #define RwIm3DVertexSetRGBA(vert, r, g, b, a) \
     do \
     { \
-        RwIm3DVertex *_vert = (vert); \
-        _vert->color.red = (RwUInt8)(r); \
-        _vert->color.green = (RwUInt8)(g); \
-        _vert->color.blue = (RwUInt8)(b); \
-        _vert->color.alpha = (RwUInt8)(a); \
+        RwRGBA *_col = &(vert)->color; \
+        _col->red = (RwUInt8)(r); \
+        _col->green = (RwUInt8)(g); \
+        _col->blue = (RwUInt8)(b); \
+        _col->alpha = (RwUInt8)(a); \
     } while (0)
 #define RwIm3DVertexGetPos(vert) (&((vert)->objVertex))
 #define RwIm3DVertexGetNext(vert) ((vert) + 1)

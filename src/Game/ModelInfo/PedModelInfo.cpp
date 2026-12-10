@@ -121,8 +121,9 @@ void CPedModelInfo::CreateHitColModelSkinned(RpClump *pClump)
     CVector posn;
     int32 nBone = -1;  // unused
 
-    RwMatrix *pInvertMatrix = CGame::m_pWorkingMatrix1;
-    RwMatrix *pResultantMatrix = CGame::m_pWorkingMatrix2;
+    // the PS2 makes its own two matrices and destroys them after (28c8c0, 28ca70)
+    RwMatrix *pInvertMatrix = RwMatrixCreate();
+    RwMatrix *pResultantMatrix = RwMatrixCreate();
 
     pColModel->AllocateData(NUM_PED_COL_SPHERES, 0, 0, 0, 0, false);
 
@@ -151,6 +152,9 @@ void CPedModelInfo::CreateHitColModelSkinned(RpClump *pClump)
         pColSpheres[i].m_data.m_nPieceType = m_pColNodeInfos[i].nPieceType;
     }
 
+    RwMatrixDestroy(pInvertMatrix);
+    RwMatrixDestroy(pResultantMatrix);
+
     pColModel->GetBoundSphere().Set(PED_HIT_COL_BOUND_RADIUS, CVector(0.0f, 0.0f, 0.0f));
     pColModel->GetBoundBox().Set(CVector(-PED_HIT_COL_HALF_WIDTH, -PED_HIT_COL_HALF_WIDTH, -PED_HIT_COL_HALF_HEIGHT),
                                  CVector(PED_HIT_COL_HALF_WIDTH, PED_HIT_COL_HALF_WIDTH, PED_HIT_COL_HALF_HEIGHT));
@@ -173,8 +177,9 @@ CColModel *CPedModelInfo::AnimatePedColModelSkinned(RpClump *pClump)
     CVector posn;
     int32 nBone = -1;
 
-    RwMatrix *pInvertMatrix = CGame::m_pWorkingMatrix1;
-    RwMatrix *pResultantMatrix = CGame::m_pWorkingMatrix2;
+    // the PS2 makes its own two matrices and destroys them after (28c8c0, 28ca70)
+    RwMatrix *pInvertMatrix = RwMatrixCreate();
+    RwMatrix *pResultantMatrix = RwMatrixCreate();
 
     RwMatrixInvert(pInvertMatrix, RwFrameGetMatrix(RpClumpGetFrame(pClump)));
 
@@ -207,6 +212,9 @@ CColModel *CPedModelInfo::AnimatePedColModelSkinned(RpClump *pClump)
     m_pHitColModel->GetBoundBox().Set(
         posn - CVector(PED_ANIM_HIT_COL_HALF_SIZE, PED_ANIM_HIT_COL_HALF_SIZE, PED_ANIM_HIT_COL_HALF_SIZE),
         posn + CVector(PED_ANIM_HIT_COL_HALF_SIZE, PED_ANIM_HIT_COL_HALF_SIZE, PED_ANIM_HIT_COL_HALF_SIZE));
+
+    RwMatrixDestroy(pInvertMatrix);
+    RwMatrixDestroy(pResultantMatrix);
 
     return m_pHitColModel;
 }

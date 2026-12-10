@@ -38,7 +38,7 @@ glabel func_002449A0
   .L00244A00:
     /* 144B80 00244A00 F1FF8010 */  beqz       $a0, .L002449C8
     /* 144B84 00244A04 2D280000 */   daddu     $a1, $zero, $zero
-    /* 144B88 00244A08 F40F090C */  jal        func_00243FD0
+    /* 144B88 00244A08 F40F090C */  jal        TidyUpModelInfo__FP14CBaseModelInfob
     /* 144B8C 00244A0C 00000000 */   nop
     /* 144B90 00244A10 01003126 */  addiu      $s1, $s1, 0x1
     /* 144B94 00244A14 0A00222A */  slti       $v0, $s1, 0xA
@@ -347,9 +347,9 @@ glabel func_002449A0
     /* 144FB4 00244E34 00000000 */   nop
   .L00244E38:
     /* 144FB8 00244E38 09000012 */  beqz       $s0, .L00244E60
-    /* 144FBC 00244E3C 2400053C */   lui       $a1, %hi(func_00244130)
+    /* 144FBC 00244E3C 2400053C */   lui       $a1, %hi(MoveTextureMemoryCB__FP9RwTexturePv)
     /* 144FC0 00244E40 2D200002 */  daddu      $a0, $s0, $zero
-    /* 144FC4 00244E44 3041A524 */  addiu      $a1, $a1, %lo(func_00244130)
+    /* 144FC4 00244E44 3041A524 */  addiu      $a1, $a1, %lo(MoveTextureMemoryCB__FP9RwTexturePv)
     /* 144FC8 00244E48 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 144FCC 00244E4C 2D300000 */   daddu     $a2, $zero, $zero
     /* 144FD0 00244E50 01003126 */  addiu      $s1, $s1, 0x1

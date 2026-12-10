@@ -175,31 +175,6 @@ bool CPlayerInfo::IsPlayerInRemoteMode()
     return false;
 }
 
-// PC has no GetNearestCarDoor check here: FindClosestCarSectorList has made it
-void CPlayerInfo::EvaluateCarPosition(CEntity *pEntity, CPed *pPed, float Distance, float *pCloseness,
-                                      CVehicle **ppClosestVehicle)
-{
-    float PedOrientation, CarOrientation, AngleDiff, Closeness;
-
-    PedOrientation = CGeneral::GetATanOfXY(pPed->GetMatrix().GetForward().x, pPed->GetMatrix().GetForward().y);
-    CarOrientation = CGeneral::GetATanOfXY(pEntity->GetPosition().x - pPed->GetPosition().x,
-                                           pEntity->GetPosition().y - pPed->GetPosition().y);
-    AngleDiff = PedOrientation - CarOrientation;
-    while (AngleDiff > PI)
-        AngleDiff -= TWOPI;
-    while (AngleDiff < -PI)
-        AngleDiff += TWOPI;
-    AngleDiff = ABS(AngleDiff);
-
-    Closeness = (10.0f - Distance) * (1.0f - AngleDiff / TWOPI);
-
-    if (Closeness >= *pCloseness)
-    {
-        *pCloseness = Closeness;
-        *ppClosestVehicle = (CVehicle *)pEntity;
-    }
-}
-
 void CPlayerInfo::FindClosestCarSectorList(CPtrList &list, CPed *pPed, float MinX, float MinY, float MaxX, float MaxY,
                                            float *pCloseness, CVehicle **ppClosestVehicle)
 {
@@ -277,6 +252,31 @@ void CPlayerInfo::FindClosestCarSectorList(CPtrList &list, CPed *pPed, float Min
                 }
             }
         }
+    }
+}
+
+// PC has no GetNearestCarDoor check here: FindClosestCarSectorList has made it. After it, which calls it (2635e0)
+void CPlayerInfo::EvaluateCarPosition(CEntity *pEntity, CPed *pPed, float Distance, float *pCloseness,
+                                      CVehicle **ppClosestVehicle)
+{
+    float PedOrientation, CarOrientation, AngleDiff, Closeness;
+
+    PedOrientation = CGeneral::GetATanOfXY(pPed->GetMatrix().GetForward().x, pPed->GetMatrix().GetForward().y);
+    CarOrientation = CGeneral::GetATanOfXY(pEntity->GetPosition().x - pPed->GetPosition().x,
+                                           pEntity->GetPosition().y - pPed->GetPosition().y);
+    AngleDiff = PedOrientation - CarOrientation;
+    while (AngleDiff > PI)
+        AngleDiff -= TWOPI;
+    while (AngleDiff < -PI)
+        AngleDiff += TWOPI;
+    AngleDiff = ABS(AngleDiff);
+
+    Closeness = (10.0f - Distance) * (1.0f - AngleDiff / TWOPI);
+
+    if (Closeness >= *pCloseness)
+    {
+        *pCloseness = Closeness;
+        *ppClosestVehicle = (CVehicle *)pEntity;
     }
 }
 

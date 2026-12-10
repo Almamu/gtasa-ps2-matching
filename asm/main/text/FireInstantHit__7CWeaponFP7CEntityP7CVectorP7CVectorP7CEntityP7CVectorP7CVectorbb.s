@@ -1801,7 +1801,7 @@ glabel FireInstantHit__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7C
     /* 362B0 00136130 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 362B4 00136134 80180300 */  sll        $v1, $v1, 2
     /* 362B8 00136138 21104300 */  addu       $v0, $v0, $v1
-    /* 362BC 0013613C BC320A0C */  jal        func_0028CAF0
+    /* 362BC 0013613C BC320A0C */  jal        AnimatePedColModelSkinned__13CPedModelInfoFP7RpClump
     /* 362C0 00136140 0000448C */   lw        $a0, 0x0($v0)
     /* 362C4 00136144 04000010 */  b          .L00136158
     /* 362C8 00136148 2D904000 */   daddu     $s2, $v0, $zero

@@ -1,3 +1,4 @@
+#pragma inline_depth(2)  // TidyUpMemory inlines TidyUpModelInfo2 and the MoveGeometryMemory in it (244530)
 #include <string.h>
 #include <vector>
 #include "Game.h"
@@ -16,6 +17,7 @@
 #include "../Audio/AudioEngine.h"
 #include "../Animation/CutsceneMgr.h"
 #include "../Collision/ColModel.h"
+#include "../Collision/ColStore.h"
 #include "../FrontEnd/Frontend.h"
 #include "../ModelInfo/AtomicModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
@@ -33,6 +35,8 @@
 #include "../FrontEnd/loadingscreen.h"
 #include "../Pipes/PC_PlantsMgr.h"
 #include "Pools.h"
+#include "Dummy.h"
+#include "../Buildings/Building.h"
 #include "Renderer.h"
 #include "../Control/shopping.h"
 #include "../Renderer/specialfx.h"
@@ -732,7 +736,8 @@ bool MoveColModelMemory(CColModel &colModel, bool bQuit)
     return false;
 }
 
-RpGeometry *MoveGeometryMemory(RpGeometry *pGeom)
+// inlined into CGame::TidyUpMemory on the PS2 (2446f0), as TidyUpModelInfo2 is
+inline RpGeometry *MoveGeometryMemory(RpGeometry *pGeom)
 {
     RpGeometry *pNewGeom = (RpGeometry *)CMemoryMgr::MoveMemory(pGeom);
     s_native offset;
@@ -755,7 +760,7 @@ RpGeometry *MoveGeometryMemory(RpGeometry *pGeom)
     return NULL;
 }
 
-bool TidyUpModelInfo2(CEntity *pEntity, bool bQuit)
+inline bool TidyUpModelInfo2(CEntity *pEntity, bool bQuit)
 {
     CAtomicModelInfo *pModelInfo = CModelInfo::GetModelInfo(pEntity->GetModelIndex())->AsAtomicModelInfoPtr();
     if (pModelInfo == NULL)
@@ -779,23 +784,110 @@ bool TidyUpModelInfo2(CEntity *pEntity, bool bQuit)
     return false;
 }
 
+// The PS2's (244410) moves memory about as Vice City's does: it drops the collision and the big buildings while the
+// largest free block stays under 250000 bytes, and loads them back after; its guard is a static
 void CGame::DrasticTidyUpMemory(bool bWait)
 {
-    if (0)
-        TidyUpMemory(false, false);  // FAKEMATCH (#4398)
-    D3DPoolsReleaseTextures(GAME_TIDY_UP_NUM_TEXTURES);
-    D3DPoolsReleaseIndexBuffers(GAME_TIDY_UP_NUM_INDEX_BUFFERS);
+    static bool bInsideFunction;
+    bool bRemovedCollision = false;
+    bool bRemovedBigBuildings = false;
+
+    if (bInsideFunction)
+        return;
+    bInsideFunction = true;
+
+    TidyUpMemory(true, bWait);
+
+    if (CMemoryMgr::GetLargestFreeBlock() < 250000)
+    {
+        CColStore::RemoveAllCollision();
+        bRemovedCollision = true;
+        TidyUpMemory(true, bWait);
+    }
+
+    if (CMemoryMgr::GetLargestFreeBlock() < 250000)
+    {
+        CStreaming::RemoveBigBuildings();
+        bRemovedBigBuildings = true;
+        TidyUpMemory(true, bWait);
+    }
+
+    if (bRemovedCollision)
+        CColStore::LoadCollision(FindPlayerCoors(), true);
+    if (bRemovedBigBuildings)
+        CStreaming::RequestBigBuildings(TheCamera.GetPosition());
+    CStreaming::LoadAllRequestedModels(false);
+
+    bInsideFunction = false;
 }
 
+// the PS2's helpers TidyUpMemory calls (244130, 243fd0); their code isn't written yet, and the names are invented
+RwTexture *MoveTextureMemoryCB(RwTexture *pTexture, void *pData);
+bool TidyUpModelInfo(CBaseModelInfo *pModelInfo, bool bQuit);
+
+// The PS2's (244530) moves the textures (but the fonts'), the animations, the models and the buildings' and dummies'
+// geometry, as Vice City's does
 void CGame::TidyUpMemory(bool bMoveTextures, bool bWait)
 {
-    if (0)
-        CanSeeOutSideFromCurrArea();  // FAKEMATCH (#4398)
-    if (FindPlayerPed(0) && bWait)
+    int32 i;
+
+    CMemoryMgr::SetRestrictMemoryMove(false);
+
+    if (bMoveTextures)
     {
-        D3DPoolsReleaseTextures(GAME_TIDY_UP_NUM_TEXTURES);
-        D3DPoolsReleaseIndexBuffers(GAME_TIDY_UP_NUM_INDEX_BUFFERS);
+        if (bWait)
+        {
+            for (i = 0; i < 2; i++)
+            {
+                (RwCameraBeginUpdate)(Scene.camera);
+                (RwCameraEndUpdate)(Scene.camera);
+                RwCameraShowRaster(Scene.camera, NULL, 0);
+            }
+        }
+
+        int32 fontsSlot = CTxdStore::FindTxdSlot("fonts");
+        for (i = 0; i < TXDSTORE_SIZE; i++)
+        {
+            if (CTxdStore::IsValidSlot(i) && i != fontsSlot)
+            {
+                RwTexDictionary *pTxd = CTxdStore::GetTxd(i);
+                if (pTxd)
+                    RwTexDictionaryForAllTextures(pTxd, MoveTextureMemoryCB, NULL);
+            }
+        }
     }
+
+    for (i = 0; i < NUM_ANIMATIONS; i++)
+    {
+        CAnimBlendHierarchy *pHier = CAnimManager::GetAnimation(i);
+        if (pHier)
+            pHier->MoveMemory();
+    }
+
+    for (i = 0; i < NUM_MODEL_INFOS; i++)
+    {
+        CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(i);
+        if (pModelInfo)
+            TidyUpModelInfo(pModelInfo, false);
+    }
+
+    CBuildingPool &buildingPool = CPools::GetBuildingPool();
+    for (i = buildingPool.GetSize(); i--;)
+    {
+        CBuilding *pBuilding = buildingPool.GetSlot(i);
+        if (pBuilding && pBuilding->GetRwObject())
+            TidyUpModelInfo2(pBuilding, false);
+    }
+
+    CDummyPool &dummyPool = CPools::GetDummyPool();
+    for (i = dummyPool.GetSize(); i--;)
+    {
+        CDummy *pDummy = dummyPool.GetSlot(i);
+        if (pDummy && pDummy->GetRwObject())
+            TidyUpModelInfo2(pDummy, false);
+    }
+
+    CMemoryMgr::SetRestrictMemoryMove(true);
 }
 
 // PC-only stub with no name or use in any source (was FAKEMATCH #2911; closed as unimprovable, maintainer 2026-11-19)

@@ -224,7 +224,13 @@ public:
             return true;
         return false;
     }
-    bool IsInArea(int32 area) { return (GetAreaCode() == area || GetAreaCode() == AREA_CODE_ALL) ? true : false; }
+    // an if too (CStreaming::RemoveBuildingsNotInArea, 0x2C4E80)
+    bool IsInArea(int32 area)
+    {
+        if (m_areaCode == area || m_areaCode == AREA_CODE_ALL)
+            return true;
+        return false;
+    }
     bool IsVisible();
     // libGTASA's DWARF declares this (Entity.h:276); no libGTASA unit defines it
     bool IsVisibleComplex();

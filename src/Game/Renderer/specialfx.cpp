@@ -875,8 +875,7 @@ void CBulletTraces::Render()
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
+    // no vertex alpha or raster states on the PS2 (2f44f8)
 
     for (int32 i = 0; i < MAX_NUM_BULLET_TRACES; i++)
     {
@@ -1078,7 +1077,7 @@ void CRegisteredMotionBlurStreak::Render()
         {
             // the three stored points fade from a third of A to nothing (85 is a third of 255)
             Intensity = ((3 - i) * 85 / 3) * A / 255.0f;
-            IntensityNext = ((2 - i) * 85 / 3) * A / 255.0f;
+            IntensityNext = ((3 - (i + 1)) * 85 / 3) * A / 255.0f;  // the next point's, as i + 1 on the PS2 (2f5120)
             RwIm3DVertexSetRGBA(&StreakVertices[0], R, G, B, Intensity);
             RwIm3DVertexSetRGBA(&StreakVertices[1], R, G, B, Intensity);
             RwIm3DVertexSetRGBA(&StreakVertices[2], R, G, B, IntensityNext);

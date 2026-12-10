@@ -286,7 +286,7 @@ glabel func_002C1F10
     /* 1C2494 002C2314 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1C2498 002C2318 0D004014 */  bnez       $v0, .L002C2350
     /* 1C249C 002C231C 18C58426 */   addiu     $a0, $s4, -0x3AE8
-    /* 1C24A0 002C2320 241C0B0C */  jal        func_002C7090
+    /* 1C24A0 002C2320 241C0B0C */  jal        IsTxdUsedByRequestedModels__10CStreamingFi
     /* 1C24A4 002C2324 00000000 */   nop
     /* 1C24A8 002C2328 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1C24AC 002C232C 08004014 */  bnez       $v0, .L002C2350
@@ -470,7 +470,7 @@ glabel func_002C1F10
     /* 1C2754 002C25D4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1C2758 002C25D8 0D004014 */  bnez       $v0, .L002C2610
     /* 1C275C 002C25DC BFB48426 */   addiu     $a0, $s4, -0x4B41
-    /* 1C2760 002C25E0 CC1C0B0C */  jal        func_002C7330
+    /* 1C2760 002C25E0 CC1C0B0C */  jal        AreAnimsUsedByRequestedModels__10CStreamingFi
     /* 1C2764 002C25E4 00000000 */   nop
     /* 1C2768 002C25E8 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1C276C 002C25EC 08004014 */  bnez       $v0, .L002C2610

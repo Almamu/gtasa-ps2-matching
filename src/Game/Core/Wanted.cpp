@@ -1,3 +1,4 @@
+#pragma inline_depth(6)  // the static CanCopJoinPursuit inlines itself 5 levels deep (27d1a0), and SetPursuitCop it 6 (27d8d0)
 #pragma auto_inline on
 #include "Wanted.h"
 // placed by the original's layout, not Android's list: ahead of the unit's functions, CPlaceable::GetPosition's body
@@ -452,28 +453,6 @@ void CWanted::UpdateCrimesQ()
     }
 }
 
-// called, not inlined, by the const CanCopJoinPursuit (27d1a0)
-#pragma auto_inline off
-bool CWanted::CanCopJoinPursuit(CCopPed *pCopPed, const uint8 nMaxCopsInPursuit, CCopPed **ppCopsInPursuit,
-                                uint8 &nCopsInPursuit)
-{
-    if (nMaxCopsInPursuit == 0)
-        return false;
-
-    if (nCopsInPursuit < nMaxCopsInPursuit)
-        return true;
-    else
-    {
-        // libGTASA's DWARF has pCopToBeDisplaced in a block (1011); Android's `if (>=) {...} return true;` fits the
-        // rows as well, but only this order keeps cl's block order
-        CCopPed *pCopToBeDisplaced = ComputePursuitCopToDisplace(pCopPed, ppCopsInPursuit);
-        if (pCopToBeDisplaced == NULL)
-            return false;
-        RemovePursuitCop(pCopToBeDisplaced, ppCopsInPursuit, nCopsInPursuit);
-        return CanCopJoinPursuit(pCopPed, nMaxCopsInPursuit, ppCopsInPursuit, nCopsInPursuit);
-    }
-}
-#pragma auto_inline on
 
 bool CWanted::IsClosestCop(CPed *pPed, const int iClosest) const
 {
@@ -686,20 +665,29 @@ bool CWanted::CanCopJoinPursuit(CCopPed *pCopPed) const
     return CanCopJoinPursuit(pCopPed, nMaxCopsInPursuit, pCopsInPursuit, nCopsInPursuit);
 }
 
-void CWanted::RemovePursuitCop(CCopPed *pCopPed, CCopPed **ppCopsInPursuit, uint8 &nCopsInPursuit)
+// after the const CanCopJoinPursuit, which calls it (27d1a0); SetPursuitCop inlines it, five levels deep
+bool CWanted::CanCopJoinPursuit(CCopPed *pCopPed, const uint8 nMaxCopsInPursuit, CCopPed **ppCopsInPursuit,
+                                uint8 &nCopsInPursuit)
 {
-    int i;
-    for (i = 0; i < MAX_COPS_IN_PURSUIT; i++)
+    if (nMaxCopsInPursuit == 0)
+        return false;
+
+    if (nCopsInPursuit < nMaxCopsInPursuit)
+        return true;
+    else
     {
-        CCopPed *p = ppCopsInPursuit[i];
-        if (p == pCopPed)
+        // libGTASA's DWARF has pCopToBeDisplaced in a block (1011); Android's `if (>=) {...} return true;` fits the
+        // rows as well, but only this order keeps cl's block order
+        CCopPed *pCopToBeDisplaced = ComputePursuitCopToDisplace(pCopPed, ppCopsInPursuit);
+        if (pCopToBeDisplaced)
         {
-            ppCopsInPursuit[i] = NULL;
-            nCopsInPursuit--;
-            break;
+            RemovePursuitCop(pCopToBeDisplaced, ppCopsInPursuit, nCopsInPursuit);
+            return CanCopJoinPursuit(pCopPed, nMaxCopsInPursuit, ppCopsInPursuit, nCopsInPursuit);
         }
+        return false;
     }
 }
+
 
 bool CWanted::IsInPursuit(CCopPed *pCopPed)
 {
@@ -868,6 +856,22 @@ bool CWanted::SetPursuitCop(CCopPed *pCopPed)
         }
 
         return true;
+    }
+}
+
+// after SetPursuitCop, which calls it, and before RemoveExcessPursuitCops, which inlines it (27dc20)
+void CWanted::RemovePursuitCop(CCopPed *pCopPed, CCopPed **ppCopsInPursuit, uint8 &nCopsInPursuit)
+{
+    int i;
+    for (i = 0; i < MAX_COPS_IN_PURSUIT; i++)
+    {
+        CCopPed *p = ppCopsInPursuit[i];
+        if (p == pCopPed)
+        {
+            ppCopsInPursuit[i] = NULL;
+            nCopsInPursuit--;
+            break;
+        }
     }
 }
 

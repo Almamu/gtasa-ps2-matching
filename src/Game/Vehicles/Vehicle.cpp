@@ -678,17 +678,12 @@ void CVehicle::PreRender()
 }
 
 
-void CVehicle::SetupRender()
+// The PS2's SetupRender and ResetAfterRender are only the cull mode and the custom plate (Renderer.cpp has them,
+// CRenderer::RenderOneNonRoad inlines them: 0x270170, 0x270290); the rest of PC's SetupRender is in Render (167f50),
+// with no editable materials and the dirt level stored for the car pipeline in place of RemapDirt
+void CVehicle::Render()
 {
     CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);
-
-    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-
-    if (GetBaseVehicleType() == VEHICLE_TYPE_CAR)
-    {
-        CAutomobile *pAutomobile = (CAutomobile *)this;
-        pAutomobile->CustomCarPlate_BeforeRenderingStart(pModelInfo);
-    }
 
     // PC keeps txd indices where Android has names, and streams the new remap in first
     if (m_newRemapTxdIndex >= 0)
@@ -718,29 +713,7 @@ void CVehicle::SetupRender()
     pModelInfo->SetVehicleColour(m_colour1, m_colour2, m_colour3, m_colour4);
     CVehicleModelInfo::SetupLightFlags(this);
     CVehicleModelInfo::SetRemapTexture(m_pRemapTexture);
-    CVehicleModelInfo::SetEditableMaterials((RpClump *)GetRwObject());
-}
-
-void CVehicle::ResetAfterRender()
-{
-    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
-
-    CVehicleModelInfo::ResetEditableMaterials((RpClump *)GetRwObject());
-
-    if (GetBaseVehicleType() == VEHICLE_TYPE_CAR)
-    {
-        CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);
-        CAutomobile *pAutomobile = (CAutomobile *)this;
-        pAutomobile->CustomCarPlate_AfterRenderingStop(pModelInfo);
-    }
-}
-
-// Render masks GetBodyDirtLevelUInt8's value again, as Android's text does (Vehicle.h says why)
-void CVehicle::Render()
-{
-    CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);
-
-    CCarFXRenderer::RemapDirt(pModelInfo, GetBodyDirtLevelUInt8() & 0xf);
+    CCarFXRenderer::ms_nDirtLevel = GetBodyDirtLevelUInt8();
     CEntity::Render();
 }
 
@@ -5826,12 +5799,10 @@ uint32 CVehicle::GetPlaneGunsRateOfFire()
     int iMillisecs;
     // the ms between two shots, per model: tuning, as Android writes it
     // the PS2 compares cargobob, rc baron, tornado, hydra, rustler, police maverick, maverick, sea sparrow and
-    // hunter (179660): the cases in the reverse of that
+    // hunter (179660): the cases in the reverse of that; the two mavericks share a block (1796e4) and the default
+    // comes last (no dead copies of the blocks' first instructions)
     switch (GetModelIndex())
     {
-    default:
-        iMillisecs = 60;
-        break;
     case MODEL_HUNTER:
         iMillisecs = 60;
         break;
@@ -5839,8 +5810,6 @@ uint32 CVehicle::GetPlaneGunsRateOfFire()
         iMillisecs = 40;
         break;
     case MODEL_MAVERICK:
-        iMillisecs = 60;
-        break;
     case MODEL_POLMAV:
         iMillisecs = 60;
         break;
@@ -5858,6 +5827,9 @@ uint32 CVehicle::GetPlaneGunsRateOfFire()
         break;
     case MODEL_CARGOBOB:
         iMillisecs = 100;
+        break;
+    default:
+        iMillisecs = 60;
         break;
     }
     iMillisecs = (int32)(iMillisecs / fMultiplier);

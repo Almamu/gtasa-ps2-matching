@@ -157,7 +157,7 @@ glabel func_0019B990
     /* 9BD2C 0019BBAC 2D200002 */   daddu     $a0, $s0, $zero
     /* 9BD30 0019BBB0 785A140C */  jal        InfraredVisionStoreAndSetLightsForHeatObjects__12CPostEffectsFP4CPed
     /* 9BD34 0019BBB4 00000000 */   nop
-    /* 9BD38 0019BBB8 D858140C */  jal        func_00516360
+    /* 9BD38 0019BBB8 D858140C */  jal        NightVisionSetLights__12CPostEffectsFv
     /* 9BD3C 0019BBBC 00000000 */   nop
     /* 9BD40 0019BBC0 D8C4080C */  jal        Render__7CEntityFv
     /* 9BD44 0019BBC4 2D200002 */   daddu     $a0, $s0, $zero

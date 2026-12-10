@@ -20,7 +20,7 @@ glabel func_002665C0
     /* 16675C 002665DC 07000010 */  b          .L002665FC
     /* 166760 002665E0 2D800000 */   daddu     $s0, $zero, $zero
   .L002665E4:
-    /* 166764 002665E4 6899090C */  jal        func_002665A0
+    /* 166764 002665E4 6899090C */  jal        GetIsFree__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
     /* 166768 002665E8 2D280002 */   daddu     $a1, $s0, $zero
     /* 16676C 002665EC 02004014 */  bnez       $v0, .L002665F8
     /* 166770 002665F0 00000000 */   nop

@@ -820,48 +820,57 @@ void CStreaming::RequestModel(int32 index, int32 flags)
 
     ms_aInfoForModel[index].SetFlag(flags);
 
+    // the PS2 returns from each case (2c16a0, 2c1720, 2c1740): a b to the epilogue apiece
     if (ms_aInfoForModel[index].GetStatus() == STRINFO_LOADED)
     {
         if (ms_aInfoForModel[index].InList())
         {
             ms_aInfoForModel[index].RemoveFromList();
-            if (index >= RESOURCE_ID_TXD || (CModelInfo::GetModelInfo(index)->GetModelType() != MI_TYPE_PED &&
-                                             CModelInfo::GetModelInfo(index)->GetModelType() != MI_TYPE_VEHICLE))
-            {
-                if (!ms_aInfoForModel[index].IsFlagSet(STRFLAG_DONTDELETE | STRFLAG_MISSION_REQUIRED))
-                    ms_aInfoForModel[index].AddToList(ms_pStartLoadedList);
-            }
+            if (index < RESOURCE_ID_TXD && (CModelInfo::GetModelInfo(index)->GetModelType() == MI_TYPE_PED ||
+                                            CModelInfo::GetModelInfo(index)->GetModelType() == MI_TYPE_VEHICLE))
+                return;
+            if (!ms_aInfoForModel[index].IsFlagSet(STRFLAG_DONTDELETE | STRFLAG_MISSION_REQUIRED))
+                ms_aInfoForModel[index].AddToList(ms_pStartLoadedList);
         }
+        return;
     }
-    else if (ms_aInfoForModel[index].GetStatus() != STRINFO_LOADING &&
-             ms_aInfoForModel[index].GetStatus() != STRINFO_LOADREQUESTED &&
-             ms_aInfoForModel[index].GetStatus() != STRINFO_LOADING_LARGEFILE)
+
+    if (ms_aInfoForModel[index].GetStatus() == STRINFO_LOADREQUESTED ||
+        ms_aInfoForModel[index].GetStatus() == STRINFO_LOADING ||
+        ms_aInfoForModel[index].GetStatus() == STRINFO_LOADING_LARGEFILE)
+        return;
+
+    if (ms_aInfoForModel[index].GetStatus() == STRINFO_NOTLOADED)
     {
-        if (ms_aInfoForModel[index].GetStatus() == STRINFO_NOTLOADED)
+        if (index < RESOURCE_ID_TXD)
         {
-            if (index < RESOURCE_ID_TXD)
-            {
-                CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(index);
-                RequestTxd(pModelInfo->GetTexDictionary(), flags);
-                int32 animFileIndex = pModelInfo->GetAnimFileIndex();
-                if (animFileIndex != -1)
-                    RequestAnimations(animFileIndex, STRFLAG_FORCE_LOAD);
-            }
-            else if (index < RESOURCE_ID_COL)
-            {
-                int32 parent = CTxdStore::GetParentTxdSlot(index - RESOURCE_ID_TXD);
-                if (parent != -1)
-                    RequestTxd(parent, flags);
-            }
-            ms_aInfoForModel[index].AddToList(ms_pStartRequestedList);
-            ms_numModelsRequested++;
-            if (flags & STRFLAG_PRIORITY_LOAD)
-                ms_numPriorityRequests++;
+            CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(index);
+            RequestTxd(pModelInfo->GetTexDictionary(), flags);
+            int32 animFileIndex = pModelInfo->GetAnimFileIndex();
+            if (animFileIndex != -1)
+                RequestAnimations(animFileIndex, STRFLAG_FORCE_LOAD);
         }
-        ms_aInfoForModel[index].ClearFlags();
-        ms_aInfoForModel[index].SetFlag(flags);
-        ms_aInfoForModel[index].SetStatus(STRINFO_LOADREQUESTED);
+        else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
+        {
+            int32 parent = CTxdStore::GetParentTxdSlot(index - RESOURCE_ID_TXD);
+            if (parent != -1)
+                RequestTxd(parent, flags);
+        }
+        ms_aInfoForModel[index].AddToList(ms_pStartRequestedList);
+        ms_numModelsRequested++;
+        if (flags & STRFLAG_PRIORITY_LOAD)
+            ms_numPriorityRequests++;
     }
+    ms_aInfoForModel[index].ClearFlags();
+    ms_aInfoForModel[index].SetFlag(flags);
+    ms_aInfoForModel[index].SetStatus(STRINFO_LOADREQUESTED);
+}
+
+// PS2: the memory the streamed ids use, as the memory manager counts it (RemoveModel, 2c1b28); the name is invented
+static inline int32 StreamingMemoryUsed()
+{
+    return CMemoryMgr::GetMemoryUsed(7) + CMemoryMgr::GetMemoryUsed(8) + CMemoryMgr::GetMemoryUsed(11) +
+           CMemoryMgr::GetMemoryUsed(12) + CMemoryMgr::GetMemoryUsed(13);
 }
 
 void CStreaming::RemoveModel(int32 index)
@@ -889,23 +898,24 @@ void CStreaming::RemoveModel(int32 index)
             if (pModelInfo->GetModelType() == MI_TYPE_VEHICLE)
                 RemoveCarModel(index);
         }
-        else if (index < RESOURCE_ID_COL)
+        // the PS2 tests each range at both ends (2c1a30) and counts the memory the streamed ids use afresh (2c1b28)
+        else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
             CTxdStore::RemoveTxd(index - RESOURCE_ID_TXD);
-        else if (index < RESOURCE_ID_IPL)
+        else if (index >= RESOURCE_ID_COL && index < RESOURCE_ID_IPL)
             CColStore::RemoveCol(index - RESOURCE_ID_COL);
-        else if (index < RESOURCE_ID_DAT)
+        else if (index >= RESOURCE_ID_IPL && index < RESOURCE_ID_DAT)
             CIplStore::RemoveIpl(index - RESOURCE_ID_IPL);
-        else if (index < RESOURCE_ID_IFP)
+        else if (index >= RESOURCE_ID_DAT && index < RESOURCE_ID_IFP)
             ThePaths.UnLoadPathFindData(index - RESOURCE_ID_DAT);
-        else if (index < RESOURCE_ID_RRR)
+        else if (index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR)
             CAnimManager::RemoveAnimBlock(index - RESOURCE_ID_IFP);
-        else if (index < RESOURCE_ID_SCM)
+        else if (index >= RESOURCE_ID_RRR && index < RESOURCE_ID_SCM)
         {
         }
-        else
+        else if (index >= RESOURCE_ID_SCM)
             CTheScripts::StreamedScripts.RemoveStreamedScriptFromMemory(index - RESOURCE_ID_SCM);
 
-        ms_memoryUsed -= ms_aInfoForModel[index].GetCdSize() * CDSTREAM_SECTOR_SIZE;
+        ms_memoryUsed = StreamingMemoryUsed();
     }
 
     if (ms_aInfoForModel[index].InList())
@@ -936,16 +946,21 @@ void CStreaming::RemoveModel(int32 index)
     {
         if (index < RESOURCE_ID_TXD)
             RpClumpGtaCancelStream();
-        else if (index < RESOURCE_ID_COL)
+        else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
             CTxdStore::RemoveTxd(index - RESOURCE_ID_TXD);
-        else if (index < RESOURCE_ID_IPL)
+        else if (index >= RESOURCE_ID_COL && index < RESOURCE_ID_IPL)
             CColStore::RemoveCol(index - RESOURCE_ID_COL);
-        else if (index < RESOURCE_ID_DAT)
+        else if (index >= RESOURCE_ID_IPL && index < RESOURCE_ID_DAT)
             CIplStore::RemoveIpl(index - RESOURCE_ID_IPL);
         else if (index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR)
             CAnimManager::RemoveAnimBlock(index - RESOURCE_ID_IFP);
+        else if (index >= RESOURCE_ID_RRR && index < RESOURCE_ID_SCM)
+        {
+        }
         else if (index >= RESOURCE_ID_SCM)
             CTheScripts::StreamedScripts.RemoveStreamedScriptFromMemory(index - RESOURCE_ID_SCM);
+
+        ms_memoryUsed = StreamingMemoryUsed();
     }
 
     ms_aInfoForModel[index].SetStatus(STRINFO_NOTLOADED);
@@ -1874,13 +1889,19 @@ void CStreaming::DeleteAllRwObjects()
 
 void CStreaming::DeleteRwObjectsAfterDeath(const CVector &posn)
 {
-    CVector cameraPosn;
+    // the PS2 keeps the camera's position and the old sector's clamped bounds, which nothing reads (2c4840-2c4958)
+    CVector cameraPosn = TheCamera.GetPosition();
     int32 posnSectorX, posnSectorY;
     int32 nLeft, nBottom, nRight, nTop;
     int32 i;
 
     posnSectorX = SECTOR_FROM_COORD(posn.x);
     posnSectorY = SECTOR_FROM_COORD(posn.y);
+
+    nLeft = ms_oldSectorX - 10 > 0 ? ms_oldSectorX - 10 : 0;
+    nBottom = ms_oldSectorY - 10 > 0 ? ms_oldSectorY - 10 : 0;
+    nRight = ms_oldSectorX + 10 < NUM_SECTORS_X - 1 ? ms_oldSectorX + 10 : NUM_SECTORS_X - 1;
+    nTop = ms_oldSectorY + 10 < NUM_SECTORS_Y - 1 ? ms_oldSectorY + 10 : NUM_SECTORS_Y - 1;
 
     for (i = 0; i < NUM_SECTORS_X; i++)
     {
@@ -1968,10 +1989,13 @@ void CStreaming::RemoveBuildingsNotInArea(int32 area)
         pEntity = pool.GetSlot(i);
         if (pEntity && pEntity->GetRwObject())
         {
-            if (!pEntity->IsInArea(area) && !pEntity->m_nFlags.bIsBIGBuilding && !pEntity->m_nFlags.bImBeingRendered)
+            // the PS2 keeps a big building's request under its own test (2c4ec0), dead after the first
+            if (!pEntity->IsInArea(area) && !pEntity->m_nFlags.bIsBIGBuilding)
             {
-                CBaseModelInfo *pModelInfo;
-                pEntity->DeleteRwObject();
+                if (pEntity->m_nFlags.bIsBIGBuilding)
+                    RequestModel(pEntity->GetModelIndex(), 0);
+                if (!pEntity->m_nFlags.bImBeingRendered)
+                    pEntity->DeleteRwObject();
             }
         }
     }
@@ -2050,8 +2074,36 @@ void CStreaming::RemoveAllUnusedModels()
     }
 }
 
+// The PS2's (2c5180) frees the loaded vehicles, then every model and txd nothing uses, from the end of the list
 void CStreaming::RemoveUnusedModelsInLoadedList()
 {
+    int32 i;
+    for (i = 0; i < 20; i++)
+        RemoveLoadedVehicle();
+
+    CStreamingInfo *pInfo = ms_pEndLoadedList->GetPrev();
+    while (pInfo != ms_pStartLoadedList)
+    {
+        int32 index = pInfo - ms_aInfoForModel;
+        pInfo = pInfo->GetPrev();
+        if (index < RESOURCE_ID_TXD)
+        {
+            if (CModelInfo::GetModelInfo(index)->GetNumRefs() == 0)
+            {
+                RemoveModel(index);
+                pInfo = ms_pEndLoadedList->GetPrev();
+            }
+        }
+        else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
+        {
+            if (CTxdStore::GetNumRefs(index - RESOURCE_ID_TXD) == 0 &&
+                !IsTxdUsedByRequestedModels(index - RESOURCE_ID_TXD))
+            {
+                RemoveModel(index);
+                pInfo = ms_pEndLoadedList->GetPrev();
+            }
+        }
+    }
 }
 
 void CStreaming::MakeSpaceFor(int32 bytes)
@@ -2648,9 +2700,11 @@ bool CStreaming::AreAnimsUsedByRequestedModels(int32 index)
 
     while (pRequest != ms_pEndRequestedList)
     {
-        if (pRequest - ms_aInfoForModel < RESOURCE_ID_TXD)
+        // the request's index kept in i, which the channels' loop reuses (s0, 2c7430)
+        i = pRequest - ms_aInfoForModel;
+        if (i < RESOURCE_ID_TXD)
         {
-            pModelInfo = CModelInfo::GetModelInfo((int32)(pRequest - ms_aInfoForModel));
+            pModelInfo = CModelInfo::GetModelInfo(i);
             if (pModelInfo->GetAnimFileIndex() == index)
                 return true;
         }
@@ -2684,12 +2738,16 @@ void CStreaming::RemoveModelsNotVisibleFromCullzoneInSectorList(CPtrList &list)
 {
 }
 
+// The PS2's count the streaming's allocations under memory id 7 (2c7500, 2c7510)
 void CStreaming::ImGonnaUseStreamingMemory()
 {
+    CMemoryMgr::PushMemId(7);
 }
 
 void CStreaming::IHaveUsedStreamingMemory()
 {
+    CMemoryMgr::PopMemId();
+    ms_memoryUsed = StreamingMemoryUsed();
 }
 
 // The flag test is an `&&` whose operator starts a continuation line (the surviving test's branch has column 3 on

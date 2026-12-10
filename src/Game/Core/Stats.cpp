@@ -1598,8 +1598,10 @@ void CStats::UpdateSexAppealStat()
 {
     static CVehicle *pLastVehicle;
 
-    float Added_Sex_Appeal_Clothes = GetStatValue(SEX_APPEAL_CLOTHES) * 0.5f;
+    // both start at zero, the clothes' half added after (2d72e0: mov.s, add.s)
+    float Added_Sex_Appeal_Clothes = 0.0f;
     float Added_Car = 0.0f;
+    Added_Sex_Appeal_Clothes += GetStatValue(SEX_APPEAL_CLOTHES) * 0.5f;
 
     if (FindPlayerVehicle())
     {
@@ -1609,14 +1611,20 @@ void CStats::UpdateSexAppealStat()
 
     if (pLastVehicle && (pLastVehicle->GetPosition() - FindPlayerCoors()).Magnitude2D() < 35.0f)
     {
-        Added_Car = CMaths::Max(0.0f, CMaths::Min(1000.0f, pLastVehicle->m_nHealth * 2 - 1000.0f));
+        Added_Car = CMaths::Min(1000.0f, pLastVehicle->m_nHealth * 2 - 1000.0f);
+        Added_Car = CMaths::Max(0.0f, Added_Car);
 
         switch (((CVehicleModelInfo *)CModelInfo::GetModelInfo(pLastVehicle->GetModelIndex()))->GetVehicleList())
         {
-        case 2:
+        // the PS2 compares 11, 7, 1, 5, 10, 6, 4, 25, 8, 0, 9, 2, 3 (2d7424): the cases in the reverse of that, with
+        // the default falling into 0, 8 and 25's half
         case 3:
+        case 2:
         case 9:
             break;
+        case 0:
+        case 8:
+        case 25:
         default:
             Added_Car *= 0.5f;
             break;
@@ -1625,8 +1633,8 @@ void CStats::UpdateSexAppealStat()
         case 10:
             Added_Car *= 0.3f;
             break;
-        case 1:
         case 5:
+        case 1:
         case 7:
         case 11:
             Added_Car *= 0.1f;
@@ -1634,16 +1642,17 @@ void CStats::UpdateSexAppealStat()
         }
     }
 
-    float Sex_Appeal_Total = Added_Sex_Appeal_Clothes + Added_Car * 0.5f;
-    if (Sex_Appeal_Total < 0.0f)
-        Sex_Appeal_Total = 0.0f;
-    else if (Sex_Appeal_Total > 1000.0f)
-        Sex_Appeal_Total = 1000.0f;
+    // the total is the clothes' sum, clamped by two ifs (2d74d4)
+    Added_Sex_Appeal_Clothes += Added_Car * 0.5f;
+    if (Added_Sex_Appeal_Clothes < 0.0f)
+        Added_Sex_Appeal_Clothes = 0.0f;
+    if (Added_Sex_Appeal_Clothes > 1000.0f)
+        Added_Sex_Appeal_Clothes = 1000.0f;
 
     if (CCheat::IsCheatActive(CCheat::SEXAPPEAL_CHEAT))
-        Sex_Appeal_Total = 1000.0f;
+        Added_Sex_Appeal_Clothes = 1000.0f;
 
-    SetStatValue(SEX_APPEAL, Sex_Appeal_Total);
+    SetStatValue(SEX_APPEAL, Added_Sex_Appeal_Clothes);
 }
 
 

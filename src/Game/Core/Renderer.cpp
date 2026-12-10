@@ -358,6 +358,20 @@ void CRenderer::RenderOneRoad(CEntity *pEntity)
     }
 }
 
+// The PS2's SetupRender and ResetAfterRender are only the cull mode and the custom plate (CRenderer::RenderOneNonRoad inlines them, 0x270170, 0x270290:
+// no vehicle type test, no editable materials); CVehicle::Render has the rest of PC's SetupRender
+inline void CVehicle::SetupRender()
+{
+    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
+    ((CAutomobile *)this)->CustomCarPlate_BeforeRenderingStart((CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex));
+}
+
+inline void CVehicle::ResetAfterRender()
+{
+    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
+    ((CAutomobile *)this)->CustomCarPlate_AfterRenderingStop((CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex));
+}
+
 void CRenderer::RenderOneNonRoad(CEntity *pEntity)
 {
     bool ResetColours;

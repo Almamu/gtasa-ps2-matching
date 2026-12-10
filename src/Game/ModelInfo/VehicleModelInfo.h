@@ -450,6 +450,8 @@ public:
     static const CLinkedUpgradeList &GetLinkedUpgradeList() { return ms_linkedUpgrades; }
     void SetWheelUpgradeClass(int8 wheelClass) { m_wheelUpgradeClass = wheelClass; }
     RpMaterial *GetCustomPlateMaterial() { return pCustomPlateMaterial; }
+    // a bool8: CustomCarPlate_BeforeRenderingStart/AfterRenderingStop test it as an sltu (0x154710, 0x15475c)
+    bool8 HasCustomPlateMaterial() { return pCustomPlateMaterial != NULL; }
     Int32 GetNumTimesUsed() { return m_NumTimesUsed; }
     void ResetNumTimesUsed() { m_NumTimesUsed = 0; }
     void IncreaseNumTimesUsed() { m_NumTimesUsed = MIN(m_NumTimesUsed + 1, VEHICLE_MAX_NUM_TIMES_USED); }

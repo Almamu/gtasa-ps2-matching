@@ -19,7 +19,7 @@ glabel func_00893FA0
     /* 6638 00893FB8 7C00103C */  lui        $s0, %hi(ms_aInfoForModel__10CStreaming)
     /* 663C 00893FBC 703D1026 */  addiu      $s0, $s0, %lo(ms_aInfoForModel__10CStreaming)
   .L00893FC0:
-    /* 6640 00893FC0 88FE0A0C */  jal        func_002BFA20
+    /* 6640 00893FC0 88FE0A0C */  jal        Init__14CStreamingInfoFv
     /* 6644 00893FC4 2D200002 */   daddu     $a0, $s0, $zero
     /* 6648 00893FC8 01003126 */  addiu      $s1, $s1, 0x1
     /* 664C 00893FCC 0C001026 */  addiu      $s0, $s0, 0xC

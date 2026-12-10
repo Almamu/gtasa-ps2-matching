@@ -196,7 +196,7 @@ glabel func_00506DE0
     /* 407208 00507088 FFE0033C */  lui        $v1, (0xE0FFFFFF >> 16)
     /* 40720C 0050708C FFFF6434 */  ori        $a0, $v1, (0xE0FFFFFF & 0xFFFF)
     /* 407210 00507090 000046DC */  ld         $a2, 0x0($v0)
-    /* 407214 00507094 EC128893 */  lbu        $t0, %gp_rel(D_0066C4DC)($gp)
+    /* 407214 00507094 EC128893 */  lbu        $t0, %gp_rel(ms_nDirtLevel__14CCarFXRenderer)($gp)
     /* 407218 00507098 FFFF0334 */  ori        $v1, $zero, 0xFFFF
     /* 40721C 0050709C 381C0300 */  dsll       $v1, $v1, 16
     /* 407220 005070A0 3C200400 */  dsll32     $a0, $a0, 0

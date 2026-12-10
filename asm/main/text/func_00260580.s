@@ -1931,7 +1931,7 @@ glabel func_00260580
     /* 162250 002620D0 3801A727 */  addiu      $a3, $sp, 0x138
     /* 162254 002620D4 86B30046 */  mov.s      $f14, $f22
     /* 162258 002620D8 3C01A827 */  addiu      $t0, $sp, 0x13C
-    /* 16225C 002620DC 448C090C */  jal        func_00263110
+    /* 16225C 002620DC 448C090C */  jal        FindClosestCarSectorList__11CPlayerInfoFR8CPtrListP4CPedffffPfPP8CVehicle
     /* 162260 002620E0 C6A30046 */   mov.s     $f15, $f20
     /* 162264 002620E4 01001026 */  addiu      $s0, $s0, 0x1
   .L002620E8:

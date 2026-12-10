@@ -5,6 +5,7 @@
 #include "color.h"
 #include "../Maths/Vector.h"
 #include "../RwStuff/TxdStore.h"
+#include "../Pipes/CustomBuildingRenderer.h"
 
 // The numbers left bare in this file (#4452) are Android's literals too: the text's colours (RwRGBA components) and
 // the full alpha, the material's lighting (0.3f, 0.3f, 0.7f), a line's 0.95f of its share of the height, each line's
@@ -440,6 +441,24 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomic(float rsWidth, float rsHeight
     pAtomic1 =
         CreateRoadsignAtomicA(rsWidth, rsHeight, nNumLines, text1, text2, text3, text4, nNumLettersInLine, nPalID);
 
+    // the PS2 tidies a failed atomic up (a destroy that its NULL test leaves dead) and sets up the building pipeline
+    // on a made one (4fc420)
+    if (!pAtomic1)
+    {
+        if (pAtomic1)
+        {
+            RwFrame *pFrame = RpAtomicGetFrame(pAtomic1);
+            if (pFrame)
+            {
+                RwFrameDestroy(pFrame);
+                RpAtomicSetFrame(pAtomic1, NULL);
+            }
+            RpAtomicDestroy(pAtomic1);
+        }
+        return NULL;
+    }
+
+    CCustomBuildingRenderer::AtomicSetup(pAtomic1);
     return pAtomic1;
 }
 

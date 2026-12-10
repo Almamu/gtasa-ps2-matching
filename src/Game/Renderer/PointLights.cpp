@@ -268,7 +268,7 @@ void CPointLights::RenderFogEffect()
     if (CCutsceneMgr::IsCutsceneRunning())
         return;
 
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
+    // no fog state on the PS2 (2a4428)
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);

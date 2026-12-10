@@ -144,7 +144,7 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C38C0 002C3740 0249612A */   slti      $at, $s3, 0x4902
     /* 1C38C4 002C3744 06002010 */  beqz       $at, .L002C3760
     /* 1C38C8 002C3748 18C56426 */   addiu     $a0, $s3, -0x3AE8
-    /* 1C38CC 002C374C 241C0B0C */  jal        func_002C7090
+    /* 1C38CC 002C374C 241C0B0C */  jal        IsTxdUsedByRequestedModels__10CStreamingFi
     /* 1C38D0 002C3750 00000000 */   nop
     /* 1C38D4 002C3754 D4FF4010 */  beqz       $v0, .L002C36A8
     /* 1C38D8 002C3758 00000000 */   nop
@@ -155,7 +155,7 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C38E8 002C3768 F54B612A */   slti      $at, $s3, 0x4BF5
     /* 1C38EC 002C376C 06002010 */  beqz       $at, .L002C3788
     /* 1C38F0 002C3770 BFB46426 */   addiu     $a0, $s3, -0x4B41
-    /* 1C38F4 002C3774 CC1C0B0C */  jal        func_002C7330
+    /* 1C38F4 002C3774 CC1C0B0C */  jal        AreAnimsUsedByRequestedModels__10CStreamingFi
     /* 1C38F8 002C3778 00000000 */   nop
     /* 1C38FC 002C377C CAFF4010 */  beqz       $v0, .L002C36A8
     /* 1C3900 002C3780 00000000 */   nop

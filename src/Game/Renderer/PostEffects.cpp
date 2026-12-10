@@ -934,8 +934,10 @@ void CPostEffects::NightVision(RwRGBA colour)
 
 void CPostEffects::NightVisionSetLights()
 {
-    if (m_bNightVision && !m_bInCutscene)
-        SetLightsForNightVision();
+    // a return on the PS2 (516360, 516b50)
+    if (!m_bNightVision || m_bInCutscene)
+        return;
+    SetLightsForNightVision();
 }
 
 void CPostEffects::InfraredVision(RwRGBA colour, RwRGBA colourMain)
@@ -1019,8 +1021,10 @@ void CPostEffects::InfraredVisionRestoreLightsForHeatObjects()
 
 void CPostEffects::InfraredVisionSetLightsForDefaultObjects()
 {
-    if (m_bInfraredVision && !m_bInCutscene)
-        SetLightsForInfraredVisionDefaultObjects();
+    // a return on the PS2 (516360, 516b50)
+    if (!m_bInfraredVision || m_bInCutscene)
+        return;
+    SetLightsForInfraredVisionDefaultObjects();
 }
 
 void CPostEffects::HeatHazeFXInit()

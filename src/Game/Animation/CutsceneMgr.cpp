@@ -176,11 +176,8 @@ void CCutsceneMgr::Update()
 
 bool CCutsceneMgr::IsCutsceneSkipButtonBeingPressed()
 {
-    if (CPad::GetPad(0)->ButtonCrossJustDown() || CPad::GetPad(0)->GetLeftMouseButtonJustDown() ||
-        CPad::GetPad(0)->GetReturnJustDown() || CPad::GetPad(0)->GetKeyJustDown(' ') || !isForegroundWindow())
-        return true;
-
-    return false;
+    // the PS2 has the pad's cross only: no mouse, keyboard or window (304950)
+    return CPad::GetPad(0)->ButtonCrossJustDown();
 }
 
 void CCutsceneMgr::AppendToNextCutscene(const char *pModelName, const char *pAnimName)

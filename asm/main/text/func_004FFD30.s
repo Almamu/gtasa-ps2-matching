@@ -159,7 +159,7 @@ glabel func_004FFD30
     /* 4000C4 004FFF44 FFE0033C */  lui        $v1, (0xE0FFFFFF >> 16)
     /* 4000C8 004FFF48 FFFF6434 */  ori        $a0, $v1, (0xE0FFFFFF & 0xFFFF)
     /* 4000CC 004FFF4C 000046DC */  ld         $a2, 0x0($v0)
-    /* 4000D0 004FFF50 EC128893 */  lbu        $t0, %gp_rel(D_0066C4DC)($gp)
+    /* 4000D0 004FFF50 EC128893 */  lbu        $t0, %gp_rel(ms_nDirtLevel__14CCarFXRenderer)($gp)
     /* 4000D4 004FFF54 FFFF0334 */  ori        $v1, $zero, 0xFFFF
     /* 4000D8 004FFF58 381C0300 */  dsll       $v1, $v1, 16
     /* 4000DC 004FFF5C 3C200400 */  dsll32     $a0, $a0, 0

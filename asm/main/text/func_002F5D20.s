@@ -96,8 +96,8 @@ glabel func_002F5D20
     /* 1F5FE4 002F5E64 4E000045 */  bc1f       .L002F5FA0
     /* 1F5FE8 002F5E68 00000000 */   nop
     /* 1F5FEC 002F5E6C 4000A0C7 */  lwc1       $f0, 0x40($sp)
-    /* 1F5FF0 002F5E70 8100033C */  lui        $v1, %hi(D_00817700)
-    /* 1F5FF4 002F5E74 00776324 */  addiu      $v1, $v1, %lo(D_00817700)
+    /* 1F5FF0 002F5E70 8100033C */  lui        $v1, %hi(aBrightLights__13CBrightLights)
+    /* 1F5FF4 002F5E74 00776324 */  addiu      $v1, $v1, %lo(aBrightLights__13CBrightLights)
     /* 1F5FF8 002F5E78 8100073C */  lui        $a3, %hi(D_00817734)
     /* 1F5FFC 002F5E7C 21606500 */  addu       $t4, $v1, $a1
     /* 1F6000 002F5E80 8100063C */  lui        $a2, %hi(D_00817735)

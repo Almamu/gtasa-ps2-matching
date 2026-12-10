@@ -157,6 +157,10 @@ CObject *CPools::GetObject(int32 nRef)
     return ms_pObjectPool->GetAt(nRef);
 }
 
+// The PS2 compiles this one for size, and returns after deleting a temporary object (2664e8: the b and the copy of the
+// next block's first instruction it leaves)
+#pragma push
+#pragma optimize_for_size on
 void CPools::MakeSureSlotInObjectPoolIsEmpty(Int32 Slot)
 {
     if (!GetObjectPool().GetIsFree(Slot))
@@ -166,8 +170,9 @@ void CPools::MakeSureSlotInObjectPoolIsEmpty(Int32 Slot)
         {
             CWorld::Remove(pOldObject);
             delete pOldObject;
+            return;
         }
-        else if (!CProjectileInfo::RemoveIfThisIsAProjectile(pOldObject))
+        if (!CProjectileInfo::RemoveIfThisIsAProjectile(pOldObject))
         {
             CObject *pNewObject = new CObject(pOldObject->GetModelIndex(), false);
             CWorld::Remove(pOldObject);
@@ -182,6 +187,7 @@ void CPools::MakeSureSlotInObjectPoolIsEmpty(Int32 Slot)
     }
 }
 
+#pragma pop
 Int32 CPools::CheckBuildingAtomics()
 {
     CBuildingPool &pool = GetBuildingPool();

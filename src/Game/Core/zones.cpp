@@ -34,22 +34,6 @@ GxtChar *CZone::GetTranslatedName()
     return (GxtChar *)TheText.Get((char *)&TextLabel);
 }
 
-void CTheZones::InitZonesPopulationSettings()
-{
-    for (Int32 loop = 0; loop < MAX_ZONE_INFOS; loop++)
-    {
-        ZoneInfoArray[loop].ZonePopulationType = POPCYCLE_ZONE_RESIDENTIAL_AVERAGE;
-        ZoneInfoArray[loop].ZonePopulationRace = POPRACE_HOWB;
-        ZoneInfoArray[loop].DealerStrength = 0;
-        for (Int32 C = 0; C < NUM_GANGS; C++)
-        {
-            ZoneInfoArray[loop].aGangStrengths[C] = 0;
-        }
-        ZoneInfoArray[loop].RadarMode = RADARMODE_OFF;
-        ZoneInfoArray[loop].bNoCops = false;
-    }
-}
-
 void CTheZones::ResetZonesRevealed()
 {
     ZonesRevealed = 0;
@@ -299,7 +283,7 @@ void CTheZones::Init()
     strcpy((char *)&NavigationZoneArray[0].TextLabel, "SAN_AND");
     NavigationZoneArray[0].x1 = -3000;
     NavigationZoneArray[0].y1 = -3000;
-    NavigationZoneArray[0].z1 = -3000 + 1000;
+    NavigationZoneArray[0].z1 = -MaxZCoord;  // the PS2 converts the negated float (2933fc: neg.s, cvt.w.s)
     NavigationZoneArray[0].x2 = 3000;
     NavigationZoneArray[0].y2 = 3000;
     NavigationZoneArray[0].z2 = MaxZCoord;
@@ -328,11 +312,28 @@ void CTheZones::Init()
     strcpy((char *)&MapZoneArray[0].TextLabel, "THEMAP");
     MapZoneArray[0].x1 = -3000;
     MapZoneArray[0].y1 = -3000;
-    MapZoneArray[0].z1 = -3000 + 1000;
+    MapZoneArray[0].z1 = -MaxZCoord;
     MapZoneArray[0].x2 = 3000;
     MapZoneArray[0].y2 = 3000;
     MapZoneArray[0].z2 = MaxZCoord;
     MapZoneArray[0].Level = LEVEL_GENERIC;
+}
+
+// after Init, which calls it (293560)
+void CTheZones::InitZonesPopulationSettings()
+{
+    for (Int32 loop = 0; loop < MAX_ZONE_INFOS; loop++)
+    {
+        ZoneInfoArray[loop].ZonePopulationType = POPCYCLE_ZONE_RESIDENTIAL_AVERAGE;
+        ZoneInfoArray[loop].ZonePopulationRace = POPRACE_HOWB;
+        ZoneInfoArray[loop].DealerStrength = 0;
+        for (Int32 C = 0; C < NUM_GANGS; C++)
+        {
+            ZoneInfoArray[loop].aGangStrengths[C] = 0;
+        }
+        ZoneInfoArray[loop].RadarMode = RADARMODE_OFF;
+        ZoneInfoArray[loop].bNoCops = false;
+    }
 }
 
 // called, not inlined, by Update (293700)
@@ -389,7 +390,7 @@ void CTheZones::CreateZone(Char *pNewInfoLabel, eZoneType NewZoneType, float New
     for (loop = 0; loop < NameLength; loop++)
     {
         if (pNewInfoLabel[loop] >= 'a' && pNewInfoLabel[loop] <= 'z')
-            pNewInfoLabel[loop] -= 32;
+            pNewInfoLabel[loop] += (UInt8)('A' - 'a');  // the PS2 adds 224 (293a44)
     }
 
     strncpy(InfoLabel, pNewInfoLabel, 7);
@@ -400,7 +401,7 @@ void CTheZones::CreateZone(Char *pNewInfoLabel, eZoneType NewZoneType, float New
     for (loop = 0; loop < NameLength; loop++)
     {
         if (pTextLabel[loop] >= 'a' && pTextLabel[loop] <= 'z')
-            pTextLabel[loop] -= 32;
+            pTextLabel[loop] += (UInt8)('A' - 'a');
     }
 
     strncpy(TextLabel, pTextLabel, 7);
@@ -429,11 +430,13 @@ void CTheZones::CreateZone(Char *pNewInfoLabel, eZoneType NewZoneType, float New
 
         TotalNumberOfNavigationZones++;
         break;
+    case ZONE_INFORMATION:  // an empty case on the PS2 (293b04 compares 2)
+        break;
     case ZONE_MAP:
         strcpy((char *)&MapZoneArray[TotalNumberOfMapZones].InfoLabel, InfoLabel);
         strcpy((char *)&MapZoneArray[TotalNumberOfMapZones].TextLabel, TextLabel);
 
-        MapZoneArray[TotalNumberOfMapZones].ZoneType = ZONE_MAP;
+        MapZoneArray[TotalNumberOfMapZones].ZoneType = NewZoneType;  // the parameter on the PS2 (293ca4)
 
         MapZoneArray[TotalNumberOfMapZones].x1 = NewX1;
         MapZoneArray[TotalNumberOfMapZones].y1 = NewY1;

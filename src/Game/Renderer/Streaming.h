@@ -85,7 +85,12 @@ class CStreamingInfo
 public:
     void Init();
     int32 GetStatus() { return m_flags & STRINFO_STATUS_MASK; }
-    void SetStatus(int32 status) { m_flags = (m_flags & ~STRINFO_STATUS_MASK) | status; }
+    // two stores on the PS2 (CStreaming::RemoveModel, 0x2c1dc8: andi 0xf8; RequestModel, 0x2c18f0: then ori)
+    void SetStatus(int32 status)
+    {
+        m_flags &= ~STRINFO_STATUS_MASK;
+        m_flags |= status;
+    }
     // the PS2 keeps the status (CStreaming::RemoveAllUnusedModels, 0x2c5140: m_flags &= 7)
     void ClearFlags() { m_flags &= STRINFO_STATUS_MASK; }
     // without the status on the PS2 (CColStore::RemoveAllCollision, 0x3a036c: m_flags & ~7)
