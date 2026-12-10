@@ -32,7 +32,7 @@ glabel func_0051A060
     /* 41A22C 0051A0AC 0301A293 */  lbu        $v0, 0x103($sp)
     /* 41A230 0051A0B0 D000A2A3 */  sb         $v0, 0xD0($sp)
     /* 41A234 0051A0B4 0101A293 */  lbu        $v0, 0x101($sp)
-    /* 41A238 0051A0B8 086C0D0C */  jal        func_0035B020
+    /* 41A238 0051A0B8 086C0D0C */  jal        GetGalleryRaster__Fv
     /* 41A23C 0051A0BC E000A2A3 */   sb        $v0, 0xE0($sp)
     /* 41A240 0051A0C0 2D204000 */  daddu      $a0, $v0, $zero
     /* 41A244 0051A0C4 0C01A527 */  addiu      $a1, $sp, 0x10C

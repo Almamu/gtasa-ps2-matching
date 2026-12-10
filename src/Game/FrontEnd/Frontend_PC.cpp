@@ -283,7 +283,7 @@ void CMenuManager::LoadSettings()
                         LoadedLanguage = true;
                         TheText.Load(false);
                         bFrontEnd_ReloadObrTxtGxt = true;
-                        InitialiseChangedLanguageSettings(false);
+                        InitialiseChangedLanguageSettings();
                         OutputDebugString("The previously saved language is now in use");
                     }
                     else
@@ -567,7 +567,7 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
         {
             m_PrefsLanguage = LANGUAGE_FRENCH;
             bFrontEnd_ReloadObrTxtGxt = true;
-            InitialiseChangedLanguageSettings(false);
+            InitialiseChangedLanguageSettings();
             SaveSettings();
         }
         break;
@@ -576,7 +576,7 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
         {
             m_PrefsLanguage = LANGUAGE_GERMAN;
             bFrontEnd_ReloadObrTxtGxt = true;
-            InitialiseChangedLanguageSettings(false);
+            InitialiseChangedLanguageSettings();
             SaveSettings();
         }
         break;
@@ -585,7 +585,7 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
         {
             m_PrefsLanguage = LANGUAGE_ITALIAN;
             bFrontEnd_ReloadObrTxtGxt = true;
-            InitialiseChangedLanguageSettings(false);
+            InitialiseChangedLanguageSettings();
             SaveSettings();
         }
         break;
@@ -594,7 +594,7 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
         {
             m_PrefsLanguage = LANGUAGE_SPANISH;
             bFrontEnd_ReloadObrTxtGxt = true;
-            InitialiseChangedLanguageSettings(false);
+            InitialiseChangedLanguageSettings();
             SaveSettings();
         }
         break;
@@ -603,7 +603,7 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
         {
             m_PrefsLanguage = LANGUAGE_ENGLISH;
             bFrontEnd_ReloadObrTxtGxt = true;
-            InitialiseChangedLanguageSettings(false);
+            InitialiseChangedLanguageSettings();
             SaveSettings();
         }
         break;

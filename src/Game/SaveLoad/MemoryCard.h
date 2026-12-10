@@ -163,7 +163,8 @@ public:
     bool8 FindFileInTable(int8 cardID, const char *filename);
     char *GetSlotSaveDate(int8 slot);
     int8 CheckCardStateAtGameStartUp(int8 cardID);  // main's callers take a byte (0x240A18)
-    bool8 ValidateSaveDirectory();
+    // main's front end passes the card (ProcessFileActions, 0x23D590); the game's body doesn't read it
+    bool8 ValidateSaveDirectory(int8 cardID);
     void SaveSlot(int8 slot);
     void DeleteSlot(int8 slot, bool bKeepDirectory);
     void SaveToSlot(int8 slot);

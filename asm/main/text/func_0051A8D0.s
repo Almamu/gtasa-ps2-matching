@@ -19,7 +19,7 @@ glabel func_0051A8D0
     /* 41AA64 0051A8E4 1000B17F */  sq         $s1, 0x10($sp)
     /* 41AA68 0051A8E8 0000B07F */  sq         $s0, 0x0($sp)
     /* 41AA6C 0051A8EC 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 41AA70 0051A8F0 086C0D0C */  jal        func_0035B020
+    /* 41AA70 0051A8F0 086C0D0C */  jal        GetGalleryRaster__Fv
     /* 41AA74 0051A8F4 6C00A4AF */   sw        $a0, 0x6C($sp)
     /* 41AA78 0051A8F8 2D204000 */  daddu      $a0, $v0, $zero
     /* 41AA7C 0051A8FC 8C00A527 */  addiu      $a1, $sp, 0x8C

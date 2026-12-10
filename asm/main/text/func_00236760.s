@@ -626,7 +626,7 @@ glabel func_00236760
     /* 1371F4 00237074 80D9A524 */  addiu      $a1, $a1, %lo(_overlay_load)
     /* 1371F8 00237078 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 1371FC 0023707C 2DA80000 */   daddu     $s5, $zero, $zero
-    /* 137200 00237080 086C0D0C */  jal        func_0035B020
+    /* 137200 00237080 086C0D0C */  jal        GetGalleryRaster__Fv
     /* 137204 00237084 00000000 */   nop
     /* 137208 00237088 1000868E */  lw         $a2, 0x10($s4)
     /* 13720C 0023708C 6000053C */  lui        $a1, %hi(D_005FA068)

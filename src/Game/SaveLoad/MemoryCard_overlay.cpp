@@ -1136,7 +1136,7 @@ int8 CMemoryCard::CheckCardStateAtGameStartUp(int8 cardID)
 }
 
 // 0x893260: the save directory, made anew if it doesn't check out
-bool8 CMemoryCard::ValidateSaveDirectory()
+bool8 CMemoryCard::ValidateSaveDirectory(int8 cardID)
 {
     if (CheckSaveDirectory(0) == false)
     {
@@ -1174,7 +1174,7 @@ void CMemoryCard::SaveSlot(int8 slot)
         {
             if (!CheckSpaceForFile(0, MC_NEW_GAME_SPACE))
                 nError = MC_ERR_DELETE;
-            else if (ValidateSaveDirectory())
+            else if (ValidateSaveDirectory(0))
                 bSave = true;
         }
     }

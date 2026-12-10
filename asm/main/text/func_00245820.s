@@ -12,7 +12,7 @@ nonmatching func_00245820, 0x170
 glabel func_00245820
     /* 1459A0 00245820 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1459A4 00245824 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 1459A8 00245828 2437120C */  jal        func_0048DC90
+    /* 1459A8 00245828 2437120C */  jal        Initialise__13CLocalisationFv
     /* 1459AC 0024582C 0000B07F */   sq        $s0, 0x0($sp)
     /* 1459B0 00245830 9400040C */  jal        Init__10CMemoryMgrFv
     /* 1459B4 00245834 00000000 */   nop
@@ -40,7 +40,7 @@ glabel func_00245820
     /* 145A0C 0024588C 7000013C */  lui        $at, %hi(D_006FFAD0)
     /* 145A10 00245890 8ACD140C */  jal        sceScfGetLanguage
     /* 145A14 00245894 D0FA20AC */   sw        $zero, %lo(D_006FFAD0)($at)
-    /* 145A18 00245898 2C37120C */  jal        func_0048DCB0
+    /* 145A18 00245898 2C37120C */  jal        SetNormalGame__13CLocalisationFv
     /* 145A1C 0024589C 2D804000 */   daddu     $s0, $v0, $zero
     /* 145A20 002458A0 05000324 */  addiu      $v1, $zero, 0x5
     /* 145A24 002458A4 26000312 */  beq        $s0, $v1, .L00245940

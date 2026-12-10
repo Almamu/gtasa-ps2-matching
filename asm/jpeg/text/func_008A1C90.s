@@ -20,7 +20,7 @@ glabel JPegCompressScreen__FP8RwCameraR20jpeg_destination_mgr
     /* 1432C 008A1CAC 1000B17F */  sq         $s1, 0x10($sp)
     /* 14330 008A1CB0 0000B07F */  sq         $s0, 0x0($sp)
     /* 14334 008A1CB4 6000918C */  lw         $s1, 0x60($a0)
-    /* 14338 008A1CB8 086C0D0C */  jal        func_0035B020
+    /* 14338 008A1CB8 086C0D0C */  jal        GetGalleryRaster__Fv
     /* 1433C 008A1CBC 2D80A000 */   daddu     $s0, $a1, $zero
     /* 14340 008A1CC0 0C00338E */  lw         $s3, 0xC($s1)
     /* 14344 008A1CC4 2DB04000 */  daddu      $s6, $v0, $zero

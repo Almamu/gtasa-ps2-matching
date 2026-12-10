@@ -30,7 +30,7 @@ glabel func_0051AC90
     /* 41AE54 0051ACD4 866D0046 */  mov.s      $f22, $f13
     /* 41AE58 0051ACD8 9200B093 */  lbu        $s0, 0x92($sp)
     /* 41AE5C 0051ACDC 46750046 */  mov.s      $f21, $f14
-    /* 41AE60 0051ACE0 086C0D0C */  jal        func_0035B020
+    /* 41AE60 0051ACE0 086C0D0C */  jal        GetGalleryRaster__Fv
     /* 41AE64 0051ACE4 067D0046 */   mov.s     $f20, $f15
     /* 41AE68 0051ACE8 2D204000 */  daddu      $a0, $v0, $zero
     /* 41AE6C 0051ACEC 9C00A527 */  addiu      $a1, $sp, 0x9C

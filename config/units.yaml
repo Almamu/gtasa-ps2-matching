@@ -1431,35 +1431,35 @@ main:
   - __dt__26CTaskComplexGoPickUpEntityFv
   - __dt__35CTaskSimpleAffectSecondaryBehaviourFv
   constants:
-    '@11564': 0x00651420
-    '@12815': 0x006636D8
-    '@12817': 0x006636DC
-    '@12978': 0x006638FC
-    '@12979': 0x00663900
-    '@13412': 0x00663A6C
-    '@13577': 0x00663A64
-    '@13578': 0x00663A68
-    '@13726': 0x00663A4C
-    '@13727': 0x00663A60
+    '@11572': 0x00651420
+    '@12823': 0x006636D8
+    '@12825': 0x006636DC
+    '@12986': 0x006638FC
+    '@12987': 0x00663900
+    '@13420': 0x00663A6C
+    '@13585': 0x00663A64
+    '@13586': 0x00663A68
+    '@13734': 0x00663A4C
+    '@13735': 0x00663A60
   shared:
-    '@12286': 0x00663764
-    '@12814': 0x00663504
-    '@12816': 0x0066333C
-    '@12975': 0x006637AC
-    '@12976': 0x00663798
-    '@12977': 0x00663758
-    '@12980': 0x00663360
-    '@13413': 0x006637E0
-    '@13414': 0x00663978
-    '@13415': 0x00663A70
-    '@13576': 0x006639F4
-    '@13725': 0x006632C0
-    '@14120': 0x00663540
-    '@14167': 0x0066353C
+    '@12294': 0x00663764
+    '@12822': 0x00663504
+    '@12824': 0x0066333C
+    '@12983': 0x006637AC
+    '@12984': 0x00663798
+    '@12985': 0x00663758
+    '@12988': 0x00663360
+    '@13421': 0x006637E0
+    '@13422': 0x00663978
+    '@13423': 0x00663A70
+    '@13584': 0x006639F4
+    '@13733': 0x006632C0
+    '@14128': 0x00663540
+    '@14175': 0x0066353C
   borrows:
     ControlDuckMove__15CTaskSimpleDuckF9CVector2D:
-      '@12286': 0x006634FC
-      '@13414': 0x00663508
+      '@12294': 0x006634FC
+      '@13422': 0x00663508
 - src: src/Game/Vehicles/Bmx.cpp
   matched:
   - BlowUpCar__4CBmxFP7CEntityUc
@@ -1517,7 +1517,7 @@ main:
   - nullsub_428__Fv
   flags: -O4,p -pragma 'cpp_extensions on'
   constants:
-    EXTRA_HELI_ROTOR_SPIN_SPEED_MULT$10321: 0x00667564
+    EXTRA_HELI_ROTOR_SPIN_SPEED_MULT$10329: 0x00667564
 - src: src/Game/Vehicles/Transmission.cpp
   matched:
   - CalculateGearForSimpleCar__13cTransmissionFfRUc
@@ -1552,23 +1552,23 @@ main:
   - WaterLevelInitialise__11CWaterLevelFv
   flags: -O4,p -pragma 'cpp_extensions on'
   constants:
-    '@12410': 0x0064BDE0
-    '@12411': 0x0064BDC0
-    '@12412': 0x0064BD90
-    '@5477': 0x005F8AF0
-    '@5478': 0x005F8B00
-    '@5479': 0x00664F98
-    '@5480': 0x005F8B10
-    '@5481': 0x005F8B70
-    '@5482': 0x005F8BD0
-    '@5483': 0x005F8C18
-    '@5484': 0x005F8C28
-    '@5485': 0x00664FA0
-    '@5486': 0x005F8C38
-    '@GUARD@prevBeachBallCreatedPos$12279': 0x0066B4E4
+    '@12418': 0x0064BDE0
+    '@12419': 0x0064BDC0
+    '@12420': 0x0064BD90
+    '@5485': 0x005F8AF0
+    '@5486': 0x005F8B00
+    '@5487': 0x00664F98
+    '@5488': 0x005F8B10
+    '@5489': 0x005F8B70
+    '@5490': 0x005F8BD0
+    '@5491': 0x005F8C18
+    '@5492': 0x005F8C28
+    '@5493': 0x00664FA0
+    '@5494': 0x005F8C38
+    '@GUARD@prevBeachBallCreatedPos$12287': 0x0066B4E4
     gWaterFogIndex: 0x0066B4D4
     gbPlayerIsInsideWaterFog: 0x0066B4D8
-    prevBeachBallCreatedPos$12279: 0x0069EA38
+    prevBeachBallCreatedPos$12287: 0x0069EA38
 - src: src/Game/Vehicles/door.cpp
   matched:
   - GetAngleOpenRatio__5CDoorCFv
@@ -2387,18 +2387,18 @@ main:
   - UpdateMoneyPerDay__8CPickupsFiUs
   - Update__8CPickupsFv
   constants:
-    '@14113': 0x0064D9A0
-    '@14311': 0x00667418
-    '@14312': 0x00667420
-    '@14325': 0x00667428
-    '@14326': 0x00667430
-    '@14338': 0x00667438
-    '@14339': 0x00667440
-    '@14393': 0x00667448
-    '@14394': 0x00667450
-    '@14403': 0x00667458
-    '@14404': 0x00667460
-    '@14405': 0x00667468
+    '@14121': 0x0064D9A0
+    '@14319': 0x00667418
+    '@14320': 0x00667420
+    '@14333': 0x00667428
+    '@14334': 0x00667430
+    '@14346': 0x00667438
+    '@14347': 0x00667440
+    '@14401': 0x00667448
+    '@14402': 0x00667450
+    '@14411': 0x00667458
+    '@14412': 0x00667460
+    '@14413': 0x00667468
 - src: src/Game/Control/record.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2483,16 +2483,16 @@ main:
   - __dt__15CTaskSimpleNoneFv
   - __dt__22CTaskSimpleFinishBrainFv
   constants:
-    '@13523': 0x0064C680
-    '@15481': 0x00665260
-    '@15632': 0x0064C7B0
-    '@15909': 0x0064CB10
-    '@16122': 0x0064C600
-    '@16229': 0x0064C640
-    '@16702': 0x00665268
-    '@16763': 0x0064C7D0
-    '@17391': 0x00665298
-    '@17392': 0x0064C7F0
+    '@13531': 0x0064C680
+    '@15489': 0x00665260
+    '@15640': 0x0064C7B0
+    '@15917': 0x0064CB10
+    '@16130': 0x0064C600
+    '@16237': 0x0064C640
+    '@16710': 0x00665268
+    '@16771': 0x0064C7D0
+    '@17399': 0x00665298
+    '@17400': 0x0064C7F0
 - src: src/Game/Control/script10.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2541,8 +2541,8 @@ main:
   - __dt__24CTaskSimpleCarDriveTimedFv
   - __dt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_Fv
   constants:
-    '@13494': 0x00668278
-    '@13495': 0x00668280
+    '@13502': 0x00668278
+    '@13503': 0x00668280
 - src: src/Game/Control/script4.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2589,15 +2589,15 @@ main:
   - UpdateCompareFlag__14CRunningScriptFUc
   - UpdateObjectIndices__11CTheScriptsFv
   constants:
-    '@13248': 0x0064DDC0
-    '@14654': 0x0064DCE0
-    '@15021': 0x0064DD00
-    '@15186': 0x0064DD20
-    '@15644': 0x0064DDA0
-    '@15645': 0x0064DD70
-    '@15646': 0x0064DD40
-    '@GUARD@aTempColPoints$14111': 0x0066C1B8
-    aTempColPoints$14111: 0x00822AD0
+    '@13256': 0x0064DDC0
+    '@14662': 0x0064DCE0
+    '@15029': 0x0064DD00
+    '@15194': 0x0064DD20
+    '@15652': 0x0064DDA0
+    '@15653': 0x0064DD70
+    '@15654': 0x0064DD40
+    '@GUARD@aTempColPoints$14119': 0x0066C1B8
+    aTempColPoints$14119: 0x00822AD0
 - src: src/Game/Control/script9.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -2699,9 +2699,9 @@ main:
   - Shutdown__6CRopesFv
   - Update__6CRopesFv
   constants:
-    '@5690': 0x006506E0
-    '@6781': 0x006506C0
-    RopeNum$8366: 0x0066C438
+    '@5698': 0x006506E0
+    '@6789': 0x006506C0
+    RopeNum$8374: 0x0066C438
 - src: src/Game/Core/TimeCycle.cpp
   matched:
   - AddOne__10CTimeCycleFR4CBoxsifff
@@ -2794,12 +2794,14 @@ main:
   matched:
   - Blood__13CLocalisationFv
   - GermanGame__13CLocalisationFv
+  - Initialise__13CLocalisationFv
   - KillFrenzy__13CLocalisationFv
   - KillPeds__13CLocalisationFv
   - KnockDownPeds__13CLocalisationFv
   - PedsOnFire__13CLocalisationFv
   - Porn__13CLocalisationFv
   - SetFrenchGame__13CLocalisationFv
+  - SetNormalGame__13CLocalisationFv
   - ShootLimbs__13CLocalisationFv
   - StealFromDeadPed__13CLocalisationFv
 - src: src/Game/Core/references.cpp
@@ -3392,39 +3394,39 @@ main:
   - __dt__6CEventFv
   - __nw__6CEventFUi
   constants:
-    '@16097': 0x00624D80
-    '@16098': 0x00624DA0
-    '@16897': 0x0066383C
-    '@17046': 0x00663818
-    '@17175': 0x00663840
-    '@17388': 0x00663480
-    '@17632': 0x00650B60
-    '@18405': 0x00624DC0
-    '@18416': 0x00650C50
-    '@18470': 0x00650D30
-    '@18812': 0x00663284
-    '@18813': 0x00650E10
-    '@19909': 0x0066380C
-    '@20546': 0x00624DE0
-    '@21543': 0x0066385C
-    '@21544': 0x00663860
-    '@21545': 0x00663864
+    '@16105': 0x00624D80
+    '@16106': 0x00624DA0
+    '@16905': 0x0066383C
+    '@17054': 0x00663818
+    '@17183': 0x00663840
+    '@17396': 0x00663480
+    '@17640': 0x00650B60
+    '@18413': 0x00624DC0
+    '@18424': 0x00650C50
+    '@18478': 0x00650D30
+    '@18820': 0x00663284
+    '@18821': 0x00650E10
+    '@19917': 0x0066380C
+    '@20554': 0x00624DE0
+    '@21551': 0x0066385C
+    '@21552': 0x00663860
+    '@21553': 0x00663864
   shared:
-    '@14953': 0x00663988
-    '@16647': 0x006634A4
-    '@21546': 0x00663848
-    '@21892': 0x006632C0
-    '@21893': 0x00663308
-    '@21894': 0x00663360
-    '@23235': 0x00663758
+    '@14961': 0x00663988
+    '@16655': 0x006634A4
+    '@21554': 0x00663848
+    '@21900': 0x006632C0
+    '@21901': 0x00663308
+    '@21902': 0x00663360
+    '@23243': 0x00663758
   copies:
     AccountForPedDamageStats__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponse:
-      '@14953': 0x00663364
+      '@14961': 0x00663364
   borrows:
     AffectsPed__15CEventAttractorCFP4CPed:
-      '@18812': 0x00663798
+      '@18820': 0x00663798
     CalcForcesAndAnims__18CEventKnockOffBikeFP4CPed:
-      '@18812': 0x00663798
+      '@18820': 0x00663798
 - src: src/Game/EventHandler/EventHandler.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -4500,10 +4502,10 @@ main:
   - UpdateInTunnelness__8CWeatherFv
   - UpdateWeatherRegion__8CWeatherFP7CVector
   constants:
-    '@GUARD@TunnelEnd1$7773': 0x0066BED8
-    '@GUARD@TunnelEnd2$7776': 0x0066BEDC
-    TunnelEnd1$7773: 0x007C3D48
-    TunnelEnd2$7776: 0x007C3D58
+    '@GUARD@TunnelEnd1$7781': 0x0066BED8
+    '@GUARD@TunnelEnd2$7784': 0x0066BEDC
+    TunnelEnd1$7781: 0x007C3D48
+    TunnelEnd2$7784: 0x007C3D58
 - src: src/Game/RwStuff/NodeNamePlugin.cpp
   matched:
   - GetFrameNodeName__FP7RwFrame
@@ -5375,40 +5377,40 @@ main:
   - __dt__35CTaskComplexLeaveCarAsPassengerWaitFv
   - __dt__36CTaskComplexEnterCarAsPassengerTimedFv
   constants:
-    '@15421': 0x00663AA4
-    '@15422': 0x00663AA8
-    '@15424': 0x00663A88
-    '@15425': 0x00663AAC
-    '@15873': 0x00667FC0
-    '@16861': 0x006254E8
-    '@16862': 0x006254F8
-    '@18446': 0x006636D4
-    '@18799': 0x00625510
-    '@19622': 0x00625538
-    '@19623': 0x00625548
-    '@19624': 0x00625558
-    '@20311': 0x006634C0
-    '@20516': 0x00663500
-    '@20517': 0x0066328C
-    '@20518': 0x00663520
-    '@20519': 0x00663524
-    BASE_GETIN_ALPHA$15310: 0x00667FB8
+    '@15429': 0x00663AA4
+    '@15430': 0x00663AA8
+    '@15432': 0x00663A88
+    '@15433': 0x00663AAC
+    '@15881': 0x00667FC0
+    '@16869': 0x006254E8
+    '@16870': 0x006254F8
+    '@18454': 0x006636D4
+    '@18807': 0x00625510
+    '@19630': 0x00625538
+    '@19631': 0x00625548
+    '@19632': 0x00625558
+    '@20319': 0x006634C0
+    '@20524': 0x00663500
+    '@20525': 0x0066328C
+    '@20526': 0x00663520
+    '@20527': 0x00663524
+    BASE_GETIN_ALPHA$15318: 0x00667FB8
     MOVEMENT_CAPS: 0x00651208
     MOVEMENT_RATES: 0x006511F8
-    xAxis$20242: 0x00651228
-    zAxis$20243: 0x00651238
-    zAxis$20392: 0x00651248
+    xAxis$20250: 0x00651228
+    zAxis$20251: 0x00651238
+    zAxis$20400: 0x00651248
   shared:
-    '@15419': 0x006637E0
-    '@15420': 0x00663758
-    '@15423': 0x006632C0
-    '@17622': 0x006638E4
-    '@18445': 0x006635FC
-    '@20018': 0x0066364C
-    '@21456': 0x006633E8
+    '@15427': 0x006637E0
+    '@15428': 0x00663758
+    '@15431': 0x006632C0
+    '@17630': 0x006638E4
+    '@18453': 0x006635FC
+    '@20026': 0x0066364C
+    '@21464': 0x006633E8
   borrows:
     ProcessPed__19CTaskSimpleCarDriveFP4CPed:
-      '@15420': 0x00663304
+      '@15428': 0x00663304
 - src: src/Game/Task/TaskCarAccessories.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -5674,26 +5676,26 @@ main:
   - __dt__41CTaskComplexCarSlowBeDraggedOutAndStandUpFv
   - __dt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFv
   constants:
-    '@15530': 0x006634FC
-    '@15575': 0x006636BC
-    '@16008': 0x006636C0
-    '@18158': 0x00663700
-    '@18160': 0x00663704
-    '@18163': 0x006636F8
-    '@18271': 0x006636FC
-    '@19182': 0x0066354C
-    '@20273': 0x006636CC
-    '@20670': 0x00663534
+    '@15538': 0x006634FC
+    '@15583': 0x006636BC
+    '@16016': 0x006636C0
+    '@18166': 0x00663700
+    '@18168': 0x00663704
+    '@18171': 0x006636F8
+    '@18279': 0x006636FC
+    '@19190': 0x0066354C
+    '@20281': 0x006636CC
+    '@20678': 0x00663534
   shared:
-    '@16428': 0x0066351C
-    '@16789': 0x00663508
-    '@18159': 0x00663298
-    '@18161': 0x0066353C
-    '@18162': 0x006634A4
-    '@18164': 0x006632C0
-    '@18751': 0x00663320
-    '@18752': 0x00663284
-    '@18753': 0x00663500
+    '@16436': 0x0066351C
+    '@16797': 0x00663508
+    '@18167': 0x00663298
+    '@18169': 0x0066353C
+    '@18170': 0x006634A4
+    '@18172': 0x006632C0
+    '@18759': 0x00663320
+    '@18760': 0x00663284
+    '@18761': 0x00663500
 - src: src/Game/Task/TaskCarUtils.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
@@ -5730,28 +5732,28 @@ main:
   - __ct__28CTaskUtilityLineUpPedWithCarFRC7CVectoriii
   - __dt__28CTaskUtilityLineUpPedWithCarFv
   constants:
-    '@12970': 0x00663690
-    '@13360': 0x006636D0
-    '@15612': 0x006636AC
-    '@15613': 0x006636B0
+    '@12978': 0x00663690
+    '@13368': 0x006636D0
+    '@15620': 0x006636AC
+    '@15621': 0x006636B0
   shared:
-    '@12370': 0x0066352C
-    '@12967': 0x00663498
-    '@12968': 0x006632C0
-    '@12969': 0x0066367C
-    '@12971': 0x00663620
-    '@15611': 0x0066364C
+    '@12378': 0x0066352C
+    '@12975': 0x00663498
+    '@12976': 0x006632C0
+    '@12977': 0x0066367C
+    '@12979': 0x00663620
+    '@15619': 0x0066364C
   borrows:
     GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi:
-      '@12969:GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi:1bc': 0x006636A8
+      '@12977:GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi:1bc': 0x006636A8
   copies:
     GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi:
-      '@12969': 0x00663694
-      '@12970': 0x006636A4
+      '@12977': 0x00663694
+      '@12978': 0x006636A4
     IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask:
-      '@12969:IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask:294': 0x00663694
-      '@12969:IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask:3a8': 0x00663694
-      '@12969:IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask:3c4': 0x00663694
+      '@12977:IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask:294': 0x00663694
+      '@12977:IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask:3a8': 0x00663694
+      '@12977:IsPlayerToQuitCarEnter__13CCarEnterExitFRC4CPedRC8CVehicleiP5CTask:3c4': 0x00663694
 - src: src/Game/Task/TaskCollisionResponse.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -5881,7 +5883,7 @@ main:
   - __dt__36CTaskComplexWalkRoundBuildingAttemptFv
   - __dt__42CTaskComplexDiveFromAttachedEntityAndGetUpFv
   constants:
-    '@15783': 0x006512A0
+    '@15791': 0x006512A0
     '@STRING@__ct__18CTaskSimpleHitWallFv': 0x006512C8
     '@STRING@__ct__24CTaskSimpleHitFromBehindFv': 0x006512D0
   shared:
@@ -6039,60 +6041,60 @@ main:
   - __dt__29CTaskComplexProstituteSolicitFv
   - __dt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_Fv
   constants:
-    '@14316': 0x006682E0
-    '@14796': 0x006682E8
-    '@14797': 0x006682F0
-    '@14799': 0x006682F8
-    '@14800': 0x00626918
-    '@14801': 0x0066399C
-    '@15510': 0x00668308
-    '@16812': 0x00663A04
-    '@16813': 0x00663A08
-    '@16814': 0x00668310
-    '@16815': 0x00668318
-    '@16816': 0x00668320
-    '@16817': 0x00626930
-    '@16818': 0x00651E20
-    '@16819': 0x00651DF0
-    '@17601': 0x00668328
-    '@18428': 0x00668340
-    '@18589': 0x00668348
-    '@18590': 0x00668350
-    '@18618': 0x00668358
-    '@18840': 0x00668360
-    '@18841': 0x00668368
-    '@18842': 0x00626968
-    '@18843': 0x00626978
-    '@18945': 0x00668370
-    '@18997': 0x00626990
-    '@19075': 0x00668378
-    '@19076': 0x00668380
-    '@19114': 0x00668388
-    '@19382': 0x00663A10
-    '@19384': 0x00668390
-    '@19385': 0x00668398
-    '@19769': 0x006269A0
-    '@19962': 0x006683A0
-    '@20076': 0x006683A8
-    '@20077': 0x006683B0
-    '@20561': 0x006269B8
-    '@20562': 0x006683B8
-    '@20563': 0x006683C0
-    '@20564': 0x006683C8
-    '@20565': 0x006269C8
+    '@14324': 0x006682E0
+    '@14804': 0x006682E8
+    '@14805': 0x006682F0
+    '@14807': 0x006682F8
+    '@14808': 0x00626918
+    '@14809': 0x0066399C
+    '@15518': 0x00668308
+    '@16820': 0x00663A04
+    '@16821': 0x00663A08
+    '@16822': 0x00668310
+    '@16823': 0x00668318
+    '@16824': 0x00668320
+    '@16825': 0x00626930
+    '@16826': 0x00651E20
+    '@16827': 0x00651DF0
+    '@17609': 0x00668328
+    '@18436': 0x00668340
+    '@18597': 0x00668348
+    '@18598': 0x00668350
+    '@18626': 0x00668358
+    '@18848': 0x00668360
+    '@18849': 0x00668368
+    '@18850': 0x00626968
+    '@18851': 0x00626978
+    '@18953': 0x00668370
+    '@19005': 0x00626990
+    '@19083': 0x00668378
+    '@19084': 0x00668380
+    '@19122': 0x00668388
+    '@19390': 0x00663A10
+    '@19392': 0x00668390
+    '@19393': 0x00668398
+    '@19777': 0x006269A0
+    '@19970': 0x006683A0
+    '@20084': 0x006683A8
+    '@20085': 0x006683B0
+    '@20569': 0x006269B8
+    '@20570': 0x006683B8
+    '@20571': 0x006683C0
+    '@20572': 0x006683C8
+    '@20573': 0x006269C8
   shared:
-    '@14798': 0x00663988
-    '@14802': 0x00663798
-    '@15300': 0x006636CC
-    '@15766': 0x00663848
-    '@16811': 0x00663574
-    '@18321': 0x006639E8
-    '@19383': 0x00663A14
+    '@14806': 0x00663988
+    '@14810': 0x00663798
+    '@15308': 0x006636CC
+    '@15774': 0x00663848
+    '@16819': 0x00663574
+    '@18329': 0x006639E8
+    '@19391': 0x00663A14
   borrows:
     CalcMoveRatio__23CTaskComplexTrackEntityFP4CPed:
-      '@15300': 0x00663854
+      '@15308': 0x00663854
     CreateFirstSubTask__23CTaskComplexSignalAtPedFP4CPed:
-      '@14801': 0x006636F8
+      '@14809': 0x006636F8
 - src: src/Game/Task/TaskGoTo.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6318,44 +6320,44 @@ main:
   - __dt__39CTaskComplexGoToPointAndStandStillTimedFv
   - __dt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_Fv
   constants:
-    '@15259': 0x0066368C
-    '@15260': 0x006255D8
-    '@15687': 0x006255F0
-    '@17222': 0x0066369C
-    '@20412': 0x0066388C
-    '@20731': 0x00625600
-    '@21055': 0x00663888
-    '@24590': 0x0066384C
-    '@24823': 0x00625610
-    '@GUARD@fMinAvoidDistAndABit$20782': 0x0066C4F8
+    '@15267': 0x0066368C
+    '@15268': 0x006255D8
+    '@15695': 0x006255F0
+    '@17230': 0x0066369C
+    '@20420': 0x0066388C
+    '@20739': 0x00625600
+    '@21063': 0x00663888
+    '@24598': 0x0066384C
+    '@24831': 0x00625610
+    '@GUARD@fMinAvoidDistAndABit$20790': 0x0066C4F8
     '@STRING@Clear__19CAnimNameDescriptorFv': 0x006513A0
     '@STRING@Clear__19CAnimNameDescriptorFv@0': 0x00651398
     '@STRING@IsEmpty__19CAnimNameDescriptorCFv': 0x006513A8
-    fMinAvoidDistAndABit$20782: 0x00651360
+    fMinAvoidDistAndABit$20790: 0x00651360
     g_PedIkDiffDot: 0x006512E8
   shared:
-    '@15557': 0x006633F0
-    '@15606': 0x0066367C
-    '@16024': 0x0066347C
-    '@17221': 0x00663698
-    '@17372': 0x006633E8
-    '@17482': 0x006632C0
-    '@19358': 0x0066364C
-    '@21732': 0x006636CC
-    '@22528': 0x006635FC
+    '@15565': 0x006633F0
+    '@15614': 0x0066367C
+    '@16032': 0x0066347C
+    '@17229': 0x00663698
+    '@17380': 0x006633E8
+    '@17490': 0x006632C0
+    '@19366': 0x0066364C
+    '@21740': 0x006636CC
+    '@22536': 0x006635FC
     '@STRING@__ct__22CTaskSimpleScratchHeadFv': 0x00650A98
   borrows:
     ControlSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_FP4CPed:
-      '@22528': 0x00663798
+      '@22536': 0x00663798
     CreateFirstSubTask__34CTaskComplexInvestigateDisturbanceFP4CPed:
-      '@22528': 0x00663798
+      '@22536': 0x00663798
     CreateNextSubTask__27CTaskComplexGotoDoorAndOpenFP4CPed:
-      '@22528': 0x00663CB0
+      '@22536': 0x00663CB0
     ProcessPed__23CTaskSimpleSlideToCoordFP4CPed:
-      '@19358': 0x00663764
+      '@19366': 0x00663764
   copies:
     CreateFirstSubTask__34CTaskComplexInvestigateDisturbanceFP4CPed:
-      '@17221': 0x00663858
+      '@17229': 0x00663858
 - src: src/Game/Task/TaskInterior.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6568,96 +6570,96 @@ main:
   - __dt__24CTaskComplexInAirAndLandFv
   - __dt__30CTaskComplexGetUpAndStandStillFv
   constants:
-    '@13572': 0x006635EC
-    '@14064': 0x006635E4
-    '@14065': 0x006635E8
-    '@14637': 0x00663588
-    '@14705': 0x00626308
-    '@15049': 0x00663868
-    '@15887': 0x006635D0
-    '@16117': 0x006635BC
-    '@16118': 0x006635B8
-    '@16357': 0x006635E0
-    '@17115': 0x00651A20
-    '@17406': 0x00663A98
-    '@17411': 0x00663AA0
-    '@18683': 0x00663548
-    '@18684': 0x006634C8
-    '@18686': 0x00663550
-    '@18687': 0x00663554
-    '@18688': 0x00663270
-    '@18689': 0x00663558
-    '@18690': 0x0066355C
-    '@18692': 0x00663560
-    '@18693': 0x00663564
-    '@18694': 0x00663568
-    '@18695': 0x00663570
-    '@18698': 0x006634B8
-    '@18699': 0x00663578
-    '@18702': 0x0066357C
-    '@18703': 0x00663584
-    '@18706': 0x00663528
-    '@20325': 0x00626350
-    '@20326': 0x00626360
-    '@20398': 0x00668260
-    '@20399': 0x00668268
-    '@20400': 0x00663804
-    '@20401': 0x00626370
-    '@20402': 0x00626380
-    '@GUARD@offset$20350': 0x0066C654
-    JETPACK_STATIC_NOZZLE_HEADING_LIMIT$20163: 0x00668254
-    JETPACK_STATIC_NOZZLE_HEADING_MULT$20164: 0x00668258
-    JETPACK_STATIC_NOZZLE_ROTATE_PERIOD$20165: 0x0066825C
+    '@13580': 0x006635EC
+    '@14072': 0x006635E4
+    '@14073': 0x006635E8
+    '@14645': 0x00663588
+    '@14713': 0x00626308
+    '@15057': 0x00663868
+    '@15895': 0x006635D0
+    '@16125': 0x006635BC
+    '@16126': 0x006635B8
+    '@16365': 0x006635E0
+    '@17123': 0x00651A20
+    '@17414': 0x00663A98
+    '@17419': 0x00663AA0
+    '@18691': 0x00663548
+    '@18692': 0x006634C8
+    '@18694': 0x00663550
+    '@18695': 0x00663554
+    '@18696': 0x00663270
+    '@18697': 0x00663558
+    '@18698': 0x0066355C
+    '@18700': 0x00663560
+    '@18701': 0x00663564
+    '@18702': 0x00663568
+    '@18703': 0x00663570
+    '@18706': 0x006634B8
+    '@18707': 0x00663578
+    '@18710': 0x0066357C
+    '@18711': 0x00663584
+    '@18714': 0x00663528
+    '@20333': 0x00626350
+    '@20334': 0x00626360
+    '@20406': 0x00668260
+    '@20407': 0x00668268
+    '@20408': 0x00663804
+    '@20409': 0x00626370
+    '@20410': 0x00626380
+    '@GUARD@offset$20358': 0x0066C654
+    JETPACK_STATIC_NOZZLE_HEADING_LIMIT$20171: 0x00668254
+    JETPACK_STATIC_NOZZLE_HEADING_MULT$20172: 0x00668258
+    JETPACK_STATIC_NOZZLE_ROTATE_PERIOD$20173: 0x0066825C
     MAX_PLAYER_DOWNTIME: 0x006681D8
     aTempPedColPts: 0x00857570
-    offset$20350: 0x00857C70
+    offset$20358: 0x00857C70
   shared:
-    '@13570': 0x00663308
-    '@13571': 0x00663320
-    '@13617': 0x00663500
-    '@14635': 0x00663318
-    '@14852': 0x00663764
-    '@14897': 0x00663798
-    '@15483': 0x00663304
-    '@15793': 0x006634A4
-    '@16119': 0x0066353C
-    '@16120': 0x006635CC
-    '@16121': 0x006635C8
-    '@17407': 0x006637E0
-    '@17408': 0x006632C0
-    '@17409': 0x00663A88
-    '@17410': 0x00663A58
-    '@17474': 0x006635B0
-    '@18685': 0x0066354C
-    '@18691': 0x00663508
-    '@18696': 0x00663360
-    '@18697': 0x00663574
-    '@18700': 0x0066352C
-    '@18701': 0x00663580
-    '@18704': 0x006633F0
-    '@18705': 0x00663590
+    '@13578': 0x00663308
+    '@13579': 0x00663320
+    '@13625': 0x00663500
+    '@14643': 0x00663318
+    '@14860': 0x00663764
+    '@14905': 0x00663798
+    '@15491': 0x00663304
+    '@15801': 0x006634A4
+    '@16127': 0x0066353C
+    '@16128': 0x006635CC
+    '@16129': 0x006635C8
+    '@17415': 0x006637E0
+    '@17416': 0x006632C0
+    '@17417': 0x00663A88
+    '@17418': 0x00663A58
+    '@17482': 0x006635B0
+    '@18693': 0x0066354C
+    '@18699': 0x00663508
+    '@18704': 0x00663360
+    '@18705': 0x00663574
+    '@18708': 0x0066352C
+    '@18709': 0x00663580
+    '@18712': 0x006633F0
+    '@18713': 0x00663590
   borrows:
     CreateColModel__16CTaskSimpleClimbFv:
-      '@14852': 0x006634FC
+      '@14860': 0x006634FC
     ProcessPed__18CTaskSimpleJetPackFP4CPed:
-      '@14852': 0x00663988
+      '@14860': 0x00663988
     RenderJetPack__18CTaskSimpleJetPackFP4CPed:
-      '@17409': 0x006636EC
+      '@17417': 0x006636EC
   copies:
     CreateColModel__16CTaskSimpleClimbFv:
-      '@13617:CreateColModel__16CTaskSimpleClimbFv:c58': 0x006635A0
-      '@14064': 0x0066359C
-      '@14065': 0x0066356C
-      '@14065:CreateColModel__16CTaskSimpleClimbFv:c74': 0x006635A4
-      '@14635:CreateColModel__16CTaskSimpleClimbFv:8a0': 0x00663594
-      '@14897': 0x0066358C
-      '@17406': 0x00663598
+      '@13625:CreateColModel__16CTaskSimpleClimbFv:c58': 0x006635A0
+      '@14072': 0x0066359C
+      '@14073': 0x0066356C
+      '@14073:CreateColModel__16CTaskSimpleClimbFv:c74': 0x006635A4
+      '@14643:CreateColModel__16CTaskSimpleClimbFv:8a0': 0x00663594
+      '@14905': 0x0066358C
+      '@17414': 0x00663598
     GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf:
-      '@14064': 0x00663A74
-      '@16357': 0x00663A9C
+      '@14072': 0x00663A74
+      '@16365': 0x00663A9C
     Launch__15CTaskSimpleJumpFP4CPed:
-      '@14852': 0x006635B4
-      '@14897': 0x006635C4
+      '@14860': 0x006635B4
+      '@14905': 0x006635C4
 - src: src/Game/Task/TaskPartner.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6769,21 +6771,21 @@ main:
   - __dt__15CTaskSimpleSwimFv
   - __dt__23CTaskSimplePlayerOnFootFv
   constants:
-    '@12113': 0x00625620
-    '@13731': 0x00625640
-    '@15676': 0x006638A4
-    '@16427': 0x006513E0
-    '@17198': 0x006256B0
-    SWIM_AI_PED_MOVESPEED_MULT$15731: 0x00667FF4
-    fStandUpBlendDelta$14423: 0x00667FE8
-    lastIdlePlayed$13733: 0x00667FE4
-    timeLastIdlePlayed$13732: 0x0066C4FC
+    '@12121': 0x00625620
+    '@13739': 0x00625640
+    '@15684': 0x006638A4
+    '@16435': 0x006513E0
+    '@17206': 0x006256B0
+    SWIM_AI_PED_MOVESPEED_MULT$15739: 0x00667FF4
+    fStandUpBlendDelta$14431: 0x00667FE8
+    lastIdlePlayed$13741: 0x00667FE4
+    timeLastIdlePlayed$13740: 0x0066C4FC
   shared:
-    '@13833': 0x006635FC
-    '@14242': 0x0066353C
-    '@15667': 0x006632C0
-    '@16424': 0x00663540
-    '@16425': 0x00663758
+    '@13841': 0x006635FC
+    '@14250': 0x0066353C
+    '@15675': 0x006632C0
+    '@16432': 0x00663540
+    '@16433': 0x00663758
 - src: src/Game/Task/TaskPolice.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6915,19 +6917,19 @@ main:
   - __ct__6CPlaneFiUc
   - __dt__6CPlaneFv
   constants:
-    '@10680': 0x00663A00
-    '@10682': 0x00663954
-    '@10877': 0x006639AC
-    TEST_SLIDE_DOOR_CODE$12895: 0x0066C1C8
+    '@10688': 0x00663A00
+    '@10690': 0x00663954
+    '@10885': 0x006639AC
+    TEST_SLIDE_DOOR_CODE$12903: 0x0066C1C8
   shared:
-    '@10681': 0x0066346C
-    '@10875': 0x00663798
-    '@10876': 0x00663988
-    '@10878': 0x00663360
-    '@10879': 0x006639E8
-    '@11126': 0x00663BA8
-    '@12843': 0x006639B0
-    '@13932': 0x00663308
+    '@10689': 0x0066346C
+    '@10883': 0x00663798
+    '@10884': 0x00663988
+    '@10886': 0x00663360
+    '@10887': 0x006639E8
+    '@11134': 0x00663BA8
+    '@12851': 0x006639B0
+    '@13940': 0x00663308
 - src: src/Game/Vehicles/WaterCreatures.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -6995,66 +6997,66 @@ main:
   - Update__7CWeaponFP4CPed
   - __ct__7CWeaponF11eWeaponTypei
   constants:
-    '@11956': 0x00663478
-    '@11957': 0x00663474
-    '@13209': 0x006634BC
-    '@13304': 0x006634C4
-    '@15292': 0x00663510
-    '@15678': 0x006634E4
-    '@15679': 0x006634E0
-    '@15680': 0x006634E8
-    '@16059': 0x005F79D8
-    '@16060': 0x00663514
-    '@16061': 0x00663518
-    '@16237': 0x006634F0
-    '@16238': 0x006634F4
-    '@16239': 0x006634EC
-    '@16558': 0x006634CC
-    '@16559': 0x006634D0
-    '@17295': 0x00663770
-    '@17298': 0x00663778
-    '@17299': 0x0066377C
-    '@17300': 0x00663780
-    '@17301': 0x00663784
-    '@17302': 0x0066378C
-    '@17694': 0x006634B4
-    '@19383': 0x0066376C
-    '@19942': 0x00663428
-    '@20178': 0x005F79E8
-    '@20179': 0x005F79F8
-    '@20180': 0x005F7A08
+    '@11964': 0x00663478
+    '@11965': 0x00663474
+    '@13217': 0x006634BC
+    '@13312': 0x006634C4
+    '@15300': 0x00663510
+    '@15686': 0x006634E4
+    '@15687': 0x006634E0
+    '@15688': 0x006634E8
+    '@16067': 0x005F79D8
+    '@16068': 0x00663514
+    '@16069': 0x00663518
+    '@16245': 0x006634F0
+    '@16246': 0x006634F4
+    '@16247': 0x006634EC
+    '@16566': 0x006634CC
+    '@16567': 0x006634D0
+    '@17303': 0x00663770
+    '@17306': 0x00663778
+    '@17307': 0x0066377C
+    '@17308': 0x00663780
+    '@17309': 0x00663784
+    '@17310': 0x0066378C
+    '@17702': 0x006634B4
+    '@19391': 0x0066376C
+    '@19950': 0x00663428
+    '@20186': 0x005F79E8
+    '@20187': 0x005F79F8
+    '@20188': 0x005F7A08
   shared:
-    '@11954': 0x00663360
-    '@11955': 0x006632C0
-    '@11958': 0x00663364
-    '@11959': 0x00663284
-    '@11961': 0x00663320
-    '@13201': 0x00663788
-    '@13203': 0x00663308
-    '@13303': 0x006634C0
-    '@13305': 0x0066333C
-    '@13306': 0x006634C8
-    '@16560': 0x00663470
-    '@17296': 0x0066351C
-    '@17297': 0x00663774
-    '@19208': 0x00663540
-    '@20015': 0x006634F8
+    '@11962': 0x00663360
+    '@11963': 0x006632C0
+    '@11966': 0x00663364
+    '@11967': 0x00663284
+    '@11969': 0x00663320
+    '@13209': 0x00663788
+    '@13211': 0x00663308
+    '@13311': 0x006634C0
+    '@13313': 0x0066333C
+    '@13314': 0x006634C8
+    '@16568': 0x00663470
+    '@17304': 0x0066351C
+    '@17305': 0x00663774
+    '@19216': 0x00663540
+    '@20023': 0x006634F8
   copies:
     FireFixedMachineGuns__8CVehicleFv:
-      '@13304': 0x00663768
+      '@13312': 0x00663768
     FireOneInstantHitRound__FP7CVectorP7CVectori:
-      '@13304': 0x00663768
+      '@13312': 0x00663768
   borrows:
     EvaluateTargetForHeatSeekingMissile__7CWeaponFP7CEntityR7CVectorR7CVectorfbP7CEntity:
-      '@11958': 0x006634FC
+      '@11966': 0x006634FC
     FireFixedMachineGuns__8CVehicleFv:
-      '@11958': 0x00663764
+      '@11966': 0x00663764
     FireInstantHitFromCar__7CWeaponFP8CVehiclebb:
-      '@11958': 0x00663764
-      '@11959': 0x006635FC
-      '@13303': 0x00663710
+      '@11966': 0x00663764
+      '@11967': 0x006635FC
+      '@13311': 0x00663710
     Update__7CWeaponFP4CPed:
-      '@16560': 0x00663508
+      '@16568': 0x00663508
 - src: src/Game/Animation/CutsceneMgr.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7070,8 +7072,8 @@ main:
   - RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
   - Update__12CCutsceneMgrFv
   constants:
-    '@4421': 0x006000D0
-    '@4422': 0x006000E0
+    '@4429': 0x006000D0
+    '@4430': 0x006000E0
     bEverythingRemoved: 0x0066C198
     gNumPlayerWeapons: 0x0066C19C
     gPlayerAmmo: 0x0081CE60
@@ -7135,15 +7137,15 @@ main:
   - UpdateRadioVolumes__20CAERadioTrackManagerFv
   - __dt__5CRGBAFv
   constants:
-    '@4961': 0x00655A50
-    '@5345': 0x00655A70
-    '@5418': 0x00668990
-    '@5419': 0x00668998
-    '@5478': 0x006689A0
-    '@5479': 0x006689A8
-    '@6155': 0x00655A90
-    '@6315': 0x00655AB0
-    OldPlayTime$4859: 0x00668988
+    '@4969': 0x00655A50
+    '@5353': 0x00655A70
+    '@5426': 0x00668990
+    '@5427': 0x00668998
+    '@5486': 0x006689A0
+    '@5487': 0x006689A8
+    '@6163': 0x00655A90
+    '@6323': 0x00655AB0
+    OldPlayTime$4867: 0x00668988
 - src: src/Game/Control/cheat.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7266,42 +7268,42 @@ main:
   - __ct__7CVectorFRC7CVector
   - __ml__FRC7CVectorf
   constants:
-    '@10253': 0x006637E0
-    '@10254': 0x00657E80
-    '@10422': 0x0064A8C0
-    '@10430': 0x0064A8E0
-    '@10439': 0x0064A900
-    '@10443': 0x00668DE0
-    '@10444': 0x0064A920
-    '@10445': 0x00668DE8
-    '@10446': 0x0064A930
-    '@10447': 0x0064A940
-    '@10448': 0x0064A950
-    '@10449': 0x0064A960
-    '@10463': 0x0064A970
-    '@10475': 0x0064A990
-    '@10488': 0x0064A9B0
-    '@10492': 0x00668DF0
-    '@10493': 0x00668DF8
-    '@10576': 0x0064A9D0
-    '@10581': 0x00668E00
-    '@10582': 0x00668E08
-    '@10583': 0x0064A9F0
-    '@10584': 0x00668E10
-    '@10585': 0x0064AA00
-    '@10586': 0x00668E18
-    '@10587': 0x00668E20
-    '@10588': 0x0064AA10
-    '@10589': 0x0064AA20
-    '@10590': 0x00668E28
-    '@10612': 0x0064AA30
-    '@10616': 0x0064AA58
-    '@10617': 0x00668E30
-    '@10618': 0x0064AA68
-    '@10619': 0x0064AA78
-    '@10620': 0x0064AA88
-    '@10621': 0x0064AA98
-    '@10666': 0x00663A44
+    '@10261': 0x006637E0
+    '@10262': 0x00657E80
+    '@10430': 0x0064A8C0
+    '@10438': 0x0064A8E0
+    '@10447': 0x0064A900
+    '@10451': 0x00668DE0
+    '@10452': 0x0064A920
+    '@10453': 0x00668DE8
+    '@10454': 0x0064A930
+    '@10455': 0x0064A940
+    '@10456': 0x0064A950
+    '@10457': 0x0064A960
+    '@10471': 0x0064A970
+    '@10483': 0x0064A990
+    '@10496': 0x0064A9B0
+    '@10500': 0x00668DF0
+    '@10501': 0x00668DF8
+    '@10584': 0x0064A9D0
+    '@10589': 0x00668E00
+    '@10590': 0x00668E08
+    '@10591': 0x0064A9F0
+    '@10592': 0x00668E10
+    '@10593': 0x0064AA00
+    '@10594': 0x00668E18
+    '@10595': 0x00668E20
+    '@10596': 0x0064AA10
+    '@10597': 0x0064AA20
+    '@10598': 0x00668E28
+    '@10620': 0x0064AA30
+    '@10624': 0x0064AA58
+    '@10625': 0x00668E30
+    '@10626': 0x0064AA68
+    '@10627': 0x0064AA78
+    '@10628': 0x0064AA88
+    '@10629': 0x0064AA98
+    '@10674': 0x00663A44
 - src: src/Game/Control/darkel.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7376,24 +7378,24 @@ main:
   - __ct__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FiPCc
   - __dt__26CTaskSimpleUninterruptableFv
   constants:
-    '@14264': 0x00626080
-    '@16146': 0x00626090
-    '@16150': 0x006260B0
-    '@16154': 0x006260D0
-    '@16158': 0x006260F0
-    '@16162': 0x00626110
-    '@16164': 0x006680D0
-    '@16165': 0x006680D8
-    '@16166': 0x006680E0
-    '@16167': 0x006680E8
-    '@16168': 0x006680F0
-    '@16189': 0x006680F8
-    '@16190': 0x00668100
-    '@16191': 0x00668108
-    '@16192': 0x00668110
-    fBehind$15557: 0x006680C0
-    fInfront$15556: 0x006680C8
-    fUp$15555: 0x006680C4
+    '@14272': 0x00626080
+    '@16154': 0x00626090
+    '@16158': 0x006260B0
+    '@16162': 0x006260D0
+    '@16166': 0x006260F0
+    '@16170': 0x00626110
+    '@16172': 0x006680D0
+    '@16173': 0x006680D8
+    '@16174': 0x006680E0
+    '@16175': 0x006680E8
+    '@16176': 0x006680F0
+    '@16197': 0x006680F8
+    '@16198': 0x00668100
+    '@16199': 0x00668108
+    '@16200': 0x00668110
+    fBehind$15565: 0x006680C0
+    fInfront$15564: 0x006680C8
+    fUp$15563: 0x006680C4
 - src: src/Game/Control/garages.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7460,10 +7462,10 @@ main:
   - __ct__7CGarageFv
   - __dt__7CGarageFv
   constants:
-    '@10689': 0x0064DBA0
-    '@11666': 0x0064DBD0
-    '@7166': 0x0064DA00
-    GarageToBeTidied$6812: 0x0066C0B8
+    '@10697': 0x0064DBA0
+    '@11674': 0x0064DBD0
+    '@7174': 0x0064DA00
+    GarageToBeTidied$6820: 0x0066C0B8
 - src: src/Game/Control/roadblocks.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7500,7 +7502,7 @@ main:
   - StartNewStreamedScript__16CStreamedScriptsFi
   - UseSwitchJumpTable__11CTheScriptsFPi
   constants:
-    '@14973': 0x00668588
+    '@14981': 0x00668588
 - src: src/Game/Control/script8.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7648,98 +7650,98 @@ main:
   - UpdateStatsWhenSwimming__6CStatsFbb
   - UpdateStatsWhenWeaponHit__6CStatsFi
   constants:
-    '@6028': 0x00666F80
-    '@6029': 0x00666F88
-    '@6030': 0x00666F90
-    '@6031': 0x00666F98
-    '@6032': 0x00666FA0
-    '@6033': 0x00666FA8
-    '@6034': 0x00666FB0
-    '@6035': 0x00666FB8
-    '@6036': 0x00666FC0
-    '@6037': 0x00666FC8
-    '@6038': 0x00666FD0
-    '@6039': 0x00666FD8
-    '@6040': 0x00666FE0
-    '@6041': 0x00666FE8
-    '@6042': 0x00666FF0
-    '@6043': 0x00666FF8
-    '@6044': 0x00667000
-    '@6045': 0x00667008
-    '@6046': 0x00667010
-    '@6047': 0x00667018
-    '@6048': 0x00667020
-    '@6049': 0x00667028
-    '@6050': 0x00667030
-    '@6051': 0x00667038
-    '@6052': 0x00667040
-    '@6053': 0x00667048
-    '@6054': 0x00667050
-    '@6055': 0x00667058
-    '@6056': 0x00667060
-    '@6057': 0x00667068
-    '@6058': 0x00667070
-    '@6059': 0x00667078
-    '@6060': 0x00667080
-    '@6061': 0x00667088
-    '@6062': 0x00667090
-    '@6063': 0x00667098
-    '@6064': 0x006670A0
-    '@6065': 0x006670A8
-    '@6066': 0x006670B0
-    '@6067': 0x006670B8
-    '@6068': 0x006670C0
-    '@6069': 0x006670C8
-    '@6070': 0x006670D0
-    '@6071': 0x006670D8
-    '@6072': 0x006670E0
-    '@6073': 0x006670E8
-    '@6074': 0x006670F0
-    '@6075': 0x006670F8
-    '@6076': 0x00667100
-    '@6077': 0x00667108
-    '@6078': 0x00667110
-    '@6079': 0x00667118
-    '@6080': 0x00667120
-    '@6081': 0x00667128
-    '@6082': 0x00667130
-    '@6083': 0x00667138
-    '@6084': 0x00667140
-    '@6085': 0x00667148
-    '@6086': 0x00667150
-    '@6087': 0x00667158
-    '@7681': 0x00667358
-    '@7682': 0x005FF8E0
-    '@7683': 0x0066735C
-    '@7684': 0x005FF8F8
-    '@7685': 0x005FF908
-    '@7686': 0x005FF918
-    '@7708': 0x00667360
-    '@7709': 0x005FF930
-    '@7710': 0x00667364
-    '@7711': 0x005FF948
-    '@7860': 0x006639B0
-    '@7861': 0x00663A1C
-    '@7864': 0x00663308
-    '@7865': 0x006639E8
-    '@8203': 0x0066398C
-    '@8204': 0x00663854
-    dispMessage$7991: 0x0066C044
-    oldRespect_Total$7745: 0x0066736C
-    old_diff_value$7744: 0x00667368
-    pLastVehicle$7869: 0x0066C040
+    '@6036': 0x00666F80
+    '@6037': 0x00666F88
+    '@6038': 0x00666F90
+    '@6039': 0x00666F98
+    '@6040': 0x00666FA0
+    '@6041': 0x00666FA8
+    '@6042': 0x00666FB0
+    '@6043': 0x00666FB8
+    '@6044': 0x00666FC0
+    '@6045': 0x00666FC8
+    '@6046': 0x00666FD0
+    '@6047': 0x00666FD8
+    '@6048': 0x00666FE0
+    '@6049': 0x00666FE8
+    '@6050': 0x00666FF0
+    '@6051': 0x00666FF8
+    '@6052': 0x00667000
+    '@6053': 0x00667008
+    '@6054': 0x00667010
+    '@6055': 0x00667018
+    '@6056': 0x00667020
+    '@6057': 0x00667028
+    '@6058': 0x00667030
+    '@6059': 0x00667038
+    '@6060': 0x00667040
+    '@6061': 0x00667048
+    '@6062': 0x00667050
+    '@6063': 0x00667058
+    '@6064': 0x00667060
+    '@6065': 0x00667068
+    '@6066': 0x00667070
+    '@6067': 0x00667078
+    '@6068': 0x00667080
+    '@6069': 0x00667088
+    '@6070': 0x00667090
+    '@6071': 0x00667098
+    '@6072': 0x006670A0
+    '@6073': 0x006670A8
+    '@6074': 0x006670B0
+    '@6075': 0x006670B8
+    '@6076': 0x006670C0
+    '@6077': 0x006670C8
+    '@6078': 0x006670D0
+    '@6079': 0x006670D8
+    '@6080': 0x006670E0
+    '@6081': 0x006670E8
+    '@6082': 0x006670F0
+    '@6083': 0x006670F8
+    '@6084': 0x00667100
+    '@6085': 0x00667108
+    '@6086': 0x00667110
+    '@6087': 0x00667118
+    '@6088': 0x00667120
+    '@6089': 0x00667128
+    '@6090': 0x00667130
+    '@6091': 0x00667138
+    '@6092': 0x00667140
+    '@6093': 0x00667148
+    '@6094': 0x00667150
+    '@6095': 0x00667158
+    '@7689': 0x00667358
+    '@7690': 0x005FF8E0
+    '@7691': 0x0066735C
+    '@7692': 0x005FF8F8
+    '@7693': 0x005FF908
+    '@7694': 0x005FF918
+    '@7716': 0x00667360
+    '@7717': 0x005FF930
+    '@7718': 0x00667364
+    '@7719': 0x005FF948
+    '@7868': 0x006639B0
+    '@7869': 0x00663A1C
+    '@7872': 0x00663308
+    '@7873': 0x006639E8
+    '@8211': 0x0066398C
+    '@8212': 0x00663854
+    dispMessage$7999: 0x0066C044
+    oldRespect_Total$7753: 0x0066736C
+    old_diff_value$7752: 0x00667368
+    pLastVehicle$7877: 0x0066C040
   shared:
-    '@7278': 0x00663848
-    '@7862': 0x00663504
-    '@7863': 0x00663798
-    '@7986': 0x00663BD0
-    '@8359': 0x00663B88
-    '@8410': 0x00663360
+    '@7286': 0x00663848
+    '@7870': 0x00663504
+    '@7871': 0x00663798
+    '@7994': 0x00663BD0
+    '@8367': 0x00663B88
+    '@8418': 0x00663360
   copies:
     UpdateStatsWhenDriving__6CStatsFP8CVehicle:
-      '@7863': 0x00663CB0
+      '@7871': 0x00663CB0
     UpdateStatsWhenOnMotorBike__6CStatsFP5CBike:
-      '@7863': 0x00663CB0
+      '@7871': 0x00663CB0
 - src: src/Game/Core/Wanted.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7837,97 +7839,97 @@ main:
   - TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
   - TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
   constants:
-    '@11028': 0x00666690
-    '@11051': 0x005FAD50
-    '@5963': 0x0066648C
-    '@6254': 0x00666490
-    '@6255': 0x00666498
-    '@6256': 0x006664A0
-    '@6257': 0x006664A8
-    '@6258': 0x006664B0
-    '@6259': 0x006664B8
-    '@6260': 0x006664C0
-    '@6261': 0x006664C8
-    '@6262': 0x006664D0
-    '@6263': 0x006664D8
-    '@6264': 0x006664E0
-    '@6265': 0x006664E8
-    '@6266': 0x006664F0
-    '@6267': 0x006664F8
-    '@6268': 0x00666500
-    '@6269': 0x00666508
-    '@6270': 0x00666510
-    '@6271': 0x00666518
-    '@6272': 0x00666520
-    '@6273': 0x00666528
-    '@6274': 0x00666530
-    '@6275': 0x00666538
-    '@6276': 0x00666540
-    '@6277': 0x00666548
-    '@6278': 0x00666550
-    '@6279': 0x00666558
-    '@6280': 0x00666560
-    '@6281': 0x00666568
-    '@6282': 0x00666570
-    '@6283': 0x00666578
-    '@6284': 0x00666580
-    '@6285': 0x00666588
-    '@6286': 0x00666590
-    '@6287': 0x00666598
-    '@6288': 0x006665A0
-    '@6289': 0x006665A8
-    '@6290': 0x006665B0
-    '@6291': 0x006665B8
-    '@6292': 0x006665C0
-    '@6293': 0x006665C8
-    '@6294': 0x006665D0
-    '@6295': 0x006665D8
-    '@6296': 0x006665E0
-    '@6297': 0x006665E8
-    '@6298': 0x006665F0
-    '@6299': 0x006665F8
-    '@6300': 0x00666600
-    '@6301': 0x00666608
-    '@6302': 0x00666610
-    '@6303': 0x00666618
-    '@6304': 0x00666620
-    '@6305': 0x00666628
-    '@6306': 0x00666630
-    '@6307': 0x00666638
-    '@6308': 0x00666640
-    '@6309': 0x00666648
-    '@6310': 0x00666650
-    '@6311': 0x00666658
-    '@6312': 0x00666660
-    '@6313': 0x00666668
-    '@6314': 0x00666670
-    '@6315': 0x00666678
-    '@6316': 0x00666680
-    '@6317': 0x00666688
-    '@6318': 0x0064D150
-    '@7927': 0x0064D3A0
-    '@8047': 0x00663C34
-    '@9103': 0x00663B84
-    '@9104': 0x00663D54
-    '@9106': 0x0064D270
-    '@9967': 0x00663D30
+    '@11036': 0x00666690
+    '@11059': 0x005FAD50
+    '@5971': 0x0066648C
+    '@6262': 0x00666490
+    '@6263': 0x00666498
+    '@6264': 0x006664A0
+    '@6265': 0x006664A8
+    '@6266': 0x006664B0
+    '@6267': 0x006664B8
+    '@6268': 0x006664C0
+    '@6269': 0x006664C8
+    '@6270': 0x006664D0
+    '@6271': 0x006664D8
+    '@6272': 0x006664E0
+    '@6273': 0x006664E8
+    '@6274': 0x006664F0
+    '@6275': 0x006664F8
+    '@6276': 0x00666500
+    '@6277': 0x00666508
+    '@6278': 0x00666510
+    '@6279': 0x00666518
+    '@6280': 0x00666520
+    '@6281': 0x00666528
+    '@6282': 0x00666530
+    '@6283': 0x00666538
+    '@6284': 0x00666540
+    '@6285': 0x00666548
+    '@6286': 0x00666550
+    '@6287': 0x00666558
+    '@6288': 0x00666560
+    '@6289': 0x00666568
+    '@6290': 0x00666570
+    '@6291': 0x00666578
+    '@6292': 0x00666580
+    '@6293': 0x00666588
+    '@6294': 0x00666590
+    '@6295': 0x00666598
+    '@6296': 0x006665A0
+    '@6297': 0x006665A8
+    '@6298': 0x006665B0
+    '@6299': 0x006665B8
+    '@6300': 0x006665C0
+    '@6301': 0x006665C8
+    '@6302': 0x006665D0
+    '@6303': 0x006665D8
+    '@6304': 0x006665E0
+    '@6305': 0x006665E8
+    '@6306': 0x006665F0
+    '@6307': 0x006665F8
+    '@6308': 0x00666600
+    '@6309': 0x00666608
+    '@6310': 0x00666610
+    '@6311': 0x00666618
+    '@6312': 0x00666620
+    '@6313': 0x00666628
+    '@6314': 0x00666630
+    '@6315': 0x00666638
+    '@6316': 0x00666640
+    '@6317': 0x00666648
+    '@6318': 0x00666650
+    '@6319': 0x00666658
+    '@6320': 0x00666660
+    '@6321': 0x00666668
+    '@6322': 0x00666670
+    '@6323': 0x00666678
+    '@6324': 0x00666680
+    '@6325': 0x00666688
+    '@6326': 0x0064D150
+    '@7935': 0x0064D3A0
+    '@8055': 0x00663C34
+    '@9111': 0x00663B84
+    '@9112': 0x00663D54
+    '@9114': 0x0064D270
+    '@9975': 0x00663D30
     COLMISSIONMARKER: 0x0064D0B0
-    LastFlash$6071: 0x0066BA88
-    LastFlash$8065: 0x0066BA90
-    ToDisplayPlayer$8066: 0x00666698
-    WhichToDisplay$6072: 0x0066BA8C
+    LastFlash$6079: 0x0066BA88
+    LastFlash$8073: 0x0066BA90
+    ToDisplayPlayer$8074: 0x00666698
+    WhichToDisplay$6080: 0x0066BA8C
     gTransformCos: 0x0066BA64
     gTransformHeading: 0x0066BA5C
     gTransformSin: 0x0066BA60
   shared:
-    '@6622': 0x006637E0
-    '@6672': 0x00663C74
-    '@8116': 0x00663BA8
-    '@9101': 0x00663CB0
-    '@9102': 0x00663360
-    '@9105': 0x00663308
-    '@9965': 0x00663848
-    '@9966': 0x00663978
+    '@6630': 0x006637E0
+    '@6680': 0x00663C74
+    '@8124': 0x00663BA8
+    '@9109': 0x00663CB0
+    '@9110': 0x00663360
+    '@9113': 0x00663308
+    '@9973': 0x00663848
+    '@9974': 0x00663978
 - src: src/Game/FrontEnd/hud.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -7969,107 +7971,107 @@ main:
   - drawTripSkipText__Fv
   - nullsub_344__Fv
   constants:
-    '@10068': 0x00663D18
-    '@10069': 0x00663D1C
-    '@10070': 0x00663D20
-    '@10247': 0x00663D68
-    '@10248': 0x00663774
-    '@10249': 0x00663CC4
-    '@10251': 0x005FEA70
-    '@10252': 0x00666EC0
-    '@10253': 0x00666EC8
-    '@10254': 0x00666ED0
-    '@10429': 0x00663D58
-    '@10430': 0x00663D5C
-    '@10431': 0x00663D60
-    '@10432': 0x00663D64
-    '@10512': 0x00663D80
-    '@10513': 0x00663D84
-    '@10514': 0x00663D88
-    '@10516': 0x00663D74
-    '@10557': 0x00663D8C
-    '@10694': 0x00663D6C
-    '@10695': 0x00663D70
-    '@10696': 0x00663D78
-    '@10697': 0x00663D7C
-    '@10741': 0x00663DA8
-    '@10742': 0x00663DAC
-    '@10860': 0x00666E30
-    '@10861': 0x00663CEC
-    '@10862': 0x00663CF0
-    '@10966': 0x00663D04
-    '@10967': 0x00663D00
-    '@10968': 0x00663D08
-    '@10970': 0x00663D10
-    '@10971': 0x00663D0C
-    '@11515': 0x005FEA50
-    '@11516': 0x00663CC0
-    '@11671': 0x00663CC8
-    '@11672': 0x005FEA60
-    '@11673': 0x00663CCC
-    '@11674': 0x00663CD0
-    '@11675': 0x00663CD4
-    '@11676': 0x00663CD8
-    '@11677': 0x00663CDC
-    '@11678': 0x00663CE0
-    '@11679': 0x00663CE4
-    '@11680': 0x00666E50
-    '@11681': 0x00666E58
-    '@11682': 0x00663CE8
-    '@11683': 0x00663CF4
-    '@11684': 0x00663CFC
-    '@8516': 0x00666E20
-    '@8730': 0x00666E24
-    '@8731': 0x00666E28
-    '@9153': 0x00666E38
-    '@9154': 0x00666E40
-    '@9155': 0x00666E48
-    '@9157': 0x00663CF8
-    '@9347': 0x00663D24
-    '@9348': 0x00663D28
-    '@9349': 0x00666E60
-    '@9350': 0x00663D2C
-    '@9351': 0x00666E68
-    '@9354': 0x00666E70
-    '@9355': 0x00666E78
-    '@9356': 0x00666E80
-    '@9358': 0x00666E88
-    '@9359': 0x00666E90
-    '@9360': 0x00666E98
-    '@9361': 0x00666EA0
-    '@9363': 0x00666EA8
-    '@9450': 0x00663D3C
-    '@9451': 0x00663D40
-    '@9452': 0x00663D44
-    '@9453': 0x00663D48
-    '@9454': 0x00663D50
-    '@9455': 0x00666EB8
-    '@9827': 0x00663DA4
-    '@9906': 0x00663D14
-    AreWeInCutScene$10397: 0x0066BDE8
-    LastFlashTime$9367: 0x0066BDE4
-    bShowHigh$9368: 0x00666EB0
-    complete_y_position$10440: 0x00666ED4
-    wait_frame$10870: 0x0066BDE0
-    wasted_y_position$10526: 0x00666ED8
+    '@10076': 0x00663D18
+    '@10077': 0x00663D1C
+    '@10078': 0x00663D20
+    '@10255': 0x00663D68
+    '@10256': 0x00663774
+    '@10257': 0x00663CC4
+    '@10259': 0x005FEA70
+    '@10260': 0x00666EC0
+    '@10261': 0x00666EC8
+    '@10262': 0x00666ED0
+    '@10437': 0x00663D58
+    '@10438': 0x00663D5C
+    '@10439': 0x00663D60
+    '@10440': 0x00663D64
+    '@10520': 0x00663D80
+    '@10521': 0x00663D84
+    '@10522': 0x00663D88
+    '@10524': 0x00663D74
+    '@10565': 0x00663D8C
+    '@10702': 0x00663D6C
+    '@10703': 0x00663D70
+    '@10704': 0x00663D78
+    '@10705': 0x00663D7C
+    '@10749': 0x00663DA8
+    '@10750': 0x00663DAC
+    '@10868': 0x00666E30
+    '@10869': 0x00663CEC
+    '@10870': 0x00663CF0
+    '@10974': 0x00663D04
+    '@10975': 0x00663D00
+    '@10976': 0x00663D08
+    '@10978': 0x00663D10
+    '@10979': 0x00663D0C
+    '@11523': 0x005FEA50
+    '@11524': 0x00663CC0
+    '@11680': 0x005FEA60
+    '@11681': 0x00663CCC
+    '@11682': 0x00663CD0
+    '@11683': 0x00663CD4
+    '@11684': 0x00663CD8
+    '@11685': 0x00663CDC
+    '@11686': 0x00663CE0
+    '@11687': 0x00663CE4
+    '@11688': 0x00666E50
+    '@11689': 0x00666E58
+    '@11690': 0x00663CE8
+    '@11691': 0x00663CF4
+    '@11692': 0x00663CFC
+    '@8524': 0x00666E20
+    '@8738': 0x00666E24
+    '@8739': 0x00666E28
+    '@9161': 0x00666E38
+    '@9162': 0x00666E40
+    '@9163': 0x00666E48
+    '@9165': 0x00663CF8
+    '@9355': 0x00663D24
+    '@9356': 0x00663D28
+    '@9357': 0x00666E60
+    '@9358': 0x00663D2C
+    '@9359': 0x00666E68
+    '@9362': 0x00666E70
+    '@9363': 0x00666E78
+    '@9364': 0x00666E80
+    '@9366': 0x00666E88
+    '@9367': 0x00666E90
+    '@9368': 0x00666E98
+    '@9369': 0x00666EA0
+    '@9371': 0x00666EA8
+    '@9458': 0x00663D3C
+    '@9459': 0x00663D40
+    '@9460': 0x00663D44
+    '@9461': 0x00663D48
+    '@9462': 0x00663D50
+    '@9463': 0x00666EB8
+    '@9835': 0x00663DA4
+    '@9914': 0x00663D14
+    AreWeInCutScene$10405: 0x0066BDE8
+    LastFlashTime$9375: 0x0066BDE4
+    bShowHigh$9376: 0x00666EB0
+    complete_y_position$10448: 0x00666ED4
+    wait_frame$10878: 0x0066BDE0
+    wasted_y_position$10534: 0x00666ED8
   shared:
-    '@10250': 0x00663360
-    '@10515': 0x00663B88
-    '@10555': 0x00663A70
-    '@10556': 0x00663580
-    '@10969': 0x00663308
-    '@11514': 0x00663CB0
-    '@9156': 0x00663848
-    '@9352': 0x006634A4
-    '@9353': 0x00663978
-    '@9357': 0x00663BD0
-    '@9362': 0x00663B8C
-    '@9688': 0x00663C34
-    '@9689': 0x006637E0
-    '@9826': 0x00663B84
+    '@10258': 0x00663360
+    '@10523': 0x00663B88
+    '@10563': 0x00663A70
+    '@10564': 0x00663580
+    '@10977': 0x00663308
+    '@11522': 0x00663CB0
+    '@11679': 0x00663CC8
+    '@9164': 0x00663848
+    '@9360': 0x006634A4
+    '@9361': 0x00663978
+    '@9365': 0x00663BD0
+    '@9370': 0x00663B8C
+    '@9696': 0x00663C34
+    '@9697': 0x006637E0
+    '@9834': 0x00663B84
   copies:
     drawTripSkipText__Fv:
-      '@9157': 0x00663D4C
+      '@9165': 0x00663D4C
 - src: src/Game/Peds/Ped.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -8181,79 +8183,79 @@ main:
   - __nw__4CPedFUi
   - __nw__4CPedFUii
   constants:
-    '@14600': 0x006638D0
-    '@14897': 0x00663440
-    '@15763': 0x006638F0
-    '@16427': 0x0066390C
-    '@16428': 0x00663924
-    '@16429': 0x0064BE40
-    '@16505': 0x00663928
-    '@16507': 0x006637A4
-    '@17154': 0x00663908
-    '@17155': 0x006638DC
-    '@17186': 0x006635C0
-    '@17187': 0x00663498
-    '@17488': 0x00663910
-    '@17489': 0x006637C0
-    '@17491': 0x00663914
-    '@17903': 0x006636F4
-    '@18295': 0x00663750
-    '@19076': 0x00663830
-    '@19496': 0x006635C8
-    '@19497': 0x006635CC
-    '@19498': 0x00663828
-    '@19856': 0x0066381C
-    '@19857': 0x00663820
-    '@19858': 0x00663544
-    '@19860': 0x0064BE60
-    '@19904': 0x00663438
-    '@20084': 0x005F8D88
-    '@20085': 0x005F8D98
-    '@23947': 0x006636E8
-    '@24994': 0x0064BE80
-    FLASH_BLEND_MULT$21364: 0x0066508C
-    bPlayerShoulderRotation$21487: 0x00665090
+    '@14608': 0x006638D0
+    '@14905': 0x00663440
+    '@15771': 0x006638F0
+    '@16435': 0x0066390C
+    '@16436': 0x00663924
+    '@16437': 0x0064BE40
+    '@16513': 0x00663928
+    '@16515': 0x006637A4
+    '@17162': 0x00663908
+    '@17163': 0x006638DC
+    '@17194': 0x006635C0
+    '@17195': 0x00663498
+    '@17496': 0x00663910
+    '@17497': 0x006637C0
+    '@17499': 0x00663914
+    '@17911': 0x006636F4
+    '@18303': 0x00663750
+    '@19084': 0x00663830
+    '@19504': 0x006635C8
+    '@19505': 0x006635CC
+    '@19506': 0x00663828
+    '@19864': 0x0066381C
+    '@19865': 0x00663820
+    '@19866': 0x00663544
+    '@19868': 0x0064BE60
+    '@19912': 0x00663438
+    '@20092': 0x005F8D88
+    '@20093': 0x005F8D98
+    '@23955': 0x006636E8
+    '@25002': 0x0064BE80
+    FLASH_BLEND_MULT$21372: 0x0066508C
+    bPlayerShoulderRotation$21495: 0x00665090
     particleProduceFootDust__FP4CPedRC7CVectorfi: 0x00197320
     particleProduceFootSplash__FP4CPedRC7CVectorfi: 0x001970E0
-    yOffset$19316: 0x00665084
-    zOffset$19317: 0x00665088
+    yOffset$19324: 0x00665084
+    zOffset$19325: 0x00665088
   shared:
-    '@14598': 0x00663764
-    '@14896': 0x006632C0
-    '@15948': 0x00663360
-    '@16506': 0x00663848
-    '@17490': 0x00663854
-    '@19084': 0x00663420
-    '@19177': 0x00663798
-    '@19859': 0x00663308
+    '@14606': 0x00663764
+    '@14904': 0x006632C0
+    '@15956': 0x00663360
+    '@16514': 0x00663848
+    '@17498': 0x00663854
+    '@19092': 0x00663420
+    '@19185': 0x00663798
+    '@19867': 0x00663308
   copies:
     CalculateNewVelocity__4CPedFv:
-      '@14897': 0x00663904
+      '@14905': 0x00663904
     DoFootLanded__4CPedFbUc:
-      '@14600': 0x0066371C
-      '@14897': 0x006636EC
-      '@16506': 0x00663834
-      '@17154': 0x0066382C
-      '@19076:particleProduceFootDust__FP4CPedRC7CVectorfi:1c0': 0x00663838
+      '@14608': 0x0066371C
+      '@14905': 0x006636EC
+      '@16514': 0x00663834
+      '@17162': 0x0066382C
+      '@19084:particleProduceFootDust__FP4CPedRC7CVectorfi:1c0': 0x00663838
     PlayFootSteps__4CPedFv:
-      '@16506': 0x00663824
-      '@17155': 0x00663508
+      '@16514': 0x00663824
+      '@17163': 0x00663508
     PositionAttachedPed__4CPedFv:
-      '@14897': 0x006636E4
-      '@14897:PositionAttachedPed__4CPedFv:210': 0x006636EC
+      '@14905': 0x006636E4
+      '@14905:PositionAttachedPed__4CPedFv:210': 0x006636EC
     SetPedPositionInCar__4CPedFv:
-      '@17186': 0x00663424
-      '@17187': 0x006632C4
+      '@17194': 0x00663424
+      '@17195': 0x006632C4
     particleProduceFootDust__FP4CPedRC7CVectorfi:
-      '@14600': 0x0066371C
-      '@14897': 0x006636EC
-      '@16506': 0x00663834
-      '@17154': 0x0066382C
+      '@14608': 0x0066371C
+      '@14905': 0x006636EC
+      '@16514': 0x00663834
+      '@17162': 0x0066382C
     particleProduceFootSplash__FP4CPedRC7CVectorfi:
-      '@14600': 0x0066371C
-      '@14897': 0x006636EC
-      '@16506': 0x00663834
-      '@17154': 0x0066382C
+      '@14608': 0x0066371C
+      '@14905': 0x006636EC
+      '@16514': 0x00663834
+      '@17162': 0x0066382C
 - src: src/Game/Peds/PedAttractor.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -8361,8 +8363,8 @@ main:
   - UpdateCoronaCoors__8CCoronasFUiRC7CVectorff
   - Update__8CCoronasFv
   constants:
-    '@5046': 0x005FE8C0
-    LastCamLook$5236: 0x0066BC70
+    '@5054': 0x005FE8C0
+    LastCamLook$5244: 0x0066BC70
     aCoronaSpriteNames: 0x005FE260
     aCoronaSpriteNamesm: 0x005FE370
 - src: src/Game/Renderer/PointLights.cpp
@@ -8663,116 +8665,116 @@ main:
   - __dt__39CTaskSimpleSetCharIgnoreWeaponRangeFlagFv
   - __dt__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_Fv
   constants:
-    '@15131': 0x0066347C
-    '@15564': 0x00651080
-    '@15798': 0x00663604
-    '@16147': 0x00663624
-    '@16260': 0x00663628
-    '@16371': 0x0066362C
-    '@16372': 0x00663630
-    '@17040': 0x00663610
-    '@17041': 0x00663618
-    '@17546': 0x00667F10
-    '@17547': 0x00625228
-    '@17548': 0x00667F18
-    '@17549': 0x00625238
-    '@17550': 0x00667F20
-    '@17551': 0x00625248
-    '@17552': 0x00667F28
-    '@17553': 0x00667F30
-    '@17767': 0x00663698
-    '@17953': 0x00663304
-    '@19452': 0x0066353C
-    '@20007': 0x006510D0
-    '@20529': 0x00663634
-    '@20612': 0x00625258
-    '@20815': 0x00625268
-    '@20816': 0x00625280
-    '@20817': 0x006252A0
-    '@20818': 0x006252B8
-    '@20819': 0x006252D0
-    '@20820': 0x006252F0
-    '@20821': 0x00625308
-    '@20822': 0x00625320
-    '@20823': 0x00625340
-    '@20824': 0x00625358
-    '@20825': 0x00625370
-    '@20826': 0x00625390
-    '@21329': 0x006510F0
-    '@24063': 0x006635B0
-    '@27536': 0x00663444
-    '@27537': 0x00663448
-    '@27538': 0x0066344C
-    '@27539': 0x00663450
-    '@27540': 0x00663454
-    '@27541': 0x00663458
-    '@27542': 0x0066345C
-    '@27543': 0x00663460
-    '@27544': 0x00663464
-    '@27545': 0x00663468
-    '@27546': 0x0066346C
-    '@27547': 0x00651130
-    '@29087': 0x006636F0
-    '@30722': 0x00663600
-    '@30723': 0x006635F8
+    '@15139': 0x0066347C
+    '@15572': 0x00651080
+    '@15806': 0x00663604
+    '@16155': 0x00663624
+    '@16268': 0x00663628
+    '@16379': 0x0066362C
+    '@16380': 0x00663630
+    '@17048': 0x00663610
+    '@17049': 0x00663618
+    '@17554': 0x00667F10
+    '@17555': 0x00625228
+    '@17556': 0x00667F18
+    '@17557': 0x00625238
+    '@17558': 0x00667F20
+    '@17559': 0x00625248
+    '@17560': 0x00667F28
+    '@17561': 0x00667F30
+    '@17775': 0x00663698
+    '@17961': 0x00663304
+    '@19460': 0x0066353C
+    '@20015': 0x006510D0
+    '@20537': 0x00663634
+    '@20620': 0x00625258
+    '@20823': 0x00625268
+    '@20824': 0x00625280
+    '@20825': 0x006252A0
+    '@20826': 0x006252B8
+    '@20827': 0x006252D0
+    '@20828': 0x006252F0
+    '@20829': 0x00625308
+    '@20830': 0x00625320
+    '@20831': 0x00625340
+    '@20832': 0x00625358
+    '@20833': 0x00625370
+    '@20834': 0x00625390
+    '@21337': 0x006510F0
+    '@24071': 0x006635B0
+    '@27544': 0x00663444
+    '@27545': 0x00663448
+    '@27546': 0x0066344C
+    '@27547': 0x00663450
+    '@27548': 0x00663454
+    '@27549': 0x00663458
+    '@27550': 0x0066345C
+    '@27551': 0x00663460
+    '@27552': 0x00663464
+    '@27553': 0x00663468
+    '@27554': 0x0066346C
+    '@27555': 0x00651130
+    '@29095': 0x006636F0
+    '@30730': 0x00663600
+    '@30731': 0x006635F8
     AE_DOUBLE_HIT_DELAYS_MS: 0x00625218
-    PLAYER_MELEE_SNAP_DISTANCE$16847: 0x00667F08
-    SHUFFLE_SIDE_END_TIME$14679: 0x00667F00
-    nDuration$20477: 0x00667F5C
-    nDuration$27824: 0x00667F78
+    PLAYER_MELEE_SNAP_DISTANCE$16855: 0x00667F08
+    SHUFFLE_SIDE_END_TIME$14687: 0x00667F00
+    nDuration$20485: 0x00667F5C
+    nDuration$27832: 0x00667F78
   shared:
-    '@15130': 0x00663508
-    '@15310': 0x00663320
-    '@17039': 0x006632C0
-    '@17118': 0x00663308
-    '@17495': 0x00663284
-    '@20814': 0x006632A8
-    '@25503': 0x00663360
-    '@27534': 0x00663438
-    '@27535': 0x006632C4
-    '@29488': 0x006634A4
-    '@29762': 0x006636F4
-    '@30535': 0x006633E8
+    '@15138': 0x00663508
+    '@15318': 0x00663320
+    '@17047': 0x006632C0
+    '@17126': 0x00663308
+    '@17503': 0x00663284
+    '@20822': 0x006632A8
+    '@25511': 0x00663360
+    '@27542': 0x00663438
+    '@27543': 0x006632C4
+    '@29496': 0x006634A4
+    '@29770': 0x006636F4
+    '@30543': 0x006633E8
     '@STRING@__ct__20CTaskSimpleLookAboutFi': 0x00650A78
     '@STRING@__ct__22CTaskSimpleScratchHeadFv': 0x00650A98
   copies:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed:
-      '@16372': 0x006636C8
-      '@17040': 0x006636A8
-      '@17041': 0x006636E0
+      '@16380': 0x006636C8
+      '@17048': 0x006636A8
+      '@17049': 0x006636E0
     LookForTarget__22CTaskSimpleGangDriveByFP4CPed:
-      '@17040': 0x00663434
-      '@17041': 0x0066343C
+      '@17048': 0x00663434
+      '@17049': 0x0066343C
     ManageAnim__22CTaskSimpleGangDriveByFP4CPed:
-      '@15130': 0x00663470
+      '@15138': 0x00663470
     PlayerTarget__22CTaskSimpleGangDriveByFP4CPed:
-      '@17040': 0x00663404
-      '@17040:PlayerTarget__22CTaskSimpleGangDriveByFP4CPed:140': 0x00663434
-      '@17040:PlayerTarget__22CTaskSimpleGangDriveByFP4CPed:164': 0x00663434
-      '@17041': 0x00663430
+      '@17048': 0x00663404
+      '@17048:PlayerTarget__22CTaskSimpleGangDriveByFP4CPed:140': 0x00663434
+      '@17048:PlayerTarget__22CTaskSimpleGangDriveByFP4CPed:164': 0x00663434
+      '@17049': 0x00663430
   borrows:
     AimGun__22CTaskSimpleGangDriveByFP4CPed:
-      '@27535': 0x00663498
+      '@27543': 0x00663498
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed:
-      '@15798': 0x0066364C
-      '@17040:CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed:ec': 0x006636E4
+      '@15806': 0x0066364C
+      '@17048:CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed:ec': 0x006636E4
     ChooseAttackPlayer__16CTaskSimpleFightFP4CPed:
-      '@17040:ChooseAttackPlayer__16CTaskSimpleFightFP4CPed:4a4': 0x0066361C
+      '@17048:ChooseAttackPlayer__16CTaskSimpleFightFP4CPed:4a4': 0x0066361C
     ControlSubTask__25CTaskComplexKillPedOnFootFP4CPed:
-      '@15798': 0x0066364C
+      '@15806': 0x0066364C
     ControlSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP4CPed:
-      '@17495': 0x00663798
+      '@17503': 0x00663798
     CreateFirstSubTask__25CTaskComplexKillPedOnFootFP4CPed:
-      '@15798': 0x0066364C
+      '@15806': 0x0066364C
     FireGun__22CTaskSimpleGangDriveByFP4CPed:
-      '@15798': 0x00663364
+      '@15806': 0x00663364
     LineOfSightClearForAttack__30CTaskComplexKillPedOnFootArmedFP4CPed:
-      '@15798': 0x0066364C
+      '@15806': 0x0066364C
     LookForTarget__22CTaskSimpleGangDriveByFP4CPed:
-      '@17040:LookForTarget__22CTaskSimpleGangDriveByFP4CPed:1b8': 0x00663440
-      '@17040:LookForTarget__22CTaskSimpleGangDriveByFP4CPed:34c': 0x00663440
+      '@17048:LookForTarget__22CTaskSimpleGangDriveByFP4CPed:1b8': 0x00663440
+      '@17048:LookForTarget__22CTaskSimpleGangDriveByFP4CPed:34c': 0x00663440
     UpdateChoke__18CTaskSimpleChokingFP4CPedP4CPedUc:
-      '@15310': 0x00663848
+      '@15318': 0x00663848
 - src: src/Game/Vehicles/Bike.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -8816,10 +8818,10 @@ main:
   - __ct__5CBikeFiUc
   - __dt__5CBikeFv
   constants:
-    '@10094': 0x00600230
-    '@15238': 0x006678E4
-    '@GUARD@aPedColPoints$14408': 0x0066C1F4
-    aPedColPoints$14408: 0x00824970
+    '@10102': 0x00600230
+    '@15246': 0x006678E4
+    '@GUARD@aPedColPoints$14416': 0x0066C1F4
+    aPedColPoints$14416: 0x00824970
 - src: src/Game/Vehicles/VehicleAnimGroupData.cpp
   matched:
   - ComputeAnimDoorOffsets__17CVehicleAnimGroupFi
@@ -8865,25 +8867,25 @@ main:
   - __ct__6CTrainFiUc
   - __dt__6CTrainFv
   constants:
-    '@13658': 0x00663958
-    '@13660': 0x0066395C
-    '@13903': 0x00666EEC
-    '@13904': 0x005FEAC8
-    '@13905': 0x00666EF0
-    '@13906': 0x005FEAD8
-    '@15864': 0x00663A54
-    '@16240': 0x005FEAF0
-    '@16241': 0x005FEB10
-    '@16242': 0x005FEB30
-    '@16243': 0x005FEB50
+    '@13666': 0x00663958
+    '@13668': 0x0066395C
+    '@13911': 0x00666EEC
+    '@13912': 0x005FEAC8
+    '@13913': 0x00666EF0
+    '@13914': 0x005FEAD8
+    '@15872': 0x00663A54
+    '@16248': 0x005FEAF0
+    '@16249': 0x005FEB10
+    '@16250': 0x005FEB30
+    '@16251': 0x005FEB50
     TotalLengthOfTrack: 0x007C3C40
   shared:
-    '@13657': 0x00663954
-    '@13659': 0x00663930
-    '@15528': 0x006634F8
-    '@15863': 0x006639F4
-    '@16141': 0x00663988
-    '@16142': 0x00663A74
+    '@13665': 0x00663954
+    '@13667': 0x00663930
+    '@15536': 0x006634F8
+    '@15871': 0x006639F4
+    '@16149': 0x00663988
+    '@16150': 0x00663A74
 - src: src/Game/Weapons/ProjectileInfo.cpp
   flags: -O4 -pragma 'cpp_extensions on'
   matched:
@@ -9071,180 +9073,180 @@ main:
   - __dt__Q27CCamera16CVehicleCamTweakFv
   - bIsLampPost__Fi
   constants:
-    '@10086': 0x00663AEC
-    '@10087': 0x006632C0
-    '@10088': 0x00663B0C
-    '@10184': 0x00663AB8
-    '@10261': 0x00663328
-    '@10262': 0x0066332C
-    '@11156': 0x00663AD8
-    '@11588': 0x00663AC4
-    '@11592': 0x00663B00
-    '@11593': 0x006637F0
-    '@11594': 0x00663504
-    '@12096': 0x00663BC8
-    '@12103': 0x00663A70
-    '@12104': 0x00663AE4
-    '@13008': 0x00663360
-    '@13009': 0x00663978
-    '@13010': 0x006634A4
-    '@14161': 0x00663B54
-    '@14165': 0x00663B18
-    '@14412': 0x00663B88
-    '@14984': 0x00663AF0
-    '@14985': 0x00663AF4
-    '@14986': 0x00663AF8
-    '@14987': 0x00663AFC
-    '@15330': 0x006637AC
-    '@16578': 0x00663798
-    '@16905': 0x00663BD8
-    '@17603': 0x00663BE0
-    '@17604': 0x006634A0
-    '@17606': 0x00663C74
-    '@18328': 0x00663298
-    '@18329': 0x00663C3C
-    '@18695': 0x00663C78
-    '@19337': 0x00663420
-    '@20761': 0x00663C88
-    '@20762': 0x00663B8C
-    '@21442': 0x00663A40
-    '@21768': 0x00663B38
-    '@21771': 0x00663B44
-    '@21772': 0x0066352C
-    '@21773': 0x00663A58
-    '@21774': 0x006632A8
-    '@22525': 0x00663C40
-    '@22526': 0x00663C44
-    '@22971': 0x0064CCB0
-    '@23030': 0x00663A14
-    '@23095': 0x00663330
-    '@23096': 0x00663334
-    '@23689': 0x00663C68
-    '@23690': 0x00663C6C
-    '@23691': 0x00663C70
-    '@25730': 0x00663B20
-    '@27358': 0x0064CCD0
-    '@28544': 0x0064CBB0
-    '@37531': 0x006654E8
-    '@40947': 0x00663B04
-    '@40948': 0x00663844
-    '@40949': 0x00663B08
-    '@40950': 0x006638E4
-    '@40951': 0x00663580
-    '@40952': 0x00663B14
-    '@40953': 0x00663590
-    '@41816': 0x006654F8
-    '@41868': 0x00665508
-    '@41920': 0x00665518
-    '@41971': 0x00665528
-    '@GUARD@PreviousAlpha$10285': 0x0066B748
-    '@GUARD@PreviousBeta$10282': 0x0066B740
-    '@GUARD@PreviousFov$10288': 0x0066B750
-    '@GUARD@PreviousSource$10273': 0x0066B730
-    '@GUARD@PreviousTarget$10276': 0x0066B734
-    '@GUARD@PreviousUp$10279': 0x0066B738
-    '@GUARD@SlowPos$24970': 0x0066B844
-    '@GUARD@fLastPosnCalcuation$19924': 0x0066B7F0
-    '@GUARD@gLastRWCameraAt$20205': 0x0066B800
-    '@GUARD@gLastRWCameraRight$20211': 0x0066B808
-    '@GUARD@gLastRWCameraTrans$20202': 0x0066B7FC
-    '@GUARD@gLastRWCameraUp$20208': 0x0066B804
-    '@GUARD@persistantLampPostPos$25349': 0x0066B848
-    '@GUARD@persistantLampPostPosBirdy$25753': 0x0066B854
-    '@GUARD@planeSpotterLocation$26229': 0x0066B860
-    '@GUARD@startFOV$26267': 0x0066B86C
-    '@GUARD@timeout$25353': 0x0066B850
-    '@GUARD@timeout$25759': 0x0066B85C
-    '@GUARD@timeoutPlaneCam1$26477': 0x0066B880
-    '@GUARD@timeoutPlaneCam2$26808': 0x0066B890
-    '@GUARD@timeoutPlaneCam3$27094': 0x0066B898
-    '@GUARD@timeoutPlaneSpotter$26275': 0x0066B874
+    '@10094': 0x00663AEC
+    '@10095': 0x006632C0
+    '@10096': 0x00663B0C
+    '@10192': 0x00663AB8
+    '@10269': 0x00663328
+    '@10270': 0x0066332C
+    '@11164': 0x00663AD8
+    '@11596': 0x00663AC4
+    '@11600': 0x00663B00
+    '@11601': 0x006637F0
+    '@11602': 0x00663504
+    '@12104': 0x00663BC8
+    '@12111': 0x00663A70
+    '@12112': 0x00663AE4
+    '@13016': 0x00663360
+    '@13017': 0x00663978
+    '@13018': 0x006634A4
+    '@14169': 0x00663B54
+    '@14173': 0x00663B18
+    '@14420': 0x00663B88
+    '@14992': 0x00663AF0
+    '@14993': 0x00663AF4
+    '@14994': 0x00663AF8
+    '@14995': 0x00663AFC
+    '@15338': 0x006637AC
+    '@16586': 0x00663798
+    '@16913': 0x00663BD8
+    '@17611': 0x00663BE0
+    '@17612': 0x006634A0
+    '@17614': 0x00663C74
+    '@18336': 0x00663298
+    '@18337': 0x00663C3C
+    '@18703': 0x00663C78
+    '@19345': 0x00663420
+    '@20769': 0x00663C88
+    '@20770': 0x00663B8C
+    '@21450': 0x00663A40
+    '@21776': 0x00663B38
+    '@21779': 0x00663B44
+    '@21780': 0x0066352C
+    '@21781': 0x00663A58
+    '@21782': 0x006632A8
+    '@22533': 0x00663C40
+    '@22534': 0x00663C44
+    '@22979': 0x0064CCB0
+    '@23038': 0x00663A14
+    '@23103': 0x00663330
+    '@23104': 0x00663334
+    '@23697': 0x00663C68
+    '@23698': 0x00663C6C
+    '@23699': 0x00663C70
+    '@25738': 0x00663B20
+    '@27366': 0x0064CCD0
+    '@28552': 0x0064CBB0
+    '@37539': 0x006654E8
+    '@40955': 0x00663B04
+    '@40956': 0x00663844
+    '@40957': 0x00663B08
+    '@40958': 0x006638E4
+    '@40959': 0x00663580
+    '@40960': 0x00663B14
+    '@40961': 0x00663590
+    '@41824': 0x006654F8
+    '@41876': 0x00665508
+    '@41928': 0x00665518
+    '@41979': 0x00665528
+    '@GUARD@PreviousAlpha$10293': 0x0066B748
+    '@GUARD@PreviousBeta$10290': 0x0066B740
+    '@GUARD@PreviousFov$10296': 0x0066B750
+    '@GUARD@PreviousSource$10281': 0x0066B730
+    '@GUARD@PreviousTarget$10284': 0x0066B734
+    '@GUARD@PreviousUp$10287': 0x0066B738
+    '@GUARD@SlowPos$24978': 0x0066B844
+    '@GUARD@fLastPosnCalcuation$19932': 0x0066B7F0
+    '@GUARD@gLastRWCameraAt$20213': 0x0066B800
+    '@GUARD@gLastRWCameraRight$20219': 0x0066B808
+    '@GUARD@gLastRWCameraTrans$20210': 0x0066B7FC
+    '@GUARD@gLastRWCameraUp$20216': 0x0066B804
+    '@GUARD@persistantLampPostPos$25357': 0x0066B848
+    '@GUARD@persistantLampPostPosBirdy$25761': 0x0066B854
+    '@GUARD@planeSpotterLocation$26237': 0x0066B860
+    '@GUARD@startFOV$26275': 0x0066B86C
+    '@GUARD@timeout$25361': 0x0066B850
+    '@GUARD@timeout$25767': 0x0066B85C
+    '@GUARD@timeoutPlaneCam1$26485': 0x0066B880
+    '@GUARD@timeoutPlaneCam2$26816': 0x0066B890
+    '@GUARD@timeoutPlaneCam3$27102': 0x0066B898
+    '@GUARD@timeoutPlaneSpotter$26283': 0x0066B874
     AvoidTheWallsFraction: 0x0066B724
     AvoidTheWallsFractionSpeed: 0x0066B728
     DirectionIsLooking: 0x006652B4
-    DontLookThroughWorldFixer$11308: 0x0066B788
+    DontLookThroughWorldFixer$11316: 0x0066B788
     JustGoneIntoObbeCamera: 0x0066B710
-    LastPedState$37540: 0x0066B7D4
-    MaxDistBetweenPlayerCrim$38024: 0x006654C4
-    MinDistBetweenPlayerDeadCrim$38022: 0x006654C0
-    OldMode$37490: 0x006654E4
-    OldMode$41775: 0x006654F0
-    OldMode$41821: 0x00665500
-    OldMode$41873: 0x00665510
-    OldMode$41925: 0x00665520
-    PedZoomedInVal$37860: 0x006654B4
-    PlaceForFixedWhenSniperFound$37542: 0x0066B7DC
-    PreviousAlpha$10285: 0x0066B744
-    PreviousBeta$10282: 0x0066B73C
-    PreviousFov$10288: 0x0066B74C
-    PreviousSource$10273: 0x006FF480
-    PreviousTarget$10276: 0x006FF490
-    PreviousUp$10279: 0x006FF4A0
-    ReqMode$37537: 0x0066B7D0
-    SPEED_FOR_CAMERA_TO_IGNORE_VECHICLES$23012: 0x00665590
-    SlowPos$24970: 0x006FF6B0
-    SpecialFixedCamDist$38025: 0x006654C8
-    TOPDOWNANGLE$18155: 0x0066549C
-    ThePickedArrestMode$37541: 0x0066B7D8
-    TimeForNext$37491: 0x0066B80C
-    TimeForNext$41776: 0x0066B810
-    TimeForNext$41822: 0x0066B814
-    TimeForNext$41874: 0x0066B818
-    TimeForNext$41926: 0x0066B81C
-    aNewReasonableMaxTimeForSomeCams$27682: 0x006654D0
+    LastPedState$37548: 0x0066B7D4
+    MaxDistBetweenPlayerCrim$38032: 0x006654C4
+    MinDistBetweenPlayerDeadCrim$38030: 0x006654C0
+    OldMode$37498: 0x006654E4
+    OldMode$41783: 0x006654F0
+    OldMode$41829: 0x00665500
+    OldMode$41881: 0x00665510
+    OldMode$41933: 0x00665520
+    PedZoomedInVal$37868: 0x006654B4
+    PlaceForFixedWhenSniperFound$37550: 0x0066B7DC
+    PreviousAlpha$10293: 0x0066B744
+    PreviousBeta$10290: 0x0066B73C
+    PreviousFov$10296: 0x0066B74C
+    PreviousSource$10281: 0x006FF480
+    PreviousTarget$10284: 0x006FF490
+    PreviousUp$10287: 0x006FF4A0
+    ReqMode$37545: 0x0066B7D0
+    SPEED_FOR_CAMERA_TO_IGNORE_VECHICLES$23020: 0x00665590
+    SlowPos$24978: 0x006FF6B0
+    SpecialFixedCamDist$38033: 0x006654C8
+    TOPDOWNANGLE$18163: 0x0066549C
+    ThePickedArrestMode$37549: 0x0066B7D8
+    TimeForNext$37499: 0x0066B80C
+    TimeForNext$41784: 0x0066B810
+    TimeForNext$41830: 0x0066B814
+    TimeForNext$41882: 0x0066B818
+    TimeForNext$41934: 0x0066B81C
+    aNewReasonableMaxTimeForSomeCams$27690: 0x006654D0
     bDidWeProcessAnyCinemaCam: 0x0066B704
-    bPreviouslyArrested$38092: 0x0066B7E0
-    buildingCheckRadius$24966: 0x006655E4
-    cameraRot$16192: 0x0066B7C8
-    clampRot$20215: 0x006654E0
-    clampTrans$20214: 0x006654DC
-    dirMove$26440: 0x0066B878
-    dirMove2$26773: 0x0066B884
-    dirMove3$26774: 0x0066B888
-    distToAcceptLampPosts$25360: 0x006655F8
-    distToScanForLampPosts$25359: 0x006655F4
-    distToScanForLampPostsBirdy1$25766: 0x0066562C
-    distToScanForLampPostsBirdy2$25768: 0x00665630
-    fGroundHeight$19921: 0x0066B7E4
-    fGroundHeightBase$19922: 0x0066B7E8
-    fGroundHeightTop$19923: 0x0066B7EC
-    fLastPosnCalcuation$19924: 0x006FF520
-    fTestFixedSyphonPedCatchUp$21577: 0x00665534
-    fTestFixedSyphonPedDuration$21578: 0x00665538
-    fTestFixedSyphonPedMoving$21576: 0x00665530
-    fTestSyphonPedCatchUp$21602: 0x0066553C
-    fTestSyphonPedDuration$21603: 0x00665540
-    fTestSyphonPedMoving$21601: 0x0066B820
-    farFOV$25397: 0x0066560C
-    farFOVPlane$26262: 0x00665650
-    femalePartsOffset$11002: 0x00665354
-    fwd1$27086: 0x006656A8
-    gAfroScaler$23866: 0x006655CC
-    gCloseHeliClip$23807: 0x006655BC
-    gDist2GroundHeightTrigger$23780: 0x006655B8
-    gDistToImproveNonVerticalClip$23773: 0x0066559C
-    gDistanceToGroundToDoThisCam$26443: 0x00665660
-    gDistanceToGroundToDoThisCam$26777: 0x00665688
-    gDistanceToGroundToDoThisCam$27074: 0x006656A4
+    bPreviouslyArrested$38100: 0x0066B7E0
+    buildingCheckRadius$24974: 0x006655E4
+    cameraRot$16200: 0x0066B7C8
+    clampRot$20223: 0x006654E0
+    clampTrans$20222: 0x006654DC
+    dirMove$26448: 0x0066B878
+    dirMove2$26781: 0x0066B884
+    dirMove3$26782: 0x0066B888
+    distToAcceptLampPosts$25368: 0x006655F8
+    distToScanForLampPosts$25367: 0x006655F4
+    distToScanForLampPostsBirdy1$25774: 0x0066562C
+    distToScanForLampPostsBirdy2$25776: 0x00665630
+    fGroundHeight$19929: 0x0066B7E4
+    fGroundHeightBase$19930: 0x0066B7E8
+    fGroundHeightTop$19931: 0x0066B7EC
+    fLastPosnCalcuation$19932: 0x006FF520
+    fTestFixedSyphonPedCatchUp$21585: 0x00665534
+    fTestFixedSyphonPedDuration$21586: 0x00665538
+    fTestFixedSyphonPedMoving$21584: 0x00665530
+    fTestSyphonPedCatchUp$21610: 0x0066553C
+    fTestSyphonPedDuration$21611: 0x00665540
+    fTestSyphonPedMoving$21609: 0x0066B820
+    farFOV$25405: 0x0066560C
+    farFOVPlane$26270: 0x00665650
+    femalePartsOffset$11010: 0x00665354
+    fwd1$27094: 0x006656A8
+    gAfroScaler$23874: 0x006655CC
+    gCloseHeliClip$23815: 0x006655BC
+    gDist2GroundHeightTrigger$23788: 0x006655B8
+    gDistToImproveNonVerticalClip$23781: 0x0066559C
+    gDistanceToGroundToDoThisCam$26451: 0x00665660
+    gDistanceToGroundToDoThisCam$26785: 0x00665688
+    gDistanceToGroundToDoThisCam$27082: 0x006656A4
     gDuckBugFixLo: 0x00665594
     gDuckBugFixMed: 0x00665598
-    gFlyingPedNearClip$23776: 0x006655A8
-    gFlyingVehicleNearClip$23775: 0x006655A4
-    gHeightFromDoor$37737: 0x006654B0
-    gHeightFromDoor$37969: 0x006654BC
-    gIgnoreThisCollisionDist$23779: 0x006655B4
-    gInitShakeCams$23440: 0x0066B838
+    gFlyingPedNearClip$23784: 0x006655A8
+    gFlyingVehicleNearClip$23783: 0x006655A4
+    gHeightFromDoor$37745: 0x006654B0
+    gHeightFromDoor$37977: 0x006654BC
+    gIgnoreThisCollisionDist$23787: 0x006655B4
+    gInitShakeCams$23448: 0x0066B838
     gLastCamMode: 0x006652B8
-    gLastRWCameraAt$20205: 0x006FF540
-    gLastRWCameraRight$20211: 0x006FF560
-    gLastRWCameraTrans$20202: 0x006FF530
-    gLastRWCameraUp$20208: 0x006FF550
+    gLastRWCameraAt$20213: 0x006FF540
+    gLastRWCameraRight$20219: 0x006FF560
+    gLastRWCameraTrans$20210: 0x006FF530
+    gLastRWCameraUp$20216: 0x006FF550
     gLastTime2PlayerCameraCollided: 0x0066B6FC
     gLastTime2PlayerCameraWasOK: 0x0066B6F8
-    gLenFromDoor$37736: 0x006654AC
-    gLenFromDoor$37968: 0x006654B8
-    gMaxHeightDiffForPlaneSpotter$26232: 0x00665640
-    gNonVerticalNearClipTarget$23774: 0x006655A0
+    gLenFromDoor$37744: 0x006654AC
+    gLenFromDoor$37976: 0x006654B8
+    gMaxHeightDiffForPlaneSpotter$26240: 0x00665640
+    gNonVerticalNearClipTarget$23782: 0x006655A0
     gPS2CamCounter1: 0x0066B77C
     gPS2CamCounter2: 0x0066B780
     gPS2CamCounter3: 0x0066B784
@@ -9252,129 +9254,129 @@ main:
     gPS2CamLimit2: 0x006653DC
     gPS2CamLimit3: 0x006653E0
     gPS2CamRaise: 0x006653E4
-    gRadiusAroundLampost$25391: 0x00665600
-    gRightStickCinematicCameraSwitchReturnedToZero$27688: 0x006654D4
-    gScaleOfDistToPedClip$23778: 0x006655B0
-    gScaleOfDistToVehicleClip$23777: 0x006655AC
-    gSwimClipCloseToWater$23822: 0x006655C4
-    gSwimClipUnderWater$23823: 0x006655C8
-    gThisCameraSucks1$14453: 0x00665430
-    gThisCameraSucks2$14454: 0x00665434
-    gTimeOutDefault$25352: 0x006655F0
-    gTimeOutDefault$25758: 0x00665620
-    gTimeOutDefaultPlaneCam1$26476: 0x00665680
-    gTimeOutDefaultPlaneCam2$26807: 0x006656A0
-    gTimeOutDefaultPlaneCam3$27093: 0x006656B0
-    gTimeOutDefaultPlaneSpotter$26274: 0x00665658
-    gTimeSlowTime$24974: 0x006655EC
-    gWaterSurfaceDeltaTolerance$23821: 0x006655C0
-    gbFOVZoomPlaneSpotter$26234: 0x0066B864
-    heightToleranceToAcceptLampPosts$25381: 0x006655FC
-    heightToleranceToAcceptLampPosts$25818: 0x00665634
-    lenDiv$25395: 0x00665604
-    lenDivPlane$26260: 0x00665648
-    maxTimeForAnyCam$27681: 0x006654CC
-    minTmLen$25419: 0x0066561C
+    gRadiusAroundLampost$25399: 0x00665600
+    gRightStickCinematicCameraSwitchReturnedToZero$27696: 0x006654D4
+    gScaleOfDistToPedClip$23786: 0x006655B0
+    gScaleOfDistToVehicleClip$23785: 0x006655AC
+    gSwimClipCloseToWater$23830: 0x006655C4
+    gSwimClipUnderWater$23831: 0x006655C8
+    gThisCameraSucks1$14461: 0x00665430
+    gThisCameraSucks2$14462: 0x00665434
+    gTimeOutDefault$25360: 0x006655F0
+    gTimeOutDefault$25766: 0x00665620
+    gTimeOutDefaultPlaneCam1$26484: 0x00665680
+    gTimeOutDefaultPlaneCam2$26815: 0x006656A0
+    gTimeOutDefaultPlaneCam3$27101: 0x006656B0
+    gTimeOutDefaultPlaneSpotter$26282: 0x00665658
+    gTimeSlowTime$24982: 0x006655EC
+    gWaterSurfaceDeltaTolerance$23829: 0x006655C0
+    gbFOVZoomPlaneSpotter$26242: 0x0066B864
+    heightToleranceToAcceptLampPosts$25389: 0x006655FC
+    heightToleranceToAcceptLampPosts$25826: 0x00665634
+    lenDiv$25403: 0x00665604
+    lenDivPlane$26268: 0x00665648
+    maxTimeForAnyCam$27689: 0x006654CC
+    minTmLen$25427: 0x0066561C
     nCarCamStartMode: 0x006654A8
-    nearFOV$25396: 0x00665608
-    nearFOVPlane$26261: 0x0066564C
-    nearestMinClipDist$23870: 0x006655D0
-    neverMoreThanThisClip$23876: 0x006655D4
-    numAttemptsForPlaneSpotter$26228: 0x0066563C
-    persistantLampPostPos$25349: 0x006FF6C0
-    persistantLampPostPosBirdy$25753: 0x006FF6D0
-    planeAirWaveFloating$26466: 0x00665674
-    planeAirWaveFloating2$26798: 0x00665698
-    planeAirWaveFloatingNumWaves$26467: 0x00665678
-    planeAirWaveFloatingNumWaves2$26799: 0x0066569C
-    planeCamDistForward$26463: 0x00665668
-    planeCamDistForward2$26795: 0x0066568C
-    planeCamDistSide$26464: 0x0066566C
-    planeCamDistSide2$26796: 0x00665690
-    planeCamDistUp$26465: 0x00665670
-    planeCamDistUp2$26797: 0x00665694
-    planePitchYFactor$26468: 0x0066567C
-    planeSpotterLocation$26229: 0x006FF6E8
-    planeSpotterTrans$26233: 0x00665644
-    randSign$26441: 0x0066565C
-    randSign2$26775: 0x00665684
-    range1$25765: 0x00665624
-    range2$25767: 0x00665628
-    scaleSideVec$11357: 0x00665404
-    slowDownDegree$24973: 0x006655E8
-    startFOV$25403: 0x00665614
-    startFOV$26267: 0x0066B868
-    startTimeDWDeadCam$16191: 0x0066B7C4
-    theCameraRoughDistToGround$26459: 0x00665664
-    timeLastWheelieWheelCam$11318: 0x006653FC
-    timeMinimumForWheelieWheelCam$11319: 0x00665400
-    timeToZoomInAtStart$25400: 0x00665610
-    timeToZoomInAtStart$26264: 0x00665654
-    timeout$25353: 0x0066B84C
-    timeout$25759: 0x0066B858
-    timeoutPlaneCam1$26477: 0x0066B87C
-    timeoutPlaneCam2$26808: 0x0066B88C
-    timeoutPlaneCam3$27094: 0x0066B894
-    timeoutPlaneSpotter$26275: 0x0066B870
-    tmMul$25418: 0x00665618
-    toOtherScale$25841: 0x00665638
-    up1$27087: 0x006656AC
+    nearFOV$25404: 0x00665608
+    nearFOVPlane$26269: 0x0066564C
+    nearestMinClipDist$23878: 0x006655D0
+    neverMoreThanThisClip$23884: 0x006655D4
+    numAttemptsForPlaneSpotter$26236: 0x0066563C
+    persistantLampPostPos$25357: 0x006FF6C0
+    persistantLampPostPosBirdy$25761: 0x006FF6D0
+    planeAirWaveFloating$26474: 0x00665674
+    planeAirWaveFloating2$26806: 0x00665698
+    planeAirWaveFloatingNumWaves$26475: 0x00665678
+    planeAirWaveFloatingNumWaves2$26807: 0x0066569C
+    planeCamDistForward$26471: 0x00665668
+    planeCamDistForward2$26803: 0x0066568C
+    planeCamDistSide$26472: 0x0066566C
+    planeCamDistSide2$26804: 0x00665690
+    planeCamDistUp$26473: 0x00665670
+    planeCamDistUp2$26805: 0x00665694
+    planePitchYFactor$26476: 0x0066567C
+    planeSpotterLocation$26237: 0x006FF6E8
+    planeSpotterTrans$26241: 0x00665644
+    randSign$26449: 0x0066565C
+    randSign2$26783: 0x00665684
+    range1$25773: 0x00665624
+    range2$25775: 0x00665628
+    scaleSideVec$11365: 0x00665404
+    slowDownDegree$24981: 0x006655E8
+    startFOV$25411: 0x00665614
+    startFOV$26275: 0x0066B868
+    startTimeDWDeadCam$16199: 0x0066B7C4
+    theCameraRoughDistToGround$26467: 0x00665664
+    timeLastWheelieWheelCam$11326: 0x006653FC
+    timeMinimumForWheelieWheelCam$11327: 0x00665400
+    timeToZoomInAtStart$25408: 0x00665610
+    timeToZoomInAtStart$26272: 0x00665654
+    timeout$25361: 0x0066B84C
+    timeout$25767: 0x0066B858
+    timeoutPlaneCam1$26485: 0x0066B87C
+    timeoutPlaneCam2$26816: 0x0066B88C
+    timeoutPlaneCam3$27102: 0x0066B894
+    timeoutPlaneSpotter$26283: 0x0066B870
+    tmMul$25426: 0x00665618
+    toOtherScale$25849: 0x00665638
+    up1$27095: 0x006656AC
   copies:
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf:
-      '@10087': 0x00663BA8
+      '@10095': 0x00663BA8
     CalculateDerivedValues__7CCameraFbb:
-      '@10184': 0x00663BFC
+      '@10192': 0x00663BFC
     CamControl__7CCameraFv:
-      '@10086': 0x00663B10
-      '@19337': 0x006639F4
-      '@20762': 0x00663758
+      '@10094': 0x00663B10
+      '@19345': 0x006639F4
+      '@20770': 0x00663758
     Fade__7CCameraFfs:
-      '@11588': 0x00663988
+      '@11596': 0x00663988
     Find3rdPersonQuickAimPitch__7CCameraFv:
-      '@10087': 0x00663BA8
+      '@10095': 0x00663BA8
     HandleCameraMotionForDuckingDuringAim__7CCameraFP4CPedP7CVectorP7CVectorb:
-      '@23096': 0x00663BC4
+      '@23104': 0x00663BC4
     MakeAngleLessThan180__FRf:
-      '@10086': 0x00663C30
-      '@10087': 0x00663BA8
-      '@10088': 0x00663C48
+      '@10094': 0x00663C30
+      '@10095': 0x00663BA8
+      '@10096': 0x00663C48
     ProcessShake__7CCameraFf:
-      '@10184': 0x00663BFC
-      '@19337': 0x006639F4
-      '@21773': 0x00663C64
+      '@10192': 0x00663BFC
+      '@19345': 0x006639F4
+      '@21781': 0x00663C64
     ProcessSlerp__8CIdleCamFPfPf:
-      '@10086': 0x00663AC0
-      '@10086:ProcessSlerp__8CIdleCamFPfPf:160': 0x00663ACC
-      '@10086:ProcessSlerp__8CIdleCamFPfPf:188': 0x00663ACC
-      '@10086:ProcessSlerp__8CIdleCamFPfPf:1a8': 0x00663AD4
-      '@10088': 0x00663AC8
-      '@10088:ProcessSlerp__8CIdleCamFPfPf:198': 0x00663AD0
+      '@10094': 0x00663AC0
+      '@10094:ProcessSlerp__8CIdleCamFPfPf:160': 0x00663ACC
+      '@10094:ProcessSlerp__8CIdleCamFPfPf:188': 0x00663ACC
+      '@10094:ProcessSlerp__8CIdleCamFPfPf:1a8': 0x00663AD4
+      '@10096': 0x00663AC8
+      '@10096:ProcessSlerp__8CIdleCamFPfPf:198': 0x00663AD0
     Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector:
-      '@11588': 0x00663BD0
+      '@11596': 0x00663BD0
     Process_Fixed__4CCamFRC7CVectorfff:
-      '@11588': 0x00663BD0
+      '@11596': 0x00663BD0
     RandomiseABit__16CHeliCamSettingsFv:
-      '@23690': 0x00663B1C
+      '@23698': 0x00663B1C
     SetDefault__16CHeliCamSettingsFv:
-      '@12104': 0x00663228
+      '@12112': 0x00663228
     SetDefaults__11CHandShakerFv:
-      '@10184': 0x0066322C
-      '@11587': 0x00663320
-      '@14412': 0x00663318
-      '@17603': 0x00663310
-      '@19337': 0x00663324
-      '@21773': 0x0066330C
-      '@23689': 0x00663314
-      '@23690': 0x0066331C
+      '@10192': 0x0066322C
+      '@11595': 0x00663320
+      '@14420': 0x00663318
+      '@17611': 0x00663310
+      '@19345': 0x00663324
+      '@21781': 0x0066330C
+      '@23697': 0x00663314
+      '@23698': 0x0066331C
     StartTransition__7CCameraFs:
-      '@10086': 0x00663B10
-      '@10086:StartTransition__7CCameraFs:568': 0x00663B40
-      '@10088': 0x00663B3C
+      '@10094': 0x00663B10
+      '@10094:StartTransition__7CCameraFs:568': 0x00663B40
+      '@10096': 0x00663B3C
     WellBufferMe__FfPfPfffb:
-      '@10086:WellBufferMe__FfPfPfffb:44': 0x00663B10
+      '@10094:WellBufferMe__FfPfPfffb:44': 0x00663B10
   shared:
-    '@11587': 0x00663848
-    '@11591': 0x006637E0
+    '@11595': 0x00663848
+    '@11599': 0x006637E0
 - src: src/Game/Core/Entity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -9445,9 +9447,9 @@ main:
   - RelocateDmaChain__FPUii
   - TidyUpMemory__5CGameFbb
   constants:
-    '@14608': 0x0064CF50
-    '@14952': 0x00666220
-    bInsideFunction$14542: 0x0066B974
+    '@14616': 0x0064CF50
+    '@14960': 0x00666220
+    bInsideFunction$14550: 0x0066B974
 - src: src/Game/Objects/BreakObject.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -9573,19 +9575,19 @@ main:
   - User3dMarkerSet__10C3dMarkersFfffi
   - User3dMarkersDraw__10C3dMarkersFv
   constants:
-    '@6071': 0x005FFF48
-    '@6072': 0x005FFF58
-    '@6786': 0x005FFF70
-    '@8077': 0x005FFFE8
-    '@8078': 0x00667544
-    '@8079': 0x005FFFF8
-    '@8080': 0x00667548
-    '@8081': 0x00600008
-    '@8931': 0x0064DC90
-    '@9168': 0x00667550
-    AmbientL$8166: 0x0081B050
-    DirectL$8167: 0x0081B060
-    Size$7330: 0x00667540
+    '@6079': 0x005FFF48
+    '@6080': 0x005FFF58
+    '@6794': 0x005FFF70
+    '@8085': 0x005FFFE8
+    '@8086': 0x00667544
+    '@8087': 0x005FFFF8
+    '@8088': 0x00667548
+    '@8089': 0x00600008
+    '@8939': 0x0064DC90
+    '@9176': 0x00667550
+    AmbientL$8174: 0x0081B050
+    DirectL$8175: 0x0081B060
+    Size$7338: 0x00667540
     StreakIndexList: 0x0081AE20
     StreakVertices: 0x0081AE40
 - src: src/Game/Renderer/streaming.cpp
@@ -9687,13 +9689,13 @@ main:
   - StreamZoneModels_Gangs__10CStreamingFRC7CVector
   - WeAreTryingToPhaseVehicleOut__10CStreamingFi
   constants:
-    '@12486': 0x00666F38
-    '@6291': 0x005FF190
-    '@6292': 0x005FF1A0
-    LastLoadedTaxi$16267: 0x0066BF98
-    bInsideLoadAll$8863: 0x0066BF80
+    '@12494': 0x00666F38
+    '@6299': 0x005FF190
+    '@6300': 0x005FF1A0
+    LastLoadedTaxi$16275: 0x0066BF98
+    bInsideLoadAll$8871: 0x0066BF80
     bLoadVehiclesWhenLoadingScene: 0x00666F10
-    currentChannel$8828: 0x0066BF7C
+    currentChannel$8836: 0x0066BF7C
     gAmbulanceList: 0x005FF200
     gCabDriverList: 0x005FF240
     gCopCarList: 0x005FF1C0
@@ -9708,9 +9710,9 @@ main:
     gMedicList: 0x005FF210
     gTimeBeforeChangeVehicles: 0x0066BF70
     gbForceLayerRead: 0x0066BF74
-    lastCabbie$12968: 0x0066BF88
+    lastCabbie$12976: 0x0066BF88
     pCurrentRenderLink: 0x0066BF84
-    timeBeforeNextLoad$16388: 0x0066BFA0
+    timeBeforeNextLoad$16396: 0x0066BFA0
 - src: src/Game/RwStuff/TxdStore.cpp
   matched:
   - AddRef__9CTxdStoreFi
@@ -9885,42 +9887,42 @@ main:
   - __dt__8CVehicleFv
   - __nw__8CVehicleFUi
   constants:
-    '@12098': 0x00663980
-    '@12511': 0x00663998
-    '@12514': 0x0066394C
-    '@12980': 0x00663710
-    '@13429': 0x00663760
-    '@13571': 0x006636C4
-    '@13572': 0x006636B8
-    '@14452': 0x006633FC
-    '@15089': 0x00664F18
-    '@15090': 0x00664F20
-    '@18308': 0x00663968
-    '@18518': 0x0064BBB0
-    '@20726': 0x006639A8
-    '@22543': 0x00663974
-    '@22544': 0x0066397C
-    '@23582': 0x00663720
-    '@25949': 0x005F8A80
-    '@25950': 0x005F8A90
-    '@27044': 0x005F8AA0
-    '@27045': 0x005F8AB0
-    '@27046': 0x005F8AC0
-    '@27047': 0x005F8AD0
-    '@27048': 0x005F8AE0
-    '@28800': 0x00663724
-    '@28801': 0x0064BD00
-    '@GUARD@speed$22312': 0x0066B43C
+    '@12106': 0x00663980
+    '@12519': 0x00663998
+    '@12522': 0x0066394C
+    '@12988': 0x00663710
+    '@13437': 0x00663760
+    '@13579': 0x006636C4
+    '@13580': 0x006636B8
+    '@14460': 0x006633FC
+    '@15097': 0x00664F18
+    '@15098': 0x00664F20
+    '@18316': 0x00663968
+    '@18526': 0x0064BBB0
+    '@20734': 0x006639A8
+    '@22551': 0x00663974
+    '@22552': 0x0066397C
+    '@23590': 0x00663720
+    '@25957': 0x005F8A80
+    '@25958': 0x005F8A90
+    '@27052': 0x005F8AA0
+    '@27053': 0x005F8AB0
+    '@27054': 0x005F8AC0
+    '@27055': 0x005F8AD0
+    '@27056': 0x005F8AE0
+    '@28808': 0x00663724
+    '@28809': 0x0064BD00
+    '@GUARD@speed$22320': 0x0066B43C
     TestBladeCol: 0x00697490
     TestBladeColData: 0x006974C0
     TestBladeColSphere: 0x006974E0
-    bAlreadySkidding$12115: 0x0066B418
-    bBraking$12116: 0x0066B41C
-    bDriving$12117: 0x0066B420
-    fDoExhaustLimitCar$22274: 0x00664F58
-    fDoExtraGasCar$22273: 0x00664F5C
+    bAlreadySkidding$12123: 0x0066B418
+    bBraking$12124: 0x0066B41C
+    bDriving$12125: 0x0066B420
+    fDoExhaustLimitCar$22282: 0x00664F58
+    fDoExtraGasCar$22281: 0x00664F5C
     gpClumpToAddTo: 0x0066B440
-    lightSizeMult$27926: 0x00664F64
+    lightSizeMult$27934: 0x00664F64
     s_CargoBobGunPos: 0x0064BC30
     s_HarrierGunPos: 0x0064BC60
     s_HarrierOrdnancePos1: 0x0064BCC0
@@ -9938,45 +9940,45 @@ main:
     s_SeaSparrowOrdnancePos: 0x0064BCA0
     s_TornadoGunPos: 0x0064BC70
     s_TornadoOrdnancePos: 0x0064BCE0
-    speed$22312: 0x0066B438
+    speed$22320: 0x0066B438
   shared:
-    '@11901': 0x0066399C
-    '@11902': 0x00663798
-    '@11904': 0x00663320
-    '@11905': 0x0066371C
-    '@12512': 0x00663360
-    '@12513': 0x00663988
-    '@13570': 0x006636C8
-    '@14481': 0x00663308
-    '@14482': 0x00663528
-    '@14556': 0x00663854
-    '@14751': 0x00663978
-    '@18295': 0x0066351C
-    '@18304': 0x006632C0
-    '@19132': 0x006634A4
-    '@20727': 0x00663504
-    '@20730': 0x006637A4
-    '@23581': 0x0066368C
-    '@26568': 0x00663594
+    '@11909': 0x0066399C
+    '@11910': 0x00663798
+    '@11912': 0x00663320
+    '@11913': 0x0066371C
+    '@12520': 0x00663360
+    '@12521': 0x00663988
+    '@13578': 0x006636C8
+    '@14489': 0x00663308
+    '@14490': 0x00663528
+    '@14564': 0x00663854
+    '@14759': 0x00663978
+    '@18303': 0x0066351C
+    '@18312': 0x006632C0
+    '@19140': 0x006634A4
+    '@20735': 0x00663504
+    '@20738': 0x006637A4
+    '@23589': 0x0066368C
+    '@26576': 0x00663594
   copies:
     AddExhaustParticles__8CVehicleFv:
-      '@12980': 0x00663930
+      '@12988': 0x00663930
     CanPedEnterCar__8CVehicleCFv:
-      '@13570': 0x00663994
+      '@13578': 0x00663994
     ProcessOpenDoor__8CVehicleFP4CPedUiUiUif:
-      '@12511': 0x00663714
+      '@12519': 0x00663714
     UpdateWinch__8CVehicleFv:
-      '@13572': 0x006639A0
+      '@13580': 0x006639A0
   borrows:
     ClearVehicleUpgradeFlags__8CVehicleFii:
-      '@18308': 0x00663A58
+      '@18316': 0x00663A58
     DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori:
-      '@11905': 0x006639B0
+      '@11913': 0x006639B0
     ProcessOpenDoor__8CVehicleFP4CPedUiUiUif:
-      '@11902': 0x006635FC
-      '@12513': 0x0066364C
+      '@11910': 0x006635FC
+      '@12521': 0x0066364C
     ScanAndMarkTargetForHeatSeekingMissile__8CVehicleFP7CEntity:
-      '@20730': 0x006639AC
+      '@20738': 0x006639AC
 - src: src/Game/Peds/PlayerPed.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -10046,39 +10048,39 @@ main:
   - __dt__25CEventDontJoinPlayerGroupFv
   - __dt__32CEventPlayerCommandToGroupGatherFv
   constants:
-    '@13870': 0x005F8F80
-    '@15015': 0x005F8F90
-    '@16389': 0x00663A30
-    '@16390': 0x00663680
-    '@17395': 0x0066366C
-    '@17396': 0x00663668
-    '@17806': 0x0066333C
-    '@18734': 0x00663688
-    '@18854': 0x006634F8
-    '@19264': 0x006651A0
-    SCOPE_BUTTON_COUNTER_MULT$16435: 0x00665198
-    SCOPE_RANGE_BASE$16434: 0x00665194
-    SCOPE_SHOTGUN_MULT$16432: 0x00665190
+    '@13878': 0x005F8F80
+    '@15023': 0x005F8F90
+    '@16397': 0x00663A30
+    '@16398': 0x00663680
+    '@17403': 0x0066366C
+    '@17404': 0x00663668
+    '@17814': 0x0066333C
+    '@18742': 0x00663688
+    '@18862': 0x006634F8
+    '@19272': 0x006651A0
+    SCOPE_BUTTON_COUNTER_MULT$16443: 0x00665198
+    SCOPE_RANGE_BASE$16442: 0x00665194
+    SCOPE_SHOTGUN_MULT$16440: 0x00665190
   shared:
-    '@14041': 0x00663988
-    '@14989': 0x006639E8
-    '@14990': 0x00663CB0
-    '@15563': 0x00663308
-    '@16577': 0x006634A4
-    '@17394': 0x006632C0
-    '@17972': 0x0066321C
+    '@14049': 0x00663988
+    '@14997': 0x006639E8
+    '@14998': 0x00663CB0
+    '@15571': 0x00663308
+    '@16585': 0x006634A4
+    '@17402': 0x006632C0
+    '@17980': 0x0066321C
   copies:
     EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:
-      '@17395': 0x00663678
-      '@17396': 0x00663670
-      '@17396:EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:184': 0x0066367C
+      '@17403': 0x00663678
+      '@17404': 0x00663670
+      '@17404:EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:184': 0x0066367C
     EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:
-      '@17396:EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:178': 0x00663670
+      '@17404:EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:178': 0x00663670
     FindPedToAttack__10CPlayerPedFv:
-      '@14990': 0x006635FC
+      '@14998': 0x006635FC
     FindTargetPriority__10CPlayerPedFP7CEntity:
-      '@14041': 0x0066364C
-      '@14989': 0x00663674
+      '@14049': 0x0066364C
+      '@14997': 0x00663674
 - src: src/Game/Audio/AEVehicleAudioEntity.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -10168,17 +10170,17 @@ main:
   - VirtualChannelSoundAllocated__21CAEVehicleAudioEntityFsP8CAESound
   - __ct__21CAEVehicleAudioEntityFv
   constants:
-    '@12576': 0x006579C0
-    '@5919': 0x006577B0
-    '@6546': 0x006578A0
-    '@6547': 0x00657870
-    '@6699': 0x006578C0
-    '@6964': 0x006578E0
-    '@8760': 0x00657910
-    '@8773': 0x00657930
-    '@8786': 0x00657950
-    '@8899': 0x006579A0
-    '@8900': 0x00657970
+    '@12584': 0x006579C0
+    '@5927': 0x006577B0
+    '@6554': 0x006578A0
+    '@6555': 0x00657870
+    '@6707': 0x006578C0
+    '@6972': 0x006578E0
+    '@8768': 0x00657910
+    '@8781': 0x00657930
+    '@8794': 0x00657950
+    '@8907': 0x006579A0
+    '@8908': 0x00657970
     AE_ACC_MAX_LOOP_RESTART_PERCENT: 0x00668A8C
     AE_AC_REMEMBER_TIME: 0x00668A90
     AE_AIRCRAFT_FRONT_TO_REAR_LEAKAGE: 0x00668B64
@@ -10193,7 +10195,7 @@ main:
     AE_BMX_SKID_VOLUME_ADJUSTMENT: 0x00668ABC
     AE_BOAT_DISTANT_ROLL_OFF: 0x00668C24
     AE_BOAT_ROLL_OFF: 0x00668C20
-    AE_BOUNCE_VOL$5145: 0x00668B3C
+    AE_BOUNCE_VOL$5153: 0x00668B3C
     AE_CAR_ENGINE_IN_AIR_STEP_DOWN: 0x006689EC
     AE_CAR_ENGINE_IN_AIR_STEP_UP: 0x006689E8
     AE_CAR_FLAT_TYRE_FREQ_RANGE: 0x00668ADC
@@ -10250,9 +10252,9 @@ main:
     AE_HOVERCRAFT_MIN_FREQ: 0x00668CAC
     AE_HOVERCRAFT_MIN_VOL: 0x00668CA4
     AE_HOVERCRAFT_VOL_RANGE: 0x0066CB00
-    AE_HYDRAULIC_OFF_VOL$5149: 0x00668B44
-    AE_HYDRAULIC_ON_VOL$5148: 0x0066CABC
-    AE_HYDRAULIC_VOL$5146: 0x00668B40
+    AE_HYDRAULIC_OFF_VOL$5157: 0x00668B44
+    AE_HYDRAULIC_ON_VOL$5156: 0x0066CABC
+    AE_HYDRAULIC_VOL$5154: 0x00668B40
     AE_MAX_ACC_SLIDE_FREQ: 0x00668A80
     AE_MAX_MOVING_PART_SPEED: 0x00668D20
     AE_MAX_RC_ANGLE: 0x00668C90
@@ -10373,7 +10375,7 @@ main:
     AE_TRAM_TRACK_MIN_FREQ: 0x00668C6C
     AE_TRAM_TRACK_ROLL_OFF: 0x00668C5C
     AE_TRAM_TRACK_VOLUME: 0x00668C74
-    AE_TRIGGER_VOL$5147: 0x0066CAB8
+    AE_TRIGGER_VOL$5155: 0x0066CAB8
     AE_UNDER_WATER_FREQ_SCALING: 0x00668C2C
     AE_UNDER_WATER_VOLUME_INCREASE: 0x00668C30
     AE_VEHICLE_RAIN_MAX_COUNT: 0x00668B5C
@@ -10385,31 +10387,31 @@ main:
     AE_WHEELSPIN_FREQ_RANGE: 0x0066CA90
     AE_WHEELSPIN_MIN_FREQ: 0x00668A78
     AE_Z_OVER_SPEED_FREQ_RANGE: 0x00668B00
-    BicycleTyreVol$12868: 0x006495A0
-    GearFreqAdj$8931: 0x006494D0
+    BicycleTyreVol$12876: 0x006495A0
+    GearFreqAdj$8939: 0x006494D0
     HornPattern: 0x006579E0
-    IdleFreqAdj$9109: 0x006494F0
-    RandomClangValues$12918: 0x006495D0
+    IdleFreqAdj$9117: 0x006494F0
+    RandomClangValues$12926: 0x006495D0
     TailRotorID: 0x00668B0C
     bDriveSkidOn: 0x00668B48
     bNonDriveSkidOn: 0x00668B4C
     fGolfcartDummyVolume: 0x00649660
     fHeliFreq: 0x00649540
     fHeliVol: 0x00649570
-    fIdleFrequencyChangeUp$8204: 0x00649440
-    fIdleVolumeChangeUp$8140: 0x00649410
+    fIdleFrequencyChangeUp$8212: 0x00649440
+    fIdleVolumeChangeUp$8148: 0x00649410
     fLockedFactor: 0x00668B58
     fRCCarDummyFrequency: 0x00649640
     fRCCarDummyVolume: 0x00649620
-    fRevFrequencyChangeUp$8334: 0x006494A0
-    fRevVolumeChangeUp$8264: 0x00649470
+    fRevFrequencyChangeUp$8342: 0x006494A0
+    fRevVolumeChangeUp$8272: 0x00649470
     fSkiddingFactor: 0x00668B50
     fSpinningFactor: 0x00668B54
     gVehicleAudioSettings: 0x00655AD0
-    s_VolumeSprintIncrease$12766: 0x0066CAD8
-    s_bFreeWheelLastFrame$12651: 0x0066CACC
-    s_bFreeWheelLastFrame$12764: 0x0066CAD0
-    s_fPrevCrankAngle$12765: 0x0066CAD4
+    s_VolumeSprintIncrease$12774: 0x0066CAD8
+    s_bFreeWheelLastFrame$12659: 0x0066CACC
+    s_bFreeWheelLastFrame$12772: 0x0066CAD0
+    s_fPrevCrankAngle$12773: 0x0066CAD4
 - src: src/Game/Control/script12.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -10467,12 +10469,12 @@ main:
   - __ct__14CPlayerPedDataFv
   - __dt__14CPlayerPedDataFv
   constants:
-    '@12064': 0x00666338
-    '@12167': 0x00666340
-    '@GUARD@lastGameClockHours$12079': 0x0066BA04
-    lastGameClockHours$12079: 0x0066BA00
-    message_displayed$12078: 0x0066B9FC
-    time_start_muscle_dec$12082: 0x0066BA08
+    '@12072': 0x00666338
+    '@12175': 0x00666340
+    '@GUARD@lastGameClockHours$12087': 0x0066BA04
+    lastGameClockHours$12087: 0x0066BA00
+    message_displayed$12086: 0x0066B9FC
+    time_start_muscle_dec$12090: 0x0066BA08
 - src: src/Game/Effects/fxEmitter.cpp
   matched:
   - AddParticle__11FxEmitter_cFP11RwMatrixTagP5RwV3dfP11FxPrtMult_cffUc
@@ -10784,15 +10786,15 @@ main:
   - __dt__11CAutomobileFv
   - __dt__28CEventVehicleDamageCollisionFv
   constants:
-    '@14352': 0x0064BA00
-    '@26219': 0x005F7CF0
-    '@27473': 0x005F7D00
-    '@GUARD@matW2B$21960': 0x0066B3DC
-    TEST_CAR_LINE_COL_MAX_CHANGE$20217: 0x00664E5C
-    TEST_CAR_LINE_COL_MIN_CHANGE$20215: 0x00664E58
-    TEST_CAR_LINE_COL_SUB_CHANGE$20216: 0x0066B3D0
-    TEST_FORKLIFT_VEL_MULT$11460: 0x00664E00
-    matW2B$21960: 0x0068AB10
+    '@14360': 0x0064BA00
+    '@26227': 0x005F7CF0
+    '@27481': 0x005F7D00
+    '@GUARD@matW2B$21968': 0x0066B3DC
+    TEST_CAR_LINE_COL_MAX_CHANGE$20225: 0x00664E5C
+    TEST_CAR_LINE_COL_MIN_CHANGE$20223: 0x00664E58
+    TEST_CAR_LINE_COL_SUB_CHANGE$20224: 0x0066B3D0
+    TEST_FORKLIFT_VEL_MULT$11468: 0x00664E00
+    matW2B$21968: 0x0068AB10
     pOldMatTexture: 0x0066B3CC
     vecTURBAR: 0x0064BAC0
     vecTURRET_CENTRE: 0x0064BAA0
@@ -10932,7 +10934,7 @@ main:
   - RemoveBodyPart__4CPedFiSc
   - RemoveWeaponAnims__4CPedFif
   constants:
-    '@9124': 0x00600150
+    '@9132': 0x00600150
 - src: src/Game/Renderer/gridref.cpp
   matched:
   - Init__8CGridRefFv
@@ -11044,8 +11046,8 @@ main:
   - TestForExplosionInArea__10CExplosionFiffffff
   - Update__10CExplosionFv
   constants:
-    '@6440': 0x005F79B0
-    '@6445': 0x0064B890
+    '@6448': 0x005F79B0
+    '@6453': 0x0064B890
     gaExplosion: 0x006864E0
 - src: src/Game/Weapons/ShotInfo.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -11178,25 +11180,25 @@ main:
   - SetupRelatedIpls__9CIplStoreFPCciPP7CEntity
   - __ct__22CPool_LT_6IplDef_CM_6IplDef_GT_FiPCc
   constants:
-    '@5499': 0x00626878
-    '@5500': 0x00668298
-    '@5868': 0x006682A0
-    '@6081': 0x006682A8
-    '@6637': 0x00626888
-    '@6638': 0x00626898
-    '@6639': 0x006268A8
-    '@6640': 0x006268B8
-    '@6641': 0x006268C8
-    '@6642': 0x006268D8
-    '@6643': 0x006268E8
-    '@6644': 0x006682B0
-    '@6645': 0x006682B8
-    '@6646': 0x006682C0
-    '@6647': 0x006682C8
-    '@6648': 0x006268F8
-    '@6649': 0x00626908
-    '@6650': 0x006682D0
-    '@7069': 0x006682D8
+    '@5507': 0x00626878
+    '@5508': 0x00668298
+    '@5876': 0x006682A0
+    '@6089': 0x006682A8
+    '@6645': 0x00626888
+    '@6646': 0x00626898
+    '@6647': 0x006268A8
+    '@6648': 0x006268B8
+    '@6649': 0x006268C8
+    '@6650': 0x006268D8
+    '@6651': 0x006268E8
+    '@6652': 0x006682B0
+    '@6653': 0x006682B8
+    '@6654': 0x006682C0
+    '@6655': 0x006682C8
+    '@6656': 0x006268F8
+    '@6657': 0x00626908
+    '@6658': 0x006682D0
+    '@7077': 0x006682D8
     entityAreaCode: 0x0066C6B4
     gCheckIplPosn: 0x0066C6A8
     gIplPosn: 0x008584F8
@@ -11354,15 +11356,15 @@ main:
   - Update__19CConversationForPedFv
   - Update__25CPedToPlayerConversationsFv
   constants:
-    '@11843': 0x00668290
-    '@11844': 0x00668294
-    '@13231': 0x00626830
-    '@13232': 0x00626850
-    '@13233': 0x00651DC0
-    '@13234': 0x00651D90
-    '@13235': 0x00651D60
-    RandomPed$12268: 0x0066C698
-    pLastVehicle$12267: 0x0066C694
+    '@11851': 0x00668290
+    '@11852': 0x00668294
+    '@13239': 0x00626830
+    '@13240': 0x00626850
+    '@13241': 0x00651DC0
+    '@13242': 0x00651D90
+    '@13243': 0x00651D60
+    RandomPed$12276: 0x0066C698
+    pLastVehicle$12275: 0x0066C694
 - src: src/Game/Control/gamelogic.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -11394,15 +11396,15 @@ main:
   - __ct__7CWeaponFv
   - __dt__7CWeaponFv
   constants:
-    '@7763': 0x00666DB0
-    '@7764': 0x00666DB8
-    '@7765': 0x00666DC0
-    '@7766': 0x00666DC8
-    '@7767': 0x0064D4E0
-    '@8582': 0x00666DD0
+    '@7771': 0x00666DB0
+    '@7772': 0x00666DB8
+    '@7773': 0x00666DC0
+    '@7774': 0x00666DC8
+    '@7775': 0x0064D4E0
+    '@8590': 0x00666DD0
     AreaLasVegas: 0x007C1B90
     AreaSanFran: 0x007C1B20
-    OldDistBetweenPlayers$7103: 0x0066BCDC
+    OldDistBetweenPlayers$7111: 0x0066BCDC
 - src: src/Game/Core/FileMgr.cpp
   matched:
   - ChangeDir__8CFileMgrFPCc
@@ -11438,50 +11440,50 @@ main:
   - ResetIop__Fv
   - drawMenu__Fv
   constants:
-    '@6176': 0x00666250
-    '@6194': 0x005FA2D8
-    '@6195': 0x00666258
-    '@6196': 0x005FA2E8
-    '@6255': 0x005FA2F8
-    '@6256': 0x005FA308
-    '@6257': 0x00666260
-    '@6258': 0x005FA318
-    '@6259': 0x005FA330
-    '@6260': 0x005FA348
-    '@6261': 0x005FA358
-    '@6262': 0x00666268
-    '@6263': 0x005FA368
-    '@6264': 0x005FA380
-    '@6265': 0x005FA398
-    '@6266': 0x005FA3A8
-    '@6267': 0x00666270
-    '@6268': 0x005FA3B8
-    '@6269': 0x005FA3D0
-    '@6270': 0x005FA3E8
-    '@6271': 0x005FA3F8
-    '@6272': 0x00666278
-    '@6273': 0x005FA408
-    '@6274': 0x005FA420
-    '@6275': 0x005FA438
-    '@6276': 0x005FA448
-    '@6277': 0x00666280
-    '@6278': 0x005FA458
-    '@6279': 0x005FA470
-    '@6280': 0x005FA488
-    '@6281': 0x005FA498
-    '@6282': 0x00666288
-    '@6283': 0x005FA4A8
-    '@6284': 0x005FA4C0
-    '@6307': 0x005FA4D8
-    '@6308': 0x005FA4E8
-    '@6309': 0x00666290
-    '@6310': 0x005FA4F8
-    '@6311': 0x005FA510
-    '@6312': 0x005FA528
-    '@6313': 0x005FA538
-    '@6314': 0x00666298
-    '@6315': 0x005FA548
-    '@6316': 0x005FA560
+    '@6184': 0x00666250
+    '@6202': 0x005FA2D8
+    '@6203': 0x00666258
+    '@6204': 0x005FA2E8
+    '@6263': 0x005FA2F8
+    '@6264': 0x005FA308
+    '@6265': 0x00666260
+    '@6266': 0x005FA318
+    '@6267': 0x005FA330
+    '@6268': 0x005FA348
+    '@6269': 0x005FA358
+    '@6270': 0x00666268
+    '@6271': 0x005FA368
+    '@6272': 0x005FA380
+    '@6273': 0x005FA398
+    '@6274': 0x005FA3A8
+    '@6275': 0x00666270
+    '@6276': 0x005FA3B8
+    '@6277': 0x005FA3D0
+    '@6278': 0x005FA3E8
+    '@6279': 0x005FA3F8
+    '@6280': 0x00666278
+    '@6281': 0x005FA408
+    '@6282': 0x005FA420
+    '@6283': 0x005FA438
+    '@6284': 0x005FA448
+    '@6285': 0x00666280
+    '@6286': 0x005FA458
+    '@6287': 0x005FA470
+    '@6288': 0x005FA488
+    '@6289': 0x005FA498
+    '@6290': 0x00666288
+    '@6291': 0x005FA4A8
+    '@6292': 0x005FA4C0
+    '@6315': 0x005FA4D8
+    '@6316': 0x005FA4E8
+    '@6317': 0x00666290
+    '@6318': 0x005FA4F8
+    '@6319': 0x005FA510
+    '@6320': 0x005FA528
+    '@6321': 0x005FA538
+    '@6322': 0x00666298
+    '@6323': 0x005FA548
+    '@6324': 0x005FA560
     IdleThreadStack: 0x007001F0
 - src: src/Game/Core/Pad.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
@@ -11571,16 +11573,16 @@ main:
   - __ct__4CPadFv
   - __dt__4CPadFv
   constants:
-    '@6949': 0x0064CF70
-    Cunt$8671: 0x0066B9E8
+    '@6957': 0x0064CF70
+    Cunt$8679: 0x0066B9E8
     PadActAlign: 0x0066B9C8
     PadActDirect: 0x0066B9C0
-    oldfStickX$8088: 0x0066B9D8
-    oldfStickX$8102: 0x0066B9DC
-    oldfStickX$8116: 0x0066B9E0
-    oldfStickX$8130: 0x0066B9E4
-    oldfStickY$8068: 0x0066B9D0
-    oldfStickY$8078: 0x0066B9D4
+    oldfStickX$8096: 0x0066B9D8
+    oldfStickX$8110: 0x0066B9DC
+    oldfStickX$8124: 0x0066B9E0
+    oldfStickX$8138: 0x0066B9E4
+    oldfStickY$8076: 0x0066B9D0
+    oldfStickY$8086: 0x0066B9D4
 - src: src/Game/Core/Physical.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -11928,6 +11930,7 @@ main:
   - CheckMissionPackValidMenu__12CMenuManagerFv
   - CheckSliderMovement__12CMenuManagerFSc
   - CountGalleryPhotos__12CMenuManagerFv
+  - DisplayHelperTextPS2__12CMenuManagerFScUc
   - DisplayLoadResultMessage__12CMenuManagerFUc
   - DisplaySlider__12CMenuManagerFffffffi
   - DoSettingsBeforeStartingAGame__12CMenuManagerFv
@@ -11937,17 +11940,23 @@ main:
   - FindFreeGalleryPhotoSlot__12CMenuManagerFv
   - GetNumberOfMenuOptions__12CMenuManagerFv
   - HasLanguageChanged__12CMenuManagerFv
+  - InitialiseChangedLanguageSettings__12CMenuManagerFv
   - Initialise__12CMenuManagerFv
   - JumpToGenericMessageScreen__12CMenuManagerFScPCcPCc
   - LoadAllTextures__12CMenuManagerFv
   - MessageScreen__12CMenuManagerFPCcbb
   - PollMemoryCardSlotInfo__12CMenuManagerFUi
   - PrintBrief__12CMenuManagerFv
+  - PrintController__12CMenuManagerFv
+  - PrintGalleryPicture__12CMenuManagerFv
+  - PrintMap__12CMenuManagerFv
   - PrintRadioStationList__12CMenuManagerFv
   - PrintStats__12CMenuManagerFv
+  - ProcessFileActions__12CMenuManagerFv
   - ProcessMemoryCardStatus__12CMenuManagerFv
   - ProcessOnOffMenuOptions__12CMenuManagerFv
   - ProcessStreaming__12CMenuManagerFUc
+  - ProcessUserInput__12CMenuManagerFUcUcUcUcSc
   - Process__12CMenuManagerFv
   - SaveSettings__12CMenuManagerFv
   - ScrollRadioStations__12CMenuManagerFSc
@@ -11960,94 +11969,299 @@ main:
   - SwitchMenuOnAndOff__12CMenuManagerFv
   - SwitchToNewScreen__12CMenuManagerFSc
   - UnloadTextures__12CMenuManagerFv
+  - UserInput__12CMenuManagerFv
   shared:
-    '@10275': 0x0066331C
-    '@7476': 0x00663B8C
-    '@7702': 0x00663848
-    '@7703': 0x00663360
+    '@11597': 0x0066331C
+    '@12335': 0x00663978
+    '@7481': 0x00663B8C
+    '@7544': 0x006634A4
+    '@7707': 0x00663848
+    '@7708': 0x00663360
+    '@8046': 0x00663A70
   constants:
-    '@10464': 0x00665C68
-    '@10465': 0x00665C70
-    '@10466': 0x00665C78
-    '@10467': 0x00665C80
-    '@10555': 0x00665EF8
-    '@10556': 0x00665F00
-    '@10557': 0x00665F08
-    '@10558': 0x00665F10
-    '@10635': 0x00665F20
-    '@10636': 0x00665F28
-    '@10637': 0x00665F30
-    '@10638': 0x00665F38
-    '@10639': 0x00665F40
-    '@10640': 0x00665F48
-    '@10641': 0x00665F50
-    '@10696': 0x00665F58
-    '@10697': 0x005FA1B8
-    '@10698': 0x00665F60
-    '@10699': 0x00665F68
-    '@10700': 0x00665F70
-    '@10701': 0x005FA1C8
-    '@10702': 0x00665F78
-    '@10703': 0x00665F80
-    '@10749': 0x00665F90
-    '@10750': 0x00665F98
-    '@10785': 0x005FA1E0
-    '@10786': 0x006660B0
-    '@10787': 0x005FA1F8
-    '@10788': 0x006660B8
-    '@10817': 0x005FA210
-    '@10818': 0x006660C0
-    '@10819': 0x005FA228
-    '@10820': 0x006660C8
-    '@6113': 0x00665784
-    '@6164': 0x005F9EE8
-    '@6165': 0x005F9EF8
-    '@6166': 0x005F9F10
-    '@6167': 0x005F9F28
-    '@6168': 0x005F9F38
-    '@6169': 0x005F9F50
-    '@6196': 0x005F9F68
-    '@6197': 0x005F9F78
-    '@6273': 0x005F9F88
-    '@6274': 0x005F9F98
-    '@6275': 0x005F9FA8
-    '@6276': 0x005F9FC0
-    '@6277': 0x005F9FD8
-    '@6278': 0x005F9FE8
-    '@6279': 0x005F9FF8
-    '@6280': 0x005FA010
-    '@6332': 0x0064CD20
-    '@6631': 0x0064CD50
-    '@6670': 0x005FA040
-    '@6671': 0x006658F8
-    '@6672': 0x00665900
-    '@6673': 0x005FA058
-    '@6674': 0x00665908
-    '@6675': 0x00665910
-    '@7467': 0x00663D94
-    '@7540': 0x006633E4
-    '@7704': 0x00663D90
-    '@7705': 0x006658F0
-    '@8646': 0x00663C4C
-    '@8647': 0x00665A18
-    '@8648': 0x00665A20
-    '@8912': 0x00663C8C
-    CardCheckTime$10563: 0x00665F18
+    '@10913': 0x005FA0A0
+    '@10914': 0x00665B00
+    '@10915': 0x005FA0B8
+    '@10916': 0x00665B08
+    '@10917': 0x00665B10
+    '@10918': 0x005FA0D0
+    '@10919': 0x00665B18
+    '@10920': 0x005FA0F0
+    '@10921': 0x00665B20
+    '@10922': 0x005FA108
+    '@10923': 0x00665B28
+    '@10924': 0x00665B30
+    '@10925': 0x005FA118
+    '@10926': 0x00665B38
+    '@10927': 0x00665B40
+    '@10928': 0x00665B48
+    '@10929': 0x00665B50
+    '@10930': 0x00665B58
+    '@10931': 0x00665B60
+    '@10932': 0x005FA130
+    '@10933': 0x00665B68
+    '@10934': 0x005FA148
+    '@10935': 0x00665B70
+    '@10936': 0x00665B78
+    '@10937': 0x00665B80
+    '@10938': 0x00665B88
+    '@10939': 0x005FA160
+    '@10940': 0x00665B90
+    '@10941': 0x005FA178
+    '@10942': 0x005FA188
+    '@10943': 0x005FA198
+    '@10944': 0x00665B98
+    '@10945': 0x00665BA0
+    '@10946': 0x00665BA8
+    '@10947': 0x00665BB0
+    '@10948': 0x00665BB8
+    '@10949': 0x00665BC0
+    '@10950': 0x00665BC8
+    '@10951': 0x00665BD0
+    '@10952': 0x00665BD8
+    '@10953': 0x00665BE0
+    '@10954': 0x00665BE8
+    '@10955': 0x00665BF0
+    '@10956': 0x00665BF8
+    '@10957': 0x005FA1A8
+    '@10958': 0x00665C00
+    '@10959': 0x00665C08
+    '@10960': 0x00665C10
+    '@10961': 0x00665C18
+    '@10962': 0x00665C20
+    '@10963': 0x00665C28
+    '@10964': 0x00665C30
+    '@10965': 0x00665C38
+    '@10966': 0x00665C40
+    '@10967': 0x00665C48
+    '@10968': 0x00665C50
+    '@10969': 0x00665C58
+    '@10970': 0x0064CD70
+    '@11388': 0x0064CED0
+    '@11390': 0x0064CEA0
+    '@11393': 0x0064CE70
+    '@11394': 0x0064CE40
+    '@11786': 0x00665C68
+    '@11787': 0x00665C70
+    '@11788': 0x00665C78
+    '@11789': 0x00665C80
+    '@11877': 0x00665EF8
+    '@11878': 0x00665F00
+    '@11879': 0x00665F08
+    '@11880': 0x00665F10
+    '@11957': 0x00665F20
+    '@11958': 0x00665F28
+    '@11959': 0x00665F30
+    '@11960': 0x00665F38
+    '@11961': 0x00665F40
+    '@11962': 0x00665F48
+    '@11963': 0x00665F50
+    '@12018': 0x00665F58
+    '@12019': 0x005FA1B8
+    '@12020': 0x00665F60
+    '@12021': 0x00665F68
+    '@12022': 0x00665F70
+    '@12023': 0x005FA1C8
+    '@12024': 0x00665F78
+    '@12025': 0x00665F80
+    '@12071': 0x00665F90
+    '@12072': 0x00665F98
+    '@12336': 0x00665FA0
+    '@12337': 0x00665FA8
+    '@12338': 0x00665FB0
+    '@12339': 0x00665FB8
+    '@12340': 0x00665FC0
+    '@12341': 0x00665FC8
+    '@12342': 0x00665FD0
+    '@12343': 0x00665FD8
+    '@12344': 0x00665FE0
+    '@12345': 0x00665FE8
+    '@12346': 0x00665FF0
+    '@12347': 0x00665FF8
+    '@12348': 0x00666000
+    '@12349': 0x00666008
+    '@12350': 0x00666010
+    '@12351': 0x00666018
+    '@12352': 0x00666020
+    '@12353': 0x00666028
+    '@12354': 0x00666030
+    '@12355': 0x00666038
+    '@12356': 0x00666040
+    '@12357': 0x00666048
+    '@12358': 0x00666050
+    '@12359': 0x00666058
+    '@12360': 0x00666060
+    '@12361': 0x00666068
+    '@12362': 0x00666070
+    '@12363': 0x00666078
+    '@12364': 0x00666080
+    '@12365': 0x00666088
+    '@12366': 0x00666090
+    '@12367': 0x00666098
+    '@12368': 0x006660A0
+    '@12369': 0x006660A8
+    '@12370': 0x0064CF00
+    '@12400': 0x005FA1E0
+    '@12401': 0x006660B0
+    '@12402': 0x005FA1F8
+    '@12403': 0x006660B8
+    '@12432': 0x005FA210
+    '@12433': 0x006660C0
+    '@12434': 0x005FA228
+    '@12435': 0x006660C8
+    '@6121': 0x00665784
+    '@6172': 0x005F9EE8
+    '@6173': 0x005F9EF8
+    '@6174': 0x005F9F10
+    '@6175': 0x005F9F28
+    '@6176': 0x005F9F38
+    '@6177': 0x005F9F50
+    '@6204': 0x005F9F68
+    '@6205': 0x005F9F78
+    '@6281': 0x005F9F88
+    '@6282': 0x005F9F98
+    '@6283': 0x005F9FA8
+    '@6284': 0x005F9FC0
+    '@6285': 0x005F9FD8
+    '@6286': 0x005F9FE8
+    '@6287': 0x005F9FF8
+    '@6288': 0x005FA010
+    '@6337': 0x0064CD20
+    '@6636': 0x0064CD50
+    '@6675': 0x005FA040
+    '@6676': 0x006658F8
+    '@6677': 0x00665900
+    '@6678': 0x005FA058
+    '@6679': 0x00665908
+    '@6680': 0x00665910
+    '@7472': 0x00663D94
+    '@7545': 0x006633E4
+    '@7709': 0x00663D90
+    '@7710': 0x006658F0
+    '@7832': 0x006659C0
+    '@7833': 0x006659C8
+    '@7834': 0x006659D0
+    '@8047': 0x00665C90
+    '@8048': 0x00665C98
+    '@8049': 0x00665CA0
+    '@8050': 0x00665CA8
+    '@8051': 0x00665CB0
+    '@8052': 0x00665CB8
+    '@8053': 0x00665CC0
+    '@8054': 0x00665CC8
+    '@8055': 0x00665CD0
+    '@8056': 0x00665CD8
+    '@8057': 0x00665CE0
+    '@8058': 0x00665CE8
+    '@8059': 0x00665CF0
+    '@8060': 0x00665CF8
+    '@8061': 0x00665D00
+    '@8062': 0x00665D08
+    '@8063': 0x00665D10
+    '@8064': 0x00665D18
+    '@8065': 0x00665D20
+    '@8066': 0x00665D28
+    '@8067': 0x00665D30
+    '@8068': 0x00665D38
+    '@8069': 0x00665D40
+    '@8070': 0x00665D48
+    '@8071': 0x00665D50
+    '@8072': 0x00665D58
+    '@8073': 0x00665D60
+    '@8074': 0x00665D68
+    '@8075': 0x00665D70
+    '@8076': 0x00665D78
+    '@8077': 0x00665D80
+    '@8078': 0x00665D88
+    '@8079': 0x00665D90
+    '@8080': 0x00665D98
+    '@8081': 0x00665DA0
+    '@8082': 0x00665DA8
+    '@8083': 0x00665DB0
+    '@8084': 0x00665DB8
+    '@8085': 0x00665DC0
+    '@8086': 0x00665DC8
+    '@8087': 0x00665DD0
+    '@8088': 0x00665DD8
+    '@8089': 0x00665DE0
+    '@8090': 0x00665DE8
+    '@8091': 0x00665DF0
+    '@8092': 0x00665DF8
+    '@8093': 0x00665E00
+    '@8094': 0x00665E08
+    '@8095': 0x00665E10
+    '@8096': 0x00665E18
+    '@8097': 0x00665E20
+    '@8098': 0x00665E28
+    '@8099': 0x00665E30
+    '@8100': 0x00665E38
+    '@8101': 0x00665E40
+    '@8102': 0x00665E48
+    '@8103': 0x00665E50
+    '@8104': 0x00665E58
+    '@8105': 0x00665E60
+    '@8106': 0x00665E68
+    '@8107': 0x00665E70
+    '@8108': 0x00665E78
+    '@8109': 0x00665E80
+    '@8110': 0x00665E88
+    '@8111': 0x00665E90
+    '@8112': 0x00665E98
+    '@8113': 0x00665EA0
+    '@8114': 0x00665EA8
+    '@8115': 0x00665EB0
+    '@8116': 0x00665EB8
+    '@8117': 0x00665EC0
+    '@8118': 0x00665EC8
+    '@8119': 0x00665ED0
+    '@8120': 0x00665ED8
+    '@8121': 0x00665EE0
+    '@8122': 0x00665EE8
+    '@8123': 0x00665EF0
+    '@8585': 0x006659D8
+    '@8586': 0x006659E0
+    '@8587': 0x00663CC8
+    '@9170': 0x005FA088
+    '@9171': 0x006659F0
+    '@9172': 0x006659F8
+    '@9173': 0x00665A00
+    '@9174': 0x00665A08
+    '@9175': 0x00665A10
+    '@9256': 0x00663C4C
+    '@9257': 0x00665A18
+    '@9258': 0x00665A20
+    '@9522': 0x00663C8C
+    '@GUARD@LastPageTime$7854': 0x0066B954
+    CardCheckTime$11885: 0x00665F18
     ControllerCheckTime: 0x00665F88
-    LastFlash$8206: 0x0066B90C
-    LastScrollTime$7609: 0x0066B8EC
-    OldStatCategory$7607: 0x006658EC
-    PreviousCardScreen$10491: 0x00665C88
-    SlotInfoResult$10477: 0x0066B940
-    SlotInfoTime$10479: 0x0066B948
-    StatScroll$7608: 0x006658E8
-    TexturesSwapped$6203: 0x0066B8E8
-    bBriefHistoryAllowedToUpdate$8207: 0x006659E8
+    ControllerPage$7839: 0x0066B94C
+    LastFlash$8604: 0x0066B90C
+    LastLeftTime$11177: 0x0066B938
+    LastPageTime$7854: 0x0066B950
+    LastRightTime$11187: 0x0066B93C
+    LastScrollTime$7614: 0x0066B8EC
+    MapTimeUpdater$8129: 0x0066B908
+    OldStatCategory$7612: 0x006658EC
+    PreviousCardScreen$11813: 0x00665C88
+    SlotInfoResult$11799: 0x0066B940
+    SlotInfoTime$11801: 0x0066B948
+    StatScroll$7613: 0x006658E8
+    TexturesSwapped$6211: 0x0066B8E8
+    bBriefHistoryAllowedToUpdate$8605: 0x006659E8
+    bDelete$10826: 0x0066B928
+    bDeleteGallery$10734: 0x0066B91C
+    bDeletePhoto$10697: 0x0066B918
+    bFormat$10813: 0x0066B924
+    bLoad$10872: 0x0066B930
     bPad1Disconnected: 0x0066B958
     bPad2Disconnected: 0x0066B95C
-    bSlotInfoRead$10478: 0x0066B944
-    num_options$10196: 0x0066B934
-    oldCurrentScreen$10195: 0x00665C60
+    bReadPhoto$10677: 0x0066B914
+    bSave$10836: 0x0066B92C
+    bSavePhoto$10755: 0x0066B920
+    bSlotInfoRead$11800: 0x0066B944
+    num_options$11518: 0x0066B934
+    oldCurrentScreen$11517: 0x00665C60
+    status$8128: 0x0066B904
 - src: src/Game/RwStuff/TxdLoad.cpp
   matched:
   - RwTexDictionaryGtaStreamRead1__FP8RwStream
@@ -12158,7 +12372,7 @@ main:
   - GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle
   - ThisIsAValidRandomPed__14CRunningScriptFUiiii
   constants:
-    '@8854': 0x0064E0A0
+    '@8862': 0x0064E0A0
 - src: src/Game/Effects/fxInterp.cpp
   matched:
   - GetVal__16FxInterpInfo32_cFPff
@@ -12529,107 +12743,107 @@ init:
   - LoadPedStats__9CPedStatsFv
   - ReadAnimAssociationDefinitions__12CAnimManagerFv
   constants:
-    '@12790': 0x008A2078
-    '@12791': 0x008A2088
-    '@12792': 0x008A2098
-    '@12793': 0x008A20A8
-    '@12794': 0x008A20B8
-    '@12795': 0x008A20C8
-    '@12796': 0x008A20E0
-    '@12797': 0x008A20F0
-    '@12798': 0x008A2100
-    '@12799': 0x008A2110
-    '@12800': 0x008A2120
-    '@12979': 0x008A1EE0
-    '@12980': 0x008A1EF8
-    '@12981': 0x008A1F10
-    '@12982': 0x008A1F30
-    '@13083': 0x008A2020
-    '@13089': 0x008A2040
-    '@13094': 0x008A2058
-    '@13095': 0x008A2068
-    '@13138': 0x008A2168
-    '@14416': 0x008A21A0
-    '@14418': 0x008A21C0
-    '@14463': 0x008A21E8
-    '@15280': 0x008A23F0
-    '@15282': 0x008A2408
-    '@15844': 0x008A25E0
-    '@15845': 0x008A25F0
-    '@15846': 0x008A2600
-    '@15955': 0x008A2610
-    '@16063': 0x008A2620
-    '@16266': 0x008A2630
-    '@16268': 0x008A2640
-    '@16269': 0x008A2650
-    '@16270': 0x008A2660
-    '@16273': 0x008A2670
-    '@16274': 0x008A2690
-    '@16276': 0x008A26A0
-    '@16277': 0x008A26B0
-    '@16278': 0x008A4890
-    '@16330': 0x008A48C0
+    '@12798': 0x008A2078
+    '@12799': 0x008A2088
+    '@12800': 0x008A2098
+    '@12801': 0x008A20A8
+    '@12802': 0x008A20B8
+    '@12803': 0x008A20C8
+    '@12804': 0x008A20E0
+    '@12805': 0x008A20F0
+    '@12806': 0x008A2100
+    '@12807': 0x008A2110
+    '@12808': 0x008A2120
+    '@12987': 0x008A1EE0
+    '@12988': 0x008A1EF8
+    '@12989': 0x008A1F10
+    '@12990': 0x008A1F30
+    '@13091': 0x008A2020
+    '@13097': 0x008A2040
+    '@13102': 0x008A2058
+    '@13103': 0x008A2068
+    '@13146': 0x008A2168
+    '@14424': 0x008A21A0
+    '@14426': 0x008A21C0
+    '@14471': 0x008A21E8
+    '@15288': 0x008A23F0
+    '@15290': 0x008A2408
+    '@15852': 0x008A25E0
+    '@15853': 0x008A25F0
+    '@15854': 0x008A2600
+    '@15963': 0x008A2610
+    '@16071': 0x008A2620
+    '@16274': 0x008A2630
+    '@16276': 0x008A2640
+    '@16277': 0x008A2650
+    '@16278': 0x008A2660
+    '@16281': 0x008A2670
+    '@16282': 0x008A2690
+    '@16284': 0x008A26A0
+    '@16285': 0x008A26B0
+    '@16286': 0x008A4890
+    '@16338': 0x008A48C0
     WeaponFilenames: 0x008A2130
   shared:
-    '@12787': 0x0066A218
-    '@12788': 0x0066A220
-    '@12789': 0x0066A228
-    '@13082': 0x0066A150
-    '@13084': 0x0066A158
-    '@13085': 0x0066A160
-    '@13086': 0x0066A168
-    '@13087': 0x0066A170
-    '@13088': 0x0066A178
-    '@13090': 0x0066A180
-    '@13091': 0x0066A188
-    '@13092': 0x0066A190
-    '@13093': 0x0066A198
-    '@13096': 0x0066A1A0
-    '@13097': 0x0066A1A8
-    '@13098': 0x0066A1B0
-    '@13099': 0x0066A1B4
-    '@13100': 0x0066A1B8
-    '@13101': 0x0066A1C0
-    '@13102': 0x0066A1C8
-    '@13103': 0x0066A1D0
-    '@13104': 0x0066A1D8
-    '@13105': 0x0066A1E0
-    '@13106': 0x0066A1E8
-    '@13107': 0x0066A1EC
-    '@13108': 0x0066A1F0
-    '@13109': 0x0066A1F4
-    '@13110': 0x0066A1F8
-    '@13111': 0x0066A1FC
-    '@13112': 0x0066A200
-    '@13113': 0x0066A204
-    '@13114': 0x0066A208
-    '@13115': 0x0066A20C
-    '@13116': 0x0066A210
-    '@13117': 0x0066A214
-    '@13137': 0x0066A230
-    '@14417': 0x0066A260
-    '@14462': 0x0066A264
-    '@14464': 0x0066A268
-    '@14465': 0x0066A26C
-    '@14466': 0x0066A270
-    '@15244': 0x0066A2A0
-    '@15279': 0x0066A2A4
-    '@15281': 0x0066A2A8
-    '@15283': 0x0066A2AC
-    '@15284': 0x0066A2B0
-    '@15843': 0x0066A2F0
-    '@15847': 0x0066A2F8
-    '@15848': 0x0066A300
-    '@15954': 0x0066A308
-    '@15956': 0x0066A310
-    '@15957': 0x0066A314
-    '@16062': 0x0066A318
-    '@16064': 0x0066A320
-    '@16065': 0x0066A324
-    '@16267': 0x0066A328
-    '@16271': 0x0066A330
-    '@16272': 0x0066A338
-    '@16275': 0x0066A340
+    '@12795': 0x0066A218
+    '@12796': 0x0066A220
+    '@12797': 0x0066A228
+    '@13090': 0x0066A150
+    '@13092': 0x0066A158
+    '@13093': 0x0066A160
+    '@13094': 0x0066A168
+    '@13095': 0x0066A170
+    '@13096': 0x0066A178
+    '@13098': 0x0066A180
+    '@13099': 0x0066A188
+    '@13100': 0x0066A190
+    '@13101': 0x0066A198
+    '@13104': 0x0066A1A0
+    '@13105': 0x0066A1A8
+    '@13106': 0x0066A1B0
+    '@13107': 0x0066A1B4
+    '@13108': 0x0066A1B8
+    '@13109': 0x0066A1C0
+    '@13110': 0x0066A1C8
+    '@13111': 0x0066A1D0
+    '@13112': 0x0066A1D8
+    '@13113': 0x0066A1E0
+    '@13114': 0x0066A1E8
+    '@13115': 0x0066A1EC
+    '@13116': 0x0066A1F0
+    '@13117': 0x0066A1F4
+    '@13118': 0x0066A1F8
+    '@13119': 0x0066A1FC
+    '@13120': 0x0066A200
+    '@13121': 0x0066A204
+    '@13122': 0x0066A208
+    '@13123': 0x0066A20C
+    '@13124': 0x0066A210
+    '@13125': 0x0066A214
+    '@13145': 0x0066A230
+    '@14425': 0x0066A260
+    '@14470': 0x0066A264
+    '@14472': 0x0066A268
+    '@14473': 0x0066A26C
+    '@14474': 0x0066A270
+    '@15252': 0x0066A2A0
+    '@15287': 0x0066A2A4
+    '@15289': 0x0066A2A8
+    '@15291': 0x0066A2AC
+    '@15292': 0x0066A2B0
+    '@15851': 0x0066A2F0
+    '@15855': 0x0066A2F8
+    '@15856': 0x0066A300
+    '@15962': 0x0066A308
+    '@15964': 0x0066A310
+    '@15965': 0x0066A314
+    '@16070': 0x0066A318
+    '@16072': 0x0066A320
+    '@16073': 0x0066A324
+    '@16275': 0x0066A328
+    '@16279': 0x0066A330
+    '@16280': 0x0066A338
+    '@16283': 0x0066A340
   own:
     Insert__29CLink_LT_P19CAnimBlendHierarchy_GT_FP29CLink_LT_P19CAnimBlendHierarchy_GT_: 0x00896840
 - src: src/Game/Effects/fxLoad.cpp
@@ -13111,45 +13325,45 @@ mc:
   - ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError
   - SaveWorkBuffer__19CGenericGameStorageFb
   constants:
-    '@4421': 0x00899700
-    '@4540': 0x00898E00
-    '@4544': 0x00898E18
-    '@4547': 0x00898E28
-    '@4552': 0x00898E38
-    '@4553': 0x00898E48
-    '@4554': 0x00898E60
-    '@4555': 0x00898E78
-    '@4557': 0x00898E88
-    '@4558': 0x00898E98
-    '@4559': 0x00898EA8
-    '@4562': 0x00898EB8
-    '@4563': 0x00898EC8
-    '@4564': 0x00898ED8
-    '@4565': 0x00898EE8
-    '@4566': 0x00898F00
-    '@4567': 0x00898F20
-    '@4568': 0x00898F40
-    '@4569': 0x008997E0
-    '@4716': 0x00898F60
-    '@4718': 0x00898F80
+    '@4429': 0x00899700
+    '@4548': 0x00898E00
+    '@4552': 0x00898E18
+    '@4555': 0x00898E28
+    '@4560': 0x00898E38
+    '@4561': 0x00898E48
+    '@4562': 0x00898E60
+    '@4563': 0x00898E78
+    '@4565': 0x00898E88
+    '@4566': 0x00898E98
+    '@4567': 0x00898EA8
+    '@4570': 0x00898EB8
+    '@4571': 0x00898EC8
+    '@4572': 0x00898ED8
+    '@4573': 0x00898EE8
+    '@4574': 0x00898F00
+    '@4575': 0x00898F20
+    '@4576': 0x00898F40
+    '@4577': 0x008997E0
+    '@4724': 0x00898F60
+    '@4726': 0x00898F80
   shared:
-    '@4541': 0x0066AB10
-    '@4542': 0x0066AB18
-    '@4543': 0x0066AB20
-    '@4545': 0x0066AB28
-    '@4546': 0x0066AB30
-    '@4548': 0x0066AB38
-    '@4549': 0x0066AB40
-    '@4550': 0x0066AB48
-    '@4551': 0x0066AB50
-    '@4556': 0x0066AB58
-    '@4560': 0x0066AB60
-    '@4561': 0x0066AB68
-    '@4717': 0x0066AB70
-    '@4788': 0x0066AB78
-    '@4789': 0x0066AB80
-    '@4790': 0x0066AB88
-    '@4791': 0x0066AB90
+    '@4549': 0x0066AB10
+    '@4550': 0x0066AB18
+    '@4551': 0x0066AB20
+    '@4553': 0x0066AB28
+    '@4554': 0x0066AB30
+    '@4556': 0x0066AB38
+    '@4557': 0x0066AB40
+    '@4558': 0x0066AB48
+    '@4559': 0x0066AB50
+    '@4564': 0x0066AB58
+    '@4568': 0x0066AB60
+    '@4569': 0x0066AB68
+    '@4725': 0x0066AB70
+    '@4796': 0x0066AB78
+    '@4797': 0x0066AB80
+    '@4798': 0x0066AB88
+    '@4799': 0x0066AB90
 - src: src/Game/SaveLoad/savegame_overlay.cpp
   flags: -O4,p -pragma 'cpp_extensions on'
   matched:
@@ -13216,9 +13430,9 @@ mc:
   - Save__9CShoppingFv
   - Save__9CTheZonesFv
   shared:
-    '@6534': 0x0066AC88
-    '@6559': 0x0066AC90
-    '@6560': 0x0066AC98
+    '@6542': 0x0066AC88
+    '@6567': 0x0066AC90
+    '@6568': 0x0066AC98
   own:
     GetJustIndex__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit: 0x00898B80
     New__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_Fv: 0x00898CE0
@@ -13261,7 +13475,7 @@ mc:
   - ReadFromMemCard__11CMemoryCardFiPvi
   - SaveSlot__11CMemoryCardFSc
   - SetErrorMessage__11CMemoryCardFv
-  - ValidateSaveDirectory__11CMemoryCardFv
+  - ValidateSaveDirectory__11CMemoryCardFSc
   - WritetoMemCard__11CMemoryCardFiPvi
   - ascii2sjis__FUc
   constants:
@@ -13298,15 +13512,15 @@ mc:
     '@2144': 0x008994A0
     '@2145': 0x008994C0
     '@2146': 0x008994E0
-    '@2183': 0x00899500
-    '@2186': 0x00899520
-    '@2306': 0x00899540
-    '@2307': 0x00899560
-    '@2310': 0x00899580
-    '@2311': 0x008995A0
-    '@2361': 0x008995C0
-    '@2362': 0x008995E0
-    '@2365': 0x00899600
+    '@2184': 0x00899500
+    '@2187': 0x00899520
+    '@2307': 0x00899540
+    '@2308': 0x00899560
+    '@2311': 0x00899580
+    '@2312': 0x008995A0
+    '@2362': 0x008995C0
+    '@2363': 0x008995E0
+    '@2366': 0x00899600
     '@550': 0x00898FA0
     '@762': 0x00898FB8
     '@765': 0x00898FD0
@@ -13343,12 +13557,12 @@ mc:
     '@1702': 0x0066ABF4
     '@1703': 0x0066ABF8
     '@1815': 0x0066ABFC
-    '@2184': 0x0066AC6C
-    '@2185': 0x0066AC70
-    '@2308': 0x0066AC74
-    '@2309': 0x0066AC78
-    '@2363': 0x0066AC7C
-    '@2364': 0x0066AC80
+    '@2185': 0x0066AC6C
+    '@2186': 0x0066AC70
+    '@2309': 0x0066AC74
+    '@2310': 0x0066AC78
+    '@2364': 0x0066AC7C
+    '@2365': 0x0066AC80
     '@760': 0x0066ABA0
     '@863': 0x0066ABA8
     '@902': 0x0066ABB0
@@ -13376,19 +13590,19 @@ cutscene:
   - StartCutscene__12CCutsceneMgrFv
   - Update_overlay__12CCutsceneMgrFv
   shared:
-    '@7028': 0x0066B208
-    '@7030': 0x0066B210
-    '@7031': 0x0066B218
-    '@7302': 0x0066B220
-    '@7932': 0x0066B228
-    '@7933': 0x0066B230
+    '@7036': 0x0066B208
+    '@7038': 0x0066B210
+    '@7039': 0x0066B218
+    '@7310': 0x0066B220
+    '@7940': 0x0066B228
+    '@7941': 0x0066B230
     bCameraAvailable: 0x0066CCF4
     bEverythingRemoved: 0x0066CCF0
     gNumPlayerWeapons: 0x0066CCF8
     g_bCutSceneFinishing: 0x0066CCFC
   constants:
-    '@7027': 0x00893B30
-    '@7029': 0x00893B40
+    '@7035': 0x00893B30
+    '@7037': 0x00893B40
     gPlayerAmmo: 0x00895F80
     gPlayerWeapons: 0x00895F40
 - src: src/Game/Renderer/RealTimeShadow.cpp

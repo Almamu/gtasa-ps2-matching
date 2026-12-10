@@ -73,6 +73,10 @@ void EmptyFrontendFunction2() // real name unknown: an empty function nothing ca
 #include "../SaveLoad/MemoryCard.h"
 #include "../Renderer/mblur.h"
 #include "../Renderer/credits.h"
+#include "../jpeg/jpeg.h"
+
+// 0x35B020 (invented name): the raster JPEG.PM unpacks the gallery's picture into and grabs the screen from
+RwRaster *GetGalleryRaster();
 
 // The numbers left bare in this file (#4452) are the menus' layout: places and sizes on the DEFAULT_HUD_WIDTH x
 // DEFAULT_HUD_HEIGHT screen that StretchX/StretchY scale, font scales, CRGBA components and full alpha, and fade steps,
@@ -177,7 +181,7 @@ void CMenuManager::Initialise()
 {
     TimeToStopPadShaking = 0;
     m_fieldps2_5e = true;
-    CurrentSelectedMissionPack = 0;
+    m_fieldps2_174 = 0;
     CurrentSelectedRealPhoto = 0;
     CurrentMaxRealPhotos = 0;
     CurrentMaxGalleryImages = 0;
@@ -356,7 +360,8 @@ void CMenuManager::SwapTexturesRound(bool8 loadMap)
     }
 }
 
-void CMenuManager::InitialiseChangedLanguageSettings(bool ReInitControls)
+// The PS2's (0x233C70) has no controls to set up again
+void CMenuManager::InitialiseChangedLanguageSettings()
 {
     if (bFrontEnd_ReloadObrTxtGxt)
     {
@@ -374,9 +379,12 @@ void CMenuManager::InitialiseChangedLanguageSettings(bool ReInitControls)
 
         if (m_SystemLanguage != LANGUAGE_FRENCH && m_SystemLanguage != LANGUAGE_GERMAN)
         {
+            // the PS2's cases (0x233D08)
             switch (m_PrefsLanguage)
             {
             case LANGUAGE_ENGLISH:
+            case LANGUAGE_ITALIAN:
+            case LANGUAGE_SPANISH:
                 CLocalisation::SetNormalGame();
                 break;
             case LANGUAGE_FRENCH:
@@ -385,18 +393,10 @@ void CMenuManager::InitialiseChangedLanguageSettings(bool ReInitControls)
             case LANGUAGE_GERMAN:
                 CLocalisation::SetNormalGame();
                 break;
-            case LANGUAGE_ITALIAN:
-                CLocalisation::SetNormalGame();
-                break;
-            case LANGUAGE_SPANISH:
-                CLocalisation::SetNormalGame();
-                break;
             }
         }
         if (m_SystemLanguage == LANGUAGE_FRENCH)
             CLocalisation::SetFrenchGame();
-        if (ReInitControls)
-            ControlsManager.ReinitControls();
     }
 }
 
@@ -455,7 +455,7 @@ void CMenuManager::DrawBackground()
 
     if (CheckControllerDisconnected(true))
     {
-        CurrentSelectedMissionPack = 0;
+        m_fieldps2_174 = 0;
         return;
     }
 
@@ -1424,178 +1424,225 @@ void CMenuManager::PrintStats()
 }
 #pragma opt_loop_invariants reset
 
-// (x57d, 2026-11-16) MATCHES, with invented parts tagged FAKEMATCH (#2970). The requirement below was met from the
-// other side: seven `KeepIt(i);` probes in the section test's block move the test's last $T to 1057 and the CRect's to
-// 1061 (a c1 pool), which needs cvt(j + 1) at tv1553-1554, i.e. 7 MORE late temps ahead of the test than the plain
-// text, with no extra early pool. The section loops are for loops again (+2), the zoom's two (MAP_OFFSET_ - 140.0f)
-// brackets are back (+2) and three float brackets ahead of the test add 3; the early slots for them come from the zone
-// loop as do-whiles (4) and the legend's second loop as a guarded do-while. So the original has about seven more c1
-// symbols in the section block (inline calls or temporaries) and seven more function-VN nodes ahead of the section
-// test than this text; what they were isn't known. The notes below are from before.
-// (pads, 2026-11-18) The file's numbering has moved since: ONE probe now matches (0 doesn't), and with 1 to 3 probes
-// the zoom brackets, the scale brackets, the zone do-whiles and the legend's guarded do-while are each still needed.
-// (asm27-c, 2026-11-16) 8 -> 4 masked: the CRect's third product is now the original's (fmul [mem]); only the fourth
-// (fld; fmul st(1), a later fstp st(0)) and the zone loop's alignment pad are left. Two changes: the zoom's
-// `(MAP_OFFSET_ - 140.0f) - ScreenPos.` brackets dropped (byte-neutral, -2 late temps) and the section loop written as
-// two do-whiles (INVENTED, -2 more: a for loop's entry test numbers its compare ahead of the body). That gives
-// cvt(i + 1) tv1539, which ranks below $T1031 (the CRect) and above $T957 (the test). Requirement now: cvt(j + 1)
-// (tv1546) must be tv1537-1538 against $T1025/$T1029, or 1553-1554 in the c1 layout below. Measured with x57's
-// lv.py and the tv hook (kit: helpers/x3c):
-// - Early temporaries count every IL node of the function, and each float bracket costs 1 late and 2 early, so a
-//   bracket never nets a late temp. The zone loop as do-whiles frees 4 early slots with no late temp ahead of the
-//   test (byte-neutral): with two brackets back that's tv1552, one short of 1553.
-// - Six or more `KeepIt(i);` statements in the section test's block (probes) move the test's last $T to 1057 and
-//   the CRect's to 1061-1067 (a c1 pool), which needs cvt(j + 1) at 1553/1554 from the for-loop text. With
-//   PlayerCoors dropped (`CVector2D PlayerPos(FindPlayerCentreOfWorld_NoSniperShift(0))`) the test's $T is 1056 and
-//   all eight orders come out right (tv1552-1553), but the CVector copy (z stored) goes: 22 masked.
-// - A named CRect for the full-screen rect (`CRect rect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT)`
-//   ahead of `if (!status)`, used by both DrawRects) takes the test's $Ts from the free list (939/950/954/958); with
-//   ten probes all eight orders come out right with no tv change, but the rect gets a slot of its own (frame 0x64
-//   for 0x54). The original builds that CRect once ahead of the branch (hoisted, with the shared push 0FFh).
-// - No change: unused ints at the top or in the block (move the test's $Ts too), KeepIts ahead of the loops or ahead
-//   of the test, dead `if (bDebug)` probes (+1 early pool), PlayerCoors' other forms, the zone-test brackets.
-// (asm27, 2026-11-16) With registers and esp slots masked too: 10 lines, x57's two CRect products and the alignment
-// jump. No statement difference (every constant, load, store and argument agrees), so the operand rank is all of it.
-// (pm3, 2026-11-16) Code unchanged. #2803's requirement (cvt(j + 1) at tv1537/1538, now tv1550) against the new levers,
-// measured with the commute log and #2513's pool replay (slack.py): c0 (early temps) has slack 0 and deficit 32, c1
-// (locals, $T, inline params) slack 16 and deficit 16, and the last c1 pool ahead of the late temps (1376) is opened by
-// the black border CRects' split members. (1) DWARF locals: Menu_MapRender adds nothing ahead of the loop; `Int32 i, j;`
-// ahead of xxx or max_n leaves every tv and $T. (2) Getters: CTimer::GetCurrentTimeInPauseMode() at the three timer
-// reads opens a c0 pool (+32, late count unchanged). (3) One-column macros: there are no libGTASA rows for this
-// function; MAP_R/MAP_B/MAP_L/MAP_T macros with their own brackets add two parens to the tests (+32, 47 masked).
-// (4) No switch, and code follows both loops, so neither `return;` for `break;` nor a shared return applies. (5) No
-// header inline used ahead of the loop (CRect, CVector2D, StretchX/Y) has a bracket to drop. Also no change: the timer
-// block as `if (!InOptionsMenu) {...} else {...}`, the first DrawRect's sizes cast to float, the zoom's first test as
-// `MAP_OFFSET_X + 140.0f < ScreenPos.x`, and either operand order of the test's sums and products; each section-test
-// compare written the other way round moves the tvs +2 (wrong way). Unused-int pads move only c1's count (position
-// doesn't matter): with k = 4, 8, 12, 16 the test's $Ts become 879/893/1025/1029, 819/1025/1029/1033, 759/1029/1033/
-// 1037 and 731/1033/1037/1041, so k = 4 needs d in 2..6 for the third product and 10..11 for the fourth, k = 8 needs
-// d < 0 for the second: no k > 0 works, and d = 12 or 13 at k = 0 is the only solution.
-// (x57, 2026-11-16) Code unchanged; the requirement is now exact. The 8 masked lines are the CRect's last two products
-// (fld [mem]; fmul st(1) where the original has fmul [mem], each with a later fstp st(0)) and the zone loop's alignment
-// jmp/lea that follows from those bytes. By the rules: no DWARF local can be added (Android's PrintMap is empty;
-// Menu_MapRender's section loop has only i and j, its located-but-unused locals disc/zero/x1-y2/borderSize belong to
-// the mobile-only visited-zone mask, and halfy/columnPoint have no location); no scratch turn, region cut or layout is
-// involved, so #2783's coalesced load, #2778's bracket sweep and #2792's layout lever don't apply. It's operand rank
-// only: a product puts tvN first when 64N - 65536 > 32n against `$Tn`. The test's last `$T` and the CRect's last are
-// late-split numbers (#2785) exactly 4 apart ($1025, $1029) under every probe tried: 1-16 ints at the top, 1-24 unused
-// float references after yyy, 8-24 ints in the if-block, 1-24 KeepIt(InOptionsMenu) statements there, 1-24 nested KeepIts in the
-// CRect's last argument, and a named CRect (same bytes). They all move both together, or the test's other products
-// break once their `$T`s stop reusing old numbers (3 or more top ints). So only the tvs can move: cvt(j + 1) must be
-// tv1537 or tv1538 (it's tv1550) with cvt(i + 1) at tv1539 or lower, i.e. 12-13 fewer function-VN temps ahead of the
-// section test with the early pool count unchanged (the early class is full: each float bracket adds 1 tv and 2 early
-// temps, so one more bracket moves every tv by 33, two fewer leave 4 free). tvhook's list (1440-1555) has no other
-// byte-neutral removal: the two (MAP_OFFSET_ - 140.0f) brackets are the only parens (-2); the zoom's `+=` forms and
-// `NEW_MAP_SCALE = NEW_MAP_SCALE - x + (...)` change the code. The pool route needs one early pool less (about 70
-// fewer early temps, so 19-22 brackets fit after it), which nothing byte-neutral found here gives.
-// (asm9, 2026-11-16) KeepIt identity-inline probes, with and without the two brackets (d = 2 and d = 0): 1 to 26 nested
-// round `InOptionsMenu` in the test ahead of the loop, and 1 to 32 round DrawRadarSectionMap's `i` (between the section test
-// and the CRect). Every one is 8 or 13 masked: nothing in between, and none exact.
-// (probeacc, 2026-11-15) Tagged-pad search on tvapply's 2d + k rule, nothing exact: with the two brackets dropped
-// (d = 2), 1 to 16 unused Int32s at the top give the base for 1-3, 573 bytes for 4-6, 864 for 7-13 and 2412 for 14-16;
-// the same with `m_field5a && !m_field5b` as nested ifs, the Z test as two ifs with a goto or with `!= 0`, and the
-// first DrawRect's sizes cast to float (byte-neutral, no change). The zoom's `ScreenPos.x - MAP_OFFSET_X - 140.0f`,
-// MAX for the 70.0f floor and PlayerPos built straight from the call change the code. So d = 4 isn't found yet.
-// (tvapply, 2026-11-15) With #2579's late-temp log: the late temps start at tv1440 and tv1528 is the 89th, all made by
-// the function VN walk ahead of the section test (6 for the Z key test, 2 per member store, 23 for the zoom block, 12
-// for max_n..max_e, 6 for xxx/yyy, 8 for `m_field5a && !m_field5b`, 2 parens in the first DrawRect's CRect). With k
-// more c1 symbols ahead of the loop's $Ts and d fewer late temps ahead of tv1550, the test (tv first against $1025) and
-// the CRect ($T first against $1029) both hold only for 2d + k = 24, 25 or 26, and k can't pass c1's slack of 16. The
-// only byte-neutral removals are the two `(MAP_OFFSET_ - 140.0f)` brackets (d = 2); max_n..yyy declared first and then
-// assigned keeps every $T. So no natural form found.
-// (symnum, 2026-11-15) Redone with #2565's rule and the sym/free hooks. The `$T`s in the products are the inlined
-// StretchX/StretchY return temporaries (two returns, so kept): each site holds two c1 numbers (new_size and the return
-// temporary, which reuses the freed `this`), so the section test's are $939/$953/$957/$1025 and the CRect's
-// $1035/$1033/$1031/$1029. Named locals get their numbers in pass 1, before the inliner, so wherever they're declared
-// they shift every site alike (that's why tvscan's ints "ahead of DrawRadarSectionMap" moved the test's $T too). The
-// products share their tvs (1528, 1536, 1543, 1550) between test and CRect, and a $T goes first when $T > 2 * tv - 2048.
-// The original has the tv first in all four test products and the $T first in all four CRect ones, so with these $Ts
-// the tvs must be EXACTLY 12 or 13 lower (14 would turn the test's $1025 round, 11 leaves the CRect's $1029), or the
-// CRect's $Ts at least 24 above the test's last, which c1's slack (16) can't take without a pool that moves the tvs by 32.
-// Hoisting StretchX/StretchY(SECTION_SCALE) into two locals in the j loop is 626 masked (the code changes).
-// (solo65, 2026-11-14) Still 8 masked instructions. Same 8: LimitRadarPoint after ScreenPos's declaration,
-// `status == false`, `InOptionsMenu != false` on the second test. Worse: the zoom tests as separate ifs (20, other code),
-// the 70.0f floor as MAX (147), xxx/yyy computed after the status block (31: the CRect's stretch order is no closer).
-// (dlocals, 2026-11-14) No DWARF local to add: Android's PrintMap is empty, and the DWARF of its descendant
-// Menu_MapRender (MobileMenuMap.cpp) lists nothing ahead of the section loop that this lacks (SECTION_SCALE,
-// SECTION_BLANK_SCALE, max_n/s/w/e, `i, j` declared before xxx/yyy, status and MapTimeUpdater, AreaName; the legend's
-// halfy/x_position/y_position and an unused `int columnPoint` come after the loop). Measured with the commute log:
-// `Int32 i, j;` ahead of xxx/yyy, at the top or ahead of max_n leaves tv1528-1550 and $T1029-1035 as they are; dropping
-// the zoom block's PlayerCoors local (`CVector2D PlayerPos(FindPlayerCentreOfWorld_NoSniperShift(0))`) moves the tvs the
-// wrong way (+4, 1522 bytes).
-// (tvscan, 2026-11-14) No natural -12: the function's only redundant float brackets are the two `(MAP_OFFSET_ - 140.0f)`
-// (-2, tv1548), the float locals (SECTION_SCALE, SECTION_BLANK_SCALE, xxx, yyy) are all read more than once, and
-// StretchX/StretchY without Android's new_size local go to 16 masked instructions. Unused ints inside the test's block,
-// just ahead of DrawRadarSectionMap, move the CRect's stretch temporaries (12: $T1029 -> $T1041, tvs unchanged, still 8
-// masked) but at 24 the tvs jump a pool (tv1550 -> tv1582) as well, so the stretch never catches up.
-// (v1tv, 2026-11-14) Masked diff: 8 instructions, one product in the section test (fstp/fxch/fmul [mem] where the
-// original has fst/fmul st(2)) and one in the CRect. Commute log: the CRect's last two products are tv1543 (81c0) against
-// `$T$1031` (80e0) and tv1550 (8380) against `$T$1029` (80a0); for the original's stretch-first order they need tv1539
-// and tv1538 or lower (a C2 temporary ranks 64n - 65536), i.e. 12 fewer C2 temporaries ahead of the loop, or 24 more
-// front-end symbols. Every float paren node ahead of the loop moves the tvs by 1: dropping the redundant brackets in
-// `(MAP_OFFSET_X - 140.0f) - ScreenPos.x` and its y twin gives tv1548 (no change in code), and the tvs sit at the top of a
-// band of 32: ONE added bracket (anywhere ahead) takes tv1528 to tv1561, as do `float fDummy = 0.0f; fDummy++;` probes.
-// Unused `Int32 nUnusedN = 0;` locals (4-28) leave the 8 masked instructions. So there's no small natural edit here.
-// (t5, 2026-11-13) The legend's window height is a variable of its own (y_bottom), not y_position: frame-model.py's
-// `whatif` put y_position in max_e's slot and halfy in max_w's, as the original has them, with 4 references fewer, and
-// splitting the window's four from the legend's five does that. Every legend slot is now the original's (25 -> 16
-// normalised lines). Left: two products' operand order and the loop-alignment jump that follows. Probe, not kept:
-// 8 to 16 initialised dummy floats at the top (T1's count probe) give the original's length and 10 lines, with the
-// section test's j product (line `yyy + StretchY(SECTION_SCALE) * j`) and the CRect's last product still turned round;
-// that product's $T needs a number of 1053 or more against tv1550 (24 dummies), and from 17 on the tests break again.
-// (ch11, 2026-11-13) Unchanged. The section loop's CRect in numbers, from the commute log: its four products are a
-// stretch's temporary against a converted index, `$T$1034` (rank 8140) against tv1528 (7e00), `$T$1032` (8100) against
-// tv1536 (8000), tv1543 (81c0) against `$T$1030` (80c0) and tv1550 (8380) against `$T$1028` (8080). A front-end
-// temporary ranks 32 times its number and one of C2's 64 times its number, less 65536, and the original has the stretch
-// first in all four, so its tv numbers there were 1537 or lower (13 fewer of C2's temporaries ahead of the last one) or
-// its `$T`s 1053 and up (25 more symbols ahead of them). The 16 bytes this is longer by are those two products
-// (`fld [mem] / fmul st(1)` and a later `fstp st(0)`, twice), and the loop-alignment jump follows from them.
-// (ch1, 2026-11-13) Unchanged. What's left, read with the logging compiler: (1) the section loop's CRect: all four
-// inlined StretchX/StretchY results are x87 stack ranges ($T, prio=16, `-> stack`), and the first two products come out
-// stretch * index (`fmul [mem]`, the stretch consumed) like the original's four, the last two index * stretch
-// (`fld [mem]; fmul st(1)`, the stretch popped later); the products' source order, either side of the sums, changes
-// nothing, which points at the optimiser's reference order (the (i + 1) and (j + 1) conversions are shared with the tests).
-// (2) the legend block: the original puts y_position in max_e's slot and halfy in max_w's (y_position placed first);
-// here halfy takes max_e's and y_position yyy's. The three legend locals declared first in any order, or a loop variable of its own for either legend loop (Android's second
-// one has `Int32 i`) changes neither.
-// (scr, 2026-11-13) StretchX/StretchY now return Android's new_size local (their own copies and every matched caller
-// are unchanged): 16 -> 8 normalised instructions, and the count no longer matters (0 to 15 unused ints all give 8).
-// The section loop's x87 copies now match; left are one CRect's products (fld; fmul st(1) where the original has
-// fmul [mem]), a loop-alignment jump, and the legend block's slots (halfy at 0x38 for 0x34, y_position at 0x20 for
-// 0x38). Before this, 9 or 10 unused ints at the top fixed the section loop instead (881 -> 9 bytes, the same slots
-// left); a named CRect or CRGBA for DrawWindow, x_position declared first and a float y_position don't move the slots.
-// (tiny7, 2026-11-13) The section loop's x87 difference is a count of the function's locals: 9 or 10 unused
-// `int nUnusedN = 0;` locals at the top (or just before `Int32 i, j;`; int or float alike) take it from 881 bytes to 9,
-// all stack slots in the legend block (halfy at +0x34 and y_position at +0x38 in the original; +0x38 and +0x20 here, and
-// three slots sharing theirs). 8 locals leave 4 instructions, 11-12 leave 5, 0-7 and 13-39 leave 8 or more. So the
-// original has about ten more locals than this, which a PC-only function written from the asm can easily have; they
-// aren't added here because none is identified. From the 9-local form, no change from the legend locals declared at
-// the top, declared then assigned, x_position declared with them, or gen.py's statement generators (one round).
-// (gpl, 2026-11-12) Also worse: StretchX/StretchY's scaled return bracketed whole, as `(w * x) / 640.0f` or `w * (x /
-// 640.0f)`, or written as one return of the parameter.
-// Everything but the x87 stack in the four tests of the full map's section loop agrees: the original loads each
-// converted index (float(i), float(j), i + 1, j + 1) onto the stack and multiplies it by the stretched scale there
-// (fld; fmul st(2), or fild; fst; fmul st(2)), and pops one more copy after the compare, where this exchanges and
-// multiplies from memory (fxch; fmul [mem]). Operand order, casts, nested ifs and the loop variables' scope made no
-// difference
-// PC only: Android's is empty (its map is MobileMenuMap.cpp's Menu_MapRender, whose names these are). Until the menu
-// is open (InOptionsMenu) the map is a small frame round the player; then the whole map, with the zones not yet visited
-// shaded, the blips, the place under the cursor and the legend. Z hides the menu
-// Also tried (p2c, 2026-11-12): the section loop's products, sums, right-hand sides and CRect arguments bracketed at
-// all sites at once (alone and in pairs): 658 bytes at best, the same 115-odd instructions off.
-// (asm2, 2026-11-15) 1 to 24 identity inline probes (KeepIt(InOptionsMenu) or KeepIt(true)) at the end of the section test
-// change the code (13 to 178 masked).
+// The PS2's (0x238320, invented name): the gallery's picture, unpacked by JPEG.PM from the photo read off the card into
+// the raster 0x35B020 hands out, in a grey frame on black with the gallery's sprites at the top and right
+void CMenuManager::PrintGalleryPicture()
+{
+    if (gallery_image_buffer)
+    {
+        Int32 top = StretchY(60.0f);
+        Int32 bottom = DEFAULT_SCREEN_HEIGHT - StretchY(60.0f);
+        Int32 left = StretchX(60.0f);
+        Int32 right = DEFAULT_SCREEN_WIDTH - StretchX(60.0f);
+
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        LoadCodeOverlay("jpeg.pm", _overlay_load);
+        JPegDecompressToVramFromBuffer(GetGalleryRaster(), &gallery_image_buffer);
+        ForgetCodeOverlay();
+        LoadCodeOverlay("mc.pm", _overlay_load);
+
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, top), CRGBA(0, 0, 0, 255));
+        CSprite2d::DrawRect(CRect(0.0f, bottom, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, left, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        CSprite2d::DrawRect(CRect(right, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+
+        CSprite2d::DrawRect(CRect(left - 4, top - 4, right + 4, top - 1), CRGBA(100, 100, 100, 255));
+        CSprite2d::DrawRect(CRect(left - 4, bottom + 1, right + 4, bottom + 4), CRGBA(100, 100, 100, 255));
+        CSprite2d::DrawRect(CRect(left - 4, top - 4, left - 1, bottom + 4), CRGBA(100, 100, 100, 255));
+        CSprite2d::DrawRect(CRect(right + 1, top - 4, right + 4, bottom + 4), CRGBA(100, 100, 100, 255));
+
+        FrontEndSprites[SPRITEI_MENU_BACKGROUND8_A].Draw(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, top - 4),
+                                                         CRGBA(255, 255, 255, 255));
+        FrontEndSprites[SPRITEI_MENU_BACKGROUND8_B].Draw(
+            CRect(right + 4, top - 4, DEFAULT_SCREEN_WIDTH, (float)(top - 4) + StretchY(113.0f)),
+            CRGBA(255, 255, 255, 255));
+
+        DisplayHelperTextPS2(0, false);
+        CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
+        CFont::SetCentreSize(400.0f);
+        CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+        CFont::SetScaleLang(StretchX(0.5f), StretchY(0.8f));
+        CFont::SetColor(CRGBA(225, 225, 225, 255));
+        CFont::SetEdge(2);
+        CFont::SetOrientation(FO_CENTRE);
+        CFont::PrintString(DEFAULT_SCREEN_WIDTH / 2, bottom + StretchY(20.0f), TheText.Get("FES_SGL"));
+    }
+}
+
+// The PS2's (0x2400B0; reVC's name for VC's): the pad's picture with what each button does, on foot or in a car
+// (m_DisplayControllerOnFoot), the buttons with more than one use turning through them every two seconds
+void CMenuManager::PrintController()
+{
+    static uint8 ControllerPage;
+    uint8 i, j;
+
+    CFont::SetWrapx(630.0f);
+    CFont::SetRightJustifyWrap(10.0f);
+    FrontEndSprites[SPRITEI_FE_RADIO_MP3].Draw(192.0f, 150.0f, 256.0f, 256.0f, CRGBA(255, 255, 255, 255));
+    CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
+    CFont::SetScaleLang(0.4f, 0.7f);
+    CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_GREY));
+    CFont::SetDropShadowPosition(0);
+
+    char Text[19][4][8];
+    CVector2D TextPos[19] = {
+        CVector2D(182.0f, 193.0f), CVector2D(182.0f, 204.0f), CVector2D(182.0f, 288.0f), CVector2D(182.0f, 300.0f),
+        CVector2D(182.0f, 228.0f), CVector2D(182.0f, 244.0f), CVector2D(182.0f, 259.0f), CVector2D(182.0f, 274.0f),
+        CVector2D(182.0f, 319.0f), CVector2D(458.0f, 193.0f), CVector2D(458.0f, 204.0f), CVector2D(458.0f, 288.0f),
+        CVector2D(458.0f, 300.0f), CVector2D(458.0f, 228.0f), CVector2D(458.0f, 244.0f), CVector2D(458.0f, 259.0f),
+        CVector2D(458.0f, 274.0f), CVector2D(458.0f, 319.0f), CVector2D(320.0f, 187.0f),
+    };
+    for (i = 0; i < 19; i++)
+        for (j = 0; j < 4; j++)
+            Text[i][j][0] = '\0';
+
+    static UInt32 LastPageTime = CTimer::m_snTimeInMillisecondsPauseMode;
+    if (CTimer::m_snTimeInMillisecondsPauseMode - LastPageTime > 2000)
+    {
+        ControllerPage++;
+        if (m_DisplayControllerOnFoot)
+        {
+            if (ControllerPage >= 4)
+                ControllerPage = 0;
+        }
+        else
+        {
+            if (ControllerPage >= 3)
+                ControllerPage = 0;
+        }
+        LastPageTime = CTimer::m_snTimeInMillisecondsPauseMode;
+    }
+
+    if (m_DisplayControllerOnFoot)
+    {
+        strcpy(Text[0][0], "FEC_CWL");
+        strcpy(Text[0][1], "FEC_ZSO");
+        strcpy(Text[0][2], "FEC_CWL");
+        strcpy(Text[0][3], "FEC_ZSO");
+        strcpy(Text[1][0], "FEC_LOF");
+        strcpy(Text[1][1], "FEC_VST");
+        strcpy(Text[1][2], "FEC_FWT");
+        strcpy(Text[1][3], "FEC_ANP");
+        strcpy(Text[2][0], "FEC_MOV");
+        strcpy(Text[2][1], "FEC_STR");
+        strcpy(Text[2][2], "FEC_MOV");
+        strcpy(Text[2][3], "FEC_STR");
+        strcpy(Text[3][0], "FEC_CR3");
+        strcpy(Text[3][1], "FEC_DK3");
+        strcpy(Text[3][2], "FEC_CR3");
+        strcpy(Text[3][3], "FEC_DK3");
+        strcpy(Text[4][0], "FEC_TKP");
+        strcpy(Text[5][0], "FEC_GAM");
+        strcpy(Text[6][0], "FEC_TKN");
+        strcpy(Text[7][0], "FEC_GPM");
+        strcpy(Text[8][0], "FEC_CAM");
+        strcpy(Text[9][0], "FEC_CWR");
+        strcpy(Text[9][1], "FEC_ZSI");
+        strcpy(Text[9][2], "FEC_CWR");
+        strcpy(Text[9][3], "FEC_ZSI");
+        strcpy(Text[10][0], "FEC_TAR");
+        strcpy(Text[11][0], "FEC_MCA");
+        strcpy(Text[11][1], "FEC_MSC");
+        strcpy(Text[11][2], "FEC_MCA");
+        strcpy(Text[11][3], "FEC_MSC");
+        strcpy(Text[12][0], "FEC_LB4");
+        strcpy(Text[13][0], "FEC_JUM");
+        strcpy(Text[13][1], "FEC_CLB");
+        strcpy(Text[13][2], "FEC_JUM");
+        strcpy(Text[13][3], "FEC_CLB");
+        strcpy(Text[14][0], "FEC_ENV");
+        strcpy(Text[14][1], "FEC_PKU");
+        strcpy(Text[14][2], "FEC_USE");
+        strcpy(Text[14][3], "FEC_PKU");
+        strcpy(Text[15][0], "FEC_ATT");
+        strcpy(Text[15][1], "FEC_FWE");
+        strcpy(Text[15][2], "FEC_DUW");
+        strcpy(Text[15][3], "FEC_FWE");
+        strcpy(Text[16][0], "FEC_RUN");
+        strcpy(Text[16][1], "FEC_RN2");
+        strcpy(Text[16][2], "FEC_SWF");
+        strcpy(Text[16][3], "FEC_RN2");
+        strcpy(Text[17][0], "FEC_PAU");
+    }
+    else
+    {
+        CSprite2d::DrawRect(CRect(268.0f, 201.0f, 372.0f, 202.0f), CRGBA(225, 225, 225, 255));
+        strcpy(Text[0][0], "FEC_LL");
+        strcpy(Text[0][1], "FEC_RL");
+        strcpy(Text[1][0], "FEC_CAW");
+        strcpy(Text[2][0], "FEC_VES");
+        strcpy(Text[3][0], "FEC_HO3");
+        strcpy(Text[3][1], "FEC_HOV");
+        strcpy(Text[4][0], "FEC_TSK");
+        strcpy(Text[5][0], "FEC_RSC");
+        strcpy(Text[6][0], "FEC_NA");
+        strcpy(Text[7][0], "FEC_RSP");
+        strcpy(Text[8][0], "FEC_CAM");
+        strcpy(Text[9][0], "FEC_LR");
+        strcpy(Text[9][1], "FEC_RR");
+        strcpy(Text[10][0], "FEC_HAB");
+        strcpy(Text[11][0], "FEC_TUC");
+        strcpy(Text[11][1], "FEC_MCA");
+        strcpy(Text[12][0], "FEC_SM3");
+        strcpy(Text[12][1], "FEC_GER");
+        strcpy(Text[13][0], "FEC_BRA");
+        strcpy(Text[13][1], "FEC_REV");
+        strcpy(Text[13][2], "FEC_HCD");
+        strcpy(Text[14][0], "FEC_EXV");
+        strcpy(Text[15][0], "FEC_CAW");
+        strcpy(Text[15][1], "FEC_ALW");
+        strcpy(Text[16][0], "FEC_ACC");
+        strcpy(Text[16][1], "FEC_HCA");
+        strcpy(Text[16][2], "FEC_THR");
+        strcpy(Text[17][0], "FEC_PAU");
+        strcpy(Text[18][0], "FEC_LBA");
+    }
+
+    // the left-hand buttons, then the right-hand ones; a button with nothing on this page shows its first
+    CFont::SetOrientation(FO_RIGHT);
+    for (i = 0; i <= 8; i++)
+    {
+        uint8 page = ControllerPage;
+        if (!Text[i][page][0])
+            page = 0;
+        float x, y;
+        y = TextPos[i].y;
+        x = TextPos[i].x;
+        CFont::PrintString(x, y, TheText.Get(Text[i][page]));
+    }
+    CFont::SetOrientation(FO_LEFT);
+    for (i = 9; i <= 17; i++)
+    {
+        uint8 page = ControllerPage;
+        if (!Text[i][page][0])
+            page = 0;
+        float x, y;
+        y = TextPos[i].y;
+        x = TextPos[i].x;
+        CFont::PrintString(x, y, TheText.Get(Text[i][page]));
+    }
+    CFont::SetOrientation(FO_CENTRE);
+    if (!m_DisplayControllerOnFoot)
+    {
+        uint8 page = ControllerPage;
+        if (!Text[18][page][0])
+            page = 0;
+        float x, y;
+        y = TextPos[18].y;
+        x = TextPos[18].x;
+        CFont::PrintString(x, y, TheText.Get(Text[18][page]));
+    }
+    CFont::SetWrapx(630.0f);
+    CFont::SetRightJustifyWrap(10.0f);
+}
+
+// The PS2's (0x2388A0; Android's is empty, its map is MobileMenuMap.cpp's Menu_MapRender, whose names these are).
+// Until the menu is open (InOptionsMenu) the map is a small frame round the player; then the whole map in a grey
+// frame, with the zones not yet visited shaded, the blips, the place under the cursor and the legend
 void CMenuManager::PrintMap()
 {
     static bool8 status;
     static UInt32 MapTimeUpdater;
-
-    if (CPad::GetPad(CurrentPadInUse)->NewKeyState.kAscii['Z'] ||
-        CPad::GetPad(CurrentPadInUse)->NewKeyState.kAscii['z'])
-    {
-        InOptionsMenu = false;
-        DisplayTheMouse = false;
-    }
 
     DisplayingMap = true;
     CRadar::InitFrontEndMap();
@@ -1612,38 +1659,35 @@ void CMenuManager::PrintMap()
         NEW_MAP_SCALE = MAP_LIMIT_HALF_SIZE;
 
         // the map zooms out until the player is on it
+        CVector2D RadarPos;
+        CVector2D ScreenPos;
         CVector PlayerCoors = FindPlayerCentreOfWorld_NoSniperShift(0);
         CVector2D PlayerPos(PlayerCoors);
-        CVector2D RadarPos;
         CRadar::TransformRealWorldPointToRadarSpace(RadarPos, PlayerPos);
         CRadar::LimitRadarPoint(RadarPos);
-        CVector2D ScreenPos;
         CRadar::TransformRadarPointToScreenSpace(ScreenPos, RadarPos);
-        if (ScreenPos.x > MAP_OFFSET_X + MAP_LIMIT_HALF_SIZE)
-            NEW_MAP_SCALE -= ScreenPos.x - (MAP_OFFSET_X + MAP_LIMIT_HALF_SIZE);
-        else if (ScreenPos.y > MAP_OFFSET_Y + MAP_LIMIT_HALF_SIZE)
-            NEW_MAP_SCALE -= ScreenPos.y - (MAP_OFFSET_Y + MAP_LIMIT_HALF_SIZE);
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2970).
-        // the two redundant (MAP_OFFSET_ - MAP_LIMIT_HALF_SIZE) brackets are 2 of the late temps the section test needs
+        if (ScreenPos.x > MAP_LIMIT_HALF_SIZE + MAP_OFFSET_X)
+            NEW_MAP_SCALE -= ScreenPos.x - (MAP_LIMIT_HALF_SIZE + MAP_OFFSET_X);
+        else if (ScreenPos.y > MAP_LIMIT_HALF_SIZE + MAP_OFFSET_Y)
+            NEW_MAP_SCALE -= ScreenPos.y - (MAP_LIMIT_HALF_SIZE + MAP_OFFSET_Y);
         else if (ScreenPos.x < MAP_OFFSET_X - MAP_LIMIT_HALF_SIZE)
-            NEW_MAP_SCALE -= (MAP_OFFSET_X - MAP_LIMIT_HALF_SIZE) - ScreenPos.x;
+            NEW_MAP_SCALE -= MAP_OFFSET_X - MAP_LIMIT_HALF_SIZE - ScreenPos.x;
         else if (ScreenPos.y < MAP_OFFSET_Y - MAP_LIMIT_HALF_SIZE)
-            NEW_MAP_SCALE -= (MAP_OFFSET_Y - MAP_LIMIT_HALF_SIZE) - ScreenPos.y;
+            NEW_MAP_SCALE -= MAP_OFFSET_Y - MAP_LIMIT_HALF_SIZE - ScreenPos.y;
         if (NEW_MAP_SCALE < MAP_SMALL_MIN_SCALE)
             NEW_MAP_SCALE = MAP_SMALL_MIN_SCALE;
     }
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2970).
-    // the brackets round the two scales and xxx's argument are 3 more of the section test's late temps
-    float SECTION_SCALE = (NEW_MAP_SCALE / (RADAR_NUM_TILES / 2));
-    float SECTION_BLANK_SCALE = (NEW_MAP_SCALE / 5.0f);
+    float SECTION_SCALE = NEW_MAP_SCALE / (RADAR_NUM_TILES / 2);
+    float SECTION_BLANK_SCALE = NEW_MAP_SCALE / 5.0f;
 
+    // the window, MAP_WINDOW_LEFT in from each side (the PS2's)
     Int32 max_n = StretchY(MAP_WINDOW_TOP);
-    Int32 max_s = StretchY(MAP_WINDOW_BOTTOM);
+    Int32 max_s = DEFAULT_SCREEN_HEIGHT - StretchY(MAP_WINDOW_TOP);
     Int32 max_w = StretchX(MAP_WINDOW_LEFT);
-    Int32 max_e = StretchX(MAP_WINDOW_RIGHT);
+    Int32 max_e = DEFAULT_SCREEN_WIDTH - StretchX(MAP_WINDOW_LEFT);
 
-    float xxx = StretchX((MAP_OFFSET_X - NEW_MAP_SCALE));
+    float xxx = StretchX(MAP_OFFSET_X - NEW_MAP_SCALE);
     float yyy = StretchY(MAP_OFFSET_Y - NEW_MAP_SCALE);
 
     // the full map waits 400ms after the menu opens, with a message
@@ -1678,26 +1722,19 @@ void CMenuManager::PrintMap()
         {
             CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
                                 CRGBA(111, 137, 170, 255));
+            // the PS2's sections are square: StretchX both ways
             for (i = 0; i < RADAR_NUM_TILES; i++)
             {
                 for (j = 0; j < RADAR_NUM_TILES; j++)
                 {
                     if (xxx + StretchX(SECTION_SCALE) * i > max_w - StretchX(SECTION_SCALE) &&
-                        yyy + StretchY(SECTION_SCALE) * j > max_n - StretchY(SECTION_SCALE) &&
+                        yyy + StretchX(SECTION_SCALE) * j > max_n - StretchX(SECTION_SCALE) &&
                         xxx + StretchX(SECTION_SCALE) * (i + 1) < max_e + StretchX(SECTION_SCALE) &&
-                        yyy + StretchY(SECTION_SCALE) * (j + 1) < max_s + StretchY(SECTION_SCALE))
-                    {
-                        // FAKEMATCH (#2970): a probe (no code). Its IL keeps one more early temporary from the import
-                        // to its own inline expansion, so at the test's StretchX/Y expansions the early class opens
-                        // pool 1024 before the locals do: the test's last $T is 1057, the CRect's four 1061-1067 (not
-                        // 1025, 1029-1035), and these rank ahead of tv1546/tv1553, so the CRect multiplies each Stretch
-                        // value in place. Anywhere after the test works, before the loops doesn't (lds, 2026-11-25)
-                        CModelInfo::GetModelInfo(i);
+                        yyy + StretchX(SECTION_SCALE) * (j + 1) < max_s + StretchX(SECTION_SCALE))
                         CRadar::DrawRadarSectionMap(
                             i, j,
-                            CRect(xxx + StretchX(SECTION_SCALE) * i, yyy + StretchY(SECTION_SCALE) * j,
-                                  xxx + StretchX(SECTION_SCALE) * (i + 1), yyy + StretchY(SECTION_SCALE) * (j + 1)));
-                    }
+                            CRect(xxx + StretchX(SECTION_SCALE) * i, yyy + StretchX(SECTION_SCALE) * j,
+                                  xxx + StretchX(SECTION_SCALE) * (i + 1), yyy + StretchX(SECTION_SCALE) * (j + 1)));
                 }
             }
         }
@@ -1705,13 +1742,13 @@ void CMenuManager::PrintMap()
     else
     {
         CSprite2d::DrawRect(CRect(StretchX(MAP_OFFSET_X - 145.0f), StretchY(MAP_OFFSET_Y - 145.0f),
-                                  StretchX(MAP_OFFSET_X + 145.0f), StretchY(MAP_OFFSET_Y + 145.0f)),
+                                  StretchX(145.0f + MAP_OFFSET_X), StretchY(145.0f + MAP_OFFSET_Y)),
                             CRGBA(100, 100, 100, 255));
         CSprite2d::DrawRect(CRect(StretchX(MAP_OFFSET_X - 141.0f), StretchY(MAP_OFFSET_Y - 141.0f),
-                                  StretchX(MAP_OFFSET_X + 141.0f), StretchY(MAP_OFFSET_Y + 141.0f)),
+                                  StretchX(141.0f + MAP_OFFSET_X), StretchY(141.0f + MAP_OFFSET_Y)),
                             CRGBA(0, 0, 0, 255));
         CSprite2d::DrawRect(CRect(StretchX(MAP_OFFSET_X - 140.0f), StretchY(MAP_OFFSET_Y - 140.0f),
-                                  StretchX(MAP_OFFSET_X + 140.0f), StretchY(MAP_OFFSET_Y + 140.0f)),
+                                  StretchX(140.0f + MAP_OFFSET_X), StretchY(140.0f + MAP_OFFSET_Y)),
                             CRGBA(111, 137, 170, 255));
         FrontEndSprites[SPRITEI_MAP].Draw(CRect(StretchX(MAP_OFFSET_X - NEW_MAP_SCALE),
                                                 StretchY(MAP_OFFSET_Y - NEW_MAP_SCALE),
@@ -1725,24 +1762,18 @@ void CMenuManager::PrintMap()
         CRadar::DrawRadarGangOverlay(true);
         if (CTheZones::ZonesRevealed < MAP_ZONES_REVEALED_FOR_ALL_BLIPS)
         {
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2970).
-            // do-whiles for for loops (same bytes, 4 early temporaries fewer)
-            i = 0;
-            do
+            for (i = 0; i < ZONES_VISITED_GRID_SIZE; i++)
             {
-                j = 0;
-                do
+                for (j = 0; j < ZONES_VISITED_GRID_SIZE; j++)
                 {
                     if (!CTheZones::ZonesVisited[i][j])
                         CSprite2d::DrawRect(CRect(xxx + StretchX(SECTION_BLANK_SCALE) * i,
-                                                  yyy + StretchY(SECTION_BLANK_SCALE) * j,
+                                                  yyy + StretchX(SECTION_BLANK_SCALE) * j,
                                                   xxx + StretchX(SECTION_BLANK_SCALE) * (i + 1),
-                                                  yyy + StretchY(SECTION_BLANK_SCALE) * (j + 1)),
+                                                  yyy + StretchX(SECTION_BLANK_SCALE) * (j + 1)),
                                             CRGBA(111, 137, 170, 200));
-                    j++;
-                } while (j < 10);
-                i++;
-            } while (i < 10);
+                }
+            }
         }
         if (!CTheScripts::HideAllFrontEndMapBlips && !CTheScripts::bPlayerIsOffTheMap)
             CRadar::DrawBlips();
@@ -1751,26 +1782,22 @@ void CMenuManager::PrintMap()
     if (InOptionsMenu)
     {
         char *AreaName = (char *)CUserDisplay::PlaceName.GetForMap(m_field70, m_field74);
-        uint8 BorderX = StretchX(MAP_BORDER_SIZE);
-        uint8 BorderY = StretchY(MAP_BORDER_SIZE);
 
-        // grey round the map, then black borders inside it
-        CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, max_n), CRGBA(100, 100, 100, 255));
-        CSprite2d::DrawRect(CRect(0.0f, max_s, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(100, 100, 100, 255));
-        CSprite2d::DrawRect(CRect(0.0f, 0.0f, max_w, DEFAULT_SCREEN_HEIGHT), CRGBA(100, 100, 100, 255));
-        CSprite2d::DrawRect(CRect(max_e, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(100, 100, 100, 255));
-        CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, max_n - BorderY), CRGBA(0, 0, 0, 255));
-        CSprite2d::DrawRect(CRect(0.0f, max_s + BorderY, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
-                            CRGBA(0, 0, 0, 255));
-        CSprite2d::DrawRect(CRect(0.0f, 0.0f, max_w - BorderX, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
-        CSprite2d::DrawRect(CRect(max_e + BorderX, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
-                            CRGBA(0, 0, 0, 255));
+        // black round the map, in a grey frame (as the gallery's picture)
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, max_n), CRGBA(0, 0, 0, 255));
+        CSprite2d::DrawRect(CRect(0.0f, max_s, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, max_w, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        CSprite2d::DrawRect(CRect(max_e, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        CSprite2d::DrawRect(CRect(max_w - 4, max_n - 4, max_e + 4, max_n - 1), CRGBA(100, 100, 100, 255));
+        CSprite2d::DrawRect(CRect(max_w - 4, max_s + 1, max_e + 4, max_s + 4), CRGBA(100, 100, 100, 255));
+        CSprite2d::DrawRect(CRect(max_w - 4, max_n - 4, max_w - 1, max_s + 4), CRGBA(100, 100, 100, 255));
+        CSprite2d::DrawRect(CRect(max_e + 1, max_n - 4, max_e + 4, max_s + 4), CRGBA(100, 100, 100, 255));
 
         if (status)
         {
+            DisplayHelperTextPS2(0, false);
             if (CTheZones::ZonesRevealed >= MAP_ZONES_REVEALED_FOR_ALL_BLIPS ||
-                (CTheZones::GetCurrentZoneLockedOrUnlocked(m_field70, m_field74) &&
-                 !CPad::GetPad(CurrentPadInUse)->GetLeftMouseButtonOn()))
+                CTheZones::GetCurrentZoneLockedOrUnlocked(m_field70, m_field74))
             {
                 CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
                 CFont::SetWrapx(DEFAULT_HUD_WIDTH);
@@ -1779,7 +1806,7 @@ void CMenuManager::PrintMap()
                 CFont::SetColor(CRGBA(225, 225, 225, 255));
                 CFont::SetEdge(2);
                 CFont::SetOrientation(FO_RIGHT);
-                CFont::PrintString(max_e - StretchX(30.0f), max_s - StretchY(30.0f), AreaName);
+                CFont::PrintString(max_e - 30, max_s - 30, AreaName);
             }
 
             if (m_PrefsShowLegend)
@@ -1802,24 +1829,17 @@ void CMenuManager::PrintMap()
 
                 Int32 y_position = StretchY(127.0f);
                 Int32 x_position = StretchX(160.0f);
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2970).
-                // a guarded do-while for the for loop (same bytes, early temporaries fewer)
-                i = 0;
-                if (CRadar::MapLegendCounter > 0)
+                for (i = 0; i < CRadar::MapLegendCounter; i++)
                 {
-                    do
+                    CRadar::DrawLegend(x_position, y_position, CRadar::MapLegendList[i]);
+                    // two columns
+                    if (i == halfy)
                     {
-                        CRadar::DrawLegend(x_position, y_position, CRadar::MapLegendList[i]);
-                        // two columns
-                        if (i == halfy)
-                        {
-                            x_position = StretchX(350.0f);
-                            y_position = StretchY(127.0f);
-                        }
-                        else
-                            y_position += StretchY(19.0f);
-                        i++;
-                    } while (i < CRadar::MapLegendCounter);
+                        x_position = StretchX(350.0f);
+                        y_position = StretchY(127.0f);
+                    }
+                    else
+                        y_position += StretchY(19.0f);
                 }
             }
         }
@@ -1830,14 +1850,6 @@ void CMenuManager::PrintMap()
     DisplayingMap = false;
     CFont::SetWrapx(DEFAULT_SCREEN_WIDTH - 10);
     CFont::SetRightJustifyWrap(10.0f);
-    if (InOptionsMenu)
-    {
-        if (m_field30 >= 0)
-            DisplayHelperText("FEH_MPB");
-        else
-            DisplayHelperText("FEH_MPH");
-    }
-    InOptionsMenu = true;
 }
 
 // PC only: Android's is empty. The last four briefs, newest at the top, with arrows when there are more either way
@@ -1975,38 +1987,40 @@ void CMenuManager::Process()
     SwitchMenuOnAndOff();
 }
 
+// The PS2's (0x23A050): its menu options' actions are done here (Enter, and left and right for the options with
+// values), the on/off ones by ProcessOnOffMenuOptions. Going back is UserInput's
 void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 EnterMenuOption, bool8 GoBackOneMenu,
                                     Int8 LeftRight)
 {
-    if (CurrentScreen == SCR_QUITTING_TO_OS)
-        return;
-    if (CheckRedefineControlInput())
-        return;
-
     if (GetNumberOfMenuOptions() > 1 && GoDownMenu)
     {
-        if (CurrentScreen != SCR_MAP)
+        if (CurrentScreen != SCR_MAP && CurrentScreen != SCR_GALLERY)
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
         CurrentOption++;
-        while (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction == MENUOPT_SKIP)
+        while (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction == MENUOPT_PS2_SKIP)
             CurrentOption++;
         if (CurrentOption >= NUM_MENU_ENTRIES || aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction == MENUOPT_NONE)
-            CurrentOption = aScreens[CurrentScreen].m_aEntries[0].m_nAction == MENU_SUBTITLE ? 1 : 0;
+        {
+            if (aScreens[CurrentScreen].m_aEntries[0].m_nAction != MENU_PS2_SUBTITLE)
+                CurrentOption = 0;
+            else
+                CurrentOption = 1;
+        }
     }
 
     if (GetNumberOfMenuOptions() > 1 && GoUpMenu)
     {
-        if (CurrentScreen != SCR_MAP)
+        if (CurrentScreen != SCR_MAP && CurrentScreen != SCR_GALLERY)
             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
         Int32 starting_option;
-        if (aScreens[CurrentScreen].m_aEntries[0].m_nAction == MENU_SUBTITLE)
+        if (aScreens[CurrentScreen].m_aEntries[0].m_nAction == MENU_PS2_SUBTITLE)
             starting_option = 1;
         else
             starting_option = 0;
         if (CurrentOption > starting_option)
         {
             CurrentOption--;
-            while (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction == MENUOPT_SKIP)
+            while (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction == MENUOPT_PS2_SKIP)
                 CurrentOption--;
         }
         else
@@ -2014,25 +2028,196 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
             while (CurrentOption < NUM_MENU_ENTRIES - 1 &&
                    aScreens[CurrentScreen].m_aEntries[CurrentOption + 1].m_nAction != MENUOPT_NONE)
                 CurrentOption++;
-            while (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction == MENUOPT_SKIP)
+            while (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction == MENUOPT_PS2_SKIP)
                 CurrentOption--;
         }
     }
 
     if (EnterMenuOption)
     {
-        if (CurrentScreen == SCR_CONTROLLER_REDEFINE)
+        switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
         {
-            m_EditingControlOptions = true;
-            m_bJustEnteredOption = true;
-            pControlEdit = &m_KeyPressedCode;
-            MouseInBounds = NO_SELECTION;
+        case 55:  // the gallery, from the start: the photos on the card
+            m_fieldps2_3a = true;
+            if (CountGalleryPhotos())
+            {
+                SwitchToNewScreen(SCR_GALLERY);
+                SwapTexturesRound(true);
+                InOptionsMenu = true;
+                m_fieldps2_5e = true;
+                CurrentGallerySelected = CurrentSelectedRealPhoto = TheMemoryCard.GetNumberOfGalleryPictures(0) + 1;
+            }
+            else
+            {
+                CurrentMaxGalleryImages = 0;
+                CurrentMaxRealPhotos = 0;
+                CurrentSelectedRealPhoto = 0;
+                CurrentGallerySelected = 0;
+                SwitchToNewScreen(40);
+            }
+            break;
+        case 56:  // the gallery
+            if (!m_fieldps2_3a)
+            {
+                SwitchToNewScreen(SCR_GALLERY);
+                SwapTexturesRound(true);
+                InOptionsMenu = true;
+                m_fieldps2_5e = true;
+                CurrentGallerySelected = CurrentSelectedRealPhoto = TheMemoryCard.GetNumberOfGalleryPictures(0);
+                break;
+            }
+        case 40:  // leaving the gallery
+            if (gallery_image_buffer)
+            {
+                CMemoryMgr::Free(gallery_image_buffer);
+                gallery_image_buffer = NULL;
+            }
+            if (m_field35)
+                m_field32 = true;
+        case 39:
+            m_field4 = STATS_SCROLL_SPEED_NORMAL;
+            m_field35 = false;
+            m_fieldps2_3a = false;
+            InOptionsMenu = false;
+            break;
+        case 57:
+            InOptionsMenu = false;
+            m_fieldps2_178 = 7;
+        case 4:
+        case 6:
+        case 5:
+            SwitchToNewScreen(aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTargetMenu);
+            break;
+        case 33:  // a mission pack
+            CurrentSelectedMissionPack = MissionPack[CurrentOption - MENU_FIRST_MISSION_PACK_ENTRY].id;
+            SwitchToNewScreen(SCR_LOADMISSION);
+            break;
+        case 32:  // a new game: the mission packs' list on the card, or the new game screen
+        {
+            uint8 c;
+            char mpname[256];
+
+            McCheckCard(0);
+            TheMemoryCard.PopulateSlotInfo(0);
+            bool8 packFound = false;
+            for (c = 0; c < NUM_MISSION_PACKS; c++)
+                MissionPack[c].id = 0;
+
+            sprintf(gString, "MPACK.DAT");
+            int32 fid = McOpenFile(0, gString, SCE_RDONLY);
+            if (fid >= 0)
+            {
+                packFound = true;
+                int32 ends = McSeek(fid, 0, SEEK_END);
+                McSeek(fid, 0, SEEK_SET);
+                bool8 doing_id = packFound;
+                uint8 count = 0;
+                uint8 CurrentMissionPackNum = 0;
+                char tempname;
+
+                for (uint8 c = 0; c < ends; c++)
+                {
+                    McRead(fid, &tempname, 1);
+                    if (tempname == '#')
+                    {
+                        if (count > 0)
+                        {
+                            mpname[count] = '\0';
+                            if (doing_id)
+                                MissionPack[CurrentMissionPackNum].id = atoi(mpname);
+                            else
+                            {
+                                strcpy(MissionPack[CurrentMissionPackNum].name, mpname);
+                                CurrentMissionPackNum++;
+                            }
+                            count = 0;
+                            doing_id = !doing_id;
+                        }
+                    }
+                    else if (tempname != '\n' && tempname != '\r')
+                    {
+                        mpname[count] = tempname;
+                        count++;
+                    }
+                }
+                McCloseFile(fid);
+            }
+
+            if (packFound)
+                SwitchToNewScreen(SCR_MISSIONPACKLIST);
+            else
+            {
+                SwitchToNewScreen(SCR_NEWGAME);
+                if (CGame::bMissionPackGame > 0)
+                    strncpy(aScreens[CurrentScreen].m_aEntries[0].m_szName, "FESZ_MR", MENU_TEXT_KEY_LENGTH);
+                else
+                    strncpy(aScreens[CurrentScreen].m_aEntries[0].m_szName, "FESZ_QR", MENU_TEXT_KEY_LENGTH);
+            }
+            break;
         }
-        ProcessMenuOptions(0, &GoBackOneMenu, EnterMenuOption);
+        case 26:
+            SwitchToNewScreen(SCR_AUDIO);
+            break;
+        case 37:
+            m_fieldps2_176 = !m_fieldps2_176;
+            break;
+        case 38:
+            SwitchToNewScreen(29);
+            if (!m_fieldf4)
+                strncpy(aScreens[CurrentScreen].m_szTitle, "FEH_GAL", MENU_TEXT_KEY_LENGTH);
+            break;
+        case 21:  // a save slot to load or delete
+            if (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= 2 &&
+                aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType <= 9)
+            {
+                m_field15f = CurrentOption - 1;
+                switch (CurrentScreen)
+                {
+                case SCR_LOADGAME:
+                    if (!(CGenericGameStorage::GetSlot(m_field15f) == SLOT_FREE ||
+                          CGenericGameStorage::GetSlot(m_field15f) == SLOT_CORRUPTED))
+                        SwitchToNewScreen(SCR_SURETOLOAD);
+                    break;
+                case SCR_DELETEGAME:
+                    if (CGenericGameStorage::GetSlot(m_field15f) != SLOT_FREE)
+                        SwitchToNewScreen(SCR_SURETODELETE);
+                    break;
+                }
+            }
+            break;
+        case 27:  // a save slot to save to
+            if (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= 2 &&
+                aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType <= 9)
+            {
+                m_field15f = CurrentOption - 1;
+                SwitchToNewScreen(SCR_SAVEGAMEPROCEED);
+            }
+            break;
+        case 34:  // the mission pack chosen
+            CGame::bMissionPackGame = CurrentSelectedMissionPack;
+            FrontEndMenuManager.MessageScreen("FELM_WR", true, false);
+            DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0);
+            DoRWStuffEndOfFrame();
+            DoSettingsBeforeStartingAGame();
+            break;
+        case 22:  // a new game
+            CGame::bMissionPackGame = 0;
+            FrontEndMenuManager.MessageScreen("RESTART", true, false);
+            DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0);
+            DoRWStuffEndOfFrame();
+            DoSettingsBeforeStartingAGame();
+            m_field32 = true;
+            break;
+        case 23:  // resume
+            m_field32 = true;
+            break;
+        }
+        ProcessOnOffMenuOptions();
+
         if (!GoBackOneMenu)
         {
-            if (!m_fieldf4 && aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= TI_SLOT1 &&
-                aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType <= TI_SLOT8 &&
+            if (!m_fieldf4 && aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= 2 &&
+                aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType <= 9 &&
                 CGenericGameStorage::GetSlot(CurrentOption - 1) != SLOT_FILLED)
                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_ERROR, 0.0f, 1.0f);
             else
@@ -2042,22 +2227,78 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
 
     if (LeftRight)
     {
-        if (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType == TI_OPTION)
+        switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
         {
-            ProcessMenuOptions(LeftRight, &GoBackOneMenu, false);
-            CheckSliderMovement(LeftRight);
+        case 2:  // the stats' scroll: its way, then its speed (normal, fast, stopped)
+            if (LeftRight == 1)
+            {
+                if (!m_field0 && m_field4 == 0.0f)
+                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
+                else if (!m_field0)
+                    m_field4 = 0.0f;
+                else if (m_field4 == 0.0f)
+                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
+                else if (m_field4 == STATS_SCROLL_SPEED_NORMAL)
+                    m_field4 = STATS_SCROLL_SPEED_FAST;
+                m_field0 = true;
+            }
+            else
+            {
+                if (m_field0 && m_field4 == 0.0f)
+                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
+                else if (m_field0)
+                    m_field4 = 0.0f;
+                else if (m_field4 == 0.0f)
+                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
+                else if (m_field4 == STATS_SCROLL_SPEED_NORMAL)
+                    m_field4 = STATS_SCROLL_SPEED_FAST;
+                m_field0 = false;
+            }
+            break;
+        case 19:  // the radio station
+            ScrollRadioStations(LeftRight);
+            break;
+        case 31:  // the language
+            if (LeftRight > 0)
+            {
+                if (m_PrefsLanguage == LANGUAGE_SPANISH)
+                    m_PrefsLanguage = LANGUAGE_ENGLISH;
+                else
+                    m_PrefsLanguage++;
+                m_previousLanguage = FRONTEND_NONE;
+            }
+            else
+            {
+                if (m_PrefsLanguage == LANGUAGE_ENGLISH)
+                    m_PrefsLanguage = LANGUAGE_SPANISH;
+                else
+                    m_PrefsLanguage--;
+                m_previousLanguage = FRONTEND_NONE;
+            }
+            bFrontEnd_ReloadObrTxtGxt = true;
+            InitialiseChangedLanguageSettings();
+            SaveSettings();
+            break;
+        case 29:  // the radar's mode
+            m_field24 += LeftRight;
+            if (m_field24 < RADAR_MODE_MAP_AND_BLIPS)
+                m_field24 = RADAR_MODE_OFF;
+            if (m_field24 > RADAR_MODE_OFF)
+                m_field24 = RADAR_MODE_MAP_AND_BLIPS;
+            SaveSettings();
+            break;
+        case 35:  // the audio output
+            m_PrefsAudioOutputMode = m_PrefsAudioOutputMode + LeftRight;
+            if (m_PrefsAudioOutputMode < AE_OUTPUT_MODE_MONO)
+                m_PrefsAudioOutputMode = AE_OUTPUT_MODE_PRO_LOGIC_II;
+            else if (m_PrefsAudioOutputMode >= AE_NUM_OUTPUT_MODES)
+                m_PrefsAudioOutputMode = AE_OUTPUT_MODE_MONO;
+            AudioEngine.SetAudioOutputMode(m_PrefsAudioOutputMode);
+            SaveSettings();
+            break;
         }
-    }
-
-    if (GoBackOneMenu)
-    {
-        if (MenuIsAbleToQuit)
-        {
-            AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BACK, 0.0f, 1.0f);
-            SwitchToNewScreen(SCREEN_GO_BACK);
-        }
-        else
-            AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_ERROR, 0.0f, 1.0f);
+        CheckSliderMovement(LeftRight);
+        ProcessOnOffMenuOptions();
     }
 }
 
@@ -2340,7 +2581,7 @@ void CMenuManager::ProcessMenuOptions(int8 LeftRight, bool8 *GoBackOneMenu, bool
         }
         m_previousLanguage = FRONTEND_NONE;
         bFrontEnd_ReloadObrTxtGxt = true;
-        InitialiseChangedLanguageSettings(false);
+        InitialiseChangedLanguageSettings();
         SaveSettings();
         break;
     case MENUOPT_RADAR_MODE:
@@ -2522,19 +2763,23 @@ void CMenuManager::SwitchToNewScreen(int8 newCurrentScreen)
         CurrentOption = 9;
 }
 
+// The PS2's: the first pad, no keyboard. UserInput inlines them (0x23F00C-0x23F2C4); the up and down ones have no
+// copies of their own, left and right do (0x23B890, 0x23B8F0)
+#pragma auto_inline on
 bool8 CMenuManager::CheckFrontEndUpInput()
 {
-    return CPad::GetPad(CurrentPadInUse)->GetUpArrowJustDown() || CPad::GetPad(CurrentPadInUse)->GetAnaloguePadUp() ||
-           CPad::GetPad(CurrentPadInUse)->DPadUpJustDown();
+    if (CPad::GetPad(0)->GetAnaloguePadUp() || CPad::GetPad(0)->DPadUpJustDown())
+        return true;
+    return false;
 }
 
 bool8 CMenuManager::CheckFrontEndDownInput()
 {
-    return CPad::GetPad(CurrentPadInUse)->GetDownArrowJustDown() ||
-           CPad::GetPad(CurrentPadInUse)->GetAnaloguePadDown() || CPad::GetPad(CurrentPadInUse)->DPadDownJustDown();
+    if (CPad::GetPad(0)->GetAnaloguePadDown() || CPad::GetPad(0)->DPadDownJustDown())
+        return true;
+    return false;
 }
 
-// The PS2's (0x23B890, 0x23B8F0): the first pad, no keyboard
 bool8 CMenuManager::CheckFrontEndLeftInput()
 {
     if (CPad::GetPad(0)->GetAnaloguePadLeft() || CPad::GetPad(0)->DPadLeftJustDown())
@@ -2548,6 +2793,7 @@ bool8 CMenuManager::CheckFrontEndRightInput()
         return true;
     return false;
 }
+#pragma auto_inline reset
 
 // The PS2's (0x23B950): no settings file to save; the returns leave the original's branch to the epilogue
 void CMenuManager::ScrollRadioStations(Int8 direction)
@@ -3036,93 +3282,910 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
     }
 }
 
+// The PS2's (0x23D160): the memory card's work for the screen that's up. The gallery's and the save game's screens
+// do theirs on their second frame (the first one draws their "please wait" message), then show how it went
 void CMenuManager::ProcessFileActions()
 {
-    bool8 action_done = false;  // unused: the DWARF's (2458, const 0), as are DeleteSuccessFull and the order below
-
-    // each action waits a frame (the Currently* flags), so its warning screen is drawn before the slow work starts
     switch (CurrentScreen)
     {
-    case SCR_DELETE_WARNING:
-        static bool8 CurrentlyDeleting;
-        if (!CurrentlyDeleting)
-            CurrentlyDeleting = true;
-        else
+    case 49:
+        if (PollMemoryCardSlotInfo(0) != false)
         {
-            bool DeleteSuccessFull = false;
-            if (PcSaveHelper.DeleteSlot(m_field15f))
-            {
-                PcSaveHelper.PopulateSlotInfo();
-                SwitchToNewScreen(SCR_DELETE_SUCCESS);
-                CurrentOption = 1;
-            }
-            else
-                JumpToGenericMessageScreen(SCR_LOAD_INFO, "FES_DEL", "FES_DEE");
-            CurrentlyDeleting = false;
+            ProcessMemoryCardStatus();
+            SwapTexturesRound(true);
+            SwitchToNewScreen(SCR_GALLERY);
+            m_fieldps2_5e = true;
+            InOptionsMenu = true;
         }
         break;
-    case SCR_SAVE_WARNING_SCR:
-        static bool8 CurrentlySaving;
-        if (!CurrentlySaving)
-            CurrentlySaving = true;
-        else
+    case 50:
+        if (PollMemoryCardSlotInfo(0) != false)
         {
-            Int8 SaveSucessFull = 0;
-            bool8 found_pack = true;
-            if (CGame::bMissionPackGame > 0)
-            {
-                CFileMgr::SetDirMyDocuments();
-                sprintf(gString, "MPACK//MPACK%d//SCR.SCM", CGame::bMissionPackGame);
-                s_native fid = CFileMgr::OpenFile(gString, "rb");
-                if (fid > 0)
-                {
-                    CFileMgr::CloseFile(fid);
-                    // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2113).
-                    // found_pack is already true here. The second copy of the constant gives
-                    // found_pack ebx ahead of SaveSucessFull, and the load case's two `true`s bl
-                    // (docs/symptoms/2026-11-13-0337-*). Not an S1 copy (m1s1): found_pack assigned on every path
-                    // with no initial value is 298 bytes off, and splitting either `found_pack ||` test, with or
-                    // without this store, leaves copies cl doesn't merge (0x1fd/0x1f1 against 0x1f0). The DWARF's
-                    // action_done, DeleteSuccessFull and SaveSucessFull-first order don't take it away either
-                    found_pack = true;
-                }
-                else
-                    found_pack = false;
-            }
-            if (found_pack || CGame::bMissionPackGame == 0)
-            {
-                SaveSucessFull = PcSaveHelper.SaveSlot(m_field15f);
-                PcSaveHelper.PopulateSlotInfo();
-            }
-            if (SaveSucessFull == NO_ERR_SUCCESS && (found_pack || CGame::bMissionPackGame == 0))
-                SwitchToNewScreen(SCR_SAVE_SUCCESS);
-            else if (CGame::bMissionPackGame > 0 && !found_pack)
-                JumpToGenericMessageScreen(SCR_SAVE_INFO, "FET_SG", "FES_NIM");
-            else
-                JumpToGenericMessageScreen(SCR_SAVE_INFO, "FET_SG", "FES_CMP");
-            CurrentlySaving = false;
+            ProcessMemoryCardStatus();
+            m_fieldps2_5e = true;
+            SwitchToNewScreen(44);
         }
         break;
-    case SCR_LOAD_WARNING:
-        static bool8 CurrentlyLoading;
-        if (!CurrentlyLoading)
-            CurrentlyLoading = true;
-        else
+    case 51:
+        if (PollMemoryCardSlotInfo(0) != false)
         {
-            if (CGenericGameStorage::CheckSlotDataValid(m_field15f))
+            ProcessMemoryCardStatus();
+            if (CountGalleryPhotos())
             {
-                if (!m_MainMenu)
-                    DoSettingsBeforeStartingAGame();
-                m_field32 = true;
-                CGame::bMissionPackGame = 0;
-                WantsToLoad = true;
+                SwapTexturesRound(true);
+                SwitchToNewScreen(SCR_GALLERY);
+                m_fieldps2_5e = true;
+                InOptionsMenu = true;
             }
             else
-                JumpToGenericMessageScreen(SCR_LOAD_INFO, "FET_LG", "FES_LCE");
-            CurrentlyLoading = false;
+            {
+                SwitchToNewScreen(SCR_GALLERY);
+                InOptionsMenu = false;
+            }
         }
+        break;
+    case 33:
+        if (PollMemoryCardSlotInfo(0) != false)
+        {
+            ProcessMemoryCardStatus();
+            SwitchToNewScreen(32);
+        }
+        break;
+    case 34:
+        if (PollMemoryCardSlotInfo(0) != false)
+        {
+            ProcessMemoryCardStatus();
+            SwitchToNewScreen(SCR_GAME);
+        }
+        break;
+    case 35:
+        if (PollMemoryCardSlotInfo(0) != false)
+        {
+            ProcessMemoryCardStatus();
+            SwitchToNewScreen(SCR_LOADGAME);
+        }
+        break;
+    case 36:
+        if (PollMemoryCardSlotInfo(0) != false)
+        {
+            ProcessMemoryCardStatus();
+            SwitchToNewScreen(SCR_DELETEGAME);
+        }
+        break;
+    case SCR_GALLERY:
+        // the card's gone: the gallery empties
+        if (InOptionsMenu && PollMemoryCardSlotInfo(0) == false)
+        {
+            m_fieldps2_5e = true;
+            CurrentSelectedRealPhoto = 0;
+            CurrentMaxRealPhotos = 0;
+            CurrentGallerySelected = 0;
+            CurrentMaxGalleryImages = 0;
+            SwapTexturesRound(false);
+            if (m_field35)
+            {
+                SwitchToNewScreen(50);
+                InOptionsMenu = true;
+            }
+            else
+                InOptionsMenu = false;
+        }
+        break;
+    case SCR_MISSIONPACKLIST:
+    case SCR_LOADMISSION:
+    case SCR_LOADGAME:
+    case SCR_DELETEGAME:
+    case SCR_SURETOLOAD:
+    case SCR_SURETODELETE:
+    case SCR_SAVEGAMELIST:
+    case SCR_SAVEGAMEPROCEED:
+    case 25:
+    case 26:
+    case 30:
+    case 31:
+    case 38:
+    case 45:
+    case 46:
+    case 47:
+    case 48:
+    case 54:
+        ProcessMemoryCardStatus();
+        break;
+    case 43:  // the gallery's photo, read from the card
+    {
+        static bool8 bReadPhoto;  // invented name
+        int8 result = 0;
+        if (!bReadPhoto)
+        {
+            bReadPhoto = true;
+            break;
+        }
+        McChangeDirectory(0, SAVE_CARD_DIRECTORY);
+        TheMemoryCard.PopulateFileTable(0, "*.DAT");
+        int32 file = McOpenFile(0, "GALLERY.DAT", SCE_RDONLY);
+        if (file >= 0)
+        {
+            McSeek(file, CurrentGallerySelected * MC_GALLERY_PICTURE_SIZE, 0);
+            CStreaming::ImGonnaUseStreamingMemory();
+            gallery_image_buffer = (char *)CMemoryMgr::Malloc(MC_GALLERY_PICTURE_SIZE, 0);
+            CStreaming::IHaveUsedStreamingMemory();
+            if (McRead(file, gallery_image_buffer, MC_GALLERY_PICTURE_SIZE) < 0)
+                result = 2;
+            else
+                result = 1;
+            if (McCloseFile(file) < 0)
+                result = 2;
+        }
+        if (result == 1)
+            SwitchToNewScreen(39);
+        else
+        {
+            switch (result)
+            {
+            case 3:
+                SwitchToNewScreen(49);
+                break;
+            default:
+            case 2:
+                JumpToGenericMessageScreen(37, "FEH_GAL", "FES_LCE");
+                break;
+            }
+            InOptionsMenu = true;
+            m_fieldps2_178 = 7;
+        }
+        bReadPhoto = false;
         break;
     }
+    case 41:  // the gallery's photo, deleted from the card
+    {
+        static bool8 bDeletePhoto;  // invented name
+        TheMemoryCard.GetNumberOfGalleryPictures(0);
+        if (CountGalleryPhotos() == 1)
+        {
+            CurrentScreen = 42;
+            break;
+        }
+        int8 result = 0;
+        if (!bDeletePhoto)
+        {
+            bDeletePhoto = true;
+            break;
+        }
+        if (TheMemoryCard.PopulateSlotInfo(0) == 0)
+        {
+            m_fieldps2_5e = true;
+            SwitchToNewScreen(SCR_GALLERY);
+        }
+        else if (!TheMemoryCard.ValidateSaveDirectory(0))
+            result = 2;
+        else
+        {
+            McChangeDirectory(0, SAVE_CARD_DIRECTORY);
+            TheMemoryCard.PopulateFileTable(0, "*.DAT");
+        }
+        if (result == 0)
+        {
+            McChangeDirectory(0, SAVE_CARD_DIRECTORY);
+            TheMemoryCard.PopulateFileTable(0, "*.DAT");
+            int32 file = McOpenFile(0, "GALLERY.DAT", SCE_WRONLY);
+            result = 2;
+            if (file >= 0)
+            {
+                char tag[8];
+                result = 1;
+                strcpy(tag, "EMPTY");
+                McSeek(file, CurrentGallerySelected * MC_GALLERY_PICTURE_SIZE + MC_GALLERY_PICTURE_SIZE - 5, 0);
+                if (McWrite(file, tag, 5) < 0)
+                    result = 2;
+                if (McCloseFile(file) < 0)
+                    result = 2;
+            }
+        }
+        if (result == 1 && !CountGalleryPhotos())
+        {
+            // the last photo: the file goes, and the directory with it if nothing else is in it
+            TheMemoryCard.PopulateFileTable(0, "*.DAT");
+            result = (int8)TheMemoryCard.DeleteMemoryCardFile(0, "GALLERY.DAT") != MC_ERR_SUCCESS ? 2 : 1;
+            if (result == 1 && TheMemoryCard.CheckForExistingFiles(0, 0) == false)
+                TheMemoryCard.DeleteSaveDirectory(0);
+        }
+        switch (result)
+        {
+        case 3:
+            SwitchToNewScreen(51);
+            break;
+        case 2:
+            JumpToGenericMessageScreen(37, "FEH_GAL", "FES_DEE");
+            break;
+        default:
+        case 1:
+            if (!CountGalleryPhotos())
+                JumpToGenericMessageScreen(37, "FEH_GAL", "FES_DSC");
+            else
+                JumpToGenericMessageScreen(37, "FEH_GAL", "FEG_PRS");
+            break;
+        }
+        InOptionsMenu = true;
+        m_fieldps2_178 = 7;
+        m_fieldps2_5e = true;
+        bDeletePhoto = false;
+        break;
+    }
+    case 42:  // the gallery's last photo, deleted from the card
+    {
+        static bool8 bDeleteGallery;  // invented name
+        int8 result = 0;
+        if (!bDeleteGallery)
+        {
+            bDeleteGallery = true;
+            break;
+        }
+        if (TheMemoryCard.PopulateSlotInfo(0) == 0)
+        {
+            m_fieldps2_5e = true;
+            SwitchToNewScreen(SCR_GALLERY);
+        }
+        else if (McChangeDirectory(0, SAVE_CARD_DIRECTORY) != 0)
+            result = 2;
+        else
+            TheMemoryCard.PopulateFileTable(0, "*.DAT");
+        if (result == 0)
+        {
+            result = (int8)TheMemoryCard.DeleteMemoryCardFile(0, "GALLERY.DAT") != MC_ERR_SUCCESS ? 2 : 1;
+            if (result == 1 && TheMemoryCard.CheckForExistingFiles(0, 0) == false)
+                TheMemoryCard.DeleteSaveDirectory(0);
+        }
+        switch (result)
+        {
+        case 2:
+            JumpToGenericMessageScreen(37, "FEH_GAL", "FES_DEE");
+            break;
+        case 3:
+            SwitchToNewScreen(51);
+            break;
+        default:
+        case 1:
+            JumpToGenericMessageScreen(37, "FEH_GAL", "FES_DSC");
+            break;
+        }
+        InOptionsMenu = true;
+        m_fieldps2_178 = 7;
+        m_fieldps2_5e = true;
+        bDeleteGallery = false;
+        break;
+    }
+    case 40:  // the photo taken, saved in the gallery
+    {
+        static bool8 bSavePhoto;  // invented name
+        int8 result = 0;
+        int32 slot = 0;
+        if (!bSavePhoto)
+        {
+            bSavePhoto = true;
+            break;
+        }
+        if (TheMemoryCard.PopulateSlotInfo(0) == 0)
+        {
+            m_fieldps2_5e = true;
+            result = 3;
+        }
+        else if (TheMemoryCard.PopulateSlotInfo(0) == 1)
+            result = 5;
+        else if (!(CurrentGallerySelected < CurrentMaxGalleryImages - 1 && TheMemoryCard.CheckSaveDirectory(0)))
+        {
+            if (TheMemoryCard.CheckSaveDirectory(0))
+            {
+                if (!TheMemoryCard.CheckSpaceForFile(0, 0x50))
+                    result = 4;
+            }
+            else if (!TheMemoryCard.CheckSpaceForFile(0, 0x119))
+                result = 4;
+        }
+        if (result == 0)
+        {
+            if (!TheMemoryCard.ValidateSaveDirectory(0))
+                result = 2;
+            else
+            {
+                McChangeDirectory(0, SAVE_CARD_DIRECTORY);
+                slot = CurrentGallerySelected;
+            }
+        }
+        uint16 numPhotos = TheMemoryCard.GetNumberOfGalleryPictures(0);
+        if (result == 0)
+        {
+            int32 file;
+            TheMemoryCard.PopulateFileTable(0, "*.DAT");
+            if (numPhotos == 0)
+                file = McOpenFile(0, "GALLERY.DAT", SCE_CREAT | SCE_WRONLY);
+            else
+            {
+                file = McOpenFile(0, "GALLERY.DAT", SCE_RDWR);
+                if (file < 0)
+                    file = McOpenFile(0, "GALLERY.DAT", SCE_CREAT | SCE_WRONLY);
+            }
+            if (file >= 0)
+            {
+                char tag[8];
+                strcpy(tag, "EMPTY");
+                McSeek(file, slot * MC_GALLERY_PICTURE_SIZE + MC_GALLERY_PICTURE_SIZE - 5, 0);
+                McWrite(file, tag, 5);
+                McSeek(file, slot * MC_GALLERY_PICTURE_SIZE, 0);
+                if (McWrite(file, gallery_image_buffer, MC_GALLERY_PICTURE_SIZE) < 0)
+                    result = 2;
+                else
+                    result = 1;
+                if (McCloseFile(file) < 0)
+                    result = 2;
+            }
+            else
+                result = 2;
+        }
+        switch (result)
+        {
+        case 2:
+            SwitchToNewScreen(53);
+            break;
+        case 3:
+            SwitchToNewScreen(50);
+            break;
+        case 5:
+            CurrentScreen = 26;
+            break;
+        case 4:
+            if (TheMemoryCard.CheckForExistingFiles(0, 0) == 1)
+                JumpToGenericMessageScreen(37, "FEH_GAL", "SLNSPP");
+            else if (TheMemoryCard.CheckForExistingFiles(0, 0) == 3)
+                JumpToGenericMessageScreen(37, "FEH_GAL", "SLNSPA");
+            else
+                JumpToGenericMessageScreen(37, "FEH_GAL", "SLONDP");
+            break;
+        default:
+        case 1:
+            SwitchToNewScreen(52);
+            break;
+        }
+        InOptionsMenu = true;
+        m_fieldps2_178 = 7;
+        m_fieldps2_5e = true;
+        bSavePhoto = false;
+        break;
+    }
+    case 29:  // the card formatted
+    {
+        static bool8 bFormat;  // invented name
+        if (!bFormat)
+        {
+            bFormat = true;
+            break;
+        }
+        m_field15f = 0;
+        if (TheMemoryCard.FormatCard(0) == MC_ERR_SUCCESS)
+        {
+            if (m_fieldf4)
+                SwitchToNewScreen(SCR_SAVE_WARNING_SCR);
+            else
+                SwitchToNewScreen(40);
+        }
+        else if (m_fieldf4)
+            JumpToGenericMessageScreen(SCR_SAVE_INFO, "FET_SG", "FESZ_FF");
+        else
+            JumpToGenericMessageScreen(37, "FEH_GAL", "FESZ_FF");
+        bFormat = false;
+        break;
+    }
+    case SCR_DELETE_WARNING:
+    {
+        static bool8 bDelete;  // invented name
+        if (!bDelete)
+        {
+            bDelete = true;
+            break;
+        }
+        uint8 bDeleted = false;
+        TheMemoryCard.DeleteSlot(m_field15f, false);
+        if (TheMemoryCard.GetError() == MC_ERR_SUCCESS)
+        {
+            TheMemoryCard.PopulateSlotInfo(0);
+            bDeleted = true;
+        }
+        if (bDeleted == true)
+        {
+            SwitchToNewScreen(SCR_DELETE_SUCCESS);
+            CurrentOption = 1;
+        }
+        else
+            JumpToGenericMessageScreen(SCR_LOAD_INFO, "FES_DEL", "FES_DEE");
+        bDelete = false;
+        break;
+    }
+    case SCR_SAVE_WARNING_SCR:
+    {
+        static bool8 bSave;  // invented name
+        int8 error = 0;
+        if (!bSave)
+        {
+            bSave = true;
+            break;
+        }
+        ProcessMemoryCardStatus();
+        // a mission pack's game is saved only with its script on the card
+        bool8 bScriptFound = true;
+        if (CGame::bMissionPackGame > 0)
+        {
+            sprintf(gString, "SCR%d.SCM", CGame::bMissionPackGame);
+            int32 file = McOpenFile(0, gString, SCE_RDONLY);
+            if (file >= 0)
+                McCloseFile(file);
+            else
+                bScriptFound = false;
+        }
+        if (bScriptFound || !CGame::bMissionPackGame)
+        {
+            TheMemoryCard.SaveSlot(m_field15f);
+            error = TheMemoryCard.GetError();
+        }
+        if (error == MC_ERR_SUCCESS && (bScriptFound || !CGame::bMissionPackGame))
+            SwitchToNewScreen(SCR_SAVE_SUCCESS);
+        else if (CGame::bMissionPackGame > 0 && !bScriptFound)
+            JumpToGenericMessageScreen(SCR_SAVE_INFO, "FET_SG", "FES_NIM");
+        else
+        {
+            TheMemoryCard.SetErrorMessage();
+            switch (TheMemoryCard.GetError())
+            {
+            case MC_ERR_SPACE:
+            case MC_ERR_DELETE:
+            case MC_ERR_WRITE_FULL:
+                if (CGame::bMissionPackGame > 0)
+                    JumpToGenericMessageScreen(SCR_SAVE_INFO, "FET_SG", "SLONDM");
+                else if (TheMemoryCard.CheckForExistingFiles(0, 3) == false &&
+                         TheMemoryCard.CheckForExistingFiles(0, 0) == 1)
+                    JumpToGenericMessageScreen(SCR_SAVE_INFO, "FET_SG", "SLONPH");
+                else
+                    JumpToGenericMessageScreen(SCR_SAVE_INFO, "FET_SG", TheMemoryCard.pErrorMessage);
+                break;
+            default:
+                JumpToGenericMessageScreen(SCR_SAVE_INFO, "FET_SG", "FES_CMP");
+                break;
+            }
+        }
+        bSave = false;
+        break;
+    }
+    case SCR_LOAD_WARNING:
+    {
+        static bool8 bLoad;  // invented name
+        if (!bLoad)
+        {
+            bLoad = true;
+            break;
+        }
+        TheMemoryCard.PopulateSlotInfo(0);
+        if (CGenericGameStorage::CheckSlotDataValid(m_field15f))
+        {
+            FrontEndMenuManager.MessageScreen("FELD_WR", true, false);
+            DoSettingsBeforeStartingAGame();
+            m_field32 = true;
+            CGame::bMissionPackGame = 0;
+            WantsToLoad = true;
+        }
+        else
+            JumpToGenericMessageScreen(SCR_LOAD_INFO, "FET_LG", "FES_LCE");
+        bLoad = false;
+        break;
+    }
+    }
+}
+
+// The PS2's (0x23ED40): the pad's buttons. Outside the options (InOptionsMenu) the shoulders' and the d-pad's
+// directions move between the eight pages (m_fieldps2_178, as DrawFrontEnd lays them out) and cross opens a page's
+// options; inside them triangle goes back out, and the d-pad works the options
+void CMenuManager::UserInput()
+{
+    Int32 LeftRight = 0;  // an int on the PS2 (0x23FBF4), passed on as a byte
+    bool8 GoDownMenu;
+    bool8 GoUpMenu = false;
+    GoDownMenu = false;
+    bool8 EnterMenuOption = false;
+
+    if (!InOptionsMenu || (m_fieldf4 && CurrentScreen == 32))
+    {
+        if (CPad::GetPad(0)->ButtonTriangleJustDown())
+            m_field32 = true;
+    }
+    else if (m_fieldf4 && CPad::GetPad(0)->ButtonTriangleJustDown() && CurrentScreen != SCR_SAVE_WARNING_SCR &&
+             CurrentScreen != 29 && GetNumberOfMenuOptions() > 1)
+    {
+        if (CurrentScreen != 32)
+            AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BACK, 0.0f, 1.0f);
+        SwitchToNewScreen(32);
+    }
+
+    if (!InOptionsMenu)
+    {
+        if (m_field35)
+        {
+            m_field32 = true;
+            return;
+        }
+        m_fieldps2_3a = false;
+        if (CPad::GetPad(0)->ButtonCrossJustDown())
+        {
+            bool8 bEnter = false;
+            if (CurrentScreen == SCR_GALLERY)
+            {
+                if (TheMemoryCard.PopulateSlotInfo(0) != 0 && CountGalleryPhotos() && !m_fieldps2_5e)
+                    bEnter = true;
+            }
+            else if (CurrentScreen == SCR_MAP)
+            {
+                if (!CTheScripts::HideAllFrontEndMapBlips && !CTheScripts::bPlayerIsOffTheMap)
+                {
+                    bEnter = true;
+                    m_field5a = true;
+                    m_field5b = false;
+                }
+            }
+            else if (CurrentScreen != SCR_BRIEF ||
+                     (CurrentScreen == SCR_BRIEF &&
+                      ((BriefDisplay < BRIEF_DISPLAY_MAX && CMessages::PreviousBriefs[BriefDisplay + 1].pMessage) ||
+                       BriefDisplay > NUM_BRIEFS_SHOWN - 1)))
+                bEnter = true;
+
+            if (bEnter)
+            {
+                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
+                AudioEngine.Service();
+                InOptionsMenu = true;
+                CurrentOption = 0;
+                if (CurrentScreen == SCR_AUDIO)
+                    AudioEngine.StartRadio(m_PrefsRadioStation, 0);
+                if (CurrentScreen == SCR_MAP || CurrentScreen == SCR_GALLERY)
+                    SwapTexturesRound(true);
+            }
+        }
+
+        // the pages: four on the top row, four below
+        bool8 bChanged = false;
+        if (CheckFrontEndLeftInput())
+        {
+            if (!CPad::GetPad(0)->NewState.ButtonCross)
+            {
+                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
+                switch (m_fieldps2_178)
+                {
+                case 1:
+                    m_fieldps2_178 = 4;
+                    break;
+                case 2:
+                    m_fieldps2_178 = 1;
+                    break;
+                case 3:
+                    m_fieldps2_178 = 2;
+                    break;
+                case 4:
+                    m_fieldps2_178 = 3;
+                    break;
+                case 5:
+                    m_fieldps2_178 = 8;
+                    break;
+                case 6:
+                    m_fieldps2_178 = 5;
+                    break;
+                case 7:
+                    m_fieldps2_178 = 6;
+                    break;
+                case 8:
+                    m_fieldps2_178 = 7;
+                    break;
+                }
+                bChanged = true;
+            }
+        }
+        if (CheckFrontEndRightInput())
+        {
+            if (!CPad::GetPad(0)->NewState.ButtonCross)
+            {
+                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
+                switch (m_fieldps2_178)
+                {
+                case 1:
+                    m_fieldps2_178 = 2;
+                    break;
+                case 2:
+                    m_fieldps2_178 = 3;
+                    break;
+                case 3:
+                    m_fieldps2_178 = 4;
+                    break;
+                case 4:
+                    m_fieldps2_178 = 1;
+                    break;
+                case 5:
+                    m_fieldps2_178 = 6;
+                    break;
+                case 6:
+                    m_fieldps2_178 = 7;
+                    break;
+                case 7:
+                    m_fieldps2_178 = 8;
+                    break;
+                case 8:
+                    m_fieldps2_178 = 5;
+                    break;
+                }
+                bChanged = true;
+            }
+        }
+        if (CheckFrontEndUpInput() || CheckFrontEndDownInput())
+        {
+            if (!CPad::GetPad(0)->NewState.ButtonCross)
+            {
+                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
+                switch (m_fieldps2_178)
+                {
+                case 1:
+                    m_fieldps2_178 = 5;
+                    break;
+                case 2:
+                    m_fieldps2_178 = 6;
+                    break;
+                case 3:
+                    m_fieldps2_178 = 7;
+                    break;
+                case 4:
+                    m_fieldps2_178 = 8;
+                    break;
+                case 5:
+                    m_fieldps2_178 = 1;
+                    break;
+                case 6:
+                    m_fieldps2_178 = 2;
+                    break;
+                case 7:
+                    m_fieldps2_178 = 3;
+                    break;
+                case 8:
+                    m_fieldps2_178 = 4;
+                    break;
+                }
+                bChanged = true;
+            }
+        }
+        if (bChanged && !m_fieldf4)
+        {
+            SwitchToNewScreen(SCR_STATS);
+            switch (m_fieldps2_178)
+            {
+            case 1:
+                CurrentScreen = SCR_GAME;
+                break;
+            case 2:
+                CurrentScreen = SCR_BRIEF;
+                break;
+            case 3:
+                CurrentScreen = SCR_MAP;
+                break;
+            case 4:
+                CurrentScreen = SCR_STATS;
+                break;
+            case 5:
+                CurrentScreen = 24;
+                break;
+            case 6:
+                CurrentScreen = SCR_AUDIO;
+                break;
+            case 7:
+                CurrentScreen = SCR_GALLERY;
+                m_fieldps2_5e = true;
+                break;
+            case 8:
+                CurrentScreen = SCR_DISPLAY;
+                break;
+            }
+        }
+    }
+    else
+    {
+        LeftRight = 0;
+        bool8 bRight = false;
+        bool8 bLeft = false;
+        AdditionalOptionInput(&GoUpMenu, &GoDownMenu);
+
+        // the sliders' sounds as the button's let go
+        if (CPad::GetPad(0)->DPadLeftJustUp() || CPad::GetPad(0)->DPadRightJustUp() ||
+            CPad::GetPad(0)->GetAnaloguePadLeftJustUp() || CPad::GetPad(0)->GetAnaloguePadRightJustUp())
+        {
+            switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
+            {
+            case MENUOPT_PS2_SLIDER_SFXVOLUME:
+                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_NOISE_TEST, 0.0f, 1.0f);
+                break;
+            case MENUOPT_PS2_SLIDER_BRIGHTNESS:
+                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
+                break;
+            }
+        }
+
+        if (CPad::GetPad(0)->ButtonCrossJustDown())
+        {
+            if (CurrentScreen == 33)
+            {
+                if (CurrentScreen != 32 && CurrentOption != 2)
+                    AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
+                SwitchToNewScreen(32);
+            }
+            else if (CurrentScreen == SCR_BRIEF && InOptionsMenu)
+                EnterMenuOption = false;
+            else if (CurrentScreen == SCR_SAVEGAMELIST)
+            {
+                if (CurrentOption != 9)
+                    AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
+                EnterMenuOption = true;
+            }
+            else if (CurrentScreen == SCR_LOADGAME || CurrentScreen == SCR_DELETEGAME)
+                EnterMenuOption = true;
+            else
+            {
+                switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
+                {
+                case 23:
+                    EnterMenuOption = true;
+                    break;
+                case 8:
+                case 11:
+                case 12:
+                case 28:
+                case 13:
+                case 36:
+                case 7:
+                case 17:
+                case 30:
+                    // the on/off options
+                    AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
+                    ProcessOnOffMenuOptions();
+                    break;
+                case 4:
+                    EnterMenuOption = true;
+                    break;
+                case 5:
+                    EnterMenuOption = true;
+                    break;
+                case 35:
+                case 19:
+                case 29:
+                case 31:
+                    // the options with values: cross turns them on one
+                    LeftRight = 1;
+                case 2:
+                case 15:
+                case 16:
+                case 14:
+                    EnterMenuOption = false;
+                    break;
+                default:
+                    EnterMenuOption = true;
+                    break;
+                }
+            }
+        }
+
+        if (!m_fieldps2_176)
+        {
+            if (CheckFrontEndDownInput())
+                GoDownMenu = true;
+            if (CheckFrontEndUpInput())
+                GoUpMenu = true;
+        }
+
+        if (CPad::GetPad(0)->ButtonTriangleJustDown())
+        {
+            if (!m_fieldf4 && !(CurrentScreen == SCR_GALLERY && InOptionsMenu) &&
+                CurrentScreen != SCR_SAVE_WARNING_SCR && CurrentScreen != SCR_DELETE_WARNING &&
+                CurrentScreen != SCR_LOAD_WARNING && CurrentScreen != 29 && CurrentScreen != 40 &&
+                CurrentScreen != 42 && CurrentScreen != 43 && CurrentScreen != 41 && GetNumberOfMenuOptions() > 1 &&
+                !AudioEngine.IsRadioRetuneInProgress())
+            {
+                InOptionsMenu = false;
+                if (m_field35)
+                    m_field32 = true;
+                m_field4 = STATS_SCROLL_SPEED_NORMAL;
+                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BACK, 0.0f, 1.0f);
+                switch (CurrentScreen)
+                {
+                case SCR_MAP:
+                    CRadar::RemoveRadarSections();
+                case SCR_GALLERY:
+                    InOptionsMenu = false;
+                    SwapTexturesRound(false);
+                    break;
+                case SCR_STATS:
+                case SCR_GAME:
+                case SCR_BRIEF:
+                case 24:
+                case SCR_DISPLAY:
+                    break;
+                case SCR_AUDIO:
+                    AudioEngine.StopRadio(NULL, false);
+                    AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_RADIO_RETUNE_STOP, 0.0f, 1.0f);
+                    break;
+                }
+            }
+        }
+
+        // a slider moves while the d-pad's held, every MENU_KEY_REPEAT_TIME
+        if (CPad::GetPad(0)->NewState.DPadLeft)
+        {
+            static UInt32 LastLeftTime;  // invented name
+            if (CTimer::m_snTimeInMillisecondsPauseMode - LastLeftTime > MENU_KEY_REPEAT_TIME)
+            {
+                switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
+                {
+                case MENUOPT_PS2_SLIDER_MUSICVOLUME:
+                case MENUOPT_PS2_SLIDER_SFXVOLUME:
+                case MENUOPT_PS2_SLIDER_BRIGHTNESS:
+                    bLeft = true;
+                    break;
+                }
+                LastLeftTime = CTimer::m_snTimeInMillisecondsPauseMode;
+            }
+        }
+        else if (CPad::GetPad(0)->NewState.DPadRight)
+        {
+            static UInt32 LastRightTime;  // invented name
+            if (CTimer::m_snTimeInMillisecondsPauseMode - LastRightTime > MENU_KEY_REPEAT_TIME)
+            {
+                switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
+                {
+                case MENUOPT_PS2_SLIDER_MUSICVOLUME:
+                case MENUOPT_PS2_SLIDER_SFXVOLUME:
+                case MENUOPT_PS2_SLIDER_BRIGHTNESS:
+                    bRight = true;
+                    break;
+                }
+                LastRightTime = CTimer::m_snTimeInMillisecondsPauseMode;
+            }
+        }
+
+        if (CheckFrontEndRightInput())
+            bRight = true;
+        if (CheckFrontEndLeftInput())
+            bLeft = true;
+        if (bRight)
+            LeftRight++;
+        if (bLeft)
+            LeftRight--;
+
+        if (LeftRight)
+        {
+            if (CurrentScreen == 24 || CurrentScreen == SCR_STATS || CurrentScreen == SCR_AUDIO ||
+                CurrentScreen == SCR_DISPLAY)
+            {
+                switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
+                {
+                case MENUOPT_PS2_SLIDER_MUSICVOLUME:
+                case MENUOPT_PS2_SLIDER_SFXVOLUME:
+                case MENUOPT_PS2_SLIDER_BRIGHTNESS:
+                case 37:
+                case 19:
+                    break;
+                case 2:
+                    // the stats' scroll: no sound once it's as fast as it goes
+                    if (LeftRight > 0 && (m_field4 != STATS_SCROLL_SPEED_FAST || !m_field0))
+                        AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
+                    else if (LeftRight < 0 && (m_field4 != STATS_SCROLL_SPEED_FAST || m_field0))
+                        AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
+                    break;
+                default:
+                    AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
+                    break;
+                }
+            }
+        }
+    }
+
+    ProcessUserInput(GoDownMenu, GoUpMenu, EnterMenuOption, false, LeftRight);
 }
 
 void CMenuManager::SetFrontEndRenderStates()
@@ -3765,6 +4828,218 @@ bool8 CMenuManager::CheckControllerDisconnected(bool8 bTimed)
 // The PS2's (0x241270): the settings go with the saves
 void CMenuManager::SaveSettings()
 {
+}
+
+// The PS2's (0x241290): the button help under the menus. With bFlag, only the memory card check's two lines; on the
+// map and the gallery with their options open, theirs (bShowSelect: the gallery's select line)
+void CMenuManager::DisplayHelperTextPS2(int8 bShowSelect, bool8 bFlag)
+{
+    CFont::SetFontStyle(FO_FONT_STYLE_SPACEAGE);
+    CFont::SetScaleLang(0.35f, 0.9f);
+    CFont::SetEdge(1);
+    CFont::SetWrapx(640.0f);
+    CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+    CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_GREY));
+    CFont::SetOrientation(FO_LEFT);
+
+    if (bFlag)
+    {
+        CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
+        CFont::SetScale(0.35f, 0.9f);
+        CFont::PrintString(40.0f, 378.0f, TheText.Get("FE_HLPH"));
+        CFont::PrintString(40.0f, 393.0f, TheText.Get("FE_HLPI"));
+        RenderFontBuffer();
+        return;
+    }
+
+    if (InOptionsMenu && CurrentScreen == 38)
+    {
+        CFont::PrintString(40.0f, 408.0f, TheText.Get("FE_HLPX"));
+        CFont::SetOrientation(FO_RIGHT);
+        CFont::PrintString(600.0f, 408.0f, TheText.Get("FE_HLPY"));
+    }
+    else if (InOptionsMenu && (CurrentScreen == SCR_MAP || CurrentScreen == SCR_GALLERY))
+    {
+        float x, y, y2;
+
+        if (CurrentScreen == SCR_MAP)
+        {
+            if (m_field30 >= 0)
+            {
+                y = 393.0f;
+                x = 40.0f;
+                CFont::PrintString(x, y, TheText.Get("FE_HLPH"));
+            }
+            else
+            {
+                y = 393.0f;
+                x = 40.0f;
+                CFont::PrintString(x, y, TheText.Get("FE_HLPA"));
+            }
+        }
+        else if (m_field35 || m_fieldps2_3a)
+        {
+            if (CurrentGallerySelected < CurrentMaxGalleryImages - 1)
+            {
+                y = 393.0f;
+                x = 40.0f;
+                CFont::PrintString(x, y, TheText.Get("FE_HLPU"));
+            }
+            else
+            {
+                y = 393.0f;
+                x = 40.0f;
+                CFont::PrintString(x, y, TheText.Get("FE_HLPW"));
+            }
+        }
+        else
+        {
+            y = 393.0f;
+            x = 40.0f;
+            CFont::PrintString(x, y, TheText.Get("FE_HLPM"));
+        }
+
+        if (CurrentScreen == SCR_GALLERY && (m_field35 || m_fieldps2_3a))
+        {
+            y2 = 408.0f;
+            CFont::PrintString(x, y2, TheText.Get("FE_HLPV"));
+        }
+        else
+        {
+            y2 = 408.0f;
+            CFont::PrintString(x, y2, TheText.Get("FE_HLPE"));
+        }
+
+        CFont::SetOrientation(FO_RIGHT);
+        if (CurrentScreen == SCR_GALLERY)
+        {
+            if (!m_field35 && !m_fieldps2_3a)
+            {
+                if (bShowSelect)
+                    CFont::PrintString(600.0f, y, TheText.Get("FE_HLPS"));
+                if (CurrentMaxGalleryImages > 1)
+                    CFont::PrintString(600.0f, y2, TheText.Get("FE_HLPF"));
+            }
+            else
+                CFont::PrintString(600.0f, y, TheText.Get("FE_HLPF"));
+        }
+        if (CurrentScreen == SCR_MAP)
+        {
+            if (m_field30 >= 0)
+            {
+                x = 600.0f;
+                CFont::PrintString(x, y, TheText.Get("FE_HLPI"));
+            }
+            else
+            {
+                x = 600.0f;
+                CFont::PrintString(x, y, TheText.Get("FE_HLPO"));
+            }
+            CFont::PrintString(x, y2, TheText.Get("FE_HLPT"));
+        }
+
+        CFont::SetOrientation(FO_LEFT);
+        if (CurrentScreen == SCR_MAP)
+        {
+            if (m_field30 < 0)
+            {
+                CFont::PrintString(275.0f, y, TheText.Get("FE_HLPB"));
+                if (!CTheScripts::HideAllFrontEndMapBlips && !CTheScripts::bPlayerIsOffTheMap)
+                    CFont::PrintString(275.0f, y2, TheText.Get("FE_HLPC"));
+            }
+        }
+        else if (CurrentScreen == SCR_GALLERY)
+        {
+            if (CurrentMaxGalleryImages > 1)
+            {
+                CFont::PrintString(275.0f, y, TheText.Get("FE_HLPP"));
+                CFont::PrintString(275.0f, y2, TheText.Get("FE_HLPQ"));
+            }
+        }
+        return;
+    }
+    else
+    {
+        switch (CurrentScreen)
+        {
+        case SCR_GALLERY:
+            if (CurrentMaxGalleryImages > 0 && !m_fieldps2_5e)
+                CFont::PrintString(40.0f, 378.0f, TheText.Get("FE_HLPH"));
+            break;
+        case SCR_MAP:
+            if (!CTheScripts::HideAllFrontEndMapBlips && !CTheScripts::bPlayerIsOffTheMap)
+                CFont::PrintString(40.0f, 378.0f, TheText.Get("FE_HLPH"));
+        case SCR_BRIEF:
+            if (!InOptionsMenu &&
+                ((BriefDisplay < BRIEF_DISPLAY_MAX && CMessages::PreviousBriefs[BriefDisplay + 1].pMessage) ||
+                 BriefDisplay > NUM_BRIEFS_SHOWN - 1))
+                CFont::PrintString(40.0f, 378.0f, TheText.Get("FE_HLPH"));
+            break;
+        case SCR_STATS:
+            if (!InOptionsMenu)
+                CFont::PrintString(40.0f, 378.0f, TheText.Get("FE_HLPH"));
+            break;
+        case SCR_AUDIO:
+            if (!InOptionsMenu ||
+                (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction != MENUOPT_PS2_SLIDER_MUSICVOLUME &&
+                 aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction != MENUOPT_PS2_SLIDER_SFXVOLUME))
+                CFont::PrintString(40.0f, 378.0f, TheText.Get("FE_HLPH"));
+            break;
+        case SCR_DISPLAY:
+            if (!InOptionsMenu ||
+                aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction != MENUOPT_PS2_SLIDER_BRIGHTNESS)
+                CFont::PrintString(40.0f, 378.0f, TheText.Get("FE_HLPH"));
+            break;
+        default:
+            CFont::PrintString(40.0f, 378.0f, TheText.Get("FE_HLPH"));
+            break;
+        }
+
+        if (GetNumberOfMenuOptions() > 1 && !AudioEngine.IsRadioRetuneInProgress())
+            CFont::PrintString(40.0f, 393.0f, TheText.Get("FE_HLPE"));
+
+        CFont::SetOrientation(FO_RIGHT);
+        if (InOptionsMenu && (CurrentScreen == 24 || CurrentScreen == SCR_AUDIO || CurrentScreen == SCR_DISPLAY))
+        {
+            if (CurrentScreen == SCR_DISPLAY && m_fieldps2_176 &&
+                aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction == 37)
+            {
+                CFont::PrintString(600.0f, 378.0f, TheText.Get("FE_HLPR"));
+                return;
+            }
+            if (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction != 37)
+                CFont::PrintString(600.0f, 393.0f, TheText.Get("FE_HLPD"));
+        }
+        if (CurrentScreen == SCR_STATS && InOptionsMenu)
+            CFont::PrintString(600.0f, 393.0f, TheText.Get("FE_HLPF"));
+
+        switch (CurrentScreen)
+        {
+        case 16:
+        case 20:
+        case 21:
+        case 22:
+        case 23:
+        case 27:
+        case 28:
+        case 30:
+        case 31:
+        case 33:
+        case 35:
+        case 34:
+        case 36:
+            break;
+        default:
+            if (InOptionsMenu)
+            {
+                if (GetNumberOfMenuOptions() > 1)
+                    CFont::PrintString(600.0f, 378.0f, TheText.Get("FE_HLPI"));
+            }
+            else
+                CFont::PrintString(600.0f, 378.0f, TheText.Get("FE_HLPG"));
+            break;
+        }
+    }
 }
 
 // The PS2's (0x241E90, invented name): the gallery's photos on the card (its slots that aren't EMPTY)

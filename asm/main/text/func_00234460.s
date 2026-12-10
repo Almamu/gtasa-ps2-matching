@@ -104,7 +104,7 @@ glabel DrawStandardMenus__12CMenuManagerFUc
     /* 134734 002345B4 3F160200 */  dsra32     $v0, $v0, 24
     /* 134738 002345B8 05004010 */  beqz       $v0, .L002345D0
     /* 13473C 002345BC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 134740 002345C0 C8E0080C */  jal        func_00238320
+    /* 134740 002345C0 C8E0080C */  jal        PrintGalleryPicture__12CMenuManagerFv
     /* 134744 002345C4 00000000 */   nop
     /* 134748 002345C8 01000224 */  addiu      $v0, $zero, 0x1
     /* 13474C 002345CC 740122A2 */  sb         $v0, 0x174($s1)
@@ -1636,7 +1636,7 @@ glabel DrawStandardMenus__12CMenuManagerFUc
     /* 135D84 00235C04 0A000010 */  b          .L00235C30
     /* 135D88 00235C08 00000000 */   nop
   .L00235C0C:
-    /* 135D8C 00235C0C 2C00090C */  jal        func_002400B0
+    /* 135D8C 00235C0C 2C00090C */  jal        PrintController__12CMenuManagerFv
     /* 135D90 00235C10 2D202002 */   daddu     $a0, $s1, $zero
     /* 135D94 00235C14 06000010 */  b          .L00235C30
     /* 135D98 00235C18 00000000 */   nop

@@ -243,7 +243,7 @@ glabel func_00516E70
   .L005171F0:
     /* 417370 005171F0 E45A140C */  jal        HeatHazeFXInit__12CPostEffectsFv
     /* 417374 005171F4 00000000 */   nop
-    /* 417378 005171F8 086C0D0C */  jal        func_0035B020
+    /* 417378 005171F8 086C0D0C */  jal        GetGalleryRaster__Fv
     /* 41737C 005171FC 00000000 */   nop
     /* 417380 00517200 2D804000 */  daddu      $s0, $v0, $zero
     /* 417384 00517204 9801A527 */  addiu      $a1, $sp, 0x198

@@ -312,8 +312,9 @@ enum
 // the anti-aliasing setting's highest level (m_PrefsAntiAliasingDisp, 1 for none), if the card has that many
 #define ANTIALIASING_MAX_LEVEL 4  // real name unknown
 
-// the mission packs (MPACK//MPACK<n>//MPACK.DAT, n below this), MissionPack's size
-#define NUM_MISSION_PACKS 25  // real name unknown
+// the mission packs, MissionPack's size: six on the PS2 (the list ProcessUserInput reads from the memory card's
+// MPACK.DAT, 0x23A5A8; PC's are MPACK//MPACK<n>//MPACK.DAT, n below 25)
+#define NUM_MISSION_PACKS 6  // real name unknown
 
 // the redefine screen (DrawControllerBound and DrawControllerSetupScreen): its list's top and line heights (on foot
 // with the mouse and keyboard or the joypad, in a car), the actions it lists (on foot, fewer with the mouse and
@@ -461,7 +462,8 @@ public:
     // unless both are -9999. MC.PM's CSimpleVariablesSaveStructure saves them (0x893E30)
     int32 m_fieldps2_fc;
     int32 m_fieldps2_100;
-    bool8 m_fieldps2_104;  // 0x104: PS2 only, unknown: the constructor clears it
+    // 0x104 on the PS2: the language option sets it, InitialiseChangedLanguageSettings tests it (0x233C7C)
+    bool8 bFrontEnd_ReloadObrTxtGxt;
     uint8 _pad105[0x108 - 0x105];
     // 0x108, 0x10c: PS2 only, unknown: SwitchMenuOnAndOff clears them as the menu closes (0x23B054)
     int32 m_fieldps2_108;
@@ -477,16 +479,34 @@ private:
     Int8 PreviousScreen;  // 0x172 (this and the members after it: by their place, unverified)
 public:
     int8 m_field15f;  // the save slot chosen (Android's gMobileMenu.SelectedSlot)
+    // 0x174: PS2 only, unknown: Initialise and DrawBackground clear it, DrawStandardMenus reads and sets it
+    uint8 m_fieldps2_174;
 private:
+    // 0x175 on the PS2: ProcessUserInput sets it from the pack list and starts the game with it (0x23A584, 0x23A914)
     uint8 CurrentSelectedMissionPack;
 
 public:
-    bool8 m_field1ade;  // LoadSettings sets it
     // PS2 only, unknown: UnloadTextures clears it (0x233A04), the options' input and the helper text test it
     bool8 m_fieldps2_176;
     uint8 _padps2_177;
     // PS2 only, unknown: DrawFrontEnd opens the screen it picks (1-8, 0x233e2c) when no options menu is up
     Int8 m_fieldps2_178;
+
+    // 0x179 on the PS2, 0x101 bytes each: ProcessUserInput reads them from MPACK.DAT (0x23A5B0)
+    struct MissionPackStruct
+    {
+        uint8 id;
+        char name[256];
+    };
+
+private:
+    MissionPackStruct MissionPack[NUM_MISSION_PACKS];
+    // 0x780 on the PS2: Process and ProcessOnOffMenuOptions (0x239FE8, 0x23B560)
+    uint32 TimeToStopPadShaking;
+
+public:
+    // PC's members the PS2's layout hasn't placed (most are PC only): kept here for the PC code that names them
+    bool8 m_field1ade;  // LoadSettings sets it
 private:
     eMouseButtons MouseButtonJustClicked;
     eJOY_BUTTONS JoyButtonJustClicked;
@@ -511,13 +531,8 @@ private:
     bool8 CanBeDefined;
     bool8 JustExitedRedefine;
     int CurrentHelperMessage;
-    // the PS2's members up to 0x780 aren't mapped yet
-    uint8 _padps2_1b8[0x780 - 0x1b8];
-    // 0x780 on the PS2: Process and ProcessOnOffMenuOptions (0x239FE8, 0x23B560)
-    uint32 TimeToStopPadShaking;
 
 public:
-    // PC's members the PS2's layout hasn't placed (most are PC only): kept here for the PC code that names them
     bool8 LoadedLanguage;
     Int32 ListSelection;
     // libGTASA's DWARF member after ListSelection and before gallery_image_buffer, as here (was _pad94)
@@ -554,20 +569,10 @@ public:
     bool8 m_MainMenu;
 private:
     uint8 CurrentPadInUse;
-    bool8 bFrontEnd_ReloadObrTxtGxt;
 public:
     void *m_fieldec;  // CheckRedefineControlInput tests it with pControlEdit
 private:
     RwInt32 *pControlEdit;
-public:
-    struct MissionPackStruct
-    {
-        uint8 id;
-        char name[260];  // #4452: Windows' MAX_PATH, as a literal
-    };
-
-private:
-    MissionPackStruct MissionPack[NUM_MISSION_PACKS];
 
 public:
     CMenuManager();
@@ -622,6 +627,10 @@ public:
     void ProcessMemoryCardStatus();
     // the PS2's (invented name): moves the gallery's selection past its EMPTY slots (0x2365B0)
     void SkipEmptyGallerySlots(int8 direction);
+    // the PS2's (invented name): the gallery's picture from the memory card (0x238320)
+    void PrintGalleryPicture();
+    // the PS2's (reVC's name for VC's): the pad's buttons (0x2400B0)
+    void PrintController();
     // the PS2's (invented name): main's check of the memory card at start-up (0x2409B0)
     void CheckMemoryCardAtStartUp();
     void ProcessMissionPackNewGame();
@@ -633,7 +642,7 @@ public:
     float StretchY(float y);
     void SwitchToNewScreen(Int8 newCurrentScreen);
     void CheckSliderMovement(int8 LeftRight);
-    void InitialiseChangedLanguageSettings(bool ReInitControls);
+    void InitialiseChangedLanguageSettings();  // the PS2's has no ReInitControls (0x233C70)
     uint8 GetNumberOfMenuOptions();
     void SaveSettings();
     // libGTASA's DWARF declares this (Frontend.h:458); no libGTASA unit defines it: a payment (#3499)

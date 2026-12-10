@@ -28,7 +28,7 @@ glabel func_00517B80
     /* 417D3C 00517BBC 70D4908F */  lw         $s0, %gp_rel(D_00668660)($gp)
     /* 417D40 00517BC0 B000A7AF */  sw         $a3, 0xB0($sp)
     /* 417D44 00517BC4 2DF02002 */  daddu      $fp, $s1, $zero
-    /* 417D48 00517BC8 086C0D0C */  jal        func_0035B020
+    /* 417D48 00517BC8 086C0D0C */  jal        GetGalleryRaster__Fv
     /* 417D4C 00517BCC AC00B0AF */   sw        $s0, 0xAC($sp)
     /* 417D50 00517BD0 2DA84000 */  daddu      $s5, $v0, $zero
     /* 417D54 00517BD4 BC00A527 */  addiu      $a1, $sp, 0xBC

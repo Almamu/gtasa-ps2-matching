@@ -121,6 +121,7 @@ MakeAbortable__25CTaskComplexGoToAttractorFP4CPediPC6CEvent = 0x0045A500;
 MakeAbortable__24CTaskComplexUseEntryExitFP4CPediPC6CEvent = 0x0045C5F0;
 __ct__23CTaskSimplePickUpEntityFP7CEntityPC7CVectorUcUcPCcPCcif = 0x00474160;
 __ct__24CTaskSimplePutDownEntityFP7CEntityPC7CVectorUcUcPCcPCcif = 0x00474200;
+SetGermanGame__13CLocalisationFv = 0x0048DC90;
 KickingWhenDown__13CLocalisationFv = 0x0048DD10;
 Prostitutes__13CLocalisationFv = 0x0048DD10;
 SetEnabled__17CEntryExitManagerFib = 0x004BB990;

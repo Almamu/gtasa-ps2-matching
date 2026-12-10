@@ -12,7 +12,7 @@ nonmatching func_00518950, 0x268
 glabel func_00518950
     /* 418AD0 00518950 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 418AD4 00518954 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 418AD8 00518958 086C0D0C */  jal        func_0035B020
+    /* 418AD8 00518958 086C0D0C */  jal        GetGalleryRaster__Fv
     /* 418ADC 0051895C 0000B07F */   sq        $s0, 0x0($sp)
     /* 418AE0 00518960 2D804000 */  daddu      $s0, $v0, $zero
     /* 418AE4 00518964 2C00A527 */  addiu      $a1, $sp, 0x2C

@@ -367,6 +367,9 @@ public:
     bool DPadDownJustDown() { return NewState.DPadDown && !OldState.DPadDown; }
     bool DPadDownJustUp() { return !NewState.DPadDown && OldState.DPadDown; }
     bool DPadLeftJustDown() { return NewState.DPadLeft && !OldState.DPadLeft; }
+    // the PS2's (the front end's UserInput, 0x23F454)
+    bool DPadLeftJustUp() { return !NewState.DPadLeft && OldState.DPadLeft; }
+    bool DPadRightJustUp() { return !NewState.DPadRight && OldState.DPadRight; }
     bool DPadRightJustDown() { return NewState.DPadRight && !OldState.DPadRight; }
     bool SelectJustDown() { return NewState.Select && !OldState.Select; }
     bool ButtonSquareJustDown() { return NewState.ButtonSquare && !OldState.ButtonSquare; }
