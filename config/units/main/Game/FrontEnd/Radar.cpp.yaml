@@ -121,7 +121,6 @@ constants:
   DrawLegend__6CRadarFiii+0x720: 0x0066BA88
   DrawLegend__6CRadarFiii+0x73c: 0x0066BA8C
   DrawMap__6CRadarFv+0x110: 0x00663D30
-  DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA+0x10c: 0x00663C34
   DrawYouAreHereSprite__6CRadarFff+0x1c: 0x00666698
   DrawYouAreHereSprite__6CRadarFff+0x30: 0x0066BA90
   GetRadarTraceColour__6CRadarFUiUcUc+0x10: 0x0064D3A0
@@ -141,3 +140,4 @@ shared:
   DrawRadarMap__6CRadarFv+0x2c4: 0x00663BA8
   DrawRadarMask__6CRadarFv+0x28c: 0x006637E0
   DrawRadarSection__6CRadarFii+0x370: 0x00663C74
+  DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA+0x10c: 0x00663C34

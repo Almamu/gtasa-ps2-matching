@@ -426,7 +426,6 @@ constants:
   Clone__18CTaskSimpleIKChainCFv+0x28: 0x00667F94
   Clone__19CTaskSimpleIKLookAtCFv+0x28: 0x00667F9C
   Clone__21CTaskSimpleIKPointArmCFv+0x34: 0x00667FA4
-  ControlSubTask__26CTaskComplexUseMobilePhoneFP4CPed+0x7c: 0x00663574
   ControlSubTask__26CTaskComplexUseMobilePhoneFP4CPed+0xa8: 0x00663A5C
   ControlSubTask__26CTaskComplexUseMobilePhoneFP4CPed+0x134: 0x006254B8
   ControlSubTask__38CTaskComplexSitDownThenIdleThenStandUpFP4CPed+0x20: 0x006253D8
@@ -463,6 +462,7 @@ shared:
   '@STRING@__ct__17CTaskSimpleUseAtmFv': 0x00650A90
   ComputeClosestFreeScriptedEffect__43CTaskComplexUseClosestFreeScriptedAttractorCFRC4CPed+0x28: 0x006633E8
   ControlSubTask__18CTaskComplexOnFireFP4CPed+0xac: 0x00663764
+  ControlSubTask__26CTaskComplexUseMobilePhoneFP4CPed+0x7c: 0x00663574
   CreateNextSubTask__29CTaskComplexWaitForDryWeatherFP4CPed+0xc: 0x00663798
   ShouldLoadSunbatheAnims__20CTaskComplexSunbatheFv+0x5c: 0x00663854
   StartAnim__18CTaskSimpleSitIdleFP4CPed+0x98: 0x00663360

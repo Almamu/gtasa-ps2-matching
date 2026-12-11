@@ -49,7 +49,7 @@ glabel func_0021C780
   .L0021C808:
     /* 11C988 0021C808 2D202002 */  daddu      $a0, $s1, $zero
   .L0021C80C:
-    /* 11C98C 0021C80C 4C87080C */  jal        func_00221D30
+    /* 11C98C 0021C80C 4C87080C */  jal        UpdateTargetEntity__7CCameraFv
     /* 11C990 0021C810 00000000 */   nop
   .L0021C814:
     /* 11C994 0021C814 5809228E */  lw         $v0, 0x958($s1)

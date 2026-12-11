@@ -12,6 +12,7 @@ matched:
 - CamControl__7CCameraFv
 - CamShakeNoPos__FP7CCameraf
 - CamShake__7CCameraFffff
+- CameraColDetAndReact__7CCameraFP7CVectorP7CVector
 - CameraGenericModeSpecialCases__7CCameraFP4CPed
 - CameraObscuredByWaterLevel__Fv
 - CameraPedAimModeSpecialCases__7CCameraFP4CPed
@@ -21,8 +22,10 @@ matched:
 - ConeCastCollisionResolve__7CCameraFP7CVectorP7CVectorP7CVectorffPf
 - ConsiderPedAsDucking__7CCameraFP4CPed
 - CopyCameraMatrixToRWCam__7CCameraFb
+- DealWithMirrorBeforeConstructRenderList__7CCameraFb7CVectorfP7CMatrix
 - DoCamBump__4CCamFff
 - DontProcessObbeCinemaCamera__7CCameraFv
+- DrawBordersForWideScreen__7CCameraFv
 - FTrunc__Ffi
 - Fade__7CCameraFfs
 - FinaliseIdleCamera__8CIdleCamFfff
@@ -32,6 +35,7 @@ matched:
 - FindCamFOV__7CCameraFv
 - FinishCutscene__7CCameraFv
 - GetArrPosForVehicleType__7CCameraFiRi
+- GetBoatLook_L_R_HeightOffset__4CCamFRf
 - GetCoreDataForDWCineyCamMode__4CCamFPP7CEntityPP8CVehicleP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorPfP7CVectorPfP10CColSphere
 - GetCutSceneFinishTime__7CCameraFv
 - GetFading__7CCameraFv
@@ -51,6 +55,7 @@ matched:
 - GetVectorsReadyForRW__4CCamFv
 - GetWeaponFirstPersonOn__4CCamFv
 - Get_Just_Switched_Status__7CCameraFv
+- Get_TwoPlayer_AimVector__4CCamFR7CVector
 - HandleCameraMotionForDuckingDuringAim__7CCameraFP4CPedP7CVectorP7CVectorb
 - HandleCameraMotionForDucking__7CCameraFP4CPedP7CVectorP7CVectorb
 - IdleCamGeneralProcess__8CIdleCamFv
@@ -68,7 +73,10 @@ matched:
 - IsTimeToExitThisDWCineyCamMode__4CCamFiP7CVectorP7CVectorfb
 - KeepTrackOfTheSpeed__4CCamFRC7CVectorRC7CVectorRC7CVectorRCfRCfRCf
 - LerpFOV__7CCameraFfffb
+- LookBehind__4CCamFv
 - MakeAngleLessThan180__FRf
+- ProcessArrestCamOne__4CCamFv
+- ProcessDWBustedCam1__4CCamFP4CPedb
 - ProcessFOVLerp__7CCameraFf
 - ProcessFOVLerp__7CCameraFv
 - ProcessFOVZoom__8CIdleCamFf
@@ -92,9 +100,13 @@ matched:
 - ProcessVectorTrackLinear__7CCameraFv
 - ProcessWideScreenOn__7CCameraFv
 - Process_1stPerson__4CCamFRC7CVectorfff
+- Process_AttachedCam__4CCamFv
 - Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector
+- Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv
 - Process_Cam_TwoPlayer_Separate_Cars_TopDown__4CCamFv
+- Process_Cam_TwoPlayer_Separate_Cars__4CCamFv
 - Process_Cam_TwoPlayer_TestLOSs__4CCamF7CVector
+- Process_Cam_TwoPlayer__4CCamFv
 - Process_DW_BirdyCam__4CCamFb
 - Process_DW_CamManCam__4CCamFb
 - Process_DW_DogFightCam__4CCamFb
@@ -107,6 +119,7 @@ matched:
 - Process_Fixed__4CCamFRC7CVectorfff
 - Process_SpecialFixedForSyphon__4CCamFRC7CVectorfff
 - Process_WheelCam__4CCamFRC7CVectorfff
+- Process__11CHandShakerFf
 - Process__8CIdleCamFv
 - RandomiseABit__16CHeliCamSettingsFv
 - RenderMotionBlur__7CCameraFv
@@ -118,6 +131,7 @@ matched:
 - RestoreCameraAfterMirror__7CCameraFv
 - RestoreWithJumpCut__7CCameraFv
 - Restore__7CCameraFv
+- RotCamIfInFrontCar__4CCamFRC7CVectorf
 - Run__8CIdleCamFv
 - SetCamCollisionVarDataSet__7CCameraFi
 - SetCamCutSceneOffSet__7CCameraFRC7CVector
@@ -155,6 +169,7 @@ matched:
 - TakeControl__7CCameraFP7CEntityssi
 - UpdateAimingCoors__7CCameraFRC7CVector
 - UpdateSoundDistances__7CCameraFv
+- UpdateTargetEntity__7CCameraFv
 - Using1stPersonWeaponMode__7CCameraFv
 - Using3rdPersonMouseCam__4CCamFv
 - VecTrunc__FP7CVectori
@@ -213,8 +228,20 @@ constants:
   CamControl__7CCameraFv+0x3234: 0x0066B7D8
   CamControl__7CCameraFv+0x3d88: 0x00663AEC
   CamControl__7CCameraFv+0x463c: 0x00663420
-  CamShake__7CCameraFffff+0xdc: 0x006634A0
+  CamShake__7CCameraFffff+0xdc: 0x00663BF0
   CamShake__7CCameraFffff+0x174: 0x006634A4
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0xcc: 0x0066B82C
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0xec: 0x0066B830
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x36c: 0x00665570
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x3a4: 0x00665574
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x3a8: 0x00665578
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x440: 0x0066557C
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x4b4: 0x0066B834
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x4c0: 0x006FF5B0
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x538: 0x00665580
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x560: 0x00665584
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x64c: 0x00665588
+  CameraColDetAndReact__7CCameraFP7CVectorP7CVector+0x65c: 0x0066558C
   CameraVehicleModeSpecialCases__7CCameraFP8CVehicle+0x20: 0x00665590
   CameraVehicleModeSpecialCases__7CCameraFP8CVehicle+0x54: 0x00663A14
   CopyCameraMatrixToRWCam__7CCameraFb+0x9c: 0x0066B7FC
@@ -232,6 +259,7 @@ constants:
   GetLookAtPositionOnTarget__8CIdleCamFP7CEntityP7CVector+0x64: 0x00665354
   GetLookOverShoulderPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector+0x114: 0x00663C40
   GetLookOverShoulderPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector+0x13c: 0x00663C44
+  Get_TwoPlayer_AimVector__4CCamFR7CVector+0x118: 0x00663C28
   HandleCameraMotionForDuckingDuringAim__7CCameraFP4CPedP7CVectorP7CVectorb+0x70: 0x00663330
   HandleCameraMotionForDuckingDuringAim__7CCameraFP4CPedP7CVectorP7CVectorb+0x94: 0x00663334
   HandleCameraMotionForDuckingDuringAim__7CCameraFP4CPedP7CVectorP7CVectorb+0xa0: 0x00663BC8
@@ -273,7 +301,23 @@ constants:
   KeepTrackOfTheSpeed__4CCamFRC7CVectorRC7CVectorRC7CVectorRCfRCfRCf+0x108: 0x0066B744
   KeepTrackOfTheSpeed__4CCamFRC7CVectorRC7CVectorRC7CVectorRCfRCfRCf+0x110: 0x0066B750
   KeepTrackOfTheSpeed__4CCamFRC7CVectorRC7CVectorRC7CVectorRCfRCfRCf+0x124: 0x0066B74C
+  LookBehind__4CCamFv+0x3a0: 0x006652EC
+  LookBehind__4CCamFv+0x750: 0x006652F0
+  LookBehind__4CCamFv+0x780: 0x005F9528
+  LookBehind__4CCamFv+0x784: 0x005F9538
+  LookBehind__4CCamFv+0x7f8: 0x005F9548
+  LookBehind__4CCamFv+0x810: 0x005F9558
   MakeAngleLessThan180__FRf+0x48: 0x00663B0C
+  ProcessArrestCamOne__4CCamFv+0x2cc: 0x00665468
+  ProcessDWBustedCam1__4CCamFP4CPedb+0xe0: 0x0066B7B4
+  ProcessDWBustedCam1__4CCamFP4CPedb+0xe4: 0x00665458
+  ProcessDWBustedCam1__4CCamFP4CPedb+0x144: 0x0066B7B8
+  ProcessDWBustedCam1__4CCamFP4CPedb+0x160: 0x0066B7BC
+  ProcessDWBustedCam1__4CCamFP4CPedb+0x168: 0x006FF500
+  ProcessDWBustedCam1__4CCamFP4CPedb+0x188: 0x0066B7C0
+  ProcessDWBustedCam1__4CCamFP4CPedb+0x190: 0x006FF510
+  ProcessDWBustedCam1__4CCamFP4CPedb+0x264: 0x0066545C
+  ProcessDWBustedCam1__4CCamFP4CPedb+0x270: 0x00665460
   ProcessObbeCinemaCameraBoat__7CCameraFv+0x2c: 0x00665520
   ProcessObbeCinemaCameraBoat__7CCameraFv+0x50: 0x00665528
   ProcessObbeCinemaCameraBoat__7CCameraFv+0x88: 0x0066B81C
@@ -299,8 +343,8 @@ constants:
   ProcessShake__7CCameraFf+0xcc: 0x00663C6C
   ProcessShake__7CCameraFf+0x25c: 0x00663B54
   ProcessShake__7CCameraFf+0x260: 0x00663C70
-  ProcessShake__7CCameraFf+0x264: 0x00663C74
-  ProcessShake__7CCameraFf+0x268: 0x00663C78
+  ProcessShake__7CCameraFf+0x264: 0x00663A8C
+  ProcessShake__7CCameraFf+0x268: 0x00663C0C
   Process_1stPerson__4CCamFRC7CVectorfff+0xc4: 0x0066B788
   Process_1stPerson__4CCamFRC7CVectorfff+0x114: 0x006653FC
   Process_1stPerson__4CCamFRC7CVectorfff+0x12c: 0x00665400
@@ -309,9 +353,28 @@ constants:
   Process_1stPerson__4CCamFRC7CVectorfff+0x478: 0x00665404
   Process_1stPerson__4CCamFRC7CVectorfff+0x598: 0x00663504
   Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector+0x158: 0x00663BD8
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x228: 0x00663BEC
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x234: 0x00663A90
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x26c: 0x00663A94
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x34c: 0x00663574
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x43c: 0x00663BF4
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x514: 0x00663BF8
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x598: 0x00663A78
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x688: 0x00665490
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x8cc: 0x00663B90
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x8fc: 0x006636AC
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x908: 0x00663C00
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x90c: 0x00663C04
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0xdc4: 0x00663C34
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0xe64: 0x00665494
   Process_Cam_TwoPlayer_Separate_Cars_TopDown__4CCamFv+0x1b4: 0x00663298
   Process_Cam_TwoPlayer_Separate_Cars_TopDown__4CCamFv+0x1c8: 0x00663C3C
   Process_Cam_TwoPlayer_Separate_Cars_TopDown__4CCamFv+0x260: 0x0066549C
+  Process_Cam_TwoPlayer_Separate_Cars__4CCamFv+0x324: 0x00663BDC
+  Process_Cam_TwoPlayer_Separate_Cars__4CCamFv+0x7b8: 0x00663C38
+  Process_Cam_TwoPlayer_Separate_Cars__4CCamFv+0x888: 0x00665498
+  Process_Cam_TwoPlayer__4CCamFv+0xbc: 0x00663BD4
+  Process_Cam_TwoPlayer__4CCamFv+0x94c: 0x00665488
   Process_DW_BirdyCam__4CCamFb+0xb0: 0x0066B854
   Process_DW_BirdyCam__4CCamFb+0xc0: 0x006FF6D0
   Process_DW_BirdyCam__4CCamFb+0xf4: 0x0066B85C
@@ -397,6 +460,8 @@ constants:
   Process_WheelCam__4CCamFRC7CVectorfff+0x594: 0x00665430
   Process_WheelCam__4CCamFRC7CVectorfff+0x5b8: 0x00665434
   Process_WheelCam__4CCamFRC7CVectorfff+0xbac: 0x00663AFC
+  RotCamIfInFrontCar__4CCamFRC7CVectorf+0xbc: 0x00663C08
+  RotCamIfInFrontCar__4CCamFRC7CVectorf+0x100: 0x00663C10
   SetColVarsVehicle__7CCameraFii+0x14: 0x0064CCB0
   SetZoomValueFollowPedScript__7CCameraFs+0x3c: 0x00663A40
   StartTransition__7CCameraFs+0x42c: 0x00663B38
@@ -409,6 +474,7 @@ constants:
   StartTransition__7CCameraFs+0xa08: 0x0066B820
   StartTransition__7CCameraFs+0xa14: 0x0066553C
   StartTransition__7CCameraFs+0xa1c: 0x00665540
+  UpdateTargetEntity__7CCameraFv+0x5c: 0x00665544
   bDidWeProcessAnyCinemaCam: 0x0066B704
   gDuckBugFixLo: 0x00665594
   gDuckBugFixMed: 0x00665598
@@ -422,6 +488,7 @@ constants:
   gPS2CamLimit2: 0x006653DC
   gPS2CamLimit3: 0x006653E0
   gPS2CamRaise: 0x006653E4
+  gTimeDWBustedCamStarted: 0x0066B7B0
   nCarCamStartMode: 0x006654A8
 shared:
   CamControl__7CCameraFv+0x3d18: 0x006637E0
@@ -435,12 +502,19 @@ copies:
     CalculateFrustumPlanes__7CCameraFb+0xd8: 0x00663758
     CamControl__7CCameraFv+0x3d88: 0x00663B10
     CamControl__7CCameraFv+0x463c: 0x006639F4
+  CamShake__7CCameraFffff:
+    CamShake__7CCameraFffff+0xdc: 0x006634A0
   Fade__7CCameraFfs:
     CamControl__7CCameraFv+0x15bc: 0x00663988
   Find3rdPersonQuickAimPitch__7CCameraFv:
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
+  Get_TwoPlayer_AimVector__4CCamFR7CVector:
+    Get_TwoPlayer_AimVector__4CCamFR7CVector+0x118: 0x0066342C
   HandleCameraMotionForDuckingDuringAim__7CCameraFP4CPedP7CVectorP7CVectorb:
     HandleCameraMotionForDuckingDuringAim__7CCameraFP4CPedP7CVectorP7CVectorb+0x94: 0x00663BC4
+  LookBehind__4CCamFv:
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f4: 0x00663C4C
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f8: 0x00663C50
   MakeAngleLessThan180__FRf:
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
     CamControl__7CCameraFv+0x3d88: 0x00663C30
@@ -449,6 +523,8 @@ copies:
     CalculateDerivedValues__7CCameraFbb+0x78: 0x00663BFC
     CamControl__7CCameraFv+0x463c: 0x006639F4
     ProcessShake__7CCameraFf+0x68: 0x00663C64
+    ProcessShake__7CCameraFf+0x264: 0x00663C74
+    ProcessShake__7CCameraFf+0x268: 0x00663C78
   ProcessSlerp__8CIdleCamFPfPf:
     CamControl__7CCameraFv+0x3d88: 0x00663AC0
     MakeAngleLessThan180__FRf+0x48: 0x00663AC8
@@ -456,12 +532,41 @@ copies:
     ProcessSlerp__8CIdleCamFPfPf:0x188: 0x00663ACC
     ProcessSlerp__8CIdleCamFPfPf:0x198: 0x00663AD0
     ProcessSlerp__8CIdleCamFPfPf:0x1a8: 0x00663AD4
+  Process_AttachedCam__4CCamFv:
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
   Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector:
     CamControl__7CCameraFv+0x15bc: 0x00663BD0
+  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv:
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
+    CalculateDerivedValues__7CCameraFbb+0x78: 0x00663BFC
+    CamControl__7CCameraFv+0x3d88: 0x00663C20
+    MakeAngleLessThan180__FRf+0x48: 0x00663C2C
+    Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv:0xdbc: 0x00663C30
+    Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv:0xde0: 0x00663C30
+  Process_Cam_TwoPlayer_Separate_Cars__4CCamFv:
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
+  Process_Cam_TwoPlayer__4CCamFv:
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
+    CamControl__7CCameraFv+0x15bc: 0x00663BD0
+    CamControl__7CCameraFv+0x3d88: 0x00663BC0
+    MakeAngleLessThan180__FRf+0x48: 0x00663BE4
+    Process_Cam_TwoPlayer__4CCamFv:0x480: 0x00663BE8
+    Process_Cam_TwoPlayer__4CCamFv:0x600: 0x00663BE8
+    Process_Cam_TwoPlayer__4CCamFv:0x618: 0x00663BE8
   Process_Fixed__4CCamFRC7CVectorfff:
     CamControl__7CCameraFv+0x15bc: 0x00663BD0
   RandomiseABit__16CHeliCamSettingsFv:
     ProcessShake__7CCameraFf+0xcc: 0x00663B1C
+  RotCamIfInFrontCar__4CCamFRC7CVectorf:
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
+    CamControl__7CCameraFv+0x15bc: 0x00663BD0
+    CamControl__7CCameraFv+0x3d88: 0x00663BE8
+    Init__4CCamFv+0x98: 0x00663C24
+    MakeAngleLessThan180__FRf+0x48: 0x00663C14
+    RotCamIfInFrontCar__4CCamFRC7CVectorf:0x1c8: 0x00663C18
+    RotCamIfInFrontCar__4CCamFRC7CVectorf:0x4a4: 0x00663C18
+    RotCamIfInFrontCar__4CCamFRC7CVectorf:0x4d0: 0x00663C1C
+    RotCamIfInFrontCar__4CCamFRC7CVectorf:0x4d8: 0x00663C20
   SetDefault__16CHeliCamSettingsFv:
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f8: 0x00663228
   SetDefaults__11CHandShakerFv:

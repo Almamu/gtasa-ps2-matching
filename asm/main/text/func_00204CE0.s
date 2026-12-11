@@ -1110,14 +1110,14 @@ glabel func_00204CE0
     /* 105E54 00205CD4 00408444 */  mtc1       $a0, $f8
     /* 105E58 00205CD8 B40083C6 */  lwc1       $f3, 0xB4($s4)
     /* 105E5C 00205CDC 00208344 */  mtc1       $v1, $f4
-    /* 105E60 00205CE0 14A186C7 */  lwc1       $f6, %gp_rel(D_00665304)($gp)
-    /* 105E64 00205CE4 14A185C7 */  lwc1       $f5, %gp_rel(D_00665304)($gp)
+    /* 105E60 00205CE0 14A186C7 */  lwc1       $f6, %gp_rel(AIMWEAPON_STICK_SENS)($gp)
+    /* 105E64 00205CE4 14A185C7 */  lwc1       $f5, %gp_rel(AIMWEAPON_STICK_SENS)($gp)
     /* 105E68 00205CE8 03020846 */  div.s      $f8, $f0, $f8
     /* 105E6C 00205CEC C3180446 */  div.s      $f3, $f3, $f4
     /* 105E70 00205CF0 A48882C7 */  lwc1       $f2, %gp_rel(D_00663A94)($gp)
     /* 105E74 00205CF4 A08887C7 */  lwc1       $f7, %gp_rel(D_00663A90)($gp)
-    /* 105E78 00205CF8 14A181C7 */  lwc1       $f1, %gp_rel(D_00665304)($gp)
-    /* 105E7C 00205CFC 14A180C7 */  lwc1       $f0, %gp_rel(D_00665304)($gp)
+    /* 105E78 00205CF8 14A181C7 */  lwc1       $f1, %gp_rel(AIMWEAPON_STICK_SENS)($gp)
+    /* 105E7C 00205CFC 14A180C7 */  lwc1       $f0, %gp_rel(AIMWEAPON_STICK_SENS)($gp)
     /* 105E80 00205D00 42310546 */  mul.s      $f5, $f6, $f5
     /* 105E84 00205D04 82100346 */  mul.s      $f2, $f2, $f3
     /* 105E88 00205D08 85B20046 */  abs.s      $f10, $f22
@@ -1767,7 +1767,7 @@ glabel func_00204CE0
     /* 1067B8 00206638 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1067BC 0020663C 9C018526 */  addiu      $a1, $s4, 0x19C
     /* 1067C0 00206640 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 1067C4 00206644 B496080C */  jal        func_00225AD0
+    /* 1067C4 00206644 B496080C */  jal        CameraColDetAndReact__7CCameraFP7CVectorP7CVector
     /* 1067C8 00206648 4002A627 */   addiu     $a2, $sp, 0x240
     /* 1067CC 0020664C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1067D0 00206650 2D280000 */  daddu      $a1, $zero, $zero

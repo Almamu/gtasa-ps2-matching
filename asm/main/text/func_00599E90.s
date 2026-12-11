@@ -2157,7 +2157,7 @@ glabel func_00599E90
     /* 49BEF4 0059BD74 23186400 */  subu       $v1, $v1, $a0
     /* 49BEF8 0059BD78 C0180300 */  sll        $v1, $v1, 3
     /* 49BEFC 0059BD7C 21104300 */  addu       $v0, $v0, $v1
-    /* 49BF00 0059BD80 B41F080C */  jal        func_00207ED0
+    /* 49BF00 0059BD80 B41F080C */  jal        Process_FollowPed_SA__4CCamFRC7CVectorfffb
     /* 49BF04 0059BD84 74014424 */   addiu     $a0, $v0, 0x174
     /* 49BF08 0059BD88 33000010 */  b          .L0059BE58
     /* 49BF0C 0059BD8C 00000000 */   nop
@@ -2213,7 +2213,7 @@ glabel func_00599E90
     /* 49BFC4 0059BE44 23186400 */  subu       $v1, $v1, $a0
     /* 49BFC8 0059BE48 C0180300 */  sll        $v1, $v1, 3
     /* 49BFCC 0059BE4C 21104300 */  addu       $v0, $v0, $v1
-    /* 49BFD0 0059BE50 2427080C */  jal        func_00209C90
+    /* 49BFD0 0059BE50 2427080C */  jal        Process_FollowCar_SA__4CCamFRC7CVectorfffb
     /* 49BFD4 0059BE54 74014424 */   addiu     $a0, $v0, 0x174
   .L0059BE58:
     /* 49BFD8 0059BE58 1F000010 */  b          .L0059BED8

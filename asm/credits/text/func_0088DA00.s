@@ -7011,7 +7011,7 @@ glabel func_0088DA00
     /* 6DD0 00894750 6DE62390 */  lbu        $v1, -0x1993($at)
     /* 6DD4 00894754 03006010 */  beqz       $v1, .L00894764
     /* 6DD8 00894758 7000043C */   lui       $a0, %hi(TheCamera)
-    /* 6DDC 0089475C 006A080C */  jal        func_0021A800
+    /* 6DDC 0089475C 006A080C */  jal        DrawBordersForWideScreen__7CCameraFv
     /* 6DE0 00894760 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L00894764:
     /* 6DE4 00894764 2C00A38F */  lw         $v1, 0x2C($sp)

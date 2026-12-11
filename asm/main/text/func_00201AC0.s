@@ -1047,7 +1047,7 @@ glabel func_00201AC0
     /* 102B60 002029E0 06A30046 */  mov.s      $f12, $f20
     /* 102B64 002029E4 E001A527 */  addiu      $a1, $sp, 0x1E0
     /* 102B68 002029E8 86AB0046 */  mov.s      $f14, $f21
-    /* 102B6C 002029EC 2427080C */  jal        func_00209C90
+    /* 102B6C 002029EC 2427080C */  jal        Process_FollowCar_SA__4CCamFRC7CVectorfffb
     /* 102B70 002029F0 2D300000 */   daddu     $a2, $zero, $zero
     /* 102B74 002029F4 BB000010 */  b          .L00202CE4
     /* 102B78 002029F8 0C002386 */   lh        $v1, 0xC($s1)
@@ -1057,7 +1057,7 @@ glabel func_00201AC0
     /* 102B84 00202A04 06A30046 */  mov.s      $f12, $f20
     /* 102B88 00202A08 E001A527 */  addiu      $a1, $sp, 0x1E0
     /* 102B8C 00202A0C 86AB0046 */  mov.s      $f14, $f21
-    /* 102B90 00202A10 B41F080C */  jal        func_00207ED0
+    /* 102B90 00202A10 B41F080C */  jal        Process_FollowPed_SA__4CCamFRC7CVectorfffb
     /* 102B94 00202A14 2D300000 */   daddu     $a2, $zero, $zero
     /* 102B98 00202A18 B1000010 */  b          .L00202CE0
     /* 102B9C 00202A1C 00000000 */   nop
@@ -1162,17 +1162,17 @@ glabel func_00201AC0
     /* 102CFC 00202B7C 58000010 */  b          .L00202CE0
     /* 102D00 00202B80 58E620A0 */   sb        $zero, %lo(D_006FE658)($at)
   .L00202B84:
-    /* 102D04 00202B84 B843080C */  jal        func_00210EE0
+    /* 102D04 00202B84 B843080C */  jal        Process_Cam_TwoPlayer__4CCamFv
     /* 102D08 00202B88 00000000 */   nop
     /* 102D0C 00202B8C 54000010 */  b          .L00202CE0
     /* 102D10 00202B90 00000000 */   nop
   .L00202B94:
-    /* 102D14 00202B94 6847080C */  jal        func_00211DA0
+    /* 102D14 00202B94 6847080C */  jal        Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv
     /* 102D18 00202B98 00000000 */   nop
     /* 102D1C 00202B9C 50000010 */  b          .L00202CE0
     /* 102D20 00202BA0 00000000 */   nop
   .L00202BA4:
-    /* 102D24 00202BA4 184B080C */  jal        func_00212C60
+    /* 102D24 00202BA4 184B080C */  jal        Process_Cam_TwoPlayer_Separate_Cars__4CCamFv
     /* 102D28 00202BA8 00000000 */   nop
     /* 102D2C 00202BAC 4C000010 */  b          .L00202CE0
     /* 102D30 00202BB0 00000000 */   nop
@@ -1182,12 +1182,12 @@ glabel func_00201AC0
     /* 102D3C 00202BBC 48000010 */  b          .L00202CE0
     /* 102D40 00202BC0 00000000 */   nop
   .L00202BC4:
-    /* 102D44 00202BC4 A43E080C */  jal        func_0020FA90
+    /* 102D44 00202BC4 A43E080C */  jal        ProcessArrestCamOne__4CCamFv
     /* 102D48 00202BC8 00000000 */   nop
     /* 102D4C 00202BCC 44000010 */  b          .L00202CE0
     /* 102D50 00202BD0 00000000 */   nop
   .L00202BD4:
-    /* 102D54 00202BD4 543C080C */  jal        func_0020F150
+    /* 102D54 00202BD4 543C080C */  jal        Process_AttachedCam__4CCamFv
     /* 102D58 00202BD8 00000000 */   nop
     /* 102D5C 00202BDC 40000010 */  b          .L00202CE0
     /* 102D60 00202BE0 00000000 */   nop
@@ -1353,7 +1353,7 @@ glabel func_00201AC0
     /* 102FA4 00202E24 0E000010 */  b          .L00202E60
     /* 102FA8 00202E28 C4A0838F */   lw        $v1, %gp_rel(D_006652B4)($gp)
   .L00202E2C:
-    /* 102FAC 00202E2C 680D080C */  jal        func_002035A0
+    /* 102FAC 00202E2C 680D080C */  jal        LookBehind__4CCamFv
     /* 102FB0 00202E30 2D202002 */   daddu     $a0, $s1, $zero
     /* 102FB4 00202E34 09000010 */  b          .L00202E5C
     /* 102FB8 00202E38 00000000 */   nop

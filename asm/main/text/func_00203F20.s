@@ -115,7 +115,7 @@ glabel func_00203F20
     /* 104210 00204090 2D204002 */  daddu      $a0, $s2, $zero
     /* 104214 00204094 00A88244 */  mtc1       $v0, $f21
     /* 104218 00204098 DC00A527 */  addiu      $a1, $sp, 0xDC
-    /* 10421C 0020409C 900C080C */  jal        func_00203240
+    /* 10421C 0020409C 900C080C */  jal        GetBoatLook_L_R_HeightOffset__4CCamFRf
     /* 104220 002040A0 DC00A0AF */   sw        $zero, 0xDC($sp)
     /* 104224 002040A4 0C004010 */  beqz       $v0, .L002040D8
     /* 104228 002040A8 00000000 */   nop
@@ -191,7 +191,7 @@ glabel func_00203F20
     /* 104334 002041B4 7000043C */  lui        $a0, %hi(TheCamera)
     /* 104338 002041B8 9C014526 */  addiu      $a1, $s2, 0x19C
     /* 10433C 002041BC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 104340 002041C0 B496080C */  jal        func_00225AD0
+    /* 104340 002041C0 B496080C */  jal        CameraColDetAndReact__7CCameraFP7CVectorP7CVector
     /* 104344 002041C4 B000A627 */   addiu     $a2, $sp, 0xB0
     /* 104348 002041C8 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 10434C 002041CC 1C02538E */  lw         $s3, 0x21C($s2)

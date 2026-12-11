@@ -429,7 +429,6 @@ constants:
   SwapTexturesRound__12CMenuManagerFUc+0x18c: 0x005F9FE8
   SwapTexturesRound__12CMenuManagerFUc+0x1a8: 0x005F9FF8
   SwapTexturesRound__12CMenuManagerFUc+0x1b8: 0x005FA010
-  SwitchMenuOnAndOff__12CMenuManagerFv+0x33c: 0x00663C4C
   SwitchMenuOnAndOff__12CMenuManagerFv+0x3bc: 0x00665A18
   SwitchMenuOnAndOff__12CMenuManagerFv+0x474: 0x00665A20
   UnloadTextures__12CMenuManagerFv+0x28: 0x005F9F68
@@ -453,3 +452,4 @@ shared:
   PrintController__12CMenuManagerFv+0x8c: 0x00663A70
   PrintGallery__12CMenuManagerFv+0x3fc: 0x00663580
   PrintMap__12CMenuManagerFv+0xe38: 0x00663848
+  SwitchMenuOnAndOff__12CMenuManagerFv+0x33c: 0x00663C4C

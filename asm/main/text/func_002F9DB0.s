@@ -439,7 +439,7 @@ glabel func_002F9DB0
     /* 1FA554 002FA3D4 2D282002 */  daddu      $a1, $s1, $zero
     /* 1FA558 002FA3D8 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1FA55C 002FA3DC 70B0C624 */  addiu      $a2, $a2, %lo(D_0081B070)
-    /* 1FA560 002FA3E0 447B080C */  jal        func_0021ED10
+    /* 1FA560 002FA3E0 447B080C */  jal        DealWithMirrorBeforeConstructRenderList__7CCameraFb7CVectorfP7CMatrix
     /* 1FA564 002FA3E4 B000A727 */   addiu     $a3, $sp, 0xB0
     /* 1FA568 002FA3E8 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 1FA56C 002FA3EC E83A040C */  jal        __dt__7CMatrixFv
@@ -454,7 +454,7 @@ glabel func_002F9DB0
     /* 1FA58C 002FA40C 2D282002 */  daddu      $a1, $s1, $zero
     /* 1FA590 002FA410 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1FA594 002FA414 70B0C624 */  addiu      $a2, $a2, %lo(D_0081B070)
-    /* 1FA598 002FA418 447B080C */  jal        func_0021ED10
+    /* 1FA598 002FA418 447B080C */  jal        DealWithMirrorBeforeConstructRenderList__7CCameraFb7CVectorfP7CMatrix
     /* 1FA59C 002FA41C 2D380000 */   daddu     $a3, $zero, $zero
   .L002FA420:
     /* 1FA5A0 002FA420 8000BFDF */  ld         $ra, 0x80($sp)
