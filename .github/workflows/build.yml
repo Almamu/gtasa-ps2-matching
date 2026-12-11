@@ -16,6 +16,9 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write  # the work-item sync step at the end
     steps:
       - uses: actions/checkout@v4
 
@@ -66,3 +69,11 @@ jobs:
 
       - name: matching build
         run: devenv shell -- python tools/build.py
+
+      # one issue per piece of work (tools/sync-issues.py): only on main, only once the maintainers set the repository
+      # variable SYNC_ISSUES to true (it creates and closes issues)
+      - name: sync the work-item issues
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SYNC_ISSUES == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: devenv shell -- python tools/sync-issues.py --apply

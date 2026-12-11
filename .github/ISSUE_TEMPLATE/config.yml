@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Work to claim
+    url: https://github.com/Almamu/gtasa-ps2-matching/issues?q=is%3Aissue+is%3Aopen+label%3Awork-item+no%3Aassignee
+    about: Work items (one per source file or code cluster) are created by tools/sync-issues.py; assign yourself to one instead of opening a new issue.

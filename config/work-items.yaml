@@ -1,0 +1,41 @@
+# PS2-only code with no source file yet, for tools/sync-issues.py: one GitHub issue each. Code that belongs to an
+# existing source file gets its issue from that file's unit; list here what has no unit to belong to.
+#
+#   key:    stable id (never change it: the issue is found by it)
+#   title:  the issue's title
+#   target: main (default) or an overlay
+#   start, end: the address range (end exclusive)
+#   labels: the issue's labels (default: ps2-only)
+#   notes:  what's known so far
+- key: pipeline-52ac90
+  title: "PS2 pipeline cluster 0x52AC90–0x52BFE0"
+  start: 0x52AC90
+  end: 0x52BFE0
+  notes: >
+    Two units: render, material and environment-map functions of a PS2 pipeline whose class isn't identified yet.
+    CustomBuildingMaterialSetupCB (0x4BFDB0) calls into it.
+- key: pipeline-58aa30
+  title: "PS2 pipeline cluster 0x58AA30–0x58BC80"
+  start: 0x58AA30
+  end: 0x58BC80
+  notes: >
+    Two units: render, material and environment-map functions of a PS2 pipeline whose class isn't identified yet.
+- key: renderware
+  title: "RenderWare 3.6 engine (gcc-built) 0x332A80–0x39B2F8"
+  start: 0x332A80
+  end: 0x39B2F8
+  labels: [renderware, toolchain]
+  notes: >
+    Criterion's RenderWare, linked into the game as built with gcc (functions 8-aligned, branch targets padded with
+    nops): Metrowerks can't produce it. Matching it needs a gcc toolchain in the build (the EE gcc RenderWare 3.6
+    shipped with) and its own source tree; until then it stays asm. Naming its functions (RenderWare's public API) is
+    still useful.
+- key: static-initialisers
+  title: "Static initialisers (sinit) 0x657F00–0x65B500"
+  start: 0x657F00
+  end: 0x65B500
+  labels: [sinit]
+  notes: >
+    One compiler-generated static initialiser per source file (its global objects' constructors and the destructor
+    registrations). Each matches with its file once that file's static objects and their constructors match: work on
+    them in the file's own issue; this one tracks what's left.

@@ -30,7 +30,7 @@ A fresh clone needs `--split` once. `build/` holds everything built and is never
 
 ## The day-to-day loop
 
-1. **Pick a source file** (`src/Game/...`): `python tools/near-misses.py` lists functions whose address is known but
+1. **Pick a source file** (`src/Game/...`) from an issue you've claimed (see *Claiming work*): `python tools/near-misses.py` lists functions whose address is known but
    whose code doesn't match yet, closest first; `python tools/auto-match.py -v <file>` says why each of a file's
    functions isn't matched.
 2. **Edit the source** for the PS2 (see the conventions below).
@@ -45,6 +45,32 @@ A fresh clone needs `--split` once. `build/` holds everything built and is never
 A header edit is fine: the unit configs name Metrowerks' numbered constants (`@1234`, `speed$22320`) by a relocation
 that refers to them (`Update__6CClockFv+0x34`), not by their number, so other units keep building. Units whose
 functions' code a header edit really changes need `tools/auto-match.py` again (the build says which).
+
+## Claiming work
+
+Work is tracked as GitHub issues labelled `work-item`, one per piece of work, kept up to date by
+`tools/sync-issues.py` (CI runs it on every push to main once the maintainers turn it on):
+
+- **one per source file** with functions left to match (`area:<directory>` labels, `target:<overlay>` for overlay
+  code): the functions it defines that aren't matched yet, largest first;
+- **one per PS2-only cluster** listed in `config/work-items.yaml` (code with no source file yet), and one each for
+  RenderWare (gcc-built, waiting on a toolchain) and the static initialisers;
+- **"Unassigned code"** windows: functions no source file defines yet. Working out which file one belongs to (its
+  name, its callers, the files around it) is useful work too.
+
+To take one:
+
+1. **Assign yourself** to the issue before you start, and check nobody else is. Don't take more than you'll work on
+   in the next couple of weeks.
+2. **Open a draft PR early** that says `Works on #<issue>`, so your branch is visible.
+3. **A claim lapses after 14 days without activity** (no commits pushed, no comment): anyone may then take it over,
+   after leaving a comment.
+4. The issue closes by itself once everything in it matches; numbers in it update on every push to main.
+
+**Headers are shared.** A change to a header others include goes in its own small PR (label it `header`), merged
+quickly, so other branches can take it early; `tools/resync.py` handles the rest after you merge main in.
+
+Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
 
 ## PS2 conventions
 
