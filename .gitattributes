@@ -1,0 +1,12 @@
+# Generated files (CONTRIBUTING.md). After a merge or rebase, `python tools/resync.py` regenerates them.
+
+# auto-match's name files: one `name = 0xADDR;` per line, sorted by address, so both sides' lines are kept on a merge
+# (tools/resync.py sorts them again and reports a name or address that ended up twice)
+config/symbol_addrs*.auto.txt merge=union
+config/symbol_aliases*.auto.txt merge=union
+config/symbol_addrs.overlay-refs.txt merge=union
+
+# splat's output and the linker scripts: collapsed in pull requests' diffs (`git diff` still shows them: the README
+# asks for a look at `git diff asm/` after a split)
+asm/** linguist-generated=true
+linker/** linguist-generated=true
