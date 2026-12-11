@@ -244,7 +244,7 @@ glabel CastShadowEntityXYZ__8CShadowsFP7CEntityP7CVectorffffsUcUcUcffPP10CPolyBu
     /* 1BA00 0011B880 1C00628E */  lw         $v0, 0x1C($s3)
     /* 1BA04 0011B884 1400658E */  lw         $a1, 0x14($s3)
     /* 1BA08 0011B888 21307200 */  addu       $a2, $v1, $s2
-    /* 1BA0C 0011B88C 249C040C */  jal        func_00127090
+    /* 1BA0C 0011B88C 249C040C */  jal        TestSphereTriangle__10CCollisionFRC10CColSpherePC16CompressedVectorRC12CColTriangleRC17CColTrianglePlane
     /* 1BA10 0011B890 21385200 */   addu      $a3, $v0, $s2
     /* 1BA14 0011B894 4A004010 */  beqz       $v0, .L0011B9C0
     /* 1BA18 0011B898 00000000 */   nop

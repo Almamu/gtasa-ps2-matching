@@ -183,7 +183,7 @@ glabel func_003220C0
     /* 2224BC 0032233C C000A427 */  addiu      $a0, $sp, 0xC0
     /* 2224C0 00322340 1400258E */  lw         $a1, 0x14($s1)
     /* 2224C4 00322344 21306700 */  addu       $a2, $v1, $a3
-    /* 2224C8 00322348 249C040C */  jal        func_00127090
+    /* 2224C8 00322348 249C040C */  jal        TestSphereTriangle__10CCollisionFRC10CColSpherePC16CompressedVectorRC12CColTriangleRC17CColTrianglePlane
     /* 2224CC 0032234C 21384700 */   addu      $a3, $v0, $a3
     /* 2224D0 00322350 02004010 */  beqz       $v0, .L0032235C
     /* 2224D4 00322354 00000000 */   nop

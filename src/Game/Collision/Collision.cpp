@@ -530,182 +530,6 @@ bool CCollision::PointInTriangle(const CVector &testPoint, const CVector *triPts
     return true;
 }
 
-// (wl12a, 2026-11-15) MATCHED (equivalent: the crack patched 4165b0-4165b6) with the two dead debug blocks below
-// (FAKEMATCH #2721): the gap was C2 numbering only, the split y/z members (solo60's note) and, in the last edge, the
-// fOnAxis/fToLineDist subtractions' late temporaries, which must rank above fDeltaA/fDeltaB (tv number mod 1024 > 117).
-// (wl11, 2026-11-15) Not #2579's rank rule: the first dot products' commute lines (fCoorVec2A/B) have no `[tvN+0]`
-// address temporary, only vec's $T31176 members (x $460, y $614, z $616) and the axes' split members, so no late-temp
-// shift reaches them; it stays the split members' numbering (solo60's note below).
-// (gz1, 2026-11-15) Z1's return forms (#2531) don't move it (30 masked): `return fFinalDistance < sphere.m_fRadius;`
-// 38, the test turned round 41, a bool result 43, an else on the last return 30, `default:` for case 0 150, the
-// plane test as two ifs 157.
-// (steam3, 2026-11-14) Steam's 414c50 is this function (`likely` pair: same calls and shape) and shows the code after
-// the switch's tests that no DWARF has: its three line-distance sums square fDistanceToPlane as a plain product
-// (`fmul st(0), st(0)`), not through CMaths::Sqr, which takes VC10 from 53 to 23 instructions off Steam with the same
-// instruction count (606); the term order doesn't matter to VC10. cl 13 is unchanged by it (30 masked, the split
-// members' numbers below). VC10's other 23 are x87 load orders in the axis dot products and edge tests.
-// (solo60, 2026-11-14) The first difference is the split members' numbers: the commute log has vec.y/z and
-// vecAxisA.y/z at $478/$608 and $474/$476 here, and $712/$714 and $704/$706 in ProcessSphereTriangle, whose same
-// text matches. Split members are numbered by the whole function (docs/decompiling.md#operand-order), so what moves
-// them is the code after the switch, and libGTASA's TestSphereTriangle is another algorithm, so no DWARF says what
-// that code was. ProcessSphereTriangle's own switch, vecFinalPoint and its copies included, in place of this one:
-// 796 bytes. Anything else would be a count chosen to fit.
-// (tri2, 2026-11-13) Triage, first difference by the stage that decides it: commute. first difference is the first dot
-// product's term order (`fld [esp+44h]; fmul st(1)` against `fld st(1); fmul [esp+40h]`): the commute lines of its sums
-// [46/782]
-// Android's TestSphereTriangle is another algorithm: this is ProcessSphereTriangle's (Android's), with no colpoint,
-// which is what the asm does (835 bytes differ). The original pushes CrossProduct's arguments before the square root
-// of the magnitude, and sums the dot products with the axes y, x, z; writing them that way got from 908 to 884 bytes
-// before DecompressTranslationVector's parentheses, and parentheses round any one assignment don't help now
-// (free3, 2026-11-13) Vector.h's bracket round operator/='s reciprocal was kept for this draft, but it is 782 bytes
-// either way now; it's gone, as ProcessSphereTriangle matches without it.
-bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVector *aVectors,
-                                    const CColTriangle &triangle, const CColTrianglePlane &plane)
-{
-    CVector normal;
-    plane.GetNormal(normal);
-
-    float fDistanceToPlane = DotProduct(sphere.m_vecCentre, normal) - plane.GetNormalOffset();
-
-    if (CMaths::Abs(fDistanceToPlane) > sphere.m_fRadius)
-        return false;
-
-    CVector vec1, vec2, vec3;
-    DecompressTranslationVector(vec1, aVectors[triangle.m_nIndex1]);
-    DecompressTranslationVector(vec2, aVectors[triangle.m_nIndex2]);
-    DecompressTranslationVector(vec3, aVectors[triangle.m_nIndex3]);
-
-    CVector vecAxisA = vec2 - vec1;
-    float fMagnitude = vecAxisA.Magnitude();
-    vecAxisA /= fMagnitude;
-
-    CVector vecAxisB = CrossProduct(vecAxisA, normal);
-
-    float fCoorVec1A = fMagnitude;
-    float fCoorVec1B = 0.0f;
-
-    CVector vec = vec3 - vec1;
-    float fCoorVec2A = DotProduct(vec, vecAxisA);
-    float fCoorVec2B = DotProduct(vec, vecAxisB);
-
-    vec = sphere.m_vecCentre - vec1;
-    float fCoorPointA = DotProduct(vec, vecAxisA);
-    float fCoorPointB = DotProduct(vec, vecAxisB);
-
-    int32 nNoOfEdgesWithin = 0;
-    bool bWithin1 = false;
-    bool bWithin2 = false;
-    bool bWithin3 = false;
-
-    if ((fCoorVec1A * fCoorPointB - fCoorPointA * fCoorVec1B) >= 0.0f)
-    {
-        nNoOfEdgesWithin++;
-        bWithin1 = true;
-    }
-    if ((fCoorPointA * fCoorVec2B - fCoorVec2A * fCoorPointB) >= 0.0f)
-    {
-        nNoOfEdgesWithin++;
-        bWithin2 = true;
-    }
-    if (((fCoorVec2A - fCoorVec1A) * (fCoorPointB - fCoorVec1B) -
-         (fCoorVec2B - fCoorVec1B) * (fCoorPointA - fCoorVec1A)) >= 0.0f)
-    {
-        nNoOfEdgesWithin++;
-        bWithin3 = true;
-    }
-
-    float fFinalDistance;
-
-    switch (nNoOfEdgesWithin)
-    {
-    case 3:
-        fFinalDistance = CMaths::Abs(fDistanceToPlane);
-        break;
-    case 2:
-        if (!bWithin1)
-        {
-            float fLengthSqr = fCoorVec1A * fCoorVec1A + fCoorVec1B * fCoorVec1B;
-            float fOnAxis = (fCoorVec1A * fCoorPointA + fCoorVec1B * fCoorPointB) / fLengthSqr;
-
-            if (fOnAxis <= 0.0f)
-                fFinalDistance = (sphere.m_vecCentre - vec1).Magnitude();
-            else if (fOnAxis >= 1.0f)
-                fFinalDistance = (sphere.m_vecCentre - vec2).Magnitude();
-            else
-            {
-                float fToLineDist = (fCoorVec1A * fCoorPointB - fCoorPointA * fCoorVec1B) / CMaths::Sqrt(fLengthSqr);
-                fFinalDistance = CMaths::Sqrt(fDistanceToPlane * fDistanceToPlane + fToLineDist * fToLineDist);
-            }
-        }
-        else if (!bWithin2)
-        {
-            float fLengthSqr = fCoorVec2A * fCoorVec2A + fCoorVec2B * fCoorVec2B;
-            float fOnAxis = (fCoorVec2A * fCoorPointA + fCoorVec2B * fCoorPointB) / fLengthSqr;
-
-            if (fOnAxis <= 0.0f)
-                fFinalDistance = (sphere.m_vecCentre - vec1).Magnitude();
-            else if (fOnAxis >= 1.0f)
-                fFinalDistance = (sphere.m_vecCentre - vec3).Magnitude();
-            else
-            {
-                float fToLineDist = (fCoorVec2A * fCoorPointB - fCoorPointA * fCoorVec2B) / CMaths::Sqrt(fLengthSqr);
-                fFinalDistance = CMaths::Sqrt(fDistanceToPlane * fDistanceToPlane + fToLineDist * fToLineDist);
-            }
-        }
-        else
-        {
-            float fDeltaA = fCoorVec2A - fCoorVec1A;
-            float fDeltaB = fCoorVec2B - fCoorVec1B;
-            // FAKEMATCH (#2721): a dead debug block, folded away with no code; its nodes only raise the numbers of the
-            // temporaries C2 makes after it (the fOnAxis/fToLineDist subtractions' tv numbers, which set their products'
-            // operand order) and of the split members after the switch
-            bool bDebugEdges = false;
-            if (bDebugEdges)
-            {
-                fFinalDistance = (vec1 - vec2).Magnitude();
-                fFinalDistance = (vec1 - vec3).Magnitude();
-                fFinalDistance = (vec2 - vec3).Magnitude();
-                fFinalDistance = (vec2 - vec1).Magnitude();
-                fFinalDistance = (vec3 - vec1).Magnitude();
-            }
-            float fLengthSqr = fDeltaA * fDeltaA + fDeltaB * fDeltaB;
-            float fOnAxis = (fDeltaA * (fCoorPointA - fCoorVec1A) + fDeltaB * (fCoorPointB - fCoorVec1B)) / fLengthSqr;
-
-            if (fOnAxis <= 0.0f)
-                fFinalDistance = (sphere.m_vecCentre - vec2).Magnitude();
-            else if (fOnAxis >= 1.0f)
-                fFinalDistance = (sphere.m_vecCentre - vec3).Magnitude();
-            else
-            {
-                float fToLineDist = (fDeltaA * (fCoorPointB - fCoorVec1B) - fDeltaB * (fCoorPointA - fCoorVec1A)) /
-                                    CMaths::Sqrt(fLengthSqr);
-                fFinalDistance = CMaths::Sqrt(fDistanceToPlane * fDistanceToPlane + fToLineDist * fToLineDist);
-            }
-        }
-        break;
-    case 1:
-        if (bWithin1)
-            fFinalDistance = (sphere.m_vecCentre - vec3).Magnitude();
-        else if (bWithin2)
-            fFinalDistance = (sphere.m_vecCentre - vec2).Magnitude();
-        else
-            fFinalDistance = (sphere.m_vecCentre - vec1).Magnitude();
-        break;
-    case 0:
-        return false;
-    }
-
-    // FAKEMATCH (#2721): with the block above, a dead debug block that numbers vec's and the axes' split y/z members
-    // late enough for their dot products to sum x, z, y as ProcessSphereTriangle's do; no code
-    bool bDebug = false;
-    if (bDebug)
-    {
-        fFinalDistance = (vec1 - vec2).Magnitude();
-    }
-    if (fFinalDistance < sphere.m_fRadius)
-        return true;
-    return false;
-}
 // Android's, without its default case (the original's switch goes straight to the test after it when no case is
 // taken). Each edge and corner case works out fFinalDistance BEFORE it copies vecFinalPoint (the original's calls to
 // operator- and Magnitude come ahead of the vector's copy in every case, and case 3's fabs copy ahead of its vector),
@@ -1322,24 +1146,58 @@ bool CCollision::Test2DLineAgainst2DLine(float Start1X, float Start1Y, float Del
     return true;
 }
 
+// The PS2's (123550): the colpoint's position and normal transformed by VU0, the wheel offset worked out on the
+// transformed position's own x and y
 bool ProcessDiscCollision(CColPoint &tempTriCol, const CMatrix &matBA, const CColDisk &disk, CColPoint &colPoint,
                           bool &lineCollision, float &lineRatio, CColPoint &lineColPoint)
 {
-    CVector vecTempColPt, vecTempColNorm;
+    CVuVector vecTempColPt, vecTempColNorm;
     bool bCollided = false;
     float fWheelOffsetCalc;
 
-    vecTempColPt = matBA * tempTriCol.GetPosition();
-    vecTempColNorm = Multiply3x3(matBA, tempTriCol.GetNormal());
-
-    if (CMaths::Abs(DotProduct(vecTempColNorm, disk.m_vecThickness)) < DISK_NORM_DOTPROD_LIM &&
-        CMaths::Abs(DotProduct(disk.m_vecThickness, vecTempColPt - disk.m_vecCentre)) < disk.m_fThickness)
+    // VU0 transforms of the colpoint's quadwords (123568)
     {
-        // the radius squared as a product (Android's CMaths::Sqr there): Sqr's argument temporaries are assigned ahead of
-        // the expression, in argument order, and the x87 stack loads them in that order, so only the differences may
-        // be Sqr's arguments for the original's dy, dx, radius loads (#957)
-        fWheelOffsetCalc = disk.m_fRadius * disk.m_fRadius - CMaths::Sqr(vecTempColPt.y - disk.m_vecCentre.y) -
-                           CMaths::Sqr(vecTempColPt.x - disk.m_vecCentre.x);
+        CVuVector *pOut = &vecTempColPt;
+        const CVector *pIn = &tempTriCol.GetPosition();
+        const CMatrix *pM = &matBA;
+        asm volatile
+        {
+            lqc2 vf1, 0(pIn)
+            lqc2 vf2, 0(pM)
+            lqc2 vf3, 0x10(pM)
+            lqc2 vf4, 0x20(pM)
+            lqc2 vf5, 0x30(pM)
+            vmulax.xyz ACC, vf2, vf1x
+            vmadday.xyz ACC, vf3, vf1y
+            vmaddaz.xyz ACC, vf4, vf1z
+            vmaddw.xyz vf6, vf5, vf0w
+            sqc2 vf6, 0(pOut)
+        }
+    }
+    {
+        const CVector *pIn = &tempTriCol.GetNormal();
+        CVuVector *pOut = &vecTempColNorm;
+        const CMatrix *pM = &matBA;
+        asm volatile
+        {
+            lqc2 vf1, 0(pIn)
+            lqc2 vf2, 0(pM)
+            lqc2 vf3, 0x10(pM)
+            lqc2 vf4, 0x20(pM)
+            vmulax.xyz ACC, vf2, vf1x
+            vmadday.xyz ACC, vf3, vf1y
+            vmaddz.xyz vf6, vf4, vf1z
+            sqc2 vf6, 0(pOut)
+        }
+    }
+
+    if (CMaths::Abs(DotProduct((CVector &)vecTempColNorm, disk.m_vecThickness)) < DISK_NORM_DOTPROD_LIM &&
+        CMaths::Abs(DotProduct((CVector &)vecTempColPt - disk.m_vecCentre, disk.m_vecThickness)) < disk.m_fThickness)
+    {
+        vecTempColPt.y -= disk.m_vecCentre.y;
+        vecTempColPt.x -= disk.m_vecCentre.x;
+        fWheelOffsetCalc = disk.m_fRadius * disk.m_fRadius - vecTempColPt.y * vecTempColPt.y -
+                           vecTempColPt.x * vecTempColPt.x;
         fWheelOffsetCalc = vecTempColPt.z + CMaths::Sqrt(fWheelOffsetCalc);
 
         if (fWheelOffsetCalc >= lineRatio)
@@ -1355,8 +1213,8 @@ bool ProcessDiscCollision(CColPoint &tempTriCol, const CMatrix &matBA, const CCo
     {
         colPoint = tempTriCol;
         colPoint.SetDepth(tempTriCol.GetDepth());
-        colPoint.SetSurfaceTypeB(SURFACE_TYPE_WHEELBASE);
         bCollided = true;
+        colPoint.SetSurfaceTypeB(SURFACE_TYPE_WHEELBASE);
     }
     return bCollided;
 }
@@ -1650,6 +1508,31 @@ inline int32 LineTriangleTestResult()
     return result;
 }
 
+// Starts VU0's sphere-triangle microprogram (at 0x3a0) on a sphere's quadword (the centre, the radius as w: vf12) and
+// a triangle's quadwords (vf14-vf17). Real name unknown
+inline void StartSphereTriangleTest(const CVuVector &sphere, const RwUInt128 *pQuads)
+{
+    const CVuVector *pSphere = &sphere;
+    asm volatile("lqc2 $vf12, 0(%0)\n\tlqc2 $vf14, 0(%1)\n\tlqc2 $vf15, 16(%1)\n\tlqc2 $vf16, 32(%1)\n\t"
+                 "lqc2 $vf17, 48(%1)\n\tvcallms 0x3a0"
+                 : : "r"(pSphere), "r"(pQuads));
+}
+
+// The PS2's (127090): VU0's sphere-triangle microprogram on the sphere's quadword and the triangle's, loaded as for the
+// line test
+bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVector *aVectors,
+                                    const CColTriangle &triangle, const CColTrianglePlane &plane)
+{
+    RwUInt128 aQuads[4];
+    CVuVector sphereQuad;
+
+    sphereQuad = CVuVector(sphere.m_vecCentre);
+    sphereQuad.w = sphere.m_fRadius;
+    LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, triangle, plane);
+    StartSphereTriangleTest(sphereQuad, aQuads);
+    return LineTriangleTestResult() != 0;
+}
+
 // The PS2's triangle loop (121430), TestLineOfSight's from start up to end: each triangle is loaded while VU0 tests
 // the one before. The first one found starts the second loop on itself, which starts it again. Real name unknown.
 // NONMATCHING: the second loop's three indices are loaded into other registers and moved (andi) into place
@@ -1690,6 +1573,61 @@ bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColDat
     }
     if (pLastTriangle && LineTriangleTestResult())
         return true;
+    return false;
+}
+
+// The PS2's (1271b0): TestLineOfSight's triangle test (TestLineTriangles) on only the triangles of one surface type,
+// with no spheres, boxes or sections. NONMATCHING: as TestSphereTriangles, the second loop's triangle address and
+// indices are worked out again (andi) after the asm
+bool CCollision::TestLineWithSpecificTris(const CColLine &line, const CMatrix &mat, CColModel &colModel,
+                                          uint8 nSurfaceType)
+{
+    CCollisionData *pColData = colModel.GetCollisionData();
+    if (pColData == NULL)
+        return false;
+
+    CMatrix matTransform;
+    Invert(mat, matTransform);
+
+    CColLine lineTransform;
+    TransformPoints((CVuVector *)&lineTransform, 2, matTransform, &line, sizeof(CVuVector));
+
+    if (!TestLineBox(lineTransform, colModel.GetBoundBox()))
+        return false;
+
+    CalculateTrianglePlanes(&colModel);
+
+    if (pColData->m_nNoOfTriangles)
+    {
+        CollisionVector *aVectors = pColData->m_pTriCompressedVectorArray;
+        CColTrianglePlane *aPlanes = pColData->m_pTrianglePlaneArray;
+        CColTriangle *aTriangles = pColData->m_pTriangleArray;
+        int32 nLast = -1;
+        RwUInt128 aQuads[4];
+        int32 i;
+
+        for (i = 0; i < pColData->m_nNoOfTriangles; i++)
+        {
+            if (aTriangles[i].m_nSurfaceType != nSurfaceType)
+                continue;
+            LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, aTriangles[i], aPlanes[i]);
+            StartLineTriangleTest(lineTransform, aQuads);
+            nLast = i;
+            break;
+        }
+        for (; i < pColData->m_nNoOfTriangles; i++)
+        {
+            if (aTriangles[i].m_nSurfaceType != nSurfaceType)
+                continue;
+            LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, aTriangles[i], aPlanes[i]);
+            if (LineTriangleTestResult())
+                return true;
+            StartLineTriangleTest(lineTransform, aQuads);
+            nLast = i;
+        }
+        if (nLast != -1 && LineTriangleTestResult())
+            return true;
+    }
     return false;
 }
 
@@ -2042,150 +1980,125 @@ bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, C
     return false;
 }
 
+// The PS2's (123290): the poly's plane worked out as PC's is, its normal normalised and its offset put in the normal's
+// w for VU0's line-triangle microprogram (at 0x68), which also gives the intersection. A miss leaves the poly stored.
+// NONMATCHING: the cross product's quadword copy computes its two addresses the other way round (123418), and the
+// ratio's sw goes into the hit test's delay slot, where the game has a nop (1234ec)
 bool CCollision::IsStoredPolyStillValidVerticalLine(const CVector &vecStart, float zEnd, CColPoint &colPoint,
                                                     CStoredCollPoly *pStoredPoly)
 {
-    CColLine line;
-    UInt8 nPrincipalAxis;
+    CVuVector vecLineEnd, vecLineStart;
+    CVuVector normal;
+    CVuVector vecInter;
+    float fRatio;
+    int32 bHit;
 
     if (!pStoredPoly->bValidPolyStored)
         return false;
 
-    line.m_vecStart = vecStart;
-    line.m_vecEnd = vecStart;
-    line.m_vecEnd.z = zEnd;
+    vecLineStart = CVuVector(vecStart);
+    vecLineEnd = CVuVector(vecStart);
+    vecLineEnd.z = zEnd;
 
-    CVector normal;
-    float fNormalOffset;
-
-    normal = CrossProduct(pStoredPoly->V3 - pStoredPoly->V1, pStoredPoly->V2 - pStoredPoly->V1);
-    normal.Normalise();
-    fNormalOffset = DotProduct(normal, pStoredPoly->V1);
-
-    if (ABS(normal.x) > ABS(normal.y) && ABS(normal.x) > ABS(normal.z))
+    normal = CVuVector(CrossProduct(CVector(pStoredPoly->V3) - CVector(pStoredPoly->V1),
+                                    CVector(pStoredPoly->V2) - CVector(pStoredPoly->V1)));
     {
-        if (normal.x > 0.0f)
-            nPrincipalAxis = COLTRIANGLE_AXIS_POSX;
-        else
-            nPrincipalAxis = COLTRIANGLE_AXIS_NEGX;
+        float fRecip = CMaths::RecipSqrt(1.0f, normal.MagnitudeSqr());
+        CVuVector *pNormal = &normal;
+        asm volatile
+        {
+            lqc2 vf1, 0(pNormal)
+            mfc1 t0, fRecip
+            qmtc2.ni t0, vf2
+            vmulx.xyz vf1, vf1, vf2x
+            sqc2 vf1, 0(pNormal)
+        }
     }
-    else if (ABS(normal.y) > ABS(normal.z))
+    normal.w = normal.x * pStoredPoly->V1.x + normal.y * pStoredPoly->V1.y + normal.z * pStoredPoly->V1.z;
+
+    CVuVector *pNormal;
     {
-        if (normal.y > 0.0f)
-            nPrincipalAxis = COLTRIANGLE_AXIS_POSY;
-        else
-            nPrincipalAxis = COLTRIANGLE_AXIS_NEGY;
+        const CVuVector *pStart = &vecLineStart;
+        const CVuVector *pEnd = &vecLineEnd;
+        const CVuVector *pV1 = &pStoredPoly->V1;
+        const CVuVector *pV2 = &pStoredPoly->V2;
+        pNormal = &normal;
+        const CVuVector *pV3 = &pStoredPoly->V3;
+        asm volatile
+        {
+            lqc2 vf12, 0(pStart)
+            lqc2 vf13, 0(pEnd)
+            lqc2 vf14, 0(pV1)
+            lqc2 vf15, 0(pV2)
+            lqc2 vf16, 0(pV3)
+            lqc2 vf17, 0(pNormal)
+            vcallms 0x68
+            cfc2.i bHit, vi1
+        }
     }
-    else
     {
-        if (normal.z > 0.0f)
-            nPrincipalAxis = COLTRIANGLE_AXIS_POSZ;
-        else
-            nPrincipalAxis = COLTRIANGLE_AXIS_NEGZ;
+        CVuVector *pInter = &vecInter;
+        float *pRatio = &fRatio;
+        asm volatile
+        {
+            sqc2 vf1, 0(pInter)
+            sqc2 vf2, 0(pNormal)
+            qmfc2.ni t4, vf3
+            sw t4, 0(pRatio)
+        }
     }
-
-    float fDistanceToPlane1 = DotProduct(normal, line.m_vecStart) - fNormalOffset;
-    float fDistanceToPlane2 = DotProduct(normal, line.m_vecEnd) - fNormalOffset;
-    if (fDistanceToPlane1 * fDistanceToPlane2 <= 0.0f)
+    if (bHit)
     {
-        CVector vecDelta = line.m_vecEnd - line.m_vecStart;
-
-        float a = normal.x;
-        float b = normal.y;
-        float c = normal.z;
-        float d = fNormalOffset;
-
-        float t = (d - a * line.m_vecStart.x - b * line.m_vecStart.y - c * line.m_vecStart.z) /
-                  (a * vecDelta.x + b * vecDelta.y + c * vecDelta.z);
-        CVector vecInter = line.m_vecStart + vecDelta * t;
-
-        float fInterA, fInterB;
-        float fVertex1A, fVertex1B, fVertex2A, fVertex2B, fVertex3A, fVertex3B;
-        switch (nPrincipalAxis)
-        {
-        case COLTRIANGLE_AXIS_POSX:
-            fVertex1A = pStoredPoly->V1.y;
-            fVertex1B = pStoredPoly->V1.z;
-            fVertex3A = pStoredPoly->V2.y;
-            fVertex3B = pStoredPoly->V2.z;
-            fVertex2A = pStoredPoly->V3.y;
-            fVertex2B = pStoredPoly->V3.z;
-            fInterA = vecInter.y;
-            fInterB = vecInter.z;
-            break;
-        case COLTRIANGLE_AXIS_NEGX:
-            fVertex1A = pStoredPoly->V1.y;
-            fVertex1B = pStoredPoly->V1.z;
-            fVertex2A = pStoredPoly->V2.y;
-            fVertex2B = pStoredPoly->V2.z;
-            fVertex3A = pStoredPoly->V3.y;
-            fVertex3B = pStoredPoly->V3.z;
-            fInterA = vecInter.y;
-            fInterB = vecInter.z;
-            break;
-        case COLTRIANGLE_AXIS_POSY:
-            fVertex1A = pStoredPoly->V1.z;
-            fVertex1B = pStoredPoly->V1.x;
-            fVertex3A = pStoredPoly->V2.z;
-            fVertex3B = pStoredPoly->V2.x;
-            fVertex2A = pStoredPoly->V3.z;
-            fVertex2B = pStoredPoly->V3.x;
-            fInterA = vecInter.z;
-            fInterB = vecInter.x;
-            break;
-        case COLTRIANGLE_AXIS_NEGY:
-            fVertex1A = pStoredPoly->V1.z;
-            fVertex1B = pStoredPoly->V1.x;
-            fVertex2A = pStoredPoly->V2.z;
-            fVertex2B = pStoredPoly->V2.x;
-            fVertex3A = pStoredPoly->V3.z;
-            fVertex3B = pStoredPoly->V3.x;
-            fInterA = vecInter.z;
-            fInterB = vecInter.x;
-            break;
-        case COLTRIANGLE_AXIS_POSZ:
-            fVertex1A = pStoredPoly->V1.x;
-            fVertex1B = pStoredPoly->V1.y;
-            fVertex3A = pStoredPoly->V2.x;
-            fVertex3B = pStoredPoly->V2.y;
-            fVertex2A = pStoredPoly->V3.x;
-            fVertex2B = pStoredPoly->V3.y;
-            fInterA = vecInter.x;
-            fInterB = vecInter.y;
-            break;
-        case COLTRIANGLE_AXIS_NEGZ:
-            fVertex1A = pStoredPoly->V1.x;
-            fVertex1B = pStoredPoly->V1.y;
-            fVertex2A = pStoredPoly->V2.x;
-            fVertex2B = pStoredPoly->V2.y;
-            fVertex3A = pStoredPoly->V3.x;
-            fVertex3B = pStoredPoly->V3.y;
-            fInterA = vecInter.x;
-            fInterB = vecInter.y;
-            break;
-        }
-
-        if (((fVertex2A - fVertex1A) * (fInterB - fVertex1B) - (fVertex2B - fVertex1B) * (fInterA - fVertex1A)) < 0.0f)
-        {
-            pStoredPoly->bValidPolyStored = false;
-            return false;
-        }
-        if (((fVertex3A - fVertex1A) * (fInterB - fVertex1B) - (fVertex3B - fVertex1B) * (fInterA - fVertex1A)) > 0.0f)
-        {
-            pStoredPoly->bValidPolyStored = false;
-            return false;
-        }
-        if (((fVertex3A - fVertex2A) * (fInterB - fVertex2B) - (fVertex3B - fVertex2B) * (fInterA - fVertex2A)) < 0.0f)
-        {
-            pStoredPoly->bValidPolyStored = false;
-            return false;
-        }
-
-        colPoint.SetPosition(vecInter);
+        colPoint.SetPosition(CVector(vecInter));
         return true;
     }
-    pStoredPoly->bValidPolyStored = false;
     return false;
+}
+
+// The PS2's (123770), ProcessColModels' sphere-triangle loop: VU0's sphere-triangle microprogram (as in
+// TestSphereTriangle) on the triangles from start up to end, each loaded while VU0 tests the one before; each hit
+// writes the triangle's three vertex indices and its own index, up to max words. Returns the words written. Real name
+// unknown. NONMATCHING: the loop's three indices are zero-extended again (andi) and the loop's first copy is scheduled
+// into the back branch's delay slot. Metrowerks drops its zero-extension and CSE work on code after an `asm volatile`
+// and on code before a non-volatile asm holding vcallms, while the game's has neither, before or after its vcallms
+int32 TestSphereTriangles(int32 *pOut, const CVuVector &sphere, const CollisionVector *aVectors,
+                          const CColTriangle *aTriangles, const CColTrianglePlane *aPlanes, int32 start, int32 end,
+                          int32 max)
+{
+    RwUInt128 aQuads[4];
+    const CColTriangle *pTriangle = &aTriangles[start];
+    const CColTriangle *pLast;
+    int32 n = 0;
+    int32 i = start;
+
+    LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+    StartSphereTriangleTest(sphere, aQuads);
+    for (i++; i < end; i++)
+    {
+        pLast = pTriangle;
+        pTriangle++;
+        LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+        if (LineTriangleTestResult())
+        {
+            pOut[n + 0] = pLast->m_nIndex1;
+            pOut[n + 1] = pLast->m_nIndex2;
+            pOut[n + 2] = pLast->m_nIndex3;
+            pOut[n + 3] = i - 1;
+            n += 4;
+        }
+        StartSphereTriangleTest(sphere, aQuads);
+        if (n >= max)
+            return n;
+    }
+    if (LineTriangleTestResult())
+    {
+        pOut[n + 0] = pTriangle->m_nIndex1;
+        pOut[n + 1] = pTriangle->m_nIndex2;
+        pOut[n + 2] = pTriangle->m_nIndex3;
+        pOut[n + 3] = end - 1;
+        n += 4;
+    }
+    return n;
 }
 
 // Defined after TestLineOfSight, ProcessLineOfSight and ProcessVerticalLine, in libGTASA's DWARF order (since #3924;
