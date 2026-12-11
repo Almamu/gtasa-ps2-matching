@@ -33,7 +33,7 @@ glabel func_00890410
     /* 2AE0 00890460 1C0003A2 */   sb        $v1, 0x1C($s0)
     /* 2AE4 00890464 00000000 */  nop
   .L00890468:
-    /* 2AE8 00890468 8038090C */  jal        func_0024E200
+    /* 2AE8 00890468 8038090C */  jal        ProcessControl__9CPhysicalFv
     /* 2AEC 0089046C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2AF0 00890470 7C01038E */  lw         $v1, 0x17C($s0)
     /* 2AF4 00890474 2E006010 */  beqz       $v1, .L00890530

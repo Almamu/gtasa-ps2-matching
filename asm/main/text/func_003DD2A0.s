@@ -339,7 +339,7 @@ glabel func_003DD2A0
     /* 2DD8E8 003DD768 00110200 */  sll        $v0, $v0, 4
     /* 2DD8EC 003DD76C 21108202 */  addu       $v0, $s4, $v0
     /* 2DD8F0 003DD770 70076CC4 */  lwc1       $f12, 0x770($v1)
-    /* 2DD8F4 003DD774 3CD4050C */  jal        func_001750F0
+    /* 2DD8F4 003DD774 3CD4050C */  jal        AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi
     /* 2DD8F8 003DD778 A0064724 */   addiu     $a3, $v0, 0x6A0
     /* 2DD8FC 003DD77C 01001026 */  addiu      $s0, $s0, 0x1
   .L003DD780:
@@ -575,7 +575,7 @@ glabel func_003DD2A0
     /* 2DDC70 003DDAF0 800680C6 */  lwc1       $f0, 0x680($s4)
     /* 2DDC74 003DDAF4 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 2DDC78 003DDAF8 D001A527 */  addiu      $a1, $sp, 0x1D0
-    /* 2DDC7C 003DDAFC 441D040C */  jal        func_00107510
+    /* 2DDC7C 003DDAFC 441D040C */  jal        Set__11CQuaternionFP5RwV3df
     /* 2DDC80 003DDB00 07030046 */   neg.s     $f12, $f0
     /* 2DDC84 003DDB04 FC00A58F */  lw         $a1, 0xFC($sp)
     /* 2DDC88 003DDB08 681D040C */  jal        Get__11CQuaternionCFP11RwMatrixTag

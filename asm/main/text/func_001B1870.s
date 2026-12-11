@@ -420,7 +420,7 @@ glabel func_001B1870
   .L001B1E90:
     /* B2010 001B1E90 03006014 */  bnez       $v1, .L001B1EA0
     /* B2014 001B1E94 2D204002 */   daddu     $a0, $s2, $zero
-    /* B2018 001B1E98 8038090C */  jal        func_0024E200
+    /* B2018 001B1E98 8038090C */  jal        ProcessControl__9CPhysicalFv
     /* B201C 001B1E9C 00000000 */   nop
   .L001B1EA0:
     /* B2020 001B1EA0 07002012 */  beqz       $s1, .L001B1EC0

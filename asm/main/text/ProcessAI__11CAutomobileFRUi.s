@@ -1017,9 +1017,9 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E848 0014E6C8 00000000 */   nop
     /* 4E84C 0014E6CC 00000000 */  nop
   jlabel .L0014E6D0
-    /* 4E850 0014E6D0 08DB060C */  jal        func_001B6C20
+    /* 4E850 0014E6D0 08DB060C */  jal        UpdateCarAI__6CCarAIFP8CVehicle
     /* 4E854 0014E6D4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4E858 0014E6D8 8038090C */  jal        func_0024E200
+    /* 4E858 0014E6D8 8038090C */  jal        ProcessControl__9CPhysicalFv
     /* 4E85C 0014E6DC 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E860 0014E6E0 6819070C */  jal        UpdateCarOnRails__8CCarCtrlFP8CVehicle
     /* 4E864 0014E6E4 2D202002 */   daddu     $a0, $s1, $zero
@@ -1083,7 +1083,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E948 0014E7C8 9B010010 */  b          .L0014EE38
     /* 4E94C 0014E7CC 330423A2 */   sb        $v1, 0x433($s1)
   jlabel .L0014E7D0
-    /* 4E950 0014E7D0 08DB060C */  jal        func_001B6C20
+    /* 4E950 0014E7D0 08DB060C */  jal        UpdateCarAI__6CCarAIFP8CVehicle
     /* 4E954 0014E7D4 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E958 0014E7D8 0446070C */  jal        SteerAICarWithPhysics__8CCarCtrlFP8CVehicle
     /* 4E95C 0014E7DC 2D202002 */   daddu     $a0, $s1, $zero

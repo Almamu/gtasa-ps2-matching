@@ -26,14 +26,14 @@ dlabel __vt__5CBike
     /* 55CA60 0065C8E0 E0A63200 */ .word Teleport__5CBikeF7CVectorUc
     /* 55CA64 0065C8E4 10811600 */ .word SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb
     /* 55CA68 0065C8E8 00871600 */ .word SpecialEntityCalcCollisionSteps__8CVehicleFRbRb
-    /* 55CA6C 0065C8EC 70A83200 */ .word func_0032A870
-    /* 55CA70 0065C8F0 70BA3200 */ .word func_0032BA70
+    /* 55CA6C 0065C8EC 70A83200 */ .word PreRender__5CBikeFv
+    /* 55CA70 0065C8F0 70BA3200 */ .word Render__5CBikeFv
     /* 55CA74 0065C8F4 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55CA78 0065C8F8 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55CA7C 0065C8FC C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
     /* 55CA80 0065C900 D0BA3200 */ .word ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
     /* 55CA84 0065C904 40A53200 */ .word ProcessControlCollisionCheck__5CBikeFb
-    /* 55CA88 0065C908 70C03200 */ .word func_0032C070
+    /* 55CA88 0065C908 70C03200 */ .word ProcessControlInputs__5CBikeFUc
     /* 55CA8C 0065C90C 403E3200 */ .word GetComponentWorldPosition__5CBikeFiR7CVector
     /* 55CA90 0065C910 D03E3200 */ .word IsComponentPresent__5CBikeCFi
     /* 55CA94 0065C914 40221600 */ .word OpenDoor__8CVehicleFP4CPedi6eDoorsfb
@@ -57,7 +57,7 @@ dlabel __vt__5CBike
     /* 55CADC 0065C95C 70E23200 */ .word IsRoomForPedToLeaveCar__5CBikeFUiP7CVector
     /* 55CAE0 0065C960 D0E43200 */ .word ProcessDrivingAnims__5CBikeFP4CPedUc
     /* 55CAE4 0065C964 00FE3200 */ .word GetRideAnimData__5CBikeFv
-    /* 55CAE8 0065C968 90353200 */ .word func_00323590
+    /* 55CAE8 0065C968 90353200 */ .word SetupSuspensionLines__5CBikeFv
     /* 55CAEC 0065C96C 40231600 */ .word AddMovingCollisionSpeed__8CVehicleFR7CVector
     /* 55CAF0 0065C970 A0DA3200 */ .word Fix__5CBikeFv
     /* 55CAF4 0065C974 E0DA3200 */ .word SetupDamageAfterLoad__5CBikeFv
@@ -65,7 +65,7 @@ dlabel __vt__5CBike
     /* 55CAFC 0065C97C 30E13200 */ .word GetHeightAboveRoad__5CBikeCFv
     /* 55CB00 0065C980 F0DA3200 */ .word PlayCarHorn__5CBikeFv
     /* 55CB04 0065C984 F0FD3200 */ .word GetNumContactWheels__5CBikeFv
-    /* 55CB08 0065C988 00463200 */ .word func_00324600
+    /* 55CB08 0065C988 00463200 */ .word VehicleDamage__5CBikeFfUsP7CEntityP7CVectorP7CVector11eWeaponType
     /* 55CB0C 0065C98C 00BE1600 */ .word CanPedStepOutCar__8CVehicleCFb
     /* 55CB10 0065C990 90BF1600 */ .word CanPedJumpOutCar__8CVehicleCFP4CPed
     /* 55CB14 0065C994 50851700 */ .word GetTowHitchPos__8CVehicleFR7CVectorbP8CVehicle
@@ -75,7 +75,7 @@ dlabel __vt__5CBike
     /* 55CB24 0065C9A4 D0FD3200 */ .word FindWheelWidth__5CBikeFb
     /* 55CB28 0065C9A8 404F8900 */ .word 0x00894F40
     /* 55CB2C 0065C9AC 30508900 */ .word 0x00895030
-    /* 55CB30 0065C9B0 D09B3200 */ .word func_00329BD0
+    /* 55CB30 0065C9B0 D09B3200 */ .word ProcessAI__5CBikeFRUi
     /* 55CB34 0065C9B4 00000000 */ .word 0x00000000
     /* 55CB38 0065C9B8 00000000 */ .word 0x00000000
     /* 55CB3C 0065C9BC 00000000 */ .word 0x00000000

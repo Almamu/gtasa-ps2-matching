@@ -825,7 +825,7 @@ glabel func_002B51F0
   .L002B5DA0:
     /* 1B5F20 002B5DA0 E6FF6016 */  bnez       $s3, .L002B5D3C
     /* 1B5F24 002B5DA4 00000000 */   nop
-    /* 1B5F28 002B5DA8 8038090C */  jal        func_0024E200
+    /* 1B5F28 002B5DA8 8038090C */  jal        ProcessControl__9CPhysicalFv
     /* 1B5F2C 002B5DAC 2D204002 */   daddu     $a0, $s2, $zero
     /* 1B5F30 002B5DB0 89000010 */  b          .L002B5FD8
     /* 1B5F34 002B5DB4 E80541C6 */   lwc1      $f1, 0x5E8($s2)
@@ -1900,7 +1900,7 @@ glabel func_002B51F0
     /* 1B6EE8 002B6D68 5C01A0C7 */  lwc1       $f0, 0x15C($sp)
     /* 1B6EEC 002B6D6C 540040E6 */  swc1       $f0, 0x54($s2)
     /* 1B6EF0 002B6D70 6001A0C7 */  lwc1       $f0, 0x160($sp)
-    /* 1B6EF4 002B6D74 8038090C */  jal        func_0024E200
+    /* 1B6EF4 002B6D74 8038090C */  jal        ProcessControl__9CPhysicalFv
     /* 1B6EF8 002B6D78 580040E6 */   swc1      $f0, 0x58($s2)
     /* 1B6EFC 002B6D7C FE000010 */  b          .L002B7178
     /* 1B6F00 002B6D80 1800428E */   lw        $v0, 0x18($s2)
@@ -2100,7 +2100,7 @@ glabel func_002B51F0
     /* 1B71E0 002B7060 00000000 */   nop
     /* 1B71E4 002B7064 2D204002 */  daddu      $a0, $s2, $zero
   .L002B7068:
-    /* 1B71E8 002B7068 8038090C */  jal        func_0024E200
+    /* 1B71E8 002B7068 8038090C */  jal        ProcessControl__9CPhysicalFv
     /* 1B71EC 002B706C 00000000 */   nop
     /* 1B71F0 002B7070 A0004CC6 */  lwc1       $f12, 0xA0($s2)
     /* 1B71F4 002B7074 6900043C */  lui        $a0, %hi(mod_Buoyancy)

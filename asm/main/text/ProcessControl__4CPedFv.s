@@ -663,7 +663,7 @@ glabel ProcessControl__4CPedFv
   .L00195494:
     /* 95614 00195494 2D202002 */  daddu      $a0, $s1, $zero
   .L00195498:
-    /* 95618 00195498 8038090C */  jal        func_0024E200
+    /* 95618 00195498 8038090C */  jal        ProcessControl__9CPhysicalFv
     /* 9561C 0019549C 00000000 */   nop
     /* 95620 001954A0 2D202002 */  daddu      $a0, $s1, $zero
   .L001954A4:

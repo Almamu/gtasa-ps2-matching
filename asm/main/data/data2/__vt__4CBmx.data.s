@@ -27,13 +27,13 @@ dlabel __vt__4CBmx
     /* 55D914 0065D794 10811600 */ .word SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb
     /* 55D918 0065D798 00871600 */ .word SpecialEntityCalcCollisionSteps__8CVehicleFRbRb
     /* 55D91C 0065D79C A0D23D00 */ .word func_003DD2A0
-    /* 55D920 0065D7A0 70BA3200 */ .word func_0032BA70
+    /* 55D920 0065D7A0 70BA3200 */ .word Render__5CBikeFv
     /* 55D924 0065D7A4 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D928 0065D7A8 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55D92C 0065D7AC C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
     /* 55D930 0065D7B0 D0BA3200 */ .word ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
     /* 55D934 0065D7B4 40A53200 */ .word ProcessControlCollisionCheck__5CBikeFb
-    /* 55D938 0065D7B8 70C03200 */ .word func_0032C070
+    /* 55D938 0065D7B8 70C03200 */ .word ProcessControlInputs__5CBikeFUc
     /* 55D93C 0065D7BC 403E3200 */ .word GetComponentWorldPosition__5CBikeFiR7CVector
     /* 55D940 0065D7C0 D03E3200 */ .word IsComponentPresent__5CBikeCFi
     /* 55D944 0065D7C4 40221600 */ .word OpenDoor__8CVehicleFP4CPedi6eDoorsfb
@@ -57,7 +57,7 @@ dlabel __vt__4CBmx
     /* 55D98C 0065D80C 70E23200 */ .word IsRoomForPedToLeaveCar__5CBikeFUiP7CVector
     /* 55D990 0065D810 80C23D00 */ .word func_003DC280
     /* 55D994 0065D814 00FE3200 */ .word GetRideAnimData__5CBikeFv
-    /* 55D998 0065D818 90353200 */ .word func_00323590
+    /* 55D998 0065D818 90353200 */ .word SetupSuspensionLines__5CBikeFv
     /* 55D99C 0065D81C 40231600 */ .word AddMovingCollisionSpeed__8CVehicleFR7CVector
     /* 55D9A0 0065D820 A0DA3200 */ .word Fix__5CBikeFv
     /* 55D9A4 0065D824 E0DA3200 */ .word SetupDamageAfterLoad__5CBikeFv
@@ -65,7 +65,7 @@ dlabel __vt__4CBmx
     /* 55D9AC 0065D82C 30E13200 */ .word GetHeightAboveRoad__5CBikeCFv
     /* 55D9B0 0065D830 F0DA3200 */ .word PlayCarHorn__5CBikeFv
     /* 55D9B4 0065D834 F0FD3200 */ .word GetNumContactWheels__5CBikeFv
-    /* 55D9B8 0065D838 00463200 */ .word func_00324600
+    /* 55D9B8 0065D838 00463200 */ .word VehicleDamage__5CBikeFfUsP7CEntityP7CVectorP7CVector11eWeaponType
     /* 55D9BC 0065D83C 00BE1600 */ .word CanPedStepOutCar__8CVehicleCFb
     /* 55D9C0 0065D840 90BF1600 */ .word CanPedJumpOutCar__8CVehicleCFP4CPed
     /* 55D9C4 0065D844 50851700 */ .word GetTowHitchPos__8CVehicleFR7CVectorbP8CVehicle

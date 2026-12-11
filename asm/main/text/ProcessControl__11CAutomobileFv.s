@@ -964,7 +964,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B8A8 0014B728 01001064 */  daddiu     $s0, $zero, 0x1
     /* 4B8AC 0014B72C 00000000 */  nop
   .L0014B730:
-    /* 4B8B0 0014B730 8038090C */  jal        func_0024E200
+    /* 4B8B0 0014B730 8038090C */  jal        ProcessControl__9CPhysicalFv
     /* 4B8B4 0014B734 2D208002 */   daddu     $a0, $s4, $zero
     /* 4B8B8 0014B738 22008386 */  lh         $v1, 0x22($s4)
     /* 4B8BC 0014B73C CC010224 */  addiu      $v0, $zero, 0x1CC
@@ -1642,7 +1642,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4C27C 0014C0FC D802A827 */  addiu      $t0, $sp, 0x2D8
     /* 4C280 0014C100 64088926 */  addiu      $t1, $s4, 0x864
     /* 4C284 0014C104 68088A26 */  addiu      $t2, $s4, 0x868
-    /* 4C288 0014C108 CC99050C */  jal        func_00166730
+    /* 4C288 0014C108 CC99050C */  jal        CalculateDriveAcceleration__13cTransmissionFRCfRUcRfRCfPfPfUcUc
     /* 4C28C 0014C10C 2C004424 */   addiu     $a0, $v0, 0x2C
     /* 4C290 0014C110 C6050046 */  mov.s      $f23, $f0
     /* 4C294 0014C114 940080C6 */  lwc1       $f0, 0x94($s4)

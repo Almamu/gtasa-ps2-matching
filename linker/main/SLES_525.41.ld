@@ -58697,6 +58697,7 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C1F0.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C1F4.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C1F8.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/D_0066C1FC.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C204.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C208.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C20C.sbss.s.o(.sbss);

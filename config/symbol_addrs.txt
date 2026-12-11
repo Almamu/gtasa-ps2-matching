@@ -141,3 +141,5 @@ SetScreenPosition__12CMenuManagerFii = 0x00241280; // type:func
 SetDisplayOffset__Fii = 0x00512340; // type:func
 // door.cpp's; CAutomobile::ProcessSwingingDoor (0x14FA60) calls it
 Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector = 0x00162F10; // type:func
+// split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
+D_0066C1FC = 0x0066C1FC;

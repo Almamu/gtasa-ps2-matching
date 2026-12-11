@@ -325,7 +325,7 @@ glabel func_0031BA30
     /* 21C034 0031BEB4 0002A427 */  addiu      $a0, $sp, 0x200
     /* 21C038 0031BEB8 F00980C6 */  lwc1       $f0, 0x9F0($s4)
     /* 21C03C 0031BEBC 6003A527 */  addiu      $a1, $sp, 0x360
-    /* 21C040 0031BEC0 441D040C */  jal        func_00107510
+    /* 21C040 0031BEC0 441D040C */  jal        Set__11CQuaternionFP5RwV3df
     /* 21C044 0031BEC4 020B0046 */   mul.s     $f12, $f1, $f0
     /* 21C048 0031BEC8 CC01A58F */  lw         $a1, 0x1CC($sp)
     /* 21C04C 0031BECC 681D040C */  jal        Get__11CQuaternionCFP11RwMatrixTag
@@ -443,7 +443,7 @@ glabel func_0031BA30
     /* 21C1F4 0031C074 F80980C6 */  lwc1       $f0, 0x9F8($s4)
     /* 21C1F8 0031C078 6003A527 */  addiu      $a1, $sp, 0x360
     /* 21C1FC 0031C07C 02080046 */  mul.s      $f0, $f1, $f0
-    /* 21C200 0031C080 441D040C */  jal        func_00107510
+    /* 21C200 0031C080 441D040C */  jal        Set__11CQuaternionFP5RwV3df
     /* 21C204 0031C084 00A30046 */   add.s     $f12, $f20, $f0
     /* 21C208 0031C088 CC01A58F */  lw         $a1, 0x1CC($sp)
     /* 21C20C 0031C08C 681D040C */  jal        Get__11CQuaternionCFP11RwMatrixTag
@@ -512,7 +512,7 @@ glabel func_0031BA30
     /* 21C2F8 0031C178 6003A0E7 */  swc1       $f0, 0x360($sp)
     /* 21C2FC 0031C17C F80980C6 */  lwc1       $f0, 0x9F8($s4)
     /* 21C300 0031C180 02080046 */  mul.s      $f0, $f1, $f0
-    /* 21C304 0031C184 441D040C */  jal        func_00107510
+    /* 21C304 0031C184 441D040C */  jal        Set__11CQuaternionFP5RwV3df
     /* 21C308 0031C188 01031446 */   sub.s     $f12, $f0, $f20
     /* 21C30C 0031C18C CC01A58F */  lw         $a1, 0x1CC($sp)
     /* 21C310 0031C190 681D040C */  jal        Get__11CQuaternionCFP11RwMatrixTag
@@ -615,7 +615,7 @@ glabel func_0031BA30
     /* 21C478 0031C2F8 D88780C7 */  lwc1       $f0, %gp_rel(D_006639C8)($gp)
     /* 21C47C 0031C2FC 6003A527 */  addiu      $a1, $sp, 0x360
     /* 21C480 0031C300 47080046 */  neg.s      $f1, $f1
-    /* 21C484 0031C304 441D040C */  jal        func_00107510
+    /* 21C484 0031C304 441D040C */  jal        Set__11CQuaternionFP5RwV3df
     /* 21C488 0031C308 02030146 */   mul.s     $f12, $f0, $f1
     /* 21C48C 0031C30C CC01A58F */  lw         $a1, 0x1CC($sp)
     /* 21C490 0031C310 681D040C */  jal        Get__11CQuaternionCFP11RwMatrixTag
@@ -638,7 +638,7 @@ glabel func_0031BA30
     /* 21C4D4 0031C354 00000000 */  nop
     /* 21C4D8 0031C358 02000146 */  mul.s      $f0, $f0, $f1
     /* 21C4DC 0031C35C 021B0246 */  mul.s      $f12, $f3, $f2
-    /* 21C4E0 0031C360 441D040C */  jal        func_00107510
+    /* 21C4E0 0031C360 441D040C */  jal        Set__11CQuaternionFP5RwV3df
     /* 21C4E4 0031C364 6003A0E7 */   swc1      $f0, 0x360($sp)
     /* 21C4E8 0031C368 CC01A58F */  lw         $a1, 0x1CC($sp)
     /* 21C4EC 0031C36C 681D040C */  jal        Get__11CQuaternionCFP11RwMatrixTag

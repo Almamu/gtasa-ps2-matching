@@ -8,6 +8,7 @@ matched:
 - DoBurstAndSoftGroundRatios__5CBikeFv
 - DoSoftGroundResistance__5CBikeFRUi
 - FindWheelWidth__5CBikeFb
+- FixHandsToBars__5CBikeFP4CPed
 - Fix__5CBikeFv
 - GetComponentWorldPosition__5CBikeFiR7CVector
 - GetCorrectedWorldDoorPosition__5CBikeFR7CVector7CVector7CVector
@@ -27,21 +28,37 @@ matched:
 - PlaceOnRoadProperly__5CBikeFv
 - PlayCarHorn__5CBikeFv
 - PlayHornIfNecessary__5CBikeFv
+- PreRender__5CBikeFv
+- ProcessAI__5CBikeFRUi
+- ProcessBuoyancy__5CBikeFv
 - ProcessControlCollisionCheck__5CBikeFb
+- ProcessControlInputs__5CBikeFUc
+- ProcessControl__5CBikeFv
 - ProcessDrivingAnims__5CBikeFP4CPedUc
 - ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint
 - ProcessOpenDoor__5CBikeFP4CPedUiUiUif
+- ProcessRiderAnims__5CBikeFP4CPedP8CVehicleP13CRideAnimDataP17tBikeHandlingDatas
 - RemoveRefsToVehicle__5CBikeFP7CEntity
+- Render__5CBikeFv
 - ResetSuspension__5CBikeFv
 - SetModelIndex__5CBikeFUi
 - SetUpWheelColModel__5CBikeFP9CColModel
 - SetupDamageAfterLoad__5CBikeFv
 - SetupModelNodes__5CBikeFv
+- SetupSuspensionLines__5CBikeFv
 - Teleport__5CBikeF7CVectorUc
+- VehicleDamage__5CBikeFfUsP7CEntityP7CVectorP7CVector11eWeaponType
 - __ct__5CBikeFiUc
 - __dt__5CBikeFv
 constants:
   DoBurstAndSoftGroundRatios__5CBikeFv+0x44: 0x006678E4
   GetComponentWorldPosition__5CBikeFiR7CVector+0x68: 0x00600230
+  ProcessControl__5CBikeFv+0x24f8: 0x0066C1F0
+  ProcessControl__5CBikeFv+0x2624: 0x00824960
+  ProcessControl__5CBikeFv+0x37dc: 0x00600250
+  ProcessControl__5CBikeFv+0x4534: 0x006678CC
+  ProcessControl__5CBikeFv+0x45ac: 0x006678D0
+  ProcessControl__5CBikeFv+0x47c8: 0x006678D4
   ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint+0x170: 0x0066C1F4
   ProcessEntityCollision__5CBikeFP7CEntityP9CColPoint+0x280: 0x00824970
+  fBikeSteerSquared: 0x0066C1F8

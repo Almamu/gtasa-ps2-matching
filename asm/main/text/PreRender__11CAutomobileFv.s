@@ -416,7 +416,7 @@ glabel PreRender__11CAutomobileFv
     /* 51534 001513B4 86B30046 */  mov.s      $f14, $f22
     /* 51538 001513B8 7C084B24 */  addiu      $t3, $v0, 0x87C
     /* 5153C 001513BC 46A30046 */  mov.s      $f13, $f20
-    /* 51540 001513C0 3CD4050C */  jal        func_001750F0
+    /* 51540 001513C0 3CD4050C */  jal        AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi
     /* 51544 001513C4 2D480002 */   daddu     $t1, $s0, $zero
     /* 51548 001513C8 01001026 */  addiu      $s0, $s0, 0x1
     /* 5154C 001513CC 00000000 */  nop
@@ -479,7 +479,7 @@ glabel PreRender__11CAutomobileFv
     /* 51620 001514A0 A0078726 */  addiu      $a3, $s4, 0x7A0
     /* 51624 001514A4 2005A827 */  addiu      $t0, $sp, 0x520
     /* 51628 001514A8 05000924 */  addiu      $t1, $zero, 0x5
-    /* 5162C 001514AC 3CD4050C */  jal        func_001750F0
+    /* 5162C 001514AC 3CD4050C */  jal        AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi
     /* 51630 001514B0 7D088B26 */   addiu     $t3, $s4, 0x87D
     /* 51634 001514B4 7F088292 */  lbu        $v0, 0x87F($s4)
     /* 51638 001514B8 03004010 */  beqz       $v0, .L001514C8
@@ -537,7 +537,7 @@ glabel PreRender__11CAutomobileFv
     /* 51700 00151580 00088726 */  addiu      $a3, $s4, 0x800
     /* 51704 00151584 2005A827 */  addiu      $t0, $sp, 0x520
     /* 51708 00151588 06000924 */  addiu      $t1, $zero, 0x6
-    /* 5170C 0015158C 3CD4050C */  jal        func_001750F0
+    /* 5170C 0015158C 3CD4050C */  jal        AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi
     /* 51710 00151590 7F088B26 */   addiu     $t3, $s4, 0x87F
     /* 51714 00151594 00000000 */  nop
   .L00151598:
