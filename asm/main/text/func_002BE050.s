@@ -80,7 +80,7 @@ glabel func_002BE050
     /* 1BE2CC 002BE14C 2D204000 */  daddu      $a0, $v0, $zero
     /* 1BE2D0 002BE150 05008010 */  beqz       $a0, .L002BE168
     /* 1BE2D4 002BE154 00000000 */   nop
-    /* 1BE2D8 002BE158 34B2050C */  jal        func_0016C8D0
+    /* 1BE2D8 002BE158 34B2050C */  jal        CarHasRoof__8CVehicleCFv
     /* 1BE2DC 002BE15C 00000000 */   nop
     /* 1BE2E0 002BE160 55024014 */  bnez       $v0, .L002BEAB8
     /* 1BE2E4 002BE164 00000000 */   nop

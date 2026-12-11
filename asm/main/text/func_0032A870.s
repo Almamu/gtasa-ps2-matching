@@ -399,7 +399,7 @@ glabel func_0032A870
     /* 22AFA0 0032AE20 2D208002 */   daddu     $a0, $s4, $zero
     /* 22AFA4 0032AE24 00000000 */  nop
   .L0032AE28:
-    /* 22AFA8 0032AE28 10D0050C */  jal        func_00174040
+    /* 22AFA8 0032AE28 10D0050C */  jal        AddDamagedVehicleParticles__8CVehicleFv
     /* 22AFAC 0032AE2C 2D208002 */   daddu     $a0, $s4, $zero
     /* 22AFB0 0032AE30 22008386 */  lh         $v1, 0x22($s4)
     /* 22AFB4 0032AE34 0B020224 */  addiu      $v0, $zero, 0x20B

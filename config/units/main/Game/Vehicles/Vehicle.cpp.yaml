@@ -3,6 +3,7 @@ flags: -O4 -pragma 'cpp_extensions on'
 matched:
 - ActivateBombWhenEntered__8CVehicleFv
 - ActivateBomb__8CVehicleFv
+- AddDamagedVehicleParticles__8CVehicleFv
 - AddExhaustParticles__8CVehicleFv
 - AddPassenger__8CVehicleFP4CPed
 - AddPassenger__8CVehicleFP4CPedUc
@@ -10,14 +11,19 @@ matched:
 - AddUpgrade__8CVehicleFii
 - AddVehicleUpgrade__8CVehicleFi
 - AddWaterSplashParticles__8CVehicleFv
+- AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc
 - ApplyBoatWaterResistance__8CVehicleFP17tBoatHandlingDataf
+- BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
 - CanBeDeleted__8CVehicleCFv
 - CanBeDriven__8CVehicleCFv
 - CanDoorsBeDamaged__8CVehicleCFv
 - CanPedEnterCar__8CVehicleCFv
+- CanPedJumpOutCar__8CVehicleCFP4CPed
 - CanPedLeanOut__8CVehicleCFP4CPed
 - CanPedOpenLocks__8CVehicleCFPC4CPed
+- CanPedStepOutCar__8CVehicleCFb
 - CanVehicleBeDamaged__8CVehicleFP7CEntity11eWeaponTypePUc
+- CarHasRoof__8CVehicleCFv
 - ChangeLawEnforcerState__8CVehicleFUc
 - ClearGettingInFlags__8CVehicleFUc
 - ClearGettingOutFlags__8CVehicleFUc
@@ -32,24 +38,30 @@ matched:
 - Delete__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle
 - DestroyVehicleAndDriverAndPassengers__FP8CVehicle
 - DoBladeCollision__8CVehicleF7CVectorR7CMatrixsff
+- DoBoatSplashes__8CVehicleFf
 - DoBurstAndSoftGroundRatios__8CVehicleFv
+- DoHeadLightEffect__8CVehicleFiR7CMatrixUcUc
 - DoHeadLightReflectionSingle__8CVehicleFR7CMatrixUc
 - DoHeadLightReflectionTwin__8CVehicleFR7CMatrix
 - DoHeadLightReflection__8CVehicleFR7CMatrixUiUcUc
 - DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori
 - DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc
+- DoVehicleLights__8CVehicleFR7CMatrixUi
 - ExtinguishCarFire__8CVehicleFv
 - FindReplacementUpgradeCB__FP8RwObjectPv
 - FindTyreNearestPoint__8CVehicleFff
 - FindUpgradeCB__FP8RpAtomicPv
 - FindWheelWidth__8CVehicleFb
+- FireHeatSeakingMissile__8CVehicleFP7CEntity13eOrdnanceTypeb
 - FirePlaneGuns__8CVehicleFv
+- FireUnguidedMissile__8CVehicleF13eOrdnanceTypeb
 - GetDooorAngleOpenRatio__8CVehicleCF6eDoors
 - GetPlaneGunsAutoAimAngle__8CVehicleFv
 - GetPlaneGunsPosition__8CVehicleFi
 - GetPlaneGunsRateOfFire__8CVehicleFv
 - GetPlaneNumGuns__8CVehicleFv
 - GetPlaneOrdnancePosition__8CVehicleF13eOrdnanceType
+- GetPlaneWeaponFiringStatus__8CVehicleFRbR13eOrdnanceType
 - GetRemapIndex__8CVehicleFv
 - GetReplacementUpgrade__8CVehicleFi
 - GetSpareHasslePosId__8CVehicleFv
@@ -60,6 +72,7 @@ matched:
 - GetVehicleAppearance__8CVehicleCFv
 - GetVehicleLightsStatus__8CVehicleFv
 - HeightAboveCeiling__8CVehicleFf12eFlightModel
+- InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector
 - InitWinch__8CVehicleFi
 - IsComponentPresent__8CVehicleCFi
 - IsDoorClosed__8CVehicleCF6eDoors
@@ -78,12 +91,17 @@ matched:
 - KillPedsInVehicle__8CVehicleFv
 - New__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fv
 - PickRandomPassenger__8CVehicleFv
+- PossiblyDropFreeFallBombForPlayer__8CVehicleF13eOrdnanceTypeb
 - PreRenderDriverAndPassengers__8CVehicleFv
 - PreRender__8CVehicleFv
+- ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs
+- ProcessCarAlarm__8CVehicleFv
 - ProcessControlInputs__8CVehicleFUc
 - ProcessDelayedExplosion__8CVehicleFv
 - ProcessDrivingAnims__8CVehicleFP4CPedUc
 - ProcessOpenDoor__8CVehicleFP4CPedUiUiUif
+- ProcessSirenAndHorn__8CVehicleFb
+- ProcessWeapons__8CVehicleFv
 - ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
 - ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs
 - QueryPickedUpEntityWithWinch__8CVehicleFv
@@ -102,6 +120,7 @@ matched:
 - RenderDriverAndPassengers__8CVehicleFv
 - Render__8CVehicleFv
 - ScanAndMarkTargetForHeatSeekingMissile__8CVehicleFP7CEntity
+- SelectPlaneWeapon__8CVehicleFb13eOrdnanceType
 - SetCollisionLighting__8CVehicleFUc
 - SetCompAlphaCB__FP10RpMaterialPv
 - SetComponentAtomicAlpha__8CVehicleFP8RpAtomici
@@ -125,9 +144,13 @@ matched:
 - SetupPassenger__8CVehicleFiibb
 - SetupSuspensionLines__8CVehicleFv
 - SetupUpgradesAfterLoad__8CVehicleFv
+- SpecialEntityCalcCollisionSteps__8CVehicleFRbRb
+- SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb
 - UpdateClumpAlpha__8CVehicleFv
 - UpdateLightingFromStoredPolys__8CVehicleFv
 - UpdatePassengerList__8CVehicleFv
+- UpdateTractorLink__8CVehicleFbb
+- UpdateTrailerLink__8CVehicleFbb
 - UpdateWinch__8CVehicleFv
 - UsesSiren__8CVehicleCFv
 - __ct__13CRideAnimDataFv
@@ -139,7 +162,9 @@ matched:
 constants:
   ActivateBomb__8CVehicleFv+0x50: 0x00664F18
   ActivateBomb__8CVehicleFv+0x7c: 0x00664F20
-  AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
+  AddDamagedVehicleParticles__8CVehicleFv+0xf4: 0x005F8990
+  AddDamagedVehicleParticles__8CVehicleFv+0x12c: 0x005F89A8
+  AddExhaustParticles__8CVehicleFv+0x290: 0x00663930
   AddExhaustParticles__8CVehicleFv+0x2cc: 0x0066B43C
   AddExhaustParticles__8CVehicleFv+0x2e4: 0x00663974
   AddExhaustParticles__8CVehicleFv+0x30c: 0x0066B438
@@ -149,29 +174,57 @@ constants:
   AddPassenger__8CVehicleFP4CPed+0x2c: 0x006636C4
   AddPassenger__8CVehicleFP4CPed+0x98: 0x006636B8
   AddWaterSplashParticles__8CVehicleFv+0x160: 0x00663968
+  AddWaterSplashParticles__8CVehicleFv+0x334: 0x00663740
+  AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x170: 0x0066396C
+  BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x64: 0x0064BBD0
+  BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663998
+  BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x8d4: 0x006639A4
+  BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x92c: 0x0066374C
+  CanPedJumpOutCar__8CVehicleCFP4CPed+0x140: 0x00663708
+  CanPedJumpOutCar__8CVehicleCFP4CPed+0x1ac: 0x0066370C
+  CanPedStepOutCar__8CVehicleCFb+0xac: 0x00663718
   DoBladeCollision__8CVehicleF7CVectorR7CMatrixsff+0xa4: 0x0064BBB0
+  DoBoatSplashes__8CVehicleFf+0x44: 0x00663748
+  DoBoatSplashes__8CVehicleFf+0x2c8: 0x00663754
+  DoBoatSplashes__8CVehicleFf+0x50c: 0x00664F50
+  DoBoatSplashes__8CVehicleFf+0x510: 0x00664F54
+  DoBoatSplashes__8CVehicleFf+0x5fc: 0x0066375C
+  DoHeadLightEffect__8CVehicleFiR7CMatrixUcUc+0x348: 0x00664F60
   DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori+0x214: 0x005F8A80
   DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori+0x444: 0x005F8A90
   DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc+0x2a8: 0x00664F64
+  DoVehicleLights__8CVehicleFR7CMatrixUi+0x414: 0x00663640
+  DoVehicleLights__8CVehicleFR7CMatrixUi+0x970: 0x006637F8
+  DoVehicleLights__8CVehicleFR7CMatrixUi+0xaec: 0x00664F68
+  DoVehicleLights__8CVehicleFR7CMatrixUi+0xaf4: 0x00664F6C
+  DoVehicleLights__8CVehicleFR7CMatrixUi+0xafc: 0x00664F70
   IsUpsideDown__8CVehicleCFv+0x4: 0x006633FC
+  ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs+0xb4: 0x0066B428
+  ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs+0xc4: 0x0066B42C
+  ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs+0xcc: 0x0066B430
+  ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs+0x110: 0x0066B424
+  ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs+0x308: 0x00663984
+  ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs+0x46c: 0x0066394C
   ProcessDelayedExplosion__8CVehicleFv+0x14: 0x00663760
   ProcessDrivingAnims__8CVehicleFP4CPedUc+0x64c: 0x00663720
   ProcessOpenDoor__8CVehicleFP4CPedUiUiUif+0xbc: 0x0064BD00
-  ProcessOpenDoor__8CVehicleFP4CPedUiUiUif+0x718: 0x00663998
   ProcessOpenDoor__8CVehicleFP4CPedUiUiUif+0x87c: 0x00663724
   ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf+0x20: 0x00663980
   ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs+0xac: 0x0066B41C
   ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs+0xc0: 0x0066B420
   ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs+0xf4: 0x0066B418
-  ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs+0x3b8: 0x0066394C
+  ROTOR_LAST_COL_TIME: 0x0066B434
   ReactToVehicleDamage__8CVehicleFP4CPed+0x98: 0x005F8AA0
   ReactToVehicleDamage__8CVehicleFP4CPed+0xe8: 0x005F8AB0
   ReactToVehicleDamage__8CVehicleFP4CPed+0x134: 0x005F8AC0
   ReactToVehicleDamage__8CVehicleFP4CPed+0x1e0: 0x005F8AD0
   ReactToVehicleDamage__8CVehicleFP4CPed+0x240: 0x005F8AE0
+  SpecialEntityCalcCollisionSteps__8CVehicleFRbRb+0x68: 0x00663728
+  SpecialEntityCalcCollisionSteps__8CVehicleFRbRb+0x178: 0x0066372C
   TestBladeCol: 0x00697490
   TestBladeColData: 0x006974C0
   TestBladeColSphere: 0x006974E0
+  UpdateTrailerLink__8CVehicleFbb+0x124: 0x00663990
   UpdateWinch__8CVehicleFv+0x44: 0x006639A8
   gpClumpToAddTo: 0x0066B440
   s_CargoBobGunPos: 0x0064BC30
@@ -192,40 +245,86 @@ constants:
   s_TornadoGunPos: 0x0064BC70
   s_TornadoOrdnancePos: 0x0064BCE0
 shared:
-  AddExhaustParticles__8CVehicleFv+0x2f4: 0x00663978
-  AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
+  AddExhaustParticles__8CVehicleFv+0x2f4: 0x00663508
+  AddExhaustParticles__8CVehicleFv+0x4f8: 0x006635FC
   AddExhaustParticles__8CVehicleFv+0x568: 0x00663360
   AddPassenger__8CVehicleFP4CPed+0x28: 0x006636C8
   AddWaterSplashParticles__8CVehicleFv+0x158: 0x006634A4
   AddWaterSplashParticles__8CVehicleFv+0x168: 0x00663504
-  AddWaterSplashParticles__8CVehicleFv+0x334: 0x006637A4
+  AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x0066371C
   ApplyBoatWaterResistance__8CVehicleFP17tBoatHandlingDataf+0x2c: 0x0066351C
+  BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x70c: 0x00663320
+  BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x874: 0x006636F8
   CanPedEnterCar__8CVehicleCFv+0x38: 0x00663988
   CanPedEnterCar__8CVehicleCFv+0x7c: 0x00663854
-  DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori+0x4d8: 0x0066371C
-  IsOnItsSide__8CVehicleCFv+0x4: 0x00663308
+  CanPedJumpOutCar__8CVehicleCFP4CPed+0x44: 0x0066353C
+  DoBoatSplashes__8CVehicleFf+0x2b8: 0x00663308
+  DoBoatSplashes__8CVehicleFf+0x508: 0x00663758
+  DoHeadLightEffect__8CVehicleFiR7CMatrixUcUc+0x238: 0x00663574
   IsOnItsSide__8CVehicleCFv+0x18: 0x00663528
   ProcessDrivingAnims__8CVehicleFP4CPedUc+0x5b8: 0x0066368C
-  ProcessOpenDoor__8CVehicleFP4CPedUiUiUif+0x464: 0x00663320
-  ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs+0x3f8: 0x0066399C
   ScanAndMarkTargetForHeatSeekingMissile__8CVehicleFP7CEntity+0x1e4: 0x00663594
   SetTransmissionRotation__8CVehicleFP7RwFrameff7CVectorb+0xc8: 0x006632C0
+  SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb+0x270: 0x00663730
 copies:
-  AddExhaustParticles__8CVehicleFv:
-    AddExhaustParticles__8CVehicleFv+0x290: 0x00663930
+  ApplyBoatWaterResistance__8CVehicleFP17tBoatHandlingDataf:
+    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
+  BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf:
+    AddPassenger__8CVehicleFP4CPed+0x98: 0x006639A0
   CanPedEnterCar__8CVehicleCFv:
     AddPassenger__8CVehicleFP4CPed+0x28: 0x00663994
+  CanPedStepOutCar__8CVehicleCFb:
+    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663714
+  DoHeadLightEffect__8CVehicleFiR7CMatrixUcUc:
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x70c: 0x006637B4
+  GetVehicleLightsStatus__8CVehicleFv:
+    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
+  InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector:
+    AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x0066349C
+  ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs:
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x0066395C
   ProcessOpenDoor__8CVehicleFP4CPedUiUiUif:
-    ProcessOpenDoor__8CVehicleFP4CPedUiUiUif+0x718: 0x00663714
+    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663714
   UpdateWinch__8CVehicleFv:
     AddPassenger__8CVehicleFP4CPed+0x98: 0x006639A0
 borrows:
+  AddExhaustParticles__8CVehicleFv:
+    AddExhaustParticles__8CVehicleFv+0x2f4: 0x00663978
+    AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
+  AddWaterSplashParticles__8CVehicleFv:
+    AddWaterSplashParticles__8CVehicleFv+0x334: 0x006637A4
+  AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc:
+    AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x006638D0
+  BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf:
+    AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x70c: 0x00663848
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x874: 0x0066399C
+  CanPedJumpOutCar__8CVehicleCFP4CPed:
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x006636DC
+    CanPedEnterCar__8CVehicleCFv+0x38: 0x0066364C
+  CanPedStepOutCar__8CVehicleCFb:
+    CanPedEnterCar__8CVehicleCFv+0x38: 0x0066364C
   ClearVehicleUpgradeFlags__8CVehicleFii:
     AddWaterSplashParticles__8CVehicleFv+0x160: 0x00663A58
-  DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori:
-    DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori+0x4d8: 0x006639B0
-  ProcessOpenDoor__8CVehicleFP4CPedUiUiUif:
-    AddExhaustParticles__8CVehicleFv+0x4f8: 0x006635FC
+  DoBoatSplashes__8CVehicleFf:
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x874: 0x00663750
     CanPedEnterCar__8CVehicleCFv+0x38: 0x0066364C
+  DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori:
+    AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x006639B0
+  DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc:
+    AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
+  DoVehicleLights__8CVehicleFR7CMatrixUi:
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663788
+  ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs:
+    AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
+  ProcessOpenDoor__8CVehicleFP4CPedUiUiUif:
+    CanPedEnterCar__8CVehicleCFv+0x38: 0x0066364C
+  ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs:
+    AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x874: 0x0066399C
   ScanAndMarkTargetForHeatSeekingMissile__8CVehicleFP7CEntity:
     AddWaterSplashParticles__8CVehicleFv+0x334: 0x006639AC
+  UpdateTrailerLink__8CVehicleFbb:
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x70c: 0x00663848

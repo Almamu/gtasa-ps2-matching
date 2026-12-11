@@ -60,7 +60,7 @@ glabel ProcessControl__5CBikeFv
     /* 22552C 003253AC 34048592 */  lbu        $a1, 0x434($s4)
     /* 225530 003253B0 2410A200 */  and        $v0, $a1, $v0
     /* 225534 003253B4 25104300 */  or         $v0, $v0, $v1
-    /* 225538 003253B8 74B0050C */  jal        func_0016C1D0
+    /* 225538 003253B8 74B0050C */  jal        ProcessCarAlarm__8CVehicleFv
     /* 22553C 003253BC 340482A2 */   sb        $v0, 0x434($s4)
     /* 225540 003253C0 08B2050C */  jal        ActivateBombWhenEntered__8CVehicleFv
     /* 225544 003253C4 2D208002 */   daddu     $a0, $s4, $zero
@@ -2657,7 +2657,7 @@ glabel ProcessControl__5CBikeFv
     /* 227B60 003279E0 A8078B26 */  addiu      $t3, $s4, 0x7A8
     /* 227B64 003279E4 1000A2FF */  sd         $v0, 0x10($sp)
     /* 227B68 003279E8 00108CC7 */  lwc1       $f12, %gp_rel(D_0066C1F0)($gp)
-    /* 227B6C 003279EC 50A6050C */  jal        func_00169940
+    /* 227B6C 003279EC 50A6050C */  jal        ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs
     /* 227B70 003279F0 C6A30046 */   mov.s     $f15, $f20
     /* 227B74 003279F4 CC07A28F */  lw         $v0, 0x7CC($sp)
     /* 227B78 003279F8 04004230 */  andi       $v0, $v0, 0x4
@@ -3026,7 +3026,7 @@ glabel ProcessControl__5CBikeFv
     /* 2280E0 00327F60 AC078B26 */  addiu      $t3, $s4, 0x7AC
     /* 2280E4 00327F64 1000A2FF */  sd         $v0, 0x10($sp)
     /* 2280E8 00327F68 00108CC7 */  lwc1       $f12, %gp_rel(D_0066C1F0)($gp)
-    /* 2280EC 00327F6C 50A6050C */  jal        func_00169940
+    /* 2280EC 00327F6C 50A6050C */  jal        ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs
     /* 2280F0 00327F70 C6A30046 */   mov.s     $f15, $f20
     /* 2280F4 00327F74 CC07A28F */  lw         $v0, 0x7CC($sp)
     /* 2280F8 00327F78 04004230 */  andi       $v0, $v0, 0x4
@@ -3361,7 +3361,7 @@ glabel ProcessControl__5CBikeFv
     /* 2285D8 00328458 A8078B26 */  addiu      $t3, $s4, 0x7A8
     /* 2285DC 0032845C 1000A2FF */  sd         $v0, 0x10($sp)
     /* 2285E0 00328460 00108CC7 */  lwc1       $f12, %gp_rel(D_0066C1F0)($gp)
-    /* 2285E4 00328464 50A6050C */  jal        func_00169940
+    /* 2285E4 00328464 50A6050C */  jal        ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs
     /* 2285E8 00328468 C6A30046 */   mov.s     $f15, $f20
     /* 2285EC 0032846C CC07A28F */  lw         $v0, 0x7CC($sp)
     /* 2285F0 00328470 04004230 */  andi       $v0, $v0, 0x4
@@ -3742,7 +3742,7 @@ glabel ProcessControl__5CBikeFv
     /* 228B68 003289E8 FE160200 */  dsrl32     $v0, $v0, 27
     /* 228B6C 003289EC 06004014 */  bnez       $v0, .L00328A08
     /* 228B70 003289F0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 228B74 003289F4 24EF050C */  jal        func_0017BC90
+    /* 228B74 003289F4 24EF050C */  jal        ProcessSirenAndHorn__8CVehicleFb
     /* 228B78 003289F8 01000524 */   addiu     $a1, $zero, 0x1
     /* 228B7C 003289FC 08000010 */  b          .L00328A20
     /* 228B80 00328A00 00000000 */   nop

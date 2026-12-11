@@ -476,7 +476,7 @@ glabel func_001750F0
     /* 7593C 001757BC 2D286002 */  daddu      $a1, $s3, $zero
     /* 75940 001757C0 2D208002 */  daddu      $a0, $s4, $zero
     /* 75944 001757C4 2D400002 */  daddu      $t0, $s0, $zero
-    /* 75948 001757C8 98D0050C */  jal        func_00174260
+    /* 75948 001757C8 98D0050C */  jal        AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc
     /* 7594C 001757CC 2D304000 */   daddu     $a2, $v0, $zero
     /* 75950 001757D0 85004010 */  beqz       $v0, .L001759E8
     /* 75954 001757D4 00000000 */   nop
@@ -717,7 +717,7 @@ glabel func_001750F0
     /* 75CDC 00175B5C 2D208002 */  daddu      $a0, $s4, $zero
     /* 75CE0 00175B60 2D380000 */  daddu      $a3, $zero, $zero
     /* 75CE4 00175B64 2D400002 */  daddu      $t0, $s0, $zero
-    /* 75CE8 00175B68 98D0050C */  jal        func_00174260
+    /* 75CE8 00175B68 98D0050C */  jal        AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc
     /* 75CEC 00175B6C 2D304000 */   daddu     $a2, $v0, $zero
     /* 75CF0 00175B70 8E004010 */  beqz       $v0, .L00175DAC
     /* 75CF4 00175B74 00000000 */   nop
@@ -965,7 +965,7 @@ glabel func_001750F0
     /* 76090 00175F10 2D208002 */  daddu      $a0, $s4, $zero
     /* 76094 00175F14 2D380000 */  daddu      $a3, $zero, $zero
     /* 76098 00175F18 2D400002 */  daddu      $t0, $s0, $zero
-    /* 7609C 00175F1C 98D0050C */  jal        func_00174260
+    /* 7609C 00175F1C 98D0050C */  jal        AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc
     /* 760A0 00175F20 2D304000 */   daddu     $a2, $v0, $zero
     /* 760A4 00175F24 8E004010 */  beqz       $v0, .L00176160
     /* 760A8 00175F28 00000000 */   nop
@@ -1212,7 +1212,7 @@ glabel func_001750F0
     /* 76440 001762C0 2D208002 */  daddu      $a0, $s4, $zero
     /* 76444 001762C4 2D380000 */  daddu      $a3, $zero, $zero
     /* 76448 001762C8 2D400002 */  daddu      $t0, $s0, $zero
-    /* 7644C 001762CC 98D0050C */  jal        func_00174260
+    /* 7644C 001762CC 98D0050C */  jal        AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc
     /* 76450 001762D0 2D304000 */   daddu     $a2, $v0, $zero
   .L001762D4:
     /* 76454 001762D4 35048292 */  lbu        $v0, 0x435($s4)

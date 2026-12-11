@@ -1675,7 +1675,7 @@ glabel func_0031BA30
     /* 21D3E4 0031D264 04004010 */  beqz       $v0, .L0031D278
     /* 21D3E8 0031D268 00000000 */   nop
     /* 21D3EC 0031D26C AC098CC6 */  lwc1       $f12, 0x9AC($s4)
-    /* 21D3F0 0031D270 34CD050C */  jal        func_001734D0
+    /* 21D3F0 0031D270 34CD050C */  jal        DoBoatSplashes__8CVehicleFf
     /* 21D3F4 0031D274 2D208002 */   daddu     $a0, $s4, $zero
   .L0031D278:
     /* 21D3F8 0031D278 C001A427 */  addiu      $a0, $sp, 0x1C0

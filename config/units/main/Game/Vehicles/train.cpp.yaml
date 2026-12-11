@@ -48,7 +48,6 @@ constants:
   ReadAndInterpretTrackFile__6CTrainFPcPP10CTrainNodePiPfi+0x1a4: 0x005FEAD8
   TotalLengthOfTrack: 0x007C3C40
   __ct__6CTrainFiUc+0x138: 0x00663958
-  __ct__6CTrainFiUc+0x310: 0x0066395C
 shared:
   FindClosestTrackNode__6CTrainF7CVectorPi+0x38: 0x006634F8
   FindPositionOnTrackFromCoors__6CTrainFv+0x238: 0x006639F4
@@ -56,3 +55,4 @@ shared:
   SkipToNextAllowedStation__6CTrainFP6CTrain+0x100: 0x00663A74
   __ct__6CTrainFiUc+0x110: 0x00663954
   __ct__6CTrainFiUc+0x2f8: 0x00663930
+  __ct__6CTrainFiUc+0x310: 0x0066395C

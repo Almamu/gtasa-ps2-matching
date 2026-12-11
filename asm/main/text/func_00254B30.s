@@ -236,7 +236,7 @@ glabel func_00254B30
     /* 154FF0 00254E70 2D208002 */   daddu     $a0, $s4, $zero
     /* 154FF4 00254E74 2D286002 */  daddu      $a1, $s3, $zero
     /* 154FF8 00254E78 2D304002 */  daddu      $a2, $s2, $zero
-    /* 154FFC 00254E7C 5051090C */  jal        func_00254540
+    /* 154FFC 00254E7C 5051090C */  jal        ApplySoftCollision__9CPhysicalFP7CEntityR9CColPointRf
     /* 155000 00254E80 2D382002 */   daddu     $a3, $s1, $zero
     /* 155004 00254E84 82090010 */  b          .L00257490
     /* 155008 00254E88 00000000 */   nop

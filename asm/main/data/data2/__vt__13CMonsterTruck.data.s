@@ -24,8 +24,8 @@ dlabel __vt__13CMonsterTruck
     /* 55CF78 0065CDF8 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55CF7C 0065CDFC 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55CF80 0065CE00 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
-    /* 55CF84 0065CE04 10811600 */ .word func_00168110
-    /* 55CF88 0065CE08 00871600 */ .word func_00168700
+    /* 55CF84 0065CE04 10811600 */ .word SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb
+    /* 55CF88 0065CE08 00871600 */ .word SpecialEntityCalcCollisionSteps__8CVehicleFRbRb
     /* 55CF8C 0065CE0C 509E3C00 */ .word PreRender__13CMonsterTruckFv
     /* 55CF90 0065CE10 10421500 */ .word Render__11CAutomobileFv
     /* 55CF94 0065CE14 D0072700 */ .word SetupLighting__8CVehicleFv
@@ -66,8 +66,8 @@ dlabel __vt__13CMonsterTruck
     /* 55D020 0065CEA0 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D024 0065CEA4 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
     /* 55D028 0065CEA8 10661400 */ .word func_00146610
-    /* 55D02C 0065CEAC 00BE1600 */ .word func_0016BE00
-    /* 55D030 0065CEB0 90BF1600 */ .word func_0016BF90
+    /* 55D02C 0065CEAC 00BE1600 */ .word CanPedStepOutCar__8CVehicleCFb
+    /* 55D030 0065CEB0 90BF1600 */ .word CanPedJumpOutCar__8CVehicleCFP4CPed
     /* 55D034 0065CEB4 E0A11500 */ .word GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle
     /* 55D038 0065CEB8 90A21500 */ .word GetTowBarPos__11CAutomobileFR7CVectorbP8CVehicle
     /* 55D03C 0065CEBC E0A51500 */ .word SetTowLink__11CAutomobileFP8CVehicleb

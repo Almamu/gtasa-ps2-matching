@@ -75,6 +75,7 @@ public:
     CPhysical::CPhysicalFlags m_nPhysicalFlags;  // 0x40
     CVector m_vecMoveSpeed;  // 0x44
     CVector &GetMoveSpeed() { return m_vecMoveSpeed; }
+    const CVector &GetMoveSpeed() const { return m_vecMoveSpeed; }
     bool GetHasCollidedWith(CEntity *pEntity);
     CVector m_vecTurnSpeed;  // 0x50
     CVector m_vecMoveFriction;  // 0x5c

@@ -174,7 +174,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4AD38 0014ABB8 00000000 */   nop
     /* 4AD3C 0014ABBC 00000000 */  nop
   .L0014ABC0:
-    /* 4AD40 0014ABC0 74B0050C */  jal        func_0016C1D0
+    /* 4AD40 0014ABC0 74B0050C */  jal        ProcessCarAlarm__8CVehicleFv
     /* 4AD44 0014ABC4 2D208002 */   daddu     $a0, $s4, $zero
     /* 4AD48 0014ABC8 B0CF050C */  jal        UpdateClumpAlpha__8CVehicleFv
     /* 4AD4C 0014ABCC 2D208002 */   daddu     $a0, $s4, $zero
@@ -1992,7 +1992,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4C790 0014C610 01000564 */  daddiu     $a1, $zero, 0x1
     /* 4C794 0014C614 00000000 */  nop
   .L0014C618:
-    /* 4C798 0014C618 24EF050C */  jal        func_0017BC90
+    /* 4C798 0014C618 24EF050C */  jal        ProcessSirenAndHorn__8CVehicleFb
     /* 4C79C 0014C61C 2D208002 */   daddu     $a0, $s4, $zero
     /* 4C7A0 0014C620 1D000010 */  b          .L0014C698
     /* 4C7A4 0014C624 00000000 */   nop

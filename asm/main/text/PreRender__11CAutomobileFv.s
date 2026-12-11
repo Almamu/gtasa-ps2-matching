@@ -599,7 +599,7 @@ glabel PreRender__11CAutomobileFv
     /* 517F0 00151670 00000000 */   nop
     /* 517F4 00151674 00000000 */  nop
   .L00151678:
-    /* 517F8 00151678 10D0050C */  jal        func_00174040
+    /* 517F8 00151678 10D0050C */  jal        AddDamagedVehicleParticles__8CVehicleFv
     /* 517FC 0015167C 2D208002 */   daddu     $a0, $s4, $zero
     /* 51800 00151680 22008386 */  lh         $v1, 0x22($s4)
     /* 51804 00151684 EA010224 */  addiu      $v0, $zero, 0x1EA

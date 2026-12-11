@@ -498,7 +498,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15A090 00259F10 2D282002 */  daddu      $a1, $s1, $zero
     /* 15A094 00259F14 21304300 */  addu       $a2, $v0, $v1
     /* 15A098 00259F18 0803A727 */  addiu      $a3, $sp, 0x308
-    /* 15A09C 00259F1C 5051090C */  jal        func_00254540
+    /* 15A09C 00259F1C 5051090C */  jal        ApplySoftCollision__9CPhysicalFP7CEntityR9CColPointRf
     /* 15A0A0 00259F20 0100B526 */   addiu     $s5, $s5, 0x1
     /* 15A0A4 00259F24 4E004010 */  beqz       $v0, .L0025A060
     /* 15A0A8 00259F28 00000000 */   nop
@@ -621,7 +621,7 @@ glabel ProcessCollisionSectorList__9CPhysicalFii
     /* 15A258 0025A0D8 2D282002 */  daddu      $a1, $s1, $zero
     /* 15A25C 0025A0DC 21304300 */  addu       $a2, $v0, $v1
     /* 15A260 0025A0E0 0803A727 */  addiu      $a3, $sp, 0x308
-    /* 15A264 0025A0E4 5051090C */  jal        func_00254540
+    /* 15A264 0025A0E4 5051090C */  jal        ApplySoftCollision__9CPhysicalFP7CEntityR9CColPointRf
     /* 15A268 0025A0E8 0100B526 */   addiu     $s5, $s5, 0x1
     /* 15A26C 0025A0EC 36014010 */  beqz       $v0, .L0025A5C8
     /* 15A270 0025A0F0 40181300 */   sll       $v1, $s3, 1

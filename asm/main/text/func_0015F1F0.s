@@ -483,7 +483,7 @@ glabel func_0015F1F0
     /* 5FA68 0015F8E8 1E180346 */  madda.s    $f3, $f3
     /* 5FA6C 0015F8EC 1C200446 */  madd.s     $f0, $f4, $f4
     /* 5FA70 0015F8F0 04030046 */  c1         0x304
-    /* 5FA74 0015F8F4 34CD050C */  jal        func_001734D0
+    /* 5FA74 0015F8F4 34CD050C */  jal        DoBoatSplashes__8CVehicleFf
     /* 5FA78 0015F8F8 2D200002 */   daddu     $a0, $s0, $zero
     /* 5FA7C 0015F8FC B000A427 */  addiu      $a0, $sp, 0xB0
     /* 5FA80 0015F900 E83A040C */  jal        __dt__7CMatrixFv

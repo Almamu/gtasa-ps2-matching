@@ -115,7 +115,7 @@ glabel func_001604E0
   .L00160668:
     /* 607E8 00160668 B0CF050C */  jal        UpdateClumpAlpha__8CVehicleFv
     /* 607EC 0016066C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 607F0 00160670 74B0050C */  jal        func_0016C1D0
+    /* 607F0 00160670 74B0050C */  jal        ProcessCarAlarm__8CVehicleFv
     /* 607F4 00160674 2D202002 */   daddu     $a0, $s1, $zero
     /* 607F8 00160678 36002392 */  lbu        $v1, 0x36($s1)
     /* 607FC 0016067C 05000224 */  addiu      $v0, $zero, 0x5
