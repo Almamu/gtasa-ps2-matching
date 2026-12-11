@@ -216,7 +216,7 @@ glabel func_0015F1F0
     /* 5F66C 0015F4EC 2D280002 */  daddu      $a1, $s0, $zero
     /* 5F670 0015F4F0 50060626 */  addiu      $a2, $s0, 0x650
     /* 5F674 0015F4F4 5C060726 */  addiu      $a3, $s0, 0x65C
-    /* 5F678 0015F4F8 C48B050C */  jal        func_00162F10
+    /* 5F678 0015F4F8 C48B050C */  jal        Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector
     /* 5F67C 0015F4FC 3001A827 */   addiu     $t0, $sp, 0x130
     /* 5F680 0015F500 2A060292 */  lbu        $v0, 0x62A($s0)
     /* 5F684 0015F504 2C0600C6 */  lwc1       $f0, 0x62C($s0)

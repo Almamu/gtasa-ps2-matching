@@ -33,14 +33,14 @@ glabel func_001942F0
     /* 944BC 0019433C 948582C7 */  lwc1       $f2, %gp_rel(D_00663784)($gp)
   .L00194340:
     /* 944C0 00194340 FC8581C7 */  lwc1       $f1, %gp_rel(D_006637EC)($gp)
-    /* 944C4 00194344 6900043C */  lui        $a0, %hi(D_0068AC20)
+    /* 944C4 00194344 6900043C */  lui        $a0, %hi(mod_Buoyancy)
     /* 944C8 00194348 8C0000C6 */  lwc1       $f0, 0x8C($s0)
-    /* 944CC 0019434C 20AC8424 */  addiu      $a0, $a0, %lo(D_0068AC20)
+    /* 944CC 0019434C 20AC8424 */  addiu      $a0, $a0, %lo(mod_Buoyancy)
     /* 944D0 00194350 2D280002 */  daddu      $a1, $s0, $zero
     /* 944D4 00194354 0801A627 */  addiu      $a2, $sp, 0x108
     /* 944D8 00194358 F800A727 */  addiu      $a3, $sp, 0xF8
     /* 944DC 0019435C 02080046 */  mul.s      $f0, $f1, $f0
-    /* 944E0 00194360 3490050C */  jal        func_001640D0
+    /* 944E0 00194360 3490050C */  jal        ProcessBuoyancy__9cBuoyancyFP9CPhysicalfP7CVectorP7CVector
     /* 944E4 00194364 02030246 */   mul.s     $f12, $f0, $f2
     /* 944E8 00194368 CB014010 */  beqz       $v0, .L00194A98
     /* 944EC 0019436C 00000000 */   nop

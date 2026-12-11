@@ -27,7 +27,7 @@ dlabel __vt__9CQuadBike
     /* 55D6B4 0065D534 10811600 */ .word func_00168110
     /* 55D6B8 0065D538 00871600 */ .word func_00168700
     /* 55D6BC 0065D53C F08A3D00 */ .word PreRender__9CQuadBikeFv
-    /* 55D6C0 0065D540 10421500 */ .word func_00154210
+    /* 55D6C0 0065D540 10421500 */ .word Render__11CAutomobileFv
     /* 55D6C4 0065D544 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D6C8 0065D548 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55D6CC 0065D54C C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
@@ -50,8 +50,8 @@ dlabel __vt__9CQuadBike
     /* 55D710 0065D590 00EA1500 */ .word IsDoorMissing__11CAutomobileCFUi
     /* 55D714 0065D594 C0551400 */ .word IsOpenTopCar__11CAutomobileCFv
     /* 55D718 0065D598 20651500 */ .word RemoveRefsToVehicle__11CAutomobileFP7CEntity
-    /* 55D71C 0065D59C A05A1500 */ .word func_00155AA0
-    /* 55D720 0065D5A0 C0601500 */ .word func_001560C0
+    /* 55D71C 0065D59C A05A1500 */ .word BlowUpCar__11CAutomobileFP7CEntityUc
+    /* 55D720 0065D5A0 C0601500 */ .word BlowUpCarCutSceneNoExtras__11CAutomobileFbbbb
     /* 55D724 0065D5A4 50651500 */ .word SetUpWheelColModel__11CAutomobileFP9CColModel
     /* 55D728 0065D5A8 F0671500 */ .word BurstTyre__11CAutomobileFUcb
     /* 55D72C 0065D5AC B0731500 */ .word IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
@@ -61,7 +61,7 @@ dlabel __vt__9CQuadBike
     /* 55D73C 0065D5BC 90481400 */ .word AddMovingCollisionSpeed__11CAutomobileFR7CVector
     /* 55D740 0065D5C0 308D3D00 */ .word Fix__9CQuadBikeFv
     /* 55D744 0065D5C4 108E3D00 */ .word SetupDamageAfterLoad__9CQuadBikeFv
-    /* 55D748 0065D5C8 F0B61500 */ .word func_0015B6F0
+    /* 55D748 0065D5C8 F0B61500 */ .word DoBurstAndSoftGroundRatios__11CAutomobileFv
     /* 55D74C 0065D5CC F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55D750 0065D5D0 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D754 0065D5D4 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
@@ -72,7 +72,7 @@ dlabel __vt__9CQuadBike
     /* 55D768 0065D5E8 90A21500 */ .word GetTowBarPos__11CAutomobileFR7CVectorbP8CVehicle
     /* 55D76C 0065D5EC E0A51500 */ .word SetTowLink__11CAutomobileFP8CVehicleb
     /* 55D770 0065D5F0 C0A81500 */ .word BreakTowLink__11CAutomobileFv
-    /* 55D774 0065D5F4 E0DE1500 */ .word func_0015DEE0
+    /* 55D774 0065D5F4 E0DE1500 */ .word FindWheelWidth__11CAutomobileFb
     /* 55D778 0065D5F8 20518900 */ .word 0x00895120
     /* 55D77C 0065D5FC 20528900 */ .word 0x00895220
     /* 55D780 0065D600 20813D00 */ .word func_003D8120

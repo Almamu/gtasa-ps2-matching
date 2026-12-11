@@ -425,7 +425,7 @@ glabel func_0031D340
   .L0031D93C:
     /* 21DABC 0031D93C 2D284002 */  daddu      $a1, $s2, $zero
     /* 21DAC0 0031D940 2D302002 */  daddu      $a2, $s1, $zero
-    /* 21DAC4 0031D944 8C15050C */  jal        func_00145630
+    /* 21DAC4 0031D944 8C15050C */  jal        dmgDrawCarCollidingParticles__11CAutomobileFRC7CVectorf11eWeaponType
     /* 21DAC8 0031D948 2D208002 */   daddu     $a0, $s4, $zero
     /* 21DACC 0031D94C 80101000 */  sll        $v0, $s0, 2
     /* 21DAD0 0031D950 21105400 */  addu       $v0, $v0, $s4

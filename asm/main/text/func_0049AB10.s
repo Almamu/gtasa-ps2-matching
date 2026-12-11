@@ -2887,7 +2887,7 @@ glabel func_0049AB10
     /* 39D638 0049D4B8 2D200002 */  daddu      $a0, $s0, $zero
     /* 39D63C 0049D4BC 2D284000 */  daddu      $a1, $v0, $zero
     /* 39D640 0049D4C0 2D304002 */  daddu      $a2, $s2, $zero
-    /* 39D644 0049D4C4 905B050C */  jal        func_00156E40
+    /* 39D644 0049D4C4 905B050C */  jal        PopPanel__11CAutomobileFi7ePanelsb
     /* 39D648 0049D4C8 2D382002 */   daddu     $a3, $s1, $zero
     /* 39D64C 0049D4CC C6000010 */  b          .L0049D7E8
     /* 39D650 0049D4D0 2D100000 */   daddu     $v0, $zero, $zero

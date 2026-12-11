@@ -27,7 +27,7 @@ dlabel __vt__8CTrailer
     /* 55D7E4 0065D664 10811600 */ .word func_00168110
     /* 55D7E8 0065D668 00871600 */ .word func_00168700
     /* 55D7EC 0065D66C 609D3D00 */ .word func_003D9D60
-    /* 55D7F0 0065D670 10421500 */ .word func_00154210
+    /* 55D7F0 0065D670 10421500 */ .word Render__11CAutomobileFv
     /* 55D7F4 0065D674 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D7F8 0065D678 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55D7FC 0065D67C C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
@@ -50,8 +50,8 @@ dlabel __vt__8CTrailer
     /* 55D840 0065D6C0 00EA1500 */ .word IsDoorMissing__11CAutomobileCFUi
     /* 55D844 0065D6C4 C0551400 */ .word IsOpenTopCar__11CAutomobileCFv
     /* 55D848 0065D6C8 20651500 */ .word RemoveRefsToVehicle__11CAutomobileFP7CEntity
-    /* 55D84C 0065D6CC A05A1500 */ .word func_00155AA0
-    /* 55D850 0065D6D0 C0601500 */ .word func_001560C0
+    /* 55D84C 0065D6CC A05A1500 */ .word BlowUpCar__11CAutomobileFP7CEntityUc
+    /* 55D850 0065D6D0 C0601500 */ .word BlowUpCarCutSceneNoExtras__11CAutomobileFbbbb
     /* 55D854 0065D6D4 50651500 */ .word SetUpWheelColModel__11CAutomobileFP9CColModel
     /* 55D858 0065D6D8 F0671500 */ .word BurstTyre__11CAutomobileFUcb
     /* 55D85C 0065D6DC B0731500 */ .word IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
@@ -61,7 +61,7 @@ dlabel __vt__8CTrailer
     /* 55D86C 0065D6EC 90481400 */ .word AddMovingCollisionSpeed__11CAutomobileFR7CVector
     /* 55D870 0065D6F0 106A1500 */ .word Fix__11CAutomobileFv
     /* 55D874 0065D6F4 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
-    /* 55D878 0065D6F8 F0B61500 */ .word func_0015B6F0
+    /* 55D878 0065D6F8 F0B61500 */ .word DoBurstAndSoftGroundRatios__11CAutomobileFv
     /* 55D87C 0065D6FC F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55D880 0065D700 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D884 0065D704 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
@@ -72,7 +72,7 @@ dlabel __vt__8CTrailer
     /* 55D898 0065D718 D0A13D00 */ .word GetTowBarPos__8CTrailerFR7CVectorbP8CVehicle
     /* 55D89C 0065D71C A0A23D00 */ .word SetTowLink__8CTrailerFP8CVehicleb
     /* 55D8A0 0065D720 70A53D00 */ .word BreakTowLink__8CTrailerFv
-    /* 55D8A4 0065D724 E0DE1500 */ .word func_0015DEE0
+    /* 55D8A4 0065D724 E0DE1500 */ .word FindWheelWidth__11CAutomobileFb
     /* 55D8A8 0065D728 20518900 */ .word 0x00895120
     /* 55D8AC 0065D72C 20528900 */ .word 0x00895220
     /* 55D8B0 0065D730 10973D00 */ .word ProcessAI__8CTrailerFRUi

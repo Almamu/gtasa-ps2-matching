@@ -503,7 +503,7 @@ glabel func_005238D0
     /* 424150 00523FD0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 424154 00523FD4 2D804000 */  daddu      $s0, $v0, $zero
     /* 424158 00523FD8 B4E02CC4 */  lwc1       $f12, %lo(D_006FE0B4)($at)
-    /* 42415C 00523FDC 1C0E050C */  jal        func_00143870
+    /* 42415C 00523FDC 1C0E050C */  jal        UpdateMovingCollision__11CAutomobileFf
     /* 424160 00523FE0 2D200002 */   daddu     $a0, $s0, $zero
     /* 424164 00523FE4 FA050010 */  b          .L005257D0
     /* 424168 00523FE8 2D100000 */   daddu     $v0, $zero, $zero

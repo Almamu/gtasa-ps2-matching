@@ -539,7 +539,7 @@ glabel func_00146610
     /* 46F5C 00146DDC 02CB1746 */   mul.s     $f12, $f25, $f23
     /* 46F60 00146DE0 2D208002 */  daddu      $a0, $s4, $zero
     /* 46F64 00146DE4 2D284002 */  daddu      $a1, $s2, $zero
-    /* 46F68 00146DE8 8C15050C */  jal        func_00145630
+    /* 46F68 00146DE8 8C15050C */  jal        dmgDrawCarCollidingParticles__11CAutomobileFRC7CVectorf11eWeaponType
     /* 46F6C 00146DEC 2D300002 */   daddu     $a2, $s0, $zero
   .L00146DF0:
     /* 46F70 00146DF0 1400838E */  lw         $v1, 0x14($s4)

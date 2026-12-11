@@ -27,7 +27,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CF84 0065CE04 10811600 */ .word func_00168110
     /* 55CF88 0065CE08 00871600 */ .word func_00168700
     /* 55CF8C 0065CE0C 509E3C00 */ .word PreRender__13CMonsterTruckFv
-    /* 55CF90 0065CE10 10421500 */ .word func_00154210
+    /* 55CF90 0065CE10 10421500 */ .word Render__11CAutomobileFv
     /* 55CF94 0065CE14 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55CF98 0065CE18 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55CF9C 0065CE1C C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
@@ -50,8 +50,8 @@ dlabel __vt__13CMonsterTruck
     /* 55CFE0 0065CE60 00EA1500 */ .word IsDoorMissing__11CAutomobileCFUi
     /* 55CFE4 0065CE64 C0551400 */ .word IsOpenTopCar__11CAutomobileCFv
     /* 55CFE8 0065CE68 20651500 */ .word RemoveRefsToVehicle__11CAutomobileFP7CEntity
-    /* 55CFEC 0065CE6C A05A1500 */ .word func_00155AA0
-    /* 55CFF0 0065CE70 C0601500 */ .word func_001560C0
+    /* 55CFEC 0065CE6C A05A1500 */ .word BlowUpCar__11CAutomobileFP7CEntityUc
+    /* 55CFF0 0065CE70 C0601500 */ .word BlowUpCarCutSceneNoExtras__11CAutomobileFbbbb
     /* 55CFF4 0065CE74 60A33C00 */ .word SetUpWheelColModel__13CMonsterTruckFP9CColModel
     /* 55CFF8 0065CE78 70A33C00 */ .word BurstTyre__13CMonsterTruckFUcb
     /* 55CFFC 0065CE7C B0731500 */ .word IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
@@ -61,7 +61,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D00C 0065CE8C 90481400 */ .word AddMovingCollisionSpeed__11CAutomobileFR7CVector
     /* 55D010 0065CE90 106A1500 */ .word Fix__11CAutomobileFv
     /* 55D014 0065CE94 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
-    /* 55D018 0065CE98 F0B61500 */ .word func_0015B6F0
+    /* 55D018 0065CE98 F0B61500 */ .word DoBurstAndSoftGroundRatios__11CAutomobileFv
     /* 55D01C 0065CE9C F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55D020 0065CEA0 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D024 0065CEA4 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
@@ -72,7 +72,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D038 0065CEB8 90A21500 */ .word GetTowBarPos__11CAutomobileFR7CVectorbP8CVehicle
     /* 55D03C 0065CEBC E0A51500 */ .word SetTowLink__11CAutomobileFP8CVehicleb
     /* 55D040 0065CEC0 C0A81500 */ .word BreakTowLink__11CAutomobileFv
-    /* 55D044 0065CEC4 E0DE1500 */ .word func_0015DEE0
+    /* 55D044 0065CEC4 E0DE1500 */ .word FindWheelWidth__11CAutomobileFb
     /* 55D048 0065CEC8 20518900 */ .word 0x00895120
     /* 55D04C 0065CECC 20528900 */ .word 0x00895220
     /* 55D050 0065CED0 F0D71400 */ .word ProcessAI__11CAutomobileFRUi

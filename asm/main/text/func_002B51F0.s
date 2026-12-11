@@ -2103,11 +2103,11 @@ glabel func_002B51F0
     /* 1B71E8 002B7068 8038090C */  jal        func_0024E200
     /* 1B71EC 002B706C 00000000 */   nop
     /* 1B71F0 002B7070 A0004CC6 */  lwc1       $f12, 0xA0($s2)
-    /* 1B71F4 002B7074 6900043C */  lui        $a0, %hi(D_0068AC20)
-    /* 1B71F8 002B7078 20AC8424 */  addiu      $a0, $a0, %lo(D_0068AC20)
+    /* 1B71F4 002B7074 6900043C */  lui        $a0, %hi(mod_Buoyancy)
+    /* 1B71F8 002B7078 20AC8424 */  addiu      $a0, $a0, %lo(mod_Buoyancy)
     /* 1B71FC 002B707C 2D284002 */  daddu      $a1, $s2, $zero
     /* 1B7200 002B7080 7802A627 */  addiu      $a2, $sp, 0x278
-    /* 1B7204 002B7084 3490050C */  jal        func_001640D0
+    /* 1B7204 002B7084 3490050C */  jal        ProcessBuoyancy__9cBuoyancyFP9CPhysicalfP7CVectorP7CVector
     /* 1B7208 002B7088 6802A727 */   addiu     $a3, $sp, 0x268
     /* 1B720C 002B708C C8004010 */  beqz       $v0, .L002B73B0
     /* 1B7210 002B7090 00000000 */   nop

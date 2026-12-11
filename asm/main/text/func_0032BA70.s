@@ -27,7 +27,7 @@ glabel func_0032BA70
     /* 22BC28 0032BAA8 2D200002 */  daddu      $a0, $s0, $zero
     /* 22BC2C 0032BAAC 10060626 */  addiu      $a2, $s0, 0x610
     /* 22BC30 0032BAB0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 22BC34 0032BAB4 54F1050C */  jal        func_0017C550
+    /* 22BC34 0032BAB4 54F1050C */  jal        DoHeadLightBeam__8CVehicleFiR7CMatrixUc
     /* 22BC38 0032BAB8 01000724 */   addiu     $a3, $zero, 0x1
     /* 22BC3C 0032BABC 00000000 */  nop
   .L0032BAC0:

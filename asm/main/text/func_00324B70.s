@@ -18,10 +18,10 @@ glabel func_00324B70
     /* 224D04 00324B84 2000B07F */  sq         $s0, 0x20($sp)
     /* 224D08 00324B88 2D888000 */  daddu      $s1, $a0, $zero
     /* 224D0C 00324B8C 1000B4E7 */  swc1       $f20, 0x10($sp)
-    /* 224D10 00324B90 6900043C */  lui        $a0, %hi(D_0068AC20)
+    /* 224D10 00324B90 6900043C */  lui        $a0, %hi(mod_Buoyancy)
     /* 224D14 00324B94 A0002CC6 */  lwc1       $f12, 0xA0($s1)
-    /* 224D18 00324B98 20AC8424 */  addiu      $a0, $a0, %lo(D_0068AC20)
-    /* 224D1C 00324B9C 3490050C */  jal        func_001640D0
+    /* 224D18 00324B98 20AC8424 */  addiu      $a0, $a0, %lo(mod_Buoyancy)
+    /* 224D1C 00324B9C 3490050C */  jal        ProcessBuoyancy__9cBuoyancyFP9CPhysicalfP7CVectorP7CVector
     /* 224D20 00324BA0 2D282002 */   daddu     $a1, $s1, $zero
     /* 224D24 00324BA4 B8014010 */  beqz       $v0, .L00325288
     /* 224D28 00324BA8 00000000 */   nop

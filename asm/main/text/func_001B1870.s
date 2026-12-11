@@ -432,12 +432,12 @@ glabel func_001B1870
     /* B2038 001B1EB8 2D280000 */   daddu     $a1, $zero, $zero
     /* B203C 001B1EBC 00000000 */  nop
   .L001B1EC0:
-    /* B2040 001B1EC0 6900043C */  lui        $a0, %hi(D_0068AC20)
+    /* B2040 001B1EC0 6900043C */  lui        $a0, %hi(mod_Buoyancy)
     /* B2044 001B1EC4 A0004CC6 */  lwc1       $f12, 0xA0($s2)
-    /* B2048 001B1EC8 20AC8424 */  addiu      $a0, $a0, %lo(D_0068AC20)
+    /* B2048 001B1EC8 20AC8424 */  addiu      $a0, $a0, %lo(mod_Buoyancy)
     /* B204C 001B1ECC 2D284002 */  daddu      $a1, $s2, $zero
     /* B2050 001B1ED0 3001A627 */  addiu      $a2, $sp, 0x130
-    /* B2054 001B1ED4 3490050C */  jal        func_001640D0
+    /* B2054 001B1ED4 3490050C */  jal        ProcessBuoyancy__9cBuoyancyFP9CPhysicalfP7CVectorP7CVector
     /* B2058 001B1ED8 2001A727 */   addiu     $a3, $sp, 0x120
     /* B205C 001B1EDC 32004010 */  beqz       $v0, .L001B1FA8
     /* B2060 001B1EE0 00000000 */   nop

@@ -51,7 +51,7 @@ dlabel __vt__5CHeli
     /* 55C864 0065C6E4 C0551400 */ .word IsOpenTopCar__11CAutomobileCFv
     /* 55C868 0065C6E8 20651500 */ .word RemoveRefsToVehicle__11CAutomobileFP7CEntity
     /* 55C86C 0065C6EC 70FB2F00 */ .word BlowUpCar__5CHeliFP7CEntityUc
-    /* 55C870 0065C6F0 C0601500 */ .word func_001560C0
+    /* 55C870 0065C6F0 C0601500 */ .word BlowUpCarCutSceneNoExtras__11CAutomobileFbbbb
     /* 55C874 0065C6F4 70003000 */ .word SetUpWheelColModel__5CHeliFP9CColModel
     /* 55C878 0065C6F8 80003000 */ .word BurstTyre__5CHeliFUcb
     /* 55C87C 0065C6FC B0731500 */ .word IsRoomForPedToLeaveCar__11CAutomobileFUiP7CVector
@@ -61,7 +61,7 @@ dlabel __vt__5CHeli
     /* 55C88C 0065C70C 90481400 */ .word AddMovingCollisionSpeed__11CAutomobileFR7CVector
     /* 55C890 0065C710 20D72F00 */ .word Fix__5CHeliFv
     /* 55C894 0065C714 60D72F00 */ .word SetupDamageAfterLoad__5CHeliFv
-    /* 55C898 0065C718 F0B61500 */ .word func_0015B6F0
+    /* 55C898 0065C718 F0B61500 */ .word DoBurstAndSoftGroundRatios__11CAutomobileFv
     /* 55C89C 0065C71C F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55C8A0 0065C720 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55C8A4 0065C724 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
@@ -72,7 +72,7 @@ dlabel __vt__5CHeli
     /* 55C8B8 0065C738 90A21500 */ .word GetTowBarPos__11CAutomobileFR7CVectorbP8CVehicle
     /* 55C8BC 0065C73C E0A51500 */ .word SetTowLink__11CAutomobileFP8CVehicleb
     /* 55C8C0 0065C740 C0A81500 */ .word BreakTowLink__11CAutomobileFv
-    /* 55C8C4 0065C744 E0DE1500 */ .word func_0015DEE0
+    /* 55C8C4 0065C744 E0DE1500 */ .word FindWheelWidth__11CAutomobileFb
     /* 55C8C8 0065C748 20518900 */ .word 0x00895120
     /* 55C8CC 0065C74C 20528900 */ .word 0x00895220
     /* 55C8D0 0065C750 F0D71400 */ .word ProcessAI__11CAutomobileFRUi

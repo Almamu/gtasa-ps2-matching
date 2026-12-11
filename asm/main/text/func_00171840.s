@@ -47,8 +47,8 @@ glabel func_00171840
     /* 71A48 001718C8 2D808002 */  daddu      $s0, $s4, $zero
   .L001718CC:
     /* 71A4C 001718CC A0008CC6 */  lwc1       $f12, 0xA0($s4)
-    /* 71A50 001718D0 6900043C */  lui        $a0, %hi(D_0068AC20)
-    /* 71A54 001718D4 20AC8424 */  addiu      $a0, $a0, %lo(D_0068AC20)
+    /* 71A50 001718D0 6900043C */  lui        $a0, %hi(mod_Buoyancy)
+    /* 71A54 001718D4 20AC8424 */  addiu      $a0, $a0, %lo(mod_Buoyancy)
     /* 71A58 001718D8 2D288002 */  daddu      $a1, $s4, $zero
     /* 71A5C 001718DC F004A627 */  addiu      $a2, $sp, 0x4F0
     /* 71A60 001718E0 E004A727 */  addiu      $a3, $sp, 0x4E0

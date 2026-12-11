@@ -116,7 +116,6 @@ static const float PLAYERCAR_WHEELSTEER_MULT = 0.6f;
 static const float KART_WHEEL_WIDTH_MULT = 3.0f;
 static const float CEMENT_TILT_ANGLE = -0.17453294f;
 static const float CEMENT_ROT_SPEED_MULT = 0.02f;
-static const float CAR_STEER_SMOOTH_RATE = 0.2f;
 // PC's mouse steering (Android has none of it, so no names), as Bike.cpp's and QuadBike.cpp's
 // real name unknown: named from its use in the mouse steering of ProcessControlInputs (was fConst_87105c)
 static const float CAR_MOUSE_STEER_MULT = -0.0035f;
@@ -624,7 +623,7 @@ void CAutomobile::SetupSuspensionLines()
 void CAutomobile::HydraulicControl()
 {
     CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);
-    float fWheelRad = pModelInfo->m_wheelScale * 0.5f;
+    float fWheelRad = 0.5f * pModelInfo->GetWheelScale(true);
     float aWheelColPts[MAX_WHEELS];
 
     if (GetStatus() != STATUS_PLAYER)
@@ -704,9 +703,9 @@ void CAutomobile::HydraulicControl()
         m_aSpecialHydraulicData[m_nSpecialColModel].fJackedLower = fJackedLower;
 
         m_aSpecialHydraulicData[m_nSpecialColModel].fStoppedUpper =
-            fStdUpper - (1.0f - HYDRAULIC_CRAWL_LENGTH_MULT) * fStdLength * 0.5f;
+            fStdUpper - (1.0f - HYDRAULIC_CRAWL_LENGTH_MULT) * 0.5f * fStdLength;
         m_aSpecialHydraulicData[m_nSpecialColModel].fStoppedLower =
-            fStdLower + (1.0f - HYDRAULIC_CRAWL_LENGTH_MULT) * fStdLength * 0.5f;
+            fStdLower + (1.0f - HYDRAULIC_CRAWL_LENGTH_MULT) * 0.5f * fStdLength;
 
         fLowestSphereZ = fWheelRad + fLowestSphereZ;
         if (m_aSpecialHydraulicData[m_nSpecialColModel].fStoppedLower > fLowestSphereZ - HYDRAULIC_MIN_OVERLAP)
@@ -728,7 +727,7 @@ void CAutomobile::HydraulicControl()
     }
 
     bool bResetHistory = false;
-    if (m_nSuspensionHydraulics < CRAWL_COUNTER && fPrevSpeed > MAX_RESTING_SPEED && GetGasPedal() != 0.0f)
+    if (m_nSuspensionHydraulics < CRAWL_COUNTER && fPrevSpeed > MAX_RESTING_SPEED && GetGasPedal())
     {
         if (m_nSuspensionHydraulics == 0)
         {
@@ -742,8 +741,7 @@ void CAutomobile::HydraulicControl()
     else if (m_nSuspensionHydraulics > 0 && m_nSuspensionHydraulics < ACTIVE_COUNTER + 1 &&
              fPrevSpeed < MAX_LOWER_SPEED)
     {
-        m_nSuspensionHydraulics--;
-        if (m_nSuspensionHydraulics == 0)
+        if (--m_nSuspensionHydraulics == 0)  // the decremented value tested on the PS2 (0x142D00)
             m_VehicleAudioEntity.AddAudioEvent(AUDIO_EVENT_SUSPENSION_OFF, 0.0f);
     }
 
@@ -764,10 +762,10 @@ void CAutomobile::HydraulicControl()
 
                 posn.z += fJackedUpper;
                 pColData->m_pLineArray[i].m_vecStart = posn;
-                posn.z -= fWheelRad + fJackedLength;
+                posn.z -= fJackedLength + fWheelRad;
                 pColData->m_pLineArray[i].m_vecEnd = posn;
                 m_fSuspensionLength[i] = fJackedLength;
-                m_fLineLength[i] = fWheelRad + fJackedLength;
+                m_fLineLength[i] = fJackedLength + fWheelRad;
 
                 if (m_aWheelRatios[i] < BILLS_EXTENSION_LIMIT)
                 {
@@ -775,9 +773,10 @@ void CAutomobile::HydraulicControl()
                     if (m_aWheelRatios[i] > BILLS_EXTENSION_LIMIT)
                         m_aWheelRatios[i] = BILLS_EXTENSION_LIMIT;
                 }
+
+                bResetHistory = true;  // in the loop on the PS2 (0x142E84)
             }
 
-            bResetHistory = true;
             m_VehicleAudioEntity.AddAudioEvent(AUDIO_EVENT_SUSPENSION_TRIGGER, 0.0f);
         }
         else
@@ -790,10 +789,10 @@ void CAutomobile::HydraulicControl()
 
                 posn.z += fStdUpper;
                 pColData->m_pLineArray[i].m_vecStart = posn;
-                posn.z -= fWheelRad + fStdLength;
+                posn.z -= fStdLength + fWheelRad;
                 pColData->m_pLineArray[i].m_vecEnd = posn;
                 m_fSuspensionLength[i] = fStdLength;
-                m_fLineLength[i] = fWheelRad + fStdLength;
+                m_fLineLength[i] = fStdLength + fWheelRad;
 
                 if (m_aWheelRatios[i] < BILLS_EXTENSION_LIMIT)
                 {
@@ -852,8 +851,8 @@ void CAutomobile::HydraulicControl()
                 if (fControlArray[i] > 1.0f)
                     fControlArray[i] = 1.0f;
 
-                fNewUpper = fJackedUpper + (fStdUpper - fJackedUpper) * fControlArray[i];
-                fNewLength = fJackedLength + (fStdLength - fJackedLength) * fControlArray[i];
+                fNewUpper = fJackedUpper + fControlArray[i] * (fStdUpper - fJackedUpper);
+                fNewLength = fJackedLength + fControlArray[i] * (fStdLength - fJackedLength);
 
                 aWheelColPts[i] = pColData->m_pLineArray[i].m_vecStart.z - m_aWheelRatios[i] * m_fLineLength[i];
 
@@ -861,7 +860,7 @@ void CAutomobile::HydraulicControl()
 
                 posn.z += fNewUpper;
                 pColData->m_pLineArray[i].m_vecStart = posn;
-                posn.z -= fWheelRad + fNewLength;
+                posn.z -= fNewLength + fWheelRad;
 
                 if (CMaths::Abs(posn.z - pColData->m_pLineArray[i].m_vecEnd.z) > CMaths::Abs(fMaxLineEndDelta))
                     fMaxLineEndDelta = posn.z - pColData->m_pLineArray[i].m_vecEnd.z;
@@ -869,7 +868,7 @@ void CAutomobile::HydraulicControl()
                 pColData->m_pLineArray[i].m_vecEnd = posn;
 
                 m_fSuspensionLength[i] = fNewLength;
-                m_fLineLength[i] = fWheelRad + fNewLength;
+                m_fLineLength[i] = fNewLength + fWheelRad;
 
                 if (m_aWheelRatios[i] < BILLS_EXTENSION_LIMIT)
                 {
@@ -905,8 +904,8 @@ void CAutomobile::HydraulicControl()
                 if (fControlArray[i] > 1.0f)
                     fControlArray[i] = 1.0f;
 
-                fNewUpper = fStdUpper + (fJackedUpper - fStdUpper) * fControlArray[i];
-                fNewLength = fStdLength + (fJackedLength - fStdLength) * fControlArray[i];
+                fNewUpper = fStdUpper + fControlArray[i] * (fJackedUpper - fStdUpper);
+                fNewLength = fStdLength + fControlArray[i] * (fJackedLength - fStdLength);
 
                 // the bracketed product is one more paren node, which renumbers C2's pointer temporaries: the four
                 // loops' products order their two member reads by those numbers mod 4 (the commute log)
@@ -916,7 +915,7 @@ void CAutomobile::HydraulicControl()
 
                 posn.z += fNewUpper;
                 pColData->m_pLineArray[i].m_vecStart = posn;
-                posn.z -= fWheelRad + fNewLength;
+                posn.z -= fNewLength + fWheelRad;
 
                 if (CMaths::Abs(posn.z - pColData->m_pLineArray[i].m_vecEnd.z) > CMaths::Abs(fMaxLineEndDelta))
                     fMaxLineEndDelta = posn.z - pColData->m_pLineArray[i].m_vecEnd.z;
@@ -924,7 +923,7 @@ void CAutomobile::HydraulicControl()
                 pColData->m_pLineArray[i].m_vecEnd = posn;
 
                 m_fSuspensionLength[i] = fNewLength;
-                m_fLineLength[i] = fWheelRad + fNewLength;
+                m_fLineLength[i] = fNewLength + fWheelRad;
 
                 if (m_aWheelRatios[i] < BILLS_EXTENSION_LIMIT)
                 {
@@ -935,9 +934,12 @@ void CAutomobile::HydraulicControl()
             }
         }
 
-        if (fJackedLower - fStdLower != 0.0f && CMaths::Abs(fMaxLineEndDelta / (fJackedLower - fStdLower)) > 0.01)
+        // a float compare on the PS2 (0x1435D8)
+        if (fJackedLower - fStdLower != 0.0f && CMaths::Abs(fMaxLineEndDelta / (fJackedLower - fStdLower)) > 0.01f)
         {
-            fOldLowerPos = (fMaxLineEndDelta + (fJackedLower - fStdLower)) * 0.5f / (fJackedLower - fStdLower);
+            // the PS2 keeps the position in fMaxLineEndDelta's register (0x143618)
+            fMaxLineEndDelta = 0.5f * (fMaxLineEndDelta + (fJackedLower - fStdLower)) / (fJackedLower - fStdLower);
+            fOldLowerPos = fMaxLineEndDelta;
             if (fOldLowerPos < 0.0f)
                 fOldLowerPos = 0.0f;
             else if (fOldLowerPos > 1.0f)
@@ -949,11 +951,11 @@ void CAutomobile::HydraulicControl()
             static float TRIGGER_MOVEMENT_DOWN = 0.05f;
             static float TRIGGER_MOVEMENT_UP = 0.05f;
             static float TRIGGER_MOVEMENT_UP_SLOW = 0.025f;
-            if (fOldLowerPos < 0.5f - CTimer::GetTimeStep() * TRIGGER_MOVEMENT_DOWN)
+            if (fOldLowerPos < 0.5f - TRIGGER_MOVEMENT_DOWN * CTimer::GetTimeStep())
                 m_VehicleAudioEntity.AddAudioEvent(AUDIO_EVENT_SUSPENSION_HYDRAULIC, 0.0f);
-            else if (fOldLowerPos > CTimer::GetTimeStep() * TRIGGER_MOVEMENT_UP + 0.5f)
+            else if (fOldLowerPos > 0.5f + TRIGGER_MOVEMENT_UP * CTimer::GetTimeStep())
                 m_VehicleAudioEntity.AddAudioEvent(AUDIO_EVENT_SUSPENSION_TRIGGER, 0.0f);
-            else if (fOldLowerPos > CTimer::GetTimeStep() * TRIGGER_MOVEMENT_UP_SLOW + 0.5f)
+            else if (fOldLowerPos > 0.5f + TRIGGER_MOVEMENT_UP_SLOW * CTimer::GetTimeStep())
                 m_VehicleAudioEntity.AddAudioEvent(AUDIO_EVENT_SUSPENSION_HYDRAULIC, 0.0f);
         }
     }
@@ -980,12 +982,7 @@ bool CAutomobile::UpdateMovingCollision(float fScriptControl)
 {
     CPad *pPad = NULL;
 
-    if (GetModelIndex() == MODEL_PACKER || GetModelIndex() == MODEL_DOZER || GetModelIndex() == MODEL_DUMPER || GetModelIndex() == MODEL_CEMENT ||
-        GetModelIndex() == MODEL_ANDROM || GetModelIndex() == MODEL_FORKLIFT)
-    {
-        m_nOldSuspensionHydraulics = m_nSuspensionHydraulics;
-    }
-
+    // no m_nOldSuspensionHydraulics update up front on the PS2 (0x143870)
     if (GetStatus() != STATUS_PLAYER)
     {
         if (VehicleCreatedBy != MISSION_VEHICLE || fScriptControl < 0.0f)
@@ -997,10 +994,18 @@ bool CAutomobile::UpdateMovingCollision(float fScriptControl)
     }
     else
     {
-        if (pDriver == NULL || !pDriver->IsPlayer() || CGameLogic::GameState != CGameLogic::GAMESTATE_PLAYING)
-            return false;
+        // two returns on the PS2 (0x143968, 0x143980)
+        if (pDriver && pDriver->IsPlayer())
+        {
+            if (CGameLogic::GameState != CGameLogic::GAMESTATE_PLAYING)
+                return false;
 
-        pPad = ((CPlayerPed *)pDriver)->GetPadFromPlayer();
+            pPad = ((CPlayerPed *)pDriver)->GetPadFromPlayer();
+        }
+        else
+        {
+            return false;
+        }
     }
 
     if (GetModelIndex() == MODEL_CEMENT || GetModelIndex() == MODEL_FIRELA)
@@ -1008,7 +1013,7 @@ bool CAutomobile::UpdateMovingCollision(float fScriptControl)
         m_nOldSuspensionHydraulics = m_nSuspensionHydraulics;
         if (fScriptControl >= 0.0f)
         {
-            m_nSuspensionHydraulics = DEFAULT_COLLISION_EXTENDLIMIT * fScriptControl;
+            m_nSuspensionHydraulics = fScriptControl * DEFAULT_COLLISION_EXTENDLIMIT;
         }
         else if (pPad)
         {
@@ -1016,20 +1021,21 @@ bool CAutomobile::UpdateMovingCollision(float fScriptControl)
             {
                 m_nSuspensionHydraulics = CMaths::Min(
                     (float)DEFAULT_COLLISION_EXTENDLIMIT,
-                    (float)(m_nSuspensionHydraulics - (int16)(CTimer::GetTimeStep() * (2 * pPad->GetCarGunUpDown()) *
-                                                              DEFAULT_COLLISION_MOVERATE / PAD_STICK_RANGE)));
+                    (float)(m_nSuspensionHydraulics - (int16)(CTimer::GetTimeStep() *
+                                                              (DEFAULT_COLLISION_MOVERATE * (2 * pPad->GetCarGunUpDown())) /
+                                                              PAD_STICK_RANGE)));
             }
             else if (m_nSuspensionHydraulics > 0)
             {
                 m_nSuspensionHydraulics = CMaths::Max(
-                    0.0f, (float)(m_nSuspensionHydraulics - (int16)(CTimer::GetTimeStep() * (pPad->GetCarGunUpDown() + 100) *
-                                                                     DEFAULT_COLLISION_MOVERATE / PAD_STICK_RANGE)));
+                    0.0f, (float)(m_nSuspensionHydraulics - (int16)(DEFAULT_COLLISION_MOVERATE * (pPad->GetCarGunUpDown() + 100) *
+                                                                     CTimer::GetTimeStep() / PAD_STICK_RANGE)));
             }
         }
         return false;
     }
 
-    CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex());
+    CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);  // reloaded on the PS2 (0x143BE0)
     CColModel &colModelDefault = pModelInfo->GetColModel();
     CCollisionData *pColDataDefault = colModelDefault.GetCollisionData();
 
@@ -1049,7 +1055,7 @@ bool CAutomobile::UpdateMovingCollision(float fScriptControl)
         m_nOldSuspensionHydraulics = m_nSuspensionHydraulics;
         if (fScriptControl >= 0.0f)
         {
-            m_nSuspensionHydraulics = DEFAULT_COLLISION_EXTENDLIMIT * fScriptControl;
+            m_nSuspensionHydraulics = fScriptControl * DEFAULT_COLLISION_EXTENDLIMIT;
         }
         else
         {
@@ -1061,7 +1067,7 @@ bool CAutomobile::UpdateMovingCollision(float fScriptControl)
 
             m_nSuspensionHydraulics =
                 MAX(0, m_nSuspensionHydraulics +
-                           (int16)(CTimer::GetTimeStep() * pPad->GetCarGunUpDown() * fMoveRate / PAD_STICK_RANGE));
+                           (int16)(fMoveRate * pPad->GetCarGunUpDown() * CTimer::GetTimeStep() / PAD_STICK_RANGE));
             if (m_nSuspensionHydraulics > DEFAULT_COLLISION_EXTENDLIMIT)
                 m_nSuspensionHydraulics = DEFAULT_COLLISION_EXTENDLIMIT;
         }
@@ -1429,19 +1435,17 @@ void CAutomobile::dmgDrawCarCollidingParticles(const CVector &DamagePosition, fl
         CVector vel(0.0f, 0.0f, 0.0f);
 
         CVector carToDamage = DamagePosition - GetPosition();
-        CVector pos = GetPosition() + carToDamage * 0.7f;
+        CVector pos = GetPosition() + 0.7f * carToDamage;
 
-        CVector moveVec = m_vecMoveSpeed * CTimer::GetTimeStep();
+        CVector moveVec = CTimer::GetTimeStep() * m_vecMoveSpeed;
         float vehSpeed = moveVec.Magnitude();
         int32 numParticles = (int32)(vehSpeed * 4.0f);
-        if (numParticles < 1)
-        {
-            numParticles = 1;
-        }
+        numParticles = MAX(1, numParticles);
 
         for (int32 i = 0; i < numParticles; i++)
         {
-            CVector pos2;  // unused: the DWARF has it with no location
+            // worked out but unused on the PS2 too (0x1458B0)
+            CVector pos2 = pos - (1.0f - (float)i / numParticles) * moveVec;
             g_fx.m_fxSysSmokeHuge->AddParticle(&pos, &vel, 0.0f, &fxMults, FX_NO_ZROT, FX_LIGHT_MULT_FULL,
                                                FX_LIGHT_MULT_LIMIT, 0);
         }
@@ -1449,9 +1453,9 @@ void CAutomobile::dmgDrawCarCollidingParticles(const CVector &DamagePosition, fl
         if (m_vecMoveSpeed.MagnitudeSqr() > 0.25f * 0.25f)
         {
             RwRGBA col = CVehicleModelInfo::GetVehicleColour(m_colour1);
-            col.red = m_lightingFromCollision * col.red;
-            col.green = m_lightingFromCollision * col.green;
-            col.blue = m_lightingFromCollision * col.blue;
+            col.red = col.red * m_lightingFromCollision;
+            col.green = col.green * m_lightingFromCollision;
+            col.blue = col.blue * m_lightingFromCollision;
             g_fx.AddDebris(pos, col, 0.06f, iImpulse / 100 + 1);
         }
     }
@@ -1488,9 +1492,10 @@ void CAutomobile::ProcessCarOnFireAndExplode(bool8 forceExplode)
             }
             else
             {
+                // the PS2 tests MODEL_RCBANDIT twice, here and below (0x145CF0, 0x1462AC)
                 bool8 isRC = false;
                 if (GetModelIndex() == MODEL_RCBARON || GetModelIndex() == MODEL_RCRAIDER || GetModelIndex() == MODEL_RCGOBLIN ||
-                    GetModelIndex() == MODEL_RCBANDIT || GetModelIndex() == MODEL_RCTIGER)
+                    GetModelIndex() == MODEL_RCBANDIT || GetModelIndex() == MODEL_RCTIGER || GetModelIndex() == MODEL_RCBANDIT)
                     isRC = true;
 
                 if (m_statusWhenEngineBlown == 1 || isRC)
@@ -1503,7 +1508,12 @@ void CAutomobile::ProcessCarOnFireAndExplode(bool8 forceExplode)
                     m_BlowUpTimer += CTimer::GetTimeElapsedInMilliseconds() * 0.2f;
                 }
 
-                if (!(m_BlowUpTimer > AUTOMOBILE_BURN_TIME_TO_BLOW_UP))
+                // a drowning one blows up at once on the PS2 (0x145E74)
+                if (m_BlowUpTimer > AUTOMOBILE_BURN_TIME_TO_BLOW_UP || m_nVehicleFlags.bIsDrowning)
+                {
+                    BlowUpCar(pEntityThatSetUsOnFire, false);
+                }
+                else
                 {
                     FxPrtMult_c fxMults(0.0f, 0.0f, 0.0f, 0.4f, 1.0f, 1.0f, 0.3f);
 
@@ -1549,24 +1559,24 @@ void CAutomobile::ProcessCarOnFireAndExplode(bool8 forceExplode)
                                                            FX_LIGHT_MULT_LIMIT, false);
                     }
                 }
-                else
-                {
-                    BlowUpCar(pEntityThatSetUsOnFire, false);
-                }
 
-                if (GetStatus() == STATUS_PLAYER || GetStatus() == STATUS_PLAYER_REMOTE)
+                // the other cars' arm first on the PS2 (0x146240)
+                if (GetStatus() != STATUS_PLAYER && GetStatus() != STATUS_PLAYER_REMOTE)
                 {
-                    if (m_fxSysEngFire == NULL && m_BlowUpTimer > AUTOMOBILE_BURN_TIME_TO_ENGINE_FIRE)
-                        triggerFire = 2;
-                }
-                else if (GetModelIndex() != MODEL_RCBARON && GetModelIndex() != MODEL_RCRAIDER && GetModelIndex() != MODEL_RCGOBLIN &&
-                         GetModelIndex() != MODEL_RCBANDIT && GetModelIndex() != MODEL_RCTIGER)
-                {
-                    if (CGeneral::GetRandomNumberInRange(0, 250) < 3)
+                    if (GetModelIndex() != MODEL_RCBARON && GetModelIndex() != MODEL_RCRAIDER &&
+                        GetModelIndex() != MODEL_RCGOBLIN && GetModelIndex() != MODEL_RCBANDIT &&
+                        GetModelIndex() != MODEL_RCTIGER && GetModelIndex() != MODEL_RCBANDIT)
                     {
-                        CExplosion::AddExplosion(this, pEntityThatSetUsOnFire, EXP_TYPE_ROCKET, GetPosition(), 0, true,
-                                                 -1.0f, false);
+                        if (CGeneral::GetRandomNumberInRange(0, 250) < 3)
+                        {
+                            CExplosion::AddExplosion(this, pEntityThatSetUsOnFire, EXP_TYPE_ROCKET, GetPosition(), 0,
+                                                     true, -1.0f, false);
+                        }
                     }
+                }
+                else if (m_fxSysEngFire == NULL && m_BlowUpTimer > AUTOMOBILE_BURN_TIME_TO_ENGINE_FIRE)
+                {
+                    triggerFire = 2;
                 }
             }
         }
@@ -1581,15 +1591,11 @@ void CAutomobile::ProcessCarOnFireAndExplode(bool8 forceExplode)
         {
             CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex());
             CVector engineOffset = pModelInfo->GetPosnOnVehicle(VEHICLE_ENGINE_POSN);
-            RwMatrix *pParentMat = GetRwMatrix();
-
-            if (pParentMat)
-            {
-                if (triggerFire == 1)
-                    m_fxSysEngFire = g_fxMan.CreateFxSystem("fire_car", &engineOffset, pParentMat, false);
-                else if (triggerFire == 2)
-                    m_fxSysEngFire = g_fxMan.CreateFxSystem("fire_large", &engineOffset, pParentMat, false);
-            }
+            // no parent matrix test on the PS2: GetRwMatrix() goes straight to CreateFxSystem (0x1464B8)
+            if (triggerFire == 1)
+                m_fxSysEngFire = g_fxMan.CreateFxSystem("fire_car", &engineOffset, GetRwMatrix(), false);
+            else if (triggerFire == 2)
+                m_fxSysEngFire = g_fxMan.CreateFxSystem("fire_large", &engineOffset, GetRwMatrix(), false);
 
             if (m_fxSysEngFire)
             {
@@ -1636,7 +1642,7 @@ void CAutomobile::ProcessCarOnFireAndExplode(bool8 forceExplode)
 void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEntity, CVector *pVecDamagePos,
                                 CVector *pVecDamageNormal, eWeaponType weaponType)
 {
-    float fPanelDamageMultiplier = 4.0f;
+    float fPanelDamageMultiplier = 1.0f;  // 1 on the PS2 (0x146634)
     bool bDamageDone = false;
     float fAffectHealthMult = 0.333f;
     float fDamageThreshhold = 25.0f;
@@ -1644,7 +1650,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
     if (!m_nVehicleFlags.bCanBeDamaged)
         return;
 
-    if (fImpulse == 0.0f)
+    if (!fImpulse)
     {
         fImpulse = GetDamageImpulseMagnitude();
         nPieceType = GetDamagedPieceType();
@@ -1676,8 +1682,9 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
 
         if (GetVehicleType() == VEHICLE_TYPE_QUADBIKE)
         {
+            // the members themselves on the PS2 (0x1467D0)
             if (CBike::DamageKnockOffRider(this, GetDamageImpulseMagnitude(), GetDamagedPieceType(), GetDamageEntity(),
-                                           *pVecDamagePos, *pVecDamageNormal))
+                                           m_vecDamagePos, m_vecDamageNormal))
                 return;
         }
 
@@ -1700,7 +1707,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
         {
             CPed *pHitPed = (CPed *)pDamageEntity;
             float fPedVelAlongCol =
-                DotProduct(pHitPed->m_extractedVelocity.y * pHitPed->GetMatrix().GetForward(), m_vecDamageNormal);
+                DotProduct(pHitPed->m_extractedVelocity.y * pHitPed->GetMatrix().GetForward(), *pVecDamageNormal);
             if (fPedVelAlongCol < 0.0f)
                 fImpulse = MAX(0.0f, fImpulse + fPedVelAlongCol * pHitPed->m_fMass);
         }
@@ -1708,7 +1715,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
     else
     {
         bool8 bIgnore = false;
-        if (!CanVehicleBeDamaged(pDamageEntity, weaponType, &bIgnore))
+        if (CanVehicleBeDamaged(pDamageEntity, weaponType, &bIgnore) == false)
             return;
     }
 
@@ -1728,7 +1735,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
     if (GetStatus() == STATUS_PLAYER && CStats::GetPercentageProgress() >= 100.0f)
         fImpulse *= 0.5f;
 
-    CVector DamagePosition;
+    CVector DamagePosition(0.0f, 0.0f, 0.0f);  // cleared on the PS2 (0x146AA0)
     UInt32 LightDamage[MAX_LIGHTS];
 
     if (pDamageEntity && (pDamageEntity == m_pTowingVehicle || pDamageEntity == m_pVehicleBeingTowed))
@@ -1746,7 +1753,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
 
         if (GetStatus() == STATUS_PLAYER && fImpulse > 50.0f)
         {
-            uint8 nFreq = MIN(250.0f, fImpulse / m_fMass * 800.0f + 100.0f);
+            uint8 nFreq = MIN(250.0f, 100.0f + 2000.0f * (0.4f * fImpulse) / m_fMass);  // in this order on the PS2 (0x146C18)
             uint16 nLength = 40000 / nFreq;
 
             CPad::GetPad(0)->StartShake(nLength, nFreq, 2000);
@@ -1777,7 +1784,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
 
         if (speedSqr > 0.0004f)
         {
-            dmgDrawCarCollidingParticles(*pVecDamagePos, fAffectHealthMult * fImpulse, weaponType);
+            dmgDrawCarCollidingParticles(*pVecDamagePos, fImpulse * fAffectHealthMult, weaponType);
         }
 
         if (GetMatrix().GetUp().z > 0.0f || speedSqr > 0.3f)
@@ -1787,6 +1794,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             uint32 nDamageChoices = 0;
             float fSideForce = 0.0f;
             float fSideOffset = 0.0f;
+            fPanelDamageMultiplier = 4.0f;  // set here on the PS2 (0x146E20)
 
             switch (nPieceType)
             {
@@ -1800,10 +1808,10 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
 
                 if (fSideOffset > 0.7f ||
                     (fSideOffset > 0.5f && fSideForce < -0.5f && fImpulse > FRONT_DAMAGE_MAG_MIN_WING * m_fMass))
-                    nDamageChoices = DAMAGE_CHOICE_FRONT_RIGHT_WING;
+                    nDamageChoices |= DAMAGE_CHOICE_FRONT_RIGHT_WING;  // |= on the PS2 (0x146FDC)
                 else if (fSideOffset < -0.7f ||
                          (fSideOffset < -0.5f && fSideForce > 0.5f && fImpulse > FRONT_DAMAGE_MAG_MIN_WING * m_fMass))
-                    nDamageChoices = DAMAGE_CHOICE_FRONT_LEFT_WING;
+                    nDamageChoices |= DAMAGE_CHOICE_FRONT_LEFT_WING;
 
                 if (Damage.GetPanelStatus(FRONT_BUMPER) >= DT_PANEL_BASHED &&
                     (fImpulse > FRONT_DAMAGE_MAG_MIN_BONNET * m_fMass ||
@@ -2670,20 +2678,19 @@ void CAutomobile::ProcessBuoyancy()
 {
     CVector CentreOfBuoyancy;
     CVector BuoyancyForce;
-    bool bMessingAboutInWater = false;
+    bool bMessingAboutInWater = false;  // the vortex on the water, on the PS2 (0x149BE0)
 
-    // PC throws the colour away and only the calls are left: the conversions to libGTASA's DWARF's uint8 (Red, Green
-    // and Blue, Automobile.cpp 4123-4125) are dead and cl drops them
+    // libGTASA's DWARF's dummyColor and rgbaSplashWaterColor (lines 4121 and 4128): unused, but the PS2 builds both as
+    // aggregates (cleared, then filled: 0x1497E8, 0x149A20)
+    RwRGBA dummyColor = {0, 0, 0, 0};
     const float COLOR_SCALE = 0.45f;
-    uint8 Red = (CTimeCycle::GetAmbientRed_Obj() + CTimeCycle::GetDirectionalRed() * 0.5f) * (COLOR_SCALE * 255.0f);
+    uint8 Red = (COLOR_SCALE * 255.0f) * (CTimeCycle::GetAmbientRed_Obj() + 0.5f * CTimeCycle::GetDirectionalRed());
     uint8 Green =
-        (CTimeCycle::GetAmbientGreen_Obj() + CTimeCycle::GetDirectionalGreen() * 0.5f) * (COLOR_SCALE * 255.0f);
-    uint8 Blue = (CTimeCycle::GetAmbientBlue_Obj() + CTimeCycle::GetDirectionalBlue() * 0.5f) * (COLOR_SCALE * 255.0f);
+        (COLOR_SCALE * 255.0f) * (CTimeCycle::GetAmbientGreen_Obj() + 0.5f * CTimeCycle::GetDirectionalGreen());
+    uint8 Blue = (COLOR_SCALE * 255.0f) * (CTimeCycle::GetAmbientBlue_Obj() + 0.5f * CTimeCycle::GetDirectionalBlue());
 
     uint8 Alpha = CGeneral::GetRandomNumberInRange(128, 160);
-    // RV: libGTASA declares CRGBA dummyColor and rgbaSplashWaterColor here (DWARF lines 4121 and 4128); declared, each
-    // calls PC's out-of-line CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's function makes no such call, so PC's source
-    // didn't have them
+    RwRGBA rgbaSplashWaterColor = {Red, Green, Blue, Alpha};
 
     if (mod_Buoyancy.ProcessBuoyancy(this, m_fBuoyancyConstant, &CentreOfBuoyancy, &BuoyancyForce))
     {
@@ -2694,12 +2701,13 @@ void CAutomobile::ProcessBuoyancy()
 
         m_nPhysicalFlags.bForceFullWaterCheck = true;
 
+        // a 0.5 floor on the time step on the PS2 (0x149ABC)
         float fBuoyancyFraction =
-            BuoyancyForce.z / (m_fMass * PHYSICAL_GRAVITY * MAX(0.01f, CTimer::GetTimeStep()));
+            BuoyancyForce.z / (PHYSICAL_GRAVITY * m_fMass * MAX(0.5f, CTimer::GetTimeStep()));
 
-        if (m_fBuoyancyConstant < m_fMass * PHYSICAL_GRAVITY)
+        if (m_fBuoyancyConstant < PHYSICAL_GRAVITY * m_fMass)
         {
-            fBuoyancyFraction *= m_fMass * PHYSICAL_GRAVITY / m_fBuoyancyConstant * 1.05f;
+            fBuoyancyFraction *= 1.05f * (PHYSICAL_GRAVITY * m_fMass) / m_fBuoyancyConstant;
         }
 
         if (m_nPhysicalFlags.bExtraHeavy)
@@ -2707,11 +2715,11 @@ void CAutomobile::ProcessBuoyancy()
 
         float fPow = CMaths::Pow(CMaths::Max(0.5f, 1.0f - 0.05f * fBuoyancyFraction), CTimer::GetTimeStep());
 
+        // the vortex hovercraft keeps its speed on water
         if (GetModelIndex() == MODEL_VORTEX && GetMatrix().GetUp().z > 0.3f && !m_nVehicleFlags.bIsDrowning)
-        {
-            // the vortex hovercraft keeps its speed on water
-        }
-        else
+            bMessingAboutInWater = true;
+
+        if (!bMessingAboutInWater)
         {
             m_vecMoveSpeed *= fPow;
             m_vecTurnSpeed *= fPow;
@@ -2748,7 +2756,7 @@ void CAutomobile::ProcessBuoyancy()
         ApplyMoveForce(BuoyancyForce);
         ApplyTurnForce(BuoyancyForce, CentreOfBuoyancy);
 
-        CVector vecOldMoveSpeed;  // unused: the DWARF has it with no location
+        CVector vecOldMoveSpeed = m_vecMoveSpeed;  // unused, but copied on the PS2 (0x149DC4)
 
         if ((GetModelIndex() == MODEL_SEASPAR || GetModelIndex() == MODEL_LEVIATHN) && fBuoyancyFraction < 3.0f &&
             (GetMatrix().GetUp().z > -0.5f || fBuoyancyFraction < 0.6f))
@@ -2877,10 +2885,12 @@ void CAutomobile::ProcessBuoyancy()
 
         m_fBuoyancyConstant = pHandling->fBuoyancyConstant;
 
-        // Android's rgbaSplashWaterColor (155, 155, 185, 196) and rgbaSplashWaterColor2 (white) left no code
+        // Android's splash colours: unused, but the PS2 builds both from initialisers in .sdata (0x14A660)
+        RwRGBA rgbaSplashWaterColor = {155, 155, 185, 196};
+        RwRGBA rgbaSplashWaterColor2 = {255, 255, 255, 255};
         CVector vecWheelSpeed;
         CVector vecWheelPos;
-        float fTemp = 0.0f;  // fTemp and radius: the DWARF's constant 0 locations (4815/4816)
+        float fTemp = 0.0f;
         float radius = 0.0f;
 
         for (int32 i = 0; i < MAX_WHEELS; i++)
@@ -2890,12 +2900,20 @@ void CAutomobile::ProcessBuoyancy()
             {
                 vecWheelPos = m_aWheelColPoints[i].GetPosition() + 0.3f * GetMatrix().GetUp() - GetPosition();
                 vecWheelSpeed = GetSpeed(vecWheelPos);
-                // the rest of the loop body (splash particles, using fTemp and radius) left no code
+                // the splash's size and speed are worked out on the PS2, but no particles are added (0x14A7AC)
+                vecWheelSpeed.z = 0.0f;
+                fTemp = vecWheelSpeed.MagnitudeSqr();
+                if (fTemp > 0.05f * 0.05f)
                 {
-                    // A stand-in for code the PC binary proves was there and neither binary's text recovers (was
-                    // FAKEMATCH #2552), accepted on class K's footing (#3296, 2026-11-20): a block of its own with an
-                    // address-taken local is needed (see above); the local's name and initialiser are guesses
-                    CVector vecSplash(0.0f, 0.0f, 0.0f);
+                    fTemp = CMaths::Sqrt(fTemp);
+                    if (fTemp < 0.15f)
+                        radius = 0.25f * fTemp;
+                    else
+                        radius = 0.75f * fTemp;
+                    if (radius > 0.6f)
+                        radius = 0.6f;
+
+                    vecWheelSpeed = 0.2f * vecWheelSpeed + fTemp * (0.2f * GetMatrix().GetRight());
                 }
             }
         }
@@ -4161,7 +4179,7 @@ void CAutomobile::ProcessHarvester()
     // not const, as libGTASA's DWARF has it (6618): the original has no copy of CMatrix's const GetRight, so PC's
     // unit didn't call it (#3901); a const mat with GetMatrix().GetRight() or m_pMat->GetRight() moves the frame
     CMatrix &mat = GetMatrix();
-    if (m_vecMoveSpeed.Magnitude2D() > 0.01f)
+    if (GetMoveSpeed().Magnitude2D() > 0.01f)  // the accessor on the PS2 (0x14F040)
     {
         if (CTimer::m_FrameCounter & 1)
         {
@@ -4185,7 +4203,9 @@ void CAutomobile::ProcessHarvester()
                             float Up = DotProduct(RelCoors, mat.GetUp());
                             if (ABS(Up) < 4.0f)
                             {
-                                pPed->FlagToDestroyWhenNextProcessed();
+                                // removed and deleted at once on the PS2 (0x14F240)
+                                CWorld::Remove(pPed);
+                                delete pPed;
                                 m_HarvesterTimer = HARVESTER_BODY_PART_FRAMES;
                                 m_VehicleAudioEntity.AddAudioEvent(AUDIO_EVENT_BODY_HARVEST, 0.0f);
                             }
@@ -4327,6 +4347,7 @@ void CAutomobile::ProcessSwingingDoor(int32 index, eDoors DoorID)
     {
         CMatrix matrix(RwFrameGetMatrix(m_aCarNodes[index]), false);
         CVector posn(matrix.GetTranslate());
+        float orien[3] = {};  // unused, but cleared byte by byte on the PS2 (0x14FB4C)
 
         if ((Status == DT_DOOR_INTACT || Status == DT_DOOR_BASHED) && CanDoorsBeDamaged())
         {
@@ -4342,20 +4363,15 @@ void CAutomobile::ProcessSwingingDoor(int32 index, eDoors DoorID)
         {
             CMatrix matrix(RwFrameGetMatrix(m_aCarNodes[index]), false);
             CVector posn(matrix.GetTranslate());
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #1640).
-            // Android's {0.0f, 0.0f, 0.0f} gives the same three stores, but the last DotProduct then
-            // loads m_vecMoveSpeed.x after the forward vector's x, where the original loads it first
-            float orien[3];
-            orien[0] = 0.0f;
-            orien[1] = 0.0f;
-            orien[2] = 0.0f;
+            float orien[3] = {};  // byte by byte on the PS2 (0x14FC38)
 
-            if (DoorID == BONNET && (Door[BONNET].m_nDirn & DOOR_DIRN_MASK) == DOOR_DIRN_POS_Y)
+            // Door[DoorID], not Door[BONNET], on the PS2 (0x14FC5C)
+            if (DoorID == BONNET && (Door[DoorID].m_nDirn & DOOR_DIRN_MASK) == DOOR_DIRN_POS_Y)
             {
                 // libGTASA's 6816: the multiply at :74 ahead of the add at :80 (`BONNET_DRAG_MULT*(0.1f+...)`), and
                 // DotProduct's v1 loads (Vector.h:33:77) are m_vecMoveSpeed's
-                Door[BONNET].m_fAngVel += DotProduct(
-                    m_vecMoveSpeed, BONNET_DRAG_MULT * (0.1f + CMaths::Sin(Door[BONNET].m_fAngle)) * GetMatrix().GetForward());
+                Door[DoorID].m_fAngVel += DotProduct(
+                    m_vecMoveSpeed, BONNET_DRAG_MULT * (0.1f + CMaths::Sin(Door[DoorID].m_fAngle)) * GetMatrix().GetForward());
             }
 
             CVector vecDoorOffset = Multiply3x3(GetMatrix(), posn);
@@ -4372,7 +4388,7 @@ void CAutomobile::ProcessSwingingDoor(int32 index, eDoors DoorID)
             matrix.Translate(posn);
             matrix.UpdateRW();
 
-            if (DoorID == BONNET && Door[BONNET].m_nDoorState == 1 &&
+            if (DoorID == BONNET && Door[DoorID].m_nDoorState == 1 &&
                 DotProduct(m_vecMoveSpeed, GetMatrix().GetForward()) > 0.4f)
             {
                 CPhysical *pBonnet = SpawnFlyingComponent(CAR_BONNET, CG_DOOR);
@@ -4447,8 +4463,8 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
     CMatrix matrix;
     CVector posn, pos;
     CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex());
-    // RV: libGTASA declares unused CRGBA rgbaSplashWaterColor (DWARF line 6917); declared, it calls PC's out-of-line
-    // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it
+    // unused, as libGTASA's DWARF has it (line 6917): the PS2 copies it from an initialiser in .sdata (0x15019C)
+    RwRGBA rgbaSplashWaterColor = {255, 255, 255, 32};
 
     switch (nWheelIndex)
     {
@@ -4538,9 +4554,9 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
     if (pModelInfo->GetWheelModelId() == -1)
     {
         if (bRearWheel)
-            fScale *= pModelInfo->m_wheelScaleRear / pModelInfo->m_wheelScale;
+            fScale *= pModelInfo->GetWheelScale(false) / pModelInfo->GetWheelScale(true);
 
-        fWidth = pModelInfo->m_wheelScale / (m_wheelScale * 0.7f);
+        fWidth = pModelInfo->GetWheelScale(true) / (0.7f * m_wheelScale);
     }
     else
     {
@@ -4555,8 +4571,8 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
         static float COMBINE_MIDDLE_WHEEL_SIZE = 1.7f;
         static float COMBINE_MIDDLE_WHEEL_POS = 0.45f;
 
-        fScale = COMBINE_MIDDLE_WHEEL_SIZE / pModelInfo->m_wheelScale;
-        posn.z += (COMBINE_MIDDLE_WHEEL_SIZE - pModelInfo->m_wheelScaleRear) * COMBINE_MIDDLE_WHEEL_POS;
+        fScale = COMBINE_MIDDLE_WHEEL_SIZE / pModelInfo->GetWheelScale(true);
+        posn.z += COMBINE_MIDDLE_WHEEL_POS * (COMBINE_MIDDLE_WHEEL_SIZE - pModelInfo->GetWheelScale(false));
         if (fRhsWheel < 0.0f)
             fAckermanSteer -= PI;
         fAckermanSteer *= 0.5f;
@@ -4596,7 +4612,7 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
     if (GetModelIndex() == MODEL_KART)
         fWidth *= KART_WHEEL_WIDTH_MULT;
 
-    matrix.SetScale(fScale * fWidth, fScale, fScale);
+    matrix.SetScale(fWidth * fScale, fScale, fScale);
 
     if (GetVehicleType() == VEHICLE_TYPE_HELI)
         matrix.Rotate(0.0f, 0.0f, fAckermanSteer);
@@ -4615,10 +4631,9 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
         if (nWheelNumber > 1) nOppositeWheel = nWheelNumber - 2;
         else nOppositeWheel = nWheelNumber + 2;
 
-        // PC's: the tilt worked out here, with a -1.0f of its own (PLAYERCAR_WHEELTILT_MULT is for the other axles)
-        float fTiltAngle = CMaths::ATan2(
-            (m_aWheelSuspensionHeights[nWheelNumber] - m_aWheelSuspensionHeights[nOppositeWheel]) * fRhsWheel * -1.0f,
-            2.0f * CMaths::Abs(posn.y));
+        // the PS2 takes the height difference first and uses PLAYERCAR_WHEELTILT_MULT (0x1507F8)
+        float fHeightDiff = m_aWheelSuspensionHeights[nWheelNumber] - m_aWheelSuspensionHeights[nOppositeWheel];
+        float fTiltAngle = CMaths::ATan2(fHeightDiff * fRhsWheel * PLAYERCAR_WHEELTILT_MULT, 2.0f * CMaths::Abs(posn.y));
         matrix.RotateY(fTiltAngle);
     }
     else if ((CCheat::IsCheatActive(CCheat::BACKTOTHEFUTURE_CHEAT) || GetModelIndex() == MODEL_VORTEX) &&
@@ -4636,7 +4651,7 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
 
             if (g_surfaceInfos.IsWater(m_aWheelColPoints[nWheelNumber].GetSurfaceTypeB()))
             {
-                if ((CTimer::m_FrameCounter - 1) & 1)
+                if ((CTimer::m_FrameCounter + 3) & 1)  // + 3 on the PS2 (0x150A34)
                 {
                     vel.z += 2.0f;
                     g_fx.m_fxSysWaterSplash->AddParticle(&pos, &vel, 0.0f, &fxMultsWater, FX_NO_ZROT,
@@ -4660,13 +4675,13 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
     else if (!(nOptionFlags & WHEELMATRIX_NO_TILT) && !(bFrontWheel && (pHandling->mFlags & MF_AXLE_F_NOTILT)) &&
              !(bRearWheel && (pHandling->mFlags & MF_AXLE_R_NOTILT)))
     {
-        float fNewOffset = m_fHeightAboveRoad + posn.z - 0.5f * pModelInfo->GetWheelScale(bFrontWheel);
+        float fNewOffset = posn.z + m_fHeightAboveRoad - 0.5f * pModelInfo->GetWheelScale(bFrontWheel);
 
         if ((bFrontWheel && (pHandling->mFlags & MF_AXLE_F_REVERSETILT)) ||
             (bRearWheel && (pHandling->mFlags & MF_AXLE_R_REVERSETILT)))
-            matrix.RotateY(-CMaths::ASin(MIN(1.0f, MAX(-1.0f, fNewOffset * PLAYERCAR_WHEELTILT_MULT * fRhsWheel))));
+            matrix.RotateY(-CMaths::ASin(MIN(1.0f, MAX(-1.0f, fNewOffset * (PLAYERCAR_WHEELTILT_MULT * fRhsWheel)))));
         else
-            matrix.RotateY(CMaths::ASin(MIN(1.0f, MAX(-1.0f, fNewOffset * PLAYERCAR_WHEELTILT_MULT * fRhsWheel))));
+            matrix.RotateY(CMaths::ASin(MIN(1.0f, MAX(-1.0f, fNewOffset * (PLAYERCAR_WHEELTILT_MULT * fRhsWheel)))));
     }
 
     matrix.Translate(posn);
@@ -5418,9 +5433,7 @@ void CAutomobile::Render()
 
     DontUseSmallerRemovalRange = CTimer::GetTimeInMilliseconds() + 3000;  // seen in the last 3 s
 
-    UInt32 alphaTestRef = 1;
-    RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTIONREF, &alphaTestRef);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)1);
+    // no alpha test reference change around the rendering on the PS2 (0x154210)
 
     if (CCheat::IsCheatActive(CCheat::ONLYRENDERWHEELS_CHEAT))
     {
@@ -5485,8 +5498,6 @@ void CAutomobile::Render()
             }
         }
     }
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)alphaTestRef);
 
     if (GetModelIndex() != MODEL_RCBANDIT && GetModelIndex() != -2 && GetModelIndex() != MODEL_RHINO && !m_nVehicleFlags.bIsRCVehicle &&
         GetVehicleAppearance() != APR_HELI)
@@ -5768,7 +5779,12 @@ void CAutomobile::ProcessControlInputs(uint8 CtrlNum)
     // TEST_CAR_LINE_COL_SUB_CHANGE, where a function's static goes), and nothing says what it was called, as Bike.cpp's
     // fBikeSteerSquared
     // real name unknown: named from its use in CAutomobile::ProcessControlInputs (was unk_c1c218)
+    // invented name: a halfword cleared where the PC clears CVehicle::m_nLastControlInput, this function's own static
+    // on the PS2 (0x15519C, in the file's .sbss next to fSteerSquared)
+    static int16 nLastControlInput;
     static float fSteerSquared;
+    // a static on the PS2, in the file's .sdata with this function's other two (0x155184)
+    static float CAR_STEER_SMOOTH_RATE = 0.2f;
     float Forwardness;
     float fSpeed = DotProduct(m_vecMoveSpeed, GetMatrix().GetForward());
     bool bForceBrake = false;
@@ -5785,22 +5801,18 @@ void CAutomobile::ProcessControlInputs(uint8 CtrlNum)
     }
     else
     {
-        SetIsHandbrakeOn(CPad::GetPad(CtrlNum)->GetHandBrake() != 0);
+        SetIsHandbrakeOn(CPad::GetPad(CtrlNum)->GetHandBrake());  // no sign extension on the PS2 (0x15512C)
     }
 
     // PC's: Android steers with GetNewSteeringAmt (touch), and PC with the mouse, when it's on for cars
     // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
     fSteer += (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer) * CAR_STEER_SMOOTH_RATE *
               CTimer::GetTimeStep();
-    CVehicle::m_nLastControlInput = 0;
+    nLastControlInput = 0;
 
 
-    // An (RV) form (was FAKEMATCH #3464): libGTASA's DWARF has CMaths::Clamp inlined here (8424, Android's
-    // `CMaths::Clamp(fSteer, -1.0f, 1.0f)`), whose rows test the minimum first; PC's bytes test the maximum first. PC
-    // never called Clamp: cl 13 writes out every inline a unit calls and LINK keeps one copy, and the original's .text
-    // has no Clamp body (cl's is 45 bytes, `fld val; fcomp minval; ...`), where CMaths::Min (404330) and Max (420800)
-    // have theirs (fmv)
-    fSteer = CMaths::Max(-1.0f, CMaths::Min(1.0f, fSteer));
+    // the macros' branches on the PS2, the lower limit first (0x1551A0)
+    fSteer = MIN(MAX(fSteer, -1.0f), 1.0f);
 
     Forwardness = (CPad::GetPad(CtrlNum)->GetAccelerate() - CPad::GetPad(CtrlNum)->GetBrake()) / 255.0f;
 
@@ -5892,7 +5904,11 @@ void CAutomobile::ProcessControlInputs(uint8 CtrlNum)
         SetGasPedal(0.0f);
     }
 
-    fSteerSquared = fSteer >= 0.0f ? fSteer * fSteer : -(fSteer * fSteer);
+    // stored in each arm on the PS2 (0x15563C)
+    if (fSteer >= 0.0f)
+        fSteerSquared = fSteer * fSteer;
+    else
+        fSteerSquared = -fSteer * fSteer;
 
     SetSteerAngle(fSteerSquared * DEGTORAD(pHandling->fSteeringLock));
 
@@ -5970,7 +5986,7 @@ void CAutomobile::ProcessControlInputs(uint8 CtrlNum)
         float Speed = m_vecMoveSpeed.Magnitude();
         if (Speed > 0.28f)
         {
-            SetMoveSpeed(m_vecMoveSpeed * (0.28f / Speed));
+            SetMoveSpeed(GetMoveSpeed() * (0.28f / Speed));  // the accessor on the PS2 (0x15588C)
         }
     }
 
@@ -6079,8 +6095,7 @@ void CAutomobile::BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene)
 
     CVector Temp;  // unused: libGTASA's DWARF declares it here
 
-    KillPedsInVehicle();
-    KillPedsGettingInVehicle();
+    KillPedsInVehicle();  // no KillPedsGettingInVehicle on the PS2 (0x155D3C)
 
     m_nVehicleFlags.bEngineOn = false;
     OverrideLights = NO_CAR_LIGHT_OVERRIDE;
@@ -6137,15 +6152,16 @@ void CAutomobile::BlowUpCarCutSceneNoExtras(bool bDontShakeCam, bool bDontSpawnS
 
     if (GetVehicleType() == VEHICLE_TYPE_PLANE && GetStatus() != STATUS_PLAYER)
     {
+        // the PS2 compares the cases in this order, from the last up (0x156128)
         switch (AutoPilot.Mission)
         {
         case CAutoPilot::MISSION_PLANE_FLYTOCOORS:
         case CAutoPilot::MISSION_PLANE_ATTACK_PLAYER:
-        case CAutoPilot::MISSION_PLANE_FLYINDIRECTION:
-        case CAutoPilot::MISSION_PLANE_FOLLOW_ENTITY:
-        case CAutoPilot::MISSION_PLANE_ATTACK_PLAYER_POLICE:
         case CAutoPilot::MISSION_PLANE_DOG_FIGHT_ENTITY:
         case CAutoPilot::MISSION_PLANE_DOG_FIGHT_PLAYER:
+        case CAutoPilot::MISSION_PLANE_ATTACK_PLAYER_POLICE:
+        case CAutoPilot::MISSION_PLANE_FLYINDIRECTION:
+        case CAutoPilot::MISSION_PLANE_FOLLOW_ENTITY:
             AutoPilot.Mission = CAutoPilot::MISSION_PLANE_CRASH_AND_BURN;
             return;
         }
@@ -6189,17 +6205,17 @@ void CAutomobile::BlowUpCarCutSceneNoExtras(bool bDontShakeCam, bool bDontSpawnS
         SetDoorDamage(REAR_LEFT_DOOR, bDontSpawnStuff);
         SetDoorDamage(REAR_RIGHT_DOOR, bDontSpawnStuff);
 
-        if (!bDontSpawnStuff)
+        if (bDontSpawnStuff == false)
         {
             SpawnFlyingComponent(CAR_WHEEL_LF, CG_WHEEL);
         }
 
         RpAtomic *pCurrentAtomic = NULL;
-        RpAtomic **ppAtomicData;  // unused: libGTASA's DWARF declares it here
+        RpAtomic **ppAtomicData = &pCurrentAtomic;  // passed on the PS2 (0x156220)
 
         if (!bNoExplosion)
         {
-            RwFrameForAllObjects(m_aCarNodes[CAR_WHEEL_LF], GetCurrentAtomicObjectCB, &pCurrentAtomic);
+            RwFrameForAllObjects(m_aCarNodes[CAR_WHEEL_LF], GetCurrentAtomicObjectCB, ppAtomicData);
             if (pCurrentAtomic)
             {
                 RpAtomicSetFlags(pCurrentAtomic, 0);
@@ -6211,7 +6227,7 @@ void CAutomobile::BlowUpCarCutSceneNoExtras(bool bDontShakeCam, bool bDontSpawnS
     DelayedExplosion = 0;
     BombOnBoard = CARBOMB_NONE;
 
-    if (!bDontShakeCam)
+    if (bDontShakeCam == false)
     {
         TheCamera.CamShake(0.4f, GetPosition().x, GetPosition().y, GetPosition().z);
     }
@@ -6500,14 +6516,16 @@ void CAutomobile::PopPanel(int32 index, ePanels iPanel, bool bSpawnStuff)
 
     if (bSpawnStuff)
     {
-        // the original compares the frame index with ePanels values
-        if (index >= FRONT_BUMPER && index <= REAR_BUMPER)
+        // the original compares the frame index with ePanels values, one at a time on the PS2 (0x156E8C)
+        switch (index)
         {
+        case FRONT_BUMPER:
+        case REAR_BUMPER:
             SpawnFlyingComponent(index, CG_BUMPER);
-        }
-        else
-        {
+            break;
+        default:
             SpawnFlyingComponent(index, CG_PANEL);
+            break;
         }
     }
 
@@ -7227,11 +7245,10 @@ void CAutomobile::DoNitroEffect(float keyframeTime)
         }
     }
 
-    RwMatrix *pParentMat = GetRwMatrix();
-
-    if (m_pFxSysNitro1 == NULL && !inWater1 && pParentMat)
+    // no parent matrix test on the PS2: GetRwMatrix() goes straight to CreateFxSystem (0x159840)
+    if (m_pFxSysNitro1 == NULL && inWater1 == false)
     {
-        m_pFxSysNitro1 = g_fxMan.CreateFxSystem("nitro", &exhaustPos, pParentMat, true);
+        m_pFxSysNitro1 = g_fxMan.CreateFxSystem("nitro", &exhaustPos, GetRwMatrix(), true);
         if (m_pFxSysNitro1)
         {
             m_pFxSysNitro1->SetLocalParticles(true);
@@ -7244,15 +7261,15 @@ void CAutomobile::DoNitroEffect(float keyframeTime)
 
         if (m_pFxSysNitro1->GetPlayStatus() == 0 && inWater1)
             m_pFxSysNitro1->Stop();
-        else if (m_pFxSysNitro1->GetPlayStatus() == 1 && !inWater1)
+        else if (m_pFxSysNitro1->GetPlayStatus() == 1 && inWater1 == false)
             m_pFxSysNitro1->Play();
     }
 
     if (pHandling->mFlags & MF_DOUBLE_EXHAUST)
     {
-        if (m_pFxSysNitro2 == NULL && !inWater1 && pParentMat)
+        if (m_pFxSysNitro2 == NULL && inWater1 == false)
         {
-            m_pFxSysNitro2 = g_fxMan.CreateFxSystem("nitro", &exhaustPos2, pParentMat, true);
+            m_pFxSysNitro2 = g_fxMan.CreateFxSystem("nitro", &exhaustPos2, GetRwMatrix(), true);
             if (m_pFxSysNitro2)
             {
                 m_pFxSysNitro2->SetLocalParticles(true);
@@ -7265,7 +7282,7 @@ void CAutomobile::DoNitroEffect(float keyframeTime)
 
             if (m_pFxSysNitro2->GetPlayStatus() == 0 && inWater2)
                 m_pFxSysNitro2->Stop();
-            else if (m_pFxSysNitro2->GetPlayStatus() == 1 && !inWater2)
+            else if (m_pFxSysNitro2->GetPlayStatus() == 1 && inWater2 == false)
                 m_pFxSysNitro2->Play();
         }
     }
@@ -7365,56 +7382,57 @@ void CAutomobile::TowTruckControl()
     if (GetStatus() != STATUS_PLAYER)
         return;
 
+    // a return on the PS2 (0x159E10)
     CPad *pPad;
-    if (pDriver && pDriver->IsPlayer() && (pPad = ((CPlayerPed *)pDriver)->GetPadFromPlayer()) != NULL)
+    if (!(pDriver && pDriver->IsPlayer() && (pPad = ((CPlayerPed *)pDriver)->GetPadFromPlayer()) != NULL))
+        return;
+
+    if (CMaths::Abs(pPad->GetCarGunUpDown()) > 10.0f)
     {
-        if (CMaths::Abs(pPad->GetCarGunUpDown()) > 10.0f)
-        {
-            uint16 nMinHeight = 0;
-            if (m_pVehicleBeingTowed)
-                nMinHeight = TOWTRUCK_HOIST_UP_LIMIT;
+        uint16 nMinHeight = 0;
+        if (m_pVehicleBeingTowed)
+            nMinHeight = TOWTRUCK_HOIST_UP_LIMIT;
 
-            if (pPad->GetCarGunUpDown() > 0.0f)
-            {
-                m_nSuspensionHydraulics =
-                    MAX(nMinHeight, m_nSuspensionHydraulics - (int16)(CTimer::GetTimeStep() * (pPad->GetCarGunUpDown() *
-                                                                                               TOWTRUCK_HOIST_SPEED_UP)));
-            }
-            else if (m_nSuspensionHydraulics < TOWTRUCK_HOIST_DOWN_LIMIT)
-            {
-                m_nSuspensionHydraulics =
-                    MIN(TOWTRUCK_HOIST_DOWN_LIMIT,
-                        m_nSuspensionHydraulics -
-                            (int16)(CTimer::GetTimeStep() * (pPad->GetCarGunUpDown() * TOWTRUCK_HOIST_SPEED_DOWN)));
-            }
+        if (pPad->GetCarGunUpDown() > 0.0f)
+        {
+            m_nSuspensionHydraulics =
+                MAX(nMinHeight, m_nSuspensionHydraulics -
+                                    (int16)(pPad->GetCarGunUpDown() * TOWTRUCK_HOIST_SPEED_UP * CTimer::GetTimeStep()));
         }
-
-        if (m_nSuspensionHydraulics == TOWTRUCK_HOIST_DOWN_LIMIT && m_pVehicleBeingTowed == NULL)
+        else if (m_nSuspensionHydraulics < TOWTRUCK_HOIST_DOWN_LIMIT)
         {
-            CVector vecTowBarPos(0.0f, 0.0f, 0.0f), vecTowHitchPos(0.0f, 0.0f, 0.0f);
+            m_nSuspensionHydraulics =
+                MIN(TOWTRUCK_HOIST_DOWN_LIMIT,
+                    m_nSuspensionHydraulics -
+                        (int16)(pPad->GetCarGunUpDown() * TOWTRUCK_HOIST_SPEED_DOWN * CTimer::GetTimeStep()));
+        }
+    }
 
-            if (GetTowBarPos(vecTowBarPos, false, this))
+    if (m_nSuspensionHydraulics == TOWTRUCK_HOIST_DOWN_LIMIT && m_pVehicleBeingTowed == NULL)
+    {
+        CVector vecTowBarPos(0.0f, 0.0f, 0.0f), vecTowHitchPos(0.0f, 0.0f, 0.0f);
+
+        if (GetTowBarPos(vecTowBarPos, false, this))
+        {
+            CEntity *ppResults[TOWTRUCK_PICKUP_MAX_FOUND];
+            CEntity *pFoundEntity;  // unused: the DWARF has it with no location
+            int16 nNum, i;
+            CWorld::FindObjectsInRange(vecTowBarPos, 10.0f, true, &nNum, TOWTRUCK_PICKUP_MAX_FOUND, ppResults,
+                                       false, true, false, false, false);
+
+            CVehicle *pVehicle;
+            for (i = 0; i < nNum; i++)
             {
-                CEntity *ppResults[TOWTRUCK_PICKUP_MAX_FOUND];
-                CEntity *pFoundEntity;  // unused: the DWARF has it with no location
-                int16 nNum, i;
-                CWorld::FindObjectsInRange(vecTowBarPos, 10.0f, true, &nNum, TOWTRUCK_PICKUP_MAX_FOUND, ppResults,
-                                           false, true, false, false, false);
-
-                CVehicle *pVehicle;
-                for (i = 0; i < nNum; i++)
+                pVehicle = (CVehicle *)ppResults[i];
+                if (pVehicle != this && pVehicle->GetTowHitchPos(vecTowHitchPos, true, this) &&
+                    !pVehicle->m_nVehicleFlags.bIsLocked)
                 {
-                    pVehicle = (CVehicle *)ppResults[i];
-                    if (pVehicle != this && pVehicle->GetTowHitchPos(vecTowHitchPos, true, this) &&
-                        !pVehicle->m_nVehicleFlags.bIsLocked)
+                    CVector vecDiff = vecTowHitchPos - vecTowBarPos;
+                    if (vecDiff.Magnitude2D() < TOWTRUCK_PICKUP_LIMIT_XY && CMaths::Abs(vecDiff.z) < TOWTRUCK_PICKUP_LIMIT_Z)
                     {
-                        CVector vecDiff = vecTowHitchPos - vecTowBarPos;
-                        if (vecDiff.Magnitude2D() < TOWTRUCK_PICKUP_LIMIT_XY && CMaths::Abs(vecDiff.z) < TOWTRUCK_PICKUP_LIMIT_Z)
-                        {
-                            pVehicle->SetTowLink(this, false);
-                            m_nSuspensionHydraulics -= 100;
-                            return;
-                        }
+                        pVehicle->SetTowLink(this, false);
+                        m_nSuspensionHydraulics -= 100;
+                        return;
                     }
                 }
             }
@@ -7864,7 +7882,8 @@ void CAutomobile::DoBurstAndSoftGroundRatios()
         {
             if (CGeneral::GetRandomNumberInRange(0, 98 + (uint16)(40.0f * fForwardSpeed)) < 100)
             {
-                m_aWheelRatios[i] += (m_fLineLength[i] - m_fSuspensionLength[i]) / m_fLineLength[i] * WHEEL_RATIO_BURST_MULT;
+                // the multiplier first on the PS2 (0x15B858)
+                m_aWheelRatios[i] += WHEEL_RATIO_BURST_MULT * (m_fLineLength[i] - m_fSuspensionLength[i]) / m_fLineLength[i];
                 if (m_aWheelRatios[i] > BILLS_EXTENSION_LIMIT)
                     m_aWheelRatios[i] = BILLS_EXTENSION_LIMIT;
             }
@@ -7879,16 +7898,19 @@ void CAutomobile::DoBurstAndSoftGroundRatios()
             else if (hFlagsLocal & HF_OFFROAD_ABILITIES)
                 fSinkRatio = WHEEL_RATIO_SINK_IN_SAND_OA1;
 
+            // the PS2 multiplies the ratio by the bog-down factor first (0x15B9D4)
             m_aWheelRatios[i] +=
-                (m_fLineLength[i] - m_fSuspensionLength[i]) / m_fLineLength[i] * fSinkRatio *
-                MAX(0.4f, 1.0f - fForwardSpeed / SAND_WHEEL_BOGDOWN_LIMIT * 0.7f - CWeather::WetRoads * 0.7f);
+                (m_fLineLength[i] - m_fSuspensionLength[i]) *
+                (fSinkRatio *
+                 MAX(0.4f, 1.0f - 0.7f * fForwardSpeed / SAND_WHEEL_BOGDOWN_LIMIT - 0.7f * CWeather::WetRoads)) /
+                m_fLineLength[i];
             if (m_aWheelRatios[i] > BILLS_EXTENSION_LIMIT)
                 m_aWheelRatios[i] = BILLS_EXTENSION_LIMIT;
         }
         else if (m_aWheelRatios[i] < 1.0f && m_aWheelColPoints[i].GetSurfaceTypeB() == SURFACE_TYPE_RAILTRACK)
         {
             float fBumpAngle = WHEEL_RATIO_RAILTRACK_BUMP_DIST /
-                               (pModelInfo->GetWheelScale(i == FRONT_LEFT_WHEEL || i == FRONT_RIGHT_WHEEL) * 0.5f);
+                               (0.5f * pModelInfo->GetWheelScale(i == FRONT_LEFT_WHEEL || i == FRONT_RIGHT_WHEEL));
             if (fForwardSpeed > WHEEL_RATIO_RAILTRACK_BUMP_DIST_SPEED)
                 fBumpAngle *= (fForwardSpeed / WHEEL_RATIO_RAILTRACK_BUMP_DIST_SPEED);
 
@@ -7903,7 +7925,7 @@ void CAutomobile::DoBurstAndSoftGroundRatios()
                 (m_aWheelAngularVelocity[i] < 0.0f && fNewWheelAngleFrac > fWheelAngleFrac))
             {
                 float fWheelRatioAdd =
-                    (m_fLineLength[i] - m_fSuspensionLength[i]) / m_fLineLength[i] * WHEEL_RATIO_RAILTRACK_BUMP_MULT;
+                    WHEEL_RATIO_RAILTRACK_BUMP_MULT * (m_fLineLength[i] - m_fSuspensionLength[i]) / m_fLineLength[i];
 
                 m_aWheelRatios[i] = CMaths::Max(m_aWheelRatios[i] - fWheelRatioAdd, 0.2f);
             }
@@ -8238,8 +8260,8 @@ void CAutomobile::ProcessCarWheelPair(int32 nWheel1, int32 nWheel2, float fSteer
             if (TreatAsPlayerForCollisions())
             {
                 fAdhesiveLimit *= g_surfaceInfos.GetWetMultiplier(m_aWheelColPoints[nWheel1].GetSurfaceTypeB());
-                fAdhesiveLimit *= CMaths::Min(2.0f, fTempSuspensionBias * (4.0f * (1.0f - m_aWheelRatios[nWheel1]) *
-                                                                           pHandling->fSuspensionForce));
+                fAdhesiveLimit *= MIN(2.0f, fTempSuspensionBias * (4.0f * (1.0f - m_aWheelRatios[nWheel1]) *
+                                                                   pHandling->fSuspensionForce));
 
                 if ((hFlagsLocal & HF_OFFROAD_ABILITIES_X2) &&
                     g_surfaceInfos.GetAdhesionGroup(m_aWheelColPoints[nWheel1].GetSurfaceTypeB()) > ADHESION_GROUP_ROAD)
@@ -8339,7 +8361,7 @@ void CAutomobile::ProcessCarWheelPair(int32 nWheel1, int32 nWheel2, float fSteer
         }
         else if (m_fTyreTemp > 1.0f)
         {
-            m_fTyreTemp = (m_fTyreTemp - 1.0f) * CMaths::Pow(0.995f, CTimer::GetTimeStep()) + 1.0f;
+            m_fTyreTemp = 1.0f + (m_fTyreTemp - 1.0f) * CMaths::Pow(0.995f, CTimer::GetTimeStep());
         }
     }
 
@@ -8347,7 +8369,7 @@ void CAutomobile::ProcessCarWheelPair(int32 nWheel1, int32 nWheel2, float fSteer
     {
         if (m_aWheelCounts[nWheel1] <= 0.0f)
         {
-            if (bDriveWheels && fDriveForce != 0.0f)
+            if (bDriveWheels && fDriveForce)
             {
                 if (fDriveForce > 0.0f)
                 {
@@ -8370,7 +8392,7 @@ void CAutomobile::ProcessCarWheelPair(int32 nWheel1, int32 nWheel2, float fSteer
 
         if (m_aWheelCounts[nWheel2] <= 0.0f)
         {
-            if (bDriveWheels && fDriveForce != 0.0f)
+            if (bDriveWheels && fDriveForce)
             {
                 if (fDriveForce > 0.0f)
                 {
@@ -8419,8 +8441,9 @@ float CAutomobile::GetCarPitch()
 
 float CAutomobile::FindWheelWidth(bool bRear)
 {
-    float fWidth =
-        ((CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex))->GetWheelScale(!bRear) / 0.7f * 0.25f;
+    // the 0.25 first on the PS2 (0x15DEE4)
+    float fWidth = 0.25f;
+    fWidth *= ((CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex))->GetWheelScale(!bRear) / 0.7f;
 
     if (bRear && (hFlagsLocal & (HF_WHEEL_R_NARROW_X2 | HF_WHEEL_R_NARROW | HF_WHEEL_R_WIDE | HF_WHEEL_R_WIDE_X2)))
     {
@@ -8446,7 +8469,7 @@ float CAutomobile::FindWheelWidth(bool bRear)
             fWidth *= 1.25f;
     }
 
-    if (m_nModelIndex == MODEL_KART)
+    if (GetModelIndex() == MODEL_KART)  // reloaded on the PS2 (0x15E048)
         fWidth *= KART_WHEEL_SKID_MULT;
 
     return fWidth;

@@ -2527,27 +2527,27 @@ glabel PreRender__11CAutomobileFv
     /* 533D8 00153258 8B006210 */  beq        $v1, $v0, .L00153488
     /* 533DC 0015325C 2D208002 */   daddu     $a0, $s4, $zero
     /* 533E0 00153260 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 533E4 00153264 983E050C */  jal        func_0014FA60
+    /* 533E4 00153264 983E050C */  jal        ProcessSwingingDoor__11CAutomobileFi6eDoors
     /* 533E8 00153268 02000624 */   addiu     $a2, $zero, 0x2
     /* 533EC 0015326C 2D208002 */  daddu      $a0, $s4, $zero
     /* 533F0 00153270 08000524 */  addiu      $a1, $zero, 0x8
-    /* 533F4 00153274 983E050C */  jal        func_0014FA60
+    /* 533F4 00153274 983E050C */  jal        ProcessSwingingDoor__11CAutomobileFi6eDoors
     /* 533F8 00153278 03000624 */   addiu     $a2, $zero, 0x3
     /* 533FC 0015327C 2D208002 */  daddu      $a0, $s4, $zero
     /* 53400 00153280 0B000524 */  addiu      $a1, $zero, 0xB
-    /* 53404 00153284 983E050C */  jal        func_0014FA60
+    /* 53404 00153284 983E050C */  jal        ProcessSwingingDoor__11CAutomobileFi6eDoors
     /* 53408 00153288 04000624 */   addiu     $a2, $zero, 0x4
     /* 5340C 0015328C 2D208002 */  daddu      $a0, $s4, $zero
     /* 53410 00153290 09000524 */  addiu      $a1, $zero, 0x9
-    /* 53414 00153294 983E050C */  jal        func_0014FA60
+    /* 53414 00153294 983E050C */  jal        ProcessSwingingDoor__11CAutomobileFi6eDoors
     /* 53418 00153298 05000624 */   addiu     $a2, $zero, 0x5
     /* 5341C 0015329C 2D208002 */  daddu      $a0, $s4, $zero
     /* 53420 001532A0 10000524 */  addiu      $a1, $zero, 0x10
-    /* 53424 001532A4 983E050C */  jal        func_0014FA60
+    /* 53424 001532A4 983E050C */  jal        ProcessSwingingDoor__11CAutomobileFi6eDoors
     /* 53428 001532A8 2D300000 */   daddu     $a2, $zero, $zero
     /* 5342C 001532AC 2D208002 */  daddu      $a0, $s4, $zero
     /* 53430 001532B0 11000524 */  addiu      $a1, $zero, 0x11
-    /* 53434 001532B4 983E050C */  jal        func_0014FA60
+    /* 53434 001532B4 983E050C */  jal        ProcessSwingingDoor__11CAutomobileFi6eDoors
     /* 53438 001532B8 01000624 */   addiu     $a2, $zero, 0x1
     /* 5343C 001532BC 16000010 */  b          .L00153318
     /* 53440 001532C0 2D880000 */   daddu     $s1, $zero, $zero
@@ -2622,7 +2622,7 @@ glabel PreRender__11CAutomobileFv
     /* 5353C 001533BC 2D288002 */  daddu      $a1, $s4, $zero
     /* 53540 001533C0 10098626 */  addiu      $a2, $s4, 0x910
     /* 53544 001533C4 1C098726 */  addiu      $a3, $s4, 0x91C
-    /* 53548 001533C8 C48B050C */  jal        func_00162F10
+    /* 53548 001533C8 C48B050C */  jal        Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector
     /* 5354C 001533CC 7004A827 */   addiu     $t0, $sp, 0x470
     /* 53550 001533D0 56078292 */  lbu        $v0, 0x756($s4)
     /* 53554 001533D4 580780C6 */  lwc1       $f0, 0x758($s4)
@@ -2879,7 +2879,7 @@ glabel PreRender__11CAutomobileFv
     /* 53908 00153788 20018046 */  cvt.s.w    $f4, $f0
     /* 5390C 0015378C 00210446 */  add.s      $f4, $f4, $f4
   .L00153790:
-    /* 53910 00153790 0C9C8387 */  lh         $v1, %gp_rel(D_00664DFC)($gp)
+    /* 53910 00153790 0C9C8387 */  lh         $v1, %gp_rel(DEFAULT_COLLISION_EXTENDLIMIT)($gp)
     /* 53914 00153794 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 53918 00153798 00108244 */  mtc1       $v0, $f2
     /* 5391C 0015379C 01000624 */  addiu      $a2, $zero, 0x1

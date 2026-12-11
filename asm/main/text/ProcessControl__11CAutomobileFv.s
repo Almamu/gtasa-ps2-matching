@@ -789,7 +789,7 @@ glabel ProcessControl__11CAutomobileFv
   .L0014B4A0:
     /* 4B620 0014B4A0 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 4B624 0014B4A4 00608244 */  mtc1       $v0, $f12
-    /* 4B628 0014B4A8 1C0E050C */  jal        func_00143870
+    /* 4B628 0014B4A8 1C0E050C */  jal        UpdateMovingCollision__11CAutomobileFf
     /* 4B62C 0014B4AC 2D208002 */   daddu     $a0, $s4, $zero
     /* 4B630 0014B4B0 33004010 */  beqz       $v0, .L0014B580
     /* 4B634 0014B4B4 00000000 */   nop
@@ -803,7 +803,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B650 0014B4D0 00000000 */   nop
     /* 4B654 0014B4D4 00000000 */  nop
   .L0014B4D8:
-    /* 4B658 0014B4D8 6C67050C */  jal        func_00159DB0
+    /* 4B658 0014B4D8 6C67050C */  jal        TowTruckControl__11CAutomobileFv
     /* 4B65C 0014B4DC 2D208002 */   daddu     $a0, $s4, $zero
     /* 4B660 0014B4E0 27000010 */  b          .L0014B580
     /* 4B664 0014B4E4 00000000 */   nop
@@ -1006,7 +1006,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B948 0014B7C8 03000010 */  b          .L0014B7D8
     /* 4B94C 0014B7CC 430082A2 */   sb        $v0, 0x43($s4)
   .L0014B7D0:
-    /* 4B950 0014B7D0 EC25050C */  jal        func_001497B0
+    /* 4B950 0014B7D0 EC25050C */  jal        ProcessBuoyancy__11CAutomobileFv
     /* 4B954 0014B7D4 2D208002 */   daddu     $a0, $s4, $zero
   .L0014B7D8:
     /* 4B958 0014B7D8 2700A016 */  bnez       $s5, .L0014B878
@@ -2038,7 +2038,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4C834 0014C6B4 2D208002 */   daddu     $a0, $s4, $zero
   .L0014C6B8:
     /* 4C838 0014C6B8 2D286002 */  daddu      $a1, $s3, $zero
-    /* 4C83C 0014C6BC EC16050C */  jal        func_00145BB0
+    /* 4C83C 0014C6BC EC16050C */  jal        ProcessCarOnFireAndExplode__11CAutomobileFUc
     /* 4C840 0014C6C0 2D208002 */   daddu     $a0, $s4, $zero
     /* 4C844 0014C6C4 35048292 */  lbu        $v0, 0x435($s4)
     /* 4C848 0014C6C8 3C160200 */  dsll32     $v0, $v0, 24
@@ -3150,7 +3150,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4D874 0014D6F4 14020324 */  addiu      $v1, $zero, 0x214
     /* 4D878 0014D6F8 03008314 */  bne        $a0, $v1, .L0014D708
     /* 4D87C 0014D6FC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4D880 0014D700 003C050C */  jal        func_0014F000
+    /* 4D880 0014D700 003C050C */  jal        ProcessHarvester__11CAutomobileFv
     /* 4D884 0014D704 00000000 */   nop
   .L0014D708:
     /* 4D888 0014D708 22008486 */  lh         $a0, 0x22($s4)

@@ -477,8 +477,9 @@ public:
     void ConvertBikeDataToGameUnits(tBikeHandlingData *pBikeHand);
     tFlyingHandlingData *GetFlyingPointer(uint8 plane);
     tBoatHandlingData *GetBoatPointer(uint8 boat);
-    bool IsFrontWheelDrive(uint8 vehicle) { return GetPointer(vehicle)->Transmission.m_nDriveType != 'R'; }
-    bool IsRearWheelDrive(uint8 vehicle) { return GetPointer(vehicle)->Transmission.m_nDriveType != 'F'; }
+    // the array itself: the PS2 folds the field's offset into the address (0x15CD40)
+    bool IsFrontWheelDrive(uint8 vehicle) { return m_aHandlingData[vehicle].Transmission.m_nDriveType != 'R'; }
+    bool IsRearWheelDrive(uint8 vehicle) { return m_aHandlingData[vehicle].Transmission.m_nDriveType != 'F'; }
     int32 GetHandlingId(const char *pName);
 };
 
