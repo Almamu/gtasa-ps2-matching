@@ -15,7 +15,8 @@ a symbol rather than an address, and the linker script places each object at its
 | `SLES_525.41` | 11,851 | 27,904 | matching |
 | 8 overlays (`*.PM`) | 862 | 1,847 | all matching |
 
-See [docs/layout.md](docs/layout.md) for what's in the executables and how it was worked out.
+See [docs/layout.md](docs/layout.md) for what's in the executables and how it was worked out, and
+[CONTRIBUTING.md](CONTRIBUTING.md) for the day-to-day loop and how several people work on it at once.
 
 ## Setup
 
@@ -262,6 +263,20 @@ libraries carry the same version strings as 3.0.3's (`PsIIlibgraph 3000`...); 3.
 | `symbol_addrs.<overlay>.txt` | per-overlay names |
 | `symbol_addrs.auto.txt`, `symbol_addrs.<overlay>.auto.txt` | names `tools/auto-match.py` derived (`symbol_aliases*.auto.txt`: folded functions' other names) |
 | `SLES_525.41.syms.ld` | linker symbols derived from the layout (`_overlay_load`, `_end`) |
+
+The generated name files (`*.auto.txt`, `symbol_addrs.overlay-refs.txt`) are one `name = 0xADDRESS;` per line,
+sorted by address: `.gitattributes` merges them line by line (`merge=union`), and `tools/resync.py` sorts them
+again after a merge and reports a name or address that ended up twice.
+
+### Working together
+
+Everything generated is stored so that independent work merges: a unit per file (`config/units/`), constants keyed
+by relocations rather than Metrowerks' numbering, line-merged name files, and `asm/`/`linker/` marked as generated
+(`linguist-generated`, collapsed in pull requests). `python tools/auto-match.py <files>` only rewrites those files'
+units and adds the names their matches give. After a merge or rebase, `python tools/resync.py` resolves conflicts
+in generated files by regenerating them: it reruns auto-match on the files whose source or unit changed since the
+merge base, re-splits, builds every target, and reports any match either side had that's lost and any name
+contradiction (CONTRIBUTING.md).
 
 ### Checks
 

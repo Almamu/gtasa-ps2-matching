@@ -1,0 +1,99 @@
+# Contributing
+
+Several people can work on the decompilation at once. Everything that is generated is stored so that independent
+work merges cleanly, and `tools/resync.py` regenerates whatever doesn't.
+
+## Requirements
+
+- **Your own copy of the game**: the PAL disc of GTA San Andreas, `SLES-52541` (`SYSTEM.CNF` version 1.03). Its image
+  and the files extracted from it are never committed (`*.iso` and `iso/` are ignored): put the image at
+  `SLES-52541.iso` and extract it with `7zz x -oiso SLES-52541.iso`. The build checks every executable against it.
+- **The build tools**: the compilers (Metrowerks CodeWarrior for PS2 3.0b52, ee-gcc 2.95.3), the PS2 SDK parts and
+  Metrowerks' Standard Library, packed in `gtasa-ps2-buildtools.zip`. Download the copy the pipeline uses and check
+  it against `tools/deps-zip.sha256`:
+
+      mkdir -p build
+      curl -fLo build/gtasa-ps2-buildtools.zip "https://gtasa.alma.mu/gtasa-ps2-buildtools.zip?v=$(cut -c1-16 tools/deps-zip.sha256)"
+      echo "$(cat tools/deps-zip.sha256)  build/gtasa-ps2-buildtools.zip" | sha256sum --check && unzip -o build/gtasa-ps2-buildtools.zip
+
+  (`python tools/package-deps.py` makes the zip from a local `deps/` and `tools/compilers/`; it's reproducible.)
+- **Nix with [devenv](https://devenv.sh)**: `devenv shell` (or `direnv allow`) gives Python with splat and spimdisasm,
+  GNU binutils for MIPS and `wibo`, which runs the Windows compilers. Run every tool inside it:
+  `devenv shell -- python tools/build.py`.
+
+## Setup
+
+    devenv shell
+    python tools/build.py --split     # splat every target, then build and compare them (all 9 end in OK)
+
+A fresh clone needs `--split` once. `build/` holds everything built and is never committed.
+
+## The day-to-day loop
+
+1. **Pick a source file** (`src/Game/...`): `python tools/near-misses.py` lists functions whose address is known but
+   whose code doesn't match yet, closest first; `python tools/auto-match.py -v <file>` says why each of a file's
+   functions isn't matched.
+2. **Edit the source** for the PS2 (see the conventions below).
+3. **Match it**: `python tools/auto-match.py <file>` (`--target <overlay> <file>` for an overlay's code). It
+   compiles only that file and rewrites only that file's unit config, `config/units/<target>/<path under src/>.yaml`,
+   and the names its matches give (added to `config/symbol_addrs*.auto.txt`).
+4. **Build everything**: `python tools/build.py --split`. Every target must still end in `OK`; the split deletes the
+   asm of what's now matched and rewrites the linker scripts.
+5. **Commit** the source, that unit's config, the name files, and the regenerated `asm/` and `linker/`
+   (`git add src config asm linker`; `git status` shows exactly what changed).
+
+A header edit is fine: the unit configs name Metrowerks' numbered constants (`@1234`, `speed$22320`) by a relocation
+that refers to them (`Update__6CClockFv+0x34`), not by their number, so other units keep building. Units whose
+functions' code a header edit really changes need `tools/auto-match.py` again (the build says which).
+
+## PS2 conventions
+
+- The sources are the PS2's: make PS2 differences in place, never behind `#ifdef GTA_PS2`, and remove PC-only code.
+- Comment what the game shows that a reader couldn't guess, citing the game's address where it shows
+  (`// the flag itself, no bool (0x10a9a8)`, `// (RpAnimBlendClumpGetAssociation at 0x102460 uses ...)`).
+- Names you invent (no symbol, no PC equivalent) are marked as such (`// 0x032: name invented`, `(invented name)`
+  in `config/symbol_addrs.txt`), so they can be replaced when the real one turns up.
+- After a header edit, build: units whose matched code it changed say so (rerun `tools/auto-match.py` on them).
+
+## Hand-written config
+
+- `config/symbol_addrs.txt` (and `symbol_addrs.<overlay>.txt`): hand-given names, mangled
+  (`NormaliseGameClock__6CClockFv = 0x...; // type:func`). Then `tools/build.py --split` so the asm uses them;
+  overlays take main's names from its last build, so split every target after renaming in main.
+- Splitting a variable or function the analysis merged needs both the symbol (in a `symbol_addrs` file) and a
+  segment entry in the per-symbol config `config/<target>.yaml` (`- [0x..., data, ...]`): the split only makes asm
+  files for the config's entries.
+- The `*.auto.txt` name files, `config/units/`, `asm/` and `linker/` are generated: don't edit them by hand (a unit's
+  `matched` may list variables by hand; auto-match keeps those).
+
+## Conflicts
+
+Unit configs are one file per source file, with sorted contents; the name files merge line by line (`merge=union`
+in `.gitattributes`). So two people working on different files don't conflict. When something generated does
+conflict (the linker scripts, the same unit), don't resolve it by hand: resolve the source conflicts, then
+
+    python tools/resync.py
+
+It takes either side of each generated file, reruns auto-match on the files whose source or unit changed since
+the merge base, dedupes and sorts the name files, re-splits, builds every target, and compares the matched
+symbols with both sides'. It reports any match lost and any name contradiction (one address with two names, one
+name at two addresses), which need a look, and stages the regenerated files. Then review and commit. It also works
+right after a merge commit (it compares with the merge's two parents) and after a rebase (`ORIG_HEAD`, or
+`--base <upstream>`). A lost match means a source change on one side broke the other side's match: fix the source,
+don't drop the match. A contradiction (two people naming one function differently) is fixed in the hand-written
+`config/symbol_addrs*.txt`, then `tools/resync.py` again.
+
+In practice most merges have no conflicts at all: different units are different files, the name files merge line
+by line, and asm files only conflict when both sides change the same lines (two names for the same function).
+
+## What CI checks
+
+`.github/workflows/build.yml` builds every target from the committed `asm/`, `linker/` and unit configs with the
+build tools' zip, without the game, and checks each executable's sha1 against its config. A push to `main` also
+posts progress (`tools/progress.py`) to decompilati.onl.
+
+## Rules
+
+- Never commit `iso/` or any game file, `deps/`, `tools/compilers/` or `build/`.
+- Every commit builds: all 9 targets `OK`.
+- Commit the regenerated `asm/` and `linker/` with the config change that made them.
