@@ -10869,7 +10869,7 @@ SECTIONS
         build/asm/main/text/func_0054BAB0.s.o(.text);
         build/asm/main/text/func_0054BAB8.s.o(.text);
         build/asm/main/text/func_0054BAC0.s.o(.text);
-        build/asm/main/text/exit.s.o(.text);
+        build/asm/main/text/exit_0054BAD0.s.o(.text);
         build/asm/main/text/func_0054BB80.s.o(.text);
         build/asm/main/text/func_0054BC80.s.o(.text);
         build/asm/main/text/func_0054BC90.s.o(.text);
@@ -22604,7 +22604,7 @@ SECTIONS
         build/asm/main/text/func_0054BAB0.s.o(.data);
         build/asm/main/text/func_0054BAB8.s.o(.data);
         build/asm/main/text/func_0054BAC0.s.o(.data);
-        build/asm/main/text/exit.s.o(.data);
+        build/asm/main/text/exit_0054BAD0.s.o(.data);
         build/asm/main/text/func_0054BB80.s.o(.data);
         build/asm/main/text/func_0054BC80.s.o(.data);
         build/asm/main/text/func_0054BC90.s.o(.data);
@@ -34339,7 +34339,7 @@ SECTIONS
         build/asm/main/text/func_0054BAB0.s.o(.rodata);
         build/asm/main/text/func_0054BAB8.s.o(.rodata);
         build/asm/main/text/func_0054BAC0.s.o(.rodata);
-        build/asm/main/text/exit.s.o(.rodata);
+        build/asm/main/text/exit_0054BAD0.s.o(.rodata);
         build/asm/main/text/func_0054BB80.s.o(.rodata);
         build/asm/main/text/func_0054BC80.s.o(.rodata);
         build/asm/main/text/func_0054BC90.s.o(.rodata);
@@ -46079,7 +46079,7 @@ SECTIONS
         build/asm/main/text/func_0054BAB0.s.o(.bss);
         build/asm/main/text/func_0054BAB8.s.o(.bss);
         build/asm/main/text/func_0054BAC0.s.o(.bss);
-        build/asm/main/text/exit.s.o(.bss);
+        build/asm/main/text/exit_0054BAD0.s.o(.bss);
         build/asm/main/text/func_0054BB80.s.o(.bss);
         build/asm/main/text/func_0054BC80.s.o(.bss);
         build/asm/main/text/func_0054BC90.s.o(.bss);

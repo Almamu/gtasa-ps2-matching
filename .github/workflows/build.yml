@@ -22,6 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # paths that differ only in case can't both be checked out on macOS or Windows
+      - name: no case-insensitive path collisions
+        run: |
+          dupes=$(git ls-files | sort -f | uniq -Di)
+          if [ -n "$dupes" ]; then echo "::error::paths that differ only in case:"; echo "$dupes"; exit 1; fi
+
       - uses: cachix/install-nix-action@v31
       - name: cache the Nix store
         uses: nix-community/cache-nix-action@v6

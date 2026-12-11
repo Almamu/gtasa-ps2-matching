@@ -78,6 +78,17 @@ def main() -> None:
         "segments:",
     ]
     total = 0
+    # files whose paths differ only in case can't both exist on a case-insensitive file system (macOS, Windows): a
+    # later one gets its address appended (Exit 0x546018 and exit 0x54BAD0 -> text/Exit, text/exit_0054BAD0); the
+    # symbol keeps its name, only the file is renamed
+    seen: set[str] = set()
+
+    def unique(path: str, addr: int) -> str:
+        if path.lower() in seen:
+            path = f"{path}_{addr:08X}"
+        seen.add(path.lower())
+        return path
+
     for seg in cfg["segments"]:
         if not isinstance(seg, dict):
             # [start, type, name] or [end]
@@ -107,7 +118,7 @@ def main() -> None:
             if kind not in ("bss", "sbss"):
                 syms = [s for i, s in enumerate(syms) if i == 0 or s[1] % 4 == 0]
             for sym, rom, addr in syms:
-                path = f"{name}/{sym}"
+                path = unique(f"{name}/{sym}", addr if addr is not None else rom)
                 if kind in ("bss", "sbss"):
                     out.append(f"      - {{ start: {hex(start)}, type: {kind}, vram: 0x{addr:08X}, name: {path} }}")
                 else:

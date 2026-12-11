@@ -10902,7 +10902,7 @@ segments:
       - [0x44BC30, asm, text/func_0054BAB0]
       - [0x44BC38, asm, text/func_0054BAB8]
       - [0x44BC40, asm, text/func_0054BAC0]
-      - [0x44BC50, asm, text/exit]
+      - [0x44BC50, asm, text/exit_0054BAD0]
       - [0x44BD00, asm, text/func_0054BB80]
       - [0x44BE00, asm, text/func_0054BC80]
       - [0x44BE10, asm, text/func_0054BC90]
