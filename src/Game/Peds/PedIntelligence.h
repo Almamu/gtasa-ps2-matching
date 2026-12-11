@@ -833,10 +833,8 @@ class CPedIntelligence
 public:
     CPedIntelligence(CPed *pPed);
     ~CPedIntelligence();
-    static void *operator new(size_t nSize);
-    static void *operator new(size_t nSize, int32 index);
-    static void operator delete(void *pVoid);
-    static void operator delete(void *pVoid, int32 index);
+    // no operator new or delete of its own on the PS2, which has no ped intelligence pool: CPed's constructor uses the
+    // global new (18fd10)
     float CanSeeEntityWithLights(const CEntity *pTargetEnt, bool bHasSeenEnt) const;
     void ProcessFirst();
     static const int ms_iStaticCounterStuckCount;

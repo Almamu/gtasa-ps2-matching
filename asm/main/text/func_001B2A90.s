@@ -158,7 +158,7 @@ glabel func_001B2A90
   .L001B2CA8:
     /* B2E28 001B2CA8 2D202002 */  daddu      $a0, $s1, $zero
     /* B2E2C 001B2CAC 8000A527 */  addiu      $a1, $sp, 0x80
-    /* B2E30 001B2CB0 48D30C0C */  jal        func_00334D20
+    /* B2E30 001B2CB0 48D30C0C */  jal        RwMatrixScale
     /* B2E34 001B2CB4 01000624 */   addiu     $a2, $zero, 0x1
     /* B2E38 001B2CB8 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* B2E3C 001B2CBC 2D204002 */   daddu     $a0, $s2, $zero

@@ -24,14 +24,14 @@ dlabel __vt__10CPlayerPed
     /* 55C068 0065BEE8 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55C06C 0065BEEC 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55C070 0065BEF0 20CB1900 */ .word Teleport__4CPedF7CVectorUc
-    /* 55C074 0065BEF4 D0C01900 */ .word func_0019C0D0
+    /* 55C074 0065BEF4 D0C01900 */ .word SpecialEntityPreCollisionStuff__4CPedFP9CPhysicalbRbRbRbRb
     /* 55C078 0065BEF8 20C51900 */ .word SpecialEntityCalcCollisionSteps__4CPedFRbRb
     /* 55C07C 0065BEFC 10A71900 */ .word PreRender__4CPedFv
-    /* 55C080 0065BF00 90B91900 */ .word func_0019B990
+    /* 55C080 0065BF00 90B91900 */ .word Render__4CPedFv
     /* 55C084 0065BF04 40062700 */ .word SetupLighting__4CPedFv
     /* 55C088 0065BF08 80072700 */ .word RemoveLighting__4CPedFb
     /* 55C08C 0065BF0C C0D21900 */ .word FlagToDestroyWhenNextProcessed__4CPedFv
-    /* 55C090 0065BF10 B0581900 */ .word func_001958B0
+    /* 55C090 0065BF10 B0581900 */ .word ProcessEntityCollision__4CPedFP7CEntityP9CColPoint
     /* 55C094 0065BF14 10841A00 */ .word Shutdown__11CPopulationFv
     /* 55C098 0065BF18 504D8900 */ .word 0x00894D50
     /* 55C09C 0065BF1C 504E8900 */ .word 0x00894E50

@@ -141,7 +141,6 @@ constants:
   CreateColModel__16CTaskSimpleClimbFv+0x740: 0x00663588
   CreateColModel__16CTaskSimpleClimbFv+0x8b0: 0x00663A98
   CreateColModel__16CTaskSimpleClimbFv+0x998: 0x006635E4
-  CreateColModel__16CTaskSimpleClimbFv+0xc70: 0x00663528
   DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0x34: 0x00668260
   DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0x98: 0x00668268
   DoJetPackEffect__18CTaskSimpleJetPackFP4CPed+0xdc: 0x0066C654
@@ -182,6 +181,7 @@ shared:
   CreateColModel__16CTaskSimpleClimbFv+0x770: 0x00663798
   CreateColModel__16CTaskSimpleClimbFv+0x870: 0x00663590
   CreateColModel__16CTaskSimpleClimbFv+0xc60: 0x00663308
+  CreateColModel__16CTaskSimpleClimbFv+0xc70: 0x00663528
   GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x288: 0x006637E0
   GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x2b0: 0x00663A88
   GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x2f4: 0x00663A58

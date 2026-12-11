@@ -95,7 +95,7 @@ glabel func_00246C90
   .L00246DD0:
     /* 146F50 00246DD0 CCBE090C */  jal        RenderFadingInEntities__9CRendererFv
     /* 146F54 00246DD4 00000000 */   nop
-    /* 146F58 00246DD8 440F8293 */  lbu        $v0, %gp_rel(D_0066C134)($gp)
+    /* 146F58 00246DD8 440F8293 */  lbu        $v0, %gp_rel(bRenderingReflection__8CMirrors)($gp)
     /* 146F5C 00246DDC 32004014 */  bnez       $v0, .L00246EA8
     /* 146F60 00246DE0 7000013C */   lui       $at, %hi(D_006FE689)
     /* 146F64 00246DE4 7000023C */  lui        $v0, %hi(D_006FE93C)

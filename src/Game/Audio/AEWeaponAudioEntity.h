@@ -33,6 +33,7 @@ public:
         m_nLastFlameThrowerFireTimeMs = 0;
         m_nLastSprayCanFireTimeMs = 0;
         m_nLastFireExtFireTimeMs = 0;
+        m_nPS2FlameThrowerIdleGasLoopChannel = -1;  // PS2 (CPed's constructor at 18fdfc)
         m_pFlameThrowerIdleGasLoopSound = NULL;
         m_nLastWeaponPlaneFrequencyIndex = 0;
         m_nLastMiniGunFireTimeMs = 0;

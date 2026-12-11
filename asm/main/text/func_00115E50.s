@@ -138,19 +138,19 @@ glabel func_00115E50
     /* 161A4 00116024 21205100 */  addu       $a0, $v0, $s1
     /* 161A8 00116028 40301000 */  sll        $a2, $s0, 1
     /* 161AC 0011602C 003F023C */  lui        $v0, (0x3F000000 >> 16)
-    /* 161B0 00116030 71000D3C */  lui        $t5, %hi(D_00709600)
+    /* 161B0 00116030 71000D3C */  lui        $t5, %hi(m_fShadowSideY__10CTimeCycle)
     /* 161B4 00116034 00008244 */  mtc1       $v0, $f0
     /* 161B8 00116038 7100033C */  lui        $v1, %hi(m_VectorToSun__10CTimeCycle)
     /* 161BC 0011603C 1400458E */  lw         $a1, 0x14($s2)
-    /* 161C0 00116040 71000E3C */  lui        $t6, %hi(D_007095C0)
+    /* 161C0 00116040 71000E3C */  lui        $t6, %hi(m_fShadowSideX__10CTimeCycle)
     /* 161C4 00116044 C2001546 */  mul.s      $f3, $f0, $f21
     /* 161C8 00116048 7100023C */  lui        $v0, %hi(D_00709484)
     /* 161CC 0011604C 803F073C */  lui        $a3, (0x3F800000 >> 16)
     /* 161D0 00116050 C2670600 */  srl        $t4, $a2, 31
-    /* 161D4 00116054 0096AD25 */  addiu      $t5, $t5, %lo(D_00709600)
+    /* 161D4 00116054 0096AD25 */  addiu      $t5, $t5, %lo(m_fShadowSideY__10CTimeCycle)
     /* 161D8 00116058 80946324 */  addiu      $v1, $v1, %lo(m_VectorToSun__10CTimeCycle)
     /* 161DC 0011605C 84944224 */  addiu      $v0, $v0, %lo(D_00709484)
-    /* 161E0 00116060 C095CE25 */  addiu      $t6, $t6, %lo(D_007095C0)
+    /* 161E0 00116060 C095CE25 */  addiu      $t6, $t6, %lo(m_fShadowSideX__10CTimeCycle)
     /* 161E4 00116064 2D480000 */  daddu      $t1, $zero, $zero
     /* 161E8 00116068 2D500000 */  daddu      $t2, $zero, $zero
     /* 161EC 0011606C 0400A0C4 */  lwc1       $f0, 0x4($a1)

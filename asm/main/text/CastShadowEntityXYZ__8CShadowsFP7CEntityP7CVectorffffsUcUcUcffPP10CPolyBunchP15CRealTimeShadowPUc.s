@@ -139,7 +139,7 @@ glabel CastShadowEntityXYZ__8CShadowsFP7CEntityP7CVectorffffsUcUcUcffPP10CPolyBu
     /* 1B864 0011B6E4 B002A2E7 */  swc1       $f2, 0x2B0($sp)
     /* 1B868 0011B6E8 00000000 */  nop
     /* 1B86C 0011B6EC 00000000 */  nop
-    /* 1B870 0011B6F0 48D30C0C */  jal        func_00334D20
+    /* 1B870 0011B6F0 48D30C0C */  jal        RwMatrixScale
     /* 1B874 0011B6F4 B802A0E7 */   swc1      $f0, 0x2B8($sp)
     /* 1B878 0011B6F8 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 1B87C 0011B6FC 2D20A002 */  daddu      $a0, $s5, $zero

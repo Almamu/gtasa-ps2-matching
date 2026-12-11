@@ -99,6 +99,7 @@
 #include "../Task/TaskAttack.h"
 #include "../Core/ModelIds.h"
 #include "../Control/replay.h"
+#include "../RwStuff/MemoryMgr.h"
 
 // Maths.h's DEGTORAD and RADTODEG: libGTASA has CanSeeEntity's conversion at one column (Ped.cpp:935), and
 // PreRenderAfterTest's minigun spin has the time step's multiply, the multiply by 180 and the divide by PI all at one
@@ -186,8 +187,9 @@ CPed::CPed(uint32 pedType)
       m_ik(this)
 {
     SetTypePed();
-    m_nPhysicalFlags.bPedPhysics = true;
+    // the collision records' flag first on the PS2 (18fed0)
     SetUsesCollisionRecords(true);
+    m_nPhysicalFlags.bPedPhysics = true;
 
     CharCreatedBy = RANDOM_CHAR;
     m_pMyVehicle = NULL;
@@ -244,7 +246,7 @@ CPed::CPed(uint32 pedType)
     m_nPedFlags.bUpdateAnimHeading = false;
     m_nPedFlags.bRemoveHead = false;
     m_nPedFlags.bFiringWeapon = false;
-    m_nPedFlags.bHasACamera = (CGeneral::GetRandomNumber() & 3) == 0;
+    m_nPedFlags.bHasACamera = !(CGeneral::GetRandomNumber() & 3);
     m_nPedFlags.bPedIsBleeding = false;
     m_nPedFlags.bStopAndShoot = false;
     m_nPedFlags.bIsPedDieAnimPlaying = false;
@@ -301,8 +303,8 @@ CPed::CPed(uint32 pedType)
     m_nPedFlags.bHasJustSoughtCover = false;
     m_nPedFlags.bKilledByStealth = false;
     m_nPedFlags.bDoesntDropWeaponsWhenDead = false;
-    m_nPedFlags.bCalledPreRender = false;
     m_nPedFlags.bBloodPuddleCreated = false;
+    m_nPedFlags.bCalledPreRender = false;
     m_nPedFlags.bPartOfAttackWave = false;
     m_nPedFlags.bClearRadarBlipOnDeath = false;
     m_nPedFlags.bNeverLeavesGroup = false;
@@ -314,12 +316,12 @@ CPed::CPed(uint32 pedType)
     m_nPedFlags.bFallenDown = false;
     m_nPedFlags.bUseAttractorInstantly = false;
     m_nPedFlags.bDontAcceptIKLookAts = false;
+    m_nPedFlags.bIsCached = false;
     m_nPedFlags.bHasAScriptBrain = false;
     m_nPedFlags.bWaitingForScriptBrainToLoad = false;
     m_nPedFlags.bHasGroupDriveTask = false;
     m_nPedFlags.bCanExitCar = true;
     m_nPedFlags.CantBeKnockedOffBike = KNOCKOFFBIKE_DEFAULT;
-    m_nPedFlags.bIsCached = false;
     m_nPedFlags.bPushOtherPeds = false;
     m_nPedFlags.bHasBulletProofVest = false;
     m_nPedFlags.bUsingMobilePhone = false;
@@ -341,7 +343,6 @@ CPed::CPed(uint32 pedType)
     m_nPedFlags.bJustGotOffTrain = false;
     m_nPedFlags.bDeathPickupsPersist = false;
     m_nPedFlags.bTestForShotInVehicle = false;
-    m_nPedFlags.bUnknown117 = false;
 
     m_PedWeaponAudioEntity.Initialise(this);
     m_PedAudioEntity.Initialise(this);
@@ -401,8 +402,11 @@ CPed::CPed(uint32 pedType)
 
     LastTalkSfx = -1;
 
+    // in memory id 24 on the PS2 (190880; the id's name unknown)
+    CMemoryMgr::PushMemId(24);
     m_pPedIntelligence = new CPedIntelligence(this);
     m_pPlayerData = NULL;
+    CMemoryMgr::PopMemId();
 
     if (!IsPlayer())
         GetPedIntelligence()->AddTaskSecondaryFacialComplex(new CTaskComplexFacial);
@@ -648,7 +652,7 @@ bool CPed::PositionPedOutOfCollision(int nDoor, CVehicle *pVehicle, bool bUseNod
     if (pTestVehicle->IsOnItsSide() && !pTestVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
     {
         vecTestPedPos = vecCarPosition;
-        vecTestPedPos.z += ColModel.GetBoundBox().m_vecMax.x + 1.0f;
+        vecTestPedPos.z += ColModel.GetBoundBoxMax().x + 1.0f;  // through GetBoundBoxMax on the PS2 (19138c)
         SetPosition(vecTestPedPos);
         if (!CheckCollision() &&
             CWorld::GetIsLineOfSightClear(vecCarPosition, vecTestPedPos, true, false, false, true, false, false, false))
@@ -682,12 +686,13 @@ bool CPed::PositionPedOutOfCollision(int nDoor, CVehicle *pVehicle, bool bUseNod
     fCarWidth += fUpDiff * CMaths::Abs(pTestVehicle->GetMatrix().GetRight().z);
 
     if (nDoor == CAR_DOOR_RF || nDoor == CAR_DOOR_RR)
-        fCarWidth = ColModel.GetBoundBox().m_vecMax.x + PED_CAR_BOX_CLEARANCE;
+        fCarWidth = ColModel.GetBoundBoxMax().x + PED_CAR_BOX_CLEARANCE;  // through GetBoundBoxMax on the PS2 (1915cc)
 
     if (!bDone)
     {
         float fCurrentSide = DotProduct(vecOrigPedPos - vecCarPosition, pTestVehicle->GetMatrix().GetRight());
-        vecTestPedPos = vecOrigPedPos + (fCarWidth - fCurrentSide) * pTestVehicle->GetMatrix().GetRight();
+        // -fCurrentSide + fCarWidth on the PS2 (191640)
+        vecTestPedPos = vecOrigPedPos + (-fCurrentSide + fCarWidth) * pTestVehicle->GetMatrix().GetRight();
         SetPosition(vecTestPedPos);
         if (!CheckCollision() &&
             CWorld::GetIsLineOfSightClear(vecCarPosition, vecTestPedPos, true, false, false, true, false, false, false))
@@ -780,7 +785,8 @@ bool CPed::PositionPedOutOfCollision(int nDoor, CVehicle *pVehicle, bool bUseNod
         }
         return true;
     }
-    else if (bUseNodes)
+    // the PS2 tests bDone again (191f08), and sets bNearestCoors for the car node ahead of its own test of it (192038)
+    else if (!bDone && bUseNodes)
     {
         CNodeAddress ResultPedNode = ThePaths.FindNodeClosestToCoors(vecCarPosition, PFGRAPH_PEDS, PF_HUGE_DIST,
                                                                      false, false, false, false, false);
@@ -797,15 +803,8 @@ bool CPed::PositionPedOutOfCollision(int nDoor, CVehicle *pVehicle, bool bUseNod
         if (!ResultCarNode.IsEmpty())
         {
             bNearestCoors = true;
-            // FAKEMATCH (#2303): bUseNodes and !ResultCarNode.IsEmpty() are always true here and fold away. Each
-            // halves the inliner's raw-IL frequency of the comparison (cfa, cfl: code-less tests change no layout,
-            // numbering or registers), so operator- (early 14) gets f 0.0283, under the 0.0323 that keeps it out of
-            // line as the original has it; without them it's inlined, 305 bytes off. No loop or test ahead of the arm
-            // works: Get/SetHeading share its frequency and need the opposite (c13, #2303 7206764862). libGTASA's
-            // rows put two folded operands here (1247; bNearestCoors first, at 1246) but can't show what they were
-            if (bUseNodes && !ResultCarNode.IsEmpty() &&
-                (ThePaths.FindNodePointer(ResultCarNode)->GetCoors() - vecCarPosition).Magnitude2D() <
-                    (vecTestPedPos - vecCarPosition).Magnitude2D())
+            if (!bNearestCoors || (ThePaths.FindNodePointer(ResultCarNode)->GetCoors() - vecCarPosition).Magnitude2D() <
+                                      (vecTestPedPos - vecCarPosition).Magnitude2D())
             {
                 vecTestPedPos = ThePaths.FindNodePointer(ResultCarNode)->GetCoors();
             }
@@ -1624,7 +1623,13 @@ void CPed::ProcessBuoyancy()
         uint8 Blue = (int32)((CTimeCycle::GetAmbientBlue() + CTimeCycle::GetDirectionalBlue() * COLOR_SCALE) * 127.5f);
         uint8 Alpha = CGeneral::GetRandomNumberInRange(48, 96);
         // RV: libGTASA declares unused CRGBA dummyColor (DWARF line 2728); declared, it calls PC's out-of-line
-        // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it
+        // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it. The
+        // PS2's (194640) clears an unused 4-byte aggregate, byte by byte, and stores the four values in it
+        RwRGBA dummyColor = {0, 0, 0, 0};
+        dummyColor.red = Red;
+        dummyColor.green = Green;
+        dummyColor.blue = Blue;
+        dummyColor.alpha = Alpha;
 
         if (!m_nPhysicalFlags.bForceFullWaterCheck && m_vecMoveSpeed.z < -0.01f)
         {
@@ -1636,12 +1641,14 @@ void CPed::ProcessBuoyancy()
                 splashPos.z = waterLevel;
                 g_fx.TriggerWaterSplash(splashPos);
 
-                AudioEngine.ReportWaterSplash(this, -100.0f, true);
+                // -103.0f on the PS2 (194784)
+                AudioEngine.ReportWaterSplash(this, -103.0f, true);
             }
         }
 
-        m_nPhysicalFlags.bForceFullWaterCheck = true;
+        // bIsInWater first on the PS2 (1947a0)
         m_nPhysicalFlags.bIsInWater = true;
+        m_nPhysicalFlags.bForceFullWaterCheck = true;
 
         ApplyMoveForce(BuoyancyForce);
 
@@ -1721,37 +1728,35 @@ void CPed::ProcessControl()
         CWeapon *pWeapon = GetWeapon();
         if (pWeapon->GetWeaponType() == WEAPONTYPE_MOLOTOV)
         {
-            if (!m_nPedFlags.bDontRender && m_nFlags.bIsVisible &&
-                (!m_nPhysicalFlags.bIsInWater || !GetPedIntelligence()->GetTaskSwim()) && m_pWeaponClump)
+            // the PS2 tests the other way round, destroying first (194bb0)
+            if (m_nPedFlags.bDontRender || !m_nFlags.bIsVisible ||
+                (m_nPhysicalFlags.bIsInWater && GetPedIntelligence()->GetTaskSwim()) || !m_pWeaponClump)
             {
-                if (pWeapon->m_pWeaponFxSys == NULL)
+                if (pWeapon->m_pWeaponFxSys)
                 {
-                    RpHAnimHierarchy *pHierarchy = GetAnimHierarchyFromSkinClump((RpClump *)GetRwObject());
-                    int32 boneId = RpHAnimIDGetIndex(pHierarchy, BONETAG_R_HAND);
-                    RwMatrix *pPedHandMat = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[boneId];
-
-                    CVector offsetPos(0.0f, 0.0f, 0.0f);
-
-                    pWeapon->m_pWeaponFxSys = g_fxMan.CreateFxSystem("molotov_flame", &offsetPos, pPedHandMat, false);
-
-                    if (pWeapon->m_pWeaponFxSys)
-                    {
-                        pWeapon->m_pWeaponFxSys->SetLocalParticles(true);
-                        pWeapon->m_pWeaponFxSys->CopyParentMatrix();
-                        pWeapon->m_pWeaponFxSys->Play();
-                    }
+                    g_fxMan.DestroyFxSystem(pWeapon->m_pWeaponFxSys);
+                    pWeapon->m_pWeaponFxSys = NULL;
                 }
             }
-            else if (pWeapon->m_pWeaponFxSys)
+            else if (pWeapon->m_pWeaponFxSys == NULL)
             {
-                g_fxMan.DestroyFxSystem(pWeapon->m_pWeaponFxSys);
-                pWeapon->m_pWeaponFxSys = NULL;
+                RpHAnimHierarchy *pHierarchy = GetAnimHierarchyFromSkinClump((RpClump *)GetRwObject());
+                int32 boneId = RpHAnimIDGetIndex(pHierarchy, BONETAG_R_HAND);
+                RwMatrix *pPedHandMat = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[boneId];
+
+                CVector offsetPos(0.0f, 0.0f, 0.0f);
+
+                pWeapon->m_pWeaponFxSys = g_fxMan.CreateFxSystem("molotov_flame", &offsetPos, pPedHandMat, false);
+
+                if (pWeapon->m_pWeaponFxSys)
+                {
+                    pWeapon->m_pWeaponFxSys->SetLocalParticles(true);
+                    pWeapon->m_pWeaponFxSys->CopyParentMatrix();
+                    pWeapon->m_pWeaponFxSys->Play();
+                }
             }
         }
     }
-
-    if (m_nPedFlags.bUnknown117)
-        return;
 
     if (m_nPedFlags.bPartOfAttackWave &&
         (CGame::currArea != AREA_MAIN_MAP || FindPlayerCoors().z > WORLD_INTERIOR_MIN_Z))
@@ -1801,11 +1806,12 @@ void CPed::ProcessControl()
         m_fHitHeadHeight > GetPosition().z + 1.5f)
         m_nPedFlags.bHeadStuckInCollision = false;
 
-    m_nPedFlags.bWasStanding = false;
+    // in the PS2's order (194edc)
     m_nPedFlags.bFiringWeapon = false;
+    m_nPedFlags.bDonePositionOutOfCollision = false;
+    m_nPedFlags.bWasStanding = false;
     m_nPhysicalFlags.bIsInWater = false;
     m_nPedFlags.bIsDrowning = false;
-    m_nPedFlags.bDonePositionOutOfCollision = false;
     m_nPedFlags.bPushOtherPeds = false;
     m_nPedFlags.bCheckColAboveHead = false;
     m_nPedFlags.bPedHitWallLastFrame = false;
@@ -1865,7 +1871,7 @@ void CPed::ProcessControl()
 
     GetPedIntelligence()->ProcessFirst();
 
-    if (!GetIsStanding() && m_vecMoveSpeed.z > 0.25)
+    if (!GetIsStanding() && m_vecMoveSpeed.z > 0.25f)
     {
         if (GetPlayerData())
             m_vecMoveSpeed.z = 0.25f;
@@ -1926,6 +1932,7 @@ void CPed::ProcessControl()
         if (m_pMyVehicle == NULL)
         {
             m_nPedFlags.bInVehicle = false;
+            UpdateStatLeavingVehicle();  // PS2 (19579c)
         }
         else
         {
@@ -1948,6 +1955,9 @@ void CPed::ProcessControl()
     m_PedWeaponAudioEntity.Service();
 }
 
+
+// compiled for speed on the PS2 (1958b0: lui/ori float immediates)
+#pragma optimize_for_size off
 
 // PC: the ground line offset is negative and added, the idle ped's hurt speeds are the tweak values times 2 and 1.5,
 // the soft landing scales the vertical threshold by 1.5, the midriff test leaves out bUseBlockedPoints, and the
@@ -1993,7 +2003,8 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
     if (pEntity->GetIsTypeVehicle() && ((CVehicle *)pEntity)->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
         bProcessingBoat = true;
 
-    if (!m_nPhysicalFlags.bSkipLineCol && !m_nPhysicalFlags.bHalfSpeedCollision &&
+    // bHalfSpeedCollision tested first on the PS2 (195b10)
+    if (!m_nPhysicalFlags.bHalfSpeedCollision && !m_nPhysicalFlags.bSkipLineCol &&
         !m_nPhysicalFlags.bForceHitReturnFalse && !m_pAttachToEntity && !pEntity->GetIsTypePed())
     {
         if (!GetCollisionProcessed())
@@ -2017,7 +2028,11 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
             pColData->m_pLineArray[1].m_vecEnd.z = fTopOfCol;
             pColData->m_pLineArray[1].m_vecEnd.z += fDistGroundToCol;
         }
+    }
 
+    // the PS2 tests bDoLegLine for the lines' bounds, after the block that sets it (195c30)
+    if (bDoLegLine)
+    {
         if (m_nPedFlags.bCheckColAboveHead)
         {
             pColData->m_nNoOfLines = 2;
@@ -2083,10 +2098,10 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
                 if (!GetIsStanding() && (pEntity->GetIsTypeVehicle() || pEntity->GetIsTypeObject()))
                 {
                     m_pGroundPhysical = (CPhysical *)pEntity;
-                    REGREF(m_pGroundPhysical, (CEntity **)&m_pGroundPhysical);
+                    REGREF(pEntity, (CEntity **)&m_pGroundPhysical);  // through pEntity on the PS2 (195f78)
                     m_vecGroundOffset = aLegColPoints[0].GetPosition() - pEntity->GetPosition();
                     m_pEntityStandingOn = pEntity;
-                    REGREF(m_pEntityStandingOn, &m_pEntityStandingOn);
+                    REGREF(pEntity, &m_pEntityStandingOn);
 
                     if (pEntity->GetIsTypeVehicle() && ((CVehicle *)pEntity)->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
                         m_nPedFlags.bOnBoat = true;
@@ -2099,7 +2114,7 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
                 else
                 {
                     m_pEntityStandingOn = pEntity;
-                    REGREF(m_pEntityStandingOn, &m_pEntityStandingOn);
+                    REGREF(pEntity, &m_pEntityStandingOn);
                     m_nPedFlags.bTryingToReachDryLand = false;
                     m_nPedFlags.bOnBoat = false;
                 }
@@ -2122,19 +2137,20 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
                         // the DWARF declares fOldZ here (Ped.cpp:3814, no location), unused; it matches with Android's
                         // m_vecPosition reads below (with GetPosition() there, two float slots of the slope branch's
                         // x * x + y * y swap, 4 bytes)
-                        float fOldZ = GetMatrix().GetTranslate().z;
-                        if (aLegColPoints[0].m_vecPosition.z + fTopOfCol + 1.0f > m_fHitHeadHeight)
+                        // the PS2 reads it through GetPosition (196218) and adds the 1.0f first
+                        float fOldZ = GetPosition().z;
+                        if (fTopOfCol + (1.0f + aLegColPoints[0].m_vecPosition.z) > m_fHitHeadHeight)
                         {
                             vecHitHead_LegNormal = aLegColPoints[0].GetNormal();
-                            GetMatrix().GetTranslate().z =
-                                CMaths::Min(m_fHitHeadHeight - fTopOfCol, aLegColPoints[0].m_vecPosition.z + 1.0f);
+                            GetMatrix().tz =
+                                CMaths::Min(m_fHitHeadHeight - fTopOfCol, 1.0f + aLegColPoints[0].m_vecPosition.z);
                         }
                         else
-                            GetMatrix().GetTranslate().z = aLegColPoints[0].m_vecPosition.z + 1.0f;
+                            GetMatrix().GetTranslate().z = 1.0f + aLegColPoints[0].m_vecPosition.z;
                     }
                     else
                     {
-                        GetMatrix().GetTranslate().z = aLegColPoints[0].m_vecPosition.z + 1.0f;
+                        GetMatrix().GetTranslate().z = 1.0f + aLegColPoints[0].m_vecPosition.z;
                         if (m_nPedFlags.bHeadStuckInCollision)
                             m_nPedFlags.bHeadStuckInCollision = false;
                     }
@@ -2158,8 +2174,9 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
             float fHitGround = 0.0f, fHurtSpdHorz = FALL_HURT_SPEED_H, fHurtSpdVert = FALL_HURT_SPEED_V;
             if (GetPedState() == PED_IDLE)
             {
-                fHurtSpdHorz = FALL_HURT_SPEED_H * 2.0f;
-                fHurtSpdVert = FALL_HURT_SPEED_V * 1.5f;
+                // multiplied at run time on the PS2 (1963c4)
+                fHurtSpdHorz *= 2.0f;
+                fHurtSpdVert *= 1.5f;
             }
 
             CAnimBlendAssociation *pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, ANIM_STD_FALL);
@@ -2180,7 +2197,7 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
                 float fVertThreshHold = FALL_HURT_SPEED_V;
                 if (g_surfaceInfos.IsSoftLanding(aLegColPoints[0].GetSurfaceTypeB()))
                 {
-                    fHorzThreshHold = 0.375f;
+                    fHorzThreshHold *= 1.5f;  // as the vertical one on the PS2 (19651c)
                     fVertThreshHold *= 1.5f;
                 }
 
@@ -2194,7 +2211,7 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
                 uint8 dir = 2;
                 if (vecLandSpeed.x > 0.01f || vecLandSpeed.x < -0.01f || vecLandSpeed.y > 0.01f ||
                     vecLandSpeed.y < -0.01f)
-                    dir = GetLocalDirection(-1.0f * vecLandSpeed);
+                    dir = GetLocalDirection(CVector2D::ConvertTo2D(-1.0f * vecLandSpeed));  // PS2 (1965e8)
 
                 CEventDamage event(pEntity, CTimer::GetTimeInMilliseconds(), WEAPONTYPE_FALL, PED_SPHERE_CHEST, dir,
                                    false, false);
@@ -2204,6 +2221,10 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
                                                                           PED_SPHERE_CHEST, false);
                     damageResponseCalculator.ComputeDamageResponse(this, event.GetDamageResponseData(), true);
                     GetPedIntelligence()->AddEvent(event, false);
+                    // the PS2 calls IsPlayer here and ignores it (1966b0): an emptied test
+                    if (IsPlayer())
+                    {
+                    }
                 }
             }
             else if (!GetWasStanding() && pAnim && vecLandSpeed.z < -0.016f * CTimer::GetTimeStep() &&
@@ -2289,7 +2310,7 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
         }
     }
 
-    if (fOriginalHeading > -1000.0)
+    if (fOriginalHeading > -1000.0f)  // a float on the PS2 (196c24)
         SetHeading(fOriginalHeading);
 
     if ((pEntity->GetIsTypeBuilding() || pEntity->GetIsStatic()) && GetWasStanding())
@@ -2352,6 +2373,8 @@ int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
 
     return nNoOfCollisions;
 }
+
+#pragma optimize_for_size on
 
 // libGTASA has the early return: its abstract DIE has vec, SPLASH_RADIUS and fxMults at function scope (4521-4534),
 // where r15c gives Android's braced form a block, and rows 4523:6 and 4534:14 are one tab deep. The test compares
@@ -3567,11 +3590,8 @@ void CPed::PreRender()
 // bleeds four frames in eight, and the rain splashes have no sniper distance (Android's bVisibleForCamera and three
 // const locals stay, unread). The piece types are a switch (cmp 5/jb, cmp 6/jbe, cmp 9/jne) and the ducking test an
 // if/else, which is what branches on the flag.
-// The splash's pos and vel are declared outside the loop and assigned in it, where Android declares them in the arm:
-// only a local that outlives the iteration has its stores kept ahead of the next member's load (x and y stored straight
-// after they're loaded, before GetRandomNumberInRange's pushes), as its address has been out to AddParticle by the next
-// time round, and that's also why vel is assigned from a temporary (the frame's 12 extra bytes)
-// (docs/symptoms/2026-11-13-0426-a-vector-copied-*)
+// The PS2 (19a740) stores the ped's shadow every frame, real-time shadows aside, and declares the splash's pos and vel
+// in the arm.
 void CPed::PreRenderAfterTest()
 {
     if (GetPedIntelligence()->GetTaskSwim())
@@ -3606,111 +3626,19 @@ void CPed::PreRenderAfterTest()
             RwFrame *pBarrelFrame = CClumpModelInfo::GetFrameFromName(m_pWeaponClump, "minigun2");
             if (pBarrelFrame)
             {
-                float fAddAngle = RADTODEG(CTimer::GetTimeStep() * GetPlayerData()->m_fGunSpinSpeed);
+                float fAddAngle = RADTODEG(GetPlayerData()->m_fGunSpinSpeed * CTimer::GetTimeStep());
                 RwMatrixRotate(RwFrameGetMatrix(pBarrelFrame), &CPedIK::XaxisIK, fAddAngle, rwCOMBINEPRECONCAT);
             }
         }
     }
 
-    if (m_nFlags.bIsVisible && CTimeCycle::GetShadowStrength() != 0)
-    {
-        bool8 enteringCar = false;
-        bool8 leavingCar = false;
-        CTaskComplexEnterCarAsDriver *pTaskEnterCar = NULL;
-
-        if (m_nPedFlags.bInVehicle)
-        {
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
-            // DWARF locals pTaskLeaveCar (line 7173) and pTaskDragPedFromCar (7180, in an else
-            // block), Android's `CTaskComplexLeaveCar *pTaskLeaveCar = ...; if (pTaskLeaveCar) leavingCar = true; else
-            // { CTaskComplexDragPedFromCar *pTaskDragPedFromCar = ...; if (pTaskDragPedFromCar) leavingCar = true; }`
-            // (rows 7174:9, 7181:10 one tab deeper); declared there, or pTaskLeaveCar alone, it is 2 bytes off at +233
-            // (eax/esi swap in the earlier fsub pair)
-            if (GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR))
-                leavingCar = true;
-            else if (GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_DRAG_PED_FROM_CAR))
-                leavingCar = true;
-        }
-        else
-        {
-            pTaskEnterCar = (CTaskComplexEnterCarAsDriver *)GetPedIntelligence()->FindTaskActiveByType(
-                CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER);
-            if (pTaskEnterCar)
-                enteringCar = true;
-        }
-
-        bool8 shouldUseRealTimeShadow =
-            g_fx.GetFxQuality() == FX_QUALITY_VERY_HIGH ||
-            (g_fx.GetFxQuality() == FX_QUALITY_HIGH && GetPedType() == PEDTYPE_PLAYER1);
-        bool8 realTimeShadowFailed = false;
-
-        if (shouldUseRealTimeShadow)
-        {
-            CVector shadowPos;
-            GetBonePosition(shadowPos, BONETAG_ROOT, false);
-
-            float distSqr = (shadowPos.x - TheCamera.GetPosition().x) * (shadowPos.x - TheCamera.GetPosition().x) +
-                            (shadowPos.y - TheCamera.GetPosition().y) * (shadowPos.y - TheCamera.GetPosition().y);
-
-            if (distSqr <= MAX_DISTANCE_PED_SHADOWS_SQR)
-            {
-                bool8 shadowAllowed = true;
-
-                if (!m_nPhysicalFlags.bIsInWater)
-                {
-                    if (m_nPedFlags.bInVehicle)
-                    {
-                        shadowAllowed = false;
-                        if (m_pMyVehicle && (m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_BMX ||
-                                             m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_BIKE ||
-                                             m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_QUADBIKE))
-                            shadowAllowed = true;
-                    }
-
-                    if (enteringCar)
-                    {
-                        shadowAllowed = false;
-                        CVehicle *pTargetVehicle = pTaskEnterCar->GetTargetVehicle();
-                        if (pTargetVehicle && (pTargetVehicle->GetVehicleType() == VEHICLE_TYPE_BMX ||
-                                               pTargetVehicle->GetVehicleType() == VEHICLE_TYPE_BIKE ||
-                                               pTargetVehicle->GetVehicleType() == VEHICLE_TYPE_QUADBIKE))
-                            shadowAllowed = true;
-                    }
-
-                    CVector vecTorsoPos;
-                    GetBonePosition(vecTorsoPos, BONETAG_SPINE1, false);
-                    if (!IsAlive() || vecTorsoPos.z < GetPosition().z - 0.2f)
-                    {
-                        if (m_nPedFlags.bIsDucking)
-                            shadowAllowed = true;
-                        else
-                            shadowAllowed = false;
-                    }
-
-                    if (shadowAllowed)
-                    {
-                        g_realTimeShadowMan.DoShadowThisFrame(this);
-                        if (g_realTimeShadowMan.FindRealTimeShadow(this) == NULL)
-                            realTimeShadowFailed = true;
-                    }
-                }
-            }
-        }
-
-        if (!shouldUseRealTimeShadow || realTimeShadowFailed)
-        {
-            if (!m_nPedFlags.bInVehicle || leavingCar)
-            {
-                CShadows::StoreShadowForPedObject(
-                    this, CTimeCycle::m_fShadowDisplacementX[CTimeCycle::m_CurrentStoredValue],
-                    CTimeCycle::m_fShadowDisplacementY[CTimeCycle::m_CurrentStoredValue],
-                    CTimeCycle::m_fShadowFrontX[CTimeCycle::m_CurrentStoredValue],
-                    CTimeCycle::m_fShadowFrontY[CTimeCycle::m_CurrentStoredValue],
-                    CTimeCycle::m_fShadowSideX[CTimeCycle::m_CurrentStoredValue],
-                    CTimeCycle::m_fShadowSideY[CTimeCycle::m_CurrentStoredValue]);
-            }
-        }
-    }
+    // the PS2 has no real-time shadows: every ped stores its shadow, visible or not (19a910)
+    CShadows::StoreShadowForPedObject(this, CTimeCycle::m_fShadowDisplacementX[CTimeCycle::m_CurrentStoredValue],
+                                      CTimeCycle::m_fShadowDisplacementY[CTimeCycle::m_CurrentStoredValue],
+                                      CTimeCycle::m_fShadowFrontX[CTimeCycle::m_CurrentStoredValue],
+                                      CTimeCycle::m_fShadowFrontY[CTimeCycle::m_CurrentStoredValue],
+                                      CTimeCycle::m_fShadowSideX[CTimeCycle::m_CurrentStoredValue],
+                                      CTimeCycle::m_fShadowSideY[CTimeCycle::m_CurrentStoredValue]);
 
     // MODEL_NULL (peds.ide's `null`): the player's (CJ's) skinned model
     if (GetModelIndex() == MODEL_NULL)
@@ -3723,7 +3651,7 @@ void CPed::PreRenderAfterTest()
     RwMatrix *pMatrix;
     int32 nBone;
 
-    bool bWindyDay = false, bOnBike = false;
+    bool8 bWindyDay = false, bOnBike = false;
     float fWindMod = 1.0f;
     if (IsPlayer() && CWindModifiers::FindWindModifier(GetPosition(), &fWindMod, &fWindMod) &&
         !CCullZones::PlayerNoRain())
@@ -3739,7 +3667,7 @@ void CPed::PreRenderAfterTest()
                             GetPlayerData()->m_pClothes->GetModel(CLOTHES_SHIRT) == CKeyGen::GetUppercaseKey("torso")))
     {
         bOnBike = false;
-        bWindyDay = false;
+        bWindyDay = bOnBike;  // a byte's worth of the cleared flag (andi $s2, $zero, 0xff at 19aaa4)
     }
 
     if (bWindyDay || bOnBike)
@@ -3752,17 +3680,17 @@ void CPed::PreRenderAfterTest()
             fForwardSpeed = CMaths::Abs(fWindMod - 1.0f);
 
         RwV3d vecScale;
-        vecScale.x = CGeneral::GetRandomNumberInRange(1.0f - fForwardSpeed * fBikeNeckWobble, 1.0f + fForwardSpeed * fBikeNeckWobble);
-        vecScale.y = CGeneral::GetRandomNumberInRange(1.0f - fForwardSpeed * fBikeNeckWobble, 1.0f + fForwardSpeed * fBikeNeckWobble);
-        vecScale.z = CGeneral::GetRandomNumberInRange(1.0f - fForwardSpeed * fBikeNeckWobble, 1.0f + fForwardSpeed * fBikeNeckWobble);
+        vecScale.x = CGeneral::GetRandomNumberInRange(1.0f - fBikeNeckWobble * fForwardSpeed, 1.0f + fBikeNeckWobble * fForwardSpeed);
+        vecScale.y = CGeneral::GetRandomNumberInRange(1.0f - fBikeNeckWobble * fForwardSpeed, 1.0f + fBikeNeckWobble * fForwardSpeed);
+        vecScale.z = CGeneral::GetRandomNumberInRange(1.0f - fBikeNeckWobble * fForwardSpeed, 1.0f + fBikeNeckWobble * fForwardSpeed);
 
         nBone = RpHAnimIDGetIndex(pHierarchy, BONETAG_NECK);
         pMatrix = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[nBone];
         RwMatrixScale(pMatrix, &vecScale, rwCOMBINEPRECONCAT);
 
-        vecScale.x = CGeneral::GetRandomNumberInRange(1.0f - fForwardSpeed * fBikeBodyWobble, 1.0f + fForwardSpeed * fBikeBodyWobble);
-        vecScale.y = CGeneral::GetRandomNumberInRange(1.0f - fForwardSpeed * fBikeBodyWobble, 1.0f + fForwardSpeed * fBikeBodyWobble);
-        vecScale.z = CGeneral::GetRandomNumberInRange(1.0f - fForwardSpeed * fBikeBodyWobble, 1.0f + fForwardSpeed * fBikeBodyWobble);
+        vecScale.x = CGeneral::GetRandomNumberInRange(1.0f - fBikeBodyWobble * fForwardSpeed, 1.0f + fBikeBodyWobble * fForwardSpeed);
+        vecScale.y = CGeneral::GetRandomNumberInRange(1.0f - fBikeBodyWobble * fForwardSpeed, 1.0f + fBikeBodyWobble * fForwardSpeed);
+        vecScale.z = CGeneral::GetRandomNumberInRange(1.0f - fBikeBodyWobble * fForwardSpeed, 1.0f + fBikeBodyWobble * fForwardSpeed);
         nBone = RpHAnimIDGetIndex(pHierarchy, BONETAG_L_CLAVICLE);
         pMatrix = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[nBone];
         RwMatrixScale(pMatrix, &vecScale, rwCOMBINEPRECONCAT);
@@ -3778,9 +3706,9 @@ void CPed::PreRenderAfterTest()
             RwMatrixScale(pMatrix, &vecScale, rwCOMBINEPRECONCAT);
         }
 
-        vecScale.x = CGeneral::GetRandomNumberInRange(1.0f - fForwardSpeed * fBikeUpperArmWobble, 1.0f + fForwardSpeed * fBikeUpperArmWobble);
-        vecScale.y = CGeneral::GetRandomNumberInRange(1.0f - fForwardSpeed * fBikeUpperArmWobble, 1.0f + fForwardSpeed * fBikeUpperArmWobble);
-        vecScale.z = CGeneral::GetRandomNumberInRange(1.0f - fForwardSpeed * fBikeUpperArmWobble, 1.0f + fForwardSpeed * fBikeUpperArmWobble);
+        vecScale.x = CGeneral::GetRandomNumberInRange(1.0f - fBikeUpperArmWobble * fForwardSpeed, 1.0f + fBikeUpperArmWobble * fForwardSpeed);
+        vecScale.y = CGeneral::GetRandomNumberInRange(1.0f - fBikeUpperArmWobble * fForwardSpeed, 1.0f + fBikeUpperArmWobble * fForwardSpeed);
+        vecScale.z = CGeneral::GetRandomNumberInRange(1.0f - fBikeUpperArmWobble * fForwardSpeed, 1.0f + fBikeUpperArmWobble * fForwardSpeed);
         nBone = RpHAnimIDGetIndex(pHierarchy, BONETAG_L_UPPERARM);
         pMatrix = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[nBone];
         RwMatrixScale(pMatrix, &vecScale, rwCOMBINEPRECONCAT);
@@ -3811,7 +3739,7 @@ void CPed::PreRenderAfterTest()
     }
 
     RwV3d axis = {0.0f, 0.0f, 1.0f};
-    float angleWobble;
+    float angleWobble = 0.0f;
     // libGTASA's wobbleDepth (Ped.cpp:7433, after angleWobble): a static of this function, as its DIE comes ahead of
     // `this` (#3549); clang folded it, as nothing writes it, to Android's -5.0f. PC reads it (8d21f0, among the
     // function statics after DoFootLanded's)
@@ -3819,7 +3747,7 @@ void CPed::PreRenderAfterTest()
 
     if (m_wobble > 0.0f)
     {
-        angleWobble = CMaths::Sin(m_wobble) * -wobbleDepth;
+        angleWobble = wobbleDepth * -CMaths::Sin(m_wobble);
         m_wobble -= m_wobbleSpeed * CTimer::GetTimeStep();
 
         if (!IsPlayer())
@@ -3910,9 +3838,12 @@ void CPed::PreRenderAfterTest()
 
         float fCamDistance = (TheCamera.GetPosition() - GetPosition()).Magnitude();
 
+        // the PS2 sets bVisibleForCamera and tests it (19b4dc)
         bool32 bVisibleForCamera = FALSE;
-
         if (fCamDistance < CAM_DISTANCE_NOT_VISIBLE)
+            bVisibleForCamera = TRUE;
+
+        if (bVisibleForCamera)
         {
             CPedModelInfo *pModelInfo = (CPedModelInfo *)CModelInfo::GetModelInfo(GetModelIndex());
             pModelInfo->AnimatePedColModelSkinnedWorld((RpClump *)m_pRwObject);
@@ -3938,29 +3869,28 @@ void CPed::PreRenderAfterTest()
 
             if (bDisplaySplashes)
             {
-                CVector pos;
-                CVector vel;
-
                 for (int32 i = 0; i < numSpheres; i++)
                 {
                     CColSphere *sphere = &pColData->m_pSphereArray[i];
 
                     switch (sphere->m_data.m_nPieceType)
                     {
+                    // the head first on the PS2: it compares 6, 5 and 9 (19b634)
+                    case PED_SPHERE_HEAD:
                     case PED_SPHERE_UPPERARM_L:
                     case PED_SPHERE_UPPERARM_R:
-                    case PED_SPHERE_HEAD:
                     {
                         const float SPREAD_RADIUS = 0.08f;
 
                         FxPrtMult_c fxMults(1.0f, 1.0f, 1.0f, 0.35f, 0.01f, 0.0f, 0.03f);
 
-                        pos = sphere->m_vecCentre;
+                        // pos and vel declared in the arm on the PS2, vel an RwV3d (19b68c)
+                        CVector pos = sphere->m_vecCentre;
                         pos.x += CGeneral::GetRandomNumberInRange(-SPREAD_RADIUS, SPREAD_RADIUS);
                         pos.y += CGeneral::GetRandomNumberInRange(-SPREAD_RADIUS, SPREAD_RADIUS);
                         pos.z += sphere->m_fRadius * 0.75f;
 
-                        vel = playerSpeed * 50.0f;
+                        RwV3d vel = playerSpeed * 50.0f;
 
                         g_fx.m_fxSysSplash->AddParticle(&pos, &vel, 0.0f, &fxMults, FX_NO_ZROT, FX_LIGHT_MULT_FULL,
                                                         FX_LIGHT_MULT_LIMIT, 0);
@@ -3993,23 +3923,28 @@ void CPed::PreRenderAfterTest()
         m_lightingFromCollision = m_pMyVehicle->m_lightingFromCollision;
 }
 
-// PC has no sphere-map mirror test at the start and no GetDriverViewMult
+// Render, SpecialEntityPreCollisionStuff and SpecialEntityCalcCollisionSteps (0x19B990-0x19C810) were compiled for
+// speed: their floats are lui/ori immediates and their code is -O4,p's. Only a file compiled -O4,p gets that from the
+// pragma
+#pragma optimize_for_size off
+
+// RenderWare's PS2 driver (sky2): the true triangle-strip clipper's switch and its state (35af38, 35af48; names from
+// RenderWare's PS2 API, not confirmed in the game)
+extern "C" RwBool RpSkySelectTrueTSClipper(RwBool bFlag);
+extern "C" RwBool RpSkyGetTrueTSClipper(void);
+
+// PC has no sphere-map mirror test at the start and no GetDriverViewMult. The PS2 sets no alpha test reference for
+// the player, tests no m_pMyVehicle, turns the true clipper off for other peds while rendering them, and renders the
+// weapon here, with PC's CVisibilityPlugins::RenderWeaponPedsForPC body but SetupLighting (19b990)
 void CPed::Render()
 {
-    UInt32 alphaTestRef = 1;
-    if (IsPlayer())
-    {
-        RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTIONREF, &alphaTestRef);
-        RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)1);
-    }
-
     if (m_nPedFlags.bDontRender)
         return;
 
     if (!m_nFlags.bIsVisible && (!CMirrors::bRenderingReflection || CMirrors::TypeOfMirror == CMirrors::MIRTYPE_FLOOR))
         return;
 
-    if (m_nPedFlags.bInVehicle && m_pMyVehicle &&
+    if (m_nPedFlags.bInVehicle &&
         !GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR) &&
         !GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_CAR_SLOW_BE_DRAGGED_OUT_AND_STAND_UP))
     {
@@ -4032,6 +3967,10 @@ void CPed::Render()
         }
     }
 
+    bool8 bTrueClipper = RpSkyGetTrueTSClipper();
+    if (m_nPedType != PEDTYPE_PLAYER1 && m_nPedType != PEDTYPE_PLAYER2)
+        RpSkySelectTrueTSClipper(FALSE);
+
     if (CPostEffects::IsVisionFXActive())
     {
         CPostEffects::InfraredVisionStoreAndSetLightsForHeatObjects(this);
@@ -4044,6 +3983,8 @@ void CPed::Render()
         CEntity::Render();
     }
 
+    RpSkySelectTrueTSClipper(bTrueClipper);
+
     bool8 bRenderWeapon = true;
     if (GetPlayerData())
     {
@@ -4055,7 +3996,50 @@ void CPed::Render()
         (!m_nPhysicalFlags.bIsInWater || !GetPedIntelligence()->GetTaskSwim()) &&
         !GetPedIntelligence()->GetTaskHold(false))
     {
-        CVisibilityPlugins::AddWeaponPedForPC(this);
+        RpHAnimHierarchy *pHierarchy = GetAnimHierarchyFromSkinClump((RpClump *)m_pRwObject);
+        int32 boneTag;
+        if (GetWeapon()->GetWeaponType() == WEAPONTYPE_PARACHUTE)
+            boneTag = BONETAG_SPINE1;
+        else
+            boneTag = BONETAG_R_HAND;
+
+        RwMatrix *pNodeMatrix = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[RpHAnimIDGetIndex(pHierarchy, boneTag)];
+
+        if (boneTag == 0)
+            pNodeMatrix = m_pRwObject ? RwFrameGetMatrix(RpClumpGetFrame((RpClump *)m_pRwObject)) : NULL;
+
+        RwFrame *pWeaponFrame = RpClumpGetFrame(m_pWeaponClump);
+        RwMatrix *pWeaponMatrix = RwFrameGetMatrix(pWeaponFrame);
+
+        *pWeaponMatrix = *pNodeMatrix;
+
+        if (GetWeapon()->GetWeaponType() == WEAPONTYPE_PARACHUTE)
+        {
+            static RwV3d parachuteOffset = {0.1f, -0.15f, 0.0f};
+            RwMatrixTranslate(pWeaponMatrix, &parachuteOffset, rwCOMBINEPRECONCAT);
+            RwMatrixRotate(pWeaponMatrix, &CPedIK::YaxisIK, 90.0f, rwCOMBINEPRECONCAT);
+        }
+
+        SetGunFlashAlpha(false);
+        RwFrameUpdateObjects(pWeaponFrame);
+        RpClumpRender(m_pWeaponClump);
+
+        if (CWeaponInfo::GetWeaponInfo(GetWeapon()->GetWeaponType(), GetWeaponSkill())
+                ->IsWeaponFlagSet(WEAPONINFO_TWIN_PISTOL))
+        {
+            boneTag = BONETAG_L_HAND;
+            pNodeMatrix = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[RpHAnimIDGetIndex(pHierarchy, boneTag)];
+            *pWeaponMatrix = *pNodeMatrix;
+
+            static RwV3d axis = {1.0f, 0.0f, 0.0f};
+            RwMatrixRotate(pWeaponMatrix, &axis, 180.0f, rwCOMBINEPRECONCAT);
+            static RwV3d trans = {0.04f, -0.05f, 0.0f};
+            RwMatrixTranslate(pWeaponMatrix, &trans, rwCOMBINEPRECONCAT);
+
+            SetGunFlashAlpha(true);
+            RwFrameUpdateObjects(pWeaponFrame);
+            RpClumpRender(m_pWeaponClump);
+        }
 
         if (m_nGunFlashBlendAmount > 0 || m_nGunFlashBlendAmount2 > 0)
             ResetGunFlashAlpha();
@@ -4089,14 +4073,8 @@ void CPed::Render()
         GetPedIntelligence()->GetTaskJetPack()->RenderJetPack(this);
 
     m_nPedFlags.bHasBeenRendered = true;
-
-    if (IsPlayer())
-        RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)alphaTestRef);
 }
 
-// SpecialEntityPreCollisionStuff and SpecialEntityCalcCollisionSteps (0x19C0D0-0x19C810) were compiled for speed: their
-// floats are lui/ori immediates and their code is -O4,p's. Only a file compiled -O4,p gets that from the pragma
-#pragma optimize_for_size off
 
 void CPed::SpecialEntityPreCollisionStuff(CPhysical *pPhysical, bool bDoingShift, bool &bSkipTestEntirely,
                                           bool &bSkipCol, bool &bForceBuildingCol, bool &bForceSoftCol)
@@ -4150,7 +4128,7 @@ void CPed::SpecialEntityPreCollisionStuff(CPhysical *pPhysical, bool bDoingShift
         }
         // 342: a model index (no model ids in the DWARF)
         else if (pObject->GetModelIndex() == MODEL_GRENADE &&
-                 pObject->GetMatrix().GetTranslate().z < GetMatrix().GetTranslate().z)
+                 pObject->GetMatrix().tz < GetMatrix().tz)  // the members on the PS2 (19c368)
         {
             bSkipCol = true;
             m_nPhysicalFlags.bSkipLineCol = true;

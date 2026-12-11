@@ -2374,21 +2374,21 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A720 0027A5A0 FEFF0820 */  addi       $t0, $zero, -0x2 /* handwritten instruction */
     /* 17A724 0027A5A4 24482801 */  and        $t1, $t1, $t0
     /* 17A728 0027A5A8 00008944 */  mtc1       $t1, $f0
-    /* 17A72C 0027A5AC 7100043C */  lui        $a0, %hi(D_00709540)
+    /* 17A72C 0027A5AC 7100043C */  lui        $a0, %hi(m_fShadowFrontX__10CTimeCycle)
     /* 17A730 0027A5B0 71000E3C */  lui        $t6, %hi(m_VectorToSun__10CTimeCycle)
-    /* 17A734 0027A5B4 7100063C */  lui        $a2, %hi(D_00709580)
+    /* 17A734 0027A5B4 7100063C */  lui        $a2, %hi(m_fShadowFrontY__10CTimeCycle)
     /* 17A738 0027A5B8 140080E6 */  swc1       $f0, 0x14($s4)
-    /* 17A73C 0027A5BC 7100093C */  lui        $t1, %hi(D_00709640)
+    /* 17A73C 0027A5BC 7100093C */  lui        $t1, %hi(m_fShadowDisplacementX__10CTimeCycle)
     /* 17A740 0027A5C0 F408908F */  lw         $s0, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
-    /* 17A744 0027A5C4 7100073C */  lui        $a3, %hi(D_007095C0)
+    /* 17A744 0027A5C4 7100073C */  lui        $a3, %hi(m_fShadowSideX__10CTimeCycle)
     /* 17A748 0027A5C8 F408858F */  lw         $a1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
-    /* 17A74C 0027A5CC 7100083C */  lui        $t0, %hi(D_00709600)
+    /* 17A74C 0027A5CC 7100083C */  lui        $t0, %hi(m_fShadowSideY__10CTimeCycle)
     /* 17A750 0027A5D0 F4088A8F */  lw         $t2, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
-    /* 17A754 0027A5D4 7100023C */  lui        $v0, %hi(D_00709680)
+    /* 17A754 0027A5D4 7100023C */  lui        $v0, %hi(m_fShadowDisplacementY__10CTimeCycle)
     /* 17A758 0027A5D8 F4088D8F */  lw         $t5, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
-    /* 17A75C 0027A5DC 40958424 */  addiu      $a0, $a0, %lo(D_00709540)
+    /* 17A75C 0027A5DC 40958424 */  addiu      $a0, $a0, %lo(m_fShadowFrontX__10CTimeCycle)
     /* 17A760 0027A5E0 F4088C8F */  lw         $t4, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
-    /* 17A764 0027A5E4 40962925 */  addiu      $t1, $t1, %lo(D_00709640)
+    /* 17A764 0027A5E4 40962925 */  addiu      $t1, $t1, %lo(m_fShadowDisplacementX__10CTimeCycle)
     /* 17A768 0027A5E8 F4088B8F */  lw         $t3, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
     /* 17A76C 0027A5EC 8094CE25 */  addiu      $t6, $t6, %lo(m_VectorToSun__10CTimeCycle)
     /* 17A770 0027A5F0 F408838F */  lw         $v1, %gp_rel(m_CurrentStoredValue__10CTimeCycle)($gp)
@@ -2398,13 +2398,13 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A780 0027A600 21288500 */  addu       $a1, $a0, $a1
     /* 17A784 0027A604 80500A00 */  sll        $t2, $t2, 2
     /* 17A788 0027A608 80200F00 */  sll        $a0, $t7, 2
-    /* 17A78C 0027A60C 8095C624 */  addiu      $a2, $a2, %lo(D_00709580)
+    /* 17A78C 0027A60C 8095C624 */  addiu      $a2, $a2, %lo(m_fShadowFrontY__10CTimeCycle)
     /* 17A790 0027A610 80680D00 */  sll        $t5, $t5, 2
-    /* 17A794 0027A614 C095E724 */  addiu      $a3, $a3, %lo(D_007095C0)
+    /* 17A794 0027A614 C095E724 */  addiu      $a3, $a3, %lo(m_fShadowSideX__10CTimeCycle)
     /* 17A798 0027A618 80600C00 */  sll        $t4, $t4, 2
-    /* 17A79C 0027A61C 00960825 */  addiu      $t0, $t0, %lo(D_00709600)
+    /* 17A79C 0027A61C 00960825 */  addiu      $t0, $t0, %lo(m_fShadowSideY__10CTimeCycle)
     /* 17A7A0 0027A620 80580B00 */  sll        $t3, $t3, 2
-    /* 17A7A4 0027A624 80964224 */  addiu      $v0, $v0, %lo(D_00709680)
+    /* 17A7A4 0027A624 80964224 */  addiu      $v0, $v0, %lo(m_fShadowDisplacementY__10CTimeCycle)
     /* 17A7A8 0027A628 21482A01 */  addu       $t1, $t1, $t2
     /* 17A7AC 0027A62C 80180300 */  sll        $v1, $v1, 2
     /* 17A7B0 0027A630 2120C401 */  addu       $a0, $t6, $a0

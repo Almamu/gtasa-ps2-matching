@@ -267,9 +267,7 @@ constants:
   PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei+0x274: 0x006634FC
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x44: 0x00663700
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x98: 0x00663704
-  ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x16c: 0x006636F8
   ProcessPed__21CTaskSimplePickUpBikeFP4CPed+0x8c: 0x006636C0
-  ProcessPed__28CTaskSimpleCreateCarAndGetInFP4CPed+0x28: 0x00663534
   ProcessPed__30CTaskSimpleCarSlowBeDraggedOutFP4CPed+0xf8: 0x0066354C
   SetPedPosition__21CTaskSimpleCarJumpOutFP4CPed+0xa0: 0x006636FC
   StartAnim__19CTaskSimpleCarAlignFPC4CPed+0x80: 0x006636BC
@@ -281,5 +279,7 @@ shared:
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x74: 0x00663298
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x148: 0x0066353C
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x160: 0x006634A4
+  ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x16c: 0x006636F8
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x1f0: 0x006632C0
+  ProcessPed__28CTaskSimpleCreateCarAndGetInFP4CPed+0x28: 0x00663534
   StartAnim__34CTaskSimpleCarCloseDoorFromOutsideFPC4CPed+0xac: 0x0066351C

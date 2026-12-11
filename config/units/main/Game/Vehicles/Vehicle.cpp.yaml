@@ -164,7 +164,6 @@ constants:
   ActivateBomb__8CVehicleFv+0x7c: 0x00664F20
   AddDamagedVehicleParticles__8CVehicleFv+0xf4: 0x005F8990
   AddDamagedVehicleParticles__8CVehicleFv+0x12c: 0x005F89A8
-  AddExhaustParticles__8CVehicleFv+0x290: 0x00663930
   AddExhaustParticles__8CVehicleFv+0x2cc: 0x0066B43C
   AddExhaustParticles__8CVehicleFv+0x2e4: 0x00663974
   AddExhaustParticles__8CVehicleFv+0x30c: 0x0066B438
@@ -173,7 +172,6 @@ constants:
   AddPassenger__8CVehicleFP4CPed+0x2c: 0x006636C4
   AddPassenger__8CVehicleFP4CPed+0x98: 0x006636B8
   AddWaterSplashParticles__8CVehicleFv+0x160: 0x00663968
-  AddWaterSplashParticles__8CVehicleFv+0x334: 0x00663740
   AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x170: 0x0066396C
   BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x64: 0x0064BBD0
   BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663998
@@ -244,6 +242,7 @@ constants:
   s_TornadoGunPos: 0x0064BC70
   s_TornadoOrdnancePos: 0x0064BCE0
 shared:
+  AddExhaustParticles__8CVehicleFv+0x290: 0x00663930
   AddExhaustParticles__8CVehicleFv+0x2f4: 0x00663508
   AddExhaustParticles__8CVehicleFv+0x45c: 0x0066397C
   AddExhaustParticles__8CVehicleFv+0x4f8: 0x006635FC
@@ -251,6 +250,7 @@ shared:
   AddPassenger__8CVehicleFP4CPed+0x28: 0x006636C8
   AddWaterSplashParticles__8CVehicleFv+0x158: 0x006634A4
   AddWaterSplashParticles__8CVehicleFv+0x168: 0x00663504
+  AddWaterSplashParticles__8CVehicleFv+0x334: 0x00663740
   AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x0066371C
   ApplyBoatWaterResistance__8CVehicleFP17tBoatHandlingDataf+0x2c: 0x0066351C
   BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x70c: 0x00663320
@@ -267,26 +267,16 @@ shared:
   SetTransmissionRotation__8CVehicleFP7RwFrameff7CVectorb+0xc8: 0x006632C0
   SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb+0x270: 0x00663730
 copies:
-  ApplyBoatWaterResistance__8CVehicleFP17tBoatHandlingDataf:
-    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
   BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf:
     AddPassenger__8CVehicleFP4CPed+0x98: 0x006639A0
   CanPedEnterCar__8CVehicleCFv:
     AddPassenger__8CVehicleFP4CPed+0x28: 0x00663994
-  CanPedStepOutCar__8CVehicleCFb:
-    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
-    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663714
   DoHeadLightEffect__8CVehicleFiR7CMatrixUcUc:
     BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x70c: 0x006637B4
-  GetVehicleLightsStatus__8CVehicleFv:
-    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
   InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector:
     AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x0066349C
   ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs:
     BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x0066395C
-  ProcessOpenDoor__8CVehicleFP4CPedUiUiUif:
-    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
-    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663714
   UpdateWinch__8CVehicleFv:
     AddPassenger__8CVehicleFP4CPed+0x98: 0x006639A0
 borrows:
@@ -297,6 +287,8 @@ borrows:
     AddWaterSplashParticles__8CVehicleFv+0x334: 0x006637A4
   AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc:
     AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x006638D0
+  ApplyBoatWaterResistance__8CVehicleFP17tBoatHandlingDataf:
+    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
   BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf:
     AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
     BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x70c: 0x00663848
@@ -305,6 +297,8 @@ borrows:
     BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x006636DC
     CanPedEnterCar__8CVehicleCFv+0x38: 0x0066364C
   CanPedStepOutCar__8CVehicleCFb:
+    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663714
     CanPedEnterCar__8CVehicleCFv+0x38: 0x0066364C
   ClearVehicleUpgradeFlags__8CVehicleFii:
     AddWaterSplashParticles__8CVehicleFv+0x160: 0x00663A58
@@ -317,9 +311,13 @@ borrows:
     AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
   DoVehicleLights__8CVehicleFR7CMatrixUi:
     BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663788
+  GetVehicleLightsStatus__8CVehicleFv:
+    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
   ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs:
     AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
   ProcessOpenDoor__8CVehicleFP4CPedUiUiUif:
+    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x00663714
     CanPedEnterCar__8CVehicleCFv+0x38: 0x0066364C
   ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs:
     AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798

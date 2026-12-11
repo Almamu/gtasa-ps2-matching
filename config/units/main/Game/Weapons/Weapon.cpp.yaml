@@ -54,7 +54,6 @@ constants:
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x448: 0x00663778
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x5a0: 0x0066377C
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x604: 0x00663780
-  FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x71c: 0x00663784
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x94c: 0x0066378C
   FireM16_1stPerson__7CWeaponFP4CPed+0x380: 0x006634EC
   FireM16_1stPerson__7CWeaponFP4CPed+0x388: 0x006634F0
@@ -80,6 +79,7 @@ shared:
   DoDriveByShootings__8CVehicleFv+0x3dc: 0x00663540
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x2ac: 0x0066351C
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x40c: 0x00663774
+  FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x71c: 0x00663784
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x940: 0x00663788
   PickTargetForHeatSeekingMissile__7CWeaponF7CVector7CVectorfP7CEntitybP7CEntity+0xbc: 0x006634F8
   SetUpPelletCol__7CWeaponFiP7CEntityP7CEntityR7CVectorR9CColPointR7CMatrix+0x370: 0x00663470

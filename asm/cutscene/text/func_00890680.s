@@ -116,19 +116,19 @@ glabel func_00890680
     /* 2E84 00890804 7801248E */   lw        $a0, 0x178($s1)
   .L00890808:
     /* 2E88 00890808 F408898F */  lw         $t1, 0x8F4($gp) /* Failed to symbolize address 0x0066BAE4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 2E8C 0089080C 7100083C */  lui        $t0, %hi(D_00709640)
-    /* 2E90 00890810 7100073C */  lui        $a3, %hi(D_00709680)
-    /* 2E94 00890814 7100063C */  lui        $a2, %hi(D_00709540)
-    /* 2E98 00890818 7100053C */  lui        $a1, %hi(D_00709580)
-    /* 2E9C 0089081C 7100033C */  lui        $v1, %hi(D_007095C0)
-    /* 2EA0 00890820 7100023C */  lui        $v0, %hi(D_00709600)
-    /* 2EA4 00890824 40960825 */  addiu      $t0, $t0, %lo(D_00709640)
-    /* 2EA8 00890828 8096E724 */  addiu      $a3, $a3, %lo(D_00709680)
-    /* 2EAC 0089082C 4095C624 */  addiu      $a2, $a2, %lo(D_00709540)
-    /* 2EB0 00890830 8095A524 */  addiu      $a1, $a1, %lo(D_00709580)
+    /* 2E8C 0089080C 7100083C */  lui        $t0, %hi(m_fShadowDisplacementX__10CTimeCycle)
+    /* 2E90 00890810 7100073C */  lui        $a3, %hi(m_fShadowDisplacementY__10CTimeCycle)
+    /* 2E94 00890814 7100063C */  lui        $a2, %hi(m_fShadowFrontX__10CTimeCycle)
+    /* 2E98 00890818 7100053C */  lui        $a1, %hi(m_fShadowFrontY__10CTimeCycle)
+    /* 2E9C 0089081C 7100033C */  lui        $v1, %hi(m_fShadowSideX__10CTimeCycle)
+    /* 2EA0 00890820 7100023C */  lui        $v0, %hi(m_fShadowSideY__10CTimeCycle)
+    /* 2EA4 00890824 40960825 */  addiu      $t0, $t0, %lo(m_fShadowDisplacementX__10CTimeCycle)
+    /* 2EA8 00890828 8096E724 */  addiu      $a3, $a3, %lo(m_fShadowDisplacementY__10CTimeCycle)
+    /* 2EAC 0089082C 4095C624 */  addiu      $a2, $a2, %lo(m_fShadowFrontX__10CTimeCycle)
+    /* 2EB0 00890830 8095A524 */  addiu      $a1, $a1, %lo(m_fShadowFrontY__10CTimeCycle)
     /* 2EB4 00890834 80480900 */  sll        $t1, $t1, 2
-    /* 2EB8 00890838 C0956324 */  addiu      $v1, $v1, %lo(D_007095C0)
-    /* 2EBC 0089083C 00964224 */  addiu      $v0, $v0, %lo(D_00709600)
+    /* 2EB8 00890838 C0956324 */  addiu      $v1, $v1, %lo(m_fShadowSideX__10CTimeCycle)
+    /* 2EBC 0089083C 00964224 */  addiu      $v0, $v0, %lo(m_fShadowSideY__10CTimeCycle)
     /* 2EC0 00890840 21400901 */  addu       $t0, $t0, $t1
     /* 2EC4 00890844 2138E900 */  addu       $a3, $a3, $t1
     /* 2EC8 00890848 2130C900 */  addu       $a2, $a2, $t1
@@ -147,19 +147,19 @@ glabel func_00890680
     /* 2EFC 0089087C 00000000 */   nop
   .L00890880:
     /* 2F00 00890880 F408898F */  lw         $t1, 0x8F4($gp) /* Failed to symbolize address 0x0066BAE4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 2F04 00890884 7100083C */  lui        $t0, %hi(D_00709640)
-    /* 2F08 00890888 7100073C */  lui        $a3, %hi(D_00709680)
-    /* 2F0C 0089088C 7100063C */  lui        $a2, %hi(D_00709540)
-    /* 2F10 00890890 7100053C */  lui        $a1, %hi(D_00709580)
-    /* 2F14 00890894 7100033C */  lui        $v1, %hi(D_007095C0)
-    /* 2F18 00890898 7100023C */  lui        $v0, %hi(D_00709600)
-    /* 2F1C 0089089C 40960825 */  addiu      $t0, $t0, %lo(D_00709640)
-    /* 2F20 008908A0 8096E724 */  addiu      $a3, $a3, %lo(D_00709680)
-    /* 2F24 008908A4 4095C624 */  addiu      $a2, $a2, %lo(D_00709540)
-    /* 2F28 008908A8 8095A524 */  addiu      $a1, $a1, %lo(D_00709580)
+    /* 2F04 00890884 7100083C */  lui        $t0, %hi(m_fShadowDisplacementX__10CTimeCycle)
+    /* 2F08 00890888 7100073C */  lui        $a3, %hi(m_fShadowDisplacementY__10CTimeCycle)
+    /* 2F0C 0089088C 7100063C */  lui        $a2, %hi(m_fShadowFrontX__10CTimeCycle)
+    /* 2F10 00890890 7100053C */  lui        $a1, %hi(m_fShadowFrontY__10CTimeCycle)
+    /* 2F14 00890894 7100033C */  lui        $v1, %hi(m_fShadowSideX__10CTimeCycle)
+    /* 2F18 00890898 7100023C */  lui        $v0, %hi(m_fShadowSideY__10CTimeCycle)
+    /* 2F1C 0089089C 40960825 */  addiu      $t0, $t0, %lo(m_fShadowDisplacementX__10CTimeCycle)
+    /* 2F20 008908A0 8096E724 */  addiu      $a3, $a3, %lo(m_fShadowDisplacementY__10CTimeCycle)
+    /* 2F24 008908A4 4095C624 */  addiu      $a2, $a2, %lo(m_fShadowFrontX__10CTimeCycle)
+    /* 2F28 008908A8 8095A524 */  addiu      $a1, $a1, %lo(m_fShadowFrontY__10CTimeCycle)
     /* 2F2C 008908AC 80480900 */  sll        $t1, $t1, 2
-    /* 2F30 008908B0 C0956324 */  addiu      $v1, $v1, %lo(D_007095C0)
-    /* 2F34 008908B4 00964224 */  addiu      $v0, $v0, %lo(D_00709600)
+    /* 2F30 008908B0 C0956324 */  addiu      $v1, $v1, %lo(m_fShadowSideX__10CTimeCycle)
+    /* 2F34 008908B4 00964224 */  addiu      $v0, $v0, %lo(m_fShadowSideY__10CTimeCycle)
     /* 2F38 008908B8 21400901 */  addu       $t0, $t0, $t1
     /* 2F3C 008908BC 2138E900 */  addu       $a3, $a3, $t1
     /* 2F40 008908C0 2130C900 */  addu       $a2, $a2, $t1

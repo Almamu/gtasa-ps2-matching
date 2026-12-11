@@ -95,8 +95,10 @@ copies:
     EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:0x184: 0x0066367C
   EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:
     EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:0x178: 0x00663670
+  FindTargetPriority__10CPlayerPedFP7CEntity:
+    FindTargetPriority__10CPlayerPedFP7CEntity+0x78: 0x00663674
+borrows:
   FindPedToAttack__10CPlayerPedFv:
     FindPedToAttack__10CPlayerPedFv+0x1dc: 0x006635FC
   FindTargetPriority__10CPlayerPedFP7CEntity:
     FindTargetPriority__10CPlayerPedFP7CEntity+0x20: 0x0066364C
-    FindTargetPriority__10CPlayerPedFP7CEntity+0x78: 0x00663674

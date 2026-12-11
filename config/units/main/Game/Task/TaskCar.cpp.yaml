@@ -251,7 +251,6 @@ constants:
   ProcessArmBopping__19CTaskSimpleCarDriveFP4CPedUcf+0x318: 0x00663520
   ProcessArmBopping__19CTaskSimpleCarDriveFP4CPedUcf+0x328: 0x00663524
   ProcessArmBopping__19CTaskSimpleCarDriveFP4CPedUcf+0x410: 0x00651248
-  ProcessHeadBopping__19CTaskSimpleCarDriveFP4CPedUcf+0x220: 0x006634C0
   ProcessHeadBopping__19CTaskSimpleCarDriveFP4CPedUcf+0x31c: 0x00651228
   ProcessHeadBopping__19CTaskSimpleCarDriveFP4CPedUcf+0x360: 0x00651238
   TriggerIK__19CTaskSimpleCarDriveFP4CPed+0xb8: 0x00625538
@@ -264,6 +263,7 @@ shared:
   GetCameraStickModifier__20CTaskComplexEnterCarFP4CPedfRfRfRfRf+0x328: 0x00663758
   GetCameraStickModifier__20CTaskComplexEnterCarFP4CPedfRfRfRfRf+0x37c: 0x006632C0
   MakeAbortable__20CTaskComplexLeaveCarFP4CPediPC6CEvent+0x498: 0x006635FC
+  ProcessHeadBopping__19CTaskSimpleCarDriveFP4CPedUcf+0x220: 0x006634C0
   ProcessPed__19CTaskSimpleCarDriveFP4CPed+0xbec: 0x0066364C
 borrows:
   ProcessPed__19CTaskSimpleCarDriveFP4CPed:

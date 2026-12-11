@@ -3090,7 +3090,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4D798 0014D618 4C0080E6 */  swc1       $f0, 0x4C($s4)
     /* 4D79C 0014D61C 580080AE */  sw         $zero, 0x58($s4)
   .L0014D620:
-    /* 4D7A0 0014D620 BC0C81C7 */  lwc1       $f1, %gp_rel(D_0066BEAC)($gp)
+    /* 4D7A0 0014D620 BC0C81C7 */  lwc1       $f1, %gp_rel(Earthquake__8CWeather)($gp)
     /* 4D7A4 0014D624 00008044 */  mtc1       $zero, $f0
     /* 4D7A8 0014D628 00000000 */  nop
     /* 4D7AC 0014D62C 36080046 */  c.le.s     $f1, $f0
@@ -3115,7 +3115,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4D7F0 0014D670 000063E4 */  swc1       $f3, 0x0($v1)
     /* 4D7F4 0014D674 040062E4 */  swc1       $f2, 0x4($v1)
     /* 4D7F8 0014D678 080060E4 */  swc1       $f0, 0x8($v1)
-    /* 4D7FC 0014D67C BC0C80C7 */  lwc1       $f0, %gp_rel(D_0066BEAC)($gp)
+    /* 4D7FC 0014D67C BC0C80C7 */  lwc1       $f0, %gp_rel(Earthquake__8CWeather)($gp)
     /* 4D800 0014D680 D240150C */  jal        rand
     /* 4D804 0014D684 020D0046 */   mul.s     $f20, $f1, $f0
     /* 4D808 0014D688 00108244 */  mtc1       $v0, $f2

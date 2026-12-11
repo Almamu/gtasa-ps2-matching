@@ -4151,23 +4151,3 @@ void CInterestingEvents::InvalidateNonVisibleEvents()
         }
     }
 }
-
-void *CPedIntelligence::operator new(size_t nSize)
-{
-    return CPools::GetPedIntelligencePool().New();
-}
-
-void *CPedIntelligence::operator new(size_t nSize, int32 index)
-{
-    return CPools::GetPedIntelligencePool().New(index);
-}
-
-void CPedIntelligence::operator delete(void *pVoid)
-{
-    CPools::GetPedIntelligencePool().Delete((CPedIntelligence *)pVoid);
-}
-
-void CPedIntelligence::operator delete(void *pVoid, int32 index)
-{
-    CPools::GetPedIntelligencePool().Delete((CPedIntelligence *)pVoid);
-}
