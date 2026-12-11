@@ -6,7 +6,9 @@ matched:
 - AddToMovingList__9CPhysicalFv
 - Add__9CPhysicalFv
 - ApplyAirResistance__9CPhysicalFv
+- ApplyCollisionAlt__9CPhysicalFP7CEntityR9CColPointRfR7CVectorR7CVector
 - ApplyCollision__9CPhysicalFP7CEntityR9CColPointRf
+- ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
 - ApplyForce__9CPhysicalF7CVector7CVectorb
 - ApplyFrictionForce__9CPhysicalF7CVector7CVector
 - ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint
@@ -14,6 +16,8 @@ matched:
 - ApplyFriction__9CPhysicalFv
 - ApplyMoveForce__9CPhysicalF7CVector
 - ApplyMoveSpeed__9CPhysicalFv
+- ApplySoftCollision__9CPhysicalFP7CEntityR9CColPointRf
+- ApplySoftCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf
 - ApplySpeed__9CPhysicalFv
 - ApplySpringCollisionAlt__9CPhysicalFfR7CVectorR7CVectorffR7CVectorRf
 - ApplySpringCollision__9CPhysicalFfR7CVectorR7CVectorffRf
@@ -35,8 +39,11 @@ matched:
 - PlacePhysicalRelativeToOtherPhysical__9CPhysicalFP9CPhysicalP9CPhysical7CVector
 - PositionAttachedEntity__9CPhysicalFv
 - ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
+- ProcessCollisionSectorList__9CPhysicalFii
 - ProcessCollision__9CPhysicalFv
+- ProcessControl__9CPhysicalFv
 - ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
+- ProcessShiftSectorList__9CPhysicalFii
 - ProcessShift__9CPhysicalFv
 - RemoveAndAdd__9CPhysicalFv
 - RemoveFromMovingList__9CPhysicalFv
@@ -48,6 +55,8 @@ matched:
 - __ct__9CPhysicalFv
 - __dt__9CPhysicalFv
 constants:
+  ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf+0xe98: 0x006662D8
+  ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf+0x1184: 0x006662DC
   ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint+0x1120: 0x00666300
   ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint+0x1124: 0x00666304
   ApplyFriction__9CPhysicalFP9CPhysicalfR9CColPoint+0x11d4: 0x006662FC
@@ -61,3 +70,8 @@ constants:
   PositionAttachedEntity__9CPhysicalFv+0xfe4: 0x00666324
   ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector+0x30: 0x0066B9F0
   ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector+0x3c: 0x00701370
+  ProcessCollisionSectorList__9CPhysicalFii+0x40: 0x0066B9EC
+  ProcessCollisionSectorList__9CPhysicalFii+0x4c: 0x00700D70
+  ProcessShiftSectorList__9CPhysicalFii+0x8d0: 0x0066631C
+  ProcessShiftSectorList__9CPhysicalFii+0x93c: 0x00666318
+  ProcessShiftSectorList__9CPhysicalFii+0xaac: 0x00666320

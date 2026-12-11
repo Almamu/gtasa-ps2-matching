@@ -108,7 +108,7 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 37F2B0 0047F130 2D208002 */  daddu      $a0, $s4, $zero
     /* 37F2B4 0047F134 00608244 */  mtc1       $v0, $f12
     /* 37F2B8 0047F138 2D280002 */  daddu      $a1, $s0, $zero
-    /* 37F2BC 0047F13C 10140C0C */  jal        func_00305040
+    /* 37F2BC 0047F13C 10140C0C */  jal        KillPedWithCar__4CPedFP8CVehiclefb
     /* 37F2C0 0047F140 2D300000 */   daddu     $a2, $zero, $zero
     /* 37F2C4 0047F144 00000000 */  nop
   .L0047F148:
@@ -459,7 +459,7 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 37F7E8 0047F668 2D280002 */   daddu     $a1, $s0, $zero
     /* 37F7EC 0047F66C 2D208002 */  daddu      $a0, $s4, $zero
     /* 37F7F0 0047F670 06B30046 */  mov.s      $f12, $f22
-    /* 37F7F4 0047F674 10140C0C */  jal        func_00305040
+    /* 37F7F4 0047F674 10140C0C */  jal        KillPedWithCar__4CPedFP8CVehiclefb
     /* 37F7F8 0047F678 2D300000 */   daddu     $a2, $zero, $zero
     /* 37F7FC 0047F67C 46020010 */  b          .L0047FF98
     /* 37F800 0047F680 00000000 */   nop
@@ -477,7 +477,7 @@ glabel ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup
     /* 37F828 0047F6A8 2D280002 */  daddu      $a1, $s0, $zero
     /* 37F82C 0047F6AC D8008CC6 */  lwc1       $f12, 0xD8($s4)
     /* 37F830 0047F6B0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 37F834 0047F6B4 10140C0C */  jal        func_00305040
+    /* 37F834 0047F6B4 10140C0C */  jal        KillPedWithCar__4CPedFP8CVehiclefb
     /* 37F838 0047F6B8 2D300000 */   daddu     $a2, $zero, $zero
     /* 37F83C 0047F6BC 36020010 */  b          .L0047FF98
     /* 37F840 0047F6C0 00000000 */   nop
