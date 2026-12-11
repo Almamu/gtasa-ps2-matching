@@ -86,6 +86,10 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   GenerateOneRandomCar). `auto_inline` is different: what counts is its state when the *called* function is parsed,
   so an `auto_inline` region may end right after a function. A function is only inlined into callers defined after
   it, so definition order matters too.
+- VU0 code in C++: Metrowerks treats an `asm volatile` block as a barrier for the code after it, and any asm holding
+  `vcallms` as one for the code before it (no CSE, redundant `andi 0xffff` after `lhu`), which the game's code never
+  shows. Write `vcallms` with the compiler's intrinsic, `__I_c2(VCALLMS(addr))` (Collision.cpp), the loads and moves
+  as non-volatile `asm(...)`, and keep `asm volatile` for what must not move (a `cfc2.i` result read).
 
 ## Hand-written config
 

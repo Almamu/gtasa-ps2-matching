@@ -1462,6 +1462,17 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
 // round (movzx eax, [edi + edx + 0x10] for cl's [edx + edi + 0x10]). The cracked exe (deps/game/gta_sa.exe) starts
 // this function with a jmp into .HOODLUM and has other bytes at each of the four, so they were put back by hand and no
 // source change fixes them
+
+// How the VU0 code below is written. Metrowerks 3.0b52 gives up two kinds of work around inline asm: in the basic block
+// of an `asm volatile`, the code after it gets no CSE and no zero-extension elimination (lhu then andi 0xffff), and that
+// spreads forwards into later blocks whose zero-extended values feed asm operands; and an asm holding vcallms or
+// vcallmsr (volatile or not) does the same to the code before it in its block. The game's triangle loops show neither,
+// but they do show a volatile asm somewhere in the function: with none, the loops get strength-reduced and rotated
+// (pointer induction variables, a guard before the loop), which the game's don't. So the loads are plain asm, the
+// vcallms is the compiler's own COP2 intrinsic __I_c2 (the instruction's low 25 bits, emitted as is and not treated
+// as an asm), and only the result read (cfc2.i) is volatile
+#define VCALLMS(addr) ((((addr) >> 3) << 6) | 0x38)
+
 // A triangle's three vertices and its plane loaded as VU0's integer quadwords (each 16 bits sign-extended to 32: the
 // vertices' w is the plane's x, unused) for its line-triangle microprogram. The vertices' addresses are worked out
 // third first (121488), and the loop of the PS2's ProcessLineOfSight (121cd0) loads a triangle the same way. Real name
@@ -1473,19 +1484,19 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
         pV3 = &aVectors[(triangle).m_nIndex3];                                                                         \
         pV2 = &aVectors[(triangle).m_nIndex2];                                                                         \
         pV1 = &aVectors[(triangle).m_nIndex1];                                                                         \
-        asm volatile("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"    \
-                     : "=r"(q) : "r"(pV1) : "$8", "$9", "$10");                                                        \
+        asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
+            : "=r"(q) : "r"(pV1) : "$8", "$9", "$10");                                                                 \
         aQuads[0] = q;                                                                                                 \
-        asm volatile("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"    \
-                     : "=r"(q) : "r"(pV2) : "$8", "$9", "$10");                                                        \
+        asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
+            : "=r"(q) : "r"(pV2) : "$8", "$9", "$10");                                                                 \
         aQuads[1] = q;                                                                                                 \
-        asm volatile("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"    \
-                     : "=r"(q) : "r"(pV3) : "$8", "$9", "$10");                                                        \
+        asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
+            : "=r"(q) : "r"(pV3) : "$8", "$9", "$10");                                                                 \
         aQuads[2] = q;                                                                                                 \
         const CColTrianglePlane *pPlane = &(plane);                                                                    \
-        asm volatile("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tlh $11, 6(%1)\n\t"      \
-                     "pextlw $11, $11, $9\n\tpextlw %0, $11, $10"                                                     \
-                     : "=r"(q) : "r"(pPlane) : "$8", "$9", "$10", "$11");                                              \
+        asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tlh $11, 6(%1)\n\t"               \
+            "pextlw $11, $11, $9\n\tpextlw %0, $11, $10"                                                               \
+            : "=r"(q) : "r"(pPlane) : "$8", "$9", "$10", "$11");                                                       \
         aQuads[3] = q;                                                                                                 \
     }
 
@@ -1495,9 +1506,10 @@ inline void StartLineTriangleTest(const CColLine &line, const RwUInt128 *pQuads)
 {
     const CVector *pStart = &line.m_vecStart;
     const CVector *pEnd = &line.m_vecEnd;
-    asm volatile("lqc2 $vf12, 0(%0)\n\tlqc2 $vf13, 0(%1)\n\tlqc2 $vf14, 0(%2)\n\tlqc2 $vf15, 16(%2)\n\t"
-                 "lqc2 $vf16, 32(%2)\n\tlqc2 $vf17, 48(%2)\n\tvcallms 0x20"
-                 : : "r"(pStart), "r"(pEnd), "r"(pQuads));
+    asm("lqc2 $vf12, 0(%0)\n\tlqc2 $vf13, 0(%1)\n\tlqc2 $vf14, 0(%2)\n\tlqc2 $vf15, 16(%2)\n\t"
+        "lqc2 $vf16, 32(%2)\n\tlqc2 $vf17, 48(%2)"
+        : : "r"(pStart), "r"(pEnd), "r"(pQuads));
+    __I_c2(VCALLMS(0x20));
 }
 
 // Whether the line hit the last triangle started, once VU0 has finished with it (vi1). Real name unknown
@@ -1513,9 +1525,10 @@ inline int32 LineTriangleTestResult()
 inline void StartSphereTriangleTest(const CVuVector &sphere, const RwUInt128 *pQuads)
 {
     const CVuVector *pSphere = &sphere;
-    asm volatile("lqc2 $vf12, 0(%0)\n\tlqc2 $vf14, 0(%1)\n\tlqc2 $vf15, 16(%1)\n\tlqc2 $vf16, 32(%1)\n\t"
-                 "lqc2 $vf17, 48(%1)\n\tvcallms 0x3a0"
-                 : : "r"(pSphere), "r"(pQuads));
+    asm("lqc2 $vf12, 0(%0)\n\tlqc2 $vf14, 0(%1)\n\tlqc2 $vf15, 16(%1)\n\tlqc2 $vf16, 32(%1)\n\t"
+        "lqc2 $vf17, 48(%1)"
+        : : "r"(pSphere), "r"(pQuads));
+    __I_c2(VCALLMS(0x3a0));
 }
 
 // The PS2's (127090): VU0's sphere-triangle microprogram on the sphere's quadword and the triangle's, loaded as for the
@@ -1535,7 +1548,9 @@ bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVec
 
 // The PS2's triangle loop (121430), TestLineOfSight's from start up to end: each triangle is loaded while VU0 tests
 // the one before. The first one found starts the second loop on itself, which starts it again. Real name unknown.
-// NONMATCHING: the second loop's three indices are loaded into other registers and moved (andi) into place
+// NONMATCHING: both `return true`s after a cfc2.i have their `li v0, 1` scheduled into the beqz's delay slot, where
+// the game keeps it in the b's (1216c4, 121720; 4 words). A volatile asm earlier in the function (in the first loop or
+// between the loops) stops that, but then the second loop's indices are zero-extended again (andi)
 bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
                                    bool bSeeThroughStuff, bool bShootThroughStuff)
 {
@@ -1577,8 +1592,8 @@ bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColDat
 }
 
 // The PS2's (1271b0): TestLineOfSight's triangle test (TestLineTriangles) on only the triangles of one surface type,
-// with no spheres, boxes or sections. NONMATCHING: as TestSphereTriangles, the second loop's triangle address and
-// indices are worked out again (andi) after the asm
+// with no spheres, boxes or sections. NONMATCHING: the loops' temporaries are allocated differently (the game's in a2,
+// ours in v0 and a3) and the surface type compares have their operands the other way round
 bool CCollision::TestLineWithSpecificTris(const CColLine &line, const CMatrix &mat, CColModel &colModel,
                                           uint8 nSurfaceType)
 {
@@ -2058,9 +2073,8 @@ bool CCollision::IsStoredPolyStillValidVerticalLine(const CVector &vecStart, flo
 // The PS2's (123770), ProcessColModels' sphere-triangle loop: VU0's sphere-triangle microprogram (as in
 // TestSphereTriangle) on the triangles from start up to end, each loaded while VU0 tests the one before; each hit
 // writes the triangle's three vertex indices and its own index, up to max words. Returns the words written. Real name
-// unknown. NONMATCHING: the loop's three indices are zero-extended again (andi) and the loop's first copy is scheduled
-// into the back branch's delay slot. Metrowerks drops its zero-extension and CSE work on code after an `asm volatile`
-// and on code before a non-volatile asm holding vcallms, while the game's has neither, before or after its vcallms
+// unknown. NONMATCHING: the loop matches; before it, the game works out the first plane's address from its own copy
+// of start (sll again, 123814) where ours reuses the triangle's start * 8, which changes the registers up to the loop
 int32 TestSphereTriangles(int32 *pOut, const CVuVector &sphere, const CollisionVector *aVectors,
                           const CColTriangle *aTriangles, const CColTrianglePlane *aPlanes, int32 start, int32 end,
                           int32 max)
