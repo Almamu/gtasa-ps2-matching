@@ -4172,7 +4172,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C460C 001C448C 00000000 */   nop
     /* C4610 001C4490 0C06A58F */  lw         $a1, 0x60C($sp)
     /* C4614 001C4494 1406A68F */  lw         $a2, 0x614($sp)
-    /* C4618 001C4498 188D070C */  jal        func_001E3460
+    /* C4618 001C4498 188D070C */  jal        CreatePoliceChase__8CCarCtrlFP8CVehiclei12CNodeAddress
     /* C461C 001C449C 2D206002 */   daddu     $a0, $s3, $zero
     /* C4620 001C44A0 27004010 */  beqz       $v0, .L001C4540
     /* C4624 001C44A4 00000000 */   nop
@@ -4260,7 +4260,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C475C 001C45DC 0E004014 */  bnez       $v0, .L001C4618
     /* C4760 001C45E0 00000000 */   nop
     /* C4764 001C45E4 0C06A58F */  lw         $a1, 0x60C($sp)
-    /* C4768 001C45E8 A88F070C */  jal        func_001E3EA0
+    /* C4768 001C45E8 A88F070C */  jal        CreateConvoy__8CCarCtrlFP8CVehiclei
     /* C476C 001C45EC 2D206002 */   daddu     $a0, $s3, $zero
     /* C4770 001C45F0 09004010 */  beqz       $v0, .L001C4618
     /* C4774 001C45F4 00000000 */   nop
@@ -4354,10 +4354,10 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C48B8 001C4738 080040E4 */   swc1      $f0, 0x8($v0)
     /* C48BC 001C473C 00000000 */  nop
   .L001C4740:
-    /* C48C0 001C4740 6812070C */  jal        func_001C49A0
+    /* C48C0 001C4740 6812070C */  jal        Cos__6CMathsFf
     /* C48C4 001C4744 10006CC6 */   lwc1      $f12, 0x10($s3)
     /* C48C8 001C4748 10006CC6 */  lwc1       $f12, 0x10($s3)
-    /* C48CC 001C474C 6412070C */  jal        func_001C4990
+    /* C48CC 001C474C 6412070C */  jal        Sin__6CMathsFf
     /* C48D0 001C4750 46050046 */   mov.s     $f21, $f0
     /* C48D4 001C4754 07000046 */  neg.s      $f0, $f0
     /* C48D8 001C4758 2001A0AF */  sw         $zero, 0x120($sp)

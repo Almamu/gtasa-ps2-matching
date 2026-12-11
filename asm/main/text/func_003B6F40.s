@@ -844,10 +844,10 @@ glabel func_003B6F40
     /* 2B7CD8 003B7B58 0B000010 */  b          .L003B7B88
     /* 2B7CDC 003B7B5C 080040E4 */   swc1      $f0, 0x8($v0)
   .L003B7B60:
-    /* 2B7CE0 003B7B60 6812070C */  jal        func_001C49A0
+    /* 2B7CE0 003B7B60 6812070C */  jal        Cos__6CMathsFf
     /* 2B7CE4 003B7B64 10000CC6 */   lwc1      $f12, 0x10($s0)
     /* 2B7CE8 003B7B68 10000CC6 */  lwc1       $f12, 0x10($s0)
-    /* 2B7CEC 003B7B6C 6412070C */  jal        func_001C4990
+    /* 2B7CEC 003B7B6C 6412070C */  jal        Sin__6CMathsFf
     /* 2B7CF0 003B7B70 46050046 */   mov.s     $f21, $f0
     /* 2B7CF4 003B7B74 07000046 */  neg.s      $f0, $f0
     /* 2B7CF8 003B7B78 D000A0AF */  sw         $zero, 0xD0($sp)

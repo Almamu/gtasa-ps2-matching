@@ -208,10 +208,10 @@ glabel func_002FB4C0
     /* 1FB918 002FB798 080060E4 */   swc1      $f0, 0x8($v1)
     /* 1FB91C 002FB79C 00000000 */  nop
   .L002FB7A0:
-    /* 1FB920 002FB7A0 6412070C */  jal        func_001C4990
+    /* 1FB920 002FB7A0 6412070C */  jal        Sin__6CMathsFf
     /* 1FB924 002FB7A4 10002CC6 */   lwc1      $f12, 0x10($s1)
     /* 1FB928 002FB7A8 10002CC6 */  lwc1       $f12, 0x10($s1)
-    /* 1FB92C 002FB7AC 6812070C */  jal        func_001C49A0
+    /* 1FB92C 002FB7AC 6812070C */  jal        Cos__6CMathsFf
     /* 1FB930 002FB7B0 07050046 */   neg.s     $f20, $f0
     /* 1FB934 002FB7B4 00708044 */  mtc1       $zero, $f14
     /* 1FB938 002FB7B8 2001A427 */  addiu      $a0, $sp, 0x120

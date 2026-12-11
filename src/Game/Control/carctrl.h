@@ -52,8 +52,8 @@
 #define CAR_CREATION_BIG_ROAD_DIST 40.0f  // real name unknown
 #define CAR_CREATION_WATER_SEARCH_DIST 50.0f  // real name unknown
 #define CAR_CREATION_WATER_DIST_MULT 1.5f  // real name unknown: the on-screen distance's, for a boat
-#define CAR_CREATION_MAX_NODES 30  // real name unknown
-#define CAR_CREATION_MAX_ROAD_DIST 230.0f  // real name unknown
+#define CAR_CREATION_MAX_NODES 20  // real name unknown; 20 on the PS2 (0x1c0448)
+#define CAR_CREATION_MAX_ROAD_DIST 180.0f  // real name unknown; 180 on the PS2 (0x1c0450)
 #define CAR_CREATION_VISIBLE_RADIUS 5.0f  // real name unknown
 
 // GenerateRandomCars and GenerateOneRandomCar: the random cars' limit, how many are made at the start (and the car
@@ -64,7 +64,7 @@
 #define CAR_GEN_NUM_AT_START 100  // real name unknown
 #define CAR_GEN_CLOSE_COUNTER_AT_START 20  // real name unknown
 #define EMERGENCY_GEN_INTERVAL 4096  // real name unknown
-#define CAR_GEN_ONSCREEN_DIST 160.0f  // real name unknown: times the camera's GenerationDistMultiplier
+#define CAR_GEN_ONSCREEN_DIST 110.0f  // real name unknown: times the camera's GenerationDistMultiplier; 110 on the PS2 (0x1c0c4c)
 #define CAR_GEN_OFFSCREEN_DIST 38.0f  // real name unknown
 #define CAR_GEN_FEWER_CARS_MULT 0.6f  // real name unknown: the density in a cull zone with fewer cars
 #define COP_CAR_GEN_INTERVAL_HIGH_WANTED 5000  // real name unknown: from three stars

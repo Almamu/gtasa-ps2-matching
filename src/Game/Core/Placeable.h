@@ -102,14 +102,19 @@ public:
     float GetRoll() const
     {
         // the original's copies record fRoll in a block and an inlined Magnitude2D (CClouds::Render, Placeable.h:149-153)
+        // one variable for the roll and the result, with one return: CCarCtrl::FlyAIPlaneInCertainDirection keeps
+        // the roll in the register of fRoll (0x1dc148)
+        float fRoll;
         if (m_pMat)
         {
-            float fRoll = m_pMat->GetRight().Magnitude2D();
+            fRoll = m_pMat->GetRight().Magnitude2D();
             if (m_pMat->GetUp().z < 0.0f)
                 fRoll *= -1.0f;  // Android negates; this build multiplies by -1 (CClouds::Render)
-            return CMaths::ATan2(m_pMat->zx, fRoll);
+            fRoll = CMaths::ATan2(m_pMat->zx, fRoll);
         }
-        return 0.0f;
+        else
+            fRoll = 0.0f;
+        return fRoll;
     }
     CMatrix &GetMatrix()
     {

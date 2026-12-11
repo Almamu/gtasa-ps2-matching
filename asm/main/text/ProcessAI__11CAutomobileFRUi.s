@@ -1085,7 +1085,7 @@ glabel ProcessAI__11CAutomobileFRUi
   jlabel .L0014E7D0
     /* 4E950 0014E7D0 08DB060C */  jal        func_001B6C20
     /* 4E954 0014E7D4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4E958 0014E7D8 0446070C */  jal        func_001D1810
+    /* 4E958 0014E7D8 0446070C */  jal        SteerAICarWithPhysics__8CCarCtrlFP8CVehicle
     /* 4E95C 0014E7DC 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E960 0014E7E0 D889070C */  jal        ReconsiderRoute__8CCarCtrlFP8CVehicle
     /* 4E964 0014E7E4 2D202002 */   daddu     $a0, $s1, $zero

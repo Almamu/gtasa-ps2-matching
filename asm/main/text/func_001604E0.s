@@ -212,7 +212,7 @@ glabel func_001604E0
     /* 60954 001607D4 EC0523A2 */  sb         $v1, 0x5EC($s1)
     /* 60958 001607D8 08DB060C */  jal        func_001B6C20
     /* 6095C 001607DC 3C0622AE */   sw        $v0, 0x63C($s1)
-    /* 60960 001607E0 0446070C */  jal        func_001D1810
+    /* 60960 001607E0 0446070C */  jal        SteerAICarWithPhysics__8CCarCtrlFP8CVehicle
     /* 60964 001607E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 60968 001607E8 53000010 */  b          .L00160938
     /* 6096C 001607EC 00000000 */   nop

@@ -36,6 +36,7 @@ matched:
 - GetColModel__14CBaseModelInfoFv
 - GetDamageResponseData__12CEventDamageFv
 - GetFlags__14CStreamingInfoFv
+- GetForward__7CMatrixFv
 - GetMatrix__9CPhysicalFv
 - GetModelFlags__10CStreamingFi
 - GetModelIndex__7CEntityCFv

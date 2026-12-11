@@ -429,7 +429,7 @@ glabel func_00329BD0
   .L0032A218:
     /* 22A398 0032A218 08DB060C */  jal        func_001B6C20
     /* 22A39C 0032A21C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 22A3A0 0032A220 0446070C */  jal        func_001D1810
+    /* 22A3A0 0032A220 0446070C */  jal        SteerAICarWithPhysics__8CCarCtrlFP8CVehicle
     /* 22A3A4 0032A224 2D204002 */   daddu     $a0, $s2, $zero
     /* 22A3A8 0032A228 14B70C0C */  jal        PlayHornIfNecessary__5CBikeFv
     /* 22A3AC 0032A22C 2D204002 */   daddu     $a0, $s2, $zero

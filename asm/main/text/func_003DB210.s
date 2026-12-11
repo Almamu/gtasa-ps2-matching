@@ -635,7 +635,7 @@ glabel func_003DB210
   jlabel .L003DBB60
     /* 2DBCE0 003DBB60 08DB060C */  jal        func_001B6C20
     /* 2DBCE4 003DBB64 00000000 */   nop
-    /* 2DBCE8 003DBB68 0446070C */  jal        func_001D1810
+    /* 2DBCE8 003DBB68 0446070C */  jal        SteerAICarWithPhysics__8CCarCtrlFP8CVehicle
     /* 2DBCEC 003DBB6C 2D206002 */   daddu     $a0, $s3, $zero
     /* 2DBCF0 003DBB70 14B70C0C */  jal        PlayHornIfNecessary__5CBikeFv
     /* 2DBCF4 003DBB74 2D206002 */   daddu     $a0, $s3, $zero
