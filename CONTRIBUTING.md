@@ -80,10 +80,12 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
 - Names you invent (no symbol, no PC equivalent) are marked as such (`// 0x032: name invented`, `(invented name)`
   in `config/symbol_addrs.txt`), so they can be replaced when the real one turns up.
 - After a header edit, build: units whose matched code it changed say so (rerun `tools/auto-match.py` on them).
-- Metrowerks compiles a function only when the next top-level function starts, with the pragmas in force at that
-  point. A `#pragma pop` (or `reset`) placed right after a function therefore applies before that function is
-  compiled, and its `inline_depth`/`auto_inline` silently does nothing: put the pop after the *following* function.
-  Likewise a function is only inlined into callers defined after it, so definition order matters.
+- Metrowerks compiles a function only when the next top-level function starts, so `#pragma inline_depth(...)` is
+  read at that point: a `#pragma pop` placed right after a function applies before that function is compiled, and
+  its `inline_depth` silently does nothing — put the pop after the *following* function (carctrl.cpp's
+  GenerateOneRandomCar). `auto_inline` is different: what counts is its state when the *called* function is parsed,
+  so an `auto_inline` region may end right after a function. A function is only inlined into callers defined after
+  it, so definition order matters too.
 
 ## Hand-written config
 

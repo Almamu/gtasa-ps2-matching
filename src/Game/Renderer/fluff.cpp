@@ -396,7 +396,6 @@ void CEscalator::AddThisOne(const CVector &ArgPoint1, const CVector &ArgPoint2, 
     pOwnerEntity = pOwner;
     REGREF(pOwnerEntity, &pOwnerEntity);  // read back (2e1ee4)
 }
-#pragma pop
 
 void CEscalator::Update()
 {
@@ -529,6 +528,8 @@ void CEscalator::Update()
             SwitchOff();
     }
 }
+// after Update too, which inlines CVector's constructor as well (0x2E1F30)
+#pragma pop
 
 void CEscalator::SwitchOff()
 {

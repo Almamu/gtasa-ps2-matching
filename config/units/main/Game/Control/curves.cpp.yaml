@@ -1,3 +1,4 @@
 src: src/Game/Control/curves.cpp
 matched:
 - CalcSpeedScaleFactor__7CCurvesFRC7CVectorRC7CVectorffff
+- __ml__FfRC7CVector

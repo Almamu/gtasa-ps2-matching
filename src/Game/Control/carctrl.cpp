@@ -1445,7 +1445,6 @@ void CCarCtrl::GenerateOneRandomCar()
         }
     }
 }
-#pragma pop
 
 void CCarCtrl::SetUpDriverAndPassengersForVehicle(CVehicle *pNewVehicle, Int32 CarRating, Int32 MinPassengers,
                                                   bool bMustBeMale, bool bCriminal, Int32 MaxPassengers)
@@ -1504,6 +1503,8 @@ void CCarCtrl::SetUpDriverAndPassengersForVehicle(CVehicle *pNewVehicle, Int32 C
         }
     }
 }
+// after GenerateOneRandomCar: Metrowerks compiles GenerateOneRandomCar when the next function starts
+#pragma pop
 
 CVehicle *CCarCtrl::CreateCarForScript(Int32 ModelIndex, CVector vecPosition, Bool8 bAddToMissionCleanup)
 {

@@ -129,7 +129,6 @@ matched:
 - WeaveThroughObjectsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPfPf
 - WeaveThroughPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleP9CPhysicalffffPfPf
 - __dt__25CEventAcquaintancePedHateFv
-- __ml__FfRC7CVector
 constants:
   '@LOCAL@FindFlightHeight__FP6CPlanef@AnglesToTest': 0x005F9230
   FlyAIPlaneInCertainDirection__8CCarCtrlFP6CPlane+0x5d8: 0x00665244
