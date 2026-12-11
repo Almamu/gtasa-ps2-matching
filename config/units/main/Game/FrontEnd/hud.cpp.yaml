@@ -5,6 +5,7 @@ matched:
 - DrawAreaName__4CHudFv
 - DrawBustedWastedMessage__4CHudFv
 - DrawCrossHairs__4CHudFv
+- DrawFadeState__4CHudF15DRAW_FADE_STATEi
 - DrawHelpText__4CHudFv
 - DrawMissionTimers__4CHudFv
 - DrawMissionTitle__4CHudFv

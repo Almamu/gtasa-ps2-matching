@@ -316,8 +316,9 @@ void CMenuSystem::Display(uint8 id, bool8 selected)
     }
 }
 
-// Android's with PC's scales (the text's 0.52 width, a 0.05 shrinking step) and PC's InsertPlayerControlKeysInString
-// call; the HudColour indexes are PC's (no NEWBLUE).
+// Android's with PC's scales (the text's 0.52 width, a 0.05 shrinking step); the HudColour indexes are PC's (no
+// NEWBLUE). The PS2's (0x52CEF0): a 256-character TempString and no InsertPlayerControlKeysInString, a centred column's
+// half width divided by 2, and FO_LEFT a case of its own with the default (compared first, 0x52D644)
 void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
 {
     uint8 colour_fade = 0;
@@ -328,10 +329,8 @@ void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
 
     if (MenuNumber[id]->border)
     {
-        uint8 adjust_value;
+        uint8 adjust_value = MENU_BORDER_EXTRA_HEIGHT;
         uint16 total_col_size = 0;
-
-        adjust_value = MENU_BORDER_EXTRA_HEIGHT;
 
         for (uint8 Column = 0; Column < MenuNumber[id]->TotalColumnsInThisMenu; Column++)
         {
@@ -393,11 +392,12 @@ void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
             case FO_CENTRE:
                 CFont::PrintString(MenuNumber[id]->x_pos +
                                        MENU_TEXT_X_OFFSET * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
-                                       total_column_width + MenuNumber[id]->ColumnSize[Column] * 0.5f,
+                                       total_column_width + MenuNumber[id]->ColumnSize[Column] / 2.0f,
                                    MenuNumber[id]->y_pos +
                                        MENU_HEADER_Y * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT)),
                                    TheText.Get(MenuNumber[id]->ColumnHeader[Column]));
                 break;
+            case FO_LEFT:
             default:
                 CFont::PrintString(MenuNumber[id]->x_pos +
                                        MENU_TEXT_X_OFFSET * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
@@ -453,14 +453,13 @@ void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
 
                 if (MenuNumber[id]->Item[Column][count][0])
                 {
-                    char TempString[400];
+                    char TempString[256];
                     CMessages::InsertNumberInString(TheText.Get(MenuNumber[id]->Item[Column][count]),
                                                     MenuNumber[id]->FirstNumberToInsert[Column][count],
                                                     MenuNumber[id]->SecondNumberToInsert[Column][count], -1, -1, -1, -1,
                                                     TempString);
 
                     CFont::SetOrientation(MenuNumber[id]->ItemOrientation[Column]);
-                    CMessages::InsertPlayerControlKeysInString(TempString);
 
                     float adptsize = MENU_TEXT_SCALE;
                     CFont::SetScale(MENU_TEXT_SCALE * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)),
@@ -493,9 +492,10 @@ void CMenuSystem::DisplayStandardMenu(uint8 id, bool8 selected)
                         CFont::PrintString(MenuNumber[id]->x_pos +
                                                MENU_TEXT_X_OFFSET *
                                                    (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)) +
-                                               total_column_width + MenuNumber[id]->ColumnSize[Column] * 0.5f,
+                                               total_column_width + MenuNumber[id]->ColumnSize[Column] / 2.0f,
                                            MenuNumber[id]->y_pos + y, TempString);
                         break;
+                    case FO_LEFT:
                     default:
                         CFont::PrintString(MenuNumber[id]->x_pos +
                                                MENU_TEXT_X_OFFSET *

@@ -2262,12 +2262,9 @@ float CHud::DrawFadeState(DRAW_FADE_STATE flag, RwBool change)
         }
     }
 
-    switch (state)
+    // an if, not a switch: the PS2 fills the compares' delay slots with the next constant (0x2B0500)
+    if (state != ZONE_OFF && state != ZONE_FORCE_ON)
     {
-    case ZONE_FORCE_ON:  // tested after ZONE_OFF (0x2B0504)
-    case ZONE_OFF:
-        break;
-    default:
         switch (state)
         {
         case ZONE_FADEIN:
@@ -2299,7 +2296,6 @@ float CHud::DrawFadeState(DRAW_FADE_STATE flag, RwBool change)
             break;
         }
         timer += CTimer::GetTimeElapsedInMilliseconds();
-        break;
     }
 
     switch (flag)

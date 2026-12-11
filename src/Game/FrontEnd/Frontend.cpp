@@ -4571,6 +4571,7 @@ void CMenuManager::DrawWindow(const CRect &Rectangle, char *Header, uint8 FadedA
     }
 }
 
+// The PS2's (0x23E650): the font scale and the box's 22-pixel margin in its fixed screen size, no StretchX/StretchY
 void CMenuManager::DrawWindowedText(float x, float y, float width, char *Header, char *Body, uint8 align)
 {
     CRect TextBox;
@@ -4580,10 +4581,10 @@ void CMenuManager::DrawWindowedText(float x, float y, float width, char *Header,
     CFont::SetCentreSize(width - 2.0f * SCALE_HUD_X(10.0f));
     CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
     CFont::SetOrientation(align);
-    CFont::SetScale(StretchX(0.7f), StretchY(1.0f));
+    CFont::SetScale(0.7f, 1.0f);
     CFont::GetTextRect(&TextBox, x, y, TheText.Get(Body));
     TextBox.left -= 4.0f;
-    TextBox.bottom += StretchY(22.0f);
+    TextBox.bottom += 22.0f;
     CSprite2d::DrawRect(TextBox, CRGBA(0, 0, 0, 190));
 
     CFont::SetColor(CRGBA(225, 225, 225, 255));
@@ -4605,7 +4606,7 @@ void CMenuManager::DrawWindowedText(float x, float y, float width, char *Header,
         CFont::SetCentreSize(width - 2.0f * SCALE_HUD_X(10.0f));
         CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
         CFont::SetOrientation(align);
-        CFont::SetScale(StretchX(0.7f), StretchY(1.0f));
+        CFont::SetScale(0.7f, 1.0f);
         CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_LIGHTBLUE));
         CFont::SetDropShadowPosition(2);
         CFont::SetDropColor(CRGBA(0, 0, 0, 255));

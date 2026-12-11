@@ -7,6 +7,7 @@ matched:
 - CheckForSelected__11CMenuSystemFUc
 - CreateNewMenu__11CMenuSystemFUcPcfffUcUcUcUc
 - DisplayGridMenu__11CMenuSystemFUcUc
+- DisplayStandardMenu__11CMenuSystemFUcUc
 - Display__11CMenuSystemFUcUc
 - FillGridWithCarColours__11CMenuSystemFUc
 - GetCarColourFromGrid__11CMenuSystemFUcUc

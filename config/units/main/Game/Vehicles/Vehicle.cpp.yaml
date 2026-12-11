@@ -168,7 +168,6 @@ constants:
   AddExhaustParticles__8CVehicleFv+0x2cc: 0x0066B43C
   AddExhaustParticles__8CVehicleFv+0x2e4: 0x00663974
   AddExhaustParticles__8CVehicleFv+0x30c: 0x0066B438
-  AddExhaustParticles__8CVehicleFv+0x45c: 0x0066397C
   AddExhaustParticles__8CVehicleFv+0x480: 0x00664F58
   AddExhaustParticles__8CVehicleFv+0x65c: 0x00664F5C
   AddPassenger__8CVehicleFP4CPed+0x2c: 0x006636C4
@@ -246,6 +245,7 @@ constants:
   s_TornadoOrdnancePos: 0x0064BCE0
 shared:
   AddExhaustParticles__8CVehicleFv+0x2f4: 0x00663508
+  AddExhaustParticles__8CVehicleFv+0x45c: 0x0066397C
   AddExhaustParticles__8CVehicleFv+0x4f8: 0x006635FC
   AddExhaustParticles__8CVehicleFv+0x568: 0x00663360
   AddPassenger__8CVehicleFP4CPed+0x28: 0x006636C8

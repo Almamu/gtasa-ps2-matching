@@ -11,8 +11,11 @@ matched:
 - ClearBlipForEntity__6CRadarF9eBlipTypei
 - ClearBlip__6CRadarFi
 - ClipRadarPoly__6CRadarFP9CVector2DPC9CVector2D
+- DisplayThisBlip__6CRadarFiSc
 - Draw3dMarkers__6CRadarFv
 - DrawAreaOnRadar__6CRadarFRC5CRectRC5CRGBAb
+- DrawBlips__6CRadarFv
+- DrawCoordBlip__6CRadarFiUc
 - DrawLegend__6CRadarFiii
 - DrawMap__6CRadarFv
 - DrawRadarMap__6CRadarFv
@@ -40,6 +43,7 @@ matched:
 - SetBlipSprite__6CRadarFii
 - SetCoordBlipAppearance__6CRadarFiUc
 - SetCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
+- SetEntityBlip__6CRadarF9eBlipTypeiUi12eBlipDisplayPc
 - SetMapCentreToPlayerCoords__6CRadarFv
 - SetRadarMarkerState__6CRadarFiUc
 - SetShortRangeCoordBlip__6CRadarF9eBlipType7CVectorUi12eBlipDisplayPc
@@ -51,8 +55,12 @@ matched:
 - TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
 constants:
   COLMISSIONMARKER: 0x0064D0B0
+  DisplayThisBlip__6CRadarFiSc+0xb8: 0x0064D2A0
   Draw3dMarkers__6CRadarFv+0x80: 0x0064D270
   Draw3dMarkers__6CRadarFv+0x338: 0x00663D54
+  DrawBlips__6CRadarFv+0xb0: 0x00663D38
+  DrawBlips__6CRadarFv+0x250: 0x0064D0F0
+  DrawBlips__6CRadarFv+0x360: 0x0064D0C0
   DrawLegend__6CRadarFiii+0x2c: 0x0064D150
   DrawLegend__6CRadarFiii+0x4c: 0x00666490
   DrawLegend__6CRadarFiii+0x64: 0x00666498
@@ -135,9 +143,9 @@ shared:
   Draw3dMarkers__6CRadarFv+0x1e8: 0x00663360
   Draw3dMarkers__6CRadarFv+0x20c: 0x00663B84
   Draw3dMarkers__6CRadarFv+0x498: 0x00663308
+  DrawBlips__6CRadarFv+0x5cc: 0x00663BA8
   DrawMap__6CRadarFv+0xbc: 0x00663848
   DrawMap__6CRadarFv+0xf0: 0x00663978
-  DrawRadarMap__6CRadarFv+0x2c4: 0x00663BA8
   DrawRadarMask__6CRadarFv+0x28c: 0x006637E0
   DrawRadarSection__6CRadarFii+0x370: 0x00663C74
   DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA+0x10c: 0x00663C34

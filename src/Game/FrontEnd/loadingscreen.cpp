@@ -356,10 +356,11 @@ void LoadingScreenThread(void *)
     }
 }
 
-// the vblank handler (0x5934E0)
+// the vblank handler (0x5934E0), ending in eekernel.h's ExitHandler(): sync.l, ei
 int LoadingScreenVBlankHandler(int)
 {
     iSignalSema(CLoadingScreen::m_VBlankSema);
+    asm volatile("sync.l\n ei"); // ExitHandler()
     return 0;
 }
 
