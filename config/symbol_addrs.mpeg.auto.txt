@@ -38,6 +38,7 @@ readBufBeginPut = 0x0089AD00; // type:func
 readBufEndPut = 0x0089AD40; // type:func
 readBufBeginGet = 0x0089ADD0; // type:func
 readBufEndGet = 0x0089AE30; // type:func
+strFileOpen = 0x0089AE80; // type:func
 viBufCreate = 0x0089B000; // type:func
 viBufReset = 0x0089B080; // type:func
 viBufBeginPut = 0x0089B220; // type:func
