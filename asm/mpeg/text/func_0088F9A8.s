@@ -106,7 +106,7 @@ glabel func_0088F9A8
     /* 2180 0088FB00 06000010 */  b          .L0088FB1C
     /* 2184 0088FB04 2D100000 */   daddu     $v0, $zero, $zero
   .L0088FB08:
-    /* 2188 0088FB08 CE62220C */  jal        func_00898B38
+    /* 2188 0088FB08 CE62220C */  jal        _sceMpegStopIpuDma
     /* 218C 0088FB0C 00000000 */   nop
     /* 2190 0088FB10 0C000010 */  b          .L0088FB44
     /* 2194 0088FB14 2D100000 */   daddu     $v0, $zero, $zero
@@ -120,7 +120,7 @@ glabel func_0088F9A8
     /* 21AC 0088FB2C 00406330 */  andi       $v1, $v1, 0x4000
     /* 21B0 0088FB30 03006010 */  beqz       $v1, .L0088FB40
     /* 21B4 0088FB34 2D202002 */   daddu     $a0, $s1, $zero
-    /* 21B8 0088FB38 F662220C */  jal        func_00898BD8
+    /* 21B8 0088FB38 F662220C */  jal        _sceMpegErrorBdec
     /* 21BC 0088FB3C 2DB00000 */   daddu     $s6, $zero, $zero
   .L0088FB40:
     /* 21C0 0088FB40 2D10C002 */  daddu      $v0, $s6, $zero

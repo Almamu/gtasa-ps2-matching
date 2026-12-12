@@ -39,3 +39,6 @@ sceMpegDispHeight = 0x00894780; // type:func
 // Channel control routines in libipu.o. ipuinit.o has its own setD4_CHCR copy.
 setD3_CHCR = 0x0088E1E0; // type:func
 setD4_CHCR = 0x0088E258; // type:func
+
+// Local error printer in the MPEG SDK error object.
+_ErrMessage = 0x00898B28; // type:func

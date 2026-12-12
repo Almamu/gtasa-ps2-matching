@@ -86,7 +86,7 @@ glabel func_00890D18
     /* 34AC 00890E2C 05006010 */  beqz       $v1, .L00890E44
     /* 34B0 00890E30 2D300000 */   daddu     $a2, $zero, $zero
   .L00890E34:
-    /* 34B4 00890E34 CE62220C */  jal        func_00898B38
+    /* 34B4 00890E34 CE62220C */  jal        _sceMpegStopIpuDma
     /* 34B8 00890E38 00000000 */   nop
     /* 34BC 00890E3C 09000010 */  b          .L00890E64
     /* 34C0 00890E40 2C0800AE */   sw        $zero, 0x82C($s0)

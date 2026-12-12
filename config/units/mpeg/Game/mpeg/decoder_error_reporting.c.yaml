@@ -1,5 +1,11 @@
 src: src/Game/mpeg/decoder_error_reporting.c
 compiler: ee-gcc2.9-991111
 matched:
+- _ErrMessage
 - _sceMpegError
 - _sceMpegError1
+- _sceMpegErrorBdec
+- _sceMpegStopIpuDma
+constants:
+  bdecError: 0x0089D8D0
+  mpegErrorFormat: 0x0089D8F0
