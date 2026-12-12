@@ -182,7 +182,7 @@ glabel func_00243370
     /* 14377C 002435FC 00000000 */   nop
     /* 143780 00243600 5037140C */  jal        Update__17CStuntJumpManagerFv
     /* 143784 00243604 00000000 */   nop
-    /* 143788 00243608 58E5120C */  jal        func_004B9560
+    /* 143788 00243608 58E5120C */  jal        Update__6CBirdsFv
     /* 14378C 0024360C 00000000 */   nop
     /* 143790 00243610 10CC0B0C */  jal        Update__10CSpecialFXFv
     /* 143794 00243614 00000000 */   nop
