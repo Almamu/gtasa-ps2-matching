@@ -28,11 +28,11 @@ glabel func_003455B0
     /* 24576C 003455EC 20000624 */   addiu     $a2, $zero, 0x20
     /* 245770 003455F0 1C004010 */  beqz       $v0, .L00345664
     /* 245774 003455F4 0000A2AF */   sw        $v0, 0x0($sp)
-    /* 245778 003455F8 68070D0C */  jal        func_00341DA0
+    /* 245778 003455F8 68070D0C */  jal        RwImageAllocatePixels
     /* 24577C 003455FC 2D204000 */   daddu     $a0, $v0, $zero
     /* 245780 00345600 18004010 */  beqz       $v0, .L00345664
     /* 245784 00345604 0000A48F */   lw        $a0, 0x0($sp)
-    /* 245788 00345608 9C0A0D0C */  jal        func_00342A70
+    /* 245788 00345608 9C0A0D0C */  jal        RwImageSetFromRaster
     /* 24578C 0034560C 2D284002 */   daddu     $a1, $s2, $zero
     /* 245790 00345610 12000010 */  b          .L0034565C
     /* 245794 00345614 0000A28F */   lw        $v0, 0x0($sp)
@@ -45,11 +45,11 @@ glabel func_003455B0
     /* 2457AC 0034562C 20000624 */   addiu     $a2, $zero, 0x20
     /* 2457B0 00345630 0C004010 */  beqz       $v0, .L00345664
     /* 2457B4 00345634 0000A2AF */   sw        $v0, 0x0($sp)
-    /* 2457B8 00345638 68070D0C */  jal        func_00341DA0
+    /* 2457B8 00345638 68070D0C */  jal        RwImageAllocatePixels
     /* 2457BC 0034563C 2D204000 */   daddu     $a0, $v0, $zero
     /* 2457C0 00345640 08004010 */  beqz       $v0, .L00345664
     /* 2457C4 00345644 0000A48F */   lw        $a0, 0x0($sp)
-    /* 2457C8 00345648 C0070D0C */  jal        func_00341F00
+    /* 2457C8 00345648 C0070D0C */  jal        RwImageCopy
     /* 2457CC 0034564C 2D288002 */   daddu     $a1, $s4, $zero
     /* 2457D0 00345650 02000010 */  b          .L0034565C
     /* 2457D4 00345654 0000A28F */   lw        $v0, 0x0($sp)
@@ -85,7 +85,7 @@ glabel func_003455B0
     /* 245838 003456B8 0000028E */   lw        $v0, 0x0($s0)
     /* 24583C 003456BC FCFF048E */  lw         $a0, -0x4($s0)
     /* 245840 003456C0 0C00458E */  lw         $a1, 0xC($s2)
-    /* 245844 003456C4 A20F0D0C */  jal        func_00343E88
+    /* 245844 003456C4 A20F0D0C */  jal        RwImageCreateResample
     /* 245848 003456C8 1000468E */   lw        $a2, 0x10($s2)
     /* 24584C 003456CC 000002AE */  sw         $v0, 0x0($s0)
     /* 245850 003456D0 080D0D0C */  jal        RwRasterUnlock
@@ -277,7 +277,7 @@ glabel func_003455B0
     /* 245AD4 00345954 05000624 */   addiu     $a2, $zero, 0x5
     /* 245AD8 00345958 05004010 */  beqz       $v0, .L00345970
     /* 245ADC 0034595C 0000A58F */   lw        $a1, 0x0($sp)
-    /* 245AE0 00345960 B60A0D0C */  jal        func_00342AD8
+    /* 245AE0 00345960 B60A0D0C */  jal        RwRasterSetFromImage
     /* 245AE4 00345964 2D204002 */   daddu     $a0, $s2, $zero
     /* 245AE8 00345968 080D0D0C */  jal        RwRasterUnlock
     /* 245AEC 0034596C 2D204002 */   daddu     $a0, $s2, $zero
@@ -298,7 +298,7 @@ glabel func_003455B0
     /* 245B1C 0034599C 07004050 */  beql       $v0, $zero, .L003459BC
     /* 245B20 003459A0 0000048E */   lw        $a0, 0x0($s0)
     /* 245B24 003459A4 0000058E */  lw         $a1, 0x0($s0)
-    /* 245B28 003459A8 B60A0D0C */  jal        func_00342AD8
+    /* 245B28 003459A8 B60A0D0C */  jal        RwRasterSetFromImage
     /* 245B2C 003459AC 2D204002 */   daddu     $a0, $s2, $zero
     /* 245B30 003459B0 080D0D0C */  jal        RwRasterUnlock
     /* 245B34 003459B4 2D204002 */   daddu     $a0, $s2, $zero
@@ -319,7 +319,7 @@ glabel func_003455B0
     /* 245B60 003459E0 07004050 */  beql       $v0, $zero, .L00345A00
     /* 245B64 003459E4 0000048E */   lw        $a0, 0x0($s0)
     /* 245B68 003459E8 0000058E */  lw         $a1, 0x0($s0)
-    /* 245B6C 003459EC B60A0D0C */  jal        func_00342AD8
+    /* 245B6C 003459EC B60A0D0C */  jal        RwRasterSetFromImage
     /* 245B70 003459F0 2D204002 */   daddu     $a0, $s2, $zero
     /* 245B74 003459F4 080D0D0C */  jal        RwRasterUnlock
     /* 245B78 003459F8 2D204002 */   daddu     $a0, $s2, $zero
@@ -343,7 +343,7 @@ glabel func_003455B0
     /* 245BB0 00345A30 07004050 */  beql       $v0, $zero, .L00345A50
     /* 245BB4 00345A34 0000048E */   lw        $a0, 0x0($s0)
     /* 245BB8 00345A38 0000058E */  lw         $a1, 0x0($s0)
-    /* 245BBC 00345A3C B60A0D0C */  jal        func_00342AD8
+    /* 245BBC 00345A3C B60A0D0C */  jal        RwRasterSetFromImage
     /* 245BC0 00345A40 2D204002 */   daddu     $a0, $s2, $zero
     /* 245BC4 00345A44 080D0D0C */  jal        RwRasterUnlock
     /* 245BC8 00345A48 2D204002 */   daddu     $a0, $s2, $zero
@@ -362,7 +362,7 @@ glabel func_003455B0
     /* 245BF4 00345A74 07004050 */  beql       $v0, $zero, .L00345A94
     /* 245BF8 00345A78 0400048E */   lw        $a0, 0x4($s0)
     /* 245BFC 00345A7C 0400058E */  lw         $a1, 0x4($s0)
-    /* 245C00 00345A80 B60A0D0C */  jal        func_00342AD8
+    /* 245C00 00345A80 B60A0D0C */  jal        RwRasterSetFromImage
     /* 245C04 00345A84 2D204002 */   daddu     $a0, $s2, $zero
     /* 245C08 00345A88 080D0D0C */  jal        RwRasterUnlock
     /* 245C0C 00345A8C 2D204002 */   daddu     $a0, $s2, $zero
@@ -381,7 +381,7 @@ glabel func_003455B0
     /* 245C38 00345AB8 07004050 */  beql       $v0, $zero, .L00345AD8
     /* 245C3C 00345ABC 0800048E */   lw        $a0, 0x8($s0)
     /* 245C40 00345AC0 0800058E */  lw         $a1, 0x8($s0)
-    /* 245C44 00345AC4 B60A0D0C */  jal        func_00342AD8
+    /* 245C44 00345AC4 B60A0D0C */  jal        RwRasterSetFromImage
     /* 245C48 00345AC8 2D204002 */   daddu     $a0, $s2, $zero
     /* 245C4C 00345ACC 080D0D0C */  jal        RwRasterUnlock
     /* 245C50 00345AD0 2D204002 */   daddu     $a0, $s2, $zero
@@ -400,7 +400,7 @@ glabel func_003455B0
     /* 245C7C 00345AFC 07004050 */  beql       $v0, $zero, .L00345B1C
     /* 245C80 00345B00 0C00048E */   lw        $a0, 0xC($s0)
     /* 245C84 00345B04 0C00058E */  lw         $a1, 0xC($s0)
-    /* 245C88 00345B08 B60A0D0C */  jal        func_00342AD8
+    /* 245C88 00345B08 B60A0D0C */  jal        RwRasterSetFromImage
     /* 245C8C 00345B0C 2D204002 */   daddu     $a0, $s2, $zero
     /* 245C90 00345B10 080D0D0C */  jal        RwRasterUnlock
     /* 245C94 00345B14 2D204002 */   daddu     $a0, $s2, $zero

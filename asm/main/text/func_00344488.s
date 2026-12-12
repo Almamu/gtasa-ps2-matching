@@ -170,7 +170,7 @@ glabel func_00344488
     /* 244844 003446C4 2D804000 */  daddu      $s0, $v0, $zero
     /* 244848 003446C8 48000012 */  beqz       $s0, .L003447EC
     /* 24484C 003446CC 2D100000 */   daddu     $v0, $zero, $zero
-    /* 244850 003446D0 68070D0C */  jal        func_00341DA0
+    /* 244850 003446D0 68070D0C */  jal        RwImageAllocatePixels
     /* 244854 003446D4 2D200002 */   daddu     $a0, $s0, $zero
     /* 244858 003446D8 1400048E */  lw         $a0, 0x14($s0)
     /* 24485C 003446DC 2D380000 */  daddu      $a3, $zero, $zero
@@ -201,7 +201,7 @@ glabel func_00344488
     /* 2448B4 00344734 2D804000 */  daddu      $s0, $v0, $zero
     /* 2448B8 00344738 2C000012 */  beqz       $s0, .L003447EC
     /* 2448BC 0034473C 2D100000 */   daddu     $v0, $zero, $zero
-    /* 2448C0 00344740 68070D0C */  jal        func_00341DA0
+    /* 2448C0 00344740 68070D0C */  jal        RwImageAllocatePixels
     /* 2448C4 00344744 2D200002 */   daddu     $a0, $s0, $zero
     /* 2448C8 00344748 1400048E */  lw         $a0, 0x14($s0)
     /* 2448CC 0034474C 2D380000 */  daddu      $a3, $zero, $zero
@@ -224,7 +224,7 @@ glabel func_00344488
     /* 24490C 0034478C 2D804000 */  daddu      $s0, $v0, $zero
     /* 244910 00344790 16000012 */  beqz       $s0, .L003447EC
     /* 244914 00344794 2D100000 */   daddu     $v0, $zero, $zero
-    /* 244918 00344798 68070D0C */  jal        func_00341DA0
+    /* 244918 00344798 68070D0C */  jal        RwImageAllocatePixels
     /* 24491C 0034479C 2D200002 */   daddu     $a0, $s0, $zero
     /* 244920 003447A0 1400048E */  lw         $a0, 0x14($s0)
     /* 244924 003447A4 2D380000 */  daddu      $a3, $zero, $zero

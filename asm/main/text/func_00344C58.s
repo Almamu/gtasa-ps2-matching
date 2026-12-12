@@ -131,7 +131,7 @@ glabel func_00344C58
     /* 244F98 00344E18 9A060D0C */  jal        func_00341A68
     /* 244F9C 00344E1C 3006A48F */   lw        $a0, 0x630($sp)
     /* 244FA0 00344E20 3006A58F */  lw         $a1, 0x630($sp)
-    /* 244FA4 00344E24 B60A0D0C */  jal        func_00342AD8
+    /* 244FA4 00344E24 B60A0D0C */  jal        RwRasterSetFromImage
     /* 244FA8 00344E28 2D202002 */   daddu     $a0, $s1, $zero
     /* 244FAC 00344E2C 07004014 */  bnez       $v0, .L00344E4C
     /* 244FB0 00344E30 00000000 */   nop

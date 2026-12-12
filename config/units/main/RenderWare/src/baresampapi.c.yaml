@@ -1,0 +1,4 @@
+src: src/RenderWare/src/baresampapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwImageCreateResample

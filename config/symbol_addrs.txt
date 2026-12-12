@@ -65,6 +65,19 @@ _rpAtomicFreeListPreallocBlocks = 0x00667B50; // type:s32
 _rpClumpFreeListBlockSize = 0x00667B54; // type:s32
 _rpClumpFreeListPreallocBlocks = 0x00667B58; // type:s32
 
+// RenderWare image and raster conversion API.
+RwRasterRead = 0x00342920; // type:func
+RwImageSetFromRaster = 0x00342A70; // type:func
+RwRasterSetFromImage = 0x00342AD8; // type:func
+RwRasterReadMaskedRaster = 0x00342C50; // type:func
+RwImageFindRasterFormat = 0x00342D00; // type:func
+RwImageRead = 0x00340FC8; // type:func
+RwImageReadMaskedImage = 0x00341280; // type:func
+RwImageCreateResample = 0x00343E88; // type:func
+RwImageAllocatePixels = 0x00341DA0; // type:func
+RwImageCopy = 0x00341F00; // type:func
+RwImageResample = 0x00343B40; // type:func
+
 // RenderWare geometry API.
 RpGeometryTriangleGetVertexIndices = 0x0037C798; // type:func
 RpGeometryTriangleGetMaterial = 0x0037C7D0; // type:func
