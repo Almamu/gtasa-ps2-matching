@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CarFxMeshInstanceTest__FP16RxPS2AllPipeData
 - CarFxPostMesh__FP16RxPS2AllPipeData
+- CreatePipe__24CCustomCarEnvMapPipelineFv
 - CustomCarPipeAtomicSetup__14CCarFXRendererFP8RpAtomic
 - CustomCarPipeClumpSetup__14CCarFXRendererFP7RpClump
 - CustomCarPipeMaterialSetup__14CCarFXRendererFP10RpMaterialPv
@@ -12,5 +13,7 @@ matched:
 - IsCCPCPipelineAttached__14CCarFXRendererFP8RpAtomic
 - SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex
 constants:
+  CreatePipe__24CCustomCarEnvMapPipelineFv+0x38: 0x0066C7F0
+  CreatePipe__24CCustomCarEnvMapPipelineFv+0x40: 0x006275A0
   customCarPipelineSetupAtomicCB__FP8RpAtomicPv: 0x0050E9A0
   customCarPipelineSetupMaterialCB__FP10RpMaterialPv: 0x0050E940

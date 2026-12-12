@@ -8441,6 +8441,7 @@ New__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_Fv = 0x0050E450; // type:func
 Empty__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_Fv = 0x0050E500; // type:func
 __ct__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_FiPCc = 0x0050E550; // type:func
 Initialise__14CCarFXRendererFv = 0x0050E600; // type:func
+func_0050E620 = 0x0050E620; // type:func
 CreatePipe__24CCustomCarEnvMapPipelineFv = 0x0050E880; // type:func
 CustomCarPipeAtomicSetup__14CCarFXRendererFP8RpAtomic = 0x0050E950; // type:func
 CustomCarPipeClumpSetup__14CCarFXRendererFP7RpClump = 0x0050E9F0; // type:func
