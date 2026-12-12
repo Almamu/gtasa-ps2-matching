@@ -23,6 +23,7 @@ matched:
 - Load__11CAutomobileFv
 - Load__11CPlayerInfoFv
 - Load__11CTagManagerFv
+- Load__11CTheScriptsFv
 - Load__17CEntryExitManagerFv
 - Load__17CStuntJumpManagerFv
 - Load__17CTheCarGeneratorsFv

@@ -108,7 +108,7 @@ glabel func_0088DDA0
     /* 580 0088DF00 000023A2 */   sb        $v1, 0x0($s1)
     /* 584 0088DF04 00000000 */  nop
   jlabel .L0088DF08
-    /* 588 0088DF08 D059220C */  jal        func_00896740
+    /* 588 0088DF08 D059220C */  jal        Load__11CTheScriptsFv
     /* 58C 0088DF0C 00000000 */   nop
     /* 590 0088DF10 71000010 */  b          .L0088E0D8
     /* 594 0088DF14 00000000 */   nop

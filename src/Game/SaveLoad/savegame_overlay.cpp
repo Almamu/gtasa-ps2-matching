@@ -1433,12 +1433,14 @@ void CTheScripts::Load()
     uint8 TempBuffer[8];
     UInt32 StackPointer;
     UInt16 ScriptIndex;
-    Int32 ScriptSpaceIndex, BytesToLoad;
+    Int32 BytesToLoad, ScriptSpaceIndex;
 
     Init();
 
     CGenericGameStorage::LoadDataFromWorkBuffer(&NumberOfBytesForGlobalVariables,
                                                 sizeof(NumberOfBytesForGlobalVariables));
+
+    memcpy(TempBuffer, ScriptSpace, sizeof(TempBuffer));
 
     ScriptSpaceIndex = 0;
     BytesToLoad = NumberOfBytesForGlobalVariables;
