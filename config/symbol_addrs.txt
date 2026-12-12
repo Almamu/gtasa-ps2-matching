@@ -126,6 +126,8 @@ PreRenderUpdate__14CCarFXRendererFv = 0x003C8D10; // type:func
 SkyInstallFileSystem__Fv = 0x00113080; // type:func
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
+// The audio-zone array initializer uses this constructor at 0x0065B3D4.
+__ct__12CAudioSphereFv = 0x00582320; // type:func
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
