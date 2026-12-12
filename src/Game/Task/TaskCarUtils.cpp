@@ -972,7 +972,8 @@ void CCarEnterExit::SetAnimOffsetForEnterOrExitVehicle()
     {
         pKF = &pAnimBlendSequence->GetKeyFrame(pAnimBlendSequence->GetNumKeyFrames() - 1);
         ms_vecPedBedLAnimOffset = pKF->m_vecTranslation;
-        ms_vecPedBedLAnimOffset -= pAnimBlendSequence->GetKeyFrame(0).m_vecTranslation;
+        pKF = &pAnimBlendSequence->GetKeyFrame(0);
+        ms_vecPedBedLAnimOffset -= pKF->m_vecTranslation;
     }
 
     pAnim = CAnimManager::GetAnimAssociation(ANIM_INT_HOUSE_PED, ANIM_INT_BEDRM_BED_IN_R);
@@ -983,7 +984,8 @@ void CCarEnterExit::SetAnimOffsetForEnterOrExitVehicle()
     {
         pKF = &pAnimBlendSequence->GetKeyFrame(pAnimBlendSequence->GetNumKeyFrames() - 1);
         ms_vecPedBedRAnimOffset = pKF->m_vecTranslation;
-        ms_vecPedBedRAnimOffset -= pAnimBlendSequence->GetKeyFrame(0).m_vecTranslation;
+        pKF = &pAnimBlendSequence->GetKeyFrame(0);
+        ms_vecPedBedRAnimOffset -= pKF->m_vecTranslation;
     }
 
     pAnim = CAnimManager::GetAnimAssociation(ANIM_INT_OFFICE_PED, ANIM_INT_OFFICE_DESK_IN);
@@ -994,7 +996,8 @@ void CCarEnterExit::SetAnimOffsetForEnterOrExitVehicle()
     {
         pKF = &pAnimBlendSequence->GetKeyFrame(pAnimBlendSequence->GetNumKeyFrames() - 1);
         ms_vecPedDeskAnimOffset = pKF->m_vecTranslation;
-        ms_vecPedDeskAnimOffset -= pAnimBlendSequence->GetKeyFrame(0).m_vecTranslation;
+        pKF = &pAnimBlendSequence->GetKeyFrame(0);
+        ms_vecPedDeskAnimOffset -= pKF->m_vecTranslation;
     }
 
     pAnim = CAnimManager::GetAnimAssociation(ANIM_INT_HOUSE_PED, ANIM_INT_LOUNGE_CHAIR_IN);
@@ -1005,7 +1008,8 @@ void CCarEnterExit::SetAnimOffsetForEnterOrExitVehicle()
     {
         pKF = &pAnimBlendSequence->GetKeyFrame(pAnimBlendSequence->GetNumKeyFrames() - 1);
         ms_vecPedChairAnimOffset = pKF->m_vecTranslation;
-        ms_vecPedChairAnimOffset -= pAnimBlendSequence->GetKeyFrame(0).m_vecTranslation;
+        pKF = &pAnimBlendSequence->GetKeyFrame(0);
+        ms_vecPedChairAnimOffset -= pKF->m_vecTranslation;
     }
 
     CAnimManager::RemoveAnimBlockRef(intHouseIndex);

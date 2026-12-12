@@ -10717,6 +10717,7 @@ ms_bFailed__19CGenericGameStorage = 0x0066C4CC;
 ms_nDirtLevel__14CCarFXRenderer = 0x0066C4DC;
 m_bCreateDamagedVersion__22CDamageAtomicModelInfo = 0x0066C4E4;
 BMX_PEDAL_LEANSTART = 0x0066C4E8;
+ms_bPedOffsetsCalculated__13CCarEnterExit = 0x0066C4F4;
 m_pPedDecisionTypes__19CDecisionMakerTypes = 0x0066C508;
 ms_fThresholdDotProduct__23CPedAcquaintanceScanner = 0x0066C50C;
 m_scanCode__9CPlantMgr = 0x0066C520;
