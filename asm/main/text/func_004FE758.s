@@ -29,7 +29,7 @@ glabel func_004FE758
     /* 3FE918 004FE798 68000010 */  b          .L004FE93C
     /* 3FE91C 004FE79C 2D100000 */   daddu     $v0, $zero, $zero
   .L004FE7A0:
-    /* 3FE920 004FE7A0 BAF5130C */  jal        func_004FD6E8
+    /* 3FE920 004FE7A0 BAF5130C */  jal        RtDictSchemaGetCurrentDict__FP12RtDictSchema
     /* 3FE924 004FE7A4 80728424 */   addiu     $a0, $a0, %lo(_rpUVAnimDictSchema)
     /* 3FE928 004FE7A8 2F004010 */  beqz       $v0, .L004FE868
     /* 3FE92C 004FE7AC 2D204000 */   daddu     $a0, $v0, $zero
