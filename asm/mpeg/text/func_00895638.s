@@ -210,10 +210,10 @@ glabel func_00895638
     /* 7F9C 0089591C 1E55220C */  jal        func_00895478
     /* 7FA0 00895920 2D200002 */   daddu     $a0, $s0, $zero
   .L00895924:
-    /* 7FA4 00895924 14F1140C */  jal        func_0053C450
+    /* 7FA4 00895924 14F1140C */  jal        DisableDmac
     /* 7FA8 00895928 04000424 */   addiu     $a0, $zero, 0x4
     /* 7FAC 0089592C 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 7FB0 00895930 74ED140C */  jal        func_0053B5D0
+    /* 7FB0 00895930 74ED140C */  jal        RemoveDmacHandler
     /* 7FB4 00895934 04000424 */   addiu     $a0, $zero, 0x4
     /* 7FB8 00895938 67000010 */  b          .L00895AD8
     /* 7FBC 0089593C 6808048E */   lw        $a0, 0x868($s0)

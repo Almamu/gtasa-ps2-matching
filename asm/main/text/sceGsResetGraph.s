@@ -59,7 +59,7 @@ glabel sceGsResetGraph
     /* 447DC0 00547C40 0800028E */  lw         $v0, 0x8($s0)
     /* 447DC4 00547C44 08004010 */  beqz       $v0, .L00547C68
     /* 447DC8 00547C48 040003A6 */   sh        $v1, 0x4($s0)
-    /* 447DCC 00547C4C E0F0140C */  jal        func_0053C380
+    /* 447DCC 00547C4C E0F0140C */  jal        DisableIntc
     /* 447DD0 00547C50 02000424 */   addiu     $a0, $zero, 0x2
     /* 447DD4 00547C54 0C00058E */  lw         $a1, 0xC($s0)
     /* 447DD8 00547C58 68ED140C */  jal        RemoveIntcHandler

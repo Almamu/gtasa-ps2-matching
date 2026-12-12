@@ -1,0 +1,14 @@
+src: src/Game/mpeg/movie_player_overlay.cpp
+matched:
+- allocateMoviePlayerWork
+- freeMoviePlayerWork
+- initializeMoviePlayer
+- isAudioOK
+- playMovie
+- readMpeg
+- shutdownMoviePlayer
+- termAll
+constants:
+  playMovie+0x28: 0x0089D170
+shared:
+  allocateMoviePlayerWork+0x2c: 0x00668E8C
