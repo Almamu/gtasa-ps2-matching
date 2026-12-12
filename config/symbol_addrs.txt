@@ -382,6 +382,9 @@ Stop__8CCreditsFv = 0x00322F70; // type:func
 __ct__7CVectorFv = 0x0027B480; // type:func
 __ct__13CTimeCycleBoxFv = 0x0027B490; // type:func
 
+// The bird array's static initializer uses this constructor (0x0065A934).
+__ct__5CBirdFv = 0x004BB060; // type:func
+
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
 // The procedural object pool constructs 512 EntityItem_c entries at 0x0065AC74.
