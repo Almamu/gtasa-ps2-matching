@@ -2693,6 +2693,7 @@ RemoveAllScriptFires__12CFireManagerFv = 0x0029F480; // type:func
 ClearAllScriptFireFlags__12CFireManagerFv = 0x0029F4F0; // type:func
 GetScriptFireCoords__12CFireManagerFs = 0x0029F5D0; // type:func
 GetNumFiresInRange__12CFireManagerFP7CVectorf = 0x0029F5F0; // type:func
+GetNumFiresInArea__12CFireManagerFffffff = 0x0029F6C0; // type:func
 Update__13CCreepingFireFv = 0x0029F760; // type:func
 TryToStartFireAtCoors__13CCreepingFireF7CVectorScbbf = 0x0029F7D0; // type:func
 Initialise__8CRestartFv = 0x0029F9B0; // type:func

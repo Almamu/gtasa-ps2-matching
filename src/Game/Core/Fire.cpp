@@ -764,7 +764,7 @@ int32 CFireManager::GetNumFiresInArea(float MinX, float MinY, float MinZ, float 
 
     for (int32 i = 0; i < MAX_NUM_FIRES; i++)
     {
-        if (m_Fires[i].m_bActive && !m_Fires[i].m_bCreatedByScript)
+        if (m_Fires[i].m_bActive == TRUE && !m_Fires[i].m_bCreatedByScript)
         {
             if (m_Fires[i].m_vLocation.x >= MinX && m_Fires[i].m_vLocation.x <= MaxX)
             {
@@ -934,7 +934,7 @@ bool CCreepingFire::TryToStartFireAtCoors(CVector NewFireCoors, Int8 NewNumGener
         CEntity *TestEntity;
         CVector TestCoors = NewFireCoors;
 
-        if (CWorld::ProcessVerticalLine(TestCoors, NewFireCoors.z - MaxDownDist, TestColPoint, TestEntity, true, false,
+        if (CWorld::ProcessVerticalLine(TestCoors, TestCoors.z - MaxDownDist, TestColPoint, TestEntity, true, false,
                                         false, false, false, false, NULL))
         {
             m_aFireStatus[X][Y] = CRFRSTAT_BURNT3;
@@ -946,8 +946,8 @@ bool CCreepingFire::TryToStartFireAtCoors(CVector NewFireCoors, Int8 NewNumGener
                                                   NewNumGenerationsAllowed, !bCreatedByScript);
             if (pFire)
             {
-                pFire->m_bFirstGeneration = false;
                 pFire->m_bCreatedByScript = bCreatedByScript;
+                pFire->m_bFirstGeneration = false;
                 bSuccess = true;
             }
         }
