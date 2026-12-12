@@ -643,15 +643,18 @@ void CShadows::StoreCarLightShadow(CVehicle *pCar, s_native ID, RwTexture *pText
 float MAX_DISTANCE_PED_SHADOWS = 15.0f;
 float MAX_DISTANCE_PED_SHADOWS_SQR = MAX_DISTANCE_PED_SHADOWS * MAX_DISTANCE_PED_SHADOWS;
 
+#pragma push
+#pragma inline_depth(3)  // The PS2 inlines the camera frustum tests here.
 // Invented name. The PS2 calls this from the ped shadow visibility check (0x1151E8).
 void StoreVisiblePedShadow(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY,
                            float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY)
 {
+    const float maxShadowDistance = 13.0f;
     CVector ShadowPos;
     ((CPed *)pPed)->GetBonePosition(ShadowPos, BONETAG_ROOT, false);
     float DistSqr = (ShadowPos.x - TheCamera.GetPosition().x) * (ShadowPos.x - TheCamera.GetPosition().x) +
                     (ShadowPos.y - TheCamera.GetPosition().y) * (ShadowPos.y - TheCamera.GetPosition().y);
-    if (DistSqr < MAX_DISTANCE_PED_SHADOWS_SQR)
+    if (DistSqr < (maxShadowDistance * maxShadowDistance))
     {
         CEntity *pPlayer = FindPlayerPed();
         bool bIsPlayer = pPlayer == pPed;
@@ -660,11 +663,11 @@ void StoreVisiblePedShadow(CEntity *pPed, float ShadowDisplacementX, float Shado
         {
             float Dist = CMaths::Sqrt(DistSqr);
             Int16 ShadowStrength;
-            if (Dist < MAX_DISTANCE_PED_SHADOWS * 0.5f)
+            if (Dist < maxShadowDistance * 0.5f)
                 ShadowStrength = CTimeCycle::GetShadowStrength();
             else
                 ShadowStrength = CTimeCycle::GetShadowStrength() *
-                                 (1.0f - (Dist - MAX_DISTANCE_PED_SHADOWS * 0.5f) / (MAX_DISTANCE_PED_SHADOWS * 0.5f));
+                                 (1.0f - (Dist - maxShadowDistance * 0.5f) / (maxShadowDistance * 0.5f));
 
             ShadowPos.x += ShadowDisplacementX;
             ShadowPos.y += ShadowDisplacementY;
@@ -690,6 +693,7 @@ void CShadows::StoreShadowForPedObject(CEntity *pPed, float ShadowDisplacementX,
                               ShadowSideY);
     }
 }
+#pragma pop
 
 #pragma push
 #pragma inline_depth(4)  // The PS2 inlines the nested position and clock accessors here.
