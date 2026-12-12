@@ -341,6 +341,10 @@ GetAeroplaneCompStatus__14CDamageManagerCFi = 0x00162730; // type:func
 ProgressAeroplaneDamage__14CDamageManagerFUc = 0x00162970; // type:func
 ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type:func
 
+// The speech-slot array initializer passes these callbacks at 0x0065AE10.
+__dt__16CAEPedSpeechSlotFv = 0x005646E0; // type:func
+__ct__16CAEPedSpeechSlotFv = 0x00564730; // type:func
+
 // The sound manager uses this default constructor for both sound arrays (0x0065AE50).
 __ct__8CAESoundFv = 0x0056CE40; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions

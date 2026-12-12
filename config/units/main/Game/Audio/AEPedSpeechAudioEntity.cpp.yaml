@@ -64,8 +64,10 @@ matched:
 - VirtualChannelSoundAllocated__23CAEPedSpeechAudioEntityFsP8CAESound
 - WillPedChatAboutTopic__23CAEPedSpeechAudioEntityFs
 - WillPedChatAboutTopic__27CAEPedlessSpeechAudioEntityFs
+- __ct__16CAEPedSpeechSlotFv
 - __ct__23CAEPedSpeechAudioEntityFv
 - __ct__27CAEPedlessSpeechAudioEntityFv
+- __dt__16CAEPedSpeechSlotFv
 constants:
   GetNextMoodToUse__23CAEPedSpeechAudioEntityFs+0x10: 0x006559A0
   GetVoiceForMood__23CAEPedSpeechAudioEntityFs+0x34: 0x006559D0
