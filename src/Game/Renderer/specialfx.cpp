@@ -1883,206 +1883,205 @@ C3dMarker *C3dMarkers::PlaceMarker(u_native nIdentifier, uint16 nType, CVector &
             pMarker->m_nType = MARKER3D_FREE;
     }
 
-    if (pMarker == NULL)
-        return pMarker;
-
-    pMarker->m_fCameraRange = fCamRange;
-    if (pMarker->m_nIdentifier == nIdentifier && pMarker->m_nType == nType)
+    if (pMarker)
     {
-        if (nType == MARKER3D_ARROW || nType == MARKER3D_CONE)
+        pMarker->m_fCameraRange = fCamRange;
+        if (pMarker->m_nIdentifier == nIdentifier && pMarker->m_nType == nType)
         {
-            float radius = ((RpAtomic *)pMarker->m_pRwObject)->boundingSphere.radius;
-
-            if (pMarker->m_lastPosition.MagnitudeSqr() < 0.0001f ||
-                CTimer::GetTimeInMilliseconds() - pMarker->m_OnScreenTestTime >= 2000)
+            if (nType == MARKER3D_ARROW || nType == MARKER3D_CONE)
             {
-                pMarker->m_OnScreenTestTime = CTimer::GetTimeInMilliseconds();
+                float radius = ((RpAtomic *)pMarker->m_pRwObject)->boundingSphere.radius;
 
-                if (pMarker->m_lastPosition != vecPosition)
+                if (pMarker->m_lastPosition.MagnitudeSqr() < 0.0001f ||
+                    CTimer::GetTimeInMilliseconds() - pMarker->m_OnScreenTestTime >= 2000)
                 {
-                    pMarker->m_lastPosition = vecPosition;
+                    pMarker->m_OnScreenTestTime = CTimer::GetTimeInMilliseconds();
 
-                    CVector bottom = vecPosition - CVector(0.0f, 0.0f, 1.5f);
-                    CVector top = vecPosition;
-                    CColPoint cp;
-                    CEntity *pEntity;
+                    if (pMarker->m_lastPosition != vecPosition)
+                    {
+                        pMarker->m_lastPosition = vecPosition;
 
-                    if (CWorld::ProcessLineOfSight(bottom, top, cp, pEntity, true, false, false, false, false,
-                                                   false, false, false))
-                        pMarker->m_roofHeight = cp.GetPosition().z;
+                        CVector bottom = vecPosition - CVector(0.0f, 0.0f, 1.5f);
+                        CVector top = vecPosition;
+                        CColPoint cp;
+                        CEntity *pEntity;
+
+                        if (CWorld::ProcessLineOfSight(bottom, top, cp, pEntity, true, false, false, false, false,
+                                                       false, false, false))
+                            pMarker->m_roofHeight = cp.GetPosition().z;
+                        else
+                            pMarker->m_roofHeight = MARKER3D_NO_ROOF_HEIGHT;
+                    }
+                }
+
+                if (pMarker->m_roofHeight < MARKER3D_NO_ROOF_HEIGHT)
+                {
+                    fSize *= 0.5f;
+                    vecPosition.z = pMarker->m_roofHeight - radius * 0.1f;
+                }
+            }
+
+            if (nType == MARKER3D_CONE || nType == MARKER3D_CONE_NO_COLLISION)
+            {
+                if (pMarker->m_roofHeight < MARKER3D_NO_ROOF_HEIGHT)
+                    vecPosition.z += 0.15f * CMaths::Sin(DEGTORAD(m_angleDiamond));
+                else
+                    vecPosition.z += 0.3f * CMaths::Sin(DEGTORAD(m_angleDiamond));
+            }
+
+            if (nType == MARKER3D_ARROW || nType == MARKER3D_ARROW2 || nType == MARKER3D_CONE ||
+                nType == MARKER3D_CONE_NO_COLLISION)
+            {
+                if (fCamRange < MARKER3D_SHRINK_FAR_RANGE)
+                {
+                    if (fCamRange > MARKER3D_SHRINK_NEAR_RANGE)
+                        pMarker->m_fStdSize = fSize - fSize * 0.3f * (MARKER3D_SHRINK_FAR_RANGE - fCamRange) /
+                                               (MARKER3D_SHRINK_FAR_RANGE - MARKER3D_SHRINK_NEAR_RANGE);
                     else
-                        pMarker->m_roofHeight = MARKER3D_NO_ROOF_HEIGHT;
+                        pMarker->m_fStdSize = fSize - fSize * 0.3f;
                 }
-            }
-
-            if (pMarker->m_roofHeight < MARKER3D_NO_ROOF_HEIGHT)
-            {
-                fSize *= 0.5f;
-                vecPosition.z = pMarker->m_roofHeight - radius * 0.1f;
-            }
-        }
-
-        if (nType == MARKER3D_CONE || nType == MARKER3D_CONE_NO_COLLISION)
-        {
-            if (pMarker->m_roofHeight < MARKER3D_NO_ROOF_HEIGHT)
-                vecPosition.z += 0.15f * CMaths::Sin(DEGTORAD(m_angleDiamond));
-            else
-                vecPosition.z += 0.3f * CMaths::Sin(DEGTORAD(m_angleDiamond));
-        }
-
-        if (nType == MARKER3D_ARROW || nType == MARKER3D_ARROW2 || nType == MARKER3D_CONE ||
-            nType == MARKER3D_CONE_NO_COLLISION)
-        {
-            if (fCamRange < MARKER3D_SHRINK_FAR_RANGE)
-            {
-                if (fCamRange > MARKER3D_SHRINK_NEAR_RANGE)
-                    pMarker->m_fStdSize = fSize - fSize * 0.3f * (MARKER3D_SHRINK_FAR_RANGE - fCamRange) /
-                                           (MARKER3D_SHRINK_FAR_RANGE - MARKER3D_SHRINK_NEAR_RANGE);
                 else
-                    pMarker->m_fStdSize = fSize - fSize * 0.3f;
+                    pMarker->m_fStdSize = fSize;
             }
-            else
-                pMarker->m_fStdSize = fSize;
-        }
 
-        if (nType != MARKER3D_ARROW2)
-        {
-            if (fCamRange < fSize + MARKER3D_FADE_RANGE)
+            if (nType != MARKER3D_ARROW2)
             {
-                if (fCamRange > fSize + 1.0f)
-                    pMarker->rwColour.alpha =
-                        a * (1.0f - (1.0f - 0.65f) * (fSize + MARKER3D_FADE_RANGE - fCamRange) / 11.0f);
+                if (fCamRange < fSize + MARKER3D_FADE_RANGE)
+                {
+                    if (fCamRange > fSize + 1.0f)
+                        pMarker->rwColour.alpha =
+                            a * (1.0f - (1.0f - 0.65f) * (fSize + MARKER3D_FADE_RANGE - fCamRange) / 11.0f);
+                    else
+                        pMarker->rwColour.alpha = a * 0.65f;
+                }
                 else
-                    pMarker->rwColour.alpha = a * 0.65f;
+                    pMarker->rwColour.alpha = a;
             }
-            else
-                pMarker->rwColour.alpha = a;
-        }
 
-        pMarker->m_fSize = pMarker->m_fStdSize - pMarker->m_fStdSize * fPulseFrac * CMaths::Sin(fSizeMult);
+            pMarker->m_fSize = pMarker->m_fStdSize - fPulseFrac * pMarker->m_fStdSize * CMaths::Sin(fSizeMult);
 
-        if (pMarker->m_nRotateRate)
-        {
-            CVector vecBackUp = pMarker->m_mat.GetTranslate();
-            pMarker->m_mat.RotateZ(DEGTORAD(CTimer::GetTimeStep() * pMarker->m_nRotateRate));
-            pMarker->m_mat.tx = vecBackUp.x;
-            pMarker->m_mat.ty = vecBackUp.y;
-            pMarker->SetZCoordinateIfNotUpToDate(vecBackUp.z);
-        }
-
-        if (nType == MARKER3D_ARROW || nType == MARKER3D_CYLINDER2 || nType == MARKER3D_CONE ||
-            nType == MARKER3D_CONE_NO_COLLISION)
-        {
-            pMarker->m_mat.tx = vecPosition.x;
-            pMarker->m_mat.ty = vecPosition.y;
-            pMarker->SetZCoordinateIfNotUpToDate(vecPosition.z);
-        }
-
-        if (nType == MARKER3D_TORUS || nType == MARKER3D_TUBE)
-        {
-            pMarker->m_mat.tx = vecPosition.x;
-            pMarker->m_mat.ty = vecPosition.y;
-            if (nType == MARKER3D_TUBE && zCheck)
+            if (pMarker->m_nRotateRate)
             {
-                if (!pMarker->IsZCoordinateUpToDate())
+                CVector vecBackUp = pMarker->m_mat.GetTranslate();
+                pMarker->m_mat.RotateZ(DEGTORAD(CTimer::GetTimeStep() * pMarker->m_nRotateRate));
+                pMarker->m_mat.tx = vecBackUp.x;
+                pMarker->m_mat.ty = vecBackUp.y;
+                pMarker->SetZCoordinateIfNotUpToDate(vecBackUp.z);
+            }
+
+            if (nType == MARKER3D_ARROW || nType == MARKER3D_CYLINDER2 || nType == MARKER3D_CONE ||
+                nType == MARKER3D_CONE_NO_COLLISION)
+            {
+                pMarker->m_mat.tx = vecPosition.x;
+                pMarker->m_mat.ty = vecPosition.y;
+                pMarker->SetZCoordinateIfNotUpToDate(vecPosition.z);
+            }
+
+            if (nType == MARKER3D_TORUS || nType == MARKER3D_TUBE)
+            {
+                pMarker->m_mat.tx = vecPosition.x;
+                pMarker->m_mat.ty = vecPosition.y;
+                if (nType == MARKER3D_TUBE && zCheck)
+                {
+                    if (!pMarker->IsZCoordinateUpToDate())
+                        pMarker->m_mat.tz = vecPosition.z;
+
+                    pMarker->UpdateZCoordinate(vecPosition, 10.0f);
+                }
+                else
+                {
                     pMarker->m_mat.tz = vecPosition.z;
-
-                pMarker->UpdateZCoordinate(vecPosition, 10.0f);
-            }
-            else
-            {
-                pMarker->m_mat.tz = vecPosition.z;
-            }
-        }
-        if (nType == MARKER3D_CYLINDER2)
-        {
-            bFoundWaterHeight = false;
-            if (CWaterLevel::GetWaterLevelNoWaves(pMarker->m_mat.tx, pMarker->m_mat.ty, pMarker->m_mat.tz,
-                                                  &fWaterLevel, NULL, NULL))
-            {
-                if (fWaterLevel >= pMarker->m_mat.tz)
-                {
-                    pMarker->m_mat.tz = fWaterLevel;
-                    bFoundWaterHeight = true;
                 }
             }
-
-            if (!bFoundWaterHeight)
-                pMarker->UpdateZCoordinate(vecTempPlayerPos, fSize);
-        }
-
-        pMarker->m_normal.x = normalX;
-        pMarker->m_normal.y = normalY;
-        pMarker->m_normal.z = normalZ;
-        pMarker->m_bIsUsed = true;
-        return pMarker;
-    }
-    else
-    {
-        if (pMarker->m_nIdentifier)
-            pMarker->DeleteMarkerObject();
-
-        pMarker->m_LastMapReadX = MARKER3D_MAP_NOT_READ;
-
-        if (nType == MARKER3D_CONE || nType == MARKER3D_CONE_NO_COLLISION)
-            vecPosition.z += 0.3f * CMaths::Sin(DEGTORAD(m_angleDiamond));
-
-        pMarker->m_mat.SetTranslate(vecPosition);
-        pMarker->AddMarker(nIdentifier, nType, fSize, r, g, b, a, nPeriod, fPulseFrac, nRotRate);
-
-        if (nType == MARKER3D_CYLINDER2)
-        {
-            bFoundWaterHeight = false;
-            if (CWaterLevel::GetWaterLevelNoWaves(pMarker->m_mat.tx, pMarker->m_mat.ty, pMarker->m_mat.tz,
-                                                  &fWaterLevel, NULL, NULL))
+            if (nType == MARKER3D_CYLINDER2)
             {
-                if (fWaterLevel >= pMarker->m_mat.tz)
+                bFoundWaterHeight = false;
+                if (CWaterLevel::GetWaterLevelNoWaves(pMarker->m_mat.tx, pMarker->m_mat.ty, pMarker->m_mat.tz,
+                                                      &fWaterLevel, NULL, NULL))
                 {
-                    pMarker->m_mat.tz = fWaterLevel;
-                    bFoundWaterHeight = true;
+                    if (fWaterLevel >= pMarker->m_mat.tz)
+                    {
+                        pMarker->m_mat.tz = fWaterLevel;
+                        bFoundWaterHeight = true;
+                    }
                 }
+
+                if (!bFoundWaterHeight)
+                    pMarker->UpdateZCoordinate(vecTempPlayerPos, fSize);
             }
 
-            if (!bFoundWaterHeight)
-                pMarker->UpdateZCoordinate(vecTempPlayerPos, fSize);
+            pMarker->m_normal.x = normalX;
+            pMarker->m_normal.y = normalY;
+            pMarker->m_normal.z = normalZ;
+            pMarker->m_bIsUsed = true;
         }
-
-        pMarker->m_mat.UpdateRW();
-
-        if (nType == MARKER3D_ARROW || nType == MARKER3D_ARROW2 || nType == MARKER3D_CONE ||
-            nType == MARKER3D_CONE_NO_COLLISION)
+        else
         {
-            if (fCamRange < MARKER3D_SHRINK_FAR_RANGE)
-            {
-                if (fCamRange > MARKER3D_SHRINK_NEAR_RANGE)
-                    pMarker->m_fStdSize = fSize - fSize * 0.3f * (MARKER3D_SHRINK_FAR_RANGE - fCamRange) /
-                                           (MARKER3D_SHRINK_FAR_RANGE - MARKER3D_SHRINK_NEAR_RANGE);
-                else
-                    pMarker->m_fStdSize = fSize - fSize * 0.3f;
-            }
-            else
-                pMarker->m_fStdSize = fSize;
-        }
+            if (pMarker->m_nIdentifier)
+                pMarker->DeleteMarkerObject();
 
-        if (nType != MARKER3D_ARROW2)
-        {
-            if (fCamRange < fSize + MARKER3D_FADE_RANGE)
+            pMarker->m_LastMapReadX = MARKER3D_MAP_NOT_READ;
+
+            if (nType == MARKER3D_CONE || nType == MARKER3D_CONE_NO_COLLISION)
+                vecPosition.z += 0.3f * CMaths::Sin(DEGTORAD(m_angleDiamond));
+
+            pMarker->m_mat.SetTranslate(vecPosition);
+            pMarker->AddMarker(nIdentifier, nType, fSize, r, g, b, a, nPeriod, fPulseFrac, nRotRate);
+
+            if (nType == MARKER3D_CYLINDER2)
             {
-                if (fCamRange > fSize + 1.0f)
-                    pMarker->rwColour.alpha =
-                        a * (1.0f - (1.0f - 0.65f) * (fSize + MARKER3D_FADE_RANGE - fCamRange) / 11.0f);
-                else
-                    pMarker->rwColour.alpha = a * 0.65f;
+                bFoundWaterHeight = false;
+                if (CWaterLevel::GetWaterLevelNoWaves(pMarker->m_mat.tx, pMarker->m_mat.ty, pMarker->m_mat.tz,
+                                                      &fWaterLevel, NULL, NULL))
+                {
+                    if (fWaterLevel >= pMarker->m_mat.tz)
+                    {
+                        pMarker->m_mat.tz = fWaterLevel;
+                        bFoundWaterHeight = true;
+                    }
+                }
+
+                if (!bFoundWaterHeight)
+                    pMarker->UpdateZCoordinate(vecTempPlayerPos, fSize);
             }
-            else
-                pMarker->rwColour.alpha = a;
+
+            pMarker->m_mat.UpdateRW();
+
+            if (nType == MARKER3D_ARROW || nType == MARKER3D_ARROW2 || nType == MARKER3D_CONE ||
+                nType == MARKER3D_CONE_NO_COLLISION)
+            {
+                if (fCamRange < MARKER3D_SHRINK_FAR_RANGE)
+                {
+                    if (fCamRange > MARKER3D_SHRINK_NEAR_RANGE)
+                        pMarker->m_fStdSize = fSize - fSize * 0.3f * (MARKER3D_SHRINK_FAR_RANGE - fCamRange) /
+                                               (MARKER3D_SHRINK_FAR_RANGE - MARKER3D_SHRINK_NEAR_RANGE);
+                    else
+                        pMarker->m_fStdSize = fSize - fSize * 0.3f;
+                }
+                else
+                    pMarker->m_fStdSize = fSize;
+            }
+
+            if (nType != MARKER3D_ARROW2)
+            {
+                if (fCamRange < fSize + MARKER3D_FADE_RANGE)
+                {
+                    if (fCamRange > fSize + 1.0f)
+                        pMarker->rwColour.alpha =
+                            a * (1.0f - (1.0f - 0.65f) * (fSize + MARKER3D_FADE_RANGE - fCamRange) / 11.0f);
+                    else
+                        pMarker->rwColour.alpha = a * 0.65f;
+                }
+                else
+                    pMarker->rwColour.alpha = a;
+            }
+
+            pMarker->m_normal.x = normalX;
+            pMarker->m_normal.y = normalY;
+            pMarker->m_normal.z = normalZ;
+            pMarker->m_bIsUsed = true;
         }
     }
-
-    pMarker->m_normal.x = normalX;
-    pMarker->m_normal.y = normalY;
-    pMarker->m_normal.z = normalZ;
-    pMarker->m_bIsUsed = true;
 
     return pMarker;
 }
