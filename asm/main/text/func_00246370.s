@@ -35,7 +35,7 @@ glabel func_00246370
     /* 146540 002463C0 1801A2AF */  sw         $v0, 0x118($sp)
     /* 146544 002463C4 01000224 */  addiu      $v0, $zero, 0x1
     /* 146548 002463C8 2001A0AF */  sw         $zero, 0x120($sp)
-    /* 14654C 002463CC 0E060F0C */  jal        func_003C1838
+    /* 14654C 002463CC 0E060F0C */  jal        RegisterPS2Pipeline
     /* 146550 002463D0 1C01A2AF */   sw        $v0, 0x11C($sp)
     /* 146554 002463D4 6000023C */  lui        $v0, %hi(D_00604B38)
     /* 146558 002463D8 F000A427 */  addiu      $a0, $sp, 0xF0
@@ -47,7 +47,7 @@ glabel func_00246370
     /* 146570 002463F0 02000224 */  addiu      $v0, $zero, 0x2
     /* 146574 002463F4 FC00A2AF */  sw         $v0, 0xFC($sp)
     /* 146578 002463F8 01100224 */  addiu      $v0, $zero, 0x1001
-    /* 14657C 002463FC 0E060F0C */  jal        func_003C1838
+    /* 14657C 002463FC 0E060F0C */  jal        RegisterPS2Pipeline
     /* 146580 00246400 F400A2AF */   sw        $v0, 0xF4($sp)
     /* 146584 00246404 6000023C */  lui        $v0, %hi(D_00604B50)
     /* 146588 00246408 D000A427 */  addiu      $a0, $sp, 0xD0
@@ -59,7 +59,7 @@ glabel func_00246370
     /* 1465A0 00246420 02000224 */  addiu      $v0, $zero, 0x2
     /* 1465A4 00246424 DC00A2AF */  sw         $v0, 0xDC($sp)
     /* 1465A8 00246428 01100224 */  addiu      $v0, $zero, 0x1001
-    /* 1465AC 0024642C 0E060F0C */  jal        func_003C1838
+    /* 1465AC 0024642C 0E060F0C */  jal        RegisterPS2Pipeline
     /* 1465B0 00246430 D400A2AF */   sw        $v0, 0xD4($sp)
     /* 1465B4 00246434 6000023C */  lui        $v0, %hi(D_00604B68)
     /* 1465B8 00246438 B000A427 */  addiu      $a0, $sp, 0xB0
@@ -70,7 +70,7 @@ glabel func_00246370
     /* 1465CC 0024644C C000A0AF */  sw         $zero, 0xC0($sp)
     /* 1465D0 00246450 B800A2AF */  sw         $v0, 0xB8($sp)
     /* 1465D4 00246454 01000224 */  addiu      $v0, $zero, 0x1
-    /* 1465D8 00246458 0E060F0C */  jal        func_003C1838
+    /* 1465D8 00246458 0E060F0C */  jal        RegisterPS2Pipeline
     /* 1465DC 0024645C BC00A2AF */   sw        $v0, 0xBC($sp)
     /* 1465E0 00246460 6000023C */  lui        $v0, %hi(D_00604BF0)
     /* 1465E4 00246464 9000A427 */  addiu      $a0, $sp, 0x90
@@ -81,7 +81,7 @@ glabel func_00246370
     /* 1465F8 00246478 A000A0AF */  sw         $zero, 0xA0($sp)
     /* 1465FC 0024647C 9800A2AF */  sw         $v0, 0x98($sp)
     /* 146600 00246480 01000224 */  addiu      $v0, $zero, 0x1
-    /* 146604 00246484 0E060F0C */  jal        func_003C1838
+    /* 146604 00246484 0E060F0C */  jal        RegisterPS2Pipeline
     /* 146608 00246488 9C00A2AF */   sw        $v0, 0x9C($sp)
     /* 14660C 0024648C 6000023C */  lui        $v0, %hi(D_00604C78)
     /* 146610 00246490 7000A427 */  addiu      $a0, $sp, 0x70
@@ -93,7 +93,7 @@ glabel func_00246370
     /* 146628 002464A8 02000224 */  addiu      $v0, $zero, 0x2
     /* 14662C 002464AC 7C00A2AF */  sw         $v0, 0x7C($sp)
     /* 146630 002464B0 04000224 */  addiu      $v0, $zero, 0x4
-    /* 146634 002464B4 0E060F0C */  jal        func_003C1838
+    /* 146634 002464B4 0E060F0C */  jal        RegisterPS2Pipeline
     /* 146638 002464B8 7400A2AF */   sw        $v0, 0x74($sp)
     /* 14663C 002464BC 6000023C */  lui        $v0, %hi(D_00604C90)
     /* 146640 002464C0 5000A427 */  addiu      $a0, $sp, 0x50
@@ -105,7 +105,7 @@ glabel func_00246370
     /* 146658 002464D8 02000224 */  addiu      $v0, $zero, 0x2
     /* 14665C 002464DC 5C00A2AF */  sw         $v0, 0x5C($sp)
     /* 146660 002464E0 05000224 */  addiu      $v0, $zero, 0x5
-    /* 146664 002464E4 0E060F0C */  jal        func_003C1838
+    /* 146664 002464E4 0E060F0C */  jal        RegisterPS2Pipeline
     /* 146668 002464E8 5400A2AF */   sw        $v0, 0x54($sp)
     /* 14666C 002464EC A0D10D0C */  jal        func_00374680
     /* 146670 002464F0 00000000 */   nop
@@ -125,7 +125,7 @@ glabel func_00246370
     /* 1466A4 00246524 4000A0AF */  sw         $zero, 0x40($sp)
     /* 1466A8 00246528 01000224 */  addiu      $v0, $zero, 0x1
     /* 1466AC 0024652C 3800A3AF */  sw         $v1, 0x38($sp)
-    /* 1466B0 00246530 0E060F0C */  jal        func_003C1838
+    /* 1466B0 00246530 0E060F0C */  jal        RegisterPS2Pipeline
     /* 1466B4 00246534 3C00A2AF */   sw        $v0, 0x3C($sp)
     /* 1466B8 00246538 6000023C */  lui        $v0, %hi(D_00604D58)
     /* 1466BC 0024653C 1000A427 */  addiu      $a0, $sp, 0x10
@@ -138,7 +138,7 @@ glabel func_00246370
     /* 1466D8 00246558 01104234 */  ori        $v0, $v0, (0x11001 & 0xFFFF)
     /* 1466DC 0024655C 02000324 */  addiu      $v1, $zero, 0x2
     /* 1466E0 00246560 1400A2AF */  sw         $v0, 0x14($sp)
-    /* 1466E4 00246564 0E060F0C */  jal        func_003C1838
+    /* 1466E4 00246564 0E060F0C */  jal        RegisterPS2Pipeline
     /* 1466E8 00246568 1C00A3AF */   sw        $v1, 0x1C($sp)
     /* 1466EC 0024656C 5E020F0C */  jal        func_003C0978
     /* 1466F0 00246570 00000000 */   nop

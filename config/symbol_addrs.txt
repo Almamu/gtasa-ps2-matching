@@ -457,3 +457,8 @@ FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
 
 // The debug font startup call is at 0x0088E2F8.
 CreateDebugFont__Fv = 0x00110480; // type:func
+
+// The PS2 pipeline definition registrar and its default atomic setup.
+RxPS2AllDefaultAtomicSetup = 0x00392368; // type:func (invented name)
+RegisterPS2Pipeline = 0x003C1838; // type:func (invented name)
+GetPS2Pipeline = 0x003C1888; // type:func (invented name)
