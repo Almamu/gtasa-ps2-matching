@@ -11,7 +11,7 @@ nonmatching func_00892FF8, 0xC
 
 glabel func_00892FF8
     /* 5678 00892FF8 8A00053C */  lui        $a1, %hi(D_0089D618)
-    /* 567C 00892FFC 28632208 */  j          func_00898CA0
+    /* 567C 00892FFC 28632208 */  j          _sceMpegError
     /* 5680 00893000 18D6A524 */   addiu     $a1, $a1, %lo(D_0089D618)
 endlabel func_00892FF8
     /* 5684 00893004 00000000 */  nop

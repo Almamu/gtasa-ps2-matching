@@ -26,9 +26,10 @@ void _sceMpegAlalcFree(MpegWorkArea *area)
 
 static const char workAreaTooSmall[] = "work area size is too small";
 
-extern void func_00898CA0(void *decoder, const char *message);
+struct MpegErrorState;
+extern void _sceMpegError(struct MpegErrorState *decoder, const char *message);
 
-void *_sceMpegAlalcAlloc(void *decoder, MpegWorkArea *area, unsigned int size, unsigned int alignment)
+void *_sceMpegAlalcAlloc(struct MpegErrorState *decoder, MpegWorkArea *area, unsigned int size, unsigned int alignment)
 {
     unsigned int aligned = ((unsigned int)area->next + alignment - 1) / alignment * alignment;
     unsigned int next = aligned + size;
@@ -36,7 +37,7 @@ void *_sceMpegAlalcAlloc(void *decoder, MpegWorkArea *area, unsigned int size, u
 
     if (next > end)
     {
-        func_00898CA0(decoder, workAreaTooSmall);
+        _sceMpegError(decoder, workAreaTooSmall);
         return 0;
     }
 

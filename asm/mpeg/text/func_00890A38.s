@@ -94,7 +94,7 @@ glabel func_00890A38
     /* 31E0 00890B60 58D4A526 */  addiu      $a1, $s5, %lo(D_0089D458)
   .L00890B64:
     /* 31E4 00890B64 2D300002 */  daddu      $a2, $s0, $zero
-    /* 31E8 00890B68 3E63220C */  jal        func_00898CF8
+    /* 31E8 00890B68 3E63220C */  jal        _sceMpegError1
     /* 31EC 00890B6C 2D202002 */   daddu     $a0, $s1, $zero
     /* 31F0 00890B70 01000324 */  addiu      $v1, $zero, 0x1
     /* 31F4 00890B74 01000224 */  addiu      $v0, $zero, 0x1

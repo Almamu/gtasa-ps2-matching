@@ -79,7 +79,7 @@ glabel func_008904E0
     /* 2C60 008905E0 000064AE */   sw        $a0, 0x0($s3)
     /* 2C64 008905E4 8A00053C */  lui        $a1, %hi(D_0089D438)
     /* 2C68 008905E8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2C6C 008905EC 2863220C */  jal        func_00898CA0
+    /* 2C6C 008905EC 2863220C */  jal        _sceMpegError
     /* 2C70 008905F0 38D4A524 */   addiu     $a1, $a1, %lo(D_0089D438)
     /* 2C74 008905F4 01000324 */  addiu      $v1, $zero, 0x1
     /* 2C78 008905F8 2D100000 */  daddu      $v0, $zero, $zero

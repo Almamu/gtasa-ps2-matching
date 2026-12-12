@@ -29,7 +29,7 @@ glabel func_00892720
     /* 4DE0 00892760 380122AE */   sw        $v0, 0x138($s1)
     /* 4DE4 00892764 8A00053C */  lui        $a1, %hi(D_0089D4E0)
     /* 4DE8 00892768 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4DEC 0089276C 2863220C */  jal        func_00898CA0
+    /* 4DEC 0089276C 2863220C */  jal        _sceMpegError
     /* 4DF0 00892770 E0D4A524 */   addiu     $a1, $a1, %lo(D_0089D4E0)
   .L00892774:
     /* 4DF4 00892774 2D202002 */  daddu      $a0, $s1, $zero

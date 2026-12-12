@@ -23,7 +23,7 @@ glabel func_008947D8
     /* 6E80 00894800 07004010 */  beqz       $v0, .L00894820
     /* 6E84 00894804 02000224 */   addiu     $v0, $zero, 0x2
     /* 6E88 00894808 8A00053C */  lui        $a1, %hi(D_0089D7C8)
-    /* 6E8C 0089480C 2863220C */  jal        func_00898CA0
+    /* 6E8C 0089480C 2863220C */  jal        _sceMpegError
     /* 6E90 00894810 C8D7A524 */   addiu     $a1, $a1, %lo(D_0089D7C8)
     /* 6E94 00894814 300100AE */  sw         $zero, 0x130($s0)
     /* 6E98 00894818 8401038E */  lw         $v1, 0x184($s0)
@@ -53,7 +53,7 @@ glabel func_008947D8
     /* 6EE4 00894864 D001118E */  lw         $s1, 0x1D0($s0)
   .L00894868:
     /* 6EE8 00894868 E8D7A524 */  addiu      $a1, $a1, %lo(D_0089D7E8)
-    /* 6EEC 0089486C 2863220C */  jal        func_00898CA0
+    /* 6EEC 0089486C 2863220C */  jal        _sceMpegError
     /* 6EF0 00894870 2D200002 */   daddu     $a0, $s0, $zero
   .L00894874:
     /* 6EF4 00894874 6A3E220C */  jal        func_0088F9A8

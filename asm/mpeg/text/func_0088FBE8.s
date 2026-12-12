@@ -160,7 +160,7 @@ glabel func_0088FBE8
     /* 2474 0088FDF4 4400A38F */   lw        $v1, 0x44($sp)
     /* 2478 0088FDF8 8A00053C */  lui        $a1, %hi(D_0089D3E8)
     /* 247C 0088FDFC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2480 0088FE00 2863220C */  jal        func_00898CA0
+    /* 2480 0088FE00 2863220C */  jal        _sceMpegError
     /* 2484 0088FE04 E8D3A524 */   addiu     $a1, $a1, %lo(D_0089D3E8)
     /* 2488 0088FE08 38000010 */  b          .L0088FEEC
     /* 248C 0088FE0C 02000224 */   addiu     $v0, $zero, 0x2

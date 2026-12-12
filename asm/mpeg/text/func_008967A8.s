@@ -1533,7 +1533,7 @@ glabel func_008967A8
     /* A394 00897D14 0600C215 */  bne        $t6, $v0, .L00897D30
     /* A398 00897D18 8A00053C */   lui       $a1, %hi(D_0089D8A0)
     /* A39C 00897D1C 2D206002 */  daddu      $a0, $s3, $zero
-    /* A3A0 00897D20 2863220C */  jal        func_00898CA0
+    /* A3A0 00897D20 2863220C */  jal        _sceMpegError
     /* A3A4 00897D24 A0D8A524 */   addiu     $a1, $a1, %lo(D_0089D8A0)
     /* A3A8 00897D28 02020010 */  b          .L00898534
     /* A3AC 00897D2C 2D100000 */   daddu     $v0, $zero, $zero

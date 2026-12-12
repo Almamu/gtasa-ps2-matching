@@ -91,7 +91,7 @@ glabel func_0088F788
     /* 1F2C 0088F8AC 04006010 */  beqz       $v1, .L0088F8C0
     /* 1F30 0088F8B0 8A00053C */   lui       $a1, %hi(D_0089D3B0)
     /* 1F34 0088F8B4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1F38 0088F8B8 2863220C */  jal        func_00898CA0
+    /* 1F38 0088F8B8 2863220C */  jal        _sceMpegError
     /* 1F3C 0088F8BC B0D3A524 */   addiu     $a1, $a1, %lo(D_0089D3B0)
   .L0088F8C0:
     /* 1F40 0088F8C0 0000A38F */  lw         $v1, 0x0($sp)
