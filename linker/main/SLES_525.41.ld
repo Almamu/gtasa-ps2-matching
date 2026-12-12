@@ -58703,8 +58703,7 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C1FC.sbss.s.o(.sbss);
         build/asm/main/data/sbss/colorModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/errorModule.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C210.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C214.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/matrixModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C218.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C21C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/resourcesModule.sbss.s.o(.sbss);

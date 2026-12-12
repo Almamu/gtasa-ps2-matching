@@ -23108,8 +23108,7 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C1FC, name: sbss/D_0066C1FC }
       - { start: 0x56b400, type: sbss, vram: 0x0066C200, name: sbss/colorModule }
       - { start: 0x56b400, type: sbss, vram: 0x0066C208, name: sbss/errorModule }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C210, name: sbss/D_0066C210 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C214, name: sbss/D_0066C214 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C210, name: sbss/matrixModule }
       - { start: 0x56b400, type: sbss, vram: 0x0066C218, name: sbss/D_0066C218 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C21C, name: sbss/D_0066C21C }
       - { start: 0x56b400, type: sbss, vram: 0x0066C220, name: sbss/resourcesModule }

@@ -115,7 +115,7 @@ glabel func_0033B300
     /* 23B610 0033B490 470022B2 */  sdl        $v0, 0x47($s1)
     /* 23B614 0033B494 400022B6 */  sdr        $v0, 0x40($s1)
     /* 23B618 0033B498 480023AE */  sw         $v1, 0x48($s1)
-    /* 23B61C 0033B49C 9CD50C0C */  jal        func_00335670
+    /* 23B61C 0033B49C 9CD50C0C */  jal        _rwMatrixNormalError
     /* 23B620 0033B4A0 2D200002 */   daddu     $a0, $s0, $zero
     /* 23B624 0033B4A4 36001446 */  c.le.s     $f0, $f20
     /* 23B628 0033B4A8 00000000 */  nop

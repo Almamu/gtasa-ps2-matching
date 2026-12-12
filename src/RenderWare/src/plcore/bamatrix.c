@@ -17,93 +17,11 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/
 
 #define RWMATRIXGLOBAL(var) (RWPLUGINOFFSET(rwMatrixGlobals, RwEngineInstance, matrixModule.globalsOffset)->var)
 
-/* the engine's starting RwMatrixTolerance: normal, orthogonal and identity alike */
-#define rwMATRIXDEFAULTTOLERANCE 0.01f  /* real name unknown */
-
 /* RwMatrixQueryRotate: at or below this sine (and a cosine not above 0) the rotation is a half turn, whose axis comes
    from the matrix's diagonal */
 #define rwMATRIXQUERYROTATEMINSINE ((RwReal)0.01)  /* real name unknown */
 
-/* Set to 0: the original's .bss has it after _rwMatrixOpen's matrixFreeList (c979bc), which VC6 gives only to a static
-   with an initialiser (symptom 2026-11-19-2241) */
-static RwModuleInfo matrixModule = {0, 0};
-
-static RwInt32 _rwMatrixFreeListBlockSize = 256; /* a free list's default block size */
-static RwInt32 _rwMatrixFreeListPreallocBlocks = 1;
-
-/* _rwMatrixSetMultFn to RwMatrixOptimize (7f12c0-7f189f) are this file's in Android, though config/functions.csv lists them
- * under baframe.cpp (#361). */
-
-/* libGTASA's rows (205-251) give every element the same text, over three lines (four for the position): each
- * product bracketed, the sum left to right in Android's order, the position's matB->pos last, and one more bracket
- * round the whole sum. The first line's columns (`= ( (matA`) leave one character more between the `=` and the first
- * product's bracket, which the columns can't tell from a space; with VC6 a second bracket there is 88 bytes off, so
- * it's RW's `( (` spacing (as in rwplcore.h's RwV3dDotProductMacro). Android's text has every product bare and the
- * position as matB->pos + (x + y + z). */
-static void MatrixMultiply(RwMatrix *dstMat, const RwMatrix *matA, const RwMatrix *matB)
-{
-    dstMat->right.x = ( (matA->right.x * matB->right.x) +
-                        (matA->right.y * matB->up.x) +
-                        (matA->right.z * matB->at.x) );
-    dstMat->right.y = ( (matA->right.x * matB->right.y) +
-                        (matA->right.y * matB->up.y) +
-                        (matA->right.z * matB->at.y) );
-    dstMat->right.z = ( (matA->right.x * matB->right.z) +
-                        (matA->right.y * matB->up.z) +
-                        (matA->right.z * matB->at.z) );
-
-    dstMat->up.x = ( (matA->up.x * matB->right.x) +
-                     (matA->up.y * matB->up.x) +
-                     (matA->up.z * matB->at.x) );
-    dstMat->up.y = ( (matA->up.x * matB->right.y) +
-                     (matA->up.y * matB->up.y) +
-                     (matA->up.z * matB->at.y) );
-    dstMat->up.z = ( (matA->up.x * matB->right.z) +
-                     (matA->up.y * matB->up.z) +
-                     (matA->up.z * matB->at.z) );
-
-    dstMat->at.x = ( (matA->at.x * matB->right.x) +
-                     (matA->at.y * matB->up.x) +
-                     (matA->at.z * matB->at.x) );
-    dstMat->at.y = ( (matA->at.x * matB->right.y) +
-                     (matA->at.y * matB->up.y) +
-                     (matA->at.z * matB->at.y) );
-    dstMat->at.z = ( (matA->at.x * matB->right.z) +
-                     (matA->at.y * matB->up.z) +
-                     (matA->at.z * matB->at.z) );
-
-    dstMat->pos.x = ( (matA->pos.x * matB->right.x) +
-                      (matA->pos.y * matB->up.x) +
-                      (matA->pos.z * matB->at.x) +
-                      matB->pos.x );
-    dstMat->pos.y = ( (matA->pos.x * matB->right.y) +
-                      (matA->pos.y * matB->up.y) +
-                      (matA->pos.z * matB->at.y) +
-                      matB->pos.y );
-    dstMat->pos.z = ( (matA->pos.x * matB->right.z) +
-                      (matA->pos.y * matB->up.z) +
-                      (matA->pos.z * matB->at.z) +
-                      matB->pos.z );
-}
-
-RwBool _rwMatrixSetMultFn(rwMatrixMultFn multMat)
-{
-    if (!multMat)
-    {
-        multMat = MatrixMultiply;
-    }
-
-    RWMATRIXGLOBAL(multMatrix) = multMat;
-
-    return TRUE;
-}
-
-RwBool _rwMatrixSetOptimizations(RwInt32 optimizeFlags)
-{
-    RWMATRIXGLOBAL(matrixOptimizations) = optimizeFlags;
-
-    return TRUE;
-}
+extern RwModuleInfo matrixModule;
 
 RwReal _rwMatrixDeterminant(const RwMatrix *matrix)
 {
@@ -133,121 +51,6 @@ RwReal _rwMatrixOrthogonalError(const RwMatrix *matrix)
     result = RwV3dDotProduct(&dot, &dot);
 
     return result;
-}
-
-RwReal _rwMatrixNormalError(const RwMatrix *matrix)
-{
-    RwReal result;
-    const RwV3d *x = &matrix->right;
-    const RwV3d *y = &matrix->up;
-    const RwV3d *z = &matrix->at;
-    RwV3d dot;
-
-    dot.x = RwV3dDotProduct(x, x) - ((RwReal)1);
-    dot.y = RwV3dDotProduct(y, y) - ((RwReal)1);
-    dot.z = RwV3dDotProduct(z, z) - ((RwReal)1);
-    result = RwV3dDotProduct(&dot, &dot);
-
-    return result;
-}
-
-/* The four sums are written out and flat, the position's too, where Android has z's member products grouped and
- * RwV3dDotProduct for the position: VC6 ranks a bracketed sum above a flat one, and the original adds x, the position,
- * z and y in that order, which is the flat sums' (grouped, they come position, z, x, y). */
-RwReal _rwMatrixIdentityError(const RwMatrix *matrix)
-{
-    RwReal result;
-    const RwV3d *mx = &matrix->right;
-    const RwV3d *my = &matrix->up;
-    const RwV3d *mz = &matrix->at;
-    const RwV3d *mw = &matrix->pos;
-    RwReal error_x;
-    RwReal error_y;
-    RwReal error_z;
-    RwReal error_w;
-
-    /* The three differences from 1 bracketed alike: their bracket nodes put VC6's scheduler region edge where the
-     * original's at.x and up.x copies show it (docs/symptoms/2026-11-13-1532-*); bare, those copies come one multiply
-     * early. Only the first one moves anything; the y and z ones compile the same either way (#2274) */
-    error_x = (mx->x - ((RwReal)1));
-    error_x = error_x * error_x + mx->y * mx->y + mx->z * mx->z;
-
-    error_y = (my->y - ((RwReal)1));
-    error_y = my->x * my->x + error_y * error_y + my->z * my->z;
-
-    error_z = (mz->z - ((RwReal)1));
-    error_z = mz->x * mz->x + mz->y * mz->y + error_z * error_z;
-
-    /* Written out: RwV3dDotProduct(mw, mw) brackets each product, and VC6 schedules those differently from the
-       original */
-    error_w = mw->x * mw->x + mw->y * mw->y + mw->z * mw->z;
-
-    result = error_x + error_y + error_z + error_w;
-
-    return result;
-}
-
-void *_rwMatrixClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (RWMATRIXGLOBAL(matrixFreeList))
-    {
-        RwFreeListDestroy(RWMATRIXGLOBAL(matrixFreeList));
-        RWMATRIXGLOBAL(matrixFreeList) = NULL;
-    }
-
-    matrixModule.numInstances--;
-
-    return instance;
-}
-
-void RwMatrixSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rwMatrixFreeListBlockSize = blockSize;
-    _rwMatrixFreeListPreallocBlocks = numBlocksToPrealloc;
-}
-
-void *_rwMatrixOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    static RwFreeList matrixFreeList;
-    RwMatrixTolerance tolerance;
-
-    matrixModule.globalsOffset = offset;
-
-    RWMATRIXGLOBAL(matrixFreeList) =
-        RwFreeListCreateAndPreallocateSpace(sizeof(RwMatrix), _rwMatrixFreeListBlockSize, rwMATRIXALIGNMENT,
-                                            _rwMatrixFreeListPreallocBlocks, &matrixFreeList,
-                                            rwMEMHINTDUR_GLOBAL | rwID_MATRIX);
-    if (!RWMATRIXGLOBAL(matrixFreeList))
-    {
-        return NULL;
-    }
-
-    RWMATRIXGLOBAL(matrixOptimizations) = rwMATRIXOPTIMIZE_IDENTITY;
-
-    tolerance.Normal = rwMATRIXDEFAULTTOLERANCE;
-    tolerance.Orthogonal = rwMATRIXDEFAULTTOLERANCE;
-    tolerance.Identity = rwMATRIXDEFAULTTOLERANCE;
-
-    RWMATRIXGLOBAL(multMatrix) = MatrixMultiply;
-    RWMATRIXGLOBAL(tolerance) = tolerance;
-
-    matrixModule.numInstances++;
-
-    return instance;
-}
-
-RwBool RwEngineGetMatrixTolerances(RwMatrixTolerance *const tolerance)
-{
-    *tolerance = RWMATRIXGLOBAL(tolerance);
-
-    return TRUE;
-}
-
-RwBool RwEngineSetMatrixTolerances(const RwMatrixTolerance *const tolerance)
-{
-    RWMATRIXGLOBAL(tolerance) = *tolerance;
-
-    return TRUE;
 }
 
 RwMatrix *RwMatrixOptimize(RwMatrix *matrix, const RwMatrixTolerance *tolerance)
@@ -581,15 +384,7 @@ static const RwMatrix *MatrixQueryRotate(const RwMatrix *matrix, RwV3d *unitAxis
     return matrix;
 }
 
-RwMatrix *RwMatrixUpdate(RwMatrix *matrix)
-{
-    rwMatrixSetFlags(matrix, rwMatrixGetFlags(matrix) & ~(rwMATRIXINTERNALIDENTITY | rwMATRIXTYPEORTHONORMAL));
-
-    return matrix;
-}
-
-/* PC's skips the multiply when either matrix is flagged as the identity (and the engine optimises for it), copying the
- * other, where Android's always multiplies. */
+/* TODO(#889): The standalone PS2 routine at 0x00335258 multiplies on VU0 and intersects the source flags. */
 RwMatrix *RwMatrixMultiply(RwMatrix *dst, const RwMatrix *src1, const RwMatrix *src2)
 {
     const RwInt32 matrixIn1Flags = rwMatrixGetFlags(src1);
@@ -612,11 +407,6 @@ RwMatrix *RwMatrixMultiply(RwMatrix *dst, const RwMatrix *src1, const RwMatrix *
     rwMatrixSetFlags(dst, matrixIn2Flags & matrixIn1Flags);
 
     return dst;
-}
-
-RwMatrix *RwMatrixOrthoNormalize(RwMatrix *dst, const RwMatrix *src)
-{
-    return MatrixOrthoNormalize(dst, src);
 }
 
 /* Written as libGTASA's rows have it (#2287, r15c-checked): the SDK header's RwV3dScale, vLeading's rows with the
@@ -724,7 +514,6 @@ RwMatrix *RwMatrixInvert(RwMatrix *dst, const RwMatrix *src)
     return dst;
 }
 
-
 /* rwCOMBINEPRECONCAT is RwV3dScale; rwCOMBINEPOSTCONCAT's products are bracketed as a macro would give them, which steers
  * which operand VC6 loads first */
 RwMatrix *RwMatrixScale(RwMatrix *matrix, const RwV3d *scale, RwOpCombineType combineOp)
@@ -828,35 +617,6 @@ RwMatrix *RwMatrixTransform(RwMatrix *matrix, const RwMatrix *transform, RwOpCom
         RWERRORCORE((E_RW_BADPARAM, "Invalid combination type"));
         matrix = NULL;
         break;
-    }
-
-    return matrix;
-}
-
-/* MatrixQueryRotate inlined; VC6 only gives the original's code with MatrixInvertGeneric defined above */
-const RwMatrix *RwMatrixQueryRotate(const RwMatrix *matrix, RwV3d *unitAxis, RwReal *angle, RwV3d *center)
-{
-    MatrixQueryRotate(matrix, unitAxis, angle, center);
-
-    return matrix;
-}
-
-RwBool RwMatrixDestroy(RwMatrix *matrix)
-{
-    RwFreeListFree(RWMATRIXGLOBAL(matrixFreeList), matrix);
-
-    return TRUE;
-}
-
-RwMatrix *RwMatrixCreate(void)
-{
-    RwMatrix *matrix;
-
-    matrix = (RwMatrix *)RwFreeListAlloc(RWMATRIXGLOBAL(matrixFreeList), rwMEMHINTDUR_EVENT | rwID_MATRIX);
-    if (matrix)
-    {
-        rwMatrixInitialize(matrix, rwMATRIXTYPEORTHONORMAL);
-        RwMatrixSetIdentityMacro(matrix);
     }
 
     return matrix;

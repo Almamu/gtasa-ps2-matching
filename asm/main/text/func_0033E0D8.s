@@ -36,10 +36,10 @@ glabel func_0033E0D8
     /* 23E2B4 0033E134 2D200000 */  daddu      $a0, $zero, $zero
     /* 23E2B8 0033E138 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E2BC 0033E13C 0D040524 */   addiu     $a1, $zero, 0x40D
-    /* 23E2C0 0033E140 3300063C */  lui        $a2, %hi(func_003358B0)
-    /* 23E2C4 0033E144 3300073C */  lui        $a3, %hi(func_00335968)
-    /* 23E2C8 0033E148 B058C624 */  addiu      $a2, $a2, %lo(func_003358B0)
-    /* 23E2CC 0033E14C 6859E724 */  addiu      $a3, $a3, %lo(func_00335968)
+    /* 23E2C0 0033E140 3300063C */  lui        $a2, %hi(_rwMatrixOpen)
+    /* 23E2C4 0033E144 3300073C */  lui        $a3, %hi(_rwMatrixClose)
+    /* 23E2C8 0033E148 B058C624 */  addiu      $a2, $a2, %lo(_rwMatrixOpen)
+    /* 23E2CC 0033E14C 6859E724 */  addiu      $a3, $a3, %lo(_rwMatrixClose)
     /* 23E2D0 0033E150 25800202 */  or         $s0, $s0, $v0
     /* 23E2D4 0033E154 18000424 */  addiu      $a0, $zero, 0x18
     /* 23E2D8 0033E158 BCFA0C0C */  jal        RwEngineRegisterPlugin

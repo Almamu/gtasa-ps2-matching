@@ -15,7 +15,7 @@ glabel RwMatrixInvert
     /* 234D30 00334BB0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 234D34 00334BB4 2D808000 */  daddu      $s0, $a0, $zero
     /* 234D38 00334BB8 0C00A68C */  lw         $a2, 0xC($a1)
-    /* 234D3C 00334BBC 2010848F */  lw         $a0, %gp_rel(D_0066C210)($gp)
+    /* 234D3C 00334BBC 2010848F */  lw         $a0, %gp_rel(matrixModule)($gp)
     /* 234D40 00334BC0 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 234D44 00334BC4 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 234D48 00334BC8 0200033C */  lui        $v1, (0x20000 >> 16)

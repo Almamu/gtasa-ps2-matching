@@ -682,6 +682,23 @@ _rwStreamFreeListPreallocBlocks = 0x0066791C; // type:s32
 streamModule = 0x0066C228; // size:0x8
 _rwStreamFreeList = 0x00825010; // type:char
 
+// RenderWare matrix API.
+RwEngineGetMatrixTolerances = 0x00335120; // type:func
+RwEngineSetMatrixTolerances = 0x00335150; // type:func
+RwMatrixSetFreeListCreateParams = 0x00335180; // type:func
+RwMatrixOrthoNormalize = 0x00335498; // type:func
+RwMatrixQueryRotate = 0x003355B0; // type:func
+_rwMatrixNormalError = 0x00335670; // type:func
+_rwMatrixIdentityError = 0x003357B0; // type:func
+_rwMatrixSetOptimizations = 0x00335860; // type:func
+_rwMatrixSetMultFn = 0x00335880; // type:func
+_rwMatrixOpen = 0x003358B0; // type:func
+_rwMatrixClose = 0x00335968; // type:func
+_rwMatrixFreeListBlockSize = 0x00667904; // type:s32
+_rwMatrixFreeListPreallocBlocks = 0x00667908; // type:s32
+matrixModule = 0x0066C210; // size:0x8
+matrixFreeList = 0x00824FC0; // size:0x24
+
 // RenderWare color module.
 _rwColorOpen = 0x003331A8; // type:func
 _rwColorClose = 0x003331C0; // type:func

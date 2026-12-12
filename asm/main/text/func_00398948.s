@@ -79,7 +79,7 @@ glabel func_00398948
     /* 298BC0 00398A40 2D200002 */  daddu      $a0, $s0, $zero
     /* 298BC4 00398A44 0C002526 */  addiu      $a1, $s1, 0xC
     /* 298BC8 00398A48 18002626 */  addiu      $a2, $s1, 0x18
-    /* 298BCC 00398A4C 6CD50C0C */  jal        func_003355B0
+    /* 298BCC 00398A4C 6CD50C0C */  jal        RwMatrixQueryRotate
     /* 298BD0 00398A50 2D38A003 */   daddu     $a3, $sp, $zero
     /* 298BD4 00398A54 180021C6 */  lwc1       $f1, 0x18($s1)
     /* 298BD8 00398A58 0040013C */  lui        $at, (0x40000000 >> 16)
