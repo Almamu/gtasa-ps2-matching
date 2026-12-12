@@ -186,6 +186,59 @@ void CCarFXRenderer::RemapDirt(CVehicleModelInfo *pModelInfo, UInt32 dirtLevel)
 // The rest of the PS2's car pipeline code (0x50EAA0-0x510330) is CCustomCarEnvMapPipeline's, in this unit: its PDS
 // pipelines and their callbacks, then its atomic and material setup (0x510250, 0x510300)
 
+// Only the mesh field of the PS2 material pipeline's callback data is used here.
+struct RxPS2AllPipeData
+{
+    RwUInt8 pad[0x2C];
+    RpMesh *mesh;
+};
+
+struct CarFxVertex
+{
+    RwUInt16 position[3];
+    RwUInt16 adc;
+};
+
+// Name invented. The ADC plugin packs one flag per mesh index in mesh order.
+RwBool SetCarFxVertexADC(const RxPS2AllPipeData *pData, const RwInt8 *pADC, const RpMeshHeader *pHeader,
+                        CarFxVertex *pVertex)
+{
+    const RwUInt16 numMeshes = pHeader->numMeshes;
+    const RpMesh *pMesh = pData->mesh;
+    const RpMesh *pCurrentMesh = reinterpret_cast<const RpMesh *>(pHeader + 1);
+    for (RwInt32 i = 0; i < numMeshes; ++i, ++pCurrentMesh)
+    {
+        if (pCurrentMesh == pMesh)
+            break;
+
+        pADC += pCurrentMesh->numIndices;
+    }
+
+    const RwInt32 numIndices = pMesh->numIndices;
+    for (RwInt32 i = 0; i < numIndices; ++i)
+    {
+        if (*pADC++)
+            (pVertex++)->adc = 0x8000;
+        else
+            (pVertex++)->adc = 0;
+    }
+
+    return TRUE;
+}
+
+extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
+
+// Names invented. These are the first and last callbacks in the car material template at 0x00627510.
+RwBool CarFxMeshInstanceTest(RxPS2AllPipeData *pData)
+{
+    return func_00393E18(pData);
+}
+
+RwBool CarFxPostMesh(RxPS2AllPipeData *)
+{
+    return TRUE;
+}
+
 // the materials' PDS pipeline (0x66C7F4), which CreatePipe builds ahead of ObjPipeline. Name invented
 RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
 

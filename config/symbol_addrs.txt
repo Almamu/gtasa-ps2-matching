@@ -132,6 +132,13 @@ GetTexDictionary__14CBaseModelInfoFv = 0x002C7F50; // type:func
 SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func
 // VehicleRendererPS2.cpp's (called by name in Android's code); too short to find unnamed
 PreRenderUpdate__14CCarFXRendererFv = 0x003C8D10; // type:func
+
+// Sets ADC flags in the car mesh vertex stream. Name invented.
+SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func
+
+// Callbacks in the car material pipeline template at 0x00627510. Names invented.
+CarFxMeshInstanceTest__FP16RxPS2AllPipeData = 0x0050FB80; // type:func
+CarFxPostMesh__FP16RxPS2AllPipeData = 0x0050FB90; // type:func
 // skyfs.c's (src/Game/skeleton/skyfs.cpp); auto-match kept naming it CAEMP3BankLoader::IsSoundLoaded
 SkyInstallFileSystem__Fv = 0x00113080; // type:func
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed

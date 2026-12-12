@@ -3661,6 +3661,7 @@ _rpMaterialListFindMaterialIndex = 0x0037F238; // type:func
 func_0038B2D8 = 0x0038B2D8; // type:func
 RpWorldAddLight = 0x0038B608; // type:func
 RpWorldRemoveLight = 0x0038B6A8; // type:func
+func_00393E18 = 0x00393E18; // type:func
 RtQuatRotate = 0x003974B0; // type:func
 RtQuatTransformVectors = 0x003978B0; // type:func
 RtQuatConvertFromMatrix = 0x00397A28; // type:func
