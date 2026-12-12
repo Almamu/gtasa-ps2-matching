@@ -21,6 +21,7 @@ matched:
 - RemoveExcessPursuitCops__7CWantedFv
 - RemovePursuitCop__7CWantedFP7CCopPed
 - RemovePursuitCop__7CWantedFP7CCopPedPP7CCopPedRUc
+- ReportCrimeNow__7CWantedF10eCrimeTypeRC7CVectorb
 - ResetPolicePursuit__7CWantedFv
 - Reset__7CWantedFv
 - SetMaximumWantedLevel__7CWantedFi
@@ -32,5 +33,6 @@ matched:
 - UpdateWantedLevel__7CWantedFv
 - WorkOutPolicePresence__7CWantedF7CVectorf
 constants:
+  ReportCrimeNow__7CWantedF10eCrimeTypeRC7CVectorb+0xdc: 0x0064D410
   SetMaximumWantedLevel__7CWantedFi+0xc: 0x0064D3F0
   SetWantedLevel__7CWantedFi+0x48: 0x0064D3D0

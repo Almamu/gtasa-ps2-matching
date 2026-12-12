@@ -571,10 +571,10 @@ void CWanted::ReportCrimeNow(eCrimeType CrimeType, const CVector &Coors, bool bP
     if (CCheat::IsCheatActive(CCheat::NOTWANTED_CHEAT))
         return;
 
-    if (CDarkel::Status == CDarkel::DARKSTAT_FRENZYONGOING)
-        Multiplier = CMaths::Max(0.0f, m_fMultiplier * 0.3f);
-    else
+    if (CDarkel::Status != CDarkel::DARKSTAT_FRENZYONGOING)
         Multiplier = CMaths::Max(0.0f, m_fMultiplier);
+    else
+        Multiplier = CMaths::Max(0.0f, 0.3f * m_fMultiplier);
     if (CGangWars::GangWarFightingGoingOn())
         Multiplier = 0.0f;
 
@@ -584,11 +584,10 @@ void CWanted::ReportCrimeNow(eCrimeType CrimeType, const CVector &Coors, bool bP
     if (CGangWars::GangWarFightingGoingOn())
         Multiplier = 0.0f;
 
+    // The PS2 jump table (0x0064D410) keeps separate arms for most crimes with equal point values.
     switch (CrimeType)
     {
     case CRIME_HIT_PED:
-    case CRIME_RECKLESS_DRIVING:
-    case CRIME_SPEEDING:
         m_nWantedLevel += Multiplier * 5.0f;
         break;
     case CRIME_HIT_COP:
@@ -603,14 +602,26 @@ void CWanted::ReportCrimeNow(eCrimeType CrimeType, const CVector &Coors, bool bP
     case CRIME_SHOOT_PED:
         m_nWantedLevel += Multiplier * 30.0f;
         break;
+    case CRIME_SHOOT_COP:
+        m_nWantedLevel += Multiplier * 80.0f;
+        break;
     case CRIME_STEAL_CAR:
         m_nWantedLevel += Multiplier * 15.0f;
         break;
     case CRIME_RUN_REDLIGHT:
         m_nWantedLevel += Multiplier * 10.0f;
         break;
+    case CRIME_RECKLESS_DRIVING:
+        m_nWantedLevel += Multiplier * 5.0f;
+        break;
+    case CRIME_SPEEDING:
+        m_nWantedLevel += Multiplier * 5.0f;
+        break;
     case CRIME_RUNOVER_PED:
         m_nWantedLevel += Multiplier * 18.0f;
+        break;
+    case CRIME_RUNOVER_COP:
+        m_nWantedLevel += Multiplier * 80.0f;
         break;
     case CRIME_DESTROY_HELI:
     case CRIME_DESTROY_PLANE:
@@ -619,12 +630,12 @@ void CWanted::ReportCrimeNow(eCrimeType CrimeType, const CVector &Coors, bool bP
     case CRIME_DESTROY_VEHICLE:
         m_nWantedLevel += Multiplier * 70.0f;
         break;
-    case CRIME_SHOOT_COP:
-    case CRIME_RUNOVER_COP:
+    case CRIME_PED_SET_ON_FIRE:
+        m_nWantedLevel += Multiplier * 20.0f;
+        break;
     case CRIME_COP_SET_ON_FIRE:
         m_nWantedLevel += Multiplier * 80.0f;
         break;
-    case CRIME_PED_SET_ON_FIRE:
     case CRIME_CAR_SET_ON_FIRE:
         m_nWantedLevel += Multiplier * 20.0f;
         break;
@@ -632,6 +643,8 @@ void CWanted::ReportCrimeNow(eCrimeType CrimeType, const CVector &Coors, bool bP
         m_nWantedLevel += Multiplier * 25.0f;
         break;
     case CRIME_DAMAGE_TO_PROPERTY:
+        m_nWantedLevel += Multiplier * 2.0f;
+        break;
     case CRIME_TARGET_COP:
         m_nWantedLevel += Multiplier * 2.0f;
         break;
