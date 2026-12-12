@@ -9,11 +9,16 @@ matched:
 - HDSkipInputData__FP22jpeg_decompress_structl
 - InitSource__FP22jpeg_decompress_struct
 - JPegCompressScreenToBuffer__FP8RwCameraPPcPUi
+- JPegCompressScreen__FP8RwCameraR20jpeg_destination_mgr
+- JPegDecompressToRaster__FP8RwRasterR15jpeg_source_mgr
 - JPegDecompressToVramFromBuffer__FP8RwRasterPPc
 - JPegDecompressToVramFromMemoryCard__FP8RwRasterPCci
 - TermSource__FP22jpeg_decompress_struct
 constants:
   JpegCardDirectory: 0x008A2410
+  gJPegScanline: 0x008A2F80
+  gJpegLoadImage: 0x008A3A00
+  gJpegStoreImage: 0x008A3980
   jpegBuffer: 0x008A2B80
 shared:
   gBufferId: 0x0066CCA8
