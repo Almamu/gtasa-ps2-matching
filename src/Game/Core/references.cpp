@@ -19,7 +19,7 @@ void CReferences::Init()
 
     for (C = 0; C < NUM_REFERENCES; C++)
     {
-        aRefs[C].pNext = &aRefs[C] + 1;
+        aRefs[C].pNext = &aRefs[C + 1];
         aRefs[C].ppReferenceAddress = NULL;
     }
 

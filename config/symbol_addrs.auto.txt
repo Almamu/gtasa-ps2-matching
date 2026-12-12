@@ -11416,6 +11416,7 @@ aArray__12CPlaneTrails = 0x0080AC90;
 aGarages__8CGarages = 0x0080AF90;
 CarTypesCollected__8CGarages = 0x0080D9C0;
 aCarsInSafeHouse__8CGarages = 0x0080D9D0;
+aRefs__11CReferences = 0x0080EDD0;
 ms_vc__7CClouds = 0x00813420;
 ms_mf__7CClouds = 0x00814AD0;
 aTraces__13CBulletTraces = 0x008172F0;
