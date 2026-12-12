@@ -295,12 +295,6 @@ boolean jpeg_finish_decompress(j_decompress_ptr cinfo)
     return TRUE;
 }
 
-struct jpeg_d_main_controller
-{
-    void (*start_pass)(j_decompress_ptr, int);
-    void (*process_data)(j_decompress_ptr, JSAMPARRAY, JDIMENSION *, JDIMENSION);
-};
-
 extern "C" void func_0089E980(j_decompress_ptr cinfo);
 extern "C" int output_pass_setup(j_decompress_ptr cinfo);
 
