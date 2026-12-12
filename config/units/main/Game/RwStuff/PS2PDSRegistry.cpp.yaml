@@ -1,0 +1,7 @@
+src: src/Game/RwStuff/PS2PDSRegistry.cpp
+compiler: ee-gcc2.95.3-136
+matched:
+- GetPS2Pipeline
+- RegisterPS2Pipeline
+- func_003C1958
+- func_003C1988
