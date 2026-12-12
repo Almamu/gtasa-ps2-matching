@@ -14,10 +14,10 @@ glabel RwFrameDestroy
     /* 23FC94 0033FB14 1000B07F */  sq         $s0, 0x10($sp)
     /* 23FC98 0033FB18 2D808000 */  daddu      $s0, $a0, $zero
     /* 23FC9C 0033FB1C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23FCA0 0033FB20 6000043C */  lui        $a0, %hi(D_006003B8)
+    /* 23FCA0 0033FB20 6000043C */  lui        $a0, %hi(frameTKList)
     /* 23FCA4 0033FB24 2D280002 */  daddu      $a1, $s0, $zero
     /* 23FCA8 0033FB28 76E30C0C */  jal        _rwPluginRegistryDeInitObject
-    /* 23FCAC 0033FB2C B8038424 */   addiu     $a0, $a0, %lo(D_006003B8)
+    /* 23FCAC 0033FB2C B8038424 */   addiu     $a0, $a0, %lo(frameTKList)
     /* 23FCB0 0033FB30 0400038E */  lw         $v1, 0x4($s0)
     /* 23FCB4 0033FB34 04006050 */  beql       $v1, $zero, .L0033FB48
     /* 23FCB8 0033FB38 03000292 */   lbu       $v0, 0x3($s0)

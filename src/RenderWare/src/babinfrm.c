@@ -33,31 +33,7 @@ struct _rwStreamFrameList
     RwInt32 numFrames;
 };
 
-static RwBool _rwFrameListDirtyListUpdate = TRUE;
-
-void RwFrameListSetAutoUpdate(RwBool flag)
-{
-    _rwFrameListDirtyListUpdate = flag;
-}
-
-RwInt32 RwFrameRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                    RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB)
-{
-    RwInt32 plug;
-
-    plug = _rwPluginRegistryAddPluginStream(&frameTKList, pluginID, readCB, writeCB, getSizeCB);
-
-    return plug;
-}
-
-RwInt32 RwFrameSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB)
-{
-    RwInt32 plug;
-
-    plug = _rwPluginRegistryAddPlgnStrmlwysCB(&frameTKList, pluginID, alwaysCB);
-
-    return plug;
-}
+extern RwBool _rwFrameListDirtyListUpdate;
 
 /* Android's rwFrameListMakeBreadthFirst; the SDK's object and the asm call it breadthFirst */
 static RwBool breadthFirst(RwFrame ***frameListPos, RwFrame *frame)
@@ -121,17 +97,6 @@ RwBool _rwFrameListFindFrame(const rwFrameList *frameList, const RwFrame *frame,
     }
 
     return FALSE;
-}
-
-/* PC's leaves frames as it is, where Android sets it to NULL */
-rwFrameList *_rwFrameListDeinitialize(rwFrameList *frameList)
-{
-    if (frameList->numFrames)
-    {
-        RwFree(frameList->frames);
-    }
-
-    return frameList;
 }
 
 static RwUInt32 FrameListStreamGetSizeActual(const rwFrameList *frameList)

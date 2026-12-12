@@ -55,8 +55,8 @@ glabel func_0033F030
     /* 23F258 0033F0D8 800060E4 */  swc1       $f0, 0x80($v1)
     /* 23F25C 0033F0DC 5C0064AC */  sw         $a0, 0x5C($v1)
     /* 23F260 0033F0E0 980060AC */  sw         $zero, 0x98($v1)
-    /* 23F264 0033F0E4 6000043C */  lui        $a0, %hi(D_006003B8)
-    /* 23F268 0033F0E8 B8038424 */  addiu      $a0, $a0, %lo(D_006003B8)
+    /* 23F264 0033F0E4 6000043C */  lui        $a0, %hi(frameTKList)
+    /* 23F268 0033F0E8 B8038424 */  addiu      $a0, $a0, %lo(frameTKList)
     /* 23F26C 0033F0EC 2D286000 */  daddu      $a1, $v1, $zero
     /* 23F270 0033F0F0 9C0060AC */  sw         $zero, 0x9C($v1)
     /* 23F274 0033F0F4 50E30C0C */  jal        _rwPluginRegistryInitObject
