@@ -105,11 +105,6 @@ __vt__39CPedGroupDefaultTaskAllocatorStandStill = 0x00661F00;
 __vt__42CPedGroupDefaultTaskAllocatorFollowLimited = 0x00661F10;
 __vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans = 0x00661F20;
 
-// The aircraft component's packed two-bit status and the routine that advances it.
-GetAeroplaneCompStatus__14CDamageManagerCFi = 0x00162730; // type:func
-ProgressAeroplaneDamage__14CDamageManagerFUc = 0x00162970; // type:func
-ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type:func
-
 // the "" and vu_ table after DoJetPackEffect's "jetball2" (0x626380), which then fills its asm file
 D_0062638C = 0x0062638C;
 // byte-identical to ours, but too short (4 instructions) or too plain to find at an unnamed address
@@ -143,6 +138,11 @@ __dt__4CPadFv = 0x0024B6B0; // type:func
 __ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
 iSignalSema = 0x0053B8D0; // type:func
+// The aircraft component's packed two-bit status and the routine that advances it.
+GetAeroplaneCompStatus__14CDamageManagerCFi = 0x00162730; // type:func
+ProgressAeroplaneDamage__14CDamageManagerFUc = 0x00162970; // type:func
+ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type:func
+
 // The sound manager uses this default constructor for both sound arrays (0x0065AE50).
 __ct__8CAESoundFv = 0x0056CE40; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
