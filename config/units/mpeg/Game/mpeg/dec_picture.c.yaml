@@ -1,0 +1,4 @@
+src: src/Game/mpeg/dec_picture.c
+compiler: ee-gcc2.9-991111
+matched:
+- _decPicture

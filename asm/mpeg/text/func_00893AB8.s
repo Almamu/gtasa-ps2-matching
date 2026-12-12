@@ -75,7 +75,7 @@ glabel func_00893AB8
     /* 6218 00893B98 08008000 */  jr         $a0
     /* 621C 00893B9C 00000000 */   nop
   jlabel .L00893BA0
-    /* 6220 00893BA0 CA54220C */  jal        func_00895328
+    /* 6220 00893BA0 CA54220C */  jal        _sceMpegFlush
     /* 6224 00893BA4 2D202002 */   daddu     $a0, $s1, $zero
     /* 6228 00893BA8 01000324 */  addiu      $v1, $zero, 0x1
     /* 622C 00893BAC 1E000010 */  b          .L00893C28

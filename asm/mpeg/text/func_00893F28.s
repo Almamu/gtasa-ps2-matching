@@ -36,7 +36,7 @@ glabel func_00893F28
     /* 65FC 00893F7C 2D280000 */   daddu     $a1, $zero, $zero
     /* 6600 00893F80 04004010 */  beqz       $v0, .L00893F94
     /* 6604 00893F84 2D180000 */   daddu     $v1, $zero, $zero
-    /* 6608 00893F88 F651220C */  jal        func_008947D8
+    /* 6608 00893F88 F651220C */  jal        _decPicture
     /* 660C 00893F8C 2D202002 */   daddu     $a0, $s1, $zero
     /* 6610 00893F90 2B180200 */  sltu       $v1, $zero, $v0
   .L00893F94:
@@ -77,7 +77,7 @@ glabel func_00893F28
     /* 668C 0089400C 2D100000 */   daddu     $v0, $zero, $zero
     /* 6690 00894010 2801258E */  lw         $a1, 0x128($s1)
     /* 6694 00894014 2D202002 */  daddu      $a0, $s1, $zero
-    /* 6698 00894018 FA54220C */  jal        func_008953E8
+    /* 6698 00894018 FA54220C */  jal        _sceMpegOutputFrame
     /* 669C 0089401C 0400268E */   lw        $a2, 0x4($s1)
     /* 66A0 00894020 8401238E */  lw         $v1, 0x184($s1)
     /* 66A4 00894024 03000224 */  addiu      $v0, $zero, 0x3
