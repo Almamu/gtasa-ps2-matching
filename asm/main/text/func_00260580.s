@@ -2318,7 +2318,7 @@ glabel Process__11CPlayerInfoFi
     /* 1627DC 0026265C 486A080C */  jal        Fade__7CCameraFfs
     /* 1627E0 00262660 01000524 */   addiu     $a1, $zero, 0x1
     /* 1627E4 00262664 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 1627E8 00262668 E071080C */  jal        func_0021C780
+    /* 1627E8 00262668 E071080C */  jal        Process__7CCameraFv
     /* 1627EC 0026266C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1627F0 00262670 5CEE090C */  jal        Stop__6CTimerFv
     /* 1627F4 00262674 00000000 */   nop
