@@ -15,7 +15,7 @@ glabel RwFrameOrthoNormalize
     /* 23F508 0033F388 2D808000 */  daddu      $s0, $a0, $zero
     /* 23F50C 0033F38C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 23F510 0033F390 10000426 */  addiu      $a0, $s0, 0x10
-    /* 23F514 0033F394 26D50C0C */  jal        func_00335498
+    /* 23F514 0033F394 26D50C0C */  jal        RwMatrixOrthoNormalize
     /* 23F518 0033F398 2D288000 */   daddu     $a1, $a0, $zero
     /* 23F51C 0033F39C A000068E */  lw         $a2, 0xA0($s0)
     /* 23F520 0033F3A0 0300C790 */  lbu        $a3, 0x3($a2)

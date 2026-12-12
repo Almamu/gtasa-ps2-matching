@@ -38,7 +38,6 @@ extern RwFrame *D_0066C910;
 extern RwObject *D_0066C914;
 extern RwUInt32 D_0066C918;
 extern RwMatrix D_0086BE00;
-extern "C" RwMatrix *func_00335498(RwMatrix *out, const RwMatrix *in);
 
 extern RwFrame *D_0066C930;
 extern RwObject *D_0066C934;
@@ -82,7 +81,7 @@ static inline void GetBuildingEnvMapViewMatrixCached(const BuildingPipelineObjec
         }
 
         if ((cachedMatrix.flags & rwMATRIXTYPEMASK) != rwMATRIXTYPEORTHONORMAL)
-            func_00335498(&cachedMatrix, &cachedMatrix);
+            RwMatrixOrthoNormalize(&cachedMatrix, &cachedMatrix);
 
         if (pClump)
             cachedObject = reinterpret_cast<RwObject *>(pClump);
