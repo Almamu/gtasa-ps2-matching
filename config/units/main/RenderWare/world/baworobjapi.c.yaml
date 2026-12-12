@@ -6,6 +6,7 @@ matched:
 - RpLightGetWorld
 - RpWorldAddAtomic
 - RpWorldAddCamera
+- RpWorldAddLight
 - RpWorldRemoveCamera
 - RwCameraGetWorld
 - _rpWorldObjRegisterExtensions

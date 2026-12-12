@@ -1059,31 +1059,6 @@ RwCamera *RwCameraForAllAtomicsInFrustum(RwCamera *camera, RpAtomicCallBack call
     return camera;
 }
 
-RpWorld *RpWorldAddLight(RpWorld *world, RpLight *light)
-{
-    RpWorldLightExt *lightExt = WORLDLIGHTEXTFROMLIGHT(light);
-
-    lightExt->world = world;
-
-    if (RpLightGetType(light) < rpLIGHTPOINT)
-    {
-        rwLinkListAddLLLink(&world->directionalLightList, &light->inWorld);
-    }
-    else
-    {
-        RwFrame *frame = RpLightGetFrame(light);
-
-        if (frame)
-        {
-            RwFrameUpdateObjects(frame);
-        }
-
-        rwLinkListAddLLLink(&world->lightList, &light->inWorld);
-    }
-
-    return world;
-}
-
 RpWorld *RpWorldRemoveLight(RpWorld *world, RpLight *light)
 {
     RpWorldLightExt *lightExt = WORLDLIGHTEXTFROMLIGHT(light);
