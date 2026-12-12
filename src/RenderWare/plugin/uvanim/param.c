@@ -1,9 +1,10 @@
 #include <math.h>
 
-#include <rwcore.h>
-#include <rpworld.h>
-#include "RenderWare/tool/anim/rtanim.h"
-#include <rpuvanim.h>
+#include "uvanimkey.h"
+
+extern const RwV3d rpUVAnimZAxis; // 0x006520D8, name inferred
+extern const RwV3d rpUVAnimPivot;
+extern const RwV3d rpUVAnimInvPivot;
 
 /* The file's RCS id, which the exe holds with these bytes: hanim's stdkey.c's, which the uvanim files were made from */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/hanim/stdkey.c#27 $";
@@ -13,7 +14,7 @@ void RpUVAnimParamKeyFrameApply(void *pMatrix, void *pVoidIFrame)
     RwMatrix *matrix = (RwMatrix *)pMatrix;
 
     {
-        RwV3d zAxis = {0.0f, 0.0f, 1.0f};
+        RwV3d zAxis = rpUVAnimZAxis;
         /* read through RpUVAnimKeyFrame, whose data is at 8 as in the interpolated frame */
         RpUVAnimParamKeyFrameData *param = &((RpUVAnimKeyFrame *)pVoidIFrame)->data.param;
 
@@ -95,6 +96,7 @@ void RpUVAnimParamKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, 
     kOut->y = kIn1->y + (kIn2->y - kIn1->y) * fAlpha;
 }
 
+/* The parameterized scheme leaves reciprocal multiplication and addition empty. */
 void RpUVAnimParamKeyFrameMulRecip(void *pVoidFrame, void *pVoidStart)
 {
 }
@@ -109,14 +111,14 @@ RpUVAnimParamKeyFrameData *RpUVAnimParamKeyFrameDataInitFromMatrix(RpUVAnimParam
     RwMatrix m = *matrix;
 
     {
-        RwV3d ZAxis = {0.0f, 0.0f, 1.0f};
+        RwV3d ZAxis = rpUVAnimZAxis;
         RwReal a = m.right.x;
         RwReal c = m.up.x;
 
-        data->theta = atan2(-c, a);
+        data->theta = atan2f(-c, a);
 
         RwMatrixTranslate(&m, &rpUVAnimPivot, rwCOMBINEPOSTCONCAT);
-        RwMatrixRotate(&m, &ZAxis, data->theta / rwPI * -180.0f, rwCOMBINEPOSTCONCAT);
+        RwMatrixRotate(&m, &ZAxis, -data->theta * (180.0f / rwPI), rwCOMBINEPOSTCONCAT);
         RwMatrixTranslate(&m, &rpUVAnimInvPivot, rwCOMBINEPOSTCONCAT);
     }
 

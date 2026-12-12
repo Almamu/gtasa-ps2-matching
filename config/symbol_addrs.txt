@@ -1035,6 +1035,10 @@ materialRightsPlugin = 0x0066C3B8; // type:u32
 materialRightsValue = 0x0066C3BC; // type:u32
 _rpMaterialFreeList = 0x0082A9A0; // size:0x28
 
+// RenderWare parameterized UV animation interpolation callbacks.
+RpUVAnimParamKeyFrameAdd = 0x004FE650; // type:func
+RpUVAnimParamKeyFrameMulRecip = 0x004FE658; // type:func
+
 // RenderWare chunk groups.
 _rwChunkGroupOpen = 0x00339ED8; // type:func
 _rwChunkGroupClose = 0x00339F50; // type:func

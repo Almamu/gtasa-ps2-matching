@@ -31,6 +31,13 @@ typedef struct RpUVAnimKeyFrame
     RpUVAnimKeyFrameData data;
 } RpUVAnimKeyFrame;
 
+typedef struct RpUVAnimInterpFrame
+{
+    RpUVAnimKeyFrame *keyFrame1;
+    RpUVAnimKeyFrame *keyFrame2;
+    RpUVAnimKeyFrameData data;
+} RpUVAnimInterpFrame;
+
 RpUVAnimLinearKeyFrameData *RpUVAnimLinearKeyFrameDataInitFromMatrix(RpUVAnimLinearKeyFrameData *data,
                                                                     const RwMatrix *matrix);
 RpUVAnimParamKeyFrameData *RpUVAnimParamKeyFrameDataInitFromMatrix(RpUVAnimParamKeyFrameData *data,

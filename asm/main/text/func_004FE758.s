@@ -122,13 +122,13 @@ glabel func_004FE758
     /* 3FEA7C 004FE8FC 00608044 */  mtc1       $zero, $f12
     /* 3FEA80 004FE900 2D282002 */  daddu      $a1, $s1, $zero
     /* 3FEA84 004FE904 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3FEA88 004FE908 D8F7130C */  jal        func_004FDF60
+    /* 3FEA88 004FE908 D8F7130C */  jal        RpUVAnimKeyFrameInit
     /* 3FEA8C 004FE90C 2D386002 */   daddu     $a3, $s3, $zero
     /* 3FEA90 004FE910 2D280002 */  daddu      $a1, $s0, $zero
     /* 3FEA94 004FE914 2D302002 */  daddu      $a2, $s1, $zero
     /* 3FEA98 004FE918 06A30046 */  mov.s      $f12, $f20
     /* 3FEA9C 004FE91C 2D386002 */  daddu      $a3, $s3, $zero
-    /* 3FEAA0 004FE920 D8F7130C */  jal        func_004FDF60
+    /* 3FEAA0 004FE920 D8F7130C */  jal        RpUVAnimKeyFrameInit
     /* 3FEAA4 004FE924 2D204002 */   daddu     $a0, $s2, $zero
     /* 3FEAA8 004FE928 2D104002 */  daddu      $v0, $s2, $zero
   .L004FE92C:

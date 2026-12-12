@@ -1,0 +1,9 @@
+src: src/RenderWare/plugin/uvanim/param.c
+compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
+matched:
+- RpUVAnimParamKeyFrameAdd
+- RpUVAnimParamKeyFrameDataInitFromMatrix
+- RpUVAnimParamKeyFrameMulRecip
+shared:
+  RpUVAnimParamKeyFrameDataInitFromMatrix+0x88: 0x0066321C
