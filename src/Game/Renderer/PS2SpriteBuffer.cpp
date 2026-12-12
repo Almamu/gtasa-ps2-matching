@@ -251,8 +251,8 @@ void AddPS2Sprite(const RwV3d &position, RwReal halfWidth, RwReal halfHeight, Rw
     gPS2SpriteBuffer.Commit(mode, 1);
 }
 
-void AddPS2SpriteRotated(const RwV3d &position, RwReal halfWidth, RwReal halfHeight, RwReal angle, RwUInt8 red,
-                         RwUInt8 green, RwUInt8 blue, RwUInt16 intensity, RwUInt8 alpha, RwBool alternate)
+void AddPS2SpriteRotated(const RwV3d &position, RwReal halfWidth, RwReal halfHeight, RwReal angle, RwUInt32 red,
+                         RwUInt32 green, RwUInt32 blue, RwUInt16 intensity, RwUInt8 alpha, RwBool alternate)
 {
     const int mode = alternate ? 2 : 1;
     gPS2SpriteBuffer.SetMode(mode);
@@ -264,9 +264,10 @@ void AddPS2SpriteRotated(const RwV3d &position, RwReal halfWidth, RwReal halfHei
     pVertex->v1 = 0;
     pVertex->u2 = 4096;
     pVertex->v2 = 4096;
-    pVertex->colour.red = (red * intensity) >> 8;
-    pVertex->colour.green = (green * intensity) >> 8;
-    pVertex->colour.blue = (blue * intensity) >> 8;
+    // The packet uses the low byte of each RGB argument (0x003C4490).
+    pVertex->colour.red = ((RwUInt8)red * intensity) >> 8;
+    pVertex->colour.green = ((RwUInt8)green * intensity) >> 8;
+    pVertex->colour.blue = ((RwUInt8)blue * intensity) >> 8;
     pVertex->colour.alpha = alpha;
     pVertex->sine = sinf(angle);
     pVertex->cosine = cosf(angle);
@@ -275,7 +276,7 @@ void AddPS2SpriteRotated(const RwV3d &position, RwReal halfWidth, RwReal halfHei
 
 // Name inferred from the fog and corona submissions at 0x002A4BE0 and 0x00297818.
 void RenderPS2BufferedRotatedSprite(const RwV3d &position, RwReal halfWidth, RwReal halfHeight, RwReal angle,
-                                   RwUInt8 red, RwUInt8 green, RwUInt8 blue, RwUInt16 intensity, RwUInt8 alpha,
+                                   RwUInt32 red, RwUInt32 green, RwUInt32 blue, RwUInt16 intensity, RwUInt8 alpha,
                                    RwBool alternate)
 {
     AddPS2SpriteRotated(position, halfWidth, halfHeight, angle, red, green, blue, intensity, alpha, alternate);
