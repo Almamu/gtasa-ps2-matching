@@ -51,7 +51,7 @@ glabel func_00893AB8
     /* 61C0 00893B40 0F006212 */  beq        $s3, $v0, .L00893B80
     /* 61C4 00893B44 0500422E */   sltiu     $v0, $s2, 0x5
   .L00893B48:
-    /* 61C8 00893B48 864C220C */  jal        func_00893218
+    /* 61C8 00893B48 864C220C */  jal        _sceMpegNextHeader
     /* 61CC 00893B4C 2D200002 */   daddu     $a0, $s0, $zero
     /* 61D0 00893B50 2D904000 */  daddu      $s2, $v0, $zero
     /* 61D4 00893B54 3E004006 */  bltz       $s2, .L00893C50

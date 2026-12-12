@@ -46,7 +46,7 @@ glabel func_00892720
     /* 4E20 008927A0 480122AE */   sw        $v0, 0x148($s1)
     /* 4E24 008927A4 0E004010 */  beqz       $v0, .L008927E0
     /* 4E28 008927A8 500822AE */   sw        $v0, 0x850($s1)
-    /* 4E2C 008927AC 764C220C */  jal        func_008931D8
+    /* 4E2C 008927AC 764C220C */  jal        waitIpuIdleForExtension
     /* 4E30 008927B0 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E34 008927B4 0010023C */  lui        $v0, (0x10002000 >> 16)
     /* 4E38 008927B8 0050033C */  lui        $v1, (0x50000000 >> 16)
@@ -55,7 +55,7 @@ glabel func_00892720
     /* 4E44 008927C4 000043AC */  sw         $v1, 0x0($v0)
     /* 4E48 008927C8 2D202002 */  daddu      $a0, $s1, $zero
     /* 4E4C 008927CC 2C0823AE */  sw         $v1, 0x82C($s1)
-    /* 4E50 008927D0 764C220C */  jal        func_008931D8
+    /* 4E50 008927D0 764C220C */  jal        waitIpuIdleForExtension
     /* 4E54 008927D4 280825AE */   sw        $a1, 0x828($s1)
     /* 4E58 008927D8 30000010 */  b          .L0089289C
     /* 4E5C 008927DC 2D202002 */   daddu     $a0, $s1, $zero
@@ -68,12 +68,12 @@ glabel func_00892720
     /* 4E74 008927F4 5451220C */  jal        func_00894550
     /* 4E78 008927F8 2D28A003 */   daddu     $a1, $sp, $zero
     /* 4E7C 008927FC 0050123C */  lui        $s2, (0x50000000 >> 16)
-    /* 4E80 00892800 764C220C */  jal        func_008931D8
+    /* 4E80 00892800 764C220C */  jal        waitIpuIdleForExtension
     /* 4E84 00892804 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E88 00892808 0010023C */  lui        $v0, (0x10002000 >> 16)
     /* 4E8C 0089280C 2D202002 */  daddu      $a0, $s1, $zero
     /* 4E90 00892810 00204234 */  ori        $v0, $v0, (0x10002000 & 0xFFFF)
-    /* 4E94 00892814 764C220C */  jal        func_008931D8
+    /* 4E94 00892814 764C220C */  jal        waitIpuIdleForExtension
     /* 4E98 00892818 000040AC */   sw        $zero, 0x0($v0)
     /* 4E9C 0089281C 5816150C */  jal        DIntr
     /* 4EA0 00892820 00000000 */   nop
@@ -100,7 +100,7 @@ glabel func_00892720
     /* 4EF0 00892870 01000224 */  addiu      $v0, $zero, 0x1
     /* 4EF4 00892874 2C0832AE */  sw         $s2, 0x82C($s1)
     /* 4EF8 00892878 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4EFC 0089287C 764C220C */  jal        func_008931D8
+    /* 4EFC 0089287C 764C220C */  jal        waitIpuIdleForExtension
     /* 4F00 00892880 280822AE */   sw        $v0, 0x828($s1)
     /* 4F04 00892884 03000224 */  addiu      $v0, $zero, 0x3
     /* 4F08 00892888 6808248E */  lw         $a0, 0x868($s1)
@@ -113,7 +113,7 @@ glabel func_00892720
     /* 4F20 008928A0 01000524 */   addiu     $a1, $zero, 0x1
     /* 4F24 008928A4 0F004010 */  beqz       $v0, .L008928E4
     /* 4F28 008928A8 540822AE */   sw        $v0, 0x854($s1)
-    /* 4F2C 008928AC 764C220C */  jal        func_008931D8
+    /* 4F2C 008928AC 764C220C */  jal        waitIpuIdleForExtension
     /* 4F30 008928B0 2D202002 */   daddu     $a0, $s1, $zero
     /* 4F34 008928B4 0010023C */  lui        $v0, (0x10002000 >> 16)
     /* 4F38 008928B8 0058033C */  lui        $v1, (0x58000000 >> 16)
@@ -123,7 +123,7 @@ glabel func_00892720
     /* 4F48 008928C8 01000524 */  addiu      $a1, $zero, 0x1
     /* 4F4C 008928CC 2C0824AE */  sw         $a0, 0x82C($s1)
     /* 4F50 008928D0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 4F54 008928D4 764C220C */  jal        func_008931D8
+    /* 4F54 008928D4 764C220C */  jal        waitIpuIdleForExtension
     /* 4F58 008928D8 280825AE */   sw        $a1, 0x828($s1)
     /* 4F5C 008928DC 31000010 */  b          .L008929A4
     /* 4F60 008928E0 00000000 */   nop
@@ -135,12 +135,12 @@ glabel func_00892720
     /* 4F74 008928F4 C0CD1026 */  addiu      $s0, $s0, %lo(D_0089CDC0)
     /* 4F78 008928F8 5451220C */  jal        func_00894550
     /* 4F7C 008928FC 2D28A003 */   daddu     $a1, $sp, $zero
-    /* 4F80 00892900 764C220C */  jal        func_008931D8
+    /* 4F80 00892900 764C220C */  jal        waitIpuIdleForExtension
     /* 4F84 00892904 2D202002 */   daddu     $a0, $s1, $zero
     /* 4F88 00892908 0010023C */  lui        $v0, (0x10002000 >> 16)
     /* 4F8C 0089290C 2D202002 */  daddu      $a0, $s1, $zero
     /* 4F90 00892910 00204234 */  ori        $v0, $v0, (0x10002000 & 0xFFFF)
-    /* 4F94 00892914 764C220C */  jal        func_008931D8
+    /* 4F94 00892914 764C220C */  jal        waitIpuIdleForExtension
     /* 4F98 00892918 000040AC */   sw        $zero, 0x0($v0)
     /* 4F9C 0089291C 5816150C */  jal        DIntr
     /* 4FA0 00892920 00000000 */   nop
@@ -170,7 +170,7 @@ glabel func_00892720
     /* 4FFC 0089297C 2D202002 */  daddu      $a0, $s1, $zero
     /* 5000 00892980 01000224 */  addiu      $v0, $zero, 0x1
     /* 5004 00892984 2C0823AE */  sw         $v1, 0x82C($s1)
-    /* 5008 00892988 764C220C */  jal        func_008931D8
+    /* 5008 00892988 764C220C */  jal        waitIpuIdleForExtension
     /* 500C 0089298C 280822AE */   sw        $v0, 0x828($s1)
     /* 5010 00892990 03000224 */  addiu      $v0, $zero, 0x3
     /* 5014 00892994 6808248E */  lw         $a0, 0x868($s1)

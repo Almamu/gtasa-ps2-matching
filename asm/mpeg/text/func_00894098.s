@@ -50,7 +50,7 @@ glabel func_00894098
     /* 679C 0089411C 2D100000 */   daddu     $v0, $zero, $zero
     /* 67A0 00894120 01001224 */  addiu      $s2, $zero, 0x1
     /* 67A4 00894124 2D200002 */  daddu      $a0, $s0, $zero
-    /* 67A8 00894128 864C220C */  jal        func_00893218
+    /* 67A8 00894128 864C220C */  jal        _sceMpegNextHeader
     /* 67AC 0089412C 300112AE */   sw        $s2, 0x130($s0)
     /* 67B0 00894130 06004054 */  bnel       $v0, $zero, .L0089414C
     /* 67B4 00894134 E800028E */   lw        $v0, 0xE8($s0)

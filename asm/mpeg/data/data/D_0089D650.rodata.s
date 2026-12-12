@@ -14,7 +14,7 @@ dlabel D_0089D650
     /* FCE0 0089D660 58348900 */ .word func_00893458
     /* FCE4 0089D664 E02D8900 */ .word func_00892DE0
     /* FCE8 0089D668 F02D8900 */ .word func_00892DF0
-    /* FCEC 0089D66C F0348900 */ .word func_008934F0
+    /* FCEC 0089D66C F0348900 */ .word _pictureDisplayExtension
     /* FCF0 0089D670 002E8900 */ .word func_00892E00
     /* FCF4 0089D674 E82F8900 */ .word func_00892FE8
     /* FCF8 0089D678 F82F8900 */ .word func_00892FF8

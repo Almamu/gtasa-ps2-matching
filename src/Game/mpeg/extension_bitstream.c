@@ -1,0 +1,136 @@
+#include <libmpeg.h>
+
+typedef struct MpegExtensionState
+{
+    char decoder[0x14C];
+    int progressiveSequence;
+    char unknown150[0x10];
+    int pictureType;
+    char unknown164[0x20];
+    int pictureStructure;
+    int topFieldFirst;
+    char unknown18C[8];
+    int repeatFirstField;
+    int unknown198;
+    int horizontalOffset[3];
+    int verticalOffset[3];
+    char unknown1B4[0x684];
+    long pts;
+    long dts;
+    char unknown848[0x20];
+    sceMpeg *mpeg;
+    char unknown86C[0xC];
+    int abortPicture;
+} MpegExtensionState;
+
+void _sceMpegWaitIpuIdle(MpegExtensionState *state);
+void _sceMpegFlushBuf(MpegExtensionState *state, unsigned int count);
+
+/* The extension parser contains its own copy of the SDK's _waitIpuIdle. */
+void waitIpuIdleForExtension(MpegExtensionState *state)
+{
+    const unsigned int busy = 1U << 31;
+    if ((*IPU_CTRL & (busy | IPU_CTRL_ECD_M)) == busy)
+        _sceMpegWaitIpuIdle(state);
+}
+
+void _flushBuf(MpegExtensionState *state, unsigned int bits)
+{
+    _sceMpegFlushBuf(state, bits);
+}
+
+void flushBuf32(MpegExtensionState *state)
+{
+    _flushBuf(state, 32);
+}
+
+void flushByteBoundary(MpegExtensionState *state)
+{
+    unsigned int bits;
+    waitIpuIdleForExtension(state);
+    bits = -(*IPU_BP & 7) & 7;
+    if (bits)
+        _flushBuf(state, bits);
+}
+
+unsigned int _sceMpegPeepBit(MpegExtensionState *state, int count);
+unsigned int func_00890E98(MpegExtensionState *state, int count);
+void func_00892720(MpegExtensionState *state);
+void func_008929D0(MpegExtensionState *state);
+void func_00892A70(MpegExtensionState *state);
+int func_00894550(sceMpeg *mpeg, sceMpegCbDataTimeStamp *event);
+
+enum MpegStartCode
+{
+    MPEG_PICTURE_START = 0x100,
+    MPEG_SEQUENCE_HEADER = 0x1B3,
+    MPEG_SEQUENCE_END = 0x1B7,
+    MPEG_GROUP_START = 0x1B8
+};
+
+int _sceMpegNextHeader(MpegExtensionState *state)
+{
+    for (;;)
+    {
+        if (state->abortPicture)
+            return -1;
+        flushByteBoundary(state);
+        while (_sceMpegPeepBit(state, 24) != 1 && !state->abortPicture)
+            _flushBuf(state, 8);
+
+        switch (func_00890E98(state, 32))
+        {
+        case MPEG_SEQUENCE_HEADER:
+            func_00892720(state);
+            break;
+        case MPEG_SEQUENCE_END:
+            return 0;
+        case MPEG_GROUP_START:
+            func_008929D0(state);
+            break;
+        case MPEG_PICTURE_START:
+        {
+            sceMpegCbDataTimeStamp event;
+            func_00892A70(state);
+            event.type = sceMpegCbTimeStamp;
+            event.pts = -1;
+            event.dts = -1;
+            func_00894550(state->mpeg, &event);
+            state->pts = event.pts;
+            state->dts = event.dts;
+            return state->pictureType;
+        }
+        }
+    }
+}
+
+void _pictureDisplayExtension(MpegExtensionState *state)
+{
+    const int framePicture = 3;
+    int offsets;
+    int i;
+
+    if (state->progressiveSequence)
+    {
+        if (!state->repeatFirstField)
+            offsets = 1;
+        else
+            offsets = state->topFieldFirst ? 3 : 2;
+    }
+    else if (state->pictureStructure != framePicture)
+    {
+        offsets = 1;
+    }
+    else
+    {
+        offsets = state->repeatFirstField ? 3 : 2;
+    }
+
+    for (i = 0; i < offsets; ++i)
+    {
+        state->horizontalOffset[i] = func_00890E98(state, 16);
+        func_00890E98(state, 1);
+        state->verticalOffset[i] = func_00890E98(state, 16);
+        func_00890E98(state, 1);
+    }
+}

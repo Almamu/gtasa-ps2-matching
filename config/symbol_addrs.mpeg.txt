@@ -42,3 +42,8 @@ setD4_CHCR = 0x0088E258; // type:func
 
 // Local error printer in the MPEG SDK error object.
 _ErrMessage = 0x00898B28; // type:func
+
+// Local helper copies in the MPEG SDK extension parser object.
+waitIpuIdleForExtension = 0x008931D8; // type:func
+_flushBuf = 0x00893210; // type:func
+flushBuf32 = 0x00893370; // type:func
