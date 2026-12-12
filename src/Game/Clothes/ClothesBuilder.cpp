@@ -67,8 +67,7 @@ const char *clothesTextureNames[CLOTHES_MAX_MODELS] = {"torso",    "head",  "tor
                                        "necklace", "watch", "glasses", "hat",  "extra1"};
 
 // The original's .bss (bbc8c8-bc12d4) is gBoneIndices, directoryBuffer and ms_pOldClothesState, the header constant,
-// then gOctTree and gPlayerImageDir (dynamically initialised, in the order they're met), then RequestTexture's slot
-// counter in a section of its own: the plain globals are defined last to first.
+// then gOctTree and gPlayerImageDir (dynamically initialised, in the order they're met).
 static COctTreeBase gOctTree;
 static CDirectory gPlayerImageDir;
 const CPedClothesDesc *CClothesBuilder::ms_pOldClothesState;
@@ -86,6 +85,31 @@ bool CClothesBuilder::ms_textureHasChanged = true;
 // `destColour.red = destColour.red * r1 + srcColour.red * r2;` gives its code and DWARF exactly under r15c. The
 // redValue/greenValue/blueValue locals aren't in its DWARF, and CLAMP8 on the float expression is other code
 #define CLAMP8(x) (((x) > 255 ? 255 : (x)) > 0 ? (255 < (x) ? (uint8)255 : (x)) : (uint8)0)
+
+// Automatic inlining leaves a separate GP-relative suffix literal at each use (0x8906A8 and 0x8907C0).
+#pragma push
+#pragma auto_inline on
+int32 CClothesBuilder::RequestTexture(uint32 key)
+{
+    static int32 n;
+    uint32 posn, size;
+    int32 txd = CTxdStore::GetSpecialTxdSlot(n);
+
+    if (key == 0)
+        return -1;
+
+    n++;
+    if (n > 3)  // the four special txd slots (TxdStore.cpp's gSpecialSlots)
+        n = 0;
+
+    uint32 fullKey = CKeyGen::AppendStringToKey(key, ".TXD");
+    gPlayerImageDir.FindItem(fullKey, posn, size);
+    CStreaming::RequestFile(txd + RESOURCE_ID_TXD, posn, size, CClothes::ms_clothesImageId,
+                            STRFLAG_DONTDELETE | STRFLAG_PRIORITY_LOAD);
+    return txd;
+}
+
+#pragma pop
 
 RwTexture *CClothesBuilder::PutOnClothes(RwTexture *pDest, int32 txd, uint32 nextKey, int32 *pNextTxd)
 {
@@ -106,10 +130,8 @@ RwTexture *CClothesBuilder::PutOnClothes(RwTexture *pDest, int32 txd, uint32 nex
         else
             pDest = CopyTexture(pTexture);
         CStreaming::RemoveModel(txd + RESOURCE_ID_TXD);
-        return pDest;
     }
-
-    if (nextKey)
+    else if (nextKey)
     {
         *pNextTxd = RequestTexture(nextKey);
         CStreaming::LoadRequestedModels();
@@ -288,6 +310,9 @@ void CClothesBuilder::LoadCdDirectory()
 }
 #pragma pop
 
+// Inlined into ConstructGeometryArray (0x891D70).
+#pragma push
+#pragma auto_inline on
 void CClothesBuilder::RequestGeometry(int32 index, uint32 key)
 {
     uint32 posn, size;
@@ -301,29 +326,7 @@ void CClothesBuilder::RequestGeometry(int32 index, uint32 key)
     CStreaming::RequestFile(index, posn, size, CClothes::ms_clothesImageId,
                             STRFLAG_DONTDELETE | STRFLAG_PRIORITY_LOAD);
 }
-
-// not in Android: requests a clothes texture into the next of the four special txd slots
-int32 CClothesBuilder::RequestTexture(uint32 key)
-{
-    // only this function reads it, and the original has it after the file's dynamically initialised globals (bc12d0),
-    // where a function's static goes (docs/decompiling.md, "The order of a file's .bss")
-    static int32 n;
-    uint32 posn, size;
-    int32 txd = CTxdStore::GetSpecialTxdSlot(n);
-
-    if (key == 0)
-        return -1;
-
-    n++;
-    if (n > 3)  // the four special txd slots (TxdStore.cpp's gSpecialSlots)
-        n = 0;
-
-    uint32 fullKey = CKeyGen::AppendStringToKey(key, ".TXD");
-    gPlayerImageDir.FindItem(fullKey, posn, size);
-    CStreaming::RequestFile(txd + RESOURCE_ID_TXD, posn, size, CClothes::ms_clothesImageId,
-                            STRFLAG_DONTDELETE | STRFLAG_PRIORITY_LOAD);
-    return txd;
-}
+#pragma pop
 
 static void WorkOutRatios(CPedClothesDesc &clothesDesc, float &normal, float &fatness, float &strength)
 {
@@ -730,6 +733,7 @@ RpAtomic *FindAtomicFromNameCB(RpAtomic *pAtomic, void *pData)
     return pAtomic;
 }
 
+// Inlined into ConstructGeometryArray (0x891E58).
 #pragma push
 #pragma auto_inline on
 RpAtomic *GetAtomicWithName(RpClump *pClump, const char *pName)
@@ -766,6 +770,9 @@ void AddBoneWeight(float *pWeights, uint8 *pIndices, float weight, int32 index)
 }
 #pragma pop
 
+// Inlined into ConstructGeometryArray (0x891E4C).
+#pragma push
+#pragma auto_inline on
 void CClothesBuilder::StoreBoneArray(RpClump *pClump, int32 num)
 {
     RpAtomic *pAtomic = GetAtomicWithName(pClump, "normal");
@@ -780,6 +787,7 @@ void CClothesBuilder::StoreBoneArray(RpClump *pClump, int32 num)
     if (i < CLOTHES_MAX_BONES)
         gBoneIndices[num][i] = -1;
 }
+#pragma pop
 
 RpGeometry *CClothesBuilder::BlendGeometry(RpClump *pClump, const char *pName1, const char *pName2, const char *pName3,
                                            float r1, float r2, float r3)

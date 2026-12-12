@@ -312,6 +312,7 @@ class Game:
         seen = set() if seen is None else seen
         self.reached = seen  # the static functions it calls, in turn (theirs placed with its constants)
         out, consts = {}, {}
+        paired_lows = set()
         for n, (i, kind, sym) in enumerate(relocs):
             local = sym.startswith("@") or binding.get(sym) == "l"
             if sym.startswith(".") or (local and sym not in data_syms and sym not in funcs):
@@ -341,21 +342,35 @@ class Game:
             value &= 0xFFFFFFFF
             target = consts if local else out
             if target.get(sym, value) != value:
-                # the same literal loaded from two addresses in one function (the game kept two copies): this load
-                # gets a copy of its own (`copies:`, keyed constant:function:offset)
-                if local and sym.startswith("@") and kind in ("R_MIPS_LITERAL", "R_MIPS_GPREL16") and name:
-                    consts[f"{sym}:{name}:{4 * i:x}"] = value
-                    continue
+                # The game's copies of one literal may be addressed by a single GP-relative relocation or
+                # a HI16/LO16 pair. Record each relocation that must be retargeted to the copy.
+                if local and sym.startswith("@") and name:
+                    if kind in ("R_MIPS_LITERAL", "R_MIPS_GPREL16"):
+                        consts[f"{sym}:{name}:{4 * i:x}"] = value
+                        continue
+                    if (kind == "R_MIPS_HI16" and lo > i and (sym, lo) not in paired_lows and sym in data_syms and
+                            not (data_relocs or {}).get(sym) and
+                            (words[lo][0] >> 21) & 31 == (comp >> 16) & 31):
+                        consts[f"{sym}:{name}:{4 * i:x}"] = value
+                        consts[f"{sym}:{name}:{4 * lo:x}"] = value
+                        paired_lows.add((sym, lo))
+                        continue
                 self.why = f'{sym}: used at two addresses'
                 return None
+            if kind == "R_MIPS_HI16":
+                paired_lows.add((sym, lo))
             target[sym] = value
         # every %lo and %hi has to agree with the address: a %lo's low half is the address's plus our addend's, and a
         # %hi's is the high half of that with the %lo using its register (a member at another offset shows here)
         values = {**out, **consts}
+
+        def value_at(sym: str, i: int) -> int:
+            return consts.get(f"{sym}:{name}:{4 * i:x}", values[sym])
+
         for n, (i, kind, sym) in enumerate(relocs):
             if kind != "R_MIPS_LO16" or sym not in values:
                 continue
-            if (values[sym] + sext16(words[i][0] & 0xFFFF)) & 0xFFFF != self.word(addr + 4 * i) & 0xFFFF:
+            if (value_at(sym, i) + sext16(words[i][0] & 0xFFFF)) & 0xFFFF != self.word(addr + 4 * i) & 0xFFFF:
                 self.why = f'{sym}: a %lo at +0x{4 * i:x} for another address'
                 return None
         for n, (i, kind, sym) in enumerate(relocs):
@@ -366,7 +381,7 @@ class Game:
                        (words[j][0] >> 21) & 31 == rt), None)
             if lo is None:
                 continue
-            full = values[sym] + ((words[i][0] & 0xFFFF) << 16) + sext16(words[lo][0] & 0xFFFF)
+            full = value_at(sym, i) + ((words[i][0] & 0xFFFF) << 16) + sext16(words[lo][0] & 0xFFFF)
             if ((full + 0x8000) >> 16) & 0xFFFF != self.word(addr + 4 * i) & 0xFFFF:
                 self.why = f'{sym}: a %hi at +0x{4 * i:x} for another address'
                 return None
@@ -764,8 +779,10 @@ def main() -> None:
             if second:
                 copies[name] = second
                 # the static functions it calls use the same copies (their constants resolved with its own)
-                for st in statics:
-                    copies.setdefault(st, {}).update({c: a for c, a in second.items() if ":" not in c})
+                inherited_copies = {c: a for c, a in second.items() if ":" not in c}
+                if inherited_copies:
+                    for st in statics:
+                        copies.setdefault(st, {}).update(inherited_copies)
             if lent:
                 borrows[name] = lent
                 for st in statics:  # (as its copies, the static functions it calls use these too)

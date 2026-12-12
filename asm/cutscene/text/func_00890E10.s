@@ -42,7 +42,7 @@ glabel func_00890E10
     /* 3500 00890E80 430D0046 */  div.s      $f21, $f1, $f0
     /* 3504 00890E84 00000000 */  nop
     /* 3508 00890E88 00000000 */  nop
-    /* 350C 00890E8C 2044220C */  jal        func_00891080
+    /* 350C 00890E8C 2044220C */  jal        GetRwRenderRaster__20CutsceneShadowCameraFv
     /* 3510 00890E90 00000000 */   nop
     /* 3514 00890E94 1000528C */  lw         $s2, 0x10($v0)
     /* 3518 00890E98 0C00578C */  lw         $s7, 0xC($v0)

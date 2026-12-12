@@ -149,7 +149,7 @@ glabel func_00242C80
     /* 143018 00242E98 3C320B0C */  jal        RemoveInappropriatePedModels__10CStreamingFv
     /* 14301C 00242E9C 00000000 */   nop
     /* 143020 00242EA0 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 143024 00242EA4 6803160C */  jal        func_00580DA0
+    /* 143024 00242EA4 6803160C */  jal        ResetStatistics__12CAudioEngineFv
     /* 143028 00242EA8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 14302C 00242EAC 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 143030 00242EB0 ACFA2290 */  lbu        $v0, %lo(D_006FFAAC)($at)

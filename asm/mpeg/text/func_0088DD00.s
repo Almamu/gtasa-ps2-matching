@@ -48,7 +48,7 @@ glabel func_0088DD00
     /* 400 0088DD80 8A00033C */  lui        $v1, %hi(D_0089CC84)
     /* 404 0088DD84 80CC40AC */  sw         $zero, %lo(D_0089CC80)($v0)
     /* 408 0088DD88 2D200000 */  daddu      $a0, $zero, $zero
-    /* 40C 0088DD8C C8EE140C */  jal        func_0053BB20
+    /* 40C 0088DD8C C8EE140C */  jal        FlushCache
     /* 410 0088DD90 84CC60AC */   sw        $zero, %lo(D_0089CC84)($v1)
     /* 414 0088DD94 2D100000 */  daddu      $v0, $zero, $zero
   .L0088DD98:

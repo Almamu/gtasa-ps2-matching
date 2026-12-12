@@ -5,6 +5,7 @@ matched:
 - AttachMissionAudioToPed__12CAudioEngineFUcP4CPed
 - AttachMissionAudioToPhysical__12CAudioEngineFUcP9CPhysical
 - ClearMissionAudio__12CAudioEngineFUc
+- DisplayRadioStationName__12CAudioEngineFv
 - DoesAmbienceTrackOverrideRadio__12CAudioEngineFv
 - EnableEffectsLoading__12CAudioEngineFv
 - GetBeatInfo__12CAudioEngineFv
@@ -15,9 +16,11 @@ matched:
 - GetMissionAudioLoadingStatus__12CAudioEngineFUc
 - GetMissionAudioPosition__12CAudioEngineFUc
 - GetRadioStationListenTimes__12CAudioEngineFv
+- GetRadioStationNameKey__12CAudioEngineFScPc
 - GetRadioStationName__12CAudioEngineFSc
 - HasRadioRetuneJustStarted__12CAudioEngineFv
 - InitialisePostLoading__12CAudioEngineFv
+- InitialiseRadioStationID__12CAudioEngineFSc
 - IsAmbienceRadioActive__12CAudioEngineFv
 - IsAmbienceTrackActive__12CAudioEngineFv
 - IsCutsceneTrackActive__12CAudioEngineFv
@@ -26,6 +29,7 @@ matched:
 - IsRadioOn__12CAudioEngineFv
 - IsRadioRetuneInProgress__12CAudioEngineFv
 - IsVehicleRadioActive__12CAudioEngineFv
+- PauseBeatTrack__12CAudioEngineFUc
 - PlayLoadedMissionAudio__12CAudioEngineFUc
 - PlayPreloadedBeatTrack__12CAudioEngineFUc
 - PlayPreloadedCutsceneTrack__12CAudioEngineFv
@@ -47,6 +51,7 @@ matched:
 - ReportWaterSplash__12CAudioEngineFP9CPhysicalfUc
 - ReportWeaponEvent__12CAudioEngineFi11eWeaponTypeP9CPhysical
 - ResetSoundEffects__12CAudioEngineFv
+- ResetStatistics__12CAudioEngineFv
 - Reset__12CAudioEngineFv
 - Restart__12CAudioEngineFv
 - RetuneRadio__12CAudioEngineFSc

@@ -193,7 +193,7 @@ glabel MoveMemory__11CMemoryHeapFPv
     /* E198 0010E018 00000000 */   nop
     /* E19C 0010E01C 00000000 */  nop
   .L0010E020:
-    /* E1A0 0010E020 C8EE140C */  jal        func_0053BB20
+    /* E1A0 0010E020 C8EE140C */  jal        FlushCache
     /* E1A4 0010E024 2D200000 */   daddu     $a0, $zero, $zero
     /* E1A8 0010E028 0000138E */  lw         $s3, 0x0($s0)
     /* E1AC 0010E02C 10003526 */  addiu      $s5, $s1, 0x10

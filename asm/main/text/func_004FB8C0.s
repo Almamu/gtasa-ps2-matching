@@ -573,7 +573,7 @@ glabel CreateRoadsignAtomicA__18CCustomRoadsignMgrFffiPcPcPcPciUc
     /* 3FC250 004FC0D0 EDFF4014 */  bnez       $v0, .L004FC088
     /* 3FC254 004FC0D4 1000A524 */   addiu     $a1, $a1, 0x10
   .L004FC0D8:
-    /* 3FC258 004FC0D8 4400130C */  jal        func_004C0110
+    /* 3FC258 004FC0D8 4400130C */  jal        CreateExtraVertColourPtr__23CCustomBuildingRendererFP10RpGeometry
     /* 3FC25C 004FC0DC 2D20A002 */   daddu     $a0, $s5, $zero
     /* 3FC260 004FC0E0 2A081000 */  slt        $at, $zero, $s0
     /* 3FC264 004FC0E4 18002010 */  beqz       $at, .L004FC148

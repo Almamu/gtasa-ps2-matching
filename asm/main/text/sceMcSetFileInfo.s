@@ -94,7 +94,7 @@ glabel sceMcSetFileInfo
     /* 435250 005350D0 A047150C */  jal        strncpy
     /* 435254 005350D4 100003AE */   sw        $v1, 0x10($s0)
     /* 435258 005350D8 130400A2 */  sb         $zero, 0x413($s0)
-    /* 43525C 005350DC C8EE140C */  jal        func_0053BB20
+    /* 43525C 005350DC C8EE140C */  jal        FlushCache
     /* 435260 005350E0 2D200000 */   daddu     $a0, $zero, $zero
     /* 435264 005350E4 8700093C */  lui        $t1, %hi(D_0086D780)
     /* 435268 005350E8 53000B3C */  lui        $t3, %hi(func_00533EE8)

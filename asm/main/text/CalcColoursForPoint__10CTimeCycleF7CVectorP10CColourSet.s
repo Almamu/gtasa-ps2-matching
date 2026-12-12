@@ -2411,7 +2411,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A7B4 0027A634 2130CD00 */  addu       $a2, $a2, $t5
     /* 17A7B8 0027A638 2138EC00 */  addu       $a3, $a3, $t4
     /* 17A7BC 0027A63C 21400B01 */  addu       $t0, $t0, $t3
-    /* 17A7C0 0027A640 9071040C */  jal        func_0011C640
+    /* 17A7C0 0027A640 9071040C */  jal        CalcPedShadowValues__8CShadowsF7CVectorPfPfPfPfPfPf
     /* 17A7C4 0027A644 21504300 */   addu      $t2, $v0, $v1
     /* 17A7C8 0027A648 7000013C */  lui        $at, %hi(D_006FEFC8)
     /* 17A7CC 0027A64C 66BF023C */  lui        $v0, (0xBF666666 >> 16)
