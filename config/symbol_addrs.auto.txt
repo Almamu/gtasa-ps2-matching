@@ -8187,6 +8187,7 @@ HeatHazeFXInit__12CPostEffectsFv = 0x00516B90; // type:func
 FilterFX_StoreAndSetDayNightBalance__12CPostEffectsFv = 0x00519D40; // type:func
 FilterFX_RestoreDayNightBalance__12CPostEffectsFv = 0x00519D70; // type:func
 IsVisionFXActive__12CPostEffectsFv = 0x00519D90; // type:func
+func_0051C3C0 = 0x0051C3C0; // type:func
 InitAtStartOfGame__9CGangWarsFv = 0x0051DF30; // type:func
 StartOffensiveGangWar__9CGangWarsFv = 0x0051DF50; // type:func
 StartDefensiveGangWar__9CGangWarsFv = 0x0051E230; // type:func
