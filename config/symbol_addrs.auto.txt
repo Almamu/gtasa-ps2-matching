@@ -8167,6 +8167,7 @@ DontCreateCivilians__9CGangWarsFv = 0x0051F680; // type:func
 EndGangWar__9CGangWarsFb = 0x0051F690; // type:func
 ClearTheStreets__9CGangWarsFv = 0x0051F730; // type:func
 TellGangMembersTo__9CGangWarsFi = 0x0051F810; // type:func
+CreateDefendingGroup__9CGangWarsFi = 0x00520FF0; // type:func
 AttackWaveOvercome__9CGangWarsFv = 0x00521C90; // type:func
 ReleasePedsInAttackWave__9CGangWarsFbb = 0x00521E30; // type:func
 ReleaseCarsInAttackWave__9CGangWarsFv = 0x00522030; // type:func
