@@ -8099,6 +8099,7 @@ Delete__64CPool_LT_26CustomEnvMapPipeAtomicData_CM_26CustomEnvMapPipeAtomicData_
 New__64CPool_LT_26CustomEnvMapPipeAtomicData_CM_26CustomEnvMapPipeAtomicData_GT_Fv = 0x00508BE0; // type:func
 Delete__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_FP29CustomSpecMapPipeMaterialData = 0x00508CA0; // type:func
 New__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_Fv = 0x00508CF0; // type:func
+func_005090C0 = 0x005090C0; // type:func
 Init__15InteriorGroup_cFP7CEntityi = 0x005090D0; // type:func
 Exit__15InteriorGroup_cFv = 0x00509170; // type:func
 Update__15InteriorGroup_cFv = 0x00509280; // type:func

@@ -453,6 +453,16 @@ Init__22CInformGroupEventQueueFv = 0x003DEBE0; // type:func
 AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed = 0x003E7740; // type:func
 AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup = 0x003E9940; // type:func
 
+// Callbacks and material setup for the PS2 building UV-animation pipelines.
+BuildingUVAMaterialSetPipeline__FP10RpMaterial = 0x0058BC80; // type:func (invented name)
+BuildingDNUVAInstanceTest__FP16RxPS2AllPipeData = 0x0058AA10; // type:func (invented name)
+BuildingDNUVAInstance__FP16RxPS2AllPipeData = 0x0058A0B0; // type:func (invented name)
+BuildingDNUVAPostMesh__FP16RxPS2AllPipeData = 0x0058AA20; // type:func (invented name)
+BuildingUVAInstanceTest__FP16RxPS2AllPipeData = 0x0058B800; // type:func (invented name)
+BuildingUVAInstance__FP16RxPS2AllPipeData = 0x0058AEC0; // type:func (invented name)
+BuildingUVAPostMesh__FP16RxPS2AllPipeData = 0x0058B810; // type:func (invented name)
+BuildingDNUVAMaterialSetPipeline__FP10RpMaterial = 0x0058AE90; // type:func (invented name)
+
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
