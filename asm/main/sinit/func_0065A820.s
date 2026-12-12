@@ -11,24 +11,24 @@ nonmatching func_0065A820, 0xB8
 
 glabel func_0065A820
     /* 55A9A0 0065A820 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 55A9A4 0065A824 4B00053C */  lui        $a1, %hi(func_004AC080)
+    /* 55A9A4 0065A824 4B00053C */  lui        $a1, %hi(__ct__16FurnitureGroup_cFv)
     /* 55A9A8 0065A828 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 55A9AC 0065A82C 4B00063C */  lui        $a2, %hi(func_004AC020)
+    /* 55A9AC 0065A82C 4B00063C */  lui        $a2, %hi(__dt__16FurnitureGroup_cFv)
     /* 55A9B0 0065A830 0000B07F */  sq         $s0, 0x0($sp)
-    /* 55A9B4 0065A834 80C0A524 */  addiu      $a1, $a1, %lo(func_004AC080)
+    /* 55A9B4 0065A834 80C0A524 */  addiu      $a1, $a1, %lo(__ct__16FurnitureGroup_cFv)
     /* 55A9B8 0065A838 8500103C */  lui        $s0, %hi(g_furnitureMan)
-    /* 55A9BC 0065A83C 20C0C624 */  addiu      $a2, $a2, %lo(func_004AC020)
+    /* 55A9BC 0065A83C 20C0C624 */  addiu      $a2, $a2, %lo(__dt__16FurnitureGroup_cFv)
     /* 55A9C0 0065A840 C0201026 */  addiu      $s0, $s0, %lo(g_furnitureMan)
     /* 55A9C4 0065A844 0C000724 */  addiu      $a3, $zero, 0xC
     /* 55A9C8 0065A848 2D200002 */  daddu      $a0, $s0, $zero
     /* 55A9CC 0065A84C 1859150C */  jal        __construct_array
     /* 55A9D0 0065A850 09000824 */   addiu     $t0, $zero, 0x9
     /* 55A9D4 0065A854 8500043C */  lui        $a0, %hi(D_0085212C)
-    /* 55A9D8 0065A858 4B00053C */  lui        $a1, %hi(func_004ABFF0)
-    /* 55A9DC 0065A85C 4B00063C */  lui        $a2, %hi(func_004ABF90)
+    /* 55A9D8 0065A858 4B00053C */  lui        $a1, %hi(__ct__17FurnitureEntity_cFv)
+    /* 55A9DC 0065A85C 4B00063C */  lui        $a2, %hi(__dt__17FurnitureEntity_cFv)
     /* 55A9E0 0065A860 2C218424 */  addiu      $a0, $a0, %lo(D_0085212C)
-    /* 55A9E4 0065A864 F0BFA524 */  addiu      $a1, $a1, %lo(func_004ABFF0)
-    /* 55A9E8 0065A868 90BFC624 */  addiu      $a2, $a2, %lo(func_004ABF90)
+    /* 55A9E4 0065A864 F0BFA524 */  addiu      $a1, $a1, %lo(__ct__17FurnitureEntity_cFv)
+    /* 55A9E8 0065A868 90BFC624 */  addiu      $a2, $a2, %lo(__dt__17FurnitureEntity_cFv)
     /* 55A9EC 0065A86C 10000724 */  addiu      $a3, $zero, 0x10
     /* 55A9F0 0065A870 1859150C */  jal        __construct_array
     /* 55A9F4 0065A874 00020824 */   addiu     $t0, $zero, 0x200
@@ -44,11 +44,11 @@ glabel func_0065A820
     /* 55AA1C 0065A89C 1859150C */  jal        __construct_array
     /* 55AA20 0065A8A0 80000824 */   addiu     $t0, $zero, 0x80
     /* 55AA24 0065A8A4 8500043C */  lui        $a0, %hi(g_furnitureStore)
-    /* 55AA28 0065A8A8 4B00053C */  lui        $a1, %hi(func_004ABEC0)
-    /* 55AA2C 0065A8AC 4B00063C */  lui        $a2, %hi(func_004ABE60)
+    /* 55AA28 0065A8A8 4B00053C */  lui        $a1, %hi(__ct__11Furniture_cFv)
+    /* 55AA2C 0065A8AC 4B00063C */  lui        $a2, %hi(__dt__11Furniture_cFv)
     /* 55AA30 0065A8B0 404F8424 */  addiu      $a0, $a0, %lo(g_furnitureStore)
-    /* 55AA34 0065A8B4 C0BEA524 */  addiu      $a1, $a1, %lo(func_004ABEC0)
-    /* 55AA38 0065A8B8 60BEC624 */  addiu      $a2, $a2, %lo(func_004ABE60)
+    /* 55AA34 0065A8B4 C0BEA524 */  addiu      $a1, $a1, %lo(__ct__11Furniture_cFv)
+    /* 55AA38 0065A8B8 60BEC624 */  addiu      $a2, $a2, %lo(__dt__11Furniture_cFv)
     /* 55AA3C 0065A8BC 14000724 */  addiu      $a3, $zero, 0x14
     /* 55AA40 0065A8C0 1859150C */  jal        __construct_array
     /* 55AA44 0065A8C4 00010824 */   addiu     $t0, $zero, 0x100

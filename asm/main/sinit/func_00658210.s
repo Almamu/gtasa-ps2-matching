@@ -11,11 +11,11 @@ nonmatching func_00658210, 0x24
 
 glabel func_00658210
     /* 558390 00658210 6900043C */  lui        $a0, %hi(aWeaponInfo)
-    /* 558394 00658214 1400053C */  lui        $a1, %hi(func_001413C0)
-    /* 558398 00658218 1400063C */  lui        $a2, %hi(func_00141370)
+    /* 558394 00658214 1400053C */  lui        $a1, %hi(__ct__11CWeaponInfoFv)
+    /* 558398 00658218 1400063C */  lui        $a2, %hi(__dt__11CWeaponInfoFv)
     /* 55839C 0065821C B0838424 */  addiu      $a0, $a0, %lo(aWeaponInfo)
-    /* 5583A0 00658220 C013A524 */  addiu      $a1, $a1, %lo(func_001413C0)
-    /* 5583A4 00658224 7013C624 */  addiu      $a2, $a2, %lo(func_00141370)
+    /* 5583A0 00658220 C013A524 */  addiu      $a1, $a1, %lo(__ct__11CWeaponInfoFv)
+    /* 5583A4 00658224 7013C624 */  addiu      $a2, $a2, %lo(__dt__11CWeaponInfoFv)
     /* 5583A8 00658228 70000724 */  addiu      $a3, $zero, 0x70
     /* 5583AC 0065822C 18591508 */  j          __construct_array
     /* 5583B0 00658230 50000824 */   addiu     $t0, $zero, 0x50

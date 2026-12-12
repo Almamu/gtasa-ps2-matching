@@ -4,6 +4,7 @@ matched:
 - AddAudioEvent__17CAEPedAudioEntityFiffP9CPhysicalUciUi
 - HandleFootstepEvent__17CAEPedAudioEntityFiffUc
 - HandleLandingEvent__17CAEPedAudioEntityFi
+- HandlePedHit__17CAEPedAudioEntityFiP9CPhysicalUcfUi
 - HandlePedJacked__17CAEPedAudioEntityFi
 - HandlePedSwing__17CAEPedAudioEntityFiiUi
 - HandleSkateEvent__17CAEPedAudioEntityFiff
@@ -58,6 +59,9 @@ constants:
   AE_THRUST_INC: 0x006688D4
   AE_WIND_SHIRT_MIN_SMOOTHED_VOLUME: 0x00668920
   AUDIO_FLAP_SPEED_RANGE_ON_FOOT: 0x0066C97C
+  HandlePedHit__17CAEPedAudioEntityFiP9CPhysicalUcfUi+0xf8: 0x00655800
+  HandlePedHit__17CAEPedAudioEntityFiP9CPhysicalUcfUi+0x1ac: 0x006557E0
+  HandlePedHit__17CAEPedAudioEntityFiP9CPhysicalUcfUi+0x560: 0x006557C0
   HandlePedSwing__17CAEPedAudioEntityFiiUi+0xd0: 0x00655700
   MIN_AUDIO_FLAP_SPEED_ON_FOOT: 0x0066891C
   Service__17CAEPedAudioEntityFv+0x2c8: 0x0062D120

@@ -65,7 +65,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D01C 0065CE9C F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55D020 0065CEA0 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D024 0065CEA4 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
-    /* 55D028 0065CEA8 10661400 */ .word func_00146610
+    /* 55D028 0065CEA8 10661400 */ .word VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType
     /* 55D02C 0065CEAC 00BE1600 */ .word CanPedStepOutCar__8CVehicleCFb
     /* 55D030 0065CEB0 90BF1600 */ .word CanPedJumpOutCar__8CVehicleCFP4CPed
     /* 55D034 0065CEB4 E0A11500 */ .word GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle
@@ -79,7 +79,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D054 0065CED4 F0943C00 */ .word ResetSuspension__13CMonsterTruckFv
     /* 55D058 0065CED8 407D1400 */ .word ProcessFlyingCarStuff__11CAutomobileFv
     /* 55D05C 0065CEDC 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
-    /* 55D060 0065CEE0 D0973C00 */ .word func_003C97D0
+    /* 55D060 0065CEE0 D0973C00 */ .word ProcessSuspension__13CMonsterTruckFv
     /* 55D064 0065CEE4 00000000 */ .word 0x00000000
     /* 55D068 0065CEE8 00000000 */ .word 0x00000000
     /* 55D06C 0065CEEC 00000000 */ .word 0x00000000

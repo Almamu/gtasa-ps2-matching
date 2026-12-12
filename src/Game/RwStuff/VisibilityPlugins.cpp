@@ -463,17 +463,44 @@ int32 CVisibilityPlugins::CalculateFadingAtomicAlpha(CBaseModelInfo *pModelInfo,
     if (ratio > 1.0f)
         ratio = 1.0f;
 
-    return ratio * pModelInfo->GetAlpha();
+    uint32 alpha = pModelInfo->GetAlpha();
+    return ratio * alpha;
 }
+
+// The PS2 RenderWare driver exposes separate render states for hardware registers. Names invented.
+extern "C" RwBool GetSkyRenderState(int32 state, void *value);
+extern "C" RwBool SetSkyRenderState(int32 state, void *value);
+
+// RenderWare's PS2 selector for the packed GS alpha-test settings. Name invented.
+static const int32 gsAlphaTestState = 3;
+static uint32 savedGsAlphaTest;
 
 void CVisibilityPlugins::SetupRenderFadingAtomic(CBaseModelInfo *pModelInfo, int32 alpha)
 {
     if (pModelInfo->GetDrawAdditive())
         RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+
+    GetSkyRenderState(gsAlphaTestState, &savedGsAlphaTest);
+}
+
+static inline void SetFadingAlphaTest(int32 alpha)
+{
+    if (alpha != 255)
+    {
+        int32 alphaReference = alpha;
+        if (alphaReference < 32)
+            alphaReference = 32;
+        // The PS2 packs the fade-derived alpha reference into the GS test value (0x002925C8).
+        uint32 test = 0x100C;
+        test |= (alphaReference >> 2) << 4;
+        SetSkyRenderState(gsAlphaTestState, reinterpret_cast<void *>(test));
+    }
 }
 
 void CVisibilityPlugins::ResetRenderFadingAtomic(CBaseModelInfo *pModelInfo)
 {
+    SetSkyRenderState(gsAlphaTestState, reinterpret_cast<void *>(savedGsAlphaTest));
+
     if (pModelInfo->GetDrawAdditive())
         RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
 }
@@ -481,6 +508,7 @@ void CVisibilityPlugins::ResetRenderFadingAtomic(CBaseModelInfo *pModelInfo)
 void CVisibilityPlugins::RenderFadingAtomic(CBaseModelInfo *pModelInfo, RpAtomic *pAtomic, int32 alpha)
 {
     SetupRenderFadingAtomic(pModelInfo, alpha);
+    SetFadingAlphaTest(alpha);
     RenderAtomicWithAlpha(pAtomic, alpha);
     ResetRenderFadingAtomic(pModelInfo);
 }
@@ -496,7 +524,9 @@ RpAtomic *CVisibilityPlugins::RenderAtomicWithAlphaCB(RpAtomic *pAtomic, void *p
 
 void CVisibilityPlugins::RenderFadingClump(CBaseModelInfo *pModelInfo, RpClump *pClump, int32 alpha)
 {
-    SetupRenderFadingAtomic(pModelInfo, alpha);
+    int32 fadeAlpha = alpha;
+    SetupRenderFadingAtomic(pModelInfo, fadeAlpha);
+    SetFadingAlphaTest(fadeAlpha);
     RpClumpForAllAtomics(pClump, RenderAtomicWithAlphaCB, &alpha);
     ResetRenderFadingAtomic(pModelInfo);
 }
@@ -1151,10 +1181,8 @@ void CVisibilityPlugins::RenderEntity(void *pObj, float dist)
     if (pModelInfo->GetDontWriteZBuffer())
         RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
 
-    if (pEntity->m_nFlags.bDistanceFade)
+    if (pEntity->m_nFlags.bDistanceFade == true)
     {
-        RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
-
         bool bResetColours;
         int32 alpha = CalculateFadingAtomicAlpha(pModelInfo, pEntity, dist);
 
@@ -1179,11 +1207,6 @@ void CVisibilityPlugins::RenderEntity(void *pObj, float dist)
     }
     else
     {
-        if (!CGame::currArea && !pModelInfo->GetDontWriteZBuffer())
-            RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)100);
-        else
-            RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
-
         CRenderer::RenderOneNonRoad(pEntity);
     }
 

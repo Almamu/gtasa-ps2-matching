@@ -1,6 +1,7 @@
 #include "CustomBuildingRenderer.h"
 #include "MBR/CustomBuildingPipeline.h"
 #include "../Core/Clock.h"
+#include "../Core/TimeCycle.h"
 #include "../RwStuff/PipelinePlugin.h"
 #include <rpadc.h>
 #include <rpmatfx.h>
@@ -228,6 +229,14 @@ RwRGBA *CCustomBuildingRenderer::CreateExtraVertColourPtr(RpGeometry *pGeometry)
     return CCustomBuildingDNPipeline::CreateExtraVertColourPtr(pGeometry);
 }
 
+void UpdateBuildingAmbientColours();
+
+void CCustomBuildingRenderer::Update()
+{
+    UpdateDayNightBalanceParam();
+    UpdateBuildingAmbientColours();
+}
+
 void CCustomBuildingRenderer::UpdateDayNightBalanceParam()
 {
     float fBDN = 0.0f;
@@ -248,8 +257,37 @@ void CCustomBuildingRenderer::UpdateDayNightBalanceParam()
     SetDayNightBalanceParam(fBDN);
 }
 
-void CCustomBuildingRenderer::Update()
+extern "C" RwRGBA gBuildingAmbientColour;
+extern "C" RwRGBA gBuildingDNAmbientColour;
+
+// The PS2 sets both building pipelines' ambient RGB at 0x004C0250. Name invented.
+void UpdateBuildingAmbientColours()
 {
-    UpdateDayNightBalanceParam();
-    UpdateDNWorkingIndex(0);
+    float ambientRed = CTimeCycle::GetAmbientRed();
+    float ambientGreen = CTimeCycle::GetAmbientGreen();
+    float ambientBlue = CTimeCycle::GetAmbientBlue();
+
+    // TODO(#337): recover the original expression for the unity multiplier.
+    float scale = 1.0f;
+    ambientRed *= scale;
+    ambientGreen *= scale;
+    ambientBlue *= scale;
+
+    uint16 red = static_cast<uint16>(255.0f * ambientRed);
+    uint16 green = static_cast<uint16>(255.0f * ambientGreen);
+    uint16 blue = static_cast<uint16>(255.0f * ambientBlue);
+
+    if (red > 255)
+        red = 255;
+    if (green > 255)
+        green = 255;
+    if (blue > 255)
+        blue = 255;
+
+    gBuildingAmbientColour.red = red;
+    gBuildingDNAmbientColour.red = red;
+    gBuildingAmbientColour.green = green;
+    gBuildingDNAmbientColour.green = green;
+    gBuildingAmbientColour.blue = blue;
+    gBuildingDNAmbientColour.blue = blue;
 }

@@ -3,17 +3,22 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddOne__11CEscalatorsFRC7CVectorRC7CVectorRC7CVectorRC7CVectorbP7CEntity
 - AddThisOne__10CEscalatorFRC7CVectorRC7CVectorRC7CVectorRC7CVectorbP7CEntity
+- GetNoOfFreeSpaces__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
 - Init__11CEscalatorsFv
 - Init__12CPlaneTrailsFv
 - Init__13CMovingThingsFv
 - RegisterPoint__11CPlaneTrailF7CVector
 - RemoveEscalatorsForEntity__7CEntityFv
+- Render_BeforeClouds__13CMovingThingsFv
 - Render__11CPlaneTrailFf
 - Render__12CPlaneTrailsFv
 - Render__13CMovingThingsFv
 - Shutdown__11CEscalatorsFv
+- Shutdown__13CMovingThingsFv
 - SwitchOff__10CEscalatorFv
 - Update__11CEscalatorsFv
+- Update__12CPlaneTrailsFv
 - Update__13CMovingThingsFv
 - __ct__10CEscalatorFv
+- __ct__11CPlaneTrailFv
 - __dt__10CEscalatorFv

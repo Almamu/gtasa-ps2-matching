@@ -43,7 +43,7 @@ glabel func_00246700
     /* 1468F4 00246774 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 1468F8 00246778 07004010 */  beqz       $v0, .L00246798
     /* 1468FC 0024677C 8400043C */   lui       $a0, %hi(TheMemoryCard)
-    /* 146900 00246780 FC45220C */  jal        func_8917F0
+    /* 146900 00246780 FC45220C */  jal        GetSavedLevel__11CMemoryCardFv
     /* 146904 00246784 80D78424 */   addiu     $a0, $a0, %lo(TheMemoryCard)
     /* 146908 00246788 740782AF */  sw         $v0, %gp_rel(currLevel__5CGame)($gp)
     /* 14690C 0024678C 04000010 */  b          .L002467A0

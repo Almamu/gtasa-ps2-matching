@@ -3,6 +3,7 @@
 RpLightCreate = 0x0037D170;
 RpLightSetRadius = 0x0037D2B8;
 RpWorldAddLight = 0x0038B608;
+RsRwInitialize__FPv = 0x0039B600;
 atof = 0x0054A440;
 m_colourLeftUOffset__12CPostEffects = 0x006686A8;
 m_colourRightUOffset__12CPostEffects = 0x006686AC;
@@ -15,6 +16,8 @@ m_countSurfPropsAllocated__17CPlantSurfPropMgr = 0x0066C55C;
 m_bRadiosity__12CPostEffects = 0x0066C848;
 m_SurfPropTab__17CPlantSurfPropMgr = 0x00847E30;
 m_sfLogLookup__15CAEAudioUtility = 0x008801D0;
+Initialise3D__FPv = 0x0088DA00; // type:func
+InitialiseRenderWare__5CGameFv = 0x0088E1C0; // type:func
 Init3__5CGameFPCc = 0x0088EC20; // type:func
 CameraCreate__Fiii = 0x0088EDD0; // type:func
 LightsCreate__FP7RpWorld = 0x0088EED0; // type:func

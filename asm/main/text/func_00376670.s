@@ -397,7 +397,7 @@ glabel func_00376670
     /* 276D90 00376C10 04004014 */  bnez       $v0, .L00376C24
     /* 276D94 00376C14 2D100002 */   daddu     $v0, $s0, $zero
   .L00376C18:
-    /* 276D98 00376C18 A0230E0C */  jal        func_00388E80
+    /* 276D98 00376C18 A0230E0C */  jal        RpWorldDestroy
     /* 276D9C 00376C1C 2D200002 */   daddu     $a0, $s0, $zero
   .L00376C20:
     /* 276DA0 00376C20 2D100000 */  daddu      $v0, $zero, $zero

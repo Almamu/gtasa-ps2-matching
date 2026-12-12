@@ -62,7 +62,7 @@ glabel func_0088E880
     /* FC0 0088E940 00000000 */   nop
     /* FC4 0088E944 34FC050C */  jal        WaterLevelInitialise__11CWaterLevelFv
     /* FC8 0088E948 00000000 */   nop
-    /* FCC 0088E94C 64230F0C */  jal        func_003C8D90
+    /* FCC 0088E94C 64230F0C */  jal        InitialiseVehicleRendererPS2Texture__Fv
     /* FD0 0088E950 00000000 */   nop
     /* FD4 0088E954 F042023C */  lui        $v0, (0x42F00000 >> 16)
     /* FD8 0088E958 00608244 */  mtc1       $v0, $f12
@@ -118,7 +118,7 @@ glabel func_0088E880
     /* 109C 0088EA1C 2D300000 */   daddu     $a2, $zero, $zero
     /* 10A0 0088EA20 5C43060C */  jal        Initialise__4CPedFv
     /* 10A4 0088EA24 00000000 */   nop
-    /* 10A8 0088EA28 5CBD090C */  jal        func_0026F570
+    /* 10A8 0088EA28 5CBD090C */  jal        Init__9CRendererFv
     /* 10AC 0088EA2C 00000000 */   nop
     /* 10B0 0088EA30 8A00043C */  lui        $a0, %hi(D_008A1E30)
     /* 10B4 0088EA34 8A00053C */  lui        $a1, %hi(D_008A1E50)
@@ -158,7 +158,7 @@ glabel func_0088E880
     /* 113C 0088EABC 2D300000 */   daddu     $a2, $zero, $zero
     /* 1140 0088EAC0 28FD040C */  jal        Init__14CWeaponEffectsFv
     /* 1144 0088EAC4 00000000 */   nop
-    /* 1148 0088EAC8 CC3F0B0C */  jal        func_002CFF30
+    /* 1148 0088EAC8 CC3F0B0C */  jal        Init__10CSkidmarksFv
     /* 114C 0088EACC 00000000 */   nop
     /* 1150 0088EAD0 4C7D0C0C */  jal        Init__6CGlassFv
     /* 1154 0088EAD4 00000000 */   nop
@@ -172,7 +172,7 @@ glabel func_0088E880
     /* 1174 0088EAF4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1178 0088EAF8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 117C 0088EAFC 13000424 */   addiu     $a0, $zero, 0x13
-    /* 1180 0088EB00 B4E2070C */  jal        func_001F8AD0
+    /* 1180 0088EB00 B4E2070C */  jal        Init__11CTheScriptsFv
     /* 1184 0088EB04 00000000 */   nop
     /* 1188 0088EB08 CC000C0C */  jal        Initialise__6CGangsFv
     /* 118C 0088EB0C 00000000 */   nop
@@ -222,9 +222,9 @@ glabel func_0088E880
     /* 123C 0088EBBC 00000000 */   nop
     /* 1240 0088EBC0 9056120C */  jal        Init__10CPedGroupsFv
     /* 1244 0088EBC4 00000000 */   nop
-    /* 1248 0088EBC8 EC790F0C */  jal        func_003DE7B0
+    /* 1248 0088EBC8 EC790F0C */  jal        Init__24CInformFriendsEventQueueFv
     /* 124C 0088EBCC 00000000 */   nop
-    /* 1250 0088EBD0 F87A0F0C */  jal        func_003DEBE0
+    /* 1250 0088EBD0 F87A0F0C */  jal        Init__22CInformGroupEventQueueFv
     /* 1254 0088EBD4 00000000 */   nop
     /* 1258 0088EBD8 2D200000 */  daddu      $a0, $zero, $zero
     /* 125C 0088EBDC 2D280000 */  daddu      $a1, $zero, $zero

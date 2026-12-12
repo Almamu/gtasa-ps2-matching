@@ -19,7 +19,7 @@ dlabel __vt__9CQuadBike
     /* 55D694 0065D514 F0E72200 */ .word func_0022E7F0
     /* 55D698 0065D518 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55D69C 0065D51C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
-    /* 55D6A0 0065D520 507C3D00 */ .word func_003D7C50
+    /* 55D6A0 0065D520 507C3D00 */ .word ProcessControl__9CQuadBikeFv
     /* 55D6A4 0065D524 40E52400 */ .word ProcessCollision__9CPhysicalFv
     /* 55D6A8 0065D528 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55D6AC 0065D52C 10FC2400 */ .word TestCollision__9CPhysicalFb
@@ -65,7 +65,7 @@ dlabel __vt__9CQuadBike
     /* 55D74C 0065D5CC F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55D750 0065D5D0 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D754 0065D5D4 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
-    /* 55D758 0065D5D8 10661400 */ .word func_00146610
+    /* 55D758 0065D5D8 10661400 */ .word VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType
     /* 55D75C 0065D5DC 00BE1600 */ .word CanPedStepOutCar__8CVehicleCFb
     /* 55D760 0065D5E0 90BF1600 */ .word CanPedJumpOutCar__8CVehicleCFP4CPed
     /* 55D764 0065D5E4 E0A11500 */ .word GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle
@@ -75,7 +75,7 @@ dlabel __vt__9CQuadBike
     /* 55D774 0065D5F4 E0DE1500 */ .word FindWheelWidth__11CAutomobileFb
     /* 55D778 0065D5F8 20518900 */ .word 0x00895120
     /* 55D77C 0065D5FC 20528900 */ .word 0x00895220
-    /* 55D780 0065D600 20813D00 */ .word func_003D8120
+    /* 55D780 0065D600 20813D00 */ .word ProcessAI__9CQuadBikeFRUi
     /* 55D784 0065D604 407C3D00 */ .word ResetSuspension__9CQuadBikeFv
     /* 55D788 0065D608 407D1400 */ .word ProcessFlyingCarStuff__11CAutomobileFv
     /* 55D78C 0065D60C 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv

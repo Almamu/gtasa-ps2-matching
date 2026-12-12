@@ -30,7 +30,7 @@ glabel func_00266000
     /* 1661C0 00266040 6000063C */   lui       $a2, %hi(D_005FA5C8)
     /* 1661C4 00266044 2D204000 */  daddu      $a0, $v0, $zero
     /* 1661C8 00266048 F00A0524 */  addiu      $a1, $zero, 0xAF0
-    /* 1661CC 0026604C D099090C */  jal        func_00266740
+    /* 1661CC 0026604C D099090C */  jal        __ct__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_FiPCc
     /* 1661D0 00266050 C8A5C624 */   addiu     $a2, $a2, %lo(D_005FA5C8)
   .L00266054:
     /* 1661D4 00266054 200882AF */  sw         $v0, %gp_rel(ms_pPtrNodeDoubleLinkPool__6CPools)($gp)
@@ -69,7 +69,7 @@ glabel func_00266000
     /* 16624C 002660CC 6000063C */   lui       $a2, %hi(D_005FA5F8)
     /* 166250 002660D0 2D204000 */  daddu      $a0, $v0, $zero
     /* 166254 002660D4 E02E0524 */  addiu      $a1, $zero, 0x2EE0
-    /* 166258 002660D8 E49A090C */  jal        func_00266B90
+    /* 166258 002660D8 E49A090C */  jal        __ct__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FiPCc
     /* 16625C 002660DC F8A5C624 */   addiu     $a2, $a2, %lo(D_005FA5F8)
   .L002660E0:
     /* 166260 002660E0 300882AF */  sw         $v0, %gp_rel(ms_pBuildingPool__6CPools)($gp)
@@ -87,7 +87,7 @@ glabel func_00266000
     /* 16628C 0026610C 04004010 */  beqz       $v0, .L00266120
     /* 166290 00266110 2D204000 */   daddu     $a0, $v0, $zero
     /* 166294 00266114 FC080524 */  addiu      $a1, $zero, 0x8FC
-    /* 166298 00266118 6C9B090C */  jal        func_00266DB0
+    /* 166298 00266118 6C9B090C */  jal        __ct__22CPool_LT_6CDummy_CM_6CDummy_GT_FiPCc
     /* 16629C 0026611C 70B18627 */   addiu     $a2, $gp, %gp_rel(D_00666360)
   .L00266120:
     /* 1662A0 00266120 380882AF */  sw         $v0, %gp_rel(ms_pDummyPool__6CPools)($gp)

@@ -130,6 +130,7 @@ UInt32 CTheScripts::LastMissionPassedTime;
 Int32 CTheScripts::LastRandomPedId;
 UsedObjects CTheScripts::UsedObjectArray[NUM_USED_OBJECTS];
 UInt16 CTheScripts::NumberOfUsedObjects;
+// The PS2 static initializer at 0x00658B60 calls the element constructors for the script arrays.
 script_sphere_struct CTheScripts::ScriptSphereArray[NUM_SCRIPT_SPHERES];
 intro_text_line CTheScripts::IntroTextLines[NUM_INTRO_TEXT_LINES];
 UInt16 CTheScripts::NumberOfIntroTextLinesThisFrame;

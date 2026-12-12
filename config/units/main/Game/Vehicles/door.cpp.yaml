@@ -7,7 +7,9 @@ matched:
 - Open__5CDoorFf
 - ProcessImpact__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector
 - ProcessPanel__14CBouncingPanelFP8CVehicleP7RwFrame7CVector7CVectorff
+- Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector
 - SetPanel__14CBouncingPanelFssf
 constants:
   ProcessImpact__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector+0xb4: 0x0064BB60
   ProcessImpact__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector+0x23c: 0x00664E98
+  Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector+0x158: 0x0064BB40

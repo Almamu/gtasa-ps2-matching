@@ -11,7 +11,7 @@ nonmatching func_00658EE0, 0xC
 
 glabel func_00658EE0
     /* 559060 00658EE0 7000043C */  lui        $a0, %hi(FrontEndMenuManager)
-    /* 559064 00658EE4 1CCD0808 */  j          func_00233470
+    /* 559064 00658EE4 1CCD0808 */  j          __ct__12CMenuManagerFv
     /* 559068 00658EE8 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
 endlabel func_00658EE0
     /* 55906C 00658EEC 00000000 */  nop

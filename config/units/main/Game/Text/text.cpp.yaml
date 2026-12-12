@@ -4,16 +4,19 @@ matched:
 - GetNameOfLoadedMissionText__5CTextFPc
 - Get__5CTextFPCc
 - GxtCharToAsciiForSaveLoad__FPc
+- GxtCharToAscii__FPcUc
 - LoadMissionPackText__5CTextFv
 - LoadMissionText__5CTextFPc
 - Load__19CMissionTextOffsetsFUiiPUii
 - Load__5CTextFUc
 - TextCopy__FPcPCc
 - Unload__5CTextFUc
+- __ct__5CTextFv
 constants:
   Get__5CTextFPCc+0x38: 0x0066506C
   Get__5CTextFPCc+0x1b0: 0x00665070
   GxtCharToAsciiForSaveLoad__FPc+0x0: 0x006A0200
+  GxtCharToAscii__FPcUc+0x70: 0x006A0100
   LoadMissionPackText__5CTextFv+0x34: 0x00665024
   LoadMissionPackText__5CTextFv+0x80: 0x00665028
   LoadMissionPackText__5CTextFv+0xb8: 0x005F8D00

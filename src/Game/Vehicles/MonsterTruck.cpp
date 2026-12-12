@@ -238,6 +238,10 @@ void CMonsterTruck::ProcessSuspension()
     CVector aWheelDirections[MAX_WHEELS];
     CVector aWheelOffsets[MAX_WHEELS];
 
+    // The PS2 computes forward speed at 0x003C97E4 before processing the wheels.
+    // TODO(#364): The shared Abs helper preserves this calculation even though the result is unused.
+    const float fSpeed = CMaths::Abs(DotProduct(m_vecMoveSpeed, GetMatrix().GetForward()));
+
     for (i = 0; i < MAX_WHEELS; i++)
     {
         aWheelDirections[i] = -1.0f * GetMatrix().GetUp();
@@ -293,12 +297,12 @@ void CMonsterTruck::ProcessSuspension()
     {
         if (m_aWheelRatios[i] < 1.0f && m_aGroundPhysicalPtrs[i] && m_aGroundPhysicalPtrs[i]->GetIsTypeVehicle())
         {
-            static float MONSTER_TRUCK_WHEEL_FORCE_MULT = -0.05f;
             static float MONSTER_TRUCK_WHEEL_DAMAGE_MULT = 0.05f;
+            static float MONSTER_TRUCK_WHEEL_FORCE_MULT = -0.05f;
 
             if (m_aWheelRatios[i] < 0.5f)
             {
-                float fDamage = (1.0f - m_aWheelRatios[i]) * m_fMass * MONSTER_TRUCK_WHEEL_DAMAGE_MULT;
+                float fDamage = m_fMass * (MONSTER_TRUCK_WHEEL_DAMAGE_MULT * (1.0f - m_aWheelRatios[i]));
                 ((CVehicle *)m_aGroundPhysicalPtrs[i])
                     ->VehicleDamage(fDamage, m_aWheelColPoints[i].GetPieceTypeB(), this,
                                     &m_aWheelColPoints[i].GetPosition(), &m_aWheelColPoints[i].GetNormal(),

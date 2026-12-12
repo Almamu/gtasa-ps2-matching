@@ -442,7 +442,7 @@ glabel CalcCurvePoint__7CCurvesFRC7CVectorRC7CVectorRC7CVectorRC7CVectorfiR7CVec
     /* E505C 001E4EDC 40080346 */  add.s      $f1, $f1, $f3
     /* E5060 001E4EE0 04050146 */  c1         0x10504
     /* E5064 001E4EE4 43A30046 */  div.s      $f13, $f20, $f0
-    /* E5068 001E4EE8 4494070C */  jal        func_001E5110
+    /* E5068 001E4EE8 4494070C */  jal        CalcCorrectedDist__7CCurvesFfffPf
     /* E506C 001E4EEC 026B1546 */   mul.s     $f12, $f13, $f21
     /* E5070 001E4EF0 080064C6 */  lwc1       $f4, 0x8($s3)
     /* E5074 001E4EF4 803F033C */  lui        $v1, (0x3F800000 >> 16)

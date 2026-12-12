@@ -131,7 +131,7 @@ glabel func_004FCB90
     /* 3FCECC 004FCD4C 00000000 */  nop
   .L004FCD50:
     /* 3FCED0 004FCD50 2D20E002 */  daddu      $a0, $s7, $zero
-    /* 3FCED4 004FCD54 180D0D0C */  jal        func_00343460
+    /* 3FCED4 004FCD54 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 3FCED8 004FCD58 05000524 */   addiu     $a1, $zero, 0x5
     /* 3FCEDC 004FCD5C 04004014 */  bnez       $v0, .L004FCD70
     /* 3FCEE0 004FCD60 00000000 */   nop
@@ -143,7 +143,7 @@ glabel func_004FCB90
     /* 3FCEF4 004FCD74 2D280002 */  daddu      $a1, $s0, $zero
     /* 3FCEF8 004FCD78 2C39150C */  jal        memcpy
     /* 3FCEFC 004FCD7C 40000624 */   addiu     $a2, $zero, 0x40
-    /* 3FCF00 004FCD80 260D0D0C */  jal        func_00343498
+    /* 3FCF00 004FCD80 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 3FCF04 004FCD84 2D20E002 */   daddu     $a0, $s7, $zero
     /* 3FCF08 004FCD88 01000224 */  addiu      $v0, $zero, 0x1
     /* 3FCF0C 004FCD8C 00000000 */  nop

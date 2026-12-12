@@ -4,3 +4,10 @@ D_00899340 = 0x00899340;
 D_00899440 = 0x00899440;
 // called by main's InitialiseMemoryCard (0x245A50); a single tail jump to McInit, too short to find unnamed
 Init__11CMemoryCardFv = 0x0088F5E0; // type:func
+
+// Returns the level read while validating the save file.
+GetSavedLevel__11CMemoryCardFv = 0x008917F0; // type:func
+
+// CTheScripts::Save serializes dummy and building pool indices using separate template instances.
+GetJustIndex_NoFreeAssert__22CPool_LT_6CDummy_CM_6CDummy_GT_FP6CDummy = 0x00898BE0; // type:func
+GetJustIndex_NoFreeAssert__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FP9CBuilding = 0x00898C40; // type:func

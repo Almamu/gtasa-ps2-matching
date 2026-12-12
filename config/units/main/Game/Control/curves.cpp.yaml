@@ -1,4 +1,5 @@
 src: src/Game/Control/curves.cpp
 matched:
+- CalcCorrectedDist__7CCurvesFfffPf
 - CalcSpeedScaleFactor__7CCurvesFRC7CVectorRC7CVectorffff
 - __ml__FfRC7CVector

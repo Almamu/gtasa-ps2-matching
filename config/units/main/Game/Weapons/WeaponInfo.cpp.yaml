@@ -6,3 +6,5 @@ matched:
 - GetTargetHeadRange__11CWeaponInfoFv
 - GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
 - GetWeaponReloadTime__11CWeaponInfoFv
+- __ct__11CWeaponInfoFv
+- __dt__11CWeaponInfoFv

@@ -90,6 +90,7 @@ matched:
 - FightHitObj__16CTaskSimpleFightFP4CPedP7CObjectR7CVectorR7CVectorsUc
 - FightHitPed__16CTaskSimpleFightFP4CPedP4CPedR7CVectorR7CVectors
 - FightSetUpCol__16CTaskSimpleFightFf
+- FindTargetOnGround__16CTaskSimpleFightFP4CPed
 - FinishAnimBeHitCB__16CTaskSimpleBeHitFP21CAnimBlendAssociationPv
 - FinishAnimBeHitWhileMovingCB__27CTaskSimpleBeHitWhileMovingFP21CAnimBlendAssociationPv
 - FinishAnimGangDriveByCB__22CTaskSimpleGangDriveByFP21CAnimBlendAssociationPv
@@ -249,6 +250,8 @@ constants:
   FightHitCar__16CTaskSimpleFightFP4CPedP8CVehicleR7CVectorR7CVectorsUc+0x140: 0x0066347C
   FightHitObj__16CTaskSimpleFightFP4CPedP7CObjectR7CVectorR7CVectorsUc+0xbc: 0x0066362C
   FightHitPed__16CTaskSimpleFightFP4CPedP4CPedR7CVectorR7CVectors+0x398: 0x00663624
+  FindTargetOnGround__16CTaskSimpleFightFP4CPed+0x70: 0x00663608
+  FindTargetOnGround__16CTaskSimpleFightFP4CPed+0x540: 0x00663614
   FireGun__17CTaskSimpleUseGunFP4CPedb+0xf4: 0x00663634
   FireGun__17CTaskSimpleUseGunFP4CPedb+0x2ac: 0x00667F5C
   FireGun__22CTaskSimpleGangDriveByFP4CPed+0x874: 0x00667F78
@@ -293,13 +296,15 @@ shared:
   CalculateSearchPositionAndRanges__27CTaskComplexDestroyCarMeleeFP4CPed+0x94: 0x006634A4
   ComputeNearestLivingGroupPed__30CTaskComplexKillPedGroupOnFootCFRC4CPedb+0xb4: 0x006633E8
   ControlSubTask__27CTaskComplexDestroyCarMeleeFP4CPed+0x134: 0x00663360
-  ControlSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP4CPed+0x3a8: 0x00663284
+  ControlSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP4CPed+0x3a8: 0x006635FC
   LookForTarget__22CTaskSimpleGangDriveByFP4CPed+0x330: 0x00663438
 copies:
   CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xd0: 0x006636A8
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xdc: 0x006636E0
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0x1c4: 0x006636C8
+  FindTargetOnGround__16CTaskSimpleFightFP4CPed:
+    CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xdc: 0x0066360C
   LookForTarget__22CTaskSimpleGangDriveByFP4CPed:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xd0: 0x00663434
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xdc: 0x0066343C
@@ -326,6 +331,7 @@ borrows:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0x1a8: 0x0066364C
   FireGun__22CTaskSimpleGangDriveByFP4CPed:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0x1a8: 0x00663364
+    ControlSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP4CPed+0x3a8: 0x00663284
   LineOfSightClearForAttack__30CTaskComplexKillPedOnFootArmedFP4CPed:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0x1a8: 0x0066364C
   LookForTarget__22CTaskSimpleGangDriveByFP4CPed:

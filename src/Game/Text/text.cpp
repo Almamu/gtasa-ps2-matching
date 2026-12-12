@@ -250,36 +250,39 @@ char *GxtCharToAscii(char *pInString, UInt8 amount_to_shift)
 
     while (pU && I < GXT_ASCII_STRING_LENGTH - 1 && *pU != 0)
     {
+        char glyph = *pU;
+        UInt8 characterCode = (UInt8)glyph;
         // the GXT font's accented letters (0x80-0xcf) back to their Latin-1 codes, a run at a time; '#' for the rest
-        if ((UInt8)*pU >= 0x80)
+        if (characterCode >= 0x80)
         {
-            if ((UInt8)*pU >= 0x80 && (UInt8)*pU <= 0x83)
-                aStr[I] = *pU + 0x40;
-            else if ((UInt8)*pU >= 0x84 && (UInt8)*pU <= 0x8d)
-                aStr[I] = *pU + 0x42;
-            else if ((UInt8)*pU >= 0x8e && (UInt8)*pU <= 0x91)
-                aStr[I] = *pU + 0x44;
-            else if ((UInt8)*pU >= 0x92 && (UInt8)*pU <= 0x95)
-                aStr[I] = *pU + 0x47;
-            else if ((UInt8)*pU >= 0x96 && (UInt8)*pU <= 0x9a)
-                aStr[I] = *pU + 0x49;
-            else if ((UInt8)*pU >= 0x9b && (UInt8)*pU <= 0xa4)
-                aStr[I] = *pU + 0x4b;
-            else if ((UInt8)*pU >= 0xa5 && (UInt8)*pU <= 0xa8)
-                aStr[I] = *pU + 0x4d;
-            else if ((UInt8)*pU >= 0xa9 && (UInt8)*pU <= 0xcc)
-                aStr[I] = *pU + 0x50;
-            else if ((UInt8)*pU == 0xcd)
-                aStr[I] = *pU + 4;  // Ñ
-            else if ((UInt8)*pU == 0xce)
-                aStr[I] = *pU + 0x23;  // ñ
-            else if ((UInt8)*pU == 0xcf)
-                aStr[I] = *pU - 0x10;  // ¿
+            // TODO(#334): Metrowerks folds these byte conversions when the unsigned comparison code is reused.
+            if (characterCode >= 0x80 && characterCode <= 0x83)
+                aStr[I] = (UInt8)glyph + 0x40;
+            else if (characterCode >= 0x84 && characterCode <= 0x8d)
+                aStr[I] = (UInt8)glyph + 0x42;
+            else if (characterCode >= 0x8e && characterCode <= 0x91)
+                aStr[I] = (UInt8)glyph + 0x44;
+            else if (characterCode >= 0x92 && characterCode <= 0x95)
+                aStr[I] = (UInt8)glyph + 0x47;
+            else if (characterCode >= 0x96 && characterCode <= 0x9a)
+                aStr[I] = (UInt8)glyph + 0x49;
+            else if (characterCode >= 0x9b && characterCode <= 0xa4)
+                aStr[I] = (UInt8)glyph + 0x4b;
+            else if (characterCode >= 0xa5 && characterCode <= 0xa8)
+                aStr[I] = (UInt8)glyph + 0x4d;
+            else if (characterCode >= 0xa9 && characterCode <= 0xcc)
+                aStr[I] = (UInt8)glyph + 0x50;
+            else if (characterCode == 0xcd)
+                aStr[I] = (UInt8)glyph + 4;  // Ñ
+            else if (characterCode == 0xce)
+                aStr[I] = (UInt8)glyph + 0x23;  // ñ
+            else if (characterCode == 0xcf)
+                aStr[I] = (UInt8)glyph - 0x10;  // ¿
             else
                 aStr[I] = '#';
         }
         else
-            aStr[I] = *pU;
+            aStr[I] = glyph;
 
         pU++;
         I++;
@@ -751,13 +754,13 @@ char *CText::Get(const char *Ident)
 
 CText::CText()
 {
+    LanguageCode = 'e';
     bMissionTextIsLoaded = false;
     bUsesMultipleTextChunks = false;
-    LanguageCode = 'e';
     for (UInt16 loop = 0; loop < MISSION_TEXT_NAME_LENGTH; loop++)
         LoadedMissionTextName[loop] = 0;
 
-    for (Int32 i = 0; i < GXT_ERROR_STRING_LENGTH; i++)
+    for (UInt16 i = 0; i < GXT_ERROR_STRING_LENGTH; i++)
         GxtErrorString[i] = 0;
 }
 

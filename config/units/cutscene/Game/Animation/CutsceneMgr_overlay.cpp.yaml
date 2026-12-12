@@ -13,6 +13,7 @@ matched:
 - LoadCutsceneData_loading__12CCutsceneMgrFv
 - LoadCutsceneData_overlay__12CCutsceneMgrFPCc
 - LoadCutsceneData_postload__12CCutsceneMgrFv
+- LoadCutsceneData_preload__12CCutsceneMgrFv
 - SetCutsceneAnim__12CCutsceneMgrFPCcP7CObject
 - SetupCutsceneToStart__12CCutsceneMgrFv
 - StartCutscene__12CCutsceneMgrFv
@@ -20,16 +21,206 @@ matched:
 constants:
   LoadCutsceneData_postload__12CCutsceneMgrFv+0x14: 0x00893B30
   LoadCutsceneData_postload__12CCutsceneMgrFv+0xf4: 0x00893B40
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x340: 0x00893AC0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x3d0: 0x00893B80
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x438: 0x00893AD0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x4a0: 0x00893AE0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x51c: 0x00893AF0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x748: 0x00893B00
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x840: 0x00893B10
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x8a0: 0x00893B20
   gPlayerAmmo: 0x00895F80
   gPlayerWeapons: 0x00895F40
+  musicNameIdAssoc: 0x00893600
 shared:
   DeleteCutsceneData_overlay__12CCutsceneMgrFv+0x2d8: 0x0066B220
   LoadCutsceneData_postload__12CCutsceneMgrFv+0x40: 0x0066B208
   LoadCutsceneData_postload__12CCutsceneMgrFv+0xf8: 0x0066B210
   LoadCutsceneData_postload__12CCutsceneMgrFv+0x110: 0x0066B218
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x4: 0x0066B158
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x110: 0x0066B160
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x2e0: 0x0066B168
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x3a8: 0x0066B170
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x3f0: 0x0066B178
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x408: 0x0066B180
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x420: 0x0066B188
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x458: 0x0066B190
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x470: 0x0066B198
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x488: 0x0066B1A0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x4c8: 0x0066B1A8
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x508: 0x0066B1B0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x608: 0x0066B1B8
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x610: 0x0066B1BC
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x624: 0x0066B1C0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x63c: 0x0066B1C4
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x720: 0x0066B1C8
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x828: 0x0066B1CC
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x940: 0x0066B1D0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x95c: 0x0066B1D4
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x974: 0x0066B1D8
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x98c: 0x0066B1DC
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x9a4: 0x0066B1E0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x9c0: 0x0066B1E4
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0x9e0: 0x0066B1E8
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0xa00: 0x0066B1EC
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0xa20: 0x0066B1F0
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0xa40: 0x0066B1F4
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0xa60: 0x0066B1F8
+  LoadCutsceneData_preload__12CCutsceneMgrFv+0xc20: 0x0066B200
   Update_overlay__12CCutsceneMgrFv+0xd0: 0x0066B228
   Update_overlay__12CCutsceneMgrFv+0x360: 0x0066B230
   bCameraAvailable: 0x0066CCF4
   bEverythingRemoved: 0x0066CCF0
   gNumPlayerWeapons: 0x0066CCF8
   g_bCutSceneFinishing: 0x0066CCFC
+  musicNameIdAssoc+0x0: 0x0066ACA0
+  musicNameIdAssoc+0x8: 0x0066ACA8
+  musicNameIdAssoc+0x10: 0x0066ACB0
+  musicNameIdAssoc+0x18: 0x0066ACB8
+  musicNameIdAssoc+0x20: 0x0066ACC0
+  musicNameIdAssoc+0x28: 0x0066ACC8
+  musicNameIdAssoc+0x30: 0x0066ACD0
+  musicNameIdAssoc+0x38: 0x0066ACD8
+  musicNameIdAssoc+0x40: 0x0066ACE0
+  musicNameIdAssoc+0x48: 0x0066ACE8
+  musicNameIdAssoc+0x50: 0x0066ACF0
+  musicNameIdAssoc+0x58: 0x0066ACF8
+  musicNameIdAssoc+0x60: 0x0066AD00
+  musicNameIdAssoc+0x68: 0x0066AD08
+  musicNameIdAssoc+0x70: 0x0066AD10
+  musicNameIdAssoc+0x78: 0x0066AD18
+  musicNameIdAssoc+0x80: 0x0066AD20
+  musicNameIdAssoc+0x88: 0x0066AD28
+  musicNameIdAssoc+0x90: 0x0066AD30
+  musicNameIdAssoc+0x98: 0x0066AD38
+  musicNameIdAssoc+0xa0: 0x0066AD40
+  musicNameIdAssoc+0xa8: 0x0066AD48
+  musicNameIdAssoc+0xb0: 0x0066AD50
+  musicNameIdAssoc+0xb8: 0x0066AD58
+  musicNameIdAssoc+0xc0: 0x0066AD60
+  musicNameIdAssoc+0xc8: 0x0066AD68
+  musicNameIdAssoc+0xd0: 0x0066AD70
+  musicNameIdAssoc+0xd8: 0x0066AD78
+  musicNameIdAssoc+0xe0: 0x0066AD80
+  musicNameIdAssoc+0xe8: 0x0066AD88
+  musicNameIdAssoc+0xf0: 0x0066AD90
+  musicNameIdAssoc+0xf8: 0x0066AD98
+  musicNameIdAssoc+0x100: 0x0066ADA0
+  musicNameIdAssoc+0x108: 0x0066ADA8
+  musicNameIdAssoc+0x110: 0x0066ADB0
+  musicNameIdAssoc+0x118: 0x0066ADB8
+  musicNameIdAssoc+0x120: 0x0066ADC0
+  musicNameIdAssoc+0x128: 0x0066ADC8
+  musicNameIdAssoc+0x130: 0x0066ADD0
+  musicNameIdAssoc+0x138: 0x0066ADD8
+  musicNameIdAssoc+0x140: 0x0066ADE0
+  musicNameIdAssoc+0x148: 0x0066ADE8
+  musicNameIdAssoc+0x150: 0x0066ADF0
+  musicNameIdAssoc+0x158: 0x0066ADF8
+  musicNameIdAssoc+0x160: 0x0066AE00
+  musicNameIdAssoc+0x168: 0x0066AE08
+  musicNameIdAssoc+0x170: 0x0066AE10
+  musicNameIdAssoc+0x178: 0x0066AE18
+  musicNameIdAssoc+0x180: 0x0066AE20
+  musicNameIdAssoc+0x188: 0x0066AE28
+  musicNameIdAssoc+0x190: 0x0066AE30
+  musicNameIdAssoc+0x198: 0x0066AE38
+  musicNameIdAssoc+0x1a0: 0x0066AE40
+  musicNameIdAssoc+0x1a8: 0x0066AE48
+  musicNameIdAssoc+0x1b0: 0x0066AE50
+  musicNameIdAssoc+0x1b8: 0x0066AE58
+  musicNameIdAssoc+0x1c0: 0x0066AE60
+  musicNameIdAssoc+0x1c8: 0x0066AE68
+  musicNameIdAssoc+0x1d0: 0x0066AE70
+  musicNameIdAssoc+0x1d8: 0x0066AE78
+  musicNameIdAssoc+0x1e0: 0x0066AE80
+  musicNameIdAssoc+0x1e8: 0x0066AE88
+  musicNameIdAssoc+0x1f0: 0x0066AE90
+  musicNameIdAssoc+0x1f8: 0x0066AE98
+  musicNameIdAssoc+0x200: 0x0066AEA0
+  musicNameIdAssoc+0x208: 0x0066AEA8
+  musicNameIdAssoc+0x210: 0x0066AEB0
+  musicNameIdAssoc+0x218: 0x0066AEB8
+  musicNameIdAssoc+0x220: 0x0066AEC0
+  musicNameIdAssoc+0x228: 0x0066AEC8
+  musicNameIdAssoc+0x230: 0x0066AED0
+  musicNameIdAssoc+0x238: 0x0066AED8
+  musicNameIdAssoc+0x240: 0x0066AEE0
+  musicNameIdAssoc+0x248: 0x0066AEE8
+  musicNameIdAssoc+0x250: 0x0066AEF0
+  musicNameIdAssoc+0x258: 0x0066AEF8
+  musicNameIdAssoc+0x260: 0x0066AF00
+  musicNameIdAssoc+0x268: 0x0066AF08
+  musicNameIdAssoc+0x270: 0x0066AF10
+  musicNameIdAssoc+0x278: 0x0066AF18
+  musicNameIdAssoc+0x280: 0x0066AF20
+  musicNameIdAssoc+0x288: 0x0066AF28
+  musicNameIdAssoc+0x290: 0x0066AF30
+  musicNameIdAssoc+0x298: 0x0066AF38
+  musicNameIdAssoc+0x2a0: 0x0066AF40
+  musicNameIdAssoc+0x2a8: 0x0066AF48
+  musicNameIdAssoc+0x2b0: 0x0066AF50
+  musicNameIdAssoc+0x2b8: 0x0066AF58
+  musicNameIdAssoc+0x2c0: 0x0066AF60
+  musicNameIdAssoc+0x2c8: 0x0066AF68
+  musicNameIdAssoc+0x2d0: 0x0066AF70
+  musicNameIdAssoc+0x2d8: 0x0066AF78
+  musicNameIdAssoc+0x2e0: 0x0066AF80
+  musicNameIdAssoc+0x2e8: 0x0066AF88
+  musicNameIdAssoc+0x2f0: 0x0066AF90
+  musicNameIdAssoc+0x2f8: 0x0066AF98
+  musicNameIdAssoc+0x300: 0x0066AFA0
+  musicNameIdAssoc+0x308: 0x0066AFA8
+  musicNameIdAssoc+0x310: 0x0066AFB0
+  musicNameIdAssoc+0x318: 0x0066AFB8
+  musicNameIdAssoc+0x320: 0x0066AFC0
+  musicNameIdAssoc+0x328: 0x0066AFC8
+  musicNameIdAssoc+0x330: 0x0066AFD0
+  musicNameIdAssoc+0x338: 0x0066AFD8
+  musicNameIdAssoc+0x340: 0x0066AFE0
+  musicNameIdAssoc+0x348: 0x0066AFE8
+  musicNameIdAssoc+0x350: 0x0066AFF0
+  musicNameIdAssoc+0x358: 0x0066AFF8
+  musicNameIdAssoc+0x360: 0x0066B000
+  musicNameIdAssoc+0x368: 0x0066B008
+  musicNameIdAssoc+0x370: 0x0066B010
+  musicNameIdAssoc+0x378: 0x0066B018
+  musicNameIdAssoc+0x380: 0x0066B020
+  musicNameIdAssoc+0x388: 0x0066B028
+  musicNameIdAssoc+0x390: 0x0066B030
+  musicNameIdAssoc+0x398: 0x0066B038
+  musicNameIdAssoc+0x3a0: 0x0066B040
+  musicNameIdAssoc+0x3a8: 0x0066B048
+  musicNameIdAssoc+0x3b0: 0x0066B050
+  musicNameIdAssoc+0x3b8: 0x0066B058
+  musicNameIdAssoc+0x3c0: 0x0066B060
+  musicNameIdAssoc+0x3c8: 0x0066B068
+  musicNameIdAssoc+0x3d0: 0x0066B070
+  musicNameIdAssoc+0x3d8: 0x0066B078
+  musicNameIdAssoc+0x3e0: 0x0066B080
+  musicNameIdAssoc+0x3e8: 0x0066B088
+  musicNameIdAssoc+0x3f0: 0x0066B090
+  musicNameIdAssoc+0x3f8: 0x0066B098
+  musicNameIdAssoc+0x400: 0x0066B0A0
+  musicNameIdAssoc+0x408: 0x0066B0A8
+  musicNameIdAssoc+0x410: 0x0066B0B0
+  musicNameIdAssoc+0x418: 0x0066B0B8
+  musicNameIdAssoc+0x420: 0x0066B0C0
+  musicNameIdAssoc+0x428: 0x0066B0C8
+  musicNameIdAssoc+0x430: 0x0066B0D0
+  musicNameIdAssoc+0x438: 0x0066B0D8
+  musicNameIdAssoc+0x440: 0x0066B0E0
+  musicNameIdAssoc+0x448: 0x0066B0E8
+  musicNameIdAssoc+0x450: 0x0066B0F0
+  musicNameIdAssoc+0x458: 0x0066B0F8
+  musicNameIdAssoc+0x460: 0x0066B100
+  musicNameIdAssoc+0x468: 0x0066B108
+  musicNameIdAssoc+0x470: 0x0066B110
+  musicNameIdAssoc+0x478: 0x0066B118
+  musicNameIdAssoc+0x480: 0x0066B120
+  musicNameIdAssoc+0x488: 0x0066B128
+  musicNameIdAssoc+0x490: 0x0066B130
+  musicNameIdAssoc+0x498: 0x0066B138
+  musicNameIdAssoc+0x4a0: 0x0066B140
+  musicNameIdAssoc+0x4a8: 0x0066B148
+  musicNameIdAssoc+0x4b0: 0x0066B150

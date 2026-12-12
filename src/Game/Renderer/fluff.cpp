@@ -211,7 +211,7 @@ void CPlaneTrails::Update()
     Coors = CVector(2590.0f * CMaths::Sin((CTimer::GetTimeInMilliseconds() & 0x1ffff) * (TWOPI / 0x20000)),
                     2200.0f * CMaths::Cos((CTimer::GetTimeInMilliseconds() & 0x1ffff) * (TWOPI / 0x20000)),
                     550.0f);
-    RegisterPoint(Coors, 0);
+    aArray[0].RegisterPoint(Coors);
     if (CClock::ms_nGameClockHours > 22 || CClock::ms_nGameClockHours < 7)
     {
         if (CTimer::GetTimeInMilliseconds() & 0x200)
@@ -227,7 +227,7 @@ void CPlaneTrails::Update()
     Coors = CVector(2000.0f * CMaths::Sin((CTimer::GetTimeInMilliseconds() & 0x1ffff) * (TWOPI / 0x20000)),
                     -2600.0f * CMaths::Cos((CTimer::GetTimeInMilliseconds() & 0x1ffff) * (TWOPI / 0x20000)),
                     500.0f);
-    RegisterPoint(Coors, 1);
+    aArray[1].RegisterPoint(Coors);
     if (CClock::ms_nGameClockHours > 21 || CClock::ms_nGameClockHours < 7)
     {
         if ((CTimer::GetTimeInMilliseconds() + 350) & 0x200)
@@ -242,7 +242,7 @@ void CPlaneTrails::Update()
     Coors = CVector(2100.0f * CMaths::Cos((CTimer::GetTimeInMilliseconds() & 0x1ffff) * (TWOPI / 0x20000)),
                     1300.0f * CMaths::Sin((CTimer::GetTimeInMilliseconds() & 0x1ffff) * (TWOPI / 0x20000)),
                     600.0f);
-    RegisterPoint(Coors, 2);
+    aArray[2].RegisterPoint(Coors);
     if (CClock::ms_nGameClockHours > 20 || CClock::ms_nGameClockHours < 6)
     {
         if ((CTimer::GetTimeInMilliseconds() + 200) & 0x200)
