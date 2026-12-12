@@ -95,6 +95,7 @@ InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
 // The first virtual weather audio callback at 0x6630A8.
 UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds = 0x00599060; // type:func
+VirtualChannelSoundAllocated__21CAEWeatherAudioEntityFsP8CAESound = 0x005993C0; // type:func
 
 // PS2 weather update and rain particle routines.
 Update__8CWeatherFv = 0x002BC5E0; // type:func
