@@ -4,6 +4,7 @@ matched:
 - AddTexDictionaries__11CFileLoaderFP15RwTexDictionaryP15RwTexDictionary
 - FindPedRaceFromName__11CPopulationFPc
 - FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
+- Init__10CStreamingFv
 - Init__20CLinkList_LT_P7CEntity_GT_Fi
 - InitialiseDirtTexture__14CCarFXRendererFv
 - Initialise__11CObjectDataFPcb
@@ -44,6 +45,8 @@ matched:
 - SetupCommonData__17CVehicleModelInfoFv
 - __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
 constants:
+  '@STRING@Init2__10CStreamingFv': 0x00897840
+  '@STRING@Init2__10CStreamingFv@0': 0x00897860
   '@STRING@LoadCarPathNode__11CFileLoaderFPCciib': 0x00896C10
   '@STRING@LoadPathHeader__11CFileLoaderFPCcRi': 0x00896BD0
   '@STRING@LoadPedPathNode__11CFileLoaderFPCcii': 0x00896BE0
