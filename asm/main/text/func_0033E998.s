@@ -29,7 +29,7 @@ glabel RwEngineInit
     /* 23EB58 0033E9D8 A8EE4224 */  addiu      $v0, $v0, %lo(func_0033EEA8)
     /* 23EB5C 0033E9DC 4801A2AC */  sw         $v0, 0x148($a1)
     /* 23EB60 0033E9E0 2D200000 */  daddu      $a0, $zero, $zero
-    /* 23EB64 0033E9E4 32DB0C0C */  jal        func_00336CC8
+    /* 23EB64 0033E9E4 32DB0C0C */  jal        _rwFreeListEnable
     /* 23EB68 0033E9E8 4401A3AC */   sw        $v1, 0x144($a1)
     /* 23EB6C 0033E9EC 0C000010 */  b          .L0033EA20
     /* 23EB70 0033E9F0 B0501026 */   addiu     $s0, $s0, %lo(ourGlobals)
@@ -42,7 +42,7 @@ glabel RwEngineInit
     /* 23EB88 0033EA08 18664224 */  addiu      $v0, $v0, %lo(func_00336618)
     /* 23EB8C 0033EA0C 4801A2AC */  sw         $v0, 0x148($a1)
     /* 23EB90 0033EA10 01000424 */  addiu      $a0, $zero, 0x1
-    /* 23EB94 0033EA14 32DB0C0C */  jal        func_00336CC8
+    /* 23EB94 0033EA14 32DB0C0C */  jal        _rwFreeListEnable
     /* 23EB98 0033EA18 4401A3AC */   sw        $v1, 0x144($a1)
     /* 23EB9C 0033EA1C B0501026 */  addiu      $s0, $s0, %lo(ourGlobals)
   .L0033EA20:
@@ -54,7 +54,7 @@ glabel RwEngineInit
     /* 23EBB4 0033EA34 2D884000 */  daddu      $s1, $v0, $zero
     /* 23EBB8 0033EA38 25002012 */  beqz       $s1, .L0033EAD0
     /* 23EBBC 0033EA3C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 23EBC0 0033EA40 F2DA0C0C */  jal        func_00336BC8
+    /* 23EBC0 0033EA40 F2DA0C0C */  jal        _rwMemoryOpen
     /* 23EBC4 0033EA44 2D206002 */   daddu     $a0, $s3, $zero
     /* 23EBC8 0033EA48 2D884000 */  daddu      $s1, $v0, $zero
     /* 23EBCC 0033EA4C 1D002012 */  beqz       $s1, .L0033EAC4
@@ -88,7 +88,7 @@ glabel RwEngineInit
     /* 23EC34 0033EAB4 E8CC0C0C */  jal        _rwFileSystemClose
     /* 23EC38 0033EAB8 00000000 */   nop
   .L0033EABC:
-    /* 23EC3C 0033EABC DEDA0C0C */  jal        func_00336B78
+    /* 23EC3C 0033EABC DEDA0C0C */  jal        _rwMemoryClose
     /* 23EC40 0033EAC0 00000000 */   nop
   .L0033EAC4:
     /* 23EC44 0033EAC4 ECE90C0C */  jal        func_0033A7B0
