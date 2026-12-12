@@ -33,7 +33,7 @@ glabel jpeg_start_compress__FP20jpeg_compress_structUc
   .L0088DA50:
     /* D0 0088DA50 03000012 */  beqz       $s0, .L0088DA60
     /* D4 0088DA54 2D202002 */   daddu     $a0, $s1, $zero
-    /* D8 0088DA58 0C86220C */  jal        func_008A1830
+    /* D8 0088DA58 0C86220C */  jal        jpeg_suppress_tables__FP20jpeg_compress_structUc
     /* DC 0088DA5C 2D280000 */   daddu     $a1, $zero, $zero
   .L0088DA60:
     /* E0 0088DA60 0000228E */  lw         $v0, 0x0($s1)
