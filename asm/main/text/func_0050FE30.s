@@ -211,7 +211,7 @@ glabel func_0050FE30
     /* 410284 00510104 96D40C0C */  jal        RwMatrixMultiply
     /* 410288 00510108 2D30A002 */   daddu     $a2, $s5, $zero
     /* 41028C 0051010C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 410290 00510110 6823140C */  jal        func_00508DA0
+    /* 410290 00510110 6823140C */  jal        SetSkinnedAtomicClipMode__FP8RpAtomicPi
     /* 410294 00510114 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 410298 00510118 0C00838E */  lw         $v1, 0xC($s4)
     /* 41029C 0051011C 01000624 */  addiu      $a2, $zero, 0x1

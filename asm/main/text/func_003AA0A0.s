@@ -160,7 +160,7 @@ glabel func_003AA0A0
     /* 2AA444 003AA2C4 96D40C0C */  jal        RwMatrixMultiply
     /* 2AA448 003AA2C8 2D304002 */   daddu     $a2, $s2, $zero
     /* 2AA44C 003AA2CC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2AA450 003AA2D0 6823140C */  jal        func_00508DA0
+    /* 2AA450 003AA2D0 6823140C */  jal        SetSkinnedAtomicClipMode__FP8RpAtomicPi
     /* 2AA454 003AA2D4 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 2AA458 003AA2D8 0C00238E */  lw         $v1, 0xC($s1)
     /* 2AA45C 003AA2DC 01000624 */  addiu      $a2, $zero, 0x1
