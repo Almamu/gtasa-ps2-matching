@@ -227,6 +227,7 @@ extern RpWorld *func_0038B428(RpWorld *world, RpClump *clump);
 #define WORLDATOMICEXTFROMCONSTATOMIC(atomic) \
     ((const RpWorldAtomicExt *)(((const RwUInt8 *)(atomic)) + D_00667BA4))
 #define WORLDCLUMPEXTFROMCONSTCLUMP(clump) ((const RpWorldClumpExt *)(((const RwUInt8 *)(clump)) + D_00667BA8))
+#define WORLDLIGHTEXTFROMLIGHT(light) ((RpWorldLightExt *)(((RwUInt8 *)(light)) + D_00667BAC))
 #define WORLDLIGHTEXTFROMCONSTLIGHT(light) ((const RpWorldLightExt *)(((const RwUInt8 *)(light)) + D_00667BAC))
 
 static void *WorldCopyCameraExt(void *dstObject, const void *srcObject, RwInt32 offsetInObject, RwInt32 sizeInObject)
@@ -358,6 +359,31 @@ RpWorld *RpClumpGetWorld(const RpClump *clump)
     const RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCONSTCLUMP(clump);
 
     return clumpExt->world;
+}
+
+RpWorld *RpWorldAddLight(RpWorld *world, RpLight *light)
+{
+    RpWorldLightExt *lightExt = WORLDLIGHTEXTFROMLIGHT(light);
+
+    lightExt->world = world;
+
+    if (RpLightGetType(light) < rpLIGHTPOINT)
+    {
+        rwLinkListAddLLLink(&world->directionalLightList, &light->inWorld);
+    }
+    else
+    {
+        RwFrame *frame = RpLightGetFrame(light);
+
+        if (frame)
+        {
+            RwFrameUpdateObjects(frame);
+        }
+
+        rwLinkListAddLLLink(&world->lightList, &light->inWorld);
+    }
+
+    return world;
 }
 
 RpWorld *RpLightGetWorld(const RpLight *light)
