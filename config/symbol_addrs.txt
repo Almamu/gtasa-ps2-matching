@@ -400,3 +400,6 @@ ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
 // The camera's roof query, called at 0x00222BD0.
 FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
+
+// Used by the gaBulletInfo array initializer at 0x00658130.
+__ct__11CBulletInfoFv = 0x0012E0D0; // type:func
