@@ -161,11 +161,11 @@ glabel Process__11CTheScriptsFv
     /* FA168 001F9FE8 00000000 */   nop
     /* FA16C 001F9FEC 7443130C */  jal        ProcessWaitingForScriptBrainArray__11CTheScriptsFv
     /* FA170 001F9FF0 00000000 */   nop
-    /* FA174 001F9FF4 74048393 */  lbu        $v1, %gp_rel(D_0066B664)($gp)
+    /* FA174 001F9FF4 74048393 */  lbu        $v1, %gp_rel(FailCurrentMission__11CTheScripts)($gp)
     /* FA178 001F9FF8 03006018 */  blez       $v1, .L001FA008
     /* FA17C 001F9FFC 00000000 */   nop
     /* FA180 001FA000 FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* FA184 001FA004 740483A3 */  sb         $v1, %gp_rel(D_0066B664)($gp)
+    /* FA184 001FA004 740483A3 */  sb         $v1, %gp_rel(FailCurrentMission__11CTheScripts)($gp)
   .L001FA008:
     /* FA188 001FA008 34048393 */  lbu        $v1, %gp_rel(D_0066B624)($gp)
     /* FA18C 001FA00C 7E006010 */  beqz       $v1, .L001FA208
@@ -320,7 +320,7 @@ glabel Process__11CTheScriptsFv
     /* FA3D0 001FA250 BC0082AC */  sw         $v0, 0xBC($a0)
     /* FA3D4 001FA254 C000828C */  lw         $v0, 0xC0($a0)
     /* FA3D8 001FA258 21105300 */  addu       $v0, $v0, $s3
-    /* FA3DC 001FA25C C8E9070C */  jal        func_001FA720
+    /* FA3DC 001FA25C C8E9070C */  jal        Process__14CRunningScriptFv
     /* FA3E0 001FA260 C00082AC */   sw        $v0, 0xC0($a0)
     /* FA3E4 001FA264 06000012 */  beqz       $s0, .L001FA280
     /* FA3E8 001FA268 2D200002 */   daddu     $a0, $s0, $zero
