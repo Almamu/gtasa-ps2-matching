@@ -85,6 +85,9 @@ D_00650AB0 = 0x00650AB0;
 // then fill their asm file
 D_00626130 = 0x00626130;
 
+// The per-frame update calls the skidmark state and fade timer update at 0x002434DC.
+Update__10CSkidmarksFv = 0x002D0050; // type:func
+
 // padding before fdlibm's two_over_pi, after CCheat::VehicleCheat's jump table (0x657E80, 12 entries), which then
 // fills its asm file
 D_00657EB0 = 0x00657EB0;
