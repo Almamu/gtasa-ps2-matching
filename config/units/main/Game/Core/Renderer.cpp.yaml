@@ -6,6 +6,7 @@ matched:
 - GetModelType__19CLodAtomicModelInfoFv
 - GetObjectsInFrustum__9CRendererFPP7CEntityfP11RwMatrixTag
 - GetTimeInfo__14CBaseModelInfoFv
+- Init__9CRendererFv
 - ProcessLodRenderLists__9CRendererFv
 - RemoveLighting__15CCutsceneObjectFb
 - RemoveLighting__4CPedFb
