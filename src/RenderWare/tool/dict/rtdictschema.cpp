@@ -47,3 +47,28 @@ RtDictSchema *RtDictSchemaSetCurrentDict(RtDictSchema *schema, RtDict *dict)
     schema->current = dict;
     return schema;
 }
+
+RtDict *_rtDictSchemaInitDict(RtDictSchema *schema, RtDict *dict)
+{
+    dict->entries = _rwSListCreate(sizeof(RtDictEntryType), schema->dictChunkType | rwMEMHINTDUR_EVENT);
+    if (dict->entries == NULL)
+        return NULL;
+
+    dict->schema = schema;
+
+    if (RtDictSchemaAddDict(schema, dict) == NULL)
+    {
+        _rwSListDestroy(dict->entries);
+        return NULL;
+    }
+
+    return dict;
+}
+
+RtDictEntryType RtDictAddEntry(RtDict *dict, RtDictEntryType entry)
+{
+    *(RtDictEntryType *)_rwSListGetNewEntry(dict->entries, dict->schema->dictChunkType | rwMEMHINTDUR_EVENT) = entry;
+    dict->schema->addRefCB(entry);
+
+    return (RtDictEntryType)dict;
+}

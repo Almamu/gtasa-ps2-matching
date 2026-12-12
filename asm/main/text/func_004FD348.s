@@ -39,7 +39,7 @@ glabel func_004FD348
     /* 3FD530 004FD3B0 09000010 */  b          .L004FD3D8
     /* 3FD534 004FD3B4 2D100000 */   daddu     $v0, $zero, $zero
   .L004FD3B8:
-    /* 3FD538 004FD3B8 12F7130C */  jal        func_004FDC48
+    /* 3FD538 004FD3B8 12F7130C */  jal        _rtDictSchemaInitDict__FP12RtDictSchemaP6RtDict
     /* 3FD53C 004FD3BC 2D280002 */   daddu     $a1, $s0, $zero
     /* 3FD540 004FD3C0 05004014 */  bnez       $v0, .L004FD3D8
     /* 3FD544 004FD3C4 2D100002 */   daddu     $v0, $s0, $zero
