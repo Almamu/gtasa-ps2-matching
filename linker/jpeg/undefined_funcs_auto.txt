@@ -1,0 +1,6 @@
+get_soi = 0x89BB30;
+get_sof = 0x89BC50;
+get_sos = 0x89C110;
+get_dht = 0x89C550;
+get_dqt = 0x89C9A0;
+get_dri = 0x89CD40;
