@@ -775,6 +775,15 @@ ADCWorldSectorConvertStrips = 0x0048D5E0; // type:func (invented name)
 func_0048D6A0 = 0x0048D6A0; // type:func
 ADCWorldSectorGetFlags = 0x0048D6C8; // type:func (invented name)
 
+// RenderWare vector module.
+RwV2dLength = 0x00339000; // type:func
+RwV2dNormalize = 0x00339020; // type:func
+_rwV3dNormalize = 0x003391D0; // type:func
+_rwVectorOpen = 0x00339250; // type:func
+_rwVectorClose = 0x003392A8; // type:func
+_rwVectorSetMultFn = 0x003392C0; // type:func
+vectorModule = 0x0066C238; // type:s32
+
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func
 _rwPluginRegistryAddPluginStream = 0x00338458; // type:func
