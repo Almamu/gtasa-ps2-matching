@@ -19,10 +19,12 @@ matched:
 - IsObjectPointerValid_NotInWorld__FP7CObject
 - IsObjectPointerValid__FP7CObject
 - IsValidPtr__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
+- LockDoor__7CObjectFv
 - New__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
 - New__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
 - ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
 - ObjectFireDamage__7CObjectFfP7CEntity
+- PreRender__7CObjectFv
 - ProcessControlLogic__7CObjectFv
 - ProcessSamSiteBehaviour__7CObjectFv
 - ProcessTrainCrossingBehaviour__7CObjectFv
