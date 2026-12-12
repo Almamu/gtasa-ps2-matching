@@ -886,6 +886,13 @@ materialRightsPlugin = 0x0066C3B8; // type:u32
 materialRightsValue = 0x0066C3BC; // type:u32
 _rpMaterialFreeList = 0x0082A9A0; // size:0x28
 
+// RenderWare string functions and streaming.
+_rwStringClose = 0x0033A7B0; // type:func
+_rwStringDestroy = 0x0033A7B8; // type:func
+_rwStringStreamGetSize = 0x0033A7E0; // type:func
+_rwStringStreamWrite = 0x0033A818; // type:func
+nullString = 0x00667958; // size:0x1
+
 // RenderWare texture streaming.
 RwTextureStreamWrite = 0x0033B8F8; // type:func
 RwTextureRegisterPluginStream = 0x0033C0D0; // type:func

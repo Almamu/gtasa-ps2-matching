@@ -18,13 +18,13 @@ glabel func_0035B548
     /* 25B6DC 0035B55C 2D888000 */  daddu      $s1, $a0, $zero
     /* 25B6E0 0035B560 0000BFFF */  sd         $ra, 0x0($sp)
     /* 25B6E4 0035B564 10000426 */  addiu      $a0, $s0, 0x10
-    /* 25B6E8 0035B568 F8E90C0C */  jal        func_0033A7E0
+    /* 25B6E8 0035B568 F8E90C0C */  jal        _rwStringStreamGetSize
     /* 25B6EC 0035B56C 000022AE */   sw        $v0, 0x0($s1)
     /* 25B6F0 0035B570 0000238E */  lw         $v1, 0x0($s1)
     /* 25B6F4 0035B574 30000426 */  addiu      $a0, $s0, 0x30
     /* 25B6F8 0035B578 0C006324 */  addiu      $v1, $v1, 0xC
     /* 25B6FC 0035B57C 21186200 */  addu       $v1, $v1, $v0
-    /* 25B700 0035B580 F8E90C0C */  jal        func_0033A7E0
+    /* 25B700 0035B580 F8E90C0C */  jal        _rwStringStreamGetSize
     /* 25B704 0035B584 000023AE */   sw        $v1, 0x0($s1)
     /* 25B708 0035B588 0000248E */  lw         $a0, 0x0($s1)
     /* 25B70C 0035B58C 0000058E */  lw         $a1, 0x0($s0)
