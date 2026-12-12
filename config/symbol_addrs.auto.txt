@@ -3816,6 +3816,7 @@ Render__6CRopesFv = 0x003AAFD0; // type:func
 Shutdown__6CRopesFv = 0x003AB030; // type:func
 RegisterRope__6CRopesFUiUi7CVectorbUcbP9CPhysicali = 0x003AB090; // type:func
 CreateHookObjectForRope__5CRopeFv = 0x003AB6A0; // type:func
+UpdateWeightInRope__5CRopeF7CVectorfP7CVector = 0x003AB800; // type:func
 SetSpeedOfTopNode__6CRopesFUi7CVector = 0x003AC4F0; // type:func
 FindCoorsAlongRope__6CRopesFUifP7CVectorP7CVector = 0x003AC5A0; // type:func
 Update__5CRopeFv = 0x003AC740; // type:func
