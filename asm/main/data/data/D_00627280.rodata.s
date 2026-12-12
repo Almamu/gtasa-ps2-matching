@@ -16,9 +16,9 @@ dlabel _rpUVAnimDictSchema
     /* 527418 00627298 88F34F00 */ .word RpUVAnimAddRef
     /* 52741C 0062729C 20F34F00 */ .word func_004FF320
     /* 527420 006272A0 A0F34F00 */ .word RpUVAnimGetName
-    /* 527424 006272A4 A0103C00 */ .word func_003C10A0
-    /* 527428 006272A8 E8F93B00 */ .word func_003BF9E8
+    /* 527424 006272A4 A0103C00 */ .word RtAnimAnimationStreamGetSize
+    /* 527428 006272A8 E8F93B00 */ .word RtAnimAnimationStreamRead
     /* 52742C 006272AC 00000000 */ .word 0x00000000
-    /* 527430 006272B0 C80F3C00 */ .word func_003C0FC8
+    /* 527430 006272B0 C80F3C00 */ .word RtAnimAnimationStreamWrite
     /* 527434 006272B4 00000000 */ .word 0x00000000
 enddlabel _rpUVAnimDictSchema

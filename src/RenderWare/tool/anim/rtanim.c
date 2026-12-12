@@ -147,46 +147,6 @@ RwBool RtAnimAnimationDestroy(RtAnimAnimation *animation)
     return TRUE;
 }
 
-RtAnimAnimation *RtAnimAnimationRead(const RwChar *filename)
-{
-    RtAnimAnimation *pAnimation;
-    RwStream *pStream;
-
-    pStream = RwStreamOpen(rwSTREAMFILENAME, rwSTREAMREAD, filename);
-    if (!pStream)
-    {
-        return NULL;
-    }
-
-    if (!RwStreamFindChunk(pStream, rwID_ANIMANIMATION, NULL, NULL))
-    {
-        return NULL;
-    }
-
-    pAnimation = RtAnimAnimationStreamRead(pStream);
-
-    RwStreamClose(pStream, NULL);
-
-    return pAnimation;
-}
-
-RwBool RtAnimAnimationWrite(const RtAnimAnimation *animation, const RwChar *filename)
-{
-    RwStream *pStream;
-
-    pStream = RwStreamOpen(rwSTREAMFILENAME, rwSTREAMWRITE, filename);
-    if (!pStream)
-    {
-        return FALSE;
-    }
-
-    RtAnimAnimationStreamWrite(animation, pStream);
-
-    RwStreamClose(pStream, NULL);
-
-    return TRUE;
-}
-
 RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream)
 {
     RwInt32 streamVersion;
@@ -242,52 +202,6 @@ RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream)
     interpInfo->keyFrameStreamReadCB(stream, pAnimation);
 
     return pAnimation;
-}
-
-RwBool RtAnimAnimationStreamWrite(const RtAnimAnimation *animation, RwStream *stream)
-{
-    RwInt32 streamVersion = rtANIMSTREAMCURRENTVERSION;
-
-    RwStreamWriteChunkHeader(stream, rwID_ANIMANIMATION, RtAnimAnimationStreamGetSize(animation));
-
-    if (!RwStreamWriteInt32(stream, &streamVersion, sizeof(RwInt32)))
-    {
-        return FALSE;
-    }
-
-    if (!RwStreamWriteInt32(stream, &animation->interpInfo->typeID, sizeof(RwInt32)))
-    {
-        return FALSE;
-    }
-
-    if (!RwStreamWriteInt32(stream, &animation->numFrames, sizeof(RwInt32)))
-    {
-        return FALSE;
-    }
-
-    if (!RwStreamWriteInt32(stream, &animation->flags, sizeof(RwInt32)))
-    {
-        return FALSE;
-    }
-
-    if (!RwStreamWriteReal(stream, &animation->duration, sizeof(RwReal)))
-    {
-        return FALSE;
-    }
-
-    animation->interpInfo->keyFrameStreamWriteCB(animation, stream);
-
-    return TRUE;
-}
-
-RwInt32 RtAnimAnimationStreamGetSize(const RtAnimAnimation *animation)
-{
-    RwInt32 size;
-
-    size = sizeof(RwInt32) * 4 + sizeof(RwReal); /* four ints and a real ahead of the key frames (#4452) */
-    size += animation->interpInfo->keyFrameStreamGetSizeCB(animation);
-
-    return size;
 }
 
 RwUInt32 RtAnimAnimationGetNumNodes(const RtAnimAnimation *animation)
