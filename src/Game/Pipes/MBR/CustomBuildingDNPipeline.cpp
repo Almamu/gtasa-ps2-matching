@@ -3,6 +3,7 @@
 // them (their copies and the functions come out in the original's order); which header gave it isn't known (#4885)
 #include "../../../Game/Task/TaskAnims.h"
 #include "CustomBuildingDNPipeline.h"
+#include "../PS2VertexADC.h"
 #include "CustomCarEnvMapPipeline.h"
 #include "CustomPipelinesCommon.h"
 #include "../../RwStuff/PipelinePlugin.h"
@@ -423,4 +424,23 @@ RwBool CCustomBuildingDNPipeline::ExtraVertColourPluginAttach()
     }
 
     return ms_extraVertColourPluginOffset != -1;
+}
+
+extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
+
+// Names invented. Callbacks for the day/night building material pipeline.
+RwBool SetBuildingDayNightVertexADC(const RxPS2AllPipeData *pData, const RwInt8 *pADC,
+                                    const RpMeshHeader *pHeader, BuildingVertex *pVertex)
+{
+    return ApplyPS2VertexADC(pData, pADC, pHeader, pVertex);
+}
+
+RwBool BuildingDayNightMeshInstanceTest(RxPS2AllPipeData *pData)
+{
+    return func_00393E18(pData);
+}
+
+RwBool BuildingDayNightPostMesh(RxPS2AllPipeData *)
+{
+    return TRUE;
 }

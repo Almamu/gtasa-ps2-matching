@@ -452,7 +452,7 @@ glabel func_004CE3F0
     /* 3CEBF8 004CEA78 5400868E */  lw         $a2, 0x54($s4)
     /* 3CEBFC 004CEA7C 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3CEC00 004CEA80 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3CEC04 004CEA84 D838130C */  jal        func_004CE360
+    /* 3CEC04 004CEA84 D838130C */  jal        SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex
     /* 3CEC08 004CEA88 2D382002 */   daddu     $a3, $s1, $zero
     /* 3CEC0C 004CEA8C 00000000 */  nop
   .L004CEA90:

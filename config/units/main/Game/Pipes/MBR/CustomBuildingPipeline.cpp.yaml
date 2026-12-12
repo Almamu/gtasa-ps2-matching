@@ -1,0 +1,5 @@
+src: src/Game/Pipes/MBR/CustomBuildingPipeline.cpp
+matched:
+- BuildingMeshInstanceTest__FP16RxPS2AllPipeData
+- BuildingPostMesh__FP16RxPS2AllPipeData
+- SetBuildingVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex
