@@ -31,7 +31,8 @@ extern "C" RwBool _rpMatFXPipelinesDestroy(void);
 
 extern "C" void *func_00398B88(void *,const void *,RwInt32,RwInt32);
 extern "C" RwStream *func_003990B8(RwStream *,RwInt32,void *,RwInt32,RwInt32);
-extern "C" RwStream *func_00398E20(RwStream *,RwInt32,const void *,RwInt32,RwInt32);
+RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object,
+                                    RwInt32 offsetInObject, RwInt32 sizeInObject);
 extern "C" RwInt32 func_00399588(const void *,RwInt32,RwInt32);
 
 struct MatFXAtomicData { RwBool enabled; };
@@ -314,7 +315,7 @@ RwBool RpMatFXPluginAttach(void)
         return FALSE;
 
     offset = RpMaterialRegisterPluginStream(rwID_MATERIALEFFECTSPLUGIN, func_003990B8,
-                                            func_00398E20, func_00399588);
+                                            MatFXMaterialStreamWrite, func_00399588);
     if (offset < 0)
         return FALSE;
 
