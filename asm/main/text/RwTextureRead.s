@@ -11,7 +11,7 @@ nonmatching RwTextureRead, 0x144
 
 glabel RwTextureRead
     /* 245CF0 00345B70 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 245CF4 00345B74 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 245CF4 00345B74 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 245CF8 00345B78 3000B27F */  sq         $s2, 0x30($sp)
     /* 245CFC 00345B7C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 245D00 00345B80 5000B07F */  sq         $s0, 0x50($sp)
@@ -25,7 +25,7 @@ glabel RwTextureRead
     /* 245D20 00345BA0 2D88A000 */   daddu     $s1, $a1, $zero
     /* 245D24 00345BA4 2D284000 */  daddu      $a1, $v0, $zero
     /* 245D28 00345BA8 0500A010 */  beqz       $a1, .L00345BC0
-    /* 245D2C 00345BAC 7810838F */   lw        $v1, %gp_rel(D_0066C268)($gp)
+    /* 245D2C 00345BAC 7810838F */   lw        $v1, %gp_rel(textureModule)($gp)
     /* 245D30 00345BB0 5400A38C */  lw         $v1, 0x54($a1)
     /* 245D34 00345BB4 01006324 */  addiu      $v1, $v1, 0x1
     /* 245D38 00345BB8 38000010 */  b          .L00345C9C
@@ -38,7 +38,7 @@ glabel RwTextureRead
     /* 245D50 00345BD0 2D200002 */   daddu     $a0, $s0, $zero
     /* 245D54 00345BD4 2D284000 */  daddu      $a1, $v0, $zero
     /* 245D58 00345BD8 1900A054 */  bnel       $a1, $zero, .L00345C40
-    /* 245D5C 00345BDC 7810828F */   lw        $v0, %gp_rel(D_0066C268)($gp)
+    /* 245D5C 00345BDC 7810828F */   lw        $v0, %gp_rel(textureModule)($gp)
     /* 245D60 00345BE0 0B002012 */  beqz       $s1, .L00345C10
     /* 245D64 00345BE4 2D280002 */   daddu     $a1, $s0, $zero
     /* 245D68 00345BE8 01000224 */  addiu      $v0, $zero, 0x1

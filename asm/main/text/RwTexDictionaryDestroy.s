@@ -13,7 +13,7 @@ glabel RwTexDictionaryDestroy
     /* 2465D8 00346458 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 2465DC 0034645C 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 2465E0 00346460 1000B17F */  sq         $s1, 0x10($sp)
-    /* 2465E4 00346464 7810828F */  lw         $v0, %gp_rel(D_0066C268)($gp)
+    /* 2465E4 00346464 7810828F */  lw         $v0, %gp_rel(textureModule)($gp)
     /* 2465E8 00346468 B0507124 */  addiu      $s1, $v1, %lo(ourGlobals)
     /* 2465EC 0034646C 2000B07F */  sq         $s0, 0x20($sp)
     /* 2465F0 00346470 0000BFFF */  sd         $ra, 0x0($sp)
@@ -35,7 +35,7 @@ glabel RwTexDictionaryDestroy
     /* 24662C 003464AC 1400048E */  lw         $a0, 0x14($s0)
     /* 246630 003464B0 2D280002 */  daddu      $a1, $s0, $zero
     /* 246634 003464B4 1000028E */  lw         $v0, 0x10($s0)
-    /* 246638 003464B8 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 246638 003464B8 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 24663C 003464BC 000082AC */  sw         $v0, 0x0($a0)
     /* 246640 003464C0 21187100 */  addu       $v1, $v1, $s1
     /* 246644 003464C4 4801228E */  lw         $v0, 0x148($s1)

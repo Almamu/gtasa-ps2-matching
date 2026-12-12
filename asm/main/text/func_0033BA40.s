@@ -48,9 +48,9 @@ glabel func_0033BA40
     /* 23BC4C 0033BACC 25108200 */  or         $v0, $a0, $v0
     /* 23BC50 0033BAD0 1801A2AF */  sw         $v0, 0x118($sp)
   .L0033BAD4:
-    /* 23BC54 0033BAD4 1C180D0C */  jal        func_00346070
+    /* 23BC54 0033BAD4 1C180D0C */  jal        RwTextureGetMipmapping
     /* 23BC58 0033BAD8 1A01B097 */   lhu       $s0, 0x11A($sp)
-    /* 23BC5C 0033BADC 2A180D0C */  jal        func_003460A8
+    /* 23BC5C 0033BADC 2A180D0C */  jal        RwTextureGetAutoMipmapping
     /* 23BC60 0033BAE0 2D884000 */   daddu     $s1, $v0, $zero
     /* 23BC64 0033BAE4 2D904000 */  daddu      $s2, $v0, $zero
     /* 23BC68 0033BAE8 FDFF8226 */  addiu      $v0, $s4, -0x3

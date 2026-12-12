@@ -36,7 +36,7 @@ glabel func_0035B028
     /* 25B204 0035B084 2D200000 */  daddu      $a0, $zero, $zero
     /* 25B208 0035B088 2D300000 */  daddu      $a2, $zero, $zero
     /* 25B20C 0035B08C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 25B210 0035B090 4A1A0D0C */  jal        func_00346928
+    /* 25B210 0035B090 4A1A0D0C */  jal        RwTextureRegisterPlugin
     /* 25B214 0035B094 2D400000 */   daddu     $t0, $zero, $zero
     /* 25B218 0035B098 27180200 */  nor        $v1, $zero, $v0
     /* 25B21C 0035B09C 481182AF */  sw         $v0, %gp_rel(D_0066C338)($gp)

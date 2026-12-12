@@ -30,7 +30,7 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/batextu
 RwPluginRegistry textureTKList = {sizeof(RwTexture), sizeof(RwTexture), 0, 0, NULL, NULL};
 RwPluginRegistry texDictTKList = {sizeof(RwTexDictionary), sizeof(RwTexDictionary), 0, 0, NULL, NULL};
 
-static RwModuleInfo textureModule;
+extern RwModuleInfo textureModule;
 
 /* Static, as in the SDK's batextur.obj, and set to NULL: the original's .bss has it after the free lists and the
    module (c97b78), which VC6 gives only to a static with an initialiser (symptom 2026-11-19-2241) */
@@ -63,63 +63,12 @@ RwBool RwTextureSetReadCallBack(RwTextureCallBackRead fpCallBack)
     return TRUE;
 }
 
-RwTextureCallBackRead RwTextureGetReadCallBack(void)
-{
-    return RWTEXTUREGLOBAL(textureReadFunc);
-}
-
-RwBool RwTextureSetMipmapping(RwBool enable)
-{
-    RWTEXTUREGLOBAL(mipmapping) = enable;
-
-    return TRUE;
-}
-
-RwBool RwTextureGetMipmapping(void)
-{
-    return RWTEXTUREGLOBAL(mipmapping);
-}
-
-RwBool RwTextureSetAutoMipmapping(RwBool enable)
-{
-    RWTEXTUREGLOBAL(autoMipmapping) = enable;
-
-    return TRUE;
-}
-
-RwBool RwTextureGetAutoMipmapping(void)
-{
-    return RWTEXTUREGLOBAL(autoMipmapping);
-}
-
 RwBool _rwTextureSetAutoMipMapState(RwBool enable)
 {
     RwTextureSetMipmapping(enable);
     RwTextureSetAutoMipmapping(enable);
 
     return TRUE;
-}
-
-RwBool _rwTextureGetAutoMipMapState(void)
-{
-    return RWTEXTUREGLOBAL(autoMipmapping);
-}
-
-RwTexture *RwTextureSetRaster(RwTexture *texture, RwRaster *raster)
-{
-    if (raster)
-    {
-        if (RWSRCGLOBAL(stdFunc[rwSTANDARDTEXTURESETRASTER])(texture, raster, 0))
-        {
-            return texture;
-        }
-
-        return NULL;
-    }
-
-    texture->raster = NULL;
-
-    return texture;
 }
 
 RwTexDictionary *RwTexDictionaryCreate(void)
@@ -156,79 +105,6 @@ RwBool RwTexDictionaryDestroy(RwTexDictionary *dict)
     RwFreeListFree(RWTEXTUREGLOBAL(texDictFreeList), dict);
 
     return TRUE;
-}
-
-const RwTexDictionary *RwTexDictionaryForAllTextures(const RwTexDictionary *dict, RwTextureCallBack fpCallBack, void *pData)
-{
-    const RwLLLink *cur;
-    const RwLLLink *end;
-
-    end = rwLinkListGetTerminator(&dict->texturesInDict);
-    cur = rwLinkListGetFirstLLLink(&dict->texturesInDict);
-
-    while (cur != end)
-    {
-        const RwLLLink *next = rwLLLinkGetNext(cur);
-        RwTexture *texture = rwLLLinkGetData(cur, RwTexture, lInDictionary);
-
-        if (!fpCallBack(texture, pData))
-        {
-            break;
-        }
-
-        cur = next;
-    }
-
-    return dict;
-}
-
-RwBool RwTexDictionaryForAllTexDictionaries(RwTexDictionaryCallBack fpCallBack, void *pData)
-{
-    RwLLLink *cur;
-    RwLLLink *end;
-
-    end = rwLinkListGetTerminator(&RWTEXTUREGLOBAL(texDictList));
-    cur = rwLinkListGetFirstLLLink(&RWTEXTUREGLOBAL(texDictList));
-
-    while (cur != end)
-    {
-        RwLLLink *next = rwLLLinkGetNext(cur);
-        RwTexDictionary *dict = rwLLLinkGetData(cur, RwTexDictionary, lInInstance);
-
-        if (!fpCallBack(dict, pData))
-        {
-            break;
-        }
-
-        cur = next;
-    }
-
-    return TRUE;
-}
-
-/* The original also inlines it into TextureDefaultMipmapRead and TextureDefaultRead. It matches in this form, standalone
-   and inlined. */
-RwTexture *RwTextureCreate(RwRaster *raster)
-{
-    RwTexture *texture;
-
-    texture = (RwTexture *)RwFreeListAlloc(RWTEXTUREGLOBAL(textureFreeList), rwMEMHINTDUR_EVENT | rwID_TEXTURE);
-    if (texture)
-    {
-        texture->dict = NULL;
-        texture->name[0] = '\0';
-        texture->mask[0] = '\0';
-        texture->raster = raster;
-        /* refCount before filterAddressing, as libGTASA's rows have them (refCount's 1 at 1914:27, the pair's store
-           at 1916:35), where Android's text swaps them; Android's order matches only the inlined copies */
-        texture->refCount = 1;
-        texture->filterAddressing = 0;
-        RwTextureSetAddressing(texture, rwTEXTUREADDRESSWRAP);
-        RwTextureSetFilterMode(texture, rwFILTERNEAREST);
-        _rwPluginRegistryInitObject(&textureTKList, texture);
-    }
-
-    return texture;
 }
 
 RwBool RwTextureDestroy(RwTexture *texture)
@@ -298,17 +174,6 @@ RwTexture *RwTexDictionaryAddTexture(RwTexDictionary *dict, RwTexture *texture)
     return texture;
 }
 
-RwTexture *RwTexDictionaryRemoveTexture(RwTexture *texture)
-{
-    if (texture->dict)
-    {
-        texture->dict = NULL;
-        rwLinkListRemoveLLLink(&texture->lInDictionary);
-    }
-
-    return texture;
-}
-
 /* The last test returns TRUE or FALSE from an if, as the original branches on the compare (cmp cl, dl / je to the found
    return in its inlined copies); Android's return *cpA == *cpB, or a ?:, gives VC6's sete and a test (#1875) */
 static RwBool StringCompare(const RwChar *cpA, const RwChar *cpB)
@@ -371,29 +236,6 @@ RwTexture *RwTexDictionaryFindNamedTexture(RwTexDictionary *dict, const RwChar *
     return NULL;
 }
 
-RwTexDictionary *RwTexDictionarySetCurrent(RwTexDictionary *dict)
-{
-    RWTEXTUREGLOBAL(currentTexDict) = dict;
-
-    return dict;
-}
-
-RwTexDictionary *RwTexDictionaryGetCurrent(void)
-{
-    return RWTEXTUREGLOBAL(currentTexDict);
-}
-
-/* The original copies mipLevel's slot to itself before the tail jump (`mov ecx, [esp + 0xc]`, `mov [esp + 0xc], ecx`) */
-RwBool RwTextureGenerateMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format)
-{
-    if (RWTEXTUREGLOBAL(mipmapNameFunc))
-    {
-        return RWTEXTUREGLOBAL(mipmapNameFunc)(name, maskName, mipLevel, format);
-    }
-
-    return FALSE;
-}
-
 RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
 {
     RwTexture *texture;
@@ -427,67 +269,6 @@ RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
     }
 
     return texture;
-}
-
-RwInt32 RwTextureRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                                RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
-{
-    return _rwPluginRegistryAddPlugin(&textureTKList, size, pluginID, constructCB, destructCB, copyCB);
-}
-
-RwInt32 RwTextureGetPluginOffset(RwUInt32 pluginID)
-{
-    return _rwPluginRegistryGetPluginOffset(&textureTKList, pluginID);
-}
-
-RwBool RwTextureValidatePlugins(const RwTexture *texture)
-{
-    return TRUE;
-}
-
-RwInt32 RwTexDictionaryRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                                      RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
-{
-    return _rwPluginRegistryAddPlugin(&texDictTKList, size, pluginID, constructCB, destructCB, copyCB);
-}
-
-RwInt32 RwTexDictionaryGetPluginOffset(RwUInt32 pluginID)
-{
-    return _rwPluginRegistryGetPluginOffset(&texDictTKList, pluginID);
-}
-
-RwBool RwTexDictionaryValidatePlugins(const RwTexDictionary *dict)
-{
-    return TRUE;
-}
-
-RwBool RwTextureSetMipmapGenerationCallBack(RwTextureCallBackMipmapGeneration callback)
-{
-    RWTEXTUREGLOBAL(mipmapGenerationFunc) = callback;
-
-    return TRUE;
-}
-
-RwTextureCallBackMipmapGeneration RwTextureGetMipmapGenerationCallBack(void)
-{
-    return RWTEXTUREGLOBAL(mipmapGenerationFunc);
-}
-
-RwBool RwTextureSetMipmapNameCallBack(RwTextureCallBackMipmapName callback)
-{
-    RWTEXTUREGLOBAL(mipmapNameFunc) = callback;
-
-    return TRUE;
-}
-
-RwTextureCallBackMipmapName RwTextureGetMipmapNameCallBack(void)
-{
-    return RWTEXTUREGLOBAL(mipmapNameFunc);
-}
-
-RwBool RwTextureRasterGenerateMipmaps(RwRaster *raster, RwImage *image)
-{
-    return RWTEXTUREGLOBAL(mipmapGenerationFunc)(raster, image) != NULL;
 }
 
 static RwChar CalculateIndexCharacter(RwUInt8 mipLevel)
@@ -578,33 +359,14 @@ void *_rwTextureClose(void *instance, RwInt32 offset, RwInt32 size)
     return instance;
 }
 
-/* The free lists' parameters and the free lists themselves are declared with their setters, between _rwTextureClose
-   and _rwTextureOpen, as libGTASA's DWARF has them (decl_line 3429-3431 and 3459-3461, the setters at 3448 and 3478,
-   _rwTextureClose at 3341 and _rwTextureOpen at 3497; the exe has these functions in this order too). Their symbol
-   numbers matter: VC6's C2 keeps cl 13's buckets mod 64 (docs/decompiling.md#symbol-numbers), and the pushed free
-   lists' buckets decide which register RwEngineInstance and the module's offset load into in _rwTextureOpen; with the
-   free lists at the top of the file both come out the other way round (#2045). The parameters are static, with
-   Android's values (the original's), as in the SDK's object and in libGTASA; the free lists are declared only, as their
-   .bss is still asm's (alias rows) */
-static RwInt32 _rwTextureFreeListBlockSize = 128;
-static RwInt32 _rwTextureFreeListPreallocBlocks = 1;
+/* Storage shared by this module's initialization and the native free-list setters. */
+extern RwInt32 _rwTextureFreeListBlockSize;
+extern RwInt32 _rwTextureFreeListPreallocBlocks;
 static RwFreeList _rwTextureFreeList;
 
-void RwTextureSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rwTextureFreeListBlockSize = blockSize;
-    _rwTextureFreeListPreallocBlocks = numBlocksToPrealloc;
-}
-
-static RwInt32 _rwTexDictionaryFreeListBlockSize = 5;
-static RwInt32 _rwTexDictionaryFreeListPreallocBlocks = 1;
+extern RwInt32 _rwTexDictionaryFreeListBlockSize;
+extern RwInt32 _rwTexDictionaryFreeListPreallocBlocks;
 static RwFreeList _rwTexDictionaryFreeList;
-
-void RwTexDictionarySetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rwTexDictionaryFreeListBlockSize = blockSize;
-    _rwTexDictionaryFreeListPreallocBlocks = numBlocksToPrealloc;
-}
 
 /* The default find and mipmap callbacks _rwTextureOpen installs, defined further down. Declared here, by their first
    user: at the top of the file, with batextur.h declaring _rwTextureOpen and _rwTextureClose, the free lists' numbers

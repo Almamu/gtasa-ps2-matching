@@ -79,7 +79,7 @@ glabel func_00344C58
     /* 244ED8 00344D58 2D208002 */  daddu      $a0, $s4, $zero
     /* 244EDC 00344D5C 2D280002 */  daddu      $a1, $s0, $zero
     /* 244EE0 00344D60 2D300000 */  daddu      $a2, $zero, $zero
-    /* 244EE4 00344D64 4C180D0C */  jal        func_00346130
+    /* 244EE4 00344D64 4C180D0C */  jal        RwTextureGenerateMipmapName
     /* 244EE8 00344D68 04000724 */   addiu     $a3, $zero, 0x4
     /* 244EEC 00344D6C 2D208002 */  daddu      $a0, $s4, $zero
     /* 244EF0 00344D70 2D280002 */  daddu      $a1, $s0, $zero
