@@ -14,12 +14,14 @@ RpUVAnimKeyFrame *RpUVAnimKeyFrameInit(const RtAnimAnimation *animation, RpUVAni
     keyFrame->prevFrame = prevFrame;
     keyFrame->time = time;
 
+    /* The PS2 returns NULL even when the data initializer succeeds. */
     if (animation->interpInfo->typeID == _rpUVAnimLinearInterpolatorInfo.typeID &&
         RpUVAnimLinearKeyFrameDataInitFromMatrix(&keyFrame->data.linear, matrix))
-    {
-    }
-    else if (animation->interpInfo->typeID == _rpUVAnimParamInterpolatorInfo.typeID)
-        RpUVAnimParamKeyFrameDataInitFromMatrix(&keyFrame->data.param, matrix);
+        return NULL;
+
+    if (animation->interpInfo->typeID == _rpUVAnimParamInterpolatorInfo.typeID &&
+        RpUVAnimParamKeyFrameDataInitFromMatrix(&keyFrame->data.param, matrix))
+        return NULL;
 
     return NULL;
 }

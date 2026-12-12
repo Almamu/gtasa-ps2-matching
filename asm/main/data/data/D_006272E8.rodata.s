@@ -13,8 +13,8 @@ dlabel _rpUVAnimParamInterpolatorInfo
     /* 527474 006272F4 A0E34F00 */ .word func_004FE3A0
     /* 527478 006272F8 80E44F00 */ .word func_004FE480
     /* 52747C 006272FC 60E54F00 */ .word func_004FE560
-    /* 527480 00627300 50E64F00 */ .word func_004FE650
-    /* 527484 00627304 58E64F00 */ .word func_004FE658
+    /* 527480 00627300 50E64F00 */ .word RpUVAnimParamKeyFrameAdd
+    /* 527484 00627304 58E64F00 */ .word RpUVAnimParamKeyFrameMulRecip
     /* 527488 00627308 50DD4F00 */ .word RpUVAnimKeyFrameStreamRead
     /* 52748C 0062730C 38DE4F00 */ .word RpUVAnimKeyFrameStreamWrite
     /* 527490 00627310 28DF4F00 */ .word RpUVAnimKeyFrameStreamGetSize

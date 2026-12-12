@@ -1,7 +1,4 @@
-#include <rwcore.h>
-#include <rpworld.h>
-#include "RenderWare/tool/anim/rtanim.h"
-#include <rpuvanim.h>
+#include "uvanimkey.h"
 
 /* The file's RCS id, which the exe holds with these bytes: hanim's stdkey.c's, which the uvanim files were made from */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/hanim/stdkey.c#27 $";

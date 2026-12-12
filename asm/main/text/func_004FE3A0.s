@@ -18,8 +18,8 @@ glabel func_004FE3A0
     /* 3FE534 004FE3B4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3FE538 004FE3B8 08002326 */  addiu      $v1, $s1, 0x8
     /* 3FE53C 004FE3BC 040061C4 */  lwc1       $f1, 0x4($v1)
-    /* 3FE540 004FE3C0 6500023C */  lui        $v0, %hi(D_006520D8)
-    /* 3FE544 004FE3C4 D8204824 */  addiu      $t0, $v0, %lo(D_006520D8)
+    /* 3FE540 004FE3C0 6500023C */  lui        $v0, %hi(rpUVAnimZAxis)
+    /* 3FE544 004FE3C4 D8204824 */  addiu      $t0, $v0, %lo(rpUVAnimZAxis)
     /* 3FE548 004FE3C8 07000569 */  ldl        $a1, 0x7($t0)
     /* 3FE54C 004FE3CC 0000056D */  ldr        $a1, 0x0($t0)
     /* 3FE550 004FE3D0 0800068D */  lw         $a2, 0x8($t0)
@@ -43,9 +43,9 @@ glabel func_004FE3A0
     /* 3FE598 004FE418 380000AE */  sw         $zero, 0x38($s0)
     /* 3FE59C 004FE41C 74D50C0C */  jal        RwMatrixUpdate
     /* 3FE5A0 004FE420 340001E6 */   swc1      $f1, 0x34($s0)
-    /* 3FE5A4 004FE424 6500053C */  lui        $a1, %hi(D_00652130)
+    /* 3FE5A4 004FE424 6500053C */  lui        $a1, %hi(rpUVAnimPivot)
     /* 3FE5A8 004FE428 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3FE5AC 004FE42C 3021A524 */  addiu      $a1, $a1, %lo(D_00652130)
+    /* 3FE5AC 004FE42C 3021A524 */  addiu      $a1, $a1, %lo(rpUVAnimPivot)
     /* 3FE5B0 004FE430 D8D30C0C */  jal        RwMatrixTranslate
     /* 3FE5B4 004FE434 02000624 */   addiu     $a2, $zero, 0x2
     /* 3FE5B8 004FE438 080020C6 */  lwc1       $f0, 0x8($s1)
@@ -55,9 +55,9 @@ glabel func_004FE3A0
     /* 3FE5C8 004FE448 02000624 */  addiu      $a2, $zero, 0x2
     /* 3FE5CC 004FE44C 2ED50C0C */  jal        RwMatrixRotate
     /* 3FE5D0 004FE450 02030C46 */   mul.s     $f12, $f0, $f12
-    /* 3FE5D4 004FE454 6500053C */  lui        $a1, %hi(D_00652140)
+    /* 3FE5D4 004FE454 6500053C */  lui        $a1, %hi(rpUVAnimInvPivot)
     /* 3FE5D8 004FE458 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3FE5DC 004FE45C 4021A524 */  addiu      $a1, $a1, %lo(D_00652140)
+    /* 3FE5DC 004FE45C 4021A524 */  addiu      $a1, $a1, %lo(rpUVAnimInvPivot)
     /* 3FE5E0 004FE460 D8D30C0C */  jal        RwMatrixTranslate
     /* 3FE5E4 004FE464 02000624 */   addiu     $a2, $zero, 0x2
     /* 3FE5E8 004FE468 3000B07B */  lq         $s0, 0x30($sp)
