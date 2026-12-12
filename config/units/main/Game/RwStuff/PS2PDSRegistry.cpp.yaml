@@ -3,5 +3,10 @@ compiler: ee-gcc2.95.3-136
 matched:
 - GetPS2Pipeline
 - RegisterPS2Pipeline
+- RpPDSPluginAttach
+- func_003C18C0
+- func_003C1910
 - func_003C1958
 - func_003C1988
+- func_003C1D48
+- func_003C1DB0
