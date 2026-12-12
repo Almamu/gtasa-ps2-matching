@@ -8,6 +8,7 @@
 #include "../Control/carai.h"
 #include "../Control/carctrl.h"
 #include "../Core/General.h"
+#include "../Core/ModelIds.h"
 #include "../Core/Timer.h"
 #include "../Core/Wanted.h"
 #include "../Core/World.h"
@@ -951,13 +952,9 @@ bool CTaskComplexKillCriminal::MakeAbortable(CPed *pPed, const int iPriority, co
     return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
 }
 
-// The not-mad-driver arm keeps a dead store of the criminal's model index (`xor edx, edx; mov dx, [eax + 22h];
-// mov [esp + 58h], edx`, pPed's slot), as Steam's VC10 build does too (6bafe6); libGTASA has no rows for TaskPolice.cpp
-// 1531-1534 and 1539-1556, so the source had something there that clang compiled to nothing. Its stand-in is tagged
-// (was #2787). CreateSubTask has to be defined first, to inline here.
-// 2026-11-18: the else arm setting bProbabilityOfChase and one test after the if/else (Android's single return) lay the
-// store block out after the partner loop with no goto; the stand-in went from a false flag's block to a uint16 local
-// tested to pick between equal values (symptom 2026-11-17-2337).
+// TODO(#394): The retail model-index check keeps both assignments (0x0046DB24).
+#pragma push
+#pragma opt_optimizecontrolflow off
 CTask *CTaskComplexKillCriminal::CreateFirstSubTask(CPed *pPed)
 {
     CTask *pSubTask = NULL;
@@ -996,14 +993,9 @@ CTask *CTaskComplexKillCriminal::CreateFirstSubTask(CPed *pPed)
             bProbabilityOfChase = CGeneral::GetRandomNumberInRange(0, KILL_CRIMINAL_MAD_DRIVER_CHASE_ODDS);
         else
         {
-            // A stand-in for code the PC binary proves was there and neither binary's text recovers (was FAKEMATCH
-            // #2787), accepted on class K's footing (#3296, 2026-11-20); libGTASA's rows leave 1531-1534 and 1539-1556
-            // code-less (see above), and mi is a guess: a uint16 local of the model index tested to pick between equal
-            // values keeps the original's dead store of it (zero-extended, into pPed's slot); what the original had
-            // here is unknown
-            uint16 mi = m_pCriminal->m_nModelIndex;
-            bProbabilityOfChase = 1;
-            if (mi == 0)
+            if (m_pCriminal->GetModelIndex() >= MODEL_BMYDRUG)
+                bProbabilityOfChase = 1;
+            else
                 bProbabilityOfChase = 1;
         }
         if (bProbabilityOfChase != 0)
@@ -1139,7 +1131,7 @@ CTask *CTaskComplexKillCriminal::CreateFirstSubTask(CPed *pPed)
     pPed->fRemoveRangeMultiplier = KILL_CRIMINAL_COP_REMOVE_RANGE_MULTIPLIER;
     if (pPed->m_pMyVehicle)
     {
-        pPed->m_pMyVehicle->ExtendedRemovalRange = CAR_MAX_EXTENDED_REMOVAL_RANGE;
+        pPed->m_pMyVehicle->ExtendedRemovalRange = 180;  // 0x0046E03C
         pPed->m_pMyVehicle->m_nVehicleFlags.bNeverUseSmallerRemovalRange = true;
     }
     // libGTASA's columns put this test at the function's depth (TaskPolice.cpp:1721), not inside the if above
@@ -1149,6 +1141,8 @@ CTask *CTaskComplexKillCriminal::CreateFirstSubTask(CPed *pPed)
 
     return pSubTask;
 }
+
+#pragma pop
 
 CTask *CTaskComplexKillCriminal::CreateNextSubTask(CPed *pPed)
 {

@@ -4,7 +4,14 @@ matched:
 - FindSplinePathPositionFloat__FPfPffRUi
 - FindSplinePathPositionVector__FP7CVectorPffRUi
 - LoadPathSplines__7CCameraFi
+- Process_FlyBy__4CCamFRC7CVectorfff
 shared:
   LoadPathSplines__7CCameraFi+0xdc: 0x0066B23C
   LoadPathSplines__7CCameraFi+0x17c: 0x0066B240
   LoadPathSplines__7CCameraFi+0x1a0: 0x0066B244
+  Process_FlyBy__4CCamFRC7CVectorfff+0xe4: 0x0066CD08
+  Process_FlyBy__4CCamFRC7CVectorfff+0xe8: 0x0066CD0C
+  Process_FlyBy__4CCamFRC7CVectorfff+0xf0: 0x0066CD00
+  Process_FlyBy__4CCamFRC7CVectorfff+0xf4: 0x0066CD04
+  Process_FlyBy__4CCamFRC7CVectorfff+0xfc: 0x0066CD14
+  Process_FlyBy__4CCamFRC7CVectorfff+0x104: 0x0066CD10
