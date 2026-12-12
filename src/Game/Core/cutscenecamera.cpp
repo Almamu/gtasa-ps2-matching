@@ -214,8 +214,8 @@ void CCamera::LoadPathSplines(s_native fid)
     int32 filePosn = 0;
     int32 fileSize = 0;
     int32 PathPosn = 0;
-    char FloatHolder[15];
-    char ExponentialHolder[15];
+    char FloatHolder[15] = {0};
+    char ExponentialHolder[15] = {0};
     float ExponentialAsFloat = 0.0f;
     int ExponentialPosition = 0;
     int FloatPosition = 0;
