@@ -13,18 +13,6 @@ extern RwInt32 _rwRasterFreeListPreallocBlocks;
 extern RwModuleInfo rasterModule;
 static RwFreeList _rwRasterFreeList;
 
-RwRaster *RwRasterUnlockPalette(RwRaster *raster)
-{
-    RwStandardFunc RasterUnlockPaletteFunc = RWSRCGLOBAL(stdFunc[rwSTANDARDRASTERUNLOCKPALETTE]);
-
-    RasterUnlockPaletteFunc(NULL, raster, 0);
-
-    /* PC also clears the palette's lock flags, which Android doesn't */
-    raster->privateFlags &= ~rwRASTERPALETTELOCKED;
-
-    return raster;
-}
-
 RwRaster *RwRasterPushContext(RwRaster *raster)
 {
     if (RWSRCGLOBAL(stdFunc[rwSTANDARDSETRASTERCONTEXT])(NULL, raster, 0))
@@ -35,19 +23,6 @@ RwRaster *RwRasterPushContext(RwRaster *raster)
         RWRASTERGLOBAL(rasterStack[top]) = raster;
 
         return raster;
-    }
-
-    return NULL;
-}
-
-/* VC6 keeps palettePtr in lockMode's argument slot */
-RwUInt8 *RwRasterLockPalette(RwRaster *raster, RwInt32 lockMode)
-{
-    RwUInt8 *palettePtr;
-
-    if (RWSRCGLOBAL(stdFunc[rwSTANDARDRASTERLOCKPALETTE])(&palettePtr, raster, lockMode))
-    {
-        return palettePtr;
     }
 
     return NULL;

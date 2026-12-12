@@ -10,6 +10,7 @@ matched:
 - RwRasterGetOffset
 - RwRasterGetPluginOffset
 - RwRasterLock
+- RwRasterLockPalette
 - RwRasterRegisterPlugin
 - RwRasterRender
 - RwRasterRenderFast
@@ -17,5 +18,6 @@ matched:
 - RwRasterSetFreeListCreateParams
 - RwRasterShowRaster
 - RwRasterUnlock
+- RwRasterUnlockPalette
 - RwRasterValidatePlugins
 - _rwRasterClose
