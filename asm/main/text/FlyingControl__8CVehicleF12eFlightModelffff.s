@@ -2694,7 +2694,7 @@ glabel FlyingControl__8CVehicleF12eFlightModelffff
     /* 6F310 0016F190 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6F314 0016F194 0003A1E7 */   swc1      $f1, 0x300($sp)
     /* 6F318 0016F198 5C000010 */  b          .L0016F30C
-    /* 6F31C 0016F19C 600F8293 */   lbu       $v0, %gp_rel(D_0066C150)($gp)
+    /* 6F31C 0016F19C 600F8293 */   lbu       $v0, %gp_rel(bHeliControlsCheat__5CHeli)($gp)
   .L0016F1A0:
     /* 6F320 0016F1A0 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 6F324 0016F1A4 34080046 */  c.lt.s     $f1, $f0
@@ -2790,7 +2790,7 @@ glabel FlyingControl__8CVehicleF12eFlightModelffff
     /* 6F47C 0016F2FC C402A0E7 */  swc1       $f0, 0x2C4($sp)
     /* 6F480 0016F300 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6F484 0016F304 C002A1E7 */   swc1      $f1, 0x2C0($sp)
-    /* 6F488 0016F308 600F8293 */  lbu        $v0, %gp_rel(D_0066C150)($gp)
+    /* 6F488 0016F308 600F8293 */  lbu        $v0, %gp_rel(bHeliControlsCheat__5CHeli)($gp)
   .L0016F30C:
     /* 6F48C 0016F30C 56004014 */  bnez       $v0, .L0016F468
     /* 6F490 0016F310 00000000 */   nop

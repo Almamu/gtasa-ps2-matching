@@ -415,35 +415,31 @@ void CHeli::ProcessControl()
     }
 }
 
-// PC's mouse flying: these follow the handling header's constants in .rdata, and nothing says what they were called,
-// as Planes.cpp's
-// real name unknown: named from its use in the mouse flying of CHeli::ProcessControlInputs (was fConst_871674)
-static const float HELI_MOUSE_CONTROL_MULT = 0.0025f;
-// real name unknown: named from its use in the mouse flying of CHeli::ProcessControlInputs (was fConst_871678)
-static const float HELI_MOUSE_CONTROL_RETURN_LIMIT = 0.5f;
-// real name unknown: named from its use in the mouse flying of CHeli::ProcessControlInputs (was fConst_87167c)
-static const float HELI_MOUSE_CONTROL_RETURN_RATE = 0.98f;
-
-// PC's: Android reads the keyboard through CHID, and PC flies with the mouse, as CPlane::ProcessControlInputs does,
-// and turns with the look buttons
 void CHeli::ProcessControlInputs(uint8 CtrlNum)
 {
     CPad *pPad = CPad::GetPad(CtrlNum);
 
     m_fThrottleControl = (pPad->GetAccelerate() - pPad->GetBrake()) / 255.0f;
 
-    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
-    CVehicle::m_nLastControlInput = 0;
-    m_fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
-    m_fRollControl = -pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
+    if (!bHeliControlsCheat)
+    {
+        m_fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
+        m_fRollControl = -pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
 
+        m_fYawControl = pPad->GetLookRight();
+        if (pPad->GetLookLeft())
+            m_fYawControl = -1.0f;
+    }
+    else
+    {
+        m_fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
 
-    m_fPitchControl = CMaths::Max(-1.0f, CMaths::Min(1.0f, m_fPitchControl));
-    m_fRollControl = CMaths::Max(-1.0f, CMaths::Min(1.0f, m_fRollControl));
+        m_fRollControl = pPad->GetLookLeft();
+        if (pPad->GetLookRight())
+            m_fRollControl = -1.0f;
 
-    m_fYawControl = pPad->GetLookRight();
-    if (pPad->GetLookLeft())
-        m_fYawControl = -1.0f;
+        m_fYawControl = pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
+    }
 
     // the horn button hovers: pitch and roll steer against the heli's drift (clamped to +-2)
     if (pPad->GetHorn() && GetMatrix().GetUp().z > 0.0f)
@@ -468,11 +464,12 @@ void CHeli::ProcessControlInputs(uint8 CtrlNum)
     {
         FindPlayerPed()->KeepAreaAroundPlayerClear();
 
-        float Speed = m_vecMoveSpeed.Magnitude();
+        const CVector &moveSpeed = m_vecMoveSpeed;
+        float Speed = moveSpeed.Magnitude();
 
         if (Speed > 0.28f)
         {
-            SetMoveSpeed(m_vecMoveSpeed * (0.28f / Speed));
+            SetMoveSpeed((0.28f / Speed) * moveSpeed);
         }
     }
 
@@ -485,7 +482,6 @@ void CHeli::ProcessControlInputs(uint8 CtrlNum)
 }
 
 
-// The throttle test is against the double 0.0 (`fcomp qword`), as the original's is
 void CHeli::ProcessFlyingCarStuff()
 {
     bool bDoRotorWooop = false;
@@ -510,7 +506,7 @@ void CHeli::ProcessFlyingCarStuff()
             {
                 FlyingControl(FLIGHTMODEL_RCHELI, m_fYawControl, m_fPitchControl, m_fRollControl, m_fThrottleControl);
             }
-            else if (!(nNoOfContactWheels >= 4 || bSittingOnWater) || m_fThrottleControl > 0.0 ||
+            else if (!(nNoOfContactWheels >= 4 || bSittingOnWater) || m_fThrottleControl > 0.0f ||
                      CMaths::Abs(m_vecMoveSpeed.x) > 0.02f || CMaths::Abs(m_vecMoveSpeed.y) > 0.02f ||
                      CMaths::Abs(m_vecMoveSpeed.z) > 0.02f)
             {
@@ -528,23 +524,21 @@ void CHeli::ProcessFlyingCarStuff()
             RpAtomic **ppAtomicData = &pRotorAtomic;
             RwFrameForAllObjects(m_aCarNodes[HELI_STATIC_ROTOR], GetCurrentAtomicObjectCB, ppAtomicData);
             if (pRotorAtomic)
-            {
                 fRotorRadius = RpAtomicGetBoundingSphere(pRotorAtomic)->radius;
 
-                if (fRotorRadius > 0.1f)
-                {
-                    float fRotorImpactMult = 1.0f;
-                    if (GetModelIndex() == MODEL_RCRAIDER || GetModelIndex() == MODEL_RCGOBLIN)
-                        fRotorImpactMult = 0.9f;
-                    else if (GetModelIndex() == MODEL_SPARROW || GetModelIndex() == MODEL_SEASPAR)
-                        fRotorImpactMult = 0.8f;
-                    else if (GetModelIndex() == MODEL_HUNTER)
-                        fRotorImpactMult = 0.5f;
+            if (fRotorRadius > 0.1f)
+            {
+                float fRotorImpactMult = 1.0f;
+                if (GetModelIndex() == MODEL_RCRAIDER || GetModelIndex() == MODEL_RCGOBLIN)
+                    fRotorImpactMult = 0.9f;
+                else if (GetModelIndex() == MODEL_SPARROW || GetModelIndex() == MODEL_SEASPAR)
+                    fRotorImpactMult = 0.8f;
+                else if (GetModelIndex() == MODEL_HUNTER)
+                    fRotorImpactMult = 0.5f;
 
-                    if (GetStatus() == STATUS_PLAYER || GetStatus() == STATUS_PLAYER_REMOTE)
-                    {
-                        DoBladeCollision(matRotor.GetTranslate(), GetMatrix(), -3, fRotorRadius, fRotorImpactMult);
-                    }
+                if (GetStatus() == STATUS_PLAYER || GetStatus() == STATUS_PLAYER_REMOTE)
+                {
+                    DoBladeCollision(matRotor.GetTranslate(), GetMatrix(), -3, fRotorRadius, fRotorImpactMult);
                 }
             }
 
@@ -583,10 +577,10 @@ void CHeli::ProcessFlyingCarStuff()
 
     if (bDoRotorWooop && m_aCarNodes[HELI_STATIC_ROTOR])
     {
-        float fMag;
         CVector vecCameraOffset = TheCamera.GetPosition() - GetPosition();
+        float fMag = vecCameraOffset.MagnitudeSqr();
 
-        if (vecCameraOffset.MagnitudeSqr() < 400.0f && CMaths::Abs(PropRotate - m_aWheelPitchAngles[1]) > 0.5235988f)
+        if (fMag < 400.0f && CMaths::Abs(PropRotate - m_aWheelPitchAngles[1]) > 0.5235988f)
         {
             CMatrix rotorMat, tempMat;
             rotorMat.Attach(RwFrameGetMatrix(m_aCarNodes[HELI_STATIC_ROTOR]), false);
@@ -594,7 +588,7 @@ void CHeli::ProcessFlyingCarStuff()
             CVector vecRotorRight = rotorMat.GetRight();
             vecRotorRight = Multiply3x3(GetMatrix(), vecRotorRight);
 
-            fMag = CMaths::Sqrt(vecCameraOffset.MagnitudeSqr());
+            fMag = CMaths::Sqrt(fMag);
             vecCameraOffset /= MAX(0.01f, fMag);
 
             if (CMaths::Abs(DotProduct(vecCameraOffset, vecRotorRight)) > 0.95f)

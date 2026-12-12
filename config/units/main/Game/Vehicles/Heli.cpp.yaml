@@ -11,6 +11,8 @@ matched:
 - Post_SearchLightCone__5CHeliFv
 - PreRender__5CHeliFv
 - Pre_SearchLightCone__5CHeliFv
+- ProcessControlInputs__5CHeliFUc
+- ProcessFlyingCarStuff__5CHeliFv
 - RenderAllHeliSearchLights__5CHeliFv
 - Render__5CHeliFv
 - SendDownSwat__5CHeliFv
