@@ -33,7 +33,7 @@ glabel func_003AA620
     /* 2AA7EC 003AA66C 00000000 */  nop
   .L003AA670:
     /* 2AA7F0 003AA670 4000438E */  lw         $v1, 0x40($s2)
-    /* 2AA7F4 003AA674 CC09828F */  lw         $v0, %gp_rel(D_0066BBBC)($gp)
+    /* 2AA7F4 003AA674 CC09828F */  lw         $v0, %gp_rel(ms_pLightsTexture__17CVehicleModelInfo)($gp)
     /* 2AA7F8 003AA678 27006214 */  bne        $v1, $v0, .L003AA718
     /* 2AA7FC 003AA67C FFAF0234 */   ori       $v0, $zero, 0xAFFF
     /* 2AA800 003AA680 0300A214 */  bne        $a1, $v0, .L003AA690
@@ -72,7 +72,7 @@ glabel func_003AA620
     /* 2AA874 003AA6F4 00004290 */  lbu        $v0, 0x0($v0)
     /* 2AA878 003AA6F8 2D004010 */  beqz       $v0, .L003AA7B0
     /* 2AA87C 003AA6FC 00000000 */   nop
-    /* 2AA880 003AA700 D009838F */  lw         $v1, %gp_rel(D_0066BBC0)($gp)
+    /* 2AA880 003AA700 D009838F */  lw         $v1, %gp_rel(ms_pLightsOnTexture__17CVehicleModelInfo)($gp)
     /* 2AA884 003AA704 6000023C */  lui        $v0, %hi(D_005FBCF0)
     /* 2AA888 003AA708 F0BC4224 */  addiu      $v0, $v0, %lo(D_005FBCF0)
     /* 2AA88C 003AA70C 400043AE */  sw         $v1, 0x40($s2)
