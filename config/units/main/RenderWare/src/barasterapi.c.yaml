@@ -1,0 +1,21 @@
+src: src/RenderWare/src/barasterapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwRasterClear
+- RwRasterClearRect
+- RwRasterCreate
+- RwRasterDestroy
+- RwRasterGetCurrentContext
+- RwRasterGetNumLevels
+- RwRasterGetOffset
+- RwRasterGetPluginOffset
+- RwRasterLock
+- RwRasterRegisterPlugin
+- RwRasterRender
+- RwRasterRenderFast
+- RwRasterRenderScaled
+- RwRasterSetFreeListCreateParams
+- RwRasterShowRaster
+- RwRasterUnlock
+- RwRasterValidatePlugins
+- _rwRasterClose

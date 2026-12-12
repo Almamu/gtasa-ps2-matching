@@ -11,7 +11,7 @@ nonmatching func_00343238, 0x6C
 
 glabel func_00343238
     /* 2433B8 00343238 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 2433BC 0034323C 7010838F */  lw         $v1, %gp_rel(D_0066C260)($gp)
+    /* 2433BC 0034323C 7010838F */  lw         $v1, %gp_rel(rasterModule)($gp)
     /* 2433C0 00343240 8200083C */  lui        $t0, %hi(ourGlobals)
     /* 2433C4 00343244 0000BFFF */  sd         $ra, 0x0($sp)
     /* 2433C8 00343248 1000B07F */  sq         $s0, 0x10($sp)
