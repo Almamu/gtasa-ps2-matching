@@ -1,6 +1,8 @@
 src: src/Game/Pipes/CarFXRenderer.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- CarFxMeshInstanceTest__FP16RxPS2AllPipeData
+- CarFxPostMesh__FP16RxPS2AllPipeData
 - CustomCarPipeAtomicSetup__14CCarFXRendererFP8RpAtomic
 - CustomCarPipeClumpSetup__14CCarFXRendererFP7RpClump
 - CustomCarPipeMaterialSetup__14CCarFXRendererFP10RpMaterialPv
@@ -8,6 +10,7 @@ matched:
 - CustomPipeMaterialSetup__24CCustomCarEnvMapPipelineFP10RpMaterialPv
 - Initialise__14CCarFXRendererFv
 - IsCCPCPipelineAttached__14CCarFXRendererFP8RpAtomic
+- SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex
 constants:
   customCarPipelineSetupAtomicCB__FP8RpAtomicPv: 0x0050E9A0
   customCarPipelineSetupMaterialCB__FP10RpMaterialPv: 0x0050E940

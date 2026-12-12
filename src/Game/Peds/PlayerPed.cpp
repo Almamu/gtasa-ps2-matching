@@ -2418,34 +2418,21 @@ void CPlayerPed::PlayerWantsToAttack()
     {
         if (CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].m_followLeader)
         {
-            CEntity *pTargetEnt;
             CPed *pTargetPed;
             CPedGroupIntelligence *pGroupIntelligence =
                 CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].GetGroupIntelligence();
 
             pGroupIntelligence->ReportAllBarScriptTasksFinished();
 
-            pTargetEnt = GetWeaponLockOnTarget();
-
-            if (pTargetEnt)
-            {
-                if (pTargetEnt->GetIsTypePed())
-                {
-                    pTargetPed = (CPed *)pTargetEnt;
-                }
-                else
-                {
-                    if (CTagManager::IsTag(pTargetEnt))
-                        return;
-                    if (pTargetEnt->GetIsTypeObject() && ((CObject *)pTargetEnt)->CanBeTargetted())
-                        return;
-                    pTargetPed = FindPedToAttack();
-                }
-            }
+            if (GetWeaponLockOnTarget() && GetWeaponLockOnTarget()->GetIsTypePed())
+                pTargetPed = static_cast<CPed *>(GetWeaponLockOnTarget());
+            else if (GetWeaponLockOnTarget() && CTagManager::IsTag(GetWeaponLockOnTarget()))
+                pTargetPed = NULL;
+            else if (GetWeaponLockOnTarget() && GetWeaponLockOnTarget()->GetIsTypeObject() &&
+                     static_cast<CObject *>(GetWeaponLockOnTarget())->CanBeTargetted())
+                pTargetPed = NULL;
             else
-            {
                 pTargetPed = FindPedToAttack();
-            }
 
             if (pTargetPed)
                 CPedGroups::ms_groups[GetPlayerData()->m_PlayerGroup].PlayerGaveCommand_Attack(this, pTargetPed);

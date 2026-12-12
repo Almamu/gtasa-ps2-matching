@@ -39,7 +39,7 @@ glabel func_00182850
     /* 82A30 001828B0 00000000 */   nop
     /* 82A34 001828B4 38044010 */  beqz       $v0, .L00183998
     /* 82A38 001828B8 00000000 */   nop
-    /* 82A3C 001828BC 6C18060C */  jal        func_001861B0
+    /* 82A3C 001828BC 6C18060C */  jal        SetCameraRange__11CWaterLevelFv
     /* 82A40 001828C0 00000000 */   nop
     /* 82A44 001828C4 2C41040C */  jal        DefinedState__Fv
     /* 82A48 001828C8 00000000 */   nop
@@ -755,7 +755,7 @@ glabel func_00182850
     /* 834CC 0018334C 58CB84AF */  sw         $a0, %gp_rel(D_00667D48)($gp)
     /* 834D0 00183350 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 834D4 00183354 60CB83AF */  sw         $v1, %gp_rel(D_00667D50)($gp)
-    /* 834D8 00183358 849D80C7 */  lwc1       $f0, %gp_rel(D_00664F74)($gp)
+    /* 834D8 00183358 849D80C7 */  lwc1       $f0, %gp_rel(DETAILEDWATERDIST)($gp)
     /* 834DC 0018335C 7C0C81C7 */  lwc1       $f1, %gp_rel(Wavyness__8CWeather)($gp)
     /* 834E0 00183360 5CCB82E7 */  swc1       $f2, %gp_rel(D_00667D4C)($gp)
     /* 834E4 00183364 00108244 */  mtc1       $v0, $f2

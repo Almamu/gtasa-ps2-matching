@@ -1,4 +1,7 @@
 // Known symbols of SLES_525.41. Format: name = 0xADDRESS; // type:func size:0x.. (see splat docs)
+
+// The skeleton termination wrapper calls the PS2 platform stub.
+RsTerminate__Fv = 0x0039B7B0; // type:func
 // crt0 (0x100008) clears .sbss/.bss, sets $gp, creates the main thread and heap, then calls main(argc, argv)
 
 _start = 0x00100008; // type:func
@@ -15,9 +18,19 @@ _overlay_load = 0x0088D980; // absolute:True
 // fdlibm (libm): 24-bit chunks of 2/pi for __ieee754_rem_pio2; some look like addresses by chance
 two_over_pi = 0x00653620; // size:0x108 can_reference:False
 
+// Moving-things shutdown and pre-cloud rendering tail calls.
+Shutdown__13CMovingThingsFv = 0x002E0E30; // type:func
+Render_BeforeClouds__13CMovingThingsFv = 0x002E0E70; // type:func
+
 // endless loop of nops whose address is put in a thread creation struct: the idle thread. spimdisasm merges it
 // into the function before, as nothing calls it
 func_00245F70 = 0x00245F70; // type:func
+
+// The vehicle crosshair uses this rotated sprite renderer.
+RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc = 0x0011E550; // type:func
+// The player update dispatches the vehicle crosshair at 0x00265400.
+Update__16CPlayerCrossHairFiP4CPad = 0x00265400; // type:func
+Render__16CPlayerCrossHairFi = 0x00265840; // type:func
 
 // CClock (src/Game/Core/Clock.cpp)
 Initialise__6CClockFUi = 0x0022CCC0; // type:func
@@ -44,6 +57,9 @@ ms_Stored_nGameClockMinutes__6CClock = 0x0066B8C8; // size:0x1
 ms_Stored_nGameClockSeconds__6CClock = 0x0066B8CC; // size:0x2
 bClockHasBeenStored__6CClock = 0x0066B8D0; // size:0x1
 daysInMonth__6CClock = 0x005F9C28; // size:0xC (the code indexes it with the month, 1-12, from 0x5F9C27)
+
+// The PS2 vehicle renderer's carfx1 texture loader (invented name).
+InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
 // used by CClock
 m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4
@@ -76,14 +92,23 @@ SetPlantAlphaDistances__Fff = 0x0048C9F0; // type:func (invented name)
 // two zero words after TxdLoad.cpp's numberTextures (0x667C80, -1), which then fills its asm file
 D_00667C84 = 0x00667C84;
 
+// The car environment-map render callback allocates its per-atomic plugin data here.
+AllocEnvMapPipeAtomicData__24CCustomCarEnvMapPipelineFP8RpAtomic = 0x00508650; // type:func
+
 // two floats nothing references yet (588.8, 0.78) after CHud::DrawMissionTitle's 340.67 (0x663DAC), which then fills
 // its asm file
 D_00663DB0 = 0x00663DB0;
+
+// PS2 trailer support-leg and farm-trailer animation.
+PreRender__8CTrailerFv = 0x003D9D60; // type:func
 
 // the bss after CSprite's verts (0x685840, 0x100 bytes) and CPostEffects' hpS (0x86A750, 0x1E0 bytes), which then
 // end where their asm files do
 D_00685940 = 0x00685940;
 D_0086A930 = 0x0086A930;
+
+// Occlusion.cpp's outline containment test.
+OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder = 0x003B1B90; // type:func
 
 // event vtables placed by their slots (every slot whose function's address is known holds it; the getters return
 // the event's type), one place each
@@ -118,10 +143,17 @@ __vt__39CPedGroupDefaultTaskAllocatorStandStill = 0x00661F00;
 __vt__42CPedGroupDefaultTaskAllocatorFollowLimited = 0x00661F10;
 __vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans = 0x00661F20;
 
+// Sector queries used by the quadtree traversal and insertion routines.
+FindSector__13CQuadTreeNodeFRC9CVector2D = 0x004DA9D0; // type:func
+InSector__13CQuadTreeNodeFRC5CRecti = 0x004DAA70; // type:func
+
 // the "" and vu_ table after DoJetPackEffect's "jetball2" (0x626380), which then fills its asm file
 D_0062638C = 0x0062638C;
 // byte-identical to ours, but too short (4 instructions) or too plain to find at an unnamed address
 Shutdown__8CPedTypeFv = 0x0019FD30;
+// PS2 remote-vehicle cleanup, and the empty player-skin cleanup called during RenderWare shutdown.
+BlowUpRCBuggy__11CPlayerInfoFb = 0x00265030; // type:func
+DeletePlayerSkin__11CPlayerInfoFv = 0x002650D0; // type:func
 __dt__15InteriorGroup_cFv = 0x004AB890;
 
 // the loading thread's static DMA-wait callback, in the same asm file as CLoadingScreen's thread (0x593370), which
@@ -129,6 +161,8 @@ __dt__15InteriorGroup_cFv = 0x004AB890;
 func_00593490 = 0x00593490; // type:func
 // main's libmc init wrapper (src/Game/SaveLoad/MemoryCardCalls.cpp, invented name): only mc's CMemoryCard::Init (0x88F5E0) calls it
 McInit__Fv = 0x003D7940; // type:func
+// The main executable queries the save level through the memory-card overlay.
+GetSavedLevel__11CMemoryCardFv = 0x008917F0; // type:func
 // skyfs's DMA words after "Cannot find %s on CD\n" (SkyInstallFileSystem/SkyFSOpen read them)
 D_005F7790 = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
@@ -139,18 +173,35 @@ GetTexDictionary__14CBaseModelInfoFv = 0x002C7F50; // type:func
 SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func
 // VehicleRendererPS2.cpp's (called by name in Android's code); too short to find unnamed
 PreRenderUpdate__14CCarFXRendererFv = 0x003C8D10; // type:func
+
+// Sets ADC flags in the car mesh vertex stream. Name invented.
+SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func
+
+// Callbacks in the car material pipeline template at 0x00627510. Names invented.
+CarFxMeshInstanceTest__FP16RxPS2AllPipeData = 0x0050FB80; // type:func
+CarFxPostMesh__FP16RxPS2AllPipeData = 0x0050FB90; // type:func
 // skyfs.c's (src/Game/skeleton/skyfs.cpp); auto-match kept naming it CAEMP3BankLoader::IsSoundLoaded
 SkyInstallFileSystem__Fv = 0x00113080; // type:func
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
 __ct__12CAudioSphereFv = 0x00582320; // type:func
+// The integer overload forwards its wave parameters to CalculateWavesOnlyForCoordinate.
+AddWaveToResult__11CWaterLevelFiiPfff = 0x00180D70; // type:func
+// Water rendering snaps the camera range to even world coordinates.
+SetCameraRange__11CWaterLevelFv = 0x001861B0; // type:func
+
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
 // The scripted roadblock array initializer uses this constructor at 0x00658B2C.
 __ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 // The frame-phased cull-zone update called from the game loop.
 Update__10CCullZonesFv = 0x00306A00; // type:func
+
+// The player weapon task reports attacks to the player's group.
+PlayerHasJustAttackedSomeone__10CPlayerPedFv = 0x001A7130; // type:func
+PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
+
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
 iSignalSema = 0x0053B8D0; // type:func
 // The sound manager uses this default constructor for both sound arrays (0x0065AE50).
@@ -166,6 +217,12 @@ __ct__12EntityItem_cFv = 0x00511620; // type:func
 func_00584C70 = 0x00584C70; // type:func
 // Fx_c::Update dispatches to the effects manager (called at 0x00243748).
 Update__4Fx_cFP8RwCameraf = 0x00484E60; // type:func
+
+// The helicopter render override updates the visible rotor components before drawing the entity.
+Render__5CHeliFv = 0x002FD4F0; // type:func
+// The helicopter update maintains the police and news helicopter slots.
+UpdateHelis__5CHeliFv = 0x002FD820; // type:func
+
 // the front end's (Frontend.cpp, invented name), between SaveSettings and DisplayHelperTextPS2; CAudioEngine's
 // DisablePoliceScanner compiles to the same three instructions, and auto-match kept taking it
 SetScreenPosition__12CMenuManagerFii = 0x00241280; // type:func
@@ -181,6 +238,8 @@ LoadClumpFile__11CFileLoaderFP8RwStreamUi = 0x003C76E0; // type:func
 Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector = 0x00162F10; // type:func
 // The memory manager calls this constructor for its three heaps (0x00657F0C).
 __ct__11CMemoryHeapFv = 0x0010CD40; // type:func
+// The init overlay calls the skidmark texture and state initializer at 0x0088EAC8.
+Init__10CSkidmarksFv = 0x002CFF30; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
 

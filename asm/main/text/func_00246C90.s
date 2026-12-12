@@ -45,7 +45,7 @@ glabel RenderScene__Fv
     /* 146E8C 00246D0C 3C0F828F */  lw         $v0, %gp_rel(TypeOfMirror__8CMirrors)($gp)
     /* 146E90 00246D10 05004014 */  bnez       $v0, .L00246D28
     /* 146E94 00246D14 00000000 */   nop
-    /* 146E98 00246D18 9C830B0C */  jal        func_002E0E70
+    /* 146E98 00246D18 9C830B0C */  jal        Render_BeforeClouds__13CMovingThingsFv
     /* 146E9C 00246D1C 00000000 */   nop
     /* 146EA0 00246D20 CCB00B0C */  jal        func_002EC330
     /* 146EA4 00246D24 00000000 */   nop

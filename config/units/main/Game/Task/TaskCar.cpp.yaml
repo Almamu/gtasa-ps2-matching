@@ -147,6 +147,7 @@ matched:
 - IsBopping__19CTaskSimpleCarDriveFv
 - IsDoorMissing__8CVehicleCFUi
 - IsTargetBlocked__24CTaskComplexDriveToPointCFP4CPed
+- IsTargetBlocked__24CTaskComplexDriveToPointCFP4CPedPP7CEntityi
 - MakeAbortable__19CTaskSimpleCarDriveFP4CPediPC6CEvent
 - MakeAbortable__20CTaskComplexEnterCarFP4CPediPC6CEvent
 - MakeAbortable__20CTaskComplexLeaveCarFP4CPediPC6CEvent

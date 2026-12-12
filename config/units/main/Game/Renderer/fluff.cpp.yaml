@@ -8,12 +8,15 @@ matched:
 - Init__13CMovingThingsFv
 - RegisterPoint__11CPlaneTrailF7CVector
 - RemoveEscalatorsForEntity__7CEntityFv
+- Render_BeforeClouds__13CMovingThingsFv
 - Render__11CPlaneTrailFf
 - Render__12CPlaneTrailsFv
 - Render__13CMovingThingsFv
 - Shutdown__11CEscalatorsFv
+- Shutdown__13CMovingThingsFv
 - SwitchOff__10CEscalatorFv
 - Update__11CEscalatorsFv
+- Update__12CPlaneTrailsFv
 - Update__13CMovingThingsFv
 - __ct__10CEscalatorFv
 - __dt__10CEscalatorFv

@@ -838,7 +838,7 @@ glabel func_00116180
     /* 16F44 00116DC4 0403ACC7 */  lwc1       $f12, 0x304($sp)
     /* 16F48 00116DC8 FC02A627 */  addiu      $a2, $sp, 0x2FC
     /* 16F4C 00116DCC 0003ADC7 */  lwc1       $f13, 0x300($sp)
-    /* 16F50 00116DD0 5C03060C */  jal        func_00180D70
+    /* 16F50 00116DD0 5C03060C */  jal        AddWaveToResult__11CWaterLevelFiiPfff
     /* 16F54 00116DD4 FC02A0E7 */   swc1      $f0, 0x2FC($sp)
     /* 16F58 00116DD8 00009344 */  mtc1       $s3, $f0
     /* 16F5C 00116DDC 40101400 */  sll        $v0, $s4, 1
@@ -956,7 +956,7 @@ glabel func_00116180
     /* 1711C 00116F9C 0003ADC7 */  lwc1       $f13, 0x300($sp)
     /* 17120 00116FA0 00000000 */  nop
     /* 17124 00116FA4 01780046 */  sub.s      $f0, $f15, $f0
-    /* 17128 00116FA8 5C03060C */  jal        func_00180D70
+    /* 17128 00116FA8 5C03060C */  jal        AddWaveToResult__11CWaterLevelFiiPfff
     /* 1712C 00116FAC C400A0E7 */   swc1      $f0, 0xC4($sp)
     /* 17130 00116FB0 00009144 */  mtc1       $s1, $f0
     /* 17134 00116FB4 40101400 */  sll        $v0, $s4, 1
@@ -1074,7 +1074,7 @@ glabel func_00116180
     /* 172F4 00117174 0003ADC7 */  lwc1       $f13, 0x300($sp)
     /* 172F8 00117178 00000000 */  nop
     /* 172FC 0011717C 01780046 */  sub.s      $f0, $f15, $f0
-    /* 17300 00117180 5C03060C */  jal        func_00180D70
+    /* 17300 00117180 5C03060C */  jal        AddWaveToResult__11CWaterLevelFiiPfff
     /* 17304 00117184 CC00A0E7 */   swc1      $f0, 0xCC($sp)
     /* 17308 00117188 00009344 */  mtc1       $s3, $f0
     /* 1730C 0011718C 40101400 */  sll        $v0, $s4, 1
@@ -1191,7 +1191,7 @@ glabel func_00116180
     /* 174C8 00117348 0003ADC7 */  lwc1       $f13, 0x300($sp)
     /* 174CC 0011734C 00000000 */  nop
     /* 174D0 00117350 01780046 */  sub.s      $f0, $f15, $f0
-    /* 174D4 00117354 5C03060C */  jal        func_00180D70
+    /* 174D4 00117354 5C03060C */  jal        AddWaveToResult__11CWaterLevelFiiPfff
     /* 174D8 00117358 D400A0E7 */   swc1      $f0, 0xD4($sp)
     /* 174DC 0011735C 00089144 */  mtc1       $s1, $f1
     /* 174E0 00117360 40101400 */  sll        $v0, $s4, 1

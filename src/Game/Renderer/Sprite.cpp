@@ -1,3 +1,6 @@
+// The PS2 inlines the capacity check and flush together (0x0011D940).
+#pragma inline_depth(8)
+
 #include "Sprite.h"
 #include "Draw.h"
 // Camera.h (TheCamera) ahead of sprite2d.h, both headers the file uses, where Android's Sprite.cpp has sprite2d.h
@@ -71,13 +74,7 @@ bool CSprite::CalcScreenCoors(const RwV3d &In, RwV3d *pResult, float *pScaleX, f
     return false;
 }
 
-inline void CSprite::CheckSpriteBufferLoad()
-{
-    // a sprite is a quad (4 vertices, 6 indices): PC flushes at 384 of them
-    if (nSpriteBufferIndex >= MAX_SPRITES_IN_BUFFER)
-        FlushSpriteBuffer();
-}
-
+#pragma auto_inline on
 void CSprite::FlushSpriteBuffer()
 {
     if (nSpriteBufferIndex > 0)
@@ -99,6 +96,14 @@ void CSprite::FlushSpriteBuffer()
 
         nSpriteBufferIndex = 0;
     }
+}
+
+#pragma auto_inline reset
+inline void CSprite::CheckSpriteBufferLoad()
+{
+    // The PS2 flushes when the buffer reaches 96 sprites (0x0011D944).
+    if (nSpriteBufferIndex >= 96)
+        FlushSpriteBuffer();
 }
 
 void CSprite::InitSpriteBuffer()
