@@ -7,6 +7,7 @@ matched:
 - RenderReflections__8CCoronasFv
 - UpdateCoronaCoors__8CCoronasFUiRC7CVectorff
 - Update__8CCoronasFv
+- __ct__17CRegisteredCoronaFv
 constants:
   Init__8CCoronasFv+0x20: 0x005FE8C0
   Update__8CCoronasFv+0xe0: 0x0066BC70

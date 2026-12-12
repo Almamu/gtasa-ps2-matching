@@ -11,9 +11,9 @@ nonmatching func_00659480, 0x20
 
 glabel func_00659480
     /* 559600 00659480 7C00043C */  lui        $a0, %hi(aCoronas__8CCoronas)
-    /* 559604 00659484 2A00053C */  lui        $a1, %hi(func_0029B9A0)
+    /* 559604 00659484 2A00053C */  lui        $a1, %hi(__ct__17CRegisteredCoronaFv)
     /* 559608 00659488 B0FB8424 */  addiu      $a0, $a0, %lo(aCoronas__8CCoronas)
-    /* 55960C 0065948C A0B9A524 */  addiu      $a1, $a1, %lo(func_0029B9A0)
+    /* 55960C 0065948C A0B9A524 */  addiu      $a1, $a1, %lo(__ct__17CRegisteredCoronaFv)
     /* 559610 00659490 2D300000 */  daddu      $a2, $zero, $zero
     /* 559614 00659494 3C000724 */  addiu      $a3, $zero, 0x3C
     /* 559618 00659498 18591508 */  j          __construct_array
