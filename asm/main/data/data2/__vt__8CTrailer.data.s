@@ -26,7 +26,7 @@ dlabel __vt__8CTrailer
     /* 55D7E0 0065D660 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55D7E4 0065D664 10811600 */ .word SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb
     /* 55D7E8 0065D668 00871600 */ .word SpecialEntityCalcCollisionSteps__8CVehicleFRbRb
-    /* 55D7EC 0065D66C 609D3D00 */ .word func_003D9D60
+    /* 55D7EC 0065D66C 609D3D00 */ .word PreRender__8CTrailerFv
     /* 55D7F0 0065D670 10421500 */ .word Render__11CAutomobileFv
     /* 55D7F4 0065D674 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D7F8 0065D678 10092700 */ .word RemoveLighting__8CVehicleFb

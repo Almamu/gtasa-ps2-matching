@@ -1122,7 +1122,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 343D64 00443BE4 03050146 */  div.s      $f20, $f0, $f1
     /* 343D68 00443BE8 00000000 */  nop
     /* 343D6C 00443BEC 00000000 */  nop
-    /* 343D70 00443BF0 70600E0C */  jal        func_003981C0
+    /* 343D70 00443BF0 70600E0C */  jal        RtQuatSetupSlerpCache
     /* 343D74 00443BF4 00000000 */   nop
     /* 343D78 00443BF8 00008044 */  mtc1       $zero, $f0
     /* 343D7C 00443BFC 00000000 */  nop
@@ -1378,7 +1378,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 34414C 00443FCC 03050146 */  div.s      $f20, $f0, $f1
     /* 344150 00443FD0 00000000 */  nop
     /* 344154 00443FD4 00000000 */  nop
-    /* 344158 00443FD8 70600E0C */  jal        func_003981C0
+    /* 344158 00443FD8 70600E0C */  jal        RtQuatSetupSlerpCache
     /* 34415C 00443FDC 00000000 */   nop
     /* 344160 00443FE0 00008044 */  mtc1       $zero, $f0
     /* 344164 00443FE4 00000000 */  nop

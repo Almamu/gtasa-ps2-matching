@@ -2,6 +2,7 @@ src: src/Game/Core/FileLoader_overlay.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddTexDictionaries__11CFileLoaderFP15RwTexDictionaryP15RwTexDictionary
+- BlendDirtPalette__FPUiPCUiUiii
 - FindPedRaceFromName__11CPopulationFPc
 - FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
 - Init__20CLinkList_LT_P7CEntity_GT_Fi

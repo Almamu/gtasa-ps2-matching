@@ -422,7 +422,7 @@ glabel func_003DB210
     /* 2DB9B0 003DB830 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2DB9B4 003DB834 8000A0E7 */   swc1      $f0, 0x80($sp)
   .L003DB838:
-    /* 2DB9B8 003DB838 68730F0C */  jal        func_003DCDA0
+    /* 2DB9B8 003DB838 68730F0C */  jal        ProcessBunnyHop__4CBmxFv
     /* 2DB9BC 003DB83C 2D206002 */   daddu     $a0, $s3, $zero
     /* 2DB9C0 003DB840 6804628E */  lw         $v0, 0x468($s3)
     /* 2DB9C4 003DB844 1800448C */  lw         $a0, 0x18($v0)

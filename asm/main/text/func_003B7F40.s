@@ -415,7 +415,7 @@ glabel func_003B7F40
     /* 2B86B4 003B8534 2D286002 */  daddu      $a1, $s3, $zero
     /* 2B86B8 003B8538 2D200002 */  daddu      $a0, $s0, $zero
     /* 2B86BC 003B853C D800A627 */  addiu      $a2, $sp, 0xD8
-    /* 2B86C0 003B8540 70DA0E0C */  jal        func_003B69C0
+    /* 2B86C0 003B8540 70DA0E0C */  jal        Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff
     /* 2B86C4 003B8544 2D38A002 */   daddu     $a3, $s5, $zero
     /* 2B86C8 003B8548 05004010 */  beqz       $v0, .L003B8560
     /* 2B86CC 003B854C 0C1A8426 */   addiu     $a0, $s4, 0x1A0C
@@ -447,7 +447,7 @@ glabel func_003B7F40
   .L003B85A0:
     /* 2B8720 003B85A0 0400308E */  lw         $s0, 0x4($s1)
     /* 2B8724 003B85A4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2B8728 003B85A8 D0DB0E0C */  jal        func_003B6F40
+    /* 2B8728 003B85A8 D0DB0E0C */  jal        Update__15WaterCreature_cFf
     /* 2B872C 003B85AC 06A30046 */   mov.s     $f12, $f20
     /* 2B8730 003B85B0 2D880002 */  daddu      $s1, $s0, $zero
     /* 2B8734 003B85B4 00000000 */  nop

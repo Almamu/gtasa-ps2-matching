@@ -1102,7 +1102,7 @@ glabel func_001A0CD0
   .L001A1C98:
     /* A1E18 001A1C98 2D280002 */  daddu      $a1, $s0, $zero
   .L001A1C9C:
-    /* A1E1C 001A1C9C 8499060C */  jal        func_001A6610
+    /* A1E1C 001A1C9C 8499060C */  jal        ProcessGroupBehaviour__10CPlayerPedFP4CPad
     /* A1E20 001A1CA0 2D202002 */   daddu     $a0, $s1, $zero
     /* A1E24 001A1CA4 A5042292 */  lbu        $v0, 0x4A5($s1)
     /* A1E28 001A1CA8 01004230 */  andi       $v0, $v0, 0x1

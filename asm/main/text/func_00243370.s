@@ -100,11 +100,11 @@ glabel func_00243370
     /* 143640 002434C0 00000000 */   nop
     /* 143644 002434C4 78D40A0C */  jal        UpdateTrains__6CTrainFv
     /* 143648 002434C8 00000000 */   nop
-    /* 14364C 002434CC 08F60B0C */  jal        func_002FD820
+    /* 14364C 002434CC 08F60B0C */  jal        UpdateHelis__5CHeliFv
     /* 143650 002434D0 00000000 */   nop
     /* 143654 002434D4 DC440B0C */  jal        Update__7CDarkelFv
     /* 143658 002434D8 00000000 */   nop
-    /* 14365C 002434DC 14400B0C */  jal        func_002D0050
+    /* 14365C 002434DC 14400B0C */  jal        Update__10CSkidmarksFv
     /* 143660 002434E0 00000000 */   nop
     /* 143664 002434E4 7C7D0C0C */  jal        Update__6CGlassFv
     /* 143668 002434E8 00000000 */   nop
@@ -238,7 +238,7 @@ glabel func_00243370
     /* 14384C 002436CC 00000000 */   nop
     /* 143850 002436D0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143854 002436D4 14000424 */   addiu     $a0, $zero, 0x14
-    /* 143858 002436D8 48FF120C */  jal        Shutdown__23CCustomBuildingRendererFv
+    /* 143858 002436D8 48FF120C */  jal        Update__23CCustomBuildingRendererFv
     /* 14385C 002436DC 00000000 */   nop
     /* 143860 002436E0 0400012E */  sltiu      $at, $s0, 0x4
     /* 143864 002436E4 04002010 */  beqz       $at, .L002436F8

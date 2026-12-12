@@ -499,6 +499,10 @@ void CPedSaveStructure::Extract(CPed *pPed)
         pPed->m_pLastEntryExit = NULL;
 }
 
+// Retail inlines both vehicle save-structure helpers into the overlay's vehicle serializers.
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(4)
 void CVehicleSaveStructure::Construct(CVehicle *pVehicle)
 {
     // PC reads the matrix without allocating one
@@ -529,6 +533,8 @@ void CVehicleSaveStructure::Extract(CVehicle *pVehicle)
     pVehicle->m_fBrakePedal = m_fBrakePedal;
     pVehicle->m_nVehicleFlags = m_nVehicleFlags;
 }
+
+#pragma pop
 
 void CPlayerPedDataSaveStructure::Construct(CPlayerPedData *pPlayerPedData)
 {
@@ -744,6 +750,10 @@ bool CPlayerPed::Load()
     PlayerPedDataSaveStructure.Extract(GetPlayerData());
     return true;
 }
+// The automobile serializers inline the vehicle routines and their save-structure helpers.
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(4)
 bool CVehicle::Save()
 {
     // PC sets the size before the structure's made
@@ -780,6 +790,8 @@ bool CAutomobile::Load()
     CGenericGameStorage::LoadDataFromWorkBuffer(&Damage, sizeof(Damage));
     return true;
 }
+
+#pragma pop
 
 bool CStreaming::Save()
 {
@@ -967,7 +979,24 @@ bool CPools::SaveObjectPool()
             ModelIndex = pObject->GetModelIndex();
             CGenericGameStorage::SaveDataToWorkBuffer(&PoolIndex, sizeof(PoolIndex));
             CGenericGameStorage::SaveDataToWorkBuffer(&ModelIndex, sizeof(ModelIndex));
-            pObject->Save();
+
+            int32 SizeOfSaveStructure = sizeof(CObjectSaveStructure);
+            CObjectSaveStructure ObjectSaveStructure;
+            ObjectSaveStructure.m_CompressedMatrix.CompressFromFullMatrix(pObject->GetMatrix());
+
+            ObjectSaveStructure.m_ObjMessage = pObject->ObjectMessage;
+            ObjectSaveStructure.m_ObjMessageAmount = pObject->ObjectMessageAmount;
+            ObjectSaveStructure.m_nEndOfLifeTime = pObject->m_nEndOfLifeTime;
+            ObjectSaveStructure.m_nEntityFlags = pObject->m_nFlags;
+
+            ObjectSaveStructure.m_pad = 0;
+
+            ObjectSaveStructure.m_nObjectFlags = pObject->m_nObjectFlags;
+            ObjectSaveStructure.m_ObjectCreatedBy = pObject->ObjectCreatedBy;
+            ObjectSaveStructure.m_CollisionDamageEffect = pObject->m_nCollisionDamageEffect;
+            ObjectSaveStructure.m_StoredCollisionDamageEffect = pObject->m_nStoredCollisionDamageEffect;
+            CGenericGameStorage::SaveDataToWorkBuffer(&SizeOfSaveStructure, sizeof(SizeOfSaveStructure));
+            CGenericGameStorage::SaveDataToWorkBuffer(&ObjectSaveStructure, sizeof(ObjectSaveStructure));
         }
     }
     return true;
@@ -993,7 +1022,23 @@ bool CPools::LoadObjectPool()
             CPopulation::ConvertToDummyObject(ms_pObjectPool->GetSlot(PoolIndex >> POOL_INDEX_SHIFT));
 
         pNewObject = new (PoolIndex) CObject(ModelIndex, false);
-        pNewObject->Load();
+
+        int32 SizeOfSaveStructure;
+        CObjectSaveStructure ObjectSaveStructure;
+        CGenericGameStorage::LoadDataFromWorkBuffer(&SizeOfSaveStructure, sizeof(SizeOfSaveStructure));
+        CGenericGameStorage::LoadDataFromWorkBuffer(&ObjectSaveStructure, sizeof(ObjectSaveStructure));
+        ObjectSaveStructure.m_CompressedMatrix.DecompressIntoFullMatrix(pNewObject->GetMatrix());
+
+        pNewObject->ObjectMessage = ObjectSaveStructure.m_ObjMessage;
+        pNewObject->ObjectMessageAmount = ObjectSaveStructure.m_ObjMessageAmount;
+        pNewObject->m_nEndOfLifeTime = ObjectSaveStructure.m_nEndOfLifeTime;
+        pNewObject->m_nFlags = ObjectSaveStructure.m_nEntityFlags;
+
+        pNewObject->m_nObjectFlags = ObjectSaveStructure.m_nObjectFlags;
+        pNewObject->ObjectCreatedBy = ObjectSaveStructure.m_ObjectCreatedBy;
+
+        pNewObject->m_nCollisionDamageEffect = ObjectSaveStructure.m_CollisionDamageEffect;
+        pNewObject->m_nStoredCollisionDamageEffect = ObjectSaveStructure.m_StoredCollisionDamageEffect;
         CWorld::Add(pNewObject);
     }
 
@@ -1421,12 +1466,14 @@ void CTheScripts::Load()
     uint8 TempBuffer[8];
     UInt32 StackPointer;
     UInt16 ScriptIndex;
-    Int32 ScriptSpaceIndex, BytesToLoad;
+    Int32 BytesToLoad, ScriptSpaceIndex;
 
     Init();
 
     CGenericGameStorage::LoadDataFromWorkBuffer(&NumberOfBytesForGlobalVariables,
                                                 sizeof(NumberOfBytesForGlobalVariables));
+
+    memcpy(TempBuffer, ScriptSpace, sizeof(TempBuffer));
 
     ScriptSpaceIndex = 0;
     BytesToLoad = NumberOfBytesForGlobalVariables;
