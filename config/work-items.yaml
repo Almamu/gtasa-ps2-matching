@@ -20,6 +20,14 @@
   end: 0x58BC80
   notes: >
     Two units: render, material and environment-map functions of a PS2 pipeline whose class isn't identified yet.
+- key: mpeg-decoder-controls
+  title: "MPEG overlay decoder control and state accessors"
+  target: mpeg
+  start: 0x00894358
+  end: 0x008947D8
+  notes: >-
+    The MPEG decoder's control entry points and state accessors. Match their implementations
+    against PAL retail using the PS2 SDK interface and the overlay's private state layout.
 - key: renderware
   title: "RenderWare 3.6 engine (gcc-built) 0x332A80–0x39B2F8"
   start: 0x332A80

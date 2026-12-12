@@ -20,7 +20,7 @@ glabel func_0089C410
     /* EAAC 0089C42C 2D800000 */   daddu     $s0, $zero, $zero
     /* EAB0 0089C430 07004014 */  bnez       $v0, .L0089C450
     /* EAB4 0089C434 2D202002 */   daddu     $a0, $s1, $zero
-    /* EAB8 0089C438 2251220C */  jal        func_00894488
+    /* EAB8 0089C438 2251220C */  jal        sceMpegIsRefBuffEmpty
     /* EABC 0089C43C 00000000 */   nop
     /* EAC0 0089C440 03004010 */  beqz       $v0, .L0089C450
     /* EAC4 0089C444 00000000 */   nop
