@@ -14490,32 +14490,23 @@ void CCamera::CamControl()
 
 }
 
-// PC's differences from Android's: fades are only processed while they run, the LOD and generation distances aren't
-// scaled further, the shake's force is scaled in place, the closest the camera may come to the player while
-// interpolating is a static (8ccf20, 1.3) and PC clears a flag of its own (b70143) when it isn't interpolating
 void CCamera::Process()
 {
     ResetMadeInvisibleObjects();
 
     CVector Right;
-    CVector FinalSource, FinalFront, FinalUp, DebugFinalSource, DebugFinalFront, DebugFinalUp, FudgedTargetCoors;
+    CVector FinalSource, FinalFront, FinalUp;
     CVector TestTempRight;
     CVector TempTargetWhenInterPol;
     UInt16 Random;
     UInt32 TimeInInterpolation;
-    float InterValue = 0.0f, CurrentShakeForce = 0.0f;
-    // libGTASA's DWARF puts both on one line (12326) and starts FinalFOV's location list at 1.0, as Android's text has it;
-    // with `FinalFOV = 1.0f` PC's function differs (cam2)
-    float FinalFOV = 0.0f, DebugFinalFOV = 1.0f;
+    float CurrentShakeForce = 0.0f;
+    float FinalFOV = 0.0f;
     float BetaBefore = 0.0f;
     float BetaAfter = 0.0f;
     float BetaDiff = 0.0f;
     static float MinDistCamAwayFromPlayWhenInter = 1.3f;
-    float Length = 0.0f;
-    // libGTASA's CCamera::Process has two static bools with no location (DIEs ahead of `this`):
-    // InterpolatorNotInitialised (:12318) and WasPreviouslyInterSyhonFollowPed (:12335, Android's unused local at
-    // 9405); this could be either, so it keeps an invented name
-    // real name unknown: PC only, cleared in CCamera::Process and never read (was unk_b70143)
+    // TODO(#705): Identify the flag cleared at 0x0021CE04.
     static bool bUnusedProcess;
     bool WasDoingACarLookThingy = false;
 
@@ -14614,46 +14605,41 @@ void CCamera::Process()
             FinalFront = Cams[ActiveCam].Front;
             FinalUp = Cams[ActiveCam].Up;
         }
-        bUnusedProcess = false;
         FinalFOV = Cams[ActiveCam].FOV;
+        bUnusedProcess = false;
     }
     else
     {
         float InterFraction = 0.0f;
         float TargetInterFraction = 0.0f;
-        float TempBeta = 0.0f;
-        float TemporaryDistanceGround = 0.0f;
-        CVector TempDistanceVec;
 
-        TimeInInterpolation = CTimer::GetTimeInMilliseconds() - m_uiTimeTransitionStart;
-        if (TimeInInterpolation >= m_uiTransitionDuration)
-            TimeInInterpolation = m_uiTransitionDuration;
+        TimeInInterpolation = MIN(CTimer::GetTimeInMilliseconds() - m_uiTimeTransitionStart, m_uiTransitionDuration);
         InterFraction = (float)TimeInInterpolation / m_uiTransitionDuration;
 
-        float TempInterValue = (float)TimeInInterpolation / m_uiTransitionDurationTargetCoors;
-        // Android's clamp written out, not CMaths::Clamp: cl writes out every inline a unit calls, and the original has
-        // no out-of-line Clamp in any object (LINK 7.0 keeps every one under /OPT:NOREF, #3736)
-        TargetInterFraction = TempInterValue < 0.0f ? 0.0f : (TempInterValue > 1.0f ? 1.0f : TempInterValue);
+        TargetInterFraction = (float)TimeInInterpolation / m_uiTransitionDurationTargetCoors;
+        if (TargetInterFraction < 0.0f)
+            TargetInterFraction = 0.0f;
+        else if (TargetInterFraction > 1.0f)
+            TargetInterFraction = 1.0f;
 
+        float TargetInterValue;
         if (TargetInterFraction <= m_fFractionInterToStopMovingTarget)
         {
-            if (m_fFractionInterToStopMovingTarget == 0.0f)
-                TempInterValue = 0.0f;
-            else
-                TempInterValue =
-                    (m_fFractionInterToStopMovingTarget - TargetInterFraction) / m_fFractionInterToStopMovingTarget;
-            float TargetInterValue = 0.5f - 0.5f * CMaths::Cos(TempInterValue * PI);
+            TargetInterValue = m_fFractionInterToStopMovingTarget == 0.0f
+                                       ? 0.0f
+                                       : (m_fFractionInterToStopMovingTarget - TargetInterFraction) /
+                                             m_fFractionInterToStopMovingTarget;
+            TargetInterValue = 0.5f - 0.5f * CMaths::Cos(TargetInterValue * PI);
             m_vecTargetWhenInterPol = m_cvecStartingTargetForInterPol + m_cvecTargetSpeedAtStartInter * TargetInterValue;
             TempTargetWhenInterPol = m_vecTargetWhenInterPol;
         }
         else if (TargetInterFraction > m_fFractionInterToStopMovingTarget)
         {
-            if (m_fFractionInterToStopCatchUpTarget == 0.0f)
-                TempInterValue = 1.0f;
-            else
-                TempInterValue =
-                    (TargetInterFraction - m_fFractionInterToStopMovingTarget) / m_fFractionInterToStopCatchUpTarget;
-            float TargetInterValue = 0.5f - 0.5f * CMaths::Cos(TempInterValue * PI);
+            TargetInterValue = m_fFractionInterToStopCatchUpTarget == 0.0f
+                                       ? 1.0f
+                                       : (TargetInterFraction - m_fFractionInterToStopMovingTarget) /
+                                             m_fFractionInterToStopCatchUpTarget;
+            TargetInterValue = 0.5f - 0.5f * CMaths::Cos(TargetInterValue * PI);
             if (m_fFractionInterToStopMovingTarget == 0.0f)
                 m_vecTargetWhenInterPol = m_cvecStartingTargetForInterPol;
             TempTargetWhenInterPol =
@@ -14661,13 +14647,13 @@ void CCamera::Process()
                 (Cams[ActiveCam].m_cvecTargetCoorsForFudgeInter - m_vecTargetWhenInterPol) * TargetInterValue;
         }
 
+        float InterValue;
         if (InterFraction <= m_fFractionInterToStopMoving)
         {
-            if (m_fFractionInterToStopMoving == 0.0f)
-                TempInterValue = 0.0f;
-            else
-                TempInterValue = (m_fFractionInterToStopMoving - InterFraction) / m_fFractionInterToStopMoving;
-            InterValue = 0.5f - 0.5f * CMaths::Cos(TempInterValue * PI);
+            InterValue = m_fFractionInterToStopMoving == 0.0f
+                                       ? 0.0f
+                                       : (m_fFractionInterToStopMoving - InterFraction) / m_fFractionInterToStopMoving;
+            InterValue = 0.5f - 0.5f * CMaths::Cos(InterValue * PI);
             m_vecSourceWhenInterPol = m_cvecStartingSourceForInterPol + m_cvecSourceSpeedAtStartInter * InterValue;
             if (m_bLookingAtPlayer)
             {
@@ -14682,7 +14668,7 @@ void CCamera::Process()
                 }
             }
             m_vecUpWhenInterPol = m_cvecStartingUpForInterPol + m_cvecUpSpeedAtStartInter * InterValue;
-            m_fFOVWhenInterPol = m_fStartingFOVForInterPol + (InterValue * m_fFOVSpeedAtStartInter);
+            m_fFOVWhenInterPol = m_fStartingFOVForInterPol + (m_fFOVSpeedAtStartInter * InterValue);
 
             FinalSource = m_vecSourceWhenInterPol;
             FinalFront = TempTargetWhenInterPol - FinalSource;
@@ -14698,33 +14684,31 @@ void CCamera::Process()
             {
                 FinalFront.Normalise();
                 FinalUp.Normalise();
-                Right = CrossProduct(FinalFront, FinalUp);
-                Right.Normalise();
-                FinalUp = CrossProduct(Right, FinalFront);
+                TestTempRight = CrossProduct(FinalFront, FinalUp);
+                TestTempRight.Normalise();
+                FinalUp = CrossProduct(TestTempRight, FinalFront);
                 FinalUp.Normalise();
             }
             else
             {
                 FinalFront.Normalise();
-                Right = CVector(-1.0f, 0.0f, 0.0f);
-                FinalUp = CrossProduct(FinalFront, Right);
+                TestTempRight = CVector(-1.0f, 0.0f, 0.0f);
+                FinalUp = CrossProduct(FinalFront, TestTempRight);
                 FinalUp.Normalise();
             }
             FinalFOV = m_fFOVWhenInterPol;
         }
         else if (InterFraction > m_fFractionInterToStopMoving && InterFraction <= 1.0f)
         {
-            if (m_fFractionInterToStopCatchUp == 0.0f)
-                TempInterValue = 1.0f;
-            else
-                TempInterValue = (InterFraction - m_fFractionInterToStopMoving) / m_fFractionInterToStopCatchUp;
-            InterValue = 0.5f - 0.5f * CMaths::Cos(TempInterValue * PI);
+            InterValue = m_fFractionInterToStopCatchUp == 0.0f
+                                       ? 1.0f
+                                       : (InterFraction - m_fFractionInterToStopMoving) / m_fFractionInterToStopCatchUp;
+            InterValue = 0.5f - 0.5f * CMaths::Cos(InterValue * PI);
 
             FinalSource = m_vecSourceWhenInterPol + (Cams[ActiveCam].Source - m_vecSourceWhenInterPol) * InterValue;
             if (m_bLookingAtPlayer)
             {
-                CVector TempForGroundDist;
-                TempForGroundDist = FinalSource - TempTargetWhenInterPol;
+                CVector TempForGroundDist = FinalSource - TempTargetWhenInterPol;
                 if (TempForGroundDist.Magnitude2D() < MinDistCamAwayFromPlayWhenInter)
                 {
                     float VecAngle = CGeneral::GetATanOfXY(TempForGroundDist.x, TempForGroundDist.y);
@@ -14734,8 +14718,9 @@ void CCamera::Process()
             }
             FinalFOV = m_fFOVWhenInterPol + InterValue * (Cams[ActiveCam].FOV - m_fFOVWhenInterPol);
             FinalUp = m_vecUpWhenInterPol + (Cams[ActiveCam].Up - m_vecUpWhenInterPol) * InterValue;
-            TempBeta = Cams[ActiveCam].m_fTrueBeta - m_fBetaWhenInterPol;
-            MakeAngleLessThan180(TempBeta);
+            // TODO(#705): Recover the original use of this interpolation angle (0x0021D82C).
+            BetaDiff = Cams[ActiveCam].m_fTrueBeta - m_fBetaWhenInterPol;
+            MakeAngleLessThan180(BetaDiff);
 
             FinalFront = TempTargetWhenInterPol - FinalSource;
             StoreValuesDuringInterPol(FinalSource, TempTargetWhenInterPol, FinalUp, FinalFOV);
@@ -14747,16 +14732,16 @@ void CCamera::Process()
             {
                 FinalFront.Normalise();
                 FinalUp.Normalise();
-                Right = CrossProduct(FinalFront, FinalUp);
-                Right.Normalise();
-                FinalUp = CrossProduct(Right, FinalFront);
+                TestTempRight = CrossProduct(FinalFront, FinalUp);
+                TestTempRight.Normalise();
+                FinalUp = CrossProduct(TestTempRight, FinalFront);
                 FinalUp.Normalise();
             }
             else
             {
                 FinalFront.Normalise();
-                Right = CVector(-1.0f, 0.0f, 0.0f);
-                FinalUp = CrossProduct(FinalFront, Right);
+                TestTempRight = CVector(-1.0f, 0.0f, 0.0f);
+                FinalUp = CrossProduct(FinalFront, TestTempRight);
                 FinalUp.Normalise();
             }
             FinalFOV = m_fFOVWhenInterPol;
@@ -14790,40 +14775,38 @@ void CCamera::Process()
         float drunk;
         drunk = CMBlur::Drunkness * -0.02f;
         float angle = DEGTORAD(DrunkRotation);
-        float CosAngle = CMaths::Cos(angle);
-        FinalSource.x += CosAngle * drunk;
-        float SinAngle = CMaths::Sin(angle);
-        FinalSource.z += SinAngle * drunk;
+        FinalSource.x += CMaths::Cos(angle) * drunk;
+        FinalSource.z += CMaths::Sin(angle) * drunk;
 
         FinalUp.Normalise();
         drunk = CMBlur::Drunkness * 0.05f;
-        FinalUp.x += CosAngle * drunk;
-        FinalUp.y += SinAngle * drunk;
+        FinalUp.x += CMaths::Cos(angle) * drunk;
+        FinalUp.y += CMaths::Sin(angle) * drunk;
         FinalUp.Normalise();
 
         FinalFront.Normalise();
         drunk = CMBlur::Drunkness * -0.1f;
-        FinalFront.x += CosAngle * drunk;
-        FinalFront.y += SinAngle * drunk;
+        FinalFront.x += CMaths::Cos(angle) * drunk;
+        FinalFront.y += CMaths::Sin(angle) * drunk;
         FinalFront.Normalise();
 
-        Right = CrossProduct(FinalFront, FinalUp);
-        Right.Normalise();
-        FinalUp = CrossProduct(Right, FinalFront);
+        TestTempRight = CrossProduct(FinalFront, FinalUp);
+        TestTempRight.Normalise();
+        FinalUp = CrossProduct(TestTempRight, FinalFront);
         FinalUp.Normalise();
 
         DrunkRotation += 5.0f;
     }
 
-    TestTempRight = CrossProduct(FinalUp, FinalFront);
+    Right = CrossProduct(FinalUp, FinalFront);
 
-    m_cameraMatrix.xx = TestTempRight.x;
+    m_cameraMatrix.xx = Right.x;
     m_cameraMatrix.xy = FinalFront.x;
     m_cameraMatrix.xz = FinalUp.x;
-    m_cameraMatrix.yx = TestTempRight.y;
+    m_cameraMatrix.yx = Right.y;
     m_cameraMatrix.yy = FinalFront.y;
     m_cameraMatrix.yz = FinalUp.y;
-    m_cameraMatrix.zx = TestTempRight.z;
+    m_cameraMatrix.zx = Right.z;
     m_cameraMatrix.zy = FinalFront.z;
     m_cameraMatrix.zz = FinalUp.z;
     m_cameraMatrix.tx = FinalSource.x;
@@ -14837,9 +14820,9 @@ void CCamera::Process()
     Random = CGeneral::GetRandomNumber();
     CurrentShakeForce *= 0.1f;
     // three 4-bit fields of the random number, each centred on 7, shake the three axes
-    m_cameraMatrix.tx += CurrentShakeForce * ((Random & 0xF) - 7);
-    m_cameraMatrix.ty += CurrentShakeForce * (((Random & 0xF0) >> 4) - 7);
-    m_cameraMatrix.tz += CurrentShakeForce * (((Random & 0xF00) >> 8) - 7);
+    m_cameraMatrix.tx += ((Random & 0xF) - 7) * CurrentShakeForce;
+    m_cameraMatrix.ty += (((Random & 0xF0) >> 4) - 7) * CurrentShakeForce;
+    m_cameraMatrix.tz += (((Random & 0xF00) >> 8) - 7) * CurrentShakeForce;
 
     if (CurrentShakeForce > 0.0f && GetBlurType() != 1)
     {
@@ -14861,9 +14844,9 @@ void CCamera::Process()
         bBlurSet = false;
     }
 
-    CDraw::SetFOV(FinalFOV);
-
     CalculateDerivedValues(false, true);
+
+    CDraw::SetFOV(FinalFOV);
 
     CopyCameraMatrixToRWCam(false);
 
@@ -14897,9 +14880,9 @@ void CCamera::Process()
         m_bJustInitalised = false;
     }
 
-    CVector DistDiff(m_cameraMatrix.tx - m_PreviousCameraPosition.x,
-                     m_cameraMatrix.ty - m_PreviousCameraPosition.y,
-                     m_cameraMatrix.tz - m_PreviousCameraPosition.z);
+    CVector DistDiff(GetMatrix().tx - m_PreviousCameraPosition.x,
+                     GetMatrix().ty - m_PreviousCameraPosition.y,
+                     GetMatrix().tz - m_PreviousCameraPosition.z);
     m_CameraSpeedSoFar += CMaths::Sqrt(DistDiff.x * DistDiff.x + DistDiff.y * DistDiff.y + DistDiff.z * DistDiff.z);
     m_iNumFramesSoFar++;
     if (m_iNumFramesSoFar == m_iWorkOutSpeedThisNumFrames)
@@ -14945,7 +14928,9 @@ void CCamera::Process()
     CVector TestPos = GetPosition() + 0.4f * GetForward();
     bool bWaterFound = CWaterLevel::GetWaterLevel(TestPos.x, TestPos.y, TestPos.z, &LocalWaterHeight, true, NULL);
 
-    if (bWaterFound && !(LocalWaterHeight < TestPos.z - 0.6f))
+    if (!bWaterFound || LocalWaterHeight < TestPos.z - 0.6f)
+        CWeather::UnderWaterness = 0.0f;
+    else
     {
         CWeather::WaterDepth = MAX(0.0f, LocalWaterHeight - TestPos.z);
         if (LocalWaterHeight > TestPos.z + 0.6f)
@@ -14953,8 +14938,6 @@ void CCamera::Process()
         else
             CWeather::UnderWaterness = 1.0f - (TestPos.z - (LocalWaterHeight - 0.6f)) / 1.2f;
     }
-    else
-        CWeather::UnderWaterness = 0.0f;
 }
 
 void CCamera::ProcessObbeCinemaCameraTrain()
