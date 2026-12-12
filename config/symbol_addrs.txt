@@ -292,3 +292,6 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
+
+// The CText constructor used by the static initializer for TheText at 0x006586E0.
+__ct__5CTextFv = 0x0018F000; // type:func
