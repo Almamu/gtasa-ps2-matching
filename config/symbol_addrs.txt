@@ -492,6 +492,14 @@ SetVehicleEnvironmentTexture__FP10RpMaterialP9RwTexture = 0x003C8FF0; // type:fu
 SetVehicleSpecularTexture__FP10RpMaterialP9RwTexture = 0x003C9000; // type:func
 SetFxSpecTexture__24CCustomCarEnvMapPipelineFP10RpMaterialP9RwTexture = 0x00507DF0; // type:func
 
+// Building material pipeline callbacks. Names invented.
+SetBuildingVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex = 0x004BE940; // type:func
+BuildingMeshInstanceTest__FP16RxPS2AllPipeData = 0x004BF7A0; // type:func
+BuildingPostMesh__FP16RxPS2AllPipeData = 0x004BF7B0; // type:func
+SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex = 0x004CE360; // type:func
+BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData = 0x004CF310; // type:func
+BuildingDayNightPostMesh__FP16RxPS2AllPipeData = 0x004CF320; // type:func
+
 // Sets ADC flags in the car mesh vertex stream. Name invented.
 SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func
 

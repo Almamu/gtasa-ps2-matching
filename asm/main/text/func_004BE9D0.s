@@ -381,7 +381,7 @@ glabel func_004BE9D0
     /* 3BF0C8 004BEF48 5400268E */  lw         $a2, 0x54($s1)
     /* 3BF0CC 004BEF4C 2D204002 */  daddu      $a0, $s2, $zero
     /* 3BF0D0 004BEF50 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3BF0D4 004BEF54 50FA120C */  jal        func_004BE940
+    /* 3BF0D4 004BEF54 50FA120C */  jal        SetBuildingVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex
     /* 3BF0D8 004BEF58 2D380002 */   daddu     $a3, $s0, $zero
     /* 3BF0DC 004BEF5C 00000000 */  nop
   .L004BEF60:
