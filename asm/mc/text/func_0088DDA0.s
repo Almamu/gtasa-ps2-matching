@@ -108,7 +108,7 @@ glabel func_0088DDA0
     /* 580 0088DF00 000023A2 */   sb        $v1, 0x0($s1)
     /* 584 0088DF04 00000000 */  nop
   jlabel .L0088DF08
-    /* 588 0088DF08 D059220C */  jal        func_00896740
+    /* 588 0088DF08 D059220C */  jal        Load__11CTheScriptsFv
     /* 58C 0088DF0C 00000000 */   nop
     /* 590 0088DF10 71000010 */  b          .L0088E0D8
     /* 594 0088DF14 00000000 */   nop
@@ -117,7 +117,7 @@ glabel func_0088DDA0
     /* 59C 0088DF1C 00000000 */   nop
     /* 5A0 0088DF20 05004010 */  beqz       $v0, .L0088DF38
     /* 5A4 0088DF24 00000000 */   nop
-    /* 5A8 0088DF28 8C55220C */  jal        func_00895630
+    /* 5A8 0088DF28 8C55220C */  jal        LoadObjectPool__6CPoolsFv
     /* 5AC 0088DF2C 00000000 */   nop
     /* 5B0 0088DF30 03000010 */  b          .L0088DF40
     /* 5B4 0088DF34 FF004230 */   andi      $v0, $v0, 0xFF

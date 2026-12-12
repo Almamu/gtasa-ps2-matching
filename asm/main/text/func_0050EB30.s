@@ -620,7 +620,7 @@ glabel func_0050EB30
     /* 40F5E8 0050F468 5400268E */  lw         $a2, 0x54($s1)
     /* 40F5EC 0050F46C 2D204002 */  daddu      $a0, $s2, $zero
     /* 40F5F0 0050F470 2D284000 */  daddu      $a1, $v0, $zero
-    /* 40F5F4 0050F474 A83A140C */  jal        func_0050EAA0
+    /* 40F5F4 0050F474 A83A140C */  jal        SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex
     /* 40F5F8 0050F478 2D380002 */   daddu     $a3, $s0, $zero
     /* 40F5FC 0050F47C 00000000 */  nop
   .L0050F480:

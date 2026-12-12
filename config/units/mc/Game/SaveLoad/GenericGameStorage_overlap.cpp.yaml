@@ -5,6 +5,7 @@ matched:
 - CheckSlotDataValid__19CGenericGameStorageFi
 - CloseFile__19CGenericGameStorageFv
 - GenericSave__19CGenericGameStorageFv
+- GetCurrentVersionNumber__19CGenericGameStorageFv
 - GetNameOfSavedGame__19CGenericGameStorageFi
 - LoadWorkBuffer__19CGenericGameStorageFv
 - MakeValidSaveName__19CGenericGameStorageFi
@@ -35,6 +36,7 @@ constants:
   ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError+0x2e8: 0x00898F20
   ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError+0x308: 0x00898F40
 shared:
+  GetCurrentVersionNumber__19CGenericGameStorageFv+0x4: 0x0066AB98
   MakeValidSaveName__19CGenericGameStorageFi+0xc: 0x0066AB78
   MakeValidSaveName__19CGenericGameStorageFi+0x60: 0x0066AB80
   MakeValidSaveName__19CGenericGameStorageFi+0x74: 0x0066AB88

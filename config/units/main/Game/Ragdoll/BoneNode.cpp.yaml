@@ -1,6 +1,7 @@
 src: src/Game/Ragdoll/BoneNode.cpp
 matched:
 - AddChild__10BoneNode_cFP10BoneNode_c
+- BlendKeyframe__10BoneNode_cFf
 - CalcWldMat__10BoneNode_cFP11RwMatrixTag
 - ClampLimitsCurrent__10BoneNode_cFUcUcUc
 - ClampLimitsDefault__10BoneNode_cFUcUcUc
