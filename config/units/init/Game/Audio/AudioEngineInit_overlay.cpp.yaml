@@ -21,6 +21,7 @@ matched:
 - StaticInitialise__23CAEExplosionAudioEntityFv
 - StaticInitialise__23CAEPedSpeechAudioEntityFv
 - StaticInitialise__25CAEWaterCannonAudioEntityFv
+- StaticInitialise__27CAEPoliceScannerAudioEntityFv
 - __ct__25CAEPhysicallyPlayingSoundFv
 constants:
   Initialise__12CAudioEngineFv+0xf0: 0x008A4640

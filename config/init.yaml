@@ -184,6 +184,8 @@ segments:
       - [0x13FE0, asm, text/func_008A1960]
       - [0x14030, asm, text/func_008A19B0]
       - [0x140E0, asm, text/func_008A1A60]
+      # Keep the extra zero-filled block after the final function in the init text segment.
+      - [0x14100, asm, text/init_text_padding]
       - [0x14180, rodata, data/D_008A1B00]
       - [0x141A0, rodata, data/D_008A1B20]
       - [0x141B0, rodata, data/D_008A1B30]
