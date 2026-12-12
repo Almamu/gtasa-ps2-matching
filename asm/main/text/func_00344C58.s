@@ -138,12 +138,12 @@ glabel func_00344C58
     /* 244FB4 00344E34 E40B0D0C */  jal        RwRasterDestroy
     /* 244FB8 00344E38 2D202002 */   daddu     $a0, $s1, $zero
   .L00344E3C:
-    /* 244FBC 00344E3C 4C070D0C */  jal        func_00341D30
+    /* 244FBC 00344E3C 4C070D0C */  jal        RwImageDestroy
     /* 244FC0 00344E40 3006A48F */   lw        $a0, 0x630($sp)
     /* 244FC4 00344E44 19000010 */  b          .L00344EAC
     /* 244FC8 00344E48 2D100000 */   daddu     $v0, $zero, $zero
   .L00344E4C:
-    /* 244FCC 00344E4C 4C070D0C */  jal        func_00341D30
+    /* 244FCC 00344E4C 4C070D0C */  jal        RwImageDestroy
     /* 244FD0 00344E50 3006A48F */   lw        $a0, 0x630($sp)
     /* 244FD4 00344E54 42190D0C */  jal        RwTextureCreate
     /* 244FD8 00344E58 2D202002 */   daddu     $a0, $s1, $zero

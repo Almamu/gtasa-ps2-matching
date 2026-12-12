@@ -35,7 +35,7 @@ glabel func_003417E8
     /* 2419BC 0034183C CEDE0C0C */  jal        RwStreamRead
     /* 2419C0 00341840 8200103C */   lui       $s0, %hi(ourGlobals)
     /* 2419C4 00341844 2DB00002 */  daddu      $s6, $s0, $zero
-    /* 2419C8 00341848 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
+    /* 2419C8 00341848 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 2419CC 0034184C B0501026 */  addiu      $s0, $s0, %lo(ourGlobals)
     /* 2419D0 00341850 4401028E */  lw         $v0, 0x144($s0)
     /* 2419D4 00341854 0300053C */  lui        $a1, (0x30018 >> 16)
@@ -48,10 +48,10 @@ glabel func_003417E8
     /* 2419F0 00341870 0800B48F */   lw        $s4, 0x8($sp)
     /* 2419F4 00341874 2D804000 */  daddu      $s0, $v0, $zero
     /* 2419F8 00341878 0B000012 */  beqz       $s0, .L003418A8
-    /* 2419FC 0034187C 6000043C */   lui       $a0, %hi(D_006003D0)
+    /* 2419FC 0034187C 6000043C */   lui       $a0, %hi(imageTKList)
     /* 241A00 00341880 040011AE */  sw         $s1, 0x4($s0)
     /* 241A04 00341884 080013AE */  sw         $s3, 0x8($s0)
-    /* 241A08 00341888 D0038424 */  addiu      $a0, $a0, %lo(D_006003D0)
+    /* 241A08 00341888 D0038424 */  addiu      $a0, $a0, %lo(imageTKList)
     /* 241A0C 0034188C 0C0014AE */  sw         $s4, 0xC($s0)
     /* 241A10 00341890 2D280002 */  daddu      $a1, $s0, $zero
     /* 241A14 00341894 140000AE */  sw         $zero, 0x14($s0)
