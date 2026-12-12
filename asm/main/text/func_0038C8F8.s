@@ -16,7 +16,7 @@ glabel func_0038C8F8
     /* 28CA84 0038C904 48280E0C */  jal        RpWorldSectorGetWorld
     /* 28CA88 0038C908 2D808000 */   daddu     $s0, $a0, $zero
     /* 28CA8C 0038C90C 7800048E */  lw         $a0, 0x78($s0)
-    /* 28CA90 0038C910 4AFF0D0C */  jal        func_0037FD28
+    /* 28CA90 0038C910 4AFF0D0C */  jal        _rpMeshSize
     /* 28CA94 0038C914 2D284000 */   daddu     $a1, $v0, $zero
     /* 28CA98 0038C918 1000B07B */  lq         $s0, 0x10($sp)
     /* 28CA9C 0038C91C 0000BFDF */  ld         $ra, 0x0($sp)

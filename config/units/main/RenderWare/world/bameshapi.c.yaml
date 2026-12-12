@@ -1,0 +1,7 @@
+src: src/RenderWare/world/bameshapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rpMeshGetNextSerialNumber
+- _rpMeshHeaderCreate
+- _rpMeshHeaderDestroy
+- _rpMeshSize
