@@ -22,17 +22,17 @@ glabel func_00342DA8
     /* 242F4C 00342DCC 21205000 */  addu       $a0, $v0, $s0
     /* 242F50 00342DD0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 242F54 00342DD4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 242F58 00342DD8 701082AF */  sw         $v0, %gp_rel(D_0066C260)($gp)
+    /* 242F58 00342DD8 701082AF */  sw         $v0, %gp_rel(rasterModule)($gp)
     /* 242F5C 00342DDC 9A39150C */  jal        memset
     /* 242F60 00342DE0 D4FF1126 */   addiu     $s1, $s0, -0x2C
-    /* 242F64 00342DE4 7010838F */  lw         $v1, %gp_rel(D_0066C260)($gp)
-    /* 242F68 00342DE8 6000023C */  lui        $v0, %hi(D_006003E8)
-    /* 242F6C 00342DEC E803448C */  lw         $a0, %lo(D_006003E8)($v0)
+    /* 242F64 00342DE4 7010838F */  lw         $v1, %gp_rel(rasterModule)($gp)
+    /* 242F68 00342DE8 6000023C */  lui        $v0, %hi(rasterTKList)
+    /* 242F6C 00342DEC E803448C */  lw         $a0, %lo(rasterTKList)($v0)
     /* 242F70 00342DF0 80000624 */  addiu      $a2, $zero, 0x80
     /* 242F74 00342DF4 21807000 */  addu       $s0, $v1, $s0
-    /* 242F78 00342DF8 94C7858F */  lw         $a1, %gp_rel(D_00667984)($gp)
+    /* 242F78 00342DF8 94C7858F */  lw         $a1, %gp_rel(_rwRasterFreeListBlockSize)($gp)
     /* 242F7C 00342DFC 21187100 */  addu       $v1, $v1, $s1
-    /* 242F80 00342E00 98C7878F */  lw         $a3, %gp_rel(D_00667988)($gp)
+    /* 242F80 00342E00 98C7878F */  lw         $a3, %gp_rel(_rwRasterFreeListPreallocBlocks)($gp)
     /* 242F84 00342E04 4D0066A0 */  sb         $a2, 0x4D($v1)
     /* 242F88 00342E08 8300083C */  lui        $t0, %hi(D_00829128)
     /* 242F8C 00342E0C 0400093C */  lui        $t1, (0x40407 >> 16)
@@ -48,13 +48,13 @@ glabel func_00342DA8
     /* 242FB4 00342E34 4C0060A0 */  sb         $zero, 0x4C($v1)
     /* 242FB8 00342E38 4ED70C0C */  jal        func_00335D38
     /* 242FBC 00342E3C 280060AC */   sw        $zero, 0x28($v1)
-    /* 242FC0 00342E40 7010838F */  lw         $v1, %gp_rel(D_0066C260)($gp)
+    /* 242FC0 00342E40 7010838F */  lw         $v1, %gp_rel(rasterModule)($gp)
     /* 242FC4 00342E44 21187100 */  addu       $v1, $v1, $s1
     /* 242FC8 00342E48 06004010 */  beqz       $v0, .L00342E64
     /* 242FCC 00342E4C 600062AC */   sw        $v0, 0x60($v1)
-    /* 242FD0 00342E50 7410838F */  lw         $v1, %gp_rel(D_0066C264)($gp)
+    /* 242FD0 00342E50 7410838F */  lw         $v1, %gp_rel(rasterModule + 0x4)($gp)
     /* 242FD4 00342E54 01006324 */  addiu      $v1, $v1, 0x1
-    /* 242FD8 00342E58 741083AF */  sw         $v1, %gp_rel(D_0066C264)($gp)
+    /* 242FD8 00342E58 741083AF */  sw         $v1, %gp_rel(rasterModule + 0x4)($gp)
     /* 242FDC 00342E5C 02000010 */  b          .L00342E68
     /* 242FE0 00342E60 2D104002 */   daddu     $v0, $s2, $zero
   .L00342E64:

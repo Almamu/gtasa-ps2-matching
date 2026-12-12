@@ -58718,8 +58718,7 @@ SECTIONS
         build/asm/main/data/sbss/frameModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C258.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C25C.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C260.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C264.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/rasterModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/textureModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C270.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C274.sbss.s.o(.sbss);

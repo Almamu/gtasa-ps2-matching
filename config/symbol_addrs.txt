@@ -693,6 +693,26 @@ RwErrorGet = 0x00333260; // type:func
 func_003332A0 = 0x003332A0; // type:func
 errorModule = 0x0066C208; // size:0x8
 
+// RenderWare raster API.
+RwRasterSetFreeListCreateParams = 0x00342E80; // type:func
+RwRasterGetOffset = 0x00343000; // type:func
+RwRasterGetNumLevels = 0x00343018; // type:func
+RwRasterRenderFast = 0x00343108; // type:func
+RwRasterRender = 0x00343148; // type:func
+RwRasterRenderScaled = 0x00343188; // type:func
+RwRasterGetCurrentContext = 0x003432A8; // type:func
+RwRasterClear = 0x003432D0; // type:func
+RwRasterClearRect = 0x00343348; // type:func
+RwRasterShowRaster = 0x00343378; // type:func
+RwRasterRegisterPlugin = 0x003434E0; // type:func
+RwRasterGetPluginOffset = 0x00343528; // type:func
+RwRasterValidatePlugins = 0x00343550; // type:func
+_rwRasterClose = 0x00343558; // type:func
+rasterTKList = 0x006003E8; // size:0x18
+_rwRasterFreeListBlockSize = 0x00667984; // type:s32
+_rwRasterFreeListPreallocBlocks = 0x00667988; // type:s32
+rasterModule = 0x0066C260; // size:0x8
+
 // RenderWare memory module and default C library allocators.
 RwOsGetMemoryInterface = 0x00336508; // type:func
 RwFreeListSetFlags = 0x003365F0; // type:func

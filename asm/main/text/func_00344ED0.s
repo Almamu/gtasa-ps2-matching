@@ -136,7 +136,7 @@ glabel func_00344ED0
     /* 24522C 003450AC 00000000 */   nop
   .L003450B0:
     /* 245230 003450B0 2D206002 */  daddu      $a0, $s3, $zero
-    /* 245234 003450B4 060C0D0C */  jal        func_00343018
+    /* 245234 003450B4 060C0D0C */  jal        RwRasterGetNumLevels
     /* 245238 003450B8 01001224 */   addiu     $s2, $zero, 0x1
     /* 24523C 003450BC 2DA04000 */  daddu      $s4, $v0, $zero
     /* 245240 003450C0 2A105402 */  slt        $v0, $s2, $s4
