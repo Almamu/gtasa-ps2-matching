@@ -784,7 +784,8 @@ void CAEPedAudioEntity::HandlePedHit(tAudioEvent AudioEvent, CPhysical *pTargetP
     // goggles, and the offsets (or bank slot) are set before the sound that goes with them. AttackedSoundID isn't set
     // to -1 up front either: each path that plays no hit sets it (the -1 isn't in a register until the paths below,
     // while the register that ends up holding it is busy with ENTITY_TYPE_PED's 3, which the chainsaw's bank slot reuses).
-    switch (pWeapon->m_eWeaponType)
+    const eWeaponType weaponType = pWeapon->m_eWeaponType;
+    switch (weaponType)
     {
     case WEAPONTYPE_UNARMED:
     case WEAPONTYPE_NIGHTVISION:
@@ -859,24 +860,26 @@ void CAEPedAudioEntity::HandlePedHit(tAudioEvent AudioEvent, CPhysical *pTargetP
         switch (AudioEvent)
         {
         case AUDIO_EVENT_PED_HIT_HIGH:
-            switch (pWeapon->m_eWeaponType)
+            switch (weaponType)
             {
             case WEAPONTYPE_KNIFE:
             case WEAPONTYPE_KATANA:
                 AttackingSoundID = -1;
                 AttackedSoundID = SND_GENRL_WEAPONS_STAB;
-                fAttackedVolumeOffset = -9.0f;
+                fAttackedVolumeOffset -= 6.0f;
                 break;
             case WEAPONTYPE_CHAINSAW:
-                AttackingSoundID = -1;
                 if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_BULLET_HITS, SND_BANK_SLOT_BULLET_HITS))
                 {
+                    AttackingSoundID = -1;
                     AttackedBankSlotID = SND_BANK_SLOT_BULLET_HITS;
                     AttackedSoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULPED1L,
                                                                               SND_GENRL_BULLET_HITS_BULPED3L);
                 }
                 else
-                    AttackedSoundID = -1;
+                {
+                    AttackedSoundID = AttackingSoundID = -1;
+                }
                 break;
             case WEAPONTYPE_FLOWERS:
                 AttackedSoundID = -1;
@@ -899,24 +902,26 @@ void CAEPedAudioEntity::HandlePedHit(tAudioEvent AudioEvent, CPhysical *pTargetP
             }
             break;
         case AUDIO_EVENT_PED_HIT_LOW:
-            switch (pWeapon->m_eWeaponType)
+            switch (weaponType)
             {
             case WEAPONTYPE_KNIFE:
             case WEAPONTYPE_KATANA:
                 AttackingSoundID = -1;
                 AttackedSoundID = SND_GENRL_WEAPONS_STAB;
-                fAttackedVolumeOffset = -9.0f;
+                fAttackedVolumeOffset -= 6.0f;
                 break;
             case WEAPONTYPE_CHAINSAW:
-                AttackingSoundID = -1;
                 if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_BULLET_HITS, SND_BANK_SLOT_BULLET_HITS))
                 {
+                    AttackingSoundID = -1;
                     AttackedBankSlotID = SND_BANK_SLOT_BULLET_HITS;
                     AttackedSoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULPED1L,
                                                                               SND_GENRL_BULLET_HITS_BULPED3L);
                 }
                 else
-                    AttackedSoundID = -1;
+                {
+                    AttackedSoundID = AttackingSoundID = -1;
+                }
                 break;
             case WEAPONTYPE_FLOWERS:
                 AttackedSoundID = -1;
@@ -939,24 +944,26 @@ void CAEPedAudioEntity::HandlePedHit(tAudioEvent AudioEvent, CPhysical *pTargetP
             }
             break;
         case AUDIO_EVENT_PED_HIT_GROUND:
-            switch (pWeapon->m_eWeaponType)
+            switch (weaponType)
             {
             case WEAPONTYPE_KNIFE:
             case WEAPONTYPE_KATANA:
                 AttackingSoundID = -1;
                 AttackedSoundID = SND_GENRL_WEAPONS_STAB;
-                fAttackedVolumeOffset = -9.0f;
+                fAttackedVolumeOffset -= 6.0f;
                 break;
             case WEAPONTYPE_CHAINSAW:
-                AttackingSoundID = -1;
                 if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_BULLET_HITS, SND_BANK_SLOT_BULLET_HITS))
                 {
+                    AttackingSoundID = -1;
                     AttackedBankSlotID = SND_BANK_SLOT_BULLET_HITS;
                     AttackedSoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_BULLET_HITS_BULPED1L,
                                                                               SND_GENRL_BULLET_HITS_BULPED3L);
                 }
                 else
-                    AttackedSoundID = -1;
+                {
+                    AttackedSoundID = AttackingSoundID = -1;
+                }
                 break;
             case WEAPONTYPE_FLOWERS:
                 AttackedSoundID = -1;
@@ -964,19 +971,19 @@ void CAEPedAudioEntity::HandlePedHit(tAudioEvent AudioEvent, CPhysical *pTargetP
             case WEAPONTYPE_BASEBALLBAT:
                 fAttackingVolumeOffset = -10.0f;
                 AttackedSoundID = SND_GENRL_WEAPONS_STOMP1;
-                fAttackedVolumeOffset = -6.0f;
+                fAttackedVolumeOffset -= 3.0f;
                 break;
             default:
                 fAttackingVolumeOffset = -15.0f;
                 AttackedSoundID = SND_GENRL_WEAPONS_STOMP1;
-                fAttackedVolumeOffset = -6.0f;
+                fAttackedVolumeOffset -= 3.0f;
                 break;
             }
             break;
         case AUDIO_EVENT_PED_HIT_GROUND_KICK:
             AttackingSoundID = -1;
             AttackedSoundID = SND_GENRL_WEAPONS_STOMP1;
-            fAttackedVolumeOffset = -6.0f;
+            fAttackedVolumeOffset -= 3.0f;
             break;
         case AUDIO_EVENT_PED_HIT_HIGH_UNARMED:
         case AUDIO_EVENT_PED_HIT_MARTIAL_PUNCH:
@@ -1001,28 +1008,32 @@ void CAEPedAudioEntity::HandlePedHit(tAudioEvent AudioEvent, CPhysical *pTargetP
     }
     else
     {
+        // The PS2 collision paths use the struck entity's position (0x0055E4E4, 0x0055E538, 0x0055E59C).
         AttackedSoundID = -1;
         switch (AudioEvent)
         {
         case AUDIO_EVENT_PED_HIT_HIGH:
         case AUDIO_EVENT_PED_HIT_LOW:
         case AUDIO_EVENT_PED_HIT_GROUND:
+            if (weaponType == WEAPONTYPE_FLOWERS)
+                break;
             fAttackingVolumeOffset = CAECollisionAudioEntity::GetSurfaceHardnessVolumeOffset(TargetSurfaceType);
             AudioEngine.ReportCollision(m_pParentPed, pTargetPhysical, SURFACE_TYPE_PED, TargetSurfaceType,
-                                        m_pParentPed->GetPosition(), NULL, 1.0f, 1.0f, true, false);
+                                        pTargetPhysical->GetPosition(), NULL, 1.0f, 1.0f, true, false);
             break;
         case AUDIO_EVENT_PED_HIT_GROUND_KICK:
         case AUDIO_EVENT_PED_HIT_MARTIAL_KICK:
+            AttackingSoundID = AttackedSoundID;
             AudioEngine.ReportCollision(m_pParentPed, pTargetPhysical, SURFACE_TYPE_PED, TargetSurfaceType,
-                                        m_pParentPed->GetPosition(), NULL, 1.0f, 1.0f, true, false);
-            return;
+                                        pTargetPhysical->GetPosition(), NULL, 1.0f, 1.0f, true, false);
+            break;
         case AUDIO_EVENT_PED_HIT_HIGH_UNARMED:
         case AUDIO_EVENT_PED_HIT_LOW_UNARMED:
         case AUDIO_EVENT_PED_HIT_MARTIAL_PUNCH:
             AttackingSoundID = SND_GENRL_WEAPONS_KNUCKLE;
             fAttackingVolumeOffset = CAECollisionAudioEntity::GetSurfaceHardnessVolumeOffset(TargetSurfaceType);
             AudioEngine.ReportCollision(m_pParentPed, pTargetPhysical, SURFACE_TYPE_PED, TargetSurfaceType,
-                                        m_pParentPed->GetPosition(), NULL, 1.0f, 1.0f, true, false);
+                                        pTargetPhysical->GetPosition(), NULL, 1.0f, 1.0f, true, false);
             break;
         }
     }
