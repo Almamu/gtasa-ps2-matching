@@ -50,6 +50,7 @@ LoadVehicleUpgrades__17CVehicleModelInfoFv = 0x00894D10; // type:func
 LoadVehicleColours__17CVehicleModelInfoFv = 0x00895040; // type:func
 SetDirtPaletteBank__FPUiUcPCUiPCUi = 0x00895590; // type:func
 BlendDirtPalette__FPUiPCUiUiii = 0x00895720; // type:func
+BrightenDirtPalette__FPUiPCUif = 0x00895A30; // type:func
 FindPedRaceFromName__11CPopulationFPc = 0x00895C60; // type:func
 InitialiseDirtTexture__14CCarFXRendererFv = 0x00895D10; // type:func
 Init__20CLinkList_LT_P7CEntity_GT_Fi = 0x00896010; // type:func

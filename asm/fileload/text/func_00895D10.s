@@ -142,7 +142,7 @@ glabel InitialiseDirtTexture__14CCarFXRendererFv
     /* 856C 00895EEC 8042033C */  lui        $v1, (0x42800000 >> 16)
     /* 8570 00895EF0 2D28E002 */  daddu      $a1, $s7, $zero
     /* 8574 00895EF4 00608344 */  mtc1       $v1, $f12
-    /* 8578 00895EF8 8C56220C */  jal        func_00895A30
+    /* 8578 00895EF8 8C56220C */  jal        BrightenDirtPalette__FPUiPCUif
     /* 857C 00895EFC 1001A427 */   addiu     $a0, $sp, 0x110
     /* 8580 00895F00 1001AD27 */  addiu      $t5, $sp, 0x110
     /* 8584 00895F04 0F000C24 */  addiu      $t4, $zero, 0xF

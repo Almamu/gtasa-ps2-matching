@@ -2840,6 +2840,26 @@ void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int ste
     }
 }
 
+void BrightenDirtPalette(uint32 *dest, const uint32 *source, float offset)
+{
+    for (int i = 0; i < 16; ++i)
+    {
+        const uint32 color = *source;
+        const float alpha = float((color >> 24) & 255);
+        const float blue = float((color >> 16) & 255) + offset;
+        const float green = float((color >> 8) & 255) + offset;
+        const float red = float(color & 255) + offset;
+
+        const uint32 a = (uint8)uint32(alpha > 255.0f ? 255.0f : alpha);
+        const uint32 b = (uint8)uint32(blue > 255.0f ? 255.0f : blue);
+        const uint32 g = (uint8)uint32(green > 255.0f ? 255.0f : green);
+        const uint32 r = (uint8)uint32(red > 255.0f ? 255.0f : red);
+        *dest = (a << 24) | (b << 16) | (g << 8) | r;
+        ++source;
+        ++dest;
+    }
+}
+
 // TODO(#395): Verify the retail optimizer settings for the palette pointer advances.
 #pragma push
 #pragma opt_propagation off
