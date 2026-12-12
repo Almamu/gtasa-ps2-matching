@@ -457,7 +457,7 @@ glabel func_00506DE0
     /* 4075DC 0050745C BC01A0E7 */   swc1      $f0, 0x1BC($sp)
     /* 4075E0 00507460 2D208002 */  daddu      $a0, $s4, $zero
     /* 4075E4 00507464 3001A527 */  addiu      $a1, $sp, 0x130
-    /* 4075E8 00507468 F41A140C */  jal        func_00506BD0
+    /* 4075E8 00507468 F41A140C */  jal        GetCameraSpaceEnvMapLighting__FPC16RxPS2AllPipeDataP11RwMatrixTagP5RwV4d
     /* 4075EC 0050746C 2001A627 */   addiu     $a2, $sp, 0x120
     /* 4075F0 00507470 B81F140C */  jal        GetFxSpecSpecularity__24CCustomCarEnvMapPipelineFP10RpMaterial
     /* 4075F4 00507474 2D20C002 */   daddu     $a0, $s6, $zero

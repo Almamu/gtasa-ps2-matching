@@ -73,7 +73,7 @@ RwBool InitialiseVehicleRendererPS2Texture()
 // Wrapper names inferred from the calls at 0x003C8FF0 and 0x003C9000.
 void SetVehicleEnvironmentTexture(RpMaterial *pMaterial, RwTexture *pTexture);
 void SetVehicleSpecularTexture(RpMaterial *pMaterial, RwTexture *pTexture);
-extern "C" RwBool func_00507F10(RpMaterial *);
+RpMaterial *SetVehicleEnvMapMaterialPipeline(RpMaterial *pMaterial);
 
 // Real name unknown (invented): the PS2 vehicle renderer's material callback (0x003C8DE0).
 RpMaterial *VehicleRendererPS2MaterialSetupCB(RpMaterial *pMaterial, void *data)
@@ -82,7 +82,7 @@ RpMaterial *VehicleRendererPS2MaterialSetupCB(RpMaterial *pMaterial, void *data)
     {
         SetVehicleEnvironmentTexture(pMaterial, NULL);
         SetVehicleSpecularTexture(pMaterial, NULL);
-        if (!func_00507F10(pMaterial))
+        if (!SetVehicleEnvMapMaterialPipeline(pMaterial))
             CVehiclePipelinePS2::CustomPipeMaterialSetup(pMaterial);
 
         if (pMaterial->texture &&

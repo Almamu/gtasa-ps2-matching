@@ -38,9 +38,14 @@ RxPipeline *CCustomCarEnvMapPipeline::ObjPipeline;
 CustomEnvMapPipeMaterialData CCustomCarEnvMapPipeline::fakeEnvMapPipeMatData;
 // (the PC's specularLight, a D3DLIGHT9, is gone: Direct3D only)
 
-// The PS2's: what PreRenderUpdate works out each frame for the pipeline's render callback (0x506DE0). Names invented
-static RwMatrix invCameraMatrix;  // 0x8646E0: the camera's LTM, inverted
-static RwV3d lightDirection;  // 0x864720: the directional light's, in the camera's space
+// The car environment-map callback reuses the camera-space light data (0x00506C08).
+struct EnvMapCameraData
+{
+    RwMatrix inverseMatrix;
+    RwV3d lightDirection;
+};
+
+static EnvMapCameraData envMapCamera;  // 0x008646E0, inferred name
 static RwMatrix invEnvMapMatrix1;  // 0x864730: the two frames' LTMs, inverted
 static RwMatrix invEnvMapMatrix2;  // 0x864770
 // the frames CCustomBuildingPipeline::CreatePipe (init overlay) makes: one turned by 33, -33 and 66 degrees, one
@@ -48,15 +53,14 @@ static RwMatrix invEnvMapMatrix2;  // 0x864770
 extern RwFrame *D_0066C760;
 extern RwFrame *D_0066C770;
 
-// 0x506490. Doesn't match yet: the original keeps &lightDirection in $s0 across RwV3dTransformVector, where this
-// materialises it again for each call (a pointer local, an inline helper and other flags give the same)
 void CCustomCarEnvMapPipeline::PreRenderUpdate()
 {
-    RwMatrixInvert(&invCameraMatrix, RwFrameGetLTM(RwCameraGetFrame((RwCamera *)RWSRCGLOBAL(curCamera))));
+    RwMatrixInvert(&envMapCamera.inverseMatrix, RwFrameGetLTM(RwCameraGetFrame((RwCamera *)RWSRCGLOBAL(curCamera))));
 
-    RwV3d at = RwFrameGetMatrix(RpLightGetFrame(pDirect))->at;
-    RwV3dTransformVector(&lightDirection, &at, &invCameraMatrix);
-    RwV3dNormalize(&lightDirection, &lightDirection);
+    RwV3d *direction = &envMapCamera.lightDirection;
+    const RwV3d at = RwFrameGetMatrix(RpLightGetFrame(pDirect))->at;
+    RwV3dTransformVector(direction, &at, &envMapCamera.inverseMatrix);
+    RwV3dNormalize(direction, direction);
 
     RwMatrixInvert(&invEnvMapMatrix1, RwFrameGetLTM(D_0066C760));
     RwMatrixInvert(&invEnvMapMatrix2, RwFrameGetLTM(D_0066C770));
@@ -196,6 +200,34 @@ RwBool GetEnvMapTranslation(const RxPS2AllPipeData *pipeData, const RwMatrix *ma
     }
     result->x = offsetU;
     result->y = offsetV;
+    return TRUE;
+}
+
+static RpAtomic *cachedLightAtomic;
+static RwUInt16 cachedLightRenderFrame;
+static RwMatrix cachedCameraSpaceMatrix;
+static RwV3d cachedLightDirection;
+
+// The PS2 caches the camera-space transform and light direction for each atomic and render frame.
+// GetCameraSpaceEnvMapLighting is an inferred name.
+RwBool GetCameraSpaceEnvMapLighting(const RxPS2AllPipeData *pipeData, RwMatrix *matrix, RwV4d *direction)
+{
+    RpAtomic *atomic = static_cast<RpAtomic *>(pipeData->sourceObject);
+    const RwUInt32 renderFrame = RWSRCGLOBAL(renderFrame);
+    if (atomic != cachedLightAtomic || renderFrame != cachedLightRenderFrame)
+    {
+        cachedLightRenderFrame = renderFrame;
+        cachedLightAtomic = atomic;
+        const RwV3d *lightDirection = &envMapCamera.lightDirection;
+        cachedLightDirection = *lightDirection;
+        RwMatrixMultiply(&cachedCameraSpaceMatrix, RwFrameGetLTM(RpAtomicGetFrame(atomic)), &envMapCamera.inverseMatrix);
+    }
+
+    direction->x = cachedLightDirection.x;
+    direction->y = cachedLightDirection.y;
+    direction->z = cachedLightDirection.z;
+    direction->w = 0.0f;
+    RwMatrixCopy(matrix, &cachedCameraSpaceMatrix);
     return TRUE;
 }
 
@@ -441,6 +473,66 @@ float CCustomCarEnvMapPipeline::GetFxSpecSpecularity(RpMaterial *pMaterial)
         return 0.0f;
 
     return pData->fSpecularity;
+}
+
+extern RxPipeline *D_0066C74C;
+extern RxPipeline *D_0066C750;
+
+static inline RwTexture *GetEnvironmentTexture(CustomEnvMapPipeMaterialData *envData)
+{
+    if (!envData)
+        return NULL;
+    return envData->pEnvTexture;
+}
+
+static inline RwTexture *GetSpecularTexture(CustomSpecMapPipeMaterialData *specData)
+{
+    if (!specData)
+        return NULL;
+    return specData->pSpecularTexture;
+}
+
+// The effect flags select the vehicle material pipeline at 0x00508020. The function name is inferred.
+RpMaterial *SetVehicleEnvMapMaterialPipeline(RpMaterial *material)
+{
+    CustomEnvMapPipeMaterialData *envData = ENVMAPPIPEDATAPTR(material);
+    RwUInt32 passes = 0;
+    const float shininess = envData ? envData->GetfShininess() : 0.0f;
+    if (shininess != 0.0f && GetEnvironmentTexture(envData))
+    {
+        const RwBool usesEnvMap2 = GetEnvironmentTexture(envData)->name[0] == 'x';
+        if (usesEnvMap2)
+            passes |= CARFX_ENVMAP2_PASS_BIT;
+        else
+            passes |= CARFX_ENVMAP1_PASS_BIT;
+    }
+
+    CustomSpecMapPipeMaterialData *specData = SPECMAPPIPEDATAPTR(material);
+    const float specularity = specData ? specData->fSpecularity : 0.0f;
+    if (specularity != 0.0f && GetSpecularTexture(specData))
+        passes |= CARFX_SPECMAP_PASS_BIT;
+
+    RwUInt32 flags = CARFX_GET_PASS_CFG(material);
+    flags &= ~CARFX_PASS_BITS;
+    flags |= passes;
+    CARFX_SET_PASS_CFG(material, flags);
+    if (!passes)
+        return NULL;
+
+    if (material && D_0066C74C && D_0066C750)
+    {
+        if (passes & CARFX_ENVMAP2_PASS_BIT)
+        {
+            material->pipeline = D_0066C750;
+            return material;
+        }
+        else
+        {
+            material->pipeline = D_0066C74C;
+            return material;
+        }
+    }
+    return NULL;
 }
 
 // inline on the PS2: RegisterPlugin (508120) stores the fake data's defaults itself, and there's no copy of its own
