@@ -873,3 +873,28 @@ extern "C" void jpeg_add_quant_table(j_compress_ptr cinfo, int tableIndex, const
     }
     table->sent_table = FALSE;
 }
+
+// libjpeg jpeg_abort. Existing overlay callers use this symbol directly.
+extern "C" void func_00895100(j_common_ptr cinfo)
+{
+    enum
+    {
+        CSTATE_START = 100,
+        DSTATE_START = 200,
+        JPOOL_IMAGE = 1,
+    };
+
+    if (!cinfo->mem)
+        return;
+
+    cinfo->mem->free_pool(cinfo, JPOOL_IMAGE);
+    if (cinfo->is_decompressor)
+    {
+        cinfo->global_state = DSTATE_START;
+        reinterpret_cast<j_decompress_ptr>(cinfo)->marker_list = NULL;
+    }
+    else
+    {
+        cinfo->global_state = CSTATE_START;
+    }
+}

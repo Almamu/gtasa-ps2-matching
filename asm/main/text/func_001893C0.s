@@ -24,7 +24,7 @@ glabel func_001893C0
     /* 8956C 001893EC 01000424 */   addiu     $a0, $zero, 0x1
     /* 89570 001893F0 A8130F0C */  jal        InitPS2SpriteBuffer__Fv
     /* 89574 001893F4 00000000 */   nop
-    /* 89578 001893F8 B887050C */  jal        func_00161EE0
+    /* 89578 001893F8 B887050C */  jal        FillBoatList__5CBoatFv
     /* 8957C 001893FC 00000000 */   nop
     /* 89580 00189400 F5BC023C */  lui        $v0, (0xBCF5C28F >> 16)
     /* 89584 00189404 2D880000 */  daddu      $s1, $zero, $zero
@@ -36,8 +36,8 @@ glabel func_001893C0
     /* 89598 00189418 3C141100 */  dsll32     $v0, $s1, 16
     /* 8959C 0018941C 3F140200 */  dsra32     $v0, $v0, 16
     /* 895A0 00189420 80180200 */  sll        $v1, $v0, 2
-    /* 895A4 00189424 6900023C */  lui        $v0, %hi(D_0068AB60)
-    /* 895A8 00189428 60AB4224 */  addiu      $v0, $v0, %lo(D_0068AB60)
+    /* 895A4 00189424 6900023C */  lui        $v0, %hi(apFrameWakeGeneratingBoats__5CBoat)
+    /* 895A8 00189428 60AB4224 */  addiu      $v0, $v0, %lo(apFrameWakeGeneratingBoats__5CBoat)
     /* 895AC 0018942C 21104300 */  addu       $v0, $v0, $v1
     /* 895B0 00189430 0000528C */  lw         $s2, 0x0($v0)
     /* 895B4 00189434 1400428E */  lw         $v0, 0x14($s2)
@@ -423,8 +423,8 @@ glabel func_001893C0
     /* 89B48 001899C8 04004128 */  slti       $at, $v0, 0x4
     /* 89B4C 001899CC 08002010 */  beqz       $at, .L001899F0
     /* 89B50 001899D0 80180200 */   sll       $v1, $v0, 2
-    /* 89B54 001899D4 6900023C */  lui        $v0, %hi(D_0068AB60)
-    /* 89B58 001899D8 60AB4224 */  addiu      $v0, $v0, %lo(D_0068AB60)
+    /* 89B54 001899D4 6900023C */  lui        $v0, %hi(apFrameWakeGeneratingBoats__5CBoat)
+    /* 89B58 001899D8 60AB4224 */  addiu      $v0, $v0, %lo(apFrameWakeGeneratingBoats__5CBoat)
     /* 89B5C 001899DC 21104300 */  addu       $v0, $v0, $v1
     /* 89B60 001899E0 0000428C */  lw         $v0, 0x0($v0)
     /* 89B64 001899E4 8CFE4014 */  bnez       $v0, .L00189418

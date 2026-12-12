@@ -1,0 +1,5 @@
+src: src/Game/jpeg/jpeg_color_setup_overlay.cpp
+matched:
+- jpeg_default_colorspace
+constants:
+  jpeg_default_colorspace+0x14: 0x008A28C0

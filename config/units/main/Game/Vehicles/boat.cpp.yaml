@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddWakePoint__5CBoatF7CVector
 - BlowUpCar__5CBoatFP7CEntityUc
+- FillBoatList__5CBoatFv
 - GetBoatAtomicObjectCB__FP8RwObjectPv
 - GetComponentWorldPosition__5CBoatFiR7CVector
 - IsComponentPresent__5CBoatCFi

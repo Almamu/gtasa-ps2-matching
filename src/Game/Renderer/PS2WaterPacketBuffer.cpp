@@ -23,7 +23,9 @@ struct PS2WaterPacketBuffer
 enum
 {
     WATER_PACKET_FLAT_TRIANGLE = 0,
+    WATER_PACKET_DETAILED_TRIANGLE = 1,
     WATER_PACKET_FLAT_RECTANGLE = 2,
+    WATER_PACKET_DETAILED_RECTANGLE = 3,
 };
 
 struct PS2FlatWaterTrianglePacket
@@ -324,4 +326,53 @@ RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,
         return TRUE;
     }
     return FALSE;
+}
+
+inline void PS2WaterPacketBuffer::Flush()
+{
+    if (count > 0)
+    {
+        switch (mode)
+        {
+        case WATER_PACKET_FLAT_RECTANGLE:
+            PS2WaterRender(reinterpret_cast<const PS2WaterInstancePacket *>(packets), count, NULL, WATER_SHAPE_FLAT_RECTANGLE);
+            break;
+        case WATER_PACKET_DETAILED_RECTANGLE:
+            PS2WaterRender(reinterpret_cast<const PS2WaterInstancePacket *>(packets), count, NULL, WATER_SHAPE_DETAILED_RECTANGLE);
+            break;
+        case WATER_PACKET_FLAT_TRIANGLE:
+            PS2WaterRender(reinterpret_cast<const PS2WaterInstancePacket *>(packets), count, NULL, WATER_SHAPE_FLAT_TRIANGLE);
+            break;
+        case WATER_PACKET_DETAILED_TRIANGLE:
+            PS2WaterRender(reinterpret_cast<const PS2WaterInstancePacket *>(packets), count, NULL, WATER_SHAPE_DETAILED_TRIANGLE);
+            break;
+        }
+        count = 0;
+    }
+}
+
+void *PS2WaterPacketBuffer::Reserve(Int32 requested)
+{
+    if (count + requested > 24)
+        Flush();
+    return packets[count];
+}
+
+void PS2WaterPacketBuffer::SetMode(Int32 requestedMode)
+{
+    if (requestedMode != mode)
+    {
+        Flush();
+        mode = requestedMode;
+    }
+}
+
+void PS2WaterPacketBuffer::Commit(Int32 expectedMode, Int32 written)
+{
+    if (expectedMode == mode)
+    {
+        count += written;
+        if (count >= 24)
+            Flush();
+    }
 }

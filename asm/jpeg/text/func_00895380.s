@@ -351,7 +351,7 @@ glabel jpeg_set_defaults__FP20jpeg_compress_struct
     /* 7EF8 00895878 C60022A2 */  sb         $v0, 0xC6($s1)
     /* 7EFC 0089587C C70020A2 */  sb         $zero, 0xC7($s1)
     /* 7F00 00895880 C80022A6 */  sh         $v0, 0xC8($s1)
-    /* 7F04 00895884 2856220C */  jal        func_008958A0
+    /* 7F04 00895884 2856220C */  jal        jpeg_default_colorspace
     /* 7F08 00895888 CA0022A6 */   sh        $v0, 0xCA($s1)
     /* 7F0C 0089588C 2000BFDF */  ld         $ra, 0x20($sp)
     /* 7F10 00895890 1000B17B */  lq         $s1, 0x10($sp)
