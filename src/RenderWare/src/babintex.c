@@ -29,15 +29,13 @@ extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, Rw
 extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
 extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                                const void *object);
-extern RwBool func_00346070(void);
-extern RwBool func_003460A8(void);
 extern RwChar *func_0033A3B8(RwChar *string, RwStream *stream);
 extern RwBool func_0033ED70(RwDevice *device, RwInt32 request, void *out, void *in, RwInt32 count);
 extern const RwPluginRegistry *_rwPluginRegistrySkipDataChunks(const RwPluginRegistry *registry, RwStream *stream);
 extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                               void *object);
-extern RwUInt32 func_0033A7E0(const RwChar *string);
-extern const RwChar *func_0033A818(const RwChar *string, RwStream *stream);
+extern RwUInt32 _rwStringStreamGetSize(const RwChar *string);
+extern const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
@@ -121,8 +119,8 @@ static inline RwUInt32 TextureStreamGetSize(const RwTexture *texture)
     RwUInt32 size;
 
     size = rwCHUNKHEADERSIZE + sizeof(rwStreamTexture);
-    size += rwCHUNKHEADERSIZE + func_0033A7E0(texture->name);
-    size += rwCHUNKHEADERSIZE + func_0033A7E0(texture->mask);
+    size += rwCHUNKHEADERSIZE + _rwStringStreamGetSize(texture->name);
+    size += rwCHUNKHEADERSIZE + _rwStringStreamGetSize(texture->mask);
     size += rwCHUNKHEADERSIZE + _rwPluginRegistryGetSize(&textureTKList, texture);
 
     return size;
@@ -166,12 +164,12 @@ const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream
         return NULL;
     }
 
-    if (!func_0033A818(texture->name, stream))
+    if (!_rwStringStreamWrite(texture->name, stream))
     {
         return NULL;
     }
 
-    if (!func_0033A818(texture->mask, stream))
+    if (!_rwStringStreamWrite(texture->mask, stream))
     {
         return NULL;
     }
@@ -229,8 +227,8 @@ RwTexture *RwTextureStreamRead(RwStream *stream)
 
         flags = (RwTextureStreamFlags)((texFiltAddr.filterAndAddress >> rwTEXTURESTREAMFLAGSSHIFT) & 0xFF);
 
-        mipmapState = func_00346070();
-        autoMipmapState = func_003460A8();
+        mipmapState = RwTextureGetMipmapping();
+        autoMipmapState = RwTextureGetAutoMipmapping();
 
         if ((filtering == rwFILTERMIPNEAREST) || (filtering == rwFILTERMIPLINEAR) ||
             (filtering == rwFILTERLINEARMIPNEAREST) || (filtering == rwFILTERLINEARMIPLINEAR))

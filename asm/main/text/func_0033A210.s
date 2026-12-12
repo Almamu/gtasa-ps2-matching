@@ -12,7 +12,7 @@ nonmatching func_0033A210, 0x20
 glabel func_0033A210
     /* 23A390 0033A210 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 23A394 0033A214 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23A398 0033A218 F8E90C0C */  jal        func_0033A7E0
+    /* 23A398 0033A218 F8E90C0C */  jal        _rwStringStreamGetSize
     /* 23A39C 0033A21C 00000000 */   nop
     /* 23A3A0 0033A220 0000BFDF */  ld         $ra, 0x0($sp)
     /* 23A3A4 0033A224 10004224 */  addiu      $v0, $v0, 0x10

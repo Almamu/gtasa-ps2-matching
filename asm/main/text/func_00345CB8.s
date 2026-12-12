@@ -13,7 +13,7 @@ glabel func_00345CB8
     /* 245E38 00345CB8 A0FFBD27 */  addiu      $sp, $sp, -0x60
     /* 245E3C 00345CBC 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 245E40 00345CC0 5000B07F */  sq         $s0, 0x50($sp)
-    /* 245E44 00345CC4 7810828F */  lw         $v0, %gp_rel(D_0066C268)($gp)
+    /* 245E44 00345CC4 7810828F */  lw         $v0, %gp_rel(textureModule)($gp)
     /* 245E48 00345CC8 B0507024 */  addiu      $s0, $v1, %lo(ourGlobals)
     /* 245E4C 00345CCC 2000B37F */  sq         $s3, 0x20($sp)
     /* 245E50 00345CD0 1000B47F */  sq         $s4, 0x10($sp)
@@ -28,19 +28,19 @@ glabel func_00345CB8
     /* 245E74 00345CF4 3801038E */  lw         $v1, 0x138($s0)
     /* 245E78 00345CF8 09F86000 */  jalr       $v1
     /* 245E7C 00345CFC 00000000 */   nop
-    /* 245E80 00345D00 7810828F */  lw         $v0, %gp_rel(D_0066C268)($gp)
+    /* 245E80 00345D00 7810828F */  lw         $v0, %gp_rel(textureModule)($gp)
     /* 245E84 00345D04 21105000 */  addu       $v0, $v0, $s0
     /* 245E88 00345D08 280040A4 */  sh         $zero, 0x28($v0)
     /* 245E8C 00345D0C 240040AC */  sw         $zero, 0x24($v0)
   .L00345D10:
-    /* 245E90 00345D10 7810828F */  lw         $v0, %gp_rel(D_0066C268)($gp)
+    /* 245E90 00345D10 7810828F */  lw         $v0, %gp_rel(textureModule)($gp)
     /* 245E94 00345D14 21205000 */  addu       $a0, $v0, $s0
     /* 245E98 00345D18 0800838C */  lw         $v1, 0x8($a0)
     /* 245E9C 00345D1C 37006050 */  beql       $v1, $zero, .L00345DFC
     /* 245EA0 00345D20 B0507026 */   addiu     $s0, $s3, %lo(ourGlobals)
     /* 245EA4 00345D24 0C00828C */  lw         $v0, 0xC($a0)
     /* 245EA8 00345D28 28004010 */  beqz       $v0, .L00345DCC
-    /* 245EAC 00345D2C 7810828F */   lw        $v0, %gp_rel(D_0066C268)($gp)
+    /* 245EAC 00345D2C 7810828F */   lw        $v0, %gp_rel(textureModule)($gp)
     /* 245EB0 00345D30 0000838C */  lw         $v1, 0x0($a0)
     /* 245EB4 00345D34 26006410 */  beq        $v1, $a0, .L00345DD0
     /* 245EB8 00345D38 B0507026 */   addiu     $s0, $s3, %lo(ourGlobals)
@@ -51,7 +51,7 @@ glabel func_00345CB8
     /* 245EC8 00345D48 A0C7828F */  lw         $v0, %gp_rel(D_00667990)($gp)
     /* 245ECC 00345D4C 1C000216 */  bne        $s0, $v0, .L00345DC0
     /* 245ED0 00345D50 0000638C */   lw        $v1, 0x0($v1)
-    /* 245ED4 00345D54 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 245ED4 00345D54 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 245ED8 00345D58 B0507126 */  addiu      $s1, $s3, %lo(ourGlobals)
     /* 245EDC 00345D5C 21187100 */  addu       $v1, $v1, $s1
     /* 245EE0 00345D60 1000628C */  lw         $v0, 0x10($v1)
@@ -68,7 +68,7 @@ glabel func_00345CB8
     /* 245F08 00345D88 1400048E */  lw         $a0, 0x14($s0)
     /* 245F0C 00345D8C 2D280002 */  daddu      $a1, $s0, $zero
     /* 245F10 00345D90 1000028E */  lw         $v0, 0x10($s0)
-    /* 245F14 00345D94 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 245F14 00345D94 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 245F18 00345D98 000082AC */  sw         $v0, 0x0($a0)
     /* 245F1C 00345D9C 21187100 */  addu       $v1, $v1, $s1
     /* 245F20 00345DA0 4801228E */  lw         $v0, 0x148($s1)
@@ -83,20 +83,20 @@ glabel func_00345CB8
     /* 245F40 00345DC0 E1FF6414 */  bne        $v1, $a0, .L00345D48
     /* 245F44 00345DC4 F0FF7024 */   addiu     $s0, $v1, -0x10
   .L00345DC8:
-    /* 245F48 00345DC8 7810828F */  lw         $v0, %gp_rel(D_0066C268)($gp)
+    /* 245F48 00345DC8 7810828F */  lw         $v0, %gp_rel(textureModule)($gp)
   .L00345DCC:
     /* 245F4C 00345DCC B0507026 */  addiu      $s0, $s3, %lo(ourGlobals)
   .L00345DD0:
     /* 245F50 00345DD0 21105000 */  addu       $v0, $v0, $s0
     /* 245F54 00345DD4 0800448C */  lw         $a0, 0x8($v0)
     /* 245F58 00345DD8 07008010 */  beqz       $a0, .L00345DF8
-    /* 245F5C 00345DDC 7810828F */   lw        $v0, %gp_rel(D_0066C268)($gp)
+    /* 245F5C 00345DDC 7810828F */   lw        $v0, %gp_rel(textureModule)($gp)
     /* 245F60 00345DE0 46D90C0C */  jal        RwFreeListDestroy
     /* 245F64 00345DE4 00000000 */   nop
-    /* 245F68 00345DE8 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 245F68 00345DE8 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 245F6C 00345DEC 21187000 */  addu       $v1, $v1, $s0
     /* 245F70 00345DF0 080060AC */  sw         $zero, 0x8($v1)
-    /* 245F74 00345DF4 7810828F */  lw         $v0, %gp_rel(D_0066C268)($gp)
+    /* 245F74 00345DF4 7810828F */  lw         $v0, %gp_rel(textureModule)($gp)
   .L00345DF8:
     /* 245F78 00345DF8 B0507026 */  addiu      $s0, $s3, %lo(ourGlobals)
   .L00345DFC:
@@ -106,11 +106,11 @@ glabel func_00345CB8
     /* 245F88 00345E08 00000000 */   nop
     /* 245F8C 00345E0C 46D90C0C */  jal        RwFreeListDestroy
     /* 245F90 00345E10 00000000 */   nop
-    /* 245F94 00345E14 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 245F94 00345E14 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 245F98 00345E18 21187000 */  addu       $v1, $v1, $s0
     /* 245F9C 00345E1C 0C0060AC */  sw         $zero, 0xC($v1)
   .L00345E20:
-    /* 245FA0 00345E20 7C10838F */  lw         $v1, %gp_rel(D_0066C26C)($gp)
+    /* 245FA0 00345E20 7C10838F */  lw         $v1, %gp_rel(textureModule + 0x4)($gp)
     /* 245FA4 00345E24 2D108002 */  daddu      $v0, $s4, $zero
     /* 245FA8 00345E28 5000B07B */  lq         $s0, 0x50($sp)
     /* 245FAC 00345E2C FFFF6324 */  addiu      $v1, $v1, -0x1
@@ -119,7 +119,7 @@ glabel func_00345CB8
     /* 245FB8 00345E38 2000B37B */  lq         $s3, 0x20($sp)
     /* 245FBC 00345E3C 1000B47B */  lq         $s4, 0x10($sp)
     /* 245FC0 00345E40 0000BFDF */  ld         $ra, 0x0($sp)
-    /* 245FC4 00345E44 7C1083AF */  sw         $v1, %gp_rel(D_0066C26C)($gp)
+    /* 245FC4 00345E44 7C1083AF */  sw         $v1, %gp_rel(textureModule + 0x4)($gp)
     /* 245FC8 00345E48 0800E003 */  jr         $ra
     /* 245FCC 00345E4C 6000BD27 */   addiu     $sp, $sp, 0x60
 endlabel func_00345CB8

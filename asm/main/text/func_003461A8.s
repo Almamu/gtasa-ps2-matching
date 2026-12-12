@@ -10,7 +10,7 @@
 nonmatching func_003461A8, 0x20
 
 glabel func_003461A8
-    /* 246328 003461A8 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 246328 003461A8 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 24632C 003461AC 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 246330 003461B0 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 246334 003461B4 21186200 */  addu       $v1, $v1, $v0

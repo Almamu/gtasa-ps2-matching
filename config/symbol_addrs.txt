@@ -508,6 +508,15 @@ SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14Buildi
 BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData = 0x004CF310; // type:func
 BuildingDayNightPostMesh__FP16RxPS2AllPipeData = 0x004CF320; // type:func
 
+// Vehicle material pipeline callbacks. Names invented.
+VehicleMeshInstanceTest__FP16rwPS2AllPipeData = 0x004FFCE0; // type:func
+VehiclePostMesh__FP16rwPS2AllPipeData = 0x004FFCF0; // type:func
+VehicleMeshInstance__FP16rwPS2AllPipeDataPv = 0x004FFD00; // type:func
+VehicleEnvMapMeshInstanceTest__FP16rwPS2AllPipeData = 0x00506D50; // type:func
+VehicleEnvMapPostMesh__FP16rwPS2AllPipeData = 0x00506D60; // type:func
+VehicleEnvMapMeshInstance__FP16rwPS2AllPipeDataPv = 0x00506D80; // type:func
+VehicleEnvMapUV2MeshInstance__FP16rwPS2AllPipeDataPv = 0x00506DB0; // type:func
+
 // Sets ADC flags in the car mesh vertex stream. Name invented.
 SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func
 
@@ -830,6 +839,24 @@ _rwVectorClose = 0x003392A8; // type:func
 _rwVectorSetMultFn = 0x003392C0; // type:func
 vectorModule = 0x0066C238; // type:s32
 
+// RenderWare light module.
+_rpLightOpen = 0x0037D068; // type:func
+RpLightSetFreeListCreateParams = 0x0037D160; // type:func
+RpLightSetConeAngle = 0x0037D358; // type:func
+RpLightStreamGetSize = 0x0037D3B0; // type:func
+RpLightStreamWrite = 0x0037D3D8; // type:func
+_rpLightChunkInfoRead = 0x0037D4D0; // type:func
+RpLightRegisterPlugin = 0x0037D578; // type:func
+RpLightRegisterPluginStream = 0x0037D5C0; // type:func
+RpLightSetStreamAlwaysCallBack = 0x0037D5F8; // type:func
+RpLightGetPluginOffset = 0x0037D620; // type:func
+RpLightValidatePlugins = 0x0037D648; // type:func
+lightTKList = 0x00601238; // size:0x18
+_rpLightFreeListBlockSize = 0x00667B64; // type:s32
+_rpLightFreeListPreallocBlocks = 0x00667B68; // type:s32
+lightModule = 0x0066C3A8; // size:0x8
+_rpLightFreeList = 0x0082A978; // size:0x28
+
 // RenderWare material-list helpers.
 _rpMaterialListInitialize = 0x0037EFF8; // type:func
 _rpMaterialListDeinitialize = 0x0037F010; // type:func
@@ -859,6 +886,13 @@ materialRightsPlugin = 0x0066C3B8; // type:u32
 materialRightsValue = 0x0066C3BC; // type:u32
 _rpMaterialFreeList = 0x0082A9A0; // size:0x28
 
+// RenderWare string functions and streaming.
+_rwStringClose = 0x0033A7B0; // type:func
+_rwStringDestroy = 0x0033A7B8; // type:func
+_rwStringStreamGetSize = 0x0033A7E0; // type:func
+_rwStringStreamWrite = 0x0033A818; // type:func
+nullString = 0x00667958; // size:0x1
+
 // RenderWare texture streaming.
 RwTextureStreamWrite = 0x0033B8F8; // type:func
 RwTextureRegisterPluginStream = 0x0033C0D0; // type:func
@@ -870,6 +904,31 @@ RwTexDictionaryStreamGetSize = 0x0033C1F0; // type:func
 _rwTextureChunkInfoRead = 0x0033C268; // type:func
 textureTKList = 0x00600400; // size:0x18
 texDictTKList = 0x00600418; // size:0x18
+
+// RenderWare texture API.
+RwTextureGetMipmapping = 0x00346070; // type:func
+RwTextureGetAutoMipmapping = 0x003460A8; // type:func
+RwTextureSetMipmapGenerationCallBack = 0x003460C0; // type:func
+RwTextureGetMipmapGenerationCallBack = 0x003460E0; // type:func
+RwTextureSetMipmapNameCallBack = 0x003460F8; // type:func
+RwTextureGetMipmapNameCallBack = 0x00346118; // type:func
+RwTextureGenerateMipmapName = 0x00346130; // type:func
+RwTextureRasterGenerateMipmaps = 0x00346170; // type:func
+_rwTextureGetAutoMipMapState = 0x003461C8; // type:func
+RwTextureGetReadCallBack = 0x003461E0; // type:func
+RwTexDictionarySetFreeListCreateParams = 0x00346390; // type:func
+RwTextureSetFreeListCreateParams = 0x003464F8; // type:func
+RwTexDictionaryForAllTexDictionaries = 0x003468B0; // type:func
+RwTextureRegisterPlugin = 0x00346928; // type:func
+RwTextureGetPluginOffset = 0x003469B8; // type:func
+RwTexDictionaryGetPluginOffset = 0x003469E0; // type:func
+RwTextureValidatePlugins = 0x00346A08; // type:func
+RwTexDictionaryValidatePlugins = 0x00346A10; // type:func
+textureModule = 0x0066C268; // size:0x8
+_rwTextureFreeListBlockSize = 0x006679A8; // type:s32
+_rwTextureFreeListPreallocBlocks = 0x006679AC; // type:s32
+_rwTexDictionaryFreeListBlockSize = 0x006679B0; // type:s32
+_rwTexDictionaryFreeListPreallocBlocks = 0x006679B4; // type:s32
 
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func

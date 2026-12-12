@@ -253,3 +253,53 @@ RpMaterial *CVehiclePipelinePS2::CustomPipeMaterialSetup(RpMaterial *pMaterial)
 
     return NULL;
 }
+
+extern "C" RwBool func_00393E18(rwPS2AllPipeData *pData);
+extern "C" void func_00508F00();
+extern "C" RwBool func_005090C0(rwPS2AllPipeData *pData, const char *pName);
+
+// Names invented. Callbacks for the vehicle material templates at 0x008A2EC0, 0x008A2CE0 and 0x008A2D70.
+RwBool VehicleMeshInstanceTest(rwPS2AllPipeData *pData)
+{
+    return func_00393E18(pData);
+}
+
+RwBool VehiclePostMesh(rwPS2AllPipeData *)
+{
+    return TRUE;
+}
+
+RwBool VehicleMeshInstance(rwPS2AllPipeData *pData, void *)
+{
+    func_005090C0(pData, "CVCarPipe");
+    return FALSE;
+}
+
+RwBool VehicleEnvMapMeshInstanceTest(rwPS2AllPipeData *pData)
+{
+    return func_00393E18(pData);
+}
+
+RwBool VehicleEnvMapPostMesh(rwPS2AllPipeData *)
+{
+    func_00508F00();
+    return TRUE;
+}
+
+RwBool VehicleEnvMapMeshInstance(rwPS2AllPipeData *pData, void *)
+{
+    func_005090C0(pData, "CVCarEnvMapPipe");
+    return FALSE;
+}
+
+RwBool VehicleEnvMapUV2MeshInstance(rwPS2AllPipeData *pData, void *)
+{
+    func_005090C0(pData, "CVCarEnvMapUV2Pipe");
+    return FALSE;
+}
+
+// The retail callback for named mesh instancing returns FALSE at 0x005090C0.
+extern "C" RwBool func_005090C0(rwPS2AllPipeData *, const char *)
+{
+    return FALSE;
+}

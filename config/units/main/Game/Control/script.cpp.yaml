@@ -33,6 +33,7 @@ matched:
 - MakeAbortable__15CTaskSimpleNoneFP4CPediPC6CEvent
 - ProcessCommands0To99__14CRunningScriptFi
 - ProcessPed__15CTaskSimpleNoneFP4CPed
+- Process__14CRunningScriptFv
 - Process__15CMissionCleanupFv
 - RemoveCarFromCheck__14CStuckCarCheckFi
 - RemoveCarFromCheck__19CUpsideDownCarCheckFi

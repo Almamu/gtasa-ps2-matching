@@ -570,7 +570,7 @@ glabel func_00331190
     /* 231B64 003319E4 00000000 */  nop
   .L003319E8:
     /* 231B68 003319E8 02000224 */  addiu      $v0, $zero, 0x2
-    /* 231B6C 003319EC 740482A3 */  sb         $v0, %gp_rel(D_0066B664)($gp)
+    /* 231B6C 003319EC 740482A3 */  sb         $v0, %gp_rel(FailCurrentMission__11CTheScripts)($gp)
     /* 231B70 003319F0 19040010 */  b          .L00332A58
     /* 231B74 003319F4 2D100000 */   daddu     $v0, $zero, $zero
   .L003319F8:

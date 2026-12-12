@@ -52,7 +52,7 @@ glabel func_0089A4B0
     /* CBCC 0089A54C 21406100 */  addu       $t0, $v1, $at
     /* CBD0 0089A550 6600013C */  lui        $at, (0x66FF40 >> 16)
     /* CBD4 0089A554 40FF2134 */  ori        $at, $at, (0x66FF40 & 0xFFFF)
-    /* CBD8 0089A558 4C70220C */  jal        func_0089C130
+    /* CBD8 0089A558 4C70220C */  jal        videoDecCreate
     /* CBDC 0089A55C 21506100 */   addu      $t2, $v1, $at
     /* CBE0 0089A560 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CBE4 0089A564 6700013C */  lui        $at, (0x673038 >> 16)
@@ -74,7 +74,7 @@ glabel func_0089A4B0
     /* CC24 0089A5A4 21204100 */  addu       $a0, $v0, $at
     /* CC28 0089A5A8 5800013C */  lui        $at, (0x58FF00 >> 16)
     /* CC2C 0089A5AC 00FF2134 */  ori        $at, $at, (0x58FF00 & 0xFFFF)
-    /* CC30 0089A5B0 8C70220C */  jal        func_0089C230
+    /* CC30 0089A5B0 8C70220C */  jal        videoDecSetStream
     /* CC34 0089A5B4 21404100 */   addu      $t0, $v0, $at
     /* CC38 0089A5B8 641A838F */  lw         $v1, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CC3C 0089A5BC 6700013C */  lui        $at, (0x6730AC >> 16)
@@ -90,7 +90,7 @@ glabel func_0089A4B0
     /* CC64 0089A5E4 5800013C */  lui        $at, (0x58FF00 >> 16)
     /* CC68 0089A5E8 A0AAE724 */  addiu      $a3, $a3, %lo(func_0089AAA0)
     /* CC6C 0089A5EC 00FF2134 */  ori        $at, $at, (0x58FF00 & 0xFFFF)
-    /* CC70 0089A5F0 8C70220C */  jal        func_0089C230
+    /* CC70 0089A5F0 8C70220C */  jal        videoDecSetStream
     /* CC74 0089A5F4 21406100 */   addu      $t0, $v1, $at
   .L0089A5F8:
     /* CC78 0089A5F8 641A858F */  lw         $a1, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

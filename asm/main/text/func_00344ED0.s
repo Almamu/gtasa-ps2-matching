@@ -80,7 +80,7 @@ glabel func_00344ED0
     /* 245158 00344FD8 5006A427 */   addiu     $a0, $sp, 0x650
     /* 24515C 00344FDC 3F06A0A3 */  sb         $zero, 0x63F($sp)
   .L00344FE0:
-    /* 245160 00344FE0 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 245160 00344FE0 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 245164 00344FE4 04000224 */  addiu      $v0, $zero, 0x4
     /* 245168 00344FE8 B0505026 */  addiu      $s0, $s2, %lo(ourGlobals)
     /* 24516C 00344FEC 9006A2AF */  sw         $v0, 0x690($sp)
@@ -96,7 +96,7 @@ glabel func_00344ED0
     /* 245190 00345010 9006A78F */  lw         $a3, 0x690($sp)
     /* 245194 00345014 4004A427 */  addiu      $a0, $sp, 0x440
     /* 245198 00345018 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 24519C 0034501C 4C180D0C */  jal        func_00346130
+    /* 24519C 0034501C 4C180D0C */  jal        RwTextureGenerateMipmapName
     /* 2451A0 00345020 2D300000 */   daddu     $a2, $zero, $zero
     /* 2451A4 00345024 9006A68F */  lw         $a2, 0x690($sp)
     /* 2451A8 00345028 8006A727 */  addiu      $a3, $sp, 0x680
@@ -204,7 +204,7 @@ glabel func_00344ED0
     /* 24532C 003451AC FF005032 */  andi       $s0, $s2, 0xFF
     /* 245330 003451B0 4004A427 */  addiu      $a0, $sp, 0x440
     /* 245334 003451B4 4005A527 */  addiu      $a1, $sp, 0x540
-    /* 245338 003451B8 4C180D0C */  jal        func_00346130
+    /* 245338 003451B8 4C180D0C */  jal        RwTextureGenerateMipmapName
     /* 24533C 003451BC 2D300002 */   daddu     $a2, $s0, $zero
     /* 245340 003451C0 2D280002 */  daddu      $a1, $s0, $zero
     /* 245344 003451C4 05000624 */  addiu      $a2, $zero, 0x5

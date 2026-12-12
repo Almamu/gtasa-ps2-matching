@@ -62,7 +62,7 @@ glabel func_0089A190
     /* C8C8 0089A248 2D200000 */   daddu     $a0, $zero, $zero
     /* C8CC 0089A24C 2D206002 */  daddu      $a0, $s3, $zero
     /* C8D0 0089A250 01000524 */  addiu      $a1, $zero, 0x1
-    /* C8D4 0089A254 B470220C */  jal        func_0089C2D0
+    /* C8D4 0089A254 B470220C */  jal        videoDecSetState
     /* C8D8 0089A258 2DB80000 */   daddu     $s7, $zero, $zero
     /* C8DC 0089A25C 00000000 */  nop
   .L0089A260:
@@ -140,7 +140,7 @@ glabel func_0089A190
     /* C9EC 0089A36C 0500012A */   slti      $at, $s0, 0x5
     /* C9F0 0089A370 0B002014 */  bnez       $at, .L0089A3A0
     /* C9F4 0089A374 2D206002 */   daddu     $a0, $s3, $zero
-    /* C9F8 0089A378 B070220C */  jal        func_0089C2C0
+    /* C9F8 0089A378 B070220C */  jal        videoDecGetState
     /* C9FC 0089A37C 00000000 */   nop
     /* CA00 0089A380 03000324 */  addiu      $v1, $zero, 0x3
     /* CA04 0089A384 98FF4314 */  bne        $v0, $v1, .L0089A1E8
@@ -152,7 +152,7 @@ glabel func_0089A190
     /* CA18 0089A398 1869220C */  jal        func_0089A460
     /* CA1C 0089A39C 00000000 */   nop
   .L0089A3A0:
-    /* CA20 0089A3A0 CC70220C */  jal        func_0089C330
+    /* CA20 0089A3A0 CC70220C */  jal        videoDecFlush
     /* CA24 0089A3A4 2D206002 */   daddu     $a0, $s3, $zero
     /* CA28 0089A3A8 2B100200 */  sltu       $v0, $zero, $v0
     /* CA2C 0089A3AC 01004238 */  xori       $v0, $v0, 0x1
@@ -168,7 +168,7 @@ glabel func_0089A190
     /* CA4C 0089A3CC 2D206002 */   daddu     $a0, $s3, $zero
     /* CA50 0089A3D0 07004014 */  bnez       $v0, .L0089A3F0
     /* CA54 0089A3D4 2D206002 */   daddu     $a0, $s3, $zero
-    /* CA58 0089A3D8 B070220C */  jal        func_0089C2C0
+    /* CA58 0089A3D8 B070220C */  jal        videoDecGetState
     /* CA5C 0089A3DC 00000000 */   nop
     /* CA60 0089A3E0 03000324 */  addiu      $v1, $zero, 0x3
     /* CA64 0089A3E4 F6FF4314 */  bne        $v0, $v1, .L0089A3C0
