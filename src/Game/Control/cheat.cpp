@@ -302,27 +302,25 @@ void CCheat::ResetCheats()
     m_CheatString[0] = 0;
     m_bHasPlayerCheated = false;
 }
-#pragma dont_inline on
-#pragma optimize_for_size on
-
 void CCheat::AddToCheatString(char NewChar)
 {
     int32 i, j;
     uint32 len, hashKey;
-    char testStr[CHEAT_STRING_LEN];
+    // The PS2 shifts only the button sequence, leaving its zero terminator in the static buffer.
+    const int32 maxSequenceLength = 12;
+    char testStr[maxSequenceLength + 1];
 
     if (CCutsceneMgr::IsCutsceneRunning())
     {
         return;
     }
 
-    for (i = CHEAT_STRING_LEN - 2; i >= 0; i--)
+    for (i = maxSequenceLength - 2; i >= 0; i--)
     {
         m_CheatString[i + 1] = m_CheatString[i];
     }
 
     m_CheatString[0] = NewChar;
-    m_CheatString[CHEAT_STRING_LEN - 1] = 0;
 
     len = (uint32)strlen(m_CheatString);
 
@@ -330,15 +328,15 @@ void CCheat::AddToCheatString(char NewChar)
     {
         strcpy(testStr, m_CheatString);
 
-        for (j = len; j >= CHEAT_MIN_LENGTH; j--)
+        for (i = len; i >= CHEAT_MIN_LENGTH; i--)
         {
             hashKey = CKeyGen::GetKey(testStr);
 
-            for (i = 0; i < NUM_CHEATS; i++)
+            for (j = 0; j < NUM_CHEATS; j++)
             {
-                if (m_aCheatHashKeys[i] == hashKey)
+                if (m_aCheatHashKeys[j] == hashKey)
                 {
-                    if (m_aCheatsActive[i])
+                    if (m_aCheatsActive[j])
                         CHud::SetHelpMessage(TheText.Get("CHEAT8"), true, false, false);
                     else
                         CHud::SetHelpMessage(TheText.Get("CHEAT1"), true, false, false);
@@ -347,17 +345,19 @@ void CCheat::AddToCheatString(char NewChar)
                     CStats::IncrementStat(TIMES_CHEATED, 1.0f);
 
                     m_bHasPlayerCheated = true;
-                    ActivateCheat(i);
+                    ActivateCheat(j);
 
                     m_CheatString[0] = 0;
                     return;
                 }
             }
 
-            testStr[j - 1] = 0;
+            testStr[i - 1] = 0;
         }
     }
 }
+#pragma dont_inline on
+#pragma optimize_for_size on
 
 void CCheat::WeaponCheat1()
 {
