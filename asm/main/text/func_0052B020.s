@@ -71,7 +71,7 @@ glabel func_0052B020
     /* 42B280 0052B100 3C180300 */  dsll32     $v1, $v1, 0
     /* 42B284 0052B104 25A86200 */  or         $s5, $v1, $v0
   .L0052B108:
-    /* 42B288 0052B108 E823140C */  jal        func_00508FA0
+    /* 42B288 0052B108 E823140C */  jal        SetVehiclePipelineTextureState__FP9RwTexture
     /* 42B28C 0052B10C 2D204002 */   daddu     $a0, $s2, $zero
     /* 42B290 0052B110 03004016 */  bnez       $s2, .L0052B120
     /* 42B294 0052B114 00000000 */   nop

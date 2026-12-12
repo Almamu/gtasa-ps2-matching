@@ -310,7 +310,7 @@ glabel func_00506DE0
     /* 4073B8 00507238 E000A0A3 */  sb         $zero, 0xE0($sp)
     /* 4073BC 0050723C 00000000 */  nop
   .L00507240:
-    /* 4073C0 00507240 E823140C */  jal        func_00508FA0
+    /* 4073C0 00507240 E823140C */  jal        SetVehiclePipelineTextureState__FP9RwTexture
     /* 4073C4 00507244 2D202002 */   daddu     $a0, $s1, $zero
     /* 4073C8 00507248 05002016 */  bnez       $s1, .L00507260
     /* 4073CC 0050724C 00000000 */   nop
