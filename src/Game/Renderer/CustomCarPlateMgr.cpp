@@ -68,20 +68,24 @@ bool8 CCustomCarPlateMgr::Initialise()
 // a plate's text: two letters and two digits (its first 4 characters), then groups of a space, a digit and two letters
 bool8 CCustomCarPlateMgr::GeneratePlateText(char *pDestBuf, int32 maxNumChars)
 {
+    int32 index = 0;
     if (maxNumChars < 4)
         return FALSE;
 
-    pDestBuf[0] = CGeneral::GetRandomNumberInRange('A', 'X');
-    pDestBuf[1] = CGeneral::GetRandomNumberInRange('A', 'X');
-    pDestBuf[2] = CGeneral::GetRandomNumberInRange('0', '9');
-    pDestBuf[3] = CGeneral::GetRandomNumberInRange('0', '9');
+    pDestBuf[0] = 'A' + static_cast<uint8>(CGeneral::GetRandomNumberInRange(0, 'X' - 'A'));
+    pDestBuf[1] = 'A' + static_cast<uint8>(CGeneral::GetRandomNumberInRange(0, 'X' - 'A'));
+    pDestBuf[2] = '0' + static_cast<uint8>(CGeneral::GetRandomNumberInRange(0, '9' - '0'));
+    pDestBuf[3] = '0' + static_cast<uint8>(CGeneral::GetRandomNumberInRange(0, '9' - '0'));
+    index += 4;
 
-    for (int32 index = 4; index < maxNumChars;)
+    while (index < maxNumChars)
     {
-        pDestBuf[index++] = ' ';
-        pDestBuf[index++] = CGeneral::GetRandomNumberInRange('0', '9');
-        pDestBuf[index++] = CGeneral::GetRandomNumberInRange('A', 'X');
-        pDestBuf[index++] = CGeneral::GetRandomNumberInRange('A', 'X');
+        char *pGroup = pDestBuf + index;
+        pGroup[0] = ' ';
+        pGroup[1] = '0' + static_cast<uint8>(CGeneral::GetRandomNumberInRange(0, '9' - '0'));
+        pGroup[2] = 'A' + static_cast<uint8>(CGeneral::GetRandomNumberInRange(0, 'X' - 'A'));
+        pGroup[3] = 'A' + static_cast<uint8>(CGeneral::GetRandomNumberInRange(0, 'X' - 'A'));
+        index += 4;
     }
 
     return TRUE;

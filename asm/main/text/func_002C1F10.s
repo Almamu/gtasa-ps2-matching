@@ -145,7 +145,7 @@ glabel func_002C1F10
     /* 1C2288 002C2108 09F82003 */  jalr       $t9
     /* 1C228C 002C210C 2D206002 */   daddu     $a0, $s3, $zero
     /* 1C2290 002C2110 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C2294 002C2114 B81D0F0C */  jal        func_003C76E0
+    /* 1C2294 002C2114 B81D0F0C */  jal        LoadClumpFile__11CFileLoaderFP8RwStreamUi
     /* 1C2298 002C2118 2D288002 */   daddu     $a1, $s4, $zero
     /* 1C229C 002C211C FF005730 */  andi       $s7, $v0, 0xFF
   .L002C2120:

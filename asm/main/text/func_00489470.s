@@ -43,7 +43,7 @@ glabel func_00489470
     /* 389668 004894E8 09F84000 */  jalr       $v0
     /* 38966C 004894EC 06000524 */   addiu     $a1, $zero, 0x6
     /* 389670 004894F0 03000424 */  addiu      $a0, $zero, 0x3
-    /* 389674 004894F4 DA6B0D0C */  jal        func_0035AF68
+    /* 389674 004894F4 DA6B0D0C */  jal        GetSkyRenderState
     /* 389678 004894F8 DC00A527 */   addiu     $a1, $sp, 0xDC
     /* 38967C 004894FC A0010010 */  b          .L00489B80
     /* 389680 00489500 2DA00000 */   daddu     $s4, $zero, $zero
@@ -494,7 +494,7 @@ glabel func_00489470
   .L00489B68:
     /* 389CE8 00489B68 95FE6016 */  bnez       $s3, .L004895C0
     /* 389CEC 00489B6C 00000000 */   nop
-    /* 389CF0 00489B70 6C32120C */  jal        func_0048C9B0
+    /* 389CF0 00489B70 6C32120C */  jal        FlushTriPlantBuffer__14CGrassRendererFv
     /* 389CF4 00489B74 00000000 */   nop
     /* 389CF8 00489B78 01009426 */  addiu      $s4, $s4, 0x1
     /* 389CFC 00489B7C 00000000 */  nop
@@ -503,7 +503,7 @@ glabel func_00489470
     /* 389D04 00489B84 60FE4014 */  bnez       $v0, .L00489508
     /* 389D08 00489B88 00000000 */   nop
     /* 389D0C 00489B8C DC00A58F */  lw         $a1, 0xDC($sp)
-    /* 389D10 00489B90 40430D0C */  jal        func_00350D00
+    /* 389D10 00489B90 40430D0C */  jal        SetSkyRenderState
     /* 389D14 00489B94 03000424 */   addiu     $a0, $zero, 0x3
     /* 389D18 00489B98 8200013C */  lui        $at, %hi(D_008250D0)
     /* 389D1C 00489B9C 08000424 */  addiu      $a0, $zero, 0x8

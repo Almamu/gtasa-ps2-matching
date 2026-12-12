@@ -3,6 +3,7 @@ matched:
 - CalcScreenCoors__7CSpriteFRC5RwV3dP5RwV3dPfPfbb
 - FlushSpriteBuffer__7CSpriteFv
 - InitSpriteBuffer__7CSpriteFv
+- RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
 - RenderOneXLUSprite_Triangle__7CSpriteFfffffffUcUcUcsfUc
 - RenderOneXLUSprite__7CSpriteFfffffUcUcUcsfUcUcUc
 constants:

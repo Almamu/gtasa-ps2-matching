@@ -25,7 +25,7 @@ glabel func_00242AB0
     /* 142C60 00242AE0 D0961026 */  addiu      $s0, $s0, %lo(Players__6CWorld)
     /* 142C64 00242AE4 00000000 */  nop
   .L00242AE8:
-    /* 142C68 00242AE8 3494090C */  jal        func_002650D0
+    /* 142C68 00242AE8 3494090C */  jal        DeletePlayerSkin__11CPlayerInfoFv
     /* 142C6C 00242AEC 2D200002 */   daddu     $a0, $s0, $zero
     /* 142C70 00242AF0 01003126 */  addiu      $s1, $s1, 0x1
     /* 142C74 00242AF4 BC011026 */  addiu      $s0, $s0, 0x1BC

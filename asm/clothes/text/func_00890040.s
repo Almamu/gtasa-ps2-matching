@@ -328,12 +328,12 @@ glabel func_00890040
     /* 2B54 008904D4 2D280002 */  daddu      $a1, $s0, $zero
     /* 2B58 008904D8 76790E0C */  jal        func_0039E5D8
     /* 2B5C 008904DC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2B60 008904E0 DEDE0D0C */  jal        func_00377B78
+    /* 2B60 008904E0 DEDE0D0C */  jal        RpAtomicCreate
     /* 2B64 008904E4 00000000 */   nop
     /* 2B68 008904E8 9C01A58F */  lw         $a1, 0x19C($sp)
     /* 2B6C 008904EC 2D884000 */  daddu      $s1, $v0, $zero
     /* 2B70 008904F0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2B74 008904F4 80E60D0C */  jal        func_00379A00
+    /* 2B74 008904F4 80E60D0C */  jal        RpAtomicSetGeometry
     /* 2B78 008904F8 2D300000 */   daddu     $a2, $zero, $zero
     /* 2B7C 008904FC 2D280002 */  daddu      $a1, $s0, $zero
     /* 2B80 00890500 E2D10D0C */  jal        RpSkinAtomicSetHAnimHierarchy

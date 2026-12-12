@@ -25,8 +25,8 @@ void CameraSize(RwCamera *camera, RwRect *rect, RwReal viewWindow, RwReal aspect
             }
             else
             {
-                r.w = origSize.w;
-                r.h = origSize.h;
+                r.w = RwRasterGetWidth(RwCameraGetRaster(camera));
+                r.h = RwRasterGetHeight(RwCameraGetRaster(camera));
             }
 
             r.x = r.y = 0;
@@ -35,31 +35,39 @@ void CameraSize(RwCamera *camera, RwRect *rect, RwReal viewWindow, RwReal aspect
 
         if (origSize.w != rect->w || origSize.h != rect->h)
         {
-            RwRaster *raster;
-            RwRaster *zRaster;
+            RwRaster *raster = RwCameraGetRaster(camera);
+            if (raster)
+                RwRasterDestroy(raster);
+            RwRaster *zRaster = RwCameraGetZRaster(camera);
+            if (zRaster)
+                RwRasterDestroy(zRaster);
 
-            raster = RwCameraGetRaster(camera);
-            zRaster = RwCameraGetZRaster(camera);
+            raster = RwRasterCreate(rect->w, rect->h, 0, rwRASTERTYPECAMERATEXTURE);
+            zRaster = RwRasterCreate(rect->w, rect->h, 0, rwRASTERTYPEZBUFFER);
+            if (raster && zRaster)
+            {
+                RwCameraSetRaster(camera, raster);
+                RwCameraSetZRaster(camera, zRaster);
+            }
+            else
+            {
+                if (raster)
+                    RwRasterDestroy(raster);
+                if (zRaster)
+                    RwRasterDestroy(zRaster);
 
-            raster->width = zRaster->width = rect->w;
-            raster->height = zRaster->height = rect->h;
+                // Retail also copies the unset x and y fields when restoring the original size (0x001120A8).
+                *rect = origSize;
+
+                raster = RwRasterCreate(rect->w, rect->h, 0, rwRASTERTYPECAMERA);
+                zRaster = RwRasterCreate(rect->w, rect->h, 0, rwRASTERTYPEZBUFFER);
+                RwCameraSetRaster(camera, raster);
+                RwCameraSetZRaster(camera, zRaster);
+            }
         }
 
-        if (videoMode.flags & rwVIDEOMODEEXCLUSIVE)
-        {
-            vw.x = viewWindow;
-            vw.y = viewWindow / aspectRatio;
-        }
-        else if (rect->w > rect->h)
-        {
-            vw.x = viewWindow;
-            vw.y = viewWindow * rect->h / rect->w;
-        }
-        else
-        {
-            vw.x = viewWindow * rect->w / rect->h;
-            vw.y = viewWindow;
-        }
+        vw.x = viewWindow;
+        vw.y = viewWindow / aspectRatio;
 
         RwCameraSetViewWindow(camera, &vw);
 

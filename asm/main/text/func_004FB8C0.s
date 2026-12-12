@@ -677,7 +677,7 @@ glabel CreateRoadsignAtomicA__18CCustomRoadsignMgrFffiPcPcPcPciUc
     /* 3FC3DC 004FC25C E000A28F */  lw         $v0, 0xE0($sp)
     /* 3FC3E0 004FC260 52EB0D0C */  jal        RpGeometryUnlock
     /* 3FC3E4 004FC264 100040E4 */   swc1      $f0, 0x10($v0)
-    /* 3FC3E8 004FC268 DEDE0D0C */  jal        func_00377B78
+    /* 3FC3E8 004FC268 DEDE0D0C */  jal        RpAtomicCreate
     /* 3FC3EC 004FC26C 00000000 */   nop
     /* 3FC3F0 004FC270 2D804000 */  daddu      $s0, $v0, $zero
     /* 3FC3F4 004FC274 16000016 */  bnez       $s0, .L004FC2D0
@@ -710,7 +710,7 @@ glabel CreateRoadsignAtomicA__18CCustomRoadsignMgrFffiPcPcPcPciUc
   .L004FC2D0:
     /* 3FC450 004FC2D0 2D200002 */  daddu      $a0, $s0, $zero
     /* 3FC454 004FC2D4 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 3FC458 004FC2D8 80E60D0C */  jal        func_00379A00
+    /* 3FC458 004FC2D8 80E60D0C */  jal        RpAtomicSetGeometry
     /* 3FC45C 004FC2DC 2D300000 */   daddu     $a2, $zero, $zero
     /* 3FC460 004FC2E0 17004014 */  bnez       $v0, .L004FC340
     /* 3FC464 004FC2E4 2D900000 */   daddu     $s2, $zero, $zero

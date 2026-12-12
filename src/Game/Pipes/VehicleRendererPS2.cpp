@@ -2,6 +2,7 @@
 #include "CarFXRenderer.h"
 #include "MBR/CustomCarEnvMapPipeline.h"
 #include "../RwStuff/handy.h"
+#include "../RwStuff/TxdStore.h"
 #include <rpmatfx.h>
 #include <string.h>
 
@@ -39,6 +40,21 @@ RwBool CVehicleRendererPS2::IsPipelineAttached(RpAtomic *pAtomic)
     }
 
     return FALSE;
+}
+
+// The PS2 loads the carfx1 texture from the particle dictionary (0x003C8D90). Names invented.
+static RwTexture *gVehicleFxTexture;
+
+RwBool InitialiseVehicleRendererPS2Texture()
+{
+    CTxdStore::PushCurrentTxd();
+    CTxdStore::SetCurrentTxd(CTxdStore::FindTxdSlot("particle"));
+
+    RwTexture *pTexture = RwTextureRead("carfx1", NULL);
+
+    CTxdStore::PopCurrentTxd();
+    gVehicleFxTexture = pTexture;
+    return TRUE;
 }
 
 extern "C" void func_003C8FF0(RpMaterial *, RwTexture *);

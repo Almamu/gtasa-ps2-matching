@@ -665,12 +665,12 @@ void CPlayerInfo::MakePlayerSafe(bool bSafeState, float ExtinguishRange)
 
 void CPlayerInfo::BlowUpRCBuggy(bool bCauseExplosion)
 {
-    if (!pRemoteVehicle || pRemoteVehicle->m_nFlags.bRemoveFromWorld)
-        return;
-
-    CRemote::TakeRemoteControlledCarFromPlayer(bCauseExplosion);
-    if (bCauseExplosion)
-        pRemoteVehicle->BlowUpCar(FindPlayerPed(), false);
+    if (pRemoteVehicle && !pRemoteVehicle->m_nFlags.bRemoveFromWorld)
+    {
+        CRemote::TakeRemoteControlledCarFromPlayer(bCauseExplosion);
+        if (bCauseExplosion)
+            pRemoteVehicle->BlowUpCar(FindPlayerPed(), false);
+    }
 }
 
 void CPlayerInfo::SetPlayerSkin(const char *pSkinName)
@@ -685,13 +685,9 @@ void CPlayerInfo::LoadPlayerSkin()
     m_pSkinTexture = CPlayerSkin::GetSkinTexture(m_skinName);
 }
 
+// RenderWare shutdown calls this empty cleanup routine on the PS2 (0x002650D0).
 void CPlayerInfo::DeletePlayerSkin()
 {
-    if (m_pSkinTexture)
-    {
-        RwTextureDestroy(m_pSkinTexture);
-        m_pSkinTexture = NULL;
-    }
 }
 
 void CPlayerInfo::AddHealth(Int32 Amount)

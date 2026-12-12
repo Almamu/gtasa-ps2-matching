@@ -1,6 +1,7 @@
 src: src/Game/Renderer/CustomCarPlateMgr.cpp
 matched:
 - CreatePlateTexture__18CCustomCarPlateMgrFPcUc
+- GeneratePlateText__18CCustomCarPlateMgrFPci
 - GetMapRegionPlateDesign__18CCustomCarPlateMgrFv
 - SetupClumpAfterVehicleUpgrade__18CCustomCarPlateMgrFP7RpClumpP10RpMaterialUc
 - SetupClump__18CCustomCarPlateMgrFP7RpClumpPcUc

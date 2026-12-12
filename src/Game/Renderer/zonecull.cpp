@@ -65,6 +65,35 @@ bool CZoneDef::IsPointWithin(CVector TestCoors)
     return false;
 }
 
+void CCullZones::Update()
+{
+    CVector TestCoors;
+
+    switch (CTimer::m_FrameCounter & CULLZONES_UPDATE_FRAME_MASK)
+    {
+    case CULLZONES_UPDATE_CAMERA_FRAME:
+        TestCoors = *TheCamera.GetGameCamPosition();
+        CurrentFlags_Camera = FindAttributesForCoors(TestCoors);
+        break;
+
+    case 4:  // This update slot does no work on PS2 (0x00306A1C).
+        break;
+
+    case CULLZONES_UPDATE_PLAYER_FRAME:
+        TestCoors = FindPlayerCoors();
+        CurrentFlags_Player = FindAttributesForCoors(TestCoors);
+
+        if (!bMilitaryZonesDisabled && (CurrentFlags_Player & ATTRZONE_MILITARYZONE))
+        {
+            if (FindPlayerPed()->IsAlive())
+            {
+                FindPlayerPed()->SetWantedLevelNoDrop(WANTED_LEVEL5);
+            }
+        }
+        break;
+    }
+}
+
 Int32 CCullZones::FindAttributesForCoors(CVector TestCoors)
 {
     Int32 Zone;
@@ -266,34 +295,6 @@ bool IsPointWithinArbitraryArea(float TestPointX, float TestPointY, float Point1
         return false;
 
     return true;
-}
-
-void CCullZones::Update()
-{
-    CVector TestCoors;
-
-    switch (CTimer::m_FrameCounter & CULLZONES_UPDATE_FRAME_MASK)
-    {
-    case CULLZONES_UPDATE_CAMERA_FRAME:
-        TestCoors = *TheCamera.GetGameCamPosition();
-
-        CurrentFlags_Camera = FindAttributesForCoors(TestCoors);
-        break;
-
-    case CULLZONES_UPDATE_PLAYER_FRAME:
-        TestCoors = FindPlayerCoors();
-
-        CurrentFlags_Player = FindAttributesForCoors(TestCoors);
-
-        if (!bMilitaryZonesDisabled && (CurrentFlags_Player & ATTRZONE_MILITARYZONE))
-        {
-            if (FindPlayerPed()->IsAlive())
-            {
-                FindPlayerPed()->SetWantedLevelNoDrop(WANTED_LEVEL5);
-            }
-        }
-        break;
-    }
 }
 
 void CCullZones::AddCullZone(const CVector &posn, float ArgVec1X, float ArgVec1Y, float ArgMinZ, float ArgVec2X,

@@ -163,7 +163,7 @@ glabel func_0089C100
     /* E9C4 0089C344 9C42023C */  lui        $v0, (0x429C0000 >> 16)
     /* E9C8 0089C348 00608344 */  mtc1       $v1, $f12
     /* E9CC 0089C34C 00688244 */  mtc1       $v0, $f13
-    /* E9D0 0089C350 7C32120C */  jal        func_0048C9F0
+    /* E9D0 0089C350 7C32120C */  jal        SetPlantAlphaDistances__Fff
     /* E9D4 0089C354 00000000 */   nop
     /* E9D8 0089C358 01000224 */  addiu      $v0, $zero, 0x1
     /* E9DC 0089C35C 00000000 */  nop

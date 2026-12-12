@@ -13,7 +13,7 @@ glabel func_0065A8E0
     /* 55AA60 0065A8E0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 55AA64 0065A8E4 6500043C */  lui        $a0, %hi(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 55AA68 0065A8E8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 55AA6C 0065A8EC A4B6120C */  jal        func_004ADA90
+    /* 55AA6C 0065A8EC A4B6120C */  jal        __ct__20CFollowLeaderOffSetsFv
     /* 55AA70 0065A8F0 90188424 */   addiu     $a0, $a0, %lo(ms_offsets__35CTaskComplexFollowLeaderInFormation)
     /* 55AA74 0065A8F4 E8138383 */  lb         $v1, %gp_rel(D_0066C5D8)($gp)
     /* 55AA78 0065A8F8 07006014 */  bnez       $v1, .L0065A918

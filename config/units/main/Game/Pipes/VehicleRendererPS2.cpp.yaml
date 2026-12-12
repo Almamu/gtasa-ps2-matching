@@ -1,10 +1,14 @@
 src: src/Game/Pipes/VehicleRendererPS2.cpp
 matched:
 - AtomicSetup__19CVehicleRendererPS2FP8RpAtomicPv
+- InitialiseVehicleRendererPS2Texture__Fv
 - IsPipelineAttached__19CVehicleRendererPS2FP8RpAtomic
 - PreRenderUpdate__14CCarFXRendererFv
 - RegisterPlugins__14CCarFXRendererFv
 - VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv
 constants:
+  InitialiseVehicleRendererPS2Texture__Fv+0x10: 0x00624B48
+  InitialiseVehicleRendererPS2Texture__Fv+0x24: 0x00667DA0
   VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv+0x5c: 0x00667DA8
   VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv+0x154: 0x00667DB0
+  gVehicleFxTexture: 0x0066C4E0
