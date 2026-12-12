@@ -2287,7 +2287,7 @@ void CTaskSimpleSwim::ProcessSwimmingResistance(CPed *pPed)
 
 void CTaskSimpleSwim::ApplyRollAndPitch(CPed *pPed)
 {
-    LimbOrientation torso;
+    LimbOrientation torso = {0.0f, 0.0f};
     torso.yaw = m_fRollTorso;
     torso.pitch = m_fPitchTorso;
     pPed->m_ik.RotateTorso(pPed->m_aPedFrames[PED_TORSO], torso, false);
