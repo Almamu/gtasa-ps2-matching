@@ -222,7 +222,6 @@ int sceMpegDelete(sceMpeg *mpeg)
     return 1;
 }
 
-
 int sceMpegGetBuffType(sceMpeg *mpeg)
 {
     return mpeg->sys->bufferType;
@@ -236,19 +235,6 @@ int sceMpegDispWidth(sceMpeg *mpeg)
 int sceMpegDispHeight(sceMpeg *mpeg)
 {
     return mpeg->sys->displayHeight;
-}
-
-typedef unsigned int MpegQuadword __attribute__((mode(TI)));
-
-void func_008938F0(MpegDecoderState *state, MpegQuadword *data, int bytes);
-
-int sceMpegAddBs(sceMpeg *mpeg, MpegQuadword *data, int size)
-{
-    const int endCodeSize = 4;
-    const int alignment = sizeof(MpegQuadword);
-    int dmaSize = (size + endCodeSize + alignment - 1) / alignment * alignment;
-    func_008938F0(mpeg->sys, data, dmaSize);
-    return 1;
 }
 
 int func_00893F28(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
