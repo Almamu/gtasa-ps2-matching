@@ -27,6 +27,7 @@ RxNodeDefinitionGetPS2Atomic = 0x00391908;
 RxPS2AtomicSetSetupCallback = 0x00391918;
 RxPS2AtomicSetMaterialPipeline = 0x00391970;
 RsRwInitialize__FPv = 0x0039B600;
+PS2WaterInstance__FP20PS2WaterInstanceDataPPv = 0x003C5B40;
 ImmediateMode3DAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x003C6500;
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90;
 OpenFile__FPCcPCc = 0x003D6D00;
