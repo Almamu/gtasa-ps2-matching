@@ -640,7 +640,7 @@ void CGangWars::TellGangMembersTo(Int32 ToDoWhat)
     }
 }
 
-bool CGangWars::PedStreamedInForThisGang(Int32 Gang)
+inline bool CGangWars::PedStreamedInForThisGang(Int32 Gang)
 {
     for (Int32 C = 0; C < CPopulation::GetNumPedsInGroup(Gang + POPCYCLE_TYPEGROUPS, 0); C++)
     {
@@ -651,7 +651,7 @@ bool CGangWars::PedStreamedInForThisGang(Int32 Gang)
     return false;
 }
 
-bool CGangWars::PickStreamedInPedForThisGang(Int32 Gang, Int32 *pMI)
+inline bool CGangWars::PickStreamedInPedForThisGang(Int32 Gang, Int32 *pMI)
 {
     static Int32 ModelToTry;
 
@@ -984,120 +984,124 @@ bool CGangWars::CreateDefendingGroup(Int32 Ferocity)
     CreationNode = ThePaths.FindNodeClosestToCoors(PointOfAttack, 0, GANGWAR_DEFEND_NODE_RANGE, false, false, false,
                                                    false, true);
 
-    if (CreationNode.IsEmpty())
+    if (!CreationNode.IsEmpty())
+    {
+        CreationCenterCoors = ThePaths.FindNodePointer(CreationNode)->GetCoors();
+
+        // TODO(#325): Magnitude2D still uses the shared PS2 square-root assembly.
+        if ((CreationCenterCoors - FindPlayerCoors()).Magnitude2D() > GANGWAR_DEFEND_MIN_PLAYER_DIST)
+        {
+            Int32 EnemyPedsInAttack =
+                (Difficulty * GANGWAR_DEFEND_SIZE_DIFFICULTY + GANGWAR_DEFEND_SIZE_BASE) * GANGWAR_DEFEND_MAX_PEDS;
+
+            for (Int32 Enemy = 0; Enemy < EnemyPedsInAttack; Enemy++)
+            {
+                if (PickStreamedInPedForThisGang(Gang1, &MI))
+                {
+                    CreationCoors = CreationCenterCoors;
+                    CreationCoors.x += CGeneral::GetRandomNumberInRange(GANGWAR_DEFEND_RING_MIN, GANGWAR_DEFEND_RING_MAX) *
+                                       CMaths::Sin(Enemy * TWOPI / EnemyPedsInAttack);
+                    CreationCoors.y += CGeneral::GetRandomNumberInRange(GANGWAR_DEFEND_RING_MIN, GANGWAR_DEFEND_RING_MAX) *
+                                       CMaths::Cos(Enemy * TWOPI / EnemyPedsInAttack);
+                    CreationCoors.z = CWorld::FindGroundZFor3DCoord(CreationCoors.x, CreationCoors.y,
+                                                                    CreationCoors.z + 2.0f, NULL, NULL) +
+                                      1.0f;
+
+                    CPed *pPed = new CCivilianPed((ePedType)(PEDTYPE_GANG1 + Gang1), MI);
+                    pPed->SetPosition(CreationCoors);
+                    float Heading = Enemy * TWOPI / EnemyPedsInAttack;
+                    pPed->SetDesiredHeading(Heading);
+                    pPed->SetCurrentHeading(Heading);
+                    pPed->SetHeading(Heading);
+
+                    pPed->SetCharCreatedBy(MISSION_CHAR);
+                    CWorld::Add(pPed);
+                    CTaskComplexKillPedOnFoot *pTask = new CTaskComplexKillPedOnFoot(FindPlayerPed(), -1, 0, 0, 0, 2);
+                    CEventScriptCommand event(TASK_PRIORITY_PRIMARY, pTask, false);
+                    pPed->GetPedIntelligence()->AddEvent(event, false);
+                    pPed->SetShootingAccuracy(GANGWAR_DEFEND_ACCURACY_BASE -
+                                              Difficulty * GANGWAR_DEFEND_ACCURACY_DIFFICULTY);
+
+                    pPed->m_acquaintances.SetAsAcquaintance(ACQUAINTANCE_TYPE_PED_HATE,
+                                                            CPedType::GetPedFlag(PEDTYPE_PLAYER1));
+
+                    switch (Enemy % GANGWAR_DEFEND_NUM_WEAPONS)
+                    {
+                    case 0:
+                        pPed->GiveDelayedWeapon(WEAPONTYPE_PISTOL, GANGWAR_WEAPON_AMMO);
+                        pPed->SetCurrentWeapon(WEAPONTYPE_PISTOL);
+                        break;
+                    case 1:
+                        pPed->GiveDelayedWeapon(WEAPONTYPE_MICRO_UZI, GANGWAR_WEAPON_AMMO);
+                        pPed->SetCurrentWeapon(WEAPONTYPE_MICRO_UZI);
+                        break;
+                    case 2:
+                        pPed->GiveDelayedWeapon(WEAPONTYPE_SHOTGUN, GANGWAR_WEAPON_AMMO);
+                        pPed->SetCurrentWeapon(WEAPONTYPE_SHOTGUN);
+                        break;
+                    case 3:
+                        pPed->GiveDelayedWeapon(WEAPONTYPE_MP5, GANGWAR_WEAPON_AMMO);
+                        pPed->SetCurrentWeapon(WEAPONTYPE_MP5);
+                        break;
+                    }
+
+                    pPed->m_nPedFlags.bPartOfAttackWave = true;
+                    pPed->m_nPedFlags.bClearRadarBlipOnDeath = true;
+
+                    UInt32 Colour =
+                        (gaGangColoursR[Gang1] << 24) | (gaGangColoursG[Gang1] << 16) | (gaGangColoursB[Gang1] << 8) | 255;
+                    Int32 Blip = CRadar::SetEntityBlip(BLIPTYPE_CHAR, CPools::GetPedPool().GetIndex(pPed), Colour,
+                                                       BLIPDISPLAY_BLIPONLY, (Char *)"CODEGW3");
+                    CRadar::ChangeBlipScale(Blip, GANGWAR_PED_BLIP_SCALE);
+                    CRadar::ChangeBlipColour(Blip, Colour);
+                }
+            }
+
+            Int32 NumEnemyCars = GANGWAR_DEFEND_NUM_CARS;
+            for (Int32 Car = 0; Car < NumEnemyCars; Car++)
+            {
+                CNodeAddress CarNode = ThePaths.FindNthNodeClosestToCoors(PointOfAttack, 0, GANGWAR_DEFEND_CAR_NODE_RANGE,
+                                                                         false, false, Car + 1, false, true, NULL);
+                CreationCoors = ThePaths.FindNodePointer(CarNode)->GetCoors();
+
+                if ((FindPlayerCoors() - CreationCoors).Magnitude2D() > GANGWAR_DEFEND_CAR_MIN_PLAYER_DIST)
+                {
+                    MI = CPopulation::PickGangCar(Gang1);
+
+                    if (MI >= 0 && CStreaming::HasModelLoaded(MI))
+                    {
+                        CVector CarForward(CreationCoors.y - CreationCenterCoors.y, CreationCenterCoors.x - CreationCoors.x,
+                                           0.0f);
+                        CarForward.Normalise();
+
+                        CAutomobile *pNewCar = (CAutomobile *)CCarCtrl::CreateCarForScript(MI, CreationCoors, false);
+                        pNewCar->GetMatrix().GetForward() = CarForward;
+                        pNewCar->GetMatrix().GetRight() = CVector(CarForward.y, -CarForward.x, 0.0f);
+                        pNewCar->PlaceOnRoadProperly();
+                        pNewCar->m_nVehicleFlags.bIsLocked = false;
+                        pNewCar->SetVehicleCreatedBy(MISSION_VEHICLE);
+                        pNewCar->m_nVehicleFlags.bPartOfAttackWave = true;
+                    }
+                }
+            }
+
+            CVector PickupCoors = CreationCenterCoors;
+            PickupCoors.x += CGeneral::GetRandomNumberInRange(-GANGWAR_PICKUP_SCATTER, GANGWAR_PICKUP_SCATTER);
+            PickupCoors.y += CGeneral::GetRandomNumberInRange(-GANGWAR_PICKUP_SCATTER, GANGWAR_PICKUP_SCATTER);
+            PickupCoors.z = GANGWAR_PICKUP_GROUND_OFFSET +
+                            CWorld::FindGroundZFor3DCoord(PickupCoors.x, PickupCoors.y, PickupCoors.z + 1.0f, NULL, NULL);
+            CPickups::GenerateNewOne(PickupCoors,
+                                     (CGeneral::GetRandomNumber() & 1) ? MI_PICKUP_HEALTH : MI_PICKUP_BODYARMOUR,
+                                     PICKUP_ONCE_TIMEOUT_SLOW, 0, 0, false, NULL);
+
+        }
+        else
+            return false;
+    }
+    else
         return false;
 
-    CreationCenterCoors = ThePaths.FindNodePointer(CreationNode)->GetCoors();
-
-    if ((CreationCenterCoors - FindPlayerCoors()).Magnitude2D() > GANGWAR_DEFEND_MIN_PLAYER_DIST)
-    {
-        Int32 EnemyPedsInAttack =
-            (Difficulty * GANGWAR_DEFEND_SIZE_DIFFICULTY + GANGWAR_DEFEND_SIZE_BASE) * GANGWAR_DEFEND_MAX_PEDS;
-
-        for (Int32 Enemy = 0; Enemy < EnemyPedsInAttack; Enemy++)
-        {
-            if (PickStreamedInPedForThisGang(Gang1, &MI))
-            {
-                CreationCoors = CreationCenterCoors;
-                CreationCoors.x += CGeneral::GetRandomNumberInRange(GANGWAR_DEFEND_RING_MIN, GANGWAR_DEFEND_RING_MAX) *
-                                   CMaths::Sin(Enemy * TWOPI / EnemyPedsInAttack);
-                CreationCoors.y += CGeneral::GetRandomNumberInRange(GANGWAR_DEFEND_RING_MIN, GANGWAR_DEFEND_RING_MAX) *
-                                   CMaths::Cos(Enemy * TWOPI / EnemyPedsInAttack);
-                CreationCoors.z = CWorld::FindGroundZFor3DCoord(CreationCoors.x, CreationCoors.y,
-                                                                CreationCoors.z + 2.0f, NULL, NULL) +
-                                  1.0f;
-
-                CPed *pPed = new CCivilianPed((ePedType)(PEDTYPE_GANG1 + Gang1), MI);
-                pPed->SetPosition(CreationCoors);
-                float Heading = Enemy * TWOPI / EnemyPedsInAttack;
-                pPed->SetDesiredHeading(Heading);
-                pPed->SetCurrentHeading(Heading);
-                pPed->SetHeading(Heading);
-
-                pPed->SetCharCreatedBy(MISSION_CHAR);
-                CWorld::Add(pPed);
-                CTaskComplexKillPedOnFoot *pTask = new CTaskComplexKillPedOnFoot(FindPlayerPed(), -1, 0, 0, 0, 2);
-                CEventScriptCommand event(TASK_PRIORITY_PRIMARY, pTask, false);
-                pPed->GetPedIntelligence()->AddEvent(event, false);
-                pPed->SetShootingAccuracy(GANGWAR_DEFEND_ACCURACY_BASE -
-                                          Difficulty * GANGWAR_DEFEND_ACCURACY_DIFFICULTY);
-
-                pPed->m_acquaintances.SetAsAcquaintance(ACQUAINTANCE_TYPE_PED_HATE,
-                                                        CPedType::GetPedFlag(PEDTYPE_PLAYER1));
-
-                switch (Enemy % GANGWAR_DEFEND_NUM_WEAPONS)
-                {
-                case 0:
-                    pPed->GiveDelayedWeapon(WEAPONTYPE_PISTOL, GANGWAR_WEAPON_AMMO);
-                    pPed->SetCurrentWeapon(WEAPONTYPE_PISTOL);
-                    break;
-                case 1:
-                    pPed->GiveDelayedWeapon(WEAPONTYPE_MICRO_UZI, GANGWAR_WEAPON_AMMO);
-                    pPed->SetCurrentWeapon(WEAPONTYPE_MICRO_UZI);
-                    break;
-                case 2:
-                    pPed->GiveDelayedWeapon(WEAPONTYPE_SHOTGUN, GANGWAR_WEAPON_AMMO);
-                    pPed->SetCurrentWeapon(WEAPONTYPE_SHOTGUN);
-                    break;
-                case 3:
-                    pPed->GiveDelayedWeapon(WEAPONTYPE_MP5, GANGWAR_WEAPON_AMMO);
-                    pPed->SetCurrentWeapon(WEAPONTYPE_MP5);
-                    break;
-                }
-
-                pPed->m_nPedFlags.bPartOfAttackWave = true;
-                pPed->m_nPedFlags.bClearRadarBlipOnDeath = true;
-
-                UInt32 Colour =
-                    (gaGangColoursR[Gang1] << 24) | (gaGangColoursG[Gang1] << 16) | (gaGangColoursB[Gang1] << 8) | 255;
-                Int32 Blip = CRadar::SetEntityBlip(BLIPTYPE_CHAR, CPools::GetPedPool().GetIndex(pPed), Colour,
-                                                   BLIPDISPLAY_BLIPONLY, (Char *)"CODEGW3");
-                CRadar::ChangeBlipScale(Blip, GANGWAR_PED_BLIP_SCALE);
-                CRadar::ChangeBlipColour(Blip, Colour);
-            }
-        }
-
-        Int32 NumEnemyCars = GANGWAR_DEFEND_NUM_CARS;
-        for (Int32 Car = 0; Car < NumEnemyCars; Car++)
-        {
-            CNodeAddress CarNode = ThePaths.FindNthNodeClosestToCoors(PointOfAttack, 0, GANGWAR_DEFEND_CAR_NODE_RANGE,
-                                                                     false, false, Car + 1, false, true, NULL);
-            CreationCoors = ThePaths.FindNodePointer(CarNode)->GetCoors();
-
-            if ((FindPlayerCoors() - CreationCoors).Magnitude2D() > GANGWAR_DEFEND_CAR_MIN_PLAYER_DIST)
-            {
-                MI = CPopulation::PickGangCar(Gang1);
-
-                if (MI >= 0 && CStreaming::HasModelLoaded(MI))
-                {
-                    CVector CarForward(CreationCoors.y - CreationCenterCoors.y, CreationCenterCoors.x - CreationCoors.x,
-                                       0.0f);
-                    CarForward.Normalise();
-
-                    CAutomobile *pNewCar = (CAutomobile *)CCarCtrl::CreateCarForScript(MI, CreationCoors, false);
-                    pNewCar->GetMatrix().GetForward() = CarForward;
-                    pNewCar->GetMatrix().GetRight() = CVector(CarForward.y, -CarForward.x, 0.0f);
-                    pNewCar->PlaceOnRoadProperly();
-                    pNewCar->m_nVehicleFlags.bIsLocked = false;
-                    pNewCar->SetVehicleCreatedBy(MISSION_VEHICLE);
-                    pNewCar->m_nVehicleFlags.bPartOfAttackWave = true;
-                }
-            }
-        }
-
-        CVector PickupCoors = CreationCenterCoors;
-        PickupCoors.x += CGeneral::GetRandomNumberInRange(-GANGWAR_PICKUP_SCATTER, GANGWAR_PICKUP_SCATTER);
-        PickupCoors.y += CGeneral::GetRandomNumberInRange(-GANGWAR_PICKUP_SCATTER, GANGWAR_PICKUP_SCATTER);
-        PickupCoors.z = GANGWAR_PICKUP_GROUND_OFFSET +
-                        CWorld::FindGroundZFor3DCoord(PickupCoors.x, PickupCoors.y, PickupCoors.z + 1.0f, NULL, NULL);
-        CPickups::GenerateNewOne(PickupCoors,
-                                 (CGeneral::GetRandomNumber() & 1) ? MI_PICKUP_HEALTH : MI_PICKUP_BODYARMOUR,
-                                 PICKUP_ONCE_TIMEOUT_SLOW, 0, 0, false, NULL);
-
-        return true;
-    }
-
-    return false;
+    return true;
 }
 
 bool CGangWars::AttackWaveOvercome()

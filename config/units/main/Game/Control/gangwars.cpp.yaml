@@ -8,6 +8,7 @@ matched:
 - CheerVictory__9CGangWarsFv
 - ClearSpecificZonesToTriggerGangWar__9CGangWarsFv
 - ClearTheStreets__9CGangWarsFv
+- CreateDefendingGroup__9CGangWarsFi
 - DoesPlayerControlThisZone__9CGangWarsFP9CZoneInfo
 - DontCreateCivilians__9CGangWarsFv
 - EndGangWar__9CGangWarsFb
@@ -27,6 +28,7 @@ matched:
 - TellStreamingWhichGangsAreNeeded__9CGangWarsFPi
 - UpdateTerritoryUnderControlPercentage__9CGangWarsFv
 constants:
+  '@LOCAL@PickStreamedInPedForThisGang__9CGangWarsFiPi@ModelToTry': 0x0066C8FC
   CheerVictory__9CGangWarsFv+0x4c: 0x006687C0
   CheerVictory__9CGangWarsFv+0x90: 0x006687C4
   CheerVictory__9CGangWarsFv+0xd0: 0x006687C8
@@ -39,6 +41,7 @@ constants:
   CheerVictory__9CGangWarsFv+0x290: 0x006687E8
   CheerVictory__9CGangWarsFv+0x2d0: 0x006687F0
   CheerVictory__9CGangWarsFv+0x310: 0x006687F4
+  CreateDefendingGroup__9CGangWarsFi+0x884: 0x006687B8
   StartDefensiveGangWar__9CGangWarsFv+0x24: 0x006686F8
   StartDefensiveGangWar__9CGangWarsFv+0xec: 0x00668700
   StartOffensiveGangWar__9CGangWarsFv+0x10c: 0x006686E8
