@@ -3,4 +3,6 @@ matched:
 - jpeg_CreateCompress__FP20jpeg_compress_structiUi
 - jpeg_destroy_compress__FP20jpeg_compress_struct
 - jpeg_finish_compress__FP20jpeg_compress_struct
+- jpeg_start_compress__FP20jpeg_compress_structUc
 - jpeg_suppress_tables__FP20jpeg_compress_structUc
+- jpeg_write_scanlines__FP20jpeg_compress_structPPUcUi

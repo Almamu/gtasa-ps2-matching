@@ -1,0 +1,8 @@
+src: src/Game/jpeg/jpeg_compress_master_overlay.cpp
+matched:
+- finish_pass_master
+- initial_compress_setup
+- jinit_c_master_control
+- pass_startup
+- per_scan_setup
+- prepare_for_pass

@@ -12,7 +12,7 @@ nonmatching func_004FD328, 0x20
 glabel func_004FD328
     /* 3FD4A8 004FD328 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 3FD4AC 004FD32C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3FD4B0 004FD330 46CD0C0C */  jal        func_00333518
+    /* 3FD4B0 004FD330 46CD0C0C */  jal        _rwSListDestroy
     /* 3FD4B4 004FD334 1000848C */   lw        $a0, 0x10($a0)
     /* 3FD4B8 004FD338 0000BFDF */  ld         $ra, 0x0($sp)
     /* 3FD4BC 004FD33C 01000224 */  addiu      $v0, $zero, 0x1

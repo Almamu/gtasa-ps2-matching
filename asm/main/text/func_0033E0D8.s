@@ -20,10 +20,10 @@ glabel func_0033E0D8
     /* 23E274 0033E0F4 08000424 */  addiu      $a0, $zero, 0x8
     /* 23E278 0033E0F8 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E27C 0033E0FC 0F040524 */   addiu     $a1, $zero, 0x40F
-    /* 23E280 0033E100 3400063C */  lui        $a2, %hi(func_00339250)
-    /* 23E284 0033E104 3400073C */  lui        $a3, %hi(func_003392A8)
-    /* 23E288 0033E108 5092C624 */  addiu      $a2, $a2, %lo(func_00339250)
-    /* 23E28C 0033E10C A892E724 */  addiu      $a3, $a3, %lo(func_003392A8)
+    /* 23E280 0033E100 3400063C */  lui        $a2, %hi(_rwVectorOpen)
+    /* 23E284 0033E104 3400073C */  lui        $a3, %hi(_rwVectorClose)
+    /* 23E288 0033E108 5092C624 */  addiu      $a2, $a2, %lo(_rwVectorOpen)
+    /* 23E28C 0033E10C A892E724 */  addiu      $a3, $a3, %lo(_rwVectorClose)
     /* 23E290 0033E110 2D804000 */  daddu      $s0, $v0, $zero
     /* 23E294 0033E114 18000424 */  addiu      $a0, $zero, 0x18
     /* 23E298 0033E118 BCFA0C0C */  jal        RwEngineRegisterPlugin
