@@ -36,7 +36,7 @@ glabel func_0036A468
     /* 26A644 0036A4C4 2D202002 */  daddu      $a0, $s1, $zero
     /* 26A648 0036A4C8 240003AE */  sw         $v1, 0x24($s0)
     /* 26A64C 0036A4CC 2C0002AE */  sw         $v0, 0x2C($s0)
-    /* 26A650 0036A4D0 62C70D0C */  jal        func_00371D88
+    /* 26A650 0036A4D0 62C70D0C */  jal        RxHeapAlloc
     /* 26A654 0036A4D4 280000AE */   sw        $zero, 0x28($s0)
     /* 26A658 0036A4D8 2000048E */  lw         $a0, 0x20($s0)
     /* 26A65C 0036A4DC 2D280002 */  daddu      $a1, $s0, $zero
@@ -47,12 +47,12 @@ glabel func_0036A468
     /* 26A670 0036A4F0 280002AE */   sw        $v0, 0x28($s0)
     /* 26A674 0036A4F4 05004010 */  beqz       $v0, .L0036A50C
     /* 26A678 0036A4F8 2800058E */   lw        $a1, 0x28($s0)
-    /* 26A67C 0036A4FC A6C60D0C */  jal        func_00371A98
+    /* 26A67C 0036A4FC A6C60D0C */  jal        RxHeapFree
     /* 26A680 0036A500 2D202002 */   daddu     $a0, $s1, $zero
     /* 26A684 0036A504 0E000010 */  b          .L0036A540
     /* 26A688 0036A508 01000224 */   addiu     $v0, $zero, 0x1
   .L0036A50C:
-    /* 26A68C 0036A50C A6C60D0C */  jal        func_00371A98
+    /* 26A68C 0036A50C A6C60D0C */  jal        RxHeapFree
     /* 26A690 0036A510 2D202002 */   daddu     $a0, $s1, $zero
     /* 26A694 0036A514 0A000010 */  b          .L0036A540
     /* 26A698 0036A518 2D100000 */   daddu     $v0, $zero, $zero

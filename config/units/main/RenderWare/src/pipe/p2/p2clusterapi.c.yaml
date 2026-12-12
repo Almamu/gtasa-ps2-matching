@@ -1,0 +1,14 @@
+src: src/RenderWare/src/pipe/p2/p2clusterapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RxClusterDestroyData
+- RxClusterGetAttributes
+- RxClusterInitializeData
+- RxClusterResizeData
+- RxClusterSetAttributes
+- RxClusterSetData
+- RxClusterSetExternalData
+- RxClusterSetStride
+- RxClusterUnlock
+- RxPipelineClusterGetCreationAttributes
+- RxPipelineClusterSetCreationAttributes

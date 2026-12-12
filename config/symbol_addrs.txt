@@ -89,6 +89,12 @@ RwImageCopy = 0x00341F00; // type:func
 ImageConvertDepth = 0x00341440; // type:func
 RwImageResample = 0x00343B40; // type:func
 
+// RenderWare pipeline SDK names.
+RxClusterUnlock = 0x0036BB80; // type:func
+RxHeapFree = 0x00371A98; // type:func
+RxHeapAlloc = 0x00371D88; // type:func
+RxHeapRealloc = 0x003724B8; // type:func
+
 // RenderWare geometry API.
 RpGeometryAddMorphTargets = 0x0037A540; // type:func
 RpGeometryTriangleGetVertexIndices = 0x0037C798; // type:func
