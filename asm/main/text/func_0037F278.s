@@ -47,7 +47,7 @@ glabel func_0037F278
     /* 27F474 0037F2F4 0000028E */  lw         $v0, 0x0($s0)
     /* 27F478 0037F2F8 80180900 */  sll        $v1, $t1, 2
     /* 27F47C 0037F2FC 21186200 */  addu       $v1, $v1, $v0
-    /* 27F480 0037F300 9EF80D0C */  jal        func_0037E278
+    /* 27F480 0037F300 9EF80D0C */  jal        RpMaterialStreamGetSize
     /* 27F484 0037F304 0000648C */   lw        $a0, 0x0($v1)
     /* 27F488 0037F308 0C002326 */  addiu      $v1, $s1, 0xC
     /* 27F48C 0037F30C 21886200 */  addu       $s1, $v1, $v0

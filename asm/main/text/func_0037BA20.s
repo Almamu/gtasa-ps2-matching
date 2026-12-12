@@ -608,7 +608,7 @@ glabel RpGeometryStreamRead
     /* 27C41C 0037C29C 2B100302 */  sltu       $v0, $s0, $v1
     /* 27C420 0037C2A0 04004014 */  bnez       $v0, .L0037C2B4
     /* 27C424 0037C2A4 20003226 */   addiu     $s2, $s1, 0x20
-    /* 27C428 0037C2A8 E4F70D0C */  jal        func_0037DF90
+    /* 27C428 0037C2A8 E4F70D0C */  jal        _rpMaterialSetDefaultSurfaceProperties
     /* 27C42C 0037C2AC 1000A427 */   addiu     $a0, $sp, 0x10
     /* 27C430 0037C2B0 20003226 */  addiu      $s2, $s1, 0x20
   .L0037C2B4:
@@ -662,7 +662,7 @@ glabel RpGeometryStreamRead
     /* 27C4E0 0037C360 2B100202 */  sltu       $v0, $s0, $v0
     /* 27C4E4 0037C364 04004014 */  bnez       $v0, .L0037C378
     /* 27C4E8 0037C368 6000023C */   lui       $v0, %hi(geometryTKList)
-    /* 27C4EC 0037C36C E4F70D0C */  jal        func_0037DF90
+    /* 27C4EC 0037C36C E4F70D0C */  jal        _rpMaterialSetDefaultSurfaceProperties
     /* 27C4F0 0037C370 2D200000 */   daddu     $a0, $zero, $zero
     /* 27C4F4 0037C374 6000023C */  lui        $v0, %hi(geometryTKList)
   .L0037C378:

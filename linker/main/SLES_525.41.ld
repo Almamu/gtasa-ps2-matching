@@ -49199,8 +49199,8 @@ SECTIONS
         build/asm/main/data/data/D_00601220.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00601230.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00601238.rodata.s.o(.rodata);
-        build/asm/main/data/data/D_00601250.rodata.s.o(.rodata);
-        build/asm/main/data/data/D_00601268.rodata.s.o(.rodata);
+        build/asm/main/data/data/materialTKList.rodata.s.o(.rodata);
+        build/asm/main/data/data/defaultSurfaceProperties.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00601278.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00601288.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0060128C.rodata.s.o(.rodata);
@@ -55548,8 +55548,8 @@ SECTIONS
         build/asm/main/data/sdata/D_00667B58.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B64.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B68.sdata.s.o(.sdata);
-        build/asm/main/data/sdata/D_00667B74.sdata.s.o(.sdata);
-        build/asm/main/data/sdata/D_00667B78.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/_rpMaterialFreeListBlockSize.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/_rpMaterialFreeListPreallocBlocks.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B88.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B94.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BA0.sdata.s.o(.sdata);
@@ -58799,10 +58799,9 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C3A4.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3A8.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3AC.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C3B0.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C3B4.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C3B8.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C3BC.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/materialModule.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/materialRightsPlugin.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/materialRightsValue.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3C0.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3C4.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3CC.sbss.s.o(.sbss);
@@ -62657,7 +62656,7 @@ SECTIONS
         build/asm/main/data/bss/D_0082A928.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A950.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A978.bss.s.o(.bss);
-        build/asm/main/data/bss/D_0082A9A0.bss.s.o(.bss);
+        build/asm/main/data/bss/_rpMaterialFreeList.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A9C8.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A9F0.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082AA18.bss.s.o(.bss);

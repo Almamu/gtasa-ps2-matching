@@ -50,7 +50,7 @@ glabel RpPDSPluginAttach
     /* 2C196C 003C17EC 2D200000 */   daddu     $a0, $zero, $zero
     /* 2C1970 003C17F0 3C00053C */  lui        $a1, %hi(func_003C1958)
     /* 2C1974 003C17F4 31010424 */  addiu      $a0, $zero, 0x131
-    /* 2C1978 003C17F8 88F80D0C */  jal        func_0037E220
+    /* 2C1978 003C17F8 88F80D0C */  jal        RpMaterialSetStreamRightsCallBack
     /* 2C197C 003C17FC 5819A524 */   addiu     $a1, $a1, %lo(func_003C1958)
     /* 2C1980 003C1800 3C00053C */  lui        $a1, %hi(func_003C1988)
     /* 2C1984 003C1804 31010424 */  addiu      $a0, $zero, 0x131

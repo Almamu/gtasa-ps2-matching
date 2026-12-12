@@ -183,13 +183,13 @@ glabel func_0038ADD8
     /* 28B200 0038B080 2D200000 */  daddu      $a0, $zero, $zero
     /* 28B204 0038B084 5EF80D0C */  jal        RpMaterialRegisterPlugin
     /* 28B208 0038B088 2D400000 */   daddu     $t0, $zero, $zero
-    /* 28B20C 0038B08C 3800053C */  lui        $a1, %hi(func_0037DE90)
-    /* 28B210 0038B090 3800063C */  lui        $a2, %hi(func_0037DF00)
-    /* 28B214 0038B094 3800073C */  lui        $a3, %hi(func_0037DF68)
+    /* 28B20C 0038B08C 3800053C */  lui        $a1, %hi(_rpReadMaterialRights)
+    /* 28B210 0038B090 3800063C */  lui        $a2, %hi(_rpWriteMaterialRights)
+    /* 28B214 0038B094 3800073C */  lui        $a3, %hi(_rpSizeMaterialRights)
     /* 28B218 0038B098 25800202 */  or         $s0, $s0, $v0
-    /* 28B21C 0038B09C 90DEA524 */  addiu      $a1, $a1, %lo(func_0037DE90)
-    /* 28B220 0038B0A0 00DFC624 */  addiu      $a2, $a2, %lo(func_0037DF00)
-    /* 28B224 0038B0A4 68DFE724 */  addiu      $a3, $a3, %lo(func_0037DF68)
+    /* 28B21C 0038B09C 90DEA524 */  addiu      $a1, $a1, %lo(_rpReadMaterialRights)
+    /* 28B220 0038B0A0 00DFC624 */  addiu      $a2, $a2, %lo(_rpWriteMaterialRights)
+    /* 28B224 0038B0A4 68DFE724 */  addiu      $a3, $a3, %lo(_rpSizeMaterialRights)
     /* 28B228 0038B0A8 70F80D0C */  jal        RpMaterialRegisterPluginStream
     /* 28B22C 0038B0AC 1F000424 */   addiu     $a0, $zero, 0x1F
     /* 28B230 0038B0B0 25800202 */  or         $s0, $s0, $v0

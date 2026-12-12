@@ -20,7 +20,7 @@ extern RwError *func_003332A0(RwError *error);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
 extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
-extern RwUInt32 func_0037E278(const RpMaterial *material);
+extern RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material);
 extern RpMaterial *func_0037D8E8(RwStream *stream);
 extern const RpMaterial *func_0037DC68(const RpMaterial *material, RwStream *stream);
 
@@ -220,7 +220,7 @@ RwUInt32 _rpMaterialListStreamGetSize(const RpMaterialList *matList)
         }
 
         if (j < 0)
-            size += func_0037E278(matList->materials[i]) + rwCHUNKHEADERSIZE;
+            size += RpMaterialStreamGetSize(matList->materials[i]) + rwCHUNKHEADERSIZE;
     }
 
     return size;
