@@ -207,7 +207,7 @@ glabel func_00243370
     /* 1437D8 00243658 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1437DC 0024365C E071080C */  jal        func_0021C780
     /* 1437E0 00243660 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
-    /* 1437E4 00243664 801A0C0C */  jal        func_00306A00
+    /* 1437E4 00243664 801A0C0C */  jal        Update__10CCullZonesFv
     /* 1437E8 00243668 00000000 */   nop
     /* 1437EC 0024366C 40810A0C */  jal        Update__10CGameLogicFv
     /* 1437F0 00243670 00000000 */   nop

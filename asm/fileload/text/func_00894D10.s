@@ -111,7 +111,7 @@ glabel func_00894D10
     /* 74FC 00894E7C F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 7500 00894E80 7800A527 */   addiu     $a1, $sp, 0x78
     /* 7504 00894E84 2D204000 */  daddu      $a0, $v0, $zero
-    /* 7508 00894E88 585C0F0C */  jal        func_003D7160
+    /* 7508 00894E88 585C0F0C */  jal        SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc
     /* 750C 00894E8C 2D288002 */   daddu     $a1, $s4, $zero
     /* 7510 00894E90 7800A38F */  lw         $v1, 0x78($sp)
     /* 7514 00894E94 40101100 */  sll        $v0, $s1, 1
@@ -130,7 +130,7 @@ glabel func_00894D10
     /* 7544 00894EC4 7800A527 */   addiu     $a1, $sp, 0x78
     /* 7548 00894EC8 8900053C */  lui        $a1, %hi(D_00897998)
     /* 754C 00894ECC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 7550 00894ED0 585C0F0C */  jal        func_003D7160
+    /* 7550 00894ED0 585C0F0C */  jal        SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc
     /* 7554 00894ED4 9879A524 */   addiu     $a1, $a1, %lo(D_00897998)
     /* 7558 00894ED8 7800A38F */  lw         $v1, 0x78($sp)
     /* 755C 00894EDC 40101100 */  sll        $v0, $s1, 1
@@ -140,7 +140,7 @@ glabel func_00894D10
     /* 756C 00894EEC F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 7570 00894EF0 860043A4 */   sh        $v1, 0x86($v0)
     /* 7574 00894EF4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 7578 00894EF8 585C0F0C */  jal        func_003D7160
+    /* 7578 00894EF8 585C0F0C */  jal        SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc
     /* 757C 00894EFC 08F98527 */   addiu     $a1, $gp, %gp_rel(D_0066AAF8)
     /* 7580 00894F00 7800A38F */  lw         $v1, 0x78($sp)
     /* 7584 00894F04 01002226 */  addiu      $v0, $s1, 0x1
@@ -161,7 +161,7 @@ glabel func_00894D10
     /* 75BC 00894F3C F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 75C0 00894F40 7400A527 */   addiu     $a1, $sp, 0x74
     /* 75C4 00894F44 2D204000 */  daddu      $a0, $v0, $zero
-    /* 75C8 00894F48 585C0F0C */  jal        func_003D7160
+    /* 75C8 00894F48 585C0F0C */  jal        SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc
     /* 75CC 00894F4C 2D280002 */   daddu     $a1, $s0, $zero
     /* 75D0 00894F50 2D200000 */  daddu      $a0, $zero, $zero
     /* 75D4 00894F54 204C150C */  jal        strtok
@@ -171,7 +171,7 @@ glabel func_00894D10
     /* 75E4 00894F64 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 75E8 00894F68 2D200002 */   daddu     $a0, $s0, $zero
     /* 75EC 00894F6C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 75F0 00894F70 585C0F0C */  jal        func_003D7160
+    /* 75F0 00894F70 585C0F0C */  jal        SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc
     /* 75F4 00894F74 2D280002 */   daddu     $a1, $s0, $zero
     /* 75F8 00894F78 7400A587 */  lh         $a1, 0x74($sp)
     /* 75FC 00894F7C 7B00043C */  lui        $a0, %hi(ms_linkedUpgrades__17CVehicleModelInfo)
@@ -201,7 +201,7 @@ glabel func_00894D10
     /* 7654 00894FD4 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 7658 00894FD8 6800A527 */   addiu     $a1, $sp, 0x68
     /* 765C 00894FDC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 7660 00894FE0 585C0F0C */  jal        func_003D7160
+    /* 7660 00894FE0 585C0F0C */  jal        SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc
     /* 7664 00894FE4 2D280002 */   daddu     $a1, $s0, $zero
     /* 7668 00894FE8 6800A58F */  lw         $a1, 0x68($sp)
     /* 766C 00894FEC A03E0A0C */  jal        AddWheelUpgrade__17CVehicleModelInfoFii

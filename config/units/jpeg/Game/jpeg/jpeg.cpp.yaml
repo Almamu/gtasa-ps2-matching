@@ -3,11 +3,13 @@ matched:
 - BufferEmptyOutputBuffer__FP20jpeg_compress_struct
 - BufferFillInputBuffer__FP22jpeg_decompress_struct
 - BufferInitDestination__FP20jpeg_compress_struct
+- BufferSkipInputData__FP22jpeg_decompress_structl
 - BufferTermDestination__FP20jpeg_compress_struct
 - HDFillInputBuffer__FP22jpeg_decompress_struct
 - HDSkipInputData__FP22jpeg_decompress_structl
 - InitSource__FP22jpeg_decompress_struct
 - JPegCompressScreenToBuffer__FP8RwCameraPPcPUi
+- JPegDecompressToVramFromBuffer__FP8RwRasterPPc
 - JPegDecompressToVramFromMemoryCard__FP8RwRasterPCci
 - TermSource__FP22jpeg_decompress_struct
 constants:

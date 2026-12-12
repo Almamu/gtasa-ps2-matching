@@ -27,7 +27,7 @@ bool CWindModifiers::FindWindModifier(CVector Coors, float *pX, float *pY)
 {
     Int32 C;
     CVector Diff;
-    float HeightDist, Dist, HeightFactor, Factor, Mult;
+    float HeightDist, Dist, Factor, Mult;
     float dX = 0.0f, dY = 0.0f;
     bool bSomeThingThere = false;
 
@@ -35,14 +35,17 @@ bool CWindModifiers::FindWindModifier(CVector Coors, float *pX, float *pY)
     {
         switch (Array[C].Type)
         {
+        case CWindModifier::EMPTY:
+            break;
         case CWindModifier::HELI:
             HeightDist = ABS(Coors.z + WINDMODIFIER_HELI_HEIGHT_OFFSET - Array[C].Coors.z);
 
             if (HeightDist < WINDMODIFIER_HELI_HEIGHT_RANGE)
             {
-                HeightFactor = 1.0f - HeightDist / WINDMODIFIER_HELI_HEIGHT_RANGE;
+                float HeightFactor = 1.0f - HeightDist / WINDMODIFIER_HELI_HEIGHT_RANGE;
 
                 Diff = Coors - Array[C].Coors;
+                // TODO(#325): replace the shared assembly for the PS2 accumulator and square-root sequence.
                 Dist = Diff.Magnitude();
 
                 if (Dist < WINDMODIFIER_HELI_RANGE)

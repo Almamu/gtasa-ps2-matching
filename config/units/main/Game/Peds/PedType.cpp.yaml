@@ -17,6 +17,7 @@ matched:
 - SetAsAcquaintance__13CAcquaintanceFiUi
 - SetPedTypeAsAcquaintance__8CPedTypeFiiUi
 - Shutdown__8CPedTypeFv
+- Shutdown__9CPedStatsFv
 - __ct__8CPedTypeFv
 - __dt__8CPedTypeFv
 constants:

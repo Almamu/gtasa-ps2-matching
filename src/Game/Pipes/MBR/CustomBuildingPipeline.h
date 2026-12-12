@@ -8,6 +8,7 @@
 
 class CCustomBuildingPipeline
 {
+    friend RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *, void *);
     friend class CCustomBuildingRenderer;  // the PS2's material callback (4bfdb0) calls CustomPipeMaterialSetup
     static RxPipeline *ObjPipeline;
     // the PS2's: the materials' PDS pipeline (0x66C628). Name invented
@@ -19,7 +20,7 @@ public:
     static void DestroyPipe();
     static RpAtomic *CustomPipeAtomicSetup(RpAtomic *pAtomic);
 private:
-    static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__);
+    static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial);
 public:
     static void SetFxEnvTexture(RpMaterial *pMaterial, RwTexture *fxTexture);
     static RwTexture *GetFxEnvTexture(RpMaterial *pMaterial);
