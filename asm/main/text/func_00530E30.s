@@ -24,7 +24,7 @@ glabel func_00530E30
     /* 430FDC 00530E5C BC2B0500 */  dsll32     $a1, $a1, 14
     /* 430FE0 00530E60 33004004 */  bltz       $v0, .L00530F30
     /* 430FE4 00530E64 2D100000 */   daddu     $v0, $zero, $zero
-    /* 430FE8 00530E68 EAC5140C */  jal        func_005317A8
+    /* 430FE8 00530E68 EAC5140C */  jal        dpmul
     /* 430FEC 00530E6C 00000000 */   nop
     /* 430FF0 00530E70 2D204000 */  daddu      $a0, $v0, $zero
     /* 430FF4 00530E74 B0C7140C */  jal        func_00531EC0

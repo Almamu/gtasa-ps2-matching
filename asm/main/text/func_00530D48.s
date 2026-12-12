@@ -36,13 +36,13 @@ glabel func_00530D48
     /* 430F20 00530DA0 00000000 */   nop
     /* 430F24 00530DA4 2D204000 */  daddu      $a0, $v0, $zero
     /* 430F28 00530DA8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 430F2C 00530DAC EAC5140C */  jal        func_005317A8
+    /* 430F2C 00530DAC EAC5140C */  jal        dpmul
     /* 430F30 00530DB0 00000000 */   nop
     /* 430F34 00530DB4 2D280002 */  daddu      $a1, $s0, $zero
     /* 430F38 00530DB8 FFFF103C */  lui        $s0, (0xFFFF0000 >> 16)
     /* 430F3C 00530DBC 3E801000 */  dsrl32     $s0, $s0, 0
     /* 430F40 00530DC0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 430F44 00530DC4 EAC5140C */  jal        func_005317A8
+    /* 430F44 00530DC4 EAC5140C */  jal        dpmul
     /* 430F48 00530DC8 24803002 */   and       $s0, $s1, $s0
     /* 430F4C 00530DCC 3C801000 */  dsll32     $s0, $s0, 0
     /* 430F50 00530DD0 3F801000 */  dsra32     $s0, $s0, 0

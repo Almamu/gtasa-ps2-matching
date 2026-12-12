@@ -1,0 +1,6 @@
+src: src/Game/jpeg/jpeg_idct_manager_overlay.cpp
+matched:
+- jinit_inverse_dct
+- start_pass_idctmgr
+constants:
+  start_pass_idctmgr+0x12c: 0x008A2930

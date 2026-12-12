@@ -22,11 +22,11 @@ glabel func_00530CA0
     /* 430E44 00530CC4 00000000 */   nop
     /* 430E48 00530CC8 2D204000 */  daddu      $a0, $v0, $zero
     /* 430E4C 00530CCC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 430E50 00530CD0 EAC5140C */  jal        func_005317A8
+    /* 430E50 00530CD0 EAC5140C */  jal        dpmul
     /* 430E54 00530CD4 00000000 */   nop
     /* 430E58 00530CD8 2D282002 */  daddu      $a1, $s1, $zero
     /* 430E5C 00530CDC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 430E60 00530CE0 EAC5140C */  jal        func_005317A8
+    /* 430E60 00530CE0 EAC5140C */  jal        dpmul
     /* 430E64 00530CE4 00000000 */   nop
     /* 430E68 00530CE8 2D884000 */  daddu      $s1, $v0, $zero
     /* 430E6C 00530CEC FFFF023C */  lui        $v0, (0xFFFF0000 >> 16)

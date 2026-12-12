@@ -158,7 +158,7 @@ glabel func_0089E430
     /* 10CC0 0089E640 2D202002 */   daddu     $a0, $s1, $zero
     /* 10CC4 0089E644 00000000 */  nop
   .L0089E648:
-    /* 10CC8 0089E648 A064220C */  jal        func_00899280
+    /* 10CC8 0089E648 A064220C */  jal        jinit_inverse_dct
     /* 10CCC 0089E64C 2D202002 */   daddu     $a0, $s1, $zero
     /* 10CD0 0089E650 C9002292 */  lbu        $v0, 0xC9($s1)
     /* 10CD4 0089E654 0A004010 */  beqz       $v0, .L0089E680
