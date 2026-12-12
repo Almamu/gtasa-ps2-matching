@@ -197,7 +197,7 @@ glabel func_008904E0
     /* 2E00 00890780 1000B7AF */  sw         $s7, 0x10($sp)
     /* 2E04 00890784 2D400000 */  daddu      $t0, $zero, $zero
     /* 2E08 00890788 2D484002 */  daddu      $t1, $s2, $zero
-    /* 2E0C 0089078C D040220C */  jal        func_00890340
+    /* 2E0C 0089078C D040220C */  jal        _motionVectors
     /* 2E10 00890790 2D508002 */   daddu     $t2, $s4, $zero
     /* 2E14 00890794 0B000010 */  b          .L008907C4
     /* 2E18 00890798 2C01038E */   lw        $v1, 0x12C($s0)
@@ -234,7 +234,7 @@ glabel func_008904E0
     /* 2E8C 0089080C 0800A0AF */  sw         $zero, 0x8($sp)
     /* 2E90 00890810 2D200002 */  daddu      $a0, $s0, $zero
     /* 2E94 00890814 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2E98 00890818 D040220C */  jal        func_00890340
+    /* 2E98 00890818 D040220C */  jal        _motionVectors
     /* 2E9C 0089081C 01000824 */   addiu     $t0, $zero, 0x1
     /* 2EA0 00890820 0B000010 */  b          .L00890850
     /* 2EA4 00890824 2C01038E */   lw        $v1, 0x12C($s0)
