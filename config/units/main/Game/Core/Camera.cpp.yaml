@@ -118,6 +118,7 @@ matched:
 - Process_DW_PlaneCam3__4CCamFb
 - Process_DW_PlaneSpotterCam__4CCamFb
 - Process_Fixed__4CCamFRC7CVectorfff
+- Process_M16_1stPerson__4CCamFRC7CVectorfff
 - Process_Rocket__4CCamFRC7CVectorfffb
 - Process_SpecialFixedForSyphon__4CCamFRC7CVectorfff
 - Process_WheelCam__4CCamFRC7CVectorfff
@@ -312,6 +313,9 @@ constants:
   LookBehind__4CCamFv+0x810: 0x005F9558
   LookRight__4CCamFb+0x534: 0x00665300
   LookRight__4CCamFb+0x8d4: 0x00663C54
+  M16_1STPERSON_ROTATETHEHELI_SPEED: 0x00665410
+  M16_1STPERSON_SOFTLIMIT_ANG: 0x00665408
+  M16_1STPERSON_SOFTLIMIT_MULT: 0x0066540C
   MakeAngleLessThan180__FRf+0x48: 0x00663B0C
   ProcessArrestCamOne__4CCamFv+0x2cc: 0x00665468
   ProcessDWBustedCam1__4CCamFP4CPedb+0xe0: 0x0066B7B4
@@ -459,11 +463,21 @@ constants:
   Process_DW_PlaneSpotterCam__4CCamFb+0x5b0: 0x0066B874
   Process_DW_PlaneSpotterCam__4CCamFb+0x5bc: 0x00665658
   Process_DW_PlaneSpotterCam__4CCamFb+0x5c8: 0x0066B870
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x50: 0x00663B28
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x54: 0x00663B50
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0xf0: 0x0066B78C
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0xf4: 0x0066B790
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0xf8: 0x0066B794
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x108: 0x0066B798
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x414: 0x00663B58
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x4a0: 0x00663B5C
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x510: 0x00665418
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x530: 0x0066541C
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x1304: 0x00665420
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x14e8: 0x00663B74
   Process_Rocket__4CCamFRC7CVectorfffb+0x90: 0x0066B79C
   Process_Rocket__4CCamFRC7CVectorfffb+0x94: 0x0066B7A0
   Process_Rocket__4CCamFRC7CVectorfffb+0x98: 0x0066B7A4
-  Process_Rocket__4CCamFRC7CVectorfffb+0x1bc: 0x00663B5C
-  Process_Rocket__4CCamFRC7CVectorfffb+0x268: 0x00663B28
   Process_Rocket__4CCamFRC7CVectorfffb+0x280: 0x00663B80
   Process_Rocket__4CCamFRC7CVectorfffb+0x5a4: 0x00665424
   Process_WheelCam__4CCamFRC7CVectorfff+0x38: 0x00663AF0
@@ -489,6 +503,7 @@ constants:
   StartTransition__7CCameraFs+0xa1c: 0x00665540
   UpdateTargetEntity__7CCameraFv+0x5c: 0x00665544
   bDidWeProcessAnyCinemaCam: 0x0066B704
+  fCameraNearClipMult: 0x00665414
   fSpeedVarSmoothing: 0x00663B48
   gDuckBugFixLo: 0x00665594
   gDuckBugFixMed: 0x00665598
@@ -511,6 +526,7 @@ shared:
   Fade__7CCameraFfs+0x40: 0x00663848
   LookRight__4CCamFb+0x4dc: 0x0066397C
   LookRight__4CCamFb+0x4f8: 0x00663B84
+  Process_M16_1stPerson__4CCamFRC7CVectorfff+0x6cc: 0x00663308
 copies:
   AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf:
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
@@ -575,6 +591,15 @@ copies:
     Process_Cam_TwoPlayer__4CCamFv:0x618: 0x00663BE8
   Process_Fixed__4CCamFRC7CVectorfff:
     CamControl__7CCameraFv+0x15bc: 0x00663BD0
+  Process_M16_1stPerson__4CCamFRC7CVectorfff:
+    CamControl__7CCameraFv+0x3d88: 0x00663B40
+    Init__4CCamFv+0xd8: 0x00663B70
+    MakeAngleLessThan180__FRf+0x48: 0x00663B60
+    Process_M16_1stPerson__4CCamFRC7CVectorfff:0x5c0: 0x00663B64
+    Process_M16_1stPerson__4CCamFRC7CVectorfff:0x610: 0x00663B64
+    Process_M16_1stPerson__4CCamFRC7CVectorfff:0xe5c: 0x00663B64
+    Process_M16_1stPerson__4CCamFRC7CVectorfff:0xe68: 0x00663B68
+    Process_M16_1stPerson__4CCamFRC7CVectorfff:0xe78: 0x00663B6C
   Process_Rocket__4CCamFRC7CVectorfffb:
     CamControl__7CCameraFv+0x3d88: 0x00663B6C
     MakeAngleLessThan180__FRf+0x48: 0x00663B78
