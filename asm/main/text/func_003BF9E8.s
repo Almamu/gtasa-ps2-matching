@@ -124,7 +124,7 @@ glabel func_003BF9E8
     /* 2BFD00 003BFB80 73004010 */  beqz       $v0, .L003BFD50
     /* 2BFD04 003BFB84 2D204002 */   daddu     $a0, $s2, $zero
     /* 2BFD08 003BFB88 3000A527 */  addiu      $a1, $sp, 0x30
-    /* 2BFD0C 003BFB8C E4CB0C0C */  jal        func_00332F90
+    /* 2BFD0C 003BFB8C E4CB0C0C */  jal        RwStreamReadInt16
     /* 2BFD10 003BFB90 04000624 */   addiu     $a2, $zero, 0x4
     /* 2BFD14 003BFB94 05004014 */  bnez       $v0, .L003BFBAC
     /* 2BFD18 003BFB98 18CB828F */   lw        $v0, %gp_rel(D_00667D08)($gp)

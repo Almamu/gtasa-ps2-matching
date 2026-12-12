@@ -197,7 +197,7 @@ glabel RpGeometryStreamRead
   .L0037BCD0:
     /* 27BE50 0037BCD0 0000058E */  lw         $a1, 0x0($s0)
     /* 27BE54 0037BCD4 2D206002 */  daddu      $a0, $s3, $zero
-    /* 27BE58 0037BCD8 E4CB0C0C */  jal        func_00332F90
+    /* 27BE58 0037BCD8 E4CB0C0C */  jal        RwStreamReadInt16
     /* 27BE5C 0037BCDC 2D308002 */   daddu     $a2, $s4, $zero
     /* 27BE60 0037BCE0 24004054 */  bnel       $v0, $zero, .L0037BD74
     /* 27BE64 0037BCE4 1C00228E */   lw        $v0, 0x1C($s1)
@@ -391,7 +391,7 @@ glabel RpGeometryStreamRead
     /* 27C10C 0037BF8C 1400268E */  lw         $a2, 0x14($s1)
     /* 27C110 0037BF90 1800C300 */  mult       $zero, $a2, $v1
     /* 27C114 0037BF94 12300000 */  mflo       $a2
-    /* 27C118 0037BF98 E4CB0C0C */  jal        func_00332F90
+    /* 27C118 0037BF98 E4CB0C0C */  jal        RwStreamReadInt16
     /* 27C11C 0037BF9C 1400058E */   lw        $a1, 0x14($s0)
     /* 27C120 0037BFA0 7B004054 */  bnel       $v0, $zero, .L0037C190
     /* 27C124 0037BFA4 1800228E */   lw        $v0, 0x18($s1)
@@ -437,7 +437,7 @@ glabel RpGeometryStreamRead
     /* 27C1B4 0037C034 1400268E */  lw         $a2, 0x14($s1)
     /* 27C1B8 0037C038 1800D700 */  mult       $zero, $a2, $s7
     /* 27C1BC 0037C03C 12300000 */  mflo       $a2
-    /* 27C1C0 0037C040 E4CB0C0C */  jal        func_00332F90
+    /* 27C1C0 0037C040 E4CB0C0C */  jal        RwStreamReadInt16
     /* 27C1C4 0037C044 1400058E */   lw        $a1, 0x14($s0)
     /* 27C1C8 0037C048 24004014 */  bnez       $v0, .L0037C0DC
     /* 27C1CC 0037C04C 4400A28F */   lw        $v0, 0x44($sp)
@@ -485,7 +485,7 @@ glabel RpGeometryStreamRead
     /* 27C264 0037C0E4 1400268E */  lw         $a2, 0x14($s1)
     /* 27C268 0037C0E8 1800D700 */  mult       $zero, $a2, $s7
     /* 27C26C 0037C0EC 12300000 */  mflo       $a2
-    /* 27C270 0037C0F0 E4CB0C0C */  jal        func_00332F90
+    /* 27C270 0037C0F0 E4CB0C0C */  jal        RwStreamReadInt16
     /* 27C274 0037C0F4 1800058E */   lw        $a1, 0x18($s0)
     /* 27C278 0037C0F8 25004054 */  bnel       $v0, $zero, .L0037C190
     /* 27C27C 0037C0FC 1800228E */   lw        $v0, 0x18($s1)

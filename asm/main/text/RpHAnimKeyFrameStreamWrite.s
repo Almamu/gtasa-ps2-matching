@@ -29,7 +29,7 @@ glabel RpHAnimKeyFrameStreamWrite
   .L0039CBF0:
     /* 29CD70 0039CBF0 2D208002 */  daddu      $a0, $s4, $zero
     /* 29CD74 0039CBF4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 29CD78 0039CBF8 AACB0C0C */  jal        func_00332EA8
+    /* 29CD78 0039CBF8 AACB0C0C */  jal        RwStreamWriteReal
     /* 29CD7C 0039CBFC 20000624 */   addiu     $a2, $zero, 0x20
     /* 29CD80 0039CC00 09004010 */  beqz       $v0, .L0039CC28
     /* 29CD84 0039CC04 2D208002 */   daddu     $a0, $s4, $zero

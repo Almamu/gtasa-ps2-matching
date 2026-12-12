@@ -43,7 +43,7 @@ glabel func_004FDD50
   .L004FDDC0:
     /* 3FDF40 004FDDC0 2D208002 */  daddu      $a0, $s4, $zero
     /* 3FDF44 004FDDC4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3FDF48 004FDDC8 E4CB0C0C */  jal        func_00332F90
+    /* 3FDF48 004FDDC8 E4CB0C0C */  jal        RwStreamReadInt16
     /* 3FDF4C 004FDDCC 1C000624 */   addiu     $a2, $zero, 0x1C
     /* 3FDF50 004FDDD0 F3FF4010 */  beqz       $v0, .L004FDDA0
     /* 3FDF54 004FDDD4 2D208002 */   daddu     $a0, $s4, $zero
