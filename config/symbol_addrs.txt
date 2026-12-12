@@ -199,6 +199,11 @@ PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
 
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
 iSignalSema = 0x0053B8D0; // type:func
+// The aircraft component's packed two-bit status and the routine that advances it.
+GetAeroplaneCompStatus__14CDamageManagerCFi = 0x00162730; // type:func
+ProgressAeroplaneDamage__14CDamageManagerFUc = 0x00162970; // type:func
+ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type:func
+
 // The sound manager uses this default constructor for both sound arrays (0x0065AE50).
 __ct__8CAESoundFv = 0x0056CE40; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
