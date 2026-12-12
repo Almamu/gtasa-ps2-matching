@@ -10,6 +10,7 @@ ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 InitialisePlatform__Fv = 0x00245820; // type:func
+AppEventHandler__F7RsEventPv = 0x002473B0; // type:func
 exit = 0x0054BAD0; // type:func
 
 // The cover check at 0x0040DDBC calls this helper.
@@ -76,6 +77,9 @@ VolumetricClouds_Create__7CCloudsFP7CVector = 0x002F0640; // type:func
 // The PS2 vehicle renderer's carfx1 texture loader (invented name).
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
+// The first virtual weather audio callback at 0x6630A8.
+UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds = 0x00599060; // type:func
+
 // PS2 weather update and rain particle routines.
 Update__8CWeatherFv = 0x002BC5E0; // type:func
 AddRain__8CWeatherFv = 0x002BE050; // type:func
@@ -123,6 +127,7 @@ Render__9CPlantMgrFv = 0x00489470; // type:func
 RenderBottomFromHeight__7CCloudsFv = 0x002EF140; // type:func
 RenderSunReflection__8CCoronasFv = 0x002984E0; // type:func
 RenderWaterFog__11CWaterLevelFv = 0x0018A680; // type:func
+MovingFog_Update__7CCloudsFv = 0x002F18A0; // type:func
 MovingFogRender__7CCloudsFv = 0x002F1DA0; // type:func
 VolumetricCloudsRender__7CCloudsFv = 0x002F0C30; // type:func
 
@@ -456,6 +461,13 @@ Shutdown__5CFontFv = 0x002A5950; // type:func
 DestroyDebugFont__Fv = 0x00110490; // type:func
 RpWorldRemoveCamera = 0x0038B268; // type:func
 RpWorldDestroy = 0x00388E80; // type:func
+
+// Sends a SWAT ped down the helicopter rope from the call at 0x002FBFDC.
+SendDownSwat__5CHeliFv = 0x002FF5E0; // type:func
+
+// The script switch at 0x00527858 and searchlight array initializer at 0x00659DE0.
+SwitchPoliceHelis__5CHeliFb = 0x00300060; // type:func
+__ct__15HeliSearchLightFv = 0x00300090; // type:func
 
 // The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
 FinalShutdown__5CGameFv = 0x00242B60; // type:func
