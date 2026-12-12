@@ -106,7 +106,7 @@ glabel func_008936B8
     /* 5EA8 00893828 C40043AE */   sw        $v1, 0xC4($s2)
     /* 5EAC 0089382C FE50220C */  jal        func_008943F8
     /* 5EB0 00893830 2D206002 */   daddu     $a0, $s3, $zero
-    /* 5EB4 00893834 A251220C */  jal        func_00894688
+    /* 5EB4 00893834 A251220C */  jal        sceMpegClearRefBuff
     /* 5EB8 00893838 2D206002 */   daddu     $a0, $s3, $zero
     /* 5EBC 0089383C F8014326 */  addiu      $v1, $s2, 0x1F8
     /* 5EC0 00893840 60024226 */  addiu      $v0, $s2, 0x260

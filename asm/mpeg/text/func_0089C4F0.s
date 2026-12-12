@@ -51,7 +51,7 @@ glabel func_0089C4F0
     /* EBFC 0089C57C F6FF6014 */  bnez       $v1, .L0089C558
     /* EC00 0089C580 2D20A002 */   daddu     $a0, $s5, $zero
     /* EC04 0089C584 2D284000 */  daddu      $a1, $v0, $zero
-    /* EC08 0089C588 D650220C */  jal        func_00894358
+    /* EC08 0089C588 D650220C */  jal        sceMpegGetPicture
     /* EC0C 0089C58C 54060624 */   addiu     $a2, $zero, 0x654
     /* EC10 0089C590 03004104 */  bgez       $v0, .L0089C5A0
     /* EC14 0089C594 8A00043C */   lui       $a0, %hi(D_0089D260)
