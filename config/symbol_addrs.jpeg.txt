@@ -73,6 +73,7 @@ jround_up = 0x008A1620; // type:func
 jcopy_sample_rows = 0x008A1660; // type:func
 jzero_far = 0x008A16E0; // type:func
 jpeg_free_pool = 0x008A1180; // type:func
+jinit_compress_master = 0x008916A0; // type:func
 jpeg_self_destruct = 0x008A1340; // type:func
 start_pass_huff_decoder = 0x00899350; // type:func
 jpeg_make_d_derived_tbl = 0x00899520; // type:func
