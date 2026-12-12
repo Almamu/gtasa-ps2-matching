@@ -29,6 +29,7 @@ matched:
 - RenderQueuedWater__Fv
 - RenderWaterFog__11CWaterLevelFv
 - RenderWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
+- RenderWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
 - ScanThroughBlocks__11CWaterLevelFv
 - SetCameraRange__11CWaterLevelFv
 - SetUpWaterFog__11CWaterLevelFiiii

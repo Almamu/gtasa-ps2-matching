@@ -1,7 +1,16 @@
 src: src/Game/jpeg/jpeg_marker_reader_overlay.cpp
 matched:
+- examine_app0
+- examine_app14
 - first_marker
 - func_0089E120
+- get_dht
+- get_dqt
+- get_dri
+- get_interesting_appn
+- get_sof
+- get_soi
+- get_sos
 - jpeg_resync_to_restart__FP22jpeg_decompress_structi
 - next_marker
 - read_markers

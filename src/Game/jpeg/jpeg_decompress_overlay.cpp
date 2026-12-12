@@ -185,13 +185,6 @@ enum
     JERR_TOO_LITTLE_DATA = 67,
 };
 
-struct jpeg_decomp_master
-{
-    void (*prepare_for_output_pass)(j_decompress_ptr);
-    void (*finish_output_pass)(j_decompress_ptr);
-    boolean is_dummy_pass;
-};
-
 extern "C" int jpeg_consume_input(j_decompress_ptr cinfo);
 extern "C" void func_00895100(j_common_ptr cinfo);
 
@@ -294,12 +287,6 @@ boolean jpeg_finish_decompress(j_decompress_ptr cinfo)
     func_00895100(reinterpret_cast<j_common_ptr>(cinfo));
     return TRUE;
 }
-
-struct jpeg_d_main_controller
-{
-    void (*start_pass)(j_decompress_ptr, int);
-    void (*process_data)(j_decompress_ptr, JSAMPARRAY, JDIMENSION *, JDIMENSION);
-};
 
 extern "C" void func_0089E980(j_decompress_ptr cinfo);
 extern "C" int output_pass_setup(j_decompress_ptr cinfo);

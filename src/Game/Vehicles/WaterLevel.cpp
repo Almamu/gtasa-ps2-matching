@@ -1913,20 +1913,19 @@ void CWaterLevel::RenderHighDetailWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRe
     }
 }
 
-// PC draws the second layer too, and tests bSplitBigPolys first
 #pragma pop
 void CWaterLevel::RenderFlatWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2, Int32 X3,
                                           Int32 Y3, CRenPar P3)
 {
     if (bSplitBigPolys && X2 - X1 > WATER_MAX_POLY_SIZE)
     {
-        Int32 SplitX = (X1 + X2) / 2;
+        Int32 SplitX = (X2 + X1) / 2;
         SplitWaterTriangleAlongXLine(SplitX, X1, Y1, P1, X2, Y2, P2, X3, Y3, P3);
         return;
     }
 
-    RenderFlatWaterTriangle_OneLayer(X1, Y1, P1, X2, Y2, P2, X3, Y3, P3, WATERLAYER_MAIN);
-    RenderFlatWaterTriangle_OneLayer(X1, Y1, P1, X2, Y2, P2, X3, Y3, P3, WATERLAYER_SECOND);
+    QueueWaterRenderEntry(WATER_RENDER_FLAT_TRIANGLE, X1, Y1, P1, X2, Y2, P2, X3, Y3, P3,
+                          CRenPar(0.0f, 0.0f, 0.0f, 0.0f, 0.0f));
 }
 
 // inlined into RenderWaterTriangle on the PS2 (no caller calls it)
@@ -2353,7 +2352,7 @@ void CWaterLevel::RenderWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, 
         return;
     }
 
-    if (X2 > CameraRangeMaxX && X1 < CameraRangeMaxX)
+    if (X1 < CameraRangeMaxX && X2 > CameraRangeMaxX)
     {
         SplitWaterTriangleAlongXLine(CameraRangeMaxX, X1, Y1, P1, X2, Y2, P2, X3, Y3, P3);
         return;
