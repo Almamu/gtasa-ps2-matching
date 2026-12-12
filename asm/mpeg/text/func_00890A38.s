@@ -25,7 +25,7 @@ glabel func_00890A38
     /* 30E8 00890A68 0000B0FF */  sd         $s0, 0x0($sp)
     /* 30EC 00890A6C 00000000 */  nop
   .L00890A70:
-    /* 30F0 00890A70 2A44220C */  jal        func_008910A8
+    /* 30F0 00890A70 2A44220C */  jal        _waitIpuIdle
     /* 30F4 00890A74 2D202002 */   daddu     $a0, $s1, $zero
     /* 30F8 00890A78 0010023C */  lui        $v0, (0x10002000 >> 16)
     /* 30FC 00890A7C 2D202002 */  daddu      $a0, $s1, $zero
@@ -76,7 +76,7 @@ glabel func_00890A38
     /* 31A4 00890B24 17000010 */  b          .L00890B84
     /* 31A8 00890B28 21005226 */   addiu     $s2, $s2, 0x21
   .L00890B2C:
-    /* 31AC 00890B2C E043220C */  jal        func_00890F80
+    /* 31AC 00890B2C E043220C */  jal        _sceMpegPeepBit
     /* 31B0 00890B30 0B000524 */   addiu     $a1, $zero, 0xB
     /* 31B4 00890B34 2D184000 */  daddu      $v1, $v0, $zero
     /* 31B8 00890B38 5808228E */  lw         $v0, 0x858($s1)

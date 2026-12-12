@@ -1,0 +1,7 @@
+src: src/Game/mpeg/ipu_wait.c
+compiler: ee-gcc2.9-991111
+matched:
+- _sceMpegFlushBuf
+- _sceMpegPeepBit
+- _sceMpegWaitIpuIdle
+- _waitIpuIdle

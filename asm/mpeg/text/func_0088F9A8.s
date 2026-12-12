@@ -42,9 +42,9 @@ glabel func_0088F9A8
     /* 2094 0088FA14 2D202002 */   daddu     $a0, $s1, $zero
     /* 2098 0088FA18 F9FFB212 */  beq        $s5, $s2, .L0088FA00
     /* 209C 0088FA1C 00000000 */   nop
-    /* 20A0 0088FA20 2A44220C */  jal        func_008910A8
+    /* 20A0 0088FA20 2A44220C */  jal        _waitIpuIdle
     /* 20A4 0088FA24 01001624 */   addiu     $s6, $zero, 0x1
-    /* 20A8 0088FA28 2A44220C */  jal        func_008910A8
+    /* 20A8 0088FA28 2A44220C */  jal        _waitIpuIdle
     /* 20AC 0088FA2C 2D202002 */   daddu     $a0, $s1, $zero
     /* 20B0 0088FA30 0010023C */  lui        $v0, (0x1000B020 >> 16)
     /* 20B4 0088FA34 20B04234 */  ori        $v0, $v0, (0x1000B020 & 0xFFFF)

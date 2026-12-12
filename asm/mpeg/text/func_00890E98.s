@@ -15,7 +15,7 @@ glabel func_00890E98
     /* 3520 00890EA0 1000B1FF */  sd         $s1, 0x10($sp)
     /* 3524 00890EA4 2D808000 */  daddu      $s0, $a0, $zero
     /* 3528 00890EA8 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 352C 00890EAC 2A44220C */  jal        func_008910A8
+    /* 352C 00890EAC 2A44220C */  jal        _waitIpuIdle
     /* 3530 00890EB0 2D88A000 */   daddu     $s1, $a1, $zero
     /* 3534 00890EB4 2808028E */  lw         $v0, 0x828($s0)
     /* 3538 00890EB8 05004014 */  bnez       $v0, .L00890ED0
