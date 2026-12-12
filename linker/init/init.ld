@@ -156,6 +156,7 @@ SECTIONS
         build/asm/init/text/func_008A1960.s.o(.text);
         build/asm/init/text/func_008A19B0.s.o(.text);
         build/asm/init/text/func_008A1A60.s.o(.text);
+        build/asm/init/text/init_text_padding.s.o(.text);
         init_TEXT_END = .;
         init_TEXT_SIZE = ABSOLUTE(init_TEXT_END - init_TEXT_START);
         init_RODATA_START = .;
@@ -293,6 +294,7 @@ SECTIONS
         build/asm/init/text/func_008A1960.s.o(.rodata);
         build/asm/init/text/func_008A19B0.s.o(.rodata);
         build/asm/init/text/func_008A1A60.s.o(.rodata);
+        build/asm/init/text/init_text_padding.s.o(.rodata);
         build/asm/init/data/data/D_008A1B00.rodata.s.o(.rodata);
         build/asm/init/data/data/D_008A1B20.rodata.s.o(.rodata);
         build/asm/init/data/data/D_008A1B30.rodata.s.o(.rodata);
@@ -867,6 +869,7 @@ SECTIONS
         build/asm/init/text/func_008A1960.s.o(.data);
         build/asm/init/text/func_008A19B0.s.o(.data);
         build/asm/init/text/func_008A1A60.s.o(.data);
+        build/asm/init/text/init_text_padding.s.o(.data);
         init_DATA_END = .;
         init_DATA_SIZE = ABSOLUTE(init_DATA_END - init_DATA_START);
     }
@@ -1009,6 +1012,7 @@ SECTIONS
         build/asm/init/text/func_008A1960.s.o(.bss);
         build/asm/init/text/func_008A19B0.s.o(.bss);
         build/asm/init/text/func_008A1A60.s.o(.bss);
+        build/asm/init/text/init_text_padding.s.o(.bss);
         build/asm/init/data/bss/D_008A4980.bss.s.o(.bss);
         build/asm/init/data/bss/D_008A4A1E.bss.s.o(.bss);
         build/asm/init/data/bss/D_008A4A1F.bss.s.o(.bss);
