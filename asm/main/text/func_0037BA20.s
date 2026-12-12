@@ -108,7 +108,7 @@ glabel RpGeometryStreamRead
     /* 27BD0C 0037BB8C 00000000 */   nop
     /* 27BD10 0037BB90 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037BB94:
-    /* 27BD14 0037BB94 04FC0D0C */  jal        func_0037F010
+    /* 27BD14 0037BB94 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27BD18 0037BB98 20002426 */   addiu     $a0, $s1, 0x20
     /* 27BD1C 0037BB9C 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27BD20 0037BBA0 B0506226 */  addiu      $v0, $s3, %lo(ourGlobals)
@@ -166,7 +166,7 @@ glabel RpGeometryStreamRead
     /* 27BDE4 0037BC64 00000000 */   nop
     /* 27BDE8 0037BC68 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037BC6C:
-    /* 27BDEC 0037BC6C 04FC0D0C */  jal        func_0037F010
+    /* 27BDEC 0037BC6C 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27BDF0 0037BC70 20002426 */   addiu     $a0, $s1, 0x20
     /* 27BDF4 0037BC74 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27BDF8 0037BC78 B0506226 */  addiu      $v0, $s3, %lo(ourGlobals)
@@ -225,7 +225,7 @@ glabel RpGeometryStreamRead
     /* 27BEB8 0037BD38 00000000 */   nop
     /* 27BEBC 0037BD3C 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037BD40:
-    /* 27BEC0 0037BD40 04FC0D0C */  jal        func_0037F010
+    /* 27BEC0 0037BD40 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27BEC4 0037BD44 20002426 */   addiu     $a0, $s1, 0x20
     /* 27BEC8 0037BD48 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27BECC 0037BD4C 2D202002 */  daddu      $a0, $s1, $zero
@@ -283,7 +283,7 @@ glabel RpGeometryStreamRead
     /* 27BF88 0037BE08 00000000 */   nop
     /* 27BF8C 0037BE0C 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037BE10:
-    /* 27BF90 0037BE10 04FC0D0C */  jal        func_0037F010
+    /* 27BF90 0037BE10 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27BF94 0037BE14 20002426 */   addiu     $a0, $s1, 0x20
     /* 27BF98 0037BE18 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27BF9C 0037BE1C B0506226 */  addiu      $v0, $s3, %lo(ourGlobals)
@@ -360,7 +360,7 @@ glabel RpGeometryStreamRead
     /* 27C09C 0037BF1C 00000000 */   nop
     /* 27C0A0 0037BF20 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037BF24:
-    /* 27C0A4 0037BF24 04FC0D0C */  jal        func_0037F010
+    /* 27C0A4 0037BF24 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27C0A8 0037BF28 20002426 */   addiu     $a0, $s1, 0x20
     /* 27C0AC 0037BF2C 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27C0B0 0037BF30 2D202002 */  daddu      $a0, $s1, $zero
@@ -419,7 +419,7 @@ glabel RpGeometryStreamRead
     /* 27C178 0037BFF8 00000000 */   nop
     /* 27C17C 0037BFFC 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037C000:
-    /* 27C180 0037C000 04FC0D0C */  jal        func_0037F010
+    /* 27C180 0037C000 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27C184 0037C004 20002426 */   addiu     $a0, $s1, 0x20
     /* 27C188 0037C008 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27C18C 0037C00C 2D202002 */  daddu      $a0, $s1, $zero
@@ -465,7 +465,7 @@ glabel RpGeometryStreamRead
     /* 27C220 0037C0A0 00000000 */   nop
     /* 27C224 0037C0A4 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037C0A8:
-    /* 27C228 0037C0A8 04FC0D0C */  jal        func_0037F010
+    /* 27C228 0037C0A8 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27C22C 0037C0AC 20002426 */   addiu     $a0, $s1, 0x20
     /* 27C230 0037C0B0 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27C234 0037C0B4 2D202002 */  daddu      $a0, $s1, $zero
@@ -513,7 +513,7 @@ glabel RpGeometryStreamRead
     /* 27C2D0 0037C150 00000000 */   nop
     /* 27C2D4 0037C154 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037C158:
-    /* 27C2D8 0037C158 04FC0D0C */  jal        func_0037F010
+    /* 27C2D8 0037C158 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27C2DC 0037C15C 20002426 */   addiu     $a0, $s1, 0x20
     /* 27C2E0 0037C160 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27C2E4 0037C164 2D202002 */  daddu      $a0, $s1, $zero
@@ -575,7 +575,7 @@ glabel RpGeometryStreamRead
     /* 27C3B0 0037C230 00000000 */   nop
     /* 27C3B4 0037C234 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037C238:
-    /* 27C3B8 0037C238 04FC0D0C */  jal        func_0037F010
+    /* 27C3B8 0037C238 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27C3BC 0037C23C 20002426 */   addiu     $a0, $s1, 0x20
     /* 27C3C0 0037C240 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27C3C4 0037C244 B0506226 */  addiu      $v0, $s3, %lo(ourGlobals)
@@ -643,7 +643,7 @@ glabel RpGeometryStreamRead
     /* 27C4A0 0037C320 00000000 */   nop
     /* 27C4A4 0037C324 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037C328:
-    /* 27C4A8 0037C328 04FC0D0C */  jal        func_0037F010
+    /* 27C4A8 0037C328 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27C4AC 0037C32C 2D204002 */   daddu     $a0, $s2, $zero
     /* 27C4B0 0037C330 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27C4B4 0037C334 B0506226 */  addiu      $v0, $s3, %lo(ourGlobals)
@@ -698,7 +698,7 @@ glabel RpGeometryStreamRead
     /* 27C568 0037C3E8 00000000 */   nop
     /* 27C56C 0037C3EC 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037C3F0:
-    /* 27C570 0037C3F0 04FC0D0C */  jal        func_0037F010
+    /* 27C570 0037C3F0 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27C574 0037C3F4 2D204002 */   daddu     $a0, $s2, $zero
     /* 27C578 0037C3F8 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27C57C 0037C3FC B0506226 */  addiu      $v0, $s3, %lo(ourGlobals)
@@ -743,7 +743,7 @@ glabel RpGeometryStreamRead
     /* 27C60C 0037C48C 00000000 */   nop
     /* 27C610 0037C490 5C0020AE */  sw         $zero, 0x5C($s1)
   .L0037C494:
-    /* 27C614 0037C494 04FC0D0C */  jal        func_0037F010
+    /* 27C614 0037C494 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27C618 0037C498 2D204002 */   daddu     $a0, $s2, $zero
     /* 27C61C 0037C49C 0E002396 */  lhu        $v1, 0xE($s1)
     /* 27C620 0037C4A0 B0506226 */  addiu      $v0, $s3, %lo(ourGlobals)

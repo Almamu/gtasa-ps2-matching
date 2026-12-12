@@ -102,7 +102,7 @@ glabel func_0037F680
     /* 27F94C 0037F7CC 1000A28F */   lw        $v0, 0x10($sp)
     /* 27F950 0037F7D0 2404A48F */  lw         $a0, 0x424($sp)
     /* 27F954 0037F7D4 040082AE */  sw         $v0, 0x4($s4)
-    /* 27F958 0037F7D8 56FC0D0C */  jal        func_0037F158
+    /* 27F958 0037F7D8 56FC0D0C */  jal        _rpMaterialListGetMaterial
     /* 27F95C 0037F7DC 1400A58F */   lw        $a1, 0x14($sp)
     /* 27F960 0037F7E0 080082AE */  sw         $v0, 0x8($s4)
     /* 27F964 0037F7E4 000095AE */  sw         $s5, 0x0($s4)

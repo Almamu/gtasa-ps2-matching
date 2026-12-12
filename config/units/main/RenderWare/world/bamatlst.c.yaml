@@ -1,0 +1,9 @@
+src: src/RenderWare/world/bamatlst.c
+compiler: ee-gcc2.95.3-136
+flags: -O2 -funroll-loops
+matched:
+- _rpMaterialListAlloc
+- _rpMaterialListDeinitialize
+- _rpMaterialListGetMaterial
+- _rpMaterialListInitialize
+- _rpMaterialListSetSize

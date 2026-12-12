@@ -66,7 +66,7 @@ glabel RpGeometryUnlock
     /* 27AF98 0037AE18 01005226 */  addiu      $s2, $s2, 0x1
     /* 27AF9C 0037AE1C 21806200 */  addu       $s0, $v1, $v0
     /* 27AFA0 0037AE20 2D880000 */  daddu      $s1, $zero, $zero
-    /* 27AFA4 0037AE24 56FC0D0C */  jal        func_0037F158
+    /* 27AFA4 0037AE24 56FC0D0C */  jal        _rpMaterialListGetMaterial
     /* 27AFA8 0037AE28 06000596 */   lhu       $a1, 0x6($s0)
     /* 27AFAC 0037AE2C 2D284000 */  daddu      $a1, $v0, $zero
     /* 27AFB0 0037AE30 2D500000 */  daddu      $t2, $zero, $zero
