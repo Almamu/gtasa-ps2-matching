@@ -4,3 +4,5 @@ matched:
 - AddPS2FlatWaterTriangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC7CVector
 - FlushPS2WaterPackets__Fv
 - PS2WaterInstance__FP20PS2WaterInstanceDataPPv
+- PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
+- PS2WaterWriteSetupPacket__Fv

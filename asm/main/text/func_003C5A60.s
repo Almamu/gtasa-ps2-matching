@@ -40,7 +40,7 @@ glabel Commit__20PS2WaterPacketBufferFii
     /* 2C5C4C 003C5ACC 00000000 */   nop
   .L003C5AD0:
     /* 2C5C50 003C5AD0 10000426 */  addiu      $a0, $s0, 0x10
-    /* 2C5C54 003C5AD4 C8190F0C */  jal        func_003C6720
+    /* 2C5C54 003C5AD4 C8190F0C */  jal        PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
     /* 2C5C58 003C5AD8 2D300000 */   daddu     $a2, $zero, $zero
     /* 2C5C5C 003C5ADC 12000010 */  b          .L003C5B28
     /* 2C5C60 003C5AE0 00000000 */   nop
@@ -48,13 +48,13 @@ glabel Commit__20PS2WaterPacketBufferFii
   .L003C5AE8:
     /* 2C5C68 003C5AE8 10000426 */  addiu      $a0, $s0, 0x10
     /* 2C5C6C 003C5AEC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2C5C70 003C5AF0 C8190F0C */  jal        func_003C6720
+    /* 2C5C70 003C5AF0 C8190F0C */  jal        PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
     /* 2C5C74 003C5AF4 04000724 */   addiu     $a3, $zero, 0x4
     /* 2C5C78 003C5AF8 0B000010 */  b          .L003C5B28
     /* 2C5C7C 003C5AFC 00000000 */   nop
   .L003C5B00:
     /* 2C5C80 003C5B00 10000426 */  addiu      $a0, $s0, 0x10
-    /* 2C5C84 003C5B04 C8190F0C */  jal        func_003C6720
+    /* 2C5C84 003C5B04 C8190F0C */  jal        PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
     /* 2C5C88 003C5B08 2D300000 */   daddu     $a2, $zero, $zero
     /* 2C5C8C 003C5B0C 06000010 */  b          .L003C5B28
     /* 2C5C90 003C5B10 00000000 */   nop
@@ -62,7 +62,7 @@ glabel Commit__20PS2WaterPacketBufferFii
   .L003C5B18:
     /* 2C5C98 003C5B18 10000426 */  addiu      $a0, $s0, 0x10
     /* 2C5C9C 003C5B1C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2C5CA0 003C5B20 C8190F0C */  jal        func_003C6720
+    /* 2C5CA0 003C5B20 C8190F0C */  jal        PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
     /* 2C5CA4 003C5B24 02000724 */   addiu     $a3, $zero, 0x2
   .L003C5B28:
     /* 2C5CA8 003C5B28 000000AE */  sw         $zero, 0x0($s0)
