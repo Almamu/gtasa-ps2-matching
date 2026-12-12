@@ -1,21 +1,8 @@
 #include <rwcore.h>
 #include <rpworld.h>
 
-typedef struct RxPipelineGlobals
-{
-    RwUInt8 coreFields[0x3C]; /* Pipeline core fields precede the world defaults. */
-    RxPipeline *currentAtomicPipeline;
-    RxPipeline *currentWorldSectorPipeline;
-    RxPipeline *currentMaterialPipeline;
-    RxPipeline *genericAtomicPipeline;
-    RxPipeline *genericWorldSectorPipeline;
-    RxPipeline *genericMaterialPipeline;
-    RxPipeline *platformAtomicPipeline;
-    RxPipeline *platformWorldSectorPipeline;
-    RxPipeline *platformMaterialPipeline;
-} RxPipelineGlobals;
+#include "../../../src/pipe/p2/pipelineglobals.h"
 
-extern RwInt32 D_0066C370;
 extern void func_0038DD38(void);
 extern void func_00397160(void);
 extern void func_00397140(void);
@@ -24,8 +11,6 @@ extern RwBool func_00396FA0(void);
 extern RwBool func_003970A0(void);
 extern RwBool func_00397020(void);
 extern RwBool func_0038DBC8(void);
-
-#define RXPIPELINEGLOBAL(var) (RWPLUGINOFFSET(RxPipelineGlobals, RwEngineInstance, D_0066C370)->var)
 
 RxPipeline *RpWorldSetDefaultSectorPipeline(RxPipeline *pipeline)
 {
