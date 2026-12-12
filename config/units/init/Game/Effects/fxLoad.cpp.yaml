@@ -4,10 +4,47 @@ matched:
 - LoadFxSystemBP__11FxManager_cFPci
 - LoadTextures__13FxEmitterBP_cFP10FxName32_ti
 - Load__10FxPrimBP_cFiiP10FxName32_t
+- Load__12FxSystemBP_cFPcii
 - Load__13FxEmitterBP_cFiiP10FxName32_t
+- Load__15FxInfoManager_cFii
+- Load__19FxInterpInfoFloat_cFi
 constants:
   LoadFxProject__11FxManager_cFPc+0xe8: 0x008A26C0
   Load__10FxPrimBP_cFiiP10FxName32_t+0xbc: 0x008A2700
+  Load__12FxSystemBP_cFPcii+0x1a4: 0x008A26D0
+  Load__12FxSystemBP_cFPcii+0x260: 0x008A26E0
+  Load__15FxInfoManager_cFii+0xc0: 0x008A2730
+  Load__15FxInfoManager_cFii+0x128: 0x008A2750
+  Load__15FxInfoManager_cFii+0x190: 0x008A2770
+  Load__15FxInfoManager_cFii+0x1f8: 0x008A2790
+  Load__15FxInfoManager_cFii+0x260: 0x008A27B0
+  Load__15FxInfoManager_cFii+0x2c8: 0x008A27D0
+  Load__15FxInfoManager_cFii+0x330: 0x008A27F0
+  Load__15FxInfoManager_cFii+0x398: 0x008A2810
+  Load__15FxInfoManager_cFii+0x400: 0x008A2830
+  Load__15FxInfoManager_cFii+0x468: 0x008A2850
+  Load__15FxInfoManager_cFii+0x518: 0x008A2870
+  Load__15FxInfoManager_cFii+0x5c8: 0x008A2890
+  Load__15FxInfoManager_cFii+0x678: 0x008A28B0
+  Load__15FxInfoManager_cFii+0x728: 0x008A28D0
+  Load__15FxInfoManager_cFii+0x7d8: 0x008A28F0
+  Load__15FxInfoManager_cFii+0x888: 0x008A2910
+  Load__15FxInfoManager_cFii+0x938: 0x008A2930
+  Load__15FxInfoManager_cFii+0x9e8: 0x008A2950
+  Load__15FxInfoManager_cFii+0xa98: 0x008A2970
+  Load__15FxInfoManager_cFii+0xb48: 0x008A2990
+  Load__15FxInfoManager_cFii+0xbf8: 0x008A29B0
+  Load__15FxInfoManager_cFii+0xca8: 0x008A29D0
+  Load__15FxInfoManager_cFii+0xd58: 0x008A29F0
+  Load__15FxInfoManager_cFii+0xe08: 0x008A2A10
+  Load__15FxInfoManager_cFii+0xeb8: 0x008A2A30
+  Load__15FxInfoManager_cFii+0xf68: 0x008A2A50
+  Load__15FxInfoManager_cFii+0x1018: 0x008A2A70
+  Load__15FxInfoManager_cFii+0x10c8: 0x008A2A90
+  Load__15FxInfoManager_cFii+0x1178: 0x008A2AB0
+  Load__15FxInfoManager_cFii+0x1228: 0x008A2AD0
+  Load__15FxInfoManager_cFii+0x12d8: 0x008A2AF0
+  Load__15FxInfoManager_cFii+0x1388: 0x008A2B10
 shared:
   LoadFxProject__11FxManager_cFPc+0x40: 0x0066A348
   LoadFxProject__11FxManager_cFPc+0x80: 0x0066A34C
@@ -30,5 +67,48 @@ shared:
   Load__10FxPrimBP_cFiiP10FxName32_t+0x394: 0x0066A430
   Load__10FxPrimBP_cFiiP10FxName32_t+0x3c0: 0x0066A438
   Load__10FxPrimBP_cFiiP10FxName32_t+0x3ec: 0x0066A440
+  Load__12FxSystemBP_cFPcii+0x58: 0x0066A360
+  Load__12FxSystemBP_cFPcii+0x7c: 0x0066A368
+  Load__12FxSystemBP_cFPcii+0xac: 0x0066A370
+  Load__12FxSystemBP_cFPcii+0xd8: 0x0066A378
+  Load__12FxSystemBP_cFPcii+0xfc: 0x0066A380
+  Load__12FxSystemBP_cFPcii+0x134: 0x0066A388
+  Load__12FxSystemBP_cFPcii+0x160: 0x0066A390
+  Load__12FxSystemBP_cFPcii+0x1f4: 0x0066A398
+  Load__12FxSystemBP_cFPcii+0x254: 0x0066A3A0
+  Load__12FxSystemBP_cFPcii+0x36c: 0x0066A3A8
+  Load__12FxSystemBP_cFPcii+0x39c: 0x0066A3B0
   Load__13FxEmitterBP_cFiiP10FxName32_t+0x30: 0x0066A3F0
   Load__13FxEmitterBP_cFiiP10FxName32_t+0x70: 0x0066A3F8
+  Load__15FxInfoManager_cFii+0x4c: 0x0066A448
+  Load__15FxInfoManager_cFii+0xb4: 0x0066A450
+  Load__15FxInfoManager_cFii+0x4b4: 0x0066A458
+  Load__15FxInfoManager_cFii+0x564: 0x0066A460
+  Load__15FxInfoManager_cFii+0x614: 0x0066A468
+  Load__15FxInfoManager_cFii+0x6c4: 0x0066A470
+  Load__15FxInfoManager_cFii+0x774: 0x0066A478
+  Load__15FxInfoManager_cFii+0x824: 0x0066A480
+  Load__15FxInfoManager_cFii+0x8d4: 0x0066A488
+  Load__15FxInfoManager_cFii+0x984: 0x0066A490
+  Load__15FxInfoManager_cFii+0xa34: 0x0066A498
+  Load__15FxInfoManager_cFii+0xae4: 0x0066A4A0
+  Load__15FxInfoManager_cFii+0xb94: 0x0066A4A8
+  Load__15FxInfoManager_cFii+0xc44: 0x0066A4B0
+  Load__15FxInfoManager_cFii+0xcf4: 0x0066A4B8
+  Load__15FxInfoManager_cFii+0xda4: 0x0066A4C0
+  Load__15FxInfoManager_cFii+0xe54: 0x0066A4C8
+  Load__15FxInfoManager_cFii+0xf04: 0x0066A4D0
+  Load__15FxInfoManager_cFii+0xfb4: 0x0066A4D8
+  Load__15FxInfoManager_cFii+0x1064: 0x0066A4E0
+  Load__15FxInfoManager_cFii+0x1114: 0x0066A4E8
+  Load__15FxInfoManager_cFii+0x11c4: 0x0066A4F0
+  Load__15FxInfoManager_cFii+0x1274: 0x0066A4F8
+  Load__15FxInfoManager_cFii+0x1324: 0x0066A500
+  Load__15FxInfoManager_cFii+0x13d4: 0x0066A508
+  Load__19FxInterpInfoFloat_cFi+0x54: 0x0066A510
+  Load__19FxInterpInfoFloat_cFi+0x74: 0x0066A514
+  Load__19FxInterpInfoFloat_cFi+0x94: 0x0066A518
+  Load__19FxInterpInfoFloat_cFi+0xc0: 0x0066A520
+  Load__19FxInterpInfoFloat_cFi+0x14c: 0x0066A528
+  Load__19FxInterpInfoFloat_cFi+0x16c: 0x0066A530
+  Load__19FxInterpInfoFloat_cFi+0x1b8: 0x0066A538
