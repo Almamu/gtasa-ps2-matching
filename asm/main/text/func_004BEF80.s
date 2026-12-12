@@ -130,7 +130,7 @@ glabel func_004BEF80
     /* 3BF2A8 004BF128 4C00A3AF */  sw         $v1, 0x4C($sp)
     /* 3BF2AC 004BF12C 4000A37B */  lq         $v1, 0x40($sp)
     /* 3BF2B0 004BF130 0000437C */  sq         $v1, 0x0($v0)
-    /* 3BF2B4 004BF134 28CF8393 */  lbu        $v1, %gp_rel(D_00668118)($gp)
+    /* 3BF2B4 004BF134 28CF8393 */  lbu        $v1, %gp_rel(gBuildingAmbientColour)($gp)
     /* 3BF2B8 004BF138 04006004 */  bltz       $v1, .L004BF14C
     /* 3BF2BC 004BF13C 10004224 */   addiu     $v0, $v0, 0x10
     /* 3BF2C0 004BF140 00008344 */  mtc1       $v1, $f0

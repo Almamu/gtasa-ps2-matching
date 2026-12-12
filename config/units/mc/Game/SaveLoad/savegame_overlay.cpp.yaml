@@ -15,6 +15,7 @@ matched:
 - GetJustIndex_NoFreeAssert__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
 - GetJustIndex_NoFreeAssert__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
 - IsValidPtr__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
+- LoadObjectPool__6CPoolsFv
 - LoadPedPool__6CPoolsFv
 - LoadUser3dMarkers__10C3dMarkersFv
 - Load__10CGameLogicFv
@@ -24,6 +25,7 @@ matched:
 - Load__11CAutomobileFv
 - Load__11CPlayerInfoFv
 - Load__11CTagManagerFv
+- Load__11CTheScriptsFv
 - Load__17CEntryExitManagerFv
 - Load__17CStuntJumpManagerFv
 - Load__17CTheCarGeneratorsFv
@@ -42,6 +44,7 @@ matched:
 - Load__9CPathFindFv
 - Load__9CShoppingFv
 - Load__9CTheZonesFv
+- SaveObjectPool__6CPoolsFv
 - SavePedPool__6CPoolsFv
 - SaveUser3dMarkers__10C3dMarkersFv
 - Save__10CGameLogicFv

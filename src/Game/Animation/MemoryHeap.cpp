@@ -1,3 +1,11 @@
+// TODO(#378): Confirm the original optimizer settings for the heap's index calculations and pre-test loops
+// (0x10CD50, 0x10D2C0).
+#pragma auto_inline on
+#pragma opt_propagation off
+#pragma opt_rotateloops off
+#pragma opt_strength_reduction off
+#pragma opt_unroll_loops off
+
 #include "MemoryHeap.h"
 #include "../Core/FileMgr.h"
 #include "../Core/Timer.h"
@@ -92,6 +100,12 @@ CMemoryHeap::CMemoryHeap() : m_pHeap(NULL)
 
 void CMemoryHeap::Init(void *pBuffer, size_t size, bool bIncludeCommonSizes)
 {
+    if (size & (HEAP_BLOCK_ALIGNMENT - 1))
+    {
+        printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 152);
+        __I_break(1);
+    }
+
     m_memUsed = 0;
     m_id = -1;
     m_restrictMemoryMove = true;
@@ -235,10 +249,12 @@ void *CMemoryHeap::Malloc(size_t size)
 
 void CMemoryHeap::Free(void *pMem)
 {
-    if (pMem == NULL)
-        return;
-
     HeapFreeBlockDesc *pDesc = GetHeapFreeBlockFromMemPtr(pMem);
+    if (!pDesc->hb.isAllocated)
+    {
+        printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 376, "MemoryHeap corrupt");
+        __I_break(1);
+    }
 
     RegisterFree(pDesc);
     pDesc->hb.isAllocated = false;

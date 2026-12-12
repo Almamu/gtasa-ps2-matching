@@ -698,10 +698,8 @@ uint32 CGenericGameStorage::GetCurrentVersionNumber()
 {
     char versionStr[40];
 
-    // PC's version is the key of the build's date and time: the original used __DATE__ and __TIME__, and these literals
-    // are the original build's values (no redefinition of the macros or other system for them; maintainer, #3296,
-    // closing #775)
-    sprintf(versionStr, "%s%s", "Apr 28 2005", "10:28:55");
+    // The PS2 save version hashes the numbered format identifier (0x0088F3C0).
+    sprintf(versionStr, "GTASA%d", 1);
 
     return CKeyGen::GetKey(versionStr);
 }
