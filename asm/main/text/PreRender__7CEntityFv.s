@@ -1362,7 +1362,7 @@ glabel PreRender__7CEntityFv
     /* 130EE0 00230D60 CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 130EE4 00230D64 CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 130EE8 00230D68 00808244 */  mtc1       $v0, $f16
-    /* 130EEC 00230D6C 9457040C */  jal        func_00115E50
+    /* 130EEC 00230D6C 9457040C */  jal        StoreShadowForPole__8CShadowsFP7CEntityfffffUi
     /* 130EF0 00230D70 2D280000 */   daddu     $a1, $zero, $zero
     /* 130EF4 00230D74 AA000010 */  b          .L00231020
     /* 130EF8 00230D78 00000000 */   nop
@@ -1393,7 +1393,7 @@ glabel PreRender__7CEntityFv
     /* 130F54 00230DD4 CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 130F58 00230DD8 00788344 */  mtc1       $v1, $f15
     /* 130F5C 00230DDC 00808244 */  mtc1       $v0, $f16
-    /* 130F60 00230DE0 9457040C */  jal        func_00115E50
+    /* 130F60 00230DE0 9457040C */  jal        StoreShadowForPole__8CShadowsFP7CEntityfffffUi
     /* 130F64 00230DE4 866B0046 */   mov.s     $f14, $f13
     /* 130F68 00230DE8 8D000010 */  b          .L00231020
     /* 130F6C 00230DEC 00000000 */   nop
@@ -1414,7 +1414,7 @@ glabel PreRender__7CEntityFv
     /* 130FA4 00230E24 CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 130FA8 00230E28 00788344 */  mtc1       $v1, $f15
     /* 130FAC 00230E2C 00808244 */  mtc1       $v0, $f16
-    /* 130FB0 00230E30 9457040C */  jal        func_00115E50
+    /* 130FB0 00230E30 9457040C */  jal        StoreShadowForPole__8CShadowsFP7CEntityfffffUi
     /* 130FB4 00230E34 866B0046 */   mov.s     $f14, $f13
     /* 130FB8 00230E38 79000010 */  b          .L00231020
     /* 130FBC 00230E3C 00000000 */   nop
@@ -1463,7 +1463,7 @@ glabel PreRender__7CEntityFv
     /* 131054 00230ED4 CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 131058 00230ED8 00788344 */  mtc1       $v1, $f15
     /* 13105C 00230EDC 00808244 */  mtc1       $v0, $f16
-    /* 131060 00230EE0 9457040C */  jal        func_00115E50
+    /* 131060 00230EE0 9457040C */  jal        StoreShadowForPole__8CShadowsFP7CEntityfffffUi
     /* 131064 00230EE4 866B0046 */   mov.s     $f14, $f13
     /* 131068 00230EE8 4D000010 */  b          .L00231020
     /* 13106C 00230EEC 00000000 */   nop
@@ -1482,7 +1482,7 @@ glabel PreRender__7CEntityFv
     /* 13109C 00230F1C CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 1310A0 00230F20 00788344 */  mtc1       $v1, $f15
     /* 1310A4 00230F24 00808244 */  mtc1       $v0, $f16
-    /* 1310A8 00230F28 9457040C */  jal        func_00115E50
+    /* 1310A8 00230F28 9457040C */  jal        StoreShadowForPole__8CShadowsFP7CEntityfffffUi
     /* 1310AC 00230F2C 866B0046 */   mov.s     $f14, $f13
     /* 1310B0 00230F30 3B000010 */  b          .L00231020
     /* 1310B4 00230F34 00000000 */   nop
@@ -1503,7 +1503,7 @@ glabel PreRender__7CEntityFv
     /* 1310EC 00230F6C CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 1310F0 00230F70 CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 1310F4 00230F74 00808244 */  mtc1       $v0, $f16
-    /* 1310F8 00230F78 9457040C */  jal        func_00115E50
+    /* 1310F8 00230F78 9457040C */  jal        StoreShadowForPole__8CShadowsFP7CEntityfffffUi
     /* 1310FC 00230F7C 2D280000 */   daddu     $a1, $zero, $zero
     /* 131100 00230F80 27000010 */  b          .L00231020
     /* 131104 00230F84 00000000 */   nop
@@ -1522,7 +1522,7 @@ glabel PreRender__7CEntityFv
     /* 131134 00230FB4 CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 131138 00230FB8 00788344 */  mtc1       $v1, $f15
     /* 13113C 00230FBC 00808244 */  mtc1       $v0, $f16
-    /* 131140 00230FC0 9457040C */  jal        func_00115E50
+    /* 131140 00230FC0 9457040C */  jal        StoreShadowForPole__8CShadowsFP7CEntityfffffUi
     /* 131144 00230FC4 86630046 */   mov.s     $f14, $f12
     /* 131148 00230FC8 15000010 */  b          .L00231020
     /* 13114C 00230FCC 00000000 */   nop
@@ -1544,7 +1544,7 @@ glabel PreRender__7CEntityFv
     /* 131188 00231008 CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 13118C 0023100C CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 131190 00231010 00808244 */  mtc1       $v0, $f16
-    /* 131194 00231014 9457040C */  jal        func_00115E50
+    /* 131194 00231014 9457040C */  jal        StoreShadowForPole__8CShadowsFP7CEntityfffffUi
     /* 131198 00231018 2D280000 */   daddu     $a1, $zero, $zero
     /* 13119C 0023101C 00000000 */  nop
   .L00231020:
