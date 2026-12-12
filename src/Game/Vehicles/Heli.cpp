@@ -153,14 +153,14 @@ CHeli::~CHeli()
 
 // The original's case 0 to 2 and no default are from its jump table. TWEAK_HELI_FIRE_PAUSE is Android's static: the
 // original compares with a writable 0.15f in .data (8d33a4).
-// bWanted holds the wanted-level test ahead of the police-helicopter speech: with the test written in place, the
-// search light's m_SearchLightY sums its two products the other way round. It replaces FAKEMATCH #2518's five
-// incremented unused locals (pad2, 2026-11-24). The search light's two sums are written as libGTASA's columns have
+// The search light's two sums are written as libGTASA's columns have
 // them (277/278: `=` 19, `*` 42, `+` 51, `*` 74, `-` 82, which is `m_OldSearchLightX[1] * Interp +
 // m_OldSearchLightX[2] * (1.0f - Interp)`); cl gives the same bytes for either operand order. The DWARF's locals are
 // all the text's (TargetSpeed has no location; `num` is GetRandomNumberInRange's). (tagm, 2026-11-16)
 // pSearchLightTarget is declared in the search light's block, as the DWARF scopes it (210); same bytes. The flags'
 // const-0 ranges start at +0x70, ahead of the block, so they keep their `= false` initialisers.
+#pragma push
+#pragma inline_depth(6)  // Inline the searchlight target vector arithmetic.
 void CHeli::ProcessControl()
 {
     CAutomobile::ProcessControl();
@@ -213,11 +213,14 @@ void CHeli::ProcessControl()
         }
 
         if (m_nPhysicalFlags.bIsInWater)
-            bFireSearchLightGun = bDoSearchLight = false;
+        {
+            bDoSearchLight = false;
+            bFireSearchLightGun = false;
+        }
 
         m_bSearchLightOn = bDoSearchLight;
 
-        if (bDoSearchLight)
+        if (m_bSearchLightOn)
         {
             Int32 TimePassed, WaitBeforeOpeningFire;
             float Interp, LightDist, XDiff, YDiff, DistSqr;
@@ -230,17 +233,17 @@ void CHeli::ProcessControl()
             }
             else
             {
-                TargetPos = GetPosition() + GetForward() * 10.0f + GetUp() * -30.0f;
+                TargetPos = GetPosition() + 10.0f * GetForward() + -30.0f * GetUp();
                 TargetSpeed = GetMoveSpeed();
             }
 
             TimePassed = CTimer::GetTimeInMilliseconds() - m_LastSearchLightSample;
             while (TimePassed > HELI_SEARCHLIGHT_SAMPLE_TIME)
             {
-                for (int32 C = NUM_HELI_SEARCHLIGHT_SAMPLES - 2; C >= 0; C--)
+                for (int32 C = NUM_HELI_SEARCHLIGHT_SAMPLES - 1; C > 0; C--)
                 {
-                    m_OldSearchLightX[C + 1] = m_OldSearchLightX[C];
-                    m_OldSearchLightY[C + 1] = m_OldSearchLightY[C];
+                    m_OldSearchLightX[C] = m_OldSearchLightX[C - 1];
+                    m_OldSearchLightY[C] = m_OldSearchLightY[C - 1];
                 }
 
                 m_OldSearchLightX[0] = TargetPos.x + TargetSpeed.x * 50.0f * 2.0f;
@@ -262,7 +265,7 @@ void CHeli::ProcessControl()
             else if (LightDist < HELI_SEARCHLIGHT_FULL_RANGE)
                 m_LightBrightness = 1.0f;
             else
-                m_LightBrightness = 1.0f + (LightDist - HELI_SEARCHLIGHT_FULL_RANGE) / -20.0f;
+                m_LightBrightness = 1.0f - (LightDist - HELI_SEARCHLIGHT_FULL_RANGE) / 20.0f;
 
             XDiff = TargetPos.x - m_SearchLightX;
             YDiff = TargetPos.y - m_SearchLightY;
@@ -304,8 +307,7 @@ void CHeli::ProcessControl()
                     break;
                 }
 
-                bool bWanted = FindPlayerPed()->GetWantedLevel() != 0;
-                if (bWanted)
+                if (FindPlayerPed()->GetWantedLevel())
                     AudioEngine.SayPedless(AUDIO_EVENT_SPEECH_PED, CONTEXT_GLOBAL_POLICE_HELICOPTER, this, 0, 1.0f, 0, 0, 0);
 
                 if (CCullZones::NoPolice())
@@ -339,15 +341,16 @@ void CHeli::ProcessControl()
                             CVector TargetCoors, ToExtendAWeeBit, Temp;
 
                             TargetCoors = TargetPos;
-                            TargetCoors.x += ((CGeneral::GetRandomNumber() & 255) - 128) * 0.02f;
-                            TargetCoors.y += ((CGeneral::GetRandomNumber() & 255) - 128) * 0.02f;
+                            // TODO(#661): Recover the signed 16-bit samples before the masks at 0x002FBDA4 and 0x002FBDDC.
+                            TargetCoors.x += ((static_cast<int16>(CGeneral::GetRandomNumber()) & 255) - 128) * 0.02f;
+                            TargetCoors.y += ((static_cast<int16>(CGeneral::GetRandomNumber()) & 255) - 128) * 0.02f;
 
                             ToExtendAWeeBit = TargetPos - ShotOrigin;
                             ToExtendAWeeBit.Normalise();
 
-                            TargetCoors += ToExtendAWeeBit * 3.0f;
+                            TargetCoors += 3.0f * ToExtendAWeeBit;
                             Temp = ShotOrigin;
-                            Temp += ToExtendAWeeBit * 3.0f;
+                            Temp += 3.0f * ToExtendAWeeBit;
 
                             FireOneInstantHitRound(&Temp, &TargetCoors, HELI_GUN_DAMAGE);
 
@@ -392,7 +395,7 @@ void CHeli::ProcessControl()
                                  false, NULL, HELI_SWAT_ROPE_LIFE_TIME);
             if (!m_SwatRopeActive[Rope])
             {
-                CVector Temp = Multiply3x3(GetMatrix(), FindSwatPositionRelativeToHeli(Rope) * 0.05f);
+                CVector Temp = Multiply3x3(GetMatrix(), 0.05f * FindSwatPositionRelativeToHeli(Rope));
                 Temp.z = 0.0f;
                 CRopes::SetSpeedOfTopNode((u_native)this + Rope, Temp);
             }
@@ -413,6 +416,9 @@ void CHeli::ProcessControl()
         if (fRandVal < fChance)
             g_InterestingEvents.Add(CInterestingEvents::EHelicopterOverhead, this);
     }
+    // TODO(#661): Recover the final flag test that the retail code leaves unused at 0x002FC1A8.
+    if (m_nFlags.bWasPostponed)
+        return;
 }
 
 void CHeli::ProcessControlInputs(uint8 CtrlNum)
@@ -482,6 +488,7 @@ void CHeli::ProcessControlInputs(uint8 CtrlNum)
 }
 
 
+#pragma pop
 void CHeli::ProcessFlyingCarStuff()
 {
     bool bDoRotorWooop = false;

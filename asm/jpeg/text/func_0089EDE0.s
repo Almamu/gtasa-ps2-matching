@@ -71,7 +71,7 @@ glabel func_0089EDE0
     /* 11534 0089EEB4 FFFF0826 */  addiu      $t0, $s0, -0x1
     /* 11538 0089EEB8 2D204002 */  daddu      $a0, $s2, $zero
     /* 1153C 0089EEBC 2D28E002 */  daddu      $a1, $s7, $zero
-    /* 11540 0089EEC0 9885220C */  jal        func_008A1660
+    /* 11540 0089EEC0 9885220C */  jal        jcopy_sample_rows
     /* 11544 0089EEC4 2D304002 */   daddu     $a2, $s2, $zero
   .L0089EEC8:
     /* 11548 0089EEC8 1401638E */  lw         $v1, 0x114($s3)

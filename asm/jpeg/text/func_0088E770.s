@@ -39,13 +39,13 @@ glabel func_0088E770
   .L0088E7D8:
     /* E58 0088E7D8 0800058E */  lw         $a1, 0x8($s0)
     /* E5C 0088E7DC 0C00158E */  lw         $s5, 0xC($s0)
-    /* E60 0088E7E0 8885220C */  jal        func_008A1620
+    /* E60 0088E7E0 8885220C */  jal        jround_up
     /* E64 0088E7E4 1C00049E */   lwu       $a0, 0x1C($s0)
     /* E68 0088E7E8 2000049E */  lwu        $a0, 0x20($s0)
     /* E6C 0088E7EC 3C281500 */  dsll32     $a1, $s5, 0
     /* E70 0088E7F0 3CA00200 */  dsll32     $s4, $v0, 0
     /* E74 0088E7F4 3F280500 */  dsra32     $a1, $a1, 0
-    /* E78 0088E7F8 8885220C */  jal        func_008A1620
+    /* E78 0088E7F8 8885220C */  jal        jround_up
     /* E7C 0088E7FC 3FA01400 */   dsra32    $s4, $s4, 0
     /* E80 0088E800 3C400200 */  dsll32     $t0, $v0, 0
     /* E84 0088E804 2D388002 */  daddu      $a3, $s4, $zero

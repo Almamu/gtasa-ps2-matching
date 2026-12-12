@@ -13,6 +13,14 @@ AddPS2FlatWaterRectangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CR
 SetMode__20PS2WaterPacketBufferFi = 0x003C5980; // type:func (invented name)
 Reserve__20PS2WaterPacketBufferFi = 0x003C5880; // type:func (invented name)
 Commit__20PS2WaterPacketBufferFii = 0x003C5A60; // type:func (invented name)
+FlushPS2WaterPackets__Fv = 0x003C57B0; // type:func (invented name)
+Flush__20PS2WaterPacketBufferFv = 0x003C57C0; // type:func (invented name)
+PS2WaterInstance__FP20PS2WaterInstanceDataPPv = 0x003C5B40; // type:func (invented name)
+
+// These keyboard stubs are called by script commands 1845 and 1846.
+GetKeyJustDown__11CPCKeyboardFUsUcPc = 0x0048DC70; // type:func
+GetKeyDown__11CPCKeyboardFUsUcPc = 0x0048DC80; // type:func
+PS2Keyboard = 0x0066C560;
 
 // CShadows startup constructs these four arrays.
 __ct__16CPermanentShadowFv = 0x0011D0A0; // type:func
@@ -260,6 +268,15 @@ ReserveCorners__15PS2SpriteBufferFi = 0x003C50E0; // type:func
 ReserveTexturedTriangles__15PS2SpriteBufferFi = 0x003C5130; // type:func
 SetMode__15PS2SpriteBufferFi = 0x003C5180; // type:func
 Commit__15PS2SpriteBufferFii = 0x003C51D0; // type:func
+
+// PS2 immediate-mode atomic setup callbacks
+PS2Sprite2dAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x003C4040; // type:func (invented name)
+PS2SpriteQuadsAlternateAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004AC9D0; // type:func (invented name)
+PS2SpriteQuadsAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004AD5D0; // type:func (invented name)
+PS2TexturedTrianglesAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004B1410; // type:func (invented name)
+PS2SpriteCornersAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0058D470; // type:func (invented name)
+PS2SpriteAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0058E050; // type:func (invented name)
+PS2TexturedTrianglesAlternateAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x005A1F40; // type:func (invented name)
 
 // PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
 AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
@@ -522,6 +539,9 @@ __ct__16CAEPedSpeechSlotFv = 0x00564730; // type:func
 
 // The sound manager uses this default constructor for both sound arrays (0x0065AE50).
 __ct__8CAESoundFv = 0x0056CE40; // type:func
+ReadCodeOverlay__FPCcPv = 0x003C68F0; // type:func (invented name)
+__initialize_cpp_rts_overlay = 0x005566F0; // type:func
+
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
 Stop__8CCreditsFv = 0x00322F70; // type:func
 // Element constructors used by the TimeCycle static initializer at 0x006590B0.
@@ -673,3 +693,5 @@ CoronaWhiteCoreSizeScale = 0x00666D50; // type:f32 (invented name)
 CoronaWhiteCoreRed = 0x00666D54; // type:f32 (invented name)
 CoronaWhiteCoreGreen = 0x00666D58; // type:f32 (invented name)
 CoronaWhiteCoreBlue = 0x00666D5C; // type:f32 (invented name)
+jpegMemoryEnvName = 0x0066A8B0; // type:asciz (invented name)
+jpegMemoryEnvFormat = 0x0066A8B8; // type:asciz (invented name)

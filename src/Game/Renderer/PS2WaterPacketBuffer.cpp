@@ -1,3 +1,5 @@
+#include <rpworld.h>
+
 #include "Game/Maths/Vector.h"
 #include "Game/Maths/Vector2D.h"
 #include "color.h"
@@ -14,6 +16,7 @@ struct PS2WaterPacketBuffer
     void SetMode(Int32 requestedMode);
     void *Reserve(Int32 requested);
     void Commit(Int32 expectedMode, Int32 written);
+    void Flush();
 };
 
 enum
@@ -77,4 +80,96 @@ void AddPS2FlatWaterRectangle(const CVector2D &origin, const CVector2D &extents,
     packet->firstHeights = firstHeights;
     packet->lastHeights = lastHeights;
     gPS2WaterPacketBuffer.Commit(WATER_PACKET_FLAT_RECTANGLE, 1);
+}
+
+// Water rendering flushes the global buffer after submitting the frame's queued surfaces (0x00183980).
+void FlushPS2WaterPackets()
+{
+    gPS2WaterPacketBuffer.Flush();
+}
+
+struct PS2WaterInstanceData
+{
+    RwUInt32 privateData[11];
+    RpMesh *mesh;
+};
+
+// The instancing callback consumes the same 96-byte packet for every water shape (0x003C5B40).
+struct PS2WaterInstancePacket
+{
+    RwReal positionAndExtents[4];
+    RwReal textureOriginAndStep[4];
+    RwRGBA colour;
+    RwUInt32 pad[3];
+    RwReal baseHeights[4];
+    RwReal smallWaveAmplitudes[4];
+    RwReal largeWaveAmplitudes[4];
+};
+
+extern const PS2WaterInstancePacket *D_0066C49C;
+
+union PS2PackedWaterWaves
+{
+    RwReal packed;
+    RwUInt32 bits;
+};
+
+static const RwUInt32 WATER_WAVE_BITS = 11;
+static const RwUInt32 WATER_WAVE_MASK = (1 << WATER_WAVE_BITS) - 1;
+
+static inline RwUInt16 QuantizeWaterWaveAmplitude(RwReal amplitude)
+{
+    return (RwInt32)(amplitude * 1024.0f) & WATER_WAVE_MASK;
+}
+
+static inline RwReal PackWaterWaves(RwReal smallWave, RwReal largeWave)
+{
+    PS2PackedWaterWaves waves;
+    const RwUInt16 smallBits = QuantizeWaterWaveAmplitude(smallWave);
+    const RwUInt16 largeBits = QuantizeWaterWaveAmplitude(largeWave);
+    // TODO(#662) Recover the original types that emit both masks for each 11-bit field.
+    waves.bits = ((smallBits & WATER_WAVE_MASK) << WATER_WAVE_BITS) | (largeBits & WATER_WAVE_MASK);
+    return waves.packed;
+}
+
+// 0x003C5B40, name invented
+RwBool PS2WaterInstance(PS2WaterInstanceData *pData, void **clusters)
+{
+    RpMesh *pMesh = pData->mesh;
+    RwReal *pPositionAndExtents = (RwReal *)clusters[0];
+    RwUInt8 *pColour = (RwUInt8 *)clusters[1];
+    RwReal *pBaseHeights = (RwReal *)clusters[2];
+    RwReal *pPackedWaves = (RwReal *)clusters[3];
+    RwReal *pTextureOriginAndStep = (RwReal *)clusters[4];
+    const PS2WaterInstancePacket *packet = D_0066C49C;
+
+    for (RwUInt32 i = 0; i < pMesh->numIndices; i++, packet++)
+    {
+        *pPositionAndExtents++ = packet->positionAndExtents[0];
+        *pPositionAndExtents++ = packet->positionAndExtents[1];
+        *pPositionAndExtents++ = packet->positionAndExtents[2];
+        *pPositionAndExtents++ = packet->positionAndExtents[3];
+        *pColour++ = packet->colour.red;
+        *pColour++ = packet->colour.green;
+        *pColour++ = packet->colour.blue;
+        *pColour++ = packet->colour.alpha;
+        *pBaseHeights++ = packet->baseHeights[0];
+        *pBaseHeights++ = packet->baseHeights[1];
+        *pBaseHeights++ = packet->baseHeights[2];
+        *pBaseHeights++ = packet->baseHeights[3];
+        const RwReal packedWavesX = PackWaterWaves(packet->smallWaveAmplitudes[0], packet->largeWaveAmplitudes[0]);
+        const RwReal packedWavesY = PackWaterWaves(packet->smallWaveAmplitudes[1], packet->largeWaveAmplitudes[1]);
+        const RwReal packedWavesZ = PackWaterWaves(packet->smallWaveAmplitudes[2], packet->largeWaveAmplitudes[2]);
+        const RwReal packedWavesW = PackWaterWaves(packet->smallWaveAmplitudes[3], packet->largeWaveAmplitudes[3]);
+        *pPackedWaves++ = packedWavesX;
+        *pPackedWaves++ = packedWavesY;
+        *pPackedWaves++ = packedWavesZ;
+        *pPackedWaves++ = packedWavesW;
+        *pTextureOriginAndStep++ = packet->textureOriginAndStep[0];
+        *pTextureOriginAndStep++ = packet->textureOriginAndStep[1];
+        *pTextureOriginAndStep++ = packet->textureOriginAndStep[2];
+        *pTextureOriginAndStep++ = packet->textureOriginAndStep[3];
+    }
+    D_0066C49C = packet;
+    return TRUE;
 }

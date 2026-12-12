@@ -23,6 +23,7 @@
 #include "../Core/World.h"
 #include "../Effects/fx.h"
 #include "../Maths/Maths.h"
+#include "../Maths/Vector2D.h"
 #include "../Maths/VuVector.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../Objects/ProcObjects.h"
@@ -610,6 +611,8 @@ void CPlantMgr::_ProcessEntryCollisionDataSections_RemoveLocTris(CPlantColEntEnt
     }
 }
 
+// Inline the vector conversions after the strided transform at 0x0048A9C8.
+#pragma inline_depth(5)
 void CPlantMgr::_ProcessEntryCollisionDataSections_AddLocTris(CPlantColEntEntry *pEntry, const CVector &camPos,
                                                               int32 iTriProcessSkipMask, int32 colStartIndex,
                                                               int32 colEndIndex)
@@ -618,16 +621,12 @@ void CPlantMgr::_ProcessEntryCollisionDataSections_AddLocTris(CPlantColEntEntry 
     CColModel *pColModel = &pEntity->GetColModel();
     CCollisionData *pColData = pColModel->GetCollisionData();
 
-    if (!pColData)
-        return;
-
+    const float minimumDistanceSquared = gPlantTriangleMinDistanceSquared;
+    const float maximumDistanceSquared = 80.0f * 80.0f;
     for (int32 i = colStartIndex; i <= colEndIndex; i++)
     {
-        if (iTriProcessSkipMask != PLANTMGR_PROCESS_ALL_TRIS)
-        {
-            if (iTriProcessSkipMask != (i & PLANTMGR_TRI_SKIP_MASK))
-                continue;
-        }
+        if (iTriProcessSkipMask != (i & PLANTMGR_TRI_SKIP_MASK))
+            continue;
 
         if (pEntry->m_LocTriArray[i])
             continue;
@@ -636,39 +635,46 @@ void CPlantMgr::_ProcessEntryCollisionDataSections_AddLocTris(CPlantColEntEntry 
             continue;
 
         CVector v[3];
-        CVector tv[3];
+        CVuVector tv[3];
         CColTriangle *pColTri = &pColData->m_pTriangleArray[i];
 
         pColData->GetTrianglePoint(v[0], pColTri->m_nIndex1);
         pColData->GetTrianglePoint(v[1], pColTri->m_nIndex2);
         pColData->GetTrianglePoint(v[2], pColTri->m_nIndex3);
 
-        TransformPoints(tv, 3, pEntity->GetMatrix(), v);
+        TransformPoints(tv, 3, pEntity->GetMatrix(), v, sizeof(CVector));
 
-        CVector colCenter = (tv[0] + tv[1] + tv[2]) * (1.0f / 3.0f);
+        CVector colCenter = (1.0f / 3.0f) * (CVector(tv[0]) + CVector(tv[1]) + CVector(tv[2]));
 
-        CVector colDistV1 = camPos - tv[0];
-        CVector colDistV2 = camPos - tv[1];
-        CVector colDistV3 = camPos - tv[2];
-        CVector colDistV4 = camPos - colCenter;
+        CVector2D colDistV1;
+        colDistV1 = CVector2D(camPos) - CVector2D(tv[0]);
+        CVector2D colDistV2;
+        colDistV2 = CVector2D(camPos) - CVector2D(tv[1]);
+        CVector2D colDistV3;
+        colDistV3 = CVector2D(camPos) - CVector2D(tv[2]);
+        CVector2D colDistV4;
+        colDistV4 = CVector2D(camPos) - CVector2D(colCenter);
 
         const float colDistSqr1 = colDistV1.MagnitudeSqr();
         const float colDistSqr2 = colDistV2.MagnitudeSqr();
         const float colDistSqr3 = colDistV3.MagnitudeSqr();
         const float colDistSqr4 = colDistV4.MagnitudeSqr();
 
-        const CVector colDistMV12 = (colDistV1 + colDistV2) * 0.5f;
-        const CVector colDistMV23 = (colDistV2 + colDistV3) * 0.5f;
-        const CVector colDistMV31 = (colDistV3 + colDistV1) * 0.5f;
+        const CVector2D colDistMV12 = (colDistV1 + colDistV2) * 0.5f;
+        const CVector2D colDistMV23 = (colDistV2 + colDistV3) * 0.5f;
+        const CVector2D colDistMV31 = (colDistV3 + colDistV1) * 0.5f;
 
         const float colDistSqr5 = colDistMV12.MagnitudeSqr();
         const float colDistSqr6 = colDistMV23.MagnitudeSqr();
         const float colDistSqr7 = colDistMV31.MagnitudeSqr();
 
-        if (colDistSqr1 < PLANTMGR_LOCTRI_RANGE_SQR || colDistSqr2 < PLANTMGR_LOCTRI_RANGE_SQR ||
-            colDistSqr3 < PLANTMGR_LOCTRI_RANGE_SQR || colDistSqr4 < PLANTMGR_LOCTRI_RANGE_SQR ||
-            colDistSqr5 < PLANTMGR_LOCTRI_RANGE_SQR || colDistSqr6 < PLANTMGR_LOCTRI_RANGE_SQR ||
-            colDistSqr7 < PLANTMGR_LOCTRI_RANGE_SQR)
+        if ((colDistSqr1 > minimumDistanceSquared && colDistSqr1 < maximumDistanceSquared) ||
+            (colDistSqr2 > minimumDistanceSquared && colDistSqr2 < maximumDistanceSquared) ||
+            (colDistSqr3 > minimumDistanceSquared && colDistSqr3 < maximumDistanceSquared) ||
+            (colDistSqr4 > minimumDistanceSquared && colDistSqr4 < maximumDistanceSquared) ||
+            (colDistSqr5 > minimumDistanceSquared && colDistSqr5 < maximumDistanceSquared) ||
+            (colDistSqr6 > minimumDistanceSquared && colDistSqr6 < maximumDistanceSquared) ||
+            (colDistSqr7 > minimumDistanceSquared && colDistSqr7 < maximumDistanceSquared))
         {
             bool8 createsPlants = g_surfaceInfos.CreatesPlants(pColTri->m_nSurfaceType);
             bool8 createsObjects = g_surfaceInfos.CreatesObjects(pColTri->m_nSurfaceType);
@@ -698,6 +704,8 @@ void CPlantMgr::_ProcessEntryCollisionDataSections_AddLocTris(CPlantColEntEntry 
         }
     }
 }
+
+#pragma inline_depth(reset)
 
 bool8 CPlantMgr::_UpdateLocTris(const CVector &camPos, int32 iTriProcessSkipMask)
 {
@@ -828,12 +836,14 @@ bool8 CPlantMgr::SetPlantFriendlyFlagInAtomicMI(CAtomicModelInfo *pModelInfo)
     return false;
 }
 
-static float _CalcLocTriArea(CPlantLocTri *pLocTri)
+// Inline the vector copies and the triangle area calculation used by Add.
+#pragma inline_depth(5)
+static inline float _CalcLocTriArea(CPlantLocTri *pLocTri)
 {
     const CVector V1 = pLocTri->m_V2 - pLocTri->m_V1;
     const CVector V2 = pLocTri->m_V3 - pLocTri->m_V1;
     const CVector c = CrossProduct(V1, V2);
-    const float area2 = c.Magnitude();
+    const float area2 = c.Magnitude(); // TODO(#325): Recover the shared PS2 square root in C++.
     return area2 * 0.5f;
 }
 
@@ -854,7 +864,8 @@ CPlantLocTri *CPlantLocTri::Add(const RwV3d &v1, const RwV3d &v2, const RwV3d &v
     m_Center *= _1_3;
 
     CVector vecSphRadius = m_Center - m_V1;
-    m_SphereRadius = vecSphRadius.Magnitude() * 1.75f;
+    m_SphereRadius = vecSphRadius.Magnitude(); // TODO(#325): Recover the shared PS2 square root in C++.
+    m_SphereRadius *= 1.75f;
 
     if (m_createsObjects && !m_createsPlants)
     {
@@ -898,6 +909,8 @@ CPlantLocTri *CPlantLocTri::Add(const RwV3d &v1, const RwV3d &v2, const RwV3d &v
         return NULL;
     }
 }
+
+#pragma inline_depth(reset)
 
 void CPlantLocTri::Release()
 {

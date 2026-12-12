@@ -3,64 +3,64 @@
 #include <string.h>
 
 extern "C" RxPipeline *func_00896860();
-extern "C" RwBool func_003C4040(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2Sprite2dAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00896BA0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896BA0, func_003C4040)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896BA0, PS2Sprite2dAtomicSetup)
 
 extern RxPipeline *D_0066C46C;
 extern RxPipeline *D_0066C470;
 
 extern "C" RxPipeline *func_00896CB0();
-extern "C" RwBool func_0058E050(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2SpriteAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00896FE0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896FE0, func_0058E050)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896FE0, PS2SpriteAtomicSetup)
 
 extern RxPipeline *D_0066CB90;
 extern RxPipeline *D_0066CB94;
 
 extern "C" RxPipeline *func_008970F0();
-extern "C" RwBool func_004AD5D0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2SpriteQuadsAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_008974B0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008974B0, func_004AD5D0)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008974B0, PS2SpriteQuadsAtomicSetup)
 
 extern RxPipeline *D_0066C5C8;
 extern RxPipeline *D_0066C5CC;
 
 extern "C" RxPipeline *func_008975C0();
-extern "C" RwBool func_0058D470(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2SpriteCornersAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00897A70(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00897A70, func_0058D470)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00897A70, PS2SpriteCornersAtomicSetup)
 
 extern RxPipeline *D_0066CB7C;
 extern RxPipeline *D_0066CB80;
 
 extern "C" RxPipeline *func_00897B80();
-extern "C" RwBool func_004AC9D0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2SpriteQuadsAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00898020(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898020, func_004AC9D0)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898020, PS2SpriteQuadsAlternateAtomicSetup)
 
 extern RxPipeline *D_0066C5BC;
 extern RxPipeline *D_0066C5C0;
 
 extern "C" RxPipeline *func_00898130();
-extern "C" RwBool func_004B1410(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2TexturedTrianglesAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_008985F0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008985F0, func_004B1410)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008985F0, PS2TexturedTrianglesAtomicSetup)
 
 extern RxPipeline *D_0066C5DC;
 extern RxPipeline *D_0066C5E0;
 
 extern "C" RxPipeline *func_00898700();
-extern "C" RwBool func_005A1F40(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2TexturedTrianglesAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00898CE0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898CE0, func_005A1F40)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898CE0, PS2TexturedTrianglesAlternateAtomicSetup)
 
 extern RxPipeline *D_0066CC44;
 extern RxPipeline *D_0066CC48;
@@ -425,6 +425,161 @@ extern "C" RxPipeline *func_00897B80()
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
         func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2SpriteQuadsAlternateInstance));
         func_00395B90(pNode, 4, reinterpret_cast<void *>(func_004AC2C0));
+    }
+    return pPipeline;
+}
+extern const PS2MaterialCluster D_00601550;
+extern const PS2MaterialCluster D_00601560;
+extern const PS2MaterialCluster D_00601580;
+
+extern const RwUInt32 vu_005D4C00[];
+extern const RwUInt32 vu_005D5290[];
+extern const RwUInt32 vu_005EDDD0[];
+
+extern const RwUInt32 *D_00625E80[];
+extern const RwUInt32 *D_0064B520[];
+
+RwBool PS2TexturedTrianglesInstance(PS2SpriteMeshData *, void **);
+RwBool PS2TexturedTrianglesAlternateInstance(PS2SpriteMeshData *, void **);
+extern "C" RwBool func_004B0CA0(void *);
+extern "C" RwBool func_005A17F0(void *);
+
+static inline void SetMaterialAuxiliaryClusterFlags(PS2MaterialCluster &cluster)
+{
+    cluster.vifCommand &= ~0x2000;
+    cluster.vifCommand &= ~1;
+    cluster.vifCommand |= 4;
+    cluster.vifCommand |= 0x10;
+    cluster.vifCommand |= 8;
+}
+
+extern PS2MaterialCluster D_00856400;
+extern PS2MaterialCluster D_00856410;
+extern PS2MaterialCluster D_00856420;
+extern PS2MaterialCluster D_00856430;
+extern PS2MaterialCluster D_00856440;
+extern PS2MaterialCluster D_00856450;
+extern PS2MaterialCluster D_00856460;
+
+// Textured triangle material pipeline.
+extern "C" RxPipeline *func_00898130()
+{
+    RxNodeDefinition *pDefinition;
+    RxPipelineNode *pNode;
+
+    RxPipeline *pPipeline = RxPipelineCreate();
+    if (pPipeline)
+    {
+        RxLockedPipe *pLocked = RxPipelineLock(pPipeline);
+        pDefinition = func_00395758();
+        if (!pDefinition)
+            return NULL;
+
+        RxLockedPipeAddFragment(pLocked, NULL, pDefinition, NULL);
+        pNode = RxPipelineFindNodeByName(pLocked, pDefinition->name, NULL, NULL);
+        memcpy(&D_00856400, &D_00601530, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_00856400);
+        memcpy(&D_00856410, &D_00601540, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_00856410);
+        memcpy(&D_00856420, &D_00601560, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_00856420);
+        memcpy(&D_00856430, &D_00601570, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_00856430);
+        memcpy(&D_00856440, &D_00601590, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_00856440, VifUnpackCommand(VIF_UNPACK_V4_16));
+        memcpy(&D_00856450, &D_006015A0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_00856450, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED));
+        memcpy(&D_00856460, &D_006015B0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_00856460, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED));
+
+        func_003954D8(pNode, &D_00856400, 0);
+        func_003954D8(pNode, &D_00856410, 1);
+        func_003954D8(pNode, &D_00856420, 3);
+        func_003954D8(pNode, &D_00856430, 4);
+        func_003954D8(pNode, &D_00856440, 6);
+        func_003954D8(pNode, &D_00856450, 7);
+        func_003954D8(pNode, &D_00856460, 8);
+        func_00395768(pNode, 7, 30, 10);
+
+        pPipeline = RxLockedPipeUnlock(pLocked);
+        pNode = RxPipelineFindNodeByName(pPipeline, pDefinition->name, NULL, NULL);
+        func_00395AE0(pNode, 210);
+        D_00625E80[0] = vu_005D4C00;
+        D_00625E80[1] = vu_005D5290;
+        func_00395B10(pNode, D_00625E80, 32);
+        func_00395B90(pNode, 1, NULL);
+        func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
+        func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2TexturedTrianglesInstance));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_004B0CA0));
+    }
+    return pPipeline;
+}
+
+extern PS2MaterialCluster D_0088D8C0;
+extern PS2MaterialCluster D_0088D8D0;
+extern PS2MaterialCluster D_0088D8E0;
+extern PS2MaterialCluster D_0088D8F0;
+extern PS2MaterialCluster D_0088D900;
+extern PS2MaterialCluster D_0088D910;
+extern PS2MaterialCluster D_0088D920;
+extern PS2MaterialCluster D_0088D930;
+extern PS2MaterialCluster D_0088D940;
+
+// Alternate textured triangle material pipeline.
+extern "C" RxPipeline *func_00898700()
+{
+    RxNodeDefinition *pDefinition;
+    RxPipelineNode *pNode;
+
+    RxPipeline *pPipeline = RxPipelineCreate();
+    if (pPipeline)
+    {
+        RxLockedPipe *pLocked = RxPipelineLock(pPipeline);
+        pDefinition = func_00395758();
+        if (!pDefinition)
+            return NULL;
+
+        RxLockedPipeAddFragment(pLocked, NULL, pDefinition, NULL);
+        pNode = RxPipelineFindNodeByName(pLocked, pDefinition->name, NULL, NULL);
+        memcpy(&D_0088D8C0, &D_00601530, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_0088D8C0);
+        memcpy(&D_0088D8D0, &D_00601540, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_0088D8D0);
+        memcpy(&D_0088D8E0, &D_00601560, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_0088D8E0);
+        memcpy(&D_0088D8F0, &D_00601570, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_0088D8F0);
+        memcpy(&D_0088D900, &D_00601590, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_0088D900, VifUnpackCommand(VIF_UNPACK_V4_16));
+        memcpy(&D_0088D910, &D_006015A0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_0088D910, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED));
+        memcpy(&D_0088D920, &D_006015B0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_0088D920, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED));
+        memcpy(&D_0088D930, &D_00601550, sizeof(PS2MaterialCluster));
+        SetMaterialAuxiliaryClusterFlags(D_0088D930);
+        memcpy(&D_0088D940, &D_00601580, sizeof(PS2MaterialCluster));
+        SetMaterialAuxiliaryClusterFlags(D_0088D940);
+
+        func_003954D8(pNode, &D_0088D8C0, 0);
+        func_003954D8(pNode, &D_0088D8D0, 1);
+        func_003954D8(pNode, &D_0088D930, 2);
+        func_003954D8(pNode, &D_0088D8E0, 3);
+        func_003954D8(pNode, &D_0088D8F0, 4);
+        func_003954D8(pNode, &D_0088D940, 5);
+        func_003954D8(pNode, &D_0088D900, 6);
+        func_003954D8(pNode, &D_0088D910, 7);
+        func_003954D8(pNode, &D_0088D920, 8);
+        func_00395768(pNode, 9, 22, 7);
+
+        pPipeline = RxLockedPipeUnlock(pLocked);
+        pNode = RxPipelineFindNodeByName(pPipeline, pDefinition->name, NULL, NULL);
+        func_00395AE0(pNode, 198);
+        D_0064B520[0] = vu_005EDDD0;
+        func_00395B10(pNode, D_0064B520, 32);
+        func_00395B90(pNode, 1, NULL);
+        func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
+        func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2TexturedTrianglesAlternateInstance));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_005A17F0));
     }
     return pPipeline;
 }

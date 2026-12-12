@@ -3,3 +3,5 @@ Initialise__19CVehicleRendererPS2Fv = 0x0089D0C0; // type:func (invented name)
 CreateVehicleEnvMapPipeline__Fv = 0x0089D430; // type:func (invented name)
 CreatePipe__19CVehiclePipelinePS2Fv = 0x0089D840; // type:func (invented name)
 RxPS2AllDefaultAtomicSetup = 0x00392368; // type:func (invented name)
+
+CreateVehicleEnvMapMaterialPipelines__FPP10RxPipelinePP10RxPipeline = 0x0089D100; // type:func (invented name)

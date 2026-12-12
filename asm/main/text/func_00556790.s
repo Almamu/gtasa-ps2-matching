@@ -17,7 +17,7 @@ glabel InitialiseGlobalObjects__Fv
     /* 456920 005567A0 00B58424 */  addiu      $a0, $a0, %lo(D_0065B500)
     /* 456924 005567A4 E4B6A524 */  addiu      $a1, $a1, %lo(D_0065B6E4)
     /* 456928 005567A8 8031C624 */  addiu      $a2, $a2, %lo(D_00663180)
-    /* 45692C 005567AC BC591508 */  j          func_005566F0
+    /* 45692C 005567AC BC591508 */  j          __initialize_cpp_rts_overlay
     /* 456930 005567B0 8031E724 */   addiu     $a3, $a3, %lo(D_00663180)
 endlabel InitialiseGlobalObjects__Fv
     /* 456934 005567B4 00000000 */  nop

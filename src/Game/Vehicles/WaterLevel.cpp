@@ -2255,26 +2255,24 @@ void CWaterLevel::RenderFlatWaterRectangle(Int32 MinX, Int32 MaxX, Int32 Y1, Int
     RenderFlatWaterRectangle_OneLayer(MinX, MaxX, Y1, Y2, P1, P2, P3, P4, WATERLAYER_SECOND);
 }
 
+void AddPS2FlatWaterRectangle(const CVector2D &origin, const CVector2D &extents, const CVector2D &textureOrigin,
+                              const CVector2D &textureExtents, const CRGBA &colour, const CVector2D &firstHeights,
+                              const CVector2D &lastHeights);
+
 void CWaterLevel::RenderFlatWaterRectangle_OneLayer(Int32 MinX, Int32 MaxX, Int32 Y1, Int32 Y2, CRenPar P1, CRenPar P2,
                                                     CRenPar P3, CRenPar P4, Int32 WaterLayer)
 {
     float BaseTextureU, BaseTextureV;
-    float HeightOffset, DiffTexture;
+    float DiffTexture, HeightOffset;
     uint8 Alpha;
-
-    if (TempBufferIndicesStored >= TEMPBUFFERINDEXSIZE - WATER_QUAD_INDICES ||
-        TempBufferVerticesStored >= TEMPBUFFERVERTSIZE - WATER_QUAD_VERTICES)
-    {
-        RenderAndEmptyRenderBuffer();
-    }
 
     switch (WaterLayer)
     {
     case WATERLAYER_MAIN:
         BaseTextureU = MinX * WATER_TEXTURE_SCALE + TextureShiftU;
         BaseTextureV = Y1 * WATER_TEXTURE_SCALE + TextureShiftV;
-        BaseTextureU = BaseTextureU - CMaths::Floor(BaseTextureU);
-        BaseTextureV = BaseTextureV - CMaths::Floor(BaseTextureV);
+        BaseTextureU -= static_cast<Int32>(BaseTextureU);
+        BaseTextureV -= static_cast<Int32>(BaseTextureV);
         DiffTexture = WATER_TEXTURE_SCALE;
         Alpha = AlphaMain;
         HeightOffset = 0.0f;
@@ -2282,56 +2280,30 @@ void CWaterLevel::RenderFlatWaterRectangle_OneLayer(Int32 MinX, Int32 MaxX, Int3
     case WATERLAYER_SECOND:
         BaseTextureU = MinX * WATER_SECOND_TEXTURE_SCALE + TextureShiftSecondU;
         BaseTextureV = Y1 * WATER_SECOND_TEXTURE_SCALE + TextureShiftSecondV;
-        BaseTextureU = BaseTextureU - CMaths::Floor(BaseTextureU);
-        BaseTextureV = BaseTextureV - CMaths::Floor(BaseTextureV);
+        BaseTextureU -= static_cast<Int32>(BaseTextureU);
+        BaseTextureV -= static_cast<Int32>(BaseTextureV);
         DiffTexture = WATER_SECOND_TEXTURE_SCALE;
         Alpha = AlphaSecond;
         HeightOffset = 0.0f;
         break;
     }
 
-    const int32 Try = 7;
-    BaseTextureU -= Try;
+    const float TextureWrap = 7.0f;
+    BaseTextureU -= TextureWrap;
     if (Y2 - Y1 > 0)
-        BaseTextureV -= Try;
+        BaseTextureV -= TextureWrap;
     else
-        BaseTextureV += Try;
+        BaseTextureV += TextureWrap;
 
-    const float Shading = WATER_SUN_DIR;
-
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], BaseTextureU);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], BaseTextureV);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], MinX, Y1, P1.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], (UInt8)(WaterColor.red * Shading),
-                        (UInt8)(WaterColor.green * Shading), (UInt8)(WaterColor.blue * Shading), Alpha);
-
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], BaseTextureU + (MaxX - MinX) * DiffTexture);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], BaseTextureV);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], MaxX, Y1, P2.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], (UInt8)(WaterColor.red * Shading),
-                        (UInt8)(WaterColor.green * Shading), (UInt8)(WaterColor.blue * Shading), Alpha);
-
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], BaseTextureU);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], BaseTextureV + (Y2 - Y1) * DiffTexture);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], MinX, Y2, P3.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], (UInt8)(WaterColor.red * Shading),
-                        (UInt8)(WaterColor.green * Shading), (UInt8)(WaterColor.blue * Shading), Alpha);
-
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], BaseTextureU + (MaxX - MinX) * DiffTexture);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], BaseTextureV + (Y2 - Y1) * DiffTexture);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], MaxX, Y2, P4.m_Z + HeightOffset);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], (UInt8)(WaterColor.red * Shading),
-                        (UInt8)(WaterColor.green * Shading), (UInt8)(WaterColor.blue * Shading), Alpha);
-
-    TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 1;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 2] = TempBufferVerticesStored + 2;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 3] = TempBufferVerticesStored + 3;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 4] = TempBufferVerticesStored + 1;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 5] = TempBufferVerticesStored + 2;
-
-    TempBufferVerticesStored += WATER_QUAD_VERTICES;
-    TempBufferIndicesStored += WATER_QUAD_INDICES;
+    const CVector2D Origin(MinX, Y1);
+    const CVector2D Extents(MaxX - MinX, Y2 - Y1);
+    const CVector2D FirstHeights(P1.m_Z + HeightOffset, P3.m_Z + HeightOffset);
+    const CVector2D LastHeights(P4.m_Z + HeightOffset, P2.m_Z + HeightOffset);
+    const CVector2D BaseTexture(BaseTextureU, BaseTextureV);
+    const CVector2D TextureExtents(DiffTexture * (MaxX - MinX), DiffTexture * (Y2 - Y1));
+    const CRGBA Colour(WaterColor.red * WATER_SUN_DIR, WaterColor.green * WATER_SUN_DIR,
+                       WaterColor.blue * WATER_SUN_DIR, Alpha);
+    AddPS2FlatWaterRectangle(Origin, Extents, BaseTexture, TextureExtents, Colour, FirstHeights, LastHeights);
 }
 
 
@@ -2720,9 +2692,76 @@ void QueueWaterRenderEntry(Int16 Type, Int32 X1, Int32 Y1, CRenPar P1, Int32 X2,
     }
 }
 
-// The PS2 queue uses one renderer per surface type. Renderer names are inferred.
+void AddPS2FlatWaterTriangle(const CVector2D &origin, const CVector2D &extents, const CVector2D &textureOrigin,
+                             const CVector2D &textureExtents, const CRGBA &colour, const CVector &heights);
+
 void RenderQueuedFlatWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
-                                   Int32 X3, Int32 Y3, CRenPar P3, Int32 Layer);
+                                   Int32 X3, Int32 Y3, CRenPar P3, Int32 WaterLayer)
+{
+    float BaseTextureU, BaseTextureV;
+    float DiffTexture, HeightOffset;
+    uint8 Alpha;
+
+    CVector2D Origin;
+    CVector2D Extents;
+    CVector Heights;
+    CVector2D BaseTexture;
+    CVector2D TextureExtents;
+    const Int32 TextureWrap = 7;
+    Int32 TextureMirrorOffset = 0;
+    // The packet starts from the triangle's vertical edge.
+    if (X1 != X3)
+    {
+        const Int32 TempX = X1;
+        X1 = X2;
+        X2 = TempX;
+        Y1 = Y2;
+        const CRenPar TempP = P1;
+        P1 = P2;
+        P2 = TempP;
+        TextureMirrorOffset = 2 * TextureWrap;
+    }
+
+    switch (WaterLayer)
+    {
+    case WATERLAYER_MAIN:
+        BaseTextureU = X1 * WATER_TEXTURE_SCALE + TextureShiftU;
+        BaseTextureV = Y1 * WATER_TEXTURE_SCALE + TextureShiftV;
+        BaseTextureU -= static_cast<Int32>(BaseTextureU);
+        BaseTextureV -= static_cast<Int32>(BaseTextureV);
+        DiffTexture = WATER_TEXTURE_SCALE;
+        Alpha = AlphaMain;
+        HeightOffset = 0.0f;
+        break;
+    case WATERLAYER_SECOND:
+        BaseTextureU = X1 * WATER_SECOND_TEXTURE_SCALE + TextureShiftSecondU;
+        BaseTextureV = Y1 * WATER_SECOND_TEXTURE_SCALE + TextureShiftSecondV;
+        BaseTextureU -= static_cast<Int32>(BaseTextureU);
+        BaseTextureV -= static_cast<Int32>(BaseTextureV);
+        DiffTexture = WATER_SECOND_TEXTURE_SCALE;
+        Alpha = AlphaSecond;
+        HeightOffset = 0.0f;
+        break;
+    }
+
+    BaseTextureU -= TextureWrap;
+    if (Y3 - Y1 > 0)
+        BaseTextureV -= TextureWrap;
+    else
+        BaseTextureV += TextureWrap;
+
+    BaseTextureU += TextureMirrorOffset;
+    BaseTexture.Set(BaseTextureU, BaseTextureV);
+    Origin.Set(X1, Y1);
+    Extents.Set(X2 - X1, Y3 - Y1);
+    Heights.Set(P1.m_Z + HeightOffset, P2.m_Z + HeightOffset, P3.m_Z + HeightOffset);
+    TextureExtents.Set(DiffTexture * (X2 - X1), DiffTexture * (Y3 - Y1));
+    const CRGBA Colour(WaterColor.red * WATER_SUN_DIR, WaterColor.green * WATER_SUN_DIR,
+                       WaterColor.blue * WATER_SUN_DIR, Alpha);
+    AddPS2FlatWaterTriangle(Origin, Extents, BaseTexture, TextureExtents, Colour, Heights);
+}
+
+// The PS2 queue uses one renderer per surface type. Renderer names are inferred.
 void RenderQueuedDetailedWaterRectangle(Int32 X1, Int32 X2, Int32 Y1, Int32 Y2, CRenPar P1, CRenPar P2,
                                         CRenPar P3, CRenPar P4, Int32 Layer, Int32, Int32, Int32, Int32);
 void RenderQueuedDetailedWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
