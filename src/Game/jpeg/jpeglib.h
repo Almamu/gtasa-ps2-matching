@@ -297,6 +297,7 @@ struct jpeg_c_main_controller
 struct jpeg_forward_dct
 {
     void (*start_pass)(j_compress_ptr);
+    void (*forward_DCT)(j_compress_ptr, jpeg_component_info *, JSAMPARRAY, JBLOCK *, JDIMENSION, JDIMENSION, JDIMENSION);
 };
 
 struct jpeg_entropy_encoder
