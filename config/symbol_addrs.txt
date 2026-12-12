@@ -290,6 +290,7 @@ D_005F7790 = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
 CdStreamShutdown__Fv = 0x00300130; // type:func
 // The streaming code calls this texture-dictionary getter at 0x002C7F28.
+Process__4CCamFv = 0x00201AC0; // type:func
 GetTexDictionary__14CBaseModelInfoFv = 0x002C7F50; // type:func
 // The two tables at 0x00624C80 and 0x00624CF0 classify vehicle upgrades.
 SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func
