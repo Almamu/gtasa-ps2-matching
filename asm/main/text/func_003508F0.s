@@ -31,7 +31,7 @@ glabel func_003508F0
     /* 250AB4 00350934 EC000010 */  b          .L00350CE8
     /* 250AB8 00350938 000002AE */   sw        $v0, 0x0($s0)
   jlabel .L0035093C
-    /* 250ABC 0035093C 58C882DF */  ld         $v0, %gp_rel(D_00667A48)($gp)
+    /* 250ABC 0035093C 58C882DF */  ld         $v0, %gp_rel(skyClamp_1)($gp)
     /* 250AC0 00350940 03004330 */  andi       $v1, $v0, 0x3
     /* 250AC4 00350944 0C004230 */  andi       $v0, $v0, 0xC
     /* 250AC8 00350948 E7006254 */  bnel       $v1, $v0, .L00350CE8
@@ -41,21 +41,21 @@ glabel func_003508F0
     /* 250AD8 00350958 C0000010 */  b          .L00350C5C
     /* 250ADC 0035095C 01000224 */   addiu     $v0, $zero, 0x1
   jlabel .L00350960
-    /* 250AE0 00350960 58C882DF */  ld         $v0, %gp_rel(D_00667A48)($gp)
+    /* 250AE0 00350960 58C882DF */  ld         $v0, %gp_rel(skyClamp_1)($gp)
     /* 250AE4 00350964 03004230 */  andi       $v0, $v0, 0x3
     /* 250AE8 00350968 C8004014 */  bnez       $v0, .L00350C8C
     /* 250AEC 0035096C 03000224 */   addiu     $v0, $zero, 0x3
     /* 250AF0 00350970 BA000010 */  b          .L00350C5C
     /* 250AF4 00350974 01000224 */   addiu     $v0, $zero, 0x1
   jlabel .L00350978
-    /* 250AF8 00350978 58C882DF */  ld         $v0, %gp_rel(D_00667A48)($gp)
+    /* 250AF8 00350978 58C882DF */  ld         $v0, %gp_rel(skyClamp_1)($gp)
     /* 250AFC 0035097C 0C004230 */  andi       $v0, $v0, 0xC
     /* 250B00 00350980 C2004014 */  bnez       $v0, .L00350C8C
     /* 250B04 00350984 03000224 */   addiu     $v0, $zero, 0x3
     /* 250B08 00350988 B4000010 */  b          .L00350C5C
     /* 250B0C 0035098C 01000224 */   addiu     $v0, $zero, 0x1
   jlabel .L00350990
-    /* 250B10 00350990 78C882DF */  ld         $v0, %gp_rel(D_00667A68)($gp)
+    /* 250B10 00350990 78C882DF */  ld         $v0, %gp_rel(skyPrim_State)($gp)
     /* 250B14 00350994 00014230 */  andi       $v0, $v0, 0x100
     /* 250B18 00350998 B0004010 */  beqz       $v0, .L00350C5C
     /* 250B1C 0035099C 01000224 */   addiu     $v0, $zero, 0x1
@@ -63,7 +63,7 @@ glabel func_003508F0
     /* 250B20 003509A0 D1000010 */  b          .L00350CE8
     /* 250B24 003509A4 000000AE */   sw        $zero, 0x0($s0)
   jlabel .L003509A8
-    /* 250B28 003509A8 40C882DF */  ld         $v0, %gp_rel(D_00667A30)($gp)
+    /* 250B28 003509A8 40C882DF */  ld         $v0, %gp_rel(skyTest_1)($gp)
     /* 250B2C 003509AC 0600033C */  lui        $v1, (0x60000 >> 16)
     /* 250B30 003509B0 0400043C */  lui        $a0, (0x40000 >> 16)
     /* 250B34 003509B4 24104300 */  and        $v0, $v0, $v1
@@ -72,7 +72,7 @@ glabel func_003508F0
     /* 250B40 003509C0 C9000010 */  b          .L00350CE8
     /* 250B44 003509C4 000002AE */   sw        $v0, 0x0($s0)
   jlabel .L003509C8
-    /* 250B48 003509C8 78C882DF */  ld         $v0, %gp_rel(D_00667A68)($gp)
+    /* 250B48 003509C8 78C882DF */  ld         $v0, %gp_rel(skyPrim_State)($gp)
     /* 250B4C 003509CC 01000324 */  addiu      $v1, $zero, 0x1
     /* 250B50 003509D0 02000424 */  addiu      $a0, $zero, 0x2
     /* 250B54 003509D4 08004230 */  andi       $v0, $v0, 0x8
@@ -195,7 +195,7 @@ glabel func_003508F0
     /* 250CFC 00350B7C 5A000010 */  b          .L00350CE8
     /* 250D00 00350B80 000002AE */   sw        $v0, 0x0($s0)
   jlabel .L00350B84
-    /* 250D04 00350B84 78C882DF */  ld         $v0, %gp_rel(D_00667A68)($gp)
+    /* 250D04 00350B84 78C882DF */  ld         $v0, %gp_rel(skyPrim_State)($gp)
     /* 250D08 00350B88 F8160200 */  dsll       $v0, $v0, 27
     /* 250D0C 00350B8C 3F100200 */  dsra32     $v0, $v0, 0
   .L00350B90:
@@ -237,7 +237,7 @@ glabel func_003508F0
     /* 250D90 00350C10 35000010 */  b          .L00350CE8
     /* 250D94 00350C14 000002AE */   sw        $v0, 0x0($s0)
   jlabel .L00350C18
-    /* 250D98 00350C18 40C883DF */  ld         $v1, %gp_rel(D_00667A30)($gp)
+    /* 250D98 00350C18 40C883DF */  ld         $v1, %gp_rel(skyTest_1)($gp)
     /* 250D9C 00350C1C 01006230 */  andi       $v0, $v1, 0x1
     /* 250DA0 00350C20 10004010 */  beqz       $v0, .L00350C64
     /* 250DA4 00350C24 0E306330 */   andi      $v1, $v1, 0x300E
@@ -288,7 +288,7 @@ glabel func_003508F0
     /* 250E30 00350CB0 0D000010 */  b          .L00350CE8
     /* 250E34 00350CB4 000002AE */   sw        $v0, 0x0($s0)
   jlabel .L00350CB8
-    /* 250E38 00350CB8 40C884DF */  ld         $a0, %gp_rel(D_00667A30)($gp)
+    /* 250E38 00350CB8 40C884DF */  ld         $a0, %gp_rel(skyTest_1)($gp)
     /* 250E3C 00350CBC F00F8430 */  andi       $a0, $a0, 0xFF0
     /* 250E40 00350CC0 52C3140C */  jal        func_00530D48
     /* 250E44 00350CC4 3A210400 */   dsrl      $a0, $a0, 4

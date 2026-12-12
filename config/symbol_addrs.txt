@@ -15,6 +15,12 @@ ftell = 0x0054CE80; // type:func
 fwrite = 0x0054D400; // type:func
 fileReadMode = 0x00667900; // size:0x4 (invented name)
 
+// RenderWare Sky GS state, from the Sky SDK declarations and the basky object layout.
+skyTest_1 = 0x00667A30;
+skyClamp_1 = 0x00667A48;
+skyPrim_State = 0x00667A68;
+skyAlphaTex = 0x0066C314;
+
 // RenderWare resource heap.
 _rwResHeapAlloc = 0x00339818; // type:func
 _rwResHeapInit = 0x00339CB0; // type:func

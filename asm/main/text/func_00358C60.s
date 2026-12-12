@@ -844,7 +844,7 @@ glabel func_00358C60
     /* 259A68 003598E8 90C882FF */  sd         $v0, %gp_rel(D_00667A80)($gp)
     /* 259A6C 003598EC 38C887FF */  sd         $a3, %gp_rel(D_00667A28)($gp)
     /* 259A70 003598F0 30C886FF */  sd         $a2, %gp_rel(D_00667A20)($gp)
-    /* 259A74 003598F4 40C885FF */  sd         $a1, %gp_rel(D_00667A30)($gp)
+    /* 259A74 003598F4 40C885FF */  sd         $a1, %gp_rel(skyTest_1)($gp)
     /* 259A78 003598F8 48C884FF */  sd         $a0, %gp_rel(D_00667A38)($gp)
     /* 259A7C 003598FC 245F0D0C */  jal        func_00357C90
     /* 259A80 00359900 701192AF */   sw        $s2, %gp_rel(D_0066C360)($gp)

@@ -55,7 +55,7 @@ glabel func_0035B830
     /* 25BA4C 0035B8CC 1000A37C */  sq         $v1, 0x10($a1)
     /* 25BA50 0035B8D0 2000A224 */  addiu      $v0, $a1, 0x20
     /* 25BA54 0035B8D4 801082AF */  sw         $v0, %gp_rel(D_0066C270)($gp)
-    /* 25BA58 0035B8D8 40C886DF */  ld         $a2, %gp_rel(D_00667A30)($gp)
+    /* 25BA58 0035B8D8 40C886DF */  ld         $a2, %gp_rel(skyTest_1)($gp)
     /* 25BA5C 0035B8DC FAFF023C */  lui        $v0, (0xFFFABFFE >> 16)
     /* 25BA60 0035B8E0 FEBF4234 */  ori        $v0, $v0, (0xFFFABFFE & 0xFFFF)
     /* 25BA64 0035B8E4 0300043C */  lui        $a0, (0x30000 >> 16)
@@ -95,7 +95,7 @@ glabel func_0035B830
     /* 25BAE8 0035B968 1000A37C */  sq         $v1, 0x10($a1)
     /* 25BAEC 0035B96C 2000A224 */  addiu      $v0, $a1, 0x20
     /* 25BAF0 0035B970 801082AF */  sw         $v0, %gp_rel(D_0066C270)($gp)
-    /* 25BAF4 0035B974 40C886DF */  ld         $a2, %gp_rel(D_00667A30)($gp)
+    /* 25BAF4 0035B974 40C886DF */  ld         $a2, %gp_rel(skyTest_1)($gp)
     /* 25BAF8 0035B978 FBFF023C */  lui        $v0, (0xFFFBBFFE >> 16)
     /* 25BAFC 0035B97C FEBF4234 */  ori        $v0, $v0, (0xFFFBBFFE & 0xFFFF)
     /* 25BB00 0035B980 0300043C */  lui        $a0, (0x30000 >> 16)

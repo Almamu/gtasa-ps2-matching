@@ -45,7 +45,7 @@ glabel GetSkyRenderState
     /* 25B15C 0035AFDC 0000A2AC */   sw        $v0, 0x0($a1)
   jlabel .L0035AFE0
     /* 25B160 0035AFE0 09000010 */  b          .L0035B008
-    /* 25B164 0035AFE4 40C8828F */   lw        $v0, %gp_rel(D_00667A30)($gp)
+    /* 25B164 0035AFE4 40C8828F */   lw        $v0, %gp_rel(skyTest_1)($gp)
   jlabel .L0035AFE8
     /* 25B168 0035AFE8 7011828F */  lw         $v0, %gp_rel(D_0066C360)($gp)
     /* 25B16C 0035AFEC 03004010 */  beqz       $v0, .L0035AFFC

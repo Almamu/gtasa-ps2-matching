@@ -55498,15 +55498,15 @@ SECTIONS
         build/asm/main/data/sdata/D_00667A1C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A20.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A28.sdata.s.o(.sdata);
-        build/asm/main/data/sdata/D_00667A30.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/skyTest_1.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A38.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A40.sdata.s.o(.sdata);
-        build/asm/main/data/sdata/D_00667A48.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/skyClamp_1.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A50.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A58.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A60.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A64.sdata.s.o(.sdata);
-        build/asm/main/data/sdata/D_00667A68.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/skyPrim_State.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A70.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A74.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667A78.sdata.s.o(.sdata);
@@ -58757,7 +58757,7 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C308.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C30C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C310.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C314.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/skyAlphaTex.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C318.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C31C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C320.sbss.s.o(.sbss);
