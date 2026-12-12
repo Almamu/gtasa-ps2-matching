@@ -12,11 +12,11 @@ nonmatching sceSifExitCmd, 0x34
 glabel sceSifExitCmd
     /* 43EB00 0053E980 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 43EB04 0053E984 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 43EB08 0053E988 14F1140C */  jal        func_0053C450
+    /* 43EB08 0053E988 14F1140C */  jal        DisableDmac
     /* 43EB0C 0053E98C 05000424 */   addiu     $a0, $zero, 0x5
     /* 43EB10 0053E990 8700033C */  lui        $v1, %hi(D_0086E514)
     /* 43EB14 0053E994 05000424 */  addiu      $a0, $zero, 0x5
-    /* 43EB18 0053E998 74ED140C */  jal        func_0053B5D0
+    /* 43EB18 0053E998 74ED140C */  jal        RemoveDmacHandler
     /* 43EB1C 0053E99C 14E5658C */   lw        $a1, %lo(D_0086E514)($v1)
     /* 43EB20 0053E9A0 6300033C */  lui        $v1, %hi(D_00629530)
     /* 43EB24 0053E9A4 0000BFDF */  ld         $ra, 0x0($sp)

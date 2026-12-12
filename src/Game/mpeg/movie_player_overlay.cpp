@@ -1,0 +1,280 @@
+#include "Game/Core/Pad.h"
+#include "Game/RwStuff/MemoryMgr.h"
+
+struct MoviePlaybackWork;
+
+struct MoviePlayerMemory
+{
+    unsigned char displayBuffers[0x800];
+    int countVblanks;
+    int vblankCount;
+    int frameComplete;
+    int oddField;
+    int displayError;
+    unsigned char playbackBuffers[0x672F40 - 0x814];
+    int videoThread;
+    int defaultThread;
+    unsigned char decoderWork[0x673030 - 0x672F48];
+    int endImageHandler;
+    int vblankHandler;
+    unsigned char audioWork[0x6730AC - 0x673038];
+    int useAudio;
+    int playbackFlags;
+    char version[4];
+    unsigned char drawState[0x673300 - 0x6730B8];
+};
+
+extern MoviePlaybackWork *D_0066CC54;
+
+extern "C" char *strcpy(char *, const char *);
+extern "C" void sceSifInitRpc(unsigned int);
+extern "C" int sceSifInitIopHeap();
+extern "C" void sceGsResetPath();
+extern "C" void sceDmaReset(int);
+extern "C" int sceGsResetGraph(short, short, short, short);
+extern "C" void clearGsMem(int, int, int, int, int);
+extern "C" int sceGsSetDefDBuff(void *, short, short, short, short, short, short);
+extern "C" void FlushCache(int);
+extern "C" void func_00894260();
+extern "C" void func_0088DD00();
+extern "C" int func_0088DE58(int, int, ...);
+
+static inline MoviePlayerMemory *moviePlayerMemory()
+{
+    return reinterpret_cast<MoviePlayerMemory *>(D_0066CC54);
+}
+
+// Descriptive names for the game-specific player entry points and allocation helpers.
+// 0x899F70: name invented.
+extern "C" void allocateMoviePlayerWork()
+{
+    const unsigned int dmaAlignment = 64;
+    D_0066CC54 = static_cast<MoviePlaybackWork *>(
+        CMemoryMgr::MallocAlign(sizeof(MoviePlayerMemory), dmaAlignment, 0));
+    moviePlayerMemory()->countVblanks = 0;
+    moviePlayerMemory()->vblankCount = 0;
+    moviePlayerMemory()->frameComplete = 0;
+    moviePlayerMemory()->oddField = 0;
+    moviePlayerMemory()->displayError = 0;
+    moviePlayerMemory()->useAudio = 1;
+    strcpy(moviePlayerMemory()->version, "1.2");
+    moviePlayerMemory()->playbackFlags = 0;
+}
+
+// 0x89A000: name invented.
+extern "C" void freeMoviePlayerWork()
+{
+    CMemoryMgr::FreeAlign(D_0066CC54);
+}
+
+// 0x89A010: name invented.
+extern "C" void initializeMoviePlayer()
+{
+    const int displayWidth = 640;
+    const int displayHeight = 480;
+    const unsigned int movieDrawBufferOffset = 0x6730C0;
+
+    allocateMoviePlayerWork();
+    sceSifInitRpc(0);
+    sceSifInitIopHeap();
+    sceGsResetPath();
+    sceDmaReset(1);
+    sceGsResetGraph(0, 1, 3, 1);
+    clearGsMem(0, 0, 0, displayWidth, displayHeight);
+    sceGsSetDefDBuff(reinterpret_cast<unsigned char *>(D_0066CC54) + movieDrawBufferOffset,
+        0, displayWidth, displayHeight / 2, 0, 0, 1);
+    FlushCache(0);
+    func_00894260();
+    func_0088DD00();
+    func_0088DE58(1, 0x8000, 0);
+}
+
+// 0x89A0D0: name invented.
+extern "C" void shutdownMoviePlayer()
+{
+    freeMoviePlayerWork();
+}
+
+struct VideoDecoder;
+struct MovieReadRing;
+struct MovieStreamFile;
+
+void MakeCdFileName(char *, const char *);
+extern "C" int printf(const char *, ...);
+extern "C" void func_0089A4B0(const char *);
+extern "C" int readMpeg(VideoDecoder *, MovieReadRing *, MovieStreamFile *, bool, int);
+extern "C" void termAll();
+extern int D_0066CC58;
+
+// 0x89A0E0: name invented.
+extern "C" void playMovie(const char *filename, bool canSkip, int skipAfterBytes)
+{
+    char path[128];
+    MakeCdFileName(path, filename);
+    printf("========================== decode MPEG2 ============= %d ===========\n", D_0066CC58++);
+    func_0089A4B0(path);
+    unsigned char *work = reinterpret_cast<unsigned char *>(D_0066CC54);
+    readMpeg(reinterpret_cast<VideoDecoder *>(work + 0x672F80),
+        reinterpret_cast<MovieReadRing *>(work + 0x58FF00),
+        reinterpret_cast<MovieStreamFile *>(work + 0x672F48), canSkip, skipAfterBytes);
+    termAll();
+    CPad::GetPad(0)->Clear(false, true);
+}
+
+struct AudioDecoder;
+struct VideoOutputBuffer;
+
+extern "C" int audioDecIsPreset(AudioDecoder *);
+extern "C" void readBufDelete(MovieReadRing *);
+extern "C" void voBufDelete(VideoOutputBuffer *);
+extern "C" int TerminateThread(int thread);
+extern "C" int DeleteThread(int thread);
+extern "C" int DisableDmac(int channel);
+extern "C" int RemoveDmacHandler(int channel, int handler);
+extern "C" int DisableIntc(int interrupt);
+extern "C" int RemoveIntcHandler(int interrupt, int handler);
+extern "C" int videoDecDelete(VideoDecoder *);
+extern "C" int audioDecDelete(AudioDecoder *);
+extern "C" int strFileClose(MovieStreamFile *);
+
+extern "C" int isAudioOK()
+{
+    if (moviePlayerMemory()->useAudio)
+    {
+        const unsigned int audioDecoderOffset = 0x673038;
+        return audioDecIsPreset(reinterpret_cast<AudioDecoder *>(
+            reinterpret_cast<unsigned char *>(D_0066CC54) + audioDecoderOffset));
+    }
+    return 1;
+}
+
+extern "C" void termAll()
+{
+    const int gifDmaChannel = 2;
+    const int vblankInterrupt = 2;
+    readBufDelete(reinterpret_cast<MovieReadRing *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x58FF00));
+    voBufDelete(reinterpret_cast<VideoOutputBuffer *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673094));
+    TerminateThread(moviePlayerMemory()->videoThread);
+    DeleteThread(moviePlayerMemory()->videoThread);
+    TerminateThread(moviePlayerMemory()->defaultThread);
+    DeleteThread(moviePlayerMemory()->defaultThread);
+    DisableDmac(gifDmaChannel);
+    RemoveDmacHandler(gifDmaChannel, moviePlayerMemory()->endImageHandler);
+    DisableIntc(vblankInterrupt);
+    RemoveIntcHandler(vblankInterrupt, moviePlayerMemory()->vblankHandler);
+
+    videoDecDelete(reinterpret_cast<VideoDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x672F80));
+    audioDecDelete(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673038));
+    strFileClose(reinterpret_cast<MovieStreamFile *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x672F48));
+}
+
+struct MovieReadRing
+{
+    unsigned char data[0x50000];
+    int put;
+    int count;
+    int size;
+};
+
+struct sceCdlFILE
+{
+    unsigned int lsn;
+    unsigned int size;
+    char name[16];
+    unsigned char date[8];
+    unsigned int flag;
+};
+
+struct MovieStreamFile
+{
+    int isOnCD;
+    int size;
+    sceCdlFILE record;
+};
+
+extern "C" int readBufBeginPut(MovieReadRing *, unsigned char **);
+extern "C" int readBufEndPut(MovieReadRing *, int);
+extern "C" int readBufBeginGet(MovieReadRing *, unsigned char **);
+extern "C" int readBufEndGet(MovieReadRing *, int);
+extern "C" int func_0089AF30(MovieStreamFile *, unsigned char *, int);
+extern "C" int func_00898550(VideoDecoder *, unsigned char *, int, MovieReadRing *, int);
+extern "C" void switchThread();
+extern "C" void proceedAudio();
+extern "C" unsigned int videoDecGetState(VideoDecoder *);
+extern "C" unsigned int videoDecSetState(VideoDecoder *, unsigned int);
+extern "C" int videoDecFlush(VideoDecoder *);
+extern "C" int videoDecIsFlushed(VideoDecoder *);
+extern "C" int voBufIsFull(VideoOutputBuffer *);
+extern "C" void audioDecResume(AudioDecoder *);
+extern "C" void audioDecReset(AudioDecoder *);
+extern "C" void changeMasterVolume(unsigned int);
+extern "C" void changeInputVolume(unsigned int);
+extern "C" void startDisplay(int);
+extern "C" void endDisplay();
+
+extern "C" int readMpeg(VideoDecoder *video, MovieReadRing *ring, MovieStreamFile *file,
+    bool canSkip, int skipAfterBytes)
+{
+    const int readSize = 64 * 1024;
+    const int abortState = 1;
+    const int endState = 3;
+    const int endCodeSize = 4;
+    int displayStarted = 0;
+    bool reading = true;
+    int fileRemaining = file->size;
+    int streamRemaining = file->size;
+    skipAfterBytes = fileRemaining - skipAfterBytes;
+
+    while (reading == true && streamRemaining > endCodeSize && videoDecGetState(video) != endState)
+    {
+        CPad::UpdatePads();
+        if (!canSkip && streamRemaining < skipAfterBytes)
+            canSkip = true;
+        if (canSkip && CPad::GetPad(0)->ButtonCrossJustDown())
+        {
+            changeMasterVolume(0);
+            changeInputVolume(0);
+            reading = false;
+            videoDecSetState(video, abortState);
+        }
+
+        unsigned char *put;
+        int available = readBufBeginPut(ring, &put);
+        if (fileRemaining > 0 && available >= readSize)
+        {
+            int read = func_0089AF30(file, put, readSize);
+            readBufEndPut(ring, read);
+            fileRemaining -= read;
+        }
+
+        switchThread();
+        unsigned char *get;
+        available = readBufBeginGet(ring, &get);
+        if (available > 0)
+        {
+            int consumed = func_00898550(video, get, available, ring, ring->size);
+            readBufEndGet(ring, consumed);
+            streamRemaining -= consumed;
+        }
+
+        proceedAudio();
+        if (!displayStarted && voBufIsFull(reinterpret_cast<VideoOutputBuffer *>(
+            reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673094)) && isAudioOK())
+        {
+            startDisplay(1);
+            if (moviePlayerMemory()->useAudio)
+                audioDecResume(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673038));
+            displayStarted = 1;
+        }
+    }
+
+    while (!videoDecFlush(video))
+        switchThread();
+    while (!videoDecIsFlushed(video) && videoDecGetState(video) != endState)
+        switchThread();
+
+    endDisplay();
+    if (moviePlayerMemory()->useAudio)
+        audioDecReset(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673038));
+    return 1;
+}

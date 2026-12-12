@@ -15,31 +15,31 @@ glabel func_0034FCD0
     /* 24FE58 0034FCD8 1000B07F */  sq         $s0, 0x10($sp)
     /* 24FE5C 0034FCDC 04004010 */  beqz       $v0, .L0034FCF0
     /* 24FE60 0034FCE0 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 24FE64 0034FCE4 14F1140C */  jal        func_0053C450
+    /* 24FE64 0034FCE4 14F1140C */  jal        DisableDmac
     /* 24FE68 0034FCE8 02000424 */   addiu     $a0, $zero, 0x2
     /* 24FE6C 0034FCEC F6C780A3 */  sb         $zero, %gp_rel(D_006679E6)($gp)
   .L0034FCF0:
     /* 24FE70 0034FCF0 F5C78293 */  lbu        $v0, %gp_rel(D_006679E5)($gp)
     /* 24FE74 0034FCF4 05004010 */  beqz       $v0, .L0034FD0C
     /* 24FE78 0034FCF8 F4C78293 */   lbu       $v0, %gp_rel(D_006679E4)($gp)
-    /* 24FE7C 0034FCFC 14F1140C */  jal        func_0053C450
+    /* 24FE7C 0034FCFC 14F1140C */  jal        DisableDmac
     /* 24FE80 0034FD00 01000424 */   addiu     $a0, $zero, 0x1
     /* 24FE84 0034FD04 F5C780A3 */  sb         $zero, %gp_rel(D_006679E5)($gp)
     /* 24FE88 0034FD08 F4C78293 */  lbu        $v0, %gp_rel(D_006679E4)($gp)
   .L0034FD0C:
     /* 24FE8C 0034FD0C 05004010 */  beqz       $v0, .L0034FD24
     /* 24FE90 0034FD10 F0C7858F */   lw        $a1, %gp_rel(D_006679E0)($gp)
-    /* 24FE94 0034FD14 E0F0140C */  jal        func_0053C380
+    /* 24FE94 0034FD14 E0F0140C */  jal        DisableIntc
     /* 24FE98 0034FD18 02000424 */   addiu     $a0, $zero, 0x2
     /* 24FE9C 0034FD1C F4C780A3 */  sb         $zero, %gp_rel(D_006679E4)($gp)
     /* 24FEA0 0034FD20 F0C7858F */  lw         $a1, %gp_rel(D_006679E0)($gp)
   .L0034FD24:
     /* 24FEA4 0034FD24 02000424 */  addiu      $a0, $zero, 0x2
-    /* 24FEA8 0034FD28 74ED140C */  jal        func_0053B5D0
+    /* 24FEA8 0034FD28 74ED140C */  jal        RemoveDmacHandler
     /* 24FEAC 0034FD2C FFFF1024 */   addiu     $s0, $zero, -0x1
     /* 24FEB0 0034FD30 ECC7858F */  lw         $a1, %gp_rel(D_006679DC)($gp)
     /* 24FEB4 0034FD34 01000424 */  addiu      $a0, $zero, 0x1
-    /* 24FEB8 0034FD38 74ED140C */  jal        func_0053B5D0
+    /* 24FEB8 0034FD38 74ED140C */  jal        RemoveDmacHandler
     /* 24FEBC 0034FD3C F0C790AF */   sw        $s0, %gp_rel(D_006679E0)($gp)
     /* 24FEC0 0034FD40 E8C7858F */  lw         $a1, %gp_rel(D_006679D8)($gp)
     /* 24FEC4 0034FD44 02000424 */  addiu      $a0, $zero, 0x2

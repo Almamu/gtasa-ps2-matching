@@ -1099,3 +1099,9 @@ _rwPluginRegFreeListBlockSize = 0x0066793C; // type:s32
 _rwPluginRegListPreallocBlocks = 0x00667940; // type:s32
 toolkitRegEntries = 0x0066C230; // type:u32
 toolkitRegEntriesSpace = 0x00825038; // type:char
+
+// EE kernel syscall names used by the MPEG player.
+RemoveDmacHandler = 0x0053B5D0; // type:func
+TerminateThread = 0x0053B6F0; // type:func
+DisableIntc = 0x0053C380; // type:func
+DisableDmac = 0x0053C450; // type:func

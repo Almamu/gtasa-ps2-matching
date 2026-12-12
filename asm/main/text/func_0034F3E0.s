@@ -75,7 +75,7 @@ glabel func_0034F3E0
     /* 24F654 0034F4D4 2000B07B */   lq        $s0, 0x20($sp)
   .L0034F4D8:
     /* 24F658 0034F4D8 ECC7858F */  lw         $a1, %gp_rel(D_006679DC)($gp)
-    /* 24F65C 0034F4DC 74ED140C */  jal        func_0053B5D0
+    /* 24F65C 0034F4DC 74ED140C */  jal        RemoveDmacHandler
     /* 24F660 0034F4E0 01000424 */   addiu     $a0, $zero, 0x1
     /* 24F664 0034F4E4 E8C7858F */  lw         $a1, %gp_rel(D_006679D8)($gp)
     /* 24F668 0034F4E8 02000424 */  addiu      $a0, $zero, 0x2

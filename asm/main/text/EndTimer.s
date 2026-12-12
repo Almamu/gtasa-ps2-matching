@@ -39,7 +39,7 @@ glabel EndTimer
     /* 4465A8 00546428 0B000424 */   addiu     $a0, $zero, 0xB
     /* 4465AC 0054642C 08004014 */  bnez       $v0, .L00546450
     /* 4465B0 00546430 FFFF0224 */   addiu     $v0, $zero, -0x1
-    /* 4465B4 00546434 E0F0140C */  jal        func_0053C380
+    /* 4465B4 00546434 E0F0140C */  jal        DisableIntc
     /* 4465B8 00546438 0B000424 */   addiu     $a0, $zero, 0xB
     /* 4465BC 0054643C 9418150C */  jal        func_00546250
     /* 4465C0 00546440 000C0424 */   addiu     $a0, $zero, 0xC00
