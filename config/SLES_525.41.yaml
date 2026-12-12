@@ -23118,8 +23118,7 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C230, name: sbss/D_0066C230 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C238, name: sbss/D_0066C238 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C23C, name: sbss/D_0066C23C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C240, name: sbss/D_0066C240 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C244, name: sbss/D_0066C244 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C240, name: sbss/chunkGroupModule }
       - { start: 0x56b400, type: sbss, vram: 0x0066C248, name: sbss/D_0066C248 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C24C, name: sbss/D_0066C24C }
       - { start: 0x56b400, type: sbss, vram: 0x0066C250, name: sbss/D_0066C250 }
