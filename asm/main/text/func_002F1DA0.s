@@ -84,7 +84,7 @@ glabel MovingFogRender__7CCloudsFv
     /* 1F202C 002F1EAC 44C380E7 */  swc1       $f0, %gp_rel(D_00667534)($gp)
   .L002F1EB0:
     /* 1F2030 002F1EB0 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
-    /* 1F2034 002F1EB4 B4D480C7 */  lwc1       $f0, %gp_rel(D_006686A4)($gp)
+    /* 1F2034 002F1EB4 B4D480C7 */  lwc1       $f0, %gp_rel(m_fWaterFXStartUnderWaterness__12CPostEffects)($gp)
     /* 1F2038 002F1EB8 34080046 */  c.lt.s     $f1, $f0
     /* 1F203C 002F1EBC 02000145 */  bc1t       .L002F1EC8
     /* 1F2040 002F1EC0 00000000 */   nop

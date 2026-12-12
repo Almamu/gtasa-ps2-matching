@@ -19,6 +19,7 @@ matched:
 - MarkQuadsAndPolysToBeRendered__11CWaterLevelFiib
 - PreRenderWater__11CWaterLevelFv
 - RenderFlatWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
+- RenderWaterFog__11CWaterLevelFv
 - RenderWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
 - ScanThroughBlocks__11CWaterLevelFv
 - SetCameraRange__11CWaterLevelFv
@@ -49,5 +50,7 @@ constants:
   WaterLevelInitialise__11CWaterLevelFv+0x76c: 0x005F8C28
   WaterLevelInitialise__11CWaterLevelFv+0x794: 0x00664FA0
   WaterLevelInitialise__11CWaterLevelFv+0x7bc: 0x005F8C38
+  fWaterFogInsideFader: 0x0066B4DC
+  fWaterFogVolumeLeaveFadeWaitTimer: 0x0066B4E0
   gWaterFogIndex: 0x0066B4D4
   gbPlayerIsInsideWaterFog: 0x0066B4D8
