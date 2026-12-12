@@ -1,6 +1,7 @@
 src: src/Game/Vehicles/Floater.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- AddSplashParticles__9cBuoyancyFP9CPhysical7CVector7CVector7CVectorUc
 - CalcBuoyancyForce__9cBuoyancyFP9CPhysicalP7CVectorP7CVector
 - PreCalcSetup__9cBuoyancyFP9CPhysicalf
 - ProcessBuoyancyBoat__9cBuoyancyFP8CVehiclefP7CVectorP7CVectorb
@@ -8,6 +9,7 @@ matched:
 - SimpleCalcBuoyancy__9cBuoyancyFP9CPhysical
 - SimpleSumBuoyancyData__9cBuoyancyFR7CVector11tWaterLevel
 constants:
+  AddSplashParticles__9cBuoyancyFP9CPhysical7CVector7CVector7CVectorUc+0x108: 0x00664EB8
   ProcessBuoyancyBoat__9cBuoyancyFP8CVehiclefP7CVectorP7CVectorb+0x23c: 0x00664EB4
   SimpleSumBuoyancyData__9cBuoyancyFR7CVector11tWaterLevel+0x0: 0x0066B3F0
   SimpleSumBuoyancyData__9cBuoyancyFR7CVector11tWaterLevel+0x30: 0x0066B3EC

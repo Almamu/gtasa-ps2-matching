@@ -428,8 +428,7 @@ cBuoyancy::~cBuoyancy()
 
 #pragma pop
 
-// The PS2 inlines the complete normal smoothing calculation (0x165408).
-#pragma push
+// The PS2 inlines boat normal smoothing (0x165408) and splash vector blending (0x165ad0).
 #pragma inline_depth(6)
 bool cBuoyancy::ProcessBuoyancyBoat(CVehicle *pVehicle, float fBouyConst, CVector *pCentreOfBuoyancy,
                                     CVector *pBuoyancyForce, bool bCollidingWithMap)
@@ -527,6 +526,7 @@ bool cBuoyancy::ProcessBuoyancyBoat(CVehicle *pVehicle, float fBouyConst, CVecto
 
 void cBuoyancy::AddSplashParticles(CPhysical *pPhysical, CVector pos1, CVector pos2, CVector normal, bool8 isPed)
 {
+    // TODO(#325): Magnitude uses the shared PS2 accumulator and square-root sequence.
     CVector vec = pos2 - pos1;
     float vecLength = vec.Magnitude();
 
@@ -537,7 +537,7 @@ void cBuoyancy::AddSplashParticles(CPhysical *pPhysical, CVector pos1, CVector p
     static float velCap = 0.1f;
     if (velMag > velCap)
     {
-        velocity = velocity / velMag * velCap;
+        velocity = (velocity / velMag) * velCap;
         velMag = velCap;
     }
 
@@ -551,14 +551,15 @@ void cBuoyancy::AddSplashParticles(CPhysical *pPhysical, CVector pos1, CVector p
             fxMults.m_life *= 0.5f;
         }
 
-        int32 numParticles = MAX(1, (int32)(vecLength * 2.0f));
+        int32 numParticles = (int32)(2.0f * vecLength);
+        numParticles = MAX(1, numParticles);
 
         CVector vel;
         const float constA = 120.0f;
         const float constB = 60.0f;
         const float constC = 0.0f;
-        CVector vecA = constA * (velocity * CVector(0.0f, 0.0f, -1.0f));
-        CVector vecC = constC * (pPhysical->m_vecMoveSpeed * CVector(1.0f, 1.0f, 0.0f));
+        CVector vecA = constA * (CVector(0.0f, 0.0f, -1.0f) * velocity);
+        CVector vecC = constC * (CVector(1.0f, 1.0f, 0.0f) * pPhysical->m_vecMoveSpeed);
 
         for (int32 i = 0; i < numParticles; i++)
         {
@@ -571,10 +572,10 @@ void cBuoyancy::AddSplashParticles(CPhysical *pPhysical, CVector pos1, CVector p
             normal.z = 0.0f;
             normal.Normalise();
 
-            CVector vecB = constB * (normal * velMag);
+            CVector vecB = constB * (velMag * normal);
             vel = vecA + vecB + vecC;
 
-            pos += normal * CGeneral::GetRandomNumberInRange(0.0f, 0.5f);
+            pos += CGeneral::GetRandomNumberInRange(0.0f, 0.5f) * normal;
 
             g_fx.m_fxSysWaterSplash->AddParticle(&pos, &vel, 0.0f, &fxMults, FX_NO_ZROT, FX_LIGHT_MULT_FULL,
                                                  FX_LIGHT_MULT_LIMIT, false);
@@ -610,8 +611,6 @@ void cBuoyancy::AddSplashParticles(CPhysical *pPhysical, CVector pos1, CVector p
             }
         }
 
-        AudioEngine.ReportWaterSplash(pPhysical, -100.0f, false);
+        AudioEngine.ReportWaterSplash(pPhysical, -103.0f, false);
     }
 }
-
-#pragma pop
