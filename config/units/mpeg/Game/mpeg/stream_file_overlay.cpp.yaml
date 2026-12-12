@@ -2,5 +2,6 @@ src: src/Game/mpeg/stream_file_overlay.cpp
 matched:
 - strFileClose
 - strFileOpen
+- strFileRead
 constants:
   strFileOpen+0x14: 0x0089D208
