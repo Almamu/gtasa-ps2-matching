@@ -2681,6 +2681,7 @@ CreateZone__9CTheZonesFPc9eZoneTypeffffff10eLevelNamePc = 0x00293970; // type:fu
 AssignZoneInfoForThisZone__9CTheZonesFUs = 0x00293D70; // type:func
 CheckZonesForOverlap__9CTheZonesFv = 0x00293E30; // type:func
 ZoneIsEntirelyContainedWithinOtherZone__9CTheZonesFP5CZoneP5CZone = 0x00293F00; // type:func
+DoesPointLieWithinZoneWithGivenName__9CTheZonesFPC7CVectorUx9eZoneType = 0x00293F90; // type:func
 FindZoneByLabelAndReturnIndex__9CTheZonesFPc9eZoneType = 0x00294220; // type:func
 GetLevelFromPosition__9CTheZonesFPC7CVector = 0x002942E0; // type:func
 FindSmallestZoneForPosition__9CTheZonesFPC7CVectorUc = 0x00294410; // type:func

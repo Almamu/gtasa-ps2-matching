@@ -116,7 +116,7 @@ glabel func_003B8B10
     /* 2B8E00 003B8C80 02000624 */  addiu      $a2, $zero, 0x2
     /* 2B8E04 003B8C84 B005A2E7 */  swc1       $f2, 0x5B0($sp)
     /* 2B8E08 003B8C88 B405A1E7 */  swc1       $f1, 0x5B4($sp)
-    /* 2B8E0C 003B8C8C E44F0A0C */  jal        func_00293F90
+    /* 2B8E0C 003B8C8C E44F0A0C */  jal        DoesPointLieWithinZoneWithGivenName__9CTheZonesFPC7CVectorUx9eZoneType
     /* 2B8E10 003B8C90 B805A0E7 */   swc1      $f0, 0x5B8($sp)
     /* 2B8E14 003B8C94 04004010 */  beqz       $v0, .L003B8CA8
     /* 2B8E18 003B8C98 01001164 */   daddiu    $s1, $zero, 0x1
