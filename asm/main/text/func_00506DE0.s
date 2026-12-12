@@ -375,7 +375,7 @@ glabel func_00506DE0
     /* 4074A0 00507320 8600063C */  lui        $a2, %hi(D_00864730)
     /* 4074A4 00507324 2D208002 */  daddu      $a0, $s4, $zero
     /* 4074A8 00507328 3047C624 */  addiu      $a2, $a2, %lo(D_00864730)
-    /* 4074AC 0050732C 5419140C */  jal        func_00506550
+    /* 4074AC 0050732C 5419140C */  jal        GetEnvMapMatrix__FPC16RxPS2AllPipeDataP7RwFramePC11RwMatrixTagP11RwMatrixTag
     /* 4074B0 00507330 7001A727 */   addiu     $a3, $sp, 0x170
     /* 4074B4 00507334 02006382 */  lb         $v1, 0x2($s3)
     /* 4074B8 00507338 003E023C */  lui        $v0, (0x3E000000 >> 16)
@@ -430,7 +430,7 @@ glabel func_00506DE0
     /* 407574 005073F4 8600063C */  lui        $a2, %hi(D_00864770)
     /* 407578 005073F8 2D208002 */  daddu      $a0, $s4, $zero
     /* 40757C 005073FC 7047C624 */  addiu      $a2, $a2, %lo(D_00864770)
-    /* 407580 00507400 5419140C */  jal        func_00506550
+    /* 407580 00507400 5419140C */  jal        GetEnvMapMatrix__FPC16RxPS2AllPipeDataP7RwFramePC11RwMatrixTagP11RwMatrixTag
     /* 407584 00507404 7001A727 */   addiu     $a3, $sp, 0x170
     /* 407588 00507408 2D380002 */  daddu      $a3, $s0, $zero
     /* 40758C 0050740C 2D208002 */  daddu      $a0, $s4, $zero

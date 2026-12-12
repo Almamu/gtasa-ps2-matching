@@ -8259,6 +8259,7 @@ InitialiseAllConnectLodObjects__11CTheScriptsFv = 0x005015D0; // type:func
 AddToListOfConnectedLodObjects__11CTheScriptsFP7CObjectP7CObject = 0x00501630; // type:func
 ScriptConnectLodsFunction__11CTheScriptsFii = 0x00501700; // type:func
 PreRenderUpdate__24CCustomCarEnvMapPipelineFv = 0x00506490; // type:func
+GetEnvMapMatrix__FPC16RxPS2AllPipeDataP7RwFramePC11RwMatrixTagP11RwMatrixTag = 0x00506550; // type:func
 SetFxEnvTexture__24CCustomCarEnvMapPipelineFP10RpMaterialP9RwTexture = 0x00507C80; // type:func
 GetFxEnvTexture__24CCustomCarEnvMapPipelineFP10RpMaterial = 0x00507DC0; // type:func
 GetFxSpecTexture__24CCustomCarEnvMapPipelineFP10RpMaterial = 0x00507EB0; // type:func
