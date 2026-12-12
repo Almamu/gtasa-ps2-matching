@@ -963,60 +963,6 @@ RpWorld *RpWorldForAllWorldSectors(RpWorld *world, RpWorldSectorCallBack fpCallB
     return world;
 }
 
-RwInt32 RpWorldRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                              RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
-{
-    RwInt32 plug;
-
-    plug = _rwPluginRegistryAddPlugin(&worldTKList, size, pluginID, constructCB, destructCB, copyCB);
-
-    return plug;
-}
-
-RwInt32 RpWorldRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                    RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB)
-{
-    RwInt32 plug;
-
-    plug = _rwPluginRegistryAddPluginStream(&worldTKList, pluginID, readCB, writeCB, getSizeCB);
-
-    return plug;
-}
-
-RwInt32 RpWorldSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB)
-{
-    RwInt32 plug;
-
-    plug = _rwPluginRegistryAddPlgnStrmlwysCB(&worldTKList, pluginID, alwaysCB);
-
-    return plug;
-}
-
-RwInt32 RpWorldSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB)
-{
-    RwInt32 plug;
-
-    plug = _rwPluginRegistryAddPlgnStrmRightsCB(&worldTKList, pluginID, rightsCB);
-
-    return plug;
-}
-
-RwInt32 RpWorldGetPluginOffset(RwUInt32 pluginID)
-{
-    RwInt32 offset;
-
-    offset = _rwPluginRegistryGetPluginOffset(&worldTKList, pluginID);
-
-    return offset;
-}
-
-RwBool RpWorldValidatePlugins(RpWorld *world)
-{
-    RwBool valid = TRUE;
-
-    return valid;
-}
-
 static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     worldModule.globalsOffset = offset;

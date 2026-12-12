@@ -143,7 +143,7 @@ glabel func_00376430
     /* 2767A8 00376628 2D300002 */   daddu     $a2, $s0, $zero
   .L0037662C:
     /* 2767AC 0037662C 03004014 */  bnez       $v0, .L0037663C
-    /* 2767B0 00376630 6000043C */   lui       $a0, %hi(D_006012A8)
+    /* 2767B0 00376630 6000043C */   lui       $a0, %hi(worldTKList)
   .L00376634:
     /* 2767B4 00376634 07000010 */  b          .L00376654
     /* 2767B8 00376638 2D100000 */   daddu     $v0, $zero, $zero
@@ -151,7 +151,7 @@ glabel func_00376430
     /* 2767BC 0037663C 2D300002 */  daddu      $a2, $s0, $zero
     /* 2767C0 00376640 2D282002 */  daddu      $a1, $s1, $zero
     /* 2767C4 00376644 42E10C0C */  jal        _rwPluginRegistryWriteDataChunks
-    /* 2767C8 00376648 A8128424 */   addiu     $a0, $a0, %lo(D_006012A8)
+    /* 2767C8 00376648 A8128424 */   addiu     $a0, $a0, %lo(worldTKList)
     /* 2767CC 0037664C 0A800200 */  movz       $s0, $zero, $v0
     /* 2767D0 00376650 2D100002 */  daddu      $v0, $s0, $zero
   .L00376654:
