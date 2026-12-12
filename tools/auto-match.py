@@ -817,14 +817,6 @@ def main() -> None:
                 borrows[name] = lent
                 for st in statics:  # (as its copies, the static functions it calls use these too)
                     borrows.setdefault(st, {}).update({c: a for c, a in lent.items() if ":" not in c})
-        # A per-load copy can resolve to the unit's canonical address when another function established that address.
-        # Keep its original relocation so the build places the literal only once.
-        canonical = {**constants, **shared}
-        copies = {
-            f: {c: a for c, a in loads.items() if canonical.get(c.split(":", 1)[0]) != a}
-            for f, loads in copies.items()
-        }
-        copies = {f: loads for f, loads in copies.items() if loads}
         unit_matches[src] = (flags, accepted, defined, constants, shared, copies, borrows, own_placed, obj)
         if accepted:
             print(f"{src} ({flags}): {len(accepted)} of {len(found)} found functions")
