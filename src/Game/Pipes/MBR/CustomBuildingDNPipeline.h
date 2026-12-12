@@ -35,7 +35,7 @@ public:
     static int32 ms_extraVertColourPluginOffset;
 public:
     // the PS2's material callback in CCustomBuildingRenderer::AtomicSetup (4bfdb0) calls it
-    static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__);
+    static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial);
 private:
     static void *pluginExtraVertColourConstructorCB(void *object, RwInt32 offset, RwInt32 size);
     static void *pluginExtraVertColourDestructorCB(void *object, RwInt32 offset, RwInt32 size);
