@@ -4,3 +4,7 @@ matched:
 - IsPipelineAttached__19CVehicleRendererPS2FP8RpAtomic
 - PreRenderUpdate__14CCarFXRendererFv
 - RegisterPlugins__14CCarFXRendererFv
+- VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv
+constants:
+  VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv+0x5c: 0x00667DA8
+  VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv+0x154: 0x00667DB0
