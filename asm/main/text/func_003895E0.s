@@ -29,16 +29,16 @@ glabel func_003895E0
     /* 28979C 0038961C 2D100002 */   daddu     $v0, $s0, $zero
     /* 2897A0 00389620 05008016 */  bnez       $s4, .L00389638
     /* 2897A4 00389624 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2897A8 00389628 DAEA0C0C */  jal        func_0033AB68
+    /* 2897A8 00389628 DAEA0C0C */  jal        RwBBoxInitialize
     /* 2897AC 0038962C 6C000526 */   addiu     $a1, $s0, 0x6C
     /* 2897B0 00389630 03000010 */  b          .L00389640
     /* 2897B4 00389634 01001424 */   addiu     $s4, $zero, 0x1
   .L00389638:
-    /* 2897B8 00389638 E8EA0C0C */  jal        func_0033ABA0
+    /* 2897B8 00389638 E8EA0C0C */  jal        RwBBoxAddPoint
     /* 2897BC 0038963C 6C000526 */   addiu     $a1, $s0, 0x6C
   .L00389640:
     /* 2897C0 00389640 60000526 */  addiu      $a1, $s0, 0x60
-    /* 2897C4 00389644 E8EA0C0C */  jal        func_0033ABA0
+    /* 2897C4 00389644 E8EA0C0C */  jal        RwBBoxAddPoint
     /* 2897C8 00389648 2D206002 */   daddu     $a0, $s3, $zero
     /* 2897CC 0038964C FFFF5226 */  addiu      $s2, $s2, -0x1
     /* 2897D0 00389650 0000308E */  lw         $s0, 0x0($s1)

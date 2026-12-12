@@ -15,6 +15,12 @@ ftell = 0x0054CE80; // type:func
 fwrite = 0x0054D400; // type:func
 fileReadMode = 0x00667900; // size:0x4 (invented name)
 
+// RenderWare bounding boxes.
+RwBBoxCalculate = 0x0033AA78; // type:func
+RwBBoxInitialize = 0x0033AB68; // type:func
+RwBBoxAddPoint = 0x0033ABA0; // type:func
+RwBBoxContainsPoint = 0x0033AC40; // type:func
+
 // RenderWare geometry API.
 RpGeometryTriangleGetVertexIndices = 0x0037C798; // type:func
 RpGeometryTriangleGetMaterial = 0x0037C7D0; // type:func
