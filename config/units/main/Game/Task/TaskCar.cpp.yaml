@@ -33,6 +33,7 @@ matched:
 - Clone__36CTaskComplexEnterCarAsPassengerTimedCFv
 - ComputeTargetDoorOppositeToFlag__20CTaskComplexEnterCarFv
 - ComputeTargetDoor__20CTaskComplexLeaveCarFP4CPed
+- ControlSubTask__20CTaskComplexCarDriveFP4CPed
 - ControlSubTask__20CTaskComplexEnterCarFP4CPed
 - ControlSubTask__20CTaskComplexLeaveCarFP4CPed
 - ControlSubTask__20CTaskComplexStealCarFP4CPed
