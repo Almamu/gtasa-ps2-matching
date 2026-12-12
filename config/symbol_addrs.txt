@@ -28,6 +28,18 @@ RenderQueuedDetailedWaterRectangle__Fiiii7CRenPar7CRenPar7CRenPar7CRenPariiiii =
 AppEventHandler__F7RsEventPv = 0x002473B0; // type:func
 exit = 0x0054BAD0; // type:func
 
+// Special-effects startup constructs these arrays.
+__ct__Q210C3dMarkers15directionArrowsFv = 0x002FB0E0; // type:func
+__ct__Q210C3dMarkers13user3dMarkersFv = 0x002FB0F0; // type:func
+__ct__8CLightFxFv = 0x002FB100; // type:func
+__ct__11CCheckpointFv = 0x002FB110; // type:func
+__dt__9C3dMarkerFv = 0x002FB120; // type:func
+__ct__9C3dMarkerFv = 0x002FB180; // type:func
+__ct__10CShinyTextFv = 0x002FB190; // type:func
+__ct__12CBrightLightFv = 0x002FB1A0; // type:func
+__ct__27CRegisteredMotionBlurStreakFv = 0x002FB1B0; // type:func
+__ct__12CBulletTraceFv = 0x002FB1C0; // type:func
+
 // The cover check at 0x0040DDBC calls this helper.
 DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; // type:func
 

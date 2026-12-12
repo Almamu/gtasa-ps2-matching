@@ -54,6 +54,16 @@ matched:
 - User3dMarkerDelete__10C3dMarkersFi
 - User3dMarkerSet__10C3dMarkersFfffi
 - User3dMarkersDraw__10C3dMarkersFv
+- __ct__10CShinyTextFv
+- __ct__11CCheckpointFv
+- __ct__12CBrightLightFv
+- __ct__12CBulletTraceFv
+- __ct__27CRegisteredMotionBlurStreakFv
+- __ct__8CLightFxFv
+- __ct__9C3dMarkerFv
+- __ct__Q210C3dMarkers13user3dMarkersFv
+- __ct__Q210C3dMarkers15directionArrowsFv
+- __dt__9C3dMarkerFv
 constants:
   BeforeMainRender__8CMirrorsFv+0x48: 0x00667558
   Init__10C3dMarkersFv+0xb8: 0x005FFFE8
