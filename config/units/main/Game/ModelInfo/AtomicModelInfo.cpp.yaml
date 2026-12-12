@@ -14,6 +14,7 @@ matched:
 - Init__22CDamageAtomicModelInfoFv
 - SetAtomic__16CAtomicModelInfoFP8RpAtomic
 - SetDamagedAtomic__22CDamageAtomicModelInfoFP8RpAtomic
+- SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc
 - __dt__16CAtomicModelInfoFv
 - __dt__22CDamageAtomicModelInfoFv
 constants:
@@ -21,3 +22,26 @@ constants:
   FindOtherTimeModel__9CTimeInfoFPCc+0x40: 0x00667E8C
   FindOtherTimeModel__9CTimeInfoFPCc+0x60: 0x00667E90
   FindOtherTimeModel__9CTimeInfoFPCc+0x6c: 0x00667E94
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c: 0x00624C80
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x0: 0x00667DE8
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x8: 0x00667DF0
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x10: 0x00667DF8
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x18: 0x00667E00
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x20: 0x00667E08
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x28: 0x00667E10
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x30: 0x00667E18
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x38: 0x00667E20
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x40: 0x00667E28
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x48: 0x00667E30
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x50: 0x00667E38
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x58: 0x00624C70
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x2c+0x60: 0x00667E40
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x5c: 0x00624CF0
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x5c+0x0: 0x00667E48
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x5c+0x8: 0x00667E50
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x5c+0x10: 0x00667E58
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x5c+0x18: 0x00667E60
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x5c+0x20: 0x00667E68
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x5c+0x28: 0x00667E70
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x5c+0x30: 0x00667E78
+  SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc+0x5c+0x38: 0x00667E80
