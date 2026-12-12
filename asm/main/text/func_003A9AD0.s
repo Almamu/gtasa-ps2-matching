@@ -131,7 +131,7 @@ glabel func_003A9AD0
     /* 2A9E20 003A9CA0 01000224 */  addiu      $v0, $zero, 0x1
     /* 2A9E24 003A9CA4 2D280000 */  daddu      $a1, $zero, $zero
     /* 2A9E28 003A9CA8 F4CA82A3 */  sb         $v0, %gp_rel(D_00667CE4)($gp)
-    /* 2A9E2C 003A9CAC FCA50E0C */  jal        func_003A97F0
+    /* 2A9E2C 003A9CAC FCA50E0C */  jal        WriteDefaultAtomicLightData__FP8RpAtomici
     /* 2A9E30 003A9CB0 F0CA80A3 */   sb        $zero, %gp_rel(D_00667CE0)($gp)
     /* 2A9E34 003A9CB4 00000000 */  nop
   .L003A9CB8:

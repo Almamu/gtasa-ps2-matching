@@ -4,6 +4,7 @@ matched:
 - SetDefaultAtomicPipeline__FP8RpAtomic
 - SetDefaultMaterialPipeline__FP10RpMaterial
 - SetupDefaultAtomicLighting__FP16rwPS2AllPipeData
+- WriteDefaultAtomicLightData__FP8RpAtomici
 - WriteDefaultLightingMatrix__FRC7CMatrix
 constants:
   bLastGeometryLit: 0x00667CE4
