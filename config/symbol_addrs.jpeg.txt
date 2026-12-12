@@ -5,6 +5,7 @@ BufferSkipInputData__FP22jpeg_decompress_structl = 0x008A1AF0; // type:func
 jpeg_alloc_quant_table = 0x008951A0; // type:func
 jpeg_alloc_huff_table = 0x008951D0; // type:func
 jpeg_add_quant_table = 0x00895200; // type:func
+jpeg_default_colorspace = 0x008958A0; // type:func
 jpeg_get_small = 0x008A1580; // type:func
 jpeg_free_small = 0x008A1590; // type:func
 jpeg_get_large = 0x008A15A0; // type:func

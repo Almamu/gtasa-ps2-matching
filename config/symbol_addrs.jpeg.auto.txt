@@ -23,6 +23,7 @@ jpeg_write_scanlines__FP20jpeg_compress_structPPUcUi = 0x0088DAD0; // type:func
 func_00895100 = 0x00895100; // type:func
 func_00895160 = 0x00895160; // type:func
 jpeg_set_defaults__FP20jpeg_compress_struct = 0x00895380; // type:func
+func_00895960 = 0x00895960; // type:func
 jpeg_CreateDecompress__FP22jpeg_decompress_structiUi = 0x00896BD0; // type:func
 jpeg_destroy_decompress__FP22jpeg_decompress_struct = 0x00896D00; // type:func
 jpeg_read_header__FP22jpeg_decompress_structUc = 0x00896FA0; // type:func
