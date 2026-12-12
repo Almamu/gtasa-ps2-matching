@@ -21,7 +21,7 @@ glabel rand
     /* 4504E8 00550368 2D7FA534 */  ori        $a1, $a1, 0x7F2D
     /* 4504EC 0055036C 88AF508C */  lw         $s0, %lo(_impure_ptr)($v0)
     /* 4504F0 00550370 0800BFFF */  sd         $ra, 0x8($sp)
-    /* 4504F4 00550374 06BD140C */  jal        func_0052F418
+    /* 4504F4 00550374 06BD140C */  jal        __muldi3
     /* 4504F8 00550378 A80004DE */   ld        $a0, 0xA8($s0)
     /* 4504FC 0055037C FF7F043C */  lui        $a0, (0x7FFFFFFF >> 16)
     /* 450500 00550380 FFFF8434 */  ori        $a0, $a0, (0x7FFFFFFF & 0xFFFF)

@@ -22,6 +22,7 @@ enum
     JERR_BAD_POOL_ID = 14,
     JERR_NO_BACKING_STORE = 49,
     JERR_OUT_OF_MEMORY = 54,
+    JERR_WIDTH_OVERFLOW = 70,
 };
 
 extern "C"
@@ -272,6 +273,72 @@ extern "C" void *jpeg_alloc_large(j_common_ptr cinfo, int pool, size_t bytes)
     return header + 1;
 }
 
+// libjpeg alloc_sarray. The overlay still references this symbol by address.
+extern "C" JSAMPARRAY func_008A0280(j_common_ptr cinfo, int pool, JDIMENSION columns, JDIMENSION rows)
+{
+    jpeg_memory_manager *mem = reinterpret_cast<jpeg_memory_manager *>(cinfo->mem);
+    long maxRows = (1000000000L - sizeof(jpeg_pool_header)) / ((long)columns * sizeof(JSAMPLE));
+    if (maxRows <= 0)
+    {
+        cinfo->err->msg_code = JERR_WIDTH_OVERFLOW;
+        cinfo->err->error_exit(cinfo);
+    }
+
+    JDIMENSION rowsPerChunk;
+    if (maxRows < (long)rows)
+        rowsPerChunk = (JDIMENSION)maxRows;
+    else
+        rowsPerChunk = rows;
+    mem->last_rowsperchunk = rowsPerChunk;
+
+    JSAMPARRAY result = static_cast<JSAMPARRAY>(jpeg_alloc_small(cinfo, pool, rows * sizeof(*result)));
+    JDIMENSION row = 0;
+    while (row < rows)
+    {
+        rowsPerChunk = rowsPerChunk < rows - row ? rowsPerChunk : rows - row;
+        JSAMPROW samples = static_cast<JSAMPROW>(jpeg_alloc_large(cinfo, pool, rowsPerChunk * columns * sizeof(JSAMPLE)));
+        for (JDIMENSION left = rowsPerChunk; left > 0; --left)
+        {
+            result[row++] = samples;
+            samples += columns;
+        }
+    }
+    return result;
+}
+
+// libjpeg alloc_barray. The overlay still references this symbol by address.
+extern "C" JBLOCKARRAY func_008A03D0(j_common_ptr cinfo, int pool, JDIMENSION columns, JDIMENSION rows)
+{
+    jpeg_memory_manager *mem = reinterpret_cast<jpeg_memory_manager *>(cinfo->mem);
+    long maxRows = (1000000000L - sizeof(jpeg_pool_header)) / ((long)columns * sizeof(JBLOCK));
+    if (maxRows <= 0)
+    {
+        cinfo->err->msg_code = JERR_WIDTH_OVERFLOW;
+        cinfo->err->error_exit(cinfo);
+    }
+
+    JDIMENSION rowsPerChunk;
+    if (maxRows < (long)rows)
+        rowsPerChunk = (JDIMENSION)maxRows;
+    else
+        rowsPerChunk = rows;
+    mem->last_rowsperchunk = rowsPerChunk;
+
+    JBLOCKARRAY result = static_cast<JBLOCKARRAY>(jpeg_alloc_small(cinfo, pool, rows * sizeof(*result)));
+    JDIMENSION row = 0;
+    while (row < rows)
+    {
+        rowsPerChunk = rowsPerChunk < rows - row ? rowsPerChunk : rows - row;
+        JBLOCK * samples = static_cast<JBLOCK *>(jpeg_alloc_large(cinfo, pool, rowsPerChunk * columns * sizeof(JBLOCK)));
+        for (JDIMENSION left = rowsPerChunk; left > 0; --left)
+        {
+            result[row++] = samples;
+            samples += columns;
+        }
+    }
+    return result;
+}
+
 extern "C" jvirt_sarray_ptr jpeg_request_virt_sarray(j_common_ptr cinfo, int pool, boolean preZero,
                                                          JDIMENSION samplesPerRow, JDIMENSION rows, JDIMENSION maxAccess)
 {
@@ -316,6 +383,68 @@ extern "C" jvirt_barray_ptr jpeg_request_virt_barray(j_common_ptr cinfo, int poo
     result->next = mem->virt_barray_list;
     mem->virt_barray_list = result;
     return result;
+}
+
+extern "C" void jpeg_sarray_io(j_common_ptr cinfo, jvirt_sarray_ptr array, boolean writing)
+{
+    const long bytesPerRow = (long)array->samplesperrow * sizeof(JSAMPLE);
+    long offset = (long)array->cur_start_row * bytesPerRow;
+    long bytes;
+    long row = 0;
+    long rowsInMemory = array->rows_in_mem;
+    while (row < rowsInMemory)
+    {
+        const long available = rowsInMemory - row;
+        const long chunk = array->rowsperchunk;
+        long rows = chunk < available ? chunk : available;
+        const long first = array->cur_start_row + row;
+        const long initialized = array->first_undef_row - first;
+        rows = rows < initialized ? rows : initialized;
+        const long remaining = array->rows_in_array - first;
+        rows = rows < remaining ? rows : remaining;
+        if (rows <= 0)
+            break;
+
+        bytes = rows * bytesPerRow;
+        if (writing)
+            array->backing_store.write_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
+        else
+            array->backing_store.read_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
+        offset += bytes;
+        row += array->rowsperchunk;
+        rowsInMemory = array->rows_in_mem;
+    }
+}
+
+extern "C" void jpeg_barray_io(j_common_ptr cinfo, jvirt_barray_ptr array, boolean writing)
+{
+    const long bytesPerRow = (long)array->blocksperrow * sizeof(JBLOCK);
+    long offset = (long)array->cur_start_row * bytesPerRow;
+    long bytes;
+    long row = 0;
+    long rowsInMemory = array->rows_in_mem;
+    while (row < rowsInMemory)
+    {
+        const long available = rowsInMemory - row;
+        const long chunk = array->rowsperchunk;
+        long rows = chunk < available ? chunk : available;
+        const long first = array->cur_start_row + row;
+        const long initialized = array->first_undef_row - first;
+        rows = rows < initialized ? rows : initialized;
+        const long remaining = array->rows_in_array - first;
+        rows = rows < remaining ? rows : remaining;
+        if (rows <= 0)
+            break;
+
+        bytes = rows * bytesPerRow;
+        if (writing)
+            array->backing_store.write_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
+        else
+            array->backing_store.read_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
+        offset += bytes;
+        row += array->rowsperchunk;
+        rowsInMemory = array->rows_in_mem;
+    }
 }
 
 extern "C" void jpeg_free_pool(j_common_ptr cinfo, int pool)

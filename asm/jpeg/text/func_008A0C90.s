@@ -70,7 +70,7 @@ glabel func_008A0C90
     /* 133E4 008A0D64 06004010 */  beqz       $v0, .L008A0D80
     /* 133E8 008A0D68 2D200002 */   daddu     $a0, $s0, $zero
     /* 133EC 008A0D6C 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 133F0 008A0D70 7C82220C */  jal        func_008A09F0
+    /* 133F0 008A0D70 7C82220C */  jal        jpeg_sarray_io
     /* 133F4 008A0D74 01000624 */   addiu     $a2, $zero, 0x1
     /* 133F8 008A0D78 2100C0A2 */  sb         $zero, 0x21($s6)
     /* 133FC 008A0D7C 00000000 */  nop
@@ -98,7 +98,7 @@ glabel func_008A0C90
   .L008A0DC8:
     /* 13448 008A0DC8 2D200002 */  daddu      $a0, $s0, $zero
     /* 1344C 008A0DCC 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 13450 008A0DD0 7C82220C */  jal        func_008A09F0
+    /* 13450 008A0DD0 7C82220C */  jal        jpeg_sarray_io
     /* 13454 008A0DD4 2D300000 */   daddu     $a2, $zero, $zero
   .L008A0DD8:
     /* 13458 008A0DD8 1C00D28E */  lw         $s2, 0x1C($s6)

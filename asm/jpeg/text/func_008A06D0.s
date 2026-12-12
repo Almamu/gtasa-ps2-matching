@@ -30,11 +30,11 @@ glabel func_008A06D0
     /* 12D90 008A0710 00000000 */   nop
     /* 12D94 008A0714 0800B09E */  lwu        $s0, 0x8($s5)
     /* 12D98 008A0718 0C00A49E */  lwu        $a0, 0xC($s5)
-    /* 12D9C 008A071C 06BD140C */  jal        func_0052F418
+    /* 12D9C 008A071C 06BD140C */  jal        __muldi3
     /* 12DA0 008A0720 2D280002 */   daddu     $a1, $s0, $zero
     /* 12DA4 008A0724 0400A49E */  lwu        $a0, 0x4($s5)
     /* 12DA8 008A0728 2D280002 */  daddu      $a1, $s0, $zero
-    /* 12DAC 008A072C 06BD140C */  jal        func_0052F418
+    /* 12DAC 008A072C 06BD140C */  jal        __muldi3
     /* 12DB0 008A0730 2DA08202 */   daddu     $s4, $s4, $v0
     /* 12DB4 008A0734 2D986202 */  daddu      $s3, $s3, $v0
   .L008A0738:
@@ -53,12 +53,12 @@ glabel func_008A06D0
     /* 12DE0 008A0760 00000000 */   nop
     /* 12DE4 008A0764 0800159E */  lwu        $s5, 0x8($s0)
     /* 12DE8 008A0768 0C00049E */  lwu        $a0, 0xC($s0)
-    /* 12DEC 008A076C 06BD140C */  jal        func_0052F418
+    /* 12DEC 008A076C 06BD140C */  jal        __muldi3
     /* 12DF0 008A0770 2D28A002 */   daddu     $a1, $s5, $zero
     /* 12DF4 008A0774 0400049E */  lwu        $a0, 0x4($s0)
     /* 12DF8 008A0778 F8110200 */  dsll       $v0, $v0, 7
     /* 12DFC 008A077C 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 12E00 008A0780 06BD140C */  jal        func_0052F418
+    /* 12E00 008A0780 06BD140C */  jal        __muldi3
     /* 12E04 008A0784 2DA08202 */   daddu     $s4, $s4, $v0
     /* 12E08 008A0788 F8190200 */  dsll       $v1, $v0, 7
     /* 12E0C 008A078C 2D986302 */  daddu      $s3, $s3, $v1
@@ -113,7 +113,7 @@ glabel func_008A06D0
     /* 12EBC 008A083C 100075AE */   sw        $s5, 0x10($s3)
   .L008A0840:
     /* 12EC0 008A0840 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12EC4 008A0844 06BD140C */  jal        func_0052F418
+    /* 12EC4 008A0844 06BD140C */  jal        __muldi3
     /* 12EC8 008A0848 2D200002 */   daddu     $a0, $s0, $zero
     /* 12ECC 008A084C 3C100200 */  dsll32     $v0, $v0, 0
     /* 12ED0 008A0850 2D204002 */  daddu      $a0, $s2, $zero
@@ -176,7 +176,7 @@ glabel func_008A06D0
     /* 12FA4 008A0924 100075AE */   sw        $s5, 0x10($s3)
   .L008A0928:
     /* 12FA8 008A0928 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12FAC 008A092C 06BD140C */  jal        func_0052F418
+    /* 12FAC 008A092C 06BD140C */  jal        __muldi3
     /* 12FB0 008A0930 2D200002 */   daddu     $a0, $s0, $zero
     /* 12FB4 008A0934 3C100200 */  dsll32     $v0, $v0, 0
     /* 12FB8 008A0938 2D204002 */  daddu      $a0, $s2, $zero
