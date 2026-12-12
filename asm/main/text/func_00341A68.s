@@ -43,7 +43,7 @@ glabel func_00341A68
     /* 241C58 00341AD8 59000010 */  b          .L00341C40
     /* 241C5C 00341ADC 0400A2AF */   sw        $v0, 0x4($sp)
   .L00341AE0:
-    /* 241C60 00341AE0 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
+    /* 241C60 00341AE0 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 241C64 00341AE4 8200023C */  lui        $v0, %hi(D_008250BC)
     /* 241C68 00341AE8 BC504224 */  addiu      $v0, $v0, %lo(D_008250BC)
     /* 241C6C 00341AEC 2D288000 */  daddu      $a1, $a0, $zero
@@ -95,7 +95,7 @@ glabel func_00341A68
     /* 241D18 00341B98 8200023C */  lui        $v0, %hi(D_008250BC)
     /* 241D1C 00341B9C BC504E24 */  addiu      $t6, $v0, %lo(D_008250BC)
   .L00341BA0:
-    /* 241D20 00341BA0 6810828F */  lw         $v0, %gp_rel(D_0066C258)($gp)
+    /* 241D20 00341BA0 6810828F */  lw         $v0, %gp_rel(imageModule)($gp)
     /* 241D24 00341BA4 01008B24 */  addiu      $t3, $a0, 0x1
     /* 241D28 00341BA8 FFFF8425 */  addiu      $a0, $t4, -0x1
     /* 241D2C 00341BAC 17008011 */  beqz       $t4, .L00341C0C

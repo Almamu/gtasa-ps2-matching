@@ -1,0 +1,18 @@
+src: src/RenderWare/src/baimageapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwImageCreate
+- RwImageDestroy
+- RwImageFormatSetFreeListCreateParams
+- RwImageFreePixels
+- RwImageGetGamma
+- RwImageGetPath
+- RwImageGetPluginOffset
+- RwImageRegisterPlugin
+- RwImageSetFreeListCreateParams
+- RwImageStreamGetSize
+- RwImageStreamWrite
+- RwImageValidatePlugins
+- RwRGBAGammaCorrect
+- RwRGBASetFromPixel
+- RwRGBAToPixel

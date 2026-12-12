@@ -1,0 +1,191 @@
+#include "baimage.h"
+#include "plcore/batkreg.h"
+
+enum
+{
+    rwCHUNKHEADERSIZE = 12,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwLIBRARYBUILD = 0xFFFF,
+    rwIMAGEALLOCATED = 1,
+    rwMEMHINTDUR_EVENT = 0x30000
+};
+
+typedef struct _rwImage
+{
+    RwInt32 width;
+    RwInt32 height;
+    RwInt32 depth;
+    RwInt32 stride;
+} _rwImage;
+
+extern RwPluginRegistry imageTKList;
+extern RwModuleInfo imageModule;
+extern RwInt32 _rwImageFreeListBlockSize;
+extern RwInt32 _rwImageFreeListPreallocBlocks;
+extern RwInt32 _rwImageFormatFreeListBlockSize;
+extern RwInt32 _rwImageFormatFreeListPreallocBlocks;
+extern RwImage *RwImageFreePixels(RwImage *image);
+extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
+extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
+extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+
+#define RWIMAGEGLOBAL(var) (RWPLUGINOFFSET(rwImageGlobals, RwEngineInstance, imageModule.globalsOffset)->var)
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+void RwImageSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
+{
+    _rwImageFreeListBlockSize = blockSize;
+    _rwImageFreeListPreallocBlocks = numBlocksToPrealloc;
+}
+
+void RwImageFormatSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
+{
+    _rwImageFormatFreeListBlockSize = blockSize;
+    _rwImageFormatFreeListPreallocBlocks = numBlocksToPrealloc;
+}
+
+RwImage *RwImageCreate(RwInt32 width, RwInt32 height, RwInt32 depth)
+{
+    RwImage *image;
+
+    image = (RwImage *)RWSRCGLOBAL(memoryAlloc)(RWIMAGEGLOBAL(imageFreeList), rwMEMHINTDUR_EVENT | rwID_IMAGE);
+    if (!image)
+    {
+        return NULL;
+    }
+
+    image->width = width;
+    image->height = height;
+    image->depth = depth;
+    image->cpPixels = NULL;
+    image->palette = NULL;
+    image->flags = 0;
+
+    _rwPluginRegistryInitObject(&imageTKList, image);
+
+    return image;
+}
+
+RwBool RwImageDestroy(RwImage *image)
+{
+    if (image->flags & rwIMAGEALLOCATED)
+    {
+        RwImageFreePixels(image);
+    }
+
+    _rwPluginRegistryDeInitObject(&imageTKList, image);
+    RWSRCGLOBAL(memoryFree)(RWIMAGEGLOBAL(imageFreeList), image);
+
+    return TRUE;
+}
+
+RwImage *RwImageFreePixels(RwImage *image)
+{
+    RwFree(image->cpPixels);
+    image->cpPixels = NULL;
+    image->palette = NULL;
+    image->flags &= ~rwIMAGEALLOCATED;
+
+    return image;
+}
+
+RwChar *RwImageGetPath(void)
+{
+    return RWIMAGEGLOBAL(imagePath);
+}
+
+RwUInt32 RwRGBAToPixel(RwRGBA *rgbIn, RwInt32 rasterFormat)
+{
+    RwUInt32 pixelValue;
+
+    RWSRCGLOBAL(stdFunc[rwSTANDARDRGBTODEVICE])(&pixelValue, rgbIn, rasterFormat);
+
+    return pixelValue;
+}
+
+RwRGBA *RwRGBASetFromPixel(RwRGBA *rgbOut, RwUInt32 pixelValue, RwInt32 rasterFormat)
+{
+    RwUInt32 nInPixel = pixelValue;
+
+    RWSRCGLOBAL(stdFunc[rwSTANDARDDEVICETORGB])(rgbOut, &nInPixel, rasterFormat);
+
+    return rgbOut;
+}
+
+RwReal RwImageGetGamma(void)
+{
+    return RWIMAGEGLOBAL(gammaVal);
+}
+
+RwRGBA *RwRGBAGammaCorrect(RwRGBA *rgb)
+{
+    rgb->red = RWIMAGEGLOBAL(gammaTable)[rgb->red];
+    rgb->green = RWIMAGEGLOBAL(gammaTable)[rgb->green];
+    rgb->blue = RWIMAGEGLOBAL(gammaTable)[rgb->blue];
+
+    return rgb;
+}
+
+RwInt32 RwImageRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                              RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
+{
+    return _rwPluginRegistryAddPlugin(&imageTKList, size, pluginID, constructCB, destructCB, copyCB);
+}
+
+RwInt32 RwImageGetPluginOffset(RwUInt32 pluginID)
+{
+    return _rwPluginRegistryGetPluginOffset(&imageTKList, pluginID);
+}
+
+RwBool RwImageValidatePlugins(const RwImage *image)
+{
+    return TRUE;
+}
+
+static inline RwInt32 ImageStreamGetSize(const RwImage *image)
+{
+    RwUInt32 size = image->height * image->stride + sizeof(_rwImage) + rwCHUNKHEADERSIZE;
+
+    if (image->depth <= 8)
+    {
+        size += (1 << image->depth) * sizeof(RwRGBA);
+    }
+
+    return size;
+}
+
+RwInt32 RwImageStreamGetSize(const RwImage *image)
+{
+    return ImageStreamGetSize(image);
+}
+
+const RwImage *RwImageStreamWrite(const RwImage *image, RwStream *stream)
+{
+    _rwImage imageDesc;
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_IMAGE, ImageStreamGetSize(image)))
+    {
+        return NULL;
+    }
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, sizeof(imageDesc)))
+    {
+        return NULL;
+    }
+
+    imageDesc.width = image->width;
+    imageDesc.height = image->height;
+    imageDesc.depth = image->depth;
+    imageDesc.stride = image->stride;
+    RwStreamWrite(stream, &imageDesc, sizeof(imageDesc));
+
+    RwStreamWrite(stream, image->cpPixels, image->height * image->stride);
+
+    if (image->depth <= 8)
+    {
+        RwStreamWrite(stream, image->palette, (1 << image->depth) * sizeof(RwRGBA));
+    }
+
+    return image;
+}

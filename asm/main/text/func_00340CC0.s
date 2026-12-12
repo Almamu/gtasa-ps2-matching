@@ -11,7 +11,7 @@ nonmatching func_00340CC0, 0x304
 
 glabel func_00340CC0
     /* 240E40 00340CC0 30FFBD27 */  addiu      $sp, $sp, -0xD0
-    /* 240E44 00340CC4 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
+    /* 240E44 00340CC4 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 240E48 00340CC8 C000B07F */  sq         $s0, 0xC0($sp)
     /* 240E4C 00340CCC 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 240E50 00340CD0 6000B67F */  sq         $s6, 0x60($sp)
@@ -45,13 +45,13 @@ glabel func_00340CC0
     /* 240EB8 00340D38 2001228E */  lw         $v0, 0x120($s1)
     /* 240EBC 00340D3C 09F84000 */  jalr       $v0
     /* 240EC0 00340D40 2D20C002 */   daddu     $a0, $s6, $zero
-    /* 240EC4 00340D44 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
+    /* 240EC4 00340D44 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 240EC8 00340D48 21805E00 */  addu       $s0, $v0, $fp
     /* 240ECC 00340D4C 21187100 */  addu       $v1, $v1, $s1
     /* 240ED0 00340D50 1402628C */  lw         $v0, 0x214($v1)
     /* 240ED4 00340D54 2A105000 */  slt        $v0, $v0, $s0
     /* 240ED8 00340D58 23004010 */  beqz       $v0, .L00340DE8
-    /* 240EDC 00340D5C 6810828F */   lw        $v0, %gp_rel(D_0066C258)($gp)
+    /* 240EDC 00340D5C 6810828F */   lw        $v0, %gp_rel(imageModule)($gp)
     /* 240EE0 00340D60 1002648C */  lw         $a0, 0x210($v1)
     /* 240EE4 00340D64 07008010 */  beqz       $a0, .L00340D84
     /* 240EE8 00340D68 0401063C */   lui       $a2, (0x1040018 >> 16)
@@ -70,7 +70,7 @@ glabel func_00340CC0
     /* 240F18 00340D98 2D204000 */  daddu      $a0, $v0, $zero
   .L00340D9C:
     /* 240F1C 00340D9C 0C008014 */  bnez       $a0, .L00340DD0
-    /* 240F20 00340DA0 6810828F */   lw        $v0, %gp_rel(D_0066C258)($gp)
+    /* 240F20 00340DA0 6810828F */   lw        $v0, %gp_rel(imageModule)($gp)
     /* 240F24 00340DA4 01000224 */  addiu      $v0, $zero, 0x1
     /* 240F28 00340DA8 0080043C */  lui        $a0, (0x80000013 >> 16)
     /* 240F2C 00340DAC 0000A2AF */  sw         $v0, 0x0($sp)
@@ -88,7 +88,7 @@ glabel func_00340CC0
     /* 240F58 00340DD8 21104300 */  addu       $v0, $v0, $v1
     /* 240F5C 00340DDC 140250AC */  sw         $s0, 0x214($v0)
     /* 240F60 00340DE0 100244AC */  sw         $a0, 0x210($v0)
-    /* 240F64 00340DE4 6810828F */  lw         $v0, %gp_rel(D_0066C258)($gp)
+    /* 240F64 00340DE4 6810828F */  lw         $v0, %gp_rel(imageModule)($gp)
   .L00340DE8:
     /* 240F68 00340DE8 8200043C */  lui        $a0, %hi(ourGlobals)
     /* 240F6C 00340DEC B0508324 */  addiu      $v1, $a0, %lo(ourGlobals)
@@ -140,14 +140,14 @@ glabel func_00340CC0
     /* 241008 00340E88 2001228E */  lw         $v0, 0x120($s1)
     /* 24100C 00340E8C 09F84000 */  jalr       $v0
     /* 241010 00340E90 2D20C002 */   daddu     $a0, $s6, $zero
-    /* 241014 00340E94 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
+    /* 241014 00340E94 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 241018 00340E98 21108202 */  addu       $v0, $s4, $v0
     /* 24101C 00340E9C 21805E00 */  addu       $s0, $v0, $fp
     /* 241020 00340EA0 21187100 */  addu       $v1, $v1, $s1
     /* 241024 00340EA4 1402628C */  lw         $v0, 0x214($v1)
     /* 241028 00340EA8 2A105000 */  slt        $v0, $v0, $s0
     /* 24102C 00340EAC 22004010 */  beqz       $v0, .L00340F38
-    /* 241030 00340EB0 6810828F */   lw        $v0, %gp_rel(D_0066C258)($gp)
+    /* 241030 00340EB0 6810828F */   lw        $v0, %gp_rel(imageModule)($gp)
     /* 241034 00340EB4 1002648C */  lw         $a0, 0x210($v1)
     /* 241038 00340EB8 07008010 */  beqz       $a0, .L00340ED8
     /* 24103C 00340EBC 0401063C */   lui       $a2, (0x1040018 >> 16)
@@ -166,7 +166,7 @@ glabel func_00340CC0
     /* 24106C 00340EEC 2D184000 */  daddu      $v1, $v0, $zero
   .L00340EF0:
     /* 241070 00340EF0 0D006014 */  bnez       $v1, .L00340F28
-    /* 241074 00340EF4 6810828F */   lw        $v0, %gp_rel(D_0066C258)($gp)
+    /* 241074 00340EF4 6810828F */   lw        $v0, %gp_rel(imageModule)($gp)
     /* 241078 00340EF8 01000224 */  addiu      $v0, $zero, 0x1
     /* 24107C 00340EFC 0080043C */  lui        $a0, (0x80000013 >> 16)
     /* 241080 00340F00 2D280002 */  daddu      $a1, $s0, $zero
@@ -183,7 +183,7 @@ glabel func_00340CC0
     /* 2410A8 00340F28 21105500 */  addu       $v0, $v0, $s5
     /* 2410AC 00340F2C 140250AC */  sw         $s0, 0x214($v0)
     /* 2410B0 00340F30 100243AC */  sw         $v1, 0x210($v0)
-    /* 2410B4 00340F34 6810828F */  lw         $v0, %gp_rel(D_0066C258)($gp)
+    /* 2410B4 00340F34 6810828F */  lw         $v0, %gp_rel(imageModule)($gp)
   .L00340F38:
     /* 2410B8 00340F38 21105500 */  addu       $v0, $v0, $s5
     /* 2410BC 00340F3C 1002508C */  lw         $s0, 0x210($v0)

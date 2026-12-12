@@ -11,7 +11,7 @@ nonmatching func_00342758, 0x7C
 
 glabel func_00342758
     /* 2428D8 00342758 2D38C000 */  daddu      $a3, $a2, $zero
-    /* 2428DC 0034275C 6810828F */  lw         $v0, %gp_rel(D_0066C258)($gp)
+    /* 2428DC 0034275C 6810828F */  lw         $v0, %gp_rel(imageModule)($gp)
     /* 2428E0 00342760 8200033C */  lui        $v1, %hi(D_008251BC)
     /* 2428E4 00342764 BC516324 */  addiu      $v1, $v1, %lo(D_008251BC)
     /* 2428E8 00342768 FFFFE724 */  addiu      $a3, $a3, -0x1
