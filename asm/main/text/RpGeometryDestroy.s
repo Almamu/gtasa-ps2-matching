@@ -26,7 +26,7 @@ glabel RpGeometryDestroy
     /* 27CBA4 0037CA24 00000000 */   nop
     /* 27CBA8 0037CA28 2D200002 */  daddu      $a0, $s0, $zero
   .L0037CA2C:
-    /* 27CBAC 0037CA2C 56F20D0C */  jal        func_0037C958
+    /* 27CBAC 0037CA2C 56F20D0C */  jal        RpGeometryLock
     /* 27CBB0 0037CA30 FF0F0524 */   addiu     $a1, $zero, 0xFFF
     /* 27CBB4 0037CA34 8200113C */  lui        $s1, %hi(ourGlobals)
     /* 27CBB8 0037CA38 6000043C */  lui        $a0, %hi(D_00601220)

@@ -65,7 +65,7 @@ glabel CreateRoadsignAtomicA__18CCustomRoadsignMgrFffiPcPcPcPciUc
     /* 3FBB00 004FB980 2DB82002 */  daddu      $s7, $s1, $zero
     /* 3FBB04 004FB984 00000000 */  nop
   .L004FB988:
-    /* 3FBB08 004FB988 FAF70D0C */  jal        func_0037DFE8
+    /* 3FBB08 004FB988 FAF70D0C */  jal        RpMaterialCreate
     /* 3FBB0C 004FB98C 00000000 */   nop
     /* 3FBB10 004FB990 2D984000 */  daddu      $s3, $v0, $zero
     /* 3FBB14 004FB994 0E006016 */  bnez       $s3, .L004FB9D0

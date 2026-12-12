@@ -7,6 +7,7 @@
 #include "../Maths/Maths.h"
 #include "../ModelInfo/ClumpModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
+#include "../Pipes/CarFXRenderer.h"
 #include "../Renderer/Streaming.h"
 #include "../RwStuff/MemoryMgr.h"
 #include "../RwStuff/TxdStore.h"
@@ -278,11 +279,14 @@ void WriteRaster(RwRaster *pRaster, const char *pFilename)
     RwImageDestroy(pImage);
 }
 
+#pragma push
+#pragma auto_inline on
 void CClothesBuilder::LoadCdDirectory()
 {
     gPlayerImageDir.Init(PLAYER_IMG_MAX_ENTRIES, directoryBuffer);
     gPlayerImageDir.ReadDirFile("MODELS\\PLAYER.IMG");
 }
+#pragma pop
 
 void CClothesBuilder::RequestGeometry(int32 index, uint32 key)
 {
@@ -321,7 +325,6 @@ int32 CClothesBuilder::RequestTexture(uint32 key)
     return txd;
 }
 
-// a file static, so cl gives it its own calling convention: the arguments arrive in eax, ebx, esi and edi
 static void WorkOutRatios(CPedClothesDesc &clothesDesc, float &normal, float &fatness, float &strength)
 {
     float fatStat = clothesDesc.GetFatStat();
@@ -335,7 +338,11 @@ static void WorkOutRatios(CPedClothesDesc &clothesDesc, float &normal, float &fa
     if (fatStat < 0.0f)
         fatStat = 0.0f;
 
-    fatness = fatStat / 800.0f;
+    // The PS2 retains both scales after clamping fatStat (0x88F8B8).
+    if (fatStat >= 0.0f)
+        fatness = fatStat / 800.0f;
+    else
+        fatness = fatStat / 1600.0f;
     strength = muscleStat / 1000.0f;
 
     if (fatness > 1.0f)
@@ -370,9 +377,9 @@ RpClump *PreInstanceClump(RpClump *pClump)
     RwV3d vec = {0.0f, 0.0f, 0.0f};
     RwFrameScale(pFrame, &vec, rwCOMBINEREPLACE);
 
-    RwCameraBeginUpdate(Scene.camera);
+    (RwCameraBeginUpdate)(Scene.camera);
     RpClumpForAllAtomics(pClump, InstanceAtomicCB, NULL);
-    RwCameraEndUpdate(Scene.camera);
+    (RwCameraEndUpdate)(Scene.camera);
 
     RwStream *pPreInstStream;
     RwMemory BufferData;
@@ -622,7 +629,7 @@ RpClump *CClothesBuilder::CreateSkinnedClump(RpClump *pBones, RwTexDictionary *p
     PreprocessClothesDesc(clothesDescCopy, bCutsceneVersion);
     WorkOutRatios(clothesDescCopy, normal, fatness, strength);
 
-    if ((ms_textureHasChanged || ms_ratiosHaveChanged) && !bCutsceneVersion)
+    if ((ms_textureHasChanged || ms_ratiosHaveChanged) && bCutsceneVersion == false)
     {
         RwTexDictionaryForAllTextures(pTxd, RemoveTexturesCB, NULL);
         ConstructTextures(pTxd, clothesDescCopy.GetTextureKeyArray(), normal, fatness, strength);
@@ -689,7 +696,12 @@ RpClump *CClothesBuilder::CreateSkinnedClump(RpClump *pBones, RwTexDictionary *p
     uint32 geomFlags = RpGeometryGetFlags(pGeometry);
     RpGeometrySetFlags(pGeometry, geomFlags | rpGEOMETRYPOSITIONS);
 
+    // Instance the clump through the PS2 pipeline before returning it (0x89056C).
+    CCarFXRenderer::CustomCarPipeClumpSetup(pClump);
     RwTexDictionarySetCurrent(pTxd);
+    CMemoryMgr::LockScratchPad();
+    pClump = PreInstanceClump(pClump);
+    CMemoryMgr::ReleaseScratchPad();
 
     for (int32 i = 0; i < CLOTHES_MAX_MODELS; i++)
     {
@@ -718,6 +730,8 @@ RpAtomic *FindAtomicFromNameCB(RpAtomic *pAtomic, void *pData)
     return pAtomic;
 }
 
+#pragma push
+#pragma auto_inline on
 RpAtomic *GetAtomicWithName(RpClump *pClump, const char *pName)
 {
     RwObjectNameAssoc nameAssoc;
@@ -726,7 +740,11 @@ RpAtomic *GetAtomicWithName(RpClump *pClump, const char *pName)
     RpClumpForAllAtomics(pClump, FindAtomicFromNameCB, &nameAssoc);
     return (RpAtomic *)nameAssoc.pObject;
 }
+#pragma pop
 
+// The PS2 inlines this for each input weight (0x891454).
+#pragma push
+#pragma auto_inline on
 void AddBoneWeight(float *pWeights, uint8 *pIndices, float weight, int32 index)
 {
     int32 i;
@@ -746,6 +764,7 @@ void AddBoneWeight(float *pWeights, uint8 *pIndices, float weight, int32 index)
     }
     pWeights[i] += weight;
 }
+#pragma pop
 
 void CClothesBuilder::StoreBoneArray(RpClump *pClump, int32 num)
 {
@@ -862,7 +881,7 @@ RpGeometry *CClothesBuilder::BlendGeometry(RpClump *pClump, const char *pName1, 
         mtVertexWeights[2]++;
     }
     RpGeometryUnlock(morphTargets[0]);
-    _rpGeometryAddRef(morphTargets[0]);
+    RpGeometryAddRef(morphTargets[0]);
     return morphTargets[0];
 }
 
