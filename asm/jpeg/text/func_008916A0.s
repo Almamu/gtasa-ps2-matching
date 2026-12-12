@@ -21,10 +21,10 @@ glabel func_008916A0
     /* 3D40 008916C0 2D200002 */   daddu     $a0, $s0, $zero
     /* 3D44 008916C4 743C220C */  jal        func_0088F1D0
     /* 3D48 008916C8 00000000 */   nop
-    /* 3D4C 008916CC 845A220C */  jal        func_00896A10
+    /* 3D4C 008916CC 845A220C */  jal        jinit_downsampler
     /* 3D50 008916D0 2D200002 */   daddu     $a0, $s0, $zero
     /* 3D54 008916D4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3D58 008916D8 1058220C */  jal        func_00896040
+    /* 3D58 008916D8 1058220C */  jal        jinit_c_prep_controller
     /* 3D5C 008916DC 2D280000 */   daddu     $a1, $zero, $zero
   .L008916E0:
     /* 3D60 008916E0 983F220C */  jal        func_0088FE60
