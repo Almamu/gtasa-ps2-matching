@@ -204,7 +204,7 @@ void COcclusion::AddOne(float X, float Y, float Z, float ArgWidth, float ArgLeng
     }
 }
 
-bool IsPointInsideLine(float LineBaseX, float LineBaseY, float LineDeltaX, float LineDeltaY, float TestPointX,
+inline bool IsPointInsideLine(float LineBaseX, float LineBaseY, float LineDeltaX, float LineDeltaY, float TestPointX,
                        float TestPointY, float Radius)
 {
     if ((TestPointX - LineBaseX) * LineDeltaY - (TestPointY - LineBaseY) * LineDeltaX < Radius)
@@ -228,9 +228,8 @@ bool COcclusion::OccluderHidesBehind(CActiveOccluder *pTestOcc, CActiveOccluder 
             pHideLine = &pHideOcc->Lines[HideLine];
 
             if (!IsPointInsideLine(pHideLine->BaseX, pHideLine->BaseY, pHideLine->DeltaX, pHideLine->DeltaY,
-                                   pTestLine->BaseX, pTestLine->BaseY, 0.0f))
-                return false;
-            if (!IsPointInsideLine(pHideLine->BaseX, pHideLine->BaseY, pHideLine->DeltaX, pHideLine->DeltaY,
+                                   pTestLine->BaseX, pTestLine->BaseY, 0.0f) ||
+                !IsPointInsideLine(pHideLine->BaseX, pHideLine->BaseY, pHideLine->DeltaX, pHideLine->DeltaY,
                                    pTestLine->BaseX + pTestLine->DeltaX * pTestLine->Length,
                                    pTestLine->BaseY + pTestLine->DeltaY * pTestLine->Length, 0.0f))
                 return false;

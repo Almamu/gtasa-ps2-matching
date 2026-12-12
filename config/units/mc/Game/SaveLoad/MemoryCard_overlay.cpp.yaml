@@ -24,6 +24,7 @@ matched:
 - GetFileSize__11CMemoryCardFScPCc
 - GetLocalFileDate__11CMemoryCardFiR5CDate
 - GetNumberOfGalleryPictures__11CMemoryCardFUc
+- GetSavedLevel__11CMemoryCardFv
 - GetSlotSaveDate__11CMemoryCardFSc
 - GetSlotStatus__11CMemoryCardFSc
 - Init__11CMemoryCardFv

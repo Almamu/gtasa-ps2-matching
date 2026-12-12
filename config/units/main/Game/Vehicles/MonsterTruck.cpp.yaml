@@ -7,6 +7,7 @@ matched:
 - ProcessControlCollisionCheck__13CMonsterTruckFb
 - ProcessControl__13CMonsterTruckFv
 - ProcessEntityCollision__13CMonsterTruckFP7CEntityP9CColPoint
+- ProcessSuspension__13CMonsterTruckFv
 - ResetSuspension__13CMonsterTruckFv
 - SetUpWheelColModel__13CMonsterTruckFP9CColModel
 - SetupSuspensionLines__13CMonsterTruckFv
@@ -14,3 +15,5 @@ matched:
 - __dt__13CMonsterTruckFv
 constants:
   ProcessControl__13CMonsterTruckFv+0x10: 0x00667DC0
+  ProcessSuspension__13CMonsterTruckFv+0x4a8: 0x00667DC4
+  ProcessSuspension__13CMonsterTruckFv+0x53c: 0x00667DC8

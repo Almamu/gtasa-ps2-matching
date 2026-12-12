@@ -163,7 +163,7 @@ glabel func_0058AEF0
     /* 48B298 0058B118 A800A327 */  addiu      $v1, $sp, 0xA8
     /* 48B29C 0058B11C 5000A47B */  lq         $a0, 0x50($sp)
     /* 48B2A0 0058B120 0000447C */  sq         $a0, 0x0($v0)
-    /* 48B2A4 0058B124 28CF80C7 */  lwc1       $f0, %gp_rel(D_00668118)($gp)
+    /* 48B2A4 0058B124 28CF80C7 */  lwc1       $f0, %gp_rel(gBuildingAmbientColour)($gp)
     /* 48B2A8 0058B128 000060E4 */  swc1       $f0, 0x0($v1)
     /* 48B2AC 0058B12C 00006690 */  lbu        $a2, 0x0($v1)
     /* 48B2B0 0058B130 01006590 */  lbu        $a1, 0x1($v1)

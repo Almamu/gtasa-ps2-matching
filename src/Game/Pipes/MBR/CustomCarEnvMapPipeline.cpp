@@ -489,7 +489,7 @@ RwInt32 CCustomCarEnvMapPipeline::pluginEnvMatStreamGetSizeCB(const void *object
     return sizeof(CustomEnvMapPipeMaterialDiskData);
 }
 
-void CCustomCarEnvMapPipeline::SetCustomEnvMapPipeAtomicDataDefaults(CustomEnvMapPipeAtomicData *pData)
+inline void CCustomCarEnvMapPipeline::SetCustomEnvMapPipeAtomicDataDefaults(CustomEnvMapPipeAtomicData *pData)
 {
     pData->fOffsetU = 0.0f;
     pData->fPrevMapPosY = 0.0f;
@@ -499,25 +499,14 @@ void CCustomCarEnvMapPipeline::SetCustomEnvMapPipeAtomicDataDefaults(CustomEnvMa
 CustomEnvMapPipeAtomicData *CCustomCarEnvMapPipeline::AllocEnvMapPipeAtomicData(RpAtomic *pAtomic)
 {
     CustomEnvMapPipeAtomicData **ppData = (CustomEnvMapPipeAtomicData **)((uint8 *)pAtomic + ms_envMapAtmPluginOffset);
-    CustomEnvMapPipeAtomicData *pData = *ppData;
 
-    // libGTASA's rows put New() and the store into *ppData on one line inside a block, then the test (1260-1261); the
-    // store going only into *ppData keeps the inlined pData off New()'s eax, which CustomPipeRenderCB's ebx zero needs
+    CustomEnvMapPipeAtomicData *pData = *ppData;
     if (pData == NULL)
     {
         *ppData = m_gEnvMapPipeAtmDataPool->New();
-        // The early return and the copy into pData are libGTASA's (#2981). Every return row is the closing brace's
-        // (1271:1), which r15c gives only for a function with several returns: with one (`if (*ppData != NULL)
-        // { pData = *ppData; ...}` or the copy after the test, then `return pData;`) the row moves to the return's
-        // line. pData's location list is R1, then R2 from the store into *ppData, then R1: r15c gives that for this
-        // text, and only R1 at the entry without the copy (`SetCustomEnvMapPipeAtomicDataDefaults(*ppData); return
-        // *ppData;`). The rows can't tell `return NULL;` from `return pData;` there. On PC, 5d96f0 needs this exit:
-        // the original's `jne; pop esi; ret` in New()'s NULL arm, with the stores at the branch target. Every
-        // single-exit form puts the stores in the fall-through with `je` over them to one epilogue (0x3b bytes
-        // against 0x40)
-        if (*ppData == NULL)
-            return NULL;
         pData = *ppData;
+        if (pData == NULL)
+            return NULL;
         SetCustomEnvMapPipeAtomicDataDefaults(pData);
     }
 

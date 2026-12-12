@@ -6,6 +6,7 @@ matched:
 - GetBoatAtomicObjectCB__FP8RwObjectPv
 - GetComponentWorldPosition__5CBoatFiR7CVector
 - IsComponentPresent__5CBoatCFi
+- ProcessControlInputs__5CBoatFUc
 - ProcessOpenDoor__5CBoatFP4CPedUiUiUif
 - PruneWakeTrail__5CBoatFv
 - SetModelIndex__5CBoatFUi

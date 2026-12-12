@@ -12,7 +12,9 @@ matched:
 - ProcessTriangleRemoved__15ProcObjectMan_cFP12CPlantLocTri
 - ReturnEntityToPool__15ProcObjectMan_cFP12EntityItem_c
 - Update__15ProcObjectMan_cFv
+- __ct__12EntityItem_cFv
 - __ct__17ProcSurfaceInfo_cFv
+- __dt__12EntityItem_cFv
 - __dt__17ProcSurfaceInfo_cFv
 constants:
   AddObject__17ProcSurfaceInfo_cF7CVector7CVectorUc+0xb8: 0x00627640

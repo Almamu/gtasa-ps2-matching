@@ -285,7 +285,7 @@ glabel func_003B1640
     /* 2B1BB0 003B1A30 2A088300 */  slt        $at, $a0, $v1
     /* 2B1BB4 003B1A34 44002010 */  beqz       $at, .L003B1B48
     /* 2B1BB8 003B1A38 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2B1BBC 003B1A3C E4C60E0C */  jal        func_003B1B90
+    /* 2B1BBC 003B1A3C E4C60E0C */  jal        OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder
     /* 2B1BC0 003B1A40 00000000 */   nop
     /* 2B1BC4 003B1A44 40004010 */  beqz       $v0, .L003B1B48
     /* 2B1BC8 003B1A48 00000000 */   nop
