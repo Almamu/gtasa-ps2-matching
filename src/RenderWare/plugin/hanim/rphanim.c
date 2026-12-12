@@ -442,7 +442,7 @@ RpHAnimHierarchy *RpHAnimHierarchyDestroy(RpHAnimHierarchy *hierarchy)
 
     RtAnimInterpolatorDestroy(hierarchy->currentAnim);
 
-    RwFreeListFree(RpHAnimAtomicGlobals.HAnimFreeList, hierarchy);
+    RWSRCGLOBAL(memoryFree)(RpHAnimAtomicGlobals.HAnimFreeList, hierarchy);
 
     if (parentFrame)
         FRAMEEXT(parentFrame)->hierarchy = NULL;

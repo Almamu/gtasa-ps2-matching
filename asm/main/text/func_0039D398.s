@@ -33,7 +33,7 @@ glabel RpHAnimHierarchyCreateFromHierarchy
     /* 29D568 0039D3E8 0400B38E */   lw        $s3, 0x4($s5)
     /* 29D56C 0039D3EC 2D904000 */  daddu      $s2, $v0, $zero
     /* 29D570 0039D3F0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 29D574 0039D3F4 44040F0C */  jal        func_003C1110
+    /* 29D574 0039D3F4 44040F0C */  jal        RtAnimInterpolatorCreate
     /* 29D578 0039D3F8 2D206002 */   daddu     $a0, $s3, $zero
     /* 29D57C 0039D3FC 200042AE */  sw         $v0, 0x20($s2)
     /* 29D580 0039D400 02002232 */  andi       $v0, $s1, 0x2

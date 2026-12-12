@@ -62,7 +62,7 @@ glabel func_0039EA30
   .L0039EAE0:
     /* 29EC60 0039EAE0 04005054 */  bnel       $v0, $s0, .L0039EAF4
     /* 29EC64 0039EAE4 040020AE */   sw        $zero, 0x4($s1)
-    /* 29EC68 0039EAE8 A6780E0C */  jal        func_0039E298
+    /* 29EC68 0039EAE8 A6780E0C */  jal        RpHAnimHierarchyDestroy
     /* 29EC6C 0039EAEC 00000000 */   nop
     /* 29EC70 0039EAF0 040020AE */  sw         $zero, 0x4($s1)
   .L0039EAF4:

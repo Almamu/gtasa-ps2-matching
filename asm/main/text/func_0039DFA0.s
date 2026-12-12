@@ -35,7 +35,7 @@ glabel func_0039DFA0
     /* 29E178 0039DFF8 1E01A534 */   ori       $a1, $a1, (0x3011E & 0xFFFF)
     /* 29E17C 0039DFFC 2D904000 */  daddu      $s2, $v0, $zero
     /* 29E180 0039E000 2D280002 */  daddu      $a1, $s0, $zero
-    /* 29E184 0039E004 44040F0C */  jal        func_003C1110
+    /* 29E184 0039E004 44040F0C */  jal        RtAnimInterpolatorCreate
     /* 29E188 0039E008 2D20A002 */   daddu     $a0, $s5, $zero
     /* 29E18C 0039E00C 200042AE */  sw         $v0, 0x20($s2)
     /* 29E190 0039E010 02002232 */  andi       $v0, $s1, 0x2
