@@ -38,7 +38,7 @@ glabel func_0089C4F0
     /* EBD0 0089C550 00000000 */   nop
     /* EBD4 0089C554 00000000 */  nop
   .L0089C558:
-    /* EBD8 0089C558 1869220C */  jal        func_0089A460
+    /* EBD8 0089C558 1869220C */  jal        switchThread
     /* EBDC 0089C55C 00000000 */   nop
   .L0089C560:
     /* EBE0 0089C560 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -123,7 +123,7 @@ glabel func_0089C4F0
     /* ED10 0089C690 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
     /* ED14 0089C694 B872220C */  jal        func_0089CAE0
     /* ED18 0089C698 21204100 */   addu      $a0, $v0, $at
-    /* ED1C 0089C69C 1869220C */  jal        func_0089A460
+    /* ED1C 0089C69C 1869220C */  jal        switchThread
     /* ED20 0089C6A0 00000000 */   nop
     /* ED24 0089C6A4 1E51220C */  jal        func_00894478
     /* ED28 0089C6A8 2D20A002 */   daddu     $a0, $s5, $zero

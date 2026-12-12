@@ -9,6 +9,9 @@ videoDecEndPut = 0x0089C260; // type:func
 videoDecReset = 0x0089C270; // type:func
 videoDecGetState = 0x0089C2C0; // type:func
 videoDecSetState = 0x0089C2D0; // type:func
+mpegRestartDMA = 0x0089C7A0; // type:func
+
+switchThread = 0x0089A460; // type:func
 
 // PS2 SDK MPEG player diagnostic callback, called by the decoder and input ring.
 ErrMessage = 0x0089A940; // type:func
