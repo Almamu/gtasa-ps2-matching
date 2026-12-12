@@ -1,0 +1,5 @@
+src: src/RenderWare/src/batypehf.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rwObjectHasFrameReleaseFrame
+- _rwObjectHasFrameSetFrame

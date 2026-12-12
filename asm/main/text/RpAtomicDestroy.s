@@ -40,7 +40,7 @@ glabel RpAtomicDestroy
     /* 2799C8 00379848 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 2799CC 0037984C 2D202002 */   daddu     $a0, $s1, $zero
   .L00379850:
-    /* 2799D0 00379850 FE1A0D0C */  jal        func_00346BF8
+    /* 2799D0 00379850 FE1A0D0C */  jal        _rwObjectHasFrameReleaseFrame
     /* 2799D4 00379854 2D200002 */   daddu     $a0, $s0, $zero
     /* 2799D8 00379858 A011838F */  lw         $v1, %gp_rel(D_0066C390)($gp)
     /* 2799DC 0037985C 8200043C */  lui        $a0, %hi(ourGlobals)

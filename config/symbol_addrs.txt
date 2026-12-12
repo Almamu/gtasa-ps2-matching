@@ -944,6 +944,9 @@ _rwTextureChunkInfoRead = 0x0033C268; // type:func
 textureTKList = 0x00600400; // size:0x18
 texDictTKList = 0x00600418; // size:0x18
 
+// RenderWare frame attachment.
+_rwObjectHasFrameReleaseFrame = 0x00346BF8; // type:func
+
 // RenderWare texture API.
 RwTextureGetMipmapping = 0x00346070; // type:func
 RwTextureGetAutoMipmapping = 0x003460A8; // type:func
