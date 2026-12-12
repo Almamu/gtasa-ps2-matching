@@ -314,7 +314,7 @@ glabel TestLineOfSight__10CCollisionFRC8CColLineRC7CMatrixR9CColModelbb
     /* 21D60 00121BE0 2D282002 */  daddu      $a1, $s1, $zero
     /* 21D64 00121BE4 2D406002 */  daddu      $t0, $s3, $zero
     /* 21D68 00121BE8 2D484002 */  daddu      $t1, $s2, $zero
-    /* 21D6C 00121BEC 0C85040C */  jal        func_00121430
+    /* 21D6C 00121BEC 0C85040C */  jal        TestLineTriangles__10CCollisionFRC8CColLineP14CCollisionDataiibb
     /* 21D70 00121BF0 01004724 */   addiu     $a3, $v0, 0x1
     /* 21D74 00121BF4 06004010 */  beqz       $v0, .L00121C10
     /* 21D78 00121BF8 8000A427 */   addiu     $a0, $sp, 0x80
@@ -352,7 +352,7 @@ glabel TestLineOfSight__10CCollisionFRC8CColLineRC7CMatrixR9CColModelbb
     /* 21DE4 00121C64 2D406002 */  daddu      $t0, $s3, $zero
     /* 21DE8 00121C68 2D484002 */  daddu      $t1, $s2, $zero
     /* 21DEC 00121C6C 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 21DF0 00121C70 0C85040C */  jal        func_00121430
+    /* 21DF0 00121C70 0C85040C */  jal        TestLineTriangles__10CCollisionFRC8CColLineP14CCollisionDataiibb
     /* 21DF4 00121C74 2D300000 */   daddu     $a2, $zero, $zero
     /* 21DF8 00121C78 FF005030 */  andi       $s0, $v0, 0xFF
     /* 21DFC 00121C7C 8000A427 */  addiu      $a0, $sp, 0x80

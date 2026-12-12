@@ -317,6 +317,7 @@ ProcessLineSphere__10CCollisionFRC8CColLineRC10CColSphereR9CColPointRf = 0x00120
 TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox = 0x00120890; // type:func
 ProcessLineBox__10CCollisionFRC8CColLineRC7CColBoxR9CColPointRf = 0x00120D60; // type:func
 Test2DLineAgainst2DLine__10CCollisionFffffffff = 0x001213B0; // type:func
+TestLineTriangles__10CCollisionFRC8CColLineP14CCollisionDataiibb = 0x00121430; // type:func
 TestLineOfSight__10CCollisionFRC8CColLineRC7CMatrixR9CColModelbb = 0x00121770; // type:func
 ProcessVerticalLine__10CCollisionFRC8CColLineRC7CMatrixR9CColModelR9CColPointRfbbP15CStoredCollPoly = 0x00122D30; // type:func
 IsStoredPolyStillValidVerticalLine__10CCollisionFRC7CVectorfR9CColPointP15CStoredCollPoly = 0x00123290; // type:func

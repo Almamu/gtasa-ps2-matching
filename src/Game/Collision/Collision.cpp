@@ -1548,9 +1548,7 @@ bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVec
 
 // The PS2's triangle loop (121430), TestLineOfSight's from start up to end: each triangle is loaded while VU0 tests
 // the one before. The first one found starts the second loop on itself, which starts it again. Real name unknown.
-// NONMATCHING: both `return true`s after a cfc2.i have their `li v0, 1` scheduled into the beqz's delay slot, where
-// the game keeps it in the b's (1216c4, 121720; 4 words). A volatile asm earlier in the function (in the first loop or
-// between the loops) stops that, but then the second loop's indices are zero-extended again (andi)
+// The result tests leave a nop in each conditional branch delay slot (0x001216C4 and 0x00121720).
 bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
                                    bool bSeeThroughStuff, bool bShootThroughStuff)
 {
@@ -1581,13 +1579,20 @@ bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColDat
         if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pTriangle->m_nSurfaceType))
             continue;
         LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
-        if (LineTriangleTestResult())
+        const int32 result = LineTriangleTestResult();
+        asm("nop");
+        if (result)
             return true;
         StartLineTriangleTest(line, aQuads);
         pLastTriangle = pTriangle;
     }
-    if (pLastTriangle && LineTriangleTestResult())
-        return true;
+    if (pLastTriangle)
+    {
+        const int32 result = LineTriangleTestResult();
+        asm("nop");
+        if (result)
+            return true;
+    }
     return false;
 }
 
