@@ -2,6 +2,7 @@ src: src/Game/Peds/PedGeometryAnalyser.cpp
 flags: -O4 -pragma 'cpp_extensions on'
 matched:
 - CanPedJumpObstacle__20CPedGeometryAnalyserFRC4CPedRC7CEntity
+- CanPedJumpObstacle__20CPedGeometryAnalyserFRC4CPedRC7CEntityRC7CVectorRC7CVector
 - CanPedTargetPed__20CPedGeometryAnalyserFR4CPedR4CPedb
 - CanPedTargetPoint__20CPedGeometryAnalyserFRC4CPedRC7CVectorb
 - ComputeBuildingHitPoints__20CPedGeometryAnalyserFRC7CVectorRC7CVector
@@ -45,5 +46,7 @@ constants:
   ComputePedShotSide__20CPedGeometryAnalyserFRC4CPedRC7CVector+0x78: 0x0066361C
   GetIsLineOfSightClear__20CPedGeometryAnalyserFRC4CPedRC7CVectorR7CEntityRf+0x230: 0x006633F4
 shared:
+  CanPedJumpObstacle__20CPedGeometryAnalyserFRC4CPedRC7CEntityRC7CVectorRC7CVector+0xa0: 0x006635BC
+  CanPedJumpObstacle__20CPedGeometryAnalyserFRC4CPedRC7CEntityRC7CVectorRC7CVector+0xb0: 0x00663508
+  CanPedJumpObstacle__20CPedGeometryAnalyserFRC4CPedRC7CEntityRC7CVectorRC7CVector+0x340: 0x00663750
   ComputePedShotSide__20CPedGeometryAnalyserFRC4CPedRC7CVector+0x80: 0x00663498
-  IsInAir__20CPedGeometryAnalyserFRC4CPed+0x164: 0x00663750

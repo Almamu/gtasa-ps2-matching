@@ -1038,8 +1038,9 @@ bool CPedGeometryAnalyser::CanPedJumpObstacle(const CPed &ped, const CEntity &en
         CColModel &PedCol = CModelInfo::GetColModel(ped.GetModelIndex());
         CCollisionData *pPedColData = PedCol.GetCollisionData();
         vecWaistPos.z +=
-            pPedColData->m_pSphereArray[0].m_vecCentre.z - vContactNormal.z * pPedColData->m_pSphereArray[0].m_fRadius;
+            pPedColData->m_pSphereArray[0].m_vecCentre.z - pPedColData->m_pSphereArray[0].m_fRadius * vContactNormal.z;
 
+        // TODO(#325) Replace the shared PS2 square-root implementation.
         float fHorizontalNormalMag = vContactNormal.Magnitude2D();
         if (vContactNormal.z > 0.5f)
         {
@@ -1047,23 +1048,23 @@ bool CPedGeometryAnalyser::CanPedJumpObstacle(const CPed &ped, const CEntity &en
             vecTestAheadPos.y = -vContactNormal.y;
             vecTestAheadPos.z = 0.0f;
             vecTestAheadPos /= fHorizontalNormalMag;
-            vecTestAheadPos += vecTestAheadPos * fHorizontalNormalMag * pPedColData->m_pSphereArray[0].m_fRadius;
+            vecTestAheadPos += fHorizontalNormalMag * vecTestAheadPos * pPedColData->m_pSphereArray[0].m_fRadius;
             // Android has MIN(2.0f / fHorizontalNormalMag, 4.0f): the original compares 4.0f against the quotient
             vecTestAheadPos *= MIN(4.0f, 2.0f / fHorizontalNormalMag);
         }
         else
-            vecTestAheadPos += vecTestAheadPos * fHorizontalNormalMag * pPedColData->m_pSphereArray[0].m_fRadius;
+            vecTestAheadPos += fHorizontalNormalMag * vecTestAheadPos * pPedColData->m_pSphereArray[0].m_fRadius;
     }
     else
     {
         if (!CPedGroups::IsInPlayersGroup(&ped))
-            vecWaistPos.z += -0.15f;
+            vecWaistPos.z -= 0.15f;
     }
 
     if (CWorld::GetIsLineOfSightClear(vecWaistPos, vecWaistPos + vecTestAheadPos, true, false, false, true, false,
                                       false, false))
     {
-        CVector vLandTestPos = vecTestAheadPos * 3.0f + vecWaistPos;
+        CVector vLandTestPos = vecWaistPos + 3.0f * vecTestAheadPos;
         bool bGroundFound = false;
         const float fGroundZ =
             CWorld::FindGroundZFor3DCoord(vLandTestPos.x, vLandTestPos.y, vLandTestPos.z, &bGroundFound, NULL);
