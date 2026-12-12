@@ -83,7 +83,7 @@ glabel func_0089A190
     /* C918 0089A298 2D288002 */   daddu     $a1, $s4, $zero
     /* C91C 0089A29C 23883402 */  subu       $s1, $s1, $s4
   .L0089A2A0:
-    /* C920 0089A2A0 1869220C */  jal        func_0089A460
+    /* C920 0089A2A0 1869220C */  jal        switchThread
     /* C924 0089A2A4 00000000 */   nop
     /* C928 0089A2A8 2D204002 */  daddu      $a0, $s2, $zero
     /* C92C 0089A2AC 746B220C */  jal        readBufBeginGet
@@ -149,7 +149,7 @@ glabel func_0089A190
     /* CA10 0089A390 00000000 */   nop
     /* CA14 0089A394 00000000 */  nop
   .L0089A398:
-    /* CA18 0089A398 1869220C */  jal        func_0089A460
+    /* CA18 0089A398 1869220C */  jal        switchThread
     /* CA1C 0089A39C 00000000 */   nop
   .L0089A3A0:
     /* CA20 0089A3A0 CC70220C */  jal        videoDecFlush
@@ -161,7 +161,7 @@ glabel func_0089A190
     /* CA38 0089A3B8 03000010 */  b          .L0089A3C8
     /* CA3C 0089A3BC 00000000 */   nop
   .L0089A3C0:
-    /* CA40 0089A3C0 1869220C */  jal        func_0089A460
+    /* CA40 0089A3C0 1869220C */  jal        switchThread
     /* CA44 0089A3C4 00000000 */   nop
   .L0089A3C8:
     /* CA48 0089A3C8 0471220C */  jal        func_0089C410
