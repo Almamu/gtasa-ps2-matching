@@ -11,7 +11,7 @@ nonmatching RpMaterialUVAnimAddAnimTime__FP10RpMaterialf, 0xE0
 
 glabel RpMaterialUVAnimAddAnimTime__FP10RpMaterialf
     /* 3FF640 004FF4C0 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 3FF644 004FF4C4 4015828F */  lw         $v0, %gp_rel(D_0066C730)($gp)
+    /* 3FF644 004FF4C4 4015828F */  lw         $v0, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FF648 004FF4C8 1000B17F */  sq         $s1, 0x10($sp)
     /* 3FF64C 004FF4CC 2D888000 */  daddu      $s1, $a0, $zero
     /* 3FF650 004FF4D0 2000B07F */  sq         $s0, 0x20($sp)

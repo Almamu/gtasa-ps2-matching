@@ -11,7 +11,7 @@ nonmatching func_004FF838, 0x12C
 
 glabel func_004FF838
     /* 3FF9B8 004FF838 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 3FF9BC 004FF83C 4015828F */  lw         $v0, %gp_rel(D_0066C730)($gp)
+    /* 3FF9BC 004FF83C 4015828F */  lw         $v0, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FF9C0 004FF840 1000B17F */  sq         $s1, 0x10($sp)
     /* 3FF9C4 004FF844 2D888000 */  daddu      $s1, $a0, $zero
     /* 3FF9C8 004FF848 2000B07F */  sq         $s0, 0x20($sp)
@@ -41,50 +41,50 @@ glabel func_004FF838
     /* 3FFA28 004FF8A8 0800648C */  lw         $a0, 0x8($v1)
     /* 3FFA2C 004FF8AC 04008010 */  beqz       $a0, .L004FF8C0
     /* 3FFA30 004FF8B0 08007024 */   addiu     $s0, $v1, 0x8
-    /* 3FFA34 004FF8B4 E2FC130C */  jal        func_004FF388
+    /* 3FFA34 004FF8B4 E2FC130C */  jal        RpUVAnimAddRef
     /* 3FFA38 004FF8B8 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFA3C 004FF8BC 00000000 */  nop
   .L004FF8C0:
     /* 3FFA40 004FF8C0 0400048E */  lw         $a0, 0x4($s0)
     /* 3FFA44 004FF8C4 04008050 */  beql       $a0, $zero, .L004FF8D8
     /* 3FFA48 004FF8C8 0800048E */   lw        $a0, 0x8($s0)
-    /* 3FFA4C 004FF8CC E2FC130C */  jal        func_004FF388
+    /* 3FFA4C 004FF8CC E2FC130C */  jal        RpUVAnimAddRef
     /* 3FFA50 004FF8D0 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFA54 004FF8D4 0800048E */  lw         $a0, 0x8($s0)
   .L004FF8D8:
     /* 3FFA58 004FF8D8 04008050 */  beql       $a0, $zero, .L004FF8EC
     /* 3FFA5C 004FF8DC 0C00048E */   lw        $a0, 0xC($s0)
-    /* 3FFA60 004FF8E0 E2FC130C */  jal        func_004FF388
+    /* 3FFA60 004FF8E0 E2FC130C */  jal        RpUVAnimAddRef
     /* 3FFA64 004FF8E4 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFA68 004FF8E8 0C00048E */  lw         $a0, 0xC($s0)
   .L004FF8EC:
     /* 3FFA6C 004FF8EC 04008050 */  beql       $a0, $zero, .L004FF900
     /* 3FFA70 004FF8F0 1000048E */   lw        $a0, 0x10($s0)
-    /* 3FFA74 004FF8F4 E2FC130C */  jal        func_004FF388
+    /* 3FFA74 004FF8F4 E2FC130C */  jal        RpUVAnimAddRef
     /* 3FFA78 004FF8F8 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFA7C 004FF8FC 1000048E */  lw         $a0, 0x10($s0)
   .L004FF900:
     /* 3FFA80 004FF900 04008050 */  beql       $a0, $zero, .L004FF914
     /* 3FFA84 004FF904 1400048E */   lw        $a0, 0x14($s0)
-    /* 3FFA88 004FF908 E2FC130C */  jal        func_004FF388
+    /* 3FFA88 004FF908 E2FC130C */  jal        RpUVAnimAddRef
     /* 3FFA8C 004FF90C 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFA90 004FF910 1400048E */  lw         $a0, 0x14($s0)
   .L004FF914:
     /* 3FFA94 004FF914 04008050 */  beql       $a0, $zero, .L004FF928
     /* 3FFA98 004FF918 1800048E */   lw        $a0, 0x18($s0)
-    /* 3FFA9C 004FF91C E2FC130C */  jal        func_004FF388
+    /* 3FFA9C 004FF91C E2FC130C */  jal        RpUVAnimAddRef
     /* 3FFAA0 004FF920 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFAA4 004FF924 1800048E */  lw         $a0, 0x18($s0)
   .L004FF928:
     /* 3FFAA8 004FF928 04008050 */  beql       $a0, $zero, .L004FF93C
     /* 3FFAAC 004FF92C 1C00038E */   lw        $v1, 0x1C($s0)
-    /* 3FFAB0 004FF930 E2FC130C */  jal        func_004FF388
+    /* 3FFAB0 004FF930 E2FC130C */  jal        RpUVAnimAddRef
     /* 3FFAB4 004FF934 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFAB8 004FF938 1C00038E */  lw         $v1, 0x1C($s0)
   .L004FF93C:
     /* 3FFABC 004FF93C 04006010 */  beqz       $v1, .L004FF950
     /* 3FFAC0 004FF940 2D102002 */   daddu     $v0, $s1, $zero
-    /* 3FFAC4 004FF944 E2FC130C */  jal        func_004FF388
+    /* 3FFAC4 004FF944 E2FC130C */  jal        RpUVAnimAddRef
     /* 3FFAC8 004FF948 0000648C */   lw        $a0, 0x0($v1)
     /* 3FFACC 004FF94C 2D102002 */  daddu      $v0, $s1, $zero
   .L004FF950:

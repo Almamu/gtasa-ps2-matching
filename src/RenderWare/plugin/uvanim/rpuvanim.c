@@ -6,14 +6,10 @@
 #include <rpmatfx.h>
 #include <rpuvanim.h>
 
+#include "uvanimprivate.h"
+
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/uvanim/rpuvanim.c#18 $";
-
-/* the material's UV animation extension, at the offset the plugin was registered with */
-#define MATERIALUVANIMEXTFROMMATERIAL(material) \
-    ((RpUVAnimMaterialExtension *)(((RwUInt8 *)(material)) + RpUVAnimMaterialGlobals.engineOffset))
-#define MATERIALUVANIMEXTFROMCONSTMATERIAL(material) \
-    ((const RpUVAnimMaterialExtension *)(((const RwUInt8 *)(material)) + RpUVAnimMaterialGlobals.engineOffset))
 
 /* set to 0: the original has it in the file's .bss after _rpUVAnimCustomDataFreeList (c978f8), not with the
    commons, which VC6 gives only to a definition with an initialiser */
@@ -518,15 +514,6 @@ RwBool RpUVAnimDestroy(RpUVAnim *anim)
     return TRUE;
 }
 
-RpUVAnim *RpUVAnimAddRef(RpUVAnim *anim)
-{
-    _rpUVAnimCustomData *data = (_rpUVAnimCustomData *)anim->customData;
-
-    data->refCount++;
-
-    return anim;
-}
-
 RpMaterial *RpMaterialUVAnimApplyUpdate(RpMaterial *material)
 {
     RpUVAnimMaterialExtension *matExt = MATERIALUVANIMEXTFROMMATERIAL(material);
@@ -594,13 +581,6 @@ RpMaterial *RpMaterialUVAnimApplyUpdate(RpMaterial *material)
     return material;
 }
 
-const RwChar *RpUVAnimGetName(const RpUVAnim *anim)
-{
-    const _rpUVAnimCustomData *data = (const _rpUVAnimCustomData *)anim->customData;
-
-    return data->name;
-}
-
 RpMaterial *RpMaterialSetUVAnim(RpMaterial *material, RpUVAnim *anim, RwUInt32 slot)
 {
     RpUVAnimMaterialExtension *materialExt = MATERIALUVANIMEXTFROMMATERIAL(material);
@@ -622,18 +602,6 @@ RpMaterial *RpMaterialSetUVAnim(RpMaterial *material, RpUVAnim *anim, RwUInt32 s
     }
 
     RpUVAnimAddRef(anim);
-
-    return material;
-}
-
-RpUVAnimInterpolator *RpMaterialUVAnimGetInterpolator(RpMaterial *material, RwUInt32 slot)
-{
-    return MATERIALUVANIMEXTFROMMATERIAL(material)->interp[slot];
-}
-
-RpMaterial *RpMaterialUVAnimSetInterpolator(RpMaterial *material, RpUVAnimInterpolator *interp, RwUInt32 slot)
-{
-    MATERIALUVANIMEXTFROMMATERIAL(material)->interp[slot] = interp;
 
     return material;
 }

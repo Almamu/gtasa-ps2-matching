@@ -10,7 +10,7 @@
 nonmatching RpMaterialUVAnimExists__FPC10RpMaterial, 0x78
 
 glabel RpMaterialUVAnimExists__FPC10RpMaterial
-    /* 3FF800 004FF680 4015828F */  lw         $v0, %gp_rel(D_0066C730)($gp)
+    /* 3FF800 004FF680 4015828F */  lw         $v0, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FF804 004FF684 21208200 */  addu       $a0, $a0, $v0
     /* 3FF808 004FF688 0800828C */  lw         $v0, 0x8($a0)
     /* 3FF80C 004FF68C 16004014 */  bnez       $v0, .L004FF6E8

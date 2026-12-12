@@ -37,7 +37,7 @@ glabel func_004FE758
     /* 3FE934 004FE7B4 2D28A003 */   daddu     $a1, $sp, $zero
     /* 3FE938 004FE7B8 05004010 */  beqz       $v0, .L004FE7D0
     /* 3FE93C 004FE7BC 000082AE */   sw        $v0, 0x0($s4)
-    /* 3FE940 004FE7C0 E2FC130C */  jal        func_004FF388
+    /* 3FE940 004FE7C0 E2FC130C */  jal        RpUVAnimAddRef
     /* 3FE944 004FE7C4 2D204000 */   daddu     $a0, $v0, $zero
     /* 3FE948 004FE7C8 5A000010 */  b          .L004FE934
     /* 3FE94C 004FE7CC 0000838E */   lw        $v1, 0x0($s4)

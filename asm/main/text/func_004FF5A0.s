@@ -11,7 +11,7 @@ nonmatching func_004FF5A0, 0xE0
 
 glabel func_004FF5A0
     /* 3FF720 004FF5A0 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 3FF724 004FF5A4 4015828F */  lw         $v0, %gp_rel(D_0066C730)($gp)
+    /* 3FF724 004FF5A4 4015828F */  lw         $v0, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FF728 004FF5A8 1000B17F */  sq         $s1, 0x10($sp)
     /* 3FF72C 004FF5AC 2D888000 */  daddu      $s1, $a0, $zero
     /* 3FF730 004FF5B0 2000B07F */  sq         $s0, 0x20($sp)

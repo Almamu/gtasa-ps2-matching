@@ -35,7 +35,7 @@ glabel RpUVAnimPluginAttach__Fv
     /* 3FF364 004FF1E4 5000053C */  lui        $a1, %hi(func_004FE968)
     /* 3FF368 004FF1E8 5000063C */  lui        $a2, %hi(func_004FF968)
     /* 3FF36C 004FF1EC 5000073C */  lui        $a3, %hi(func_004FFB60)
-    /* 3FF370 004FF1F0 401582AF */  sw         $v0, %gp_rel(D_0066C730)($gp)
+    /* 3FF370 004FF1F0 401582AF */  sw         $v0, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FF374 004FF1F4 68E9A524 */  addiu      $a1, $a1, %lo(func_004FE968)
     /* 3FF378 004FF1F8 68F9C624 */  addiu      $a2, $a2, %lo(func_004FF968)
     /* 3FF37C 004FF1FC 60FBE724 */  addiu      $a3, $a3, %lo(func_004FFB60)
@@ -43,7 +43,7 @@ glabel RpUVAnimPluginAttach__Fv
     /* 3FF384 004FF204 35010424 */   addiu     $a0, $zero, 0x135
     /* 3FF388 004FF208 04004004 */  bltz       $v0, .L004FF21C
     /* 3FF38C 004FF20C 2D180000 */   daddu     $v1, $zero, $zero
-    /* 3FF390 004FF210 4015828F */  lw         $v0, %gp_rel(D_0066C730)($gp)
+    /* 3FF390 004FF210 4015828F */  lw         $v0, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FF394 004FF214 00004228 */  slti       $v0, $v0, 0x0
     /* 3FF398 004FF218 01004338 */  xori       $v1, $v0, 0x1
   .L004FF21C:

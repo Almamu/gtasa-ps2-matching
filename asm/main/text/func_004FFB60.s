@@ -16,7 +16,7 @@ glabel func_004FFB60
     /* 3FFCEC 004FFB6C A0FD130C */  jal        RpMaterialUVAnimExists__FPC10RpMaterial
     /* 3FFCF0 004FFB70 2D808000 */   daddu     $s0, $a0, $zero
     /* 3FFCF4 004FFB74 1E004010 */  beqz       $v0, .L004FFBF0
-    /* 3FFCF8 004FFB78 4015858F */   lw        $a1, %gp_rel(D_0066C730)($gp)
+    /* 3FFCF8 004FFB78 4015858F */   lw        $a1, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FFCFC 004FFB7C 10000224 */  addiu      $v0, $zero, 0x10
     /* 3FFD00 004FFB80 21280502 */  addu       $a1, $s0, $a1
     /* 3FFD04 004FFB84 0800A624 */  addiu      $a2, $a1, 0x8
