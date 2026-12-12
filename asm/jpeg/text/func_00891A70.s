@@ -178,9 +178,9 @@ glabel func_00891A70
     /* 4368 00891CE8 2D20A002 */   daddu     $a0, $s5, $zero
     /* 436C 00891CEC 00000000 */  nop
   .L00891CF0:
-    /* 4370 00891CF0 8A00113C */  lui        $s1, %hi(D_008A2A10)
+    /* 4370 00891CF0 8A00113C */  lui        $s1, %hi(jpeg_natural_order)
     /* 4374 00891CF4 2D800000 */  daddu      $s0, $zero, $zero
-    /* 4378 00891CF8 102A3126 */  addiu      $s1, $s1, %lo(D_008A2A10)
+    /* 4378 00891CF8 102A3126 */  addiu      $s1, $s1, %lo(jpeg_natural_order)
     /* 437C 00891CFC 00000000 */  nop
   .L00891D00:
     /* 4380 00891D00 0000228E */  lw         $v0, 0x0($s1)

@@ -120,9 +120,9 @@ glabel func_0089C9A0
     /* F1AC 0089CB2C 00000000 */  nop
   .L0089CB30:
     /* F1B0 0089CB30 0000738E */  lw         $s3, 0x0($s3)
-    /* F1B4 0089CB34 8A00173C */  lui        $s7, %hi(D_008A2A10)
+    /* F1B4 0089CB34 8A00173C */  lui        $s7, %hi(jpeg_natural_order)
     /* F1B8 0089CB38 2DB00000 */  daddu      $s6, $zero, $zero
-    /* F1BC 0089CB3C 102AF726 */  addiu      $s7, $s7, %lo(D_008A2A10)
+    /* F1BC 0089CB3C 102AF726 */  addiu      $s7, $s7, %lo(jpeg_natural_order)
   .L0089CB40:
     /* F1C0 0089CB40 A000A28F */  lw         $v0, 0xA0($sp)
     /* F1C4 0089CB44 20004010 */  beqz       $v0, .L0089CBC8
