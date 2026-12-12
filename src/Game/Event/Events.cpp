@@ -3013,27 +3013,24 @@ bool CEventAcquaintancePed::AffectsPed(CPed *pPed) const
 
 bool CEventAcquaintancePedHateBadlyLit::AffectsPed(CPed *pPed) const
 {
-    const bool b = CEventAcquaintancePed::AffectsPed(pPed);
-    CEvent *pCurrentEvent;  // declared at function scope in the original's DWARF
-    if (b)
+    const bool bAffectsPed = CEventAcquaintancePed::AffectsPed(pPed);
+    if (!bAffectsPed)
+        return false;
+
+    const CEvent *pCurrentEvent = pPed->GetPedIntelligence()->GetCurrentEvent();
+    if (pCurrentEvent && pCurrentEvent->GetEventType() == CEventTypes::EVENT_ACQUAINTANCE_PED_HATE_BADLY_LIT &&
+        pCurrentEvent->GetSourceEntity() == GetSourceEntity())
     {
-        pCurrentEvent = pPed->GetPedIntelligence()->GetCurrentEvent();
-        if (pCurrentEvent && pCurrentEvent->GetEventType() == CEventTypes::EVENT_ACQUAINTANCE_PED_HATE_BADLY_LIT &&
-            pCurrentEvent->GetSourceEntity() == GetSourceEntity())
-        {
-            CEventAcquaintancePedHateBadlyLit *pCurrentEventBadlyLit =
-                (CEventAcquaintancePedHateBadlyLit *)pCurrentEvent;
-            const int dt = m_iTimeSpotted - pCurrentEventBadlyLit->m_iTimeSpotted;
-            CVector w;
-            w.FromSubtract(m_vTargetPosAtSpotTime, pCurrentEventBadlyLit->m_vTargetPosAtSpotTime);
-            const float f2 = w.MagnitudeSqr();
-            if (!(dt < 2000 || f2 < 1.0f))
-                return true;
+        const CEventAcquaintancePedHateBadlyLit *pCurrentEventBadlyLit =
+            (const CEventAcquaintancePedHateBadlyLit *)pCurrentEvent;
+        const int dt = m_iTimeSpotted - pCurrentEventBadlyLit->m_iTimeSpotted;
+        CVector w;
+        w.FromSubtract(m_vTargetPosAtSpotTime, pCurrentEventBadlyLit->m_vTargetPosAtSpotTime);
+        const float distanceSquared = w.MagnitudeSqr();
+        if (dt < 2000 || distanceSquared < 1.0f)
             return false;
-        }
-        return true;
     }
-    return false;
+    return true;
 }
 
 bool CEventSeenCop::AffectsPed(CPed *pPed) const
@@ -3685,12 +3682,10 @@ bool CEventLeaderExitedCarAsDriver::AffectsPedGroup(CPedGroup *pPedGroup) const
         CPed *pFollower = membership.GetMember(i);
         if (pFollower)
         {
-            if (pFollower->m_pMyVehicle && pFollower->m_nPedFlags.bInVehicle &&
-                pFollower->m_pMyVehicle == membership.GetLeader()->m_pMyVehicle)
-                return true;
-            if (pFollower->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER))
-                return true;
-            if (pFollower->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER_WAIT))
+            if ((pFollower->m_pMyVehicle && pFollower->m_nPedFlags.bInVehicle &&
+                 pFollower->m_pMyVehicle == membership.GetLeader()->m_pMyVehicle) ||
+                pFollower->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER) ||
+                pFollower->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER_WAIT))
                 return true;
         }
     }

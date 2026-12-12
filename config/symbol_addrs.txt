@@ -312,6 +312,14 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
 
+// The two inform queues' init calls at 0x001F9608 and 0x001F9610.
+Init__24CInformFriendsEventQueueFv = 0x003DE7B0; // type:func
+Init__22CInformGroupEventQueueFv = 0x003DEBE0; // type:func
+
+// AffectsPed/AffectsPedGroup slots at 0x00661D5C and 0x0065E800.
+AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed = 0x003E7740; // type:func
+AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup = 0x003E9940; // type:func
+
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
