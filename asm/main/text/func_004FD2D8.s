@@ -17,7 +17,7 @@ glabel func_004FD2D8
     /* 3FD468 004FD2E8 2D808000 */  daddu      $s0, $a0, $zero
     /* 3FD46C 004FD2EC 04000424 */  addiu      $a0, $zero, 0x4
     /* 3FD470 004FD2F0 0400058E */  lw         $a1, 0x4($s0)
-    /* 3FD474 004FD2F4 04CD0C0C */  jal        func_00333410
+    /* 3FD474 004FD2F4 04CD0C0C */  jal        _rwSListCreate
     /* 3FD478 004FD2F8 2528A200 */   or        $a1, $a1, $v0
     /* 3FD47C 004FD2FC 04004010 */  beqz       $v0, .L004FD310
     /* 3FD480 004FD300 100002AE */   sw        $v0, 0x10($s0)

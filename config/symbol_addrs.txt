@@ -642,6 +642,23 @@ RwErrorGet = 0x00333260; // type:func
 func_003332A0 = 0x003332A0; // type:func
 errorModule = 0x0066C208; // size:0x8
 
+// RenderWare resizable lists.
+_rwSListCreate = 0x00333410; // type:func
+_rwSListDestroy = 0x00333518; // type:func
+_rwSListDestroyArray = 0x00333580; // type:func
+_rwSListDestroyEndEntries = 0x003335A8; // type:func
+_rwSListDestroyEntry = 0x003335B8; // type:func
+_rwSListEmpty = 0x00333648; // type:func
+_rwSListGetArray = 0x00333650; // type:func
+_rwSListGetEntry = 0x00333670; // type:func
+_rwSListGetNewEntry = 0x00333688; // type:func
+_rwSListGetNewEntries = 0x00333790; // type:func
+_rwSListGetNumEntries = 0x003338B0; // type:func
+_rwSListReleaseArray = 0x003338B8; // type:func
+_rwSListToArray = 0x003338C0; // type:func
+_rwSListGetBegin = 0x00333940; // type:func
+_rwSListGetEnd = 0x00333948; // type:func
+
 // RenderWare shutdown and its retail cleanup callees.
 ShutdownRenderWare__5CGameFv = 0x00242AB0; // type:func
 Shutdown__5CFontFv = 0x002A5950; // type:func

@@ -18,10 +18,10 @@ glabel func_004FDA78
     /* 3FDC0C 004FDA8C 2D88C000 */  daddu      $s1, $a2, $zero
     /* 3FDC10 004FDA90 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3FDC14 004FDA94 2D90A000 */  daddu      $s2, $a1, $zero
-    /* 3FDC18 004FDA98 52CE0C0C */  jal        func_00333948
+    /* 3FDC18 004FDA98 52CE0C0C */  jal        _rwSListGetEnd
     /* 3FDC1C 004FDA9C 0400048E */   lw        $a0, 0x4($s0)
     /* 3FDC20 004FDAA0 0400048E */  lw         $a0, 0x4($s0)
-    /* 3FDC24 004FDAA4 50CE0C0C */  jal        func_00333940
+    /* 3FDC24 004FDAA4 50CE0C0C */  jal        _rwSListGetBegin
     /* 3FDC28 004FDAA8 0400A2AF */   sw        $v0, 0x4($sp)
     /* 3FDC2C 004FDAAC 0000A2AF */  sw         $v0, 0x0($sp)
     /* 3FDC30 004FDAB0 0400A38F */  lw         $v1, 0x4($sp)
