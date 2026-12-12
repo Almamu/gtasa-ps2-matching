@@ -71,7 +71,34 @@ void RtAnimBlendKeyFrameApply(void *result, void *voidIFrame)
     RpHAnimBlendInterpFrame *iFrame = (RpHAnimBlendInterpFrame *)voidIFrame;
     RwMatrix *pMatrix = (RwMatrix *)result;
 
-    RtQuatUnitConvertToMatrix(&iFrame->q, pMatrix);
+    // The PS2 computes the quaternion products before scaling the matrix terms (0x0010E8D0).
+    const RwReal x = iFrame->q.imag.x;
+    const RwReal y = iFrame->q.imag.y;
+    const RwReal z = iFrame->q.imag.z;
+    const RwReal w = iFrame->q.real;
+    const RwReal xx = x * x;
+    const RwReal yy = y * y;
+    const RwReal zz = z * z;
+    const RwReal yz = y * z;
+    const RwReal zx = z * x;
+    const RwReal xy = x * y;
+    const RwReal wz = w * z;
+    const RwReal wx = w * x;
+    const RwReal wy = w * y;
+
+    pMatrix->right.x = 1.0f - 2.0f * (yy + zz);
+    pMatrix->right.y = 2.0f * (xy + wz);
+    pMatrix->right.z = 2.0f * (zx - wy);
+    pMatrix->up.x = 2.0f * (xy - wz);
+    pMatrix->up.y = 1.0f - 2.0f * (xx + zz);
+    pMatrix->up.z = 2.0f * (yz + wx);
+    pMatrix->at.x = 2.0f * (zx + wy);
+    pMatrix->at.y = 2.0f * (yz - wx);
+    pMatrix->at.z = 1.0f - 2.0f * (xx + yy);
+    pMatrix->pos.x = 0.0f;
+    pMatrix->pos.y = 0.0f;
+    pMatrix->pos.z = 0.0f;
+    rwMatrixSetFlags(pMatrix, rwMATRIXTYPEORTHONORMAL);
 
     pMatrix->pos.x = iFrame->t.x;
     pMatrix->pos.y = iFrame->t.y;

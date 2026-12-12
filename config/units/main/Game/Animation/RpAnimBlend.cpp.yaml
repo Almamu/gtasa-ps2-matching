@@ -4,6 +4,7 @@ matched:
 - RpAnimBlendCreateAnimationForHierarchy__FP16RpHAnimHierarchy
 - RpAnimBlendKeyFrameInterpolate__FPvPvPvfPv
 - RpAnimBlendPluginAttach__Fv
+- RtAnimBlendKeyFrameApply
 constants:
   AnimBlendClumpCopy__FPvPCvii: 0x0010E8C0
   AnimBlendClumpCreate__FPvii: 0x0010E860
