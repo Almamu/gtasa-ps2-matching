@@ -34,6 +34,7 @@ _sceMpegPeepBit = 0x00890F80; // type:func
 _sceMpegFlushBuf = 0x00891010; // type:func
 _waitIpuIdle = 0x008910A8; // type:func
 _skipMB0 = 0x008910E8; // type:func
+receiveDataFromIPU = 0x008921C8; // type:func
 func_00892720 = 0x00892720; // type:func
 _groupOfPicturesHeader = 0x008929D0; // type:func
 func_00892A70 = 0x00892A70; // type:func
