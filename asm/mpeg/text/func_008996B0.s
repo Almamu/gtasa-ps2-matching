@@ -126,9 +126,9 @@ glabel func_008996B0
     /* BEE8 00899868 8E21150C */  jal        sceGsPutDrawEnv
     /* BEEC 0089986C 21204100 */   addu      $a0, $v0, $at
     /* BEF0 00899870 8000A427 */  addiu      $a0, $sp, 0x80
-    /* BEF4 00899874 8036220C */  jal        func_0088DA00
+    /* BEF4 00899874 8036220C */  jal        sceGifPkInit
     /* BEF8 00899878 2D280002 */   daddu     $a1, $s0, $zero
-    /* BEFC 0089987C 8436220C */  jal        func_0088DA10
+    /* BEFC 0089987C 8436220C */  jal        sceGifPkReset
     /* BF00 00899880 8000A427 */   addiu     $a0, $sp, 0x80
     /* BF04 00899884 8000A427 */  addiu      $a0, $sp, 0x80
     /* BF08 00899888 2D280000 */  daddu      $a1, $zero, $zero
@@ -136,11 +136,11 @@ glabel func_008996B0
     /* BF10 00899890 E236220C */  jal        func_0088DB88
     /* BF14 00899894 2D380000 */   daddu     $a3, $zero, $zero
     /* BF18 00899898 9000A57B */  lq         $a1, 0x90($sp)
-    /* BF1C 0089989C 0637220C */  jal        func_0088DC18
+    /* BF1C 0089989C 0637220C */  jal        sceGifPkOpenGifTag
     /* BF20 008998A0 8000A427 */   addiu     $a0, $sp, 0x80
     /* BF24 008998A4 8000A427 */  addiu      $a0, $sp, 0x80
     /* BF28 008998A8 2D280000 */  daddu      $a1, $zero, $zero
-    /* BF2C 008998AC 3637220C */  jal        func_0088DCD8
+    /* BF2C 008998AC 3637220C */  jal        sceGifPkAddGsAD
     /* BF30 008998B0 06000624 */   addiu     $a2, $zero, 0x6
     /* BF34 008998B4 3C101300 */  dsll32     $v0, $s3, 0
     /* BF38 008998B8 3C201400 */  dsll32     $a0, $s4, 0
@@ -153,17 +153,17 @@ glabel func_008996B0
     /* BF54 008998D4 3F100200 */  dsra32     $v0, $v0, 0
     /* BF58 008998D8 8000A427 */  addiu      $a0, $sp, 0x80
     /* BF5C 008998DC 38140200 */  dsll       $v0, $v0, 16
-    /* BF60 008998E0 3637220C */  jal        func_0088DCD8
+    /* BF60 008998E0 3637220C */  jal        sceGifPkAddGsAD
     /* BF64 008998E4 25304300 */   or        $a2, $v0, $v1
     /* BF68 008998E8 8000A427 */  addiu      $a0, $sp, 0x80
     /* BF6C 008998EC 05000524 */  addiu      $a1, $zero, 0x5
-    /* BF70 008998F0 3637220C */  jal        func_0088DCD8
+    /* BF70 008998F0 3637220C */  jal        sceGifPkAddGsAD
     /* BF74 008998F4 2D300000 */   daddu     $a2, $zero, $zero
     /* BF78 008998F8 00B40234 */  ori        $v0, $zero, 0xB400
     /* BF7C 008998FC 8000A427 */  addiu      $a0, $sp, 0x80
     /* BF80 00899900 38140200 */  dsll       $v0, $v0, 16
     /* BF84 00899904 05000524 */  addiu      $a1, $zero, 0x5
-    /* BF88 00899908 3637220C */  jal        func_0088DCD8
+    /* BF88 00899908 3637220C */  jal        sceGifPkAddGsAD
     /* BF8C 0089990C 002D4634 */   ori       $a2, $v0, 0x2D00
     /* BF90 00899910 0C37220C */  jal        func_0088DC30
     /* BF94 00899914 8000A427 */   addiu     $a0, $sp, 0x80
