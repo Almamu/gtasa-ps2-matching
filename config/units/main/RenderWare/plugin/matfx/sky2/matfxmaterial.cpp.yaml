@@ -1,6 +1,7 @@
 src: src/RenderWare/plugin/matfx/sky2/matfxmaterial.cpp
 compiler: ee-gcc2.95.3-136
 matched:
+- MatFXMaterialDataClean__FP19rpMatFXMaterialData
 - RpMatFXMaterialGetBumpMapBumpedTexture__FPC10RpMaterial
 - RpMatFXMaterialGetBumpMapCoefficient__FPC10RpMaterial
 - RpMatFXMaterialGetBumpMapFrame__FPC10RpMaterial
@@ -25,3 +26,5 @@ matched:
 - RpMatFXMaterialSetupBumpMap__FP10RpMaterialP9RwTextureP7RwFramef
 - RpMatFXMaterialSetupDualTexture__FP10RpMaterialP9RwTexture15RwBlendFunctionT2
 - RpMatFXMaterialSetupEnvMap__FP10RpMaterialP9RwTextureP7RwFrameif
+constants:
+  MatFXMaterialDataClean__FP19rpMatFXMaterialData+0x34: 0x0064FF40

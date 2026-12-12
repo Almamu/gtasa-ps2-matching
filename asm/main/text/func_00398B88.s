@@ -61,7 +61,7 @@ glabel func_00398B88
     /* 298DC0 00398C40 2D100000 */   daddu     $v0, $zero, $zero
   .L00398C44:
     /* 298DC4 00398C44 2D20E002 */  daddu      $a0, $s7, $zero
-    /* 298DC8 00398C48 0E670E0C */  jal        func_00399C38
+    /* 298DC8 00398C48 0E670E0C */  jal        RpMatFXMaterialSetEffects__FP10RpMaterial20RpMatFXMaterialFlags
     /* 298DCC 00398C4C 2DA80000 */   daddu     $s5, $zero, $zero
     /* 298DD0 00398C50 80111500 */  sll        $v0, $s5, 6
     /* 298DD4 00398C54 00000000 */  nop

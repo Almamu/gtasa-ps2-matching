@@ -762,51 +762,6 @@ static RwInt32 MatFXMaterialStreamGetSize(const void *object, RwInt32 offsetInOb
     return size;
 }
 
-RpMaterial *RpMatFXMaterialSetEffects(RpMaterial *material, RpMatFXMaterialFlags flags)
-{
-    rpMatFXMaterialData *materialData;
-
-    materialData = MatFXMaterialGetData(material);
-    if (materialData == NULL)
-        return NULL;
-
-    if (flags == rpMATFXEFFECTNULL || (materialData->flags != rpMATFXEFFECTNULL && materialData->flags != flags))
-        MatFXMaterialDataClean(materialData);
-
-    materialData->flags = flags;
-
-    switch (flags)
-    {
-    case rpMATFXEFFECTBUMPMAP:
-        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTBUMPMAP;
-        break;
-    case rpMATFXEFFECTENVMAP:
-        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTENVMAP;
-        break;
-    case rpMATFXEFFECTBUMPENVMAP:
-        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTBUMPMAP;
-        materialData->data[rpTHIRDPASS].flag = rpMATFXEFFECTENVMAP;
-        break;
-    case rpMATFXEFFECTDUAL:
-        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTDUAL;
-        RpMatFXMaterialSetDualBlendModes(material, rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
-        break;
-    case rpMATFXEFFECTUVTRANSFORM:
-        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTUVTRANSFORM;
-        break;
-    /* not in Android's */
-    case rpMATFXEFFECTDUALUVTRANSFORM:
-        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTUVTRANSFORM;
-        materialData->data[rpTHIRDPASS].flag = rpMATFXEFFECTDUAL;
-        RpMatFXMaterialSetDualBlendModes(material, rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
-        break;
-    default:
-        break;
-    }
-
-    return material;
-}
-
 RpMaterial *RpMatFXMaterialSetBumpMapTexture(RpMaterial *material, RwTexture *bumpTexture)
 {
     MatFXBumpMapData *bumpMapData;

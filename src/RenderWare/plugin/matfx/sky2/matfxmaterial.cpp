@@ -1,3 +1,5 @@
+#include <string.h>
+
 #include "matfxdata.h"
 
 RpMaterial *RpMatFXMaterialSetBumpMapTexture(RpMaterial *material, RwTexture *texture);
@@ -277,7 +279,7 @@ const RpMaterial *RpMatFXMaterialGetUVTransformMatrices(const RpMaterial *materi
     return material;
 }
 
-extern "C" void func_0039B060(RpMaterial *material);
+extern "C" void _rpMatFXSetupEnvMapAlpha(RpMaterial *material);
 
 RpMaterial *RpMatFXMaterialSetEnvMapFrameBufferAlpha(RpMaterial *material, RwBool useFrameBufferAlpha)
 {
@@ -285,7 +287,7 @@ RpMaterial *RpMatFXMaterialSetEnvMapFrameBufferAlpha(RpMaterial *material, RwBoo
 
     envMapData = &MatFXGetData(material, rpMATFXEFFECTENVMAP)->envMap;
     envMapData->useFrameBufferAlpha = useFrameBufferAlpha;
-    func_0039B060(material);
+    _rpMatFXSetupEnvMapAlpha(material);
 
     return material;
 }
@@ -352,4 +354,59 @@ RpMaterial *RpMatFXMaterialSetDualBlendModes(RpMaterial *material, RwBlendFuncti
     func_0039AEB8(material);
 
     return material;
+}
+
+rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData)
+{
+    RwUInt8 pass;
+
+    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
+    {
+        switch (materialData->data[pass].flag)
+        {
+        case rpMATFXEFFECTNULL:
+            break;
+        case rpMATFXEFFECTBUMPMAP:
+        {
+            MatFXBumpMapData *bumpMapData = &materialData->data[pass].data.bumpMap;
+
+            if (bumpMapData->texture)
+                RwTextureDestroy(bumpMapData->texture);
+
+            if (bumpMapData->bumpTexture)
+                RwTextureDestroy(bumpMapData->bumpTexture);
+        }
+        break;
+        case rpMATFXEFFECTENVMAP:
+        {
+            MatFXEnvMapData *envMapData = &materialData->data[pass].data.envMap;
+
+            if (envMapData->texture)
+                RwTextureDestroy(envMapData->texture);
+        }
+        break;
+        case rpMATFXEFFECTDUAL:
+        {
+            MatFXDualData *dualData = &materialData->data[pass].data.dual;
+
+            if (dualData->texture)
+                RwTextureDestroy(dualData->texture);
+        }
+        break;
+        case rpMATFXEFFECTUVTRANSFORM:
+        {
+            MatFXUVAnimData *uvAnimData = &materialData->data[pass].data.uvAnim;
+
+            uvAnimData->baseTransform = NULL;
+            uvAnimData->dualTransform = NULL;
+        }
+        break;
+        default:
+            break;
+        }
+    }
+
+    memset(materialData, 0, sizeof(rpMatFXMaterialData));
+
+    return materialData;
 }
