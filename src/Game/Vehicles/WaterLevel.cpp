@@ -1355,8 +1355,26 @@ void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float 
 // PC's texture shifts and water colour
 
 
+void InitPS2SpriteBuffer();
+void FlushPS2SpriteBuffer();
+void FlushPS2WaterPackets();
+void RenderQueuedWater();
+
+extern RwReal D_0066C488;
+extern RwReal D_00667D40, D_00667D44, D_00667D48, D_00667D4C;
+extern RwReal D_00667D50, D_00667D54, D_00667D58, D_00667D5C, D_00667D60, D_00667D64;
+extern RwV3d D_0083D3B0;
+
+#pragma push
+#pragma inline_depth(6)
 void CWaterLevel::RenderWater()
 {
+    NumWaterRenderEntries = 0;
+    for (Int32 Type = 0; Type < NUM_WATER_RENDER_TYPES; ++Type)
+    {
+        WaterRenderListHeads[Type] = -1;
+    }
+
     if (!CGame::CanSeeWaterFromCurrArea())
         return;
 
@@ -1364,15 +1382,12 @@ void CWaterLevel::RenderWater()
 
     DefinedState();
 
-    TempBufferIndicesStored = 0;
-    TempBufferVerticesStored = 0;
+    InitPS2SpriteBuffer();
 
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, gpSeaBedRaster);
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, 0);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
 
     for (Int32 Block = 0; Block < m_NumBlocksOutsideWorldToBeRendered; Block++)
     {
@@ -1381,9 +1396,10 @@ void CWaterLevel::RenderWater()
         // unused, as libGTASA's TweakDist, Mode, Sh1 and R: their DWARF DIEs are the subprogram's own and come
         // before Arg's, which has a location, so they are statics (TweakDist's line 2142 is inside this loop)
         static float TweakDist;
+        // TODO(#325): Magnitude2D uses the shared PS2 square-root sequence.
         bool bDetailed = (TheCamera.GetPosition() -
-                          CVector((BlockX + 0.5f) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
-                                  (BlockY + 0.5f) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, 0.0f))
+                          CVector(-WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (0.5f + BlockX),
+                                  -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (0.5f + BlockY), 0.0f))
                              .Magnitude2D() < fDetailedSeaBedDist;
         bool bBlockOne = true;
         bool bBlockTwo = false;
@@ -1394,8 +1410,7 @@ void CWaterLevel::RenderWater()
 
         if (BlockX >= 0 && BlockY >= 0 && BlockX < NUM_WATER_BLOCKS_X && BlockY < NUM_WATER_BLOCKS_Y)
         {
-            bBlockOne = false;
-            bBlockTwo = false;
+            bBlockOne = bBlockTwo = false;
             if (BlockX == 0)
             {
                 bBlockOne = true;
@@ -1437,7 +1452,7 @@ void CWaterLevel::RenderWater()
         }
     }
 
-    RenderAndEmptyRenderBuffer();
+    FlushPS2SpriteBuffer();
 
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
 
@@ -1447,17 +1462,17 @@ void CWaterLevel::RenderWater()
 
     static float Sh1;
 
-    CurrentTextureShiftU += CTimer::GetTimeStep() * fTextureScrollSpeed * m_CurrentFlowX * WATER_TEXTURE_SCALE;
-    CurrentTextureShiftV += CTimer::GetTimeStep() * fTextureScrollSpeed * m_CurrentFlowY * WATER_TEXTURE_SCALE;
+    CurrentTextureShiftU += WATER_TEXTURE_SCALE * (m_CurrentFlowX * (fTextureScrollSpeed * CTimer::GetTimeStep()));
+    CurrentTextureShiftV += WATER_TEXTURE_SCALE * (m_CurrentFlowY * (fTextureScrollSpeed * CTimer::GetTimeStep()));
     if (CurrentTextureShiftU > 1.0f)
         CurrentTextureShiftU -= 1.0f;
     if (CurrentTextureShiftV > 1.0f)
         CurrentTextureShiftV -= 1.0f;
 
     CurrentTextureShiftSecondU +=
-        CTimer::GetTimeStep() * fTextureScrollSpeed * m_CurrentFlowX * WATER_SECOND_TEXTURE_SCALE;
+        WATER_SECOND_TEXTURE_SCALE * (m_CurrentFlowX * (fTextureScrollSpeed * CTimer::GetTimeStep()));
     CurrentTextureShiftSecondV +=
-        CTimer::GetTimeStep() * fTextureScrollSpeed * m_CurrentFlowY * WATER_SECOND_TEXTURE_SCALE;
+        WATER_SECOND_TEXTURE_SCALE * (m_CurrentFlowY * (fTextureScrollSpeed * CTimer::GetTimeStep()));
     if (CurrentTextureShiftSecondU > 1.0f)
         CurrentTextureShiftSecondU -= 1.0f;
     if (CurrentTextureShiftSecondV > 1.0f)
@@ -1465,8 +1480,8 @@ void CWaterLevel::RenderWater()
 
     float Arg = (CTimer::GetTimeInMilliseconds() & (WATER_TEXTURE_WOBBLE_PERIOD - 1)) *
                 (TWOPI / WATER_TEXTURE_WOBBLE_PERIOD_F);
-    TextureShiftU = CurrentTextureShiftU + CMaths::Sin(Arg) * CWeather::Wavyness * WATER_TEXTURE_SCALE;
-    TextureShiftV = CurrentTextureShiftV + CMaths::Cos(Arg) * CWeather::Wavyness * WATER_TEXTURE_SCALE;
+    TextureShiftU = CurrentTextureShiftU + CWeather::Wavyness * (WATER_TEXTURE_SCALE * CMaths::Sin(Arg));
+    TextureShiftV = CurrentTextureShiftV + CWeather::Wavyness * (WATER_TEXTURE_SCALE * CMaths::Cos(Arg));
     Arg = (CTimer::GetTimeInMilliseconds() & (WATER_SECOND_WOBBLE_PERIOD - 1)) * (TWOPI / WATER_SECOND_WOBBLE_PERIOD_F);
     TextureShiftSecondU = CurrentTextureShiftSecondU;
     TextureShiftSecondV = CurrentTextureShiftSecondV + CMaths::Cos(Arg) * WATER_SECOND_TEXTURE_SCALE * 0.6f;
@@ -1484,11 +1499,9 @@ void CWaterLevel::RenderWater()
 
     WaterColorDebug = WaterColor;
 
-    AlphaSecond = CTimeCycle::GetWaterAlpha() * 0.5f;
+    AlphaSecond = CTimeCycle::GetWaterAlpha() / 2.0f;
     Int32 Alpha = (AlphaSecond << 8) / (256 - AlphaSecond);
-    AlphaMain = 255;
-    if (Alpha <= 255)
-        AlphaMain = Alpha;
+    AlphaMain = MIN(255, Alpha);
 
     TempBufferIndicesStored = 0;
     TempBufferVerticesStored = 0;
@@ -1503,13 +1516,37 @@ void CWaterLevel::RenderWater()
         if (m_aTriangles[Poly].bToBeRendered)
         {
             RenderWaterTriangle(m_aVertices[m_aTriangles[Poly].Index1].m_X, m_aVertices[m_aTriangles[Poly].Index1].m_Y,
-                                m_aVertices[m_aTriangles[Poly].Index1].m_P, m_aVertices[m_aTriangles[Poly].Index2].m_X,
-                                m_aVertices[m_aTriangles[Poly].Index2].m_Y, m_aVertices[m_aTriangles[Poly].Index2].m_P,
+                                CRenPar(m_aVertices[m_aTriangles[Poly].Index1].m_P),
+                                m_aVertices[m_aTriangles[Poly].Index2].m_X, m_aVertices[m_aTriangles[Poly].Index2].m_Y,
+                                CRenPar(m_aVertices[m_aTriangles[Poly].Index2].m_P),
                                 m_aVertices[m_aTriangles[Poly].Index3].m_X, m_aVertices[m_aTriangles[Poly].Index3].m_Y,
-                                m_aVertices[m_aTriangles[Poly].Index3].m_P);
+                                CRenPar(m_aVertices[m_aTriangles[Poly].Index3].m_P));
             m_aTriangles[Poly].bToBeRendered = false;
         }
     }
+
+    // The packet setup converts these phases into VU water parameters.
+    const float BigWavePhase = 0.5f + (1.0f / WATER_BIG_WAVES_PERIOD_F) *
+                                        ((CTimer::GetTimeInMilliseconds() - m_nWaterTimeOffset) % WATER_BIG_WAVES_PERIOD);
+    const float SmallWavePhase1 = 0.5f + (1.0f / WATER_SMALL_WAVES1_PERIOD_F) *
+                                           ((CTimer::GetTimeInMilliseconds() - m_nWaterTimeOffset) % WATER_SMALL_WAVES1_PERIOD);
+    const float SmallWavePhase2 = 0.5f + (1.0f / WATER_SMALL_WAVES2_PERIOD_F) *
+                                           ((CTimer::GetTimeInMilliseconds() - m_nWaterTimeOffset) % WATER_SMALL_WAVES2_PERIOD);
+    D_00667D40 = 1.0f / WATER_BIG_WAVES_LENGTH;
+    D_00667D44 = BigWavePhase;
+    D_00667D48 = 1.0f / WATER_SMALL_WAVES1_LENGTH_X;
+    D_00667D4C = SmallWavePhase1;
+    D_00667D50 = 1.0f / WATER_SMALL_WAVES2_LENGTH;
+    D_00667D54 = SmallWavePhase2;
+    D_0066C488 = 0.0f;
+    D_00667D58 = 2.0f * CWeather::Wavyness;
+    D_00667D5C = CWeather::Wavyness;
+    D_00667D60 = 0.5f * CWeather::Wavyness;
+    D_00667D64 = static_cast<float>(DETAILEDWATERDIST) * static_cast<float>(DETAILEDWATERDIST);
+    const CVector &CameraPos = TheCamera.GetPosition();
+    D_0083D3B0.x = CameraPos.x;
+    D_0083D3B0.y = CameraPos.y;
+    D_0083D3B0.z = CameraPos.z;
 
     for (Int32 Quad = 0; Quad < m_nNumOfWaterQuads; Quad++)
     {
@@ -1525,8 +1562,10 @@ void CWaterLevel::RenderWater()
             }
             RenderWaterRectangle(m_aVertices[m_aQuads[Quad].Index1].m_X, m_aVertices[m_aQuads[Quad].Index2].m_X,
                                  m_aVertices[m_aQuads[Quad].Index1].m_Y, m_aVertices[m_aQuads[Quad].Index3].m_Y,
-                                 m_aVertices[m_aQuads[Quad].Index1].m_P, m_aVertices[m_aQuads[Quad].Index2].m_P,
-                                 m_aVertices[m_aQuads[Quad].Index3].m_P, m_aVertices[m_aQuads[Quad].Index4].m_P);
+                                 CRenPar(m_aVertices[m_aQuads[Quad].Index1].m_P),
+                                 CRenPar(m_aVertices[m_aQuads[Quad].Index2].m_P),
+                                 CRenPar(m_aVertices[m_aQuads[Quad].Index3].m_P),
+                                 CRenPar(m_aVertices[m_aQuads[Quad].Index4].m_P));
             m_aQuads[Quad].bToBeRendered = false;
         }
     }
@@ -1536,16 +1575,17 @@ void CWaterLevel::RenderWater()
         if (m_BlocksToBeRenderedOutsideWorldX[Block] < 0 || m_BlocksToBeRenderedOutsideWorldX[Block] >= NUM_WATER_BLOCKS_X ||
             m_BlocksToBeRenderedOutsideWorldY[Block] < 0 || m_BlocksToBeRenderedOutsideWorldY[Block] >= NUM_WATER_BLOCKS_Y)
         {
-            RenderWaterRectangle(m_BlocksToBeRenderedOutsideWorldX[Block] * WATER_BLOCK_SIZE - WORLD_HALF_SIZE,
-                                 (m_BlocksToBeRenderedOutsideWorldX[Block] + 1) * WATER_BLOCK_SIZE - WORLD_HALF_SIZE,
-                                 m_BlocksToBeRenderedOutsideWorldY[Block] * WATER_BLOCK_SIZE - WORLD_HALF_SIZE,
-                                 (m_BlocksToBeRenderedOutsideWorldY[Block] + 1) * WATER_BLOCK_SIZE - WORLD_HALF_SIZE,
+            RenderWaterRectangle(-WORLD_HALF_SIZE + m_BlocksToBeRenderedOutsideWorldX[Block] * WATER_BLOCK_SIZE,
+                                 -WORLD_HALF_SIZE + (m_BlocksToBeRenderedOutsideWorldX[Block] + 1) * WATER_BLOCK_SIZE,
+                                 -WORLD_HALF_SIZE + m_BlocksToBeRenderedOutsideWorldY[Block] * WATER_BLOCK_SIZE,
+                                 -WORLD_HALF_SIZE + (m_BlocksToBeRenderedOutsideWorldY[Block] + 1) * WATER_BLOCK_SIZE,
                                  CRenPar(0.0f, 1.0f, 0.0f, 0.0f, 0.0f), CRenPar(0.0f, 1.0f, 0.0f, 0.0f, 0.0f),
                                  CRenPar(0.0f, 1.0f, 0.0f, 0.0f, 0.0f), CRenPar(0.0f, 1.0f, 0.0f, 0.0f, 0.0f));
         }
     }
 
-    RenderAndEmptyRenderBuffer();
+    RenderQueuedWater();
+    FlushPS2WaterPackets();
 
     RenderBoatWakes();
 
@@ -1570,6 +1610,7 @@ void CWaterLevel::BlockHit(Int32 BlockX, Int32 BlockY)
     }
 }
 
+#pragma pop
 void CWaterLevel::ScanThroughBlocks()
 {
     Int32 C;
