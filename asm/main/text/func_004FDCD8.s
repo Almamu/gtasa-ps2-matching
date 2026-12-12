@@ -14,10 +14,10 @@ glabel func_004FDCD8
     /* 3FDE5C 004FDCDC 2000B07F */  sq         $s0, 0x20($sp)
     /* 3FDE60 004FDCE0 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3FDE64 004FDCE4 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3FDE68 004FDCE8 52CE0C0C */  jal        func_00333948
+    /* 3FDE68 004FDCE8 52CE0C0C */  jal        _rwSListGetEnd
     /* 3FDE6C 004FDCEC 0400048E */   lw        $a0, 0x4($s0)
     /* 3FDE70 004FDCF0 0400048E */  lw         $a0, 0x4($s0)
-    /* 3FDE74 004FDCF4 50CE0C0C */  jal        func_00333940
+    /* 3FDE74 004FDCF4 50CE0C0C */  jal        _rwSListGetBegin
     /* 3FDE78 004FDCF8 0400A2AF */   sw        $v0, 0x4($sp)
     /* 3FDE7C 004FDCFC 0000A2AF */  sw         $v0, 0x0($sp)
     /* 3FDE80 004FDD00 0400A38F */  lw         $v1, 0x4($sp)
@@ -35,7 +35,7 @@ glabel func_004FDCD8
     /* 3FDEAC 004FDD2C F8FF6254 */  bnel       $v1, $v0, .L004FDD10
     /* 3FDEB0 004FDD30 0000058E */   lw        $a1, 0x0($s0)
   .L004FDD34:
-    /* 3FDEB4 004FDD34 46CD0C0C */  jal        func_00333518
+    /* 3FDEB4 004FDD34 46CD0C0C */  jal        _rwSListDestroy
     /* 3FDEB8 004FDD38 0400048E */   lw        $a0, 0x4($s0)
     /* 3FDEBC 004FDD3C 2000B07B */  lq         $s0, 0x20($sp)
     /* 3FDEC0 004FDD40 01000224 */  addiu      $v0, $zero, 0x1

@@ -18,10 +18,10 @@ glabel func_004FD128
     /* 3FD2BC 004FD13C 10001124 */  addiu      $s1, $zero, 0x10
     /* 3FD2C0 004FD140 3000BFFF */  sd         $ra, 0x30($sp)
     /* 3FD2C4 004FD144 2D90A000 */  daddu      $s2, $a1, $zero
-    /* 3FD2C8 004FD148 52CE0C0C */  jal        func_00333948
+    /* 3FD2C8 004FD148 52CE0C0C */  jal        _rwSListGetEnd
     /* 3FD2CC 004FD14C 0400048E */   lw        $a0, 0x4($s0)
     /* 3FD2D0 004FD150 0400048E */  lw         $a0, 0x4($s0)
-    /* 3FD2D4 004FD154 50CE0C0C */  jal        func_00333940
+    /* 3FD2D4 004FD154 50CE0C0C */  jal        _rwSListGetBegin
     /* 3FD2D8 004FD158 1400A2AF */   sw        $v0, 0x14($sp)
     /* 3FD2DC 004FD15C 1000A2AF */  sw         $v0, 0x10($sp)
     /* 3FD2E0 004FD160 1400A38F */  lw         $v1, 0x14($sp)
@@ -64,10 +64,10 @@ glabel func_004FD128
     /* 3FD36C 004FD1EC 33004010 */  beqz       $v0, .L004FD2BC
     /* 3FD370 004FD1F0 2D100000 */   daddu     $v0, $zero, $zero
     /* 3FD374 004FD1F4 2000A0AF */  sw         $zero, 0x20($sp)
-    /* 3FD378 004FD1F8 52CE0C0C */  jal        func_00333948
+    /* 3FD378 004FD1F8 52CE0C0C */  jal        _rwSListGetEnd
     /* 3FD37C 004FD1FC 0400048E */   lw        $a0, 0x4($s0)
     /* 3FD380 004FD200 0400048E */  lw         $a0, 0x4($s0)
-    /* 3FD384 004FD204 50CE0C0C */  jal        func_00333940
+    /* 3FD384 004FD204 50CE0C0C */  jal        _rwSListGetBegin
     /* 3FD388 004FD208 0400A2AF */   sw        $v0, 0x4($sp)
     /* 3FD38C 004FD20C 0000A2AF */  sw         $v0, 0x0($sp)
     /* 3FD390 004FD210 0400A48F */  lw         $a0, 0x4($sp)
@@ -94,10 +94,10 @@ glabel func_004FD128
     /* 3FD3D8 004FD258 18000010 */  b          .L004FD2BC
     /* 3FD3DC 004FD25C 2D100000 */   daddu     $v0, $zero, $zero
   .L004FD260:
-    /* 3FD3E0 004FD260 52CE0C0C */  jal        func_00333948
+    /* 3FD3E0 004FD260 52CE0C0C */  jal        _rwSListGetEnd
     /* 3FD3E4 004FD264 0400048E */   lw        $a0, 0x4($s0)
     /* 3FD3E8 004FD268 0400048E */  lw         $a0, 0x4($s0)
-    /* 3FD3EC 004FD26C 50CE0C0C */  jal        func_00333940
+    /* 3FD3EC 004FD26C 50CE0C0C */  jal        _rwSListGetBegin
     /* 3FD3F0 004FD270 0400A2AF */   sw        $v0, 0x4($sp)
     /* 3FD3F4 004FD274 0000A2AF */  sw         $v0, 0x0($sp)
     /* 3FD3F8 004FD278 0400A38F */  lw         $v1, 0x4($sp)

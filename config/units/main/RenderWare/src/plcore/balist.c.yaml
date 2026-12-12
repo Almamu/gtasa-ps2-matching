@@ -1,0 +1,16 @@
+src: src/RenderWare/src/plcore/balist.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rwSListDestroy
+- _rwSListDestroyArray
+- _rwSListDestroyEndEntries
+- _rwSListEmpty
+- _rwSListGetArray
+- _rwSListGetBegin
+- _rwSListGetEnd
+- _rwSListGetEntry
+- _rwSListGetNewEntries
+- _rwSListGetNewEntry
+- _rwSListGetNumEntries
+- _rwSListReleaseArray
+- _rwSListToArray

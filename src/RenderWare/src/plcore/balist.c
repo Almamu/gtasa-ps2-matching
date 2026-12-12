@@ -1,13 +1,33 @@
-#include <rwcore.h>
-
+#include <rwplcore.h>
 #include <string.h>
 
-#include "baerr.h"
+typedef struct RwSList
+{
+    RwUInt8 *listElements;
+    RwInt32 numElementsFilled;
+    RwInt32 numElementsAlloced;
+    RwInt32 entrySize;
+} RwSList;
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/balist.c#1 $";
+enum
+{
+    rwID_COREPLUGIN = 1,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwMEMHINTFLAG_RESIZABLE = 0x1000000,
+    E_RW_NOMEM = 0x80000013
+};
 
-/* RwSList and the _rwSList functions' declarations come from rwplcore.h */
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+
+#define SetListError(args) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_COREPLUGIN; \
+        error.errorCode = func_003331D8 args; \
+        func_003332A0(&error); \
+    } while (0)
 
 /* a new list's room, in entries, and its growth when full: by its size over this */
 #define rwSLISTINITIALSIZE 20  /* real name unknown */
@@ -17,11 +37,11 @@ RwSList *_rwSListCreate(RwInt32 size, RwUInt32 hint)
 {
     RwSList *sList;
 
-    /* PC allocates the list itself for the event, whatever hint says, and its elements as resizable */
+    /* Allocate the list for the event and mark its element buffer as resizable. */
     sList = (RwSList *)RwMalloc(sizeof(RwSList), rwMEMHINTDUR_EVENT);
     if (sList == NULL)
     {
-        RWERRORCORE((E_RW_NOMEM, sizeof(RwSList)));
+        SetListError((E_RW_NOMEM, sizeof(RwSList)));
         return NULL;
     }
 
@@ -33,7 +53,7 @@ RwSList *_rwSListCreate(RwInt32 size, RwUInt32 hint)
     sList->listElements = (RwUInt8 *)RwMalloc(size * rwSLISTINITIALSIZE, hint | rwMEMHINTFLAG_RESIZABLE);
     if (sList->listElements == NULL)
     {
-        RWERRORCORE((E_RW_NOMEM, sList->numElementsAlloced * sList->entrySize));
+        SetListError((E_RW_NOMEM, sList->numElementsAlloced * sList->entrySize));
         RwFree(sList);
         return NULL;
     }
@@ -59,7 +79,7 @@ void *_rwSListGetNewEntry(RwSList *sList, RwUInt32 hint)
             (sList->numElementsAlloced + (sList->numElementsAlloced / rwSLISTGROWTHDIVISOR)) * sList->entrySize, hint);
         if (cpNew == NULL)
         {
-            RWERRORCORE((E_RW_NOMEM,
+            SetListError((E_RW_NOMEM,
                          (sList->numElementsAlloced + (sList->numElementsAlloced / rwSLISTGROWTHDIVISOR)) *
                              sList->entrySize));
             return NULL;
@@ -89,7 +109,7 @@ void *_rwSListGetNewEntries(RwSList *sList, RwInt32 count, RwUInt32 hint)
             hint);
         if (cpNew == NULL)
         {
-            RWERRORCORE(
+            SetListError(
                 (E_RW_NOMEM,
                  (sList->numElementsAlloced + count + (sList->numElementsAlloced / rwSLISTGROWTHDIVISOR)) *
                      sList->entrySize));
@@ -188,10 +208,6 @@ void *_rwSListToArray(RwSList *sList)
         {
             RwFree(sList->listElements);
             sList->listElements = NULL;
-            /* cpNew is already NULL, and the game clears it again here (#496): the second xor edi, edi is this
-               statement, a definition of cpNew in this block in VC6's allocator log, which VC6 doesn't make up.
-               Android's cpNew = NULL at the start of the else is 34 bytes off, without this one 19 */
-            cpNew = NULL;
         }
     }
 
