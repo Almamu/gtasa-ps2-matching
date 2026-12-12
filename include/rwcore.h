@@ -143,7 +143,6 @@ typedef RwTexture *(*RwTextureCallBack)(RwTexture *texture, void *pData);
 typedef RwTexDictionary *(*RwTexDictionaryCallBack)(RwTexDictionary *dict, void *data);
 typedef RwTexture *(*RwTextureCallBackRead)(const RwChar *name, const RwChar *maskName);
 typedef RwTexture *(*RwTextureCallBackFind)(const RwChar *name);
-extern const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict, RwStream *stream);
 extern RwUInt32 RwRGBAToPixel(RwRGBA *rgbIn, RwInt32 rasterFormat);
 extern RwRGBA *RwRGBASetFromPixel(RwRGBA *rgbOut, RwUInt32 pixelValue, RwInt32 rasterFormat);
 extern RwImage *RwImageMakeMask(RwImage *image);
@@ -625,6 +624,7 @@ extern RwTexture *RwTexDictionaryRemoveTexture(RwTexture *texture);
 extern const RwTexDictionary *RwTexDictionaryForAllTextures(const RwTexDictionary *dict,
                                                             RwTextureCallBack fpCallBack, void *pData);
 extern RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream);
+extern const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict, RwStream *stream);
 extern RwBool RwTextureSetMipmapping(RwBool enable);
 extern RwBool RwTextureGetMipmapping(void);
 extern RwBool RwTextureSetAutoMipmapping(RwBool enable);
