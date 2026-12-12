@@ -28,28 +28,6 @@ RwRaster *RwRasterPushContext(RwRaster *raster)
     return NULL;
 }
 
-RwRaster *RwRasterPopContext(void)
-{
-    RwInt32 top;
-    RwRaster *raster;
-    RwStandardFunc SetRasterContextFunc;
-    RwRaster *StackTop;
-
-    top = RWRASTERGLOBAL(rasterSP);
-    RWRASTERGLOBAL(rasterSP)--;
-
-    raster = RWRASTERGLOBAL(rasterStack[top]);
-    SetRasterContextFunc = RWSRCGLOBAL(stdFunc[rwSTANDARDSETRASTERCONTEXT]);
-    StackTop = RWRASTERGLOBAL(rasterStack[RWRASTERGLOBAL(rasterSP)]);
-
-    if (SetRasterContextFunc(NULL, StackTop, 0))
-    {
-        return raster;
-    }
-
-    return NULL;
-}
-
 RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rect)
 {
     if (subRaster->cFlags & rwRASTERDONTALLOCATE)
