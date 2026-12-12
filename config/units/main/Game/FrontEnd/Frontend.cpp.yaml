@@ -41,6 +41,7 @@ matched:
 - ProcessStreaming__12CMenuManagerFUc
 - ProcessUserInput__12CMenuManagerFUcUcUcUcSc
 - Process__12CMenuManagerFv
+- RenderHeadingOptionsMenu__12CMenuManagerFUc
 - SaveSettings__12CMenuManagerFv
 - ScrollRadioStations__12CMenuManagerFSc
 - SetFrontEndRenderStates__12CMenuManagerFv
@@ -108,6 +109,7 @@ constants:
   CountGalleryPhotos__12CMenuManagerFv+0x74: 0x006660B0
   CountGalleryPhotos__12CMenuManagerFv+0x78: 0x005FA1F8
   CountGalleryPhotos__12CMenuManagerFv+0xd4: 0x006660B8
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x34: 0x00663DA0
   DisplayHelperTextPS2__12CMenuManagerFUcUc+0xbc: 0x00665FA0
   DisplayHelperTextPS2__12CMenuManagerFUcUc+0xe8: 0x00665FA8
   DisplayHelperTextPS2__12CMenuManagerFUcUc+0x140: 0x00665FB0
@@ -413,6 +415,38 @@ constants:
   ProcessUserInput__12CMenuManagerFUcUcUcUcSc+0x7a8: 0x00665A00
   ProcessUserInput__12CMenuManagerFUcUcUcUcSc+0x8d0: 0x00665A08
   ProcessUserInput__12CMenuManagerFUcUcUcUcSc+0x920: 0x00665A10
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0xbc: 0x006660E0
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0xdc: 0x006660E8
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x10c: 0x006660D8
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x130: 0x006660D0
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x150: 0x00666100
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x178: 0x00666108
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x1a8: 0x006660F8
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x1cc: 0x006660F0
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x1f8: 0x00666110
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x258: 0x00666118
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x288: 0x00666120
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x2b8: 0x00666128
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x2e8: 0x00666130
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x318: 0x00666138
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x348: 0x00666140
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x37c: 0x0064CF20
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x39c: 0x00666148
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x3b4: 0x00666150
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x3cc: 0x00666158
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x3e4: 0x00666160
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x3fc: 0x00666168
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x414: 0x00666170
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x42c: 0x00666178
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x440: 0x00666180
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x4d0: 0x00666188
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x54c: 0x00666190
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x5c8: 0x00666198
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x644: 0x006661A0
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x6c0: 0x006661A8
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x73c: 0x006661B0
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x7b8: 0x006661B8
+  RenderHeadingOptionsMenu__12CMenuManagerFUc+0x834: 0x006661C0
   SkipEmptyGallerySlots__12CMenuManagerFSc+0x38: 0x005FA040
   SkipEmptyGallerySlots__12CMenuManagerFSc+0x58: 0x006658F8
   SkipEmptyGallerySlots__12CMenuManagerFSc+0x64: 0x00665900
@@ -446,7 +480,6 @@ constants:
   bPad2Disconnected: 0x0066B95C
 shared:
   AdditionalOptionInput__12CMenuManagerFPUcPUc+0x7ec: 0x00663360
-  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x34: 0x00663978
   DisplayHelperTextPS2__12CMenuManagerFUcUc+0x3c: 0x006634A4
   DrawStandardMenus__12CMenuManagerFUc+0x1e0: 0x00663B04
   DrawStandardMenus__12CMenuManagerFUc+0x564: 0x0066352C
@@ -457,5 +490,7 @@ shared:
   PrintMap__12CMenuManagerFv+0xe38: 0x00663848
   SwitchMenuOnAndOff__12CMenuManagerFv+0x33c: 0x00663C4C
 borrows:
+  DisplayHelperTextPS2__12CMenuManagerFUcUc:
+    DisplayHelperTextPS2__12CMenuManagerFUcUc+0x34: 0x00663978
   DrawWindowedText__12CMenuManagerFfffPcPcUc:
     DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc+0xc0: 0x00663C6C
