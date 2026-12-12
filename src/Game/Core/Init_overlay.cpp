@@ -1431,6 +1431,7 @@ void CPedStats::Initialise()
     for (uint16 i = 0; i < PEDSTAT_NUM; i++)
     {
         ms_apPedStats[i].m_ePedStatType = PEDSTAT_PLAYER;
+        ms_apPedStats[i].m_sPedStatName[8] = 'R';  // the byte written before loading PEDSTATS.DAT (0x00891BCC)
         ms_apPedStats[i].m_fFleeDistance = 20.0f;
         ms_apPedStats[i].m_fMaxHeadingChange = 15.0f;
         // the middle of pedstats.dat's 0-100 scale for each trait, as Android writes it
@@ -1445,7 +1446,9 @@ void CPedStats::Initialise()
     }
 
     LoadPedStats();
+    CMemoryMgr::PushMemId(24);
     CDecisionMakerTypesFileLoader::LoadDefaultDecisionMaker();
+    CMemoryMgr::PopMemId();
 }
 
 
