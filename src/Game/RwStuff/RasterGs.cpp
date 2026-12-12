@@ -14,3 +14,15 @@ extern "C" RwInt32 func_0051C3C0(RwRaster *pRaster, RwInt32 *pBufferWidth, RwInt
     *pPixelFormat = (tex0Low >> 20) & 0x3F;
     return basePointer;
 }
+
+extern "C" RwInt64 D_00667A20;  // Cached GS ZBUF_1 contents.
+
+// Convert ZBUF's base pointer to TEX0 units and restore the depth format prefix.
+extern "C" RwInt32 func_0051C420(RwInt32 *pPixelFormat)
+{
+    RwInt64 zbuf = D_00667A20;
+    RwInt32 basePointer = (zbuf & 0x1FF) << 5;
+    *pPixelFormat = (zbuf >> 24) & 0xF;
+    *pPixelFormat |= 0x30;
+    return basePointer;
+}

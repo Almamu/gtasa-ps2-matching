@@ -44,7 +44,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2D9C 002C2C1C 20E88424 */  addiu      $a0, $a0, %lo(ms_channel__10CStreaming)
     /* 1C2DA0 002C2C20 21808500 */  addu       $s0, $a0, $a1
     /* 1C2DA4 002C2C24 000040AC */  sw         $zero, 0x0($v0)
-    /* 1C2DA8 002C2C28 580D8227 */  addiu      $v0, $gp, %gp_rel(D_0066BF48)
+    /* 1C2DA8 002C2C28 580D8227 */  addiu      $v0, $gp, %gp_rel(ms_pStreamingBuffer__10CStreaming)
     /* 1C2DAC 002C2C2C 21104300 */  addu       $v0, $v0, $v1
     /* 1C2DB0 002C2C30 8000033C */  lui        $v1, %hi(D_007FE860)
     /* 1C2DB4 002C2C34 0000428C */  lw         $v0, 0x0($v0)
@@ -67,7 +67,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2DF4 002C2C74 21988500 */  addu       $s3, $a0, $a1
     /* 1C2DF8 002C2C78 2DF06002 */  daddu      $fp, $s3, $zero
     /* 1C2DFC 002C2C7C 000040AC */  sw         $zero, 0x0($v0)
-    /* 1C2E00 002C2C80 580D8227 */  addiu      $v0, $gp, %gp_rel(D_0066BF48)
+    /* 1C2E00 002C2C80 580D8227 */  addiu      $v0, $gp, %gp_rel(ms_pStreamingBuffer__10CStreaming)
     /* 1C2E04 002C2C84 21B84300 */  addu       $s7, $v0, $v1
     /* 1C2E08 002C2C88 80006226 */  addiu      $v0, $s3, 0x80
     /* 1C2E0C 002C2C8C C000A2AF */  sw         $v0, 0xC0($sp)

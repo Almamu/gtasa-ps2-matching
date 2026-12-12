@@ -43,10 +43,10 @@ glabel func_0089E930
     /* 1101C 0089E99C 2000A0AF */  sw         $zero, 0x20($sp)
     /* 11020 0089E9A0 02000224 */  addiu      $v0, $zero, 0x2
     /* 11024 0089E9A4 1800A3AF */  sw         $v1, 0x18($sp)
-    /* 11028 0089E9A8 0E060F0C */  jal        func_003C1838
+    /* 11028 0089E9A8 0E060F0C */  jal        RegisterPS2Pipeline
     /* 1102C 0089E9AC 1C00A2AF */   sw        $v0, 0x1C($sp)
     /* 11030 0089E9B0 F253023C */  lui        $v0, (0x53F20082 >> 16)
-    /* 11034 0089E9B4 22060F0C */  jal        func_003C1888
+    /* 11034 0089E9B4 22060F0C */  jal        GetPS2Pipeline
     /* 11038 0089E9B8 82004434 */   ori       $a0, $v0, (0x53F20082 & 0xFFFF)
     /* 1103C 0089E9BC 00000000 */  nop
   .L0089E9C0:

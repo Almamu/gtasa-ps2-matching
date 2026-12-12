@@ -137,7 +137,7 @@ glabel func_00377DC8
   .L00377F90:
     /* 278110 00377F90 09004054 */  bnel       $v0, $zero, .L00377FB8
     /* 278114 00377F94 0000318E */   lw        $s1, 0x0($s1)
-    /* 278118 00377F98 ACF20D0C */  jal        func_0037CAB0
+    /* 278118 00377F98 ACF20D0C */  jal        RpGeometryAddRef
     /* 27811C 00377F9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 278120 00377FA0 1400A38F */  lw         $v1, 0x14($sp)
     /* 278124 00377FA4 000050AE */  sw         $s0, 0x0($s2)
