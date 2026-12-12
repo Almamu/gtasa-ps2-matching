@@ -3,3 +3,4 @@ matched:
 - BuildingDNEnvMapInstanceTest__FP16RxPS2AllPipeData
 - BuildingDNEnvMapInstance__FP16RxPS2AllPipeData
 - BuildingDNEnvMapPostMesh__FP16RxPS2AllPipeData
+- GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag
