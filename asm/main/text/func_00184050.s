@@ -345,7 +345,7 @@ glabel func_00184050
     /* 846A0 00184520 8000A727 */  addiu      $a3, $sp, 0x80
     /* 846A4 00184524 7000AA27 */  addiu      $t2, $sp, 0x70
     /* 846A8 00184528 2D586000 */  daddu      $t3, $v1, $zero
-    /* 846AC 0018452C 8023060C */  jal        func_00188E00
+    /* 846AC 0018452C 8023060C */  jal        QueueWaterRenderEntry__Fsii7CRenParii7CRenParii7CRenPar7CRenPar
     /* 846B0 00184530 1000ACFF */   sd        $t4, 0x10($sp)
     /* 846B4 00184534 00000000 */  nop
   .L00184538:

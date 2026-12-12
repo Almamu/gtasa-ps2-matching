@@ -26,5 +26,6 @@ public:
     static void StaticReset();
     void Service();
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // vtable slot at 0x6630AC
     void AddAudioEvent(tAudioEvent AudioEvent);
 };

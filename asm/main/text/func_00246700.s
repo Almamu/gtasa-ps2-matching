@@ -74,7 +74,7 @@ glabel func_00246700
     /* 146960 002467E0 12000424 */  addiu      $a0, $zero, 0x12
     /* 146964 002467E4 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 146968 002467E8 F00A80AF */   sw        $zero, %gp_rel(NumLights__12CPointLights)($gp)
-    /* 14696C 002467EC DC0C090C */  jal        func_00243370
+    /* 14696C 002467EC DC0C090C */  jal        Process__5CGameFv
     /* 146970 002467F0 00000000 */   nop
     /* 146974 002467F4 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 146978 002467F8 00000000 */   nop
@@ -344,7 +344,7 @@ glabel func_00246700
     /* 146D64 00246BE4 00000000 */   nop
     /* 146D68 00246BE8 B423090C */  jal        StopPadsShaking__4CPadFv
     /* 146D6C 00246BEC 00000000 */   nop
-    /* 146D70 00246BF0 CC0B090C */  jal        func_00242F30
+    /* 146D70 00246BF0 CC0B090C */  jal        ShutDownForRestart__5CGameFv
     /* 146D74 00246BF4 00000000 */   nop
     /* 146D78 00246BF8 5CEE090C */  jal        Stop__6CTimerFv
     /* 146D7C 00246BFC 00000000 */   nop

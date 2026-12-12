@@ -230,7 +230,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C3054 002C2ED4 0000A6AC */  sw         $a2, 0x0($a1)
     /* 1C3058 002C2ED8 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1C305C 002C2EDC 000082AC */  sw         $v0, 0x0($a0)
-    /* 1C3060 002C2EE0 4C0D828F */  lw         $v0, %gp_rel(D_0066BF3C)($gp)
+    /* 1C3060 002C2EE0 4C0D828F */  lw         $v0, %gp_rel(ms_channelError__10CStreaming)($gp)
     /* 1C3064 002C2EE4 04004310 */  beq        $v0, $v1, .L002C2EF8
     /* 1C3068 002C2EE8 00000000 */   nop
     /* 1C306C 002C2EEC 34000010 */  b          .L002C2FC0
@@ -239,7 +239,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
   .L002C2EF8:
     /* 1C3078 002C2EF8 2D200002 */  daddu      $a0, $s0, $zero
     /* 1C307C 002C2EFC 88000B0C */  jal        func_002C0220
-    /* 1C3080 002C2F00 4C0D90AF */   sw        $s0, %gp_rel(D_0066BF3C)($gp)
+    /* 1C3080 002C2F00 4C0D90AF */   sw        $s0, %gp_rel(ms_channelError__10CStreaming)($gp)
     /* 1C3084 002C2F04 2E000010 */  b          .L002C2FC0
     /* 1C3088 002C2F08 01000224 */   addiu     $v0, $zero, 0x1
     /* 1C308C 002C2F0C 00000000 */  nop
@@ -274,7 +274,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C30FC 002C2F7C B0E84224 */  addiu      $v0, $v0, %lo(D_007FE8B0)
     /* 1C3100 002C2F80 21104600 */  addu       $v0, $v0, $a2
     /* 1C3104 002C2F84 000045AC */  sw         $a1, 0x0($v0)
-    /* 1C3108 002C2F88 4C0D838F */  lw         $v1, %gp_rel(D_0066BF3C)($gp)
+    /* 1C3108 002C2F88 4C0D838F */  lw         $v1, %gp_rel(ms_channelError__10CStreaming)($gp)
     /* 1C310C 002C2F8C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C3110 002C2F90 03006210 */  beq        $v1, $v0, .L002C2FA0
     /* 1C3114 002C2F94 00000000 */   nop
@@ -283,7 +283,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
   .L002C2FA0:
     /* 1C3120 002C2FA0 2D200002 */  daddu      $a0, $s0, $zero
     /* 1C3124 002C2FA4 88000B0C */  jal        func_002C0220
-    /* 1C3128 002C2FA8 4C0D90AF */   sw        $s0, %gp_rel(D_0066BF3C)($gp)
+    /* 1C3128 002C2FA8 4C0D90AF */   sw        $s0, %gp_rel(ms_channelError__10CStreaming)($gp)
     /* 1C312C 002C2FAC 04000010 */  b          .L002C2FC0
     /* 1C3130 002C2FB0 01000224 */   addiu     $v0, $zero, 0x1
     /* 1C3134 002C2FB4 00000000 */  nop

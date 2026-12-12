@@ -12,34 +12,34 @@ nonmatching func_00657FA0, 0x94
 glabel func_00657FA0
     /* 558120 00657FA0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 558124 00657FA4 6800043C */  lui        $a0, %hi(asShadowsStored__8CShadows)
-    /* 558128 00657FA8 1200053C */  lui        $a1, %hi(func_0011D0D0)
+    /* 558128 00657FA8 1200053C */  lui        $a1, %hi(__ct__13CStoredShadowFv)
     /* 55812C 00657FAC 0000BFFF */  sd         $ra, 0x0($sp)
     /* 558130 00657FB0 80A38424 */  addiu      $a0, $a0, %lo(asShadowsStored__8CShadows)
-    /* 558134 00657FB4 D0D0A524 */  addiu      $a1, $a1, %lo(func_0011D0D0)
+    /* 558134 00657FB4 D0D0A524 */  addiu      $a1, $a1, %lo(__ct__13CStoredShadowFv)
     /* 558138 00657FB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55813C 00657FBC 34000724 */  addiu      $a3, $zero, 0x34
     /* 558140 00657FC0 1859150C */  jal        __construct_array
     /* 558144 00657FC4 30000824 */   addiu     $t0, $zero, 0x30
     /* 558148 00657FC8 6800043C */  lui        $a0, %hi(D_0067AD40)
-    /* 55814C 00657FCC 1200053C */  lui        $a1, %hi(func_0011D0C0)
+    /* 55814C 00657FCC 1200053C */  lui        $a1, %hi(__ct__10CPolyBunchFv)
     /* 558150 00657FD0 40AD8424 */  addiu      $a0, $a0, %lo(D_0067AD40)
-    /* 558154 00657FD4 C0D0A524 */  addiu      $a1, $a1, %lo(func_0011D0C0)
+    /* 558154 00657FD4 C0D0A524 */  addiu      $a1, $a1, %lo(__ct__10CPolyBunchFv)
     /* 558158 00657FD8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55815C 00657FDC 68000724 */  addiu      $a3, $zero, 0x68
     /* 558160 00657FE0 1859150C */  jal        __construct_array
     /* 558164 00657FE4 68010824 */   addiu     $t0, $zero, 0x168
     /* 558168 00657FE8 6800043C */  lui        $a0, %hi(aStaticShadows__8CShadows)
-    /* 55816C 00657FEC 1200053C */  lui        $a1, %hi(func_0011D0B0)
+    /* 55816C 00657FEC 1200053C */  lui        $a1, %hi(__ct__13CStaticShadowFv)
     /* 558170 00657FF0 803F8424 */  addiu      $a0, $a0, %lo(aStaticShadows__8CShadows)
-    /* 558174 00657FF4 B0D0A524 */  addiu      $a1, $a1, %lo(func_0011D0B0)
+    /* 558174 00657FF4 B0D0A524 */  addiu      $a1, $a1, %lo(__ct__13CStaticShadowFv)
     /* 558178 00657FF8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55817C 00657FFC 40000724 */  addiu      $a3, $zero, 0x40
     /* 558180 00658000 1859150C */  jal        __construct_array
     /* 558184 00658004 30000824 */   addiu     $t0, $zero, 0x30
     /* 558188 00658008 6800043C */  lui        $a0, %hi(aPermanentShadows__8CShadows)
-    /* 55818C 0065800C 1200053C */  lui        $a1, %hi(func_0011D0A0)
+    /* 55818C 0065800C 1200053C */  lui        $a1, %hi(__ct__16CPermanentShadowFv)
     /* 558190 00658010 804B8424 */  addiu      $a0, $a0, %lo(aPermanentShadows__8CShadows)
-    /* 558194 00658014 A0D0A524 */  addiu      $a1, $a1, %lo(func_0011D0A0)
+    /* 558194 00658014 A0D0A524 */  addiu      $a1, $a1, %lo(__ct__16CPermanentShadowFv)
     /* 558198 00658018 2D300000 */  daddu      $a2, $zero, $zero
     /* 55819C 0065801C 38000724 */  addiu      $a3, $zero, 0x38
     /* 5581A0 00658020 1859150C */  jal        __construct_array

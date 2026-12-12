@@ -663,7 +663,10 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
         assert n == 1, f"{ld}: no section at 0x{fixed:X}"
     script = link_headers(script, t)
     script = link_units(script, t, unit_objs, nonmatching)
-    if name != "main":
+    if name == "main":
+        # Main's text ends on a 0x80 boundary before the VU data.
+        script = script.replace("        text_TEXT_END = .;", "        . = ALIGN(0x80);\n        text_TEXT_END = .;")
+    else:
         # an overlay's code, initialised data and .bss each end padded to 0x80 (all eight's): the asm's last file has
         # the padding, a unit's object in its place doesn't
         script = re.sub(rf"^(\s*)({re.escape(name)}_(TEXT|DATA|BSS)_END = \.;)", r"\1. = ALIGN(0x80);\n\1\2", script,
