@@ -436,7 +436,7 @@ glabel SetMissionDoesntRequireSpecialChar__10CStreamingFi
     /* 1CD5AC 002CD42C 00000000 */   nop
     /* 1CD5B0 002CD430 6C410A0C */  jal        GetModelInfo__10CModelInfoFi
     /* 1CD5B4 002CD434 00000000 */   nop
-    /* 1CD5B8 002CD438 D41F0B0C */  jal        func_002C7F50
+    /* 1CD5B8 002CD438 D41F0B0C */  jal        GetTexDictionary__14CBaseModelInfoFv
     /* 1CD5BC 002CD43C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1CD5C0 002CD440 EC1D0B0C */  jal        SetMissionDoesntRequireModel__10CStreamingFi
     /* 1CD5C4 002CD444 E83A4424 */   addiu     $a0, $v0, 0x3AE8

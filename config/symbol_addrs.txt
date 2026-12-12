@@ -120,6 +120,8 @@ McInit__Fv = 0x003D7940; // type:func
 D_005F7790 = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
 CdStreamShutdown__Fv = 0x00300130; // type:func
+// The streaming code calls this texture-dictionary getter at 0x002C7F28.
+GetTexDictionary__14CBaseModelInfoFv = 0x002C7F50; // type:func
 // VehicleRendererPS2.cpp's (called by name in Android's code); too short to find unnamed
 PreRenderUpdate__14CCarFXRendererFv = 0x003C8D10; // type:func
 // skyfs.c's (src/Game/skeleton/skyfs.cpp); auto-match kept naming it CAEMP3BankLoader::IsSoundLoaded

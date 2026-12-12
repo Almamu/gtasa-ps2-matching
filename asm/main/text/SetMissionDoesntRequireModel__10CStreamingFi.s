@@ -502,7 +502,7 @@ glabel SetMissionDoesntRequireModel__10CStreamingFi
     /* 1C809C 002C7F1C 00000000 */   nop
     /* 1C80A0 002C7F20 6C410A0C */  jal        GetModelInfo__10CModelInfoFi
     /* 1C80A4 002C7F24 00000000 */   nop
-    /* 1C80A8 002C7F28 D41F0B0C */  jal        func_002C7F50
+    /* 1C80A8 002C7F28 D41F0B0C */  jal        GetTexDictionary__14CBaseModelInfoFv
     /* 1C80AC 002C7F2C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1C80B0 002C7F30 EC1D0B0C */  jal        SetMissionDoesntRequireModel__10CStreamingFi
     /* 1C80B4 002C7F34 E83A4424 */   addiu     $a0, $v0, 0x3AE8

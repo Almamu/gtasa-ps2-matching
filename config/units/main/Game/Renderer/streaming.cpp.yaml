@@ -32,6 +32,7 @@ matched:
 - GetDefaultFireEngineModel__10CStreamingFv
 - GetDefaultFiremanModel__10CStreamingFv
 - GetDefaultMedicModel__10CStreamingFv
+- GetTexDictionary__14CBaseModelInfoFv
 - HasSpecialCharLoaded__10CStreamingFi
 - HasVehicleUpgradeLoaded__10CStreamingFi
 - IHaveUsedStreamingMemory__10CStreamingFv
