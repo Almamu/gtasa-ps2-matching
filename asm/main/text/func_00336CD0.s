@@ -39,7 +39,7 @@ glabel func_00336CD0
     /* 236EB0 00336D30 01004230 */  andi       $v0, $v0, 0x1
     /* 236EB4 00336D34 10004054 */  bnel       $v0, $zero, .L00336D78
     /* 236EB8 00336D38 3000B07B */   lq        $s0, 0x30($sp)
-    /* 236EBC 00336D3C 24C7848F */  lw         $a0, %gp_rel(D_00667914)($gp)
+    /* 236EBC 00336D3C 24C7848F */  lw         $a0, %gp_rel(_masterFreeListPtr)($gp)
     /* 236EC0 00336D40 04009010 */  beq        $a0, $s0, .L00336D54
     /* 236EC4 00336D44 8200033C */   lui       $v1, %hi(D_008251E8)
     /* 236EC8 00336D48 07008014 */  bnez       $a0, .L00336D68

@@ -20,7 +20,7 @@ glabel RwEngineTerm
     /* 23ECF4 0033EB74 00000000 */   nop
     /* 23ECF8 0033EB78 E8CC0C0C */  jal        _rwFileSystemClose
     /* 23ECFC 0033EB7C 00000000 */   nop
-    /* 23ED00 0033EB80 DEDA0C0C */  jal        func_00336B78
+    /* 23ED00 0033EB80 DEDA0C0C */  jal        _rwMemoryClose
     /* 23ED04 0033EB84 00000000 */   nop
     /* 23ED08 0033EB88 8200023C */  lui        $v0, %hi(D_00825200)
     /* 23ED0C 0033EB8C 005240AC */  sw         $zero, %lo(D_00825200)($v0)
