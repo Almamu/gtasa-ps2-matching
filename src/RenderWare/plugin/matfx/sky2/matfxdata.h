@@ -14,8 +14,9 @@ enum MatFXPass
 struct MatFXBumpMapData
 {
     RwFrame *frame;
-    RwTexture *bumpTexture;
+    /* The texture setter (0x00399DA0) uses +0x04 for the generated texture and +0x08 for its input. */
     RwTexture *texture;
+    RwTexture *bumpTexture;
     RwReal coef;
 };
 
@@ -53,7 +54,9 @@ struct MatFXEffectData
 {
     MatFXEffectUnion data;
     RpMatFXMaterialFlags flag;
-    RwUInt8 opaqueData[0x1C];
+    RwUInt32 reserved;
+    /* GS register values at 0x28 (0x0039AFC8). */
+    unsigned long gsState[3];
 };
 
 /* The PS2 allocates these from a 16-byte-aligned freelist (0x0039AB90). */
