@@ -4,16 +4,20 @@ matched:
 - CheckDataNotCorrupt__19CGenericGameStorageFiPc
 - CheckSlotDataValid__19CGenericGameStorageFi
 - CloseFile__19CGenericGameStorageFv
+- GenericLoad__19CGenericGameStorageFRb
 - GenericSave__19CGenericGameStorageFv
 - GetCurrentVersionNumber__19CGenericGameStorageFv
 - GetNameOfSavedGame__19CGenericGameStorageFi
+- LoadDataFromWorkBuffer__19CGenericGameStorageFPvi
 - LoadWorkBuffer__19CGenericGameStorageFv
 - MakeValidSaveName__19CGenericGameStorageFi
 - OpenFileForReading__19CGenericGameStorageFPcUi
 - OpenFileForWriting__19CGenericGameStorageFv
 - ReportError__19CGenericGameStorageFQ219CGenericGameStorage7eBlocksQ219CGenericGameStorage14eSaveLoadError
+- SaveDataToWorkBuffer__19CGenericGameStorageFPvi
 - SaveWorkBuffer__19CGenericGameStorageFb
 constants:
+  GenericLoad__19CGenericGameStorageFRb+0xe0: 0x00899770
   GenericSave__19CGenericGameStorageFv+0x60: 0x00899700
   OpenFileForReading__19CGenericGameStorageFPcUi+0x2c: 0x00898F60
   OpenFileForReading__19CGenericGameStorageFPcUi+0x74: 0x00898F80
