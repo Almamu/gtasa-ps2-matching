@@ -173,7 +173,7 @@ glabel Initialise__18CCustomCarPlateMgrFv
     /* 3A4284 004A4104 2D100000 */   daddu     $v0, $zero, $zero
   .L004A4108:
     /* 3A4288 004A4108 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3A428C 004A410C 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
+    /* 3A428C 004A410C 180D0D0C */  jal        RwRasterLockPalette
     /* 3A4290 004A4110 02000524 */   addiu     $a1, $zero, 0x2
     /* 3A4294 004A4114 04004014 */  bnez       $v0, .L004A4128
     /* 3A4298 004A4118 00000000 */   nop
@@ -225,7 +225,7 @@ glabel Initialise__18CCustomCarPlateMgrFv
     /* 3A4338 004A41B8 00000000 */   nop
     /* 3A433C 004A41BC 00000000 */  nop
   .L004A41C0:
-    /* 3A4340 004A41C0 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
+    /* 3A4340 004A41C0 260D0D0C */  jal        RwRasterUnlockPalette
     /* 3A4344 004A41C4 2D200002 */   daddu     $a0, $s0, $zero
     /* 3A4348 004A41C8 01000224 */  addiu      $v0, $zero, 0x1
     /* 3A434C 004A41CC 00000000 */  nop
