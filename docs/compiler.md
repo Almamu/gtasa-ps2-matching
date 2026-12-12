@@ -98,6 +98,8 @@ Add `compiler: ee-gcc2.95.3-136` to the unit YAML alongside its `src` entry. GCC
 unit's `flags` entry when the retail code needs different options. The build passes `-ffunction-sections` and
 `-fdata-sections` so it can place each matched symbol independently. GCC can still pool anonymous literals. The
 matcher needs a separate symbol before it can place one of those literals.
+A read-only section filled by one function’s jump-table entries receives a local object symbol. The matcher checks
+the relocated table bytes and records its placement by the reference from that function.
 
 Run `tools/auto-match.py <source>` and then `tools/build.py --split` as for CodeWarrior units.
 
