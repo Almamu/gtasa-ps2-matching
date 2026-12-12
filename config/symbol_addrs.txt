@@ -50,6 +50,10 @@ m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4
 m_aCheatsActive__6CCheat = 0x0088D800; // bool8[92] (FASTWEATHER_CHEAT = 11 at 0x88D80B, MIDNIGHT 55, DUSK 56)
 IncrementStat__6CStatsFUsf = 0x002D2B00; // type:func
 
+
+// The cover check at 0x0040DDBC calls this helper.
+DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; // type:func
+
 // "@@@@(#)$Id:", data of its own after CTaskSimpleCower's "Cower" (0x650AA8), which then fills its asm file
 // (tools/gen-split.py splits the analysis at every symbol)
 D_00650AB0 = 0x00650AB0;
@@ -130,9 +134,6 @@ SkyInstallFileSystem__Fv = 0x00113080; // type:func
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
 __ct__12CAudioSphereFv = 0x00582320; // type:func
-// The cover check at 0x0040DDBC calls this helper.
-DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; // type:func
-
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
 // The scripted roadblock array initializer uses this constructor at 0x00658B2C.
