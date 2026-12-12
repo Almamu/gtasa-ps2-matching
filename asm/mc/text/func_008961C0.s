@@ -112,7 +112,7 @@ glabel Save__11CTheScriptsFv
     /* 89B8 00896338 02000224 */   addiu     $v0, $zero, 0x2
     /* 89BC 0089633C 5000A2AF */  sw         $v0, 0x50($sp)
     /* 89C0 00896340 0000658C */  lw         $a1, 0x0($v1)
-    /* 89C4 00896344 1063220C */  jal        func_00898C40
+    /* 89C4 00896344 1063220C */  jal        GetJustIndex_NoFreeAssert__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FP9CBuilding
     /* 89C8 00896348 3008848F */   lw        $a0, 0x830($gp) /* Failed to symbolize address 0x0066BA20 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 89CC 0089634C 4C00A2AF */  sw         $v0, 0x4C($sp)
     /* 89D0 00896350 4C00A28F */  lw         $v0, 0x4C($sp)
@@ -172,7 +172,7 @@ glabel Save__11CTheScriptsFv
     /* 8A98 00896418 02000224 */  addiu      $v0, $zero, 0x2
     /* 8A9C 0089641C 5000A2AF */  sw         $v0, 0x50($sp)
     /* 8AA0 00896420 0000A58C */  lw         $a1, 0x0($a1)
-    /* 8AA4 00896424 1063220C */  jal        func_00898C40
+    /* 8AA4 00896424 1063220C */  jal        GetJustIndex_NoFreeAssert__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FP9CBuilding
     /* 8AA8 00896428 3008848F */   lw        $a0, 0x830($gp) /* Failed to symbolize address 0x0066BA20 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8AAC 0089642C 4800A2AF */  sw         $v0, 0x48($sp)
     /* 8AB0 00896430 4800A28F */  lw         $v0, 0x48($sp)
@@ -198,7 +198,7 @@ glabel Save__11CTheScriptsFv
     /* 8AF8 00896478 00000000 */   nop
     /* 8AFC 0089647C 5000A3AF */  sw         $v1, 0x50($sp)
     /* 8B00 00896480 3808848F */  lw         $a0, 0x838($gp) /* Failed to symbolize address 0x0066BA28 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 8B04 00896484 F862220C */  jal        func_00898BE0
+    /* 8B04 00896484 F862220C */  jal        GetJustIndex_NoFreeAssert__22CPool_LT_6CDummy_CM_6CDummy_GT_FP6CDummy
     /* 8B08 00896488 0000A58C */   lw        $a1, 0x0($a1)
     /* 8B0C 0089648C 4800A2AF */  sw         $v0, 0x48($sp)
     /* 8B10 00896490 4800A28F */  lw         $v0, 0x48($sp)
