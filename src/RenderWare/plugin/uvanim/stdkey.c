@@ -1,7 +1,9 @@
-#include <rwcore.h>
-#include <rpworld.h>
-#include "RenderWare/tool/anim/rtanim.h"
-#include <rpuvanim.h>
+#include "uvanimkey.h"
+#include "uvanimprivate.h"
+
+extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
+extern RwStream *RwStreamReadInt16(RwStream *stream, RwInt16 *data, RwUInt32 numBytes);
+extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
 
 /* The file's RCS id, which the exe holds with these bytes: hanim's stdkey.c's, which the uvanim files were made from */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/hanim/stdkey.c#27 $";
@@ -30,7 +32,7 @@ RtAnimAnimation *RpUVAnimKeyFrameStreamRead(RwStream *stream, RtAnimAnimation *p
     RpUVAnimKeyFrame *pFrames;
     _rpUVAnimCustomData *customData;
 
-    if (!RwStreamReadInt32(stream, (RwInt32 *)&version, sizeof(RwInt32)))
+    if (!func_00332FE0(stream, &version, sizeof(RwInt32)))
         return NULL;
 
     customData = _rpUVAnimCustomDataStreamRead(stream);
@@ -42,11 +44,11 @@ RtAnimAnimation *RpUVAnimKeyFrameStreamRead(RwStream *stream, RtAnimAnimation *p
     pFrames = (RpUVAnimKeyFrame *)pAnimation->pFrames;
     for (i = 0; i < pAnimation->numFrames; i++)
     {
-        /* the key frame's time and data, read as one block of reals */
-        if (!RwStreamReadReal(stream, &pFrames[i].time, sizeof(RwReal) + sizeof(RpUVAnimKeyFrameData)))
+        /* The PS2 reads the time and six values through the 16-bit stream helper. */
+        if (!RwStreamReadInt16(stream, (RwInt16 *)&pFrames[i].time, sizeof(RwReal) + sizeof(RpUVAnimKeyFrameData)))
             return NULL;
 
-        if (!RwStreamReadInt32(stream, &temp, sizeof(RwInt32)))
+        if (!func_00332FE0(stream, &temp, sizeof(RwInt32)))
             return NULL;
 
         /* the stream holds each frame's previous frame as an index */
@@ -63,7 +65,7 @@ RwBool RpUVAnimKeyFrameStreamWrite(const RtAnimAnimation *pAnimation, RwStream *
     RwInt32 temp;
     RpUVAnimKeyFrame *pFrames;
 
-    if (!RwStreamWriteInt32(stream, (RwInt32 *)&version, sizeof(RwInt32)))
+    if (!func_00332F40(stream, (RwInt32 *)&version, sizeof(RwInt32)))
         return FALSE;
 
     if (!_rpUVAnimCustomDataStreamWrite((const _rpUVAnimCustomData *)pAnimation->customData, stream))
@@ -76,7 +78,7 @@ RwBool RpUVAnimKeyFrameStreamWrite(const RtAnimAnimation *pAnimation, RwStream *
             return FALSE;
 
         temp = (RwInt32)(pFrames[i].prevFrame - pFrames);
-        if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
+        if (!func_00332F40(stream, &temp, sizeof(RwInt32)))
             return FALSE;
     }
 
@@ -87,9 +89,6 @@ RwInt32 RpUVAnimKeyFrameStreamGetSize(const RtAnimAnimation *animation)
 {
     RwInt32 size;
 
-    /* three statements, as libGTASA.so's DWARF and line table have them: a size local (stdkey.cpp:251), the call added
-       on 260 (`+=` at column 10, the call at 13, customData at 86, exactly what r15c clang gives for this line) and
-       the frames and the 4 on 263's `+=`. Android returns one expression, which cl folds into a single lea */
     size = sizeof(RwInt32);
     size += _rpUVAnimCustomDataStreamGetSize((const _rpUVAnimCustomData *)animation->customData);
     size += animation->numFrames * (sizeof(RwReal) + sizeof(RpUVAnimKeyFrameData) + sizeof(RwInt32));
