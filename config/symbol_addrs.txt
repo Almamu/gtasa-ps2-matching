@@ -80,6 +80,9 @@ D_00663DB0 = 0x00663DB0;
 D_00685940 = 0x00685940;
 D_0086A930 = 0x0086A930;
 
+// CMonsterTruck::ProcessControl calls this routine for the wheel springs and damping.
+ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
+
 // event vtables placed by their slots (every slot whose function's address is known holds it; the getters return
 // the event's type), one place each
 __vt__13CEventSeenCop = 0x0065DF00;
