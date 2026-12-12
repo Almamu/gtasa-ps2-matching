@@ -21,7 +21,7 @@
 // file has no Clock.h), the clock's two digits of minutes (% 100), and SetClockBeepCountdownSecs' 4 (its comment says
 // why)
 
-void COnscreenTimerEntry::ProcessForDisplayClock()
+inline void COnscreenTimerEntry::ProcessForDisplayClock()
 {
     Int32 TotalSeconds, Minutes, Seconds;
     TotalSeconds = *(Int32 *)&CTheScripts::ScriptSpace[ClockIndex] / 1000;
@@ -144,13 +144,31 @@ void COnscreenTimer::ProcessForDisplay()
             }
         }
 
+        loop = 0;
         pTempCounter = CounterEntry;
-        for (loop = 0; loop < NUM_ONSCREEN_COUNTERS; loop++, pTempCounter++)
+        for (; loop < NUM_ONSCREEN_COUNTERS; loop++, pTempCounter++)
         {
             pTempCounter->Counter = false;
             if (pTempCounter->CounterIndex > 0)
             {
-                pTempCounter->ProcessForDisplayCounter(pTempCounter->CounterDisplayMethod);
+                // The PS2 formats signed counter values directly in this loop (0x00293020).
+                const UInt16 CounterDisplayMethod = pTempCounter->CounterDisplayMethod;
+                Int32 CounterValue1 = *(Int32 *)&CTheScripts::ScriptSpace[pTempCounter->CounterIndex];
+
+                Int32 CounterValue2;
+                if (CounterDisplayMethod == COUNTER_DISPLAY_NUMBER_NUMBER)
+                    CounterValue2 = *(Int32 *)&CTheScripts::ScriptSpace[pTempCounter->CounterIndex2];
+
+                switch (CounterDisplayMethod)
+                {
+                case COUNTER_DISPLAY_NUMBER:
+                case COUNTER_DISPLAY_BAR:
+                    sprintf(pTempCounter->CounterString, "%d", CounterValue1);
+                    break;
+                case COUNTER_DISPLAY_NUMBER_NUMBER:
+                    sprintf(pTempCounter->CounterString, "%d / %d", CounterValue1, CounterValue2);
+                    break;
+                }
                 pTempCounter->Counter = true;
                 ClockOrCountersToDisplay = true;
             }

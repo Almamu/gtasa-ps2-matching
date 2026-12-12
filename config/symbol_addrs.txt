@@ -126,16 +126,20 @@ PreRenderUpdate__14CCarFXRendererFv = 0x003C8D10; // type:func
 SkyInstallFileSystem__Fv = 0x00113080; // type:func
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
+// The audio-zone array initializer uses this constructor at 0x0065B3D4.
+__ct__12CAudioSphereFv = 0x00582320; // type:func
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
 iSignalSema = 0x0053B8D0; // type:func
-// CPedStats::Shutdown, called at 0x00242B70.
-Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
+// The sound manager uses this default constructor for both sound arrays (0x0065AE50).
+__ct__8CAESoundFv = 0x0056CE40; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
 Stop__8CCreditsFv = 0x00322F70; // type:func
 // the power-off thread's handler, split out of 0x584C00 (j iSignalSema; nop, then padding)
 func_00584C70 = 0x00584C70; // type:func
+// Fx_c::Update dispatches to the effects manager (called at 0x00243748).
+Update__4Fx_cFP8RwCameraf = 0x00484E60; // type:func
 // the front end's (Frontend.cpp, invented name), between SaveSettings and DisplayHelperTextPS2; CAudioEngine's
 // DisablePoliceScanner compiles to the same three instructions, and auto-match kept taking it
 SetScreenPosition__12CMenuManagerFii = 0x00241280; // type:func
@@ -145,3 +149,9 @@ SetDisplayOffset__Fii = 0x00512340; // type:func
 Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector = 0x00162F10; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
+
+OpenFile__FPCcPCc = 0x003D6D00; // type:func
+CloseFile__Fi = 0x003D6D20; // type:func
+
+// CPedStats::Shutdown, called at 0x00242B70.
+Shutdown__9CPedStatsFv = 0x001A00E0; // type:func

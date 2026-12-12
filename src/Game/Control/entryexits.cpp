@@ -1126,30 +1126,17 @@ void CEntryExit::FindValidTeleportPoint(CVector &posn)
 
     for (int32 i = 0; i < ENTRYEXIT_TELEPORT_NUM_ANGLES; i++)
     {
-        float x = CMaths::Cos(EIGHTH_TURN_ANGLE(i)) * ENTRYEXIT_TELEPORT_NEAR_RING;
-        float y = CMaths::Sin(EIGHTH_TURN_ANGLE(i)) * ENTRYEXIT_TELEPORT_NEAR_RING;
-        CVector newPosn = posn;
+        // The PS2 calls Cos for both axes and moves posn before testing it (0x004BDADC).
+        const float angle = EIGHTH_TURN_ANGLE(i);
+        const float x = CMaths::Cos(angle);
+        const float y = CMaths::Cos(angle);
+        const CVector previousPosn = posn;
 
-        newPosn.x += x;
-        newPosn.y += y;
-        if (IsTeleportPointValid(posn, newPosn))
+        posn.x += x * 0.75f;
+        posn.y += y * 0.75f;
+        if (IsTeleportPointValid(posn, previousPosn))
         {
-            posn = newPosn;
-            return;
-        }
-    }
-
-    for (int32 i = 0; i < ENTRYEXIT_TELEPORT_NUM_ANGLES; i++)
-    {
-        float x = CMaths::Cos(EIGHTH_TURN_ANGLE(i)) * ENTRYEXIT_TELEPORT_FAR_RING;
-        float y = CMaths::Sin(EIGHTH_TURN_ANGLE(i)) * ENTRYEXIT_TELEPORT_FAR_RING;
-        CVector newPosn = posn;
-
-        newPosn.x += x;
-        newPosn.y += y;
-        if (IsTeleportPointValid(posn, newPosn) == true)
-        {
-            posn = newPosn;
+            posn = previousPosn;
             return;
         }
     }

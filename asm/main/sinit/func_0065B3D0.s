@@ -11,9 +11,9 @@ nonmatching func_0065B3D0, 0x20
 
 glabel func_0065B3D0
     /* 55B550 0065B3D0 8900043C */  lui        $a0, %hi(m_aSpheres__11CAudioZones)
-    /* 55B554 0065B3D4 5800053C */  lui        $a1, %hi(func_00582320)
+    /* 55B554 0065B3D4 5800053C */  lui        $a1, %hi(__ct__12CAudioSphereFv)
     /* 55B558 0065B3D8 C0B98424 */  addiu      $a0, $a0, %lo(m_aSpheres__11CAudioZones)
-    /* 55B55C 0065B3DC 2023A524 */  addiu      $a1, $a1, %lo(func_00582320)
+    /* 55B55C 0065B3DC 2023A524 */  addiu      $a1, $a1, %lo(__ct__12CAudioSphereFv)
     /* 55B560 0065B3E0 2D300000 */  daddu      $a2, $zero, $zero
     /* 55B564 0065B3E4 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 55B568 0065B3E8 18591508 */  j          __construct_array

@@ -29,6 +29,7 @@ matched:
 - TriggerTankFire__4Fx_cFR7CVectorR7CVector
 - TriggerWaterHydrant__4Fx_cFR7CVector
 - TriggerWaterSplash__4Fx_cFR7CVector
+- Update__4Fx_cFP8RwCameraf
 constants:
   AddDebris__4Fx_cFR7CVectorR6RwRGBAfi+0x364: 0x0066C51C
   CreateMatFromVec__4Fx_cFP11RwMatrixTagP7CVectorP7CVector+0x4: 0x00625AE0
