@@ -53,6 +53,9 @@ extern RwInt32 _rwPluginRegistryAddPlgnStrmRightsCB(RwPluginRegistry *registry, 
                                                    RwPluginDataChunkRightsCallBack callback);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
 
+typedef RpWorldSector *(*RpWorldSectorCallBack)(RpWorldSector *sector, void *data);
+extern RpWorld *func_00389FA0(RpWorld *world, RpWorldSectorCallBack callback, void *data);
+
 extern RwModuleInfo D_0066C3D0;
 extern void _rpWorldPipelineClose(void);
 
@@ -161,4 +164,136 @@ RwBool RpWorldValidatePlugins(RpWorld *world)
     RwBool valid = TRUE;
 
     return valid;
+}
+
+enum { rpWORLDSINGLEMALLOC = 1 };
+
+typedef struct RpListedWorld
+{
+    RpWorld *world;
+    RwUInt32 memorySize;
+    RwLLLink nextEl;
+} RpListedWorld;
+
+typedef struct WorldSectorSearch
+{
+    const RpWorldSector *sector;
+    RwBool found;
+} WorldSectorSearch;
+
+static RpWorldSector *FindWorldSector(RpWorldSector *sector, void *data)
+{
+    WorldSectorSearch *search = (WorldSectorSearch *)data;
+
+    if (search->sector == sector)
+    {
+        search->found = TRUE;
+        return NULL;
+    }
+
+    return sector;
+}
+
+RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector)
+{
+    RwLinkList *list = &RWWORLDGLOBAL(worldListHead);
+    RwLLLink *cur = rwLinkListGetFirstLLLink(list);
+    RwLLLink *end = rwLinkListGetTerminator(list);
+
+    while (cur != end)
+    {
+        RpListedWorld *listedWorld = rwLLLinkGetData(cur, RpListedWorld, nextEl);
+        RpWorld *world = listedWorld->world;
+
+        if (world->object.privateFlags & rpWORLDSINGLEMALLOC)
+        {
+            if ((const RwUInt8 *)sector >= (const RwUInt8 *)world &&
+                (const RwUInt8 *)sector < (const RwUInt8 *)world + listedWorld->memorySize)
+            {
+                return world;
+            }
+        }
+        else
+        {
+            WorldSectorSearch search;
+
+            search.sector = sector;
+            search.found = FALSE;
+            func_00389FA0(world, FindWorldSector, &search);
+            if (search.found)
+            {
+                return listedWorld->world;
+            }
+        }
+
+        cur = rwLLLinkGetNext(cur);
+    }
+
+    return NULL;
+}
+
+RpWorld *RpWorldForAllClumps(RpWorld *world, RpClumpCallBack fpCallBack, void *pData)
+{
+    if (rwLinkListGetFirstLLLink(&world->clumpList) != rwLinkListGetTerminator(&world->clumpList))
+    {
+        RwLLLink *cur, *next, *term;
+
+        cur = rwLinkListGetFirstLLLink(&world->clumpList);
+        term = rwLinkListGetTerminator(&world->clumpList);
+        while (term != cur)
+        {
+            RpClump *clump = rwLLLinkGetData(cur, RpClump, inWorldLink);
+
+            next = rwLLLinkGetNext(cur);
+            if (!fpCallBack(clump, pData))
+            {
+                return world;
+            }
+            cur = next;
+        }
+    }
+
+    return world;
+}
+
+
+RpWorld *RpWorldForAllLights(RpWorld *world, RpLightCallBack fpCallBack, void *pData)
+{
+    RwLLLink *cur, *next, *term;
+
+    if (rwLinkListGetFirstLLLink(&world->directionalLightList) != rwLinkListGetTerminator(&world->directionalLightList))
+    {
+        cur = rwLinkListGetFirstLLLink(&world->directionalLightList);
+        term = rwLinkListGetTerminator(&world->directionalLightList);
+        while (term != cur)
+        {
+            RpLight *light = rwLLLinkGetData(cur, RpLight, inWorld);
+
+            next = rwLLLinkGetNext(cur);
+            if (!fpCallBack(light, pData))
+            {
+                return world;
+            }
+            cur = next;
+        }
+    }
+
+    if (rwLinkListGetFirstLLLink(&world->lightList) != rwLinkListGetTerminator(&world->lightList))
+    {
+        cur = rwLinkListGetFirstLLLink(&world->lightList);
+        term = rwLinkListGetTerminator(&world->lightList);
+        while (term != cur)
+        {
+            RpLight *light = rwLLLinkGetData(cur, RpLight, inWorld);
+
+            next = rwLLLinkGetNext(cur);
+            if (!fpCallBack(light, pData))
+            {
+                return world;
+            }
+            cur = next;
+        }
+    }
+
+    return world;
 }
