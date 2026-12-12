@@ -483,6 +483,8 @@ iSignalSema = 0x0053B8D0; // type:func
 GetAeroplaneCompStatus__14CDamageManagerCFi = 0x00162730; // type:func
 ProgressAeroplaneDamage__14CDamageManagerFUc = 0x00162970; // type:func
 ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type:func
+// Both random road-car generation paths supply the damage severity flag.
+SetRandomDamage__11CAutomobileFb = 0x00148570; // type:func
 
 // The speech-slot array initializer passes these callbacks at 0x0065AE10.
 __dt__16CAEPedSpeechSlotFv = 0x005646E0; // type:func

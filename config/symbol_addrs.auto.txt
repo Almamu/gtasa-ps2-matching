@@ -3887,6 +3887,7 @@ __dt__Q23std66__vector_deleter_LT_12CPedTaskPair_CM_Q23std25allocator_LT_12CPedT
 clear__Q23std66__vector_deleter_LT_12CPedTaskPair_CM_Q23std25allocator_LT_12CPedTaskPair_GT__GT_Fv = 0x003A6250; // type:func
 __dt__Q23std54__vector_deleter_LT_7CVector_CM_Q23std19allocator_LT_7CVector_GT__GT_Fv = 0x003A6260; // type:func
 clear__Q23std54__vector_deleter_LT_7CVector_CM_Q23std19allocator_LT_7CVector_GT__GT_Fv = 0x003A62D0; // type:func
+WriteDefaultLightingMatrix__FRC7CMatrix = 0x003A9660; // type:func
 FlagPipelineLightsChanged__Fv = 0x003AAE90; // type:func
 SetDefaultAtomicPipeline__FP8RpAtomic = 0x003AAEA0; // type:func
 func_003AAEE0 = 0x003AAEE0; // type:func
@@ -10926,6 +10927,8 @@ NumGlassEntities__6CGlass = 0x0066C1CC;
 bCreditsGoing__8CCredits = 0x0066C1E8;
 CreditsStartTime__8CCredits = 0x0066C1EC;
 skyRasterExt = 0x0066C308;
+gLightingPacketCursor = 0x0066C3E0;
+gLightingPacketQuadwordCount = 0x0066C3E4;
 meshCacheGeometryOffset = 0x0066C3E8;
 Scene = 0x0066C3F8;
 Number__14CWindModifiers = 0x0066C410;
