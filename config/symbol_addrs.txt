@@ -152,6 +152,9 @@ __ct__8CAESoundFv = 0x0056CE40; // type:func
 Stop__8CCreditsFv = 0x00322F70; // type:func
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
+// The player weapon task reports attacks to the player's group.
+PlayerHasJustAttackedSomeone__10CPlayerPedFv = 0x001A7130; // type:func
+PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
 // the power-off thread's handler, split out of 0x584C00 (j iSignalSema; nop, then padding)
 func_00584C70 = 0x00584C70; // type:func
 // Fx_c::Update dispatches to the effects manager (called at 0x00243748).
