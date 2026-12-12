@@ -36,7 +36,19 @@ enum J_DCT_METHOD
 
 struct jpeg_common_struct;
 struct jpeg_memory_mgr;
-struct jpeg_component_info;
+// 0x54-byte stride in jpeg_set_colorspace at 0x00895CC0.
+struct jpeg_component_info
+{
+    int component_id;
+    int component_index;
+    int h_samp_factor;
+    int v_samp_factor;
+    int quant_tbl_no;
+    int dc_tbl_no;
+    int ac_tbl_no;
+    char pad1c[0x38];
+};
+
 struct jpeg_scan_info;
 struct jpeg_marker_struct;
 typedef jpeg_common_struct *j_common_ptr;
@@ -153,14 +165,20 @@ struct jpeg_compress_struct
     J_COLOR_SPACE in_color_space;
     char pad2c[4];
     double input_gamma;
-    char pad38[0xc];
+    char pad38[4];
+    int num_components;
+    J_COLOR_SPACE jpeg_color_space;
     jpeg_component_info *comp_info;
     JQUANT_TBL *quant_tbl_ptrs[NUM_QUANT_TBLS];
     JHUFF_TBL *dc_huff_tbl_ptrs[NUM_HUFF_TBLS];
     JHUFF_TBL *ac_huff_tbl_ptrs[NUM_HUFF_TBLS];
     char pad78[0x40];
     J_DCT_METHOD dct_method;
-    char padbc[0x14];
+    char padbc[8];
+    boolean write_JFIF_header;
+    char padc5[7];
+    boolean write_Adobe_marker;
+    char padcd[3];
     JDIMENSION next_scanline;
     char padd4[0xc];
     JDIMENSION total_iMCU_rows;
