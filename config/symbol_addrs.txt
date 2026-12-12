@@ -271,6 +271,16 @@ D_005F7790 = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
 CdStreamShutdown__Fv = 0x00300130; // type:func
 // The streaming code calls this texture-dictionary getter at 0x002C7F28.
+// Constructor and destructor hooks passed by the world array initializer at 0x00659130.
+__dt__18CPtrListSingleLinkFv = 0x0028A860; // type:func
+__ct__18CPtrListSingleLinkFv = 0x0028A8C0; // type:func
+__ct__7CSectorFv = 0x0028AA50; // type:func
+
+// Constructor hooks passed by the model store initializer at 0x00659280.
+__ct__15CClumpModelInfoFv = 0x0028C260; // type:func
+__ct__16CWeaponModelInfoFv = 0x0028C310; // type:func
+__ct__22CDamageAtomicModelInfoFv = 0x0028C620; // type:func
+__ct__16CAtomicModelInfoFv = 0x0028C6C0; // type:func
 GetTexDictionary__14CBaseModelInfoFv = 0x002C7F50; // type:func
 // The two tables at 0x00624C80 and 0x00624CF0 classify vehicle upgrades.
 SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func

@@ -26,8 +26,12 @@ matched:
 - IsPlaneModel__10CModelInfoFi
 - __ct__13CPedModelInfoFv
 - __ct__14CTimeModelInfoFv
+- __ct__15CClumpModelInfoFv
+- __ct__16CAtomicModelInfoFv
+- __ct__16CWeaponModelInfoFv
 - __ct__17CLodTimeModelInfoFv
 - __ct__19CLodAtomicModelInfoFv
+- __ct__22CDamageAtomicModelInfoFv
 - __dt__13CPedModelInfoFv
 - __dt__14CTimeModelInfoFv
 - __dt__16CWeaponModelInfoFv
