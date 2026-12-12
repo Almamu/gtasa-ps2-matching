@@ -122,30 +122,25 @@ void cHandlingDataMgr::ConvertDataToGameUnits(tHandlingData *pHand)
 
     pHand->fOneOverMass = 1.0f / pHand->fMass;
 
-    pHand->fBuoyancyConstant = pHand->fMass * 0.008f * 100.0f / pHand->nPercentSubmerged;
 
-    pHand->fCollisionDamageMultiplier = pHand->fCollisionDamageMultiplier * HANDLING_COLLISION_DAMAGE_MASS / pHand->fMass;
+    uint32 percentSubmerged = pHand->nPercentSubmerged;
+    pHand->fBuoyancyConstant = 100.0f * (0.008f * pHand->fMass) / percentSubmerged;
 
-    uint16 nCount = 0;  // unused: libGTASA's DWARF (397, const 0)
+    pHand->fCollisionDamageMultiplier = HANDLING_COLLISION_DAMAGE_MASS * pHand->fCollisionDamageMultiplier / pHand->fMass;
 
-    // The original tests the speed on the way in and the thrust against the drag at the bottom, and works fThrust out on
-    // every pass. Android's while (fSpeed > 0.0f && fDrag > fThrust), with fThrust 0 and fDrag 100 to begin with, tests
-    // both on the way in, and a while with the second test at its bottom moves fThrust out of the loop
+    float fThrust = 0.0f;
+    float fDrag = 100.0f;
     float fSpeed = pHand->Transmission.m_fMaxVelocity;
-    float fThrust;
-    float fDrag;
-    do
+    while (fThrust < fDrag && fSpeed > 0.0f)
     {
-        if (!(fSpeed > 0.0f))
-            break;
-        fSpeed -= 0.01;
-        fThrust = pHand->Transmission.m_fEngineAcceleration * (1.0 - 5.0 / 6.0);
+        fSpeed -= 0.01f;
+        fThrust = (1.0f - 5.0f / 6.0f) * pHand->Transmission.m_fEngineAcceleration;
 
         if (pHand->fDragCoeff < 0.01f)
-            fDrag = -fSpeed * (1.0f / (pHand->fDragCoeff * (fSpeed * fSpeed) + 1.0f) - 1.0f);
+            fDrag = -fSpeed * (1.0f / (1.0f + fSpeed * (pHand->fDragCoeff * fSpeed)) - 1.0f);
         else
-            fDrag = fSpeed * fSpeed * (0.5f * pHand->fDragCoeff / GAME_AIR_RESISTANCE_MASS);
-    } while (fThrust < fDrag);
+            fDrag = (fSpeed * fSpeed) * (0.5f * pHand->fDragCoeff / GAME_AIR_RESISTANCE_MASS);
+    }
 
     if (pHand->nVehicleID == VT_RCBANDIT)
     {
@@ -171,10 +166,17 @@ void cHandlingDataMgr::ConvertDataToGameUnits(tHandlingData *pHand)
         pHand->Transmission.m_fMaxReverseVelocity = MIN(-0.2f, pHand->Transmission.m_fMaxFlatVelocity * -0.3f);
     }
 
-    if (pHand->Transmission.m_nDriveType != '4')
-        pHand->Transmission.m_fEngineAcceleration *= 0.5f;
-    else
+    switch (pHand->Transmission.m_nDriveType)
+    {
+    case '4':
         pHand->Transmission.m_fEngineAcceleration *= 0.25f;
+        break;
+    case 'F':
+    case 'R':
+    default:
+        pHand->Transmission.m_fEngineAcceleration *= 0.5f;
+        break;
+    }
 
     pHand->Transmission.InitGearRatios();
 }

@@ -1,6 +1,7 @@
 src: src/Game/Vehicles/handlingMgr.cpp
 matched:
 - ConvertBikeDataToGameUnits__16cHandlingDataMgrFP17tBikeHandlingData
+- ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData
 - FindExactWord__16cHandlingDataMgrFPcPcii
 - GetBoatPointer__16cHandlingDataMgrFUc
 - GetFlyingPointer__16cHandlingDataMgrFUc
