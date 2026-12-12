@@ -1,19 +1,38 @@
-#include <rwcore.h>
-
-#include "babinary.h"
-#include "baerr.h"
-
-#include <stdio.h>
+#include <rwplcore.h>
 #include <string.h>
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/rwstring.c#1 $";
+#include "batkreg.h"
+
+enum
+{
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwLIBRARYBUILD = 0xFFFF,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    E_RW_BADVERSION = 0x80000004,
+    E_RW_NOMEM = 0x80000013
+};
+
+extern int sprintf(char *buffer, const char *format, ...);
+extern int func_00556128(char *buffer, const char *format, void *argptr);
+extern int sscanf(const char *buffer, const char *format, ...);
+extern RwBool func_00333080(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version, RwUInt32 *build);
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+
+#define SetStringError(args) \
+    do \
+    { \
+        RegistryError error; \
+        error.pluginID = 1; \
+        error.errorCode = func_003331D8 args; \
+        func_003332A0(&error); \
+    } while (0)
+
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 /* the string readers' buffers: a streamed string is read and converted this many characters at a time */
 #define rwSTRINGSTREAMBUFFERLENGTH 64  /* real name unknown */
-
-/* The SDK's rwstring.obj (rwcore.lib, stamped 48 build 9044) has the same bytes as the game. Android's rwstring.cpp has
-   the string vector and its helpers; the string chunk functions come from the asm */
 
 typedef union RwPtrChar RwPtrChar;
 
@@ -23,7 +42,7 @@ union RwPtrChar
     const RwChar *constptrChar;
 };
 
-static const RwChar nullString[] = "";
+extern const RwChar nullString[1];
 
 static int StrICmp(const RwChar *s1, const RwChar *s2)
 {
@@ -148,23 +167,23 @@ static RwChar *StrRChr(const RwChar *s, int c)
 
 RwBool _rwStringOpen(void)
 {
-    RWSRCGLOBAL(stringFuncs).vecSprintf = (vecSprintfFunc)sprintf;
-    RWSRCGLOBAL(stringFuncs).vecVsprintf = (vecVsprintfFunc)vsprintf;
-    RWSRCGLOBAL(stringFuncs).vecStrcpy = (vecStrcpyFunc)strcpy;
-    RWSRCGLOBAL(stringFuncs).vecStrncpy = (vecStrncpyFunc)strncpy;
-    RWSRCGLOBAL(stringFuncs).vecStrcat = (vecStrcatFunc)strcat;
-    RWSRCGLOBAL(stringFuncs).vecStrncat = (vecStrncatFunc)strncat;
-    RWSRCGLOBAL(stringFuncs).vecStrrchr = (vecStrrchrFunc)StrRChr;
-    RWSRCGLOBAL(stringFuncs).vecStrchr = (vecStrchrFunc)StrChr;
-    RWSRCGLOBAL(stringFuncs).vecStrstr = (vecStrstrFunc)strstr;
-    RWSRCGLOBAL(stringFuncs).vecStrcmp = (vecStrcmpFunc)strcmp;
-    RWSRCGLOBAL(stringFuncs).vecStrncmp = (vecStrncmpFunc)strncmp;
-    RWSRCGLOBAL(stringFuncs).vecStricmp = (vecStricmpFunc)StrICmp;
-    RWSRCGLOBAL(stringFuncs).vecStrlen = (vecStrlenFunc)strlen;
-    RWSRCGLOBAL(stringFuncs).vecStrupr = (vecStruprFunc)StrUpr;
-    RWSRCGLOBAL(stringFuncs).vecStrlwr = (vecStrlwrFunc)StrLwr;
-    RWSRCGLOBAL(stringFuncs).vecStrtok = (vecStrtokFunc)strtok;
-    RWSRCGLOBAL(stringFuncs).vecSscanf = (vecSscanfFunc)sscanf;
+    RWSRCGLOBAL(stringFuncs).vecSprintf = sprintf;
+    RWSRCGLOBAL(stringFuncs).vecVsprintf = func_00556128;
+    RWSRCGLOBAL(stringFuncs).vecStrcpy = strcpy;
+    RWSRCGLOBAL(stringFuncs).vecStrncpy = strncpy;
+    RWSRCGLOBAL(stringFuncs).vecStrcat = strcat;
+    RWSRCGLOBAL(stringFuncs).vecStrncat = strncat;
+    RWSRCGLOBAL(stringFuncs).vecStrrchr = StrRChr;
+    RWSRCGLOBAL(stringFuncs).vecStrchr = StrChr;
+    RWSRCGLOBAL(stringFuncs).vecStrstr = strstr;
+    RWSRCGLOBAL(stringFuncs).vecStrcmp = strcmp;
+    RWSRCGLOBAL(stringFuncs).vecStrncmp = strncmp;
+    RWSRCGLOBAL(stringFuncs).vecStricmp = StrICmp;
+    RWSRCGLOBAL(stringFuncs).vecStrlen = strlen;
+    RWSRCGLOBAL(stringFuncs).vecStrUpr = StrUpr;
+    RWSRCGLOBAL(stringFuncs).vecStrLwr = StrLwr;
+    RWSRCGLOBAL(stringFuncs).vecStrtok = strtok;
+    RWSRCGLOBAL(stringFuncs).vecSscanf = sscanf;
 
     return TRUE;
 }
@@ -180,15 +199,20 @@ RwBool _rwStringDestroy(RwChar *string)
     return TRUE;
 }
 
-RwUInt32 _rwStringStreamGetSize(const RwChar *string)
+static inline RwUInt32 StringStreamGetSize(const RwChar *string)
 {
     if (!string)
     {
         string = nullString;
     }
 
-    /* the length with its terminator, padded to a multiple of four */
-    return (RwUInt32)((rwstrlen(string) + 4) & ~3); /* with its terminator, rounded up to 4 bytes */
+    /* Count the terminator and round up to a four-byte boundary. */
+    return (RwUInt32)((rwstrlen(string) + 4) & ~3);
+}
+
+RwUInt32 _rwStringStreamGetSize(const RwChar *string)
+{
+    return StringStreamGetSize(string);
 }
 
 const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream)
@@ -200,7 +224,7 @@ const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream)
         string = nullString;
     }
 
-    size = _rwStringStreamGetSize(string);
+    size = StringStreamGetSize(string);
 
     if (!RwStreamWriteChunkHeader(stream, rwID_STRING, size))
     {
@@ -215,12 +239,7 @@ const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream)
     return string;
 }
 
-/* Both readers are inlined into _rwStringStreamFindAndRead, their only caller, as in the original. libGTASA's DWARF
- * and line table (the same SDK code) give their shape: baseString is the pointer that walks the string (`baseString +=
- * bytesToRead` at its column) and nativeString, the start, is what they return and what UnicodeStringStreamRead frees.
- * Walking nativeString and returning baseString, as Android's text does, gives the same code on armv7 but under VC6
- * keeps the start in a register and the walker in memory, the other way round from the original (rwline2). */
-static RwChar *StringStreamRead(RwChar *nativeString, RwStream *stream, RwUInt32 length)
+static inline RwChar *StringStreamRead(RwChar *nativeString, RwStream *stream, RwUInt32 length)
 {
     char multiByteString[rwSTRINGSTREAMBUFFERLENGTH];
     RwChar *baseString;
@@ -230,7 +249,7 @@ static RwChar *StringStreamRead(RwChar *nativeString, RwStream *stream, RwUInt32
         nativeString = (RwChar *)RwMalloc(length, rwMEMHINTDUR_EVENT | rwID_STRING);
         if (!nativeString)
         {
-            RWERRORCORE((E_RW_NOMEM, length));
+            SetStringError((E_RW_NOMEM, length));
             return NULL;
         }
     }
@@ -262,7 +281,7 @@ static RwChar *StringStreamRead(RwChar *nativeString, RwStream *stream, RwUInt32
     return nativeString;
 }
 
-static RwChar *UnicodeStringStreamRead(RwChar *nativeString, RwStream *stream, RwUInt32 length)
+static inline RwChar *UnicodeStringStreamRead(RwChar *nativeString, RwStream *stream, RwUInt32 length)
 {
     RwUInt16 uniCodeString[rwSTRINGSTREAMBUFFERLENGTH];
     RwBool mallocced = FALSE;
@@ -273,7 +292,7 @@ static RwChar *UnicodeStringStreamRead(RwChar *nativeString, RwStream *stream, R
         nativeString = (RwChar *)RwMalloc(length, rwMEMHINTDUR_EVENT | rwID_STRING);
         if (!nativeString)
         {
-            RWERRORCORE((E_RW_NOMEM, length));
+            SetStringError((E_RW_NOMEM, length));
             return NULL;
         }
         mallocced = TRUE;
@@ -312,20 +331,17 @@ static RwChar *UnicodeStringStreamRead(RwChar *nativeString, RwStream *stream, R
     return nativeString;
 }
 
-/* The version test goes through a `valid` local, which libGTASA's DWARF lists (line 346, `const RwBool`, in the
-   loop's block): with the test written inline, VC6 placed the bad-version block after the readers and shared one
-   RwError slot between it and the readers' errors (rwline2) */
 RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream)
 {
     RwUInt32 type, length, version;
 
-    while (_rwStreamReadChunkHeader(stream, &type, &length, &version, NULL))
+    while (func_00333080(stream, &type, &length, &version, NULL))
     {
         const RwBool valid = (version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION);
 
         if (!valid)
         {
-            RWERRORCORE((E_RW_BADVERSION));
+            SetStringError((E_RW_BADVERSION));
             return NULL;
         }
 

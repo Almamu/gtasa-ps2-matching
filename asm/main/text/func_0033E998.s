@@ -91,7 +91,7 @@ glabel RwEngineInit
     /* 23EC3C 0033EABC DEDA0C0C */  jal        _rwMemoryClose
     /* 23EC40 0033EAC0 00000000 */   nop
   .L0033EAC4:
-    /* 23EC44 0033EAC4 ECE90C0C */  jal        func_0033A7B0
+    /* 23EC44 0033EAC4 ECE90C0C */  jal        _rwStringClose
     /* 23EC48 0033EAC8 00000000 */   nop
   .L0033EACC:
     /* 23EC4C 0033EACC 2D102002 */  daddu      $v0, $s1, $zero

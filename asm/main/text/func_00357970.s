@@ -36,11 +36,11 @@ glabel func_00357970
     /* 257B4C 003579CC 08000624 */   addiu     $a2, $zero, 0x8
     /* 257B50 003579D0 1C004010 */  beqz       $v0, .L00357A44
     /* 257B54 003579D4 10000426 */   addiu     $a0, $s0, 0x10
-    /* 257B58 003579D8 06EA0C0C */  jal        func_0033A818
+    /* 257B58 003579D8 06EA0C0C */  jal        _rwStringStreamWrite
     /* 257B5C 003579DC 2D282002 */   daddu     $a1, $s1, $zero
     /* 257B60 003579E0 18004010 */  beqz       $v0, .L00357A44
     /* 257B64 003579E4 30000426 */   addiu     $a0, $s0, 0x30
-    /* 257B68 003579E8 06EA0C0C */  jal        func_0033A818
+    /* 257B68 003579E8 06EA0C0C */  jal        _rwStringStreamWrite
     /* 257B6C 003579EC 2D282002 */   daddu     $a1, $s1, $zero
     /* 257B70 003579F0 14004010 */  beqz       $v0, .L00357A44
     /* 257B74 003579F4 1811828F */   lw        $v0, %gp_rel(skyRasterExt)($gp)
