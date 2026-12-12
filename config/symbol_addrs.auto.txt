@@ -10502,6 +10502,7 @@ ms_bRenderOutsideTunnels__9CRenderer = 0x0066BACC;
 ms_bRenderTunnels__9CRenderer = 0x0066BAD0;
 m_NumBoxes__10CTimeCycle = 0x0066BAE0;
 m_CurrentStoredValue__10CTimeCycle = 0x0066BAE4;
+m_FogReduction__10CTimeCycle = 0x0066BAE8;
 m_ExtraColour__10CTimeCycle = 0x0066BAEC;
 m_ExtraColourWeatherType__10CTimeCycle = 0x0066BAF0;
 m_bExtraColourOn__10CTimeCycle = 0x0066BAF4;
