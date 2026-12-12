@@ -19,7 +19,7 @@ dlabel __vt__5CHeli
     /* 55C7E4 0065C664 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55C7E8 0065C668 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55C7EC 0065C66C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
-    /* 55C7F0 0065C670 C0B42F00 */ .word func_002FB4C0
+    /* 55C7F0 0065C670 C0B42F00 */ .word ProcessControl__5CHeliFv
     /* 55C7F4 0065C674 40E52400 */ .word ProcessCollision__9CPhysicalFv
     /* 55C7F8 0065C678 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55C7FC 0065C67C 10FC2400 */ .word TestCollision__9CPhysicalFb

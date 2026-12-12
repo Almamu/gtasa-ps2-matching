@@ -12,6 +12,7 @@ matched:
 - PreRender__5CHeliFv
 - Pre_SearchLightCone__5CHeliFv
 - ProcessControlInputs__5CHeliFUc
+- ProcessControl__5CHeliFv
 - ProcessFlyingCarStuff__5CHeliFv
 - RenderAllHeliSearchLights__5CHeliFv
 - Render__5CHeliFv
@@ -27,4 +28,6 @@ matched:
 - nullsub_428__Fv
 constants:
   PreRender__5CHeliFv+0x29c: 0x00667564
+  ProcessControl__5CHeliFv+0x6cc: 0x0064DCC0
+  ProcessControl__5CHeliFv+0xa94: 0x00667560
   Render__5CHeliFv+0x10c: 0x00667568
