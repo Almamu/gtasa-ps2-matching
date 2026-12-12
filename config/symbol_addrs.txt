@@ -286,6 +286,9 @@ Init__10CSkidmarksFv = 0x002CFF30; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
 
+// CWaterCannons::UpdateOne, which inlines the stream input update in both paths.
+UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector = 0x00303250; // type:func
+
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
 
