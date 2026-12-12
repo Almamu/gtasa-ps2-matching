@@ -15,11 +15,11 @@ glabel func_004FFC88
     /* 3FFE10 004FFC90 1000B07F */  sq         $s0, 0x10($sp)
     /* 3FFE14 004FFC94 2D808000 */  daddu      $s0, $a0, $zero
     /* 3FFE18 004FFC98 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 3FFE1C 004FFC9C 6200043C */  lui        $a0, %hi(D_00627280)
+    /* 3FFE1C 004FFC9C 6200043C */  lui        $a0, %hi(_rpUVAnimDictSchema)
     /* 3FFE20 004FFCA0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 3FFE24 004FFCA4 84D382AF */  sw         $v0, %gp_rel(D_00668574)($gp)
     /* 3FFE28 004FFCA8 CAF4130C */  jal        func_004FD328
-    /* 3FFE2C 004FFCAC 80728424 */   addiu     $a0, $a0, %lo(D_00627280)
+    /* 3FFE2C 004FFCAC 80728424 */   addiu     $a0, $a0, %lo(_rpUVAnimDictSchema)
     /* 3FFE30 004FFCB0 4415848F */  lw         $a0, %gp_rel(D_0066C734)($gp)
     /* 3FFE34 004FFCB4 05008010 */  beqz       $a0, .L004FFCCC
     /* 3FFE38 004FFCB8 2D100002 */   daddu     $v0, $s0, $zero

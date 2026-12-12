@@ -25,12 +25,12 @@ glabel func_004FE758
     /* 3FE908 004FE788 CEDE0C0C */  jal        RwStreamRead
     /* 3FE90C 004FE78C 2001B4E7 */   swc1      $f20, 0x120($sp)
     /* 3FE910 004FE790 03004014 */  bnez       $v0, .L004FE7A0
-    /* 3FE914 004FE794 6200043C */   lui       $a0, %hi(D_00627280)
+    /* 3FE914 004FE794 6200043C */   lui       $a0, %hi(_rpUVAnimDictSchema)
     /* 3FE918 004FE798 68000010 */  b          .L004FE93C
     /* 3FE91C 004FE79C 2D100000 */   daddu     $v0, $zero, $zero
   .L004FE7A0:
     /* 3FE920 004FE7A0 BAF5130C */  jal        func_004FD6E8
-    /* 3FE924 004FE7A4 80728424 */   addiu     $a0, $a0, %lo(D_00627280)
+    /* 3FE924 004FE7A4 80728424 */   addiu     $a0, $a0, %lo(_rpUVAnimDictSchema)
     /* 3FE928 004FE7A8 2F004010 */  beqz       $v0, .L004FE868
     /* 3FE92C 004FE7AC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3FE930 004FE7B0 72F6130C */  jal        func_004FD9C8

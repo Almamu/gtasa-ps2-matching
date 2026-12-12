@@ -991,28 +991,15 @@ bool CStreaming::HasVehicleUpgradeLoaded(int32 modelId)
     return hasLoaded;
 }
 
-// Android's, with the PC's TXD arm and txd references written from the asm. size is the sector count and the byte
-// length is `size * CDSTREAM_SECTOR_SIZE` at each use, as libGTASA's location list has it (`size` in r1 for the GetCdSize() load only).
-// The `index >= RESOURCE_ID_TXD &&` that vanishes from the bytes keeps the parent's CTxdStore::GetTxd a call (the copy
-// at 408340): the logging compiler scores that site weighted=100 with it and 64 without, against inlT=74. Android's
-// pHasLoaded in the model arm's tail gives `mov al, [flags]; test al, 6; lea ecx, [info]` and the colouring order
-// (pStream edi, the byte length ebp, index * 20 ebx), and in the tail's SetStatus it keeps the status store ahead of
-// the GetCdSize() load. cl also emits the inline copies of CBaseModelInfo::SetAlpha and
-// CAnimManager::GetAnimationBlock (406df0, 406f90) for this function.
-// 2026-11-17: the TXD arm is written like the model arm, the parent test's failure as the else of the success path.
-// The early return ahead of the flags test is gone; with this shape the second arm's IsFlagSet/AddToList also
-// takes Android's pHasLoaded. pHasLoaded at the RequestModel and GetCdSize() sites still spills it to a stack slot
 bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
 {
     CBaseModelInfo *pModelInfo;
     CStreamingInfo *pHasLoaded = &ms_aInfoForModel[index];
     RwMemory memInfo;
-    int32 size;
-    bool fail = false, rt;  // fail is unused (libGTASA's DWARF: const 0)
-
-    size = pHasLoaded->GetCdSize();
+    bool rt;
+    int32 size = pHasLoaded->GetCdSize() * CDSTREAM_SECTOR_SIZE;
     memInfo.start = (RwUInt8 *)pBuffer;
-    memInfo.length = size * CDSTREAM_SECTOR_SIZE;
+    memInfo.length = size;
 
     RwStream *pStream = _rwStreamInitialize(&gStreamingStream, FALSE, rwSTREAMMEMORY, rwSTREAMREAD, &memInfo);
 
@@ -1028,6 +1015,7 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
             if (animBlockIndex != -1)
                 CAnimManager::AddAnimBlockRef(animBlockIndex);
 
+            CMemoryMgr::PushMemId(8);
             CTxdStore::SetCurrentTxd(pModelInfo->GetTexDictionary());
 
             if (pModelInfo->GetRwModelType() == rpATOMIC)
@@ -1050,13 +1038,15 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
             }
             else
             {
-                if (pModelInfo->GetModelType() == MI_TYPE_PED)
-                {
-                }
+                // TODO(#731): Recover the original use of the model-type query at 0x002C2108.
+                pModelInfo->GetModelType();
                 rt = CFileLoader::LoadClumpFile(pStream, index);
             }
 
-            if (ms_aInfoForModel[index].GetStatus() != STRINFO_LOADING_LARGEFILE)
+            CMemoryMgr::PopMemId();
+            ms_memoryUsed = StreamingMemoryUsed();
+
+            if (pHasLoaded->GetStatus() != STRINFO_LOADING_LARGEFILE)
             {
                 CTxdStore::RemoveRefWithoutDelete(pModelInfo->GetTexDictionary());
                 if (animBlockIndex != -1)
@@ -1065,11 +1055,10 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
                     rt = AddToLoadedVehiclesList(index);
             }
 
-            if (!rt)
+            if (rt == false)
             {
                 RemoveModel(index);
-                // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2832).
-                // ms_aInfoForModel[index] for Android's pHasLoaded, which then takes a stack slot
+
                 RequestModel(index, ms_aInfoForModel[index].GetFlags());
                 RwStreamClose(pStream, &memInfo);
                 return false;
@@ -1078,8 +1067,7 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
         else
         {
             RemoveModel(index);
-            // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2832).
-            // ms_aInfoForModel[index] for Android's pHasLoaded, which then takes a stack slot
+
             RequestModel(index, ms_aInfoForModel[index].GetFlags());
             RwStreamClose(pStream, &memInfo);
             return false;
@@ -1087,29 +1075,31 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
     }
     else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
     {
-        int32 txd = index - RESOURCE_ID_TXD;
-        int32 parent = CTxdStore::GetParentTxdSlot(txd);
+        int32 parent = CTxdStore::GetParentTxdSlot(index - RESOURCE_ID_TXD);
 
         if (parent == -1 || CTxdStore::GetTxd(parent))
         {
-            if (!ms_aInfoForModel[index].IsFlagSet(STRFLAG_DONTDELETE | STRFLAG_MISSION_REQUIRED |
-                                                   STRFLAG_FORCE_LOAD) &&
-                !IsTxdUsedByRequestedModels(txd))
+            if (ms_aInfoForModel[index].IsFlagSet(STRFLAG_DONTDELETE | STRFLAG_MISSION_REQUIRED |
+                                                   STRFLAG_FORCE_LOAD) == 0 &&
+                IsTxdUsedByRequestedModels(index - RESOURCE_ID_TXD) == false)
             {
                 RemoveModel(index);
                 RwStreamClose(pStream, &memInfo);
                 return false;
             }
+            CMemoryMgr::PushMemId(11);
             if (ms_bLoadingBigModel)
             {
-                rt = CTxdStore::StartLoadTxd(txd, pStream);
+                rt = CTxdStore::StartLoadTxd(index - RESOURCE_ID_TXD, pStream);
                 if (rt)
-                    ms_aInfoForModel[index].SetStatus(STRINFO_LOADING_LARGEFILE);
+                    pHasLoaded->SetStatus(STRINFO_LOADING_LARGEFILE);
             }
             else
-                rt = CTxdStore::LoadTxd(txd, pStream);
+                rt = CTxdStore::LoadTxd(index - RESOURCE_ID_TXD, pStream);
+            CMemoryMgr::PopMemId();
+            ms_memoryUsed = StreamingMemoryUsed();
 
-            if (!rt)
+            if (rt == false)
             {
                 RemoveModel(index);
                 RequestModel(index, ms_aInfoForModel[index].GetFlags());
@@ -1127,11 +1117,13 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
     }
     else if (index >= RESOURCE_ID_COL && index < RESOURCE_ID_IPL)
     {
-        if (!CColStore::LoadCol(index - RESOURCE_ID_COL, (uint8 *)pBuffer, size * CDSTREAM_SECTOR_SIZE))
+        CMemoryMgr::PushMemId(12);
+        rt = CColStore::LoadCol(index - RESOURCE_ID_COL, (uint8 *)pBuffer, size);
+        CMemoryMgr::PopMemId();
+        if (rt == false)
         {
             RemoveModel(index);
-            // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2832).
-            // ms_aInfoForModel[index] for Android's pHasLoaded, which then takes a stack slot
+
             RequestModel(index, ms_aInfoForModel[index].GetFlags());
             RwStreamClose(pStream, &memInfo);
             return false;
@@ -1139,11 +1131,13 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
     }
     else if (index >= RESOURCE_ID_IPL && index < RESOURCE_ID_DAT)
     {
-        if (!CIplStore::LoadIpl(index - RESOURCE_ID_IPL, (uint8 *)pBuffer, size * CDSTREAM_SECTOR_SIZE))
+        CMemoryMgr::PushMemId(12);
+        rt = CIplStore::LoadIpl(index - RESOURCE_ID_IPL, (uint8 *)pBuffer, size);
+        CMemoryMgr::PopMemId();
+        if (rt == false)
         {
             RemoveModel(index);
-            // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2832).
-            // ms_aInfoForModel[index] for Android's pHasLoaded, which then takes a stack slot
+
             RequestModel(index, ms_aInfoForModel[index].GetFlags());
             RwStreamClose(pStream, &memInfo);
             return false;
@@ -1151,27 +1145,35 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
     }
     else if (index >= RESOURCE_ID_DAT && index < RESOURCE_ID_IFP)
     {
+        CMemoryMgr::PushMemId(12);
         ThePaths.LoadPathFindData(pStream, index - RESOURCE_ID_DAT);
+        CMemoryMgr::PopMemId();
     }
     else if (index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR)
     {
-        if (!pHasLoaded->IsFlagSet(STRFLAG_DONTDELETE | STRFLAG_MISSION_REQUIRED | STRFLAG_FORCE_LOAD) &&
-            !AreAnimsUsedByRequestedModels(index - RESOURCE_ID_IFP))
+        if (ms_aInfoForModel[index].IsFlagSet(STRFLAG_DONTDELETE | STRFLAG_MISSION_REQUIRED | STRFLAG_FORCE_LOAD) == 0 &&
+            AreAnimsUsedByRequestedModels(index - RESOURCE_ID_IFP) == false)
         {
             RemoveModel(index);
             RwStreamClose(pStream, &memInfo);
             return false;
         }
+        CMemoryMgr::PushMemId(13);
         CAnimManager::LoadAnimFile(pStream, true, NULL);
         CAnimManager::CreateAnimAssocGroups();
+        CMemoryMgr::PopMemId();
     }
     else if (index >= RESOURCE_ID_RRR && index < RESOURCE_ID_SCM)
     {
-        CVehicleRecording::Load(pStream, index - RESOURCE_ID_RRR, size * CDSTREAM_SECTOR_SIZE);
+        CMemoryMgr::PushMemId(13);
+        CVehicleRecording::Load(pStream, index - RESOURCE_ID_RRR, size);
+        CMemoryMgr::PopMemId();
     }
     else if (index >= RESOURCE_ID_SCM)
     {
+        CMemoryMgr::PushMemId(14);
         CTheScripts::StreamedScripts.LoadStreamedScript(pStream, index - RESOURCE_ID_SCM);
+        CMemoryMgr::PopMemId();
     }
 
     RwStreamClose(pStream, &memInfo);
@@ -1192,7 +1194,7 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
                 pHasLoaded->AddToList(ms_pStartLoadedList);
         }
     }
-    else if (index < RESOURCE_ID_COL || (index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR) ||
+    else if ((index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL) || (index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR) ||
              index >= RESOURCE_ID_SCM)
     {
         if (!pHasLoaded->IsFlagSet(STRFLAG_DONTDELETE | STRFLAG_MISSION_REQUIRED))
@@ -1200,12 +1202,7 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
     }
 
     if (pHasLoaded->GetStatus() != STRINFO_LOADING_LARGEFILE)
-    {
         pHasLoaded->SetStatus(STRINFO_LOADED);
-        // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2832).
-        // ms_aInfoForModel[index] for Android's pHasLoaded, which then takes a stack slot
-        ms_memoryUsed += ms_aInfoForModel[index].GetCdSize() * CDSTREAM_SECTOR_SIZE;
-    }
 
     return true;
 }

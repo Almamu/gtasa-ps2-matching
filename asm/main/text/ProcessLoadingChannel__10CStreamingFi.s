@@ -154,7 +154,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2F3C 002C2DBC 0000E28E */  lw         $v0, 0x0($s7)
     /* 1C2F40 002C2DC0 2D284002 */  daddu      $a1, $s2, $zero
     /* 1C2F44 002C2DC4 C01A0300 */  sll        $v1, $v1, 11
-    /* 1C2F48 002C2DC8 C4070B0C */  jal        func_002C1F10
+    /* 1C2F48 002C2DC8 C4070B0C */  jal        ConvertBufferToObject__10CStreamingFPci
     /* 1C2F4C 002C2DCC 21204300 */   addu      $a0, $v0, $v1
     /* 1C2F50 002C2DD0 06002392 */  lbu        $v1, 0x6($s1)
     /* 1C2F54 002C2DD4 04000224 */  addiu      $v0, $zero, 0x4
