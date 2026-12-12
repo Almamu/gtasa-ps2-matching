@@ -1,0 +1,10 @@
+src: src/Game/jpeg/jpeg_input_controller_overlay.cpp
+matched:
+- consume_markers
+- func_0089AC00
+- jpeg_input_finish_pass
+- jpeg_input_initial_setup
+- jpeg_input_per_scan_setup
+- jpeg_input_start_pass
+- latch_quant_tables
+- reset_input_controller
