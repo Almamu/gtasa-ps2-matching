@@ -25,17 +25,17 @@ glabel func_004FF230
     /* 3FF3E0 004FF260 2D880000 */   daddu     $s1, $zero, $zero
     /* 3FF3E4 004FF264 01000224 */  addiu      $v0, $zero, 0x1
     /* 3FF3E8 004FF268 07000211 */  beq        $t0, $v0, .L004FF288
-    /* 3FF3EC 004FF26C 6200023C */   lui       $v0, %hi(D_006272E8)
+    /* 3FF3EC 004FF26C 6200023C */   lui       $v0, %hi(_rpUVAnimParamInterpolatorInfo)
     /* 3FF3F0 004FF270 0A000010 */  b          .L004FF29C
     /* 3FF3F4 004FF274 00000000 */   nop
   .L004FF278:
-    /* 3FF3F8 004FF278 6200023C */  lui        $v0, %hi(D_006272B8)
+    /* 3FF3F8 004FF278 6200023C */  lui        $v0, %hi(_rpUVAnimLinearInterpolatorInfo)
     /* 3FF3FC 004FF27C 2D300000 */  daddu      $a2, $zero, $zero
     /* 3FF400 004FF280 03000010 */  b          .L004FF290
-    /* 3FF404 004FF284 B872448C */   lw        $a0, %lo(D_006272B8)($v0)
+    /* 3FF404 004FF284 B872448C */   lw        $a0, %lo(_rpUVAnimLinearInterpolatorInfo)($v0)
   .L004FF288:
     /* 3FF408 004FF288 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3FF40C 004FF28C E872448C */  lw         $a0, %lo(D_006272E8)($v0)
+    /* 3FF40C 004FF28C E872448C */  lw         $a0, %lo(_rpUVAnimParamInterpolatorInfo)($v0)
   .L004FF290:
     /* 3FF410 004FF290 3E030F0C */  jal        RtAnimAnimationCreate
     /* 3FF414 004FF294 00000000 */   nop
@@ -43,7 +43,7 @@ glabel func_004FF230
   .L004FF29C:
     /* 3FF41C 004FF29C 16002012 */  beqz       $s1, .L004FF2F8
     /* 3FF420 004FF2A0 8200033C */   lui       $v1, %hi(D_008251F4)
-    /* 3FF424 004FF2A4 4415848F */  lw         $a0, %gp_rel(D_0066C734)($gp)
+    /* 3FF424 004FF2A4 4415848F */  lw         $a0, %gp_rel(_rpUVAnimCustomDataFreeList)($gp)
     /* 3FF428 004FF2A8 F451628C */  lw         $v0, %lo(D_008251F4)($v1)
     /* 3FF42C 004FF2AC 0300053C */  lui        $a1, (0x30135 >> 16)
     /* 3FF430 004FF2B0 09F84000 */  jalr       $v0

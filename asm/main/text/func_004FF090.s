@@ -16,7 +16,7 @@ glabel func_004FF090
     /* 3FF21C 004FF09C 0300053C */  lui        $a1, (0x30135 >> 16)
     /* 3FF220 004FF0A0 2D888000 */  daddu      $s1, $a0, $zero
     /* 3FF224 004FF0A4 F451628C */  lw         $v0, %lo(D_008251F4)($v1)
-    /* 3FF228 004FF0A8 4415848F */  lw         $a0, %gp_rel(D_0066C734)($gp)
+    /* 3FF228 004FF0A8 4415848F */  lw         $a0, %gp_rel(_rpUVAnimCustomDataFreeList)($gp)
     /* 3FF22C 004FF0AC 2000B07F */  sq         $s0, 0x20($sp)
     /* 3FF230 004FF0B0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 3FF234 004FF0B4 09F84000 */  jalr       $v0
