@@ -6,11 +6,19 @@ matched:
 - GetBoatAtomicObjectCB__FP8RwObjectPv
 - GetComponentWorldPosition__5CBoatFiR7CVector
 - IsComponentPresent__5CBoatCFi
+- PreRender__5CBoatFv
 - ProcessControlInputs__5CBoatFUc
+- ProcessControl__5CBoatFv
 - ProcessOpenDoor__5CBoatFP4CPedUiUiUif
 - PruneWakeTrail__5CBoatFv
+- Render__5CBoatFv
 - SetModelIndex__5CBoatFUi
 - SetupModelNodes__5CBoatFv
 - Teleport__5CBoatF7CVectorUc
 - __ct__5CBoatFiUc
 - __dt__5CBoatFv
+constants:
+  KeepWaterOutIndices: 0x0068AB70
+  KeepWaterOutVertices: 0x0068AB80
+  PreRender__5CBoatFv+0x534: 0x005F7D10
+  ProcessControl__5CBoatFv+0xca4: 0x005F7D20

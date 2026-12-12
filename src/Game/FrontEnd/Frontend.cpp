@@ -606,6 +606,143 @@ void CMenuManager::SkipEmptyGallerySlots(int8 direction)
     }
 }
 
+// The PS2 pause menu draws its eight section headings in two centred rows.
+void CMenuManager::RenderHeadingOptionsMenu(bool8)
+{
+    if (!(CurrentScreen == SCR_MAP || CurrentScreen == SCR_GALLERY || CurrentScreen == 38) || !InOptionsMenu)
+    {
+        if (!m_field35)
+        {
+
+            if (!m_fieldf4)
+            {
+                CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
+                CFont::SetEdge(2);
+                CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+                CFont::SetScaleLang(0.5f, 0.9f);
+                CFont::SetOrientation(FO_LEFT);
+
+                const float spacing = 20.0f;
+                float firstRowWidth = spacing * 3.0f +
+                    (CFont::GetStringWidth(TheText.Get("FEH_STA"), false, false) +
+                     (CFont::GetStringWidth(TheText.Get("FEH_MAP"), false, false) +
+                      (CFont::GetStringWidth(TheText.Get("FEH_LOA"), false, false) +
+                       CFont::GetStringWidth(TheText.Get("FEH_BRI"), false, false))));
+                float secondRowWidth = spacing * 3.0f +
+                    (CFont::GetStringWidth(TheText.Get("FEH_DIS"), false, false) +
+                     (CFont::GetStringWidth(TheText.Get("FEH_GAL"), false, false) +
+                      (CFont::GetStringWidth(TheText.Get("FEH_CON"), false, false) +
+                       CFont::GetStringWidth(TheText.Get("FEH_AUD"), false, false))));
+
+                float loadX = (DEFAULT_SCREEN_WIDTH - firstRowWidth) / 2.0f;
+                float controllerX = (DEFAULT_SCREEN_WIDTH - secondRowWidth) / 2.0f;
+                float briefX = spacing + (loadX + CFont::GetStringWidth(TheText.Get("FEH_LOA"), false, false));
+                float mapX = spacing + (briefX + CFont::GetStringWidth(TheText.Get("FEH_BRI"), false, false));
+                float statsX = spacing + (mapX + CFont::GetStringWidth(TheText.Get("FEH_MAP"), false, false));
+                float audioX = spacing + (controllerX + CFont::GetStringWidth(TheText.Get("FEH_CON"), false, false));
+                float galleryX = spacing + (audioX + CFont::GetStringWidth(TheText.Get("FEH_AUD"), false, false));
+                float displayX = spacing + (galleryX + CFont::GetStringWidth(TheText.Get("FEH_GAL"), false, false));
+                CFont::GetStringWidth(TheText.Get("FEH_DIS"), false, false);
+
+                // These lookups are present in retail even though their returned title is unused.
+                switch (m_fieldps2_178)
+                {
+                case 2:
+                    TheText.Get("FEH_BRI");
+                    break;
+                case 3:
+                    TheText.Get("FEH_MAP");
+                    break;
+                case 4:
+                    TheText.Get("FEH_STA");
+                    break;
+                case 5:
+                    TheText.Get("FEH_CON");
+                    break;
+                case 6:
+                    TheText.Get("FEH_AUD");
+                    break;
+                case 7:
+                    TheText.Get("FEH_GAL");
+                    break;
+                case 8:
+                    TheText.Get("FEH_DIS");
+                    break;
+                default:
+                    TheText.Get("FEH_LOA");
+                    break;
+                }
+
+                CFont::SetEdge(2);
+                CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+
+                int firstRowY = DEFAULT_SCREEN_HEIGHT - 65;
+                int secondRowY = firstRowY + 20;
+
+                if (m_fieldps2_178 == 1)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(loadX, static_cast<float>(firstRowY), TheText.Get("FEH_LOA"));
+
+                if (m_fieldps2_178 == 2)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(briefX, static_cast<float>(firstRowY), TheText.Get("FEH_BRI"));
+
+                if (m_fieldps2_178 == 3)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(mapX, static_cast<float>(firstRowY), TheText.Get("FEH_MAP"));
+
+                if (m_fieldps2_178 == 4)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(statsX, static_cast<float>(firstRowY), TheText.Get("FEH_STA"));
+
+                if (m_fieldps2_178 == 5)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(controllerX, static_cast<float>(secondRowY), TheText.Get("FEH_CON"));
+
+                if (m_fieldps2_178 == 6)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(audioX, static_cast<float>(secondRowY), TheText.Get("FEH_AUD"));
+
+                if (m_fieldps2_178 == 7)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(galleryX, static_cast<float>(secondRowY), TheText.Get("FEH_GAL"));
+
+                if (m_fieldps2_178 == 8)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(displayX, static_cast<float>(secondRowY), TheText.Get("FEH_DIS"));
+
+                CFont::SetEdge(0);
+            }
+
+            if (m_fieldps2_176)
+            {
+                CSprite2d::DrawRect(CRect(DEFAULT_SCREEN_WIDTH - 4.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
+                                   CRGBA(225, 225, 225, 255));
+                CSprite2d::DrawRect(CRect(0.0f, 0.0f, 4.0f, DEFAULT_SCREEN_HEIGHT), CRGBA(225, 225, 225, 255));
+                CSprite2d::DrawRect(CRect(0.0f, DEFAULT_SCREEN_HEIGHT - 4.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
+                                   CRGBA(225, 225, 225, 255));
+                CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, 4.0f), CRGBA(225, 225, 225, 255));
+            }
+        }
+    }
+}
+
 // The PS2's (0x234460): the gallery (PrintGallery) and its picture (screen 38, once the card answers) drawn from here,
 // the questions' subtitles in the standard font, the save slots' names from the card, the PS2's options' values,
 // three sliders, the page headers (RenderHeadingOptionsMenu) and the memory card screens' messages

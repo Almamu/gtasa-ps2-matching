@@ -4,6 +4,7 @@
 #include "Game.h"
 #include "Camera.h"
 #include "Clock.h"
+#include "CodeOverlay.h"
 #include "FileMgr.h"
 #include "Fire.h"
 #include "LoadMonitor.h"
@@ -233,8 +234,11 @@ void CGame::ReInitGameObjectVariables()
 
     CWanted::InitialiseStaticVariables();
 
-    TheCamera.Init();
-    TheCamera.SetRwCamera(Scene.camera);
+    if (!FrontEndMenuManager.WantsToLoad)
+    {
+        TheCamera.Init();
+        TheCamera.SetRwCamera(Scene.camera);
+    }
 
     CSkidmarks::Clear();
     CWeather::Init();
@@ -254,7 +258,7 @@ void CGame::ReInitGameObjectVariables()
     CCarCtrl::ReInit();
     ThePaths.ReInit();
 
-    CTimeCycle::Initialise(false);
+    CTimeCycle::Initialise(true);
 
     CPopCycle::Initialise();
 
@@ -277,11 +281,12 @@ void CGame::ReInitGameObjectVariables()
     CGlass::Init();
     gbLARiots = gbLARiots_NoPoliceCars = false;
 
+    CMemoryMgr::PushMemId(0x13);
     CTheScripts::Init();
-
+    LoadCodeOverlay("init.pm", _overlay_load);
     CMenuSystem::Initialise();
-
     CGangs::Initialise();
+    CMemoryMgr::PopMemId();
 
     CTimer::Initialise();
 
@@ -308,7 +313,6 @@ void CGame::ReInitGameObjectVariables()
     g_interiorMan.Init();
     g_procObjMan.Init();
     g_waterCreatureMan.Init();
-    g_realTimeShadowMan.Init();
     CStreaming::RemoveInappropriatePedModels();
 
     AudioEngine.ResetStatistics();
@@ -338,8 +342,6 @@ void CGame::ReloadIPLs()
 // 7258887293). PC's bodies have nothing of their own that could hold them.
 void CGame::ShutDownForRestart()
 {
-    D3DPoolsSetEnabled(0);
-
     CVehicleRecording::ShutDown();
 
     CMovingThings::Shutdown();
@@ -347,7 +349,11 @@ void CGame::ShutDownForRestart()
     for (Int16 C = 0; C < WORLD_MAX_PLAYERS; C++)
         CWorld::Players[C].Clear();
 
-    memset(CTheZones::ZonesVisited, 0, sizeof(CTheZones::ZonesVisited));
+    for (int32 i = 0; i < ZONES_VISITED_GRID_SIZE; i++)
+    {
+        for (int32 j = 0; j < ZONES_VISITED_GRID_SIZE; j++)
+            CTheZones::ZonesVisited[i][j] = false;
+    }
 
     CTheScripts::UndoBuildingSwaps();
     CTheScripts::UndoEntityInvisibilitySettings();
@@ -386,15 +392,13 @@ void CGame::ShutDownForRestart()
     g_boneNodeMan.Reset();
     g_ikChainMan.Reset();
 
-    g_realTimeShadowMan.Exit();
-
     CTheZones::ResetZonesRevealed();
     CEntryExitManager::ShutdownForRestart();
     CShopping::ShutdownForRestart();
     CTagManager::ShutdownForRestart();
     CStuntJumpManager::ShutdownForRestart();
 
-    TidyUpMemory(false, false);
+    TidyUpMemory(true, false);
 
     CVehicle::ms_forceVehicleLightsOff = false;
 }
@@ -478,11 +482,15 @@ void CGame::InitialiseWhenRestarting()
     D3DPoolsSetEnabled(1);
 }
 
+// Real name unknown. Spreads the model and pool memory relocation work across frames (0x002449A0).
+void TidyUpMemoryPerFrame();
+
 void CGame::Process()
 {
     uint32 millisecondTimer;
 
     CPad::UpdatePads();
+    TidyUpMemoryPerFrame();
 
     g_LoadMonitor.BeginFrame();
 
@@ -513,11 +521,15 @@ void CGame::Process()
 
         CWeather::Update();
 
+        CMemoryMgr::PushMemId(0x13);
         CTheScripts::Process();
+        CMemoryMgr::PopMemId();
 
         CCollision::Update();
 
+        CMemoryMgr::PushMemId(0x1D);
         ThePaths.UpdateStreaming(false);
+        CMemoryMgr::PopMemId();
 
         CTrain::UpdateTrains();
 
@@ -588,10 +600,7 @@ void CGame::Process()
         if (g_InterestingEvents.IsActive())
             g_InterestingEvents.ScanForNearbyEntities();
 
-        if (replayNotInProgress())
-            TheCamera.Process();
-        else
-            TheCamera.ProcessFade();
+        TheCamera.Process();
 
         CCullZones::Update();
 
@@ -613,35 +622,35 @@ void CGame::Process()
 
         CPlantMgr::Update(TheCamera.GetPosition());
 
+        CMemoryMgr::PushMemId(0x14);
         CCustomBuildingRenderer::Update();
+        if (millisecondTimer < GAME_STREAMING_BUSY_TIME)
+            CCarCtrl::GenerateRandomCars();
 
-        CVector vecShadowDir(
-            CTimeCycle::m_fShadowFrontX[CTimeCycle::m_CurrentStoredValue] * GAME_STENCIL_SHADOW_DIR_SCALE,
-            CTimeCycle::m_fShadowFrontY[CTimeCycle::m_CurrentStoredValue] * GAME_STENCIL_SHADOW_DIR_SCALE,
-            GAME_STENCIL_SHADOW_DIR_Z);
-        SetStencilShadowLightDirection(vecShadowDir);
+        CRoadBlocks::GenerateRoadBlocks();
+        CCarCtrl::RemoveDistantCars();
+        CCarCtrl::RemoveCarsIfThePoolGetsFull();
+        CMemoryMgr::PopMemId();
 
-        CStencilShadows__Process(TheCamera.GetPosition());
-
-        // the PS2 has no CReplay: the PC's replay test/call here is gone
-        {
-            if (millisecondTimer < GAME_STREAMING_BUSY_TIME)
-                CCarCtrl::GenerateRandomCars();
-
-            CRoadBlocks::GenerateRoadBlocks();
-            CCarCtrl::RemoveDistantCars();
-            CCarCtrl::RemoveCarsIfThePoolGetsFull();
-        }
-
+        CMemoryMgr::PushMemId(0x17);
         g_fx.Update(TheCamera.m_pRwCamera, CTimer::GetTimeStepInSeconds());
+        CMemoryMgr::PopMemId();
 
+        CMemoryMgr::PushMemId(0x19);
         g_breakMan.Update(CTimer::ms_fTimeStep);
+        CMemoryMgr::PopMemId();
 
+        CMemoryMgr::PushMemId(0x1A);
         g_interiorMan.Update();
+        CMemoryMgr::PopMemId();
 
+        CMemoryMgr::PushMemId(0x1B);
         g_procObjMan.Update();
+        CMemoryMgr::PopMemId();
 
+        CMemoryMgr::PushMemId(0x1C);
         g_waterCreatureMan.Update(CTimer::GetTimeStepInSeconds());
+        CMemoryMgr::PopMemId();
     }
 
     CWaterLevel::PreRenderWater();
@@ -1121,6 +1130,116 @@ void CGame::TidyUpMemory(bool bMoveTextures, bool bWait)
     }
 
     CMemoryMgr::SetRestrictMemoryMove(true);
+}
+
+void TidyUpMemoryPerFrame()
+{
+    static int32 modelIndex;
+    static int32 animationIndex;
+    static int32 textureIndex;
+    static int32 buildingIndex;
+    static int32 dummyIndex;
+
+    gNumMemMoved = 0;
+    RwTexDictionary *pTextureDictionary = NULL;
+
+    int32 i;
+    for (i = 0; i < 10; i++)
+    {
+        CBaseModelInfo *pModelInfo;
+        do
+        {
+            pModelInfo = CModelInfo::GetModelInfo(modelIndex++);
+            if (modelIndex >= NUM_MODEL_INFOS)
+                modelIndex = 0;
+        } while (pModelInfo == NULL);
+
+        TidyUpModelInfo(pModelInfo, false);
+    }
+
+    for (i = 0; i < 10; i++)
+    {
+        CBuildingPool &buildingPool = CPools::GetBuildingPool();
+        int32 attempts = 0;
+        CBuilding *pBuilding;
+        do
+        {
+            pBuilding = buildingPool.GetSlot(buildingIndex++);
+            if (buildingIndex >= buildingPool.GetSize())
+                buildingIndex = 0;
+
+            if (++attempts > 1000)
+            {
+                pBuilding = NULL;
+                break;
+            }
+        } while (!pBuilding || !pBuilding->GetRwObject());
+
+        if (!pBuilding)
+            break;
+
+        TidyUpModelInfo2(pBuilding, false);
+    }
+
+    for (i = 0; i < 10; i++)
+    {
+        CDummyPool &dummyPool = CPools::GetDummyPool();
+        int32 attempts = 0;
+        CDummy *pDummy;
+        do
+        {
+            pDummy = dummyPool.GetSlot(dummyIndex++);
+            if (dummyIndex >= dummyPool.GetSize())
+                dummyIndex = 0;
+
+            if (++attempts > 1000)
+            {
+                pDummy = NULL;
+                break;
+            }
+        } while (!pDummy || !pDummy->GetRwObject());
+
+        if (!pDummy)
+            break;
+
+        TidyUpModelInfo2(pDummy, false);
+    }
+
+    for (i = 0; i < 3; i++)
+    {
+        if (gNumMemMoved > 80)
+            break;
+
+        int32 attempts = 0;
+        do
+        {
+            // Retail retains the previous dictionary when this slot is empty (0x00244DD0).
+            if (CTxdStore::IsValidSlot(textureIndex))
+                pTextureDictionary = CTxdStore::GetTxd(textureIndex);
+
+            textureIndex++;
+            if (textureIndex >= TXDSTORE_SIZE)
+                textureIndex = 0;
+
+            if (++attempts > 1000)
+                break;
+        } while (pTextureDictionary == NULL);
+
+        if (!pTextureDictionary)
+            break;
+
+        RwTexDictionaryForAllTextures(pTextureDictionary, MoveTextureMemoryCB, NULL);
+    }
+
+    CAnimBlendHierarchy *pHierarchy;
+    do
+    {
+        pHierarchy = CAnimManager::GetAnimation(animationIndex++);
+        if (animationIndex >= NUM_ANIMATIONS)
+            animationIndex = 0;
+    } while (pHierarchy == NULL);
+
+    pHierarchy->MoveMemory();
 }
 
 // PC-only stub with no name or use in any source (was FAKEMATCH #2911; closed as unimprovable, maintainer 2026-11-19)

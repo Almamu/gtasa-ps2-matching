@@ -115,7 +115,7 @@ glabel Process_FollowCar_SA__4CCamFRC7CVectorfffb
     /* 109F88 00209E08 0800A214 */  bne        $a1, $v0, .L00209E2C
     /* 109F8C 00209E0C 00000000 */   nop
     /* 109F90 00209E10 C8084396 */  lhu        $v1, 0x8C8($s2)
-    /* 109F94 00209E14 54C68287 */  lh         $v0, %gp_rel(D_00667844)($gp)
+    /* 109F94 00209E14 54C68287 */  lh         $v0, %gp_rel(HARRIER_NOZZLE_SWITCH_LIMIT__6CPlane)($gp)
     /* 109F98 00209E18 2A106200 */  slt        $v0, $v1, $v0
     /* 109F9C 00209E1C 03004014 */  bnez       $v0, .L00209E2C
     /* 109FA0 00209E20 2D808000 */   daddu     $s0, $a0, $zero

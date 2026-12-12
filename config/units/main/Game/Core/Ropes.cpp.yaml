@@ -15,6 +15,7 @@ matched:
 - Shutdown__6CRopesFv
 - UpdateWeightInRope__5CRopeF7CVectorfP7CVector
 - Update__6CRopesFv
+- __ct__5CRopeFv
 constants:
   CreateHookObjectForRope__5CRopeFv+0x28: 0x006506E0
   CreateRopeForSwatPed__6CRopesFRC7CVector+0x18: 0x0066C438

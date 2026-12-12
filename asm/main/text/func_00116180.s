@@ -487,7 +487,7 @@ glabel RenderStoredShadows__8CShadowsFv
     /* 169F8 00116878 180053C4 */  lwc1       $f19, 0x18($v0)
     /* 169FC 0011687C 31004990 */  lbu        $t1, 0x31($v0)
     /* 16A00 00116880 28004B8C */  lw         $t3, 0x28($v0)
-    /* 16A04 00116884 0862040C */  jal        CastRealTimeShadowSectorList__8CShadowsFR8CPtrListffffP7CVectorffffsUcUcUcffPP10CPolyBunchP15CRealTimeShadowPUc
+    /* 16A04 00116884 0862040C */  jal        CastRealTimeShadowSectorList__8CShadowsFR8CPtrListffffP7CVectorffffsUcUcUcffPP10CPolyBunchP15CCutsceneShadowPUc
     /* 16A08 00116888 C6A30046 */   mov.s     $f15, $f20
     /* 16A0C 0011688C 46000010 */  b          .L001169A8
     /* 16A10 00116890 00000000 */   nop

@@ -1018,7 +1018,7 @@ glabel SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVecto
     /* 1FEEAC 002FED2C E404AFC7 */  lwc1       $f15, 0x4E4($sp)
     /* 1FEEB0 002FED30 0005A627 */  addiu      $a2, $sp, 0x500
     /* 1FEEB4 002FED34 00888244 */  mtc1       $v0, $f17
-    /* 1FEEB8 002FED38 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
+    /* 1FEEB8 002FED38 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CCutsceneShadowb
     /* 1FEEBC 002FED3C 01000B24 */   addiu     $t3, $zero, 0x1
   .L002FED40:
     /* 1FEEC0 002FED40 C000BFDF */  ld         $ra, 0xC0($sp)

@@ -370,6 +370,7 @@ SECTIONS
         build/asm/fileload/data/data/D_008979E0.rodata.s.o(.rodata);
         build/asm/fileload/data/data/D_00897A20.rodata.s.o(.rodata);
         build/asm/fileload/data/data/D_00897A90.rodata.s.o(.rodata);
+        build/asm/fileload/data/data/D_00897AA4.rodata.s.o(.rodata);
         build/asm/fileload/data/data/jtbl_00897B00.rodata.s.o(.rodata);
         build/asm/fileload/data/data/jtbl_00897B30.rodata.s.o(.rodata);
         build/asm/fileload/data/data/jtbl_00897B60.rodata.s.o(.rodata);

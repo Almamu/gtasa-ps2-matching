@@ -386,7 +386,7 @@ glabel RenderHighDetailWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPa
     /* 854D0 00185350 01000424 */  addiu      $a0, $zero, 0x1
     /* 854D4 00185354 C000A727 */  addiu      $a3, $sp, 0xC0
     /* 854D8 00185358 B000AA27 */  addiu      $t2, $sp, 0xB0
-    /* 854DC 0018535C 8023060C */  jal        func_00188E00
+    /* 854DC 0018535C 8023060C */  jal        QueueWaterRenderEntry__Fsii7CRenParii7CRenParii7CRenPar7CRenPar
     /* 854E0 00185360 2D580000 */   daddu     $t3, $zero, $zero
     /* 854E4 00185364 00000000 */  nop
   .L00185368:
