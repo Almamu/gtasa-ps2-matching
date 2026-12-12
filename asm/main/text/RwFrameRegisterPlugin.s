@@ -16,9 +16,9 @@ glabel RwFrameRegisterPlugin
     /* 23FE8C 0033FD0C 2D50C000 */  daddu      $t2, $a2, $zero
     /* 23FE90 0033FD10 2D58E000 */  daddu      $t3, $a3, $zero
     /* 23FE94 0033FD14 2D480001 */  daddu      $t1, $t0, $zero
-    /* 23FE98 0033FD18 6000043C */  lui        $a0, %hi(D_006003B8)
+    /* 23FE98 0033FD18 6000043C */  lui        $a0, %hi(frameTKList)
     /* 23FE9C 0033FD1C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23FEA0 0033FD20 B8038424 */  addiu      $a0, $a0, %lo(D_006003B8)
+    /* 23FEA0 0033FD20 B8038424 */  addiu      $a0, $a0, %lo(frameTKList)
     /* 23FEA4 0033FD24 2D284000 */  daddu      $a1, $v0, $zero
     /* 23FEA8 0033FD28 2D306000 */  daddu      $a2, $v1, $zero
     /* 23FEAC 0033FD2C 2D384001 */  daddu      $a3, $t2, $zero

@@ -18,18 +18,18 @@ glabel func_0033F580
     /* 23F714 0033F594 0000BFFF */   sd        $ra, 0x0($sp)
     /* 23F718 0033F598 9800308E */  lw         $s0, 0x98($s1)
     /* 23F71C 0033F59C 07000012 */  beqz       $s0, .L0033F5BC
-    /* 23F720 0033F5A0 6000043C */   lui       $a0, %hi(D_006003B8)
+    /* 23F720 0033F5A0 6000043C */   lui       $a0, %hi(frameTKList)
     /* 23F724 0033F5A4 2D200002 */  daddu      $a0, $s0, $zero
   .L0033F5A8:
     /* 23F728 0033F5A8 E6FF0C0C */  jal        func_0033FF98
     /* 23F72C 0033F5AC 9C00108E */   lw        $s0, 0x9C($s0)
     /* 23F730 0033F5B0 FDFF0056 */  bnel       $s0, $zero, .L0033F5A8
     /* 23F734 0033F5B4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 23F738 0033F5B8 6000043C */  lui        $a0, %hi(D_006003B8)
+    /* 23F738 0033F5B8 6000043C */  lui        $a0, %hi(frameTKList)
   .L0033F5BC:
     /* 23F73C 0033F5BC 2D282002 */  daddu      $a1, $s1, $zero
     /* 23F740 0033F5C0 76E30C0C */  jal        _rwPluginRegistryDeInitObject
-    /* 23F744 0033F5C4 B8038424 */   addiu     $a0, $a0, %lo(D_006003B8)
+    /* 23F744 0033F5C4 B8038424 */   addiu     $a0, $a0, %lo(frameTKList)
     /* 23F748 0033F5C8 03002392 */  lbu        $v1, 0x3($s1)
     /* 23F74C 0033F5CC 03006330 */  andi       $v1, $v1, 0x3
     /* 23F750 0033F5D0 08006010 */  beqz       $v1, .L0033F5F4

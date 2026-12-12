@@ -64,7 +64,7 @@ glabel func_0033EEE0
     /* 23F124 0033EFA4 A00051AE */  sw         $s1, 0xA0($s2)
     /* 23F128 0033EFA8 9800508E */  lw         $s0, 0x98($s2)
     /* 23F12C 0033EFAC 0F000052 */  beql       $s0, $zero, .L0033EFEC
-    /* 23F130 0033EFB0 6000103C */   lui       $s0, %hi(D_006003B8)
+    /* 23F130 0033EFB0 6000103C */   lui       $s0, %hi(frameTKList)
     /* 23F134 0033EFB4 2D200002 */  daddu      $a0, $s0, $zero
   .L0033EFB8:
     /* 23F138 0033EFB8 B8FB0C0C */  jal        func_0033EEE0
@@ -79,10 +79,10 @@ glabel func_0033EEE0
     /* 23F15C 0033EFDC 9C00108E */  lw         $s0, 0x9C($s0)
     /* 23F160 0033EFE0 F5FF0016 */  bnez       $s0, .L0033EFB8
     /* 23F164 0033EFE4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 23F168 0033EFE8 6000103C */  lui        $s0, %hi(D_006003B8)
+    /* 23F168 0033EFE8 6000103C */  lui        $s0, %hi(frameTKList)
   .L0033EFEC:
     /* 23F16C 0033EFEC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 23F170 0033EFF0 B8031026 */  addiu      $s0, $s0, %lo(D_006003B8)
+    /* 23F170 0033EFF0 B8031026 */  addiu      $s0, $s0, %lo(frameTKList)
     /* 23F174 0033EFF4 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 23F178 0033EFF8 2D200002 */   daddu     $a0, $s0, $zero
     /* 23F17C 0033EFFC 2D200002 */  daddu      $a0, $s0, $zero

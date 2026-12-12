@@ -12,10 +12,10 @@ nonmatching func_0033FD48, 0x24
 glabel func_0033FD48
     /* 23FEC8 0033FD48 2D288000 */  daddu      $a1, $a0, $zero
     /* 23FECC 0033FD4C F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 23FED0 0033FD50 6000043C */  lui        $a0, %hi(D_006003B8)
+    /* 23FED0 0033FD50 6000043C */  lui        $a0, %hi(frameTKList)
     /* 23FED4 0033FD54 0000BFFF */  sd         $ra, 0x0($sp)
     /* 23FED8 0033FD58 44E30C0C */  jal        _rwPluginRegistryGetPluginOffset
-    /* 23FEDC 0033FD5C B8038424 */   addiu     $a0, $a0, %lo(D_006003B8)
+    /* 23FEDC 0033FD5C B8038424 */   addiu     $a0, $a0, %lo(frameTKList)
     /* 23FEE0 0033FD60 0000BFDF */  ld         $ra, 0x0($sp)
     /* 23FEE4 0033FD64 0800E003 */  jr         $ra
     /* 23FEE8 0033FD68 1000BD27 */   addiu     $sp, $sp, 0x10

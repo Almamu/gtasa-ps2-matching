@@ -144,7 +144,7 @@ glabel func_0033B300
     /* 23B67C 0033B4FC 2110C402 */  addu       $v0, $s6, $a0
     /* 23B680 0033B500 0E006004 */  bltz       $v1, .L0033B53C
     /* 23B684 0033B504 000051AC */   sw        $s1, 0x0($v0)
-    /* 23B688 0033B508 6CC7828F */  lw         $v0, %gp_rel(D_0066795C)($gp)
+    /* 23B688 0033B508 6CC7828F */  lw         $v0, %gp_rel(_rwFrameListDirtyListUpdate)($gp)
     /* 23B68C 0033B50C 07004010 */  beqz       $v0, .L0033B52C
     /* 23B690 0033B510 80100300 */   sll       $v0, $v1, 2
     /* 23B694 0033B514 2D282002 */  daddu      $a1, $s1, $zero
@@ -196,11 +196,11 @@ glabel func_0033B300
     /* 23B728 0033B5A8 2D100000 */   daddu     $v0, $zero, $zero
   .L0033B5AC:
     /* 23B72C 0033B5AC 0E006018 */  blez       $v1, .L0033B5E8
-    /* 23B730 0033B5B0 6000113C */   lui       $s1, %hi(D_006003B8)
+    /* 23B730 0033B5B0 6000113C */   lui       $s1, %hi(frameTKList)
     /* 23B734 0033B5B4 2D800000 */  daddu      $s0, $zero, $zero
   .L0033B5B8:
     /* 23B738 0033B5B8 0000628E */  lw         $v0, 0x0($s3)
-    /* 23B73C 0033B5BC B8032426 */  addiu      $a0, $s1, %lo(D_006003B8)
+    /* 23B73C 0033B5BC B8032426 */  addiu      $a0, $s1, %lo(frameTKList)
     /* 23B740 0033B5C0 2D28E002 */  daddu      $a1, $s7, $zero
     /* 23B744 0033B5C4 21100202 */  addu       $v0, $s0, $v0
     /* 23B748 0033B5C8 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks

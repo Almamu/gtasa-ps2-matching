@@ -24,11 +24,11 @@ glabel func_0033B808
     /* 23B9B4 0033B834 18106200 */  mult       $v0, $v1, $v0
     /* 23B9B8 0033B838 0F006018 */  blez       $v1, .L0033B878
     /* 23B9BC 0033B83C 10005124 */   addiu     $s1, $v0, 0x10
-    /* 23B9C0 0033B840 6000143C */  lui        $s4, %hi(D_006003B8)
+    /* 23B9C0 0033B840 6000143C */  lui        $s4, %hi(frameTKList)
     /* 23B9C4 0033B844 2D980000 */  daddu      $s3, $zero, $zero
   .L0033B848:
     /* 23B9C8 0033B848 0000428E */  lw         $v0, 0x0($s2)
-    /* 23B9CC 0033B84C B8038426 */  addiu      $a0, $s4, %lo(D_006003B8)
+    /* 23B9CC 0033B84C B8038426 */  addiu      $a0, $s4, %lo(frameTKList)
     /* 23B9D0 0033B850 01001026 */  addiu      $s0, $s0, 0x1
     /* 23B9D4 0033B854 21106202 */  addu       $v0, $s3, $v0
     /* 23B9D8 0033B858 0000458C */  lw         $a1, 0x0($v0)

@@ -679,6 +679,12 @@ _rwColorOpen = 0x003331A8; // type:func
 _rwColorClose = 0x003331C0; // type:func
 colorModule = 0x0066C200; // size:0x8
 
+// RenderWare frame streaming controls.
+RwFrameListSetAutoUpdate = 0x0033B628; // type:func
+RwFrameSetStreamAlwaysCallBack = 0x0033B668; // type:func
+frameTKList = 0x006003B8; // size:0x18
+_rwFrameListDirtyListUpdate = 0x0066795C; // type:s32
+
 // RenderWare error module.
 func_003331D8 = 0x003331D8; // type:func
 _rwErrorOpen = 0x00333218; // type:func
