@@ -5,3 +5,4 @@ matched:
 - _sceMpegPeepBit
 - _sceMpegWaitIpuIdle
 - _waitIpuIdle
+- flushMacroblockBits

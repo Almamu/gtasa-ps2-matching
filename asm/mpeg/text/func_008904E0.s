@@ -259,7 +259,7 @@ glabel func_008904E0
     /* 2EE8 00890868 9001028E */  lw         $v0, 0x190($s0)
     /* 2EEC 0089086C 04004010 */  beqz       $v0, .L00890880
     /* 2EF0 00890870 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2EF4 00890874 3844220C */  jal        func_008910E0
+    /* 2EF4 00890874 3844220C */  jal        flushMacroblockBits
     /* 2EF8 00890878 01000524 */   addiu     $a1, $zero, 0x1
     /* 2EFC 0089087C 0000638E */  lw         $v1, 0x0($s3)
   .L00890880:

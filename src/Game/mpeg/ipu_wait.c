@@ -95,3 +95,9 @@ void _sceMpegFlushBuf(MpegIpuWaitState *state, unsigned int count)
     state->bits = bits;
     state->bitCount = 32;
 }
+
+/* The macroblock decoder has its own copy of the SDK's _flushBuf. */
+void flushMacroblockBits(MpegIpuWaitState *state, unsigned int count)
+{
+    _sceMpegFlushBuf(state, count);
+}
