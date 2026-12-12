@@ -406,7 +406,7 @@ void CEscalator::Update()
         if ((TheCamera.GetPosition() - SpriteCenter).Magnitude() < SpriteSize + ESCALATOR_ACTIVATE_DIST)
         {
             if (CPools::GetObjectPool().GetNoOfFreeSpaces() >
-                NumBiggerStepsNeeded1 + NumNormalStepsNeeded + NumBiggerStepsNeeded2 + ESCALATOR_FREE_OBJECTS)
+                NumNormalStepsNeeded + NumBiggerStepsNeeded1 + NumBiggerStepsNeeded2 + ESCALATOR_FREE_OBJECTS)
             {
                 bActive = true;
                 StepShift = 0.0f;
@@ -420,7 +420,7 @@ void CEscalator::Update()
                         pSteps[C]->ObjectCreatedBy = GAME_OBJECT;
                     }
                 }
-                for (C = 0; C < NumBiggerStepsNeeded2 + NumBiggerStepsNeeded1; C++)
+                for (C = 0; C < NumBiggerStepsNeeded1 + NumBiggerStepsNeeded2; C++)
                 {
                     pSteps[NumNormalStepsNeeded + C] = new CObject(MI_ESCALATORSTEP8, true);
                     if (pSteps[NumNormalStepsNeeded + C])
@@ -441,16 +441,14 @@ void CEscalator::Update()
 
         if (bGoingDown)
         {
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
-            // NewStepShift (both) isn't in libGTASA's DWARF; Android updates StepShift in place
-            // (1300 bytes differ)
-            float NewStepShift = StepShift - StepShiftChange + 1.0f;
-            StepShift = NewStepShift - (Int32)NewStepShift;
+            StepShift -= StepShiftChange;
+            StepShift += 1.0f;
+            StepShift -= (Int32)StepShift;
         }
         else
         {
-            float NewStepShift = StepShift + StepShiftChange;
-            StepShift = NewStepShift - (Int32)NewStepShift;
+            StepShift += StepShiftChange;
+            StepShift -= (Int32)StepShift;
         }
 
         for (C = 0; C < NumNormalStepsNeeded; C++)
@@ -458,7 +456,7 @@ void CEscalator::Update()
             CVector Coors, MoveSpeed;
             CVector Diff = Point3 - Point2;
             Diff.Normalise();
-            MoveSpeed = Diff * ESCALATOR_STEP_SPEED;
+            MoveSpeed = Diff * (ESCALATOR_STEP_LENGTH * StepShiftSpeed);
             if (bGoingDown)
                 MoveSpeed = -MoveSpeed;
 
@@ -479,10 +477,10 @@ void CEscalator::Update()
         for (C = 0; C < NumBiggerStepsNeeded1; C++)
         {
             CVector Coors, MoveSpeed;
-            Int32 StepC = NumNormalStepsNeeded + C;
+            Int32 StepC = C + NumNormalStepsNeeded;
             CVector Diff = Point2 - Point1;
             Diff.Normalise();
-            MoveSpeed = Diff * ESCALATOR_STEP_SPEED;
+            MoveSpeed = Diff * (ESCALATOR_STEP_LENGTH * StepShiftSpeed);
             if (bGoingDown)
                 MoveSpeed = -MoveSpeed;
 
@@ -503,10 +501,10 @@ void CEscalator::Update()
         for (C = 0; C < NumBiggerStepsNeeded2; C++)
         {
             CVector Coors, MoveSpeed;
-            Int32 StepC = NumNormalStepsNeeded + NumBiggerStepsNeeded1 + C;
+            Int32 StepC = C + NumNormalStepsNeeded + NumBiggerStepsNeeded1;
             CVector Diff = Point4 - Point3;
             Diff.Normalise();
-            MoveSpeed = Diff * ESCALATOR_STEP_SPEED;
+            MoveSpeed = Diff * (ESCALATOR_STEP_LENGTH * StepShiftSpeed);
             if (bGoingDown)
                 MoveSpeed = -MoveSpeed;
 
