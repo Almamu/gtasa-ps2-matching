@@ -1002,7 +1002,7 @@ bool CStreaming::HasVehicleUpgradeLoaded(int32 modelId)
 // 2026-11-17: the TXD arm is written like the model arm, the parent test's failure as the else of the success path.
 // The early return ahead of the flags test is gone; with this shape the second arm's IsFlagSet/AddToList also
 // takes Android's pHasLoaded. pHasLoaded at the RequestModel and GetCdSize() sites still spills it to a stack slot
-bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index, int32 ch)
+bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index)
 {
     CBaseModelInfo *pModelInfo;
     CStreamingInfo *pHasLoaded = &ms_aInfoForModel[index];
@@ -1313,7 +1313,7 @@ bool CStreaming::ProcessLoadingChannel(int32 ch)
                 if (index < RESOURCE_ID_IPL || index >= RESOURCE_ID_DAT)
                     MakeSpaceFor(size * CDSTREAM_SECTOR_SIZE);
 
-                ConvertBufferToObject(&ms_pStreamingBuffer[ch][ms_channel[ch].bufferOffset[i] * CDSTREAM_SECTOR_SIZE], index, ch);
+                ConvertBufferToObject(&ms_pStreamingBuffer[ch][ms_channel[ch].bufferOffset[i] * CDSTREAM_SECTOR_SIZE], index);
 
                 if (ms_aInfoForModel[index].GetStatus() == STRINFO_LOADING_LARGEFILE)
                 {
