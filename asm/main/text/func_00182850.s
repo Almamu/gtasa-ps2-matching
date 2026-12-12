@@ -347,7 +347,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 82EB4 00182D34 00080046 */  add.s      $f0, $f1, $f0
     /* 82EB8 00182D38 06B30046 */  mov.s      $f12, $f22
     /* 82EBC 00182D3C CEEB140C */  jal        cosf
-    /* 82EC0 00182D40 B00280E7 */   swc1      $f0, %gp_rel(D_0066B4A0)($gp)
+    /* 82EC0 00182D40 B00280E7 */   swc1      $f0, %gp_rel(TextureShiftU)($gp)
     /* 82EC4 00182D44 A33D023C */  lui        $v0, (0x3DA3D70A >> 16)
     /* 82EC8 00182D48 0AD74234 */  ori        $v0, $v0, (0x3DA3D70A & 0xFFFF)
     /* 82ECC 00182D4C 00188244 */  mtc1       $v0, $f3
@@ -359,7 +359,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 82EE4 00182D64 FF1F4230 */  andi       $v0, $v0, 0x1FFF
     /* 82EE8 00182D68 00080046 */  add.s      $f0, $f1, $f0
     /* 82EEC 00182D6C 04004004 */  bltz       $v0, .L00182D80
-    /* 82EF0 00182D70 B40280E7 */   swc1      $f0, %gp_rel(D_0066B4A4)($gp)
+    /* 82EF0 00182D70 B40280E7 */   swc1      $f0, %gp_rel(TextureShiftV)($gp)
     /* 82EF4 00182D74 00008244 */  mtc1       $v0, $f0
     /* 82EF8 00182D78 08000010 */  b          .L00182D9C
     /* 82EFC 00182D7C A0008046 */   cvt.s.w   $f2, $f0
@@ -377,7 +377,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 82F24 00182DA4 00088244 */  mtc1       $v0, $f1
     /* 82F28 00182DA8 C89D80C7 */  lwc1       $f0, %gp_rel(D_00664FB8)($gp)
     /* 82F2C 00182DAC 820D0246 */  mul.s      $f22, $f1, $f2
-    /* 82F30 00182DB0 B80280E7 */  swc1       $f0, %gp_rel(D_0066B4A8)($gp)
+    /* 82F30 00182DB0 B80280E7 */  swc1       $f0, %gp_rel(TextureShiftSecondU)($gp)
     /* 82F34 00182DB4 CEEB140C */  jal        cosf
     /* 82F38 00182DB8 06B30046 */   mov.s     $f12, $f22
     /* 82F3C 00182DBC 193F023C */  lui        $v0, (0x3F19999A >> 16)
@@ -392,7 +392,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 82F60 00182DE0 00180046 */  add.s      $f0, $f3, $f0
     /* 82F64 00182DE4 E09D95C7 */  lwc1       $f21, %gp_rel(D_00664FD0)($gp)
     /* 82F68 00182DE8 D240150C */  jal        rand
-    /* 82F6C 00182DEC BC0280E7 */   swc1      $f0, %gp_rel(D_0066B4AC)($gp)
+    /* 82F6C 00182DEC BC0280E7 */   swc1      $f0, %gp_rel(TextureShiftSecondV)($gp)
     /* 82F70 00182DF0 00088244 */  mtc1       $v0, $f1
     /* 82F74 00182DF4 E09D94C7 */  lwc1       $f20, %gp_rel(D_00664FD0)($gp)
     /* 82F78 00182DF8 60088046 */  cvt.s.w    $f1, $f1
@@ -459,7 +459,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 83064 00182EE4 00000000 */  nop
     /* 83068 00182EE8 36000146 */  c.le.s     $f0, $f1
     /* 8306C 00182EEC 05000145 */  bc1t       .L00182F04
-    /* 83070 00182EF0 C80283A3 */   sb        $v1, %gp_rel(D_0066B4B8)($gp)
+    /* 83070 00182EF0 C80283A3 */   sb        $v1, %gp_rel(WaterColor)($gp)
     /* 83074 00182EF4 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 83078 00182EF8 00080344 */  mfc1       $v1, $f1
     /* 8307C 00182EFC 07000010 */  b          .L00182F1C
@@ -498,7 +498,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 830F0 00182F70 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 830F4 00182F74 00008244 */  mtc1       $v0, $f0
     /* 830F8 00182F78 CB028393 */  lbu        $v1, %gp_rel(D_0066B4BA + 0x1)($gp)
-    /* 830FC 00182F7C C8028693 */  lbu        $a2, %gp_rel(D_0066B4B8)($gp)
+    /* 830FC 00182F7C C8028693 */  lbu        $a2, %gp_rel(WaterColor)($gp)
     /* 83100 00182F80 C9028593 */  lbu        $a1, %gp_rel(D_0066B4B9)($gp)
     /* 83104 00182F84 00010224 */  addiu      $v0, $zero, 0x100
     /* 83108 00182F88 CA028493 */  lbu        $a0, %gp_rel(D_0066B4BA)($gp)
@@ -509,8 +509,8 @@ glabel RenderWater__11CWaterLevelFv
     /* 8311C 00182F9C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 83120 00182FA0 00000344 */  mfc1       $v1, $f0
     /* 83124 00182FA4 00000000 */  nop
-    /* 83128 00182FA8 BC9D83AF */  sw         $v1, %gp_rel(D_00664FAC)($gp)
-    /* 8312C 00182FAC BC9D838F */  lw         $v1, %gp_rel(D_00664FAC)($gp)
+    /* 83128 00182FA8 BC9D83AF */  sw         $v1, %gp_rel(AlphaSecond)($gp)
+    /* 8312C 00182FAC BC9D838F */  lw         $v1, %gp_rel(AlphaSecond)($gp)
     /* 83130 00182FB0 23104300 */  subu       $v0, $v0, $v1
     /* 83134 00182FB4 001A0300 */  sll        $v1, $v1, 8
     /* 83138 00182FB8 1A006200 */  div        $zero, $v1, $v0
@@ -824,7 +824,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 835D4 00183454 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 835D8 00183458 00080344 */  mfc1       $v1, $f1
     /* 835DC 0018345C 08000010 */  b          .L00183480
-    /* 835E0 00183460 C80283A3 */   sb        $v1, %gp_rel(D_0066B4B8)($gp)
+    /* 835E0 00183460 C80283A3 */   sb        $v1, %gp_rel(WaterColor)($gp)
   .L00183464:
     /* 835E4 00183464 41080046 */  sub.s      $f1, $f1, $f0
     /* 835E8 00183468 0080023C */  lui        $v0, (0x80000000 >> 16)
@@ -832,7 +832,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 835F0 00183470 00080344 */  mfc1       $v1, $f1
     /* 835F4 00183474 00000000 */  nop
     /* 835F8 00183478 25186200 */  or         $v1, $v1, $v0
-    /* 835FC 0018347C C80283A3 */  sb         $v1, %gp_rel(D_0066B4B8)($gp)
+    /* 835FC 0018347C C80283A3 */  sb         $v1, %gp_rel(WaterColor)($gp)
   .L00183480:
     /* 83600 00183480 03000106 */  bgez       $s0, .L00183490
     /* 83604 00183484 03111000 */   sra       $v0, $s0, 4
@@ -922,7 +922,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 83738 001835B8 25186200 */  or         $v1, $v1, $v0
     /* 8373C 001835BC CB0283A3 */  sb         $v1, %gp_rel(D_0066B4BA + 0x1)($gp)
   .L001835C0:
-    /* 83740 001835C0 C8028593 */  lbu        $a1, %gp_rel(D_0066B4B8)($gp)
+    /* 83740 001835C0 C8028593 */  lbu        $a1, %gp_rel(WaterColor)($gp)
     /* 83744 001835C4 C9028493 */  lbu        $a0, %gp_rel(D_0066B4B9)($gp)
     /* 83748 001835C8 CA028393 */  lbu        $v1, %gp_rel(D_0066B4BA)($gp)
     /* 8374C 001835CC CB028293 */  lbu        $v0, %gp_rel(D_0066B4BA + 0x1)($gp)

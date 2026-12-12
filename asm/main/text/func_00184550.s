@@ -92,14 +92,14 @@ glabel RenderQueuedDetailedWaterTriangle__Fii7CRenParii7CRenParii7CRenPariiii
     /* 847FC 0018467C 00188244 */  mtc1       $v0, $f3
     /* 84800 00184680 20008046 */  cvt.s.w    $f0, $f0
     /* 84804 00184684 B89D8293 */  lbu        $v0, %gp_rel(D_00664FA8)($gp)
-    /* 84808 00184688 B00281C7 */  lwc1       $f1, %gp_rel(D_0066B4A0)($gp)
+    /* 84808 00184688 B00281C7 */  lwc1       $f1, %gp_rel(TextureShiftU)($gp)
     /* 8480C 0018468C 02180046 */  mul.s      $f0, $f3, $f0
     /* 84810 00184690 00000146 */  add.s      $f0, $f0, $f1
     /* 84814 00184694 00108844 */  mtc1       $t0, $f2
     /* 84818 00184698 64000046 */  .word      0x46000064                    # cvt.w.s    $f1, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 8481C 0018469C A0108046 */  cvt.s.w    $f2, $f2
     /* 84820 001846A0 60088046 */  cvt.s.w    $f1, $f1
-    /* 84824 001846A4 B40284C7 */  lwc1       $f4, %gp_rel(D_0066B4A4)($gp)
+    /* 84824 001846A4 B40284C7 */  lwc1       $f4, %gp_rel(TextureShiftV)($gp)
     /* 84828 001846A8 82180246 */  mul.s      $f2, $f3, $f2
     /* 8482C 001846AC C0110446 */  add.s      $f7, $f2, $f4
     /* 84830 001846B0 01000146 */  sub.s      $f0, $f0, $f1
@@ -114,15 +114,15 @@ glabel RenderQueuedDetailedWaterTriangle__Fii7CRenParii7CRenParii7CRenPariiii
     /* 84850 001846D0 0AD74234 */  ori        $v0, $v0, (0x3D23D70A & 0xFFFF)
     /* 84854 001846D4 00188244 */  mtc1       $v0, $f3
     /* 84858 001846D8 20008046 */  cvt.s.w    $f0, $f0
-    /* 8485C 001846DC BC9D8293 */  lbu        $v0, %gp_rel(D_00664FAC)($gp)
-    /* 84860 001846E0 B80281C7 */  lwc1       $f1, %gp_rel(D_0066B4A8)($gp)
+    /* 8485C 001846DC BC9D8293 */  lbu        $v0, %gp_rel(AlphaSecond)($gp)
+    /* 84860 001846E0 B80281C7 */  lwc1       $f1, %gp_rel(TextureShiftSecondU)($gp)
     /* 84864 001846E4 02180046 */  mul.s      $f0, $f3, $f0
     /* 84868 001846E8 00000146 */  add.s      $f0, $f0, $f1
     /* 8486C 001846EC 00108844 */  mtc1       $t0, $f2
     /* 84870 001846F0 64000046 */  .word      0x46000064                    # cvt.w.s    $f1, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 84874 001846F4 A0108046 */  cvt.s.w    $f2, $f2
     /* 84878 001846F8 60088046 */  cvt.s.w    $f1, $f1
-    /* 8487C 001846FC BC0284C7 */  lwc1       $f4, %gp_rel(D_0066B4AC)($gp)
+    /* 8487C 001846FC BC0284C7 */  lwc1       $f4, %gp_rel(TextureShiftSecondV)($gp)
     /* 84880 00184700 82180246 */  mul.s      $f2, $f3, $f2
     /* 84884 00184704 C0110446 */  add.s      $f7, $f2, $f4
     /* 84888 00184708 01000146 */  sub.s      $f0, $f0, $f1
@@ -195,7 +195,7 @@ glabel RenderQueuedDetailedWaterTriangle__Fii7CRenParii7CRenParii7CRenPariiii
   .L00184808:
     /* 84988 00184808 133F033C */  lui        $v1, (0x3F13B646 >> 16)
     /* 8498C 0018480C 46B66434 */  ori        $a0, $v1, (0x3F13B646 & 0xFFFF)
-    /* 84990 00184810 C8028393 */  lbu        $v1, %gp_rel(D_0066B4B8)($gp)
+    /* 84990 00184810 C8028393 */  lbu        $v1, %gp_rel(WaterColor)($gp)
     /* 84994 00184814 00088444 */  mtc1       $a0, $f1
     /* 84998 00184818 04006004 */  bltz       $v1, .L0018482C
     /* 8499C 0018481C 42200300 */   srl       $a0, $v1, 1
