@@ -81,6 +81,7 @@ matched:
 - SetHeliOrientation__11CAutomobileFf
 - SetModelIndex__11CAutomobileFUi
 - SetPanelDamage__11CAutomobileF7ePanelsb
+- SetRandomDamage__11CAutomobileFb
 - SetTaxiLight__11CAutomobileFb
 - SetTotalDamage__11CAutomobileFb
 - SetTowLink__11CAutomobileFP8CVehicleb
