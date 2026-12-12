@@ -100,6 +100,8 @@ unit's `flags` entry when the retail code needs different options. The build pas
 matcher needs a separate symbol before it can place one of those literals.
 A read-only section filled by one function’s jump-table entries receives a local object symbol. The matcher checks
 the relocated table bytes and records its placement by the reference from that function.
+A sized local object covering a complete small-BSS section retains its local linkage. The matcher accounts for the
+EE object’s initial GP when resolving the references to that object.
 
 Run `tools/auto-match.py <source>` and then `tools/build.py --split` as for CodeWarrior units.
 

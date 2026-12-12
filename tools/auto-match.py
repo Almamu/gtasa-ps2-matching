@@ -107,7 +107,7 @@ def sext16(v: int) -> int:
     return v - 0x10000 if v & 0x8000 else v
 
 
-def functions(obj: Path):
+def functions(obj: Path, gp0: int = 0):
     """{name: (words [(word, mask)], relocs [(index, type, symbol)])} and {name: binding}"""
     out = subprocess.run([OBJDUMP, "-d", "-r", "-z", str(obj)], capture_output=True, text=True, check=True).stdout
     funcs = {}
@@ -126,6 +126,14 @@ def functions(obj: Path):
         parts = line.split()
         if len(parts) >= 5 and parts[1] in ("g", "w", "l"):
             binding[parts[-1]] = parts[1]
+    if gp0:
+        # GCC's local GPREL16 addends are relative to the object's GP.
+        # Compare them as ordinary symbol addends without changing the object.
+        for words, relocs in funcs.values():
+            for i, kind, symbol in relocs:
+                if kind == "R_MIPS_GPREL16" and binding.get(symbol) == "l":
+                    word = words[i][0]
+                    words[i][0] = (word & 0xFFFF0000) | ((word + gp0) & 0xFFFF)
     return funcs, binding
 
 
@@ -587,7 +595,8 @@ def main() -> None:
                     continue
                 skipped["doesn't compile"] += 1
                 break
-            funcs, binding = functions(obj)
+            gp0 = mwobj.initial_gp(obj) if source_unit(src).get("compiler") == build.EE_GCC else 0
+            funcs, binding = functions(obj, gp0)
             data_syms = mwobj.data_symbols(obj)
             data_relocs = mwobj.data_relocations(obj)
             # the file's vtables whose address is known: each slot's entry in the game is its function's address
