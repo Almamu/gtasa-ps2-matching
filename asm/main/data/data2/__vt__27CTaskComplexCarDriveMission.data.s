@@ -19,7 +19,7 @@ dlabel __vt__27CTaskComplexCarDriveMission
     /* 55FFC4 0065FE44 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 55FFC8 0065FE48 50124300 */ .word CreateNextSubTask__20CTaskComplexCarDriveFP4CPed
     /* 55FFCC 0065FE4C 20154300 */ .word CreateFirstSubTask__20CTaskComplexCarDriveFP4CPed
-    /* 55FFD0 0065FE50 C0164300 */ .word func_004316C0
+    /* 55FFD0 0065FE50 C0164300 */ .word ControlSubTask__20CTaskComplexCarDriveFP4CPed
     /* 55FFD4 0065FE54 E01C4300 */ .word SetUpCar__27CTaskComplexCarDriveMissionCFv
     /* 55FFD8 0065FE58 A0194300 */ .word CreateSubTaskCannotGetInCar__20CTaskComplexCarDriveCFP4CPed
     /* 55FFDC 0065FE5C B0194300 */ .word Drive__20CTaskComplexCarDriveFP4CPed
