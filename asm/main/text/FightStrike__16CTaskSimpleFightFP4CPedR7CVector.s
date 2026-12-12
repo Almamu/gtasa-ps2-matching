@@ -62,7 +62,7 @@ glabel FightStrike__16CTaskSimpleFightFP4CPedR7CVector
     /* 3020E4 00401F64 80100200 */  sll        $v0, $v0, 2
     /* 3020E8 00401F68 21105600 */  addu       $v0, $v0, $s6
     /* 3020EC 00401F6C 30004CC4 */  lwc1       $f12, 0x30($v0)
-    /* 3020F0 00401F70 30880C0C */  jal        func_003220C0
+    /* 3020F0 00401F70 30880C0C */  jal        BreakGlassPhysically__6CGlassF7CVectorf
     /* 3020F4 00401F74 2D204002 */   daddu     $a0, $s2, $zero
   .L00401F78:
     /* 3020F8 00401F78 B404638E */  lw         $v1, 0x4B4($s3)
