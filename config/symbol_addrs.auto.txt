@@ -2275,6 +2275,7 @@ IsAudioLongGrass__14SurfaceInfos_cFUi = 0x00276910; // type:func
 IsAudioTile__14SurfaceInfos_cFUi = 0x00276930; // type:func
 GetAdhesiveLimit__14SurfaceInfos_cFR9CColPoint = 0x00276950; // type:func
 __ct__10CColourSetFii = 0x002769B0; // type:func
+Update__10CTimeCycleFv = 0x00278270; // type:func
 CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet = 0x002782D0; // type:func
 FindFarClipForCoors__10CTimeCycleF7CVector = 0x0027ADB0; // type:func
 StartExtraColour__10CTimeCycleFib = 0x0027AE20; // type:func
