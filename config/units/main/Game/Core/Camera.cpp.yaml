@@ -172,6 +172,7 @@ matched:
 - TakeControlNoEntity__7CCameraFRC7CVectorsi
 - TakeControlWithSpline__7CCameraFs
 - TakeControl__7CCameraFP7CEntityssi
+- TryToStartNewCamMode__7CCameraFi
 - UpdateAimingCoors__7CCameraFRC7CVector
 - UpdateSoundDistances__7CCameraFv
 - UpdateTargetEntity__7CCameraFv
@@ -521,6 +522,11 @@ constants:
   StartTransition__7CCameraFs+0xa08: 0x0066B820
   StartTransition__7CCameraFs+0xa14: 0x0066553C
   StartTransition__7CCameraFs+0xa1c: 0x00665540
+  TryToStartNewCamMode__7CCameraFi+0x34: 0x0064CC30
+  TryToStartNewCamMode__7CCameraFi+0xac: 0x00663B24
+  TryToStartNewCamMode__7CCameraFi+0x1a28: 0x00663B2C
+  TryToStartNewCamMode__7CCameraFi+0x1e8c: 0x00663B30
+  TryToStartNewCamMode__7CCameraFi+0x2224: 0x00663B34
   UpdateTargetEntity__7CCameraFv+0x5c: 0x00665544
   bDidWeProcessAnyCinemaCam: 0x0066B704
   fCameraNearClipMult: 0x00665414
