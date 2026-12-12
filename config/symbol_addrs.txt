@@ -261,6 +261,15 @@ ReserveTexturedTriangles__15PS2SpriteBufferFi = 0x003C5130; // type:func
 SetMode__15PS2SpriteBufferFi = 0x003C5180; // type:func
 Commit__15PS2SpriteBufferFii = 0x003C51D0; // type:func
 
+// PS2 immediate-mode atomic setup callbacks
+PS2Sprite2dAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x003C4040; // type:func (invented name)
+PS2SpriteQuadsAlternateAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004AC9D0; // type:func (invented name)
+PS2SpriteQuadsAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004AD5D0; // type:func (invented name)
+PS2TexturedTrianglesAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004B1410; // type:func (invented name)
+PS2SpriteCornersAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0058D470; // type:func (invented name)
+PS2SpriteAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0058E050; // type:func (invented name)
+PS2TexturedTrianglesAlternateAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x005A1F40; // type:func (invented name)
+
 // PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
 AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
 

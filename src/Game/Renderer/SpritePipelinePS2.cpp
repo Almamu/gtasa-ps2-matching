@@ -772,3 +772,175 @@ RwBool8 PS2SpriteQuadsWritePacket()
     }
     return available;
 }
+
+// The immediate-mode setup initializes a one-mesh cache (0x394EE0).
+struct PS2ImmediateModeMeshState
+{
+    RwUInt32 flags;
+    RwUInt32 reserved4;
+    RwUInt32 count;
+    RwUInt32 reservedC;
+    RwImVertexIndex *indices;
+    RwUInt32 numIndices;
+    const RxRenderStateVector *renderState;
+};
+
+struct rwPS2AllPipeData
+{
+    RwUInt32 reserved0[3];
+    PS2ImmediateModeMeshState *meshState;
+    RwMeshCache *meshCache;
+    RwUInt32 pipelineFlags;
+    RwUInt32 reserved18[4];
+    RwUInt8 vifFlags;
+    RwUInt8 primitiveGroupSize;
+};
+
+struct PS2ImmediateModeGlobals
+{
+    RwUInt8 reserved0[0x27];
+    RwUInt8 primitiveFlags[rwPRIMTYPEPOINTLIST + 1];
+};
+
+extern PS2ImmediateModeMeshState D_00601370;
+extern RwMeshCache D_00667BE8;
+extern RwInt32 D_0066C3C0;
+extern RwUInt8 D_00667AC0;
+extern const RxRenderStateVector D_0064B5A0;
+
+enum
+{
+    PS2_IMMEDIATE_CLIP = 1,
+    PS2_IMMEDIATE_NO_CLIP = 2,
+};
+
+#pragma push
+#pragma auto_inline on
+static inline void SetImmediateModeClipMode(const PS2SpriteIm3DStash &stash, RwInt32 *pMode)
+{
+    if (stash.flags & rwIM3D_NOCLIP)
+        *pMode = PS2_IMMEDIATE_NO_CLIP;
+}
+static inline RwBool SetupPS2ImmediateModeAtomic(rwPS2AllPipeData *pObject, RwMatrix **pMatrix,
+                                                 const RxRenderStateVector *pRenderState)
+{
+    PS2SpriteIm3DPool *pPool = func_0036A358();
+    PS2SpriteIm3DStash &stash = pPool->stash;
+    pObject->meshCache = &D_00667BE8;
+    pObject->meshState = &D_00601370;
+    pObject->meshState->count = stash.numIndices;
+    pObject->meshState->reservedC = 0;
+    pObject->meshState->flags = 0;
+    const PS2ImmediateModeGlobals *pGlobals =
+        (const PS2ImmediateModeGlobals *)((const RwUInt8 *)RwEngineInstance + D_0066C3C0);
+    RwUInt8 primType = stash.primType;
+    pObject->meshState->flags = (pObject->meshState->flags & ~0xFF) | pGlobals->primitiveFlags[primType];
+    if (!stash.indices)
+        pObject->meshState->flags |= 0x100;
+    pObject->meshCache->meshes[0] = NULL;
+    PS2ImmediateModeMeshState *pMeshState = pObject->meshState;
+    pMeshState->renderState = pRenderState;
+    pMeshState->indices = stash.indices;
+    pMeshState->numIndices = stash.numIndices;
+    pObject->pipelineFlags = 0x7FFF8;
+    RwMatrix *pView = RwCameraGetViewMatrix((RwCamera *)RWSRCGLOBAL(curCamera));
+    if (stash.ltm)
+        RwMatrixMultiply(*pMatrix, stash.ltm, pView);
+    else
+        *pMatrix = pView;
+
+    RwInt32 clipMode = PS2_IMMEDIATE_CLIP;
+    // TODO(#638) Recover the original storage for this clip-mode output parameter.
+    RwInt32 *pMode = &clipMode;
+    SetImmediateModeClipMode(stash, pMode);
+
+    const RwUInt32 flags = pObject->meshState->flags;
+    const RwInt32 mode = clipMode;
+    if ((flags & 1) == 1)
+    {
+        pObject->primitiveGroupSize = 4;
+        pObject->vifFlags = D_00667AC0;
+    }
+    else if ((flags & 0xFF) == 0 || (flags & 2) == 2)
+    {
+        pObject->primitiveGroupSize = 3;
+        pObject->vifFlags = D_00667AC0 | 4;
+    }
+    else if ((flags & 0x10) == 0x10)
+    {
+        pObject->primitiveGroupSize = 4;
+        pObject->vifFlags = D_00667AC0;
+    }
+    else if ((flags & 8) == 8)
+    {
+        pObject->primitiveGroupSize = 2;
+        pObject->vifFlags = D_00667AC0 | 0x10;
+    }
+    else
+    {
+        pObject->primitiveGroupSize = 1;
+        pObject->vifFlags = D_00667AC0 | 0x14;
+    }
+    if (mode != PS2_IMMEDIATE_NO_CLIP)
+        pObject->vifFlags |= 2;
+    return TRUE;
+}
+#pragma pop
+
+RwBool PS2TexturedTrianglesAlternateAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
+{
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_0064B5A0);
+}
+
+extern const RxRenderStateVector D_0064A540;
+extern const RxRenderStateVector D_0064A4A0;
+extern const RxRenderStateVector D_00624A20;
+extern const RxRenderStateVector D_00624AC0;
+
+RwBool PS2SpriteAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
+{
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_0064A540);
+}
+
+RwBool PS2SpriteCornersAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
+{
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_0064A4A0);
+}
+
+RwBool PS2Sprite2dAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
+{
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00624A20);
+}
+
+RwBool ImmediateMode3DAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
+{
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00624AC0);
+}
+
+extern const RxRenderStateVector D_00625B70;
+
+RwBool GrassAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
+{
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625B70);
+}
+
+extern const RxRenderStateVector D_00625DC0;
+
+RwBool PS2SpriteQuadsAlternateAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
+{
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625DC0);
+}
+
+extern const RxRenderStateVector D_00625E60;
+
+RwBool PS2SpriteQuadsAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
+{
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625E60);
+}
+
+extern const RxRenderStateVector D_00625F00;
+
+RwBool PS2TexturedTrianglesAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
+{
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625F00);
+}
