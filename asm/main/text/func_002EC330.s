@@ -35,7 +35,7 @@ glabel Render__7CCloudsFv
     /* 1EC508 002EC388 00000000 */   nop
     /* 1EC50C 002EC38C DC0E8CC7 */  lwc1       $f12, %gp_rel(CloudRotation__7CClouds)($gp)
     /* 1EC510 002EC390 9AEC140C */  jal        sinf
-    /* 1EC514 002EC394 740A80A3 */   sb        $zero, %gp_rel(D_0066BC64)($gp)
+    /* 1EC514 002EC394 740A80A3 */   sb        $zero, %gp_rel(SunBlockedByClouds__8CCoronas)($gp)
     /* 1EC518 002EC398 CEEB140C */  jal        cosf
     /* 1EC51C 002EC39C DC0E8CC7 */   lwc1      $f12, %gp_rel(CloudRotation__7CClouds)($gp)
     /* 1EC520 002EC3A0 8200013C */  lui        $at, %hi(D_008250D0)
@@ -868,7 +868,7 @@ glabel Render__7CCloudsFv
     /* 1ED148 002ECFC8 86000046 */  mov.s      $f2, $f0
     /* 1ED14C 002ECFCC 00000000 */  nop
   .L002ECFD0:
-    /* 1ED150 002ECFD0 5C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE4C)($gp)
+    /* 1ED150 002ECFD0 5C0C81C7 */  lwc1       $f1, %gp_rel(ExtraSunnyness__8CWeather)($gp)
     /* 1ED154 002ECFD4 36080246 */  c.le.s     $f1, $f2
     /* 1ED158 002ECFD8 03000145 */  bc1t       .L002ECFE8
     /* 1ED15C 002ECFDC 00000000 */   nop
@@ -1107,7 +1107,7 @@ glabel Render__7CCloudsFv
     /* 1ED4A8 002ED328 00000000 */   nop
     /* 1ED4AC 002ED32C A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 1ED4B0 002ED330 00000000 */   nop
-    /* 1ED4B4 002ED334 800C81C7 */  lwc1       $f1, %gp_rel(D_0066BE70)($gp)
+    /* 1ED4B4 002ED334 800C81C7 */  lwc1       $f1, %gp_rel(Rainbow__8CWeather)($gp)
     /* 1ED4B8 002ED338 00008044 */  mtc1       $zero, $f0
     /* 1ED4BC 002ED33C 00000000 */  nop
     /* 1ED4C0 002ED340 32080046 */  c.eq.s     $f1, $f0
@@ -1172,7 +1172,7 @@ glabel Render__7CCloudsFv
     /* 1ED59C 002ED41C A0008046 */  cvt.s.w    $f2, $f0
     /* 1ED5A0 002ED420 80100246 */  add.s      $f2, $f2, $f2
   .L002ED424:
-    /* 1ED5A4 002ED424 800C81C7 */  lwc1       $f1, %gp_rel(D_0066BE70)($gp)
+    /* 1ED5A4 002ED424 800C81C7 */  lwc1       $f1, %gp_rel(Rainbow__8CWeather)($gp)
     /* 1ED5A8 002ED428 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 1ED5AC 002ED42C 00008244 */  mtc1       $v0, $f0
     /* 1ED5B0 002ED430 00000000 */  nop
@@ -1208,7 +1208,7 @@ glabel Render__7CCloudsFv
     /* 1ED61C 002ED49C A0008046 */  cvt.s.w    $f2, $f0
     /* 1ED620 002ED4A0 80100246 */  add.s      $f2, $f2, $f2
   .L002ED4A4:
-    /* 1ED624 002ED4A4 800C81C7 */  lwc1       $f1, %gp_rel(D_0066BE70)($gp)
+    /* 1ED624 002ED4A4 800C81C7 */  lwc1       $f1, %gp_rel(Rainbow__8CWeather)($gp)
     /* 1ED628 002ED4A8 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 1ED62C 002ED4AC 00008244 */  mtc1       $v0, $f0
     /* 1ED630 002ED4B0 00000000 */  nop
@@ -1244,7 +1244,7 @@ glabel Render__7CCloudsFv
     /* 1ED69C 002ED51C A0008046 */  cvt.s.w    $f2, $f0
     /* 1ED6A0 002ED520 80100246 */  add.s      $f2, $f2, $f2
   .L002ED524:
-    /* 1ED6A4 002ED524 800C81C7 */  lwc1       $f1, %gp_rel(D_0066BE70)($gp)
+    /* 1ED6A4 002ED524 800C81C7 */  lwc1       $f1, %gp_rel(Rainbow__8CWeather)($gp)
     /* 1ED6A8 002ED528 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 1ED6AC 002ED52C 00008244 */  mtc1       $v0, $f0
     /* 1ED6B0 002ED530 00000000 */  nop

@@ -122,7 +122,7 @@ void CSetPiece::Update()
 
             CWorld::Remove(pCar1);
             delete pCar1;
-            return;
+            break;
         case SP_CARBLOCKINGPLAYERFROMSIDE:
             if (FindPlayerPed()->GetWantedLevel() < SETPIECE_IN_CAR_MIN_WANTED)
                 return;
@@ -241,7 +241,7 @@ void CSetPiece::Update()
 
             CWorld::Remove(pCopPed1);
             delete pCopPed1;
-            return;
+            break;
         }
         case SP_TWOCARSBLOCKINGPLAYERFROMSIDE:
             if (FindPlayerPed()->GetWantedLevel() < SETPIECE_IN_CAR_MIN_WANTED)

@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - ClearScriptRoadBlocks__11CRoadBlocksFv
 - ClearSpaceForRoadBlockObject__11CRoadBlocksF7CVector7CVector
+- CreateRoadBlockBetween2Points__11CRoadBlocksF7CVector7CVectorUi
 - GenerateRoadBlockPedsForCar__11CRoadBlocksFP8CVehiclei8ePedType
 - GenerateRoadBlocks__11CRoadBlocksFv
 - GetHeightAboveRoad__11CAutomobileCFv

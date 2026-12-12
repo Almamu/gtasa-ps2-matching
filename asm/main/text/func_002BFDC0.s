@@ -67,7 +67,7 @@ glabel func_002BFDC0
     /* 1C0008 002BFE88 34A00046 */  c.lt.s     $f20, $f0
     /* 1C000C 002BFE8C 0E000045 */  bc1f       .L002BFEC8
     /* 1C0010 002BFE90 00000000 */   nop
-    /* 1C0014 002BFE94 DC088293 */  lbu        $v0, %gp_rel(D_0066BACC)($gp)
+    /* 1C0014 002BFE94 DC088293 */  lbu        $v0, %gp_rel(ms_bRenderOutsideTunnels__9CRenderer)($gp)
     /* 1C0018 002BFE98 15004010 */  beqz       $v0, .L002BFEF0
     /* 1C001C 002BFE9C 00000000 */   nop
     /* 1C0020 002BFEA0 03006010 */  beqz       $v1, .L002BFEB0

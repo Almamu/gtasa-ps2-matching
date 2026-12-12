@@ -765,7 +765,7 @@ glabel Render__8CCoronasFv
     /* 197D9C 00297C1C 02000224 */  addiu      $v0, $zero, 0x2
     /* 197DA0 00297C20 91006214 */  bne        $v1, $v0, .L00297E68
     /* 197DA4 00297C24 00000000 */   nop
-    /* 197DA8 00297C28 940C80C7 */  lwc1       $f0, %gp_rel(D_0066BE84)($gp)
+    /* 197DA8 00297C28 940C80C7 */  lwc1       $f0, %gp_rel(HeadLightsSpectrum__8CWeather)($gp)
     /* 197DAC 00297C2C 00088044 */  mtc1       $zero, $f1
     /* 197DB0 00297C30 00000000 */  nop
     /* 197DB4 00297C34 32080046 */  c.eq.s     $f1, $f0
@@ -786,7 +786,7 @@ glabel Render__8CCoronasFv
     /* 197DEC 00297C6C 00088244 */  mtc1       $v0, $f1
     /* 197DF0 00297C70 08004486 */  lh         $a0, 0x8($s2)
     /* 197DF4 00297C74 2C002392 */  lbu        $v1, 0x2C($s1)
-    /* 197DF8 00297C78 940C82C7 */  lwc1       $f2, %gp_rel(D_0066BE84)($gp)
+    /* 197DF8 00297C78 940C82C7 */  lwc1       $f2, %gp_rel(HeadLightsSpectrum__8CWeather)($gp)
     /* 197DFC 00297C7C 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 197E00 00297C80 00008244 */  mtc1       $v0, $f0
     /* 197E04 00297C84 18108300 */  mult       $v0, $a0, $v1
@@ -851,7 +851,7 @@ glabel Render__8CCoronasFv
     /* 197EE8 00297D68 00088244 */  mtc1       $v0, $f1
     /* 197EEC 00297D6C 0000E0A2 */  sb         $zero, 0x0($s7)
     /* 197EF0 00297D70 0C004386 */  lh         $v1, 0xC($s2)
-    /* 197EF4 00297D74 940C82C7 */  lwc1       $f2, %gp_rel(D_0066BE84)($gp)
+    /* 197EF4 00297D74 940C82C7 */  lwc1       $f2, %gp_rel(HeadLightsSpectrum__8CWeather)($gp)
     /* 197EF8 00297D78 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 197EFC 00297D7C 00008244 */  mtc1       $v0, $f0
     /* 197F00 00297D80 2E002292 */  lbu        $v0, 0x2E($s1)

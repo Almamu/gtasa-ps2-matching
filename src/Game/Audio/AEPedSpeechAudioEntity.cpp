@@ -61,6 +61,7 @@ Int32 tempTimeOffset;
 UInt32 gGlobalSpeechContextNextPlayTime[CONTEXT_GLOBAL_END];
 
 Int16 CAEPedSpeechAudioEntity::s_PhraseMemory[PED_SPEECH_PHRASE_MEMORY_SIZE][2];
+// The array initializer at 0x0065AE10 uses the empty slot constructor and destructor.
 CAEPedSpeechSlot CAEPedSpeechAudioEntity::s_PedSpeechSlots[PED_SPEECH_NUM_SLOTS];
 Int16 CAEPedSpeechAudioEntity::s_NextSpeechSlot;
 CPed *CAEPedSpeechAudioEntity::s_pConversationPed1;

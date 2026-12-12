@@ -401,6 +401,7 @@ matched:
 - __dt__24CTaskSimpleTriggerLookAtFv
 - __dt__26CTaskComplexUseMobilePhoneFv
 - __dt__27CTaskComplexWaitAtAttractorFv
+- __dt__28CScriptedBrainTaskStoreEntryFv
 - __dt__28CTaskComplexUseEffectRunningFv
 - __dt__28CTaskComplexUseScriptedBrainFv
 - __dt__29CTaskComplexWaitForDryWeatherFv

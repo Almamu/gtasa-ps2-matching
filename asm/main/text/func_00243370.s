@@ -80,7 +80,7 @@ glabel func_00243370
     /* 1435F0 00243470 00000000 */   nop
     /* 1435F4 00243474 B4B3080C */  jal        Update__6CClockFv
     /* 1435F8 00243478 00000000 */   nop
-    /* 1435FC 0024347C 78F10A0C */  jal        func_002BC5E0
+    /* 1435FC 0024347C 78F10A0C */  jal        Update__8CWeatherFv
     /* 143600 00243480 00000000 */   nop
     /* 143604 00243484 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143608 00243488 13000424 */   addiu     $a0, $zero, 0x13

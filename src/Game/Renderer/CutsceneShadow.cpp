@@ -1,54 +1,10 @@
-#include <rwcore.h>
-#include <rpworld.h>
+#include "CutsceneShadow.h"
 
 extern void SetRasterCacheLock(RwRaster *pRaster, int lock);
 extern RpAtomic *GetFirstAtomic(RpClump *pClump);
-
-// CutsceneShadowCamera is an inferred name for the overlay's camera wrapper.
-struct CutsceneShadowCamera
-{
-    RwCamera *pCamera;
-    RwTexture *pTexture;
-
-    ~CutsceneShadowCamera();
-    RwCamera *Create(RwInt32 res);
-    void Destroy();
-    RwRaster *GetRwRenderRaster();
-    RwRaster *DrawOutlineBorder(const RwRGBA &color);
-    RwRaster *RasterResample(RwRaster *pRaster);
-    RwRaster *RasterBlur(RwRaster *pRaster, int numPasses);
-    RwRaster *RasterGradient(RwRaster *pRaster);
-    RwCamera *Update(RpAtomic *pAtomic);
-};
-
-// The cutscene overlay allocates 0x58 bytes for its shadow at 0x008903B4.
-class CCutsceneShadow
-{
-    CutsceneShadowCamera m_shadowCamera;
-    bool m_bResample;
-    CutsceneShadowCamera m_resampleCamera;
-    int m_nBlurPasses;
-    CutsceneShadowCamera m_blurCamera;
-    bool m_bDrawGradient;
-    CutsceneShadowCamera m_gradientCamera;
-    RwObject *m_pObject;
-    int m_objectType;
-    RpLight *m_pLight;
-    RwSphere m_localBounds;
-    RwSphere m_worldBounds;
-
-public:
-    CCutsceneShadow();
-    ~CCutsceneShadow();
-    void Destroy();
-    bool IsCreated() const;  // 0x00892130, name invented
-    RwFrame *SetLightProperties(float azimuth, float elevation, bool updateCamera);
-    RwTexture *GetShadowRwTexture();
-    CutsceneShadowCamera *GetShadowCamera(int camera);
-    void UpdateShadow();  // 0x00892220, name invented
-    RwTexture *Update();
-    void DrawBorderAroundTexture(const RwRGBA &color);
-};
+extern RwBool Im2DRenderQuad(float x1, float y1, float x2, float y2, float screenZ, float recipCamZ, float uvOffset);
+static RwBool Im2DRenderGradientQuad(int topAlpha, int bottomAlpha, float x1, float y1, float x2, float y2,
+                                   float screenZ, float recipCamZ, float uvOffset);
 
 CCutsceneShadow::CCutsceneShadow()
 {
@@ -343,4 +299,213 @@ RwFrame *CCutsceneShadow::SetLightProperties(float azimuth, float elevation, boo
     }
 
     return frame;
+}
+
+RwRaster *CutsceneShadowCamera::RasterResample(RwRaster *pSourceRaster)
+{
+    if (!pCamera)
+        return NULL;
+
+    RwRaster *destRaster = RwCameraGetRaster(pCamera);
+    const float size = (float)RwRasterGetWidth(destRaster);
+    const float uvOffset = 0.5f / size;
+    const float recipCamZ = 1.0f / RwCameraGetNearClipPlane(pCamera);
+
+    if ((RwCameraBeginUpdate)(pCamera))
+    {
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDZERO);
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
+        RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pSourceRaster);
+        Im2DRenderQuad(0.0f, 0.0f, size, size, RwIm2DGetNearScreenZ(), recipCamZ, uvOffset);
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+        (RwCameraEndUpdate)(pCamera);
+    }
+
+    return destRaster;
+}
+
+RwRaster *CutsceneShadowCamera::RasterBlur(RwRaster *pSourceRaster, int numPasses)
+{
+    if (!pCamera)
+        return NULL;
+
+    RwRaster *destRaster = RwCameraGetRaster(pCamera);
+    const float size = (float)RwRasterGetWidth(pSourceRaster);
+    const float texel = 1.0f / size;
+    const float recipCamZ = 1.0f / RwCameraGetNearClipPlane(pCamera);
+
+    for (int i = 0; i < numPasses; i++)
+    {
+        RwCameraSetRaster(pCamera, destRaster);
+        if ((RwCameraBeginUpdate)(pCamera))
+        {
+            if (i == 0)
+            {
+                RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
+                RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDZERO);
+                RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
+                RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
+            }
+
+            RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pSourceRaster);
+            Im2DRenderQuad(0.0f, 0.0f, size, size, RwIm2DGetNearScreenZ(), recipCamZ, texel);
+            (RwCameraEndUpdate)(pCamera);
+        }
+
+        RwCameraSetRaster(pCamera, pSourceRaster);
+        if ((RwCameraBeginUpdate)(pCamera))
+        {
+            RwRenderStateSet(rwRENDERSTATETEXTURERASTER, destRaster);
+            Im2DRenderQuad(0.0f, 0.0f, size, size, RwIm2DGetNearScreenZ(), recipCamZ, 0.0f);
+            if (i == numPasses - 1)
+            {
+                RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+                RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+                RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+            }
+            (RwCameraEndUpdate)(pCamera);
+        }
+    }
+
+    RwCameraSetRaster(pCamera, destRaster);
+    return pSourceRaster;
+}
+
+RwRaster *CutsceneShadowCamera::RasterGradient(RwRaster *pSourceRaster)
+{
+    RwRaster *gradientRaster = RwCameraGetRaster(pCamera);
+    const float size = (float)RwRasterGetWidth(pSourceRaster);
+    const float recipCamZ = 1.0f / RwCameraGetNearClipPlane(pCamera);
+
+    RwCameraSetRaster(pCamera, pSourceRaster);
+    if ((RwCameraBeginUpdate)(pCamera))
+    {
+        RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
+        RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEGOURAUD);
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDZERO);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
+        RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pSourceRaster);
+        Im2DRenderGradientQuad(255, 0, 0.0f, 0.0f, size, size, RwIm2DGetNearScreenZ(), recipCamZ, 0.0f);
+        RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+        (RwCameraEndUpdate)(pCamera);
+    }
+
+    RwCameraSetRaster(pCamera, gradientRaster);
+    return pSourceRaster;
+}
+// Inferred name for the overlay's alpha-gradient quad helper.
+static RwBool Im2DRenderGradientQuad(int topAlpha, int bottomAlpha, RwReal x1, RwReal y1, RwReal x2, RwReal y2, RwReal z, RwReal recipCamZ, RwReal uvOffset)
+{
+    RwIm2DVertex vx[4];
+
+    RwIm2DVertexSetScreenX(&vx[0], x1);
+    RwIm2DVertexSetScreenY(&vx[0], y1);
+    RwIm2DVertexSetScreenZ(&vx[0], z);
+    RwIm2DVertexSetIntRGBA(&vx[0], 255, 255, 255, topAlpha);
+    RwIm2DVertexSetRecipCameraZ(&vx[0], recipCamZ);
+    RwIm2DVertexSetU(&vx[0], uvOffset, recipCamZ);
+    RwIm2DVertexSetV(&vx[0], uvOffset, recipCamZ);
+
+    RwIm2DVertexSetScreenX(&vx[1], x1);
+    RwIm2DVertexSetScreenY(&vx[1], y2);
+    RwIm2DVertexSetScreenZ(&vx[1], z);
+    RwIm2DVertexSetIntRGBA(&vx[1], 255, 255, 255, bottomAlpha);
+    RwIm2DVertexSetRecipCameraZ(&vx[1], recipCamZ);
+    RwIm2DVertexSetU(&vx[1], uvOffset, recipCamZ);
+    RwIm2DVertexSetV(&vx[1], 1.0f + uvOffset, recipCamZ);
+
+    RwIm2DVertexSetScreenX(&vx[2], x2);
+    RwIm2DVertexSetScreenY(&vx[2], y1);
+    RwIm2DVertexSetScreenZ(&vx[2], z);
+    RwIm2DVertexSetIntRGBA(&vx[2], 255, 255, 255, topAlpha);
+    RwIm2DVertexSetRecipCameraZ(&vx[2], recipCamZ);
+    RwIm2DVertexSetU(&vx[2], 1.0f + uvOffset, recipCamZ);
+    RwIm2DVertexSetV(&vx[2], uvOffset, recipCamZ);
+
+    RwIm2DVertexSetScreenX(&vx[3], x2);
+    RwIm2DVertexSetScreenY(&vx[3], y2);
+    RwIm2DVertexSetScreenZ(&vx[3], z);
+    RwIm2DVertexSetIntRGBA(&vx[3], 255, 255, 255, bottomAlpha);
+    RwIm2DVertexSetRecipCameraZ(&vx[3], recipCamZ);
+    RwIm2DVertexSetU(&vx[3], 1.0f + uvOffset, recipCamZ);
+    RwIm2DVertexSetV(&vx[3], 1.0f + uvOffset, recipCamZ);
+
+    RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, vx, 4);
+
+    return TRUE;
+}
+RwRaster *CutsceneShadowCamera::MakeGradientRaster()
+{
+    if (!pCamera)
+        return NULL;
+
+    RwIm2DVertex vertex[2];
+    RwIm2DVertex *v0 = &vertex[0];
+    RwIm2DVertex *v1 = &vertex[1];
+
+    const float RecipCamZ = 1.0f / RwCameraGetNearClipPlane(pCamera);
+    const float VertZ = RwIm2DGetNearScreenZ();
+
+    RwRaster *pRaster = GetRwRenderRaster();
+    const int Width = RwRasterGetWidth(pRaster);
+    const int Height = RwRasterGetHeight(pRaster);
+
+    if (Height < 1)
+        return NULL;
+
+    if ((RwCameraBeginUpdate)(pCamera))
+    {
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
+        RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDZERO);
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDINVDESTCOLOR);
+        RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEFLAT);
+
+        const int startColor = 255;
+        const int endColor = 64;
+
+        const float stepColor = (float)(endColor - startColor) / Height;
+
+        float currColor = startColor;
+
+        for (int y = 0; y < Height; y++)
+        {
+            const int col = currColor;
+
+            RwIm2DVertexSetScreenX(v0, 0.0f);
+            RwIm2DVertexSetScreenY(v0, y);
+            RwIm2DVertexSetScreenZ(v0, VertZ);
+            RwIm2DVertexSetRecipCameraZ(v0, RecipCamZ);
+            RwIm2DVertexSetIntRGBA(v0, col, col, col, col);
+
+            RwIm2DVertexSetScreenX(v1, Width - 1);
+            RwIm2DVertexSetScreenY(v1, y);
+            RwIm2DVertexSetScreenZ(v1, VertZ);
+            RwIm2DVertexSetRecipCameraZ(v1, RecipCamZ);
+            RwIm2DVertexSetIntRGBA(v1, col, col, col, col);
+
+            RwIm2DRenderLine(vertex, 2, 0, 1);
+
+            currColor += stepColor;
+        }
+
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEGOURAUD);
+
+        (RwCameraEndUpdate)(pCamera);
+    }
+
+    return pRaster;
 }

@@ -50,13 +50,13 @@ glabel PS2Sprite2dRender__FP15PS2SpriteVertexiP11RwMatrixTagi
     /* 2C4470 003C42F0 881280AF */  sw         $zero, %gp_rel(D_0066C478)($gp)
     /* 2C4474 003C42F4 00000000 */  nop
   .L003C42F8:
-    /* 2C4478 003C42F8 D46B0D0C */  jal        func_0035AF50
+    /* 2C4478 003C42F8 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 2C447C 003C42FC 2D200000 */   daddu     $a0, $zero, $zero
     /* 2C4480 003C4300 8012848F */  lw         $a0, %gp_rel(D_0066C470)($gp)
     /* 2C4484 003C4304 0C000526 */  addiu      $a1, $s0, 0xC
     /* 2C4488 003C4308 F6AD0D0C */  jal        func_0036B7D8
     /* 2C448C 003C430C 01000624 */   addiu     $a2, $zero, 0x1
-    /* 2C4490 003C4310 D46B0D0C */  jal        func_0035AF50
+    /* 2C4490 003C4310 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 2C4494 003C4314 2D202002 */   daddu     $a0, $s1, $zero
     /* 2C4498 003C4318 03000010 */  b          .L003C4328
     /* 2C449C 003C431C 01000224 */   addiu     $v0, $zero, 0x1

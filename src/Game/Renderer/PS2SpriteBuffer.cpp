@@ -133,12 +133,12 @@ void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const RwTexCoo
 }
 
 void PS2Sprite2dRender(PS2SpriteVertex *sprites, RwInt32 count, RwMatrix *matrix, RwBool alternate);
-void PS2SpriteRender(PS2SpriteVertex *sprites, RwUInt32 count, RwMatrix *matrix);
+RwBool PS2SpriteRender(PS2SpriteVertex *sprites, RwUInt32 count, RwMatrix *matrix);
 void PS2SpriteQuadsRender(PS2SpriteQuad *quads, RwInt32 count, RwMatrix *matrix, RwBool fog);
-void PS2SpriteCornersRender(PS2SpriteCorners *corners, RwUInt32 count, RwMatrix *matrix, int alternate);
+RwBool PS2SpriteCornersRender(PS2SpriteCorners *corners, RwUInt32 count, RwMatrix *matrix, RwBool alternate);
 void PS2SpriteQuadsAlternateRender(PS2SpriteQuad *quads, RwInt32 count, RwMatrix *matrix);
 void PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
-void PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
+RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
 
 RwInt32 PS2SpriteBuffer::Flush()
 {

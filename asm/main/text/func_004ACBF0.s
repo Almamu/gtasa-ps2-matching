@@ -40,13 +40,13 @@ glabel PS2SpriteQuadsAlternateRender__FP13PS2SpriteQuadiP11RwMatrixTag
     /* 3ACDDC 004ACC5C 340040AC */  sw         $zero, 0x34($v0)
     /* 3ACDE0 004ACC60 000053A4 */  sh         $s3, 0x0($v0)
     /* 3ACDE4 004ACC64 380053AC */  sw         $s3, 0x38($v0)
-    /* 3ACDE8 004ACC68 D46B0D0C */  jal        func_0035AF50
+    /* 3ACDE8 004ACC68 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 3ACDEC 004ACC6C 140053AC */   sw        $s3, 0x14($v0)
     /* 3ACDF0 004ACC70 D013848F */  lw         $a0, %gp_rel(D_0066C5C0)($gp)
     /* 3ACDF4 004ACC74 0C000526 */  addiu      $a1, $s0, 0xC
     /* 3ACDF8 004ACC78 F6AD0D0C */  jal        func_0036B7D8
     /* 3ACDFC 004ACC7C 01000624 */   addiu     $a2, $zero, 0x1
-    /* 3ACE00 004ACC80 D46B0D0C */  jal        func_0035AF50
+    /* 3ACE00 004ACC80 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 3ACE04 004ACC84 2D202002 */   daddu     $a0, $s1, $zero
     /* 3ACE08 004ACC88 03000010 */  b          .L004ACC98
     /* 3ACE0C 004ACC8C 01000224 */   addiu     $v0, $zero, 0x1
