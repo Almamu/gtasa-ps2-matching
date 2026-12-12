@@ -188,6 +188,8 @@ LoadClumpFile__11CFileLoaderFP8RwStreamUi = 0x003C76E0; // type:func
 Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector = 0x00162F10; // type:func
 // The memory manager calls this constructor for its three heaps (0x00657F0C).
 __ct__11CMemoryHeapFv = 0x0010CD40; // type:func
+// The init overlay calls the skidmark texture and state initializer at 0x0088EAC8.
+Init__10CSkidmarksFv = 0x002CFF30; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
 
