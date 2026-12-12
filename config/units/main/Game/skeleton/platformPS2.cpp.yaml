@@ -1,0 +1,6 @@
+src: src/Game/skeleton/platformPS2.cpp
+matched:
+- psCameraBeginUpdate__FP8RwCamera
+- psCameraShowRaster__FP8RwCamera
+- psGetMemoryFunctions__Fv
+- psInitialize__Fv

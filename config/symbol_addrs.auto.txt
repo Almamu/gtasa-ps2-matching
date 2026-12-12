@@ -9296,6 +9296,7 @@ gaGangColoursR = 0x00600090;
 gaGangColoursG = 0x006000A0;
 gaGangColoursB = 0x006000B0;
 D_00601370 = 0x00601370;
+D_00601620 = 0x00601620;
 aScreens = 0x00601640;
 RopeIndices = 0x00604870;
 ms_waterCreatureInfos__22WaterCreatureManager_c = 0x006048F0;
