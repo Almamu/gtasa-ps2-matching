@@ -238,7 +238,7 @@ glabel func_00243370
     /* 14384C 002436CC 00000000 */   nop
     /* 143850 002436D0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143854 002436D4 14000424 */   addiu     $a0, $zero, 0x14
-    /* 143858 002436D8 48FF120C */  jal        Shutdown__23CCustomBuildingRendererFv
+    /* 143858 002436D8 48FF120C */  jal        Update__23CCustomBuildingRendererFv
     /* 14385C 002436DC 00000000 */   nop
     /* 143860 002436E0 0400012E */  sltiu      $at, $s0, 0x4
     /* 143864 002436E4 04002010 */  beqz       $at, .L002436F8
