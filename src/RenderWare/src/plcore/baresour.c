@@ -10,7 +10,7 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/
    RwMalloc. The SDK's baresour.obj (rwcore.lib, stamped 48 build 9044) has the same bytes as the game, so the
    differences in the drafts below are that compiler's against cl 13.00.9466 */
 
-RwModuleInfo resourcesModule;
+extern RwModuleInfo resourcesModule;
 
 /* PC's makes the arena's heap here, at the size it's given, where Android's only sets the lists up */
 static rwResources *ResourcesInit(rwResources *res, RwUInt32 size)
@@ -106,51 +106,6 @@ RwBool RwResourcesFreeResEntry(RwResEntry *entry)
     }
 
     return TRUE;
-}
-
-/* The free list is initialised again at the end of each arm, and the used list read first: VC6 then reloads
-   RwEngineInstance and the offset where the paths join, as the original does */
-void _rwResourcesPurge(void)
-{
-    RwLinkList *freeEntries, *usedEntries;
-
-    usedEntries = RWRESOURCESGLOBAL(res.usedEntries);
-    freeEntries = RWRESOURCESGLOBAL(res.freeEntries);
-
-    /* move the free entries to the end of the used list, then swap the lists: everything ends up free again */
-    if (!rwLinkListEmpty(freeEntries))
-    {
-        if (rwLinkListEmpty(usedEntries))
-        {
-            usedEntries->link.next = freeEntries->link.next;
-            usedEntries->link.next->prev = &usedEntries->link;
-            usedEntries->link.prev = freeEntries->link.prev;
-            usedEntries->link.prev->next = &usedEntries->link;
-
-            rwLinkListInitialize(freeEntries);
-        }
-        else
-        {
-            RwLLLink *first, *last;
-
-            last = usedEntries->link.prev;
-            first = freeEntries->link.next;
-
-            last->next = first;
-            first->prev = last;
-
-            last = freeEntries->link.prev;
-
-            last->next = &usedEntries->link;
-            usedEntries->link.prev = last;
-
-            rwLinkListInitialize(freeEntries);
-        }
-    }
-
-    RWRESOURCESGLOBAL(res.usedEntries) = freeEntries;
-    RWRESOURCESGLOBAL(res.freeEntries) = usedEntries;
-    RWRESOURCESGLOBAL(res.reusageSize) = 0;
 }
 
 RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRef, RwInt32 size,
@@ -250,29 +205,6 @@ RwBool RwResourcesSetArenaSize(RwUInt32 size)
     }
 
     return TRUE;
-}
-
-RwInt32 RwResourcesGetArenaSize(void)
-{
-    return RWRESOURCESGLOBAL(res.maxSize);
-}
-
-RwInt32 RwResourcesGetArenaUsage(void)
-{
-    RwLLLink *cur, *end;
-    RwInt32 usage = RWRESOURCESGLOBAL(res.reusageSize);
-
-    cur = rwLinkListGetFirstLLLink(RWRESOURCESGLOBAL(res.usedEntries));
-    end = rwLinkListGetTerminator(RWRESOURCESGLOBAL(res.usedEntries));
-    while (cur != end)
-    {
-        RwResEntry *entry = rwLLLinkGetData(cur, RwResEntry, link);
-
-        usage += entry->size;
-        cur = rwLLLinkGetNext(cur);
-    }
-
-    return usage;
 }
 
 RwBool RwResourcesEmptyArena(void)

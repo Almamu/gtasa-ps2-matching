@@ -13,7 +13,7 @@ glabel func_0089A950
     /* CFD0 0089A950 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CFD4 0089A954 6700013C */  lui        $at, (0x673038 >> 16)
     /* CFD8 0089A958 38302134 */  ori        $at, $at, (0x673038 & 0xFFFF)
-    /* CFDC 0089A95C 68642208 */  j          func_008991A0
+    /* CFDC 0089A95C 68642208 */  j          audioDecSendToIOP
     /* CFE0 0089A960 21204100 */   addu      $a0, $v0, $at
 endlabel func_0089A950
     /* CFE4 0089A964 00000000 */  nop

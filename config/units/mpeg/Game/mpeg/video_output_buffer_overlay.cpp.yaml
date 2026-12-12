@@ -1,0 +1,10 @@
+src: src/Game/mpeg/video_output_buffer_overlay.cpp
+matched:
+- voBufCreate
+- voBufDecCount
+- voBufDelete
+- voBufGetData
+- voBufGetTag
+- voBufIncCount
+- voBufIsFull
+- voBufReset

@@ -56,9 +56,9 @@ glabel func_0089A190
   .L0089A234:
     /* C8B4 0089A234 0A006010 */  beqz       $v1, .L0089A260
     /* C8B8 0089A238 2D200000 */   daddu     $a0, $zero, $zero
-    /* C8BC 0089A23C 7C65220C */  jal        func_008995F0
+    /* C8BC 0089A23C 7C65220C */  jal        changeMasterVolume
     /* C8C0 0089A240 00000000 */   nop
-    /* C8C4 0089A244 9865220C */  jal        func_00899660
+    /* C8C4 0089A244 9865220C */  jal        changeInputVolume
     /* C8C8 0089A248 2D200000 */   daddu     $a0, $zero, $zero
     /* C8CC 0089A24C 2D206002 */  daddu      $a0, $s3, $zero
     /* C8D0 0089A250 01000524 */  addiu      $a1, $zero, 0x1
@@ -111,7 +111,7 @@ glabel func_0089A190
     /* C980 0089A300 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C984 0089A304 6700013C */  lui        $at, (0x673094 >> 16)
     /* C988 0089A308 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
-    /* C98C 0089A30C B072220C */  jal        func_0089CAC0
+    /* C98C 0089A30C B072220C */  jal        voBufIsFull
     /* C990 0089A310 21204100 */   addu      $a0, $v0, $at
     /* C994 0089A314 12004010 */  beqz       $v0, .L0089A360
     /* C998 0089A318 00000000 */   nop
@@ -128,7 +128,7 @@ glabel func_0089A190
     /* C9C4 0089A344 04004010 */  beqz       $v0, .L0089A358
     /* C9C8 0089A348 6700013C */   lui       $at, (0x673038 >> 16)
     /* C9CC 0089A34C 38302134 */  ori        $at, $at, (0x673038 & 0xFFFF)
-    /* C9D0 0089A350 A063220C */  jal        func_00898E80
+    /* C9D0 0089A350 A063220C */  jal        audioDecResume
     /* C9D4 0089A354 21206100 */   addu      $a0, $v1, $at
   .L0089A358:
     /* C9D8 0089A358 01001624 */  addiu      $s6, $zero, 0x1
@@ -184,7 +184,7 @@ glabel func_0089A190
     /* CA88 0089A408 05004010 */  beqz       $v0, .L0089A420
     /* CA8C 0089A40C 6700013C */   lui       $at, (0x673038 >> 16)
     /* CA90 0089A410 38302134 */  ori        $at, $at, (0x673038 & 0xFFFF)
-    /* CA94 0089A414 BC63220C */  jal        func_00898EF0
+    /* CA94 0089A414 BC63220C */  jal        audioDecReset
     /* CA98 0089A418 21206100 */   addu      $a0, $v1, $at
     /* CA9C 0089A41C 00000000 */  nop
   .L0089A420:

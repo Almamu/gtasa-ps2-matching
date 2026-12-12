@@ -2,12 +2,6 @@
 
 #include <string.h>
 
-struct RpWorld
-{
-    RwObject object;
-    RwUInt32 flags;
-};
-
 enum { ADCPluginID = 0x134 };
 
 typedef struct ADCPluginData

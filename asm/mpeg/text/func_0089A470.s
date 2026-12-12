@@ -20,7 +20,7 @@ glabel func_0089A470
     /* CB0C 0089A48C 01000224 */   addiu     $v0, $zero, 0x1
     /* CB10 0089A490 6700013C */  lui        $at, (0x673038 >> 16)
     /* CB14 0089A494 38302134 */  ori        $at, $at, (0x673038 & 0xFFFF)
-    /* CB18 0089A498 6064220C */  jal        func_00899180
+    /* CB18 0089A498 6064220C */  jal        audioDecIsPreset
     /* CB1C 0089A49C 21206100 */   addu      $a0, $v1, $at
   .L0089A4A0:
     /* CB20 0089A4A0 0000BFDF */  ld         $ra, 0x0($sp)

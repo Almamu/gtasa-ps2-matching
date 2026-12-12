@@ -42,7 +42,7 @@ glabel func_0089AAA0
     /* D18C 0089AB0C 5400A627 */  addiu      $a2, $sp, 0x54
     /* D190 0089AB10 5800A727 */  addiu      $a3, $sp, 0x58
     /* D194 0089AB14 5000A827 */  addiu      $t0, $sp, 0x50
-    /* D198 0089AB18 E463220C */  jal        func_00898F90
+    /* D198 0089AB18 E463220C */  jal        audioDecBeginPut
     /* D19C 0089AB1C 21204100 */   addu      $a0, $v0, $at
     /* D1A0 0089AB20 5C00A48F */  lw         $a0, 0x5C($sp)
     /* D1A4 0089AB24 23587202 */  subu       $t3, $s3, $s2
@@ -58,7 +58,7 @@ glabel func_0089AAA0
     /* D1CC 0089AB4C 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* D1D0 0089AB50 38302134 */  ori        $at, $at, (0x673038 & 0xFFFF)
     /* D1D4 0089AB54 2D280002 */  daddu      $a1, $s0, $zero
-    /* D1D8 0089AB58 1464220C */  jal        func_00899050
+    /* D1D8 0089AB58 1464220C */  jal        audioDecEndPut
     /* D1DC 0089AB5C 21204100 */   addu      $a0, $v0, $at
     /* D1E0 0089AB60 2A101000 */  slt        $v0, $zero, $s0
     /* D1E4 0089AB64 4000BFDF */  ld         $ra, 0x40($sp)

@@ -19,7 +19,7 @@ glabel func_00899EA0
     /* C534 00899EB4 00000000 */   nop
     /* C538 00899EB8 6700013C */  lui        $at, (0x673094 >> 16)
     /* C53C 00899EBC 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
-    /* C540 00899EC0 1073220C */  jal        func_0089CC40
+    /* C540 00899EC0 1073220C */  jal        voBufDecCount
     /* C544 00899EC4 21206100 */   addu      $a0, $v1, $at
     /* C548 00899EC8 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C54C 00899ECC 080840AC */  sw         $zero, 0x808($v0)

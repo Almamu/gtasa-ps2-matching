@@ -15,6 +15,14 @@ ftell = 0x0054CE80; // type:func
 fwrite = 0x0054D400; // type:func
 fileReadMode = 0x00667900; // size:0x4 (invented name)
 
+// RenderWare resource heap.
+_rwResHeapAlloc = 0x00339818; // type:func
+_rwResHeapInit = 0x00339CB0; // type:func
+_rwResHeapClose = 0x00339D08; // type:func
+_rwResHeapCalloc = 0x00339D10; // type:func
+_rwResHeapFree = 0x00339D60; // type:func
+_rwResHeapGetStats = 0x00339E18; // type:func
+
 // RenderWare bounding boxes.
 RwBBoxCalculate = 0x0033AA78; // type:func
 RwBBoxInitialize = 0x0033AB68; // type:func
@@ -728,6 +736,12 @@ _freeListModuleOpen = 0x00667910; // type:s32
 _masterFreeListPtr = 0x00667914; // type:u32
 _freeListList = 0x0066C218; // type:u32
 _masterFreeList = 0x00824FE8; // type:char
+
+// RenderWare resource arena.
+RwResourcesGetArenaSize = 0x003376A8; // type:func
+RwResourcesGetArenaUsage = 0x003376C0; // type:func
+_rwResourcesPurge = 0x003377B0; // type:func
+resourcesModule = 0x0066C220; // size:0x8
 
 // RenderWare resizable lists.
 _rwSListCreate = 0x00333410; // type:func

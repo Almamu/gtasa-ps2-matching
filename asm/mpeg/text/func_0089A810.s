@@ -20,7 +20,7 @@ glabel func_0089A810
     /* CEAC 0089A82C 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CEB0 0089A830 6700013C */  lui        $at, (0x673094 >> 16)
     /* CEB4 0089A834 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
-    /* CEB8 0089A838 A872220C */  jal        func_0089CAA0
+    /* CEB8 0089A838 A872220C */  jal        voBufDelete
     /* CEBC 0089A83C 21204100 */   addu      $a0, $v0, $at
     /* CEC0 0089A840 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CEC4 0089A844 6700013C */  lui        $at, (0x672F40 >> 16)
@@ -66,12 +66,12 @@ glabel func_0089A810
     /* CF64 0089A8E4 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CF68 0089A8E8 6700013C */  lui        $at, (0x673038 >> 16)
     /* CF6C 0089A8EC 38302134 */  ori        $at, $at, (0x673038 & 0xFFFF)
-    /* CF70 0089A8F0 9063220C */  jal        func_00898E40
+    /* CF70 0089A8F0 9063220C */  jal        audioDecDelete
     /* CF74 0089A8F4 21204100 */   addu      $a0, $v0, $at
     /* CF78 0089A8F8 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CF7C 0089A8FC 6700013C */  lui        $at, (0x672F48 >> 16)
     /* CF80 0089A900 482F2134 */  ori        $at, $at, (0x672F48 & 0xFFFF)
-    /* CF84 0089A904 C86B220C */  jal        func_0089AF20
+    /* CF84 0089A904 C86B220C */  jal        strFileClose
     /* CF88 0089A908 21204100 */   addu      $a0, $v0, $at
     /* CF8C 0089A90C 0000BFDF */  ld         $ra, 0x0($sp)
     /* CF90 0089A910 0800E003 */  jr         $ra

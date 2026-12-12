@@ -44,7 +44,7 @@ glabel func_00899C80
     /* C378 00899CF8 00000000 */   nop
     /* C37C 00899CFC 6700013C */  lui        $at, (0x673094 >> 16)
     /* C380 00899D00 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
-    /* C384 00899D04 F072220C */  jal        func_0089CBC0
+    /* C384 00899D04 F072220C */  jal        voBufGetTag
     /* C388 00899D08 21206100 */   addu      $a0, $v1, $at
     /* C38C 00899D0C 2D804000 */  daddu      $s0, $v0, $zero
     /* C390 00899D10 0D000016 */  bnez       $s0, .L00899D48

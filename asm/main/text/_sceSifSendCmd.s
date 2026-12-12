@@ -82,7 +82,7 @@ glabel _sceSifSendCmd
     /* 43ED34 0053EBB4 04000010 */  b          .L0053EBC8
     /* 43ED38 0053EBB8 7000BFDF */   ld        $ra, 0x70($sp)
   .L0053EBBC:
-    /* 43ED3C 0053EBBC 18EF140C */  jal        func_0053BC60
+    /* 43ED3C 0053EBBC 18EF140C */  jal        sceSifSetDma
     /* 43ED40 0053EBC0 2D20A003 */   daddu     $a0, $sp, $zero
   .L0053EBC4:
     /* 43ED44 0053EBC4 7000BFDF */  ld         $ra, 0x70($sp)

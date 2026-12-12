@@ -73,7 +73,7 @@ glabel sceSifResetIop
     /* 445068 00544EE8 28EF140C */  jal        func_0053BCA0
     /* 44506C 00544EEC 0400053C */   lui       $a1, (0x40000 >> 16)
     /* 445070 00544EF0 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 445074 00544EF4 18EF140C */  jal        func_0053BC60
+    /* 445074 00544EF4 18EF140C */  jal        sceSifSetDma
     /* 445078 00544EF8 01000524 */   addiu     $a1, $zero, 0x1
     /* 44507C 00544EFC 0F004010 */  beqz       $v0, .L00544F3C
     /* 445080 00544F00 04000424 */   addiu     $a0, $zero, 0x4
