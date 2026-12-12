@@ -46,7 +46,7 @@ glabel func_0038BE28
     /* 28C024 0038BEA4 EEFFB014 */  bne        $a1, $s0, .L0038BE60
     /* 28C028 0038BEA8 040062AC */   sw        $v0, 0x4($v1)
   .L0038BEAC:
-    /* 28C02C 0038BEAC 48280E0C */  jal        func_0038A120
+    /* 28C02C 0038BEAC 48280E0C */  jal        RpWorldSectorGetWorld
     /* 28C030 0038BEB0 2D202002 */   daddu     $a0, $s1, $zero
     /* 28C034 0038BEB4 1F004010 */  beqz       $v0, .L0038BF34
     /* 28C038 0038BEB8 3C005024 */   addiu     $s0, $v0, 0x3C

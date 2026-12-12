@@ -20,7 +20,7 @@ glabel func_0039A078
     /* 29A214 0039A094 0000228E */  lw         $v0, 0x0($s1)
     /* 29A218 0039A098 09004014 */  bnez       $v0, .L0039A0C0
     /* 29A21C 0039A09C 2D100002 */   daddu     $v0, $s0, $zero
-    /* 29A220 0039A0A0 BE6C0E0C */  jal        func_0039B2F8
+    /* 29A220 0039A0A0 BE6C0E0C */  jal        _rpMatFXPipelineWorldSectorSetup
     /* 29A224 0039A0A4 00000000 */   nop
     /* 29A228 0039A0A8 03004014 */  bnez       $v0, .L0039A0B8
     /* 29A22C 0039A0AC 01000224 */   addiu     $v0, $zero, 0x1

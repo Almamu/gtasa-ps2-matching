@@ -122,7 +122,7 @@ static RwInt32 ADCGeometryStreamGetSize(const void *object, RwInt32 offset, RwIn
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332F40(RwStream *stream, const RwUInt32 *words, RwUInt32 bytes);
 extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 bytes);
-extern const RpWorld *func_0038A120(const RpWorldSector *sector);
+extern RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
 
 static inline RwUInt32 ADCStreamAlignedSize(RwUInt32 count)
 {
@@ -192,7 +192,7 @@ static RwStream *ADCWorldSectorStreamWrite(RwStream *stream, RwInt32 binaryLengt
 {
     const RpWorldSector *obj = object;
     const ADCPluginData *data = (const ADCPluginData *)((const char *)obj + D_00668064);
-    const RpWorld *world = func_0038A120(obj);
+    const RpWorld *world = RpWorldSectorGetWorld(obj);
     RwInt32 payloadLength = binaryLength - 12;
     RwStream *result = stream;
     const RwBool streamFlags = !(world->flags & rpGEOMETRYNATIVE);
@@ -223,7 +223,7 @@ static RwInt32 ADCWorldSectorStreamGetSize(const void *object, RwInt32 offset, R
     if (data->enabled)
     {
         length = 16;
-        if (!(func_0038A120(sector)->flags & rpGEOMETRYNATIVE))
+        if (!(RpWorldSectorGetWorld(sector)->flags & rpGEOMETRYNATIVE))
             length += ADCStreamAlignedSize(data->count);
     }
     return length;
