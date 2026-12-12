@@ -7,6 +7,7 @@ matched:
 - Render__6CGlassFv
 - SetGlassHighlightRenderState__Fv
 - SetShatteredGlassRenderState__Fv
+- Update__17CFallingGlassPaneFv
 - Update__6CGlassFv
 - WasGlassHitByBullet__6CGlassFP7CEntity7CVector
 - WindowRespondsToCollision__6CGlassFP7CEntityf7CVector7CVectorb
@@ -16,6 +17,11 @@ matched:
 - __dt__17CFallingGlassPaneFv
 constants:
   CoorsWithTriangle: 0x006001A0
+  Update__17CFallingGlassPaneFv+0x98: 0x00663C90
+  Update__17CFallingGlassPaneFv+0xfc: 0x00663C94
+  Update__17CFallingGlassPaneFv+0x25c: 0x006678C4
 shared:
   CarWindscreenShatters__6CGlassFP8CVehicleb+0x888: 0x00663364
+  Update__17CFallingGlassPaneFv+0x40: 0x006634A4
+  Update__17CFallingGlassPaneFv+0x274: 0x00663B54
   WindowRespondsToExplosion__6CGlassFP7CEntity7CVector+0xc4: 0x00663320
