@@ -36,8 +36,8 @@ glabel func_0088FE60
     /* 2538 0088FEB8 8900033C */  lui        $v1, %hi(func_0088FB60)
     /* 253C 0088FEBC 60FB6324 */  addiu      $v1, $v1, %lo(func_0088FB60)
     /* 2540 0088FEC0 040003AE */  sw         $v1, 0x4($s0)
-    /* 2544 0088FEC4 8A00033C */  lui        $v1, %hi(func_0089F880)
-    /* 2548 0088FEC8 80F86324 */  addiu      $v1, $v1, %lo(func_0089F880)
+    /* 2544 0088FEC4 8A00033C */  lui        $v1, %hi(jpeg_fdct_float)
+    /* 2548 0088FEC8 80F86324 */  addiu      $v1, $v1, %lo(jpeg_fdct_float)
     /* 254C 0088FECC 0A000010 */  b          .L0088FEF8
     /* 2550 0088FED0 1C0003AE */   sw        $v1, 0x1C($s0)
     /* 2554 0088FED4 00000000 */  nop

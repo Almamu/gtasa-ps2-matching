@@ -14,3 +14,4 @@ jdiv_round_up = 0x008A1610; // type:func
 jround_up = 0x008A1620; // type:func
 jcopy_sample_rows = 0x008A1660; // type:func
 jzero_far = 0x008A16E0; // type:func
+jpeg_fdct_float = 0x0089F880; // type:func
