@@ -14,7 +14,7 @@ glabel jinit_compress_master
     /* 3D24 008916A4 2D280000 */  daddu      $a1, $zero, $zero
     /* 3D28 008916A8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3D2C 008916AC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3D30 008916B0 F053220C */  jal        func_00894FC0
+    /* 3D30 008916B0 F053220C */  jal        jinit_c_master_control
     /* 3D34 008916B4 2D808000 */   daddu     $s0, $a0, $zero
     /* 3D38 008916B8 B0000292 */  lbu        $v0, 0xB0($s0)
     /* 3D3C 008916BC 08004014 */  bnez       $v0, .L008916E0
