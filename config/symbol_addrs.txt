@@ -190,3 +190,6 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+
+// The boat input override reads brake, acceleration and steering from the selected pad.
+ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
