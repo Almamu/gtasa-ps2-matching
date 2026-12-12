@@ -2919,6 +2919,7 @@ ForceWeatherNow__8CWeatherFs = 0x002BDF40; // type:func
 SetWeatherToAppropriateTypeNow__8CWeatherFv = 0x002BDF50; // type:func
 ReleaseWeather__8CWeatherFv = 0x002BDFA0; // type:func
 FindWeatherTypesList__8CWeatherFv = 0x002BDFB0; // type:func
+RenderRainStreaks__8CWeatherFv = 0x002BEB00; // type:func
 AddStreamAfterRain__8CWeatherFv = 0x002BF6A0; // type:func
 ForecastWeather__8CWeatherFii = 0x002BF6B0; // type:func
 UpdateInTunnelness__8CWeatherFv = 0x002BF7B0; // type:func

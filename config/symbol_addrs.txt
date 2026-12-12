@@ -270,3 +270,18 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
+
+// Rendering passes called by RenderScene.
+Render__7CCloudsFv = 0x002EC330; // type:func
+RenderPreWorldFilter__Fv = 0x005132E0; // type:func (invented name)
+RenderEverythingBarRoads__9CRendererFv = 0x0026FBF0; // type:func
+RenderPostWorldFilter__Fv = 0x005138A0; // type:func (invented name)
+RenderWater__11CWaterLevelFv = 0x00182850; // type:func
+RenderStaticShadows__8CShadowsFv = 0x00117700; // type:func
+RenderStoredShadows__8CShadowsFv = 0x00116180; // type:func
+Render__9CPlantMgrFv = 0x00489470; // type:func
+RenderBottomFromHeight__7CCloudsFv = 0x002EF140; // type:func
+RenderSunReflection__8CCoronasFv = 0x002984E0; // type:func
+RenderWaterFog__11CWaterLevelFv = 0x0018A680; // type:func
+MovingFogRender__7CCloudsFv = 0x002F1DA0; // type:func
+VolumetricCloudsRender__7CCloudsFv = 0x002F0C30; // type:func
