@@ -193,3 +193,8 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+
+// The water-creature initializer creates and positions its object before adding it to the world.
+Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
+// The water-creature update moves the object and refreshes its world membership.
+Update__15WaterCreature_cFf = 0x003B6F40; // type:func
