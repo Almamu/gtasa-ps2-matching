@@ -36,7 +36,7 @@ glabel CalculateWavesOnlyForCoordinate__11CWaterLevelFiiffPf
     /* 83E4C 00183CCC 0000E2C4 */  lwc1       $f2, 0x0($a3)
     /* 83E50 00183CD0 07006330 */  andi       $v1, $v1, 0x7
     /* 83E54 00183CD4 2409888F */  lw         $t0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 83E58 00183CD8 7C0C81C7 */  lwc1       $f1, %gp_rel(D_0066BE6C)($gp)
+    /* 83E58 00183CD8 7C0C81C7 */  lwc1       $f1, %gp_rel(Wavyness__8CWeather)($gp)
     /* 83E5C 00183CDC 80380300 */  sll        $a3, $v1, 2
     /* 83E60 00183CE0 6000033C */  lui        $v1, %hi(D_005F8C70)
     /* 83E64 00183CE4 708C6324 */  addiu      $v1, $v1, %lo(D_005F8C70)
