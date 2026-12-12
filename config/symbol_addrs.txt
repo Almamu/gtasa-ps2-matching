@@ -167,3 +167,6 @@ CloseFile__Fi = 0x003D6D20; // type:func
 
 // CPedStats::Shutdown, called at 0x00242B70.
 Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
+
+// The per-frame update calls the skidmark state and fade timer update at 0x002434DC.
+Update__10CSkidmarksFv = 0x002D0050; // type:func

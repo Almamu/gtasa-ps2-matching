@@ -104,7 +104,7 @@ glabel func_00243370
     /* 143650 002434D0 00000000 */   nop
     /* 143654 002434D4 DC440B0C */  jal        Update__7CDarkelFv
     /* 143658 002434D8 00000000 */   nop
-    /* 14365C 002434DC 14400B0C */  jal        func_002D0050
+    /* 14365C 002434DC 14400B0C */  jal        Update__10CSkidmarksFv
     /* 143660 002434E0 00000000 */   nop
     /* 143664 002434E4 7C7D0C0C */  jal        Update__6CGlassFv
     /* 143668 002434E8 00000000 */   nop
