@@ -1,4 +1,5 @@
 #include "ModelInfoAccel.h"
+#include "ModelInfo.h"
 #include "../Core/FileMgr.h"
 #include <string.h>
 // the original's file works out Camera.h's constants at startup (84bd10, #383)
@@ -83,9 +84,14 @@ void CModelInfoAccelerator::FreeModelInfoIds()
     m_pArrayModelInfoIds = NULL;
 }
 
-// empty here: Android's looks the model up, by the file's index or by name
+extern CBaseModelInfo *GetAcceleratedModelInfo(CModelInfoAccelerator *accelerator, const char *name, int32 *index);
+
 void CModelInfoAccelerator::GetEntry(CBaseModelInfo **ppModelInfo, int32 *pIndex, char *pName)
 {
+    if (m_bFileFound)
+        *ppModelInfo = GetAcceleratedModelInfo(this, pName, pIndex);
+    else
+        *ppModelInfo = CModelInfo::GetModelInfo(pName, pIndex);
 }
 
 void CModelInfoAccelerator::Begin(char *pFileName)
