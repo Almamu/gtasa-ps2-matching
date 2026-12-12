@@ -34,7 +34,7 @@ glabel func_00242AB0
     /* 142C80 00242B00 00000000 */   nop
     /* 142C84 00242B04 306F0E0C */  jal        WriteVideoCardCapsFile__Fv
     /* 142C88 00242B08 00000000 */   nop
-    /* 142C8C 00242B0C 2441040C */  jal        func_00110490
+    /* 142C8C 00242B0C 2441040C */  jal        DestroyDebugFont__Fv
     /* 142C90 00242B10 00000000 */   nop
     /* 142C94 00242B14 9C45040C */  jal        LightsDestroy__FP7RpWorld
     /* 142C98 00242B18 0812848F */   lw        $a0, %gp_rel(Scene)($gp)

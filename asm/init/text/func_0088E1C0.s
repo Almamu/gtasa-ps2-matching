@@ -90,7 +90,7 @@ glabel func_0088E1C0
     /* 96C 0088E2EC 0C12858F */   lw        $a1, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 970 0088E2F0 B43B220C */  jal        LightsCreate__FP7RpWorld
     /* 974 0088E2F4 0812848F */   lw        $a0, 0x1208($gp) /* Failed to symbolize address 0x0066C3F8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 978 0088E2F8 2041040C */  jal        func_00110480
+    /* 978 0088E2F8 2041040C */  jal        CreateDebugFont__Fv
     /* 97C 0088E2FC 00000000 */   nop
     /* 980 0088E300 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 984 0088E304 0F000424 */   addiu     $a0, $zero, 0xF
