@@ -444,6 +444,9 @@ __ct__5CBirdFv = 0x004BB060; // type:func
 
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
+// CRopes::aRopes array constructor callback at 0x0065A050.
+__ct__5CRopeFv = 0x003AEFE0; // type:func
+
 // The procedural object pool constructs 512 EntityItem_c entries at 0x0065AC74.
 __dt__12EntityItem_cFv = 0x005115C0; // type:func
 __ct__12EntityItem_cFv = 0x00511620; // type:func
