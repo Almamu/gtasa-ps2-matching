@@ -2,10 +2,12 @@
 
 #include <rpworld.h>
 
-// Only the mesh field of the PS2 material pipeline's callback data is used here.
+// Partial layout of the PS2 material pipeline callback data.
 struct RxPS2AllPipeData
 {
-    RwUInt8 pad[0x2C];
+    RwUInt8 pad0[8];
+    void *sourceObject;  // 0x08, the RpAtomic in the environment-map callback (0x00506580)
+    RwUInt8 pad1[0x20];
     RpMesh *mesh;
 };
 
