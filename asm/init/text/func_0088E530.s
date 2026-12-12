@@ -211,7 +211,7 @@ glabel func_0088E530
     /* EB4 0088E834 8494070C */  jal        Init__9CPathFindFv
     /* EB8 0088E838 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* EBC 0088E83C 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* EC0 0088E840 A8A9070C */  jal        func_001EA6A0
+    /* EC0 0088E840 A8A9070C */  jal        AllocatePathFindInfoMem__9CPathFindFv
     /* EC4 0088E844 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* EC8 0088E848 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* ECC 0088E84C 00000000 */   nop

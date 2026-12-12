@@ -1383,6 +1383,7 @@ RemoveBadStartNode__9CPathFindF7CVectorP12CNodeAddressPs = 0x001E6730; // type:f
 FindNextNodeWandering__9CPathFindFUc7CVectorP12CNodeAddressP12CNodeAddressUcPUc = 0x001E6950; // type:func
 GeneratePedCreationCoors__9CPathFindFffffffP7CVectorP12CNodeAddressP12CNodeAddressPfbP7CMatrix = 0x001E72E0; // type:func
 GeneratePedCreationCoors_Interior__9CPathFindFffP7CVectorP12CNodeAddressP12CNodeAddressPf = 0x001E8000; // type:func
+CalcRoadDensity__9CPathFindFff = 0x001E8570; // type:func
 RemoveNodeFromList__9CPathFindFP9CPathNode = 0x001E8A40; // type:func
 AddNodeToList__9CPathFindFP9CPathNodei = 0x001E8A70; // type:func
 FindNodeClosestInRegion__9CPathFindFP12CNodeAddressUs7CVectorUcPfbbbb = 0x001E8AC0; // type:func

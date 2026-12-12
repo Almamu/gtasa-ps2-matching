@@ -1463,7 +1463,7 @@ glabel func_00260580
     /* 161B90 00261A10 00008CC4 */  lwc1       $f12, 0x0($a0)
     /* 161B94 00261A14 04004DC4 */  lwc1       $f13, 0x4($v0)
     /* 161B98 00261A18 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* 161B9C 00261A1C 5CA1070C */  jal        func_001E8570
+    /* 161B9C 00261A1C 5CA1070C */  jal        CalcRoadDensity__9CPathFindFff
     /* 161BA0 00261A20 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 161BA4 00261A24 18000010 */  b          .L00261A88
     /* 161BA8 00261A28 600180E6 */   swc1      $f0, 0x160($s4)
@@ -1492,7 +1492,7 @@ glabel func_00260580
     /* 161BF0 00261A70 00008CC4 */  lwc1       $f12, 0x0($a0)
     /* 161BF4 00261A74 04004DC4 */  lwc1       $f13, 0x4($v0)
     /* 161BF8 00261A78 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* 161BFC 00261A7C 5CA1070C */  jal        func_001E8570
+    /* 161BFC 00261A7C 5CA1070C */  jal        CalcRoadDensity__9CPathFindFff
     /* 161C00 00261A80 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 161C04 00261A84 600180E6 */  swc1       $f0, 0x160($s4)
   .L00261A88:

@@ -292,3 +292,6 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
+// The Init overlay calls these empty methods during path setup (0x0088E8E4 and 0x0088E840).
+PreparePathData__9CPathFindFv = 0x001E5370; // type:func
+AllocatePathFindInfoMem__9CPathFindFv = 0x001EA6A0; // type:func

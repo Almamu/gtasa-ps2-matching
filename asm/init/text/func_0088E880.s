@@ -35,7 +35,7 @@ glabel func_0088E880
     /* F58 0088E8D8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* F5C 0088E8DC 1D000424 */   addiu     $a0, $zero, 0x1D
     /* F60 0088E8E0 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* F64 0088E8E4 DC94070C */  jal        func_001E5370
+    /* F64 0088E8E4 DC94070C */  jal        PreparePathData__9CPathFindFv
     /* F68 0088E8E8 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* F6C 0088E8EC B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* F70 0088E8F0 00000000 */   nop
