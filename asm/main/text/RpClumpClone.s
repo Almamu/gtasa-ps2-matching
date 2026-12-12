@@ -46,7 +46,7 @@ glabel RpClumpClone
     /* 2798F0 00379770 C0FF4424 */   addiu     $a0, $v0, -0x40
   .L00379774:
     /* 2798F4 00379774 0000A28F */  lw         $v0, 0x0($sp)
-    /* 2798F8 00379778 70FF0C0C */  jal        func_0033FDC0
+    /* 2798F8 00379778 70FF0C0C */  jal        _rwFramePurgeClone
     /* 2798FC 0037977C 0400448C */   lw        $a0, 0x4($v0)
     /* 279900 00379780 0800A38F */  lw         $v1, 0x8($sp)
     /* 279904 00379784 0A006010 */  beqz       $v1, .L003797B0

@@ -3684,6 +3684,7 @@ RwEngineInit = 0x0033E998; // type:func
 RwEngineRegisterPlugin = 0x0033EAF0; // type:func
 RwEngineTerm = 0x0033EB58; // type:func
 RwEngineGetVideoModeInfo = 0x0033ECE8; // type:func
+func_0033EEE0 = 0x0033EEE0; // type:func
 func_0033F030 = 0x0033F030; // type:func
 RwFrameForAllObjects = 0x0033F108; // type:func
 RwFrameTranslate = 0x0033F180; // type:func

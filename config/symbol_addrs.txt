@@ -1078,6 +1078,8 @@ _rwTexDictionaryFreeListBlockSize = 0x006679B0; // type:s32
 _rwTexDictionaryFreeListPreallocBlocks = 0x006679B4; // type:s32
 
 // RenderWare frame API.
+RwFrameCloneHierarchy = 0x0033F4B8; // type:func
+_rwFramePurgeClone = 0x0033FDC0; // type:func
 _rwFrameOpen = 0x0033FEB8; // type:func
 _rwFrameClose = 0x0033FE50; // type:func
 RwFrameSetFreeListCreateParams = 0x0033F9D0; // type:func
