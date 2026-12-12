@@ -10,7 +10,7 @@
 nonmatching RwTextureSetReadCallBack__FPFPCcPCc_P9RwTexture, 0x1C
 
 glabel RwTextureSetReadCallBack__FPFPCcPCc_P9RwTexture
-    /* 246378 003461F8 7810858F */  lw         $a1, %gp_rel(D_0066C268)($gp)
+    /* 246378 003461F8 7810858F */  lw         $a1, %gp_rel(textureModule)($gp)
     /* 24637C 003461FC 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 246380 00346200 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 246384 00346204 01000224 */  addiu      $v0, $zero, 0x1

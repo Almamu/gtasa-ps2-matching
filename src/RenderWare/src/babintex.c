@@ -29,8 +29,6 @@ extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, Rw
 extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
 extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                                const void *object);
-extern RwBool func_00346070(void);
-extern RwBool func_003460A8(void);
 extern RwChar *func_0033A3B8(RwChar *string, RwStream *stream);
 extern RwBool func_0033ED70(RwDevice *device, RwInt32 request, void *out, void *in, RwInt32 count);
 extern const RwPluginRegistry *_rwPluginRegistrySkipDataChunks(const RwPluginRegistry *registry, RwStream *stream);
@@ -229,8 +227,8 @@ RwTexture *RwTextureStreamRead(RwStream *stream)
 
         flags = (RwTextureStreamFlags)((texFiltAddr.filterAndAddress >> rwTEXTURESTREAMFLAGSSHIFT) & 0xFF);
 
-        mipmapState = func_00346070();
-        autoMipmapState = func_003460A8();
+        mipmapState = RwTextureGetMipmapping();
+        autoMipmapState = RwTextureGetAutoMipmapping();
 
         if ((filtering == rwFILTERMIPNEAREST) || (filtering == rwFILTERMIPLINEAR) ||
             (filtering == rwFILTERLINEARMIPNEAREST) || (filtering == rwFILTERLINEARMIPLINEAR))

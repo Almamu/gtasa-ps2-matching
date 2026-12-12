@@ -871,6 +871,31 @@ _rwTextureChunkInfoRead = 0x0033C268; // type:func
 textureTKList = 0x00600400; // size:0x18
 texDictTKList = 0x00600418; // size:0x18
 
+// RenderWare texture API.
+RwTextureGetMipmapping = 0x00346070; // type:func
+RwTextureGetAutoMipmapping = 0x003460A8; // type:func
+RwTextureSetMipmapGenerationCallBack = 0x003460C0; // type:func
+RwTextureGetMipmapGenerationCallBack = 0x003460E0; // type:func
+RwTextureSetMipmapNameCallBack = 0x003460F8; // type:func
+RwTextureGetMipmapNameCallBack = 0x00346118; // type:func
+RwTextureGenerateMipmapName = 0x00346130; // type:func
+RwTextureRasterGenerateMipmaps = 0x00346170; // type:func
+_rwTextureGetAutoMipMapState = 0x003461C8; // type:func
+RwTextureGetReadCallBack = 0x003461E0; // type:func
+RwTexDictionarySetFreeListCreateParams = 0x00346390; // type:func
+RwTextureSetFreeListCreateParams = 0x003464F8; // type:func
+RwTexDictionaryForAllTexDictionaries = 0x003468B0; // type:func
+RwTextureRegisterPlugin = 0x00346928; // type:func
+RwTextureGetPluginOffset = 0x003469B8; // type:func
+RwTexDictionaryGetPluginOffset = 0x003469E0; // type:func
+RwTextureValidatePlugins = 0x00346A08; // type:func
+RwTexDictionaryValidatePlugins = 0x00346A10; // type:func
+textureModule = 0x0066C268; // size:0x8
+_rwTextureFreeListBlockSize = 0x006679A8; // type:s32
+_rwTextureFreeListPreallocBlocks = 0x006679AC; // type:s32
+_rwTexDictionaryFreeListBlockSize = 0x006679B0; // type:s32
+_rwTexDictionaryFreeListPreallocBlocks = 0x006679B4; // type:s32
+
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func
 _rwPluginRegistryAddPluginStream = 0x00338458; // type:func

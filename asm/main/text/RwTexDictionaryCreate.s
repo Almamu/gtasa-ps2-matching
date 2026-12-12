@@ -11,7 +11,7 @@ nonmatching RwTexDictionaryCreate, 0xB4
 
 glabel RwTexDictionaryCreate
     /* 246520 003463A0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 246524 003463A4 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 246524 003463A4 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 246528 003463A8 1000B17F */  sq         $s1, 0x10($sp)
     /* 24652C 003463AC 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 246530 003463B0 2000B07F */  sq         $s0, 0x20($sp)
@@ -35,7 +35,7 @@ glabel RwTexDictionaryCreate
     /* 246578 003463F8 6000043C */  lui        $a0, %hi(texDictTKList)
     /* 24657C 003463FC 040000AE */  sw         $zero, 0x4($s0)
     /* 246580 00346400 18048424 */  addiu      $a0, $a0, %lo(texDictTKList)
-    /* 246584 00346404 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 246584 00346404 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 246588 00346408 2D280002 */  daddu      $a1, $s0, $zero
     /* 24658C 0034640C 21187100 */  addu       $v1, $v1, $s1
     /* 246590 00346410 0000668C */  lw         $a2, 0x0($v1)

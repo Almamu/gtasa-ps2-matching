@@ -10,7 +10,7 @@
 nonmatching RwTextureGetFindCallBack__Fv, 0x18
 
 glabel RwTextureGetFindCallBack__Fv
-    /* 246398 00346218 7810838F */  lw         $v1, %gp_rel(D_0066C268)($gp)
+    /* 246398 00346218 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
     /* 24639C 0034621C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 2463A0 00346220 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 2463A4 00346224 21186200 */  addu       $v1, $v1, $v0

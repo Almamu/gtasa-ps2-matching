@@ -11,7 +11,7 @@ nonmatching func_00346AB8, 0x48
 
 glabel func_00346AB8
     /* 246C38 00346AB8 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 246C3C 00346ABC 7810828F */  lw         $v0, %gp_rel(D_0066C268)($gp)
+    /* 246C3C 00346ABC 7810828F */  lw         $v0, %gp_rel(textureModule)($gp)
     /* 246C40 00346AC0 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 246C44 00346AC4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 246C48 00346AC8 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
