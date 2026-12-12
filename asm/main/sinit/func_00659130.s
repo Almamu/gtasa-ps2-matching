@@ -22,7 +22,7 @@ glabel func_00659130
     /* 5592D4 00659154 1859150C */  jal        __construct_array
     /* 5592D8 00659158 02000824 */   addiu     $t0, $zero, 0x2
     /* 5592DC 0065915C 1C45033C */  lui        $v1, (0x451C1CAE >> 16)
-    /* 5592E0 00659160 2900053C */  lui        $a1, %hi(func_0028AA50)
+    /* 5592E0 00659160 2900053C */  lui        $a1, %hi(__ct__7CSectorFv)
     /* 5592E4 00659164 AE1C6434 */  ori        $a0, $v1, (0x451C1CAE & 0xFFFF)
     /* 5592E8 00659168 7100013C */  lui        $at, %hi(SnookerTableMax__6CWorld)
     /* 5592EC 0065916C 489A24AC */  sw         $a0, %lo(SnookerTableMax__6CWorld)($at)
@@ -48,7 +48,7 @@ glabel func_00659130
     /* 55933C 006591BC 66664234 */  ori        $v0, $v0, (0x414E6666 & 0xFFFF)
     /* 559340 006591C0 7100013C */  lui        $at, %hi(D_00709A60)
     /* 559344 006591C4 609A22AC */  sw         $v0, %lo(D_00709A60)($at)
-    /* 559348 006591C8 50AAA524 */  addiu      $a1, $a1, %lo(func_0028AA50)
+    /* 559348 006591C8 50AAA524 */  addiu      $a1, $a1, %lo(__ct__7CSectorFv)
     /* 55934C 006591CC E0A9C624 */  addiu      $a2, $a2, %lo(__dt__7CSectorFv)
     /* 559350 006591D0 08000724 */  addiu      $a3, $zero, 0x8
     /* 559354 006591D4 1859150C */  jal        __construct_array
@@ -63,11 +63,11 @@ glabel func_00659130
     /* 559378 006591F8 1859150C */  jal        __construct_array
     /* 55937C 006591FC 00010824 */   addiu     $t0, $zero, 0x100
     /* 559380 00659200 7200043C */  lui        $a0, %hi(ms_aLodPtrLists__6CWorld)
-    /* 559384 00659204 2900053C */  lui        $a1, %hi(func_0028A8C0)
-    /* 559388 00659208 2900063C */  lui        $a2, %hi(func_0028A860)
+    /* 559384 00659204 2900053C */  lui        $a1, %hi(__ct__18CPtrListSingleLinkFv)
+    /* 559388 00659208 2900063C */  lui        $a2, %hi(__dt__18CPtrListSingleLinkFv)
     /* 55938C 0065920C 70688424 */  addiu      $a0, $a0, %lo(ms_aLodPtrLists__6CWorld)
-    /* 559390 00659210 C0A8A524 */  addiu      $a1, $a1, %lo(func_0028A8C0)
-    /* 559394 00659214 60A8C624 */  addiu      $a2, $a2, %lo(func_0028A860)
+    /* 559390 00659210 C0A8A524 */  addiu      $a1, $a1, %lo(__ct__18CPtrListSingleLinkFv)
+    /* 559394 00659214 60A8C624 */  addiu      $a2, $a2, %lo(__dt__18CPtrListSingleLinkFv)
     /* 559398 00659218 04000724 */  addiu      $a3, $zero, 0x4
     /* 55939C 0065921C 1859150C */  jal        __construct_array
     /* 5593A0 00659220 84030824 */   addiu     $t0, $zero, 0x384
