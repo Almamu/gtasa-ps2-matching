@@ -297,3 +297,108 @@ RpWorld *RpWorldForAllLights(RpWorld *world, RpLightCallBack fpCallBack, void *p
 
     return world;
 }
+
+/* The sector link is followed by the light pointer at offset 0x8. */
+typedef struct RpLightTie
+{
+    RwLLLink lightInWorldSector;
+    RpLight *light;
+} RpLightTie;
+
+RwBool _rpWorldForAllGlobalLights(RpLightCallBack callBack, void *pData)
+{
+    RpWorld *world;
+    RwLLLink *cur, *end, *next;
+
+    world = (RpWorld *)RWSRCGLOBAL(curWorld);
+
+    cur = rwLinkListGetFirstLLLink(&world->directionalLightList);
+    end = rwLinkListGetTerminator(&world->directionalLightList);
+    while (cur != end)
+    {
+        RpLight *light = rwLLLinkGetData(cur, RpLight, inWorld);
+
+        next = rwLLLinkGetNext(cur);
+        if (light)
+        {
+            if (!callBack(light, pData))
+            {
+                return TRUE;
+            }
+        }
+        cur = next;
+    }
+
+    return TRUE;
+}
+
+RpWorldSector *_rpWorldSectorForAllLocalLights(RpWorldSector *sector, RpLightCallBack callBack, void *pData)
+{
+    RwLLLink *cur, *end, *next;
+
+    cur = rwLinkListGetFirstLLLink(&sector->lightsInWorldSector);
+    end = rwLinkListGetTerminator(&sector->lightsInWorldSector);
+    while (cur != end)
+    {
+        RpLightTie *lightTie = rwLLLinkGetData(cur, RpLightTie, lightInWorldSector);
+
+        next = rwLLLinkGetNext(cur);
+        if (lightTie->light)
+        {
+            if (!callBack(lightTie->light, pData))
+            {
+                return sector;
+            }
+        }
+        cur = next;
+    }
+
+    return sector;
+}
+
+extern RpWorldSector *func_003899E8(RpWorldSector *sector);
+
+RpWorld *RpWorldSetSectorRenderCallBack(RpWorld *world, RpWorldSectorCallBackRender fpCallBack)
+{
+    if (fpCallBack == NULL)
+    {
+        fpCallBack = func_003899E8;
+    }
+
+    world->renderCallBack = fpCallBack;
+
+    return world;
+}
+
+RpWorldSectorCallBackRender RpWorldGetSectorRenderCallBack(const RpWorld *world)
+{
+    return world->renderCallBack;
+}
+
+enum { rpWORLDNATIVE = 0x01000000, rpWORLDNATIVEINSTANCE = 0x02000000 };
+
+extern void func_003910D8(RpWorldSector *sector);
+extern RpWorldSector *RpWorldSectorRender(RpWorldSector *sector);
+
+/* Inferred name for the sector instancing callback at 0x0038A4D8. */
+static RpWorldSector *WorldSectorInstance(RpWorldSector *sector, void *data)
+{
+    func_003910D8(sector);
+    RpWorldSectorRender(sector);
+
+    return sector;
+}
+
+RwBool RpWorldInstance(RpWorld *world)
+{
+    if (world->flags & rpWORLDNATIVE)
+    {
+        return TRUE;
+    }
+
+    world->flags |= rpWORLDNATIVEINSTANCE;
+    func_00389FA0(world, WorldSectorInstance, NULL);
+    world->flags = (world->flags & ~rpWORLDNATIVEINSTANCE) | rpWORLDNATIVE;
+
+    return TRUE;
+}

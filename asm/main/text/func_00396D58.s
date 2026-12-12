@@ -23,11 +23,11 @@ glabel func_00396D58
     /* 296F00 00396D80 3900103C */  lui        $s0, %hi(func_00396A38)
     /* 296F04 00396D84 2D280000 */  daddu      $a1, $zero, $zero
     /* 296F08 00396D88 386A1026 */  addiu      $s0, $s0, %lo(func_00396A38)
-    /* 296F0C 00396D8C 3A260E0C */  jal        func_003898E8
+    /* 296F0C 00396D8C 3A260E0C */  jal        _rpWorldForAllGlobalLights
     /* 296F10 00396D90 2D200002 */   daddu     $a0, $s0, $zero
     /* 296F14 00396D94 2D202002 */  daddu      $a0, $s1, $zero
     /* 296F18 00396D98 2D280002 */  daddu      $a1, $s0, $zero
-    /* 296F1C 00396D9C 5A260E0C */  jal        func_00389968
+    /* 296F1C 00396D9C 5A260E0C */  jal        _rpWorldSectorForAllLocalLights
     /* 296F20 00396DA0 2D300000 */   daddu     $a2, $zero, $zero
     /* 296F24 00396DA4 00000000 */  nop
   .L00396DA8:

@@ -4,13 +4,19 @@ matched:
 - RpWorldForAllClumps
 - RpWorldForAllLights
 - RpWorldGetPluginOffset
+- RpWorldGetSectorRenderCallBack
+- RpWorldInstance
 - RpWorldPluginAttach
 - RpWorldRegisterPlugin
 - RpWorldRegisterPluginStream
 - RpWorldSectorGetWorld
+- RpWorldSetSectorRenderCallBack
 - RpWorldSetStreamAlwaysCallBack
 - RpWorldSetStreamRightsCallBack
 - RpWorldValidatePlugins
+- _rpWorldForAllGlobalLights
+- _rpWorldSectorForAllLocalLights
 constants:
   FindWorldSector: 0x0038A2F0
   WorldClose: 0x0038A3D8
+  WorldSectorInstance: 0x0038A4D8

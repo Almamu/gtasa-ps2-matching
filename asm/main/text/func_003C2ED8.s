@@ -347,7 +347,7 @@ glabel func_003C2ED8
     /* 2C3518 003C3398 21186600 */  addu       $v1, $v1, $a2
     /* 2C351C 003C339C 1800628C */  lw         $v0, 0x18($v1)
     /* 2C3520 003C33A0 0C004224 */  addiu      $v0, $v0, 0xC
-    /* 2C3524 003C33A4 3A260E0C */  jal        func_003898E8
+    /* 2C3524 003C33A4 3A260E0C */  jal        _rpWorldForAllGlobalLights
     /* 2C3528 003C33A8 0000A2AF */   sw        $v0, 0x0($sp)
     /* 2C352C 003C33AC 6400928E */  lw         $s2, 0x64($s4)
     /* 2C3530 003C33B0 3E005612 */  beq        $s2, $s6, .L003C34AC

@@ -235,11 +235,11 @@ glabel func_00395C98
     /* 296150 00395FD0 3900103C */  lui        $s0, %hi(func_00396A38)
     /* 296154 00395FD4 2D280000 */  daddu      $a1, $zero, $zero
     /* 296158 00395FD8 386A1026 */  addiu      $s0, $s0, %lo(func_00396A38)
-    /* 29615C 00395FDC 3A260E0C */  jal        func_003898E8
+    /* 29615C 00395FDC 3A260E0C */  jal        _rpWorldForAllGlobalLights
     /* 296160 00395FE0 2D200002 */   daddu     $a0, $s0, $zero
     /* 296164 00395FE4 2D202002 */  daddu      $a0, $s1, $zero
     /* 296168 00395FE8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 29616C 00395FEC 5A260E0C */  jal        func_00389968
+    /* 29616C 00395FEC 5A260E0C */  jal        _rpWorldSectorForAllLocalLights
     /* 296170 00395FF0 2D300000 */   daddu     $a2, $zero, $zero
     /* 296174 00395FF4 00000000 */  nop
   .L00395FF8:

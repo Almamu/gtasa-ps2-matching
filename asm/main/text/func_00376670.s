@@ -343,7 +343,7 @@ glabel func_00376670
     /* 276CCC 00376B4C A8250E0C */  jal        func_003896A0
     /* 276CD0 00376B50 2D880000 */   daddu     $s1, $zero, $zero
     /* 276CD4 00376B54 2D200002 */  daddu      $a0, $s0, $zero
-    /* 276CD8 00376B58 3E280E0C */  jal        func_0038A0F8
+    /* 276CD8 00376B58 3E280E0C */  jal        RpWorldSetSectorRenderCallBack
     /* 276CDC 00376B5C 2D280000 */   daddu     $a1, $zero, $zero
     /* 276CE0 00376B60 1400038E */  lw         $v1, 0x14($s0)
     /* 276CE4 00376B64 10006058 */  blezl      $v1, .L00376BA8
