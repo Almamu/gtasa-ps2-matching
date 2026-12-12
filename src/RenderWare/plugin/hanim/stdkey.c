@@ -12,10 +12,6 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/ha
 /* how close to 1 the rotations' cosine may come before the slerp falls back to a lerp */
 #define rpHANIMSLERPEPSILON ((RwReal)0.001) /* real name unknown */
 
-/* a key frame's streamed reals: its time, its rotation's four and its translation's three (then its previous frame's
-   offset, an RwInt32) */
-#define rpHANIMKEYFRAMESTREAMREALS 8 /* real name unknown */
-
 /* RenderWare's (bamath.h's, not in the SDK headers): one over RwSinMinusPiToPiMacro */
 #define RwCosecMinusPiToPiMacro(result, x)                                                                    \
     {                                                                                                         \
@@ -128,56 +124,6 @@ void RpHAnimKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal
     pOut->q.imag.y = fBeta * pIn1->q.imag.y + fAlpha * pIn2->q.imag.y;
     pOut->q.imag.z = fBeta * pIn1->q.imag.z + fAlpha * pIn2->q.imag.z;
     pOut->q.real = fBeta * pIn1->q.real + fAlpha * pIn2->q.real;
-}
-
-RtAnimAnimation *RpHAnimKeyFrameStreamRead(RwStream *stream, RtAnimAnimation *pAnimation)
-{
-    RwInt32 i;
-    RwInt32 temp;
-    RpHAnimKeyFrame *pFrames;
-
-    pFrames = (RpHAnimKeyFrame *)pAnimation->pFrames;
-
-    for (i = 0; i < pAnimation->numFrames; i++)
-    {
-        if (!RwStreamReadReal(stream, (RwReal *)&pFrames[i].time, sizeof(RwReal) * rpHANIMKEYFRAMESTREAMREALS))
-            return NULL;
-
-        if (!RwStreamReadInt32(stream, &temp, sizeof(RwInt32)))
-            return NULL;
-
-        pFrames[i].prevFrame = &pFrames[temp / sizeof(RpHAnimKeyFrame)];
-    }
-
-    return pAnimation;
-}
-
-RwBool RpHAnimKeyFrameStreamWrite(const RtAnimAnimation *pAnimation, RwStream *stream)
-{
-    RwInt32 i;
-    RpHAnimKeyFrame *pFrames;
-
-    pFrames = (RpHAnimKeyFrame *)pAnimation->pFrames;
-
-    for (i = 0; i < pAnimation->numFrames; i++)
-    {
-        RwInt32 temp;
-
-        if (!RwStreamWriteReal(stream, (RwReal *)&pFrames[i].time, sizeof(RwReal) * rpHANIMKEYFRAMESTREAMREALS))
-            return FALSE;
-
-        temp = (RwUInt32)pFrames[i].prevFrame - (RwUInt32)pFrames;
-
-        if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
-            return FALSE;
-    }
-
-    return TRUE;
-}
-
-RwInt32 RpHAnimKeyFrameStreamGetSize(const RtAnimAnimation *animation)
-{
-    return animation->numFrames * (sizeof(RwReal) * rpHANIMKEYFRAMESTREAMREALS + sizeof(RwInt32));
 }
 
 void RpHAnimKeyFrameMulRecip(void *pVoidFrame, void *pVoidStart)
