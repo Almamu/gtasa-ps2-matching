@@ -137,6 +137,9 @@ PreRender__8CTrailerFv = 0x003D9D60; // type:func
 D_00685940 = 0x00685940;
 D_0086A930 = 0x0086A930;
 
+// PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
+AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
+
 // Occlusion.cpp's outline containment test.
 OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder = 0x003B1B90; // type:func
 
@@ -152,6 +155,9 @@ __vt__25CEventAcquaintancePedLike = 0x00661D90;
 __vt__25CEventDontJoinPlayerGroup = 0x0065BE10;
 __vt__19CEventNewGangMember = 0x0065BE60;
 __vt__35CEventLeaderQuitEnteringCarAsDriver = 0x00660390;
+
+// PS2 bird flock and movement update.
+Update__6CBirdsFv = 0x004B9560; // type:func
 
 // The water-creature initializer creates and positions its object before adding it to the world.
 Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
@@ -229,6 +235,9 @@ ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
 
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
+// The CText constructor used by the static initializer for TheText at 0x006586E0.
+__ct__5CTextFv = 0x0018F000; // type:func
+
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
 __ct__12CAudioSphereFv = 0x00582320; // type:func
 // The integer overload forwards its wave parameters to CalculateWavesOnlyForCoordinate.
@@ -258,6 +267,10 @@ ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type
 __ct__8CAESoundFv = 0x0056CE40; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
 Stop__8CCreditsFv = 0x00322F70; // type:func
+// Element constructors used by the TimeCycle static initializer at 0x006590B0.
+__ct__7CVectorFv = 0x0027B480; // type:func
+__ct__13CTimeCycleBoxFv = 0x0027B490; // type:func
+
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
 // The procedural object pool constructs 512 EntityItem_c entries at 0x0065AC74.
@@ -276,6 +289,10 @@ UpdateHelis__5CHeliFv = 0x002FD820; // type:func
 // the front end's (Frontend.cpp, invented name), between SaveSettings and DisplayHelperTextPS2; CAudioEngine's
 // DisablePoliceScanner compiles to the same three instructions, and auto-match kept taking it
 SetScreenPosition__12CMenuManagerFii = 0x00241280; // type:func
+// The CWeaponInfo array constructor and destructor callbacks at 0x00658210.
+__dt__11CWeaponInfoFv = 0x00141370; // type:func
+__ct__11CWeaponInfoFv = 0x001413C0; // type:func
+
 // The automobile collision-point array initializer uses this constructor at 0x00658254.
 __ct__9CColPointFv = 0x0015ECC0; // type:func
 // moves the GS display (invented name): not CAEPoliceScannerAudioEntity::DisableScanner
@@ -315,6 +332,14 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+
+// The two inform queues' init calls at 0x001F9608 and 0x001F9610.
+Init__24CInformFriendsEventQueueFv = 0x003DE7B0; // type:func
+Init__22CInformGroupEventQueueFv = 0x003DEBE0; // type:func
+
+// AffectsPed/AffectsPedGroup slots at 0x00661D5C and 0x0065E800.
+AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed = 0x003E7740; // type:func
+AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup = 0x003E9940; // type:func
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
