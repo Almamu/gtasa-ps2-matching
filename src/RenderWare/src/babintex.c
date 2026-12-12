@@ -1,15 +1,47 @@
 #include <rwcore.h>
-
-#include "plcore/badevice.h"
-#include "plcore/baerr.h"
-
 #include <string.h>
+#include "plcore/batkreg.h"
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/babintex.c#1 $";
+enum
+{
+    rwCHUNKHEADERSIZE = 12,
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwDEVICESYSTEMGETID = 22,
+    E_RW_BADVERSION = 0x80000004,
+    rwLIBRARYBUILD = 0xFFFF,
+    rwNATEXTURESTREAMFLAG = 0,
+    rwTEXTURESTREAMFLAGSUSERMIPMAPS = 1
+};
 
-/* defined in batextur.c */
-#include "batextur.h"
+typedef RwUInt32 RwTextureStreamFlags;
+typedef struct RwTextureChunkInfo
+{
+    RwTextureFilterMode filtering;
+    RwTextureAddressMode addressingU;
+    RwTextureAddressMode addressingV;
+} RwTextureChunkInfo;
+
+extern RwPluginRegistry textureTKList;
+extern RwPluginRegistry texDictTKList;
+extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
+                                                 RwPluginDataChunkAlwaysCallBack callback);
+extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
+extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
+                                                               const void *object);
+extern RwBool func_00346070(void);
+extern RwBool func_003460A8(void);
+extern RwChar *func_0033A3B8(RwChar *string, RwStream *stream);
+extern RwBool func_0033ED70(RwDevice *device, RwInt32 request, void *out, void *in, RwInt32 count);
+extern const RwPluginRegistry *_rwPluginRegistrySkipDataChunks(const RwPluginRegistry *registry, RwStream *stream);
+extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
+                                                              void *object);
+extern RwUInt32 func_0033A7E0(const RwChar *string);
+extern const RwChar *func_0033A818(const RwChar *string, RwStream *stream);
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 /* rwStreamTexture's word: the U and V addressing modes' places, under rwTEXTUREADDRESSINGUMASK and
    rwTEXTUREADDRESSINGVMASK (rwcore.h, whose RwTextureSetAddressing macros shift by the same), and the
@@ -84,16 +116,21 @@ RwInt32 RwTextureSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlw
     return plug;
 }
 
-RwUInt32 RwTextureStreamGetSize(const RwTexture *texture)
+static inline RwUInt32 TextureStreamGetSize(const RwTexture *texture)
 {
     RwUInt32 size;
 
     size = rwCHUNKHEADERSIZE + sizeof(rwStreamTexture);
-    size += rwCHUNKHEADERSIZE + _rwStringStreamGetSize(texture->name);
-    size += rwCHUNKHEADERSIZE + _rwStringStreamGetSize(texture->mask);
+    size += rwCHUNKHEADERSIZE + func_0033A7E0(texture->name);
+    size += rwCHUNKHEADERSIZE + func_0033A7E0(texture->mask);
     size += rwCHUNKHEADERSIZE + _rwPluginRegistryGetSize(&textureTKList, texture);
 
     return size;
+}
+
+RwUInt32 RwTextureStreamGetSize(const RwTexture *texture)
+{
+    return TextureStreamGetSize(texture);
 }
 
 const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream)
@@ -101,7 +138,7 @@ const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream
     RwTextureStreamFlags flags;
     rwStreamTexture texFiltAddr;
 
-    if (!RwStreamWriteChunkHeader(stream, rwID_TEXTURE, RwTextureStreamGetSize(texture)))
+    if (!RwStreamWriteChunkHeader(stream, rwID_TEXTURE, TextureStreamGetSize(texture)))
     {
         return NULL;
     }
@@ -111,7 +148,7 @@ const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream
         return NULL;
     }
 
-    if (texture->raster && !(RwRasterGetFormat(texture->raster) & rwRASTERFORMATAUTOMIPMAP))
+    if (texture->raster && !(texture->raster->cFormat & (rwRASTERFORMATAUTOMIPMAP >> 8)))
     {
         flags = rwTEXTURESTREAMFLAGSUSERMIPMAPS;
     }
@@ -124,19 +161,17 @@ const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream
 
     texFiltAddr.filterAndAddress |= (flags << rwTEXTURESTREAMFLAGSSHIFT) & rwTEXTURESTREAMFLAGSMASK;
 
-    RwMemLittleEndian32(&texFiltAddr, sizeof(rwStreamTexture));
-
     if (!RwStreamWrite(stream, &texFiltAddr, sizeof(rwStreamTexture)))
     {
         return NULL;
     }
 
-    if (!_rwStringStreamWrite(texture->name, stream))
+    if (!func_0033A818(texture->name, stream))
     {
         return NULL;
     }
 
-    if (!_rwStringStreamWrite(texture->mask, stream))
+    if (!func_0033A818(texture->mask, stream))
     {
         return NULL;
     }
@@ -171,14 +206,12 @@ RwTexture *RwTextureStreamRead(RwStream *stream)
         RwBool autoMipmapState;
         RwTextureStreamFlags flags;
 
-        memset(&texFiltAddr, 0, sizeof(texFiltAddr));
+        texFiltAddr.filterAndAddress = 0;
         /* original bug: reads the whole chunk into texFiltAddr, past its end if the chunk is bigger */
         if (RwStreamRead(stream, &texFiltAddr, size) != size)
         {
             return NULL;
         }
-
-        RwMemNative32(&texFiltAddr, sizeof(texFiltAddr));
 
         filtering = (RwTextureFilterMode)(texFiltAddr.filterAndAddress & rwTEXTUREFILTERMODEMASK);
         addressingU = (RwTextureAddressMode)((texFiltAddr.filterAndAddress & rwTEXTUREADDRESSINGUMASK) >>
@@ -196,8 +229,8 @@ RwTexture *RwTextureStreamRead(RwStream *stream)
 
         flags = (RwTextureStreamFlags)((texFiltAddr.filterAndAddress >> rwTEXTURESTREAMFLAGSSHIFT) & 0xFF);
 
-        mipmapState = RwTextureGetMipmapping();
-        autoMipmapState = RwTextureGetAutoMipmapping();
+        mipmapState = func_00346070();
+        autoMipmapState = func_003460A8();
 
         if ((filtering == rwFILTERMIPNEAREST) || (filtering == rwFILTERMIPLINEAR) ||
             (filtering == rwFILTERLINEARMIPNEAREST) || (filtering == rwFILTERLINEARMIPLINEAR))
@@ -218,14 +251,14 @@ RwTexture *RwTextureStreamRead(RwStream *stream)
             RwTextureSetAutoMipmapping(FALSE);
         }
 
-        if (!_rwStringStreamFindAndRead(textureName, stream))
+        if (!func_0033A3B8(textureName, stream))
         {
             RwTextureSetMipmapping(mipmapState);
             RwTextureSetAutoMipmapping(autoMipmapState);
             return NULL;
         }
 
-        if (!_rwStringStreamFindAndRead(textureMask, stream))
+        if (!func_0033A3B8(textureMask, stream))
         {
             RwTextureSetMipmapping(mipmapState);
             RwTextureSetAutoMipmapping(autoMipmapState);
@@ -260,7 +293,7 @@ RwTexture *RwTextureStreamRead(RwStream *stream)
     }
     else
     {
-        RWERRORCORE((E_RW_BADVERSION));
+        SetRegistryError(E_RW_BADVERSION);
         return NULL;
     }
 }
@@ -366,7 +399,6 @@ static RwTexture *writeNativeTexture(RwTexture *texture, void *data)
     return texture;
 }
 
-/* The device's address is loaded before anything is called (into ebx), so it's taken at the top */
 const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict, RwStream *stream)
 {
     rwStreamTexDictionary binTexDict;
@@ -403,10 +435,9 @@ const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict
 
     binTexDict.numTextures = (RwUInt16)count;
     binTexDict.deviceId = 0;
-    _rwDeviceSystemRequest(device, rwDEVICESYSTEMGETID, &binTexDict.deviceId, NULL, 0);
+    func_0033ED70(device, rwDEVICESYSTEMGETID, &binTexDict.deviceId, NULL, 0);
     binTexDict.deviceId &= 0xFF;
 
-    RwMemLittleEndian32(&binTexDict, sizeof(binTexDict));
     if (!RwStreamWrite(stream, &binTexDict, sizeof(binTexDict)))
     {
         return NULL;
@@ -452,18 +483,17 @@ RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream)
         RwUInt32 deviceId;
         RwDevice *device = &RWSRCGLOBAL(dOpenDevice);
 
-        memset(&binTexDict, 0, sizeof(binTexDict));
+        binTexDict.numTextures = 0;
+        binTexDict.deviceId = 0;
         /* original bug: reads the whole chunk into binTexDict, past its end if the chunk is bigger */
         if (RwStreamRead(stream, &binTexDict, size) != size)
         {
             return NULL;
         }
 
-        RwMemNative32(&binTexDict, sizeof(binTexDict));
-
         /* not in Android's source, but in this binary: a dictionary for another device isn't read */
         deviceId = 0;
-        _rwDeviceSystemRequest(device, rwDEVICESYSTEMGETID, &deviceId, NULL, 0);
+        func_0033ED70(device, rwDEVICESYSTEMGETID, &deviceId, NULL, 0);
         deviceId &= 0xFF;
         if ((RwUInt16)deviceId && binTexDict.deviceId && (RwUInt16)deviceId != binTexDict.deviceId)
         {
@@ -491,7 +521,7 @@ RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream)
             {
                 RwTexDictionaryForAllTextures(texDict, destroyTexture, NULL);
                 RwTexDictionaryDestroy(texDict);
-                RWERRORCORE((E_RW_BADVERSION));
+                SetRegistryError(E_RW_BADVERSION);
                 return NULL;
             }
 
@@ -530,15 +560,11 @@ RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream)
     }
     else
     {
-        RWERRORCORE((E_RW_BADVERSION));
+        SetRegistryError(E_RW_BADVERSION);
         return NULL;
     }
 }
 
-/* The SDK's babintex.obj (48 build 9044) has the game's bytes. That compiler keeps texFiltAddr in stream's argument slot,
- * with a push ecx for size where cl subtracts 8, and returns the failed RwStreamFindChunk's 0 through an epilogue of its
- * own. The rest is the same code.
- * Copying stream into a local, as RwCameraStreamRead does, gets the frame (89 bytes differ then), and only the epilogue is left. */
 RwTextureChunkInfo *_rwTextureChunkInfoRead(RwStream *stream, RwTextureChunkInfo *textureChunkInfo, RwInt32 *bytesRead)
 {
     RwUInt32 size, readSize;
@@ -559,8 +585,6 @@ RwTextureChunkInfo *_rwTextureChunkInfoRead(RwStream *stream, RwTextureChunkInfo
     *bytesRead = size + rwCHUNKHEADERSIZE;
 
     RwStreamSkip(stream, size - readSize);
-
-    RwMemNative32(&texFiltAddr, sizeof(texFiltAddr));
 
     textureChunkInfo->filtering = (RwTextureFilterMode)(texFiltAddr.filterAndAddress & rwTEXTUREFILTERMODEMASK);
     textureChunkInfo->addressingU =

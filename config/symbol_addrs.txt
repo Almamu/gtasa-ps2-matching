@@ -508,6 +508,15 @@ SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14Buildi
 BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData = 0x004CF310; // type:func
 BuildingDayNightPostMesh__FP16RxPS2AllPipeData = 0x004CF320; // type:func
 
+// Vehicle material pipeline callbacks. Names invented.
+VehicleMeshInstanceTest__FP16rwPS2AllPipeData = 0x004FFCE0; // type:func
+VehiclePostMesh__FP16rwPS2AllPipeData = 0x004FFCF0; // type:func
+VehicleMeshInstance__FP16rwPS2AllPipeDataPv = 0x004FFD00; // type:func
+VehicleEnvMapMeshInstanceTest__FP16rwPS2AllPipeData = 0x00506D50; // type:func
+VehicleEnvMapPostMesh__FP16rwPS2AllPipeData = 0x00506D60; // type:func
+VehicleEnvMapMeshInstance__FP16rwPS2AllPipeDataPv = 0x00506D80; // type:func
+VehicleEnvMapUV2MeshInstance__FP16rwPS2AllPipeDataPv = 0x00506DB0; // type:func
+
 // Sets ADC flags in the car mesh vertex stream. Name invented.
 SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func
 
@@ -858,6 +867,18 @@ materialModule = 0x0066C3B0; // size:0x8
 materialRightsPlugin = 0x0066C3B8; // type:u32
 materialRightsValue = 0x0066C3BC; // type:u32
 _rpMaterialFreeList = 0x0082A9A0; // size:0x28
+
+// RenderWare texture streaming.
+RwTextureStreamWrite = 0x0033B8F8; // type:func
+RwTextureRegisterPluginStream = 0x0033C0D0; // type:func
+RwTextureSetStreamAlwaysCallBack = 0x0033C108; // type:func
+RwTextureStreamGetSize = 0x0033C130; // type:func
+RwTexDictionaryRegisterPluginStream = 0x0033C190; // type:func
+RwTexDictionarySetStreamAlwaysCallBack = 0x0033C1C8; // type:func
+RwTexDictionaryStreamGetSize = 0x0033C1F0; // type:func
+_rwTextureChunkInfoRead = 0x0033C268; // type:func
+textureTKList = 0x00600400; // size:0x18
+texDictTKList = 0x00600418; // size:0x18
 
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func

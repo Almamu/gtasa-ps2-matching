@@ -58,8 +58,8 @@ extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwI
                                RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwBool RwTextureDestroy(RwTexture *texture);
 extern RwTexture *func_0033BA40(RwStream *stream);
-extern RwUInt32 func_0033C130(const RwTexture *texture);
-extern const RwTexture *func_0033B8F8(const RwTexture *texture, RwStream *stream);
+extern RwUInt32 RwTextureStreamGetSize(const RwTexture *texture);
+extern const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream);
 
 #define SetWorldError(code) \
     do \
@@ -389,7 +389,7 @@ RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material)
 
     size = sizeof(RpMaterialChunkInfo) + rwCHUNKHEADERSIZE;
     if (material->texture)
-        size += func_0033C130(material->texture) + rwCHUNKHEADERSIZE;
+        size += RwTextureStreamGetSize(material->texture) + rwCHUNKHEADERSIZE;
     size += rwCHUNKHEADERSIZE + _rwPluginRegistryGetSize(&materialTKList, material);
 
     return size;
@@ -415,7 +415,7 @@ const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStream *st
 
     if (material->texture)
     {
-        if (!func_0033B8F8(material->texture, stream))
+        if (!RwTextureStreamWrite(material->texture, stream))
             return NULL;
     }
 

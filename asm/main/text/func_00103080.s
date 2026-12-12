@@ -33,7 +33,7 @@ glabel func_00103080
     /* 3250 001030D0 03000010 */  b          .L001030E0
     /* 3254 001030D4 00000000 */   nop
   .L001030D8:
-    /* 3258 001030D8 140D040C */  jal        func_00103450
+    /* 3258 001030D8 140D040C */  jal        FrameUpdateCallBackWithVelocityExtractionSkinned__FP18AnimBlendFrameDataPv
     /* 325C 001030DC 00000000 */   nop
   .L001030E0:
     /* 3260 001030E0 C2000010 */  b          .L001033EC

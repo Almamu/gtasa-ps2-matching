@@ -14,9 +14,11 @@ matched:
 - InfraredVisionRestoreLightsForHeatObjects__12CPostEffectsFv
 - InfraredVisionSetLightsForDefaultObjects__12CPostEffectsFv
 - InfraredVisionStoreAndSetLightsForHeatObjects__12CPostEffectsFP4CPed
+- InfraredVision__12CPostEffectsF6RwRGBA6RwRGBA
 - Initialise__12CPostEffectsFv
 - IsVisionFXActive__12CPostEffectsFv
 - NightVisionSetLights__12CPostEffectsFv
+- NightVision__12CPostEffectsF6RwRGBA
 - RenderPostWorldFilter__Fv
 - RenderPreWorldFilter__Fv
 - ScriptDarknessFilterSwitch__12CPostEffectsFbi

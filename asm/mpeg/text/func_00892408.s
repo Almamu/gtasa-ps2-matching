@@ -69,24 +69,24 @@ glabel func_00892408
     /* 4B54 008924D4 040075AE */  sw         $s5, 0x4($s3)
     /* 4B58 008924D8 2D202002 */  daddu      $a0, $s1, $zero
     /* 4B5C 008924DC 18809002 */  mult       $s0, $s4, $s0
-    /* 4B60 008924E0 3452220C */  jal        func_008948D0
+    /* 4B60 008924E0 3452220C */  jal        _sceMpegAlalcFree
     /* 4B64 008924E4 02821000 */   srl       $s0, $s0, 8
     /* 4B68 008924E8 2D204002 */  daddu      $a0, $s2, $zero
     /* 4B6C 008924EC 2D282002 */  daddu      $a1, $s1, $zero
     /* 4B70 008924F0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 4B74 008924F4 3852220C */  jal        func_008948E0
+    /* 4B74 008924F4 3852220C */  jal        _sceMpegAlalcAlloc
     /* 4B78 008924F8 40000724 */   addiu     $a3, $zero, 0x40
     /* 4B7C 008924FC 0C0142AE */  sw         $v0, 0x10C($s2)
     /* 4B80 00892500 2D204002 */  daddu      $a0, $s2, $zero
     /* 4B84 00892504 2D282002 */  daddu      $a1, $s1, $zero
     /* 4B88 00892508 2D300002 */  daddu      $a2, $s0, $zero
-    /* 4B8C 0089250C 3852220C */  jal        func_008948E0
+    /* 4B8C 0089250C 3852220C */  jal        _sceMpegAlalcAlloc
     /* 4B90 00892510 40000724 */   addiu     $a3, $zero, 0x40
     /* 4B94 00892514 100142AE */  sw         $v0, 0x110($s2)
     /* 4B98 00892518 2D282002 */  daddu      $a1, $s1, $zero
     /* 4B9C 0089251C 2D300002 */  daddu      $a2, $s0, $zero
     /* 4BA0 00892520 2D204002 */  daddu      $a0, $s2, $zero
-    /* 4BA4 00892524 3852220C */  jal        func_008948E0
+    /* 4BA4 00892524 3852220C */  jal        _sceMpegAlalcAlloc
     /* 4BA8 00892528 40000724 */   addiu     $a3, $zero, 0x40
     /* 4BAC 0089252C 2D404000 */  daddu      $t0, $v0, $zero
     /* 4BB0 00892530 7C08438E */  lw         $v1, 0x87C($s2)

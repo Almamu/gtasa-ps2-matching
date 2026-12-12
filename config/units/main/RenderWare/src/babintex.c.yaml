@@ -1,0 +1,13 @@
+src: src/RenderWare/src/babintex.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwTexDictionaryRegisterPluginStream
+- RwTexDictionarySetStreamAlwaysCallBack
+- RwTexDictionaryStreamGetSize
+- RwTextureRegisterPluginStream
+- RwTextureSetStreamAlwaysCallBack
+- RwTextureStreamGetSize
+- RwTextureStreamWrite
+- _rwTextureChunkInfoRead
+constants:
+  addNativeTextureSize: 0x0033C340

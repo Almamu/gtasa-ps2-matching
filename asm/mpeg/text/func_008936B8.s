@@ -41,7 +41,7 @@ glabel func_008936B8
     /* 5DA4 00893724 60E6C624 */  addiu      $a2, $a2, -0x19A0
     /* 5DA8 00893728 2D202002 */  daddu      $a0, $s1, $zero
     /* 5DAC 0089372C A0194526 */  addiu      $a1, $s2, 0x19A0
-    /* 5DB0 00893730 2A52220C */  jal        func_008948A8
+    /* 5DB0 00893730 2A52220C */  jal        _sceMpegAlalcInit
     /* 5DB4 00893734 FFFF1024 */   addiu     $s0, $zero, -0x1
     /* 5DB8 00893738 000060AE */  sw         $zero, 0x0($s3)
     /* 5DBC 0089373C FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -83,7 +83,7 @@ glabel func_008936B8
     /* 5E4C 008937CC 540040AE */  sw         $zero, 0x54($s2)
     /* 5E50 008937D0 000142FE */  sd         $v0, 0x100($s2)
     /* 5E54 008937D4 240043AE */  sw         $v1, 0x24($s2)
-    /* 5E58 008937D8 3852220C */  jal        func_008948E0
+    /* 5E58 008937D8 3852220C */  jal        _sceMpegAlalcAlloc
     /* 5E5C 008937DC 300048AE */   sw        $t0, 0x30($s2)
     /* 5E60 008937E0 01000324 */  addiu      $v1, $zero, 0x1
     /* 5E64 008937E4 640040AE */  sw         $zero, 0x64($s2)
@@ -106,7 +106,7 @@ glabel func_008936B8
     /* 5EA8 00893828 C40043AE */   sw        $v1, 0xC4($s2)
     /* 5EAC 0089382C FE50220C */  jal        func_008943F8
     /* 5EB0 00893830 2D206002 */   daddu     $a0, $s3, $zero
-    /* 5EB4 00893834 A251220C */  jal        func_00894688
+    /* 5EB4 00893834 A251220C */  jal        sceMpegClearRefBuff
     /* 5EB8 00893838 2D206002 */   daddu     $a0, $s3, $zero
     /* 5EBC 0089383C F8014326 */  addiu      $v1, $s2, 0x1F8
     /* 5EC0 00893840 60024226 */  addiu      $v0, $s2, 0x260
@@ -126,7 +126,7 @@ glabel func_008936B8
     /* 5EF8 00893878 E40148AE */  sw         $t0, 0x1E4($s2)
     /* 5EFC 0089387C E80149AE */  sw         $t1, 0x1E8($s2)
     /* 5F00 00893880 EC014AAE */  sw         $t2, 0x1EC($s2)
-    /* 5F04 00893884 3052220C */  jal        func_008948C0
+    /* 5F04 00893884 3052220C */  jal        _sceMpegAlalcSetDynamic
     /* 5F08 00893888 F4014BAE */   sw        $t3, 0x1F4($s2)
     /* 5F0C 0089388C 600850AE */  sw         $s0, 0x860($s2)
     /* 5F10 00893890 3C004632 */  andi       $a2, $s2, 0x3C

@@ -310,7 +310,7 @@ glabel RpAnimBlendClumpUpdateAnimations__FP7RpClumpfb
     /* 2EEC 00102D6C 0070023C */  lui        $v0, (0x70000010 >> 16)
     /* 2EF0 00102D70 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 2EF4 00102D74 10004434 */  ori        $a0, $v0, (0x70000010 & 0xFFFF)
-    /* 2EF8 00102D78 F00B040C */  jal        func_00102FC0
+    /* 2EF8 00102D78 F00B040C */  jal        RpAnimBlendNodeUpdateKeyframes__FP18AnimBlendFrameDataP19AnimBlendUpdateDatai
     /* 2EFC 00102D7C 2D304002 */   daddu     $a2, $s2, $zero
     /* 2F00 00102D80 2D20E002 */  daddu      $a0, $s7, $zero
   .L00102D84:
@@ -381,7 +381,7 @@ glabel RpAnimBlendClumpUpdateAnimations__FP7RpClumpfb
     /* 2FDC 00102E5C 10002134 */  ori        $at, $at, (0x70000010 & 0xFFFF)
     /* 2FE0 00102E60 C0100200 */  sll        $v0, $v0, 3
     /* 2FE4 00102E64 C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 2FE8 00102E68 040D040C */  jal        func_00103410
+    /* 2FE8 00102E68 040D040C */  jal        FrameUpdateCallBackOffscreen__FP18AnimBlendFrameDataPv
     /* 2FEC 00102E6C 21204100 */   addu      $a0, $v0, $at
     /* 2FF0 00102E70 01003126 */  addiu      $s1, $s1, 0x1
     /* 2FF4 00102E74 2A103202 */  slt        $v0, $s1, $s2

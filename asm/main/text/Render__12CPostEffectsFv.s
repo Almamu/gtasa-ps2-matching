@@ -2081,7 +2081,7 @@ glabel Render__12CPostEffectsFv
     /* 415A78 005158F8 0B004014 */  bnez       $v0, .L00515928
     /* 415A7C 005158FC 00000000 */   nop
     /* 415A80 00515900 00D4849B */  lwr        $a0, %gp_rel(D_006685F0)($gp)
-    /* 415A84 00515904 0458140C */  jal        func_00516010
+    /* 415A84 00515904 0458140C */  jal        NightVision__12CPostEffectsF6RwRGBA
     /* 415A88 00515908 03D4848B */   lwl       $a0, %gp_rel(D_006685F0 + 0x3)($gp)
     /* 415A8C 0051590C FCD3848F */  lw         $a0, %gp_rel(D_006685EC)($gp)
     /* 415A90 00515910 346A140C */  jal        func_0051A8D0
@@ -2090,7 +2090,7 @@ glabel Render__12CPostEffectsFv
     /* 415A9C 0051591C 00000000 */   nop
   .L00515920:
     /* 415AA0 00515920 04D480C7 */  lwc1       $f0, %gp_rel(D_006685F4)($gp)
-    /* 415AA4 00515924 281680E7 */  swc1       $f0, %gp_rel(D_0066C818)($gp)
+    /* 415AA4 00515924 281680E7 */  swc1       $f0, %gp_rel(m_fNightVisionSwitchOnFXCount__12CPostEffects)($gp)
   .L00515928:
     /* 415AA8 00515928 2C168293 */  lbu        $v0, %gp_rel(m_bInfraredVision__12CPostEffects)($gp)
     /* 415AAC 0051592C 0C004010 */  beqz       $v0, .L00515960
@@ -2101,7 +2101,7 @@ glabel Render__12CPostEffectsFv
     /* 415AC0 00515940 10D4849B */  lwr        $a0, %gp_rel(D_00668600)($gp)
     /* 415AC4 00515944 14D4859B */  lwr        $a1, %gp_rel(D_00668604)($gp)
     /* 415AC8 00515948 17D4858B */  lwl        $a1, %gp_rel(D_00668604 + 0x3)($gp)
-    /* 415ACC 0051594C E858140C */  jal        func_005163A0
+    /* 415ACC 0051594C E858140C */  jal        InfraredVision__12CPostEffectsF6RwRGBA6RwRGBA
     /* 415AD0 00515950 13D4848B */   lwl       $a0, %gp_rel(D_00668600 + 0x3)($gp)
     /* 415AD4 00515954 08D4848F */  lw         $a0, %gp_rel(D_006685F8)($gp)
     /* 415AD8 00515958 346A140C */  jal        func_0051A8D0

@@ -28,6 +28,14 @@
   end: 0x58BC80
   notes: >
     Two units: render, material and environment-map functions of a PS2 pipeline whose class isn't identified yet.
+- key: mpeg-decoder-controls
+  title: "MPEG overlay decoder control and state accessors"
+  target: mpeg
+  start: 0x00894358
+  end: 0x008947D8
+  notes: >-
+    The MPEG decoder's control entry points and state accessors. Match their implementations
+    against PAL retail using the PS2 SDK interface and the overlay's private state layout.
 - key: renderware
   title: "RenderWare 3.6 engine (gcc-built) 0x332A80–0x39B2F8"
   start: 0x332A80
@@ -38,6 +46,14 @@
     nops): Metrowerks can't produce it. Matching it needs a gcc toolchain in the build (the EE gcc RenderWare 3.6
     shipped with) and its own source tree; until then it stays asm. Naming its functions (RenderWare's public API) is
     still useful.
+- key: mpeg-work-area-allocator
+  title: "MPEG overlay work-area allocator"
+  target: mpeg
+  start: 0x008948A8
+  end: 0x00894968
+  notes: >-
+    The decoder's aligned work-area allocation and dynamic cursor management.
+    The PS2 SDK's alalc.o identifies these five entry points.
 - key: static-initialisers
   title: "Static initialisers (sinit) 0x657F00–0x65B500"
   start: 0x657F00

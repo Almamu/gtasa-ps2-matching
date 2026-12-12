@@ -9,7 +9,7 @@ import struct
 from pathlib import Path
 
 SHT_SYMTAB, SHT_PROGBITS, SHT_NOBITS = 2, 1, 8
-SHF_ALLOC, SHF_EXECINSTR = 0x2, 0x4
+SHF_WRITE, SHF_ALLOC, SHF_EXECINSTR = 0x1, 0x2, 0x4
 STT_OBJECT, STT_FUNC, STT_SECTION = 1, 2, 3
 STB_GLOBAL, STB_WEAK = 1, 2
 SHDR = struct.Struct("<IIIIIIIIII")  # name type flags addr offset size link info addralign entsize
@@ -43,6 +43,13 @@ class Object:
                 yield n, self._str(sh[6], name), info, shndx, off
 
     def save(self) -> None:
+        if len(self.sections) != self.shnum:
+            self.data += b"\0" * (-len(self.data) % 4)
+            self.shoff = len(self.data)
+            self.shnum = len(self.sections)
+            self.data += b"\0" * (self.shnum * self.shentsize)
+            struct.pack_into("<I", self.data, 0x20, self.shoff)
+            struct.pack_into("<H", self.data, 0x30, self.shnum)
         for i, sh in enumerate(self.sections):
             SHDR.pack_into(self.data, self.shoff + i * self.shentsize, *sh)
         self.path.write_bytes(self.data)
@@ -114,7 +121,7 @@ def data_symbols(path: Path) -> dict[str, tuple[int, str, bytes, int]]:
 
 SHT_REL = 9
 R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16 = 2, 4, 5, 6
-R_MIPS_GPREL16 = 7
+R_MIPS_GPREL16, R_MIPS_LITERAL = 7, 8
 
 
 def data_relocations(path: Path) -> dict[str, list[tuple[int, int, str]]]:
@@ -144,13 +151,67 @@ def data_relocations(path: Path) -> dict[str, list[tuple[int, int, str]]]:
     return out
 
 
-def initial_gp(path: Path) -> int:
-    """The object GP used in the addends of its local MIPS GP-relative relocations."""
-    obj = Object(path)
+def object_gp(obj: Object) -> int:
     for i, section in enumerate(obj.sections):
         if obj.section_name(i) == ".reginfo" and section[5] == 24:
             return struct.unpack_from("<I", obj.data, section[4] + 20)[0]
     return 0
+
+
+def initial_gp(path: Path) -> int:
+    """The object GP used in the addends of its local MIPS GP-relative relocations."""
+    return object_gp(Object(path))
+
+
+def gcc_float_literals(obj: Object, symtab_index: int, section_symbols: dict[int, int],
+                       owners: dict[int, list[tuple[int, int]]], gp: int) -> dict[int, tuple[int, int]]:
+    """Give independently placed EE GCC float literals their own sections."""
+    pool_index = next((index for index in section_symbols if obj.section_name(index) == ".lit4"), None)
+    if pool_index is None or pool_index in owners:
+        return {}
+    pool = obj.sections[pool_index]
+    if pool[1] != SHT_PROGBITS or not pool[2] & SHF_ALLOC or not pool[5] or pool[5] % 4:
+        return {}
+    pool_symbol = section_symbols[pool_index]
+    loads = {}
+    for rel in obj.sections:
+        if rel[1] != SHT_REL or rel[6] != symtab_index or not 0 < rel[7] < obj.shnum:
+            continue
+        if rel[7] == pool_index:
+            return {}
+        target = obj.sections[rel[7]]
+        for offset in range(rel[4], rel[4] + rel[5], 8):
+            place, info = struct.unpack_from("<II", obj.data, offset)
+            if info >> 8 != pool_symbol:
+                continue
+            if (info & 0xFF != R_MIPS_LITERAL or not target[2] & SHF_EXECINSTR or
+                    place % 4 or place + 4 > target[5]):
+                return {}
+            instruction = target[4] + place
+            addend, op = struct.unpack_from("<hH", obj.data, instruction)
+            if ((op >> 5) & 31) != 28:  # every literal load uses the GP register as its base
+                return {}
+            entry = (addend + gp) & 0xFFFFFFFF
+            if entry % 4 or entry + 4 > pool[5]:
+                return {}
+            loads[offset] = (entry, instruction)
+    if not loads:
+        return {}
+
+    shstrtab = obj.sections[obj.shstrndx]
+    names = bytearray(obj.data[shstrtab[4]:shstrtab[4] + shstrtab[5]])
+    name_offset = len(names)
+    names += b".sdata.gcc_literal\0"
+    shstrtab[4], shstrtab[5] = len(obj.data), len(names)
+    obj.data += names
+    sections = {}
+    for entry in sorted({entry for entry, _ in loads.values()}):
+        sections[entry] = len(obj.sections)
+        obj.sections.append([name_offset, SHT_PROGBITS, SHF_ALLOC | SHF_WRITE, 0,
+                             pool[4] + entry, 4, 0, 0, 4, 0])
+    # The new sections describe the used bytes of the old pool.
+    pool[2], pool[5] = 0, 0
+    return {offset: (sections[entry], instruction) for offset, (entry, instruction) in loads.items()}
 
 
 def gcc_jump_table_sections(obj: Object, symtab_index: int, section_symbols: dict[int, int],
@@ -224,10 +285,14 @@ def prepare_gcc_object(path: Path) -> None:
             small_bss_redirects[section_symbols[section]] = index
 
     jump_tables = gcc_jump_table_sections(obj, symtab_index, section_symbols, owners)
-    if jump_tables:
+    gp = object_gp(obj)
+    literal_loads = gcc_float_literals(obj, symtab_index, section_symbols, owners, gp)
+    named_sections = jump_tables + sorted({section for section, _ in literal_loads.values()})
+    named_indices = {}
+    if named_sections:
         strtab = obj.sections[symtab[6]]
         names = bytearray(obj.data[strtab[4]:strtab[4] + strtab[5]])
-        for section in jump_tables:
+        for section in named_sections:
             name = f"@{section}"
             offset = len(obj.data)
             obj.data += SYM.pack(len(names), 0, obj.sections[section][5], STT_OBJECT, 0, section)
@@ -235,6 +300,7 @@ def prepare_gcc_object(path: Path) -> None:
             index = len(symbols)
             symbols.append((index, name, STT_OBJECT, section, offset))
             owners[section] = [(index, 0)]
+            named_indices[section] = index
         strtab[4], strtab[5] = len(obj.data), len(names)
         obj.data += names
 
@@ -250,15 +316,15 @@ def prepare_gcc_object(path: Path) -> None:
     indices = {symbol[0]: index for index, symbol in enumerate(ordered)}
     symtab[7] = sum((info >> 4) == 0 for _, _, info, _, _ in symbols)
     entries = b"".join(obj.data[offset:offset + SYM.size] for _, _, _, _, offset in ordered)
-    if jump_tables:
+    if named_sections:
         obj.data += b"\0" * (-len(obj.data) % 4)
         symtab[4], symtab[5] = len(obj.data), len(entries)
         obj.data += entries
     else:
         obj.data[symtab[4]:symtab[4] + symtab[5]] = entries
 
-    # The section symbol and its owner have the same address. GP-relative
-    # references also depend on symbol binding, so only redirect absolute references.
+    # The section symbol and its owner have the same address. GP-relative references
+    # additionally need the same symbol binding, or an adjusted addend.
     absolute_relocations = {R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16}
     for sh in obj.sections:
         if sh[1] != SHT_REL or sh[6] != symtab_index:
@@ -266,7 +332,12 @@ def prepare_gcc_object(path: Path) -> None:
         for offset in range(sh[4], sh[4] + sh[5], 8):
             info, = struct.unpack_from("<I", obj.data, offset + 4)
             symbol, kind = info >> 8, info & 0xFF
-            if kind in absolute_relocations:
+            if offset in literal_loads:
+                section, instruction = literal_loads[offset]
+                symbol, kind = named_indices[section], R_MIPS_GPREL16
+                word, = struct.unpack_from("<I", obj.data, instruction)
+                struct.pack_into("<I", obj.data, instruction, (word & 0xFFFF0000) | (-gp & 0xFFFF))
+            elif kind in absolute_relocations:
                 symbol = redirects.get(symbol, symbol)
             elif kind == R_MIPS_GPREL16:  # this owner and the section symbol are both local
                 symbol = small_bss_redirects.get(symbol, symbol)
@@ -363,6 +434,13 @@ def section_sizes(path: Path) -> dict[str, int]:
     return {obj.section_name(i): sh[5] for i, sh in enumerate(obj.sections) if i}
 
 
+def add_initial_gp(obj: Object, section: int, offset: int, gp: int) -> None:
+    """Preserve a GP-relative addend when its relocation becomes global."""
+    instruction = obj.sections[section][4] + offset
+    word, = struct.unpack_from("<I", obj.data, instruction)
+    struct.pack_into("<I", obj.data, instruction, (word & 0xFFFF0000) | ((word + gp) & 0xFFFF))
+
+
 def externalize(path: Path, symbols: dict[str, str], section: str | None = None, offset: int | None = None) -> None:
     """Point every relocation against these (local) symbols at an undefined global of the given name instead: a
     literal the Metrowerks linker merged with another file's, which that file places under that name (only those in
@@ -376,6 +454,8 @@ def externalize(path: Path, symbols: dict[str, str], section: str | None = None,
     names = bytearray(obj.data[strtab[4]:strtab[4] + strtab[5]])
     entries = bytearray(obj.data[symtab[4]:symtab[4] + symtab[5]])
     index = {name: n for n, name, *_ in obj.symbols() if name in symbols}
+    local_symbols = {n for n, _, info, _, _ in obj.symbols() if not info >> 4}
+    gp = object_gp(obj)
     if not index:
         return
     redirect = {}
@@ -390,7 +470,10 @@ def externalize(path: Path, symbols: dict[str, str], section: str | None = None,
             off = sh[4] + 8 * k
             r_off, r_info = struct.unpack_from("<II", obj.data, off)
             if (r_info >> 8) in redirect and (offset is None or r_off == offset):
-                struct.pack_into("<I", obj.data, off + 4, (redirect[r_info >> 8] << 8) | (r_info & 0xFF))
+                symbol, kind = r_info >> 8, r_info & 0xFF
+                if gp and kind == R_MIPS_GPREL16 and symbol in local_symbols:
+                    add_initial_gp(obj, sh[7], r_off, gp)
+                struct.pack_into("<I", obj.data, off + 4, (redirect[symbol] << 8) | kind)
     for table, blob in ((symtab, entries), (strtab, names)):
         while len(obj.data) % 4:
             obj.data.append(0)
@@ -403,7 +486,10 @@ def retarget(path: Path, old: str, new: str, section: str, offset: int | None = 
     """Point the relocations against `old` in `section` (a function's) at the symbol `new` instead: the game's
     second copy of a constant, used by that function (tools/build.py's constant copies)."""
     obj = Object(path)
-    index = {name: n for n, name, *_ in obj.symbols()}
+    index = {name: (n, info >> 4) for n, name, info, _, _ in obj.symbols()}
+    old_index, old_binding = index[old]
+    new_index, new_binding = index[new]
+    gp = object_gp(obj)
     target = next(i for i in range(obj.shnum) if obj.section_name(i) == section)
     for sh in obj.sections:
         if sh[1] != SHT_REL or sh[7] != target:
@@ -411,8 +497,11 @@ def retarget(path: Path, old: str, new: str, section: str, offset: int | None = 
         for k in range(sh[5] // 8):
             off = sh[4] + 8 * k
             r_off, r_info = struct.unpack_from("<II", obj.data, off)
-            if (r_info >> 8) == index[old] and (offset is None or r_off == offset):
-                struct.pack_into("<I", obj.data, off + 4, (index[new] << 8) | (r_info & 0xFF))
+            if (r_info >> 8) == old_index and (offset is None or r_off == offset):
+                kind = r_info & 0xFF
+                if gp and kind == R_MIPS_GPREL16 and not old_binding and new_binding:
+                    add_initial_gp(obj, target, r_off, gp)
+                struct.pack_into("<I", obj.data, off + 4, (new_index << 8) | kind)
     obj.save()
 
 
