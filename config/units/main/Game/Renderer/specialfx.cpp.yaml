@@ -3,8 +3,10 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddMarker__9C3dMarkerFUiUsfUcUcUcUcUsfs
 - AddTrace__13CBulletTracesFP7CVectorP7CVectoriP7CEntity
+- BeforeMainRender__8CMirrorsFv
 - BuildCamMatrix__8CMirrorsFP7CMatrix7CVector7CVector
 - BuildCameraMatrixForScreens__8CMirrorsFP7CMatrix
+- CreateBuffer__8CMirrorsFv
 - DeleteCP__12CCheckpointsFUiUs
 - DirectionArrowSet__10C3dMarkersF7CVectorfiiiifff
 - DirectionArrowsDraw__10C3dMarkersFv
@@ -53,6 +55,7 @@ matched:
 - User3dMarkerSet__10C3dMarkersFfffi
 - User3dMarkersDraw__10C3dMarkersFv
 constants:
+  BeforeMainRender__8CMirrorsFv+0x48: 0x00667558
   Init__10C3dMarkersFv+0xb8: 0x005FFFE8
   Init__10C3dMarkersFv+0x114: 0x00667544
   Init__10C3dMarkersFv+0x118: 0x005FFFF8

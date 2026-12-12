@@ -59,7 +59,7 @@ glabel func_00890A60
     /* 3194 00890B14 2D100000 */   daddu     $v0, $zero, $zero
   .L00890B18:
     /* 3198 00890B18 2D202002 */  daddu      $a0, $s1, $zero
-    /* 319C 00890B1C F6A30D0C */  jal        func_00368FD8
+    /* 319C 00890B1C F6A30D0C */  jal        SetRasterCacheLock__FP8RwRasteri
     /* 31A0 00890B20 01000524 */   addiu     $a1, $zero, 0x1
     /* 31A4 00890B24 0000028E */  lw         $v0, 0x0($s0)
     /* 31A8 00890B28 2D202002 */  daddu      $a0, $s1, $zero

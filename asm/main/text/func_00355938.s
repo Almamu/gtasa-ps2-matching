@@ -21,7 +21,7 @@ glabel func_00355938
     /* 255AD8 00355958 17004390 */  lbu        $v1, 0x17($v0)
     /* 255ADC 0035595C 03006010 */  beqz       $v1, .L0035596C
     /* 255AE0 00355960 2D200002 */   daddu     $a0, $s0, $zero
-    /* 255AE4 00355964 F6A30D0C */  jal        func_00368FD8
+    /* 255AE4 00355964 F6A30D0C */  jal        SetRasterCacheLock__FP8RwRasteri
     /* 255AE8 00355968 2D280000 */   daddu     $a1, $zero, $zero
   .L0035596C:
     /* 255AEC 0035596C 76A30D0C */  jal        func_00368DD8

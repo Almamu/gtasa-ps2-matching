@@ -398,7 +398,7 @@ glabel func_002F9DB0
     /* 1FA4C8 002FA348 01000224 */  addiu      $v0, $zero, 0x1
     /* 1FA4CC 002FA34C 3C0F82AF */  sw         $v0, %gp_rel(TypeOfMirror__8CMirrors)($gp)
   .L002FA350:
-    /* 1FA4D0 002FA350 48E90B0C */  jal        func_002FA520
+    /* 1FA4D0 002FA350 48E90B0C */  jal        CreateBuffer__8CMirrorsFv
     /* 1FA4D4 002FA354 00000000 */   nop
     /* 1FA4D8 002FA358 0F000010 */  b          .L002FA398
     /* 1FA4DC 002FA35C 00000000 */   nop
