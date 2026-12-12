@@ -5,6 +5,7 @@ matched:
 - RpHAnimFrameGetID
 - RpHAnimFrameSetHierarchy
 - RpHAnimFrameSetID
+- RpHAnimHierarchyDestroy
 - RpHAnimHierarchyDetachFrameIndex
 - RpHAnimHierarchyGetMatrixArray
 - RpHAnimHierarchySetFreeListCreateParams

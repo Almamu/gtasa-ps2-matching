@@ -53,7 +53,7 @@ glabel func_004FE968
     /* 3FEB84 004FEA04 0400A38F */  lw         $v1, 0x4($sp)
     /* 3FEB88 004FEA08 2D204000 */  daddu      $a0, $v0, $zero
     /* 3FEB8C 004FEA0C 0000628C */  lw         $v0, 0x0($v1)
-    /* 3FEB90 004FEA10 44040F0C */  jal        func_003C1110
+    /* 3FEB90 004FEA10 44040F0C */  jal        RtAnimInterpolatorCreate
     /* 3FEB94 004FEA14 0400458C */   lw        $a1, 0x4($v0)
     /* 3FEB98 004FEA18 20004010 */  beqz       $v0, .L004FEA9C
     /* 3FEB9C 004FEA1C 000002AE */   sw        $v0, 0x0($s0)
@@ -80,7 +80,7 @@ glabel func_004FE968
     /* 3FEBEC 004FEA6C 0400A38F */  lw         $v1, 0x4($sp)
     /* 3FEBF0 004FEA70 2D204000 */  daddu      $a0, $v0, $zero
     /* 3FEBF4 004FEA74 0000628C */  lw         $v0, 0x0($v1)
-    /* 3FEBF8 004FEA78 44040F0C */  jal        func_003C1110
+    /* 3FEBF8 004FEA78 44040F0C */  jal        RtAnimInterpolatorCreate
     /* 3FEBFC 004FEA7C 0400458C */   lw        $a1, 0x4($v0)
     /* 3FEC00 004FEA80 06004010 */  beqz       $v0, .L004FEA9C
     /* 3FEC04 004FEA84 040002AE */   sw        $v0, 0x4($s0)

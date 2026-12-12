@@ -73,7 +73,7 @@ glabel func_0039CE08
     /* 29D070 0039CEF0 24000624 */   addiu     $a2, $zero, 0x24
     /* 29D074 0039CEF4 44002012 */  beqz       $s1, .L0039D008
     /* 29D078 0039CEF8 0400A48F */   lw        $a0, 0x4($sp)
-    /* 29D07C 0039CEFC 44040F0C */  jal        func_003C1110
+    /* 29D07C 0039CEFC 44040F0C */  jal        RtAnimInterpolatorCreate
     /* 29D080 0039CF00 0C00A58F */   lw        $a1, 0xC($sp)
     /* 29D084 0039CF04 0800A38F */  lw         $v1, 0x8($sp)
     /* 29D088 0039CF08 140032AE */  sw         $s2, 0x14($s1)
