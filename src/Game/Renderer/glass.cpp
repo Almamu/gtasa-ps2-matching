@@ -838,7 +838,111 @@ void SetShatteredGlassRenderState()
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
 }
 
-extern void RenderGlassPane(CFallingGlassPane *pane, int32 pass); // invented name
+enum
+{
+    GLASS_RENDER_HIGHLIGHT = 1,
+    GLASS_RENDER_SHATTERED = 2,
+};
+
+extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
+
+void RenderGlassPane(CFallingGlassPane *pane, UInt8 pass)
+{
+    const float dist = (TheCamera.GetPosition() - CVector(pane->Matrix.tx, pane->Matrix.ty, pane->Matrix.tz)).Magnitude();
+
+    const CVector coors1 =
+        pane->Matrix * CVector(CoorsWithTriangle[pane->TriangleType * 6] - CentersWithTriangle[pane->TriangleType * 2], 0.0f,
+                               CoorsWithTriangle[pane->TriangleType * 6 + 1] - CentersWithTriangle[pane->TriangleType * 2 + 1]);
+    const CVector coors2 =
+        pane->Matrix * CVector(CoorsWithTriangle[pane->TriangleType * 6 + 2] - CentersWithTriangle[pane->TriangleType * 2], 0.0f,
+                               CoorsWithTriangle[pane->TriangleType * 6 + 3] - CentersWithTriangle[pane->TriangleType * 2 + 1]);
+    const CVector coors3 =
+        pane->Matrix * CVector(CoorsWithTriangle[pane->TriangleType * 6 + 4] - CentersWithTriangle[pane->TriangleType * 2], 0.0f,
+                               CoorsWithTriangle[pane->TriangleType * 6 + 5] - CentersWithTriangle[pane->TriangleType * 2 + 1]);
+
+    RwRGBA colors[3];
+    RwV3d positions[3];
+    RwTexCoords uv[3];
+
+    switch (pass)
+    {
+    case GLASS_RENDER_HIGHLIGHT:
+    {
+        CVector normal = pane->Matrix.GetForward();
+        normal.Normalise();
+        UInt8 alpha = CGlass::CalcAlphaWithNormal(&normal);
+        const float age = MIN(500, MAX(0, (Int32)CTimer::GetTimeInMilliseconds() - (Int32)pane->TimeOfActivation)) / 500.0f;
+        alpha = alpha * age;
+        if (pane->bWindScreen)
+            alpha = MAX(64, alpha);
+
+        colors[0].red = colors[1].red = colors[2].red = alpha;
+        colors[0].green = colors[1].green = colors[2].green = alpha;
+        colors[0].blue = colors[1].blue = colors[2].blue = alpha;
+        colors[0].alpha = colors[1].alpha = colors[2].alpha = alpha;
+
+        uv[0].u = 0.5f;
+        uv[0].v = 0.5f;
+        uv[1].u = 0.5f;
+        uv[1].v = 0.6f;
+        uv[2].u = 0.6f;
+        uv[2].v = 0.6f;
+        positions[0] = coors1;
+        positions[1] = coors2;
+        positions[2] = coors3;
+        AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
+
+        uv[0].u = 0.5f;
+        uv[0].v = 0.5f;
+        uv[1].u = 0.6f;
+        uv[1].v = 0.6f;
+        uv[2].u = 0.5f;
+        uv[2].v = 0.6f;
+        positions[0] = coors1;
+        positions[1] = coors3;
+        positions[2] = coors2;
+        AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
+        break;
+    }
+    case GLASS_RENDER_SHATTERED:
+        if (pane->bShattered)
+        {
+            UInt8 alpha = 140;
+            if (dist > 30.0f)
+                alpha = alpha * (1.0f - 4.0f * (dist - 30.0f) / 40.0f);
+
+            colors[0].red = colors[1].red = colors[2].red = alpha;
+            colors[0].green = colors[1].green = colors[2].green = alpha;
+            colors[0].blue = colors[1].blue = colors[2].blue = alpha;
+            colors[0].alpha = colors[1].alpha = colors[2].alpha = alpha;
+
+            RwTexCoords uv1, uv2, uv3;
+            uv1.u = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6]);
+            uv1.v = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 1]);
+            uv2.u = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 2]);
+            uv2.v = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 3]);
+            uv3.u = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 4]);
+            uv3.v = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 5]);
+
+            uv[0] = uv1;
+            uv[1] = uv2;
+            uv[2] = uv3;
+            positions[0] = coors1;
+            positions[1] = coors2;
+            positions[2] = coors3;
+            AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
+
+            uv[0] = uv1;
+            uv[1] = uv3;
+            uv[2] = uv2;
+            positions[0] = coors1;
+            positions[1] = coors3;
+            positions[2] = coors2;
+            AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
+        }
+        break;
+    }
+}
 
 void CGlass::Render()
 {
@@ -858,7 +962,7 @@ void CGlass::Render()
     for (int32 i = 0; i < NUM_GLASS_PANES; ++i)
     {
         if (aGlassPanes[i].Active)
-            RenderGlassPane(&aGlassPanes[i], 1);
+            RenderGlassPane(&aGlassPanes[i], GLASS_RENDER_HIGHLIGHT);
     }
     FlushPS2SpriteBuffer();
 
@@ -866,7 +970,7 @@ void CGlass::Render()
     for (int32 i = 0; i < NUM_GLASS_PANES; ++i)
     {
         if (aGlassPanes[i].Active)
-            RenderGlassPane(&aGlassPanes[i], 2);
+            RenderGlassPane(&aGlassPanes[i], GLASS_RENDER_SHATTERED);
     }
     FlushPS2SpriteBuffer();
 
