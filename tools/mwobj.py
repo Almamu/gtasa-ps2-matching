@@ -148,11 +148,12 @@ def prepare_gcc_object(path: Path) -> None:
     obj = Object(path)
     symtab_index = next(i for i, sh in enumerate(obj.sections) if sh[1] == SHT_SYMTAB)
     symbols = list(obj.symbols())
-    first_global = next((index for index, _, info, _, _ in symbols if info >> 4), len(symbols))
-    if any(not info >> 4 for _, _, info, _, _ in symbols[first_global:]):
-        raise SystemExit(f"{path}: local GCC symbol follows a global symbol")
-    # Old EE binutils leave the compiler marker symbols out of this boundary.
-    obj.sections[symtab_index][7] = first_global
+    # Old EE binutils can interleave local and global entries. Modern ld
+    # requires the locals first, with sh_info pointing to the first global.
+    ordered = sorted(symbols, key=lambda symbol: (symbol[2] >> 4) != 0)
+    indices = {symbol[0]: index for index, symbol in enumerate(ordered)}
+    symtab = obj.sections[symtab_index]
+    symtab[7] = sum((info >> 4) == 0 for _, _, info, _, _ in symbols)
 
     section_symbols = {}
     owners = {}
@@ -171,6 +172,9 @@ def prepare_gcc_object(path: Path) -> None:
         if len(owners.get(section, [])) == 1 and owners[section][0][1] == 0
     }
 
+    entries = b"".join(obj.data[offset:offset + SYM.size] for _, _, _, _, offset in ordered)
+    obj.data[symtab[4]:symtab[4] + symtab[5]] = entries
+
     # The section symbol and its owner have the same address. GP-relative
     # references also depend on symbol binding, so only redirect absolute references.
     absolute_relocations = {R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16}
@@ -180,8 +184,9 @@ def prepare_gcc_object(path: Path) -> None:
         for offset in range(sh[4], sh[4] + sh[5], 8):
             info, = struct.unpack_from("<I", obj.data, offset + 4)
             symbol, kind = info >> 8, info & 0xFF
-            if symbol in redirects and kind in absolute_relocations:
-                struct.pack_into("<I", obj.data, offset + 4, (redirects[symbol] << 8) | kind)
+            if kind in absolute_relocations:
+                symbol = redirects.get(symbol, symbol)
+            struct.pack_into("<I", obj.data, offset + 4, (indices[symbol] << 8) | kind)
     obj.save()
 
 
