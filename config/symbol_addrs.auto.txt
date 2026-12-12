@@ -10650,6 +10650,7 @@ MirrorFlags__8CMirrors = 0x0066C130;
 bRenderingReflection__8CMirrors = 0x0066C134;
 pHelis__5CHeli = 0x0066C140;
 NumberOfSearchLights__5CHeli = 0x0066C148;
+TestForNewRandomHelisTimer__5CHeli = 0x0066C14C;
 ms_pTxdPool__9CTxdStore = 0x0066C154;
 ms_pStoredTxd__9CTxdStore = 0x0066C158;
 ms_lastSlotFound__9CTxdStore = 0x0066C15C;
