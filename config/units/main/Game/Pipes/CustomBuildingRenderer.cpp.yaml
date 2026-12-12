@@ -2,6 +2,7 @@ src: src/Game/Pipes/CustomBuildingRenderer.cpp
 matched:
 - AtomicSetup__23CCustomBuildingRendererFP8RpAtomic
 - CustomBuildingGetMaterialEffectsCB__FP10RpMaterialPv
+- CustomBuildingMaterialSetupCB__FP10RpMaterialPv
 - CustomPipeAtomicSetup__23CCustomBuildingPipelineFP8RpAtomic
 - CustomPipeMaterialSetup__23CCustomBuildingPipelineFP10RpMaterial
 - IsCBPCMaterialPipelineAttached__23CCustomBuildingRendererFP10RpMaterial
