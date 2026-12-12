@@ -249,7 +249,7 @@ glabel func_00891B40
     /* 4534 00891EB4 9800B4E7 */  swc1       $f20, 0x98($sp)
     /* 4538 00891EB8 9C00B4E7 */  swc1       $f20, 0x9C($sp)
     /* 453C 00891EBC 0000048E */  lw         $a0, 0x0($s0)
-    /* 4540 00891EC0 ACF60C0C */  jal        func_0033DAB0
+    /* 4540 00891EC0 ACF60C0C */  jal        RwCameraSetViewWindow
     /* 4544 00891EC4 9800A527 */   addiu     $a1, $sp, 0x98
     /* 4548 00891EC8 17000010 */  b          .L00891F28
     /* 454C 00891ECC 00000000 */   nop
@@ -274,7 +274,7 @@ glabel func_00891B40
     /* 4594 00891F14 9000B4E7 */  swc1       $f20, 0x90($sp)
     /* 4598 00891F18 9400B4E7 */  swc1       $f20, 0x94($sp)
     /* 459C 00891F1C 0000048E */  lw         $a0, 0x0($s0)
-    /* 45A0 00891F20 ACF60C0C */  jal        func_0033DAB0
+    /* 45A0 00891F20 ACF60C0C */  jal        RwCameraSetViewWindow
     /* 45A4 00891F24 9000A527 */   addiu     $a1, $sp, 0x90
   .L00891F28:
     /* 45A8 00891F28 0000038E */  lw         $v1, 0x0($s0)

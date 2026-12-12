@@ -59,9 +59,9 @@ glabel func_0048BBA0
     /* 38BDD8 0048BC58 C06D083C */  lui        $t0, (0x6DC002E0 >> 16)
     /* 38BDDC 0048BC5C E0020835 */  ori        $t0, $t0, (0x6DC002E0 & 0xFFFF)
     /* 38BDE0 0048BC60 1000EE7C */  sq         $t6, 0x10($a3)
-    /* 38BDE4 0048BC64 58CE82C7 */  lwc1       $f2, %gp_rel(D_00668048)($gp)
+    /* 38BDE4 0048BC64 58CE82C7 */  lwc1       $f2, %gp_rel(m_farDist__14CGrassRenderer)($gp)
     /* 38BDE8 0048BC68 2000E724 */  addiu      $a3, $a3, 0x20
-    /* 38BDEC 0048BC6C 5CCE81C7 */  lwc1       $f1, %gp_rel(D_0066804C)($gp)
+    /* 38BDEC 0048BC6C 5CCE81C7 */  lwc1       $f1, %gp_rel(m_closeDist__14CGrassRenderer)($gp)
     /* 38BDF0 0048BC70 C1100146 */  sub.s      $f3, $f2, $f1
     /* 38BDF4 0048BC74 43100346 */  div.s      $f1, $f2, $f3
     /* 38BDF8 0048BC78 03000346 */  div.s      $f0, $f0, $f3

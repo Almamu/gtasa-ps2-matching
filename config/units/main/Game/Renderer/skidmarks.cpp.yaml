@@ -2,4 +2,9 @@ src: src/Game/Renderer/skidmarks.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - Clear__10CSkidmarksFv
+- Init__10CSkidmarksFv
 - Update__10CSkidmarksFv
+constants:
+  Init__10CSkidmarksFv+0x10: 0x005FF258
+  Init__10CSkidmarksFv+0x24: 0x005FF268
+  gpSkidTex: 0x0066BFA4

@@ -99,7 +99,7 @@ glabel func_0039B440
     /* 29B6F0 0039B570 0A180200 */   movz      $v1, $zero, $v0
     /* 29B6F4 0039B574 00000000 */  nop
   .L0039B578:
-    /* 29B6F8 0039B578 EC6D0E0C */  jal        func_0039B7B0
+    /* 29B6F8 0039B578 EC6D0E0C */  jal        RsTerminate__Fv
     /* 29B6FC 0039B57C 00000000 */   nop
     /* 29B700 0039B580 0B000010 */  b          .L0039B5B0
     /* 29B704 0039B584 01000324 */   addiu     $v1, $zero, 0x1

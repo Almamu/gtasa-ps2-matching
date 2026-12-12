@@ -167,7 +167,8 @@ static RpAtomic *ClumpAtomicGtaStreamRead(RwStream *pStream, rwFrameList *fl, rp
         _rpAtomicBinary304 a304;
         RpGeometry *geom;
 
-        if (size != RwStreamRead(pStream, &a304, size))
+        bool readSizeMatches = size == RwStreamRead(pStream, &a304, size);
+        if (readSizeMatches == false)
         {
             return NULL;
         }
@@ -198,7 +199,8 @@ static RpAtomic *ClumpAtomicGtaStreamRead(RwStream *pStream, rwFrameList *fl, rp
             }
 
             geom = RpGeometryStreamRead(pStream);
-            if (!geom)
+            bool geometryRead = geom != NULL;
+            if (geometryRead == false)
             {
                 RpAtomicDestroy(pAtomic);
                 return NULL;
@@ -382,7 +384,8 @@ RpClump *RpClumpGtaStreamRead2(RwStream *pStream)
 
     RwStreamSkip(pStream, streamPosition - pStream->Type.memory.position);
 
-    if (!GeometryListStreamRead2(pStream, &gGeomList))
+    bool geometryRead = GeometryListStreamRead2(pStream, &gGeomList) != NULL;
+    if (geometryRead == false)
     {
         GeometryListDeinitialize(&gGeomList);
         _rwFrameListDeinitialize(&gFrameList);
@@ -403,7 +406,8 @@ RpClump *RpClumpGtaStreamRead2(RwStream *pStream)
         }
 
         pAtomic = ClumpAtomicGtaStreamRead(pStream, &gFrameList, &gGeomList);
-        if (!pAtomic)
+        bool atomicRead = pAtomic != NULL;
+        if (atomicRead == false)
         {
             GeometryListDeinitialize(&gGeomList);
             _rwFrameListDeinitialize(&gFrameList);

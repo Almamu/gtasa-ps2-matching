@@ -15,7 +15,7 @@ glabel func_00242F30
     /* 1430B8 00242F38 1000B17F */  sq         $s1, 0x10($sp)
     /* 1430BC 00242F3C 58C0070C */  jal        ShutDown__17CVehicleRecordingFv
     /* 1430C0 00242F40 0000B07F */   sq        $s0, 0x0($sp)
-    /* 1430C4 00242F44 8C830B0C */  jal        func_002E0E30
+    /* 1430C4 00242F44 8C830B0C */  jal        Shutdown__13CMovingThingsFv
     /* 1430C8 00242F48 00000000 */   nop
     /* 1430CC 00242F4C 7100103C */  lui        $s0, %hi(Players__6CWorld)
     /* 1430D0 00242F50 2D880000 */  daddu      $s1, $zero, $zero

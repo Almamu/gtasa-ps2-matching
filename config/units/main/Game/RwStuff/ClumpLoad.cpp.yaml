@@ -1,6 +1,11 @@
 src: src/Game/RwStuff/ClumpLoad.cpp
 matched:
 - RpClumpGtaCancelStream__Fv
+- RpClumpGtaStreamRead2__FP8RwStream
 constants:
+  ClumpAtomicGtaStreamRead__FP8RwStreamP11rwFrameListP14rpGeometryList: 0x003229B0
+  gClumpInfo: 0x00824940
   gFrameList: 0x0066C1D8
   gGeomList: 0x0066C1E0
+  numberGeometrys: 0x006678C8
+  streamPosition: 0x0066C1D4

@@ -11,6 +11,7 @@ matched:
 - GetSpecialTxdSlot__9CTxdStoreFi
 - Initialise__9CTxdStoreFv
 - LoadTxd__9CTxdStoreFiP8RwStream
+- LoadTxd__9CTxdStoreFiPCc
 - New__22CPool_LT_6TxdDef_CM_6TxdDef_GT_Fv
 - PluginAttach__9CTxdStoreFv
 - PopCurrentTxd__9CTxdStoreFv

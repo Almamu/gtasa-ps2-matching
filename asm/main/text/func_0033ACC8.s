@@ -48,7 +48,7 @@ glabel func_0033ACC8
     /* 23AED4 0033AD54 2D300002 */   daddu     $a2, $s0, $zero
     /* 23AED8 0033AD58 1B004010 */  beqz       $v0, .L0033ADC8
     /* 23AEDC 0033AD5C 2D28A003 */   daddu     $a1, $sp, $zero
-    /* 23AEE0 0033AD60 ACF60C0C */  jal        func_0033DAB0
+    /* 23AEE0 0033AD60 ACF60C0C */  jal        RwCameraSetViewWindow
     /* 23AEE4 0033AD64 2D200002 */   daddu     $a0, $s0, $zero
     /* 23AEE8 0033AD68 0800A537 */  ori        $a1, $sp, 0x8
     /* 23AEEC 0033AD6C 9AF60C0C */  jal        func_0033DA68
