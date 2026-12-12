@@ -238,7 +238,7 @@ glabel func_00894F08
     /* 78E0 00895260 34F9140C */  jal        sceSnprintf
     /* 78E4 00895264 00010524 */   addiu     $a1, $zero, 0x100
     /* 78E8 00895268 2D204002 */  daddu      $a0, $s2, $zero
-    /* 78EC 0089526C 2863220C */  jal        func_00898CA0
+    /* 78EC 0089526C 2863220C */  jal        _sceMpegError
     /* 78F0 00895270 2D28A003 */   daddu     $a1, $sp, $zero
     /* 78F4 00895274 21000012 */  beqz       $s0, .L008952FC
     /* 78F8 00895278 A001BFDF */   ld        $ra, 0x1A0($sp)

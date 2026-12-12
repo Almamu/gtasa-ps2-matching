@@ -64,7 +64,7 @@ glabel func_0088F0B0
     /* 17F0 0088F170 8A00053C */  lui        $a1, %hi(D_0089D388)
     /* 17F4 0088F174 2D300001 */  daddu      $a2, $t0, $zero
     /* 17F8 0088F178 88D3A524 */  addiu      $a1, $a1, %lo(D_0089D388)
-    /* 17FC 0088F17C 3E63220C */  jal        func_00898CF8
+    /* 17FC 0088F17C 3E63220C */  jal        _sceMpegError1
     /* 1800 0088F180 2D200002 */   daddu     $a0, $s0, $zero
     /* 1804 0088F184 01000324 */  addiu      $v1, $zero, 0x1
     /* 1808 0088F188 2D100000 */  daddu      $v0, $zero, $zero

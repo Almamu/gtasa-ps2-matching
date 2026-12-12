@@ -1,0 +1,5 @@
+src: src/Game/mpeg/decoder_error_reporting.c
+compiler: ee-gcc2.9-991111
+matched:
+- _sceMpegError
+- _sceMpegError1

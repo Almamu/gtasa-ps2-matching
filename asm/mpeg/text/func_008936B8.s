@@ -31,7 +31,7 @@ glabel func_008936B8
     /* 5D80 00893700 06004010 */  beqz       $v0, .L0089371C
     /* 5D84 00893704 8A00053C */   lui       $a1, %hi(D_0089D6E8)
     /* 5D88 00893708 2D204002 */  daddu      $a0, $s2, $zero
-    /* 5D8C 0089370C 2863220C */  jal        func_00898CA0
+    /* 5D8C 0089370C 2863220C */  jal        _sceMpegError
     /* 5D90 00893710 E8D6A524 */   addiu     $a1, $a1, %lo(D_0089D6E8)
     /* 5D94 00893714 6F000010 */  b          .L008938D4
     /* 5D98 00893718 2D100000 */   daddu     $v0, $zero, $zero
@@ -143,7 +143,7 @@ glabel func_008936B8
     /* 5F38 008938B8 2D204002 */  daddu      $a0, $s2, $zero
     /* 5F3C 008938BC C0D6A524 */  addiu      $a1, $a1, %lo(D_0089D6C0)
   .L008938C0:
-    /* 5F40 008938C0 3E63220C */  jal        func_00898CF8
+    /* 5F40 008938C0 3E63220C */  jal        _sceMpegError1
     /* 5F44 008938C4 00000000 */   nop
     /* 5F48 008938C8 02000010 */  b          .L008938D4
     /* 5F4C 008938CC 2D100000 */   daddu     $v0, $zero, $zero

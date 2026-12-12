@@ -156,7 +156,7 @@ glabel func_0088F9A8
     /* 2228 0088FBA8 04004010 */  beqz       $v0, .L0088FBBC
     /* 222C 0088FBAC 2D202002 */   daddu     $a0, $s1, $zero
     /* 2230 0088FBB0 8A00053C */  lui        $a1, %hi(D_0089D3C8)
-    /* 2234 0088FBB4 2863220C */  jal        func_00898CA0
+    /* 2234 0088FBB4 2863220C */  jal        _sceMpegError
     /* 2238 0088FBB8 C8D3A524 */   addiu     $a1, $a1, %lo(D_0089D3C8)
   .L0088FBBC:
     /* 223C 0088FBBC 2D104002 */  daddu      $v0, $s2, $zero

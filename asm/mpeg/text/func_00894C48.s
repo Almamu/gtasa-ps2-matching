@@ -154,7 +154,7 @@ glabel func_00894C48
     /* 74E8 00894E68 34F9140C */  jal        sceSnprintf
     /* 74EC 00894E6C 00010524 */   addiu     $a1, $zero, 0x100
     /* 74F0 00894E70 2D204002 */  daddu      $a0, $s2, $zero
-    /* 74F4 00894E74 2863220C */  jal        func_00898CA0
+    /* 74F4 00894E74 2863220C */  jal        _sceMpegError
     /* 74F8 00894E78 2D28A003 */   daddu     $a1, $sp, $zero
     /* 74FC 00894E7C 18000012 */  beqz       $s0, .L00894EE0
     /* 7500 00894E80 8001BFDF */   ld        $ra, 0x180($sp)

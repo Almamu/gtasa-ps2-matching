@@ -61,7 +61,7 @@ glabel func_008935E8
     /* 5D24 008936A4 E006E0AC */   sw        $zero, 0x6E0($a3)
   .L008936A8:
     /* 5D28 008936A8 2D20E000 */  daddu      $a0, $a3, $zero
-    /* 5D2C 008936AC 28632208 */  j          func_00898CA0
+    /* 5D2C 008936AC 28632208 */  j          _sceMpegError
     /* 5D30 008936B0 80D6A524 */   addiu     $a1, $a1, %lo(D_0089D680)
 endlabel func_008935E8
     /* 5D34 008936B4 00000000 */  nop

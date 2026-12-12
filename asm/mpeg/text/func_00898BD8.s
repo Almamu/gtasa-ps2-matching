@@ -15,7 +15,7 @@ glabel func_00898BD8
     /* B260 00898BE0 2000B0FF */  sd         $s0, 0x20($sp)
     /* B264 00898BE4 D0D8A524 */  addiu      $a1, $a1, %lo(D_0089D8D0)
     /* B268 00898BE8 3000BFFF */  sd         $ra, 0x30($sp)
-    /* B26C 00898BEC 2863220C */  jal        func_00898CA0
+    /* B26C 00898BEC 2863220C */  jal        _sceMpegError
     /* B270 00898BF0 2D808000 */   daddu     $s0, $a0, $zero
     /* B274 00898BF4 02000224 */  addiu      $v0, $zero, 0x2
     /* B278 00898BF8 6808048E */  lw         $a0, 0x868($s0)

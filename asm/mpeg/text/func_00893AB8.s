@@ -26,7 +26,7 @@ glabel func_00893AB8
     /* 616C 00893AEC 000000AE */   sw        $zero, 0x0($s0)
     /* 6170 00893AF0 8A00053C */  lui        $a1, %hi(D_0089D710)
     /* 6174 00893AF4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 6178 00893AF8 3E63220C */  jal        func_00898CF8
+    /* 6178 00893AF8 3E63220C */  jal        _sceMpegError1
     /* 617C 00893AFC 10D7A524 */   addiu     $a1, $a1, %lo(D_0089D710)
     /* 6180 00893B00 53000010 */  b          .L00893C50
     /* 6184 00893B04 FFFF0224 */   addiu     $v0, $zero, -0x1
