@@ -19,6 +19,7 @@ matched:
 - PickZoneToAttack__9CGangWarsFv
 - ReleaseCarsInAttackWave__9CGangWarsFv
 - ReleasePedsInAttackWave__9CGangWarsFbb
+- SetGangWarsActive__9CGangWarsFb
 - SetSpecificZoneToTriggerGangWar__9CGangWarsFi
 - StartDefensiveGangWar__9CGangWarsFv
 - StartOffensiveGangWar__9CGangWarsFv

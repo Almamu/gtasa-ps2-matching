@@ -14,6 +14,7 @@ matched:
 - GetTaskSecondary__12CTaskManagerCFi
 - HasTaskSecondary__12CTaskManagerCFPC5CTask
 - ManageTasks__12CTaskManagerFv
+- ParentsControlChildren__12CTaskManagerFP5CTask
 - SetNextSubTask__12CTaskManagerFP5CTask
 - SetTaskSecondary__12CTaskManagerFP5CTaski
 - SetTask__12CTaskManagerFP5CTaskib
