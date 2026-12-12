@@ -24,6 +24,7 @@ matched:
 - CreateFirstSubTask__24CTaskComplexPartnerGreetFP4CPed
 - CreateFirstSubTask__28CTaskComplexWalkAlongsidePedFP4CPed
 - CreateNextSubTask__16CTaskComplexChatFP4CPed
+- CreateNextSubTask__19CTaskComplexPartnerFP4CPed
 - CreateNextSubTask__22CTaskComplexBeInCoupleFP4CPed
 - CreateNextSubTask__22CTaskComplexWaitForPedFP4CPed
 - CreateNextSubTask__28CTaskComplexWalkAlongsidePedFP4CPed

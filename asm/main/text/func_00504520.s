@@ -1507,12 +1507,12 @@ glabel func_00504520
     /* 405BFC 00505A7C B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 405C00 00505A80 05004010 */  beqz       $v0, .L00505A98
     /* 405C04 00505A84 01000424 */   addiu     $a0, $zero, 0x1
-    /* 405C08 00505A88 4088140C */  jal        func_00522100
+    /* 405C08 00505A88 4088140C */  jal        SetGangWarsActive__9CGangWarsFb
     /* 405C0C 00505A8C 00000000 */   nop
     /* 405C10 00505A90 03000010 */  b          .L00505AA0
     /* 405C14 00505A94 00000000 */   nop
   .L00505A98:
-    /* 405C18 00505A98 4088140C */  jal        func_00522100
+    /* 405C18 00505A98 4088140C */  jal        SetGangWarsActive__9CGangWarsFb
     /* 405C1C 00505A9C 2D200000 */   daddu     $a0, $zero, $zero
   .L00505AA0:
     /* 405C20 00505AA0 6F020010 */  b          .L00506460
