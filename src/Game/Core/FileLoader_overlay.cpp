@@ -639,7 +639,7 @@ int32 CFileLoader::LoadAnimatedClumpObject(const char *pLine)
     return id;
 }
 
-int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
+inline int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
 {
     char *PathName[21];  // the DWARF's type: an array of pointers, used as the name's (large enough) buffer
     int32 nPathIndex;
@@ -648,7 +648,7 @@ int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
     return nPathIndex;
 }
 
-void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
+inline void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, width, density;
@@ -669,7 +669,7 @@ void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
                                   0);
 }
 
-void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
+inline void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, islandWidth, density;
@@ -1115,8 +1115,9 @@ static void AddBuildingInstancesToWorld(uint32 extra)
         pEntity = gpLoadedBuildings[i];
         if (pEntity->GetLodIndex() != -1)
         {
-            pEntity->SetLod(gpLoadedBuildings[pEntity->GetLodIndex()]);
-            pEntity->GetLod()->AddLodChild();
+            pLod = gpLoadedBuildings[pEntity->GetLodIndex()];
+            pEntity->SetLod(pLod);
+            pLod->AddLodChild();
         }
         else
             pEntity->SetLod(NULL);
@@ -2016,7 +2017,7 @@ void CFileLoader::LoadScene(const char *pFilename)
 
     gNumLoadedBuildings = 0;
 
-    id = CFileMgr::OpenFile(pFilename, "rb");
+    id = CFileMgr::OpenFile(pFilename, "r");
 
     while ((pLine = LoadLine(id)) != NULL)
     {
@@ -2117,14 +2118,11 @@ void CFileLoader::LoadScene(const char *pFilename)
                     LoadTimeCyclesModifier(pLine);
                     break;
                 }
-
-                // "path" sections aren't read here: the first line of one ends the file. Android has a
-                // `case LOADING_IGNORE: goto done;` (its own note calls the goto a reconstruction), which puts the case
-                // in the jump table. PC's table starts at LOADING_INSTANCES (5b8916) and tests IGNORE here (5b8a09),
-                // so PC's code rules that form out (RV)
-                if (status == LOADING_IGNORE)
-                    break;
             }
+
+            // The first content line of a path section ends scene loading.
+            if (status == LOADING_IGNORE)
+                break;
         }
     }
 
