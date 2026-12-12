@@ -950,6 +950,7 @@ void CGlass::BreakGlassPhysically(CVector Coors, float Radius)
                         MaxZ = CMaths::Max(CMaths::Max(aVec[0].z, aVec[1].z), CMaths::Max(aVec[2].z, aVec[3].z));
 
                         Int32 OtherPoint = 1;
+                        // TODO(#325) Replace the shared PS2 square-root implementation.
                         float OtherPointDist = (aVec[1] - aVec[0]).Magnitude2D();
 
                         for (Int32 C = 2; C <= 3; C++)
@@ -973,8 +974,8 @@ void CGlass::BreakGlassPhysically(CVector Coors, float Radius)
                                                pObject->m_nObjectFlags.bGlassShattered, false, 1, false);
 
                         pObject->m_nObjectFlags.bGlassBrokenAltogether = true;
-                        pObject->m_nFlags.bUsesCollision = false;
                         pObject->m_nFlags.bIsVisible = false;
+                        pObject->m_nFlags.bUsesCollision = false;
                     }
                     else
                     {
