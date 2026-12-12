@@ -284,7 +284,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 343170 00442FF0 21187000 */  addu       $v1, $v1, $s0
     /* 343174 00442FF4 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 343178 00442FF8 80180300 */  sll        $v1, $v1, 2
-    /* 34317C 00442FFC 948C140C */  jal        func_00523250
+    /* 34317C 00442FFC 948C140C */  jal        ComputeCriticalBlendTime__17CVehicleAnimGroupFi
     /* 343180 00443000 21204300 */   addu      $a0, $v0, $v1
     /* 343184 00443004 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 343188 00443008 00088244 */  mtc1       $v0, $f1
@@ -408,7 +408,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 343334 004431B4 21187000 */  addu       $v1, $v1, $s0
     /* 343338 004431B8 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 34333C 004431BC 80180300 */  sll        $v1, $v1, 2
-    /* 343340 004431C0 948C140C */  jal        func_00523250
+    /* 343340 004431C0 948C140C */  jal        ComputeCriticalBlendTime__17CVehicleAnimGroupFi
     /* 343344 004431C4 21204300 */   addu      $a0, $v0, $v1
     /* 343348 004431C8 45000046 */  abs.s      $f1, $f0
     /* 34334C 004431CC 2041023C */  lui        $v0, (0x41200000 >> 16)
@@ -467,7 +467,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 343410 00443290 21187000 */  addu       $v1, $v1, $s0
     /* 343414 00443294 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 343418 00443298 80180300 */  sll        $v1, $v1, 2
-    /* 34341C 0044329C 948C140C */  jal        func_00523250
+    /* 34341C 0044329C 948C140C */  jal        ComputeCriticalBlendTime__17CVehicleAnimGroupFi
     /* 343420 004432A0 21204300 */   addu      $a0, $v0, $v1
     /* 343424 004432A4 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 343428 004432A8 00088244 */  mtc1       $v0, $f1
@@ -557,7 +557,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 34355C 004433DC 21187000 */  addu       $v1, $v1, $s0
     /* 343560 004433E0 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 343564 004433E4 80180300 */  sll        $v1, $v1, 2
-    /* 343568 004433E8 948C140C */  jal        func_00523250
+    /* 343568 004433E8 948C140C */  jal        ComputeCriticalBlendTime__17CVehicleAnimGroupFi
     /* 34356C 004433EC 21204300 */   addu      $a0, $v0, $v1
     /* 343570 004433F0 1000228E */  lw         $v0, 0x10($s1)
     /* 343574 004433F4 00A08044 */  mtc1       $zero, $f20

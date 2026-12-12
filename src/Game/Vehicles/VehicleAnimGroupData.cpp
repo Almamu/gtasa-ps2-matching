@@ -100,8 +100,29 @@ int CVehicleAnimGroup::GetGroup(const int index)
 
 float CVehicleAnimGroup::ComputeCriticalBlendTime(const int index)
 {
+    // The PS2 jump table (0x006527E0) separates the door actions from outside and inside the vehicle.
     switch (index)
     {
+    case ANIM_VEH_PULLOUT_LHS:
+    case ANIM_VEH_PULLOUT_RHS:
+    case ANIM_VEH_PULLOUT_WINDOW:
+    case ANIM_VEH_CLOSE_OUTSIDE_FRONT_LHS:
+    case ANIM_VEH_CLOSE_OUTSIDE_FRONT_RHS:
+    case ANIM_VEH_CLOSE_OUTSIDE_REAR_LHS:
+    case ANIM_VEH_CLOSE_OUTSIDE_REAR_RHS:
+    case ANIM_VEH_OPEN_OUTSIDE_LOCKED_LHS:
+    case ANIM_VEH_OPEN_OUTSIDE_LOCKED_RHS:
+        return 0.0f;
+
+    case ANIM_VEH_CLOSE_INSIDE_FRONT_LHS:
+    case ANIM_VEH_CLOSE_INSIDE_FRONT_RHS:
+    case ANIM_VEH_CLOSE_INSIDE_REAR_LHS:
+    case ANIM_VEH_CLOSE_INSIDE_REAR_RHS:
+    case ANIM_VEH_SHUFFLE_LHS:
+    case ANIM_VEH_SHUFFLE_RHS:
+    case ANIM_VEH_CLOSE_DOOR_ROLLING:
+        return 0.0f;
+
     case ANIM_VEH_ALIGN_LHS:
     case ANIM_VEH_ALIGN_RHS:
     case ANIM_VEH_ALIGNHI_LHS:
@@ -110,43 +131,32 @@ float CVehicleAnimGroup::ComputeCriticalBlendTime(const int index)
     case ANIM_VEH_OPEN_OUTSIDE_FRONT_RHS:
     case ANIM_VEH_OPEN_OUTSIDE_REAR_LHS:
     case ANIM_VEH_OPEN_OUTSIDE_REAR_RHS:
+        return m_criticalBlendTimes[GET_IN];
+
     case ANIM_VEH_GETIN_FRONT_LHS:
     case ANIM_VEH_GETIN_FRONT_RHS:
     case ANIM_VEH_GETIN_REAR_LHS:
     case ANIM_VEH_GETIN_REAR_RHS:
     case ANIM_VEH_GETIN_WINDOW:
         return m_criticalBlendTimes[GET_IN];
+
     case ANIM_VEH_JUMPOUT_LHS:
     case ANIM_VEH_JUMPOUT_RHS:
         return m_criticalBlendTimes[JUMP_OUT];
+
     case ANIM_VEH_GETOUT_FRONT_LHS:
     case ANIM_VEH_GETOUT_FRONT_RHS:
     case ANIM_VEH_GETOUT_REAR_LHS:
     case ANIM_VEH_GETOUT_REAR_RHS:
         return m_criticalBlendTimes[GET_OUT];
+
     case ANIM_VEH_JACKED_LHS:
     case ANIM_VEH_JACKED_RHS:
         return m_criticalBlendTimes[JACKED_OUT];
+
     case ANIM_VEH_FALL_OUT_LHS:
     case ANIM_VEH_FALL_OUT_RHS:
         return m_criticalBlendTimes[FALL_OUT];
-    case ANIM_VEH_PULLOUT_LHS:
-    case ANIM_VEH_PULLOUT_RHS:
-    case ANIM_VEH_PULLOUT_WINDOW:
-    case ANIM_VEH_CLOSE_INSIDE_FRONT_LHS:
-    case ANIM_VEH_CLOSE_INSIDE_FRONT_RHS:
-    case ANIM_VEH_CLOSE_INSIDE_REAR_LHS:
-    case ANIM_VEH_CLOSE_INSIDE_REAR_RHS:
-    case ANIM_VEH_SHUFFLE_LHS:
-    case ANIM_VEH_SHUFFLE_RHS:
-    case ANIM_VEH_CLOSE_OUTSIDE_FRONT_LHS:
-    case ANIM_VEH_CLOSE_OUTSIDE_FRONT_RHS:
-    case ANIM_VEH_CLOSE_OUTSIDE_REAR_LHS:
-    case ANIM_VEH_CLOSE_OUTSIDE_REAR_RHS:
-    case ANIM_VEH_CLOSE_DOOR_ROLLING:
-    case ANIM_VEH_OPEN_OUTSIDE_LOCKED_LHS:
-    case ANIM_VEH_OPEN_OUTSIDE_LOCKED_RHS:
-        return 0.0f;
     }
 
     return 0.0f;

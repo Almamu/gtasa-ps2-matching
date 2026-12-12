@@ -8129,6 +8129,7 @@ ClearSpecificZonesToTriggerGangWar__9CGangWarsFv = 0x00522DA0; // type:func
 SetSpecificZoneToTriggerGangWar__9CGangWarsFi = 0x00522DB0; // type:func
 CheerVictory__9CGangWarsFv = 0x00522DE0; // type:func
 GetGroup__17CVehicleAnimGroupFi = 0x00523130; // type:func
+ComputeCriticalBlendTime__17CVehicleAnimGroupFi = 0x00523250; // type:func
 ComputeAnimDoorOffsets__17CVehicleAnimGroupFi = 0x005232E0; // type:func
 __dt__21CModelInfoAcceleratorFv = 0x00523480; // type:func
 __ct__17CVehicleAnimGroupFv = 0x005234D0; // type:func
