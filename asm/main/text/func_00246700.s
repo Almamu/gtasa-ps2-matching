@@ -96,7 +96,7 @@ glabel func_00246700
     /* 1469B8 00246838 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
     /* 1469BC 0024683C 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1469C0 00246840 15000424 */   addiu     $a0, $zero, 0x15
-    /* 1469C4 00246844 60BD090C */  jal        func_0026F580
+    /* 1469C4 00246844 60BD090C */  jal        ConstructRenderList__9CRendererFv
     /* 1469C8 00246848 00000000 */   nop
     /* 1469CC 0024684C 7000013C */  lui        $at, %hi(D_006FFAA8)
     /* 1469D0 00246850 A8FA2290 */  lbu        $v0, %lo(D_006FFAA8)($at)
