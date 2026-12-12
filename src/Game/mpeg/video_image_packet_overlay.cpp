@@ -5,6 +5,7 @@ typedef unsigned __int128 u_long128;
 typedef unsigned short u_short;
 typedef unsigned char u_char;
 #include "../../../deps/sdk-3.0.3/rtlibs/ee/include/eestruct.h"
+#include "Game/RwStuff/MemoryMgr.h"
 
 typedef unsigned __int128 GifQuadword;
 
@@ -100,4 +101,97 @@ extern "C" void setImageTag(unsigned int *tags, void *image, int field, int widt
     sceGifPkAddGsAD(&packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ2(right, bottom, 0));
     sceGifPkCloseGifTag(&packet);
     sceGifPkTerminate(&packet);
+}
+
+struct MoviePlaybackWork;
+
+struct MovieDrawEnvironment
+{
+    unsigned long long frame[2];
+    unsigned long long depth[2];
+    unsigned long long xyOffset;
+};
+
+struct MovieDisplayWork
+{
+    unsigned char displayBuffers[0x800];
+    int countVblanks;
+    int vblankCount;
+    unsigned char playbackBuffers[0x6730A8 - 0x808];
+    int droppedFrames;
+    unsigned char displayState[0x673110 - 0x6730AC];
+    sceGifTag gifTag;
+    MovieDrawEnvironment draw;
+};
+
+extern MoviePlaybackWork *D_0066CC54;
+
+struct sceDmaChan;
+extern "C" sceDmaChan *sceDmaGetChan(int);
+extern "C" int sceDmaSend(sceDmaChan *, GifQuadword *);
+extern "C" int sceGsSetDefDrawEnv(MovieDrawEnvironment *, short, short, short, short, short);
+extern "C" int sceGsPutDrawEnv(sceGifTag *);
+extern "C" int sceGsSyncPath(int, int);
+extern "C" void FlushCache(int);
+
+static inline MovieDisplayWork *movieDisplay()
+{
+    return reinterpret_cast<MovieDisplayWork *>(D_0066CC54);
+}
+
+extern "C" void clearGsMem(int red, int green, int blue, int width, int height)
+{
+    const unsigned long long clearGifTag[2] = {SCE_GIF_SET_TAG(0, 1, 0, 0, 0, 1), 0xE};
+    GifPacket packet;
+    GifQuadword *packetBase = static_cast<GifQuadword *>(CMemoryMgr::Malloc(sizeof(GifQuadword) * 6, 0));
+
+    sceDmaChan *dmaGif = sceDmaGetChan(2);
+    SCE_GIF_CLEAR_TAG(&movieDisplay()->gifTag);
+    movieDisplay()->gifTag.NLOOP = 8;
+    movieDisplay()->gifTag.EOP = 1;
+    movieDisplay()->gifTag.NREG = 1;
+    movieDisplay()->gifTag.REGS0 = 0xE;
+
+    int heightPages = (height / 2 + 31) / 32 + (height + 31) / 32;
+    sceGsSetDefDrawEnv(&movieDisplay()->draw, 0, width, heightPages * 64, 0, 0);
+    movieDisplay()->draw.xyOffset = SCE_GS_SET_XYOFFSET_1(0, 0);
+    FlushCache(0);
+    sceGsSyncPath(0, 0);
+    sceGsPutDrawEnv(&movieDisplay()->gifTag);
+
+    sceGifPkInit(&packet, packetBase);
+    sceGifPkReset(&packet);
+    sceGifPkEnd(&packet, 0, 0, 0);
+    sceGifPkOpenGifTag(&packet, *reinterpret_cast<const GifQuadword *>(clearGifTag));
+    sceGifPkAddGsAD(&packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 0, 0, 0, 0, 0));
+    sceGifPkAddGsAD(&packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(red, green, blue, 0, 0));
+    sceGifPkAddGsAD(&packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ2(0, 0, 0));
+    sceGifPkAddGsAD(&packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ2(720 << 4, (576 * 5) << 4, 0));
+    sceGifPkCloseGifTag(&packet);
+    sceGifPkTerminate(&packet);
+
+    FlushCache(0);
+    sceGsSyncPath(0, 0);
+    sceDmaSend(dmaGif, packet.base);
+    sceGsSyncPath(0, 0);
+    CMemoryMgr::Free(packetBase);
+}
+
+extern "C" int sceGsSyncV(int mode);
+
+extern "C" void startDisplay(int waitEven)
+{
+    while (sceGsSyncV(0) == waitEven)
+    {
+    }
+
+    movieDisplay()->droppedFrames = 0;
+    movieDisplay()->countVblanks = 1;
+    movieDisplay()->vblankCount = 0;
+}
+
+extern "C" void endDisplay()
+{
+    movieDisplay()->countVblanks = 0;
+    movieDisplay()->droppedFrames = 0;
 }

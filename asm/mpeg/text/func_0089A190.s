@@ -119,7 +119,7 @@ glabel func_0089A190
     /* C9A0 0089A320 00000000 */   nop
     /* C9A4 0089A324 0E004010 */  beqz       $v0, .L0089A360
     /* C9A8 0089A328 01000424 */   addiu     $a0, $zero, 0x1
-    /* C9AC 0089A32C BC67220C */  jal        func_00899EF0
+    /* C9AC 0089A32C BC67220C */  jal        startDisplay
     /* C9B0 0089A330 00000000 */   nop
     /* C9B4 0089A334 641A838F */  lw         $v1, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C9B8 0089A338 6700013C */  lui        $at, (0x6730AC >> 16)
@@ -175,7 +175,7 @@ glabel func_0089A190
     /* CA68 0089A3E8 00000000 */   nop
     /* CA6C 0089A3EC 00000000 */  nop
   .L0089A3F0:
-    /* CA70 0089A3F0 D467220C */  jal        func_00899F50
+    /* CA70 0089A3F0 D467220C */  jal        endDisplay
     /* CA74 0089A3F4 00000000 */   nop
     /* CA78 0089A3F8 641A838F */  lw         $v1, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CA7C 0089A3FC 6700013C */  lui        $at, (0x6730AC >> 16)
