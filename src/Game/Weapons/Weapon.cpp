@@ -661,10 +661,10 @@ bool CWeapon::FireInstantHit(CEntity *pEntity, CVector *pStartPosn, CVector *pBa
             pThisPed->GetPlayerData()->m_fAttackButtonCounter += pWeaponInfo->GetWeaponDamage() / 25.0f;
         }
 
-        if (pThisPed->m_nPedFlags.bInVehicle && pThisPed->m_pMyVehicle &&
+        if (pThisPed && pThisPed->m_nPedFlags.bInVehicle && pThisPed->m_pMyVehicle &&
             !pThisPed->m_pMyVehicle->m_nVehicleFlags.bVehicleCanBeTargetted)
             CWorld::pIgnoreEntity = pThisPed->m_pMyVehicle;
-        else if (pThisPed->m_pAttachToEntity && pThisPed->m_pAttachToEntity->GetIsTypeVehicle() &&
+        else if (pThisPed && pThisPed->m_pAttachToEntity && pThisPed->m_pAttachToEntity->GetIsTypeVehicle() &&
                  !((CVehicle *)pThisPed->m_pAttachToEntity)->m_nVehicleFlags.bVehicleCanBeTargetted)
             CWorld::pIgnoreEntity = pThisPed->m_pAttachToEntity;
         else
@@ -722,11 +722,11 @@ bool CWeapon::FireInstantHit(CEntity *pEntity, CVector *pStartPosn, CVector *pBa
 
         CWorld::pIgnoreEntity = pEntity;
         ProcessLineOfSight(vecShotOrigin, vecShotVector, colPoint, pHitEntity, m_eWeaponType, pEntity, true, true, true,
-                           true, true, false, false);
+                           true, true, true, false);
     }
     else
     {
-        vecShotVector = pEntity->GetMatrix().GetForward() * pWeaponInfo->GetWeaponRange() + vecShotGunBarrel;
+        vecShotVector = vecShotGunBarrel + pEntity->GetMatrix().GetForward() * pWeaponInfo->GetWeaponRange();
         fxShotVector = pEntity->GetMatrix().GetForward();
 
         if (pThisPed && pThisPed->m_nPedFlags.bDoomAim &&
@@ -755,10 +755,9 @@ bool CWeapon::FireInstantHit(CEntity *pEntity, CVector *pStartPosn, CVector *pBa
 
     g_InterestingEvents.Add(CInterestingEvents::EGunshotFired, pEntity);
 
-    // PC asks IsPlayer here and does nothing with the answer
-    if (pThisPed && pThisPed->IsPlayer())
-    {
-    }
+    // Player gunfire makes nearby pedestrians react once every four frames (0x00135D14).
+    if (pThisPed && pThisPed->IsPlayer() && !(CTimer::m_FrameCounter & 3))
+        MakePedsJumpAtShot(pEntity, &vecShotOrigin, &vecShotVector);
 
     vecShotOrigin = *pStartPosn;
 
@@ -825,10 +824,10 @@ bool CWeapon::FireInstantHit(CEntity *pEntity, CVector *pStartPosn, CVector *pBa
         }
     }
 
-    if (pTargetEnt ? (pTargetEnt->GetIsPhysical() && ((CPhysical *)pTargetEnt)->m_nPhysicalFlags.bIsInWater)
-                   : ((pThisPed && pThisPed->IsPlayer() && vecShotVector.z < vecShotOrigin.z) ||
-                      ((pEntity->GetStatus() == STATUS_PLAYER || pEntity->GetStatus() == STATUS_PLAYER_REMOTE) &&
-                       vecShotVector.z < vecShotOrigin.z)))
+    if ((pTargetEnt && pTargetEnt->GetIsPhysical() && ((CPhysical *)pTargetEnt)->m_nPhysicalFlags.bIsInWater) ||
+        (!pTargetEnt && pThisPed && pThisPed->IsPlayer() && vecShotVector.z < vecShotOrigin.z) ||
+        (!pTargetEnt && (pEntity->GetStatus() == STATUS_PLAYER || pEntity->GetStatus() == STATUS_PLAYER_REMOTE) &&
+         vecShotVector.z < vecShotOrigin.z))
     {
         CVector waterPos;
         if ((pHitEntity && CWaterLevel::TestLineAgainstWater(vecShotOrigin, colPoint.GetPosition(), &waterPos)) ||
