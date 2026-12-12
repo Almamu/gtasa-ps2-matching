@@ -105,6 +105,10 @@ __vt__39CPedGroupDefaultTaskAllocatorStandStill = 0x00661F00;
 __vt__42CPedGroupDefaultTaskAllocatorFollowLimited = 0x00661F10;
 __vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans = 0x00661F20;
 
+// Sector queries used by the quadtree traversal and insertion routines.
+FindSector__13CQuadTreeNodeFRC9CVector2D = 0x004DA9D0; // type:func
+InSector__13CQuadTreeNodeFRC5CRecti = 0x004DAA70; // type:func
+
 // the "" and vu_ table after DoJetPackEffect's "jetball2" (0x626380), which then fills its asm file
 D_0062638C = 0x0062638C;
 // byte-identical to ours, but too short (4 instructions) or too plain to find at an unnamed address
@@ -167,7 +171,3 @@ CloseFile__Fi = 0x003D6D20; // type:func
 
 // CPedStats::Shutdown, called at 0x00242B70.
 Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
-
-// Sector queries used by the quadtree traversal and insertion routines.
-FindSector__13CQuadTreeNodeFRC9CVector2D = 0x004DA9D0; // type:func
-InSector__13CQuadTreeNodeFRC5CRecti = 0x004DAA70; // type:func
