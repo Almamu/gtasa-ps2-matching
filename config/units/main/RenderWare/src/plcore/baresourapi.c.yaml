@@ -1,0 +1,6 @@
+src: src/RenderWare/src/plcore/baresourapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwResourcesGetArenaSize
+- RwResourcesGetArenaUsage
+- _rwResourcesPurge

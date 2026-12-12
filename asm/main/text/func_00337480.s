@@ -11,7 +11,7 @@ nonmatching func_00337480, 0x104
 
 glabel func_00337480
     /* 237600 00337480 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 237604 00337484 3410828F */  lw         $v0, %gp_rel(D_0066C224)($gp)
+    /* 237604 00337484 3410828F */  lw         $v0, %gp_rel(resourcesModule + 0x4)($gp)
     /* 237608 00337488 4000B17F */  sq         $s1, 0x40($sp)
     /* 23760C 0033748C 5000B07F */  sq         $s0, 0x50($sp)
     /* 237610 00337490 2D888000 */  daddu      $s1, $a0, $zero
@@ -23,7 +23,7 @@ glabel func_00337480
     /* 237628 003374A8 30000010 */  b          .L0033756C
     /* 23762C 003374AC 045271AC */   sw        $s1, %lo(D_00825204)($v1)
   .L003374B0:
-    /* 237630 003374B0 3010838F */  lw         $v1, %gp_rel(D_0066C220)($gp)
+    /* 237630 003374B0 3010838F */  lw         $v1, %gp_rel(resourcesModule)($gp)
     /* 237634 003374B4 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 237638 003374B8 B0505224 */  addiu      $s2, $v0, %lo(ourGlobals)
     /* 23763C 003374BC 21807200 */  addu       $s0, $v1, $s2
