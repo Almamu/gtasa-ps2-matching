@@ -80,9 +80,6 @@ D_00663DB0 = 0x00663DB0;
 D_00685940 = 0x00685940;
 D_0086A930 = 0x0086A930;
 
-// CMonsterTruck::ProcessControl calls this routine for the wheel springs and damping.
-ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
-
 // event vtables placed by their slots (every slot whose function's address is known holds it; the getters return
 // the event's type), one place each
 __vt__13CEventSeenCop = 0x0065DF00;
@@ -137,6 +134,9 @@ SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func
 PreRenderUpdate__14CCarFXRendererFv = 0x003C8D10; // type:func
 // skyfs.c's (src/Game/skeleton/skyfs.cpp); auto-match kept naming it CAEMP3BankLoader::IsSoundLoaded
 SkyInstallFileSystem__Fv = 0x00113080; // type:func
+// CMonsterTruck::ProcessControl calls this routine for the wheel springs and damping.
+ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
+
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
