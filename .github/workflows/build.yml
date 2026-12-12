@@ -28,6 +28,27 @@ jobs:
           dupes=$(git ls-files | sort -f | uniq -Di)
           if [ -n "$dupes" ]; then echo "::error::paths that differ only in case:"; echo "$dupes"; exit 1; fi
 
+      - name: no duplicate symbol names within a symbol table
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import re
+
+          duplicate = False
+          for table in sorted(Path("config").glob("symbol_addrs*.txt")):
+              names = set()
+              for number, line in enumerate(table.read_text().splitlines(), 1):
+                  match = re.match(r"\s*(\S+)\s*=\s*0x[0-9A-Fa-f]+\s*;", line)
+                  if match is None:
+                      continue
+                  name = match[1]
+                  if name in names:
+                      print(f"::error file={table},line={number}::{name} is already defined in this symbol table")
+                      duplicate = True
+                  names.add(name)
+          raise SystemExit(duplicate)
+          PYTHON
+
       - uses: cachix/install-nix-action@v31
       - name: cache the Nix store
         uses: nix-community/cache-nix-action@v6
