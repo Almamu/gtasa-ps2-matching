@@ -60,8 +60,7 @@ extern "C" int RemoveIntcHandler(int, int);
 extern "C" int _gp;
 // the RenderWare driver's: sets the function its DMA waits call (0x34F9E0; real name unknown)
 extern "C" void func_0034F9E0(void (*)(int, int));
-// RpWorld's: the camera's world (0x38B2D8; real name unknown)
-extern "C" void *func_0038B2D8(RwCamera *);
+extern "C" RpWorld *RwCameraGetWorld(const RwCamera *camera);
 
 // The numbers left bare in this file (#4452) are Android's literals too: percentages out of 100.0f, alpha out of 255
 // (the fades and the loading tune's volume follow it), seconds as RsTimer's milliseconds / 1000.0f, the white
@@ -329,7 +328,7 @@ void LoadingScreenThread(void *)
         // the camera's begin update as RenderWare's own does it, inlined (0x5933B0)
         RwCamera *pCamera = Scene.camera;
         RWSRCGLOBAL(curCamera) = pCamera;
-        RWSRCGLOBAL(curWorld) = func_0038B2D8(pCamera);
+        RWSRCGLOBAL(curWorld) = RwCameraGetWorld(pCamera);
         RWSRCGLOBAL(renderFrame)++;
         pCamera = RWSRCGLOBAL(stdFunc[rwSTANDARDCAMERABEGINUPDATE])(NULL, pCamera, 0) ? pCamera : NULL;
         if (pCamera)

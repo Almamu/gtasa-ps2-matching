@@ -1,8 +1,23 @@
 src: src/RenderWare/world/baworobjapi.c
 compiler: ee-gcc2.95.3-136
 matched:
+- RpAtomicGetWorld
+- RpClumpGetWorld
+- RpLightGetWorld
+- RpWorldAddAtomic
+- RpWorldAddCamera
+- RpWorldRemoveCamera
+- RwCameraGetWorld
 - _rpWorldObjRegisterExtensions
 constants:
+  WorldCopyAtomicExt: 0x0038C310
+  WorldCopyCameraExt: 0x0038C218
+  WorldCopyClumpExt: 0x0038C418
+  WorldCopyLightExt: 0x0038C488
+  WorldDeInitClumpExt: 0x0038C458
+  WorldInitClumpExt: 0x0038C3E8
+  WorldObjectClose: 0x0038C128
+  WorldObjectOpen: 0x0038C048
   readGeometryMesh: 0x0038C710
   readGeometryNative: 0x0038C798
   readSectorMesh: 0x0038C8A0

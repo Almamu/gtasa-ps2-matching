@@ -53,21 +53,13 @@ struct rpWorldObjGlobals
     RwInt32 unk8;
 };
 
-/* World-object lifecycle callbacks still linked from the original module. */
-extern void *func_0038C048(void *, RwInt32, RwInt32);
-extern void *func_0038C128(void *, RwInt32, RwInt32);
+/* World-object lifecycle callbacks still linked from assembly. */
 extern void *func_0038C1B8(void *, RwInt32, RwInt32);
 extern void *func_0038C268(void *, RwInt32, RwInt32);
 extern void *func_0038C2D8(void *, RwInt32, RwInt32);
 extern void *func_0038C318(void *, RwInt32, RwInt32);
-extern void *func_0038C3E8(void *, RwInt32, RwInt32);
-extern void *func_0038C458(void *, RwInt32, RwInt32);
 extern void *func_0038C460(void *, RwInt32, RwInt32);
 extern void *func_0038C4C8(void *, RwInt32, RwInt32);
-extern void *func_0038C218(void *, const void *, RwInt32, RwInt32);
-extern void *func_0038C310(void *, const void *, RwInt32, RwInt32);
-extern void *func_0038C418(void *, const void *, RwInt32, RwInt32);
-extern void *func_0038C488(void *, const void *, RwInt32, RwInt32);
 
 /* Stream rights callbacks live in the clump, material and binary-world modules. */
 extern RwStream *func_00378FE8(RwStream *, RwInt32, void *, RwInt32, RwInt32);
@@ -223,26 +215,240 @@ static RwInt32 sizeSectorMesh(const void *object, RwInt32 offsetInObject, RwInt3
     return _rpMeshSize(sector->mesh, RpWorldSectorGetWorld(sector));
 }
 
+extern RwModuleInfo D_0066C3D8;
+extern RpWorld *func_0038B428(RpWorld *world, RpClump *clump);
+
+#define RWWORLDOBJGLOBAL(var) (RWPLUGINOFFSET(rpWorldObjGlobals, RwEngineInstance, D_0066C3D8.globalsOffset)->var)
+#define WORLDCAMERAEXTFROMCAMERA(camera) ((RpWorldCameraExt *)(((RwUInt8 *)(camera)) + D_00667BA0))
+#define WORLDATOMICEXTFROMATOMIC(atomic) ((RpWorldAtomicExt *)(((RwUInt8 *)(atomic)) + D_00667BA4))
+#define WORLDCLUMPEXTFROMCLUMP(clump) ((RpWorldClumpExt *)(((RwUInt8 *)(clump)) + D_00667BA8))
+#define WORLDCAMERAEXTFROMCONSTCAMERA(camera) \
+    ((const RpWorldCameraExt *)(((const RwUInt8 *)(camera)) + D_00667BA0))
+#define WORLDATOMICEXTFROMCONSTATOMIC(atomic) \
+    ((const RpWorldAtomicExt *)(((const RwUInt8 *)(atomic)) + D_00667BA4))
+#define WORLDCLUMPEXTFROMCONSTCLUMP(clump) ((const RpWorldClumpExt *)(((const RwUInt8 *)(clump)) + D_00667BA8))
+#define WORLDLIGHTEXTFROMCONSTLIGHT(light) ((const RpWorldLightExt *)(((const RwUInt8 *)(light)) + D_00667BAC))
+
+static void *WorldCopyCameraExt(void *dstObject, const void *srcObject, RwInt32 offsetInObject, RwInt32 sizeInObject)
+{
+    RpWorldCameraExt *dstCameraExt = WORLDCAMERAEXTFROMCAMERA(dstObject);
+    const RpWorldCameraExt *srcCameraExt = WORLDCAMERAEXTFROMCONSTCAMERA(srcObject);
+
+    RpWorld *world = srcCameraExt->world;
+
+    dstCameraExt->frustumSectors = NULL;
+    dstCameraExt->space = 0;
+    dstCameraExt->position = 0;
+
+    if (world)
+    {
+        RpWorldAddCamera(world, (RwCamera *)dstObject);
+    }
+
+    return dstObject;
+}
+
+static void *WorldCopyAtomicExt(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
+{
+    return dstObject;
+}
+
+static void *WorldInitClumpExt(void *object, RwInt32 offset, RwInt32 size)
+{
+    RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCLUMP(object);
+
+    const RwInt32 frame = RWWORLDOBJGLOBAL(unk8);
+
+    clumpExt->world = NULL;
+    clumpExt->unk4 = frame;
+
+    return object;
+}
+
+static void *WorldCopyClumpExt(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
+{
+    const RpWorldClumpExt *srcClumpExt = WORLDCLUMPEXTFROMCLUMP(srcObject);
+
+    if (srcClumpExt->world)
+    {
+        func_0038B428(srcClumpExt->world, (RpClump *)dstObject);
+    }
+
+    return dstObject;
+}
+
+static void *WorldDeInitClumpExt(void *object, RwInt32 offset, RwInt32 size)
+{
+    return object;
+}
+
+static void *WorldCopyLightExt(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
+{
+    const RpWorldLightExt *srcLightExt = WORLDLIGHTEXTFROMCONSTLIGHT(srcObject);
+
+    if (srcLightExt->world)
+    {
+        RpWorldAddLight(srcLightExt->world, (RpLight *)dstObject);
+    }
+
+    return dstObject;
+}
+
+RpWorld *RpWorldAddCamera(RpWorld *world, RwCamera *camera)
+{
+    RpWorldCameraExt *cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
+    RwFrame *frame = RwCameraGetFrame(camera);
+
+    if (frame)
+    {
+        RwFrameUpdateObjects(frame);
+    }
+
+    cameraExt->world = world;
+
+    return world;
+}
+
+RpWorld *RpWorldRemoveCamera(RpWorld *world, RwCamera *camera)
+{
+    RpWorldCameraExt *cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
+
+    if (cameraExt->world)
+    {
+        cameraExt->world = NULL;
+        cameraExt->position = 0;
+
+        return world;
+    }
+
+    return NULL;
+}
+
+RpWorld *RwCameraGetWorld(const RwCamera *camera)
+{
+    const RpWorldCameraExt *cameraExt = WORLDCAMERAEXTFROMCONSTCAMERA(camera);
+
+    return cameraExt->world;
+}
+
+RpWorld *RpWorldAddAtomic(RpWorld *world, RpAtomic *atomic)
+{
+    RpWorldAtomicExt *atomicExt = WORLDATOMICEXTFROMATOMIC(atomic);
+    RwFrame *frame = RpAtomicGetFrame(atomic);
+
+    if (frame)
+    {
+        RwFrameUpdateObjects(frame);
+    }
+
+    atomicExt->world = world;
+
+    return world;
+}
+
+RpWorld *RpAtomicGetWorld(const RpAtomic *atomic)
+{
+    const RpWorldAtomicExt *atomicExt = WORLDATOMICEXTFROMCONSTATOMIC(atomic);
+
+    return atomicExt->world;
+}
+
+RpWorld *RpClumpGetWorld(const RpClump *clump)
+{
+    const RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCONSTCLUMP(clump);
+
+    return clumpExt->world;
+}
+
+RpWorld *RpLightGetWorld(const RpLight *light)
+{
+    const RpWorldLightExt *lightExt = WORLDLIGHTEXTFROMCONSTLIGHT(light);
+
+    return lightExt->world;
+}
+
+extern RwFreeList D_0082A9F0, D_0082AA18;
+extern RwInt32 D_00667BB0, D_00667BB4, D_00667BB8, D_00667BBC;
+extern RwFreeList *func_00335D38(RwInt32 size, RwInt32 entries, RwInt32 alignment, RwInt32 blocks, RwFreeList *freelist, RwUInt32 hint);
+enum
+{
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwID_WORLDMODULE = 0x507,
+    rpTIEFREELISTENTRYSIZE = 0x18,
+    rpLIGHTTIEFREELISTENTRYSIZE = 0x18
+};
+
+static void *WorldObjectOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    D_0066C3D8.globalsOffset = offset;
+
+    RWWORLDOBJGLOBAL(tieFreeList) =
+        func_00335D38(rpTIEFREELISTENTRYSIZE, D_00667BB0, sizeof(RwUInt32),
+                                            D_00667BB4, &D_0082A9F0,
+                                            rwMEMHINTDUR_GLOBAL | rwID_WORLDMODULE);
+    if (!RWWORLDOBJGLOBAL(tieFreeList))
+    {
+        return NULL;
+    }
+
+    RWWORLDOBJGLOBAL(lightTieFreeList) =
+        func_00335D38(rpLIGHTTIEFREELISTENTRYSIZE, D_00667BB8, sizeof(RwUInt32),
+                                            D_00667BBC, &D_0082AA18,
+                                            rwMEMHINTDUR_GLOBAL | rwID_WORLDMODULE);
+    if (!RWWORLDOBJGLOBAL(lightTieFreeList))
+    {
+        RwFreeListDestroy(RWWORLDOBJGLOBAL(tieFreeList));
+        RWWORLDOBJGLOBAL(tieFreeList) = NULL;
+        return NULL;
+    }
+
+    RWSRCGLOBAL(renderFrame) = 1;
+    RWWORLDOBJGLOBAL(unk8) = 0;
+
+    D_0066C3D8.numInstances++;
+
+    return instance;
+}
+
+static void *WorldObjectClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    if (RWWORLDOBJGLOBAL(lightTieFreeList))
+    {
+        RwFreeListDestroy(RWWORLDOBJGLOBAL(lightTieFreeList));
+        RWWORLDOBJGLOBAL(lightTieFreeList) = NULL;
+    }
+
+    if (RWWORLDOBJGLOBAL(tieFreeList))
+    {
+        RwFreeListDestroy(RWWORLDOBJGLOBAL(tieFreeList));
+        RWWORLDOBJGLOBAL(tieFreeList) = NULL;
+    }
+
+    D_0066C3D8.numInstances--;
+
+    return instance;
+}
+
 RwBool _rpWorldObjRegisterExtensions(void)
 {
     RwInt32 status;
 
-    status = RwEngineRegisterPlugin(sizeof(rpWorldObjGlobals), rwID_WORLDOBJMODULE, func_0038C048, func_0038C128);
+    status = RwEngineRegisterPlugin(sizeof(rpWorldObjGlobals), rwID_WORLDOBJMODULE, WorldObjectOpen, WorldObjectClose);
 
     D_00667BA0 = RwCameraRegisterPlugin(sizeof(RpWorldCameraExt), rwID_WORLDOBJMODULE, func_0038C1B8,
-                                             func_0038C268, func_0038C218);
+                                             func_0038C268, WorldCopyCameraExt);
     status |= D_00667BA0;
 
     D_00667BA4 = RpAtomicRegisterPlugin(sizeof(RpWorldAtomicExt), rwID_WORLDOBJMODULE, func_0038C2D8,
-                                             func_0038C318, func_0038C310);
+                                             func_0038C318, WorldCopyAtomicExt);
     status |= D_00667BA4;
 
-    D_00667BA8 = RpClumpRegisterPlugin(sizeof(RpWorldClumpExt), rwID_WORLDOBJMODULE, func_0038C3E8,
-                                           func_0038C458, func_0038C418);
+    D_00667BA8 = RpClumpRegisterPlugin(sizeof(RpWorldClumpExt), rwID_WORLDOBJMODULE, WorldInitClumpExt,
+                                           WorldDeInitClumpExt, WorldCopyClumpExt);
     status |= D_00667BA8;
 
     D_00667BAC = RpLightRegisterPlugin(sizeof(RpWorldLightExt), rwID_WORLDOBJMODULE, func_0038C460,
-                                           func_0038C4C8, func_0038C488);
+                                           func_0038C4C8, WorldCopyLightExt);
     status |= D_00667BAC;
 
     status |= RpGeometryRegisterPlugin(0, rwID_BINMESHPLUGIN, NULL, NULL, NULL);

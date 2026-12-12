@@ -49,7 +49,7 @@ glabel RpAtomicSetGeometry
   .L00379A88:
     /* 279C08 00379A88 08002012 */  beqz       $s1, .L00379AAC
     /* 279C0C 00379A8C 2D100002 */   daddu     $v0, $s0, $zero
-    /* 279C10 00379A90 062D0E0C */  jal        func_0038B418
+    /* 279C10 00379A90 062D0E0C */  jal        RpAtomicGetWorld
     /* 279C14 00379A94 2D200002 */   daddu     $a0, $s0, $zero
     /* 279C18 00379A98 04004010 */  beqz       $v0, .L00379AAC
     /* 279C1C 00379A9C 2D100002 */   daddu     $v0, $s0, $zero

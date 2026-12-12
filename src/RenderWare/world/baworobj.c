@@ -221,57 +221,6 @@ static void WorldAttachAtomicSphere(RpWorld *world, RpAtomic *atomic)
     } while (nStack >= 0);
 }
 
-static void *WorldObjectOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    worldObjModule.globalsOffset = offset;
-
-    RWWORLDOBJGLOBAL(tieFreeList) =
-        RwFreeListCreateAndPreallocateSpace(sizeof(RpTie), _rpTieFreeListBlockSize, sizeof(RwUInt32),
-                                            _rpTieFreeListPreallocBlocks, &_rpTieFreeList,
-                                            rwMEMHINTDUR_GLOBAL | rwID_WORLDMODULE);
-    if (!RWWORLDOBJGLOBAL(tieFreeList))
-    {
-        return NULL;
-    }
-
-    RWWORLDOBJGLOBAL(lightTieFreeList) =
-        RwFreeListCreateAndPreallocateSpace(sizeof(RpLightTie), _rpLightTieFreeListBlockSize, sizeof(RwUInt32),
-                                            _rpLightTieFreeListPreallocBlocks, &_rpLightTieFreeList,
-                                            rwMEMHINTDUR_GLOBAL | rwID_WORLDMODULE);
-    if (!RWWORLDOBJGLOBAL(lightTieFreeList))
-    {
-        RwFreeListDestroy(RWWORLDOBJGLOBAL(tieFreeList));
-        RWWORLDOBJGLOBAL(tieFreeList) = NULL;
-        return NULL;
-    }
-
-    RWSRCGLOBAL(renderFrame) = 1;
-    RWWORLDOBJGLOBAL(unk8) = 0;
-
-    worldObjModule.numInstances++;
-
-    return instance;
-}
-
-static void *WorldObjectClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (RWWORLDOBJGLOBAL(lightTieFreeList))
-    {
-        RwFreeListDestroy(RWWORLDOBJGLOBAL(lightTieFreeList));
-        RWWORLDOBJGLOBAL(lightTieFreeList) = NULL;
-    }
-
-    if (RWWORLDOBJGLOBAL(tieFreeList))
-    {
-        RwFreeListDestroy(RWWORLDOBJGLOBAL(tieFreeList));
-        RWWORLDOBJGLOBAL(tieFreeList) = NULL;
-    }
-
-    worldObjModule.numInstances--;
-
-    return instance;
-}
-
 static RwBool SectorsInFrustumDeinitialise(RpWorldCameraExt *cameraExt)
 {
     if (cameraExt->frustumSectors)
@@ -493,23 +442,6 @@ static void *WorldInitCameraExt(void *object, RwInt32 offsetInObject, RwInt32 si
     return object;
 }
 
-static void *WorldCopyCameraExt(void *dstObject, const void *srcObject, RwInt32 offsetInObject, RwInt32 sizeInObject)
-{
-    RpWorldCameraExt *dstCameraExt = WORLDCAMERAEXTFROMCAMERA(dstObject);
-    const RpWorldCameraExt *srcCameraExt = WORLDCAMERAEXTFROMCAMERA(srcObject);
-
-    dstCameraExt->frustumSectors = NULL;
-    dstCameraExt->space = 0;
-    dstCameraExt->position = 0;
-
-    if (srcCameraExt->world)
-    {
-        RpWorldAddCamera(srcCameraExt->world, (RwCamera *)dstObject);
-    }
-
-    return dstObject;
-}
-
 static void *WorldDeInitCameraExt(void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)
 {
     RpWorldCameraExt *cameraExt = WORLDCAMERAEXTFROMCAMERA(object);
@@ -559,11 +491,6 @@ static void *WorldInitAtomicExt(void *object, RwInt32 offset, RwInt32 size)
     return object;
 }
 
-static void *WorldCopyAtomicExt(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
-{
-    return dstObject;
-}
-
 static void *WorldDeInitAtomicExt(void *object, RwInt32 offset, RwInt32 size)
 {
     RpWorldAtomicExt *atomicExt = WORLDATOMICEXTFROMATOMIC(object);
@@ -573,33 +500,6 @@ static void *WorldDeInitAtomicExt(void *object, RwInt32 offset, RwInt32 size)
 
     atomic->object.sync = atomicExt->oldSync;
 
-    return object;
-}
-
-static void *WorldInitClumpExt(void *object, RwInt32 offset, RwInt32 size)
-{
-    RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCLUMP(object);
-
-    clumpExt->world = NULL;
-    clumpExt->unk4 = RWWORLDOBJGLOBAL(unk8);
-
-    return object;
-}
-
-static void *WorldCopyClumpExt(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
-{
-    const RpWorldClumpExt *srcClumpExt = WORLDCLUMPEXTFROMCLUMP(srcObject);
-
-    if (srcClumpExt->world)
-    {
-        RpWorldAddClump(srcClumpExt->world, (RpClump *)dstObject);
-    }
-
-    return dstObject;
-}
-
-static void *WorldDeInitClumpExt(void *object, RwInt32 offset, RwInt32 size)
-{
     return object;
 }
 
@@ -719,18 +619,6 @@ static void *WorldInitLightExt(void *object, RwInt32 offset, RwInt32 size)
     return object;
 }
 
-static void *WorldCopyLightExt(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
-{
-    const RpWorldLightExt *srcLightExt = WORLDLIGHTEXTFROMLIGHT(srcObject);
-
-    if (srcLightExt->world)
-    {
-        RpWorldAddLight(srcLightExt->world, (RpLight *)dstObject);
-    }
-
-    return dstObject;
-}
-
 static void *WorldDeInitLightExt(void *object, RwInt32 offset, RwInt32 size)
 {
     RpLight *light = (RpLight *)object;
@@ -738,59 +626,6 @@ static void *WorldDeInitLightExt(void *object, RwInt32 offset, RwInt32 size)
     LightDestroyTies(light);
 
     return object;
-}
-
-RpWorld *RpWorldAddCamera(RpWorld *world, RwCamera *camera)
-{
-    RpWorldCameraExt *cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
-    RwFrame *frame = RwCameraGetFrame(camera);
-
-    if (frame)
-    {
-        RwFrameUpdateObjects(frame);
-    }
-
-    cameraExt->world = world;
-
-    return world;
-}
-
-/* PC's doesn't free the camera's list of sectors, as Android's does */
-RpWorld *RpWorldRemoveCamera(RpWorld *world, RwCamera *camera)
-{
-    RpWorldCameraExt *cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
-
-    if (cameraExt->world)
-    {
-        cameraExt->world = NULL;
-        cameraExt->position = 0;
-
-        return world;
-    }
-
-    return NULL;
-}
-
-RpWorld *RwCameraGetWorld(const RwCamera *camera)
-{
-    const RpWorldCameraExt *cameraExt = WORLDCAMERAEXTFROMCONSTCAMERA(camera);
-
-    return cameraExt->world;
-}
-
-RpWorld *RpWorldAddAtomic(RpWorld *world, RpAtomic *atomic)
-{
-    RpWorldAtomicExt *atomicExt = WORLDATOMICEXTFROMATOMIC(atomic);
-    RwFrame *frame = RpAtomicGetFrame(atomic);
-
-    if (frame)
-    {
-        RwFrameUpdateObjects(frame);
-    }
-
-    atomicExt->world = world;
-
-    return world;
 }
 
 RpWorld *RpWorldRemoveAtomic(RpWorld *world, RpAtomic *atomic)
@@ -807,13 +642,6 @@ RpWorld *RpWorldRemoveAtomic(RpWorld *world, RpAtomic *atomic)
     atomicExt->world = NULL;
 
     return world;
-}
-
-RpWorld *RpAtomicGetWorld(const RpAtomic *atomic)
-{
-    const RpWorldAtomicExt *atomicExt = WORLDATOMICEXTFROMCONSTATOMIC(atomic);
-
-    return atomicExt->world;
 }
 
 RpAtomic *RpAtomicForAllWorldSectors(RpAtomic *atomic, RpWorldSectorCallBack callback, void *data)
@@ -1106,13 +934,6 @@ RwCamera *RwCameraForAllSectorsInFrustum(RwCamera *camera, RpWorldSectorCallBack
     return camera;
 }
 
-RpWorld *RpClumpGetWorld(const RpClump *clump)
-{
-    const RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCONSTCLUMP(clump);
-
-    return clumpExt->world;
-}
-
 /* PC's steps a frame count of its own, which the clumps keep in their extension, rather than the engine's and the
  * camera's, and doesn't check the camera's in a world. The camera's extension is read after the count's increment, the
  * sector's list is reached through a local (the original computes its end before its first link), and the sector
@@ -1274,13 +1095,6 @@ RpWorld *RpWorldRemoveLight(RpWorld *world, RpLight *light)
     rwLinkListRemoveLLLink(&light->inWorld);
 
     return world;
-}
-
-RpWorld *RpLightGetWorld(const RpLight *light)
-{
-    const RpWorldLightExt *lightExt = WORLDLIGHTEXTFROMCONSTLIGHT(light);
-
-    return lightExt->world;
 }
 
 RpLight *RpLightForAllWorldSectors(RpLight *light, RpWorldSectorCallBack callback, void *data)
