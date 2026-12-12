@@ -25,11 +25,11 @@ glabel func_0036BA20
     /* 26BBD0 0036BA50 00000296 */  lhu        $v0, 0x0($s0)
     /* 26BBD4 0036BA54 02004230 */  andi       $v0, $v0, 0x2
     /* 26BBD8 0036BA58 04004014 */  bnez       $v0, .L0036BA6C
-    /* 26BBDC 0036BA5C 20C9848F */   lw        $a0, %gp_rel(D_00667B10)($gp)
+    /* 26BBDC 0036BA5C 20C9848F */   lw        $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26BBE0 0036BA60 A6C60D0C */  jal        func_00371A98
-    /* 26BBE4 0036BA64 20C9848F */   lw        $a0, %gp_rel(D_00667B10)($gp)
+    /* 26BBE4 0036BA64 20C9848F */   lw        $a0, %gp_rel(_rxHeapGlobal)($gp)
   .L0036BA68:
-    /* 26BBE8 0036BA68 20C9848F */  lw         $a0, %gp_rel(D_00667B10)($gp)
+    /* 26BBE8 0036BA68 20C9848F */  lw         $a0, %gp_rel(_rxHeapGlobal)($gp)
   .L0036BA6C:
     /* 26BBEC 0036BA6C 62C70D0C */  jal        func_00371D88
     /* 26BBF0 0036BA70 2D282002 */   daddu     $a1, $s1, $zero

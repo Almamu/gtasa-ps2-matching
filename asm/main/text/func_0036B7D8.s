@@ -19,16 +19,16 @@ glabel func_0036B7D8
     /* 26B970 0036B7F0 2000B27F */  sq         $s2, 0x20($sp)
     /* 26B974 0036B7F4 0700C010 */  beqz       $a2, .L0036B814
     /* 26B978 0036B7F8 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 26B97C 0036B7FC 20C9848F */  lw         $a0, %gp_rel(D_00667B10)($gp)
+    /* 26B97C 0036B7FC 20C9848F */  lw         $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26B980 0036B800 1800828C */  lw         $v0, 0x18($a0)
     /* 26B984 0036B804 04004010 */  beqz       $v0, .L0036B818
     /* 26B988 0036B808 8300123C */   lui       $s2, %hi(D_0082A8C0)
-    /* 26B98C 0036B80C 02C90D0C */  jal        func_00372408
+    /* 26B98C 0036B80C 02C90D0C */  jal        _rxHeapReset
     /* 26B990 0036B810 00000000 */   nop
   .L0036B814:
     /* 26B994 0036B814 8300123C */  lui        $s2, %hi(D_0082A8C0)
   .L0036B818:
-    /* 26B998 0036B818 20C9838F */  lw         $v1, %gp_rel(D_00667B10)($gp)
+    /* 26B998 0036B818 20C9838F */  lw         $v1, %gp_rel(_rxHeapGlobal)($gp)
     /* 26B99C 0036B81C C0A85126 */  addiu      $s1, $s2, %lo(D_0082A8C0)
     /* 26B9A0 0036B820 01000224 */  addiu      $v0, $zero, 0x1
     /* 26B9A4 0036B824 0800048E */  lw         $a0, 0x8($s0)

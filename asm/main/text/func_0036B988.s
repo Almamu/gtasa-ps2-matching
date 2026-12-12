@@ -29,7 +29,7 @@ glabel func_0036B988
     /* 26BB48 0036B9C8 0500B150 */  beql       $a1, $s1, .L0036B9E0
     /* 26BB4C 0036B9CC 00000396 */   lhu       $v1, 0x0($s0)
     /* 26BB50 0036B9D0 A6C60D0C */  jal        func_00371A98
-    /* 26BB54 0036B9D4 20C9848F */   lw        $a0, %gp_rel(D_00667B10)($gp)
+    /* 26BB54 0036B9D4 20C9848F */   lw        $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26BB58 0036B9D8 040000AE */  sw         $zero, 0x4($s0)
   .L0036B9DC:
     /* 26BB5C 0036B9DC 00000396 */  lhu        $v1, 0x0($s0)

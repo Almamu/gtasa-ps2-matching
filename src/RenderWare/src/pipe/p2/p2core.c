@@ -25,28 +25,6 @@ static RwFreeList _rxPipesFreeList;
 
 #include "p2define.h"
 
-RwBool _rxPipelineClose(void)
-{
-    if (RxPipelineInstanced)
-    {
-        RwFreeListDestroy(RXPIPELINEGLOBAL(pipesFreeList));
-        RXPIPELINEGLOBAL(pipesFreeList) = NULL;
-
-        RxHeapDestroy(_rxHeapGlobal);
-        _rxHeapGlobal = NULL;
-
-        RxPipelineInstanced = FALSE;
-    }
-
-    return TRUE;
-}
-
-void RxPipelineSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rxPipesFreeListBlockSize = blockSize;
-    _rxPipesFreeListPreallocBlocks = numBlocksToPrealloc;
-}
-
 RwBool _rxPipelineOpen(void)
 {
     if (!RxPipelineInstanced)
@@ -201,10 +179,7 @@ RxPipelineNode *PipelineNodeDestroy(RxPipelineNode *node, RxPipeline *pipeline)
     return node;
 }
 
-RxHeap *RxHeapGetGlobalHeap(void)
-{
-    return _rxHeapGlobal;
-}
+extern RxHeap *RxHeapGetGlobalHeap(void);
 
 RxPacket *RxPacketCreate(RxPipelineNode *self)
 {

@@ -73,7 +73,7 @@ glabel func_0036A9F0
     /* 26AC60 0036AAE0 02004230 */  andi       $v0, $v0, 0x2
     /* 26AC64 0036AAE4 06004054 */  bnel       $v0, $zero, .L0036AB00
     /* 26AC68 0036AAE8 000000AE */   sw        $zero, 0x0($s0)
-    /* 26AC6C 0036AAEC 20C9848F */  lw         $a0, %gp_rel(D_00667B10)($gp)
+    /* 26AC6C 0036AAEC 20C9848F */  lw         $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26AC70 0036AAF0 A6C60D0C */  jal        func_00371A98
     /* 26AC74 0036AAF4 1000A77F */   sq        $a3, 0x10($sp)
     /* 26AC78 0036AAF8 1000A77B */  lq         $a3, 0x10($sp)
@@ -113,7 +113,7 @@ glabel func_0036A9F0
     /* 26ACF0 0036AB70 02004230 */  andi       $v0, $v0, 0x2
     /* 26ACF4 0036AB74 06004054 */  bnel       $v0, $zero, .L0036AB90
     /* 26ACF8 0036AB78 000020AE */   sw        $zero, 0x0($s1)
-    /* 26ACFC 0036AB7C 20C9848F */  lw         $a0, %gp_rel(D_00667B10)($gp)
+    /* 26ACFC 0036AB7C 20C9848F */  lw         $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26AD00 0036AB80 A6C60D0C */  jal        func_00371A98
     /* 26AD04 0036AB84 1000A77F */   sq        $a3, 0x10($sp)
     /* 26AD08 0036AB88 1000A77B */  lq         $a3, 0x10($sp)
@@ -141,7 +141,7 @@ glabel func_0036A9F0
     /* 26AD58 0036ABD8 02004230 */  andi       $v0, $v0, 0x2
     /* 26AD5C 0036ABDC 06004054 */  bnel       $v0, $zero, .L0036ABF8
     /* 26AD60 0036ABE0 E4FF20AE */   sw        $zero, -0x1C($s1)
-    /* 26AD64 0036ABE4 20C9848F */  lw         $a0, %gp_rel(D_00667B10)($gp)
+    /* 26AD64 0036ABE4 20C9848F */  lw         $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26AD68 0036ABE8 A6C60D0C */  jal        func_00371A98
     /* 26AD6C 0036ABEC 1000A77F */   sq        $a3, 0x10($sp)
     /* 26AD70 0036ABF0 1000A77B */  lq         $a3, 0x10($sp)
