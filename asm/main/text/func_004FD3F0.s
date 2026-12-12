@@ -19,7 +19,7 @@ glabel func_004FD3F0
     /* 3FD588 004FD408 0300053C */  lui        $a1, (0x30000 >> 16)
     /* 3FD58C 004FD40C 0400028E */  lw         $v0, 0x4($s0)
     /* 3FD590 004FD410 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FD594 004FD414 A2CD0C0C */  jal        func_00333688
+    /* 3FD594 004FD414 A2CD0C0C */  jal        _rwSListGetNewEntry
     /* 3FD598 004FD418 25284500 */   or        $a1, $v0, $a1
     /* 3FD59C 004FD41C 03004050 */  beql       $v0, $zero, .L004FD42C
     /* 3FD5A0 004FD420 2D100000 */   daddu     $v0, $zero, $zero

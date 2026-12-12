@@ -116,10 +116,10 @@ glabel RtDictSchemaStreamReadDict__FP12RtDictSchemaP8RwStream
     /* 3FD0C0 004FCF40 140060AC */   sw        $zero, 0x14($v1)
   .L004FCF44:
     /* 3FD0C4 004FCF44 0000518E */  lw         $s1, 0x0($s2)
-    /* 3FD0C8 004FCF48 50CE0C0C */  jal        func_00333940
+    /* 3FD0C8 004FCF48 50CE0C0C */  jal        _rwSListGetBegin
     /* 3FD0CC 004FCF4C 1000248E */   lw        $a0, 0x10($s1)
     /* 3FD0D0 004FCF50 1000248E */  lw         $a0, 0x10($s1)
-    /* 3FD0D4 004FCF54 52CE0C0C */  jal        func_00333948
+    /* 3FD0D4 004FCF54 52CE0C0C */  jal        _rwSListGetEnd
     /* 3FD0D8 004FCF58 2D804000 */   daddu     $s0, $v0, $zero
     /* 3FD0DC 004FCF5C 2D284000 */  daddu      $a1, $v0, $zero
     /* 3FD0E0 004FCF60 2C000512 */  beq        $s0, $a1, .L004FD014
@@ -172,10 +172,10 @@ glabel RtDictSchemaStreamReadDict__FP12RtDictSchemaP8RwStream
     /* 3FD18C 004FD00C F2FF0516 */  bne        $s0, $a1, .L004FCFD8
     /* 3FD190 004FD010 10006324 */   addiu     $v1, $v1, 0x10
   .L004FD014:
-    /* 3FD194 004FD014 52CE0C0C */  jal        func_00333948
+    /* 3FD194 004FD014 52CE0C0C */  jal        _rwSListGetEnd
     /* 3FD198 004FD018 0400448E */   lw        $a0, 0x4($s2)
     /* 3FD19C 004FD01C 0400448E */  lw         $a0, 0x4($s2)
-    /* 3FD1A0 004FD020 50CE0C0C */  jal        func_00333940
+    /* 3FD1A0 004FD020 50CE0C0C */  jal        _rwSListGetBegin
     /* 3FD1A4 004FD024 1400A2AF */   sw        $v0, 0x14($sp)
     /* 3FD1A8 004FD028 1000A2AF */  sw         $v0, 0x10($sp)
     /* 3FD1AC 004FD02C 1400A38F */  lw         $v1, 0x14($sp)
@@ -194,7 +194,7 @@ glabel RtDictSchemaStreamReadDict__FP12RtDictSchemaP8RwStream
     /* 3FD1DC 004FD05C F8FF6254 */  bnel       $v1, $v0, .L004FD040
     /* 3FD1E0 004FD060 0000458E */   lw        $a1, 0x0($s2)
   .L004FD064:
-    /* 3FD1E4 004FD064 46CD0C0C */  jal        func_00333518
+    /* 3FD1E4 004FD064 46CD0C0C */  jal        _rwSListDestroy
     /* 3FD1E8 004FD068 0400448E */   lw        $a0, 0x4($s2)
     /* 3FD1EC 004FD06C 3801C38F */  lw         $v1, 0x138($fp)
     /* 3FD1F0 004FD070 09F86000 */  jalr       $v1
@@ -202,22 +202,22 @@ glabel RtDictSchemaStreamReadDict__FP12RtDictSchemaP8RwStream
     /* 3FD1F8 004FD078 1E000010 */  b          .L004FD0F4
     /* 3FD1FC 004FD07C 2D100000 */   daddu     $v0, $zero, $zero
   .L004FD080:
-    /* 3FD200 004FD080 2CCE0C0C */  jal        func_003338B0
+    /* 3FD200 004FD080 2CCE0C0C */  jal        _rwSListGetNumEntries
     /* 3FD204 004FD084 1000248E */   lw        $a0, 0x10($s1)
     /* 3FD208 004FD088 1000248E */  lw         $a0, 0x10($s1)
-    /* 3FD20C 004FD08C 9CCD0C0C */  jal        func_00333670
+    /* 3FD20C 004FD08C 9CCD0C0C */  jal        _rwSListGetEntry
     /* 3FD210 004FD090 FFFF4524 */   addiu     $a1, $v0, -0x1
     /* 3FD214 004FD094 0000438C */  lw         $v1, 0x0($v0)
     /* 3FD218 004FD098 01000524 */  addiu      $a1, $zero, 0x1
     /* 3FD21C 004FD09C 1000248E */  lw         $a0, 0x10($s1)
-    /* 3FD220 004FD0A0 6ACD0C0C */  jal        func_003335A8
+    /* 3FD220 004FD0A0 6ACD0C0C */  jal        _rwSListDestroyEndEntries
     /* 3FD224 004FD0A4 000003AE */   sw        $v1, 0x0($s0)
     /* 3FD228 004FD0A8 DAFF0010 */  b          .L004FD014
     /* 3FD22C 004FD0AC 00000000 */   nop
   .L004FD0B0:
     /* 3FD230 004FD0B0 0400448E */  lw         $a0, 0x4($s2)
     /* 3FD234 004FD0B4 0400458C */  lw         $a1, 0x4($v0)
-    /* 3FD238 004FD0B8 A2CD0C0C */  jal        func_00333688
+    /* 3FD238 004FD0B8 A2CD0C0C */  jal        _rwSListGetNewEntry
     /* 3FD23C 004FD0BC 2528B500 */   or        $a1, $a1, $s5
     /* 3FD240 004FD0C0 0000438E */  lw         $v1, 0x0($s2)
     /* 3FD244 004FD0C4 000050AC */  sw         $s0, 0x0($v0)

@@ -20,14 +20,14 @@ glabel func_004FDC48
     /* 3FDDE4 004FDC64 0300123C */  lui        $s2, (0x30000 >> 16)
     /* 3FDDE8 004FDC68 04000424 */  addiu      $a0, $zero, 0x4
     /* 3FDDEC 004FDC6C 0400058E */  lw         $a1, 0x4($s0)
-    /* 3FDDF0 004FDC70 04CD0C0C */  jal        func_00333410
+    /* 3FDDF0 004FDC70 04CD0C0C */  jal        _rwSListCreate
     /* 3FDDF4 004FDC74 2528B200 */   or        $a1, $a1, $s2
     /* 3FDDF8 004FDC78 0F004010 */  beqz       $v0, .L004FDCB8
     /* 3FDDFC 004FDC7C 040022AE */   sw        $v0, 0x4($s1)
     /* 3FDE00 004FDC80 0400058E */  lw         $a1, 0x4($s0)
     /* 3FDE04 004FDC84 000030AE */  sw         $s0, 0x0($s1)
     /* 3FDE08 004FDC88 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FDE0C 004FDC8C A2CD0C0C */  jal        func_00333688
+    /* 3FDE0C 004FDC8C A2CD0C0C */  jal        _rwSListGetNewEntry
     /* 3FDE10 004FDC90 2528B200 */   or        $a1, $a1, $s2
     /* 3FDE14 004FDC94 03004054 */  bnel       $v0, $zero, .L004FDCA4
     /* 3FDE18 004FDC98 000051AC */   sw        $s1, 0x0($v0)
@@ -38,7 +38,7 @@ glabel func_004FDC48
   .L004FDCA8:
     /* 3FDE28 004FDCA8 04008014 */  bnez       $a0, .L004FDCBC
     /* 3FDE2C 004FDCAC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 3FDE30 004FDCB0 46CD0C0C */  jal        func_00333518
+    /* 3FDE30 004FDCB0 46CD0C0C */  jal        _rwSListDestroy
     /* 3FDE34 004FDCB4 0400248E */   lw        $a0, 0x4($s1)
   .L004FDCB8:
     /* 3FDE38 004FDCB8 2D100000 */  daddu      $v0, $zero, $zero
