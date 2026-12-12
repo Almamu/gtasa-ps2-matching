@@ -206,9 +206,9 @@ glabel RpHAnimHierarchyUpdateMatrices
     /* 29DE70 0039DCF0 0010B532 */  andi       $s5, $s5, 0x1000
     /* 29DE74 0039DCF4 2D906002 */  daddu      $s2, $s3, $zero
   .L0039DCF8:
-    /* 29DE78 0039DCF8 3A00043C */  lui        $a0, %hi(func_0039BD78)
+    /* 29DE78 0039DCF8 3A00043C */  lui        $a0, %hi(RpHAnimKeyFrameApply)
     /* 29DE7C 0039DCFC B401A38F */  lw         $v1, 0x1B4($sp)
-    /* 29DE80 0039DD00 78BD8424 */  addiu      $a0, $a0, %lo(func_0039BD78)
+    /* 29DE80 0039DD00 78BD8424 */  addiu      $a0, $a0, %lo(RpHAnimKeyFrameApply)
     /* 29DE84 0039DD04 42006414 */  bne        $v1, $a0, .L0039DE10
     /* 29DE88 0039DD08 BC01A58F */   lw        $a1, 0x1BC($sp)
     /* 29DE8C 0039DD0C ECFF26C6 */  lwc1       $f6, -0x14($s1)

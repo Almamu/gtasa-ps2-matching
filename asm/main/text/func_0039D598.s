@@ -136,9 +136,9 @@ glabel func_0039D598
     /* 29D8F0 0039D770 6C007124 */  addiu      $s1, $v1, 0x6C
     /* 29D8F4 0039D774 00000000 */  nop
   .L0039D778:
-    /* 29D8F8 0039D778 3A00033C */  lui        $v1, %hi(func_0039BD78)
+    /* 29D8F8 0039D778 3A00033C */  lui        $v1, %hi(RpHAnimKeyFrameApply)
     /* 29D8FC 0039D77C 3009A28F */  lw         $v0, 0x930($sp)
-    /* 29D900 0039D780 78BD6324 */  addiu      $v1, $v1, %lo(func_0039BD78)
+    /* 29D900 0039D780 78BD6324 */  addiu      $v1, $v1, %lo(RpHAnimKeyFrameApply)
     /* 29D904 0039D784 42004314 */  bne        $v0, $v1, .L0039D890
     /* 29D908 0039D788 2D28C002 */   daddu     $a1, $s6, $zero
     /* 29D90C 0039D78C ECFF26C6 */  lwc1       $f6, -0x14($s1)
