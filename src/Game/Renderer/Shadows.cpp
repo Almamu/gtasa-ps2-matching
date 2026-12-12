@@ -641,8 +641,9 @@ void CShadows::StoreCarLightShadow(CVehicle *pCar, s_native ID, RwTexture *pText
 float MAX_DISTANCE_PED_SHADOWS = 15.0f;
 float MAX_DISTANCE_PED_SHADOWS_SQR = MAX_DISTANCE_PED_SHADOWS * MAX_DISTANCE_PED_SHADOWS;
 
-void CShadows::StoreShadowForPedObject(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY,
-                                       float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY)
+// Invented name. The PS2 calls this from the ped shadow visibility check (0x1151E8).
+void StoreVisiblePedShadow(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY,
+                           float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY)
 {
     CVector ShadowPos;
     ((CPed *)pPed)->GetBonePosition(ShadowPos, BONETAG_ROOT, false);
@@ -666,10 +667,25 @@ void CShadows::StoreShadowForPedObject(CEntity *pPed, float ShadowDisplacementX,
             ShadowPos.x += ShadowDisplacementX;
             ShadowPos.y += ShadowDisplacementY;
 
-            StoreShadowToBeRendered(SHAD_TYPE_DARK, gpShadowPedTex, &ShadowPos, ShadowFrontX, ShadowFrontY, ShadowSideX,
-                                    ShadowSideY, ShadowStrength, ShadowStrength, ShadowStrength, ShadowStrength, 4.0f,
-                                    false, 1.0f, NULL, bIsPlayer);
+            CShadows::StoreShadowToBeRendered(SHAD_TYPE_DARK, gpShadowPedTex, &ShadowPos, ShadowFrontX, ShadowFrontY,
+                                             ShadowSideX, ShadowSideY, ShadowStrength, ShadowStrength, ShadowStrength,
+                                             ShadowStrength, 4.0f, false, 1.0f, NULL, bIsPlayer);
         }
+    }
+}
+
+void CShadows::StoreShadowForPedObject(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY,
+                                       float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY)
+{
+    CPed *ped = static_cast<CPed *>(pPed);
+    // The PS2 keeps shadows for vehicle occupants who are leaving or being dragged out (0x1151AC).
+    if (ped->GetIsVisible() &&
+        (!ped->m_nPedFlags.bInVehicle || ped->GetPedState() == PED_DRAGGED_FROM_CAR ||
+         ped->GetPedState() == PED_EXIT_CAR) &&
+        CTimeCycle::GetShadowStrength())
+    {
+        StoreVisiblePedShadow(pPed, ShadowDisplacementX, ShadowDisplacementY, ShadowFrontX, ShadowFrontY, ShadowSideX,
+                              ShadowSideY);
     }
 }
 
