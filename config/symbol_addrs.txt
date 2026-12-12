@@ -164,3 +164,6 @@ D_0066C1FC = 0x0066C1FC;
 
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
+
+// CPedStats::Shutdown, called at 0x00242B70.
+Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
