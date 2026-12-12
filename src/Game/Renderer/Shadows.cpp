@@ -9,6 +9,7 @@
 #include "weather.h"
 #include "../Animation/CutsceneMgr.h"
 #include "../Core/Camera.h"
+#include "../Core/Clock.h"
 #include "../Core/Fire.h"
 #include "../Core/Physical.h"
 #include "../Core/PtrList.h"
@@ -27,6 +28,7 @@
 #include "../Core/player.h"
 #include "../ModelInfo/BaseModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
+#include "../Objects/CutsceneObject.h"
 #include "../Peds/Ped.h"
 #include "../Peds/PlayerPed.h"
 #include "../Vehicles/Bike.h"
@@ -641,15 +643,18 @@ void CShadows::StoreCarLightShadow(CVehicle *pCar, s_native ID, RwTexture *pText
 float MAX_DISTANCE_PED_SHADOWS = 15.0f;
 float MAX_DISTANCE_PED_SHADOWS_SQR = MAX_DISTANCE_PED_SHADOWS * MAX_DISTANCE_PED_SHADOWS;
 
+#pragma push
+#pragma inline_depth(3)  // The PS2 inlines the camera frustum tests here.
 // Invented name. The PS2 calls this from the ped shadow visibility check (0x1151E8).
 void StoreVisiblePedShadow(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY,
                            float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY)
 {
+    const float maxShadowDistance = 13.0f;
     CVector ShadowPos;
     ((CPed *)pPed)->GetBonePosition(ShadowPos, BONETAG_ROOT, false);
     float DistSqr = (ShadowPos.x - TheCamera.GetPosition().x) * (ShadowPos.x - TheCamera.GetPosition().x) +
                     (ShadowPos.y - TheCamera.GetPosition().y) * (ShadowPos.y - TheCamera.GetPosition().y);
-    if (DistSqr < MAX_DISTANCE_PED_SHADOWS_SQR)
+    if (DistSqr < (maxShadowDistance * maxShadowDistance))
     {
         CEntity *pPlayer = FindPlayerPed();
         bool bIsPlayer = pPlayer == pPed;
@@ -658,11 +663,11 @@ void StoreVisiblePedShadow(CEntity *pPed, float ShadowDisplacementX, float Shado
         {
             float Dist = CMaths::Sqrt(DistSqr);
             Int16 ShadowStrength;
-            if (Dist < MAX_DISTANCE_PED_SHADOWS * 0.5f)
+            if (Dist < maxShadowDistance * 0.5f)
                 ShadowStrength = CTimeCycle::GetShadowStrength();
             else
                 ShadowStrength = CTimeCycle::GetShadowStrength() *
-                                 (1.0f - (Dist - MAX_DISTANCE_PED_SHADOWS * 0.5f) / (MAX_DISTANCE_PED_SHADOWS * 0.5f));
+                                 (1.0f - (Dist - maxShadowDistance * 0.5f) / (maxShadowDistance * 0.5f));
 
             ShadowPos.x += ShadowDisplacementX;
             ShadowPos.y += ShadowDisplacementY;
@@ -688,10 +693,68 @@ void CShadows::StoreShadowForPedObject(CEntity *pPed, float ShadowDisplacementX,
                               ShadowSideY);
     }
 }
+#pragma pop
+
+#pragma push
+#pragma inline_depth(4)  // The PS2 inlines the nested position and clock accessors here.
+void StoreCutsceneShadow(CEntity *entity, float displacementX, float displacementY, float frontX, float frontY,
+                         float sideX, float sideY)
+{
+    CCutsceneShadow *shadow = ((CCutsceneObject *)entity)->GetCutsceneShadow();
+    if (!shadow)
+        return;
+    if (!shadow->IsCreated())
+        return;
+
+    CVector shadowPos = entity->GetPosition();
+    const float distSqr = (shadowPos.x - TheCamera.GetPosition().x) * (shadowPos.x - TheCamera.GetPosition().x) +
+                          (shadowPos.y - TheCamera.GetPosition().y) * (shadowPos.y - TheCamera.GetPosition().y);
+    const float maxDistance = 50.0f;
+    if (distSqr < maxDistance * maxDistance &&
+        (entity == FindPlayerPed() || TheCamera.IsSphereVisible(entity->GetPosition(), 2.0f)))
+    {
+        const float dist = CMaths::Sqrt(distSqr);
+        Int16 strength;
+        if (dist < maxDistance * 0.5f)
+            strength = CTimeCycle::GetShadowStrength();
+        else
+            strength = CTimeCycle::GetShadowStrength() *
+                       (1.0f - (dist - maxDistance * 0.5f) / (maxDistance * 0.5f));
+
+        strength *= 0.8f;
+        shadowPos.x += displacementX;
+        shadowPos.y += displacementY;
+        RwTexture *texture = shadow->GetShadowRwTexture();
+
+        RwRGBA borderColor = {0, 0, 0, 0};
+        shadow->DrawBorderAroundTexture(borderColor);
+        shadowPos.x -= displacementX;
+        shadowPos.y -= displacementY;
+
+        const int hourMinutes = CClock::GetGameClockHours() * CLOCK_MINUTES_PER_HOUR;
+        int wholeMinutes = CClock::GetGameClockMinutes();
+        wholeMinutes += hourMinutes;
+        const float baseMinutes = wholeMinutes;
+        const float minutes = CClock::ms_nGameClockSeconds / 60.0f + baseMinutes;
+        const float angle = 360.0f - RADTODEG(minutes * (2.0f * PI / (24.0f * 60.0f)));
+        RwFrame *lightFrame = shadow->SetLightProperties(angle, -90.0f, true);
+        CVector direction(RwFrameGetMatrix(lightFrame)->at);
+        direction.Normalise();
+
+        CShadows::CalcPedShadowValues(direction, &frontX, &frontY, &sideX, &sideY, &displacementX, &displacementY);
+        shadowPos.x -= 2.5f * displacementX;
+        shadowPos.y -= 2.5f * displacementY;
+
+        CShadows::StoreShadowToBeRendered(SHAD_TYPE_DARK, texture, &shadowPos, 1.5f * frontX, 1.5f * frontY, 1.5f * sideX,
+                                         1.5f * sideY, strength, strength, strength, strength, 4.0f, false, 1.0f,
+                                         shadow, false);
+    }
+}
 
 void CShadows::StoreShadowForTree(CEntity *pTree)
 {
 }
+#pragma pop
 
 void CShadows::StoreShadowForPole(CEntity *pPole, float OffsetX, float OffsetY, float ShiftUp, float Length,
                                   float Width, UInt32 Number)

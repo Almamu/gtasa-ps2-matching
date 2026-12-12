@@ -10,5 +10,5 @@ dlabel D_006630A0
     /* 563220 006630A0 00000000 */ .word 0x00000000
     /* 563224 006630A4 00000000 */ .word 0x00000000
     /* 563228 006630A8 60905900 */ .word UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds
-    /* 56322C 006630AC C0935900 */ .word func_005993C0
+    /* 56322C 006630AC C0935900 */ .word VirtualChannelSoundAllocated__21CAEWeatherAudioEntityFsP8CAESound
 enddlabel D_006630A0

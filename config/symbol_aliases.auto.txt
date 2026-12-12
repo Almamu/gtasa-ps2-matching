@@ -138,3 +138,4 @@ OverlayRenderFx__6CMBlurFP8RwCameraP8RwRaster = 0x005A0460;
 OverlayRender__6CMBlurFP8RwCameraP8RwRaster6RwRGBAii = 0x005A0460;
 m_memUsed__10CMemoryMgr = 0x0066B280;
 Initialise3D__FPv = 0x0088DA00;
+LoadLevel__11CFileLoaderFPCc = 0x0088DA00;

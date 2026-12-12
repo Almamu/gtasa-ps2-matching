@@ -4,5 +4,6 @@ matched:
 - Service__21CAEWeatherAudioEntityFv
 - StaticReset__21CAEWeatherAudioEntityFv
 - UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds
+- VirtualChannelSoundAllocated__21CAEWeatherAudioEntityFsP8CAESound
 constants:
   gfThunderFrequencyVariations: 0x0064A5B0

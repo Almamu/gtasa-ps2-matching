@@ -1,6 +1,7 @@
 #include "MBR/CustomBuildingPipeline.h"
 #include "MBR/CustomBuildingDNPipeline.h"
 #include "../RwStuff/PS2PDSPipeline.h"
+#include "../RwStuff/PS2MaterialPipeline.h"
 #include <string.h>
 
 static const RwUInt32 BUILDING_PDS_PIPELINE_ID = 0x53F20080;
@@ -8,19 +9,6 @@ static const RwUInt32 BUILDING_DAY_NIGHT_PDS_PIPELINE_ID = 0x53F20082;
 static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
 
 extern "C" RwBool func_004BF7C0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
-struct RxClusterDefinition;
-
-struct PS2MaterialCluster
-{
-    const RxClusterDefinition *definition;
-    RwUInt32 flags;
-    RwUInt32 vifCommand;
-    const void *format;
-};
-
-extern const PS2MaterialCluster D_00601590;
-extern const PS2MaterialCluster D_006015A0;
-extern const PS2MaterialCluster D_006015B0;
 extern PS2MaterialCluster D_008566B0;
 extern PS2MaterialCluster D_008566C0;
 extern PS2MaterialCluster D_008566D0;
@@ -34,38 +22,21 @@ extern const RwUInt32 D_008A3020[];
 extern const RwUInt32 vu_005D8150[];
 extern const RwUInt32 *D_0062638C[];
 
-static const RwUInt32 VIF_UNPACK_V2_16 = 0x5;
-static const RwUInt32 VIF_UNPACK_V4_16 = 0xD;
-static const RwUInt32 VIF_UNPACK_V4_8 = 0xE;
-static const RwUInt32 VIF_UNPACK_UNSIGNED = 0x4000;
 static const RwUInt32 BUILDING_MATERIAL_PIPELINE_ID = 0x53F20081;
 static const RwUInt32 BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID = 0x53F20083;
 static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
-
-static inline RwUInt32 VifUnpackCommand(RwUInt32 format, RwUInt32 immediate = 0)
-{
-    return ((0x60 | format) << 24) | immediate;
-}
-
-static inline void SetBuildingClusterUnpack(PS2MaterialCluster &cluster, RwUInt32 unpack)
-{
-    cluster.vifCommand = unpack;
-    cluster.vifCommand |= 4;
-    cluster.vifCommand |= 1;
-    cluster.vifCommand |= 8;
-}
 
 static inline RxPipeline *CreateBuildingMaterialPipeline(PS2MaterialCluster &position, PS2MaterialCluster &texCoords,
     PS2MaterialCluster &colour, RwUInt32 colourFormat, const RwUInt32 *definition, RwUInt32 pipelineId)
 {
     memcpy(&position, &D_00601590, sizeof(PS2MaterialCluster));
-    SetBuildingClusterUnpack(position, VifUnpackCommand(VIF_UNPACK_V4_16));
+    SetPS2MaterialClusterUnpack(position, VifUnpackCommand(VIF_UNPACK_V4_16));
 
     memcpy(&texCoords, &D_006015A0, sizeof(PS2MaterialCluster));
-    SetBuildingClusterUnpack(texCoords, VifUnpackCommand(VIF_UNPACK_V2_16));
+    SetPS2MaterialClusterUnpack(texCoords, VifUnpackCommand(VIF_UNPACK_V2_16));
 
     memcpy(&colour, &D_006015B0, sizeof(PS2MaterialCluster));
-    SetBuildingClusterUnpack(colour, VifUnpackCommand(colourFormat, VIF_UNPACK_UNSIGNED));
+    SetPS2MaterialClusterUnpack(colour, VifUnpackCommand(colourFormat, VIF_UNPACK_UNSIGNED));
 
     PS2PipelineRegistration registration;
     registration.pDefinition = definition;
