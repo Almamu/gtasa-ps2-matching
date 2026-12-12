@@ -1,12 +1,16 @@
 src: src/RenderWare/world/baworldapi.c
 compiler: ee-gcc2.95.3-136
 matched:
+- RpWorldForAllClumps
+- RpWorldForAllLights
 - RpWorldGetPluginOffset
 - RpWorldPluginAttach
 - RpWorldRegisterPlugin
 - RpWorldRegisterPluginStream
+- RpWorldSectorGetWorld
 - RpWorldSetStreamAlwaysCallBack
 - RpWorldSetStreamRightsCallBack
 - RpWorldValidatePlugins
 constants:
+  FindWorldSector: 0x0038A2F0
   WorldClose: 0x0038A3D8

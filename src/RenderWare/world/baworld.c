@@ -607,60 +607,6 @@ RpWorld *RpWorldUnlock(RpWorld *world)
     return world;
 }
 
-RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector)
-{
-    RwLLLink *cur, *end;
-
-    cur = rwLinkListGetFirstLLLink(&RWWORLDGLOBAL(worldListHead));
-    end = rwLinkListGetTerminator(&RWWORLDGLOBAL(worldListHead));
-    while (cur != end)
-    {
-        RpListedWorld *listedWorld = rwLLLinkGetData(cur, RpListedWorld, nextEl);
-
-        if (rwObjectTestPrivateFlags(listedWorld->world, rpWORLDSINGLEMALLOC))
-        {
-            if ((const void *)sector >= (const void *)listedWorld->world &&
-                (const void *)sector < (const void *)((RwUInt8 *)listedWorld->world + listedWorld->memorySize))
-            {
-                return listedWorld->world;
-            }
-        }
-        else
-        {
-            RpSector *spSect;
-            RpSector *spaStack[rpWORLDMAXBSPDEPTH];
-            RwInt32 nStack;
-
-            spSect = listedWorld->world->rootSector;
-            nStack = 0;
-
-            do
-            {
-                if (spSect->type < 0)
-                {
-                    if (sector == (const RpWorldSector *)spSect)
-                    {
-                        return listedWorld->world;
-                    }
-
-                    spSect = spaStack[nStack--];
-                }
-                else
-                {
-                    RpPlaneSector *pspPlane = (RpPlaneSector *)spSect;
-
-                    spSect = pspPlane->leftSubTree;
-                    spaStack[++nStack] = pspPlane->rightSubTree;
-                }
-            } while (nStack >= 0);
-        }
-
-        cur = rwLLLinkGetNext(cur);
-    }
-
-    return NULL;
-}
-
 static RpWorldSector *WorldSectorRender(RpWorldSector *sector, void *pData)
 {
     if (RpWorldSectorRender(sector))
@@ -848,30 +794,6 @@ RwBool RpWorldInstance(RpWorld *world)
     return TRUE;
 }
 
-RpWorld *RpWorldForAllClumps(RpWorld *world, RpClumpCallBack fpCallBack, void *pData)
-{
-    if (rwLinkListGetFirstLLLink(&world->clumpList) != rwLinkListGetTerminator(&world->clumpList))
-    {
-        RwLLLink *cur, *next, *term;
-
-        cur = rwLinkListGetFirstLLLink(&world->clumpList);
-        term = rwLinkListGetTerminator(&world->clumpList);
-        while (term != cur)
-        {
-            RpClump *clump = rwLLLinkGetData(cur, RpClump, inWorldLink);
-
-            next = rwLLLinkGetNext(cur);
-            if (!fpCallBack(clump, pData))
-            {
-                return world;
-            }
-            cur = next;
-        }
-    }
-
-    return world;
-}
-
 RpWorld *RpWorldForAllMaterials(RpWorld *world, RpMaterialCallBack fpCallBack, void *pData)
 {
     RwInt32 numMaterials = world->matList.numMaterials;
@@ -884,47 +806,6 @@ RpWorld *RpWorldForAllMaterials(RpWorld *world, RpMaterialCallBack fpCallBack, v
         if (!fpCallBack(material, pData))
         {
             break;
-        }
-    }
-
-    return world;
-}
-
-RpWorld *RpWorldForAllLights(RpWorld *world, RpLightCallBack fpCallBack, void *pData)
-{
-    RwLLLink *cur, *next, *term;
-
-    if (rwLinkListGetFirstLLLink(&world->directionalLightList) != rwLinkListGetTerminator(&world->directionalLightList))
-    {
-        cur = rwLinkListGetFirstLLLink(&world->directionalLightList);
-        term = rwLinkListGetTerminator(&world->directionalLightList);
-        while (term != cur)
-        {
-            RpLight *light = rwLLLinkGetData(cur, RpLight, inWorld);
-
-            next = rwLLLinkGetNext(cur);
-            if (!fpCallBack(light, pData))
-            {
-                return world;
-            }
-            cur = next;
-        }
-    }
-
-    if (rwLinkListGetFirstLLLink(&world->lightList) != rwLinkListGetTerminator(&world->lightList))
-    {
-        cur = rwLinkListGetFirstLLLink(&world->lightList);
-        term = rwLinkListGetTerminator(&world->lightList);
-        while (term != cur)
-        {
-            RpLight *light = rwLLLinkGetData(cur, RpLight, inWorld);
-
-            next = rwLLLinkGetNext(cur);
-            if (!fpCallBack(light, pData))
-            {
-                return world;
-            }
-            cur = next;
         }
     }
 
