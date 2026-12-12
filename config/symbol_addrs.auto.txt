@@ -8376,6 +8376,7 @@ Delete__64CPool_LT_26CustomEnvMapPipeAtomicData_CM_26CustomEnvMapPipeAtomicData_
 New__64CPool_LT_26CustomEnvMapPipeAtomicData_CM_26CustomEnvMapPipeAtomicData_GT_Fv = 0x00508BE0; // type:func
 Delete__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_FP29CustomSpecMapPipeMaterialData = 0x00508CA0; // type:func
 New__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_Fv = 0x00508CF0; // type:func
+SetSkinnedAtomicClipMode__FP8RpAtomicPi = 0x00508DA0; // type:func
 func_00508F00 = 0x00508F00; // type:func
 func_005090C0 = 0x005090C0; // type:func
 Init__15InteriorGroup_cFP7CEntityi = 0x005090D0; // type:func
@@ -11329,6 +11330,7 @@ bCreditsGoing__8CCredits = 0x0066C1E8;
 CreditsStartTime__8CCredits = 0x0066C1EC;
 D_0066C270 = 0x0066C270;
 skyRasterExt = 0x0066C308;
+D_0066C30C = 0x0066C30C;
 D_0066C370 = 0x0066C370;
 D_0066C3C0 = 0x0066C3C0;
 D_0066C3D0 = 0x0066C3D0;

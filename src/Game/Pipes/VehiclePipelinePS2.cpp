@@ -4,6 +4,8 @@
 #include "../RwStuff/PS2PDSPipeline.h"
 #include "../RwStuff/PS2MaterialPipeline.h"
 #include <rpadc.h>
+#include <rpskin.h>
+#include <rphanim.h>
 #include <string.h>
 
 RxPipeline *CVehiclePipelinePS2::ObjPipeline;
@@ -296,6 +298,57 @@ RwBool VehicleEnvMapUV2MeshInstance(rwPS2AllPipeData *pData, void *)
 {
     func_005090C0(pData, "CVCarEnvMapUV2Pipe");
     return FALSE;
+}
+
+// The Sky camera plugin is registered at 0x0035B068. Its six clipping planes start at 0x60.
+struct PS2CameraExtension
+{
+    RwUInt8 reserved0[0x60];
+    RwFrustumPlane frustumPlanes[6];
+};
+
+extern RwInt32 D_0066C30C;
+
+enum
+{
+    rpATOMICPRIVATEWORLDBOUNDDIRTY = 1,
+    PS2_ATOMIC_CLIP = 1,
+    PS2_ATOMIC_NO_CLIP = 2,
+};
+
+// The skinned vehicle setup refreshes its world sphere before selecting its VU clip mode (0x00510110).
+// The function name is inferred.
+void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode)
+{
+    *clipMode = PS2_ATOMIC_NO_CLIP;
+
+    const RwMatrix *matrices = RpHAnimHierarchyGetMatrixArray(RpSkinAtomicGetHAnimHierarchy(atomic));
+    atomic->worldBoundingSphere.center = matrices[0].pos;
+    atomic->worldBoundingSphere.radius = atomic->boundingSphere.radius;
+
+    const RwMatrix *ltm = RwFrameGetLTM(RpAtomicGetFrame(atomic));
+    RwV3d localCenter;
+    RwV3dTransformVector(&localCenter, &atomic->boundingSphere.center, ltm);
+    RwV3dAdd(&atomic->worldBoundingSphere.center, &atomic->worldBoundingSphere.center, &localCenter);
+    rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) & ~rpATOMICPRIVATEWORLDBOUNDDIRTY);
+
+    const RwSphere *sphere = &atomic->worldBoundingSphere;
+    const PS2CameraExtension *extension = reinterpret_cast<const PS2CameraExtension *>(
+        static_cast<const RwUInt8 *>(RWSRCGLOBAL(curCamera)) + D_0066C30C);
+    const RwFrustumPlane *plane = extension->frustumPlanes;
+    const RwV3d &center = sphere->center;
+    RwInt32 planesLeft = sizeof(extension->frustumPlanes) / sizeof(*plane);
+    while (planesLeft--)
+    {
+        RwReal distance = RwV3dDotProduct(&center, &plane->plane.normal);
+        distance -= plane->plane.distance;
+        if (distance > -sphere->radius)
+        {
+            *clipMode = PS2_ATOMIC_CLIP;
+            break;
+        }
+        ++plane;
+    }
 }
 
 // The retail callback for named mesh instancing returns FALSE at 0x005090C0.

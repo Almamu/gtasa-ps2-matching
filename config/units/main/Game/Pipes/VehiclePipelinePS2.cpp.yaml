@@ -2,6 +2,7 @@ src: src/Game/Pipes/VehiclePipelinePS2.cpp
 matched:
 - CustomPipeAtomicSetup__19CVehiclePipelinePS2FP8RpAtomic
 - CustomPipeMaterialSetup__19CVehiclePipelinePS2FP10RpMaterial
+- SetSkinnedAtomicClipMode__FP8RpAtomicPi
 - VehicleEnvMapMeshInstanceTest__FP16rwPS2AllPipeData
 - VehicleEnvMapMeshInstance__FP16rwPS2AllPipeDataPv
 - VehicleEnvMapPostMesh__FP16rwPS2AllPipeData
