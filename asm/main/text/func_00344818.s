@@ -104,7 +104,7 @@ glabel func_00344818
   .L00344978:
     /* 244AF8 00344978 2D280002 */  daddu      $a1, $s0, $zero
   .L0034497C:
-    /* 244AFC 0034497C A0040D0C */  jal        func_00341280
+    /* 244AFC 0034497C A0040D0C */  jal        RwImageReadMaskedImage
     /* 244B00 00344980 2D20A003 */   daddu     $a0, $sp, $zero
     /* 244B04 00344984 2D884000 */  daddu      $s1, $v0, $zero
     /* 244B08 00344988 A5002012 */  beqz       $s1, .L00344C20
@@ -121,7 +121,7 @@ glabel func_00344818
     /* 244B30 003449B0 2D48C002 */  daddu      $t1, $s6, $zero
     /* 244B34 003449B4 2D202002 */  daddu      $a0, $s1, $zero
     /* 244B38 003449B8 2D306002 */  daddu      $a2, $s3, $zero
-    /* 244B3C 003449BC 400B0D0C */  jal        func_00342D00
+    /* 244B3C 003449BC 400B0D0C */  jal        RwImageFindRasterFormat
     /* 244B40 003449C0 2D388002 */   daddu     $a3, $s4, $zero
     /* 244B44 003449C4 0E004054 */  bnel       $v0, $zero, .L00344A00
     /* 244B48 003449C8 0400248E */   lw        $a0, 0x4($s1)
@@ -157,7 +157,7 @@ glabel func_00344818
     /* 244BB8 00344A38 2D884000 */  daddu      $s1, $v0, $zero
     /* 244BBC 00344A3C 1B002012 */  beqz       $s1, .L00344AAC
     /* 244BC0 00344A40 2D200002 */   daddu     $a0, $s0, $zero
-    /* 244BC4 00344A44 68070D0C */  jal        func_00341DA0
+    /* 244BC4 00344A44 68070D0C */  jal        RwImageAllocatePixels
     /* 244BC8 00344A48 2D202002 */   daddu     $a0, $s1, $zero
     /* 244BCC 00344A4C 05004014 */  bnez       $v0, .L00344A64
     /* 244BD0 00344A50 2D202002 */   daddu     $a0, $s1, $zero
@@ -166,7 +166,7 @@ glabel func_00344818
     /* 244BDC 00344A5C 13000010 */  b          .L00344AAC
     /* 244BE0 00344A60 2D200002 */   daddu     $a0, $s0, $zero
   .L00344A64:
-    /* 244BE4 00344A64 C0070D0C */  jal        func_00341F00
+    /* 244BE4 00344A64 C0070D0C */  jal        RwImageCopy
     /* 244BE8 00344A68 2D280002 */   daddu     $a1, $s0, $zero
     /* 244BEC 00344A6C 4C070D0C */  jal        RwImageDestroy
     /* 244BF0 00344A70 2D200002 */   daddu     $a0, $s0, $zero
@@ -178,7 +178,7 @@ glabel func_00344818
     /* 244C04 00344A84 2D804000 */  daddu      $s0, $v0, $zero
     /* 244C08 00344A88 08000012 */  beqz       $s0, .L00344AAC
     /* 244C0C 00344A8C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 244C10 00344A90 68070D0C */  jal        func_00341DA0
+    /* 244C10 00344A90 68070D0C */  jal        RwImageAllocatePixels
     /* 244C14 00344A94 2D200002 */   daddu     $a0, $s0, $zero
     /* 244C18 00344A98 08004014 */  bnez       $v0, .L00344ABC
     /* 244C1C 00344A9C 2D282002 */   daddu     $a1, $s1, $zero
@@ -191,7 +191,7 @@ glabel func_00344818
     /* 244C34 00344AB4 5A000010 */  b          .L00344C20
     /* 244C38 00344AB8 2D100000 */   daddu     $v0, $zero, $zero
   .L00344ABC:
-    /* 244C3C 00344ABC D00E0D0C */  jal        func_00343B40
+    /* 244C3C 00344ABC D00E0D0C */  jal        RwImageResample
     /* 244C40 00344AC0 2D200002 */   daddu     $a0, $s0, $zero
     /* 244C44 00344AC4 4C070D0C */  jal        RwImageDestroy
     /* 244C48 00344AC8 2D202002 */   daddu     $a0, $s1, $zero
@@ -218,7 +218,7 @@ glabel func_00344818
     /* 244C9C 00344B1C 2D804000 */  daddu      $s0, $v0, $zero
     /* 244CA0 00344B20 3F000012 */  beqz       $s0, .L00344C20
     /* 244CA4 00344B24 2D102002 */   daddu     $v0, $s1, $zero
-    /* 244CA8 00344B28 68070D0C */  jal        func_00341DA0
+    /* 244CA8 00344B28 68070D0C */  jal        RwImageAllocatePixels
     /* 244CAC 00344B2C 2D200002 */   daddu     $a0, $s0, $zero
     /* 244CB0 00344B30 1400048E */  lw         $a0, 0x14($s0)
     /* 244CB4 00344B34 2D482002 */  daddu      $t1, $s1, $zero
@@ -262,7 +262,7 @@ glabel func_00344818
     /* 244D48 00344BC8 2D804000 */  daddu      $s0, $v0, $zero
     /* 244D4C 00344BCC 14000012 */  beqz       $s0, .L00344C20
     /* 244D50 00344BD0 2D102002 */   daddu     $v0, $s1, $zero
-    /* 244D54 00344BD4 68070D0C */  jal        func_00341DA0
+    /* 244D54 00344BD4 68070D0C */  jal        RwImageAllocatePixels
     /* 244D58 00344BD8 2D200002 */   daddu     $a0, $s0, $zero
     /* 244D5C 00344BDC 1400048E */  lw         $a0, 0x14($s0)
     /* 244D60 00344BE0 2D482002 */  daddu      $t1, $s1, $zero

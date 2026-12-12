@@ -1,13 +1,22 @@
 #include <rwcore.h>
 
+enum
+{
+    rwRASTERGAMMACORRECTED = 1,
+    rwIMAGEGAMMACORRECTED = 2
+};
+
+extern RwImage *RwImageCreateResample(const RwImage *source, RwInt32 width, RwInt32 height);
+extern RwImage *RwImageReadMaskedImage(const RwChar *filename, const RwChar *maskname);
+extern RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rectangle);
+
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/baimras.c#1 $";
 
-RwImage *RwImageSetFromRaster(RwImage *image, RwRaster *raster)
+inline RwImage *RwImageSetFromRaster(RwImage *image, RwRaster *raster)
 {
     if (RWSRCGLOBAL(stdFunc[rwSTANDARDIMAGEGETRASTER])(image, raster, 0))
     {
-        /* not in Android's source, but in this binary */
         if (raster->privateFlags & rwRASTERGAMMACORRECTED)
         {
             image->flags |= rwIMAGEGAMMACORRECTED;
@@ -19,11 +28,10 @@ RwImage *RwImageSetFromRaster(RwImage *image, RwRaster *raster)
     return NULL;
 }
 
-RwRaster *RwRasterSetFromImage(RwRaster *raster, RwImage *image)
+inline RwRaster *RwRasterSetFromImage(RwRaster *raster, RwImage *image)
 {
     if (RWSRCGLOBAL(stdFunc[rwSTANDARDRASTERSETIMAGE])(raster, image, 0))
     {
-        /* not in Android's source, but in this binary */
         if (image->flags & rwIMAGEGAMMACORRECTED)
         {
             raster->privateFlags |= rwRASTERGAMMACORRECTED;
@@ -35,7 +43,7 @@ RwRaster *RwRasterSetFromImage(RwRaster *raster, RwImage *image)
     return NULL;
 }
 
-RwImage *RwImageFindRasterFormat(RwImage *ipImage, RwInt32 nRasterType, RwInt32 *npWidth,
+inline RwImage *RwImageFindRasterFormat(RwImage *ipImage, RwInt32 nRasterType, RwInt32 *npWidth,
                                                RwInt32 *npHeight, RwInt32 *npDepth, RwInt32 *npFormat)
 {
     RwRaster rRaster;

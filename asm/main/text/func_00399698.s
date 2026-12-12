@@ -34,10 +34,10 @@ glabel func_00399698
     /* 29986C 003996EC 24070D0C */  jal        RwImageCreate
     /* 299870 003996F0 4800A3AF */   sw        $v1, 0x48($sp)
     /* 299874 003996F4 2DA04000 */  daddu      $s4, $v0, $zero
-    /* 299878 003996F8 68070D0C */  jal        func_00341DA0
+    /* 299878 003996F8 68070D0C */  jal        RwImageAllocatePixels
     /* 29987C 003996FC 2D208002 */   daddu     $a0, $s4, $zero
     /* 299880 00399700 2D208002 */  daddu      $a0, $s4, $zero
-    /* 299884 00399704 9C0A0D0C */  jal        func_00342A70
+    /* 299884 00399704 9C0A0D0C */  jal        RwImageSetFromRaster
     /* 299888 00399708 2D28C002 */   daddu     $a1, $s6, $zero
     /* 29988C 0039970C 1900A012 */  beqz       $s5, .L00399774
     /* 299890 00399710 20000624 */   addiu     $a2, $zero, 0x20
@@ -50,10 +50,10 @@ glabel func_00399698
     /* 2998AC 0039972C 24070D0C */  jal        RwImageCreate
     /* 2998B0 00399730 2D284002 */   daddu     $a1, $s2, $zero
     /* 2998B4 00399734 2D884000 */  daddu      $s1, $v0, $zero
-    /* 2998B8 00399738 68070D0C */  jal        func_00341DA0
+    /* 2998B8 00399738 68070D0C */  jal        RwImageAllocatePixels
     /* 2998BC 0039973C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2998C0 00399740 4000A58F */  lw         $a1, 0x40($sp)
-    /* 2998C4 00399744 9C0A0D0C */  jal        func_00342A70
+    /* 2998C4 00399744 9C0A0D0C */  jal        RwImageSetFromRaster
     /* 2998C8 00399748 2D202002 */   daddu     $a0, $s1, $zero
     /* 2998CC 0039974C 3000A327 */  addiu      $v1, $sp, 0x30
     /* 2998D0 00399750 3400A227 */  addiu      $v0, $sp, 0x34
@@ -73,7 +73,7 @@ glabel func_00399698
     /* 299904 00399784 24070D0C */  jal        RwImageCreate
     /* 299908 00399788 2D200002 */   daddu     $a0, $s0, $zero
     /* 29990C 0039978C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 299910 00399790 68070D0C */  jal        func_00341DA0
+    /* 299910 00399790 68070D0C */  jal        RwImageAllocatePixels
     /* 299914 00399794 2D202002 */   daddu     $a0, $s1, $zero
     /* 299918 00399798 3000A327 */  addiu      $v1, $sp, 0x30
     /* 29991C 0039979C 2D380000 */  daddu      $a3, $zero, $zero
@@ -167,10 +167,10 @@ glabel func_00399698
     /* 299A60 003998E0 24070D0C */  jal        RwImageCreate
     /* 299A64 003998E4 2D200002 */   daddu     $a0, $s0, $zero
     /* 299A68 003998E8 2D804000 */  daddu      $s0, $v0, $zero
-    /* 299A6C 003998EC 68070D0C */  jal        func_00341DA0
+    /* 299A6C 003998EC 68070D0C */  jal        RwImageAllocatePixels
     /* 299A70 003998F0 2D200002 */   daddu     $a0, $s0, $zero
     /* 299A74 003998F4 2D288002 */  daddu      $a1, $s4, $zero
-    /* 299A78 003998F8 D00E0D0C */  jal        func_00343B40
+    /* 299A78 003998F8 D00E0D0C */  jal        RwImageResample
     /* 299A7C 003998FC 2D200002 */   daddu     $a0, $s0, $zero
     /* 299A80 00399900 4C070D0C */  jal        RwImageDestroy
     /* 299A84 00399904 2D208002 */   daddu     $a0, $s4, $zero
@@ -186,7 +186,7 @@ glabel func_00399698
     /* 299AA8 00399928 5000A78F */  lw         $a3, 0x50($sp)
     /* 299AAC 0039992C 04000524 */  addiu      $a1, $zero, 0x4
     /* 299AB0 00399930 5400A88F */  lw         $t0, 0x54($sp)
-    /* 299AB4 00399934 400B0D0C */  jal        func_00342D00
+    /* 299AB4 00399934 400B0D0C */  jal        RwImageFindRasterFormat
     /* 299AB8 00399938 5800A98F */   lw        $t1, 0x58($sp)
     /* 299ABC 0039993C 0300A012 */  beqz       $s5, .L0039994C
     /* 299AC0 00399940 4000A38F */   lw        $v1, 0x40($sp)
@@ -209,7 +209,7 @@ glabel func_00399698
     /* 299AF8 00399978 3C00A78F */   lw        $a3, 0x3C($sp)
     /* 299AFC 0039997C 2D804000 */  daddu      $s0, $v0, $zero
     /* 299B00 00399980 2D282002 */  daddu      $a1, $s1, $zero
-    /* 299B04 00399984 B60A0D0C */  jal        func_00342AD8
+    /* 299B04 00399984 B60A0D0C */  jal        RwRasterSetFromImage
     /* 299B08 00399988 2D200002 */   daddu     $a0, $s0, $zero
     /* 299B0C 0039998C 42190D0C */  jal        RwTextureCreate
     /* 299B10 00399990 2D200002 */   daddu     $a0, $s0, $zero

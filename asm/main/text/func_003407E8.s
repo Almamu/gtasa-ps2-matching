@@ -173,7 +173,7 @@ glabel func_003407E8
     /* 240BB0 00340A30 98000010 */  b          .L00340C94
     /* 240BB4 00340A34 2D100000 */   daddu     $v0, $zero, $zero
   .L00340A38:
-    /* 240BB8 00340A38 C0070D0C */  jal        func_00341F00
+    /* 240BB8 00340A38 C0070D0C */  jal        RwImageCopy
     /* 240BBC 00340A3C 2D282002 */   daddu     $a1, $s1, $zero
     /* 240BC0 00340A40 0000238E */  lw         $v1, 0x0($s1)
     /* 240BC4 00340A44 01006330 */  andi       $v1, $v1, 0x1
@@ -229,7 +229,7 @@ glabel func_003407E8
     /* 240C84 00340B04 000022AE */  sw         $v0, 0x0($s1)
     /* 240C88 00340B08 2D284002 */  daddu      $a1, $s2, $zero
   .L00340B0C:
-    /* 240C8C 00340B0C C0070D0C */  jal        func_00341F00
+    /* 240C8C 00340B0C C0070D0C */  jal        RwImageCopy
     /* 240C90 00340B10 2D202002 */   daddu     $a0, $s1, $zero
     /* 240C94 00340B14 B050F026 */  addiu      $s0, $s7, %lo(ourGlobals)
     /* 240C98 00340B18 3801028E */  lw         $v0, 0x138($s0)
