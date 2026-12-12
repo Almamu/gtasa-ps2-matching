@@ -5,7 +5,8 @@
 
 typedef struct RxPipelineGlobals
 {
-    RwUInt8 coreFields[0x3C]; /* Pipeline core fields precede the world defaults. */
+    RwFreeList *pipesFreeList; /* _rxPipelineClose reads offset 0 at 0x0036B5C8. */
+    RwUInt8 coreFields[0x38]; /* Remaining core fields precede the world defaults. */
     RxPipeline *currentAtomicPipeline;
     RxPipeline *currentWorldSectorPipeline;
     RxPipeline *currentMaterialPipeline;
