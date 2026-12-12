@@ -168,6 +168,22 @@ static bool8 loadGrassModelSet(RpAtomic **ppAtomics, const char **ppNames)
     return true;
 }
 
+static inline CPlantSurfProp *AllocatePlantSurface(uint16 surface, uint32 &count,
+                                                  CPlantSurfProp *properties, CPlantSurfProp **propertyBySurface)
+{
+    if (count >= PLANTSURFPROP_MAX_PROPS)
+    {
+        return NULL;
+    }
+
+    CPlantSurfProp *pSurfProp = &properties[count];
+    count++;
+
+    propertyBySurface[surface] = pSurfProp;
+
+    return pSurfProp;
+}
+
 CPlantSurfProp *CPlantSurfPropMgr::AllocSurfProperties(uint16 nSurfaceType, bool8 restartAlloc)
 {
     if (restartAlloc)
@@ -176,20 +192,10 @@ CPlantSurfProp *CPlantSurfPropMgr::AllocSurfProperties(uint16 nSurfaceType, bool
         return NULL;
     }
 
-    if (m_countSurfPropsAllocated >= PLANTSURFPROP_MAX_PROPS)
-    {
-        return NULL;
-    }
-
-    CPlantSurfProp *pSurfProp = &m_SurfPropTab[m_countSurfPropsAllocated];
-    m_countSurfPropsAllocated++;
-
-    m_SurfPropPtrTab[nSurfaceType] = pSurfProp;
-
-    return pSurfProp;
+    return AllocatePlantSurface(nSurfaceType, m_countSurfPropsAllocated, m_SurfPropTab, m_SurfPropPtrTab);
 }
 
-// Android's is empty. PC's reads data\plants.dat: one surface's plant per line, as 18 fields
+// Each line of PLANTS.DAT describes one plant variant for a surface using 18 fields.
 int32 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
 {
     CFileMgr::SetDir("DATA");
@@ -211,8 +217,14 @@ int32 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
         uint32 field = 0;
         char delimiters[] = " \t";
         char *pToken = strtok(pLine, delimiters);
-        CPlantSurfProp *pSurfProp = NULL;
-        CPlantSurfPropPlantData *pPlantData = NULL;
+        struct PlantLineState
+        {
+            CPlantSurfProp *pSurfProp;
+            CPlantSurfPropPlantData *pPlantData;
+        };
+        PlantLineState state;
+        state.pSurfProp = NULL;
+        state.pPlantData = NULL;
         do
         {
             switch (field)
@@ -227,13 +239,12 @@ int32 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
                     return false;
                 }
 
-                pSurfProp = GetSurfProperties(nSurfaceType);
-                if (pSurfProp == NULL)
-                {
-                    pSurfProp = AllocSurfProperties(nSurfaceType, false);
-                    if (pSurfProp == NULL)
-                        return false;
-                }
+                state.pSurfProp = GetSurfProperties(nSurfaceType);
+                if (state.pSurfProp == NULL)
+                    state.pSurfProp = AllocatePlantSurface(nSurfaceType, m_countSurfPropsAllocated,
+                                                           m_SurfPropTab, m_SurfPropPtrTab);
+                if (state.pSurfProp == NULL)
+                    return false;
                 break;
             }
             case 1:
@@ -241,57 +252,60 @@ int32 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
                 uint16 nPlant = atoi(pToken);
                 if (nPlant > 2)
                     nPlant = 0;
-                pPlantData = &pSurfProp->m_PlantData[nPlant];
+                state.pPlantData = &state.pSurfProp->m_PlantData[nPlant];
                 break;
             }
             case 2:
-                pSurfProp->m_nPlantSlotID = atoi(pToken);
+                state.pSurfProp->m_nPlantSlotID = atoi(pToken);
                 break;
             case 3:
-                pPlantData->m_nModelID = atoi(pToken);
+                state.pPlantData->m_nModelID = atoi(pToken);
                 break;
             case 4:
-                pPlantData->m_textureOffset.x = 0.0f;
-                pPlantData->m_textureOffset.y = static_cast<uint16>(atoi(pToken)) * 0.25f;
+            {
+                uint32 textureId = static_cast<uint16>(atoi(pToken));
+                state.pPlantData->m_textureOffset.x = 0.0f;
+                state.pPlantData->m_textureOffset.y = textureId * 0.25f;
                 break;
+            }
             case 5:
-                pPlantData->m_rgbaColor.red = atoi(pToken);
+                state.pPlantData->m_rgbaColor.red = atoi(pToken);
                 break;
             case 6:
-                pPlantData->m_rgbaColor.green = atoi(pToken);
+                state.pPlantData->m_rgbaColor.green = atoi(pToken);
                 break;
             case 7:
-                pPlantData->m_rgbaColor.blue = atoi(pToken);
+                state.pPlantData->m_rgbaColor.blue = atoi(pToken);
                 break;
             case 8:
-                pPlantData->m_nIntensity = atoi(pToken);
+                state.pPlantData->m_nIntensity = atoi(pToken);
                 break;
             case 9:
-                pPlantData->m_nIntensityVar = atoi(pToken);
+                state.pPlantData->m_nIntensityVar = atoi(pToken);
                 break;
             case 10:
-                pPlantData->m_rgbaColor.alpha = atoi(pToken);
+                state.pPlantData->m_rgbaColor.alpha = atoi(pToken);
                 break;
             case 11:
-                pPlantData->m_fScaleXY = atof(pToken);
+                state.pPlantData->m_fScaleXY = atof(pToken);
                 break;
             case 12:
-                pPlantData->m_fScaleZ = atof(pToken);
+                state.pPlantData->m_fScaleZ = atof(pToken);
                 break;
             case 13:
-                pPlantData->m_fScaleVarXY = atof(pToken);
+                state.pPlantData->m_fScaleVarXY = atof(pToken);
                 break;
             case 14:
-                pPlantData->m_fScaleVarZ = atof(pToken);
+                state.pPlantData->m_fScaleVarZ = atof(pToken);
                 break;
             case 15:
-                pPlantData->m_fWindBendScale = atof(pToken);
+                state.pPlantData->m_fWindBendScale = atof(pToken);
                 break;
             case 16:
-                pPlantData->m_fWindBendVar = atof(pToken);
+                state.pPlantData->m_fWindBendVar = atof(pToken);
                 break;
             case 17:
-                pPlantData->m_fDensity = atof(pToken);
+                state.pPlantData->m_fDensity = atof(pToken);
                 break;
             }
 

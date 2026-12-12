@@ -7,7 +7,16 @@ matched:
 - Initialise__14CGrassRendererFv
 - Initialise__17CPlantSurfPropMgrFv
 - LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc
+- LoadPlantsDat__17CPlantSurfPropMgrFPCc
 - ReloadConfig__9CPlantMgrFv
 constants:
   Initialise__17CPlantSurfPropMgrFv+0x144: 0x008A2C70
   LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc+0x9c: 0x008A2B30
+  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x60: 0x008A2C80
+  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0xc0: 0x008A48F0
+  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0xf8: 0x008A2C90
+shared:
+  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x2c: 0x0066A5D8
+  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x38: 0x0066A5E0
+  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x44: 0x0066A5E4
+  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x8c: 0x0066A5D0
