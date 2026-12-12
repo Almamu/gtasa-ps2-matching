@@ -502,7 +502,7 @@ glabel func_00283850
     /* 1840A4 00283F24 B0D28424 */  addiu      $a0, $a0, %lo(g_LoadMonitor)
     /* 1840A8 00283F28 4855160C */  jal        EndTimer__12CLoadMonitorF9ELoadType
     /* 1840AC 00283F2C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 1840B0 00283F30 FCC2070C */  jal        func_001F0BF0
+    /* 1840B0 00283F30 FCC2070C */  jal        SaveOrRetrieveDataForThisFrame__17CVehicleRecordingFv
     /* 1840B4 00283F34 00000000 */   nop
     /* 1840B8 00283F38 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1840BC 00283F3C 4842023C */  lui        $v0, (0x42480000 >> 16)

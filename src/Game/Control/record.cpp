@@ -294,14 +294,10 @@ void CVehicleRecording::SaveOrRetrieveDataForThisFrame()
             {
                 if (!bPlaybackPaused[C])
                 {
-                    if (PlaybackSpeed[C] * (CTimer::GetTimeInMilliseconds() - CTimer::GetPPPPreviousTimeInMilliseconds()) *
-                            VEHICLE_RECORDING_TIME_STEP_SCALE >
-                        VEHICLE_RECORDING_BIG_STEP)
-                        printf("That's a really big step\n");
+                    // The PS2 applies the playback speed to the elapsed time since the previous frame (0x001F0D70).
                     PlaybackRunningTime[C] +=
                         PlaybackSpeed[C] *
-                        (CTimer::GetTimeInMilliseconds() - CTimer::GetPPPPreviousTimeInMilliseconds()) *
-                        VEHICLE_RECORDING_TIME_STEP_SCALE;
+                        (CTimer::GetTimeInMilliseconds() - CTimer::GetPreviousTimeInMilliseconds());
                 }
 
                 CVehicleStateEachFrame *pVehState = (CVehicleStateEachFrame *)&pPlaybackBuffer[C][PlaybackIndex[C]];
@@ -351,10 +347,6 @@ void CVehicleRecording::SaveOrRetrieveDataForThisFrame()
                     pVehicleForPlayback[C]->RemoveAndAdd();
                     pVehicleForPlayback[C]->UpdateRwMatrix();
                     pVehicleForPlayback[C]->UpdateRwFrame();
-
-                    MarkSurroundingEntitiesForCollisionWithTrain(pVehicleForPlayback[C]->GetPosition(),
-                                                                 VEHICLE_RECORDING_TRAIN_COLLISION_RANGE,
-                                                                 pVehicleForPlayback[C], true);
                 }
             }
         }
