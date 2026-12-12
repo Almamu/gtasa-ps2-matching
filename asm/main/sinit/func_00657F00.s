@@ -13,13 +13,13 @@ glabel func_00657F00
     /* 558080 00657F00 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 558084 00657F04 6700043C */  lui        $a0, %hi(D_0066CD80)
     /* 558088 00657F08 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 55808C 00657F0C 5033040C */  jal        func_0010CD40
+    /* 55808C 00657F0C 5033040C */  jal        __ct__11CMemoryHeapFv
     /* 558090 00657F10 80CD8424 */   addiu     $a0, $a0, %lo(D_0066CD80)
     /* 558094 00657F14 6700043C */  lui        $a0, %hi(D_0066CDD0)
-    /* 558098 00657F18 5033040C */  jal        func_0010CD40
+    /* 558098 00657F18 5033040C */  jal        __ct__11CMemoryHeapFv
     /* 55809C 00657F1C D0CD8424 */   addiu     $a0, $a0, %lo(D_0066CDD0)
     /* 5580A0 00657F20 6700043C */  lui        $a0, %hi(D_0066CE20)
-    /* 5580A4 00657F24 5033040C */  jal        func_0010CD40
+    /* 5580A4 00657F24 5033040C */  jal        __ct__11CMemoryHeapFv
     /* 5580A8 00657F28 20CE8424 */   addiu     $a0, $a0, %lo(D_0066CE20)
     /* 5580AC 00657F2C 6700013C */  lui        $at, %hi(D_0066CEB0)
     /* 5580B0 00657F30 B0CE20AC */  sw         $zero, %lo(D_0066CEB0)($at)
