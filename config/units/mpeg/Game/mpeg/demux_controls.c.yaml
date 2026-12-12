@@ -1,0 +1,4 @@
+src: src/Game/mpeg/demux_controls.c
+compiler: ee-gcc2.95.3-136
+matched:
+- sceMpegDemuxPss
