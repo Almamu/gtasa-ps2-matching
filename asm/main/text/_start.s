@@ -138,7 +138,7 @@ glabel _start
     /* 364 001001E4 0C000000 */  syscall    0 /* handwritten instruction */
     /* 368 001001E8 0617150C */  jal        _InitSys
     /* 36C 001001EC 00000000 */   nop
-    /* 370 001001F0 C8EE140C */  jal        func_0053BB20
+    /* 370 001001F0 C8EE140C */  jal        FlushCache
     /* 374 001001F4 25200000 */   or        $a0, $zero, $zero
     /* 378 001001F8 38000042 */  ei /* handwritten instruction */
     /* 37C 001001FC 6700023C */  lui        $v0, %hi(_args)

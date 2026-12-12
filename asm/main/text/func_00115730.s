@@ -452,7 +452,7 @@ glabel func_00115730
     /* 15EFC 00115D7C 7800A727 */  addiu      $a3, $sp, 0x78
     /* 15F00 00115D80 7C00A827 */  addiu      $t0, $sp, 0x7C
     /* 15F04 00115D84 6800A927 */  addiu      $t1, $sp, 0x68
-    /* 15F08 00115D88 9071040C */  jal        func_0011C640
+    /* 15F08 00115D88 9071040C */  jal        CalcPedShadowValues__8CShadowsF7CVectorPfPfPfPfPfPf
     /* 15F0C 00115D8C 6C00AA27 */   addiu     $t2, $sp, 0x6C
     /* 15F10 00115D90 6800A2C7 */  lwc1       $f2, 0x68($sp)
     /* 15F14 00115D94 FF002832 */  andi       $t0, $s1, 0xFF

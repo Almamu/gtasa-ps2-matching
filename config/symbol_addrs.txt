@@ -183,6 +183,10 @@ Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:fun
 // The water-creature update moves the object and refreshes its world membership.
 Update__15WaterCreature_cFf = 0x003B6F40; // type:func
 
+// Lifetimes of the scripted-effect arrays, called from the static initializer at 0x0065A710.
+__ct__9C2dEffectFv = 0x004A3E10; // type:func
+__dt__15CEffectUserListFv = 0x004A3E20; // type:func
+
 // CAnimBlendAssociation::Init's static-association overload (its code is found there alone; the generated name was
 // the reference overload's)
 Init__21CAnimBlendAssociationFR27CAnimBlendStaticAssociation = 0x0010A790;
@@ -212,6 +216,9 @@ __vt__22CDamageAtomicModelInfo = 0x0065D400;
 __vt__28CEventVehicleDamageCollision = 0x0065B890;
 // The TaskSeekEntity startup routine fills the follow-leader formation offsets here.
 __ct__20CFollowLeaderOffSetsFv = 0x004ADA90; // type:func
+// The task vtables identify these two abort overrides at 0x00661150 and 0x00662940.
+MakeAbortable__25CTaskComplexGoToAttractorFP4CPediPC6CEvent = 0x0045A500; // type:func
+MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent = 0x004E1CA0; // type:func
 // CPedGroup's default task allocators, placed by their slots (AllocateDefaultTasks known) and confirmed by GetType's
 // constant (4, 5, 3, 2, 1, 0)
 __vt__43CPedGroupDefaultTaskAllocatorSitInLeaderCar = 0x00661EA0;
@@ -253,6 +260,7 @@ __ct__16FurnitureGroup_cFv = 0x004AC080; // type:func
 
 // The two building pipelines' ambient colours and their PS2 update (names invented).
 Update__23CCustomBuildingRendererFv = 0x004BFD20; // type:func
+CreateExtraVertColourPtr__23CCustomBuildingRendererFP10RpGeometry = 0x004C0110; // type:func (name inferred from the road-sign builder)
 UpdateDayNightBalanceParam__23CCustomBuildingRendererFv = 0x004C0120; // type:func
 UpdateBuildingAmbientColours__Fv = 0x004C0250; // type:func
 gBuildingAmbientColour = 0x00668118;
@@ -289,6 +297,13 @@ ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
 
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
+// AudioEngine.cpp's three-instruction forwarding methods. Each tail-calls its corresponding track-manager method.
+ResetStatistics__12CAudioEngineFv = 0x00580DA0; // type:func
+InitialiseRadioStationID__12CAudioEngineFSc = 0x00581070; // type:func
+GetRadioStationNameKey__12CAudioEngineFScPc = 0x005810C0; // type:func
+DisplayRadioStationName__12CAudioEngineFv = 0x005810E0; // type:func
+PauseBeatTrack__12CAudioEngineFUc = 0x00581630; // type:func
+
 // The CText constructor used by the static initializer for TheText at 0x006586E0.
 __ct__5CTextFv = 0x0018F000; // type:func
 
@@ -419,6 +434,5 @@ ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 // The camera's roof query, called at 0x00222BD0.
 FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
 
-// The task vtables identify these two abort overrides at 0x00661150 and 0x00662940.
-MakeAbortable__25CTaskComplexGoToAttractorFP4CPediPC6CEvent = 0x0045A500; // type:func
-MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent = 0x004E1CA0; // type:func
+// The debug font startup call is at 0x0088E2F8.
+CreateDebugFont__Fv = 0x00110480; // type:func

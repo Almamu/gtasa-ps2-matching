@@ -20,6 +20,7 @@ extern RwInt32 g2dEffectPluginOffset;
 // The numbers left bare in this file (#4452): the render states' colours as RWRGBALONG literals (opaque black, the sky's
 // bottom colour at full alpha) and the alpha test's reference 2, as Android has them
 
+// The PS2 has empty debug-font hooks at 0x00110480 and 0x00110490.
 void CreateDebugFont()
 {
 }
