@@ -189,8 +189,10 @@ void CQuaternion::Set(float ax, float ay, float az)
 
 void CQuaternion::Set(RwV3d *pVec, float fRotation)
 {
-    float fCosRotation = CMaths::Cos(fRotation * 0.5f);
-    float fSinRotation = CMaths::Sin(fRotation * 0.5f);
+    // The PS2 divides by 2.0f once and uses the half-angle for both calls (0x00107534).
+    float fHalfRotation = fRotation / 2.0f;
+    float fCosRotation = CMaths::Cos(fHalfRotation);
+    float fSinRotation = CMaths::Sin(fHalfRotation);
 
     x = pVec->x * fSinRotation;
     y = pVec->y * fSinRotation;

@@ -1,5 +1,6 @@
 src: src/Game/Maths/Quaternion.cpp
 matched:
 - Get__11CQuaternionCFP11RwMatrixTag
+- Set__11CQuaternionFP5RwV3df
 - Set__11CQuaternionFRC11RwMatrixTag
 - Slerp__11CQuaternionFRC11CQuaternionRC11CQuaternionfff
