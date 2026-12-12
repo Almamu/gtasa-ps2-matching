@@ -975,24 +975,23 @@ void CPostEffects::NightVision(RwRGBA colour)
         if (m_fNightVisionSwitchOnFXCount <= 0.0f)
             m_fNightVisionSwitchOnFXCount = 0.0f;
 
-        ImmediateModeRenderStatesStore();
-        ImmediateModeRenderStatesSet();
-        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
-        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+        if ((RwCameraBeginUpdate)(Scene.camera))
+        {
+            ImmediateModeRenderStatesStore();
+            ImmediateModeRenderStatesSet();
+            RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
+            RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
 
-        Int32 fxLoop = m_fNightVisionSwitchOnFXCount;
-        for (Int32 i = 0; i < fxLoop; i++)
-            DrawQuad(0.0f, 0.0f, ms_imf.sizeDrawBufferX, ms_imf.sizeDrawBufferY, 8, 8, 8, 255, pDrawBuffer);
+            Int32 fxLoop = m_fNightVisionSwitchOnFXCount;
+            for (Int32 i = 0; i < fxLoop; i++)
+                DrawQuad(0.0f, 0.0f, ms_imf.sizeDrawBufferX, ms_imf.sizeDrawBufferY, 8, 8, 8, 255, pDrawBuffer);
 
-        ImmediateModeRenderStatesReStore();
+            ImmediateModeRenderStatesReStore();
+            (RwCameraEndUpdate)(Scene.camera);
+        }
     }
 
-    ImmediateModeRenderStatesStore();
-    ImmediateModeRenderStatesSet();
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDZERO);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDSRCCOLOR);
-    DrawQuad(0.0f, 0.0f, RsGlobal.screenWidth, RsGlobal.screenHeight, 32, 255, 32, 255, NULL);
-    ImmediateModeRenderStatesReStore();
+    SetFilterMainColour(pDrawBuffer, colour);
 }
 
 void CPostEffects::NightVisionSetLights()
@@ -1005,43 +1004,45 @@ void CPostEffects::NightVisionSetLights()
 
 void CPostEffects::InfraredVision(RwRGBA colour, RwRGBA colourMain)
 {
-    RwRaster *pDrawBuffer = ms_imf.pRasterDrawBuffer;
+    const RwUInt8 red = colour.red;
+    const RwUInt8 green = colour.green;
+    const RwUInt8 blue = colour.blue;
 
-    ImmediateModeRenderStatesStore();
-    ImmediateModeRenderStatesSet();
-
-    RwUInt8 r, g, b, a;
-    RwReal shift = m_fInfraredVisionFilterRadius;
-
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-
-    r = colour.red;
-    g = colour.green;
-    b = colour.blue;
-    a = 255;
-
-    for (Int32 i = 0; i < 4; i++)
+    if ((RwCameraBeginUpdate)(Scene.camera))
     {
-        DrawQuadSetUVs(ms_imf.fFrontBufferU1, ms_imf.fFrontBufferV1, ms_imf.fFrontBufferU2, ms_imf.fFrontBufferV1,
-                       ms_imf.fFrontBufferU2, ms_imf.fFrontBufferV2, ms_imf.fFrontBufferU1, ms_imf.fFrontBufferV2);
-        float n = i + 1;
-        float m = shift * 100.0f;
-        DrawQuad(-m * n, -m * n, m * n * 2.0f + RsGlobal.screenWidth, m * n * 2.0f + RsGlobal.screenHeight, r, g, b, a,
-                 ms_imf.pRasterDrawBuffer);
+        RwRaster *pDrawBuffer = ms_imf.pRasterDrawBuffer;
+
+        ImmediateModeRenderStatesStore();
+        ImmediateModeRenderStatesSet();
+
+        const float shift = m_fInfraredVisionFilterRadius;
+        const float shiftU[4] = {-shift, shift, shift, -shift};
+        const float shiftV[4] = {-shift, -shift, shift, shift};
+
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, ms_imf.pRasterDrawBuffer);
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+
+        RwIm2DVertexSetIntRGBA(&ms_imf.triangle[0], red, green, blue, 255);
+        RwIm2DVertexSetIntRGBA(&ms_imf.triangle[1], red, green, blue, 255);
+        RwIm2DVertexSetIntRGBA(&ms_imf.triangle[2], red, green, blue, 255);
+
+        for (Int32 i = 0; i < 4; i++)
+        {
+            RwIm2DVertexSetU(&ms_imf.triangle[0], ms_imf.uMinTri + shiftU[i], ms_imf.recipCameraZ);
+            RwIm2DVertexSetV(&ms_imf.triangle[0], ms_imf.vMinTri + shiftV[i], ms_imf.recipCameraZ);
+            RwIm2DVertexSetU(&ms_imf.triangle[1], ms_imf.uMaxTri + shiftU[i], ms_imf.recipCameraZ);
+            RwIm2DVertexSetV(&ms_imf.triangle[1], ms_imf.vMinTri + shiftV[i], ms_imf.recipCameraZ);
+            RwIm2DVertexSetU(&ms_imf.triangle[2], ms_imf.uMinTri + shiftU[i], ms_imf.recipCameraZ);
+            RwIm2DVertexSetV(&ms_imf.triangle[2], ms_imf.vMaxTri + shiftV[i], ms_imf.recipCameraZ);
+            RwIm2DRenderTriangle(ms_imf.triangle, 3, 0, 1, 2);
+        }
+
+        ImmediateModeRenderStatesReStore();
+        (RwCameraEndUpdate)(Scene.camera);
+
+        SetFilterMainColour(pDrawBuffer, colourMain);
     }
-
-    r = 255;
-    g = 64;
-    b = 255;
-
-    DrawQuadSetDefaultUVs();
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDZERO);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDSRCCOLOR);
-    DrawQuad(0.0f, 0.0f, RsGlobal.screenWidth, RsGlobal.screenHeight, r, g, b, a, NULL);
-    ImmediateModeRenderStatesReStore();
-
-    SetFilterMainColour(pDrawBuffer, colourMain);
 }
 
 void CPostEffects::InfraredVisionSetLightsForHeatObjects()
