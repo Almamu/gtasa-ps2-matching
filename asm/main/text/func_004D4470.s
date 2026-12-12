@@ -1604,7 +1604,7 @@ glabel func_004D4470
     /* 3D5C74 004D5AF4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3D5C78 004D5AF8 03004010 */  beqz       $v0, .L004D5B08
     /* 3D5C7C 004D5AFC 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3D5C80 004D5B00 5CE30A0C */  jal        func_002B8D70
+    /* 3D5C80 004D5B00 5CE30A0C */  jal        RemoveOneMissionTrain__6CTrainFP6CTrain
     /* 3D5C84 004D5B04 00000000 */   nop
   .L004D5B08:
     /* 3D5C88 004D5B08 95010010 */  b          .L004D6160

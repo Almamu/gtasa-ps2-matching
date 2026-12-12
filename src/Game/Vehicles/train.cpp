@@ -673,9 +673,6 @@ void CTrain::RemoveOneMissionTrain(CTrain *pEngine)
 {
     CTrain *pThisCar, *pNextCar;
 
-    if (pEngine == NULL)
-        return;
-
     pThisCar = pEngine;
     while (pThisCar)
     {
