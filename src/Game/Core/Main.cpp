@@ -641,12 +641,16 @@ void TheGame()
     LoadingScreen("Starting Game", NULL, NULL);
 }
 
+// The PS2 post-effects passes around the opaque geometry (names invented).
+extern void RenderPreWorldFilter();
+extern void RenderPostWorldFilter();
+
 void RenderScene()
 {
     bool bUnderWater = CWeather::UnderWaterness > 0.0f;
 
     // statics of the function in libGTASA's DWARF (3278, 3283), not of the file; mobile's code doesn't use them
-    static float gBufferFixAmount = 2.0f;
+    static float gBufferFixAmount = 256.0f;  // PS2 value at 0x006662B0
     static float smallestZUnit = 1.0f / 16777216.0f;
 
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
@@ -664,13 +668,15 @@ void RenderScene()
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEGOURAUD);
 
-    DoRWRenderHorizon();
+    CCarFXRenderer::PreRenderUpdate();
+    RenderPreWorldFilter();
 
     CRenderer::RenderRoads();
 
     CCoronas::RenderReflections();
 
     CRenderer::RenderEverythingBarRoads();
+    RenderPostWorldFilter();
 
     g_breakMan.Render(false);
 
@@ -691,19 +697,20 @@ void RenderScene()
         float clipNearOld = RwCameraGetNearClipPlane(Scene.camera);
         float lookDownAmount = TheCamera.Cams[TheCamera.ActiveCam].Front.z;
         lookDownAmount = lookDownAmount > 0.0f ? 0.0f : -lookDownAmount;
-        float n = (zFix + (zFix * 0.25f - zFix) * lookDownAmount) * (RwCameraGetFarClipPlane(Scene.camera) - clipNearOld);
+        zFix += (zFix * 0.25f - zFix) * lookDownAmount;
+        float n = zFix * (RwCameraGetFarClipPlane(Scene.camera) - clipNearOld);
 
-        RwCameraEndUpdate(Scene.camera);
+        (RwCameraEndUpdate)(Scene.camera);
         RwCameraSetNearClipPlane(Scene.camera, clipNearOld + n);
-        RwCameraBeginUpdate(Scene.camera);
+        (RwCameraBeginUpdate)(Scene.camera);
 
         CShadows::UpdateStaticShadows();
         CShadows::RenderStaticShadows();
         CShadows::RenderStoredShadows();
 
-        RwCameraEndUpdate(Scene.camera);
+        (RwCameraEndUpdate)(Scene.camera);
         RwCameraSetNearClipPlane(Scene.camera, clipNearOld);
-        RwCameraBeginUpdate(Scene.camera);
+        (RwCameraBeginUpdate)(Scene.camera);
     }
 
     g_breakMan.Render(true);
@@ -726,7 +733,9 @@ void RenderScene()
         RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
     }
 
-    RenderStencilShadows();
+    CWaterLevel::RenderWaterFog();
+    CClouds::MovingFogRender();
+    CClouds::VolumetricCloudsRender();
 }
 
 void RenderDebugShit()

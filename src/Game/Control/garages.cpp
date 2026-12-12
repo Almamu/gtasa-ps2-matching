@@ -2021,10 +2021,57 @@ void CGarages::ActivateGarage(Int16 NumGarage)
 
     pGarage->Flags.bDeActivated = false;
 
-    if (pGarage->Type == CGarage::GARAGE_FORCARTOCOMEOUTOF)
+    // Activation leaves tuning garage and hideout doors in their current state.
+    if (pGarage->Type == CGarage::GARAGE_OPEN_FOR_NORMAL_CARS)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_OPEN_FOR_STREET_RACERS)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_OPEN_FOR_LOW_RIDERS)
+        return;
+
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_EIGHTEEN)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_SEVENTEEN)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_SIXTEEN)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_FIFTEEN)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_FOURTEEN)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_THIRTEEN)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_TWELVE)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_ELEVEN)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_TEN)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_NINE)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_EIGHT)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_SEVEN)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_SIX)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_FIVE)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_FOUR)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_THREE)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_TWO)
+        return;
+    if (pGarage->Type == CGarage::GARAGE_HIDEOUT_ONE)
+        return;
+
+    switch (pGarage->Type)
     {
+    case CGarage::GARAGE_FORCARTOCOMEOUTOF:
         if (pGarage->GetState() == CGarage::GSTATE_CLOSED)
             pGarage->SetState(CGarage::GSTATE_OPENING);
+        break;
     }
 }
 

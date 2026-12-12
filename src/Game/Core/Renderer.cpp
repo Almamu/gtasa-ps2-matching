@@ -99,7 +99,7 @@ static bool gbCameraStill;
 static int32 gStreamingFlags;
 bool CRenderer::ms_bRenderOutsideTunnels;
 bool CRenderer::ms_bRenderTunnels;
-float CRenderer::ms_lodDistScale = 1.2f;
+float CRenderer::ms_lodDistScale = 1.0f;  // the PS2 value at 0x0066669C
 float CRenderer::ms_lowLodDistScale = 1.0f;
 // the low LOD scale's range, as heights and a scale, which aren't folded so are variables
 static float gfLowLodScaleMinHeight = 80.0f;
@@ -113,6 +113,7 @@ static const float TEST_BASE_LIGHTING_VAL = 0.05f;
 // used once with no meaning beyond it. Android's Renderer.cpp has 45 of their 48 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
 
+// Called by the PS2 initialization overlay at 0x0088EA28.
 void CRenderer::Init()
 {
 }

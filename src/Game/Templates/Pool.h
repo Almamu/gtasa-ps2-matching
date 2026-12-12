@@ -90,8 +90,9 @@ protected:
     }
 };
 
+// Out of line in the clothes overlay: the initializer at 0x894800 calls its copy at 0x88F830.
 template <typename T, typename S>
-inline CPool<T, S>::CPool(const char *pName)
+CPool<T, S>::CPool(const char *pName)
 {
     m_aStorage = NULL;
     m_aFlags = NULL;

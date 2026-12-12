@@ -1,4 +1,10 @@
 // Known symbols of CUTSCENE.PM
 
+// The particle-effect CSV delimiter is stored at the main executable GP address.
+_gp = 0x0066B1F0; // absolute:True
+
+// The overlay's public shadow update wrapper compiles to a pattern also present in main.
+Update__15CCutsceneShadowFv = 0x00892460; // type:func
+
 // Both cutscene position splines and the roll/FOV splines are sampled here.
 Process_FlyBy__4CCamFRC7CVectorfff = 0x00892E00; // type:func

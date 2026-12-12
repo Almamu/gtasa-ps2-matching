@@ -447,22 +447,35 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
     """Put each unit's symbols in place of their asm in the linker script: the matched ones (all of them in the
     non-matching build), each from its own section of the unit's object (mwobj.split_sections)."""
     addrs, objects = symbol_addresses(t), asm_objects(t)
+    starts = sorted(objects)
+    # Keep object placements in script order and index them by object. Each
+    # placement owns its leading whitespace, as in the generated linker script.
+    fragments = []
+    placements = {}
+    cursor = 0
+    for match in re.finditer(r"^(\s*)build/([^\n]+?)\.o\((\.\w+)\);\n", script, re.M):
+        fragments.append(script[cursor:match.start()])
+        index = len(fragments)
+        indent, asm, section = match.groups()
+        placements.setdefault(asm, []).append((section, index, indent))
+        fragments.append(match.group())
+        cursor = match.end()
+    fragments.append(script[cursor:])
     for unit, obj, sections in unit_objs:
         rel = obj.relative_to(ROOT)
         placed = sections if nonmatching else {s: sections[s] for s in unit.get("matched") or []}
         constants = unit_constants(unit)
         section_sizes = mwobj.section_sizes(obj)
-        starts = sorted(objects)
         if missing := [s for s in constants if s not in sections]:
             raise SystemExit(f"{unit['src']}: doesn't define {', '.join(missing[:3])}: the source changed since "
                              f"tools/auto-match.py matched it; run it again")
         placed = {**placed, **{s: sections[s] for s in constants}}
-        kinds = set()
+        last_by_kind = {}
         for sym, section in placed.items():
             if sym not in sections:
                 raise SystemExit(f"{unit['src']}: doesn't define {sym}")
             if sym in constants:
-                addrs = {**addrs, sym: constants[sym]}
+                addrs[sym] = constants[sym]
             if sym not in addrs:
                 if nonmatching:
                     continue  # placed after the unit's others, below
@@ -472,32 +485,35 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
                 if nonmatching:
                     continue
                 raise SystemExit(f"{unit['src']}: 0x{addrs[sym]:08X} ({sym}) isn't the start of an asm file")
-            line = re.compile(rf"^(\s*)build/{re.escape(asm)}\.o\({re.escape(own)}\);\n", re.M)
-            m = line.search(script)
-            if not m and nonmatching:
+            entries = placements.get(asm, [])
+            entry = next((entry for entry in entries if entry[0] == own), None)
+            if entry is None and nonmatching:
                 continue  # an inline function another unit's copy already took the place of
-            if not m:
+            if entry is None:
                 raise SystemExit(f"{unit['src']}: {asm} ({sym}) isn't in the linker script")
-            script = script[:m.start()] + f"{m.group(1)}{rel}({section});\n" + script[m.end():]
+            _, index, indent = entry
+            # Drop the asm object from all sections so ld only loads the compiled unit.
+            for _, other, _ in placements.pop(asm):
+                fragments[other] = ""
+            fragments[index] = f"{indent}{rel}({section});\n"
             # the asm files a variable covers after its first (splat split it at its members)
             if sym in constants:
                 size = section_sizes[section]
                 i = bisect.bisect_right(starts, addrs[sym])
                 while i < len(starts) and starts[i] < addrs[sym] + size:
                     covered, _ = objects[starts[i]]
-                    script = re.sub(rf"^\s*build/{re.escape(covered)}\.o\(\.\w+\);\n", "", script, flags=re.M)
+                    for _, other, _ in placements.pop(covered, []):
+                        fragments[other] = ""
                     i += 1
-            # drop the asm object from every other section: ld would load it for those, and with it {sym}
-            script = re.sub(rf"^\s*build/{re.escape(asm)}\.o\(\.\w+\);\n", "", script, flags=re.M)
-            kinds.add(section.split(".")[1])
+            if nonmatching:
+                kind = section.split(".")[1]
+                last_by_kind[kind] = max(last_by_kind.get(kind, index), index)
         if nonmatching:
             # what the unit defines that the game doesn't have at an address of its own: after its last placed
             # symbol of the same kind (anything of a kind with none placed is left out)
-            for kind in kinds:
-                marker = f"{rel}(.{kind}."
-                line_end = script.index("\n", script.rindex(marker)) + 1
-                script = script[:line_end] + f"        {rel}(.{kind}.*);\n" + script[line_end:]
-    return script
+            for kind, index in last_by_kind.items():
+                fragments[index] += f"        {rel}(.{kind}.*);\n"
+    return "".join(fragments)
 
 
 def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dict, dict[str, str]]:

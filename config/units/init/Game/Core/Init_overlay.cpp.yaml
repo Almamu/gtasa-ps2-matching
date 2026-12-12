@@ -8,6 +8,7 @@ matched:
 - Init3__5CGameFPCc
 - InitModelIndices__Fv
 - Init__33CLinkList_LT_P19CAnimBlendHierarchy_GT_Fi
+- Initialise3D__FPv
 - Initialise__11CWeaponInfoFv
 - Initialise__12CAnimManagerFv
 - Initialise__14CTempColModelsFv

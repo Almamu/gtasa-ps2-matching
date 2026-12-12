@@ -28,18 +28,17 @@ class CVehicle;
 
 // Types used here whose definition isn't in the DWARF: char [128], char [236], char [68]
 
-// CPools::Initialise's pool sizes. Real names unknown: neither Android's text nor libGTASA's DWARF names them (Android
-// has the same literals, with larger PtrNode, building and dummy pools); named in Android's NUM_ convention
-#define NUM_PTRNODE_SINGLES 70000  // real name unknown
-#define NUM_PTRNODE_DOUBLES 3200  // real name unknown
+// CPools::Initialise's retail pool sizes (0x266000). The names follow Android's NUM_ convention.
+#define NUM_PTRNODE_SINGLES 60000  // real name unknown
+#define NUM_PTRNODE_DOUBLES 2800  // real name unknown
 #define NUM_ENTRYINFONODES 500  // real name unknown
 #define NUM_PEDS 74  // real name unknown; the PS2's pool (CPools::Initialise, 26608c: 0x4a)
-#define NUM_VEHICLES 110  // real name unknown
-#define NUM_BUILDINGS 13000  // real name unknown
-#define NUM_OBJECTS 350  // real name unknown
-#define NUM_DUMMIES 2500  // real name unknown
+#define NUM_VEHICLES 70  // real name unknown
+#define NUM_BUILDINGS 12000  // real name unknown
+#define NUM_OBJECTS 250  // real name unknown
+#define NUM_DUMMIES 2300  // real name unknown
 #define NUM_COLMODELS 10150  // real name unknown
-#define NUM_TASKS 500  // real name unknown
+#define NUM_TASKS 450  // real name unknown
 #define NUM_EVENTS 200  // real name unknown
 #define NUM_POINTROUTES 64  // real name unknown
 #define NUM_PATROLROUTES 32  // real name unknown

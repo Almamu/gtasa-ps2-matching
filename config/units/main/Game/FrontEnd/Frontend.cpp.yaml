@@ -54,6 +54,7 @@ matched:
 - SwitchToNewScreen__12CMenuManagerFSc
 - UnloadTextures__12CMenuManagerFv
 - UserInput__12CMenuManagerFv
+- __ct__12CMenuManagerFv
 constants:
   AdditionalOptionInput__12CMenuManagerFPUcPUc+0x3a0: 0x00665A28
   AdditionalOptionInput__12CMenuManagerFPUcPUc+0x3f4: 0x0066B910

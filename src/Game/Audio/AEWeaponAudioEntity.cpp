@@ -626,30 +626,31 @@ void CAEWeaponAudioEntity::PlayGunSounds(CPhysical *pParentPhysical, Int16 DryFi
         AESoundManager.RequestNewSound(&ScratchSound);
     }
 
-    if (AudioEvent != AUDIO_EVENT_WEAPON_FIRE_PLANE && AudioEvent != AUDIO_EVENT_WEAPON_FIRE_MINIGUN_PLANE)
+    if (AudioEvent == AUDIO_EVENT_WEAPON_FIRE_PLANE || AudioEvent == AUDIO_EVENT_WEAPON_FIRE_MINIGUN_PLANE)
+    {
+        fStereoShotVolume = AE_VOLUME_SILENT;
+        fMonoShotVolume = fEventVolume;
+    }
+    else
     {
         CAEAudioEnvironment::GetPositionRelativeToCamera(&vRelativePosition, pParentPhysical);
+        // TODO(#325): The camera distance calculations use CVector::Magnitude's PS2 inline assembly.
         fDistance = vRelativePosition.Magnitude();
         fNormalisedDistance = fDistance / (1.25f * fRolloffFactor);
 
-        // Accepted as the original's: RV, PC's own code excludes mobile's form
-        // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3489).
-        // fInverseRolloff, fNearDistance, fNearVolume and fFarDistance aren't in libGTASA's DWARF;
-        // Android divides by fRolloffFactor in place (979 bytes differ with cl)
-        float fInverseRolloff = 1.0f / fRolloffFactor;
-        float fNearDistance = 5.0f * fInverseRolloff;
+        float fNearDistance = 5.0f / fRolloffFactor;
 
         if (fNormalisedDistance <= fNearDistance)
         {
-            float fNearVolume = fEventVolume - 3.0f;
-            fStereoShotVolume = fNearVolume + CAEAudioEnvironment::GetDistanceAttenuation(fNormalisedDistance);
-            fMonoShotVolume = fNearVolume;
+            float fAttenuation = CAEAudioEnvironment::GetDistanceAttenuation(fNormalisedDistance);
+            fMonoShotVolume = -3.0f + fEventVolume;
+            fStereoShotVolume = fMonoShotVolume + fAttenuation;
         }
         else
         {
-            float fFarDistance = 12.0f * fInverseRolloff;
+            float fFarDistance = 12.0f / fRolloffFactor;
 
-            if (fNormalisedDistance >= fFarDistance)
+            if (!(fNormalisedDistance < fFarDistance))
             {
                 fStereoShotVolume = AE_VOLUME_SILENT;
                 fMonoShotVolume = fEventVolume;
@@ -657,18 +658,13 @@ void CAEWeaponAudioEntity::PlayGunSounds(CPhysical *pParentPhysical, Int16 DryFi
             else
             {
                 fDistanceRatio = (fFarDistance - fNormalisedDistance) / (fFarDistance - fNearDistance);
-                fStereoVolumeRatio = fDistanceRatio * 0.7071f;
-                fStereoShotVolume = CAEAudioEnvironment::GetDistanceAttenuation(fNormalisedDistance) +
-                                    20.0f * CMaths::Log10(fStereoVolumeRatio) + fEventVolume;
-                fMonoShotVolume =
-                    fEventVolume + 20.0f * CMaths::Log10((1.0f - fDistanceRatio) * (1.0f - 0.7071f) + 0.7071f);
+                fStereoVolumeRatio = 0.7071f * fDistanceRatio;
+                fMonoVolumeRatio = 0.7071f + (1.0f - 0.7071f) * (1.0f - fDistanceRatio);
+                fStereoShotVolume = fEventVolume + 20.0f * CMaths::Log10(fStereoVolumeRatio) +
+                                    CAEAudioEnvironment::GetDistanceAttenuation(fNormalisedDistance);
+                fMonoShotVolume = fEventVolume + 20.0f * CMaths::Log10(fMonoVolumeRatio);
             }
         }
-    }
-    else
-    {
-        fStereoShotVolume = AE_VOLUME_SILENT;
-        fMonoShotVolume = fEventVolume;
     }
 
     fShotFrequencyScalingFactor =
@@ -732,17 +728,14 @@ void CAEWeaponAudioEntity::PlayGunSounds(CPhysical *pParentPhysical, Int16 DryFi
         }
 
         CAEAudioEnvironment::GetPositionRelativeToCamera(&vRelativePosition, pParentPhysical);
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
-        // fTailRolloffFactor isn't in libGTASA's DWARF; Android writes 3.5f * fRolloffFactor at each
-        // use
-        float fTailRolloffFactor = fRolloffFactor * 3.5f;
-        fNormalisedDistance = vRelativePosition.Magnitude() / fTailRolloffFactor;
-        fTailVolume = fEventVolume - 20.0f + CAEAudioEnvironment::GetDistanceAttenuation(fNormalisedDistance);
+        fDistance = vRelativePosition.Magnitude();
+        fNormalisedDistance = fDistance / (3.5f * fRolloffFactor);
+        fTailVolume = -20.0f + fEventVolume + CAEAudioEnvironment::GetDistanceAttenuation(fNormalisedDistance);
 
         // MIN: libGTASA's row 1005 has no column for the compare (3, 16, 74, as the macro gives; written out, the
         // compare adds one). The vRight call below reuses the value, so its row can't tell the two apart
         ScratchSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, TailID, this, vLeft, MIN(fTailVolume, 0.0f),
-                                fTailRolloffFactor,
+                                3.5f * fRolloffFactor,
                                 fFrequencyScalingFactorL, 1.0f, 0, 0x1405, 0.0f, 0);
         if (AudioEvent == AUDIO_EVENT_WEAPON_FIRE_MINIGUN_AMMO)
             ScratchSound.SetAudioEvent(AE_WEAPON_SOUND_CAT_MINIGUN_TAIL);
@@ -751,9 +744,12 @@ void CAEWeaponAudioEntity::PlayGunSounds(CPhysical *pParentPhysical, Int16 DryFi
         AESoundManager.RequestNewSound(&ScratchSound);
 
         ScratchSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, TailID, this, vRight, fTailVolume < 0.0f ? fTailVolume : 0.0f,
-                                fTailRolloffFactor,
+                                3.5f * fRolloffFactor,
                                 fFrequencyScalingFactorR, 1.0f, 0, 0x1405, 0.0f, 0);
-        ScratchSound.SetAudioEvent(AudioEvent == AUDIO_EVENT_WEAPON_FIRE_MINIGUN_AMMO ? AE_WEAPON_SOUND_CAT_MINIGUN_TAIL : AE_WEAPON_SOUND_CAT_TAIL);
+        if (AudioEvent == AUDIO_EVENT_WEAPON_FIRE_MINIGUN_AMMO)
+            ScratchSound.SetAudioEvent(AE_WEAPON_SOUND_CAT_MINIGUN_TAIL);
+        else
+            ScratchSound.SetAudioEvent(AE_WEAPON_SOUND_CAT_TAIL);
         AESoundManager.RequestNewSound(&ScratchSound);
     }
 }
