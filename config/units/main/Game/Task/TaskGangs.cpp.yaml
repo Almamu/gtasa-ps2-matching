@@ -112,6 +112,7 @@ matched:
 - ProcessPed__23CTaskSimpleDoHandSignalFP4CPed
 - ProcessPed__24CTaskSimpleGoToPointFineFP4CPed
 - ScanForStuff__22CTaskComplexGangLeaderFP4CPed
+- SetBlendedMoveAnim__24CTaskSimpleGoToPointFineFP4CPed
 - SetFollowLeader__24CTaskComplexGangFollowerFUc
 - SetMoveRatio__24CTaskSimpleGoToPointFineFf
 - SetTargetPos__24CTaskSimpleGoToPointFineF7CVector

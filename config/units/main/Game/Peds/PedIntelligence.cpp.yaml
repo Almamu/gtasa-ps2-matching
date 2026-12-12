@@ -36,6 +36,7 @@ matched:
 - FindRespectedFriendInInformRange__16CPedIntelligenceFv
 - FindTaskByType__16CPedIntelligenceCFi
 - FlushDecisionMakerEventResponse__19CDecisionMakerTypesFii
+- FlushImmediately__16CPedIntelligenceFb
 - FlushIntelligence__16CPedIntelligenceFv
 - From__9CDecisionFRC9CDecision
 - GetClosestAttractorOfType__17CAttractorScannerFRC7CVectorfiiPCcbPC9C2dEffectRP9C2dEffectRP7CEntity

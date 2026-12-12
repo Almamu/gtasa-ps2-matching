@@ -4,8 +4,10 @@ matched:
 - CanAddWaterCreatureAtPos__22WaterCreatureManager_cFi7CVector
 - Exit__22WaterCreatureManager_cFv
 - GetRandomWaterCreatureId__22WaterCreatureManager_cFv
+- Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff
 - Init__22WaterCreatureManager_cFv
 - TryToExitGroup__22WaterCreatureManager_cFP15WaterCreature_c
 - TryToFreeUpWaterCreatures__22WaterCreatureManager_cFi
+- Update__15WaterCreature_cFf
 - __ct__15WaterCreature_cFv
 - __dt__15WaterCreature_cFv
