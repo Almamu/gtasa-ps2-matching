@@ -28,7 +28,7 @@ glabel func_0034F3E0
     /* 24F59C 0034F41C 01000424 */  addiu      $a0, $zero, 0x1
     /* 24F5A0 0034F420 18D15024 */  addiu      $s0, $v0, %lo(func_0034D118)
     /* 24F5A4 0034F424 2D300000 */  daddu      $a2, $zero, $zero
-    /* 24F5A8 0034F428 6CED140C */  jal        func_0053B5B0
+    /* 24F5A8 0034F428 6CED140C */  jal        AddDmacHandler
     /* 24F5AC 0034F42C 2D280002 */   daddu     $a1, $s0, $zero
     /* 24F5B0 0034F430 06005114 */  bne        $v0, $s1, .L0034F44C
     /* 24F5B4 0034F434 ECC782AF */   sw        $v0, %gp_rel(D_006679DC)($gp)
@@ -40,20 +40,20 @@ glabel func_0034F3E0
   .L0034F44C:
     /* 24F5CC 0034F44C 2D280002 */  daddu      $a1, $s0, $zero
     /* 24F5D0 0034F450 02000424 */  addiu      $a0, $zero, 0x2
-    /* 24F5D4 0034F454 6CED140C */  jal        func_0053B5B0
+    /* 24F5D4 0034F454 6CED140C */  jal        AddDmacHandler
     /* 24F5D8 0034F458 2D300000 */   daddu     $a2, $zero, $zero
     /* 24F5DC 0034F45C 2D804000 */  daddu      $s0, $v0, $zero
     /* 24F5E0 0034F460 1D001112 */  beq        $s0, $s1, .L0034F4D8
     /* 24F5E4 0034F464 F0C790AF */   sw        $s0, %gp_rel(D_006679E0)($gp)
     /* 24F5E8 0034F468 01000224 */  addiu      $v0, $zero, 0x1
     /* 24F5EC 0034F46C 02000424 */  addiu      $a0, $zero, 0x2
-    /* 24F5F0 0034F470 FAF0140C */  jal        func_0053C3E8
+    /* 24F5F0 0034F470 FAF0140C */  jal        EnableIntc
     /* 24F5F4 0034F474 011182A3 */   sb        $v0, %gp_rel(D_0066C2F1)($gp)
     /* 24F5F8 0034F478 01000424 */  addiu      $a0, $zero, 0x1
-    /* 24F5FC 0034F47C 2EF1140C */  jal        func_0053C4B8
+    /* 24F5FC 0034F47C 2EF1140C */  jal        EnableDmac
     /* 24F600 0034F480 F4C782A3 */   sb        $v0, %gp_rel(D_006679E4)($gp)
     /* 24F604 0034F484 02000424 */  addiu      $a0, $zero, 0x2
-    /* 24F608 0034F488 2EF1140C */  jal        func_0053C4B8
+    /* 24F608 0034F488 2EF1140C */  jal        EnableDmac
     /* 24F60C 0034F48C F5C782A3 */   sb        $v0, %gp_rel(D_006679E5)($gp)
     /* 24F610 0034F490 F6C782A3 */  sb         $v0, %gp_rel(D_006679E6)($gp)
     /* 24F614 0034F494 0010033C */  lui        $v1, (0x10003820 >> 16)

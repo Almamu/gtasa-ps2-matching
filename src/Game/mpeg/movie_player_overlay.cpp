@@ -101,7 +101,7 @@ struct MovieStreamFile;
 
 void MakeCdFileName(char *, const char *);
 extern "C" int printf(const char *, ...);
-extern "C" void func_0089A4B0(const char *);
+extern "C" void initAll(const char *);
 extern "C" int readMpeg(VideoDecoder *, MovieReadRing *, MovieStreamFile *, bool, int);
 extern "C" void termAll();
 extern int D_0066CC58;
@@ -112,7 +112,7 @@ extern "C" void playMovie(const char *filename, bool canSkip, int skipAfterBytes
     char path[128];
     MakeCdFileName(path, filename);
     printf("========================== decode MPEG2 ============= %d ===========\n", D_0066CC58++);
-    func_0089A4B0(path);
+    initAll(path);
     unsigned char *work = reinterpret_cast<unsigned char *>(D_0066CC54);
     readMpeg(reinterpret_cast<VideoDecoder *>(work + 0x672F80),
         reinterpret_cast<MovieReadRing *>(work + 0x58FF00),
@@ -277,4 +277,116 @@ extern "C" int readMpeg(VideoDecoder *video, MovieReadRing *ring, MovieStreamFil
     if (moviePlayerMemory()->useAudio)
         audioDecReset(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673038));
     return 1;
+}
+
+struct MovieThreadParam
+{
+    int status;
+    void (*entry)(void *);
+    void *stack;
+    int stackSize;
+    void *gpReg;
+    int initPriority;
+    int currentPriority;
+    unsigned int attr;
+    unsigned int option;
+    int waitType;
+    int waitId;
+    int wakeupCount;
+};
+
+struct VideoTimestamp;
+struct VideoOutputFrame;
+struct VideoOutputTag;
+struct MpegDecoder;
+struct MpegStreamPacket;
+typedef int (*MovieMpegCallback)(MpegDecoder *, MpegStreamPacket *, void *);
+
+extern "C" int _gp;
+extern "C" void readBufCreate(MovieReadRing *);
+extern "C" int videoDecCreate(VideoDecoder *, unsigned char *, int, void *, void *, int, VideoTimestamp *, int);
+extern "C" int audioDecCreate(AudioDecoder *, unsigned char *, int, int);
+extern "C" int videoDecSetStream(VideoDecoder *, int, int, MovieMpegCallback, void *);
+extern "C" int videoCallback(MpegDecoder *, MpegStreamPacket *, void *);
+extern "C" int pcmCallback(MpegDecoder *, MpegStreamPacket *, void *);
+extern "C" void voBufCreate(VideoOutputBuffer *, VideoOutputFrame *, VideoOutputTag *, int);
+extern "C" void defMain(void *);
+extern "C" void videoDecMain(void *);
+extern "C" int CreateThread(MovieThreadParam *);
+extern "C" int StartThread(int, void *);
+extern "C" int strFileOpen(MovieStreamFile *, const char *);
+extern "C" int AddIntcHandler(int, int (*)(int), int);
+extern "C" int AddDmacHandler(int, int (*)(int), int);
+extern "C" int EnableIntc(int);
+extern "C" int EnableDmac(int);
+extern "C" int func_00899C80(int);
+extern "C" int func_00899EA0(int);
+
+static inline unsigned char *movieWorkBytes()
+{
+    return reinterpret_cast<unsigned char *>(D_0066CC54);
+}
+
+extern "C" void initAll(const char *filename)
+{
+    const int moviePriority = 2;
+    const int gifChannel = 2;
+    const int vblankInterrupt = 2;
+    const int defaultStackSize = 0x800;
+    const int videoStackSize = 0x4000;
+    const int streamVideo = 0;
+    const int streamPcm = 2;
+    const int outputFrames = 2;
+    MovieThreadParam thread;
+
+    *reinterpret_cast<volatile unsigned int *>(0x1000E000) |= 3;
+    *reinterpret_cast<volatile unsigned int *>(0x1000E010) = 1 << gifChannel;
+
+    readBufCreate(reinterpret_cast<MovieReadRing *>(movieWorkBytes() + 0x58FF00));
+    videoDecCreate(reinterpret_cast<VideoDecoder *>(movieWorkBytes() + 0x672F80),
+        movieWorkBytes() + 0x3C5500, 0x1CA200, movieWorkBytes() + 0x5EBF40,
+        movieWorkBytes() + 0x3C44C0, 256, reinterpret_cast<VideoTimestamp *>(movieWorkBytes() + 0x66FF40), 512);
+    audioDecCreate(reinterpret_cast<AudioDecoder *>(movieWorkBytes() + 0x673038), movieWorkBytes() + 0x5DFF40,
+        0xC000, 0x6000);
+
+    videoDecSetStream(reinterpret_cast<VideoDecoder *>(movieWorkBytes() + 0x672F80), streamVideo, 0,
+        videoCallback, movieWorkBytes() + 0x58FF00);
+    if (moviePlayerMemory()->useAudio)
+        videoDecSetStream(reinterpret_cast<VideoDecoder *>(movieWorkBytes() + 0x672F80), streamPcm, 0,
+            pcmCallback, movieWorkBytes() + 0x58FF00);
+
+    unsigned int frameData = reinterpret_cast<unsigned int>(movieWorkBytes() + 0x840);
+    voBufCreate(reinterpret_cast<VideoOutputBuffer *>(movieWorkBytes() + 0x673094),
+        reinterpret_cast<VideoOutputFrame *>((frameData & 0x0FFFFFFF) | 0x20000000),
+        reinterpret_cast<VideoOutputTag *>(movieWorkBytes() + 0x32A840), outputFrames);
+
+    thread.entry = defMain;
+    thread.stack = movieWorkBytes() + 0x58F700;
+    thread.stackSize = defaultStackSize;
+    thread.initPriority = moviePriority;
+    thread.gpReg = &_gp;
+    thread.option = 0;
+    int defaultThread = CreateThread(&thread);
+    moviePlayerMemory()->defaultThread = defaultThread;
+    StartThread(moviePlayerMemory()->defaultThread, 0);
+
+    thread.entry = videoDecMain;
+    thread.stack = movieWorkBytes() + 0x66BF40;
+    thread.stackSize = videoStackSize;
+    thread.initPriority = moviePriority;
+    thread.gpReg = &_gp;
+    thread.option = 0;
+    int videoThread = CreateThread(&thread);
+    moviePlayerMemory()->videoThread = videoThread;
+    StartThread(moviePlayerMemory()->videoThread, movieWorkBytes() + 0x672F80);
+
+    while (!strFileOpen(reinterpret_cast<MovieStreamFile *>(movieWorkBytes() + 0x672F48), filename))
+        printf("Can't Open file %s\n", filename);
+
+    int vblankHandler = AddIntcHandler(vblankInterrupt, func_00899C80, 0);
+    moviePlayerMemory()->vblankHandler = vblankHandler;
+    EnableIntc(vblankInterrupt);
+    int endImageHandler = AddDmacHandler(gifChannel, func_00899EA0, 0);
+    moviePlayerMemory()->endImageHandler = endImageHandler;
+    EnableDmac(gifChannel);
 }

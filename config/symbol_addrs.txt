@@ -1138,3 +1138,6 @@ RemoveDmacHandler = 0x0053B5D0; // type:func
 TerminateThread = 0x0053B6F0; // type:func
 DisableIntc = 0x0053C380; // type:func
 DisableDmac = 0x0053C450; // type:func
+AddDmacHandler = 0x0053B5B0; // type:func
+EnableIntc = 0x0053C3E8; // type:func
+EnableDmac = 0x0053C4B8; // type:func
