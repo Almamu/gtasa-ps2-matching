@@ -3,6 +3,7 @@ matched:
 - CustomPipeAtomicSetup__19CVehiclePipelinePS2FP8RpAtomic
 - CustomPipeMaterialSetup__19CVehiclePipelinePS2FP10RpMaterial
 - SetSkinnedAtomicClipMode__FP8RpAtomicPi
+- SetVehiclePipelineTextureState__FP9RwTexture
 - VehicleEnvMapMeshInstanceTest__FP16rwPS2AllPipeData
 - VehicleEnvMapMeshInstance__FP16rwPS2AllPipeDataPv
 - VehicleEnvMapPostMesh__FP16rwPS2AllPipeData

@@ -210,7 +210,7 @@ glabel func_004FFD30
     /* 400188 00500008 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 40018C 0050000C 201182AF */  sw         $v0, %gp_rel(D_0066C310)($gp)
   .L00500010:
-    /* 400190 00500010 E823140C */  jal        func_00508FA0
+    /* 400190 00500010 E823140C */  jal        SetVehiclePipelineTextureState__FP9RwTexture
     /* 400194 00500014 2D202002 */   daddu     $a0, $s1, $zero
     /* 400198 00500018 13001124 */  addiu      $s1, $zero, 0x13
     /* 40019C 0050001C 01000324 */  addiu      $v1, $zero, 0x1

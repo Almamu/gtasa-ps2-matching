@@ -71,7 +71,7 @@ glabel func_00529D80
     /* 429FE0 00529E60 3C180300 */  dsll32     $v1, $v1, 0
     /* 429FE4 00529E64 25A86200 */  or         $s5, $v1, $v0
   .L00529E68:
-    /* 429FE8 00529E68 E823140C */  jal        func_00508FA0
+    /* 429FE8 00529E68 E823140C */  jal        SetVehiclePipelineTextureState__FP9RwTexture
     /* 429FEC 00529E6C 2D204002 */   daddu     $a0, $s2, $zero
     /* 429FF0 00529E70 03004016 */  bnez       $s2, .L00529E80
     /* 429FF4 00529E74 00000000 */   nop

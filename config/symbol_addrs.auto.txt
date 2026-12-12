@@ -3891,6 +3891,7 @@ RpAtomicSetDefaultPipeline = 0x0038DB18; // type:func
 RpMaterialSetDefaultPipeline = 0x0038DB48; // type:func
 func_0038DBC8 = 0x0038DBC8; // type:func
 func_0038DD38 = 0x0038DD38; // type:func
+func_0038E5F0 = 0x0038E5F0; // type:func
 func_0038FF78 = 0x0038FF78; // type:func
 func_00390330 = 0x00390330; // type:func
 func_00390600 = 0x00390600; // type:func
@@ -8433,6 +8434,7 @@ Delete__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMateria
 New__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_Fv = 0x00508CF0; // type:func
 SetSkinnedAtomicClipMode__FP8RpAtomicPi = 0x00508DA0; // type:func
 func_00508F00 = 0x00508F00; // type:func
+SetVehiclePipelineTextureState__FP9RwTexture = 0x00508FA0; // type:func
 func_005090C0 = 0x005090C0; // type:func
 Init__15InteriorGroup_cFP7CEntityi = 0x005090D0; // type:func
 Exit__15InteriorGroup_cFv = 0x00509170; // type:func

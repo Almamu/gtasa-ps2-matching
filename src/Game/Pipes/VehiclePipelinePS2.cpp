@@ -3,6 +3,7 @@
 #include "CarFXRenderer.h"
 #include "../RwStuff/PS2PDSPipeline.h"
 #include "../RwStuff/PS2MaterialPipeline.h"
+#include "../RwStuff/PS2GSState.h"
 #include <rpadc.h>
 #include <rpskin.h>
 #include <rphanim.h>
@@ -355,4 +356,57 @@ void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode)
 extern "C" RwBool func_005090C0(rwPS2AllPipeData *, const char *)
 {
     return FALSE;
+}
+
+extern "C" void func_0038E5F0(RwTextureFilterMode mode); // Updates the Sky TEX1 filter bits.
+
+static const RwUInt32 SKY_RASTER_PIXEL_FORMAT_MASK = 0x0F00;
+static const long GS_PRIM_TEXTURE_ENABLE = 0x10;
+static const long GS_TEST_ALPHA_ENABLE = 0x01;
+static const long GS_CLAMP_U = 0x01;
+static const long GS_CLAMP_V = 0x04;
+
+static inline RwRaster *GetVehicleTextureRaster(RwTexture *texture)
+{
+    RwRaster *raster = NULL;
+    if (texture)
+        raster = RwTextureGetRaster(texture);
+    return raster;
+}
+
+static inline void SetVehicleTextureSampling(RwTexture *texture)
+{
+    if (texture)
+    {
+        func_0038E5F0(RwTextureGetFilterMode(texture));
+        skyClamp_1 = 0;
+        if (RwTextureGetAddressingU(texture) == rwTEXTUREADDRESSCLAMP)
+            skyClamp_1 |= GS_CLAMP_U;
+        if (RwTextureGetAddressingV(texture) == rwTEXTUREADDRESSCLAMP)
+            skyClamp_1 |= GS_CLAMP_V;
+    }
+}
+
+// The material bridge updates texture sampling and alpha test at 0x00500010. Name invented.
+void SetVehiclePipelineTextureState(RwTexture *texture)
+{
+    if (texture)
+    {
+        RwRaster *raster = GetVehicleTextureRaster(texture);
+        skyAlphaTex = FALSE;
+        if (raster)
+        {
+            const RwUInt32 format = raster->cFormat & (SKY_RASTER_PIXEL_FORMAT_MASK >> 8);
+            skyAlphaTex |= (format == (rwRASTERFORMAT1555 >> 8)) | (format == (rwRASTERFORMAT8888 >> 8));
+        }
+        if (raster)
+            skyPrim_State |= GS_PRIM_TEXTURE_ENABLE;
+        else
+            skyPrim_State &= ~GS_PRIM_TEXTURE_ENABLE;
+        SetVehicleTextureSampling(texture);
+        if (skyAlphaTex)
+            skyTest_1 |= GS_TEST_ALPHA_ENABLE;
+        else
+            skyTest_1 &= ~GS_TEST_ALPHA_ENABLE;
+    }
 }
