@@ -22,8 +22,8 @@ glabel func_0039AB90
     /* 29AD34 0039ABB4 12004014 */  bnez       $v0, .L0039AC00
     /* 29AD38 0039ABB8 2D906000 */   daddu     $s2, $v1, $zero
     /* 29AD3C 0039ABBC 8300083C */  lui        $t0, %hi(D_0082B250)
-    /* 29AD40 0039ABC0 78CA858F */  lw         $a1, %gp_rel(D_00667C68)($gp)
-    /* 29AD44 0039ABC4 7CCA878F */  lw         $a3, %gp_rel(D_00667C6C)($gp)
+    /* 29AD40 0039ABC0 78CA858F */  lw         $a1, %gp_rel(_rpMatFXMaterialDataFreeListBlockSize)($gp)
+    /* 29AD44 0039ABC4 7CCA878F */  lw         $a3, %gp_rel(_rpMatFXMaterialDataFreeListPreallocBlocks)($gp)
     /* 29AD48 0039ABC8 0400093C */  lui        $t1, (0x40120 >> 16)
     /* 29AD4C 0039ABCC 50B20825 */  addiu      $t0, $t0, %lo(D_0082B250)
     /* 29AD50 0039ABD0 90000424 */  addiu      $a0, $zero, 0x90

@@ -975,6 +975,13 @@ ADCWorldSectorConvertStrips = 0x0048D5E0; // type:func (invented name)
 func_0048D6A0 = 0x0048D6A0; // type:func
 ADCWorldSectorGetFlags = 0x0048D6C8; // type:func (invented name)
 
+// RenderWare MatFX effect setup.
+RpMatFXMaterialDataSetFreeListCreateParams__Fii = 0x00399FF8; // type:func
+RpMatFXAtomicEnableEffects__FP8RpAtomic = 0x0039A008; // type:func
+RpMatFXAtomicQueryEffects__FP8RpAtomic = 0x0039A068; // type:func
+RpMatFXWorldSectorEnableEffects__FP13RpWorldSector = 0x0039A078; // type:func
+RpMatFXWorldSectorQueryEffects__FP13RpWorldSector = 0x0039A0D8; // type:func
+
 // RenderWare camera streaming.
 RwCameraStreamRead = 0x0033ACC8; // type:func
 RwCameraRegisterPluginStream = 0x0033ADE0; // type:func

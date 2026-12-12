@@ -10,7 +10,7 @@
 nonmatching func_0039ADB8, 0x14
 
 glabel func_0039ADB8
-    /* 29AF38 0039ADB8 74CA838F */  lw         $v1, %gp_rel(D_00667C64)($gp)
+    /* 29AF38 0039ADB8 74CA838F */  lw         $v1, %gp_rel(MatFXWorldSectorDataOffset)($gp)
     /* 29AF3C 0039ADBC 2D108000 */  daddu      $v0, $a0, $zero
     /* 29AF40 0039ADC0 21208300 */  addu       $a0, $a0, $v1
     /* 29AF44 0039ADC4 0800E003 */  jr         $ra

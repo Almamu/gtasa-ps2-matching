@@ -11,7 +11,7 @@ nonmatching func_0039AD10, 0x30
 
 glabel func_0039AD10
     /* 29AE90 0039AD10 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 29AE94 0039AD14 70CA828F */  lw         $v0, %gp_rel(D_00667C60)($gp)
+    /* 29AE94 0039AD14 70CA828F */  lw         $v0, %gp_rel(MatFXAtomicDataOffset)($gp)
     /* 29AE98 0039AD18 1000BFFF */  sd         $ra, 0x10($sp)
     /* 29AE9C 0039AD1C 2D28A003 */  daddu      $a1, $sp, $zero
     /* 29AEA0 0039AD20 2130C200 */  addu       $a2, $a2, $v0

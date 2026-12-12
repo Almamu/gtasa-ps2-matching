@@ -50,7 +50,7 @@ glabel RpMatFXPluginAttach__Fv
     /* 299D1C 00399B9C 36E70D0C */  jal        RpAtomicRegisterPlugin
     /* 299D20 00399BA0 20010524 */   addiu     $a1, $zero, 0x120
     /* 299D24 00399BA4 20004004 */  bltz       $v0, .L00399C28
-    /* 299D28 00399BA8 70CA82AF */   sw        $v0, %gp_rel(D_00667C60)($gp)
+    /* 299D28 00399BA8 70CA82AF */   sw        $v0, %gp_rel(MatFXAtomicDataOffset)($gp)
     /* 299D2C 00399BAC 3A00053C */  lui        $a1, %hi(func_0039AD40)
     /* 299D30 00399BB0 3A00063C */  lui        $a2, %hi(func_0039AD10)
     /* 299D34 00399BB4 3A00073C */  lui        $a3, %hi(func_0039ADA0)
@@ -70,7 +70,7 @@ glabel RpMatFXPluginAttach__Fv
     /* 299D6C 00399BEC 06220E0C */  jal        RpWorldSectorRegisterPlugin
     /* 299D70 00399BF0 20010524 */   addiu     $a1, $zero, 0x120
     /* 299D74 00399BF4 0C004004 */  bltz       $v0, .L00399C28
-    /* 299D78 00399BF8 74CA82AF */   sw        $v0, %gp_rel(D_00667C64)($gp)
+    /* 299D78 00399BF8 74CA82AF */   sw        $v0, %gp_rel(MatFXWorldSectorDataOffset)($gp)
     /* 299D7C 00399BFC 3A00053C */  lui        $a1, %hi(func_0039AE40)
     /* 299D80 00399C00 3A00063C */  lui        $a2, %hi(func_0039AE10)
     /* 299D84 00399C04 3A00073C */  lui        $a3, %hi(func_0039AEA0)

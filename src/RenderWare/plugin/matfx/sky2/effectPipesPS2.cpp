@@ -1,5 +1,5 @@
 #include "Game/RwStuff/PS2PDSPipeline.h"
-#include <rpworld.h>
+#include <rpmatfx.h>
 
 extern "C" RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
 extern "C" RwTexture *func_00399698(const RwTexture *baseTexture, const RwTexture *effectTexture);
@@ -24,4 +24,97 @@ extern "C" RpWorldSector *_rpMatFXPipelineWorldSectorSetup(RpWorldSector *worldS
 extern "C" RwTexture *_rpMatFXSetupBumpMapTexture(const RwTexture *baseTexture, const RwTexture *effectTexture)
 {
     return func_00399698(baseTexture, effectTexture);
+}
+
+extern RwInt32 _rpMatFXMaterialDataFreeListBlockSize;
+extern RwInt32 _rpMatFXMaterialDataFreeListPreallocBlocks;
+extern RwInt32 MatFXAtomicDataOffset;
+extern RwInt32 MatFXWorldSectorDataOffset;
+
+static const RwUInt32 MATFX_ATOMIC_PIPELINE = 0x1100D;
+static const RwUInt32 MATFX_ATOMIC_UV2_PIPELINE = 0x1100E;
+
+namespace
+{
+
+struct MatFXAtomicData
+{
+    RwBool enabled;
+};
+
+struct MatFXWorldSectorData
+{
+    RwBool enabled;
+};
+
+#define MATFXATOMICGETDATA(atomic) RWPLUGINOFFSET(MatFXAtomicData, atomic, MatFXAtomicDataOffset)
+#define MATFXWORLDSECTORGETDATA(sector) RWPLUGINOFFSET(MatFXWorldSectorData, sector, MatFXWorldSectorDataOffset)
+
+} // namespace
+
+extern "C" RpAtomic *_rpMatFXPipelineAtomicSetup(RpAtomic *atomic)
+{
+    RpGeometry *geometry = atomic->geometry;
+    RxPipeline *pipeline;
+    if (geometry->flags & rpGEOMETRYTEXTURED2)
+        pipeline = GetPS2Pipeline(MATFX_ATOMIC_UV2_PIPELINE);
+    else
+        pipeline = GetPS2Pipeline(MATFX_ATOMIC_PIPELINE);
+
+    atomic->pipeline = pipeline;
+    return atomic;
+}
+
+void RpMatFXMaterialDataSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
+{
+    _rpMatFXMaterialDataFreeListBlockSize = blockSize;
+    _rpMatFXMaterialDataFreeListPreallocBlocks = numBlocksToPrealloc;
+}
+
+RpAtomic *RpMatFXAtomicEnableEffects(RpAtomic *atomic)
+{
+    MatFXAtomicData *atomicData;
+
+    atomicData = MATFXATOMICGETDATA(atomic);
+
+    if (!atomicData->enabled)
+    {
+        if (!_rpMatFXPipelineAtomicSetup(atomic))
+            return NULL;
+
+        atomicData->enabled = TRUE;
+    }
+
+    return atomic;
+}
+
+RwBool RpMatFXAtomicQueryEffects(RpAtomic *atomic)
+{
+    MatFXAtomicData *atomicData = MATFXATOMICGETDATA(atomic);
+
+    return atomicData->enabled;
+}
+
+RpWorldSector *RpMatFXWorldSectorEnableEffects(RpWorldSector *worldSector)
+{
+    MatFXWorldSectorData *worldSectorData;
+
+    worldSectorData = MATFXWORLDSECTORGETDATA(worldSector);
+
+    if (!worldSectorData->enabled)
+    {
+        if (!_rpMatFXPipelineWorldSectorSetup(worldSector))
+            return NULL;
+
+        worldSectorData->enabled = TRUE;
+    }
+
+    return worldSector;
+}
+
+RwBool RpMatFXWorldSectorQueryEffects(RpWorldSector *worldSector)
+{
+    MatFXWorldSectorData *worldSectorData = MATFXWORLDSECTORGETDATA(worldSector);
+
+    return worldSectorData->enabled;
 }

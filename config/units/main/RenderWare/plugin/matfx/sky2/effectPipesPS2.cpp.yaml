@@ -1,5 +1,11 @@
 src: src/RenderWare/plugin/matfx/sky2/effectPipesPS2.cpp
 compiler: ee-gcc2.95.3-136
 matched:
+- RpMatFXAtomicEnableEffects__FP8RpAtomic
+- RpMatFXAtomicQueryEffects__FP8RpAtomic
+- RpMatFXMaterialDataSetFreeListCreateParams__Fii
+- RpMatFXWorldSectorEnableEffects__FP13RpWorldSector
+- RpMatFXWorldSectorQueryEffects__FP13RpWorldSector
+- _rpMatFXPipelineAtomicSetup
 - _rpMatFXPipelineWorldSectorSetup
 - _rpMatFXSetupBumpMapTexture
