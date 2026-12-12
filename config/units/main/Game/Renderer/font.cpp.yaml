@@ -36,6 +36,7 @@ matched:
 - SetSlantRefPoint__5CFontFff
 - SetSlant__5CFontFf
 - SetWrapx__5CFontFf
+- Shutdown__5CFontFv
 constants:
   LoadFontValues__5CFontFv+0x4: 0x00666DD8
   LoadFontValues__5CFontFv+0x38: 0x005FE9D0
@@ -52,5 +53,7 @@ constants:
   LoadFontValues__5CFontFv+0x250: 0x005FEA40
   LoadFontValues__5CFontFv+0x274: 0x00666DF8
   ParseToken__5CFontFPcR5CRGBAUcPc+0x34: 0x0064D500
+  Shutdown__5CFontFv+0x50: 0x00666E00
+  Shutdown__5CFontFv+0x60: 0x00666E08
   fontBuffer: 0x007C2670
   pFontBufferPosn: 0x0066BCF8

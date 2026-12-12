@@ -1,0 +1,13 @@
+src: src/Game/jpeg/jpeg_huff_encoder_overlay.cpp
+matched:
+- count_one_block
+- emit_bits
+- emit_restart
+- encode_mcu_gather
+- encode_mcu_huff
+- encode_one_block
+- finish_pass_gather
+- finish_pass_huff
+- func_00891610
+- jpeg_make_c_derived_tbl
+- start_pass_huff_encoder
