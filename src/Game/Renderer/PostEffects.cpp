@@ -455,6 +455,48 @@ void CPostEffects::ImmediateModeRenderStatesReStore()
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)ms_imf.textureFilter);
 }
 
+// Inferred names. The exterior test reads the enable flag at 0x005138BC.
+// The pass selects the green mask at 0x00513A7C and reads the offset and padding at 0x00513AC0.
+bool8 gWorldFilterEnabled = true;
+int32 gWorldFilterPadding = 1;
+bool8 gPostWorldFilterGreenMask;
+int32 gPostWorldFilterScreenOffset;
+
+static inline bool ShouldRenderWorldFilter()
+{
+    if (!gWorldFilterEnabled)
+        return false;
+    if (CGame::currArea != AREA_MAIN_MAP || FindPlayerPed()->GetAreaCode() != AREA_MAIN_MAP)
+        return false;
+    return true;
+}
+
+void RenderPostWorldFilter()
+{
+    if (ShouldRenderWorldFilter())
+    {
+        CPostEffects::ImmediateModeRenderStatesStore();
+        CPostEffects::ImmediateModeRenderStatesSet();
+
+        int32 red, green, blue, alpha;
+        alpha = blue = green = red = 255;
+        if (!gPostWorldFilterGreenMask)
+            RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+        else
+        {
+            red = 0;
+            blue = 0;
+        }
+
+        CPostEffects::DrawQuad(gPostWorldFilterScreenOffset, gPostWorldFilterScreenOffset,
+                               CPostEffects::ms_imf.sizeDrawBufferX + gWorldFilterPadding,
+                               CPostEffects::ms_imf.sizeDrawBufferY + gWorldFilterPadding,
+                               red, green, blue, alpha, CPostEffects::ms_imf.pRasterDrawBuffer);
+
+        CPostEffects::ImmediateModeRenderStatesReStore();
+    }
+}
+
 void CPostEffects::DrawQuad(RwReal xPos, RwReal yPos, RwReal xSize, RwReal ySize, RwUInt8 r, RwUInt8 g, RwUInt8 b,
                             RwUInt8 a, RwRaster *pRaster)
 {

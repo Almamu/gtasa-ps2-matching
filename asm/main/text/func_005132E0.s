@@ -175,7 +175,7 @@ glabel RenderPreWorldFilter__Fv
     /* 4136E8 00513568 09000424 */   addiu     $a0, $zero, 0x9
     /* 4136EC 0051356C 00000000 */  nop
   .L00513570:
-    /* 4136F0 00513570 ECD38393 */  lbu        $v1, %gp_rel(D_006685DC)($gp)
+    /* 4136F0 00513570 ECD38393 */  lbu        $v1, %gp_rel(gWorldFilterEnabled)($gp)
     /* 4136F4 00513574 04006014 */  bnez       $v1, .L00513588
     /* 4136F8 00513578 2D180000 */   daddu     $v1, $zero, $zero
     /* 4136FC 0051357C 0E000010 */  b          .L005135B8

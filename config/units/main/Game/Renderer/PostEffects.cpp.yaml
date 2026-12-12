@@ -16,6 +16,7 @@ matched:
 - Initialise__12CPostEffectsFv
 - IsVisionFXActive__12CPostEffectsFv
 - NightVisionSetLights__12CPostEffectsFv
+- RenderPostWorldFilter__Fv
 - ScriptDarknessFilterSwitch__12CPostEffectsFbi
 - ScriptHeatHazeFXSwitch__12CPostEffectsFb
 - ScriptInfraredVisionSwitch__12CPostEffectsFb
