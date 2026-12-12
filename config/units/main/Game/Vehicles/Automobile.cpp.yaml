@@ -98,6 +98,7 @@ matched:
 - TowTruckControl__11CAutomobileFv
 - UpdateMovingCollision__11CAutomobileFf
 - __ct__11CAutomobileFiUcUc
+- __ct__9CColPointFv
 - __dt__11CAutomobileFv
 - __dt__28CEventVehicleDamageCollisionFv
 - dmgDrawCarCollidingParticles__11CAutomobileFRC7CVectorf11eWeaponType

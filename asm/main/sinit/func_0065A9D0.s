@@ -12,10 +12,10 @@ nonmatching func_0065A9D0, 0x64
 glabel func_0065A9D0
     /* 55AB50 0065A9D0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 55AB54 0065A9D4 8500043C */  lui        $a0, %hi(D_00857570)
-    /* 55AB58 0065A9D8 1600053C */  lui        $a1, %hi(func_0015ECC0)
+    /* 55AB58 0065A9D8 1600053C */  lui        $a1, %hi(__ct__9CColPointFv)
     /* 55AB5C 0065A9DC 0000BFFF */  sd         $ra, 0x0($sp)
     /* 55AB60 0065A9E0 70758424 */  addiu      $a0, $a0, %lo(D_00857570)
-    /* 55AB64 0065A9E4 C0ECA524 */  addiu      $a1, $a1, %lo(func_0015ECC0)
+    /* 55AB64 0065A9E4 C0ECA524 */  addiu      $a1, $a1, %lo(__ct__9CColPointFv)
     /* 55AB68 0065A9E8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55AB6C 0065A9EC 30000724 */  addiu      $a3, $zero, 0x30
     /* 55AB70 0065A9F0 1859150C */  jal        __construct_array
