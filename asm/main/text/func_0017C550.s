@@ -469,7 +469,7 @@ glabel DoHeadLightBeam__8CVehicleFiR7CMatrixUc
     /* 7CDC0 0017CC40 8400A3E7 */  swc1       $f3, 0x84($sp)
     /* 7CDC4 0017CC44 8800A2E7 */  swc1       $f2, 0x88($sp)
     /* 7CDC8 0017CC48 8C00A1E7 */  swc1       $f1, 0x8C($sp)
-    /* 7CDCC 0017CC4C 2C130F0C */  jal        func_003C4CB0
+    /* 7CDCC 0017CC4C 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 7CDD0 0017CC50 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* 7CDD4 0017CC54 B000A3C7 */  lwc1       $f3, 0xB0($sp)
     /* 7CDD8 0017CC58 4902A293 */  lbu        $v0, 0x249($sp)
@@ -498,7 +498,7 @@ glabel DoHeadLightBeam__8CVehicleFiR7CMatrixUc
     /* 7CE34 0017CCB4 8400A3E7 */  swc1       $f3, 0x84($sp)
     /* 7CE38 0017CCB8 8800A2E7 */  swc1       $f2, 0x88($sp)
     /* 7CE3C 0017CCBC 8C00A1E7 */  swc1       $f1, 0x8C($sp)
-    /* 7CE40 0017CCC0 2C130F0C */  jal        func_003C4CB0
+    /* 7CE40 0017CCC0 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 7CE44 0017CCC4 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* 7CE48 0017CCC8 BC00A3C7 */  lwc1       $f3, 0xBC($sp)
     /* 7CE4C 0017CCCC 4A02A293 */  lbu        $v0, 0x24A($sp)
@@ -527,7 +527,7 @@ glabel DoHeadLightBeam__8CVehicleFiR7CMatrixUc
     /* 7CEA8 0017CD28 8400A3E7 */  swc1       $f3, 0x84($sp)
     /* 7CEAC 0017CD2C 8800A2E7 */  swc1       $f2, 0x88($sp)
     /* 7CEB0 0017CD30 8C00A1E7 */  swc1       $f1, 0x8C($sp)
-    /* 7CEB4 0017CD34 2C130F0C */  jal        func_003C4CB0
+    /* 7CEB4 0017CD34 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 7CEB8 0017CD38 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* 7CEBC 0017CD3C A400A3C7 */  lwc1       $f3, 0xA4($sp)
     /* 7CEC0 0017CD40 4802A293 */  lbu        $v0, 0x248($sp)
@@ -556,7 +556,7 @@ glabel DoHeadLightBeam__8CVehicleFiR7CMatrixUc
     /* 7CF1C 0017CD9C 8400A3E7 */  swc1       $f3, 0x84($sp)
     /* 7CF20 0017CDA0 8800A2E7 */  swc1       $f2, 0x88($sp)
     /* 7CF24 0017CDA4 8C00A1E7 */  swc1       $f1, 0x8C($sp)
-    /* 7CF28 0017CDA8 2C130F0C */  jal        func_003C4CB0
+    /* 7CF28 0017CDA8 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 7CF2C 0017CDAC 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* 7CF30 0017CDB0 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 7CF34 0017CDB4 00000000 */   nop

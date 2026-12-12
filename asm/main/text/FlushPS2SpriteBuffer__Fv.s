@@ -10,8 +10,8 @@
 nonmatching FlushPS2SpriteBuffer__Fv, 0xC
 
 glabel FlushPS2SpriteBuffer__Fv
-    /* 2C5010 003C4E90 8300043C */  lui        $a0, %hi(D_00836270)
-    /* 2C5014 003C4E94 B0130F08 */  j          func_003C4EC0
-    /* 2C5018 003C4E98 70628424 */   addiu     $a0, $a0, %lo(D_00836270)
+    /* 2C5010 003C4E90 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
+    /* 2C5014 003C4E94 B0130F08 */  j          Flush__15PS2SpriteBufferFv
+    /* 2C5018 003C4E98 70628424 */   addiu     $a0, $a0, %lo(gPS2SpriteBuffer)
 endlabel FlushPS2SpriteBuffer__Fv
     /* 2C501C 003C4E9C 00000000 */  nop

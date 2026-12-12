@@ -36,17 +36,17 @@ glabel func_003C4880
     /* 2C4A5C 003C48DC 42250146 */  mul.s      $f21, $f4, $f1
     /* 2C4A60 003C48E0 2F004011 */  beqz       $t2, .L003C49A0
     /* 2C4A64 003C48E4 02250046 */   mul.s     $f20, $f4, $f0
-    /* 2C4A68 003C48E8 8300043C */  lui        $a0, %hi(D_00836270)
+    /* 2C4A68 003C48E8 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
     /* 2C4A6C 003C48EC 05000524 */  addiu      $a1, $zero, 0x5
-    /* 2C4A70 003C48F0 60140F0C */  jal        func_003C5180
-    /* 2C4A74 003C48F4 70628424 */   addiu     $a0, $a0, %lo(D_00836270)
-    /* 2C4A78 003C48F8 8300043C */  lui        $a0, %hi(D_00836270)
+    /* 2C4A70 003C48F0 60140F0C */  jal        SetMode__15PS2SpriteBufferFi
+    /* 2C4A74 003C48F4 70628424 */   addiu     $a0, $a0, %lo(gPS2SpriteBuffer)
+    /* 2C4A78 003C48F8 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
     /* 2C4A7C 003C48FC 01000524 */  addiu      $a1, $zero, 0x1
-    /* 2C4A80 003C4900 38140F0C */  jal        func_003C50E0
-    /* 2C4A84 003C4904 70628424 */   addiu     $a0, $a0, %lo(D_00836270)
+    /* 2C4A80 003C4900 38140F0C */  jal        ReserveCorners__15PS2SpriteBufferFi
+    /* 2C4A84 003C4904 70628424 */   addiu     $a0, $a0, %lo(gPS2SpriteBuffer)
     /* 2C4A88 003C4908 000080C6 */  lwc1       $f0, 0x0($s4)
-    /* 2C4A8C 003C490C 8300043C */  lui        $a0, %hi(D_00836270)
-    /* 2C4A90 003C4910 70628424 */  addiu      $a0, $a0, %lo(D_00836270)
+    /* 2C4A8C 003C490C 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
+    /* 2C4A90 003C4910 70628424 */  addiu      $a0, $a0, %lo(gPS2SpriteBuffer)
     /* 2C4A94 003C4914 05000524 */  addiu      $a1, $zero, 0x5
     /* 2C4A98 003C4918 01000624 */  addiu      $a2, $zero, 0x1
     /* 2C4A9C 003C491C 000040E4 */  swc1       $f0, 0x0($v0)
@@ -77,7 +77,7 @@ glabel func_003C4880
     /* 2C4B00 003C4980 02000392 */  lbu        $v1, 0x2($s0)
     /* 2C4B04 003C4984 520043A0 */  sb         $v1, 0x52($v0)
     /* 2C4B08 003C4988 03000392 */  lbu        $v1, 0x3($s0)
-    /* 2C4B0C 003C498C 74140F0C */  jal        func_003C51D0
+    /* 2C4B0C 003C498C 74140F0C */  jal        Commit__15PS2SpriteBufferFii
     /* 2C4B10 003C4990 530043A0 */   sb        $v1, 0x53($v0)
     /* 2C4B14 003C4994 3C000010 */  b          .L003C4A88
     /* 2C4B18 003C4998 00000000 */   nop
@@ -99,18 +99,18 @@ glabel func_003C4880
     /* 2C4B50 003C49D0 04001124 */  addiu      $s1, $zero, 0x4
     /* 2C4B54 003C49D4 00000000 */  nop
   .L003C49D8:
-    /* 2C4B58 003C49D8 8300043C */  lui        $a0, %hi(D_00836270)
-    /* 2C4B5C 003C49DC 70628424 */  addiu      $a0, $a0, %lo(D_00836270)
-    /* 2C4B60 003C49E0 60140F0C */  jal        func_003C5180
+    /* 2C4B58 003C49D8 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
+    /* 2C4B5C 003C49DC 70628424 */  addiu      $a0, $a0, %lo(gPS2SpriteBuffer)
+    /* 2C4B60 003C49E0 60140F0C */  jal        SetMode__15PS2SpriteBufferFi
     /* 2C4B64 003C49E4 2D282002 */   daddu     $a1, $s1, $zero
-    /* 2C4B68 003C49E8 8300043C */  lui        $a0, %hi(D_00836270)
+    /* 2C4B68 003C49E8 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
     /* 2C4B6C 003C49EC 01000524 */  addiu      $a1, $zero, 0x1
-    /* 2C4B70 003C49F0 24140F0C */  jal        func_003C5090
-    /* 2C4B74 003C49F4 70628424 */   addiu     $a0, $a0, %lo(D_00836270)
+    /* 2C4B70 003C49F0 24140F0C */  jal        ReserveQuads__15PS2SpriteBufferFi
+    /* 2C4B74 003C49F4 70628424 */   addiu     $a0, $a0, %lo(gPS2SpriteBuffer)
     /* 2C4B78 003C49F8 000080C6 */  lwc1       $f0, 0x0($s4)
-    /* 2C4B7C 003C49FC 8300043C */  lui        $a0, %hi(D_00836270)
+    /* 2C4B7C 003C49FC 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
     /* 2C4B80 003C4A00 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2C4B84 003C4A04 70628424 */  addiu      $a0, $a0, %lo(D_00836270)
+    /* 2C4B84 003C4A04 70628424 */  addiu      $a0, $a0, %lo(gPS2SpriteBuffer)
     /* 2C4B88 003C4A08 01000624 */  addiu      $a2, $zero, 0x1
     /* 2C4B8C 003C4A0C 000040E4 */  swc1       $f0, 0x0($v0)
     /* 2C4B90 003C4A10 040080C6 */  lwc1       $f0, 0x4($s4)
@@ -140,7 +140,7 @@ glabel func_003C4880
     /* 2C4BF0 003C4A70 02000392 */  lbu        $v1, 0x2($s0)
     /* 2C4BF4 003C4A74 420043A0 */  sb         $v1, 0x42($v0)
     /* 2C4BF8 003C4A78 03000392 */  lbu        $v1, 0x3($s0)
-    /* 2C4BFC 003C4A7C 74140F0C */  jal        func_003C51D0
+    /* 2C4BFC 003C4A7C 74140F0C */  jal        Commit__15PS2SpriteBufferFii
     /* 2C4C00 003C4A80 430043A0 */   sb        $v1, 0x43($v0)
     /* 2C4C04 003C4A84 00000000 */  nop
   .L003C4A88:
