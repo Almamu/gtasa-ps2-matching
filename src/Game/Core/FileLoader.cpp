@@ -241,44 +241,47 @@ bool CFileLoader::LoadClumpFile(RwStream *pStream, uint32 index)
         {
             pClump = RpClumpStreamRead(pStream);
 
-            if (pClump == NULL)
+            if (pClump)
+            {
+                RwFrame *pNewFrame = _rwFrameCloneAndLinkClones(RpClumpGetFrame(pClump));
+                RwFrameAddChild(pRootFrame, pNewFrame);
+                RpClumpForAllAtomics(pClump, ClumpAtomicCloneAndAttach, pRootClump);
+                RpClumpDestroy(pClump);
+            }
+            else
                 return false;
-
-            RwFrame *pNewFrame = _rwFrameCloneAndLinkClones(RpClumpGetFrame(pClump));
-            RwFrameAddChild(pRootFrame, pNewFrame);
-            RpClumpForAllAtomics(pClump, ClumpAtomicCloneAndAttach, pRootClump);
-
-            RpClumpDestroy(pClump);
         }
 
         pModelInfo->SetClump(pRootClump);
     }
     else
     {
-        if (!RwStreamFindChunk(pStream, rwID_CLUMP, NULL, NULL))
-            return false;
-
-        if (bIsVehicle)
+        if (RwStreamFindChunk(pStream, rwID_CLUMP, NULL, NULL))
         {
-            CCollisionPlugin::SetModelInfo(pModelInfo);
-            CVehicleModelInfo::UseCommonVehicleTexDicationary();
-        }
+            if (bIsVehicle)
+            {
+                CCollisionPlugin::SetModelInfo(pModelInfo);
+                CVehicleModelInfo::UseCommonVehicleTexDicationary();
+            }
 
-        pClump = RpClumpStreamRead(pStream);
+            pClump = RpClumpStreamRead(pStream);
 
-        if (bIsVehicle)
-        {
-            CCollisionPlugin::SetModelInfo(NULL);
-            CVehicleModelInfo::StopUsingCommonVehicleTexDicationary();
-        }
+            if (bIsVehicle)
+            {
+                CCollisionPlugin::SetModelInfo(NULL);
+                CVehicleModelInfo::StopUsingCommonVehicleTexDicationary();
+            }
 
-        if (pClump)
-        {
-            pModelInfo->SetClump(pClump);
+            if (pClump)
+            {
+                pModelInfo->SetClump(pClump);
 
-            // model 508, the Journey in vehicles.ide (model ids stay numbers for now)
-            if (index == 508)
-                ((CVehicleModelInfo *)pModelInfo)->SetNumberOfDoors(2);
+                // model 508, the Journey in vehicles.ide (model ids stay numbers for now)
+                if (index == 508)
+                    ((CVehicleModelInfo *)pModelInfo)->SetNumberOfDoors(2);
+            }
+            else
+                return false;
         }
         else
             return false;

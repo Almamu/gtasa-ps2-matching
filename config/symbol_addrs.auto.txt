@@ -3587,6 +3587,7 @@ RwFrameUpdateObjects = 0x0033F970; // type:func
 RwFrameCreate = 0x0033F9E0; // type:func
 RwFrameDestroy = 0x0033FB10; // type:func
 RwFrameRegisterPlugin = 0x0033FD00; // type:func
+_rwFrameCloneAndLinkClones = 0x0033FD78; // type:func
 RwRasterCreate = 0x00342E90; // type:func
 RwRasterDestroy = 0x00342F90; // type:func
 RwRasterLock = 0x003433E0; // type:func

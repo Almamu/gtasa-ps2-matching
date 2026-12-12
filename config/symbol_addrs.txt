@@ -165,6 +165,8 @@ __ct__9CColPointFv = 0x0015ECC0; // type:func
 SetDisplayOffset__Fii = 0x00512340; // type:func
 // The point-light array initializer passes this constructor at 0x00659938.
 __ct__21CRegisteredPointLightFv = 0x002A54A0; // type:func
+// The stream loader and its atomic clone callback in FileLoader.cpp.
+LoadClumpFile__11CFileLoaderFP8RwStreamUi = 0x003C76E0; // type:func
 // door.cpp's; CAutomobile::ProcessSwingingDoor (0x14FA60) calls it
 Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector = 0x00162F10; // type:func
 // The memory manager calls this constructor for its three heaps (0x00657F0C).

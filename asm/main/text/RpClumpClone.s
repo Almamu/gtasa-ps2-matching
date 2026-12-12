@@ -21,7 +21,7 @@ glabel RpClumpClone
     /* 279890 00379710 2A004010 */  beqz       $v0, .L003797BC
     /* 279894 00379714 0400A2AF */   sw        $v0, 0x4($sp)
     /* 279898 00379718 0000A28F */  lw         $v0, 0x0($sp)
-    /* 27989C 0037971C 5EFF0C0C */  jal        func_0033FD78
+    /* 27989C 0037971C 5EFF0C0C */  jal        _rwFrameCloneAndLinkClones
     /* 2798A0 00379720 0400448C */   lw        $a0, 0x4($v0)
     /* 2798A4 00379724 0400A48F */  lw         $a0, 0x4($sp)
     /* 2798A8 00379728 22004010 */  beqz       $v0, .L003797B4
