@@ -198,6 +198,7 @@ RenderPostWorldFilter__Fv = 0x005138A0; // type:func (invented name)
 RenderSeaBedSegment__11CWaterLevelFiiffff = 0x00182280; // type:func
 RenderDetailedSeaBedSegment__11CWaterLevelFiiffff = 0x001824B0; // type:func
 RenderBoatWakes__11CWaterLevelFv = 0x001893C0; // type:func
+RenderWakeSegment__11CWaterLevelFR9CVector2DR9CVector2DR9CVector2DR9CVector2DRfRfRfRfRf = 0x00189A20; // type:func
 RenderWater__11CWaterLevelFv = 0x00182850; // type:func
 RenderStaticShadows__8CShadowsFv = 0x00117700; // type:func
 RenderStoredShadows__8CShadowsFv = 0x00116180; // type:func
