@@ -190,3 +190,8 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+
+// The BMX hop routine updates the crouch animation and installs the launch callback.
+ProcessBunnyHop__4CBmxFv = 0x003DCDA0; // type:func
+// The BMX rider animation override updates the pedalling and crank animation state.
+ProcessDrivingAnims__4CBmxFP4CPedUc = 0x003DC280; // type:func
