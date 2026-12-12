@@ -23,12 +23,12 @@ glabel CreateShadow__15CCutsceneObjectFv
     /* 2A38 008903B8 00000000 */   nop
     /* 2A3C 008903BC 04004010 */  beqz       $v0, .L008903D0
     /* 2A40 008903C0 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2A44 008903C4 9046220C */  jal        func_00891A40
+    /* 2A44 008903C4 9046220C */  jal        __ct__15CCutsceneShadowFv
     /* 2A48 008903C8 00000000 */   nop
     /* 2A4C 008903CC 00000000 */  nop
   .L008903D0:
     /* 2A50 008903D0 780102AE */  sw         $v0, 0x178($s0)
-    /* 2A54 008903D4 4C48220C */  jal        func_00892130
+    /* 2A54 008903D4 4C48220C */  jal        IsCreated__15CCutsceneShadowCFv
     /* 2A58 008903D8 7801048E */   lw        $a0, 0x178($s0)
     /* 2A5C 008903DC 08004014 */  bnez       $v0, .L00890400
     /* 2A60 008903E0 00000000 */   nop

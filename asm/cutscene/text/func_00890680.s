@@ -108,11 +108,11 @@ glabel func_00890680
     /* 2E64 008907E4 7801248E */  lw         $a0, 0x178($s1)
     /* 2E68 008907E8 25008010 */  beqz       $a0, .L00890880
     /* 2E6C 008907EC 00000000 */   nop
-    /* 2E70 008907F0 4C48220C */  jal        func_00892130
+    /* 2E70 008907F0 4C48220C */  jal        IsCreated__15CCutsceneShadowCFv
     /* 2E74 008907F4 00000000 */   nop
     /* 2E78 008907F8 03004010 */  beqz       $v0, .L00890808
     /* 2E7C 008907FC 00000000 */   nop
-    /* 2E80 00890800 1849220C */  jal        func_00892460
+    /* 2E80 00890800 1849220C */  jal        Update__15CCutsceneShadowFv
     /* 2E84 00890804 7801248E */   lw        $a0, 0x178($s1)
   .L00890808:
     /* 2E88 00890808 F408898F */  lw         $t1, 0x8F4($gp) /* Failed to symbolize address 0x0066BAE4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

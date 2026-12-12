@@ -62,7 +62,7 @@ glabel func_0033ACC8
     /* 23AF0C 0033AD8C 1800A0C7 */  lwc1       $f0, 0x18($sp)
     /* 23AF10 0033AD90 2D200002 */  daddu      $a0, $s0, $zero
     /* 23AF14 0033AD94 1C00A58F */  lw         $a1, 0x1C($sp)
-    /* 23AF18 0033AD98 C6F60C0C */  jal        func_0033DB18
+    /* 23AF18 0033AD98 C6F60C0C */  jal        RwCameraSetProjection
     /* 23AF1C 0033AD9C 880000E6 */   swc1      $f0, 0x88($s0)
     /* 23AF20 0033ADA0 0A000010 */  b          .L0033ADCC
     /* 23AF24 0033ADA4 2D100002 */   daddu     $v0, $s0, $zero
