@@ -1,0 +1,13 @@
+src: src/Game/jpeg/jpeg_decompress_overlay.cpp
+matched:
+- default_decompress_parms
+- jpeg_CreateDecompress__FP22jpeg_decompress_structiUi
+- jpeg_consume_input
+- jpeg_destroy_decompress__FP22jpeg_decompress_struct
+- jpeg_finish_decompress__FP22jpeg_decompress_struct
+- jpeg_read_header__FP22jpeg_decompress_structUc
+- jpeg_read_scanlines__FP22jpeg_decompress_structPPUcUi
+- jpeg_start_decompress__FP22jpeg_decompress_struct
+- output_pass_setup
+constants:
+  jpeg_consume_input+0x28: 0x008A2900
