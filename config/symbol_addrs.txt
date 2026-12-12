@@ -75,12 +75,6 @@ D_00667C84 = 0x00667C84;
 // its asm file
 D_00663DB0 = 0x00663DB0;
 
-
-// The integer overload forwards its wave parameters to CalculateWavesOnlyForCoordinate.
-AddWaveToResult__11CWaterLevelFiiPfff = 0x00180D70; // type:func
-// Water rendering snaps the camera range to even world coordinates.
-SetCameraRange__11CWaterLevelFv = 0x001861B0; // type:func
-
 // the bss after CSprite's verts (0x685840, 0x100 bytes) and CPostEffects' hpS (0x86A750, 0x1E0 bytes), which then
 // end where their asm files do
 D_00685940 = 0x00685940;
@@ -146,6 +140,11 @@ SkyInstallFileSystem__Fv = 0x00113080; // type:func
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
 __ct__12CAudioSphereFv = 0x00582320; // type:func
+// The integer overload forwards its wave parameters to CalculateWavesOnlyForCoordinate.
+AddWaveToResult__11CWaterLevelFiiPfff = 0x00180D70; // type:func
+// Water rendering snaps the camera range to even world coordinates.
+SetCameraRange__11CWaterLevelFv = 0x001861B0; // type:func
+
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
 // The scripted roadblock array initializer uses this constructor at 0x00658B2C.
