@@ -132,15 +132,31 @@ def functions(obj: Path):
 _COMPILED: dict[tuple[str, str], Path | None] = {}
 
 
+def source_unit(src: str) -> dict:
+    if Path(src).is_relative_to("src"):
+        path = build.unit_path(TARGET, src)
+        if path.exists():
+            return build.read_unit(path)
+    return {}
+
+
+def source_flags(src: str) -> list[str]:
+    unit = source_unit(src)
+    if unit.get("compiler") == build.EE_GCC:
+        return [unit.get("flags") or build.default_unit_flags(unit)]
+    return list(FLAG_SETS)
+
+
 def precompile(sources: list[str]) -> None:
     """every file at each flag set (and with the C++ extensions where one doesn't compile without), all at once:
     each compile is a process of its own, and the search that follows takes them from here"""
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        jobs = [(src, flags) for src in sources for flags in FLAG_SETS]
+        jobs = [(src, flags) for src in sources for flags in source_flags(src)]
         for job, obj in zip(jobs, pool.map(lambda j: compile_obj(*j), jobs)):
             _COMPILED[job] = obj
-        retry = [(src, f + EXTENSIONS) for src in sources if _COMPILED[src, FLAG_SETS[0]] is None for f in FLAG_SETS]
+        retry = [(src, f + EXTENSIONS) for src in sources
+                 if not source_unit(src).get("compiler") and _COMPILED[src, FLAG_SETS[0]] is None for f in FLAG_SETS]
         for job, obj in zip(retry, pool.map(lambda j: compile_obj(*j), retry)):
             _COMPILED[job] = obj
 
@@ -151,7 +167,7 @@ def compile_obj(src: str, flags: str) -> Path | None:
     tag = re.sub(r"[^A-Za-z0-9]+", "_", flags)
     obj = ROOT / "build/automatch" / f"{src}.{tag}.o"
     try:
-        build.compile_unit({"src": src, "flags": flags}, obj, nonmatching=False)
+        build.compile_unit({**source_unit(src), "src": src, "flags": flags}, obj, nonmatching=False)
     except SystemExit:
         return None
     mwobj.rename_symbols(obj)  # template instances' names, as the build gives them (tools/build.py prepare_unit)
@@ -495,6 +511,11 @@ def main() -> None:
     sources = args.sources or sorted(str(p) for p in (ROOT / "src/Game").rglob("*.cpp")
                                      if not main_target or not is_overlay(str(p)))
     sources = [str(Path(s).resolve().relative_to(ROOT)) for s in sources]
+    if not args.sources:
+        sources.extend(unit["src"] for unit in build.units(TARGET)
+                       if unit.get("compiler") == build.EE_GCC and unit["src"] not in sources
+                       and (ROOT / unit["src"]).exists())
+        sources.sort()
     game = Game()
     providers = overlay_providers() if main_target else {}
     if args.fresh:
@@ -556,11 +577,12 @@ def main() -> None:
     precompile(sources)
     for src in sources:
         best = None
-        flag_sets = list(FLAG_SETS)
+        flag_sets = source_flags(src)
+        use_mw_flags = not source_unit(src).get("compiler")
         for flags in flag_sets:
             obj = compile_obj(src, flags)
             if obj is None:
-                if not flags.endswith(EXTENSIONS):
+                if use_mw_flags and not flags.endswith(EXTENSIONS):
                     flag_sets += [f + EXTENSIONS for f in FLAG_SETS if f + EXTENSIONS not in flag_sets]
                     continue
                 skipped["doesn't compile"] += 1
@@ -955,7 +977,7 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
     for src, (flags, funcs, defined, constants, shared, copies, borrows, own, obj) in unit_matches.items():
         path = build.unit_path(target, src)
         unit = build.read_unit(path) if path.exists() else {"src": src}
-        if flags != build.DEFAULT_CFLAGS:
+        if flags != build.default_unit_flags(unit):
             unit["flags"] = flags
         else:
             unit.pop("flags", None)

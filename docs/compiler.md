@@ -92,6 +92,15 @@ The native Linux builds (2.9-990721, 2.9-991111 variants, 2.96, 3.2-030926, 3.2-
 the 2.9s only the trivial `0x338D10`, 2.96 and 3.2 none. 3.2-030210 can't run (it needs Cygwin internals `wibo`
 doesn't provide).
 
+### GCC units in the matching build
+
+Add `compiler: ee-gcc2.95.3-136` to the unit YAML alongside its `src` entry. GCC uses `-O2` by default. Use the
+unit's `flags` entry when the retail code needs different options. The build passes `-ffunction-sections` and
+`-fdata-sections` so it can place each matched symbol independently. GCC can still pool anonymous literals. The
+matcher needs a separate symbol before it can place one of those literals.
+
+Run `tools/auto-match.py <source>` and then `tools/build.py --split` as for CodeWarrior units.
+
 ## Sony's libraries (SDK 3.0)
 
 Built by Sony with its own ee-gcc: they save `$s` registers with `sd`, ascending from `0($sp)`, and `$ra` above
