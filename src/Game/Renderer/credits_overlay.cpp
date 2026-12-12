@@ -7,6 +7,9 @@
 #include "../Text/text.h"
 #include "../skeleton/skeleton.h"
 
+// The overlay's credits routines use size optimization, while its inline CRGBA destructor uses speed optimization (0x8947D0).
+#pragma optimize_for_size on
+
 // The numbers left bare in this file (#4452): the text's colours, as CRGBA literals (black shadows, white headers, grey
 // names)
 
@@ -22,11 +25,11 @@ void CCredits::RenderCredits()
     UInt32 PixelsDown = 0;
     float PixelsScrolled = (CTimer::GetTimeInMilliseconds() - CreditsStartTime) / CREDIT_MS_PER_PIXEL;
     CFont::SetBackground(false, false);
-    CFont::SetCentreSize(RsGlobal.screenWidth * CREDIT_CENTRE_SIZE);
+    CFont::SetCentreSize(SCREEN_WIDTH * CREDIT_CENTRE_SIZE);
     CFont::SetOrientation(FO_CENTRE);
     CFont::SetProportional(true);
     CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
-    CFont::SetEdge(0);
+    CFont::SetEdge(1);
     CFont::SetDropColor(CRGBA(0, 0, 0, 255));
 
     PrintCreditText(CREDIT_TEXT_SCALE, CREDIT_TEXT_SCALE, TheText.Get("CRED000"), PixelsDown, PixelsScrolled, true);
@@ -734,7 +737,7 @@ void CCredits::RenderCredits()
     if (TheCamera.m_WideScreenOn)
         TheCamera.DrawBordersForWideScreen();
     // done once the last line has scrolled off the top
-    if (RsGlobal.screenHeight + PixelsDown - PixelsScrolled < -CREDIT_DONE_MARGIN)
+    if (DEFAULT_SCREEN_HEIGHT + PixelsDown - PixelsScrolled < -CREDIT_DONE_MARGIN)
         bCreditsGoing = false;
 }
 
