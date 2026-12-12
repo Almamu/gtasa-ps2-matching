@@ -2,6 +2,7 @@
 #include <rpworld.h>
 
 #include "baclump.h"
+#include "../src/plcore/batkreg.h"
 
 enum
 {
@@ -41,6 +42,17 @@ extern void *_rpBinaryWorldClose(void *instance, RwInt32 offset, RwInt32 size);
 extern RwBool func_0038ADD8(void);
 extern RwBool func_003790E8(void);
 extern RwBool func_00396E78(void);
+
+extern RwPluginRegistry worldTKList;
+extern RwInt32 _rwPluginRegistryAddPluginStream(RwPluginRegistry *registry, RwUInt32 id,
+                                                RwPluginDataChunkReadCallBack read,
+                                                RwPluginDataChunkWriteCallBack write,
+                                                RwPluginDataChunkGetSizeCallBack getSize);
+extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 id,
+                                                 RwPluginDataChunkAlwaysCallBack callback);
+extern RwInt32 _rwPluginRegistryAddPlgnStrmRightsCB(RwPluginRegistry *registry, RwUInt32 id,
+                                                   RwPluginDataChunkRightsCallBack callback);
+extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
 
 extern RwModuleInfo D_0066C3D0;
 extern void func_0038DAB0(void);
@@ -96,4 +108,58 @@ RwBool RpWorldPluginAttach(void)
     }
 
     return TRUE;
+}
+
+RwInt32 RpWorldRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                              RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
+{
+    RwInt32 plug;
+
+    plug = _rwPluginRegistryAddPlugin(&worldTKList, size, pluginID, constructCB, destructCB, copyCB);
+
+    return plug;
+}
+
+RwInt32 RpWorldRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                    RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB)
+{
+    RwInt32 plug;
+
+    plug = _rwPluginRegistryAddPluginStream(&worldTKList, pluginID, readCB, writeCB, getSizeCB);
+
+    return plug;
+}
+
+RwInt32 RpWorldSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB)
+{
+    RwInt32 plug;
+
+    plug = _rwPluginRegistryAddPlgnStrmlwysCB(&worldTKList, pluginID, alwaysCB);
+
+    return plug;
+}
+
+RwInt32 RpWorldSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB)
+{
+    RwInt32 plug;
+
+    plug = _rwPluginRegistryAddPlgnStrmRightsCB(&worldTKList, pluginID, rightsCB);
+
+    return plug;
+}
+
+RwInt32 RpWorldGetPluginOffset(RwUInt32 pluginID)
+{
+    RwInt32 offset;
+
+    offset = _rwPluginRegistryGetPluginOffset(&worldTKList, pluginID);
+
+    return offset;
+}
+
+RwBool RpWorldValidatePlugins(RpWorld *world)
+{
+    RwBool valid = TRUE;
+
+    return valid;
 }

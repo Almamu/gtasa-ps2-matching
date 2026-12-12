@@ -114,10 +114,10 @@ glabel func_00376670
     /* 276974 003767F4 18000324 */  addiu      $v1, $zero, 0x18
     /* 276978 003767F8 1C00A48F */  lw         $a0, 0x1C($sp)
     /* 27697C 003767FC 1830C300 */  mult       $a2, $a2, $v1
-    /* 276980 00376800 6000053C */  lui        $a1, %hi(D_006012A8)
+    /* 276980 00376800 6000053C */  lui        $a1, %hi(worldTKList)
     /* 276984 00376804 2400B38F */  lw         $s3, 0x24($sp)
     /* 276988 00376808 18208700 */  mult       $a0, $a0, $a3
-    /* 27698C 0037680C A812B18C */  lw         $s1, %lo(D_006012A8)($a1)
+    /* 27698C 0037680C A812B18C */  lw         $s1, %lo(worldTKList)($a1)
     /* 276990 00376810 FF00023C */  lui        $v0, (0xFF0000 >> 16)
     /* 276994 00376814 2DB8A000 */  daddu      $s7, $a1, $zero
     /* 276998 00376818 21882602 */  addu       $s1, $s1, $a2
@@ -186,7 +186,7 @@ glabel func_00376670
     /* 276A78 003768F8 2D280000 */  daddu      $a1, $zero, $zero
     /* 276A7C 003768FC 9A39150C */  jal        memset
     /* 276A80 00376900 2D302002 */   daddu     $a2, $s1, $zero
-    /* 276A84 00376904 A812E38E */  lw         $v1, %lo(D_006012A8)($s7)
+    /* 276A84 00376904 A812E38E */  lw         $v1, %lo(worldTKList)($s7)
     /* 276A88 00376908 21180302 */  addu       $v1, $s0, $v1
     /* 276A8C 0037690C EC00A3AF */  sw         $v1, 0xEC($sp)
     /* 276A90 00376910 07000224 */  addiu      $v0, $zero, 0x7
@@ -347,7 +347,7 @@ glabel func_00376670
     /* 276CDC 00376B5C 2D280000 */   daddu     $a1, $zero, $zero
     /* 276CE0 00376B60 1400038E */  lw         $v1, 0x14($s0)
     /* 276CE4 00376B64 10006058 */  blezl      $v1, .L00376BA8
-    /* 276CE8 00376B68 A812F126 */   addiu     $s1, $s7, %lo(D_006012A8)
+    /* 276CE8 00376B68 A812F126 */   addiu     $s1, $s7, %lo(worldTKList)
     /* 276CEC 00376B6C 2D900000 */  daddu      $s2, $zero, $zero
   .L00376B70:
     /* 276CF0 00376B70 1000028E */  lw         $v0, 0x10($s0)
@@ -364,7 +364,7 @@ glabel func_00376670
     /* 276D18 00376B98 2A102202 */  slt        $v0, $s1, $v0
     /* 276D1C 00376B9C F4FF4014 */  bnez       $v0, .L00376B70
     /* 276D20 00376BA0 04005226 */   addiu     $s2, $s2, 0x4
-    /* 276D24 00376BA4 A812F126 */  addiu      $s1, $s7, %lo(D_006012A8)
+    /* 276D24 00376BA4 A812F126 */  addiu      $s1, $s7, %lo(worldTKList)
   .L00376BA8:
     /* 276D28 00376BA8 2D280002 */  daddu      $a1, $s0, $zero
     /* 276D2C 00376BAC 50E30C0C */  jal        _rwPluginRegistryInitObject

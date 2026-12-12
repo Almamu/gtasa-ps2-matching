@@ -27,7 +27,7 @@ glabel RpWorldDestroy
     /* 289038 00388EB8 0001BFFF */  sd         $ra, 0x100($sp)
     /* 28903C 00388EBC 0000648C */  lw         $a0, 0x0($v1)
     /* 289040 00388EC0 08008310 */  beq        $a0, $v1, .L00388EE4
-    /* 289044 00388EC4 6000163C */   lui       $s6, %hi(D_006012A8)
+    /* 289044 00388EC4 6000163C */   lui       $s6, %hi(worldTKList)
     /* 289048 00388EC8 F8FF828C */  lw         $v0, -0x8($a0)
     /* 28904C 00388ECC 00000000 */  nop
   .L00388ED0:
@@ -117,7 +117,7 @@ glabel RpWorldDestroy
     /* 28916C 00388FEC 90128424 */   addiu     $a0, $a0, %lo(sectorTKList)
     /* 289170 00388FF0 7800248E */  lw         $a0, 0x78($s1)
     /* 289174 00388FF4 1E008050 */  beql       $a0, $zero, .L00389070
-    /* 289178 00388FF8 A812C426 */   addiu     $a0, $s6, %lo(D_006012A8)
+    /* 289178 00388FF8 A812C426 */   addiu     $a0, $s6, %lo(worldTKList)
     /* 28917C 00388FFC B6FE0D0C */  jal        func_0037FAD8
     /* 289180 00389000 00000000 */   nop
     /* 289184 00389004 19000010 */  b          .L0038906C
@@ -146,11 +146,11 @@ glabel RpWorldDestroy
     /* 2891D8 00389058 0C00248E */  lw         $a0, 0xC($s1)
   .L0038905C:
     /* 2891DC 0038905C 04008050 */  beql       $a0, $zero, .L00389070
-    /* 2891E0 00389060 A812C426 */   addiu     $a0, $s6, %lo(D_006012A8)
+    /* 2891E0 00389060 A812C426 */   addiu     $a0, $s6, %lo(worldTKList)
     /* 2891E4 00389064 FA250E0C */  jal        func_003897E8
     /* 2891E8 00389068 00000000 */   nop
   .L0038906C:
-    /* 2891EC 0038906C A812C426 */  addiu      $a0, $s6, %lo(D_006012A8)
+    /* 2891EC 0038906C A812C426 */  addiu      $a0, $s6, %lo(worldTKList)
   .L00389070:
     /* 2891F0 00389070 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 2891F4 00389074 2D288002 */   daddu     $a1, $s4, $zero
@@ -162,10 +162,10 @@ glabel RpWorldDestroy
     /* 28920C 0038908C 7001B07B */   lq        $s0, 0x170($sp)
   .L00389090:
     /* 289210 00389090 04008050 */  beql       $a0, $zero, .L003890A4
-    /* 289214 00389094 A812C426 */   addiu     $a0, $s6, %lo(D_006012A8)
+    /* 289214 00389094 A812C426 */   addiu     $a0, $s6, %lo(worldTKList)
     /* 289218 00389098 F4220E0C */  jal        func_00388BD0
     /* 28921C 0038909C 00000000 */   nop
-    /* 289220 003890A0 A812C426 */  addiu      $a0, $s6, %lo(D_006012A8)
+    /* 289220 003890A0 A812C426 */  addiu      $a0, $s6, %lo(worldTKList)
   .L003890A4:
     /* 289224 003890A4 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 289228 003890A8 2D288002 */   daddu     $a1, $s4, $zero

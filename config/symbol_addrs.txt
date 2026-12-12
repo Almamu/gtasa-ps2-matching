@@ -864,6 +864,8 @@ Shutdown__5CFontFv = 0x002A5950; // type:func
 DestroyDebugFont__Fv = 0x00110490; // type:func
 RpWorldRemoveCamera = 0x0038B268; // type:func
 RpWorldDestroy = 0x00388E80; // type:func
+worldTKList = 0x006012A8; // size:0x18
+RpWorldValidatePlugins = 0x0038A2E8; // type:func
 binWorldModule = 0x0066C378; // size:0x8
 
 // Sends a SWAT ped down the helicopter rope from the call at 0x002FBFDC.
