@@ -58713,8 +58713,7 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C230.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C238.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C23C.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C240.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C244.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/chunkGroupModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C248.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C24C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C250.sbss.s.o(.sbss);

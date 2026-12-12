@@ -1,4 +1,6 @@
 // Known symbols of MPEG.PM
+sceIpuStopDMA = 0x0088E2D0; // type:func
+sceIpuRestartDMA = 0x0088E3B8; // type:func
 _sceMpegAlalcSetDynamic = 0x008948C0; // type:func
 _sceMpegAlalcFree = 0x008948D0; // type:func
 videoDecSetStream = 0x0089C230; // type:func

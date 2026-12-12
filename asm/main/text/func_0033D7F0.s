@@ -74,9 +74,9 @@ glabel func_0033D7F0
     /* 23DA58 0033D8D8 41300546 */  sub.s      $f1, $f6, $f5
     /* 23DA5C 0033D8DC 3C8080C7 */  lwc1       $f0, %gp_rel(D_0066322C)($gp)
     /* 23DA60 0033D8E0 C1200246 */  sub.s      $f3, $f4, $f2
-    /* 23DA64 0033D8E4 6000043C */  lui        $a0, %hi(D_00600288)
+    /* 23DA64 0033D8E4 6000043C */  lui        $a0, %hi(cameraTKList)
     /* 23DA68 0033D8E8 80200246 */  add.s      $f2, $f4, $f2
-    /* 23DA6C 0033D8EC 88028424 */  addiu      $a0, $a0, %lo(D_00600288)
+    /* 23DA6C 0033D8EC 88028424 */  addiu      $a0, $a0, %lo(cameraTKList)
     /* 23DA70 0033D8F0 02080046 */  mul.s      $f0, $f1, $f0
     /* 23DA74 0033D8F4 2D302002 */  daddu      $a2, $s1, $zero
     /* 23DA78 0033D8F8 0000A3E7 */  swc1       $f3, 0x0($sp)

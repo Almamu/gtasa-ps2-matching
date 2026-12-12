@@ -5,11 +5,26 @@ typedef struct MpegReference
     int valid;
 } MpegReference;
 
+/* The IPU DMA environment holds the register state needed to resume decoding. */
+typedef struct MpegDmaEnvironment
+{
+    unsigned int inputAddress;
+    unsigned int inputTagAddress;
+    unsigned int inputQwords;
+    unsigned int inputControl;
+    unsigned int outputAddress;
+    unsigned int outputQwords;
+    unsigned int outputControl;
+    unsigned int bitPosition;
+    unsigned int ipuControl;
+} MpegDmaEnvironment;
+
 typedef struct MpegDecoderState
 {
     char unknown0[0x04];
     int referenceCount;
-    char unknown08[0x84];
+    char unknown08[0x60];
+    MpegDmaEnvironment dmaEnvironment;
     int hasDefaultPtsGap;
     long defaultPtsGap;
     char unknown98[0x10];
@@ -175,4 +190,19 @@ int sceMpegGetPicture(sceMpeg *mpeg, void *buffer, int mbCount)
     state->outputHeight = 0;
     state->outputWidth = 0;
     return func_00893AB8(mpeg);
+}
+
+extern void sceIpuStopDMA(MpegDmaEnvironment *environment);
+extern void sceIpuRestartDMA(MpegDmaEnvironment *environment);
+
+int _sceMpegDefaultStopDMA(sceMpeg *mpeg, void *callbackData, void *context)
+{
+    sceIpuStopDMA(&mpeg->sys->dmaEnvironment);
+    return 1;
+}
+
+int _sceMpegDefaultRestartDMA(sceMpeg *mpeg, void *callbackData, void *context)
+{
+    sceIpuRestartDMA(&mpeg->sys->dmaEnvironment);
+    return 1;
 }

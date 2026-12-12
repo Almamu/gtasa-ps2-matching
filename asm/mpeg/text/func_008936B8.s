@@ -46,11 +46,11 @@ glabel func_008936B8
     /* 5DB8 00893738 000060AE */  sw         $zero, 0x0($s3)
     /* 5DBC 0089373C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 5DC0 00893740 040060AE */  sw         $zero, 0x4($s3)
-    /* 5DC4 00893744 8900033C */  lui        $v1, %hi(func_00894968)
+    /* 5DC4 00893744 8900033C */  lui        $v1, %hi(_sceMpegDefaultStopDMA)
     /* 5DC8 00893748 080060AE */  sw         $zero, 0x8($s3)
-    /* 5DCC 0089374C 8900083C */  lui        $t0, %hi(func_00894990)
-    /* 5DD0 00893750 68496324 */  addiu      $v1, $v1, %lo(func_00894968)
-    /* 5DD4 00893754 90490825 */  addiu      $t0, $t0, %lo(func_00894990)
+    /* 5DCC 0089374C 8900083C */  lui        $t0, %hi(_sceMpegDefaultRestartDMA)
+    /* 5DD0 00893750 68496324 */  addiu      $v1, $v1, %lo(_sceMpegDefaultStopDMA)
+    /* 5DD4 00893754 90490825 */  addiu      $t0, $t0, %lo(_sceMpegDefaultRestartDMA)
     /* 5DD8 00893758 100062FE */  sd         $v0, 0x10($s3)
     /* 5DDC 0089375C 08000724 */  addiu      $a3, $zero, 0x8
     /* 5DE0 00893760 180062FE */  sd         $v0, 0x18($s3)

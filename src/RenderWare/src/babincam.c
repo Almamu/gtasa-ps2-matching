@@ -1,15 +1,40 @@
 #include <rwcore.h>
-
 #include <string.h>
 
-#include "bacamera.h"
-#include "plcore/baerr.h"
+#include "plcore/batkreg.h"
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/babincam.c#1 $";
+enum
+{
+    rwCHUNKHEADERSIZE = 12,
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwLIBRARYBUILD = 0xFFFF,
+    E_RW_BADVERSION = 0x80000004
+};
 
-/* rwStreamCamera (RwCameraChunkInfo) and the functions' declarations come from rwcore.h. RwMemRealToFloat32,
- * RwMemLittleEndian32, RwMemNative32 and RwMemFloat32ToReal are empty macros on PC, so they leave nothing in the code */
+typedef struct RwCameraChunkInfo
+{
+    RwV2d viewWindow;
+    RwV2d viewOffset;
+    RwReal nearPlane;
+    RwReal farPlane;
+    RwReal fogPlane;
+    RwInt32 projection;
+} RwCameraChunkInfo;
+
+extern RwPluginRegistry cameraTKList;
+extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
+                                                 RwPluginDataChunkAlwaysCallBack callback);
+extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
+extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
+                                                              void *object);
+extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
+                                                               const void *object);
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwCamera *RwCameraSetViewOffset(RwCamera *camera, const RwV2d *viewOffset);
+
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 RwInt32 RwCameraRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
                                      RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB)
@@ -30,28 +55,33 @@ RwInt32 RwCameraSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwa
     return plug;
 }
 
-RwUInt32 RwCameraStreamGetSize(const RwCamera *camera)
+static inline RwUInt32 CameraStreamGetSize(const RwCamera *camera)
 {
     RwUInt32 size;
 
-    size = sizeof(rwStreamCamera) + rwCHUNKHEADERSIZE;
+    size = sizeof(RwCameraChunkInfo) + rwCHUNKHEADERSIZE;
     size += rwCHUNKHEADERSIZE + _rwPluginRegistryGetSize(&cameraTKList, camera);
 
     return size;
 }
 
+RwUInt32 RwCameraStreamGetSize(const RwCamera *camera)
+{
+    return CameraStreamGetSize(camera);
+}
+
 const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream)
 {
-    rwStreamCamera cam;
+    RwCameraChunkInfo cam;
     const RwV2d *v2d;
     RwCameraProjection projection;
 
-    if (!RwStreamWriteChunkHeader(stream, rwID_CAMERA, RwCameraStreamGetSize(camera)))
+    if (!RwStreamWriteChunkHeader(stream, rwID_CAMERA, CameraStreamGetSize(camera)))
     {
         return NULL;
     }
 
-    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, sizeof(rwStreamCamera)))
+    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, sizeof(RwCameraChunkInfo)))
     {
         return NULL;
     }
@@ -67,14 +97,6 @@ const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream)
     cam.fogPlane = RwCameraGetFogDistance(camera);
     projection = camera->projectionType;
     cam.projection = projection;
-
-    RwMemRealToFloat32(&cam.viewWindow, sizeof(cam.viewWindow));
-    RwMemRealToFloat32(&cam.viewOffset, sizeof(cam.viewOffset));
-    RwMemRealToFloat32(&cam.nearPlane, sizeof(cam.nearPlane));
-    RwMemRealToFloat32(&cam.farPlane, sizeof(cam.farPlane));
-    RwMemRealToFloat32(&cam.fogPlane, sizeof(cam.fogPlane));
-
-    RwMemLittleEndian32(&cam, sizeof(cam));
 
     if (!RwStreamWrite(stream, &cam, sizeof(cam)))
     {
@@ -92,7 +114,7 @@ const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream)
 RwCamera *RwCameraStreamRead(RwStream *stream)
 {
     RwCamera *camera;
-    rwStreamCamera cam;
+    RwCameraChunkInfo cam;
     RwUInt32 size, version;
 
     if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
@@ -102,20 +124,15 @@ RwCamera *RwCameraStreamRead(RwStream *stream)
 
     if ((version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION))
     {
+        RwCameraProjection projection;
+
         memset(&cam, 0, sizeof(cam));
-        /* reads the whole chunk into cam, past its end if the chunk is bigger than rwStreamCamera (RwCameraChunkInfoRead
+        /* reads the whole chunk into cam, past its end if the chunk is bigger than RwCameraChunkInfo (RwCameraChunkInfoRead
          * reads sizeof and skips the rest) */
         if (RwStreamRead(stream, &cam, size) != size)
         {
             return NULL;
         }
-
-        RwMemNative32(&cam, sizeof(cam));
-        RwMemFloat32ToReal(&cam.viewWindow, sizeof(cam.viewWindow));
-        RwMemFloat32ToReal(&cam.viewOffset, sizeof(cam.viewOffset));
-        RwMemFloat32ToReal(&cam.nearPlane, sizeof(cam.nearPlane));
-        RwMemFloat32ToReal(&cam.farPlane, sizeof(cam.farPlane));
-        RwMemFloat32ToReal(&cam.fogPlane, sizeof(cam.fogPlane));
 
         camera = RwCameraCreate();
         if (!camera)
@@ -132,14 +149,15 @@ RwCamera *RwCameraStreamRead(RwStream *stream)
         RwCameraSetViewOffset(camera, &cam.viewOffset);
         RwCameraSetNearClipPlane(camera, cam.nearPlane);
         RwCameraSetFarClipPlane(camera, cam.farPlane);
+        projection = (RwCameraProjection)cam.projection;
         camera->fogPlane = cam.fogPlane;
-        RwCameraSetProjection(camera, (RwCameraProjection)cam.projection);
+        RwCameraSetProjection(camera, projection);
 
         return camera;
     }
     else
     {
-        RWERRORCORE((E_RW_BADVERSION));
+        SetRegistryError(E_RW_BADVERSION);
         return NULL;
     }
 }
@@ -163,13 +181,6 @@ RwCameraChunkInfo *RwCameraChunkInfoRead(RwStream *stream, RwCameraChunkInfo *ca
     *bytesRead = size + rwCHUNKHEADERSIZE;
 
     RwStreamSkip(stream, size - readSize);
-
-    RwMemNative32(cameraChunkInfo, sizeof(RwCameraChunkInfo));
-    RwMemFloat32ToReal(&cameraChunkInfo->viewWindow, sizeof(cameraChunkInfo->viewWindow));
-    RwMemFloat32ToReal(&cameraChunkInfo->viewOffset, sizeof(cameraChunkInfo->viewOffset));
-    RwMemFloat32ToReal(&cameraChunkInfo->nearPlane, sizeof(cameraChunkInfo->nearPlane));
-    RwMemFloat32ToReal(&cameraChunkInfo->farPlane, sizeof(cameraChunkInfo->farPlane));
-    RwMemFloat32ToReal(&cameraChunkInfo->fogPlane, sizeof(cameraChunkInfo->fogPlane));
 
     return cameraChunkInfo;
 }

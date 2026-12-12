@@ -14,10 +14,10 @@ glabel func_0033FBD0
     /* 23FD54 0033FBD4 1000B07F */  sq         $s0, 0x10($sp)
     /* 23FD58 0033FBD8 2D808000 */  daddu      $s0, $a0, $zero
     /* 23FD5C 0033FBDC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23FD60 0033FBE0 6000043C */  lui        $a0, %hi(D_006003B8)
+    /* 23FD60 0033FBE0 6000043C */  lui        $a0, %hi(frameTKList)
     /* 23FD64 0033FBE4 2D280002 */  daddu      $a1, $s0, $zero
     /* 23FD68 0033FBE8 76E30C0C */  jal        _rwPluginRegistryDeInitObject
-    /* 23FD6C 0033FBEC B8038424 */   addiu     $a0, $a0, %lo(D_006003B8)
+    /* 23FD6C 0033FBEC B8038424 */   addiu     $a0, $a0, %lo(frameTKList)
     /* 23FD70 0033FBF0 0400038E */  lw         $v1, 0x4($s0)
     /* 23FD74 0033FBF4 04006050 */  beql       $v1, $zero, .L0033FC08
     /* 23FD78 0033FBF8 03000292 */   lbu       $v0, 0x3($s0)

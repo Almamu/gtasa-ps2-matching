@@ -679,6 +679,12 @@ _rwColorOpen = 0x003331A8; // type:func
 _rwColorClose = 0x003331C0; // type:func
 colorModule = 0x0066C200; // size:0x8
 
+// RenderWare frame streaming controls.
+RwFrameListSetAutoUpdate = 0x0033B628; // type:func
+RwFrameSetStreamAlwaysCallBack = 0x0033B668; // type:func
+frameTKList = 0x006003B8; // size:0x18
+_rwFrameListDirtyListUpdate = 0x0066795C; // type:s32
+
 // RenderWare error module.
 func_003331D8 = 0x003331D8; // type:func
 _rwErrorOpen = 0x00333218; // type:func
@@ -836,6 +842,16 @@ ADCWorldSectorConvertStrips = 0x0048D5E0; // type:func (invented name)
 func_0048D6A0 = 0x0048D6A0; // type:func
 ADCWorldSectorGetFlags = 0x0048D6C8; // type:func (invented name)
 
+// RenderWare camera streaming.
+RwCameraStreamRead = 0x0033ACC8; // type:func
+RwCameraRegisterPluginStream = 0x0033ADE0; // type:func
+RwCameraSetStreamAlwaysCallBack = 0x0033AE18; // type:func
+RwCameraStreamGetSize = 0x0033AE40; // type:func
+RwCameraStreamWrite = 0x0033AE68; // type:func
+RwCameraChunkInfoRead = 0x0033AF68; // type:func
+RwCameraSetViewOffset = 0x0033DA68; // type:func
+cameraTKList = 0x00600288; // size:0x18
+
 // RenderWare vector module.
 RwV2dLength = 0x00339000; // type:func
 RwV2dNormalize = 0x00339020; // type:func
@@ -891,6 +907,23 @@ materialModule = 0x0066C3B0; // size:0x8
 materialRightsPlugin = 0x0066C3B8; // type:u32
 materialRightsValue = 0x0066C3BC; // type:u32
 _rpMaterialFreeList = 0x0082A9A0; // size:0x28
+
+// RenderWare chunk groups.
+_rwChunkGroupOpen = 0x00339ED8; // type:func
+_rwChunkGroupClose = 0x00339F50; // type:func
+RwChunkGroupSetFreeListCreateParams = 0x00339FA8; // type:func
+RwChunkGroupCreate = 0x00339FB8; // type:func
+RwChunkGroupDestroy = 0x0033A018; // type:func
+RwChunkGroupBeginStreamRead = 0x0033A058; // type:func
+RwChunkGroupEndStreamRead = 0x0033A118; // type:func
+RwChunkGroupBeginStreamWrite = 0x0033A120; // type:func
+RwChunkGroupEndStreamWrite = 0x0033A1B8; // type:func
+RwChunkGroupStreamGetSize = 0x0033A210; // type:func
+RwChunkGroupSetName = 0x0033A230; // type:func
+_rwChunkGroupFListBlockSize = 0x0066794C; // type:s32
+_rwChunkGroupFListPreallocBlocks = 0x00667950; // type:s32
+chunkGroupModule = 0x0066C240; // size:0x8
+_rwChunkGroupFList = 0x00825060; // size:0x28
 
 // RenderWare string functions and streaming.
 _rwStringClose = 0x0033A7B0; // type:func
