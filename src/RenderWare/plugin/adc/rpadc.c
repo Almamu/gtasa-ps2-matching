@@ -1,0 +1,375 @@
+#include <rpworld.h>
+
+#include <string.h>
+
+struct RpWorld
+{
+    RwObject object;
+    RwUInt32 flags;
+};
+
+enum { ADCPluginID = 0x134 };
+
+typedef struct ADCPluginData
+{
+    RwBool enabled;
+    RwInt8 *flags;
+    RwUInt32 count;
+} ADCPluginData;
+
+extern RwInt32 D_00668060;
+extern RwInt32 D_00668064;
+
+static inline ADCPluginData *GetADCPluginData(void *object, RwInt32 offset)
+{
+    return (ADCPluginData *)((char *)object + offset);
+}
+
+RwInt8 *func_0048D6A0(RpGeometry *geometry)
+{
+    ADCPluginData *data = GetADCPluginData(geometry, D_00668060);
+    if (data->enabled)
+        return data->flags;
+    return NULL;
+}
+
+RwInt8 *ADCWorldSectorGetFlags(RpWorldSector *sector)
+{
+    ADCPluginData *data = GetADCPluginData(sector, D_00668064);
+    if (data->enabled)
+        return data->flags;
+    return NULL;
+}
+
+static void *ADCEngineOpen(void *object, RwInt32 offset, RwInt32 size)
+{
+    return object;
+}
+
+static void *ADCEngineClose(void *object, RwInt32 offset, RwInt32 size)
+{
+    D_00668060 = 0;
+    D_00668064 = 0;
+    return object;
+}
+
+static void *ADCGeometryConstruct(void *object, RwInt32 offset, RwInt32 size)
+{
+    ADCPluginData *data = GetADCPluginData(object, D_00668060);
+    data->enabled = FALSE;
+    data->flags = NULL;
+    data->count = 0;
+    return object;
+}
+
+static void *ADCWorldSectorConstruct(void *object, RwInt32 offset, RwInt32 size)
+{
+    ADCPluginData *data = GetADCPluginData(object, D_00668064);
+    data->enabled = FALSE;
+    data->flags = NULL;
+    data->count = 0;
+    return object;
+}
+
+static void *ADCGeometryDestruct(void *object, RwInt32 offset, RwInt32 size)
+{
+    ADCPluginData *data = GetADCPluginData(object, D_00668060);
+    void *flags = data->flags;
+    if (flags && ((RpGeometry *)object)->refCount == 1)
+    {
+        RwFree(flags);
+        data = GetADCPluginData(object, D_00668060);
+        data->flags = NULL;
+        data->enabled = FALSE;
+        data->count = 0;
+    }
+    return object;
+}
+
+static void *ADCWorldSectorDestruct(void *object, RwInt32 offset, RwInt32 size)
+{
+    ADCPluginData *data = GetADCPluginData(object, D_00668064);
+    void *flags = data->flags;
+    if (flags)
+    {
+        RwFree(flags);
+        data = GetADCPluginData(object, D_00668064);
+        data->flags = NULL;
+        data->enabled = FALSE;
+        data->count = 0;
+    }
+    return object;
+}
+
+static void *ADCGeometryCopy(void *destination, const void *source, RwInt32 offset, RwInt32 size)
+{
+    return destination;
+}
+
+static void *ADCWorldSectorCopy(void *destination, const void *source, RwInt32 offset, RwInt32 size)
+{
+    return destination;
+}
+
+static RwInt32 ADCGeometryStreamGetSize(const void *object, RwInt32 offset, RwInt32 size)
+{
+    const RpGeometry *geometry = object;
+    const ADCPluginData *data = (const ADCPluginData *)((const char *)geometry + D_00668060);
+    RwInt32 length = 0;
+    if (data->enabled)
+    {
+        length = 16;
+        if (!(geometry->flags & rpGEOMETRYNATIVE))
+            length += (data->count + 3) & ~3u;
+    }
+    return length;
+}
+
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *func_00332F40(RwStream *stream, const RwUInt32 *words, RwUInt32 bytes);
+extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 bytes);
+extern const RpWorld *func_0038A120(const RpWorldSector *sector);
+
+static inline RwUInt32 ADCStreamAlignedSize(RwUInt32 count)
+{
+    return (count + 3) & ~3u;
+}
+
+static inline RwStream *ADCStreamRead(RwStream *stream, ADCPluginData *data)
+{
+    RwUInt32 length, version;
+    RwUInt32 count;
+    RwInt8 *flags;
+    if (!RwStreamFindChunk(stream, ADCPluginID, &length, &version))
+        return NULL;
+
+    stream = func_00332FE0(stream, &count, sizeof(count));
+    if (count)
+    {
+        RwUInt32 bytes = ADCStreamAlignedSize(count);
+        flags = RwMalloc(bytes, ADCPluginID | 0x30000);
+        stream = func_00332FE0(stream, flags, bytes);
+    }
+    else
+    {
+        flags = NULL;
+    }
+    data->flags = flags;
+    data->enabled = TRUE;
+    data->count = count;
+    return stream;
+}
+
+static RwStream *ADCGeometryStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size)
+{
+    return ADCStreamRead(stream, GetADCPluginData(object, D_00668060));
+}
+
+static RwStream *ADCWorldSectorStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size)
+{
+    return ADCStreamRead(stream, GetADCPluginData(object, D_00668064));
+}
+
+static RwStream *ADCGeometryStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offset, RwInt32 size)
+{
+    const RpGeometry *obj = object;
+    const ADCPluginData *data = (const ADCPluginData *)((const char *)obj + D_00668060);
+    const RwBool streamFlags = !(obj->flags & rpGEOMETRYNATIVE);
+    if (!func_00332E50(stream, ADCPluginID, binaryLength - 12, 0x36003, 0xFFFF))
+        return NULL;
+
+    if (streamFlags)
+    {
+        RwUInt32 count = data->count;
+        const RwInt8 *flags = data->flags;
+        RwUInt32 bytes = ADCStreamAlignedSize(count);
+        stream = func_00332F40(stream, &count, sizeof(count));
+        stream = RwStreamWrite(stream, flags, bytes);
+    }
+    else
+    {
+        const RwUInt32 count = 0;
+        stream = func_00332F40(stream, &count, sizeof(count));
+    }
+    return stream;
+}
+
+static RwStream *ADCWorldSectorStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offset, RwInt32 size)
+{
+    const RpWorldSector *obj = object;
+    const ADCPluginData *data = (const ADCPluginData *)((const char *)obj + D_00668064);
+    const RpWorld *world = func_0038A120(obj);
+    RwInt32 payloadLength = binaryLength - 12;
+    RwStream *result = stream;
+    const RwBool streamFlags = !(world->flags & rpGEOMETRYNATIVE);
+    if (!func_00332E50(result, ADCPluginID, payloadLength, 0x36003, 0xFFFF))
+        return NULL;
+
+    if (streamFlags)
+    {
+        RwUInt32 count = data->count;
+        const RwInt8 *flags = data->flags;
+        RwUInt32 bytes = ADCStreamAlignedSize(count);
+        result = func_00332F40(result, &count, sizeof(count));
+        result = RwStreamWrite(result, flags, bytes);
+    }
+    else
+    {
+        const RwUInt32 count = 0;
+        result = func_00332F40(result, &count, sizeof(count));
+    }
+    return result;
+}
+
+static RwInt32 ADCWorldSectorStreamGetSize(const void *object, RwInt32 offset, RwInt32 size)
+{
+    const RpWorldSector *sector = object;
+    const ADCPluginData *data = (const ADCPluginData *)((const char *)sector + D_00668064);
+    RwInt32 length = 0;
+    if (data->enabled)
+    {
+        length = 16;
+        if (!(func_0038A120(sector)->flags & rpGEOMETRYNATIVE))
+            length += ADCStreamAlignedSize(data->count);
+    }
+    return length;
+}
+
+extern RwInt32 func_00388818(RwInt32 size, RwUInt32 id, RwPluginObjectConstructor constructor,
+    RwPluginObjectDestructor destructor, RwPluginObjectCopy copy);
+extern RwInt32 func_00388860(RwUInt32 id, RwPluginDataChunkReadCallBack read,
+    RwPluginDataChunkWriteCallBack write, RwPluginDataChunkGetSizeCallBack getSize);
+
+RwBool RpADCPluginAttach(void)
+{
+    RwEngineRegisterPlugin(0, ADCPluginID, ADCEngineOpen, ADCEngineClose);
+    D_00668060 = RpGeometryRegisterPlugin(sizeof(ADCPluginData), ADCPluginID, ADCGeometryConstruct,
+        ADCGeometryDestruct, ADCGeometryCopy);
+    D_00668064 = func_00388818(sizeof(ADCPluginData), ADCPluginID, ADCWorldSectorConstruct,
+        ADCWorldSectorDestruct, ADCWorldSectorCopy);
+    RpGeometryRegisterPluginStream(ADCPluginID, ADCGeometryStreamRead, ADCGeometryStreamWrite, ADCGeometryStreamGetSize);
+    func_00388860(ADCPluginID, ADCWorldSectorStreamRead, ADCWorldSectorStreamWrite, ADCWorldSectorStreamGetSize);
+    return TRUE;
+}
+
+typedef struct ADCMeshData
+{
+    RwUInt32 flagCount;
+    RwUInt32 indexCount;
+    RwBool checkStripNeighbors;
+    RwInt8 *flags;
+} ADCMeshData;
+
+typedef RpMesh *(*ADCMeshCallback)(RpMesh *mesh, RpMeshHeader *header, void *data);
+extern RpGeometry *func_0037C9A8(RpGeometry *geometry, ADCMeshCallback callback, void *data);
+extern RpWorldSector *func_003887D0(RpWorldSector *sector, ADCMeshCallback callback, void *data);
+extern RpMesh *func_0048CC40(RpMesh *mesh, RpMeshHeader *header, void *data);
+extern RpMesh *func_0048CD48(RpMesh *mesh, RpMeshHeader *header, void *data);
+
+RwBool ADCGeometryConvert(RpGeometry *geometry)
+{
+    ADCPluginData *data = GetADCPluginData(geometry, D_00668060);
+    if (data->enabled == TRUE)
+        return TRUE;
+    else
+    {
+        ADCMeshData meshData;
+        RwInt8 *flags;
+        RwUInt32 numFlags;
+        meshData.flagCount = 0;
+        meshData.indexCount = 0;
+        meshData.checkStripNeighbors = FALSE;
+        func_0037C9A8(geometry, func_0048CC40, &meshData);
+
+        flags = RwMalloc(meshData.flagCount, ADCPluginID | 0x30000);
+        numFlags = meshData.flagCount;
+        data->flags = flags;
+        memset(flags, 0, numFlags);
+        meshData.flags = data->flags;
+        func_0037C9A8(geometry, func_0048CD48, &meshData);
+        data->enabled = TRUE;
+        data->count = meshData.flagCount;
+    }
+    return TRUE;
+}
+
+RwBool func_0048D520(RpGeometry *geometry)
+{
+    ADCPluginData *data = GetADCPluginData(geometry, D_00668060);
+    if (data->enabled == TRUE)
+        return TRUE;
+    else
+    {
+        ADCMeshData meshData;
+        RwInt8 *flags;
+        RwUInt32 numFlags;
+        meshData.flagCount = 0;
+        meshData.indexCount = 0;
+        meshData.checkStripNeighbors = TRUE;
+        func_0037C9A8(geometry, func_0048CC40, &meshData);
+
+        flags = RwMalloc(meshData.flagCount, ADCPluginID | 0x30000);
+        numFlags = meshData.flagCount;
+        data->flags = flags;
+        memset(flags, 0, numFlags);
+        meshData.flags = data->flags;
+        func_0037C9A8(geometry, func_0048CD48, &meshData);
+        data->enabled = TRUE;
+        data->count = meshData.flagCount;
+    }
+    return TRUE;
+}
+
+RwBool ADCWorldSectorConvert(RpWorldSector *sector)
+{
+    ADCPluginData *data = GetADCPluginData(sector, D_00668064);
+    if (data->enabled == TRUE)
+        return TRUE;
+    else
+    {
+        ADCMeshData meshData;
+        RwInt8 *flags;
+        RwUInt32 numFlags;
+        meshData.flagCount = 0;
+        meshData.indexCount = 0;
+        meshData.checkStripNeighbors = FALSE;
+        func_003887D0(sector, func_0048CC40, &meshData);
+
+        flags = RwMalloc(meshData.flagCount, ADCPluginID | 0x30000);
+        numFlags = meshData.flagCount;
+        data->flags = flags;
+        memset(flags, 0, numFlags);
+        meshData.flags = data->flags;
+        func_003887D0(sector, func_0048CD48, &meshData);
+        data->enabled = TRUE;
+        data->count = meshData.flagCount;
+    }
+    return TRUE;
+}
+
+RwBool ADCWorldSectorConvertStrips(RpWorldSector *sector)
+{
+    ADCPluginData *data = GetADCPluginData(sector, D_00668064);
+    if (data->enabled == TRUE)
+        return TRUE;
+    else
+    {
+        ADCMeshData meshData;
+        RwInt8 *flags;
+        RwUInt32 numFlags;
+        meshData.flagCount = 0;
+        meshData.indexCount = 0;
+        meshData.checkStripNeighbors = TRUE;
+        func_003887D0(sector, func_0048CC40, &meshData);
+
+        flags = RwMalloc(meshData.flagCount, ADCPluginID | 0x30000);
+        numFlags = meshData.flagCount;
+        data->flags = flags;
+        memset(flags, 0, numFlags);
+        meshData.flags = data->flags;
+        func_003887D0(sector, func_0048CD48, &meshData);
+        data->enabled = TRUE;
+        data->count = meshData.flagCount;
+    }
+    return TRUE;
+}

@@ -1,0 +1,26 @@
+src: src/RenderWare/plugin/adc/rpadc.c
+compiler: ee-gcc2.95.3-136
+flags: -O2 -funroll-loops
+matched:
+- ADCGeometryConvert
+- ADCWorldSectorConvert
+- ADCWorldSectorConvertStrips
+- ADCWorldSectorGetFlags
+- RpADCPluginAttach
+- func_0048D520
+- func_0048D6A0
+constants:
+  ADCEngineClose: 0x0048D6F8
+  ADCEngineOpen: 0x0048D6F0
+  ADCGeometryConstruct: 0x0048D708
+  ADCGeometryCopy: 0x0048D790
+  ADCGeometryDestruct: 0x0048D728
+  ADCGeometryStreamGetSize: 0x0048D9B8
+  ADCGeometryStreamRead: 0x0048D8E0
+  ADCGeometryStreamWrite: 0x0048D818
+  ADCWorldSectorConstruct: 0x0048D798
+  ADCWorldSectorCopy: 0x0048D810
+  ADCWorldSectorDestruct: 0x0048D7B8
+  ADCWorldSectorStreamGetSize: 0x0048DBB8
+  ADCWorldSectorStreamRead: 0x0048DAE0
+  ADCWorldSectorStreamWrite: 0x0048DA00
