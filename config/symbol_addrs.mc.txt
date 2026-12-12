@@ -7,3 +7,8 @@ Init__11CMemoryCardFv = 0x0088F5E0; // type:func
 
 // Returns the level read while validating the save file.
 GetSavedLevel__11CMemoryCardFv = 0x008917F0; // type:func
+
+// Save loading and the version check in the memory-card overlay.
+GenericLoad__19CGenericGameStorageFRb = 0x0088DDA0; // type:func
+LoadObjectPool__6CPoolsFv = 0x00895630; // type:func
+Load__11CTheScriptsFv = 0x00896740; // type:func
