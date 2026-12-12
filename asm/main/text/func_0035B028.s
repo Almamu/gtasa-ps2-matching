@@ -16,7 +16,7 @@ glabel func_0035B028
     /* 25B1B4 0035B034 0C040524 */  addiu      $a1, $zero, 0x40C
     /* 25B1B8 0035B038 2D300000 */  daddu      $a2, $zero, $zero
     /* 25B1BC 0035B03C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 25B1C0 0035B040 380D0D0C */  jal        func_003434E0
+    /* 25B1C0 0035B040 380D0D0C */  jal        RwRasterRegisterPlugin
     /* 25B1C4 0035B044 2D400000 */   daddu     $t0, $zero, $zero
     /* 25B1C8 0035B048 27180200 */  nor        $v1, $zero, $v0
     /* 25B1CC 0035B04C 181182AF */  sw         $v0, %gp_rel(skyRasterExt)($gp)

@@ -17,7 +17,7 @@ extern RwFreeList _rwCameraFreeList;
 extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
                                RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern void _rwObjectHasFrameReleaseFrame(void *object);
-extern RwRaster *func_00343378(RwRaster *raster, void *device, RwUInt32 flags);
+extern RwRaster *RwRasterShowRaster(RwRaster *raster, void *device, RwUInt32 flags);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
 
@@ -138,7 +138,7 @@ RwCamera *RwCameraClear(RwCamera *camera, RwRGBA *color, RwInt32 clearMode)
 
 RwCamera *RwCameraShowRaster(RwCamera *camera, void *dev, RwUInt32 flags)
 {
-    if (func_00343378(RwCameraGetRaster(camera), dev, flags))
+    if (RwRasterShowRaster(RwCameraGetRaster(camera), dev, flags))
     {
         return camera;
     }
