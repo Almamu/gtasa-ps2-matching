@@ -30,9 +30,9 @@ glabel InitExecPS2
     /* 445F04 00545D84 609CA524 */  addiu      $a1, $a1, %lo(D_00629C60)
     /* 445F08 00545D88 2017150C */  jal        func_00545C80
     /* 445F0C 00545D8C 00408434 */   ori       $a0, $a0, (0x80074000 & 0xFFFF)
-    /* 445F10 00545D90 C8EE140C */  jal        func_0053BB20
+    /* 445F10 00545D90 C8EE140C */  jal        FlushCache
     /* 445F14 00545D94 2D200000 */   daddu     $a0, $zero, $zero
-    /* 445F18 00545D98 C8EE140C */  jal        func_0053BB20
+    /* 445F18 00545D98 C8EE140C */  jal        FlushCache
     /* 445F1C 00545D9C 02000424 */   addiu     $a0, $zero, 0x2
     /* 445F20 00545DA0 0800048E */  lw         $a0, 0x8($s0)
     /* 445F24 00545DA4 1C17150C */  jal        func_00545C70
