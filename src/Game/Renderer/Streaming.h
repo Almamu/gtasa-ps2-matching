@@ -311,7 +311,7 @@ public:
     static int32 GetCdImageOffset(int32 cdPosn);
     static int32 GetNextFileOnCd(int32 cdPosn, bool bUsePriority);
     static bool ProcessLoadingChannel(int32 ch);
-    static bool ConvertBufferToObject(char *pBuffer, int32 index, int32 ch);
+    static bool ConvertBufferToObject(char *pBuffer, int32 index);
     static bool FinishLoadingLargeFile(char *pBuffer, int32 index);
     static void RetryLoadFile(int32 ch);
     static void StreamOneNewCar();

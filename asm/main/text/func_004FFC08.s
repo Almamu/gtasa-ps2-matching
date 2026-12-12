@@ -22,9 +22,9 @@ glabel func_004FFC08
     /* 3FFDAC 004FFC2C 35012935 */  ori        $t1, $t1, (0x40135 & 0xFFFF)
     /* 3FFDB0 004FFC30 4ED70C0C */  jal        func_00335D38
     /* 3FFDB4 004FFC34 44000424 */   addiu     $a0, $zero, 0x44
-    /* 3FFDB8 004FFC38 6200043C */  lui        $a0, %hi(D_00627280)
+    /* 3FFDB8 004FFC38 6200043C */  lui        $a0, %hi(_rpUVAnimDictSchema)
     /* 3FFDBC 004FFC3C 0A800200 */  movz       $s0, $zero, $v0
-    /* 3FFDC0 004FFC40 80728424 */  addiu      $a0, $a0, %lo(D_00627280)
+    /* 3FFDC0 004FFC40 80728424 */  addiu      $a0, $a0, %lo(_rpUVAnimDictSchema)
     /* 3FFDC4 004FFC44 B6F4130C */  jal        func_004FD2D8
     /* 3FFDC8 004FFC48 441582AF */   sw        $v0, %gp_rel(D_0066C734)($gp)
     /* 3FFDCC 004FFC4C 6200043C */  lui        $a0, %hi(D_006272B8)

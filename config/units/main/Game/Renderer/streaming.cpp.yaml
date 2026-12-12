@@ -10,6 +10,7 @@ matched:
 - AreAnimsUsedByRequestedModels__10CStreamingFi
 - ClearFlagForAll__10CStreamingFUi
 - ClearFlag__14CStreamingInfoFi
+- ConvertBufferToObject__10CStreamingFPci
 - DeleteAllRwObjects__10CStreamingFv
 - DeleteLeastUsedEntityRwObject__10CStreamingFbUi
 - DeleteRwObjectsAfterDeath__10CStreamingFRC7CVector
