@@ -1,0 +1,17 @@
+src: src/RenderWare/src/bacameraapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwCameraBeginUpdate
+- RwCameraClear
+- RwCameraDestroy
+- RwCameraEndUpdate
+- RwCameraFrustumTestSphere
+- RwCameraGetPluginOffset
+- RwCameraRegisterPlugin
+- RwCameraSetFreeListCreateParams
+- RwCameraSetViewOffset
+- RwCameraSetViewWindow
+- RwCameraShowRaster
+- RwCameraValidatePlugins
+- _rwCameraClose
+- _rwCameraOpen

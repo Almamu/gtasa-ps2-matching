@@ -26,7 +26,7 @@ glabel func_0035B028
     /* 25B1DC 0035B05C D8000424 */  addiu      $a0, $zero, 0xD8
     /* 25B1E0 0035B060 2D300000 */  daddu      $a2, $zero, $zero
     /* 25B1E4 0035B064 2D380000 */  daddu      $a3, $zero, $zero
-    /* 25B1E8 0035B068 72F70C0C */  jal        func_0033DDC8
+    /* 25B1E8 0035B068 72F70C0C */  jal        RwCameraRegisterPlugin
     /* 25B1EC 0035B06C 2D400000 */   daddu     $t0, $zero, $zero
     /* 25B1F0 0035B070 27180200 */  nor        $v1, $zero, $v0
     /* 25B1F4 0035B074 1C1182AF */  sw         $v0, %gp_rel(D_0066C30C)($gp)
