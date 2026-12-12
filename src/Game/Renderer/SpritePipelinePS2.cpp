@@ -386,3 +386,389 @@ RwBool8 PS2SpriteWritePacket()
     }
     return available;
 }
+
+extern const PS2TexturedTriangle *D_0066C5E4;
+extern RxPipeline *D_0066C5E0;
+extern RwBool8 D_0066C5E8;
+extern bool D_006680BC;
+
+RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix)
+{
+    if (triangles)
+    {
+        RwBool clip = func_0035AF60();
+        D_0066C5E4 = triangles;
+        const RwUInt64 primitive = D_00667A68;
+        D_0066C5E8 = (primitive & 0x20) != 0;
+        RwBool textured = (primitive & 0x10) != 0;
+        D_006680BC = textured;
+
+        PS2SpriteIm3DPool *pPool = func_0036A358();
+        pPool->elements = (void *)D_0066C5E4;
+        pPool->stride = sizeof(PS2TexturedTriangle);
+        pPool->stash.ltm = matrix;
+        pPool->stash.flags = 0;
+        pPool->stash.pipeline = D_0066C5E0;
+        pPool->stash.primType = rwPRIMTYPETRILIST;
+        pPool->stash.indices = NULL;
+        pPool->numElements = count;
+        pPool->stash.numIndices = count;
+        pPool->stash.numVerts = count;
+        SetPipelineClippingEnabled(FALSE);
+        func_0036B7D8(D_0066C5E0, &pPool->stash, TRUE);
+        SetPipelineClippingEnabled(clip);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+
+struct PS2SpriteQuad
+{
+    RwV3d position[3];
+    RwUInt8 pad24[12];
+    RwReal rectangle[4];
+    RwRGBA colour;
+    RwUInt8 pad44[12];
+};
+
+extern const PS2SpriteQuad *D_0066C5D0;
+extern RxPipeline *D_0066C5CC;
+extern RwBool8 D_0066C5D4;
+extern const PS2SpriteCorners *D_0066C5C4;
+extern RxPipeline *D_0066C5C0;
+extern const PS2SpriteVertex *D_0066C474;
+extern RxPipeline *D_0066C470;
+extern RwBool D_0066C478;
+
+RwBool PS2SpriteQuadsRender(PS2SpriteQuad *vertices, RwInt32 count, RwMatrix *matrix, RwBool fog)
+{
+    if (vertices)
+    {
+        RwBool clip = func_0035AF60();
+        D_0066C5D0 = vertices;
+        D_0066C5D4 = fog;
+        PS2SpriteIm3DPool *pPool = func_0036A358();
+        pPool->elements = (void *)D_0066C5D0;
+        pPool->stride = sizeof(PS2SpriteQuad);
+        pPool->stash.ltm = matrix;
+        pPool->stash.flags = 0;
+        pPool->stash.pipeline = D_0066C5CC;
+        pPool->stash.primType = rwPRIMTYPETRILIST;
+        pPool->stash.indices = NULL;
+        pPool->numElements = count;
+        pPool->stash.numIndices = count;
+        pPool->stash.numVerts = count;
+        SetPipelineClippingEnabled(FALSE);
+        func_0036B7D8(D_0066C5CC, &pPool->stash, TRUE);
+        SetPipelineClippingEnabled(clip);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+RwBool PS2SpriteQuadsAlternateRender(PS2SpriteCorners *vertices, RwInt32 count, RwMatrix *matrix)
+{
+    if (vertices)
+    {
+        RwBool clip = func_0035AF60();
+        D_0066C5C4 = vertices;
+        PS2SpriteIm3DPool *pPool = func_0036A358();
+        pPool->elements = (void *)D_0066C5C4;
+        pPool->stride = sizeof(PS2SpriteCorners);
+        pPool->stash.ltm = matrix;
+        pPool->stash.flags = 0;
+        pPool->stash.pipeline = D_0066C5C0;
+        pPool->stash.primType = rwPRIMTYPETRILIST;
+        pPool->stash.indices = NULL;
+        pPool->numElements = count;
+        pPool->stash.numIndices = count;
+        pPool->stash.numVerts = count;
+        SetPipelineClippingEnabled(FALSE);
+        func_0036B7D8(D_0066C5C0, &pPool->stash, TRUE);
+        SetPipelineClippingEnabled(clip);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+RwBool PS2Sprite2dRender(PS2SpriteVertex *vertices, RwInt32 count, RwMatrix *matrix, RwBool alternate)
+{
+    if (vertices)
+    {
+        RwBool clip = func_0035AF60();
+        D_0066C474 = vertices;
+        PS2SpriteIm3DPool *pPool = func_0036A358();
+        pPool->elements = (void *)D_0066C474;
+        pPool->stride = sizeof(PS2SpriteVertex);
+        pPool->stash.ltm = matrix;
+        pPool->stash.flags = 0;
+        pPool->stash.pipeline = D_0066C470;
+        pPool->stash.primType = rwPRIMTYPETRILIST;
+        pPool->stash.indices = NULL;
+        pPool->numElements = count;
+        pPool->stash.numIndices = count;
+        pPool->stash.numVerts = count;
+        if (alternate)
+            D_0066C478 = TRUE;
+        else
+            D_0066C478 = FALSE;
+        SetPipelineClippingEnabled(FALSE);
+        func_0036B7D8(D_0066C470, &pPool->stash, TRUE);
+        SetPipelineClippingEnabled(clip);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+
+RwBool PS2SpriteQuadsAlternateInstance(PS2SpriteMeshData *pData, void **clusters)
+{
+    const RpMesh *pMesh = pData->mesh;
+    RwReal *pPosition = (RwReal *)clusters[0];
+    RwReal *pRectangle = (RwReal *)clusters[1];
+    RwUInt8 *pColour = (RwUInt8 *)clusters[2];
+    RwReal *pSecondPosition = (RwReal *)clusters[3];
+    RwReal *pThirdPosition = (RwReal *)clusters[4];
+    RwInt16 *pTopUV = (RwInt16 *)clusters[5];
+    RwInt16 *pBottomUV = (RwInt16 *)clusters[6];
+    const PS2SpriteCorners *pVertex = D_0066C5C4;
+    RwInt32 count = pMesh->numIndices;
+
+    for (RwInt32 i = 0; i < count; i++, pVertex++)
+    {
+        *pPosition++ = pVertex->position[0].x;
+        *pPosition++ = pVertex->position[0].y;
+        *pPosition++ = pVertex->position[0].z;
+        *pRectangle++ = pVertex->rectangle[0];
+        *pRectangle++ = pVertex->rectangle[1];
+        *pRectangle++ = pVertex->rectangle[2];
+        *pRectangle++ = pVertex->rectangle[3];
+        *pColour++ = pVertex->colour.red;
+        *pColour++ = pVertex->colour.green;
+        *pColour++ = pVertex->colour.blue;
+        *pColour++ = pVertex->colour.alpha;
+        *pSecondPosition++ = pVertex->position[1].x;
+        *pSecondPosition++ = pVertex->position[1].y;
+        *pSecondPosition++ = pVertex->position[1].z;
+        *pThirdPosition++ = pVertex->position[2].x;
+        *pThirdPosition++ = pVertex->position[2].y;
+        *pThirdPosition++ = pVertex->position[2].z;
+        *pTopUV++ = pVertex->topUV[0];
+        *pTopUV++ = pVertex->topUV[1];
+        *pTopUV++ = pVertex->topUV[2];
+        *pTopUV++ = pVertex->topUV[3];
+        *pBottomUV++ = pVertex->bottomUV[0];
+        *pBottomUV++ = pVertex->bottomUV[1];
+        *pBottomUV++ = pVertex->bottomUV[2];
+        *pBottomUV++ = pVertex->bottomUV[3];
+    }
+    D_0066C5C4 = pVertex;
+    return TRUE;
+}
+
+
+RwBool PS2TexturedTrianglesInstance(PS2SpriteMeshData *pData, void **clusters)
+{
+    const RpMesh *pMesh = pData->mesh;
+    RwReal *pPosition = (RwReal *)clusters[0];
+    RwReal *pSecondPosition = (RwReal *)clusters[1];
+    RwReal *pThirdPosition = (RwReal *)clusters[2];
+    RwUInt32 *pFirstColour = (RwUInt32 *)clusters[3];
+    RwInt16 *pTexCoords = (RwInt16 *)clusters[4];
+    RwUInt32 *pSecondColour = (RwUInt32 *)clusters[5];
+    RwUInt32 *pThirdColour = (RwUInt32 *)clusters[6];
+    const RwInt32 count = pMesh->numIndices;
+    const PS2TexturedTriangle *pTriangle = D_0066C5E4;
+    const RwReal uvScale = 1.0f / 4096.0f;
+
+    for (RwInt32 i = 0; i < count; i++, pTriangle++)
+    {
+        *pPosition++ = pTriangle->positions[0].x;
+        *pPosition++ = pTriangle->positions[0].y;
+        *pPosition++ = pTriangle->positions[0].z;
+        *pSecondPosition++ = pTriangle->positions[1].x;
+        *pSecondPosition++ = pTriangle->positions[1].y;
+        *pSecondPosition++ = pTriangle->positions[1].z;
+        *pSecondPosition++ = uvScale * pTriangle->uv[2][0];
+        *pThirdPosition++ = pTriangle->positions[2].x;
+        *pThirdPosition++ = pTriangle->positions[2].y;
+        *pThirdPosition++ = pTriangle->positions[2].z;
+        *pThirdPosition++ = uvScale * pTriangle->uv[2][1];
+        *pFirstColour++ = *(const RwUInt32 *)&pTriangle->colors[0];
+        *pTexCoords++ = pTriangle->uv[0][0];
+        *pTexCoords++ = pTriangle->uv[0][1];
+        *pTexCoords++ = pTriangle->uv[1][0];
+        *pTexCoords++ = pTriangle->uv[1][1];
+        *pSecondColour++ = *(const RwUInt32 *)&pTriangle->colors[1];
+        *pThirdColour++ = *(const RwUInt32 *)&pTriangle->colors[2];
+    }
+    D_0066C5E4 = pTriangle;
+    return TRUE;
+}
+
+RwBool PS2Sprite2dInstance(PS2SpriteMeshData *pData, void **clusters)
+{
+    RpMesh *pMesh = pData->mesh;
+    RwReal *pPosition = (RwReal *)clusters[0];
+    RwUInt8 *pColour = (RwUInt8 *)clusters[1];
+    RwReal *pShape = (RwReal *)clusters[2];
+    RwInt16 *pTexCoords = (RwInt16 *)clusters[3];
+    const PS2SpriteVertex *pVertex = D_0066C474;
+
+    for (RwUInt32 i = 0; i < pMesh->numIndices; i++, pVertex++)
+    {
+        *pPosition++ = pVertex->position.x;
+        *pPosition++ = pVertex->position.y;
+        *pPosition++ = pVertex->position.z;
+        *pColour++ = pVertex->colour.red;
+        *pColour++ = pVertex->colour.green;
+        *pColour++ = pVertex->colour.blue;
+        *pColour++ = pVertex->colour.alpha;
+        *pShape++ = pVertex->halfSize.x;
+        *pShape++ = pVertex->halfSize.y;
+        *pShape++ = pVertex->sine;
+        *pShape++ = pVertex->cosine;
+        *pTexCoords++ = pVertex->u1;
+        *pTexCoords++ = pVertex->v1;
+        *pTexCoords++ = pVertex->u2;
+        *pTexCoords++ = pVertex->v2;
+    }
+    D_0066C474 = pVertex;
+    return TRUE;
+}
+
+RwBool PS2SpriteQuadsInstance(PS2SpriteMeshData *pData, void **clusters)
+{
+    const RpMesh *pMesh = pData->mesh;
+    RwReal *pPosition = (RwReal *)clusters[0];
+    RwUInt8 *pColour = (RwUInt8 *)clusters[1];
+    RwReal *pSecondPosition = (RwReal *)clusters[2];
+    RwReal *pThirdPosition = (RwReal *)clusters[3];
+    RwReal *pRectangle = (RwReal *)clusters[4];
+    const PS2SpriteQuad *pVertex = D_0066C5D0;
+    const RwInt32 count = pMesh->numIndices;
+
+    for (RwInt32 i = 0; i < count; i++, pVertex++)
+    {
+        *pPosition++ = pVertex->position[0].x;
+        *pPosition++ = pVertex->position[0].y;
+        *pPosition++ = pVertex->position[0].z;
+        *pColour++ = pVertex->colour.red;
+        *pColour++ = pVertex->colour.green;
+        *pColour++ = pVertex->colour.blue;
+        *pColour++ = pVertex->colour.alpha;
+        *pSecondPosition++ = pVertex->position[1].x;
+        *pSecondPosition++ = pVertex->position[1].y;
+        *pSecondPosition++ = pVertex->position[1].z;
+        *pThirdPosition++ = pVertex->position[2].x;
+        *pThirdPosition++ = pVertex->position[2].y;
+        *pThirdPosition++ = pVertex->position[2].z;
+        *pRectangle++ = pVertex->rectangle[0];
+        *pRectangle++ = pVertex->rectangle[1];
+        *pRectangle++ = pVertex->rectangle[2];
+        *pRectangle++ = pVertex->rectangle[3];
+    }
+    D_0066C5D0 = pVertex;
+    return TRUE;
+}
+
+RwBool8 PS2TexturedTrianglesWritePacket()
+{
+    const RwBool available = func_0034E968(0, 3);
+    if (available)
+    {
+        SpritePacketWord packet;
+        packet.word[0] = DMA_TAG_CNT | 1;
+        packet.word[1] = 0;
+        packet.word[2] = VifStCycl(4, 4);
+        packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        // Repeat ST, RGBAQ, XYZF2 for the triangle's three vertices.
+        packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 12) |
+                          ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 24);
+        const RwUInt64 fog = (RwUInt32)(D_0066C5E8 << PRIM_FOG_SHIFT);
+        const RwUInt64 texture = (RwUInt32)(D_006680BC << PRIM_TEXTURE_SHIFT);
+        const RwUInt64 primitive =
+            (fog | PRIM_ALPHA_BLEND) | texture | PRIM_TRIANGLE_LIST | PRIM_GOURAUD_SHADING;
+        packet.dword[0] = GifPackedTag(primitive, 9);
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+    }
+    return available;
+}
+
+RwBool8 PS2Sprite2dWritePacket()
+{
+    const RwBool8 available = func_0034E968(0, 3);
+    if (available)
+    {
+        SpritePacketWord packet;
+        packet.word[0] = DMA_TAG_CNT | 1;
+        packet.word[1] = 0;
+        packet.word[2] = VifStCycl(4, 4);
+        packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | (GIF_ST_XYZF2 << 12) | (GIF_ST_XYZF2 << 20) |
+                          ((RwUInt64)GS_XYZF2 << 28) | ((RwUInt64)GIF_ST_XYZF2 << 32) |
+                          ((RwUInt64)GIF_ST_XYZF2 << 40);
+        packet.dword[0] = GifPackedTag(SPRITE_PRIM, 12);
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+    }
+    return available;
+}
+
+RwBool8 PS2SpriteQuadsAlternateWritePacket()
+{
+    const RwBool available = func_0034E968(0, 3);
+    if (available)
+    {
+        SpritePacketWord packet;
+        packet.word[0] = DMA_TAG_CNT | 1;
+        packet.word[1] = 0;
+        packet.word[2] = VifStCycl(4, 4);
+        packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | (GIF_ST_XYZF2 << 12) | (GIF_ST_XYZF2 << 20) |
+                          ((RwUInt64)GS_XYZF2 << 28) | ((RwUInt64)GIF_ST_XYZF2 << 32) |
+                          ((RwUInt64)GIF_ST_XYZF2 << 40);
+        packet.dword[0] = GifPackedTag(SPRITE_PRIM, 12);
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+    }
+    return available;
+}
+
+RwBool8 PS2SpriteQuadsWritePacket()
+{
+    const RwBool available = func_0034E968(0, 3);
+    if (available)
+    {
+        SpritePacketWord packet;
+        packet.word[0] = DMA_TAG_CNT | 1;
+        packet.word[1] = 0;
+        packet.word[2] = VifStCycl(4, 4);
+        packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
+        RwUInt32 prim = SPRITE_PRIM;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        if (D_0066C5D4)
+            prim |= 1 << PRIM_FOG_SHIFT;
+        const RwUInt64 primitiveField = (RwUInt32)(prim << 15);
+        packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | (GIF_ST_XYZF2 << 12) | (GIF_ST_XYZF2 << 20) |
+                          ((RwUInt64)GS_XYZF2 << 28) | ((RwUInt64)GIF_ST_XYZF2 << 32) |
+                          ((RwUInt64)GIF_ST_XYZF2 << 40);
+        packet.dword[0] = (primitiveField | ((RwUInt64)12 << 28) | ((RwUInt64)1 << 14)) << 32;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+    }
+    return available;
+}

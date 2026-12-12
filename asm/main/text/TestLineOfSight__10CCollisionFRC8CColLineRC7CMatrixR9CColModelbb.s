@@ -36,7 +36,7 @@ glabel TestLineOfSight__10CCollisionFRC8CColLineRC7CMatrixR9CColModelbb
     /* 21948 001217C8 6000A427 */  addiu      $a0, $sp, 0x60
     /* 2194C 001217CC 02000524 */  addiu      $a1, $zero, 0x2
     /* 21950 001217D0 8000A627 */  addiu      $a2, $sp, 0x80
-    /* 21954 001217D4 508A0C0C */  jal        func_00322940
+    /* 21954 001217D4 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 21958 001217D8 10000824 */   addiu     $t0, $zero, 0x10
     /* 2195C 001217DC 2D280002 */  daddu      $a1, $s0, $zero
     /* 21960 001217E0 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox

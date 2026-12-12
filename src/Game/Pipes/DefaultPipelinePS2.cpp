@@ -1,4 +1,5 @@
 #include "CarFXRenderer.h"
+#include "CustomBuildingRenderer.h"
 #include "../Maths/matrix.h"
 #include "../RwStuff/lights.h"
 #include <rpskin.h>
@@ -47,6 +48,15 @@ void SetDefaultAtomicPipeline(RpAtomic *pAtomic)
 {
     if (!RpSkinGeometryGetSkin(RpAtomicGetGeometry(pAtomic)))
         pAtomic->pipeline = gDefaultAtomicPipeline;
+}
+
+extern RxPipeline *gDefaultMaterialPipeline;
+
+// Preserve a custom building pipeline when supplying the default material pipeline.
+void SetDefaultMaterialPipeline(RpMaterial *pMaterial)
+{
+    if (!CCustomBuildingRenderer::IsCBPCMaterialPipelineAttached(pMaterial))
+        pMaterial->pipeline = gDefaultMaterialPipeline;
 }
 
 // Atomic pointer used by the default lighting callback at 0x003A9A9C.

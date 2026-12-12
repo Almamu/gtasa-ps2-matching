@@ -88,6 +88,8 @@ matched:
 - RequestVehicleUpgrade__10CStreamingFii
 - SetCdPosnAndSize__14CStreamingInfoFUiUi
 - SetLoadVehiclesInLoadScene__10CStreamingFb
+- SetMissionDoesntRequireModel__10CStreamingFi
+- SetMissionDoesntRequireSpecialChar__10CStreamingFi
 - SetModelIsDeletable__10CStreamingFi
 - SetModelTxdIsDeletable__10CStreamingFi
 - StartRenderEntities__10CStreamingFv

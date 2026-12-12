@@ -1,4 +1,4 @@
-#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
+#pragma inline_depth(6)  // the PS2 inlines deeper than Metrowerks' default here
 #pragma auto_inline on
 // Android's streaming.cpp, checked against this binary.
 #include "Streaming.h"
@@ -2775,7 +2775,8 @@ void CStreaming::SetMissionDoesntRequireModel(int32 index)
     if (index < RESOURCE_ID_TXD)
     {
         int32 txdIndex = CModelInfo::GetModelInfo(index)->GetTexDictionary();
-        SetMissionDoesntRequireModel(txdIndex + RESOURCE_ID_TXD);
+        txdIndex += RESOURCE_ID_TXD;
+        SetMissionDoesntRequireModel(txdIndex);
     }
 }
 

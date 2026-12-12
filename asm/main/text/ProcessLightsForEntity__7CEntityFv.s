@@ -318,7 +318,7 @@ glabel ProcessLightsForEntity__7CEntityFv
     /* 19A700 0029A580 2D900000 */   daddu     $s2, $zero, $zero
     /* 19A704 0029A584 00000000 */  nop
   jlabel .L0029A588
-    /* 19A708 0029A588 1C8A0C0C */  jal        func_00322870
+    /* 19A708 0029A588 1C8A0C0C */  jal        ShouldLightsBeFlashing__7CBridgeFv
     /* 19A70C 0029A58C 00000000 */   nop
     /* 19A710 0029A590 71004010 */  beqz       $v0, .L0029A758
     /* 19A714 0029A594 00000000 */   nop

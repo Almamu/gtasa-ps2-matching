@@ -63,6 +63,7 @@ public:
 // Real name unknown (invented): the PS2's fallback for the model infos' atomics none of the renderers above claims: an
 // atomic with no skin gets the default pipeline (3aaea0, after FlagPipelineLightsChanged)
 void SetDefaultAtomicPipeline(RpAtomic *pAtomic);
+void SetDefaultMaterialPipeline(RpMaterial *pMaterial);
 
 // PC's, where Android's CCarFXRenderer::PreRenderUpdate is: not in Android's source
 void DoRWRenderHorizon();

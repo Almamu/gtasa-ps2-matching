@@ -198,12 +198,15 @@ bool CBmx::ProcessAI(uint32 &nProcContFlags)
 
                 if ((GetBrakePedal() == 0.0f && !GetIsHandbrakeOn()) || nNoOfContactWheels == 0)
                 {
+                    // TODO(#325): Magnitude uses the shared PS2 accumulator and square-root sequence.
                     if (GetModelIndex() == MODEL_SANCHEZ)
-                        fLeanForce = (0.3f + 0.7f * GetGasPedal()) * pBikeHandling->fLeanBakForceMult * m_fTurnMass *
-                                     RideAnimData.m_fLeanFwd * MIN(0.1f, m_vecMoveSpeed.Magnitude());
+                        fLeanForce = pBikeHandling->fLeanBakForceMult *
+                                     (m_fTurnMass * (RideAnimData.m_fLeanFwd * (0.3f + 0.7f * GetGasPedal()))) *
+                                     MIN(0.1f, m_vecMoveSpeed.Magnitude());
                     else
-                        fLeanForce = pBikeHandling->fLeanBakForceMult * ((GetGasPedal() + 1.0f) * 0.5f) * m_fTurnMass *
-                                     RideAnimData.m_fLeanFwd * MIN(0.1f, m_vecMoveSpeed.Magnitude());
+                        fLeanForce = pBikeHandling->fLeanBakForceMult *
+                                     (m_fTurnMass * (RideAnimData.m_fLeanFwd * (0.5f + 0.5f * GetGasPedal()))) *
+                                     MIN(0.1f, m_vecMoveSpeed.Magnitude());
 
                     ApplyTurnForce(-fLeanForce * CTimer::GetTimeStep() * GetMatrix().GetUp(),
                                    m_vecCOM + GetMatrix().GetForward());
@@ -215,8 +218,8 @@ bool CBmx::ProcessAI(uint32 &nProcContFlags)
 
                 if (GetBrakePedal() < 0.0f || nNoOfContactWheels == 0)
                 {
-                    fLeanForce = pBikeHandling->fLeanFwdForceMult * m_fTurnMass * MIN(0.1f, m_vecMoveSpeed.Magnitude()) *
-                                 RideAnimData.m_fLeanFwd;
+                    fLeanForce = pBikeHandling->fLeanFwdForceMult * (RideAnimData.m_fLeanFwd * m_fTurnMass) *
+                                 MIN(0.1f, m_vecMoveSpeed.Magnitude());
                     ApplyTurnForce(-fLeanForce * CTimer::GetTimeStep() * GetMatrix().GetUp(),
                                    m_vecCOM + GetMatrix().GetForward());
                 }
@@ -235,8 +238,10 @@ bool CBmx::ProcessAI(uint32 &nProcContFlags)
                 float fZRotSpeed = DotProduct(m_vecTurnSpeed, GetMatrix().GetUp());
                 if ((fZRotSpeed < BMX_INAIR_ROTLIM && pPad->GetSteeringLeftRight() < 0.0f) ||
                     (fZRotSpeed > -BMX_INAIR_ROTLIM && pPad->GetSteeringLeftRight() > 0.0f))
-                    ApplyTurnForce(m_fTurnMass * (pPad->GetSteeringLeftRight() / PAD_STICK_RANGE) *
-                                       CTimer::GetTimeStep() * BMX_INAIR_ROTF * GetMatrix().GetRight(),
+                    ApplyTurnForce(m_fTurnMass *
+                                       (BMX_INAIR_ROTF * ((pPad->GetSteeringLeftRight() / PAD_STICK_RANGE) *
+                                                         CTimer::GetTimeStep())) *
+                                       GetMatrix().GetRight(),
                                    GetMatrix().GetForward());
             }
 
@@ -253,6 +258,7 @@ bool CBmx::ProcessAI(uint32 &nProcContFlags)
             }
             else
             {
+                // TODO(#351): The sprint energy clamp uses the shared PS2 maximum helper.
                 pPlayerPed->HandleSprintEnergy(false, CMaths::Max(0.5f, 1.0f - 0.5f * (pPad->GetAccelerate() / 255.0f)));
                 if (pPlayerPed->GetButtonSprintResults(SPRINT_ON_BMX) > 0.0f)
                 {
@@ -324,9 +330,9 @@ bool CBmx::ProcessAI(uint32 &nProcContFlags)
             if (m_fControlPedaling > 5.0f)
                 m_fControlPedaling -= CTimer::GetTimeStep() * BMX_SPRINT_AI_SPRINTINGSUB;
             else if (m_nVehicleFlags.bUseCarCheats)
-                m_fControlPedaling -= CTimer::GetTimeStep() * BMX_SPRINT_AI_RECOVERINGSUB * 2.0f;
+                m_fControlPedaling -= (2.0f * BMX_SPRINT_AI_RECOVERINGSUB) * CTimer::GetTimeStep();
             else
-                m_fControlPedaling -= CTimer::GetTimeStep() * BMX_SPRINT_AI_RECOVERINGSUB;
+                m_fControlPedaling -= BMX_SPRINT_AI_RECOVERINGSUB * CTimer::GetTimeStep();
 
             if (m_fControlPedaling < 0.0f)
                 m_fControlPedaling = 0.0f;
@@ -416,8 +422,8 @@ bool CBmx::ProcessAI(uint32 &nProcContFlags)
     }
     else if (m_fControlPedaling > 5.0f && (m_aWheelRatios[2] < 1.0f || m_aWheelRatios[3] < 1.0f))
     {
-        float fBoostPercentage =
-            2.4f - DotProduct(m_vecMoveSpeed, GetMatrix().GetForward()) / pHandling->Transmission.m_fMaxFlatVelocity * 1.5f;
+        float fBoostPercentage = DotProduct(m_vecMoveSpeed, GetMatrix().GetForward());
+        fBoostPercentage = 2.4f - fBoostPercentage / pHandling->Transmission.m_fMaxFlatVelocity * 1.5f;
         if (fBoostPercentage > 2.0f)
             fBoostPercentage = 2.0f;
         else if (fBoostPercentage < 0.0f)
@@ -428,7 +434,7 @@ bool CBmx::ProcessAI(uint32 &nProcContFlags)
         else if (m_nVehicleFlags.bUseCarCheats)
             fBoostPercentage *= 1.25f;
 
-        ApplyMoveForce(fBoostPercentage * (CTimer::GetTimeStep() * m_fMass * BMX_SPRINT_BOOST) * PHYSICAL_GRAVITY *
+        ApplyMoveForce(PHYSICAL_GRAVITY * (m_fMass * (BMX_SPRINT_BOOST * fBoostPercentage)) * CTimer::GetTimeStep() *
                        GetMatrix().GetForward());
     }
 
@@ -781,14 +787,19 @@ void CBmx::LaunchBunnyHopCB(CAnimBlendAssociation *pAnim, void *pData)
     }
 }
 
+// PreRender inlines the frame offset computation at 0x003DDF04.
+#pragma auto_inline on
 void CBmx::GetFrameOffset(float &fZOffset, float &fAngleOffset)
 {
     float fMoveFront = m_aWheelSuspensionHeights[0] - m_aWheelOrigHeights[0];
     float fMoveRear = m_aWheelSuspensionHeights[1] - m_aWheelOrigHeights[1];
-    fZOffset = m_fMidWheelFracY * fMoveRear + fMoveFront * (1.0f - m_fMidWheelFracY);
+    fZOffset = m_fMidWheelFracY * fMoveRear + (1.0f - m_fMidWheelFracY) * fMoveFront;
     fAngleOffset = CMaths::ATan2(fMoveFront - fMoveRear, m_fMidWheelDistY);
 }
 
+#pragma auto_inline reset
+#pragma push
+#pragma inline_depth(4)  // The wheel contact calculation inlines the vector constructors.
 void CBmx::PreRender()
 {
     // libGTASA's bMoveWheels (Bmx.cpp:1138): a static of this function, as its DIE comes ahead of `this` (#3549), where
@@ -813,7 +824,7 @@ void CBmx::PreRender()
 
         float fHeight = pColData->m_pLineArray[0].m_vecStart.z;
         if (ratio > 0.0f)
-            fHeight -= m_fSuspensionLength[0] * ratio;
+            fHeight -= ratio * m_fSuspensionLength[0];
 
         m_aWheelSuspensionHeights[0] += (fHeight - m_aWheelSuspensionHeights[0]) * 0.75f;
 
@@ -825,7 +836,7 @@ void CBmx::PreRender()
 
         fHeight = pColData->m_pLineArray[2].m_vecStart.z;
         if (ratio > 0.0f)
-            fHeight -= m_fSuspensionLength[2] * ratio;
+            fHeight -= ratio * m_fSuspensionLength[2];
 
         m_aWheelSuspensionHeights[1] += (fHeight - m_aWheelSuspensionHeights[1]) * 0.75f;
     }
@@ -833,32 +844,45 @@ void CBmx::PreRender()
     if (GetStatus() == STATUS_PHYSICS || GetStatus() == STATUS_PLAYER || GetStatus() == STATUS_PLAYER_PLAYBACKFROMBUFFER ||
         GetStatus() == STATUS_SIMPLE)
     {
+        // TODO(#325): Magnitude uses the shared PS2 accumulator and square-root sequence.
         float fTempSpeed = m_vecMoveSpeed.Magnitude();
-        float fOutsideVector;
+        // TODO(#635): Retail loads the default before the loop assigns both lean cases.
+        float fOutsideVector = 1.0f;
         uint32 nWheelParticleFlags;
-        int32 nUseWheelLine, nExtendToLine = -1;  // nExtendToLine unused
+        int32 nUseWheelLine;
         CVector vecWheelColPoint;
 
         for (int32 i = 0; i < NUM_BIKE_WHEELS; i++)
         {
+            int32 nExtendToLine = -1;
             if (i == 0)
             {
                 nUseWheelLine = 0;
                 if (m_aRatioHistory[0] >= BILLS_EXTENSION_LIMIT && m_aRatioHistory[1] < BILLS_EXTENSION_LIMIT)
                     nUseWheelLine = 1;
+                else if (m_aRatioHistory[1] < BILLS_EXTENSION_LIMIT)
+                    nExtendToLine = 1;
             }
             else
             {
                 nUseWheelLine = 3;
                 if (m_aRatioHistory[3] >= BILLS_EXTENSION_LIMIT && m_aRatioHistory[2] < BILLS_EXTENSION_LIMIT)
                     nUseWheelLine = 2;
+                else if (m_aRatioHistory[2] < BILLS_EXTENSION_LIMIT)
+                    nExtendToLine = 2;
             }
+            // TODO(#635): The first flag uses the retail add after clearing the flag word.
             nWheelParticleFlags = 0;
             if (i == 0 || m_aWheelState[1] == WS_LOCKED)
-                nWheelParticleFlags = WHEEL_PARTICLES_NO_SKID;
+                nWheelParticleFlags += WHEEL_PARTICLES_NO_SKID;
 
-            float fTyreTouchSide = GetColModel().GetBoundBoxMin().z * 0.8f * CMaths::Sin(RideAnimData.m_fLeanAngle);
+            float fLeanSin = CMaths::Sin(RideAnimData.m_fLeanAngle);
+            float fTyreTouchSide = GetColModel().GetBoundBoxMin().z * 0.8f;
+            fTyreTouchSide *= fLeanSin;
             CVector vecRearWheelColPoint = m_aWheelColPoints[nUseWheelLine].GetPosition();
+            // TODO(#630): Retail calculates this midpoint and uses the original contact for particles.
+            if (nExtendToLine >= 0)
+                vecWheelColPoint = 0.5f * (vecRearWheelColPoint + m_aWheelColPoints[nExtendToLine].GetPosition());
             vecRearWheelColPoint += fTyreTouchSide * GetMatrix().GetRight();
 
             if (bWheelBloody[i])
@@ -897,13 +921,14 @@ void CBmx::PreRender()
     {
         vecWheelOffset.x = 0.0f;
         vecWheelOffset.y = 0.5f * (pColData->m_pLineArray[0].m_vecStart.y + pColData->m_pLineArray[1].m_vecStart.y);
+        float fWheelScale = pModelInfo->m_wheelScale;
         vecWheelOffset.z = pColData->m_pLineArray[0].m_vecStart.z -
                            MIN(m_aRatioHistory[0], m_aRatioHistory[1]) * m_fSuspensionLength[0] -
-                           pModelInfo->m_wheelScale * 0.5f;
+                           0.5f * fWheelScale;
         vecWheelSpeed = GetSpeed(vecWheelOffset);
 
         m_aWheelAngularVelocity[0] =
-            ProcessWheelRotation(WS_ROLLING, vecFrontForward, vecWheelSpeed, pModelInfo->m_wheelScale * 0.5f);
+            ProcessWheelRotation(WS_ROLLING, vecFrontForward, vecWheelSpeed, 0.5f * pModelInfo->GetWheelScale(true));
         m_aWheelPitchAngles[0] += m_aWheelAngularVelocity[0] * CTimer::GetTimeStep();
     }
 
@@ -911,13 +936,14 @@ void CBmx::PreRender()
     {
         vecWheelOffset.x = 0.0f;
         vecWheelOffset.y = 0.5f * (pColData->m_pLineArray[2].m_vecStart.y + pColData->m_pLineArray[3].m_vecStart.y);
+        float fWheelScale = pModelInfo->m_wheelScale;
         vecWheelOffset.z = pColData->m_pLineArray[2].m_vecStart.z -
                            MIN(m_aRatioHistory[2], m_aRatioHistory[3]) * m_fSuspensionLength[2] -
-                           pModelInfo->m_wheelScale * 0.5f;
+                           0.5f * fWheelScale;
         vecWheelSpeed = GetSpeed(vecWheelOffset);
 
         m_aWheelAngularVelocity[1] =
-            ProcessWheelRotation(m_aWheelState[1], vecRearForward, vecWheelSpeed, pModelInfo->m_wheelScaleRear * 0.5f);
+            ProcessWheelRotation(m_aWheelState[1], vecRearForward, vecWheelSpeed, 0.5f * pModelInfo->GetWheelScale(false));
         m_aWheelPitchAngles[1] += m_aWheelAngularVelocity[1] * CTimer::GetTimeStep();
     }
 
@@ -979,8 +1005,9 @@ void CBmx::PreRender()
     if (bMoveWheels)
     {
         posn.z = m_aWheelSuspensionHeights[0] - m_fForkZOffset;
-        posn.y = (pColData->m_pLineArray[0].m_vecStart.y + pColData->m_pLineArray[1].m_vecStart.y) * 0.5f -
-                 m_fForkYOffset - (m_aWheelSuspensionHeights[0] - m_aWheelOrigHeights[0]) * m_fSteerAngleTan;
+        posn.y = 0.5f * (pColData->m_pLineArray[0].m_vecStart.y + pColData->m_pLineArray[1].m_vecStart.y) -
+                 m_fForkYOffset;
+        posn.y -= m_fSteerAngleTan * (m_aWheelSuspensionHeights[0] - m_aWheelOrigHeights[0]);
     }
     if (m_nWheelStatus[0] == DT_WHEEL_BURST)
         matrix.SetRotate(m_aWheelPitchAngles[0], 0.0f, CMaths::Sin(m_aWheelPitchAngles[0]) * 0.02f);
@@ -1010,6 +1037,7 @@ void CBmx::PreRender()
         matrix.Attach(RwFrameGetMatrix(m_aBikeNodes[BMX_CHASSIS]), false);
         posn = matrix.GetTranslate();
         posn.z = fMoveChassisZ + colModel.GetBoundBoxMin().z * 0.9f * (1.0f - CMaths::Cos(RideAnimData.m_fLeanAngle));
+        // TODO(#364): The lean calculation uses the shared PS2 absolute-value helper.
         matrix.SetRotateX(CMaths::Abs(RideAnimData.m_fLeanAngle) * BMX_LEAN_TO_PITCH_SCALE + fRotateChassisX);
         matrix.RotateY(RideAnimData.m_fLeanAngle + m_fSprintLeanAngle);
         matrix.Translate(posn);
@@ -1053,6 +1081,7 @@ float CBmx::FindWheelWidth(bool bRear)
     return 0.07f;
 }
 
+#pragma pop
 void CBmx::BlowUpCar(CEntity *pCulprit, Bool8 bInACutscene)
 {
 }

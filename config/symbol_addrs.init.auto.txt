@@ -117,6 +117,7 @@ LoadTextures__13FxEmitterBP_cFP10FxName32_ti = 0x008996B0; // type:func
 Load__13FxEmitterBP_cFiiP10FxName32_t = 0x00899810; // type:func
 Load__10FxPrimBP_cFiiP10FxName32_t = 0x008998D0; // type:func
 Load__15FxInfoManager_cFii = 0x00899D20; // type:func
+Load__19FxInterpInfoFloat_cFi = 0x0089B240; // type:func
 InstanceGrassMesh__FP12PS2GrassMeshP8RpAtomicPC5RwV2dPC5RwV2d = 0x0089BB30; // type:func
 LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc = 0x0089BF30; // type:func
 ReloadConfig__9CPlantMgrFv = 0x0089C380; // type:func

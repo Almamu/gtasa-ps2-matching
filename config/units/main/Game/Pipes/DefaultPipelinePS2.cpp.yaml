@@ -2,6 +2,7 @@ src: src/Game/Pipes/DefaultPipelinePS2.cpp
 matched:
 - FlagPipelineLightsChanged__Fv
 - SetDefaultAtomicPipeline__FP8RpAtomic
+- SetDefaultMaterialPipeline__FP10RpMaterial
 - SetupDefaultAtomicLighting__FP16rwPS2AllPipeData
 - WriteDefaultLightingMatrix__FRC7CMatrix
 constants:

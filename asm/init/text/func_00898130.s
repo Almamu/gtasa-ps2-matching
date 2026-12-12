@@ -296,11 +296,11 @@ glabel func_00898130
     /* AC18 00898598 02000524 */  addiu      $a1, $zero, 0x2
     /* AC1C 0089859C E4560E0C */  jal        func_00395B90
     /* AC20 008985A0 384EC624 */   addiu     $a2, $a2, %lo(func_00394E38)
-    /* AC24 008985A4 4B00063C */  lui        $a2, %hi(func_004B0A60)
+    /* AC24 008985A4 4B00063C */  lui        $a2, %hi(PS2TexturedTrianglesInstance__FP17PS2SpriteMeshDataPPv)
     /* AC28 008985A8 2D200002 */  daddu      $a0, $s0, $zero
     /* AC2C 008985AC 03000524 */  addiu      $a1, $zero, 0x3
     /* AC30 008985B0 E4560E0C */  jal        func_00395B90
-    /* AC34 008985B4 600AC624 */   addiu     $a2, $a2, %lo(func_004B0A60)
+    /* AC34 008985B4 600AC624 */   addiu     $a2, $a2, %lo(PS2TexturedTrianglesInstance__FP17PS2SpriteMeshDataPPv)
     /* AC38 008985B8 4B00063C */  lui        $a2, %hi(func_004B0CA0)
     /* AC3C 008985BC 2D200002 */  daddu      $a0, $s0, $zero
     /* AC40 008985C0 04000524 */  addiu      $a1, $zero, 0x4
