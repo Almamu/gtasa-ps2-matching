@@ -201,21 +201,20 @@ bool CWeapon::Fire(CEntity *pEntity, CVector *pStartPosn, CVector *pBarrelPosn, 
     if (m_bFirstPersonWeaponModeSelected)
     {
         float fShotHeading = RADTODEG(pEntity->GetHeading());
-        pStartPosn->x -= sinf(fShotHeading * 0.017453216f) * 0.15f;
+        pStartPosn->x += -sinf(fShotHeading * 0.017453216f) * 0.15f;
         pStartPosn->y += cosf(fShotHeading * 0.017453216f) * 0.15f;
     }
 
-    if (m_eState == WEAPONSTATE_READY || m_eState == WEAPONSTATE_FIRING)
-    {
-        if (m_nAmmoInClip <= 0)
-        {
-            if (m_nAmmoTotal <= 0 || m_eState == WEAPONSTATE_RELOADING)
-                return false;
-            Reload(NULL);
-        }
-    }
-    else
+    if (m_eState != WEAPONSTATE_READY && m_eState != WEAPONSTATE_FIRING)
         return false;
+
+    if (m_nAmmoInClip <= 0)
+    {
+        if (m_nAmmoTotal > 0 && m_eState != WEAPONSTATE_RELOADING)
+            Reload(NULL);
+        else
+            return false;
+    }
 
     switch (m_eWeaponType)
     {
@@ -293,10 +292,10 @@ bool CWeapon::Fire(CEntity *pEntity, CVector *pStartPosn, CVector *pBarrelPosn, 
             bWeaponFired = FireProjectile(pEntity, pBarrelPosn, pTargetEnt, pTargetPosn, fForce);
         }
         else if (pEntity == FindPlayerPed())
-            bWeaponFired = FireProjectile(pEntity, pBarrelPosn, pTargetEnt, NULL,
+            bWeaponFired = FireProjectile(pEntity, pBarrelPosn, pTargetEnt, pTargetPosn,
                                           ((CPed *)pEntity)->GetPlayerData()->m_fAttackButtonCounter / 26.666666f);
         else
-            bWeaponFired = FireProjectile(pEntity, pBarrelPosn, pTargetEnt, NULL, 0.3f);
+            bWeaponFired = FireProjectile(pEntity, pBarrelPosn, pTargetEnt, pTargetPosn, 0.3f);
         break;
     case WEAPONTYPE_FLAMETHROWER:
     case WEAPONTYPE_SPRAYCAN:
@@ -1407,14 +1406,15 @@ bool CWeapon::FireProjectile(CEntity *pEntity, CVector *pPosn, CEntity *pTargetE
 
         if (pEntity->GetIsTypePed() && ((CPed *)pEntity)->IsPlayer())
         {
-            if (!(TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_M16_1STPERSON ||
-                  TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_SNIPER ||
-                  TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_ROCKETLAUNCHER ||
-                  TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_ROCKETLAUNCHER_HS ||
-                  TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_M16_1STPERSON_RUNABOUT ||
-                  TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_SNIPER_RUNABOUT ||
-                  TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_ROCKETLAUNCHER_RUNABOUT ||
-                  TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_ROCKETLAUNCHER_RUNABOUT_HS))
+            const int16 mode = TheCamera.Cams[TheCamera.ActiveCam].Mode;
+            if (mode != CCam::MODE_M16_1STPERSON &&
+                mode != CCam::MODE_SNIPER &&
+                mode != CCam::MODE_ROCKETLAUNCHER &&
+                mode != CCam::MODE_ROCKETLAUNCHER_HS &&
+                mode != CCam::MODE_M16_1STPERSON_RUNABOUT &&
+                mode != CCam::MODE_SNIPER_RUNABOUT &&
+                mode != CCam::MODE_ROCKETLAUNCHER_RUNABOUT &&
+                mode != CCam::MODE_ROCKETLAUNCHER_RUNABOUT_HS)
                 return false;
 
             *pPosn += TheCamera.Cams[TheCamera.ActiveCam].Front;
@@ -1524,7 +1524,7 @@ bool CWeapon::FireProjectile(CEntity *pEntity, CVector *pPosn, CEntity *pTargetE
             vecDirn = *pTargetPosn - vecStart;
 
         vecDirn.Normalise();
-        CProjectileInfo::AddProjectile(pEntity, WEAPONTYPE_ROCKET, *pPosn, fThrowForce, &vecDirn, pTargetEnt);
+        CProjectileInfo::AddProjectile(pEntity, FireWeaponType, *pPosn, fThrowForce, &vecDirn, pTargetEnt);
     }
     else
     {
