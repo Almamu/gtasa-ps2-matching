@@ -1,0 +1,10 @@
+src: src/Game/RwStuff/AtomicMaterialPipelines_overlay.cpp
+matched:
+- InitialiseAtomicMaterialPipelines__Fv
+- func_00896BA0
+- func_00896FE0
+- func_008974B0
+- func_00897A70
+- func_00898020
+- func_008985F0
+- func_00898CE0

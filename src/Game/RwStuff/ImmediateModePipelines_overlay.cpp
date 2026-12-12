@@ -1,38 +1,11 @@
-#include "PS2AtomicPipeline.h"
+#include "PS2AtomicPipelineBuilder.h"
 
 extern RxPipeline *gImmediateMode3DMaterialPipeline;
 extern RxPipeline *gImmediateMode3DAtomicPipeline;
 RxPipeline *CreateImmediateMode3DMaterialPipeline();  // 0x0089DF70, name invented
 RwBool ImmediateMode3DAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);  // 0x003C6500, name invented
 
-RxPipeline *CreateImmediateMode3DAtomicPipeline(RxPipeline *pMaterialPipeline)
-{
-    if (pMaterialPipeline == NULL)
-        return NULL;
-
-    RxPipeline *pPipeline = RxPipelineCreate();
-    if (pPipeline != NULL)
-    {
-        RxLockedPipe *pLocked = RxPipelineLock(pPipeline);
-        if (pLocked != NULL)
-        {
-            RxNodeDefinition *pNodeDefinition = RxNodeDefinitionGetPS2Atomic();
-            pLocked = RxLockedPipeAddFragment(pLocked, NULL, pNodeDefinition, NULL);
-            RxPipelineFindNodeByName(pLocked, pNodeDefinition->name, NULL, NULL);
-            RxPipeline *pUnlocked = RxLockedPipeUnlock(pLocked);
-            if (pUnlocked != NULL)
-            {
-                RxPipelineNode *pNode = RxPipelineFindNodeByName(pUnlocked, pNodeDefinition->name, NULL, NULL);
-                RxPS2AtomicSetSetupCallback(pNode, PS2_ATOMIC_SETUP_CALLBACK, ImmediateMode3DAtomicSetup);
-                RxPS2AtomicSetMaterialPipeline(pNode, pMaterialPipeline);
-                return pPipeline;
-            }
-        }
-        RxPipelineDestroy(pPipeline);
-    }
-
-    return NULL;
-}
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateImmediateMode3DAtomicPipeline, ImmediateMode3DAtomicSetup)
 
 RwBool CreateImmediateMode3DPipelines()
 {

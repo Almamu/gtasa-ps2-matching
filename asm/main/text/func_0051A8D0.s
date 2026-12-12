@@ -27,7 +27,7 @@ glabel func_0051A8D0
     /* 41AA84 0051A904 8800A627 */   addiu     $a2, $sp, 0x88
     /* 41AA88 0051A908 21002012 */  beqz       $s1, .L0051A990
     /* 41AA8C 0051A90C 2D804000 */   daddu     $s0, $v0, $zero
-    /* 41AA90 0051A910 1816848F */  lw         $a0, %gp_rel(D_0066C808)($gp)
+    /* 41AA90 0051A910 1816848F */  lw         $a0, %gp_rel(m_pGrainRaster__12CPostEffects)($gp)
     /* 41AA94 0051A914 2D280000 */  daddu      $a1, $zero, $zero
     /* 41AA98 0051A918 F80C0D0C */  jal        RwRasterLock
     /* 41AA9C 0051A91C 01000624 */   addiu     $a2, $zero, 0x1
@@ -59,13 +59,13 @@ glabel func_0051A8D0
     /* 41AB00 0051A980 F9FF4015 */  bnez       $t2, .L0051A968
     /* 41AB04 0051A984 00000000 */   nop
     /* 41AB08 0051A988 080D0D0C */  jal        RwRasterUnlock
-    /* 41AB0C 0051A98C 1816848F */   lw        $a0, %gp_rel(D_0066C808)($gp)
+    /* 41AB0C 0051A98C 1816848F */   lw        $a0, %gp_rel(m_pGrainRaster__12CPostEffects)($gp)
   .L0051A990:
-    /* 41AB10 0051A990 1816848F */  lw         $a0, %gp_rel(D_0066C808)($gp)
+    /* 41AB10 0051A990 1816848F */  lw         $a0, %gp_rel(m_pGrainRaster__12CPostEffects)($gp)
     /* 41AB14 0051A994 F6A30D0C */  jal        SetRasterCacheLock__FP8RwRasteri
     /* 41AB18 0051A998 01000524 */   addiu     $a1, $zero, 0x1
     /* 41AB1C 0051A99C ECA50D0C */  jal        func_003697B0
-    /* 41AB20 0051A9A0 1816848F */   lw        $a0, %gp_rel(D_0066C808)($gp)
+    /* 41AB20 0051A9A0 1816848F */   lw        $a0, %gp_rel(m_pGrainRaster__12CPostEffects)($gp)
     /* 41AB24 0051A9A4 2D884000 */  daddu      $s1, $v0, $zero
     /* 41AB28 0051A9A8 0080043C */  lui        $a0, (0x80000000 >> 16)
     /* 41AB2C 0051A9AC 5A3A0D0C */  jal        func_0034E968
@@ -240,7 +240,7 @@ glabel func_0051A8D0
     /* 41ADD0 0051AC50 0000027F */  sq         $v0, 0x0($t8)
     /* 41ADD4 0051AC54 B0168287 */  lh         $v0, %gp_rel(D_0066C8A0)($gp)
     /* 41ADD8 0051AC58 10001827 */  addiu      $t8, $t8, 0x10
-    /* 41ADDC 0051AC5C 1816848F */  lw         $a0, %gp_rel(D_0066C808)($gp)
+    /* 41ADDC 0051AC5C 1816848F */  lw         $a0, %gp_rel(m_pGrainRaster__12CPostEffects)($gp)
     /* 41ADE0 0051AC60 801098AF */  sw         $t8, %gp_rel(D_0066C270)($gp)
     /* 41ADE4 0051AC64 01004224 */  addiu      $v0, $v0, 0x1
     /* 41ADE8 0051AC68 F6A30D0C */  jal        SetRasterCacheLock__FP8RwRasteri

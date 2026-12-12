@@ -17,7 +17,7 @@ glabel main
     /* 1458A0 00245720 0816090C */  jal        InitialisePlatform__Fv
     /* 1458A4 00245724 00000000 */   nop
     /* 1458A8 00245728 18000424 */  addiu      $a0, $zero, 0x18
-    /* 1458AC 0024572C 106D0E0C */  jal        func_0039B440
+    /* 1458AC 0024572C 106D0E0C */  jal        RsEventHandler__F7RsEventPv
     /* 1458B0 00245730 2D280000 */   daddu     $a1, $zero, $zero
     /* 1458B4 00245734 04004014 */  bnez       $v0, .L00245748
     /* 1458B8 00245738 00000000 */   nop

@@ -1899,7 +1899,7 @@ glabel func_003A62E0
     /* 2A7FEC 003A7E6C 643B060C */  jal        Get__5CTextFPCc
     /* 2A7FF0 003A7E70 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 2A7FF4 003A7E74 2D884000 */  daddu      $s1, $v0, $zero
-    /* 2A7FF8 003A7E78 80048293 */  lbu        $v0, %gp_rel(D_0066B670)($gp)
+    /* 2A7FF8 003A7E78 80048293 */  lbu        $v0, %gp_rel(bDisplayNonMiniGameHelpMessages__11CTheScripts)($gp)
     /* 2A7FFC 003A7E7C 08004014 */  bnez       $v0, .L003A7EA0
     /* 2A8000 003A7E80 00000000 */   nop
     /* 2A8004 003A7E84 C8000292 */  lbu        $v0, 0xC8($s0)
@@ -1943,7 +1943,7 @@ glabel func_003A62E0
     /* 2A8090 003A7F10 2D200002 */  daddu      $a0, $s0, $zero
     /* 2A8094 003A7F14 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 2A8098 003A7F18 01000524 */   addiu     $a1, $zero, 0x1
-    /* 2A809C 003A7F1C 80048293 */  lbu        $v0, %gp_rel(D_0066B670)($gp)
+    /* 2A809C 003A7F1C 80048293 */  lbu        $v0, %gp_rel(bDisplayNonMiniGameHelpMessages__11CTheScripts)($gp)
     /* 2A80A0 003A7F20 07004014 */  bnez       $v0, .L003A7F40
     /* 2A80A4 003A7F24 00000000 */   nop
     /* 2A80A8 003A7F28 C8000292 */  lbu        $v0, 0xC8($s0)

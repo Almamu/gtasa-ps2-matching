@@ -23,6 +23,7 @@ matched:
 - StoreShadowToBeRendered__8CShadowsFUcP7CVectorffffsUcUcUc
 - StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CCutsceneShadowb
 - StoreStaticShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffsUcUcUcfffbf
+- StoreVisiblePedShadow__FP7CEntityffffff
 - TidyUpShadows__8CShadowsFv
 - UpdatePermanentShadows__8CShadowsFv
 - UpdateStaticShadows__8CShadowsFv

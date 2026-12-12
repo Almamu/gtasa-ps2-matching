@@ -123,7 +123,7 @@ glabel func_00529D80
     /* 42A098 00529F18 40D680C7 */  lwc1       $f0, %gp_rel(D_00668830)($gp)
     /* 42A09C 00529F1C 42080246 */  mul.s      $f1, $f1, $f2
     /* 42A0A0 00529F20 1001A0E7 */  swc1       $f0, 0x110($sp)
-    /* 42A0A4 00529F24 C0A6140C */  jal        func_00529B00
+    /* 42A0A4 00529F24 C0A6140C */  jal        GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag
     /* 42A0A8 00529F28 1401A1E7 */   swc1      $f1, 0x114($sp)
     /* 42A0AC 00529F2C F000A0AF */  sw         $zero, 0xF0($sp)
     /* 42A0B0 00529F30 003E023C */  lui        $v0, (0x3E000000 >> 16)

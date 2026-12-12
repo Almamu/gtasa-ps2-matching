@@ -17,7 +17,7 @@ glabel func_003AAEE0
     /* 2AB070 003AAEF0 2D808000 */   daddu     $s0, $a0, $zero
     /* 2AB074 003AAEF4 04004014 */  bnez       $v0, .L003AAF08
     /* 2AB078 003AAEF8 00000000 */   nop
-    /* 2AB07C 003AAEFC 4012838F */  lw         $v1, %gp_rel(D_0066C430)($gp)
+    /* 2AB07C 003AAEFC 4012838F */  lw         $v1, %gp_rel(gDefaultMaterialPipeline)($gp)
     /* 2AB080 003AAF00 080003AE */  sw         $v1, 0x8($s0)
     /* 2AB084 003AAF04 00000000 */  nop
   .L003AAF08:

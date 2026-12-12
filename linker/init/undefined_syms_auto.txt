@@ -8,6 +8,7 @@ SCREEN_EXTRA_MULT_CHANGE_RATE__12CPostEffects = 0x6686C0;
 SCREEN_EXTRA_MULT_BASE_CAP__12CPostEffects = 0x6686C4;
 SCREEN_EXTRA_MULT_BASE_MULT__12CPostEffects = 0x6686C8;
 ms_fLODDistance__5CDraw = 0x66B2E8;
+gDefaultMaterialPipeline = 0x66C430;
 gImmediateMode3DMaterialPipeline = 0x66C494;
 gImmediateMode3DAtomicPipeline = 0x66C498;
 gGrassMaterialPipeline = 0x66C544;

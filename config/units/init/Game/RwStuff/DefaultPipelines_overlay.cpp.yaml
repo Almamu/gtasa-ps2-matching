@@ -1,0 +1,6 @@
+src: src/Game/RwStuff/DefaultPipelines_overlay.cpp
+matched:
+- InitialiseDefaultAtomicPipelines__Fv
+constants:
+  InitialiseDefaultAtomicPipelines__Fv+0x4: 0x008A1F50
+  InitialiseDefaultAtomicPipelines__Fv+0xc: 0x008A1F70

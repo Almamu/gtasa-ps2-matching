@@ -7,6 +7,12 @@ RsTerminate__Fv = 0x0039B7B0; // type:func
 // PS2 player group controller input and gang acquaintance responses.
 ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 
+// Water packets use a buffer separate from the sprite buffer.
+AddPS2FlatWaterTriangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC7CVector = 0x003C5340; // type:func (invented name)
+SetMode__20PS2WaterPacketBufferFi = 0x003C5980; // type:func (invented name)
+Reserve__20PS2WaterPacketBufferFi = 0x003C5880; // type:func (invented name)
+Commit__20PS2WaterPacketBufferFii = 0x003C5A60; // type:func (invented name)
+
 // CShadows startup constructs these four arrays.
 __ct__16CPermanentShadowFv = 0x0011D0A0; // type:func
 __ct__13CStaticShadowFv = 0x0011D0B0; // type:func
@@ -254,6 +260,11 @@ PS2SpriteInstance__FP17PS2SpriteMeshDataPPv = 0x0058D790; // type:func (invented
 PS2SpriteCornersInstance__FP17PS2SpriteMeshDataPPv = 0x0058CB10; // type:func (invented name)
 PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag = 0x0058E270; // type:func (invented name)
 PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi = 0x0058D690; // type:func (invented name)
+
+// Packet and instancing callbacks for the immediate-mode sprite pipelines.
+PS2TexturedTrianglesAlternateInstance__FP17PS2SpriteMeshDataPPv = 0x005A15B0; // type:func (invented name)
+PS2TexturedTrianglesAlternateWritePacket__Fv = 0x005A16F0; // type:func (invented name)
+PS2SpriteWritePacket__Fv = 0x0058D880; // type:func (invented name)
 
 // Occluder arrays' constructors, identified from the static initializer at 0x0065A090.
 __ct__9CVuVectorFv = 0x003B6910; // type:func

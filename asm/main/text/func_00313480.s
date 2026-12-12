@@ -2377,7 +2377,7 @@ glabel func_00313480
     /* 215804 00315684 643B060C */  jal        Get__5CTextFPCc
     /* 215808 00315688 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 21580C 0031568C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 215810 00315690 80048293 */  lbu        $v0, %gp_rel(D_0066B670)($gp)
+    /* 215810 00315690 80048293 */  lbu        $v0, %gp_rel(bDisplayNonMiniGameHelpMessages__11CTheScripts)($gp)
     /* 215814 00315694 08004014 */  bnez       $v0, .L003156B8
     /* 215818 00315698 00000000 */   nop
     /* 21581C 0031569C C8000292 */  lbu        $v0, 0xC8($s0)
