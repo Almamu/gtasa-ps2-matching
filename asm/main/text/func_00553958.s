@@ -38,7 +38,7 @@ glabel func_00553958
     /* 453B3C 005539BC 2D884000 */  daddu      $s1, $v0, $zero
     /* 453B40 005539C0 05002006 */  bltz       $s1, .L005539D8
     /* 453B44 005539C4 2D20A003 */   daddu     $a0, $sp, $zero
-    /* 453B48 005539C8 242F150C */  jal        func_0054BC90
+    /* 453B48 005539C8 242F150C */  jal        fflush
     /* 453B4C 005539CC 00000000 */   nop
     /* 453B50 005539D0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 453B54 005539D4 0B886200 */  movn       $s1, $v1, $v0

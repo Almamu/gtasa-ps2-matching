@@ -1,0 +1,8 @@
+src: src/RenderWare/src/plcore/bafsys.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwOsGetFileInterface
+- _rwFileSystemClose
+- _rwFileSystemOpen
+constants:
+  rwfexist: 0x003333B8

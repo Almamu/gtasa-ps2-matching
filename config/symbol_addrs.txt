@@ -1,5 +1,20 @@
 // Known symbols of SLES_525.41. Format: name = 0xADDRESS; // type:func size:0x.. (see splat docs)
 
+// RenderWare file interface and the PS2 C library routines it installs.
+_rwFileSystemOpen = 0x00333308; // type:func
+_rwFileSystemClose = 0x003333A0; // type:func
+fclose = 0x0054BB80; // type:func
+feof = 0x0054BC80; // type:func
+fflush = 0x0054BC90; // type:func
+fgets = 0x0054BDA8; // type:func
+fopen = 0x0054C318; // type:func
+fputs = 0x0054C398; // type:func
+fread = 0x0054C3E8; // type:func
+fseek = 0x0054C970; // type:func
+ftell = 0x0054CE80; // type:func
+fwrite = 0x0054D400; // type:func
+fileReadMode = 0x00667900; // size:0x4 (invented name)
+
 // The skeleton termination wrapper calls the PS2 platform stub.
 RsTerminate__Fv = 0x0039B7B0; // type:func
 // crt0 (0x100008) clears .sbss/.bss, sets $gp, creates the main thread and heap, then calls main(argc, argv)

@@ -127,7 +127,7 @@ glabel func_0054CF88
     /* 44D2A4 0054D124 0000238E */  lw         $v1, 0x0($s1)
     /* 44D2A8 0054D128 2D202002 */  daddu      $a0, $s1, $zero
     /* 44D2AC 0054D12C 21187000 */  addu       $v1, $v1, $s0
-    /* 44D2B0 0054D130 242F150C */  jal        func_0054BC90
+    /* 44D2B0 0054D130 242F150C */  jal        fflush
     /* 44D2B4 0054D134 000023AE */   sw        $v1, 0x0($s1)
     /* 44D2B8 0054D138 1B004050 */  beql       $v0, $zero, .L0054D1A8
     /* 44D2BC 0054D13C 0800C28E */   lw        $v0, 0x8($s6)
@@ -219,7 +219,7 @@ glabel func_0054CF88
     /* 44D3EC 0054D26C 0000238E */  lw         $v1, 0x0($s1)
     /* 44D3F0 0054D270 2D202002 */  daddu      $a0, $s1, $zero
     /* 44D3F4 0054D274 21187000 */  addu       $v1, $v1, $s0
-    /* 44D3F8 0054D278 242F150C */  jal        func_0054BC90
+    /* 44D3F8 0054D278 242F150C */  jal        fflush
     /* 44D3FC 0054D27C 000023AE */   sw        $v1, 0x0($s1)
     /* 44D400 0054D280 1C004010 */  beqz       $v0, .L0054D2F4
     /* 44D404 0054D284 23A8B002 */   subu      $s5, $s5, $s0
@@ -256,7 +256,7 @@ glabel func_0054CF88
   .L0054D2F4:
     /* 44D474 0054D2F4 0700A056 */  bnel       $s5, $zero, .L0054D314
     /* 44D478 0054D2F8 0800C28E */   lw        $v0, 0x8($s6)
-    /* 44D47C 0054D2FC 242F150C */  jal        func_0054BC90
+    /* 44D47C 0054D2FC 242F150C */  jal        fflush
     /* 44D480 0054D300 2D202002 */   daddu     $a0, $s1, $zero
     /* 44D484 0054D304 0A004054 */  bnel       $v0, $zero, .L0054D330
     /* 44D488 0054D308 0C002396 */   lhu       $v1, 0xC($s1)

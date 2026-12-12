@@ -1,44 +1,46 @@
-#include "bafsys.h"
+#include <rwplcore.h>
 
-#include <stdio.h>
+extern const char fileReadMode[];
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/bafsys.c#1 $";
+extern void *fopen(const char *name, const char *mode);
+extern int fclose(void *file);
+extern size_t fread(void *buffer, size_t size, size_t count, void *file);
+extern size_t fwrite(const void *buffer, size_t size, size_t count, void *file);
+extern char *fgets(char *buffer, int count, void *file);
+extern int fputs(const char *buffer, void *file);
+extern int feof(void *file);
+extern int fseek(void *file, long offset, int mode);
+extern int fflush(void *file);
+extern int ftell(void *file);
 
 RwFileFunctions *RwOsGetFileInterface(void)
 {
     return &RWSRCGLOBAL(fileFuncs);
 }
 
-static RwBool rwfexist(const RwChar *name)
+static RwBool rwfexist(const char *name)
 {
-    void *handle;
-    RwBool fileExists;
+    void *handle = RWSRCGLOBAL(fileFuncs).rwfopen(name, fileReadMode);
+    RwBool fileExists = handle != NULL;
 
-    handle = RWSRCGLOBAL(fileFuncs).rwfopen(name, "rb");
-    fileExists = (handle != NULL);
     if (handle)
-    {
         RWSRCGLOBAL(fileFuncs).rwfclose(handle);
-    }
-
     return fileExists;
 }
 
 RwBool _rwFileSystemOpen(void)
 {
     RWSRCGLOBAL(fileFuncs).rwfexist = rwfexist;
-    RWSRCGLOBAL(fileFuncs).rwfopen = (rwFnFopen)fopen;
-    RWSRCGLOBAL(fileFuncs).rwfclose = (rwFnFclose)fclose;
-    RWSRCGLOBAL(fileFuncs).rwfread = (rwFnFread)fread;
-    RWSRCGLOBAL(fileFuncs).rwfwrite = (rwFnFwrite)fwrite;
-    RWSRCGLOBAL(fileFuncs).rwfgets = (rwFnFgets)fgets;
-    RWSRCGLOBAL(fileFuncs).rwfputs = (rwFnFputs)fputs;
-    RWSRCGLOBAL(fileFuncs).rwfeof = (rwFnFeof)feof;
-    RWSRCGLOBAL(fileFuncs).rwfseek = (rwFnFseek)fseek;
-    RWSRCGLOBAL(fileFuncs).rwfflush = (rwFnFflush)fflush;
-    RWSRCGLOBAL(fileFuncs).rwftell = (rwFnFtell)ftell;
-
+    RWSRCGLOBAL(fileFuncs).rwfopen = fopen;
+    RWSRCGLOBAL(fileFuncs).rwfclose = fclose;
+    RWSRCGLOBAL(fileFuncs).rwfread = fread;
+    RWSRCGLOBAL(fileFuncs).rwfwrite = fwrite;
+    RWSRCGLOBAL(fileFuncs).rwfgets = fgets;
+    RWSRCGLOBAL(fileFuncs).rwfputs = fputs;
+    RWSRCGLOBAL(fileFuncs).rwfeof = feof;
+    RWSRCGLOBAL(fileFuncs).rwfseek = fseek;
+    RWSRCGLOBAL(fileFuncs).rwfflush = fflush;
+    RWSRCGLOBAL(fileFuncs).rwftell = ftell;
     return TRUE;
 }
 

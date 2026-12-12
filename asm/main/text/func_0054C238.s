@@ -57,7 +57,7 @@ glabel func_0054C238
     /* 44C464 0054C2E4 1C0010AE */   sw        $s0, 0x1C($s0)
     /* 44C468 0054C2E8 2D200002 */  daddu      $a0, $s0, $zero
     /* 44C46C 0054C2EC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 44C470 0054C2F0 5C32150C */  jal        func_0054C970
+    /* 44C470 0054C2F0 5C32150C */  jal        fseek
     /* 44C474 0054C2F4 02000624 */   addiu     $a2, $zero, 0x2
   .L0054C2F8:
     /* 44C478 0054C2F8 2D100002 */  daddu      $v0, $s0, $zero
