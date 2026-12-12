@@ -20,6 +20,7 @@ matched:
 - Load__10CGameLogicFv
 - Load__10CSetPiecesFv
 - Load__10CStreamingFv
+- Load__11CAutomobileFv
 - Load__11CPlayerInfoFv
 - Load__11CTagManagerFv
 - Load__17CEntryExitManagerFv
@@ -34,6 +35,7 @@ matched:
 - Load__8CPedTypeFv
 - Load__8CPickupsFv
 - Load__8CRestartFv
+- Load__8CVehicleFv
 - Load__9CGangWarsFv
 - Load__9CIplStoreFv
 - Load__9CPathFindFv
@@ -44,6 +46,7 @@ matched:
 - Save__10CGameLogicFv
 - Save__10CSetPiecesFv
 - Save__10CStreamingFv
+- Save__11CAutomobileFv
 - Save__11CPlayerInfoFv
 - Save__11CTagManagerFv
 - Save__17CEntryExitManagerFv
@@ -58,6 +61,7 @@ matched:
 - Save__8CPedTypeFv
 - Save__8CPickupsFv
 - Save__8CRestartFv
+- Save__8CVehicleFv
 - Save__9CGangWarsFv
 - Save__9CIplStoreFv
 - Save__9CPathFindFv
