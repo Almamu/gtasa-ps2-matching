@@ -98,6 +98,7 @@ matched:
 - ProcessIgnorePlayerGroup__21CPedGroupIntelligenceFv
 - Process__10CPedGroupsFv
 - Process__19CPedGroupMembershipFv
+- Process__21CPedGroupIntelligenceFv
 - Process__9CPedGroupFv
 - RegisterKillByPlayer__10CPedGroupsFv
 - RemoveAllFollowersFromGroup__10CPedGroupsFi

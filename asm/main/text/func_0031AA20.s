@@ -243,7 +243,7 @@ glabel func_0031AA20
   .L0031AD78:
     /* 21AEF8 0031AD78 00C08044 */  mtc1       $zero, $f24
     /* 21AEFC 0031AD7C E0050426 */  addiu      $a0, $s0, 0x5E0
-    /* 21AF00 0031AD80 CC89050C */  jal        func_00162730
+    /* 21AF00 0031AD80 CC89050C */  jal        GetAeroplaneCompStatus__14CDamageManagerCFi
     /* 21AF04 0031AD84 2D286002 */   daddu     $a1, $s3, $zero
     /* 21AF08 0031AD88 80181300 */  sll        $v1, $s3, 2
     /* 21AF0C 0031AD8C 21187000 */  addu       $v1, $v1, $s0

@@ -78,8 +78,7 @@ const float CPedGroupMembership::ms_fPlayerGroupMaxSeparation = 120.0f;
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's PedGroup.cpp has 22 of their 22 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
-// The bare ints: the member subscripts in CPedGroupIntelligence::Process are the members 0 to 7 written out one by
-// one, and the rest are task arguments (durations in milliseconds, wander directions out of 8, the passenger wait's
+// The bare ints are task arguments (durations in milliseconds, wander directions out of 8, the passenger wait's
 // count) and random chances, each used once and written as literals by Android too.
 
 CPedGroupMembership::CPedGroupMembership()
@@ -1149,85 +1148,32 @@ void CPedGroupIntelligence::ProcessIgnorePlayerGroup()
     }
 }
 
-// The resync loop is written out member by member: as an 8-pass `for`, which cl unrolls into the same stores, the
-// last pass sets bResync and falls into its test (`mov al, 1`) where the original jumps straight to the true side
-// (fin, 2026-11-13; as AdditionalOptionInput's loops, symptom 2026-11-13-0356). libGTASA's rows are Android's loop
-// (1497-1502); Android's text with `int i;` ahead of it, a Bool8 or MAX_NUM_MEMBERS as the bound is still 2 bytes off
 void CPedGroupIntelligence::Process()
 {
     ProcessIgnorePlayerGroup();
 
     const CPedGroupMembership &membership = *m_pPedGroup->GetGroupMembership();
 
-    if (m_pCurrentEvent && m_pPrimaryTaskAllocator == NULL && (!IsGroupResponding() || !IsCurrentEventValid()))
+    // Retail clears the event once the group stops responding (0x00490B80-0x00490C44).
+    if (m_pCurrentEvent && m_pPrimaryTaskAllocator == NULL && !IsGroupResponding())
     {
         delete m_pCurrentEvent;
         m_pCurrentEvent = NULL;
-        delete m_pEventResponseTaskAllocator;
+        if (m_pEventResponseTaskAllocator)
+            delete m_pEventResponseTaskAllocator;
         m_pEventResponseTaskAllocator = NULL;
     }
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
-    // libGTASA's DWARF has a loop counter i here and bResync constant 1 where it's live: Android's
-    // for (i = 0; i < CPedGroupMembership::MAX_NUM_MEMBERS; i++) loop. cl unrolls that loop into these same eight
-    // tests, but after the last store it tests bResync again (mov al, 1; cmp al, bl) where the original jumps past
-    // the test: 11 bytes at +164
     bool bResync = false;
-    if (membership.GetMember(0) != m_pedTaskPairs[0].m_pPed)
+    for (int32 i = 0; i < CPedGroupMembership::MAX_NUM_MEMBERS; i++)
     {
-        m_pedTaskPairs[0].m_pPed = membership.GetMember(0);
-        m_secondaryPedTaskPairs[0].m_pPed = membership.GetMember(0);
-        m_defaultPedTaskPairs[0].m_pPed = membership.GetMember(0);
-        bResync = true;
-    }
-    if (membership.GetMember(1) != m_pedTaskPairs[1].m_pPed)
-    {
-        m_pedTaskPairs[1].m_pPed = membership.GetMember(1);
-        m_secondaryPedTaskPairs[1].m_pPed = membership.GetMember(1);
-        m_defaultPedTaskPairs[1].m_pPed = membership.GetMember(1);
-        bResync = true;
-    }
-    if (membership.GetMember(2) != m_pedTaskPairs[2].m_pPed)
-    {
-        m_pedTaskPairs[2].m_pPed = membership.GetMember(2);
-        m_secondaryPedTaskPairs[2].m_pPed = membership.GetMember(2);
-        m_defaultPedTaskPairs[2].m_pPed = membership.GetMember(2);
-        bResync = true;
-    }
-    if (membership.GetMember(3) != m_pedTaskPairs[3].m_pPed)
-    {
-        m_pedTaskPairs[3].m_pPed = membership.GetMember(3);
-        m_secondaryPedTaskPairs[3].m_pPed = membership.GetMember(3);
-        m_defaultPedTaskPairs[3].m_pPed = membership.GetMember(3);
-        bResync = true;
-    }
-    if (membership.GetMember(4) != m_pedTaskPairs[4].m_pPed)
-    {
-        m_pedTaskPairs[4].m_pPed = membership.GetMember(4);
-        m_secondaryPedTaskPairs[4].m_pPed = membership.GetMember(4);
-        m_defaultPedTaskPairs[4].m_pPed = membership.GetMember(4);
-        bResync = true;
-    }
-    if (membership.GetMember(5) != m_pedTaskPairs[5].m_pPed)
-    {
-        m_pedTaskPairs[5].m_pPed = membership.GetMember(5);
-        m_secondaryPedTaskPairs[5].m_pPed = membership.GetMember(5);
-        m_defaultPedTaskPairs[5].m_pPed = membership.GetMember(5);
-        bResync = true;
-    }
-    if (membership.GetMember(6) != m_pedTaskPairs[6].m_pPed)
-    {
-        m_pedTaskPairs[6].m_pPed = membership.GetMember(6);
-        m_secondaryPedTaskPairs[6].m_pPed = membership.GetMember(6);
-        m_defaultPedTaskPairs[6].m_pPed = membership.GetMember(6);
-        bResync = true;
-    }
-    if (membership.GetMember(7) != m_pedTaskPairs[7].m_pPed)
-    {
-        m_pedTaskPairs[7].m_pPed = membership.GetMember(7);
-        m_secondaryPedTaskPairs[7].m_pPed = membership.GetMember(7);
-        m_defaultPedTaskPairs[7].m_pPed = membership.GetMember(7);
-        bResync = true;
+        if (membership.GetMember(i) != m_pedTaskPairs[i].m_pPed)
+        {
+            m_pedTaskPairs[i].m_pPed = membership.GetMember(i);
+            m_secondaryPedTaskPairs[i].m_pPed = membership.GetMember(i);
+            m_defaultPedTaskPairs[i].m_pPed = membership.GetMember(i);
+            bResync = true;
+        }
     }
 
     if (bResync)
@@ -1264,10 +1210,12 @@ void CPedGroupIntelligence::Process()
               m_pHighestPriorityEvent->GetBaseEvent()->CanBeInterruptedBySameEvent()) &&
              m_pHighestPriorityEvent->BaseEventTakesPriorityOverBaseEvent(*m_pCurrentEvent)))
         {
-            delete m_pCurrentEvent;
+            if (m_pCurrentEvent)
+                delete m_pCurrentEvent;
             m_pCurrentEvent = m_pHighestPriorityEvent;
             m_pHighestPriorityEvent = NULL;
-            delete m_pEventResponseTaskAllocator;
+            if (m_pEventResponseTaskAllocator)
+                delete m_pEventResponseTaskAllocator;
             m_pEventResponseTaskAllocator = NULL;
             m_pEventResponseTaskAllocator = ComputeEventResponseTasks();
         }

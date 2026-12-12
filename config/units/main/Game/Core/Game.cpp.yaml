@@ -4,6 +4,7 @@ matched:
 - CanSeeOutSideFromCurrArea__5CGameFv
 - CanSeeWaterFromCurrArea__5CGameFv
 - DrasticTidyUpMemory__5CGameFb
+- FinalShutdown__5CGameFv
 - InitialiseOnceBeforeRW__5CGameFv
 - MoveAtomicMemoryCB__FP8RpAtomicPv
 - MoveAtomicMemory__FP8RpAtomicb
@@ -11,6 +12,7 @@ matched:
 - MoveGeometryInstanceMemory__FP10RpGeometryb
 - MoveTextureMemoryCB__FP9RwTexturePv
 - RelocateDmaChain__FPUii
+- ShutdownRenderWare__5CGameFv
 - TidyUpMemory__5CGameFbb
 - TidyUpModelInfo__FP14CBaseModelInfob
 constants:

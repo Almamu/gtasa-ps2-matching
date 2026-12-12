@@ -1,6 +1,7 @@
 src: src/Game/Task/TaskPlayer.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- ApplyRollAndPitch__15CTaskSimpleSwimFP4CPed
 - Clone__15CTaskSimpleSwimCFv
 - Clone__23CTaskSimplePlayerOnFootCFv
 - DestroyFxSystem__15CTaskSimpleSwimFv
