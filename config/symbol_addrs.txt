@@ -290,6 +290,13 @@ ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
 
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
+// AudioEngine.cpp's three-instruction forwarding methods. Each tail-calls its corresponding track-manager method.
+ResetStatistics__12CAudioEngineFv = 0x00580DA0; // type:func
+InitialiseRadioStationID__12CAudioEngineFSc = 0x00581070; // type:func
+GetRadioStationNameKey__12CAudioEngineFScPc = 0x005810C0; // type:func
+DisplayRadioStationName__12CAudioEngineFv = 0x005810E0; // type:func
+PauseBeatTrack__12CAudioEngineFUc = 0x00581630; // type:func
+
 // The CText constructor used by the static initializer for TheText at 0x006586E0.
 __ct__5CTextFv = 0x0018F000; // type:func
 
