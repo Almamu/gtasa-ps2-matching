@@ -134,3 +134,50 @@ extern "C" int pcmCallback(MpegDecoder *, MpegStreamPacket *packet, void *data)
     audioDecEndPut(movieAudioDecoder(), copied);
     return copied > 0;
 }
+
+struct VideoDecoder;
+
+extern "C" void videoDecBeginPut(VideoDecoder *, unsigned char **, int *, unsigned char **, int *);
+extern "C" void videoDecEndPut(VideoDecoder *, int);
+extern "C" int videoDecPutTs(VideoDecoder *, long long, long long, unsigned char *, int);
+extern "C" void ErrMessage(const char *);
+
+static inline VideoDecoder *movieVideoDecoder()
+{
+    const unsigned int videoDecoderOffset = 0x672F80;
+    return reinterpret_cast<VideoDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + videoDecoderOffset);
+}
+
+static inline unsigned char *uncached(unsigned char *address)
+{
+    return reinterpret_cast<unsigned char *>((reinterpret_cast<unsigned int>(address) & 0x0FFFFFFF) | 0x20000000);
+}
+
+extern "C" int videoCallback(MpegDecoder *, MpegStreamPacket *packet, void *data)
+{
+    MovieReadRing *ring = static_cast<MovieReadRing *>(data);
+    const unsigned char *firstSource = packet->data;
+    const unsigned char *secondSource = ring->data;
+    int firstSize = (ring->data + ring->size - packet->data > packet->length)
+        ? packet->length : ring->data + ring->size - packet->data;
+    int secondSize = packet->length - firstSize;
+    unsigned char *firstDestination;
+    unsigned char *secondDestination;
+    unsigned char *firstUncached;
+    unsigned char *secondUncached;
+    int firstCapacity, secondCapacity;
+    int copied;
+
+    videoDecBeginPut(movieVideoDecoder(), &firstDestination, &firstCapacity, &secondDestination, &secondCapacity);
+    firstUncached = uncached(firstDestination);
+    secondUncached = uncached(secondDestination);
+    copied = copy2area(firstUncached, firstCapacity, secondUncached, secondCapacity,
+        firstSource, firstSize, secondSource, secondSize);
+    if (copied > 0)
+    {
+        if (!videoDecPutTs(movieVideoDecoder(), packet->pts, packet->dts, firstDestination, copied))
+            ErrMessage("pts buffer overflow\n");
+    }
+    videoDecEndPut(movieVideoDecoder(), copied);
+    return copied > 0;
+}
