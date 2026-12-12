@@ -67,7 +67,7 @@ glabel func_0089A190
     /* C8DC 0089A25C 00000000 */  nop
   .L0089A260:
     /* C8E0 0089A260 2D204002 */  daddu      $a0, $s2, $zero
-    /* C8E4 0089A264 406B220C */  jal        func_0089AD00
+    /* C8E4 0089A264 406B220C */  jal        readBufBeginPut
     /* C8E8 0089A268 AC00A527 */   addiu     $a1, $sp, 0xAC
     /* C8EC 0089A26C 0C00201A */  blez       $s1, .L0089A2A0
     /* C8F0 0089A270 0100063C */   lui       $a2, (0x10000 >> 16)
@@ -79,14 +79,14 @@ glabel func_0089A190
     /* C908 0089A288 A400A48F */   lw        $a0, 0xA4($sp)
     /* C90C 0089A28C 2DA04000 */  daddu      $s4, $v0, $zero
     /* C910 0089A290 2D204002 */  daddu      $a0, $s2, $zero
-    /* C914 0089A294 506B220C */  jal        func_0089AD40
+    /* C914 0089A294 506B220C */  jal        readBufEndPut
     /* C918 0089A298 2D288002 */   daddu     $a1, $s4, $zero
     /* C91C 0089A29C 23883402 */  subu       $s1, $s1, $s4
   .L0089A2A0:
     /* C920 0089A2A0 1869220C */  jal        func_0089A460
     /* C924 0089A2A4 00000000 */   nop
     /* C928 0089A2A8 2D204002 */  daddu      $a0, $s2, $zero
-    /* C92C 0089A2AC 746B220C */  jal        func_0089ADD0
+    /* C92C 0089A2AC 746B220C */  jal        readBufBeginGet
     /* C930 0089A2B0 A800A527 */   addiu     $a1, $sp, 0xA8
     /* C934 0089A2B4 0E004018 */  blez       $v0, .L0089A2F0
     /* C938 0089A2B8 0500013C */   lui       $at, (0x50008 >> 16)
@@ -99,7 +99,7 @@ glabel func_0089A190
     /* C954 0089A2D4 2D384002 */   daddu     $a3, $s2, $zero
     /* C958 0089A2D8 2DA04000 */  daddu      $s4, $v0, $zero
     /* C95C 0089A2DC 2D204002 */  daddu      $a0, $s2, $zero
-    /* C960 0089A2E0 8C6B220C */  jal        func_0089AE30
+    /* C960 0089A2E0 8C6B220C */  jal        readBufEndGet
     /* C964 0089A2E4 2D288002 */   daddu     $a1, $s4, $zero
     /* C968 0089A2E8 23801402 */  subu       $s0, $s0, $s4
     /* C96C 0089A2EC 00000000 */  nop

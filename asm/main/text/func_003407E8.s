@@ -57,7 +57,7 @@ glabel func_003407E8
     /* 240A0C 0034088C 00000000 */   nop
   .L00340890:
     /* 240A10 00340890 8200033C */  lui        $v1, %hi(ourGlobals)
-    /* 240A14 00340894 6810858F */  lw         $a1, %gp_rel(D_0066C258)($gp)
+    /* 240A14 00340894 6810858F */  lw         $a1, %gp_rel(imageModule)($gp)
     /* 240A18 00340898 2DB86000 */  daddu      $s7, $v1, $zero
     /* 240A1C 0034089C 0400338E */  lw         $s3, 0x4($s1)
     /* 240A20 003408A0 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
@@ -69,13 +69,13 @@ glabel func_003407E8
     /* 240A38 003408B8 1800A534 */   ori       $a1, $a1, (0x30018 & 0xFFFF)
     /* 240A3C 003408BC 2D804000 */  daddu      $s0, $v0, $zero
     /* 240A40 003408C0 03000016 */  bnez       $s0, .L003408D0
-    /* 240A44 003408C4 6000043C */   lui       $a0, %hi(D_006003D0)
+    /* 240A44 003408C4 6000043C */   lui       $a0, %hi(imageTKList)
     /* 240A48 003408C8 0B000010 */  b          .L003408F8
     /* 240A4C 003408CC 2D900000 */   daddu     $s2, $zero, $zero
   .L003408D0:
     /* 240A50 003408D0 0C0012AE */  sw         $s2, 0xC($s0)
     /* 240A54 003408D4 040013AE */  sw         $s3, 0x4($s0)
-    /* 240A58 003408D8 D0038424 */  addiu      $a0, $a0, %lo(D_006003D0)
+    /* 240A58 003408D8 D0038424 */  addiu      $a0, $a0, %lo(imageTKList)
     /* 240A5C 003408DC 080014AE */  sw         $s4, 0x8($s0)
     /* 240A60 003408E0 2D280002 */  daddu      $a1, $s0, $zero
     /* 240A64 003408E4 140000AE */  sw         $zero, 0x14($s0)
@@ -155,15 +155,15 @@ glabel func_003407E8
     /* 240B6C 003409EC 0000428E */  lw         $v0, 0x0($s2)
     /* 240B70 003409F0 01004230 */  andi       $v0, $v0, 0x1
     /* 240B74 003409F4 04004010 */  beqz       $v0, .L00340A08
-    /* 240B78 003409F8 6000043C */   lui       $a0, %hi(D_006003D0)
-    /* 240B7C 003409FC AC070D0C */  jal        func_00341EB0
+    /* 240B78 003409F8 6000043C */   lui       $a0, %hi(imageTKList)
+    /* 240B7C 003409FC AC070D0C */  jal        RwImageFreePixels
     /* 240B80 00340A00 2D204002 */   daddu     $a0, $s2, $zero
-    /* 240B84 00340A04 6000043C */  lui        $a0, %hi(D_006003D0)
+    /* 240B84 00340A04 6000043C */  lui        $a0, %hi(imageTKList)
   .L00340A08:
     /* 240B88 00340A08 2D284002 */  daddu      $a1, $s2, $zero
     /* 240B8C 00340A0C 76E30C0C */  jal        _rwPluginRegistryDeInitObject
-    /* 240B90 00340A10 D0038424 */   addiu     $a0, $a0, %lo(D_006003D0)
-    /* 240B94 00340A14 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
+    /* 240B90 00340A10 D0038424 */   addiu     $a0, $a0, %lo(imageTKList)
+    /* 240B94 00340A14 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 240B98 00340A18 B050E426 */  addiu      $a0, $s7, %lo(ourGlobals)
     /* 240B9C 00340A1C 4801828C */  lw         $v0, 0x148($a0)
     /* 240BA0 00340A20 2D284002 */  daddu      $a1, $s2, $zero
@@ -238,14 +238,14 @@ glabel func_003407E8
     /* 240CA4 00340B24 0000438E */  lw         $v1, 0x0($s2)
     /* 240CA8 00340B28 FEFF0224 */  addiu      $v0, $zero, -0x2
     /* 240CAC 00340B2C 140040AE */  sw         $zero, 0x14($s2)
-    /* 240CB0 00340B30 6000043C */  lui        $a0, %hi(D_006003D0)
+    /* 240CB0 00340B30 6000043C */  lui        $a0, %hi(imageTKList)
     /* 240CB4 00340B34 24186200 */  and        $v1, $v1, $v0
     /* 240CB8 00340B38 180040AE */  sw         $zero, 0x18($s2)
-    /* 240CBC 00340B3C D0038424 */  addiu      $a0, $a0, %lo(D_006003D0)
+    /* 240CBC 00340B3C D0038424 */  addiu      $a0, $a0, %lo(imageTKList)
     /* 240CC0 00340B40 000043AE */  sw         $v1, 0x0($s2)
     /* 240CC4 00340B44 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 240CC8 00340B48 2D284002 */   daddu     $a1, $s2, $zero
-    /* 240CCC 00340B4C 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
+    /* 240CCC 00340B4C 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 240CD0 00340B50 2D284002 */  daddu      $a1, $s2, $zero
     /* 240CD4 00340B54 4801028E */  lw         $v0, 0x148($s0)
     /* 240CD8 00340B58 21187000 */  addu       $v1, $v1, $s0

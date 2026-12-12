@@ -31,7 +31,7 @@ glabel func_00399698
     /* 299860 003996E0 2D204000 */  daddu      $a0, $v0, $zero
     /* 299864 003996E4 1000C38E */  lw         $v1, 0x10($s6)
     /* 299868 003996E8 2D286000 */  daddu      $a1, $v1, $zero
-    /* 29986C 003996EC 24070D0C */  jal        func_00341C90
+    /* 29986C 003996EC 24070D0C */  jal        RwImageCreate
     /* 299870 003996F0 4800A3AF */   sw        $v1, 0x48($sp)
     /* 299874 003996F4 2DA04000 */  daddu      $s4, $v0, $zero
     /* 299878 003996F8 68070D0C */  jal        func_00341DA0
@@ -47,7 +47,7 @@ glabel func_00399698
     /* 2998A0 00399720 0C00508C */  lw         $s0, 0xC($v0)
     /* 2998A4 00399724 1000528C */  lw         $s2, 0x10($v0)
     /* 2998A8 00399728 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2998AC 0039972C 24070D0C */  jal        func_00341C90
+    /* 2998AC 0039972C 24070D0C */  jal        RwImageCreate
     /* 2998B0 00399730 2D284002 */   daddu     $a1, $s2, $zero
     /* 2998B4 00399734 2D884000 */  daddu      $s1, $v0, $zero
     /* 2998B8 00399738 68070D0C */  jal        func_00341DA0
@@ -70,7 +70,7 @@ glabel func_00399698
     /* 2998F8 00399778 0C00D08E */  lw         $s0, 0xC($s6)
     /* 2998FC 0039977C 1000FE26 */  addiu      $fp, $s7, 0x10
     /* 299900 00399780 2D284002 */  daddu      $a1, $s2, $zero
-    /* 299904 00399784 24070D0C */  jal        func_00341C90
+    /* 299904 00399784 24070D0C */  jal        RwImageCreate
     /* 299908 00399788 2D200002 */   daddu     $a0, $s0, $zero
     /* 29990C 0039978C 2D884000 */  daddu      $s1, $v0, $zero
     /* 299910 00399790 68070D0C */  jal        func_00341DA0
@@ -164,7 +164,7 @@ glabel func_00399698
     /* 299A58 003998D8 00000000 */   nop
   .L003998DC:
     /* 299A5C 003998DC 2D284002 */  daddu      $a1, $s2, $zero
-    /* 299A60 003998E0 24070D0C */  jal        func_00341C90
+    /* 299A60 003998E0 24070D0C */  jal        RwImageCreate
     /* 299A64 003998E4 2D200002 */   daddu     $a0, $s0, $zero
     /* 299A68 003998E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 299A6C 003998EC 68070D0C */  jal        func_00341DA0
@@ -172,7 +172,7 @@ glabel func_00399698
     /* 299A74 003998F4 2D288002 */  daddu      $a1, $s4, $zero
     /* 299A78 003998F8 D00E0D0C */  jal        func_00343B40
     /* 299A7C 003998FC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 299A80 00399900 4C070D0C */  jal        func_00341D30
+    /* 299A80 00399900 4C070D0C */  jal        RwImageDestroy
     /* 299A84 00399904 2D208002 */   daddu     $a0, $s4, $zero
     /* 299A88 00399908 2DA00002 */  daddu      $s4, $s0, $zero
   .L0039990C:
@@ -240,9 +240,9 @@ glabel func_00399698
     /* 299B6C 003999EC 24186200 */  and        $v1, $v1, $v0
     /* 299B70 003999F0 2D202002 */  daddu      $a0, $s1, $zero
     /* 299B74 003999F4 25186600 */  or         $v1, $v1, $a2
-    /* 299B78 003999F8 4C070D0C */  jal        func_00341D30
+    /* 299B78 003999F8 4C070D0C */  jal        RwImageDestroy
     /* 299B7C 003999FC 500003AE */   sw        $v1, 0x50($s0)
-    /* 299B80 00399A00 4C070D0C */  jal        func_00341D30
+    /* 299B80 00399A00 4C070D0C */  jal        RwImageDestroy
     /* 299B84 00399A04 2D208002 */   daddu     $a0, $s4, $zero
     /* 299B88 00399A08 2D20A003 */  daddu      $a0, $sp, $zero
     /* 299B8C 00399A0C 2D280000 */  daddu      $a1, $zero, $zero

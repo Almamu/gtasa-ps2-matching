@@ -29,7 +29,7 @@ glabel func_00342C50
     /* 242E0C 00342C8C 2D884000 */  daddu      $s1, $v0, $zero
     /* 242E10 00342C90 05002016 */  bnez       $s1, .L00342CA8
     /* 242E14 00342C94 8200033C */   lui       $v1, %hi(D_00825114)
-    /* 242E18 00342C98 4C070D0C */  jal        func_00341D30
+    /* 242E18 00342C98 4C070D0C */  jal        RwImageDestroy
     /* 242E1C 00342C9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 242E20 00342CA0 12000010 */  b          .L00342CEC
     /* 242E24 00342CA4 2D100000 */   daddu     $v0, $zero, $zero
@@ -49,7 +49,7 @@ glabel func_00342C50
     /* 242E58 00342CD8 01004234 */  ori        $v0, $v0, 0x1
     /* 242E5C 00342CDC 220022A2 */  sb         $v0, 0x22($s1)
   .L00342CE0:
-    /* 242E60 00342CE0 4C070D0C */  jal        func_00341D30
+    /* 242E60 00342CE0 4C070D0C */  jal        RwImageDestroy
     /* 242E64 00342CE4 2D200002 */   daddu     $a0, $s0, $zero
     /* 242E68 00342CE8 2D102002 */  daddu      $v0, $s1, $zero
   .L00342CEC:
