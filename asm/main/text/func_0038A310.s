@@ -18,7 +18,7 @@ glabel func_0038A310
     /* 28A4A4 0038A324 3000B37F */  sq         $s3, 0x30($sp)
     /* 28A4A8 0038A328 1000B57F */  sq         $s5, 0x10($sp)
     /* 28A4AC 0038A32C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 28A4B0 0038A330 EA210E0C */  jal        func_003887A8
+    /* 28A4B0 0038A330 EA210E0C */  jal        RpWorldSectorRender
     /* 28A4B4 0038A334 2DA08000 */   daddu     $s4, $a0, $zero
     /* 28A4B8 0038A338 1D004010 */  beqz       $v0, .L0038A3B0
     /* 28A4BC 0038A33C 38009526 */   addiu     $s5, $s4, 0x38

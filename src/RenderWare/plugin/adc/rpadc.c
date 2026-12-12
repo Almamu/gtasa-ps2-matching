@@ -229,9 +229,9 @@ static RwInt32 ADCWorldSectorStreamGetSize(const void *object, RwInt32 offset, R
     return length;
 }
 
-extern RwInt32 func_00388818(RwInt32 size, RwUInt32 id, RwPluginObjectConstructor constructor,
+extern RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size, RwUInt32 id, RwPluginObjectConstructor constructor,
     RwPluginObjectDestructor destructor, RwPluginObjectCopy copy);
-extern RwInt32 func_00388860(RwUInt32 id, RwPluginDataChunkReadCallBack read,
+extern RwInt32 RpWorldSectorRegisterPluginStream(RwUInt32 id, RwPluginDataChunkReadCallBack read,
     RwPluginDataChunkWriteCallBack write, RwPluginDataChunkGetSizeCallBack getSize);
 
 RwBool RpADCPluginAttach(void)
@@ -239,10 +239,10 @@ RwBool RpADCPluginAttach(void)
     RwEngineRegisterPlugin(0, ADCPluginID, ADCEngineOpen, ADCEngineClose);
     D_00668060 = RpGeometryRegisterPlugin(sizeof(ADCPluginData), ADCPluginID, ADCGeometryConstruct,
         ADCGeometryDestruct, ADCGeometryCopy);
-    D_00668064 = func_00388818(sizeof(ADCPluginData), ADCPluginID, ADCWorldSectorConstruct,
+    D_00668064 = RpWorldSectorRegisterPlugin(sizeof(ADCPluginData), ADCPluginID, ADCWorldSectorConstruct,
         ADCWorldSectorDestruct, ADCWorldSectorCopy);
     RpGeometryRegisterPluginStream(ADCPluginID, ADCGeometryStreamRead, ADCGeometryStreamWrite, ADCGeometryStreamGetSize);
-    func_00388860(ADCPluginID, ADCWorldSectorStreamRead, ADCWorldSectorStreamWrite, ADCWorldSectorStreamGetSize);
+    RpWorldSectorRegisterPluginStream(ADCPluginID, ADCWorldSectorStreamRead, ADCWorldSectorStreamWrite, ADCWorldSectorStreamGetSize);
     return TRUE;
 }
 
@@ -256,7 +256,7 @@ typedef struct ADCMeshData
 
 typedef RpMesh *(*ADCMeshCallback)(RpMesh *mesh, RpMeshHeader *header, void *data);
 extern RpGeometry *func_0037C9A8(RpGeometry *geometry, ADCMeshCallback callback, void *data);
-extern RpWorldSector *func_003887D0(RpWorldSector *sector, ADCMeshCallback callback, void *data);
+extern const RpWorldSector *RpWorldSectorForAllMeshes(const RpWorldSector *sector, ADCMeshCallback callback, void *data);
 extern RpMesh *func_0048CC40(RpMesh *mesh, RpMeshHeader *header, void *data);
 extern RpMesh *func_0048CD48(RpMesh *mesh, RpMeshHeader *header, void *data);
 
@@ -327,14 +327,14 @@ RwBool ADCWorldSectorConvert(RpWorldSector *sector)
         meshData.flagCount = 0;
         meshData.indexCount = 0;
         meshData.checkStripNeighbors = FALSE;
-        func_003887D0(sector, func_0048CC40, &meshData);
+        RpWorldSectorForAllMeshes(sector, func_0048CC40, &meshData);
 
         flags = RwMalloc(meshData.flagCount, ADCPluginID | 0x30000);
         numFlags = meshData.flagCount;
         data->flags = flags;
         memset(flags, 0, numFlags);
         meshData.flags = data->flags;
-        func_003887D0(sector, func_0048CD48, &meshData);
+        RpWorldSectorForAllMeshes(sector, func_0048CD48, &meshData);
         data->enabled = TRUE;
         data->count = meshData.flagCount;
     }
@@ -354,14 +354,14 @@ RwBool ADCWorldSectorConvertStrips(RpWorldSector *sector)
         meshData.flagCount = 0;
         meshData.indexCount = 0;
         meshData.checkStripNeighbors = TRUE;
-        func_003887D0(sector, func_0048CC40, &meshData);
+        RpWorldSectorForAllMeshes(sector, func_0048CC40, &meshData);
 
         flags = RwMalloc(meshData.flagCount, ADCPluginID | 0x30000);
         numFlags = meshData.flagCount;
         data->flags = flags;
         memset(flags, 0, numFlags);
         meshData.flags = data->flags;
-        func_003887D0(sector, func_0048CD48, &meshData);
+        RpWorldSectorForAllMeshes(sector, func_0048CD48, &meshData);
         data->enabled = TRUE;
         data->count = meshData.flagCount;
     }

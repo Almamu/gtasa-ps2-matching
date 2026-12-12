@@ -52,10 +52,10 @@ glabel RpWorldPluginAttach
     /* 2896AC 0038952C 04000424 */  addiu      $a0, $zero, 0x4
     /* 2896B0 00389530 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 2896B4 00389534 05050524 */   addiu     $a1, $zero, 0x505
-    /* 2896B8 00389538 3900063C */  lui        $a2, %hi(func_00388778)
-    /* 2896BC 0038953C 3900073C */  lui        $a3, %hi(func_00388790)
-    /* 2896C0 00389540 7887C624 */  addiu      $a2, $a2, %lo(func_00388778)
-    /* 2896C4 00389544 9087E724 */  addiu      $a3, $a3, %lo(func_00388790)
+    /* 2896B8 00389538 3900063C */  lui        $a2, %hi(_rpSectorOpen)
+    /* 2896BC 0038953C 3900073C */  lui        $a3, %hi(_rpSectorClose)
+    /* 2896C0 00389540 7887C624 */  addiu      $a2, $a2, %lo(_rpSectorOpen)
+    /* 2896C4 00389544 9087E724 */  addiu      $a3, $a3, %lo(_rpSectorClose)
     /* 2896C8 00389548 25800202 */  or         $s0, $s0, $v0
     /* 2896CC 0038954C 2D200000 */  daddu      $a0, $zero, $zero
     /* 2896D0 00389550 BCFA0C0C */  jal        RwEngineRegisterPlugin

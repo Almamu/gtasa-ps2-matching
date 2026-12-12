@@ -103,18 +103,18 @@ glabel RpWorldDestroy
   .L00388FC0:
     /* 289140 00388FC0 4000308E */  lw         $s0, 0x40($s1)
     /* 289144 00388FC4 07001312 */  beq        $s0, $s3, .L00388FE4
-    /* 289148 00388FC8 6000043C */   lui       $a0, %hi(D_00601290)
+    /* 289148 00388FC8 6000043C */   lui       $a0, %hi(sectorTKList)
     /* 28914C 00388FCC 2D200002 */  daddu      $a0, $s0, $zero
   .L00388FD0:
     /* 289150 00388FD0 F62F0E0C */  jal        func_0038BFD8
     /* 289154 00388FD4 0000108E */   lw        $s0, 0x0($s0)
     /* 289158 00388FD8 FDFF1356 */  bnel       $s0, $s3, .L00388FD0
     /* 28915C 00388FDC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 289160 00388FE0 6000043C */  lui        $a0, %hi(D_00601290)
+    /* 289160 00388FE0 6000043C */  lui        $a0, %hi(sectorTKList)
   .L00388FE4:
     /* 289164 00388FE4 2D282002 */  daddu      $a1, $s1, $zero
     /* 289168 00388FE8 76E30C0C */  jal        _rwPluginRegistryDeInitObject
-    /* 28916C 00388FEC 90128424 */   addiu     $a0, $a0, %lo(D_00601290)
+    /* 28916C 00388FEC 90128424 */   addiu     $a0, $a0, %lo(sectorTKList)
     /* 289170 00388FF0 7800248E */  lw         $a0, 0x78($s1)
     /* 289174 00388FF4 1E008050 */  beql       $a0, $zero, .L00389070
     /* 289178 00388FF8 A812C426 */   addiu     $a0, $s6, %lo(D_006012A8)

@@ -50,11 +50,11 @@ glabel func_003754A0
     /* 2756AC 0037552C 2180B000 */  addu       $s0, $a1, $s0
     /* 2756B0 00375530 21800302 */  addu       $s0, $s0, $v1
   .L00375534:
-    /* 2756B4 00375534 6000043C */  lui        $a0, %hi(D_00601290)
+    /* 2756B4 00375534 6000043C */  lui        $a0, %hi(sectorTKList)
     /* 2756B8 00375538 2D284002 */  daddu      $a1, $s2, $zero
     /* 2756BC 0037553C 2DB08000 */  daddu      $s6, $a0, $zero
     /* 2756C0 00375540 BCE10C0C */  jal        _rwPluginRegistryGetSize
-    /* 2756C4 00375544 90128424 */   addiu     $a0, $a0, %lo(D_00601290)
+    /* 2756C4 00375544 90128424 */   addiu     $a0, $a0, %lo(sectorTKList)
     /* 2756C8 00375548 18000626 */  addiu      $a2, $s0, 0x18
     /* 2756CC 0037554C 0300073C */  lui        $a3, (0x36003 >> 16)
     /* 2756D0 00375550 2130C200 */  addu       $a2, $a2, $v0
@@ -195,7 +195,7 @@ glabel func_003754A0
   .L00375744:
     /* 2758C4 00375744 2D304002 */  daddu      $a2, $s2, $zero
   .L00375748:
-    /* 2758C8 00375748 9012C426 */  addiu      $a0, $s6, %lo(D_00601290)
+    /* 2758C8 00375748 9012C426 */  addiu      $a0, $s6, %lo(sectorTKList)
     /* 2758CC 0037574C 42E10C0C */  jal        _rwPluginRegistryWriteDataChunks
     /* 2758D0 00375750 2D286002 */   daddu     $a1, $s3, $zero
     /* 2758D4 00375754 0A900200 */  movz       $s2, $zero, $v0

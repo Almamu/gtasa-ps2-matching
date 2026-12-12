@@ -1,5 +1,6 @@
 #include <rwcore.h>
 #include <rpworld.h>
+#include "../src/plcore/batkreg.h"
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/basector.c#1 $";
@@ -10,6 +11,14 @@ static RwModuleInfo sectorModule;
 
 /* The SDK's, declared in rpworld.h (sizeof(RpWorldSector) is the original's 0x88): the file's .data (8d736c) */
 RwPluginRegistry sectorTKList = {sizeof(RpWorldSector), sizeof(RpWorldSector), 0, 0, NULL, NULL};
+
+typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *header, void *data);
+extern RpMeshHeader *func_0037FC98(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
+extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
+    RwPluginDataChunkAlwaysCallBack callback);
+extern RwInt32 _rwPluginRegistryAddPlgnStrmRightsCB(RwPluginRegistry *registry, RwUInt32 pluginID,
+    RwPluginDataChunkRightsCallBack callback);
+extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 
 void *_rpSectorOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -34,7 +43,7 @@ const RpWorldSector *RpWorldSectorForAllMeshes(const RpWorldSector *sector, RpMe
 {
     if (sector->mesh)
     {
-        if (_rpMeshHeaderForAllMeshes(sector->mesh, fpCallBack, pData))
+        if (func_0037FC98(sector->mesh, fpCallBack, pData))
         {
             return sector;
         }
