@@ -15,7 +15,7 @@ glabel sceTtyInit
     /* 43D3C8 0053D248 1000B1FF */  sd         $s1, 0x10($sp)
     /* 43D3CC 0053D24C 0000B0FF */  sd         $s0, 0x0($sp)
     /* 43D3D0 0053D250 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 43D3D4 0053D254 C8EE140C */  jal        func_0053BB20
+    /* 43D3D4 0053D254 C8EE140C */  jal        FlushCache
     /* 43D3D8 0053D258 8700103C */   lui       $s0, %hi(D_0086E110)
     /* 43D3DC 0053D25C 10E11126 */  addiu      $s1, $s0, %lo(D_0086E110)
     /* 43D3E0 0053D260 5400063C */  lui        $a2, %hi(sceTtyHandler)

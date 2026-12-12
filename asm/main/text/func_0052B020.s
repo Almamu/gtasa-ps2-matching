@@ -45,7 +45,7 @@ glabel func_0052B020
     /* 42B21C 0052B09C 2D280000 */   daddu     $a1, $zero, $zero
     /* 42B220 0052B0A0 0000448E */  lw         $a0, 0x0($s2)
     /* 42B224 0052B0A4 1C01A527 */  addiu      $a1, $sp, 0x11C
-    /* 42B228 0052B0A8 F8A50D0C */  jal        func_003697E0
+    /* 42B228 0052B0A8 F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
     /* 42B22C 0052B0AC 1801A627 */   addiu     $a2, $sp, 0x118
     /* 42B230 0052B0B0 1C01A39F */  lwu        $v1, 0x11C($sp)
     /* 42B234 0052B0B4 1801A29F */  lwu        $v0, 0x118($sp)
@@ -64,7 +64,7 @@ glabel func_0052B020
     /* 42B264 0052B0E4 01000524 */   addiu     $a1, $zero, 0x1
     /* 42B268 0052B0E8 0000248E */  lw         $a0, 0x0($s1)
     /* 42B26C 0052B0EC 1C01A527 */  addiu      $a1, $sp, 0x11C
-    /* 42B270 0052B0F0 F8A50D0C */  jal        func_003697E0
+    /* 42B270 0052B0F0 F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
     /* 42B274 0052B0F4 1801A627 */   addiu     $a2, $sp, 0x118
     /* 42B278 0052B0F8 1C01A39F */  lwu        $v1, 0x11C($sp)
     /* 42B27C 0052B0FC 1801A29F */  lwu        $v0, 0x118($sp)

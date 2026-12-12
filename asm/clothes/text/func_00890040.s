@@ -279,7 +279,7 @@ glabel func_00890040
     /* 2A90 00890410 3001A427 */  addiu      $a0, $sp, 0x130
     /* 2A94 00890414 A801ADC7 */  lwc1       $f13, 0x1A8($sp)
     /* 2A98 00890418 A401AEC7 */  lwc1       $f14, 0x1A4($sp)
-    /* 2A9C 0089041C 4047220C */  jal        func_00891D00
+    /* 2A9C 0089041C 4047220C */  jal        ConstructGeometryArray__15CClothesBuilderFPP10RpGeometryPUifff
     /* 2AA0 00890420 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 2AA4 00890424 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 2AA8 00890428 AC00A48F */   lw        $a0, 0xAC($sp)

@@ -40,9 +40,9 @@ glabel InitAlarm
     /* 4462E4 00546164 00208434 */  ori        $a0, $a0, (0x82000 & 0xFFFF)
     /* 4462E8 00546168 2818150C */  jal        func_005460A0
     /* 4462EC 0054616C 28000624 */   addiu     $a2, $zero, 0x28
-    /* 4462F0 00546170 C8EE140C */  jal        func_0053BB20
+    /* 4462F0 00546170 C8EE140C */  jal        FlushCache
     /* 4462F4 00546174 2D200000 */   daddu     $a0, $zero, $zero
-    /* 4462F8 00546178 C8EE140C */  jal        func_0053BB20
+    /* 4462F8 00546178 C8EE140C */  jal        FlushCache
     /* 4462FC 0054617C 02000424 */   addiu     $a0, $zero, 0x2
     /* 446300 00546180 0800048E */  lw         $a0, 0x8($s0)
     /* 446304 00546184 2418150C */  jal        func_00546090

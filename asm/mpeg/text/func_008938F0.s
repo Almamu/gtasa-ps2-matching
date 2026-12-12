@@ -51,7 +51,7 @@ glabel func_008938F0
     /* 6004 00893984 EAFF001D */  bgtz       $t0, .L00893930
     /* 6008 00893988 10004A25 */   addiu     $t2, $t2, 0x10
   .L0089398C:
-    /* 600C 0089398C C8EE140C */  jal        func_0053BB20
+    /* 600C 0089398C C8EE140C */  jal        FlushCache
     /* 6010 00893990 2D200000 */   daddu     $a0, $zero, $zero
     /* 6014 00893994 5816150C */  jal        DIntr
     /* 6018 00893998 00000000 */   nop

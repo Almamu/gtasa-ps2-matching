@@ -224,6 +224,11 @@ RwBool CCustomBuildingRenderer::IsCBPCMaterialPipelineAttached(RpMaterial *pMate
     return FALSE;
 }
 
+RwRGBA *CCustomBuildingRenderer::CreateExtraVertColourPtr(RpGeometry *pGeometry)
+{
+    return CCustomBuildingDNPipeline::CreateExtraVertColourPtr(pGeometry);
+}
+
 void UpdateBuildingAmbientColours();
 
 void CCustomBuildingRenderer::Update()

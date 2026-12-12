@@ -17,8 +17,8 @@ glabel func_0065AD00
     /* 55AE90 0065AD10 8700013C */  lui        $at, %hi(D_0086BDBB)
     /* 55AE94 0065AD14 0CD68527 */  addiu      $a1, $gp, %gp_rel(D_006687FC)
     /* 55AE98 0065AD18 BBBD20A0 */  sb         $zero, %lo(D_0086BDBB)($at)
-    /* 55AE9C 0065AD1C 8700013C */  lui        $at, %hi(D_0086BDA0)
-    /* 55AEA0 0065AD20 A0BD20AC */  sw         $zero, %lo(D_0086BDA0)($at)
+    /* 55AE9C 0065AD1C 8700013C */  lui        $at, %hi(gModelInfoAccelerator)
+    /* 55AEA0 0065AD20 A0BD20AC */  sw         $zero, %lo(gModelInfoAccelerator)($at)
     /* 55AEA4 0065AD24 8700013C */  lui        $at, %hi(D_0086BDBA)
     /* 55AEA8 0065AD28 E8451508 */  j          strcpy
     /* 55AEAC 0065AD2C BABD20A0 */   sb        $zero, %lo(D_0086BDBA)($at)
