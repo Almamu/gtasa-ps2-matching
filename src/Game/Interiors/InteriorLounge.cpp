@@ -116,7 +116,7 @@ void Interior_c::FurnishLounge()
         randChance = CGeneral::GetRandomNumberInRange(0, 20);
     else if (m_box->m_status >= 50)
         randChance = CGeneral::GetRandomNumberInRange(20, 50);
-    else
+    else if (m_box->m_status >= 0)
         randChance = CGeneral::GetRandomNumberInRange(50, 100);
 
     if (CGeneral::GetRandomNumberInRange(0, 60) < randChance)
@@ -206,8 +206,9 @@ void Interior_c::Lounge_AddTV(int32 wallId, int32 x, int32 y, int32 d)
         tileX = 1.0f;
         tileY = m_box->m_depth - 2.0f;
         posX = 0.5f;
+        posXVid = posX;
         posY = m_box->m_depth - 0.5f;
-        posXVid = 1.5f;
+        posXVid += 1.0f;
         posYVid = posY;
         AddInteriorInfo(INTINFO_TV, tileX, tileY, -1, NULL);
     }
@@ -218,15 +219,16 @@ void Interior_c::Lounge_AddTV(int32 wallId, int32 x, int32 y, int32 d)
         posX = m_box->m_width - 0.5f;
         posY = 0.5f;
         posXVid = posX - 1.0f;
-        posYVid = 0.5f;
+        posYVid = posY;
         AddInteriorInfo(INTINFO_TV, tileX, tileY, -1, NULL);
     }
     else if (wallId == 1)
     {
         posX = 0.5f;
-        posXVid = 0.5f;
+        posXVid = posX;
         posY = 0.5f;
-        posYVid = 1.5f;
+        posYVid = posY;
+        posYVid += 1.0f;
         tileX = 1.0f;
         tileY = 1.0f;
         AddInteriorInfo(INTINFO_TV, tileX, tileY, -1, NULL);

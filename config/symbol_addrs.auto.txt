@@ -7241,6 +7241,7 @@ Office_FurnishCenter__10Interior_cFv = 0x004B5BB0; // type:func
 Office_PlaceDeskQuad__10Interior_cFiiii = 0x004B5D20; // type:func
 Office_PlaceDesk__10Interior_cFiiiiUci = 0x004B5E70; // type:func
 FurnishLounge__10Interior_cFv = 0x004B60C0; // type:func
+Lounge_AddTV__10Interior_cFiiii = 0x004B6E60; // type:func
 Lounge_AddHifi__10Interior_cFiiii = 0x004B72B0; // type:func
 Lounge_AddChairInfo__10Interior_cFiiP7CEntity = 0x004B73A0; // type:func
 Lounge_AddSofaInfo__10Interior_cFiiP7CEntity = 0x004B74F0; // type:func
