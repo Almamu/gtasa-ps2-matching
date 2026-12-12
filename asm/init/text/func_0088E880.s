@@ -172,7 +172,7 @@ glabel func_0088E880
     /* 1174 0088EAF4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1178 0088EAF8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 117C 0088EAFC 13000424 */   addiu     $a0, $zero, 0x13
-    /* 1180 0088EB00 B4E2070C */  jal        func_001F8AD0
+    /* 1180 0088EB00 B4E2070C */  jal        Init__11CTheScriptsFv
     /* 1184 0088EB04 00000000 */   nop
     /* 1188 0088EB08 CC000C0C */  jal        Initialise__6CGangsFv
     /* 118C 0088EB0C 00000000 */   nop
