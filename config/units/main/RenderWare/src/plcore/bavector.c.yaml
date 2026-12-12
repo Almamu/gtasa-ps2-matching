@@ -1,0 +1,11 @@
+src: src/RenderWare/src/plcore/bavector.c
+compiler: ee-gcc2.95.3-136
+flags: -O2 -ffast-math -fno-schedule-insns2
+matched:
+- RwV3dLength
+- RwV3dTransformPoint
+- RwV3dTransformPoints
+- RwV3dTransformVector
+- RwV3dTransformVectors
+- _rwVectorClose
+- _rwVectorSetMultFn

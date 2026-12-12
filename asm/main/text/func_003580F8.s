@@ -39,7 +39,7 @@ glabel func_003580F8
     /* 2582D8 00358158 60B68424 */  addiu      $a0, $a0, %lo(func_0035B660)
     /* 2582DC 0035815C C0B6A524 */  addiu      $a1, $a1, %lo(func_0035B6C0)
     /* 2582E0 00358160 50B7C624 */  addiu      $a2, $a2, %lo(func_0035B750)
-    /* 2582E4 00358164 B0E40C0C */  jal        func_003392C0
+    /* 2582E4 00358164 B0E40C0C */  jal        _rwVectorSetMultFn
     /* 2582E8 00358168 A8B7E724 */   addiu     $a3, $a3, %lo(func_0035B7A8)
     /* 2582EC 0035816C 8300053C */  lui        $a1, %hi(D_0082A2C0)
   .L00358170:

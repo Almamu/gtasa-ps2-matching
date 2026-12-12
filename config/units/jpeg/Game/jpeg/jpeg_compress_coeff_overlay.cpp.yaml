@@ -1,0 +1,7 @@
+src: src/Game/jpeg/jpeg_compress_coeff_overlay.cpp
+matched:
+- compress_data
+- compress_first_pass
+- compress_output
+- func_0088E770
+- start_pass_compress_coef
