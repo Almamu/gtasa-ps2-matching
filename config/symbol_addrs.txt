@@ -445,6 +445,10 @@ Init__22CInformGroupEventQueueFv = 0x003DEBE0; // type:func
 AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed = 0x003E7740; // type:func
 AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup = 0x003E9940; // type:func
 
+// The weather audio update is the first virtual member (0x6630A8). The weather update at 0x2BC908 submits thunder.
+UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds = 0x00599060; // type:func
+AddAudioEvent__21CAEWeatherAudioEntityFi = 0x005993D0; // type:func
+
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 

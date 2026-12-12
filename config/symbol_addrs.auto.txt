@@ -10629,6 +10629,7 @@ Rain__8CWeather = 0x0066BE5C;
 Sandstorm__8CWeather = 0x0066BE60;
 Wind__8CWeather = 0x0066BE64;
 LightningFlash__8CWeather = 0x0066BE8C;
+LightningDuration__8CWeather = 0x0066BE94;
 WhenToPlayLightningSound__8CWeather = 0x0066BE98;
 LightningStartX__8CWeather = 0x0066BEA0;
 LightningStartY__8CWeather = 0x0066BEA4;

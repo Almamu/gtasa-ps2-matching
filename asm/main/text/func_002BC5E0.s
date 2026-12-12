@@ -167,8 +167,8 @@ glabel func_002BC5E0
     /* 1BC998 002BC818 01000010 */  b          .L002BC820
     /* 1BC99C 002BC81C 14000224 */   addiu     $v0, $zero, 0x14
   .L002BC820:
-    /* 1BC9A0 002BC820 A40C82AF */  sw         $v0, %gp_rel(D_0066BE94)($gp)
-    /* 1BC9A4 002BC824 A40C828F */  lw         $v0, %gp_rel(D_0066BE94)($gp)
+    /* 1BC9A0 002BC820 A40C82AF */  sw         $v0, %gp_rel(LightningDuration__8CWeather)($gp)
+    /* 1BC9A4 002BC824 A40C828F */  lw         $v0, %gp_rel(LightningDuration__8CWeather)($gp)
     /* 1BC9A8 002BC828 14000324 */  addiu      $v1, $zero, 0x14
     /* 1BC9AC 002BC82C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1BC9B0 002BC830 9C0C80A3 */  sb         $zero, %gp_rel(LightningFlash__8CWeather)($gp)
@@ -230,11 +230,11 @@ glabel func_002BC5E0
     /* 1BCA7C 002BC8FC 14002010 */  beqz       $at, .L002BC950
     /* 1BCA80 002BC900 7C00043C */   lui       $a0, %hi(D_007C3C90)
     /* 1BCA84 002BC904 8D000524 */  addiu      $a1, $zero, 0x8D
-    /* 1BCA88 002BC908 F464160C */  jal        func_005993D0
+    /* 1BCA88 002BC908 F464160C */  jal        AddAudioEvent__21CAEWeatherAudioEntityFi
     /* 1BCA8C 002BC90C 903C8424 */   addiu     $a0, $a0, %lo(D_007C3C90)
     /* 1BCA90 002BC910 D823090C */  jal        GetPad__4CPadFi
     /* 1BCA94 002BC914 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1BCA98 002BC918 A40C858F */  lw         $a1, %gp_rel(D_0066BE94)($gp)
+    /* 1BCA98 002BC918 A40C858F */  lw         $a1, %gp_rel(LightningDuration__8CWeather)($gp)
     /* 1BCA9C 002BC91C 2D204000 */  daddu      $a0, $v0, $zero
     /* 1BCAA0 002BC920 2D380000 */  daddu      $a3, $zero, $zero
     /* 1BCAA4 002BC924 80180500 */  sll        $v1, $a1, 2
