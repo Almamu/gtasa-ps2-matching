@@ -6,6 +6,7 @@ matched:
 - AttachToRwObject__7CEntityFP8RwObjectb
 - BuildWindSockMatrix__7CEntityFv
 - CreateEffects__7CEntityFv
+- CreateRwObject__7CEntityFv
 - DeleteRwObject__7CEntityFv
 - DestroyEffects__7CEntityFv
 - DetachFromRwObject__7CEntityFv
