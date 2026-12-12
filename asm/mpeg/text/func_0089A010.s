@@ -31,7 +31,7 @@ glabel func_0089A010
     /* C6D8 0089A058 2D280000 */  daddu      $a1, $zero, $zero
     /* C6DC 0089A05C 2D300000 */  daddu      $a2, $zero, $zero
     /* C6E0 0089A060 80020724 */  addiu      $a3, $zero, 0x280
-    /* C6E4 0089A064 AC65220C */  jal        func_008996B0
+    /* C6E4 0089A064 AC65220C */  jal        clearGsMem
     /* C6E8 0089A068 E0010824 */   addiu     $t0, $zero, 0x1E0
     /* C6EC 0089A06C 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C6F0 0089A070 6700013C */  lui        $at, (0x6730C0 >> 16)

@@ -1,6 +1,10 @@
 src: src/Game/mpeg/video_image_packet_overlay.cpp
 matched:
+- clearGsMem
+- endDisplay
 - setImageTag
+- startDisplay
 constants:
+  clearGsMem+0x4: 0x0089D140
   setImageTag+0xc: 0x0089D150
   setImageTag+0x34: 0x0089D160
