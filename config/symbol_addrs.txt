@@ -149,6 +149,8 @@ Update__4Fx_cFP8RwCameraf = 0x00484E60; // type:func
 // the front end's (Frontend.cpp, invented name), between SaveSettings and DisplayHelperTextPS2; CAudioEngine's
 // DisablePoliceScanner compiles to the same three instructions, and auto-match kept taking it
 SetScreenPosition__12CMenuManagerFii = 0x00241280; // type:func
+// The automobile collision-point array initializer uses this constructor at 0x00658254.
+__ct__9CColPointFv = 0x0015ECC0; // type:func
 // moves the GS display (invented name): not CAEPoliceScannerAudioEntity::DisableScanner
 SetDisplayOffset__Fii = 0x00512340; // type:func
 // The point-light array initializer passes this constructor at 0x00659938.

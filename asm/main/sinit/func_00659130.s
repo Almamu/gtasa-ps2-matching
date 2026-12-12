@@ -72,9 +72,9 @@ glabel func_00659130
     /* 55939C 0065921C 1859150C */  jal        __construct_array
     /* 5593A0 00659220 84030824 */   addiu     $t0, $zero, 0x384
     /* 5593A4 00659224 7200043C */  lui        $a0, %hi(m_aTempColPts__6CWorld)
-    /* 5593A8 00659228 1600053C */  lui        $a1, %hi(func_0015ECC0)
+    /* 5593A8 00659228 1600053C */  lui        $a1, %hi(__ct__9CColPointFv)
     /* 5593AC 0065922C 80768424 */  addiu      $a0, $a0, %lo(m_aTempColPts__6CWorld)
-    /* 5593B0 00659230 C0ECA524 */  addiu      $a1, $a1, %lo(func_0015ECC0)
+    /* 5593B0 00659230 C0ECA524 */  addiu      $a1, $a1, %lo(__ct__9CColPointFv)
     /* 5593B4 00659234 2D300000 */  daddu      $a2, $zero, $zero
     /* 5593B8 00659238 30000724 */  addiu      $a3, $zero, 0x30
     /* 5593BC 0065923C 20000824 */  addiu      $t0, $zero, 0x20
@@ -82,9 +82,9 @@ glabel func_00659130
     /* 5593C4 00659244 1859150C */  jal        __construct_array
     /* 5593C8 00659248 B80980AF */   sw        $zero, %gp_rel(ms_listObjectsWithControlCode__6CWorld)($gp)
     /* 5593CC 0065924C 7200043C */  lui        $a0, %hi(gaTempSphereColPoints)
-    /* 5593D0 00659250 1600053C */  lui        $a1, %hi(func_0015ECC0)
+    /* 5593D0 00659250 1600053C */  lui        $a1, %hi(__ct__9CColPointFv)
     /* 5593D4 00659254 807C8424 */  addiu      $a0, $a0, %lo(gaTempSphereColPoints)
-    /* 5593D8 00659258 C0ECA524 */  addiu      $a1, $a1, %lo(func_0015ECC0)
+    /* 5593D8 00659258 C0ECA524 */  addiu      $a1, $a1, %lo(__ct__9CColPointFv)
     /* 5593DC 0065925C 2D300000 */  daddu      $a2, $zero, $zero
     /* 5593E0 00659260 30000724 */  addiu      $a3, $zero, 0x30
     /* 5593E4 00659264 1859150C */  jal        __construct_array
