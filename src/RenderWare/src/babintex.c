@@ -53,7 +53,7 @@ extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length,
 #define rwTEXTURESTREAMNAMELENGTH 128  /* real name unknown */
 
 /* a dictionary's texture count is streamed in 16 bits: one with this many or more isn't written */
-#define rwTEXDICTIONARYSTREAMMAXTEXTURES 0x10000  /* real name unknown */
+#define rwTEXDICTIONARYSTREAMMAXTEXTURES 0xFFFF
 
 typedef struct _rwStreamTexture rwStreamTexture;
 
@@ -334,7 +334,7 @@ static RwTexture *addNativeTextureSize(RwTexture *texture, void *data)
     return texture;
 }
 
-RwUInt32 RwTexDictionaryStreamGetSize(const RwTexDictionary *texDict)
+inline RwUInt32 RwTexDictionaryStreamGetSize(const RwTexDictionary *texDict)
 {
     nativeTextureWriteInfo info;
 
@@ -403,7 +403,6 @@ const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict
     nativeTextureWriteInfo info;
     RwUInt32 length;
     RwUInt32 count;
-    RwDevice *device = &RWSRCGLOBAL(dOpenDevice);
 
     length = RwTexDictionaryStreamGetSize(texDict);
     if (!length)
@@ -425,15 +424,15 @@ const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict
     binTexDict.numTextures = 0;
     RwTexDictionaryForAllTextures(texDict, countTexturesInDictionary, &count);
 
-    /* not in Android's source, but in this binary: the count has to fit in the stream's 16 bits */
-    if (count >= rwTEXDICTIONARYSTREAMMAXTEXTURES)
+    /* The on-disk texture count is 16 bits. */
+    if (count > rwTEXDICTIONARYSTREAMMAXTEXTURES)
     {
         return NULL;
     }
 
     binTexDict.numTextures = (RwUInt16)count;
     binTexDict.deviceId = 0;
-    _rwDeviceSystemRequest(device, rwDEVICESYSTEMGETID, &binTexDict.deviceId, NULL, 0);
+    _rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETID, &binTexDict.deviceId, NULL, 0);
     binTexDict.deviceId &= 0xFF;
 
     if (!RwStreamWrite(stream, &binTexDict, sizeof(binTexDict)))
@@ -441,8 +440,8 @@ const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict
         return NULL;
     }
 
-    info.u.stream = stream;
     info.allOK = TRUE;
+    info.u.stream = stream;
     RwTexDictionaryForAllTextures(texDict, writeNativeTexture, &info);
 
     if (!_rwPluginRegistryWriteDataChunks(&texDictTKList, stream, texDict))
