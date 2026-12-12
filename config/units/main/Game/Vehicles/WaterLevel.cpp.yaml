@@ -28,6 +28,7 @@ matched:
 - RenderQueuedDetailedWaterTriangle__Fii7CRenParii7CRenParii7CRenPariiii
 - RenderQueuedFlatWaterTriangle__Fii7CRenParii7CRenParii7CRenPari
 - RenderQueuedWater__Fv
+- RenderWakeSegment__11CWaterLevelFR9CVector2DR9CVector2DR9CVector2DR9CVector2DRfRfRfRfRf
 - RenderWaterFog__11CWaterLevelFv
 - RenderWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
 - RenderWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
@@ -55,6 +56,7 @@ constants:
   HandleBeachToysStuff__11CWaterLevelFv+0x58: 0x0069EA38
   MultX: 0x005F8C50
   MultY: 0x005F8C70
+  RenderWakeSegment__11CWaterLevelFR9CVector2DR9CVector2DR9CVector2DR9CVector2DRfRfRfRfRf+0xa0: 0x00664FD4
   WaterLevelInitialise__11CWaterLevelFv+0xa8: 0x005F8AF0
   WaterLevelInitialise__11CWaterLevelFv+0xc0: 0x005F8B00
   WaterLevelInitialise__11CWaterLevelFv+0xd8: 0x00664F98
