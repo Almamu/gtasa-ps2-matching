@@ -255,7 +255,7 @@ glabel func_00377DC8
   .L0037812C:
     /* 2782AC 0037812C 6000043C */  lui        $a0, %hi(D_00601208)
     /* 2782B0 00378130 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 2782B4 00378134 BCE10C0C */  jal        func_003386F0
+    /* 2782B4 00378134 BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 2782B8 00378138 08128424 */   addiu     $a0, $a0, %lo(D_00601208)
     /* 2782BC 0037813C 3000A38F */  lw         $v1, 0x30($sp)
     /* 2782C0 00378140 0C006324 */  addiu      $v1, $v1, 0xC

@@ -98,7 +98,7 @@ glabel RpGeometryStreamRead
     /* 27BCE4 0037BB64 8200133C */  lui        $s3, %hi(ourGlobals)
     /* 27BCE8 0037BB68 6000043C */  lui        $a0, %hi(D_00601220)
     /* 27BCEC 0037BB6C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27BCF0 0037BB70 76E30C0C */  jal        func_00338DD8
+    /* 27BCF0 0037BB70 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27BCF4 0037BB74 20128424 */   addiu     $a0, $a0, %lo(D_00601220)
     /* 27BCF8 0037BB78 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27BCFC 0037BB7C 05008010 */  beqz       $a0, .L0037BB94
@@ -156,7 +156,7 @@ glabel RpGeometryStreamRead
     /* 27BDBC 0037BC3C 8200133C */  lui        $s3, %hi(ourGlobals)
     /* 27BDC0 0037BC40 6000043C */  lui        $a0, %hi(D_00601220)
     /* 27BDC4 0037BC44 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27BDC8 0037BC48 76E30C0C */  jal        func_00338DD8
+    /* 27BDC8 0037BC48 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27BDCC 0037BC4C 20128424 */   addiu     $a0, $a0, %lo(D_00601220)
     /* 27BDD0 0037BC50 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27BDD4 0037BC54 05008010 */  beqz       $a0, .L0037BC6C
@@ -197,7 +197,7 @@ glabel RpGeometryStreamRead
   .L0037BCD0:
     /* 27BE50 0037BCD0 0000058E */  lw         $a1, 0x0($s0)
     /* 27BE54 0037BCD4 2D206002 */  daddu      $a0, $s3, $zero
-    /* 27BE58 0037BCD8 E4CB0C0C */  jal        func_00332F90
+    /* 27BE58 0037BCD8 E4CB0C0C */  jal        RwStreamReadInt16
     /* 27BE5C 0037BCDC 2D308002 */   daddu     $a2, $s4, $zero
     /* 27BE60 0037BCE0 24004054 */  bnel       $v0, $zero, .L0037BD74
     /* 27BE64 0037BCE4 1C00228E */   lw        $v0, 0x1C($s1)
@@ -215,7 +215,7 @@ glabel RpGeometryStreamRead
     /* 27BE90 0037BD10 56F20D0C */  jal        RpGeometryLock
     /* 27BE94 0037BD14 FF0F0524 */   addiu     $a1, $zero, 0xFFF
     /* 27BE98 0037BD18 2012C426 */  addiu      $a0, $s6, %lo(D_00601220)
-    /* 27BE9C 0037BD1C 76E30C0C */  jal        func_00338DD8
+    /* 27BE9C 0037BD1C 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27BEA0 0037BD20 2D282002 */   daddu     $a1, $s1, $zero
     /* 27BEA4 0037BD24 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27BEA8 0037BD28 05008010 */  beqz       $a0, .L0037BD40
@@ -273,7 +273,7 @@ glabel RpGeometryStreamRead
     /* 27BF60 0037BDE0 8200133C */  lui        $s3, %hi(ourGlobals)
     /* 27BF64 0037BDE4 6000043C */  lui        $a0, %hi(D_00601220)
     /* 27BF68 0037BDE8 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27BF6C 0037BDEC 76E30C0C */  jal        func_00338DD8
+    /* 27BF6C 0037BDEC 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27BF70 0037BDF0 20128424 */   addiu     $a0, $a0, %lo(D_00601220)
     /* 27BF74 0037BDF4 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27BF78 0037BDF8 05008010 */  beqz       $a0, .L0037BE10
@@ -350,7 +350,7 @@ glabel RpGeometryStreamRead
     /* 27C074 0037BEF4 56F20D0C */  jal        RpGeometryLock
     /* 27C078 0037BEF8 FF0F0524 */   addiu     $a1, $zero, 0xFFF
     /* 27C07C 0037BEFC 2012C426 */  addiu      $a0, $s6, %lo(D_00601220)
-    /* 27C080 0037BF00 76E30C0C */  jal        func_00338DD8
+    /* 27C080 0037BF00 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27C084 0037BF04 2D282002 */   daddu     $a1, $s1, $zero
     /* 27C088 0037BF08 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27C08C 0037BF0C 05008010 */  beqz       $a0, .L0037BF24
@@ -391,7 +391,7 @@ glabel RpGeometryStreamRead
     /* 27C10C 0037BF8C 1400268E */  lw         $a2, 0x14($s1)
     /* 27C110 0037BF90 1800C300 */  mult       $zero, $a2, $v1
     /* 27C114 0037BF94 12300000 */  mflo       $a2
-    /* 27C118 0037BF98 E4CB0C0C */  jal        func_00332F90
+    /* 27C118 0037BF98 E4CB0C0C */  jal        RwStreamReadInt16
     /* 27C11C 0037BF9C 1400058E */   lw        $a1, 0x14($s0)
     /* 27C120 0037BFA0 7B004054 */  bnel       $v0, $zero, .L0037C190
     /* 27C124 0037BFA4 1800228E */   lw        $v0, 0x18($s1)
@@ -409,7 +409,7 @@ glabel RpGeometryStreamRead
     /* 27C150 0037BFD0 56F20D0C */  jal        RpGeometryLock
     /* 27C154 0037BFD4 FF0F0524 */   addiu     $a1, $zero, 0xFFF
     /* 27C158 0037BFD8 2012C426 */  addiu      $a0, $s6, %lo(D_00601220)
-    /* 27C15C 0037BFDC 76E30C0C */  jal        func_00338DD8
+    /* 27C15C 0037BFDC 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27C160 0037BFE0 2D282002 */   daddu     $a1, $s1, $zero
     /* 27C164 0037BFE4 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27C168 0037BFE8 05008010 */  beqz       $a0, .L0037C000
@@ -437,7 +437,7 @@ glabel RpGeometryStreamRead
     /* 27C1B4 0037C034 1400268E */  lw         $a2, 0x14($s1)
     /* 27C1B8 0037C038 1800D700 */  mult       $zero, $a2, $s7
     /* 27C1BC 0037C03C 12300000 */  mflo       $a2
-    /* 27C1C0 0037C040 E4CB0C0C */  jal        func_00332F90
+    /* 27C1C0 0037C040 E4CB0C0C */  jal        RwStreamReadInt16
     /* 27C1C4 0037C044 1400058E */   lw        $a1, 0x14($s0)
     /* 27C1C8 0037C048 24004014 */  bnez       $v0, .L0037C0DC
     /* 27C1CC 0037C04C 4400A28F */   lw        $v0, 0x44($sp)
@@ -455,7 +455,7 @@ glabel RpGeometryStreamRead
     /* 27C1F8 0037C078 56F20D0C */  jal        RpGeometryLock
     /* 27C1FC 0037C07C FF0F0524 */   addiu     $a1, $zero, 0xFFF
     /* 27C200 0037C080 2012C426 */  addiu      $a0, $s6, %lo(D_00601220)
-    /* 27C204 0037C084 76E30C0C */  jal        func_00338DD8
+    /* 27C204 0037C084 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27C208 0037C088 2D282002 */   daddu     $a1, $s1, $zero
     /* 27C20C 0037C08C 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27C210 0037C090 05008010 */  beqz       $a0, .L0037C0A8
@@ -485,7 +485,7 @@ glabel RpGeometryStreamRead
     /* 27C264 0037C0E4 1400268E */  lw         $a2, 0x14($s1)
     /* 27C268 0037C0E8 1800D700 */  mult       $zero, $a2, $s7
     /* 27C26C 0037C0EC 12300000 */  mflo       $a2
-    /* 27C270 0037C0F0 E4CB0C0C */  jal        func_00332F90
+    /* 27C270 0037C0F0 E4CB0C0C */  jal        RwStreamReadInt16
     /* 27C274 0037C0F4 1800058E */   lw        $a1, 0x18($s0)
     /* 27C278 0037C0F8 25004054 */  bnel       $v0, $zero, .L0037C190
     /* 27C27C 0037C0FC 1800228E */   lw        $v0, 0x18($s1)
@@ -503,7 +503,7 @@ glabel RpGeometryStreamRead
     /* 27C2A8 0037C128 56F20D0C */  jal        RpGeometryLock
     /* 27C2AC 0037C12C FF0F0524 */   addiu     $a1, $zero, 0xFFF
     /* 27C2B0 0037C130 2012C426 */  addiu      $a0, $s6, %lo(D_00601220)
-    /* 27C2B4 0037C134 76E30C0C */  jal        func_00338DD8
+    /* 27C2B4 0037C134 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27C2B8 0037C138 2D282002 */   daddu     $a1, $s1, $zero
     /* 27C2BC 0037C13C 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27C2C0 0037C140 05008010 */  beqz       $a0, .L0037C158
@@ -564,7 +564,7 @@ glabel RpGeometryStreamRead
     /* 27C384 0037C204 8200133C */  lui        $s3, %hi(ourGlobals)
     /* 27C388 0037C208 6000043C */  lui        $a0, %hi(D_00601220)
     /* 27C38C 0037C20C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27C390 0037C210 76E30C0C */  jal        func_00338DD8
+    /* 27C390 0037C210 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27C394 0037C214 20128424 */   addiu     $a0, $a0, %lo(D_00601220)
     /* 27C398 0037C218 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27C39C 0037C21C 06008010 */  beqz       $a0, .L0037C238
@@ -633,7 +633,7 @@ glabel RpGeometryStreamRead
     /* 27C478 0037C2F8 8200133C */  lui        $s3, %hi(ourGlobals)
     /* 27C47C 0037C2FC 6000043C */  lui        $a0, %hi(D_00601220)
     /* 27C480 0037C300 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27C484 0037C304 76E30C0C */  jal        func_00338DD8
+    /* 27C484 0037C304 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27C488 0037C308 20128424 */   addiu     $a0, $a0, %lo(D_00601220)
     /* 27C48C 0037C30C 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27C490 0037C310 05008010 */  beqz       $a0, .L0037C328
@@ -669,7 +669,7 @@ glabel RpGeometryStreamRead
     /* 27C4F8 0037C378 2D286002 */  daddu      $a1, $s3, $zero
     /* 27C4FC 0037C37C 20125024 */  addiu      $s0, $v0, %lo(D_00601220)
     /* 27C500 0037C380 2D302002 */  daddu      $a2, $s1, $zero
-    /* 27C504 0037C384 B2E00C0C */  jal        func_003382C8
+    /* 27C504 0037C384 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 27C508 0037C388 2D200002 */   daddu     $a0, $s0, $zero
     /* 27C50C 0037C38C 26004014 */  bnez       $v0, .L0037C428
     /* 27C510 0037C390 00000000 */   nop
@@ -688,7 +688,7 @@ glabel RpGeometryStreamRead
     /* 27C540 0037C3C0 FF0F0524 */   addiu     $a1, $zero, 0xFFF
     /* 27C544 0037C3C4 8200133C */  lui        $s3, %hi(ourGlobals)
     /* 27C548 0037C3C8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 27C54C 0037C3CC 76E30C0C */  jal        func_00338DD8
+    /* 27C54C 0037C3CC 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27C550 0037C3D0 2D282002 */   daddu     $a1, $s1, $zero
     /* 27C554 0037C3D4 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27C558 0037C3D8 05008010 */  beqz       $a0, .L0037C3F0
@@ -733,7 +733,7 @@ glabel RpGeometryStreamRead
     /* 27C5E4 0037C464 FF0F0524 */   addiu     $a1, $zero, 0xFFF
     /* 27C5E8 0037C468 8200133C */  lui        $s3, %hi(ourGlobals)
     /* 27C5EC 0037C46C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 27C5F0 0037C470 76E30C0C */  jal        func_00338DD8
+    /* 27C5F0 0037C470 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27C5F4 0037C474 2D282002 */   daddu     $a1, $s1, $zero
     /* 27C5F8 0037C478 5C00248E */  lw         $a0, 0x5C($s1)
     /* 27C5FC 0037C47C 05008010 */  beqz       $a0, .L0037C494

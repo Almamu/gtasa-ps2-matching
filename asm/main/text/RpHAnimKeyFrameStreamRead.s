@@ -31,7 +31,7 @@ glabel RpHAnimKeyFrameStreamRead
   .L0039CB18:
     /* 29CC98 0039CB18 2D20C002 */  daddu      $a0, $s6, $zero
     /* 29CC9C 0039CB1C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 29CCA0 0039CB20 E4CB0C0C */  jal        func_00332F90
+    /* 29CCA0 0039CB20 E4CB0C0C */  jal        RwStreamReadInt16
     /* 29CCA4 0039CB24 20000624 */   addiu     $a2, $zero, 0x20
     /* 29CCA8 0039CB28 06004010 */  beqz       $v0, .L0039CB44
     /* 29CCAC 0039CB2C 2D20C002 */   daddu     $a0, $s6, $zero

@@ -22,7 +22,7 @@ glabel func_00388818
     /* 2889BC 0038883C 2D284000 */  daddu      $a1, $v0, $zero
     /* 2889C0 00388840 2D306000 */  daddu      $a2, $v1, $zero
     /* 2889C4 00388844 2D384001 */  daddu      $a3, $t2, $zero
-    /* 2889C8 00388848 42E20C0C */  jal        func_00338908
+    /* 2889C8 00388848 42E20C0C */  jal        _rwPluginRegistryAddPlugin
     /* 2889CC 0038884C 2D406001 */   daddu     $t0, $t3, $zero
     /* 2889D0 00388850 0000BFDF */  ld         $ra, 0x0($sp)
     /* 2889D4 00388854 0800E003 */  jr         $ra

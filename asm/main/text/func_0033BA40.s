@@ -108,7 +108,7 @@ glabel func_0033BA40
     /* 23BD24 0033BBA4 5400038E */   lw        $v1, 0x54($s0)
     /* 23BD28 0033BBA8 6000043C */  lui        $a0, %hi(D_00600400)
     /* 23BD2C 0033BBAC 2D286002 */  daddu      $a1, $s3, $zero
-    /* 23BD30 0033BBB0 92E10C0C */  jal        func_00338648
+    /* 23BD30 0033BBB0 92E10C0C */  jal        _rwPluginRegistrySkipDataChunks
     /* 23BD34 0033BBB4 00048424 */   addiu     $a0, $a0, %lo(D_00600400)
     /* 23BD38 0033BBB8 14180D0C */  jal        RwTextureSetMipmapping
     /* 23BD3C 0033BBBC 2D202002 */   daddu     $a0, $s1, $zero
@@ -130,7 +130,7 @@ glabel func_0033BA40
     /* 23BD74 0033BBF4 6000043C */  lui        $a0, %hi(D_00600400)
     /* 23BD78 0033BBF8 2D300002 */  daddu      $a2, $s0, $zero
     /* 23BD7C 0033BBFC 2D286002 */  daddu      $a1, $s3, $zero
-    /* 23BD80 0033BC00 B2E00C0C */  jal        func_003382C8
+    /* 23BD80 0033BC00 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 23BD84 0033BC04 00048424 */   addiu     $a0, $a0, %lo(D_00600400)
     /* 23BD88 0033BC08 0A800200 */  movz       $s0, $zero, $v0
     /* 23BD8C 0033BC0C 0B000010 */  b          .L0033BC3C

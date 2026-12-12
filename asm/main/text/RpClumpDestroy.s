@@ -21,7 +21,7 @@ glabel RpClumpDestroy
     /* 277E30 00377CB0 1000B47F */  sq         $s4, 0x10($sp)
     /* 277E34 00377CB4 2D284002 */  daddu      $a1, $s2, $zero
     /* 277E38 00377CB8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 277E3C 00377CBC 76E30C0C */  jal        func_00338DD8
+    /* 277E3C 00377CBC 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 277E40 00377CC0 08005126 */   addiu     $s1, $s2, 0x8
     /* 277E44 00377CC4 3800033C */  lui        $v1, %hi(func_0037A360)
     /* 277E48 00377CC8 0800428E */  lw         $v0, 0x8($s2)

@@ -1,92 +1,139 @@
-#include <rwcore.h>
+#include "batkreg.h"
 
-#include "babinary.h"
-#include "baerr.h"
-
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/batkbin.c#1 $";
-
-/* The _rwPluginRegistry stream functions' declarations come from rwplcore.h */
-
-RwInt32 _rwPluginRegistryAddPluginStream(RwPluginRegistry *reg, RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                         RwPluginDataChunkWriteCallBack writeCB,
-                                         RwPluginDataChunkGetSizeCallBack getSizeCB)
+RwInt32 _rwPluginRegistryAddPluginStream(RwPluginRegistry *registry, RwUInt32 pluginID,
+                                        RwPluginDataChunkReadCallBack readCB, RwPluginDataChunkWriteCallBack writeCB,
+                                        RwPluginDataChunkGetSizeCallBack getSizeCB)
 {
-    RwPluginRegEntry *entry = reg->firstRegEntry;
-
-    while (entry)
-    {
-        if (entry->pluginID == pluginID)
-        {
-            break;
-        }
-
+    RwPluginRegEntry *entry = registry->firstRegEntry;
+    while (entry && entry->pluginID != pluginID)
         entry = entry->nextRegEntry;
-    }
-
-    if (!entry)
+    if (entry)
     {
-        return -1;
+        entry->readCB = readCB;
+        entry->writeCB = writeCB;
+        entry->getSizeCB = getSizeCB;
+        return entry->offset;
     }
-
-    entry->readCB = readCB;
-    entry->writeCB = writeCB;
-    entry->getSizeCB = getSizeCB;
-
-    return entry->offset;
+    return -1;
 }
 
-RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *reg, RwUInt32 pluginID,
-                                           RwPluginDataChunkAlwaysCallBack alwaysCB)
+RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
+                                          RwPluginDataChunkAlwaysCallBack alwaysCB)
 {
-    RwPluginRegEntry *entry = reg->firstRegEntry;
-
-    while (entry)
-    {
-        if (entry->pluginID == pluginID)
-        {
-            break;
-        }
-
+    RwPluginRegEntry *entry = registry->firstRegEntry;
+    while (entry && entry->pluginID != pluginID)
         entry = entry->nextRegEntry;
-    }
-
-    if (!entry)
+    if (entry)
     {
-        return -1;
+        entry->alwaysCB = alwaysCB;
+        return entry->offset;
     }
-
-    entry->alwaysCB = alwaysCB;
-
-    return entry->offset;
+    return -1;
 }
 
-RwInt32 _rwPluginRegistryAddPlgnStrmRightsCB(RwPluginRegistry *reg, RwUInt32 pluginID,
-                                             RwPluginDataChunkRightsCallBack rightsCB)
+RwInt32 _rwPluginRegistryAddPlgnStrmRightsCB(RwPluginRegistry *registry, RwUInt32 pluginID,
+                                           RwPluginDataChunkRightsCallBack rightsCB)
 {
-    RwPluginRegEntry *entry = reg->firstRegEntry;
-
-    while (entry)
-    {
-        if (entry->pluginID == pluginID)
-        {
-            break;
-        }
-
+    RwPluginRegEntry *entry = registry->firstRegEntry;
+    while (entry && entry->pluginID != pluginID)
         entry = entry->nextRegEntry;
-    }
-
-    if (!entry)
+    if (entry)
     {
-        return -1;
+        entry->rightsCB = rightsCB;
+        return entry->offset;
     }
-
-    entry->rightsCB = rightsCB;
-
-    return entry->offset;
+    return -1;
 }
 
-/* Android also sets a ChunkError global when the extension chunk is missing; PC has no such store */
+enum
+{
+    rwPLUGINCHUNKHEADERSIZE = 12,
+    rwPLUGINCHUNKVERSION = 0x36003,
+    rwPLUGINCHUNKBUILD = 0xFFFF
+};
+
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwBool func_00333080(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version, RwUInt32 *build);
+
+static inline RwInt32 GetPluginDataSize(const RwPluginRegistry *registry, const void *object)
+{
+    RwInt32 total = 0;
+    const RwPluginRegEntry *entry = registry->firstRegEntry;
+    while (entry)
+    {
+        if (entry->getSizeCB)
+        {
+            RwInt32 length = entry->getSizeCB(object, entry->offset, entry->size);
+            if (length > 0)
+                total += rwPLUGINCHUNKHEADERSIZE + length;
+        }
+        entry = entry->nextRegEntry;
+    }
+    return total;
+}
+
+RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object)
+{
+    return GetPluginDataSize(registry, object);
+}
+
+const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream, const void *object)
+{
+    RwInt32 total = GetPluginDataSize(registry, object);
+    RwPluginRegEntry *entry;
+    if (!func_00332E50(stream, rwID_EXTENSION, total, rwPLUGINCHUNKVERSION, rwPLUGINCHUNKBUILD))
+        return NULL;
+
+    for (entry = registry->firstRegEntry; entry; entry = entry->nextRegEntry)
+    {
+        if (entry->getSizeCB && entry->writeCB)
+        {
+            RwInt32 length = entry->getSizeCB(object, entry->offset, entry->size);
+            if (length > 0)
+            {
+                if (!func_00332E50(stream, entry->pluginID, length, rwPLUGINCHUNKVERSION, rwPLUGINCHUNKBUILD))
+                    return NULL;
+                if (!entry->writeCB(stream, length, object, entry->offset, entry->size))
+                    return NULL;
+            }
+        }
+    }
+    return registry;
+}
+
+const RwPluginRegistry *_rwPluginRegistrySkipDataChunks(const RwPluginRegistry *registry, RwStream *stream)
+{
+    RwUInt32 remaining;
+    RwUInt32 length;
+    if (!RwStreamFindChunk(stream, rwID_EXTENSION, &remaining, NULL))
+        return NULL;
+
+    while (remaining)
+    {
+        if (!func_00333080(stream, NULL, &length, NULL, NULL))
+            return NULL;
+        if (!RwStreamSkip(stream, length))
+            return NULL;
+        remaining -= rwPLUGINCHUNKHEADERSIZE + length;
+    }
+    return registry;
+}
+
+const RwPluginRegistry *_rwPluginRegistryInvokeRights(const RwPluginRegistry *registry, RwUInt32 pluginID,
+                                               void *object, RwUInt32 extraData)
+{
+    RwPluginRegEntry *entry = registry->firstRegEntry;
+    while (entry && entry->pluginID != pluginID)
+        entry = entry->nextRegEntry;
+    if (entry && entry->rightsCB)
+    {
+        if (!entry->rightsCB(object, entry->offset, entry->size, extraData))
+            registry = NULL;
+        return registry;
+    }
+    return NULL;
+}
+
 const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *reg, RwStream *stream, void *object)
 {
     RwUInt32 length, version;
@@ -96,7 +143,7 @@ const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *
         return NULL;
     }
 
-    if ((version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION))
+    if ((version >= 0x34000) && (version <= rwPLUGINCHUNKVERSION))
     {
         {
             RwPluginRegEntry *entry;
@@ -105,7 +152,7 @@ const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *
             {
                 RwUInt32 readType, readLength;
 
-                if (!_rwStreamReadChunkHeader(stream, &readType, &readLength, NULL, NULL))
+                if (!func_00333080(stream, &readType, &readLength, NULL, NULL))
                 {
                     return NULL;
                 }
@@ -136,7 +183,7 @@ const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *
                     }
                 }
 
-                length -= readLength + rwCHUNKHEADERSIZE;
+                length -= readLength + rwPLUGINCHUNKHEADERSIZE;
             }
 
             entry = reg->firstRegEntry;
@@ -157,125 +204,6 @@ const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *
         return reg;
     }
 
-    RWERRORCORE((E_RW_BADVERSION));
+    SetRegistryError(0x80000004);
     return NULL;
-}
-
-const RwPluginRegistry *_rwPluginRegistryInvokeRights(const RwPluginRegistry *reg, RwUInt32 id, void *obj,
-                                                      RwUInt32 extraData)
-{
-    RwPluginRegEntry *entry = reg->firstRegEntry;
-
-    while (entry)
-    {
-        if (entry->pluginID == id)
-        {
-            if (entry->rightsCB)
-            {
-                if (!entry->rightsCB(obj, entry->offset, entry->size, extraData))
-                {
-                    return NULL;
-                }
-
-                return reg;
-            }
-
-            return NULL;
-        }
-
-        entry = entry->nextRegEntry;
-    }
-
-    return NULL;
-}
-
-RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *reg, const void *object)
-{
-    RwInt32 size = 0;
-    RwPluginRegEntry *entry = reg->firstRegEntry;
-
-    while (entry)
-    {
-        RwInt32 thisSize;
-
-        if (entry->getSizeCB)
-        {
-            thisSize = entry->getSizeCB(object, entry->offset, entry->size);
-
-            if (thisSize > 0)
-            {
-                size += (thisSize + rwCHUNKHEADERSIZE);
-            }
-        }
-
-        entry = entry->nextRegEntry;
-    }
-
-    return size;
-}
-
-const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *reg, RwStream *stream,
-                                                         const void *object)
-{
-    RwPluginRegEntry *entry;
-
-    if (!RwStreamWriteChunkHeader(stream, rwID_EXTENSION, _rwPluginRegistryGetSize(reg, object)))
-    {
-        return NULL;
-    }
-
-    entry = reg->firstRegEntry;
-    while (entry)
-    {
-        if (entry->getSizeCB && entry->writeCB)
-        {
-            RwInt32 size = entry->getSizeCB(object, entry->offset, entry->size);
-
-            if (size > 0)
-            {
-                if (!RwStreamWriteChunkHeader(stream, entry->pluginID, size))
-                {
-                    return NULL;
-                }
-
-                if (!entry->writeCB(stream, size, object, entry->offset, entry->size))
-                {
-                    return NULL;
-                }
-            }
-        }
-
-        entry = entry->nextRegEntry;
-    }
-
-    return reg;
-}
-
-const RwPluginRegistry *_rwPluginRegistrySkipDataChunks(const RwPluginRegistry *reg, RwStream *stream)
-{
-    RwUInt32 length;
-
-    if (!RwStreamFindChunk(stream, rwID_EXTENSION, &length, NULL))
-    {
-        return NULL;
-    }
-
-    while (length > 0)
-    {
-        RwUInt32 readLength;
-
-        if (!_rwStreamReadChunkHeader(stream, NULL, &readLength, NULL, NULL))
-        {
-            return NULL;
-        }
-
-        if (!RwStreamSkip(stream, readLength))
-        {
-            return NULL;
-        }
-
-        length -= readLength + rwCHUNKHEADERSIZE;
-    }
-
-    return reg;
 }

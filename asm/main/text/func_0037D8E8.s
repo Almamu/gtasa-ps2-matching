@@ -89,7 +89,7 @@ glabel func_0037D8E8
     /* 27DB94 0037DA14 130002B2 */  sdl        $v0, 0x13($s0)
     /* 27DB98 0037DA18 0C0002B6 */  sdr        $v0, 0xC($s0)
     /* 27DB9C 0037DA1C 140003AE */  sw         $v1, 0x14($s0)
-    /* 27DBA0 0037DA20 50E30C0C */  jal        func_00338D40
+    /* 27DBA0 0037DA20 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 27DBA4 0037DA24 2D880002 */   daddu     $s1, $s0, $zero
   .L0037DA28:
     /* 27DBA8 0037DA28 86002012 */  beqz       $s1, .L0037DC44
@@ -120,7 +120,7 @@ glabel func_0037D8E8
     /* 27DC0C 0037DA8C 18002496 */   lhu       $a0, 0x18($s1)
     /* 27DC10 0037DA90 6000043C */  lui        $a0, %hi(D_00601250)
     /* 27DC14 0037DA94 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27DC18 0037DA98 76E30C0C */  jal        func_00338DD8
+    /* 27DC18 0037DA98 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27DC1C 0037DA9C 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27DC20 0037DAA0 2D202002 */  daddu      $a0, $s1, $zero
     /* 27DC24 0037DAA4 48F80D0C */  jal        RpMaterialSetTexture
@@ -155,7 +155,7 @@ glabel func_0037D8E8
     /* 27DC8C 0037DB0C 18002496 */   lhu       $a0, 0x18($s1)
     /* 27DC90 0037DB10 6000043C */  lui        $a0, %hi(D_00601250)
     /* 27DC94 0037DB14 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27DC98 0037DB18 76E30C0C */  jal        func_00338DD8
+    /* 27DC98 0037DB18 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27DC9C 0037DB1C 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27DCA0 0037DB20 2D202002 */  daddu      $a0, $s1, $zero
     /* 27DCA4 0037DB24 48F80D0C */  jal        RpMaterialSetTexture
@@ -189,7 +189,7 @@ glabel func_0037D8E8
     /* 27DD08 0037DB88 C81180AF */  sw         $zero, %gp_rel(D_0066C3B8)($gp)
     /* 27DD0C 0037DB8C CC1180AF */  sw         $zero, %gp_rel(D_0066C3BC)($gp)
     /* 27DD10 0037DB90 2D200002 */  daddu      $a0, $s0, $zero
-    /* 27DD14 0037DB94 B2E00C0C */  jal        func_003382C8
+    /* 27DD14 0037DB94 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 27DD18 0037DB98 2D302002 */   daddu     $a2, $s1, $zero
     /* 27DD1C 0037DB9C 17004014 */  bnez       $v0, .L0037DBFC
     /* 27DD20 0037DBA0 C811858F */   lw        $a1, %gp_rel(D_0066C3B8)($gp)
@@ -198,7 +198,7 @@ glabel func_0037D8E8
     /* 27DD2C 0037DBAC 10006214 */  bne        $v1, $v0, .L0037DBF0
     /* 27DD30 0037DBB0 18002496 */   lhu       $a0, 0x18($s1)
     /* 27DD34 0037DBB4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 27DD38 0037DBB8 76E30C0C */  jal        func_00338DD8
+    /* 27DD38 0037DBB8 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27DD3C 0037DBBC 2D282002 */   daddu     $a1, $s1, $zero
     /* 27DD40 0037DBC0 2D202002 */  daddu      $a0, $s1, $zero
     /* 27DD44 0037DBC4 48F80D0C */  jal        RpMaterialSetTexture
@@ -220,7 +220,7 @@ glabel func_0037D8E8
     /* 27DD7C 0037DBFC 0400A010 */  beqz       $a1, .L0037DC10
     /* 27DD80 0037DC00 CC11878F */   lw        $a3, %gp_rel(D_0066C3BC)($gp)
     /* 27DD84 0037DC04 2D200002 */  daddu      $a0, $s0, $zero
-    /* 27DD88 0037DC08 DAE10C0C */  jal        func_00338768
+    /* 27DD88 0037DC08 DAE10C0C */  jal        _rwPluginRegistryInvokeRights
     /* 27DD8C 0037DC0C 2D302002 */   daddu     $a2, $s1, $zero
   .L0037DC10:
     /* 27DD90 0037DC10 0C000010 */  b          .L0037DC44

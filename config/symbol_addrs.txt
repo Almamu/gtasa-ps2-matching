@@ -195,6 +195,9 @@ Render__7CCloudsFv = 0x002EC330; // type:func
 RenderPreWorldFilter__Fv = 0x005132E0; // type:func (invented name)
 RenderEverythingBarRoads__9CRendererFv = 0x0026FBF0; // type:func
 RenderPostWorldFilter__Fv = 0x005138A0; // type:func (invented name)
+RenderSeaBedSegment__11CWaterLevelFiiffff = 0x00182280; // type:func
+RenderDetailedSeaBedSegment__11CWaterLevelFiiffff = 0x001824B0; // type:func
+RenderBoatWakes__11CWaterLevelFv = 0x001893C0; // type:func
 RenderWater__11CWaterLevelFv = 0x00182850; // type:func
 RenderStaticShadows__8CShadowsFv = 0x00117700; // type:func
 RenderStoredShadows__8CShadowsFv = 0x00116180; // type:func
@@ -612,6 +615,8 @@ CloseFile__Fi = 0x003D6D20; // type:func
 // RenderWare binary stream writers.
 RwStreamWriteReal = 0x00332EA8; // type:func
 RwStreamWriteInt16 = 0x00332F68; // type:func
+RwStreamReadInt16 = 0x00332F90; // type:func
+RwStreamReadInt32 = 0x00333030; // type:func
 
 // RenderWare shutdown and its retail cleanup callees.
 ShutdownRenderWare__5CGameFv = 0x00242AB0; // type:func
@@ -728,3 +733,28 @@ func_0048D520 = 0x0048D520; // type:func
 ADCWorldSectorConvertStrips = 0x0048D5E0; // type:func (invented name)
 func_0048D6A0 = 0x0048D6A0; // type:func
 ADCWorldSectorGetFlags = 0x0048D6C8; // type:func (invented name)
+
+// RenderWare toolkit plugin registry and binary streaming.
+_rwPluginRegistryReadDataChunks = 0x003382C8; // type:func
+_rwPluginRegistryAddPluginStream = 0x00338458; // type:func
+_rwPluginRegistryAddPlgnStrmlwysCB = 0x00338498; // type:func
+_rwPluginRegistryAddPlgnStrmRightsCB = 0x003384D0; // type:func
+_rwPluginRegistryWriteDataChunks = 0x00338508; // type:func
+_rwPluginRegistrySkipDataChunks = 0x00338648; // type:func
+_rwPluginRegistryGetSize = 0x003386F0; // type:func
+_rwPluginRegistryInvokeRights = 0x00338768; // type:func
+_rwPluginRegistryClose = 0x003387D8; // type:func
+_rwPluginRegistryAddPlugin = 0x00338908; // type:func
+_rwPluginRegistryOpen = 0x00338C68; // type:func
+RwPluginRegistrySetFreeListCreateParams = 0x00338CB8; // type:func
+_rwPluginRegistrySetStaticPluginsSize = 0x00338CC8; // type:func
+_rwPluginRegistryGetPluginOffset = 0x00338D10; // type:func
+_rwPluginRegistryInitObject = 0x00338D40; // type:func
+_rwPluginRegistryDeInitObject = 0x00338DD8; // type:func
+_rwPluginRegistryCopyObject = 0x00338E38; // type:func
+toolkitNonFLRegList = 0x00667934; // type:u32
+numRegToolkits = 0x00667938; // type:u32
+_rwPluginRegFreeListBlockSize = 0x0066793C; // type:s32
+_rwPluginRegListPreallocBlocks = 0x00667940; // type:s32
+toolkitRegEntries = 0x0066C230; // type:u32
+toolkitRegEntriesSpace = 0x00825038; // type:char

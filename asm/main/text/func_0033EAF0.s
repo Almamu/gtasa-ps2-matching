@@ -20,7 +20,7 @@ glabel RwEngineRegisterPlugin
     /* 23EC8C 0033EB0C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 23EC90 0033EB10 A0024424 */  addiu      $a0, $v0, %lo(D_006002A0)
     /* 23EC94 0033EB14 2D306000 */  daddu      $a2, $v1, $zero
-    /* 23EC98 0033EB18 42E20C0C */  jal        func_00338908
+    /* 23EC98 0033EB18 42E20C0C */  jal        _rwPluginRegistryAddPlugin
     /* 23EC9C 0033EB1C 2D480000 */   daddu     $t1, $zero, $zero
     /* 23ECA0 0033EB20 0000BFDF */  ld         $ra, 0x0($sp)
     /* 23ECA4 0033EB24 0800E003 */  jr         $ra

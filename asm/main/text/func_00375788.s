@@ -140,7 +140,7 @@ glabel func_00375788
     /* 275AF0 00375970 AE008012 */  beqz       $s4, .L00375C2C
     /* 275AF4 00375974 2D300002 */   daddu     $a2, $s0, $zero
     /* 275AF8 00375978 0800458E */  lw         $a1, 0x8($s2)
-    /* 275AFC 0037597C E4CB0C0C */  jal        func_00332F90
+    /* 275AFC 0037597C E4CB0C0C */  jal        RwStreamReadInt16
     /* 275B00 00375980 2D20E002 */   daddu     $a0, $s7, $zero
     /* 275B04 00375984 0AA00200 */  movz       $s4, $zero, $v0
     /* 275B08 00375988 A8008012 */  beqz       $s4, .L00375C2C
@@ -231,7 +231,7 @@ glabel func_00375788
     /* 275C48 00375AC8 2DA00000 */   daddu     $s4, $zero, $zero
     /* 275C4C 00375ACC 00000000 */  nop
   .L00375AD0:
-    /* 275C50 00375AD0 E4CB0C0C */  jal        func_00332F90
+    /* 275C50 00375AD0 E4CB0C0C */  jal        RwStreamReadInt16
     /* 275C54 00375AD4 2D300002 */   daddu     $a2, $s0, $zero
     /* 275C58 00375AD8 06004050 */  beql       $v0, $zero, .L00375AF4
     /* 275C5C 00375ADC 2DA00000 */   daddu     $s4, $zero, $zero
@@ -265,7 +265,7 @@ glabel func_00375788
     /* 275CC0 00375B40 3A008012 */  beqz       $s4, .L00375C2C
     /* 275CC4 00375B44 2D300002 */   daddu     $a2, $s0, $zero
     /* 275CC8 00375B48 0400458E */  lw         $a1, 0x4($s2)
-    /* 275CCC 00375B4C 0CCC0C0C */  jal        func_00333030
+    /* 275CCC 00375B4C 0CCC0C0C */  jal        RwStreamReadInt32
     /* 275CD0 00375B50 2D20E002 */   daddu     $a0, $s7, $zero
     /* 275CD4 00375B54 0AA00200 */  movz       $s4, $zero, $v0
     /* 275CD8 00375B58 34008012 */  beqz       $s4, .L00375C2C
@@ -305,13 +305,13 @@ glabel func_00375788
     /* 275D58 00375BD8 6000063C */   lui       $a2, %hi(D_00601290)
     /* 275D5C 00375BDC 2D284002 */  daddu      $a1, $s2, $zero
     /* 275D60 00375BE0 9012D024 */  addiu      $s0, $a2, %lo(D_00601290)
-    /* 275D64 00375BE4 50E30C0C */  jal        func_00338D40
+    /* 275D64 00375BE4 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 275D68 00375BE8 2D200002 */   daddu     $a0, $s0, $zero
     /* 275D6C 00375BEC 2D28E002 */  daddu      $a1, $s7, $zero
     /* 275D70 00375BF0 981180AF */  sw         $zero, %gp_rel(D_0066C388)($gp)
     /* 275D74 00375BF4 9C1180AF */  sw         $zero, %gp_rel(D_0066C38C)($gp)
     /* 275D78 00375BF8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 275D7C 00375BFC B2E00C0C */  jal        func_003382C8
+    /* 275D7C 00375BFC B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 275D80 00375C00 2D304002 */   daddu     $a2, $s2, $zero
     /* 275D84 00375C04 0AA00200 */  movz       $s4, $zero, $v0
     /* 275D88 00375C08 08008012 */  beqz       $s4, .L00375C2C
@@ -319,7 +319,7 @@ glabel func_00375788
     /* 275D90 00375C10 1200A010 */  beqz       $a1, .L00375C5C
     /* 275D94 00375C14 9C11878F */   lw        $a3, %gp_rel(D_0066C38C)($gp)
     /* 275D98 00375C18 2D200002 */  daddu      $a0, $s0, $zero
-    /* 275D9C 00375C1C DAE10C0C */  jal        func_00338768
+    /* 275D9C 00375C1C DAE10C0C */  jal        _rwPluginRegistryInvokeRights
     /* 275DA0 00375C20 2D304002 */   daddu     $a2, $s2, $zero
     /* 275DA4 00375C24 0E000010 */  b          .L00375C60
     /* 275DA8 00375C28 2D104002 */   daddu     $v0, $s2, $zero

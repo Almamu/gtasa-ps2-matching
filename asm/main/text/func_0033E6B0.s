@@ -39,7 +39,7 @@ glabel RwEngineStart
   .L0033E718:
     /* 23E898 0033E718 F0FF3026 */  addiu      $s0, $s1, -0x10
     /* 23E89C 0033E71C A0028424 */  addiu      $a0, $a0, %lo(D_006002A0)
-    /* 23E8A0 0033E720 50E30C0C */  jal        func_00338D40
+    /* 23E8A0 0033E720 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 23E8A4 0033E724 2D280002 */   daddu     $a1, $s0, $zero
     /* 23E8A8 0033E728 0D004050 */  beql       $v0, $zero, .L0033E760
     /* 23E8AC 0033E72C 0400228E */   lw        $v0, 0x4($s1)

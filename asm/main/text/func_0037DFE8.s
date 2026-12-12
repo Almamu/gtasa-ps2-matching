@@ -47,7 +47,7 @@ glabel RpMaterialCreate
     /* 27E1F0 0037E070 130002B2 */  sdl        $v0, 0x13($s0)
     /* 27E1F4 0037E074 0C0002B6 */  sdr        $v0, 0xC($s0)
     /* 27E1F8 0037E078 140003AE */  sw         $v1, 0x14($s0)
-    /* 27E1FC 0037E07C 50E30C0C */  jal        func_00338D40
+    /* 27E1FC 0037E07C 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 27E200 0037E080 2D280002 */   daddu     $a1, $s0, $zero
     /* 27E204 0037E084 02000010 */  b          .L0037E090
     /* 27E208 0037E088 2D100002 */   daddu     $v0, $s0, $zero

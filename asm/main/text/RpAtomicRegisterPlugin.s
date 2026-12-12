@@ -22,7 +22,7 @@ glabel RpAtomicRegisterPlugin
     /* 279E7C 00379CFC 2D284000 */  daddu      $a1, $v0, $zero
     /* 279E80 00379D00 2D306000 */  daddu      $a2, $v1, $zero
     /* 279E84 00379D04 2D384001 */  daddu      $a3, $t2, $zero
-    /* 279E88 00379D08 42E20C0C */  jal        func_00338908
+    /* 279E88 00379D08 42E20C0C */  jal        _rwPluginRegistryAddPlugin
     /* 279E8C 00379D0C 2D406001 */   daddu     $t0, $t3, $zero
     /* 279E90 00379D10 0000BFDF */  ld         $ra, 0x0($sp)
     /* 279E94 00379D14 0800E003 */  jr         $ra

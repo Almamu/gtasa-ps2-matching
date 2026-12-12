@@ -94,7 +94,7 @@ glabel func_00345E50
     /* 246108 00345F88 040046AC */  sw         $a2, 0x4($v0)
     /* 24610C 00345F8C 000066AC */  sw         $a2, 0x0($v1)
     /* 246110 00345F90 0C0007AE */  sw         $a3, 0xC($s0)
-    /* 246114 00345F94 50E30C0C */  jal        func_00338D40
+    /* 246114 00345F94 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 246118 00345F98 080007AE */   sw        $a3, 0x8($s0)
     /* 24611C 00345F9C 2D280002 */  daddu      $a1, $s0, $zero
   .L00345FA0:

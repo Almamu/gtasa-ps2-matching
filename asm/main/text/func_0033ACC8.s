@@ -44,7 +44,7 @@ glabel func_0033ACC8
     /* 23AEC4 0033AD44 2D282002 */   daddu     $a1, $s1, $zero
     /* 23AEC8 0033AD48 6000043C */  lui        $a0, %hi(D_00600288)
     /* 23AECC 0033AD4C 88028424 */  addiu      $a0, $a0, %lo(D_00600288)
-    /* 23AED0 0033AD50 B2E00C0C */  jal        func_003382C8
+    /* 23AED0 0033AD50 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 23AED4 0033AD54 2D300002 */   daddu     $a2, $s0, $zero
     /* 23AED8 0033AD58 1B004010 */  beqz       $v0, .L0033ADC8
     /* 23AEDC 0033AD5C 2D28A003 */   daddu     $a1, $sp, $zero

@@ -184,11 +184,11 @@ glabel RpWorldCreate
     /* 28950C 0038938C 000045AC */  sw         $a1, 0x0($v0)
   .L00389390:
     /* 289510 00389390 2D208002 */  daddu      $a0, $s4, $zero
-    /* 289514 00389394 50E30C0C */  jal        func_00338D40
+    /* 289514 00389394 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 289518 00389398 2D282002 */   daddu     $a1, $s1, $zero
     /* 28951C 0038939C 2D902002 */  daddu      $s2, $s1, $zero
     /* 289520 003893A0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 289524 003893A4 50E30C0C */  jal        func_00338D40
+    /* 289524 003893A4 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 289528 003893A8 2D20E002 */   daddu     $a0, $s7, $zero
     /* 28952C 003893AC 2DA80000 */  daddu      $s5, $zero, $zero
     /* 289530 003893B0 1C00308E */  lw         $s0, 0x1C($s1)

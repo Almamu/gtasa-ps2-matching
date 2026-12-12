@@ -19,7 +19,7 @@ glabel RpClumpRegisterPluginStream
     /* 279F88 00379E08 0000BFFF */  sd         $ra, 0x0($sp)
     /* 279F8C 00379E0C 08124424 */  addiu      $a0, $v0, %lo(D_00601208)
     /* 279F90 00379E10 2D306000 */  daddu      $a2, $v1, $zero
-    /* 279F94 00379E14 16E10C0C */  jal        func_00338458
+    /* 279F94 00379E14 16E10C0C */  jal        _rwPluginRegistryAddPluginStream
     /* 279F98 00379E18 2D382001 */   daddu     $a3, $t1, $zero
     /* 279F9C 00379E1C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 279FA0 00379E20 0800E003 */  jr         $ra

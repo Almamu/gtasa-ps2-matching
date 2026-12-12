@@ -1,6 +1,8 @@
 src: src/RenderWare/src/plcore/babinary.c
 compiler: ee-gcc2.95.3-136
 matched:
+- RwStreamReadInt16
+- RwStreamReadInt32
 - RwStreamWriteInt16
 - RwStreamWriteReal
 - func_00332E50

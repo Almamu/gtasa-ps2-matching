@@ -22,7 +22,7 @@ glabel RwTexDictionaryRegisterPlugin
     /* 246B14 00346994 2D284000 */  daddu      $a1, $v0, $zero
     /* 246B18 00346998 2D306000 */  daddu      $a2, $v1, $zero
     /* 246B1C 0034699C 2D384001 */  daddu      $a3, $t2, $zero
-    /* 246B20 003469A0 42E20C0C */  jal        func_00338908
+    /* 246B20 003469A0 42E20C0C */  jal        _rwPluginRegistryAddPlugin
     /* 246B24 003469A4 2D406001 */   daddu     $t0, $t3, $zero
     /* 246B28 003469A8 0000BFDF */  ld         $ra, 0x0($sp)
     /* 246B2C 003469AC 0800E003 */  jr         $ra

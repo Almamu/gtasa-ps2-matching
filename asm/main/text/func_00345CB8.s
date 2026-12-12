@@ -63,7 +63,7 @@ glabel func_00345CB8
     /* 245EF4 00345D74 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 245EF8 00345D78 2D200002 */   daddu     $a0, $s0, $zero
     /* 245EFC 00345D7C 18044426 */  addiu      $a0, $s2, %lo(D_00600418)
-    /* 245F00 00345D80 76E30C0C */  jal        func_00338DD8
+    /* 245F00 00345D80 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 245F04 00345D84 2D280002 */   daddu     $a1, $s0, $zero
     /* 245F08 00345D88 1400048E */  lw         $a0, 0x14($s0)
     /* 245F0C 00345D8C 2D280002 */  daddu      $a1, $s0, $zero

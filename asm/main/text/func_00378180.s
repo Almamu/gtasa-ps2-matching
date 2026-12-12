@@ -387,7 +387,7 @@ glabel RpClumpStreamWrite
     /* 278848 003786C8 6000043C */   lui       $a0, %hi(D_00601208)
     /* 27884C 003786CC 2D306002 */  daddu      $a2, $s3, $zero
     /* 278850 003786D0 2D288002 */  daddu      $a1, $s4, $zero
-    /* 278854 003786D4 42E10C0C */  jal        func_00338508
+    /* 278854 003786D4 42E10C0C */  jal        _rwPluginRegistryWriteDataChunks
     /* 278858 003786D8 08128424 */   addiu     $a0, $a0, %lo(D_00601208)
     /* 27885C 003786DC 0A980200 */  movz       $s3, $zero, $v0
     /* 278860 003786E0 02000010 */  b          .L003786EC
