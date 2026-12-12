@@ -1,3 +1,8 @@
 src: src/Game/Vehicles/Transmission.cpp
 matched:
 - CalculateGearForSimpleCar__13cTransmissionFfRUc
+- InitGearRatios__13cTransmissionFv
+constants:
+  InitGearRatios__13cTransmissionFv+0x68: 0x00664EBC
+  InitGearRatios__13cTransmissionFv+0xa8: 0x0066B3F4
+  InitGearRatios__13cTransmissionFv+0xc0: 0x0066B3F8

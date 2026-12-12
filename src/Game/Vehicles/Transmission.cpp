@@ -35,11 +35,13 @@ void cTransmission::InitGearRatios()
 
     memset(m_GearRatio, 0, sizeof(m_GearRatio));
 
-    float fGearFraction = 1.0f / (float)m_nNumberOfGears;
+    uint32 numberOfGears = m_nNumberOfGears;
+    const float fTotalGearFraction = 1.0f;
+    float fGearFraction = fTotalGearFraction / numberOfGears;
 
     // libGTASA's DWARF lists it before `this`: a function-local static (L60)
     static float FIRST_GEAR_EXTRA_VEL = 0.5f;
-    float fVelocityLostToFirstGear = FIRST_GEAR_EXTRA_VEL * m_fMaxVelocity * fGearFraction;
+    float fVelocityLostToFirstGear = m_fMaxVelocity * (FIRST_GEAR_EXTRA_VEL * fGearFraction);
     float fMaxVelocityForGears = m_fMaxVelocity - fVelocityLostToFirstGear;
 
     for (uint8 i = 1; i <= m_nNumberOfGears; i++)
@@ -47,14 +49,14 @@ void cTransmission::InitGearRatios()
         pGearRatio1 = &m_GearRatio[i];
         pGearRatio0 = &m_GearRatio[i - 1];
 
-        pGearRatio1->fMaxVelocity = i * fMaxVelocityForGears * fGearFraction + fVelocityLostToFirstGear;
+        pGearRatio1->fMaxVelocity = fVelocityLostToFirstGear + fMaxVelocityForGears * (fGearFraction * i);
 
         fIntermediate = pGearRatio1->fMaxVelocity - pGearRatio0->fMaxVelocity;
 
         if (i < m_nNumberOfGears)
         {
-            m_GearRatio[i + 1].fChangeDownVelocity = pGearRatio0->fMaxVelocity + fIntermediate * CHANGE_DOWN_RATIO;
-            pGearRatio1->fChangeUpVelocity = pGearRatio0->fMaxVelocity + fIntermediate * CHANGE_UP_RATIO;
+            m_GearRatio[i + 1].fChangeDownVelocity = pGearRatio0->fMaxVelocity + CHANGE_DOWN_RATIO * fIntermediate;
+            pGearRatio1->fChangeUpVelocity = pGearRatio0->fMaxVelocity + CHANGE_UP_RATIO * fIntermediate;
         }
         else
         {
