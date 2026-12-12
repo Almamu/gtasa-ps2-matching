@@ -45,18 +45,27 @@ struct jpeg_decompress_struct;
 typedef jpeg_compress_struct *j_compress_ptr;
 typedef jpeg_decompress_struct *j_decompress_ptr;
 
-// 0x84 bytes, from the frames of JPegCompressScreen and JPegDecompressToRaster
+// The PS2 jpeg_std_error at 0x0089F810 initializes fields through offset 0x88.
 struct jpeg_error_mgr
 {
     void (*error_exit)(j_common_ptr cinfo);
-    char pad4[0x10];
+    void (*emit_message)(j_common_ptr cinfo, int messageLevel);
+    void (*output_message)(j_common_ptr cinfo);
+    void (*format_message)(j_common_ptr cinfo, char *buffer);
+    void (*reset_error_mgr)(j_common_ptr cinfo);
     int msg_code;
     union
     {
         int i[8];
         char s[80];
     } msg_parm;
-    char pad68[0x1c];
+    int trace_level;
+    long num_warnings;
+    const char *const *jpeg_message_table;
+    int last_jpeg_message;
+    const char *const *addon_message_table;
+    int first_addon_message;
+    int last_addon_message;
 };
 
 struct jpeg_destination_mgr

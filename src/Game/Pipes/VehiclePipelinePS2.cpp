@@ -89,7 +89,74 @@ extern RxPipeline *D_0066C750;
 extern RxPipeline *D_0066C754;
 extern RwFrame *D_0066C760;
 extern RwFrame *D_0066C770;
-extern "C" void func_0089D100(RxPipeline **pMaterial, RxPipeline **pSpecularMaterial);
+extern PS2MaterialCluster D_00864680;
+extern PS2MaterialCluster D_00864690;
+extern PS2MaterialCluster D_008646A0;
+extern PS2MaterialCluster D_008646B0;
+extern PS2MaterialCluster D_008646C0;
+extern const RwUInt32 D_008A2CE0[];
+extern const RwUInt32 D_008A2D70[];
+extern const RwUInt32 vu_005CE630[];
+extern const RwUInt32 *D_006273F0[];
+
+static const RwUInt32 VEHICLE_ENV_MAP_MATERIAL_ID = 0x53F20087;
+static const RwUInt32 VEHICLE_SPECULAR_MATERIAL_ID = 0x53F2008B;
+
+RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipeline **pSpecularMaterial)
+{
+    // TODO(#672) Recover the original VU program table initializer.
+    D_006273F0[4] = vu_005CE630;
+    D_006273F0[5] = vu_005CE630;
+    D_006273F0[0] = vu_005CE630;
+    D_006273F0[1] = vu_005CE630;
+    D_006273F0[6] = vu_005CE630;
+    D_006273F0[7] = vu_005CE630;
+    D_006273F0[2] = vu_005CE630;
+    D_006273F0[3] = vu_005CE630;
+    D_006273F0[12] = vu_005CE630;
+    D_006273F0[13] = vu_005CE630;
+    D_006273F0[8] = vu_005CE630;
+    D_006273F0[9] = vu_005CE630;
+    D_006273F0[14] = vu_005CE630;
+    D_006273F0[15] = vu_005CE630;
+    D_006273F0[10] = vu_005CE630;
+    D_006273F0[11] = vu_005CE630;
+
+    memcpy(&D_00864680, &D_00601590, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00864680, VifUnpackCommand(VIF_UNPACK_V4_16));
+
+    memcpy(&D_00864690, &D_006015A0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00864690, VifUnpackCommand(VIF_UNPACK_V2_16));
+
+    memcpy(&D_008646A0, &D_006015A0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_008646A0, VifUnpackCommand(VIF_UNPACK_V4_16));
+
+    memcpy(&D_008646B0, &D_006015B0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_008646B0, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED), 16);
+
+    memcpy(&D_008646C0, &D_006015C0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_008646C0, VifUnpackCommand(VIF_UNPACK_V4_8));
+
+    PS2PipelineRegistration materialRegistration;
+    materialRegistration.pDefinition = D_008A2CE0;
+    materialRegistration.materialPipelineId = 0;
+    materialRegistration.pipelineId = VEHICLE_ENV_MAP_MATERIAL_ID;
+    materialRegistration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
+    materialRegistration.pPipeline = NULL;
+    RegisterPS2Pipeline(&materialRegistration);
+    RxPipeline *material = GetPS2Pipeline(VEHICLE_ENV_MAP_MATERIAL_ID);
+
+    PS2PipelineRegistration specularRegistration;
+    *pMaterial = material;
+    specularRegistration.pDefinition = D_008A2D70;
+    specularRegistration.materialPipelineId = 0;
+    specularRegistration.pipelineId = VEHICLE_SPECULAR_MATERIAL_ID;
+    specularRegistration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
+    specularRegistration.pPipeline = NULL;
+    RegisterPS2Pipeline(&specularRegistration);
+    *pSpecularMaterial = GetPS2Pipeline(VEHICLE_SPECULAR_MATERIAL_ID);
+    return material;
+}
 
 static const RwUInt32 VEHICLE_ENVMAP_PDS_PIPELINE_ID = 0x53F20086;
 
@@ -113,7 +180,7 @@ static inline RxPipeline *CreateEnvMapAtomicPipeline(RxPipeline *pMaterialPipeli
 
 RwBool CreateVehicleEnvMapPipeline()
 {
-    func_0089D100(&D_0066C74C, &D_0066C750);
+    CreateVehicleEnvMapMaterialPipelines(&D_0066C74C, &D_0066C750);
     if (!D_0066C74C || !D_0066C750)
         return FALSE;
 

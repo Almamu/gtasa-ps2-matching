@@ -1752,10 +1752,10 @@ glabel func_004D1080
     /* 3D2A88 004D2908 7000013C */  lui        $at, %hi(ScriptParams)
     /* 3D2A8C 004D290C 6200073C */  lui        $a3, %hi(D_00626410)
     /* 3D2A90 004D2910 B0E02594 */  lhu        $a1, %lo(ScriptParams)($at)
-    /* 3D2A94 004D2914 70138427 */  addiu      $a0, $gp, %gp_rel(D_0066C560)
+    /* 3D2A94 004D2914 70138427 */  addiu      $a0, $gp, %gp_rel(PS2Keyboard)
     /* 3D2A98 004D2918 01000624 */  addiu      $a2, $zero, 0x1
     /* 3D2A9C 004D291C 1064E724 */  addiu      $a3, $a3, %lo(D_00626410)
-    /* 3D2AA0 004D2920 2037120C */  jal        func_0048DC80
+    /* 3D2AA0 004D2920 2037120C */  jal        GetKeyDown__11CPCKeyboardFUsUcPc
     /* 3D2AA4 004D2924 2D980000 */   daddu     $s3, $zero, $zero
     /* 3D2AA8 004D2928 03004010 */  beqz       $v0, .L004D2938
     /* 3D2AAC 004D292C 00000000 */   nop
@@ -1774,10 +1774,10 @@ glabel func_004D1080
     /* 3D2AD8 004D2958 7000013C */  lui        $at, %hi(ScriptParams)
     /* 3D2ADC 004D295C 6200073C */  lui        $a3, %hi(D_00626420)
     /* 3D2AE0 004D2960 B0E02594 */  lhu        $a1, %lo(ScriptParams)($at)
-    /* 3D2AE4 004D2964 70138427 */  addiu      $a0, $gp, %gp_rel(D_0066C560)
+    /* 3D2AE4 004D2964 70138427 */  addiu      $a0, $gp, %gp_rel(PS2Keyboard)
     /* 3D2AE8 004D2968 01000624 */  addiu      $a2, $zero, 0x1
     /* 3D2AEC 004D296C 2064E724 */  addiu      $a3, $a3, %lo(D_00626420)
-    /* 3D2AF0 004D2970 1C37120C */  jal        func_0048DC70
+    /* 3D2AF0 004D2970 1C37120C */  jal        GetKeyJustDown__11CPCKeyboardFUsUcPc
     /* 3D2AF4 004D2974 2D980000 */   daddu     $s3, $zero, $zero
     /* 3D2AF8 004D2978 03004010 */  beqz       $v0, .L004D2988
     /* 3D2AFC 004D297C 00000000 */   nop

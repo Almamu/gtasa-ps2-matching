@@ -1,6 +1,7 @@
 src: src/Game/Pipes/VehiclePipelinePS2.cpp
 matched:
 - CreatePipe__19CVehiclePipelinePS2Fv
+- CreateVehicleEnvMapMaterialPipelines__FPP10RxPipelinePP10RxPipeline
 - CreateVehicleEnvMapPipeline__Fv
 - CreateVehicleMaterialPipeline__Fv
 - __ct__64CPool_LT_26CustomEnvMapPipeAtomicData_CM_26CustomEnvMapPipeAtomicData_GT_FiPCc

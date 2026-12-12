@@ -70,7 +70,7 @@ glabel func_00895200
     /* 7954 008952D4 2D880000 */  daddu      $s1, $zero, $zero
   .L008952D8:
     /* 7958 008952D8 0000A59E */  lwu        $a1, 0x0($s5)
-    /* 795C 008952DC 06BD140C */  jal        func_0052F418
+    /* 795C 008952DC 06BD140C */  jal        __muldi3
     /* 7960 008952E0 2D200002 */   daddu     $a0, $s0, $zero
     /* 7964 008952E4 32004464 */  daddiu     $a0, $v0, 0x32
     /* 7968 008952E8 24BD140C */  jal        __divdi3

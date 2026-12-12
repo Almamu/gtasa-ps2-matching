@@ -415,7 +415,7 @@ glabel func_003535D8
     /* 253D1C 00353B9C D001AA7F */  sq         $t2, 0x1D0($sp)
     /* 253D20 00353BA0 E001AB7F */  sq         $t3, 0x1E0($sp)
     /* 253D24 00353BA4 F001AD7F */  sq         $t5, 0x1F0($sp)
-    /* 253D28 00353BA8 06BD140C */  jal        func_0052F418
+    /* 253D28 00353BA8 06BD140C */  jal        __muldi3
     /* 253D2C 00353BAC 0002AE7F */   sq        $t6, 0x200($sp)
     /* 253D30 00353BB0 B001A87B */  lq         $t0, 0x1B0($sp)
     /* 253D34 00353BB4 78370200 */  dsll       $a2, $v0, 29
