@@ -2131,7 +2131,7 @@ glabel Render__12CPostEffectsFv
     /* 415B30 005159B0 7CD4848F */   lw        $a0, %gp_rel(D_0066866C)($gp)
     /* 415B34 005159B4 00000000 */  nop
   .L005159B8:
-    /* 415B38 005159B8 6C168293 */  lbu        $v0, %gp_rel(D_0066C85C)($gp)
+    /* 415B38 005159B8 6C168293 */  lbu        $v0, %gp_rel(m_bRainEnable__12CPostEffects)($gp)
     /* 415B3C 005159BC 04004014 */  bnez       $v0, .L005159D0
     /* 415B40 005159C0 00000000 */   nop
     /* 415B44 005159C4 8C16828F */  lw         $v0, %gp_rel(D_0066C87C)($gp)

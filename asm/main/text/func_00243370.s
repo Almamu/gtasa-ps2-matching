@@ -189,7 +189,7 @@ glabel func_00243370
     /* 143798 00243618 DCAB0E0C */  jal        Update__6CRopesFv
     /* 14379C 0024361C 00000000 */   nop
   .L00243620:
-    /* 1437A0 00243620 E849140C */  jal        func_005127A0
+    /* 1437A0 00243620 E849140C */  jal        Update__12CPostEffectsFv
     /* 1437A4 00243624 00000000 */   nop
     /* 1437A8 00243628 9CE0090C */  jal        Update__10CTimeCycleFv
     /* 1437AC 0024362C 00000000 */   nop
