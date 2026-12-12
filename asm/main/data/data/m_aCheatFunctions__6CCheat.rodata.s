@@ -88,7 +88,7 @@ dlabel m_aCheatFunctions__6CCheat
     /* 54A898 0064A718 00000000 */ .word 0x00000000
     /* 54A89C 0064A71C 00000000 */ .word 0x00000000
     /* 54A8A0 0064A720 00000000 */ .word 0x00000000
-    /* 54A8A4 0064A724 60FC5900 */ .word func_0059FC60
+    /* 54A8A4 0064A724 60FC5900 */ .word StaminaCheat__6CCheatFv
     /* 54A8A8 0064A728 E0FC5900 */ .word WeaponSkillsCheat__6CCheatFv
     /* 54A8AC 0064A72C B0FD5900 */ .word VehicleSkillsCheat__6CCheatFv
     /* 54A8B0 0064A730 10FE5900 */ .word ApacheCheat__6CCheatFv

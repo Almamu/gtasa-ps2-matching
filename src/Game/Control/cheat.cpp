@@ -257,23 +257,38 @@ uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
     0,
 };
 
-void CCheat::DoCheats()
-{
-    for (int32 i = 0; i < PAD_NUM_ASCII_KEYS; i++)
-    {
-        // RV: libGTASA inlines CPad::GetKeyJustDown here (inlined call at line 823; Android's
-        // `CPad::GetPad(0)->GetKeyJustDown(i)`), but PC's code calls no GetPad and indexes the key states with the int
-        // itself, where GetKeyJustDown(char) would truncate it: PC reads the states directly (Android's form: 37 bytes)
-        if (CPad::NewKeyState.kAscii[i] && !CPad::OldKeyState.kAscii[i])
-        {
-            AddToCheatString(i);
-        }
-    }
-}
-
-// The rest of the PS2's cheat.cpp is compiled for size (-O4), ResetCheats for speed: its loop is unrolled by 8 (0x59D340)
+// The PS2 checks the controller buttons in this order and records their cheat codes (0x59D080).
 #pragma optimize_for_size off
 #pragma dont_inline off
+void CCheat::DoCheats()
+{
+    if (CPad::GetPad(0)->ButtonTriangleJustDown())
+        AddToCheatString('T');
+    if (CPad::GetPad(0)->ButtonCircleJustDown())
+        AddToCheatString('C');
+    if (CPad::GetPad(0)->ButtonCrossJustDown())
+        AddToCheatString('X');
+    if (CPad::GetPad(0)->ButtonSquareJustDown())
+        AddToCheatString('S');
+    if (CPad::GetPad(0)->DPadUpJustDown())
+        AddToCheatString('U');
+    if (CPad::GetPad(0)->DPadDownJustDown())
+        AddToCheatString('D');
+    if (CPad::GetPad(0)->DPadLeftJustDown())
+        AddToCheatString('L');
+    if (CPad::GetPad(0)->DPadRightJustDown())
+        AddToCheatString('R');
+    if (CPad::GetPad(0)->LeftShoulder1JustDown())
+        AddToCheatString('1');
+    if (CPad::GetPad(0)->LeftShoulder2JustDown())
+        AddToCheatString('2');
+    if (CPad::GetPad(0)->RightShoulder1JustDown())
+        AddToCheatString('3');
+    if (CPad::GetPad(0)->RightShoulder2JustDown())
+        AddToCheatString('4');
+}
+
+// The PS2 unrolls this loop by eight in the same speed-optimized region (0x59D340).
 void CCheat::ResetCheats()
 {
     for (int32 i = 0; i < NUM_CHEATS; i++)
@@ -1178,7 +1193,8 @@ void CCheat::CountrysideInvasionCheat()
 
 void CCheat::StaminaCheat()
 {
-    CStats::SetStatValue(STAMINA, CHEAT_STAT_MAX);
+    // The stamina entry at 0x64A724 activates flag 91 through this wrapper.
+    ActivateCheat(91);
 }
 
 void CCheat::WeaponSkillsCheat()

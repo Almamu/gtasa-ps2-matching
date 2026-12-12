@@ -1224,17 +1224,17 @@ void CClouds::MovingFogInit()
     ms_mf.windVector.z = 0.0f;
 }
 
-float CClouds::MovingFog_GetFXIntensity()
+inline float CClouds::MovingFog_GetFXIntensity()
 {
     return CWeather::Foggyness_SF;
 }
 
-CVector CClouds::MovingFog_GetWind()
+inline CVector CClouds::MovingFog_GetWind()
 {
     return ms_mf.windVector;
 }
 
-Int32 CClouds::MovingFog_GetFirstFreeSlot()
+inline Int32 CClouds::MovingFog_GetFirstFreeSlot()
 {
     for (Int32 i = 0; i < NUM_MOVING_FOG; i++)
     {
@@ -1244,7 +1244,7 @@ Int32 CClouds::MovingFog_GetFirstFreeSlot()
     return -1;
 }
 
-void CClouds::MovingFog_Delete(Int32 id)
+inline void CClouds::MovingFog_Delete(Int32 id)
 {
     if (id < 0)
         id = 0;
@@ -1254,7 +1254,7 @@ void CClouds::MovingFog_Delete(Int32 id)
     ms_mf.bUsed[id] = false;
 }
 
-void CClouds::MovingFog_Create(CVector *pPos)
+inline void CClouds::MovingFog_Create(CVector *pPos)
 {
     Int32 i = MovingFog_GetFirstFreeSlot();
     if (i == -1)
@@ -1316,6 +1316,19 @@ void CClouds::MovingFog_Update()
     }
 }
 
+static inline void RenderMovingFogBatch(Int32 &numVertices, RwUInt32 transformFlags)
+{
+    if (numVertices > 0)
+    {
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, numVertices, NULL, transformFlags))
+        {
+            RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
+            RwIm3DEnd();
+        }
+        numVertices = 0;
+    }
+}
+
 void CClouds::MovingFogRender()
 {
     if (MovingFog_GetFXIntensity() == 0.0f)
@@ -1370,7 +1383,7 @@ void CClouds::MovingFogRender()
 
     Int32 n = 0;
 
-    // as many whole patches as the temp vertex buffer holds (2046 vertices), drawn each time it's full
+    // as many whole patches as the temp vertex buffer holds (510 vertices), drawn each time it's full
     Int32 maxImmediateModeVerticesAvailable = TEMPBUFFERVERTSIZE / NUM_MOVING_FOG_VERTICES * NUM_MOVING_FOG_VERTICES;
 
     const Int32 intensity = 132;
@@ -1398,16 +1411,18 @@ void CClouds::MovingFogRender()
             float width;
             float height;
 
-            width = s * 0.5f;
-            height = s * 0.5f;
+            width = s;
+            height = s;
+            width /= 2.0f;
+            height /= 2.0f;
 
-            up.x = camUp.x * height;
-            up.y = camUp.y * height;
-            up.z = camUp.z * height;
+            up.x = height * camUp.x;
+            up.y = height * camUp.y;
+            up.z = height * camUp.z;
 
-            right.x = camRight.x * width;
-            right.y = camRight.y * width;
-            right.z = camRight.z * width;
+            right.x = width * camRight.x;
+            right.y = width * camRight.y;
+            right.z = width * camRight.z;
 
             const Int32 a = ms_mf.fAlpha[c] * MovingFog_GetFXIntensity() * fgMovingFogAlphaFader;
 
@@ -1457,25 +1472,13 @@ void CClouds::MovingFogRender()
 
                 if (n == maxImmediateModeVerticesAvailable)
                 {
-                    if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
-                    {
-                        RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
-                        RwIm3DEnd();
-                    }
-                    n = 0;
+                    RenderMovingFogBatch(n, transformFlags);
                 }
             }
         }
     }
 
-    if (n > 0)
-    {
-        if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
-        {
-            RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
-            RwIm3DEnd();
-        }
-    }
+    RenderMovingFogBatch(n, transformFlags);
 
     CPostEffects::ImmediateModeRenderStatesReStore();
 

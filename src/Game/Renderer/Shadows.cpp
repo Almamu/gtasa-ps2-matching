@@ -761,10 +761,6 @@ void CShadows::StoreShadowForTree(CEntity *pTree)
 {
 }
 
-// PC starts with AreStencilShadowsEnabled, which Android and the PS2 (115e50) don't have, and the displacements' bracket closes after the half length
-// (-(Length * 0.5f) * sun) where Android's goes round the whole product: with a bracket round the product cl has a
-// bracket pseudo-instruction between each fmul and its fchs, which holds the x87 chain back in the scheduler and lets
-// the intensity's division in ahead of it (45 bytes).
 void CShadows::StoreShadowForPole(CEntity *pPole, float OffsetX, float OffsetY, float ShiftUp, float Length,
                                   float Width, UInt32 Number)
 {
@@ -787,14 +783,13 @@ void CShadows::StoreShadowForPole(CEntity *pPole, float OffsetX, float OffsetY, 
         ShadowPos.y += pPole->GetMatrix().GetForward().y * OffsetY + pPole->GetMatrix().GetRight().y * OffsetX;
         ShadowPos.z += ShiftUp;
 
-        DisplacementX = -(Length * 0.5f) * CTimeCycle::m_VectorToSun[CTimeCycle::m_CurrentStoredValue].x;
-        DisplacementY = -(Length * 0.5f) * CTimeCycle::m_VectorToSun[CTimeCycle::m_CurrentStoredValue].y;
+        DisplacementX = (Length * 0.5f) * -CTimeCycle::m_VectorToSun[CTimeCycle::m_CurrentStoredValue].x;
+        DisplacementY = (Length * 0.5f) * -CTimeCycle::m_VectorToSun[CTimeCycle::m_CurrentStoredValue].y;
         ShadowPos.x += DisplacementX;
         ShadowPos.y += DisplacementY;
 
-        StoreStaticShadow((u_native)pPole + Number + POLE_SHADOW_ID_OFFSET, SHAD_TYPE_DARK, gpPostShadowTex, &ShadowPos,
-                          DisplacementX,
-                          DisplacementY, CTimeCycle::m_fShadowSideX[CTimeCycle::m_CurrentStoredValue] * Width,
+        StoreStaticShadow((u_native)pPole + POLE_SHADOW_ID_OFFSET + Number, SHAD_TYPE_DARK, gpPostShadowTex, &ShadowPos,
+                          DisplacementX, DisplacementY, CTimeCycle::m_fShadowSideX[CTimeCycle::m_CurrentStoredValue] * Width,
                           CTimeCycle::m_fShadowSideY[CTimeCycle::m_CurrentStoredValue] * Width,
                           (Int16)(2 * ShadowStrength / 3), 0, 0, 0, 9.0f, 1.0f, STATIC_SHADOW_DEFAULT_DRAW_DIST, false,
                           0.0f);

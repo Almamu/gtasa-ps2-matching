@@ -778,7 +778,7 @@ glabel func_002FB4C0
     /* 1FC150 002FBFD0 210A2292 */  lbu        $v0, 0xA21($s1)
     /* 1FC154 002FBFD4 08004018 */  blez       $v0, .L002FBFF8
     /* 1FC158 002FBFD8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1FC15C 002FBFDC 78FD0B0C */  jal        func_002FF5E0
+    /* 1FC15C 002FBFDC 78FD0B0C */  jal        SendDownSwat__5CHeliFv
     /* 1FC160 002FBFE0 00000000 */   nop
     /* 1FC164 002FBFE4 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 1FC168 002FBFE8 1A000524 */  addiu      $a1, $zero, 0x1A

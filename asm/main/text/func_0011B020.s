@@ -332,7 +332,7 @@ glabel func_0011B020
     /* 1B638 0011B4B8 6000A427 */  addiu      $a0, $sp, 0x60
     /* 1B63C 0011B4BC 4000A527 */  addiu      $a1, $sp, 0x40
     /* 1B640 0011B4C0 0001A627 */  addiu      $a2, $sp, 0x100
-    /* 1B644 0011B4C4 2C130F0C */  jal        func_003C4CB0
+    /* 1B644 0011B4C4 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 1B648 0011B4C8 01000724 */   addiu     $a3, $zero, 0x1
     /* 1B64C 0011B4CC 2D102002 */  daddu      $v0, $s1, $zero
   .L0011B4D0:

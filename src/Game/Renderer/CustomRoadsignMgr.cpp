@@ -14,7 +14,6 @@
 // ROADSIGN_LINE_LENGTH, not included here) and the texture name's 10
 
 // in the reverse of the original's .bss order, as the precompiled header lays out the last defined first
-// PC only: Shutdown unlocks the charset's palette if this is set, but nothing in this build sets it
 // real name unknown: libGTASA's DWARF has a pLockedCharsetPalette (uint32 *) in this file; matched by use in Shutdown (was unk_c3ef8c)
 static RwUInt8 *pLockedCharsetPalette;
 
@@ -42,6 +41,7 @@ bool8 CCustomRoadsignMgr::Initialise()
     RwRaster *pCharsetRaster = RwTextureGetRaster(pCharsetTex);
 
     pLockedCharsetRaster = RwRasterLock(pCharsetRaster, 0, rwRASTERLOCKREAD);
+    pLockedCharsetPalette = RwRasterLockPalette(pCharsetRaster, rwRASTERLOCKREAD);
 
     return TRUE;
 }
@@ -857,6 +857,10 @@ static void getCharPXPY(uint8 letter, int32 *PX, int32 *PY)
         px = 2;
         py = 23;
         break;
+    case '_':
+        px = 0;
+        py = 26;
+        break;
     default:
         px = 0;
         py = 26;
@@ -867,8 +871,8 @@ static void getCharPXPY(uint8 letter, int32 *PX, int32 *PY)
     *PY = py;
 }
 
-static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharsetRaster, uint16 *pPalette1555,
-                             RwRaster *pPlateRaster)
+// The PS2 copies one 32-bit word per glyph row, using byte strides for both rasters (0x004FCC90).
+static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharsetRaster, RwRaster *pPlateRaster)
 {
     uint8 *pDestRaster = RwRasterLock(pPlateRaster, 0, rwRASTERLOCKWRITE | rwRASTERLOCKNOFETCH);
     if (!pDestRaster)
@@ -891,25 +895,32 @@ static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharse
         int32 PX = 1, PY = 1;
         getCharPXPY(TheText[LETTER], &PX, &PY);
 
-        uint8 *Src = pCharset + PY * ROADSIGN_CHAR_HEIGHT * ROADSIGN_CHARSET_STRIDE + PX * ROADSIGN_CHAR_BYTES;
-        uint8 *Dst = pDestRaster + LETTER * ROADSIGN_CHAR_BYTES;
+        const int32 charsetStride = 16;
+        const int32 glyphRowBytes = 4;
+        uint32 *Src = (uint32 *)(pCharset + PY * ROADSIGN_CHAR_HEIGHT * charsetStride + PX * glyphRowBytes);
+        uint32 *Dst = (uint32 *)(pDestRaster + LETTER * glyphRowBytes);
 
         for (int32 j = 0; j < ROADSIGN_CHAR_HEIGHT; j++)
         {
-            uint64 *_src64 = (uint64 *)Src;
-            uint64 *_dst64 = (uint64 *)Dst;
+            *Dst = *Src;
 
-            *_dst64++ = *_src64++;
-            *_dst64++ = *_src64++;
-            *_dst64++ = *_src64++;
-            *_dst64++ = *_src64++;
-
-            Src += srcStride;
-            Dst += dstStride;
+            Src = (uint32 *)((uint8 *)Src + srcStride);
+            Dst = (uint32 *)((uint8 *)Dst + dstStride);
         }
     }
 
     RwRasterUnlock(pPlateRaster);
+
+    const RwUInt8 *pPalette = pLockedCharsetPalette;
+    if (!pPalette)
+        return FALSE;
+
+    RwUInt8 *pDestPalette = RwRasterLockPalette(pPlateRaster, rwRASTERLOCKWRITE | rwRASTERLOCKNOFETCH);
+    if (!pDestPalette)
+        return FALSE;
+
+    memcpy(pDestPalette, pPalette, 16 * sizeof(RwRGBA));
+    RwRasterUnlockPalette(pPlateRaster);
 
     return TRUE;
 }
@@ -917,30 +928,37 @@ static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharse
 RwTexture *CCustomRoadsignMgr::CreateRoadsignTexture(char *PlateText, int32 numLettersInLine)
 {
     RwRaster *plateRaster;
-    const uint32 BPP = 32;
-    const uint32 flags = rwRASTERTYPETEXTURE | rwRASTERFORMAT8888;
+    const uint32 BPP = 4;
+    const uint32 flags = rwRASTERTYPETEXTURE | rwRASTERFORMAT8888 | rwRASTERFORMATPAL4;
 
     plateRaster = RwRasterCreate(numLettersInLine * ROADSIGN_CHAR_WIDTH, ROADSIGN_CHAR_HEIGHT, BPP, flags);
     if (!plateRaster)
+    {
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
+    }
 
     RwRaster *pCharsetRaster = RwTextureGetRaster(pCharsetTex);
     if (!pCharsetRaster)
     {
-        RwRasterDestroy(plateRaster);
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
     }
 
-    if (!drawPlateTextEE(PlateText, numLettersInLine, pCharsetRaster, NULL, plateRaster))
+    if (!drawPlateTextEE(PlateText, numLettersInLine, pCharsetRaster, plateRaster))
     {
-        RwRasterDestroy(plateRaster);
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
     }
 
     RwTexture *pTex = RwTextureCreate(plateRaster);
     if (!pTex)
     {
-        RwRasterDestroy(plateRaster);
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
     }
 
