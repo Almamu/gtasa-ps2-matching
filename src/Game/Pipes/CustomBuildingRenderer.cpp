@@ -81,7 +81,7 @@ RwBool CCustomBuildingRenderer::PluginAttach()
 
 // Real names unknown (invented): the PS2's material callbacks AtomicSetup uses. The first material with an effect
 // gives its effects (4bfd50); each material's pipeline is set up by its effects for the day and night pipeline or
-// not (4bfdb0, not written yet), its env map's by whether the geometry has normals
+// not (4bfdb0), its env map's by whether the geometry has normals
 RpMaterial *CustomBuildingGetMaterialEffectsCB(RpMaterial *pMaterial, void *pData)
 {
     if (RpMatFXMaterialGetEffects(pMaterial))
@@ -91,9 +91,60 @@ RpMaterial *CustomBuildingGetMaterialEffectsCB(RpMaterial *pMaterial, void *pDat
     }
     return pMaterial;
 }
-RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData);
 // whether the geometry being set up has normals (0x66C630). Name invented
 bool gbCustomBuildingGeometryHasNormals;
+
+extern "C" RpMaterial *func_0058AE90(RpMaterial *pMaterial);
+extern "C" RpMaterial *func_0058BC80(RpMaterial *pMaterial);
+extern "C" void func_0052AC90(RpMaterial *pMaterial, RwTexture *pTexture);
+extern "C" RwTexture *func_0052AD40(RpMaterial *pMaterial);
+extern "C" RpMaterial *func_0052AD70(RpMaterial *pMaterial);
+extern "C" void func_0052BF00(RpMaterial *pMaterial, RwTexture *pTexture);
+extern "C" RwTexture *func_0052BFB0(RpMaterial *pMaterial);
+extern "C" RpMaterial *func_0052BFE0(RpMaterial *pMaterial);
+
+RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData)
+{
+    uint8 useDayNightPipeline = (uint8)(uintptr_t)pData;
+
+    bool hasUVTransform = RpMatFXMaterialGetEffects(pMaterial) == rpMATFXEFFECTUVTRANSFORM;
+    if (hasUVTransform)
+    {
+        if (useDayNightPipeline)
+            func_0058AE90(pMaterial);
+        else
+            func_0058BC80(pMaterial);
+    }
+    else
+    {
+        bool hasEnvMap = RpMatFXMaterialGetEffects(pMaterial) == rpMATFXEFFECTENVMAP;
+        if (hasEnvMap)
+        {
+            if (useDayNightPipeline)
+            {
+                func_0052AC90(pMaterial, NULL);
+                if (func_0052AD40(pMaterial) && gbCustomBuildingGeometryHasNormals)
+                    func_0052AD70(pMaterial);
+                else
+                    CCustomBuildingDNPipeline::CustomPipeMaterialSetup(pMaterial);
+            }
+            else
+            {
+                func_0052BF00(pMaterial, NULL);
+                if (func_0052BFB0(pMaterial) && gbCustomBuildingGeometryHasNormals)
+                    func_0052BFE0(pMaterial);
+                else
+                    CCustomBuildingPipeline::CustomPipeMaterialSetup(pMaterial);
+            }
+        }
+        else if (useDayNightPipeline)
+            CCustomBuildingDNPipeline::CustomPipeMaterialSetup(pMaterial);
+        else
+            CCustomBuildingPipeline::CustomPipeMaterialSetup(pMaterial);
+    }
+
+    return pMaterial;
+}
 
 // The PS2's sets the materials' pipelines up before the atomic's (4bfef0), the day and night pipeline's for a geometry
 // with extra vertex colours
