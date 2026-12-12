@@ -210,8 +210,6 @@ extern RwInt32 MatFXWorldSectorDataOffset;
 static void *MatFXMaterialCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
 static RwStream *MatFXMaterialStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
                                          RwInt32 sizeInObject);
-static RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object,
-                                          RwInt32 offsetInObject, RwInt32 sizeInObject);
 static RwInt32 MatFXMaterialStreamGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
 
 static rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData);
@@ -443,93 +441,6 @@ static const MatFXEffectUnion *MatFXGetConstData(const RpMaterial *material, RpM
     }
 
     return NULL;
-}
-
-static RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object,
-                                          RwInt32 offsetInObject, RwInt32 sizeInObject)
-{
-    const RpMaterial *material;
-    const rpMatFXMaterialData *materialData;
-    RwUInt8 pass;
-    RwInt32 temp;
-
-    material = (const RpMaterial *)object;
-    materialData = *MATFXMATERIALGETCONSTDATA(material);
-
-    temp = materialData->flags;
-    if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
-        return NULL;
-
-    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
-    {
-        RpMatFXMaterialFlags effect;
-
-        effect = materialData->data[pass].flag;
-
-        if (!RwStreamWriteInt32(stream, (RwInt32 *)&effect, sizeof(RwInt32)))
-            return NULL;
-
-        switch (effect)
-        {
-        case rpMATFXEFFECTBUMPMAP:
-        {
-            const MatFXBumpMapData *bumpData;
-            RwReal coef;
-
-            bumpData = &materialData->data[pass].data.bumpMap;
-
-            coef = -bumpData->coef;
-            if (!RwStreamWriteReal(stream, &coef, sizeof(RwReal)))
-                return NULL;
-
-            if (!_rpMatFXStreamWriteTexture(stream, bumpData->texture))
-                return NULL;
-
-            if (!_rpMatFXStreamWriteTexture(stream, bumpData->bumpTexture))
-                return NULL;
-        }
-        break;
-        case rpMATFXEFFECTENVMAP:
-        {
-            const MatFXEnvMapData *envData;
-
-            envData = &materialData->data[pass].data.envMap;
-
-            if (!RwStreamWriteReal(stream, &envData->coef, sizeof(RwReal)))
-                return NULL;
-
-            temp = envData->useFrameBufferAlpha;
-            if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
-                return NULL;
-
-            if (!_rpMatFXStreamWriteTexture(stream, envData->texture))
-                return NULL;
-        }
-        break;
-        case rpMATFXEFFECTDUAL:
-        {
-            const MatFXDualData *dualData;
-
-            dualData = &materialData->data[pass].data.dual;
-
-            temp = dualData->srcBlendMode;
-            if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
-                return NULL;
-
-            temp = dualData->dstBlendMode;
-            if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
-                return NULL;
-
-            if (!_rpMatFXStreamWriteTexture(stream, dualData->texture))
-                return NULL;
-        }
-        break;
-        default:
-            break;
-        }
-    }
-
-    return stream;
 }
 
 /* Accepted as the original's: classes U and T, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2316). libGTASA's rows
