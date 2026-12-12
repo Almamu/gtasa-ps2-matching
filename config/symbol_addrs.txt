@@ -15,6 +15,10 @@ __ct__13CStoredShadowFv = 0x0011D0D0; // type:func
 
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
+
+// Glass pane and wind modifier array constructors.
+__ct__17CFallingGlassPaneFv = 0x00322840; // type:func
+__ct__13CWindModifierFv = 0x0039F140; // type:func
 InitialisePlatform__Fv = 0x00245820; // type:func
 
 // CWaterLevel startup constructs the render queue and water vertex arrays.
