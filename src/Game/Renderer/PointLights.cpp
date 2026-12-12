@@ -133,10 +133,11 @@ float CPointLights::GenerateLightsAffectingObject(const CVector *pCoors, float *
                                 DistScaled = Distance / Range;
                                 if (pPointLightsTotal)
                                 {
+                                    // The PS2 normalises each channel contribution before adding it (0x002A4018).
                                     Multiplier = 1.0f - DistScaled;
-                                    *pPointLightsTotal += Multiplier * aLights[Light].Red * (1.0f / 3.0f);
-                                    *pPointLightsTotal += Multiplier * aLights[Light].Green * (1.0f / 3.0f);
-                                    *pPointLightsTotal += Multiplier * aLights[Light].Blue * (1.0f / 3.0f);
+                                    *pPointLightsTotal += CMaths::MultNorm(1.0f / 3.0f, Multiplier * aLights[Light].Red);
+                                    *pPointLightsTotal += CMaths::MultNorm(1.0f / 3.0f, Multiplier * aLights[Light].Green);
+                                    *pPointLightsTotal += CMaths::MultNorm(1.0f / 3.0f, Multiplier * aLights[Light].Blue);
                                 }
 
                                 if (DistScaled < 0.5f)
