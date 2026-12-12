@@ -61,19 +61,19 @@ extern void RtAnimInterpolatorDestroy(RtAnimInterpolator *anim);
 
 RpHAnimAtomicGlobalVars RpHAnimAtomicGlobals;
 
-static RwInt32 _rpHAnimHierarchyFreeListBlockSize = 128;
-static RwInt32 _rpHAnimHierarchyFreeListPreallocBlocks = 1;
-static RwFreeList _rpHAnimHierarchyFreeList;
+extern RwInt32 _rpHAnimHierarchyFreeListBlockSize;
+extern RwInt32 _rpHAnimHierarchyFreeListPreallocBlocks;
+extern RwFreeList _rpHAnimHierarchyFreeList;
 
 static void *HAnimOpen(void *instance, RwInt32 offset, RwInt32 size);
 static void *HAnimClose(void *instance, RwInt32 offset, RwInt32 size);
 static void *HAnimConstructor(void *object, RwInt32 offset, RwInt32 size);
-static void *HAnimDestructor(void *object, RwInt32 offset, RwInt32 size);
-static void *HAnimCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
-static RwStream *HAnimWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
-                            RwInt32 sizeInObject);
-static RwStream *HAnimRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
-                           RwInt32 sizeInObject);
+extern void *func_0039EA30(void *object, RwInt32 offset, RwInt32 size);
+extern void *func_0039EB18(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
+extern RwStream *func_0039CC80(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
+                              RwInt32 sizeInObject);
+extern RwStream *func_0039CE08(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
+                              RwInt32 sizeInObject);
 static RwInt32 HAnimSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
 
 void RpHAnimHierarchySetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
@@ -91,14 +91,11 @@ RwBool RpHAnimPluginAttach(void)
         return FALSE;
 
     RpHAnimAtomicGlobals.engineOffset = RwFrameRegisterPlugin(sizeof(RpHAnimFrameExtension), rwID_HANIMPLUGIN,
-                                                              HAnimConstructor, HAnimDestructor, HAnimCopy);
+                                                              HAnimConstructor, func_0039EA30, func_0039EB18);
 
-    success = RwFrameRegisterPluginStream(rwID_HANIMPLUGIN, HAnimRead, HAnimWrite, HAnimSize);
+    success = RwFrameRegisterPluginStream(rwID_HANIMPLUGIN, func_0039CE08, func_0039CC80, HAnimSize);
 
-    if (success < 0 || RpHAnimAtomicGlobals.engineOffset < 0)
-        return FALSE;
-
-    return TRUE;
+    return success >= 0 && RpHAnimAtomicGlobals.engineOffset >= 0;
 }
 
 static void *HAnimOpen(void *instance, RwInt32 offset, RwInt32 size)

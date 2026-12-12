@@ -7,4 +7,11 @@ matched:
 - RpHAnimFrameSetID
 - RpHAnimHierarchyDetachFrameIndex
 - RpHAnimHierarchyGetMatrixArray
+- RpHAnimHierarchySetFreeListCreateParams
 - RpHAnimIDGetIndex
+- RpHAnimPluginAttach
+constants:
+  HAnimClose: 0x0039E9D8
+  HAnimConstructor: 0x0039EA10
+  HAnimOpen: 0x0039E908
+  HAnimSize: 0x0039EBE8
