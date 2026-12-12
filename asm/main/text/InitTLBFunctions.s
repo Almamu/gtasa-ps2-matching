@@ -28,9 +28,9 @@ glabel InitTLBFunctions
     /* 4453EC 0054526C F095A524 */  addiu      $a1, $a1, %lo(D_006295F0)
     /* 4453F0 00545270 7214150C */  jal        func_005451C8
     /* 4453F4 00545274 00508434 */   ori       $a0, $a0, (0x80075000 & 0xFFFF)
-    /* 4453F8 00545278 C8EE140C */  jal        func_0053BB20
+    /* 4453F8 00545278 C8EE140C */  jal        FlushCache
     /* 4453FC 0054527C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 445400 00545280 C8EE140C */  jal        func_0053BB20
+    /* 445400 00545280 C8EE140C */  jal        FlushCache
     /* 445404 00545284 02000424 */   addiu     $a0, $zero, 0x2
     /* 445408 00545288 0800048E */  lw         $a0, 0x8($s0)
     /* 44540C 0054528C 8814150C */  jal        func_00545220

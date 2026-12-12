@@ -44,7 +44,7 @@ glabel func_0089A010
     /* C70C 0089A08C 01000A24 */  addiu      $t2, $zero, 0x1
     /* C710 0089A090 C821150C */  jal        sceGsSetDefDBuff
     /* C714 0089A094 21204100 */   addu      $a0, $v0, $at
-    /* C718 0089A098 C8EE140C */  jal        func_0053BB20
+    /* C718 0089A098 C8EE140C */  jal        FlushCache
     /* C71C 0089A09C 2D200000 */   daddu     $a0, $zero, $zero
     /* C720 0089A0A0 9850220C */  jal        func_00894260
     /* C724 0089A0A4 00000000 */   nop

@@ -115,7 +115,7 @@ glabel func_008996B0
     /* BEBC 0089983C 6700013C */  lui        $at, (0x673140 >> 16)
     /* BEC0 00899840 2D200000 */  daddu      $a0, $zero, $zero
     /* BEC4 00899844 21084100 */  addu       $at, $v0, $at
-    /* BEC8 00899848 C8EE140C */  jal        func_0053BB20
+    /* BEC8 00899848 C8EE140C */  jal        FlushCache
     /* BECC 0089984C 403120FC */   sd        $zero, (0x673140 & 0xFFFF)($at)
     /* BED0 00899850 2D200000 */  daddu      $a0, $zero, $zero
     /* BED4 00899854 AC22150C */  jal        sceGsSyncPath
@@ -169,7 +169,7 @@ glabel func_008996B0
     /* BF94 00899914 8000A427 */   addiu     $a0, $sp, 0x80
     /* BF98 00899918 8836220C */  jal        func_0088DA20
     /* BF9C 0089991C 8000A427 */   addiu     $a0, $sp, 0x80
-    /* BFA0 00899920 C8EE140C */  jal        func_0053BB20
+    /* BFA0 00899920 C8EE140C */  jal        FlushCache
     /* BFA4 00899924 2D200000 */   daddu     $a0, $zero, $zero
     /* BFA8 00899928 2D200000 */  daddu      $a0, $zero, $zero
     /* BFAC 0089992C AC22150C */  jal        sceGsSyncPath
