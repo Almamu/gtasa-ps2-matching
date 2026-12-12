@@ -48,7 +48,7 @@ glabel func_003C0FC8
     /* 2C11D4 003C1054 0C004010 */  beqz       $v0, .L003C1088
     /* 2C11D8 003C1058 2D200002 */   daddu     $a0, $s0, $zero
     /* 2C11DC 003C105C 0C002526 */  addiu      $a1, $s1, 0xC
-    /* 2C11E0 003C1060 AACB0C0C */  jal        func_00332EA8
+    /* 2C11E0 003C1060 AACB0C0C */  jal        RwStreamWriteReal
     /* 2C11E4 003C1064 04000624 */   addiu     $a2, $zero, 0x4
     /* 2C11E8 003C1068 07004010 */  beqz       $v0, .L003C1088
     /* 2C11EC 003C106C 2D202002 */   daddu     $a0, $s1, $zero

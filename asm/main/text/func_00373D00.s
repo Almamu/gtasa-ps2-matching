@@ -57,14 +57,14 @@ glabel func_00373D00
     /* 273F30 00373DB0 11004010 */  beqz       $v0, .L00373DF8
     /* 273F34 00373DB4 00311200 */   sll       $a2, $s2, 4
     /* 273F38 00373DB8 1800058E */  lw         $a1, 0x18($s0)
-    /* 273F3C 00373DBC AACB0C0C */  jal        func_00332EA8
+    /* 273F3C 00373DBC AACB0C0C */  jal        RwStreamWriteReal
     /* 273F40 00373DC0 2D202002 */   daddu     $a0, $s1, $zero
     /* 273F44 00373DC4 14004010 */  beqz       $v0, .L00373E18
     /* 273F48 00373DC8 2D100000 */   daddu     $v0, $zero, $zero
     /* 273F4C 00373DCC 0000068E */  lw         $a2, 0x0($s0)
     /* 273F50 00373DD0 2D202002 */  daddu      $a0, $s1, $zero
     /* 273F54 00373DD4 0C00058E */  lw         $a1, 0xC($s0)
-    /* 273F58 00373DD8 AACB0C0C */  jal        func_00332EA8
+    /* 273F58 00373DD8 AACB0C0C */  jal        RwStreamWriteReal
     /* 273F5C 00373DDC 80310600 */   sll       $a2, $a2, 6
     /* 273F60 00373DE0 05004010 */  beqz       $v0, .L00373DF8
     /* 273F64 00373DE4 2D280002 */   daddu     $a1, $s0, $zero

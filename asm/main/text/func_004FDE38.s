@@ -45,7 +45,7 @@ glabel func_004FDE38
   .L004FDEB0:
     /* 3FE030 004FDEB0 2D208002 */  daddu      $a0, $s4, $zero
     /* 3FE034 004FDEB4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3FE038 004FDEB8 AACB0C0C */  jal        func_00332EA8
+    /* 3FE038 004FDEB8 AACB0C0C */  jal        RwStreamWriteReal
     /* 3FE03C 004FDEBC 1C000624 */   addiu     $a2, $zero, 0x1C
     /* 3FE040 004FDEC0 F3FF4010 */  beqz       $v0, .L004FDE90
     /* 3FE044 004FDEC4 2D208002 */   daddu     $a0, $s4, $zero
