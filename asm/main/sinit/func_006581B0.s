@@ -11,9 +11,9 @@ nonmatching func_006581B0, 0x20
 
 glabel func_006581B0
     /* 558330 006581B0 6800043C */  lui        $a0, %hi(D_006871A0)
-    /* 558334 006581B4 1300053C */  lui        $a1, %hi(func_00133850)
+    /* 558334 006581B4 1300053C */  lui        $a1, %hi(__ct__9CShotInfoFv)
     /* 558338 006581B8 A0718424 */  addiu      $a0, $a0, %lo(D_006871A0)
-    /* 55833C 006581BC 5038A524 */  addiu      $a1, $a1, %lo(func_00133850)
+    /* 55833C 006581BC 5038A524 */  addiu      $a1, $a1, %lo(__ct__9CShotInfoFv)
     /* 558340 006581C0 2D300000 */  daddu      $a2, $zero, $zero
     /* 558344 006581C4 2C000724 */  addiu      $a3, $zero, 0x2C
     /* 558348 006581C8 18591508 */  j          __construct_array

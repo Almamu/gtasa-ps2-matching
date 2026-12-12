@@ -32,6 +32,7 @@
 #pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
 CAEExplosionAudioEntity CExplosion::m_ExplosionAudioEntity;
+// The PS2 array initializer at 0x00658150 calls the empty element constructor.
 static CExplosion gaExplosion[MAX_EXPLOSIONS];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
