@@ -10892,6 +10892,7 @@ Foggyness__8CWeather = 0x0066BE44;
 Foggyness_SF__8CWeather = 0x0066BE48;
 ExtraSunnyness__8CWeather = 0x0066BE4C;
 UnderWaterness__8CWeather = 0x0066BE50;
+WaterDepth__8CWeather = 0x0066BE54;
 InTunnelness__8CWeather = 0x0066BE58;
 Rain__8CWeather = 0x0066BE5C;
 Sandstorm__8CWeather = 0x0066BE60;

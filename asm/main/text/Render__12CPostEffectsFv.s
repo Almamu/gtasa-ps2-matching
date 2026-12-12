@@ -2295,7 +2295,7 @@ glabel Render__12CPostEffectsFv
     /* 415D80 00515C00 ACD48293 */  lbu        $v0, %gp_rel(D_0066869C)($gp)
     /* 415D84 00515C04 0E004010 */  beqz       $v0, .L00515C40
     /* 415D88 00515C08 00000000 */   nop
-    /* 415D8C 00515C0C 640C82C7 */  lwc1       $f2, %gp_rel(D_0066BE54)($gp)
+    /* 415D8C 00515C0C 640C82C7 */  lwc1       $f2, %gp_rel(WaterDepth__8CWeather)($gp)
     /* 415D90 00515C10 B0D480C7 */  lwc1       $f0, %gp_rel(D_006686A0)($gp)
     /* 415D94 00515C14 36100046 */  c.le.s     $f2, $f0
     /* 415D98 00515C18 03000145 */  bc1t       .L00515C28

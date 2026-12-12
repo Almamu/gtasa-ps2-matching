@@ -125,6 +125,7 @@ matched:
 - Process_WheelCam__4CCamFRC7CVectorfff
 - Process__11CHandShakerFf
 - Process__4CCamFv
+- Process__7CCameraFv
 - Process__8CIdleCamFv
 - RandomiseABit__16CHeliCamSettingsFv
 - RenderMotionBlur__7CCameraFv
@@ -260,6 +261,7 @@ constants:
   CopyCameraMatrixToRWCam__7CCameraFb+0x200: 0x006654DC
   CopyCameraMatrixToRWCam__7CCameraFb+0x2bc: 0x006654E0
   DirectionIsLooking: 0x006652B4
+  DrunkRotation: 0x0066B70C
   Finalise_DW_CineyCams__4CCamFP7CVectorP7CVectorffff+0x184: 0x00663A70
   GetLookAtPositionOnTarget__8CIdleCamFP7CEntityP7CVector+0x64: 0x00665354
   GetLookOverShoulderPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector+0x114: 0x00663C40
@@ -507,6 +509,11 @@ constants:
   Process_WheelCam__4CCamFRC7CVectorfff+0x5b8: 0x00665434
   Process_WheelCam__4CCamFRC7CVectorfff+0xbac: 0x00663AFC
   Process__4CCamFv+0x360: 0x00663B4C
+  Process__7CCameraFv+0x684: 0x0066B7F4
+  Process__7CCameraFv+0xac0: 0x006654D8
+  Process__7CCameraFv+0x1400: 0x00663C7C
+  Process__7CCameraFv+0x1624: 0x00663C84
+  Process__7CCameraFv+0x17e0: 0x0066B7F8
   RotCamIfInFrontCar__4CCamFRC7CVectorf+0xbc: 0x00663C08
   RotCamIfInFrontCar__4CCamFRC7CVectorf+0x100: 0x00663C10
   SetColVarsVehicle__7CCameraFii+0x14: 0x0064CCB0
@@ -630,6 +637,15 @@ copies:
     CamControl__7CCameraFv+0x3d88: 0x00663B6C
     MakeAngleLessThan180__FRf+0x48: 0x00663B78
     Process_Rocket__4CCamFRC7CVectorfffb:0x258: 0x00663B7C
+  Process__7CCameraFv:
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f4: 0x00663C4C
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f8: 0x00663C50
+    CamControl__7CCameraFv+0x15bc: 0x00663BD0
+    CamControl__7CCameraFv+0x3d88: 0x00663C58
+    MakeAngleLessThan180__FRf+0x48: 0x00663C5C
+    Process_Cam_TwoPlayer_Separate_Cars__4CCamFv+0x324: 0x00663C80
+    Process__7CCameraFv:0x3f0: 0x00663C60
   RandomiseABit__16CHeliCamSettingsFv:
     ProcessShake__7CCameraFf+0xcc: 0x00663B1C
   RotCamIfInFrontCar__4CCamFRC7CVectorf:
