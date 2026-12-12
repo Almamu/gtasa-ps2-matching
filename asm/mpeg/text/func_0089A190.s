@@ -164,7 +164,7 @@ glabel func_0089A190
     /* CA40 0089A3C0 1869220C */  jal        switchThread
     /* CA44 0089A3C4 00000000 */   nop
   .L0089A3C8:
-    /* CA48 0089A3C8 0471220C */  jal        func_0089C410
+    /* CA48 0089A3C8 0471220C */  jal        videoDecIsFlushed
     /* CA4C 0089A3CC 2D206002 */   daddu     $a0, $s3, $zero
     /* CA50 0089A3D0 07004014 */  bnez       $v0, .L0089A3F0
     /* CA54 0089A3D4 2D206002 */   daddu     $a0, $s3, $zero

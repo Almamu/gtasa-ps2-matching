@@ -104,7 +104,7 @@ glabel func_008936B8
     /* 5EA0 00893820 600042AE */  sw         $v0, 0x60($s2)
     /* 5EA4 00893824 7A4D220C */  jal        func_008935E8
     /* 5EA8 00893828 C40043AE */   sw        $v1, 0xC4($s2)
-    /* 5EAC 0089382C FE50220C */  jal        func_008943F8
+    /* 5EAC 0089382C FE50220C */  jal        sceMpegReset
     /* 5EB0 00893830 2D206002 */   daddu     $a0, $s3, $zero
     /* 5EB4 00893834 A251220C */  jal        sceMpegClearRefBuff
     /* 5EB8 00893838 2D206002 */   daddu     $a0, $s3, $zero
