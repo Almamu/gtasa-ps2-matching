@@ -2615,79 +2615,38 @@ void CMirrors::BeforeMainRender()
         RwCameraSetZRaster(Scene.camera, pZBuffer);
 
         TheCamera.SetCameraUpForMirror();
-
-        // RV: libGTASA declares ClearColor as a CRGBA (DWARF line 5125; Android's CRGBA ClearColor(0, 0, 0, 255));
-        // declared so, it calls PC's out-of-line CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's function makes no such
-        // call, so PC's source didn't have it
         RwRGBA ClearColor = {0, 0, 0, 255};
+        RwCameraClear(Scene.camera, &ClearColor, rwCAMERACLEARIMAGE | rwCAMERACLEARZ);
 
-        if (AreStencilShadowsEnabled())
-            RwCameraClear(Scene.camera, &ClearColor, rwCAMERACLEARIMAGE | rwCAMERACLEARZ | rwCAMERACLEARSTENCIL);
-        else
-            RwCameraClear(Scene.camera, &ClearColor, rwCAMERACLEARIMAGE | rwCAMERACLEARZ);
-
-        if (!RsCameraBeginUpdate(Scene.camera))
-        {
-            return;
-        }
+        if (RsCameraBeginUpdate(Scene.camera))
         {
             bRenderingReflection = true;
             DefinedState();
-
             RenderScene();
 
-            CVisibilityPlugins::RenderWeaponPedsForPC();
-            CVisibilityPlugins::ResetWeaponPedsForPC();
-
             bRenderingReflection = false;
-
-            RwCameraEndUpdate(Scene.camera);
-
+            (RwCameraEndUpdate)(Scene.camera);  // the RenderWare function on PS2 (0x002FA4D8)
             RwCameraSetRaster(Scene.camera, OldRaster);
             RwCameraSetZRaster(Scene.camera, OldZRaster);
-
             TheCamera.RestoreCameraAfterMirror();
         }
     }
 }
 
-// the mirror's render target at medium effects quality and up, and the smaller one otherwise. Real names unknown:
-// Android has the literals
-#define MIRROR_BUFFER_WIDTH 1024  // real name unknown
-#define MIRROR_BUFFER_HEIGHT 512  // real name unknown
-#define MIRROR_BUFFER_LOW_WIDTH 512  // real name unknown
-#define MIRROR_BUFFER_LOW_HEIGHT 256  // real name unknown
+// Invented name. The PS2 pins the colour raster in the texture cache (0x002FA558).
+extern RwBool SetRasterCacheLock(RwRaster *raster, RwBool locked);
+
 void CMirrors::CreateBuffer()
 {
+    const int32 mirrorWidth = 512;
+    const int32 mirrorHeight = 256;
     if (pBuffer == NULL)
     {
-        Int32 depth = RwRasterGetDepth(RwCameraGetRaster(Scene.camera));
-
-        bool bBuffersAllocated = false;
-
-        if (g_fx.GetFxQuality() >= FX_QUALITY_MEDIUM)
-        {
-            pBuffer = RwRasterCreate(MIRROR_BUFFER_WIDTH, MIRROR_BUFFER_HEIGHT, depth, rwRASTERTYPECAMERATEXTURE);
-            if (pBuffer)
-            {
-                pZBuffer = RwRasterCreate(MIRROR_BUFFER_WIDTH, MIRROR_BUFFER_HEIGHT, depth, rwRASTERTYPEZBUFFER);
-                if (pZBuffer)
-                {
-                    bBuffersAllocated = true;
-                }
-                else
-                {
-                    RwRasterDestroy(pBuffer);
-                    pBuffer = NULL;
-                }
-            }
-        }
-
-        if (!bBuffersAllocated)
-        {
-            pBuffer = RwRasterCreate(MIRROR_BUFFER_LOW_WIDTH, MIRROR_BUFFER_LOW_HEIGHT, depth, rwRASTERTYPECAMERATEXTURE);
-            pZBuffer = RwRasterCreate(MIRROR_BUFFER_LOW_WIDTH, MIRROR_BUFFER_LOW_HEIGHT, depth, rwRASTERTYPEZBUFFER);
-        }
+        pBuffer = RwRasterCreate(mirrorWidth, mirrorHeight, RwRasterGetDepth(RwCameraGetRaster(Scene.camera)),
+                                 rwRASTERTYPECAMERATEXTURE | rwRASTERDONTALLOCATE);
+        SetRasterCacheLock(pBuffer, TRUE);
+        pZBuffer = RwRasterCreate(mirrorWidth, mirrorHeight, RwRasterGetDepth(RwCameraGetZRaster(Scene.camera)),
+                                  rwRASTERTYPEZBUFFER | rwRASTERDONTALLOCATE);
     }
 }
 

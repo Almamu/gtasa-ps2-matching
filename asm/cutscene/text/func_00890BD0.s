@@ -40,7 +40,7 @@ glabel func_00890BD0
     /* 32B4 00890C34 60004324 */   addiu     $v1, $v0, 0x60
     /* 32B8 00890C38 000060AC */  sw         $zero, 0x0($v1)
     /* 32BC 00890C3C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 32C0 00890C40 F6A30D0C */  jal        func_00368FD8
+    /* 32C0 00890C40 F6A30D0C */  jal        SetRasterCacheLock__FP8RwRasteri
     /* 32C4 00890C44 2D280000 */   daddu     $a1, $zero, $zero
     /* 32C8 00890C48 E40B0D0C */  jal        RwRasterDestroy
     /* 32CC 00890C4C 2D200002 */   daddu     $a0, $s0, $zero

@@ -113,7 +113,7 @@ glabel func_00246700
     /* 1469FC 0024687C 00000000 */   nop
     /* 146A00 00246880 A4AB0E0C */  jal        FlagPipelineLightsChanged__Fv
     /* 146A04 00246884 00000000 */   nop
-    /* 146A08 00246888 14E90B0C */  jal        func_002FA450
+    /* 146A08 00246888 14E90B0C */  jal        BeforeMainRender__8CMirrorsFv
     /* 146A0C 0024688C 00000000 */   nop
     /* 146A10 00246890 70168293 */  lbu        $v0, %gp_rel(D_0066C860)($gp)
     /* 146A14 00246894 22004010 */  beqz       $v0, .L00246920
@@ -241,7 +241,7 @@ glabel func_00246700
     /* 146BE4 00246A64 00000000 */   nop
     /* 146BE8 00246A68 64E90B0C */  jal        func_002FA590
     /* 146BEC 00246A6C 00000000 */   nop
-    /* 146BF0 00246A70 241B090C */  jal        func_00246C90
+    /* 146BF0 00246A70 241B090C */  jal        RenderScene__Fv
     /* 146BF4 00246A74 00000000 */   nop
     /* 146BF8 00246A78 D81B090C */  jal        EmptyMainFunction2__Fv
     /* 146BFC 00246A7C 00000000 */   nop
