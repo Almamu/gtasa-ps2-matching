@@ -292,3 +292,9 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
+
+// The FrontEndMenuManager static initializer calls this constructor at 0x00658EE4.
+__ct__12CMenuManagerFv = 0x00233470; // type:func
+
+// Camera::Process and the front-end constructor read the renderer scale.
+ms_lodDistScale__9CRenderer = 0x0066669C;
