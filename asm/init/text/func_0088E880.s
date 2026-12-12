@@ -62,7 +62,7 @@ glabel func_0088E880
     /* FC0 0088E940 00000000 */   nop
     /* FC4 0088E944 34FC050C */  jal        WaterLevelInitialise__11CWaterLevelFv
     /* FC8 0088E948 00000000 */   nop
-    /* FCC 0088E94C 64230F0C */  jal        func_003C8D90
+    /* FCC 0088E94C 64230F0C */  jal        InitialiseVehicleRendererPS2Texture__Fv
     /* FD0 0088E950 00000000 */   nop
     /* FD4 0088E954 F042023C */  lui        $v0, (0x42F00000 >> 16)
     /* FD8 0088E958 00608244 */  mtc1       $v0, $f12
