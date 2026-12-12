@@ -16,6 +16,7 @@ matched:
 - PrintChar__5CFontFffUc
 - PrintStringFromBottom__5CFontFffPc
 - PrintString__5CFontFffPc
+- ProcessCurrentString__5CFontFUcffPc
 - ProcessStringToDisplay__5CFontFffPc
 - RenderFontBuffer__5CFontFv
 - RenderFontBuffer__Fv
@@ -55,6 +56,7 @@ constants:
   LoadFontValues__5CFontFv+0x250: 0x005FEA40
   LoadFontValues__5CFontFv+0x274: 0x00666DF8
   ParseToken__5CFontFPcR5CRGBAUcPc+0x34: 0x0064D500
+  ProcessCurrentString__5CFontFUcffPc+0x374: 0x00666E10
   Shutdown__5CFontFv+0x50: 0x00666E00
   Shutdown__5CFontFv+0x60: 0x00666E08
   fontBuffer: 0x007C2670

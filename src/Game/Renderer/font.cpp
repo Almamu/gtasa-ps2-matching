@@ -213,15 +213,14 @@ float CFont::GetCharacterSizeFromScript(uint8 Character)
     return (fWidth + edge) * scale;
 }
 
-float CFont::GetCharacterSize(uint8 Character)
+// The PS2 only uses the sub-font remap in the inlined width lookup (0x002A7658).
+inline float CFont::GetCharacterSize(uint8 Character)
 {
     if (Character == '?')
         Character = 0;
 
     if (Details.ExtraFont)
         Character = FindSubFontCharacter(Character, Details.ExtraFont);
-    else
-        Character = RemapCharacterWithoutGraphic(Character);
 
     if (Details.Proportional)
         return ((float)Size[Details.Style].x[Character] + Details.EdgeAmount) * Details.ScaleX;
@@ -732,34 +731,27 @@ void CFont::ProcessStringToDisplay(float x, float y, char *pCharacters)
 // or '~', and the other two are tested first).
 Int16 CFont::ProcessCurrentString(bool8 PrintTheString, float x, float y, char *NewStringChars)
 {
-    char *pNewStringChars = NewStringChars;
-    char NewTempChars[256];  // a line's rest after a colour token is put back at its start
+    char *LineCharStart = NewStringChars;
+    char *pNewStringChars = LineCharStart;
+    Int16 NumberSpaces;
+    Int16 NumberLines;
     bool8 FirstWord;
-    Int16 NumberSpaces = 0;
-    float LastWordEndx;
-    char *LineCharStart;
-    float TempLengthTest;
-    float TempCoorx;
-    Int16 NumberLines = 0;
-    char PreviousColourTokenUsed;
-
+    char PreviousColourTokenUsed = 0;
     CRGBA original_colour = Details.Color;
-
     FirstWord = true;
-    // RV (#3296): libGTASA's location list starts PreviousColourTokenUsed at a constant 0 from +0x3c, which Android's
-    // initialiser reproduces under r15c, and so does an assignment after the colour copy. Its address goes to
-    // ParseToken, so cl 13 keeps the store where it's written: as an initialiser it's 716 bytes off from +0x11
-    PreviousColourTokenUsed = 0;
-    LastWordEndx = 0.0f;
-
-    float fCurrentX = 0.0f;
-    LineCharStart = pNewStringChars;
-    if (!Details.Centre && !Details.RightJustify)
-        fCurrentX = x;
-    else
+    NumberSpaces = 0;
+    NumberLines = 0;
+    float fCurrentX;
+    float fCurrentY;
+    float LastWordEndx = 0.0f;
+    char NewTempChars[256];  // a line's rest after a colour token is put back at its start
+    float TempLengthTest, TempCoorx;
+    if (Details.Centre || Details.RightJustify)
         fCurrentX = 0.0f;
+    else
+        fCurrentX = x;
 
-    float fCurrentY = y;
+    fCurrentY = y;
 
     while (*pNewStringChars != '\0' && *pNewStringChars)
     {
@@ -811,25 +803,26 @@ Int16 CFont::ProcessCurrentString(bool8 PrintTheString, float x, float y, char *
                 }
             }
             else
-                TempCoorx = x - fCurrentX * 0.5f;
+                TempCoorx = x - fCurrentX / 2.0f;
 
             NumberLines++;
             if (PrintTheString)
-                RenderString(TempCoorx, fCurrentY, LineCharStart, LastCharOfLine, PixelsToAdd);
-
-            if (PreviousColourTokenUsed)
             {
-                sprintf(gString, "~%c~", PreviousColourTokenUsed);
+                RenderString(TempCoorx, fCurrentY, LineCharStart, LastCharOfLine, PixelsToAdd);
+                if (PreviousColourTokenUsed)
+                {
+                    sprintf(gString, "~%c~", PreviousColourTokenUsed);
 
-                AsciiToGxtChar(gString, NewTempChars);
+                    AsciiToGxtChar(gString, NewTempChars);
 
-                if (NewLine)
-                    LastCharOfLine += 3;
+                    if (NewLine)
+                        LastCharOfLine += 3;
 
-                GxtCharStrcat(NewTempChars, LastCharOfLine);
-                pNewStringChars = NewTempChars;
+                    GxtCharStrcat(NewTempChars, LastCharOfLine);
+                    pNewStringChars = NewTempChars;
 
-                PreviousColourTokenUsed = 0;
+                    PreviousColourTokenUsed = 0;
+                }
             }
 
             NewLine = false;
@@ -862,7 +855,7 @@ Int16 CFont::ProcessCurrentString(bool8 PrintTheString, float x, float y, char *
                         TempCoorx = x - fCurrentX;
                 }
                 else
-                    TempCoorx = x - fCurrentX * 0.5f;
+                    TempCoorx = x - fCurrentX / 2.0f;
 
                 NumberLines++;
                 if (PrintTheString)
@@ -873,10 +866,7 @@ Int16 CFont::ProcessCurrentString(bool8 PrintTheString, float x, float y, char *
                 if (!FirstWord)
                     NumberSpaces++;
 
-                if (*pNewStringChars == '~')
-                {
-                }
-                else
+                if (*pNewStringChars != '~')
                 {
                     fCurrentX += GetCharacterSize(0);
                     pNewStringChars++;
