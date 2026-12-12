@@ -418,3 +418,12 @@ ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
 // The camera's roof query, called at 0x00222BD0.
 FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
+
+BuildingUVAMaterialSetPipeline__FP10RpMaterial = 0x0058BC80; // type:func (invented name)
+BuildingDNUVAInstanceTest__FP16RxPS2AllPipeData = 0x0058AA10; // type:func (invented name)
+BuildingDNUVAInstance__FP16RxPS2AllPipeData = 0x0058A0B0; // type:func (invented name)
+BuildingDNUVAPostMesh__FP16RxPS2AllPipeData = 0x0058AA20; // type:func (invented name)
+BuildingUVAInstanceTest__FP16RxPS2AllPipeData = 0x0058B800; // type:func (invented name)
+BuildingUVAInstance__FP16RxPS2AllPipeData = 0x0058AEC0; // type:func (invented name)
+BuildingUVAPostMesh__FP16RxPS2AllPipeData = 0x0058B810; // type:func (invented name)
+BuildingDNUVAMaterialSetPipeline__FP10RpMaterial = 0x0058AE90; // type:func (invented name)

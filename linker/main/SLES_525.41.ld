@@ -49970,7 +49970,9 @@ SECTIONS
         build/asm/main/data/data/D_00649684.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064968C.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A330.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064A344.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A3D0.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064A3E4.rodata.s.o(.rodata);
         build/asm/main/data/data/gfExplosionFrequencyVariations.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A420.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A4A0.rodata.s.o(.rodata);
