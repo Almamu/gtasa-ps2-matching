@@ -1,0 +1,8 @@
+src: src/RenderWare/src/plcore/resmem.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rwResHeapCalloc
+- _rwResHeapClose
+- _rwResHeapFree
+- _rwResHeapGetStats
+- _rwResHeapInit
