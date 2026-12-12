@@ -40,8 +40,13 @@ extern RwUInt32 D_0066C918;
 extern RwMatrix D_0086BE00;
 extern "C" RwMatrix *func_00335498(RwMatrix *out, const RwMatrix *in);
 
+extern RwFrame *D_0066C930;
+extern RwObject *D_0066C934;
+extern RwUInt32 D_0066C938;
+extern RwMatrix D_0086BE80;
 // Name invented. The material bridge uses this matrix to transform environment-map normals.
-RwFrame *GetBuildingDNEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
+template <RwFrame *&cachedFrame, RwObject *&cachedObject, RwUInt32 &cachedFrameId, RwMatrix &cachedMatrix>
+static inline void GetBuildingEnvMapViewMatrixCached(const BuildingPipelineObjectData *pData, RwFrame *&pViewFrame, RwMatrix &outMatrix)
 {
     RwObject *pObject;
     RwUInt32 renderFrame;
@@ -57,7 +62,7 @@ RwFrame *GetBuildingDNEnvMapViewMatrix(const BuildingPipelineObjectData *pData, 
     if (RwObjectGetType(pObject) != worldSectorType && (pClump = RpAtomicGetClump(reinterpret_cast<RpAtomic *>(pObject))))
         pObject = reinterpret_cast<RwObject *>(pClump);
 
-    if (pObject != D_0066C914 || pViewFrame != D_0066C910 || renderFrame != D_0066C918)
+    if (pObject != cachedObject || pViewFrame != cachedFrame || renderFrame != cachedFrameId)
     {
         const RwMatrix *pViewLTM = RwFrameGetLTM(pViewFrame);
         if (RwObjectGetType(pObject) != worldSectorType)
@@ -69,25 +74,37 @@ RwFrame *GetBuildingDNEnvMapViewMatrix(const BuildingPipelineObjectData *pData, 
                 pObjectLTM = RwFrameGetLTM(RpClumpGetFrame(pClump));
             else
                 pObjectLTM = RwFrameGetLTM(RpAtomicGetFrame(pObject));
-            RwMatrixMultiply(&D_0086BE00, pObjectLTM, &inverse);
+            RwMatrixMultiply(&cachedMatrix, pObjectLTM, &inverse);
         }
         else
         {
-            RwMatrixInvert(&D_0086BE00, pViewLTM);
+            RwMatrixInvert(&cachedMatrix, pViewLTM);
         }
 
-        if ((D_0086BE00.flags & rwMATRIXTYPEMASK) != rwMATRIXTYPEORTHONORMAL)
-            func_00335498(&D_0086BE00, &D_0086BE00);
+        if ((cachedMatrix.flags & rwMATRIXTYPEMASK) != rwMATRIXTYPEORTHONORMAL)
+            func_00335498(&cachedMatrix, &cachedMatrix);
 
         if (pClump)
-            D_0066C914 = reinterpret_cast<RwObject *>(pClump);
+            cachedObject = reinterpret_cast<RwObject *>(pClump);
         else
-            D_0066C914 = pObject;
-        D_0066C918 = renderFrame;
-        D_0066C910 = pViewFrame;
+            cachedObject = pObject;
+        cachedFrameId = renderFrame;
+        cachedFrame = pViewFrame;
     }
 
-    *pMatrix = D_0086BE00;
+    outMatrix = cachedMatrix;
+}
+
+
+RwFrame *GetBuildingDNEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
+{
+    GetBuildingEnvMapViewMatrixCached<D_0066C910, D_0066C914, D_0066C918, D_0086BE00>(pData, pViewFrame, *pMatrix);
+    return pViewFrame;
+}
+
+RwFrame *GetBuildingEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
+{
+    GetBuildingEnvMapViewMatrixCached<D_0066C930, D_0066C934, D_0066C938, D_0086BE80>(pData, pViewFrame, *pMatrix);
     return pViewFrame;
 }
 
@@ -138,4 +155,42 @@ RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial)
     if (pData)
         return pData->pEnvTexture;
     return NULL;
+}
+
+struct BuildingMatFXEnvMapData
+{
+    RwFrame *frame;
+    RwTexture *texture;
+};
+
+extern RwInt32 MatFXMaterialDataOffset;
+
+static inline void SetBuildingEnvMapTextureForMaterial(RpMaterial *pMaterial, RwTexture *pTexture)
+{
+    CustomEnvMapPipeMaterialData *pData = CCustomCarEnvMapPipeline::DuplicateCustomEnvMapPipeMaterialData(ENVMAPPIPEDATAPTRPTR(pMaterial));
+    if (pData)
+    {
+        if (!pTexture)
+            pData->pEnvTexture = pMaterial
+                ? (*RWPLUGINOFFSET(BuildingMatFXEnvMapData *, pMaterial, MatFXMaterialDataOffset))->texture : NULL;
+        else
+            pData->pEnvTexture = pTexture;
+        RwTexture *pEnvTexture = pData->pEnvTexture;
+        if (pEnvTexture)
+        {
+            RwTextureSetAddressing(pEnvTexture, rwTEXTUREADDRESSWRAP);
+            RwTextureSetFilterMode(pEnvTexture, rwFILTERLINEAR);
+        }
+    }
+}
+
+
+void SetBuildingDNEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture)
+{
+    SetBuildingEnvMapTextureForMaterial(pMaterial, pTexture);
+}
+
+void SetBuildingEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture)
+{
+    SetBuildingEnvMapTextureForMaterial(pMaterial, pTexture);
 }

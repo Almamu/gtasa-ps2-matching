@@ -97,10 +97,10 @@ bool gbCustomBuildingGeometryHasNormals;
 
 RpMaterial *BuildingDNUVAMaterialSetPipeline(RpMaterial *pMaterial);
 RpMaterial *BuildingUVAMaterialSetPipeline(RpMaterial *pMaterial);
-extern "C" void func_0052AC90(RpMaterial *pMaterial, RwTexture *pTexture);
+void SetBuildingDNEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture);
 RwTexture *GetBuildingDNEnvMapTexture(RpMaterial *pMaterial);
 RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial);
-extern "C" void func_0052BF00(RpMaterial *pMaterial, RwTexture *pTexture);
+void SetBuildingEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture);
 RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial);
 extern RxPipeline *D_0066C91C;
 
@@ -135,7 +135,7 @@ RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData)
         {
             if (useDayNightPipeline)
             {
-                func_0052AC90(pMaterial, NULL);
+                SetBuildingDNEnvMapTexture(pMaterial, NULL);
                 if (GetBuildingDNEnvMapTexture(pMaterial) && gbCustomBuildingGeometryHasNormals)
                     BuildingDNEnvMapMaterialSetPipeline(pMaterial);
                 else
@@ -143,7 +143,7 @@ RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData)
             }
             else
             {
-                func_0052BF00(pMaterial, NULL);
+                SetBuildingEnvMapTexture(pMaterial, NULL);
                 if (GetBuildingEnvMapTexture(pMaterial) && gbCustomBuildingGeometryHasNormals)
                     BuildingEnvMapMaterialSetPipeline(pMaterial);
                 else

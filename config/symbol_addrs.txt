@@ -697,6 +697,9 @@ BuildingEnvMapInstance__FP16RxPS2AllPipeData = 0x0052AFF0; // type:func (invente
 GetBuildingDNEnvMapTexture__FP10RpMaterial = 0x0052AD40; // type:func (invented name)
 BuildingDNEnvMapMaterialSetPipeline__FP10RpMaterial = 0x0052AD70; // type:func (invented name)
 GetBuildingEnvMapTexture__FP10RpMaterial = 0x0052BFB0; // type:func (invented name)
+SetBuildingDNEnvMapTexture__FP10RpMaterialP9RwTexture = 0x0052AC90; // type:func (invented name)
+SetBuildingEnvMapTexture__FP10RpMaterialP9RwTexture = 0x0052BF00; // type:func (invented name)
+GetBuildingEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag = 0x0052ADA0; // type:func (invented name)
 
 // Bridge queries called by the entity light and player updates, respectively.
 ShouldLightsBeFlashing__7CBridgeFv = 0x00322870; // type:func
