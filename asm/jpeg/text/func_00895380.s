@@ -47,19 +47,19 @@ glabel jpeg_set_defaults__FP20jpeg_compress_struct
     /* 7A80 00895400 2D280000 */  daddu      $a1, $zero, $zero
     /* 7A84 00895404 C024C624 */  addiu      $a2, $a2, %lo(D_008A24C0)
     /* 7A88 00895408 32000724 */  addiu      $a3, $zero, 0x32
-    /* 7A8C 0089540C 8054220C */  jal        func_00895200
+    /* 7A8C 0089540C 8054220C */  jal        jpeg_add_quant_table
     /* 7A90 00895410 01000824 */   addiu     $t0, $zero, 0x1
     /* 7A94 00895414 01000524 */  addiu      $a1, $zero, 0x1
     /* 7A98 00895418 8A00063C */  lui        $a2, %hi(D_008A25C0)
     /* 7A9C 0089541C 2D202002 */  daddu      $a0, $s1, $zero
     /* 7AA0 00895420 C025C624 */  addiu      $a2, $a2, %lo(D_008A25C0)
     /* 7AA4 00895424 32000724 */  addiu      $a3, $zero, 0x32
-    /* 7AA8 00895428 8054220C */  jal        func_00895200
+    /* 7AA8 00895428 8054220C */  jal        jpeg_add_quant_table
     /* 7AAC 0089542C 2D40A000 */   daddu     $t0, $a1, $zero
     /* 7AB0 00895430 5800228E */  lw         $v0, 0x58($s1)
     /* 7AB4 00895434 04004014 */  bnez       $v0, .L00895448
     /* 7AB8 00895438 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7ABC 0089543C 7454220C */  jal        func_008951D0
+    /* 7ABC 0089543C 7454220C */  jal        jpeg_alloc_huff_table
     /* 7AC0 00895440 00000000 */   nop
     /* 7AC4 00895444 580022AE */  sw         $v0, 0x58($s1)
   .L00895448:
@@ -119,7 +119,7 @@ glabel jpeg_set_defaults__FP20jpeg_compress_struct
     /* 7B90 00895510 6800228E */  lw         $v0, 0x68($s1)
     /* 7B94 00895514 04004014 */  bnez       $v0, .L00895528
     /* 7B98 00895518 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7B9C 0089551C 7454220C */  jal        func_008951D0
+    /* 7B9C 0089551C 7454220C */  jal        jpeg_alloc_huff_table
     /* 7BA0 00895520 00000000 */   nop
     /* 7BA4 00895524 680022AE */  sw         $v0, 0x68($s1)
   .L00895528:
@@ -179,7 +179,7 @@ glabel jpeg_set_defaults__FP20jpeg_compress_struct
     /* 7C70 008955F0 5C00228E */  lw         $v0, 0x5C($s1)
     /* 7C74 008955F4 04004014 */  bnez       $v0, .L00895608
     /* 7C78 008955F8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7C7C 008955FC 7454220C */  jal        func_008951D0
+    /* 7C7C 008955FC 7454220C */  jal        jpeg_alloc_huff_table
     /* 7C80 00895600 00000000 */   nop
     /* 7C84 00895604 5C0022AE */  sw         $v0, 0x5C($s1)
   .L00895608:
@@ -239,7 +239,7 @@ glabel jpeg_set_defaults__FP20jpeg_compress_struct
     /* 7D50 008956D0 6C00228E */  lw         $v0, 0x6C($s1)
     /* 7D54 008956D4 04004014 */  bnez       $v0, .L008956E8
     /* 7D58 008956D8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7D5C 008956DC 7454220C */  jal        func_008951D0
+    /* 7D5C 008956DC 7454220C */  jal        jpeg_alloc_huff_table
     /* 7D60 008956E0 00000000 */   nop
     /* 7D64 008956E4 6C0022AE */  sw         $v0, 0x6C($s1)
   .L008956E8:

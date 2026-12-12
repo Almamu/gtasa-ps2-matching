@@ -114,7 +114,7 @@ glabel func_0089C9A0
     /* F194 0089CB14 9000428C */  lw         $v0, 0x90($v0)
     /* F198 0089CB18 05004014 */  bnez       $v0, .L0089CB30
     /* F19C 0089CB1C 2D20A002 */   daddu     $a0, $s5, $zero
-    /* F1A0 0089CB20 6854220C */  jal        func_008951A0
+    /* F1A0 0089CB20 6854220C */  jal        jpeg_alloc_quant_table
     /* F1A4 0089CB24 00000000 */   nop
     /* F1A8 0089CB28 000062AE */  sw         $v0, 0x0($s3)
     /* F1AC 0089CB2C 00000000 */  nop

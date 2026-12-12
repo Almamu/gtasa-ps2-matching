@@ -2,6 +2,9 @@
 
 // The gallery buffer decoder installs this empty skip callback at 0x008A2374.
 BufferSkipInputData__FP22jpeg_decompress_structl = 0x008A1AF0; // type:func
+jpeg_alloc_quant_table = 0x008951A0; // type:func
+jpeg_alloc_huff_table = 0x008951D0; // type:func
+jpeg_add_quant_table = 0x00895200; // type:func
 jpeg_default_colorspace = 0x008958A0; // type:func
 jpeg_get_small = 0x008A1580; // type:func
 jpeg_free_small = 0x008A1590; // type:func
@@ -17,6 +20,7 @@ jcopy_sample_rows = 0x008A1660; // type:func
 jzero_far = 0x008A16E0; // type:func
 jpeg_free_pool = 0x008A1180; // type:func
 jpeg_self_destruct = 0x008A1340; // type:func
+jpeg_fdct_float = 0x0089F880; // type:func
 jpeg_alloc_small = 0x0089FEF0; // type:func
 jpeg_alloc_large = 0x008A0130; // type:func
 jpeg_request_virt_sarray = 0x008A0530; // type:func
