@@ -1,0 +1,13 @@
+src: src/Game/jpeg/jpeg_compress_defaults_overlay.cpp
+matched:
+- jpeg_set_defaults__FP20jpeg_compress_struct
+- chrominance_ac_bits
+- chrominance_ac_symbols
+- chrominance_dc_bits
+- chrominance_dc_symbols
+- chrominance_quant
+- luminance_ac_bits
+- luminance_ac_symbols
+- luminance_dc_bits
+- luminance_dc_symbols
+- luminance_quant
