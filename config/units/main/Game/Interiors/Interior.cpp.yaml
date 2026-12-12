@@ -13,6 +13,7 @@ matched:
 - Furnish__10Interior_cFv
 - GetBoundingBox__10Interior_cFP17FurnitureEntity_cP7CVector
 - GetFurnitureEntity__10Interior_cFP7CEntity
+- GetNumEmptyTiles__10Interior_cFiiii
 - GetRandomTile__10Interior_cFiPiPi
 - GetTileCentre__10Interior_cFffP5RwV3d
 - GetTileStatus__10Interior_cFii
