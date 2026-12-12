@@ -45,6 +45,7 @@ _sceMpegAlalcReset = 0x00894950; // type:func
 _sceMpegDefaultStopDMA = 0x00894968; // type:func
 _sceMpegDefaultRestartDMA = 0x00894990; // type:func
 func_00898550 = 0x00898550; // type:func
+sceMpegDemuxPss = 0x00898930; // type:func
 func_00898950 = 0x00898950; // type:func
 func_00898CA0 = 0x00898CA0; // type:func
 audioDecCreate = 0x00898D40; // type:func
