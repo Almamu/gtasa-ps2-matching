@@ -145,7 +145,7 @@ public:
                           bool bScriptToFinish);
     static void ClearSkip(bool bLeaveAfterMission);
     static bool SkipCanBeActivated();
-    static bool IsSkipWaitingForScriptToFadeIn();
+    static Bool IsSkipWaitingForScriptToFadeIn();  // Script opcode 2614 tests the full return word (0x59C358).
     static bool IsPointWithinLineArea(CVector *pPointArray, Int32 NumPoints, CVector TestPoint);
     static void SetPlayerWantedLevelForForbiddenTerritories(bool bAlways);
     static float CalcDistanceToForbiddenTrainCrossing(CVector Point, CVector Forward, bool bIgnoreSpeed,

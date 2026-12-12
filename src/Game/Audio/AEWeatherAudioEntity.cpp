@@ -226,6 +226,10 @@ void CAEWeatherAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
     }
 }
 
+void CAEWeatherAudioEntity::VirtualChannelSoundAllocated(Int16, CAESound *)
+{
+}
+
 // The PS2 queues both near and distant stereo thunder in the explosion bank (0x5993D0).
 void CAEWeatherAudioEntity::AddAudioEvent(tAudioEvent AudioEvent)
 {

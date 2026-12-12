@@ -12,6 +12,7 @@ matched:
 - WindowRespondsToCollision__6CGlassFP7CEntityf7CVector7CVectorb
 - WindowRespondsToExplosion__6CGlassFP7CEntity7CVector
 - WindowRespondsToSoftCollision__6CGlassFP7CEntityf
+- __ct__17CFallingGlassPaneFv
 - __dt__17CFallingGlassPaneFv
 constants:
   CoorsWithTriangle: 0x006001A0

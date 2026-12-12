@@ -2,11 +2,11 @@ src: src/Game/Core/FileLoader_overlay.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddTexDictionaries__11CFileLoaderFP15RwTexDictionaryP15RwTexDictionary
-- BlendDirtPalette__FPUiPCUiUiii
-- BrightenDirtPalette__FPUiPCUif
 - FindPedRaceFromName__11CPopulationFPc
 - FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
+- Init__10CStreamingFv
 - Init__20CLinkList_LT_P7CEntity_GT_Fi
+- InitialiseDirtTexture__14CCarFXRendererFv
 - Initialise__11CObjectDataFPcb
 - Load2dEffect__11CFileLoaderFPCc
 - LoadAnimatedClumpObject__11CFileLoaderFPCc
@@ -24,6 +24,7 @@ matched:
 - LoadEntryExit__11CFileLoaderFPCc
 - LoadGarage__11CFileLoaderFPCc
 - LoadLevel__11CFileLoaderFPCc
+- LoadObjectTypes__11CFileLoaderFPCc
 - LoadObject__11CFileLoaderFPCc
 - LoadOcclusionVolume__11CFileLoaderFPCcPCc
 - LoadPathHeader__11CFileLoaderFPCcRi
@@ -42,14 +43,18 @@ matched:
 - LoadWeaponObject__11CFileLoaderFPCc
 - LoadZone__11CFileLoaderFPCc
 - MatchAllModelStrings__Fv
-- SetDirtPaletteBank__FPUiUcPCUiPCUi
 - SetupCommonData__17CVehicleModelInfoFv
 - __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
 constants:
+  '@STRING@Init2__10CStreamingFv': 0x00897840
+  '@STRING@Init2__10CStreamingFv@0': 0x00897860
   '@STRING@LoadCarPathNode__11CFileLoaderFPCciib': 0x00896C10
   '@STRING@LoadPathHeader__11CFileLoaderFPCcRi': 0x00896BD0
   '@STRING@LoadPedPathNode__11CFileLoaderFPCcii': 0x00896BE0
   AddBuildingInstancesToWorld__FUi: 0x00892840
+  BlendDirtPalette__FPUiPCUiUiii: 0x00895720
+  BrightenDirtPalette__FPUiPCUif: 0x00895A30
+  InitialiseDirtTexture__14CCarFXRendererFv+0x58: 0x00897A90
   Initialise__11CObjectDataFPcb+0x6c8: 0x00896E60
   Load2dEffect__11CFileLoaderFPCc+0x4: 0x008969A8
   Load2dEffect__11CFileLoaderFPCc+0x58: 0x008969B8
@@ -117,6 +122,7 @@ constants:
   LoadLevel__11CFileLoaderFPCc+0x4e8: 0x008965C0
   LoadLevel__11CFileLoaderFPCc+0x57c: 0x008965D8
   LoadLevel__11CFileLoaderFPCc+0x58c: 0x008965F0
+  LoadObjectTypes__11CFileLoaderFPCc+0x394: 0x00897B00
   LoadObject__11CFileLoaderFPCc+0x4: 0x00896608
   LoadObject__11CFileLoaderFPCc+0x58: 0x00896618
   LoadObject__11CFileLoaderFPCc+0xc0: 0x00896630
@@ -287,12 +293,14 @@ constants:
   MatchAllModelStrings__Fv+0x980: 0x00897818
   MatchAllModelStrings__Fv+0x990: 0x00897828
   MoveTexturesCB__FP9RwTexturePv: 0x0088E0E0
+  SetDirtPaletteBank__FPUiUcPCUiPCUi: 0x00895590
   SetupCommonData__17CVehicleModelInfoFv+0x50: 0x00897900
   SetupCommonData__17CVehicleModelInfoFv+0xbc: 0x00897920
   SetupCommonData__17CVehicleModelInfoFv+0xcc: 0x00897940
   SetupCommonData__17CVehicleModelInfoFv+0x138: 0x00897958
   gpLoadedBuildings: 0x00897C80
 shared:
+  InitialiseDirtTexture__14CCarFXRendererFv+0x44: 0x0066AB08
   Initialise__11CObjectDataFPcb+0x94: 0x0066A9B8
   Initialise__11CObjectDataFPcb+0x674: 0x0066A9BC
   LoadAnimatedClumpObject__11CFileLoaderFPCc+0x1e8: 0x0066A8F8
@@ -314,6 +322,7 @@ shared:
   LoadLevel__11CFileLoaderFPCc+0x2d8: 0x0066A8E0
   LoadLevel__11CFileLoaderFPCc+0x348: 0x0066A8E4
   LoadLevel__11CFileLoaderFPCc+0x5c4: 0x0066A8E8
+  LoadObjectTypes__11CFileLoaderFPCc+0xc: 0x0066A8F0
   LoadScene__11CFileLoaderFPCc+0x4: 0x0066A9B0
   LoadTXDParent__11CFileLoaderFPCc+0x4: 0x0066A9A8
   LoadVehicleColours__17CVehicleModelInfoFv+0x14: 0x0066AB04

@@ -19,6 +19,7 @@ matched:
 - ScriptInfraredVisionSwitch__12CPostEffectsFb
 - ScriptNightVisionSwitch__12CPostEffectsFb
 - ScriptResetForEffects__12CPostEffectsFv
+- Update__12CPostEffectsFv
 constants:
   fDayNightBalanceParamOld: 0x0066C890
   hpS: 0x0086A750

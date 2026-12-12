@@ -2,6 +2,7 @@ src: src/Game/Objects/CutsceneObject_overlay.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CreateShadow__15CCutsceneObjectFv
+- FlagToDestroyWhenNextProcessed__7CEntityFv
 - PreRender__15CCutsceneObjectFv
 - ProcessControl__15CCutsceneObjectFv
 - SetModelIndex__15CCutsceneObjectFUi
