@@ -1,0 +1,93 @@
+#include <libmpeg.h>
+
+typedef struct MpegFrameOutputState {
+    char decoder[4];
+    int referenceCount;
+    int decodedPicture;
+    char unknown0C[0xB4];
+    int firstFrame;
+    char unknownC4[0x44];
+    int referenceStatus;
+    char unknown10C[0x1C];
+    int lastReferenceFrame;
+    int unknown12C;
+    int missingSecondField;
+    char unknown134[0x2C];
+    int pictureType;
+    char unknown164[0x20];
+    int pictureStructure;
+    char unknown188[0x40];
+    void *forwardFrame;
+    void *pendingFrame;
+    char unknown1D0[4];
+    void *bidirectionalFrame;
+    void *forwardField;
+    void *pendingTopField;
+    char unknown1E0[4];
+    void *bidirectionalField;
+    void *oppositeForwardField;
+    void *pendingBottomField;
+    char unknown1F0[4];
+    void *oppositeBidirectionalField;
+} MpegFrameOutputState;
+
+extern void func_00894C48(MpegFrameOutputState *, void *, int);
+extern void func_00894F08(MpegFrameOutputState *, void *, void *, int);
+
+void _sceMpegOutputFrame(MpegFrameOutputState *state, int frame, int display)
+{
+    if (display)
+    {
+        if (state->pictureStructure == 3)
+        {
+            void *image = state->pictureType == 3 ? state->bidirectionalFrame : state->forwardFrame;
+            func_00894C48(state, image, frame - 1);
+        }
+        else
+        {
+            void *first;
+            void *second;
+
+            if (state->pictureType == 3)
+            {
+                first = state->bidirectionalField;
+                second = state->oppositeBidirectionalField;
+            }
+            else
+            {
+                first = state->forwardField;
+                second = state->oppositeForwardField;
+            }
+            func_00894F08(state, first, second, frame - 1);
+        }
+    }
+    if (state->referenceStatus == 1)
+        state->referenceStatus = 2;
+}
+
+extern void _sceMpegError(MpegFrameOutputState *, const char *);
+extern const char D_0089D858[];
+
+int _sceMpegFlush(sceMpeg *mpeg)
+{
+    MpegFrameOutputState *state = mpeg->sys;
+    int result = 0;
+    if (state->referenceCount)
+    {
+        if (state->decodedPicture)
+        {
+            int frame = state->lastReferenceFrame;
+            if (state->missingSecondField)
+                _sceMpegError(state, D_0089D858);
+            else if (state->pictureStructure == 3)
+                func_00894C48(state, state->pendingFrame, frame - 1);
+            else
+                func_00894F08(state, state->pendingTopField, state->pendingBottomField, frame - 1);
+            state->missingSecondField = 0;
+            mpeg->frameCount = state->lastReferenceFrame - state->firstFrame;
+            state->referenceCount = 0;
+            result = 1;
+        }
+    }
+    return result;
+}
