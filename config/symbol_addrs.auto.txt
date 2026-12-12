@@ -8461,6 +8461,7 @@ CreateThread = 0x0053B6A0; // type:func
 DeleteThread = 0x0053B6B0; // type:func
 ExitThread = 0x0053B6D0; // type:func
 ChangeThreadPriority = 0x0053B730; // type:func
+RotateThreadReadyQueue = 0x0053B750; // type:func
 GetThreadId = 0x0053B790; // type:func
 ReferThreadStatus = 0x0053B7A0; // type:func
 CreateSema = 0x0053B8A0; // type:func
