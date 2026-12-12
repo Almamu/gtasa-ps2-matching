@@ -6,7 +6,7 @@
     python tools/progress.py --decompilationl report.json   # decompilati.onl's format (POST /api/v1/progress)
 
 Sizes come from the per-symbol configs: each function or variable spans up to the next one. A symbol counts as
-decompiled once a unit lists it as `matched` (it's then built from source and the executable still matches).
+decompiled when the unit config places compiled code or data at its address in the matching build.
 """
 import argparse
 import importlib.util
@@ -72,11 +72,18 @@ def library_data() -> dict[str, set[int]]:
     return {k: set(v or []) for k, v in (yaml.safe_load(path.read_text()) or {}).items()}
 
 
+def matched_addresses(target: str, addrs: dict[str, int]) -> set[int]:
+    """The addresses that the matching build places from compiled units."""
+    matched = set()
+    for unit in build.units(target):
+        matched.update(addrs[s] for s in unit.get("matched") or [] if s in addrs)
+        matched.update(build.unit_constants(unit).values())
+    return matched
+
+
 def report(target: str) -> dict:
     t = build.TARGETS[target]
-    addrs = build.symbol_addresses(t)
-    matched = {addrs[s] for u in build.units(target) for s in u.get("matched") or [] if s in addrs}
-    matched |= {a for u in build.units(target) for a in (u.get("constants") or {}).values()}
+    matched = matched_addresses(target, build.symbol_addresses(t))
     lib_data = library_data().get(target, set())
     r = {k: 0 for k in ("code", "code_matched", "functions", "functions_matched", "data", "data_matched")}
     for vram, size, kind in symbol_sizes(t):
