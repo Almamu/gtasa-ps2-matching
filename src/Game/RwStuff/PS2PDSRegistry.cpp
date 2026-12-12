@@ -112,7 +112,14 @@ extern "C" RwInt32 func_00388818(RwInt32 size, RwUInt32 pluginId, RwPluginObject
 extern "C" RwInt32 RpMaterialSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
 extern "C" RwInt32 func_00379DC8(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
 extern "C" RwInt32 func_003888C0(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
-extern "C" RwBool func_003C19B8(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId);
+
+// World sector stream rights resolve the pipeline from the stored ID (0x003C19B8).
+extern "C" RwBool func_003C19B8(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
+{
+    RpWorldSector *pSector = static_cast<RpWorldSector *>(object);
+    pSector->pipeline = GetPS2Pipeline(pipelineId);
+    return TRUE;
+}
 
 extern "C" RwBool RpPDSPluginAttach(RwInt32 initialCapacity)
 {
