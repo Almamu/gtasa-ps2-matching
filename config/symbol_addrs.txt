@@ -156,6 +156,11 @@ ProcessControl__9CQuadBikeFv = 0x003D7C50; // type:func
 // Quad-bike steering AI uses the rider's lean and the pad to apply turn force.
 ProcessAI__9CQuadBikeFRUi = 0x003D8120; // type:func
 
+// The boat vtable names these overrides at 0x0065B97C, 0x0065B980, and 0x0065B960.
+PreRender__5CBoatFv = 0x0015F1F0; // type:func
+Render__5CBoatFv = 0x0015F930; // type:func
+ProcessControl__5CBoatFv = 0x001604E0; // type:func
+
 // its asm file
 D_00663DB0 = 0x00663DB0;
 
