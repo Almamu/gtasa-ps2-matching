@@ -260,6 +260,10 @@ ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type
 __ct__8CAESoundFv = 0x0056CE40; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
 Stop__8CCreditsFv = 0x00322F70; // type:func
+// Element constructors used by the TimeCycle static initializer at 0x006590B0.
+__ct__7CVectorFv = 0x0027B480; // type:func
+__ct__13CTimeCycleBoxFv = 0x0027B490; // type:func
+
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
 // The procedural object pool constructs 512 EntityItem_c entries at 0x0065AC74.
