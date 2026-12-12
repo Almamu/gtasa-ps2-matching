@@ -7239,6 +7239,7 @@ SetupMaterialPlatebackTexture__18CCustomCarPlateMgrFP10RpMaterialUc = 0x004A4700
 SetupMaterialPlateTexture__18CCustomCarPlateMgrFP10RpMaterialPcUc = 0x004A4760; // type:func
 GetMapRegionPlateDesign__18CCustomCarPlateMgrFv = 0x004A47D0; // type:func
 CreatePlateTexture__18CCustomCarPlateMgrFPcUc = 0x004A4830; // type:func
+LoadPlatecharsetDat__18CCustomCarPlateMgrFPCcPUcii = 0x004A4EB0; // type:func
 __ct__10Interior_cFv = 0x004A5260; // type:func
 __dt__10Interior_cFv = 0x004A52A0; // type:func
 Init__10Interior_cFP5RwV3d = 0x004A5310; // type:func
