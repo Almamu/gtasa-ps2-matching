@@ -8,6 +8,7 @@ matched:
 - RsRwTerminate__Fv
 - RsSelectDevice__Fv
 - RsTerminate__Fv
+- psNativeTextureSupport__Fv
 - psTerminate__Fv
 constants:
   RsEventHandler__F7RsEventPv+0xd0: 0x00667C78
