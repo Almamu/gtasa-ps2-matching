@@ -267,6 +267,8 @@ __ct__11sRadarTraceFv = 0x0026F550; // type:func
 // The two radar calls at 0x0026966C and 0x002696B0 draw concentric near-clip circles.
 DrawCircleAtNearClip__9CSprite2dFRC9CVector2DfRC5CRGBAi = 0x002B22F0; // type:func
 Init__9CRendererFv = 0x0026F570; // type:func
+// The init call at 0x0088E6A8 clears both conversation arrays.
+Clear__14CConversationsFv = 0x004D6940; // type:func
 
 // PS2 remote-vehicle cleanup, and the empty player-skin cleanup called during RenderWare shutdown.
 BlowUpRCBuggy__11CPlayerInfoFb = 0x00265030; // type:func
