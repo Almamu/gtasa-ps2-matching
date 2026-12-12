@@ -1,10 +1,16 @@
 func_0010012C = 0x10012C;
 func_00100158 = 0x100158;
 func_00100178 = 0x100178;
+CreateDebugFont__Fv = 0x110480;
 GetAeroplaneCompStatus__14CDamageManagerCFi = 0x162730;
 ProgressAeroplaneDamage__14CDamageManagerFUc = 0x162970;
 func_00245F70 = 0x245F70;
+Init__9CRendererFv = 0x26F570;
+Init__10CSkidmarksFv = 0x2CFF30;
+InitialiseVehicleRendererPS2Texture__Fv = 0x3C8D90;
 ProcessAI__9CQuadBikeFRUi = 0x3D8120;
+Init__24CInformFriendsEventQueueFv = 0x3DE7B0;
+Init__22CInformGroupEventQueueFv = 0x3DEBE0;
 memcpy = 0x54E4B0;
 func_00593490 = 0x593490;
 RenderCredits__8CCreditsFv = 0x88DA00;

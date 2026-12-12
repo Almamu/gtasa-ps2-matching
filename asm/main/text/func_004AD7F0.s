@@ -42,13 +42,13 @@ glabel func_004AD7F0
     /* 3AD9E4 004AD864 340040AC */  sw         $zero, 0x34($v0)
     /* 3AD9E8 004AD868 000053A4 */  sh         $s3, 0x0($v0)
     /* 3AD9EC 004AD86C 380053AC */  sw         $s3, 0x38($v0)
-    /* 3AD9F0 004AD870 D46B0D0C */  jal        func_0035AF50
+    /* 3AD9F0 004AD870 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 3AD9F4 004AD874 140053AC */   sw        $s3, 0x14($v0)
     /* 3AD9F8 004AD878 DC13848F */  lw         $a0, %gp_rel(D_0066C5CC)($gp)
     /* 3AD9FC 004AD87C 0C000526 */  addiu      $a1, $s0, 0xC
     /* 3ADA00 004AD880 F6AD0D0C */  jal        func_0036B7D8
     /* 3ADA04 004AD884 01000624 */   addiu     $a2, $zero, 0x1
-    /* 3ADA08 004AD888 D46B0D0C */  jal        func_0035AF50
+    /* 3ADA08 004AD888 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 3ADA0C 004AD88C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3ADA10 004AD890 03000010 */  b          .L004AD8A0
     /* 3ADA14 004AD894 01000224 */   addiu     $v0, $zero, 0x1
