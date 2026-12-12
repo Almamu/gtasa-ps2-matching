@@ -49,7 +49,6 @@ constants:
   FireAreaEffect__7CWeaponFP7CEntityP7CVectorP7CEntityP7CVector+0x294: 0x00663474
   FireAreaEffect__7CWeaponFP7CEntityP7CVectorP7CEntityP7CVector+0x404: 0x00663510
   FireFixedMachineGuns__8CVehicleFv+0x180: 0x0066376C
-  FireInstantHitFromCar2__7CWeaponF7CVector7CVectorP8CVehicleP7CEntity+0x108: 0x006634BC
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x26c: 0x00663770
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x448: 0x00663778
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x5a0: 0x0066377C
@@ -77,6 +76,7 @@ shared:
   DoDoomAiming__7CWeaponFP7CEntityP7CVectorP7CVector+0x6d0: 0x00663308
   DoDriveByAutoAiming__7CWeaponFP7CEntityP8CVehicleP7CVectorP7CVectorb+0x4d8: 0x006632C0
   DoDriveByShootings__8CVehicleFv+0x3dc: 0x00663540
+  FireInstantHitFromCar2__7CWeaponF7CVector7CVectorP8CVehicleP7CEntity+0x108: 0x006634BC
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x2ac: 0x0066351C
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x40c: 0x00663774
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x71c: 0x00663784

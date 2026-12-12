@@ -1,6 +1,8 @@
 func_0010012C = 0x10012C;
 func_00100158 = 0x100158;
 func_00100178 = 0x100178;
+GetAeroplaneCompStatus__14CDamageManagerCFi = 0x162730;
+ProgressAeroplaneDamage__14CDamageManagerFUc = 0x162970;
 func_00245F70 = 0x245F70;
 ProcessAI__9CQuadBikeFRUi = 0x3D8120;
 memcpy = 0x54E4B0;
