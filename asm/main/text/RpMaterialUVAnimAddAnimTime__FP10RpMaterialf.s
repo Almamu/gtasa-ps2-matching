@@ -22,49 +22,49 @@ glabel RpMaterialUVAnimAddAnimTime__FP10RpMaterialf
     /* 3FF664 004FF4E4 0800448C */  lw         $a0, 0x8($v0)
     /* 3FF668 004FF4E8 03008010 */  beqz       $a0, .L004FF4F8
     /* 3FF66C 004FF4EC 08005024 */   addiu     $s0, $v0, 0x8
-    /* 3FF670 004FF4F0 4E000F0C */  jal        func_003C0138
+    /* 3FF670 004FF4F0 4E000F0C */  jal        RtAnimInterpolatorAddAnimTime
     /* 3FF674 004FF4F4 00000000 */   nop
   .L004FF4F8:
     /* 3FF678 004FF4F8 0400048E */  lw         $a0, 0x4($s0)
     /* 3FF67C 004FF4FC 04008050 */  beql       $a0, $zero, .L004FF510
     /* 3FF680 004FF500 0800048E */   lw        $a0, 0x8($s0)
-    /* 3FF684 004FF504 4E000F0C */  jal        func_003C0138
+    /* 3FF684 004FF504 4E000F0C */  jal        RtAnimInterpolatorAddAnimTime
     /* 3FF688 004FF508 06A30046 */   mov.s     $f12, $f20
     /* 3FF68C 004FF50C 0800048E */  lw         $a0, 0x8($s0)
   .L004FF510:
     /* 3FF690 004FF510 04008050 */  beql       $a0, $zero, .L004FF524
     /* 3FF694 004FF514 0C00048E */   lw        $a0, 0xC($s0)
-    /* 3FF698 004FF518 4E000F0C */  jal        func_003C0138
+    /* 3FF698 004FF518 4E000F0C */  jal        RtAnimInterpolatorAddAnimTime
     /* 3FF69C 004FF51C 06A30046 */   mov.s     $f12, $f20
     /* 3FF6A0 004FF520 0C00048E */  lw         $a0, 0xC($s0)
   .L004FF524:
     /* 3FF6A4 004FF524 04008050 */  beql       $a0, $zero, .L004FF538
     /* 3FF6A8 004FF528 1000048E */   lw        $a0, 0x10($s0)
-    /* 3FF6AC 004FF52C 4E000F0C */  jal        func_003C0138
+    /* 3FF6AC 004FF52C 4E000F0C */  jal        RtAnimInterpolatorAddAnimTime
     /* 3FF6B0 004FF530 06A30046 */   mov.s     $f12, $f20
     /* 3FF6B4 004FF534 1000048E */  lw         $a0, 0x10($s0)
   .L004FF538:
     /* 3FF6B8 004FF538 04008050 */  beql       $a0, $zero, .L004FF54C
     /* 3FF6BC 004FF53C 1400048E */   lw        $a0, 0x14($s0)
-    /* 3FF6C0 004FF540 4E000F0C */  jal        func_003C0138
+    /* 3FF6C0 004FF540 4E000F0C */  jal        RtAnimInterpolatorAddAnimTime
     /* 3FF6C4 004FF544 06A30046 */   mov.s     $f12, $f20
     /* 3FF6C8 004FF548 1400048E */  lw         $a0, 0x14($s0)
   .L004FF54C:
     /* 3FF6CC 004FF54C 04008050 */  beql       $a0, $zero, .L004FF560
     /* 3FF6D0 004FF550 1800048E */   lw        $a0, 0x18($s0)
-    /* 3FF6D4 004FF554 4E000F0C */  jal        func_003C0138
+    /* 3FF6D4 004FF554 4E000F0C */  jal        RtAnimInterpolatorAddAnimTime
     /* 3FF6D8 004FF558 06A30046 */   mov.s     $f12, $f20
     /* 3FF6DC 004FF55C 1800048E */  lw         $a0, 0x18($s0)
   .L004FF560:
     /* 3FF6E0 004FF560 04008050 */  beql       $a0, $zero, .L004FF574
     /* 3FF6E4 004FF564 1C00048E */   lw        $a0, 0x1C($s0)
-    /* 3FF6E8 004FF568 4E000F0C */  jal        func_003C0138
+    /* 3FF6E8 004FF568 4E000F0C */  jal        RtAnimInterpolatorAddAnimTime
     /* 3FF6EC 004FF56C 06A30046 */   mov.s     $f12, $f20
     /* 3FF6F0 004FF570 1C00048E */  lw         $a0, 0x1C($s0)
   .L004FF574:
     /* 3FF6F4 004FF574 04008010 */  beqz       $a0, .L004FF588
     /* 3FF6F8 004FF578 2D102002 */   daddu     $v0, $s1, $zero
-    /* 3FF6FC 004FF57C 4E000F0C */  jal        func_003C0138
+    /* 3FF6FC 004FF57C 4E000F0C */  jal        RtAnimInterpolatorAddAnimTime
     /* 3FF700 004FF580 06A30046 */   mov.s     $f12, $f20
     /* 3FF704 004FF584 2D102002 */  daddu      $v0, $s1, $zero
   .L004FF588:

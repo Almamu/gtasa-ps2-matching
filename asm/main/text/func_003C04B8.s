@@ -72,12 +72,12 @@ glabel func_003C04B8
     /* 2C0720 003C05A0 06000045 */  bc1f       .L003C05BC
     /* 2C0724 003C05A4 00000000 */   nop
     /* 2C0728 003C05A8 07630046 */  neg.s      $f12, $f12
-    /* 2C072C 003C05AC D2FF0E0C */  jal        func_003BFF48
+    /* 2C072C 003C05AC D2FF0E0C */  jal        RtAnimInterpolatorSubAnimTime
     /* 2C0730 003C05B0 2D202002 */   daddu     $a0, $s1, $zero
     /* 2C0734 003C05B4 04000010 */  b          .L003C05C8
     /* 2C0738 003C05B8 4C003226 */   addiu     $s2, $s1, 0x4C
   .L003C05BC:
-    /* 2C073C 003C05BC 4E000F0C */  jal        func_003C0138
+    /* 2C073C 003C05BC 4E000F0C */  jal        RtAnimInterpolatorAddAnimTime
     /* 2C0740 003C05C0 2D202002 */   daddu     $a0, $s1, $zero
     /* 2C0744 003C05C4 4C003226 */  addiu      $s2, $s1, 0x4C
   .L003C05C8:

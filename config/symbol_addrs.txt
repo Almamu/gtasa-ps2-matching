@@ -32,6 +32,10 @@ RwBBoxContainsPoint = 0x0033AC40; // type:func
 // RenderWare HAnim hierarchy freelist settings.
 RpHAnimHierarchySetFreeListCreateParams = 0x0039DF90; // type:func
 
+// RenderWare animation interpolator callbacks.
+RtAnimInterpolatorSetAnimLoopCallBack = 0x003C1338; // type:func
+RtAnimInterpolatorSetAnimCallBack = 0x003C1348; // type:func
+
 // RenderWare clump and atomic APIs.
 RpAtomicSetFreeListCreateParams = 0x00379158; // type:func
 RpClumpSetFreeListCreateParams = 0x00379168; // type:func
