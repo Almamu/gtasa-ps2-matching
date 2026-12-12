@@ -1,1 +1,4 @@
 // Known symbols of CLOTHES.PM
+
+// The clothes overlay shutdown calls the OctTree pool flush wrapper.
+ShutdownPool__8COctTreeFv = 0x0088DAD0; // type:func
