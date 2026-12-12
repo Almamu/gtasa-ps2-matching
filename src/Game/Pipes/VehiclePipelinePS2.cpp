@@ -31,7 +31,7 @@ RpAtomic *CVehiclePipelinePS2::CustomPipeAtomicSetup(RpAtomic *pAtomic)
 }
 
 // 5006d0
-RpMaterial *CVehiclePipelinePS2::CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__)
+RpMaterial *CVehiclePipelinePS2::CustomPipeMaterialSetup(RpMaterial *pMaterial)
 {
     if (pMaterial && MatPipeline)
     {

@@ -725,20 +725,29 @@ void CHeli::Render()
 
     pModelInfo->SetVehicleColour(m_colour1, m_colour2, m_colour3, m_colour4);
 
-    // RV (#3296): libGTASA's ROTOR_MOVING_MAX_ALPHA is a function-local static (DIE order, 985), but PC uses the 255
-    // immediate, and a static gives other bytes: cl 13 loads it (sta, rvn, 2026-11-21)
-    int ROTOR_MOVING_MAX_ALPHA = 255;
+    static int ROTOR_MOVING_MAX_ALPHA = 250;
 
     {
-        int32 alpha1 = ROTOR_MOVING_MAX_ALPHA, alpha2 = 0;
+        int32 staticRotorAlpha, movingRotorAlpha;
         RpAtomic *pRotorAtomic = NULL;
         RpAtomic **ppAtomicData = &pRotorAtomic;
+
+        // TODO(#351): The shared float clamps supply the retail min.s and max.s instructions.
+        staticRotorAlpha = 255.0f * (1.5f - CMaths::Min(1.5f, 1.7f * CMaths::Max(0.0f, m_aWheelAngularVelocity[1]) /
+                                                              HELI_ROTOR_MAX_SPEED));
+        if (staticRotorAlpha > 255)
+            staticRotorAlpha = 255;
+
+        movingRotorAlpha = ROTOR_MOVING_MAX_ALPHA *
+                           CMaths::Max(0.0f, 1.5f * m_aWheelAngularVelocity[1] / HELI_ROTOR_MAX_SPEED - 0.4f);
+        if (movingRotorAlpha > ROTOR_MOVING_MAX_ALPHA)
+            movingRotorAlpha = ROTOR_MOVING_MAX_ALPHA;
 
         if (m_aCarNodes[HELI_STATIC_ROTOR])
         {
             RwFrameForAllObjects(m_aCarNodes[HELI_STATIC_ROTOR], GetCurrentAtomicObjectCB, ppAtomicData);
             if (pRotorAtomic)
-                SetComponentAtomicAlpha(pRotorAtomic, alpha1);
+                SetComponentAtomicAlpha(pRotorAtomic, staticRotorAlpha);
         }
 
         pRotorAtomic = NULL;
@@ -746,7 +755,7 @@ void CHeli::Render()
         {
             RwFrameForAllObjects(m_aCarNodes[HELI_STATIC_ROTOR2], GetCurrentAtomicObjectCB, ppAtomicData);
             if (pRotorAtomic)
-                SetComponentAtomicAlpha(pRotorAtomic, alpha1);
+                SetComponentAtomicAlpha(pRotorAtomic, staticRotorAlpha);
         }
 
         pRotorAtomic = NULL;
@@ -754,7 +763,7 @@ void CHeli::Render()
         {
             RwFrameForAllObjects(m_aCarNodes[HELI_MOVING_ROTOR], GetCurrentAtomicObjectCB, ppAtomicData);
             if (pRotorAtomic)
-                SetComponentAtomicAlpha(pRotorAtomic, alpha2);
+                SetComponentAtomicAlpha(pRotorAtomic, movingRotorAlpha);
         }
 
         pRotorAtomic = NULL;
@@ -762,7 +771,7 @@ void CHeli::Render()
         {
             RwFrameForAllObjects(m_aCarNodes[HELI_MOVING_ROTOR2], GetCurrentAtomicObjectCB, ppAtomicData);
             if (pRotorAtomic)
-                SetComponentAtomicAlpha(pRotorAtomic, alpha2);
+                SetComponentAtomicAlpha(pRotorAtomic, movingRotorAlpha);
         }
     }
 
@@ -807,7 +816,7 @@ float fRotRamp = 1.03f;
 
 void CHeli::UpdateHelis()
 {
-    Int32 NumRandomHelis = 0, ReqNumHelis, Allowed;
+    Int32 ReqNumHelis, Allowed, NumRandomHelis = 0;
     CHeli *pNewHeli;
     bool bWeHaveAPoliceHeli = false;
 
@@ -866,6 +875,7 @@ void CHeli::UpdateHelis()
                 pHelis[1] = pNewHeli;
                 REGREF(pHelis[1], (CEntity **)&pHelis[1]);
             }
+            NumRandomHelis++;
         }
     }
 
@@ -875,14 +885,17 @@ void CHeli::UpdateHelis()
         {
             if (pHelis[C]->m_nPhysicalFlags.bRenderScorched || pHelis[C]->m_nVehicleFlags.bIsDrowning)
             {
+                NumRandomHelis--;
                 pHelis[C]->AutoPilot.Mission = CAutoPilot::MISSION_HELI_FLY_AWAY_FROM_PLAYER;
                 pHelis[C] = NULL;
             }
+            // TODO(#325): Magnitude uses the shared assembly for the retail accumulator and square root.
             else if (pHelis[C]->AutoPilot.Mission == CAutoPilot::MISSION_HELI_FLY_AWAY_FROM_PLAYER &&
-                     CMaths::Abs((FindPlayerCoors() - pHelis[C]->GetPosition()).Magnitude()) > HELI_REMOVE_DISTANCE)
+                     fabsf((FindPlayerCoors() - pHelis[C]->GetPosition()).Magnitude()) > HELI_REMOVE_DISTANCE)
             {
                 CWorld::Remove(pHelis[C]);
                 delete pHelis[C];
+                NumRandomHelis--;
                 pHelis[C] = NULL;
             }
         }

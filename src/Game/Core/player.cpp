@@ -741,8 +741,9 @@ void CPlayerInfo::GivePlayerParachute()
     }
 }
 
-// PC reads bInvertLook4Pad, and folds the half field of view into one PI / 360. CCamera::FindCamFOV's label is still
-// the placeholder CCamera__GetZoomFactor (its callers, CPickups::PictureTaken and this, are Android's FindCamFOV's).
+// The PS2 leaves one nested vector constructor out of line (0x00265678).
+#pragma push
+#pragma inline_depth(6)
 void CPlayerCrossHair::Update(Int32 PlayerIndex, CPad *pPad)
 {
     if (!bActivated)
@@ -770,9 +771,9 @@ void CPlayerCrossHair::Update(Int32 PlayerIndex, CPad *pPad)
         CVector TargetCoors;
         TargetCoors = TheCamera.m_cameraMatrix.GetForward() -
                       TheCamera.m_cameraMatrix.GetRight() * TargetX *
-                          CMaths::Tan(TheCamera.FindCamFOV() * (PI / 360.0f)) -
+                          CMaths::Tan((PI / 180.0f) * TheCamera.FindCamFOV() * 0.5f) -
                       TheCamera.m_cameraMatrix.GetUp() *
-                          (TargetY * CMaths::Tan(TheCamera.FindCamFOV() * (PI / 360.0f)) / CDraw::GetAspectRatio());
+                          (TargetY * CMaths::Tan((PI / 180.0f) * TheCamera.FindCamFOV() * 0.5f) / CDraw::GetAspectRatio());
         TargetCoors *= 200.0f;
         TargetCoors += TheCamera.m_cameraMatrix.GetTranslate();
 
@@ -786,7 +787,6 @@ void CPlayerCrossHair::Update(Int32 PlayerIndex, CPad *pPad)
     }
 }
 
-// PC draws the sprites at a depth of 100, not 10
 void CPlayerCrossHair::Render(Int32 PlayerIndex)
 {
     if (bActivated)
@@ -806,25 +806,26 @@ void CPlayerCrossHair::Render(Int32 PlayerIndex)
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpCoronaTexture[Cor]));
 
         UInt32 R, G, B;
-        if (PlayerIndex != 0)
+        switch (PlayerIndex)
         {
-            R = 50;
-            G = 0;
-            B = 255;
-        }
-        else
-        {
+        case 0:
             R = 0;
             G = 255;
             B = 50;
+            break;
+        default:
+            R = 50;
+            G = 0;
+            B = 255;
+            break;
         }
 
-        for (Int32 C = 4; C >= 1; C--)
+        for (Int32 C = 3; C >= 0; C--)
         {
-            OldTargetX[PlayerIndex][C] = OldTargetX[PlayerIndex][C - 1];
-            OldTargetY[PlayerIndex][C] = OldTargetY[PlayerIndex][C - 1];
-            // original bug: reads row 2, past the end of OldTime (into the next static), not PlayerIndex's
-            OldTime[PlayerIndex][C] = OldTime[2][C - 1];
+            OldTargetX[PlayerIndex][C + 1] = OldTargetX[PlayerIndex][C];
+            OldTargetY[PlayerIndex][C + 1] = OldTargetY[PlayerIndex][C];
+            // Retail reads from row 2 beyond the end of OldTime (0x002659A8).
+            OldTime[PlayerIndex][C + 1] = OldTime[2][C];
         }
         OldTargetX[PlayerIndex][0] = TargetX;
         OldTargetY[PlayerIndex][0] = TargetY;
@@ -838,9 +839,9 @@ void CPlayerCrossHair::Render(Int32 PlayerIndex)
             {
                 for (Int32 Four = 0; Four < 4; Four++)
                 {
-                    float X = (1.0f + OldTargetX[PlayerIndex][C]) * RsGlobal.screenWidth * 0.5f +
+                    float X = (1.0f + OldTargetX[PlayerIndex][C]) * SCREEN_WIDTH * 0.5f +
                               Scale * (Bla * 10.0f + 20.0f) * CMaths::Sin(Rotation + Four * (PI / 2.0f));
-                    float Y = (1.0f + OldTargetY[PlayerIndex][C]) * RsGlobal.screenHeight * 0.5f +
+                    float Y = (1.0f + OldTargetY[PlayerIndex][C]) * SCREEN_HEIGHT * 0.5f +
                               Scale * (Bla * 10.0f + 20.0f) * CMaths::Cos(Rotation + Four * (PI / 2.0f));
                     CSprite::RenderOneXLUSprite_Rotate_Aspect(X, Y, 100.0f, 15.0f, 15.0f, R, G, B, 255, 0.01f, 0.0f,
                                                               255);
@@ -855,6 +856,8 @@ void CPlayerCrossHair::Render(Int32 PlayerIndex)
         RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     }
 }
+
+#pragma pop
 
 CPlayerPedData::CPlayerPedData()
 {

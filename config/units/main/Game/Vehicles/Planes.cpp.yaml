@@ -25,6 +25,7 @@ matched:
 - __dt__6CPlaneFv
 constants:
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x2e0: 0x0064E080
+  DoPlaneGenerationAndRemoval__6CPlaneFv+0x5b8: 0x006634BC
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x614: 0x00663CB4
   OpenDoor__6CPlaneFP4CPedi6eDoorsfb+0x34: 0x0066C1C8
   ProcessControlInputs__6CPlaneFUc+0x4fc: 0x00667858
@@ -38,7 +39,6 @@ constants:
 shared:
   BlowUpCar__6CPlaneFP7CEntityUc+0x340: 0x006639B0
   BlowUpCar__6CPlaneFP7CEntityUc+0x448: 0x00663308
-  DoPlaneGenerationAndRemoval__6CPlaneFv+0x5b8: 0x006634BC
   FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb+0x94: 0x006632C0
   ProcessControlInputs__6CPlaneFUc+0x78: 0x00663798
   ProcessControlInputs__6CPlaneFUc+0x340: 0x00663988

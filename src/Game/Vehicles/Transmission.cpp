@@ -152,7 +152,7 @@ float cTransmission::CalculateDriveAcceleration(const float &fThrottleSetting, u
     }
     else
     {
-        fMult = 1.0 - (nCurrentGear - 1.0f) / (m_nNumberOfGears - 1.0f);
+        fMult = 1.0f - (nCurrentGear - 1.0f) / (m_nNumberOfGears - 1.0f);
         if (m_nFlags & HF_1GEAR_BOOST)
             fScale = 1.0f + 5.0f * fMult * fMult;
         else if (m_nFlags & HF_2GEAR_BOOST)
@@ -164,42 +164,34 @@ float cTransmission::CalculateDriveAcceleration(const float &fThrottleSetting, u
 
     fCheat = 1.0f;
     if (nFasterCheat == TRANSMISSION_CHEAT_AI)
-        fCheat = TRANSMISSION_AI_CHEAT_MULT;
+        fCheat *= TRANSMISSION_AI_CHEAT_MULT;
     else if (nFasterCheat == TRANSMISSION_CHEAT_NITROS)
-        fMult = TRANSMISSION_NITROS_MULT;
+        fMult *= TRANSMISSION_NITROS_MULT;
 
-    float fVal;
-    fAcceleration = fCheat * m_fEngineAcceleration;
-    fAcceleration *= fScale;
-    fAcceleration *= fMult;
-    fAcceleration *= 0.4f;
-    fAcceleration *= fThrottleSetting;
-    fAcceleration *= CTimer::GetTimeStep();
+    const float fScaledAcceleration = fScale * (m_fEngineAcceleration * fMult);
+    fAcceleration = fThrottleSetting * (fCheat * fScaledAcceleration / 2.5f) * CTimer::GetTimeStep();
 
     if (pEngineRevs && pEngineForce)
     {
-        float fNewRevs;
-
-        if (!nDriveWheelsOnGround)
+        if (nDriveWheelsOnGround == 0)
         {
-            fVal = CMaths::Abs(fThrottleSetting) / m_fEngineInertia * CTimer::GetTimeStep() * TRANSMISSION_FREE_ACCELERATION +
-                   *pEngineRevs;
-            *pEngineRevs = MIN(1.0f, fVal);
+            *pEngineRevs = MIN(1.0f, *pEngineRevs + TRANSMISSION_FREE_ACCELERATION * CMaths::Abs(fThrottleSetting) *
+                                                       CTimer::GetTimeStep() / m_fEngineInertia);
             *pEngineForce = 0.1f;
         }
         else
         {
-            float fTempCalc;
-
+            float fNewRevs;
+            float fVal;
             if (nCurrentGear == 0)
             {
-                fTempCalc = (1.0f - CHANGE_UP_RATIO) * (m_fMaxVelocity / m_nNumberOfGears);
-                fNewRevs = (fTempCalc - fVelocity) / (fTempCalc - m_GearRatio[nCurrentGear].fChangeDownVelocity);
+                fVal = (1.0f - CHANGE_UP_RATIO) * (m_fMaxVelocity / m_nNumberOfGears);
+                fNewRevs = (fVal - fVelocity) / (fVal - m_GearRatio[nCurrentGear].fChangeDownVelocity);
             }
             else if (nCurrentGear == 1)
             {
-                fTempCalc = (1.0f - CHANGE_UP_RATIO) * (m_fMaxVelocity / m_nNumberOfGears);
-                fNewRevs = (fVelocity + fTempCalc) / (m_GearRatio[nCurrentGear].fChangeUpVelocity + fTempCalc);
+                fVal = (1.0f - CHANGE_UP_RATIO) * (m_fMaxVelocity / m_nNumberOfGears);
+                fNewRevs = (fVelocity + fVal) / (m_GearRatio[nCurrentGear].fChangeUpVelocity + fVal);
             }
             else
             {
@@ -217,7 +209,7 @@ float cTransmission::CalculateDriveAcceleration(const float &fThrottleSetting, u
 
             fVal = CLAMP(1.0f - fVal * m_fEngineInertia, 0.1f, 1.0f);
 
-            fVal = (1.0f - TRANSMISSION_SMOOTHER_FRAC) * fVal + TRANSMISSION_SMOOTHER_FRAC * *pEngineForce;
+            fVal = TRANSMISSION_SMOOTHER_FRAC * *pEngineForce + (1.0f - TRANSMISSION_SMOOTHER_FRAC) * fVal;
 
             fAcceleration *= fVal;
 

@@ -1,7 +1,9 @@
 src: src/Game/Vehicles/DamageMgr.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff
 - FuckCarCompletely__14CDamageManagerFb
+- GetAeroplaneCompStatus__14CDamageManagerCFi
 - GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
 - GetCarNodeIndexFromPanel__14CDamageManagerF7ePanels
 - GetComponentGroup__14CDamageManagerF10tComponentP15tComponentGroupPUc
@@ -11,6 +13,7 @@ matched:
 - GetLightStatus__14CDamageManagerCF7eLights
 - GetPanelStatus__14CDamageManagerCFi
 - GetWheelStatus__14CDamageManagerCFi
+- ProgressAeroplaneDamage__14CDamageManagerFUc
 - ProgressDoorDamage__14CDamageManagerFUcP11CAutomobile
 - ProgressPanelDamage__14CDamageManagerFUc
 - ResetDamageStatus__14CDamageManagerFv
@@ -21,5 +24,6 @@ matched:
 - SetPanelStatus__14CDamageManagerFiUi
 - SetWheelStatus__14CDamageManagerFiUi
 constants:
+  ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff+0xac: 0x0064BAE0
   GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors+0x10: 0x0064BB20
   GetCarNodeIndexFromPanel__14CDamageManagerF7ePanels+0x10: 0x0064BB00

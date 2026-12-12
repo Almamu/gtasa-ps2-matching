@@ -4107,7 +4107,9 @@ bool CTaskComplexDriveToPoint::IsTargetBlocked(CPed *pPed, CEntity **ppEntities,
     const CVector &vVehPos = pPed->m_pMyVehicle->GetPosition();
     CVector vDiffToTarget;
     vDiffToTarget.FromSubtract(vVehPos, m_vTarget);
+    // TODO(#325): Both squared distances use the shared assembly for the retail accumulator sequence.
     const float f2ToTarget = vDiffToTarget.MagnitudeSqr();
+    const float fRadiusScale = DRIVE_TO_POINT_BLOCKED_RADIUS_SCALE;
     int i;
     for (i = 0; i < N; i++)
     {
@@ -4121,7 +4123,7 @@ bool CTaskComplexDriveToPoint::IsTargetBlocked(CPed *pPed, CEntity **ppEntities,
             if (f2 < fRadius * fRadius)
             {
                 const float fRadiusSum = fVehicleRadius + fRadius;
-                if (f2ToTarget < fRadiusSum * fRadiusSum * DRIVE_TO_POINT_BLOCKED_RADIUS_SCALE)
+                if (f2ToTarget < fRadiusSum * fRadiusSum * fRadiusScale)
                     return true;
             }
         }

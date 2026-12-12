@@ -28,15 +28,21 @@ matched:
 - IsRestartingAfterDeath__11CPlayerInfoFv
 - KillPlayer__11CPlayerInfoFv
 - MakePlayerSafe__11CPlayerInfoFbf
+- Render__16CPlayerCrossHairFi
 - SetInitialState__14CPlayerPedDataFv
 - SetLastTargetVehicle__11CPlayerInfoFP8CVehicle
 - StreamParachuteWeapon__11CPlayerInfoFb
+- Update__16CPlayerCrossHairFiP4CPad
 - WorkOutEnergyFromHunger__11CPlayerInfoFv
 - __ct__11CPlayerInfoFv
 - __ct__14CPlayerPedDataFv
 - __dt__14CPlayerPedDataFv
 constants:
   KillPlayer__11CPlayerInfoFv+0x24: 0x00666338
+  OldTargetX: 0x00701BB0
+  OldTargetY: 0x00701BE0
+  OldTime: 0x00701C10
+  Render__16CPlayerCrossHairFi+0xa0: 0x00666348
   WorkOutEnergyFromHunger__11CPlayerInfoFv+0x20: 0x0066BA04
   WorkOutEnergyFromHunger__11CPlayerInfoFv+0x38: 0x0066BA00
   WorkOutEnergyFromHunger__11CPlayerInfoFv+0xc8: 0x0066BA08

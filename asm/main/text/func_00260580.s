@@ -2993,7 +2993,7 @@ glabel func_00260580
   .L00263030:
     /* 1631B0 00263030 2D28C002 */  daddu      $a1, $s6, $zero
     /* 1631B4 00263034 2D30A002 */  daddu      $a2, $s5, $zero
-    /* 1631B8 00263038 0095090C */  jal        func_00265400
+    /* 1631B8 00263038 0095090C */  jal        Update__16CPlayerCrossHairFiP4CPad
     /* 1631BC 0026303C 84018426 */   addiu     $a0, $s4, 0x184
     /* 1631C0 00263040 E400838E */  lw         $v1, 0xE4($s4)
     /* 1631C4 00263044 9A3B013C */  lui        $at, (0x3B9AC9FF >> 16)

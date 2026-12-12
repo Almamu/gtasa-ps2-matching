@@ -100,7 +100,7 @@ glabel func_00243370
     /* 143640 002434C0 00000000 */   nop
     /* 143644 002434C4 78D40A0C */  jal        UpdateTrains__6CTrainFv
     /* 143648 002434C8 00000000 */   nop
-    /* 14364C 002434CC 08F60B0C */  jal        func_002FD820
+    /* 14364C 002434CC 08F60B0C */  jal        UpdateHelis__5CHeliFv
     /* 143650 002434D0 00000000 */   nop
     /* 143654 002434D4 DC440B0C */  jal        Update__7CDarkelFv
     /* 143658 002434D8 00000000 */   nop
