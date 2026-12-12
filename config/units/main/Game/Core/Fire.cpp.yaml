@@ -8,6 +8,7 @@ matched:
 - Extinguish__5CFireFv
 - FindNearestFire__12CFireManagerFRC7CVectorbb
 - GetNextFreeFire__12CFireManagerFUc
+- GetNumFiresInArea__12CFireManagerFffffff
 - GetNumFiresInRange__12CFireManagerFP7CVectorf
 - GetNumOfNonScriptFires__12CFireManagerFv
 - GetScriptFireCoords__12CFireManagerFs
@@ -20,6 +21,7 @@ matched:
 - Shutdown__12CFireManagerFv
 - StartFire__12CFireManagerF7CVectorfUcP7CEntityUiScUc
 - StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci
+- TryToStartFireAtCoors__13CCreepingFireF7CVectorScbbf
 - Update__13CCreepingFireFv
 - __ct__5CFireFv
 - __dt__5CFireFv

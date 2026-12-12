@@ -568,7 +568,7 @@ glabel func_004D4470
     /* 3D4DEC 004D4C6C B801B1C7 */  lwc1       $f17, 0x1B8($sp)
   .L004D4C70:
     /* 3D4DF0 004D4C70 7C00043C */  lui        $a0, %hi(gFireManager)
-    /* 3D4DF4 004D4C74 B07D0A0C */  jal        func_0029F6C0
+    /* 3D4DF4 004D4C74 B07D0A0C */  jal        GetNumFiresInArea__12CFireManagerFffffff
     /* 3D4DF8 004D4C78 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 3D4DFC 004D4C7C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 3D4E00 004D4C80 2D202002 */  daddu      $a0, $s1, $zero
