@@ -3869,6 +3869,13 @@ CTask *CTaskComplexCarDrive::ControlSubTask(CPed *pPed)
     case CTaskTypes::TASK_SIMPLE_CAR_DRIVE:
         pReturnTask = Drive(pPed);
         break;
+    case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER:
+    case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER:
+    case CTaskTypes::TASK_COMPLEX_LEAVE_ANY_CAR:
+    case CTaskTypes::TASK_COMPLEX_ENTER_ANY_CAR_AS_DRIVER:
+    case CTaskTypes::TASK_SIMPLE_CREATE_CAR_AND_GET_IN:
+    case CTaskTypes::TASK_COMPLEX_WANDER:
+        break;
     case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_ANY_MEANS:
         if (pPed->m_pMyVehicle && pPed->m_nPedFlags.bInVehicle)
         {
