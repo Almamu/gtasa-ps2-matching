@@ -628,7 +628,7 @@ glabel LoadScene__11CFileLoaderFPCc
     /* 3D30 008916B0 00000000 */   nop
     /* 3D34 008916B4 00000000 */  nop
   jlabel .L008916B8
-    /* 3D38 008916B8 E846220C */  jal        func_00891BA0
+    /* 3D38 008916B8 E846220C */  jal        LoadStuntJump__11CFileLoaderFPCc
     /* 3D3C 008916BC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D40 008916C0 03000010 */  b          .L008916D0
     /* 3D44 008916C4 00000000 */   nop

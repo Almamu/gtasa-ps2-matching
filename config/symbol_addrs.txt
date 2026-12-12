@@ -9,6 +9,7 @@ ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
+InitialisePlatform__Fv = 0x00245820; // type:func
 exit = 0x0054BAD0; // type:func
 
 // The cover check at 0x0040DDBC calls this helper.
@@ -42,10 +43,6 @@ RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc = 0x0011E550; // typ
 Update__16CPlayerCrossHairFiP4CPad = 0x00265400; // type:func
 Render__16CPlayerCrossHairFi = 0x00265840; // type:func
 
-// RenderWare palette operations used by the road-sign texture loader.
-RwRasterLockPalette = 0x00343460; // type:func
-RwRasterUnlockPalette = 0x00343498; // type:func
-
 // CClock (src/Game/Core/Clock.cpp)
 Initialise__6CClockFUi = 0x0022CCC0; // type:func
 SetGameClock__6CClockFUcUcUc = 0x0022CD00; // type:func
@@ -78,6 +75,10 @@ VolumetricClouds_Create__7CCloudsFP7CVector = 0x002F0640; // type:func
 
 // The PS2 vehicle renderer's carfx1 texture loader (invented name).
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
+
+// PS2 weather update and rain particle routines.
+Update__8CWeatherFv = 0x002BC5E0; // type:func
+AddRain__8CWeatherFv = 0x002BE050; // type:func
 
 // used by CClock
 m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4
@@ -209,6 +210,11 @@ GetNoOfFreeSpaces__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv = 0x002E2B10; 
 // The plane-trail array's element constructor in the fluff static initializer.
 __ct__11CPlaneTrailFv = 0x002E2B40; // type:func
 
+Initialise__6CPoolsFv = 0x00266000; // type:func
+// Wrapper names inferred from the calls to the memory manager.
+PopMemId__Fv = 0x00266230; // type:func
+PushMemId__Fi = 0x00266240; // type:func
+
 // Pool allocation and flag setup called from CPools::Initialise.
 __ct__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FiPCc = 0x00266B90; // type:func
 SetReference__28CPool_LT_9CBuilding_CM_9CBuilding_GT_Fii = 0x00266C30; // type:func
@@ -288,6 +294,7 @@ D_005F7790 = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
 CdStreamShutdown__Fv = 0x00300130; // type:func
 // The streaming code calls this texture-dictionary getter at 0x002C7F28.
+Process__4CCamFv = 0x00201AC0; // type:func
 GetTexDictionary__14CBaseModelInfoFv = 0x002C7F50; // type:func
 // The two tables at 0x00624C80 and 0x00624CF0 classify vehicle upgrades.
 SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func

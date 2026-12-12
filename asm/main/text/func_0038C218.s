@@ -22,7 +22,7 @@ glabel func_0038C218
     /* 28C3BC 0038C23C 000040AC */  sw         $zero, 0x0($v0)
     /* 28C3C0 0038C240 03008010 */  beqz       $a0, .L0038C250
     /* 28C3C4 0038C244 040040AC */   sw        $zero, 0x4($v0)
-    /* 28C3C8 0038C248 A42C0E0C */  jal        func_0038B290
+    /* 28C3C8 0038C248 A42C0E0C */  jal        RpWorldAddCamera
     /* 28C3CC 0038C24C 2D280002 */   daddu     $a1, $s0, $zero
   .L0038C250:
     /* 28C3D0 0038C250 2D100002 */  daddu      $v0, $s0, $zero

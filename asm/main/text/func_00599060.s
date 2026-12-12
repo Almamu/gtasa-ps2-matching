@@ -26,7 +26,7 @@ glabel func_00599060
     /* 499214 00599094 01000324 */  addiu      $v1, $zero, 0x1
     /* 499218 00599098 8D008314 */  bne        $a0, $v1, .L005992D0
     /* 49921C 0059909C 00000000 */   nop
-    /* 499220 005990A0 A40C828F */  lw         $v0, %gp_rel(D_0066BE94)($gp)
+    /* 499220 005990A0 A40C828F */  lw         $v0, %gp_rel(LightningDuration__8CWeather)($gp)
     /* 499224 005990A4 403F033C */  lui        $v1, (0x3F400000 >> 16)
     /* 499228 005990A8 00088344 */  mtc1       $v1, $f1
     /* 49922C 005990AC 04004004 */  bltz       $v0, .L005990C0
@@ -55,7 +55,7 @@ glabel func_00599060
     /* 499280 00599100 00030146 */   add.s     $f12, $f0, $f1
     /* 499284 00599104 8C1A868F */  lw         $a2, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 499288 00599108 CCCC043C */  lui        $a0, (0xCCCCCCCD >> 16)
-    /* 49928C 0059910C A40C858F */  lw         $a1, %gp_rel(D_0066BE94)($gp)
+    /* 49928C 0059910C A40C858F */  lw         $a1, %gp_rel(LightningDuration__8CWeather)($gp)
     /* 499290 00599110 CDCC8434 */  ori        $a0, $a0, (0xCCCCCCCD & 0xFFFF)
     /* 499294 00599114 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 499298 00599118 00088344 */  mtc1       $v1, $f1
