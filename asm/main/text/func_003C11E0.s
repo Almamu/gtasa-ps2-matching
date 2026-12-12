@@ -11,7 +11,7 @@ nonmatching func_003C11E0, 0x158
 
 glabel func_003C11E0
     /* 2C1360 003C11E0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 2C1364 003C11E4 18CB828F */  lw         $v0, %gp_rel(D_00667D08)($gp)
+    /* 2C1364 003C11E4 18CB828F */  lw         $v0, %gp_rel(RtAnimInterpolatorInfoBlockNumEntries)($gp)
     /* 2C1368 003C11E8 2000B07F */  sq         $s0, 0x20($sp)
     /* 2C136C 003C11EC 2D380000 */  daddu      $a3, $zero, $zero
     /* 2C1370 003C11F0 1000BFFF */  sd         $ra, 0x10($sp)

@@ -9,62 +9,11 @@
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/tool/anim/rtanim.c#2 $";
 
-/* The rest of the file is #354's: RtAnimAnimationFreeListCreateParams was listed in #353 (rpuvanim), but the SDK's
- * rtanim.obj starts with it. */
+/* The most interpolator schemes RtAnimRegisterInterpolationScheme takes. */
+#define rtANIMMAXINTERPOLATORS 16
 
-static RwInt32 _rtAnimAnimationFreeListBlockSize = 128; /* a free list's default block size (#4452) */
-static RwInt32 _rtAnimAnimationFreeListPreallocBlocks = 1;
-
-void RtAnimAnimationFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rtAnimAnimationFreeListBlockSize = blockSize;
-    _rtAnimAnimationFreeListPreallocBlocks = numBlocksToPrealloc;
-}
-
-RwFreeList *RtAnimAnimationFreeList;
-RwFreeList RtAnimAnimationFreeListSpace;
-/* the most interpolator schemes RtAnimRegisterInterpolationScheme takes */
-#define rtANIMMAXINTERPOLATORS 16 /* real name unknown */
-
-RwInt32 RtAnimInterpolatorInfoBlockNumEntries = 0;
+extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
 RtAnimInterpolatorInfo RtAnimInterpolatorInfoBlock[rtANIMMAXINTERPOLATORS];
-
-/* Clearing instance and returning it once is the SDK's own idiom, as HAnimOpen and UVAnimOpen write it; Android's
- * returns NULL from the test, which cl 13 makes branchless (neg, sbb, and) */
-static void *AnimOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    RtAnimAnimationFreeList = RwFreeListCreateAndPreallocateSpace(sizeof(RtAnimAnimation),
-                                                                  _rtAnimAnimationFreeListBlockSize, sizeof(RwInt32),
-                                                                  _rtAnimAnimationFreeListPreallocBlocks,
-                                                                  &RtAnimAnimationFreeListSpace,
-                                                                  rwMEMHINTDUR_GLOBAL | rwID_ANIMANIMATION);
-    if (!RtAnimAnimationFreeList)
-        instance = NULL;
-
-    return instance;
-}
-
-static void *AnimClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    RtAnimInterpolatorInfoBlockNumEntries = 0;
-
-    if (RtAnimAnimationFreeList)
-    {
-        RwFreeListDestroy(RtAnimAnimationFreeList);
-        RtAnimAnimationFreeList = NULL;
-    }
-
-    return instance;
-}
-
-RwBool RtAnimInitialize(void)
-{
-    RwBool result;
-
-    result = RwEngineRegisterPlugin(0, rwID_ANIMTOOLKIT, AnimOpen, AnimClose) > 0;
-
-    return result;
-}
 
 RwBool RtAnimRegisterInterpolationScheme(RtAnimInterpolatorInfo *interpInfo)
 {
@@ -138,13 +87,6 @@ RtAnimAnimation *RtAnimAnimationCreate(RwInt32 typeID, RwInt32 numFrames, RwInt3
     }
 
     return pAnimation;
-}
-
-RwBool RtAnimAnimationDestroy(RtAnimAnimation *animation)
-{
-    RwFree(animation);
-
-    return TRUE;
 }
 
 RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream)

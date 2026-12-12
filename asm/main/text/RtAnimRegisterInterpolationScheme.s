@@ -10,7 +10,7 @@
 nonmatching RtAnimRegisterInterpolationScheme, 0x238
 
 glabel RtAnimRegisterInterpolationScheme
-    /* 2C0B30 003C09B0 18CB828F */  lw         $v0, %gp_rel(D_00667D08)($gp)
+    /* 2C0B30 003C09B0 18CB828F */  lw         $v0, %gp_rel(RtAnimInterpolatorInfoBlockNumEntries)($gp)
     /* 2C0B34 003C09B4 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 2C0B38 003C09B8 2000BFFF */  sd         $ra, 0x20($sp)
     /* 2C0B3C 003C09BC 2D284000 */  daddu      $a1, $v0, $zero
@@ -151,7 +151,7 @@ glabel RtAnimRegisterInterpolationScheme
     /* 2C0D24 003C0BA4 2F0066B0 */  sdl        $a2, 0x2F($v1)
     /* 2C0D28 003C0BA8 280066B4 */  sdr        $a2, 0x28($v1)
     /* 2C0D2C 003C0BAC 0B000010 */  b          .L003C0BDC
-    /* 2C0D30 003C0BB0 18CB85AF */   sw        $a1, %gp_rel(D_00667D08)($gp)
+    /* 2C0D30 003C0BB0 18CB85AF */   sw        $a1, %gp_rel(RtAnimInterpolatorInfoBlockNumEntries)($gp)
   .L003C0BB4:
     /* 2C0D34 003C0BB4 B7010224 */  addiu      $v0, $zero, 0x1B7
     /* 2C0D38 003C0BB8 01000424 */  addiu      $a0, $zero, 0x1
