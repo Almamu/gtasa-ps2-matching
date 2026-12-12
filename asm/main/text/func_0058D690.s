@@ -54,13 +54,13 @@ glabel func_0058D690
     /* 48D8B0 0058D730 9C1980A3 */  sb         $zero, %gp_rel(D_0066CB8C)($gp)
     /* 48D8B4 0058D734 00000000 */  nop
   .L0058D738:
-    /* 48D8B8 0058D738 D46B0D0C */  jal        func_0035AF50
+    /* 48D8B8 0058D738 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 48D8BC 0058D73C 01000424 */   addiu     $a0, $zero, 0x1
     /* 48D8C0 0058D740 9019848F */  lw         $a0, %gp_rel(D_0066CB80)($gp)
     /* 48D8C4 0058D744 0C000526 */  addiu      $a1, $s0, 0xC
     /* 48D8C8 0058D748 F6AD0D0C */  jal        func_0036B7D8
     /* 48D8CC 0058D74C 01000624 */   addiu     $a2, $zero, 0x1
-    /* 48D8D0 0058D750 D46B0D0C */  jal        func_0035AF50
+    /* 48D8D0 0058D750 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 48D8D4 0058D754 2D202002 */   daddu     $a0, $s1, $zero
     /* 48D8D8 0058D758 03000010 */  b          .L0058D768
     /* 48D8DC 0058D75C 01000224 */   addiu     $v0, $zero, 0x1

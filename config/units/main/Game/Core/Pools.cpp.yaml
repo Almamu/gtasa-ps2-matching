@@ -14,7 +14,10 @@ matched:
 - GetSize__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
 - GetSlot__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
 - GetStorageSize__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
+- Initialise__6CPoolsFv
 - MakeSureSlotInObjectPoolIsEmpty__6CPoolsFi
+- PopMemId__Fv
+- PushMemId__Fi
 - SetIsFree__20CPool_LT_5CTask_CM_A128_c_GT_Fib
 - SetIsFree__20CPool_LT_6CEvent_CM_A68_c_GT_Fib
 - SetIsFree__21CPool_LT_4CPed_CM_7CCopPed_GT_Fib
@@ -63,3 +66,18 @@ matched:
 constants:
   CheckPoolsEmpty__6CPoolsFv+0xc4: 0x005FA660
   CheckPoolsEmpty__6CPoolsFv+0xec: 0x005FA690
+  Initialise__6CPoolsFv+0x1c: 0x005FA5B8
+  Initialise__6CPoolsFv+0x40: 0x005FA5C8
+  Initialise__6CPoolsFv+0x64: 0x005FA5D8
+  Initialise__6CPoolsFv+0x94: 0x00666350
+  Initialise__6CPoolsFv+0xa8: 0x005FA5E8
+  Initialise__6CPoolsFv+0xcc: 0x005FA5F8
+  Initialise__6CPoolsFv+0xfc: 0x00666358
+  Initialise__6CPoolsFv+0x11c: 0x00666360
+  Initialise__6CPoolsFv+0x130: 0x005FA608
+  Initialise__6CPoolsFv+0x160: 0x00666368
+  Initialise__6CPoolsFv+0x180: 0x00666370
+  Initialise__6CPoolsFv+0x194: 0x005FA618
+  Initialise__6CPoolsFv+0x1b8: 0x005FA628
+  Initialise__6CPoolsFv+0x1dc: 0x005FA638
+  Initialise__6CPoolsFv+0x200: 0x005FA648

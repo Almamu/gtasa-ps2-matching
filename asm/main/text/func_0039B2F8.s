@@ -19,12 +19,12 @@ glabel func_0039B2F8
     /* 29B490 0039B310 80006330 */  andi       $v1, $v1, 0x80
     /* 29B494 0039B314 05006010 */  beqz       $v1, .L0039B32C
     /* 29B498 0039B318 0100043C */   lui       $a0, (0x11010 >> 16)
-    /* 29B49C 0039B31C 22060F0C */  jal        func_003C1888
+    /* 29B49C 0039B31C 22060F0C */  jal        GetPS2Pipeline
     /* 29B4A0 0039B320 10108434 */   ori       $a0, $a0, (0x11010 & 0xFFFF)
     /* 29B4A4 0039B324 04000010 */  b          .L0039B338
     /* 29B4A8 0039B328 7C0002AE */   sw        $v0, 0x7C($s0)
   .L0039B32C:
-    /* 29B4AC 0039B32C 22060F0C */  jal        func_003C1888
+    /* 29B4AC 0039B32C 22060F0C */  jal        GetPS2Pipeline
     /* 29B4B0 0039B330 0F108434 */   ori       $a0, $a0, (0x1100F & 0xFFFF)
     /* 29B4B4 0039B334 7C0002AE */  sw         $v0, 0x7C($s0)
   .L0039B338:

@@ -6,6 +6,7 @@ matched:
 - Init__6CBirdsFv
 - Render__6CBirdsFv
 - Update__6CBirdsFv
+- __ct__5CBirdFv
 constants:
   BirdOffsetInFlockX: 0x00625F40
   BirdOffsetInFlockY: 0x00625F60

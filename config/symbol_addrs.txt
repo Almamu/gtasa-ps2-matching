@@ -9,6 +9,7 @@ ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
+InitialisePlatform__Fv = 0x00245820; // type:func
 exit = 0x0054BAD0; // type:func
 
 // The cover check at 0x0040DDBC calls this helper.
@@ -75,6 +76,10 @@ VolumetricClouds_Create__7CCloudsFP7CVector = 0x002F0640; // type:func
 // The PS2 vehicle renderer's carfx1 texture loader (invented name).
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
+// PS2 weather update and rain particle routines.
+Update__8CWeatherFv = 0x002BC5E0; // type:func
+AddRain__8CWeatherFv = 0x002BE050; // type:func
+
 // used by CClock
 m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4
 m_aCheatsActive__6CCheat = 0x0088D800; // bool8[92] (FASTWEATHER_CHEAT = 11 at 0x88D80B, MIDNIGHT 55, DUSK 56)
@@ -127,6 +132,12 @@ SetCloseFarAlphaDist__14CGrassRendererFff = 0x0048C840; // type:func
 FlushTriPlantBuffer__14CGrassRendererFv = 0x0048C9B0; // type:func
 SetPlantAlphaDistances__Fff = 0x0048C9F0; // type:func (invented name)
 
+// The material and texture constructors called by the road-sign builder.
+RpMaterialCreate = 0x0037DFE8; // type:func
+CreateRoadsignTexture__18CCustomRoadsignMgrFPci = 0x004FB700; // type:func
+// The four-byte road-sign palette initializer precedes three zero words.
+D_00668568 = 0x00668568;
+
 // two zero words after TxdLoad.cpp's numberTextures (0x667C80, -1), which then fills its asm file
 D_00667C84 = 0x00667C84;
 
@@ -158,6 +169,10 @@ D_0086A930 = 0x0086A930;
 
 // PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
 AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
+
+// Occluder arrays' constructors, identified from the static initializer at 0x0065A090.
+__ct__9CVuVectorFv = 0x003B6910; // type:func
+__ct__15CActiveOccluderFv = 0x003B6920; // type:func
 
 // Occlusion.cpp's outline containment test.
 OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder = 0x003B1B90; // type:func
@@ -199,6 +214,11 @@ GetNoOfFreeSpaces__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv = 0x002E2B10; 
 // The plane-trail array's element constructor in the fluff static initializer.
 __ct__11CPlaneTrailFv = 0x002E2B40; // type:func
 
+Initialise__6CPoolsFv = 0x00266000; // type:func
+// Wrapper names inferred from the calls to the memory manager.
+PopMemId__Fv = 0x00266230; // type:func
+PushMemId__Fi = 0x00266240; // type:func
+
 // Pool allocation and flag setup called from CPools::Initialise.
 __ct__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FiPCc = 0x00266B90; // type:func
 SetReference__28CPool_LT_9CBuilding_CM_9CBuilding_GT_Fii = 0x00266C30; // type:func
@@ -214,8 +234,14 @@ SetIsFree__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_Fib = 0x00
 __vt__16CWeaponModelInfo = 0x0065C9C0;
 __vt__22CDamageAtomicModelInfo = 0x0065D400;
 __vt__28CEventVehicleDamageCollision = 0x0065B890;
+// The scripted brain task array's static initializer uses this destructor (0x0065A3F4).
+__dt__28CScriptedBrainTaskStoreEntryFv = 0x00425DF0; // type:func
+
 // The TaskSeekEntity startup routine fills the follow-leader formation offsets here.
 __ct__20CFollowLeaderOffSetsFv = 0x004ADA90; // type:func
+// The task vtables identify these two abort overrides at 0x00661150 and 0x00662940.
+MakeAbortable__25CTaskComplexGoToAttractorFP4CPediPC6CEvent = 0x0045A500; // type:func
+MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent = 0x004E1CA0; // type:func
 // CPedGroup's default task allocators, placed by their slots (AllocateDefaultTasks known) and confirmed by GetType's
 // constant (4, 5, 3, 2, 1, 0)
 __vt__43CPedGroupDefaultTaskAllocatorSitInLeaderCar = 0x00661EA0;
@@ -238,7 +264,11 @@ D_0062638C = 0x0062638C;
 Shutdown__8CPedTypeFv = 0x0019FD30;
 // The radar trace element constructor and the renderer initialization stub.
 __ct__11sRadarTraceFv = 0x0026F550; // type:func
+// The two radar calls at 0x0026966C and 0x002696B0 draw concentric near-clip circles.
+DrawCircleAtNearClip__9CSprite2dFRC9CVector2DfRC5CRGBAi = 0x002B22F0; // type:func
 Init__9CRendererFv = 0x0026F570; // type:func
+// The init call at 0x0088E6A8 clears both conversation arrays.
+Clear__14CConversationsFv = 0x004D6940; // type:func
 
 // PS2 remote-vehicle cleanup, and the empty player-skin cleanup called during RenderWare shutdown.
 BlowUpRCBuggy__11CPlayerInfoFb = 0x00265030; // type:func
@@ -275,6 +305,7 @@ D_005F7790 = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
 CdStreamShutdown__Fv = 0x00300130; // type:func
 // The streaming code calls this texture-dictionary getter at 0x002C7F28.
+Process__4CCamFv = 0x00201AC0; // type:func
 GetTexDictionary__14CBaseModelInfoFv = 0x002C7F50; // type:func
 // The two tables at 0x00624C80 and 0x00624CF0 classify vehicle upgrades.
 SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func
@@ -327,6 +358,8 @@ __ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 Update__10CCullZonesFv = 0x00306A00; // type:func
 
 // Element constructors used by the explosion and shot static arrays.
+// Used by the gaBulletInfo array initializer at 0x00658130.
+__ct__11CBulletInfoFv = 0x0012E0D0; // type:func
 __ct__10CExplosionFv = 0x001301B0; // type:func
 __ct__9CShotInfoFv = 0x00133850; // type:func
 
@@ -341,6 +374,10 @@ GetAeroplaneCompStatus__14CDamageManagerCFi = 0x00162730; // type:func
 ProgressAeroplaneDamage__14CDamageManagerFUc = 0x00162970; // type:func
 ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type:func
 
+// The speech-slot array initializer passes these callbacks at 0x0065AE10.
+__dt__16CAEPedSpeechSlotFv = 0x005646E0; // type:func
+__ct__16CAEPedSpeechSlotFv = 0x00564730; // type:func
+
 // The sound manager uses this default constructor for both sound arrays (0x0065AE50).
 __ct__8CAESoundFv = 0x0056CE40; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
@@ -348,6 +385,9 @@ Stop__8CCreditsFv = 0x00322F70; // type:func
 // Element constructors used by the TimeCycle static initializer at 0x006590B0.
 __ct__7CVectorFv = 0x0027B480; // type:func
 __ct__13CTimeCycleBoxFv = 0x0027B490; // type:func
+
+// The bird array's static initializer uses this constructor (0x0065A934).
+__ct__5CBirdFv = 0x004BB060; // type:func
 
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
@@ -416,6 +456,16 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+// CTrain vtable ProcessControl entry at 0x0065C4F0.
+ProcessControl__6CTrainFv = 0x002B51F0; // type:func
+// Train collision scan called at 0x002B738C and 0x00503B40.
+MarkSurroundingEntitiesForCollisionWithTrain__F7CVectorfP7CEntity = 0x002B7920; // type:func
+// Passenger departure called by CTrain::ProcessControl.
+RemoveRandomPassenger__6CTrainFv = 0x002B7EA0; // type:func
+// Passenger boarding called by CTrain::ProcessControl.
+AddNearbyPedAsRandomPassenger__6CTrainFv = 0x002B80F0; // type:func
+// Mission train creation called by CTrain::DoTrainGenerationAndRemoval.
+CreateMissionTrain__6CTrainF7CVectorbUiPP6CTrainPP6CTrainiib = 0x002B87A0; // type:func
 
 // The two inform queues' init calls at 0x001F9608 and 0x001F9610.
 Init__24CInformFriendsEventQueueFv = 0x003DE7B0; // type:func
@@ -425,11 +475,29 @@ Init__22CInformGroupEventQueueFv = 0x003DEBE0; // type:func
 AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed = 0x003E7740; // type:func
 AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup = 0x003E9940; // type:func
 
+// Callbacks and material setup for the PS2 building UV-animation pipelines.
+BuildingUVAMaterialSetPipeline__FP10RpMaterial = 0x0058BC80; // type:func (invented name)
+BuildingDNUVAInstanceTest__FP16RxPS2AllPipeData = 0x0058AA10; // type:func (invented name)
+BuildingDNUVAInstance__FP16RxPS2AllPipeData = 0x0058A0B0; // type:func (invented name)
+BuildingDNUVAPostMesh__FP16RxPS2AllPipeData = 0x0058AA20; // type:func (invented name)
+BuildingUVAInstanceTest__FP16RxPS2AllPipeData = 0x0058B800; // type:func (invented name)
+BuildingUVAInstance__FP16RxPS2AllPipeData = 0x0058AEC0; // type:func (invented name)
+BuildingUVAPostMesh__FP16RxPS2AllPipeData = 0x0058B810; // type:func (invented name)
+BuildingDNUVAMaterialSetPipeline__FP10RpMaterial = 0x0058AE90; // type:func (invented name)
+
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
 // The camera's roof query, called at 0x00222BD0.
 FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
 
+// The idle renderer calls the empty load-monitor display hook at 0x00246B84.
+Render__12CLoadMonitorFv = 0x00595B80; // type:func
+
 // The debug font startup call is at 0x0088E2F8.
 CreateDebugFont__Fv = 0x00110480; // type:func
+
+// The PS2 pipeline definition registrar and its default atomic setup.
+RxPS2AllDefaultAtomicSetup = 0x00392368; // type:func (invented name)
+RegisterPS2Pipeline = 0x003C1838; // type:func (invented name)
+GetPS2Pipeline = 0x003C1888; // type:func (invented name)

@@ -110,6 +110,7 @@ segments:
       - [0x6DC0, rodata, data/D_00894740]
       - [0x6DC4, rodata, data/D_00894744]
       - [0x6DD0, rodata, data/D_00894750]
+      - [0x6DE4, rodata, data/D_00894764]
       - [0x6E00, rodata, data/D_00894780]
       - [0x6E10, rodata, data/jtbl_00894790]
       - [0x6E80, rodata, data/D_00894800]

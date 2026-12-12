@@ -75,7 +75,6 @@ public:
         return m_transform.GetHeading();
     }
     void AllocateMatrix();
-    bool HasFullTransform() { return m_pMat != NULL; }
     CVector GetRight() const
     {
         if (m_pMat)

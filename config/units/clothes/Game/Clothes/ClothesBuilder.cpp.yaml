@@ -2,6 +2,7 @@ src: src/Game/Clothes/ClothesBuilder.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddColour__15CClothesBuilderFP6RwRGBA
+- BlendGeometry__15CClothesBuilderFP7RpClumpPCcPCcPCcfff
 - BlendTextures__15CClothesBuilderFP9RwTextureP9RwTextureP9RwTexturefffi
 - BlendTextures__15CClothesBuilderFP9RwTextureP9RwTextureffi
 - BuildBoneIndexConversionTable__15CClothesBuilderFPUcP16RpHAnimHierarchyi
@@ -9,19 +10,25 @@ matched:
 - ConstructGeometryArray__15CClothesBuilderFPP10RpGeometryPUifff
 - ConstructTextures__15CClothesBuilderFP15RwTexDictionaryPUifff
 - CopyTexture__15CClothesBuilderFP9RwTexture
+- CreateSkinnedClump__15CClothesBuilderFP7RpClumpP15RwTexDictionaryR15CPedClothesDescPC15CPedClothesDescb
 - DestroySkinArrays__15CClothesBuilderFP15RwMatrixWeightsPUi
 - FillPalette__15CClothesBuilderFP6RwRGBA
 - FindAtomicFromNameCB__FP8RpAtomicPv
 - FindNearestColour__15CClothesBuilderFP6RwRGBA
 - InitPaletteOctTree__15CClothesBuilderFi
 - PlaceTextureOnTopOfTexture__15CClothesBuilderFP9RwTextureP9RwTexture
+- PreInstanceClump__FP7RpClump
 - PreprocessClothesDesc__15CClothesBuilderFR15CPedClothesDescb
 - PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
 - ReducePaletteOctTree__15CClothesBuilderFi
 - RemoveTexturesCB__FP9RwTexturePv
 - ShutdownPaletteOctTree__15CClothesBuilderFv
 constants:
+  CreateSkinnedClump__15CClothesBuilderFP7RpClumpP15RwTexDictionaryR15CPedClothesDescPC15CPedClothesDescb+0x64: 0x00894750
+  InstanceAtomicCB__FP8RpAtomicPv: 0x0088F9D0
   PreprocessClothesDesc__15CClothesBuilderFR15CPedClothesDescb+0x8c: 0x00894790
+  WorkOutRatios__FR15CPedClothesDescRfRfRf: 0x0088F850
+  directoryBuffer: 0x008948D0
   gOctTree: 0x008948A0
   gPlayerImageDir: 0x00898D90
   paletteGroupOrder: 0x00894780
@@ -38,5 +45,6 @@ shared:
   ConstructTextures__15CClothesBuilderFP15RwTexDictionaryPUifff+0x348: 0x0066A860
   ConstructTextures__15CClothesBuilderFP15RwTexDictionaryPUifff+0x4e8: 0x0066A868
   ConstructTextures__15CClothesBuilderFP15RwTexDictionaryPUifff+0x578: 0x0066A870
+  CreateSkinnedClump__15CClothesBuilderFP7RpClumpP15RwTexDictionaryR15CPedClothesDescPC15CPedClothesDescb+0x360: 0x0066A83C
   PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi+0x88: 0x0066A840
   PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi+0x1a0: 0x0066A848

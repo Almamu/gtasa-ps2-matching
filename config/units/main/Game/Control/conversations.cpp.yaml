@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AwkwardSay__14CConversationsFiP4CPed
 - ClearRecursively__17CConversationNodeFv
+- Clear__14CConversationsFv
 - Clear__17CConversationNodeFv
 - Clear__25CPedToPlayerConversationsFv
 - DoneSettingUpConversation__14CConversationsFb

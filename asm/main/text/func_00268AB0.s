@@ -802,7 +802,7 @@ glabel DrawEntityBlip__6CRadarFiUc
     /* 1697E0 00269660 06A30046 */  mov.s      $f12, $f20
     /* 1697E4 00269664 0F000624 */  addiu      $a2, $zero, 0xF
     /* 1697E8 00269668 C400A0E7 */  swc1       $f0, 0xC4($sp)
-    /* 1697EC 0026966C BCC80A0C */  jal        func_002B22F0
+    /* 1697EC 0026966C BCC80A0C */  jal        DrawCircleAtNearClip__9CSprite2dFRC9CVector2DfRC5CRGBAi
     /* 1697F0 00269670 C000A1E7 */   swc1      $f1, 0xC0($sp)
     /* 1697F4 00269674 DC000524 */  addiu      $a1, $zero, 0xDC
     /* 1697F8 00269678 6001A427 */  addiu      $a0, $sp, 0x160
@@ -819,7 +819,7 @@ glabel DrawEntityBlip__6CRadarFiUc
     /* 169824 002696A4 0F000624 */  addiu      $a2, $zero, 0xF
     /* 169828 002696A8 01A30046 */  sub.s      $f12, $f20, $f0
     /* 16982C 002696AC BC00A1E7 */  swc1       $f1, 0xBC($sp)
-    /* 169830 002696B0 BCC80A0C */  jal        func_002B22F0
+    /* 169830 002696B0 BCC80A0C */  jal        DrawCircleAtNearClip__9CSprite2dFRC9CVector2DfRC5CRGBAi
     /* 169834 002696B4 B800A2E7 */   swc1      $f2, 0xB8($sp)
     /* 169838 002696B8 C8000010 */  b          .L002699DC
     /* 16983C 002696BC 00000000 */   nop

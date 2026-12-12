@@ -2,3 +2,6 @@
 
 // The clothes overlay shutdown calls the OctTree pool flush wrapper.
 ShutdownPool__8COctTreeFv = 0x0088DAD0; // type:func
+
+// The clothes static initializer at 0x00894800 tail-calls the OctTree pool constructor.
+__ct__26CPool_LT_8COctTree_CM_8COctTree_GT_FPCc = 0x0088F830; // type:func

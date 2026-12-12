@@ -639,7 +639,7 @@ int32 CFileLoader::LoadAnimatedClumpObject(const char *pLine)
     return id;
 }
 
-int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
+inline int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
 {
     char *PathName[21];  // the DWARF's type: an array of pointers, used as the name's (large enough) buffer
     int32 nPathIndex;
@@ -648,7 +648,7 @@ int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
     return nPathIndex;
 }
 
-void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
+inline void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, width, density;
@@ -669,7 +669,7 @@ void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
                                   0);
 }
 
-void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
+inline void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, islandWidth, density;
@@ -1115,8 +1115,9 @@ static void AddBuildingInstancesToWorld(uint32 extra)
         pEntity = gpLoadedBuildings[i];
         if (pEntity->GetLodIndex() != -1)
         {
-            pEntity->SetLod(gpLoadedBuildings[pEntity->GetLodIndex()]);
-            pEntity->GetLod()->AddLodChild();
+            pLod = gpLoadedBuildings[pEntity->GetLodIndex()];
+            pEntity->SetLod(pLod);
+            pLod->AddLodChild();
         }
         else
             pEntity->SetLod(NULL);
@@ -1186,7 +1187,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fElasticity = 0.1f;
     // floats with half of it under water, as object.dat's percentage column works it out below
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fBuoyancyConstant =
-        OBJECT_INFINITE_MASS * PHYSICAL_GRAVITY * (100.0f / 50.0f);
+        ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fMass * PHYSICAL_GRAVITY * (100.0f / 50.0f);
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fUprootLimit = 0.0f;
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fCollisionDamageMultiplier = 1.0f;
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_nCollisionDamageEffect = 0;
@@ -1214,7 +1215,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
 
     int32 nObjectIndex = NUM_BUILTIN_OBJECT_INFOS;
 
-    for (pLine = CFileLoader::LoadLine(fid); pLine; pLine = CFileLoader::LoadLine(fid))
+    while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
     {
         if (*pLine == ';' || *pLine == '\0')
             continue;
@@ -1247,7 +1248,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
             ms_aObjectInfo[nObjectIndex].m_pFxSysBP = g_fxMan.FindFxSystemBP(fxName);
 
         ms_aObjectInfo[nObjectIndex].m_fBuoyancyConstant =
-            ms_aObjectInfo[nObjectIndex].m_fMass * (100.0f / fPercentSubmerged) * PHYSICAL_GRAVITY;
+            ms_aObjectInfo[nObjectIndex].m_fMass * PHYSICAL_GRAVITY * (100.0f / fPercentSubmerged);
         ms_aObjectInfo[nObjectIndex].m_nCollisionDamageEffect = Num1;
         ms_aObjectInfo[nObjectIndex].m_nCollisionSpecial = Num2;
         ms_aObjectInfo[nObjectIndex].m_CamAvoidThis = CamAvoid;
@@ -2016,7 +2017,7 @@ void CFileLoader::LoadScene(const char *pFilename)
 
     gNumLoadedBuildings = 0;
 
-    id = CFileMgr::OpenFile(pFilename, "rb");
+    id = CFileMgr::OpenFile(pFilename, "r");
 
     while ((pLine = LoadLine(id)) != NULL)
     {
@@ -2117,14 +2118,11 @@ void CFileLoader::LoadScene(const char *pFilename)
                     LoadTimeCyclesModifier(pLine);
                     break;
                 }
-
-                // "path" sections aren't read here: the first line of one ends the file. Android has a
-                // `case LOADING_IGNORE: goto done;` (its own note calls the goto a reconstruction), which puts the case
-                // in the jump table. PC's table starts at LOADING_INSTANCES (5b8916) and tests IGNORE here (5b8a09),
-                // so PC's code rules that form out (RV)
-                if (status == LOADING_IGNORE)
-                    break;
             }
+
+            // The first content line of a path section ends scene loading.
+            if (status == LOADING_IGNORE)
+                break;
         }
     }
 
