@@ -356,7 +356,7 @@ glabel StoreVisiblePedShadow__FP7CEntityffffff
     /* 15864 001156E4 86B30046 */  mov.s      $f14, $f22
     /* 15868 001156E8 0800A3FF */  sd         $v1, 0x8($sp)
     /* 1586C 001156EC 1401858F */  lw         $a1, %gp_rel(gpShadowPedTex)($gp)
-    /* 15870 001156F0 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
+    /* 15870 001156F0 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CCutsceneShadowb
     /* 15874 001156F4 C6AB0046 */   mov.s     $f15, $f21
   .L001156F8:
     /* 15878 001156F8 4000BFDF */  ld         $ra, 0x40($sp)
