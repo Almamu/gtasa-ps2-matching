@@ -16,6 +16,7 @@ jcopy_sample_rows = 0x008A1660; // type:func
 jzero_far = 0x008A16E0; // type:func
 jpeg_free_pool = 0x008A1180; // type:func
 jpeg_self_destruct = 0x008A1340; // type:func
+jpeg_fdct_float = 0x0089F880; // type:func
 jpeg_alloc_small = 0x0089FEF0; // type:func
 jpeg_alloc_large = 0x008A0130; // type:func
 jpeg_request_virt_sarray = 0x008A0530; // type:func
