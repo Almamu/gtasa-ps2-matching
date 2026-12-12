@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddTag__11CTagManagerFP7CEntity
 - AsAtomicModelInfoPtr__16CAtomicModelInfoFv
+- CreateTagMaterialPipe__Fv
 - GetAlpha__11CTagManagerFP7CEntity
 - GetAlpha__11CTagManagerFP8RpAtomic
 - GetNearestTag__11CTagManagerFRC7CVector
