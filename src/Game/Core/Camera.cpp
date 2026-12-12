@@ -9244,15 +9244,6 @@ bool CCamera::IsItTimeForNewcam(Int32 MovieCamMode, Int32 TimeWhenStarted)
     return false;
 }
 
-// PC passes true to the DW cameras, tries the roof only when the ground isn't found, and compares FixedCoors.z with
-// the ground in MOVIECAM18 and 19. The four angles are DEGTORAD(60), (190), (145) and (28): Android's decimals for 190
-// and 28 are a bit off (0x40543b68 and 0x3efa35de where the data has ...67 and ...dd).
-// MOVIECAM16, 18 and 19's distance test is two ifs, as libGTASA's columns show: the > test's vcmpe is at its condition's
-// start with the constant at the > (15766, 15866 and 15917 [9 29]; these ifs give [13 33], the neighbours' -4), where
-// Android's one test joined by || puts the vcmpe at the || ([33 62/63]). The < test has no row of its own (line 0). The
-// ARM code is the same either way, but with || each return false is sunk into the function's last one and its jump goes
-// to the front of the epilogue label's list, so cross-jumping keeps MOVIECAM16's copy of every shared tail where the
-// original keeps MOVIECAM1's (the fixed cameras') and MOVIECAM20's (TakeControl and the water check).
 bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
 {
     CVector FixedCoors, Speed;
@@ -9272,32 +9263,33 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
     case MOVIECAM0:
     {
         CVehicle *pVehicle = FindPlayerVehicle();
-        if (!pVehicle)
-            return false;
-
-        if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
+        if (pVehicle)
         {
-            if (pTargetEntity->GetModelIndex() != MODEL_SKIMMER)
+            if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
+            {
+                if (pTargetEntity->GetModelIndex() != MODEL_SKIMMER)
+                    return false;
+            }
+
+            if (pVehicle->GetModelIndex() == MODEL_RHINO)
                 return false;
+
+            {
+                CVector TempSource, TempFront;
+                float Angle = 0.0f;
+                TempSource = Multiply3x3(FindPlayerVehicle()->GetMatrix(), CVector(-1.4f, -2.3f, 0.3f));
+                TempSource += FindPlayerVehicle()->GetPosition();
+                // TODO(#701): Recover the original use of this forward vector copy (0x002229B0).
+                TempFront = FindPlayerVehicle()->GetMatrix().GetForward();
+
+                if (!CWorld::GetIsLineOfSightClear(pVehicle->GetPosition(), TempSource, true, false, false, false, false,
+                                                   false, false))
+                    return false;
+            }
+            TakeControl(pVehicle, CCam::MODE_WHEELCAM, TRANS_JUMP_CUT, OBBE_CAM_CONTROL);
+            return true;
         }
-
-        if (pVehicle->GetModelIndex() == MODEL_RHINO)
-            return false;
-
-        {
-            CVector TempSource, TempFront;
-            float Angle = 0.0f;
-            TempSource = Multiply3x3(FindPlayerVehicle()->GetMatrix(), CVector(-1.4f, -2.3f, 0.3f));
-            TempSource += FindPlayerVehicle()->GetPosition();
-            // a statement whose only trace is this call (its result is unused)
-            TempFront = FindPlayerVehicle()->GetMatrix().GetForward();
-
-            if (!CWorld::GetIsLineOfSightClear(pVehicle->GetPosition(), TempSource, true, false, false, false, false,
-                                               false, false))
-                return false;
-        }
-        TakeControl(pVehicle, CCam::MODE_WHEELCAM, TRANS_JUMP_CUT, OBBE_CAM_CONTROL);
-        return true;
+        return false;
     }
     case MOVIECAM1:
         FixedCoors = FindPlayerCoors();
@@ -9329,7 +9321,12 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
             return false;
         Diff = FindPlayerCoors() - FixedCoors;
         Diff.z = 0.0f;
-        if ((Diff.Magnitude() > MOVIECAM1_MAX_DIST_AWAY && DotProduct(FindPlayerSpeed(), Diff) > 0.0f) || Diff.Magnitude() < MOVIECAM1_DIST_TOO_CLOSE)
+        if (Diff.Magnitude() > MOVIECAM1_MAX_DIST_AWAY)
+        {
+            if (DotProduct(FindPlayerSpeed(), Diff) > 0.0f)
+                return false;
+        }
+        if (Diff.Magnitude() < MOVIECAM1_DIST_TOO_CLOSE)
             return false;
 
         SetCamPositionForFixedMode(FixedCoors, CVector(0.0f, 0.0f, 0.0f));
@@ -9368,7 +9365,12 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
             return false;
         Diff = FindPlayerCoors() - FixedCoors;
         Diff.z = 0.0f;
-        if ((Diff.Magnitude() > MOVIECAM2_MAX_DIST_AWAY && DotProduct(FindPlayerSpeed(), Diff) > 0.0f) || Diff.Magnitude() < MOVIECAM2_DIST_TOO_CLOSE)
+        if (Diff.Magnitude() > MOVIECAM2_MAX_DIST_AWAY)
+        {
+            if (DotProduct(FindPlayerSpeed(), Diff) > 0.0f)
+                return false;
+        }
+        if (Diff.Magnitude() < MOVIECAM2_DIST_TOO_CLOSE)
             return false;
 
         SetCamPositionForFixedMode(FixedCoors, CVector(0.0f, 0.0f, 0.0f));
@@ -9384,7 +9386,7 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
         Speed.z = 0.0f;
         Speed.Normalise();
         FixedCoors += Speed * MOVIECAM3_DIST_AWAY;
-        FixedCoors += CVector(Speed.y * 8.0f, -Speed.x * 8.0f, 0.0f);
+        FixedCoors += CVector(8.0f * Speed.y, -8.0f * Speed.x, 0.0f);
         FixedCoors.z += 16.0f;
 
         if (!CWorld::GetIsLineOfSightClear(FindPlayerCoors(), FixedCoors, true, false, false, false, false, false,
@@ -9405,7 +9407,7 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
         Speed.z = 0.0f;
         Speed.Normalise();
         FixedCoors += Speed * MOVIECAM5_DIST_AWAY;
-        FixedCoors += CVector(-Speed.y * 6.0f, Speed.x * 6.0f, 0.0f);
+        FixedCoors += CVector(-6.0f * Speed.y, 6.0f * Speed.x, 0.0f);
         NewZ = CWorld::FindGroundZFor3DCoord(FixedCoors.x, FixedCoors.y, FixedCoors.z + MOVIECAM_GROUND_PROBE_HEIGHT, &bIs, NULL);
         if (bIs)
             FixedCoors.z = NewZ + 3.5f;
@@ -9519,6 +9521,8 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
                             float Angle = 0.0f;
                             TempSource = Multiply3x3(pVeh->GetMatrix(), CVector(-1.4f, -2.3f, 0.3f));
                             TempSource += pVeh->GetPosition();
+                            // TODO(#701): Recover the original use of this forward vector copy (0x00223B0C).
+                            TempFront = pVeh->GetMatrix().GetForward();
 
                             if (!CWorld::GetIsLineOfSightClear(pVeh->GetPosition(), TempSource, true, false, false,
                                                                false, false, false, false))
@@ -9533,10 +9537,12 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
         }
         return false;
     }
+    case MOVIECAM14:
+        return false;
     case MOVIECAM15:
     {
         if (!FindPlayerVehicle())
-            return false;
+            break;
         FixedCoors = FindPlayerCoors();
         Speed = FindPlayerSpeed();
         Speed.z = 0.0f;
@@ -9553,8 +9559,12 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
         CVector CamDiff = FindPlayerCoors() - FixedCoors;
         Diff = FindPlayerCoors() - FixedCoors;
         Diff.z = 0.0f;
-        if ((CamDiff.Magnitude() > HELI_CAM_MAX_DIST_AWAY_ONE && DotProduct(FindPlayerSpeed(), Diff) > 0.0f) ||
-            CamDiff.Magnitude() < HELI_CAM_DIST_TOO_CLOSE_ONE)
+        if (CamDiff.Magnitude() > HELI_CAM_MAX_DIST_AWAY_ONE)
+        {
+            if (DotProduct(FindPlayerSpeed(), Diff) > 0.0f)
+                return false;
+        }
+        if (CamDiff.Magnitude() < HELI_CAM_DIST_TOO_CLOSE_ONE)
             return false;
 
         SetCamPositionForFixedMode(FixedCoors, CVector(0.0f, 0.0f, 0.0f));
@@ -9567,7 +9577,7 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
     case MOVIECAM16:
     {
         if (!FindPlayerVehicle())
-            return false;
+            break;
         FixedCoors = FindPlayerCoors();
         Speed = FindPlayerSpeed();
         Speed.z = 0.0f;
@@ -9614,7 +9624,7 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
     case MOVIECAM17:
     {
         if (!FindPlayerVehicle())
-            return false;
+            break;
         FixedCoors = FindPlayerCoors();
         Speed = FindPlayerSpeed();
         Speed.z = 0.0f;
@@ -9648,8 +9658,12 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
         CamDiff = FindPlayerCoors() - FixedCoors;
         Diff = FindPlayerCoors() - FixedCoors;
         Diff.z = 0.0f;
-        if ((CamDiff.Magnitude() > HELI_CAM_MAX_DIST_AWAY_THREE && DotProduct(FindPlayerSpeed(), Diff) > 0.0f) ||
-            CamDiff.Magnitude() < HELI_CAM_DIST_TOO_CLOSE_THREE)
+        if (CamDiff.Magnitude() > HELI_CAM_MAX_DIST_AWAY_THREE)
+        {
+            if (DotProduct(FindPlayerSpeed(), Diff) > 0.0f)
+                return false;
+        }
+        if (CamDiff.Magnitude() < HELI_CAM_DIST_TOO_CLOSE_THREE)
             return false;
 
         SetCamPositionForFixedMode(FixedCoors, CVector(0.0f, 0.0f, 0.0f));
@@ -9803,9 +9817,8 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
     case MOVIECAM25:
         if (Cams[ActiveCam].Process_DW_FishCam(true))
         {
+            // The PS2 accepts this shot immediately after taking control (0x0022501C).
             TakeControl(FindPlayerEntity(), CCam::MODE_DW_FISH, TRANS_JUMP_CUT, OBBE_CAM_CONTROL);
-            if (CameraObscuredByWaterLevel())
-                return false;
             return true;
         }
         return false;
