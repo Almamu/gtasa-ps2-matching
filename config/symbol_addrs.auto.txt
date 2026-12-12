@@ -3177,6 +3177,7 @@ IsCarSprayable__8CGaragesFP8CVehicle = 0x002E8340; // type:func
 TriggerMessage__8CGaragesFPcsUss = 0x002E83E0; // type:func
 SetTargetCarForMissionGarage__8CGaragesFsP11CAutomobile = 0x002E84E0; // type:func
 DeActivateGarage__8CGaragesFs = 0x002E85A0; // type:func
+ActivateGarage__8CGaragesFs = 0x002E85F0; // type:func
 IsGarageOpen__8CGaragesFs = 0x002E8740; // type:func
 IsGarageClosed__8CGaragesFs = 0x002E87A0; // type:func
 OpenThisGarage__7CGarageFv = 0x002E87E0; // type:func
