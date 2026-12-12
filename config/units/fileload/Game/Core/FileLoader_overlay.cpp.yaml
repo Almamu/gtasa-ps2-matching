@@ -6,6 +6,7 @@ matched:
 - FindPedRaceFromName__11CPopulationFPc
 - FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
 - Init__20CLinkList_LT_P7CEntity_GT_Fi
+- Initialise__11CObjectDataFPcb
 - Load2dEffect__11CFileLoaderFPCc
 - LoadAnimatedClumpObject__11CFileLoaderFPCc
 - LoadAtomicFile__11CFileLoaderFPCc
@@ -46,6 +47,7 @@ constants:
   '@STRING@LoadPathHeader__11CFileLoaderFPCcRi': 0x00896BD0
   '@STRING@LoadPedPathNode__11CFileLoaderFPCcii': 0x00896BE0
   AddBuildingInstancesToWorld__FUi: 0x00892840
+  Initialise__11CObjectDataFPcb+0x6c8: 0x00896E60
   Load2dEffect__11CFileLoaderFPCc+0x4: 0x008969A8
   Load2dEffect__11CFileLoaderFPCc+0x58: 0x008969B8
   Load2dEffect__11CFileLoaderFPCc+0xd8: 0x00897B30
@@ -284,6 +286,8 @@ constants:
   SetupCommonData__17CVehicleModelInfoFv+0x138: 0x00897958
   gpLoadedBuildings: 0x00897C80
 shared:
+  Initialise__11CObjectDataFPcb+0x94: 0x0066A9B8
+  Initialise__11CObjectDataFPcb+0x674: 0x0066A9BC
   LoadAnimatedClumpObject__11CFileLoaderFPCc+0x1e8: 0x0066A8F8
   LoadCollisionFile__11CFileLoaderFPCcUc+0x38: 0x0066A9B4
   LoadLevel__11CFileLoaderFPCc+0x48: 0x0066A8C0

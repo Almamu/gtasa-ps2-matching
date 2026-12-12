@@ -1187,7 +1187,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fElasticity = 0.1f;
     // floats with half of it under water, as object.dat's percentage column works it out below
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fBuoyancyConstant =
-        OBJECT_INFINITE_MASS * PHYSICAL_GRAVITY * (100.0f / 50.0f);
+        ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fMass * PHYSICAL_GRAVITY * (100.0f / 50.0f);
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fUprootLimit = 0.0f;
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fCollisionDamageMultiplier = 1.0f;
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_nCollisionDamageEffect = 0;
@@ -1215,7 +1215,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
 
     int32 nObjectIndex = NUM_BUILTIN_OBJECT_INFOS;
 
-    for (pLine = CFileLoader::LoadLine(fid); pLine; pLine = CFileLoader::LoadLine(fid))
+    while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
     {
         if (*pLine == ';' || *pLine == '\0')
             continue;
@@ -1248,7 +1248,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
             ms_aObjectInfo[nObjectIndex].m_pFxSysBP = g_fxMan.FindFxSystemBP(fxName);
 
         ms_aObjectInfo[nObjectIndex].m_fBuoyancyConstant =
-            ms_aObjectInfo[nObjectIndex].m_fMass * (100.0f / fPercentSubmerged) * PHYSICAL_GRAVITY;
+            ms_aObjectInfo[nObjectIndex].m_fMass * PHYSICAL_GRAVITY * (100.0f / fPercentSubmerged);
         ms_aObjectInfo[nObjectIndex].m_nCollisionDamageEffect = Num1;
         ms_aObjectInfo[nObjectIndex].m_nCollisionSpecial = Num2;
         ms_aObjectInfo[nObjectIndex].m_CamAvoidThis = CamAvoid;
