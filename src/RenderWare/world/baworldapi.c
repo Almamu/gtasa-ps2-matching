@@ -3,6 +3,7 @@
 
 #include "baclump.h"
 #include "../src/plcore/batkreg.h"
+#include "../src/pipe/p2/pipelineglobals.h"
 
 enum
 {
@@ -356,13 +357,13 @@ RpWorldSector *_rpWorldSectorForAllLocalLights(RpWorldSector *sector, RpLightCal
     return sector;
 }
 
-extern RpWorldSector *func_003899E8(RpWorldSector *sector);
+extern RpWorldSector *_rpSectorDefaultRenderCallBack(RpWorldSector *sector);
 
 RpWorld *RpWorldSetSectorRenderCallBack(RpWorld *world, RpWorldSectorCallBackRender fpCallBack)
 {
     if (fpCallBack == NULL)
     {
-        fpCallBack = func_003899E8;
+        fpCallBack = _rpSectorDefaultRenderCallBack;
     }
 
     world->renderCallBack = fpCallBack;
@@ -401,4 +402,84 @@ RwBool RpWorldInstance(RpWorld *world)
     world->flags = (world->flags & ~rpWORLDNATIVEINSTANCE) | rpWORLDNATIVE;
 
     return TRUE;
+}
+
+extern RxPipeline *func_0036B7D8(RxPipeline *pipe, void *data, RwBool tight);
+
+RpWorldSector *_rpSectorDefaultRenderCallBack(RpWorldSector *sector)
+{
+    RxPipeline *pipeline;
+
+    if (sector->numTriangles <= 0)
+    {
+        return sector;
+    }
+
+    pipeline = sector->pipeline;
+    if (!pipeline)
+    {
+        pipeline = ((RpWorld *)RWSRCGLOBAL(curWorld))->pipeline;
+        if (!pipeline)
+        {
+            pipeline = RXPIPELINEGLOBAL(currentWorldSectorPipeline);
+        }
+    }
+
+    if (!func_0036B7D8(pipeline, sector, TRUE))
+    {
+        return NULL;
+    }
+
+    return sector;
+}
+
+extern RwCamera *func_0038BA38(RwCamera *camera, RpWorldSectorCallBack callback, void *data);
+extern const RwSphere *func_00377A48(RpAtomic *atomic);
+
+/* The sector link is followed by the atomic pointer at offset 0x8. */
+typedef struct RpTie
+{
+    RwLLLink lAtomicInWorldSector;
+    RpAtomic *apAtom;
+} RpTie;
+
+static RpWorldSector *WorldSectorRender(RpWorldSector *sector, void *pData)
+{
+    if (RpWorldSectorRender(sector))
+    {
+        RwLLLink *cur, *end;
+
+        cur = rwLinkListGetFirstLLLink(&sector->collAtomicsInWorldSector);
+        end = rwLinkListGetTerminator(&sector->collAtomicsInWorldSector);
+        while (cur != end)
+        {
+            RpTie *tie = rwLLLinkGetData(cur, RpTie, lAtomicInWorldSector);
+            RpAtomic *atomic = tie->apAtom;
+
+            if (rwObjectTestFlags(atomic, rpATOMICRENDER))
+            {
+                if (atomic->renderFrame != RWSRCGLOBAL(renderFrame))
+                {
+                    if (RwCameraFrustumTestSphere((RwCamera *)RWSRCGLOBAL(curCamera),
+                                                  func_00377A48(atomic)) != rwSPHEREOUTSIDE)
+                    {
+                        atomic->renderCallBack(atomic);
+                    }
+
+                    atomic->renderFrame = RWSRCGLOBAL(renderFrame);
+                }
+            }
+
+            cur = rwLLLinkGetNext(cur);
+        }
+    }
+
+    return sector;
+}
+
+RpWorld *RpWorldRender(RpWorld *world)
+{
+    func_0038BA38((RwCamera *)RWSRCGLOBAL(curCamera), WorldSectorRender, world);
+
+    return world;
 }

@@ -102,7 +102,7 @@ glabel RpWorldCreate
     /* 2893C4 00389244 9A39150C */  jal        memset
     /* 2893C8 00389248 380002AE */   sw        $v0, 0x38($s0)
     /* 2893CC 0038924C 300000AE */  sw         $zero, 0x30($s0)
-    /* 2893D0 00389250 3900073C */  lui        $a3, %hi(func_003899E8)
+    /* 2893D0 00389250 3900073C */  lui        $a3, %hi(_rpSectorDefaultRenderCallBack)
     /* 2893D4 00389254 1300626A */  ldl        $v0, 0x13($s3)
     /* 2893D8 00389258 0C00626E */  ldr        $v0, 0xC($s3)
     /* 2893DC 0038925C 1400638E */  lw         $v1, 0x14($s3)
@@ -125,7 +125,7 @@ glabel RpWorldCreate
     /* 289420 003892A0 74000AAE */  sw         $t2, 0x74($s0)
     /* 289424 003892A4 3C002826 */  addiu      $t0, $s1, 0x3C
     /* 289428 003892A8 00008044 */  mtc1       $zero, $f0
-    /* 28942C 003892AC E899E724 */  addiu      $a3, $a3, %lo(func_003899E8)
+    /* 28942C 003892AC E899E724 */  addiu      $a3, $a3, %lo(_rpSectorDefaultRenderCallBack)
     /* 289430 003892B0 0700646A */  ldl        $a0, 0x7($s3)
     /* 289434 003892B4 0000646E */  ldr        $a0, 0x0($s3)
     /* 289438 003892B8 0800658E */  lw         $a1, 0x8($s3)
