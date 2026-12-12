@@ -260,7 +260,7 @@ glabel func_0040DA10
     /* 30DF34 0040DDB4 04006524 */   addiu     $a1, $v1, 0x4
     /* 30DF38 0040DDB8 30004524 */  addiu      $a1, $v0, 0x30
   .L0040DDBC:
-    /* 30DF3C 0040DDBC 4836140C */  jal        func_0050D920
+    /* 30DF3C 0040DDBC 4836140C */  jal        DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector
     /* 30DF40 0040DDC0 C807448E */   lw        $a0, 0x7C8($s2)
     /* 30DF44 0040DDC4 87004010 */  beqz       $v0, .L0040DFE4
     /* 30DF48 0040DDC8 00000000 */   nop

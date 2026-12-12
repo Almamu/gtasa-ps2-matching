@@ -18,7 +18,7 @@ dlabel __vt__24CTaskComplexFleeShooting
     /* 562ED0 00662D50 80FE4E00 */ .word MakeAbortable__24CTaskComplexFleeShootingFP4CPediPC6CEvent
     /* 562ED4 00662D54 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562ED8 00662D58 40FF4E00 */ .word CreateNextSubTask__24CTaskComplexFleeShootingFP4CPed
-    /* 562EDC 00662D5C 50FF4E00 */ .word func_004EFF50
+    /* 562EDC 00662D5C 50FF4E00 */ .word CreateFirstSubTask__24CTaskComplexFleeShootingFP4CPed
     /* 562EE0 00662D60 80024F00 */ .word ControlSubTask__24CTaskComplexFleeShootingFP4CPed
     /* 562EE4 00662D64 00000000 */ .word 0x00000000
     /* 562EE8 00662D68 00000000 */ .word 0x00000000
