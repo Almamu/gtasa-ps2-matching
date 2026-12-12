@@ -48,6 +48,6 @@ glabel func_008929D0
     /* 50DC 00892A5C 2D200002 */  daddu      $a0, $s0, $zero
     /* 50E0 00892A60 1000BFDF */  ld         $ra, 0x10($sp)
     /* 50E4 00892A64 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 50E8 00892A68 024C2208 */  j          func_00893008
+    /* 50E8 00892A68 024C2208 */  j          _extensionAndUserData
     /* 50EC 00892A6C 2000BD27 */   addiu     $sp, $sp, 0x20
 endlabel func_008929D0

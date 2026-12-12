@@ -1,9 +1,12 @@
 src: src/Game/mpeg/extension_bitstream.c
 compiler: ee-gcc2.9-991111
 matched:
+- _extensionAndUserData
 - _flushBuf
 - _pictureDisplayExtension
 - _sceMpegNextHeader
 - flushBuf32
 - flushByteBoundary
 - waitIpuIdleForExtension
+constants:
+  extensionHandlers: 0x0089D650

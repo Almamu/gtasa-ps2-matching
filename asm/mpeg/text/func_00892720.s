@@ -178,7 +178,7 @@ glabel func_00892720
     /* 501C 0089299C 5451220C */  jal        func_00894550
     /* 5020 008929A0 2D28A003 */   daddu     $a1, $sp, $zero
   .L008929A4:
-    /* 5024 008929A4 024C220C */  jal        func_00893008
+    /* 5024 008929A4 024C220C */  jal        _extensionAndUserData
     /* 5028 008929A8 2D202002 */   daddu     $a0, $s1, $zero
     /* 502C 008929AC 0249220C */  jal        func_00892408
     /* 5030 008929B0 6808248E */   lw        $a0, 0x868($s1)

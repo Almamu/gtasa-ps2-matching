@@ -63,7 +63,9 @@ int func_00894550(sceMpeg *mpeg, sceMpegCbDataTimeStamp *event);
 enum MpegStartCode
 {
     MPEG_PICTURE_START = 0x100,
+    MPEG_USER_DATA = 0x1B2,
     MPEG_SEQUENCE_HEADER = 0x1B3,
+    MPEG_EXTENSION = 0x1B5,
     MPEG_SEQUENCE_END = 0x1B7,
     MPEG_GROUP_START = 0x1B8
 };
@@ -132,5 +134,70 @@ void _pictureDisplayExtension(MpegExtensionState *state)
         func_00890E98(state, 1);
         state->verticalOffset[i] = func_00890E98(state, 16);
         func_00890E98(state, 1);
+    }
+}
+
+void _unknown_extension(MpegExtensionState *);
+void _sequenceExtension(MpegExtensionState *);
+void _sequenceDisplayExtension(MpegExtensionState *);
+void _quantMatrixExtension(MpegExtensionState *);
+void _copyrightExtension(MpegExtensionState *);
+void _sequenceScalableExtension(MpegExtensionState *);
+void _pictureCodingExtension(MpegExtensionState *);
+void _pictureSpatialScalableExtension(MpegExtensionState *);
+void _pictureTemporalScalableExtension(MpegExtensionState *);
+
+static inline void advanceToStartCode(MpegExtensionState *state)
+{
+    while (_sceMpegPeepBit(state, 24) != 1 && !state->abortPicture)
+        _flushBuf(state, 8);
+}
+
+typedef struct MpegExtensionHandlers
+{
+    void (*parse[11])(MpegExtensionState *);
+} MpegExtensionHandlers;
+
+static const MpegExtensionHandlers extensionHandlers = {
+    {
+        _unknown_extension,
+        _sequenceExtension,
+        _sequenceDisplayExtension,
+        _quantMatrixExtension,
+        _copyrightExtension,
+        _sequenceScalableExtension,
+        _unknown_extension,
+        _pictureDisplayExtension,
+        _pictureCodingExtension,
+        _pictureSpatialScalableExtension,
+        _pictureTemporalScalableExtension,
+    }
+};
+
+void _extensionAndUserData(MpegExtensionState *state)
+{
+    MpegExtensionHandlers extensions = extensionHandlers;
+    unsigned int code;
+
+    flushByteBoundary(state);
+    advanceToStartCode(state);
+    while ((code = _sceMpegPeepBit(state, 32)) == MPEG_EXTENSION || code == MPEG_USER_DATA)
+    {
+        if (code == MPEG_EXTENSION)
+        {
+            unsigned int id;
+            flushBuf32(state);
+            id = func_00890E98(state, 4);
+            id = id > 10 ? 0 : id;
+            extensions.parse[id](state);
+            flushByteBoundary(state);
+            advanceToStartCode(state);
+        }
+        else
+        {
+            flushBuf32(state);
+            flushByteBoundary(state);
+            advanceToStartCode(state);
+        }
     }
 }

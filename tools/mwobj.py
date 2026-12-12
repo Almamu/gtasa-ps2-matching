@@ -119,6 +119,19 @@ def data_symbols(path: Path) -> dict[str, tuple[int, str, bytes, int]]:
     return out
 
 
+def rodata_section_objects(obj: Object) -> dict[int, str]:
+    """Resolve GCC section references when one named object starts at the section base."""
+    owners: dict[int, list[str]] = {}
+    for _, name, info, shndx, off in obj.symbols():
+        if info & 0xF != STT_OBJECT or not 0 < shndx < obj.shnum:
+            continue
+        if not obj.section_name(shndx).startswith(".rodata."):
+            continue
+        value, = struct.unpack_from("<I", obj.data, off + 4)
+        owners.setdefault(shndx, []).append(name if value == 0 else "")
+    return {i: names[0] for i, names in owners.items() if len(names) == 1 and names[0]}
+
+
 SHT_REL = 9
 R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16 = 2, 4, 5, 6
 R_MIPS_GPREL16, R_MIPS_LITERAL = 7, 8
@@ -524,6 +537,7 @@ def relocation_map(path: Path) -> dict[str, dict[int, str]]:
     """every function's and variable's relocations: name -> {offset in it: the symbol the relocation names}. Names
     defined twice (two local statics alike) aren't referrers: which one is meant would be ambiguous."""
     obj = Object(path)
+    section_objects = rodata_section_objects(obj)
     names: dict[int, str] = {}
     by_section: dict[int, list[tuple[int, int, str]]] = {}
     seen: dict[str, int] = {}
@@ -532,7 +546,7 @@ def relocation_map(path: Path) -> dict[str, dict[int, str]]:
         if sh[1] == SHT_SYMTAB:
             symtab_i = i
     for n, name, info, shndx, off in obj.symbols():
-        names[n] = name
+        names[n] = section_objects.get(shndx, name) if info & 0xF == STT_SECTION else name
         if info & 0xF in (STT_FUNC, STT_OBJECT) and 0 < shndx < obj.shnum and name:
             value, size = struct.unpack_from("<II", obj.data, off + 4)
             by_section.setdefault(shndx, []).append((value, size, name))
