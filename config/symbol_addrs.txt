@@ -715,3 +715,12 @@ jpegMemoryEnvFormat = 0x0066A8B8; // type:asciz (invented name)
 jpegErrorOutputFormat = 0x0066A8A8; // type:asciz (invented name)
 
 WriteSetupPacket__14CGrassRendererFPC12PS2GrassMesh = 0x0048BBA0; // type:func (invented name)
+
+// PS2 ADC plugin functions.
+RpADCPluginAttach = 0x0048D2D8; // type:func
+ADCGeometryConvert = 0x0048D3A0; // type:func (invented name)
+ADCWorldSectorConvert = 0x0048D460; // type:func (invented name)
+func_0048D520 = 0x0048D520; // type:func
+ADCWorldSectorConvertStrips = 0x0048D5E0; // type:func (invented name)
+func_0048D6A0 = 0x0048D6A0; // type:func
+ADCWorldSectorGetFlags = 0x0048D6C8; // type:func (invented name)
