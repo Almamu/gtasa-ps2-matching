@@ -1578,7 +1578,7 @@ glabel Process__11CPlayerInfoFi
     /* 161D30 00261BB0 9404428C */  lw         $v0, 0x494($v0)
     /* 161D34 00261BB4 06004010 */  beqz       $v0, .L00261BD0
     /* 161D38 00261BB8 00000000 */   nop
-    /* 161D3C 00261BBC 208A0C0C */  jal        func_00322880
+    /* 161D3C 00261BBC 208A0C0C */  jal        ThisIsABridgeObjectMovingUp__7CBridgeFUi
     /* 161D40 00261BC0 22004484 */   lh        $a0, 0x22($v0)
     /* 161D44 00261BC4 72024014 */  bnez       $v0, .L00262590
     /* 161D48 00261BC8 00000000 */   nop
