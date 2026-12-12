@@ -43,7 +43,7 @@ extern RwBool func_003790E8(void);
 extern RwBool func_00396E78(void);
 
 extern RwModuleInfo D_0066C3D0;
-extern void func_0038DAB0(void);
+extern void _rpWorldPipelineClose(void);
 
 #define RWWORLDGLOBAL(var) (RWPLUGINOFFSET(rpWorldGlobals, RwEngineInstance, D_0066C3D0.globalsOffset)->var)
 
@@ -55,7 +55,7 @@ static void *WorldClose(void *instance, RwInt32 offset, RwInt32 size)
         RWWORLDGLOBAL(worldListFreeList) = NULL;
     }
 
-    func_0038DAB0();
+    _rpWorldPipelineClose();
 
     D_0066C3D0.numInstances--;
 

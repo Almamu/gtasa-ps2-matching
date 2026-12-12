@@ -14,7 +14,7 @@ glabel func_0038A448
     /* 28A5CC 0038A44C E01185AF */  sw         $a1, %gp_rel(D_0066C3D0)($gp)
     /* 28A5D0 0038A450 1000B07F */  sq         $s0, 0x10($sp)
     /* 28A5D4 0038A454 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 28A5D8 0038A458 80360E0C */  jal        func_0038DA00
+    /* 28A5D8 0038A458 80360E0C */  jal        _rpWorldPipelineOpen
     /* 28A5DC 0038A45C 2D808000 */   daddu     $s0, $a0, $zero
     /* 28A5E0 0038A460 18004010 */  beqz       $v0, .L0038A4C4
     /* 28A5E4 0038A464 8300083C */   lui       $t0, %hi(D_0082A9C8)
