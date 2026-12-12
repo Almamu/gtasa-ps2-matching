@@ -248,7 +248,7 @@ glabel func_00890040
     /* 2A1C 0089039C 00000000 */   nop
     /* 2A20 008903A0 4CF680C7 */  lwc1       $f0, -0x9B4($gp) /* Failed to symbolize address 0x0066A83C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2A24 008903A4 A001A227 */  addiu      $v0, $sp, 0x1A0
-    /* 2A28 008903A8 FAF70D0C */  jal        func_0037DFE8
+    /* 2A28 008903A8 FAF70D0C */  jal        RpMaterialCreate
     /* 2A2C 008903AC 000040E4 */   swc1      $f0, 0x0($v0)
     /* 2A30 008903B0 000002AE */  sw         $v0, 0x0($s0)
     /* 2A34 008903B4 0000038E */  lw         $v1, 0x0($s0)

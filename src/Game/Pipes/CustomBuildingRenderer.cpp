@@ -223,6 +223,11 @@ RwBool CCustomBuildingRenderer::IsCBPCMaterialPipelineAttached(RpMaterial *pMate
     return FALSE;
 }
 
+RwRGBA *CCustomBuildingRenderer::CreateExtraVertColourPtr(RpGeometry *pGeometry)
+{
+    return CCustomBuildingDNPipeline::CreateExtraVertColourPtr(pGeometry);
+}
+
 void CCustomBuildingRenderer::UpdateDayNightBalanceParam()
 {
     float fBDN = 0.0f;

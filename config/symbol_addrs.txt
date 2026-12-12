@@ -19,6 +19,9 @@ two_over_pi = 0x00653620; // size:0x108 can_reference:False
 // into the function before, as nothing calls it
 func_00245F70 = 0x00245F70; // type:func
 
+// The road-sign builder uses this wrapper for the day/night pipeline (name inferred).
+CreateExtraVertColourPtr__23CCustomBuildingRendererFP10RpGeometry = 0x004C0110; // type:func
+
 // CClock (src/Game/Core/Clock.cpp)
 Initialise__6CClockFUi = 0x0022CCC0; // type:func
 SetGameClock__6CClockFUcUcUc = 0x0022CD00; // type:func
@@ -67,6 +70,12 @@ DrawTriPlants__14CGrassRendererFP10PPTriPlantiPP8RpAtomicP11RwMatrixTag = 0x0048
 SetCloseFarAlphaDist__14CGrassRendererFff = 0x0048C840; // type:func
 FlushTriPlantBuffer__14CGrassRendererFv = 0x0048C9B0; // type:func
 SetPlantAlphaDistances__Fff = 0x0048C9F0; // type:func (invented name)
+
+// The material and texture constructors called by the road-sign builder.
+RpMaterialCreate = 0x0037DFE8; // type:func
+CreateRoadsignTexture__18CCustomRoadsignMgrFPci = 0x004FB700; // type:func
+// The four-byte road-sign palette initializer precedes three zero words.
+D_00668568 = 0x00668568;
 
 // two zero words after TxdLoad.cpp's numberTextures (0x667C80, -1), which then fills its asm file
 D_00667C84 = 0x00667C84;
