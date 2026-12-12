@@ -15,6 +15,10 @@ _overlay_load = 0x0088D980; // absolute:True
 // fdlibm (libm): 24-bit chunks of 2/pi for __ieee754_rem_pio2; some look like addresses by chance
 two_over_pi = 0x00653620; // size:0x108 can_reference:False
 
+// The player weapon task reports attacks to the player's group.
+PlayerHasJustAttackedSomeone__10CPlayerPedFv = 0x001A7130; // type:func
+PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
+
 // endless loop of nops whose address is put in a thread creation struct: the idle thread. spimdisasm merges it
 // into the function before, as nothing calls it
 func_00245F70 = 0x00245F70; // type:func
@@ -152,9 +156,6 @@ __ct__8CAESoundFv = 0x0056CE40; // type:func
 Stop__8CCreditsFv = 0x00322F70; // type:func
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
-// The player weapon task reports attacks to the player's group.
-PlayerHasJustAttackedSomeone__10CPlayerPedFv = 0x001A7130; // type:func
-PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
 // the power-off thread's handler, split out of 0x584C00 (j iSignalSema; nop, then padding)
 func_00584C70 = 0x00584C70; // type:func
 // Fx_c::Update dispatches to the effects manager (called at 0x00243748).
