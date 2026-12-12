@@ -1,6 +1,7 @@
 src: src/Game/Renderer/PostEffects.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- DarknessFilter__12CPostEffectsFi
 - DrawQuadSetDefaultUVs__12CPostEffectsFv
 - DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
 - FilterFX_RestoreDayNightBalance__12CPostEffectsFv
@@ -17,6 +18,7 @@ matched:
 - IsVisionFXActive__12CPostEffectsFv
 - NightVisionSetLights__12CPostEffectsFv
 - RenderPostWorldFilter__Fv
+- RenderPreWorldFilter__Fv
 - ScriptDarknessFilterSwitch__12CPostEffectsFbi
 - ScriptHeatHazeFXSwitch__12CPostEffectsFb
 - ScriptInfraredVisionSwitch__12CPostEffectsFb

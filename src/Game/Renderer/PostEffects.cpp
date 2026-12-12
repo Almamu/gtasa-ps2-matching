@@ -471,6 +471,37 @@ static inline bool ShouldRenderWorldFilter()
     return true;
 }
 
+// Inferred name. A full-screen tint is drawn when this flag is set (0x005132F0).
+bool8 gPreWorldFilterTint;
+
+void RenderPreWorldFilter()
+{
+    if (gPreWorldFilterTint)
+    {
+        CPostEffects::ImmediateModeRenderStatesStore();
+        CPostEffects::ImmediateModeRenderStatesSet();
+        CPostEffects::DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 64, 255, 0, 255, NULL);
+        CPostEffects::ImmediateModeRenderStatesReStore();
+    }
+
+    if (ShouldRenderWorldFilter())
+    {
+        CPostEffects::ImmediateModeRenderStatesStore();
+        CPostEffects::ImmediateModeRenderStatesSet();
+
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
+
+        const float screenZ = CPostEffects::ms_imf.screenZ;
+        CPostEffects::ms_imf.screenZ = RwIm2DGetFarScreenZ();
+        CPostEffects::DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 0, 0, 255, NULL);
+        CPostEffects::ms_imf.screenZ = screenZ;
+
+        CPostEffects::ImmediateModeRenderStatesReStore();
+    }
+}
+
 void RenderPostWorldFilter()
 {
     if (ShouldRenderWorldFilter())
@@ -1588,10 +1619,14 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
 
 void CPostEffects::DarknessFilter(Int32 alpha)
 {
-    ImmediateModeRenderStatesStore();
-    ImmediateModeRenderStatesSet();
-    DrawQuad(0.0f, 0.0f, RsGlobal.screenWidth, RsGlobal.screenHeight, 0, 0, 0, alpha, NULL);
-    ImmediateModeRenderStatesReStore();
+    if ((RwCameraBeginUpdate)(Scene.camera))
+    {
+        ImmediateModeRenderStatesStore();
+        ImmediateModeRenderStatesSet();
+        DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 0, 0, alpha, NULL);
+        ImmediateModeRenderStatesReStore();
+        (RwCameraEndUpdate)(Scene.camera);
+    }
 }
 
 void CPostEffects::CCTV()

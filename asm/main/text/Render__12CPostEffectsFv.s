@@ -1905,7 +1905,7 @@ glabel Render__12CPostEffectsFv
     /* 4157F8 00515678 2C168293 */  lbu        $v0, %gp_rel(m_bInfraredVision__12CPostEffects)($gp)
     /* 4157FC 0051567C 08004014 */  bnez       $v0, .L005156A0
     /* 415800 00515680 00000000 */   nop
-    /* 415804 00515684 A861140C */  jal        func_005186A0
+    /* 415804 00515684 A861140C */  jal        DarknessFilter__12CPostEffectsFi
     /* 415808 00515688 4416848F */   lw        $a0, %gp_rel(m_DarknessFilterAlpha__12CPostEffects)($gp)
     /* 41580C 0051568C 4CD4848F */  lw         $a0, %gp_rel(D_0066863C)($gp)
     /* 415810 00515690 2D280000 */  daddu      $a1, $zero, $zero
