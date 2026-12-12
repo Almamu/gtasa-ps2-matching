@@ -660,6 +660,11 @@ _rwStreamFreeListPreallocBlocks = 0x0066791C; // type:s32
 streamModule = 0x0066C228; // size:0x8
 _rwStreamFreeList = 0x00825010; // type:char
 
+// RenderWare color module.
+_rwColorOpen = 0x003331A8; // type:func
+_rwColorClose = 0x003331C0; // type:func
+colorModule = 0x0066C200; // size:0x8
+
 // RenderWare error module.
 func_003331D8 = 0x003331D8; // type:func
 _rwErrorOpen = 0x00333218; // type:func
