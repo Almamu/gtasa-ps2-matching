@@ -530,11 +530,15 @@ void CVehicleSaveStructure::Extract(CVehicle *pVehicle)
     pVehicle->m_nVehicleFlags = m_nVehicleFlags;
 }
 
+// The overlay inlines the player save-structure operations into the player-ped routines.
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(4)
 void CPlayerPedDataSaveStructure::Construct(CPlayerPedData *pPlayerPedData)
 {
     m_nWantedLevel = pPlayerPedData->m_Wanted->m_nWantedLevel;
     m_WantedLevel = pPlayerPedData->m_Wanted->m_WantedLevel;
-    m_Clothes = *pPlayerPedData->m_pClothes;
+    memcpy(&m_Clothes, pPlayerPedData->m_pClothes, sizeof(m_Clothes));
     m_nChosenWeapon = pPlayerPedData->m_nChosenWeapon;
 }
 
@@ -542,9 +546,11 @@ void CPlayerPedDataSaveStructure::Extract(CPlayerPedData *pPlayerPedData)
 {
     pPlayerPedData->m_Wanted->m_nWantedLevel = m_nWantedLevel;
     pPlayerPedData->m_Wanted->m_WantedLevel = (eWantedLevel)m_WantedLevel;
-    *pPlayerPedData->m_pClothes = m_Clothes;
+    memcpy(pPlayerPedData->m_pClothes, &m_Clothes, sizeof(m_Clothes));
     pPlayerPedData->m_nChosenWeapon = m_nChosenWeapon;
 }
+
+#pragma pop
 
 void CPlayerInfoSaveStructure::Construct(CPlayerInfo *pPlayerInfo)
 {
@@ -702,6 +708,10 @@ bool CObject::Load()
     return true;
 }
 
+// The player-ped routines inline the base ped serialization.
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(4)
 bool CPed::Save()
 {
     // PC sets the size before the structure's made, as CVehicle::Save does
@@ -744,6 +754,8 @@ bool CPlayerPed::Load()
     PlayerPedDataSaveStructure.Extract(GetPlayerData());
     return true;
 }
+#pragma pop
+
 bool CVehicle::Save()
 {
     // PC sets the size before the structure's made
