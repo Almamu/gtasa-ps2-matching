@@ -119,8 +119,9 @@ struct AnimBlendUpdateData
 static CAnimBlendClumpData *gpAnimBlendClump;
 
 static void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackOffscreen(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
+// The PS2 clump updater calls this callback directly (0x00102E68).
+void FrameUpdateCallBackOffscreen(AnimBlendFrameData *pFrameData, void *pData);
+void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
 static void FrameUpdateCallBackWith3dVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
 static void FrameUpdateCallBackCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
 static void FrameUpdateCallBackWithVelocityExtractionCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
@@ -129,7 +130,7 @@ static void FrameUpdateCallBackWithVelocityExtractionNonSkinned(AnimBlendFrameDa
 static void FrameUpdateCallBackWith3dVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
 static void FrameUpdateCallBackCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
 static void FrameUpdateCallBackWithVelocityExtractionCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpdateData *pAnimBlendUpdateData,
+void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpdateData *pAnimBlendUpdateData,
                                            int32 numBones);
 
 void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOnScreen)
@@ -226,7 +227,7 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
     RwFrameUpdateObjects(RpClumpGetFrame(pClump));
 }
 
-static void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpdateData *pAnimBlendUpdateData,
+void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpdateData *pAnimBlendUpdateData,
                                            int32 numBones)
 {
     CAnimBlendNode **ppAnimBlendNode = pAnimBlendUpdateData->apAnimBlendNodeArrays;
@@ -316,13 +317,13 @@ static void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pDa
     }
 }
 
-static void FrameUpdateCallBackOffscreen(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackOffscreen(AnimBlendFrameData *pFrameData, void *pData)
 {
     if ((pFrameData->Flags & ANIMFRAME_VELOCITY_EXTRACTION) && gpAnimBlendClump->GetVelocityPtr())
         FrameUpdateCallBackWithVelocityExtractionSkinned(pFrameData, pData);
 }
 
-static void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     RpHAnimBlendInterpFrame *pStdKeyFrame = pFrameData->pStdKeyFrame;
     AnimBlendUpdateData *pAnimBlendUpdateData = (AnimBlendUpdateData *)pData;

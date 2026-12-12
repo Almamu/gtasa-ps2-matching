@@ -2,7 +2,11 @@ src: src/Game/Animation/AnimBlendUpdate.cpp
 flags: -O4
 matched:
 - DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv
+- FrameUpdateCallBackOffscreen__FP18AnimBlendFrameDataPv
 - RpAnimBlendClumpGetFirstAssociation__FP7RpClump
+- RpAnimBlendNodeUpdateKeyframes__FP18AnimBlendFrameDataP19AnimBlendUpdateDatai
 - UpdateBlend__21CAnimBlendAssociationFf
 - UpdateTime__21CAnimBlendAssociationFff
 - __ct__7CVectorFfff
+constants:
+  gpAnimBlendClump: 0x0066B2A0
