@@ -56,7 +56,7 @@ glabel func_0037D678
     /* 27D8A0 0037D720 130002B2 */  sdl        $v0, 0x13($s0)
     /* 27D8A4 0037D724 0C0002B6 */  sdr        $v0, 0xC($s0)
     /* 27D8A8 0037D728 140003AE */  sw         $v1, 0x14($s0)
-    /* 27D8AC 0037D72C 50E30C0C */  jal        func_00338D40
+    /* 27D8AC 0037D72C 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 27D8B0 0037D730 2D880002 */   daddu     $s1, $s0, $zero
   .L0037D734:
     /* 27D8B4 0037D734 03002056 */  bnel       $s1, $zero, .L0037D744
@@ -76,7 +76,7 @@ glabel func_0037D678
     /* 27D8E4 0037D764 18002496 */   lhu       $a0, 0x18($s1)
     /* 27D8E8 0037D768 6000043C */  lui        $a0, %hi(D_00601250)
     /* 27D8EC 0037D76C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27D8F0 0037D770 76E30C0C */  jal        func_00338DD8
+    /* 27D8F0 0037D770 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27D8F4 0037D774 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27D8F8 0037D778 2D202002 */  daddu      $a0, $s1, $zero
     /* 27D8FC 0037D77C 48F80D0C */  jal        RpMaterialSetTexture
@@ -110,7 +110,7 @@ glabel func_0037D678
     /* 27D960 0037D7E0 18002496 */   lhu       $a0, 0x18($s1)
     /* 27D964 0037D7E4 6000043C */  lui        $a0, %hi(D_00601250)
     /* 27D968 0037D7E8 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27D96C 0037D7EC 76E30C0C */  jal        func_00338DD8
+    /* 27D96C 0037D7EC 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27D970 0037D7F0 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27D974 0037D7F4 2D202002 */  daddu      $a0, $s1, $zero
     /* 27D978 0037D7F8 48F80D0C */  jal        RpMaterialSetTexture
@@ -146,7 +146,7 @@ glabel func_0037D678
     /* 27D9E4 0037D864 18002496 */   lhu       $a0, 0x18($s1)
     /* 27D9E8 0037D868 6000043C */  lui        $a0, %hi(D_00601250)
     /* 27D9EC 0037D86C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27D9F0 0037D870 76E30C0C */  jal        func_00338DD8
+    /* 27D9F0 0037D870 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27D9F4 0037D874 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27D9F8 0037D878 2D202002 */  daddu      $a0, $s1, $zero
     /* 27D9FC 0037D87C 48F80D0C */  jal        RpMaterialSetTexture
@@ -167,7 +167,7 @@ glabel func_0037D678
   .L0037D8B4:
     /* 27DA34 0037D8B4 2D304002 */  daddu      $a2, $s2, $zero
     /* 27DA38 0037D8B8 50128424 */  addiu      $a0, $a0, %lo(D_00601250)
-    /* 27DA3C 0037D8BC 8EE30C0C */  jal        func_00338E38
+    /* 27DA3C 0037D8BC 8EE30C0C */  jal        _rwPluginRegistryCopyObject
     /* 27DA40 0037D8C0 2D282002 */   daddu     $a1, $s1, $zero
     /* 27DA44 0037D8C4 2D102002 */  daddu      $v0, $s1, $zero
   .L0037D8C8:

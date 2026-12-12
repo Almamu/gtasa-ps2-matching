@@ -64,7 +64,7 @@ glabel RwEngineInit
     /* 23EBDC 0033EA5C 2D884000 */  daddu      $s1, $v0, $zero
     /* 23EBE0 0033EA60 16002012 */  beqz       $s1, .L0033EABC
     /* 23EBE4 0033EA64 00000000 */   nop
-    /* 23EBE8 0033EA68 1AE30C0C */  jal        func_00338C68
+    /* 23EBE8 0033EA68 1AE30C0C */  jal        _rwPluginRegistryOpen
     /* 23EBEC 0033EA6C 00000000 */   nop
     /* 23EBF0 0033EA70 2D884000 */  daddu      $s1, $v0, $zero
     /* 23EBF4 0033EA74 0F002012 */  beqz       $s1, .L0033EAB4
@@ -82,7 +82,7 @@ glabel RwEngineInit
     /* 23EC24 0033EAA4 0A000010 */  b          .L0033EAD0
     /* 23EC28 0033EAA8 500103AE */   sw        $v1, 0x150($s0)
   .L0033EAAC:
-    /* 23EC2C 0033EAAC F6E10C0C */  jal        func_003387D8
+    /* 23EC2C 0033EAAC F6E10C0C */  jal        _rwPluginRegistryClose
     /* 23EC30 0033EAB0 00000000 */   nop
   .L0033EAB4:
     /* 23EC34 0033EAB4 E8CC0C0C */  jal        func_003333A0

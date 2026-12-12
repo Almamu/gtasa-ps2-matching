@@ -151,7 +151,7 @@ glabel func_00377628
     /* 2779B0 00377830 A81180AF */  sw         $zero, %gp_rel(D_0066C398)($gp)
     /* 2779B4 00377834 AC1180AF */  sw         $zero, %gp_rel(D_0066C39C)($gp)
     /* 2779B8 00377838 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2779BC 0037783C B2E00C0C */  jal        func_003382C8
+    /* 2779BC 0037783C B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 2779C0 00377840 2D302002 */   daddu     $a2, $s1, $zero
     /* 2779C4 00377844 0A004014 */  bnez       $v0, .L00377870
     /* 2779C8 00377848 A811858F */   lw        $a1, %gp_rel(D_0066C398)($gp)
@@ -168,7 +168,7 @@ glabel func_00377628
     /* 2779F0 00377870 0400A010 */  beqz       $a1, .L00377884
     /* 2779F4 00377874 AC11878F */   lw        $a3, %gp_rel(D_0066C39C)($gp)
     /* 2779F8 00377878 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2779FC 0037787C DAE10C0C */  jal        func_00338768
+    /* 2779FC 0037787C DAE10C0C */  jal        _rwPluginRegistryInvokeRights
     /* 277A00 00377880 2D302002 */   daddu     $a2, $s1, $zero
   .L00377884:
     /* 277A04 00377884 0B000010 */  b          .L003778B4

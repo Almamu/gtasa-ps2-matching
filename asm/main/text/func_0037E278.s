@@ -24,7 +24,7 @@ glabel func_0037E278
   .L0037E2A4:
     /* 27E424 0037E2A4 6000043C */  lui        $a0, %hi(D_00601250)
     /* 27E428 0037E2A8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 27E42C 0037E2AC BCE10C0C */  jal        func_003386F0
+    /* 27E42C 0037E2AC BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 27E430 0037E2B0 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27E434 0037E2B4 0C002326 */  addiu      $v1, $s1, 0xC
     /* 27E438 0037E2B8 2000B07B */  lq         $s0, 0x20($sp)

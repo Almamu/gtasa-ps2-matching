@@ -150,7 +150,7 @@ glabel func_00376430
   .L0037663C:
     /* 2767BC 0037663C 2D300002 */  daddu      $a2, $s0, $zero
     /* 2767C0 00376640 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2767C4 00376644 42E10C0C */  jal        func_00338508
+    /* 2767C4 00376644 42E10C0C */  jal        _rwPluginRegistryWriteDataChunks
     /* 2767C8 00376648 A8128424 */   addiu     $a0, $a0, %lo(D_006012A8)
     /* 2767CC 0037664C 0A800200 */  movz       $s0, $zero, $v0
     /* 2767D0 00376650 2D100002 */  daddu      $v0, $s0, $zero

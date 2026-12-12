@@ -28,7 +28,7 @@ glabel RwEngineStop
     /* 23E7A4 0033E624 6000043C */  lui        $a0, %hi(D_006002A0)
     /* 23E7A8 0033E628 F0FF1326 */  addiu      $s3, $s0, -0x10
     /* 23E7AC 0033E62C A0028424 */  addiu      $a0, $a0, %lo(D_006002A0)
-    /* 23E7B0 0033E630 76E30C0C */  jal        func_00338DD8
+    /* 23E7B0 0033E630 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 23E7B4 0033E634 2D286002 */   daddu     $a1, $s3, $zero
     /* 23E7B8 0033E638 0400028E */  lw         $v0, 0x4($s0)
     /* 23E7BC 0033E63C 1000B127 */  addiu      $s1, $sp, 0x10

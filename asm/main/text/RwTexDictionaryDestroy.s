@@ -30,7 +30,7 @@ glabel RwTexDictionaryDestroy
     /* 246618 00346498 9065A524 */   addiu     $a1, $a1, %lo(RwTextureDestroy)
     /* 24661C 0034649C 6000043C */  lui        $a0, %hi(D_00600418)
     /* 246620 003464A0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 246624 003464A4 76E30C0C */  jal        func_00338DD8
+    /* 246624 003464A4 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 246628 003464A8 18048424 */   addiu     $a0, $a0, %lo(D_00600418)
     /* 24662C 003464AC 1400048E */  lw         $a0, 0x14($s0)
     /* 246630 003464B0 2D280002 */  daddu      $a1, $s0, $zero

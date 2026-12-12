@@ -203,7 +203,7 @@ glabel func_0033B300
     /* 23B73C 0033B5BC B8032426 */  addiu      $a0, $s1, %lo(D_006003B8)
     /* 23B740 0033B5C0 2D28E002 */  daddu      $a1, $s7, $zero
     /* 23B744 0033B5C4 21100202 */  addu       $v0, $s0, $v0
-    /* 23B748 0033B5C8 B2E00C0C */  jal        func_003382C8
+    /* 23B748 0033B5C8 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 23B74C 0033B5CC 0000468C */   lw        $a2, 0x0($v0)
     /* 23B750 0033B5D0 EDFF4010 */  beqz       $v0, .L0033B588
     /* 23B754 0033B5D4 6800A28F */   lw        $v0, 0x68($sp)

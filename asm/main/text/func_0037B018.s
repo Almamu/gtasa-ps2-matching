@@ -237,7 +237,7 @@ glabel RpGeometryCreate
     /* 27B4C4 0037B344 01000524 */   addiu     $a1, $zero, 0x1
     /* 27B4C8 0037B348 05004004 */  bltz       $v0, .L0037B360
     /* 27B4CC 0037B34C 2012C427 */   addiu     $a0, $fp, %lo(D_00601220)
-    /* 27B4D0 0037B350 50E30C0C */  jal        func_00338D40
+    /* 27B4D0 0037B350 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 27B4D4 0037B354 2D282002 */   daddu     $a1, $s1, $zero
     /* 27B4D8 0037B358 09000010 */  b          .L0037B380
     /* 27B4DC 0037B35C 2D102002 */   daddu     $v0, $s1, $zero

@@ -74,7 +74,7 @@ glabel RpAtomicCreate
     /* 277DE4 00377C64 4C0003AE */  sw         $v1, 0x4C($s0)
     /* 277DE8 00377C68 680002AE */  sw         $v0, 0x68($s0)
     /* 277DEC 00377C6C 540000E6 */  swc1       $f0, 0x54($s0)
-    /* 277DF0 00377C70 50E30C0C */  jal        func_00338D40
+    /* 277DF0 00377C70 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 277DF4 00377C74 640002AE */   sw        $v0, 0x64($s0)
     /* 277DF8 00377C78 2D100002 */  daddu      $v0, $s0, $zero
   .L00377C7C:

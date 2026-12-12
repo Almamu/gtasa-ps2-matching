@@ -22,7 +22,7 @@ glabel RpGeometryRegisterPlugin
     /* 27CC6C 0037CAEC 2D284000 */  daddu      $a1, $v0, $zero
     /* 27CC70 0037CAF0 2D306000 */  daddu      $a2, $v1, $zero
     /* 27CC74 0037CAF4 2D384001 */  daddu      $a3, $t2, $zero
-    /* 27CC78 0037CAF8 42E20C0C */  jal        func_00338908
+    /* 27CC78 0037CAF8 42E20C0C */  jal        _rwPluginRegistryAddPlugin
     /* 27CC7C 0037CAFC 2D406001 */   daddu     $t0, $t3, $zero
     /* 27CC80 0037CB00 0000BFDF */  ld         $ra, 0x0($sp)
     /* 27CC84 0037CB04 0800E003 */  jr         $ra

@@ -19,7 +19,7 @@ glabel RpMaterialRegisterPluginStream
     /* 27E358 0037E1D8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 27E35C 0037E1DC 50124424 */  addiu      $a0, $v0, %lo(D_00601250)
     /* 27E360 0037E1E0 2D306000 */  daddu      $a2, $v1, $zero
-    /* 27E364 0037E1E4 16E10C0C */  jal        func_00338458
+    /* 27E364 0037E1E4 16E10C0C */  jal        _rwPluginRegistryAddPluginStream
     /* 27E368 0037E1E8 2D382001 */   daddu     $a3, $t1, $zero
     /* 27E36C 0037E1EC 0000BFDF */  ld         $ra, 0x0($sp)
     /* 27E370 0037E1F0 0800E003 */  jr         $ra

@@ -29,6 +29,7 @@ matched:
 - RegisterOne__13CBrightLightsF7CVector7CVector7CVector7CVectorUcUcUcUc
 - RegisterStreak__18CMotionBlurStreaksFUiUcUcUcUc7CVector7CVector
 - RemoveRefsCB__FP8RpAtomicPv
+- Render2DFXs__10CSpecialFXFv
 - RenderOutGeometryBuffer__11CShinyTextsFv
 - RenderOutGeometryBuffer__13CBrightLightsFv
 - Render__10C3dMarkersFv
@@ -75,6 +76,7 @@ constants:
   Init__10C3dMarkersFv+0x138: 0x00600008
   Init__10CSpecialFXFv+0x148: 0x005FFF48
   Init__10CSpecialFXFv+0x164: 0x005FFF58
+  Render2DFXs__10CSpecialFXFv+0x8c: 0x0066753C
   Render__10C3dMarkersFv+0x1c: 0x0081B050
   Render__10C3dMarkersFv+0x28: 0x0081B060
   Render__11CCheckpointFv+0x3c: 0x0064DC90

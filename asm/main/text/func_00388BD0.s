@@ -57,7 +57,7 @@ glabel func_00388BD0
     /* 288DF0 00388C70 6000043C */  lui        $a0, %hi(D_00601290)
   .L00388C74:
     /* 288DF4 00388C74 2D284002 */  daddu      $a1, $s2, $zero
-    /* 288DF8 00388C78 76E30C0C */  jal        func_00338DD8
+    /* 288DF8 00388C78 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 288DFC 00388C7C 90128424 */   addiu     $a0, $a0, %lo(D_00601290)
     /* 288E00 00388C80 0800448E */  lw         $a0, 0x8($s2)
     /* 288E04 00388C84 05008010 */  beqz       $a0, .L00388C9C

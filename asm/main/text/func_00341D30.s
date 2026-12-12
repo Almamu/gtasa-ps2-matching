@@ -23,7 +23,7 @@ glabel func_00341D30
     /* 241ED8 00341D58 6000043C */  lui        $a0, %hi(D_006003D0)
   .L00341D5C:
     /* 241EDC 00341D5C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 241EE0 00341D60 76E30C0C */  jal        func_00338DD8
+    /* 241EE0 00341D60 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 241EE4 00341D64 D0038424 */   addiu     $a0, $a0, %lo(D_006003D0)
     /* 241EE8 00341D68 6810868F */  lw         $a2, %gp_rel(D_0066C258)($gp)
     /* 241EEC 00341D6C 8200033C */  lui        $v1, %hi(ourGlobals)

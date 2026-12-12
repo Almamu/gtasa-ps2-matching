@@ -530,8 +530,7 @@ void CSpecialFX::Render2DFXs()
     {
         Int32 ScanLine, BarPos;
 
-        CFont::SetScale(1.5f * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)),
-                        1.5f * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)));
+        CFont::SetScale(1.5f, 1.5f);
         CFont::SetBackground(false, false);
         CFont::SetProportional(true);
         CFont::SetOrientation(FO_LEFT);
@@ -541,27 +540,27 @@ void CSpecialFX::Render2DFXs()
         // the video camera's look: a frame counter, scan lines every 4 pixels and a bar rolling down every 2048 ms
         sprintf(gString, "%d", CTimer::m_FrameCounter & 63);
         AsciiToGxtChar(gString, gGxtString);
-        CFont::PrintString(RsGlobal.screenWidth * 8 / 10, RsGlobal.screenHeight * 8 / 10, gGxtString);
+        CFont::PrintString(DEFAULT_SCREEN_WIDTH * 8 / 10, DEFAULT_SCREEN_HEIGHT * 8 / 10, gGxtString);
 
-        for (ScanLine = 0; ScanLine < RsGlobal.screenHeight; ScanLine += 4)
+        for (ScanLine = 0; ScanLine < DEFAULT_SCREEN_HEIGHT; ScanLine += 4)
         {
             RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
             RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-            CSprite2d::Draw2DPolygon(0.0f, ScanLine, RsGlobal.screenWidth, ScanLine, 0.0f, ScanLine + 1,
-                                     RsGlobal.screenWidth, ScanLine + 1, CRGBA(0, 100, 0, 100));
+            CSprite2d::Draw2DPolygon(0.0f, ScanLine, SCREEN_WIDTH, ScanLine, 0.0f, ScanLine + 1,
+                                     SCREEN_WIDTH, ScanLine + 1, CRGBA(0, 100, 0, 100));
 
             RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
             RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-            CSprite2d::Draw2DPolygon(0.0f, ScanLine + 2, RsGlobal.screenWidth, ScanLine + 2, 0.0f, ScanLine + 3,
-                                     RsGlobal.screenWidth, ScanLine + 3, CRGBA(0, 0, 0, 150));
+            CSprite2d::Draw2DPolygon(0.0f, ScanLine + 2, SCREEN_WIDTH, ScanLine + 2, 0.0f, ScanLine + 3,
+                                     SCREEN_WIDTH, ScanLine + 3, CRGBA(0, 0, 0, 150));
         }
 
-        BarPos = (CTimer::GetTimeInMilliseconds() & 2047) * ((RsGlobal.screenHeight + 70.0f) / 2048.0f);
+        BarPos = (CTimer::GetTimeInMilliseconds() & 2047) * ((DEFAULT_SCREEN_HEIGHT + 70.0f) / 2048.0f);
         BarPos -= 70.0f;
 
         RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
         RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-        CSprite2d::Draw2DPolygon(0.0f, BarPos, RsGlobal.screenWidth, BarPos, 0.0f, BarPos + 70.0f, RsGlobal.screenWidth,
+        CSprite2d::Draw2DPolygon(0.0f, BarPos, SCREEN_WIDTH, BarPos, 0.0f, BarPos + 70.0f, SCREEN_WIDTH,
                                  BarPos + 70.0f, CRGBA(0, 100, 0, 60));
     }
 
@@ -569,39 +568,38 @@ void CSpecialFX::Render2DFXs()
     {
         Int32 ScanLine, BarPos;
 
-        CFont::SetScale(1.5f * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)),
-                        1.5f * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)));
+        CFont::SetScale(1.5f, 1.5f);
         CFont::SetBackground(false, false);
         CFont::SetOrientation(FO_LEFT);
         CFont::SetProportional(true);
         CFont::SetColor(CRGBA(100, 100, 100, 200));
         CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
 
-        for (ScanLine = 0; ScanLine < RsGlobal.screenHeight; ScanLine += 4)
+        for (ScanLine = 0; ScanLine < DEFAULT_SCREEN_HEIGHT; ScanLine += 4)
         {
             RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
             RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-            CSprite2d::Draw2DPolygon(0.0f, ScanLine, RsGlobal.screenWidth, ScanLine, 0.0f, ScanLine + 1,
-                                     RsGlobal.screenWidth, ScanLine + 1, CRGBA(100, 100, 100, 100));
+            CSprite2d::Draw2DPolygon(0.0f, ScanLine, SCREEN_WIDTH, ScanLine, 0.0f, ScanLine + 1,
+                                     SCREEN_WIDTH, ScanLine + 1, CRGBA(100, 100, 100, 100));
 
             RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
             RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-            CSprite2d::Draw2DPolygon(0.0f, ScanLine + 2, RsGlobal.screenWidth, ScanLine + 2, 0.0f, ScanLine + 3,
-                                     RsGlobal.screenWidth, ScanLine + 3, CRGBA(0, 0, 0, 150));
+            CSprite2d::Draw2DPolygon(0.0f, ScanLine + 2, SCREEN_WIDTH, ScanLine + 2, 0.0f, ScanLine + 3,
+                                     SCREEN_WIDTH, ScanLine + 3, CRGBA(0, 0, 0, 150));
         }
 
-        BarPos = (CTimer::GetTimeInMilliseconds() & 2047) * ((RsGlobal.screenHeight + 70.0f) / 2048.0f);
+        BarPos = (CTimer::GetTimeInMilliseconds() & 2047) * ((DEFAULT_SCREEN_HEIGHT + 70.0f) / 2048.0f);
         BarPos -= 70.0f;
 
         RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
         RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-        CSprite2d::Draw2DPolygon(0.0f, BarPos, RsGlobal.screenWidth, BarPos, 0.0f, BarPos + 70.0f, RsGlobal.screenWidth,
+        CSprite2d::Draw2DPolygon(0.0f, BarPos, SCREEN_WIDTH, BarPos, 0.0f, BarPos + 70.0f, SCREEN_WIDTH,
                                  BarPos + 70.0f, CRGBA(100, 100, 100, 60));
 
         for (Int32 C = 0; C < 200; C++)
         {
-            Int32 X = CGeneral::GetRandomNumber() % RsGlobal.screenWidth;
-            Int32 Y = CGeneral::GetRandomNumber() % RsGlobal.screenHeight;
+            Int32 X = CGeneral::GetRandomNumber() % DEFAULT_SCREEN_WIDTH;
+            Int32 Y = CGeneral::GetRandomNumber() % DEFAULT_SCREEN_HEIGHT;
 
             CSprite2d::DrawRect(CRect(X, Y, X + 20, Y + 2), CRGBA(255, 255, 255, 64));
         }
@@ -609,13 +607,11 @@ void CSpecialFX::Render2DFXs()
 
     if (bSnapShotActive)
     {
-        TheCamera.Cams[TheCamera.ActiveCam].AlphaSpeed = 0.0f;
-        TheCamera.Cams[TheCamera.ActiveCam].BetaSpeed = 0.0f;
-
         UInt32 Flash;
 
         // the snapshot freezes time for 20 frames, flashing for the first 10
-        if (++SnapShotFrames > 20)
+        SnapShotFrames++;
+        if (SnapShotFrames > 20)
         {
             bSnapShotActive = false;
             CTimer::SetTimeScale(1.0f);
@@ -631,8 +627,8 @@ void CSpecialFX::Render2DFXs()
 
                 RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
                 RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-                CSprite2d::Draw2DPolygon(0.0f, 0.0f, RsGlobal.screenWidth, 0.0f, 0.0f, RsGlobal.screenHeight,
-                                         RsGlobal.screenWidth, RsGlobal.screenHeight,
+                CSprite2d::Draw2DPolygon(0.0f, 0.0f, SCREEN_WIDTH, 0.0f, 0.0f, SCREEN_HEIGHT,
+                                         SCREEN_WIDTH, SCREEN_HEIGHT,
                                          CRGBA(Flash, Flash, Flash, Flash));
                 RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
                 RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);

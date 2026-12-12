@@ -97,7 +97,7 @@ glabel RpClumpStreamRead
     /* 2789DC 0037885C 280002AE */  sw         $v0, 0x28($s0)
     /* 2789E0 00378860 080003AE */  sw         $v1, 0x8($s0)
     /* 2789E4 00378864 100006AE */  sw         $a2, 0x10($s0)
-    /* 2789E8 00378868 50E30C0C */  jal        func_00338D40
+    /* 2789E8 00378868 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 2789EC 0037886C 180007AE */   sw        $a3, 0x18($s0)
   .L00378870:
     /* 2789F0 00378870 71016012 */  beqz       $s3, .L00378E38
@@ -478,7 +478,7 @@ glabel RpClumpStreamRead
     /* 278F4C 00378DCC 6000043C */  lui        $a0, %hi(D_00601208)
     /* 278F50 00378DD0 2D284002 */  daddu      $a1, $s2, $zero
     /* 278F54 00378DD4 08128424 */  addiu      $a0, $a0, %lo(D_00601208)
-    /* 278F58 00378DD8 B2E00C0C */  jal        func_003382C8
+    /* 278F58 00378DD8 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 278F5C 00378DDC 2D306002 */   daddu     $a2, $s3, $zero
     /* 278F60 00378DE0 16004014 */  bnez       $v0, .L00378E3C
     /* 278F64 00378DE4 2D106002 */   daddu     $v0, $s3, $zero

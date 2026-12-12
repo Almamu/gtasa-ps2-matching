@@ -19,7 +19,7 @@ glabel func_00379D68
     /* 279F00 00379D80 0000BFFF */  sd         $ra, 0x0($sp)
     /* 279F04 00379D84 F0114424 */  addiu      $a0, $v0, %lo(D_006011F0)
     /* 279F08 00379D88 2D306000 */  daddu      $a2, $v1, $zero
-    /* 279F0C 00379D8C 16E10C0C */  jal        func_00338458
+    /* 279F0C 00379D8C 16E10C0C */  jal        _rwPluginRegistryAddPluginStream
     /* 279F10 00379D90 2D382001 */   daddu     $a3, $t1, $zero
     /* 279F14 00379D94 0000BFDF */  ld         $ra, 0x0($sp)
     /* 279F18 00379D98 0800E003 */  jr         $ra

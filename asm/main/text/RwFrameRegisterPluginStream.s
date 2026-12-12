@@ -19,7 +19,7 @@ glabel RwFrameRegisterPluginStream
     /* 23B7C8 0033B648 0000BFFF */  sd         $ra, 0x0($sp)
     /* 23B7CC 0033B64C B8034424 */  addiu      $a0, $v0, %lo(D_006003B8)
     /* 23B7D0 0033B650 2D306000 */  daddu      $a2, $v1, $zero
-    /* 23B7D4 0033B654 16E10C0C */  jal        func_00338458
+    /* 23B7D4 0033B654 16E10C0C */  jal        _rwPluginRegistryAddPluginStream
     /* 23B7D8 0033B658 2D382001 */   daddu     $a3, $t1, $zero
     /* 23B7DC 0033B65C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 23B7E0 0033B660 0800E003 */  jr         $ra
