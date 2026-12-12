@@ -484,7 +484,7 @@ glabel Render__8CCoronasFv
     /* 19798C 0029780C 46630046 */  mov.s      $f13, $f12
     /* 197990 00297810 FF000924 */  addiu      $t1, $zero, 0xFF
     /* 197994 00297814 82031646 */  mul.s      $f14, $f0, $f22
-    /* 197998 00297818 78110F0C */  jal        func_003C45E0
+    /* 197998 00297818 78110F0C */  jal        RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUcUcUcUsUci
     /* 19799C 0029781C 2D500000 */   daddu     $t2, $zero, $zero
     /* 1979A0 00297820 36002292 */  lbu        $v0, 0x36($s1)
     /* 1979A4 00297824 3C170200 */  dsll32     $v0, $v0, 28
@@ -569,7 +569,7 @@ glabel Render__8CCoronasFv
     /* 197AC8 00297948 46630046 */  mov.s      $f13, $f12
     /* 197ACC 0029794C FF000924 */  addiu      $t1, $zero, 0xFF
     /* 197AD0 00297950 82031646 */  mul.s      $f14, $f0, $f22
-    /* 197AD4 00297954 78110F0C */  jal        func_003C45E0
+    /* 197AD4 00297954 78110F0C */  jal        RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUcUcUcUsUci
     /* 197AD8 00297958 2D500000 */   daddu     $t2, $zero, $zero
     /* 197ADC 0029795C 00000000 */  nop
   .L00297960:

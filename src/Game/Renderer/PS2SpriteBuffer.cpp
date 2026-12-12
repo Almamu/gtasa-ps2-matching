@@ -273,6 +273,14 @@ void AddPS2SpriteRotated(const RwV3d &position, RwReal halfWidth, RwReal halfHei
     gPS2SpriteBuffer.Commit(mode, 1);
 }
 
+// Name inferred from the fog and corona submissions at 0x002A4BE0 and 0x00297818.
+void RenderPS2BufferedRotatedSprite(const RwV3d &position, RwReal halfWidth, RwReal halfHeight, RwReal angle,
+                                   RwUInt8 red, RwUInt8 green, RwUInt8 blue, RwUInt16 intensity, RwUInt8 alpha,
+                                   RwBool alternate)
+{
+    AddPS2SpriteRotated(position, halfWidth, halfHeight, angle, red, green, blue, intensity, alpha, alternate);
+}
+
 void AddPS2ScreenSprite(RwReal x, RwReal y, RwReal halfWidth, RwReal halfHeight, const RwRGBA &colour,
                            RwUInt16 intensity, RwUInt8 alpha)
 {
