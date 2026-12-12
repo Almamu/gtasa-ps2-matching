@@ -10,9 +10,9 @@
 nonmatching func_0065A1A0, 0x18
 
 glabel func_0065A1A0
-    /* 55A320 0065A1A0 8400013C */  lui        $at, %hi(D_0083CA90)
+    /* 55A320 0065A1A0 8400013C */  lui        $at, %hi(gPS2WaterPacketBuffer)
     /* 55A324 0065A1A4 02000324 */  addiu      $v1, $zero, 0x2
-    /* 55A328 0065A1A8 90CA20AC */  sw         $zero, %lo(D_0083CA90)($at)
+    /* 55A328 0065A1A8 90CA20AC */  sw         $zero, %lo(gPS2WaterPacketBuffer)($at)
     /* 55A32C 0065A1AC 8400013C */  lui        $at, %hi(D_0083D3A0)
     /* 55A330 0065A1B0 0800E003 */  jr         $ra
     /* 55A334 0065A1B4 A0D323AC */   sw        $v1, %lo(D_0083D3A0)($at)

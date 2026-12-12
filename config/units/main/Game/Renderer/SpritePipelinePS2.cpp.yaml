@@ -4,3 +4,7 @@ matched:
 - PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi
 - PS2SpriteInstance__FP17PS2SpriteMeshDataPPv
 - PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag
+- PS2SpriteWritePacket__Fv
+- PS2TexturedTrianglesAlternateInstance__FP17PS2SpriteMeshDataPPv
+- PS2TexturedTrianglesAlternateRender__FP19PS2TexturedTriangleiP11RwMatrixTag
+- PS2TexturedTrianglesAlternateWritePacket__Fv

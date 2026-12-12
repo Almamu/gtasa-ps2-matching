@@ -298,17 +298,23 @@ void CPostEffects::SetupBackBufferVertex()
     }
 }
 
+extern "C" void func_005127D0(); // PS2 immediate-mode filter setup
+
 void CPostEffects::Initialise()
 {
-    SetupBackBufferVertex();
-    // 32 bits a pixel: each of the 4 bytes gets its own random value
+    HeatHazeFXInit();
+    func_005127D0();
     m_pGrainRaster = RwRasterCreate(GRAIN_RASTER_SIZE, GRAIN_RASTER_SIZE, GRAIN_RASTER_DEPTH,
-                                    rwRASTERTYPETEXTURE | rwRASTERFORMAT8888);
+                                   rwRASTERTYPETEXTURE | rwRASTERFORMAT8888);
     if (m_pGrainRaster)
     {
+        const RwInt64 pixelCount = static_cast<RwInt64>(GRAIN_RASTER_SIZE) * GRAIN_RASTER_SIZE;
+        Int32 i;
         RwUInt8 *pPixels = RwRasterLock(m_pGrainRaster, 0, rwRASTERLOCKWRITE);
-        for (Int32 i = 0; i < GRAIN_RASTER_SIZE * GRAIN_RASTER_SIZE * GRAIN_PIXEL_BYTES; i += GRAIN_PIXEL_BYTES)
-            pPixels[i] = pPixels[i + 1] = pPixels[i + 2] = pPixels[i + 3] = rand();
+        for (i = 0; i < pixelCount; i++, pPixels += GRAIN_PIXEL_BYTES)
+        {
+            pPixels[0] = pPixels[1] = pPixels[2] = pPixels[3] = rand();
+        }
         RwRasterUnlock(m_pGrainRaster);
     }
 }

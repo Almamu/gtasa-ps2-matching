@@ -13,7 +13,9 @@ matched:
 - LoadGameIopModules__Fv
 - LoadIopModules__Fv
 - LoadingScreen__FPCcPCcPCc
+- PluginAttach__Fv
 - Render2dStuffAfterFade__Fv
+- Render2dStuff__Fv
 - RenderEffects__Fv
 - RenderScene__Fv
 - ResetIop__Fv

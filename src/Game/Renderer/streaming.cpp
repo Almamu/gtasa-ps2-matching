@@ -1974,8 +1974,9 @@ void CStreaming::RemoveBuildingsNotInArea(int32 area)
             // the PS2 keeps a big building's request under its own test (2c4ec0), dead after the first
             if (!pEntity->IsInArea(area) && !pEntity->m_nFlags.bIsBIGBuilding)
             {
+                const int32 modelIndex = pEntity->GetModelIndex();
                 if (pEntity->m_nFlags.bIsBIGBuilding)
-                    RequestModel(pEntity->GetModelIndex(), 0);
+                    RequestModel(modelIndex, 0);
                 if (!pEntity->m_nFlags.bImBeingRendered)
                     pEntity->DeleteRwObject();
             }
@@ -2442,7 +2443,7 @@ bool CStreaming::RemoveLeastUsedModel(uint32 ignoreFlags)
                 return true;
             }
         }
-        else if (index < RESOURCE_ID_COL)
+        else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
         {
             index -= RESOURCE_ID_TXD;
             if (CTxdStore::GetNumRefs(index) == 0 && !IsTxdUsedByRequestedModels(index))
@@ -3199,7 +3200,8 @@ void CStreaming::StreamZoneModels(const CVector &posn)
             if (index2 != index && index2 >= 0)
             {
                 RequestModel(index2, STRFLAG_DONTDELETE | STRFLAG_FORCE_LOAD);
-                ms_aInfoForModel[index2].ClearFlag(STRFLAG_DONTDELETE);
+                // The PS2 clears the outgoing model's flag here (0x002CADF8).
+                ms_aInfoForModel[index].ClearFlag(STRFLAG_DONTDELETE);
                 if (ms_numPedsLoaded == MAX_PEDS_LOADED)
                 {
                     SetModelIsDeletable(index);

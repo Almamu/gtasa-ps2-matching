@@ -49,7 +49,7 @@ glabel func_002430F0
     /* 1432F8 00243178 00B08427 */  addiu      $a0, $gp, %gp_rel(D_006661F0)
     /* 1432FC 0024317C A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 143300 00243180 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
-    /* 143304 00243184 3C1C0F0C */  jal        func_003C70F0
+    /* 143304 00243184 3C1C0F0C */  jal        RestoreForStartLoad__19CGenericGameStorageFv
     /* 143308 00243188 00000000 */   nop
     /* 14330C 0024318C 08130B0C */  jal        RemoveBigBuildings__10CStreamingFv
     /* 143310 00243190 00000000 */   nop
@@ -92,7 +92,7 @@ glabel func_002430F0
     /* 14339C 0024321C 2300022A */  slti       $v0, $s0, 0x23
     /* 1433A0 00243220 F7FF4014 */  bnez       $v0, .L00243200
     /* 1433A4 00243224 00000000 */   nop
-    /* 1433A8 00243228 001C0F0C */  jal        func_003C7000
+    /* 1433A8 00243228 001C0F0C */  jal        RestoreSavedScreenPosition__19CGenericGameStorageFv
     /* 1433AC 0024322C 00000000 */   nop
     /* 1433B0 00243230 10D40A0C */  jal        InitTrains__6CTrainFv
     /* 1433B4 00243234 00000000 */   nop

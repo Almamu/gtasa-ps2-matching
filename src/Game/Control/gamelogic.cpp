@@ -1077,7 +1077,7 @@ void CGameLogic::UpdateSkip()
 }
 #pragma pop
 
-bool CGameLogic::IsSkipWaitingForScriptToFadeIn()
+Bool CGameLogic::IsSkipWaitingForScriptToFadeIn()
 {
     if (SkipState == SK_WAITING_FOR_SCRIPT_TO_FADE_IN)
     {

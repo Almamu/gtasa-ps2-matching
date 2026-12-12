@@ -2,9 +2,13 @@ src: src/Game/skeleton/skeleton.cpp
 matched:
 - RsCameraBeginUpdate__FP8RwCamera
 - RsCameraShowRaster__FP8RwCamera
+- RsEventHandler__F7RsEventPv
 - RsInitialize__Fv
+- RsRwInitialize__FPv
 - RsRwTerminate__Fv
+- RsSelectDevice__Fv
 - RsTerminate__Fv
 - psTerminate__Fv
 constants:
+  RsEventHandler__F7RsEventPv+0xd0: 0x00667C78
   RsInitialize__Fv+0x4: 0x00601630

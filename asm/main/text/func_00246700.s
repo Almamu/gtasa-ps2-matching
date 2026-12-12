@@ -268,7 +268,7 @@ glabel func_00246700
     /* 146C48 00246AC8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 146C4C 00246ACC BC7F080C */  jal        RenderMotionBlur__7CCameraFv
     /* 146C50 00246AD0 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
-    /* 146C54 00246AD4 141C090C */  jal        func_00247050
+    /* 146C54 00246AD4 141C090C */  jal        Render2dStuff__Fv
     /* 146C58 00246AD8 00000000 */   nop
     /* 146C5C 00246ADC 18000010 */  b          .L00246B40
     /* 146C60 00246AE0 00000000 */   nop
