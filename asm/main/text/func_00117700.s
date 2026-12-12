@@ -390,7 +390,7 @@ glabel RenderStaticShadows__8CShadowsFv
     /* 17E10 00117C90 0401A227 */  addiu      $v0, $sp, 0x104
     /* 17E14 00117C94 000040E4 */  swc1       $f0, 0x0($v0)
     /* 17E18 00117C98 4B01A227 */  addiu      $v0, $sp, 0x14B
-    /* 17E1C 00117C9C 2C130F0C */  jal        func_003C4CB0
+    /* 17E1C 00117C9C 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 17E20 00117CA0 000053A0 */   sb        $s3, 0x0($v0)
     /* 17E24 00117CA4 01003126 */  addiu      $s1, $s1, 0x1
     /* 17E28 00117CA8 2A103202 */  slt        $v0, $s1, $s2

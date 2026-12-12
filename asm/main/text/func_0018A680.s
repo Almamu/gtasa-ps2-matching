@@ -255,7 +255,7 @@ glabel RenderWaterFog__11CWaterLevelFv
     /* 8AB98 0018AA18 FC00A227 */  addiu      $v0, $sp, 0xFC
     /* 8AB9C 0018AA1C 000055E4 */  swc1       $f21, 0x0($v0)
     /* 8ABA0 0018AA20 0001A227 */  addiu      $v0, $sp, 0x100
-    /* 8ABA4 0018AA24 2C130F0C */  jal        func_003C4CB0
+    /* 8ABA4 0018AA24 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 8ABA8 0018AA28 000059E4 */   swc1      $f25, 0x0($v0)
     /* 8ABAC 0018AA2C E000B8E7 */  swc1       $f24, 0xE0($sp)
     /* 8ABB0 0018AA30 F000A227 */  addiu      $v0, $sp, 0xF0
@@ -274,7 +274,7 @@ glabel RenderWaterFog__11CWaterLevelFv
     /* 8ABE4 0018AA64 FC00A227 */  addiu      $v0, $sp, 0xFC
     /* 8ABE8 0018AA68 000055E4 */  swc1       $f21, 0x0($v0)
     /* 8ABEC 0018AA6C 0001A227 */  addiu      $v0, $sp, 0x100
-    /* 8ABF0 0018AA70 2C130F0C */  jal        func_003C4CB0
+    /* 8ABF0 0018AA70 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 8ABF4 0018AA74 000059E4 */   swc1      $f25, 0x0($v0)
     /* 8ABF8 0018AA78 0100B526 */  addiu      $s5, $s5, 0x1
     /* 8ABFC 0018AA7C 2A10B202 */  slt        $v0, $s5, $s2

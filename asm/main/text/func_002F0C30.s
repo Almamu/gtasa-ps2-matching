@@ -745,7 +745,7 @@ glabel VolumetricCloudsRender__7CCloudsFv
     /* 1F1880 002F1700 9000A527 */  addiu      $a1, $sp, 0x90
     /* 1F1884 002F1704 5001A627 */  addiu      $a2, $sp, 0x150
     /* 1F1888 002F1708 01000724 */  addiu      $a3, $zero, 0x1
-    /* 1F188C 002F170C 2C130F0C */  jal        func_003C4CB0
+    /* 1F188C 002F170C 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 1F1890 002F1710 2DA00000 */   daddu     $s4, $zero, $zero
     /* 1F1894 002F1714 00000000 */  nop
   .L002F1718:

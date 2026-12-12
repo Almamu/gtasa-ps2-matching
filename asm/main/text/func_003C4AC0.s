@@ -19,27 +19,27 @@ glabel AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc
     /* 2C4C58 003C4AD8 2000B27F */  sq         $s2, 0x20($sp)
     /* 2C4C5C 003C4ADC 2D988000 */  daddu      $s3, $a0, $zero
     /* 2C4C60 003C4AE0 1000B17F */  sq         $s1, 0x10($sp)
-    /* 2C4C64 003C4AE4 8300043C */  lui        $a0, %hi(D_00836270)
+    /* 2C4C64 003C4AE4 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
     /* 2C4C68 003C4AE8 0000B07F */  sq         $s0, 0x0($sp)
     /* 2C4C6C 003C4AEC 2D90A000 */  daddu      $s2, $a1, $zero
     /* 2C4C70 003C4AF0 0AA04800 */  movz       $s4, $v0, $t0
     /* 2C4C74 003C4AF4 2D88C000 */  daddu      $s1, $a2, $zero
     /* 2C4C78 003C4AF8 2D80E000 */  daddu      $s0, $a3, $zero
-    /* 2C4C7C 003C4AFC 70628424 */  addiu      $a0, $a0, %lo(D_00836270)
-    /* 2C4C80 003C4B00 60140F0C */  jal        func_003C5180
+    /* 2C4C7C 003C4AFC 70628424 */  addiu      $a0, $a0, %lo(gPS2SpriteBuffer)
+    /* 2C4C80 003C4B00 60140F0C */  jal        SetMode__15PS2SpriteBufferFi
     /* 2C4C84 003C4B04 2D288002 */   daddu     $a1, $s4, $zero
-    /* 2C4C88 003C4B08 8300043C */  lui        $a0, %hi(D_00836270)
+    /* 2C4C88 003C4B08 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
     /* 2C4C8C 003C4B0C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 2C4C90 003C4B10 4C140F0C */  jal        func_003C5130
-    /* 2C4C94 003C4B14 70628424 */   addiu     $a0, $a0, %lo(D_00836270)
+    /* 2C4C90 003C4B10 4C140F0C */  jal        ReserveTexturedTriangles__15PS2SpriteBufferFi
+    /* 2C4C94 003C4B14 70628424 */   addiu     $a0, $a0, %lo(gPS2SpriteBuffer)
     /* 2C4C98 003C4B18 000060C6 */  lwc1       $f0, 0x0($s3)
     /* 2C4C9C 003C4B1C 8045033C */  lui        $v1, (0x45800000 >> 16)
-    /* 2C4CA0 003C4B20 8300043C */  lui        $a0, %hi(D_00836270)
+    /* 2C4CA0 003C4B20 8300043C */  lui        $a0, %hi(gPS2SpriteBuffer)
     /* 2C4CA4 003C4B24 0C006826 */  addiu      $t0, $s3, 0xC
     /* 2C4CA8 003C4B28 00088344 */  mtc1       $v1, $f1
     /* 2C4CAC 003C4B2C 04002726 */  addiu      $a3, $s1, 0x4
     /* 2C4CB0 003C4B30 2D288002 */  daddu      $a1, $s4, $zero
-    /* 2C4CB4 003C4B34 70628424 */  addiu      $a0, $a0, %lo(D_00836270)
+    /* 2C4CB4 003C4B34 70628424 */  addiu      $a0, $a0, %lo(gPS2SpriteBuffer)
     /* 2C4CB8 003C4B38 01000624 */  addiu      $a2, $zero, 0x1
     /* 2C4CBC 003C4B3C 000040E4 */  swc1       $f0, 0x0($v0)
     /* 2C4CC0 003C4B40 040060C6 */  lwc1       $f0, 0x4($s3)
@@ -123,7 +123,7 @@ glabel AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc
     /* 2C4DF8 003C4C78 3B0043A0 */  sb         $v1, 0x3B($v0)
     /* 2C4DFC 003C4C7C 3B0050A0 */  sb         $s0, 0x3B($v0)
     /* 2C4E00 003C4C80 370050A0 */  sb         $s0, 0x37($v0)
-    /* 2C4E04 003C4C84 74140F0C */  jal        func_003C51D0
+    /* 2C4E04 003C4C84 74140F0C */  jal        Commit__15PS2SpriteBufferFii
     /* 2C4E08 003C4C88 330050A0 */   sb        $s0, 0x33($v0)
     /* 2C4E0C 003C4C8C 5000BFDF */  ld         $ra, 0x50($sp)
     /* 2C4E10 003C4C90 4000B47B */  lq         $s4, 0x40($sp)

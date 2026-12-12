@@ -159,6 +159,16 @@ D_0086A930 = 0x0086A930;
 // PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
 AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
 
+// PS2 sprite batch operations used by both triangle submission routines (names invented).
+AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb = 0x003C4CB0; // type:func
+Flush__15PS2SpriteBufferFv = 0x003C4EC0; // type:func
+ReserveSprites__15PS2SpriteBufferFi = 0x003C5040; // type:func
+ReserveQuads__15PS2SpriteBufferFi = 0x003C5090; // type:func
+ReserveCorners__15PS2SpriteBufferFi = 0x003C50E0; // type:func
+ReserveTexturedTriangles__15PS2SpriteBufferFi = 0x003C5130; // type:func
+SetMode__15PS2SpriteBufferFi = 0x003C5180; // type:func
+Commit__15PS2SpriteBufferFii = 0x003C51D0; // type:func
+
 // Occlusion.cpp's outline containment test.
 OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder = 0x003B1B90; // type:func
 

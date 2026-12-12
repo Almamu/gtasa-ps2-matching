@@ -530,7 +530,7 @@ glabel func_00189A20
     /* 8A388 0018A208 4801A3E7 */  swc1       $f3, 0x148($sp)
     /* 8A38C 0018A20C 4C01A2E7 */  swc1       $f2, 0x14C($sp)
     /* 8A390 0018A210 5001A1E7 */  swc1       $f1, 0x150($sp)
-    /* 8A394 0018A214 2C130F0C */  jal        func_003C4CB0
+    /* 8A394 0018A214 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 8A398 0018A218 2401A0E7 */   swc1      $f0, 0x124($sp)
     /* 8A39C 0018A21C E000A4C7 */  lwc1       $f4, 0xE0($sp)
     /* 8A3A0 0018A220 8C01A293 */  lbu        $v0, 0x18C($sp)
@@ -571,7 +571,7 @@ glabel func_00189A20
     /* 8A42C 0018A2AC 4C01A3E7 */  swc1       $f3, 0x14C($sp)
     /* 8A430 0018A2B0 5001A2E7 */  swc1       $f2, 0x150($sp)
     /* 8A434 0018A2B4 2001A1E7 */  swc1       $f1, 0x120($sp)
-    /* 8A438 0018A2B8 2C130F0C */  jal        func_003C4CB0
+    /* 8A438 0018A2B8 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 8A43C 0018A2BC 2401A0E7 */   swc1      $f0, 0x124($sp)
     /* 8A440 0018A2C0 01001026 */  addiu      $s0, $s0, 0x1
     /* 8A444 0018A2C4 00000000 */  nop
