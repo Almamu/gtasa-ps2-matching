@@ -1,0 +1,15 @@
+src: src/Game/jpeg/jpeg_marker_writer_overlay.cpp
+matched:
+- emit_adobe_app14
+- emit_dht
+- emit_dqt
+- emit_sof
+- emit_sos
+- func_00894360
+- write_file_header
+- write_file_trailer
+- write_frame_header
+- write_marker_byte
+- write_marker_header
+- write_scan_header
+- write_tables_only
