@@ -49,6 +49,8 @@ matched:
 - MovementDisabledBecauseOfTargeting__10CPlayerPedFv
 - PedCanBeTargettedVehicleWise__10CPlayerPedFP4CPed
 - PickWeaponAllowedFor2Player__10CPlayerPedFv
+- PlayerHasJustAttackedSomeone__10CPlayerPedFv
+- PlayerWantsToAttack__10CPlayerPedFv
 - ProcessAnimGroups__10CPlayerPedFv
 - ProcessWeaponSwitch__10CPlayerPedFP4CPad
 - ReactivatePlayerPed__10CPlayerPedFi
