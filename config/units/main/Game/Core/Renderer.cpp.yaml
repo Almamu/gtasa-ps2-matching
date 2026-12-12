@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddEntityToRenderList__9CRendererFP7CEntityf
 - AddToLodRenderList__9CRendererFP7CEntityf
+- ConstructRenderList__9CRendererFv
 - GetModelType__19CLodAtomicModelInfoFv
 - GetObjectsInFrustum__9CRendererFPP7CEntityfP11RwMatrixTag
 - GetTimeInfo__14CBaseModelInfoFv
@@ -48,4 +49,7 @@ constants:
   ScanWorld__9CRendererFv+0x1d0: 0x00705FA8
   gStreamingFlags: 0x0066BAC8
   gbCameraStill: 0x0066BAC4
+  gfLowLodScaleMax: 0x006666AC
+  gfLowLodScaleMaxHeight: 0x006666A8
+  gfLowLodScaleMinHeight: 0x006666A4
   gpEntityList: 0x0066BADC
