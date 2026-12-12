@@ -10750,26 +10750,13 @@ bool CCam::LookRight(bool bIsRight)
     return true;
 }
 
-// PC's input is its own: CCamera::m_bUseMouse3rdPerson picks the mouse (scaled by the mouse accelerations) over the pad,
-// whose look is squared and scaled as PS2's; a passenger's double tap of the target button turns round
-// (FREEAIM_INCAR_TARGET_TAP_TIME, which Android's DWARF has without a location); the lock-on turn rate is a global set to
-// 1000 on reset; the melee statics start from the tweak values; and the camera is put to the side with the ped's right
-// vector when TEST_POSITION_AIM_CAM_USING_CAM is off.
-// What it took (cam3, cam4, 2026-11-13): Android's unused vecIdealSource and its fAspectR, which PC assigns, for the
-// frame; and Android's DEGTORAD in the melee arm, whose brackets are what holds fAimAngleAlpha's store back behind the
-// `test` of ResetStatics at the join (docs/symptoms/2026-11-13-1158-a-joins-float-store-*)
 void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                              float SpeedVarDesired)
 {
     static CVector vecWeaponTargetPos(0.0f, 0.0f, 0.0f);
-    CVector vecTargetCoords, vecIdealSource;
+    CVector vecTargetCoords;
     float fStickX, fStickY;
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2216).
-    // the zero, which Android doesn't have and nothing reads: it numbers StickAlphaOffset early, and
-    // that turns AlphaSpeed's blend round (14 bytes without it). libGTASA's location lists start both offsets at
-    // DW_OP_constu 0 from the first statement (Android's text compiled gives none), so the original zeroes both; with
-    // StickBetaOffset's zero too it's far off (311 lines of --diff), so Beta's missing zero is what's still unbacked
-    float StickAlphaOffset = 0.0f;
+    float StickAlphaOffset;
     float StickBetaOffset;
 
     if (!CamTargetEntity->GetIsTypePed())
@@ -10811,7 +10798,7 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
 
     if (!TheCamera.m_uiTransitionState)
     {
-        if (ResetStatics && pPed->GetWeapon()->GetWeaponType() != WEAPONTYPE_COUNTRYRIFLE)
+        if (ResetStatics)
         {
             FOV = fDesiredFOV;
         }
@@ -10826,8 +10813,6 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
                 FOV = fDesiredFOV;
         }
     }
-
-    float fAspectR;
 
     float fAimAngleBeta, fAimAngleAlpha;
     static float FIGHT_AIM_TOWARD_TARGET = 0.0f;
@@ -10890,17 +10875,13 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
     else
     {
         float fScreenAngle, fScreenPosMult;
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
-        // DEGTORAD(FOV * 0.5f): libGTASA's row puts the half's multiply, the multiply and the divide
-        // at one column (1968:18), Android's macro. With it (or DEGTORAD(0.5f * FOV)) cl commutes the two products of a
-        // sum further down: 14 bytes off from +ee4
-        fScreenAngle = (PI / 180.0f) * (FOV * 0.5f);
-        fScreenPosMult = (CCamera::m_f3rdPersonCHairMultX - 0.5f) * 2.0f;
-        fAimAngleBeta = CMaths::ATan(CMaths::Tan(fScreenAngle) * fScreenPosMult);
+        fScreenAngle = PI * (0.5f * FOV) / 180.0f;
+        fScreenPosMult = 2.0f * (CCamera::m_f3rdPersonCHairMultX - 0.5f);
+        fAimAngleBeta = CMaths::ATan(fScreenPosMult * CMaths::Tan(fScreenAngle));
 
-        fScreenPosMult = (0.5f - CCamera::m_f3rdPersonCHairMultY) * 2.0f;
-        fAspectR = CDraw::GetAspectRatio();
-        fAimAngleAlpha = CMaths::ATan(CMaths::Tan(fScreenAngle) * (fScreenPosMult * (1.0f / fAspectR)));
+        fScreenPosMult = 2.0f * (0.5f - CCamera::m_f3rdPersonCHairMultY);
+        fAimAngleAlpha =
+            CMaths::ATan((fScreenPosMult * (1.0f / CDraw::GetAspectRatio())) * CMaths::Tan(fScreenAngle));
 
         FIGHT_AIM_TOWARD_TARGET = 0.0f;
     }
@@ -10913,38 +10894,35 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
         m_bCollisionChecksOn = true;
         ACQUIRED_FREEAIM_DIRECTION = true;
         ACQUIRED_FREEAIM_INCAR_IDLE_COUNTER = 60000;
-        ACQUIRED_FREEAIM_PEDHEADING = -1001.0f;
+        ACQUIRED_FREEAIM_PEDHEADING = -1001;
         FREEAIM_INCAR_TARGET_TAP_TIME = 0;
 
         AlphaSpeed = 0.0f;
         BetaSpeed = 0.0f;
 
-        if (!CCamera::m_bUseMouse3rdPerson || pPed->GetWeaponLockOnTarget())
+        Alpha = AIMWEAPON_SETTINGS[nAimType][AIMWEAPON_SET_ALPHA];
+
+        if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle)
         {
-            Alpha = AIMWEAPON_SETTINGS[nAimType][AIMWEAPON_SET_ALPHA];
+            Beta = pPed->m_fCurrentHeading - HALFPI - fAimAngleBeta;
+            Alpha += CMaths::ASin(CLAMP(pPed->m_pMyVehicle->GetMatrix().GetForward().z, -1.0f, 1.0f));
+        }
+        else if (!pPed->GetWeaponLockOnTarget())
+        {
+            Beta = pPed->m_fCurrentHeading - HALFPI + fAimAngleBeta;
 
-            if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle)
+            if (pPed->GetIsStanding())
             {
-                Beta = pPed->m_fCurrentHeading - HALFPI - fAimAngleBeta;
-                Alpha += CMaths::ASin(CLAMP(pPed->m_pMyVehicle->GetMatrix().GetForward().z, -1.0f, 1.0f));
-            }
-            else if (!pPed->GetWeaponLockOnTarget())
-            {
-                Beta = pPed->m_fCurrentHeading - HALFPI + fAimAngleBeta;
+                float fGroundNormalFwd = DotProduct(pPed->m_vecGroundNormal, pPed->GetMatrix().GetForward());
+                Alpha -= CMaths::ASin(MIN(1.0f, MAX(-1.0f, fGroundNormalFwd)));
 
-                if (pPed->GetIsStanding())
-                {
-                    float fGroundNormalFwd = DotProduct(pPed->m_vecGroundNormal, pPed->GetMatrix().GetForward());
-                    Alpha -= CMaths::ASin(MIN(1.0f, MAX(-1.0f, fGroundNormalFwd)));
-
-                    if (pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_EXTINGUISHER)
-                        Alpha += CWeapon::ms_fExtinguisherAimAngle;
-                }
+                if (pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_EXTINGUISHER)
+                    Alpha += CWeapon::ms_fExtinguisherAimAngle;
             }
         }
     }
 
-    if (CTheScripts::fCameraHeadingStepWhenPlayerIsAttached > 0.0)
+    if (CTheScripts::fCameraHeadingStepWhenPlayerIsAttached > 0.0f)
     {
         float fDiff = Beta - CTheScripts::fCameraHeadingWhenPlayerIsAttached;
         if (fDiff < 0.0f)
@@ -10969,12 +10947,12 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
     vecTargetCoords = ThisCamsTarget;
 
     float MOVED_Z = vecTargetCoords.z;
-    CVector vecCamTargetPosZ;
+    CVector vecCamTargetPosZ(0.0f, 0.0f, 0.0f);
 
     pPed->UpdateRpHAnim();
 
-    vecCamTargetPosZ.z =
-        (pPed->GetPosition() + CVector(0.0f, 0.0f, 0.5f)).z + AIMWEAPON_SETTINGS[nAimType][AIMWEAPON_SET_TARGET_Z];
+    vecCamTargetPosZ = pPed->GetPosition() + CVector(0.0f, 0.0f, 0.5f);
+    vecCamTargetPosZ.z += AIMWEAPON_SETTINGS[nAimType][AIMWEAPON_SET_TARGET_Z];
     if (FOV < DEFAULT_FOV)
         vecCamTargetPosZ.z += CMaths::Min(1.0f, (DEFAULT_FOV - FOV) / (DEFAULT_FOV - AIMWEAPON_RIFLE1_ZOOM)) * 0.1f;
 
@@ -10983,23 +10961,18 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
     MOVED_Z = vecTargetCoords.z - MOVED_Z;
 
     float fSide = 0.2f;
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2625).
-    // Android tests `m_nFlags & WEAPONINFO_AIMWITHARM` here, and libGTASA's rows agree (no WeaponInfo.h
-    // row), but PC's shr/test needs a bool, and that form tests the dword
-    if (!pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM) && pPed->GetPlayerData()->m_pClothes->HasVisibleNewHairCut(1))
-        fSide = 0.3f;
+    if (pWeaponInfo && !pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM) &&
+        pPed->GetPlayerData()->m_pClothes->HasVisibleNewHairCut(1))
+        fSide += 0.1f;
     else if (FOV < DEFAULT_FOV)
-        fSide = CMaths::Min(1.0f, (DEFAULT_FOV - FOV) / (DEFAULT_FOV - AIMWEAPON_RIFLE2_ZOOM)) * 0.1f + 0.2f;
+        fSide += 0.1f * CMaths::Min(1.0f, (DEFAULT_FOV - FOV) / (DEFAULT_FOV - AIMWEAPON_RIFLE2_ZOOM));
 
     static bool TEST_POSITION_AIM_CAM_USING_CAM = true;
     if (TEST_POSITION_AIM_CAM_USING_CAM)
     {
         CVector vecTempRight = CrossProduct(Front, Up);
-        float fSideMult2;
-        fSideMult2 =
-            1.0f -
-            CMaths::ACos(CMaths::Max(0.0f, CMaths::Min(1.0f, DotProduct(vecTempRight, pPed->GetMatrix().GetRight())))) /
-                HALFPI;
+        float fSideMult2 = CMaths::Max(0.0f, CMaths::Min(1.0f, DotProduct(vecTempRight, pPed->GetMatrix().GetRight())));
+        fSideMult2 = 1.0f - CMaths::ACos(fSideMult2) / HALFPI;
         vecTargetCoords += (fSide * fSideMult2) * vecTempRight;
     }
     else
@@ -11034,7 +11007,9 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
     {
         CVector vecDelta = vecWeaponTargetPos - vecTargetCoords;
         float fTargetBeta = CMaths::ATan2(-vecDelta.x, vecDelta.y) - HALFPI;
-        float fTargetAlpha = CMaths::ATan2(vecDelta.z, vecDelta.Magnitude2D());
+        // TODO(#716): Recover the original context for this initialization (0x00205A38).
+        float fTargetAlpha = 0.0f;
+        fTargetAlpha = CMaths::ATan2(vecDelta.z, vecDelta.Magnitude2D());
 
         if (pWeaponInfo->GetWeaponFireType() == FIRETYPE_MELEE)
         {
@@ -11045,7 +11020,7 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
             float fDistToCam =
                 MIN((vecTargetCoords - Source).Magnitude(), AIMWEAPON_SETTINGS[nAimType][AIMWEAPON_SET_DIST]);
             float fDistToPed = vecDelta.Magnitude();
-            float fDistCamToPed = fDistToPed + fDistToCam;
+            float fDistCamToPed = fDistToCam + fDistToPed;
 
             fAimAngleAlpha *= fDistCamToPed / fDistToPed;
             fAimAngleBeta *= fDistCamToPed / fDistToPed;
@@ -11089,20 +11064,6 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
         AlphaSpeed = 0.0f;
         BetaSpeed = 0.0f;
     }
-    else if (CCamera::m_bUseMouse3rdPerson && !CPad::GetPad(0)->DisablePlayerControls &&
-             (CPad::GetPad(0)->GetAmountMouseMoved().x != 0.0f || CPad::GetPad(0)->GetAmountMouseMoved().y != 0.0f))
-    {
-        RwV2d vecMouseMovement = CPad::GetPad(0)->GetAmountMouseMoved();
-        float fFOVScale = FOV * 0.0125f;
-        fStickY = (vecMouseMovement.y * 4.0f) * fFOVScale * CCamera::m_fMouseAccelVertical;
-        fStickX = (vecMouseMovement.x * -2.5f) * fFOVScale * CCamera::m_fMouseAccelHorzntl;
-
-        BetaSpeed = 0.0f;
-        AlphaSpeed = 0.0f;
-
-        Beta += fStickX;
-        Alpha += fStickY;
-    }
     else
     {
         fStickX = -CPad::GetPad(0)->AimWeaponLeftRight(pPed);
@@ -11110,18 +11071,21 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
 
         static float AIM_WEAPON_STICK_RATE_UP = 0.5f;
         static float AIM_WEAPON_STICK_RATE_DOWN = 0.8f;
+
+        StickBetaOffset = ((5.0f / 70.0f) * (FOV / CAM_LOOK_RATE_FOV)) *
+                          (fStickX * (AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS * CMaths::Abs(fStickX))) *
+                          CTimer::GetTimeStep();
+        StickAlphaOffset = ((3.0f / 70.0f) * (FOV / CAM_LOOK_RATE_FOV)) *
+                           (fStickY * (AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS * CMaths::Abs(fStickY))) *
+                           CTimer::GetTimeStep();
+
         float fRate = AIM_WEAPON_STICK_RATE_DOWN;
-
-        StickBetaOffset = ((5.0f / 70.0f) * (FOV * 0.0125f)) * CMaths::Abs(fStickX) * fStickX * CTimer::GetTimeStep() * AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS;
-        StickAlphaOffset = ((FOV * 0.0125f) * (3.0f / 70.0f)) * CMaths::Abs(fStickY) * fStickY * CTimer::GetTimeStep() * AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS;
-
         if (CMaths::Abs(fStickX) < 2.0f && CMaths::Abs(fStickY) < 2.0f)
             fRate = AIM_WEAPON_STICK_RATE_UP;
         fRate = CMaths::Pow(fRate, CTimer::GetTimeStep());
 
-        float fOneMinusRate = 1.0f - fRate;
-        BetaSpeed = fRate * BetaSpeed + fOneMinusRate * StickBetaOffset;
-        AlphaSpeed = fRate * AlphaSpeed + fOneMinusRate * StickAlphaOffset;
+        BetaSpeed = fRate * BetaSpeed + (1.0f - fRate) * StickBetaOffset;
+        AlphaSpeed = fRate * AlphaSpeed + (1.0f - fRate) * StickAlphaOffset;
         StickBetaOffset = BetaSpeed;
         StickAlphaOffset = AlphaSpeed;
 
@@ -11189,7 +11153,8 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
             // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2625).
             // Android tests `m_nFlags & WEAPONINFO_AIMWITHARM` here, and libGTASA's rows agree (no
             // WeaponInfo.h row), but PC's shr/test needs a bool, and that form tests the dword
-            if (!pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM) && pWeaponInfo->GetWeaponFireType() != FIRETYPE_MELEE)
+            if (pWeaponInfo && !pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM) &&
+                pWeaponInfo->GetWeaponFireType() != FIRETYPE_MELEE)
             {
                 pPed->m_fCurrentHeading = pPed->m_fDesiredHeading = ACQUIRED_FREEAIM_PEDHEADING + HALFPI;
                 pPed->SetHeading(pPed->m_fCurrentHeading);
@@ -11264,7 +11229,7 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
         }
         else
         {
-            ACQUIRED_FREEAIM_PEDHEADING = -1001.0f;
+            ACQUIRED_FREEAIM_PEDHEADING = -1001;
             Beta += StickBetaOffset;
             Alpha += StickAlphaOffset;
         }
@@ -11320,7 +11285,7 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
     // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2625).
     // Android tests `m_nFlags & WEAPONINFO_AIMWITHARM` here, and libGTASA's rows agree (no WeaponInfo.h
     // row), but PC's shr/test needs a bool, and that form tests the dword
-    if ((!pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM) || pPed->m_nPedFlags.bIsDucking) &&
+    if (pWeaponInfo && (!pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM) || pPed->m_nPedFlags.bIsDucking) &&
         pWeaponInfo->GetWeaponFireType() != FIRETYPE_MELEE && !pPed->m_nPedFlags.bInVehicle)
     {
         float CamDirection = -101.0f;
