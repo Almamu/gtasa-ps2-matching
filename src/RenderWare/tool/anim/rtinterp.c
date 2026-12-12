@@ -1,6 +1,11 @@
+#include <string.h>
+
 #include <rtanim.h>
 
 enum { rwMEMHINTDUR_EVENT = 0x30000 };
+
+extern RwBool RtAnimInterpolatorSubAnimTime(RtAnimInterpolator *interp, RwReal time);
+extern RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *interp, RwReal time);
 
 RtAnimInterpolator *RtAnimInterpolatorCreate(RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize)
 {
@@ -40,4 +45,42 @@ RtAnimInterpolator *RtAnimInterpolatorCreate(RwInt32 numNodes, RwInt32 maxInterp
 void RtAnimInterpolatorDestroy(RtAnimInterpolator *anim)
 {
     RwFree(anim);
+}
+
+void RtAnimInterpolatorSetAnimLoopCallBack(RtAnimInterpolator *anim, RtAnimCallBack callBack, void *data)
+{
+    anim->pAnimLoopCallBack = callBack;
+    anim->pAnimLoopCallBackData = data;
+}
+
+void RtAnimInterpolatorSetAnimCallBack(RtAnimInterpolator *anim, RtAnimCallBack callBack, RwReal time, void *data)
+{
+    anim->pAnimCallBack = callBack;
+    anim->animCallBackTime = time;
+    anim->pAnimCallBackData = data;
+}
+
+RwBool RtAnimInterpolatorCopy(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim)
+{
+    memcpy(outAnim + 1, inAnim + 1, outAnim->currentInterpKeyFrameSize * outAnim->numNodes);
+
+    return TRUE;
+}
+
+RwBool RtAnimInterpolatorSetCurrentTime(RtAnimInterpolator *anim, RwReal time)
+{
+    RwReal offset;
+
+    offset = time - anim->currentTime;
+
+    if (offset < 0.0f)
+    {
+        RtAnimInterpolatorSubAnimTime(anim, -offset);
+    }
+    else
+    {
+        RtAnimInterpolatorAddAnimTime(anim, offset);
+    }
+
+    return TRUE;
 }

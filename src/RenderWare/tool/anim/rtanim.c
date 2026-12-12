@@ -287,27 +287,6 @@ RwBool RtAnimInterpolatorSetKeyFrameCallBacks(RtAnimInterpolator *anim, RwInt32 
     return TRUE;
 }
 
-void RtAnimInterpolatorSetAnimLoopCallBack(RtAnimInterpolator *anim, RtAnimCallBack callBack, void *data)
-{
-    anim->pAnimLoopCallBack = callBack;
-    anim->pAnimLoopCallBackData = data;
-}
-
-void RtAnimInterpolatorSetAnimCallBack(RtAnimInterpolator *anim, RtAnimCallBack callBack, RwReal time, void *data)
-{
-    anim->pAnimCallBack = callBack;
-    anim->animCallBackTime = time;
-    anim->pAnimCallBackData = data;
-}
-
-RwBool RtAnimInterpolatorCopy(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim)
-{
-    memcpy(rtANIMGETINTERPFRAME(outAnim, 0), rtANIMGETINTERPFRAME(inAnim, 0),
-           outAnim->currentInterpKeyFrameSize * outAnim->numNodes);
-
-    return TRUE;
-}
-
 /* triggered starts FALSE and takes the first test with |=, as the loop arm adds the second: VC6 then works it out in
  * eax and only pushes ebp to keep it, as the original does (with triggered assigned directly, ebp is pushed on entry).
  * The key frames are interpolated through the SDK's RtAnimKeyFrameInterpolateMacro, which passes the time on the x87
@@ -490,24 +469,6 @@ RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *interp, RwReal time)
                 interp->pAnimLoopCallBack = NULL;
             }
         }
-    }
-
-    return TRUE;
-}
-
-RwBool RtAnimInterpolatorSetCurrentTime(RtAnimInterpolator *anim, RwReal time)
-{
-    RwReal offset;
-
-    offset = time - anim->currentTime;
-
-    if (offset < 0.0f)
-    {
-        RtAnimInterpolatorSubAnimTime(anim, -offset);
-    }
-    else
-    {
-        RtAnimInterpolatorAddAnimTime(anim, offset);
     }
 
     return TRUE;

@@ -4087,6 +4087,8 @@ ComputeSeekPos__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_G
 Clone__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_CFv = 0x003BF950; // type:func
 RtAnimAnimationStreamRead = 0x003BF9E8; // type:func
 RtAnimInterpolatorSetCurrentAnim = 0x003BFD78; // type:func
+RtAnimInterpolatorSubAnimTime = 0x003BFF48; // type:func
+RtAnimInterpolatorAddAnimTime = 0x003C0138; // type:func
 RtAnimInitialize = 0x003C0978; // type:func
 RtAnimRegisterInterpolationScheme = 0x003C09B0; // type:func
 RtAnimAnimationCreate = 0x003C0CF8; // type:func
@@ -4097,6 +4099,8 @@ RtAnimAnimationRead = 0x003C0EE0; // type:func
 RtAnimAnimationWrite = 0x003C0F60; // type:func
 RtAnimAnimationStreamWrite = 0x003C0FC8; // type:func
 RtAnimAnimationStreamGetSize = 0x003C10A0; // type:func
+RtAnimInterpolatorCopy = 0x003C1358; // type:func
+RtAnimInterpolatorSetCurrentTime = 0x003C1390; // type:func
 RpPDSPluginAttach = 0x003C1758; // type:func
 func_003C18C0 = 0x003C18C0; // type:func
 func_003C1910 = 0x003C1910; // type:func

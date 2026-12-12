@@ -1,5 +1,9 @@
 src: src/RenderWare/tool/anim/rtinterp.c
 compiler: ee-gcc2.95.3-136
 matched:
+- RtAnimInterpolatorCopy
 - RtAnimInterpolatorCreate
 - RtAnimInterpolatorDestroy
+- RtAnimInterpolatorSetAnimCallBack
+- RtAnimInterpolatorSetAnimLoopCallBack
+- RtAnimInterpolatorSetCurrentTime
