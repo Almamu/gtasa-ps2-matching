@@ -534,6 +534,9 @@ __ct__16CAEPedSpeechSlotFv = 0x00564730; // type:func
 
 // The sound manager uses this default constructor for both sound arrays (0x0065AE50).
 __ct__8CAESoundFv = 0x0056CE40; // type:func
+ReadCodeOverlay__FPCcPv = 0x003C68F0; // type:func (invented name)
+__initialize_cpp_rts_overlay = 0x005566F0; // type:func
+
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
 Stop__8CCreditsFv = 0x00322F70; // type:func
 // Element constructors used by the TimeCycle static initializer at 0x006590B0.
