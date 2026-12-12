@@ -2,6 +2,7 @@ src: src/Game/Audio/AEPedSpeechAudioEntity.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
+- AddSayEvent__27CAEPedlessSpeechAudioEntityFisP7CEntityUifUcUcUc
 - AddScriptSayEvent__23CAEPedSpeechAudioEntityFiiUcUcUc
 - AddScriptSayEvent__27CAEPedlessSpeechAudioEntityFiiUcUcUc
 - CanPedHoldConversation__23CAEPedSpeechAudioEntityFv

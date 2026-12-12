@@ -1196,25 +1196,6 @@ Int16 CAEPedSpeechAudioEntity::GetRepeatTime(Int16 GlobalSpeechContext)
 }
 
 #pragma auto_inline off
-void CAEPedSpeechAudioEntity::LoadAndPlaySpeech(UInt32 StartTimeDelay)
-{
-    if (s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse() == SPEECH_SLOT_FREE ||
-        s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse() == SPEECH_SLOT_RESERVED)
-    {
-        AEAudioHardware.LoadSound(m_BankID, m_SoundID, m_PedSpeechSlotID + SND_BANK_SLOT_SPEECH1);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetInUse(SPEECH_SLOT_LOADING);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetBankID(m_BankID);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetSoundID(m_SoundID);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetAudioEntity(this);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetStartPlaybackTime(CTimer::GetTimeInMilliseconds() + StartTimeDelay);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetPedType(m_PedType);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetGlobalSpeechContext(m_LastUsedGlobalSpeechContext);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetForceAudible(m_bForceAudible);
-    }
-}
-#pragma auto_inline on
-
-#pragma auto_inline off
 Int16 CAEPedSpeechAudioEntity::CanWePlayScriptedSpeech()
 {
     Int16 FreeSlot;
@@ -2040,6 +2021,26 @@ Int16 CAEPedSpeechAudioEntity::GetSoundAndBankIDs(Int16 GlobalSpeechContext, Int
     return m_SoundID - FirstID;
 }
 
+// This helper precedes PlayLoadedSound in the PS2 executable (0x00562F40).
+#pragma auto_inline off
+inline void CAEPedSpeechAudioEntity::LoadAndPlaySpeech(UInt32 StartTimeDelay)
+{
+    if (s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse() == SPEECH_SLOT_FREE ||
+        s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse() == SPEECH_SLOT_RESERVED)
+    {
+        AEAudioHardware.LoadSound(m_BankID, m_SoundID, m_PedSpeechSlotID + SND_BANK_SLOT_SPEECH1);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetInUse(SPEECH_SLOT_LOADING);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetBankID(m_BankID);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetSoundID(m_SoundID);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetAudioEntity(this);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetStartPlaybackTime(CTimer::GetTimeInMilliseconds() + StartTimeDelay);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetPedType(m_PedType);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetGlobalSpeechContext(m_LastUsedGlobalSpeechContext);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetForceAudible(m_bForceAudible);
+    }
+}
+#pragma auto_inline on
+
 // libGTASA's rows put Position's assignment one level in (2534:12) and the rest at the function's level (2542:6), so the
 // entity test only guards the assignment and its else returns. The facial request's rows (2586, 2587) come after the
 // failed request's arm (2577-2581), so that arm returns before it (it also loads -1 into edi after RequestNewSound, as
@@ -2174,7 +2175,10 @@ Int16 CAEPedlessSpeechAudioEntity::AddSayEvent(tAudioEvent AudioEvent, Int16 Glo
     if (CGameLogic::GameState == CGameLogic::GAMESTATE_ARREST)
         return -1;
 
-    if (!CAEAudioUtility::ResolveProbability(Probability) || AudioEvent != AUDIO_EVENT_SPEECH_PED)
+    if (!CAEAudioUtility::ResolveProbability(Probability))
+        return -1;
+
+    if (AudioEvent != AUDIO_EVENT_SPEECH_PED)
         return -1;
 
     if (m_bSpeechDisabled && !OverideSilence)
@@ -2185,17 +2189,15 @@ Int16 CAEPedlessSpeechAudioEntity::AddSayEvent(tAudioEvent AudioEvent, Int16 Glo
 
     switch (GlobalSpeechContext)
     {
-    case CONTEXT_GLOBAL_POLICE_BOAT:
     case CONTEXT_GLOBAL_POLICE_HELICOPTER:
+    case CONTEXT_GLOBAL_POLICE_BOAT:
     case CONTEXT_GLOBAL_POLICE_OVERBOARD:
+        m_PedType = PED_TYPE_GIRLFRIEND;
+        m_VoiceID = VOICE_GFD_POL_ANN;
         break;
     default:
         return -1;
     }
-
-    // the police announcer
-    m_PedType = PED_TYPE_GIRLFRIEND;
-    m_VoiceID = VOICE_GFD_POL_ANN;
 
     if (IsGlobalContextImportantForStreaming(GlobalSpeechContext) || bForceAudible || bFrontEnd)
     {
@@ -2227,8 +2229,11 @@ Int16 CAEPedlessSpeechAudioEntity::AddSayEvent(tAudioEvent AudioEvent, Int16 Glo
         m_pEntityAttachedTo = NULL;
     }
 
-    m_pEntityAttachedTo = pEntityAttachedTo;
-    REGREF(m_pEntityAttachedTo, &m_pEntityAttachedTo);
+    if (pEntityAttachedTo)
+    {
+        m_pEntityAttachedTo = pEntityAttachedTo;
+        REGREF(pEntityAttachedTo, &m_pEntityAttachedTo);
+    }
 
     SetNextPlayTime(GlobalSpeechContext);
 

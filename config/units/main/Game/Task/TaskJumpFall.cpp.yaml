@@ -1,6 +1,7 @@
 src: src/Game/Task/TaskJumpFall.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- ApplyRollAndPitch__16CTaskSimpleInAirFP4CPed
 - ApplyRollAndPitch__18CTaskSimpleJetPackFP4CPed
 - Clone__15CTaskSimpleFallCFv
 - Clone__15CTaskSimpleJumpCFv

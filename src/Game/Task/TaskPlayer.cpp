@@ -2287,7 +2287,7 @@ void CTaskSimpleSwim::ProcessSwimmingResistance(CPed *pPed)
 
 void CTaskSimpleSwim::ApplyRollAndPitch(CPed *pPed)
 {
-    LimbOrientation torso;
+    LimbOrientation torso = {0.0f, 0.0f};
     torso.yaw = m_fRollTorso;
     torso.pitch = m_fPitchTorso;
     pPed->m_ik.RotateTorso(pPed->m_aPedFrames[PED_TORSO], torso, false);
@@ -2302,7 +2302,7 @@ void CTaskSimpleSwim::ApplyRollAndPitch(CPed *pPed)
     pPed->UpdateRwFrame();
 }
 
-void CTaskSimpleSwim::CreateFxSystem(CPed *pPed, RwMatrix *pMat)
+inline void CTaskSimpleSwim::CreateFxSystem(CPed *pPed, RwMatrix *pMat)
 {
     CVector offset(0.0f, 0.0f, 0.0f);
     m_pFxSys = g_fxMan.CreateFxSystem("water_ripples", &offset, pMat, false);
@@ -2313,7 +2313,7 @@ void CTaskSimpleSwim::CreateFxSystem(CPed *pPed, RwMatrix *pMat)
     }
 }
 
-void CTaskSimpleSwim::DestroyFxSystem()
+inline void CTaskSimpleSwim::DestroyFxSystem()
 {
     if (m_pFxSys)
     {
@@ -2324,6 +2324,8 @@ void CTaskSimpleSwim::DestroyFxSystem()
 
 
 // PC has no m_nLastParticleTime: the wake and the bubbles aren't held back to one every 100ms
+#pragma push
+#pragma inline_depth(6)  // Retain the PS2 forward-vector and trigonometry inlining.
 void CTaskSimpleSwim::ProcessEffects(CPed *pPed)
 {
     CVector ripplePos = pPed->GetPosition() + SWIM_RIPPLE_FWD_OFFSET * pPed->GetForward();
@@ -2334,19 +2336,16 @@ void CTaskSimpleSwim::ProcessEffects(CPed *pPed)
 
     if (m_nSwimState == SWIM_IDLE)
     {
-        RwMatrix *pMat = RwMatrixCreate();
-        pMat->pos.x = ripplePos.x;
-        pMat->pos.y = ripplePos.y;
-        pMat->pos.z = ripplePos.z;
-        RwMatrixUpdate(pMat);
+        CMatrix rippleMatrix;
+        rippleMatrix.SetUnity();
+        rippleMatrix.SetTranslateOnly(ripplePos);
         if (m_pFxSys == NULL)
-            CreateFxSystem(pPed, pMat);
+            CreateFxSystem(pPed, (RwMatrix *)&rippleMatrix);
         if (m_pFxSys)
         {
-            m_pFxSys->SetMatrix(pMat);
+            m_pFxSys->SetMatrix((RwMatrix *)&rippleMatrix);
             m_pFxSys->SetLocalParticles(true);
         }
-        RwMatrixDestroy(pMat);
     }
     else
         DestroyFxSystem();
@@ -2379,6 +2378,7 @@ void CTaskSimpleSwim::ProcessEffects(CPed *pPed)
                 RwV3d *pLFootPos = &RpHAnimHierarchyGetMatrixArray(pHierarchy)[boneId].pos;
 
                 float pedZ = pPed->GetPosition().z;
+                // TODO(#364): The shared float absolute-value helper uses inline assembly.
                 if (CMaths::Abs(pRHandPos->z - pedZ) < SWIM_STROKE_SPLASH_HEIGHT)
                 {
                     FxSystem_c *fxSysPtr = g_fxMan.CreateFxSystem("water_swim", pRHandPos, NULL, false);
@@ -2455,3 +2455,5 @@ void CTaskSimpleSwim::ProcessEffects(CPed *pPed)
         }
     }
 }
+
+#pragma pop

@@ -159,12 +159,11 @@ bool CGame::InitialiseOnceBeforeRW()
     return true;
 }
 
+extern void WriteVideoCardCapsFile();
+
 void CGame::ShutdownRenderWare()
 {
     int32 i;
-
-    RwMatrixDestroy(m_pWorkingMatrix1);
-    RwMatrixDestroy(m_pWorkingMatrix2);
 
     CLoadingScreen::Shutdown(false);
     CHud::Shutdown();
@@ -173,31 +172,21 @@ void CGame::ShutdownRenderWare()
     for (i = 0; i < WORLD_MAX_PLAYERS; i++)
         CWorld::Players[i].DeletePlayerSkin();
 
-    CPlayerSkin::Shutdown();
+    WriteVideoCardCapsFile();
     DestroyDebugFont();
     LightsDestroy(Scene.world);
-
-    CVisibilityPlugins::Shutdown();
-
     RpWorldRemoveCamera(Scene.world, Scene.camera);
-
     RpWorldDestroy(Scene.world);
     CameraDestroy(Scene.camera);
     Scene.world = NULL;
     Scene.camera = NULL;
-
-    D3DPoolsShutdown();
-
-    CPostEffects::Close();
+    CVisibilityPlugins::Shutdown();
 }
 
 void CGame::FinalShutdown()
 {
-    ThePaths.Shutdown();
-    CTempColModels::Shutdown();
     CTxdStore::Shutdown();
     CPedStats::Shutdown();
-    TheText.Unload(false);
     CdStreamShutdown();
 }
 

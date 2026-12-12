@@ -2,6 +2,7 @@ src: src/Game/Animation/AnimBlendNode.cpp
 matched:
 - CalcDeltasCompressed__14CAnimBlendNodeFv
 - CalcDeltas__14CAnimBlendNodeFv
+- FindKeyFrame__14CAnimBlendNodeFf
 - GetCurrentTranslationCompressed__14CAnimBlendNodeFR7CVectorf
 - GetCurrentTranslation__14CAnimBlendNodeFR7CVectorf
 - GetEndTranslationCompressed__14CAnimBlendNodeFR7CVectorf

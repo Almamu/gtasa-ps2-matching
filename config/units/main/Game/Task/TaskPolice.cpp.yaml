@@ -14,6 +14,7 @@ matched:
 - ControlSubTask__25CTaskComplexPolicePursuitFP4CPed
 - CreateFirstSubTask__20CTaskComplexCopInCarFP4CPed
 - CreateFirstSubTask__21CTaskComplexArrestPedFP4CPed
+- CreateFirstSubTask__24CTaskComplexKillCriminalFP4CPed
 - CreateFirstSubTask__25CTaskComplexPolicePursuitFP4CPed
 - CreateNextSubTask__20CTaskComplexCopInCarFP4CPed
 - CreateNextSubTask__21CTaskComplexArrestPedFP4CPed
@@ -53,5 +54,6 @@ shared:
   '@STRING@__ct__22CTaskSimpleScratchHeadFv': 0x00650A98
   ControlSubTask__24CTaskComplexKillCriminalFP4CPed+0x584: 0x00663844
   ControlSubTask__24CTaskComplexKillCriminalFP4CPed+0x778: 0x00663798
+  CreateFirstSubTask__24CTaskComplexKillCriminalFP4CPed+0x6dc: 0x00663848
   CreateSubTask__20CTaskComplexCopInCarCFiP4CPed+0x290: 0x00663978
   SetPursuit__25CTaskComplexPolicePursuitFP4CPed+0x28: 0x006633E8
