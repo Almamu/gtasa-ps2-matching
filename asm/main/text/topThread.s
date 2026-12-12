@@ -56,7 +56,7 @@ glabel topThread
     /* 43C7C0 0053C640 E7FF0010 */  b          .L0053C5E0
     /* 43C7C4 0053C644 00000000 */   nop
   .L0053C648:
-    /* 43C7C8 0053C648 D4ED140C */  jal        func_0053B750
+    /* 43C7C8 0053C648 D4ED140C */  jal        RotateThreadReadyQueue
     /* 43C7CC 0053C64C 0000C490 */   lbu       $a0, 0x0($a2)
     /* 43C7D0 0053C650 E3FF0010 */  b          .L0053C5E0
     /* 43C7D4 0053C654 00000000 */   nop
