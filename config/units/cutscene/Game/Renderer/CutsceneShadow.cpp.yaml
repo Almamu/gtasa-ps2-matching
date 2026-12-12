@@ -1,9 +1,11 @@
 src: src/Game/Renderer/CutsceneShadow.cpp
 matched:
+- Create__15CCutsceneShadowFP8RwObjectibib
 - Create__20CutsceneShadowCameraFi
 - Destroy__15CCutsceneShadowFv
 - Destroy__20CutsceneShadowCameraFv
 - DrawBorderAroundTexture__15CCutsceneShadowFRC6RwRGBA
+- DrawOutlineBorder__20CutsceneShadowCameraFRC6RwRGBA
 - GetRwRenderRaster__20CutsceneShadowCameraFv
 - GetShadowCamera__15CCutsceneShadowFi
 - GetShadowRwTexture__15CCutsceneShadowFv
@@ -19,6 +21,7 @@ matched:
 - __ct__15CCutsceneShadowFv
 - __dt__15CCutsceneShadowFv
 constants:
+  DrawOutlineBorder__20CutsceneShadowCameraFRC6RwRGBA+0x3cc: 0x00893B50
   Im2DRenderGradientQuad__Fiifffffff: 0x008925D0
   RenderShadowAtomicCB__FP8RpAtomicPv: 0x00890CA0
   SetLightProperties__15CCutsceneShadowFffb+0x4: 0x00893B70

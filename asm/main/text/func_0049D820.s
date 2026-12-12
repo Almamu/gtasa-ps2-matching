@@ -1628,7 +1628,7 @@ glabel func_0049D820
     /* 39F110 0049EF90 7002B4E7 */  swc1       $f20, 0x270($sp)
     /* 39F114 0049EF94 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F118 0049EF98 B0E0268C */  lw         $a2, %lo(ScriptParams)($at)
-    /* 39F11C 0049EF9C E8E10A0C */  jal        func_002B87A0
+    /* 39F11C 0049EF9C E8E10A0C */  jal        CreateMissionTrain__6CTrainF7CVectorbUiPP6CTrainPP6CTrainiib
     /* 39F120 0049EFA0 2B280200 */   sltu      $a1, $zero, $v0
     /* 39F124 0049EFA4 5003A58F */  lw         $a1, 0x350($sp)
     /* 39F128 0049EFA8 C8FB050C */  jal        GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle

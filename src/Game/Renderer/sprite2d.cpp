@@ -205,12 +205,7 @@ void CSprite2d::Draw2DPolygon(float x1, float y1, float x2, float y2, float x3, 
     RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRIFAN, maVertices, 4);
 }
 
-// The bar's end and x + w are written out at each use, not kept in locals: cl keeps the common subexpressions in their own
-// slots and copies the bar's end into CMaths::Min's argument each time, as the original does
-#define BAR_END (x + (value * 0.01f) * w)
-#define BORDER_HEIGHT (2.0f * (RsGlobal.screenHeight * (1.0f / DEFAULT_HUD_HEIGHT)))
-#define BORDER_WIDTH (2.0f * (RsGlobal.screenWidth * (1.0f / DEFAULT_HUD_WIDTH)))
-
+#define BAR_END (x + w * (value / 100.0f))
 void CSprite2d::DrawBarChart(float x, float y, uint16 w, uint8 h, float value, int8 increase, bool legend,
                              bool border, CRGBA c, CRGBA c2)
 {
@@ -220,23 +215,23 @@ void CSprite2d::DrawBarChart(float x, float y, uint16 w, uint8 h, float value, i
     if (value < 0.0f)
         value = 0.0f;
 
+    // TODO(#351): The shared Min and Max helpers emit the PS2 instructions at 0x002B0D00 and 0x002B1104.
     DrawRect(CRect(x, y, CMaths::Min(BAR_END, x + w), y + h), c);
     DrawRect(CRect(CMaths::Min(BAR_END, x + w), y, x + w, y + h),
              CRGBA(c.red * 0.5f, c.green * 0.5f, c.blue * 0.5f, c.alpha));
 
-    if (increase)
+    if (increase != 0)
         DrawRect(CRect(CMaths::Max(CMaths::Min(BAR_END, x + w) - increase, x - 1.0f), y, CMaths::Min(BAR_END, x + w),
                        y + h),
                  CRGBA(c2.red, c2.green, c2.blue, c.alpha));
 
     if (border)
     {
-        // ME (#3296): libGTASA's fBorderWidth is mobile's screen-scaled border, one width for all four edges
-        // (max(height / 448, 1), Android's text); PC's are 2 * height / 448 and 2 * width / 640 (rvn2, 2026-11-21)
-        DrawRect(CRect(x, y, x + w, y + BORDER_HEIGHT), CRGBA(0, 0, 0, c.alpha));
-        DrawRect(CRect(x, y + h, x + w, y + h - BORDER_HEIGHT), CRGBA(0, 0, 0, c.alpha));
-        DrawRect(CRect(x, y, x + BORDER_WIDTH, y + h), CRGBA(0, 0, 0, c.alpha));
-        DrawRect(CRect(x + w, y, x + w - BORDER_WIDTH, y + h), CRGBA(0, 0, 0, c.alpha));
+        // The PS2 builds the border with a fixed two-pixel width (0x002B11B0).
+        DrawRect(CRect(x, y, x + w, y + 2.0f), CRGBA(0, 0, 0, c.alpha));
+        DrawRect(CRect(x, y + h, x + w, y + h - 2.0f), CRGBA(0, 0, 0, c.alpha));
+        DrawRect(CRect(x, y, x + 2.0f, y + h), CRGBA(0, 0, 0, c.alpha));
+        DrawRect(CRect(x + w, y, x + w - 2.0f, y + h), CRGBA(0, 0, 0, c.alpha));
     }
 
     if (legend)
@@ -546,10 +541,6 @@ void CSprite2d::DrawAnyRect(float X1, float Y1, float X2, float Y2, float X3, fl
 // Maths.h's DEGTORAD: libGTASA's row 969:16 puts the multiply and the divide in one column (was the pre-folded
 // `((x) * (PI / 180.0f))`, which has no divide; Android's body gives the same bytes)
 
-// The angle is DEGTORAD's radians scaled to the table once, not a second macro round DEGTORAD: each pair of brackets
-// that keeps a float product from being re-associated is a pseudo-instruction in cl's scheduler, and its regions are
-// 80 instructions long, so two more of them moved the loop's region break two instructions earlier, leaving the
-// colour's first `or`/`shl` to the next region, after the fld of the cosine (logging compiler, `sched region`).
 void CSprite2d::DrawCircleAtNearClip(const CVector2D &CenterOfCircle, float Radius, const CRGBA &rgba,
                                      int NumOfSectionsToCircle)
 {
@@ -560,6 +551,8 @@ void CSprite2d::DrawCircleAtNearClip(const CVector2D &CenterOfCircle, float Radi
     RwIm2DVertexSetScreenX(&maVertices[0], CenterOfCircle.x);
     RwIm2DVertexSetScreenY(&maVertices[0], CenterOfCircle.y);
     RwIm2DVertexSetScreenZ(&maVertices[0], NearScreenZ);
+    RwIm2DVertexSetRecipCameraZ(&maVertices[0], RecipNearClip);
+    // TODO(#476): The PS2 writes the center reciprocal depth again at 0x002B235C.
     RwIm2DVertexSetRecipCameraZ(&maVertices[0], RecipNearClip);
     RwIm2DVertexSetU(&maVertices[0], 0.5f, RecipNearClip);
     RwIm2DVertexSetV(&maVertices[0], 0.5f, RecipNearClip);
@@ -572,34 +565,35 @@ void CSprite2d::DrawCircleAtNearClip(const CVector2D &CenterOfCircle, float Radi
 
     for (counter = 0; counter < NumOfSectionsToCircle; counter++)
     {
-        // the angle is in the table's units, so the table is read here: neither CMaths::SinTabel/CosTabel (radians)
-        // nor an inline of the file's own (the original has no copy of one) fits
-        AngleWeAreAt = DEGTORAD(counter * NumDegreesEachSection) * (SIN_TABLE_SIZE / TWOPI);
+        // Compute the angle in radians before converting it to sine-table units.
+        AngleWeAreAt = DEGTORAD(counter * NumDegreesEachSection);
+        float TableAngle = SIN_TABLE_SIZE * AngleWeAreAt / TWOPI;
 
-        RwIm2DVertexSetScreenX(&maVertices[1],
-                               CenterOfCircle.x + CMaths::ms_SinTable[(Int32)(AngleWeAreAt + SIN_TABLE_SIZE / 4) & 0xff] * Radius);
-        RwIm2DVertexSetScreenY(&maVertices[1],
-                               CenterOfCircle.y + CMaths::ms_SinTable[(Int32)AngleWeAreAt & 0xff] * Radius);
+        float CosOfAngle = CMaths::ms_SinTable[(UInt32)(TableAngle + SIN_TABLE_SIZE / 4) & 0xff];
+        RwIm2DVertexSetScreenX(&maVertices[1], CenterOfCircle.x + Radius * CosOfAngle);
+        float SinOfAngle = CMaths::ms_SinTable[(UInt32)TableAngle & 0xff];
+        RwIm2DVertexSetScreenY(&maVertices[1], CenterOfCircle.y + Radius * SinOfAngle);
         RwIm2DVertexSetScreenZ(&maVertices[1], NearScreenZ);
         RwIm2DVertexSetRecipCameraZ(&maVertices[1], RecipNearClip);
         RwIm2DVertexSetIntRGBA(&maVertices[1], rgba.red, rgba.green, rgba.blue, rgba.alpha);
-        RwIm2DVertexSetU(&maVertices[1], (CMaths::ms_SinTable[(Int32)(AngleWeAreAt + SIN_TABLE_SIZE / 4) & 0xff] + 1.0f) * 0.5f,
+        RwIm2DVertexSetU(&maVertices[1], (1.0f + CosOfAngle) / 2.0f,
                          RecipNearClip);
-        RwIm2DVertexSetV(&maVertices[1], (CMaths::ms_SinTable[(Int32)AngleWeAreAt & 0xff] + 1.0f) * 0.5f,
+        RwIm2DVertexSetV(&maVertices[1], (1.0f + SinOfAngle) / 2.0f,
                          RecipNearClip);
 
-        AngleWeAreAt += DEGTORAD(NumDegreesEachSection) * (SIN_TABLE_SIZE / TWOPI);
+        const float NextAngle = AngleWeAreAt + DEGTORAD(NumDegreesEachSection);
+        TableAngle = SIN_TABLE_SIZE * NextAngle / TWOPI;
 
-        RwIm2DVertexSetScreenX(&maVertices[2],
-                               CenterOfCircle.x + CMaths::ms_SinTable[(Int32)(AngleWeAreAt + SIN_TABLE_SIZE / 4) & 0xff] * Radius);
-        RwIm2DVertexSetScreenY(&maVertices[2],
-                               CenterOfCircle.y + CMaths::ms_SinTable[(Int32)AngleWeAreAt & 0xff] * Radius);
+        CosOfAngle = CMaths::ms_SinTable[(UInt32)(TableAngle + SIN_TABLE_SIZE / 4) & 0xff];
+        RwIm2DVertexSetScreenX(&maVertices[2], CenterOfCircle.x + Radius * CosOfAngle);
+        SinOfAngle = CMaths::ms_SinTable[(UInt32)TableAngle & 0xff];
+        RwIm2DVertexSetScreenY(&maVertices[2], CenterOfCircle.y + Radius * SinOfAngle);
         RwIm2DVertexSetScreenZ(&maVertices[2], NearScreenZ);
         RwIm2DVertexSetRecipCameraZ(&maVertices[2], RecipNearClip);
         RwIm2DVertexSetIntRGBA(&maVertices[2], rgba.red, rgba.green, rgba.blue, rgba.alpha);
-        RwIm2DVertexSetU(&maVertices[2], (CMaths::ms_SinTable[(Int32)(AngleWeAreAt + SIN_TABLE_SIZE / 4) & 0xff] + 1.0f) * 0.5f,
+        RwIm2DVertexSetU(&maVertices[2], (1.0f + CosOfAngle) / 2.0f,
                          RecipNearClip);
-        RwIm2DVertexSetV(&maVertices[2], (CMaths::ms_SinTable[(Int32)AngleWeAreAt & 0xff] + 1.0f) * 0.5f,
+        RwIm2DVertexSetV(&maVertices[2], (1.0f + SinOfAngle) / 2.0f,
                          RecipNearClip);
 
         RwIm2DRenderTriangle(maVertices, 3, 2, 1, 0);

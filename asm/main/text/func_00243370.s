@@ -80,7 +80,7 @@ glabel func_00243370
     /* 1435F0 00243470 00000000 */   nop
     /* 1435F4 00243474 B4B3080C */  jal        Update__6CClockFv
     /* 1435F8 00243478 00000000 */   nop
-    /* 1435FC 0024347C 78F10A0C */  jal        func_002BC5E0
+    /* 1435FC 0024347C 78F10A0C */  jal        Update__8CWeatherFv
     /* 143600 00243480 00000000 */   nop
     /* 143604 00243484 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143608 00243488 13000424 */   addiu     $a0, $zero, 0x13
@@ -167,7 +167,7 @@ glabel func_00243370
     /* 143740 002435C0 140E0A0C */  jal        Process__6CWorldFv
     /* 143744 002435C4 00000000 */   nop
     /* 143748 002435C8 8900043C */  lui        $a0, %hi(g_LoadMonitor)
-    /* 14374C 002435CC 5C55160C */  jal        func_00595570
+    /* 14374C 002435CC 5C55160C */  jal        EndFrame__12CLoadMonitorFv
     /* 143750 002435D0 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
     /* 143754 002435D4 58098293 */  lbu        $v0, %gp_rel(bSkipProcessThisFrame__6CTimer)($gp)
     /* 143758 002435D8 11004014 */  bnez       $v0, .L00243620

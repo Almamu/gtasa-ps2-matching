@@ -1,6 +1,7 @@
 src: src/Game/Renderer/watercannon.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- FireTruckControl__11CAutomobileFP5CFire
 - Init__12CWaterCannonFv
 - Init__13CWaterCannonsFv
 - Render__12CWaterCannonFv

@@ -3,6 +3,8 @@
 // The particle-effect CSV delimiter is stored at the main executable GP address.
 _gp = 0x0066B1F0; // absolute:True
 
+__dt__15CCutsceneObjectFv = 0x00890270; // type:func
+
 // The overlay's public shadow update wrapper compiles to a pattern also present in main.
 Update__15CCutsceneShadowFv = 0x00892460; // type:func
 
