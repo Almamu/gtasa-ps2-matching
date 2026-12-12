@@ -79,9 +79,9 @@ glabel func_00894720
     /* 6E98 00894818 9046150C */  jal        strncasecmp
     /* 6E9C 0089481C 03000624 */   addiu     $a2, $zero, 0x3
     /* 6EA0 00894820 13004014 */  bnez       $v0, .L00894870
-    /* 6EA4 00894824 8700043C */   lui       $a0, %hi(D_0086BDA0)
+    /* 6EA4 00894824 8700043C */   lui       $a0, %hi(gModelInfoAccelerator)
     /* 6EA8 00894828 D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 6EAC 0089482C A0BD8424 */  addiu      $a0, $a0, %lo(D_0086BDA0)
+    /* 6EAC 0089482C A0BD8424 */  addiu      $a0, $a0, %lo(gModelInfoAccelerator)
     /* 6EB0 00894830 D400A627 */  addiu      $a2, $sp, 0xD4
     /* 6EB4 00894834 608D140C */  jal        GetEntry__21CModelInfoAcceleratorFPP14CBaseModelInfoPiPc
     /* 6EB8 00894838 2D380002 */   daddu     $a3, $s0, $zero
