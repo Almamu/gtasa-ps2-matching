@@ -58714,8 +58714,7 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C238.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C23C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/chunkGroupModule.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C248.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C24C.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/cameraModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/frameModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C258.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C25C.sbss.s.o(.sbss);

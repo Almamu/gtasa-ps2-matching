@@ -19,11 +19,11 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/bacamer
 /* Android's (sizeof(RwCamera) is the original's 0x184): the first of the file's .data (8e222c) */
 RwPluginRegistry cameraTKList = {sizeof(RwCamera), sizeof(RwCamera), 0, 0, NULL, NULL};
 
-static RwInt32 _rwCameraFreeListBlockSize = 4;
-static RwInt32 _rwCameraFreeListPreallocBlocks = 1;
-static RwFreeList _rwCameraFreeList;
+extern RwInt32 _rwCameraFreeListBlockSize;
+extern RwInt32 _rwCameraFreeListPreallocBlocks;
+extern RwFreeList _rwCameraFreeList;
 
-static RwModuleInfo cameraModule;
+extern RwModuleInfo cameraModule;
 
 /* RenderWare's (macros, not in the SDK headers) */
 #define RwFrameGetLTMMacro(_f) (&(_f)->ltm)
@@ -267,7 +267,6 @@ static RwCamera *CameraBuildPerspViewMatrix(RwCamera *camera)
     return camera;
 }
 
-
 /* The corners after the transform and the planes are reached through locals, where Android writes camera->...: VC6
  * gives the original's code only with both (0x4eb and 0x47c bytes with one or the other) */
 static void CameraBuildParallelClipPlanes(RwCamera *camera)
@@ -462,72 +461,6 @@ static RwCamera *CameraBeginUpdate(RwCamera *camera)
     return NULL;
 }
 
-void *_rwCameraClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (RWCAMERAGLOBAL(cameraFreeList))
-    {
-        RwFreeListDestroy(RWCAMERAGLOBAL(cameraFreeList));
-        RWCAMERAGLOBAL(cameraFreeList) = NULL;
-    }
-
-    cameraModule.numInstances--;
-
-    return instance;
-}
-
-void RwCameraSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rwCameraFreeListBlockSize = blockSize;
-    _rwCameraFreeListPreallocBlocks = numBlocksToPrealloc;
-}
-
-void *_rwCameraOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    cameraModule.globalsOffset = offset;
-
-    RWCAMERAGLOBAL(cameraFreeList) =
-        RwFreeListCreateAndPreallocateSpace(cameraTKList.sizeOfStruct, _rwCameraFreeListBlockSize, sizeof(RwUInt32),
-                                            _rwCameraFreeListPreallocBlocks, &_rwCameraFreeList,
-                                            rwMEMHINTDUR_GLOBAL | rwID_CAMERA);
-    if (!RWCAMERAGLOBAL(cameraFreeList))
-    {
-        return NULL;
-    }
-
-    cameraModule.numInstances++;
-
-    return instance;
-}
-
-RwCamera *RwCameraEndUpdate(RwCamera *camera)
-{
-    RwCamera *result;
-
-    result = camera->endUpdate(camera);
-
-    return result;
-}
-
-RwCamera *RwCameraBeginUpdate(RwCamera *camera)
-{
-    return camera->beginUpdate(camera);
-}
-
-RwCamera *RwCameraSetViewOffset(RwCamera *camera, const RwV2d *offset)
-{
-    RwFrame *frame;
-
-    camera->viewOffset = *offset;
-
-    frame = RwCameraGetFrame(camera);
-    if (frame)
-    {
-        RwFrameUpdateObjects(frame);
-    }
-
-    return camera;
-}
-
 RwCamera *RwCameraSetNearClipPlane(RwCamera *camera, RwReal nearClip)
 {
     RwFrame *frame;
@@ -562,63 +495,6 @@ RwCamera *RwCameraSetFarClipPlane(RwCamera *camera, RwReal farClip)
     return camera;
 }
 
-RwFrustumTestResult RwCameraFrustumTestSphere(const RwCamera *camera, const RwSphere *sphere)
-{
-    const RwFrustumPlane *frustumPlane;
-    RwInt32 numPlanes;
-    RwFrustumTestResult result;
-
-    result = rwSPHEREINSIDE;
-    frustumPlane = camera->frustumPlanes;
-    numPlanes = rwCAMERANUMFRUSTUMPLANES;
-
-    while (numPlanes--)
-    {
-        RwReal nDot;
-
-        nDot = RwV3dDotProduct(&sphere->center, &frustumPlane->plane.normal);
-        nDot -= frustumPlane->plane.distance;
-
-        if (nDot > sphere->radius)
-        {
-            return rwSPHEREOUTSIDE;
-        }
-
-        if (nDot > -sphere->radius)
-        {
-            result = rwSPHEREBOUNDARY;
-        }
-
-        frustumPlane++;
-    }
-
-    return result;
-}
-
-RwCamera *RwCameraClear(RwCamera *camera, RwRGBA *color, RwInt32 clearMode)
-{
-    RwStandardFunc CameraClearFunc;
-
-    CameraClearFunc = RWSRCGLOBAL(stdFunc[rwSTANDARDCAMERACLEAR]);
-
-    if (CameraClearFunc((void *)camera, (void *)color, clearMode))
-    {
-        return camera;
-    }
-
-    return NULL;
-}
-
-RwCamera *RwCameraShowRaster(RwCamera *camera, void *dev, RwUInt32 flags)
-{
-    if (RwRasterShowRaster(RwCameraGetRaster(camera), dev, flags))
-    {
-        return camera;
-    }
-
-    return NULL;
-}
-
 RwCamera *RwCameraSetProjection(RwCamera *camera, RwCameraProjection projection)
 {
     /* the original tests the range (test, jle, cmp 2, jg), where Android has == rwPERSPECTIVE || == rwPARALLEL */
@@ -641,59 +517,6 @@ RwCamera *RwCameraSetProjection(RwCamera *camera, RwCameraProjection projection)
 
     RWERRORCORE((E_RW_BADPARAM, "Invalid projection type specified"));
     return NULL;
-}
-
-RwCamera *RwCameraSetViewWindow(RwCamera *camera, const RwV2d *viewWindow)
-{
-    RwFrame *frame;
-
-    /* PC has no Android's check for a zero view window here */
-    camera->viewWindow = *viewWindow;
-    camera->recipViewWindow.x = 1.0f / camera->viewWindow.x;
-    camera->recipViewWindow.y = 1.0f / camera->viewWindow.y;
-
-    frame = RwCameraGetFrame(camera);
-    if (frame)
-    {
-        RwFrameUpdateObjects(frame);
-    }
-
-    return camera;
-}
-
-RwInt32 RwCameraRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                               RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
-{
-    RwInt32 plug;
-
-    plug = _rwPluginRegistryAddPlugin(&cameraTKList, size, pluginID, constructCB, destructCB, copyCB);
-
-    return plug;
-}
-
-RwInt32 RwCameraGetPluginOffset(RwUInt32 pluginID)
-{
-    RwInt32 offset;
-
-    offset = _rwPluginRegistryGetPluginOffset(&cameraTKList, pluginID);
-
-    return offset;
-}
-
-RwBool RwCameraValidatePlugins(const RwCamera *camera)
-{
-    return TRUE;
-}
-
-RwBool RwCameraDestroy(RwCamera *camera)
-{
-    _rwPluginRegistryDeInitObject(&cameraTKList, camera);
-
-    _rwObjectHasFrameReleaseFrame(camera);
-
-    RwFreeListFree(RWCAMERAGLOBAL(cameraFreeList), camera);
-
-    return TRUE;
 }
 
 RwCamera *RwCameraCreate(void)
