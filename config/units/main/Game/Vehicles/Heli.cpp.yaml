@@ -13,10 +13,13 @@ matched:
 - Pre_SearchLightCone__5CHeliFv
 - RenderAllHeliSearchLights__5CHeliFv
 - Render__5CHeliFv
+- SendDownSwat__5CHeliFv
 - SetUpWheelColModel__5CHeliFP9CColModel
 - SetupDamageAfterLoad__5CHeliFv
+- SwitchPoliceHelis__5CHeliFb
 - TestSniperCollision__5CHeliFP7CVectorP7CVector
 - UpdateHelis__5CHeliFv
+- __ct__15HeliSearchLightFv
 - __ct__5CHeliFiUc
 - __dt__5CHeliFv
 - nullsub_428__Fv

@@ -12,10 +12,10 @@ nonmatching func_00659DE0, 0x5C
 glabel func_00659DE0
     /* 559F60 00659DE0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 559F64 00659DE4 8200043C */  lui        $a0, %hi(HeliSearchLights__5CHeli)
-    /* 559F68 00659DE8 3000053C */  lui        $a1, %hi(func_00300090)
+    /* 559F68 00659DE8 3000053C */  lui        $a1, %hi(__ct__15HeliSearchLightFv)
     /* 559F6C 00659DEC 0000BFFF */  sd         $ra, 0x0($sp)
     /* 559F70 00659DF0 80B18424 */  addiu      $a0, $a0, %lo(HeliSearchLights__5CHeli)
-    /* 559F74 00659DF4 9000A524 */  addiu      $a1, $a1, %lo(func_00300090)
+    /* 559F74 00659DF4 9000A524 */  addiu      $a1, $a1, %lo(__ct__15HeliSearchLightFv)
     /* 559F78 00659DF8 2D300000 */  daddu      $a2, $zero, $zero
     /* 559F7C 00659DFC 4C000724 */  addiu      $a3, $zero, 0x4C
     /* 559F80 00659E00 1859150C */  jal        __construct_array
