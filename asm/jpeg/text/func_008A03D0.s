@@ -56,7 +56,7 @@ glabel func_008A03D0
     /* 12AF4 008A0474 80301300 */  sll        $a2, $s3, 2
     /* 12AF8 008A0478 2D20C002 */  daddu      $a0, $s6, $zero
     /* 12AFC 008A047C 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 12B00 008A0480 BC7F220C */  jal        func_0089FEF0
+    /* 12B00 008A0480 BC7F220C */  jal        jpeg_alloc_small
     /* 12B04 008A0484 600032AE */   sw        $s2, 0x60($s1)
     /* 12B08 008A0488 2B081300 */  sltu       $at, $zero, $s3
     /* 12B0C 008A048C 2DB84000 */  daddu      $s7, $v0, $zero
@@ -71,7 +71,7 @@ glabel func_008A03D0
     /* 12B2C 008A04AC 18105402 */  mult       $v0, $s2, $s4
     /* 12B30 008A04B0 2D20C002 */  daddu      $a0, $s6, $zero
     /* 12B34 008A04B4 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 12B38 008A04B8 4C80220C */  jal        func_008A0130
+    /* 12B38 008A04B8 4C80220C */  jal        jpeg_alloc_large
     /* 12B3C 008A04BC C0310200 */   sll       $a2, $v0, 7
     /* 12B40 008A04C0 09004012 */  beqz       $s2, .L008A04E8
     /* 12B44 008A04C4 2D184002 */   daddu     $v1, $s2, $zero
