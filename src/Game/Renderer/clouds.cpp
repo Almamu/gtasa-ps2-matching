@@ -838,7 +838,7 @@ void CClouds::VolumetricCloudsInit()
     }
 }
 
-Int32 CClouds::VolumetricClouds_GetFirstFreeSlot()
+inline Int32 CClouds::VolumetricClouds_GetFirstFreeSlot()
 {
     for (Int32 i = 0; i < m_VolumetricCloudsUsedNum; i++)
     {
@@ -882,7 +882,7 @@ Int32 CClouds::VolumetricClouds_Create(CVector *pPos)
         {
             Int32 i = VolumetricClouds_GetFirstFreeSlot();
             if (i == -1)
-                return -1;
+                return i;
 
             ms_vc.bUsed[i] = true;
             ms_vc.bJustCreated[i] = true;
@@ -904,13 +904,15 @@ Int32 CClouds::VolumetricClouds_Create(CVector *pPos)
             pos.y = ms_vc.pos[i].y;
             pos.z = ms_vc.pos[i].z;
         }
+
+        return -1;
     }
     else
     {
         float maxRandomDistanceX = m_fVolumetricCloudMaxDistance;
         float maxRandomDistanceY = m_fVolumetricCloudMaxDistance;
         // the global again, not maxRandomDistanceX as Android has: the asm loads it three times
-        float maxRandomDistanceZ = m_fVolumetricCloudMaxDistance * 0.25f;
+        float maxRandomDistanceZ = m_fVolumetricCloudMaxDistance / 4.0f;
 
         CVector posMain = TheCamera.GetPosition();
 

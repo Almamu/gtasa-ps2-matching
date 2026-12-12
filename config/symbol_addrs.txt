@@ -58,6 +58,10 @@ ms_Stored_nGameClockSeconds__6CClock = 0x0066B8CC; // size:0x2
 bClockHasBeenStored__6CClock = 0x0066B8D0; // size:0x1
 daysInMonth__6CClock = 0x005F9C28; // size:0xC (the code indexes it with the month, 1-12, from 0x5F9C27)
 
+
+// PS2 volumetric-cloud creation.
+VolumetricClouds_Create__7CCloudsFP7CVector = 0x002F0640; // type:func
+
 // The PS2 vehicle renderer's carfx1 texture loader (invented name).
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
