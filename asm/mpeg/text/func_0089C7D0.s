@@ -18,7 +18,7 @@ glabel func_0089C7D0
     /* EE64 0089C7E4 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* EE68 0089C7E8 2D80A000 */  daddu      $s0, $a1, $zero
     /* EE6C 0089C7EC 2000A527 */  addiu      $a1, $sp, 0x20
-    /* EE70 0089C7F0 D86F220C */  jal        func_0089BF60
+    /* EE70 0089C7F0 D86F220C */  jal        viBufGetTs
     /* EE74 0089C7F4 21204100 */   addu      $a0, $v0, $at
     /* EE78 0089C7F8 2000A3DF */  ld         $v1, 0x20($sp)
     /* EE7C 0089C7FC 01000224 */  addiu      $v0, $zero, 0x1

@@ -1,0 +1,322 @@
+#include "video_input_buffer.h"
+
+struct SemaParam
+{
+    int currentCount;
+    int maxCount;
+    int initCount;
+    int numWaitThreads;
+    unsigned int attr;
+    unsigned int option;
+};
+
+extern "C" int CreateSema(SemaParam *);
+extern "C" int WaitSema(int);
+extern "C" int SignalSema(int);
+extern "C" int viBufReset(VideoInputBuffer *);
+
+enum
+{
+    VIDEO_INPUT_BLOCK_SIZE = 2048,
+    VIDEO_INPUT_RESERVED_BLOCKS = 2,
+    DMA_TAG_NEXT = 2,
+    DMA_TAG_REFERENCE = 3,
+    DMA_INPUT_CHAIN = 5,
+    DMA_INPUT_CONTROL = 0x1000B400,
+    DMA_INPUT_MEMORY_ADDRESS = 0x1000B410,
+    DMA_INPUT_QUADWORDS = 0x1000B420,
+    DMA_INPUT_TAG_ADDRESS = 0x1000B430,
+    DMA_OUTPUT_CONTROL = 0x1000B000,
+    DMA_OUTPUT_MEMORY_ADDRESS = 0x1000B010,
+    DMA_OUTPUT_QUADWORDS = 0x1000B020,
+    DMA_ENABLE_READ = 0x1000F520,
+    DMA_ENABLE_WRITE = 0x1000F590,
+    IPU_CONTROL = 0x10002010,
+    IPU_BIT_POSITION = 0x10002020
+};
+
+extern "C" int viBufCreate(VideoInputBuffer *buffer, unsigned char *data, void *tags, int count,
+                            VideoTimestamp *timestamps, int timestampCount)
+{
+    SemaParam parameter;
+    buffer->data = data;
+    buffer->dmaTags = reinterpret_cast<void *>((reinterpret_cast<unsigned int>(tags) & 0x0FFFFFFF)
+        | 0x20000000);
+    buffer->tagCount = count;
+    buffer->bufferSize = count * VIDEO_INPUT_BLOCK_SIZE;
+    buffer->timestamps = timestamps;
+    buffer->timestampCapacity = timestampCount;
+    parameter.initCount = 1;
+    parameter.maxCount = 1;
+    buffer->semaphore = CreateSema(&parameter);
+    viBufReset(buffer);
+    buffer->bytesSent = 0;
+    return 1;
+}
+
+extern "C" void viBufBeginPut(VideoInputBuffer *buffer, unsigned char **first, int *firstLength,
+                              unsigned char **second, int *secondLength)
+{
+    WaitSema(buffer->semaphore);
+
+    int freeStart = (buffer->dmaStart + buffer->dmaCount) * VIDEO_INPUT_BLOCK_SIZE;
+    int freeBytes = (buffer->tagCount - VIDEO_INPUT_RESERVED_BLOCKS - buffer->dmaCount) * VIDEO_INPUT_BLOCK_SIZE;
+    int position = (freeStart + buffer->readBytes) % buffer->bufferSize;
+    int length = freeBytes - buffer->readBytes;
+
+    if (buffer->bufferSize - position >= length)
+    {
+        *first = buffer->data + position;
+        *firstLength = length;
+        *second = 0;
+        *secondLength = 0;
+    }
+    else
+    {
+        *first = buffer->data + position;
+        *firstLength = buffer->bufferSize - position;
+        *second = buffer->data;
+        *secondLength = length - (buffer->bufferSize - position);
+    }
+    SignalSema(buffer->semaphore);
+}
+
+extern "C" void viBufEndPut(VideoInputBuffer *buffer, int count)
+{
+    WaitSema(buffer->semaphore);
+    buffer->readBytes += count;
+    buffer->bytesSent += count;
+    SignalSema(buffer->semaphore);
+}
+
+extern "C" int viBufCount(VideoInputBuffer *buffer)
+{
+    WaitSema(buffer->semaphore);
+    int count = buffer->dmaCount * VIDEO_INPUT_BLOCK_SIZE + buffer->readBytes;
+    SignalSema(buffer->semaphore);
+    return count;
+}
+
+extern "C" void viBufFlush(VideoInputBuffer *buffer)
+{
+    WaitSema(buffer->semaphore);
+    buffer->readBytes = ((buffer->readBytes + VIDEO_INPUT_BLOCK_SIZE - 1) / VIDEO_INPUT_BLOCK_SIZE)
+        * VIDEO_INPUT_BLOCK_SIZE;
+    SignalSema(buffer->semaphore);
+}
+
+static inline int timestampIsInRegion(int target, int position, int length, int size)
+{
+    int relative = (target + size - position) % size;
+    return relative < length;
+}
+
+extern "C" int viBufModifyPts(VideoInputBuffer *buffer, VideoTimestamp *incoming)
+{
+    int readIndex = (buffer->timestampWrite - buffer->timestampCount + buffer->timestampCapacity)
+        % buffer->timestampCapacity;
+    int ringSize = buffer->tagCount * VIDEO_INPUT_BLOCK_SIZE;
+    int keepGoing = 1;
+
+    if (buffer->timestampCount > 0)
+    {
+        while (keepGoing)
+        {
+            VideoTimestamp *entry = buffer->timestamps + readIndex;
+            if (entry->length == 0 || incoming->length == 0)
+                break;
+
+            if (timestampIsInRegion(entry->position, incoming->position, incoming->length, ringSize))
+            {
+                int overlap = incoming->position + incoming->length - entry->position;
+                int consumed = entry->length < overlap ? entry->length : overlap;
+                entry->position = (entry->position + consumed) % ringSize;
+                entry->length -= consumed;
+                if (entry->length == 0)
+                {
+                    if (entry->pts >= 0)
+                    {
+                        entry->pts = -1;
+                        entry->dts = -1;
+                        entry->position = 0;
+                        entry->length = 0;
+                    }
+                    int remaining = buffer->timestampCount - 1;
+                    buffer->timestampCount = remaining < 0 ? 0 : remaining;
+                }
+            }
+            else
+            {
+                keepGoing = 0;
+            }
+            readIndex = (readIndex + 1) % buffer->timestampCapacity;
+        }
+    }
+    return 0;
+}
+
+extern "C" int viBufPutTs(VideoInputBuffer *buffer, VideoTimestamp *timestamp)
+{
+    int stored = 0;
+    WaitSema(buffer->semaphore);
+
+    if (buffer->timestampCount < buffer->timestampCapacity)
+    {
+        viBufModifyPts(buffer, timestamp);
+        if (timestamp->pts >= 0 || timestamp->dts >= 0)
+        {
+            buffer->timestamps[buffer->timestampWrite].pts = timestamp->pts;
+            buffer->timestamps[buffer->timestampWrite].dts = timestamp->dts;
+            buffer->timestamps[buffer->timestampWrite].position = timestamp->position;
+            buffer->timestamps[buffer->timestampWrite].length = timestamp->length;
+            buffer->timestampCount++;
+            buffer->timestampWrite = (buffer->timestampWrite + 1) % buffer->timestampCapacity;
+        }
+        stored = 1;
+    }
+
+    SignalSema(buffer->semaphore);
+    return stored;
+}
+
+extern "C" int viBufGetTs(VideoInputBuffer *buffer, VideoTimestamp *timestamp)
+{
+    volatile unsigned int *dmaInputAddress = reinterpret_cast<volatile unsigned int *>(DMA_INPUT_MEMORY_ADDRESS);
+    volatile unsigned int *ipuBitPosition = reinterpret_cast<volatile unsigned int *>(IPU_BIT_POSITION);
+    unsigned int dmaAddress = *dmaInputAddress;
+    unsigned int ipuPosition = *ipuBitPosition;
+    int bitPosition = buffer->dmaEnvironment[7] & 0x7F;
+    int ringSize = buffer->tagCount * VIDEO_INPUT_BLOCK_SIZE;
+    int finished = 0;
+
+    WaitSema(buffer->semaphore);
+
+    int pendingQwords = ((ipuPosition >> 16) & 3) + ((ipuPosition >> 8) & 15);
+    unsigned int readAddress = dmaAddress - pendingQwords * 16;
+    timestamp->pts = -1;
+    timestamp->dts = -1;
+    unsigned int stop = (readAddress + (bitPosition >> 3) + ringSize
+        - reinterpret_cast<unsigned int>(buffer->data)) % ringSize;
+    int count = buffer->timestampCount;
+    int writeIndex = buffer->timestampWrite;
+    for (int i = 0; i < count && !finished; ++i)
+    {
+        int readIndex = (writeIndex - count + buffer->timestampCapacity + i) % buffer->timestampCapacity;
+        if (timestampIsInRegion(stop, buffer->timestamps[readIndex].position, buffer->timestamps[readIndex].length, ringSize))
+        {
+            timestamp->pts = buffer->timestamps[readIndex].pts;
+            timestamp->dts = buffer->timestamps[readIndex].dts;
+            buffer->timestamps[readIndex].pts = -1;
+            buffer->timestamps[readIndex].dts = -1;
+            finished = 1;
+            buffer->timestampCount -= buffer->timestampCount < 1 ? buffer->timestampCount : 1;
+        }
+    }
+
+    SignalSema(buffer->semaphore);
+    return 1;
+}
+
+extern "C" int DIntr();
+extern "C" int func_005459B0();
+extern "C" int DeleteSema(int);
+
+static inline volatile unsigned int &register32(unsigned int address)
+{
+    return *reinterpret_cast<volatile unsigned int *>(address);
+}
+
+static inline void setDmaControl(unsigned int channel, unsigned int value)
+{
+    const unsigned int dmaPauseMask = 0x10000;
+    DIntr();
+    register32(DMA_ENABLE_WRITE) = register32(DMA_ENABLE_READ) | dmaPauseMask;
+    register32(channel) = value;
+    register32(DMA_ENABLE_WRITE) = register32(DMA_ENABLE_READ) & ~dmaPauseMask;
+    func_005459B0();
+}
+
+extern "C" int viBufDelete(VideoInputBuffer *buffer)
+{
+    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
+    register32(DMA_INPUT_QUADWORDS) = 0;
+    register32(DMA_INPUT_MEMORY_ADDRESS) = 0;
+    register32(DMA_INPUT_TAG_ADDRESS) = 0;
+    DeleteSema(buffer->semaphore);
+    return 1;
+}
+
+struct VideoDmaTag
+{
+    unsigned long long addressAndControl;
+    unsigned long long transferData;
+};
+
+static inline unsigned int dmaAddress(const void *address)
+{
+    return reinterpret_cast<unsigned int>(address) & 0x0FFFFFFF;
+}
+
+static inline void setVideoDmaTag(VideoDmaTag *tag, unsigned int address, unsigned int id, unsigned int qwords)
+{
+    tag->addressAndControl = (static_cast<unsigned long long>(address) << 32)
+        | (static_cast<unsigned long long>(id) << 28) | qwords;
+}
+
+extern "C" int viBufReset(VideoInputBuffer *buffer)
+{
+    int i;
+    buffer->dmaStart = 0;
+    buffer->dmaCount = 0;
+    buffer->readBytes = 0;
+    buffer->active = 1;
+    buffer->timestampCount = 0;
+    buffer->timestampWrite = 0;
+
+    for (i = 0; i < buffer->timestampCapacity; ++i)
+    {
+        buffer->timestamps[i].pts = -1;
+        buffer->timestamps[i].dts = -1;
+        buffer->timestamps[i].position = 0;
+        buffer->timestamps[i].length = 0;
+    }
+
+    for (i = 0; i < buffer->tagCount; ++i)
+    {
+        setVideoDmaTag(static_cast<VideoDmaTag *>(buffer->dmaTags) + i,
+            dmaAddress(buffer->data + VIDEO_INPUT_BLOCK_SIZE * i), DMA_TAG_REFERENCE, VIDEO_INPUT_BLOCK_SIZE / 16);
+    }
+    setVideoDmaTag(static_cast<VideoDmaTag *>(buffer->dmaTags) + i, dmaAddress(buffer->dmaTags), DMA_TAG_NEXT, 0);
+
+    register32(DMA_INPUT_QUADWORDS) = 0;
+    register32(DMA_INPUT_MEMORY_ADDRESS) = dmaAddress(buffer->data);
+    register32(DMA_INPUT_TAG_ADDRESS) = dmaAddress(buffer->dmaTags);
+    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
+    return 1;
+}
+
+extern "C" int viBufStopDMA(VideoInputBuffer *buffer)
+{
+    WaitSema(buffer->semaphore);
+    buffer->active = 0;
+    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
+
+    buffer->dmaEnvironment[0] = register32(DMA_INPUT_MEMORY_ADDRESS);
+    buffer->dmaEnvironment[1] = register32(DMA_INPUT_TAG_ADDRESS);
+    buffer->dmaEnvironment[2] = register32(DMA_INPUT_QUADWORDS);
+    buffer->dmaEnvironment[3] = register32(DMA_INPUT_CONTROL);
+
+    // The IPU output FIFO drains before the output DMA channel stops (0x0089B714).
+    while (register32(IPU_CONTROL) & 0xF0)
+    {
+    }
+
+    setDmaControl(DMA_OUTPUT_CONTROL, 0);
+    buffer->dmaEnvironment[4] = register32(DMA_OUTPUT_MEMORY_ADDRESS);
+    buffer->dmaEnvironment[5] = register32(DMA_OUTPUT_QUADWORDS);
+    buffer->dmaEnvironment[6] = register32(DMA_OUTPUT_CONTROL);
+    buffer->dmaEnvironment[7] = register32(IPU_BIT_POSITION);
+    buffer->dmaEnvironment[8] = register32(IPU_CONTROL);
+    SignalSema(buffer->semaphore);
+    return 1;
+}

@@ -1,0 +1,13 @@
+src: src/Game/mpeg/video_input_buffer_overlay.cpp
+matched:
+- viBufBeginPut
+- viBufCount
+- viBufCreate
+- viBufDelete
+- viBufEndPut
+- viBufFlush
+- viBufGetTs
+- viBufModifyPts
+- viBufPutTs
+- viBufReset
+- viBufStopDMA

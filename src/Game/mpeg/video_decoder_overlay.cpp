@@ -30,9 +30,9 @@ struct VideoDecoder
 typedef int (*MpegCallback)(MpegDecoder *, void *, void *);
 
 extern "C" MpegCallback func_00898950(MpegDecoder *, int, int, MpegCallback, void *);
-extern "C" void func_0089B220(VideoInputBuffer *, unsigned char **, int *, unsigned char **, int *);
-extern "C" void func_0089B320(VideoInputBuffer *, int);
-extern "C" int func_0089BBA0(VideoInputBuffer *);
+extern "C" void viBufBeginPut(VideoInputBuffer *, unsigned char **, int *, unsigned char **, int *);
+extern "C" void viBufEndPut(VideoInputBuffer *, int);
+extern "C" int viBufDelete(VideoInputBuffer *);
 extern "C" int func_00894310(MpegDecoder *);
 
 extern "C" int videoDecSetStream(VideoDecoder *decoder, int type, int channel, MpegCallback callback, void *data)
@@ -44,12 +44,12 @@ extern "C" int videoDecSetStream(VideoDecoder *decoder, int type, int channel, M
 extern "C" void videoDecBeginPut(VideoDecoder *decoder, unsigned char **first, int *firstLength,
                                  unsigned char **second, int *secondLength)
 {
-    func_0089B220(&decoder->input, first, firstLength, second, secondLength);
+    viBufBeginPut(&decoder->input, first, firstLength, second, secondLength);
 }
 
 extern "C" void videoDecEndPut(VideoDecoder *decoder, int size)
 {
-    func_0089B320(&decoder->input, size);
+    viBufEndPut(&decoder->input, size);
 }
 
 extern "C" void videoDecReset(VideoDecoder *decoder)
@@ -59,7 +59,7 @@ extern "C" void videoDecReset(VideoDecoder *decoder)
 
 extern "C" int videoDecDelete(VideoDecoder *decoder)
 {
-    func_0089BBA0(&decoder->input);
+    viBufDelete(&decoder->input);
     func_00894310(&decoder->mpeg);
     return 1;
 }
@@ -84,8 +84,8 @@ struct MoviePlaybackWork
 };
 
 extern MoviePlaybackWork *D_0066CC54;
-extern "C" int func_0089BE20(VideoInputBuffer *, VideoTimestamp *);
-extern "C" void func_0089BC80(VideoInputBuffer *);
+extern "C" int viBufPutTs(VideoInputBuffer *, VideoTimestamp *);
+extern "C" void viBufFlush(VideoInputBuffer *);
 extern "C" int func_0089C820(unsigned char *, int, unsigned char *, int,
                             const unsigned char *, int, const unsigned char *, int);
 
@@ -97,7 +97,7 @@ extern "C" int videoDecPutTs(VideoDecoder *decoder, long long pts, long long dts
     timestamp.dts = dts;
     timestamp.position = start - decoder->input.data;
     timestamp.length = length;
-    return func_0089BE20(&D_0066CC54->decoder.input, &timestamp);
+    return viBufPutTs(&D_0066CC54->decoder.input, &timestamp);
 }
 
 static inline unsigned char *uncachedVideoBuffer(unsigned char *buffer)
@@ -114,14 +114,14 @@ extern "C" int videoDecFlush(VideoDecoder *decoder)
     int firstLength;
     int secondLength;
 
-    func_0089B220(&decoder->input, &first, &firstLength, &second, &secondLength);
+    viBufBeginPut(&decoder->input, &first, &firstLength, &second, &secondLength);
     if (firstLength + secondLength < static_cast<int>(sizeof(sequenceEnd)))
         return 0;
 
     int copied = func_0089C820(uncachedVideoBuffer(first), firstLength,
         uncachedVideoBuffer(second), secondLength, sequenceEnd, sizeof(sequenceEnd), 0, 0);
-    func_0089B320(&D_0066CC54->decoder.input, copied);
-    func_0089BC80(&decoder->input);
+    viBufEndPut(&D_0066CC54->decoder.input, copied);
+    viBufFlush(&decoder->input);
     if (decoder->state == VIDEO_DECODER_NORMAL)
         decoder->state = VIDEO_DECODER_FLUSH;
     return 1;
@@ -134,7 +134,7 @@ extern "C" int func_0089C730(MpegDecoder *, void *, void *);
 extern "C" int func_0089C770(MpegDecoder *, void *, void *);
 extern "C" int func_0089C7A0(MpegDecoder *, void *, void *);
 extern "C" int func_0089C7D0(MpegDecoder *, void *, void *);
-extern "C" int func_0089B000(VideoInputBuffer *, void *, void *, int, VideoTimestamp *, int);
+extern "C" int viBufCreate(VideoInputBuffer *, void *, void *, int, VideoTimestamp *, int);
 
 enum MpegCallbackType
 {
@@ -157,6 +157,6 @@ extern "C" int videoDecCreate(VideoDecoder *decoder, unsigned char *work, int wo
     func_008944D0(&decoder->mpeg, MPEG_CALLBACK_TIMESTAMP, func_0089C7D0, 0);
 
     videoDecReset(decoder);
-    func_0089B000(&decoder->input, input, dmaTags, tagCount, timestamps, timestampCount);
+    viBufCreate(&decoder->input, input, dmaTags, tagCount, timestamps, timestampCount);
     return 1;
 }
