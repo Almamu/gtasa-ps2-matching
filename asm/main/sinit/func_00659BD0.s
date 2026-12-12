@@ -11,9 +11,9 @@ nonmatching func_00659BD0, 0x20
 
 glabel func_00659BD0
     /* 559D50 00659BD0 8000043C */  lui        $a0, %hi(aSkidmarks__10CSkidmarks)
-    /* 559D54 00659BD4 2D00053C */  lui        $a1, %hi(func_002D1310)
+    /* 559D54 00659BD4 2D00053C */  lui        $a1, %hi(__ct__15CActiveSkidmarkFv)
     /* 559D58 00659BD8 E0EA8424 */  addiu      $a0, $a0, %lo(aSkidmarks__10CSkidmarks)
-    /* 559D5C 00659BDC 1013A524 */  addiu      $a1, $a1, %lo(func_002D1310)
+    /* 559D5C 00659BDC 1013A524 */  addiu      $a1, $a1, %lo(__ct__15CActiveSkidmarkFv)
     /* 559D60 00659BE0 2D300000 */  daddu      $a2, $zero, $zero
     /* 559D64 00659BE4 58010724 */  addiu      $a3, $zero, 0x158
     /* 559D68 00659BE8 18591508 */  j          __construct_array

@@ -3,7 +3,9 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - Clear__10CSkidmarksFv
 - Init__10CSkidmarksFv
+- RegisterOne__10CSkidmarksFUiRC7CVectorff13eSkidmarkTypePbf
 - Update__10CSkidmarksFv
+- __ct__15CActiveSkidmarkFv
 constants:
   Init__10CSkidmarksFv+0x10: 0x005FF258
   Init__10CSkidmarksFv+0x24: 0x005FF268
