@@ -811,6 +811,9 @@ RwResourcesGetArenaUsage = 0x003376C0; // type:func
 _rwResourcesPurge = 0x003377B0; // type:func
 resourcesModule = 0x0066C220; // size:0x8
 
+// RenderWare dictionary current-schema accessor.
+RtDictSchemaGetCurrentDict__FP12RtDictSchema = 0x004FD6E8; // type:func
+
 // RenderWare resizable lists.
 _rwSListCreate = 0x00333410; // type:func
 _rwSListDestroy = 0x00333518; // type:func

@@ -1,0 +1,8 @@
+src: src/RenderWare/tool/dict/rtdictschema.cpp
+compiler: ee-gcc2.95.3-136
+matched:
+- RtDictSchemaAddDict__FP12RtDictSchemaP6RtDict
+- RtDictSchemaDestruct__FP12RtDictSchema
+- RtDictSchemaGetCurrentDict__FP12RtDictSchema
+- RtDictSchemaInit__FP12RtDictSchema
+- RtDictSchemaSetCurrentDict__FP12RtDictSchemaP6RtDict

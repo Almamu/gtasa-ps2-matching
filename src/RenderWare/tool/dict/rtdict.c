@@ -1,6 +1,6 @@
 #include <rwcore.h>
 #include <rpcriter.h>
-#include <rtdict.h>
+#include "rtdictschema.h"
 /* RWERROR: rpdbgerr.h's release one, with the dictionary toolkit's ID from this folder's rpplugin.h */
 #include <rpdbgerr.h>
 
@@ -40,21 +40,6 @@ struct Iterator
 /* the memory hint for a dictionary and its lists; the schema's list of dictionaries is rwMEMHINTDUR_GLOBAL */
 #define rtDICTSLISTHINT rwMEMHINTDUR_EVENT
 
-RtDictSchema *RtDictSchemaInit(RtDictSchema *schema)
-{
-    schema->dictionaries = _rwSListCreate(sizeof(RtDict *), schema->dictChunkType | rwMEMHINTDUR_GLOBAL);
-    if (schema->dictionaries == NULL)
-        return NULL;
-    schema->current = NULL;
-    return schema;
-}
-
-RwBool RtDictSchemaDestruct(RtDictSchema *schema)
-{
-    _rwSListDestroy(schema->dictionaries);
-    return TRUE;
-}
-
 RtDict *RtDictSchemaCreateDict(RtDictSchema *schema)
 {
     RtDict *dict;
@@ -76,18 +61,6 @@ RtDict *RtDictSchemaCreateDict(RtDictSchema *schema)
     return dict;
 }
 
-RtDictSchema *RtDictSchemaAddDict(RtDictSchema *schema, RtDict *dict)
-{
-    RtDict **placeInSchemaDictList =
-        (RtDict **)_rwSListGetNewEntry(schema->dictionaries, schema->dictChunkType | rtDICTSLISTHINT);
-
-    if (placeInSchemaDictList == NULL)
-        return NULL;
-
-    *placeInSchemaDictList = dict;
-    return schema;
-}
-
 RtDictSchema *RtDictSchemaRemoveDict(RtDictSchema *schema, RtDict *dict)
 {
     RtDict **current = (RtDict **)_rwSListGetBegin(schema->dictionaries);
@@ -107,17 +80,6 @@ RtDictSchema *RtDictSchemaRemoveDict(RtDictSchema *schema, RtDict *dict)
     }
 
     return NULL;
-}
-
-RtDict *RtDictSchemaGetCurrentDict(RtDictSchema *schema)
-{
-    return schema->current;
-}
-
-RtDictSchema *RtDictSchemaSetCurrentDict(RtDictSchema *schema, RtDict *dict)
-{
-    schema->current = dict;
-    return schema;
 }
 
 RtDict *_rtDictSchemaInitDict(RtDictSchema *schema, RtDict *dict)
