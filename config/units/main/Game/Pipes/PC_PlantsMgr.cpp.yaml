@@ -12,5 +12,9 @@ matched:
 - _ColEntityCache_Add__9CPlantMgrFP7CEntityUc
 - _ColEntityCache_FindInCache__9CPlantMgrFP7CEntity
 - _UpdateLocTris__9CPlantMgrFRC7CVectori
+- __ct__12CPlantLocTriFv
+- __ct__17CPlantColEntEntryFv
+- __dt__12CPlantLocTriFv
+- __dt__17CPlantColEntEntryFv
 constants:
   Update__9CPlantMgrFRC7CVector+0x80: 0x0066C538

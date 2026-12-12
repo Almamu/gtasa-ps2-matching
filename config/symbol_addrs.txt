@@ -38,6 +38,12 @@ Render_BeforeClouds__13CMovingThingsFv = 0x002E0E70; // type:func
 // PS2 collision step count for objects.
 SpecialEntityCalcCollisionSteps__7CObjectFRbRb = 0x001B33F0; // type:func
 
+// CPlantMgr startup constructs its collision cache and local triangle arrays.
+__dt__17CPlantColEntEntryFv = 0x0048B950; // type:func
+__ct__17CPlantColEntEntryFv = 0x0048B9A0; // type:func
+__dt__12CPlantLocTriFv = 0x0048B9B0; // type:func
+__ct__12CPlantLocTriFv = 0x0048BA00; // type:func
+
 // endless loop of nops whose address is put in a thread creation struct: the idle thread. spimdisasm merges it
 // into the function before, as nothing calls it
 func_00245F70 = 0x00245F70; // type:func
