@@ -80,7 +80,10 @@ RwTexture *CSprite2d::SetAddressing(RwTextureAddressMode address)
 {
     if (mpTexture)
     {
-        RwTextureSetAddressing(mpTexture, address);
+        // The PS2 combines U and V before updating the packed texture state (0x002B0948).
+        const RwUInt32 addressing = ((static_cast<RwUInt32>(address) << 8) & rwTEXTUREADDRESSINGUMASK) |
+                                    ((static_cast<RwUInt32>(address) << 12) & rwTEXTUREADDRESSINGVMASK);
+        mpTexture->filterAddressing = (mpTexture->filterAddressing & ~rwTEXTUREADDRESSINGMASK) | addressing;
 
         return mpTexture;
     }

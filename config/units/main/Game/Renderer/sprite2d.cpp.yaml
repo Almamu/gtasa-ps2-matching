@@ -8,6 +8,7 @@ matched:
 - Draw__9CSprite2dFffffRC5CRGBA
 - Draw__9CSprite2dFffffffffRC5CRGBA
 - InitPerFrame__9CSprite2dFv
+- SetAddressing__9CSprite2dF20RwTextureAddressMode
 - SetMaskVertices__9CSprite2dFiPff
 - SetRecipNearClip__9CSprite2dFv
 - SetRenderState__9CSprite2dFv
