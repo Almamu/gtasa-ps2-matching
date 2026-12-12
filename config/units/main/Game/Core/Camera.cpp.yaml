@@ -101,6 +101,7 @@ matched:
 - ProcessVectorTrackLinear__7CCameraFv
 - ProcessWideScreenOn__7CCameraFv
 - Process_1stPerson__4CCamFRC7CVectorfff
+- Process_AimWeapon__4CCamFRC7CVectorfff
 - Process_AttachedCam__4CCamFv
 - Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector
 - Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv
@@ -198,6 +199,9 @@ matched:
 - __dt__Q27CCamera16CVehicleCamTweakFv
 - bIsLampPost__Fi
 constants:
+  ACQUIRED_FREEAIM_DIRECTION: 0x0066B754
+  ACQUIRED_FREEAIM_INCAR_IDLE_COUNTER: 0x0066B758
+  ACQUIRED_FREEAIM_PEDHEADING: 0x00665320
   AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x006632C0
   AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x61c: 0x00663978
   AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f4: 0x00663798
@@ -264,6 +268,7 @@ constants:
   CopyCameraMatrixToRWCam__7CCameraFb+0x2bc: 0x006654E0
   DirectionIsLooking: 0x006652B4
   DrunkRotation: 0x0066B70C
+  FREEAIM_INCAR_TARGET_TAP_TIME: 0x0066B75C
   Finalise_DW_CineyCams__4CCamFP7CVectorP7CVectorffff+0x184: 0x00663A70
   GetLookAtPositionOnTarget__8CIdleCamFP7CEntityP7CVector+0x64: 0x00665354
   GetLookOverShoulderPos__4CCamFP7CEntityP4CPedR7CVectorR7CVector+0x114: 0x00663C40
@@ -366,17 +371,30 @@ constants:
   Process_1stPerson__4CCamFRC7CVectorfff+0x270: 0x00663B00
   Process_1stPerson__4CCamFRC7CVectorfff+0x478: 0x00665404
   Process_1stPerson__4CCamFRC7CVectorfff+0x598: 0x00663504
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x34: 0x0066B760
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x40: 0x006FF4B0
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x25c: 0x0066B768
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x468: 0x0066532C
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x46c: 0x0066B764
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x474: 0x00665330
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x484: 0x00663B90
+  Process_AimWeapon__4CCamFRC7CVectorfff+0xa10: 0x00665334
+  Process_AimWeapon__4CCamFRC7CVectorfff+0xbc4: 0x00665338
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x1010: 0x00663A94
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x1014: 0x00663A90
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x1070: 0x0066533C
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x108c: 0x00665340
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x1144: 0x00665344
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x12b0: 0x00663BA4
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x12c4: 0x006636AC
+  Process_AimWeapon__4CCamFRC7CVectorfff+0x1bec: 0x00663BCC
   Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector+0x158: 0x00663BD8
   Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x228: 0x00663BEC
-  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x234: 0x00663A90
-  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x26c: 0x00663A94
   Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x34c: 0x00663574
   Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x43c: 0x00663BF4
   Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x514: 0x00663BF8
   Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x598: 0x00663A78
   Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x688: 0x00665490
-  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x8cc: 0x00663B90
-  Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x8fc: 0x006636AC
   Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x908: 0x00663C00
   Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0x90c: 0x00663C04
   Process_Cam_TwoPlayer_InCarAndShooting__4CCamFv+0xdc4: 0x00663C34
@@ -620,6 +638,27 @@ copies:
     ProcessSlerp__8CIdleCamFPfPf:0x188: 0x00663ACC
     ProcessSlerp__8CIdleCamFPfPf:0x198: 0x00663AD0
     ProcessSlerp__8CIdleCamFPfPf:0x1a8: 0x00663AD4
+  Process_AimWeapon__4CCamFRC7CVectorfff:
+    CamControl__7CCameraFv+0x3d88: 0x00663B7C
+    MakeAngleLessThan180__FRf+0x48: 0x00663B94
+    Process_AimWeapon__4CCamFRC7CVectorfff:0xe90: 0x00663B98
+    Process_AimWeapon__4CCamFRC7CVectorfff:0xeac: 0x00663B98
+    Process_AimWeapon__4CCamFRC7CVectorfff:0xf2c: 0x00663B98
+    Process_AimWeapon__4CCamFRC7CVectorfff:0xf38: 0x00663B9C
+    Process_AimWeapon__4CCamFRC7CVectorfff:0xf48: 0x00663BA0
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x128c: 0x00663BA0
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x1438: 0x00663BA8
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x144c: 0x00663BA0
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x1458: 0x00663BAC
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x1468: 0x00663BB0
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x15d0: 0x00663BA8
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x15e8: 0x00663BB0
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x15f4: 0x00663BB4
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x1604: 0x00663BB8
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x16d4: 0x00663BA8
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x16e4: 0x00663BB8
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x16f4: 0x00663BBC
+    Process_AimWeapon__4CCamFRC7CVectorfff:0x1704: 0x00663BC0
   Process_AttachedCam__4CCamFv:
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
   Process_Cam_TwoPlayer_CalcSource__4CCamFfP7CVectorP7CVectorP7CVector:
