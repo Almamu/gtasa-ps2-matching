@@ -5,6 +5,8 @@ matched:
 - IsPipelineAttached__19CVehicleRendererPS2FP8RpAtomic
 - PreRenderUpdate__14CCarFXRendererFv
 - RegisterPlugins__14CCarFXRendererFv
+- SetVehicleEnvironmentTexture__FP10RpMaterialP9RwTexture
+- SetVehicleSpecularTexture__FP10RpMaterialP9RwTexture
 - VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv
 constants:
   InitialiseVehicleRendererPS2Texture__Fv+0x10: 0x00624B48
