@@ -12,26 +12,26 @@ nonmatching func_0065A090, 0x74
 glabel func_0065A090
     /* 55A210 0065A090 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 55A214 0065A094 8300043C */  lui        $a0, %hi(D_00833100)
-    /* 55A218 0065A098 3B00053C */  lui        $a1, %hi(func_003B6920)
+    /* 55A218 0065A098 3B00053C */  lui        $a1, %hi(__ct__15CActiveOccluderFv)
     /* 55A21C 0065A09C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 55A220 0065A0A0 00318424 */  addiu      $a0, $a0, %lo(D_00833100)
-    /* 55A224 0065A0A4 2069A524 */  addiu      $a1, $a1, %lo(func_003B6920)
+    /* 55A224 0065A0A4 2069A524 */  addiu      $a1, $a1, %lo(__ct__15CActiveOccluderFv)
     /* 55A228 0065A0A8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55A22C 0065A0AC AC000724 */  addiu      $a3, $zero, 0xAC
     /* 55A230 0065A0B0 1859150C */  jal        __construct_array
     /* 55A234 0065A0B4 1C000824 */   addiu     $t0, $zero, 0x1C
     /* 55A238 0065A0B8 8300043C */  lui        $a0, %hi(D_008343D0)
-    /* 55A23C 0065A0BC 3B00053C */  lui        $a1, %hi(func_003B6910)
+    /* 55A23C 0065A0BC 3B00053C */  lui        $a1, %hi(__ct__9CVuVectorFv)
     /* 55A240 0065A0C0 D0438424 */  addiu      $a0, $a0, %lo(D_008343D0)
-    /* 55A244 0065A0C4 1069A524 */  addiu      $a1, $a1, %lo(func_003B6910)
+    /* 55A244 0065A0C4 1069A524 */  addiu      $a1, $a1, %lo(__ct__9CVuVectorFv)
     /* 55A248 0065A0C8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55A24C 0065A0CC 10000724 */  addiu      $a3, $zero, 0x10
     /* 55A250 0065A0D0 1859150C */  jal        __construct_array
     /* 55A254 0065A0D4 08000824 */   addiu     $t0, $zero, 0x8
     /* 55A258 0065A0D8 8300043C */  lui        $a0, %hi(D_00834460)
-    /* 55A25C 0065A0DC 3B00053C */  lui        $a1, %hi(func_003B6910)
+    /* 55A25C 0065A0DC 3B00053C */  lui        $a1, %hi(__ct__9CVuVectorFv)
     /* 55A260 0065A0E0 60448424 */  addiu      $a0, $a0, %lo(D_00834460)
-    /* 55A264 0065A0E4 1069A524 */  addiu      $a1, $a1, %lo(func_003B6910)
+    /* 55A264 0065A0E4 1069A524 */  addiu      $a1, $a1, %lo(__ct__9CVuVectorFv)
     /* 55A268 0065A0E8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55A26C 0065A0EC 10000724 */  addiu      $a3, $zero, 0x10
     /* 55A270 0065A0F0 1859150C */  jal        __construct_array
