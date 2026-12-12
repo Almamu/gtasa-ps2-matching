@@ -28,7 +28,7 @@ glabel func_003790E8
     /* 2792A4 00379124 00A1E724 */  addiu      $a3, $a3, %lo(func_0037A100)
     /* 2792A8 00379128 0C000424 */  addiu      $a0, $zero, 0xC
     /* 2792AC 0037912C 10000524 */  addiu      $a1, $zero, 0x10
-    /* 2792B0 00379130 5EF50D0C */  jal        func_0037D578
+    /* 2792B0 00379130 5EF50D0C */  jal        RpLightRegisterPlugin
     /* 2792B4 00379134 2D400000 */   daddu     $t0, $zero, $zero
     /* 2792B8 00379138 00004328 */  slti       $v1, $v0, 0x0
     /* 2792BC 0037913C 58C982AF */  sw         $v0, %gp_rel(D_00667B48)($gp)

@@ -18,7 +18,7 @@ glabel func_0037A2B8
     /* 27A44C 0037A2CC 2D888000 */  daddu      $s1, $a0, $zero
     /* 27A450 0037A2D0 0000028E */  lw         $v0, 0x0($s0)
     /* 27A454 0037A2D4 10004224 */  addiu      $v0, $v0, 0x10
-    /* 27A458 0037A2D8 ECF40D0C */  jal        func_0037D3B0
+    /* 27A458 0037A2D8 ECF40D0C */  jal        RpLightStreamGetSize
     /* 27A45C 0037A2DC 000002AE */   sw        $v0, 0x0($s0)
     /* 27A460 0037A2E0 0000038E */  lw         $v1, 0x0($s0)
     /* 27A464 0037A2E4 0000BFDF */  ld         $ra, 0x0($sp)

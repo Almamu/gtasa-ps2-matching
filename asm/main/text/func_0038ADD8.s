@@ -61,7 +61,7 @@ glabel func_0038ADD8
     /* 28B018 0038AE98 88C40825 */  addiu      $t0, $t0, %lo(func_0038C488)
     /* 28B01C 0038AE9C 08000424 */  addiu      $a0, $zero, 0x8
     /* 28B020 0038AEA0 09050524 */  addiu      $a1, $zero, 0x509
-    /* 28B024 0038AEA4 5EF50D0C */  jal        func_0037D578
+    /* 28B024 0038AEA4 5EF50D0C */  jal        RpLightRegisterPlugin
     /* 28B028 0038AEA8 B8C982AF */   sw        $v0, %gp_rel(D_00667BA8)($gp)
     /* 28B02C 0038AEAC 2D200000 */  daddu      $a0, $zero, $zero
     /* 28B030 0038AEB0 25800202 */  or         $s0, $s0, $v0

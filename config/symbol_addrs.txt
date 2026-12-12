@@ -839,6 +839,24 @@ _rwVectorClose = 0x003392A8; // type:func
 _rwVectorSetMultFn = 0x003392C0; // type:func
 vectorModule = 0x0066C238; // type:s32
 
+// RenderWare light module.
+_rpLightOpen = 0x0037D068; // type:func
+RpLightSetFreeListCreateParams = 0x0037D160; // type:func
+RpLightSetConeAngle = 0x0037D358; // type:func
+RpLightStreamGetSize = 0x0037D3B0; // type:func
+RpLightStreamWrite = 0x0037D3D8; // type:func
+_rpLightChunkInfoRead = 0x0037D4D0; // type:func
+RpLightRegisterPlugin = 0x0037D578; // type:func
+RpLightRegisterPluginStream = 0x0037D5C0; // type:func
+RpLightSetStreamAlwaysCallBack = 0x0037D5F8; // type:func
+RpLightGetPluginOffset = 0x0037D620; // type:func
+RpLightValidatePlugins = 0x0037D648; // type:func
+lightTKList = 0x00601238; // size:0x18
+_rpLightFreeListBlockSize = 0x00667B64; // type:s32
+_rpLightFreeListPreallocBlocks = 0x00667B68; // type:s32
+lightModule = 0x0066C3A8; // size:0x8
+_rpLightFreeList = 0x0082A978; // size:0x28
+
 // RenderWare material-list helpers.
 _rpMaterialListInitialize = 0x0037EFF8; // type:func
 _rpMaterialListDeinitialize = 0x0037F010; // type:func

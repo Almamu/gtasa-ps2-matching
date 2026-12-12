@@ -1,0 +1,19 @@
+src: src/RenderWare/world/balight.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RpLightDestroy
+- RpLightGetPluginOffset
+- RpLightRegisterPlugin
+- RpLightRegisterPluginStream
+- RpLightSetColor
+- RpLightSetConeAngle
+- RpLightSetFreeListCreateParams
+- RpLightSetRadius
+- RpLightSetStreamAlwaysCallBack
+- RpLightStreamGetSize
+- RpLightStreamWrite
+- RpLightValidatePlugins
+- _rpLightChunkInfoRead
+- _rpLightOpen
+shared:
+  RpLightSetConeAngle+0x1c: 0x006632C0
