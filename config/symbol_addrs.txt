@@ -48,6 +48,9 @@ RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc = 0x0011E550; // typ
 Update__16CPlayerCrossHairFiP4CPad = 0x00265400; // type:func
 Render__16CPlayerCrossHairFi = 0x00265840; // type:func
 
+// Init1 calls the reference-list initializer at 0x0088E6F0.
+Init__11CReferencesFv = 0x002EB850; // type:func
+
 // CClock (src/Game/Core/Clock.cpp)
 Initialise__6CClockFUi = 0x0022CCC0; // type:func
 SetGameClock__6CClockFUcUcUc = 0x0022CD00; // type:func
