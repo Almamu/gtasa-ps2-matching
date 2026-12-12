@@ -315,9 +315,10 @@ void CPostEffects::Initialise()
 
 void CPostEffects::Update()
 {
-    m_bRainEnable = CWeather::Rain > 0.0f;
-    if (!pRasterFrontBuffer)
-        SetupBackBufferVertex();
+    if (CWeather::Rain > 0.0f)
+        m_bRainEnable = true;
+    else
+        m_bRainEnable = false;
 }
 
 void CPostEffects::DoScreenModeDependentInitializations()

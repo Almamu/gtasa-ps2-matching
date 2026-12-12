@@ -11076,6 +11076,7 @@ m_bDarknessFilter__12CPostEffects = 0x0066C830;
 m_DarknessFilterAlpha__12CPostEffects = 0x0066C834;
 m_bCCTV__12CPostEffects = 0x0066C838;
 m_bRadiosity__12CPostEffects = 0x0066C848;
+m_bRainEnable__12CPostEffects = 0x0066C85C;
 m_waterEnable__12CPostEffects = 0x0066C864;
 D_0066C86C = 0x0066C86C;
 D_0066C870 = 0x0066C870;
