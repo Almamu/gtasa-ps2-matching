@@ -61,7 +61,7 @@ glabel func_0089A810
     /* CF50 0089A8D0 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CF54 0089A8D4 6700013C */  lui        $at, (0x672F80 >> 16)
     /* CF58 0089A8D8 802F2134 */  ori        $at, $at, (0x672F80 & 0xFFFF)
-    /* CF5C 0089A8DC A070220C */  jal        func_0089C280
+    /* CF5C 0089A8DC A070220C */  jal        videoDecDelete
     /* CF60 0089A8E0 21204100 */   addu      $a0, $v0, $at
     /* CF64 0089A8E4 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CF68 0089A8E8 6700013C */  lui        $at, (0x673038 >> 16)

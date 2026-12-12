@@ -1,3 +1,9 @@
 // Known symbols of MPEG.PM
 _sceMpegAlalcSetDynamic = 0x008948C0; // type:func
 _sceMpegAlalcFree = 0x008948D0; // type:func
+videoDecSetStream = 0x0089C230; // type:func
+videoDecBeginPut = 0x0089C250; // type:func
+videoDecEndPut = 0x0089C260; // type:func
+videoDecReset = 0x0089C270; // type:func
+videoDecGetState = 0x0089C2C0; // type:func
+videoDecSetState = 0x0089C2D0; // type:func
