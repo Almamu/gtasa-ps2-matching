@@ -1,0 +1,14 @@
+src: src/RenderWare/src/plcore/bamemory.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwFreeListDestroy
+- RwFreeListGetFlags
+- RwFreeListSetFlags
+- RwOsGetMemoryInterface
+- _rwFreeListEnable
+- _rwMemoryClose
+- _rwMemoryOpen
+constants:
+  HCalloc: 0x00337140
+  HMalloc: 0x00337100
+  HRealloc: 0x00337120

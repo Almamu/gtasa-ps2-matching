@@ -642,6 +642,22 @@ RwErrorGet = 0x00333260; // type:func
 func_003332A0 = 0x003332A0; // type:func
 errorModule = 0x0066C208; // size:0x8
 
+// RenderWare memory module and default C library allocators.
+RwOsGetMemoryInterface = 0x00336508; // type:func
+RwFreeListSetFlags = 0x003365F0; // type:func
+RwFreeListGetFlags = 0x00336610; // type:func
+_rwMemoryClose = 0x00336B78; // type:func
+_rwMemoryOpen = 0x00336BC8; // type:func
+_rwFreeListEnable = 0x00336CC8; // type:func
+calloc = 0x0054A4A0; // type:func
+free = 0x0054D938; // type:func
+realloc = 0x00550410; // type:func
+FreeListsEnabled = 0x0066790C; // type:s32
+_freeListModuleOpen = 0x00667910; // type:s32
+_masterFreeListPtr = 0x00667914; // type:u32
+_freeListList = 0x0066C218; // type:u32
+_masterFreeList = 0x00824FE8; // type:char
+
 // RenderWare resizable lists.
 _rwSListCreate = 0x00333410; // type:func
 _rwSListDestroy = 0x00333518; // type:func

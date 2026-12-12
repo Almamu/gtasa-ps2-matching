@@ -11,10 +11,10 @@ nonmatching func_00336350, 0x1B4
 
 glabel func_00336350
     /* 2364D0 00336350 60FFBD27 */  addiu      $sp, $sp, -0xA0
-    /* 2364D4 00336354 28108227 */  addiu      $v0, $gp, %gp_rel(D_0066C218)
+    /* 2364D4 00336354 28108227 */  addiu      $v0, $gp, %gp_rel(_freeListList)
     /* 2364D8 00336358 7000B27F */  sq         $s2, 0x70($sp)
     /* 2364DC 0033635C 1000BE7F */  sq         $fp, 0x10($sp)
-    /* 2364E0 00336360 2810928F */  lw         $s2, %gp_rel(D_0066C218)($gp)
+    /* 2364E0 00336360 2810928F */  lw         $s2, %gp_rel(_freeListList)($gp)
     /* 2364E4 00336364 2DF00000 */  daddu      $fp, $zero, $zero
     /* 2364E8 00336368 9000B07F */  sq         $s0, 0x90($sp)
     /* 2364EC 0033636C 8000B17F */  sq         $s1, 0x80($sp)
@@ -114,7 +114,7 @@ glabel func_00336350
     /* 236638 003364B8 1818A302 */  mult       $v1, $s5, $v1
     /* 23663C 003364BC 2A100300 */  slt        $v0, $zero, $v1
     /* 236640 003364C0 18204300 */  mult       $a0, $v0, $v1
-    /* 236644 003364C4 28108227 */  addiu      $v0, $gp, %gp_rel(D_0066C218)
+    /* 236644 003364C4 28108227 */  addiu      $v0, $gp, %gp_rel(_freeListList)
     /* 236648 003364C8 B1FF4216 */  bne        $s2, $v0, .L00336390
     /* 23664C 003364CC 21F09E00 */   addu      $fp, $a0, $fp
   .L003364D0:

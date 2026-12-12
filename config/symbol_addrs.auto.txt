@@ -3634,6 +3634,7 @@ func_00335D38 = 0x00335D38; // type:func
 func_003360A8 = 0x003360A8; // type:func
 RwFreeListDestroy = 0x00336518; // type:func
 func_00336928 = 0x00336928; // type:func
+func_00336D90 = 0x00336D90; // type:func
 _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv = 0x003378B0; // type:func
 RwStreamRead = 0x00337B38; // type:func
 RwStreamWrite = 0x00337CD8; // type:func
