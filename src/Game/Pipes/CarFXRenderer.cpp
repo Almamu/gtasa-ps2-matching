@@ -1,4 +1,5 @@
 #include "CarFXRenderer.h"
+#include "../RwStuff/PS2PDSPipeline.h"
 #include "PS2VertexADC.h"
 // Ahead of the others: the original's CVehicleModelInfo::GetDirtMaterial copy (5d5a90) comes ahead of the precompiled
 // CCustomCarEnvMapPipeline::SetEnvMapLightingMult and GetEnvMapLightingMult (5d5aa0/5d5ab0), so the unit's own text
@@ -216,6 +217,44 @@ RwBool CarFxPostMesh(RxPS2AllPipeData *)
 // the materials' PDS pipeline (0x66C7F4), which CreatePipe builds ahead of ObjPipeline. Name invented
 RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
 
+
+extern "C" RxPipeline *func_0050E620();
+extern "C" RwBool func_0050FE30(rwPS2AllPipeData *pData, RwMatrix **viewMatrix);
+
+static const RwUInt32 CAR_ENVMAP_PDS_PIPELINE_ID = 0x53F20088;
+static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
+
+// The atomic PDS definition at 0x006275A0 is initialized when the material pipeline is available.
+static inline RxPipeline *CreateCarEnvMapAtomicPipeline(RxPipeline *materialPipeline)
+{
+    if (!materialPipeline)
+        return NULL;
+
+    static PS2AtomicPipelineDefinition definition = {
+        rwID_PDSPLUGIN, CAR_ENVMAP_PDS_PIPELINE_ID, func_0050FE30, NULL, materialPipeline
+    };
+    PS2PipelineRegistration registration;
+    registration.pDefinition = &definition;
+    registration.materialPipelineId = 0;
+    registration.pipelineId = CAR_ENVMAP_PDS_PIPELINE_ID;
+    registration.definitionType = PS2_ATOMIC_PIPELINE_DEFINITION;
+    registration.pPipeline = NULL;
+    RegisterPS2Pipeline(&registration);
+    return GetPS2Pipeline(CAR_ENVMAP_PDS_PIPELINE_ID);
+}
+
+RwBool CCustomCarEnvMapPipeline::CreatePipe()
+{
+    MatPipeline = func_0050E620();
+    if (!MatPipeline)
+        return FALSE;
+
+    ObjPipeline = CreateCarEnvMapAtomicPipeline(MatPipeline);
+    if (!ObjPipeline)
+        return FALSE;
+
+    return TRUE;
+}
 
 // a tristripped geometry gets its ADC flags first
 RpAtomic *CCustomCarEnvMapPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)

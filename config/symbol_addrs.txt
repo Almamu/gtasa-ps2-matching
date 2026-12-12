@@ -593,6 +593,9 @@ SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0
 // Callbacks in the car material pipeline template at 0x00627510. Names invented.
 CarFxMeshInstanceTest__FP16RxPS2AllPipeData = 0x0050FB80; // type:func
 CarFxPostMesh__FP16RxPS2AllPipeData = 0x0050FB90; // type:func
+
+// Skinned atomic callback used by the car environment-map registration at 0x006275A8.
+func_0050FE30 = 0x0050FE30; // type:func
 // skyfs.c's (src/Game/skeleton/skyfs.cpp); auto-match kept naming it CAEMP3BankLoader::IsSoundLoaded
 SkyInstallFileSystem__Fv = 0x00113080; // type:func
 // CMonsterTruck::ProcessControl calls this routine for the wheel springs and damping.
