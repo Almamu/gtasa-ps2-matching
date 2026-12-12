@@ -62,6 +62,12 @@ D_00626130 = 0x00626130;
 // fills its asm file
 D_00657EB0 = 0x00657EB0;
 
+// Plant renderer entry points (0x0048C810–0x0048CAF8).
+DrawTriPlants__14CGrassRendererFP10PPTriPlantiPP8RpAtomicP11RwMatrixTag = 0x0048C690; // type:func
+SetCloseFarAlphaDist__14CGrassRendererFff = 0x0048C840; // type:func
+FlushTriPlantBuffer__14CGrassRendererFv = 0x0048C9B0; // type:func
+SetPlantAlphaDistances__Fff = 0x0048C9F0; // type:func (invented name)
+
 // two zero words after TxdLoad.cpp's numberTextures (0x667C80, -1), which then fills its asm file
 D_00667C84 = 0x00667C84;
 
