@@ -168,7 +168,7 @@ glabel func_002C0220
     /* 1C05D0 002C0450 80181500 */  sll        $v1, $s5, 2
     /* 1C05D4 002C0454 21285500 */  addu       $a1, $v0, $s5
     /* 1C05D8 002C0458 20E88424 */  addiu      $a0, $a0, %lo(ms_channel__10CStreaming)
-    /* 1C05DC 002C045C 580D8227 */  addiu      $v0, $gp, %gp_rel(D_0066BF48)
+    /* 1C05DC 002C045C 580D8227 */  addiu      $v0, $gp, %gp_rel(ms_pStreamingBuffer__10CStreaming)
     /* 1C05E0 002C0460 21884300 */  addu       $s1, $v0, $v1
     /* 1C05E4 002C0464 C0100500 */  sll        $v0, $a1, 3
     /* 1C05E8 002C0468 21108200 */  addu       $v0, $a0, $v0
