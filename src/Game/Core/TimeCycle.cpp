@@ -82,6 +82,7 @@ UInt8 CTimeCycle::m_fCloudAlpha[NUM_TIMECYCLE_HOURS][NUM_TIMECYCLE_WEATHERS];
 UInt8 CTimeCycle::m_nHighLightMinIntensity[NUM_TIMECYCLE_HOURS][NUM_TIMECYCLE_WEATHERS];
 UInt8 CTimeCycle::m_nWaterFogAlpha[NUM_TIMECYCLE_HOURS][NUM_TIMECYCLE_WEATHERS];
 UInt8 CTimeCycle::m_nDirectionalMult[NUM_TIMECYCLE_HOURS][NUM_TIMECYCLE_WEATHERS];
+// The PS2 static initializer at 0x006590B0 constructs the boxes and sun vector arrays.
 CTimeCycleBox CTimeCycle::m_aBoxes[TIMECYCLE_MAX_BOXES];
 UInt32 CTimeCycle::m_CurrentStoredValue;
 CVector CTimeCycle::m_VectorToSun[TIMECYCLE_NUM_STORED_VALUES];

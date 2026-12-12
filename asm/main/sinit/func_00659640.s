@@ -12,10 +12,10 @@ nonmatching func_00659640, 0x2F0
 glabel func_00659640
     /* 5597C0 00659640 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 5597C4 00659644 7C00043C */  lui        $a0, %hi(AfterDeathStartPoints__10CGameLogic)
-    /* 5597C8 00659648 2800053C */  lui        $a1, %hi(func_0027B480)
+    /* 5597C8 00659648 2800053C */  lui        $a1, %hi(__ct__7CVectorFv)
     /* 5597CC 0065964C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 5597D0 00659650 A0188424 */  addiu      $a0, $a0, %lo(AfterDeathStartPoints__10CGameLogic)
-    /* 5597D4 00659654 80B4A524 */  addiu      $a1, $a1, %lo(func_0027B480)
+    /* 5597D4 00659654 80B4A524 */  addiu      $a1, $a1, %lo(__ct__7CVectorFv)
     /* 5597D8 00659658 2D300000 */  daddu      $a2, $zero, $zero
     /* 5597DC 0065965C 0C000724 */  addiu      $a3, $zero, 0xC
     /* 5597E0 00659660 1859150C */  jal        __construct_array

@@ -90,13 +90,13 @@ glabel func_00890620
     /* 2DB8 00890738 00000000 */   nop
     /* 2DBC 0089073C 06000012 */  beqz       $s0, .L00890758
     /* 2DC0 00890740 2D284000 */   daddu     $a1, $v0, $zero
-    /* 2DC4 00890744 5049220C */  jal        func_00892540
+    /* 2DC4 00890744 5049220C */  jal        PlaceTextureOnTopOfTexture__15CClothesBuilderFP9RwTextureP9RwTexture
     /* 2DC8 00890748 2D200002 */   daddu     $a0, $s0, $zero
     /* 2DCC 0089074C 06000010 */  b          .L00890768
     /* 2DD0 00890750 00000000 */   nop
     /* 2DD4 00890754 00000000 */  nop
   .L00890758:
-    /* 2DD8 00890758 1049220C */  jal        func_00892440
+    /* 2DD8 00890758 1049220C */  jal        CopyTexture__15CClothesBuilderFP9RwTexture
     /* 2DDC 0089075C 2D204000 */   daddu     $a0, $v0, $zero
     /* 2DE0 00890760 2D804000 */  daddu      $s0, $v0, $zero
     /* 2DE4 00890764 00000000 */  nop
