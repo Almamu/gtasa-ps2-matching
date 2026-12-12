@@ -1,5 +1,6 @@
 src: src/Game/mpeg/video_input_buffer_overlay.cpp
 matched:
+- viBufAddDMA
 - viBufBeginPut
 - viBufCount
 - viBufCreate
@@ -11,3 +12,5 @@ matched:
 - viBufPutTs
 - viBufReset
 - viBufStopDMA
+constants:
+  viBufAddDMA+0x2c: 0x0089D220

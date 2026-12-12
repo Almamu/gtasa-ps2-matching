@@ -17,7 +17,7 @@ glabel func_0089C730
     /* EDC0 0089C740 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* EDC4 0089C744 6700013C */  lui        $at, (0x672FC8 >> 16)
     /* EDC8 0089C748 C82F2134 */  ori        $at, $at, (0x672FC8 & 0xFFFF)
-    /* EDCC 0089C74C E06C220C */  jal        func_0089B380
+    /* EDCC 0089C74C E06C220C */  jal        viBufAddDMA
     /* EDD0 0089C750 21204100 */   addu      $a0, $v0, $at
     /* EDD4 0089C754 0000BFDF */  ld         $ra, 0x0($sp)
     /* EDD8 0089C758 01000224 */  addiu      $v0, $zero, 0x1

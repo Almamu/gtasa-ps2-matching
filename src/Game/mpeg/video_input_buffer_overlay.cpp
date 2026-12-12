@@ -320,3 +320,64 @@ extern "C" int viBufStopDMA(VideoInputBuffer *buffer)
     SignalSema(buffer->semaphore);
     return 1;
 }
+extern "C" void func_0089A940(const char *);
+
+extern "C" int viBufAddDMA(VideoInputBuffer *buffer)
+{
+    const unsigned int dmaStartBit = 0x100;
+    unsigned int control;
+    unsigned int address;
+    int index;
+    int consumed;
+    int tagCount;
+    int updatedChain = 0;
+    WaitSema(buffer->semaphore);
+    if (!buffer->active)
+    {
+        func_0089A940("DMA ADD not active\n");
+        return 0;
+    }
+
+    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
+    control = register32(DMA_INPUT_CONTROL);
+    tagCount = buffer->tagCount;
+    unsigned int endTag = dmaAddress(static_cast<VideoDmaTag *>(buffer->dmaTags) + (tagCount + 1));
+    address = register32(DMA_INPUT_MEMORY_ADDRESS);
+    index = address == endTag
+        ? 0 : (address - reinterpret_cast<unsigned int>(buffer->data)) / VIDEO_INPUT_BLOCK_SIZE;
+    consumed = (index + tagCount - buffer->dmaStart) % tagCount;
+    buffer->dmaStart = (buffer->dmaStart + consumed) % tagCount;
+    buffer->dmaCount -= consumed;
+
+    int firstBlock = (buffer->dmaStart + buffer->dmaCount) % buffer->tagCount;
+    int newBlocks = buffer->readBytes / VIDEO_INPUT_BLOCK_SIZE;
+    buffer->readBytes %= VIDEO_INPUT_BLOCK_SIZE;
+    if (newBlocks > 0)
+    {
+        int last = (buffer->dmaStart + buffer->dmaCount - 1 + buffer->tagCount) % buffer->tagCount;
+        setVideoDmaTag(static_cast<VideoDmaTag *>(buffer->dmaTags) + last,
+            reinterpret_cast<unsigned int>(buffer->data + VIDEO_INPUT_BLOCK_SIZE * last), DMA_TAG_REFERENCE, VIDEO_INPUT_BLOCK_SIZE / 16);
+        updatedChain = 1;
+    }
+
+    index = firstBlock;
+    for (int i = 0; i < newBlocks; ++i)
+    {
+        unsigned long long dataAddress =
+            static_cast<unsigned long long>(reinterpret_cast<unsigned int>(buffer->data + VIDEO_INPUT_BLOCK_SIZE * index)) << 32;
+        unsigned int id = i == newBlocks - 1 ? 0 : DMA_TAG_REFERENCE;
+        VideoDmaTag *tag = static_cast<VideoDmaTag *>(buffer->dmaTags) + index;
+        tag->addressAndControl = dataAddress | (static_cast<unsigned long long>(id) << 28) | VIDEO_INPUT_BLOCK_SIZE / 16;
+        index = (index + 1) % buffer->tagCount;
+    }
+
+    buffer->dmaCount += newBlocks;
+    if (buffer->dmaCount)
+    {
+        if (updatedChain)
+            control = (control & 0x0FFFFFFF) | (DMA_TAG_REFERENCE << 28);
+        setDmaControl(DMA_INPUT_CONTROL, control | dmaStartBit);
+    }
+    SignalSema(buffer->semaphore);
+    return 1;
+}
