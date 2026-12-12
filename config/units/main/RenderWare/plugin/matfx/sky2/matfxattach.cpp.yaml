@@ -1,0 +1,18 @@
+src: src/RenderWare/plugin/matfx/sky2/matfxattach.cpp
+compiler: ee-gcc2.95.3-136
+matched:
+- RpMatFXPluginAttach__Fv
+constants:
+  MatFXAtomicConstructor__FPvii: 0x0039ACB8
+  MatFXAtomicCopy__FPvPCvii: 0x0039ACE8
+  MatFXAtomicDestructor__FPvii: 0x0039ACD0
+  MatFXAtomicStreamGetSize__FPCvii: 0x0039ADA0
+  MatFXAtomicStreamRead__FP8RwStreamiPvii: 0x0039AD40
+  MatFXAtomicStreamWrite__FP8RwStreamiPCvii: 0x0039AD10
+  MatFXMaterialConstructor__FPvii: 0x0039AC30
+  MatFXWorldSectorConstructor__FPvii: 0x0039ADB8
+  MatFXWorldSectorCopy__FPvPCvii: 0x0039ADE8
+  MatFXWorldSectorDestructor__FPvii: 0x0039ADD0
+  MatFXWorldSectorStreamGetSize__FPCvii: 0x0039AEA0
+  MatFXWorldSectorStreamRead__FP8RwStreamiPvii: 0x0039AE40
+  MatFXWorldSectorStreamWrite__FP8RwStreamiPCvii: 0x0039AE10

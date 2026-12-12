@@ -276,7 +276,6 @@ extern RwInt32 MatFXWorldSectorDataOffset;
 
 static void *MatFXOpen(void *instance, RwInt32 offset, RwInt32 size);
 static void *MatFXClose(void *instance, RwInt32 offset, RwInt32 size);
-static void *MatFXMaterialConstructor(void *object, RwInt32 offset, RwInt32 size);
 static void *MatFXMaterialDestructor(void *object, RwInt32 offset, RwInt32 size);
 static void *MatFXMaterialCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
 static RwStream *MatFXMaterialStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
@@ -284,65 +283,6 @@ static RwStream *MatFXMaterialStreamRead(RwStream *stream, RwInt32 binaryLength,
 static RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object,
                                           RwInt32 offsetInObject, RwInt32 sizeInObject);
 static RwInt32 MatFXMaterialStreamGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
-static void *MatFXAtomicConstructor(void *object, RwInt32 offset, RwInt32 size);
-static void *MatFXAtomicDestructor(void *object, RwInt32 offset, RwInt32 size);
-static void *MatFXAtomicCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
-static RwStream *MatFXAtomicStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
-                                       RwInt32 sizeInObject);
-static RwStream *MatFXAtomicStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object,
-                                        RwInt32 offsetInObject, RwInt32 sizeInObject);
-static RwInt32 MatFXAtomicStreamGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
-static void *MatFXWorldSectorConstructor(void *object, RwInt32 offset, RwInt32 size);
-static void *MatFXWorldSectorDestructor(void *object, RwInt32 offset, RwInt32 size);
-static void *MatFXWorldSectorCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
-static RwStream *MatFXWorldSectorStreamRead(RwStream *stream, RwInt32 binaryLength, void *object,
-                                            RwInt32 offsetInObject, RwInt32 sizeInObject);
-static RwStream *MatFXWorldSectorStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object,
-                                             RwInt32 offsetInObject, RwInt32 sizeInObject);
-static RwInt32 MatFXWorldSectorStreamGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
-
-RwBool RpMatFXPluginAttach(void)
-{
-    RwInt32 offset;
-
-    offset = RwEngineRegisterPlugin(0, rwID_MATERIALEFFECTSPLUGIN, MatFXOpen, MatFXClose);
-    if (offset < 0)
-        return FALSE;
-
-    MatFXMaterialDataOffset =
-        RpMaterialRegisterPlugin(sizeof(rpMatFXMaterialData *), rwID_MATERIALEFFECTSPLUGIN, MatFXMaterialConstructor,
-                                 MatFXMaterialDestructor, MatFXMaterialCopy);
-    if (MatFXMaterialDataOffset < 0)
-        return FALSE;
-
-    offset = RpMaterialRegisterPluginStream(rwID_MATERIALEFFECTSPLUGIN, MatFXMaterialStreamRead,
-                                            MatFXMaterialStreamWrite, MatFXMaterialStreamGetSize);
-    if (offset < 0)
-        return FALSE;
-
-    MatFXAtomicDataOffset = RpAtomicRegisterPlugin(sizeof(MatFXAtomicData), rwID_MATERIALEFFECTSPLUGIN,
-                                                   MatFXAtomicConstructor, MatFXAtomicDestructor, MatFXAtomicCopy);
-    if (MatFXAtomicDataOffset < 0)
-        return FALSE;
-
-    offset = RpAtomicRegisterPluginStream(rwID_MATERIALEFFECTSPLUGIN, MatFXAtomicStreamRead, MatFXAtomicStreamWrite,
-                                          MatFXAtomicStreamGetSize);
-    if (offset < 0)
-        return FALSE;
-
-    MatFXWorldSectorDataOffset =
-        RpWorldSectorRegisterPlugin(sizeof(MatFXWorldSectorData), rwID_MATERIALEFFECTSPLUGIN,
-                                    MatFXWorldSectorConstructor, MatFXWorldSectorDestructor, MatFXWorldSectorCopy);
-    if (MatFXWorldSectorDataOffset < 0)
-        return FALSE;
-
-    offset = RpWorldSectorRegisterPluginStream(rwID_MATERIALEFFECTSPLUGIN, MatFXWorldSectorStreamRead,
-                                               MatFXWorldSectorStreamWrite, MatFXWorldSectorStreamGetSize);
-    if (offset < 0)
-        return FALSE;
-
-    return TRUE;
-}
 
 static void *MatFXClose(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -376,13 +316,6 @@ static void *MatFXOpen(void *instance, RwInt32 offset, RwInt32 size)
     MatFXInfo.Module.numInstances++;
 
     return instance;
-}
-
-static void *MatFXMaterialConstructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    *MATFXMATERIALGETDATA(object) = NULL;
-
-    return object;
 }
 
 static rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData);
@@ -947,146 +880,6 @@ static RwInt32 MatFXMaterialStreamGetSize(const void *object, RwInt32 offsetInOb
     }
 
     return size;
-}
-
-static void *MatFXAtomicConstructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    MatFXAtomicData *atomicData = MATFXATOMICGETDATA(object);
-
-    atomicData->enabled = FALSE;
-
-    return object;
-}
-
-static void *MatFXAtomicDestructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    MatFXAtomicData *atomicData = MATFXATOMICGETDATA(object);
-
-    atomicData->enabled = FALSE;
-
-    return object;
-}
-
-static void *MatFXAtomicCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
-{
-    const RpAtomic *srcAtomic = (const RpAtomic *)srcObject;
-    const MatFXAtomicData *srcAtomicData = MATFXATOMICGETCONSTDATA(srcAtomic);
-
-    RpAtomic *dstAtomic = (RpAtomic *)dstObject;
-    MatFXAtomicData *dstAtomicData = MATFXATOMICGETDATA(dstAtomic);
-
-    if (srcAtomicData->enabled)
-        dstAtomicData->enabled = TRUE;
-
-    return dstObject;
-}
-
-static RwStream *MatFXAtomicStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object,
-                                        RwInt32 offsetInObject, RwInt32 sizeInObject)
-{
-    const MatFXAtomicData *atomicData = MATFXATOMICGETCONSTDATA(object);
-    RwStream *streamOut;
-    RwInt32 temp;
-
-    temp = atomicData->enabled;
-    streamOut = RwStreamWriteInt32(stream, &temp, sizeof(RwInt32));
-
-    return streamOut;
-}
-
-static RwStream *MatFXAtomicStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
-                                       RwInt32 sizeInObject)
-{
-    RpAtomic *atomic = (RpAtomic *)object;
-    RwBool enabled;
-
-    if (!RwStreamReadInt32(stream, &enabled, sizeof(RwBool)))
-        return NULL;
-
-    if (enabled)
-        RpMatFXAtomicEnableEffects(atomic);
-
-    return stream;
-}
-
-static RwInt32 MatFXAtomicStreamGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)
-{
-    const MatFXAtomicData *atomicData = MATFXATOMICGETCONSTDATA(object);
-
-    if (atomicData->enabled)
-        return sizeof(RwBool);
-
-    return 0;
-}
-
-static void *MatFXWorldSectorConstructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    MatFXWorldSectorData *worldSectorData = MATFXWORLDSECTORGETDATA(object);
-
-    worldSectorData->enabled = FALSE;
-
-    return object;
-}
-
-static void *MatFXWorldSectorDestructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    MatFXWorldSectorData *worldSectorData = MATFXWORLDSECTORGETDATA(object);
-
-    worldSectorData->enabled = FALSE;
-
-    return object;
-}
-
-static void *MatFXWorldSectorCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
-{
-    const RpWorldSector *srcWorldSector = (const RpWorldSector *)srcObject;
-    const MatFXWorldSectorData *srcWorldSectorData = MATFXWORLDSECTORGETCONSTDATA(srcWorldSector);
-
-    RpWorldSector *dstWorldSector = (RpWorldSector *)dstObject;
-    MatFXWorldSectorData *dstWorldSectorData = MATFXWORLDSECTORGETDATA(dstWorldSector);
-
-    if (srcWorldSectorData->enabled)
-        dstWorldSectorData->enabled = TRUE;
-
-    return dstObject;
-}
-
-static RwStream *MatFXWorldSectorStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object,
-                                             RwInt32 offsetInObject, RwInt32 sizeInObject)
-{
-    RwStream *streamOut;
-    RwInt32 temp;
-    const MatFXWorldSectorData *sectorData = MATFXWORLDSECTORGETCONSTDATA(object);
-
-    temp = sectorData->enabled;
-    streamOut = RwStreamWriteInt32(stream, &temp, sizeof(RwInt32));
-
-    return streamOut;
-}
-
-static RwStream *MatFXWorldSectorStreamRead(RwStream *stream, RwInt32 binaryLength, void *object,
-                                            RwInt32 offsetInObject, RwInt32 sizeInObject)
-{
-    RpWorldSector *worldSector = (RpWorldSector *)object;
-    RwBool enabled;
-
-    if (!RwStreamReadInt32(stream, &enabled, sizeof(RwBool)))
-        return NULL;
-
-    if (enabled)
-        RpMatFXWorldSectorEnableEffects(worldSector);
-
-    return stream;
-}
-
-static RwInt32 MatFXWorldSectorStreamGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)
-{
-    const MatFXWorldSectorData *sectorData = MATFXWORLDSECTORGETCONSTDATA(object);
-
-    if (sectorData->enabled)
-        return sizeof(RwBool);
-
-    return 0;
 }
 
 RpMaterial *RpMatFXMaterialSetEffects(RpMaterial *material, RpMatFXMaterialFlags flags)
