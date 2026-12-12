@@ -418,3 +418,7 @@ ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
 // The camera's roof query, called at 0x00222BD0.
 FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
+
+// The task vtables identify these two abort overrides at 0x00661150 and 0x00662940.
+MakeAbortable__25CTaskComplexGoToAttractorFP4CPediPC6CEvent = 0x0045A500; // type:func
+MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent = 0x004E1CA0; // type:func

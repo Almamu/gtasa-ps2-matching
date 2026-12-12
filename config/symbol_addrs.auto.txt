@@ -6348,7 +6348,6 @@ ScanForStuff__28CTaskComplexWanderProstituteFP4CPed = 0x0045A190; // type:func
 __dt__28CEventAcquaintancePedRespectFv = 0x0045A390; // type:func
 __ct__25CTaskComplexGoToAttractorFP13CPedAttractorRC7CVectorffii = 0x0045A3F0; // type:func
 __dt__25CTaskComplexGoToAttractorFv = 0x0045A4A0; // type:func
-MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent = 0x0045A500; // type:func
 CreateNextSubTask__25CTaskComplexGoToAttractorFP4CPed = 0x0045A530; // type:func
 CreateFirstSubTask__25CTaskComplexGoToAttractorFP4CPed = 0x0045A5C0; // type:func
 ControlSubTask__25CTaskComplexGoToAttractorFP4CPed = 0x0045A760; // type:func
