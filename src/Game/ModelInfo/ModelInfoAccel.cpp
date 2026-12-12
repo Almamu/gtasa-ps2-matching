@@ -23,24 +23,6 @@ void CModelInfoAccelerator::Init()
     strcpy(m_FileName, "");
 }
 
-bool CModelInfoAccelerator::GetModelInfoIdFile()
-{
-    s_native fd = CFileMgr::OpenFile(m_FileName, "rb");
-
-    m_bFileFound = (fd > 0);
-
-    AllocModelInfoIds();
-
-    if (m_bFileFound)
-    {
-        int32 sizeRead = NUM_MODEL_INFO_IDS * sizeof(uint16);  // libGTASA's DWARF (66, const 41100)
-        CFileMgr::Read(fd, (char *)m_pArrayModelInfoIds, sizeRead);
-        CFileMgr::CloseFile(fd);
-    }
-
-    return m_bFileFound;
-}
-
 void CModelInfoAccelerator::EndOfLoadPhase()
 {
     if (!m_bFileFound)
@@ -71,14 +53,14 @@ uint16 CModelInfoAccelerator::GetNextModelInfoId()
     return id;
 }
 
-void CModelInfoAccelerator::AllocModelInfoIds()
+inline void CModelInfoAccelerator::AllocModelInfoIds()
 {
     m_pArrayModelInfoIds = new uint16[NUM_MODEL_INFO_IDS];
 
     memset(m_pArrayModelInfoIds, 0, NUM_MODEL_INFO_IDS * sizeof(uint16));
 }
 
-void CModelInfoAccelerator::FreeModelInfoIds()
+inline void CModelInfoAccelerator::FreeModelInfoIds()
 {
     delete[] m_pArrayModelInfoIds;
     m_pArrayModelInfoIds = NULL;
@@ -97,12 +79,29 @@ void CModelInfoAccelerator::GetEntry(CBaseModelInfo **ppModelInfo, int32 *pIndex
 void CModelInfoAccelerator::Begin(char *pFileName)
 {
     strcpy(m_FileName, pFileName);
-
     if (!m_bHasRun)
-        GetModelInfoIdFile();
+    {
+        s_native fd = CFileMgr::OpenFile(m_FileName, "r");
+        m_bFileFound = fd > 0;
+        if (m_bFileFound)
+        {
+            AllocModelInfoIds();
+            if (m_bFileFound)
+            {
+                CFileMgr::Read(fd, (char *)m_pArrayModelInfoIds, NUM_MODEL_INFO_IDS * sizeof(uint16));
+                CFileMgr::CloseFile(fd);
+            }
+        }
+    }
 }
 
-// empty here: Android's writes the file once, through EndOfLoadPhase
+extern CModelInfoAccelerator gModelInfoAccelerator;
 void CModelInfoAccelerator::End(char *pFileName)
 {
+    if (!m_bHasRun)
+    {
+        if (gModelInfoAccelerator.m_bFileFound)
+            gModelInfoAccelerator.FreeModelInfoIds();
+        m_bHasRun = true;
+    }
 }

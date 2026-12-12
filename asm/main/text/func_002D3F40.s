@@ -1977,7 +1977,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5C50 002D5AD0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1D5C54 002D5AD4 3F2E0500 */  dsra32     $a1, $a1, 24
     /* 1D5C58 002D5AD8 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 1D5C5C 002D5ADC 3004160C */  jal        func_005810C0
+    /* 1D5C5C 002D5ADC 3004160C */  jal        GetRadioStationNameKey__12CAudioEngineFScPc
     /* 1D5C60 002D5AE0 8000A627 */   addiu     $a2, $sp, 0x80
     /* 1D5C64 002D5AE4 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D5C68 002D5AE8 0C005214 */  bne        $v0, $s2, .L002D5B1C
@@ -2055,7 +2055,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5D6C 002D5BEC 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1D5D70 002D5BF0 3F2E0500 */  dsra32     $a1, $a1, 24
     /* 1D5D74 002D5BF4 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 1D5D78 002D5BF8 3004160C */  jal        func_005810C0
+    /* 1D5D78 002D5BF8 3004160C */  jal        GetRadioStationNameKey__12CAudioEngineFScPc
     /* 1D5D7C 002D5BFC 7800A627 */   addiu     $a2, $sp, 0x78
     /* 1D5D80 002D5C00 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D5D84 002D5C04 0C005214 */  bne        $v0, $s2, .L002D5C38

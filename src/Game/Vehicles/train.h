@@ -216,5 +216,4 @@ public:
     bool FindSideStationIsOn();
 };
 
-void MarkSurroundingEntitiesForCollisionWithTrain(CVector CenterPoint, float Size, CEntity *pException,
-                                                  bool bOnlyVehicles);
+void MarkSurroundingEntitiesForCollisionWithTrain(CVector CenterPoint, float Size, CEntity *pException);

@@ -797,7 +797,7 @@ glabel func_0051E4D0
     /* 41F1EC 0051F06C 34080046 */  c.lt.s     $f1, $f0
     /* 41F1F0 0051F070 0B000045 */  bc1f       .L0051F0A0
     /* 41F1F4 0051F074 00000000 */   nop
-    /* 41F1F8 0051F078 FC83140C */  jal        func_00520FF0
+    /* 41F1F8 0051F078 FC83140C */  jal        CreateDefendingGroup__9CGangWarsFi
     /* 41F1FC 0051F07C 2D200000 */   daddu     $a0, $zero, $zero
     /* 41F200 0051F080 D7004010 */  beqz       $v0, .L0051F3E0
     /* 41F204 0051F084 00000000 */   nop

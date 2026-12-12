@@ -72,7 +72,7 @@ glabel func_00890840
     /* 2F9C 0089091C B800A58F */  lw         $a1, 0xB8($sp)
     /* 2FA0 00890920 2D204002 */  daddu      $a0, $s2, $zero
     /* 2FA4 00890924 0400068E */  lw         $a2, 0x4($s0)
-    /* 2FA8 00890928 8841220C */  jal        func_00890620
+    /* 2FA8 00890928 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 2FAC 0089092C B400A727 */   addiu     $a3, $sp, 0xB4
     /* 2FB0 00890930 09000010 */  b          .L00890958
     /* 2FB4 00890934 2D904000 */   daddu     $s2, $v0, $zero
@@ -82,7 +82,7 @@ glabel func_00890840
     /* 2FC0 00890940 B800A58F */  lw         $a1, 0xB8($sp)
     /* 2FC4 00890944 2D204002 */  daddu      $a0, $s2, $zero
     /* 2FC8 00890948 2D304000 */  daddu      $a2, $v0, $zero
-    /* 2FCC 0089094C 8841220C */  jal        func_00890620
+    /* 2FCC 0089094C 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 2FD0 00890950 BC00A727 */   addiu     $a3, $sp, 0xBC
     /* 2FD4 00890954 2D904000 */  daddu      $s2, $v0, $zero
   .L00890958:
@@ -206,7 +206,7 @@ glabel func_00890840
     /* 318C 00890B0C B800A58F */  lw         $a1, 0xB8($sp)
     /* 3190 00890B10 2D304000 */  daddu      $a2, $v0, $zero
     /* 3194 00890B14 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3198 00890B18 8841220C */  jal        func_00890620
+    /* 3198 00890B18 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 319C 00890B1C B000A727 */   addiu     $a3, $sp, 0xB0
     /* 31A0 00890B20 8900013C */  lui        $at, %hi(D_00894720)
     /* 31A4 00890B24 2047258C */  lw         $a1, %lo(D_00894720)($at)
@@ -302,7 +302,7 @@ glabel func_00890840
     /* 32F8 00890C78 00000000 */   nop
     /* 32FC 00890C7C B800A58F */  lw         $a1, 0xB8($sp)
     /* 3300 00890C80 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3304 00890C84 8841220C */  jal        func_00890620
+    /* 3304 00890C84 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 3308 00890C88 AC00A727 */   addiu     $a3, $sp, 0xAC
     /* 330C 00890C8C 0A000010 */  b          .L00890CB8
     /* 3310 00890C90 00000000 */   nop
@@ -313,7 +313,7 @@ glabel func_00890840
     /* 3320 00890CA0 B800A58F */  lw         $a1, 0xB8($sp)
     /* 3324 00890CA4 2D304000 */  daddu      $a2, $v0, $zero
     /* 3328 00890CA8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 332C 00890CAC 8841220C */  jal        func_00890620
+    /* 332C 00890CAC 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 3330 00890CB0 AC00A727 */   addiu     $a3, $sp, 0xAC
     /* 3334 00890CB4 00000000 */  nop
   .L00890CB8:
@@ -473,7 +473,7 @@ glabel func_00890840
     /* 3570 00890EF0 3400668E */  lw         $a2, 0x34($s3)
     /* 3574 00890EF4 2D284002 */  daddu      $a1, $s2, $zero
     /* 3578 00890EF8 2D200000 */  daddu      $a0, $zero, $zero
-    /* 357C 00890EFC 8841220C */  jal        func_00890620
+    /* 357C 00890EFC 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 3580 00890F00 B800A727 */   addiu     $a3, $sp, 0xB8
     /* 3584 00890F04 8900013C */  lui        $at, %hi(D_00894730)
     /* 3588 00890F08 2D804000 */  daddu      $s0, $v0, $zero
@@ -486,7 +486,7 @@ glabel func_00890840
     /* 35A4 00890F24 B800A58F */  lw         $a1, 0xB8($sp)
     /* 35A8 00890F28 2D200000 */  daddu      $a0, $zero, $zero
     /* 35AC 00890F2C 3800668E */  lw         $a2, 0x38($s3)
-    /* 35B0 00890F30 8841220C */  jal        func_00890620
+    /* 35B0 00890F30 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 35B4 00890F34 B400A727 */   addiu     $a3, $sp, 0xB4
     /* 35B8 00890F38 2D804000 */  daddu      $s0, $v0, $zero
     /* 35BC 00890F3C 08000012 */  beqz       $s0, .L00890F60
@@ -502,7 +502,7 @@ glabel func_00890840
     /* 35E0 00890F60 B400A58F */  lw         $a1, 0xB4($sp)
     /* 35E4 00890F64 3C00668E */  lw         $a2, 0x3C($s3)
     /* 35E8 00890F68 2D200000 */  daddu      $a0, $zero, $zero
-    /* 35EC 00890F6C 8841220C */  jal        func_00890620
+    /* 35EC 00890F6C 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 35F0 00890F70 B800A727 */   addiu     $a3, $sp, 0xB8
     /* 35F4 00890F74 2D804000 */  daddu      $s0, $v0, $zero
     /* 35F8 00890F78 07000012 */  beqz       $s0, .L00890F98
@@ -517,7 +517,7 @@ glabel func_00890840
     /* 3618 00890F98 B800A58F */  lw         $a1, 0xB8($sp)
     /* 361C 00890F9C 4000668E */  lw         $a2, 0x40($s3)
     /* 3620 00890FA0 2D200000 */  daddu      $a0, $zero, $zero
-    /* 3624 00890FA4 8841220C */  jal        func_00890620
+    /* 3624 00890FA4 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 3628 00890FA8 B400A727 */   addiu     $a3, $sp, 0xB4
     /* 362C 00890FAC 2D804000 */  daddu      $s0, $v0, $zero
     /* 3630 00890FB0 07000012 */  beqz       $s0, .L00890FD0
@@ -532,7 +532,7 @@ glabel func_00890840
     /* 3650 00890FD0 4400668E */  lw         $a2, 0x44($s3)
     /* 3654 00890FD4 B400A58F */  lw         $a1, 0xB4($sp)
     /* 3658 00890FD8 2D200000 */  daddu      $a0, $zero, $zero
-    /* 365C 00890FDC 8841220C */  jal        func_00890620
+    /* 365C 00890FDC 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 3660 00890FE0 B800A727 */   addiu     $a3, $sp, 0xB8
     /* 3664 00890FE4 2D804000 */  daddu      $s0, $v0, $zero
     /* 3668 00890FE8 07000012 */  beqz       $s0, .L00891008
@@ -547,7 +547,7 @@ glabel func_00890840
     /* 3688 00891008 B800A58F */  lw         $a1, 0xB8($sp)
     /* 368C 0089100C 2D200000 */  daddu      $a0, $zero, $zero
     /* 3690 00891010 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3694 00891014 8841220C */  jal        func_00890620
+    /* 3694 00891014 8841220C */  jal        PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi
     /* 3698 00891018 B400A727 */   addiu     $a3, $sp, 0xB4
     /* 369C 0089101C 2D804000 */  daddu      $s0, $v0, $zero
     /* 36A0 00891020 07000012 */  beqz       $s0, .L00891040

@@ -446,8 +446,7 @@ void CTrain::FindCoorsFromPositionOnTrack(float Position, Int32 Track, CVector *
     }
 }
 
-void MarkSurroundingEntitiesForCollisionWithTrain(CVector CenterPoint, float Size, CEntity *pException,
-                                                  bool bOnlyVehicles)
+void MarkSurroundingEntitiesForCollisionWithTrain(CVector CenterPoint, float Size, CEntity *pException)
 {
     float MinX, MaxX, MinY, MaxY;
     Int32 nTop, nRight, nBottom, nLeft;
@@ -471,11 +470,8 @@ void MarkSurroundingEntitiesForCollisionWithTrain(CVector CenterPoint, float Siz
         {
             CRepeatSector &sector = CWorld::GetRepeatSector(LoopX, LoopY);
             TrainHitStuff(sector.GetOverlapVehiclePtrList(), pException);
-            if (!bOnlyVehicles)
-            {
-                TrainHitStuff(sector.GetOverlapPedPtrList(), pException);
-                TrainHitStuff(sector.GetOverlapObjectPtrList(), pException);
-            }
+            TrainHitStuff(sector.GetOverlapPedPtrList(), pException);
+            TrainHitStuff(sector.GetOverlapObjectPtrList(), pException);
         }
     }
 }
@@ -2133,7 +2129,7 @@ void CTrain::ProcessControl()
             GetPosition() +
             GetMatrix().GetForward() * CModelInfo::GetModelInfo(m_nModelIndex)->GetColModel().GetBoundBox().m_vecMax.y;
         vecFrontPos += m_vecMoveSpeed * CTimer::GetTimeStep();
-        MarkSurroundingEntitiesForCollisionWithTrain(vecFrontPos, 3.0f, this, false);
+        MarkSurroundingEntitiesForCollisionWithTrain(vecFrontPos, 3.0f, this);
     }
 
     if (!m_nVehicleFlags.bWarnedPeds)

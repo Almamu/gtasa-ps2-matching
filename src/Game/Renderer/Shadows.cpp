@@ -2228,9 +2228,8 @@ void CShadows::CalcPedShadowValues(CVector UnitVecToLight, float *pShadowFrontX,
     *pShadowFrontX = -UnitVecToLight.x;
     *pShadowFrontY = -UnitVecToLight.y;
     const float Length = CMaths::Sqrt(*pShadowFrontX * *pShadowFrontX + *pShadowFrontY * *pShadowFrontY);
-    float Mult = (Length + 1.0f) / Length;
-    *pShadowFrontX *= Mult;
-    *pShadowFrontY *= Mult;
+    *pShadowFrontX *= (1.0f + Length) / Length;
+    *pShadowFrontY *= (1.0f + Length) / Length;
     *pShadowSideX = -UnitVecToLight.y / Length;
     *pShadowSideY = UnitVecToLight.x / Length;
     *pShadowDisplacementX = -UnitVecToLight.x;
@@ -2250,10 +2249,17 @@ void CShadows::RenderExtraPlayerShadows()
         return;
 
     CVehicle *pVeh = FindPlayerVehicle();
-    if (!pVeh || pVeh->GetModelIndex() == MODEL_RCBANDIT || pVeh->GetVehicleAppearance() == APR_BIKE)
+    if (!pVeh)
         return;
-    if (pVeh->GetBaseVehicleType() == VEHICLE_TYPE_BIKE || pVeh->GetBaseVehicleType() == VEHICLE_TYPE_FAKE_PLANE ||
-        pVeh->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
+    if (pVeh->GetModelIndex() == MODEL_RCBANDIT)
+        return;
+    if (pVeh->GetVehicleAppearance() == APR_BIKE)
+        return;
+    if (pVeh->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
+        return;
+    if (pVeh->GetBaseVehicleType() == VEHICLE_TYPE_FAKE_PLANE)
+        return;
+    if (pVeh->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
         return;
 
     for (int32 Light = 0; Light < CPointLights::NumLights; Light++)
@@ -2304,8 +2310,8 @@ void CShadows::RenderExtraPlayerShadows()
                         StoreShadowToBeRendered(SHAD_TYPE_DARK, gpShadowCarTex, &ShadowPos,
                                                 (ShadowLength * 0.5f) * pVeh->GetMatrix().GetForward().x,
                                                 (ShadowLength * 0.5f) * pVeh->GetMatrix().GetForward().y,
-                                                -(ShadowWidth * 0.5f) * pVeh->GetMatrix().GetRight().x,
-                                                -(ShadowWidth * 0.5f) * pVeh->GetMatrix().GetRight().y, Darkness, 0, 0,
+                                                (ShadowWidth * 0.5f) * -pVeh->GetMatrix().GetRight().x,
+                                                (ShadowWidth * 0.5f) * -pVeh->GetMatrix().GetRight().y, Darkness, 0, 0,
                                                 0, 4.5f, false, 1.0f, NULL, false);
                     }
                 }
