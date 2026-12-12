@@ -1508,17 +1508,8 @@ void CStreaming::ForceLayerToRead(int32 layer)
     gForcedLayer = layer;
 }
 
-// pToLoad is the DWARF's (a CStreamingInfo * with no location; Android's text declares it unused). Where the original
-// used it is a guess read off the registers: the original keeps &ms_aInfoForModel[index] in ebp only for the status
-// store, RemoveFromList's this and the ClearFlag store, and reads the rest through index * 20 in ebx, so pToLoad is set
-// just before SetStatus and used for those three (SetStatus and one of the other two through it match too; reading
-// IsFlagSet or GetNextModelOnCd through it, or setting it at the loop's top, doesn't). Without it cl swaps ebx and ebp, and the fill's reload of i then
-// moves the breaks' block after the anim test (solo5's and free1's readings). The original stores loadSize before
-// loadStart. PC's code has checks Android's doesn't (the TXD's IsTxdUsedByRequestedModels in the first loop, the model's TXD status,
-// the aIndex stores), and ms_streamingBufferSize is signed, as in Android
 void CStreaming::RequestModelStream(int32 ch)
 {
-    CStreamingInfo *pToLoad;
     uint32 startPosn;
     uint32 posn, size;
     int32 index;
@@ -1527,133 +1518,147 @@ void CStreaming::RequestModelStream(int32 ch)
     int32 cdPosn = CdStreamGetLastPosn();
     bool bIsLoadingPed = false;
     bool bIsLoadingLargeFile = false;
-    // bOnHardDrive and bCopyToHardDrive are unused: libGTASA's DWARF (2589/2590, const 0)
-    bool bOnHardDrive = false;
-    bool bCopyToHardDrive = false;
-    int32 aIndex[NUM_STREAMING_CHANNEL_MODELS];
-    int32 numIndex = 0;
+
+    // A forced read translates the last sector to the requested DVD layer (0x002C3590).
+    if (gbForceLayerRead && CFileMgr::IsDVDDualLayer())
+    {
+        if (cdPosn > CFileMgr::GetDVDLayer1Start() && gForcedLayer == 0)
+            cdPosn -= CFileMgr::GetDVDLayer1Start();
+        else if (cdPosn < CFileMgr::GetDVDLayer1Start() && gForcedLayer == 1)
+            cdPosn += CFileMgr::GetDVDLayer1Start();
+    }
+
+    ms_files[gGta3ImageIndex].m_lsn = GetCdImageOffset(cdPosn);
+    if (CFileMgr::IsDVDDualLayer() && cdPosn < CFileMgr::GetDVDLayer1Start())
+        ms_files[gGtaIntImageIndex].m_lsn = ms_interiorImageOffsets[1];
+    else
+        ms_files[gGtaIntImageIndex].m_lsn = ms_interiorImageOffsets[0];
 
     index = GetNextFileOnCd(cdPosn, true);
-    if (index == -1)
-        return;
-
-    while (!ms_aInfoForModel[index].IsFlagSet(STRFLAG_DONTDELETE | STRFLAG_MISSION_REQUIRED |
-                                              STRFLAG_FORCE_LOAD) &&
-           (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL && !IsTxdUsedByRequestedModels(index - RESOURCE_ID_TXD) ||
-            index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR &&
-                !AreAnimsUsedByRequestedModels(index - RESOURCE_ID_IFP)))
+    CStreamingInfo *pToLoad;
+    if (index != -1)
     {
-        RemoveModel(index);
-        ms_aInfoForModel[index].GetCdPosnAndSize(startPosn, size);
-        index = GetNextFileOnCd(startPosn + size, true);
-        if (index == -1)
-            return;
-    }
-
-    if (index == -1)
-        return;
-
-    ms_aInfoForModel[index].GetCdPosnAndSize(startPosn, size);
-
-    if (size > ms_streamingBufferSize)
-    {
-        if (ch == 1 || ms_channel[1].status != STATUS_IDLE)
-            return;
-        ms_bLoadingBigModel = true;
-    }
-
-    for (i = 0; i < NUM_STREAMING_CHANNEL_MODELS && index != -1; i++)
-    {
-        if (ms_aInfoForModel[index].GetStatus() != STRINFO_LOADREQUESTED)
-            break;
-
-        ms_aInfoForModel[index].GetCdPosnAndSize(posn, size);
-
-        if (ms_numPriorityRequests != 0 && !ms_aInfoForModel[index].IsFlagSet(STRFLAG_PRIORITY_LOAD))
-            break;
-
-        if (index < RESOURCE_ID_TXD)
+        while (!(pToLoad = &ms_aInfoForModel[index])
+                    ->IsFlagSet(STRFLAG_DONTDELETE | STRFLAG_MISSION_REQUIRED | STRFLAG_FORCE_LOAD) &&
+               (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL && !IsTxdUsedByRequestedModels(index - RESOURCE_ID_TXD) ||
+                index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR &&
+                    !AreAnimsUsedByRequestedModels(index - RESOURCE_ID_IFP)))
         {
-            CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(index);
-            if (bIsLoadingPed && pModelInfo->GetModelType() == MI_TYPE_PED)
+            RemoveModel(index);
+            pToLoad->GetCdPosnAndSize(startPosn, size);
+            index = GetNextFileOnCd(startPosn + size, true);
+            if (index == -1)
                 break;
-            if (bIsLoadingLargeFile && pModelInfo->GetModelType() == MI_TYPE_VEHICLE)
+        }
+    }
+
+    if (index != -1)
+    {
+        ms_aInfoForModel[index].GetCdPosnAndSize(startPosn, size);
+
+        if (size > ms_streamingBufferSize)
+        {
+            if (ch == 1 || ms_channel[1].status != STATUS_IDLE)
+                return;
+            ms_bLoadingBigModel = true;
+        }
+
+        for (i = 0; i < NUM_STREAMING_CHANNEL_MODELS; i++)
+        {
+            if (index == -1)
+                break;
+            pToLoad = &ms_aInfoForModel[index];
+            uint8 &flags = pToLoad->m_flags;
+            if ((flags & STRINFO_STATUS_MASK) != STRINFO_LOADREQUESTED)
                 break;
 
-            int32 txd = pModelInfo->GetTexDictionary() + RESOURCE_ID_TXD;
-            if (ms_aInfoForModel[txd].GetStatus() != STRINFO_LOADED &&
-                ms_aInfoForModel[txd].GetStatus() != STRINFO_LOADING)
+            pToLoad->GetCdPosnAndSize(posn, size);
+
+            if (ms_numPriorityRequests != 0 && (uint8)(flags & STRFLAG_PRIORITY_LOAD) == 0)
                 break;
 
-            int32 animIndex = pModelInfo->GetAnimFileIndex();
-            if (animIndex != -1)
+            if (index < RESOURCE_ID_TXD)
             {
-                animIndex += RESOURCE_ID_IFP;
-                if (ms_aInfoForModel[animIndex].GetStatus() != STRINFO_LOADED &&
-                    ms_aInfoForModel[animIndex].GetStatus() != STRINFO_LOADING)
+                CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(index);
+                if (bIsLoadingPed && pModelInfo->GetModelType() == MI_TYPE_PED)
+                    break;
+                if (bIsLoadingLargeFile && pModelInfo->GetModelType() == MI_TYPE_VEHICLE)
+                    break;
+
+                int32 txd = pModelInfo->GetTexDictionary() + RESOURCE_ID_TXD;
+                if (ms_aInfoForModel[txd].GetStatus() != STRINFO_LOADED &&
+                    ms_aInfoForModel[txd].GetStatus() != STRINFO_LOADING)
+                    break;
+
+                int32 animIndex = pModelInfo->GetAnimFileIndex();
+                if (animIndex != -1)
+                {
+                    animIndex += RESOURCE_ID_IFP;
+                    if (ms_aInfoForModel[animIndex].GetStatus() != STRINFO_LOADED &&
+                        ms_aInfoForModel[animIndex].GetStatus() != STRINFO_LOADING)
+                        break;
+                }
+            }
+            else if (index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR)
+            {
+                if (CCutsceneMgr::IsCutsceneProcessing() || ms_aInfoForModel[MODEL_MALE01].GetStatus() != STRINFO_LOADED)
                     break;
             }
-        }
-        else if (index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR)
-        {
-            if (CCutsceneMgr::IsCutsceneProcessing() || ms_aInfoForModel[MODEL_MALE01].GetStatus() != STRINFO_LOADED)
+            else if (bIsLoadingLargeFile && size > STREAMING_LARGE_FILE_SECTORS)
                 break;
-        }
-        else if (bIsLoadingLargeFile && size > STREAMING_LARGE_FILE_SECTORS)
-            break;
 
-        ms_channel[ch].currentLoading[i] = index;
-        ms_channel[ch].bufferOffset[i] = totalSize;
+            ms_channel[ch].currentLoading[i] = index;
+            ms_channel[ch].bufferOffset[i] = totalSize;
 
-        totalSize += size;
+            totalSize += size;
 
-        if (totalSize > ms_streamingBufferSize && i > 0)
-        {
-            totalSize -= size;
-            break;
-        }
+            if (totalSize > ms_streamingBufferSize && i > 0)
+            {
+                totalSize -= size;
+                break;
+            }
 
-        aIndex[numIndex++] = index;
+            if (index < RESOURCE_ID_TXD)
+            {
+                if (CModelInfo::GetModelInfo(index)->GetModelType() == MI_TYPE_PED)
+                    bIsLoadingPed = true;
+                if (CModelInfo::GetModelInfo(index)->GetModelType() == MI_TYPE_VEHICLE)
+                    bIsLoadingLargeFile = true;
+            }
+            else
+            {
+                if (size > STREAMING_LARGE_FILE_SECTORS)
+                    bIsLoadingLargeFile = true;
+            }
 
-        if (index < RESOURCE_ID_TXD)
-        {
-            if (CModelInfo::GetModelInfo(index)->GetModelType() == MI_TYPE_PED)
-                bIsLoadingPed = true;
-            if (CModelInfo::GetModelInfo(index)->GetModelType() == MI_TYPE_VEHICLE)
-                bIsLoadingLargeFile = true;
-        }
-        else
-        {
-            if (size > STREAMING_LARGE_FILE_SECTORS)
-                bIsLoadingLargeFile = true;
-        }
+            pToLoad->SetStatus(STRINFO_LOADING);
+            pToLoad->RemoveFromList();
+            ms_numModelsRequested--;
+            if ((uint8)(flags & STRFLAG_PRIORITY_LOAD) != 0)
+            {
+                flags &= ~STRFLAG_PRIORITY_LOAD;
+                ms_numPriorityRequests--;
+            }
 
-        pToLoad = &ms_aInfoForModel[index];
-        pToLoad->SetStatus(STRINFO_LOADING);
-        pToLoad->RemoveFromList();
-        ms_numModelsRequested--;
-        if (ms_aInfoForModel[index].IsFlagSet(STRFLAG_PRIORITY_LOAD))
-        {
-            pToLoad->ClearFlag(STRFLAG_PRIORITY_LOAD);
-            ms_numPriorityRequests--;
+            index = pToLoad->GetNextModelOnCd();
         }
 
-        index = ms_aInfoForModel[index].GetNextModelOnCd();
+        for (; i < NUM_STREAMING_CHANNEL_MODELS; i++)
+            ms_channel[ch].currentLoading[i] = -1;
+
+        // Synchronize the destination cache range before starting the CD read (0x002C3BD0).
+        SyncDCache(ms_pStreamingBuffer[ch], ms_pStreamingBuffer[ch] + totalSize * CDSTREAM_SECTOR_SIZE);
+        CdStreamRead(ch, ms_pStreamingBuffer[ch], startPosn, totalSize);
+
+        ms_channel[ch].status = STATUS_LOADING;
+        ms_channel[ch].loadTime = 0;
+        ms_channel[ch].loadSize = totalSize;
+        ms_channel[ch].loadStart = startPosn;
+        ms_channel[ch].attempts = 0;
+
+        if (gbForceLayerRead)
+            gbForceLayerRead = false;
     }
-
-    for (; i < NUM_STREAMING_CHANNEL_MODELS; i++)
-        ms_channel[ch].currentLoading[i] = -1;
-
-    CdStreamRead(ch, ms_pStreamingBuffer[ch], startPosn, totalSize);
-
-    ms_channel[ch].status = STATUS_LOADING;
-    ms_channel[ch].loadTime = 0;
-    ms_channel[ch].loadSize = totalSize;
-    ms_channel[ch].loadStart = startPosn;
-    ms_channel[ch].attempts = 0;
-
-    if (gbForceLayerRead)
-        gbForceLayerRead = false;
 }
 
 void CStreaming::LoadRequestedModels()
