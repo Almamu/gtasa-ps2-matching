@@ -282,7 +282,7 @@ glabel RenderFontBuffer__5CFontFv
     /* 1A6608 002A6488 E0FF6224 */  addiu      $v0, $v1, -0x20
     /* 1A660C 002A648C 0600A010 */  beqz       $a1, .L002A64A8
     /* 1A6610 002A6490 FF005430 */   andi      $s4, $v0, 0xFF
-    /* 1A6614 002A6494 C8A10A0C */  jal        func_002A8720
+    /* 1A6614 002A6494 C8A10A0C */  jal        FindSubFontCharacter__5CFontFUcUc
     /* 1A6618 002A6498 2D208002 */   daddu     $a0, $s4, $zero
     /* 1A661C 002A649C 08000010 */  b          .L002A64C0
     /* 1A6620 002A64A0 FF005430 */   andi      $s4, $v0, 0xFF

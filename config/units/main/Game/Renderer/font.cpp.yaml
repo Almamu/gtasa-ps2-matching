@@ -2,6 +2,7 @@ src: src/Game/Renderer/font.cpp
 matched:
 - AsciiToGxtChar__FPCcPc
 - FilterOutTokensFromString__5CFontFPc
+- FindSubFontCharacter__5CFontFUcUc
 - GetNextSpace__5CFontFPc
 - GetNumberLines__5CFontFffPc
 - GetTextRect__5CFontFP5CRectffPc

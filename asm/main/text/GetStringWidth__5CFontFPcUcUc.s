@@ -230,7 +230,7 @@ glabel GetStringWidth__5CFontFPcUcUc
     /* 1A7E24 002A7CA4 45242590 */  lbu        $a1, %lo(D_007C2445)($at)
     /* 1A7E28 002A7CA8 0500A010 */  beqz       $a1, .L002A7CC0
     /* 1A7E2C 002A7CAC 00000000 */   nop
-    /* 1A7E30 002A7CB0 C8A10A0C */  jal        func_002A8720
+    /* 1A7E30 002A7CB0 C8A10A0C */  jal        FindSubFontCharacter__5CFontFUcUc
     /* 1A7E34 002A7CB4 00000000 */   nop
     /* 1A7E38 002A7CB8 FF004430 */  andi       $a0, $v0, 0xFF
     /* 1A7E3C 002A7CBC 00000000 */  nop
@@ -353,7 +353,7 @@ glabel GetStringWidth__5CFontFPcUcUc
   .L002A7E60:
     /* 1A7FE0 002A7E60 0500A010 */  beqz       $a1, .L002A7E78
     /* 1A7FE4 002A7E64 00000000 */   nop
-    /* 1A7FE8 002A7E68 C8A10A0C */  jal        func_002A8720
+    /* 1A7FE8 002A7E68 C8A10A0C */  jal        FindSubFontCharacter__5CFontFUcUc
     /* 1A7FEC 002A7E6C 00000000 */   nop
     /* 1A7FF0 002A7E70 FF004430 */  andi       $a0, $v0, 0xFF
     /* 1A7FF4 002A7E74 00000000 */  nop
