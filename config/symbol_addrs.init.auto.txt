@@ -166,6 +166,7 @@ Initialise__20CAEScriptAudioEntityFv = 0x008A1960; // type:func
 Initialise__23CAECollisionAudioEntityFv = 0x008A19B0; // type:func
 StaticInitialise__27CAEPoliceScannerAudioEntityFv = 0x008A1A60; // type:func
 D_008A1F90 = 0x008A1F90;
+D_008A2EC0 = 0x008A2EC0;
 D_008A2F70 = 0x008A2F70;
 D_008A3020 = 0x008A3020;
 D_008A3230 = 0x008A3230;

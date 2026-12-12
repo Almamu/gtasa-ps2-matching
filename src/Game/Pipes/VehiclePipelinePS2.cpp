@@ -2,7 +2,9 @@
 // material setup are written yet, the car pipeline's (CarFXRenderer.cpp's 510250, 510300) for its own pipelines
 #include "CarFXRenderer.h"
 #include "../RwStuff/PS2PDSPipeline.h"
+#include "../RwStuff/PS2MaterialPipeline.h"
 #include <rpadc.h>
+#include <string.h>
 
 RxPipeline *CVehiclePipelinePS2::ObjPipeline;
 RxPipeline *CVehiclePipelinePS2::MatPipeline;
@@ -10,7 +12,45 @@ RxPipeline *CVehiclePipelinePS2::MatPipeline;
 static const RwUInt32 VEHICLE_PDS_PIPELINE_ID = 0x53F20084;
 static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
 
-RxPipeline *CreateVehicleMaterialPipeline();  // 0x0089D640, name invented
+extern PS2MaterialCluster D_00864640;
+extern PS2MaterialCluster D_00864650;
+extern PS2MaterialCluster D_00864660;
+extern PS2MaterialCluster D_00864670;
+extern const RwUInt32 D_008A2EC0[];
+extern const RwUInt32 vu_005DA980[];
+extern const RwUInt32 *D_00627320[];
+
+static const RwUInt32 VEHICLE_MATERIAL_PIPELINE_ID = 0x53F20085;
+static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
+
+RxPipeline *CreateVehicleMaterialPipeline()
+{
+    D_00627320[0] = vu_005DA980;
+    D_00627320[1] = vu_005DA980;
+    D_00627320[2] = vu_005DA980;
+
+    memcpy(&D_00864640, &D_00601590, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00864640, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
+
+    memcpy(&D_00864650, &D_006015A0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00864650, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
+
+    memcpy(&D_00864660, &D_006015B0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00864660, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED), 16);
+
+    memcpy(&D_00864670, &D_006015C0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00864670, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
+
+    PS2PipelineRegistration registration;
+    registration.pDefinition = D_008A2EC0;
+    registration.materialPipelineId = 0;
+    registration.pipelineId = VEHICLE_MATERIAL_PIPELINE_ID;
+    registration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
+    registration.pPipeline = NULL;
+    RegisterPS2Pipeline(&registration);
+    return GetPS2Pipeline(VEHICLE_MATERIAL_PIPELINE_ID);
+}
+
 extern "C" RwBool RxPS2AllDefaultAtomicSetup(rwPS2AllPipeData *pData,
     RwMatrix **ppViewMatrix);  // 0x00392368, name invented
 static inline RxPipeline *CreateVehicleAtomicPipeline(RxPipeline *pMaterialPipeline)

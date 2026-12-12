@@ -26,7 +26,7 @@ dlabel __vt__6CPlane
     /* 55C930 0065C7B0 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55C934 0065C7B4 10811600 */ .word SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb
     /* 55C938 0065C7B8 00871600 */ .word SpecialEntityCalcCollisionSteps__8CVehicleFRbRb
-    /* 55C93C 0065C7BC 30BA3100 */ .word func_0031BA30
+    /* 55C93C 0065C7BC 30BA3100 */ .word PreRender__6CPlaneFv
     /* 55C940 0065C7C0 C0D23100 */ .word Render__6CPlaneFv
     /* 55C944 0065C7C4 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55C948 0065C7C8 10092700 */ .word RemoveLighting__8CVehicleFb
@@ -77,7 +77,7 @@ dlabel __vt__6CPlane
     /* 55C9FC 0065C87C 20528900 */ .word 0x00895220
     /* 55CA00 0065C880 F0D71400 */ .word ProcessAI__11CAutomobileFRUi
     /* 55CA04 0065C884 F0001500 */ .word ResetSuspension__11CAutomobileFv
-    /* 55CA08 0065C888 20AA3100 */ .word func_0031AA20
+    /* 55CA08 0065C888 20AA3100 */ .word ProcessFlyingCarStuff__6CPlaneFv
     /* 55CA0C 0065C88C 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
     /* 55CA10 0065C890 B0C11500 */ .word ProcessSuspension__11CAutomobileFv
     /* 55CA14 0065C894 00000000 */ .word 0x00000000

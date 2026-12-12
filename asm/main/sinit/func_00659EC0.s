@@ -11,10 +11,10 @@ nonmatching func_00659EC0, 0x24
 
 glabel func_00659EC0
     /* 55A040 00659EC0 8200043C */  lui        $a0, %hi(aGlassPanes__6CGlass)
-    /* 55A044 00659EC4 3200053C */  lui        $a1, %hi(func_00322840)
+    /* 55A044 00659EC4 3200053C */  lui        $a1, %hi(__ct__17CFallingGlassPaneFv)
     /* 55A048 00659EC8 3200063C */  lui        $a2, %hi(__dt__17CFallingGlassPaneFv)
     /* 55A04C 00659ECC 60318424 */  addiu      $a0, $a0, %lo(aGlassPanes__6CGlass)
-    /* 55A050 00659ED0 4028A524 */  addiu      $a1, $a1, %lo(func_00322840)
+    /* 55A050 00659ED0 4028A524 */  addiu      $a1, $a1, %lo(__ct__17CFallingGlassPaneFv)
     /* 55A054 00659ED4 E027C624 */  addiu      $a2, $a2, %lo(__dt__17CFallingGlassPaneFv)
     /* 55A058 00659ED8 70000724 */  addiu      $a3, $zero, 0x70
     /* 55A05C 00659EDC 18591508 */  j          __construct_array

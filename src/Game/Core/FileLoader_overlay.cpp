@@ -264,7 +264,7 @@ void CFileLoader::LoadObjectTypes(const char *pFilename)
     int32 index;
 
     s_native id;
-    id = CFileMgr::OpenFile(pFilename, "rb");
+    id = CFileMgr::OpenFile(pFilename, "r");
 
     char strFilename[255];
     strcpy(strFilename, pFilename);
@@ -364,7 +364,9 @@ void CFileLoader::LoadObjectTypes(const char *pFilename)
         }
     }
 
-    CFileMgr::CloseFile(id);
+    // TODO(#557): Recover the original close handling that emitted the error sentinel.
+    if (CFileMgr::CloseFile(id) == -1)
+        return;
 }
 
 void CFileLoader::ReloadObjectTypes(const char *pFilename)
@@ -2666,7 +2668,7 @@ Int32 CPopulation::FindPedRaceFromName(char *NameString)
     return RACE_UNKNOWN;
 }
 
-void CStreaming::Init2()
+inline void CStreaming::Init2()
 {
     int32 i;
 
@@ -2681,18 +2683,30 @@ void CStreaming::Init2()
     ms_pStartRequestedList = &ms_aInfoForModel[RESOURCE_ID_LISTS + 2];
     ms_pEndRequestedList = &ms_aInfoForModel[RESOURCE_ID_LISTS + 3];
 
-    ms_pStartLoadedList->m_nextIndex = RESOURCE_ID_LISTS + 1;
+    ms_pStartLoadedList->m_nextIndex = ms_pEndLoadedList - ms_aInfoForModel;
     ms_pStartLoadedList->m_prevIndex = -1;
     ms_pEndLoadedList->m_nextIndex = -1;
-    ms_pEndLoadedList->m_prevIndex = RESOURCE_ID_LISTS;
+    ms_pEndLoadedList->m_prevIndex = ms_pStartLoadedList - ms_aInfoForModel;
 
-    ms_pStartRequestedList->m_nextIndex = RESOURCE_ID_LISTS + 3;
+    ms_pStartRequestedList->m_nextIndex = ms_pEndRequestedList - ms_aInfoForModel;
     ms_pStartRequestedList->m_prevIndex = -1;
     ms_pEndRequestedList->m_nextIndex = -1;
-    ms_pEndRequestedList->m_prevIndex = RESOURCE_ID_LISTS + 2;
+    ms_pEndRequestedList->m_prevIndex = ms_pStartRequestedList - ms_aInfoForModel;
 
+    ms_channel[0].status = STATUS_IDLE;
+    ms_channel[1].status = STATUS_IDLE;
+
+    ms_bEnableRequestListPurge = true;
     ms_oldSectorX = 0;
     ms_oldSectorY = 0;
+
+    ms_streamingBufferSize = 0;
+    ms_disableStreaming = false;
+    ms_memoryUsed = 0;
+    ms_channelError = -1;
+    ms_bLoadingBigModel = false;
+    m_bStreamHarvesterModelsThisFrame = false;
+    m_bHarvesterModelsRequested = false;
 
     // the models CModelInfo::Initialise adds itself (MODELID_CAR_DOOR to MODELID_BODYPART_2) are always loaded
     ms_aInfoForModel[MODELID_CAR_DOOR].SetStatus(STRINFO_LOADED);
@@ -2703,18 +2717,6 @@ void CStreaming::Init2()
     ms_aInfoForModel[MODELID_CAR_WHEEL].SetStatus(STRINFO_LOADED);
     ms_aInfoForModel[MODELID_BODYPART_1].SetStatus(STRINFO_LOADED);
     ms_aInfoForModel[MODELID_BODYPART_2].SetStatus(STRINFO_LOADED);
-
-    ms_streamingBufferSize = 0;
-    ms_disableStreaming = false;
-    ms_memoryUsed = 0;
-    ms_channelError = -1;
-    ms_bLoadingBigModel = false;
-    ms_bEnableRequestListPurge = true;
-    m_bStreamHarvesterModelsThisFrame = false;
-    m_bHarvesterModelsRequested = false;
-
-    ms_channel[0].status = STATUS_IDLE;
-    ms_channel[1].status = STATUS_IDLE;
 
     for (i = 0; i < NUM_STREAMING_CHANNEL_MODELS; i++)
     {
@@ -2740,7 +2742,10 @@ void CStreaming::Init2()
     for (i = 0; i < TXDSTORE_SIZE; i++)
     {
         if (CTxdStore::IsValidSlot(i) && CTxdStore::GetTxd(i))
-            ms_aInfoForModel[i + RESOURCE_ID_TXD].SetStatus(STRINFO_LOADED);
+        {
+            ms_aInfoForModel[i + RESOURCE_ID_TXD].m_flags &= ~STRINFO_STATUS_MASK;
+            ms_aInfoForModel[i + RESOURCE_ID_TXD].m_flags |= STRINFO_LOADED;
+        }
     }
 
     ms_vehiclesLoaded.Clear();
@@ -2752,7 +2757,7 @@ void CStreaming::Init2()
     for (i = 0; i < POPCYCLE_TYPEGROUPS; i++)
         ms_NextPedToLoadFromGroup[i] = 0;
 
-    ms_pExtraObjectsDir = new CDirectory(EXTRA_OBJECTS_DIR_SIZE);
+    ms_pExtraObjectsDir = new CDirectory(390);
     ms_currentZoneType = -1;
     ms_loadedGangs = 0;
     ms_lastCullZone = -1;
@@ -2760,18 +2765,17 @@ void CStreaming::Init2()
 
     CTheScripts::StreamedScripts.Initialise();
 
+    gModelInfoAccelerator.Begin("MODELS\\MINFO.BIN");
     LoadCdDirectory();
+    gModelInfoAccelerator.End("MODELS\\MINFO.BIN");
 
     if (ms_streamingBufferSize & 1)
         ms_streamingBufferSize++;
 
     // two buffers (one per channel) of half the largest file's sectors each, rounded up to even; sectors are 2048 bytes
-    ms_pStreamingBuffer[0] = (char *)CMemoryMgr::MallocAlign(ms_streamingBufferSize * CDSTREAM_SECTOR_SIZE, CDSTREAM_SECTOR_SIZE, 0);
+    ms_pStreamingBuffer[0] = (char *)CMemoryMgr::MallocAlign(ms_streamingBufferSize * CDSTREAM_SECTOR_SIZE, 64, 0);
     ms_streamingBufferSize /= 2;
     ms_pStreamingBuffer[1] = ms_pStreamingBuffer[0] + ms_streamingBufferSize * CDSTREAM_SECTOR_SIZE;
-
-    ms_memoryAvailable = STREAMING_DEFAULT_MEMORY;
-    desiredNumVehiclesLoaded = STREAMING_DEFAULT_VEHICLES_LOADED;
 
     ms_rwObjectInstances.Init(NUM_RW_OBJECT_INSTANCES);
 

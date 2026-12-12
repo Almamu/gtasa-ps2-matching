@@ -15,6 +15,10 @@ __ct__13CStoredShadowFv = 0x0011D0D0; // type:func
 
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
+
+// Glass pane and wind modifier array constructors.
+__ct__17CFallingGlassPaneFv = 0x00322840; // type:func
+__ct__13CWindModifierFv = 0x0039F140; // type:func
 InitialisePlatform__Fv = 0x00245820; // type:func
 
 // CWaterLevel startup constructs the render queue and water vertex arrays.
@@ -27,6 +31,18 @@ RenderQueuedFlatWaterTriangle__Fii7CRenParii7CRenParii7CRenPari = 0x001849D0; //
 RenderQueuedDetailedWaterRectangle__Fiiii7CRenPar7CRenPar7CRenPar7CRenPariiiii = 0x00185390; // type:func (invented name)
 AppEventHandler__F7RsEventPv = 0x002473B0; // type:func
 exit = 0x0054BAD0; // type:func
+
+// Special-effects startup constructs these arrays.
+__ct__Q210C3dMarkers15directionArrowsFv = 0x002FB0E0; // type:func
+__ct__Q210C3dMarkers13user3dMarkersFv = 0x002FB0F0; // type:func
+__ct__8CLightFxFv = 0x002FB100; // type:func
+__ct__11CCheckpointFv = 0x002FB110; // type:func
+__dt__9C3dMarkerFv = 0x002FB120; // type:func
+__ct__9C3dMarkerFv = 0x002FB180; // type:func
+__ct__10CShinyTextFv = 0x002FB190; // type:func
+__ct__12CBrightLightFv = 0x002FB1A0; // type:func
+__ct__27CRegisteredMotionBlurStreakFv = 0x002FB1B0; // type:func
+__ct__12CBulletTraceFv = 0x002FB1C0; // type:func
 
 // The cover check at 0x0040DDBC calls this helper.
 DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; // type:func
@@ -110,6 +126,7 @@ InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
 // The first virtual weather audio callback at 0x6630A8.
 UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds = 0x00599060; // type:func
+VirtualChannelSoundAllocated__21CAEWeatherAudioEntityFsP8CAESound = 0x005993C0; // type:func
 
 // PS2 weather update and rain particle routines.
 Update__8CWeatherFv = 0x002BC5E0; // type:func
@@ -198,6 +215,9 @@ D_00663DB0 = 0x00663DB0;
 
 // The plane's damage override updates its damaged components and fire effects.
 VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType = 0x0031D340; // type:func
+// The flying-control entry in the retail plane vtable at 0x0065C888.
+ProcessFlyingCarStuff__6CPlaneFv = 0x0031AA20; // type:func
+PreRender__6CPlaneFv = 0x0031BA30; // type:func
 // The plane's input override reads roll, pitch, yaw, throttle and landing gear controls.
 ProcessControlInputs__6CPlaneFUc = 0x0031A0C0; // type:func
 
@@ -385,6 +405,9 @@ __ct__16CWeaponModelInfoFv = 0x0028C310; // type:func
 __ct__22CDamageAtomicModelInfoFv = 0x0028C620; // type:func
 __ct__16CAtomicModelInfoFv = 0x0028C6C0; // type:func
 
+// Skidmark registration is called from tyre rendering. The array initializer at 0x00659BD0 passes the constructor.
+RegisterOne__10CSkidmarksFUiRC7CVectorff13eSkidmarkTypePbf = 0x002D0A70; // type:func
+__ct__15CActiveSkidmarkFv = 0x002D1310; // type:func
 // The streaming code calls this texture-dictionary getter at 0x002C7F28.
 Process__4CCamFv = 0x00201AC0; // type:func
 CreateRwObject__7CEntityFv = 0x0022E7F0; // type:func
@@ -393,6 +416,11 @@ GetTexDictionary__14CBaseModelInfoFv = 0x002C7F50; // type:func
 SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func
 // VehicleRendererPS2.cpp's (called by name in Android's code); too short to find unnamed
 PreRenderUpdate__14CCarFXRendererFv = 0x003C8D10; // type:func
+
+// Vehicle shader texture wrappers and the specular setter they call. Wrapper names inferred.
+SetVehicleEnvironmentTexture__FP10RpMaterialP9RwTexture = 0x003C8FF0; // type:func
+SetVehicleSpecularTexture__FP10RpMaterialP9RwTexture = 0x003C9000; // type:func
+SetFxSpecTexture__24CCustomCarEnvMapPipelineFP10RpMaterialP9RwTexture = 0x00507DF0; // type:func
 
 // Sets ADC flags in the car mesh vertex stream. Name invented.
 SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func
@@ -599,3 +627,8 @@ CreateDebugFont__Fv = 0x00110480; // type:func
 RxPS2AllDefaultAtomicSetup = 0x00392368; // type:func (invented name)
 RegisterPS2Pipeline = 0x003C1838; // type:func (invented name)
 GetPS2Pipeline = 0x003C1888; // type:func (invented name)
+
+// PS2 day/night environment-map pipeline callback table at 0x008A31F0
+BuildingDNEnvMapInstanceTest__FP16RxPS2AllPipeData = 0x00529D20; // type:func (invented name)
+BuildingDNEnvMapPostMesh__FP16RxPS2AllPipeData = 0x00529D30; // type:func (invented name)
+BuildingDNEnvMapInstance__FP16RxPS2AllPipeData = 0x00529D50; // type:func (invented name)

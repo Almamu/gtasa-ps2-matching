@@ -22,7 +22,7 @@ glabel func_002C0220
     /* 1C03C4 002C0244 1000B17F */  sq         $s1, 0x10($sp)
     /* 1C03C8 002C0248 B423090C */  jal        StopPadsShaking__4CPadFv
     /* 1C03CC 002C024C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 1C03D0 002C0250 4C0D838F */  lw         $v1, %gp_rel(D_0066BF3C)($gp)
+    /* 1C03D0 002C0250 4C0D838F */  lw         $v1, %gp_rel(ms_channelError__10CStreaming)($gp)
     /* 1C03D4 002C0254 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C03D8 002C0258 79006210 */  beq        $v1, $v0, .L002C0440
     /* 1C03DC 002C025C 00000000 */   nop
@@ -150,9 +150,9 @@ glabel func_002C0220
     /* 1C0594 002C0414 00000000 */   nop
   .L002C0418:
     /* 1C0598 002C0418 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 1C059C 002C041C 4C0D82AF */  sw         $v0, %gp_rel(D_0066BF3C)($gp)
+    /* 1C059C 002C041C 4C0D82AF */  sw         $v0, %gp_rel(ms_channelError__10CStreaming)($gp)
   .L002C0420:
-    /* 1C05A0 002C0420 4C0D838F */  lw         $v1, %gp_rel(D_0066BF3C)($gp)
+    /* 1C05A0 002C0420 4C0D838F */  lw         $v1, %gp_rel(ms_channelError__10CStreaming)($gp)
     /* 1C05A4 002C0424 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C05A8 002C0428 91FF6214 */  bne        $v1, $v0, .L002C0270
     /* 1C05AC 002C042C 00000000 */   nop
