@@ -1,5 +1,6 @@
 src: src/Game/jpeg/jpeg_memory_system_overlay.cpp
 matched:
+- func_00895100
 - func_00895160
 - func_008A0280
 - func_008A03D0
