@@ -10,6 +10,6 @@
 nonmatching func_00893210, 0x8
 
 glabel func_00893210
-    /* 5890 00893210 04442208 */  j          func_00891010
+    /* 5890 00893210 04442208 */  j          _sceMpegFlushBuf
     /* 5894 00893214 00000000 */   nop
 endlabel func_00893210

@@ -43,7 +43,7 @@ glabel func_0088FBE8
     /* 22D8 0088FC58 01001524 */  addiu      $s5, $zero, 0x1
     /* 22DC 0088FC5C 18284300 */  mult       $a1, $v0, $v1
     /* 22E0 0088FC60 2110B000 */  addu       $v0, $a1, $s0
-    /* 22E4 0088FC64 2A44220C */  jal        func_008910A8
+    /* 22E4 0088FC64 2A44220C */  jal        _waitIpuIdle
     /* 22E8 0088FC68 DC0640AC */   sw        $zero, 0x6DC($v0)
     /* 22EC 0088FC6C 0010023C */  lui        $v0, (0x1000B020 >> 16)
     /* 22F0 0088FC70 20B04234 */  ori        $v0, $v0, (0x1000B020 & 0xFFFF)
@@ -136,7 +136,7 @@ glabel func_0088FBE8
     /* 2420 0088FDA0 12004014 */  bnez       $v0, .L0088FDEC
     /* 2424 0088FDA4 4000A28F */   lw        $v0, 0x40($sp)
     /* 2428 0088FDA8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 242C 0088FDAC E043220C */  jal        func_00890F80
+    /* 242C 0088FDAC E043220C */  jal        _sceMpegPeepBit
     /* 2430 0088FDB0 17000524 */   addiu     $a1, $zero, 0x17
     /* 2434 0088FDB4 05004050 */  beql       $v0, $zero, .L0088FDCC
     /* 2438 0088FDB8 2C0100AE */   sw        $zero, 0x12C($s0)

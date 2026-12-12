@@ -31,7 +31,7 @@ glabel func_00892268
     /* 492C 008922AC 08000524 */   addiu     $a1, $zero, 0x8
     /* 4930 008922B0 2D200002 */  daddu      $a0, $s0, $zero
   .L008922B4:
-    /* 4934 008922B4 E043220C */  jal        func_00890F80
+    /* 4934 008922B4 E043220C */  jal        _sceMpegPeepBit
     /* 4938 008922B8 18000524 */   addiu     $a1, $zero, 0x18
     /* 493C 008922BC 04005210 */  beq        $v0, $s2, .L008922D0
     /* 4940 008922C0 2D200002 */   daddu     $a0, $s0, $zero
@@ -39,7 +39,7 @@ glabel func_00892268
     /* 4948 008922C8 F7FF4010 */  beqz       $v0, .L008922A8
     /* 494C 008922CC 00000000 */   nop
   .L008922D0:
-    /* 4950 008922D0 E043220C */  jal        func_00890F80
+    /* 4950 008922D0 E043220C */  jal        _sceMpegPeepBit
     /* 4954 008922D4 20000524 */   addiu     $a1, $zero, 0x20
     /* 4958 008922D8 2D904000 */  daddu      $s2, $v0, $zero
     /* 495C 008922DC FFFE4226 */  addiu      $v0, $s2, -0x101
