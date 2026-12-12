@@ -57,7 +57,7 @@ glabel CustomBuildingMaterialSetupCB__FP10RpMaterialPv
     /* 3BFFD8 004BFE58 00000000 */   nop
     /* 3BFFDC 004BFE5C 00000000 */  nop
   .L004BFE60:
-    /* 3BFFE0 004BFE60 103E130C */  jal        CustomPipeMaterialSetup__25CCustomBuildingDNPipelineFP10RpMaterialPv
+    /* 3BFFE0 004BFE60 103E130C */  jal        CustomPipeMaterialSetup__25CCustomBuildingDNPipelineFP10RpMaterial
     /* 3BFFE4 004BFE64 2D200002 */   daddu     $a0, $s0, $zero
     /* 3BFFE8 004BFE68 1B000010 */  b          .L004BFED8
     /* 3BFFEC 004BFE6C 00000000 */   nop
@@ -77,19 +77,19 @@ glabel CustomBuildingMaterialSetupCB__FP10RpMaterialPv
     /* 3C0020 004BFEA0 0D000010 */  b          .L004BFED8
     /* 3C0024 004BFEA4 00000000 */   nop
   .L004BFEA8:
-    /* 3C0028 004BFEA8 34FF120C */  jal        CustomPipeMaterialSetup__23CCustomBuildingPipelineFP10RpMaterialPv
+    /* 3C0028 004BFEA8 34FF120C */  jal        CustomPipeMaterialSetup__23CCustomBuildingPipelineFP10RpMaterial
     /* 3C002C 004BFEAC 2D200002 */   daddu     $a0, $s0, $zero
     /* 3C0030 004BFEB0 09000010 */  b          .L004BFED8
     /* 3C0034 004BFEB4 00000000 */   nop
   .L004BFEB8:
     /* 3C0038 004BFEB8 05002012 */  beqz       $s1, .L004BFED0
     /* 3C003C 004BFEBC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C0040 004BFEC0 103E130C */  jal        CustomPipeMaterialSetup__25CCustomBuildingDNPipelineFP10RpMaterialPv
+    /* 3C0040 004BFEC0 103E130C */  jal        CustomPipeMaterialSetup__25CCustomBuildingDNPipelineFP10RpMaterial
     /* 3C0044 004BFEC4 00000000 */   nop
     /* 3C0048 004BFEC8 03000010 */  b          .L004BFED8
     /* 3C004C 004BFECC 00000000 */   nop
   .L004BFED0:
-    /* 3C0050 004BFED0 34FF120C */  jal        CustomPipeMaterialSetup__23CCustomBuildingPipelineFP10RpMaterialPv
+    /* 3C0050 004BFED0 34FF120C */  jal        CustomPipeMaterialSetup__23CCustomBuildingPipelineFP10RpMaterial
     /* 3C0054 004BFED4 2D200002 */   daddu     $a0, $s0, $zero
   .L004BFED8:
     /* 3C0058 004BFED8 2D100002 */  daddu      $v0, $s0, $zero
