@@ -258,11 +258,11 @@ static rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *material
         {
             MatFXBumpMapData *bumpMapData = &materialData->data[pass].data.bumpMap;
 
-            if (bumpMapData->bumpTexture)
-                RwTextureDestroy(bumpMapData->bumpTexture);
-
             if (bumpMapData->texture)
                 RwTextureDestroy(bumpMapData->texture);
+
+            if (bumpMapData->bumpTexture)
+                RwTextureDestroy(bumpMapData->bumpTexture);
         }
         break;
         case rpMATFXEFFECTENVMAP:
