@@ -1,1 +1,3 @@
 // Known symbols of MPEG.PM
+sceIpuStopDMA = 0x0088E2D0; // type:func
+sceIpuRestartDMA = 0x0088E3B8; // type:func
