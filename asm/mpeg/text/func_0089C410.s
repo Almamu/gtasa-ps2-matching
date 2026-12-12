@@ -16,7 +16,7 @@ glabel func_0089C410
     /* EA9C 0089C41C 2D888000 */  daddu      $s1, $a0, $zero
     /* EAA0 0089C420 0000B07F */  sq         $s0, 0x0($sp)
     /* EAA4 0089C424 48002426 */  addiu      $a0, $s1, 0x48
-    /* EAA8 0089C428 0C6F220C */  jal        func_0089BC30
+    /* EAA8 0089C428 0C6F220C */  jal        viBufCount
     /* EAAC 0089C42C 2D800000 */   daddu     $s0, $zero, $zero
     /* EAB0 0089C430 07004014 */  bnez       $v0, .L0089C450
     /* EAB4 0089C434 2D202002 */   daddu     $a0, $s1, $zero

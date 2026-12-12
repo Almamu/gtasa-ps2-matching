@@ -14,7 +14,7 @@ glabel func_0089C470
     /* EAF4 0089C474 1000BFFF */  sd         $ra, 0x10($sp)
     /* EAF8 0089C478 0000B07F */  sq         $s0, 0x0($sp)
     /* EAFC 0089C47C 2D808000 */  daddu      $s0, $a0, $zero
-    /* EB00 0089C480 206C220C */  jal        func_0089B080
+    /* EB00 0089C480 206C220C */  jal        viBufReset
     /* EB04 0089C484 48000426 */   addiu     $a0, $s0, 0x48
     /* EB08 0089C488 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* EB0C 0089C48C 6700013C */  lui        $at, (0x673094 >> 16)

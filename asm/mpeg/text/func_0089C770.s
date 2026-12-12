@@ -15,7 +15,7 @@ glabel func_0089C770
     /* EDF8 0089C778 0000BFFF */  sd         $ra, 0x0($sp)
     /* EDFC 0089C77C C82F2134 */  ori        $at, $at, (0x672FC8 & 0xFFFF)
     /* EE00 0089C780 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* EE04 0089C784 A06D220C */  jal        func_0089B680
+    /* EE04 0089C784 A06D220C */  jal        viBufStopDMA
     /* EE08 0089C788 21204100 */   addu      $a0, $v0, $at
     /* EE0C 0089C78C 0000BFDF */  ld         $ra, 0x0($sp)
     /* EE10 0089C790 01000224 */  addiu      $v0, $zero, 0x1

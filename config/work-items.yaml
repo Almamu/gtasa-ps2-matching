@@ -71,3 +71,11 @@
   notes: >-
     The GIF packet cursor and DMA tag routines match the symbols in the PS2 SDK's libpkt archive.
     Verify source implementations against the retail MPEG overlay.
+- key: mpeg-video-input-buffer
+  title: "MPEG overlay video input ring buffer"
+  target: mpeg
+  start: 0x0089B000
+  end: 0x0089C130
+  notes: >-
+    The MPEG video input ring tracks buffered data, DMA tags and stream timestamps.
+    Match its routines against the PAL MPEG overlay.
