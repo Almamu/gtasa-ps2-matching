@@ -119,7 +119,7 @@ glabel LoadPathSplines__7CCameraFi
     /* 4EC0 00892840 0D004010 */  beqz       $v0, .L00892878
     /* 4EC4 00892844 00000000 */   nop
   .L00892848:
-    /* 4EC8 00892848 1029150C */  jal        func_0054A440
+    /* 4EC8 00892848 1029150C */  jal        atof
     /* 4ECC 0089284C 2D204000 */   daddu     $a0, $v0, $zero
     /* 4ED0 00892850 9AC7140C */  jal        dptofp
     /* 4ED4 00892854 2D204000 */   daddu     $a0, $v0, $zero

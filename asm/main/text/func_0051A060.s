@@ -511,11 +511,11 @@ glabel func_0051A060
     /* 41A988 0051A808 2A081300 */  slt        $at, $zero, $s3
     /* 41A98C 0051A80C F4FF2010 */  beqz       $at, .L0051A7E0
     /* 41A990 0051A810 00000000 */   nop
-    /* 41A994 0051A814 C0D4868F */  lw         $a2, %gp_rel(D_006686B0)($gp)
+    /* 41A994 0051A814 C0D4868F */  lw         $a2, %gp_rel(m_colourTopVOffset__12CPostEffects)($gp)
     /* 41A998 0051A818 2D880000 */  daddu      $s1, $zero, $zero
-    /* 41A99C 0051A81C C4D4838F */  lw         $v1, %gp_rel(D_006686B4)($gp)
-    /* 41A9A0 0051A820 BCD4908F */  lw         $s0, %gp_rel(D_006686AC)($gp)
-    /* 41A9A4 0051A824 B8D4968F */  lw         $s6, %gp_rel(D_006686A8)($gp)
+    /* 41A99C 0051A81C C4D4838F */  lw         $v1, %gp_rel(m_colourBottomVOffset__12CPostEffects)($gp)
+    /* 41A9A0 0051A820 BCD4908F */  lw         $s0, %gp_rel(m_colourRightUOffset__12CPostEffects)($gp)
+    /* 41A9A4 0051A824 B8D4968F */  lw         $s6, %gp_rel(m_colourLeftUOffset__12CPostEffects)($gp)
     /* 41A9A8 0051A828 0800C624 */  addiu      $a2, $a2, 0x8
     /* 41A9AC 0051A82C 081C6324 */  addiu      $v1, $v1, 0x1C08
     /* 41A9B0 0051A830 3C300600 */  dsll32     $a2, $a2, 0
