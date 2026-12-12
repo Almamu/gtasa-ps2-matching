@@ -372,7 +372,7 @@ glabel func_00246700
     /* 146DD0 00246C50 2D380000 */   daddu     $a3, $zero, $zero
     /* 146DD4 00246C54 00000000 */  nop
   .L00246C58:
-    /* 146DD8 00246C58 3C0C090C */  jal        func_002430F0
+    /* 146DD8 00246C58 3C0C090C */  jal        InitialiseWhenRestarting__5CGameFv
     /* 146DDC 00246C5C 00000000 */   nop
     /* 146DE0 00246C60 7000013C */  lui        $at, %hi(D_006FFAA9)
     /* 146DE4 00246C64 2D880000 */  daddu      $s1, $zero, $zero
