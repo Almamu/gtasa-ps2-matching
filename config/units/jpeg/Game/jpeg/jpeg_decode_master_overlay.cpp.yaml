@@ -1,0 +1,8 @@
+src: src/Game/jpeg/jpeg_decode_master_overlay.cpp
+matched:
+- finish_output_pass
+- func_0089E980
+- jpeg_calc_output_dimensions
+- master_selection
+- prepare_for_output_pass
+- prepare_range_limit_table

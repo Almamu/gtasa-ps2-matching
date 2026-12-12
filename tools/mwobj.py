@@ -143,17 +143,46 @@ def data_relocations(path: Path) -> dict[str, list[tuple[int, int, str]]]:
     return out
 
 
+def gcc_jump_table_sections(obj: Object, symtab_index: int, section_symbols: dict[int, int],
+                            owners: dict[int, list[tuple[int, int]]]) -> list[int]:
+    """Find read-only sections wholly occupied by one function's jump targets."""
+    sections_by_symbol = {symbol: section for section, symbol in section_symbols.items()}
+    tables = []
+    for rel in obj.sections:
+        if rel[1] != SHT_REL or rel[6] != symtab_index or not 0 < rel[7] < obj.shnum:
+            continue
+        section = rel[7]
+        table = obj.sections[section]
+        if (table[1] != SHT_PROGBITS or table[2] != SHF_ALLOC or
+                not obj.section_name(section).startswith(".rodata") or
+                section not in section_symbols or section in owners or
+                not table[5] or rel[5] != 2 * table[5]):
+            continue
+        entries = list(struct.iter_unpack("<II", obj.data[rel[4]:rel[4] + rel[5]]))
+        target = entries[0][1]
+        code_section = sections_by_symbol.get(target >> 8)
+        if code_section is None or not obj.sections[code_section][2] & SHF_EXECINSTR:
+            continue
+        code_owners = owners.get(code_section, [])
+        if len(code_owners) != 1 or code_owners[0][1] != 0:
+            continue
+        code_size = obj.sections[code_section][5]
+        if (target & 0xFF) != R_MIPS_32:
+            continue
+        if any(r_offset != index * 4 or r_info != target for index, (r_offset, r_info) in enumerate(entries)):
+            continue
+        table_bytes = obj.data[table[4]:table[4] + table[5]]
+        if all(addend % 4 == 0 and addend < code_size for (addend,) in struct.iter_unpack("<I", table_bytes)):
+            tables.append(section)
+    return tables
+
+
 def prepare_gcc_object(path: Path) -> None:
     """Normalize EE GCC's ELF section references and local-symbol boundary."""
     obj = Object(path)
     symtab_index = next(i for i, sh in enumerate(obj.sections) if sh[1] == SHT_SYMTAB)
     symbols = list(obj.symbols())
-    # Old EE binutils can interleave local and global entries. Modern ld
-    # requires the locals first, with sh_info pointing to the first global.
-    ordered = sorted(symbols, key=lambda symbol: (symbol[2] >> 4) != 0)
-    indices = {symbol[0]: index for index, symbol in enumerate(ordered)}
     symtab = obj.sections[symtab_index]
-    symtab[7] = sum((info >> 4) == 0 for _, _, info, _, _ in symbols)
 
     section_symbols = {}
     owners = {}
@@ -166,14 +195,40 @@ def prepare_gcc_object(path: Path) -> None:
         elif kind in (STT_FUNC, STT_OBJECT):
             _, value, _, _, _, _ = SYM.unpack_from(obj.data, offset)
             owners.setdefault(section, []).append((index, value))
+
+    jump_tables = gcc_jump_table_sections(obj, symtab_index, section_symbols, owners)
+    if jump_tables:
+        strtab = obj.sections[symtab[6]]
+        names = bytearray(obj.data[strtab[4]:strtab[4] + strtab[5]])
+        for section in jump_tables:
+            name = f"@{section}"
+            offset = len(obj.data)
+            obj.data += SYM.pack(len(names), 0, obj.sections[section][5], STT_OBJECT, 0, section)
+            names += name.encode() + b"\0"
+            index = len(symbols)
+            symbols.append((index, name, STT_OBJECT, section, offset))
+            owners[section] = [(index, 0)]
+        strtab[4], strtab[5] = len(obj.data), len(names)
+        obj.data += names
+
     redirects = {
         index: owners[section][0][0]
         for section, index in section_symbols.items()
         if len(owners.get(section, [])) == 1 and owners[section][0][1] == 0
     }
 
+    # Old EE binutils can interleave local and global entries. Modern ld
+    # requires the locals first, with sh_info pointing to the first global.
+    ordered = sorted(symbols, key=lambda symbol: (symbol[2] >> 4) != 0)
+    indices = {symbol[0]: index for index, symbol in enumerate(ordered)}
+    symtab[7] = sum((info >> 4) == 0 for _, _, info, _, _ in symbols)
     entries = b"".join(obj.data[offset:offset + SYM.size] for _, _, _, _, offset in ordered)
-    obj.data[symtab[4]:symtab[4] + symtab[5]] = entries
+    if jump_tables:
+        obj.data += b"\0" * (-len(obj.data) % 4)
+        symtab[4], symtab[5] = len(obj.data), len(entries)
+        obj.data += entries
+    else:
+        obj.data[symtab[4]:symtab[4] + symtab[5]] = entries
 
     # The section symbol and its owner have the same address. GP-relative
     # references also depend on symbol binding, so only redirect absolute references.

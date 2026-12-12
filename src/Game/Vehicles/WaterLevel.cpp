@@ -1089,8 +1089,11 @@ bool CWaterLevel::TestTriangleToGetWaterLevel(CWaterTriangle *pTriangle, float x
     return false;
 }
 
+#pragma push
+#pragma inline_depth(6)
 bool CWaterLevel::TestLineAgainstWater(CVector StartCoors, CVector EndCoors, CVector *pPenetrationPoint)
 {
+    // TODO(#351): These bounds use the shared PS2 min/max operations.
     CVector MinCoors(CMaths::Min(StartCoors.x, EndCoors.x), CMaths::Min(StartCoors.y, EndCoors.y),
                      CMaths::Min(StartCoors.z, EndCoors.z));
     CVector MaxCoors(CMaths::Max(StartCoors.x, EndCoors.x), CMaths::Max(StartCoors.y, EndCoors.y),
@@ -1109,11 +1112,9 @@ bool CWaterLevel::TestLineAgainstWater(CVector StartCoors, CVector EndCoors, CVe
             {
                 if (MinCoors.z < 0.0f && MaxCoors.z > 0.0f)
                 {
-                    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3464).
-                    // fabsf is contradicted: libGTASA's DWARF has CMaths::Abs inlined here (1583),
-                    // which moves cl's frame slots (from +127)
+                    // TODO(#364): The intersection uses the shared PS2 absolute value operation.
                     *pPenetrationPoint =
-                        StartCoors + fabsf(StartCoors.z) / (MaxCoors.z - MinCoors.z) * (EndCoors - StartCoors);
+                        StartCoors + CMaths::Abs(StartCoors.z) / (MaxCoors.z - MinCoors.z) * (EndCoors - StartCoors);
                     if (BlockX == (Int32)WATER_BLOCK_COORD(pPenetrationPoint->x) &&
                         BlockY == (Int32)WATER_BLOCK_COORD(pPenetrationPoint->y))
                     {
@@ -1133,9 +1134,11 @@ bool CWaterLevel::TestLineAgainstWater(CVector StartCoors, CVector EndCoors, CVe
                 case QUADSTRIS_QUAD:
                 {
                     CWaterQuad *pQ = &m_aQuads[Value & QUADSTRIS_INDEX_MASK];
-                    if (StartCoors.z * EndCoors.z < 0.0f)
+                    const float StartZ = StartCoors.z;
+                    if (StartZ * EndCoors.z < 0.0f)
                     {
-                        *pPenetrationPoint = StartCoors + fabsf(StartCoors.z) / (MaxCoors.z - MinCoors.z) * (EndCoors - StartCoors);
+                        *pPenetrationPoint =
+                            StartCoors + CMaths::Abs(StartZ) / (MaxCoors.z - MinCoors.z) * (EndCoors - StartCoors);
                         if (pPenetrationPoint->x >= m_aVertices[pQ->Index1].m_X &&
                             pPenetrationPoint->x <= m_aVertices[pQ->Index2].m_X &&
                             pPenetrationPoint->y >= m_aVertices[pQ->Index1].m_Y &&
@@ -1146,6 +1149,8 @@ bool CWaterLevel::TestLineAgainstWater(CVector StartCoors, CVector EndCoors, CVe
                     }
                     break;
                 }
+                case QUADSTRIS_TRI:
+                    break;
                 case QUADSTRIS_INDEX:
                     Index = Value & QUADSTRIS_INDEX_MASK;
                     break;
@@ -1160,9 +1165,11 @@ bool CWaterLevel::TestLineAgainstWater(CVector StartCoors, CVector EndCoors, CVe
                         case QUADSTRIS_QUAD:
                         {
                             CWaterQuad *pQ = &m_aQuads[m_QuadsAndTrianglesList[Index] & QUADSTRIS_INDEX_MASK];
-                            if (StartCoors.z * EndCoors.z < 0.0f)
+                            const float StartZ = StartCoors.z;
+                            if (StartZ * EndCoors.z < 0.0f)
                             {
-                                *pPenetrationPoint = StartCoors + (EndCoors - StartCoors) * (fabsf(StartCoors.z) / (MaxCoors.z - MinCoors.z));
+                                *pPenetrationPoint =
+                                    StartCoors + CMaths::Abs(StartZ) / (MaxCoors.z - MinCoors.z) * (EndCoors - StartCoors);
                                 if (pPenetrationPoint->x >= m_aVertices[pQ->Index1].m_X &&
                                     pPenetrationPoint->x <= m_aVertices[pQ->Index2].m_X &&
                                     pPenetrationPoint->y >= m_aVertices[pQ->Index1].m_Y &&
@@ -1173,6 +1180,8 @@ bool CWaterLevel::TestLineAgainstWater(CVector StartCoors, CVector EndCoors, CVe
                             }
                             break;
                         }
+                        case QUADSTRIS_TRI:
+                            break;
                         }
                         Index++;
                     }
@@ -1203,6 +1212,7 @@ bool IsOnScreen(const CVector &In, float Radius, bool ClipFarPlane)
     return false;
 }
 
+#pragma pop
 void CWaterLevel::PreRenderWater()
 {
     if (!CGame::CanSeeWaterFromCurrArea())
