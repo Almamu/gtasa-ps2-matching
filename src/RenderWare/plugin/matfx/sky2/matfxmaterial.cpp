@@ -1,68 +1,9 @@
-#include <rpmatfx.h>
+#include "matfxdata.h"
 
 extern "C" RwInt32 MatFXMaterialDataOffset;
 
 namespace
 {
-
-/* The PS2 puts each pass's effect tag at 0x20 in a 0x40-byte slot. */
-enum MatFXPass
-{
-    rpSECONDPASS,
-    rpTHIRDPASS,
-    rpMAXPASS
-};
-
-struct MatFXBumpMapData
-{
-    RwFrame *frame;
-    RwTexture *bumpTexture;
-    RwTexture *texture;
-    RwReal coef;
-};
-
-struct MatFXEnvMapData
-{
-    RwFrame *frame;
-    RwTexture *texture;
-    RwReal coef;
-    RwBool useFrameBufferAlpha;
-};
-
-struct MatFXDualData
-{
-    RwTexture *texture;
-    RwBlendFunction srcBlendMode;
-    RwBlendFunction dstBlendMode;
-};
-
-struct MatFXUVAnimData
-{
-    RwMatrix *baseTransform;
-    RwMatrix *dualTransform;
-};
-
-union MatFXEffectUnion
-{
-    MatFXBumpMapData bumpMap;
-    MatFXEnvMapData envMap;
-    MatFXDualData dual;
-    MatFXUVAnimData uvAnim;
-    RwUInt8 opaqueData[0x20];
-};
-
-struct MatFXEffectData
-{
-    MatFXEffectUnion data;
-    RpMatFXMaterialFlags flag;
-    RwUInt8 opaqueData[0x1C];
-};
-
-struct rpMatFXMaterialData
-{
-    MatFXEffectData data[rpMAXPASS];
-    RpMatFXMaterialFlags flags;
-};
 
 #define MATFXMATERIALGETDATA(_material) ((rpMatFXMaterialData **)(((RwUInt8 *)(_material)) + MatFXMaterialDataOffset))
 #define MATFXMATERIALGETCONSTDATA(_material) \
