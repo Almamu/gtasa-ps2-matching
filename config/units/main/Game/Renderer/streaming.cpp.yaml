@@ -84,6 +84,7 @@ matched:
 - RenderEntity__10CStreamingFP16CLink_LT_P7CEntity_GT_
 - RequestBigBuildings__10CStreamingFRC7CVector
 - RequestFile__10CStreamingFiiiii
+- RequestModelStream__10CStreamingFi
 - RequestModel__10CStreamingFii
 - RequestSpecialChar__10CStreamingFiPCci
 - RequestSpecialModel__10CStreamingFiPCci
