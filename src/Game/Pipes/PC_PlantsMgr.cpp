@@ -138,6 +138,10 @@ bool8 CPlantMgr::PreUpdateOnceForNewCameraPos(const CVector &newCameraPos)
     return true;
 }
 
+// Invented names. The PS2 plant update calls wrappers for the grass renderer (0x0048C9E0 and 0x0048CA00).
+extern void SetPlantCameraPosition(const CVector &cameraPos);
+extern void SetPlantWindBending(float bending);
+
 bool8 CPlantMgr::Update(const CVector &cameraPos)
 {
     static uint8 nLocTriSkipCounter = 0;
@@ -146,12 +150,12 @@ bool8 CPlantMgr::Update(const CVector &cameraPos)
     AdvanceCurrentScanCode();
     CGrassRenderer::SetCurrentScanCode(GetCurrentScanCode());
 
-    CGrassRenderer::SetGlobalCameraPos(cameraPos);
+    SetPlantCameraPosition(cameraPos);
 
     UpdateAmbientColor();
 
     bending = CalculateWindBending();
-    CGrassRenderer::SetGlobalWindBending(bending);
+    SetPlantWindBending(bending);
 
     if ((++nUpdateEntCache & 31) == 0)
         _ColEntityCache_Update(cameraPos, false);
