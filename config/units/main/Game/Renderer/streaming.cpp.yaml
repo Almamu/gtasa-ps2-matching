@@ -60,6 +60,7 @@ matched:
 - ProcessEntitiesInSectorList__10CStreamingFR8CPtrListUi
 - ProcessEntitiesInSectorList__10CStreamingFR8CPtrListfffffffUi
 - PurgeRequestList__10CStreamingFv
+- ReInit__10CStreamingFv
 - ReclassifyLoadedCars__10CStreamingFv
 - RemoveAllUnusedModels__10CStreamingFv
 - RemoveBigBuildings__10CStreamingFv
@@ -93,6 +94,7 @@ matched:
 - StreamOneNewCar__10CStreamingFv
 - StreamPedsForInterior__10CStreamingFi
 - StreamPedsIntoRandomSlots__10CStreamingFPi
+- StreamVehiclesAndPeds_Always__10CStreamingFRC7CVector
 - StreamVehiclesAndPeds__10CStreamingFv
 - StreamZoneModels_Gangs__10CStreamingFRC7CVector
 - WeAreTryingToPhaseVehicleOut__10CStreamingFi
@@ -104,6 +106,7 @@ constants:
   LoadRequestedModels__10CStreamingFv+0x14: 0x0066BF7C
   RequestSpecialModel__10CStreamingFiPCci+0x36c: 0x00666F38
   StreamOneNewCar__10CStreamingFv+0x170: 0x0066BF98
+  StreamVehiclesAndPeds_Always__10CStreamingFRC7CVector+0xe0: 0x0066BF9C
   StreamVehiclesAndPeds__10CStreamingFv+0xca0: 0x0066BFA0
   bLoadVehiclesWhenLoadingScene: 0x00666F10
   gAmbulanceList: 0x005FF200
