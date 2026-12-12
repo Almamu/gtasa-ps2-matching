@@ -1,1 +1,3 @@
 // Known symbols of MPEG.PM
+_sceMpegAlalcSetDynamic = 0x008948C0; // type:func
+_sceMpegAlalcFree = 0x008948D0; // type:func
