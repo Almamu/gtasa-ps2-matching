@@ -1,0 +1,18 @@
+src: src/Game/Pipes/VehiclePipelinePS2.cpp
+matched:
+- CreatePipe__19CVehiclePipelinePS2Fv
+- CreateVehicleEnvMapPipeline__Fv
+- __ct__64CPool_LT_26CustomEnvMapPipeAtomicData_CM_26CustomEnvMapPipeAtomicData_GT_FiPCc
+- __ct__68CPool_LT_28CustomEnvMapPipeMaterialData_CM_28CustomEnvMapPipeMaterialData_GT_FiPCc
+- __ct__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_FiPCc
+constants:
+  CreatePipe__19CVehiclePipelinePS2Fv+0x40: 0x008A2F50
+  CreateVehicleEnvMapPipeline__Fv+0x48: 0x008A2E00
+  CreateVehicleEnvMapPipeline__Fv+0xb0: 0x008A2E28
+  CreateVehicleEnvMapPipeline__Fv+0xb4: 0x008A2E18
+  CreateVehicleEnvMapPipeline__Fv+0xb8: 0x008A2E38
+  CreateVehicleEnvMapPipeline__Fv+0x194: 0x008A2E50
+  CreateVehicleEnvMapPipeline__Fv+0x1b8: 0x008A2E70
+  CreateVehicleEnvMapPipeline__Fv+0x1e0: 0x008A2E90
+shared:
+  CreatePipe__19CVehiclePipelinePS2Fv+0x38: 0x0066CC60

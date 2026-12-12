@@ -17,7 +17,7 @@ glabel func_0039B0C0
     /* 29B250 0039B0D0 08164224 */  addiu      $v0, $v0, %lo(D_00601608)
     /* 29B254 0039B0D4 80200400 */  sll        $a0, $a0, 2
     /* 29B258 0039B0D8 21208200 */  addu       $a0, $a0, $v0
-    /* 29B25C 0039B0DC 22060F0C */  jal        func_003C1888
+    /* 29B25C 0039B0DC 22060F0C */  jal        GetPS2Pipeline
     /* 29B260 0039B0E0 0000848C */   lw        $a0, 0x0($a0)
     /* 29B264 0039B0E4 0000BFDF */  ld         $ra, 0x0($sp)
     /* 29B268 0039B0E8 0800E003 */  jr         $ra

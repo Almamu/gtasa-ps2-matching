@@ -27,7 +27,6 @@
 #include "../Peds/PedType.h"
 #include "../Peds/PopCycle.h"
 #include "../Pipes/CarFXRenderer.h"
-#include "../Pipes/CustomBuildingRenderer.h"
 #include "../Pipes/PC_GrassRenderer.h"
 #include "../Ragdoll/BoneNode.h"
 #include "../Ragdoll/IKChain.h"
@@ -390,7 +389,7 @@ bool CGame::InitialiseEssentialsAfterRW()
         return false;
     if (!InitialiseImmediateMode3DPipelines())
         return false;
-    if (!CCustomBuildingRenderer::Initialise())
+    if (!CVehicleRendererPS2::Initialise())
         return false;
     if (!CGrassRenderer::Initialise())
         return false;

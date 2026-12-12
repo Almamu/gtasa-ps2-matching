@@ -1,0 +1,3 @@
+src: src/Game/Pipes/VehicleRendererPS2.cpp
+matched:
+- Initialise__19CVehicleRendererPS2Fv
