@@ -41,7 +41,7 @@ glabel func_00899080
     /* B770 008990F0 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* B774 008990F4 2800248E */   lw        $a0, 0x28($s1)
     /* B778 008990F8 2D200002 */  daddu      $a0, $s0, $zero
-    /* B77C 008990FC 405B0F0C */  jal        func_003D6D00
+    /* B77C 008990FC 405B0F0C */  jal        OpenFile__FPCcPCc
     /* B780 00899100 5CF18527 */   addiu     $a1, $gp, %gp_rel(D_0066A34C)
     /* B784 00899104 0400401C */  bgtz       $v0, .L00899118
     /* B788 00899108 2D904000 */   daddu     $s2, $v0, $zero
