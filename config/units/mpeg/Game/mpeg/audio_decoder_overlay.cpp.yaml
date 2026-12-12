@@ -1,0 +1,23 @@
+src: src/Game/mpeg/audio_decoder_overlay.cpp
+matched:
+- audioDecBeginPut
+- audioDecCreate
+- audioDecDelete
+- audioDecEndPut
+- audioDecIsPreset
+- audioDecReset
+- audioDecResume
+- audioDecSendToIOP
+- changeInputVolume
+- changeMasterVolume
+- iopGetArea
+- sendToIOP
+- sendToIOP2area
+constants:
+  audioDecCreate+0x58: 0x0089CEE0
+  audioDecCreate+0x70: 0x0089CF00
+  audioDecCreate+0x94: 0x0089CF30
+  audioDecCreate+0xa8: 0x0089CF50
+  audioDecEndPut+0x58: 0x0089CF80
+  audioDecEndPut+0x6c: 0x0089CFC0
+  audioDecEndPut+0xb4: 0x0089D100
