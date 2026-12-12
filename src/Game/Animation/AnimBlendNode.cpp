@@ -230,40 +230,39 @@ bool CAnimBlendNode::FindKeyFrame(float fCurrentTime)
         return false;
 
     m_iCurrentFrame = 0;
-    m_iPreviousFrame = 0;
+    m_iPreviousFrame = m_iCurrentFrame;
 
     if (m_pSequence->GetNumKeyFrames() == 1)
     {
         m_fTimeRemaining = 0.0f;
         CalcDeltas();
+        return true;
     }
-    else
+
+    m_iCurrentFrame++;
+
+    while (fCurrentTime > m_pSequence->GetKeyFrame(m_iCurrentFrame).m_fDeltaTime)
     {
-        m_iCurrentFrame++;
+        fCurrentTime -= m_pSequence->GetKeyFrame(m_iCurrentFrame).m_fDeltaTime;
 
-        while (fCurrentTime > m_pSequence->GetKeyFrame(m_iCurrentFrame).m_fDeltaTime)
+        if (m_iCurrentFrame + 1 >= m_pSequence->GetNumKeyFrames())
         {
-            fCurrentTime -= m_pSequence->GetKeyFrame(m_iCurrentFrame).m_fDeltaTime;
-
-            if (m_iCurrentFrame + 1 >= m_pSequence->GetNumKeyFrames())
+            if (!m_pAssociation->IsFlagSet(ABA_FLAG_ISLOOPED))
             {
-                if (!m_pAssociation->IsFlagSet(ABA_FLAG_ISLOOPED))
-                {
-                    CalcDeltas();
-                    m_fTimeRemaining = 0.0f;
-                    return false;
-                }
-
-                m_iCurrentFrame = 0;
+                CalcDeltas();
+                m_fTimeRemaining = 0.0f;
+                return false;
             }
 
-            m_iPreviousFrame = m_iCurrentFrame;
-            m_iCurrentFrame++;
+            m_iCurrentFrame = 0;
         }
 
-        m_fTimeRemaining = m_pSequence->GetKeyFrame(m_iCurrentFrame).m_fDeltaTime - fCurrentTime;
-        CalcDeltas();
+        m_iPreviousFrame = m_iCurrentFrame;
+        m_iCurrentFrame++;
     }
+
+    m_fTimeRemaining = m_pSequence->GetKeyFrame(m_iCurrentFrame).m_fDeltaTime - fCurrentTime;
+    CalcDeltas();
 
     return true;
 }

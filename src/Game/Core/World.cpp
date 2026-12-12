@@ -2770,7 +2770,9 @@ float CWorld::FindGroundZFor3DCoord(float x, float y, float z, bool *pBool, CEnt
 }
 #pragma pop
 
-// Up from the point: the first surface above it. PC prints when there's nowhere to put the answer
+// Probe upward from the supplied point.
+#pragma push
+#pragma inline_depth(8)  // Retail inlines ProcessVerticalLineSector here, as in the ground queries.
 float CWorld::FindRoofZFor3DCoord(float x, float y, float z, bool *pBool)
 {
     CVector TestCoors;
@@ -2785,12 +2787,13 @@ float CWorld::FindRoofZFor3DCoord(float x, float y, float z, bool *pBool)
     ReturnValue = ProcessVerticalLine(TestCoors, WORLD_LINE_TEST_TOP_Z, TestColPoint, TestEntity, true, false, false,
                                       false, true, false, NULL);
 
-    if (ReturnValue == false)
+    if (!ReturnValue)
     {
         if (pBool == NULL)
             printf("THERE IS NO MAP BELOW THE FOLLOWING COORS:%f %f %f. (FindGroundZFor3DCoord)\n", TestCoors.x,
                    TestCoors.y, TestCoors.z);
-        else
+        // Retail checks the output pointer again after the diagnostic (0x002870D0).
+        if (pBool)
             *pBool = false;
         return WORLD_DEFAULT_GROUND_Z;
     }
@@ -2801,6 +2804,8 @@ float CWorld::FindRoofZFor3DCoord(float x, float y, float z, bool *pBool)
         return TestColPoint.GetPosition().z;
     }
 }
+
+#pragma pop
 
 // Up from below the world: the lowest surface at x, y
 float CWorld::FindLowestZForCoord(float x, float y)

@@ -166,7 +166,7 @@ glabel func_0030D3E0
     /* 20D7A0 0030D620 3F140200 */  dsra32     $v0, $v0, 16
     /* 20D7A4 0030D624 04004004 */  bltz       $v0, .L0030D638
     /* 20D7A8 0030D628 3C240200 */   dsll32    $a0, $v0, 16
-    /* 20D7AC 0030D62C 7CA10B0C */  jal        func_002E85F0
+    /* 20D7AC 0030D62C 7CA10B0C */  jal        ActivateGarage__8CGaragesFs
     /* 20D7B0 0030D630 3F240400 */   dsra32    $a0, $a0, 16
     /* 20D7B4 0030D634 00000000 */  nop
   .L0030D638:

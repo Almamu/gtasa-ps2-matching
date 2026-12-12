@@ -12,18 +12,18 @@ nonmatching func_006595E0, 0x54
 glabel func_006595E0
     /* 559760 006595E0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 559764 006595E4 7C00043C */  lui        $a0, %hi(HospitalRestartPoints__8CRestart)
-    /* 559768 006595E8 2800053C */  lui        $a1, %hi(func_0027B480)
+    /* 559768 006595E8 2800053C */  lui        $a1, %hi(__ct__7CVectorFv)
     /* 55976C 006595EC 0000BFFF */  sd         $ra, 0x0($sp)
     /* 559770 006595F0 90168424 */  addiu      $a0, $a0, %lo(HospitalRestartPoints__8CRestart)
-    /* 559774 006595F4 80B4A524 */  addiu      $a1, $a1, %lo(func_0027B480)
+    /* 559774 006595F4 80B4A524 */  addiu      $a1, $a1, %lo(__ct__7CVectorFv)
     /* 559778 006595F8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55977C 006595FC 0C000724 */  addiu      $a3, $zero, 0xC
     /* 559780 00659600 1859150C */  jal        __construct_array
     /* 559784 00659604 0A000824 */   addiu     $t0, $zero, 0xA
     /* 559788 00659608 7C00043C */  lui        $a0, %hi(PoliceRestartPoints__8CRestart)
-    /* 55978C 0065960C 2800053C */  lui        $a1, %hi(func_0027B480)
+    /* 55978C 0065960C 2800053C */  lui        $a1, %hi(__ct__7CVectorFv)
     /* 559790 00659610 70178424 */  addiu      $a0, $a0, %lo(PoliceRestartPoints__8CRestart)
-    /* 559794 00659614 80B4A524 */  addiu      $a1, $a1, %lo(func_0027B480)
+    /* 559794 00659614 80B4A524 */  addiu      $a1, $a1, %lo(__ct__7CVectorFv)
     /* 559798 00659618 2D300000 */  daddu      $a2, $zero, $zero
     /* 55979C 0065961C 0C000724 */  addiu      $a3, $zero, 0xC
     /* 5597A0 00659620 1859150C */  jal        __construct_array

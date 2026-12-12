@@ -15,13 +15,13 @@ glabel func_00659B80
     /* 559D08 00659B88 A03C20AC */  sw         $zero, %lo(D_007C3CA0)($at)
     /* 559D0C 00659B8C 7C00043C */  lui        $a0, %hi(D_007C3D20)
     /* 559D10 00659B90 7C00013C */  lui        $at, %hi(D_007C3D0C)
-    /* 559D14 00659B94 2800053C */  lui        $a1, %hi(func_0027B480)
+    /* 559D14 00659B94 2800053C */  lui        $a1, %hi(__ct__7CVectorFv)
     /* 559D18 00659B98 0C3D20A0 */  sb         $zero, %lo(D_007C3D0C)($at)
     /* 559D1C 00659B9C A0304224 */  addiu      $v0, $v0, %lo(D_006630A0)
     /* 559D20 00659BA0 7C00013C */  lui        $at, %hi(D_007C3C90)
     /* 559D24 00659BA4 203D8424 */  addiu      $a0, $a0, %lo(D_007C3D20)
     /* 559D28 00659BA8 903C22AC */  sw         $v0, %lo(D_007C3C90)($at)
-    /* 559D2C 00659BAC 80B4A524 */  addiu      $a1, $a1, %lo(func_0027B480)
+    /* 559D2C 00659BAC 80B4A524 */  addiu      $a1, $a1, %lo(__ct__7CVectorFv)
     /* 559D30 00659BB0 2D300000 */  daddu      $a2, $zero, $zero
     /* 559D34 00659BB4 0C000724 */  addiu      $a3, $zero, 0xC
     /* 559D38 00659BB8 18591508 */  j          __construct_array

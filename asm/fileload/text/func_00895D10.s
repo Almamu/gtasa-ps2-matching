@@ -49,7 +49,7 @@ glabel func_00895D10
     /* 841C 00895D9C 2D208002 */   daddu     $a0, $s4, $zero
     /* 8420 00895DA0 2D904000 */  daddu      $s2, $v0, $zero
     /* 8424 00895DA4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 8428 00895DA8 180D0D0C */  jal        func_00343460
+    /* 8428 00895DA8 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 842C 00895DAC 02000524 */   addiu     $a1, $zero, 0x2
     /* 8430 00895DB0 1800918E */  lw         $s1, 0x18($s4)
     /* 8434 00895DB4 2DB84000 */  daddu      $s7, $v0, $zero
@@ -65,7 +65,7 @@ glabel func_00895D10
     /* 845C 00895DDC 05000624 */   addiu     $a2, $zero, 0x5
     /* 8460 00895DE0 2D804000 */  daddu      $s0, $v0, $zero
     /* 8464 00895DE4 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 8468 00895DE8 180D0D0C */  jal        func_00343460
+    /* 8468 00895DE8 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 846C 00895DEC 05000524 */   addiu     $a1, $zero, 0x5
     /* 8470 00895DF0 1800A58E */  lw         $a1, 0x18($s5)
     /* 8474 00895DF4 2A081300 */  slt        $at, $zero, $s3
@@ -155,7 +155,7 @@ glabel func_00895D10
     /* 859C 00895F1C D000A427 */  addiu      $a0, $sp, 0xD0
     /* 85A0 00895F20 2D28A001 */  daddu      $a1, $t5, $zero
     /* 85A4 00895F24 FFFF6634 */  ori        $a2, $v1, (0x80FFFFFF & 0xFFFF)
-    /* 85A8 00895F28 C855220C */  jal        func_00895720
+    /* 85A8 00895F28 C855220C */  jal        BlendDirtPalette__FPUiPCUiUiii
     /* 85AC 00895F2C 10000724 */   addiu     $a3, $zero, 0x10
     /* 85B0 00895F30 2D408001 */  daddu      $t0, $t4, $zero
     /* 85B4 00895F34 FF80033C */  lui        $v1, (0x80FFFFFF >> 16)
@@ -163,7 +163,7 @@ glabel func_00895D10
     /* 85BC 00895F3C FFFF0C25 */  addiu      $t4, $t0, -0x1
     /* 85C0 00895F40 2D28A001 */  daddu      $a1, $t5, $zero
     /* 85C4 00895F44 10000724 */  addiu      $a3, $zero, 0x10
-    /* 85C8 00895F48 C855220C */  jal        func_00895720
+    /* 85C8 00895F48 C855220C */  jal        BlendDirtPalette__FPUiPCUiUiii
     /* 85CC 00895F4C FFFF6634 */   ori       $a2, $v1, (0x80FFFFFF & 0xFFFF)
     /* 85D0 00895F50 FF006531 */  andi       $a1, $t3, 0xFF
     /* 85D4 00895F54 2D204000 */  daddu      $a0, $v0, $zero
@@ -177,11 +177,11 @@ glabel func_00895D10
     /* 85F4 00895F74 2D208002 */   daddu     $a0, $s4, $zero
     /* 85F8 00895F78 080D0D0C */  jal        RwRasterUnlock
     /* 85FC 00895F7C 00000000 */   nop
-    /* 8600 00895F80 260D0D0C */  jal        func_00343498
+    /* 8600 00895F80 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 8604 00895F84 2D208002 */   daddu     $a0, $s4, $zero
     /* 8608 00895F88 080D0D0C */  jal        RwRasterUnlock
     /* 860C 00895F8C 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 8610 00895F90 260D0D0C */  jal        func_00343498
+    /* 8610 00895F90 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 8614 00895F94 2D20A002 */   daddu     $a0, $s5, $zero
     /* 8618 00895F98 E812848F */  lw         $a0, 0x12E8($gp) /* Failed to symbolize address 0x0066C4D8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 861C 00895F9C 90190D0C */  jal        func_00346640

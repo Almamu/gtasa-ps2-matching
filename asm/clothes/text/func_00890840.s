@@ -170,7 +170,7 @@ glabel func_00890840
     /* 3104 00890A84 C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 3108 00890A88 2D804000 */   daddu     $s0, $v0, $zero
     /* 310C 00890A8C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3110 00890A90 1049220C */  jal        func_00892440
+    /* 3110 00890A90 1049220C */  jal        CopyTexture__15CClothesBuilderFP9RwTexture
     /* 3114 00890A94 2DA84000 */   daddu     $s5, $v0, $zero
     /* 3118 00890A98 0F004012 */  beqz       $s2, .L00890AD8
     /* 311C 00890A9C 2D884000 */   daddu     $s1, $v0, $zero
@@ -283,7 +283,7 @@ glabel func_00890840
     /* 32AC 00890C2C C6190D0C */  jal        RwTexDictionaryFindNamedTexture
     /* 32B0 00890C30 2D904000 */   daddu     $s2, $v0, $zero
     /* 32B4 00890C34 2D200002 */  daddu      $a0, $s0, $zero
-    /* 32B8 00890C38 1049220C */  jal        func_00892440
+    /* 32B8 00890C38 1049220C */  jal        CopyTexture__15CClothesBuilderFP9RwTexture
     /* 32BC 00890C3C 2D884000 */   daddu     $s1, $v0, $zero
     /* 32C0 00890C40 2D804000 */  daddu      $s0, $v0, $zero
     /* 32C4 00890C44 2D284002 */  daddu      $a1, $s2, $zero
@@ -431,7 +431,7 @@ glabel func_00890840
     /* 34D0 00890E50 2D202002 */   daddu     $a0, $s1, $zero
     /* 34D4 00890E54 16000012 */  beqz       $s0, .L00890EB0
     /* 34D8 00890E58 2DA84000 */   daddu     $s5, $v0, $zero
-    /* 34DC 00890E5C 1049220C */  jal        func_00892440
+    /* 34DC 00890E5C 1049220C */  jal        CopyTexture__15CClothesBuilderFP9RwTexture
     /* 34E0 00890E60 2D200002 */   daddu     $a0, $s0, $zero
     /* 34E4 00890E64 1800A012 */  beqz       $s5, .L00890EC8
     /* 34E8 00890E68 2D804000 */   daddu     $s0, $v0, $zero
@@ -455,7 +455,7 @@ glabel func_00890840
   .L00890EB0:
     /* 3530 00890EB0 0042040C */  jal        GetFirstTexture__FP15RwTexDictionary
     /* 3534 00890EB4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3538 00890EB8 1049220C */  jal        func_00892440
+    /* 3538 00890EB8 1049220C */  jal        CopyTexture__15CClothesBuilderFP9RwTexture
     /* 353C 00890EBC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3540 00890EC0 2D804000 */  daddu      $s0, $v0, $zero
     /* 3544 00890EC4 00000000 */  nop

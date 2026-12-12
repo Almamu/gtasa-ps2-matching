@@ -39,7 +39,7 @@ glabel func_003637F0
     /* 2639D4 00363854 08004056 */  bnel       $s2, $zero, .L00363878
     /* 2639D8 00363858 23000292 */   lbu       $v0, 0x23($s0)
     /* 2639DC 0036385C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2639E0 00363860 180D0D0C */  jal        func_00343460
+    /* 2639E0 00363860 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 2639E4 00363864 01000524 */   addiu     $a1, $zero, 0x1
     /* 2639E8 00363868 03004054 */  bnel       $v0, $zero, .L00363878
     /* 2639EC 0036386C 23000292 */   lbu       $v0, 0x23($s0)
@@ -69,7 +69,7 @@ glabel func_003637F0
     /* 263A3C 003638BC 00000000 */   nop
     /* 263A40 003638C0 03004016 */  bnez       $s2, .L003638D0
     /* 263A44 003638C4 00000000 */   nop
-    /* 263A48 003638C8 260D0D0C */  jal        func_00343498
+    /* 263A48 003638C8 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 263A4C 003638CC 2D200002 */   daddu     $a0, $s0, $zero
   .L003638D0:
     /* 263A50 003638D0 04006016 */  bnez       $s3, .L003638E4

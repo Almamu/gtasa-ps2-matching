@@ -793,7 +793,7 @@ glabel Update__5CRopeFv
     /* 2AD45C 003AD2DC CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     /* 2AD460 003AD2E0 2D208002 */  daddu      $a0, $s4, $zero
     /* 2AD464 003AD2E4 00608244 */  mtc1       $v0, $f12
-    /* 2AD468 003AD2E8 00AE0E0C */  jal        func_003AB800
+    /* 2AD468 003AD2E8 00AE0E0C */  jal        UpdateWeightInRope__5CRopeF7CVectorfP7CVector
     /* 2AD46C 003AD2EC 9004A627 */   addiu     $a2, $sp, 0x490
     /* 2AD470 003AD2F0 43014010 */  beqz       $v0, .L003AD800
     /* 2AD474 003AD2F4 00000000 */   nop
