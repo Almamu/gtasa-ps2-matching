@@ -3,3 +3,8 @@ matched:
 - DeleteCutSceneCamDataMemory__7CCameraFv
 - FindSplinePathPositionFloat__FPfPffRUi
 - FindSplinePathPositionVector__FP7CVectorPffRUi
+- LoadPathSplines__7CCameraFi
+shared:
+  LoadPathSplines__7CCameraFi+0xdc: 0x0066B23C
+  LoadPathSplines__7CCameraFi+0x17c: 0x0066B240
+  LoadPathSplines__7CCameraFi+0x1a0: 0x0066B244

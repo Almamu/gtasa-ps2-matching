@@ -4,6 +4,7 @@ matched:
 - BreakTowLink__8CTrailerFv
 - GetTowBarPos__8CTrailerFR7CVectorbP8CVehicle
 - GetTowHitchPos__8CTrailerFR7CVectorbP8CVehicle
+- PreRender__8CTrailerFv
 - ProcessAI__8CTrailerFRUi
 - ProcessControl__8CTrailerFv
 - ProcessEntityCollision__8CTrailerFP7CEntityP9CColPoint

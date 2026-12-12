@@ -1,9 +1,22 @@
 src: src/Game/Core/QuadTree.cpp
 matched:
+- AddItem__13CQuadTreeNodeFPvRC5CRect
+- Add__18CPtrListSingleLinkFPv
+- Add__18CPtrNodeSingleLinkFR18CPtrListSingleLink
 - DeleteItem__13CQuadTreeNodeFPv
+- FindSector__13CQuadTreeNodeFRC9CVector2D
+- ForAllMatching__13CQuadTreeNodeFRC9CVector2DPFRC9CVector2DPv_v
+- GetAllMatching__13CQuadTreeNodeFRC5CRectR18CPtrListSingleLink
+- GetAllMatching__13CQuadTreeNodeFRC9CVector2DR18CPtrListSingleLink
+- GetHeadPtr__18CPtrListSingleLinkFv
+- GetNextPtr__8CPtrNodeFv
+- GetPtr__8CPtrNodeCFv
+- InSector__13CQuadTreeNodeFRC5CRecti
 - InitPool__13CQuadTreeNodeFv
 - __ct__13CQuadTreeNodeFRC5CRecti
+- __ct__18CPtrNodeSingleLinkFPv
 - __ct__38CPool_LT_13CQuadTreeNode_CM_13CQuadTreeNode_GT_FiPCc
+- __ct__8CPtrNodeFPv
 - __nw__13CQuadTreeNodeFUi
 constants:
   InitPool__13CQuadTreeNodeFv+0x24: 0x00626868

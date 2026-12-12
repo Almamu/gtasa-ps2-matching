@@ -1,3 +1,6 @@
+#pragma auto_inline on
+#pragma inline_depth(6)  // Retail traversal routines inline six levels of recursion.
+
 #include "QuadTree.h"
 // FAKEMATCH (#4415): the original's unit parsed more IL of its own ahead of its functions than QuadTree.h gives
 // ours, so CRect::DoesIntersect's precompiled copy came first (5524e0) and InSector wasn't held on it. Route.h is the
@@ -176,8 +179,8 @@ Int32 CQuadTreeNode::FindSector(const CRect &bb)
 
 Int32 CQuadTreeNode::FindSector(const CVector2D &Position)
 {
-    float centreX = (m_rect.left + m_rect.right) * 0.5f;
-    float centreY = (m_rect.bottom + m_rect.top) * 0.5f;
+    float centreX = (m_rect.left + m_rect.right) / 2.0f;
+    float centreY = (m_rect.bottom + m_rect.top) / 2.0f;
     bool bTop;
     Int32 ChildIndex = -1;  // the DWARF's const -1 (QuadTree.cpp:311, after bTop)
 
@@ -228,20 +231,20 @@ bool CQuadTreeNode::InSector(const CRect &bb, int32 sectorIndex)
     switch (sectorIndex)
     {
     case TOP_LEFT:
-        newBB.right = (newBB.right + newBB.left) * 0.5f;
-        newBB.bottom = (newBB.top + newBB.bottom) * 0.5f;
+        newBB.right = (newBB.right + newBB.left) / 2.0f;
+        newBB.bottom = (newBB.top + newBB.bottom) / 2.0f;
         break;
     case TOP_RIGHT:
-        newBB.left = (newBB.right + newBB.left) * 0.5f;
-        newBB.bottom = (newBB.top + newBB.bottom) * 0.5f;
+        newBB.left = (newBB.right + newBB.left) / 2.0f;
+        newBB.bottom = (newBB.top + newBB.bottom) / 2.0f;
         break;
     case BOTTOM_LEFT:
-        newBB.right = (newBB.right + newBB.left) * 0.5f;
-        newBB.top = (newBB.top + newBB.bottom) * 0.5f;
+        newBB.right = (newBB.right + newBB.left) / 2.0f;
+        newBB.top = (newBB.top + newBB.bottom) / 2.0f;
         break;
     case BOTTOM_RIGHT:
-        newBB.left = (newBB.right + newBB.left) * 0.5f;
-        newBB.top = (newBB.top + newBB.bottom) * 0.5f;
+        newBB.left = (newBB.right + newBB.left) / 2.0f;
+        newBB.top = (newBB.top + newBB.bottom) / 2.0f;
         break;
     }
 
@@ -269,20 +272,20 @@ void CQuadTreeNode::AddItem(void *p_vData, const CRect &bb)
                     switch (i)
                     {
                     case TOP_LEFT:
-                        newBB.right = (newBB.right + newBB.left) * 0.5f;
-                        newBB.bottom = (newBB.top + newBB.bottom) * 0.5f;
+                        newBB.right = (newBB.right + newBB.left) / 2.0f;
+                        newBB.bottom = (newBB.top + newBB.bottom) / 2.0f;
                         break;
                     case TOP_RIGHT:
-                        newBB.left = (newBB.right + newBB.left) * 0.5f;
-                        newBB.bottom = (newBB.top + newBB.bottom) * 0.5f;
+                        newBB.left = (newBB.right + newBB.left) / 2.0f;
+                        newBB.bottom = (newBB.top + newBB.bottom) / 2.0f;
                         break;
                     case BOTTOM_LEFT:
-                        newBB.right = (newBB.right + newBB.left) * 0.5f;
-                        newBB.top = (newBB.top + newBB.bottom) * 0.5f;
+                        newBB.right = (newBB.right + newBB.left) / 2.0f;
+                        newBB.top = (newBB.top + newBB.bottom) / 2.0f;
                         break;
                     case BOTTOM_RIGHT:
-                        newBB.left = (newBB.right + newBB.left) * 0.5f;
-                        newBB.top = (newBB.top + newBB.bottom) * 0.5f;
+                        newBB.left = (newBB.right + newBB.left) / 2.0f;
+                        newBB.top = (newBB.top + newBB.bottom) / 2.0f;
                         break;
                     }
                     mp_Children[i] = new CQuadTreeNode(newBB, m_Depth - 1);

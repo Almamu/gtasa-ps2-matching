@@ -27,7 +27,7 @@ glabel VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv
     /* 2C8F98 003C8E18 2D200002 */   daddu     $a0, $s0, $zero
     /* 2C8F9C 003C8E1C 04004014 */  bnez       $v0, .L003C8E30
     /* 2C8FA0 003C8E20 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2C8FA4 003C8E24 B401140C */  jal        CustomPipeMaterialSetup__19CVehiclePipelinePS2FP10RpMaterialPv
+    /* 2C8FA4 003C8E24 B401140C */  jal        CustomPipeMaterialSetup__19CVehiclePipelinePS2FP10RpMaterial
     /* 2C8FA8 003C8E28 00000000 */   nop
     /* 2C8FAC 003C8E2C 00000000 */  nop
   .L003C8E30:
@@ -122,7 +122,7 @@ glabel VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv
     /* 2C90F0 003C8F70 100043A0 */   sb        $v1, 0x10($v0)
     /* 2C90F4 003C8F74 00000000 */  nop
   .L003C8F78:
-    /* 2C90F8 003C8F78 B401140C */  jal        CustomPipeMaterialSetup__19CVehiclePipelinePS2FP10RpMaterialPv
+    /* 2C90F8 003C8F78 B401140C */  jal        CustomPipeMaterialSetup__19CVehiclePipelinePS2FP10RpMaterial
     /* 2C90FC 003C8F7C 2D200002 */   daddu     $a0, $s0, $zero
   .L003C8F80:
     /* 2C9100 003C8F80 2D100002 */  daddu      $v0, $s0, $zero
