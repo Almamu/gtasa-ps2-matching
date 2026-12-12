@@ -32,6 +32,11 @@ PREFIX = "mips64el-unknown-linux-gnuabi64-"
 AS_FLAGS = ["-EL", "-march=r5900", "-mabi=o64", "-G", "0", "-no-pad-sections", "-I", str(ROOT / "include")]
 # the game's compiler (docs/compiler.md), from tools/fetch-compilers.py
 MWCC = "tools/compilers/mwcps2-3.0b52-030722/mwccps2.exe"
+EE_GCC = "ee-gcc2.95.3-136"
+EE_GCC_ROOT = f"tools/compilers/{EE_GCC}"
+EE_GCC_DEFAULT_FLAGS = "-O2"
+EE_GCC_FLAGS = ["-ffunction-sections", "-fdata-sections", "-Iinclude", "-Isrc",
+                "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/ee/include", "-Ideps/sdk-3.0.3/rtlibs/ee/include"]
 # -gccinc: "..." includes look in the including file's folder first, as the PC version's sources expect
 # include/ first (our own), then the PS2 SDK's newlib and gcc headers (the build tools' zip has them)
 # Metrowerks' Standard Library as CodeWarrior for PS2 R3.04 ships it (MSL C++ 0x8100, the game's std::vector), over
@@ -215,7 +220,7 @@ def main_symbols_for_overlays(elf: Path, out_dir: Path) -> Path:
 
 UNITS_DIR = ROOT / "config/units"
 # a unit file's fields, in this order (anything else after them, sorted)
-UNIT_FIELDS = ("src", "flags", "matched", "constants", "shared", "copies", "borrows", "own")
+UNIT_FIELDS = ("src", "compiler", "flags", "matched", "constants", "shared", "copies", "borrows", "own")
 
 
 def unit_path(target: str, src: str) -> Path:
@@ -270,9 +275,9 @@ def dump_unit(unit: dict) -> str:
 
 
 def write_unit(target: str, unit: dict) -> bool:
-    """write a unit's file (or delete it when it matches nothing); whether it changed"""
+    """Write a unit, preserving explicit compiler selection before its first match."""
     path = unit_path(target, unit["src"])
-    if not unit.get("matched"):
+    if not unit.get("matched") and not unit.get("compiler"):
         if path.exists():
             path.unlink()
             return True
@@ -285,14 +290,27 @@ def write_unit(target: str, unit: dict) -> bool:
     return True
 
 
+def default_unit_flags(unit: dict) -> str:
+    return EE_GCC_DEFAULT_FLAGS if unit.get("compiler") == EE_GCC else DEFAULT_CFLAGS
+
+
 def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
     obj.parent.mkdir(parents=True, exist_ok=True)
     src = unit["src"]
-    flags = shlex.split(unit.get("flags") or DEFAULT_CFLAGS)
-    lang = ["-lang", "c++"] if src.endswith(".cpp") else []
+    compiler = unit.get("compiler")
     defines = ["-DNONMATCHING"] if nonmatching else []
-    run(["wibo", MWCC, "-c", *flags, *lang, *MWCC_FLAGS, *defines, "-o", str(obj.relative_to(ROOT)), src],
-        env={**os.environ, "MWCIncludes": "."})
+    output = str(obj.relative_to(ROOT))
+    flags = shlex.split(unit.get("flags") or default_unit_flags(unit))
+    if compiler == EE_GCC:
+        run(["wibo", f"{EE_GCC_ROOT}/bin/ee-gcc.exe", "-c",
+             "-B", f"{EE_GCC_ROOT}/lib/gcc-lib/ee/2.95.3/", *flags, *EE_GCC_FLAGS, *defines, src, "-o", output])
+        mwobj.prepare_gcc_object(obj)
+    elif compiler:
+        raise SystemExit(f"{src}: unsupported compiler {compiler}")
+    else:
+        lang = ["-lang", "c++"] if src.endswith(".cpp") else []
+        run(["wibo", MWCC, "-c", *flags, *lang, *MWCC_FLAGS, *defines, "-o", output, src],
+            env={**os.environ, "MWCIncludes": "."})
 
 
 _YAML_CACHE: dict[Path, tuple[int, object]] = {}

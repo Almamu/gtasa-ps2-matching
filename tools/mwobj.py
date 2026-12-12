@@ -10,7 +10,7 @@ from pathlib import Path
 
 SHT_SYMTAB, SHT_PROGBITS, SHT_NOBITS = 2, 1, 8
 SHF_ALLOC, SHF_EXECINSTR = 0x2, 0x4
-STT_OBJECT, STT_FUNC = 1, 2
+STT_OBJECT, STT_FUNC, STT_SECTION = 1, 2, 3
 STB_GLOBAL, STB_WEAK = 1, 2
 SHDR = struct.Struct("<IIIIIIIIII")  # name type flags addr offset size link info addralign entsize
 SYM = struct.Struct("<IIIBBH")  # name value size info other shndx
@@ -113,7 +113,7 @@ def data_symbols(path: Path) -> dict[str, tuple[int, str, bytes, int]]:
 
 
 SHT_REL = 9
-R_MIPS_32 = 2
+R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16 = 2, 4, 5, 6
 
 
 def data_relocations(path: Path) -> dict[str, list[tuple[int, int, str]]]:
@@ -141,6 +141,53 @@ def data_relocations(path: Path) -> dict[str, list[tuple[int, int, str]]]:
                 if value <= r_off < value + size:
                     out.setdefault(owner, []).append((r_off - value, r_info & 0xFF, names.get(r_info >> 8, "")))
     return out
+
+
+def prepare_gcc_object(path: Path) -> None:
+    """Normalize EE GCC's ELF section references and local-symbol boundary."""
+    obj = Object(path)
+    symtab_index = next(i for i, sh in enumerate(obj.sections) if sh[1] == SHT_SYMTAB)
+    symbols = list(obj.symbols())
+    # Old EE binutils can interleave local and global entries. Modern ld
+    # requires the locals first, with sh_info pointing to the first global.
+    ordered = sorted(symbols, key=lambda symbol: (symbol[2] >> 4) != 0)
+    indices = {symbol[0]: index for index, symbol in enumerate(ordered)}
+    symtab = obj.sections[symtab_index]
+    symtab[7] = sum((info >> 4) == 0 for _, _, info, _, _ in symbols)
+
+    section_symbols = {}
+    owners = {}
+    for index, _, info, section, offset in symbols:
+        kind = info & 0xF
+        if not 0 < section < obj.shnum:
+            continue
+        if kind == STT_SECTION:
+            section_symbols[section] = index
+        elif kind in (STT_FUNC, STT_OBJECT):
+            _, value, _, _, _, _ = SYM.unpack_from(obj.data, offset)
+            owners.setdefault(section, []).append((index, value))
+    redirects = {
+        index: owners[section][0][0]
+        for section, index in section_symbols.items()
+        if len(owners.get(section, [])) == 1 and owners[section][0][1] == 0
+    }
+
+    entries = b"".join(obj.data[offset:offset + SYM.size] for _, _, _, _, offset in ordered)
+    obj.data[symtab[4]:symtab[4] + symtab[5]] = entries
+
+    # The section symbol and its owner have the same address. GP-relative
+    # references also depend on symbol binding, so only redirect absolute references.
+    absolute_relocations = {R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16}
+    for sh in obj.sections:
+        if sh[1] != SHT_REL or sh[6] != symtab_index:
+            continue
+        for offset in range(sh[4], sh[4] + sh[5], 8):
+            info, = struct.unpack_from("<I", obj.data, offset + 4)
+            symbol, kind = info >> 8, info & 0xFF
+            if kind in absolute_relocations:
+                symbol = redirects.get(symbol, symbol)
+            struct.pack_into("<I", obj.data, offset + 4, (indices[symbol] << 8) | kind)
+    obj.save()
 
 
 def split_sections(path: Path) -> dict[str, str]:
