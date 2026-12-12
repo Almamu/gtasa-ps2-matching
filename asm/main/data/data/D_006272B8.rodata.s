@@ -15,8 +15,8 @@ dlabel _rpUVAnimLinearInterpolatorInfo
     /* 52744C 006272CC 00E24F00 */ .word func_004FE200
     /* 527450 006272D0 B8E24F00 */ .word func_004FE2B8
     /* 527454 006272D4 00E04F00 */ .word func_004FE000
-    /* 527458 006272D8 50DD4F00 */ .word func_004FDD50
-    /* 52745C 006272DC 38DE4F00 */ .word func_004FDE38
-    /* 527460 006272E0 28DF4F00 */ .word func_004FDF28
+    /* 527458 006272D8 50DD4F00 */ .word RpUVAnimKeyFrameStreamRead
+    /* 52745C 006272DC 38DE4F00 */ .word RpUVAnimKeyFrameStreamWrite
+    /* 527460 006272E0 28DF4F00 */ .word RpUVAnimKeyFrameStreamGetSize
     /* 527464 006272E4 44000000 */ .word 0x00000044
 enddlabel _rpUVAnimLinearInterpolatorInfo

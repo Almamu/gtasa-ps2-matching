@@ -34,6 +34,8 @@ typedef struct _rpUVAnimCustomData
 } _rpUVAnimCustomData;
 
 extern RpUVAnimMaterialGlobalVars RpUVAnimMaterialGlobals;
+extern RtAnimInterpolatorInfo _rpUVAnimLinearInterpolatorInfo;
+extern RtAnimInterpolatorInfo _rpUVAnimParamInterpolatorInfo;
 extern RwInt32 _rpUVAnimCustomDataFreeListBlockSize;
 extern RwInt32 _rpUVAnimCustomDataFreeListPreallocBlocks;
 extern RwFreeList *_rpUVAnimCustomDataFreeList;

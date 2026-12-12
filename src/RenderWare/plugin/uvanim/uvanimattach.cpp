@@ -8,8 +8,6 @@
 
 extern RwModuleInfo rpUVAnimModule;
 
-extern RtAnimInterpolatorInfo _rpUVAnimLinearInterpolatorInfo;
-extern RtAnimInterpolatorInfo _rpUVAnimParamInterpolatorInfo;
 
 extern "C" RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
     RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
