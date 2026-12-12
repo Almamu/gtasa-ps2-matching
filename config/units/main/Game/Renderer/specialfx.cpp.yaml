@@ -4,6 +4,7 @@ matched:
 - AddMarker__9C3dMarkerFUiUsfUcUcUcUcUsfs
 - AddTrace__13CBulletTracesFP7CVectorP7CVectorfUiUc
 - AddTrace__13CBulletTracesFP7CVectorP7CVectoriP7CEntity
+- BeforeConstructRenderList__8CMirrorsFv
 - BeforeMainRender__8CMirrorsFv
 - BuildCamMatrix__8CMirrorsFP7CMatrix7CVector7CVector
 - BuildCameraMatrixForScreens__8CMirrorsFP7CMatrix
@@ -30,6 +31,7 @@ matched:
 - RegisterStreak__18CMotionBlurStreaksFUiUcUcUcUc7CVector7CVector
 - RemoveRefsCB__FP8RpAtomicPv
 - Render2DFXs__10CSpecialFXFv
+- RenderMirrorBuffer__8CMirrorsFv
 - RenderOutGeometryBuffer__11CShinyTextsFv
 - RenderOutGeometryBuffer__13CBrightLightsFv
 - Render__10C3dMarkersFv
@@ -76,6 +78,8 @@ constants:
   Init__10C3dMarkersFv+0x138: 0x00600008
   Init__10CSpecialFXFv+0x148: 0x005FFF48
   Init__10CSpecialFXFv+0x164: 0x005FFF58
+  MirrorIndex: 0x00600080
+  MirrorVertex: 0x0081B080
   Render2DFXs__10CSpecialFXFv+0x8c: 0x0066753C
   Render__10C3dMarkersFv+0x1c: 0x0081B050
   Render__10C3dMarkersFv+0x28: 0x0081B060

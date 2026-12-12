@@ -2522,45 +2522,32 @@ void CMirrors::BeforeConstructRenderList()
     bool bMirrorsGoingOn = false;
     CMirrorAttributeZone *pMirrorZone;
 
-    if (d3dRestored)
-    {
-        d3dRestored = false;
-        Init();
-    }
-
     CVehicle *pPlayerVehicle = FindPlayerVehicle();
 
-    if (pPlayerVehicle && (pPlayerVehicle->GetVehicleType() == VEHICLE_TYPE_HELI ||
-                           pPlayerVehicle->GetVehicleType() == VEHICLE_TYPE_PLANE))
+    if (!pPlayerVehicle || (pPlayerVehicle->GetVehicleType() != VEHICLE_TYPE_HELI &&
+                            pPlayerVehicle->GetVehicleType() != VEHICLE_TYPE_PLANE))
     {
-        pMirrorZone = NULL;
-    }
-    else
-    {
-        pMirrorZone = CCullZones::FindMirrorAttributesForCoors(TheCamera.GetPosition());
+        if ((pMirrorZone = CCullZones::FindMirrorAttributesForCoors(TheCamera.GetPosition())) != NULL)
+            bMirrorsGoingOn = true;
     }
 
-    if (pMirrorZone)
+    if (bMirrorsGoingOn && (pMirrorZone->Flags & MIRROR_FLAGS_SCREENS_1))
     {
-        bMirrorsGoingOn = true;
-        if (pMirrorZone->Flags & 2)
+        bMirrorsGoingOn = false;
+        for (Int32 S = 0; S < 2; S++)
         {
-            bMirrorsGoingOn = false;
-            for (Int32 S = 0; S < 2; S++)
+            TheCamera.m_bMirrorActive = false;
+            if (TheCamera.IsSphereVisible(
+                    CVector(
+                        (Screens8Track[S].x1 + Screens8Track[S].x2 + Screens8Track[S].x3 + Screens8Track[S].x4) *
+                            0.25f,
+                        (Screens8Track[S].y1 + Screens8Track[S].y2 + Screens8Track[S].y3 + Screens8Track[S].y4) *
+                            0.25f,
+                        (Screens8Track[S].z1 + Screens8Track[S].z2 + Screens8Track[S].z3 + Screens8Track[S].z4) *
+                            0.25f),
+                    8.0f))
             {
-                TheCamera.m_bMirrorActive = false;
-                if (TheCamera.IsSphereVisible(
-                        CVector(
-                            (Screens8Track[S].x1 + Screens8Track[S].x2 + Screens8Track[S].x3 + Screens8Track[S].x4) *
-                                0.25f,
-                            (Screens8Track[S].y1 + Screens8Track[S].y2 + Screens8Track[S].y3 + Screens8Track[S].y4) *
-                                0.25f,
-                            (Screens8Track[S].z1 + Screens8Track[S].z2 + Screens8Track[S].z3 + Screens8Track[S].z4) *
-                                0.25f),
-                        8.0f))
-                {
-                    bMirrorsGoingOn = true;
-                }
+                bMirrorsGoingOn = true;
             }
         }
     }
@@ -2675,30 +2662,34 @@ void CMirrors::RenderMirrorBuffer()
         // each screen is one quad, 4 white vertices and 6 indices, its corners the subscripts
         for (Int32 Screen = 0; Screen < NumScreens; Screen++, pScreenDefs++)
         {
-            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[0], pScreenDefs->x1, pScreenDefs->y1, pScreenDefs->z1);
-            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[1], pScreenDefs->x2, pScreenDefs->y2, pScreenDefs->z2);
-            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[2], pScreenDefs->x3, pScreenDefs->y3, pScreenDefs->z3);
-            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[3], pScreenDefs->x4, pScreenDefs->y4, pScreenDefs->z4);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[0], 255, 255, 255, 255);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[1], 255, 255, 255, 255);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[2], 255, 255, 255, 255);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[3], 255, 255, 255, 255);
-            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[0], 0.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[0], 0.0f);
-            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[1], 1.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[1], 0.0f);
-            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[2], 1.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[2], 1.0f);
-            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[3], 0.0f);
-            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[3], 1.0f);
+            TempBufferVerticesStored = 0;
+            TempBufferIndicesStored = 0;
+
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored], pScreenDefs->x1, pScreenDefs->y1, pScreenDefs->z1);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], pScreenDefs->x2, pScreenDefs->y2, pScreenDefs->z2);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], pScreenDefs->x3, pScreenDefs->y3, pScreenDefs->z3);
+            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], pScreenDefs->x4, pScreenDefs->y4, pScreenDefs->z4);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored], 255, 255, 255, 255);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 255, 255, 255, 255);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 255, 255, 255, 255);
+            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 255, 255, 255, 255);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored], 0.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored], 0.0f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 1.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 0.0f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 1.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 1.0f);
+            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 0.0f);
+            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 1.0f);
             for (Int32 C = 0; C < MIRROR_NUM_INDICES / 2; C++)
             {
-                TempBufferRenderIndexList[C * 2] = MirrorIndex[C * 2];
-                TempBufferRenderIndexList[C * 2 + 1] = MirrorIndex[C * 2 + 1];
+                TempBufferRenderIndexList[TempBufferIndicesStored + C * 2] = TempBufferVerticesStored + MirrorIndex[C * 2];
+                TempBufferRenderIndexList[TempBufferIndicesStored + (C * 2 + 1)] = TempBufferVerticesStored + MirrorIndex[C * 2 + 1];
             }
-            TempBufferIndicesStored = MIRROR_NUM_INDICES;
-            TempBufferVerticesStored = MIRROR_NUM_VERTICES;
-            if (RwIm3DTransform(TempVertexBuffer->m_3d, MIRROR_NUM_VERTICES, NULL, rwIM3D_VERTEXUV))
+            TempBufferIndicesStored += MIRROR_NUM_INDICES;
+            TempBufferVerticesStored += MIRROR_NUM_VERTICES;
+            if (TempBufferIndicesStored &&
+                RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStored, NULL, rwIM3D_VERTEXUV))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
                 RwIm3DEnd();
@@ -2711,6 +2702,7 @@ void CMirrors::RenderMirrorBuffer()
         RwIm2DVertexSetScreenX(&MirrorVertex[0], 0.0f);
         RwIm2DVertexSetScreenY(&MirrorVertex[0], 0.0f);
         RwIm2DVertexSetScreenZ(&MirrorVertex[0], RwIm2DGetNearScreenZ());
+        RwIm2DVertexSetCameraZ(&MirrorVertex[0], RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetRecipCameraZ(&MirrorVertex[0], 1.0f / RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetU(&MirrorVertex[0], 1.0f, 1.0f / RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetV(&MirrorVertex[0], 0.0f, 1.0f / RwCameraGetNearClipPlane(Scene.camera));
@@ -2719,6 +2711,7 @@ void CMirrors::RenderMirrorBuffer()
         RwIm2DVertexSetScreenX(&MirrorVertex[1], 0.0f);
         RwIm2DVertexSetScreenY(&MirrorVertex[1], ScreenHeight);
         RwIm2DVertexSetScreenZ(&MirrorVertex[1], RwIm2DGetNearScreenZ());
+        RwIm2DVertexSetCameraZ(&MirrorVertex[1], RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetRecipCameraZ(&MirrorVertex[1], 1.0f / RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetU(&MirrorVertex[1], 1.0f, 1.0f / RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetV(&MirrorVertex[1], 1.0f, 1.0f / RwCameraGetNearClipPlane(Scene.camera));
@@ -2727,6 +2720,7 @@ void CMirrors::RenderMirrorBuffer()
         RwIm2DVertexSetScreenX(&MirrorVertex[2], ScreenWidth);
         RwIm2DVertexSetScreenY(&MirrorVertex[2], ScreenHeight);
         RwIm2DVertexSetScreenZ(&MirrorVertex[2], RwIm2DGetNearScreenZ());
+        RwIm2DVertexSetCameraZ(&MirrorVertex[2], RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetRecipCameraZ(&MirrorVertex[2], 1.0f / RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetU(&MirrorVertex[2], 0.0f, 1.0f / RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetV(&MirrorVertex[2], 1.0f, 1.0f / RwCameraGetNearClipPlane(Scene.camera));
@@ -2735,51 +2729,14 @@ void CMirrors::RenderMirrorBuffer()
         RwIm2DVertexSetScreenX(&MirrorVertex[3], ScreenWidth);
         RwIm2DVertexSetScreenY(&MirrorVertex[3], 0.0f);
         RwIm2DVertexSetScreenZ(&MirrorVertex[3], RwIm2DGetNearScreenZ());
+        RwIm2DVertexSetCameraZ(&MirrorVertex[3], RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetRecipCameraZ(&MirrorVertex[3], 1.0f / RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetU(&MirrorVertex[3], 0.0f, 1.0f / RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetV(&MirrorVertex[3], 0.0f, 1.0f / RwCameraGetNearClipPlane(Scene.camera));
         RwIm2DVertexSetIntRGBA(&MirrorVertex[3], 255, 255, 255, 255);
 
-        RwIm2DRenderIndexedPrimitive_BUGFIX(rwPRIMTYPETRILIST, MirrorVertex, MIRROR_NUM_VERTICES, MirrorIndex,
+        RwIm2DRenderIndexedPrimitive(rwPRIMTYPETRILIST, MirrorVertex, MIRROR_NUM_VERTICES, MirrorIndex,
                                             MIRROR_NUM_INDICES);
-    }
-
-    if ((TheCamera.GetPosition() - CVector(216.0f, -42.0f, 1003.0f)).Magnitude() < 50.0f)
-    {
-        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-        RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
-        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDZERO);
-        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-
-        // the mirror's quad in the world, written out like the screens'
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[0], 216.0f, -45.0f, 1000.0f);
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[1], 216.0f, -45.0f, 1006.0f);
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[2], 216.0f, -39.0f, 1006.0f);
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[3], 216.0f, -39.0f, 1000.0f);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[0], 255, 255, 255, 255);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[1], 255, 255, 255, 255);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[2], 255, 255, 255, 255);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[3], 255, 255, 255, 255);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[0], 0.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[0], 0.0f);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[1], 1.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[1], 0.0f);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[2], 1.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[2], 1.0f);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[3], 0.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[3], 1.0f);
-        for (Int32 C = 0; C < MIRROR_NUM_INDICES / 2; C++)
-        {
-            TempBufferRenderIndexList[C * 2] = MirrorIndex[C * 2];
-            TempBufferRenderIndexList[C * 2 + 1] = MirrorIndex[C * 2 + 1];
-        }
-        TempBufferIndicesStored = MIRROR_NUM_INDICES;
-        TempBufferVerticesStored = MIRROR_NUM_VERTICES;
-        if (RwIm3DTransform(TempVertexBuffer->m_3d, MIRROR_NUM_VERTICES, NULL, rwIM3D_VERTEXUV))
-        {
-            RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
-            RwIm3DEnd();
-        }
     }
 
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
