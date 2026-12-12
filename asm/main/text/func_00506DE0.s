@@ -436,7 +436,7 @@ glabel func_00506DE0
     /* 40758C 0050740C 2D208002 */  daddu      $a0, $s4, $zero
     /* 407590 00507410 7001A527 */  addiu      $a1, $sp, 0x170
     /* 407594 00507414 2D306002 */  daddu      $a2, $s3, $zero
-    /* 407598 00507418 BC19140C */  jal        func_005066F0
+    /* 407598 00507418 BC19140C */  jal        GetEnvMapTranslation__FPC16RxPS2AllPipeDataPC11RwMatrixTagP28CustomEnvMapPipeMaterialDataP26CustomEnvMapPipeAtomicDataP5RwV2d
     /* 40759C 0050741C B001A827 */   addiu     $t0, $sp, 0x1B0
   .L00507420:
     /* 4075A0 00507420 00006382 */  lb         $v1, 0x0($s3)
