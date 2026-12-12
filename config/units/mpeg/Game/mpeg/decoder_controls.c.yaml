@@ -9,6 +9,8 @@ matched:
 - _sceMpegSetPtm
 - sceMpegClearRefBuff
 - sceMpegDelete
+- sceMpegDispCenterOffX
+- sceMpegDispCenterOffY
 - sceMpegDispHeight
 - sceMpegDispWidth
 - sceMpegGetBuffType

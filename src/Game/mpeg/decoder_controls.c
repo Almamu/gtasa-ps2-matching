@@ -33,7 +33,7 @@ typedef struct MpegDecoderState
     int decodeB;
     char unknownB4[0x10];
     int outputMode;
-    char unknownC8[0x18];
+    int displayCenterOffsets[6];
     int displayWidth;
     int displayHeight;
     char unknownE8[4];
@@ -235,6 +235,17 @@ int sceMpegDispWidth(sceMpeg *mpeg)
 int sceMpegDispHeight(sceMpeg *mpeg)
 {
     return mpeg->sys->displayHeight;
+}
+
+/* Both SDK accessors return the same offset table in this build. */
+int *sceMpegDispCenterOffX(sceMpeg *mpeg)
+{
+    return mpeg->sys->displayCenterOffsets;
+}
+
+int *sceMpegDispCenterOffY(sceMpeg *mpeg)
+{
+    return mpeg->sys->displayCenterOffsets;
 }
 
 int func_00893F28(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
