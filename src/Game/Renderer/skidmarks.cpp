@@ -43,17 +43,6 @@ void CSkidmarks::Init()
         aSkidmarks[C].Status = CActiveSkidmark::EMPTY;
         aSkidmarks[C].bUpdatedThisFrame = false;
     }
-
-    for (int32 C = 0; C < NUM_SKIDMARK_POINTS; C++)
-    {
-        SkidmarkIndexList[C * SKIDMARK_INDICES_PER_POINT + 0] = C * 2;
-        SkidmarkIndexList[C * SKIDMARK_INDICES_PER_POINT + 1] = C * 2 + 2;
-        SkidmarkIndexList[C * SKIDMARK_INDICES_PER_POINT + 2] = C * 2 + 1;
-
-        SkidmarkIndexList[C * SKIDMARK_INDICES_PER_POINT + 3] = C * 2 + 1;
-        SkidmarkIndexList[C * SKIDMARK_INDICES_PER_POINT + 4] = C * 2 + 2;
-        SkidmarkIndexList[C * SKIDMARK_INDICES_PER_POINT + 5] = C * 2 + 3;
-    }
 }
 
 void CSkidmarks::Shutdown()

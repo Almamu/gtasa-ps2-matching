@@ -1004,7 +1004,7 @@ glabel func_003A62E0
     /* 2A72E0 003A7160 00190300 */  sll        $v1, $v1, 4
     /* 2A72E4 003A7164 23186400 */  subu       $v1, $v1, $a0
     /* 2A72E8 003A7168 80180300 */  sll        $v1, $v1, 2
-    /* 2A72EC 003A716C 0C94090C */  jal        func_00265030
+    /* 2A72EC 003A716C 0C94090C */  jal        BlowUpRCBuggy__11CPlayerInfoFb
     /* 2A72F0 003A7170 21204300 */   addu      $a0, $v0, $v1
     /* 2A72F4 003A7174 7C030010 */  b          .L003A7F68
     /* 2A72F8 003A7178 2D100000 */   daddu     $v0, $zero, $zero

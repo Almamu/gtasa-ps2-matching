@@ -416,7 +416,7 @@ glabel func_00506DE0
     /* 407540 005073C0 F000A293 */  lbu        $v0, 0xF0($sp)
     /* 407544 005073C4 16004010 */  beqz       $v0, .L00507420
     /* 407548 005073C8 2D20E002 */   daddu     $a0, $s7, $zero
-    /* 40754C 005073CC 9421140C */  jal        func_00508650
+    /* 40754C 005073CC 9421140C */  jal        AllocEnvMapPipeAtomicData__24CCustomCarEnvMapPipelineFP8RpAtomic
     /* 407550 005073D0 00000000 */   nop
     /* 407554 005073D4 2D804000 */  daddu      $s0, $v0, $zero
     /* 407558 005073D8 05000016 */  bnez       $s0, .L005073F0

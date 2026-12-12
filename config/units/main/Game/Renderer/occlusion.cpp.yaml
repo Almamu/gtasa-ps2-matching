@@ -3,3 +3,4 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddOne__10COcclusionFfffffffffUib
 - Init__10COcclusionFv
+- OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder

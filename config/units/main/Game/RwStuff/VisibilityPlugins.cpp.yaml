@@ -42,6 +42,7 @@ matched:
 - RenderAtomicWithAlphaCB__18CVisibilityPluginsFP8RpAtomicPv
 - RenderAtomicWithAlpha__18CVisibilityPluginsFP8RpAtomici
 - RenderAtomic__18CVisibilityPluginsFPvf
+- RenderEntity__18CVisibilityPluginsFPvf
 - RenderFadingClumpCB__18CVisibilityPluginsFP8RpAtomic
 - RenderFadingEntities__18CVisibilityPluginsFv
 - RenderFadingUnderwaterEntities__18CVisibilityPluginsFv
@@ -80,4 +81,5 @@ matched:
 constants:
   clearClumpForAllAtomicsFlagCB__FP8RpAtomicPv: 0x00290BF0
   gAngleWithHorizontal: 0x0066BC1C
+  savedGsAlphaTest: 0x0066BC20
   setClumpForAllAtomicsFlagCB__FP8RpAtomicPv: 0x00290B90
