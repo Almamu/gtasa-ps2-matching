@@ -6,6 +6,7 @@ matched:
 - DrasticTidyUpMemory__5CGameFb
 - FinalShutdown__5CGameFv
 - InitialiseOnceBeforeRW__5CGameFv
+- InitialiseWhenRestarting__5CGameFv
 - Initialise__5CGameFPCc
 - MoveAtomicMemoryCB__FP8RpAtomicPv
 - MoveAtomicMemory__FP8RpAtomicb
@@ -22,6 +23,14 @@ matched:
 - TidyUpModelInfo__FP14CBaseModelInfob
 constants:
   DrasticTidyUpMemory__5CGameFb+0x1c: 0x0066B974
+  InitialiseWhenRestarting__5CGameFv+0x44: 0x006661E0
+  InitialiseWhenRestarting__5CGameFv+0x68: 0x006661E8
+  InitialiseWhenRestarting__5CGameFv+0x88: 0x006661F0
+  InitialiseWhenRestarting__5CGameFv+0xac: 0x006661F8
+  InitialiseWhenRestarting__5CGameFv+0xe8: 0x00666200
+  InitialiseWhenRestarting__5CGameFv+0x118: 0x00666208
+  InitialiseWhenRestarting__5CGameFv+0x198: 0x00666210
+  InitialiseWhenRestarting__5CGameFv+0x1cc: 0x00666218
   Initialise__5CGameFPCc+0x14: 0x005FA238
   Initialise__5CGameFPCc+0x30: 0x005FA250
   Initialise__5CGameFPCc+0x58: 0x006661C8

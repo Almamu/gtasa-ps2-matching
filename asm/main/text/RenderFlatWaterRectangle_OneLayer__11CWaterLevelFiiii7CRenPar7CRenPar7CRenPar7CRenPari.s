@@ -267,7 +267,7 @@ glabel RenderFlatWaterRectangle_OneLayer__11CWaterLevelFiiii7CRenPar7CRenPar7CRe
     /* 86304 00186184 5800A727 */  addiu      $a3, $sp, 0x58
     /* 86308 00186188 8C00A827 */  addiu      $t0, $sp, 0x8C
     /* 8630C 0018618C 7000A927 */  addiu      $t1, $sp, 0x70
-    /* 86310 00186190 88140F0C */  jal        func_003C5220
+    /* 86310 00186190 88140F0C */  jal        AddPS2FlatWaterRectangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC9CVector2DRC9CVector2D
     /* 86314 00186194 6800AA27 */   addiu     $t2, $sp, 0x68
     /* 86318 00186198 0000BFDF */  ld         $ra, 0x0($sp)
     /* 8631C 0018619C 0800E003 */  jr         $ra

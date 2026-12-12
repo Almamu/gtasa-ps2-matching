@@ -11,6 +11,7 @@ matched:
 - FlushPS2SpriteBuffer__Fv
 - Flush__15PS2SpriteBufferFv
 - InitPS2SpriteBuffer__Fv
+- RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUcUcUcUsUci
 - ReserveCorners__15PS2SpriteBufferFi
 - ReserveQuads__15PS2SpriteBufferFi
 - ReserveSprites__15PS2SpriteBufferFi

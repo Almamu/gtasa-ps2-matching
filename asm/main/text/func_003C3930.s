@@ -16,7 +16,7 @@ glabel func_003C3930
     /* 2C3AB8 003C3938 2000B27F */  sq         $s2, 0x20($sp)
     /* 2C3ABC 003C393C 1000B17F */  sq         $s1, 0x10($sp)
     /* 2C3AC0 003C3940 2D908000 */  daddu      $s2, $a0, $zero
-    /* 2C3AC4 003C3944 1C0E0F0C */  jal        func_003C3870
+    /* 2C3AC4 003C3944 1C0E0F0C */  jal        PS2Sprite2dWritePacket__Fv
     /* 2C3AC8 003C3948 0000B07F */   sq        $s0, 0x0($sp)
     /* 2C3ACC 003C394C 80000324 */  addiu      $v1, $zero, 0x80
     /* 2C3AD0 003C3950 FE000224 */  addiu      $v0, $zero, 0xFE

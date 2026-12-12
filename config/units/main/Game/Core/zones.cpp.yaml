@@ -5,6 +5,7 @@ matched:
 - Calc2DDistanceBetween2Zones__9CTheZonesFP5CZoneP5CZone
 - CheckZonesForOverlap__9CTheZonesFv
 - CreateZone__9CTheZonesFPc9eZoneTypeffffff10eLevelNamePc
+- DoesPointLieWithinZoneWithGivenName__9CTheZonesFPC7CVectorUx9eZoneType
 - FillZonesWithGangColours__9CTheZonesFb
 - FindSmallestZoneForPosition__9CTheZonesFPC7CVectorUc
 - FindZoneByLabelAndReturnIndex__9CTheZonesFPc9eZoneType

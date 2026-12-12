@@ -26,7 +26,7 @@ dlabel __vt__4CBmx
     /* 55D910 0065D790 E0A63200 */ .word Teleport__5CBikeF7CVectorUc
     /* 55D914 0065D794 10811600 */ .word SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb
     /* 55D918 0065D798 00871600 */ .word SpecialEntityCalcCollisionSteps__8CVehicleFRbRb
-    /* 55D91C 0065D79C A0D23D00 */ .word func_003DD2A0
+    /* 55D91C 0065D79C A0D23D00 */ .word PreRender__4CBmxFv
     /* 55D920 0065D7A0 70BA3200 */ .word Render__5CBikeFv
     /* 55D924 0065D7A4 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55D928 0065D7A8 10092700 */ .word RemoveLighting__8CVehicleFb
@@ -75,7 +75,7 @@ dlabel __vt__4CBmx
     /* 55D9D4 0065D854 00E23D00 */ .word FindWheelWidth__4CBmxFb
     /* 55D9D8 0065D858 404F8900 */ .word 0x00894F40
     /* 55D9DC 0065D85C 30508900 */ .word 0x00895030
-    /* 55D9E0 0065D860 10B23D00 */ .word func_003DB210
+    /* 55D9E0 0065D860 10B23D00 */ .word ProcessAI__4CBmxFRUi
     /* 55D9E4 0065D864 00000000 */ .word 0x00000000
     /* 55D9E8 0065D868 00000000 */ .word 0x00000000
     /* 55D9EC 0065D86C 00000000 */ .word 0x00000000

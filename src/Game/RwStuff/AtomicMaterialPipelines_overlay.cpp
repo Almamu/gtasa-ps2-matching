@@ -112,7 +112,7 @@ bool InitialiseAtomicMaterialPipelines()
 
 struct PS2SpriteMeshData;
 
-extern "C" RwBool func_003C3780(void *pData, void **pClusters);
+RwBool PS2Sprite2dInstance(PS2SpriteMeshData *pData, void **pClusters);
 extern "C" RxNodeDefinition *func_00395758();
 extern "C" void func_003954D8(RxPipelineNode *, const PS2MaterialCluster *, RwUInt32);
 extern "C" void func_00395768(RxPipelineNode *, RwUInt32, RwUInt32, RwUInt32);
@@ -123,11 +123,11 @@ extern "C" RwBool func_00394E38(void *);
 extern "C" RwBool func_003C3930(void *);
 RwBool PS2SpriteInstance(PS2SpriteMeshData *pData, void **pClusters);
 extern "C" RwBool func_0058D930(void *);
-extern "C" RwBool func_004ACCC0(void *, void **);
+RwBool PS2SpriteQuadsInstance(PS2SpriteMeshData *pData, void **pClusters);
 extern "C" RwBool func_004ACEA0(void *);
 RwBool PS2SpriteCornersInstance(PS2SpriteMeshData *, void **);
 extern "C" RwBool func_0058CD40(void *);
-extern "C" RwBool func_004AC0B0(void *, void **);
+RwBool PS2SpriteQuadsAlternateInstance(PS2SpriteMeshData *pData, void **pClusters);
 extern "C" RwBool func_004AC2C0(void *);
 
 extern const PS2MaterialCluster D_00601530;
@@ -226,7 +226,7 @@ extern "C" RxPipeline *func_00896860()
         func_00395B10(pNode, D_006249A0, 32);
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
-        func_00395B90(pNode, 3, reinterpret_cast<void *>(func_003C3780));
+        func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2Sprite2dInstance));
         func_00395B90(pNode, 4, reinterpret_cast<void *>(func_003C3930));
     }
     return pPipeline;
@@ -317,7 +317,7 @@ extern "C" RxPipeline *func_008970F0()
         func_00395B10(pNode, D_00625DE0, 32);
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
-        func_00395B90(pNode, 3, reinterpret_cast<void *>(func_004ACCC0));
+        func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2SpriteQuadsInstance));
         func_00395B90(pNode, 4, reinterpret_cast<void *>(func_004ACEA0));
     }
     return pPipeline;
@@ -423,7 +423,7 @@ extern "C" RxPipeline *func_00897B80()
         func_00395B10(pNode, D_00625D40, 32);
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
-        func_00395B90(pNode, 3, reinterpret_cast<void *>(func_004AC0B0));
+        func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2SpriteQuadsAlternateInstance));
         func_00395B90(pNode, 4, reinterpret_cast<void *>(func_004AC2C0));
     }
     return pPipeline;

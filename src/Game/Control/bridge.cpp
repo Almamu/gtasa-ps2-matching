@@ -16,6 +16,7 @@ float CBridge::DefaultZLiftPart;
 float CBridge::DefaultZLiftRoad;
 float CBridge::DefaultZLiftWeight;
 
+// The PS2 bridge lifecycle and its two queries are stubs (0x00322850–0x00322888).
 void CBridge::Init()
 {
 }

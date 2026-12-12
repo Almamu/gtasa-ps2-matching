@@ -165,7 +165,7 @@ glabel SphereCastVsCaches__10CCollisionFP10CColSphereP7CVectoriP14CColCacheEntry
     /* 2ACE8 0012AB68 02000524 */  addiu      $a1, $zero, 0x2
     /* 2ACEC 0012AB6C 8001A627 */  addiu      $a2, $sp, 0x180
     /* 2ACF0 0012AB70 6001A727 */  addiu      $a3, $sp, 0x160
-    /* 2ACF4 0012AB74 508A0C0C */  jal        func_00322940
+    /* 2ACF4 0012AB74 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 2ACF8 0012AB78 10000824 */   addiu     $t0, $zero, 0x10
     /* 2ACFC 0012AB7C 4001A5C7 */  lwc1       $f5, 0x140($sp)
     /* 2AD00 0012AB80 8001A427 */  addiu      $a0, $sp, 0x180
