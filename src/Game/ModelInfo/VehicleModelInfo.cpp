@@ -1853,39 +1853,39 @@ int32 CVehicleModelInfo::GetMaximumNumberOfPassengersFromNumberOfDoors(int32 mod
     }
 }
 
-// The material comparison, out of line at 4c8b00 and inlined into AddUniqueMaterialToList's loop: whatever it found, it
-// returns false, as its out-of-line copy compares the texture, colour and pipeline, loads the specular term and gives
-// false either way. So the search loop is left with no body (add ecx, 4; dec eax; jne) and every material is appended,
-// as Android's comment on AddUniqueMaterialToList says
-// real name unknown: named from what it does: AddUniqueMaterialToList's comparison (was sub_4C8B00)
+// The PS2 compares the optional environment-map payload before sharing a material (0x0028FEF0).
 static bool AreMaterialsEqual(RpMaterial *pMaterial1, RpMaterial *pMaterial2)
 {
-    // Android's if has an empty body, which cl drops, comparison and all, before inlining. The original's last
-    // compare ends in a bare `fnstsw ax`: its jump went only once the cross-jumper merged this `return false` into the
-    // one below (`merge sunk` in the block log, after register allocation), so the test had a body that compiles the same
-    if (pMaterial1->texture == pMaterial2->texture && *(uint32 *)&pMaterial1->color == *(uint32 *)&pMaterial2->color &&
-        pMaterial1->pipeline == pMaterial2->pipeline &&
-        pMaterial1->surfaceProps.specular == pMaterial2->surfaceProps.specular)
+    if (pMaterial1->texture != pMaterial2->texture || *(uint32 *)&pMaterial1->color != *(uint32 *)&pMaterial2->color ||
+        pMaterial1->pipeline != pMaterial2->pipeline ||
+        pMaterial1->surfaceProps.specular != pMaterial2->surfaceProps.specular)
         return false;
 
-    return false;
+    const CustomEnvMapPipeMaterialData *pData1 = ENVMAPPIPEDATAPTR(pMaterial1);
+    const CustomEnvMapPipeMaterialData *pData2 = ENVMAPPIPEDATAPTR(pMaterial2);
+    Bool8 bEqual = 0;
+    if (pData1 == pData2 || (pData1 && pData2 && pData1->cfEnvScaleX == pData2->cfEnvScaleX &&
+                            pData1->cfEnvScaleY == pData2->cfEnvScaleY &&
+                            pData1->cfEnvTransSclX == pData2->cfEnvTransSclX &&
+                            pData1->cfEnvTransSclY == pData2->cfEnvTransSclY &&
+                            pData1->cfShininess == pData2->cfShininess && pData1->pEnvTexture == pData2->pEnvTexture))
+        bEqual = 1;
+    return bEqual;
 }
 
-// Android's, which is void there; the out-of-line copy at 4c8b30 returns 0 (xor eax, eax) after the append
-static int32 AddUniqueMaterialToList(RpMaterialList *pMatList, RpMaterial *pMat)
+extern "C" RwInt32 func_0037E5E0(RpMaterialList *pMatList, RpMaterial *pMat);
+
+static inline RpMaterial *AddUniqueMaterialToList(RpMaterialList *pMatList, RpMaterial *pMat)
 {
-    for (int32 i = 0; i < pMatList->numMaterials; i++)
+    for (int32 i = 0; i < pMatList->numMaterials; ++i)
     {
         if (AreMaterialsEqual(pMatList->materials[i], pMat))
-            return i;
+            return pMatList->materials[i];
     }
-
-    _rpMaterialListAppendMaterial(pMatList, pMat);
-
-    return 0;
+    func_0037E5E0(pMatList, pMat);
+    return NULL;
 }
 
-// The early return is the original's: Android's if round the loop gives two copies of the return
 static RpAtomic *UseReducedMaterialListCB(RpAtomic *pAtomic, void *pData)
 {
     RpMaterialList *pMatList = (RpMaterialList *)pData;
@@ -1895,11 +1895,17 @@ static RpAtomic *UseReducedMaterialListCB(RpAtomic *pAtomic, void *pData)
     if (CVisibilityPlugins::GetAtomicId(pAtomic) & VEHICLE_ATOMIC_UNIQUE_MATERIALS)
         return pAtomic;
 
-    for (int32 i = 0; i < pGeom->mesh->numMeshes; i++)
+    for (int32 i = 0; i < pGeom->mesh->numMeshes; i++, pMesh++)
     {
-        RpMaterial *pMat = pMesh->material;
-        AddUniqueMaterialToList(pMatList, pMat);
-        pMesh++;
+        RpMaterial *pExistingMaterial = AddUniqueMaterialToList(pMatList, pMesh->material);
+        if (pExistingMaterial)
+        {
+            int32 index = _rpMaterialListFindMaterialIndex(&pGeom->matList, pMesh->material);
+            RpMaterialDestroy(pMesh->material);
+            pGeom->matList.materials[index] = pExistingMaterial;
+            pMesh->material = pExistingMaterial;
+            RpMaterialAddRef(pExistingMaterial);
+        }
     }
 
     return pAtomic;
@@ -1914,7 +1920,7 @@ void CVehicleModelInfo::ReduceMaterialsInVehicle()
     CMemoryMgr::InitScratchPad();
 
     matList.space = 20;
-    matList.materials = (RpMaterial **)CMemoryMgr::Malloc(20 * sizeof(RpMaterial *), 0);
+    matList.materials = (RpMaterial **)CMemoryMgr::MallocFromScratchPad(20 * sizeof(RpMaterial *));
     matList.numMaterials = 0;
 
     uint32 time = CTimer::GetCurrentTimeInCycles();

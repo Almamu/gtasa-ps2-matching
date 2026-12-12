@@ -33,6 +33,7 @@ matched:
 - MoveObjectsCB__17CVehicleModelInfoFP8RwObjectPv
 - New__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_Fv
 - PreprocessHierarchy__17CVehicleModelInfoFv
+- ReduceMaterialsInVehicle__17CVehicleModelInfoFv
 - SetAnimFile__17CVehicleModelInfoFPCc
 - SetAtomicFlagCB__17CVehicleModelInfoFP8RwObjectPv
 - SetAtomicRenderCallbacks__17CVehicleModelInfoFv
@@ -56,6 +57,7 @@ matched:
 - __ct__Q217CVehicleModelInfo17CVehicleStructureFv
 - __dt__15UpgradePosnDescFv
 constants:
+  AreMaterialsEqual__FP10RpMaterialP10RpMaterial: 0x0028FEA0
   FindTextureCB__17CVehicleModelInfoFPCc+0x4c: 0x00666C78
   GetListOfComponentsNotUsedByRules__FUiiPi+0x0: 0x005FE210
   LoadEnvironmentMaps__17CVehicleModelInfoFv+0x4: 0x005FE228
@@ -83,5 +85,6 @@ constants:
   SetAtomicRendererCB__17CVehicleModelInfoFP8RpAtomicPv+0xdc: 0x00666C90
   SetAtomicRendererCB__17CVehicleModelInfoFP8RpAtomicPv+0x110: 0x00666C98
   SetCarCustomPlate__17CVehicleModelInfoFv+0x20: 0x005FE238
+  UseReducedMaterialListCB__FP8RpAtomicPv: 0x0028FFA0
   gDefaultFindCB: 0x0066BBE4
   wheelIds: 0x005FE1C0
