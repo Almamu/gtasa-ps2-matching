@@ -117,7 +117,7 @@ glabel func_00894720
     /* 6F28 008948A8 00000000 */   nop
     /* 6F2C 008948AC D400A2AF */  sw         $v0, 0xD4($sp)
     /* 6F30 008948B0 D400A58F */  lw         $a1, 0xD4($sp)
-    /* 6F34 008948B4 3C3E0A0C */  jal        func_0028F8F0
+    /* 6F34 008948B4 3C3E0A0C */  jal        AddVehicleRemapTxd__FPCci
     /* 6F38 008948B8 2D200002 */   daddu     $a0, $s0, $zero
     /* 6F3C 008948BC 00000000 */  nop
   .L008948C0:

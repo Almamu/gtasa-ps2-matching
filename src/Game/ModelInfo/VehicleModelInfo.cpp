@@ -1272,22 +1272,29 @@ void CVehicleModelInfo::PreprocessHierarchy()
     }
 }
 
+// The PS2 uses the SDK's character classification table directly (0x0028F914).
+// Invented name.
+inline int IsRemapDigit(unsigned char c)
+{
+    return (_ctype_ + 1)[c] & _N;
+}
+
 // Takes a txd's name and slot: a txd named after a vehicle with digits on the end is one of its remaps. LoadCdDirectory calls it.
 void AddVehicleRemapTxd(const char *pName, int32 txdIndex)
 {
     char modelName[24];
     int32 length = (int32)strlen(pName);
 
-    if (isdigit(pName[length - 1]))
+    if (IsRemapDigit(pName[length - 1]))
     {
         int32 i = length - 2;
 
-        while (isdigit(pName[i]))
+        while (IsRemapDigit(pName[i]))
             i--;
 
         i++;
         strncpy(modelName, pName, i);
-        modelName[i] = 0;
+        modelName[i] = '\0';
 
         CBaseModelInfo *pModelInfo =
             CModelInfo::GetModelInfo(modelName, MODEL_LANDSTAL, VEHICLE_REMAP_SEARCH_LAST_MODEL);
