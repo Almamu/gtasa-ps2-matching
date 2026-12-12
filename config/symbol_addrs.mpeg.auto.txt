@@ -24,6 +24,7 @@ sceGifPkAddGsAD = 0x0088DCD8; // type:func
 func_0088DD00 = 0x0088DD00; // type:func
 sceSdTransToIOP = 0x0088DDB0; // type:func
 func_0088DE58 = 0x0088DE58; // type:func
+sceIpuSync = 0x0088E508; // type:func
 func_00890E98 = 0x00890E98; // type:func
 _sequenceDisplayExtension = 0x008933C8; // type:func
 func_008935E8 = 0x008935E8; // type:func

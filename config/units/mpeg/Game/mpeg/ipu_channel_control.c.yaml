@@ -1,0 +1,8 @@
+src: src/Game/mpeg/ipu_channel_control.c
+compiler: ee-gcc2.9-991111
+matched:
+- sceIpuRestartDMA
+- sceIpuStopDMA
+- sceIpuSync
+- setD3_CHCR
+- setD4_CHCR

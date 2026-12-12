@@ -59,6 +59,6 @@ glabel func_008939F0
     /* 6124 00893AA4 2D200000 */  daddu      $a0, $zero, $zero
     /* 6128 00893AA8 000043AC */  sw         $v1, 0x0($v0)
     /* 612C 00893AAC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 6130 00893AB0 42392208 */  j          func_0088E508
+    /* 6130 00893AB0 42392208 */  j          sceIpuSync
     /* 6134 00893AB4 1000BD27 */   addiu     $sp, $sp, 0x10
 endlabel func_008939F0
