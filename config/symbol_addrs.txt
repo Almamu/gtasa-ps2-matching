@@ -261,6 +261,11 @@ PS2SpriteCornersInstance__FP17PS2SpriteMeshDataPPv = 0x0058CB10; // type:func (i
 PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag = 0x0058E270; // type:func (invented name)
 PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi = 0x0058D690; // type:func (invented name)
 
+// Packet and instancing callbacks for the immediate-mode sprite pipelines.
+PS2TexturedTrianglesAlternateInstance__FP17PS2SpriteMeshDataPPv = 0x005A15B0; // type:func (invented name)
+PS2TexturedTrianglesAlternateWritePacket__Fv = 0x005A16F0; // type:func (invented name)
+PS2SpriteWritePacket__Fv = 0x0058D880; // type:func (invented name)
+
 // Occluder arrays' constructors, identified from the static initializer at 0x0065A090.
 __ct__9CVuVectorFv = 0x003B6910; // type:func
 __ct__15CActiveOccluderFv = 0x003B6920; // type:func
