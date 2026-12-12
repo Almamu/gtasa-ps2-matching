@@ -11,6 +11,9 @@ _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 exit = 0x0054BAD0; // type:func
 
+// The cover check at 0x0040DDBC calls this helper.
+DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; // type:func
+
 _fbss = 0x0066B280;
 _end = 0x008A5200; // absolute:True
 _args = 0x0066CEC0;
@@ -84,6 +87,9 @@ RtQuatSetupSlerpCache = 0x003981C0; // type:func
 // (tools/gen-split.py splits the analysis at every symbol)
 D_00650AB0 = 0x00650AB0;
 
+// The particle vector rotation using the sine lookup table.
+RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df = 0x003CA4D0; // type:func
+
 // a table of vu_005D8120 pointers after CPopulation::RequestAmbientPeds' TRICAS model IDs (0x626110, 8 words), which
 // then fill their asm file
 D_00626130 = 0x00626130;
@@ -145,6 +151,11 @@ __vt__25CEventAcquaintancePedLike = 0x00661D90;
 __vt__25CEventDontJoinPlayerGroup = 0x0065BE10;
 __vt__19CEventNewGangMember = 0x0065BE60;
 __vt__35CEventLeaderQuitEnteringCarAsDriver = 0x00660390;
+
+// The water-creature initializer creates and positions its object before adding it to the world.
+Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
+// The water-creature update moves the object and refreshes its world membership.
+Update__15WaterCreature_cFf = 0x003B6F40; // type:func
 
 // CAnimBlendAssociation::Init's static-association overload (its code is found there alone; the generated name was
 // the reference overload's)
@@ -281,6 +292,9 @@ Init__10CSkidmarksFv = 0x002CFF30; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
 
+// CWaterCannons::UpdateOne, which inlines the stream input update in both paths.
+UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector = 0x00303250; // type:func
+
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
 
@@ -301,8 +315,13 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
 
-// The particle vector rotation using the sine lookup table.
-RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df = 0x003CA4D0; // type:func
+// The two inform queues' init calls at 0x001F9608 and 0x001F9610.
+Init__24CInformFriendsEventQueueFv = 0x003DE7B0; // type:func
+Init__22CInformGroupEventQueueFv = 0x003DEBE0; // type:func
+
+// AffectsPed/AffectsPedGroup slots at 0x00661D5C and 0x0065E800.
+AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed = 0x003E7740; // type:func
+AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup = 0x003E9940; // type:func
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
