@@ -1,9 +1,96 @@
 #include "PS2AtomicPipelineBuilder.h"
+#include "PS2MaterialPipeline.h"
+#include <string.h>
 
 extern RxPipeline *gImmediateMode3DMaterialPipeline;
 extern RxPipeline *gImmediateMode3DAtomicPipeline;
-RxPipeline *CreateImmediateMode3DMaterialPipeline();  // 0x0089DF70, name invented
 RwBool ImmediateMode3DAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);  // 0x003C6500, name invented
+
+extern "C" RxNodeDefinition *func_00395758();
+extern "C" void func_003954D8(RxPipelineNode *, const PS2MaterialCluster *, RwUInt32);
+extern "C" void func_00395768(RxPipelineNode *, RwUInt32, RwUInt32, RwUInt32);
+extern "C" void func_00395AE0(RxPipelineNode *, RwUInt32);
+extern "C" void func_00395B10(RxPipelineNode *, const RwUInt32 **, RwUInt32);
+extern "C" void func_00395B90(RxPipelineNode *, RwUInt32, void *);
+extern "C" RwBool func_00394E38(void *);
+extern "C" RwBool func_003C5B40(void *, void **);
+extern "C" RwBool func_003C5F20(void *);
+
+extern const PS2MaterialCluster D_00601540;
+extern const PS2MaterialCluster D_00601570;
+extern PS2MaterialCluster D_0083D3C0;
+extern PS2MaterialCluster D_0083D3D0;
+extern PS2MaterialCluster D_0083D3E0;
+extern PS2MaterialCluster D_0083D3F0;
+extern PS2MaterialCluster D_0083D400;
+
+extern const RwUInt32 vu_005CBD90[];
+extern const RwUInt32 vu_005CCC40[];
+extern const RwUInt32 vu_005E5390[];
+extern const RwUInt32 vu_005E3910[];
+extern const RwUInt32 *D_00624A40[];
+
+static const RwUInt32 VIF_UNPACK_V4_32 = 0xC;
+
+static inline void SetMaterialVertexClusterFlags(PS2MaterialCluster &cluster)
+{
+    cluster.vifCommand &= ~0x2000;
+    cluster.vifCommand |= 4;
+    cluster.vifCommand |= 1;
+    cluster.vifCommand |= 8;
+}
+
+// 0x0089DF70, name invented
+RxPipeline *CreateImmediateMode3DMaterialPipeline()
+{
+    RxNodeDefinition *pDefinition;
+    RxPipelineNode *pNode;
+    RxPipeline *pPipeline = RxPipelineCreate();
+    if (pPipeline)
+    {
+        RxLockedPipe *pLocked = RxPipelineLock(pPipeline);
+        pDefinition = func_00395758();
+        if (!pDefinition)
+            return NULL;
+
+        RxLockedPipeAddFragment(pLocked, NULL, pDefinition, NULL);
+        pNode = RxPipelineFindNodeByName(pLocked, pDefinition->name, NULL, NULL);
+
+        memcpy(&D_0083D3C0, &D_00601540, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_0083D3C0);
+        memcpy(&D_0083D3D0, &D_00601570, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(D_0083D3D0);
+        memcpy(&D_0083D3E0, &D_00601590, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_0083D3E0, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&D_0083D3F0, &D_006015A0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_0083D3F0, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&D_0083D400, &D_006015B0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_0083D400, VifUnpackCommand(VIF_UNPACK_V4_32));
+
+        func_003954D8(pNode, &D_0083D3C0, 1);
+        func_003954D8(pNode, &D_0083D3D0, 4);
+        func_003954D8(pNode, &D_0083D3E0, 6);
+        func_003954D8(pNode, &D_0083D3F0, 7);
+        func_003954D8(pNode, &D_0083D400, 8);
+        func_00395768(pNode, 5, 12, 4);
+
+        pPipeline = RxLockedPipeUnlock(pLocked);
+        pNode = RxPipelineFindNodeByName(pPipeline, pDefinition->name, NULL, NULL);
+        func_00395AE0(pNode, 60);
+
+        D_00624A40[0] = vu_005CBD90;
+        D_00624A40[1] = vu_005CCC40;
+        D_00624A40[2] = vu_005E5390;
+        D_00624A40[3] = vu_005E3910;
+        func_00395B10(pNode, D_00624A40, 32);
+
+        func_00395B90(pNode, 1, NULL);
+        func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
+        func_00395B90(pNode, 3, reinterpret_cast<void *>(func_003C5B40));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_003C5F20));
+    }
+    return pPipeline;
+}
 
 DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateImmediateMode3DAtomicPipeline, ImmediateMode3DAtomicSetup)
 
