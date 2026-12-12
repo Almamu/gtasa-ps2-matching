@@ -22,9 +22,9 @@ glabel func_0089B590
     /* DC30 0089B5B0 A001838C */  lw         $v1, 0x1A0($a0)
     /* DC34 0089B5B4 08006390 */  lbu        $v1, 0x8($v1)
     /* DC38 0089B5B8 09006010 */  beqz       $v1, .L0089B5E0
-    /* DC3C 0089B5BC 8A00033C */   lui       $v1, %hi(func_0089B6F0)
-    /* DC40 0089B5C0 F0B66324 */  addiu      $v1, $v1, %lo(func_0089B6F0)
-    /* DC44 0089B5C4 206B220C */  jal        func_0089AC80
+    /* DC3C 0089B5BC 8A00033C */   lui       $v1, %hi(process_data_context_main)
+    /* DC40 0089B5C0 F0B66324 */  addiu      $v1, $v1, %lo(process_data_context_main)
+    /* DC44 0089B5C4 206B220C */  jal        make_funny_pointers
     /* DC48 0089B5C8 040003AE */   sw        $v1, 0x4($s0)
     /* DC4C 0089B5CC 280000AE */  sw         $zero, 0x28($s0)
     /* DC50 0089B5D0 2C0000AE */  sw         $zero, 0x2C($s0)
@@ -32,8 +32,8 @@ glabel func_0089B590
     /* DC58 0089B5D8 340000AE */   sw        $zero, 0x34($s0)
     /* DC5C 0089B5DC 00000000 */  nop
   .L0089B5E0:
-    /* DC60 0089B5E0 8A00033C */  lui        $v1, %hi(func_0089B630)
-    /* DC64 0089B5E4 30B66324 */  addiu      $v1, $v1, %lo(func_0089B630)
+    /* DC60 0089B5E0 8A00033C */  lui        $v1, %hi(process_data_simple_main)
+    /* DC64 0089B5E4 30B66324 */  addiu      $v1, $v1, %lo(process_data_simple_main)
     /* DC68 0089B5E8 040003AE */  sw         $v1, 0x4($s0)
     /* DC6C 0089B5EC 00000000 */  nop
   .L0089B5F0:

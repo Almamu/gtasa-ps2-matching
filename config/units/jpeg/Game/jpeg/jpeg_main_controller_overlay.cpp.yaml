@@ -1,0 +1,8 @@
+src: src/Game/jpeg/jpeg_main_controller_overlay.cpp
+matched:
+- func_0089B8D0
+- make_funny_pointers
+- process_data_context_main
+- process_data_simple_main
+- set_bottom_pointers
+- set_wraparound_pointers
