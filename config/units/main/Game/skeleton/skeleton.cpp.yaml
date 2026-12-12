@@ -4,6 +4,7 @@ matched:
 - RsCameraShowRaster__FP8RwCamera
 - RsInitialize__Fv
 - RsRwTerminate__Fv
-- nullsub_415__Fv
+- RsTerminate__Fv
+- psTerminate__Fv
 constants:
   RsInitialize__Fv+0x4: 0x00601630
