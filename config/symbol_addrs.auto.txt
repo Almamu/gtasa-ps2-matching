@@ -3890,7 +3890,7 @@ clear__Q23std54__vector_deleter_LT_7CVector_CM_Q23std19allocator_LT_7CVector_GT_
 WriteDefaultLightingMatrix__FRC7CMatrix = 0x003A9660; // type:func
 FlagPipelineLightsChanged__Fv = 0x003AAE90; // type:func
 SetDefaultAtomicPipeline__FP8RpAtomic = 0x003AAEA0; // type:func
-func_003AAEE0 = 0x003AAEE0; // type:func
+SetDefaultMaterialPipeline__FP10RpMaterial = 0x003AAEE0; // type:func
 Init__6CRopesFv = 0x003AAF20; // type:func
 Update__6CRopesFv = 0x003AAF70; // type:func
 Render__6CRopesFv = 0x003AAFD0; // type:func
@@ -10935,6 +10935,7 @@ Number__14CWindModifiers = 0x0066C410;
 ms_pColPool__9CColStore = 0x0066C414;
 ms_pQuadTree__9CColStore = 0x0066C418;
 gDefaultAtomicPipeline = 0x0066C428;
+gDefaultMaterialPipeline = 0x0066C430;
 PlayerControlsCrane__6CRopes = 0x0066C434;
 NumSetPieces__10CSetPieces = 0x0066C43C;
 bDebug__10CSetPieces = 0x0066C440;
