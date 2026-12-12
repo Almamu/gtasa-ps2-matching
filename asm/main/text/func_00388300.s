@@ -27,7 +27,7 @@ glabel func_00388300
     /* 2884B8 00388338 40801100 */  sll        $s0, $s1, 1
     /* 2884BC 0038833C 10001026 */  addiu      $s0, $s0, 0x10
     /* 2884C0 00388340 21805002 */  addu       $s0, $s2, $s0
-    /* 2884C4 00388344 70FF0D0C */  jal        func_0037FDC0
+    /* 2884C4 00388344 70FF0D0C */  jal        _rpMeshHeaderCreate
     /* 2884C8 00388348 2D200002 */   daddu     $a0, $s0, $zero
     /* 2884CC 0038834C 2DA84000 */  daddu      $s5, $v0, $zero
     /* 2884D0 00388350 2D300002 */  daddu      $a2, $s0, $zero

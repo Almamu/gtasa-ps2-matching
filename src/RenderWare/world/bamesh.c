@@ -60,16 +60,6 @@ static RwBool MeshFreeListsCreate(void)
     return MeshStatic.BuildMeshFreeList != NULL;
 }
 
-void _rpMeshHeaderDestroy(RpMeshHeader *meshHeader)
-{
-    RwFree(meshHeader);
-}
-
-RpMeshHeader *_rpMeshHeaderCreate(RwUInt32 size)
-{
-    return (RpMeshHeader *)RwMalloc(size, rwMEMHINTDUR_EVENT | rwID_MESHMODULE);
-}
-
 void *_rpMeshClose(void *instance, RwInt32 offset, RwInt32 size)
 {
     meshModule.numInstances--;
@@ -354,25 +344,4 @@ RpMeshHeader *_rpMeshRead(RwStream *stream, const void *object, const RpMaterial
     }
 
     return meshHeader;
-}
-
-RwInt32 _rpMeshSize(const RpMeshHeader *meshHeader, const void *object)
-{
-    if ((RwObjectGetType(object) == rpGEOMETRY &&
-         (RpGeometryGetFlags((const RpGeometry *)object) & rpGEOMETRYNATIVE)) ||
-        (RwObjectGetType(object) == rpWORLD && (RpWorldGetFlags((const RpWorld *)object) & rpWORLDNATIVE)))
-        return sizeof(binMeshHeader) + sizeof(binMesh) * meshHeader->numMeshes;
-
-    return sizeof(binMeshHeader) + sizeof(binMesh) * meshHeader->numMeshes +
-           sizeof(RwUInt32) * meshHeader->totalIndicesInMesh;
-}
-
-RwInt16 _rpMeshGetNextSerialNumber(void)
-{
-    RwInt16 serialNum;
-
-    serialNum = RPMESHGLOBAL(nextSerialNum);
-    RPMESHGLOBAL(nextSerialNum)++;
-
-    return serialNum;
 }

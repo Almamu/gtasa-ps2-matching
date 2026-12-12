@@ -189,7 +189,7 @@ glabel func_00387D30
     /* 288124 00387FA4 18A0E300 */  mult       $s4, $a3, $v1
     /* 288128 00387FA8 10004224 */  addiu      $v0, $v0, 0x10
     /* 28812C 00387FAC 21888202 */  addu       $s1, $s4, $v0
-    /* 288130 00387FB0 70FF0D0C */  jal        func_0037FDC0
+    /* 288130 00387FB0 70FF0D0C */  jal        _rpMeshHeaderCreate
     /* 288134 00387FB4 2D202002 */   daddu     $a0, $s1, $zero
     /* 288138 00387FB8 2D804000 */  daddu      $s0, $v0, $zero
     /* 28813C 00387FBC 0E000056 */  bnel       $s0, $zero, .L00387FF8
