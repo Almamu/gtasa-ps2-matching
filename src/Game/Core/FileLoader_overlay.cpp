@@ -33,6 +33,7 @@
 #include "../ModelInfo/TimeModelInfo.h"
 #include "../ModelInfo/ClumpModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
+#include "../ModelInfo/ModelInfoAccel.h"
 #include "../ModelInfo/VehicleModelInfo.h"
 #include "../ModelInfo/PedModelInfo.h"
 #include "../ModelInfo/WeaponModelInfo.h"
@@ -2220,16 +2221,30 @@ void CFileLoader::LoadTimeCyclesModifier(const char *pLine)
     CTimeCycle::AddOne(bBox, farClip, index, fPercentage, fRange, fLODMult);
 }
 
+extern CModelInfoAccelerator gModelInfoAccelerator;
+
 void CStreaming::LoadCdDirectory()
 {
     int32 prevModel = -1;  // unused: libGTASA's DWARF (4652, const -1)
     int32 i;
 
-    ms_imageOffsets[0] = 0;
-    for (i = 1; i < NUM_STREAMING_IMAGES; i++)
-        ms_imageOffsets[i] = -1;
+    while (!CFileMgr::GetCdFile("\\MODELS\\GTA3.IMG;1", ms_imageOffsets[0], ms_imageSizes[0]))
+    {
+    }
 
-    ms_imageSize = GetGTA3ImgSize();
+    for (i = 1; i < NUM_STREAMING_IMAGES; i++)
+    {
+        sprintf(gString, "\\MODELS\\GTA3_%d.IMG;1", i);
+        if (!CFileMgr::GetCdFile(gString, ms_imageOffsets[i], ms_imageSizes[i]))
+            ms_imageOffsets[i] = -1;
+    }
+
+    if (!CFileMgr::GetCdFile("\\MODELS\\GTA_INT.IMG;1", ms_interiorImageOffsets[0], ms_imageSize))
+        ms_interiorImageOffsets[0] = -1;
+    if (!CFileMgr::GetCdFile("\\MODELS\\GTA_INT1.IMG;1", ms_interiorImageOffsets[1], ms_imageSize))
+        ms_interiorImageOffsets[1] = -1;
+
+    ms_imageSize = ms_imageSizes[0];
 
     // original bug: the name is read before the bound is tested, so with all eight images in use it reads past
     // ms_files
@@ -2245,20 +2260,17 @@ void CStreaming::LoadCdDirectory()
     ms_imageSize /= CDSTREAM_SECTOR_SIZE;
 }
 
-// Android's, with PC's reads, and the unused `isValid` Android declares put to use: the unknown extension's arm clears
-// it and the GetCdPosnAndSize test is skipped for it. cl threads that arm's jump straight to the `prevModel = -1`
-// below, keeping the arm in place after the SCM arm as the original does (a `prevModel = -1; continue;` there, or a
-// goto, is tail-merged and laid out at the end of the loop).
 void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
 {
     s_native fid;
     uint32 posn, size;
     int32 index;
+    CBaseModelInfo *pModelInfo;
     char *pDot;
     int32 prevModel = -1;
     bool isValid;
 
-    fid = CFileMgr::OpenFile(pDirName, "rb");
+    fid = CFileMgr::OpenFile(pDirName, "r");
 
     if (fid > 0)
     {
@@ -2273,31 +2285,25 @@ void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
         {
             CFileMgr::Read(fid, (char *)&info, sizeof(info));
 
+            isValid = false;
             if (info.size > ms_streamingBufferSize)
                 ms_streamingBufferSize = info.size;
 
             info.name[sizeof(info.name) - 1] = '\0';
             pDot = strchr(info.name, '.');
 
-            // a model's name is 20 characters at most (the 21-character buffers the IDE loaders read into)
-            if (pDot == NULL || pDot - info.name > 20)
-            {
-                info.name[sizeof(info.name) - 1] = '\0';
-                prevModel = -1;
-                continue;
-            }
-
             *pDot = '\0';
-            isValid = true;
 
             if (!strnicmp(pDot + 1, "DFF", 3))
             {
-                if (CModelInfo::GetModelInfo(info.name, &index) == NULL)
+                gModelInfoAccelerator.GetEntry(&pModelInfo, &index, info.name);
+                if (pModelInfo != NULL)
+                    isValid = true;
+                else
                 {
-                    info.posn |= imgIndex << 24;  // the image's index in the position's top byte
+                    info.posn |= imgIndex << 24;
                     ms_pExtraObjectsDir->AddItem(info);
                     prevModel = -1;
-                    continue;
                 }
             }
             else if (!strnicmp(pDot + 1, "TXD", 3))
@@ -2309,6 +2315,7 @@ void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
                     AddVehicleRemapTxd(info.name, index);
                 }
                 index += RESOURCE_ID_TXD;
+                isValid = true;
             }
             else if (!strnicmp(pDot + 1, "COL", 3))
             {
@@ -2316,6 +2323,7 @@ void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
                 if (index == -1)
                     index = CColStore::AddColSlot(info.name);
                 index += RESOURCE_ID_COL;
+                isValid = true;
             }
             else if (!strnicmp(pDot + 1, "IPL", 3))
             {
@@ -2323,43 +2331,53 @@ void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
                 if (index == -1)
                     index = CIplStore::AddIplSlot(info.name);
                 index += RESOURCE_ID_IPL;
+                isValid = true;
             }
             else if (!strnicmp(pDot + 1, "DAT", 3))
             {
                 sscanf(&info.name[5], "%d", &index);  // the path region's number, after "nodes"
                 index += RESOURCE_ID_DAT;
+                isValid = true;
             }
             else if (!strnicmp(pDot + 1, "IFP", 3))
             {
-                index = CAnimManager::RegisterAnimBlock(info.name) + RESOURCE_ID_IFP;
+                index = CAnimManager::RegisterAnimBlock(info.name);
+                isValid = true;
+                index += RESOURCE_ID_IFP;
             }
             else if (!strnicmp(pDot + 1, "RRR", 3))
             {
-                index = CVehicleRecording::RegisterRecordingFile(info.name) + RESOURCE_ID_RRR;
+                index = CVehicleRecording::RegisterRecordingFile(info.name);
+                isValid = true;
+                index += RESOURCE_ID_RRR;
             }
             else if (!strnicmp(pDot + 1, "SCM", 3))
             {
-                index = CTheScripts::StreamedScripts.RegisterScript(info.name) + RESOURCE_ID_SCM;
+                index = CTheScripts::StreamedScripts.RegisterScript(info.name);
+                isValid = true;
+                index += RESOURCE_ID_SCM;
             }
             else
             {
                 *pDot = '.';
-                isValid = false;
+                prevModel = -1;
             }
 
-            if (isValid && !ms_aInfoForModel[index].GetCdPosnAndSize(posn, size))
+            if (isValid)
             {
-                ms_aInfoForModel[index].SetCdImage(imgIndex);
-                if (info.realSize != 0)
-                    info.size = info.realSize;
-                ms_aInfoForModel[index].SetCdPosnAndSize(info.posn, info.size);
-                ms_aInfoForModel[index].ClearFlags();
-                if (prevModel != -1)
-                    ms_aInfoForModel[prevModel].SetNextModelOnCd(index);
-                prevModel = index;
+                if (ms_aInfoForModel[index].GetCdPosnAndSize(posn, size))
+                    prevModel = -1;
+                else
+                {
+                    ms_aInfoForModel[index].SetCdImage(imgIndex);
+                    if (info.realSize != 0)
+                        info.size = info.realSize;
+                    ms_aInfoForModel[index].SetCdPosnAndSize(info.posn, info.size);
+                    if (prevModel != -1)
+                        ms_aInfoForModel[prevModel].SetNextModelOnCd(index);
+                    prevModel = index;
+                }
             }
-            else
-                prevModel = -1;
         }
 
         CFileMgr::CloseFile(fid);
