@@ -90,14 +90,13 @@ RwBool _rwResHeapInit(void *resHeap, RwUInt32 size)
     }
 
     firstBlock = (rwResHeapBlockHeader *)start;
-    firstBlock->heap = heapInfo;
     firstBlock->next = NULL;
     firstBlock->prev = NULL;
-    firstBlock->flags = (rwResHeapBlockFlags)0;
-    firstBlock->size = blockSize;
-
-    heapInfo->firstBlock = firstBlock;
     heapInfo->firstFreeBlock = firstBlock;
+    firstBlock->size = blockSize;
+    firstBlock->heap = heapInfo;
+    firstBlock->flags = (rwResHeapBlockFlags)0;
+    heapInfo->firstBlock = firstBlock;
 
     return TRUE;
 }
@@ -110,14 +109,16 @@ RwBool _rwResHeapClose(void *resHeap)
 void _rwResHeapFree(void *memory)
 {
     rwResHeapBlockHeader *block = (rwResHeapBlockHeader *)memory - 1;
+    rwResHeapHeader *heap = block->heap;
+    rwResHeapBlockHeader *firstFree = heap->firstFreeBlock;
     rwResHeapBlockHeader *prevBlock = block->prev;
     rwResHeapBlockHeader *nextBlock = block->next;
 
     block->flags = (rwResHeapBlockFlags)0;
 
-    if (!block->heap->firstFreeBlock || block < block->heap->firstFreeBlock)
+    if (!firstFree || block < firstFree)
     {
-        block->heap->firstFreeBlock = block;
+        heap->firstFreeBlock = block;
     }
 
     if (prevBlock && (~prevBlock->flags & rwRESHEAP_BLOCKUSED))
@@ -322,9 +323,8 @@ RwBool _rwResHeapGetStats(void *resHeap, RwUInt32 *totalAllocated, RwUInt32 *tot
     *largestAllocated = 0;
     *largestFree = 0;
     *smallestAllocated = 0xFFFFFFFF;
-    *smallestFree = 0xFFFFFFFF;
-
     curBlock = heapInfo->firstBlock;
+    *smallestFree = 0xFFFFFFFF;
 
     while (curBlock)
     {

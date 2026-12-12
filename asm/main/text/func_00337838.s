@@ -20,7 +20,7 @@ glabel func_00337838
     /* 2379D4 00337854 8200103C */  lui        $s0, %hi(ourGlobals)
     /* 2379D8 00337858 B0501026 */  addiu      $s0, $s0, %lo(ourGlobals)
     /* 2379DC 0033785C 21187000 */  addu       $v1, $v1, $s0
-    /* 2379E0 00337860 42E70C0C */  jal        func_00339D08
+    /* 2379E0 00337860 42E70C0C */  jal        _rwResHeapClose
     /* 2379E4 00337864 0C00648C */   lw        $a0, 0xC($v1)
     /* 2379E8 00337868 3010838F */  lw         $v1, %gp_rel(D_0066C220)($gp)
     /* 2379EC 0033786C 3801028E */  lw         $v0, 0x138($s0)
