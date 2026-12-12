@@ -465,37 +465,6 @@ static rpGeometryList *GeometryListStreamRead(RwStream *stream, rpGeometryList *
     }
 }
 
-/* Named as this binary's label has it */
-static void *ClumpInitCameraEx(void *object, RwInt32 offset, RwInt32 size)
-{
-    RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCAMERA(object);
-
-    rwLLLinkInitialize(&cameraExt->inClumpLink);
-    cameraExt->clump = NULL;
-
-    return object;
-}
-
-static void *ClumpDeInitCameraExt(void *object, RwInt32 offset, RwInt32 size)
-{
-    return object;
-}
-
-static void *ClumpInitLightExt(void *object, RwInt32 offset, RwInt32 size)
-{
-    RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMLIGHT(object);
-
-    rwLLLinkInitialize(&lightExt->inClumpLink);
-    lightExt->clump = NULL;
-
-    return object;
-}
-
-static void *ClumpDeInitLightExt(void *object, RwInt32 offset, RwInt32 size)
-{
-    return object;
-}
-
 static RpLight *DestroyClumpLight(RpLight *light, void *data)
 {
     const RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMCONSTLIGHT(light);
@@ -917,21 +886,6 @@ void *_rpClumpOpen(void *instance, RwInt32 offset, RwInt32 size)
     RWCLUMPGLOBAL(atomicFreeList) = NULL;
 
     return NULL;
-}
-
-RwBool _rpClumpRegisterExtensions(void)
-{
-    _rpClumpCameraExtOffset = RwCameraRegisterPlugin(sizeof(RpClumpCameraExt), rwID_CLUMP, ClumpInitCameraEx,
-                                                     ClumpDeInitCameraExt, NULL);
-    if (_rpClumpCameraExtOffset < 0)
-    {
-        return FALSE;
-    }
-
-    _rpClumpLightExtOffset = RpLightRegisterPlugin(sizeof(RpClumpLightExt), rwID_CLUMP, ClumpInitLightExt,
-                                                   ClumpDeInitLightExt, NULL);
-
-    return _rpClumpLightExtOffset >= 0;
 }
 
 RpClump *RpClumpCreateSpace(const RwV3d *position, RwReal radius)

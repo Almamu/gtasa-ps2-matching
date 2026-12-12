@@ -13,6 +13,8 @@ extern RwInt32 _rpAtomicFreeListBlockSize, _rpAtomicFreeListPreallocBlocks;
 extern RwInt32 _rpClumpFreeListBlockSize, _rpClumpFreeListPreallocBlocks;
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *, RwUInt32);
 extern RpClump *RpClumpForAllCameras(RpClump *, RwCameraCallBack, void *);
+extern RwInt32 RpLightRegisterPlugin(RwInt32 size, RwUInt32 id, RwPluginObjectConstructor construct,
+                                      RwPluginObjectDestructor destroy, RwPluginObjectCopy copy);
 
 typedef struct RpClumpCameraExt RpClumpCameraExt;
 
@@ -332,4 +334,54 @@ RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame)
     rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
 
     return atomic;
+}
+
+static void *ClumpInitCameraEx(void *object, RwInt32 offset, RwInt32 size)
+{
+    RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCAMERA(object);
+
+    rwLLLinkInitialize(&cameraExt->inClumpLink);
+    cameraExt->clump = NULL;
+
+    return object;
+}
+
+static void *ClumpDeInitCameraExt(void *object, RwInt32 offset, RwInt32 size)
+{
+    return object;
+}
+
+static void *ClumpInitLightExt(void *object, RwInt32 offset, RwInt32 size)
+{
+    RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMLIGHT(object);
+
+    rwLLLinkInitialize(&lightExt->inClumpLink);
+    lightExt->clump = NULL;
+
+    return object;
+}
+
+static void *ClumpDeInitLightExt(void *object, RwInt32 offset, RwInt32 size)
+{
+    return object;
+}
+
+RwBool _rpClumpRegisterExtensions(void)
+{
+    _rpClumpCameraExtOffset = RwCameraRegisterPlugin(sizeof(RpClumpCameraExt), rwID_CLUMP, ClumpInitCameraEx,
+                                                     ClumpDeInitCameraExt, NULL);
+    if (_rpClumpCameraExtOffset < 0)
+    {
+        return FALSE;
+    }
+
+    _rpClumpLightExtOffset = RpLightRegisterPlugin(sizeof(RpClumpLightExt), rwID_CLUMP, ClumpInitLightExt,
+                                                   ClumpDeInitLightExt, NULL);
+
+    if (_rpClumpLightExtOffset < 0)
+    {
+        return FALSE;
+    }
+
+    return TRUE;
 }

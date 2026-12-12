@@ -39,7 +39,6 @@ extern void *func_0038A448(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldClose(void *instance, RwInt32 offset, RwInt32 size);
 extern RwBool func_0038ADD8(void);
-extern RwBool func_003790E8(void);
 extern RwBool func_00396E78(void);
 
 extern RwModuleInfo D_0066C3D0;
@@ -85,7 +84,7 @@ RwBool RpWorldPluginAttach(void)
         return FALSE;
     }
 
-    if (!func_003790E8())
+    if (!_rpClumpRegisterExtensions())
     {
         return FALSE;
     }

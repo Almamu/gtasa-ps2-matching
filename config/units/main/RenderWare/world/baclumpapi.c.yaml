@@ -30,7 +30,12 @@ matched:
 - RpClumpValidatePlugins
 - RpLightGetClump
 - RwCameraGetClump
+- _rpClumpRegisterExtensions
 constants:
+  ClumpDeInitCameraExt: 0x0037A0D8
+  ClumpDeInitLightExt: 0x0037A100
+  ClumpInitCameraEx: 0x0037A0B8
+  ClumpInitLightExt: 0x0037A0E0
   CountAtomic: 0x00379F88
   CountCamera: 0x00379FB8
   CountLight: 0x00379FA0
