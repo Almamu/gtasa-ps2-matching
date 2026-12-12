@@ -700,6 +700,21 @@ UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector = 0x00303250; // type:func
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
 
+// RenderWare engine device API.
+_rwDeviceSystemRequest = 0x0033ED70; // type:func
+RwEngineGetNumSubSystems = 0x0033E2C8; // type:func
+RwEngineGetCurrentSubSystem = 0x0033E318; // type:func
+RwEngineGetNumVideoModes = 0x0033E358; // type:func
+RwEngineGetTextureMemorySize = 0x0033E4A0; // type:func
+RwEngineGetMaxTextureSize = 0x0033E510; // type:func
+RwEngineSetFocus = 0x0033E580; // type:func
+RwEngineGetVersion = 0x0033E988; // type:func
+RwEngineGetPluginOffset = 0x0033EB30; // type:func
+RwEngineSetSubSystem = 0x0033EC60; // type:func
+RwEngineGetMetrics = 0x0033ED60; // type:func
+engineTKList = 0x006002A0; // size:0x18
+engineInstancesOpened = 0x00667968; // type:u32
+
 // RenderWare binary stream readers and writers.
 RwStreamWriteReal = 0x00332EA8; // type:func
 RwStreamWriteInt16 = 0x00332F68; // type:func

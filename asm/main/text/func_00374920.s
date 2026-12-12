@@ -17,7 +17,7 @@ glabel RpSkinAtomicSetType
     /* 274AB0 00374930 2000B17F */  sq         $s1, 0x20($sp)
     /* 274AB4 00374934 2D80A000 */  daddu      $s0, $a1, $zero
     /* 274AB8 00374938 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 274ABC 0037493C CCFA0C0C */  jal        func_0033EB30
+    /* 274ABC 0037493C CCFA0C0C */  jal        RwEngineGetPluginOffset
     /* 274AC0 00374940 20010424 */   addiu     $a0, $zero, 0x120
     /* 274AC4 00374944 27100200 */  nor        $v0, $zero, $v0
     /* 274AC8 00374948 06004014 */  bnez       $v0, .L00374964
@@ -28,7 +28,7 @@ glabel RpSkinAtomicSetType
     /* 274ADC 0037495C 09000010 */  b          .L00374984
     /* 274AE0 00374960 01001024 */   addiu     $s0, $zero, 0x1
   .L00374964:
-    /* 274AE4 00374964 CCFA0C0C */  jal        func_0033EB30
+    /* 274AE4 00374964 CCFA0C0C */  jal        RwEngineGetPluginOffset
     /* 274AE8 00374968 2E010424 */   addiu     $a0, $zero, 0x12E
     /* 274AEC 0037496C 27100200 */  nor        $v0, $zero, $v0
     /* 274AF0 00374970 05004014 */  bnez       $v0, .L00374988

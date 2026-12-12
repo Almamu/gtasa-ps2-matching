@@ -1,0 +1,23 @@
+src: src/RenderWare/src/badeviceapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwEngineClose
+- RwEngineGetCurrentSubSystem
+- RwEngineGetCurrentVideoMode
+- RwEngineGetMaxTextureSize
+- RwEngineGetMetrics
+- RwEngineGetNumSubSystems
+- RwEngineGetNumVideoModes
+- RwEngineGetPluginOffset
+- RwEngineGetTextureMemorySize
+- RwEngineGetVersion
+- RwEngineGetVideoModeInfo
+- RwEngineRegisterPlugin
+- RwEngineSetFocus
+- RwEngineSetSubSystem
+- RwEngineSetVideoMode
+- RwEngineTerm
+- _rwDeviceSystemRequest
+constants:
+  _rwDeviceSystemRequest+0x54: 0x0064E320
+  singleSubSystemName: 0x0064E2F8

@@ -21,12 +21,12 @@ glabel func_003749D8
     /* 274B78 003749F8 28004014 */  bnez       $v0, .L00374A9C
     /* 274B7C 003749FC 2D908000 */   daddu     $s2, $a0, $zero
     /* 274B80 00374A00 20010424 */  addiu      $a0, $zero, 0x120
-    /* 274B84 00374A04 CCFA0C0C */  jal        func_0033EB30
+    /* 274B84 00374A04 CCFA0C0C */  jal        RwEngineGetPluginOffset
     /* 274B88 00374A08 01001024 */   addiu     $s0, $zero, 0x1
     /* 274B8C 00374A0C 03000324 */  addiu      $v1, $zero, 0x3
     /* 274B90 00374A10 27100200 */  nor        $v0, $zero, $v0
     /* 274B94 00374A14 0B806200 */  movn       $s0, $v1, $v0
-    /* 274B98 00374A18 CCFA0C0C */  jal        func_0033EB30
+    /* 274B98 00374A18 CCFA0C0C */  jal        RwEngineGetPluginOffset
     /* 274B9C 00374A1C 2E010424 */   addiu     $a0, $zero, 0x12E
     /* 274BA0 00374A20 27100200 */  nor        $v0, $zero, $v0
     /* 274BA4 00374A24 04000436 */  ori        $a0, $s0, 0x4

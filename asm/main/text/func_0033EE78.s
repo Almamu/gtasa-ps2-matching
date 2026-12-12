@@ -11,5 +11,5 @@ nonmatching func_0033EE78, 0x8
 
 glabel func_0033EE78
     /* 23EFF8 0033EE78 0800E003 */  jr         $ra
-    /* 23EFFC 0033EE7C 78C7828F */   lw        $v0, %gp_rel(D_00667968)($gp)
+    /* 23EFFC 0033EE7C 78C7828F */   lw        $v0, %gp_rel(engineInstancesOpened)($gp)
 endlabel func_0033EE78

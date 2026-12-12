@@ -30,11 +30,9 @@ static const RwChar _rwBuildDateTime[] = "\nCore built at Sep  4 2003 06:48:34\n
 #include "plcore/rwgrp.h"
 #include "plcore/baresour.h"
 
-/* Set to 0, as RwEngineInstance is: the original's .bss has the two after staticGlobals, in this order (c97b20,
-   c97b24), which VC6 gives only to definitions with an initialiser (symptom 2026-11-19-2241) */
-static RwUInt32 engineInstancesOpened = 0;
+extern RwUInt32 engineInstancesOpened;
 
-static RwPluginRegistry engineTKList = {sizeof(RwGlobals), sizeof(RwGlobals), 0, 0, NULL, NULL};
+extern RwPluginRegistry engineTKList;
 
 void *RwEngineInstance = NULL;
 
@@ -142,95 +140,9 @@ static RwBool EngineOpen(RwDevice *device, RwEngineOpenParams *initParams)
     return FALSE;
 }
 
-RwBool _rwDeviceSystemRequest(RwDevice *device, RwInt32 requestID, void *pOut, void *pInOut, RwInt32 numIn)
-{
-    RwBool result;
-
-    result = device->fpSystem(requestID, pOut, pInOut, numIn);
-    if (!result)
-    {
-        /* requests the device doesn't handle: the defaults for a device with a single sub system */
-        switch (requestID)
-        {
-        case rwDEVICESYSTEMGETNUMSUBSYSTEMS:
-            *(RwInt32 *)pOut = 1;
-            result = TRUE;
-            break;
-
-        case rwDEVICESYSTEMGETSUBSYSTEMINFO:
-            result = (numIn == 0);
-            if (result)
-            {
-                RwSubSystemInfo *subSystemInfo = (RwSubSystemInfo *)pOut;
-
-                rwstrcpy(subSystemInfo->name, RWSTRING("Only rendering sub system"));
-            }
-            break;
-
-        case rwDEVICESYSTEMGETCURRENTSUBSYSTEM:
-            *(RwInt32 *)pOut = 0;
-            result = TRUE;
-            break;
-
-        case rwDEVICESYSTEMSETSUBSYSTEM:
-            result = (numIn == 0);
-            break;
-
-        case rwDEVICESYSTEMFINALIZESTART:
-        case rwDEVICESYSTEMINITIATESTOP:
-            result = TRUE;
-            break;
-
-        default:
-            break;
-        }
-
-        if (!result)
-        {
-            RWERRORCORE((E_RW_SYSTEMREQUEST, requestID));
-        }
-    }
-
-    return result;
-}
-
 RwUInt32 _rwGetNumEngineInstances(void)
 {
     return engineInstancesOpened;
-}
-
-RwUInt32 RwEngineGetVersion(void)
-{
-    return rwLIBRARYCURRENTVERSION;
-}
-
-RwInt32 RwEngineRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor initCB,
-                               RwPluginObjectDestructor termCB)
-{
-    RwInt32 plug;
-
-    plug = _rwPluginRegistryAddPlugin(&engineTKList, size, pluginID, initCB, termCB, NULL);
-
-    return plug;
-}
-
-RwInt32 RwEngineGetPluginOffset(RwUInt32 pluginID)
-{
-    RwInt32 offset;
-
-    offset = _rwPluginRegistryGetPluginOffset(&engineTKList, pluginID);
-
-    return offset;
-}
-
-RwInt32 RwEngineGetNumSubSystems(void)
-{
-    RwInt32 numSubSystems = 1;
-
-    /* PC's doesn't test the result, as Android's does */
-    _rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETNUMSUBSYSTEMS, &numSubSystems, NULL, 0);
-
-    return numSubSystems;
 }
 
 /* Clearing the argument and returning it once is the SDK's own idiom, as HAnimOpen and UVAnimOpen write it; Android's
@@ -244,113 +156,6 @@ RwSubSystemInfo *RwEngineGetSubSystemInfo(RwSubSystemInfo *subSystemInfo, RwInt3
     }
 
     return subSystemInfo;
-}
-
-RwInt32 RwEngineGetCurrentSubSystem(void)
-{
-    RwInt32 subSystemNumber;
-
-    if (_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETCURRENTSUBSYSTEM, &subSystemNumber, NULL,
-                                0))
-    {
-        return subSystemNumber;
-    }
-
-    return -1;
-}
-
-RwBool RwEngineSetSubSystem(RwInt32 subSystemIndex)
-{
-    if (!_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMSETSUBSYSTEM, NULL, NULL, subSystemIndex))
-    {
-        return FALSE;
-    }
-
-    return TRUE;
-}
-
-RwInt32 RwEngineGetNumVideoModes(void)
-{
-    RwInt32 numModes;
-
-    if (_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETNUMMODES, &numModes, NULL, 0))
-    {
-        return numModes;
-    }
-
-    return -1;
-}
-
-/* The SDK's idiom, as RwEngineGetSubSystemInfo */
-RwVideoMode *RwEngineGetVideoModeInfo(RwVideoMode *modeinfo, RwInt32 modeIndex)
-{
-    if (!_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETMODEINFO, modeinfo, NULL, modeIndex))
-    {
-        modeinfo = NULL;
-    }
-
-    return modeinfo;
-}
-
-RwInt32 RwEngineGetCurrentVideoMode(void)
-{
-    RwInt32 curMode;
-
-    if (_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETMODE, &curMode, NULL, 0))
-    {
-        return curMode;
-    }
-
-    return -1;
-}
-
-RwBool RwEngineSetVideoMode(RwInt32 modeIndex)
-{
-    if (!_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMUSEMODE, NULL, NULL, modeIndex))
-    {
-        return FALSE;
-    }
-
-    return TRUE;
-}
-
-RwInt32 RwEngineGetTextureMemorySize(void)
-{
-    RwInt32 texMem;
-
-    if (_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETTEXMEMSIZE, &texMem, NULL, 0))
-    {
-        return texMem;
-    }
-
-    return -1;
-}
-
-RwInt32 RwEngineGetMaxTextureSize(void)
-{
-    RwInt32 maxTexSize;
-
-    if (_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETMAXTEXTURESIZE, &maxTexSize, NULL, 0))
-    {
-        return maxTexSize;
-    }
-
-    return -1;
-}
-
-RwBool RwEngineSetFocus(RwBool enable)
-{
-    if (!_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMFOCUS, NULL, NULL, enable))
-    {
-        return FALSE;
-    }
-
-    return TRUE;
-}
-
-RwMetrics *RwEngineGetMetrics(void)
-{
-    return RWSRCGLOBAL(metrics);
 }
 
 RwBool RwEngineStop(void)
@@ -394,29 +199,6 @@ RwBool RwEngineStart(void)
     return FALSE;
 }
 
-RwBool RwEngineClose(void)
-{
-    RwBool result = FALSE;
-    RwDevice *target = &RWSRCGLOBAL(dOpenDevice);
-
-    result = _rwDeviceSystemRequest(target, rwDEVICESYSTEMCLOSE, NULL, NULL, 0);
-    if (result)
-    {
-        void *instance = RwEngineInstance;
-
-        RwEngineInstance = &staticGlobals;
-
-        memcpy(&staticGlobals, instance, sizeof(RwGlobals));
-
-        RwFree(instance);
-
-        engineInstancesOpened--;
-        RWSRCGLOBAL(engineStatus) = rwENGINESTATUSINITED;
-    }
-
-    return result;
-}
-
 RwBool RwEngineOpen(RwEngineOpenParams *initParams)
 {
     RwBool result = FALSE;
@@ -452,22 +234,6 @@ RwBool RwEngineOpen(RwEngineOpenParams *initParams)
     else
     {
         RWERRORCORE((E_RW_BADENGINESTATE));
-    }
-
-    return result;
-}
-
-RwBool RwEngineTerm(void)
-{
-    RwBool result = (engineInstancesOpened == 0);
-
-    if (result)
-    {
-        _rwPluginRegistryClose();
-        _rwFileSystemClose();
-        _rwMemoryClose();
-
-        RWSRCGLOBAL(engineStatus) = rwENGINESTATUSIDLE;
     }
 
     return result;
