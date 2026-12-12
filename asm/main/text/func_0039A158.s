@@ -23,7 +23,7 @@ glabel func_0039A158
     /* 29A300 0039A180 06650046 */   mov.s     $f20, $f12
     /* 29A304 0039A184 0E004010 */  beqz       $v0, .L0039A1C0
     /* 29A308 0039A188 2D282002 */   daddu     $a1, $s1, $zero
-    /* 29A30C 0039A18C 36690E0C */  jal        func_0039A4D8
+    /* 29A30C 0039A18C 36690E0C */  jal        RpMatFXMaterialSetEnvMapFrame__FP10RpMaterialP7RwFrame
     /* 29A310 0039A190 2D200002 */   daddu     $a0, $s0, $zero
     /* 29A314 0039A194 0A004010 */  beqz       $v0, .L0039A1C0
     /* 29A318 0039A198 2D284002 */   daddu     $a1, $s2, $zero
@@ -31,7 +31,7 @@ glabel func_0039A158
     /* 29A320 0039A1A0 2D200002 */   daddu     $a0, $s0, $zero
     /* 29A324 0039A1A4 06004010 */  beqz       $v0, .L0039A1C0
     /* 29A328 0039A1A8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 29A32C 0039A1AC 66690E0C */  jal        func_0039A598
+    /* 29A32C 0039A1AC 66690E0C */  jal        RpMatFXMaterialSetEnvMapCoefficient__FP10RpMaterialf
     /* 29A330 0039A1B0 06A30046 */   mov.s     $f12, $f20
     /* 29A334 0039A1B4 0A800200 */  movz       $s0, $zero, $v0
     /* 29A338 0039A1B8 02000010 */  b          .L0039A1C4

@@ -21,11 +21,11 @@ glabel func_0039A0E8
     /* 29A288 0039A108 06650046 */   mov.s     $f20, $f12
     /* 29A28C 0039A10C 0A004010 */  beqz       $v0, .L0039A138
     /* 29A290 0039A110 2D282002 */   daddu     $a1, $s1, $zero
-    /* 29A294 0039A114 98680E0C */  jal        func_0039A260
+    /* 29A294 0039A114 98680E0C */  jal        RpMatFXMaterialSetBumpMapFrame__FP10RpMaterialP7RwFrame
     /* 29A298 0039A118 2D200002 */   daddu     $a0, $s0, $zero
     /* 29A29C 0039A11C 06004010 */  beqz       $v0, .L0039A138
     /* 29A2A0 0039A120 2D200002 */   daddu     $a0, $s0, $zero
-    /* 29A2A4 0039A124 AC680E0C */  jal        func_0039A2B0
+    /* 29A2A4 0039A124 AC680E0C */  jal        RpMatFXMaterialSetBumpMapCoefficient__FP10RpMaterialf
     /* 29A2A8 0039A128 06A30046 */   mov.s     $f12, $f20
     /* 29A2AC 0039A12C 0A800200 */  movz       $s0, $zero, $v0
     /* 29A2B0 0039A130 02000010 */  b          .L0039A13C

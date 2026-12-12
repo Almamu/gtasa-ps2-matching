@@ -202,7 +202,7 @@ glabel func_003990B8
   .L00399368:
     /* 2994E8 00399368 5800ACC7 */  lwc1       $f12, 0x58($sp)
   .L0039936C:
-    /* 2994EC 0039936C AC680E0C */  jal        func_0039A2B0
+    /* 2994EC 0039936C AC680E0C */  jal        RpMatFXMaterialSetBumpMapCoefficient__FP10RpMaterialf
     /* 2994F0 00399370 2D208002 */   daddu     $a0, $s4, $zero
     /* 2994F4 00399374 73000010 */  b          .L00399544
     /* 2994F8 00399378 0100A226 */   addiu     $v0, $s5, 0x1
@@ -265,7 +265,7 @@ glabel func_003990B8
     /* 2995CC 0039944C 2D200002 */   daddu     $a0, $s0, $zero
   .L00399450:
     /* 2995D0 00399450 6400ACC7 */  lwc1       $f12, 0x64($sp)
-    /* 2995D4 00399454 66690E0C */  jal        func_0039A598
+    /* 2995D4 00399454 66690E0C */  jal        RpMatFXMaterialSetEnvMapCoefficient__FP10RpMaterialf
     /* 2995D8 00399458 2D208002 */   daddu     $a0, $s4, $zero
     /* 2995DC 0039945C 6800A58F */  lw         $a1, 0x68($sp)
     /* 2995E0 00399460 4A690E0C */  jal        func_0039A528
