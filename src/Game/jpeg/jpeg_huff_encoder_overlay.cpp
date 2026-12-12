@@ -1,7 +1,7 @@
 #include "jpeglib.h"
 
 enum { JPOOL_IMAGE = 1, JERR_BAD_HUFF_TABLE = 8, JERR_CANT_SUSPEND = 24,
-       JERR_HUFF_MISSING_CODE = 40, JERR_NO_HUFF_TABLE = 50, HUFF_COUNT = 257 };
+       JERR_HUFF_CLEN_OVERFLOW = 39, JERR_HUFF_MISSING_CODE = 40, JERR_NO_HUFF_TABLE = 50, HUFF_COUNT = 257 };
 
 struct HuffmanCodes
 {
@@ -389,7 +389,115 @@ extern "C" boolean encode_mcu_gather(j_compress_ptr cinfo, JBLOCK **mcu)
     return TRUE;
 }
 
-extern "C" void func_008910E0(j_compress_ptr, JHUFF_TBL *, long *);
+extern "C" void *memcpy(void *, const void *, size_t);
+
+extern "C" void jpeg_gen_optimal_table(j_compress_ptr cinfo, JHUFF_TBL *table, long *frequency)
+{
+    enum { MAX_CODE_LENGTH = 32, MAX_JPEG_CODE_LENGTH = 16, PSEUDO_SYMBOL = HUFF_COUNT - 1,
+           LAST_REAL_SYMBOL = PSEUDO_SYMBOL - 1 };
+    JOCTET bits[MAX_CODE_LENGTH + 1];
+    int codeLength[HUFF_COUNT];
+    int nextSymbol[HUFF_COUNT];
+    int first, second, i, j, position;
+    long leastFrequency;
+
+    memset(bits, 0, sizeof(bits));
+    memset(codeLength, 0, sizeof(codeLength));
+    for (i = 0; i < HUFF_COUNT; ++i)
+        nextSymbol[i] = -1;
+
+    // Reserve the all-ones code for a pseudo-symbol.
+    frequency[PSEUDO_SYMBOL] = 1;
+
+    for (;;)
+    {
+        first = -1;
+        leastFrequency = 1000000000L;
+        for (i = 0; i <= PSEUDO_SYMBOL; ++i)
+        {
+            if (frequency[i] && frequency[i] <= leastFrequency)
+            {
+                leastFrequency = frequency[i];
+                first = i;
+            }
+        }
+
+        second = -1;
+        leastFrequency = 1000000000L;
+        for (i = 0; i <= PSEUDO_SYMBOL; ++i)
+        {
+            if (frequency[i] && frequency[i] <= leastFrequency && i != first)
+            {
+                leastFrequency = frequency[i];
+                second = i;
+            }
+        }
+
+        if (second < 0)
+            break;
+
+        frequency[first] += frequency[second];
+        frequency[second] = 0;
+
+        ++codeLength[first];
+        while (nextSymbol[first] >= 0)
+        {
+            first = nextSymbol[first];
+            ++codeLength[first];
+        }
+
+        nextSymbol[first] = second;
+        ++codeLength[second];
+        while (nextSymbol[second] >= 0)
+        {
+            second = nextSymbol[second];
+            ++codeLength[second];
+        }
+    }
+
+    for (i = 0; i <= PSEUDO_SYMBOL; ++i)
+    {
+        if (codeLength[i])
+        {
+            if (codeLength[i] > MAX_CODE_LENGTH)
+            {
+                cinfo->err->msg_code = JERR_HUFF_CLEN_OVERFLOW;
+                cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+            }
+            ++bits[codeLength[i]];
+        }
+    }
+
+    // Redistribute longer codes to keep the table within JPEG's 16-bit limit.
+    for (i = MAX_CODE_LENGTH; i > MAX_JPEG_CODE_LENGTH; --i)
+    {
+        while (bits[i] > 0)
+        {
+            j = i - 2;
+            while (bits[j] == 0)
+                --j;
+
+            bits[i] -= 2;
+            ++bits[i - 1];
+            bits[j + 1] += 2;
+            --bits[j];
+        }
+    }
+
+    while (bits[i] == 0)
+        --i;
+    --bits[i];
+
+    memcpy(table->bits, bits, sizeof(table->bits));
+    position = 0;
+    for (i = 1; i <= MAX_CODE_LENGTH; ++i)
+        for (j = 0; j <= LAST_REAL_SYMBOL; ++j)
+            if (codeLength[j] == i)
+                table->huffval[position++] = static_cast<JOCTET>(j);
+
+    table->sent_table = FALSE;
+}
+
 extern "C" JHUFF_TBL *jpeg_alloc_huff_table(j_common_ptr);
 
 extern "C" void finish_pass_gather(j_compress_ptr cinfo)
@@ -411,7 +519,7 @@ extern "C" void finish_pass_gather(j_compress_ptr cinfo)
             table = &cinfo->dc_huff_tbl_ptrs[dc];
             if (*table == NULL)
                 *table = jpeg_alloc_huff_table(reinterpret_cast<j_common_ptr>(cinfo));
-            func_008910E0(cinfo, *table, entropy->dc_count[dc]);
+            jpeg_gen_optimal_table(cinfo, *table, entropy->dc_count[dc]);
             did_dc[dc] = TRUE;
         }
         if (!did_ac[ac])
@@ -419,7 +527,7 @@ extern "C" void finish_pass_gather(j_compress_ptr cinfo)
             table = &cinfo->ac_huff_tbl_ptrs[ac];
             if (*table == NULL)
                 *table = jpeg_alloc_huff_table(reinterpret_cast<j_common_ptr>(cinfo));
-            func_008910E0(cinfo, *table, entropy->ac_count[ac]);
+            jpeg_gen_optimal_table(cinfo, *table, entropy->ac_count[ac]);
             did_ac[ac] = TRUE;
         }
     }
