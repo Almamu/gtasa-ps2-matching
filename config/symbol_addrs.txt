@@ -138,6 +138,9 @@ SkyInstallFileSystem__Fv = 0x00113080; // type:func
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
 __ct__12CAudioSphereFv = 0x00582320; // type:func
+
+RtQuatSetupSlerpCache = 0x003981C0; // type:func
+
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
 // The scripted roadblock array initializer uses this constructor at 0x00658B2C.
