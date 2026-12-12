@@ -20,7 +20,7 @@ glabel func_0088E880
     /* F1C 0088E89C 2D300000 */  daddu      $a2, $zero, $zero
     /* F20 0088E8A0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* F24 0088E8A4 0000B07F */   sq        $s0, 0x0($sp)
-    /* F28 0088E8A8 8C4F0A0C */  jal        func_00293E30
+    /* F28 0088E8A8 8C4F0A0C */  jal        CheckZonesForOverlap__9CTheZonesFv
     /* F2C 0088E8AC 00000000 */   nop
     /* F30 0088E8B0 1CF0120C */  jal        PostEntryExitsCreation__17CEntryExitManagerFv
     /* F34 0088E8B4 00000000 */   nop

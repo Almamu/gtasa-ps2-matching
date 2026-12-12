@@ -824,7 +824,7 @@ glabel func_005238D0
     /* 4245CC 0052444C 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 4245D0 00524450 08000624 */   addiu     $a2, $zero, 0x8
     /* 4245D4 00524454 A802A427 */  addiu      $a0, $sp, 0x2A8
-    /* 4245D8 00524458 88500A0C */  jal        func_00294220
+    /* 4245D8 00524458 88500A0C */  jal        FindZoneByLabelAndReturnIndex__9CTheZonesFPc9eZoneType
     /* 4245DC 0052445C 02000524 */   addiu     $a1, $zero, 0x2
     /* 4245E0 00524460 3C140200 */  dsll32     $v0, $v0, 16
     /* 4245E4 00524464 7B00033C */  lui        $v1, %hi(D_007B791C)

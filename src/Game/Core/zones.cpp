@@ -85,6 +85,8 @@ void CTheZones::AssignZoneInfoForThisZone(UInt16 NewZoneIndex)
     }
 }
 
+// CheckZonesForOverlap calls this out of line on PS2 (0x00293E70).
+#pragma auto_inline off
 Bool8 CTheZones::ZoneIsEntirelyContainedWithinOtherZone(CZone *pSmallZone, CZone *pBigZone)
 {
     if (pSmallZone->x1 >= pBigZone->x1 && pSmallZone->x2 <= pBigZone->x2 && pSmallZone->y1 >= pBigZone->y1 &&
@@ -95,6 +97,7 @@ Bool8 CTheZones::ZoneIsEntirelyContainedWithinOtherZone(CZone *pSmallZone, CZone
 
     return false;
 }
+#pragma auto_inline on
 
 Bool8 CTheZones::PointLiesWithinZone(const CVector *pPoint, CZone *pZone)
 {
@@ -216,10 +219,13 @@ void CTheZones::FillZonesWithGangColours(bool bSwitchOff)
     }
 }
 
+// FindZoneByLabelAndReturnIndex calls this out of line on PS2 (0x00294280).
+#pragma auto_inline off
 CZone *CTheZones::GetNavigationZone(const UInt16 Index)
 {
     return &NavigationZoneArray[Index];
 }
+#pragma auto_inline on
 
 CZone *CTheZones::GetMapZone(const UInt16 Index)
 {
@@ -455,17 +461,15 @@ void CTheZones::CreateZone(Char *pNewInfoLabel, eZoneType NewZoneType, float New
 
 void CTheZones::CheckZonesForOverlap()
 {
-    // a debug check that leaves no code (572b60 is a bare `ret`): Android's text
-    UInt16 loop, loop2;
-
-    for (loop = 1; loop < TotalNumberOfNavigationZones; loop++)
+    for (UInt16 zone = 1; zone < TotalNumberOfNavigationZones; zone++)
     {
-        for (loop2 = 1; loop2 < TotalNumberOfNavigationZones; loop2++)
+        // The PS2 checks the root zone separately before comparing the other zones (0x00293E70).
+        ZoneIsEntirelyContainedWithinOtherZone(&NavigationZoneArray[zone], &NavigationZoneArray[0]);
+
+        for (UInt16 other = 1; other < TotalNumberOfNavigationZones; other++)
         {
-            if (loop != loop2 &&
-                ZoneIsEntirelyContainedWithinOtherZone(&NavigationZoneArray[loop], &NavigationZoneArray[loop2]))
-            {
-            }
+            if (zone != other)
+                ZoneIsEntirelyContainedWithinOtherZone(&NavigationZoneArray[zone], &NavigationZoneArray[other]);
         }
     }
 }
@@ -518,6 +522,9 @@ Int16 CTheZones::FindZoneByLabelAndReturnIndex(Char *FindLabel, eZoneType ZType)
 
     switch (ZType)
     {
+    case ZONE_NAVIGATION:
+    case ZONE_LOCAL_NAVIGATION:
+        break;
     case ZONE_INFORMATION:
         for (FindIndex = 0; FindIndex < TotalNumberOfNavigationZones; FindIndex++)
         {
@@ -525,6 +532,8 @@ Int16 CTheZones::FindZoneByLabelAndReturnIndex(Char *FindLabel, eZoneType ZType)
             if (CurrZone->InfoLabel == FindInt)
                 return FindIndex;
         }
+        break;
+    case ZONE_MAP:
         break;
     }
 
