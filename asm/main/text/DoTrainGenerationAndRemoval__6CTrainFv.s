@@ -793,7 +793,7 @@ glabel DoTrainGenerationAndRemoval__6CTrainFv
     /* 1B9F68 002B9DE8 EC01A727 */  addiu      $a3, $sp, 0x1EC
     /* 1B9F6C 002B9DEC D000A5E7 */  swc1       $f5, 0xD0($sp)
     /* 1B9F70 002B9DF0 2D400000 */  daddu      $t0, $zero, $zero
-    /* 1B9F74 002B9DF4 E8E10A0C */  jal        func_002B87A0
+    /* 1B9F74 002B9DF4 E8E10A0C */  jal        CreateMissionTrain__6CTrainF7CVectorbUiPP6CTrainPP6CTrainiib
     /* 1B9F78 002B9DF8 2D580000 */   daddu     $t3, $zero, $zero
     /* 1B9F7C 002B9DFC 240C828F */  lw         $v0, %gp_rel(D_0066BE14)($gp)
     /* 1B9F80 002B9E00 56004014 */  bnez       $v0, .L002B9F5C
