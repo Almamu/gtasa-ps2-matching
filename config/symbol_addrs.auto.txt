@@ -10903,6 +10903,7 @@ ms_FilePos__19CGenericGameStorage = 0x0066C4C4;
 ms_FileSize__19CGenericGameStorage = 0x0066C4C8;
 ms_bFailed__19CGenericGameStorage = 0x0066C4CC;
 ms_bLoading__19CGenericGameStorage = 0x0066C4D0;
+gDirtTexture = 0x0066C4D8;
 ms_nDirtLevel__14CCarFXRenderer = 0x0066C4DC;
 m_bCreateDamagedVersion__22CDamageAtomicModelInfo = 0x0066C4E4;
 BMX_PEDAL_LEANSTART = 0x0066C4E8;

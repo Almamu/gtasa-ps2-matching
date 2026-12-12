@@ -2814,7 +2814,7 @@ void CVehicleModelInfo::SetupCommonData()
     CCarFXRenderer::InitialiseDirtTexture();
 }
 
-void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int steps, int step)
+static void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int steps, int step)
 {
     const float fraction = float(step) * (1.0f / float(steps - 1));
     const float targetAlpha = float((target >> 24) & 255);
@@ -2840,7 +2840,7 @@ void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int ste
     }
 }
 
-void BrightenDirtPalette(uint32 *dest, const uint32 *source, float offset)
+static void BrightenDirtPalette(uint32 *dest, const uint32 *source, float offset)
 {
     for (int i = 0; i < 16; ++i)
     {
@@ -2860,40 +2860,17 @@ void BrightenDirtPalette(uint32 *dest, const uint32 *source, float offset)
     }
 }
 
-// TODO(#395): Verify the retail optimizer settings for the palette pointer advances.
-#pragma push
-#pragma opt_propagation off
-void SetDirtPaletteBank(uint32 *palette, uint8 bank, const uint32 *lighter, const uint32 *darker)
+static void SetDirtPaletteBank(uint32 *palette, uint8 bank, const uint32 *lighter, const uint32 *darker)
 {
     uint32 *entry = palette + 32 * bank;
-    for (int pair = 0; pair < 4; ++pair)
-    {
-        entry[0] = lighter[0];
-        entry[1] = lighter[1];
-        entry += 2;
-        lighter += 2;
-    }
-    for (int pair = 0; pair < 4; ++pair)
-    {
-        entry[0] = darker[0];
-        entry[1] = darker[1];
-        entry += 2;
-        darker += 2;
-    }
-    for (int pair = 0; pair < 4; ++pair)
-    {
-        entry[0] = lighter[0];
-        entry[1] = lighter[1];
-        entry += 2;
-        lighter += 2;
-    }
-    for (int pair = 0; pair < 4; ++pair)
-    {
-        entry[0] = darker[0];
-        entry[1] = darker[1];
-        entry += 2;
-        darker += 2;
-    }
+    for (int i = 0; i < 8; ++i)
+        *entry++ = *lighter++;
+    for (int i = 0; i < 8; ++i)
+        *entry++ = *darker++;
+    for (int i = 0; i < 8; ++i)
+        *entry++ = *lighter++;
+    for (int i = 0; i < 8; ++i)
+        *entry++ = *darker++;
 }
 
 void CStreaming::Init()
@@ -2901,7 +2878,74 @@ void CStreaming::Init()
     Init2();
 }
 
-#pragma pop
+extern RwTexture *gDirtTexture;  // 0x66C4D8, name inferred
+
+RwBool CCarFXRenderer::InitialiseDirtTexture()
+{
+    if (gDirtTexture)
+        return TRUE;
+
+    const int32 slot = CTxdStore::FindTxdSlot("vehicle");
+    CTxdStore::PushCurrentTxd();
+    CTxdStore::SetCurrentTxd(slot);
+    gDirtTexture = RwTextureRead("vehiclegrunge256", NULL);
+    CTxdStore::PopCurrentTxd();
+
+    RwRaster *source = RwTextureGetRaster(gDirtTexture);
+    const int32 width = RwRasterGetWidth(source);
+    const int32 height = RwRasterGetHeight(source);
+    const RwUInt8 *sourcePixels = RwRasterLock(source, 0, rwRASTERLOCKREAD);
+    const uint32 *sourcePalette = reinterpret_cast<const uint32 *>(RwRasterLockPalette(source, rwRASTERLOCKREAD));
+    const int32 sourceStride = RwRasterGetStride(source);
+
+    RwRaster *dest = RwRasterCreate(width, height, 8, rwRASTERTYPETEXTURE | rwRASTERFORMAT8888 | rwRASTERFORMATPAL8);
+    const int32 writeMode = rwRASTERLOCKWRITE | rwRASTERLOCKNOFETCH;
+    RwUInt8 *destPixels = RwRasterLock(dest, 0, writeMode);
+    uint32 *destPalette = reinterpret_cast<uint32 *>(RwRasterLockPalette(dest, writeMode));
+    const int32 destStride = RwRasterGetStride(dest);
+    for (int32 y = 0; y < height; ++y)
+    {
+        for (int32 x = 0; x < width / 2; ++x)
+        {
+            const int32 packed = sourcePixels[x];
+            RwUInt8 low = packed & 15;
+            RwUInt8 high = (packed >> 4) & 15;
+            low = low < 8 ? low : (RwUInt8)(low + 8);
+            high = high < 8 ? high : (RwUInt8)(high + 8);
+            destPixels[2 * x] = low;
+            destPixels[2 * x + 1] = high;
+        }
+        sourcePixels += sourceStride;
+        destPixels += destStride;
+    }
+
+    const uint32 white = 0x80FFFFFF;
+    uint32 *entry = destPalette;
+    for (int32 i = 0; i < 256; ++i)
+        *entry++ = white;
+
+    uint32 brightened[16], lighter[16], darker[16];
+    BrightenDirtPalette(brightened, sourcePalette, 64.0f);
+    const uint32 *adjustedPalette = brightened;
+    int32 step = 15;
+    int32 bank = 0;
+    for (int32 pair = 0; pair < 8; ++pair)
+    {
+        BlendDirtPalette(lighter, adjustedPalette, white, 16, step--);
+        BlendDirtPalette(darker, adjustedPalette, white, 16, step--);
+        SetDirtPaletteBank(destPalette, bank++, lighter, darker);
+    }
+
+    RwRasterUnlock(source);
+    RwRasterUnlockPalette(source);
+    RwRasterUnlock(dest);
+    RwRasterUnlockPalette(dest);
+    RwTextureSetRaster(gDirtTexture, NULL);
+    RwRasterDestroy(source);
+    RwTextureSetRaster(gDirtTexture, dest);
+    RwTextureSetFilterMode(gDirtTexture, rwFILTERLINEAR);
+    return TRUE;
+}
 
 void CFileLoader::LoadLevel(const char *pDatFilename)
 {
