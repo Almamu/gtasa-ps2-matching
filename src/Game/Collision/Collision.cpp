@@ -1548,9 +1548,7 @@ bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVec
 
 // The PS2's triangle loop (121430), TestLineOfSight's from start up to end: each triangle is loaded while VU0 tests
 // the one before. The first one found starts the second loop on itself, which starts it again. Real name unknown.
-// NONMATCHING: both `return true`s after a cfc2.i have their `li v0, 1` scheduled into the beqz's delay slot, where
-// the game keeps it in the b's (1216c4, 121720; 4 words). A volatile asm earlier in the function (in the first loop or
-// between the loops) stops that, but then the second loop's indices are zero-extended again (andi)
+// The result tests leave a nop in each conditional branch delay slot (0x001216C4 and 0x00121720).
 bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
                                    bool bSeeThroughStuff, bool bShootThroughStuff)
 {
@@ -1581,13 +1579,22 @@ bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColDat
         if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pTriangle->m_nSurfaceType))
             continue;
         LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
-        if (LineTriangleTestResult())
+        const int32 result = LineTriangleTestResult();
+        // TODO(#278): Reproduce this branch delay slot without inline assembly.
+        asm("nop");
+        if (result)
             return true;
         StartLineTriangleTest(line, aQuads);
         pLastTriangle = pTriangle;
     }
-    if (pLastTriangle && LineTriangleTestResult())
-        return true;
+    if (pLastTriangle)
+    {
+        const int32 result = LineTriangleTestResult();
+        // TODO(#278): Reproduce this branch delay slot without inline assembly.
+        asm("nop");
+        if (result)
+            return true;
+    }
     return false;
 }
 
@@ -1709,6 +1716,79 @@ bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColM
     return false;
 }
 
+
+// Invented name. VU0 returns the hit position in vf1, normal in vf2 and ratio in vf3.x (0x00121F94).
+inline bool StoreLineTriangleHit(const CColTriangle &triangle, CColPoint &colPoint, float &ratio)
+{
+    CVuVector point, normal;
+    float hitRatio;
+    int32 hit;
+    CVuVector *pPoint = &point;
+    CVuVector *pNormal = &normal;
+    float *pRatio = &hitRatio;
+    // TODO(#278): Replace these VU0 result moves and the scheduling nop with C++ or intrinsics.
+    asm volatile("cfc2.i %0, $vi1\n\tsqc2 $vf1, 0(%1)\n\tsqc2 $vf2, 0(%2)\n\tqmfc2.ni $12, $vf3\n\tsw $12, 0(%3)"
+                 : "=r"(hit) : "r"(pPoint), "r"(pNormal), "r"(pRatio) : "$12", "memory");
+
+    // Keep the result store ahead of the branch (0x00121FA4).
+    asm("nop");
+    if (hit && hitRatio < ratio)
+    {
+        colPoint.SetPosition(CVector((RwV3d &)point));
+        colPoint.SetNormal(CVector((RwV3d &)normal));
+        ratio = hitRatio;
+        colPoint.SetSurfaceTypeA(0);
+        colPoint.SetPieceTypeA(COLPOINT_PIECETYPE_DEFAULT);
+        colPoint.SetSurfaceTypeB(triangle.m_nSurfaceType);
+        colPoint.SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
+        colPoint.SetLightingB(triangle.m_nLighting);
+        return true;
+    }
+    return false;
+}
+
+// Invented name. Processes a range of triangles for the line-of-sight test (0x00121CD0).
+void ProcessLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
+                          CColPoint &colPoint, float &ratio, bool bSeeThroughStuff, bool bShootThroughStuff)
+{
+    CollisionVector *aVectors = pColData->m_pTriCompressedVectorArray;
+    CColTrianglePlane *aPlanes = pColData->m_pTrianglePlaneArray;
+    CColTriangle *aTriangles = pColData->m_pTriangleArray;
+    CColTriangle *pLastTriangle = NULL;
+    RwUInt128 aQuads[4];
+    int32 i;
+
+    for (i = start; i < end; i++)
+    {
+        CColTriangle *pTriangle = &aTriangles[i];
+        if (bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pTriangle->m_nSurfaceType))
+            continue;
+        if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pTriangle->m_nSurfaceType))
+            continue;
+        LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+        StartLineTriangleTest(line, aQuads);
+        pLastTriangle = pTriangle;
+        break;
+    }
+
+    for (; i < end; i++)
+    {
+        CColTriangle *pTriangle = &aTriangles[i];
+        if (bSeeThroughStuff && g_surfaceInfos.IsSeeThrough(pTriangle->m_nSurfaceType))
+            continue;
+        if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pTriangle->m_nSurfaceType))
+            continue;
+        LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+        if (StoreLineTriangleHit(*pLastTriangle, colPoint, ratio))
+            CCollision::ms_iProcessLineNumCrossings++;
+
+        StartLineTriangleTest(line, aQuads);
+        pLastTriangle = pTriangle;
+    }
+
+    if (pLastTriangle && StoreLineTriangleHit(*pLastTriangle, colPoint, ratio))
+        CCollision::ms_iProcessLineNumCrossings++;
+}
 
 bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,
                                     float &fCollisionRatio, bool bSeeThroughStuff, bool bShootThroughStuff)

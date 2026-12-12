@@ -268,7 +268,7 @@ glabel func_001221D0
     /* 22710 00122590 7C01A927 */  addiu      $t1, $sp, 0x17C
     /* 22714 00122594 2D504002 */  daddu      $t2, $s2, $zero
     /* 22718 00122598 2D582002 */  daddu      $t3, $s1, $zero
-    /* 2271C 0012259C 3487040C */  jal        func_00121CD0
+    /* 2271C 0012259C 3487040C */  jal        ProcessLineTriangles__FRC8CColLineP14CCollisionDataiiR9CColPointRfbb
     /* 22720 001225A0 01004724 */   addiu     $a3, $v0, 0x1
     /* 22724 001225A4 00000000 */  nop
   .L001225A8:
@@ -302,7 +302,7 @@ glabel func_001221D0
     /* 22784 00122604 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 22788 00122608 2D300000 */  daddu      $a2, $zero, $zero
     /* 2278C 0012260C 2D406002 */  daddu      $t0, $s3, $zero
-    /* 22790 00122610 3487040C */  jal        func_00121CD0
+    /* 22790 00122610 3487040C */  jal        ProcessLineTriangles__FRC8CColLineP14CCollisionDataiiR9CColPointRfbb
     /* 22794 00122614 7C01A927 */   addiu     $t1, $sp, 0x17C
   .L00122618:
     /* 22798 00122618 803F023C */  lui        $v0, (0x3F800000 >> 16)

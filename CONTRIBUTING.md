@@ -62,7 +62,7 @@ To take one:
 
 1. **Assign yourself** to the issue before you start, and check nobody else is. Don't take more than you'll work on
    in the next couple of weeks.
-2. **Open a draft PR early** that says `Works on #<issue>`, so your branch is visible.
+2. **Commit and push your first code changes before opening a draft PR.** Include `Works on #<issue>` in the description.
 3. **A claim lapses after 14 days without activity** (no commits pushed, no comment): anyone may then take it over,
    after leaving a comment.
 4. The issue closes by itself once everything in it matches; numbers in it update on every push to main.
@@ -79,6 +79,11 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   (`// the flag itself, no bool (0x10a9a8)`, `// (RpAnimBlendClumpGetAssociation at 0x102460 uses ...)`).
 - Names you invent (no symbol, no PC equivalent) are marked as such (`// 0x032: name invented`, `(invented name)`
   in `config/symbol_addrs.txt`), so they can be replaced when the real one turns up.
+- Do not use inline assembly blocks in C or C++. Use C/C++ or compiler intrinsics. If an assembly block is required to
+  reproduce the original output, open a GitHub issue to replace it and mark the block with `TODO(#<issue>)`.
+- Write matching code in the style a developer of the original game would plausibly use. Avoid artificial code
+  patterns that only steer the compiler. If a workaround is required to reproduce the original output, explain the
+  compiler behavior it addresses, open a GitHub issue to replace it, and mark the workaround with `TODO(#<issue>)`.
 - After a header edit, build: units whose matched code it changed say so (rerun `tools/auto-match.py` on them).
 - Metrowerks compiles a function only when the next top-level function starts, so `#pragma inline_depth(...)` is
   read at that point: a `#pragma pop` placed right after a function applies before that function is compiled, and
@@ -86,7 +91,7 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   GenerateOneRandomCar). `auto_inline` is different: what counts is its state when the *called* function is parsed,
   so an `auto_inline` region may end right after a function. A function is only inlined into callers defined after
   it, so definition order matters too.
-- VU0 code in C++: Metrowerks treats an `asm volatile` block as a barrier for the code after it, and any asm holding
+- When inline assembly is required for VU0 code, Metrowerks treats an `asm volatile` block as a barrier for the code after it, and any asm holding
   `vcallms` as one for the code before it (no CSE, redundant `andi 0xffff` after `lhu`), which the game's code never
   shows. Write `vcallms` with the compiler's intrinsic, `__I_c2(VCALLMS(addr))` (Collision.cpp), the loads and moves
   as non-volatile `asm(...)`, and keep `asm volatile` for what must not move (a `cfc2.i` result read).
