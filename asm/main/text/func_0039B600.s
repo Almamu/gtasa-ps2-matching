@@ -34,12 +34,12 @@ glabel RsRwInitialize__FPv
     /* 29B7D4 0039B654 2D100000 */   daddu     $v0, $zero, $zero
   .L0039B658:
     /* 29B7D8 0039B658 03000424 */  addiu      $a0, $zero, 0x3
-    /* 29B7DC 0039B65C 106D0E0C */  jal        func_0039B440
+    /* 29B7DC 0039B65C 106D0E0C */  jal        RsEventHandler__F7RsEventPv
     /* 29B7E0 0039B660 2D280000 */   daddu     $a1, $zero, $zero
     /* 29B7E4 0039B664 F46C0E0C */  jal        GetSoundLoadingStatus__16CAEMP3BankLoaderFUsUss
     /* 29B7E8 0039B668 00000000 */   nop
     /* 29B7EC 0039B66C 09000424 */  addiu      $a0, $zero, 0x9
-    /* 29B7F0 0039B670 106D0E0C */  jal        func_0039B440
+    /* 29B7F0 0039B670 106D0E0C */  jal        RsEventHandler__F7RsEventPv
     /* 29B7F4 0039B674 2D280000 */   daddu     $a1, $zero, $zero
     /* 29B7F8 0039B678 03004014 */  bnez       $v0, .L0039B688
     /* 29B7FC 0039B67C 00000000 */   nop
@@ -47,7 +47,7 @@ glabel RsRwInitialize__FPv
     /* 29B804 0039B684 2D100000 */   daddu     $v0, $zero, $zero
   .L0039B688:
     /* 29B808 0039B688 04000424 */  addiu      $a0, $zero, 0x4
-    /* 29B80C 0039B68C 106D0E0C */  jal        func_0039B440
+    /* 29B80C 0039B68C 106D0E0C */  jal        RsEventHandler__F7RsEventPv
     /* 29B810 0039B690 2D280000 */   daddu     $a1, $zero, $zero
     /* 29B814 0039B694 04004014 */  bnez       $v0, .L0039B6A8
     /* 29B818 0039B698 00000000 */   nop
@@ -87,7 +87,7 @@ glabel RsRwInitialize__FPv
     /* 29B894 0039B714 2D100000 */   daddu     $v0, $zero, $zero
   .L0039B718:
     /* 29B898 0039B718 2D280002 */  daddu      $a1, $s0, $zero
-    /* 29B89C 0039B71C 106D0E0C */  jal        func_0039B440
+    /* 29B89C 0039B71C 106D0E0C */  jal        RsEventHandler__F7RsEventPv
     /* 29B8A0 0039B720 17000424 */   addiu     $a0, $zero, 0x17
     /* 29B8A4 0039B724 08004014 */  bnez       $v0, .L0039B748
     /* 29B8A8 0039B728 00000000 */   nop
@@ -113,7 +113,7 @@ glabel RsRwInitialize__FPv
     /* 29B8F0 0039B770 1047140C */  jal        func_00511C40
     /* 29B8F4 0039B774 00000000 */   nop
     /* 29B8F8 0039B778 0A000424 */  addiu      $a0, $zero, 0xA
-    /* 29B8FC 0039B77C 106D0E0C */  jal        func_0039B440
+    /* 29B8FC 0039B77C 106D0E0C */  jal        RsEventHandler__F7RsEventPv
     /* 29B900 0039B780 2D280000 */   daddu     $a1, $zero, $zero
     /* 29B904 0039B784 046D0E0C */  jal        func_0039B410
     /* 29B908 0039B788 00000000 */   nop
