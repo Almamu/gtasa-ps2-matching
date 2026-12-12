@@ -11,73 +11,9 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/ma
 extern RwInt32 _rpMatFXMaterialDataFreeListBlockSize;
 extern RwInt32 _rpMatFXMaterialDataFreeListPreallocBlocks;
 
-RwStream *_rpMatFXStreamWriteTexture(RwStream *stream, const RwTexture *texture)
-{
-    RwBool present;
-
-    present = (texture != NULL);
-
-    if (!RwStreamWriteInt32(stream, &present, sizeof(RwBool)))
-        return NULL;
-
-    if (present)
-    {
-        if (!RwTextureStreamWrite(texture, stream))
-            return NULL;
-    }
-
-    return stream;
-}
-
-RwStream *_rpMatFXStreamReadTexture(RwStream *stream, RwTexture **texture)
-{
-    RwBool present;
-
-    if (!RwStreamReadInt32(stream, &present, sizeof(RwBool)))
-        return NULL;
-
-    if (present)
-    {
-        RwError err;
-
-        if (!RwStreamFindChunk(stream, rwID_TEXTURE, NULL, NULL))
-            return NULL;
-
-        RwErrorGet(&err);
-
-        *texture = RwTextureStreamRead(stream);
-
-        /* a texture that isn't found (or whose mask couldn't be read) isn't an error: the effect goes on without it */
-        if (*texture == NULL)
-        {
-            RwErrorGet(&err);
-
-            if (err.errorCode != E_RW_NOERROR && err.errorCode != E_RW_READTEXMASK)
-            {
-                RwErrorSet(&err);
-                return NULL;
-            }
-        }
-    }
-    else
-    {
-        *texture = NULL;
-    }
-
-    return stream;
-}
-
-RwUInt32 _rpMatFXStreamSizeTexture(const RwTexture *texture)
-{
-    RwUInt32 size;
-
-    size = sizeof(RwBool);
-
-    if (texture)
-        size += rwCHUNKHEADERSIZE + RwTextureStreamGetSize(texture);
-
-    return size;
-}
+RwStream *_rpMatFXStreamWriteTexture(RwStream *stream, const RwTexture *texture);
+RwStream *_rpMatFXStreamReadTexture(RwStream *stream, RwTexture **texture);
+RwUInt32 _rpMatFXStreamSizeTexture(const RwTexture *texture);
 
 static void GenBumpedTextureName(RwChar *bumpedTexName, const RwTexture *baseTexture, const RwTexture *maskTexture)
 {
