@@ -1,8 +1,10 @@
 src: src/RenderWare/tool/anim/rtinterp.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -finline-functions
 matched:
 - RtAnimInterpolatorCopy
 - RtAnimInterpolatorCreate
+- RtAnimInterpolatorCreateSubInterpolator
 - RtAnimInterpolatorDestroy
 - RtAnimInterpolatorSetAnimCallBack
 - RtAnimInterpolatorSetAnimLoopCallBack

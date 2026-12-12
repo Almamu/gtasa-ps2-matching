@@ -84,3 +84,22 @@ RwBool RtAnimInterpolatorSetCurrentTime(RtAnimInterpolator *anim, RwReal time)
 
     return TRUE;
 }
+
+RtAnimInterpolator *RtAnimInterpolatorCreateSubInterpolator(RtAnimInterpolator *parentAnim, RwInt32 startNode,
+                                                            RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize)
+{
+    RtAnimInterpolator *anim;
+
+    if (maxInterpKeyFrameSize == -1)
+    {
+        maxInterpKeyFrameSize = parentAnim->maxInterpKeyFrameSize;
+    }
+
+    anim = RtAnimInterpolatorCreate(numNodes, maxInterpKeyFrameSize);
+
+    anim->parentAnimation = parentAnim;
+    anim->offsetInParent = startNode;
+    anim->isSubInterpolator = TRUE;
+
+    return anim;
+}

@@ -4102,6 +4102,7 @@ RtAnimAnimationStreamWrite = 0x003C0FC8; // type:func
 RtAnimAnimationStreamGetSize = 0x003C10A0; // type:func
 RtAnimInterpolatorCopy = 0x003C1358; // type:func
 RtAnimInterpolatorSetCurrentTime = 0x003C1390; // type:func
+RtAnimInterpolatorCreateSubInterpolator = 0x003C1528; // type:func
 RpPDSPluginAttach = 0x003C1758; // type:func
 func_003C18C0 = 0x003C18C0; // type:func
 func_003C1910 = 0x003C1910; // type:func
