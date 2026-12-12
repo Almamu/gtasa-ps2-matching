@@ -98,8 +98,8 @@ def describe(key: str, title: str, target: str, inside: list[tuple[int, int]], n
         for a, s in sorted(left, key=lambda x: -x[1])[:MAX_LISTED]:
             lines.append(f"- `{names.get(a, f'func_{a:08X}')}` @ `0x{a:08X}` ({s} bytes)")
         lines.append("")
-    lines.append("To work on this, assign yourself (claims lapse after 14 days without activity) and open a draft "
-                 "PR early. See CONTRIBUTING.md.")
+    lines.append("Assign yourself before starting work. Claims lapse after 14 days without activity. "
+                 "Commit and push your first code changes before opening a draft PR. See CONTRIBUTING.md.")
     return {"key": key, "title": title, "body": "\n".join(lines), "open": bool(left), "left": len(left),
             "labels": [LABEL]}
 
