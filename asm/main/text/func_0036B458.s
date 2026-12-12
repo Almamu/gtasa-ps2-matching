@@ -50,7 +50,7 @@ glabel func_0036B458
     /* 26B668 0036B4E8 02005196 */  lhu        $s1, 0x2($s2)
     /* 26B66C 0036B4EC 0400548E */  lw         $s4, 0x4($s2)
     /* 26B670 0036B4F0 18001102 */  mult       $zero, $s0, $s1
-    /* 26B674 0036B4F4 20C9848F */  lw         $a0, %gp_rel(D_00667B10)($gp)
+    /* 26B674 0036B4F4 20C9848F */  lw         $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26B678 0036B4F8 040040AE */  sw         $zero, 0x4($s2)
     /* 26B67C 0036B4FC 000042A6 */  sh         $v0, 0x0($s2)
     /* 26B680 0036B500 12280000 */  mflo       $a1

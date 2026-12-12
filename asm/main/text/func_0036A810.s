@@ -13,7 +13,7 @@ glabel func_0036A810
     /* 26A990 0036A810 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 26A994 0036A814 1000B07F */  sq         $s0, 0x10($sp)
     /* 26A998 0036A818 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 26A99C 0036A81C 68AD0D0C */  jal        func_0036B5A0
+    /* 26A99C 0036A81C 68AD0D0C */  jal        _rxPipelineClose
     /* 26A9A0 0036A820 2D808000 */   daddu     $s0, $a0, $zero
     /* 26A9A4 0036A824 2D100002 */  daddu      $v0, $s0, $zero
     /* 26A9A8 0036A828 0000BFDF */  ld         $ra, 0x0($sp)

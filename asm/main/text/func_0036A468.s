@@ -17,7 +17,7 @@ glabel func_0036A468
     /* 26A5F8 0036A478 4000B17F */  sq         $s1, 0x40($sp)
     /* 26A5FC 0036A47C 5000B07F */  sq         $s0, 0x50($sp)
     /* 26A600 0036A480 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 26A604 0036A484 F4AD0D0C */  jal        func_0036B7D0
+    /* 26A604 0036A484 F4AD0D0C */  jal        RxHeapGetGlobalHeap
     /* 26A608 0036A488 2D988000 */   daddu     $s3, $a0, $zero
     /* 26A60C 0036A48C 2D884000 */  daddu      $s1, $v0, $zero
     /* 26A610 0036A490 7811848F */  lw         $a0, %gp_rel(D_0066C368)($gp)

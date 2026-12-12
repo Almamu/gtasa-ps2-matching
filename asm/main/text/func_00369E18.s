@@ -22,7 +22,7 @@ glabel RwIm3DRenderPrimitive
     /* 269FBC 00369E3C 6000B07F */  sq         $s0, 0x60($sp)
     /* 269FC0 00369E40 2D908000 */  daddu      $s2, $a0, $zero
     /* 269FC4 00369E44 4400508C */  lw         $s0, 0x44($v0)
-    /* 269FC8 00369E48 F4AD0D0C */  jal        func_0036B7D0
+    /* 269FC8 00369E48 F4AD0D0C */  jal        RxHeapGetGlobalHeap
     /* 269FCC 00369E4C 2B801000 */   sltu      $s0, $zero, $s0
     /* 269FD0 00369E50 43000012 */  beqz       $s0, .L00369F60
     /* 269FD4 00369E54 2D382002 */   daddu     $a3, $s1, $zero

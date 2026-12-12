@@ -18,7 +18,7 @@ glabel func_0036BB30
     /* 26BCC4 0036BB44 02004230 */  andi       $v0, $v0, 0x2
     /* 26BCC8 0036BB48 05004054 */  bnel       $v0, $zero, .L0036BB60
     /* 26BCCC 0036BB4C 000000A6 */   sh        $zero, 0x0($s0)
-    /* 26BCD0 0036BB50 20C9848F */  lw         $a0, %gp_rel(D_00667B10)($gp)
+    /* 26BCD0 0036BB50 20C9848F */  lw         $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26BCD4 0036BB54 A6C60D0C */  jal        func_00371A98
     /* 26BCD8 0036BB58 0400058E */   lw        $a1, 0x4($s0)
     /* 26BCDC 0036BB5C 000000A6 */  sh         $zero, 0x0($s0)

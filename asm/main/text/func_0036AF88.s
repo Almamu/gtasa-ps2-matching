@@ -11,17 +11,17 @@ nonmatching func_0036AF88, 0xB4
 
 glabel func_0036AF88
     /* 26B108 0036AF88 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 26B10C 0036AF8C 1CC9828F */  lw         $v0, %gp_rel(D_00667B0C)($gp)
+    /* 26B10C 0036AF8C 1CC9828F */  lw         $v0, %gp_rel(RxPipelineInstanced)($gp)
     /* 26B110 0036AF90 1000B07F */  sq         $s0, 0x10($sp)
     /* 26B114 0036AF94 24004014 */  bnez       $v0, .L0036B028
     /* 26B118 0036AF98 0000BFFF */   sd        $ra, 0x0($sp)
     /* 26B11C 0036AF9C 74C80D0C */  jal        func_003721D0
     /* 26B120 0036AFA0 14C9848F */   lw        $a0, %gp_rel(D_00667B04)($gp)
     /* 26B124 0036AFA4 20004010 */  beqz       $v0, .L0036B028
-    /* 26B128 0036AFA8 20C982AF */   sw        $v0, %gp_rel(D_00667B10)($gp)
-    /* 26B12C 0036AFAC 24C9858F */  lw         $a1, %gp_rel(D_00667B14)($gp)
+    /* 26B128 0036AFA8 20C982AF */   sw        $v0, %gp_rel(_rxHeapGlobal)($gp)
+    /* 26B12C 0036AFAC 24C9858F */  lw         $a1, %gp_rel(_rxPipesFreeListBlockSize)($gp)
     /* 26B130 0036AFB0 8300083C */  lui        $t0, %hi(D_0082A8D8)
-    /* 26B134 0036AFB4 28C9878F */  lw         $a3, %gp_rel(D_00667B18)($gp)
+    /* 26B134 0036AFB4 28C9878F */  lw         $a3, %gp_rel(_rxPipesFreeListPreallocBlocks)($gp)
     /* 26B138 0036AFB8 0400093C */  lui        $t1, (0x40409 >> 16)
     /* 26B13C 0036AFBC D8A80825 */  addiu      $t0, $t0, %lo(D_0082A8D8)
     /* 26B140 0036AFC0 34000424 */  addiu      $a0, $zero, 0x34
@@ -34,10 +34,10 @@ glabel func_0036AF88
     /* 26B15C 0036AFDC 2118B000 */  addu       $v1, $a1, $s0
     /* 26B160 0036AFE0 05004014 */  bnez       $v0, .L0036AFF8
     /* 26B164 0036AFE4 000062AC */   sw        $v0, 0x0($v1)
-    /* 26B168 0036AFE8 DAC80D0C */  jal        func_00372368
-    /* 26B16C 0036AFEC 20C9848F */   lw        $a0, %gp_rel(D_00667B10)($gp)
+    /* 26B168 0036AFE8 DAC80D0C */  jal        RxHeapDestroy
+    /* 26B16C 0036AFEC 20C9848F */   lw        $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26B170 0036AFF0 0D000010 */  b          .L0036B028
-    /* 26B174 0036AFF4 20C980AF */   sw        $zero, %gp_rel(D_00667B10)($gp)
+    /* 26B174 0036AFF4 20C980AF */   sw        $zero, %gp_rel(_rxHeapGlobal)($gp)
   .L0036AFF8:
     /* 26B178 0036AFF8 18C9828F */  lw         $v0, %gp_rel(D_00667B08)($gp)
     /* 26B17C 0036AFFC 04000426 */  addiu      $a0, $s0, 0x4
@@ -46,7 +46,7 @@ glabel func_0036AF88
     /* 26B188 0036B008 380062AC */   sw        $v0, 0x38($v1)
     /* 26B18C 0036B00C 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)
     /* 26B190 0036B010 01000224 */  addiu      $v0, $zero, 0x1
-    /* 26B194 0036B014 1CC982AF */  sw         $v0, %gp_rel(D_00667B0C)($gp)
+    /* 26B194 0036B014 1CC982AF */  sw         $v0, %gp_rel(RxPipelineInstanced)($gp)
     /* 26B198 0036B018 21187000 */  addu       $v1, $v1, $s0
     /* 26B19C 0036B01C 300060AC */  sw         $zero, 0x30($v1)
     /* 26B1A0 0036B020 02000010 */  b          .L0036B02C

@@ -17,7 +17,7 @@ glabel func_0036BAB8
     /* 26BC48 0036BAC8 2D808000 */  daddu      $s0, $a0, $zero
     /* 26BC4C 0036BACC 0000BFFF */  sd         $ra, 0x0($sp)
     /* 26BC50 0036BAD0 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 26BC54 0036BAD4 20C9848F */  lw         $a0, %gp_rel(D_00667B10)($gp)
+    /* 26BC54 0036BAD4 20C9848F */  lw         $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26BC58 0036BAD8 02000696 */  lhu        $a2, 0x2($s0)
     /* 26BC5C 0036BADC 18002602 */  mult       $zero, $s1, $a2
     /* 26BC60 0036BAE0 12300000 */  mflo       $a2
