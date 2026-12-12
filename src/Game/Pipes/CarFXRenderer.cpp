@@ -12,6 +12,8 @@
 #include "../RwStuff/TxdStore.h"
 #include "../RwStuff/handy.h"
 #include <rpadc.h>
+#include "../RwStuff/PS2MaterialPipeline.h"
+#include <string.h>
 // FAKEMATCH (#4966): fxManager.h is read here only for its IL: the unit's functions then come after the precompiled
 // CCustomCarEnvMapPipeline::SetEnvMapLightingMult and GetEnvMapLightingMult (5d5aa0, 5d5ab0), as the original's do
 #include "../Effects/fxManager.h"
@@ -218,7 +220,73 @@ RwBool CarFxPostMesh(RxPS2AllPipeData *)
 RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
 
 
-extern "C" RxPipeline *func_0050E620();
+extern PS2MaterialCluster D_00865330;
+extern PS2MaterialCluster D_00865340;
+extern PS2MaterialCluster D_00865350;
+extern PS2MaterialCluster D_00865360;
+extern const RwUInt32 D_00627510[];
+extern const RwUInt32 vu_005DD5B0[];
+extern const RwUInt32 *D_006275C0[16];
+
+static const RwUInt32 VIF_UNPACK_V4_32 = 0xC;
+static const RwUInt32 CAR_ENVMAP_MATERIAL_PIPELINE_ID = 0x53F20089;
+static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
+
+// RenderWare Sky transform flags index the VU program table (stores at 0x50E630-0x50E6C4).
+enum SkyTriangleTransform
+{
+    SKY_TRANSFORM_STRIP = 0,
+    SKY_TRANSFORM_FOG = 1,
+    SKY_TRANSFORM_CLIP = 2,
+    SKY_TRANSFORM_LIST = 4,
+    SKY_TRANSFORM_ORTHOGRAPHIC = 8
+};
+
+static inline void SetCarEnvMapFogVariants(RwUInt32 transform)
+{
+    D_006275C0[transform] = vu_005DD5B0;
+    D_006275C0[transform | SKY_TRANSFORM_FOG] = vu_005DD5B0;
+}
+
+// The material pipeline definition at 0x00627510 selects the car environment-map VU program.
+// Name invented.
+RxPipeline *CreateCarEnvMapMaterialPipeline()
+{
+    SetCarEnvMapFogVariants(SKY_TRANSFORM_LIST);
+    D_006275C0[SKY_TRANSFORM_STRIP | SKY_TRANSFORM_FOG] = vu_005DD5B0;
+    SetCarEnvMapFogVariants(SKY_TRANSFORM_LIST | SKY_TRANSFORM_CLIP);
+    SetCarEnvMapFogVariants(SKY_TRANSFORM_STRIP | SKY_TRANSFORM_CLIP);
+
+    SetCarEnvMapFogVariants(SKY_TRANSFORM_ORTHOGRAPHIC | SKY_TRANSFORM_LIST);
+    SetCarEnvMapFogVariants(SKY_TRANSFORM_ORTHOGRAPHIC | SKY_TRANSFORM_STRIP);
+    SetCarEnvMapFogVariants(SKY_TRANSFORM_ORTHOGRAPHIC | SKY_TRANSFORM_LIST | SKY_TRANSFORM_CLIP);
+    SetCarEnvMapFogVariants(SKY_TRANSFORM_ORTHOGRAPHIC | SKY_TRANSFORM_STRIP | SKY_TRANSFORM_CLIP);
+
+    // The default perspective strip has neither clipping nor fog enabled.
+    D_006275C0[SKY_TRANSFORM_STRIP] = vu_005DD5B0;
+
+    memcpy(&D_00865330, &D_00601590, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00865330, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
+
+    memcpy(&D_00865340, &D_006015A0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00865340, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
+
+    memcpy(&D_00865350, &D_006015B0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00865350, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
+
+    memcpy(&D_00865360, &D_006015C0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(D_00865360, VifUnpackCommand(VIF_UNPACK_V4_32), 1);
+
+    PS2PipelineRegistration registration;
+    registration.pDefinition = D_00627510;
+    registration.materialPipelineId = 0;
+    registration.pipelineId = CAR_ENVMAP_MATERIAL_PIPELINE_ID;
+    registration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
+    registration.pPipeline = NULL;
+    RegisterPS2Pipeline(&registration);
+    return GetPS2Pipeline(CAR_ENVMAP_MATERIAL_PIPELINE_ID);
+}
+
 extern "C" RwBool func_0050FE30(rwPS2AllPipeData *pData, RwMatrix **viewMatrix);
 
 static const RwUInt32 CAR_ENVMAP_PDS_PIPELINE_ID = 0x53F20088;
@@ -245,7 +313,7 @@ static inline RxPipeline *CreateCarEnvMapAtomicPipeline(RxPipeline *materialPipe
 
 RwBool CCustomCarEnvMapPipeline::CreatePipe()
 {
-    MatPipeline = func_0050E620();
+    MatPipeline = CreateCarEnvMapMaterialPipeline();
     if (!MatPipeline)
         return FALSE;
 

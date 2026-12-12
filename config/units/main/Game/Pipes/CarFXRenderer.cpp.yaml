@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CarFxMeshInstanceTest__FP16RxPS2AllPipeData
 - CarFxPostMesh__FP16RxPS2AllPipeData
+- CreateCarEnvMapMaterialPipeline__Fv
 - CreatePipe__24CCustomCarEnvMapPipelineFv
 - CustomCarPipeAtomicSetup__14CCarFXRendererFP8RpAtomic
 - CustomCarPipeClumpSetup__14CCarFXRendererFP7RpClump
