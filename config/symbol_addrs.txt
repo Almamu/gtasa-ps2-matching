@@ -139,6 +139,8 @@ func_00584C70 = 0x00584C70; // type:func
 SetScreenPosition__12CMenuManagerFii = 0x00241280; // type:func
 // moves the GS display (invented name): not CAEPoliceScannerAudioEntity::DisableScanner
 SetDisplayOffset__Fii = 0x00512340; // type:func
+// The point-light array initializer passes this constructor at 0x00659938.
+__ct__21CRegisteredPointLightFv = 0x002A54A0; // type:func
 // door.cpp's; CAutomobile::ProcessSwingingDoor (0x14FA60) calls it
 Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector = 0x00162F10; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
