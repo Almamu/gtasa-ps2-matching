@@ -5,6 +5,7 @@ matched:
 - BreakGlassPhysically__6CGlassF7CVectorf
 - CalcAlphaWithNormal__6CGlassFP7CVector
 - CarWindscreenShatters__6CGlassFP8CVehicleb
+- GeneratePanesForWindow__6CGlassFUi7CVector7CVector7CVector7CVector7CVectorfbbib
 - Init__6CGlassFv
 - RenderGlassPane__FP17CFallingGlassPaneUc
 - Render__6CGlassFv
@@ -23,6 +24,8 @@ constants:
   CalcAlphaWithNormal__6CGlassFP7CVector+0x44: 0x00663CB8
   CalcAlphaWithNormal__6CGlassFP7CVector+0x6c: 0x00663CBC
   CoorsWithTriangle: 0x006001A0
+  GeneratePanesForWindow__6CGlassFUi7CVector7CVector7CVector7CVector7CVectorfbbib+0x5e8: 0x00663490
+  GeneratePanesForWindow__6CGlassFUi7CVector7CVector7CVector7CVector7CVectorfbbib+0x728: 0x00663494
   Update__17CFallingGlassPaneFv+0x98: 0x00663C90
   Update__17CFallingGlassPaneFv+0xfc: 0x00663C94
   Update__17CFallingGlassPaneFv+0x25c: 0x006678C4

@@ -2623,27 +2623,29 @@ bool CStreaming::RemoveUnusedTxds(int32 memory)
 bool CStreaming::IsTxdUsedByRequestedModels(int32 txd)
 {
     CStreamingInfo *pRequest = ms_pStartRequestedList->GetNext();
-    int32 index;
+    int32 i;
 
     while (pRequest != ms_pEndRequestedList)
     {
-        index = (int32)(pRequest - ms_aInfoForModel);
-        if (index < RESOURCE_ID_TXD)
+        i = (int32)(pRequest - ms_aInfoForModel);
+        if (i < RESOURCE_ID_TXD)
         {
-            if (CModelInfo::GetModelInfo(index)->GetTexDictionary() == txd)
+            if (CModelInfo::GetModelInfo(i)->GetTexDictionary() == txd)
                 return true;
         }
-        else if (index < RESOURCE_ID_COL)
+        else if (i >= RESOURCE_ID_TXD && i < RESOURCE_ID_COL)
         {
-            if (CTxdStore::GetParentTxdSlot(index - RESOURCE_ID_TXD) == txd)
+            if (CTxdStore::GetParentTxdSlot(i - RESOURCE_ID_TXD) == txd)
                 return true;
         }
         pRequest = pRequest->GetNext();
     }
 
-    for (int32 i = 0; i < NUM_STREAMING_CHANNEL_MODELS; i++)
+    // The retail texture dictionary range checks below use the channel slot (0x002C7220 and 0x002C72B0).
+    StreamChannel *channels = ms_channel;
+    for (i = 0; i < NUM_STREAMING_CHANNEL_MODELS; i++)
     {
-        index = ms_channel[0].currentLoading[i];
+        int32 index = channels[0].currentLoading[i];
         if (index != -1)
         {
             if (index < RESOURCE_ID_TXD)
@@ -2657,7 +2659,7 @@ bool CStreaming::IsTxdUsedByRequestedModels(int32 txd)
                     return true;
             }
         }
-        index = ms_channel[1].currentLoading[i];
+        index = channels[1].currentLoading[i];
         if (index != -1)
         {
             if (index < RESOURCE_ID_TXD)

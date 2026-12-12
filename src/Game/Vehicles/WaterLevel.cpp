@@ -1723,16 +1723,20 @@ void CWaterLevel::CalculateWavesOnlyForCoordinate(Int32 X, Int32 Y, float BigWav
     *pResultHeight += SmallWavesAmpl * (SmallWavesMult2 * Mult) * LookupWaterWaveSine(ArgToSinus);
 }
 
-// PC draws the second layer too, and counts the vertices from 1
+void QueueWaterRenderEntry(Int16 Type, Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
+                           Int32 X3, Int32 Y3, CRenPar P3, CRenPar P4);
+
+#pragma push
+#pragma inline_depth(6)
 void CWaterLevel::RenderHighDetailWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
                                                 Int32 X3, Int32 Y3, CRenPar P3)
 {
-    CVector CenterPos = CVector((X1 + X2 + X3) * 0.3333333f, (Y1 + Y2 + Y3) * 0.3333333f, P1.m_Z);
+    CVector CenterPos((X1 + X2 + X3) * 0.3333333f, (Y1 + Y2 + Y3) * 0.3333333f, P1.m_Z);
+    // TODO(#548): The standard and mirror checks use the shared VU0 point transform.
     if (!TheCamera.IsSphereVisible(CenterPos, (X2 - X1) * 0.71f))
         return;
 
     Int32 SizeInPolys = (X2 - X1) / 2;
-
     Int32 PolysNeeded = SizeInPolys * SizeInPolys;
     Int32 VerticesNeeded = 0;
     for (Int32 C = 1; C <= SizeInPolys + 1; C++)
@@ -1742,14 +1746,12 @@ void CWaterLevel::RenderHighDetailWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, 
 
     if (PolysNeeded * WATER_TRI_INDICES >= TEMPBUFFERINDEXSIZE || VerticesNeeded >= TEMPBUFFERVERTSIZE)
     {
-        SplitWaterTriangleAlongXLine(X1 + 2 * (SizeInPolys / 2), X1, Y1, P1, X2, Y2, P2, X3, Y3, P3);
+        SplitWaterTriangleAlongXLine(X1 + 2 * (((X2 - X1) / 2) / 2), X1, Y1, P1, X2, Y2, P2, X3, Y3, P3);
         return;
     }
 
-    RenderHighDetailWaterTriangle_OneLayer(X1, Y1, P1, X2, Y2, P2, X3, Y3, P3, WATERLAYER_MAIN, PolysNeeded,
-                                           VerticesNeeded, SizeInPolys);
-    RenderHighDetailWaterTriangle_OneLayer(X1, Y1, P1, X2, Y2, P2, X3, Y3, P3, WATERLAYER_SECOND, PolysNeeded,
-                                           VerticesNeeded, SizeInPolys);
+    QueueWaterRenderEntry(WATER_RENDER_DETAILED_TRIANGLE, X1, Y1, P1, X2, Y2, P2, X3, Y3, P3,
+                          CRenPar(0.0f, 0.0f, 0.0f, 0.0f, 0.0f));
 }
 void CWaterLevel::RenderHighDetailWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
                                                          Int32 X3, Int32 Y3, CRenPar P3, Int32 WaterLayer,
@@ -1912,6 +1914,7 @@ void CWaterLevel::RenderHighDetailWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRe
 }
 
 // PC draws the second layer too, and tests bSplitBigPolys first
+#pragma pop
 void CWaterLevel::RenderFlatWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2, Int32 X3,
                                           Int32 Y3, CRenPar P3)
 {
@@ -2003,9 +2006,6 @@ void CWaterLevel::RenderFlatWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRenPar P
 // PC draws the second layer too, counts the polys as triangles and splits at a whole number of polys; the visibility
 // test's locals are at function level, as libGTASA's DWARF has them (3315-3318). SplitWaterRectangleAlongYLine's
 // body is in place, calling CRenPar::Interpolate out of line, which cl gives with that function defined after this one
-void QueueWaterRenderEntry(Int16 Type, Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
-                           Int32 X3, Int32 Y3, CRenPar P3, CRenPar P4);
-
 // The PS2 inlines the standard and mirror frustum checks (0x184f08 and 0x185094).
 #pragma push
 #pragma inline_depth(6)
@@ -2767,11 +2767,154 @@ void RenderQueuedFlatWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int
     AddPS2FlatWaterTriangle(Origin, Extents, BaseTexture, TextureExtents, Colour, Heights);
 }
 
+void AddPS2DetailedWaterRectangle(const CVector2D &origin, const CVector2D &extents, const CVector2D &textureOrigin,
+                                 const CVector2D &textureExtents, const CRGBA &colour, const CVector2D &firstHeights,
+                                 const CVector2D &lastHeights, const CVector2D &firstSmallWaves,
+                                 const CVector2D &lastSmallWaves, const CVector2D &firstBigWaves,
+                                 const CVector2D &lastBigWaves);
+
 // The PS2 queue uses one renderer per surface type. Renderer names are inferred.
 void RenderQueuedDetailedWaterRectangle(Int32 X1, Int32 X2, Int32 Y1, Int32 Y2, CRenPar P1, CRenPar P2,
-                                        CRenPar P3, CRenPar P4, Int32 Layer, Int32, Int32, Int32, Int32);
+                                       CRenPar P3, CRenPar P4, Int32 WaterLayer, Int32, Int32, Int32, Int32)
+{
+    CVector2D Origin, Extents;
+    CVector2D FirstHeights, LastHeights;
+    CVector2D FirstSmallWaves, LastSmallWaves;
+    CVector2D FirstBigWaves, LastBigWaves;
+    CVector2D BaseTexture, TextureExtents;
+    float BaseTextureU, BaseTextureV;
+    uint8 Alpha;
+    if (Y2 < Y1)
+    {
+        const float OldY1 = Y1;
+        Y1 = Y2;
+        Y2 = OldY1;
+        const CRenPar OldP1 = P1;
+        const CRenPar OldP2 = P2;
+        P1 = P3;
+        P2 = P4;
+        P3 = OldP1;
+        P4 = OldP2;
+    }
+
+    switch (WaterLayer)
+    {
+    case WATERLAYER_MAIN:
+        BaseTextureU = X1 * WATER_TEXTURE_SCALE + TextureShiftU;
+        BaseTextureV = Y1 * WATER_TEXTURE_SCALE + TextureShiftV;
+        BaseTextureU -= static_cast<Int32>(BaseTextureU);
+        BaseTextureV -= static_cast<Int32>(BaseTextureV);
+        Alpha = AlphaMain;
+        break;
+    case WATERLAYER_SECOND:
+        BaseTextureU = X1 * WATER_SECOND_TEXTURE_SCALE + TextureShiftSecondU;
+        BaseTextureV = Y1 * WATER_SECOND_TEXTURE_SCALE + TextureShiftSecondV;
+        BaseTextureU -= static_cast<Int32>(BaseTextureU);
+        BaseTextureV -= static_cast<Int32>(BaseTextureV);
+        Alpha = AlphaSecond;
+        break;
+    }
+
+    Origin.Set(X1, Y1);
+    Extents.Set(X2 - X1, Y2 - Y1);
+    BaseTexture.Set(BaseTextureU, BaseTextureV);
+    FirstHeights.Set(P1.m_Z, P2.m_Z);
+    LastHeights.Set(P3.m_Z, P4.m_Z);
+    FirstSmallWaves.Set(P1.m_SmallWaves, P2.m_SmallWaves);
+    LastSmallWaves.Set(P3.m_SmallWaves, P4.m_SmallWaves);
+    FirstBigWaves.Set(P1.m_BigWaves, P2.m_BigWaves);
+    LastBigWaves.Set(P3.m_BigWaves, P4.m_BigWaves);
+
+    switch (WaterLayer)
+    {
+    case WATERLAYER_MAIN:
+        TextureExtents.Set(WATER_TEXTURE_SCALE * (X2 - X1), WATER_TEXTURE_SCALE * (Y2 - Y1));
+        break;
+    case WATERLAYER_SECOND:
+        TextureExtents.Set(WATER_SECOND_TEXTURE_SCALE * (X2 - X1), WATER_SECOND_TEXTURE_SCALE * (Y2 - Y1));
+        break;
+    }
+    const CRGBA Colour(WaterColor.red * WATER_SUN_DIR, WaterColor.green * WATER_SUN_DIR,
+                       WaterColor.blue * WATER_SUN_DIR, Alpha);
+    AddPS2DetailedWaterRectangle(Origin, Extents, BaseTexture, TextureExtents, Colour, FirstHeights, LastHeights,
+                                 FirstSmallWaves, LastSmallWaves, FirstBigWaves, LastBigWaves);
+}
+void AddPS2DetailedWaterTriangle(const CVector2D &origin, const CVector2D &extents, const CVector2D &textureOrigin,
+                                const CVector2D &textureExtents, const CRGBA &colour, const CVector &heights,
+                                const CVector &smallWaves, const CVector &bigWaves);
+
 void RenderQueuedDetailedWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
-                                       Int32 X3, Int32 Y3, CRenPar P3, Int32 Layer, Int32, Int32, Int32);
+                                       Int32 X3, Int32 Y3, CRenPar P3, Int32 WaterLayer, Int32, Int32, Int32)
+{
+    CVector2D Origin, Extents;
+    CVector Heights, SmallWaves, BigWaves;
+    CVector2D BaseTexture, TextureExtents;
+    float BaseTextureU, BaseTextureV;
+    uint8 Alpha;
+
+    if (X1 != X3)
+    {
+        const Int32 OldX1 = X1;
+        const Int32 OldY1 = Y1;
+        X1 = X2;
+        Y1 = Y2;
+        X2 = OldX1;
+        Y2 = OldY1;
+        const CRenPar OldP1 = P1;
+        P1 = P2;
+        P2 = OldP1;
+    }
+
+    Int32 TextureX, TextureY;
+    if (X1 == X3)
+    {
+        TextureX = X1;
+        TextureY = Y1;
+    }
+    else
+    {
+        TextureX = X2;
+        TextureY = Y2;
+    }
+
+    switch (WaterLayer)
+    {
+    case WATERLAYER_MAIN:
+        BaseTextureU = TextureX * WATER_TEXTURE_SCALE + TextureShiftU;
+        BaseTextureV = TextureY * WATER_TEXTURE_SCALE + TextureShiftV;
+        BaseTextureU -= static_cast<Int32>(BaseTextureU);
+        BaseTextureV -= static_cast<Int32>(BaseTextureV);
+        Alpha = AlphaMain;
+        break;
+    case WATERLAYER_SECOND:
+        BaseTextureU = TextureX * WATER_SECOND_TEXTURE_SCALE + TextureShiftSecondU;
+        BaseTextureV = TextureY * WATER_SECOND_TEXTURE_SCALE + TextureShiftSecondV;
+        BaseTextureU -= static_cast<Int32>(BaseTextureU);
+        BaseTextureV -= static_cast<Int32>(BaseTextureV);
+        Alpha = AlphaSecond;
+        break;
+    }
+
+    Origin.Set(X1, Y1);
+    Extents.Set(X2 - X1, Y3 - Y1);
+    Heights.Set(P1.m_Z, P2.m_Z, P3.m_Z);
+    SmallWaves.Set(P1.m_SmallWaves, P2.m_SmallWaves, P3.m_SmallWaves);
+    BigWaves.Set(P1.m_BigWaves, P2.m_BigWaves, P3.m_BigWaves);
+    BaseTexture.Set(BaseTextureU, BaseTextureV);
+
+    switch (WaterLayer)
+    {
+    case WATERLAYER_MAIN:
+        TextureExtents.Set(WATER_TEXTURE_SCALE * (X2 - X1), WATER_TEXTURE_SCALE * (Y3 - Y1));
+        break;
+    case WATERLAYER_SECOND:
+        TextureExtents.Set(WATER_SECOND_TEXTURE_SCALE * (X2 - X1), WATER_SECOND_TEXTURE_SCALE * (Y3 - Y1));
+        break;
+    }
+    const CRGBA Colour(WaterColor.red * WATER_SUN_DIR, WaterColor.green * WATER_SUN_DIR,
+                       WaterColor.blue * WATER_SUN_DIR, Alpha);
+    AddPS2DetailedWaterTriangle(Origin, Extents, BaseTexture, TextureExtents, Colour, Heights, SmallWaves, BigWaves);
+}
 
 // Both texture layers are submitted before advancing to the next entry (0x00189080).
 void RenderQueuedWater()

@@ -186,7 +186,7 @@ glabel func_0089E430
     /* 10D28 0089E6A8 03000010 */  b          .L0089E6B8
     /* 10D2C 0089E6AC 00000000 */   nop
   .L0089E6B0:
-    /* 10D30 0089E6B0 A068220C */  jal        func_0089A280
+    /* 10D30 0089E6B0 A068220C */  jal        jinit_huff_decoder
     /* 10D34 0089E6B4 2D202002 */   daddu     $a0, $s1, $zero
   .L0089E6B8:
     /* 10D38 0089E6B8 9001228E */  lw         $v0, 0x190($s1)

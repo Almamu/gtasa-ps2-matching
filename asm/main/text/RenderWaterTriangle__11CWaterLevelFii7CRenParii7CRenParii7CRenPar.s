@@ -271,7 +271,7 @@ glabel RenderWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
     /* 86898 00186718 2D406000 */  daddu      $t0, $v1, $zero
     /* 8689C 0018671C D000A627 */  addiu      $a2, $sp, 0xD0
     /* 868A0 00186720 0000A2FF */  sd         $v0, 0x0($sp)
-    /* 868A4 00186724 1410060C */  jal        func_00184050
+    /* 868A4 00186724 1410060C */  jal        RenderHighDetailWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
     /* 868A8 00186728 C000A927 */   addiu     $t1, $sp, 0xC0
     /* 868AC 0018672C 00000000 */  nop
   .L00186730:

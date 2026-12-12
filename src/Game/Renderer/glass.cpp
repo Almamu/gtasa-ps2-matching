@@ -144,7 +144,7 @@ void CFallingGlassPane::Update()
     }
 }
 
-CFallingGlassPane *CGlass::FindFreePane()
+inline CFallingGlassPane *CGlass::FindFreePane()
 {
     for (int32 C = 0; C < NUM_GLASS_PANES; C++)
     {
@@ -434,7 +434,7 @@ void CGlass::GeneratePanesForWindow(UInt32 TypeOfAccident, CVector BaseCoors, CV
                                     bool bExplosion, Int32 NumberMultiplier, bool bArgWindScreen)
 {
     float UpLength, SideLength, OurGroundZ;
-    float SideScale, UpScale;
+    float UpScale, SideScale;
     float UpAlongVector, SideAlongVector;
     UInt32 UpRepetitions, SideRepetitions;
     UInt32 UpIndex, SideIndex;
@@ -475,7 +475,7 @@ void CGlass::GeneratePanesForWindow(UInt32 TypeOfAccident, CVector BaseCoors, CV
     {
         for (SideIndex = 0; SideIndex < SideRepetitions; SideIndex++)
         {
-            UpAlongVector = UpLength * UpIndex / UpRepetitions;
+            UpAlongVector = UpIndex * UpLength / UpRepetitions;
             SideAlongVector = SideIndex * SideLength / SideRepetitions;
 
             for (Segment = 0; Segment < NUM_GLASS_PANE_TRIANGLES; Segment++)
@@ -502,27 +502,24 @@ void CGlass::GeneratePanesForWindow(UInt32 TypeOfAccident, CVector BaseCoors, CV
                     pNewPane->Matrix.zy = Temp.z;
 
                     pNewPane->Matrix.tx =
-                        (UpVec.x / UpLength) * (UpAlongVector + UpScale * CentersWithTriangle[Segment * 2 + 1]) +
-                        (SideVec.x / SideLength) * (SideAlongVector + SideScale * CentersWithTriangle[Segment * 2]) +
-                        BaseCoors.x;
+                        BaseCoors.x + (UpVec.x / UpLength) * (UpAlongVector + UpScale * CentersWithTriangle[Segment * 2 + 1]) +
+                        (SideVec.x / SideLength) * (SideAlongVector + SideScale * CentersWithTriangle[Segment * 2]);
                     pNewPane->Matrix.ty =
-                        (UpVec.y / UpLength) * (UpAlongVector + UpScale * CentersWithTriangle[Segment * 2 + 1]) +
-                        (SideVec.y / SideLength) * (SideAlongVector + SideScale * CentersWithTriangle[Segment * 2]) +
-                        BaseCoors.y;
+                        BaseCoors.y + (UpVec.y / UpLength) * (UpAlongVector + UpScale * CentersWithTriangle[Segment * 2 + 1]) +
+                        (SideVec.y / SideLength) * (SideAlongVector + SideScale * CentersWithTriangle[Segment * 2]);
                     pNewPane->Matrix.tz =
-                        (UpVec.z / UpLength) * (UpAlongVector + UpScale * CentersWithTriangle[Segment * 2 + 1]) +
-                        (SideVec.z / SideLength) * (SideAlongVector + SideScale * CentersWithTriangle[Segment * 2]) +
-                        BaseCoors.z;
+                        BaseCoors.z + (UpVec.z / UpLength) * (UpAlongVector + UpScale * CentersWithTriangle[Segment * 2 + 1]) +
+                        (SideVec.z / SideLength) * (SideAlongVector + SideScale * CentersWithTriangle[Segment * 2]);
 
                     pNewPane->MoveSpeed =
                         InitialSpeed + CVector(((CGeneral::GetRandomNumber() & 127) - 64) * 0.0015f,
                                                ((CGeneral::GetRandomNumber() & 127) - 64) * 0.0015f, 0.0f);
 
-                    if (ExplodingForce != 0.0f)
+                    if (ExplodingForce)
                     {
                         Temp2 = pNewPane->Matrix.GetTranslate() - CollisionPoint;
                         Temp2.Normalise();
-                        pNewPane->MoveSpeed += Temp2 * ExplodingForce;
+                        pNewPane->MoveSpeed += ExplodingForce * Temp2;
                     }
 
                     pNewPane->Spin = CVector(((CGeneral::GetRandomNumber() & 127) - 64) * 0.002f,
