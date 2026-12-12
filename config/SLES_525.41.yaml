@@ -14015,8 +14015,8 @@ segments:
       - [0x5013A0, rodata, data/D_00601220]
       - [0x5013B0, rodata, data/D_00601230]
       - [0x5013B8, rodata, data/D_00601238]
-      - [0x5013D0, rodata, data/D_00601250]
-      - [0x5013E8, rodata, data/D_00601268]
+      - [0x5013D0, rodata, data/materialTKList]
+      - [0x5013E8, rodata, data/defaultSurfaceProperties]
       - [0x5013F8, rodata, data/D_00601278]
       - [0x501408, rodata, data/D_00601288]
       - [0x50140C, rodata, data/D_0060128C]
@@ -19961,8 +19961,8 @@ segments:
       - [0x567CD8, sdata, sdata/D_00667B58]
       - [0x567CE4, sdata, sdata/D_00667B64]
       - [0x567CE8, sdata, sdata/D_00667B68]
-      - [0x567CF4, sdata, sdata/D_00667B74]
-      - [0x567CF8, sdata, sdata/D_00667B78]
+      - [0x567CF4, sdata, sdata/_rpMaterialFreeListBlockSize]
+      - [0x567CF8, sdata, sdata/_rpMaterialFreeListPreallocBlocks]
       - [0x567D08, sdata, sdata/D_00667B88]
       - [0x567D14, sdata, sdata/D_00667B94]
       - [0x567D20, sdata, sdata/D_00667BA0]
@@ -23204,10 +23204,9 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C3A4, name: sbss/D_0066C3A4 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C3A8, name: sbss/D_0066C3A8 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C3AC, name: sbss/D_0066C3AC }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C3B0, name: sbss/D_0066C3B0 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C3B4, name: sbss/D_0066C3B4 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C3B8, name: sbss/D_0066C3B8 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C3BC, name: sbss/D_0066C3BC }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C3B0, name: sbss/materialModule }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C3B8, name: sbss/materialRightsPlugin }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C3BC, name: sbss/materialRightsValue }
       - { start: 0x56b400, type: sbss, vram: 0x0066C3C0, name: sbss/D_0066C3C0 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C3C4, name: sbss/D_0066C3C4 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C3CC, name: sbss/D_0066C3CC }
@@ -27059,7 +27058,7 @@ segments:
       - { start: 0x56b400, type: bss, vram: 0x0082A928, name: bss/D_0082A928 }
       - { start: 0x56b400, type: bss, vram: 0x0082A950, name: bss/D_0082A950 }
       - { start: 0x56b400, type: bss, vram: 0x0082A978, name: bss/D_0082A978 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A9A0, name: bss/D_0082A9A0 }
+      - { start: 0x56b400, type: bss, vram: 0x0082A9A0, name: bss/_rpMaterialFreeList }
       - { start: 0x56b400, type: bss, vram: 0x0082A9C8, name: bss/D_0082A9C8 }
       - { start: 0x56b400, type: bss, vram: 0x0082A9F0, name: bss/D_0082A9F0 }
       - { start: 0x56b400, type: bss, vram: 0x0082AA18, name: bss/D_0082AA18 }

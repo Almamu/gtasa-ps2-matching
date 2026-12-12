@@ -47,3 +47,11 @@
     One compiler-generated static initialiser per source file (its global objects' constructors and the destructor
     registrations). Each matches with its file once that file's static objects and their constructors match: work on
     them in the file's own issue; this one tracks what's left.
+- key: mpeg-dma-packet
+  title: "MPEG overlay DMA packet builder"
+  target: mpeg
+  start: 0x0088DA00
+  end: 0x0088DD00
+  notes: >-
+    The GIF packet cursor and DMA tag routines match the symbols in the PS2 SDK's libpkt archive.
+    Verify source implementations against the retail MPEG overlay.

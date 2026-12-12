@@ -455,6 +455,79 @@ void CPostEffects::ImmediateModeRenderStatesReStore()
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)ms_imf.textureFilter);
 }
 
+// Inferred names. The exterior test reads the enable flag at 0x005138BC.
+// The pass selects the green mask at 0x00513A7C and reads the offset and padding at 0x00513AC0.
+bool8 gWorldFilterEnabled = true;
+int32 gWorldFilterPadding = 1;
+bool8 gPostWorldFilterGreenMask;
+int32 gPostWorldFilterScreenOffset;
+
+static inline bool ShouldRenderWorldFilter()
+{
+    if (!gWorldFilterEnabled)
+        return false;
+    if (CGame::currArea != AREA_MAIN_MAP || FindPlayerPed()->GetAreaCode() != AREA_MAIN_MAP)
+        return false;
+    return true;
+}
+
+// Inferred name. A full-screen tint is drawn when this flag is set (0x005132F0).
+bool8 gPreWorldFilterTint;
+
+void RenderPreWorldFilter()
+{
+    if (gPreWorldFilterTint)
+    {
+        CPostEffects::ImmediateModeRenderStatesStore();
+        CPostEffects::ImmediateModeRenderStatesSet();
+        CPostEffects::DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 64, 255, 0, 255, NULL);
+        CPostEffects::ImmediateModeRenderStatesReStore();
+    }
+
+    if (ShouldRenderWorldFilter())
+    {
+        CPostEffects::ImmediateModeRenderStatesStore();
+        CPostEffects::ImmediateModeRenderStatesSet();
+
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
+
+        const float screenZ = CPostEffects::ms_imf.screenZ;
+        CPostEffects::ms_imf.screenZ = RwIm2DGetFarScreenZ();
+        CPostEffects::DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 0, 0, 255, NULL);
+        CPostEffects::ms_imf.screenZ = screenZ;
+
+        CPostEffects::ImmediateModeRenderStatesReStore();
+    }
+}
+
+void RenderPostWorldFilter()
+{
+    if (ShouldRenderWorldFilter())
+    {
+        CPostEffects::ImmediateModeRenderStatesStore();
+        CPostEffects::ImmediateModeRenderStatesSet();
+
+        int32 red, green, blue, alpha;
+        alpha = blue = green = red = 255;
+        if (!gPostWorldFilterGreenMask)
+            RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+        else
+        {
+            red = 0;
+            blue = 0;
+        }
+
+        CPostEffects::DrawQuad(gPostWorldFilterScreenOffset, gPostWorldFilterScreenOffset,
+                               CPostEffects::ms_imf.sizeDrawBufferX + gWorldFilterPadding,
+                               CPostEffects::ms_imf.sizeDrawBufferY + gWorldFilterPadding,
+                               red, green, blue, alpha, CPostEffects::ms_imf.pRasterDrawBuffer);
+
+        CPostEffects::ImmediateModeRenderStatesReStore();
+    }
+}
+
 void CPostEffects::DrawQuad(RwReal xPos, RwReal yPos, RwReal xSize, RwReal ySize, RwUInt8 r, RwUInt8 g, RwUInt8 b,
                             RwUInt8 a, RwRaster *pRaster)
 {
@@ -1546,10 +1619,14 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
 
 void CPostEffects::DarknessFilter(Int32 alpha)
 {
-    ImmediateModeRenderStatesStore();
-    ImmediateModeRenderStatesSet();
-    DrawQuad(0.0f, 0.0f, RsGlobal.screenWidth, RsGlobal.screenHeight, 0, 0, 0, alpha, NULL);
-    ImmediateModeRenderStatesReStore();
+    if ((RwCameraBeginUpdate)(Scene.camera))
+    {
+        ImmediateModeRenderStatesStore();
+        ImmediateModeRenderStatesSet();
+        DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 0, 0, alpha, NULL);
+        ImmediateModeRenderStatesReStore();
+        (RwCameraEndUpdate)(Scene.camera);
+    }
 }
 
 void CPostEffects::CCTV()
