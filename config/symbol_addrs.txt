@@ -687,6 +687,16 @@ BuildingDNEnvMapInstanceTest__FP16RxPS2AllPipeData = 0x00529D20; // type:func (i
 BuildingDNEnvMapPostMesh__FP16RxPS2AllPipeData = 0x00529D30; // type:func (invented name)
 BuildingDNEnvMapInstance__FP16RxPS2AllPipeData = 0x00529D50; // type:func (invented name)
 
+// PS2 environment-map pipeline callback table at 0x008A3140
+BuildingEnvMapInstanceTest__FP16RxPS2AllPipeData = 0x0052AFC0; // type:func (invented name)
+BuildingEnvMapPostMesh__FP16RxPS2AllPipeData = 0x0052AFD0; // type:func (invented name)
+BuildingEnvMapInstance__FP16RxPS2AllPipeData = 0x0052AFF0; // type:func (invented name)
+
+// Building material environment-map setup uses these accessors.
+GetBuildingDNEnvMapTexture__FP10RpMaterial = 0x0052AD40; // type:func (invented name)
+BuildingDNEnvMapMaterialSetPipeline__FP10RpMaterial = 0x0052AD70; // type:func (invented name)
+GetBuildingEnvMapTexture__FP10RpMaterial = 0x0052BFB0; // type:func (invented name)
+
 // Bridge queries called by the entity light and player updates, respectively.
 ShouldLightsBeFlashing__7CBridgeFv = 0x00322870; // type:func
 ThisIsABridgeObjectMovingUp__7CBridgeFUi = 0x00322880; // type:func

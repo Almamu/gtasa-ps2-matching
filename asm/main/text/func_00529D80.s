@@ -52,7 +52,7 @@ glabel func_00529D80
     /* 429F98 00529E18 3C180300 */  dsll32     $v1, $v1, 0
     /* 429F9C 00529E1C 25986200 */  or         $s3, $v1, $v0
   .L00529E20:
-    /* 429FA0 00529E20 50AB140C */  jal        func_0052AD40
+    /* 429FA0 00529E20 50AB140C */  jal        GetBuildingDNEnvMapTexture__FP10RpMaterial
     /* 429FA4 00529E24 2D202002 */   daddu     $a0, $s1, $zero
     /* 429FA8 00529E28 2D884000 */  daddu      $s1, $v0, $zero
     /* 429FAC 00529E2C 0E002012 */  beqz       $s1, .L00529E68
