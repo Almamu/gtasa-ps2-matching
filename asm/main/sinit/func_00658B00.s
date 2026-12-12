@@ -21,9 +21,9 @@ glabel func_00658B00
     /* 558CA0 00658B20 1859150C */  jal        __construct_array
     /* 558CA4 00658B24 45010824 */   addiu     $t0, $zero, 0x145
     /* 558CA8 00658B28 6B00043C */  lui        $a0, %hi(aScriptRoadBlocks__11CRoadBlocks)
-    /* 558CAC 00658B2C 1F00053C */  lui        $a1, %hi(func_001F51C0)
+    /* 558CAC 00658B2C 1F00053C */  lui        $a1, %hi(__ct__16CScriptRoadBlockFv)
     /* 558CB0 00658B30 30CB8424 */  addiu      $a0, $a0, %lo(aScriptRoadBlocks__11CRoadBlocks)
-    /* 558CB4 00658B34 C051A524 */  addiu      $a1, $a1, %lo(func_001F51C0)
+    /* 558CB4 00658B34 C051A524 */  addiu      $a1, $a1, %lo(__ct__16CScriptRoadBlockFv)
     /* 558CB8 00658B38 2D300000 */  daddu      $a2, $zero, $zero
     /* 558CBC 00658B3C 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 558CC0 00658B40 1859150C */  jal        __construct_array

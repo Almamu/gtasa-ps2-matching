@@ -9,6 +9,7 @@ matched:
 - GetRoadBlockNodeInfo__11CRoadBlocksF12CNodeAddressRfR7CVector
 - Init__11CRoadBlocksFv
 - RegisterScriptRoadBlock__11CRoadBlocksF7CVector7CVectorb
+- __ct__16CScriptRoadBlockFv
 constants:
   Init__11CRoadBlocksFv+0x90: 0x005F9270
   Init__11CRoadBlocksFv+0x9c: 0x00665258
