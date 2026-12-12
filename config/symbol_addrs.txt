@@ -239,6 +239,9 @@ __dt__28CScriptedBrainTaskStoreEntryFv = 0x00425DF0; // type:func
 
 // The TaskSeekEntity startup routine fills the follow-leader formation offsets here.
 __ct__20CFollowLeaderOffSetsFv = 0x004ADA90; // type:func
+// The task vtables identify these two abort overrides at 0x00661150 and 0x00662940.
+MakeAbortable__25CTaskComplexGoToAttractorFP4CPediPC6CEvent = 0x0045A500; // type:func
+MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent = 0x004E1CA0; // type:func
 // CPedGroup's default task allocators, placed by their slots (AllocateDefaultTasks known) and confirmed by GetType's
 // constant (4, 5, 3, 2, 1, 0)
 __vt__43CPedGroupDefaultTaskAllocatorSitInLeaderCar = 0x00661EA0;
