@@ -269,6 +269,7 @@ StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealT
 StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE = 0x001142A0; // type:func
 StoreCarLightShadow__8CShadowsFP8CVehicleiP9RwTextureP7CVectorffffUcUcUcf = 0x00114CC0; // type:func
 StoreShadowForPedObject__8CShadowsFP7CEntityffffff = 0x00115190; // type:func
+StoreVisiblePedShadow__FP7CEntityffffff = 0x00115200; // type:func
 GeneratePolysForStaticShadow__8CShadowsFs = 0x00117D90; // type:func
 CastShadowSectorList__8CShadowsFR8CPtrListffffP7CVectorffffsUcUcUcffPP10CPolyBunchPUci = 0x00118290; // type:func
 CastPlayerShadowSectorList__8CShadowsFR8CPtrListffffP7CVectorffffsUcUcUcffPP10CPolyBunchPUci = 0x00118560; // type:func
