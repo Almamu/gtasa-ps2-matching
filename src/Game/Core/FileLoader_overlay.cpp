@@ -996,22 +996,13 @@ void CFileLoader::LoadCollisionFile(const char *pFilename, uint8 level)
     s_native fileId;
     CBaseModelInfo *pModel;
     char colModelName[COL_FILE_HEADER_SIZE];
-    int32 iCollType;
-    CColModel *pColModel;
 
-    fileId = CFileMgr::OpenFile(pFilename, "rb");
+    CMemoryMgr::PushMemId(16);
+    fileId = CFileMgr::OpenFile(pFilename, "r");
 
     while (CFileMgr::Read(fileId, (char *)&tag, sizeof(ColTag)))
     {
-        switch (*(uint32 *)tag.tag)
-        {
-        case COL_FILE_TAG_COLL:
-            iCollType = COLLTYPE1;
-            break;
-        case COL_FILE_TAG_COL2:
-            iCollType = COLLTYPE2;
-            break;
-        }
+        bool isVersion2 = *(uint32 *)tag.tag == COL_FILE_TAG_COL2;
 
         CFileMgr::Read(fileId, colModelName, COL_FILE_HEADER_SIZE);
         CFileMgr::Read(fileId, (char *)tempBuffer, tag.size - COL_FILE_HEADER_SIZE);
@@ -1021,7 +1012,8 @@ void CFileLoader::LoadCollisionFile(const char *pFilename, uint8 level)
         {
             if (pModel->DoesItOwnTheColModel())
             {
-                // the new CColModel goes into an inner pColModel, so the outer one keeps what it had (as in Android)
+                CColModel *pColModel;
+                // The new model is passed to SetColModel without replacing the outer pointer (0x00892588).
                 if (pModel->HasColModel())
                     pColModel = &pModel->GetColModel();
                 else
@@ -1030,15 +1022,10 @@ void CFileLoader::LoadCollisionFile(const char *pFilename, uint8 level)
                     pModel->SetColModel(pColModel, true);
                 }
 
-                switch (iCollType)
-                {
-                case COLLTYPE1:
-                    LoadCollisionModel(tempBuffer, *pColModel, colModelName);
-                    break;
-                case COLLTYPE2:
+                if (isVersion2)
                     LoadCollisionModelVer2(tempBuffer, tag.size - COL_FILE_HEADER_SIZE, *pColModel, colModelName);
-                    break;
-                }
+                else
+                    LoadCollisionModel(tempBuffer, *pColModel, colModelName);
 
                 pColModel->SetLevel(level);
             }
@@ -1046,6 +1033,7 @@ void CFileLoader::LoadCollisionFile(const char *pFilename, uint8 level)
     }
 
     CFileMgr::CloseFile(fileId);
+    CMemoryMgr::PopMemId();
 }
 
 #define MAX_LOADED_BUILDINGS 4096  // real name unknown: an IPL file's instances (and its streamed IPLs') at most
