@@ -422,6 +422,8 @@ static TweakFloat SWATVAN_JET_SPEED = 0.4f;
 void CAutomobile::FireTruckControl(CFire *pFire)
 {
     bool bFireWaterCannon = false;
+    // The retail function copies and discards the truck's position here (0x003035A8-0x003035CC).
+    CVector position = GetPosition();
 
     if (this == FindPlayerVehicle())
     {
@@ -440,30 +442,29 @@ void CAutomobile::FireTruckControl(CFire *pFire)
             else if (fDesGunOrientation < GunOrientation - PI)
                 fDesGunOrientation += TWOPI;
 
-            float fMove = fDesGunOrientation - GunOrientation;
-            float fMaxMove = CTimer::GetTimeStep() * PLAYER_FIRETRUCK_ROTATE_RATE;
-            if (fMove > fMaxMove)
-                GunOrientation += fMaxMove;
-            else if (fMove < -fMaxMove)
-                GunOrientation -= fMaxMove;
+            const float fHeadingMove = fDesGunOrientation - GunOrientation;
+            if (fHeadingMove > CTimer::GetTimeStep() * PLAYER_FIRETRUCK_ROTATE_RATE)
+                GunOrientation += CTimer::GetTimeStep() * PLAYER_FIRETRUCK_ROTATE_RATE;
+            else if (fHeadingMove < CTimer::GetTimeStep() * -PLAYER_FIRETRUCK_ROTATE_RATE)
+                GunOrientation -= CTimer::GetTimeStep() * PLAYER_FIRETRUCK_ROTATE_RATE;
             else
                 GunOrientation = fDesGunOrientation;
 
-            fMove = fDesGunElevation - GunElevation;
-            fMaxMove = CTimer::GetTimeStep() * PLAYER_FIRETRUCK_ELEVATE_RATE;
-            if (fMove > fMaxMove)
-                GunElevation += fMaxMove;
-            else if (fMove < -fMaxMove)
-                GunElevation -= fMaxMove;
+            const float fElevationMove = fDesGunElevation - GunElevation;
+            if (fElevationMove > CTimer::GetTimeStep() * PLAYER_FIRETRUCK_ELEVATE_RATE)
+                GunElevation += CTimer::GetTimeStep() * PLAYER_FIRETRUCK_ELEVATE_RATE;
+            else if (fElevationMove < CTimer::GetTimeStep() * -PLAYER_FIRETRUCK_ELEVATE_RATE)
+                GunElevation -= CTimer::GetTimeStep() * PLAYER_FIRETRUCK_ELEVATE_RATE;
             else
                 GunElevation = fDesGunElevation;
         }
         else
         {
-            // the global, not GetTimeStep(): through the inline, cl reads it before the call
-            GunOrientation -= CPad::GetPad(0)->GetCarGunLeftRight() * CTimer::ms_fTimeStep *
-                              PLAYER_FIRETRUCK_ROTATE_RATE / PAD_STICK_RANGE;
-            GunElevation += CPad::GetPad(0)->GetCarGunUpDown() * CTimer::ms_fTimeStep * PLAYER_FIRETRUCK_ELEVATE_RATE /
+            const float fLeftRightStep = CTimer::ms_fTimeStep;
+            GunOrientation -= PLAYER_FIRETRUCK_ROTATE_RATE * fLeftRightStep * CPad::GetPad(0)->GetCarGunLeftRight() /
+                          PAD_STICK_RANGE;
+            const float fUpDownStep = CTimer::ms_fTimeStep;
+            GunElevation += PLAYER_FIRETRUCK_ELEVATE_RATE * fUpDownStep * CPad::GetPad(0)->GetCarGunUpDown() /
                             PAD_STICK_RANGE;
         }
 
@@ -552,7 +553,8 @@ void CAutomobile::FireTruckControl(CFire *pFire)
 
             Offset = XFormed - GetPosition();
             Offset = GetSpeed(Offset);
-            XFormed += Offset * CTimer::GetTimeStep();
+            const float timeStep = CTimer::GetTimeStep();
+            XFormed += timeStep * Offset;
         }
 
         Speed.z += (CGeneral::GetRandomNumber() & 15) * 0.001f;

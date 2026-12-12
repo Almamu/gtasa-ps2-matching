@@ -182,3 +182,6 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+
+// CWaterCannons::UpdateOne, which inlines the stream input update in both paths.
+UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector = 0x00303250; // type:func
