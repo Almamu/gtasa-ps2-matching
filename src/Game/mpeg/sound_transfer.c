@@ -1,3 +1,6 @@
+#include <sifrpc.h>
+#include <eekernel.h>
+
 typedef struct SoundSifDma
 {
     void *data;
@@ -33,5 +36,41 @@ int sceSdTransToIOP(void *source, unsigned int address, unsigned int size, unsig
         }
     }
 
+    return 0;
+}
+
+extern sceSifClientData D_0089D980;
+extern sceSifEndFunc D_0089CC80;
+extern void *D_0089CC84;
+int func_0053E588(const char *format, ...);
+
+static const char soundBindError[] = "sceSdRemoteInit() RPC bind error!\n";
+
+int sceSdRemoteInit(void)
+{
+    const unsigned int soundServer = 0x80000701;
+    int delay;
+
+    sceSifInitRpc(0);
+    for (;;)
+    {
+        if (sceSifBindRpc(&D_0089D980, soundServer, 0) < 0)
+        {
+            func_0053E588(soundBindError);
+            return -1;
+        }
+
+        delay = 10000;
+        while (delay--)
+        {
+        }
+
+        if (D_0089D980.serve)
+            break;
+    }
+
+    D_0089CC80 = 0;
+    D_0089CC84 = 0;
+    FlushCache(0);
     return 0;
 }

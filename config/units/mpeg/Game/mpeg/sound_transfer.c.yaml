@@ -1,4 +1,8 @@
 src: src/Game/mpeg/sound_transfer.c
 compiler: ee-gcc2.9-991111
+flags: -O2 -G0
 matched:
+- sceSdRemoteInit
 - sceSdTransToIOP
+constants:
+  soundBindError: 0x0089D300

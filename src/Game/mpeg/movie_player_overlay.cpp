@@ -36,7 +36,7 @@ extern "C" void clearGsMem(int, int, int, int, int);
 extern "C" int sceGsSetDefDBuff(void *, short, short, short, short, short, short);
 extern "C" void FlushCache(int);
 extern "C" void func_00894260();
-extern "C" void func_0088DD00();
+extern "C" int sceSdRemoteInit();
 extern "C" int func_0088DE58(int, int, ...);
 
 static inline MoviePlayerMemory *moviePlayerMemory()
@@ -85,7 +85,7 @@ extern "C" void initializeMoviePlayer()
         0, displayWidth, displayHeight / 2, 0, 0, 1);
     FlushCache(0);
     func_00894260();
-    func_0088DD00();
+    sceSdRemoteInit();
     func_0088DE58(1, 0x8000, 0);
 }
 
