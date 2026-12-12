@@ -6366,6 +6366,7 @@ __ct__27CTaskComplexGotoDoorAndOpenFRC7CVectorRC7CVector = 0x0045C460; // type:f
 __dt__27CTaskComplexGotoDoorAndOpenFv = 0x0045C540; // type:func
 MakeAbortable__27CTaskComplexGotoDoorAndOpenFP4CPediPC6CEvent = 0x0045C5F0; // type:func
 Clone__27CTaskComplexGotoDoorAndOpenCFv = 0x0045C630; // type:func
+CreateFirstSubTask__27CTaskComplexGotoDoorAndOpenFP4CPed = 0x0045C6A0; // type:func
 CreateNextSubTask__27CTaskComplexGotoDoorAndOpenFP4CPed = 0x0045CAC0; // type:func
 ControlSubTask__27CTaskComplexGotoDoorAndOpenFP4CPed = 0x0045CC00; // type:func
 __ct__23CTaskSimpleSlideToCoordFRC7CVectorff = 0x0045CCF0; // type:func
