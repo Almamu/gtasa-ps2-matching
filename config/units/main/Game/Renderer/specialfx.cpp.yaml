@@ -2,6 +2,7 @@ src: src/Game/Renderer/specialfx.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddMarker__9C3dMarkerFUiUsfUcUcUcUcUsfs
+- AddTrace__13CBulletTracesFP7CVectorP7CVectorfUiUc
 - AddTrace__13CBulletTracesFP7CVectorP7CVectoriP7CEntity
 - BeforeMainRender__8CMirrorsFv
 - BuildCamMatrix__8CMirrorsFP7CMatrix7CVector7CVector
@@ -25,6 +26,7 @@ matched:
 - PlaceMarkerSet__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfs
 - PlaceMarker__12CCheckpointsFUiUsR7CVectorR7CVectorfUcUcUcUcUsfs
 - RegisterOne__11CShinyTextsF7CVector7CVector7CVector7CVectorffffffffUcUcUcUcf
+- RegisterOne__13CBrightLightsF7CVector7CVector7CVector7CVectorUcUcUcUc
 - RegisterStreak__18CMotionBlurStreaksFUiUcUcUcUc7CVector7CVector
 - RemoveRefsCB__FP8RpAtomicPv
 - RenderOutGeometryBuffer__11CShinyTextsFv

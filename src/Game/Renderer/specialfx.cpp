@@ -774,11 +774,10 @@ void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, Int32 WeaponType, C
 // copied from NumUsed. Android's y forward and z up with this statement order: 49 bytes, a slot moves.
 void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, float SizeArg, UInt32 LifeTimeArg, UInt8 OpaquenessArg)
 {
-    Int32 C;
-    Int32 NumUsed;
+    Int32 C = 0;
+    Int32 NumUsed = 0;
 
-    NumUsed = 0;
-    for (C = 0; C < MAX_NUM_BULLET_TRACES; C++)
+    for (; C < MAX_NUM_BULLET_TRACES; C++)
     {
         if (aTraces[C].bIsUsed)
             NumUsed++;
@@ -809,12 +808,12 @@ void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, float SizeArg, UInt
         float Inter, Dist;
         float fLinearVolumeScalingFactor, fVolumeScalingFactorDB;
 
-        Point1InCamSpace.x = DotProduct(*pStart - TheCamera.GetPosition(), TheCamera.GetMatrix().GetRight());
-        Point1InCamSpace.y = DotProduct(*pStart - TheCamera.GetPosition(), TheCamera.GetMatrix().GetUp());
-        Point1InCamSpace.z = DotProduct(*pStart - TheCamera.GetPosition(), TheCamera.GetMatrix().GetForward());
-        Point2InCamSpace.x = DotProduct(*pEnd - TheCamera.GetPosition(), TheCamera.GetMatrix().GetRight());
-        Point2InCamSpace.y = DotProduct(*pEnd - TheCamera.GetPosition(), TheCamera.GetMatrix().GetUp());
-        Point2InCamSpace.z = DotProduct(*pEnd - TheCamera.GetPosition(), TheCamera.GetMatrix().GetForward());
+        Point1InCamSpace.x = DotProduct(TheCamera.GetMatrix().GetRight(), *pStart - TheCamera.GetPosition());
+        Point1InCamSpace.y = DotProduct(TheCamera.GetMatrix().GetUp(), *pStart - TheCamera.GetPosition());
+        Point1InCamSpace.z = DotProduct(TheCamera.GetMatrix().GetForward(), *pStart - TheCamera.GetPosition());
+        Point2InCamSpace.x = DotProduct(TheCamera.GetMatrix().GetRight(), *pEnd - TheCamera.GetPosition());
+        Point2InCamSpace.y = DotProduct(TheCamera.GetMatrix().GetUp(), *pEnd - TheCamera.GetPosition());
+        Point2InCamSpace.z = DotProduct(TheCamera.GetMatrix().GetForward(), *pEnd - TheCamera.GetPosition());
 
         if (Point1InCamSpace.z * Point2InCamSpace.z < 0.0f)
         {
@@ -827,13 +826,13 @@ void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, float SizeArg, UInt
             {
                 if (IntersectionPoint.x < 0.0f)
                 {
-                    fLinearVolumeScalingFactor = 1.0f - Dist * 0.5f;
+                    fLinearVolumeScalingFactor = 1.0f - Dist / 2.0f;
                     if (fLinearVolumeScalingFactor == 0.0f)
-                        fVolumeScalingFactorDB = -100.0f;
+                        fVolumeScalingFactorDB = -103.0f;
                     else
                         fVolumeScalingFactorDB = 20.0f * CMaths::Log10(fLinearVolumeScalingFactor);
 
-                    if (Point1InCamSpace.z > 0.0)
+                    if (Point1InCamSpace.z > 0.0f)
                         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BULLET_PASS_RIGHT_FRONT,
                                                              fVolumeScalingFactorDB, 1.0f);
                     else
@@ -842,13 +841,13 @@ void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, float SizeArg, UInt
                 }
                 else
                 {
-                    fLinearVolumeScalingFactor = 1.0f - Dist * 0.5f;
+                    fLinearVolumeScalingFactor = 1.0f - Dist / 2.0f;
                     if (fLinearVolumeScalingFactor == 0.0f)
-                        fVolumeScalingFactorDB = -100.0f;
+                        fVolumeScalingFactorDB = -103.0f;
                     else
                         fVolumeScalingFactorDB = 20.0f * CMaths::Log10(fLinearVolumeScalingFactor);
 
-                    if (Point1InCamSpace.z > 0.0)
+                    if (Point1InCamSpace.z > 0.0f)
                         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BULLET_PASS_LEFT_FRONT,
                                                              fVolumeScalingFactorDB, 1.0f);
                     else
@@ -858,7 +857,6 @@ void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, float SizeArg, UInt
             }
         }
     }
-
 }
 
 
@@ -1266,8 +1264,6 @@ void CBrightLights::RegisterOne(CVector Coors, CVector Up, CVector Side, CVector
         return;
 
     aBrightLights[NumBrightLights].DistToCam = (Coors - TheCamera.GetPosition()).Magnitude();
-
-    aBrightLights[NumBrightLights].DistToCam /= TheCamera.LODDistMultiplier;
 
     if (aBrightLights[NumBrightLights].DistToCam <= BRIGHTLIGHT_MAX_DIST)
     {
