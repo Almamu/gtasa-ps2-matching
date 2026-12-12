@@ -2007,7 +2007,7 @@ glabel func_00527550
     /* 429340 005291C0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 429344 005291C4 01000524 */   addiu     $a1, $zero, 0x1
     /* 429348 005291C8 D001A427 */  addiu      $a0, $sp, 0x1D0
-    /* 42934C 005291CC 88500A0C */  jal        func_00294220
+    /* 42934C 005291CC 88500A0C */  jal        FindZoneByLabelAndReturnIndex__9CTheZonesFPc9eZoneType
     /* 429350 005291D0 02000524 */   addiu     $a1, $zero, 0x2
     /* 429354 005291D4 3C140200 */  dsll32     $v0, $v0, 16
     /* 429358 005291D8 3F140200 */  dsra32     $v0, $v0, 16

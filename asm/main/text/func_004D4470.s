@@ -48,7 +48,7 @@ glabel func_004D4470
     /* 3D4678 004D44F8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3D467C 004D44FC 02000524 */   addiu     $a1, $zero, 0x2
     /* 3D4680 004D4500 A001A427 */  addiu      $a0, $sp, 0x1A0
-    /* 3D4684 004D4504 88500A0C */  jal        func_00294220
+    /* 3D4684 004D4504 88500A0C */  jal        FindZoneByLabelAndReturnIndex__9CTheZonesFPc9eZoneType
     /* 3D4688 004D4508 02000524 */   addiu     $a1, $zero, 0x2
     /* 3D468C 004D450C 3C140200 */  dsll32     $v0, $v0, 16
     /* 3D4690 004D4510 3F140200 */  dsra32     $v0, $v0, 16
@@ -80,7 +80,7 @@ glabel func_004D4470
     /* 3D46F0 004D4570 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3D46F4 004D4574 01000524 */   addiu     $a1, $zero, 0x1
     /* 3D46F8 004D4578 A001A427 */  addiu      $a0, $sp, 0x1A0
-    /* 3D46FC 004D457C 88500A0C */  jal        func_00294220
+    /* 3D46FC 004D457C 88500A0C */  jal        FindZoneByLabelAndReturnIndex__9CTheZonesFPc9eZoneType
     /* 3D4700 004D4580 02000524 */   addiu     $a1, $zero, 0x2
     /* 3D4704 004D4584 3C140200 */  dsll32     $v0, $v0, 16
     /* 3D4708 004D4588 7000013C */  lui        $at, %hi(ScriptParams)

@@ -277,7 +277,7 @@ glabel func_00525800
     /* 425D3C 00525BBC 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
     /* 425D40 00525BC0 08000624 */   addiu     $a2, $zero, 0x8
     /* 425D44 00525BC4 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 425D48 00525BC8 88500A0C */  jal        func_00294220
+    /* 425D48 00525BC8 88500A0C */  jal        FindZoneByLabelAndReturnIndex__9CTheZonesFPc9eZoneType
     /* 425D4C 00525BCC 02000524 */   addiu     $a1, $zero, 0x2
     /* 425D50 00525BD0 3C240200 */  dsll32     $a0, $v0, 16
     /* 425D54 00525BD4 6C8B140C */  jal        SetSpecificZoneToTriggerGangWar__9CGangWarsFi

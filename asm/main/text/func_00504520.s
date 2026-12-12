@@ -1378,7 +1378,7 @@ glabel func_00504520
     /* 405A18 00505898 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 405A1C 0050589C 01000524 */   addiu     $a1, $zero, 0x1
     /* 405A20 005058A0 D802A427 */  addiu      $a0, $sp, 0x2D8
-    /* 405A24 005058A4 88500A0C */  jal        func_00294220
+    /* 405A24 005058A4 88500A0C */  jal        FindZoneByLabelAndReturnIndex__9CTheZonesFPc9eZoneType
     /* 405A28 005058A8 02000524 */   addiu     $a1, $zero, 0x2
     /* 405A2C 005058AC 3C140200 */  dsll32     $v0, $v0, 16
     /* 405A30 005058B0 3F140200 */  dsra32     $v0, $v0, 16
