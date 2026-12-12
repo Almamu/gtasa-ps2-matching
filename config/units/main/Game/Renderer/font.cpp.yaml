@@ -13,9 +13,11 @@ matched:
 - LoadFontValues__5CFontFv
 - MakeUpperCase__FPc
 - ParseToken__5CFontFPcR5CRGBAUcPc
+- PrintChar__5CFontFffUc
 - PrintStringFromBottom__5CFontFffPc
 - PrintString__5CFontFffPc
 - ProcessStringToDisplay__5CFontFffPc
+- RenderFontBuffer__5CFontFv
 - RenderFontBuffer__Fv
 - RenderString__5CFontFffPcPcf
 - SetAlphaFade__5CFontFf

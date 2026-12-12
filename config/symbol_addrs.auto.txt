@@ -2807,6 +2807,7 @@ GxtCharStrlen__FPCc = 0x002A55C0; // type:func
 MakeUpperCase__FPc = 0x002A5600; // type:func
 LoadFontValues__5CFontFv = 0x002A5650; // type:func
 InitPerFrame__5CFontFv = 0x002A59D0; // type:func
+PrintChar__5CFontFffUc = 0x002A5A10; // type:func
 RenderFontBuffer__5CFontFv = 0x002A6070; // type:func
 RenderString__5CFontFffPcPcf = 0x002A6790; // type:func
 PrintStringFromBottom__5CFontFffPc = 0x002A6E40; // type:func
