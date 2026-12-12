@@ -6,3 +6,6 @@ matched:
 - process_data_simple_main
 - set_bottom_pointers
 - set_wraparound_pointers
+- start_pass_d_main
+constants:
+  make_funny_pointers: 0x0089AC80

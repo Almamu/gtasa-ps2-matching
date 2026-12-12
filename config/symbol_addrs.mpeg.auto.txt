@@ -48,6 +48,7 @@ sendToIOP = 0x00899570; // type:func
 changeMasterVolume = 0x008995F0; // type:func
 changeInputVolume = 0x00899660; // type:func
 func_0089A940 = 0x0089A940; // type:func
+defMain = 0x0089A920; // type:func
 viBufCreate = 0x0089B000; // type:func
 viBufReset = 0x0089B080; // type:func
 viBufBeginPut = 0x0089B220; // type:func

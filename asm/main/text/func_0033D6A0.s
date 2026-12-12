@@ -11,7 +11,7 @@ nonmatching RwCameraCreate, 0x14C
 
 glabel RwCameraCreate
     /* 23D820 0033D6A0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 23D824 0033D6A4 5810838F */  lw         $v1, %gp_rel(D_0066C248)($gp)
+    /* 23D824 0033D6A4 5810838F */  lw         $v1, %gp_rel(cameraModule)($gp)
     /* 23D828 0033D6A8 1000B17F */  sq         $s1, 0x10($sp)
     /* 23D82C 0033D6AC 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 23D830 0033D6B0 2000B07F */  sq         $s0, 0x20($sp)

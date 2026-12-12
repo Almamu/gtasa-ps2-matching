@@ -107,10 +107,10 @@ glabel func_0089A4B0
     /* CCA4 0089A624 2130A100 */  addu       $a2, $a1, $at
     /* CCA8 0089A628 5872220C */  jal        func_0089C960
     /* CCAC 0089A62C 25286200 */   or        $a1, $v1, $v0
-    /* CCB0 0089A630 8A00023C */  lui        $v0, %hi(func_0089A920)
+    /* CCB0 0089A630 8A00023C */  lui        $v0, %hi(defMain)
     /* CCB4 0089A634 5800013C */  lui        $at, (0x58F700 >> 16)
     /* CCB8 0089A638 8400B327 */  addiu      $s3, $sp, 0x84
-    /* CCBC 0089A63C 20A94224 */  addiu      $v0, $v0, %lo(func_0089A920)
+    /* CCBC 0089A63C 20A94224 */  addiu      $v0, $v0, %lo(defMain)
     /* CCC0 0089A640 000062AE */  sw         $v0, 0x0($s3)
     /* CCC4 0089A644 00F72134 */  ori        $at, $at, (0x58F700 & 0xFFFF)
     /* CCC8 0089A648 641A868F */  lw         $a2, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

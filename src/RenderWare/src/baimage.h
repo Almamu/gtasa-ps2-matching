@@ -1,4 +1,5 @@
-#pragma once
+#ifndef RW_BAIMAGE_H
+#define RW_BAIMAGE_H
 
 #include <rwcore.h>
 
@@ -7,6 +8,9 @@
 
 /* the gamma tables: one entry per 8-bit channel value */
 #define rwIMAGEGAMMATABLESIZE 256  /* real name unknown */
+
+typedef RwImage *(*RwImageCallBackRead)(const RwChar *imageName);
+typedef RwImage *(*RwImageCallBackWrite)(RwImage *image, const RwChar *imageName);
 
 typedef struct rwImageFormat rwImageFormat;
 
@@ -43,3 +47,5 @@ void *_rwImageClose(void *instance, RwInt32 offset, RwInt32 size);
 void _rwImageGammaUnCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls);
 
 void _rwImageGammaCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls);
+
+#endif

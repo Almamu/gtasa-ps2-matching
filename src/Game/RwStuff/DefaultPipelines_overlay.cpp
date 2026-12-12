@@ -1,28 +1,10 @@
 #include "PS2PDSPipeline.h"
-
-struct PS2MaterialCluster;
-
-struct PS2MaterialClusterSlot
-{
-    const PS2MaterialCluster *cluster;
-    RwUInt32 index;
-};
-
-struct PS2DefaultMaterialPipelineDefinition
-{
-    RwUInt32 pluginId;
-    RwUInt32 pipelineId;
-    PS2MaterialClusterSlot clusters[10];
-    RwUInt32 primitiveConfig[5];
-    const RwUInt32 *vuPrograms;
-    void (*callbacks[5])();
-};
+#include "PS2DefaultMaterialPipeline.h"
 
 extern const PS2DefaultMaterialPipelineDefinition D_008A1F90;
 extern "C" RwBool func_003A9CD0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern "C" RwBool func_003AA0A0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern "C" RxPipeline *func_003C2160(PS2AtomicPipelineDefinition *pDefinition);
-extern "C" RxPipeline *func_003C1F30(PS2DefaultMaterialPipelineDefinition *pDefinition);
 
 extern RxPipeline *gDefaultAtomicPipeline;
 extern RxPipeline *D_0066C42C;

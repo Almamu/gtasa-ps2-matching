@@ -989,6 +989,18 @@ _rwFrameFreeListPreallocBlocks = 0x00667970; // type:s32
 frameModule = 0x0066C250; // size:0x8
 frameFreeList = 0x008290B0; // size:0x28
 
+// RenderWare camera API.
+_rwCameraClose = 0x0033DEC8; // type:func
+_rwCameraOpen = 0x0033DF30; // type:func
+RwCameraSetFreeListCreateParams = 0x0033D9F8; // type:func
+RwCameraRegisterPlugin = 0x0033DDC8; // type:func
+RwCameraGetPluginOffset = 0x0033DE10; // type:func
+RwCameraValidatePlugins = 0x0033DE38; // type:func
+_rwCameraFreeListBlockSize = 0x00667960; // type:s32
+_rwCameraFreeListPreallocBlocks = 0x00667964; // type:s32
+cameraModule = 0x0066C248; // size:0x8
+_rwCameraFreeList = 0x00825088; // size:0x28
+
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func
 _rwPluginRegistryAddPluginStream = 0x00338458; // type:func
