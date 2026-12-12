@@ -367,8 +367,3 @@ RpGeometry *RpGeometrySortByMaterial(const RpGeometry *source, RpGeometrySortByM
     RpGeometryDestroy(newGeom);
     return NULL;
 }
-
-RwBool _rpWorldPipeAttach(void)
-{
-    return TRUE;
-}
