@@ -26,6 +26,9 @@ _overlay_load = 0x0088D980; // absolute:True
 // fdlibm (libm): 24-bit chunks of 2/pi for __ieee754_rem_pio2; some look like addresses by chance
 two_over_pi = 0x00653620; // size:0x108 can_reference:False
 
+// Projectile info startup constructs the gaProjectileInfo array.
+__ct__15CProjectileInfoFv = 0x00132D00; // type:func
+
 // Moving-things shutdown and pre-cloud rendering tail calls.
 Shutdown__13CMovingThingsFv = 0x002E0E30; // type:func
 Render_BeforeClouds__13CMovingThingsFv = 0x002E0E70; // type:func
