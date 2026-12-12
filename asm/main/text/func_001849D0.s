@@ -285,7 +285,7 @@ glabel RenderQueuedFlatWaterTriangle__Fii7CRenParii7CRenParii7CRenPari
     /* 84F48 00184DC8 5000A627 */  addiu      $a2, $sp, 0x50
     /* 84F4C 00184DCC 4800A727 */  addiu      $a3, $sp, 0x48
     /* 84F50 00184DD0 7C00A827 */  addiu      $t0, $sp, 0x7C
-    /* 84F54 00184DD4 D0140F0C */  jal        func_003C5340
+    /* 84F54 00184DD4 D0140F0C */  jal        AddPS2FlatWaterTriangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC7CVector
     /* 84F58 00184DD8 5800A927 */   addiu     $t1, $sp, 0x58
     /* 84F5C 00184DDC 0000BFDF */  ld         $ra, 0x0($sp)
     /* 84F60 00184DE0 0800E003 */  jr         $ra
