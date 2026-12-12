@@ -20,7 +20,9 @@ matched:
 - FireInstantHitFromCar__7CWeaponFP8CVehiclebb
 - FireM16_1stPerson__7CWeaponFP4CPed
 - FireOneInstantHitRound__FP7CVectorP7CVectori
+- FireProjectile__7CWeaponFP7CEntityP7CVectorP7CEntityP7CVectorf
 - FireSniper__7CWeaponFP4CPedP7CEntityP7CVector
+- Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
 - GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTypesi
 - HasWeaponAmmoToBeUsed__7CWeaponFv
 - InitialiseWeapons__7CWeaponFv
@@ -60,6 +62,9 @@ constants:
   FireSniper__7CWeaponFP4CPedP7CEntityP7CVector+0x1b4: 0x006634E0
   FireSniper__7CWeaponFP4CPedP7CEntityP7CVector+0x1c4: 0x006634E4
   FireSniper__7CWeaponFP4CPedP7CEntityP7CVector+0x1c8: 0x006634E8
+  Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector+0x208: 0x0064B940
+  Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector+0x608: 0x0066350C
+  Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector+0x800: 0x0064B8D0
   SetUpPelletCol__7CWeaponFiP7CEntityP7CEntityR7CVectorR9CColPointR7CMatrix+0x194: 0x006634CC
   SetUpPelletCol__7CWeaponFiP7CEntityP7CEntityR7CVectorR9CColPointR7CMatrix+0x1a4: 0x006634D0
   TakePhotograph__7CWeaponFP7CEntityP7CVector+0x1c: 0x005F79D8
@@ -68,7 +73,7 @@ constants:
 shared:
   AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0xe0: 0x006634C0
   AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x118: 0x0066333C
-  AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x184: 0x00663364
+  AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x184: 0x006634FC
   AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x188: 0x00663360
   AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x1a4: 0x006634C8
   CheckForShootingVehicleOccupant__7CWeaponFPP7CEntityP9CColPoint11eWeaponTypeRC7CVectorRC7CVector+0x148: 0x00663284
@@ -81,6 +86,7 @@ shared:
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x40c: 0x00663774
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x71c: 0x00663784
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb+0x940: 0x00663788
+  FireProjectile__7CWeaponFP7CEntityP7CVectorP7CEntityP7CVectorf+0x810: 0x00663500
   PickTargetForHeatSeekingMissile__7CWeaponF7CVector7CVectorfP7CEntitybP7CEntity+0xbc: 0x006634F8
   SetUpPelletCol__7CWeaponFiP7CEntityP7CEntityR7CVectorR9CColPointR7CMatrix+0x370: 0x00663470
 copies:
@@ -89,8 +95,10 @@ copies:
   FireOneInstantHitRound__FP7CVectorP7CVectori:
     AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x108: 0x00663768
 borrows:
-  EvaluateTargetForHeatSeekingMissile__7CWeaponFP7CEntityR7CVectorR7CVectorfbP7CEntity:
-    AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x184: 0x006634FC
+  AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df:
+    AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x184: 0x00663364
+  CheckForShootingVehicleOccupant__7CWeaponFPP7CEntityP9CColPoint11eWeaponTypeRC7CVectorRC7CVector:
+    AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x184: 0x00663364
   FireFixedMachineGuns__8CVehicleFv:
     AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x184: 0x00663764
   FireInstantHitFromCar__7CWeaponFP8CVehiclebb:
