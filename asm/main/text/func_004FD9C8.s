@@ -20,10 +20,10 @@ glabel func_004FD9C8
     /* 3FDB64 004FD9E4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3FDB68 004FD9E8 0000028E */  lw         $v0, 0x0($s0)
     /* 3FDB6C 004FD9EC 2000518C */  lw         $s1, 0x20($v0)
-    /* 3FDB70 004FD9F0 52CE0C0C */  jal        func_00333948
+    /* 3FDB70 004FD9F0 52CE0C0C */  jal        _rwSListGetEnd
     /* 3FDB74 004FD9F4 0400048E */   lw        $a0, 0x4($s0)
     /* 3FDB78 004FD9F8 0400048E */  lw         $a0, 0x4($s0)
-    /* 3FDB7C 004FD9FC 50CE0C0C */  jal        func_00333940
+    /* 3FDB7C 004FD9FC 50CE0C0C */  jal        _rwSListGetBegin
     /* 3FDB80 004FDA00 0400A2AF */   sw        $v0, 0x4($sp)
     /* 3FDB84 004FDA04 0000A2AF */  sw         $v0, 0x0($sp)
     /* 3FDB88 004FDA08 0400A38F */  lw         $v1, 0x4($sp)

@@ -3139,20 +3139,8 @@ void CWaterLevel::RenderBoatWakes()
     FlushPS2SpriteBuffer();
 }
 
-// RenderBoatWakes (6ed9a0) only matches with this body in the file, since cl then knows it never reads fWidthA, so the
-// caller's unset fTimeWidthMult needs no stores (#2173). It's defined after RenderBoatWakes and ahead of
-// RenderAndEmptyRenderBuffer and ChangeWaterConfiguration, as libGTASA has them (4562, 4723, 4984, 5019). It waits on
-// that one, defined after it, and RenderBoatWakes waits on it, so both come out where the original has them (6ea260,
-// 6ed9a0; #3750).
-// (frame, 2026-11-15) Matched. Each local position is two statements, `fLocalX = (...) / 32.0f; fLocalX -=
-// CMaths::Floor(fLocalX);`, kept on one line as libGTASA has one line per coordinate (4916/4917): the original stores
-// the quotient and the fraction in ONE slot (`fst [s]; call floor; fsubr [s]; fstp [s]`), which is one variable updated.
-// Android's one expression lets cl carry fLocalX's subtraction into fArg1's sum past fLocalY's floor call, which kept
-// the quotient and the floor in temporaries of their own (a $T for each X floor). The original's frame list
-// (frame-model.py): fLocalX 20 references and fLocalY 12 come first, then 1 - fCurrentWakeFractionA, fMinU and
-// TimeAngle (5 each), fTexUA..fTexVD (4), nCurrentSlice (3), vecSegA..D (8 bytes, 8 each); packed lowest first as
-// fLocalX+fTexUA | fLocalY+(1 - fraction A)+fMinU | TimeAngle | fTexVA | ... | fTexVD+nCurrentSlice | vecSegA..D.
-// The wake heights are Android's text, without the brackets the first two had.
+void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
+
 void CWaterLevel::RenderWakeSegment(CVector2D &vecA, CVector2D &vecB, CVector2D &vecC, CVector2D &vecD, float &fWidthA,
                                     float &fWidthB, float &fAlphaA, float &fAlphaB, float &fWakeZ)
 {
@@ -3162,30 +3150,27 @@ void CWaterLevel::RenderWakeSegment(CVector2D &vecA, CVector2D &vecB, CVector2D 
     float fCurrentWakeFractionA, fCurrentWakeFractionB, fCurrentWakeZ;
     CVector2D vecSegA, vecSegB, vecSegC, vecSegD;
 
+    RwUInt8 alpha[4];
+    const RwRGBA white = { 255, 255, 255, 255 };
+    RwRGBA colors[3];
+    colors[0] = colors[1] = colors[2] = white;
+    RwV3d vertices[3];
+    RwTexCoords uv[3];
+    RwV3d positions[4];
+    RwTexCoords texCoords[4];
+
     const float fLocalXAdd = 3072.0f;
     const float fLocalYAdd = 3072.0f;
 
     for (int32 nCurrentSlice = 0; nCurrentSlice < WATER_WAKE_SLICES; nCurrentSlice++)
     {
-        if (TempBufferIndicesStored >= TEMPBUFFERINDEXSIZE - WATER_QUAD_INDICES ||
-            TempBufferVerticesStored >= TEMPBUFFERVERTSIZE - WATER_QUAD_VERTICES)
-        {
-            RenderAndEmptyRenderBuffer();
-        }
+        alpha[0] = (RwUInt32)(fAlphaA * aAlphaFade[nCurrentSlice]);
+        alpha[1] = (RwUInt32)(fAlphaA * aAlphaFade[nCurrentSlice + 1]);
+        alpha[2] = (RwUInt32)(fAlphaB * aAlphaFade[nCurrentSlice + 1]);
+        alpha[3] = (RwUInt32)(fAlphaB * aAlphaFade[nCurrentSlice]);
 
-        // (uint8) alphas: arm64 converts them with fcvtzs where armv7 has vcvt.u32 (the macro's own (RwUInt32) alone
-        // gives fcvtzu); uint8 or uint16 is unconfirmed (same code)
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], 255, 255, 255,
-                            (uint8)(fAlphaA * aAlphaFade[nCurrentSlice]));
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], 255, 255, 255,
-                            (uint8)(fAlphaA * aAlphaFade[nCurrentSlice + 1]));
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], 255, 255, 255,
-                            (uint8)(fAlphaB * aAlphaFade[nCurrentSlice + 1]));
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], 255, 255, 255,
-                            (uint8)(fAlphaB * aAlphaFade[nCurrentSlice]));
-
-        fCurrentWakeFractionA = nCurrentSlice * 0.25f;
-        fCurrentWakeFractionB = (nCurrentSlice + 1) * 0.25f;
+        fCurrentWakeFractionA = nCurrentSlice / 4.0f;
+        fCurrentWakeFractionB = (nCurrentSlice + 1) / 4.0f;
 
         vecSegA.x = (1.0f - fCurrentWakeFractionA) * vecA.x + fCurrentWakeFractionA * vecB.x;
         vecSegA.y = (1.0f - fCurrentWakeFractionA) * vecA.y + fCurrentWakeFractionA * vecB.y;
@@ -3197,73 +3182,100 @@ void CWaterLevel::RenderWakeSegment(CVector2D &vecA, CVector2D &vecB, CVector2D 
         vecSegD.x = (1.0f - fCurrentWakeFractionA) * vecD.x + fCurrentWakeFractionA * vecC.x;
         vecSegD.y = (1.0f - fCurrentWakeFractionA) * vecD.y + fCurrentWakeFractionA * vecC.y;
 
-        float fTexUA = vecSegA.x * WATER_WAKE_TEXTURE_SCALE + TEXTURE_ADDWAKEU,
-              fTexVA = vecSegA.y * WATER_WAKE_TEXTURE_SCALE + TEXTURE_ADDWAKEV;
-        float fTexUB = vecSegB.x * WATER_WAKE_TEXTURE_SCALE + TEXTURE_ADDWAKEU,
-              fTexVB = vecSegB.y * WATER_WAKE_TEXTURE_SCALE + TEXTURE_ADDWAKEV;
-        float fTexUC = vecSegC.x * WATER_WAKE_TEXTURE_SCALE + TEXTURE_ADDWAKEU,
-              fTexVC = vecSegC.y * WATER_WAKE_TEXTURE_SCALE + TEXTURE_ADDWAKEV;
-        float fTexUD = vecSegD.x * WATER_WAKE_TEXTURE_SCALE + TEXTURE_ADDWAKEU,
-              fTexVD = vecSegD.y * WATER_WAKE_TEXTURE_SCALE + TEXTURE_ADDWAKEV;
+        float TexUA = vecSegA.x / 4.0f + TEXTURE_ADDWAKEU;
+        float TexVA = vecSegA.y / 4.0f + TEXTURE_ADDWAKEV;
+        float TexUB = vecSegB.x / 4.0f + TEXTURE_ADDWAKEU;
+        float TexVB = vecSegB.y / 4.0f + TEXTURE_ADDWAKEV;
+        float TexUC = vecSegC.x / 4.0f + TEXTURE_ADDWAKEU;
+        float TexVC = vecSegC.y / 4.0f + TEXTURE_ADDWAKEV;
+        float TexUD = vecSegD.x / 4.0f + TEXTURE_ADDWAKEU;
+        float TexVD = vecSegD.y / 4.0f + TEXTURE_ADDWAKEV;
 
-        float fMinU = CMaths::Floor(CMaths::Min(fTexUA, CMaths::Min(fTexUB, CMaths::Min(fTexUC, fTexUD))));
+        // TODO(#351): UV wrapping uses the shared PS2 minimum operation.
+        float fMinU = CMaths::Min(TexUA, CMaths::Min(TexUB, CMaths::Min(TexUC, TexUD)));
+        fMinU = CMaths::Floor(fMinU);
 
-        float fMinV = CMaths::Floor(CMaths::Min(fTexVA, CMaths::Min(fTexVB, CMaths::Min(fTexVC, fTexVD))));
+        float fMinV = CMaths::Floor(CMaths::Min(TexVA, CMaths::Min(TexVB, CMaths::Min(TexVC, TexVD))));
 
-        fTexUA -= fMinU;
-        fTexVA -= fMinV;
-        fTexUB -= fMinU;
-        fTexVB -= fMinV;
-        fTexUC -= fMinU;
-        fTexVC -= fMinV;
-        fTexUD -= fMinU;
-        fTexVD -= fMinV;
+        TexUA -= fMinU;
+        TexVA -= fMinV;
+        TexUB -= fMinU;
+        TexVB -= fMinV;
+        TexUC -= fMinU;
+        TexVC -= fMinV;
+        TexUD -= fMinU;
+        TexVD -= fMinV;
 
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], fTexUA);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], fTexVA);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], fTexUB);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], fTexVB);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], fTexUC);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], fTexVC);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], fTexUD);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], fTexVD);
+        texCoords[0].u = TexUA;
+        texCoords[0].v = TexVA;
+        texCoords[1].u = TexUB;
+        texCoords[1].v = TexVB;
+        texCoords[2].u = TexUC;
+        texCoords[2].v = TexVC;
+        texCoords[3].u = TexUD;
+        texCoords[3].v = TexVD;
 
-        fLocalX = (vecSegA.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH; fLocalX -= CMaths::Floor(fLocalX);
-        fLocalY = (vecSegA.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH; fLocalY -= CMaths::Floor(fLocalY);
-        fArg1 = TimeAngle + (fLocalX + fLocalY) * 6.2831855f;
-        // the wind factor before the sine (arm64 loads it before the call): the columns of the first copy put the
-        // factor's `+` at 34 and the wind at 41, `0.4f*CWeather::WindClipped` unspaced
-        fCurrentWakeZ = fWakeZ + (0.2f + 0.4f * CWeather::WindClipped) * CMaths::Sin(fArg1);
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], vecSegA.x, vecSegA.y, fCurrentWakeZ);
-
-        fLocalX = (vecSegB.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH; fLocalX -= CMaths::Floor(fLocalX);
-        fLocalY = (vecSegB.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH; fLocalY -= CMaths::Floor(fLocalY);
+        fLocalX = (vecSegA.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH;
+        fLocalX -= CMaths::Floor(fLocalX);
+        fLocalY = (vecSegA.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH;
+        fLocalY -= CMaths::Floor(fLocalY);
         fArg1 = TimeAngle + (fLocalX + fLocalY) * 6.2831855f;
         fCurrentWakeZ = fWakeZ + (0.2f + 0.4f * CWeather::WindClipped) * CMaths::Sin(fArg1);
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], vecSegB.x, vecSegB.y, fCurrentWakeZ);
+        positions[0].x = vecSegA.x;
+        positions[0].y = vecSegA.y;
+        positions[0].z = fCurrentWakeZ;
 
-        fLocalX = (vecSegC.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH; fLocalX -= CMaths::Floor(fLocalX);
-        fLocalY = (vecSegC.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH; fLocalY -= CMaths::Floor(fLocalY);
+        fLocalX = (vecSegB.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH;
+        fLocalX -= CMaths::Floor(fLocalX);
+        fLocalY = (vecSegB.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH;
+        fLocalY -= CMaths::Floor(fLocalY);
         fArg1 = TimeAngle + (fLocalX + fLocalY) * 6.2831855f;
         fCurrentWakeZ = fWakeZ + (0.2f + 0.4f * CWeather::WindClipped) * CMaths::Sin(fArg1);
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], vecSegC.x, vecSegC.y, fCurrentWakeZ);
+        positions[1].x = vecSegB.x;
+        positions[1].y = vecSegB.y;
+        positions[1].z = fCurrentWakeZ;
 
-        fLocalX = (vecSegD.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH; fLocalX -= CMaths::Floor(fLocalX);
-        fLocalY = (vecSegD.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH; fLocalY -= CMaths::Floor(fLocalY);
+        fLocalX = (vecSegC.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH;
+        fLocalX -= CMaths::Floor(fLocalX);
+        fLocalY = (vecSegC.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH;
+        fLocalY -= CMaths::Floor(fLocalY);
         fArg1 = TimeAngle + (fLocalX + fLocalY) * 6.2831855f;
         fCurrentWakeZ = fWakeZ + (0.2f + 0.4f * CWeather::WindClipped) * CMaths::Sin(fArg1);
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], vecSegD.x, vecSegD.y, fCurrentWakeZ);
+        positions[2].x = vecSegC.x;
+        positions[2].y = vecSegC.y;
+        positions[2].z = fCurrentWakeZ;
 
-        TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
-        TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 2;
-        TempBufferRenderIndexList[TempBufferIndicesStored + 2] = TempBufferVerticesStored + 1;
+        fLocalX = (vecSegD.x + fLocalXAdd) / WATER_WAKE_WAVE_LENGTH;
+        fLocalX -= CMaths::Floor(fLocalX);
+        fLocalY = (vecSegD.y + fLocalYAdd) / WATER_WAKE_WAVE_LENGTH;
+        fLocalY -= CMaths::Floor(fLocalY);
+        fArg1 = TimeAngle + (fLocalX + fLocalY) * 6.2831855f;
+        fCurrentWakeZ = fWakeZ + (0.2f + 0.4f * CWeather::WindClipped) * CMaths::Sin(fArg1);
+        positions[3].x = vecSegD.x;
+        positions[3].y = vecSegD.y;
+        positions[3].z = fCurrentWakeZ;
 
-        TempBufferRenderIndexList[TempBufferIndicesStored + 3] = TempBufferVerticesStored + 0;
-        TempBufferRenderIndexList[TempBufferIndicesStored + 4] = TempBufferVerticesStored + 3;
-        TempBufferRenderIndexList[TempBufferIndicesStored + 5] = TempBufferVerticesStored + 2;
+        vertices[0] = positions[0];
+        uv[0] = texCoords[0];
+        colors[0].alpha = alpha[0];
+        vertices[1] = positions[2];
+        uv[1] = texCoords[2];
+        colors[1].alpha = alpha[2];
+        vertices[2] = positions[1];
+        uv[2] = texCoords[1];
+        colors[2].alpha = alpha[1];
+        AddPS2SpriteTriangleWithVertexColors(vertices, uv, colors, false);
 
-        TempBufferVerticesStored += WATER_QUAD_VERTICES;
-        TempBufferIndicesStored += WATER_QUAD_INDICES;
+        vertices[0] = positions[0];
+        uv[0] = texCoords[0];
+        colors[0].alpha = alpha[0];
+        vertices[1] = positions[3];
+        uv[1] = texCoords[3];
+        colors[1].alpha = alpha[3];
+        vertices[2] = positions[2];
+        uv[2] = texCoords[2];
+        colors[2].alpha = alpha[2];
+        AddPS2SpriteTriangleWithVertexColors(vertices, uv, colors, false);
     }
 }
 
@@ -3435,7 +3447,6 @@ void CWaterLevel::SetUpWaterFog(Int32 minX, Int32 minY, Int32 maxX, Int32 maxY)
 
 extern void InitPS2SpriteBuffer();
 extern void FlushPS2SpriteBuffer();
-extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
 
 void CWaterLevel::RenderWaterFog()
 {

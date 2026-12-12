@@ -18,10 +18,10 @@ glabel func_004FD440
     /* 3FD5D4 004FD454 3000B17F */  sq         $s1, 0x30($sp)
     /* 3FD5D8 004FD458 2D98A000 */  daddu      $s3, $a1, $zero
     /* 3FD5DC 004FD45C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3FD5E0 004FD460 50CE0C0C */  jal        func_00333940
+    /* 3FD5E0 004FD460 50CE0C0C */  jal        _rwSListGetBegin
     /* 3FD5E4 004FD464 1000048E */   lw        $a0, 0x10($s0)
     /* 3FD5E8 004FD468 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FD5EC 004FD46C 52CE0C0C */  jal        func_00333948
+    /* 3FD5EC 004FD46C 52CE0C0C */  jal        _rwSListGetEnd
     /* 3FD5F0 004FD470 2D904000 */   daddu     $s2, $v0, $zero
     /* 3FD5F4 004FD474 2D204000 */  daddu      $a0, $v0, $zero
     /* 3FD5F8 004FD478 6F004412 */  beq        $s2, $a0, .L004FD638
@@ -41,10 +41,10 @@ glabel func_004FD440
     /* 3FD630 004FD4B0 0000428E */  lw         $v0, 0x0($s2)
     /* 3FD634 004FD4B4 0B006216 */  bne        $s3, $v0, .L004FD4E4
     /* 3FD638 004FD4B8 04004226 */   addiu     $v0, $s2, 0x4
-    /* 3FD63C 004FD4BC 2CCE0C0C */  jal        func_003338B0
+    /* 3FD63C 004FD4BC 2CCE0C0C */  jal        _rwSListGetNumEntries
     /* 3FD640 004FD4C0 1000048E */   lw        $a0, 0x10($s0)
     /* 3FD644 004FD4C4 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FD648 004FD4C8 9CCD0C0C */  jal        func_00333670
+    /* 3FD648 004FD4C8 9CCD0C0C */  jal        _rwSListGetEntry
     /* 3FD64C 004FD4CC FFFF4524 */   addiu     $a1, $v0, -0x1
     /* 3FD650 004FD4D0 0000438C */  lw         $v1, 0x0($v0)
     /* 3FD654 004FD4D4 01000524 */  addiu      $a1, $zero, 0x1
@@ -58,10 +58,10 @@ glabel func_004FD440
   .L004FD4F0:
     /* 3FD670 004FD4F0 0B006256 */  bnel       $s3, $v0, .L004FD520
     /* 3FD674 004FD4F4 04003126 */   addiu     $s1, $s1, 0x4
-    /* 3FD678 004FD4F8 2CCE0C0C */  jal        func_003338B0
+    /* 3FD678 004FD4F8 2CCE0C0C */  jal        _rwSListGetNumEntries
     /* 3FD67C 004FD4FC 1000048E */   lw        $a0, 0x10($s0)
     /* 3FD680 004FD500 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FD684 004FD504 9CCD0C0C */  jal        func_00333670
+    /* 3FD684 004FD504 9CCD0C0C */  jal        _rwSListGetEntry
     /* 3FD688 004FD508 FFFF4524 */   addiu     $a1, $v0, -0x1
     /* 3FD68C 004FD50C 0000438C */  lw         $v1, 0x0($v0)
     /* 3FD690 004FD510 01000524 */  addiu      $a1, $zero, 0x1
@@ -74,10 +74,10 @@ glabel func_004FD440
   .L004FD528:
     /* 3FD6A8 004FD528 0B006216 */  bne        $s3, $v0, .L004FD558
     /* 3FD6AC 004FD52C 04005226 */   addiu     $s2, $s2, 0x4
-    /* 3FD6B0 004FD530 2CCE0C0C */  jal        func_003338B0
+    /* 3FD6B0 004FD530 2CCE0C0C */  jal        _rwSListGetNumEntries
     /* 3FD6B4 004FD534 1000048E */   lw        $a0, 0x10($s0)
     /* 3FD6B8 004FD538 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FD6BC 004FD53C 9CCD0C0C */  jal        func_00333670
+    /* 3FD6BC 004FD53C 9CCD0C0C */  jal        _rwSListGetEntry
     /* 3FD6C0 004FD540 FFFF4524 */   addiu     $a1, $v0, -0x1
     /* 3FD6C4 004FD544 0000438C */  lw         $v1, 0x0($v0)
     /* 3FD6C8 004FD548 01000524 */  addiu      $a1, $zero, 0x1
@@ -92,10 +92,10 @@ glabel func_004FD440
   .L004FD564:
     /* 3FD6E4 004FD564 0B006256 */  bnel       $s3, $v0, .L004FD594
     /* 3FD6E8 004FD568 0400228E */   lw        $v0, 0x4($s1)
-    /* 3FD6EC 004FD56C 2CCE0C0C */  jal        func_003338B0
+    /* 3FD6EC 004FD56C 2CCE0C0C */  jal        _rwSListGetNumEntries
     /* 3FD6F0 004FD570 1000048E */   lw        $a0, 0x10($s0)
     /* 3FD6F4 004FD574 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FD6F8 004FD578 9CCD0C0C */  jal        func_00333670
+    /* 3FD6F8 004FD578 9CCD0C0C */  jal        _rwSListGetEntry
     /* 3FD6FC 004FD57C FFFF4524 */   addiu     $a1, $v0, -0x1
     /* 3FD700 004FD580 0000438C */  lw         $v1, 0x0($v0)
     /* 3FD704 004FD584 01000524 */  addiu      $a1, $zero, 0x1
@@ -105,10 +105,10 @@ glabel func_004FD440
   .L004FD594:
     /* 3FD714 004FD594 0B006256 */  bnel       $s3, $v0, .L004FD5C4
     /* 3FD718 004FD598 0800228E */   lw        $v0, 0x8($s1)
-    /* 3FD71C 004FD59C 2CCE0C0C */  jal        func_003338B0
+    /* 3FD71C 004FD59C 2CCE0C0C */  jal        _rwSListGetNumEntries
     /* 3FD720 004FD5A0 1000048E */   lw        $a0, 0x10($s0)
     /* 3FD724 004FD5A4 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FD728 004FD5A8 9CCD0C0C */  jal        func_00333670
+    /* 3FD728 004FD5A8 9CCD0C0C */  jal        _rwSListGetEntry
     /* 3FD72C 004FD5AC FFFF4524 */   addiu     $a1, $v0, -0x1
     /* 3FD730 004FD5B0 0000438C */  lw         $v1, 0x0($v0)
     /* 3FD734 004FD5B4 01000524 */  addiu      $a1, $zero, 0x1
@@ -118,10 +118,10 @@ glabel func_004FD440
   .L004FD5C4:
     /* 3FD744 004FD5C4 0B006256 */  bnel       $s3, $v0, .L004FD5F4
     /* 3FD748 004FD5C8 0C00228E */   lw        $v0, 0xC($s1)
-    /* 3FD74C 004FD5CC 2CCE0C0C */  jal        func_003338B0
+    /* 3FD74C 004FD5CC 2CCE0C0C */  jal        _rwSListGetNumEntries
     /* 3FD750 004FD5D0 1000048E */   lw        $a0, 0x10($s0)
     /* 3FD754 004FD5D4 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FD758 004FD5D8 9CCD0C0C */  jal        func_00333670
+    /* 3FD758 004FD5D8 9CCD0C0C */  jal        _rwSListGetEntry
     /* 3FD75C 004FD5DC FFFF4524 */   addiu     $a1, $v0, -0x1
     /* 3FD760 004FD5E0 0000438C */  lw         $v1, 0x0($v0)
     /* 3FD764 004FD5E4 01000524 */  addiu      $a1, $zero, 0x1
@@ -131,17 +131,17 @@ glabel func_004FD440
   .L004FD5F4:
     /* 3FD774 004FD5F4 0E006216 */  bne        $s3, $v0, .L004FD630
     /* 3FD778 004FD5F8 10005226 */   addiu     $s2, $s2, 0x10
-    /* 3FD77C 004FD5FC 2CCE0C0C */  jal        func_003338B0
+    /* 3FD77C 004FD5FC 2CCE0C0C */  jal        _rwSListGetNumEntries
     /* 3FD780 004FD600 1000048E */   lw        $a0, 0x10($s0)
     /* 3FD784 004FD604 1000048E */  lw         $a0, 0x10($s0)
-    /* 3FD788 004FD608 9CCD0C0C */  jal        func_00333670
+    /* 3FD788 004FD608 9CCD0C0C */  jal        _rwSListGetEntry
     /* 3FD78C 004FD60C FFFF4524 */   addiu     $a1, $v0, -0x1
     /* 3FD790 004FD610 0000438C */  lw         $v1, 0x0($v0)
     /* 3FD794 004FD614 01000524 */  addiu      $a1, $zero, 0x1
     /* 3FD798 004FD618 1000048E */  lw         $a0, 0x10($s0)
     /* 3FD79C 004FD61C 0C0023AE */  sw         $v1, 0xC($s1)
   .L004FD620:
-    /* 3FD7A0 004FD620 6ACD0C0C */  jal        func_003335A8
+    /* 3FD7A0 004FD620 6ACD0C0C */  jal        _rwSListDestroyEndEntries
     /* 3FD7A4 004FD624 00000000 */   nop
     /* 3FD7A8 004FD628 04000010 */  b          .L004FD63C
     /* 3FD7AC 004FD62C 2D100002 */   daddu     $v0, $s0, $zero
