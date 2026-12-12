@@ -78,7 +78,7 @@ glabel Init__8CShadowsFv
     /* 133A4 00113224 DC160D0C */  jal        RwTextureRead
     /* 133A8 00113228 2D280000 */   daddu     $a1, $zero, $zero
     /* 133AC 0011322C 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
-    /* 133B0 00113230 3C0182AF */   sw        $v0, %gp_rel(D_0066B32C)($gp)
+    /* 133B0 00113230 3C0182AF */   sw        $v0, %gp_rel(gpPostShadowTex)($gp)
     /* 133B4 00113234 6800013C */  lui        $at, %hi(D_00685600)
     /* 133B8 00113238 02000424 */  addiu      $a0, $zero, 0x2
     /* 133BC 0011323C 005620A4 */  sh         $zero, %lo(D_00685600)($at)
