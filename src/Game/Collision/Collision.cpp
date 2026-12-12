@@ -1580,6 +1580,7 @@ bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColDat
             continue;
         LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
         const int32 result = LineTriangleTestResult();
+        // TODO(#278): Reproduce this branch delay slot without inline assembly.
         asm("nop");
         if (result)
             return true;
@@ -1589,6 +1590,7 @@ bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColDat
     if (pLastTriangle)
     {
         const int32 result = LineTriangleTestResult();
+        // TODO(#278): Reproduce this branch delay slot without inline assembly.
         asm("nop");
         if (result)
             return true;
