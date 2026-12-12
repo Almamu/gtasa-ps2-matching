@@ -656,6 +656,7 @@ GetHandlingId__16cHandlingDataMgrFPCc = 0x00166080; // type:func
 ConvertBikeDataToGameUnits__16cHandlingDataMgrFP17tBikeHandlingData = 0x00166400; // type:func
 GetFlyingPointer__16cHandlingDataMgrFUc = 0x001664E0; // type:func
 GetBoatPointer__16cHandlingDataMgrFUc = 0x00166530; // type:func
+InitGearRatios__13cTransmissionFv = 0x00166590; // type:func
 CalculateDriveAcceleration__13cTransmissionFRCfRUcRfRCfPfPfUcUc = 0x00166730; // type:func
 CalculateGearForSimpleCar__13cTransmissionFfRUc = 0x00166E40; // type:func
 __ct__13CRideAnimDataFv = 0x00166EB0; // type:func

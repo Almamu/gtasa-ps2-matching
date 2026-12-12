@@ -1390,7 +1390,7 @@ glabel LoadHandlingData__16cHandlingDataMgrFv
     /* 4198 00891B18 17FF4014 */  bnez       $v0, .L00891778
     /* 419C 00891B1C FF007030 */   andi      $s0, $v1, 0xFF
     /* 41A0 00891B20 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 41A4 00891B24 3C98050C */  jal        func_001660F0
+    /* 41A4 00891B24 3C98050C */  jal        ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData
     /* 41A8 00891B28 2D288002 */   daddu     $a1, $s4, $zero
     /* 41AC 00891B2C 00000000 */  nop
   .L00891B30:
