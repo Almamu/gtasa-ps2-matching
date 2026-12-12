@@ -434,6 +434,7 @@ RpWorldDestroy = 0x00388E80; // type:func
 // The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
 FinalShutdown__5CGameFv = 0x00242B60; // type:func
 Shutdown__9CTxdStoreFv = 0x00300E30; // type:func
+__dt__22CPool_LT_6TxdDef_CM_6TxdDef_GT_Fv = 0x00301810; // type:func
 
 // CPedStats::Shutdown, called at 0x00242B70.
 Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
