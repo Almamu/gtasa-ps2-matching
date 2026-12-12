@@ -22,9 +22,9 @@ glabel func_00659C00
     /* 559DA4 00659C24 1859150C */  jal        __construct_array
     /* 559DA8 00659C28 20000824 */   addiu     $t0, $zero, 0x20
     /* 559DAC 00659C2C 8100043C */  lui        $a0, %hi(aArray__12CPlaneTrails)
-    /* 559DB0 00659C30 2E00053C */  lui        $a1, %hi(func_002E2B40)
+    /* 559DB0 00659C30 2E00053C */  lui        $a1, %hi(__ct__11CPlaneTrailFv)
     /* 559DB4 00659C34 90AC8424 */  addiu      $a0, $a0, %lo(aArray__12CPlaneTrails)
-    /* 559DB8 00659C38 402BA524 */  addiu      $a1, $a1, %lo(func_002E2B40)
+    /* 559DB8 00659C38 402BA524 */  addiu      $a1, $a1, %lo(__ct__11CPlaneTrailFv)
     /* 559DBC 00659C3C 2D300000 */  daddu      $a2, $zero, $zero
     /* 559DC0 00659C40 00010724 */  addiu      $a3, $zero, 0x100
     /* 559DC4 00659C44 1859150C */  jal        __construct_array
