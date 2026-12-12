@@ -16,6 +16,7 @@ matched:
 - RemovePed__15InteriorGroup_cFP4CPed
 - SetupHousePeds__15InteriorGroup_cFv
 - SetupOfficePeds__15InteriorGroup_cFv
+- SetupPaths__15InteriorGroup_cFv
 - SetupPeds__15InteriorGroup_cFv
 - SetupShopPeds__15InteriorGroup_cFv
 - Setup__15InteriorGroup_cFv
