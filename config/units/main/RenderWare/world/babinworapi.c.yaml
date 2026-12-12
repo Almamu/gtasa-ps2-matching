@@ -1,0 +1,7 @@
+src: src/RenderWare/world/babinworapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rpBinaryWorldClose
+- _rpBinaryWorldOpen
+constants:
+  binWorldModule: 0x0066C378

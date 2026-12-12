@@ -58778,7 +58778,7 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C368.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C36C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C370.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C37C.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/binWorldModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C380.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C384.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C388.sbss.s.o(.sbss);

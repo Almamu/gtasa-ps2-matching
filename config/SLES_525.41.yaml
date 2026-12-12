@@ -23183,7 +23183,7 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C368, name: sbss/D_0066C368 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C36C, name: sbss/D_0066C36C }
       - { start: 0x56b400, type: sbss, vram: 0x0066C370, name: sbss/D_0066C370 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C37C, name: sbss/D_0066C37C }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C378, name: sbss/binWorldModule }
       - { start: 0x56b400, type: sbss, vram: 0x0066C380, name: sbss/D_0066C380 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C384, name: sbss/D_0066C384 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C388, name: sbss/D_0066C388 }
