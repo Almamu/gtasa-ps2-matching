@@ -150,4 +150,5 @@ Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector = 0x00162F10; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
 
+OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func

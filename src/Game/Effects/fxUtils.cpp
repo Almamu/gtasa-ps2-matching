@@ -4,6 +4,7 @@
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 
+// The init overlay calls this wrapper at 0x008990FC.
 s_native OpenFile(const char *pFilename, const char *pReadString)
 {
     return CFileMgr::OpenFile(pFilename, pReadString);
