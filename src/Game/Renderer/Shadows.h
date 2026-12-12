@@ -8,7 +8,7 @@
 class CEntity;
 class CPhysical;
 class CPtrList;
-class CRealTimeShadow;
+class CCutsceneShadow;
 class CVehicle;
 
 enum
@@ -87,7 +87,7 @@ struct CStoredShadow
     float ShadowDepth;  // 0x1c
     float TextureScale;  // 0x20
     RwTexture *pTex;  // 0x24
-    CRealTimeShadow *pRealTimeShadow;  // 0x28
+    CCutsceneShadow *pRealTimeShadow;  // 0x28
     Int16 Brightness;  // 0x2c
     UInt8 Type;  // 0x2e
     UInt8 Red;  // 0x2f
@@ -189,16 +189,13 @@ public:
     static void StoreShadowToBeRendered(UInt8 Type, RwTexture *pTexture, CVector *pCoors, float ForwardX,
                                         float ForwardY, float SideX, float SideY, Int16 Brightness, UInt8 Red,
                                         UInt8 Green, UInt8 Blue, float ShadowDepth, bool OnWater, float TextureScale,
-                                        CRealTimeShadow *pRealTimeShadow, bool bIsPlayer);
+                                        CCutsceneShadow *pRealTimeShadow, bool bIsPlayer);
     static void StoreShadowForVehicle(CVehicle *pVehicle, VEH_SHD_TYPE VehicleShadowType);
     static void StoreCarLightShadow(CVehicle *pCar, s_native ID, RwTexture *pTexture, CVector *pShadowPos, float ForwardX,
                                     float ForwardY, float SideX, float SideY, UInt8 Red, UInt8 Green, UInt8 Blue,
                                     float Radius);
     static void StoreShadowForPedObject(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY, float ShadowFrontX,
                                         float ShadowFrontY, float ShadowSideX, float ShadowSideY);
-    // bool in Android, but PC's leaves al alone and CRealTimeShadowManager::Update never asks
-    static void StoreRealTimeShadow(CPhysical *pPhysical, float ShadowDisplacementX, float ShadowDisplacementY,
-                                    float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY);
     static void StoreShadowForTree(CEntity *pTree);
     static void StoreShadowForPole(CEntity *pPole, float OffsetX, float OffsetY, float ShiftUp, float Length,
                                    float Width, UInt32 Number);
@@ -219,7 +216,7 @@ public:
                                              CVector *pShadowPos, float ForwardX, float ForwardY, float SideX,
                                              float SideY, Int16 Brightness, UInt8 Red, UInt8 Green, UInt8 Blue,
                                              float ShadowDepth, float TextureScale, CPolyBunch **ppBunch,
-                                             CRealTimeShadow *pRealTimeShadow, UInt8 *lightingMult);
+                                             CCutsceneShadow *pRealTimeShadow, UInt8 *lightingMult);
     static void CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, float XMax, float YMax,
                                    CVector *pShadowPos, float ForwardX, float ForwardY, float SideX, float SideY,
                                    Int16 Brightness, UInt8 Red, UInt8 Green, UInt8 Blue, float ShadowDepth,
@@ -227,7 +224,7 @@ public:
     static void CastShadowEntityXYZ(CEntity *pEntity, CVector *pShadowPos, float ForwardX, float ForwardY, float SideX,
                                     float SideY, Int16 Brightness, UInt8 Red, UInt8 Green, UInt8 Blue,
                                     float ShadowDepth, float TextureScale, CPolyBunch **ppBunch,
-                                    CRealTimeShadow *pRealTimeShadow, UInt8 *lightingMult);
+                                    CCutsceneShadow *pRealTimeShadow, UInt8 *lightingMult);
     static void UpdateStaticShadows();
     static void UpdatePermanentShadows();
     static void RemoveOilInArea(float MinX, float MaxX, float MinY, float MaxY);

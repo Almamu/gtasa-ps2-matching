@@ -489,7 +489,7 @@ glabel StoreCutsceneShadow__FP7CEntityffffff
     /* 15F90 00115E10 02230346 */  mul.s      $f12, $f4, $f3
     /* 15F94 00115E14 42230246 */  mul.s      $f13, $f4, $f2
     /* 15F98 00115E18 82230146 */  mul.s      $f14, $f4, $f1
-    /* 15F9C 00115E1C 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
+    /* 15F9C 00115E1C 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CCutsceneShadowb
     /* 15FA0 00115E20 C2230046 */   mul.s     $f15, $f4, $f0
     /* 15FA4 00115E24 00000000 */  nop
   .L00115E28:

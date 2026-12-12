@@ -1,6 +1,5 @@
 #include "RealTimeShadow.h"
 #include "color.h"
-#include "Shadows.h"
 #include "../Core/Camera.h"
 #include "../Core/Physical.h"
 #include "../Core/TimeCycle.h"
@@ -964,13 +963,6 @@ void CRealTimeShadowManager::Update()
             else
             {
                 m_pRealTimeShadows[i]->Update();
-                CShadows::StoreRealTimeShadow(m_pRealTimeShadows[i]->m_pPhysical,
-                                              CTimeCycle::m_fShadowDisplacementX[CTimeCycle::m_CurrentStoredValue],
-                                              CTimeCycle::m_fShadowDisplacementY[CTimeCycle::m_CurrentStoredValue],
-                                              CTimeCycle::m_fShadowFrontX[CTimeCycle::m_CurrentStoredValue],
-                                              CTimeCycle::m_fShadowFrontY[CTimeCycle::m_CurrentStoredValue],
-                                              CTimeCycle::m_fShadowSideX[CTimeCycle::m_CurrentStoredValue],
-                                              CTimeCycle::m_fShadowSideY[CTimeCycle::m_CurrentStoredValue]);
             }
         }
     }

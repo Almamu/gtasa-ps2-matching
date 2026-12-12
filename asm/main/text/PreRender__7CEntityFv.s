@@ -444,7 +444,7 @@ glabel PreRender__7CEntityFv
     /* 13018C 0023000C 00808244 */  mtc1       $v0, $f16
     /* 130190 00230010 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 130194 00230014 00888244 */  mtc1       $v0, $f17
-    /* 130198 00230018 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
+    /* 130198 00230018 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CCutsceneShadowb
     /* 13019C 0023001C 2D580000 */   daddu     $t3, $zero, $zero
     /* 1301A0 00230020 0041023C */  lui        $v0, (0x41000000 >> 16)
     /* 1301A4 00230024 4C3F033C */  lui        $v1, (0x3F4CCCCD >> 16)
@@ -670,7 +670,7 @@ glabel PreRender__7CEntityFv
     /* 1304D8 00230358 00808244 */  mtc1       $v0, $f16
     /* 1304DC 0023035C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1304E0 00230360 00888244 */  mtc1       $v0, $f17
-    /* 1304E4 00230364 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
+    /* 1304E4 00230364 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CCutsceneShadowb
     /* 1304E8 00230368 2D580000 */   daddu     $t3, $zero, $zero
     /* 1304EC 0023036C 0042023C */  lui        $v0, (0x42000000 >> 16)
     /* 1304F0 00230370 4001A627 */  addiu      $a2, $sp, 0x140
@@ -1227,7 +1227,7 @@ glabel PreRender__7CEntityFv
     /* 130CEC 00230B6C 0800A0FF */  sd         $zero, 0x8($sp)
     /* 130CF0 00230B70 2D480001 */  daddu      $t1, $t0, $zero
     /* 130CF4 00230B74 1401858F */  lw         $a1, %gp_rel(gpShadowPedTex)($gp)
-    /* 130CF8 00230B78 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
+    /* 130CF8 00230B78 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CCutsceneShadowb
     /* 130CFC 00230B7C 2D500001 */   daddu     $t2, $t0, $zero
     /* 130D00 00230B80 67000010 */  b          .L00230D20
     /* 130D04 00230B84 00000000 */   nop
@@ -1330,7 +1330,7 @@ glabel PreRender__7CEntityFv
     /* 130E68 00230CE8 0800A0FF */  sd         $zero, 0x8($sp)
     /* 130E6C 00230CEC 00888244 */  mtc1       $v0, $f17
     /* 130E70 00230CF0 1401858F */  lw         $a1, %gp_rel(gpShadowPedTex)($gp)
-    /* 130E74 00230CF4 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
+    /* 130E74 00230CF4 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CCutsceneShadowb
     /* 130E78 00230CF8 866B0046 */   mov.s     $f14, $f13
     /* 130E7C 00230CFC 08000010 */  b          .L00230D20
     /* 130E80 00230D00 00000000 */   nop
