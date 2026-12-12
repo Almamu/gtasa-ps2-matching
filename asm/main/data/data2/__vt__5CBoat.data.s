@@ -33,7 +33,7 @@ dlabel __vt__5CBoat
     /* 55BB0C 0065B98C C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
     /* 55BB10 0065B990 20D62500 */ .word ProcessEntityCollision__9CPhysicalFP7CEntityP9CColPoint
     /* 55BB14 0065B994 30221600 */ .word ProcessControlCollisionCheck__8CVehicleFb
-    /* 55BB18 0065B998 80021600 */ .word func_00160280
+    /* 55BB18 0065B998 80021600 */ .word ProcessControlInputs__5CBoatFUc
     /* 55BB1C 0065B99C 80F11500 */ .word GetComponentWorldPosition__5CBoatFiR7CVector
     /* 55BB20 0065B9A0 E0F11500 */ .word IsComponentPresent__5CBoatCFi
     /* 55BB24 0065B9A4 40221600 */ .word OpenDoor__8CVehicleFP4CPedi6eDoorsfb
