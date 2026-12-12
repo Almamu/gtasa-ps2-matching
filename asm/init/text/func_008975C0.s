@@ -291,11 +291,11 @@ glabel func_008975C0
     /* A094 00897A14 02000524 */  addiu      $a1, $zero, 0x2
     /* A098 00897A18 E4560E0C */  jal        func_00395B90
     /* A09C 00897A1C 384EC624 */   addiu     $a2, $a2, %lo(func_00394E38)
-    /* A0A0 00897A20 5900063C */  lui        $a2, %hi(func_0058CB10)
+    /* A0A0 00897A20 5900063C */  lui        $a2, %hi(PS2SpriteCornersInstance__FP17PS2SpriteMeshDataPPv)
     /* A0A4 00897A24 2D200002 */  daddu      $a0, $s0, $zero
     /* A0A8 00897A28 03000524 */  addiu      $a1, $zero, 0x3
     /* A0AC 00897A2C E4560E0C */  jal        func_00395B90
-    /* A0B0 00897A30 10CBC624 */   addiu     $a2, $a2, %lo(func_0058CB10)
+    /* A0B0 00897A30 10CBC624 */   addiu     $a2, $a2, %lo(PS2SpriteCornersInstance__FP17PS2SpriteMeshDataPPv)
     /* A0B4 00897A34 5900063C */  lui        $a2, %hi(func_0058CD40)
     /* A0B8 00897A38 2D200002 */  daddu      $a0, $s0, $zero
     /* A0BC 00897A3C 04000524 */  addiu      $a1, $zero, 0x4

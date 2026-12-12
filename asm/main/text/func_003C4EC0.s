@@ -49,7 +49,7 @@ glabel func_003C4EC0
   jlabel .L003C4F48
     /* 2C50C8 003C4F48 10002426 */  addiu      $a0, $s1, 0x10
     /* 2C50CC 003C4F4C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2C50D0 003C4F50 9C38160C */  jal        func_0058E270
+    /* 2C50D0 003C4F50 9C38160C */  jal        PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag
     /* 2C50D4 003C4F54 2D300000 */   daddu     $a2, $zero, $zero
     /* 2C50D8 003C4F58 31000010 */  b          .L003C5020
     /* 2C50DC 003C4F5C 00000000 */   nop
@@ -75,7 +75,7 @@ glabel func_003C4EC0
     /* 2C5120 003C4FA0 10002426 */  addiu      $a0, $s1, 0x10
     /* 2C5124 003C4FA4 2D280002 */  daddu      $a1, $s0, $zero
     /* 2C5128 003C4FA8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2C512C 003C4FAC A435160C */  jal        func_0058D690
+    /* 2C512C 003C4FAC A435160C */  jal        PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi
     /* 2C5130 003C4FB0 2D380000 */   daddu     $a3, $zero, $zero
     /* 2C5134 003C4FB4 1A000010 */  b          .L003C5020
     /* 2C5138 003C4FB8 00000000 */   nop
@@ -91,7 +91,7 @@ glabel func_003C4EC0
     /* 2C5158 003C4FD8 10002426 */  addiu      $a0, $s1, 0x10
     /* 2C515C 003C4FDC 2D280002 */  daddu      $a1, $s0, $zero
     /* 2C5160 003C4FE0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2C5164 003C4FE4 A435160C */  jal        func_0058D690
+    /* 2C5164 003C4FE4 A435160C */  jal        PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi
     /* 2C5168 003C4FE8 01000724 */   addiu     $a3, $zero, 0x1
     /* 2C516C 003C4FEC 0C000010 */  b          .L003C5020
     /* 2C5170 003C4FF0 00000000 */   nop

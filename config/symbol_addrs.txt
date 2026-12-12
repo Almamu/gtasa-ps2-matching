@@ -414,6 +414,12 @@ Init__22CInformGroupEventQueueFv = 0x003DEBE0; // type:func
 AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed = 0x003E7740; // type:func
 AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup = 0x003E9940; // type:func
 
+// The PS2 sprite-buffer draw and instancing routines.
+PS2SpriteInstance__FP17PS2SpriteMeshDataPPv = 0x0058D790; // type:func (invented name)
+PS2SpriteCornersInstance__FP17PS2SpriteMeshDataPPv = 0x0058CB10; // type:func (invented name)
+PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag = 0x0058E270; // type:func (invented name)
+PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi = 0x0058D690; // type:func (invented name)
+
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
