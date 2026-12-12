@@ -109,8 +109,9 @@ PS2SpriteCorners *PS2SpriteBuffer::ReserveCorners(RwInt32 requested)
 }
 
 extern PS2SpriteBuffer gPS2SpriteBuffer;
-// InitPS2SpriteBuffer saves the screen depth for overlay sprites at 0x3C4EB0.
+// The PS2 sprite buffer caches the near and far screen depths at 0x003C4EB0.
 extern RwReal D_0066C480;
+extern RwReal D_0066C47C;
 extern "C" float sinf(float angle);
 extern "C" float cosf(float angle);
 
@@ -214,6 +215,17 @@ RwInt32 PS2SpriteBuffer::Flush()
         count = 0;
     }
     return flushed;
+}
+
+void FlushPS2SpriteBuffer()
+{
+    gPS2SpriteBuffer.Flush();
+}
+
+void InitPS2SpriteBuffer()
+{
+    D_0066C480 = RwIm2DGetNearScreenZ();
+    D_0066C47C = RwIm2DGetFarScreenZ();
 }
 
 // These five submitter names are inferred from the data written to the sprite buffer.
