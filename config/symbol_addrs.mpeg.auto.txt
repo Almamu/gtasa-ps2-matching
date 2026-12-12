@@ -20,3 +20,7 @@ sceGifPkReset = 0x0088DA10; // type:func
 sceGifPkReserve = 0x0088DC00; // type:func
 sceGifPkOpenGifTag = 0x0088DC18; // type:func
 sceGifPkAddGsAD = 0x0088DCD8; // type:func
+_sceMpegAlalcInit = 0x008948A8; // type:func
+_sceMpegAlalcAlloc = 0x008948E0; // type:func
+_sceMpegAlalcReset = 0x00894950; // type:func
+func_00898CA0 = 0x00898CA0; // type:func

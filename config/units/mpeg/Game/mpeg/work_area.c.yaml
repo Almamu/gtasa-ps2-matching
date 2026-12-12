@@ -1,0 +1,11 @@
+src: src/Game/mpeg/work_area.c
+compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
+matched:
+- _sceMpegAlalcAlloc
+- _sceMpegAlalcFree
+- _sceMpegAlalcInit
+- _sceMpegAlalcReset
+- _sceMpegAlalcSetDynamic
+constants:
+  workAreaTooSmall: 0x0089D808
