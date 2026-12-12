@@ -57,8 +57,9 @@ RwBool InitialiseVehicleRendererPS2Texture()
     return TRUE;
 }
 
-extern "C" void func_003C8FF0(RpMaterial *, RwTexture *);
-extern "C" void func_003C9000(RpMaterial *, RwTexture *);
+// Wrapper names inferred from the calls at 0x003C8FF0 and 0x003C9000.
+void SetVehicleEnvironmentTexture(RpMaterial *pMaterial, RwTexture *pTexture);
+void SetVehicleSpecularTexture(RpMaterial *pMaterial, RwTexture *pTexture);
 extern "C" RwBool func_00507F10(RpMaterial *);
 extern "C" void func_003AAEE0(RpMaterial *);
 
@@ -67,8 +68,8 @@ RpMaterial *VehicleRendererPS2MaterialSetupCB(RpMaterial *pMaterial, void *data)
 {
     if (RpMatFXMaterialGetEffects(pMaterial) == rpMATFXEFFECTENVMAP)
     {
-        func_003C8FF0(pMaterial, NULL);
-        func_003C9000(pMaterial, NULL);
+        SetVehicleEnvironmentTexture(pMaterial, NULL);
+        SetVehicleSpecularTexture(pMaterial, NULL);
         if (!func_00507F10(pMaterial))
             CVehiclePipelinePS2::CustomPipeMaterialSetup(pMaterial);
 
@@ -105,4 +106,14 @@ RpAtomic *CVehicleRendererPS2::AtomicSetup(RpAtomic *pAtomic, void *data)
     CVehiclePipelinePS2::CustomPipeAtomicSetup(pAtomic);
     RpGeometryForAllMaterials(RpAtomicGetGeometry(pAtomic), VehicleRendererPS2MaterialSetupCB, NULL);
     return pAtomic;
+}
+
+void SetVehicleEnvironmentTexture(RpMaterial *pMaterial, RwTexture *pTexture)
+{
+    CCustomCarEnvMapPipeline::SetFxEnvTexture(pMaterial, pTexture);
+}
+
+void SetVehicleSpecularTexture(RpMaterial *pMaterial, RwTexture *pTexture)
+{
+    CCustomCarEnvMapPipeline::SetFxSpecTexture(pMaterial, pTexture);
 }

@@ -308,6 +308,11 @@ SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func
 // VehicleRendererPS2.cpp's (called by name in Android's code); too short to find unnamed
 PreRenderUpdate__14CCarFXRendererFv = 0x003C8D10; // type:func
 
+// Vehicle shader texture wrappers and the specular setter they call. Wrapper names inferred.
+SetVehicleEnvironmentTexture__FP10RpMaterialP9RwTexture = 0x003C8FF0; // type:func
+SetVehicleSpecularTexture__FP10RpMaterialP9RwTexture = 0x003C9000; // type:func
+SetFxSpecTexture__24CCustomCarEnvMapPipelineFP10RpMaterialP9RwTexture = 0x00507DF0; // type:func
+
 // Sets ADC flags in the car mesh vertex stream. Name invented.
 SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func
 
