@@ -916,6 +916,8 @@ void CCoronas::DoSunAndMoon()
 }
 
 // PC's has a static shadow for each light with a shadow size, which Android's lacks
+// The position transform inlines the RwV3d copy at 0x0029A28C.
+#pragma inline_depth(4)
 void CEntity::ProcessLightsForEntity()
 {
     Int32 C;
@@ -973,8 +975,8 @@ void CEntity::ProcessLightsForEntity()
             }
             else if ((pEffect->attr.l.m_flags & LIGHT_FLAG_AT_NIGHT) && TimeFade > 0.0f)
             {
-                ApplyLight = true;
                 LightFade = TimeFade;
+                ApplyLight = true;
             }
 
             if (pEffect->attr.l.m_flashiness == FL_RANDOM_OVERRIDE_IF_WET)
@@ -1064,7 +1066,7 @@ void CEntity::ProcessLightsForEntity()
                         CObject *pObj = (CObject *)this;
                         if (pObj->m_nObjectFlags.bTrainNearby)
                         {
-                            if ((CTimer::GetTimeInMilliseconds() >> 10) & 1)
+                            if (CTimer::GetTimeInMilliseconds() & 1024)
                             {
                                 ApplyOnVersion = true;
                             }
@@ -1148,7 +1150,7 @@ void CEntity::ProcessLightsForEntity()
                 CVector Dir(pEffect->attr.l.m_lightDirX, pEffect->attr.l.m_lightDirY, pEffect->attr.l.m_lightDirZ);
                 CVector DirR = Multiply3x3(GetMatrix(), Dir);
 
-                if (DotProduct(TheCamera.GetPosition() - Pos, DirR) < 0.0f)
+                if (DotProduct(DirR, TheCamera.GetPosition() - Pos) < 0.0f)
                 {
                     ApplyOnVersion = false;
                     UpdateCoors = true;
@@ -1184,19 +1186,12 @@ void CEntity::ProcessLightsForEntity()
                     }
                 }
 
-                float SizeMult = 1.0f;
-                if (GetModelIndex() == MODEL_RCBARON)
-                {
-                    ColourMult *= 1.9f;
-                    SizeMult = 2.0f;
-                }
-
                 ColourMult *= CTimeCycle::GetSpriteBrightness();
 
                 CCoronas::RegisterCorona(
-                    (u_native)this + C, NULL, ColourMult * pEffect->attr.l.m_colour.red,
-                    ColourMult * pEffect->attr.l.m_colour.green, ColourMult * pEffect->attr.l.m_colour.blue,
-                    LightFade * 255.0f, Pos, SizeMult * pEffect->attr.l.m_coronaSize, pEffect->attr.l.m_lodDistance,
+                    (u_native)this + C, NULL, pEffect->attr.l.m_colour.red * ColourMult,
+                    pEffect->attr.l.m_colour.green * ColourMult, pEffect->attr.l.m_colour.blue * ColourMult,
+                    LightFade * 255.0f, Pos, pEffect->attr.l.m_coronaSize, pEffect->attr.l.m_lodDistance,
                     pEffect->attr.l.m_pCoronaTex, pEffect->attr.l.m_lensFlareType, pEffect->attr.l.m_reflectionType,
                     pEffect->attr.l.m_flags & LIGHT_FLAG_CORONA_LOS_CHECK, CCoronas::TRAIL_OFF, 0.0f,
                     (pEffect->attr.l.m_flags & LIGHT_FLAG_CORONA_NEON_FADE) != 0, 0.8f, false,
@@ -1224,12 +1219,12 @@ void CEntity::ProcessLightsForEntity()
                 {
                     if (pEffect->attr.l.m_colour.red || pEffect->attr.l.m_colour.green || pEffect->attr.l.m_colour.blue)
                     {
-                        float ColourMultL = LightFade * ColourMult / 256.0f;
+                        float ColourMultL = ColourMult * LightFade / 256.0f;
                         CPointLights::AddLight(
                             CPointLights::PLTYPE_POINTLIGHT, Pos, CVector(0.0f, 0.0f, 0.0f), pEffect->attr.l.m_size,
-                            ColourMultL * pEffect->attr.l.m_colour.red, ColourMultL * pEffect->attr.l.m_colour.green,
-                            ColourMultL * pEffect->attr.l.m_colour.blue,
-                            (pEffect->attr.l.m_flags >> LIGHT_FLAG_FOG_SHIFT) & LIGHT_FLAG_FOG_MASK, true, NULL);
+                            pEffect->attr.l.m_colour.red * ColourMultL, pEffect->attr.l.m_colour.green * ColourMultL,
+                            pEffect->attr.l.m_colour.blue * ColourMultL,
+                            (pEffect->attr.l.m_flags & (LIGHT_FLAG_FOG_MASK << LIGHT_FLAG_FOG_SHIFT)) >> LIGHT_FLAG_FOG_SHIFT, true, NULL);
                         bFogEffectDone = true;
                     }
                     else
@@ -1274,9 +1269,9 @@ void CEntity::ProcessLightsForEntity()
                     CShadows::StoreStaticShadow(
                         (u_native)this + C, SHAD_TYPE_ADDITIVE, pEffect->attr.l.m_pShadowTex, &Pos,
                         pEffect->attr.l.m_shadowSize, 0.0f, 0.0f, -pEffect->attr.l.m_shadowSize, 128,
-                        pEffect->attr.l.m_colour.red * (float)pEffect->attr.l.m_shadowAlpha * ColourMult / 256.0f,
-                        pEffect->attr.l.m_colour.green * (float)pEffect->attr.l.m_shadowAlpha * ColourMult / 256.0f,
-                        pEffect->attr.l.m_colour.blue * (float)pEffect->attr.l.m_shadowAlpha * ColourMult / 256.0f,
+                        (float)pEffect->attr.l.m_shadowAlpha * (ColourMult * pEffect->attr.l.m_colour.red) / 256.0f,
+                        (float)pEffect->attr.l.m_shadowAlpha * (ColourMult * pEffect->attr.l.m_colour.green) / 256.0f,
+                        (float)pEffect->attr.l.m_shadowAlpha * (ColourMult * pEffect->attr.l.m_colour.blue) / 256.0f,
                         ShadowDepth, 1.0f, STATIC_SHADOW_DEFAULT_DRAW_DIST, false, 0.0f);
                 }
                 else if (ApplyOffVersion)
@@ -1315,9 +1310,9 @@ void CEntity::ProcessLightsForEntity()
                     UInt8 ColourG = DotP * (510 + CTimeCycle::GetSunCoreGreen()) / 3.0f;
                     UInt8 ColourB = DotP * (510 + CTimeCycle::GetSunCoreBlue()) / 3.0f;
 
-                    CCoronas::RegisterCorona((u_native)this + C + ENTITY_LIGHT_SUN_GLARE_CORONA_ID_OFFSET, NULL,
+                    CCoronas::RegisterCorona((u_native)this + ENTITY_LIGHT_SUN_GLARE_CORONA_ID_OFFSET + C, NULL,
                                              ColourR, ColourG, ColourB, 255, Pos,
-                                             CWeather::SunGlare * 0.5f * CMaths::Sqrt(DistToPoint), 120.0f,
+                                             0.5f * CWeather::SunGlare * CMaths::Sqrt(DistToPoint), 120.0f,
                                              CCoronas::CORONATYPE_SHINYSTAR, CCoronas::FLARETYPE_NONE,
                                              CCoronas::CORREFL_NONE, CCoronas::LOSCHECK_OFF, CCoronas::TRAIL_OFF, 0.0f,
                                              false, CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED,
