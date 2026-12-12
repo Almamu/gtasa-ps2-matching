@@ -3359,7 +3359,6 @@ Flush__22CPool_LT_6IplDef_CM_6IplDef_GT_Fv = 0x00301870; // type:func
 GetJustIndex__22CPool_LT_6TxdDef_CM_6TxdDef_GT_FP6TxdDef = 0x003018D0; // type:func
 Delete__22CPool_LT_6TxdDef_CM_6TxdDef_GT_FP6TxdDef = 0x00301900; // type:func
 New__22CPool_LT_6TxdDef_CM_6TxdDef_GT_Fv = 0x00301960; // type:func
-__ct__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_FiPCc = 0x00301A20; // type:func
 Init__12CWaterCannonFv = 0x00301C40; // type:func
 Update_OncePerFrame__12CWaterCannonFs = 0x00301D70; // type:func
 Render__12CWaterCannonFv = 0x00301F50; // type:func

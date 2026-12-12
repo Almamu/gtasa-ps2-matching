@@ -188,6 +188,24 @@ Update__15WaterCreature_cFf = 0x003B6F40; // type:func
 Init__21CAnimBlendAssociationFR27CAnimBlendStaticAssociation = 0x0010A790;
 // every one of its 11 instructions is relocated, so auto-match has no word to find it by
 Initialise__6CWorldFv = 0x0027DE40;
+
+// CEscalator::Update checks free object slots before creating steps.
+GetNoOfUsedSpaces__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv = 0x002665C0; // type:func
+GetNoOfFreeSpaces__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv = 0x002E2B10; // type:func
+// The plane-trail array's element constructor in the fluff static initializer.
+__ct__11CPlaneTrailFv = 0x002E2B40; // type:func
+
+// Pool allocation and flag setup called from CPools::Initialise.
+__ct__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FiPCc = 0x00266B90; // type:func
+SetReference__28CPool_LT_9CBuilding_CM_9CBuilding_GT_Fii = 0x00266C30; // type:func
+SetIsFree__28CPool_LT_9CBuilding_CM_9CBuilding_GT_Fib = 0x00266C60; // type:func
+__ct__22CPool_LT_6CDummy_CM_6CDummy_GT_FiPCc = 0x00266DB0; // type:func
+SetReference__22CPool_LT_6CDummy_CM_6CDummy_GT_Fii = 0x00266E50; // type:func
+SetIsFree__22CPool_LT_6CDummy_CM_6CDummy_GT_Fib = 0x00266E80; // type:func
+__ct__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_FiPCc = 0x00266740; // type:func
+SetReference__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_Fii = 0x002667E0; // type:func
+SetIsFree__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_Fib = 0x00266810; // type:func
+
 // vtables placed by their slots (every slot whose function's address is known holds it), one place each
 __vt__16CWeaponModelInfo = 0x0065C9C0;
 __vt__22CDamageAtomicModelInfo = 0x0065D400;
