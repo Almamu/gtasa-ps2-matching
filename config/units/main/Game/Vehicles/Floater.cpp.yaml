@@ -3,10 +3,12 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CalcBuoyancyForce__9cBuoyancyFP9CPhysicalP7CVectorP7CVector
 - PreCalcSetup__9cBuoyancyFP9CPhysicalf
+- ProcessBuoyancyBoat__9cBuoyancyFP8CVehiclefP7CVectorP7CVectorb
 - ProcessBuoyancy__9cBuoyancyFP9CPhysicalfP7CVectorP7CVector
 - SimpleCalcBuoyancy__9cBuoyancyFP9CPhysical
 - SimpleSumBuoyancyData__9cBuoyancyFR7CVector11tWaterLevel
 constants:
+  ProcessBuoyancyBoat__9cBuoyancyFP8CVehiclefP7CVectorP7CVectorb+0x23c: 0x00664EB4
   SimpleSumBuoyancyData__9cBuoyancyFR7CVector11tWaterLevel+0x0: 0x0066B3F0
   SimpleSumBuoyancyData__9cBuoyancyFR7CVector11tWaterLevel+0x30: 0x0066B3EC
   SimpleSumBuoyancyData__9cBuoyancyFR7CVector11tWaterLevel+0x88: 0x0068AC10

@@ -219,39 +219,42 @@ float CPlantMgr::CalculateWindBending()
     return bending;
 }
 
-static bool _IsLocTriVisible(CPlantLocTri *pLocTri)
+extern "C" RwBool GetSkyRenderState(int32 state, void *value);
+extern "C" RwBool SetSkyRenderState(int32 state, void *value);
+// Inferred name. The INIT plant loader writes the texture rasters at 0x0089c16c and 0x0089c17c.
+extern RwRaster *gGrassSlotRasters[NUM_PLANT_SLOTS];
+static const int32 gsAlphaTestState = 3;
+
+static inline bool _IsLocTriVisible(CPlantLocTri *pLocTri)
 {
-    float radius = pLocTri->m_SphereRadius;
-
-    if (TheCamera.IsSphereVisible(pLocTri->m_Center, radius, &TheCamera.GetInverseMatrix()))
+    // TODO(#548): The standard and mirror checks use the shared VU0 point transform.
+    if (TheCamera.IsSphereVisible(pLocTri->m_Center, pLocTri->m_SphereRadius))
         return true;
-
-    if (TheCamera.m_bMirrorActive && TheCamera.IsSphereVisible(pLocTri->m_Center, radius, &TheCamera.GetMirrorInverseMatrix()))
-        return true;
-
     return false;
 }
 
-// The light is scaled by 255 in each term, which cl factors out: written as one product of the sum, it schedules the third
-// colour's shr after the store of the second
+// The PS2 inlines the standard and mirror frustum checks (0x4895e8 and 0x48975c).
+#pragma push
+#pragma inline_depth(6)
 void CPlantMgr::Render()
 {
-    if (g_fx.GetFxQuality() == FX_QUALITY_LOW)
-        return;
-
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONALWAYS);
+    uint32 alphaTest;
+    GetSkyRenderState(gsAlphaTestState, &alphaTest);
 
     for (int32 slot = 0; slot < NUM_PLANT_SLOTS; slot++)
     {
-        RwTexture **ppTextures = PC_PlantSlotTextureTab[slot];
         CPlantLocTri *pLocTri = m_CloseLocTriListHead[slot];
+        if (pLocTri)
+        {
+            RwRenderStateSet(rwRENDERSTATETEXTURERASTER, gGrassSlotRasters[slot]);
+            RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSWRAP);
+            RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
+        }
         int32 ePlantModelSet = PPPLANTBUF_MODEL_SET0;
 
         switch (slot)
@@ -278,36 +281,45 @@ void CPlantMgr::Render()
 
                 for (int32 n = 0; n < PLANTSURFPROP_NUM_PLANTS; n++)
                 {
-                    CPlantSurfPropPlantData *pPlantData = &pSurfProp->m_PlantData[n];
+                    if (!_IsLocTriVisible(pLocTri))
+                        continue;
 
-                    if (_IsLocTriVisible(pLocTri) && pPlantData->m_nModelID != 0xFFFF)
+                    if (pSurfProp->m_PlantData[n].m_nModelID != 0xFFFF)
                     {
-                        float balance = CCustomBuildingDNPipeline::m_fDNBalanceParam;
                         PPTriPlant plant;
 
                         plant.V1 = pLocTri->m_V1;
                         plant.V2 = pLocTri->m_V2;
                         plant.V3 = pLocTri->m_V3;
-                        plant.model_id = pPlantData->m_nModelID;
-                        plant.num_plants = (pLocTri->m_nMaxNumPlants[n] + 8) & 0xFFF8;
-                        plant.scale.x = pPlantData->m_fScaleXY;
-                        plant.scale.y = pPlantData->m_fScaleZ;
-                        plant.color = pPlantData->m_rgbaColor;
+                        plant.model_id = pSurfProp->m_PlantData[n].m_nModelID;
+                        plant.num_plants = (pLocTri->m_nMaxNumPlants[n] + 8) & ~7;
+                        plant.scale.x = pSurfProp->m_PlantData[n].m_fScaleXY;
+                        plant.scale.y = pSurfProp->m_PlantData[n].m_fScaleZ;
+                        plant.PS2Unknown = pSurfProp->m_PlantData[n].m_textureOffset;
+                        plant.color = pSurfProp->m_PlantData[n].m_rgbaColor;
 
-                        float lightDay = (pLocTri->m_nLighting & 0xF) / 30.0f;
-                        float lightNight = (pLocTri->m_nLighting >> 4) / 30.0f;
-                        uint8 light = lightDay * (1.0f - balance) * 255.0f + lightNight * balance * 255.0f;
-                        plant.color.red = (uint32)plant.color.red * light >> 8;
-                        plant.color.green = (uint32)plant.color.green * light >> 8;
-                        plant.color.blue = (uint32)plant.color.blue * light >> 8;
+                        uint8 light = 255.0f * CColTriangle::CalculateLighting(pLocTri->m_nLighting, 0.5f);
+                        uint16 red = m_AmbientColor.red + (uint16)((uint32)plant.color.red * light >> 8);
+                        uint16 green = m_AmbientColor.green + (uint16)((uint32)plant.color.green * light >> 8);
+                        uint16 blue = m_AmbientColor.blue + (uint16)((uint32)plant.color.blue * light >> 8);
 
-                        plant.intensity = pPlantData->m_nIntensity;
-                        plant.intensity_var = pPlantData->m_nIntensityVar;
+                        if (red > 255)
+                            red = 255;
+                        if (green > 255)
+                            green = 255;
+                        if (blue > 255)
+                            blue = 255;
+                        plant.color.red = red;
+                        plant.color.green = green;
+                        plant.color.blue = blue;
+
+                        plant.intensity = pSurfProp->m_PlantData[n].m_nIntensity;
+                        plant.intensity_var = pSurfProp->m_PlantData[n].m_nIntensityVar;
                         plant.seed = pLocTri->m_Seed[n];
-                        plant.scale_var_xy = pPlantData->m_fScaleVarXY;
-                        plant.scale_var_z = pPlantData->m_fScaleVarZ;
-                        plant.wind_bend_scale = pPlantData->m_fWindBendScale;
-                        plant.wind_bend_var = pPlantData->m_fWindBendVar;
+                        plant.scale_var_xy = pSurfProp->m_PlantData[n].m_fScaleVarXY;
+                        plant.scale_var_z = pSurfProp->m_PlantData[n].m_fScaleVarZ;
+                        plant.wind_bend_scale = pSurfProp->m_PlantData[n].m_fWindBendScale;
+                        plant.wind_bend_var = pSurfProp->m_PlantData[n].m_fWindBendVar;
 
                         CGrassRenderer::AddTriPlant(&plant, ePlantModelSet);
                     }
@@ -320,10 +332,9 @@ void CPlantMgr::Render()
         CGrassRenderer::FlushTriPlantBuffer();
     }
 
+    SetSkyRenderState(gsAlphaTestState, (void *)alphaTest);
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONGREATEREQUAL);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
 }
 
 static inline float _CalcDistanceSqrToEntity(CEntity *pEntity, const CVector &pos)
@@ -346,6 +357,8 @@ static inline float _CalcDistanceSqrToEntity(CEntity *pEntity, const CVector &po
 
     return colDistSqr;
 }
+
+#pragma pop
 
 // The PS2 inlines the complete collision-sphere distance calculation in both passes (0x489c88 and 0x48a1b0).
 #pragma push

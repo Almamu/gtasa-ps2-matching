@@ -290,8 +290,8 @@ inline void cBuoyancy::FindWaterLevel(const CVector &ShipPos, CVector *pWaterLev
     }
 }
 
-void cBuoyancy::FindWaterLevelNorm(const CVector &ShipPos, CVector *pWaterLevelLocation, tWaterLevel *pWaterLevelStatus,
-                                   CVector *pVecNormal)
+inline void cBuoyancy::FindWaterLevelNorm(const CVector &ShipPos, CVector *pWaterLevelLocation,
+                                         tWaterLevel *pWaterLevelStatus, CVector *pVecNormal)
 {
     *pWaterLevelStatus = IN_WATER;
 
@@ -428,6 +428,9 @@ cBuoyancy::~cBuoyancy()
 
 #pragma pop
 
+// The PS2 inlines the complete normal smoothing calculation (0x165408).
+#pragma push
+#pragma inline_depth(6)
 bool cBuoyancy::ProcessBuoyancyBoat(CVehicle *pVehicle, float fBouyConst, CVector *pCentreOfBuoyancy,
                                     CVector *pBuoyancyForce, bool bCollidingWithMap)
 {
@@ -447,9 +450,9 @@ bool cBuoyancy::ProcessBuoyancyBoat(CVehicle *pVehicle, float fBouyConst, CVecto
         float fCurrentVolume = 0.0f;
         float fVolumeMult = 1.0f / ((MaxLimits.z - MinLimits.z) * 9.0f);
 
-        for (x = MinLimits.x, i = 0; i < 3; i++, x += xstep)
+        for (x = MinLimits.x, i = 0; x <= MaxLimits.x; x += xstep, i++)
         {
-            for (j = 0, y = MinLimits.y; j < 3; j++, y += ystep)
+            for (j = 0, y = MinLimits.y; y <= MaxLimits.y; j++, y += ystep)
             {
                 vecWaterLoc.x = x;
                 vecWaterLoc.y = y;
@@ -462,7 +465,7 @@ bool cBuoyancy::ProcessBuoyancyBoat(CVehicle *pVehicle, float fBouyConst, CVecto
 
                 // libGTASA's DWARF lists it before `this`: a function-local static (L665, used on 666)
                 static float MellowNormal = 2.0f;
-                vecWaterNorm = (vecWaterNorm + MellowNormal * CVector(0.0f, 0.0f, 1.0f)) / (MellowNormal + 1.0f);
+                vecWaterNorm = (MellowNormal * CVector(0.0f, 0.0f, 1.0f) + vecWaterNorm) / (1.0f + MellowNormal);
 
                 switch (pVehicle->GetModelIndex())
                 {
@@ -473,12 +476,16 @@ bool cBuoyancy::ProcessBuoyancyBoat(CVehicle *pVehicle, float fBouyConst, CVecto
                 case MODEL_DINGHY:
                     fVolMultiplier = fBoatVolumeDistributionDinghy[j][i];
                     break;
-                case MODEL_SQUALO:
                 case MODEL_SPEEDER:
                 case MODEL_JETMAX:
+                case MODEL_SQUALO:
                 case MODEL_LAUNCH:
                     fVolMultiplier = fBoatVolumeDistributionSpeed[j][i];
                     break;
+                case MODEL_REEFER:
+                case MODEL_SKIMMER:
+                case MODEL_PREDATOR:
+                case MODEL_TROPIC:
                 default:
                     fVolMultiplier = fBoatVolumeDistribution[j][i];
                     break;
@@ -498,7 +505,7 @@ bool cBuoyancy::ProcessBuoyancyBoat(CVehicle *pVehicle, float fBouyConst, CVecto
 
                     pBuoyancyForce->z += fCurrentVolume;
 
-                    if (!bCollidingWithMap)
+                    if (bCollidingWithMap == FALSE)
                         pVehicle->ApplyTurnForce(fCurrentVolume * vecWaterNorm, Multiply3x3(mat, vecWaterLoc));
                 }
             }
@@ -606,3 +613,5 @@ void cBuoyancy::AddSplashParticles(CPhysical *pPhysical, CVector pos1, CVector p
         AudioEngine.ReportWaterSplash(pPhysical, -100.0f, false);
     }
 }
+
+#pragma pop

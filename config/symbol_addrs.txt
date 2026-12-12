@@ -10,6 +10,7 @@ ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 // Water packets use a buffer separate from the sprite buffer.
 AddPS2FlatWaterTriangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC7CVector = 0x003C5340; // type:func (invented name)
 AddPS2FlatWaterRectangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC9CVector2DRC9CVector2D = 0x003C5220; // type:func (invented name)
+AddPS2DetailedWaterRectangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2D = 0x003C5450; // type:func (invented name)
 SetMode__20PS2WaterPacketBufferFi = 0x003C5980; // type:func (invented name)
 Reserve__20PS2WaterPacketBufferFi = 0x003C5880; // type:func (invented name)
 Commit__20PS2WaterPacketBufferFii = 0x003C5A60; // type:func (invented name)
@@ -686,6 +687,19 @@ GetPS2Pipeline = 0x003C1888; // type:func (invented name)
 BuildingDNEnvMapInstanceTest__FP16RxPS2AllPipeData = 0x00529D20; // type:func (invented name)
 BuildingDNEnvMapPostMesh__FP16RxPS2AllPipeData = 0x00529D30; // type:func (invented name)
 BuildingDNEnvMapInstance__FP16RxPS2AllPipeData = 0x00529D50; // type:func (invented name)
+
+// PS2 environment-map pipeline callback table at 0x008A3140
+BuildingEnvMapInstanceTest__FP16RxPS2AllPipeData = 0x0052AFC0; // type:func (invented name)
+BuildingEnvMapPostMesh__FP16RxPS2AllPipeData = 0x0052AFD0; // type:func (invented name)
+BuildingEnvMapInstance__FP16RxPS2AllPipeData = 0x0052AFF0; // type:func (invented name)
+
+// Building material environment-map setup uses these accessors.
+GetBuildingDNEnvMapTexture__FP10RpMaterial = 0x0052AD40; // type:func (invented name)
+BuildingDNEnvMapMaterialSetPipeline__FP10RpMaterial = 0x0052AD70; // type:func (invented name)
+GetBuildingEnvMapTexture__FP10RpMaterial = 0x0052BFB0; // type:func (invented name)
+SetBuildingDNEnvMapTexture__FP10RpMaterialP9RwTexture = 0x0052AC90; // type:func (invented name)
+SetBuildingEnvMapTexture__FP10RpMaterialP9RwTexture = 0x0052BF00; // type:func (invented name)
+GetBuildingEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag = 0x0052ADA0; // type:func (invented name)
 
 // Bridge queries called by the entity light and player updates, respectively.
 ShouldLightsBeFlashing__7CBridgeFv = 0x00322870; // type:func

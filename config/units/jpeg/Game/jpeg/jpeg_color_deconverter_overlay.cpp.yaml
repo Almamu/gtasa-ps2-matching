@@ -1,0 +1,9 @@
+src: src/Game/jpeg/jpeg_color_deconverter_overlay.cpp
+matched:
+- gray_rgb_convert
+- grayscale_convert
+- jinit_color_deconverter
+- null_convert
+- start_pass_dcolor
+- ycc_rgb_convert
+- ycck_cmyk_convert

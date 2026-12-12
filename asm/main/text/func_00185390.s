@@ -343,7 +343,7 @@ glabel RenderQueuedDetailedWaterRectangle__Fiiii7CRenPar7CRenPar7CRenPar7CRenPar
     /* 859EC 0018586C CC00A827 */  addiu      $t0, $sp, 0xCC
     /* 859F0 00185870 B000A927 */  addiu      $t1, $sp, 0xB0
     /* 859F4 00185874 A800AA27 */  addiu      $t2, $sp, 0xA8
-    /* 859F8 00185878 14150F0C */  jal        func_003C5450
+    /* 859F8 00185878 14150F0C */  jal        AddPS2DetailedWaterRectangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2D
     /* 859FC 0018587C A000AB27 */   addiu     $t3, $sp, 0xA0
     /* 85A00 00185880 2000BFDF */  ld         $ra, 0x20($sp)
     /* 85A04 00185884 0800E003 */  jr         $ra

@@ -148,7 +148,7 @@ glabel func_0089E430
     /* 10CA0 0089E620 00000000 */   nop
     /* 10CA4 0089E624 00000000 */  nop
   .L0089E628:
-    /* 10CA8 0089E628 DC5F220C */  jal        func_00897F70
+    /* 10CA8 0089E628 DC5F220C */  jal        jinit_color_deconverter
     /* 10CAC 0089E62C 2D202002 */   daddu     $a0, $s1, $zero
     /* 10CB0 0089E630 B07C220C */  jal        func_0089F2C0
     /* 10CB4 0089E634 2D202002 */   daddu     $a0, $s1, $zero
@@ -197,7 +197,7 @@ glabel func_0089E430
     /* 10D4C 0089E6CC 40002292 */  lbu        $v0, 0x40($s1)
     /* 10D50 0089E6D0 2B280200 */  sltu       $a1, $zero, $v0
   .L0089E6D4:
-    /* 10D54 0089E6D4 6C5E220C */  jal        func_008979B0
+    /* 10D54 0089E6D4 6C5E220C */  jal        jinit_d_coef_controller
     /* 10D58 0089E6D8 00000000 */   nop
     /* 10D5C 0089E6DC 41002292 */  lbu        $v0, 0x41($s1)
     /* 10D60 0089E6E0 03004014 */  bnez       $v0, .L0089E6F0

@@ -97,11 +97,11 @@ bool gbCustomBuildingGeometryHasNormals;
 
 RpMaterial *BuildingDNUVAMaterialSetPipeline(RpMaterial *pMaterial);
 RpMaterial *BuildingUVAMaterialSetPipeline(RpMaterial *pMaterial);
-extern "C" void func_0052AC90(RpMaterial *pMaterial, RwTexture *pTexture);
-extern "C" RwTexture *func_0052AD40(RpMaterial *pMaterial);
-extern "C" RpMaterial *func_0052AD70(RpMaterial *pMaterial);
-extern "C" void func_0052BF00(RpMaterial *pMaterial, RwTexture *pTexture);
-extern "C" RwTexture *func_0052BFB0(RpMaterial *pMaterial);
+void SetBuildingDNEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture);
+RwTexture *GetBuildingDNEnvMapTexture(RpMaterial *pMaterial);
+RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial);
+void SetBuildingEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture);
+RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial);
 extern RxPipeline *D_0066C91C;
 
 // The environment-map material pipeline is used when the geometry supplies normals.
@@ -135,16 +135,16 @@ RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData)
         {
             if (useDayNightPipeline)
             {
-                func_0052AC90(pMaterial, NULL);
-                if (func_0052AD40(pMaterial) && gbCustomBuildingGeometryHasNormals)
-                    func_0052AD70(pMaterial);
+                SetBuildingDNEnvMapTexture(pMaterial, NULL);
+                if (GetBuildingDNEnvMapTexture(pMaterial) && gbCustomBuildingGeometryHasNormals)
+                    BuildingDNEnvMapMaterialSetPipeline(pMaterial);
                 else
                     CCustomBuildingDNPipeline::CustomPipeMaterialSetup(pMaterial);
             }
             else
             {
-                func_0052BF00(pMaterial, NULL);
-                if (func_0052BFB0(pMaterial) && gbCustomBuildingGeometryHasNormals)
+                SetBuildingEnvMapTexture(pMaterial, NULL);
+                if (GetBuildingEnvMapTexture(pMaterial) && gbCustomBuildingGeometryHasNormals)
                     BuildingEnvMapMaterialSetPipeline(pMaterial);
                 else
                     CCustomBuildingPipeline::CustomPipeMaterialSetup(pMaterial);

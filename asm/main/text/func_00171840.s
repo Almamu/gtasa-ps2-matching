@@ -52,7 +52,7 @@ glabel ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb
     /* 71A58 001718D8 2D288002 */  daddu      $a1, $s4, $zero
     /* 71A5C 001718DC F004A627 */  addiu      $a2, $sp, 0x4F0
     /* 71A60 001718E0 E004A727 */  addiu      $a3, $sp, 0x4E0
-    /* 71A64 001718E4 7494050C */  jal        func_001651D0
+    /* 71A64 001718E4 7494050C */  jal        ProcessBuoyancyBoat__9cBuoyancyFP8CVehiclefP7CVectorP7CVectorb
     /* 71A68 001718E8 2D40A002 */   daddu     $t0, $s5, $zero
     /* 71A6C 001718EC 2A064010 */  beqz       $v0, .L00173198
     /* 71A70 001718F0 00000000 */   nop
