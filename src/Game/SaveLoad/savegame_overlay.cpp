@@ -499,6 +499,10 @@ void CPedSaveStructure::Extract(CPed *pPed)
         pPed->m_pLastEntryExit = NULL;
 }
 
+// Retail inlines both vehicle save-structure helpers into the overlay's vehicle serializers.
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(4)
 void CVehicleSaveStructure::Construct(CVehicle *pVehicle)
 {
     // PC reads the matrix without allocating one
@@ -529,6 +533,8 @@ void CVehicleSaveStructure::Extract(CVehicle *pVehicle)
     pVehicle->m_fBrakePedal = m_fBrakePedal;
     pVehicle->m_nVehicleFlags = m_nVehicleFlags;
 }
+
+#pragma pop
 
 void CPlayerPedDataSaveStructure::Construct(CPlayerPedData *pPlayerPedData)
 {
@@ -744,6 +750,10 @@ bool CPlayerPed::Load()
     PlayerPedDataSaveStructure.Extract(GetPlayerData());
     return true;
 }
+// The automobile serializers inline the vehicle routines and their save-structure helpers.
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(4)
 bool CVehicle::Save()
 {
     // PC sets the size before the structure's made
@@ -780,6 +790,8 @@ bool CAutomobile::Load()
     CGenericGameStorage::LoadDataFromWorkBuffer(&Damage, sizeof(Damage));
     return true;
 }
+
+#pragma pop
 
 bool CStreaming::Save()
 {
