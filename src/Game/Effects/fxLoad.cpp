@@ -864,11 +864,12 @@ bool8 FxEmitterBP_c::Load(s_native fileId, int32 version, FxName32_t *textureInf
 
     ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
     sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-    m_lodStart_ui16 = floatVar * FX_LOD_SCALE;
+    // The PS2 converts both scaled distances to signed integers before storing the low 16 bits (0x0089986C).
+    m_lodStart_ui16 = static_cast<int32>(FX_LOD_SCALE * floatVar);
 
     ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
     sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-    m_lodEnd_ui16 = floatVar * FX_LOD_SCALE;
+    m_lodEnd_ui16 = static_cast<int32>(FX_LOD_SCALE * floatVar);
 
     return true;
 }

@@ -3,6 +3,7 @@ matched:
 - LoadFxSystemBP__11FxManager_cFPci
 - LoadTextures__13FxEmitterBP_cFP10FxName32_ti
 - Load__10FxPrimBP_cFiiP10FxName32_t
+- Load__13FxEmitterBP_cFiiP10FxName32_t
 constants:
   Load__10FxPrimBP_cFiiP10FxName32_t+0xbc: 0x008A2700
 shared:
@@ -23,3 +24,5 @@ shared:
   Load__10FxPrimBP_cFiiP10FxName32_t+0x394: 0x0066A430
   Load__10FxPrimBP_cFiiP10FxName32_t+0x3c0: 0x0066A438
   Load__10FxPrimBP_cFiiP10FxName32_t+0x3ec: 0x0066A440
+  Load__13FxEmitterBP_cFiiP10FxName32_t+0x30: 0x0066A3F0
+  Load__13FxEmitterBP_cFiiP10FxName32_t+0x70: 0x0066A3F8

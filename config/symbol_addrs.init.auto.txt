@@ -29,6 +29,7 @@ Init__33CLinkList_LT_P19CAnimBlendHierarchy_GT_Fi = 0x00896780; // type:func
 LoadFxSystemBP__11FxManager_cFPci = 0x008991D0; // type:func
 Load__12FxSystemBP_cFPcii = 0x00899280; // type:func
 LoadTextures__13FxEmitterBP_cFP10FxName32_ti = 0x008996B0; // type:func
+Load__13FxEmitterBP_cFiiP10FxName32_t = 0x00899810; // type:func
 Load__10FxPrimBP_cFiiP10FxName32_t = 0x008998D0; // type:func
 Load__15FxInfoManager_cFii = 0x00899D20; // type:func
 ReloadConfig__9CPlantMgrFv = 0x0089C380; // type:func
