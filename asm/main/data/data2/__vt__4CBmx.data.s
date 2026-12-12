@@ -55,7 +55,7 @@ dlabel __vt__4CBmx
     /* 55D984 0065D804 30E23D00 */ .word SetUpWheelColModel__4CBmxFP9CColModel
     /* 55D988 0065D808 40E23D00 */ .word BurstTyre__4CBmxFUcb
     /* 55D98C 0065D80C 70E23200 */ .word IsRoomForPedToLeaveCar__5CBikeFUiP7CVector
-    /* 55D990 0065D810 80C23D00 */ .word func_003DC280
+    /* 55D990 0065D810 80C23D00 */ .word ProcessDrivingAnims__4CBmxFP4CPedUc
     /* 55D994 0065D814 00FE3200 */ .word GetRideAnimData__5CBikeFv
     /* 55D998 0065D818 90353200 */ .word SetupSuspensionLines__5CBikeFv
     /* 55D99C 0065D81C 40231600 */ .word AddMovingCollisionSpeed__8CVehicleFR7CVector

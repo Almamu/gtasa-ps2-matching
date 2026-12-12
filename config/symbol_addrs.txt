@@ -4,6 +4,9 @@
 RsTerminate__Fv = 0x0039B7B0; // type:func
 // crt0 (0x100008) clears .sbss/.bss, sets $gp, creates the main thread and heap, then calls main(argc, argv)
 
+// PS2 player group controller input and gang acquaintance responses.
+ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
+
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 exit = 0x0054BAD0; // type:func
@@ -85,9 +88,17 @@ D_00650AB0 = 0x00650AB0;
 // then fill their asm file
 D_00626130 = 0x00626130;
 
+// The per-frame update calls the skidmark state and fade timer update at 0x002434DC.
+Update__10CSkidmarksFv = 0x002D0050; // type:func
+
 // padding before fdlibm's two_over_pi, after CCheat::VehicleCheat's jump table (0x657E80, 12 entries), which then
 // fills its asm file
 D_00657EB0 = 0x00657EB0;
+
+// The BMX hop routine updates the crouch animation and installs the launch callback.
+ProcessBunnyHop__4CBmxFv = 0x003DCDA0; // type:func
+// The BMX rider animation override updates the pedalling and crank animation state.
+ProcessDrivingAnims__4CBmxFP4CPedUc = 0x003DC280; // type:func
 
 // Plant renderer entry points (0x0048C810–0x0048CAF8).
 DrawTriPlants__14CGrassRendererFP10PPTriPlantiPP8RpAtomicP11RwMatrixTag = 0x0048C690; // type:func
@@ -273,14 +284,22 @@ D_0066C1FC = 0x0066C1FC;
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
 
+// RenderWare shutdown and its retail cleanup callees.
+ShutdownRenderWare__5CGameFv = 0x00242AB0; // type:func
+Shutdown__5CFontFv = 0x002A5950; // type:func
+DestroyDebugFont__Fv = 0x00110490; // type:func
+RpWorldRemoveCamera = 0x0038B268; // type:func
+RpWorldDestroy = 0x00388E80; // type:func
+
+// The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
+FinalShutdown__5CGameFv = 0x00242B60; // type:func
+Shutdown__9CTxdStoreFv = 0x00300E30; // type:func
+
 // CPedStats::Shutdown, called at 0x00242B70.
 Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
-
-// The boat input override reads brake, acceleration and steering from the selected pad.
-ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
 // The two inform queues' init calls at 0x001F9608 and 0x001F9610.
 Init__24CInformFriendsEventQueueFv = 0x003DE7B0; // type:func
@@ -289,3 +308,9 @@ Init__22CInformGroupEventQueueFv = 0x003DEBE0; // type:func
 // AffectsPed/AffectsPedGroup slots at 0x00661D5C and 0x0065E800.
 AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed = 0x003E7740; // type:func
 AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup = 0x003E9940; // type:func
+
+// The boat input override reads brake, acceleration and steering from the selected pad.
+ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
+
+// The camera's roof query, called at 0x00222BD0.
+FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func

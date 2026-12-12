@@ -245,7 +245,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 122D44 00222BC4 EF05A427 */  addiu      $a0, $sp, 0x5EF
     /* 122D48 00222BC8 D005ACC7 */  lwc1       $f12, 0x5D0($sp)
     /* 122D4C 00222BCC D405ADC7 */  lwc1       $f13, 0x5D4($sp)
-    /* 122D50 00222BD0 B01B0A0C */  jal        func_00286EC0
+    /* 122D50 00222BD0 B01B0A0C */  jal        FindRoofZFor3DCoord__6CWorldFfffPb
     /* 122D54 00222BD4 810B0046 */   sub.s     $f14, $f1, $f0
     /* 122D58 00222BD8 EF05A293 */  lbu        $v0, 0x5EF($sp)
     /* 122D5C 00222BDC 07004010 */  beqz       $v0, .L00222BFC
@@ -476,7 +476,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1230B8 00222F38 EF05A427 */  addiu      $a0, $sp, 0x5EF
     /* 1230BC 00222F3C D005ACC7 */  lwc1       $f12, 0x5D0($sp)
     /* 1230C0 00222F40 D405ADC7 */  lwc1       $f13, 0x5D4($sp)
-    /* 1230C4 00222F44 B01B0A0C */  jal        func_00286EC0
+    /* 1230C4 00222F44 B01B0A0C */  jal        FindRoofZFor3DCoord__6CWorldFfffPb
     /* 1230C8 00222F48 810B0046 */   sub.s     $f14, $f1, $f0
     /* 1230CC 00222F4C EF05A293 */  lbu        $v0, 0x5EF($sp)
     /* 1230D0 00222F50 07004010 */  beqz       $v0, .L00222F70
@@ -808,7 +808,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1235B8 00223438 EF05A427 */  addiu      $a0, $sp, 0x5EF
     /* 1235BC 0022343C D005ACC7 */  lwc1       $f12, 0x5D0($sp)
     /* 1235C0 00223440 D405ADC7 */  lwc1       $f13, 0x5D4($sp)
-    /* 1235C4 00223444 B01B0A0C */  jal        func_00286EC0
+    /* 1235C4 00223444 B01B0A0C */  jal        FindRoofZFor3DCoord__6CWorldFfffPb
     /* 1235C8 00223448 810B0046 */   sub.s     $f14, $f1, $f0
     /* 1235CC 0022344C EF05A293 */  lbu        $v0, 0x5EF($sp)
     /* 1235D0 00223450 07004010 */  beqz       $v0, .L00223470
@@ -1611,7 +1611,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 124180 00224000 D405ADC7 */  lwc1       $f13, 0x5D4($sp)
     /* 124184 00224004 01080046 */  sub.s      $f0, $f1, $f0
     /* 124188 00224008 D805A0E7 */  swc1       $f0, 0x5D8($sp)
-    /* 12418C 0022400C B01B0A0C */  jal        func_00286EC0
+    /* 12418C 0022400C B01B0A0C */  jal        FindRoofZFor3DCoord__6CWorldFfffPb
     /* 124190 00224010 86030046 */   mov.s     $f14, $f0
     /* 124194 00224014 ED05A393 */  lbu        $v1, 0x5ED($sp)
     /* 124198 00224018 01000224 */  addiu      $v0, $zero, 0x1
@@ -1835,7 +1835,7 @@ glabel TryToStartNewCamMode__7CCameraFi
     /* 1244DC 0022435C D405ADC7 */  lwc1       $f13, 0x5D4($sp)
     /* 1244E0 00224360 01080046 */  sub.s      $f0, $f1, $f0
     /* 1244E4 00224364 D805A0E7 */  swc1       $f0, 0x5D8($sp)
-    /* 1244E8 00224368 B01B0A0C */  jal        func_00286EC0
+    /* 1244E8 00224368 B01B0A0C */  jal        FindRoofZFor3DCoord__6CWorldFfffPb
     /* 1244EC 0022436C 86030046 */   mov.s     $f14, $f0
     /* 1244F0 00224370 EC05A393 */  lbu        $v1, 0x5EC($sp)
     /* 1244F4 00224374 01000224 */  addiu      $v0, $zero, 0x1
