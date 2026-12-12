@@ -12,3 +12,7 @@ matched:
 - _rpMatFXPipelinesDestroy
 - _rpMatFXSetupBumpMapTexture
 - _rpMatFXSetupDualRenderState
+- _rpMatFXSetupEnvMapAlpha
+- _rpMatFXSetupMaterialRenderState
+constants:
+  _rpMatFXSetupMaterialRenderState+0x18: 0x006500A0

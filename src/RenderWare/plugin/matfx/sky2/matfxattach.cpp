@@ -43,7 +43,7 @@ struct MatFXWorldSectorData { RwBool enabled; };
 #define MATFXWORLDSECTORGETDATA(sector) RWPLUGINOFFSET(MatFXWorldSectorData, sector, MatFXWorldSectorDataOffset)
 #define MATFXWORLDSECTORGETCONSTDATA(sector) ((const MatFXWorldSectorData *)(((const RwUInt8 *)(sector)) + MatFXWorldSectorDataOffset))
 
-enum { rwID_MATERIALEFFECTSPLUGIN = 0x120, rwMEMHINTDUR_GLOBAL = 0x40000 };
+enum { rwID_MATERIALEFFECTSPLUGIN = 0x120, rwMEMHINTDUR_GLOBAL = 0x40000, rwMEMHINTDUR_EVENT = 0x30000 };
 
 static void *MatFXClose(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -226,7 +226,7 @@ static RwInt32 MatFXWorldSectorStreamGetSize(const void *object, RwInt32 offsetI
     return 0;
 }
 
-static rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData);
+rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData);
 
 static void *MatFXMaterialDestructor(void *object, RwInt32 offset, RwInt32 size)
 {
@@ -244,59 +244,75 @@ static void *MatFXMaterialDestructor(void *object, RwInt32 offset, RwInt32 size)
     return object;
 }
 
-static rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData)
+extern "C" void _rpMatFXSetupMaterialRenderState(RpMaterial *material);
+RpMaterial *RpMatFXMaterialSetDualBlendModes(RpMaterial *material, RwBlendFunction srcBlendMode,
+                                             RwBlendFunction dstBlendMode);
+
+static inline rpMatFXMaterialData *MatFXMaterialGetData(RpMaterial *material)
 {
-    RwUInt8 pass;
+    rpMatFXMaterialData *materialData;
 
-    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
+    materialData = *MATFXMATERIALGETDATA(material);
+
+    if (materialData == NULL)
     {
-        switch (materialData->data[pass].flag)
-        {
-        case rpMATFXEFFECTNULL:
-            break;
-        case rpMATFXEFFECTBUMPMAP:
-        {
-            MatFXBumpMapData *bumpMapData = &materialData->data[pass].data.bumpMap;
+        materialData = (rpMatFXMaterialData *)RWSRCGLOBAL(memoryAlloc)(MatFXInfo.MaterialData,
+                                                              rwMEMHINTDUR_EVENT | rwID_MATERIALEFFECTSPLUGIN);
+        if (materialData == NULL)
+            return NULL;
 
-            if (bumpMapData->texture)
-                RwTextureDestroy(bumpMapData->texture);
-
-            if (bumpMapData->bumpTexture)
-                RwTextureDestroy(bumpMapData->bumpTexture);
-        }
-        break;
-        case rpMATFXEFFECTENVMAP:
-        {
-            MatFXEnvMapData *envMapData = &materialData->data[pass].data.envMap;
-
-            if (envMapData->texture)
-                RwTextureDestroy(envMapData->texture);
-        }
-        break;
-        case rpMATFXEFFECTDUAL:
-        {
-            MatFXDualData *dualData = &materialData->data[pass].data.dual;
-
-            if (dualData->texture)
-                RwTextureDestroy(dualData->texture);
-        }
-        break;
-        case rpMATFXEFFECTUVTRANSFORM:
-        {
-            MatFXUVAnimData *uvAnimData = &materialData->data[pass].data.uvAnim;
-
-            uvAnimData->baseTransform = NULL;
-            uvAnimData->dualTransform = NULL;
-        }
-        break;
-        default:
-            break;
-        }
+        memset(materialData, 0, sizeof(rpMatFXMaterialData));
+        *MATFXMATERIALGETDATA(material) = materialData;
     }
 
-    memset(materialData, 0, sizeof(rpMatFXMaterialData));
-
     return materialData;
+}
+
+RpMaterial *RpMatFXMaterialSetEffects(RpMaterial *material, RpMatFXMaterialFlags flags)
+{
+    rpMatFXMaterialData *materialData;
+
+    materialData = MatFXMaterialGetData(material);
+    if (materialData == NULL)
+        return NULL;
+
+    if (flags == rpMATFXEFFECTNULL || (materialData->flags != rpMATFXEFFECTNULL && materialData->flags != flags))
+        MatFXMaterialDataClean(materialData);
+
+    materialData->flags = flags;
+
+    switch (flags)
+    {
+    case rpMATFXEFFECTBUMPMAP:
+        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTBUMPMAP;
+        break;
+    case rpMATFXEFFECTENVMAP:
+        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTENVMAP;
+        break;
+    case rpMATFXEFFECTBUMPENVMAP:
+        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTBUMPMAP;
+        materialData->data[rpTHIRDPASS].flag = rpMATFXEFFECTENVMAP;
+        break;
+    case rpMATFXEFFECTDUAL:
+        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTDUAL;
+        RpMatFXMaterialSetDualBlendModes(material, rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
+        break;
+    case rpMATFXEFFECTUVTRANSFORM:
+        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTUVTRANSFORM;
+        break;
+    case rpMATFXEFFECTDUALUVTRANSFORM:
+        materialData->data[rpSECONDPASS].flag = rpMATFXEFFECTUVTRANSFORM;
+        materialData->data[rpTHIRDPASS].flag = rpMATFXEFFECTDUAL;
+        RpMatFXMaterialSetDualBlendModes(material, rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
+        break;
+    case rpMATFXEFFECTNULL:
+    default:
+        break;
+    }
+
+    _rpMatFXSetupMaterialRenderState(material);
+
+    return material;
 }
 
 RwBool RpMatFXPluginAttach(void)

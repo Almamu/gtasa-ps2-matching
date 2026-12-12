@@ -1,6 +1,11 @@
 #include "Game/RwStuff/PS2PDSPipeline.h"
 #include <rpmatfx.h>
 
+#include <eetypes.h>
+#include <libgraph.h>
+
+#include "matfxdata.h"
+
 extern "C" RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
 extern "C" RwTexture *func_00399698(const RwTexture *baseTexture, const RwTexture *effectTexture);
 
@@ -20,8 +25,6 @@ extern "C" RpWorldSector *_rpMatFXPipelineWorldSectorSetup(RpWorldSector *worldS
     worldSector->pipeline = pPipeline;
     return worldSector;
 }
-
-struct MatFXDualData;
 
 extern "C" RwBool _rpMatFXSetupDualRenderState(MatFXDualData *, RwRenderState)
 {
@@ -134,4 +137,73 @@ extern "C" RwBool _rpMatFXPipelinesCreate(void)
 extern "C" RwBool _rpMatFXPipelinesDestroy(void)
 {
     return TRUE;
+}
+
+extern "C" RwInt32 MatFXMaterialDataOffset;
+
+#define MATFXMATERIALGETDATA(material) RWPLUGINOFFSET(rpMatFXMaterialData *, material, MatFXMaterialDataOffset)
+
+static inline u_long MatFXGetEnvMapAlpha(RwBool useFrameBufferAlpha)
+{
+    if (useFrameBufferAlpha)
+        return SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_AD, SCE_GS_ALPHA_CD, 0);
+
+    return SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_FIX, SCE_GS_ALPHA_CD, 0x80);
+}
+
+// 0x0039B060, name inferred.
+extern "C" void _rpMatFXSetupEnvMapAlpha(RpMaterial *material)
+{
+    rpMatFXMaterialData *materialData = *MATFXMATERIALGETDATA(material);
+
+    if (materialData->flags == rpMATFXEFFECTBUMPENVMAP)
+    {
+        materialData->data[rpTHIRDPASS].gsState[0] =
+            MatFXGetEnvMapAlpha(materialData->data[rpTHIRDPASS].data.envMap.useFrameBufferAlpha);
+    }
+    else
+    {
+        materialData->data[rpSECONDPASS].gsState[0] =
+            MatFXGetEnvMapAlpha(materialData->data[rpSECONDPASS].data.envMap.useFrameBufferAlpha);
+    }
+}
+
+// 0x0039AFC8, name inferred.
+extern "C" void _rpMatFXSetupMaterialRenderState(RpMaterial *material)
+{
+    rpMatFXMaterialData *materialData = *MATFXMATERIALGETDATA(material);
+
+    switch (materialData->flags)
+    {
+    case rpMATFXEFFECTBUMPENVMAP:
+        materialData->data[rpTHIRDPASS].gsState[0] =
+            SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_AD, SCE_GS_ALPHA_CD, 0);
+        materialData->data[rpTHIRDPASS].gsState[1] = 0;
+        materialData->data[rpTHIRDPASS].gsState[2] = 0;
+        // Fall through.
+    case rpMATFXEFFECTBUMPMAP:
+        materialData->data[rpSECONDPASS].gsState[0] =
+            SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_AS, SCE_GS_ALPHA_CD, 0x80);
+        materialData->data[rpSECONDPASS].gsState[1] = 0;
+        materialData->data[rpSECONDPASS].gsState[2] = 0;
+        break;
+    case rpMATFXEFFECTENVMAP:
+        materialData->data[rpSECONDPASS].gsState[0] =
+            SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_FIX, SCE_GS_ALPHA_CD, 0x80);
+        materialData->data[rpSECONDPASS].gsState[1] = 0;
+        materialData->data[rpSECONDPASS].gsState[2] = 0;
+        break;
+    case rpMATFXEFFECTDUAL:
+        materialData->data[rpSECONDPASS].gsState[1] = 0x1000000;
+        materialData->data[rpSECONDPASS].gsState[2] = 0;
+        break;
+    case rpMATFXEFFECTDUALUVTRANSFORM:
+        materialData->data[rpTHIRDPASS].gsState[1] = 0x1000000;
+        materialData->data[rpTHIRDPASS].gsState[2] = 0;
+        break;
+    case rpMATFXEFFECTNULL:
+    case rpMATFXEFFECTUVTRANSFORM:
+    default:
+        break;
+    }
 }

@@ -56,7 +56,7 @@ glabel func_003990B8
     /* 2992D8 00399158 6B004010 */  beqz       $v0, .L00399308
     /* 2992DC 0039915C 5000A58F */   lw        $a1, 0x50($sp)
     /* 2992E0 00399160 2D208002 */  daddu      $a0, $s4, $zero
-    /* 2992E4 00399164 0E670E0C */  jal        func_00399C38
+    /* 2992E4 00399164 0E670E0C */  jal        RpMatFXMaterialSetEffects__FP10RpMaterial20RpMatFXMaterialFlags
     /* 2992E8 00399168 2DA80000 */   daddu     $s5, $zero, $zero
     /* 2992EC 0039916C 5400B727 */  addiu      $s7, $sp, 0x54
     /* 2992F0 00399170 2D202002 */  daddu      $a0, $s1, $zero
