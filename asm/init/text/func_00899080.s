@@ -83,7 +83,7 @@ glabel func_00899080
     /* B810 00899190 00000000 */   nop
     /* B814 00899194 00000000 */  nop
   .L00899198:
-    /* B818 00899198 485B0F0C */  jal        func_003D6D20
+    /* B818 00899198 485B0F0C */  jal        CloseFile__Fi
     /* B81C 0089919C 2D204002 */   daddu     $a0, $s2, $zero
     /* B820 008991A0 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* B824 008991A4 00000000 */   nop
