@@ -120,7 +120,7 @@ glabel func_0088E530
     /* D50 0088E6D0 65000010 */  b          .L0088E868
     /* D54 0088E6D4 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E6D8:
-    /* D58 0088E6D8 94ED130C */  jal        func_004FB650
+    /* D58 0088E6D8 94ED130C */  jal        Initialise__18CCustomRoadsignMgrFv
     /* D5C 0088E6DC 00000000 */   nop
     /* D60 0088E6E0 03004014 */  bnez       $v0, .L0088E6F0
     /* D64 0088E6E4 00000000 */   nop
