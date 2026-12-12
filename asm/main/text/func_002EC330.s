@@ -35,7 +35,7 @@ glabel Render__7CCloudsFv
     /* 1EC508 002EC388 00000000 */   nop
     /* 1EC50C 002EC38C DC0E8CC7 */  lwc1       $f12, %gp_rel(CloudRotation__7CClouds)($gp)
     /* 1EC510 002EC390 9AEC140C */  jal        sinf
-    /* 1EC514 002EC394 740A80A3 */   sb        $zero, %gp_rel(D_0066BC64)($gp)
+    /* 1EC514 002EC394 740A80A3 */   sb        $zero, %gp_rel(SunBlockedByClouds__8CCoronas)($gp)
     /* 1EC518 002EC398 CEEB140C */  jal        cosf
     /* 1EC51C 002EC39C DC0E8CC7 */   lwc1      $f12, %gp_rel(CloudRotation__7CClouds)($gp)
     /* 1EC520 002EC3A0 8200013C */  lui        $at, %hi(D_008250D0)
