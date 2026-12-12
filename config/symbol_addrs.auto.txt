@@ -11501,6 +11501,7 @@ AmbientLightColourForFrame_PedsCarsAndObjects = 0x006795A0;
 DirectionalLightColourForFrame = 0x006795B0;
 LightStrengths = 0x006795E0;
 asShadowsStored__8CShadows = 0x0067A380;
+aPolyBunches__8CShadows = 0x0067AD40;
 aStaticShadows__8CShadows = 0x00683F80;
 aPermanentShadows__8CShadows = 0x00684B80;
 ms_colModelCache__10CCollision = 0x00685C70;
