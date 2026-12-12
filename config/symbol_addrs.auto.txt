@@ -3694,6 +3694,7 @@ GetSoundLoadingStatus__16CAEMP3BankLoaderFUsUss = 0x0039B3D0; // type:func
 RsCameraShowRaster__FP8RwCamera = 0x0039B420; // type:func
 RsCameraBeginUpdate__FP8RwCamera = 0x0039B430; // type:func
 RsRwTerminate__Fv = 0x0039B5D0; // type:func
+RsRwInitialize__FPv = 0x0039B600; // type:func
 RsInitialize__Fv = 0x0039B7C0; // type:func
 destroyTexture__FP9RwTexturePv = 0x0039B850; // type:func
 RwTexDictionaryGtaStreamRead__FP8RwStream = 0x0039B870; // type:func
