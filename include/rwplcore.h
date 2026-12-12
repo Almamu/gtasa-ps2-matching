@@ -266,6 +266,18 @@ typedef struct RwDevice
     void *fpIm3DRenderPrimitive;
     void *fpIm3DRenderIndexedPrimitive;
 } RwDevice;
+typedef struct RwMetrics RwMetrics;
+
+typedef enum RwEngineStatus
+{
+    rwENGINESTATUSIDLE = 0,
+    rwENGINESTATUSINITED = 1,
+    rwENGINESTATUSOPENED = 2,
+    rwENGINESTATUSSTARTED = 3,
+    rwENGINESTATUSFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+} RwEngineStatus;
+
+/* The initial engine registry at 0x006002A0 reserves 0x158 bytes before registered extensions. */
 struct RwGlobals
 {
     void *curCamera;
@@ -283,6 +295,9 @@ struct RwGlobals
        allocation) */
     void *(*memoryAlloc)(RwFreeList *freelist, RwUInt32 hint);
     RwFreeList *(*memoryFree)(RwFreeList *freelist, void *pMem);
+    RwMetrics *metrics;
+    RwEngineStatus engineStatus;
+    RwUInt32 resArenaInitSize;
 };
 /* the PS2 build's globals are a static struct (8250b0: RwTexDictionaryGtaStreamRead1's native texture read calls
    through 825160, stdFunc[rwSTANDARDNATIVETEXTUREREAD], directly), not the PC's allocated RwEngineInstance */
