@@ -58,7 +58,7 @@ glabel func_00506DE0
     /* 40700C 00506E8C 00000000 */  nop
   .L00506E90:
     /* 407010 00506E90 4000838E */  lw         $v1, 0x40($s4)
-    /* 407014 00506E94 CC09828F */  lw         $v0, %gp_rel(D_0066BBBC)($gp)
+    /* 407014 00506E94 CC09828F */  lw         $v0, %gp_rel(ms_pLightsTexture__17CVehicleModelInfo)($gp)
     /* 407018 00506E98 27006214 */  bne        $v1, $v0, .L00506F38
     /* 40701C 00506E9C FFAF0234 */   ori       $v0, $zero, 0xAFFF
     /* 407020 00506EA0 0300A214 */  bne        $a1, $v0, .L00506EB0
@@ -97,7 +97,7 @@ glabel func_00506DE0
     /* 407094 00506F14 00004290 */  lbu        $v0, 0x0($v0)
     /* 407098 00506F18 2D004010 */  beqz       $v0, .L00506FD0
     /* 40709C 00506F1C 00000000 */   nop
-    /* 4070A0 00506F20 D009838F */  lw         $v1, %gp_rel(D_0066BBC0)($gp)
+    /* 4070A0 00506F20 D009838F */  lw         $v1, %gp_rel(ms_pLightsOnTexture__17CVehicleModelInfo)($gp)
     /* 4070A4 00506F24 6000023C */  lui        $v0, %hi(D_005FBCF0)
     /* 4070A8 00506F28 F0BC4224 */  addiu      $v0, $v0, %lo(D_005FBCF0)
     /* 4070AC 00506F2C 400083AE */  sw         $v1, 0x40($s4)
@@ -182,7 +182,7 @@ glabel func_00506DE0
     /* 4071D0 00507050 2D280000 */   daddu     $a1, $zero, $zero
     /* 4071D4 00507054 0000248E */  lw         $a0, 0x0($s1)
     /* 4071D8 00507058 DC01A527 */  addiu      $a1, $sp, 0x1DC
-    /* 4071DC 0050705C F8A50D0C */  jal        func_003697E0
+    /* 4071DC 0050705C F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
     /* 4071E0 00507060 D801A627 */   addiu     $a2, $sp, 0x1D8
     /* 4071E4 00507064 DC01A39F */  lwu        $v1, 0x1DC($sp)
     /* 4071E8 00507068 D801A29F */  lwu        $v0, 0x1D8($sp)
@@ -264,7 +264,7 @@ glabel func_00506DE0
     /* 40730C 0050718C 01000524 */   addiu     $a1, $zero, 0x1
     /* 407310 00507190 0000048E */  lw         $a0, 0x0($s0)
     /* 407314 00507194 DC01A527 */  addiu      $a1, $sp, 0x1DC
-    /* 407318 00507198 F8A50D0C */  jal        func_003697E0
+    /* 407318 00507198 F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
     /* 40731C 0050719C D801A627 */   addiu     $a2, $sp, 0x1D8
     /* 407320 005071A0 DC01A39F */  lwu        $v1, 0x1DC($sp)
     /* 407324 005071A4 D801A29F */  lwu        $v0, 0x1D8($sp)
@@ -295,7 +295,7 @@ glabel func_00506DE0
     /* 407380 00507200 01000524 */   addiu     $a1, $zero, 0x1
     /* 407384 00507204 0000A48E */  lw         $a0, 0x0($s5)
     /* 407388 00507208 DC01A527 */  addiu      $a1, $sp, 0x1DC
-    /* 40738C 0050720C F8A50D0C */  jal        func_003697E0
+    /* 40738C 0050720C F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
     /* 407390 00507210 D801A627 */   addiu     $a2, $sp, 0x1D8
     /* 407394 00507214 DC01A39F */  lwu        $v1, 0x1DC($sp)
     /* 407398 00507218 D801A29F */  lwu        $v0, 0x1D8($sp)

@@ -90,7 +90,7 @@ glabel sceSifInitCmd
     /* 43E9A8 0053E828 100091AC */  sw         $s1, 0x10($a0)
     /* 43E9AC 0053E82C 6C16150C */  jal        func_005459B0
     /* 43E9B0 0053E830 040091AC */   sw        $s1, 0x4($a0)
-    /* 43E9B4 0053E834 C8EE140C */  jal        func_0053BB20
+    /* 43E9B4 0053E834 C8EE140C */  jal        FlushCache
     /* 43E9B8 0053E838 2D200000 */   daddu     $a0, $zero, $zero
     /* 43E9BC 0053E83C 0010023C */  lui        $v0, (0x1000E010 >> 16)
     /* 43E9C0 0053E840 10E04234 */  ori        $v0, $v0, (0x1000E010 & 0xFFFF)

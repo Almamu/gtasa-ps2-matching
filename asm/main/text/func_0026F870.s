@@ -132,7 +132,7 @@ glabel func_0026F870
     /* 16FB9C 0026FA1C 00000000 */   nop
     /* 16FBA0 0026FA20 74FD0B0C */  jal        nullsub_428__Fv
     /* 16FBA4 0026FA24 00000000 */   nop
-    /* 16FBA8 0026FA28 E071040C */  jal        func_0011C780
+    /* 16FBA8 0026FA28 E071040C */  jal        RenderExtraPlayerShadows__8CShadowsFv
     /* 16FBAC 0026FA2C 00000000 */   nop
     /* 16FBB0 0026FA30 1000BFDF */  ld         $ra, 0x10($sp)
     /* 16FBB4 0026FA34 0000B07B */  lq         $s0, 0x0($sp)

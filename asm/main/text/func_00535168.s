@@ -67,7 +67,7 @@ glabel func_00535168
     /* 4353B4 00535234 E0FF1026 */  addiu      $s0, $s0, -0x20
     /* 4353B8 00535238 2D200000 */  daddu      $a0, $zero, $zero
     /* 4353BC 0053523C 100030AE */  sw         $s0, 0x10($s1)
-    /* 4353C0 00535240 C8EE140C */  jal        func_0053BB20
+    /* 4353C0 00535240 C8EE140C */  jal        FlushCache
     /* 4353C4 00535244 3F0000A2 */   sb        $zero, 0x3F($s0)
     /* 4353C8 00535248 8700093C */  lui        $t1, %hi(D_0086D780)
     /* 4353CC 0053524C 53000B3C */  lui        $t3, %hi(func_00533EE8)

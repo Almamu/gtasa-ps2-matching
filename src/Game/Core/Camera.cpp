@@ -3101,11 +3101,14 @@ void CCam::Process_Rocket(const CVector &ThisCamsTarget, float TargetOrientation
         if (fStickY < 0.0f)
             fSignY = -1.0f;
 
+        float fTimeStep = CTimer::GetTimeStep();
         float StickBetaOffset = 0.0571428575f * (FOV / CAM_LOOK_RATE_FOV) *
-                                (fSignX * (fStickX / 100.0f * fStickX / 100.0f)) * CTimer::GetTimeStep();
+                                (fSignX * (fStickX / 100.0f * fStickX / 100.0f));
+        StickBetaOffset *= fTimeStep;
         float StickAlphaOffset = 0.0714285746f * (FOV / CAM_LOOK_RATE_FOV) *
-                                 (fSignY * (fStickY / 150.0f * fStickY / 150.0f)) * CTimer::GetTimeStep();
+                                 (fSignY * (fStickY / 150.0f * fStickY / 150.0f));
         Beta += StickBetaOffset;
+        StickAlphaOffset *= fTimeStep;
         Alpha += StickAlphaOffset;
         ClipBeta();
 
@@ -3186,11 +3189,11 @@ void CCam::Process_Rocket(const CVector &ThisCamsTarget, float TargetOrientation
             }
             else
             {
+                gCrossHair[0].m_bLockedOn = false;
                 gCrossHair[0].m_red = 255;
                 gCrossHair[0].m_green = 255;
                 gCrossHair[0].m_blue = 255;
                 gCrossHair[0].clearTargetTimer = 0;
-                gCrossHair[0].m_bLockedOn = false;
             }
 
             pPlayerPedData->m_LastHSMissileTarget = pTargetEntity;
@@ -10149,6 +10152,12 @@ bool CCamera::CameraColDetAndReact(CVector *pSource, CVector *pVecTargetCoords)
     return bCollided;
 }
 
+// Process leaves the trend vector constructor out of line (0x002021C0).
+#pragma inline_depth(6)
+
+// The multiplier loaded at 0x00201E5C. Name inferred from its use.
+static float fSpeedVarSmoothing = 0.895f;
+
 void CCam::Process()
 {
     gIdleCam.IdleCamGeneralProcess();
@@ -10162,6 +10171,7 @@ void CCam::Process()
 
     if (CamTargetEntity == NULL)
     {
+        TIDYREF(CamTargetEntity, &CamTargetEntity);
         CamTargetEntity = TheCamera.pTargetEntity;
         REGREF(CamTargetEntity, &CamTargetEntity);
     }
@@ -10186,12 +10196,11 @@ void CCam::Process()
         {
             ThisCamsTarget = CamTargetEntity->GetPosition();
 
-            if (CamTargetEntity->GetMatrix().GetForward().x == 0.0f &&
-                CamTargetEntity->GetMatrix().GetForward().y == 0.0f)
+            if (CamTargetEntity->GetMatrix().xy == 0.0f &&
+                CamTargetEntity->GetMatrix().yy == 0.0f)
                 TargetOrientation = 0.0f;
             else
-                TargetOrientation = CGeneral::GetATanOfXY(CamTargetEntity->GetMatrix().GetForward().x,
-                                                          CamTargetEntity->GetMatrix().GetForward().y);
+                TargetOrientation = CGeneral::GetATanOfXY(CamTargetEntity->GetMatrix().xy, CamTargetEntity->GetMatrix().yy);
 
             CVector TempFront(0.0f, 0.0f, 0.0f);
             TempFront.x = CamTargetEntity->GetMatrix().GetForward().x;
@@ -10216,12 +10225,7 @@ void CCam::Process()
                 SpeedVarDesired = -MIN(0.5f, CMaths::Sqrt(SpeedX * SpeedX + SpeedY * SpeedY) / 1.8f);
             }
 
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
-            // libGTASA's DWARF declares Multiplier with Length (515; const 0, then const 0.895f from
-            // +4dc), and Android's own text has `float Multiplier = 0.0f, Length = 0.0f;` and `Multiplier = 0.895f;
-            // SpeedVar = (1.0f - Multiplier) * SpeedVarDesired + Multiplier * SpeedVar;`. Under cl 13 that form puts
-            // 0.105f ahead of 0.895f in .rdata and swaps the two loads (17 bytes from +2e6), so the literals stay
-            SpeedVar = (1.0f - 0.895f) * SpeedVarDesired + 0.895f * SpeedVar;
+            SpeedVar = (1.0f - fSpeedVarSmoothing) * SpeedVarDesired + fSpeedVarSmoothing * SpeedVar;
 
             if (DirectionWasLooking != LOOKING_FORWARD &&
                 !(CPad::GetPad(0)->GetLookBehindForCar() && !CPad::GetPad(0)->GetLookLeft() &&
@@ -10264,12 +10268,12 @@ void CCam::Process()
                         1.0f - CMaths::Pow(PLAYERPED_TREND_SMOOTHING_CONST_INV, CTimer::GetTimeStep());
 
                     vecNewPosEstimate =
-                        fTimeScaledLevelSmooth * vecTargetPedPos +
-                        (1.0f - fTimeScaledLevelSmooth) * (vecPedPosEst + vecPedPosTrend * CTimer::GetTimeStep());
+                        vecTargetPedPos * fTimeScaledLevelSmooth +
+                        (vecPedPosEst + vecPedPosTrend * CTimer::GetTimeStep()) * (1.0f - fTimeScaledLevelSmooth);
                     vecNewPosEstimate.z = vecTargetPedPos.z;
 
                     vecNewTrendEstimate = fTimeScaledTrendSmooth * (vecNewPosEstimate - vecPedPosEst) /
-                                              CMaths::Max(1.0f, CTimer::GetTimeStep()) +
+                                              CTimer::GetTimeStep() +
                                           (1.0f - fTimeScaledTrendSmooth) * vecPedPosTrend;
                     vecNewTrendEstimate.z = 0.0f;
                 }
@@ -10284,12 +10288,11 @@ void CCam::Process()
                 ThisCamsTarget = CamTargetEntity->GetPosition();
             }
 
-            if (CamTargetEntity->GetMatrix().GetForward().x == 0.0f &&
-                CamTargetEntity->GetMatrix().GetForward().y == 0.0f)
+            if (CamTargetEntity->GetMatrix().xy == 0.0f &&
+                CamTargetEntity->GetMatrix().yy == 0.0f)
                 TargetOrientation = 0.0f;
             else
-                TargetOrientation = CGeneral::GetATanOfXY(CamTargetEntity->GetMatrix().GetForward().x,
-                                                          CamTargetEntity->GetMatrix().GetForward().y);
+                TargetOrientation = CGeneral::GetATanOfXY(CamTargetEntity->GetMatrix().xy, CamTargetEntity->GetMatrix().yy);
 
             SpeedVarDesired = 0.0f;
             SpeedVar = 0.0f;
@@ -10312,8 +10315,9 @@ void CCam::Process()
             CamTargetEntity->GetIsTypeVehicle())
         {
             bool bIgnoreLeftRight =
-                CamTargetEntity && (((CVehicle *)CamTargetEntity)->GetVehicleAppearance() == APR_HELI ||
-                                    ((CVehicle *)CamTargetEntity)->GetVehicleAppearance() == APR_PLANE);
+                CamTargetEntity && CamTargetEntity->GetIsTypeVehicle() &&
+                (((CVehicle *)CamTargetEntity)->GetVehicleAppearance() == APR_HELI ||
+                 ((CVehicle *)CamTargetEntity)->GetVehicleAppearance() == APR_PLANE);
 
             if (CPad::GetPad(0)->GetLookBehindForCar())
             {
@@ -10397,17 +10401,11 @@ void CCam::Process()
         Process_FollowCar_SA(ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired, false);
         break;
     case MODE_FOLLOWPED:
-    {
-        static bool USE_FOLLOWPED_SA_WITH_MOUSE = true;
-        if (CCamera::m_bUseMouse3rdPerson && !USE_FOLLOWPED_SA_WITH_MOUSE)
-            Process_FollowPedWithMouse(ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired);
-        else
-            Process_FollowPed_SA(ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired, false);
+        Process_FollowPed_SA(ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired, false);
         break;
-    }
-    // a case of its own: cl merges its body with the M16 one below, but the registers of every case after it only
-    // come out as the original's with it here
+    // The retail dispatch shares this path for sniper and camera modes (0x00202998).
     case MODE_SNIPER:
+    case MODE_CAMERA:
         Process_M16_1stPerson(ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired);
         break;
     case MODE_ROCKETLAUNCHER:
@@ -10418,7 +10416,6 @@ void CCam::Process()
         break;
     case MODE_M16_1STPERSON:
     case MODE_HELICANNON_1STPERSON:
-    case MODE_CAMERA:
         Process_M16_1stPerson(ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired);
         break;
     case MODE_AIMWEAPON:
@@ -10457,17 +10454,6 @@ void CCam::Process()
         break;
     case MODE_TWOPLAYER_SEPARATE_CARS_TOPDOWN:
         Process_Cam_TwoPlayer_Separate_Cars_TopDown();
-        break;
-    case MODE_EDITOR:
-        Process_Editor(ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired);
-        break;
-    case MODE_SNIPER_RUNABOUT:
-    case MODE_ROCKETLAUNCHER_RUNABOUT:
-    case MODE_1STPERSON_RUNABOUT:
-    case MODE_M16_1STPERSON_RUNABOUT:
-    case MODE_FIGHT_CAM_RUNABOUT:
-    case MODE_ROCKETLAUNCHER_RUNABOUT_HS:
-        Process_1rstPersonPedOnPC(ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired);
         break;
     case MODE_ARRESTCAM_ONE:
         ProcessArrestCamOne();
@@ -10574,6 +10560,8 @@ bool CCam::LookLeft()
 {
     return LookRight(false);
 }
+
+#pragma inline_depth(8)
 
 bool CCam::LookBehind()
 {
@@ -10792,7 +10780,9 @@ bool CCam::LookRight(bool bIsRight)
 
         CVector CarForward = CamTargetEntity->GetMatrix().GetForward();
         CarForward.Normalise();
-        float CarAngle = CGeneral::GetATanOfXY(CarForward.x, CarForward.y) + Offset * signForLeftRightSwitch;
+        float CarAngle = CGeneral::GetATanOfXY(CarForward.x, CarForward.y);
+        Offset *= signForLeftRightSwitch;
+        CarAngle += Offset;
 
         Source.x = TargetCoors.x + GroundDistance * CMaths::Cos(CarAngle);
         Source.y = TargetCoors.y + GroundDistance * CMaths::Sin(CarAngle);

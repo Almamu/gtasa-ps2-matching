@@ -228,7 +228,7 @@ bool CGenericGameStorage::GenericLoad(bool &bWrongVersion)
             return false;
         }
 
-        if (CGeneral::faststrncmp(tag, ms_BlockTagName, SAVE_BLOCK_TAG_LENGTH) != 0)
+        if (strncmp(tag, ms_BlockTagName, SAVE_BLOCK_TAG_LENGTH) != 0)
         {
             if (block > 0)
                 ReportError((eBlocks)(block - 1), SLERROR_SYNC);
@@ -248,8 +248,13 @@ bool CGenericGameStorage::GenericLoad(bool &bWrongVersion)
             if (!ms_bFailed)
             {
                 simpleVarsToLoad.Extract(versionNum);
-                // PC checks no version: the key is made and thrown away, and bWrongVersion stays false
-                GetCurrentVersionNumber();
+                if (versionNum != GetCurrentVersionNumber())
+                {
+                    simpleVarsCurrent.Extract(versionNum);
+                    CloseFile();
+                    bWrongVersion = true;
+                    return false;
+                }
             }
             break;
         case BLOCK_SCRIPTS:
@@ -459,30 +464,33 @@ void CGenericGameStorage::ReportError(eBlocks block, eSaveLoadError error)
     }
 }
 
+// Retail expands six levels of recursive buffer copying.
+#pragma auto_inline on
+#pragma inline_depth(6)
 bool CGenericGameStorage::SaveDataToWorkBuffer(void *pData, int32 SizeOfData)
 {
     if (ms_bFailed)
         return false;
 
-    if (SizeOfData <= 0)
-        return true;
-
-    if (ms_WorkBufferPos + SizeOfData > SAVE_WORK_BUFFER_SIZE)
+    if (SizeOfData > 0)
     {
-        int32 bufferSpaceLeft = SAVE_WORK_BUFFER_SIZE - ms_WorkBufferPos;
+        if (ms_WorkBufferPos + SizeOfData > SAVE_WORK_BUFFER_SIZE)
+        {
+            int32 bufferSpaceLeft = SAVE_WORK_BUFFER_SIZE - ms_WorkBufferPos;
 
-        if (!SaveDataToWorkBuffer(pData, bufferSpaceLeft))
-            return false;
+            if (!SaveDataToWorkBuffer(pData, bufferSpaceLeft))
+                return false;
 
-        SizeOfData -= bufferSpaceLeft;
-        pData = (uint8 *)pData + bufferSpaceLeft;
+            SizeOfData -= bufferSpaceLeft;
+            pData = (uint8 *)pData + bufferSpaceLeft;
 
-        if (!SaveWorkBuffer(false))
-            return false;
+            if (!SaveWorkBuffer(false))
+                return false;
+        }
+
+        memcpy(&ms_WorkBuffer[ms_WorkBufferPos], pData, SizeOfData);
+        ms_WorkBufferPos += SizeOfData;
     }
-
-    memcpy(&ms_WorkBuffer[ms_WorkBufferPos], pData, SizeOfData);
-    ms_WorkBufferPos += SizeOfData;
 
     return true;
 }
@@ -529,25 +537,25 @@ bool CGenericGameStorage::LoadDataFromWorkBuffer(void *pData, int32 SizeOfData)
     if (ms_bFailed)
         return false;
 
-    if (SizeOfData <= 0)
-        return true;
-
-    if (ms_WorkBufferPos + SizeOfData > ms_WorkBufferSize)
+    if (SizeOfData > 0)
     {
-        int32 bufferSpaceLeft = SAVE_WORK_BUFFER_SIZE - ms_WorkBufferPos;
+        if (ms_WorkBufferPos + SizeOfData > ms_WorkBufferSize)
+        {
+            int32 bufferSpaceLeft = SAVE_WORK_BUFFER_SIZE - ms_WorkBufferPos;
 
-        if (!LoadDataFromWorkBuffer(pData, bufferSpaceLeft))
-            return false;
+            if (!LoadDataFromWorkBuffer(pData, bufferSpaceLeft))
+                return false;
 
-        SizeOfData -= bufferSpaceLeft;
-        pData = (uint8 *)pData + bufferSpaceLeft;
+            SizeOfData -= bufferSpaceLeft;
+            pData = (uint8 *)pData + bufferSpaceLeft;
 
-        if (!LoadWorkBuffer())
-            return false;
+            if (!LoadWorkBuffer())
+                return false;
+        }
+
+        memcpy(pData, &ms_WorkBuffer[ms_WorkBufferPos], SizeOfData);
+        ms_WorkBufferPos += SizeOfData;
     }
-
-    memcpy(pData, &ms_WorkBuffer[ms_WorkBufferPos], SizeOfData);
-    ms_WorkBufferPos += SizeOfData;
 
     return true;
 }

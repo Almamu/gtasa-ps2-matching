@@ -2,6 +2,10 @@
 // the card directory strings: the code refers to SAVE_CARD_DIRECTORY + 1 (D_00899341/D_00899441)
 D_00899340 = 0x00899340;
 D_00899440 = 0x00899440;
+
+// Save loading and the version check in the memory-card overlay.
+GenericLoad__19CGenericGameStorageFRb = 0x0088DDA0; // type:func
+
 // called by main's InitialiseMemoryCard (0x245A50); a single tail jump to McInit, too short to find unnamed
 Init__11CMemoryCardFv = 0x0088F5E0; // type:func
 

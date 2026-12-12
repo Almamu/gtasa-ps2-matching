@@ -81,7 +81,7 @@ glabel sceMcWrite
     /* 4347B8 00534638 8700123C */  lui        $s2, %hi(D_0086D780)
     /* 4347BC 0053463C 5300103C */  lui        $s0, %hi(func_00533EE8)
   .L00534640:
-    /* 4347C0 00534640 C8EE140C */  jal        func_0053BB20
+    /* 4347C0 00534640 C8EE140C */  jal        FlushCache
     /* 4347C4 00534644 2D200000 */   daddu     $a0, $zero, $zero
     /* 4347C8 00534648 C0C18426 */  addiu      $a0, $s4, %lo(D_0086C1C0)
     /* 4347CC 0053464C 40C26726 */  addiu      $a3, $s3, %lo(D_0086C240)

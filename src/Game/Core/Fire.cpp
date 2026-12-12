@@ -237,7 +237,8 @@ CFire *CFireManager::StartFire(CEntity *pBurningEntity, CEntity *pStartedFireEnt
         pBurningPed = (CPed *)pBurningEntity;
         if (pBurningPed->m_pFire)
             return NULL;
-        if (!pBurningPed->IsPedInControl())
+        bool8 bInControl = pBurningPed->IsPedInControl();
+        if (!bInControl)
             return NULL;
         if (pBurningPed->m_nPhysicalFlags.bNotDamagedByFlames)
             return NULL;
@@ -267,9 +268,7 @@ CFire *CFireManager::StartFire(CEntity *pBurningEntity, CEntity *pStartedFireEnt
         {
             pBurningPed = (CPed *)pBurningEntity;
             pBurningPed->m_pFire = pNewFire;
-            if (pBurningPed == FindPlayerPed())
-            {
-            }
+            FindPlayerPed();  // Retail calls this after attaching the fire (0x0029D550).
 
             if (pStartedFireEntity)
             {
@@ -292,15 +291,19 @@ CFire *CFireManager::StartFire(CEntity *pBurningEntity, CEntity *pStartedFireEnt
             pObject->m_pFire = pNewFire;
         }
 
-        CVector vecLocation = pBurningEntity->GetPosition();
+        // Capture the position before changing the fire flags (0x0029D600).
+        const CVector &position = pBurningEntity->GetPosition();
+        const float x = position.x;
+        const float y = position.y;
+        const float z = position.z;
         pNewFire->m_bActive = true;
-        pNewFire->m_bCreatedByScript = false;
         pNewFire->m_bBeingExtinguished = false;
+        pNewFire->m_bCreatedByScript = false;
         pNewFire->m_bFirstGeneration = true;
-        pNewFire->m_vLocation = vecLocation;
+        pNewFire->m_vLocation.Set(x, y, z);
         pNewFire->m_Strength = 1.0f;
 
-        if (pBurningEntity->GetIsTypePed() && ((CPed *)pBurningEntity)->IsPlayer())
+        if (pBurningEntity && pBurningEntity->GetIsTypePed() && ((CPed *)pBurningEntity)->IsPlayer())
             pNewFire->m_nTimeToBurn = CTimer::GetTimeInMilliseconds() + FIRE_PLAYER_BURN_TIME;
         else if (pBurningEntity->GetType() == ENTITY_TYPE_VEHICLE)
             pNewFire->m_nTimeToBurn = CTimer::GetTimeInMilliseconds() + FIRE_VEHICLE_BURN_TIME +
@@ -311,7 +314,8 @@ CFire *CFireManager::StartFire(CEntity *pBurningEntity, CEntity *pStartedFireEnt
 
         TIDYREF(pNewFire->m_pEntityOnFire, (CEntity **)&pNewFire->m_pEntityOnFire);
         pNewFire->m_pEntityOnFire = pBurningEntity;
-        REGREF(pBurningEntity, &pNewFire->m_pEntityOnFire);
+        if (pBurningEntity)
+            REGREF(pNewFire->m_pEntityOnFire, &pNewFire->m_pEntityOnFire);
 
         TIDYREF(pNewFire->m_pEntityStartedFire, (CEntity **)&pNewFire->m_pEntityStartedFire);
         pNewFire->m_pEntityStartedFire = pStartedFireEntity;

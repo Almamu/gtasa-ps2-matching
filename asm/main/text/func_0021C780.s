@@ -218,7 +218,7 @@ glabel func_0021C780
     /* 11CBE4 0021CA64 23104300 */  subu       $v0, $v0, $v1
     /* 11CBE8 0021CA68 C0100200 */  sll        $v0, $v0, 3
     /* 11CBEC 0021CA6C 21102202 */  addu       $v0, $s1, $v0
-    /* 11CBF0 0021CA70 B006080C */  jal        func_00201AC0
+    /* 11CBF0 0021CA70 B006080C */  jal        Process__4CCamFv
     /* 11CBF4 0021CA74 74014424 */   addiu     $a0, $v0, 0x174
     /* 11CBF8 0021CA78 59002392 */  lbu        $v1, 0x59($s1)
     /* 11CBFC 0021CA7C 00A08044 */  mtc1       $zero, $f20
