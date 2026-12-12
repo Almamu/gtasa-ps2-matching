@@ -1,25 +1,51 @@
-#include <rwcore.h>
-
+#include <rwplcore.h>
 #include <string.h>
 
-/* The SDK's rwgrp.obj (rwcore.lib, stamped 48 build 9044) has the same bytes as the game. Android has no rwgrp, so this
-   comes from the asm, with the names from the SDK's header and its object's symbols */
+enum
+{
+    rwCHUNKGROUPMAXNAME = 32,
+    rwCHUNKGROUPVERSION = 1,
+    rwCHUNKHEADERSIZE = 12,
+    rwID_CHUNKGROUPMODULE = 0x412,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwLIBRARYBUILD = 0xFFFF,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwMEMHINTDUR_GLOBAL = 0x40000
+};
+
+typedef struct RwChunkGroup
+{
+    RwChar name[rwCHUNKGROUPMAXNAME + 1];
+} RwChunkGroup;
+
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
+                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
+extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
+extern RwChar *func_0033A3B8(RwChar *string, RwStream *stream);
+extern RwUInt32 _rwStringStreamGetSize(const RwChar *string);
+extern const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
+extern RwUInt32 RwChunkGroupStreamGetSize(const RwChunkGroup *grp);
+
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 /* the module's globals are just its free list */
 #define RWCHUNKGROUPFREELIST (*RWPLUGINOFFSET(RwFreeList *, RwEngineInstance, chunkGroupModule.globalsOffset))
 
-static RwModuleInfo chunkGroupModule;
+extern RwModuleInfo chunkGroupModule;
 
-static RwInt32 _rwChunkGroupFListBlockSize = 16; /* a free list's default block size */
-static RwInt32 _rwChunkGroupFListPreallocBlocks = 1;
-static RwFreeList _rwChunkGroupFList;
+extern RwInt32 _rwChunkGroupFListBlockSize;
+extern RwInt32 _rwChunkGroupFListPreallocBlocks;
+extern RwFreeList _rwChunkGroupFList;
 
 void *_rwChunkGroupOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     chunkGroupModule.globalsOffset = offset;
 
     RWCHUNKGROUPFREELIST =
-        RwFreeListCreateAndPreallocateSpace(sizeof(RwChunkGroup), _rwChunkGroupFListBlockSize, sizeof(RwInt32),
+        func_00335D38(sizeof(RwChunkGroup), _rwChunkGroupFListBlockSize, sizeof(RwInt32),
                                             _rwChunkGroupFListPreallocBlocks, &_rwChunkGroupFList,
                                             rwMEMHINTDUR_GLOBAL | rwID_CHUNKGROUPMODULE);
     if (!RWCHUNKGROUPFREELIST)
@@ -50,11 +76,11 @@ void RwChunkGroupSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToP
     _rwChunkGroupFListPreallocBlocks = numBlocksToPrealloc;
 }
 
-RwChunkGroup *RwChunkGroupCreate(void)
+static inline RwChunkGroup *ChunkGroupCreate(void)
 {
     RwChunkGroup *grp;
 
-    grp = (RwChunkGroup *)RwFreeListAlloc(RWCHUNKGROUPFREELIST, rwMEMHINTDUR_EVENT | rwID_CHUNKGROUPMODULE);
+    grp = (RwChunkGroup *)RWSRCGLOBAL(memoryAlloc)(RWCHUNKGROUPFREELIST, rwMEMHINTDUR_EVENT | rwID_CHUNKGROUPMODULE);
     if (grp)
     {
         memset(grp, 0, sizeof(RwChunkGroup));
@@ -63,14 +89,24 @@ RwChunkGroup *RwChunkGroupCreate(void)
     return grp;
 }
 
-RwBool RwChunkGroupDestroy(RwChunkGroup *grp)
+static inline RwBool ChunkGroupDestroy(RwChunkGroup *grp)
 {
     if (grp)
     {
-        RwFreeListFree(RWCHUNKGROUPFREELIST, grp);
+        RWSRCGLOBAL(memoryFree)(RWCHUNKGROUPFREELIST, grp);
     }
 
     return TRUE;
+}
+
+RwChunkGroup *RwChunkGroupCreate(void)
+{
+    return ChunkGroupCreate();
+}
+
+RwBool RwChunkGroupDestroy(RwChunkGroup *grp)
+{
+    return ChunkGroupDestroy(grp);
 }
 
 RwChunkGroup *RwChunkGroupBeginStreamRead(RwStream *stream)
@@ -78,13 +114,13 @@ RwChunkGroup *RwChunkGroupBeginStreamRead(RwStream *stream)
     RwChunkGroup *grp;
     RwInt32 version;
 
-    grp = RwChunkGroupCreate();
+    grp = ChunkGroupCreate();
     if (grp)
     {
-        if (RwStreamReadInt32(stream, &version, sizeof(RwInt32)) != stream ||
-            _rwStringStreamFindAndRead(grp->name, stream) != grp->name)
+        if (func_00332FE0(stream, &version, sizeof(RwInt32)) != stream ||
+            func_0033A3B8(grp->name, stream) != grp->name)
         {
-            RwChunkGroupDestroy(grp);
+            ChunkGroupDestroy(grp);
             return NULL;
         }
     }
@@ -109,7 +145,7 @@ const RwChunkGroup *RwChunkGroupBeginStreamWrite(const RwChunkGroup *grp, RwStre
     }
 
     version = rwCHUNKGROUPVERSION;
-    if (RwStreamWriteInt32(stream, &version, sizeof(RwInt32)) != stream)
+    if (func_00332F40(stream, &version, sizeof(RwInt32)) != stream)
     {
         return NULL;
     }

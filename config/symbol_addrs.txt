@@ -902,6 +902,23 @@ materialRightsPlugin = 0x0066C3B8; // type:u32
 materialRightsValue = 0x0066C3BC; // type:u32
 _rpMaterialFreeList = 0x0082A9A0; // size:0x28
 
+// RenderWare chunk groups.
+_rwChunkGroupOpen = 0x00339ED8; // type:func
+_rwChunkGroupClose = 0x00339F50; // type:func
+RwChunkGroupSetFreeListCreateParams = 0x00339FA8; // type:func
+RwChunkGroupCreate = 0x00339FB8; // type:func
+RwChunkGroupDestroy = 0x0033A018; // type:func
+RwChunkGroupBeginStreamRead = 0x0033A058; // type:func
+RwChunkGroupEndStreamRead = 0x0033A118; // type:func
+RwChunkGroupBeginStreamWrite = 0x0033A120; // type:func
+RwChunkGroupEndStreamWrite = 0x0033A1B8; // type:func
+RwChunkGroupStreamGetSize = 0x0033A210; // type:func
+RwChunkGroupSetName = 0x0033A230; // type:func
+_rwChunkGroupFListBlockSize = 0x0066794C; // type:s32
+_rwChunkGroupFListPreallocBlocks = 0x00667950; // type:s32
+chunkGroupModule = 0x0066C240; // size:0x8
+_rwChunkGroupFList = 0x00825060; // size:0x28
+
 // RenderWare string functions and streaming.
 _rwStringClose = 0x0033A7B0; // type:func
 _rwStringDestroy = 0x0033A7B8; // type:func
