@@ -53,7 +53,7 @@ glabel func_0037C540
     /* 27C75C 0037C5DC 2D806000 */  daddu      $s0, $v1, $zero
   .L0037C5E0:
     /* 27C760 0037C5E0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 27C764 0037C5E4 74E40C0C */  jal        func_003391D0
+    /* 27C764 0037C5E4 74E40C0C */  jal        _rwV3dNormalize
     /* 27C768 0037C5E8 2D282002 */   daddu     $a1, $s1, $zero
     /* 27C76C 0037C5EC 0C003126 */  addiu      $s1, $s1, 0xC
     /* 27C770 0037C5F0 2D100002 */  daddu      $v0, $s0, $zero
