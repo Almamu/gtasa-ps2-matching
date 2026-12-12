@@ -66,7 +66,7 @@ glabel RpAtomicClone
     /* 279AD4 00379954 0400128E */  lw         $s2, 0x4($s0)
     /* 279AD8 00379958 07004012 */  beqz       $s2, .L00379978
     /* 279ADC 0037995C 00000000 */   nop
-    /* 279AE0 00379960 062D0E0C */  jal        func_0038B418
+    /* 279AE0 00379960 062D0E0C */  jal        RpAtomicGetWorld
     /* 279AE4 00379964 2D200002 */   daddu     $a0, $s0, $zero
     /* 279AE8 00379968 03004010 */  beqz       $v0, .L00379978
     /* 279AEC 0037996C 00000000 */   nop
