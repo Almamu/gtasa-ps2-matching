@@ -21,23 +21,23 @@ glabel func_00658CD0
     /* 558E70 00658CF0 90000724 */  addiu      $a3, $zero, 0x90
     /* 558E74 00658CF4 1859150C */  jal        __construct_array
     /* 558E78 00658CF8 06000824 */   addiu     $t0, $zero, 0x6
-    /* 558E7C 00658CFC 6500013C */  lui        $at, %hi(D_0064CB30)
+    /* 558E7C 00658CFC 6500013C */  lui        $at, %hi(HELI_CAM_DIST_AWAY_ONE)
     /* 558E80 00658D00 2041023C */  lui        $v0, (0x41200000 >> 16)
-    /* 558E84 00658D04 30CB20C4 */  lwc1       $f0, %lo(D_0064CB30)($at)
+    /* 558E84 00658D04 30CB20C4 */  lwc1       $f0, %lo(HELI_CAM_DIST_AWAY_ONE)($at)
     /* 558E88 00658D08 7000043C */  lui        $a0, %hi(TheCamera)
     /* 558E8C 00658D0C 00408244 */  mtc1       $v0, $f8
     /* 558E90 00658D10 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 558E94 00658D14 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 558E98 00658D18 00308244 */  mtc1       $v0, $f6
-    /* 558E9C 00658D1C 6500013C */  lui        $at, %hi(D_0064CB38)
+    /* 558E9C 00658D1C 6500013C */  lui        $at, %hi(HELI_CAM_DIST_AWAY_TWO)
     /* 558EA0 00658D20 C841023C */  lui        $v0, (0x41C80000 >> 16)
-    /* 558EA4 00658D24 38CB25C4 */  lwc1       $f5, %lo(D_0064CB38)($at)
+    /* 558EA4 00658D24 38CB25C4 */  lwc1       $f5, %lo(HELI_CAM_DIST_AWAY_TWO)($at)
     /* 558EA8 00658D28 E0018046 */  cvt.s.w    $f7, $f0
-    /* 558EAC 00658D2C 6500013C */  lui        $at, %hi(D_0064CB40)
-    /* 558EB0 00658D30 40CB23C4 */  lwc1       $f3, %lo(D_0064CB40)($at)
+    /* 558EAC 00658D2C 6500013C */  lui        $at, %hi(HELI_CAM_DIST_AWAY_THREE)
+    /* 558EB0 00658D30 40CB23C4 */  lwc1       $f3, %lo(HELI_CAM_DIST_AWAY_THREE)($at)
     /* 558EB4 00658D34 60298046 */  cvt.s.w    $f5, $f5
-    /* 558EB8 00658D38 6500013C */  lui        $at, %hi(D_0064CB48)
-    /* 558EBC 00658D3C 48CB21C4 */  lwc1       $f1, %lo(D_0064CB48)($at)
+    /* 558EB8 00658D38 6500013C */  lui        $at, %hi(HELI_CAM_DIST_AWAY_FOUR)
+    /* 558EBC 00658D3C 48CB21C4 */  lwc1       $f1, %lo(HELI_CAM_DIST_AWAY_FOUR)($at)
     /* 558EC0 00658D40 C0410746 */  add.s      $f7, $f8, $f7
     /* 558EC4 00658D44 40310546 */  add.s      $f5, $f6, $f5
     /* 558EC8 00658D48 6500013C */  lui        $at, %hi(D_0064CB50)
