@@ -185,16 +185,6 @@ enum
     JERR_TOO_LITTLE_DATA = 67,
 };
 
-struct jpeg_input_controller
-{
-    int (*consume_input)(j_decompress_ptr);
-    void (*reset_input_controller)(j_decompress_ptr);
-    void (*start_input_pass)(j_decompress_ptr);
-    void (*finish_input_pass)(j_decompress_ptr);
-    boolean has_multiple_scans;
-    boolean eoi_reached;
-};
-
 struct jpeg_decomp_master
 {
     void (*prepare_for_output_pass)(j_decompress_ptr);
