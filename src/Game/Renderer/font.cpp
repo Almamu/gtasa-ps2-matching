@@ -320,86 +320,102 @@ void CFont::InitPerFrame()
     InitPS2SpriteBuffer();  // PS2: 0x3C4EA0 (0x2A59D0 calls it), not CSprite's
 }
 
-// PC's has no Japanese, Korean or Russian branch, and only clips against the screen's edges.
+extern void AddPS2ScreenSpriteUV(float x, float y, float halfWidth, float halfHeight,
+                                 const RwRGBA &colour, RwUInt16 intensity, const RwTexCoords &topLeft,
+                                 const RwTexCoords &bottomRight, RwUInt8 alpha);
+
 void CFont::PrintChar(float x, float y, uint8 Character)
 {
-    if (y < 0.0f || RsGlobal.screenHeight < y || x < 0.0f || RsGlobal.screenWidth < x)
-        return;
-
-    if (PS2Symbol)
+    if (!(y < 0.0f) && y <= SCREEN_HEIGHT && !(x < 0.0f) && x <= SCREEN_WIDTH)
     {
-        CRect rect(x, y + RenderState.ScaleY * BUTTON_SPRITE_TOP, x + BUTTON_SPRITE_WIDTH(),
-                   y + RenderState.ScaleY * BUTTON_SPRITE_BOTTOM);
-        PS2Sprite[PS2Symbol].Draw(rect, CRGBA(255, 255, 255, RenderState.Colour.alpha));
-        return;
-    }
-    else
-    {
-        bool8 CharacterIsSpace;
-        float Texx, Texy;
-        float Width;
-
-        CharacterIsSpace = false;
-        if (Character == 0 || Character == '?')
+        if (PS2Symbol != FO_PS2_NONE)
         {
-            CharacterIsSpace = true;
-            Character = 0;
-        }
-
-        Width = GetRenderedCharacterWidth(Character) / FONT_GLYPH_SIZE;
-
-        if (RenderState.ExtraFont == true && Character == FONT_REPLACEMENT_SPACE_CHAR)
-            Character = 0;
-
-        Texy = Character >> 4;
-        Texx = Character & 0xF;
-        Texx = Texx / FONT_TEXTURE_COLUMNS;
-
-        if (RenderState.Style == FO_FONT_STYLE_BANK || RenderState.Style == FO_FONT_STYLE_STANDARD)
-        {
-            // The insets below (0.0021f, 0.001f, 0.015f...) keep the cell's edges, and the neighbouring glyphs, out of
-            // the quad; a sloped glyph's cell is shifted down a little (0.015f, 0.01f)
-            Texy = Texy / FONT_TALL_TEXTURE_ROWS;
-            if (!CharacterIsSpace && RenderState.Slope == 0.0f)
+            uint8 width = 17;
+            uint8 bottom = BUTTON_SPRITE_BOTTOM;
+            if (PS2Symbol == FO_PS2_L1 || PS2Symbol == FO_PS2_L2 || PS2Symbol == FO_PS2_R1 || PS2Symbol == FO_PS2_R2)
+                width = 34;
+            if (PS2Symbol == FO_PS2_L3 || PS2Symbol == FO_PS2_R3)
             {
-                if (Character >= FONT_FIRST_SHORT_GLYPH)
-                {
-                    CRect rect(x, y, x + RenderState.ScaleX * FONT_GLYPH_SIZE,
-                               y + HALF_GLYPH_HEIGHT(RenderState.ScaleY, FONT_GLYPH_SIZE));
-                    CSprite2d::AddToBuffer(rect, RenderState.Colour, Texx, Texy + 0.0021f,
-                                           Texx + FONT_GLYPH_U - 0.001f, Texy + 0.0021f, Texx,
-                                           Texy + FONT_TALL_GLYPH_V - 0.016f, Texx + FONT_GLYPH_U - 0.001f,
-                                           Texy + FONT_TALL_GLYPH_V - 0.015f);
-                }
-                else
-                {
-                    CRect rect(x, y, x + RenderState.ScaleX * FONT_GLYPH_SIZE,
-                               y + HALF_GLYPH_HEIGHT(RenderState.ScaleY, FONT_TALL_GLYPH_HEIGHT));
-                    CSprite2d::AddToBuffer(rect, RenderState.Colour, Texx, Texy + 0.0021f,
-                                           Texx + FONT_GLYPH_U - 0.001f, Texy + 0.0021f, Texx,
-                                           Texy + FONT_TALL_GLYPH_V - 0.0021f, Texx + FONT_GLYPH_U - 0.001f,
-                                           Texy + FONT_TALL_GLYPH_V - 0.0021f);
-                }
+                bottom = width = 22;
+                y -= 2.0f;
             }
-            else if (!CharacterIsSpace)
-            {
-                CRect rect(x, y + 0.015f, x + RenderState.ScaleX * FONT_GLYPH_SIZE,
-                           y + 0.015f + HALF_GLYPH_HEIGHT(RenderState.ScaleY, FONT_TALL_GLYPH_HEIGHT));
-                CSprite2d::AddToBuffer(rect, RenderState.Colour, Texx, Texy + 0.00055f, Texx + FONT_GLYPH_U - 0.001f,
-                                       Texy + 0.0021f + 0.01f, Texx, Texy + FONT_TALL_GLYPH_V - 0.009f,
-                                       Texx + FONT_GLYPH_U - 0.001f, Texy + FONT_TALL_GLYPH_V - 0.0021f + 0.01f);
-            }
+            const CRGBA colour(255, 255, 255, RenderState.Colour.alpha);
+            const CRect rect(x, y + BUTTON_SPRITE_TOP * RenderState.ScaleY, x + RenderState.ScaleY * width,
+                             y + RenderState.ScaleY * bottom);
+            PS2Sprite[PS2Symbol].Draw(rect, colour);
         }
         else
         {
-            Texy = Texy / FONT_TEXTURE_ROWS;
-            if (!CharacterIsSpace)
+            bool8 CharacterIsSpace = false;
+            if (Character == 0 || Character == '?')
             {
-                CRect rect(x, y, x + Width * (RenderState.ScaleX * FONT_GLYPH_SIZE),
-                           y + HALF_GLYPH_HEIGHT(RenderState.ScaleY, FONT_GLYPH_SIZE));
-                CSprite2d::AddToBuffer(rect, RenderState.Colour, Texx, Texy, Texx + Width / FONT_TEXTURE_COLUMNS, Texy,
-                                       Texx, Texy + FONT_GLYPH_V, Texx + Width / FONT_TEXTURE_COLUMNS - 0.0001f,
-                                       Texy + FONT_GLYPH_V - 0.0001f);
+                CharacterIsSpace = true;
+                Character = 0;
+            }
+
+            float width = GetRenderedCharacterWidth(Character) / FONT_GLYPH_SIZE;
+            if (RenderState.ExtraFont == SUBFONT_STANDARD && Character == FONT_REPLACEMENT_SPACE_CHAR)
+                Character = 0;
+
+            const int16 glyph = Character;
+            float texX = glyph & 0xF;
+            const int32 row = glyph >> 4;
+            texX /= FONT_TEXTURE_COLUMNS;
+            float texY = row;
+            if (RenderState.Style == FO_FONT_STYLE_BANK || RenderState.Style == FO_FONT_STYLE_STANDARD)
+            {
+                // The two main font textures use 40-pixel rows.
+                texY /= 12.8f;
+                width = 1.0f;
+                if (!CharacterIsSpace && RenderState.Slope == 0.0f)
+                {
+                    if (Character >= FONT_FIRST_SHORT_GLYPH)
+                    {
+                        const float halfWidth = 0.5f * (FONT_GLYPH_SIZE * RenderState.ScaleX * width);
+                        const float halfHeight = RenderState.ExtraFont == SUBFONT_LETTERS_ONLY
+                            ? 0.5f * (34.0f * RenderState.ScaleY / 2.0f)
+                            : 0.5f * (FONT_GLYPH_SIZE * RenderState.ScaleY / 2.0f);
+                        // Inset the UVs to keep adjacent glyphs out of the quad.
+                        RwTexCoords topLeft;
+                        topLeft.u = texX;
+                        RwTexCoords bottomRight;
+                        bottomRight.u = texX + width / FONT_TEXTURE_COLUMNS - 0.001f;
+                        bottomRight.v = FONT_TALL_GLYPH_V + texY - 0.015f;
+                        topLeft.v = texY + 0.0021f;
+                        AddPS2ScreenSpriteUV(x + halfWidth, y + halfHeight, halfWidth, halfHeight, RenderState.Colour,
+                                             255, topLeft, bottomRight, RenderState.Colour.alpha);
+                    }
+                    else
+                    {
+                        const float halfHeight = 0.5f * (FONT_TALL_GLYPH_HEIGHT * RenderState.ScaleY / 2.0f);
+                        const float halfWidth = 0.5f * (FONT_GLYPH_SIZE * RenderState.ScaleX * width);
+                        RwTexCoords topLeft;
+                        topLeft.u = texX;
+                        RwTexCoords bottomRight;
+                        bottomRight.u = texX + width / FONT_TEXTURE_COLUMNS - 0.001f;
+                        bottomRight.v = FONT_TALL_GLYPH_V + texY - 0.0021f;
+                        topLeft.v = 0.0021f + texY;
+                        AddPS2ScreenSpriteUV(x + halfWidth, y + halfHeight, halfWidth, halfHeight, RenderState.Colour,
+                                             255, topLeft, bottomRight, RenderState.Colour.alpha);
+                    }
+                }
+            }
+            else
+            {
+                texY /= FONT_TEXTURE_ROWS;
+                if (!CharacterIsSpace)
+                {
+                    const float halfHeight = 0.5f * (FONT_GLYPH_SIZE * RenderState.ScaleY / 2.0f);
+                    const float halfWidth = 0.5f * (FONT_GLYPH_SIZE * RenderState.ScaleX * width);
+                    RwTexCoords topLeft;
+                    topLeft.u = texX;
+                    RwTexCoords bottomRight;
+                    bottomRight.u = texX + FONT_GLYPH_U * width - 0.0001f;
+                    bottomRight.v = FONT_GLYPH_V + texY - 0.0001f;
+                    topLeft.v = texY;
+                    AddPS2ScreenSpriteUV(x + halfWidth, y + halfHeight, halfWidth, halfHeight, RenderState.Colour,
+                                         255, topLeft, bottomRight, RenderState.Colour.alpha);
+                }
             }
         }
     }
@@ -466,21 +482,26 @@ void CFont::RenderFontBuffer()
 
         if (RenderState.ExtraFont)
             ThisChar = FindSubFontCharacter(ThisChar, RenderState.ExtraFont);
-        else
-            ThisChar = RemapCharacterWithoutGraphic(ThisChar);
+        else if (ThisChar > 155)
+            ThisChar = 0;  // Out-of-range base-font glyphs draw as spaces.
 
         if (RenderState.Slope != 0.0f)
-            y = RenderState.Slope * (RenderState.SlopeRefX - x) + RenderState.SlopeRefY;
+            y = RenderState.SlopeRefY + RenderState.Slope * (RenderState.SlopeRefX - x);
 
         if (!PS2Symbol || !RenderState.Shadow)
             PrintChar(x, y, ThisChar);
 
-        if (PS2Symbol)
+        if (PS2Symbol != FO_PS2_NONE)
         {
-            x += RenderState.EdgeAmount + BUTTON_SPRITE_WIDTH();
+            uint8 width = 17;
+            if (PS2Symbol == FO_PS2_L1 || PS2Symbol == FO_PS2_L2 || PS2Symbol == FO_PS2_R1 || PS2Symbol == FO_PS2_R2)
+                width = 34;
+            if (PS2Symbol == FO_PS2_L3 || PS2Symbol == FO_PS2_R3)
+                width = 22;
+            x += RenderState.EdgeAmount + RenderState.ScaleY * width;
         }
         else
-            x += (GetRenderedCharacterWidth(ThisChar) + RenderState.EdgeAmount) * RenderState.ScaleX;
+            x += RenderState.ScaleX * (RenderState.EdgeAmount + GetRenderedCharacterWidth(ThisChar));
 
         if (ThisChar == 0)
             x += RenderState.PixelsToAdd;
@@ -495,9 +516,7 @@ void CFont::RenderFontBuffer()
         }
     }
 
-    CSprite::FlushSpriteBuffer();
-
-    CSprite2d::RenderVertexBuffer();
+    FlushPS2SpriteBuffer();
 
     pFontBufferPosn = fontBuffer;
 }
