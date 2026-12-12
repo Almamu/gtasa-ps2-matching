@@ -271,6 +271,9 @@ __vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans = 0x00661F20;
 
 // The script parking-node query calls this helper with ThePaths at 0x005035F0.
 FindParkingNodeInArea__9CPathFindFffffff = 0x001EFBB0; // type:func
+// The Init overlay calls these empty methods during path setup (0x0088E8E4 and 0x0088E840).
+PreparePathData__9CPathFindFv = 0x001E5370; // type:func
+AllocatePathFindInfoMem__9CPathFindFv = 0x001EA6A0; // type:func
 
 // Sector queries used by the quadtree traversal and insertion routines.
 FindSector__13CQuadTreeNodeFRC9CVector2D = 0x004DA9D0; // type:func

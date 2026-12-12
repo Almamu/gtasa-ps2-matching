@@ -4,6 +4,7 @@ func_00100178 = 0x100178;
 CreateDebugFont__Fv = 0x110480;
 GetAeroplaneCompStatus__14CDamageManagerCFi = 0x162730;
 ProgressAeroplaneDamage__14CDamageManagerFUc = 0x162970;
+PreparePathData__9CPathFindFv = 0x1E5370;
 func_00245F70 = 0x245F70;
 Init__9CRendererFv = 0x26F570;
 RenderRainStreaks__8CWeatherFv = 0x2BEB00;
