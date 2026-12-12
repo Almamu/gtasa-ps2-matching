@@ -781,7 +781,7 @@ void CCoronas::RegisterCorona(u_native ID, CEntity *pAttachedToEntity, UInt8 R, 
             return;
 
         if (Dist < CORONA_NEON_FADE_FAR_DIST)
-            Intensity = (Dist - CORONA_NEON_FADE_NEAR_DIST) / 15.0f * Intensity;
+            Intensity *= (Dist - CORONA_NEON_FADE_NEAR_DIST) / 15.0f;
     }
 
     Index = 0;
@@ -843,7 +843,7 @@ void CCoronas::RegisterCorona(u_native ID, CEntity *pAttachedToEntity, UInt8 R, 
     {
         aCoronas[Index].bIsAttachedToEntity = true;
         aCoronas[Index].pEntityAttachedTo = pAttachedToEntity;
-        REGREF(pAttachedToEntity, &aCoronas[Index].pEntityAttachedTo);
+        REGREF(aCoronas[Index].pEntityAttachedTo, &aCoronas[Index].pEntityAttachedTo);
     }
     else
     {
