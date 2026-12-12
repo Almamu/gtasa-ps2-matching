@@ -951,8 +951,7 @@ void CWeather::AddSandStormParticles()
         Pos.y += CGeneral::GetRandomNumberInRange(-20.0f, 20.0f);
         Pos.z += CGeneral::GetRandomNumberInRange(-2.0f, 5.0f);
 
-        CVector vel;
-        vel = WindDir * 25.0f;
+        CVector vel = 25.0f * WindDir;
 
         g_fx.m_fxSysSand2->AddParticle(&Pos, &vel, 0.0f, &fxMults, FX_NO_ZROT, FX_LIGHT_MULT_FULL,
                                        FX_LIGHT_MULT_LIMIT, 0);
@@ -1002,10 +1001,10 @@ void CWeather::AddRain()
 
     if (Rain > 0.1f || rainAlpha != 0.0f)
     {
-        // RV: libGTASA declares unused CRGBA dummyCol (DWARF line 1208); declared, it calls PC's out-of-line
-        // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it
-        const int32 NumOfRainDrop = Rain * 5.0f;
-        const float range = MAX(40.0f, Rain * 10.0f);
+        // Retail clears the unused color declared in libGTASA (0x002BE430-0x002BE454).
+        RwRGBA dummyCol = {0, 0, 0, 0};
+        const int32 NumOfRainDrop = 5.0f * Rain;
+        const float range = MAX(40.0f, 10.0f * Rain);
         const int32 Splash_Num = 15 + (int32)(CWeather::Rain * 2.0f);
         Int32 i, j;
         Int16 Random;
@@ -1025,7 +1024,7 @@ void CWeather::AddRain()
             if (Random & 1)
                 Angle = (CGeneral::GetRandomNumber() & 255) * (6.28f / 256.0f);
             else
-                Angle = ((Random & 255) - 128) * 0.00625f + TheCamera.Orientation;
+                Angle = TheCamera.Orientation + 0.00625f * ((Random & 255) - 128);
 
             Pos.x = TheCamera.GetPosition().x + Distance * CMaths::Sin(Angle);
             Pos.y = TheCamera.GetPosition().y + Distance * CMaths::Cos(Angle);
@@ -1066,7 +1065,6 @@ void CWeather::AddRain()
 
             FxPrtMult_c fxMults(0.9f, 0.9f, 1.0f, rainAlpha, 1.0f, 0.0f, 0.2f);
 
-            CVector vel;
             CVector RoughPos;
             RoughPos = TheCamera.GetPosition();
             RoughPos.x += TheCamera.GetMatrix().GetForward().x * 10.0f;
@@ -1077,7 +1075,7 @@ void CWeather::AddRain()
             Pos.y += CGeneral::GetRandomNumberInRange(-20.0f, 20.0f);
             Pos.z += CGeneral::GetRandomNumberInRange(-2.0f, 5.0f);
 
-            vel = WindDir * 15.0f;
+            CVector vel = 15.0f * WindDir;
 
             g_fx.m_fxSysSand2->AddParticle(&Pos, &vel, 0.0f, &fxMults, FX_NO_ZROT, FX_LIGHT_MULT_FULL,
                                            FX_LIGHT_MULT_LIMIT, 0);

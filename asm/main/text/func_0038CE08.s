@@ -269,7 +269,7 @@ glabel func_0038CE08
     /* 28D334 0038D1B4 06EC0D0C */  jal        RpGeometryCreate
     /* 28D338 0038D1B8 25304600 */   or        $a2, $v0, $a2
     /* 28D33C 0038D1BC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 28D340 0038D1C0 56F20D0C */  jal        func_0037C958
+    /* 28D340 0038D1C0 56F20D0C */  jal        RpGeometryLock
     /* 28D344 0038D1C4 FF0F0524 */   addiu     $a1, $zero, 0xFFF
     /* 28D348 0038D1C8 0300A012 */  beqz       $s5, .L0038D1D8
     /* 28D34C 0038D1CC 2DA04000 */   daddu     $s4, $v0, $zero

@@ -43,6 +43,9 @@ RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc = 0x0011E550; // typ
 Update__16CPlayerCrossHairFiP4CPad = 0x00265400; // type:func
 Render__16CPlayerCrossHairFi = 0x00265840; // type:func
 
+// Init1 calls the reference-list initializer at 0x0088E6F0.
+Init__11CReferencesFv = 0x002EB850; // type:func
+
 // CClock (src/Game/Core/Clock.cpp)
 Initialise__6CClockFUi = 0x0022CCC0; // type:func
 SetGameClock__6CClockFUcUcUc = 0x0022CD00; // type:func
@@ -267,6 +270,8 @@ __ct__11sRadarTraceFv = 0x0026F550; // type:func
 // The two radar calls at 0x0026966C and 0x002696B0 draw concentric near-clip circles.
 DrawCircleAtNearClip__9CSprite2dFRC9CVector2DfRC5CRGBAi = 0x002B22F0; // type:func
 Init__9CRendererFv = 0x0026F570; // type:func
+// The init call at 0x0088E6A8 clears both conversation arrays.
+Clear__14CConversationsFv = 0x004D6940; // type:func
 
 // PS2 remote-vehicle cleanup, and the empty player-skin cleanup called during RenderWare shutdown.
 BlowUpRCBuggy__11CPlayerInfoFb = 0x00265030; // type:func
@@ -356,6 +361,8 @@ __ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 Update__10CCullZonesFv = 0x00306A00; // type:func
 
 // Element constructors used by the explosion and shot static arrays.
+// Used by the gaBulletInfo array initializer at 0x00658130.
+__ct__11CBulletInfoFv = 0x0012E0D0; // type:func
 __ct__10CExplosionFv = 0x001301B0; // type:func
 __ct__9CShotInfoFv = 0x00133850; // type:func
 
@@ -446,6 +453,7 @@ RpWorldDestroy = 0x00388E80; // type:func
 // The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
 FinalShutdown__5CGameFv = 0x00242B60; // type:func
 Shutdown__9CTxdStoreFv = 0x00300E30; // type:func
+__dt__22CPool_LT_6TxdDef_CM_6TxdDef_GT_Fv = 0x00301810; // type:func
 
 // CPedStats::Shutdown, called at 0x00242B70.
 Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
@@ -493,5 +501,7 @@ Render__12CLoadMonitorFv = 0x00595B80; // type:func
 // The debug font startup call is at 0x0088E2F8.
 CreateDebugFont__Fv = 0x00110480; // type:func
 
-// Init1 calls the reference-list initializer at 0x0088E6F0.
-Init__11CReferencesFv = 0x002EB850; // type:func
+// The PS2 pipeline definition registrar and its default atomic setup.
+RxPS2AllDefaultAtomicSetup = 0x00392368; // type:func (invented name)
+RegisterPS2Pipeline = 0x003C1838; // type:func (invented name)
+GetPS2Pipeline = 0x003C1888; // type:func (invented name)

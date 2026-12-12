@@ -7,6 +7,7 @@ ProgressAeroplaneDamage__14CDamageManagerFUc = 0x162970;
 func_00245F70 = 0x245F70;
 Init__9CRendererFv = 0x26F570;
 Init__10CSkidmarksFv = 0x2CFF30;
+RpMaterialCreate = 0x37DFE8;
 InitialiseVehicleRendererPS2Texture__Fv = 0x3C8D90;
 ProcessAI__9CQuadBikeFRUi = 0x3D8120;
 Init__24CInformFriendsEventQueueFv = 0x3DE7B0;

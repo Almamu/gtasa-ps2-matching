@@ -12,7 +12,7 @@ nonmatching func_003970A0, 0x7C
 glabel func_003970A0
     /* 297220 003970A0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 297224 003970A4 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 297228 003970A8 22060F0C */  jal        func_003C1888
+    /* 297228 003970A8 22060F0C */  jal        GetPS2Pipeline
     /* 29722C 003970AC 02100424 */   addiu     $a0, $zero, 0x1002
     /* 297230 003970B0 2D204000 */  daddu      $a0, $v0, $zero
     /* 297234 003970B4 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)

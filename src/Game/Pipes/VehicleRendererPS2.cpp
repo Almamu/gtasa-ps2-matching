@@ -6,6 +6,19 @@
 #include <rpmatfx.h>
 #include <string.h>
 
+RwBool CreateVehicleEnvMapPipeline();  // 0x0089D430, name invented
+
+RwBool CVehicleRendererPS2::Initialise()
+{
+    if (!CreateVehicleEnvMapPipeline())
+        return FALSE;
+
+    if (!CVehiclePipelinePS2::CreatePipe())
+        return FALSE;
+
+    return TRUE;
+}
+
 // The PS2's CCarFXRenderer::RegisterPlugins is this unit's (3c8cf0, which PluginAttach calls at 246660 between
 // CCustomBuildingRenderer::PluginAttach and BreakablePluginAttach): it registers the env map plugins (508120)
 RwBool CCarFXRenderer::RegisterPlugins()

@@ -43,10 +43,10 @@ glabel CreatePipe__24CCustomCarEnvMapPipelineFv
     /* 40EA6C 0050E8EC 2000A0AF */  sw         $zero, 0x20($sp)
     /* 40EA70 0050E8F0 02000224 */  addiu      $v0, $zero, 0x2
     /* 40EA74 0050E8F4 1800A3AF */  sw         $v1, 0x18($sp)
-    /* 40EA78 0050E8F8 0E060F0C */  jal        func_003C1838
+    /* 40EA78 0050E8F8 0E060F0C */  jal        RegisterPS2Pipeline
     /* 40EA7C 0050E8FC 1C00A2AF */   sw        $v0, 0x1C($sp)
     /* 40EA80 0050E900 F253023C */  lui        $v0, (0x53F20088 >> 16)
-    /* 40EA84 0050E904 22060F0C */  jal        func_003C1888
+    /* 40EA84 0050E904 22060F0C */  jal        GetPS2Pipeline
     /* 40EA88 0050E908 88004434 */   ori       $a0, $v0, (0x53F20088 & 0xFFFF)
     /* 40EA8C 0050E90C 00000000 */  nop
   .L0050E910:

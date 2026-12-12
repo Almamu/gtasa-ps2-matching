@@ -53,7 +53,7 @@ glabel InitialiseDefaultAtomicPipelines__Fv
     /* 13EC 0088ED6C 2000A427 */   addiu     $a0, $sp, 0x20
     /* 13F0 0088ED70 401282AF */  sw         $v0, 0x1240($gp) /* Failed to symbolize address 0x0066C430 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 13F4 0088ED74 0100023C */  lui        $v0, (0x11002 >> 16)
-    /* 13F8 0088ED78 22060F0C */  jal        func_003C1888
+    /* 13F8 0088ED78 22060F0C */  jal        GetPS2Pipeline
     /* 13FC 0088ED7C 02104434 */   ori       $a0, $v0, (0x11002 & 0xFFFF)
     /* 1400 0088ED80 42460E0C */  jal        func_00391908
     /* 1404 0088ED84 2D804000 */   daddu     $s0, $v0, $zero

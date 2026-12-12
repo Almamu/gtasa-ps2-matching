@@ -57,8 +57,9 @@ bool CTxdStore::PluginAttach()
     return ms_txdPluginOffset != -1;
 }
 
-// A plain delete: its own null test keeps the pool in eax for the test and copies it for the destructor, where an if
-// round it tests the copy
+// Retail tail-calls the out-of-line pool destructor at 0x00301810.
+#pragma push
+#pragma inline_depth(0)
 void CTxdStore::Shutdown()
 {
     delete ms_pTxdPool;
@@ -73,6 +74,7 @@ void CTxdStore::GameShutdown()
     }
 }
 
+#pragma pop
 int32 CTxdStore::AddTxdSlot(const char *pName)
 {
     TxdDef *pTxdDef = ms_pTxdPool->New();
