@@ -14,7 +14,7 @@ glabel func_004FDF28
     /* 3FE0AC 004FDF2C 1000B07F */  sq         $s0, 0x10($sp)
     /* 3FE0B0 004FDF30 0000BFFF */  sd         $ra, 0x0($sp)
     /* 3FE0B4 004FDF34 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3FE0B8 004FDF38 5EFC130C */  jal        func_004FF178
+    /* 3FE0B8 004FDF38 5EFC130C */  jal        _rpUVAnimCustomDataStreamGetSize
     /* 3FE0BC 004FDF3C 1400048E */   lw        $a0, 0x14($s0)
     /* 3FE0C0 004FDF40 0400038E */  lw         $v1, 0x4($s0)
     /* 3FE0C4 004FDF44 04004224 */  addiu      $v0, $v0, 0x4

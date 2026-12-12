@@ -34,6 +34,9 @@ typedef struct _rpUVAnimCustomData
 } _rpUVAnimCustomData;
 
 extern RpUVAnimMaterialGlobalVars RpUVAnimMaterialGlobals;
+extern RwInt32 _rpUVAnimCustomDataFreeListBlockSize;
+extern RwInt32 _rpUVAnimCustomDataFreeListPreallocBlocks;
+extern RwFreeList *_rpUVAnimCustomDataFreeList;
 
 /* the material's UV animation extension, at the offset the plugin was registered with */
 #define MATERIALUVANIMEXTFROMMATERIAL(material) \
@@ -45,6 +48,10 @@ extern RpUVAnimMaterialGlobalVars RpUVAnimMaterialGlobals;
 extern "C" {
 #endif
 
+_rpUVAnimCustomData *_rpUVAnimCustomDataStreamRead(RwStream *stream);
+const _rpUVAnimCustomData *_rpUVAnimCustomDataStreamWrite(const _rpUVAnimCustomData *customData, RwStream *stream);
+RwUInt32 _rpUVAnimCustomDataStreamGetSize(const _rpUVAnimCustomData *customData);
+RwBool RpUVAnimDestroy(RpUVAnim *anim);
 RpUVAnim *RpUVAnimAddRef(RpUVAnim *anim);
 const RwChar *RpUVAnimGetName(const RpUVAnim *anim);
 RpUVAnimInterpolator *RpMaterialUVAnimGetInterpolator(RpMaterial *material, RwUInt32 slot);

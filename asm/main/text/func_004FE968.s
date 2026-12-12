@@ -90,7 +90,7 @@ glabel func_004FE968
     /* 3FEC14 004FEA94 06004014 */  bnez       $v0, .L004FEAB0
     /* 3FEC18 004FEA98 02003126 */   addiu     $s1, $s1, 0x2
   .L004FEA9C:
-    /* 3FEC1C 004FEA9C C8FC130C */  jal        func_004FF320
+    /* 3FEC1C 004FEA9C C8FC130C */  jal        RpUVAnimDestroy
     /* 3FEC20 004FEAA0 0400A48F */   lw        $a0, 0x4($sp)
   .L004FEAA4:
     /* 3FEC24 004FEAA4 40000010 */  b          .L004FEBA8
