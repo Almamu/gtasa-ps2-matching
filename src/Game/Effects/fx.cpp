@@ -68,6 +68,7 @@ void Fx_c::Exit()
     g_fxMan.Exit();
 }
 
+// The PS2 tail-calls the global effects manager from this wrapper (0x00484E60).
 void Fx_c::Update(RwCamera *camPtr, float deltaTime)
 {
     g_fxMan.Update(camPtr, deltaTime);
