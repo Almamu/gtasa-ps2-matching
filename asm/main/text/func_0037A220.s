@@ -36,7 +36,7 @@ glabel func_0037A220
     /* 27A3FC 0037A27C 07004050 */  beql       $v0, $zero, .L0037A29C
     /* 27A400 0037A280 140000AE */   sw        $zero, 0x14($s0)
     /* 27A404 0037A284 0000058E */  lw         $a1, 0x0($s0)
-    /* 27A408 0037A288 9AEB0C0C */  jal        func_0033AE68
+    /* 27A408 0037A288 9AEB0C0C */  jal        RwCameraStreamWrite
     /* 27A40C 0037A28C 2D202002 */   daddu     $a0, $s1, $zero
     /* 27A410 0037A290 03004014 */  bnez       $v0, .L0037A2A0
     /* 27A414 0037A294 2D102002 */   daddu     $v0, $s1, $zero

@@ -16,9 +16,9 @@ glabel func_0033DDC8
     /* 23DF54 0033DDD4 2D50C000 */  daddu      $t2, $a2, $zero
     /* 23DF58 0033DDD8 2D58E000 */  daddu      $t3, $a3, $zero
     /* 23DF5C 0033DDDC 2D480001 */  daddu      $t1, $t0, $zero
-    /* 23DF60 0033DDE0 6000043C */  lui        $a0, %hi(D_00600288)
+    /* 23DF60 0033DDE0 6000043C */  lui        $a0, %hi(cameraTKList)
     /* 23DF64 0033DDE4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23DF68 0033DDE8 88028424 */  addiu      $a0, $a0, %lo(D_00600288)
+    /* 23DF68 0033DDE8 88028424 */  addiu      $a0, $a0, %lo(cameraTKList)
     /* 23DF6C 0033DDEC 2D284000 */  daddu      $a1, $v0, $zero
     /* 23DF70 0033DDF0 2D306000 */  daddu      $a2, $v1, $zero
     /* 23DF74 0033DDF4 2D384001 */  daddu      $a3, $t2, $zero

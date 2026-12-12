@@ -13,10 +13,10 @@ glabel func_0033DF30
     /* 23E0B0 0033DF30 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 23E0B4 0033DF34 581085AF */  sw         $a1, %gp_rel(D_0066C248)($gp)
     /* 23E0B8 0033DF38 1000B07F */  sq         $s0, 0x10($sp)
-    /* 23E0BC 0033DF3C 6000023C */  lui        $v0, %hi(D_00600288)
+    /* 23E0BC 0033DF3C 6000023C */  lui        $v0, %hi(cameraTKList)
     /* 23E0C0 0033DF40 2D808000 */  daddu      $s0, $a0, $zero
     /* 23E0C4 0033DF44 8200083C */  lui        $t0, %hi(D_00825088)
-    /* 23E0C8 0033DF48 8802448C */  lw         $a0, %lo(D_00600288)($v0)
+    /* 23E0C8 0033DF48 8802448C */  lw         $a0, %lo(cameraTKList)($v0)
     /* 23E0CC 0033DF4C 0400093C */  lui        $t1, (0x40005 >> 16)
     /* 23E0D0 0033DF50 70C7858F */  lw         $a1, %gp_rel(D_00667960)($gp)
     /* 23E0D4 0033DF54 88500825 */  addiu      $t0, $t0, %lo(D_00825088)

@@ -830,6 +830,16 @@ ADCWorldSectorConvertStrips = 0x0048D5E0; // type:func (invented name)
 func_0048D6A0 = 0x0048D6A0; // type:func
 ADCWorldSectorGetFlags = 0x0048D6C8; // type:func (invented name)
 
+// RenderWare camera streaming.
+RwCameraStreamRead = 0x0033ACC8; // type:func
+RwCameraRegisterPluginStream = 0x0033ADE0; // type:func
+RwCameraSetStreamAlwaysCallBack = 0x0033AE18; // type:func
+RwCameraStreamGetSize = 0x0033AE40; // type:func
+RwCameraStreamWrite = 0x0033AE68; // type:func
+RwCameraChunkInfoRead = 0x0033AF68; // type:func
+RwCameraSetViewOffset = 0x0033DA68; // type:func
+cameraTKList = 0x00600288; // size:0x18
+
 // RenderWare vector module.
 RwV2dLength = 0x00339000; // type:func
 RwV2dNormalize = 0x00339020; // type:func
