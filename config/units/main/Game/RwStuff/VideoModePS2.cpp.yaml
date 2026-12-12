@@ -1,0 +1,3 @@
+src: src/Game/RwStuff/VideoModePS2.cpp
+matched:
+- func_00511BC0
