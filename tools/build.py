@@ -364,9 +364,15 @@ def own_name(sym: str) -> str:
 def unit_constants(unit: dict) -> dict[str, int]:
     """the unit's constants by address, their copies (tools/auto-match.py's `copies`: function -> constants the game
     has a second copy of for it) included, and an overlay's own copies of inline functions main has (`own`)"""
-    copies = {copy_name(s.split(":")[0], a): a for syms in (unit.get("copies") or {}).values() for s, a in syms.items()}
+    constants = unit.get("constants") or {}
+    copies = {
+        copy_name(s.split(":")[0], a): a
+        for syms in (unit.get("copies") or {}).values()
+        for s, a in syms.items()
+        if constants.get(s.split(":")[0]) != a
+    }
     own = {own_name(s): a for s, a in (unit.get("own") or {}).items()}
-    return {**(unit.get("constants") or {}), **copies, **own}
+    return {**constants, **copies, **own}
 
 
 def resolve_unit(unit: dict, refs: dict[str, dict[int, str]]) -> dict:
@@ -554,15 +560,20 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dic
                 copies.append((s, fn, a, None if off is None else int(off, 16)))
     if copies:
         data = mwobj.data_symbols(obj)
+        canonical = unit.get("constants") or {}
         args = []
         for n, (s, a) in enumerate(sorted({(s, a) for s, _, a, _ in copies})):
-            blob = obj.with_name(f"{obj.name}.copy{n}.bin")
-            blob.write_bytes(data[s][2])
-            section = f"{sections[s]}.copy{n}"
-            args += ["--add-section", f"{section}={blob}",
-                     "--set-section-flags", f"{section}=alloc,load,readonly,data,contents",
-                     "--add-symbol", f"{copy_name(s, a)}={section}:0,global,object"]
-            sections[copy_name(s, a)] = section
+            section = sections[s]
+            if canonical.get(s) != a:
+                blob = obj.with_name(f"{obj.name}.copy{n}.bin")
+                blob.write_bytes(data[s][2])
+                section = f"{section}.copy{n}"
+                args += ["--add-section", f"{section}={blob}",
+                         "--set-section-flags", f"{section}=alloc,load,readonly,data,contents"]
+                sections[copy_name(s, a)] = section
+            # A per-load override to the canonical address uses an alias in its existing section.
+            # The different name keeps the later function-wide override from rewriting that load.
+            args += ["--add-symbol", f"{copy_name(s, a)}={section}:0,global,object"]
         run([PREFIX + "objcopy", *args, str(obj)])
         for s, f, a, off in sorted(copies, key=lambda c: c[3] is None):  # one load's before a function's
             mwobj.retarget(obj, s, copy_name(s, a), sections[f], off)
