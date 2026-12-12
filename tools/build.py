@@ -33,7 +33,10 @@ AS_FLAGS = ["-EL", "-march=r5900", "-mabi=o64", "-G", "0", "-no-pad-sections", "
 # the game's compiler (docs/compiler.md), from tools/fetch-compilers.py
 MWCC = "tools/compilers/mwcps2-3.0b52-030722/mwccps2.exe"
 EE_GCC = "ee-gcc2.95.3-136"
-EE_GCC_ROOT = f"tools/compilers/{EE_GCC}"
+EE_GCC_COMPILERS = {
+    EE_GCC: "2.95.3",
+    "ee-gcc2.9-991111": "2.9-ee-991111",
+}
 EE_GCC_DEFAULT_FLAGS = "-O2"
 EE_GCC_FLAGS = ["-ffunction-sections", "-fdata-sections", "-Iinclude", "-Isrc",
                 "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/ee/include", "-Ideps/sdk-3.0.3/rtlibs/ee/include"]
@@ -291,7 +294,7 @@ def write_unit(target: str, unit: dict) -> bool:
 
 
 def default_unit_flags(unit: dict) -> str:
-    return EE_GCC_DEFAULT_FLAGS if unit.get("compiler") == EE_GCC else DEFAULT_CFLAGS
+    return EE_GCC_DEFAULT_FLAGS if unit.get("compiler") in EE_GCC_COMPILERS else DEFAULT_CFLAGS
 
 
 def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
@@ -301,9 +304,16 @@ def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
     defines = ["-DNONMATCHING"] if nonmatching else []
     output = str(obj.relative_to(ROOT))
     flags = shlex.split(unit.get("flags") or default_unit_flags(unit))
-    if compiler == EE_GCC:
-        run(["wibo", f"{EE_GCC_ROOT}/bin/ee-gcc.exe", "-c",
-             "-B", f"{EE_GCC_ROOT}/lib/gcc-lib/ee/2.95.3/", *flags, *EE_GCC_FLAGS, *defines, src, "-o", output])
+    if compiler in EE_GCC_COMPILERS:
+        root = Path("tools/compilers") / compiler
+        native = root / "bin/ee-gcc"
+        if native.is_file():
+            command = [str(native), "-B", f"{root}/bin/"]
+        else:
+            version = EE_GCC_COMPILERS[compiler]
+            command = ["wibo", str(root / "bin/ee-gcc.exe"),
+                       "-B", f"{root}/lib/gcc-lib/ee/{version}/"]
+        run([*command, "-c", *flags, *EE_GCC_FLAGS, *defines, src, "-o", output])
         mwobj.prepare_gcc_object(obj)
     elif compiler:
         raise SystemExit(f"{src}: unsupported compiler {compiler}")

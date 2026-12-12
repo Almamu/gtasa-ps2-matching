@@ -150,7 +150,7 @@ def source_unit(src: str) -> dict:
 
 def source_flags(src: str) -> list[str]:
     unit = source_unit(src)
-    if unit.get("compiler") == build.EE_GCC:
+    if unit.get("compiler") in build.EE_GCC_COMPILERS:
         return [unit.get("flags") or build.default_unit_flags(unit)]
     return list(FLAG_SETS)
 
@@ -530,7 +530,7 @@ def main() -> None:
     sources = [str(Path(s).resolve().relative_to(ROOT)) for s in sources]
     if not args.sources:
         sources.extend(unit["src"] for unit in build.units(TARGET)
-                       if unit.get("compiler") == build.EE_GCC and unit["src"] not in sources
+                       if unit.get("compiler") in build.EE_GCC_COMPILERS and unit["src"] not in sources
                        and (ROOT / unit["src"]).exists())
         sources.sort()
     game = Game()
@@ -604,7 +604,7 @@ def main() -> None:
                     continue
                 skipped["doesn't compile"] += 1
                 break
-            gp0 = mwobj.initial_gp(obj) if source_unit(src).get("compiler") == build.EE_GCC else 0
+            gp0 = mwobj.initial_gp(obj) if source_unit(src).get("compiler") in build.EE_GCC_COMPILERS else 0
             funcs, binding = functions(obj, gp0)
             data_syms = mwobj.data_symbols(obj)
             data_relocs = mwobj.data_relocations(obj)

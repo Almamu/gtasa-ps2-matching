@@ -7,6 +7,7 @@ Metrowerks builds (mwcps2-*, the game's code; docs/compiler.md) released before 
     python tools/fetch-compilers.py                 # every candidate
     python tools/fetch-compilers.py mwcps2-3.0b52-030722
 """
+import hashlib
 import io
 import os
 import re
@@ -19,6 +20,12 @@ from pathlib import Path
 # decomp.me's build recipe for each compiler: where its archive is, and which folder of it to keep
 DOCKERFILE = "https://raw.githubusercontent.com/decompme/compilers/main/platforms/ps2/{}/Dockerfile"
 DEST = Path(__file__).resolve().parent / "compilers"
+PINNED_ARCHIVES = {
+    "ee-gcc2.9-991111": (
+        "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111.tar.xz",
+        "99cb5db603cd985b50fc6851157020ad69489f2227309ccf825bd43ac7bc19dd",
+    ),
+}
 METROWERKS = [
     "mwcps2-3.0-011126",
     "mwcps2-3.0.1-020123",
@@ -55,11 +62,18 @@ EE_GCC = [
 
 
 def fetch(name: str, out: Path) -> None:
-    recipe = urllib.request.urlopen(DOCKERFILE.format(name)).read().decode()
-    url = re.search(r'wget -O \S+ "([^"]+)"', recipe).group(1)
-    # bundles: `cp -r <folder>/* /compilers/...` keeps one folder of the archive
-    sub = re.search(r"cp -r (\S+)/\* /compilers/", recipe)
+    pinned = PINNED_ARCHIVES.get(name)
+    if pinned:
+        url, digest = pinned
+        sub = None
+    else:
+        recipe = urllib.request.urlopen(DOCKERFILE.format(name)).read().decode()
+        url = re.search(r'wget -O \S+ "([^"]+)"', recipe).group(1)
+        # Bundles keep one folder of the archive.
+        sub = re.search(r"cp -r (\S+)/\* /compilers/", recipe)
     data = urllib.request.urlopen(url).read()
+    if pinned and hashlib.sha256(data).hexdigest() != digest:
+        raise SystemExit(f"{name}: compiler archive does not match the pinned SHA-256")
     out.mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
         if sub is None:

@@ -1,0 +1,4 @@
+src: src/Game/mpeg/sequence_display.c
+compiler: ee-gcc2.9-991111
+matched:
+- _sequenceDisplayExtension
