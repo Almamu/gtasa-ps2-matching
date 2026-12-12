@@ -11,6 +11,7 @@ RenderRainStreaks__8CWeatherFv = 0x2BEB00;
 Init__10CSkidmarksFv = 0x2CFF30;
 RpMaterialCreate = 0x37DFE8;
 Update__22WaterCreatureManager_cFf = 0x3B7F40;
+PS2WaterInstance__FP20PS2WaterInstanceDataPPv = 0x3C5B40;
 InitialiseVehicleRendererPS2Texture__Fv = 0x3C8D90;
 SetVehicleEnvironmentTexture__FP10RpMaterialP9RwTexture = 0x3C8FF0;
 SetVehicleSpecularTexture__FP10RpMaterialP9RwTexture = 0x3C9000;

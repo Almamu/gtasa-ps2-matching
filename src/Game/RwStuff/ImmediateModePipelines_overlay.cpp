@@ -13,7 +13,8 @@ extern "C" void func_00395AE0(RxPipelineNode *, RwUInt32);
 extern "C" void func_00395B10(RxPipelineNode *, const RwUInt32 **, RwUInt32);
 extern "C" void func_00395B90(RxPipelineNode *, RwUInt32, void *);
 extern "C" RwBool func_00394E38(void *);
-extern "C" RwBool func_003C5B40(void *, void **);
+struct PS2WaterInstanceData;
+RwBool PS2WaterInstance(PS2WaterInstanceData *, void **);
 extern "C" RwBool func_003C5F20(void *);
 
 extern const PS2MaterialCluster D_00601540;
@@ -86,7 +87,7 @@ RxPipeline *CreateImmediateMode3DMaterialPipeline()
 
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
-        func_00395B90(pNode, 3, reinterpret_cast<void *>(func_003C5B40));
+        func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2WaterInstance));
         func_00395B90(pNode, 4, reinterpret_cast<void *>(func_003C5F20));
     }
     return pPipeline;
