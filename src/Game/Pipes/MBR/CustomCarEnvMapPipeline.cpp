@@ -246,6 +246,15 @@ float CCustomCarEnvMapPipeline::GetFxEnvShininess(RpMaterial *pMaterial)
     return pData->GetfShininess();
 }
 
+static inline void RetainSpecularTexture(CustomSpecMapPipeMaterialData *pData, RwTexture *pTexture)
+{
+    if (pTexture)
+    {
+        pData->pSpecularTexture = pTexture;
+        RwTextureAddRef(pData->pSpecularTexture);
+    }
+}
+
 void CCustomCarEnvMapPipeline::SetFxSpecTexture(RpMaterial *pMaterial, RwTexture *customTexture)
 {
     CustomSpecMapPipeMaterialData *pData = SPECMAPPIPEDATAPTR(pMaterial);
@@ -260,8 +269,7 @@ void CCustomCarEnvMapPipeline::SetFxSpecTexture(RpMaterial *pMaterial, RwTexture
             pData->pSpecularTexture = NULL;
         }
 
-        pData->pSpecularTexture = customTexture;
-        RwTextureAddRef(customTexture);
+        RetainSpecularTexture(pData, customTexture);
     }
 
     RwTexture *pSpecTexture = pData->pSpecularTexture;
