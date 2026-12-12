@@ -271,7 +271,7 @@ glabel func_008904E0
     /* 2F10 00890890 00030524 */  addiu      $a1, $zero, 0x300
     /* 2F14 00890894 18204300 */  mult       $a0, $v0, $v1
     /* 2F18 00890898 21109000 */  addu       $v0, $a0, $s0
-    /* 2F1C 0089089C 7248220C */  jal        func_008921C8
+    /* 2F1C 0089089C 7248220C */  jal        receiveDataFromIPU
     /* 2F20 008908A0 A405448C */   lw        $a0, 0x5A4($v0)
     /* 2F24 008908A4 2A44220C */  jal        _waitIpuIdle
     /* 2F28 008908A8 2D200002 */   daddu     $a0, $s0, $zero
