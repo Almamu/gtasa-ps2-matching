@@ -1,0 +1,4 @@
+src: src/Game/mpeg/ipu_init_dma.c
+compiler: ee-gcc2.9-991111
+matched:
+- setD4ControlForIpuInit
