@@ -65,16 +65,17 @@ void CSpecialPlateHandler::Init()
 
 int32 CSpecialPlateHandler::Find(int32 nIndex, char *str)
 {
+    const Bool8 hasPlates = m_nSpecialPlates != 0;
     str[0] = '\0';
-    if (IsEmpty())
-        return -1;
-
-    for (int32 i = 0; i < MAX_SPECIAL_PLATES; i++)
+    if (hasPlates)
     {
-        if (m_aSpecialPlates[i].nCarIndex == nIndex)
+        for (int32 i = 0; i < MAX_SPECIAL_PLATES; i++)
         {
-            strcpy(str, m_aSpecialPlates[i].szNumPlate);
-            return i;
+            if (m_aSpecialPlates[i].nCarIndex == nIndex)
+            {
+                strcpy(str, m_aSpecialPlates[i].szNumPlate);
+                return i;
+            }
         }
     }
 
@@ -123,6 +124,9 @@ UInt32 CCarGenerator::CalcNextGen()
 {
     return CTimer::GetTimeInMilliseconds() + CARGEN_RETRY_TIME;
 }
+
+// Retail parked vehicles stay loaded up to 180 units away (0x00295268, 0x0029591C).
+static const Int16 CARGEN_EXTENDED_REMOVAL_RANGE = 180;
 
 void CCarGenerator::DoInternalProcessing()
 {
@@ -238,77 +242,81 @@ void CCarGenerator::DoInternalProcessing()
         NewZ = GetZ();
         if (NewZ <= CARGEN_NO_Z)
             NewZ = CWorld::FindGroundZForCoord(GetX(), GetY());
-        pNewVehicle->ExtendedRemovalRange = CAR_MAX_EXTENDED_REMOVAL_RANGE;
+        pNewVehicle->ExtendedRemovalRange = CARGEN_EXTENDED_REMOVAL_RANGE;
     }
     else
     {
-        TestCoors.z = GetZ();
+        const float generatorZ = GetZ();
         TestCoors.x = GetX();
         TestCoors.y = GetY();
-        if (TestCoors.z <= CARGEN_NO_Z)
+        if (generatorZ <= CARGEN_NO_Z)
             TestCoors.z = 1000.0f;
         else
-            TestCoors.z += 1.0f;
+            TestCoors.z = 1.0f + generatorZ;
         ZFound = CWorld::ProcessVerticalLine(TestCoors, -1000.0f, TestColPoint, TestEntity, true, false, false, false,
                                              false, false, NULL);
-        if (!ZFound)
-            return;
-
-        NewZ = TestColPoint.GetPosition().z;
-
+        if (ZFound)
         {
-            uint32 nIndex = ((u_native)this - (u_native)CTheCarGenerators::CarGeneratorArray) / sizeof(CCarGenerator);
-            char str[CARPLATE_TEXT_LENGTH + 1];
-            CTheCarGenerators::m_SpecialPlateHandler.Find(nIndex, str);
-            if (str[0])
+            NewZ = TestColPoint.GetPosition().z;
+
             {
-                CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(CarModelToUse);
-                CVehicleModelInfo *pVehicleModelInfo = (CVehicleModelInfo *)pModelInfo;
-                if (pVehicleModelInfo->CustomCarPlatingAvailable())
+                uint32 nIndex = ((u_native)this - (u_native)CTheCarGenerators::CarGeneratorArray) / sizeof(CCarGenerator);
+                char str[CARPLATE_TEXT_LENGTH + 1];
+                CTheCarGenerators::m_SpecialPlateHandler.Find(nIndex, str);
+                if (str[0])
                 {
-                    pVehicleModelInfo->SetCustomCarPlateText(str);
+                    CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(CarModelToUse);
+                    CVehicleModelInfo *pVehicleModelInfo = (CVehicleModelInfo *)pModelInfo;
+                    if (pVehicleModelInfo->CustomCarPlatingAvailable())
+                    {
+                        pVehicleModelInfo->SetCustomCarPlateText(str);
+                    }
                 }
             }
-        }
 
-        switch (((CVehicleModelInfo *)CModelInfo::GetModelInfo(CarModelToUse))->GetVehicleClass())
+            switch (((CVehicleModelInfo *)CModelInfo::GetModelInfo(CarModelToUse))->GetVehicleClass())
+            {
+            case VEHICLE_TYPE_MONSTERTRUCK:
+                pNewVehicle = new CMonsterTruck(CarModelToUse, PARKED_VEHICLE);
+                break;
+            case VEHICLE_TYPE_QUADBIKE:
+                pNewVehicle = new CQuadBike(CarModelToUse, PARKED_VEHICLE);
+                break;
+            case VEHICLE_TYPE_HELI:
+                pNewVehicle = new CHeli(CarModelToUse, PARKED_VEHICLE);
+                break;
+            case VEHICLE_TYPE_PLANE:
+                pNewVehicle = new CPlane(CarModelToUse, PARKED_VEHICLE);
+                break;
+            case VEHICLE_TYPE_BIKE:
+                pNewVehicle = new CBike(CarModelToUse, PARKED_VEHICLE);
+                ((CBike *)pNewVehicle)->m_nBikeFlags.bOnSideStand = true;
+                break;
+            case VEHICLE_TYPE_BMX:
+                pNewVehicle = new CBmx(CarModelToUse, PARKED_VEHICLE);
+                ((CBike *)pNewVehicle)->m_nBikeFlags.bOnSideStand = true;
+                break;
+            case VEHICLE_TYPE_TRAILER:
+                pNewVehicle = new CTrailer(CarModelToUse, PARKED_VEHICLE);
+                break;
+            case VEHICLE_TYPE_TRAIN:
+                pNewVehicle = new CTrain(CarModelToUse, PARKED_VEHICLE);
+                break;
+            default:
+                pNewVehicle = new CAutomobile(CarModelToUse, PARKED_VEHICLE, true);
+                break;
+            }
+
+            ZOffset = pNewVehicle->GetDistanceFromCentreOfMassToBaseOfModel();
+
+            pNewVehicle->OverrideLights = NO_CAR_LIGHT_OVERRIDE;
+            pNewVehicle->m_nVehicleFlags.bLightsOn = false;
+            pNewVehicle->SetCollisionLighting(TestColPoint.GetLightingB());
+        }
+        else
         {
-        case VEHICLE_TYPE_MONSTERTRUCK:
-            pNewVehicle = new CMonsterTruck(CarModelToUse, PARKED_VEHICLE);
-            break;
-        case VEHICLE_TYPE_QUADBIKE:
-            pNewVehicle = new CQuadBike(CarModelToUse, PARKED_VEHICLE);
-            break;
-        case VEHICLE_TYPE_HELI:
-            pNewVehicle = new CHeli(CarModelToUse, PARKED_VEHICLE);
-            break;
-        case VEHICLE_TYPE_PLANE:
-            pNewVehicle = new CPlane(CarModelToUse, PARKED_VEHICLE);
-            break;
-        case VEHICLE_TYPE_BIKE:
-            pNewVehicle = new CBike(CarModelToUse, PARKED_VEHICLE);
-            ((CBike *)pNewVehicle)->m_nBikeFlags.bOnSideStand = true;
-            break;
-        case VEHICLE_TYPE_BMX:
-            pNewVehicle = new CBmx(CarModelToUse, PARKED_VEHICLE);
-            ((CBike *)pNewVehicle)->m_nBikeFlags.bOnSideStand = true;
-            break;
-        case VEHICLE_TYPE_TRAILER:
-            pNewVehicle = new CTrailer(CarModelToUse, PARKED_VEHICLE);
-            break;
-        case VEHICLE_TYPE_TRAIN:
-            pNewVehicle = new CTrain(CarModelToUse, PARKED_VEHICLE);
-            break;
-        default:
-            pNewVehicle = new CAutomobile(CarModelToUse, PARKED_VEHICLE, true);
-            break;
+            return;
         }
-
-        ZOffset = pNewVehicle->GetDistanceFromCentreOfMassToBaseOfModel();
-
-        pNewVehicle->OverrideLights = NO_CAR_LIGHT_OVERRIDE;
-        pNewVehicle->m_nVehicleFlags.bLightsOn = false;
-        pNewVehicle->SetCollisionLighting(TestColPoint.GetLightingB());
     }
 
     pNewVehicle->SetIsStatic(false);
@@ -342,14 +350,15 @@ void CCarGenerator::DoInternalProcessing()
                     {
                         pNewVehicle->SetVehicleCreatedBy(RANDOM_VEHICLE);
 
-                        pNewVehicle->AutoPilot.CruiseSpeed = CARGEN_FARM_VEHICLE_CRUISE_SPEED;
-                        pNewVehicle->AutoPilot.Mission = CAutoPilot::MISSION_CRUISE;
-                        pNewVehicle->SetStatus(STATUS_PHYSICS);
-                        pNewVehicle->AutoPilot.OldNode = NearestNode;
-                        pNewVehicle->AutoPilot.NewNode = OtherNode;
-                        pNewVehicle->m_nVehicleFlags.bNeverUseSmallerRemovalRange = true;
-                        pNewVehicle->ExtendedRemovalRange = CAR_MAX_EXTENDED_REMOVAL_RANGE;
                         iSetDriver = CARRATING_WORKER;
+                        CAutoPilot &autoPilot = pNewVehicle->AutoPilot;
+                        autoPilot.CruiseSpeed = CARGEN_FARM_VEHICLE_CRUISE_SPEED;
+                        autoPilot.Mission = CAutoPilot::MISSION_CRUISE;
+                        pNewVehicle->SetStatus(STATUS_PHYSICS);
+                        autoPilot.OldNode = NearestNode;
+                        autoPilot.NewNode = OtherNode;
+                        pNewVehicle->m_nVehicleFlags.bNeverUseSmallerRemovalRange = true;
+                        pNewVehicle->ExtendedRemovalRange = CARGEN_EXTENDED_REMOVAL_RANGE;
                         bWaitUntilFarFromPlayer = true;
                     }
                 }
