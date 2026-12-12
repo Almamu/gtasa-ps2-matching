@@ -226,9 +226,18 @@ void BoneNode_c::CalcWldMat(RwMatrix *pParentMat)
     }
 }
 
+// Sine polynomial used by the RenderWare slerp path for angles in [-pi, pi].
+static inline RwReal SinMinusPiToPi(RwReal angle)
+{
+    const RwReal square = angle * angle;
+    return angle + (square * angle) *
+        (-0.1666666716f + square * (0.008333333768f + square * (-0.0001984127011f +
+         square * (2.755731430e-6f + square * (-2.505075969e-8f + square * 1.589691018e-10f)))));
+}
+
 void BoneNode_c::BlendKeyframe(float blend)
 {
-    if (blend >= 1.0)
+    if (blend >= 1.0f)
     {
         m_pAnimKeyFrame->q = m_keyFrameQuat;
     }
@@ -239,7 +248,31 @@ void BoneNode_c::BlendKeyframe(float blend)
         RtQuatSlerpCache slerpCache;
 
         RtQuatSetupSlerpCache(&q1, &q2, &slerpCache);
-        RtQuatSlerp(&m_pAnimKeyFrame->q, &q1, &q2, blend, &slerpCache);
+
+        // The inlined RenderWare interpolation checks both endpoints after cache setup (0x004F9288-0x004F9304).
+        if (blend <= 0.0f)
+        {
+            m_pAnimKeyFrame->q = q1;
+        }
+        else if (1.0f <= blend)
+        {
+            m_pAnimKeyFrame->q = q2;
+        }
+        else
+        {
+            RwReal fromWeight = 1.0f - blend;
+            if (!slerpCache.nearlyZeroOm)
+            {
+                fromWeight *= slerpCache.omega;
+                blend *= slerpCache.omega;
+                fromWeight = SinMinusPiToPi(fromWeight);
+                blend = SinMinusPiToPi(blend);
+            }
+
+            RwV3dScale(&m_pAnimKeyFrame->q.imag, &slerpCache.raFrom.imag, fromWeight);
+            RwV3dIncrementScaled(&m_pAnimKeyFrame->q.imag, &slerpCache.raTo.imag, blend);
+            m_pAnimKeyFrame->q.real = slerpCache.raFrom.real * fromWeight + slerpCache.raTo.real * blend;
+        }
     }
 }
 

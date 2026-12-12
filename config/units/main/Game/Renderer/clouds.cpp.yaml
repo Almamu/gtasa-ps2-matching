@@ -6,6 +6,7 @@ matched:
 - SetUpOneSkyPoly__7CCloudsF7CVector7CVector7CVector7CVectorUcUcUcUcUcUc
 - Update__7CCloudsFv
 - VolumetricCloudsInit__7CCloudsFv
+- VolumetricClouds_Create__7CCloudsFP7CVector
 constants:
   Init__7CCloudsFv+0x10: 0x005FFCC8
   Init__7CCloudsFv+0x24: 0x00667518

@@ -1,6 +1,14 @@
 src: src/Game/Animation/MemoryHeap.cpp
 matched:
+- Free__11CMemoryHeapFPv
+- Init__11CMemoryHeapFPvUib
 - RegisterFree__11CMemoryHeapFP17HeapFreeBlockDesc
 - RegisterMalloc__11CMemoryHeapFP13HeapBlockDesc
 - SetDebugInfo__11CMemoryHeapFPvUi
 - __ct__11CMemoryHeapFv
+constants:
+  Free__11CMemoryHeapFPv+0x20: 0x005F73A0
+  Free__11CMemoryHeapFPv+0x24: 0x005F73C0
+  Free__11CMemoryHeapFPv+0x28: 0x005F73D0
+  Init__11CMemoryHeapFPvUib+0x30: 0x005F72C0
+  Init__11CMemoryHeapFPvUib+0x34: 0x005F72D8

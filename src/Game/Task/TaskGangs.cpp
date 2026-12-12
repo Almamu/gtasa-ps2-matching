@@ -1151,7 +1151,7 @@ void CTaskSimpleGoToPointFine::SetBlendedMoveAnim(CPed *pPed)
     {
         if (pPed->GetPedIntelligence()->GetTaskDuck(false))
         {
-            float fSpeed = m_moveBlendRatio * 0.5f;
+            float fSpeed = m_moveBlendRatio / 2.0f;
             if (fSpeed > 1.0f)
                 fSpeed = 1.0f;
             pPed->GetPedIntelligence()->GetTaskDuck(false)->ControlDuckMove(CVector2D(0.0f, -fSpeed));
@@ -1173,8 +1173,11 @@ void CTaskSimpleGoToPointFine::SetBlendedMoveAnim(CPed *pPed)
     if (m_moveBlendRatio == 0.0f)
     {
         if (!pIdle)
-            pIdle = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, pPed->m_motionAnimGroup, ANIM_STD_IDLE,
-                                                 4.0f);
+        {
+            CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, pPed->m_motionAnimGroup, ANIM_STD_IDLE, 4.0f);
+            // The PS2 sets the idle animation timer when it starts the blend (0x004E167C).
+            pPed->m_nPS2Unknown2 = CTimer::GetTimeInMilliseconds() + CGeneral::GetRandomNumberInRange(2500, 4000);
+        }
         if (pWalk)
             delete pWalk;
         if (pRun)
@@ -1201,7 +1204,7 @@ void CTaskSimpleGoToPointFine::SetBlendedMoveAnim(CPed *pPed)
             delete pIdleTired;
         }
 
-        if (m_moveBlendRatio <= 1.0)
+        if (m_moveBlendRatio <= 1.0f)
         {
             if (!pWalk)
             {
@@ -1221,7 +1224,7 @@ void CTaskSimpleGoToPointFine::SetBlendedMoveAnim(CPed *pPed)
             pPed->m_eMoveStateAnim = PEDMOVE_WALK;
             m_iMoveState = PEDMOVE_WALK;
         }
-        else if (m_moveBlendRatio <= 2.0)
+        else if (m_moveBlendRatio <= 2.0f)
         {
             if (!pWalk)
             {
@@ -1248,7 +1251,7 @@ void CTaskSimpleGoToPointFine::SetBlendedMoveAnim(CPed *pPed)
             pPed->m_eMoveStateAnim = PEDMOVE_RUN;
             m_iMoveState = PEDMOVE_RUN;
         }
-        else if (m_moveBlendRatio <= 3.0)
+        else if (m_moveBlendRatio <= 3.0f)
         {
             if (pWalk)
                 delete pWalk;

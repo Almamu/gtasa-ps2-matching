@@ -270,10 +270,10 @@ glabel Save__11CTheScriptsFv
   .L00896578:
     /* 8BF8 00896578 0800422E */  sltiu      $v0, $s2, 0x8
     /* 8BFC 0089657C F4FF4014 */  bnez       $v0, .L00896550
-    /* 8C00 00896580 58048427 */   addiu     $a0, $gp, %gp_rel(D_0066B648)
+    /* 8C00 00896580 58048427 */   addiu     $a0, $gp, %gp_rel(bUsingAMultiScriptFile__11CTheScripts)
     /* 8C04 00896584 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C08 00896588 01000524 */   addiu     $a1, $zero, 0x1
-    /* 8C0C 0089658C 84048427 */  addiu      $a0, $gp, %gp_rel(D_0066B674)
+    /* 8C0C 0089658C 84048427 */  addiu      $a0, $gp, %gp_rel(bPlayerHasMetDebbieHarry__11CTheScripts)
     /* 8C10 00896590 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C14 00896594 01000524 */   addiu     $a1, $zero, 0x1
     /* 8C18 00896598 5C048427 */  addiu      $a0, $gp, %gp_rel(D_0066B64C)

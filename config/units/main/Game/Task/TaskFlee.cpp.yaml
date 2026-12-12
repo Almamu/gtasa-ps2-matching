@@ -19,7 +19,9 @@ matched:
 - CreateFirstSubTask__21CTaskComplexFleePointFP4CPed
 - CreateFirstSubTask__22CTaskComplexFleeEntityFP4CPed
 - CreateFirstSubTask__24CTaskComplexFleeAnyMeansFP4CPed
+- CreateFirstSubTask__24CTaskComplexFleeShootingFP4CPed
 - CreateFirstSubTask__26CTaskComplexSmartFleePointFP4CPed
+- CreateFirstSubTask__27CTaskComplexSmartFleeEntityFP4CPed
 - CreateNextSubTask__21CTaskComplexFleePointFP4CPed
 - CreateNextSubTask__22CTaskComplexFleeEntityFP4CPed
 - CreateNextSubTask__24CTaskComplexFleeAnyMeansFP4CPed
@@ -57,3 +59,7 @@ constants:
   ControlSubTask__26CTaskComplexSmartFleePointFP4CPed+0x35c: 0x00626A70
   CreateFirstSubTask__22CTaskComplexFleeEntityFP4CPed+0x68: 0x00626A48
   CreateFirstSubTask__22CTaskComplexFleeEntityFP4CPed+0xc0: 0x00626A58
+  CreateFirstSubTask__24CTaskComplexFleeShootingFP4CPed+0x190: 0x00626AD0
+  CreateFirstSubTask__24CTaskComplexFleeShootingFP4CPed+0x1e8: 0x00626AF0
+  CreateFirstSubTask__27CTaskComplexSmartFleeEntityFP4CPed+0x178: 0x00626A90
+  CreateFirstSubTask__27CTaskComplexSmartFleeEntityFP4CPed+0x1d0: 0x00626AB0

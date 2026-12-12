@@ -632,7 +632,7 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 30CB0 00130B30 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 30CB4 00130B34 01000524 */   addiu     $a1, $zero, 0x1
     /* 30CB8 00130B38 0C00458C */  lw         $a1, 0xC($v0)
-    /* 30CBC 00130B3C 84D9060C */  jal        func_001B6610
+    /* 30CBC 00130B3C 84D9060C */  jal        __ct__11CProjectileFi
     /* 30CC0 00130B40 2D200002 */   daddu     $a0, $s0, $zero
     /* 30CC4 00130B44 2D804000 */  daddu      $s0, $v0, $zero
   .L00130B48:
@@ -712,7 +712,7 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 30DE0 00130C60 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 30DE4 00130C64 01000524 */   addiu     $a1, $zero, 0x1
     /* 30DE8 00130C68 0C00458C */  lw         $a1, 0xC($v0)
-    /* 30DEC 00130C6C 84D9060C */  jal        func_001B6610
+    /* 30DEC 00130C6C 84D9060C */  jal        __ct__11CProjectileFi
     /* 30DF0 00130C70 2D200002 */   daddu     $a0, $s0, $zero
     /* 30DF4 00130C74 2D804000 */  daddu      $s0, $v0, $zero
   .L00130C78:
@@ -733,7 +733,7 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 30E2C 00130CAC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 30E30 00130CB0 01000524 */   addiu     $a1, $zero, 0x1
     /* 30E34 00130CB4 0C00458C */  lw         $a1, 0xC($v0)
-    /* 30E38 00130CB8 84D9060C */  jal        func_001B6610
+    /* 30E38 00130CB8 84D9060C */  jal        __ct__11CProjectileFi
     /* 30E3C 00130CBC 2D200002 */   daddu     $a0, $s0, $zero
     /* 30E40 00130CC0 2D804000 */  daddu      $s0, $v0, $zero
   .L00130CC4:
@@ -750,7 +750,7 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 30E68 00130CE8 04004010 */  beqz       $v0, .L00130CFC
     /* 30E6C 00130CEC 00000000 */   nop
     /* 30E70 00130CF0 E0C58597 */  lhu        $a1, %gp_rel(MI_FLARE)($gp)
-    /* 30E74 00130CF4 84D9060C */  jal        func_001B6610
+    /* 30E74 00130CF4 84D9060C */  jal        __ct__11CProjectileFi
     /* 30E78 00130CF8 2D204000 */   daddu     $a0, $v0, $zero
   .L00130CFC:
     /* 30E7C 00130CFC 6800033C */  lui        $v1, %hi(ms_apProjectile__15CProjectileInfo)

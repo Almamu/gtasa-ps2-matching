@@ -44,13 +44,13 @@ glabel VolumetricCloudsRender__7CCloudsFv
     /* 1F0E24 002F0CA4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1F0E28 002F0CA8 00000344 */  mfc1       $v1, $f0
     /* 1F0E2C 002F0CAC 00000000 */  nop
-    /* 1F0E30 002F0CB0 E80E83AF */  sw         $v1, %gp_rel(D_0066C0D8)($gp)
-    /* 1F0E34 002F0CB4 E80E838F */  lw         $v1, %gp_rel(D_0066C0D8)($gp)
+    /* 1F0E30 002F0CB0 E80E83AF */  sw         $v1, %gp_rel(m_VolumetricCloudsUsedNum__7CClouds)($gp)
+    /* 1F0E34 002F0CB4 E80E838F */  lw         $v1, %gp_rel(m_VolumetricCloudsUsedNum__7CClouds)($gp)
     /* 1F0E38 002F0CB8 AD026018 */  blez       $v1, .L002F1770
     /* 1F0E3C 002F0CBC B5006128 */   slti      $at, $v1, 0xB5
     /* 1F0E40 002F0CC0 03002014 */  bnez       $at, .L002F0CD0
     /* 1F0E44 002F0CC4 B4000324 */   addiu     $v1, $zero, 0xB4
-    /* 1F0E48 002F0CC8 E80E83AF */  sw         $v1, %gp_rel(D_0066C0D8)($gp)
+    /* 1F0E48 002F0CC8 E80E83AF */  sw         $v1, %gp_rel(m_VolumetricCloudsUsedNum__7CClouds)($gp)
     /* 1F0E4C 002F0CCC 00000000 */  nop
   .L002F0CD0:
     /* 1F0E50 002F0CD0 1644033C */  lui        $v1, (0x44160000 >> 16)
@@ -65,7 +65,7 @@ glabel VolumetricCloudsRender__7CCloudsFv
     /* 1F0E70 002F0CF0 7000013C */  lui        $at, %hi(D_006FE644)
     /* 1F0E74 002F0CF4 44E6238C */  lw         $v1, %lo(D_006FE644)($at)
     /* 1F0E78 002F0CF8 03006010 */  beqz       $v1, .L002F0D08
-    /* 1F0E7C 002F0CFC EC0E81E7 */   swc1      $f1, %gp_rel(D_0066C0DC)($gp)
+    /* 1F0E7C 002F0CFC EC0E81E7 */   swc1      $f1, %gp_rel(m_fVolumetricCloudMaxDistance__7CClouds)($gp)
     /* 1F0E80 002F0D00 03000010 */  b          .L002F0D10
     /* 1F0E84 002F0D04 30006424 */   addiu     $a0, $v1, 0x30
   .L002F0D08:
@@ -249,7 +249,7 @@ glabel VolumetricCloudsRender__7CCloudsFv
     /* 1F111C 002F0F9C 2A000012 */  beqz       $s0, .L002F1048
     /* 1F1120 002F0FA0 4843023C */   lui       $v0, (0x43480000 >> 16)
     /* 1F1124 002F0FA4 00088244 */  mtc1       $v0, $f1
-    /* 1F1128 002F0FA8 EC0E80C7 */  lwc1       $f0, %gp_rel(D_0066C0DC)($gp)
+    /* 1F1128 002F0FA8 EC0E80C7 */  lwc1       $f0, %gp_rel(m_fVolumetricCloudMaxDistance__7CClouds)($gp)
     /* 1F112C 002F0FAC 1400028E */  lw         $v0, 0x14($s0)
     /* 1F1130 002F0FB0 C0080046 */  add.s      $f3, $f1, $f0
     /* 1F1134 002F0FB4 180042C4 */  lwc1       $f2, 0x18($v0)
@@ -294,7 +294,7 @@ glabel VolumetricCloudsRender__7CCloudsFv
   .L002F1048:
     /* 1F11C8 002F1048 4843023C */  lui        $v0, (0x43480000 >> 16)
     /* 1F11CC 002F104C 00208244 */  mtc1       $v0, $f4
-    /* 1F11D0 002F1050 EC0E83C7 */  lwc1       $f3, %gp_rel(D_0066C0DC)($gp)
+    /* 1F11D0 002F1050 EC0E83C7 */  lwc1       $f3, %gp_rel(m_fVolumetricCloudMaxDistance__7CClouds)($gp)
     /* 1F11D4 002F1054 7000023C */  lui        $v0, %hi(D_006FEFC0)
     /* 1F11D8 002F1058 C0EF4224 */  addiu      $v0, $v0, %lo(D_006FEFC0)
     /* 1F11DC 002F105C 080042C4 */  lwc1       $f2, 0x8($v0)
@@ -370,7 +370,7 @@ glabel VolumetricCloudsRender__7CCloudsFv
     /* 1F12F0 002F1170 47A00046 */  neg.s      $f1, $f20
     /* 1F12F4 002F1174 40080246 */  add.s      $f1, $f1, $f2
     /* 1F12F8 002F1178 00000146 */  add.s      $f0, $f0, $f1
-    /* 1F12FC 002F117C 90C10B0C */  jal        func_002F0640
+    /* 1F12FC 002F117C 90C10B0C */  jal        VolumetricClouds_Create__7CCloudsFP7CVector
     /* 1F1300 002F1180 6801A0E7 */   swc1      $f0, 0x168($sp)
     /* 1F1304 002F1184 00000000 */  nop
   .L002F1188:
@@ -487,7 +487,7 @@ glabel VolumetricCloudsRender__7CCloudsFv
     /* 1F14B8 002F1338 00004290 */  lbu        $v0, 0x0($v0)
     /* 1F14BC 002F133C 16004014 */  bnez       $v0, .L002F1398
     /* 1F14C0 002F1340 00000000 */   nop
-    /* 1F14C4 002F1344 EC0E80C7 */  lwc1       $f0, %gp_rel(D_0066C0DC)($gp)
+    /* 1F14C4 002F1344 EC0E80C7 */  lwc1       $f0, %gp_rel(m_fVolumetricCloudMaxDistance__7CClouds)($gp)
     /* 1F14C8 002F1348 36200046 */  c.le.s     $f4, $f0
     /* 1F14CC 002F134C 12000145 */  bc1t       .L002F1398
     /* 1F14D0 002F1350 2D206002 */   daddu     $a0, $s3, $zero
@@ -511,7 +511,7 @@ glabel VolumetricCloudsRender__7CCloudsFv
     /* 1F1510 002F1390 000040A0 */   sb        $zero, 0x0($v0)
     /* 1F1514 002F1394 00000000 */  nop
   .L002F1398:
-    /* 1F1518 002F1398 EC0E81C7 */  lwc1       $f1, %gp_rel(D_0066C0DC)($gp)
+    /* 1F1518 002F1398 EC0E81C7 */  lwc1       $f1, %gp_rel(m_fVolumetricCloudMaxDistance__7CClouds)($gp)
     /* 1F151C 002F139C 34200146 */  c.lt.s     $f4, $f1
     /* 1F1520 002F13A0 07000145 */  bc1t       .L002F13C0
     /* 1F1524 002F13A4 4843023C */   lui       $v0, (0x43480000 >> 16)
@@ -543,7 +543,7 @@ glabel VolumetricCloudsRender__7CCloudsFv
     /* 1F1584 002F1404 00000000 */  nop
   .L002F1408:
     /* 1F1588 002F1408 C842023C */  lui        $v0, (0x42C80000 >> 16)
-    /* 1F158C 002F140C EC0E82C7 */  lwc1       $f2, %gp_rel(D_0066C0DC)($gp)
+    /* 1F158C 002F140C EC0E82C7 */  lwc1       $f2, %gp_rel(m_fVolumetricCloudMaxDistance__7CClouds)($gp)
     /* 1F1590 002F1410 00008244 */  mtc1       $v0, $f0
     /* 1F1594 002F1414 00000000 */  nop
     /* 1F1598 002F1418 41100046 */  sub.s      $f1, $f2, $f0
@@ -767,7 +767,7 @@ glabel VolumetricCloudsRender__7CCloudsFv
     /* 1F18C8 002F1748 01007326 */  addiu      $s3, $s3, 0x1
     /* 1F18CC 002F174C 00000000 */  nop
   .L002F1750:
-    /* 1F18D0 002F1750 E80E828F */  lw         $v0, %gp_rel(D_0066C0D8)($gp)
+    /* 1F18D0 002F1750 E80E828F */  lw         $v0, %gp_rel(m_VolumetricCloudsUsedNum__7CClouds)($gp)
     /* 1F18D4 002F1754 2A106202 */  slt        $v0, $s3, $v0
     /* 1F18D8 002F1758 B5FE4014 */  bnez       $v0, .L002F1230
     /* 1F18DC 002F175C 00000000 */   nop

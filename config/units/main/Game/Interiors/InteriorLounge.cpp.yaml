@@ -1,5 +1,7 @@
 src: src/Game/Interiors/InteriorLounge.cpp
 matched:
+- FurnishLounge__10Interior_cFv
 - Lounge_AddChairInfo__10Interior_cFiiP7CEntity
 - Lounge_AddHifi__10Interior_cFiiii
 - Lounge_AddSofaInfo__10Interior_cFiiP7CEntity
+- Lounge_AddTV__10Interior_cFiiii
