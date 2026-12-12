@@ -147,7 +147,7 @@ glabel func_002BFDC0
     /* 1C011C 002BFF9C 4000A427 */   addiu     $a0, $sp, 0x40
     /* 1C0120 002BFFA0 608F090C */  jal        FindPlayerCoors__Fi
     /* 1C0124 002BFFA4 FFFF0524 */   addiu     $a1, $zero, -0x1
-    /* 1C0128 002BFFA8 C0350B0C */  jal        func_002CD700
+    /* 1C0128 002BFFA8 C0350B0C */  jal        StreamVehiclesAndPeds_Always__10CStreamingFRC7CVector
     /* 1C012C 002BFFAC 4000A427 */   addiu     $a0, $sp, 0x40
     /* 1C0130 002BFFB0 7C000B0C */  jal        IsVeryBusy__10CStreamingFv
     /* 1C0134 002BFFB4 00000000 */   nop

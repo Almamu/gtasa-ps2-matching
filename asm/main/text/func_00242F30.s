@@ -71,7 +71,7 @@ glabel func_00242F30
     /* 14318C 0024300C 2D200000 */   daddu     $a0, $zero, $zero
     /* 143190 00243010 4CED090C */  jal        Shutdown__6CTimerFv
     /* 143194 00243014 00000000 */   nop
-    /* 143198 00243018 3CFF0A0C */  jal        func_002BFCF0
+    /* 143198 00243018 3CFF0A0C */  jal        ReInit__10CStreamingFv
     /* 14319C 0024301C 00000000 */   nop
     /* 1431A0 00243020 D8B5090C */  jal        RemoveRadarSections__6CRadarFv
     /* 1431A4 00243024 00000000 */   nop

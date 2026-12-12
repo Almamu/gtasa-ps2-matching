@@ -361,8 +361,6 @@ void CStreaming::Shutdown()
     delete ms_pExtraObjectsDir;
 }
 
-// Equivalent, and outside #ifdef NONMATCHING as RemoveScript's copy comes from here: only the padding differs (three nops in the
-// original). The cracked exe jumps into .HOODLUM at this function's start, so the protection rewrote these bytes
 void CStreaming::ReInit()
 {
     CTheScripts::StreamedScripts.ReInitialise();
@@ -386,22 +384,6 @@ void CStreaming::ReInit()
     gGenerateCopsOnBikes = false;
     gDisableCopsOnBikes = false;
     gTimeBeforeChangeVehicles = 0;
-
-    for (int32 i = MODEL_SPECIAL01; i <= MODEL_SPECIAL10; i++)
-    {
-        RemoveModel(i);
-        CModelInfo::GetModelInfo(i)->SetModelName("");
-    }
-    for (int32 i = MODEL_CLOTHES01; i <= MODEL_CLOTHES01_393; i++)
-    {
-        RemoveModel(i);
-        CModelInfo::GetModelInfo(i)->SetModelName("");
-    }
-    for (int32 i = MODEL_CUTOBJ01; i <= MODEL_CUTOBJ20; i++)
-    {
-        RemoveModel(i);
-        CModelInfo::GetModelInfo(i)->SetModelName("");
-    }
 }
 
 void CStreaming::UpdateMemoryUsed()
@@ -3680,8 +3662,9 @@ bool CStreaming::PlayerIsFlyingFast()
 
     if (pVeh)
     {
-        if (pVeh->GetVehicleType() == VEHICLE_TYPE_PLANE ||
-            (pVeh->GetVehicleType() == VEHICLE_TYPE_HELI && pVeh->GetMoveSpeed().Magnitude2D() > 0.1f))
+        if (pVeh->GetVehicleType() == VEHICLE_TYPE_PLANE)
+            return true;
+        if (pVeh->GetVehicleType() == VEHICLE_TYPE_HELI && pVeh->GetMoveSpeed().Magnitude2D() > 0.1f)
             return true;
     }
     return false;
