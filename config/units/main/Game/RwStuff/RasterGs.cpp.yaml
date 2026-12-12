@@ -1,3 +1,4 @@
 src: src/Game/RwStuff/RasterGs.cpp
 matched:
 - func_0051C3C0
+- func_0051C420
