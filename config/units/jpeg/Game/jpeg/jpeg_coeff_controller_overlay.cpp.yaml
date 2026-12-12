@@ -1,0 +1,7 @@
+src: src/Game/jpeg/jpeg_coeff_controller_overlay.cpp
+matched:
+- decompress_onepass
+- dummy_consume_data
+- jinit_d_coef_controller
+- jpeg_coef_start_input_pass
+- jpeg_coef_start_output_pass

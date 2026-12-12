@@ -197,7 +197,7 @@ glabel func_0089E430
     /* 10D4C 0089E6CC 40002292 */  lbu        $v0, 0x40($s1)
     /* 10D50 0089E6D0 2B280200 */  sltu       $a1, $zero, $v0
   .L0089E6D4:
-    /* 10D54 0089E6D4 6C5E220C */  jal        func_008979B0
+    /* 10D54 0089E6D4 6C5E220C */  jal        jinit_d_coef_controller
     /* 10D58 0089E6D8 00000000 */   nop
     /* 10D5C 0089E6DC 41002292 */  lbu        $v0, 0x41($s1)
     /* 10D60 0089E6E0 03004014 */  bnez       $v0, .L0089E6F0
