@@ -148,7 +148,7 @@ glabel func_0089E430
     /* 10CA0 0089E620 00000000 */   nop
     /* 10CA4 0089E624 00000000 */  nop
   .L0089E628:
-    /* 10CA8 0089E628 DC5F220C */  jal        func_00897F70
+    /* 10CA8 0089E628 DC5F220C */  jal        jinit_color_deconverter
     /* 10CAC 0089E62C 2D202002 */   daddu     $a0, $s1, $zero
     /* 10CB0 0089E630 B07C220C */  jal        func_0089F2C0
     /* 10CB4 0089E634 2D202002 */   daddu     $a0, $s1, $zero
