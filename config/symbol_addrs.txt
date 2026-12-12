@@ -221,3 +221,6 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+
+// PS2 collision step count for objects.
+SpecialEntityCalcCollisionSteps__7CObjectFRbRb = 0x001B33F0; // type:func
