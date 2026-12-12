@@ -241,7 +241,6 @@ FlushTriPlantBuffer__14CGrassRendererFv = 0x0048C9B0; // type:func
 SetPlantAlphaDistances__Fff = 0x0048C9F0; // type:func (invented name)
 
 // The material and texture constructors called by the road-sign builder.
-RpMaterialCreate = 0x0037DFE8; // type:func
 CreateRoadsignTexture__18CCustomRoadsignMgrFPci = 0x004FB700; // type:func
 // The four-byte road-sign palette initializer precedes three zero words.
 D_00668568 = 0x00668568;
@@ -837,6 +836,28 @@ _rpMaterialListDeinitialize = 0x0037F010; // type:func
 _rpMaterialListAlloc = 0x0037F128; // type:func
 _rpMaterialListGetMaterial = 0x0037F158; // type:func
 _rpMaterialListSetSize = 0x0037F170; // type:func
+
+// RenderWare material module.
+_rpMaterialClose = 0x0037DDA8; // type:func
+_rpMaterialOpen = 0x0037DE10; // type:func
+_rpReadMaterialRights = 0x0037DE90; // type:func
+_rpWriteMaterialRights = 0x0037DF00; // type:func
+_rpSizeMaterialRights = 0x0037DF68; // type:func
+_rpMaterialSetDefaultSurfaceProperties = 0x0037DF90; // type:func
+RpMaterialSetFreeListCreateParams = 0x0037DFD8; // type:func
+RpMaterialSetStreamAlwaysCallBack = 0x0037E1F8; // type:func
+RpMaterialSetStreamRightsCallBack = 0x0037E220; // type:func
+RpMaterialGetPluginOffset = 0x0037E248; // type:func
+RpMaterialValidatePlugins = 0x0037E270; // type:func
+RpMaterialStreamGetSize = 0x0037E278; // type:func
+materialTKList = 0x00601250; // size:0x18
+defaultSurfaceProperties = 0x00601268; // size:0xC
+_rpMaterialFreeListBlockSize = 0x00667B74; // type:s32
+_rpMaterialFreeListPreallocBlocks = 0x00667B78; // type:s32
+materialModule = 0x0066C3B0; // size:0x8
+materialRightsPlugin = 0x0066C3B8; // type:u32
+materialRightsValue = 0x0066C3BC; // type:u32
+_rpMaterialFreeList = 0x0082A9A0; // size:0x28
 
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func

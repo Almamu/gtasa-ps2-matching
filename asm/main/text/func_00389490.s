@@ -11,12 +11,12 @@ nonmatching RpWorldPluginAttach, 0x150
 
 glabel RpWorldPluginAttach
     /* 289610 00389490 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 289614 00389494 3800063C */  lui        $a2, %hi(func_0037DE10)
-    /* 289618 00389498 3800073C */  lui        $a3, %hi(func_0037DDA8)
+    /* 289614 00389494 3800063C */  lui        $a2, %hi(_rpMaterialOpen)
+    /* 289618 00389498 3800073C */  lui        $a3, %hi(_rpMaterialClose)
     /* 28961C 0038949C 1000B07F */  sq         $s0, 0x10($sp)
     /* 289620 003894A0 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 289624 003894A4 10DEC624 */  addiu      $a2, $a2, %lo(func_0037DE10)
-    /* 289628 003894A8 A8DDE724 */  addiu      $a3, $a3, %lo(func_0037DDA8)
+    /* 289624 003894A4 10DEC624 */  addiu      $a2, $a2, %lo(_rpMaterialOpen)
+    /* 289628 003894A8 A8DDE724 */  addiu      $a3, $a3, %lo(_rpMaterialClose)
     /* 28962C 003894AC 04000424 */  addiu      $a0, $zero, 0x4
     /* 289630 003894B0 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 289634 003894B4 01050524 */   addiu     $a1, $zero, 0x501

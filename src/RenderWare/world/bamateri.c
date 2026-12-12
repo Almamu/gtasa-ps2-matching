@@ -1,44 +1,89 @@
+#include <rpworld.h>
 #include <string.h>
 
-#include <rwcore.h>
-#include <rpworld.h>
-/* RWERROR: rpdbgerr.h's release one, with the world plugin's ID from this folder's rpplugin.h */
-#include <rpdbgerr.h>
-#include "bamateri.h"
+#include "../src/plcore/batkreg.h"
 
-/* The numbers left in this file: the free list's block size and a new material's opaque white (#4452) */
+typedef struct rpMaterialGlobals
+{
+    RwFreeList *matFreeList;
+} rpMaterialGlobals;
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/bamateri.c#1 $";
+enum
+{
+    rwCHUNKHEADERSIZE = 12,
+    rwID_WORLDPLUGIN = 2,
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwLIBRARYBUILD = 0xFFFF,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    E_RW_BADVERSION = 0x80000004
+};
 
-/* RenderWare's (not in the DWARF) */
+typedef struct RpMaterialChunkInfo
+{
+    RwUInt32 flags;
+    RwRGBA color;
+    RwUInt32 unused;
+    RwBool textured;
+    RwSurfaceProperties surfaceProps;
+} RpMaterialChunkInfo;
+
+extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
+                                                 RwPluginDataChunkAlwaysCallBack callback);
+extern RwInt32 _rwPluginRegistryAddPlgnStrmRightsCB(RwPluginRegistry *registry, RwUInt32 pluginID,
+                                                  RwPluginDataChunkRightsCallBack callback);
+extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
+extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
+extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
+                                                              void *object);
+extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
+                                                               const void *object);
+extern const RwPluginRegistry *_rwPluginRegistryInvokeRights(const RwPluginRegistry *registry, RwUInt32 pluginID,
+                                                            void *object, RwUInt32 extraData);
+
+extern RwPluginRegistry materialTKList;
+extern RwSurfaceProperties defaultSurfaceProperties;
+extern RwInt32 _rpMaterialFreeListBlockSize;
+extern RwInt32 _rpMaterialFreeListPreallocBlocks;
+extern RwFreeList _rpMaterialFreeList;
+extern RwUInt32 materialRightsPlugin;
+extern RwUInt32 materialRightsValue;
+extern RwModuleInfo materialModule;
+
+extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
+extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
+                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
+extern RwBool RwTextureDestroy(RwTexture *texture);
+extern RwTexture *func_0033BA40(RwStream *stream);
+extern RwUInt32 func_0033C130(const RwTexture *texture);
+extern const RwTexture *func_0033B8F8(const RwTexture *texture, RwStream *stream);
+
+#define SetWorldError(code) \
+    do \
+    { \
+        RegistryError error; \
+        error.pluginID = rwID_WORLDPLUGIN; \
+        error.errorCode = func_003331D8(code); \
+        func_003332A0(&error); \
+    } while (0)
+
 #define RWMATERIALGLOBAL(var) (RWPLUGINOFFSET(rpMaterialGlobals, RwEngineInstance, materialModule.globalsOffset)->var)
-
-/* Android's, static there too, with its values, which are the original's: the file's .data (8d62a4-8d62d0) */
-static RwPluginRegistry materialTKList = {sizeof(RpMaterial), sizeof(RpMaterial), 0, 0, NULL, NULL};
-static RwSurfaceProperties defaultSurfaceProperties = {1.0f, 1.0f, 1.0f};
-static RwInt32 _rpMaterialFreeListBlockSize = 256; /* a free list's default block size */
-static RwInt32 _rpMaterialFreeListPreallocBlocks = 1;
-static RwFreeList _rpMaterialFreeList;
-
-/* The plugin ID and extra data _rpReadMaterialRights reads (names from the asm's labels; Android has no material
-   rights). The module (Android's static) comes after them, and it and the plugin ID are set to 0: the original's .bss
-   has the four as the value, the free list, the plugin ID and the module (c924e8-c92518), which VC6 gives only with
-   the last two initialised, in this order (symptom 2026-11-19-2241) */
-static RwUInt32 materialRightsPlugin = 0;
-static RwUInt32 materialRightsValue;
-static RwModuleInfo materialModule = {0, 0};
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 RwStream *_rpReadMaterialRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
 {
-    if (!RwStreamReadInt32(s, (RwInt32 *)&materialRightsPlugin, sizeof(RwInt32)))
+    if (!func_00332FE0(s, &materialRightsPlugin, sizeof(RwInt32)))
     {
         return NULL;
     }
 
     if (len == sizeof(RwInt32) * 2)
     {
-        if (!RwStreamReadInt32(s, (RwInt32 *)&materialRightsValue, sizeof(RwInt32)))
+        if (!func_00332FE0(s, &materialRightsValue, sizeof(RwInt32)))
         {
             return NULL;
         }
@@ -51,12 +96,12 @@ RwStream *_rpWriteMaterialRights(RwStream *s, RwInt32 len, const void *obj, RwIn
 {
     const RpMaterial *material = (const RpMaterial *)obj;
 
-    if (!RwStreamWriteInt32(s, (RwInt32 *)&material->pipeline->pluginId, sizeof(RwInt32)))
+    if (!func_00332F40(s, &material->pipeline->pluginId, sizeof(RwInt32)))
     {
         return NULL;
     }
 
-    if (!RwStreamWriteInt32(s, (RwInt32 *)&material->pipeline->pluginData, sizeof(RwInt32)))
+    if (!func_00332F40(s, &material->pipeline->pluginData, sizeof(RwInt32)))
     {
         return NULL;
     }
@@ -101,13 +146,15 @@ void *_rpMaterialOpen(void *instance, RwInt32 offset, RwInt32 size)
     materialModule.globalsOffset = offset;
 
     RWMATERIALGLOBAL(matFreeList) =
-        RwFreeListCreateAndPreallocateSpace(materialTKList.sizeOfStruct, _rpMaterialFreeListBlockSize, sizeof(RwUInt32),
+        func_00335D38(materialTKList.sizeOfStruct, _rpMaterialFreeListBlockSize, sizeof(RwUInt32),
                                             _rpMaterialFreeListPreallocBlocks, &_rpMaterialFreeList,
                                             rwMEMHINTDUR_GLOBAL | rwID_MATERIAL);
     if (!RWMATERIALGLOBAL(matFreeList))
-        instance = NULL;
-    else
-        materialModule.numInstances++;
+    {
+        return NULL;
+    }
+
+    materialModule.numInstances++;
 
     return instance;
 }
@@ -130,7 +177,7 @@ RpMaterial *RpMaterialCreate(void)
     RpMaterial *material;
     RwRGBA color;
 
-    material = (RpMaterial *)RwFreeListAlloc(RWMATERIALGLOBAL(matFreeList), rwMEMHINTDUR_EVENT | rwID_MATERIAL);
+    material = (RpMaterial *)RWSRCGLOBAL(memoryAlloc)(RWMATERIALGLOBAL(matFreeList), rwMEMHINTDUR_EVENT | rwID_MATERIAL);
     if (!material)
         return NULL;
 
@@ -142,7 +189,6 @@ RpMaterial *RpMaterialCreate(void)
     color.alpha = 255;
     material->color = color;
     material->texture = NULL;
-
     material->pipeline = NULL;
 
     material->surfaceProps = defaultSurfaceProperties;
@@ -160,7 +206,7 @@ RwBool RpMaterialDestroy(RpMaterial *material)
 
         RpMaterialSetTexture(material, NULL);
 
-        RwFreeListFree(RWMATERIALGLOBAL(matFreeList), material);
+        RWSRCGLOBAL(memoryFree)(RWMATERIALGLOBAL(matFreeList), material);
     }
     else
         material->refCount--;
@@ -188,7 +234,7 @@ RpMaterial *RpMaterialClone(RpMaterial *material)
     pipeline = material->pipeline;
     newMaterial->pipeline = pipeline;
 
-    /* not in Android: the game tests the surface properties' pointer */
+    /* The clone falls back to destruction if its source has no surface properties (0x0037D678). */
     surfaceProperties = &material->surfaceProps;
     if (surfaceProperties)
     {
@@ -205,7 +251,6 @@ RpMaterial *RpMaterialClone(RpMaterial *material)
 
 RpMaterial *RpMaterialSetTexture(RpMaterial *material, RwTexture *texture)
 {
-    /* Android first tests material->texture != texture, which the game doesn't */
     if (texture)
         texture->refCount++;
 
@@ -265,21 +310,12 @@ RpMaterialChunkInfo *_rpMaterialChunkInfoRead(RwStream *stream, RpMaterialChunkI
 
     *bytesRead = size + rwCHUNKHEADERSIZE;
 
-    {
-        RwRGBA color = materialChunkInfo->color;
-        RwMemNative32(materialChunkInfo, size);
-        materialChunkInfo->color = color;
-    }
-
     if (size <= offsetof(RpMaterialChunkInfo, surfaceProps))
     {
-        /* in _rpMaterialSetDefaultSurfaceProperties' order (Android has specular before diffuse) */
         materialChunkInfo->surfaceProps.ambient = 1.0f;
         materialChunkInfo->surfaceProps.diffuse = 1.0f;
         materialChunkInfo->surfaceProps.specular = 1.0f;
     }
-    else
-        RwMemFloat32ToReal(&materialChunkInfo->surfaceProps, sizeof(materialChunkInfo->surfaceProps));
 
     return materialChunkInfo;
 }
@@ -294,19 +330,17 @@ RpMaterial *RpMaterialStreamRead(RwStream *stream)
     if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
     {
         RpMaterial *material;
-        _rpMaterial mat;
+        RpMaterialChunkInfo mat;
 
         memset(&mat, 0, sizeof(mat));
         if (RwStreamRead(stream, &mat, size) != size)
             return NULL;
-        RwMemNative32(&mat, sizeof(mat));
 
         material = RpMaterialCreate();
         if (!material)
             return NULL;
 
         material->color = mat.color;
-        RwMemFloat32ToReal(&mat.surfaceProps, sizeof(mat.surfaceProps));
         material->surfaceProps = mat.surfaceProps;
         material->texture = NULL;
 
@@ -319,16 +353,15 @@ RpMaterial *RpMaterialStreamRead(RwStream *stream)
             }
 
             if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
-                material->texture = RwTextureStreamRead(stream);
+                material->texture = func_0033BA40(stream);
             else
             {
                 RpMaterialDestroy(material);
-                RWERROR((E_RW_BADVERSION));
+                SetWorldError(E_RW_BADVERSION);
                 return NULL;
             }
         }
 
-        /* not in Android: the rights _rpReadMaterialRights reads in the plugin data are invoked after it */
         materialRightsPlugin = 0;
         materialRightsValue = 0;
 
@@ -345,7 +378,7 @@ RpMaterial *RpMaterialStreamRead(RwStream *stream)
     }
     else
     {
-        RWERROR((E_RW_BADVERSION));
+        SetWorldError(E_RW_BADVERSION);
         return NULL;
     }
 }
@@ -356,7 +389,7 @@ RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material)
 
     size = sizeof(RpMaterialChunkInfo) + rwCHUNKHEADERSIZE;
     if (material->texture)
-        size += RwTextureStreamGetSize(material->texture) + rwCHUNKHEADERSIZE;
+        size += func_0033C130(material->texture) + rwCHUNKHEADERSIZE;
     size += rwCHUNKHEADERSIZE + _rwPluginRegistryGetSize(&materialTKList, material);
 
     return size;
@@ -375,8 +408,6 @@ const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStream *st
     matChunk.flags = 0;
     matChunk.textured = material->texture != NULL;
     matChunk.surfaceProps = material->surfaceProps;
-    RwMemRealToFloat32(&matChunk.surfaceProps, sizeof(matChunk.surfaceProps));
-    RwMemLittleEndian32(&matChunk, sizeof(matChunk));
     matChunk.color = material->color;
 
     if (!RwStreamWrite(stream, &matChunk, sizeof(matChunk)))
@@ -384,7 +415,7 @@ const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStream *st
 
     if (material->texture)
     {
-        if (!RwTextureStreamWrite(material->texture, stream))
+        if (!func_0033B8F8(material->texture, stream))
             return NULL;
     }
 

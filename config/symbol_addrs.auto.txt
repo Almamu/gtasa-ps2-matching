@@ -3656,6 +3656,7 @@ func_003395C8 = 0x003395C8; // type:func
 func_00339798 = 0x00339798; // type:func
 RwFrameRegisterPluginStream = 0x0033B630; // type:func
 _rwFrameListDeinitialize = 0x0033B7C8; // type:func
+func_0033C130 = 0x0033C130; // type:func
 RwCameraCreate = 0x0033D6A0; // type:func
 RwCameraBeginUpdate = 0x0033D950; // type:func
 RwCameraEndUpdate = 0x0033D970; // type:func
