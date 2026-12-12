@@ -5,7 +5,7 @@
 #include "../Core/SurfaceTable.h"
 #include "../Renderer/Streaming.h"
 #include "../Renderer/color.h"
-#include "../RwStuff/PS2AtomicPipeline.h"
+#include "../RwStuff/PS2AtomicPipelineBuilder.h"
 #include "../RwStuff/TxdStore.h"
 #include "../RwStuff/handy.h"
 #include "../VU/CustomGrassPipe/PlantSurfPropMgr.h"
@@ -312,34 +312,7 @@ RxPipeline *CreateGrassMaterialPipeline();  // 0x0089CB00, name invented
 
 RwBool GrassAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);  // 0x0048C470, name invented
 
-RxPipeline *CreateGrassAtomicPipeline(RxPipeline *pMaterialPipeline)
-{
-    if (pMaterialPipeline == NULL)
-        return NULL;
-
-    RxPipeline *pPipeline = RxPipelineCreate();
-    if (pPipeline != NULL)
-    {
-        RxLockedPipe *pLocked = RxPipelineLock(pPipeline);
-        if (pLocked != NULL)
-        {
-            RxNodeDefinition *pNodeDefinition = RxNodeDefinitionGetPS2Atomic();
-            pLocked = RxLockedPipeAddFragment(pLocked, NULL, pNodeDefinition, NULL);
-            RxPipelineFindNodeByName(pLocked, pNodeDefinition->name, NULL, NULL);
-            RxPipeline *pUnlocked = RxLockedPipeUnlock(pLocked);
-            if (pUnlocked != NULL)
-            {
-                RxPipelineNode *pNode = RxPipelineFindNodeByName(pUnlocked, pNodeDefinition->name, NULL, NULL);
-                RxPS2AtomicSetSetupCallback(pNode, PS2_ATOMIC_SETUP_CALLBACK, GrassAtomicSetup);
-                RxPS2AtomicSetMaterialPipeline(pNode, pMaterialPipeline);
-                return pPipeline;
-            }
-        }
-        RxPipelineDestroy(pPipeline);
-    }
-
-    return NULL;
-}
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateGrassAtomicPipeline, GrassAtomicSetup)
 
 RwBool CreateGrassPipelines()
 {
