@@ -1,0 +1,8 @@
+src: src/RenderWare/src/plcore/bastream.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwStreamClose
+- RwStreamOpen
+- RwStreamSetFreeListCreateParams
+- _rwStreamModuleClose
+- _rwStreamModuleOpen

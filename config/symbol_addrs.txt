@@ -634,6 +634,15 @@ RwStreamWriteInt16 = 0x00332F68; // type:func
 RwStreamReadInt16 = 0x00332F90; // type:func
 RwStreamReadInt32 = 0x00333030; // type:func
 
+// RenderWare stream lifecycle.
+RwStreamSetFreeListCreateParams = 0x00338020; // type:func
+_rwStreamModuleOpen = 0x003381F8; // type:func
+_rwStreamModuleClose = 0x00338270; // type:func
+_rwStreamFreeListBlockSize = 0x00667918; // type:s32
+_rwStreamFreeListPreallocBlocks = 0x0066791C; // type:s32
+streamModule = 0x0066C228; // size:0x8
+_rwStreamFreeList = 0x00825010; // type:char
+
 // RenderWare error module.
 func_003331D8 = 0x003331D8; // type:func
 _rwErrorOpen = 0x00333218; // type:func
