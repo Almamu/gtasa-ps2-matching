@@ -1,6 +1,7 @@
 src: src/Game/Control/garages.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- ActivateGarage__8CGaragesFs
 - AddOne__8CGaragesFffffffffUcUiPcUi
 - AllRespraysCloseOrOpen__8CGaragesFb
 - AsAtomicModelInfoPtr__14CBaseModelInfoFv
