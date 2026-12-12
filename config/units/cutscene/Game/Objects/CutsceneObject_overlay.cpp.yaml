@@ -3,4 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CreateShadow__15CCutsceneObjectFv
 - PreRender__15CCutsceneObjectFv
+- ProcessControl__15CCutsceneObjectFv
 - SetModelIndex__15CCutsceneObjectFUi
+- __ct__15CCutsceneObjectFv
+- __dt__15CCutsceneObjectFv
