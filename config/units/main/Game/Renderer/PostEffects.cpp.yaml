@@ -6,6 +6,7 @@ matched:
 - FilterFX_RestoreDayNightBalance__12CPostEffectsFv
 - FilterFX_StoreAndSetDayNightBalance__12CPostEffectsFv
 - HeatHazeFXInit__12CPostEffectsFv
+- ImmediateModeFilterStuffInitialize__12CPostEffectsFv
 - ImmediateModeRenderStatesReStore__12CPostEffectsFv
 - ImmediateModeRenderStatesSet__12CPostEffectsFv
 - ImmediateModeRenderStatesStore__12CPostEffectsFv

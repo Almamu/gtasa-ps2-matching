@@ -96,7 +96,7 @@ glabel RunGame__Fv
     /* 1469B8 00246838 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
     /* 1469BC 0024683C 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 1469C0 00246840 15000424 */   addiu     $a0, $zero, 0x15
-    /* 1469C4 00246844 60BD090C */  jal        func_0026F580
+    /* 1469C4 00246844 60BD090C */  jal        ConstructRenderList__9CRendererFv
     /* 1469C8 00246848 00000000 */   nop
     /* 1469CC 0024684C 7000013C */  lui        $at, %hi(D_006FFAA8)
     /* 1469D0 00246850 A8FA2290 */  lbu        $v0, %lo(D_006FFAA8)($at)
@@ -372,7 +372,7 @@ glabel RunGame__Fv
     /* 146DD0 00246C50 2D380000 */   daddu     $a3, $zero, $zero
     /* 146DD4 00246C54 00000000 */  nop
   .L00246C58:
-    /* 146DD8 00246C58 3C0C090C */  jal        func_002430F0
+    /* 146DD8 00246C58 3C0C090C */  jal        InitialiseWhenRestarting__5CGameFv
     /* 146DDC 00246C5C 00000000 */   nop
     /* 146DE0 00246C60 7000013C */  lui        $at, %hi(D_006FFAA9)
     /* 146DE4 00246C64 2D880000 */  daddu      $s1, $zero, $zero

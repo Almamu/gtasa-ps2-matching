@@ -421,46 +421,44 @@ void CGame::InitialiseWhenRestarting()
 
     if (FrontEndMenuManager.WantsToLoad)
     {
-        FrontEndMenuManager.MessageScreen("FELD_WR", true, false);
-
+        // Retail uses the same WantsToLoad value for the message guard and the choice at 0x00243124–0x0024312C.
         if (FrontEndMenuManager.WantsToLoad)
-        {
-            CGenericGameStorage::RestoreForStartLoad();
-
-            CStreaming::RemoveBigBuildings();
-        }
+            FrontEndMenuManager.MessageScreen("FELD_WR", true, false);
+        else
+            FrontEndMenuManager.MessageScreen("RESTART", true, false);
     }
 
+    if (FrontEndMenuManager.WantsToLoad)
+    {
+        LoadCodeOverlay("mc.pm", _overlay_load);
+        CGenericGameStorage::RestoreForStartLoad();
+        CStreaming::RemoveBigBuildings();
+    }
+
+    LoadCodeOverlay("init.pm", _overlay_load);
     ReInitGameObjectVariables();
 
     CTimeCycle::InitForRestart();
-
     CWeaponEffects::Init();
-
     CPlane::InitPlaneGenerationAndRemoval();
 
     if (FrontEndMenuManager.WantsToLoad)
     {
+        LoadCodeOverlay("mc.pm", _overlay_load);
         FrontEndMenuManager.WantsToLoad = false;
         CGenericGameStorage::InitRadioStationPositionList();
 
         if (CGenericGameStorage::GenericLoad(bWrongVersion))
         {
+            for (int32 i = 0; i < 35; i++)
+                FrontEndMenuManager.MessageScreen("FESZ_LS", true, false);
+
+            CGenericGameStorage::RestoreSavedScreenPosition();
             CTrain::InitTrains();
         }
         else
         {
-            int i;
-            const int WaitLoopNumIterations = 50;
-            for (i = 0; i < WaitLoopNumIterations; i++)
-            {
-                MessageLoop();
-                if (bWrongVersion)
-                    FrontEndMenuManager.MessageScreen("FES_LOC", true, false);
-                else
-                    FrontEndMenuManager.MessageScreen("FED_LFL", true, false);
-            }
-
+            FrontEndMenuManager.DisplayLoadResultMessage(bWrongVersion);
             TheCamera.SetFadeColour(0, 0, 0);
 
             ShutDownForRestart();
@@ -468,6 +466,7 @@ void CGame::InitialiseWhenRestarting()
             CTimer::Initialise();
             FrontEndMenuManager.WantsToLoad = false;
 
+            LoadCodeOverlay("init.pm", _overlay_load);
             ReInitGameObjectVariables();
             currLevel = LEVEL_GENERIC;
             bMissionPackGame = 0;
@@ -476,17 +475,16 @@ void CGame::InitialiseWhenRestarting()
     }
 
     CTimer::Update();
-
+    LoadCodeOverlay("init.pm", _overlay_load);
     AudioEngine.ResetSoundEffects();
     AudioEngine.Restart();
 
+    AudioEngine.SetAudioOutputMode(FrontEndMenuManager.m_PrefsAudioOutputMode);
     AudioEngine.SetMusicMasterVolume(FrontEndMenuManager.m_PrefsMusicVolume);
     AudioEngine.SetEffectsMasterVolume(FrontEndMenuManager.m_PrefsSfxVolume);
     AudioEngine.SetBassEnhanceOnOff(FrontEndMenuManager.m_PrefsUseBass);
     AudioEngine.SetRadioAutoRetuneOnOff(FrontEndMenuManager.m_PrefsAutoRetune);
     AudioEngine.InitialiseRadioStationID(FrontEndMenuManager.m_PrefsRadioStation);
-
-    D3DPoolsSetEnabled(1);
 }
 
 // Real name unknown. Spreads the model and pool memory relocation work across frames (0x002449A0).

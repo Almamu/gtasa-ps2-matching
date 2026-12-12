@@ -1629,7 +1629,7 @@ glabel func_0030DF30
     /* 20F844 0030F6C4 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 20F848 0030F6C8 C401A0E7 */  swc1       $f0, 0x1C4($sp)
     /* 20F84C 0030F6CC 080054C4 */  lwc1       $f20, 0x8($v0)
-    /* 20F850 0030F6D0 E44F0A0C */  jal        func_00293F90
+    /* 20F850 0030F6D0 E44F0A0C */  jal        DoesPointLieWithinZoneWithGivenName__9CTheZonesFPC7CVectorUx9eZoneType
     /* 20F854 0030F6D4 C801B4E7 */   swc1      $f20, 0x1C8($sp)
     /* 20F858 0030F6D8 27004010 */  beqz       $v0, .L0030F778
     /* 20F85C 0030F6DC 00000000 */   nop

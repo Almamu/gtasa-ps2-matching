@@ -1,0 +1,6 @@
+src: src/Game/Control/bridge.cpp
+matched:
+- Init__7CBridgeFv
+- ShouldLightsBeFlashing__7CBridgeFv
+- ThisIsABridgeObjectMovingUp__7CBridgeFUi
+- Update__7CBridgeFv

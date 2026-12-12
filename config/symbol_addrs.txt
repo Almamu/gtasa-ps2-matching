@@ -9,6 +9,7 @@ ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 
 // Water packets use a buffer separate from the sprite buffer.
 AddPS2FlatWaterTriangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC7CVector = 0x003C5340; // type:func (invented name)
+AddPS2FlatWaterRectangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC9CVector2DRC9CVector2D = 0x003C5220; // type:func (invented name)
 SetMode__20PS2WaterPacketBufferFi = 0x003C5980; // type:func (invented name)
 Reserve__20PS2WaterPacketBufferFi = 0x003C5880; // type:func (invented name)
 Commit__20PS2WaterPacketBufferFii = 0x003C5A60; // type:func (invented name)
@@ -167,6 +168,10 @@ D_00657EB0 = 0x00657EB0;
 
 // The BMX hop routine updates the crouch animation and installs the launch callback.
 ProcessBunnyHop__4CBmxFv = 0x003DCDA0; // type:func
+// The BMX ProcessAI override is in the retail vtable at 0x0065D860.
+ProcessAI__4CBmxFRUi = 0x003DB210; // type:func
+// The BMX PreRender override is in the retail vtable at 0x0065D79C.
+PreRender__4CBmxFv = 0x003DD2A0; // type:func
 // The BMX rider animation override updates the pedalling and crank animation state.
 ProcessDrivingAnims__4CBmxFP4CPedUc = 0x003DC280; // type:func
 
@@ -237,6 +242,7 @@ D_0086A930 = 0x0086A930;
 // PS2 sprite-buffer submitters, named from their position, shape, colour and UV inputs.
 AddPS2Sprite__FRC5RwV3dffUcUcUcUsUci = 0x003C4350; // type:func (invented name)
 AddPS2SpriteRotated__FRC5RwV3dfffUcUcUcUsUci = 0x003C4490; // type:func (invented name)
+RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUcUcUcUsUci = 0x003C45E0; // type:func (invented name)
 AddPS2ScreenSprite__FffffRC6RwRGBAUsUc = 0x003C45F0; // type:func (invented name)
 AddPS2ScreenSpriteUV__FffffRC6RwRGBAUsRC11RwTexCoordsRC11RwTexCoordsUc = 0x003C4700; // type:func (invented name)
 AddPS2SpriteCorners__FRC5RwV3dRC5RwV3dRC5RwV3dRC5RwV2dPCfRC6RwRGBAii = 0x003C4880; // type:func (invented name)
@@ -265,6 +271,16 @@ PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi = 0x0058D690; // t
 PS2TexturedTrianglesAlternateInstance__FP17PS2SpriteMeshDataPPv = 0x005A15B0; // type:func (invented name)
 PS2TexturedTrianglesAlternateWritePacket__Fv = 0x005A16F0; // type:func (invented name)
 PS2SpriteWritePacket__Fv = 0x0058D880; // type:func (invented name)
+
+// Cluster and packet callbacks registered by the PS2 sprite pipelines.
+PS2Sprite2dInstance__FP17PS2SpriteMeshDataPPv = 0x003C3780; // type:func (invented name)
+PS2Sprite2dWritePacket__Fv = 0x003C3870; // type:func (invented name)
+PS2SpriteQuadsAlternateInstance__FP17PS2SpriteMeshDataPPv = 0x004AC0B0; // type:func (invented name)
+PS2SpriteQuadsAlternateWritePacket__Fv = 0x004AC210; // type:func (invented name)
+PS2SpriteQuadsInstance__FP17PS2SpriteMeshDataPPv = 0x004ACCC0; // type:func (invented name)
+PS2SpriteQuadsWritePacket__Fv = 0x004ACDC0; // type:func (invented name)
+PS2TexturedTrianglesInstance__FP17PS2SpriteMeshDataPPv = 0x004B0A60; // type:func (invented name)
+PS2TexturedTrianglesWritePacket__Fv = 0x004B0BA0; // type:func (invented name)
 
 // Occluder arrays' constructors, identified from the static initializer at 0x0065A090.
 __ct__9CVuVectorFv = 0x003B6910; // type:func
@@ -645,3 +661,7 @@ GetPS2Pipeline = 0x003C1888; // type:func (invented name)
 BuildingDNEnvMapInstanceTest__FP16RxPS2AllPipeData = 0x00529D20; // type:func (invented name)
 BuildingDNEnvMapPostMesh__FP16RxPS2AllPipeData = 0x00529D30; // type:func (invented name)
 BuildingDNEnvMapInstance__FP16RxPS2AllPipeData = 0x00529D50; // type:func (invented name)
+
+// Bridge queries called by the entity light and player updates, respectively.
+ShouldLightsBeFlashing__7CBridgeFv = 0x00322870; // type:func
+ThisIsABridgeObjectMovingUp__7CBridgeFUi = 0x00322880; // type:func
