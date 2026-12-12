@@ -19,7 +19,7 @@ glabel func_0036F230
     /* 26F3C8 0036F248 0000228E */  lw         $v0, 0x0($s1)
     /* 26F3CC 0036F24C 1C004014 */  bnez       $v0, .L0036F2C0
     /* 26F3D0 0036F250 2D100000 */   daddu     $v0, $zero, $zero
-    /* 26F3D4 0036F254 80AD0D0C */  jal        func_0036B600
+    /* 26F3D4 0036F254 80AD0D0C */  jal        RxPipelineCreate
     /* 26F3D8 0036F258 00000000 */   nop
     /* 26F3DC 0036F25C 2D804000 */  daddu      $s0, $v0, $zero
     /* 26F3E0 0036F260 17000012 */  beqz       $s0, .L0036F2C0
@@ -31,7 +31,7 @@ glabel func_0036F230
     /* 26F3F8 0036F278 0400228E */  lw         $v0, 0x4($s1)
     /* 26F3FC 0036F27C 10004010 */  beqz       $v0, .L0036F2C0
     /* 26F400 0036F280 2D100002 */   daddu     $v0, $s0, $zero
-    /* 26F404 0036F284 52B70D0C */  jal        func_0036DD48
+    /* 26F404 0036F284 52B70D0C */  jal        RxPipelineLock
     /* 26F408 0036F288 2D200002 */   daddu     $a0, $s0, $zero
     /* 26F40C 0036F28C 09004010 */  beqz       $v0, .L0036F2B4
     /* 26F410 0036F290 2D282002 */   daddu     $a1, $s1, $zero
@@ -39,12 +39,12 @@ glabel func_0036F230
     /* 26F418 0036F298 2D200002 */   daddu     $a0, $s0, $zero
     /* 26F41C 0036F29C 05004010 */  beqz       $v0, .L0036F2B4
     /* 26F420 0036F2A0 00000000 */   nop
-    /* 26F424 0036F2A4 C8B40D0C */  jal        func_0036D320
+    /* 26F424 0036F2A4 C8B40D0C */  jal        RxLockedPipeUnlock
     /* 26F428 0036F2A8 2D200002 */   daddu     $a0, $s0, $zero
     /* 26F42C 0036F2AC 04004014 */  bnez       $v0, .L0036F2C0
     /* 26F430 0036F2B0 2D100002 */   daddu     $v0, $s0, $zero
   .L0036F2B4:
-    /* 26F434 0036F2B4 A4AD0D0C */  jal        func_0036B690
+    /* 26F434 0036F2B4 A4AD0D0C */  jal        RxPipelineDestroy
     /* 26F438 0036F2B8 2D200002 */   daddu     $a0, $s0, $zero
   .L0036F2BC:
     /* 26F43C 0036F2BC 2D100000 */  daddu      $v0, $zero, $zero

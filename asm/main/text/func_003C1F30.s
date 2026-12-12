@@ -21,14 +21,14 @@ glabel func_003C1F30
     /* 2C20D0 003C1F50 9000B07F */  sq         $s0, 0x90($sp)
     /* 2C20D4 003C1F54 8000B17F */  sq         $s1, 0x80($sp)
     /* 2C20D8 003C1F58 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 2C20DC 003C1F5C 80AD0D0C */  jal        func_0036B600
+    /* 2C20DC 003C1F5C 80AD0D0C */  jal        RxPipelineCreate
     /* 2C20E0 003C1F60 2DA00000 */   daddu     $s4, $zero, $zero
     /* 2C20E4 003C1F64 2DB84000 */  daddu      $s7, $v0, $zero
     /* 2C20E8 003C1F68 0000428E */  lw         $v0, 0x0($s2)
     /* 2C20EC 003C1F6C 2D20E002 */  daddu      $a0, $s7, $zero
     /* 2C20F0 003C1F70 2C00E2AE */  sw         $v0, 0x2C($s7)
     /* 2C20F4 003C1F74 0400438E */  lw         $v1, 0x4($s2)
-    /* 2C20F8 003C1F78 52B70D0C */  jal        func_0036DD48
+    /* 2C20F8 003C1F78 52B70D0C */  jal        RxPipelineLock
     /* 2C20FC 003C1F7C 3000E3AE */   sw        $v1, 0x30($s7)
     /* 2C2100 003C1F80 D6550E0C */  jal        func_00395758
     /* 2C2104 003C1F84 2DA84000 */   daddu     $s5, $v0, $zero
@@ -36,13 +36,13 @@ glabel func_003C1F30
     /* 2C210C 003C1F8C 2D20A002 */  daddu      $a0, $s5, $zero
     /* 2C2110 003C1F90 2D280000 */  daddu      $a1, $zero, $zero
     /* 2C2114 003C1F94 2D30C002 */  daddu      $a2, $s6, $zero
-    /* 2C2118 003C1F98 B6B70D0C */  jal        func_0036DED8
+    /* 2C2118 003C1F98 B6B70D0C */  jal        RxLockedPipeAddFragment
     /* 2C211C 003C1F9C 2D380000 */   daddu     $a3, $zero, $zero
     /* 2C2120 003C1FA0 2DA84000 */  daddu      $s5, $v0, $zero
     /* 2C2124 003C1FA4 0000C58E */  lw         $a1, 0x0($s6)
     /* 2C2128 003C1FA8 2D20A002 */  daddu      $a0, $s5, $zero
     /* 2C212C 003C1FAC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2C2130 003C1FB0 B6BC0D0C */  jal        func_0036F2D8
+    /* 2C2130 003C1FB0 B6BC0D0C */  jal        RxPipelineFindNodeByName
     /* 2C2134 003C1FB4 2D380000 */   daddu     $a3, $zero, $zero
     /* 2C2138 003C1FB8 0800438E */  lw         $v1, 0x8($s2)
     /* 2C213C 003C1FBC 08004526 */  addiu      $a1, $s2, 0x8
@@ -110,12 +110,12 @@ glabel func_003C1F30
     /* 2C2218 003C2098 0400A2AF */   sw        $v0, 0x4($sp)
     /* 2C221C 003C209C 00000000 */  nop
   .L003C20A0:
-    /* 2C2220 003C20A0 C8B40D0C */  jal        func_0036D320
+    /* 2C2220 003C20A0 C8B40D0C */  jal        RxLockedPipeUnlock
     /* 2C2224 003C20A4 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2C2228 003C20A8 0000C58E */  lw         $a1, 0x0($s6)
     /* 2C222C 003C20AC 2D380000 */  daddu      $a3, $zero, $zero
     /* 2C2230 003C20B0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2C2234 003C20B4 B6BC0D0C */  jal        func_0036F2D8
+    /* 2C2234 003C20B4 B6BC0D0C */  jal        RxPipelineFindNodeByName
     /* 2C2238 003C20B8 2D204000 */   daddu     $a0, $v0, $zero
     /* 2C223C 003C20BC 6800458E */  lw         $a1, 0x68($s2)
     /* 2C2240 003C20C0 B8560E0C */  jal        func_00395AE0
