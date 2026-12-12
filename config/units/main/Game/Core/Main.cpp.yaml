@@ -20,6 +20,7 @@ matched:
 - RenderEffects__Fv
 - RenderScene__Fv
 - ResetIop__Fv
+- RunGame__Fv
 - drawMenu__Fv
 - main
 constants:
@@ -73,6 +74,11 @@ constants:
   ResetIop__Fv+0x4: 0x005FA2D8
   ResetIop__Fv+0x8: 0x005FA2E8
   ResetIop__Fv+0x18: 0x00666258
+  RunGame__Fv+0x4: 0x005FA580
+  RunGame__Fv+0x30: 0x005FA598
+  RunGame__Fv+0x3c: 0x005FA5A8
+  RunGame__Fv+0x5c: 0x006662A0
+  RunGame__Fv+0x540: 0x006662A8
   main+0x48: 0x00666230
   main+0x8c: 0x00666238
   main+0xac: 0x00666240

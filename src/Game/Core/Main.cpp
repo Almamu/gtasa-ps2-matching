@@ -4,6 +4,7 @@
 #include <rpworld.h>
 #include "Camera.h"
 #include "Game.h"
+#include "LoadMonitor.h"
 #include "Pad.h"
 #include "TimeCycle.h"
 #include "Timer.h"
@@ -22,6 +23,7 @@
 #include "../RwStuff/setup.h"
 #include "../skeleton/skeleton.h"
 #include "../Control/replay.h"
+#include "../Control/cheat.h"
 #include "../FrontEnd/loadingscreen.h"
 #include "../Renderer/specialfx.h"
 #include "../Pipes/PC_PlantsMgr.h"
@@ -819,11 +821,15 @@ char *GetLevelSplashScreen(int32 level)
     return splashScreens[level];
 }
 
-void LoadingScreen(const char *pMsg, const char *pMsg2, const char *pSplashName)
+static inline void SetLoadingMessage(const char *pMsg, const char *pMsg2)
 {
-    // the PS2's only sets the message (2466d0: no NewChunkLoaded after it)
     if (pMsg)
         CLoadingScreen::SetLoadingBarMsg(pMsg, pMsg2);
+}
+
+void LoadingScreen(const char *pMsg, const char *pMsg2, const char *pSplashName)
+{
+    SetLoadingMessage(pMsg, pMsg2);
 }
 
 void PrintRwUsageInfo()
@@ -1298,6 +1304,173 @@ void Idle(void *param)
 
     DoRWStuffEndOfFrame();
 }
+
+#ifdef GTA_PS2
+// The fog override is shared with the PS2 post-effects renderer at 0x00515DE0.
+extern bool gUsePostEffectFogOverride;
+extern RwUInt32 gPostEffectFogShade;
+extern RwInt32 gPostEffectFarClip;
+extern RwRGBA gFrameClearColour;
+
+static inline void BeginWorldFrame()
+{
+    float viewWindow = CMaths::Tan((PI / 360.0f) * CDraw::GetFOV());
+    CDraw::CalculateAspectRatio();
+    CameraSize(Scene.camera, NULL, viewWindow, CDraw::GetAspectRatio());
+    CVisibilityPlugins::SetRenderWareCamera(Scene.camera);
+    RwCameraClear(Scene.camera, &gFrameClearColour, rwCAMERACLEARZ);
+    if (RsCameraBeginUpdate(Scene.camera))
+    {
+        DefinedState();
+        TheCamera.UpdateViewMatrix();
+        CClouds::RenderSkyPolys();
+    }
+}
+
+static inline bool8 CheckForStartupSave()
+{
+    if (TheMemoryCard.CheckForValidSave(0))
+    {
+        CGame::currLevel = static_cast<eLevelName>(TheMemoryCard.GetSavedLevel());
+        return true;
+    }
+    return false;
+}
+
+void RunGame()
+{
+    printf("Into TheGame!!!\n");
+    CMemoryMgr::PushMemId(1);
+    CTimer::Initialise();
+    CGame::Initialise("DATA\\GTA.DAT");
+    SetLoadingMessage("Starting Game", NULL);
+
+    LoadCodeOverlay("mc.pm", _overlay_load);
+    bool8 loadSavedGame = CheckForStartupSave();
+
+    for (;;)
+    {
+        FrontEndMenuManager.WantsToLoad = false;
+        CTimer::Update();
+        CLoadingScreen::Shutdown(false);
+        FrontEndMenuManager.m_field33 = false;
+
+        while (FrontEndMenuManager.m_WantsToRestartGame != true && !loadSavedGame)
+        {
+            CSprite2d::InitPerFrame();
+            CFont::InitPerFrame();
+            CPointLights::InitForFrame();
+
+            CMemoryMgr::PushMemId(18);
+            CGame::Process();
+            CMemoryMgr::PopMemId();
+
+            CMemoryMgr::PushMemId(31);
+            AudioEngine.Service();
+            CMemoryMgr::PopMemId();
+
+            if (FrontEndMenuManager.m_WantsToRestartGame == true || loadSavedGame)
+                break;
+
+            SetLightsWithTimeOfDayColour(Scene.world);
+            CMemoryMgr::PushMemId(21);
+            CRenderer::ConstructRenderList();
+
+            if (!FrontEndMenuManager.m_field5c && TheCamera.GetScreenFadeStatus() != DARK_SCREEN)
+            {
+                CRenderer::PreRender();
+                CWorld::ProcessPedsAfterPreRender();
+                FlagPipelineLightsChanged();
+                CMirrors::BeforeMainRender();
+
+                if (gUsePostEffectFogOverride)
+                {
+                    RwCameraSetFarClipPlane(Scene.camera, gPostEffectFarClip);
+                    Scene.camera->fogPlane = MIN(CTimeCycle::GetFogStart(), gPostEffectFarClip * 0.1f);
+                    RwUInt32 fog = gPostEffectFogShade;
+                    RwRenderStateSet(rwRENDERSTATEFOGCOLOR, (void *)((fog << 24) | (fog << 16) | (fog << 8) | fog));
+                }
+                else
+                {
+                    RwCameraSetFarClipPlane(Scene.camera, CTimeCycle::GetFarClip());
+                    Scene.camera->fogPlane = CTimeCycle::GetFogStart();
+                }
+
+                if (CWeather::LightningFlash)
+                {
+                    CTimeCycle::SetFogRed(255);
+                    CTimeCycle::SetFogGreen(255);
+                    CTimeCycle::SetFogBlue(255);
+                    BeginWorldFrame();
+                }
+                else
+                {
+                    BeginWorldFrame();
+                }
+
+                DefinedState();
+                CMirrors::RenderMirrorBuffer();
+                RenderScene();
+                EmptyMainFunction2();
+                RenderEffects();
+
+                if ((TheCamera.GetBlurType() == 0 || TheCamera.GetBlurType() == 2) &&
+                    TheCamera.m_ScreenReductionPercentage > 0.0f)
+                    TheCamera.SetMotionBlurAlpha(150);
+
+                TheCamera.RenderMotionBlur();
+                Render2dStuff();
+            }
+            else
+            {
+                CDraw::CalculateAspectRatio();
+                float viewWindow = CMaths::Tan((PI / 360.0f) * CDraw::GetFOV());
+                CameraSize(Scene.camera, NULL, viewWindow, CDraw::GetAspectRatio());
+                CVisibilityPlugins::SetRenderWareCamera(Scene.camera);
+                RwCameraClear(Scene.camera, &gFrameClearColour, rwCAMERACLEARZ);
+                RsCameraBeginUpdate(Scene.camera);
+            }
+
+            drawMenu();
+
+            if (FrontEndMenuManager.WantsToLoad == true)
+            {
+                CMemoryMgr::PopMemId();
+                break;
+            }
+
+            DoFade();
+            Render2dStuffAfterFade();
+            g_LoadMonitor.Render();
+            CDebug::DebugDisplayTextBuffer();
+            FlushObrsPrintfs();
+            (RwCameraEndUpdate)(Scene.camera);
+            RsCameraShowRaster(Scene.camera);
+            CTimer::Update();
+            CMemoryMgr::PopMemId();
+        }
+
+        CCheat::ResetCheats();
+        CPad::StopPadsShaking();
+        CGame::ShutDownForRestart();
+        CTimer::Stop();
+
+        if (FrontEndMenuManager.m_WantsToRestartGame != true && !loadSavedGame)
+            break;
+
+        if (loadSavedGame == true)
+        {
+            FrontEndMenuManager.m_WantsToRestartGame = true;
+            FrontEndMenuManager.WantsToLoad = true;
+            FrontEndMenuManager.MessageScreen("FELD_WR", false, false);
+        }
+
+        CGame::InitialiseWhenRestarting();
+        FrontEndMenuManager.m_WantsToRestartGame = false;
+        loadSavedGame = false;
+    }
+}
+#endif
 
 RsEventStatus AppEventHandler(RsEvent event, void *param)
 {
