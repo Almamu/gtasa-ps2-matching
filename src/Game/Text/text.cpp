@@ -754,13 +754,13 @@ char *CText::Get(const char *Ident)
 
 CText::CText()
 {
+    LanguageCode = 'e';
     bMissionTextIsLoaded = false;
     bUsesMultipleTextChunks = false;
-    LanguageCode = 'e';
     for (UInt16 loop = 0; loop < MISSION_TEXT_NAME_LENGTH; loop++)
         LoadedMissionTextName[loop] = 0;
 
-    for (Int32 i = 0; i < GXT_ERROR_STRING_LENGTH; i++)
+    for (UInt16 i = 0; i < GXT_ERROR_STRING_LENGTH; i++)
         GxtErrorString[i] = 0;
 }
 

@@ -1868,8 +1868,14 @@ Bool8 CAEPedSpeechAudioEntity::GetVoiceAndTypeFromModel(Int32 iModel)
     return true;
 }
 
+// TODO(#414): Recover the original helper declarations for the out-of-line PS2 calls.
+#pragma push
+#pragma dont_inline on
 Int16 CAEPedSpeechAudioEntity::GetSoundAndBankIDs(Int16 GlobalSpeechContext, Int16 *pSpecificSpeechContext)
 {
+    const Int16 playerContextLimit = 108;      // 0x005623F0
+    const Int16 girlfriendContextLimit = 117;  // 0x005625A8
+
     Int16 FirstID, LastID;
     Int16 RepeatedPhrase;
     Int16 Try;
@@ -1909,60 +1915,71 @@ Int16 CAEPedSpeechAudioEntity::GetSoundAndBankIDs(Int16 GlobalSpeechContext, Int
     {
         switch (m_PedType)
         {
-        // original bug: each test lets the END context through, one past its speech table
+        // The PS2 checks both bounds of the speech context in each voice bank.
         case PED_TYPE_GEN:
-            if (PedTypeSpecificSpeechContext > CONTEXT_GEN_END)
-                return -1;
-            m_BankID = gGenSpeechVoiceToBankLookup[m_VoiceID];
-            FirstID = gGenSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][0];
-            LastID = gGenSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][1];
-            if (FirstID == 255)
-                return -1;
-            break;
-        case PED_TYPE_EMG:
-            if (PedTypeSpecificSpeechContext > CONTEXT_EMG_END)
-                return -1;
-            m_BankID = gEmgSpeechVoiceToBankLookup[m_VoiceID];
-            FirstID = gEmgSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][0];
-            LastID = gEmgSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][1];
-            if (FirstID == -1)
-                return -1;
-            break;
-        case PED_TYPE_PLAYER:
-            if (PedTypeSpecificSpeechContext > CONTEXT_PLY_END)
-                return -1;
-            MoodToUse = GetCurrentCJMood();
-            while (true)
+            if (PedTypeSpecificSpeechContext < CONTEXT_GEN_END + 1 && PedTypeSpecificSpeechContext >= 0)
             {
-                VoiceToUse = GetVoiceForMood(MoodToUse);
-                if (MoodToUse == MOOD_CR || gPlySpeechLookup[PedTypeSpecificSpeechContext][VoiceToUse][0] != -1)
-                    break;
-                MoodToUse = GetNextMoodToUse(MoodToUse);
+                m_BankID = gGenSpeechVoiceToBankLookup[m_VoiceID];
+                FirstID = gGenSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][0];
+                LastID = gGenSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][1];
+                if (FirstID == 255)
+                    return -1;
+                break;
             }
-            m_BankID = gPlySpeechVoiceToBankLookup[VoiceToUse];
-            FirstID = gPlySpeechLookup[PedTypeSpecificSpeechContext][VoiceToUse][0];
-            LastID = gPlySpeechLookup[PedTypeSpecificSpeechContext][VoiceToUse][1];
-            if (FirstID == -1)
-                return -1;
-            break;
+            return -1;
+        case PED_TYPE_EMG:
+            if (PedTypeSpecificSpeechContext < CONTEXT_EMG_END + 1 && PedTypeSpecificSpeechContext >= 0)
+            {
+                m_BankID = gEmgSpeechVoiceToBankLookup[m_VoiceID];
+                FirstID = gEmgSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][0];
+                LastID = gEmgSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][1];
+                if (FirstID == -1)
+                    return -1;
+                break;
+            }
+            return -1;
+        case PED_TYPE_PLAYER:
+            if (PedTypeSpecificSpeechContext < playerContextLimit && PedTypeSpecificSpeechContext >= 0)
+            {
+                MoodToUse = GetCurrentCJMood();
+                VoiceToUse = GetVoiceForMood(MoodToUse);
+                while (MoodToUse != MOOD_CR)
+                {
+                    if (gPlySpeechLookup[PedTypeSpecificSpeechContext][VoiceToUse][0] != -1)
+                        break;
+                    MoodToUse = GetNextMoodToUse(MoodToUse);
+                    VoiceToUse = GetVoiceForMood(MoodToUse);
+                }
+                m_BankID = gPlySpeechVoiceToBankLookup[VoiceToUse];
+                FirstID = gPlySpeechLookup[PedTypeSpecificSpeechContext][VoiceToUse][0];
+                LastID = gPlySpeechLookup[PedTypeSpecificSpeechContext][VoiceToUse][1];
+                if (FirstID == -1)
+                    return -1;
+                break;
+            }
+            return -1;
         case PED_TYPE_GANG:
-            if (PedTypeSpecificSpeechContext > CONTEXT_GNG_END)
-                return -1;
-            m_BankID = gGngSpeechVoiceToBankLookup[m_VoiceID];
-            FirstID = gGngSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][0];
-            LastID = gGngSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][1];
-            if (FirstID == -1)
-                return -1;
-            break;
+            if (PedTypeSpecificSpeechContext < CONTEXT_GNG_END + 1 && PedTypeSpecificSpeechContext >= 0)
+            {
+                m_BankID = gGngSpeechVoiceToBankLookup[m_VoiceID];
+                FirstID = gGngSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][0];
+                LastID = gGngSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][1];
+                if (FirstID == -1)
+                    return -1;
+                break;
+            }
+            return -1;
         case PED_TYPE_GIRLFRIEND:
-            if (PedTypeSpecificSpeechContext > CONTEXT_GFD_END)
-                return -1;
-            m_BankID = gGfdSpeechVoiceToBankLookup[m_VoiceID];
-            FirstID = gGfdSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][0];
-            LastID = gGfdSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][1];
-            if (FirstID == -1)
-                return -1;
-            break;
+            if (PedTypeSpecificSpeechContext < girlfriendContextLimit && PedTypeSpecificSpeechContext >= 0)
+            {
+                m_BankID = gGfdSpeechVoiceToBankLookup[m_VoiceID];
+                FirstID = gGfdSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][0];
+                LastID = gGfdSpeechLookup[PedTypeSpecificSpeechContext][m_VoiceID][1];
+                if (FirstID == -1)
+                    return -1;
+                break;
+            }
+            return -1;
         default:
             return -1;
         }
@@ -2020,6 +2037,8 @@ Int16 CAEPedSpeechAudioEntity::GetSoundAndBankIDs(Int16 GlobalSpeechContext, Int
 
     return m_SoundID - FirstID;
 }
+#pragma pop
+
 
 // This helper precedes PlayLoadedSound in the PS2 executable (0x00562F40).
 #pragma auto_inline off

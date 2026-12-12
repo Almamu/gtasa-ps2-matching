@@ -1186,20 +1186,35 @@ void CClothesBuilder::BuildBoneIndexConversionTable(uint8 *pTable, RpHAnimHierar
 RwTexture *CClothesBuilder::CopyTexture(RwTexture *pSrc)
 {
     RwRaster *pSrcRaster = RwTextureGetRaster(pSrc);
-    uint32 format = pSrcRaster->cFormat & ~((rwRASTERFORMATAUTOMIPMAP | rwRASTERFORMATMIPMAP) >> 8);
+    uint32 format = (pSrcRaster->cFormat << 8) & ~(rwRASTERFORMATAUTOMIPMAP | rwRASTERFORMATMIPMAP);
 
     RwRaster *pDestRaster = RwRasterCreate(RwRasterGetWidth(pSrcRaster), RwRasterGetHeight(pSrcRaster),
-                                           pSrcRaster->depth, (format << 8) | rwRASTERTYPETEXTURE);
+                                           pSrcRaster->depth, format | rwRASTERTYPETEXTURE);
 
     uint8 *pSrcPixels = RwRasterLock(pSrcRaster, 0, rwRASTERLOCKREAD);
     uint8 *pDestPixels = RwRasterLock(pDestRaster, 0, rwRASTERLOCKWRITE);
-    memcpy(pDestPixels, pSrcPixels, RwRasterGetHeight(pSrcRaster) * RwRasterGetStride(pSrcRaster));
+    memcpy(pDestPixels, pSrcPixels, RwRasterGetStride(pSrcRaster) * RwRasterGetHeight(pSrcRaster));
     RwRasterUnlock(pSrcRaster);
     RwRasterUnlock(pDestRaster);
+
+    // PS2 clothes textures keep a 256-entry palette (0x008924F4).
+    void *pSrcPalette = RwRasterLockPalette(pSrcRaster, rwRASTERLOCKREAD);
+    void *pDestPalette = RwRasterLockPalette(pDestRaster, rwRASTERLOCKWRITE);
+    memcpy(pDestPalette, pSrcPalette, CLOTHES_PALETTE_SIZE * sizeof(RwRGBA));
+    RwRasterUnlockPalette(pSrcRaster);
+    RwRasterUnlockPalette(pDestRaster);
 
     RwTexture *pDestTexture = RwTextureCreate(pDestRaster);
     RwTextureSetFilterMode(pDestTexture, rwFILTERLINEAR);
     return pDestTexture;
+}
+
+// The PS2 arranges indexed raster palettes in groups of eight entries.
+static const int32 paletteGroupOrder[4] = {0, 16, 8, 24};
+
+static inline int32 GetPaletteIndex(int32 index)
+{
+    return (index & 0xE7) | paletteGroupOrder[(index >> 3) & 3];
 }
 
 void CClothesBuilder::PlaceTextureOnTopOfTexture(RwTexture *pDest, RwTexture *pSrc)
@@ -1208,19 +1223,36 @@ void CClothesBuilder::PlaceTextureOnTopOfTexture(RwTexture *pDest, RwTexture *pS
     RwRaster *pDestRaster = RwTextureGetRaster(pDest);
     int32 i;
 
-    uint32 *pSrcPixels = (uint32 *)RwRasterLock(pSrcRaster, 0, rwRASTERLOCKREADWRITE);
-    uint32 *pDestPixels = (uint32 *)RwRasterLock(pDestRaster, 0, rwRASTERLOCKREADWRITE);
+    uint8 *pSrcPixels = RwRasterLock(pSrcRaster, 0, rwRASTERLOCKREADWRITE);
+    uint8 *pDestPixels = RwRasterLock(pDestRaster, 0, rwRASTERLOCKREADWRITE);
+    uint8 *pOutputPixels = pDestPixels;
+    RwRGBA *pSrcPalette = (RwRGBA *)RwRasterLockPalette(pSrcRaster, rwRASTERLOCKREADWRITE);
+    RwRGBA *pDestPalette = (RwRGBA *)RwRasterLockPalette(pDestRaster, rwRASTERLOCKREADWRITE);
 
-    for (i = 0; i < RwRasterGetWidth(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
+    uint8 maxPaletteIndex = 0;
+    for (i = 0; i < RwRasterGetStride(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
     {
-        if (*pSrcPixels & 0xff000000)
-            *pDestPixels = *pSrcPixels;
-        pSrcPixels++;
+        if (*pDestPixels > maxPaletteIndex)
+            maxPaletteIndex = *pDestPixels;
         pDestPixels++;
     }
 
+    for (i = 0; i < RwRasterGetStride(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
+    {
+        if (pSrcPalette[GetPaletteIndex(*pSrcPixels)].alpha != 0)
+            *pOutputPixels = *pSrcPixels + (uint8)(maxPaletteIndex + 1);
+        pSrcPixels++;
+        pOutputPixels++;
+    }
+
+    uint8 paletteOffset = maxPaletteIndex + 1;
+    for (i = paletteOffset; i < CLOTHES_PALETTE_SIZE; i++)
+        pDestPalette[GetPaletteIndex(i)] = pSrcPalette[GetPaletteIndex(i - paletteOffset)];
+
     RwRasterUnlock(pSrcRaster);
     RwRasterUnlock(pDestRaster);
+    RwRasterUnlockPalette(pSrcRaster);
+    RwRasterUnlockPalette(pDestRaster);
 }
 
 void CClothesBuilder::ReducePaletteSize(RwTexture *pTex, int32 size)

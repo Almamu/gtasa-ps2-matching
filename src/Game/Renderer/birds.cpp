@@ -218,28 +218,23 @@ void CBirds::Update()
                         CamForward.x = 0.01f;
                     CamForward.Normalise();
                     float CamOrientation = CMaths::ATan2(CamForward.x, CamForward.y);
-                    Angle = CamOrientation + ((CGeneral::GetRandomNumber() & 255) - 128) / 256.0f;
+                    Angle = CamOrientation + ((CGeneral::GetRandomNumber() & 255) - 128) * (1.0f / 256.0f);
                 }
 
-                // Android passes these to the constructor, whose arguments cl reads right to left, so CamPosn.y would
-                // be referenced before CamPosn.x and the range test below would square x first; the original squares y
-                // first, which by docs/symptoms/2026-11-12-1732 (5) means x was referenced first: stored one by one
-                CVector CreationCoors;
-                CreationCoors.x = CamPosn.x + Range * CMaths::Sin(Angle);
-                CreationCoors.y = CamPosn.y + Range * CMaths::Cos(Angle);
-                CreationCoors.z = CreationZ;
+                CVector CreationCoors(CamPosn.x + Range * CMaths::Sin(Angle),
+                                      CamPosn.y + Range * CMaths::Cos(Angle), CreationZ);
                 float WaterZ;
 
                 if (!CWaterLevel::GetWaterLevelNoWaves(CreationCoors.x, CreationCoors.y, CreationCoors.z, &WaterZ, NULL,
                                                        NULL) ||
-                    WaterZ + 4.0f < CreationZ)
+                    4.0f + WaterZ < CreationCoors.z)
                 {
                     CVector FlightTarget = CamPosn;
                     CVector InFront = TheCamera.GetMatrix().GetForward();
                     InFront.z = 0.0f;
                     InFront.Normalise();
-                    FlightTarget += InFront * 8.0f;
-                    FlightTarget.z = CreationZ;
+                    FlightTarget += 8.0f * InFront;
+                    FlightTarget.z = CreationCoors.z;
 
                     CreateNumberOfBirds(CreationCoors, FlightTarget, NumBirdsToBeCreated, Type, true);
                 }
@@ -251,16 +246,18 @@ void CBirds::Update()
     Int32 TestBird = CTimer::m_FrameCounter % MAX_NUM_BIRDS;
     if (aBirds[TestBird].bActive == true)
     {
-        if ((aBirds[TestBird].Coors.x - CamPosn.x) * (aBirds[TestBird].Coors.x - CamPosn.x) +
-                (aBirds[TestBird].Coors.y - CamPosn.y) * (aBirds[TestBird].Coors.y - CamPosn.y) >
-            aBirds[TestBird].Range * aBirds[TestBird].Range)
+        pBird = &aBirds[TestBird];
+        if ((pBird->Coors.x - CamPosn.x) * (pBird->Coors.x - CamPosn.x) +
+                (pBird->Coors.y - CamPosn.y) * (pBird->Coors.y - CamPosn.y) >
+            pBird->Range * pBird->Range)
         {
-            aBirds[TestBird].bActive = false;
+            pBird->bActive = false;
             NumberOfBirds--;
         }
     }
 
-    CVector CamPos;
+    // Retail takes a second camera position snapshot before updating the birds (0x004B9A78-0x004B9AB8).
+    CVector CamPos = TheCamera.GetPosition();
     CVector CandidateCoors, DesiredSpeed;
     float SpeedChange;
 

@@ -21,6 +21,7 @@ matched:
 - SetEntryExitPtr__17InteriorManager_cFP10CEntryExit
 - SetStealableObjectStolen__17InteriorManager_cFP7CEntityUc
 - Update__17InteriorManager_cFv
+- __ct__15InteriorGroup_cFv
 - __dt__15InteriorGroup_cFv
 constants:
   AreAnimsLoaded__17InteriorManager_cFi+0xc: 0x00625D10

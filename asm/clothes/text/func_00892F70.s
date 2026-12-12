@@ -55,15 +55,15 @@ glabel func_00892F70
     /* 5698 00893018 02000524 */  addiu      $a1, $zero, 0x2
     /* 569C 0089301C 2DB06002 */  daddu      $s6, $s3, $zero
     /* 56A0 00893020 2DB84002 */  daddu      $s7, $s2, $zero
-    /* 56A4 00893024 180D0D0C */  jal        func_00343460
+    /* 56A4 00893024 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 56A8 00893028 2D802002 */   daddu     $s0, $s1, $zero
     /* 56AC 0089302C D000A48F */  lw         $a0, 0xD0($sp)
     /* 56B0 00893030 02000524 */  addiu      $a1, $zero, 0x2
-    /* 56B4 00893034 180D0D0C */  jal        func_00343460
+    /* 56B4 00893034 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 56B8 00893038 BC00A2AF */   sw        $v0, 0xBC($sp)
     /* 56BC 0089303C C000A48F */  lw         $a0, 0xC0($sp)
     /* 56C0 00893040 03000524 */  addiu      $a1, $zero, 0x3
-    /* 56C4 00893044 180D0D0C */  jal        func_00343460
+    /* 56C4 00893044 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 56C8 00893048 B800A2AF */   sw        $v0, 0xB8($sp)
     /* 56CC 0089304C 2DF04000 */  daddu      $fp, $v0, $zero
     /* 56D0 00893050 6051220C */  jal        InitPaletteOctTree__15CClothesBuilderFi
@@ -672,11 +672,11 @@ glabel func_00892F70
     /* 5F98 00893918 D000A48F */   lw        $a0, 0xD0($sp)
     /* 5F9C 0089391C 080D0D0C */  jal        RwRasterUnlock
     /* 5FA0 00893920 C000A48F */   lw        $a0, 0xC0($sp)
-    /* 5FA4 00893924 260D0D0C */  jal        func_00343498
+    /* 5FA4 00893924 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 5FA8 00893928 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 5FAC 0089392C 260D0D0C */  jal        func_00343498
+    /* 5FAC 0089392C 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 5FB0 00893930 D000A48F */   lw        $a0, 0xD0($sp)
-    /* 5FB4 00893934 260D0D0C */  jal        func_00343498
+    /* 5FB4 00893934 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 5FB8 00893938 C000A48F */   lw        $a0, 0xC0($sp)
     /* 5FBC 0089393C 7051220C */  jal        func_008945C0
     /* 5FC0 00893940 00000000 */   nop

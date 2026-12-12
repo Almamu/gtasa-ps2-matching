@@ -65,7 +65,7 @@ dlabel __vt__5CHeli
     /* 55C89C 0065C71C F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55C8A0 0065C720 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55C8A4 0065C724 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
-    /* 55C8A8 0065C728 10661400 */ .word func_00146610
+    /* 55C8A8 0065C728 10661400 */ .word VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType
     /* 55C8AC 0065C72C 00BE1600 */ .word CanPedStepOutCar__8CVehicleCFb
     /* 55C8B0 0065C730 90BF1600 */ .word CanPedJumpOutCar__8CVehicleCFP4CPed
     /* 55C8B4 0065C734 E0A11500 */ .word GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle

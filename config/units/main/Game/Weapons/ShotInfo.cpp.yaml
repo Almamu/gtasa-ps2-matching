@@ -5,5 +5,6 @@ matched:
 - GetPositionOfPossibleFlame__9CShotInfoFUcR7CVector
 - Initialise__9CShotInfoFv
 - Update__9CShotInfoFv
+- __ct__9CShotInfoFv
 constants:
   gaShotInfo: 0x006871A0
