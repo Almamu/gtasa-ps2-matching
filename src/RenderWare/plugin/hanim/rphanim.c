@@ -69,7 +69,7 @@ static void *HAnimOpen(void *instance, RwInt32 offset, RwInt32 size);
 static void *HAnimClose(void *instance, RwInt32 offset, RwInt32 size);
 static void *HAnimConstructor(void *object, RwInt32 offset, RwInt32 size);
 extern void *func_0039EA30(void *object, RwInt32 offset, RwInt32 size);
-extern void *func_0039EB18(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
+static void *HAnimCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
 extern RwStream *func_0039CC80(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
                               RwInt32 sizeInObject);
 extern RwStream *func_0039CE08(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
@@ -91,7 +91,7 @@ RwBool RpHAnimPluginAttach(void)
         return FALSE;
 
     RpHAnimAtomicGlobals.engineOffset = RwFrameRegisterPlugin(sizeof(RpHAnimFrameExtension), rwID_HANIMPLUGIN,
-                                                              HAnimConstructor, func_0039EA30, func_0039EB18);
+                                                              HAnimConstructor, func_0039EA30, HAnimCopy);
 
     success = RwFrameRegisterPluginStream(rwID_HANIMPLUGIN, func_0039CE08, func_0039CC80, HAnimSize);
 

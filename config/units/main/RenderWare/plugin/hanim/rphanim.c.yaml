@@ -1,5 +1,6 @@
 src: src/RenderWare/plugin/hanim/rphanim.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
 matched:
 - RpHAnimFrameGetHierarchy
 - RpHAnimFrameGetID
@@ -14,5 +15,6 @@ matched:
 constants:
   HAnimClose: 0x0039E9D8
   HAnimConstructor: 0x0039EA10
+  HAnimCopy: 0x0039EB18
   HAnimOpen: 0x0039E908
   HAnimSize: 0x0039EBE8

@@ -4000,6 +4000,7 @@ func_0039CC80 = 0x0039CC80; // type:func
 func_0039CE08 = 0x0039CE08; // type:func
 RpHAnimHierarchyCreateFromHierarchy = 0x0039D398; // type:func
 RpHAnimHierarchyUpdateMatrices = 0x0039DA18; // type:func
+RpHAnimHierarchyCreate = 0x0039DFA0; // type:func
 RpHAnimHierarchyDestroy = 0x0039E298; // type:func
 RpHAnimHierarchyDetachFrameIndex = 0x0039E5C0; // type:func
 RpHAnimFrameSetHierarchy = 0x0039E5D8; // type:func
