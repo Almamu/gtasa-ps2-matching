@@ -4,6 +4,7 @@ matched:
 - RwTexDictionaryRegisterPluginStream
 - RwTexDictionarySetStreamAlwaysCallBack
 - RwTexDictionaryStreamGetSize
+- RwTexDictionaryStreamWrite
 - RwTextureRegisterPluginStream
 - RwTextureSetStreamAlwaysCallBack
 - RwTextureStreamGetSize
@@ -11,3 +12,5 @@ matched:
 - _rwTextureChunkInfoRead
 constants:
   addNativeTextureSize: 0x0033C340
+  countTexturesInDictionary: 0x0033C3D0
+  writeNativeTexture: 0x0033C3E8
