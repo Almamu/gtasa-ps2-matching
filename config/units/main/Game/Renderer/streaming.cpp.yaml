@@ -51,6 +51,7 @@ matched:
 - IsFlagSet__14CStreamingInfoFi
 - IsInitialised__10CStreamingFv
 - IsObjectInCdImage__10CStreamingFi
+- IsTxdUsedByRequestedModels__10CStreamingFi
 - IsVeryBusy__10CStreamingFv
 - LoadAllRequestedModels__10CStreamingFb
 - LoadInitialPeds__10CStreamingFv
