@@ -5,6 +5,8 @@ matched:
 - DoGameSpecificStuffBeforeSave__19CGenericGameStorageFv
 - InitRadioStationPositionList__19CGenericGameStorageFv
 - PopulateDateFields__5CDateFRCcRCcRCcRCcRCcs
+- RestoreForStartLoad__19CGenericGameStorageFv
+- RestoreSavedScreenPosition__19CGenericGameStorageFv
 - __ct__5CDateFv
 - __gt__5CDateCFRC5CDate
 - __lt__5CDateCFRC5CDate

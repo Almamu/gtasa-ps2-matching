@@ -9,16 +9,23 @@
 #include "../Core/Camera.h"
 #include "../Core/CodeOverlay.h"
 #include "../Core/Game.h"
+#include "../Core/Main.h"
 #include "../Core/Stats.h"
 #include "../Core/World.h"
 #include "../Core/player.h"
 #include "../Core/ropes.h"
 #include "../Core/zones.h"
+#include "../FrontEnd/Frontend.h"
+#include "../FrontEnd/loadingscreen.h"
 #include "../Maths/Maths.h"
+#include "../Maths/Rect.h"
 #include "../Peds/PlayerPed.h"
 #include "../Peds/PopCycle.h"
 #include "../Renderer/Streaming.h"
+#include "../Renderer/font.h"
+#include "../Renderer/sprite2d.h"
 #include "../Renderer/mblur.h"
+#include "../RwStuff/handy.h"
 #include "../RwStuff/setup.h"
 #include "../Text/text.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (851b70-851c10, #383)
@@ -239,7 +246,49 @@ void CGenericGameStorage::InitNewSettingsAfterLoad()
 {
 }
 
+// PS2 settings restored from the save card after a successful load (0x003C7000).
+void CGenericGameStorage::RestoreSavedScreenPosition()
+{
+#ifdef GTA_PS2
+    const int noSavedScreenPosition = -9999;
+    if (FrontEndMenuManager.m_fieldps2_fc != noSavedScreenPosition ||
+        FrontEndMenuManager.m_fieldps2_100 != noSavedScreenPosition)
+    {
+        if (!CLoadingScreen::IsActive() && DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255))
+        {
+            CSprite2d::SetRecipNearClip();
+            CSprite2d::InitPerFrame();
+            CFont::InitPerFrame();
+            DefinedState2d();
+            CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+            DoRWStuffEndOfFrame();
+        }
+        FrontEndMenuManager.SetScreenPosition(FrontEndMenuManager.m_fieldps2_fc, FrontEndMenuManager.m_fieldps2_100);
+    }
+#endif
+}
+
 bool CGenericGameStorage::RestoreForStartLoad()
 {
+#ifdef GTA_PS2
+    if (!OpenFileForReading(NULL, 0))
+        return false;
+
+    LoadWorkBuffer();
+
+    CSimpleVariablesSaveStructure settings;
+    LoadDataFromWorkBuffer(&settings, sizeof(settings));
+    CGame::currLevel = static_cast<eLevelName>(settings.m_CurrLevel);
+    TheCamera.GetMatrix().SetTranslate(settings.m_CameraPosition.x, settings.m_CameraPosition.y, settings.m_CameraPosition.z);
+
+    if (!CloseFile() || ms_bFailed)
+    {
+        ms_bFailed = false;
+        return false;
+    }
+
+    return true;
+#else
     return false;
+#endif
 }
