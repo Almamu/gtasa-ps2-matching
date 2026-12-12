@@ -60,7 +60,19 @@ struct jpeg_component_info
     int dc_tbl_no;
     int ac_tbl_no;
     JDIMENSION width_in_blocks;
-    char pad20[0x34];
+    JDIMENSION height_in_blocks;
+    int DCT_scaled_size;
+    char pad28[8];
+    boolean component_needed;
+    char pad31[3];
+    int MCU_width;
+    int MCU_height;
+    int MCU_blocks;
+    int MCU_sample_width;
+    int last_col_width;
+    int last_row_height;
+    struct JQUANT_TBL *quant_table;
+    void *dct_table;
 };
 
 struct jpeg_scan_info;
@@ -73,6 +85,16 @@ struct jpeg_compress_struct;
 struct jpeg_decompress_struct;
 typedef jpeg_compress_struct *j_compress_ptr;
 typedef jpeg_decompress_struct *j_decompress_ptr;
+
+struct jpeg_input_controller
+{
+    int (*consume_input)(j_decompress_ptr);
+    void (*reset_input_controller)(j_decompress_ptr);
+    void (*start_input_pass)(j_decompress_ptr);
+    void (*finish_input_pass)(j_decompress_ptr);
+    boolean has_multiple_scans;
+    boolean eoi_reached;
+};
 
 struct jpeg_downsampler
 {
@@ -282,15 +304,19 @@ struct jpeg_decompress_struct
     boolean enable_1pass_quant;
     boolean enable_external_quant;
     boolean enable_2pass_quant;
-    char pad5b[5];
+    char pad5b;
+    JDIMENSION output_width;
     JDIMENSION output_height;
-    char pad64[0x10];
+    int out_color_components;
+    int output_components;
+    char pad6c[8];
     JSAMPARRAY colormap;
     JDIMENSION output_scanline;
     int input_scan_number;
     JDIMENSION input_iMCU_row;
     int output_scan_number;
-    char pad88[8];
+    JDIMENSION output_iMCU_row;
+    char pad8c[4];
     JQUANT_TBL *quant_tbl_ptrs[NUM_QUANT_TBLS];
     JHUFF_TBL *dc_huff_tbl_ptrs[NUM_HUFF_TBLS];
     JHUFF_TBL *ac_huff_tbl_ptrs[NUM_HUFF_TBLS];
@@ -303,12 +329,26 @@ struct jpeg_decompress_struct
     unsigned char Adobe_transform;
     char pad10a[2];
     jpeg_marker_struct *marker_list;  // 0x10c, cleared by jpeg_abort at 0x00895138
-    char pad110[0x70];
+    char pad110[0xc];
+    JDIMENSION total_iMCU_rows;
+    JSAMPLE *sample_range_limit;
+    int comps_in_scan;
+    jpeg_component_info *cur_comp_info[4];
+    JDIMENSION MCUs_per_row;
+    char pad13c[4];
+    int blocks_in_MCU;
+    char pad144[0x3c];
     struct jpeg_decomp_master *master;
     struct jpeg_d_main_controller *main;
-    char pad188[8];
+    struct jpeg_d_coef_controller *coef;
+    char pad18c[4];
     struct jpeg_input_controller *inputctl;
-    char pad194[0x1c];
+    char pad194[4];
+    struct jpeg_entropy_decoder *entropy;
+    struct jpeg_inverse_dct *idct;
+    char pad1a0[4];
+    struct jpeg_color_deconverter *cconvert;
+    char pad1a8[8];
 };
 
 jpeg_error_mgr *jpeg_std_error(jpeg_error_mgr *err);
