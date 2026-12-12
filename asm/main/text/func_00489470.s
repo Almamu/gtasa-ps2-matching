@@ -494,7 +494,7 @@ glabel func_00489470
   .L00489B68:
     /* 389CE8 00489B68 95FE6016 */  bnez       $s3, .L004895C0
     /* 389CEC 00489B6C 00000000 */   nop
-    /* 389CF0 00489B70 6C32120C */  jal        func_0048C9B0
+    /* 389CF0 00489B70 6C32120C */  jal        FlushTriPlantBuffer__14CGrassRendererFv
     /* 389CF4 00489B74 00000000 */   nop
     /* 389CF8 00489B78 01009426 */  addiu      $s4, $s4, 0x1
     /* 389CFC 00489B7C 00000000 */  nop

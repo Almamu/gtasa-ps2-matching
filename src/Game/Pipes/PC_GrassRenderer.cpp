@@ -11,12 +11,14 @@
 // m_vecCameraPos and PPTriPlantBuffer, dynamically initialised, in the order they're met
 CVector CGrassRenderer::m_vecCameraPos;
 static RwTexture *_pPlantTexture;
-float CGrassRenderer::m_closeDist;
+float CGrassRenderer::m_closeDist = 30.0f * 30.0f;
 float CGrassRenderer::m_windBending;
-float CGrassRenderer::m_farDist = GRASS_DEFAULT_FAR_ALPHA_DIST;
+float CGrassRenderer::m_farDist = 60.0f * 60.0f;
 // libGTASA's DWARF has it as this file's static (PC_GrassRenderer.cpp:87, no location: mobile never reads it); the
 // exe's .data has it right after m_farDist (8d1330) with 0xFFFF, so it's defined here
 static uint16 m_currScanCode = 0xFFFF;
+static uint16 m_lastScanCode = 0xFFFF;
+static RpAtomic **m_lastPlantModels;
 
 static CPPTriPlantBuffer PPTriPlantBuffer;
 
@@ -70,13 +72,29 @@ void CGrassRenderer::SetGlobalCameraPos(const CVector &camPos)
 
 void CGrassRenderer::SetCloseFarAlphaDist(float closeDist, float farDist)
 {
-    m_closeDist = closeDist;
-    m_farDist = farDist;
+    m_closeDist = closeDist * closeDist;
+    m_farDist = farDist * farDist;
 }
 
 void CGrassRenderer::SetGlobalWindBending(float bending)
 {
     m_windBending = bending;
+}
+
+void SetPlantCameraPosition(const CVector &camPos)
+{
+    CGrassRenderer::SetGlobalCameraPos(camPos);
+}
+
+// PS2 wrapper for the squared alpha distance limits (0x0048C9F0). Name invented.
+void SetPlantAlphaDistances(float closeDist, float farDist)
+{
+    CGrassRenderer::SetCloseFarAlphaDist(closeDist, farDist);
+}
+
+void SetPlantWindBending(float bending)
+{
+    CGrassRenderer::SetGlobalWindBending(bending);
 }
 
 static RpMaterial *setMatColourAndTextureCB(RpMaterial *pMat, void *pData)
@@ -264,12 +282,25 @@ void CPPTriPlantBuffer::Flush()
             break;
         }
 
-        const uint32 nextSeed = CGeneral::GetRandomNumber();
+        bool modelsChanged = false;
+        if (m_lastScanCode != m_currScanCode)
+        {
+            m_lastScanCode = m_currScanCode;
+            modelsChanged = true;
+        }
 
-        CGrassRenderer::DrawTriPlants(m_Buffer, m_currentIndex, plantModels, NULL);
+        if (plantModels != m_lastPlantModels)
+        {
+            m_lastPlantModels = plantModels;
+            modelsChanged = true;
+        }
+
+        if (modelsChanged)
+            CGrassRenderer::DrawTriPlants(m_Buffer, m_currentIndex, plantModels, NULL);
+        else
+            CGrassRenderer::DrawTriPlants(m_Buffer, m_currentIndex, NULL, NULL);
+
         m_currentIndex = 0;
-
-        CGeneral::SetRandomSeed(nextSeed);
     }
 }
 
