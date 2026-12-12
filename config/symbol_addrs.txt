@@ -277,3 +277,6 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
+
+// The particle vector rotation using the sine lookup table.
+RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df = 0x003CA4D0; // type:func
