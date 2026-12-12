@@ -23,7 +23,7 @@ glabel func_0038E388
     /* 28E530 0038E3B0 0000C27C */  sq         $v0, 0x0($a2)
     /* 28E534 0038E3B4 1000C624 */  addiu      $a2, $a2, 0x10
     /* 28E538 0038E3B8 801086AF */  sw         $a2, %gp_rel(D_0066C270)($gp)
-    /* 28E53C 0038E3BC 78C882DF */  ld         $v0, %gp_rel(D_00667A68)($gp)
+    /* 28E53C 0038E3BC 78C882DF */  ld         $v0, %gp_rel(skyPrim_State)($gp)
     /* 28E540 0038E3C0 1C8085C7 */  lwc1       $f5, %gp_rel(D_0066320C)($gp)
     /* 28E544 0038E3C4 10004230 */  andi       $v0, $v0, 0x10
     /* 28E548 0038E3C8 03004010 */  beqz       $v0, .L0038E3D8

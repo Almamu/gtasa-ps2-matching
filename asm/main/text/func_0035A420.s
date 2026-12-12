@@ -463,7 +463,7 @@ glabel func_0035A420
     /* 25AC34 0035AAB4 0C00028E */   lw        $v0, 0xC($s0)
   .L0035AAB8:
     /* 25AC38 0035AAB8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 25AC3C 0035AABC 40C888DF */  ld         $t0, %gp_rel(D_00667A30)($gp)
+    /* 25AC3C 0035AABC 40C888DF */  ld         $t0, %gp_rel(skyTest_1)($gp)
     /* 25AC40 0035AAC0 47000724 */  addiu      $a3, $zero, 0x47
     /* 25AC44 0035AAC4 B4C882AF */  sw         $v0, %gp_rel(D_00667AA4)($gp)
     /* 25AC48 0035AAC8 893BE870 */  pcpyld     $a3, $a3, $t0
@@ -477,7 +477,7 @@ glabel func_0035A420
     /* 25AC68 0035AAE8 0000677C */  sq         $a3, 0x0($v1)
     /* 25AC6C 0035AAEC 10006224 */  addiu      $v0, $v1, 0x10
     /* 25AC70 0035AAF0 801082AF */  sw         $v0, %gp_rel(D_0066C270)($gp)
-    /* 25AC74 0035AAF4 58C888DF */  ld         $t0, %gp_rel(D_00667A48)($gp)
+    /* 25AC74 0035AAF4 58C888DF */  ld         $t0, %gp_rel(skyClamp_1)($gp)
     /* 25AC78 0035AAF8 08000724 */  addiu      $a3, $zero, 0x8
     /* 25AC7C 0035AAFC 893BE870 */  pcpyld     $a3, $a3, $t0
     /* 25AC80 0035AB00 1000677C */  sq         $a3, 0x10($v1)

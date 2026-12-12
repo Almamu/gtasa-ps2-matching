@@ -19911,15 +19911,15 @@ segments:
       - [0x567B9C, sdata, sdata/D_00667A1C]
       - [0x567BA0, sdata, sdata/D_00667A20]
       - [0x567BA8, sdata, sdata/D_00667A28]
-      - [0x567BB0, sdata, sdata/D_00667A30]
+      - [0x567BB0, sdata, sdata/skyTest_1]
       - [0x567BB8, sdata, sdata/D_00667A38]
       - [0x567BC0, sdata, sdata/D_00667A40]
-      - [0x567BC8, sdata, sdata/D_00667A48]
+      - [0x567BC8, sdata, sdata/skyClamp_1]
       - [0x567BD0, sdata, sdata/D_00667A50]
       - [0x567BD8, sdata, sdata/D_00667A58]
       - [0x567BE0, sdata, sdata/D_00667A60]
       - [0x567BE4, sdata, sdata/D_00667A64]
-      - [0x567BE8, sdata, sdata/D_00667A68]
+      - [0x567BE8, sdata, sdata/skyPrim_State]
       - [0x567BF0, sdata, sdata/D_00667A70]
       - [0x567BF4, sdata, sdata/D_00667A74]
       - [0x567BF8, sdata, sdata/D_00667A78]
@@ -23162,7 +23162,7 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C308, name: sbss/D_0066C308 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C30C, name: sbss/D_0066C30C }
       - { start: 0x56b400, type: sbss, vram: 0x0066C310, name: sbss/D_0066C310 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C314, name: sbss/D_0066C314 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C314, name: sbss/skyAlphaTex }
       - { start: 0x56b400, type: sbss, vram: 0x0066C318, name: sbss/D_0066C318 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C31C, name: sbss/D_0066C31C }
       - { start: 0x56b400, type: sbss, vram: 0x0066C320, name: sbss/D_0066C320 }

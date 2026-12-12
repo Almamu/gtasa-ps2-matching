@@ -1,4 +1,5 @@
 #include "PS2Im3D.h"
+#include "../RwStuff/PS2GSState.h"
 
 // The PS2All instancing callbacks read the mesh pointer at offset 0x2C.
 struct PS2SpriteMeshData
@@ -114,7 +115,6 @@ extern RxPipeline *D_0066CB94;
 extern RxPipeline *D_0066CB80;
 extern RwUInt8 D_0066CB88;
 extern RwUInt8 D_0066CB8C;
-extern RwUInt64 D_00667A68;
 
 RwBool PS2SpriteRender(PS2SpriteVertex *pVerts, RwUInt32 count, RwMatrix *matrix)
 {
@@ -147,7 +147,7 @@ RwBool PS2SpriteCornersRender(PS2SpriteCorners *pVerts, RwUInt32 count, RwMatrix
     {
         RwBool clip = func_0035AF60();
         D_0066CB84 = pVerts;
-        D_0066CB88 = (D_00667A68 & 0x20) != 0;
+        D_0066CB88 = (skyPrim_State & 0x20) != 0;
         PS2Im3DPool *pPool = func_0036A358();
         pPool->elements = (void *)D_0066CB84;
         // The RenderWare pool uses an 80-byte stride (0x58D874).
@@ -230,7 +230,7 @@ RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt
     {
         RwBool clip = func_0035AF60();
         D_0066CC4C = triangles;
-        const RwUInt64 primitive = D_00667A68;
+        const RwUInt64 primitive = skyPrim_State;
         D_0066CC50 = (primitive & 0x20) != 0;
         const RwBool textured = (primitive & 0x10) != 0;
         D_00668E88 = textured;
@@ -391,7 +391,7 @@ RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count,
     {
         RwBool clip = func_0035AF60();
         D_0066C5E4 = triangles;
-        const RwUInt64 primitive = D_00667A68;
+        const RwUInt64 primitive = skyPrim_State;
         D_0066C5E8 = (primitive & 0x20) != 0;
         RwBool textured = (primitive & 0x10) != 0;
         D_006680BC = textured;

@@ -135,7 +135,7 @@ glabel func_003518F8
     /* 251C38 00351AB8 0000457C */  sq         $a1, 0x0($v0)
     /* 251C3C 00351ABC 10004224 */  addiu      $v0, $v0, 0x10
     /* 251C40 00351AC0 801082AF */  sw         $v0, %gp_rel(D_0066C270)($gp)
-    /* 251C44 00351AC4 40C884DF */  ld         $a0, %gp_rel(D_00667A30)($gp)
+    /* 251C44 00351AC4 40C884DF */  ld         $a0, %gp_rel(skyTest_1)($gp)
     /* 251C48 00351AC8 FAFF023C */  lui        $v0, (0xFFFABFFE >> 16)
     /* 251C4C 00351ACC FEBF4234 */  ori        $v0, $v0, (0xFFFABFFE & 0xFFFF)
     /* 251C50 00351AD0 0300033C */  lui        $v1, (0x30000 >> 16)

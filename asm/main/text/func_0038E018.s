@@ -24,25 +24,25 @@ glabel func_0038E018
     /* 28E1C4 0038E044 10004224 */  addiu      $v0, $v0, 0x10
     /* 28E1C8 0038E048 801082AF */  sw         $v0, %gp_rel(D_0066C270)($gp)
     /* 28E1CC 0038E04C 4700A390 */  lbu        $v1, 0x47($a1)
-    /* 28E1D0 0038E050 2411828F */  lw         $v0, %gp_rel(D_0066C314)($gp)
+    /* 28E1D0 0038E050 2411828F */  lw         $v0, %gp_rel(skyAlphaTex)($gp)
     /* 28E1D4 0038E054 FF006338 */  xori       $v1, $v1, 0xFF
     /* 28E1D8 0038E058 2B180300 */  sltu       $v1, $zero, $v1
     /* 28E1DC 0038E05C 25106200 */  or         $v0, $v1, $v0
     /* 28E1E0 0038E060 05004010 */  beqz       $v0, .L0038E078
     /* 28E1E4 0038E064 281183AF */   sw        $v1, %gp_rel(D_0066C318)($gp)
-    /* 28E1E8 0038E068 78C882DF */  ld         $v0, %gp_rel(D_00667A68)($gp)
+    /* 28E1E8 0038E068 78C882DF */  ld         $v0, %gp_rel(skyPrim_State)($gp)
     /* 28E1EC 0038E06C 40000324 */  addiu      $v1, $zero, 0x40
     /* 28E1F0 0038E070 04000010 */  b          .L0038E084
     /* 28E1F4 0038E074 25104300 */   or        $v0, $v0, $v1
   .L0038E078:
-    /* 28E1F8 0038E078 78C882DF */  ld         $v0, %gp_rel(D_00667A68)($gp)
+    /* 28E1F8 0038E078 78C882DF */  ld         $v0, %gp_rel(skyPrim_State)($gp)
     /* 28E1FC 0038E07C BFFF0324 */  addiu      $v1, $zero, -0x41
     /* 28E200 0038E080 24104300 */  and        $v0, $v0, $v1
   .L0038E084:
-    /* 28E204 0038E084 78C882FF */  sd         $v0, %gp_rel(D_00667A68)($gp)
+    /* 28E204 0038E084 78C882FF */  sd         $v0, %gp_rel(skyPrim_State)($gp)
     /* 28E208 0038E088 2900A690 */  lbu        $a2, 0x29($a1)
     /* 28E20C 0038E08C 6000033C */  lui        $v1, %hi(D_00600F90)
-    /* 28E210 0038E090 78C8828F */  lw         $v0, %gp_rel(D_00667A68)($gp)
+    /* 28E210 0038E090 78C8828F */  lw         $v0, %gp_rel(skyPrim_State)($gp)
     /* 28E214 0038E094 00FC073C */  lui        $a3, (0xFC007FFF >> 16)
     /* 28E218 0038E098 FF7FE734 */  ori        $a3, $a3, (0xFC007FFF & 0xFFFF)
     /* 28E21C 0038E09C 383C0700 */  dsll       $a3, $a3, 16
