@@ -1194,7 +1194,8 @@ RsEventStatus AppEventHandler(RsEvent event, void *param)
     }
 
     case rsRWTERMINATE:
-        Terminate3D(param);
+        CGame::ShutdownRenderWare();
+        RsRwTerminate();
         return rsEVENTPROCESSED;
 
     case rsTERMINATE:
@@ -1203,21 +1204,6 @@ RsEventStatus AppEventHandler(RsEvent event, void *param)
 
     case rsPLUGINATTACH:
         return PluginAttach() ? rsEVENTPROCESSED : rsEVENTERROR;
-
-    case rsINPUTDEVICEATTACH:
-        AttachInputDevices();
-        return rsEVENTPROCESSED;
-
-    case rsIDLE:
-        Idle(param);
-        return rsEVENTPROCESSED;
-
-    case rsFRONTENDIDLE:
-        FrontendIdle();
-        return rsEVENTPROCESSED;
-
-    case rsACTIVATE:
-        return rsEVENTPROCESSED;
 
     default:
         return rsEVENTNOTPROCESSED;

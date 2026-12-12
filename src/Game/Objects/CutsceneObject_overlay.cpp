@@ -1,3 +1,5 @@
+#pragma inline_depth(8)  // ProcessControl inlines the CVector constructor through the vector product.
+
 #include "../Animation/AnimBlendClumpData.h"
 #include "../Animation/RpAnimBlend.h"
 #include "../Collision/ColPoint.h"
@@ -12,6 +14,32 @@
 #include "../Renderer/CutsceneShadow.h"
 #include "../RwStuff/handy.h"
 #include "CutsceneObject.h"
+
+CCutsceneObject::CCutsceneObject()
+    : m_vecInitialPos(0.0f, 0.0f, 0.0f),
+      m_vecAddPos(0.0f, 0.0f, 0.0f)
+{
+    SetStatus(STATUS_SIMPLE);
+    SetUsesCollision(false);
+    m_nFlags.bStreamingDontDelete = true;
+    ObjectCreatedBy = CUTSCENE_OBJECT;
+    m_boneIndex = 0;
+    m_pObj = NULL;
+    m_pShadow = NULL;
+    m_nFlags.bLightObject = true;
+    SetIsStatic(false);
+    SetIsBackfaceCulled(false);
+    m_lightingFromCollision = 0.5f;
+}
+
+CCutsceneObject::~CCutsceneObject()
+{
+    if (m_pShadow)
+    {
+        delete m_pShadow;
+        m_pShadow = NULL;
+    }
+}
 
 void CCutsceneObject::CreateShadow()
 {
@@ -43,6 +71,52 @@ extern void StoreCutsceneShadow(CEntity *entity, float displacementX, float disp
                                 float sideX, float sideY);
 extern void StoreVisiblePedShadow(CEntity *entity, float displacementX, float displacementY, float frontX, float frontY,
                                   float sideX, float sideY);
+
+void CCutsceneObject::ProcessControl()
+{
+    if (m_boneIndex && m_pObj && !GetWasPostponed())
+    {
+        SetWasPostponed(true);
+        return;
+    }
+
+    CPhysical::ProcessControl();
+
+    if (m_boneIndex)
+    {
+        if (m_pObj)
+        {
+            m_pObj->UpdateRpHAnim();
+            RpHAnimHierarchy *pHier = GetAnimHierarchyFromClump((RpClump *)m_pObj->GetRwObject());
+            GetMatrix() = &RpHAnimHierarchyGetMatrixArray(pHier)[m_boneIndex];
+            SetWasPostponed(false);
+        }
+        else
+        {
+            GetMatrix() = RwFrameGetLTM(m_pFrame);
+        }
+    }
+    else
+    {
+        if (CTimer::GetTimeStep() < 0.5f)
+            m_vecMoveSpeed /= 0.5f;
+        else
+            m_vecMoveSpeed /= CTimer::GetTimeStep();
+
+        if (m_nPhysicalFlags.bCoorsFrozenByScript || m_nPhysicalFlags.bDoorPhysics)
+        {
+            m_vecMoveSpeed.x = m_vecMoveSpeed.y = m_vecMoveSpeed.z = 0.0f;
+        }
+        else
+        {
+            m_vecAddPos += m_vecMoveSpeed * CTimer::GetTimeStep();
+            CVector vecCurrent = m_vecInitialPos + m_vecAddPos;
+            GetMatrix().tx = vecCurrent.x;
+            GetMatrix().ty = vecCurrent.y;
+            GetMatrix().tz = vecCurrent.z;
+        }
+    }
+}
 
 void CCutsceneObject::PreRender()
 {

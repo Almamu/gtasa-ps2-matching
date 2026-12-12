@@ -1,0 +1,13 @@
+src: src/Game/Pipes/MBR/BuildingUVAPipelinePS2.cpp
+matched:
+- BuildingDNUVAInstanceTest__FP16RxPS2AllPipeData
+- BuildingDNUVAInstance__FP16RxPS2AllPipeData
+- BuildingDNUVAMaterialSetPipeline__FP10RpMaterial
+- BuildingDNUVAPostMesh__FP16RxPS2AllPipeData
+- BuildingUVAInstanceTest__FP16RxPS2AllPipeData
+- BuildingUVAInstance__FP16RxPS2AllPipeData
+- BuildingUVAMaterialSetPipeline__FP10RpMaterial
+- BuildingUVAPostMesh__FP16RxPS2AllPipeData
+constants:
+  BuildingDNUVAInstance__FP16RxPS2AllPipeData+0x4: 0x0064A330
+  BuildingUVAInstance__FP16RxPS2AllPipeData+0x4: 0x0064A3D0

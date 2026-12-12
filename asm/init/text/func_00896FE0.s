@@ -21,52 +21,52 @@ glabel func_00896FE0
     /* 9680 00897000 31000010 */  b          .L008970C8
     /* 9684 00897004 2D100000 */   daddu     $v0, $zero, $zero
   .L00897008:
-    /* 9688 00897008 80AD0D0C */  jal        func_0036B600
+    /* 9688 00897008 80AD0D0C */  jal        RxPipelineCreate
     /* 968C 0089700C 00000000 */   nop
     /* 9690 00897010 2D904000 */  daddu      $s2, $v0, $zero
     /* 9694 00897014 2A004012 */  beqz       $s2, .L008970C0
     /* 9698 00897018 2D204002 */   daddu     $a0, $s2, $zero
-    /* 969C 0089701C 52B70D0C */  jal        func_0036DD48
+    /* 969C 0089701C 52B70D0C */  jal        RxPipelineLock
     /* 96A0 00897020 00000000 */   nop
     /* 96A4 00897024 2D804000 */  daddu      $s0, $v0, $zero
     /* 96A8 00897028 23000012 */  beqz       $s0, .L008970B8
     /* 96AC 0089702C 00000000 */   nop
-    /* 96B0 00897030 42460E0C */  jal        func_00391908
+    /* 96B0 00897030 42460E0C */  jal        RxNodeDefinitionGetPS2Atomic
     /* 96B4 00897034 00000000 */   nop
     /* 96B8 00897038 2D884000 */  daddu      $s1, $v0, $zero
     /* 96BC 0089703C 2D200002 */  daddu      $a0, $s0, $zero
     /* 96C0 00897040 2D280000 */  daddu      $a1, $zero, $zero
     /* 96C4 00897044 2D302002 */  daddu      $a2, $s1, $zero
-    /* 96C8 00897048 B6B70D0C */  jal        func_0036DED8
+    /* 96C8 00897048 B6B70D0C */  jal        RxLockedPipeAddFragment
     /* 96CC 0089704C 2D380000 */   daddu     $a3, $zero, $zero
     /* 96D0 00897050 0000258E */  lw         $a1, 0x0($s1)
     /* 96D4 00897054 2D804000 */  daddu      $s0, $v0, $zero
     /* 96D8 00897058 2D200002 */  daddu      $a0, $s0, $zero
     /* 96DC 0089705C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 96E0 00897060 B6BC0D0C */  jal        func_0036F2D8
+    /* 96E0 00897060 B6BC0D0C */  jal        RxPipelineFindNodeByName
     /* 96E4 00897064 2D380000 */   daddu     $a3, $zero, $zero
-    /* 96E8 00897068 C8B40D0C */  jal        func_0036D320
+    /* 96E8 00897068 C8B40D0C */  jal        RxLockedPipeUnlock
     /* 96EC 0089706C 2D200002 */   daddu     $a0, $s0, $zero
     /* 96F0 00897070 11004010 */  beqz       $v0, .L008970B8
     /* 96F4 00897074 00000000 */   nop
     /* 96F8 00897078 0000258E */  lw         $a1, 0x0($s1)
     /* 96FC 0089707C 2D204000 */  daddu      $a0, $v0, $zero
     /* 9700 00897080 2D300000 */  daddu      $a2, $zero, $zero
-    /* 9704 00897084 B6BC0D0C */  jal        func_0036F2D8
+    /* 9704 00897084 B6BC0D0C */  jal        RxPipelineFindNodeByName
     /* 9708 00897088 2D380000 */   daddu     $a3, $zero, $zero
     /* 970C 0089708C 2D804000 */  daddu      $s0, $v0, $zero
     /* 9710 00897090 5900063C */  lui        $a2, %hi(func_0058E050)
     /* 9714 00897094 01000524 */  addiu      $a1, $zero, 0x1
     /* 9718 00897098 2D200002 */  daddu      $a0, $s0, $zero
-    /* 971C 0089709C 46460E0C */  jal        func_00391918
+    /* 971C 0089709C 46460E0C */  jal        RxPS2AtomicSetSetupCallback
     /* 9720 008970A0 50E0C624 */   addiu     $a2, $a2, %lo(func_0058E050)
     /* 9724 008970A4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 9728 008970A8 5C460E0C */  jal        func_00391970
+    /* 9728 008970A8 5C460E0C */  jal        RxPS2AtomicSetMaterialPipeline
     /* 972C 008970AC 2D286002 */   daddu     $a1, $s3, $zero
     /* 9730 008970B0 05000010 */  b          .L008970C8
     /* 9734 008970B4 2D104002 */   daddu     $v0, $s2, $zero
   .L008970B8:
-    /* 9738 008970B8 A4AD0D0C */  jal        func_0036B690
+    /* 9738 008970B8 A4AD0D0C */  jal        RxPipelineDestroy
     /* 973C 008970BC 2D204002 */   daddu     $a0, $s2, $zero
   .L008970C0:
     /* 9740 008970C0 2D100000 */  daddu      $v0, $zero, $zero

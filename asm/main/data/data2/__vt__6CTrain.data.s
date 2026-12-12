@@ -16,10 +16,10 @@ dlabel __vt__6CTrain
     /* 55C658 0065C4D8 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55C65C 0065C4DC C04A2B00 */ .word SetModelIndex__6CTrainFUi
     /* 55C660 0065C4E0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
-    /* 55C664 0065C4E4 F0E72200 */ .word func_0022E7F0
+    /* 55C664 0065C4E4 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55C668 0065C4E8 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55C66C 0065C4EC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
-    /* 55C670 0065C4F0 F0512B00 */ .word func_002B51F0
+    /* 55C670 0065C4F0 F0512B00 */ .word ProcessControl__6CTrainFv
     /* 55C674 0065C4F4 40E52400 */ .word ProcessCollision__9CPhysicalFv
     /* 55C678 0065C4F8 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55C67C 0065C4FC 10FC2400 */ .word TestCollision__9CPhysicalFb

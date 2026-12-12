@@ -220,7 +220,7 @@ glabel func_00527550
     /* 4279CC 0052784C 01000524 */   addiu     $a1, $zero, 0x1
     /* 4279D0 00527850 7000013C */  lui        $at, %hi(ScriptParams)
     /* 4279D4 00527854 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
-    /* 4279D8 00527858 18000C0C */  jal        func_00300060
+    /* 4279D8 00527858 18000C0C */  jal        SwitchPoliceHelis__5CHeliFb
     /* 4279DC 0052785C 2B200200 */   sltu      $a0, $zero, $v0
     /* 4279E0 00527860 E5070010 */  b          .L005297F8
     /* 4279E4 00527864 2D100000 */   daddu     $v0, $zero, $zero

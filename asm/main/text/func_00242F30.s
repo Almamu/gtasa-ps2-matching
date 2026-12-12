@@ -80,7 +80,7 @@ glabel func_00242F30
     /* 1431B0 00243030 40FA8424 */   addiu     $a0, $a0, %lo(FrontEndMenuManager)
     /* 1431B4 00243034 FCBB0E0C */  jal        Init__10CSetPiecesFv
     /* 1431B8 00243038 00000000 */   nop
-    /* 1431BC 0024303C 505A130C */  jal        func_004D6940
+    /* 1431BC 0024303C 505A130C */  jal        Clear__14CConversationsFv
     /* 1431C0 00243040 00000000 */   nop
     /* 1431C4 00243044 605F130C */  jal        Clear__25CPedToPlayerConversationsFv
     /* 1431C8 00243048 00000000 */   nop

@@ -80,7 +80,7 @@ glabel DrawTriPlants__14CGrassRendererFP10PPTriPlantiPP8RpAtomicP11RwMatrixTag
     /* 38C914 0048C794 080045AC */  sw         $a1, 0x8($v0)
     /* 38C918 0048C798 100052AC */  sw         $s2, 0x10($v0)
     /* 38C91C 0048C79C 0C0040AC */  sw         $zero, 0xC($v0)
-    /* 38C920 0048C7A0 5813858F */  lw         $a1, %gp_rel(D_0066C548)($gp)
+    /* 38C920 0048C7A0 5813858F */  lw         $a1, %gp_rel(gGrassAtomicPipeline)($gp)
     /* 38C924 0048C7A4 2C0045AC */  sw         $a1, 0x2C($v0)
     /* 38C928 0048C7A8 300043AC */  sw         $v1, 0x30($v0)
     /* 38C92C 0048C7AC 340040AC */  sw         $zero, 0x34($v0)
@@ -88,13 +88,13 @@ glabel DrawTriPlants__14CGrassRendererFP10PPTriPlantiPP8RpAtomicP11RwMatrixTag
     /* 38C934 0048C7B4 380054AC */  sw         $s4, 0x38($v0)
     /* 38C938 0048C7B8 140054AC */  sw         $s4, 0x14($v0)
     /* 38C93C 0048C7BC 641393AF */  sw         $s3, %gp_rel(D_0066C554)($gp)
-    /* 38C940 0048C7C0 D46B0D0C */  jal        func_0035AF50
+    /* 38C940 0048C7C0 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 38C944 0048C7C4 601380AF */   sw        $zero, %gp_rel(D_0066C550)($gp)
-    /* 38C948 0048C7C8 5813848F */  lw         $a0, %gp_rel(D_0066C548)($gp)
+    /* 38C948 0048C7C8 5813848F */  lw         $a0, %gp_rel(gGrassAtomicPipeline)($gp)
     /* 38C94C 0048C7CC 0C000526 */  addiu      $a1, $s0, 0xC
     /* 38C950 0048C7D0 F6AD0D0C */  jal        func_0036B7D8
     /* 38C954 0048C7D4 01000624 */   addiu     $a2, $zero, 0x1
-    /* 38C958 0048C7D8 D46B0D0C */  jal        func_0035AF50
+    /* 38C958 0048C7D8 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 38C95C 0048C7DC 2D202002 */   daddu     $a0, $s1, $zero
     /* 38C960 0048C7E0 03000010 */  b          .L0048C7F0
     /* 38C964 0048C7E4 01000224 */   addiu     $v0, $zero, 0x1

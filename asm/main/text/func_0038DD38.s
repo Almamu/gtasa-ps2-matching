@@ -41,7 +41,7 @@ glabel func_0038DD38
     /* 28DF28 0038DDA8 2C0060AC */  sw         $zero, 0x2C($v1)
     /* 28DF2C 0038DDAC 240060AC */  sw         $zero, 0x24($v1)
     /* 28DF30 0038DDB0 280060AC */  sw         $zero, 0x28($v1)
-    /* 28DF34 0038DDB4 A4AD0D0C */  jal        func_0036B690
+    /* 28DF34 0038DDB4 A4AD0D0C */  jal        RxPipelineDestroy
     /* 28DF38 0038DDB8 200060AC */   sw        $zero, 0x20($v1)
     /* 28DF3C 0038DDBC 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
     /* 28DF40 0038DDC0 0000BFDF */  ld         $ra, 0x0($sp)

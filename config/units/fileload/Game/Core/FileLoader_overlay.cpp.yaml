@@ -6,12 +6,15 @@ matched:
 - FindPedRaceFromName__11CPopulationFPc
 - FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
 - Init__20CLinkList_LT_P7CEntity_GT_Fi
+- Initialise__11CObjectDataFPcb
 - Load2dEffect__11CFileLoaderFPCc
 - LoadAnimatedClumpObject__11CFileLoaderFPCc
 - LoadAtomicFile__11CFileLoaderFPCc
 - LoadAudioZone__11CFileLoaderFPCc
 - LoadCarGenerator__11CFileLoaderFPCci
 - LoadCarPathNode__11CFileLoaderFPCciib
+- LoadCdDirectory__10CStreamingFPCci
+- LoadCdDirectory__10CStreamingFv
 - LoadClumpFile__11CFileLoaderFPCc
 - LoadClumpObject__11CFileLoaderFPCc
 - LoadCollisionFileFirstTime__11CFileLoaderFPUcUiUc
@@ -26,6 +29,7 @@ matched:
 - LoadPedObject__11CFileLoaderFPCc
 - LoadPedPathNode__11CFileLoaderFPCcii
 - LoadPickup__11CFileLoaderFPCc
+- LoadScene__11CFileLoaderFPCc
 - LoadStuntJump__11CFileLoaderFPCc
 - LoadTXDParent__11CFileLoaderFPCc
 - LoadTexDictionary__11CFileLoaderFPCc
@@ -41,6 +45,11 @@ matched:
 - SetupCommonData__17CVehicleModelInfoFv
 - __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
 constants:
+  '@STRING@LoadCarPathNode__11CFileLoaderFPCciib': 0x00896C10
+  '@STRING@LoadPathHeader__11CFileLoaderFPCcRi': 0x00896BD0
+  '@STRING@LoadPedPathNode__11CFileLoaderFPCcii': 0x00896BE0
+  AddBuildingInstancesToWorld__FUi: 0x00892840
+  Initialise__11CObjectDataFPcb+0x6c8: 0x00896E60
   Load2dEffect__11CFileLoaderFPCc+0x4: 0x008969A8
   Load2dEffect__11CFileLoaderFPCc+0x58: 0x008969B8
   Load2dEffect__11CFileLoaderFPCc+0xd8: 0x00897B30
@@ -68,6 +77,10 @@ constants:
   LoadAudioZone__11CFileLoaderFPCc+0x94: 0x00896E40
   LoadCarGenerator__11CFileLoaderFPCci+0x34: 0x00896D40
   LoadCarPathNode__11CFileLoaderFPCciib+0x3c: 0x00896880
+  LoadCdDirectory__10CStreamingFv+0x18: 0x00897880
+  LoadCdDirectory__10CStreamingFv+0x5c: 0x008978A0
+  LoadCdDirectory__10CStreamingFv+0xac: 0x008978C0
+  LoadCdDirectory__10CStreamingFv+0xd0: 0x008978E0
   LoadClumpObject__11CFileLoaderFPCc+0x4: 0x00896738
   LoadCollisionFile__11CFileLoaderFPCcUc+0x80: 0x0089BC80
   LoadCullZone__11CFileLoaderFPCc+0x4: 0x00896DA0
@@ -114,6 +127,7 @@ constants:
   LoadPedPathNode__11CFileLoaderFPCcii+0x34: 0x00896850
   LoadPickup__11CFileLoaderFPCc+0x4: 0x00896D68
   LoadPickup__11CFileLoaderFPCc+0x58: 0x00897BA0
+  LoadScene__11CFileLoaderFPCc+0x418: 0x00897B60
   LoadStuntJump__11CFileLoaderFPCc+0x4: 0x00896D10
   LoadTimeCyclesModifier__11CFileLoaderFPCc+0x4: 0x00896CE0
   LoadTimeObject__11CFileLoaderFPCc+0x4: 0x00896690
@@ -276,8 +290,21 @@ constants:
   SetupCommonData__17CVehicleModelInfoFv+0xbc: 0x00897920
   SetupCommonData__17CVehicleModelInfoFv+0xcc: 0x00897940
   SetupCommonData__17CVehicleModelInfoFv+0x138: 0x00897958
+  gpLoadedBuildings: 0x00897C80
 shared:
+  Initialise__11CObjectDataFPcb+0x94: 0x0066A9B8
+  Initialise__11CObjectDataFPcb+0x674: 0x0066A9BC
   LoadAnimatedClumpObject__11CFileLoaderFPCc+0x1e8: 0x0066A8F8
+  LoadCdDirectory__10CStreamingFPCci+0x20: 0x0066AA90
+  LoadCdDirectory__10CStreamingFPCci+0xf4: 0x0066AA94
+  LoadCdDirectory__10CStreamingFPCci+0x154: 0x0066AA98
+  LoadCdDirectory__10CStreamingFPCci+0x1bc: 0x0066AA9C
+  LoadCdDirectory__10CStreamingFPCci+0x214: 0x0066AAA0
+  LoadCdDirectory__10CStreamingFPCci+0x26c: 0x0066AAA4
+  LoadCdDirectory__10CStreamingFPCci+0x280: 0x0066AAA8
+  LoadCdDirectory__10CStreamingFPCci+0x2a4: 0x0066AAAC
+  LoadCdDirectory__10CStreamingFPCci+0x2dc: 0x0066AAB0
+  LoadCdDirectory__10CStreamingFPCci+0x314: 0x0066AAB4
   LoadCollisionFile__11CFileLoaderFPCcUc+0x38: 0x0066A9B4
   LoadLevel__11CFileLoaderFPCc+0x48: 0x0066A8C0
   LoadLevel__11CFileLoaderFPCc+0x6c: 0x0066A8C8
@@ -286,6 +313,7 @@ shared:
   LoadLevel__11CFileLoaderFPCc+0x2d8: 0x0066A8E0
   LoadLevel__11CFileLoaderFPCc+0x348: 0x0066A8E4
   LoadLevel__11CFileLoaderFPCc+0x5c4: 0x0066A8E8
+  LoadScene__11CFileLoaderFPCc+0x4: 0x0066A9B0
   LoadTXDParent__11CFileLoaderFPCc+0x4: 0x0066A9A8
   LoadVehicleColours__17CVehicleModelInfoFv+0x14: 0x0066AB04
   LoadVehicleObject__11CFileLoaderFPCc+0x18: 0x0066A900
@@ -346,5 +374,10 @@ shared:
   MatchAllModelStrings__Fv+0x954: 0x0066AA88
   SetupCommonData__17CVehicleModelInfoFv+0x2c: 0x0066AAB8
   SetupCommonData__17CVehicleModelInfoFv+0x3c: 0x0066AAC0
+  gNumLoadedBuildings: 0x0066CCAC
+copies:
+  LoadScene__11CFileLoaderFPCc:
+    LoadScene__11CFileLoaderFPCc:0x7b8: 0x00896C40
+    LoadScene__11CFileLoaderFPCc:0x7e4: 0x00896C40
 own:
   Insert__16CLink_LT_P7CEntity_GT_FP16CLink_LT_P7CEntity_GT_: 0x008962F0

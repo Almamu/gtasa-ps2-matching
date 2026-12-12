@@ -79,7 +79,7 @@ glabel func_003C6720
     /* 2C69A0 003C6820 080044AC */  sw         $a0, 0x8($v0)
     /* 2C69A4 003C6824 100053AC */  sw         $s3, 0x10($v0)
     /* 2C69A8 003C6828 0C0040AC */  sw         $zero, 0xC($v0)
-    /* 2C69AC 003C682C A812848F */  lw         $a0, %gp_rel(D_0066C498)($gp)
+    /* 2C69AC 003C682C A812848F */  lw         $a0, %gp_rel(gImmediateMode3DAtomicPipeline)($gp)
     /* 2C69B0 003C6830 2C0044AC */  sw         $a0, 0x2C($v0)
     /* 2C69B4 003C6834 300043AC */  sw         $v1, 0x30($v0)
     /* 2C69B8 003C6838 340040AC */  sw         $zero, 0x34($v0)
@@ -111,13 +111,13 @@ glabel func_003C6720
     /* 2C6A10 003C6890 02000224 */  addiu      $v0, $zero, 0x2
     /* 2C6A14 003C6894 78CB82AF */  sw         $v0, %gp_rel(D_00667D68)($gp)
   .L003C6898:
-    /* 2C6A18 003C6898 D46B0D0C */  jal        func_0035AF50
+    /* 2C6A18 003C6898 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 2C6A1C 003C689C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 2C6A20 003C68A0 A812848F */  lw         $a0, %gp_rel(D_0066C498)($gp)
+    /* 2C6A20 003C68A0 A812848F */  lw         $a0, %gp_rel(gImmediateMode3DAtomicPipeline)($gp)
     /* 2C6A24 003C68A4 0C000526 */  addiu      $a1, $s0, 0xC
     /* 2C6A28 003C68A8 F6AD0D0C */  jal        func_0036B7D8
     /* 2C6A2C 003C68AC 01000624 */   addiu     $a2, $zero, 0x1
-    /* 2C6A30 003C68B0 D46B0D0C */  jal        func_0035AF50
+    /* 2C6A30 003C68B0 D46B0D0C */  jal        SetPipelineClippingEnabled
     /* 2C6A34 003C68B4 2D202002 */   daddu     $a0, $s1, $zero
     /* 2C6A38 003C68B8 03000010 */  b          .L003C68C8
     /* 2C6A3C 003C68BC 01000224 */   addiu     $v0, $zero, 0x1

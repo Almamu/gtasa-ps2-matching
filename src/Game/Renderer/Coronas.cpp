@@ -147,7 +147,9 @@ UInt16 RandomWindowVals[64] = {
 float GetDayNightBalance()
 {
     float fBDN = 0.0f;
-    const float minutes = CClock::GetMinutesSinceMidnight();
+    const UInt32 minute = CClock::ms_nGameClockMinutes;
+    const Int32 totalMinutes = minute + CClock::ms_nGameClockHours * CLOCK_MINUTES_PER_HOUR;
+    const float minutes = CClock::ms_nGameClockSeconds / 60.0f + totalMinutes;
 
     if (minutes < DAYNIGHT_NIGHT_END_MINUTES)
         fBDN = 1.0f;
@@ -175,15 +177,15 @@ void CRegisteredCorona::Update()
         return;
     }
 
-    if (LOSCheck && ((CCoronas::SunBlockedByClouds && Identifier == SPECIALCORONA_SUNCORONA) ||
-                     !CWorld::GetIsLineOfSightClear(Coordinates, CVector(TheCamera.GetPosition()), true, false, false,
+    if (LOSCheck == TRUE && ((CCoronas::SunBlockedByClouds && Identifier == SPECIALCORONA_SUNCORONA) ||
+                     !CWorld::GetIsLineOfSightClear(Coordinates, TheCamera.GetPosition(), true, false, false,
                                                     false, false, false, false)))
     {
-        FadedIntensity = CMaths::Max(0.0f, FadedIntensity - CTimer::GetTimeStep() * FadeSpeed);
+        FadedIntensity = MAX(0.0f, FadedIntensity - CTimer::GetTimeStep() * FadeSpeed);
     }
     else if (OffScreen || (OnlyFromBelow && TheCamera.GetPosition().z > Coordinates.z))
     {
-        FadedIntensity = CMaths::Max(0.0f, FadedIntensity - CTimer::GetTimeStep() * FadeSpeed);
+        FadedIntensity = MAX(0.0f, FadedIntensity - CTimer::GetTimeStep() * FadeSpeed);
     }
     else
     {
@@ -781,7 +783,7 @@ void CCoronas::RegisterCorona(u_native ID, CEntity *pAttachedToEntity, UInt8 R, 
             return;
 
         if (Dist < CORONA_NEON_FADE_FAR_DIST)
-            Intensity = (Dist - CORONA_NEON_FADE_NEAR_DIST) / 15.0f * Intensity;
+            Intensity *= (Dist - CORONA_NEON_FADE_NEAR_DIST) / 15.0f;
     }
 
     Index = 0;
@@ -843,7 +845,7 @@ void CCoronas::RegisterCorona(u_native ID, CEntity *pAttachedToEntity, UInt8 R, 
     {
         aCoronas[Index].bIsAttachedToEntity = true;
         aCoronas[Index].pEntityAttachedTo = pAttachedToEntity;
-        REGREF(pAttachedToEntity, &aCoronas[Index].pEntityAttachedTo);
+        REGREF(aCoronas[Index].pEntityAttachedTo, &aCoronas[Index].pEntityAttachedTo);
     }
     else
     {

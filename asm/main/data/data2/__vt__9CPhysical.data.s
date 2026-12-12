@@ -16,7 +16,7 @@ dlabel __vt__9CPhysical
     /* 55C3E8 0065C268 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55C3EC 0065C26C 60DB2200 */ .word SetModelIndex__7CEntityFUi
     /* 55C3F0 0065C270 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
-    /* 55C3F4 0065C274 F0E72200 */ .word func_0022E7F0
+    /* 55C3F4 0065C274 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55C3F8 0065C278 B0ED2200 */ .word DeleteRwObject__7CEntityFv
     /* 55C3FC 0065C27C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55C400 0065C280 00E22400 */ .word ProcessControl__9CPhysicalFv

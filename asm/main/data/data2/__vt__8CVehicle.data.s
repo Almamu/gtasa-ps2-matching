@@ -16,7 +16,7 @@ dlabel __vt__8CVehicle
     /* 55BBD8 0065BA58 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55BBDC 0065BA5C 208C1600 */ .word SetModelIndex__8CVehicleFUi
     /* 55BBE0 0065BA60 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
-    /* 55BBE4 0065BA64 F0E72200 */ .word func_0022E7F0
+    /* 55BBE4 0065BA64 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55BBE8 0065BA68 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55BBEC 0065BA6C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55BBF0 0065BA70 00E22400 */ .word ProcessControl__9CPhysicalFv

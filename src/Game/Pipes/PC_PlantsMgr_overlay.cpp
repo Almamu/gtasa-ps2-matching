@@ -5,6 +5,7 @@
 #include "../Core/SurfaceTable.h"
 #include "../Renderer/Streaming.h"
 #include "../Renderer/color.h"
+#include "../RwStuff/PS2AtomicPipeline.h"
 #include "../RwStuff/TxdStore.h"
 #include "../RwStuff/handy.h"
 #include "../VU/CustomGrassPipe/PlantSurfPropMgr.h"
@@ -25,7 +26,7 @@
 // were in this file: Initialise calls loadGrassModelSet with a convention cl only gives a static of the same object.
 static RwTexture *tex_gras07Si;
 
-static RpClump *ReadGrassClump(const char *pPath)
+static inline RpClump *ReadGrassClump(const char *pPath)
 {
     RpClump *pClump = NULL;
     RwStream *pStream = RwStreamOpen(rwSTREAMFILENAME, rwSTREAMREAD, pPath);
@@ -305,9 +306,54 @@ int32 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
     return true;
 }
 
+extern RxPipeline *gGrassMaterialPipeline;
+extern RxPipeline *gGrassAtomicPipeline;
+RxPipeline *CreateGrassMaterialPipeline();  // 0x0089CB00, name invented
+
+RwBool GrassAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);  // 0x0048C470, name invented
+
+RxPipeline *CreateGrassAtomicPipeline(RxPipeline *pMaterialPipeline)
+{
+    if (pMaterialPipeline == NULL)
+        return NULL;
+
+    RxPipeline *pPipeline = RxPipelineCreate();
+    if (pPipeline != NULL)
+    {
+        RxLockedPipe *pLocked = RxPipelineLock(pPipeline);
+        if (pLocked != NULL)
+        {
+            RxNodeDefinition *pNodeDefinition = RxNodeDefinitionGetPS2Atomic();
+            pLocked = RxLockedPipeAddFragment(pLocked, NULL, pNodeDefinition, NULL);
+            RxPipelineFindNodeByName(pLocked, pNodeDefinition->name, NULL, NULL);
+            RxPipeline *pUnlocked = RxLockedPipeUnlock(pLocked);
+            if (pUnlocked != NULL)
+            {
+                RxPipelineNode *pNode = RxPipelineFindNodeByName(pUnlocked, pNodeDefinition->name, NULL, NULL);
+                RxPS2AtomicSetSetupCallback(pNode, PS2_ATOMIC_SETUP_CALLBACK, GrassAtomicSetup);
+                RxPS2AtomicSetMaterialPipeline(pNode, pMaterialPipeline);
+                return pPipeline;
+            }
+        }
+        RxPipelineDestroy(pPipeline);
+    }
+
+    return NULL;
+}
+
+RwBool CreateGrassPipelines()
+{
+    gGrassMaterialPipeline = CreateGrassMaterialPipeline();
+    if (gGrassMaterialPipeline == NULL)
+        return FALSE;
+
+    gGrassAtomicPipeline = CreateGrassAtomicPipeline(gGrassMaterialPipeline);
+    return gGrassAtomicPipeline != NULL;
+}
+
 bool CGrassRenderer::Initialise()
 {
-    return true;
+    return CreateGrassPipelines() != FALSE;
 }
 
 bool8 CPlantSurfPropMgr::Initialise()
@@ -469,5 +515,40 @@ bool8 CPlantMgr::Initialise()
     CGrassRenderer::SetPlantModelsTab(3, PC_PlantModelSlotTab[0]);
     CGrassRenderer::SetCloseFarAlphaDist(GRASS_CLOSE_ALPHA_DIST, GRASS_FAR_ALPHA_DIST);
 
+    return true;
+}
+
+struct PS2GrassMesh;
+PS2GrassMesh *InstanceGrassMesh(PS2GrassMesh *pMesh, RpAtomic *pAtomic, const RwV2d *pTexScale,
+    const RwV2d *pTexOffset);  // 0x0089BB30, name invented
+
+bool8 LoadGrassModelSetPS2(PS2GrassMesh *pModels, const char **ppNames)  // 0x0089BF30, name invented
+{
+    RpClump *clumps[NUM_PLANT_MODELS_PER_SET] = {NULL};
+    RpAtomic *atomics[NUM_PLANT_MODELS_PER_SET] = {NULL};
+
+    char path[128];
+    for (int32 i = 0; i < NUM_PLANT_MODELS_PER_SET; ++i)
+    {
+        sprintf(path, "models\\grass\\%s", ppNames[i]);
+        clumps[i] = ReadGrassClump(path);
+        atomics[i] = GetFirstAtomic(clumps[i]);
+    }
+
+    RwV2d texScale;
+    RwV2d texOffset;
+    texOffset.x = 0.0f;
+    texOffset.y = 0.0f;
+    texScale.x = 1.0f;
+    texScale.y = 0.25f;
+    for (int32 i = 0; i < NUM_PLANT_MODELS_PER_SET; ++i)
+        pModels = InstanceGrassMesh(pModels, atomics[i], &texScale, &texOffset);
+
+    for (int32 i = 0; i < NUM_PLANT_MODELS_PER_SET; ++i)
+    {
+        RpClumpDestroy(clumps[i]);
+        clumps[i] = NULL;
+        atomics[i] = NULL;
+    }
     return true;
 }

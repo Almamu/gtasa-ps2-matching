@@ -81,7 +81,7 @@ glabel RequestModelStream__10CStreamingFi
   .L002C3658:
     /* 1C37D8 002C3658 740D848F */  lw         $a0, %gp_rel(D_0066BF64)($gp)
     /* 1C37DC 002C365C 8000023C */  lui        $v0, %hi(D_007FE970)
-    /* 1C37E0 002C3660 F80C858F */  lw         $a1, %gp_rel(D_0066BEE8)($gp)
+    /* 1C37E0 002C3660 F80C858F */  lw         $a1, %gp_rel(ms_interiorImageOffsets__10CStreaming)($gp)
     /* 1C37E4 002C3664 70E94224 */  addiu      $v0, $v0, %lo(D_007FE970)
     /* 1C37E8 002C3668 C0180400 */  sll        $v1, $a0, 3
     /* 1C37EC 002C366C 21186400 */  addu       $v1, $v1, $a0
@@ -188,7 +188,7 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C3968 002C37E8 21186400 */  addu       $v1, $v1, $a0
     /* 1C396C 002C37EC D000A3AF */  sw         $v1, 0xD0($sp)
   .L002C37F0:
-    /* 1C3970 002C37F0 540D838F */  lw         $v1, %gp_rel(D_0066BF44)($gp)
+    /* 1C3970 002C37F0 540D838F */  lw         $v1, %gp_rel(ms_streamingBufferSize__10CStreaming)($gp)
     /* 1C3974 002C37F4 2B087400 */  sltu       $at, $v1, $s4
     /* 1C3978 002C37F8 0D002010 */  beqz       $at, .L002C3830
     /* 1C397C 002C37FC 00000000 */   nop
@@ -344,7 +344,7 @@ glabel RequestModelStream__10CStreamingFi
   .L002C3A28:
     /* 1C3BA8 002C3A28 0000D3AE */  sw         $s3, 0x0($s6)
     /* 1C3BAC 002C3A2C 4000D5AE */  sw         $s5, 0x40($s6)
-    /* 1C3BB0 002C3A30 540D828F */  lw         $v0, %gp_rel(D_0066BF44)($gp)
+    /* 1C3BB0 002C3A30 540D828F */  lw         $v0, %gp_rel(ms_streamingBufferSize__10CStreaming)($gp)
     /* 1C3BB4 002C3A34 21A8B402 */  addu       $s5, $s5, $s4
     /* 1C3BB8 002C3A38 2A085500 */  slt        $at, $v0, $s5
     /* 1C3BBC 002C3A3C 06002010 */  beqz       $at, .L002C3A58
@@ -451,7 +451,7 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C3D34 002C3BB4 00000000 */   nop
     /* 1C3D38 002C3BB8 EC00A28F */  lw         $v0, 0xEC($sp)
     /* 1C3D3C 002C3BBC 80180200 */  sll        $v1, $v0, 2
-    /* 1C3D40 002C3BC0 580D8227 */  addiu      $v0, $gp, %gp_rel(D_0066BF48)
+    /* 1C3D40 002C3BC0 580D8227 */  addiu      $v0, $gp, %gp_rel(ms_pStreamingBuffer__10CStreaming)
     /* 1C3D44 002C3BC4 21804300 */  addu       $s0, $v0, $v1
     /* 1C3D48 002C3BC8 0000048E */  lw         $a0, 0x0($s0)
     /* 1C3D4C 002C3BCC C0121500 */  sll        $v0, $s5, 11

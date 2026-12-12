@@ -17,29 +17,29 @@ glabel func_0038DBC8
     /* 28DD58 0038DBD8 3000B37F */  sq         $s3, 0x30($sp)
     /* 28DD5C 0038DBDC 2000B47F */  sq         $s4, 0x20($sp)
     /* 28DD60 0038DBE0 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 28DD64 0038DBE4 80AD0D0C */  jal        func_0036B600
+    /* 28DD64 0038DBE4 80AD0D0C */  jal        RxPipelineCreate
     /* 28DD68 0038DBE8 00000000 */   nop
     /* 28DD6C 0038DBEC 2D804000 */  daddu      $s0, $v0, $zero
     /* 28DD70 0038DBF0 13000012 */  beqz       $s0, .L0038DC40
     /* 28DD74 0038DBF4 01000224 */   addiu     $v0, $zero, 0x1
     /* 28DD78 0038DBF8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 28DD7C 0038DBFC 52B70D0C */  jal        func_0036DD48
+    /* 28DD7C 0038DBFC 52B70D0C */  jal        RxPipelineLock
     /* 28DD80 0038DC00 2C0002AE */   sw        $v0, 0x2C($s0)
     /* 28DD84 0038DC04 0C004010 */  beqz       $v0, .L0038DC38
     /* 28DD88 0038DC08 6000063C */   lui       $a2, %hi(D_006012E0)
     /* 28DD8C 0038DC0C 2D204000 */  daddu      $a0, $v0, $zero
     /* 28DD90 0038DC10 E012C624 */  addiu      $a2, $a2, %lo(D_006012E0)
     /* 28DD94 0038DC14 2D280000 */  daddu      $a1, $zero, $zero
-    /* 28DD98 0038DC18 B6B70D0C */  jal        func_0036DED8
+    /* 28DD98 0038DC18 B6B70D0C */  jal        RxLockedPipeAddFragment
     /* 28DD9C 0038DC1C 2D380000 */   daddu     $a3, $zero, $zero
     /* 28DDA0 0038DC20 05004010 */  beqz       $v0, .L0038DC38
     /* 28DDA4 0038DC24 00000000 */   nop
-    /* 28DDA8 0038DC28 C8B40D0C */  jal        func_0036D320
+    /* 28DDA8 0038DC28 C8B40D0C */  jal        RxLockedPipeUnlock
     /* 28DDAC 0038DC2C 2D204000 */   daddu     $a0, $v0, $zero
     /* 28DDB0 0038DC30 0F004014 */  bnez       $v0, .L0038DC70
     /* 28DDB4 0038DC34 2DA00002 */   daddu     $s4, $s0, $zero
   .L0038DC38:
-    /* 28DDB8 0038DC38 A4AD0D0C */  jal        func_0036B690
+    /* 28DDB8 0038DC38 A4AD0D0C */  jal        RxPipelineDestroy
     /* 28DDBC 0038DC3C 2D200002 */   daddu     $a0, $s0, $zero
   .L0038DC40:
     /* 28DDC0 0038DC40 02000224 */  addiu      $v0, $zero, 0x2
@@ -55,16 +55,16 @@ glabel func_0038DBC8
     /* 28DDE8 0038DC68 2DA00000 */  daddu      $s4, $zero, $zero
     /* 28DDEC 0038DC6C 00000000 */  nop
   .L0038DC70:
-    /* 28DDF0 0038DC70 22060F0C */  jal        func_003C1888
+    /* 28DDF0 0038DC70 22060F0C */  jal        GetPS2Pipeline
     /* 28DDF4 0038DC74 04000424 */   addiu     $a0, $zero, 0x4
     /* 28DDF8 0038DC78 2D984000 */  daddu      $s3, $v0, $zero
-    /* 28DDFC 0038DC7C 22060F0C */  jal        func_003C1888
+    /* 28DDFC 0038DC7C 22060F0C */  jal        GetPS2Pipeline
     /* 28DE00 0038DC80 06000424 */   addiu     $a0, $zero, 0x6
     /* 28DE04 0038DC84 2D804000 */  daddu      $s0, $v0, $zero
-    /* 28DE08 0038DC88 22060F0C */  jal        func_003C1888
+    /* 28DE08 0038DC88 22060F0C */  jal        GetPS2Pipeline
     /* 28DE0C 0038DC8C 05000424 */   addiu     $a0, $zero, 0x5
     /* 28DE10 0038DC90 2D904000 */  daddu      $s2, $v0, $zero
-    /* 28DE14 0038DC94 22060F0C */  jal        func_003C1888
+    /* 28DE14 0038DC94 22060F0C */  jal        GetPS2Pipeline
     /* 28DE18 0038DC98 07000424 */   addiu     $a0, $zero, 0x7
     /* 28DE1C 0038DC9C 7811858F */  lw         $a1, %gp_rel(D_0066C368)($gp)
     /* 28DE20 0038DCA0 8200033C */  lui        $v1, %hi(ourGlobals)

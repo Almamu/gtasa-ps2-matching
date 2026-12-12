@@ -1336,7 +1336,7 @@ glabel RenderStoredShadows__8CShadowsFv
     /* 1770C 0011758C 4C01A5E7 */  swc1       $f5, 0x14C($sp)
     /* 17710 00117590 00000000 */  nop
     /* 17714 00117594 01080046 */  sub.s      $f0, $f1, $f0
-    /* 17718 00117598 2C130F0C */  jal        func_003C4CB0
+    /* 17718 00117598 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 1771C 0011759C DC00A0E7 */   swc1      $f0, 0xDC($sp)
     /* 17720 001175A0 C800A2C7 */  lwc1       $f2, 0xC8($sp)
     /* 17724 001175A4 3001A427 */  addiu      $a0, $sp, 0x130
@@ -1371,7 +1371,7 @@ glabel RenderStoredShadows__8CShadowsFv
     /* 17798 00117618 1801A3E7 */  swc1       $f3, 0x118($sp)
     /* 1779C 0011761C 5001A2E7 */  swc1       $f2, 0x150($sp)
     /* 177A0 00117620 2001A1E7 */  swc1       $f1, 0x120($sp)
-    /* 177A4 00117624 2C130F0C */  jal        func_003C4CB0
+    /* 177A4 00117624 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 177A8 00117628 2401A0E7 */   swc1      $f0, 0x124($sp)
     /* 177AC 0011762C 02005226 */  addiu      $s2, $s2, 0x2
   .L00117630:

@@ -291,7 +291,7 @@ glabel RenderGlassPane__FP17CFallingGlassPanei
     /* 220158 0031FFD8 4800A2AF */  sw         $v0, 0x48($sp)
     /* 22015C 0031FFDC 7800A2E7 */  swc1       $f2, 0x78($sp)
     /* 220160 0031FFE0 7C00A1E7 */  swc1       $f1, 0x7C($sp)
-    /* 220164 0031FFE4 2C130F0C */  jal        func_003C4CB0
+    /* 220164 0031FFE4 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 220168 0031FFE8 8000A0E7 */   swc1      $f0, 0x80($sp)
     /* 22016C 0031FFEC 708181C7 */  lwc1       $f1, %gp_rel(D_00663360)($gp)
     /* 220170 0031FFF0 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -322,7 +322,7 @@ glabel RenderGlassPane__FP17CFallingGlassPanei
     /* 2201D4 00320054 7000A3E7 */  swc1       $f3, 0x70($sp)
     /* 2201D8 00320058 7800A2E7 */  swc1       $f2, 0x78($sp)
     /* 2201DC 0032005C 8000A0E7 */  swc1       $f0, 0x80($sp)
-    /* 2201E0 00320060 2C130F0C */  jal        func_003C4CB0
+    /* 2201E0 00320060 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 2201E4 00320064 7C00A1E7 */   swc1      $f1, 0x7C($sp)
     /* 2201E8 00320068 CF000010 */  b          .L003203A8
     /* 2201EC 0032006C 00000000 */   nop
@@ -500,7 +500,7 @@ glabel RenderGlassPane__FP17CFallingGlassPanei
     /* 220488 00320308 7800A3E7 */  swc1       $f3, 0x78($sp)
     /* 22048C 0032030C 7C00A2E7 */  swc1       $f2, 0x7C($sp)
     /* 220490 00320310 8000A1E7 */  swc1       $f1, 0x80($sp)
-    /* 220494 00320314 2C130F0C */  jal        func_003C4CB0
+    /* 220494 00320314 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 220498 00320318 5400A0E7 */   swc1      $f0, 0x54($sp)
     /* 22049C 0032031C DC00A2C7 */  lwc1       $f2, 0xDC($sp)
     /* 2204A0 00320320 6000A427 */  addiu      $a0, $sp, 0x60
@@ -535,7 +535,7 @@ glabel RenderGlassPane__FP17CFallingGlassPanei
     /* 220514 00320394 6800A3E7 */  swc1       $f3, 0x68($sp)
     /* 220518 00320398 7800A2E7 */  swc1       $f2, 0x78($sp)
     /* 22051C 0032039C 7C00A1E7 */  swc1       $f1, 0x7C($sp)
-    /* 220520 003203A0 2C130F0C */  jal        func_003C4CB0
+    /* 220520 003203A0 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 220524 003203A4 8000A0E7 */   swc1      $f0, 0x80($sp)
   .L003203A8:
     /* 220528 003203A8 3000BFDF */  ld         $ra, 0x30($sp)
