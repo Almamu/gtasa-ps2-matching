@@ -56,7 +56,7 @@ void flushByteBoundary(MpegExtensionState *state)
 unsigned int _sceMpegPeepBit(MpegExtensionState *state, int count);
 unsigned int func_00890E98(MpegExtensionState *state, int count);
 void func_00892720(MpegExtensionState *state);
-void func_008929D0(MpegExtensionState *state);
+void _groupOfPicturesHeader(MpegExtensionState *state);
 void func_00892A70(MpegExtensionState *state);
 int func_00894550(sceMpeg *mpeg, sceMpegCbDataTimeStamp *event);
 
@@ -86,7 +86,7 @@ int _sceMpegNextHeader(MpegExtensionState *state)
         case MPEG_SEQUENCE_END:
             return 0;
         case MPEG_GROUP_START:
-            func_008929D0(state);
+            _groupOfPicturesHeader(state);
             break;
         case MPEG_PICTURE_START:
         {
