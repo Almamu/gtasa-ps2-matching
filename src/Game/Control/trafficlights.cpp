@@ -256,14 +256,14 @@ void CTrafficLights::DisplayActualLight(CEntity *pEntity)
         BrightLightBase = CBrightLight::TRAFFICLIGHT_GREEN_SMALL;
 
     if (FindTrafficLightType(pEntity) == DIR_NORTH_SOUTH)
-        LightState = LightForCars1_Visual();
+        LightState = static_cast<UInt8>(LightForCars1_Visual());
     else
-        LightState = LightForCars2_Visual();
+        LightState = static_cast<UInt8>(LightForCars2_Visual());
 
     CBaseModelInfo *pBaseModel;
     pBaseModel = CModelInfo::GetModelInfo(pEntity->GetModelIndex());
     UInt32 ThisLight;
-    bool bObjectOrientationToCam =
+    Bool8 bObjectOrientationToCam =
         DotProduct(TheCamera.GetMatrix().GetForward(), pEntity->GetMatrix().GetForward()) > 0.0f;
     Int32 NumEffects = pBaseModel->GetNum2dEffects();
     CVector CentralCoors(0.0f, 0.0f, 0.0f);
@@ -288,7 +288,8 @@ void CTrafficLights::DisplayActualLight(CEntity *pEntity)
                 ThisLight = LIGHT_GREEN;
 
             bool bFacingCam = pEffect->m_posn.y > 0.0f;
-            if (bFacingCam ^ bObjectOrientationToCam)
+            bFacingCam = bFacingCam ^ bObjectOrientationToCam;
+            if (bFacingCam)
             {
                 if (ThisLight == LightState)
                 {
@@ -306,7 +307,7 @@ void CTrafficLights::DisplayActualLight(CEntity *pEntity)
                         CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED, false, false);
                     CBrightLights::RegisterOne(LightCoors, pEntity->GetMatrix().GetUp(),
                                                pEntity->GetMatrix().GetRight(), CVector(0.0f, 0.0f, 0.0f),
-                                               LightState + BrightLightBase, 0, 0, 0);
+                                               BrightLightBase + LightState, 0, 0, 0);
                 }
             }
         }
@@ -351,8 +352,9 @@ void CTrafficLights::DisplayActualLight(CEntity *pEntity)
 
     if (pEntity->GetModelIndex() == MI_TRAFFICLIGHTS_4 || pEntity->GetModelIndex() == MI_TRAFFICLIGHTS_GAY)
     {
-        V1 = CVector(-0.141f, -0.157f, 1.607f);
-        V2 = CVector(0.189f, -0.157f, 1.848f);
+        // The PS2 pedestrian sign anchors share this Y coordinate (0x0066337C).
+        V1 = CVector(-0.141f, -0.15699999f, 1.607f);
+        V2 = CVector(0.189f, -0.15699999f, 1.848f);
         bPedLights = true;
     }
     else if (pEntity->GetModelIndex() == MI_TRAFFICLIGHTS_5)

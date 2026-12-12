@@ -580,6 +580,8 @@ UInt8 CCover::FindDirFromVector(CVector Dir)
     return CMaths::ATan2(-Dir.x, Dir.y) * (COVER_DIRS_PER_TURN / TWOPI);
 }
 
+// The cover-point check at 0x0050D920 inlines both the direction and entity-loss helpers.
+#pragma auto_inline on
 CVector CCover::FindVectorFromDir(UInt8 Dir)
 {
     CVector Result;
@@ -609,6 +611,7 @@ void CCover::RemoveCoverPointIfEntityLost(CCoverPoint *pPoint)
     }
 }
 
+#pragma auto_inline reset
 bool CCover::DoesCoverPointStillProvideCover(CCoverPoint *pPoint, CVector TargetCoors)
 {
     if (pPoint == NULL)
@@ -619,14 +622,11 @@ bool CCover::DoesCoverPointStillProvideCover(CCoverPoint *pPoint, CVector Target
     if (pPoint->m_Type == COVTYPE_NONE)
         return false;
 
-    if (pPoint->m_Type == COVTYPE_POINTONMAP)
-    {
-        if (DotProduct(FindVectorFromDir(pPoint->m_CoverDirection), TargetCoors - pPoint->m_Coors) > 0.0f)
-            return true;
-        return false;
-    }
+    if (pPoint->m_Type != COVTYPE_POINTONMAP ||
+        DotProduct(FindVectorFromDir(pPoint->m_CoverDirection), TargetCoors - pPoint->m_Coors) > 0.0f)
+        return true;
 
-    return true;
+    return false;
 }
 
 bool CCoverPoint::CanAccomodateAnotherPed()
