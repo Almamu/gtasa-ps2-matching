@@ -31,6 +31,13 @@ extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, Rw
                                                  RwPluginDataChunkAlwaysCallBack callback);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
 
+extern RwInt32 RpGeometryAddMorphTargets(RpGeometry *geometry, RwInt32 count);
+
+RwInt32 RpGeometryAddMorphTarget(RpGeometry *geometry)
+{
+    return RpGeometryAddMorphTargets(geometry, 1);
+}
+
 const RpGeometry *RpGeometryTriangleSetVertexIndices(const RpGeometry *geometry, RpTriangle *triangle, RwUInt16 first,
                                                      RwUInt16 second, RwUInt16 third)
 {

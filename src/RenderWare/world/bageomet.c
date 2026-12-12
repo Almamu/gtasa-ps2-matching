@@ -227,10 +227,7 @@ RwInt32 RpGeometryAddMorphTargets(RpGeometry *geometry, RwInt32 mtcount)
     return geometry->numMorphTargets - mtcount;
 }
 
-RwInt32 RpGeometryAddMorphTarget(RpGeometry *geometry)
-{
-    return RpGeometryAddMorphTargets(geometry, 1);
-}
+extern RwInt32 RpGeometryAddMorphTarget(RpGeometry *geometry);
 
 RpGeometry *RpGeometryRemoveMorphTarget(RpGeometry *geometry, RwInt32 morphTargetIndex)
 {
