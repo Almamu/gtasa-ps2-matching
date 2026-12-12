@@ -15,10 +15,6 @@ _overlay_load = 0x0088D980; // absolute:True
 // fdlibm (libm): 24-bit chunks of 2/pi for __ieee754_rem_pio2; some look like addresses by chance
 two_over_pi = 0x00653620; // size:0x108 can_reference:False
 
-// The player weapon task reports attacks to the player's group.
-PlayerHasJustAttackedSomeone__10CPlayerPedFv = 0x001A7130; // type:func
-PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
-
 // endless loop of nops whose address is put in a thread creation struct: the idle thread. spimdisasm merges it
 // into the function before, as nothing calls it
 func_00245F70 = 0x00245F70; // type:func
@@ -148,6 +144,11 @@ __dt__4CPadFv = 0x0024B6B0; // type:func
 __ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 // The frame-phased cull-zone update called from the game loop.
 Update__10CCullZonesFv = 0x00306A00; // type:func
+
+// The player weapon task reports attacks to the player's group.
+PlayerHasJustAttackedSomeone__10CPlayerPedFv = 0x001A7130; // type:func
+PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
+
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
 iSignalSema = 0x0053B8D0; // type:func
 // The sound manager uses this default constructor for both sound arrays (0x0065AE50).
