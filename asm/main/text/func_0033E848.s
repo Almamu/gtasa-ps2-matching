@@ -37,13 +37,13 @@ glabel RwEngineOpen
     /* 23EA28 0033E8A8 2D202002 */  daddu      $a0, $s1, $zero
     /* 23EA2C 0033E8AC 10004626 */  addiu      $a2, $s2, 0x10
     /* 23EA30 0033E8B0 34014726 */  addiu      $a3, $s2, 0x134
-    /* 23EA34 0033E8B4 5CFB0C0C */  jal        func_0033ED70
+    /* 23EA34 0033E8B4 5CFB0C0C */  jal        _rwDeviceSystemRequest
     /* 23EA38 0033E8B8 2D400000 */   daddu     $t0, $zero, $zero
     /* 23EA3C 0033E8BC 2D386002 */  daddu      $a3, $s3, $zero
     /* 23EA40 0033E8C0 2D202002 */  daddu      $a0, $s1, $zero
     /* 23EA44 0033E8C4 2D280000 */  daddu      $a1, $zero, $zero
     /* 23EA48 0033E8C8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 23EA4C 0033E8CC 5CFB0C0C */  jal        func_0033ED70
+    /* 23EA4C 0033E8CC 5CFB0C0C */  jal        _rwDeviceSystemRequest
     /* 23EA50 0033E8D0 2D400000 */   daddu     $t0, $zero, $zero
     /* 23EA54 0033E8D4 0B004010 */  beqz       $v0, .L0033E904
     /* 23EA58 0033E8D8 2D202002 */   daddu     $a0, $s1, $zero
@@ -51,12 +51,12 @@ glabel RwEngineOpen
     /* 23EA60 0033E8E0 0B000524 */  addiu      $a1, $zero, 0xB
     /* 23EA64 0033E8E4 2D380000 */  daddu      $a3, $zero, $zero
     /* 23EA68 0033E8E8 1D000824 */  addiu      $t0, $zero, 0x1D
-    /* 23EA6C 0033E8EC 5CFB0C0C */  jal        func_0033ED70
+    /* 23EA6C 0033E8EC 5CFB0C0C */  jal        _rwDeviceSystemRequest
     /* 23EA70 0033E8F0 01001024 */   addiu     $s0, $zero, 0x1
-    /* 23EA74 0033E8F4 78C7838F */  lw         $v1, %gp_rel(D_00667968)($gp)
+    /* 23EA74 0033E8F4 78C7838F */  lw         $v1, %gp_rel(engineInstancesOpened)($gp)
     /* 23EA78 0033E8F8 01006324 */  addiu      $v1, $v1, 0x1
     /* 23EA7C 0033E8FC 02000010 */  b          .L0033E908
-    /* 23EA80 0033E900 78C783AF */   sw        $v1, %gp_rel(D_00667968)($gp)
+    /* 23EA80 0033E900 78C783AF */   sw        $v1, %gp_rel(engineInstancesOpened)($gp)
   .L0033E904:
     /* 23EA84 0033E904 2D800000 */  daddu      $s0, $zero, $zero
   .L0033E908:

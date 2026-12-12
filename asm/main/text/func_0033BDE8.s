@@ -48,7 +48,7 @@ glabel func_0033BDE8
     /* 23BFF4 0033BE74 16000524 */  addiu      $a1, $zero, 0x16
     /* 23BFF8 0033BE78 1000A627 */  addiu      $a2, $sp, 0x10
     /* 23BFFC 0033BE7C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 23C000 0033BE80 5CFB0C0C */  jal        func_0033ED70
+    /* 23C000 0033BE80 5CFB0C0C */  jal        _rwDeviceSystemRequest
     /* 23C004 0033BE84 2D400000 */   daddu     $t0, $zero, $zero
     /* 23C008 0033BE88 1000A393 */  lbu        $v1, 0x10($sp)
     /* 23C00C 0033BE8C 2D206000 */  daddu      $a0, $v1, $zero

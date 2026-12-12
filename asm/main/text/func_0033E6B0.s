@@ -24,7 +24,7 @@ glabel RwEngineStart
     /* 23E85C 0033E6DC 2D380000 */   daddu     $a3, $zero, $zero
     /* 23E860 0033E6E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 23E864 0033E6E4 0C000016 */  bnez       $s0, .L0033E718
-    /* 23E868 0033E6E8 6000043C */   lui       $a0, %hi(D_006002A0)
+    /* 23E868 0033E6E8 6000043C */   lui       $a0, %hi(engineTKList)
     /* 23E86C 0033E6EC 01000224 */  addiu      $v0, $zero, 0x1
     /* 23E870 0033E6F0 18000424 */  addiu      $a0, $zero, 0x18
     /* 23E874 0033E6F4 0000A2AF */  sw         $v0, 0x0($sp)
@@ -35,10 +35,10 @@ glabel RwEngineStart
     /* 23E888 0033E708 0400A2AF */   sw        $v0, 0x4($sp)
     /* 23E88C 0033E70C 26000012 */  beqz       $s0, .L0033E7A8
     /* 23E890 0033E710 2D100000 */   daddu     $v0, $zero, $zero
-    /* 23E894 0033E714 6000043C */  lui        $a0, %hi(D_006002A0)
+    /* 23E894 0033E714 6000043C */  lui        $a0, %hi(engineTKList)
   .L0033E718:
     /* 23E898 0033E718 F0FF3026 */  addiu      $s0, $s1, -0x10
-    /* 23E89C 0033E71C A0028424 */  addiu      $a0, $a0, %lo(D_006002A0)
+    /* 23E89C 0033E71C A0028424 */  addiu      $a0, $a0, %lo(engineTKList)
     /* 23E8A0 0033E720 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 23E8A4 0033E724 2D280002 */   daddu     $a1, $s0, $zero
     /* 23E8A8 0033E728 0D004050 */  beql       $v0, $zero, .L0033E760

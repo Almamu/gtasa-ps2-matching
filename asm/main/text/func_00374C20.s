@@ -17,7 +17,7 @@ glabel func_00374C20
     /* 274DB0 00374C30 3000B07F */  sq         $s0, 0x30($sp)
     /* 274DB4 00374C34 20010424 */  addiu      $a0, $zero, 0x120
     /* 274DB8 00374C38 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 274DBC 00374C3C CCFA0C0C */  jal        func_0033EB30
+    /* 274DBC 00374C3C CCFA0C0C */  jal        RwEngineGetPluginOffset
     /* 274DC0 00374C40 01001224 */   addiu     $s2, $zero, 0x1
     /* 274DC4 00374C44 27100200 */  nor        $v0, $zero, $v0
     /* 274DC8 00374C48 08004050 */  beql       $v0, $zero, .L00374C6C
@@ -36,7 +36,7 @@ glabel func_00374C20
     /* 274DF8 00374C78 00000000 */   nop
     /* 274DFC 00374C7C 15004010 */  beqz       $v0, .L00374CD4
     /* 274E00 00374C80 20010424 */   addiu     $a0, $zero, 0x120
-    /* 274E04 00374C84 CCFA0C0C */  jal        func_0033EB30
+    /* 274E04 00374C84 CCFA0C0C */  jal        RwEngineGetPluginOffset
     /* 274E08 00374C88 2D804002 */   daddu     $s0, $s2, $zero
     /* 274E0C 00374C8C 27100200 */  nor        $v0, $zero, $v0
     /* 274E10 00374C90 05004014 */  bnez       $v0, .L00374CA8
@@ -46,7 +46,7 @@ glabel func_00374C20
     /* 274E20 00374CA0 09000010 */  b          .L00374CC8
     /* 274E24 00374CA4 01001024 */   addiu     $s0, $zero, 0x1
   .L00374CA8:
-    /* 274E28 00374CA8 CCFA0C0C */  jal        func_0033EB30
+    /* 274E28 00374CA8 CCFA0C0C */  jal        RwEngineGetPluginOffset
     /* 274E2C 00374CAC 2E010424 */   addiu     $a0, $zero, 0x12E
     /* 274E30 00374CB0 27100200 */  nor        $v0, $zero, $v0
     /* 274E34 00374CB4 05004014 */  bnez       $v0, .L00374CCC

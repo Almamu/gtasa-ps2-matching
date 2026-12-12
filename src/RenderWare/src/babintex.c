@@ -1,5 +1,6 @@
 #include <rwcore.h>
 #include <string.h>
+#include "plcore/badevice.h"
 #include "plcore/batkreg.h"
 
 enum
@@ -30,7 +31,6 @@ extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const 
 extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                                const void *object);
 extern RwChar *func_0033A3B8(RwChar *string, RwStream *stream);
-extern RwBool func_0033ED70(RwDevice *device, RwInt32 request, void *out, void *in, RwInt32 count);
 extern const RwPluginRegistry *_rwPluginRegistrySkipDataChunks(const RwPluginRegistry *registry, RwStream *stream);
 extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                               void *object);
@@ -433,7 +433,7 @@ const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict
 
     binTexDict.numTextures = (RwUInt16)count;
     binTexDict.deviceId = 0;
-    func_0033ED70(device, rwDEVICESYSTEMGETID, &binTexDict.deviceId, NULL, 0);
+    _rwDeviceSystemRequest(device, rwDEVICESYSTEMGETID, &binTexDict.deviceId, NULL, 0);
     binTexDict.deviceId &= 0xFF;
 
     if (!RwStreamWrite(stream, &binTexDict, sizeof(binTexDict)))
@@ -491,7 +491,7 @@ RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream)
 
         /* not in Android's source, but in this binary: a dictionary for another device isn't read */
         deviceId = 0;
-        func_0033ED70(device, rwDEVICESYSTEMGETID, &deviceId, NULL, 0);
+        _rwDeviceSystemRequest(device, rwDEVICESYSTEMGETID, &deviceId, NULL, 0);
         deviceId &= 0xFF;
         if ((RwUInt16)deviceId && binTexDict.deviceId && (RwUInt16)deviceId != binTexDict.deviceId)
         {

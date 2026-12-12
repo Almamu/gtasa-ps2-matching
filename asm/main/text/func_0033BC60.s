@@ -75,7 +75,7 @@ glabel func_0033BC60
     /* 23BED0 0033BD50 0000A2A7 */  sh         $v0, 0x0($sp)
     /* 23BED4 0033BD54 0200A0A7 */  sh         $zero, 0x2($sp)
     /* 23BED8 0033BD58 2D380000 */  daddu      $a3, $zero, $zero
-    /* 23BEDC 0033BD5C 5CFB0C0C */  jal        func_0033ED70
+    /* 23BEDC 0033BD5C 5CFB0C0C */  jal        _rwDeviceSystemRequest
     /* 23BEE0 0033BD60 2D400000 */   daddu     $t0, $zero, $zero
     /* 23BEE4 0033BD64 0200A397 */  lhu        $v1, 0x2($sp)
     /* 23BEE8 0033BD68 2D202002 */  daddu      $a0, $s1, $zero
