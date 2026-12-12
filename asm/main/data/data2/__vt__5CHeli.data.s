@@ -33,7 +33,7 @@ dlabel __vt__5CHeli
     /* 55C81C 0065C69C C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
     /* 55C820 0065C6A0 90471500 */ .word ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint
     /* 55C824 0065C6A4 60EE1400 */ .word ProcessControlCollisionCheck__11CAutomobileFb
-    /* 55C828 0065C6A8 F0C12F00 */ .word func_002FC1F0
+    /* 55C828 0065C6A8 F0C12F00 */ .word ProcessControlInputs__5CHeliFUc
     /* 55C82C 0065C6AC 704E1400 */ .word GetComponentWorldPosition__11CAutomobileFiR7CVector
     /* 55C830 0065C6B0 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55C834 0065C6B4 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
@@ -77,7 +77,7 @@ dlabel __vt__5CHeli
     /* 55C8CC 0065C74C 20528900 */ .word 0x00895220
     /* 55C8D0 0065C750 F0D71400 */ .word ProcessAI__11CAutomobileFRUi
     /* 55C8D4 0065C754 F0001500 */ .word ResetSuspension__11CAutomobileFv
-    /* 55C8D8 0065C758 50C72F00 */ .word func_002FC750
+    /* 55C8D8 0065C758 50C72F00 */ .word ProcessFlyingCarStuff__5CHeliFv
     /* 55C8DC 0065C75C 90B41500 */ .word DoHoverSuspensionRatios__11CAutomobileFv
     /* 55C8E0 0065C760 B0C11500 */ .word ProcessSuspension__11CAutomobileFv
     /* 55C8E4 0065C764 00000000 */ .word 0x00000000
