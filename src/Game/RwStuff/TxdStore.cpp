@@ -1,8 +1,6 @@
 #pragma auto_inline on
 #include "TxdStore.h"
 
-#include <stdio.h>
-
 #include "../Core/KeyGen.h"
 #include "../Renderer/Streaming.h"
 // the original's file works out Camera.h's constants at startup (8556c0, #383)
@@ -145,19 +143,20 @@ int32 CTxdStore::FindTxdSlotFromHashKey(const int32 hashKey)
 
 bool CTxdStore::LoadTxd(int32 index, const char *pFilename)
 {
-    char path[260];  // #4452: Windows' MAX_PATH as a literal (Android's LoadTxd is empty)
+    bool bResult = false;
     RwStream *pStream;
-
-    sprintf(path, "%s", pFilename);
 
     do
     {
-        pStream = RwStreamOpen(rwSTREAMFILENAME, rwSTREAMREAD, path);
+        pStream = RwStreamOpen(rwSTREAMFILENAME, rwSTREAMREAD, pFilename);
     } while (pStream == NULL);
 
-    bool bResult = LoadTxd(index, pStream);
-
-    RwStreamClose(pStream, NULL);
+    // Retail checks the stream again after the retry loop (0x003010C4).
+    if (pStream)
+    {
+        bResult = LoadTxd(index, pStream);
+        RwStreamClose(pStream, NULL);
+    }
 
     return bResult;
 }
