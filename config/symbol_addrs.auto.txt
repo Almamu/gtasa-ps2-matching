@@ -11825,6 +11825,7 @@ g_fx = 0x00840760;
 m_CloseLocTriListHead__9CPlantMgr = 0x008407C0;
 m_LocTrisTab__9CPlantMgr = 0x008407D0;
 m_ColEntCacheTab__9CPlantMgr = 0x00845BD0;
+gGrassSlotRasters = 0x00845EF0;
 m_vecCameraPos__14CGrassRenderer = 0x00846B10;
 m_SurfPropPtrTab__17CPlantSurfPropMgr = 0x00847B60;
 m_SurfPropTab__17CPlantSurfPropMgr = 0x00847E30;
