@@ -837,7 +837,7 @@ glabel func_001B1870
     /* B2640 001B24C0 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* B2644 001B24C4 04006010 */  beqz       $v1, .L001B24D8
     /* B2648 001B24C8 2D204002 */   daddu     $a0, $s2, $zero
-    /* B264C 001B24CC B0D7060C */  jal        func_001B5EC0
+    /* B264C 001B24CC B0D7060C */  jal        LockDoor__7CObjectFv
     /* B2650 001B24D0 00000000 */   nop
     /* B2654 001B24D4 00000000 */  nop
   .L001B24D8:

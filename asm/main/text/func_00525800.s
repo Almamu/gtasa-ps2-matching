@@ -168,7 +168,7 @@ glabel func_00525800
     /* 425BAC 00525A2C B4E0238C */  lw         $v1, %lo(D_006FE0B4)($at)
     /* 425BB0 00525A30 05006010 */  beqz       $v1, .L00525A48
     /* 425BB4 00525A34 2D204000 */   daddu     $a0, $v0, $zero
-    /* 425BB8 00525A38 B0D7060C */  jal        func_001B5EC0
+    /* 425BB8 00525A38 B0D7060C */  jal        LockDoor__7CObjectFv
     /* 425BBC 00525A3C 00000000 */   nop
     /* 425BC0 00525A40 17000010 */  b          .L00525AA0
     /* 425BC4 00525A44 00000000 */   nop

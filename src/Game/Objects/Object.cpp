@@ -622,7 +622,7 @@ void CObject::DoBurnEffect()
     }
 }
 
-void CObject::GetLightingFromCollisionBelow()
+inline void CObject::GetLightingFromCollisionBelow()
 {
     CColPoint TestColPoint;
     CEntity *pTestEntity;
@@ -664,23 +664,30 @@ void CObject::PreRender()
 
     if (m_fScale != 1.0f || m_nObjectFlags.bScaled)
     {
-        RwV3d scale;
+        RwV3d scale = {};
         scale.x = m_fScale;
         scale.y = m_fScale;
         scale.z = m_fScale;
         RwFrame *pFrame = RwFrameGetParent(m_pRwObject);
         RwMatrix *pRwMatrix = RwFrameGetMatrix(pFrame);
-        UpdateRwMatrix();
+        if (m_pRwObject)
+        {
+            RwMatrix *pModelling = RwFrameGetMatrix(pFrame);
+            if (m_pMat)
+                m_pMat->UpdateRwMatrix(pModelling);
+            else
+                m_transform.UpdateRwMatrix(pModelling);
+        }
         RwMatrixScale(pRwMatrix, &scale, rwCOMBINEPRECONCAT);
         RwFrameUpdateObjects(pFrame);
-        // Android clears bScaled here. PC sets it, then converts the bit to float and clears it again if that is 1.0f
-        // (fild of the bit, fcomp fOne)
+        // The PS2 sets bScaled and compares the bit as a float at 0x001B2CD4–0x001B2D40.
         m_nObjectFlags.bScaled = true;
         if (m_nObjectFlags.bScaled == 1.0f)
             m_nObjectFlags.bScaled = false;
     }
 
-    if (m_pRwObject && RwObjectGetType(GetRwObject()) == rpCLUMP)
+    RwObject *const pRwObject = m_pRwObject;
+    if (pRwObject && RwObjectGetType(pRwObject) == rpCLUMP)
         UpdateRpHAnim();
 }
 
@@ -1583,7 +1590,7 @@ bool CObject::CanBeUsedToTakeCoverBehind()
     return false;
 }
 
-void CObject::ResetDoorAngle()
+inline void CObject::ResetDoorAngle()
 {
     if (!m_nPhysicalFlags.bDoorPhysics || m_fOriginalAngle <= OBJECT_ANGLE_SET_ABOVE)
         return;
@@ -1598,8 +1605,8 @@ void CObject::ResetDoorAngle()
 
 void CObject::LockDoor()
 {
-    m_nPhysicalFlags.bInfiniteMass = true;
     m_nPhysicalFlags.bInfiniteMassFixed = true;
+    m_nPhysicalFlags.bInfiniteMass = true;
     m_nObjectFlags.bDoorOpenedEnough = false;
     ResetDoorAngle();
 }

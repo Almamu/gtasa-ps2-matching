@@ -26,7 +26,7 @@ dlabel __vt__7CObject
     /* 55C140 0065BFC0 60561B00 */ .word Teleport__7CObjectF7CVectorUc
     /* 55C144 0065BFC4 302E1B00 */ .word func_001B2E30
     /* 55C148 0065BFC8 F0331B00 */ .word SpecialEntityCalcCollisionSteps__7CObjectFRbRb
-    /* 55C14C 0065BFCC 902A1B00 */ .word func_001B2A90
+    /* 55C14C 0065BFCC 902A1B00 */ .word PreRender__7CObjectFv
     /* 55C150 0065BFD0 902D1B00 */ .word Render__7CObjectFv
     /* 55C154 0065BFD4 D0032700 */ .word SetupLighting__7CObjectFv
     /* 55C158 0065BFD8 70042700 */ .word RemoveLighting__7CObjectFb
