@@ -268,6 +268,10 @@ __ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 // The frame-phased cull-zone update called from the game loop.
 Update__10CCullZonesFv = 0x00306A00; // type:func
 
+// Element constructors used by the explosion and shot static arrays.
+__ct__10CExplosionFv = 0x001301B0; // type:func
+__ct__9CShotInfoFv = 0x00133850; // type:func
+
 // The player weapon task reports attacks to the player's group.
 PlayerHasJustAttackedSomeone__10CPlayerPedFv = 0x001A7130; // type:func
 PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
