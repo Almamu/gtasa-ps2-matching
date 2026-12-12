@@ -1,12 +1,18 @@
 src: src/Game/Effects/fxLoad.cpp
 matched:
+- LoadFxProject__11FxManager_cFPc
 - LoadFxSystemBP__11FxManager_cFPci
 - LoadTextures__13FxEmitterBP_cFP10FxName32_ti
 - Load__10FxPrimBP_cFiiP10FxName32_t
 - Load__13FxEmitterBP_cFiiP10FxName32_t
 constants:
+  LoadFxProject__11FxManager_cFPc+0xe8: 0x008A26C0
   Load__10FxPrimBP_cFiiP10FxName32_t+0xbc: 0x008A2700
 shared:
+  LoadFxProject__11FxManager_cFPc+0x40: 0x0066A348
+  LoadFxProject__11FxManager_cFPc+0x80: 0x0066A34C
+  LoadFxProject__11FxManager_cFPc+0xac: 0x0066A350
+  LoadFxProject__11FxManager_cFPc+0xdc: 0x0066A354
   LoadFxSystemBP__11FxManager_cFPci+0x38: 0x0066A358
   LoadTextures__13FxEmitterBP_cFP10FxName32_ti+0x24: 0x0066A3B8
   LoadTextures__13FxEmitterBP_cFP10FxName32_ti+0x68: 0x0066A3C0
