@@ -203,7 +203,7 @@ glabel func_0088E530
     /* E94 0088E814 00000000 */   nop
     /* E98 0088E818 D4FE0A0C */  jal        InitImageList__10CStreamingFv
     /* E9C 0088E81C 00000000 */   nop
-    /* EA0 0088E820 CC53220C */  jal        func_00894F30
+    /* EA0 0088E820 CC53220C */  jal        ReadIniFile__10CStreamingFv
     /* EA4 0088E824 00000000 */   nop
     /* EA8 0088E828 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* EAC 0088E82C 1D000424 */   addiu     $a0, $zero, 0x1D

@@ -2155,7 +2155,6 @@ void CStreaming::ReadIniFile()
     char *pLine;
     char *pToken1;
     char *pToken2;
-    bool memFound = false;
 
     s_native fid = CFileMgr::OpenFile("stream.ini", "r");
 
@@ -2167,57 +2166,51 @@ void CStreaming::ReadIniFile()
         pToken1 = strtok(pLine, " ,\t");
         pToken2 = strtok(NULL, " ,\t");
         // stream.ini gives the memory in kilobytes
-        if (!CGeneral::faststricmp(pToken1, "memory") && !memFound)
+        if (!strcasecmp(pToken1, "memory"))
         {
             ms_memoryAvailable = atoi(pToken2) * 1024;
         }
-        else if (!CGeneral::faststricmp(pToken1, "devkit_memory"))
-        {
-            ms_memoryAvailable = atoi(pToken2) * 1024;
-            memFound = true;
-        }
-        else if (!CGeneral::faststricmp(pToken1, "vehicles"))
+        else if (!strcasecmp(pToken1, "vehicles"))
         {
             desiredNumVehiclesLoaded = atoi(pToken2);
         }
-        else if (!CGeneral::faststricmp(pToken1, "dontbuildpaths"))
+        else if (!strcasecmp(pToken1, "dontbuildpaths"))
         {
             bDontBuildPaths = true;
         }
-        else if (!CGeneral::faststricmp(pToken1, "pe_lightchangerate"))
+        else if (!strcasecmp(pToken1, "pe_lightchangerate"))
         {
             CPostEffects::SCREEN_EXTRA_MULT_CHANGE_RATE = atof(pToken2);
         }
-        else if (!CGeneral::faststricmp(pToken1, "pe_lightingbasecap"))
+        else if (!strcasecmp(pToken1, "pe_lightingbasecap"))
         {
             CPostEffects::SCREEN_EXTRA_MULT_BASE_CAP = atof(pToken2);
         }
-        else if (!CGeneral::faststricmp(pToken1, "pe_lightingbasemult"))
+        else if (!strcasecmp(pToken1, "pe_lightingbasemult"))
         {
             CPostEffects::SCREEN_EXTRA_MULT_BASE_MULT = atof(pToken2);
         }
-        else if (!CGeneral::faststricmp(pToken1, "pe_leftx"))
+        else if (!strcasecmp(pToken1, "pe_leftx"))
         {
             CPostEffects::m_colourLeftUOffset = atoi(pToken2);
         }
-        else if (!CGeneral::faststricmp(pToken1, "pe_rightx"))
+        else if (!strcasecmp(pToken1, "pe_rightx"))
         {
             CPostEffects::m_colourRightUOffset = atoi(pToken2);
         }
-        else if (!CGeneral::faststricmp(pToken1, "pe_topy"))
+        else if (!strcasecmp(pToken1, "pe_topy"))
         {
             CPostEffects::m_colourTopVOffset = atoi(pToken2);
         }
-        else if (!CGeneral::faststricmp(pToken1, "pe_bottomy"))
+        else if (!strcasecmp(pToken1, "pe_bottomy"))
         {
             CPostEffects::m_colourBottomVOffset = atoi(pToken2);
         }
-        else if (!CGeneral::faststricmp(pToken1, "pe_bRadiosity"))
+        else if (!strcasecmp(pToken1, "pe_bRadiosity"))
         {
             CPostEffects::m_bRadiosity = atoi(pToken2) != 0;
         }
-        // PC only
-        else if (!CGeneral::faststricmp(pToken1, "def_brightness_pal"))
+        else if (!strcasecmp(pToken1, "def_brightness_pal"))
         {
             FrontEndMenuManager.m_field3c = atoi(pToken2);
         }
