@@ -4,8 +4,10 @@ matched:
 - AddHealth__11CPlayerInfoFi
 - AllocateData__14CPlayerPedDataFv
 - ArrestPlayer__11CPlayerInfoFv
+- BlowUpRCBuggy__11CPlayerInfoFb
 - CancelPlayerEnteringCars__11CPlayerInfoFP8CVehicle
 - Clear__11CPlayerInfoFv
+- DeletePlayerSkin__11CPlayerInfoFv
 - EvaluateCarPosition__11CPlayerInfoFP7CEntityP4CPedfPfPP8CVehicle
 - FindClosestCarSectorList__11CPlayerInfoFR8CPtrListP4CPedffffPfPP8CVehicle
 - FindObjectToSteal__11CPlayerInfoFP4CPed
