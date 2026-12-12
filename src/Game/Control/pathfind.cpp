@@ -727,6 +727,14 @@ void CPathFind::FindNextNodeWandering(UInt8 GraphType, CVector CurrentCoors, CNo
                 if ((pStartNode->SwitchedOff || !pAdjNode->SwitchedOff) &&
                     (pStartNode->DontWanderHere || !pAdjNode->DontWanderHere))
                 {
+                    // TODO(#568): Retail adjusts these unused positions at 0x001E6E40. Recover the original use.
+                    CVector debugStart;
+                    debugStart = CurrentCoors;
+                    debugStart.z += 1.0f;
+                    CVector debugEnd;
+                    debugEnd = pAdjNode->GetCoors();
+                    debugEnd.z += 1.0f;
+
                     DiffX = pAdjNode->GetCoors().x - pStartNode->GetCoors().x;
                     DiffY = pAdjNode->GetCoors().y - pStartNode->GetCoors().y;
 
