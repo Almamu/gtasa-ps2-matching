@@ -20,7 +20,7 @@ glabel func_0088E420
     /* ABC 0088E43C 7000043C */  lui        $a0, %hi(g_surfaceInfos)
     /* AC0 0088E440 30D0090C */  jal        Init__14SurfaceInfos_cFv
     /* AC4 0088E444 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
-    /* AC8 0088E448 E046220C */  jal        func_00891B80
+    /* AC8 0088E448 E046220C */  jal        Initialise__9CPedStatsFv
     /* ACC 0088E44C 00000000 */   nop
     /* AD0 0088E450 644C220C */  jal        func_00893190
     /* AD4 0088E454 01000424 */   addiu     $a0, $zero, 0x1
