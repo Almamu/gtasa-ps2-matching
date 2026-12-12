@@ -52,9 +52,9 @@ glabel func_00376328
     /* 27653C 003763BC 2180D000 */  addu       $s0, $a2, $s0
     /* 276540 003763C0 21800302 */  addu       $s0, $s0, $v1
   .L003763C4:
-    /* 276544 003763C4 6000043C */  lui        $a0, %hi(D_00601290)
+    /* 276544 003763C4 6000043C */  lui        $a0, %hi(sectorTKList)
     /* 276548 003763C8 BCE10C0C */  jal        _rwPluginRegistryGetSize
-    /* 27654C 003763CC 90128424 */   addiu     $a0, $a0, %lo(D_00601290)
+    /* 27654C 003763CC 90128424 */   addiu     $a0, $a0, %lo(sectorTKList)
     /* 276550 003763D0 18000326 */  addiu      $v1, $s0, 0x18
     /* 276554 003763D4 0C006426 */  addiu      $a0, $s3, 0xC
     /* 276558 003763D8 21186200 */  addu       $v1, $v1, $v0

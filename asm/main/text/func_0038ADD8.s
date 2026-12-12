@@ -76,7 +76,7 @@ glabel func_0038ADD8
     /* 28B054 0038AED4 2D300000 */  daddu      $a2, $zero, $zero
     /* 28B058 0038AED8 2D380000 */  daddu      $a3, $zero, $zero
     /* 28B05C 0038AEDC 25800202 */  or         $s0, $s0, $v0
-    /* 28B060 0038AEE0 06220E0C */  jal        func_00388818
+    /* 28B060 0038AEE0 06220E0C */  jal        RpWorldSectorRegisterPlugin
     /* 28B064 0038AEE4 2D200000 */   daddu     $a0, $zero, $zero
     /* 28B068 0038AEE8 3900053C */  lui        $a1, %hi(func_0038C710)
     /* 28B06C 0038AEEC 3900063C */  lui        $a2, %hi(func_0038C6E0)
@@ -94,7 +94,7 @@ glabel func_0038ADD8
     /* 28B09C 0038AF1C A0C8A524 */  addiu      $a1, $a1, %lo(func_0038C8A0)
     /* 28B0A0 0038AF20 58C8C624 */  addiu      $a2, $a2, %lo(func_0038C858)
     /* 28B0A4 0038AF24 F8C8E724 */  addiu      $a3, $a3, %lo(func_0038C8F8)
-    /* 28B0A8 0038AF28 18220E0C */  jal        func_00388860
+    /* 28B0A8 0038AF28 18220E0C */  jal        RpWorldSectorRegisterPluginStream
     /* 28B0AC 0038AF2C 0E050424 */   addiu     $a0, $zero, 0x50E
     /* 28B0B0 0038AF30 25800202 */  or         $s0, $s0, $v0
     /* 28B0B4 0038AF34 2D200000 */  daddu      $a0, $zero, $zero
@@ -108,7 +108,7 @@ glabel func_0038ADD8
     /* 28B0D4 0038AF54 2D300000 */  daddu      $a2, $zero, $zero
     /* 28B0D8 0038AF58 2D380000 */  daddu      $a3, $zero, $zero
     /* 28B0DC 0038AF5C 25800202 */  or         $s0, $s0, $v0
-    /* 28B0E0 0038AF60 06220E0C */  jal        func_00388818
+    /* 28B0E0 0038AF60 06220E0C */  jal        RpWorldSectorRegisterPlugin
     /* 28B0E4 0038AF64 2D200000 */   daddu     $a0, $zero, $zero
     /* 28B0E8 0038AF68 3900053C */  lui        $a1, %hi(func_0038C798)
     /* 28B0EC 0038AF6C 3900063C */  lui        $a2, %hi(func_0038C778)
@@ -126,7 +126,7 @@ glabel func_0038ADD8
     /* 28B11C 0038AF9C 08C8A524 */  addiu      $a1, $a1, %lo(func_0038C808)
     /* 28B120 0038AFA0 E8C7C624 */  addiu      $a2, $a2, %lo(func_0038C7E8)
     /* 28B124 0038AFA4 38C8E724 */  addiu      $a3, $a3, %lo(func_0038C838)
-    /* 28B128 0038AFA8 18220E0C */  jal        func_00388860
+    /* 28B128 0038AFA8 18220E0C */  jal        RpWorldSectorRegisterPluginStream
     /* 28B12C 0038AFAC 10050424 */   addiu     $a0, $zero, 0x510
     /* 28B130 0038AFB0 2D400000 */  daddu      $t0, $zero, $zero
     /* 28B134 0038AFB4 1F000524 */  addiu      $a1, $zero, 0x1F
@@ -165,7 +165,7 @@ glabel func_0038ADD8
     /* 28B1B8 0038B038 2D300000 */  daddu      $a2, $zero, $zero
     /* 28B1BC 0038B03C 2D380000 */  daddu      $a3, $zero, $zero
     /* 28B1C0 0038B040 25800202 */  or         $s0, $s0, $v0
-    /* 28B1C4 0038B044 06220E0C */  jal        func_00388818
+    /* 28B1C4 0038B044 06220E0C */  jal        RpWorldSectorRegisterPlugin
     /* 28B1C8 0038B048 2D200000 */   daddu     $a0, $zero, $zero
     /* 28B1CC 0038B04C 3700053C */  lui        $a1, %hi(func_00376EF8)
     /* 28B1D0 0038B050 3700063C */  lui        $a2, %hi(func_00376F68)
@@ -174,7 +174,7 @@ glabel func_0038ADD8
     /* 28B1DC 0038B05C F86EA524 */  addiu      $a1, $a1, %lo(func_00376EF8)
     /* 28B1E0 0038B060 686FC624 */  addiu      $a2, $a2, %lo(func_00376F68)
     /* 28B1E4 0038B064 D06FE724 */  addiu      $a3, $a3, %lo(func_00376FD0)
-    /* 28B1E8 0038B068 18220E0C */  jal        func_00388860
+    /* 28B1E8 0038B068 18220E0C */  jal        RpWorldSectorRegisterPluginStream
     /* 28B1EC 0038B06C 1F000424 */   addiu     $a0, $zero, 0x1F
     /* 28B1F0 0038B070 1F000524 */  addiu      $a1, $zero, 0x1F
     /* 28B1F4 0038B074 2D300000 */  daddu      $a2, $zero, $zero

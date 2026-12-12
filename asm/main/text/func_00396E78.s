@@ -39,7 +39,7 @@ glabel func_00396E78
     /* 297060 00396EE0 F0720825 */  addiu      $t0, $t0, %lo(func_003972F0)
     /* 297064 00396EE4 0F050524 */  addiu      $a1, $zero, 0x50F
     /* 297068 00396EE8 04000424 */  addiu      $a0, $zero, 0x4
-    /* 29706C 00396EEC 06220E0C */  jal        func_00388818
+    /* 29706C 00396EEC 06220E0C */  jal        RpWorldSectorRegisterPlugin
     /* 297070 00396EF0 FC1182AF */   sw        $v0, %gp_rel(D_0066C3EC)($gp)
     /* 297074 00396EF4 3900053C */  lui        $a1, %hi(func_00397378)
     /* 297078 00396EF8 0F050424 */  addiu      $a0, $zero, 0x50F
@@ -49,7 +49,7 @@ glabel func_00396E78
     /* 297088 00396F08 3900053C */  lui        $a1, %hi(func_00397448)
     /* 29708C 00396F0C 2D804000 */  daddu      $s0, $v0, $zero
     /* 297090 00396F10 4874A524 */  addiu      $a1, $a1, %lo(func_00397448)
-    /* 297094 00396F14 26220E0C */  jal        func_00388898
+    /* 297094 00396F14 26220E0C */  jal        RpWorldSectorSetStreamAlwaysCallBack
     /* 297098 00396F18 0F050424 */   addiu     $a0, $zero, 0x50F
     /* 29709C 00396F1C 25800202 */  or         $s0, $s0, $v0
     /* 2970A0 00396F20 F811838F */  lw         $v1, %gp_rel(meshCacheGeometryOffset)($gp)

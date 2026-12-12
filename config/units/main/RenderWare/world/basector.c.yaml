@@ -1,0 +1,15 @@
+src: src/RenderWare/world/basector.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RpWorldSectorForAllMeshes
+- RpWorldSectorGetPluginOffset
+- RpWorldSectorRegisterPlugin
+- RpWorldSectorRegisterPluginStream
+- RpWorldSectorRender
+- RpWorldSectorSetStreamAlwaysCallBack
+- RpWorldSectorSetStreamRightsCallBack
+- RpWorldSectorValidatePlugins
+- _rpSectorClose
+- _rpSectorOpen
+constants:
+  sectorModule: 0x0066C3C8

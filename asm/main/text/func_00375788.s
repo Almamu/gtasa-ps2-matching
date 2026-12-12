@@ -53,9 +53,9 @@ glabel func_00375788
     /* 2759A4 00375824 2C000324 */  addiu      $v1, $zero, 0x2C
     /* 2759A8 00375828 0D014314 */  bne        $v0, $v1, .L00375C60
     /* 2759AC 0037582C 2D100000 */   daddu     $v0, $zero, $zero
-    /* 2759B0 00375830 6000033C */  lui        $v1, %hi(D_00601290)
+    /* 2759B0 00375830 6000033C */  lui        $v1, %hi(sectorTKList)
     /* 2759B4 00375834 0000B28E */  lw         $s2, 0x0($s5)
-    /* 2759B8 00375838 9012658C */  lw         $a1, %lo(D_00601290)($v1)
+    /* 2759B8 00375838 9012658C */  lw         $a1, %lo(sectorTKList)($v1)
     /* 2759BC 0037583C 21104502 */  addu       $v0, $s2, $a1
     /* 2759C0 00375840 0D004016 */  bnez       $s2, .L00375878
     /* 2759C4 00375844 0000A2AE */   sw        $v0, 0x0($s5)
@@ -302,9 +302,9 @@ glabel func_00375788
     /* 275D50 00375BD0 060082A4 */   sh        $v0, 0x6($a0)
   .L00375BD4:
     /* 275D54 00375BD4 15008012 */  beqz       $s4, .L00375C2C
-    /* 275D58 00375BD8 6000063C */   lui       $a2, %hi(D_00601290)
+    /* 275D58 00375BD8 6000063C */   lui       $a2, %hi(sectorTKList)
     /* 275D5C 00375BDC 2D284002 */  daddu      $a1, $s2, $zero
-    /* 275D60 00375BE0 9012D024 */  addiu      $s0, $a2, %lo(D_00601290)
+    /* 275D60 00375BE0 9012D024 */  addiu      $s0, $a2, %lo(sectorTKList)
     /* 275D64 00375BE4 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 275D68 00375BE8 2D200002 */   daddu     $a0, $s0, $zero
     /* 275D6C 00375BEC 2D28E002 */  daddu      $a1, $s7, $zero

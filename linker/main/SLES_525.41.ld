@@ -58796,6 +58796,7 @@ SECTIONS
         build/asm/main/data/sbss/materialRightsValue.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3C0.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3C4.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/D_0066C3C8.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3CC.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3D0.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C3D4.sbss.s.o(.sbss);

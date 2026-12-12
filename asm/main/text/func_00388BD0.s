@@ -47,18 +47,18 @@ glabel func_00388BD0
   .L00388C50:
     /* 288DD0 00388C50 4000508E */  lw         $s0, 0x40($s2)
     /* 288DD4 00388C54 07001412 */  beq        $s0, $s4, .L00388C74
-    /* 288DD8 00388C58 6000043C */   lui       $a0, %hi(D_00601290)
+    /* 288DD8 00388C58 6000043C */   lui       $a0, %hi(sectorTKList)
     /* 288DDC 00388C5C 2D200002 */  daddu      $a0, $s0, $zero
   .L00388C60:
     /* 288DE0 00388C60 F62F0E0C */  jal        func_0038BFD8
     /* 288DE4 00388C64 0000108E */   lw        $s0, 0x0($s0)
     /* 288DE8 00388C68 FDFF1456 */  bnel       $s0, $s4, .L00388C60
     /* 288DEC 00388C6C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 288DF0 00388C70 6000043C */  lui        $a0, %hi(D_00601290)
+    /* 288DF0 00388C70 6000043C */  lui        $a0, %hi(sectorTKList)
   .L00388C74:
     /* 288DF4 00388C74 2D284002 */  daddu      $a1, $s2, $zero
     /* 288DF8 00388C78 76E30C0C */  jal        _rwPluginRegistryDeInitObject
-    /* 288DFC 00388C7C 90128424 */   addiu     $a0, $a0, %lo(D_00601290)
+    /* 288DFC 00388C7C 90128424 */   addiu     $a0, $a0, %lo(sectorTKList)
     /* 288E00 00388C80 0800448E */  lw         $a0, 0x8($s2)
     /* 288E04 00388C84 05008010 */  beqz       $a0, .L00388C9C
     /* 288E08 00388C88 B050A326 */   addiu     $v1, $s5, %lo(ourGlobals)

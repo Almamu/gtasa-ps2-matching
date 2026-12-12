@@ -67,7 +67,7 @@ glabel RpMatFXPluginAttach__Fv
     /* 299D60 00399BE0 D0ADE724 */  addiu      $a3, $a3, %lo(func_0039ADD0)
     /* 299D64 00399BE4 E8AD0825 */  addiu      $t0, $t0, %lo(func_0039ADE8)
     /* 299D68 00399BE8 04000424 */  addiu      $a0, $zero, 0x4
-    /* 299D6C 00399BEC 06220E0C */  jal        func_00388818
+    /* 299D6C 00399BEC 06220E0C */  jal        RpWorldSectorRegisterPlugin
     /* 299D70 00399BF0 20010524 */   addiu     $a1, $zero, 0x120
     /* 299D74 00399BF4 0C004004 */  bltz       $v0, .L00399C28
     /* 299D78 00399BF8 74CA82AF */   sw        $v0, %gp_rel(D_00667C64)($gp)
@@ -77,7 +77,7 @@ glabel RpMatFXPluginAttach__Fv
     /* 299D88 00399C08 40AEA524 */  addiu      $a1, $a1, %lo(func_0039AE40)
     /* 299D8C 00399C0C 10AEC624 */  addiu      $a2, $a2, %lo(func_0039AE10)
     /* 299D90 00399C10 A0AEE724 */  addiu      $a3, $a3, %lo(func_0039AEA0)
-    /* 299D94 00399C14 18220E0C */  jal        func_00388860
+    /* 299D94 00399C14 18220E0C */  jal        RpWorldSectorRegisterPluginStream
     /* 299D98 00399C18 20010424 */   addiu     $a0, $zero, 0x120
     /* 299D9C 00399C1C 00004228 */  slti       $v0, $v0, 0x0
     /* 299DA0 00399C20 02000010 */  b          .L00399C2C
