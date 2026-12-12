@@ -83,9 +83,9 @@ glabel func_0037CEF0
     /* 27D180 0037D000 030002A2 */  sb         $v0, 0x3($s0)
   .L0037D004:
     /* 27D184 0037D004 1400A293 */  lbu        $v0, 0x14($sp)
-    /* 27D188 0037D008 6000043C */  lui        $a0, %hi(D_00601238)
+    /* 27D188 0037D008 6000043C */  lui        $a0, %hi(lightTKList)
     /* 27D18C 0037D00C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 27D190 0037D010 38128424 */  addiu      $a0, $a0, %lo(D_00601238)
+    /* 27D190 0037D010 38128424 */  addiu      $a0, $a0, %lo(lightTKList)
     /* 27D194 0037D014 020002A2 */  sb         $v0, 0x2($s0)
     /* 27D198 0037D018 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 27D19C 0037D01C 2D282002 */   daddu     $a1, $s1, $zero

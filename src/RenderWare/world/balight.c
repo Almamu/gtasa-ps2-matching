@@ -1,36 +1,84 @@
-#include <string.h>
-#include <rwcore.h>
 #include <rpworld.h>
+#include <math.h>
+#include <string.h>
 
-#include "balight.h"
-/* RWERROR: rpdbgerr.h's release one, with the world plugin's ID from this folder's rpplugin.h */
-#include <rpdbgerr.h>
+#include "../src/plcore/batkreg.h"
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/balight.c#1 $";
+typedef struct rpLightGlobals
+{
+    RwFreeList *lightFreeList;
+} rpLightGlobals;
+
+typedef struct RpLightChunkInfo
+{
+    RwReal radius;
+    RwReal red;
+    RwReal green;
+    RwReal blue;
+    RwReal minusCosAngle;
+    RwUInt32 typeAndFlags;
+} RpLightChunkInfo;
+
+enum
+{
+    rwCHUNKHEADERSIZE = 12,
+    rwID_WORLDPLUGIN = 2,
+    rwLIBRARYVERSION30300 = 0x30300,
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwLIBRARYBUILD = 0xFFFF,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rpLIGHTPRIVATENOCHROMA = 1,
+    rpLIGHTSTREAMTYPESHIFT = 16,
+    E_RW_BADVERSION = 0x80000004
+};
+
+extern RwModuleInfo lightModule;
+extern RwPluginRegistry lightTKList;
+extern RwInt32 _rpLightFreeListBlockSize;
+extern RwInt32 _rpLightFreeListPreallocBlocks;
+extern RwFreeList _rpLightFreeList;
+
+extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
+                                                 RwPluginDataChunkAlwaysCallBack callback);
+extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
+extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
+extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
+                                                              void *object);
+extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
+                                                               const void *object);
+
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
+                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
+extern RwFreeList *func_00336928(RwFreeList *list, void (*callback)(void *, void *), void *data);
+extern void func_00346BF8(void *object);
+
+#define SetWorldError(code) \
+    do \
+    { \
+        RegistryError error; \
+        error.pluginID = rwID_WORLDPLUGIN; \
+        error.errorCode = func_003331D8(code); \
+        func_003332A0(&error); \
+    } while (0)
+
+#define rpLIGHTMINCONEANGLE 0.0f
+#define rpLIGHTMAXCONEANGLE ((RwReal)M_PI)
 
 #define RWLIGHTGLOBAL(var) (RWPLUGINOFFSET(rpLightGlobals, RwEngineInstance, lightModule.globalsOffset)->var)
-
-/* a streamed light's typeAndFlags: the RpLightType in bits 16-23, the RpLightFlag in the bottom byte */
-#define rpLIGHTSTREAMTYPESHIFT 16  /* real name unknown */
-
-/* lights streamed before this version store the cone angle's tangent, not minus its cosine; named in the pattern of
-   rwplcore.h's rwLIBRARYVERSION34001 and the like */
-#define rwLIBRARYVERSION30300 0x30300  /* real name unknown */
-
-static RwModuleInfo lightModule;
-
-/* Android's (sizeof(RpLight) is the original's 0x40): the first of the file's .data (8d62f8) */
-RwPluginRegistry lightTKList = {sizeof(RpLight), sizeof(RpLight), 0, 0, NULL, NULL};
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 static void LightTidyDestroyLight(void *object, void *data)
 {
-    RpLightDestroy((RpLight *)object);
+    RpLightDestroy(object);
 }
 
-static RwObjectHasFrame *LightSync(RwObjectHasFrame *type)
+static RwObjectHasFrame *LightSync(RwObjectHasFrame *object)
 {
-    return type;
+    return object;
 }
 
 RpLight *RpLightSetRadius(RpLight *light, RwReal radius)
@@ -65,12 +113,7 @@ RpLight *RpLightSetColor(RpLight *light, const RwRGBAReal *color)
 
 RwReal RpLightGetConeAngle(const RpLight *light)
 {
-    RwReal result;
-    RwReal cosAngle = -light->minusCosAngle;
-
-    RwIEEEACosfMacro(result, cosAngle);
-
-    return result;
+    return acosf(-light->minusCosAngle);
 }
 
 RpLight *RpLightSetConeAngle(RpLight *light, RwReal angle)
@@ -82,7 +125,7 @@ RpLight *RpLightSetConeAngle(RpLight *light, RwReal angle)
         return NULL;
     }
 
-    minusCosAngle = -(RwReal)RwCos(angle);
+    minusCosAngle = -cosf(angle);
     light->minusCosAngle = minusCosAngle;
 
     return light;
@@ -131,22 +174,27 @@ RwBool RpLightValidatePlugins(const RpLight *light)
     return TRUE;
 }
 
-RwUInt32 RpLightStreamGetSize(const RpLight *light)
+static inline RwUInt32 LightStreamGetSize(const RpLight *light)
 {
     RwUInt32 size;
 
-    size = sizeof(_rpLight) + rwCHUNKHEADERSIZE;
+    size = sizeof(RpLightChunkInfo) + rwCHUNKHEADERSIZE;
     size += rwCHUNKHEADERSIZE + _rwPluginRegistryGetSize(&lightTKList, light);
 
     return size;
 }
 
+RwUInt32 RpLightStreamGetSize(const RpLight *light)
+{
+    return LightStreamGetSize(light);
+}
+
 const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream)
 {
-    _rpLight lite;
+    RpLightChunkInfo lite;
     RpLightType type;
 
-    if (!RwStreamWriteChunkHeader(stream, rwID_LIGHT, RpLightStreamGetSize(light)))
+    if (!RwStreamWriteChunkHeader(stream, rwID_LIGHT, LightStreamGetSize(light)))
     {
         return NULL;
     }
@@ -163,13 +211,6 @@ const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream)
     lite.minusCosAngle = light->minusCosAngle;
     type = RpLightGetType(light);
     lite.typeAndFlags = (type << rpLIGHTSTREAMTYPESHIFT) | RpLightGetFlags(light);
-
-    RwMemRealToFloat32(&lite.radius, sizeof(lite.radius));
-    RwMemRealToFloat32(&lite.red, sizeof(lite.red));
-    RwMemRealToFloat32(&lite.green, sizeof(lite.green));
-    RwMemRealToFloat32(&lite.blue, sizeof(lite.blue));
-    RwMemRealToFloat32(&lite.minusCosAngle, sizeof(lite.minusCosAngle));
-    RwMemLittleEndian32(&lite, sizeof(lite));
 
     if (!RwStreamWrite(stream, &lite, sizeof(lite)))
     {
@@ -197,7 +238,7 @@ RpLight *RpLightStreamRead(RwStream *stream)
     if ((version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION))
     {
         RpLight *light;
-        _rpLight lite;
+        RpLightChunkInfo lite;
 
         memset(&lite, 0, sizeof(lite));
         if (RwStreamRead(stream, &lite, size) != size)
@@ -205,19 +246,11 @@ RpLight *RpLightStreamRead(RwStream *stream)
             return NULL;
         }
 
-        RwMemNative32(&lite, sizeof(lite));
-
         light = RpLightCreate((lite.typeAndFlags >> rpLIGHTSTREAMTYPESHIFT) & 0xff);
         if (!light)
         {
             return NULL;
         }
-
-        RwMemFloat32ToReal(&lite.radius, sizeof(lite.radius));
-        RwMemFloat32ToReal(&lite.red, sizeof(lite.red));
-        RwMemFloat32ToReal(&lite.green, sizeof(lite.green));
-        RwMemFloat32ToReal(&lite.blue, sizeof(lite.blue));
-        RwMemFloat32ToReal(&lite.minusCosAngle, sizeof(lite.minusCosAngle));
 
         light->radius = lite.radius;
 
@@ -227,8 +260,9 @@ RpLight *RpLightStreamRead(RwStream *stream)
 
         if (version < rwLIBRARYVERSION30300)
         {
-            /* older streams store the cone angle's tangent */
-            RWMINUSCOSFROMTAN(light->minusCosAngle, lite.minusCosAngle);
+            /* The legacy record stores the cone angle's tangent (0x0037CFA0). */
+            RwReal tangent = lite.minusCosAngle;
+            light->minusCosAngle = -sqrtf(1.0f / (tangent * tangent + 1.0f));
         }
         else
         {
@@ -255,7 +289,7 @@ RpLight *RpLightStreamRead(RwStream *stream)
     }
     else
     {
-        RWERROR((E_RW_BADVERSION));
+        SetWorldError(E_RW_BADVERSION);
         return NULL;
     }
 }
@@ -280,13 +314,6 @@ RpLightChunkInfo *_rpLightChunkInfoRead(RwStream *stream, RpLightChunkInfo *ligh
 
     RwStreamSkip(stream, size - readSize);
 
-    RwMemNative32(lightChunkInfo, size);
-    RwMemFloat32ToReal(&lightChunkInfo->radius, sizeof(lightChunkInfo->radius));
-    RwMemFloat32ToReal(&lightChunkInfo->red, sizeof(lightChunkInfo->red));
-    RwMemFloat32ToReal(&lightChunkInfo->green, sizeof(lightChunkInfo->green));
-    RwMemFloat32ToReal(&lightChunkInfo->blue, sizeof(lightChunkInfo->blue));
-    RwMemFloat32ToReal(&lightChunkInfo->minusCosAngle, sizeof(lightChunkInfo->minusCosAngle));
-
     return lightChunkInfo;
 }
 
@@ -294,25 +321,25 @@ RwBool RpLightDestroy(RpLight *light)
 {
     _rwPluginRegistryDeInitObject(&lightTKList, light);
 
-    _rwObjectHasFrameReleaseFrame(light);
+    func_00346BF8(light);
 
-    RwFreeListFree(RWLIGHTGLOBAL(lightFreeList), light);
+    RWSRCGLOBAL(memoryFree)(RWLIGHTGLOBAL(lightFreeList), light);
 
     return TRUE;
 }
 
-/* PC's RpLight (RenderWare 3.6) has no isMainLight, and minusCosAngle starts at 0 where Android sets 1: the asm decides */
 RpLight *RpLightCreate(RwInt32 type)
 {
     RpLight *light;
 
-    light = (RpLight *)RwFreeListAlloc(RWLIGHTGLOBAL(lightFreeList), rwMEMHINTDUR_EVENT | rwID_LIGHT);
+    light = (RpLight *)RWSRCGLOBAL(memoryAlloc)(RWLIGHTGLOBAL(lightFreeList), rwMEMHINTDUR_EVENT | rwID_LIGHT);
     if (!light)
     {
         return NULL;
     }
 
-    rwObjectHasFrameInitialize(light, rpLIGHT, type, LightSync);
+    rwObjectInitialize(light, rpLIGHT, type);
+    light->object.sync = LightSync;
 
     light->radius = (RwReal)(0);
 
@@ -338,7 +365,7 @@ RpLight *RpLightCreate(RwInt32 type)
 
 void *_rpLightClose(void *instance, RwInt32 offset, RwInt32 size)
 {
-    RwFreeListForAllUsed(RWLIGHTGLOBAL(lightFreeList), LightTidyDestroyLight, NULL);
+    func_00336928(RWLIGHTGLOBAL(lightFreeList), LightTidyDestroyLight, NULL);
     RwFreeListDestroy(RWLIGHTGLOBAL(lightFreeList));
     RWLIGHTGLOBAL(lightFreeList) = NULL;
 
@@ -346,10 +373,6 @@ void *_rpLightClose(void *instance, RwInt32 offset, RwInt32 size)
 
     return instance;
 }
-
-static RwInt32 _rpLightFreeListBlockSize = 32; /* a free list's default block size */
-static RwInt32 _rpLightFreeListPreallocBlocks = 1;
-static RwFreeList _rpLightFreeList;
 
 void RpLightSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
@@ -362,9 +385,9 @@ void *_rpLightOpen(void *instance, RwInt32 offset, RwInt32 size)
     lightModule.globalsOffset = offset;
 
     RWLIGHTGLOBAL(lightFreeList) =
-        RwFreeListCreateAndPreallocateSpace(lightTKList.sizeOfStruct, _rpLightFreeListBlockSize, sizeof(RwUInt32),
-                                            _rpLightFreeListPreallocBlocks, &_rpLightFreeList,
-                                            rwMEMHINTDUR_GLOBAL | rwID_LIGHT);
+        func_00335D38(lightTKList.sizeOfStruct, _rpLightFreeListBlockSize, 16,
+                      _rpLightFreeListPreallocBlocks, &_rpLightFreeList,
+                      rwMEMHINTDUR_GLOBAL | rwID_LIGHT);
     if (RWLIGHTGLOBAL(lightFreeList))
     {
         lightModule.numInstances++;

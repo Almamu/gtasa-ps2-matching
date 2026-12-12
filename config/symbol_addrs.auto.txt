@@ -3723,6 +3723,7 @@ RwTexDictionarySetCurrent = 0x00346820; // type:func
 RwTexDictionaryForAllTextures = 0x00346840; // type:func
 RwTexDictionaryRegisterPlugin = 0x00346970; // type:func
 _rwObjectHasFrameSetFrame = 0x00346B88; // type:func
+func_00346BF8 = 0x00346BF8; // type:func
 func_0034E968 = 0x0034E968; // type:func
 func_0034F9E0 = 0x0034F9E0; // type:func
 func_0034F9E8 = 0x0034F9E8; // type:func

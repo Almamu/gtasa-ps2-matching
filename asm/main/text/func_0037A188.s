@@ -36,7 +36,7 @@ glabel func_0037A188
     /* 27A364 0037A1E4 07004050 */  beql       $v0, $zero, .L0037A204
     /* 27A368 0037A1E8 140000AE */   sw        $zero, 0x14($s0)
     /* 27A36C 0037A1EC 0000058E */  lw         $a1, 0x0($s0)
-    /* 27A370 0037A1F0 F6F40D0C */  jal        func_0037D3D8
+    /* 27A370 0037A1F0 F6F40D0C */  jal        RpLightStreamWrite
     /* 27A374 0037A1F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 27A378 0037A1F8 03004014 */  bnez       $v0, .L0037A208
     /* 27A37C 0037A1FC 2D102002 */   daddu     $v0, $s1, $zero

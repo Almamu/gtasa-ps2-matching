@@ -11,7 +11,7 @@ nonmatching RpLightCreate, 0xE8
 
 glabel RpLightCreate
     /* 27D2F0 0037D170 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 27D2F4 0037D174 B811838F */  lw         $v1, %gp_rel(D_0066C3A8)($gp)
+    /* 27D2F4 0037D174 B811838F */  lw         $v1, %gp_rel(lightModule)($gp)
     /* 27D2F8 0037D178 2000B17F */  sq         $s1, 0x20($sp)
     /* 27D2FC 0037D17C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 27D300 0037D180 3000B07F */  sq         $s0, 0x30($sp)
@@ -36,10 +36,10 @@ glabel RpLightCreate
     /* 27D34C 0037D1CC 030002A2 */  sb         $v0, 0x3($s0)
     /* 27D350 0037D1D0 70D66324 */  addiu      $v1, $v1, %lo(func_0037D670)
     /* 27D354 0037D1D4 000007A2 */  sb         $a3, 0x0($s0)
-    /* 27D358 0037D1D8 6000043C */  lui        $a0, %hi(D_00601238)
+    /* 27D358 0037D1D8 6000043C */  lui        $a0, %hi(lightTKList)
     /* 27D35C 0037D1DC 803F013C */  lui        $at, (0x3F800000 >> 16)
     /* 27D360 0037D1E0 00008144 */  mtc1       $at, $f0
-    /* 27D364 0037D1E4 38128424 */  addiu      $a0, $a0, %lo(D_00601238)
+    /* 27D364 0037D1E4 38128424 */  addiu      $a0, $a0, %lo(lightTKList)
     /* 27D368 0037D1E8 0A002296 */  lhu        $v0, 0xA($s1)
     /* 27D36C 0037D1EC 2D280002 */  daddu      $a1, $s0, $zero
     /* 27D370 0037D1F0 040000AE */  sw         $zero, 0x4($s0)

@@ -44,9 +44,9 @@ glabel RpWorldPluginAttach
     /* 28968C 0038950C 08000424 */  addiu      $a0, $zero, 0x8
     /* 289690 00389510 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 289694 00389514 04050524 */   addiu     $a1, $zero, 0x504
-    /* 289698 00389518 3800063C */  lui        $a2, %hi(func_0037D068)
+    /* 289698 00389518 3800063C */  lui        $a2, %hi(_rpLightOpen)
     /* 28969C 0038951C 3800073C */  lui        $a3, %hi(func_0037D0E8)
-    /* 2896A0 00389520 68D0C624 */  addiu      $a2, $a2, %lo(func_0037D068)
+    /* 2896A0 00389520 68D0C624 */  addiu      $a2, $a2, %lo(_rpLightOpen)
     /* 2896A4 00389524 E8D0E724 */  addiu      $a3, $a3, %lo(func_0037D0E8)
     /* 2896A8 00389528 25800202 */  or         $s0, $s0, $v0
     /* 2896AC 0038952C 04000424 */  addiu      $a0, $zero, 0x4

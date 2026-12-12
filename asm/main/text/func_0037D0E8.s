@@ -11,7 +11,7 @@ nonmatching func_0037D0E8, 0x78
 
 glabel func_0037D0E8
     /* 27D268 0037D0E8 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 27D26C 0037D0EC B811828F */  lw         $v0, %gp_rel(D_0066C3A8)($gp)
+    /* 27D26C 0037D0EC B811828F */  lw         $v0, %gp_rel(lightModule)($gp)
     /* 27D270 0037D0F0 2000B07F */  sq         $s0, 0x20($sp)
     /* 27D274 0037D0F4 3800053C */  lui        $a1, %hi(func_0037D650)
     /* 27D278 0037D0F8 8200103C */  lui        $s0, %hi(ourGlobals)
@@ -24,19 +24,19 @@ glabel func_0037D0E8
     /* 27D294 0037D114 50D6A524 */  addiu      $a1, $a1, %lo(func_0037D650)
     /* 27D298 0037D118 4ADA0C0C */  jal        func_00336928
     /* 27D29C 0037D11C 2D300000 */   daddu     $a2, $zero, $zero
-    /* 27D2A0 0037D120 B811838F */  lw         $v1, %gp_rel(D_0066C3A8)($gp)
+    /* 27D2A0 0037D120 B811838F */  lw         $v1, %gp_rel(lightModule)($gp)
     /* 27D2A4 0037D124 21187000 */  addu       $v1, $v1, $s0
     /* 27D2A8 0037D128 46D90C0C */  jal        RwFreeListDestroy
     /* 27D2AC 0037D12C 0000648C */   lw        $a0, 0x0($v1)
-    /* 27D2B0 0037D130 B811838F */  lw         $v1, %gp_rel(D_0066C3A8)($gp)
+    /* 27D2B0 0037D130 B811838F */  lw         $v1, %gp_rel(lightModule)($gp)
     /* 27D2B4 0037D134 2D102002 */  daddu      $v0, $s1, $zero
-    /* 27D2B8 0037D138 BC11848F */  lw         $a0, %gp_rel(D_0066C3AC)($gp)
+    /* 27D2B8 0037D138 BC11848F */  lw         $a0, %gp_rel(lightModule + 0x4)($gp)
     /* 27D2BC 0037D13C 21187000 */  addu       $v1, $v1, $s0
     /* 27D2C0 0037D140 1000B17B */  lq         $s1, 0x10($sp)
     /* 27D2C4 0037D144 FFFF8424 */  addiu      $a0, $a0, -0x1
     /* 27D2C8 0037D148 2000B07B */  lq         $s0, 0x20($sp)
     /* 27D2CC 0037D14C 0000BFDF */  ld         $ra, 0x0($sp)
-    /* 27D2D0 0037D150 BC1184AF */  sw         $a0, %gp_rel(D_0066C3AC)($gp)
+    /* 27D2D0 0037D150 BC1184AF */  sw         $a0, %gp_rel(lightModule + 0x4)($gp)
     /* 27D2D4 0037D154 000060AC */  sw         $zero, 0x0($v1)
     /* 27D2D8 0037D158 0800E003 */  jr         $ra
     /* 27D2DC 0037D15C 3000BD27 */   addiu     $sp, $sp, 0x30
