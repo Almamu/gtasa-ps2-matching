@@ -651,3 +651,7 @@ GetPS2Pipeline = 0x003C1888; // type:func (invented name)
 BuildingDNEnvMapInstanceTest__FP16RxPS2AllPipeData = 0x00529D20; // type:func (invented name)
 BuildingDNEnvMapPostMesh__FP16RxPS2AllPipeData = 0x00529D30; // type:func (invented name)
 BuildingDNEnvMapInstance__FP16RxPS2AllPipeData = 0x00529D50; // type:func (invented name)
+
+// Bridge queries called by the entity light and player updates, respectively.
+ShouldLightsBeFlashing__7CBridgeFv = 0x00322870; // type:func
+ThisIsABridgeObjectMovingUp__7CBridgeFUi = 0x00322880; // type:func
