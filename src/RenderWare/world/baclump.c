@@ -108,13 +108,13 @@ struct rpAtomicBinary
 /* The file's .data (8d624c-8d628c: these two and the free lists' parameters below), the SDK's values (sizeof(RpAtomic)
  * and sizeof(RpClump) are the original's 0x70 and 0x2c). Declared in libGTASA's DWARF order: the plugin registries,
  * the extension offsets and the module (decl_lines 183-202) come ahead of the rights' statics (254-255) */
-RwPluginRegistry atomicTKList = {sizeof(RpAtomic), sizeof(RpAtomic), 0, 0, NULL, NULL};
-RwPluginRegistry clumpTKList = {sizeof(RpClump), sizeof(RpClump), 0, 0, NULL, NULL};
+extern RwPluginRegistry atomicTKList;
+extern RwPluginRegistry clumpTKList;
 
 /* Set to 0: the original's .bss has the two after the file's other statics, in this order (c924d8, c924dc), which VC6
    gives only to statics with an initialiser (see docs/decompiling.md's RenderWare .bss) */
-static RwInt32 _rpClumpCameraExtOffset = 0;
-static RwInt32 _rpClumpLightExtOffset = 0;
+extern RwInt32 _rpClumpCameraExtOffset;
+extern RwInt32 _rpClumpLightExtOffset;
 
 /* The clump module (its globals' type, rpClumpGlobals, is baclump.h's) */
 static RwModuleInfo clumpModule;
@@ -191,32 +191,10 @@ RwInt32 _rpSizeAtomicRights(const void *obj, RwInt32 off, RwInt32 size)
     return 0;
 }
 
-/* CountAtomic and CountCamera have CountLight's code, which is the one copy in the game (74ae40): the linker folds them */
-static RpAtomic *CountAtomic(RpAtomic *atomic, void *pData)
-{
-    (*(RwInt32 *)pData)++;
-
-    return atomic;
-}
-
-static RpLight *CountLight(RpLight *light, void *pData)
-{
-    (*(RwInt32 *)pData)++;
-
-    return light;
-}
-
-static RwCamera *CountCamera(RwCamera *camera, void *pData)
-{
-    (*(RwInt32 *)pData)++;
-
-    return camera;
-}
-
 /* Reversed from this binary, with names of statics from the SDK's baclump.obj */
 
 void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic);
-static RpClump *ClumpCallBack(RpClump *clump, void *data);
+extern RpClump *ClumpCallBack(RpClump *clump, void *data);
 
 static RwObjectHasFrame *AtomicSync(RwObjectHasFrame *object)
 {
@@ -232,7 +210,6 @@ static RwObjectHasFrame *AtomicSync(RwObjectHasFrame *object)
 
     return object;
 }
-
 
 RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic)
 {
@@ -417,7 +394,6 @@ static const rpGeometryList *GeometryListStreamWrite(const rpGeometryList *geomL
     return geomList;
 }
 
-
 static rpGeometryList *GeometryListStreamRead(RwStream *stream, rpGeometryList *geomList)
 {
     RwInt32 gl;
@@ -590,11 +566,6 @@ static RwCamera *ClumpCameraAddSize(RwCamera *camera, void *pData)
     *size += RwCameraStreamGetSize(camera) + rwCHUNKHEADERSIZE;
 
     return camera;
-}
-
-static RpClump *ClumpCallBack(RpClump *clump, void *data)
-{
-    return clump;
 }
 
 static RpAtomic *DestroyClumpAtomic(RpAtomic *atomic, void *pData)
@@ -910,25 +881,13 @@ void *_rpClumpClose(void *instance, RwInt32 offset, RwInt32 size)
 /* The free lists and their parameters beside their setters, where libGTASA's DWARF declares them (decl_lines
    1662-1694). rpworld.lib's baclump.obj lists initialised statics up front whatever their place, so it doesn't
    place them */
-RwInt32 _rpAtomicFreeListBlockSize = 128; /* a free list's default block size (#4452) */
-RwInt32 _rpAtomicFreeListPreallocBlocks = 1;
+extern RwInt32 _rpAtomicFreeListBlockSize;
+extern RwInt32 _rpAtomicFreeListPreallocBlocks;
 static RwFreeList _rpAtomicFreeList;
 
-void RpAtomicSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rpAtomicFreeListBlockSize = blockSize;
-    _rpAtomicFreeListPreallocBlocks = numBlocksToPrealloc;
-}
-
-RwInt32 _rpClumpFreeListBlockSize = 128; /* a free list's default block size (#4452) */
-RwInt32 _rpClumpFreeListPreallocBlocks = 1;
+extern RwInt32 _rpClumpFreeListBlockSize;
+extern RwInt32 _rpClumpFreeListPreallocBlocks;
 static RwFreeList _rpClumpFreeList;
-
-void RpClumpSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rpClumpFreeListBlockSize = blockSize;
-    _rpClumpFreeListPreallocBlocks = numBlocksToPrealloc;
-}
 
 void *_rpClumpOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -973,33 +932,6 @@ RwBool _rpClumpRegisterExtensions(void)
                                                    ClumpDeInitLightExt, NULL);
 
     return _rpClumpLightExtOffset >= 0;
-}
-
-RwInt32 RpClumpGetNumAtomics(RpClump *clump)
-{
-    RwInt32 nNumAtomics = 0;
-
-    RpClumpForAllAtomics(clump, CountAtomic, &nNumAtomics);
-
-    return nNumAtomics;
-}
-
-RwInt32 RpClumpGetNumLights(RpClump *clump)
-{
-    RwInt32 nNumLights = 0;
-
-    RpClumpForAllLights(clump, CountLight, &nNumLights);
-
-    return nNumLights;
-}
-
-RwInt32 RpClumpGetNumCameras(RpClump *clump)
-{
-    RwInt32 nNumCameras = 0;
-
-    RpClumpForAllCameras(clump, CountCamera, &nNumCameras);
-
-    return nNumCameras;
 }
 
 RpClump *RpClumpCreateSpace(const RwV3d *position, RwReal radius)
@@ -1082,75 +1014,6 @@ RpClump *RpClumpRender(RpClump *clump)
     }
 
     return result;
-}
-
-RpClump *RpClumpForAllAtomics(RpClump *clump, RpAtomicCallBack callback, void *pData)
-{
-    RwLLLink *end, *cur, *next;
-
-    cur = rwLinkListGetFirstLLLink(&clump->atomicList);
-    end = rwLinkListGetTerminator(&clump->atomicList);
-    while (cur != end)
-    {
-        RpAtomic *atomic = rwLLLinkGetData(cur, RpAtomic, inClumpLink);
-
-        next = rwLLLinkGetNext(cur);
-
-        if (!callback(atomic, pData))
-        {
-            return clump;
-        }
-
-        cur = next;
-    }
-
-    return clump;
-}
-
-RpClump *RpClumpForAllCameras(RpClump *clump, RwCameraCallBack callback, void *pData)
-{
-    RwLLLink *end, *cur, *next;
-
-    cur = rwLinkListGetFirstLLLink(&clump->cameraList);
-    end = rwLinkListGetTerminator(&clump->cameraList);
-    while (cur != end)
-    {
-        RwCamera *camera = RPCAMERAFROMCLUMPCAMERAEXT(rwLLLinkGetData(cur, RpClumpCameraExt, inClumpLink));
-
-        next = rwLLLinkGetNext(cur);
-
-        if (!callback(camera, pData))
-        {
-            return clump;
-        }
-
-        cur = next;
-    }
-
-    return clump;
-}
-
-RpClump *RpClumpForAllLights(RpClump *clump, RpLightCallBack callback, void *pData)
-{
-    RwLLLink *end, *cur, *next;
-
-    cur = rwLinkListGetFirstLLLink(&clump->lightList);
-    end = rwLinkListGetTerminator(&clump->lightList);
-    while (cur != end)
-    {
-        RpLight *light = RPLIGHTFROMCLUMPLIGHTEXT(rwLLLinkGetData(cur, RpClumpLightExt, inClumpLink));
-
-        next = rwLLLinkGetNext(cur);
-
-        if (!callback(light, pData))
-        {
-            return clump;
-        }
-
-        cur = next;
-    }
-
-    return clump;
 }
 
 RpAtomic *RpAtomicCreate(void)
@@ -1256,21 +1119,6 @@ RwBool RpAtomicDestroy(RpAtomic *atomic)
     RwFreeListFree(RWCLUMPGLOBAL(atomicFreeList), atomic);
 
     return TRUE;
-}
-
-
-RpClump *RpLightGetClump(const RpLight *light)
-{
-    const RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMCONSTLIGHT(light);
-
-    return lightExt->clump;
-}
-
-RpClump *RwCameraGetClump(const RwCamera *camera)
-{
-    const RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCONSTCAMERA(camera);
-
-    return cameraExt->clump;
 }
 
 RpAtomic *RpAtomicClone(RpAtomic *atomic)
@@ -1423,30 +1271,6 @@ RpClump *RpClumpClone(RpClump *clump)
     return clumpCloneStatus.newClump;
 }
 
-RpClump *RpClumpSetCallBack(RpClump *clump, RpClumpCallBack callback)
-{
-    if (callback)
-    {
-        clump->callback = callback;
-    }
-    else
-    {
-        clump->callback = ClumpCallBack;
-    }
-
-    return clump;
-}
-
-RpClumpCallBack RpClumpGetCallBack(const RpClump *clump)
-{
-    if (clump->callback != ClumpCallBack)
-    {
-        return clump->callback;
-    }
-
-    return NULL;
-}
-
 RpClump *RpClumpCreate(void)
 {
     RpClump *clump;
@@ -1505,48 +1329,6 @@ RpClump *RpClumpRemoveAtomic(RpClump *clump, RpAtomic *atomic)
 {
     rwLinkListRemoveLLLink(&atomic->inClumpLink);
     atomic->clump = NULL;
-
-    return clump;
-}
-
-RpClump *RpClumpAddLight(RpClump *clump, RpLight *light)
-{
-    RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMLIGHT(light);
-
-    rwLinkListAddLLLink(&clump->lightList, &lightExt->inClumpLink);
-    lightExt->clump = clump;
-
-    return clump;
-}
-
-RpClump *RpClumpRemoveLight(RpClump *clump, RpLight *light)
-{
-    RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMLIGHT(light);
-
-    rwLinkListRemoveLLLink(&lightExt->inClumpLink);
-    rwLLLinkInitialize(&lightExt->inClumpLink);
-    lightExt->clump = NULL;
-
-    return clump;
-}
-
-RpClump *RpClumpAddCamera(RpClump *clump, RwCamera *camera)
-{
-    RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCAMERA(camera);
-
-    rwLinkListAddLLLink(&clump->cameraList, &cameraExt->inClumpLink);
-    cameraExt->clump = clump;
-
-    return clump;
-}
-
-RpClump *RpClumpRemoveCamera(RpClump *clump, RwCamera *camera)
-{
-    RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCAMERA(camera);
-
-    rwLinkListRemoveLLLink(&cameraExt->inClumpLink);
-    rwLLLinkInitialize(&cameraExt->inClumpLink);
-    cameraExt->clump = NULL;
 
     return clump;
 }
@@ -1685,7 +1467,6 @@ RpClump *RpClumpStreamWrite(RpClump *clump, RwStream *stream)
     return clump;
 }
 
-
 RpAtomic *RpAtomicStreamRead(RwStream *stream)
 {
     rwFrameList fl;
@@ -1696,7 +1477,6 @@ RpAtomic *RpAtomicStreamRead(RwStream *stream)
 
     return ClumpAtomicStreamRead(stream, &fl, &gl);
 }
-
 
 /* Matches (rwline2). The shape is rwl's (below), and libGTASA's columns give the three reads tested through status:
    `status = (NULL != _rwFrameListStreamRead(stream, &fl));` (the call at column 27), the same for the inlined
@@ -1906,73 +1686,6 @@ RpClumpChunkInfo *_rpClumpChunkInfoRead(RwStream *stream, RpClumpChunkInfo *clum
     *bytesRead = size + rwCHUNKHEADERSIZE;
 
     return clumpChunkInfo;
-}
-
-RwInt32 RpAtomicRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                               RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
-{
-    return _rwPluginRegistryAddPlugin(&atomicTKList, size, pluginID, constructCB, destructCB, copyCB);
-}
-
-RwInt32 RpClumpRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                              RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
-{
-    return _rwPluginRegistryAddPlugin(&clumpTKList, size, pluginID, constructCB, destructCB, copyCB);
-}
-
-RwInt32 RpAtomicRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                     RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB)
-{
-    return _rwPluginRegistryAddPluginStream(&atomicTKList, pluginID, readCB, writeCB, getSizeCB);
-}
-
-RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB)
-{
-    return _rwPluginRegistryAddPlgnStrmlwysCB(&atomicTKList, pluginID, alwaysCB);
-}
-
-RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB)
-{
-    return _rwPluginRegistryAddPlgnStrmRightsCB(&atomicTKList, pluginID, rightsCB);
-}
-
-RwInt32 RpClumpRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                    RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB)
-{
-    return _rwPluginRegistryAddPluginStream(&clumpTKList, pluginID, readCB, writeCB, getSizeCB);
-}
-
-RwInt32 RpClumpSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB)
-{
-    return _rwPluginRegistryAddPlgnStrmlwysCB(&clumpTKList, pluginID, alwaysCB);
-}
-
-RwInt32 RpAtomicGetPluginOffset(RwUInt32 pluginID)
-{
-    return _rwPluginRegistryGetPluginOffset(&atomicTKList, pluginID);
-}
-
-RwInt32 RpClumpGetPluginOffset(RwUInt32 pluginID)
-{
-    return _rwPluginRegistryGetPluginOffset(&clumpTKList, pluginID);
-}
-
-RwBool RpAtomicValidatePlugins(const RpAtomic *atomic)
-{
-    return TRUE;
-}
-
-RwBool RpClumpValidatePlugins(const RpClump *clump)
-{
-    return TRUE;
-}
-
-RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame)
-{
-    _rwObjectHasFrameSetFrame(atomic, frame);
-    rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
-
-    return atomic;
 }
 
 RwBool RpAtomicInstance(RpAtomic *atomic)

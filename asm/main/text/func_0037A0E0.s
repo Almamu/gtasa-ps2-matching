@@ -10,7 +10,7 @@
 nonmatching func_0037A0E0, 0x1C
 
 glabel func_0037A0E0
-    /* 27A260 0037A0E0 58C9838F */  lw         $v1, %gp_rel(D_00667B48)($gp)
+    /* 27A260 0037A0E0 58C9838F */  lw         $v1, %gp_rel(_rpClumpLightExtOffset)($gp)
     /* 27A264 0037A0E4 2D108000 */  daddu      $v0, $a0, $zero
     /* 27A268 0037A0E8 21208300 */  addu       $a0, $a0, $v1
     /* 27A26C 0037A0EC 000080AC */  sw         $zero, 0x0($a0)

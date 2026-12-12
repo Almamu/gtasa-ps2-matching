@@ -41,12 +41,12 @@ glabel func_0038B428
     /* 28B618 0038B498 3900053C */  lui        $a1, %hi(func_0038C5F0)
     /* 28B61C 0038B49C 2D200002 */  daddu      $a0, $s0, $zero
     /* 28B620 0038B4A0 F0C5A524 */  addiu      $a1, $a1, %lo(func_0038C5F0)
-    /* 28B624 0038B4A4 90E40D0C */  jal        func_00379240
+    /* 28B624 0038B4A4 90E40D0C */  jal        RpClumpForAllLights
     /* 28B628 0038B4A8 2D302002 */   daddu     $a2, $s1, $zero
     /* 28B62C 0038B4AC 3900053C */  lui        $a1, %hi(func_0038C668)
     /* 28B630 0038B4B0 2D200002 */  daddu      $a0, $s0, $zero
     /* 28B634 0038B4B4 68C6A524 */  addiu      $a1, $a1, %lo(func_0038C668)
-    /* 28B638 0038B4B8 B0E40D0C */  jal        func_003792C0
+    /* 28B638 0038B4B8 B0E40D0C */  jal        RpClumpForAllCameras
     /* 28B63C 0038B4BC 2D302002 */   daddu     $a2, $s1, $zero
     /* 28B640 0038B4C0 05004012 */  beqz       $s2, .L0038B4D8
     /* 28B644 0038B4C4 10004426 */   addiu     $a0, $s2, 0x10

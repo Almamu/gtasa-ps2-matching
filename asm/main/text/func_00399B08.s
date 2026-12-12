@@ -57,7 +57,7 @@ glabel RpMatFXPluginAttach__Fv
     /* 299D38 00399BB8 40ADA524 */  addiu      $a1, $a1, %lo(func_0039AD40)
     /* 299D3C 00399BBC 10ADC624 */  addiu      $a2, $a2, %lo(func_0039AD10)
     /* 299D40 00399BC0 A0ADE724 */  addiu      $a3, $a3, %lo(func_0039ADA0)
-    /* 299D44 00399BC4 5AE70D0C */  jal        func_00379D68
+    /* 299D44 00399BC4 5AE70D0C */  jal        RpAtomicRegisterPluginStream
     /* 299D48 00399BC8 20010424 */   addiu     $a0, $zero, 0x120
     /* 299D4C 00399BCC 16004004 */  bltz       $v0, .L00399C28
     /* 299D50 00399BD0 3A00063C */   lui       $a2, %hi(func_0039ADB8)

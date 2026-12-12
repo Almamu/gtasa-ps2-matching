@@ -110,7 +110,7 @@ extern "C" void func_003C1DB0(PS2PipelineRegistry *pRegistry)
 extern "C" RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size, RwUInt32 pluginId, RwPluginObjectConstructor constructor,
     RwPluginObjectDestructor destructor, RwPluginObjectCopy copy);
 extern "C" RwInt32 RpMaterialSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
-extern "C" RwInt32 func_00379DC8(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
+extern "C" RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
 extern "C" RwInt32 RpWorldSectorSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
 
 // World sector stream rights resolve the pipeline from the stored ID (0x003C19B8).
@@ -130,7 +130,7 @@ extern "C" RwBool RpPDSPluginAttach(RwInt32 initialCapacity)
     RpAtomicRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
     RpWorldSectorRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
     RpMaterialSetStreamRightsCallBack(rwID_PDSPLUGIN, func_003C1958);
-    func_00379DC8(rwID_PDSPLUGIN, func_003C1988);
+    RpAtomicSetStreamRightsCallBack(rwID_PDSPLUGIN, func_003C1988);
     RpWorldSectorSetStreamRightsCallBack(rwID_PDSPLUGIN, func_003C19B8);
     return TRUE;
 }

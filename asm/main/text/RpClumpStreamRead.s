@@ -80,14 +80,14 @@ glabel RpClumpStreamRead
     /* 278998 00378818 020000A2 */  sb         $zero, 0x2($s0)
     /* 27899C 0037881C 030000A2 */  sb         $zero, 0x3($s0)
     /* 2789A0 00378820 040000AE */  sw         $zero, 0x4($s0)
-    /* 2789A4 00378824 3800023C */  lui        $v0, %hi(func_0037A358)
-    /* 2789A8 00378828 6000043C */  lui        $a0, %hi(D_00601208)
+    /* 2789A4 00378824 3800023C */  lui        $v0, %hi(ClumpCallBack)
+    /* 2789A8 00378828 6000043C */  lui        $a0, %hi(clumpTKList)
     /* 2789AC 0037882C 08000326 */  addiu      $v1, $s0, 0x8
     /* 2789B0 00378830 10000626 */  addiu      $a2, $s0, 0x10
     /* 2789B4 00378834 18000726 */  addiu      $a3, $s0, 0x18
-    /* 2789B8 00378838 58A34224 */  addiu      $v0, $v0, %lo(func_0037A358)
+    /* 2789B8 00378838 58A34224 */  addiu      $v0, $v0, %lo(ClumpCallBack)
     /* 2789BC 0037883C 240000AE */  sw         $zero, 0x24($s0)
-    /* 2789C0 00378840 08128424 */  addiu      $a0, $a0, %lo(D_00601208)
+    /* 2789C0 00378840 08128424 */  addiu      $a0, $a0, %lo(clumpTKList)
     /* 2789C4 00378844 200000AE */  sw         $zero, 0x20($s0)
     /* 2789C8 00378848 2D280002 */  daddu      $a1, $s0, $zero
     /* 2789CC 0037884C 0C0003AE */  sw         $v1, 0xC($s0)
@@ -336,7 +336,7 @@ glabel RpClumpStreamRead
     /* 278D48 00378BC8 21104300 */  addu       $v0, $v0, $v1
     /* 278D4C 00378BCC E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 278D50 00378BD0 0000458C */   lw        $a1, 0x0($v0)
-    /* 278D54 00378BD4 58C9838F */  lw         $v1, %gp_rel(D_00667B48)($gp)
+    /* 278D54 00378BD4 58C9838F */  lw         $v1, %gp_rel(_rpClumpLightExtOffset)($gp)
     /* 278D58 00378BD8 1000628E */  lw         $v0, 0x10($s3)
     /* 278D5C 00378BDC 1400A48F */  lw         $a0, 0x14($sp)
     /* 278D60 00378BE0 21180302 */  addu       $v1, $s0, $v1
@@ -433,7 +433,7 @@ glabel RpClumpStreamRead
     /* 278EA8 00378D28 21104300 */  addu       $v0, $v0, $v1
     /* 278EAC 00378D2C E21A0D0C */  jal        _rwObjectHasFrameSetFrame
     /* 278EB0 00378D30 0000458C */   lw        $a1, 0x0($v0)
-    /* 278EB4 00378D34 54C9838F */  lw         $v1, %gp_rel(D_00667B44)($gp)
+    /* 278EB4 00378D34 54C9838F */  lw         $v1, %gp_rel(_rpClumpCameraExtOffset)($gp)
     /* 278EB8 00378D38 1800628E */  lw         $v0, 0x18($s3)
     /* 278EBC 00378D3C 1800A48F */  lw         $a0, 0x18($sp)
     /* 278EC0 00378D40 21180302 */  addu       $v1, $s0, $v1
@@ -475,9 +475,9 @@ glabel RpClumpStreamRead
   .L00378DC4:
     /* 278F44 00378DC4 F2ED0C0C */  jal        _rwFrameListDeinitialize
     /* 278F48 00378DC8 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 278F4C 00378DCC 6000043C */  lui        $a0, %hi(D_00601208)
+    /* 278F4C 00378DCC 6000043C */  lui        $a0, %hi(clumpTKList)
     /* 278F50 00378DD0 2D284002 */  daddu      $a1, $s2, $zero
-    /* 278F54 00378DD4 08128424 */  addiu      $a0, $a0, %lo(D_00601208)
+    /* 278F54 00378DD4 08128424 */  addiu      $a0, $a0, %lo(clumpTKList)
     /* 278F58 00378DD8 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 278F5C 00378DDC 2D306002 */   daddu     $a2, $s3, $zero
     /* 278F60 00378DE0 16004014 */  bnez       $v0, .L00378E3C

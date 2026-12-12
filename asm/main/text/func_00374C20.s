@@ -22,7 +22,7 @@ glabel func_00374C20
     /* 274DC4 00374C44 27100200 */  nor        $v0, $zero, $v0
     /* 274DC8 00374C48 08004050 */  beql       $v0, $zero, .L00374C6C
     /* 274DCC 00374C4C 1800248E */   lw        $a0, 0x18($s1)
-    /* 274DD0 00374C50 94E70D0C */  jal        func_00379E50
+    /* 274DD0 00374C50 94E70D0C */  jal        RpAtomicGetPluginOffset
     /* 274DD4 00374C54 20010424 */   addiu     $a0, $zero, 0x120
     /* 274DD8 00374C58 21102202 */  addu       $v0, $s1, $v0
     /* 274DDC 00374C5C 02000424 */  addiu      $a0, $zero, 0x2

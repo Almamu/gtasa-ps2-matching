@@ -81,8 +81,8 @@ glabel RpAtomicClone
     /* 279B0C 0037998C 1C0007B6 */  sdr        $a3, 0x1C($s0)
     /* 279B10 00379990 2B0008B2 */  sdl        $t0, 0x2B($s0)
     /* 279B14 00379994 240008B6 */  sdr        $t0, 0x24($s0)
-    /* 279B18 00379998 6000043C */  lui        $a0, %hi(D_006011F0)
-    /* 279B1C 0037999C F0118424 */  addiu      $a0, $a0, %lo(D_006011F0)
+    /* 279B18 00379998 6000043C */  lui        $a0, %hi(atomicTKList)
+    /* 279B1C 0037999C F0118424 */  addiu      $a0, $a0, %lo(atomicTKList)
     /* 279B20 003799A0 2D302002 */  daddu      $a2, $s1, $zero
     /* 279B24 003799A4 4800238E */  lw         $v1, 0x48($s1)
     /* 279B28 003799A8 6C00228E */  lw         $v0, 0x6C($s1)

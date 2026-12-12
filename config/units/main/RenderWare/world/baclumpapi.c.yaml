@@ -1,0 +1,36 @@
+src: src/RenderWare/world/baclumpapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- ClumpCallBack
+- RpAtomicGetPluginOffset
+- RpAtomicRegisterPlugin
+- RpAtomicRegisterPluginStream
+- RpAtomicSetFrame
+- RpAtomicSetFreeListCreateParams
+- RpAtomicSetStreamAlwaysCallBack
+- RpAtomicSetStreamRightsCallBack
+- RpAtomicValidatePlugins
+- RpClumpAddCamera
+- RpClumpAddLight
+- RpClumpForAllAtomics
+- RpClumpForAllCameras
+- RpClumpForAllLights
+- RpClumpGetCallBack
+- RpClumpGetNumAtomics
+- RpClumpGetNumCameras
+- RpClumpGetNumLights
+- RpClumpGetPluginOffset
+- RpClumpRegisterPlugin
+- RpClumpRegisterPluginStream
+- RpClumpRemoveCamera
+- RpClumpRemoveLight
+- RpClumpSetCallBack
+- RpClumpSetFreeListCreateParams
+- RpClumpSetStreamAlwaysCallBack
+- RpClumpValidatePlugins
+- RpLightGetClump
+- RwCameraGetClump
+constants:
+  CountAtomic: 0x00379F88
+  CountCamera: 0x00379FB8
+  CountLight: 0x00379FA0
