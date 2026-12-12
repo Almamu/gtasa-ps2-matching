@@ -28,7 +28,7 @@ glabel func_0038ADD8
     /* 28AF94 0038AE14 18C20825 */  addiu      $t0, $t0, %lo(func_0038C218)
     /* 28AF98 0038AE18 2D804000 */  daddu      $s0, $v0, $zero
     /* 28AF9C 0038AE1C 1C000424 */  addiu      $a0, $zero, 0x1C
-    /* 28AFA0 0038AE20 72F70C0C */  jal        func_0033DDC8
+    /* 28AFA0 0038AE20 72F70C0C */  jal        RwCameraRegisterPlugin
     /* 28AFA4 0038AE24 09050524 */   addiu     $a1, $zero, 0x509
     /* 28AFA8 0038AE28 3900063C */  lui        $a2, %hi(func_0038C2D8)
     /* 28AFAC 0038AE2C 3900073C */  lui        $a3, %hi(func_0038C318)

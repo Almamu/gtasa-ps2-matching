@@ -60,10 +60,10 @@ glabel func_0033E0D8
     /* 23E314 0033E194 04000424 */  addiu      $a0, $zero, 0x4
     /* 23E318 0033E198 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E31C 0033E19C 04040524 */   addiu     $a1, $zero, 0x404
-    /* 23E320 0033E1A0 3400063C */  lui        $a2, %hi(func_0033DF30)
-    /* 23E324 0033E1A4 3400073C */  lui        $a3, %hi(func_0033DEC8)
-    /* 23E328 0033E1A8 30DFC624 */  addiu      $a2, $a2, %lo(func_0033DF30)
-    /* 23E32C 0033E1AC C8DEE724 */  addiu      $a3, $a3, %lo(func_0033DEC8)
+    /* 23E320 0033E1A0 3400063C */  lui        $a2, %hi(_rwCameraOpen)
+    /* 23E324 0033E1A4 3400073C */  lui        $a3, %hi(_rwCameraClose)
+    /* 23E328 0033E1A8 30DFC624 */  addiu      $a2, $a2, %lo(_rwCameraOpen)
+    /* 23E32C 0033E1AC C8DEE724 */  addiu      $a3, $a3, %lo(_rwCameraClose)
     /* 23E330 0033E1B0 25800202 */  or         $s0, $s0, $v0
     /* 23E334 0033E1B4 04000424 */  addiu      $a0, $zero, 0x4
     /* 23E338 0033E1B8 BCFA0C0C */  jal        RwEngineRegisterPlugin
