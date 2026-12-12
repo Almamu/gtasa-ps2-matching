@@ -1,1 +1,4 @@
 // Known symbols of JPEG.PM
+
+// The gallery buffer decoder installs this empty skip callback at 0x008A2374.
+BufferSkipInputData__FP22jpeg_decompress_structl = 0x008A1AF0; // type:func

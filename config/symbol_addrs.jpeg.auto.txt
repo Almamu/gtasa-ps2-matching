@@ -15,3 +15,4 @@ JPegCompressScreen__FP8RwCameraR20jpeg_destination_mgr = 0x008A1C90; // type:fun
 JPegCompressScreenToBuffer__FP8RwCameraPPcPUi = 0x008A1EE0; // type:func
 JPegDecompressToRaster__FP8RwRasterR15jpeg_source_mgr = 0x008A1F50; // type:func
 JPegDecompressToVramFromMemoryCard__FP8RwRasterPCci = 0x008A2210; // type:func
+JPegDecompressToVramFromBuffer__FP8RwRasterPPc = 0x008A2340; // type:func
