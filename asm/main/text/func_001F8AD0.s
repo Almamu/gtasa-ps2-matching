@@ -323,7 +323,7 @@ glabel Init__11CTheScriptsFv
     /* F90F0 001F8F70 01000324 */  addiu      $v1, $zero, 0x1
     /* F90F4 001F8F74 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* F90F8 001F8F78 7000053C */  lui        $a1, %hi(ScriptSphereArray__11CTheScripts)
-    /* F90FC 001F8F7C 740480A3 */  sb         $zero, %gp_rel(D_0066B664)($gp)
+    /* F90FC 001F8F7C 740480A3 */  sb         $zero, %gp_rel(FailCurrentMission__11CTheScripts)($gp)
     /* F9100 001F8F80 2D200000 */  daddu      $a0, $zero, $zero
     /* F9104 001F8F84 780480AF */  sw         $zero, %gp_rel(D_0066B668)($gp)
     /* F9108 001F8F88 E093A524 */  addiu      $a1, $a1, %lo(ScriptSphereArray__11CTheScripts)
