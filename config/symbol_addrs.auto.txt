@@ -8146,6 +8146,7 @@ TellGangMembersTo__9CGangWarsFi = 0x0051F810; // type:func
 AttackWaveOvercome__9CGangWarsFv = 0x00521C90; // type:func
 ReleasePedsInAttackWave__9CGangWarsFbb = 0x00521E30; // type:func
 ReleaseCarsInAttackWave__9CGangWarsFv = 0x00522030; // type:func
+SetGangWarsActive__9CGangWarsFb = 0x00522100; // type:func
 GangWarGoingOn__9CGangWarsFv = 0x005222B0; // type:func
 GangWarFightingGoingOn__9CGangWarsFv = 0x005222D0; // type:func
 MakePlayerGainInfluenceInZone__9CGangWarsFf = 0x00522300; // type:func
