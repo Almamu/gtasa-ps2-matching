@@ -84,6 +84,9 @@ jobs:
           fi
           unzip -q -o "$zip"
 
+      - name: fetch the SDK-era MPEG compiler
+        run: devenv shell -- python tools/fetch-compilers.py ee-gcc2.9-991111
+
       # the objects of the latest build: only asm that changed since is assembled again
       - name: cache the assembled objects
         uses: actions/cache@v4

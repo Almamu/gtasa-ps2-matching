@@ -9,7 +9,7 @@ nonmatching D_0089D650
 dlabel D_0089D650
     /* FCD0 0089D650 F02D8900 */ .word func_00892DF0
     /* FCD4 0089D654 B82B8900 */ .word func_00892BB8
-    /* FCD8 0089D658 C8338900 */ .word func_008933C8
+    /* FCD8 0089D658 C8338900 */ .word _sequenceDisplayExtension
     /* FCDC 0089D65C F82C8900 */ .word func_00892CF8
     /* FCE0 0089D660 58348900 */ .word func_00893458
     /* FCE4 0089D664 E02D8900 */ .word func_00892DE0

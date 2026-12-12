@@ -111,6 +111,11 @@ Built by Sony with its own ee-gcc: they save `$s` registers with `sd`, ascending
 them, which is what ee-gcc 2.96 (SDK 3.0's compiler) and 3.2 do. But the SDK ships them as prebuilt objects
 (`lib*.a`), so they're best matched against those objects directly rather than recompiled.
 
+Some MPEG overlay routines match the earlier `ee-gcc2.9-991111` at `-O2`. CI fetches its pinned archive
+separately from the buildtools zip. Install it locally with
+`devenv shell -- python tools/fetch-compilers.py ee-gcc2.9-991111` and select it through the unit's
+`compiler` entry.
+
 The Windows ee-gcc builds run under upstream `wibo` (1.2.0, pinned in `devenv.nix`; nixpkgs' 0.6.14 aborts on
 these Cygwin builds); the native ones are 32-bit and get pointed at nixpkgs' 32-bit glibc by
 `tools/fetch-compilers.py`.
