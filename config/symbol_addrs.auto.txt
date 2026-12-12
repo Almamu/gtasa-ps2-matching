@@ -9033,6 +9033,7 @@ setIplDef__9CColAccelFi6IplDef = 0x0058C730; // type:func
 getIplDef__9CColAccelFi = 0x0058C830; // type:func
 cacheIPLSection__9CColAccelFPP7CEntityi = 0x0058C900; // type:func
 addIPLEntity__9CColAccelFPP7CEntityii = 0x0058CB00; // type:func
+PS2SpriteCornersWritePacket__Fv = 0x0058CC70; // type:func
 PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi = 0x0058D690; // type:func
 PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag = 0x0058E270; // type:func
 Reset__20CAEScriptAudioEntityFv = 0x0058E340; // type:func

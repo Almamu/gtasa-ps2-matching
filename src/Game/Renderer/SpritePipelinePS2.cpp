@@ -303,6 +303,34 @@ static inline RwUInt64 GifPackedTag(RwUInt64 primitive, RwUInt32 registerCount)
 }
 #pragma pop
 
+// The sprite-corners bridge at 0x0058CD40 uses a triangle GIF tag with optional fog. The name is inferred.
+RwBool8 PS2SpriteCornersWritePacket()
+{
+    const RwBool8 available = func_0034E968(0, 3);
+    if (available)
+    {
+        SpritePacketWord packet;
+        packet.word[0] = DMA_TAG_CNT | 1;
+        packet.word[1] = 0;
+        packet.word[2] = VifStCycl(4, 4);
+        packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
+        RwUInt32 primitive = SPRITE_PRIM;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        if (D_0066CB88)
+            primitive |= 1 << PRIM_FOG_SHIFT;
+        packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 12) |
+                          ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 24);
+        const RwInt64 primitiveField = primitive << 15;
+        const RwInt32 gifTagFields = static_cast<RwInt32>((9u << 28) | (1u << 14));
+        packet.dword[0] = static_cast<RwUInt64>(primitiveField | gifTagFields) << 32;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+    }
+    return available;
+}
+
 RwBool8 PS2TexturedTrianglesAlternateWritePacket()
 {
     const RwBool available = func_0034E968(0, 3);

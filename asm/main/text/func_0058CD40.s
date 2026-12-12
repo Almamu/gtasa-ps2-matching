@@ -16,7 +16,7 @@ glabel func_0058CD40
     /* 48CEC8 0058CD48 2000B27F */  sq         $s2, 0x20($sp)
     /* 48CECC 0058CD4C 1000B17F */  sq         $s1, 0x10($sp)
     /* 48CED0 0058CD50 0000B07F */  sq         $s0, 0x0($sp)
-    /* 48CED4 0058CD54 1C33160C */  jal        func_0058CC70
+    /* 48CED4 0058CD54 1C33160C */  jal        PS2SpriteCornersWritePacket__Fv
     /* 48CED8 0058CD58 2D808000 */   daddu     $s0, $a0, $zero
     /* 48CEDC 0058CD5C 80000324 */  addiu      $v1, $zero, 0x80
     /* 48CEE0 0058CD60 FE000224 */  addiu      $v0, $zero, 0xFE
