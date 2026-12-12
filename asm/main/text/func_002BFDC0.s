@@ -232,7 +232,7 @@ glabel Update__10CStreamingFv
     /* 1C0258 002C00D8 3473130C */  jal        EnsureIplsAreInMemory__9CIplStoreFRC7CVector
     /* 1C025C 002C00DC 5000A427 */   addiu     $a0, $sp, 0x50
   .L002C00E0:
-    /* 1C0260 002C00E0 200D8393 */  lbu        $v1, %gp_rel(D_0066BF10)($gp)
+    /* 1C0260 002C00E0 200D8393 */  lbu        $v1, %gp_rel(ms_bEnableRequestListPurge__10CStreaming)($gp)
     /* 1C0264 002C00E4 04006010 */  beqz       $v1, .L002C00F8
     /* 1C0268 002C00E8 00000000 */   nop
     /* 1C026C 002C00EC 44000B0C */  jal        PurgeRequestList__10CStreamingFv
