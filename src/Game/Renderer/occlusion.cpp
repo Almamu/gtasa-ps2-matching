@@ -6,6 +6,7 @@
 #include "../Core/Entity.h"
 #include "../Core/Game.h"
 #include "../Maths/matrix.h"
+#include "../Maths/VuVector.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../skeleton/skeleton.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (855010-8550b0, #383)
@@ -15,7 +16,8 @@
 // faces each edge joins as ProcessLineSegment's and bFaceFacingCamera's subscripts, a flat occluder's 4 corners, and
 // the angles' degrees (360, 180), as Android has them.
 
-typedef CVector COccVector;
+// Retail's occluder corner arrays use 16-byte entries (0x003B3B68, 0x003B3B8C).
+typedef CVuVector COccVector;
 
 // real name unknown: nothing in the original refers to c785f0-c785f3, between aOccluders and the header constants, so
 // it's defined first, as the precompiled header lays out the last defined first (was the end of unk_c73fb1)
@@ -42,7 +44,7 @@ float gMaxXInOccluder;
 float gMinYInOccluder;
 float gMaxYInOccluder;
 
-bool CalcScreenCoors(const COccVector &In, COccVector *pResult, float *pScaleX, float *pScaleY)
+bool CalcScreenCoors(const CVector &In, COccVector *pResult, float *pScaleX, float *pScaleY)
 {
     *pResult = TheCamera.GetViewMatrix() * In;
 
@@ -64,7 +66,7 @@ bool CalcScreenCoors(const COccVector &In, COccVector *pResult, float *pScaleX, 
     return false;
 }
 
-bool CalcScreenCoors(const COccVector &In, COccVector *pResult)
+bool CalcScreenCoors(const CVector &In, COccVector *pResult)
 {
     *pResult = TheCamera.GetViewMatrix() * In;
 

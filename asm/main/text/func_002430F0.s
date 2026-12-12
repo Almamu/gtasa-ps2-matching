@@ -24,7 +24,7 @@ glabel func_002430F0
     /* 14329C 0024311C 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 1432A0 00243120 ACFA2290 */  lbu        $v0, %lo(D_006FFAAC)($at)
     /* 1432A4 00243124 10004010 */  beqz       $v0, .L00243168
-    /* 1432A8 00243128 281380AF */   sw        $zero, %gp_rel(D_0066C518)($gp)
+    /* 1432A8 00243128 281380AF */   sw        $zero, %gp_rel(m_sDeadPedWalkingTimer__13CEventScanner)($gp)
     /* 1432AC 0024312C 08004010 */  beqz       $v0, .L00243150
     /* 1432B0 00243130 7000043C */   lui       $a0, %hi(FrontEndMenuManager)
     /* 1432B4 00243134 F0AF8527 */  addiu      $a1, $gp, %gp_rel(D_006661E0)
@@ -168,7 +168,7 @@ glabel func_002430F0
     /* 1434C4 00243344 7000013C */  lui        $at, %hi(D_006FFA9B)
     /* 1434C8 00243348 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 1434CC 0024334C 9BFA2580 */  lb         $a1, %lo(D_006FFA9B)($at)
-    /* 1434D0 00243350 1C04160C */  jal        func_00581070
+    /* 1434D0 00243350 1C04160C */  jal        InitialiseRadioStationID__12CAudioEngineFSc
     /* 1434D4 00243354 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1434D8 00243358 1000BFDF */  ld         $ra, 0x10($sp)
     /* 1434DC 0024335C 0000B07B */  lq         $s0, 0x0($sp)

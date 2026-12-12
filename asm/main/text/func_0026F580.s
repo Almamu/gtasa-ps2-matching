@@ -31,7 +31,7 @@ glabel func_0026F580
     /* 16F740 0026F5C0 2B200300 */  sltu       $a0, $zero, $v1
     /* 16F744 0026F5C4 80004330 */  andi       $v1, $v0, 0x80
     /* 16F748 0026F5C8 07006014 */  bnez       $v1, .L0026F5E8
-    /* 16F74C 0026F5CC E00884A3 */   sb        $a0, %gp_rel(D_0066BAD0)($gp)
+    /* 16F74C 0026F5CC E00884A3 */   sb        $a0, %gp_rel(ms_bRenderTunnels__9CRenderer)($gp)
     /* 16F750 0026F5D0 00084230 */  andi       $v0, $v0, 0x800
     /* 16F754 0026F5D4 2B100200 */  sltu       $v0, $zero, $v0
     /* 16F758 0026F5D8 01004238 */  xori       $v0, $v0, 0x1
@@ -40,7 +40,7 @@ glabel func_0026F580
     /* 16F764 0026F5E4 2D280000 */  daddu      $a1, $zero, $zero
   .L0026F5E8:
     /* 16F768 0026F5E8 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 16F76C 0026F5EC DC0885A3 */  sb         $a1, %gp_rel(D_0066BACC)($gp)
+    /* 16F76C 0026F5EC DC0885A3 */  sb         $a1, %gp_rel(ms_bRenderOutsideTunnels__9CRenderer)($gp)
     /* 16F770 0026F5F0 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 16F774 0026F5F4 B0B482AF */  sw         $v0, %gp_rel(ms_lowLodDistScale__9CRenderer)($gp)
     /* 16F778 0026F5F8 4C90090C */  jal        FindPlayerPed__Fi

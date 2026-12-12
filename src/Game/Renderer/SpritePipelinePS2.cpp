@@ -141,7 +141,7 @@ struct PS2SpriteIm3DPool
 };
 
 extern "C" RwBool func_0035AF60();
-extern "C" RwBool func_0035AF50(RwBool clip);
+extern "C" RwBool SetPipelineClippingEnabled(RwBool clip);
 extern "C" PS2SpriteIm3DPool *func_0036A358();
 extern "C" RxPipeline *func_0036B7D8(RxPipeline *pipe, void *data, RwBool heapReset);
 
@@ -168,9 +168,9 @@ RwBool PS2SpriteRender(PS2SpriteVertex *pVerts, RwUInt32 count, RwMatrix *matrix
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
-        func_0035AF50(TRUE);
+        SetPipelineClippingEnabled(TRUE);
         func_0036B7D8(D_0066CB94, &pPool->stash, TRUE);
-        func_0035AF50(clip);
+        SetPipelineClippingEnabled(clip);
         return TRUE;
     }
     return FALSE;
@@ -199,9 +199,9 @@ RwBool PS2SpriteCornersRender(PS2SpriteCorners *pVerts, RwUInt32 count, RwMatrix
             D_0066CB8C = TRUE;
         else
             D_0066CB8C = FALSE;
-        func_0035AF50(TRUE);
+        SetPipelineClippingEnabled(TRUE);
         func_0036B7D8(D_0066CB80, &pPool->stash, TRUE);
-        func_0035AF50(clip);
+        SetPipelineClippingEnabled(clip);
         return TRUE;
     }
     return FALSE;

@@ -23,7 +23,7 @@ glabel ProcessLightsForEntity__7CEntityFv
     /* 19A2D8 0029A158 5000B07F */  sq         $s0, 0x50($sp)
     /* 19A2DC 0029A15C 4800B6E7 */  swc1       $f22, 0x48($sp)
     /* 19A2E0 0029A160 4400B5E7 */  swc1       $f21, 0x44($sp)
-    /* 19A2E4 0029A164 00680A0C */  jal        func_0029A000
+    /* 19A2E4 0029A164 00680A0C */  jal        GetDayNightBalance__Fv
     /* 19A2E8 0029A168 4000B4E7 */   swc1      $f20, 0x40($sp)
     /* 19A2EC 0029A16C 1D008392 */  lbu        $v1, 0x1D($s4)
     /* 19A2F0 0029A170 BC1F0300 */  dsll32     $v1, $v1, 30
@@ -1414,7 +1414,7 @@ glabel ProcessLightsForEntity__7CEntityFv
     /* 19B6A0 0029B520 00000000 */   nop
     /* 19B6A4 0029B524 00000000 */  nop
   .L0029B528:
-    /* 19B6A8 0029B528 840C81C7 */  lwc1       $f1, %gp_rel(D_0066BE74)($gp)
+    /* 19B6A8 0029B528 840C81C7 */  lwc1       $f1, %gp_rel(SunGlare__8CWeather)($gp)
     /* 19B6AC 0029B52C 00008044 */  mtc1       $zero, $f0
     /* 19B6B0 0029B530 00000000 */  nop
     /* 19B6B4 0029B534 34080046 */  c.lt.s     $f1, $f0
@@ -1564,7 +1564,7 @@ glabel ProcessLightsForEntity__7CEntityFv
     /* 19B8DC 0029B75C FFFF8430 */  andi       $a0, $a0, 0xFFFF
     /* 19B8E0 0029B760 FFFF8430 */  andi       $a0, $a0, 0xFFFF
     /* 19B8E4 0029B764 FE018424 */  addiu      $a0, $a0, 0x1FE
-    /* 19B8E8 0029B768 840C86C7 */  lwc1       $f6, %gp_rel(D_0066BE74)($gp)
+    /* 19B8E8 0029B768 840C86C7 */  lwc1       $f6, %gp_rel(SunGlare__8CWeather)($gp)
     /* 19B8EC 0029B76C B801A1C7 */  lwc1       $f1, 0x1B8($sp)
     /* 19B8F0 0029B770 7801A0C7 */  lwc1       $f0, 0x178($sp)
     /* 19B8F4 0029B774 B001A5C7 */  lwc1       $f5, 0x1B0($sp)
@@ -1671,7 +1671,7 @@ glabel ProcessLightsForEntity__7CEntityFv
     /* 19BA70 0029B8F0 2D280000 */  daddu      $a1, $zero, $zero
     /* 19BA74 0029B8F4 FF000924 */  addiu      $t1, $zero, 0xFF
     /* 19BA78 0029B8F8 B001AA27 */  addiu      $t2, $sp, 0x1B0
-    /* 19BA7C 0029B8FC 840C80C7 */  lwc1       $f0, %gp_rel(D_0066BE74)($gp)
+    /* 19BA7C 0029B8FC 840C80C7 */  lwc1       $f0, %gp_rel(SunGlare__8CWeather)($gp)
     /* 19BA80 0029B900 00088D44 */  mtc1       $t5, $f1
     /* 19BA84 0029B904 00688C44 */  mtc1       $t4, $f13
     /* 19BA88 0029B908 00788344 */  mtc1       $v1, $f15

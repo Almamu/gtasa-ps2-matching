@@ -1306,7 +1306,7 @@ glabel func_00527550
     /* 428940 005287C0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 428944 005287C4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 428948 005287C8 B0E02590 */  lbu        $a1, %lo(ScriptParams)($at)
-    /* 42894C 005287CC 8C05160C */  jal        func_00581630
+    /* 42894C 005287CC 8C05160C */  jal        PauseBeatTrack__12CAudioEngineFUc
     /* 428950 005287D0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 428954 005287D4 08040010 */  b          .L005297F8
     /* 428958 005287D8 2D100000 */   daddu     $v0, $zero, $zero

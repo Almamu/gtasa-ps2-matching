@@ -34,6 +34,7 @@
 // Update's fAngleOfIncidence is Maths.h's RADTODEG: libGTASA's row 393:33 puts every operation at the right-hand side's
 // first column (was `CMaths::ASin(-fDotP) * 180.0f / PI`)
 
+// The PS2 array initializer at 0x00658130 calls the empty element constructor.
 static CBulletInfo gaBulletInfo[MAX_BULLETS];
 // Android's (BulletInfo.cpp:28), the original's .data at 8d60e8 with its strings at 872b18-872b4c; nothing on PC reads it
 char *pTempStrings[7] = {"Head", "Chest", "MidSection", "UArmL", "UArmR", "LegL", "LegR"};

@@ -1,7 +1,19 @@
 src: src/Game/Renderer/CustomRoadsignMgr.cpp
 matched:
+- CreateRoadsignAtomicA__18CCustomRoadsignMgrFffiPcPcPcPciUc
 - CreateRoadsignAtomic__18CCustomRoadsignMgrFffiPcPcPcPciUc
+- CreateRoadsignTexture__18CCustomRoadsignMgrFPci
+- Initialise__18CCustomRoadsignMgrFv
 - RenderRoadsignAtomic__18CCustomRoadsignMgrFP8RpAtomicRC7CVector
 constants:
+  CreateRoadsignAtomicA__18CCustomRoadsignMgrFffiPcPcPcPciUc+0x114: 0x00668564
+  CreateRoadsignAtomicA__18CCustomRoadsignMgrFffiPcPcPcPciUc+0x2e4: 0x00627260
   CreateRoadsignAtomic__18CCustomRoadsignMgrFffiPcPcPcPciUc+0x4: 0x00627270
+  Initialise__18CCustomRoadsignMgrFv+0x4: 0x00627240
+  Initialise__18CCustomRoadsignMgrFv+0x28: 0x00627250
   SetMaterialAlphaCB__FP10RpMaterialPv: 0x004FB860
+  drawPlateTextEE__FPciP8RwRasterP8RwRaster: 0x004FCB90
+  getCharPXPY__FUcPiPi: 0x004FC5D0
+  getCharPXPY__FUcPiPi+0x14: 0x00651F20
+  pLockedCharsetPalette: 0x0066C72C
+  pLockedCharsetRaster: 0x0066C728

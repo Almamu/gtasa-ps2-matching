@@ -338,7 +338,7 @@ glabel func_00189A20
     /* 8A088 00189F08 7801A2C7 */  lwc1       $f2, 0x178($sp)
     /* 8A08C 00189F0C 4045023C */  lui        $v0, (0x45400000 >> 16)
     /* 8A090 00189F10 00188244 */  mtc1       $v0, $f3
-    /* 8A094 00189F14 780C87C7 */  lwc1       $f7, %gp_rel(D_0066BE68)($gp)
+    /* 8A094 00189F14 780C87C7 */  lwc1       $f7, %gp_rel(WindClipped__8CWeather)($gp)
     /* 8A098 00189F18 0042023C */  lui        $v0, (0x42000000 >> 16)
     /* 8A09C 00189F1C 00088244 */  mtc1       $v0, $f1
     /* 8A0A0 00189F20 80180246 */  add.s      $f2, $f3, $f2
@@ -386,7 +386,7 @@ glabel func_00189A20
     /* 8A148 00189FC8 7001A2C7 */  lwc1       $f2, 0x170($sp)
     /* 8A14C 00189FCC 4045023C */  lui        $v0, (0x45400000 >> 16)
     /* 8A150 00189FD0 00188244 */  mtc1       $v0, $f3
-    /* 8A154 00189FD4 780C87C7 */  lwc1       $f7, %gp_rel(D_0066BE68)($gp)
+    /* 8A154 00189FD4 780C87C7 */  lwc1       $f7, %gp_rel(WindClipped__8CWeather)($gp)
     /* 8A158 00189FD8 0042023C */  lui        $v0, (0x42000000 >> 16)
     /* 8A15C 00189FDC 00088244 */  mtc1       $v0, $f1
     /* 8A160 00189FE0 80180246 */  add.s      $f2, $f3, $f2
@@ -434,7 +434,7 @@ glabel func_00189A20
     /* 8A208 0018A088 6801A2C7 */  lwc1       $f2, 0x168($sp)
     /* 8A20C 0018A08C 4045023C */  lui        $v0, (0x45400000 >> 16)
     /* 8A210 0018A090 00188244 */  mtc1       $v0, $f3
-    /* 8A214 0018A094 780C87C7 */  lwc1       $f7, %gp_rel(D_0066BE68)($gp)
+    /* 8A214 0018A094 780C87C7 */  lwc1       $f7, %gp_rel(WindClipped__8CWeather)($gp)
     /* 8A218 0018A098 0042023C */  lui        $v0, (0x42000000 >> 16)
     /* 8A21C 0018A09C 00088244 */  mtc1       $v0, $f1
     /* 8A220 0018A0A0 80180246 */  add.s      $f2, $f3, $f2
@@ -474,7 +474,7 @@ glabel func_00189A20
     /* 8A2A8 0018A128 02000146 */  mul.s      $f0, $f0, $f1
     /* 8A2AC 0018A12C 9AEC140C */  jal        sinf
     /* 8A2B0 0018A130 00A30046 */   add.s     $f12, $f20, $f0
-    /* 8A2B4 0018A134 780C81C7 */  lwc1       $f1, %gp_rel(D_0066BE68)($gp)
+    /* 8A2B4 0018A134 780C81C7 */  lwc1       $f1, %gp_rel(WindClipped__8CWeather)($gp)
     /* 8A2B8 0018A138 CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 8A2BC 0018A13C CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 8A2C0 0018A140 4C3E033C */  lui        $v1, (0x3E4CCCCD >> 16)
@@ -530,7 +530,7 @@ glabel func_00189A20
     /* 8A388 0018A208 4801A3E7 */  swc1       $f3, 0x148($sp)
     /* 8A38C 0018A20C 4C01A2E7 */  swc1       $f2, 0x14C($sp)
     /* 8A390 0018A210 5001A1E7 */  swc1       $f1, 0x150($sp)
-    /* 8A394 0018A214 2C130F0C */  jal        func_003C4CB0
+    /* 8A394 0018A214 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 8A398 0018A218 2401A0E7 */   swc1      $f0, 0x124($sp)
     /* 8A39C 0018A21C E000A4C7 */  lwc1       $f4, 0xE0($sp)
     /* 8A3A0 0018A220 8C01A293 */  lbu        $v0, 0x18C($sp)
@@ -571,7 +571,7 @@ glabel func_00189A20
     /* 8A42C 0018A2AC 4C01A3E7 */  swc1       $f3, 0x14C($sp)
     /* 8A430 0018A2B0 5001A2E7 */  swc1       $f2, 0x150($sp)
     /* 8A434 0018A2B4 2001A1E7 */  swc1       $f1, 0x120($sp)
-    /* 8A438 0018A2B8 2C130F0C */  jal        func_003C4CB0
+    /* 8A438 0018A2B8 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 8A43C 0018A2BC 2401A0E7 */   swc1      $f0, 0x124($sp)
     /* 8A440 0018A2C0 01001026 */  addiu      $s0, $s0, 0x1
     /* 8A444 0018A2C4 00000000 */  nop

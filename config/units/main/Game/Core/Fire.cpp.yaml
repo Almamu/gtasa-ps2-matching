@@ -20,6 +20,7 @@ matched:
 - RemoveScriptFire__12CFireManagerFs
 - Shutdown__12CFireManagerFv
 - StartFire__12CFireManagerF7CVectorfUcP7CEntityUiScUc
+- StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
 - StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci
 - TryToStartFireAtCoors__13CCreepingFireF7CVectorScbbf
 - Update__13CCreepingFireFv

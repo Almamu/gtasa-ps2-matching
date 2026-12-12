@@ -10,11 +10,7 @@ public:
     CVector m_vecMin;
     CVector m_vecMax;
     CBoundBox() {}
-    CBoundBox(CVector vecMin, CVector vecMax)
-    {
-        m_vecMin = vecMin;
-        m_vecMax = vecMax;
-    }
+    CBoundBox(CVector vecMin, CVector vecMax) : m_vecMin(vecMin), m_vecMax(vecMax) {}
     bool IsPointWithin(const CVector &vecTest);
 };
 

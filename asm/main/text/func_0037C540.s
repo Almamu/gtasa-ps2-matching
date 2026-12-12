@@ -21,7 +21,7 @@ glabel func_0037C540
     /* 27C6E0 0037C560 3000B47F */  sq         $s4, 0x30($sp)
     /* 27C6E4 0037C564 1000B67F */  sq         $s6, 0x10($sp)
     /* 27C6E8 0037C568 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 27C6EC 0037C56C 56F20D0C */  jal        func_0037C958
+    /* 27C6EC 0037C56C 56F20D0C */  jal        RpGeometryLock
     /* 27C6F0 0037C570 06000524 */   addiu     $a1, $zero, 0x6
     /* 27C6F4 0037C574 30004010 */  beqz       $v0, .L0037C638
     /* 27C6F8 0037C578 2D100000 */   daddu     $v0, $zero, $zero

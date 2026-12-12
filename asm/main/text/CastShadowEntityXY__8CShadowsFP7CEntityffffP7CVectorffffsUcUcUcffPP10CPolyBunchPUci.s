@@ -2472,7 +2472,7 @@ glabel CastShadowEntityXY__8CShadowsFP7CEntityffffP7CVectorffffsUcUcUcffPP10CPol
     /* 1B0D8 0011AF58 3002A0E7 */  swc1       $f0, 0x230($sp)
     /* 1B0DC 0011AF5C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 1B0E0 0011AF60 02D80046 */  mul.s      $f0, $f27, $f0
-    /* 1B0E4 0011AF64 2C130F0C */  jal        func_003C4CB0
+    /* 1B0E4 0011AF64 2C130F0C */  jal        AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
     /* 1B0E8 0011AF68 3402A0E7 */   swc1      $f0, 0x234($sp)
     /* 1B0EC 0011AF6C 01003126 */  addiu      $s1, $s1, 0x1
   .L0011AF70:

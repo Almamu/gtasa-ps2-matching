@@ -69,7 +69,7 @@ glabel func_00242C80
     /* 142EDC 00242D5C FA43023C */  lui        $v0, (0x43FA0000 >> 16)
     /* 142EE0 00242D60 780780AF */  sw         $zero, %gp_rel(currArea__5CGame)($gp)
     /* 142EE4 00242D64 5C43060C */  jal        Initialise__4CPedFv
-    /* 142EE8 00242D68 F80082AF */   sw        $v0, %gp_rel(D_0066B2E8)($gp)
+    /* 142EE8 00242D68 F80082AF */   sw        $v0, %gp_rel(ms_fLODDistance__5CDraw)($gp)
     /* 142EEC 00242D6C 34CE040C */  jal        InitialiseWeapons__7CWeaponFv
     /* 142EF0 00242D70 00000000 */   nop
     /* 142EF4 00242D74 08A1060C */  jal        Initialise__11CPopulationFv
@@ -149,13 +149,13 @@ glabel func_00242C80
     /* 143018 00242E98 3C320B0C */  jal        RemoveInappropriatePedModels__10CStreamingFv
     /* 14301C 00242E9C 00000000 */   nop
     /* 143020 00242EA0 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 143024 00242EA4 6803160C */  jal        func_00580DA0
+    /* 143024 00242EA4 6803160C */  jal        ResetStatistics__12CAudioEngineFv
     /* 143028 00242EA8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 14302C 00242EAC 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 143030 00242EB0 ACFA2290 */  lbu        $v0, %lo(D_006FFAAC)($at)
     /* 143034 00242EB4 0C004014 */  bnez       $v0, .L00242EE8
     /* 143038 00242EB8 00000000 */   nop
-    /* 14303C 00242EBC C8440B0C */  jal        func_002D1320
+    /* 14303C 00242EBC C8440B0C */  jal        InitCranes__7CCranesFv
     /* 143040 00242EC0 00000000 */   nop
     /* 143044 00242EC4 D0E8070C */  jal        StartTestScript__11CTheScriptsFv
     /* 143048 00242EC8 00000000 */   nop

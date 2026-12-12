@@ -14,7 +14,6 @@
 // ROADSIGN_LINE_LENGTH, not included here) and the texture name's 10
 
 // in the reverse of the original's .bss order, as the precompiled header lays out the last defined first
-// PC only: Shutdown unlocks the charset's palette if this is set, but nothing in this build sets it
 // real name unknown: libGTASA's DWARF has a pLockedCharsetPalette (uint32 *) in this file; matched by use in Shutdown (was unk_c3ef8c)
 static RwUInt8 *pLockedCharsetPalette;
 
@@ -42,6 +41,7 @@ bool8 CCustomRoadsignMgr::Initialise()
     RwRaster *pCharsetRaster = RwTextureGetRaster(pCharsetTex);
 
     pLockedCharsetRaster = RwRasterLock(pCharsetRaster, 0, rwRASTERLOCKREAD);
+    pLockedCharsetPalette = RwRasterLockPalette(pCharsetRaster, rwRASTERLOCKREAD);
 
     return TRUE;
 }
@@ -149,20 +149,6 @@ inline RpAtomic *CCustomRoadsignMgr::SetAtomicAlpha(RpAtomic *pAtomic, uint8 alp
         if (pAtomic)                                                                                                   \
             RpAtomicDestroy(pAtomic);                                                                                  \
     } while (0)
-#define COPY_VERTEX(o, a)                                                                                              \
-    do                                                                                                                 \
-    {                                                                                                                  \
-        (o)->x = (a)->x;                                                                                               \
-        (o)->y = (a)->y;                                                                                               \
-        (o)->z = (a)->z;                                                                                               \
-    } while (0)
-#define SCALE_VERTEX(o, a, s)                                                                                          \
-    do                                                                                                                 \
-    {                                                                                                                  \
-        (o)->x = ((a)->x) * ((s)->x);                                                                                  \
-        (o)->y = ((a)->y) * ((s)->y);                                                                                  \
-        (o)->z = ((a)->z) * ((s)->z);                                                                                  \
-    } while (0)
 RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHeight, int32 nNumLines,
                                                     char *RoadsignText1, char *RoadsignText2, char *RoadsignText3,
                                                     char *RoadsignText4, int32 nNumLettersInLine, uint8 nPalID)
@@ -170,7 +156,11 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
     RpAtomic *pAtomic = NULL;
     RwFrame *pFrame;
 
-    char *pTextsTab[ROADSIGN_MAX_LINES] = {RoadsignText1, RoadsignText2, RoadsignText3, RoadsignText4};
+    char *pTextsTab[ROADSIGN_MAX_LINES] = {};
+    pTextsTab[0] = RoadsignText1;
+    pTextsTab[1] = RoadsignText2;
+    pTextsTab[2] = RoadsignText3;
+    pTextsTab[3] = RoadsignText4;
     RpMaterial *pMaterials[ROADSIGN_MAX_LINES] = {NULL};
     RpGeometry *pGeometry = NULL;
 
@@ -185,9 +175,6 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
         }
 
         // the text's colour: 1 black, 2 grey, 3 red, anything else white
-        // RV: libGTASA declares matColor as a CRGBA (DWARF line 758; Android's CRGBA matColor(255, 255, 255, 255));
-        // declared so, it calls PC's out-of-line CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's function makes no such
-        // call, so PC's source didn't have it
         RwRGBA matColor = {255, 255, 255, 255};
         switch (nPalID)
         {
@@ -206,6 +193,7 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
             matColor.green = 0;
             matColor.blue = 0;
             break;
+        case 0:
         default:
             matColor.red = 255;
             matColor.green = 255;
@@ -213,7 +201,7 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
             break;
         }
 
-        RpMaterialSetColor(pMaterial, &matColor);
+        pMaterial->color = matColor;
 
         pTexture = CreateRoadsignTexture(pTextsTab[i], nNumLettersInLine);
         if (!pTexture)
@@ -225,11 +213,9 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
         RpMaterialSetTexture(pMaterial, pTexture);
         RwTextureDestroy(pTexture);
 
-        RwSurfaceProperties surfProp;
-        surfProp.ambient = 0.3f;
-        surfProp.specular = 0.3f;
-        surfProp.diffuse = 0.7f;
-        RpMaterialSetSurfaceProperties(pMaterial, &surfProp);
+        pMaterial->surfaceProps.ambient = 0.3f;
+        pMaterial->surfaceProps.specular = 0.3f;
+        pMaterial->surfaceProps.diffuse = 0.7f;
 
         pMaterials[i] = pMaterial;
     }
@@ -248,31 +234,35 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
     RpMorphTarget *pMorphTarget = RpGeometryGetMorphTarget(pGeometry, 0);
     RwV3d *verts = RpMorphTargetGetVertices(pMorphTarget);
 
-    const float SCALE_X = 1.0f;
-    const float SCALE_Y = 1.0f;
-    const float SCALE_Z = 1.0f;
-    CVector vtab[ROADSIGN_LINE_VERTICES] = {CVector(0.0f, 0.0f, 0.0f), CVector(1.0f, 0.0f, 0.0f), CVector(1.0f, 1.0f, 0.0f),
-                       CVector(0.0f, 1.0f, 0.0f)};
-
     const float LineHeight = fRsHeight / float(nNumLines);
-    const RwV3d scale = {fRsWidth * SCALE_X, LineHeight * 0.95f * SCALE_Y, SCALE_Z};
+    const RwV3d scale = {fRsWidth, 0.95f * LineHeight, 1.0f};
+
 
     for (int32 i = 0; i < nNumLines; i++)
     {
         RwV3d *currVerts = &verts[i * ROADSIGN_LINE_VERTICES];
 
-        COPY_VERTEX(&currVerts[0], &vtab[0]);
-        COPY_VERTEX(&currVerts[1], &vtab[1]);
-        COPY_VERTEX(&currVerts[2], &vtab[2]);
-        COPY_VERTEX(&currVerts[3], &vtab[3]);
+        currVerts[0].x = 0.0f;
+        currVerts[0].y = 0.0f;
+        currVerts[0].z = 0.0f;
+        currVerts[1].x = 1.0f;
+        currVerts[1].y = 0.0f;
+        currVerts[1].z = 0.0f;
+        currVerts[2].x = 1.0f;
+        currVerts[2].y = 1.0f;
+        currVerts[2].z = 0.0f;
+        currVerts[3].x = 0.0f;
+        currVerts[3].y = 1.0f;
+        currVerts[3].z = 0.0f;
 
+        for (int32 j = 0; j < ROADSIGN_LINE_VERTICES; ++j)
+        {
+            currVerts[j].x *= scale.x;
+            currVerts[j].y *= scale.y;
+            currVerts[j].z *= scale.z;
+        }
 
-        SCALE_VERTEX(&currVerts[0], &currVerts[0], &scale);
-        SCALE_VERTEX(&currVerts[1], &currVerts[1], &scale);
-        SCALE_VERTEX(&currVerts[2], &currVerts[2], &scale);
-        SCALE_VERTEX(&currVerts[3], &currVerts[3], &scale);
-
-        RwV3d trans = {fRsWidth * -0.5f, 0.0f, 0.0f};
+        RwV3d trans = {-fRsWidth * 0.5f, 0.0f, 0.0f};
         const float TRANS_Y = -0.5f;
 
         // each line's height on the sign, the lines centred as a block
@@ -305,8 +295,7 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
                 trans.y = LineHeight * -0.5f;
                 break;
             case 2:
-                // PC multiplies by a double here
-                trans.y = LineHeight * -1.5;
+                trans.y = LineHeight * -1.5f;
                 break;
             }
             break;
@@ -370,6 +359,30 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
         currCol[3].alpha = 255;
     }
 
+    // The PS2 adds a separate night colour table (0x004FC0D8).
+    RwRGBA *nightColors = CCustomBuildingRenderer::CreateExtraVertColourPtr(pGeometry);
+    for (int32 i = 0; i < nNumLines; i++)
+    {
+        RwRGBA *currCol = &nightColors[i * ROADSIGN_LINE_VERTICES];
+
+        currCol[0].blue = 64;
+        currCol[0].green = 64;
+        currCol[0].red = 64;
+        currCol[0].alpha = 255;
+        currCol[1].blue = 64;
+        currCol[1].green = 64;
+        currCol[1].red = 64;
+        currCol[1].alpha = 255;
+        currCol[2].blue = 64;
+        currCol[2].green = 64;
+        currCol[2].red = 64;
+        currCol[2].alpha = 255;
+        currCol[3].blue = 64;
+        currCol[3].green = 64;
+        currCol[3].red = 64;
+        currCol[3].alpha = 255;
+    }
+
     RpTriangle *tlist = RpGeometryGetTriangles(pGeometry);
     for (int32 i = 0; i < nNumLines; i++)
     {
@@ -415,8 +428,6 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
 
     return pAtomic;
 }
-#undef SCALE_VERTEX
-#undef COPY_VERTEX
 #undef DESTROY_ROADSIGN_PARTS
 
 RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomic(float rsWidth, float rsHeight, int32 nNumLines, char *text1,
@@ -846,6 +857,10 @@ static void getCharPXPY(uint8 letter, int32 *PX, int32 *PY)
         px = 2;
         py = 23;
         break;
+    case '_':
+        px = 0;
+        py = 26;
+        break;
     default:
         px = 0;
         py = 26;
@@ -856,8 +871,8 @@ static void getCharPXPY(uint8 letter, int32 *PX, int32 *PY)
     *PY = py;
 }
 
-static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharsetRaster, uint16 *pPalette1555,
-                             RwRaster *pPlateRaster)
+// The PS2 copies one 32-bit word per glyph row, using byte strides for both rasters (0x004FCC90).
+static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharsetRaster, RwRaster *pPlateRaster)
 {
     uint8 *pDestRaster = RwRasterLock(pPlateRaster, 0, rwRASTERLOCKWRITE | rwRASTERLOCKNOFETCH);
     if (!pDestRaster)
@@ -880,25 +895,32 @@ static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharse
         int32 PX = 1, PY = 1;
         getCharPXPY(TheText[LETTER], &PX, &PY);
 
-        uint8 *Src = pCharset + PY * ROADSIGN_CHAR_HEIGHT * ROADSIGN_CHARSET_STRIDE + PX * ROADSIGN_CHAR_BYTES;
-        uint8 *Dst = pDestRaster + LETTER * ROADSIGN_CHAR_BYTES;
+        const int32 charsetStride = 16;
+        const int32 glyphRowBytes = 4;
+        uint32 *Src = (uint32 *)(pCharset + PY * ROADSIGN_CHAR_HEIGHT * charsetStride + PX * glyphRowBytes);
+        uint32 *Dst = (uint32 *)(pDestRaster + LETTER * glyphRowBytes);
 
         for (int32 j = 0; j < ROADSIGN_CHAR_HEIGHT; j++)
         {
-            uint64 *_src64 = (uint64 *)Src;
-            uint64 *_dst64 = (uint64 *)Dst;
+            *Dst = *Src;
 
-            *_dst64++ = *_src64++;
-            *_dst64++ = *_src64++;
-            *_dst64++ = *_src64++;
-            *_dst64++ = *_src64++;
-
-            Src += srcStride;
-            Dst += dstStride;
+            Src = (uint32 *)((uint8 *)Src + srcStride);
+            Dst = (uint32 *)((uint8 *)Dst + dstStride);
         }
     }
 
     RwRasterUnlock(pPlateRaster);
+
+    const RwUInt8 *pPalette = pLockedCharsetPalette;
+    if (!pPalette)
+        return FALSE;
+
+    RwUInt8 *pDestPalette = RwRasterLockPalette(pPlateRaster, rwRASTERLOCKWRITE | rwRASTERLOCKNOFETCH);
+    if (!pDestPalette)
+        return FALSE;
+
+    memcpy(pDestPalette, pPalette, 16 * sizeof(RwRGBA));
+    RwRasterUnlockPalette(pPlateRaster);
 
     return TRUE;
 }
@@ -906,30 +928,37 @@ static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharse
 RwTexture *CCustomRoadsignMgr::CreateRoadsignTexture(char *PlateText, int32 numLettersInLine)
 {
     RwRaster *plateRaster;
-    const uint32 BPP = 32;
-    const uint32 flags = rwRASTERTYPETEXTURE | rwRASTERFORMAT8888;
+    const uint32 BPP = 4;
+    const uint32 flags = rwRASTERTYPETEXTURE | rwRASTERFORMAT8888 | rwRASTERFORMATPAL4;
 
     plateRaster = RwRasterCreate(numLettersInLine * ROADSIGN_CHAR_WIDTH, ROADSIGN_CHAR_HEIGHT, BPP, flags);
     if (!plateRaster)
+    {
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
+    }
 
     RwRaster *pCharsetRaster = RwTextureGetRaster(pCharsetTex);
     if (!pCharsetRaster)
     {
-        RwRasterDestroy(plateRaster);
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
     }
 
-    if (!drawPlateTextEE(PlateText, numLettersInLine, pCharsetRaster, NULL, plateRaster))
+    if (!drawPlateTextEE(PlateText, numLettersInLine, pCharsetRaster, plateRaster))
     {
-        RwRasterDestroy(plateRaster);
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
     }
 
     RwTexture *pTex = RwTextureCreate(plateRaster);
     if (!pTex)
     {
-        RwRasterDestroy(plateRaster);
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
         return NULL;
     }
 

@@ -20,6 +20,7 @@ ms_FileHandle__19CGenericGameStorage = 0x0066C4C0;
 ms_FilePos__19CGenericGameStorage = 0x0066C4C4;
 ms_FileSize__19CGenericGameStorage = 0x0066C4C8;
 ms_bFailed__19CGenericGameStorage = 0x0066C4CC;
+ms_bLoading__19CGenericGameStorage = 0x0066C4D0;
 ms_ValidSaveName__19CGenericGameStorage = 0x0083D430;
 ms_SaveFileNameJustSaved__19CGenericGameStorage = 0x0083D450;
 ms_Slots__19CGenericGameStorage = 0x0083D470;

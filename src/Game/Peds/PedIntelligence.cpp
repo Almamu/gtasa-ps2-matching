@@ -349,14 +349,6 @@ CEntityScanner::~CEntityScanner()
     Clear();
 }
 
-CAttractorScanner::CAttractorScanner()
-    : m_bActivated(true),
-      m_pPreviousEffect(NULL),
-      m_pPreviousEntity(NULL)
-{
-    Clear();
-}
-
 void CEntityScanner::Clear()
 {
     int i;
@@ -572,6 +564,14 @@ void CAttractorScanner::Clear()
         if (i != QT_SHELTER && i != QT_SCRIPTED)
             m_minDistanceSquared[i] = 5.0f * 5.0f;
     }
+}
+
+inline CAttractorScanner::CAttractorScanner()
+    : m_bActivated(true),
+      m_pPreviousEffect(NULL),
+      m_pPreviousEntity(NULL)
+{
+    Clear();
 }
 
 // PC sets m_pPreviousEntity before m_pPreviousEffect, where Android sets the effect first
@@ -2078,20 +2078,29 @@ int CDecisionMakerTypes::CopyDecisionMaker(const int index, const int iType, con
     }
 }
 
-// PC sets m_fMaxInformFriendDistance to a literal 15.0f (an immediate), where Android's uses ms_fSenseRange, and a gang
-// ped's seeing range before its hearing range
+const float CPedIntelligence::ms_fSenseRange = 15.0f;
+const float CPedIntelligence::ms_fSenseRangeOfMissionPeds = 30.0f;
+const float CPedIntelligence::ms_fSenseRangeOfGangPeds = 40.0f;
+const float CPedIntelligence::ms_fFollowNodeThresholdDistance = 30.0f;
+
+inline CEventScanner::CEventScanner() : m_acquaintanceScanner(true, false, false)
+{
+    m_startTime = CTimer::GetTimeInMilliseconds() + CGeneral::GetRandomNumberInRange(0, 3000);
+}
+
+// The PS2 constructor inlines both scanner initializers before setting the gang ped ranges (0x480AE0–0x480C20).
 CPedIntelligence::CPedIntelligence(CPed *pPed)
     : m_pPed(pPed),
-      m_eventGroup(pPed),
       m_taskManager(pPed),
       m_eventHandler(pPed),
+      m_eventGroup(pPed),
       m_iDecisionMakerType(CDecisionMakerTypes::DEFAULT_DECISION_MAKER),
       m_iDecisionMakerTypeInGroup(CDecisionMakerTypes::DEFAULT_DECISION_MAKER),
       m_fHearingRange(ms_fSenseRange),
       m_fSeeingRange(ms_fSenseRange),
-      m_fFollowNodeThresholdDistance(ms_fFollowNodeThresholdDistance),
       m_iMaxNumFriendsToInform(3),
       m_fMaxInformFriendDistance(15.0f),
+      m_fFollowNodeThresholdDistance(ms_fFollowNodeThresholdDistance),
       m_iNextEventResponseSequence(-1),
       m_iHighestPriorityEventType(CEventTypes::EVENT_NONE),
       m_iHighestPriorityEventPriority(0),
@@ -2616,11 +2625,6 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
     m_bAlreadyHitByCar = false;
 }
 
-CEventScanner::CEventScanner() : m_acquaintanceScanner(true, false, false)
-{
-    m_startTime = CTimer::GetTimeInMilliseconds() + CGeneral::GetRandomNumberInRange(0, 3000);
-}
-
 void CEventScanner::ScanForEventsNow(const CPed &ped, const int iScanType)
 {
     CPedIntelligence *pPedIntelligence = ped.GetPedIntelligence();
@@ -2686,9 +2690,10 @@ void CEventScanner::ScanForEvents(CPed &ped)
         if (ped.m_pFire)
         {
             CEventOnFire event;
-            CTask *pCurrentTask;
-            if (!ped.IsPlayer() && (pCurrentTask = pedIntelligence.GetTaskActiveSimplest()) != NULL &&
-                !pCurrentTask->MakeAbortable(&ped, CTask::ABORT_PRIORITY_URGENT, &event))
+            CTask *pCurrentTask = NULL;
+            if (!ped.IsPlayer())
+                pCurrentTask = pedIntelligence.GetTaskActiveSimplest();
+            if (pCurrentTask && !pCurrentTask->MakeAbortable(&ped, CTask::ABORT_PRIORITY_URGENT, &event))
             {
                 CWeapon::GenerateDamageEvent(&ped, ped.m_pFire->m_pEntityStartedFire, WEAPONTYPE_FLAMETHROWER, 5,
                                              PED_SPHERE_CHEST, 0);
@@ -2702,17 +2707,15 @@ void CEventScanner::ScanForEvents(CPed &ped)
         m_sexyPedScanner.ScanForSexyPedEvents(ped, pedIntelligence.GetNearbyPeds(), CEntityScanner::MAX_NUM_ENTITIES);
 
         {
-            CPed *pTargetPed;
+            CPed *pTargetPed = NULL;
             CTask *pTaskActive = ped.GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT);
             if (pTaskActive)
-            {
                 pTargetPed = ((CTaskComplexKillPedOnFoot *)pTaskActive)->GetTargetPed();
-                if (pTargetPed && pTargetPed->m_pEntityStandingOn && ped.m_pEntityStandingOn &&
-                    pTargetPed->m_pEntityStandingOn->GetAreaCode() != ped.m_pEntityStandingOn->GetAreaCode())
-                {
-                    CEventAreaCodes event(pTargetPed);
-                    ped.GetPedIntelligence()->AddEvent(event, false);
-                }
+            if (pTargetPed && pTargetPed->m_pEntityStandingOn && ped.m_pEntityStandingOn &&
+                pTargetPed->m_pEntityStandingOn->GetAreaCode() != ped.m_pEntityStandingOn->GetAreaCode())
+            {
+                CEventAreaCodes event(pTargetPed);
+                ped.GetPedIntelligence()->AddEvent(event, false);
             }
         }
 
@@ -2728,12 +2731,15 @@ void CEventScanner::ScanForEvents(CPed &ped)
         }
 
         if (ped.m_nPedFlags.bInVehicle && ped.m_pMyVehicle &&
-            ped.m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT && !ped.IsPlayer() &&
-            FindPlayerPed()->m_pEntityStandingOn == ped.m_pMyVehicle)
+            ped.m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT && !ped.IsPlayer())
         {
-            CEventPedEnteredMyVehicle event(FindPlayerPed(), ped.m_pMyVehicle, 10);
-            event.SetResponseTaskType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR_AND_FLEE);
-            ped.GetPedIntelligence()->AddEvent(event, false);
+            CVehicle *pVehicle = ped.m_pMyVehicle;
+            if (FindPlayerPed()->m_pEntityStandingOn == pVehicle)
+            {
+                CEventPedEnteredMyVehicle event(FindPlayerPed(), pVehicle, 10);
+                event.SetResponseTaskType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR_AND_FLEE);
+                ped.GetPedIntelligence()->AddEvent(event, false);
+            }
         }
 
         if (ped.m_nHealth <= 0.0f && ped.IsAlive())
@@ -3351,10 +3357,6 @@ void CPedIntelligence::ProcessAfterPreRender()
 }
 
 // ahead of ProcessStaticCounter's ms_iNumCollisionFramesTolerance, for the exe's .rdata order (Android's :2536-2541)
-const float CPedIntelligence::ms_fSenseRange = 15.0f;
-const float CPedIntelligence::ms_fSenseRangeOfMissionPeds = 30.0f;
-const float CPedIntelligence::ms_fSenseRangeOfGangPeds = 40.0f;
-const float CPedIntelligence::ms_fFollowNodeThresholdDistance = 30.0f;
 const int CPedIntelligence::ms_iStaticCounterStuckCount = 30;
 
 void CPedIntelligence::ProcessEventHandler()
