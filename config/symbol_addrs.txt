@@ -214,6 +214,9 @@ SetIsFree__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_Fib = 0x00
 __vt__16CWeaponModelInfo = 0x0065C9C0;
 __vt__22CDamageAtomicModelInfo = 0x0065D400;
 __vt__28CEventVehicleDamageCollision = 0x0065B890;
+// The scripted brain task array's static initializer uses this destructor (0x0065A3F4).
+__dt__28CScriptedBrainTaskStoreEntryFv = 0x00425DF0; // type:func
+
 // The TaskSeekEntity startup routine fills the follow-leader formation offsets here.
 __ct__20CFollowLeaderOffSetsFv = 0x004ADA90; // type:func
 // CPedGroup's default task allocators, placed by their slots (AllocateDefaultTasks known) and confirmed by GetType's
