@@ -11360,14 +11360,6 @@ bool CIdleCam::Process()
     return false;
 }
 
-// ClipBeta is `inline`, as Android declares it: cl then knows nothing of the registers it uses when it compiles this
-// function, so nothing is kept in a scratch register across the call. Without the keyword the constant 0 lived in edx from
-// the BetaSpeed blend to the end of the mouse code, across ClipBeta, where the original stores immediates until the mouse's
-// alpha arm (docs/symptoms/2026-11-13-1511-*). HEADING_TOWARD_PLAYER_BETA_LIMIT is DEGTORAD(170.0f), one bit above
-// Android's decimal.
-// PC's differs from Android's: no touch or joypad code (the mouse, scaled by the horizontal mouse acceleration, or else the
-// pad), no -2.6/1.95 stick scales or jetpack hover test, a swim always forces beta, FOV eases at AIMWEAPON_FOV_ZOOM_RATE,
-// the speed tolerances are statics, and the idle cam's result is dropped
 void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                                 float SpeedVarDesired, bool bScriptSetAngles)
 {
@@ -11380,13 +11372,12 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
     CPed *pPed = (CPed *)CamTargetEntity;
     CPad *pPad = CPad::GetPad(0);
 
-    // RV (#3296): no pIntelligence local (libGTASA's, Android's): PC reads the ped's intelligence pointer again at each
-    // of its 16 uses, and the local gives other bytes (lds4, rvn, 2026-11-21)
     if (pPed->GetPedType() == PEDTYPE_PLAYER2)
         pPad = CPad::GetPad(1);
 
     CVector vecTargetCoords = ThisCamsTarget;
-    bool bIsGettingIntoCar = false;  // unused: libGTASA's DWARF (3284, const 0)
+    // TODO(#695): Recover the original condition for the disabled mouse controls (0x00207F88).
+    bool bUsingMouse = false;
 
     int32 nType = FOLLOW_PED_OUTSIDE;
     if (CGame::currArea != AREA_MAIN_MAP)
@@ -11401,7 +11392,7 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
             distToPlayer *= 2.0f;
     }
 
-    float fCamDistance = distToPlayer + TheCamera.m_fPedZoomSmoothed;
+    float fCamDistance = TheCamera.m_fPedZoomSmoothed + distToPlayer;
     float fMinDistance = PEDCAM_SET[nType].fMinDist;
     float fMinFollowDist = PEDCAM_SET[nType].fMinFollowDist;
 
@@ -11465,6 +11456,7 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
 
     if (ResetStatics || TheCamera.m_bCamDirectlyBehind || TheCamera.m_bCamDirectlyInFront || bScriptSetAngles)
     {
+        ResetPS2Statics();
         if (bScriptSetAngles)
         {
             vecPedPosEst = pPed->GetPosition();
@@ -11519,8 +11511,6 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
             Alpha += SWIM_CAM_ALPHA_EXTRA;
         else if (pPed->GetPedIntelligence()->GetTaskJetPack())
             Alpha += JETPACK_CAM_ALPHA_EXTRA;
-
-        CPad::GetPad(0)->ClearMouseHistory();
     }
     else if (pPed->m_pGroundPhysical)
     {
@@ -11563,24 +11553,24 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
     else if (gForceCamBehindPlayer)
     {
         if (pPed->GetMoveSpeed().MagnitudeSqr() > 0.001f || CMaths::Abs(fHeadingBeta - fTargetBeta) < 0.01f ||
-            pPad->AimWeaponLeftRight(pPed) || pPad->AimWeaponUpDown(pPed))
+            pPad->AimWeaponLeftRight(pPed) != 0 || pPad->AimWeaponUpDown(pPed) != 0)
             gForceCamBehindPlayer = false;
     }
 
     static float HEADING_TOWARD_PLAYER_BETA_LIMIT = DEGTORAD(170.0f);
     if (CMaths::Abs(fHeadingBeta - fTargetBeta) < HEADING_TOWARD_PLAYER_BETA_LIMIT || gForceCamBehindPlayer ||
-        fForceCamBetaMult != 0.0f)
+        fForceCamBetaMult)
     {
         fDiffMult = CTimer::GetTimeStep() * PEDCAM_SET[nType].fDiffBetaSwing;
         fDiffCap = CTimer::GetTimeStep() * PEDCAM_SET[nType].fDiffBetaSwingCap;
-        if (gForceCamBehindPlayer || fForceCamBetaMult != 0.0f)
+        if (gForceCamBehindPlayer || fForceCamBetaMult)
         {
             static float FORCE_CAM_SPEED_MULT = 0.5f;
             fDiffMult = MIN(1.0f, fDiffMult * FORCE_CAM_SPEED_MULT);
             static float FORCE_CAM_CAP_MULT = 2.0f;
             fDiffCap = FORCE_CAM_CAP_MULT * fDiffCap;
 
-            if (fForceCamBetaMult != 0.0f)
+            if (fForceCamBetaMult)
             {
                 fDiffMult *= fForceCamBetaMult;
                 fDiffCap *= fForceCamBetaMult;
@@ -11591,13 +11581,9 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
             if (pPed->m_pGroundPhysical)
                 fDiffMult = MIN(1.0f, fDiffMult * (pPed->GetMoveSpeed() - pPed->m_pGroundPhysical->GetMoveSpeed()).Magnitude());
             else
-                // RV (#3296): libGTASA inlines CMaths::Min here (3500, Android's text), but it gives other bytes
-                // (522d40 differs, and 5245b0, Process and CamControl with it) (mth, 2026-11-21)
                 fDiffMult = MIN(1.0f, fDiffMult * pPed->GetMoveSpeed().Magnitude());
         }
 
-        // RV (#3296): libGTASA inlines CMaths::Max(CMaths::Min(...)) for this cap (3503, Android's one-line
-        // form), but PC caps with these tests: that form gives other bytes (522d40 differs) (mth, 2026-11-21)
         fTargetDiff = (fHeadingBeta - fTargetBeta) * fDiffMult;
         if (fTargetDiff > fDiffCap)
             fTargetDiff = fDiffCap;
@@ -11612,9 +11598,7 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
     else if (fTargetBeta < Beta - PI)
         fTargetBeta += TWOPI;
 
-    // RV (#3296): libGTASA inlines CMaths::Max here (3513, Android's text; FollowCar's line has it too), but it gives
-    // other bytes here (522d40 differs) (mth, 2026-11-21)
-    float fCamControlBetaSpeed = (fTargetBeta - Beta) / MAX(1.0f, CTimer::GetTimeStep());
+    float fCamControlBetaSpeed = (fTargetBeta - Beta) / CTimer::GetTimeStep();
 
     float fTargetAlpha = CMaths::ASin(CLAMP(Front.z, -1.0f, 1.0f));
     static float HEADING_TOWARD_PLAYER_FOR_ALPHA = HALFPI;
@@ -11622,27 +11606,27 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
     if (CMaths::Abs(fHeadingBeta - fTargetBeta) > HEADING_TOWARD_PLAYER_FOR_ALPHA &&
         pPed->GetMoveSpeed().MagnitudeSqr() > 0.002f)
     {
-        float fAlphaLimit = CMaths::Abs(fHeadingBeta - fTargetBeta);
-        fAlphaLimit = CMaths::Min(1.0f, (fAlphaLimit - HEADING_TOWARD_PLAYER_FOR_ALPHA) * 1.2f /
-                                            (PI - HEADING_TOWARD_PLAYER_FOR_ALPHA));
+        float fHeadingAngle = CMaths::Abs(fHeadingBeta - fTargetBeta);
+        float fAlphaLimit = fHeadingAngle - HEADING_TOWARD_PLAYER_FOR_ALPHA;
+        fAlphaLimit = CMaths::Min(1.0f, 1.2f * fAlphaLimit / (PI - HEADING_TOWARD_PLAYER_FOR_ALPHA));
         fAlphaLimit = HALFPI - (HALFPI - HEADING_TOWARD_PLAYER_ALPHA_MAX) * fAlphaLimit;
         static float HEADING_TOWARD_PLAYER_ALPHA_RATE = 0.9f;
         float fRate = CMaths::Pow(HEADING_TOWARD_PLAYER_ALPHA_RATE, CTimer::GetTimeStep());
 
         if (fTargetAlpha > fAlphaLimit)
-            fTargetAlpha = fTargetAlpha * fRate + fAlphaLimit * (1.0f - fRate);
+            fTargetAlpha = fRate * fTargetAlpha + (1.0f - fRate) * fAlphaLimit;
         else if (fTargetAlpha < -fAlphaLimit)
-            fTargetAlpha = fTargetAlpha * fRate - fAlphaLimit * (1.0f - fRate);
+            fTargetAlpha = fRate * fTargetAlpha - (1.0f - fRate) * fAlphaLimit;
     }
 
     fTargetDiff = 0.0f;
-    if (fForceCamAlphaMult != 0.0f || (gForceCamBehindPlayer && pPed->GetIsStanding()))
+    if (fForceCamAlphaMult || (gForceCamBehindPlayer && pPed->GetIsStanding()))
     {
         float fGroundAlpha = 0.0f;
         if (pPed->GetPedIntelligence()->GetTaskJetPack())
-            fGroundAlpha = JETPACK_CAM_ALPHA_EXTRA;
+            fGroundAlpha += JETPACK_CAM_ALPHA_EXTRA;
         else if (pPed->GetPedIntelligence()->GetTaskSwim())
-            fGroundAlpha = SWIM_CAM_ALPHA_EXTRA;
+            fGroundAlpha += SWIM_CAM_ALPHA_EXTRA;
         else if (pPed->GetIsStanding())
         {
             float fGroundNormalFwd = DotProduct(pPed->m_vecGroundNormal, pPed->GetMatrix().GetForward());
@@ -11650,18 +11634,16 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
         }
 
         static float FORCE_CAM_ALPHA_SPEED_MULT = 1.0f;
-        fDiffMult = MIN(1.0f, FORCE_CAM_ALPHA_SPEED_MULT * fDiffMult);
+        fDiffMult = MIN(1.0f, fDiffMult * FORCE_CAM_ALPHA_SPEED_MULT);
         static float FORCE_CAM_ALPHA_CAP_MULT = 4.0f;
-        fDiffCap = FORCE_CAM_ALPHA_CAP_MULT * fDiffCap;
+        fDiffCap = fDiffCap * FORCE_CAM_ALPHA_CAP_MULT;
 
-        if (fForceCamAlphaMult != 0.0f)
+        if (fForceCamAlphaMult)
         {
             fDiffMult *= fForceCamAlphaMult;
             fDiffCap *= fForceCamAlphaMult;
         }
 
-        // RV (#3296): libGTASA inlines CMaths::Max(CMaths::Min(...)) for this cap (3565, Android's one-line
-        // form), but PC caps with these tests: that form gives other bytes (522d40 differs) (mth, 2026-11-21)
         fTargetDiff = (fGroundAlpha - fTargetAlpha) * fDiffMult;
         if (fTargetDiff > fDiffCap)
             fTargetDiff = fDiffCap;
@@ -11680,8 +11662,6 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
     fDiffMult = CMaths::Pow(PEDCAM_SET[nType].fDiffAlphaRate, CTimer::GetTimeStep());
     fDiffCap = CTimer::GetTimeStep() * PEDCAM_SET[nType].fDiffAlphaCap;
 
-    // RV (#3296): libGTASA inlines CMaths::Max(CMaths::Min(...)) for this cap (3579, Android's one-line
-    // form), but PC caps with these tests: that form gives other bytes (522d40 differs) (mth, 2026-11-21)
     fTargetDiff = (1.0f - fDiffMult) * (fTargetAlpha - Alpha);
     if (fTargetDiff > fDiffCap)
         fTargetDiff = fDiffCap;
@@ -11690,16 +11670,23 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
 
     float StickBetaOffset = -pPad->AimWeaponLeftRight(pPed);
     float StickAlphaOffset = pPad->AimWeaponUpDown(pPed);
-
-    if (pPed->GetPedIntelligence()->GetTaskUseGun() && pPed->GetPedIntelligence()->GetTaskUseGun()->GetIsFiring() &&
-        pPed->GetPedIntelligence()->GetTaskUseGun()->GetWeaponInfo() &&
-        !pPed->GetPedIntelligence()->GetTaskUseGun()->GetWeaponInfo()->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM))
+    if (bUsingMouse)
     {
-        if (CMaths::Abs(pPad->GetPedWalkLeftRight()) > CMaths::Abs(StickBetaOffset))
-            StickBetaOffset = -pPad->GetPedWalkLeftRight();
+        StickBetaOffset = 0.0f;
+        StickAlphaOffset = 0.0f;
+    }
+    else
+    {
+        if (pPed->GetPedIntelligence()->GetTaskUseGun() && pPed->GetPedIntelligence()->GetTaskUseGun()->GetIsFiring() &&
+            pPed->GetPedIntelligence()->GetTaskUseGun()->GetWeaponInfo() &&
+            !pPed->GetPedIntelligence()->GetTaskUseGun()->GetWeaponInfo()->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM))
+        {
+            if (CMaths::Abs(pPad->GetPedWalkLeftRight()) > CMaths::Abs(StickBetaOffset))
+                StickBetaOffset = -pPad->GetPedWalkLeftRight();
+        }
     }
 
-    if ((StickAlphaOffset != 0.0f || StickBetaOffset != 0.0f) && !pPad->GetPedWalkLeftRight() &&
+    if ((StickAlphaOffset || StickBetaOffset) && !pPad->GetPedWalkLeftRight() &&
         !pPad->GetPedWalkUpDown())
     {
         CPed *pPlayerPed = FindPlayerPed(0);
@@ -11740,27 +11727,20 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
     else if (fCamControlBetaSpeed < -fDiffCap)
         fCamControlBetaSpeed = -fDiffCap;
 
-    BetaSpeed = (1.0f - fDiffMult) * fCamControlBetaSpeed + fDiffMult * BetaSpeed;
+    BetaSpeed = fDiffMult * BetaSpeed + (1.0f - fDiffMult) * fCamControlBetaSpeed;
+    if (bUsingMouse)
+        BetaSpeed = 0.0f;
 
     // real name unknown: named from its use in CCam::Process_FollowPed_SA (was unk_8cce7c)
     static float fPedBetaSpeedMin = 0.0001f;
     if (CMaths::Abs(BetaSpeed) < fPedBetaSpeedMin)
         BetaSpeed = 0.0f;
 
-    if (CCamera::m_bUseMouse3rdPerson && !pPad->DisablePlayerControls)
-    {
-        StickBetaOffset = (pPad->GetAmountMouseMoved().x * -2.5f) * (FOV / CAM_LOOK_RATE_FOV) * CCamera::m_fMouseAccelHorzntl;
-        Beta += StickBetaOffset;
-        BetaSpeed = 0.0f;
-    }
-    else
-    {
-        Beta += CTimer::GetTimeStep() * BetaSpeed;
-    }
+    Beta += CTimer::GetTimeStep() * BetaSpeed;
 
     ClipBeta();
 
-    AlphaSpeed = (1.0f - fDiffMult) * AlphaSpeed + StickAlphaOffset * fDiffMult;
+    AlphaSpeed = (1.0f - fDiffMult) * AlphaSpeed + fDiffMult * StickAlphaOffset;
 
     if (AlphaSpeed > fDiffCap)
         AlphaSpeed = fDiffCap;
@@ -11772,36 +11752,11 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
     if (CMaths::Abs(AlphaSpeed) < fPedAlphaSpeedMin)
         AlphaSpeed = 0.0f;
 
-    fTargetAlpha += CTimer::GetTimeStep() * AlphaSpeed;
-
-    if (CCamera::m_bUseMouse3rdPerson && !pPad->DisablePlayerControls)
-    {
-        StickAlphaOffset = (pPad->GetAmountMouseMoved().y * 2.5f) * (FOV / CAM_LOOK_RATE_FOV) * CCamera::m_fMouseAccelHorzntl;
-
-        if ((TheCamera.GetFading() && TheCamera.GetFadingDirection() == FADING_IN && CDraw::FadeValue > 45) ||
-            CDraw::FadeValue > 200)
-        {
-            float fDefaultAlphaOrient = -fCamAlpha;
-
-            if (Alpha < fDefaultAlphaOrient - 0.05f)
-                StickAlphaOffset = 0.05f;
-            else if (Alpha < fDefaultAlphaOrient)
-                StickAlphaOffset = fDefaultAlphaOrient - Alpha;
-            else if (Alpha > fDefaultAlphaOrient + 0.05f)
-                StickAlphaOffset = -0.05f;
-            else if (Alpha > fDefaultAlphaOrient)
-                StickAlphaOffset = fDefaultAlphaOrient - Alpha;
-            else
-                StickAlphaOffset = 0.0f;
-        }
-
+    if (bUsingMouse)
         AlphaSpeed = 0.0f;
-        Alpha += StickAlphaOffset;
-    }
-    else
-    {
-        Alpha += fTargetDiff;
-    }
+
+    fTargetAlpha += CTimer::GetTimeStep() * AlphaSpeed;
+    Alpha += fTargetDiff;
 
     if (Alpha > fUpLimit)
     {
@@ -11834,17 +11789,7 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
 
     GetVectorsReadyForRW();
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3901).
-    // stands in for TheCamera.SetCamDirectlyBehind(false), here and below, written out as the
-    // inline's expansion (its `this` as a local, its test on the argument), as the original has no copy of the inline.
-    // Written as the file's other sites are, a Magnitude at +754 sums its three squares in another order (19 bytes)
-    {
-        CCamera *pCam = &TheCamera;
-        bool bCamBehind = false;
-        pCam->m_bCamDirectlyBehind = bCamBehind;
-        if (!bCamBehind)
-            pCam->m_bCamDirectlyInFront = false;
-    }
+    TheCamera.SetCamDirectlyBehind(false);
 
     Source = vecTargetCoords - fCamDistance * Front;
 
@@ -11889,25 +11834,22 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
     }
 
     // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3901).
-    // SetCamDirectlyBehind(false) written out (above)
-    {
-        CCamera *pCam = &TheCamera;
-        bool bCamBehind = false;
-        pCam->m_bCamDirectlyBehind = bCamBehind;
-        if (!bCamBehind)
-            pCam->m_bCamDirectlyInFront = false;
-    }
+    TheCamera.SetCamDirectlyBehind(false);
 
     VecTrunc(&Source, 4);
 
     GetVectorsReadyForRW();
 
-    bool bProcessedIdleCam = false;  // unused: libGTASA's DWARF (3901, const 0)
+    bool bProcessedIdleCam = false;
     if (!nType && TheCamera.WhoIsInControlOfTheCamera != SCRIPT_CAM_CONTROL && pPed->GetIsStanding() &&
         !CGameLogic::IsCoopGameGoingOn() && !TheCamera.m_bFOVScript && !TheCamera.m_bVectorMoveScript &&
         !TheCamera.m_bVectorTrackScript && pPed->GetMoveSpeed().MagnitudeSqr() <= 0.0001f)
+    {
         gIdleCam.Process();
-    else
+        bProcessedIdleCam = true;
+    }
+
+    if (!bProcessedIdleCam)
         gIdleCam.idleTickerFrames = 0;
 
     ResetStatics = false;
