@@ -33,7 +33,10 @@ typedef struct MpegDecoderState
     int decodeB;
     char unknownB4[0x10];
     int outputMode;
-    char unknownC8[0x24];
+    char unknownC8[0x18];
+    int displayWidth;
+    int displayHeight;
+    char unknownE8[4];
     void *imageBuffer;
     int outputWidth;
     int outputHeight;
@@ -41,7 +44,9 @@ typedef struct MpegDecoderState
     int brokenLink;
     long presentationTime;
     int hasPresentationTime;
-    char unknown10C[0xBC];
+    char unknown10C[0x78];
+    int pictureStructure;
+    char unknown188[0x40];
     MpegReference *reference[3][4];
     char unknown1F8[0x680];
     int abortPicture;
@@ -215,4 +220,30 @@ int sceMpegIsEnd(sceMpeg *mpeg)
 int sceMpegDelete(sceMpeg *mpeg)
 {
     return 1;
+}
+
+int sceMpegGetBuffType(sceMpeg *mpeg)
+{
+    return mpeg->sys->bufferType;
+}
+
+int sceMpegDispWidth(sceMpeg *mpeg)
+{
+    return mpeg->sys->displayWidth;
+}
+
+int sceMpegDispHeight(sceMpeg *mpeg)
+{
+    return mpeg->sys->displayHeight;
+}
+
+int func_00893F28(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
+int func_00894098(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
+
+int _decodeOrSkip(sceMpeg *mpeg, int decodeIndex, int decodeLimit)
+{
+    const int framePicture = 3;
+    if (mpeg->sys->pictureStructure == framePicture)
+        return func_00893F28(mpeg, decodeIndex, decodeLimit);
+    return func_00894098(mpeg, decodeIndex, decodeLimit);
 }

@@ -30,3 +30,8 @@ voBufReset = 0x0089CAB0; // type:func
 freeMoviePlayerWork = 0x0089A000; // type:func
 
 shutdownMoviePlayer = 0x0089A0D0; // type:func
+
+// Decoder buffer and display queries identified in libmpeg.a.
+sceMpegGetBuffType = 0x00894540; // type:func
+sceMpegDispWidth = 0x00894770; // type:func
+sceMpegDispHeight = 0x00894780; // type:func
