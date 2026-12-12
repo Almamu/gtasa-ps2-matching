@@ -20,8 +20,10 @@ matched:
 - PlayCarHorn__8CVehicleFv
 - TellCarToFollowOtherCar__6CCarAIFP8CVehicleP8CVehiclef
 - TellOccupantsToLeaveCar__6CCarAIFP8CVehicle
+- UpdateCarAI__6CCarAIFP8CVehicle
 constants:
   FindPoliceBoatMissionForWantedLevel__6CCarAIFv+0x1c: 0x0064C140
   FindPoliceCarMissionForWantedLevel__6CCarAIFv+0x1c: 0x0064C120
   FindPoliceCarSpeedForWantedLevel__6CCarAIFP8CVehicle+0x24: 0x0064C160
   MellowOutChaseSpeedBoat__6CCarAIFP8CVehicle+0x24: 0x0064C180
+  UpdateCarAI__6CCarAIFP8CVehicle+0x184: 0x0064C0E0
