@@ -1048,9 +1048,11 @@ void CBoat::AddWakePoint(CVector pos)
 
 void CBoat::FillBoatList()
 {
-    int16 nBoats = 0;
+    int16 nBoats;
+    for (nBoats = 0; nBoats < MAX_WAKE_GENERATING_BOATS; ++nBoats)
+        apFrameWakeGeneratingBoats[nBoats] = NULL;
 
-    memset(apFrameWakeGeneratingBoats, 0, sizeof(apFrameWakeGeneratingBoats));
+    nBoats = 0;
 
     float fBoatCamDistSqr, fBoatOffsetX, fBoatOffsetY, fBoatCamDotProd;
     float fCamX = TheCamera.GetPosition().x;
@@ -1058,6 +1060,7 @@ void CBoat::FillBoatList()
 
     float fCamForwardX = TheCamera.m_cameraMatrix.GetForward().x;
     float fCamForwardY = TheCamera.m_cameraMatrix.GetForward().y;
+    // TODO(#325): Sqrt uses the shared PS2 square-root sequence.
     float fCamForwardMag = CMaths::Sqrt(fCamForwardX * fCamForwardX + fCamForwardY * fCamForwardY);
     if (fCamForwardMag > 0.0f)
     {
