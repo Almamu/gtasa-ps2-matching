@@ -62,7 +62,7 @@ glabel func_0088E880
     /* FC0 0088E940 00000000 */   nop
     /* FC4 0088E944 34FC050C */  jal        WaterLevelInitialise__11CWaterLevelFv
     /* FC8 0088E948 00000000 */   nop
-    /* FCC 0088E94C 64230F0C */  jal        func_003C8D90
+    /* FCC 0088E94C 64230F0C */  jal        InitialiseVehicleRendererPS2Texture__Fv
     /* FD0 0088E950 00000000 */   nop
     /* FD4 0088E954 F042023C */  lui        $v0, (0x42F00000 >> 16)
     /* FD8 0088E958 00608244 */  mtc1       $v0, $f12
@@ -158,7 +158,7 @@ glabel func_0088E880
     /* 113C 0088EABC 2D300000 */   daddu     $a2, $zero, $zero
     /* 1140 0088EAC0 28FD040C */  jal        Init__14CWeaponEffectsFv
     /* 1144 0088EAC4 00000000 */   nop
-    /* 1148 0088EAC8 CC3F0B0C */  jal        func_002CFF30
+    /* 1148 0088EAC8 CC3F0B0C */  jal        Init__10CSkidmarksFv
     /* 114C 0088EACC 00000000 */   nop
     /* 1150 0088EAD0 4C7D0C0C */  jal        Init__6CGlassFv
     /* 1154 0088EAD4 00000000 */   nop
@@ -172,7 +172,7 @@ glabel func_0088E880
     /* 1174 0088EAF4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1178 0088EAF8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 117C 0088EAFC 13000424 */   addiu     $a0, $zero, 0x13
-    /* 1180 0088EB00 B4E2070C */  jal        func_001F8AD0
+    /* 1180 0088EB00 B4E2070C */  jal        Init__11CTheScriptsFv
     /* 1184 0088EB04 00000000 */   nop
     /* 1188 0088EB08 CC000C0C */  jal        Initialise__6CGangsFv
     /* 118C 0088EB0C 00000000 */   nop

@@ -1,3 +1,5 @@
+#pragma auto_inline on
+
 #include "formation.h"
 #include "../TaskAttack.h"
 #include "../TaskTypes.h"
@@ -558,18 +560,23 @@ void CFormation::FindCoverPoints(CVector Target, float CutoffDist)
     while (i--)
     {
         pVeh = VehiclePool.GetSlot(i);
+        // TODO(#325): Magnitude still requires the existing PS2 square-root assembly helper.
         if (pVeh && pVeh->GetBaseVehicleType() == VEHICLE_TYPE_CAR && pVeh->GetMoveSpeed().Magnitude() < FORMATION_COVER_CAR_MAX_SPEED)
         {
             CColModel &ColModel = CModelInfo::GetColModel(pVeh->GetModelIndex());
             if (ColModel.GetBoundBoxMax().z < FORMATION_COVER_CAR_MAX_HEIGHT)
             {
                 CPointList Points;
-                FindCoverPointsBehindBox(&Points, Target, &pVeh->GetMatrix(), &ColModel.GetBoundSphere().m_vecCentre,
-                                         &ColModel.GetBoundBoxMin(), &ColModel.GetBoundBoxMax(), CutoffDist);
+                CColModel &BoxModel = CModelInfo::GetColModel(pVeh->GetModelIndex());
+                FindCoverPointsBehindBox(&Points, Target, &pVeh->GetMatrix(), &BoxModel.GetBoundSphere().m_vecCentre,
+                                         &BoxModel.GetBoundBoxMin(), &BoxModel.GetBoundBoxMax(), CutoffDist);
 
                 for (Int32 C = 0; C < Points.m_nPoints; C++)
                 {
-                    m_Destinations.AddPoint(Points.m_aPoints[C]);
+                    if (m_Destinations.m_nPoints < CPointList::MAX_NUM_POINTS)
+                    {
+                        m_Destinations.AddPoint(Points.m_aPoints[C]);
+                    }
                 }
             }
         }
@@ -583,8 +590,7 @@ void CFormation::FindCoverPoints(CVector Target, float CutoffDist)
         pObj = ObjectPool.GetSlot(i);
         if (pObj && pObj->GetMatrix().GetUp().z > FORMATION_COVER_OBJECT_MIN_UP_Z)
         {
-            bool bCanBeUsed = pObj->CanBeUsedToTakeCoverBehind();
-            if (bCanBeUsed)
+            if (pObj->CanBeUsedToTakeCoverBehind())
             {
                 CVector Coors = pObj->GetPosition();
 
@@ -619,6 +625,7 @@ void CFormation::FindCoverPointsBehindBox(CPointList *pPointList, CVector Target
 
         for (C = 0; C < FORMATION_BOX_NUM_CORNERS; C++)
         {
+            // TODO(#325): Magnitude2D still requires the existing PS2 square-root assembly helper.
             aCornerDist[C] = (aCornerCoors[C] - Target).Magnitude2D();
         }
 
@@ -641,7 +648,8 @@ void CFormation::FindCoverPointsBehindBox(CPointList *pPointList, CVector Target
                 {
                     if (aCornerDist[C] < CutoffDist)
                     {
-                        CVector NewPoint = aCornerCoors[C];
+                        CVector NewPoint;
+                        NewPoint = aCornerCoors[C];
 
                         CVector Temp = aCornerCoors[(NearestPoint + 2) & 3] - NewPoint;
                         Temp.z = 0.0f;
@@ -651,7 +659,7 @@ void CFormation::FindCoverPointsBehindBox(CPointList *pPointList, CVector Target
                         Temp = NewPoint - Target;
                         Temp.z = 0.0f;
                         Temp.Normalise();
-                        NewPoint += Temp * FORMATION_COVER_STEP_OUT;
+                        NewPoint += FORMATION_COVER_STEP_OUT * Temp;
 
                         pPointList->AddPoint(NewPoint);
                     }

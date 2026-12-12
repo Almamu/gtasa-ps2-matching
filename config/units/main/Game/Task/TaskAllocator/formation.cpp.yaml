@@ -10,6 +10,8 @@ matched:
 - Empty__8CPedListFv
 - ExtractPedsWithGuns__8CPedListFR8CPedList
 - FillUpHoles__8CPedListFv
+- FindCoverPointsBehindBox__10CFormationFP10CPointList7CVectorP7CMatrixPC7CVectorPC7CVectorPC7CVectorf
+- FindCoverPoints__10CFormationF7CVectorf
 - RemovePedsAttackingPedType__8CPedListFi
 - RemovePedsThatDontListenToPlayer__8CPedListFv
 - ReturnTargetPedForPed__10CFormationFP4CPedPP4CPed

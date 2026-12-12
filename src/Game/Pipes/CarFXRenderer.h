@@ -55,7 +55,7 @@ public:
     static RxPipeline *ObjPipeline;  // 0x66C73C
     static RxPipeline *MatPipeline;  // 0x66C738
     static RpAtomic *CustomPipeAtomicSetup(RpAtomic *pAtomic);  // 500620
-    static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial, void *__unused__);  // 5006d0
+    static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial);  // 5006d0
 };
 
 // Real name unknown (invented): the PS2's fallback for the model infos' atomics none of the renderers above claims: an

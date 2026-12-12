@@ -29,7 +29,7 @@ glabel func_004C1DE0
     /* 3C1F9C 004C1E1C 09F84000 */  jalr       $v0
     /* 3C1FA0 004C1E20 01000524 */   addiu     $a1, $zero, 0x1
     /* 3C1FA4 004C1E24 03000424 */  addiu      $a0, $zero, 0x3
-    /* 3C1FA8 004C1E28 DA6B0D0C */  jal        func_0035AF68
+    /* 3C1FA8 004C1E28 DA6B0D0C */  jal        GetSkyRenderState
     /* 3C1FAC 004C1E2C 4C00A527 */   addiu     $a1, $sp, 0x4C
     /* 3C1FB0 004C1E30 14430A0C */  jal        GetUserValue__18CVisibilityPluginsFP8RpAtomic
     /* 3C1FB4 004C1E34 2D202002 */   daddu     $a0, $s1, $zero
@@ -79,7 +79,7 @@ glabel func_004C1DE0
     /* 3C2054 004C1ED4 03000424 */  addiu      $a0, $zero, 0x3
     /* 3C2058 004C1ED8 42180200 */  srl        $v1, $v0, 1
     /* 3C205C 004C1EDC 00110300 */  sll        $v0, $v1, 4
-    /* 3C2060 004C1EE0 40430D0C */  jal        func_00350D00
+    /* 3C2060 004C1EE0 40430D0C */  jal        SetSkyRenderState
     /* 3C2064 004C1EE4 2528A200 */   or        $a1, $a1, $v0
     /* 3C2068 004C1EE8 4000028E */  lw         $v0, 0x40($s0)
     /* 3C206C 004C1EEC 04004010 */  beqz       $v0, .L004C1F00
@@ -548,7 +548,7 @@ glabel func_004C1DE0
     /* 3C2748 004C25C8 09F84000 */  jalr       $v0
     /* 3C274C 004C25CC 06000524 */   addiu     $a1, $zero, 0x6
     /* 3C2750 004C25D0 4C00A58F */  lw         $a1, 0x4C($sp)
-    /* 3C2754 004C25D4 40430D0C */  jal        func_00350D00
+    /* 3C2754 004C25D4 40430D0C */  jal        SetSkyRenderState
     /* 3C2758 004C25D8 03000424 */   addiu     $a0, $zero, 0x3
     /* 3C275C 004C25DC 3000BFDF */  ld         $ra, 0x30($sp)
     /* 3C2760 004C25E0 01000224 */  addiu      $v0, $zero, 0x1

@@ -25,11 +25,11 @@ glabel func_0065AC20
     /* 55ADD0 0065AC50 1859150C */  jal        __construct_array
     /* 55ADD4 0065AC54 70531026 */   addiu     $s0, $s0, %lo(g_procObjMan)
     /* 55ADD8 0065AC58 8600043C */  lui        $a0, %hi(D_00867778)
-    /* 55ADDC 0065AC5C 5100053C */  lui        $a1, %hi(func_00511620)
-    /* 55ADE0 0065AC60 5100063C */  lui        $a2, %hi(func_005115C0)
+    /* 55ADDC 0065AC5C 5100053C */  lui        $a1, %hi(__ct__12EntityItem_cFv)
+    /* 55ADE0 0065AC60 5100063C */  lui        $a2, %hi(__dt__12EntityItem_cFv)
     /* 55ADE4 0065AC64 78778424 */  addiu      $a0, $a0, %lo(D_00867778)
-    /* 55ADE8 0065AC68 2016A524 */  addiu      $a1, $a1, %lo(func_00511620)
-    /* 55ADEC 0065AC6C C015C624 */  addiu      $a2, $a2, %lo(func_005115C0)
+    /* 55ADE8 0065AC68 2016A524 */  addiu      $a1, $a1, %lo(__ct__12EntityItem_cFv)
+    /* 55ADEC 0065AC6C C015C624 */  addiu      $a2, $a2, %lo(__dt__12EntityItem_cFv)
     /* 55ADF0 0065AC70 14000724 */  addiu      $a3, $zero, 0x14
     /* 55ADF4 0065AC74 1859150C */  jal        __construct_array
     /* 55ADF8 0065AC78 00020824 */   addiu     $t0, $zero, 0x200

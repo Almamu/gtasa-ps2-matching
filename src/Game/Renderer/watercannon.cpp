@@ -108,7 +108,7 @@ void CWaterCannon::Update_OncePerFrame(Int16 StreamNumber)
 }
 #pragma pop
 
-void CWaterCannon::Update_NewInput(CVector *pCoors, CVector *pSpeed)
+inline void CWaterCannon::Update_NewInput(CVector *pCoors, CVector *pSpeed)
 {
     aPoints[PointClosestToOrigin] = *pCoors;
     aSpeed[PointClosestToOrigin] = *pSpeed;

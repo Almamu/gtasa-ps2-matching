@@ -35,7 +35,6 @@ static const float DOOR_DAMP_RATE_CHASSIS = 0.98f;
 static const float DOOR_DAMP_RATE_CHASSIS_CUTSCENE = 0.95f;
 static const float DOOR_SPRING_RATE_CHASSIS = 0.06f;
 static const float DOOR_APPLY_RATE_CHASSIS = 0.025f;
-static const float DOOR_APPLY_RATE_CHASSIS_CUTSCENE = 0.0f;
 static const float DOOR_SPEED_MAX_CAPPED_CHASSIS = 0.02f;
 static const float DOOR_SPEED_MAX_CAPPED_FIRETRUCK = 0.05f;
 static const float DOOR_SPRING_RATE_FIRETRUCK = 0.01f;
@@ -95,17 +94,12 @@ bool CDoor::Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOl
         break;
     }
 
-
     if (m_nDirn & DOOR_FLAG_SPRING)
     {
-        // Android's test and arms, with each product bracketed (#586): the brackets renumber C2's temporary for
-        // &m_fAngVel (tv596 -> tv597 in the commute log), so the angle's sum below loads m_fAngVel first, as the
-        // original does; the second arm's alone renumbers it too but moves the arms' own code
-        if (TheCamera.m_WideScreenOn ||
-            (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR && ((CAutomobile *)pVehicle)->nNoOfContactWheels == 0))
-            m_fAngVel = (fAngVel * DOOR_APPLY_RATE_CHASSIS_CUTSCENE) + m_fAngVel;
-        else
-            m_fAngVel = (fAngVel * DOOR_APPLY_RATE_CHASSIS) + m_fAngVel;
+        if (!TheCamera.m_WideScreenOn &&
+            !(pVehicle && pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
+              ((CAutomobile *)pVehicle)->nNoOfContactWheels == 0))
+            m_fAngVel += fAngVel * DOOR_APPLY_RATE_CHASSIS;
     }
     else
     {
@@ -117,9 +111,11 @@ bool CDoor::Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOl
     {
         float fRate = DOOR_DAMP_RATE_CHASSIS;
         if (TheCamera.m_WideScreenOn ||
-            (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR && ((CAutomobile *)pVehicle)->nNoOfContactWheels == 0))
+            (pVehicle && pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
+             ((CAutomobile *)pVehicle)->nNoOfContactWheels == 0))
             fRate = DOOR_DAMP_RATE_CHASSIS_CUTSCENE;
-        m_fAngVel *= CMaths::Pow(fRate, CTimer::GetTimeStep());
+        fRate = CMaths::Pow(fRate, CTimer::GetTimeStep());
+        m_fAngVel *= fRate;
         m_fAngVel -= m_fAngle * DOOR_SPRING_RATE_CHASSIS * CTimer::GetTimeStep();
     }
     else if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
@@ -145,25 +141,23 @@ bool CDoor::Process(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector &vecOl
     else if (m_fAngVel < -fCapSpeed)
         m_fAngVel = -fCapSpeed;
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2396).
-    // fAngle isn't in the DWARF. Android has m_fAngle += m_fAngVel and compares m_fAngle below;
-    // the original keeps the new angle on the x87 stack for the comparisons, as cl does only for a named float local
-    float fAngle = m_fAngle + m_fAngVel;
-    m_fAngle = fAngle;
+    m_fAngle += m_fAngVel;
 
     if (!(m_nDirn & DOOR_FLAG_KEEP_STATE))
         m_nDoorState = DOOR_STATE_SWINGING;
 
-    bool bPosOpenRotation = !(m_fOpenAngle < m_fClosedAngle);
+    bool bPosOpenRotation = true;
+    if (m_fOpenAngle < m_fClosedAngle)
+        bPosOpenRotation = false;
 
-    if ((bPosOpenRotation && fAngle > m_fOpenAngle) || (!bPosOpenRotation && fAngle < m_fOpenAngle))
+    if ((bPosOpenRotation && m_fAngle > m_fOpenAngle) || (!bPosOpenRotation && m_fAngle < m_fOpenAngle))
     {
         m_fAngle = m_fOpenAngle;
         m_fAngVel *= DOOR_HIT_OPEN_BOUNCE;
         if (!(m_nDirn & DOOR_FLAG_KEEP_STATE))
             m_nDoorState = DOOR_STATE_HIT_OPEN;
     }
-    else if ((bPosOpenRotation && fAngle < m_fClosedAngle) || (!bPosOpenRotation && fAngle > m_fClosedAngle))
+    else if ((bPosOpenRotation && m_fAngle < m_fClosedAngle) || (!bPosOpenRotation && m_fAngle > m_fClosedAngle))
     {
         m_fAngle = m_fClosedAngle;
         if ((m_nDirn & DOOR_FLAG_LATCHES) && !(m_nDirn & DOOR_FLAG_KEEP_STATE) && CMaths::Abs(m_fAngVel) > DOOR_SLAM_SHUT_SPEED)

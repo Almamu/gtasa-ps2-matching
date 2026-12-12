@@ -544,7 +544,7 @@ bool CGangWars::DontCreateCivilians()
     return State != GW_INACTIVE;
 }
 
-void CGangWars::EndGangWar(const bool bMakePedsWanderAway)
+inline void CGangWars::EndGangWar(const bool bMakePedsWanderAway)
 {
     State = GW_INACTIVE;
     if (State2 != GW2_INACTIVE)
@@ -1173,7 +1173,7 @@ Int32 CGangWars::ReleasePedsInAttackWave(bool bKillAllBlips, const bool bMakePed
     return PedsReleased;
 }
 
-void CGangWars::ReleaseCarsInAttackWave()
+inline void CGangWars::ReleaseCarsInAttackWave()
 {
     CVehiclePool &pool = CPools::GetVehiclePool();
     CVehicle *pVehicle;
@@ -1189,6 +1189,9 @@ void CGangWars::ReleaseCarsInAttackWave()
     }
 }
 
+// The PS2 inlines both EndGangWar and ReleaseCarsInAttackWave here (0x00522174).
+#pragma push
+#pragma inline_depth(4)
 void CGangWars::SetGangWarsActive(bool bActive)
 {
     if (bActive != bGangWarsActive)
@@ -1205,6 +1208,7 @@ void CGangWars::SwitchGangWarsActive()
 {
     SetGangWarsActive(!bGangWarsActive);
 }
+#pragma pop
 
 bool CGangWars::GangWarGoingOn()
 {

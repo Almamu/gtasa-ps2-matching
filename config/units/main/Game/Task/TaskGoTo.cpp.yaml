@@ -60,6 +60,7 @@ matched:
 - CreateFirstSubTask__25CTaskComplexGoToAttractorFP4CPed
 - CreateFirstSubTask__27CTaskComplexFollowNodeRouteFP4CPed
 - CreateFirstSubTask__27CTaskComplexGoToPointAimingFP4CPed
+- CreateFirstSubTask__27CTaskComplexGotoDoorAndOpenFP4CPed
 - CreateFirstSubTask__28CTaskComplexFollowPointRouteFP4CPed
 - CreateFirstSubTask__28CTaskComplexWanderProstituteFP4CPed
 - CreateFirstSubTask__29CTaskComplexFollowPatrolRouteFP4CPed
@@ -238,12 +239,16 @@ constants:
   SetUpIK__25CTaskSimpleAchieveHeadingFP4CPed+0x184: 0x006255F0
   SetUpIK__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed+0x1f0: 0x00625600
   g_PedIkDiffDot: 0x006512E8
+  offsetBeforeOpen: 0x00667FD8
+  offsetFromDoorHinge: 0x00667FD4
+  offsetGoingIn: 0x00667FDC
 shared:
   '@STRING@__ct__22CTaskSimpleScratchHeadFv': 0x00650A98
   CalcBlendRatio__27CTaskComplexFollowNodeRouteFP4CPedb+0x18c: 0x006632C0
   CalcGoToTaskType__27CTaskComplexFollowNodeRouteFP4CPedi+0x16c: 0x00663698
   ControlSubTask__18CTaskComplexWanderFP4CPed+0x268: 0x0066364C
   ControlSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_FP4CPed+0x3a8: 0x006635FC
+  CreateFirstSubTask__27CTaskComplexGotoDoorAndOpenFP4CPed+0x354: 0x006634A4
   CreateFirstSubTask__28CTaskComplexFollowPointRouteFP4CPed+0xcc: 0x006633E8
   CreateSubTask__34CTaskComplexGoToPointAndStandStillCFiP4CPed+0x1f0: 0x0066347C
   LookForChatPartners__26CTaskComplexWanderStandardFP4CPed+0xc4: 0x006636CC

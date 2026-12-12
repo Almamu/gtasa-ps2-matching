@@ -817,24 +817,31 @@ uint8 CObject::SpecialEntityCalcCollisionSteps(bool &bDoPreCheckAtFullSpeed, boo
     {
         if ((fStepDistSqr = m_vecMoveSpeed.MagnitudeSqr() * CTimer::GetTimeStep() * CTimer::GetTimeStep()) >=
             GetBoundRadius() * GetBoundRadius())
-            nNumChecks = CMaths::Ceil(CMaths::Sqrt(fStepDistSqr) / GetBoundRadius());
+        {
+            fStepDist = CMaths::Sqrt(fStepDistSqr);
+            nNumChecks = CMaths::Ceil(fStepDist / GetBoundRadius());
+        }
     }
     else if (m_nPhysicalFlags.bDoorPhysics)
     {
         fStepDist = MAX(GetColModel().GetBoundBoxMax().x, GetColModel().GetBoundBoxMax().y);
         fStepDistSqr = MIN(GetColModel().GetBoundBoxMin().x, GetColModel().GetBoundBoxMin().y);
-        if (fStepDist < -fStepDistSqr)
+        if (-fStepDistSqr > fStepDist)
             fStepDist = fStepDistSqr;
 
-        if ((fStepDist = CMaths::Abs(m_vecTurnSpeed.z * fStepDist)) > 0.1f)
-            nNumChecks = CMaths::Ceil(fStepDist / 0.1f);
+        const float turnDistance = CMaths::Abs(fStepDist * GetTurnSpeed().z);
+        if (turnDistance > 0.1f)
+            nNumChecks = CMaths::Ceil(turnDistance / 0.1f);
     }
     else if (m_nPhysicalFlags.bHangingPhysics)
     {
         CVector vecSpeed = Multiply3x3(GetMatrix(), GetColModel().GetBoundBoxMin());
         vecSpeed = GetSpeed(vecSpeed);
         if ((fStepDistSqr = vecSpeed.MagnitudeSqr() * CTimer::GetTimeStep() * CTimer::GetTimeStep()) >= 0.0225f)
-            nNumChecks = CMaths::Ceil(CMaths::Sqrt(fStepDistSqr) / 0.15f);
+        {
+            fStepDist = CMaths::Sqrt(fStepDistSqr);
+            nNumChecks = CMaths::Ceil(fStepDist / 0.15f);
+        }
     }
     else if (ObjectCreatedBy != TEMP_OBJECT || m_nObjectFlags.bIsStealable)
     {
@@ -853,7 +860,10 @@ uint8 CObject::SpecialEntityCalcCollisionSteps(bool &bDoPreCheckAtFullSpeed, boo
             fStepDistSqr =
                 MAX(vecTemp.MagnitudeSqr(), vecTemp2.MagnitudeSqr()) * CTimer::GetTimeStep() * CTimer::GetTimeStep();
             if (fStepDistSqr >= 0.09f)
-                nNumChecks = CMaths::Ceil(CMaths::Sqrt(fStepDistSqr) / 0.3f);
+            {
+                fStepDist = CMaths::Sqrt(fStepDistSqr);
+                nNumChecks = CMaths::Ceil(fStepDist / 0.3f);
+            }
         }
         else if (m_nObjectFlags.bIsStealable || m_pObjectInfo->m_nCollisionSpecial == OB_COL_SMALLBOX ||
                  m_pObjectInfo->m_nCollisionSpecial == OB_COL_FENCE)
@@ -870,13 +880,19 @@ uint8 CObject::SpecialEntityCalcCollisionSteps(bool &bDoPreCheckAtFullSpeed, boo
 
             if ((fStepDistSqr = m_vecMoveSpeed.MagnitudeSqr() * CTimer::GetTimeStep() * CTimer::GetTimeStep()) >=
                 fMinDimension * fMinDimension)
-                nNumChecks = CMaths::Ceil(CMaths::Sqrt(fStepDistSqr) / fMinDimension);
+            {
+                fStepDist = CMaths::Sqrt(fStepDistSqr);
+                nNumChecks = CMaths::Ceil(fStepDist / fMinDimension);
+            }
         }
         else
         {
             fStepDistSqr = m_vecMoveSpeed.MagnitudeSqr() * CTimer::GetTimeStep() * CTimer::GetTimeStep();
             if (fStepDistSqr >= 0.09f)
-                nNumChecks = CMaths::Ceil(CMaths::Sqrt(fStepDistSqr) / 0.3f);
+            {
+                fStepDist = CMaths::Sqrt(fStepDistSqr);
+                nNumChecks = CMaths::Ceil(fStepDist / 0.3f);
+            }
         }
     }
 

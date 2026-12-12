@@ -35,11 +35,13 @@ void cTransmission::InitGearRatios()
 
     memset(m_GearRatio, 0, sizeof(m_GearRatio));
 
-    float fGearFraction = 1.0f / (float)m_nNumberOfGears;
+    uint32 numberOfGears = m_nNumberOfGears;
+    const float fTotalGearFraction = 1.0f;
+    float fGearFraction = fTotalGearFraction / numberOfGears;
 
     // libGTASA's DWARF lists it before `this`: a function-local static (L60)
     static float FIRST_GEAR_EXTRA_VEL = 0.5f;
-    float fVelocityLostToFirstGear = FIRST_GEAR_EXTRA_VEL * m_fMaxVelocity * fGearFraction;
+    float fVelocityLostToFirstGear = m_fMaxVelocity * (FIRST_GEAR_EXTRA_VEL * fGearFraction);
     float fMaxVelocityForGears = m_fMaxVelocity - fVelocityLostToFirstGear;
 
     for (uint8 i = 1; i <= m_nNumberOfGears; i++)
@@ -47,14 +49,14 @@ void cTransmission::InitGearRatios()
         pGearRatio1 = &m_GearRatio[i];
         pGearRatio0 = &m_GearRatio[i - 1];
 
-        pGearRatio1->fMaxVelocity = i * fMaxVelocityForGears * fGearFraction + fVelocityLostToFirstGear;
+        pGearRatio1->fMaxVelocity = fVelocityLostToFirstGear + fMaxVelocityForGears * (fGearFraction * i);
 
         fIntermediate = pGearRatio1->fMaxVelocity - pGearRatio0->fMaxVelocity;
 
         if (i < m_nNumberOfGears)
         {
-            m_GearRatio[i + 1].fChangeDownVelocity = pGearRatio0->fMaxVelocity + fIntermediate * CHANGE_DOWN_RATIO;
-            pGearRatio1->fChangeUpVelocity = pGearRatio0->fMaxVelocity + fIntermediate * CHANGE_UP_RATIO;
+            m_GearRatio[i + 1].fChangeDownVelocity = pGearRatio0->fMaxVelocity + CHANGE_DOWN_RATIO * fIntermediate;
+            pGearRatio1->fChangeUpVelocity = pGearRatio0->fMaxVelocity + CHANGE_UP_RATIO * fIntermediate;
         }
         else
         {
@@ -152,7 +154,7 @@ float cTransmission::CalculateDriveAcceleration(const float &fThrottleSetting, u
     }
     else
     {
-        fMult = 1.0 - (nCurrentGear - 1.0f) / (m_nNumberOfGears - 1.0f);
+        fMult = 1.0f - (nCurrentGear - 1.0f) / (m_nNumberOfGears - 1.0f);
         if (m_nFlags & HF_1GEAR_BOOST)
             fScale = 1.0f + 5.0f * fMult * fMult;
         else if (m_nFlags & HF_2GEAR_BOOST)
@@ -164,42 +166,34 @@ float cTransmission::CalculateDriveAcceleration(const float &fThrottleSetting, u
 
     fCheat = 1.0f;
     if (nFasterCheat == TRANSMISSION_CHEAT_AI)
-        fCheat = TRANSMISSION_AI_CHEAT_MULT;
+        fCheat *= TRANSMISSION_AI_CHEAT_MULT;
     else if (nFasterCheat == TRANSMISSION_CHEAT_NITROS)
-        fMult = TRANSMISSION_NITROS_MULT;
+        fMult *= TRANSMISSION_NITROS_MULT;
 
-    float fVal;
-    fAcceleration = fCheat * m_fEngineAcceleration;
-    fAcceleration *= fScale;
-    fAcceleration *= fMult;
-    fAcceleration *= 0.4f;
-    fAcceleration *= fThrottleSetting;
-    fAcceleration *= CTimer::GetTimeStep();
+    const float fScaledAcceleration = fScale * (m_fEngineAcceleration * fMult);
+    fAcceleration = fThrottleSetting * (fCheat * fScaledAcceleration / 2.5f) * CTimer::GetTimeStep();
 
     if (pEngineRevs && pEngineForce)
     {
-        float fNewRevs;
-
-        if (!nDriveWheelsOnGround)
+        if (nDriveWheelsOnGround == 0)
         {
-            fVal = CMaths::Abs(fThrottleSetting) / m_fEngineInertia * CTimer::GetTimeStep() * TRANSMISSION_FREE_ACCELERATION +
-                   *pEngineRevs;
-            *pEngineRevs = MIN(1.0f, fVal);
+            *pEngineRevs = MIN(1.0f, *pEngineRevs + TRANSMISSION_FREE_ACCELERATION * CMaths::Abs(fThrottleSetting) *
+                                                       CTimer::GetTimeStep() / m_fEngineInertia);
             *pEngineForce = 0.1f;
         }
         else
         {
-            float fTempCalc;
-
+            float fNewRevs;
+            float fVal;
             if (nCurrentGear == 0)
             {
-                fTempCalc = (1.0f - CHANGE_UP_RATIO) * (m_fMaxVelocity / m_nNumberOfGears);
-                fNewRevs = (fTempCalc - fVelocity) / (fTempCalc - m_GearRatio[nCurrentGear].fChangeDownVelocity);
+                fVal = (1.0f - CHANGE_UP_RATIO) * (m_fMaxVelocity / m_nNumberOfGears);
+                fNewRevs = (fVal - fVelocity) / (fVal - m_GearRatio[nCurrentGear].fChangeDownVelocity);
             }
             else if (nCurrentGear == 1)
             {
-                fTempCalc = (1.0f - CHANGE_UP_RATIO) * (m_fMaxVelocity / m_nNumberOfGears);
-                fNewRevs = (fVelocity + fTempCalc) / (m_GearRatio[nCurrentGear].fChangeUpVelocity + fTempCalc);
+                fVal = (1.0f - CHANGE_UP_RATIO) * (m_fMaxVelocity / m_nNumberOfGears);
+                fNewRevs = (fVelocity + fVal) / (m_GearRatio[nCurrentGear].fChangeUpVelocity + fVal);
             }
             else
             {
@@ -217,7 +211,7 @@ float cTransmission::CalculateDriveAcceleration(const float &fThrottleSetting, u
 
             fVal = CLAMP(1.0f - fVal * m_fEngineInertia, 0.1f, 1.0f);
 
-            fVal = (1.0f - TRANSMISSION_SMOOTHER_FRAC) * fVal + TRANSMISSION_SMOOTHER_FRAC * *pEngineForce;
+            fVal = TRANSMISSION_SMOOTHER_FRAC * *pEngineForce + (1.0f - TRANSMISSION_SMOOTHER_FRAC) * fVal;
 
             fAcceleration *= fVal;
 

@@ -2,6 +2,9 @@
 #include "CarFXRenderer.h"
 #include "MBR/CustomCarEnvMapPipeline.h"
 #include "../RwStuff/handy.h"
+#include "../RwStuff/TxdStore.h"
+#include <rpmatfx.h>
+#include <string.h>
 
 // The PS2's CCarFXRenderer::RegisterPlugins is this unit's (3c8cf0, which PluginAttach calls at 246660 between
 // CCustomBuildingRenderer::PluginAttach and BreakablePluginAttach): it registers the env map plugins (508120)
@@ -39,8 +42,61 @@ RwBool CVehicleRendererPS2::IsPipelineAttached(RpAtomic *pAtomic)
     return FALSE;
 }
 
-// Real name unknown (invented): the renderer's material callback (3c8de0), not written yet
-RpMaterial *VehicleRendererPS2MaterialSetupCB(RpMaterial *pMaterial, void *data);
+// The PS2 loads the carfx1 texture from the particle dictionary (0x003C8D90). Names invented.
+static RwTexture *gVehicleFxTexture;
+
+RwBool InitialiseVehicleRendererPS2Texture()
+{
+    CTxdStore::PushCurrentTxd();
+    CTxdStore::SetCurrentTxd(CTxdStore::FindTxdSlot("particle"));
+
+    RwTexture *pTexture = RwTextureRead("carfx1", NULL);
+
+    CTxdStore::PopCurrentTxd();
+    gVehicleFxTexture = pTexture;
+    return TRUE;
+}
+
+extern "C" void func_003C8FF0(RpMaterial *, RwTexture *);
+extern "C" void func_003C9000(RpMaterial *, RwTexture *);
+extern "C" RwBool func_00507F10(RpMaterial *);
+extern "C" void func_003AAEE0(RpMaterial *);
+
+// Real name unknown (invented): the PS2 vehicle renderer's material callback (0x003C8DE0).
+RpMaterial *VehicleRendererPS2MaterialSetupCB(RpMaterial *pMaterial, void *data)
+{
+    if (RpMatFXMaterialGetEffects(pMaterial) == rpMATFXEFFECTENVMAP)
+    {
+        func_003C8FF0(pMaterial, NULL);
+        func_003C9000(pMaterial, NULL);
+        if (!func_00507F10(pMaterial))
+            CVehiclePipelinePS2::CustomPipeMaterialSetup(pMaterial);
+
+        if (pMaterial->texture &&
+            (!strncmp("remap", pMaterial->texture->name, 5) || pMaterial->texture->name[0] == '#'))
+            pMaterial->texture->name[0] = '#';
+    }
+    else
+    {
+        // The PS2 checks the four paint marker colours before setting up the material (0x003C8E78).
+        if ((pMaterial->color.red == 60 && pMaterial->color.green == 255 && pMaterial->color.blue == 0) ||
+            (pMaterial->color.red == 255 && pMaterial->color.green == 0 && pMaterial->color.blue == 175) ||
+            (pMaterial->color.red == 0 && pMaterial->color.green == 255 && pMaterial->color.blue == 255) ||
+            (pMaterial->color.red == 255 && pMaterial->color.green == 0 && pMaterial->color.blue == 255))
+            func_003AAEE0(pMaterial);
+
+        if (pMaterial->texture &&
+            (!strncmp("remap", pMaterial->texture->name, 5) || pMaterial->texture->name[0] == '#'))
+        {
+            pMaterial->texture->name[0] = '#';
+            func_003AAEE0(pMaterial);
+        }
+
+        CVehiclePipelinePS2::CustomPipeMaterialSetup(pMaterial);
+    }
+
+    return pMaterial;
+}
 
 // the textures filtered linearly, the pipeline's atomic setup, then each material's (3c8fa0)
 RpAtomic *CVehicleRendererPS2::AtomicSetup(RpAtomic *pAtomic, void *data)

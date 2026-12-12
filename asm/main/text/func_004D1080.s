@@ -1555,7 +1555,7 @@ glabel func_004D1080
     /* 3D27D0 004D2650 2D280002 */  daddu      $a1, $s0, $zero
     /* 3D27D4 004D2654 6500013C */  lui        $at, %hi(D_0064BAD0)
     /* 3D27D8 004D2658 D0BA2CC4 */  lwc1       $f12, %lo(D_0064BAD0)($at)
-    /* 3D27DC 004D265C 7C8A050C */  jal        func_001629F0
+    /* 3D27DC 004D265C 7C8A050C */  jal        ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff
     /* 3D27E0 004D2660 0B006624 */   addiu     $a2, $v1, 0xB
     /* 3D27E4 004D2664 72070010 */  b          .L004D4430
     /* 3D27E8 004D2668 2D100000 */   daddu     $v0, $zero, $zero
@@ -1979,7 +1979,7 @@ glabel func_004D1080
     /* 3D2DB0 004D2C30 2D280002 */  daddu      $a1, $s0, $zero
     /* 3D2DB4 004D2C34 6500013C */  lui        $at, %hi(D_0064BAD0)
     /* 3D2DB8 004D2C38 D0BA2CC4 */  lwc1       $f12, %lo(D_0064BAD0)($at)
-    /* 3D2DBC 004D2C3C 7C8A050C */  jal        func_001629F0
+    /* 3D2DBC 004D2C3C 7C8A050C */  jal        ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff
     /* 3D2DC0 004D2C40 05006624 */   addiu     $a2, $v1, 0x5
     /* 3D2DC4 004D2C44 FA050010 */  b          .L004D4430
     /* 3D2DC8 004D2C48 2D100000 */   daddu     $v0, $zero, $zero

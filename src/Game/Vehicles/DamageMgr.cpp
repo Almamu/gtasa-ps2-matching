@@ -206,7 +206,8 @@ void CDamageManager::SetAeroplaneCompStatus(int32 CompID, uint32 Status)
 
 uint32 CDamageManager::GetAeroplaneCompStatus(int32 CompID) const
 {
-    uint8 Shift = (CompID - PLANE_STATIC_PROP) * DT_PLANE_STATUS_BITS;
+    uint8 nCompIndex = CompID - PLANE_STATIC_PROP;
+    uint8 Shift = nCompIndex * DT_PLANE_STATUS_BITS;
 
     return (m_Panels >> Shift) & DT_PLANE_STATUS_MASK;
 }
@@ -314,13 +315,13 @@ bool CDamageManager::ApplyDamage(CAutomobile *pAutomobile, tComponent Component,
         case CG_DOOR:
         case CG_BONNET:
         case CG_BOOT:
-            if (ProgressDoorDamage(ComponentNumber, pAutomobile))
+            if (ProgressDoorDamage(ComponentNumber, pAutomobile) && pAutomobile)
                 pAutomobile->SetDoorDamage((eDoors)ComponentNumber, false);
             break;
         case CG_PANEL:
             SetLightStatus((eLights)ComponentNumber, DT_LIGHT_SMASHED);
         case CG_BUMPER:
-            if (ProgressPanelDamage(ComponentNumber))
+            if (ProgressPanelDamage(ComponentNumber) && pAutomobile)
             {
                 if (ComponentGroup == CG_BUMPER)
                     pAutomobile->SetBumperDamage((ePanels)ComponentNumber, false);
