@@ -3,11 +3,17 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CameraCreate__Fiii
 - FindWeaponFireType__11CWeaponInfoFPCc
+- GameInit__Fv
 - GetHitLevel__16CTaskSimpleFightFPCc
 - GetHitSound__16CTaskSimpleFightFi
+- Init2__5CGameFPCc
 - Init3__5CGameFPCc
 - InitModelIndices__Fv
 - Init__33CLinkList_LT_P19CAnimBlendHierarchy_GT_Fi
+- Initialise3D__FPv
+- InitialiseCoreDataAfterRW__5CGameFv
+- InitialiseEssentialsAfterRW__5CGameFv
+- InitialiseRenderWare__5CGameFv
 - Initialise__11CWeaponInfoFv
 - Initialise__12CAnimManagerFv
 - Initialise__14CTempColModelsFv
@@ -23,15 +29,42 @@ matched:
 - LoadPedStats__9CPedStatsFv
 - ReadAnimAssociationDefinitions__12CAnimManagerFv
 - ReadIniFile__10CStreamingFv
+- ValidateVersion__Fv
 constants:
   FindWeaponFireType__11CWeaponInfoFPCc+0x28: 0x008A25E0
   FindWeaponFireType__11CWeaponInfoFPCc+0x48: 0x008A25F0
   FindWeaponFireType__11CWeaponInfoFPCc+0x68: 0x008A2600
   GetHitSound__16CTaskSimpleFightFi+0x8: 0x008A48C0
+  Init2__5CGameFPCc+0x4: 0x008A1CE0
+  Init2__5CGameFPCc+0xc: 0x008A1CF8
+  Init2__5CGameFPCc+0x40: 0x008A1D10
+  Init2__5CGameFPCc+0x44: 0x008A1D28
+  Init2__5CGameFPCc+0xa4: 0x008A1D40
+  Init2__5CGameFPCc+0xa8: 0x008A1D58
+  Init2__5CGameFPCc+0x100: 0x008A1D70
+  Init2__5CGameFPCc+0x104: 0x008A1D90
+  Init2__5CGameFPCc+0x130: 0x008A1DA0
+  Init2__5CGameFPCc+0x134: 0x008A1DC0
+  Init2__5CGameFPCc+0x160: 0x008A1DD0
+  Init2__5CGameFPCc+0x164: 0x008A1DF0
+  Init2__5CGameFPCc+0x188: 0x008A1E00
+  Init2__5CGameFPCc+0x18c: 0x008A1E18
+  Init2__5CGameFPCc+0x1b0: 0x008A1E30
+  Init2__5CGameFPCc+0x1b4: 0x008A1E50
+  Init2__5CGameFPCc+0x260: 0x008A1E70
+  Init2__5CGameFPCc+0x264: 0x008A1E88
+  Init2__5CGameFPCc+0x298: 0x008A1EA0
+  Init2__5CGameFPCc+0x29c: 0x008A1EC0
   Init3__5CGameFPCc+0x4: 0x008A1EE0
   Init3__5CGameFPCc+0x8: 0x008A1EF8
   Init3__5CGameFPCc+0x50: 0x008A1F10
   Init3__5CGameFPCc+0x54: 0x008A1F30
+  InitialiseCoreDataAfterRW__5CGameFv+0x48: 0x008A1B40
+  InitialiseCoreDataAfterRW__5CGameFv+0x4c: 0x008A1B60
+  InitialiseCoreDataAfterRW__5CGameFv+0x7c: 0x008A1B80
+  InitialiseCoreDataAfterRW__5CGameFv+0x80: 0x008A1B98
+  InitialiseCoreDataAfterRW__5CGameFv+0xb0: 0x008A1BB0
+  InitialiseCoreDataAfterRW__5CGameFv+0xb4: 0x008A1BD0
   Initialise__4CHudFv+0x20: 0x008A2168
   Initialise__5CFontFv+0x18: 0x008A2020
   Initialise__5CFontFv+0x15c: 0x008A2040
@@ -64,6 +97,9 @@ constants:
   ReadIniFile__10CStreamingFv+0x1f0: 0x008A24C8
   ReadIniFile__10CStreamingFv+0x218: 0x008A24D8
   ReadIniFile__10CStreamingFv+0x248: 0x008A24F0
+  ValidateVersion__Fv+0x4: 0x008A1B00
+  ValidateVersion__Fv+0x90: 0x008A1B20
+  ValidateVersion__Fv+0xd0: 0x008A1B30
   WeaponFilenames: 0x008A2130
   WeaponFilenames+0xc: 0x008A2078
   WeaponFilenames+0x10: 0x008A2088
@@ -76,10 +112,13 @@ constants:
   WeaponFilenames+0x2c: 0x008A2100
   WeaponFilenames+0x30: 0x008A2110
   WeaponFilenames+0x34: 0x008A2120
+  discDirectorySector: 0x008A4980
 shared:
   FindWeaponFireType__11CWeaponInfoFPCc+0x4: 0x0066A2F0
   FindWeaponFireType__11CWeaponInfoFPCc+0x90: 0x0066A2F8
   FindWeaponFireType__11CWeaponInfoFPCc+0xb0: 0x0066A300
+  GameInit__Fv+0x108: 0x0066A138
+  GameInit__Fv+0x228: 0x0066A13C
   Initialise__12CAnimManagerFv+0x34: 0x0066A2A0
   Initialise__4CHudFv+0x4: 0x0066A230
   Initialise__5CFontFv+0x4: 0x0066A150
@@ -138,6 +177,7 @@ shared:
   ReadIniFile__10CStreamingFv+0x68: 0x0066A2BC
   ReadIniFile__10CStreamingFv+0x78: 0x0066A2C0
   ReadIniFile__10CStreamingFv+0x1d0: 0x0066A2C8
+  ValidateVersion__Fv+0x14: 0x0066A140
   WeaponFilenames+0x0: 0x0066A218
   WeaponFilenames+0x4: 0x0066A220
   WeaponFilenames+0x8: 0x0066A228

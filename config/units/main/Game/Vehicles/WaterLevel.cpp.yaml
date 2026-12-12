@@ -8,6 +8,7 @@ matched:
 - AddWaveToResult__11CWaterLevelFffPfffP7CVector
 - AddWaveToResult__11CWaterLevelFiiPfff
 - BlockHit__11CWaterLevelFii
+- CalculateWavesOnlyForCoordinate__11CWaterLevelFiiffPf
 - CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy
 - FillQuadsAndTrianglesList__11CWaterLevelFv
 - FindNearestWaterAndItsFlow__11CWaterLevelFv
@@ -36,6 +37,8 @@ constants:
   CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy+0x118: 0x0064BD90
   HandleBeachToysStuff__11CWaterLevelFv+0x44: 0x0066B4E4
   HandleBeachToysStuff__11CWaterLevelFv+0x58: 0x0069EA38
+  MultX: 0x005F8C50
+  MultY: 0x005F8C70
   WaterLevelInitialise__11CWaterLevelFv+0xa8: 0x005F8AF0
   WaterLevelInitialise__11CWaterLevelFv+0xc0: 0x005F8B00
   WaterLevelInitialise__11CWaterLevelFv+0xd8: 0x00664F98

@@ -2325,7 +2325,7 @@ Int8 CRunningScript::ProcessCommands2000To2099(Int32 CurrCommand)
         {
             pObj->m_vecMoveSpeed.z = 1.0f;
         }
-        MarkSurroundingEntitiesForCollisionWithTrain(CVector(NewX, NewY, NewZ), 25.0f, pObj, false);
+        MarkSurroundingEntitiesForCollisionWithTrain(CVector(NewX, NewY, NewZ), 25.0f, pObj);
         pObj->Teleport(CVector(NewX, NewY, NewZ), false);
         CTheScripts::ClearSpaceForMissionEntity(CVector(NewX, NewY, NewZ), pObj);
         return 0;

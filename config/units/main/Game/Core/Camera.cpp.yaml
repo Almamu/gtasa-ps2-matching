@@ -74,6 +74,7 @@ matched:
 - KeepTrackOfTheSpeed__4CCamFRC7CVectorRC7CVectorRC7CVectorRCfRCfRCf
 - LerpFOV__7CCameraFfffb
 - LookBehind__4CCamFv
+- LookRight__4CCamFb
 - MakeAngleLessThan180__FRf
 - ProcessArrestCamOne__4CCamFv
 - ProcessDWBustedCam1__4CCamFP4CPedb
@@ -117,9 +118,11 @@ matched:
 - Process_DW_PlaneCam3__4CCamFb
 - Process_DW_PlaneSpotterCam__4CCamFb
 - Process_Fixed__4CCamFRC7CVectorfff
+- Process_Rocket__4CCamFRC7CVectorfffb
 - Process_SpecialFixedForSyphon__4CCamFRC7CVectorfff
 - Process_WheelCam__4CCamFRC7CVectorfff
 - Process__11CHandShakerFf
+- Process__4CCamFv
 - Process__8CIdleCamFv
 - RandomiseABit__16CHeliCamSettingsFv
 - RenderMotionBlur__7CCameraFv
@@ -307,6 +310,8 @@ constants:
   LookBehind__4CCamFv+0x784: 0x005F9538
   LookBehind__4CCamFv+0x7f8: 0x005F9548
   LookBehind__4CCamFv+0x810: 0x005F9558
+  LookRight__4CCamFb+0x534: 0x00665300
+  LookRight__4CCamFb+0x8d4: 0x00663C54
   MakeAngleLessThan180__FRf+0x48: 0x00663B0C
   ProcessArrestCamOne__4CCamFv+0x2cc: 0x00665468
   ProcessDWBustedCam1__4CCamFP4CPedb+0xe0: 0x0066B7B4
@@ -454,12 +459,20 @@ constants:
   Process_DW_PlaneSpotterCam__4CCamFb+0x5b0: 0x0066B874
   Process_DW_PlaneSpotterCam__4CCamFb+0x5bc: 0x00665658
   Process_DW_PlaneSpotterCam__4CCamFb+0x5c8: 0x0066B870
+  Process_Rocket__4CCamFRC7CVectorfffb+0x90: 0x0066B79C
+  Process_Rocket__4CCamFRC7CVectorfffb+0x94: 0x0066B7A0
+  Process_Rocket__4CCamFRC7CVectorfffb+0x98: 0x0066B7A4
+  Process_Rocket__4CCamFRC7CVectorfffb+0x1bc: 0x00663B5C
+  Process_Rocket__4CCamFRC7CVectorfffb+0x268: 0x00663B28
+  Process_Rocket__4CCamFRC7CVectorfffb+0x280: 0x00663B80
+  Process_Rocket__4CCamFRC7CVectorfffb+0x5a4: 0x00665424
   Process_WheelCam__4CCamFRC7CVectorfff+0x38: 0x00663AF0
   Process_WheelCam__4CCamFRC7CVectorfff+0x124: 0x00663AF4
   Process_WheelCam__4CCamFRC7CVectorfff+0x288: 0x00663AF8
   Process_WheelCam__4CCamFRC7CVectorfff+0x594: 0x00665430
   Process_WheelCam__4CCamFRC7CVectorfff+0x5b8: 0x00665434
   Process_WheelCam__4CCamFRC7CVectorfff+0xbac: 0x00663AFC
+  Process__4CCamFv+0x360: 0x00663B4C
   RotCamIfInFrontCar__4CCamFRC7CVectorf+0xbc: 0x00663C08
   RotCamIfInFrontCar__4CCamFRC7CVectorf+0x100: 0x00663C10
   SetColVarsVehicle__7CCameraFii+0x14: 0x0064CCB0
@@ -476,6 +489,7 @@ constants:
   StartTransition__7CCameraFs+0xa1c: 0x00665540
   UpdateTargetEntity__7CCameraFv+0x5c: 0x00665544
   bDidWeProcessAnyCinemaCam: 0x0066B704
+  fSpeedVarSmoothing: 0x00663B48
   gDuckBugFixLo: 0x00665594
   gDuckBugFixMed: 0x00665598
   gLastCamMode: 0x006652B8
@@ -490,9 +504,13 @@ constants:
   gPS2CamRaise: 0x006653E4
   gTimeDWBustedCamStarted: 0x0066B7B0
   nCarCamStartMode: 0x006654A8
+  vecPedPosEst: 0x006FF460
+  vecPedPosTrend: 0x006FF470
 shared:
   CamControl__7CCameraFv+0x3d18: 0x006637E0
   Fade__7CCameraFfs+0x40: 0x00663848
+  LookRight__4CCamFb+0x4dc: 0x0066397C
+  LookRight__4CCamFb+0x4f8: 0x00663B84
 copies:
   AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf:
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
@@ -515,6 +533,8 @@ copies:
   LookBehind__4CCamFv:
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f4: 0x00663C4C
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f8: 0x00663C50
+  LookRight__4CCamFb:
+    CamControl__7CCameraFv+0x15bc: 0x00663BD0
   MakeAngleLessThan180__FRf:
     AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x48c: 0x00663BA8
     CamControl__7CCameraFv+0x3d88: 0x00663C30
@@ -555,6 +575,10 @@ copies:
     Process_Cam_TwoPlayer__4CCamFv:0x618: 0x00663BE8
   Process_Fixed__4CCamFRC7CVectorfff:
     CamControl__7CCameraFv+0x15bc: 0x00663BD0
+  Process_Rocket__4CCamFRC7CVectorfffb:
+    CamControl__7CCameraFv+0x3d88: 0x00663B6C
+    MakeAngleLessThan180__FRf+0x48: 0x00663B78
+    Process_Rocket__4CCamFRC7CVectorfffb:0x258: 0x00663B7C
   RandomiseABit__16CHeliCamSettingsFv:
     ProcessShake__7CCameraFf+0xcc: 0x00663B1C
   RotCamIfInFrontCar__4CCamFRC7CVectorf:

@@ -15,6 +15,7 @@ matched:
 - RegisterWithPhysicalEntity__8CAESoundFP7CEntity
 - RequestNewSound__15CAESoundManagerFP8CAESound
 - Reset__15CAESoundManagerFv
+- Service__15CAESoundManagerFv
 - SetIndividualEnvironment__8CAESoundFUsUs
 - SetPosition__8CAESoundF7CVector
 - StopSoundAndForget__8CAESoundFv
@@ -23,3 +24,5 @@ matched:
 - __as__8CAESoundFR8CAESound
 - __ct__8CAESoundFv
 - __dt__8CAESoundFv
+constants:
+  AE_SLOW_MO_FREQ_SCALING_FACTOR: 0x006689B0

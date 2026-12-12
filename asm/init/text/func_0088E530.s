@@ -37,7 +37,7 @@ glabel func_0088E530
     /* C0C 0088E58C 01006334 */  ori        $v1, $v1, 0x1
     /* C10 0088E590 0110013C */  lui        $at, (0x10010000 >> 16)
     /* C14 0088E594 20E023AC */  sw         $v1, -0x1FE0($at)
-    /* C18 0088E598 0098090C */  jal        func_00266000
+    /* C18 0088E598 0098090C */  jal        Initialise__6CPoolsFv
     /* C1C 0088E59C 0000A2AC */   sw        $v0, 0x0($a1)
     /* C20 0088E5A0 C47F090C */  jal        InitMatrixArray__10CPlaceableFv
     /* C24 0088E5A4 00000000 */   nop
@@ -107,7 +107,7 @@ glabel func_0088E530
     /* D1C 0088E69C 00000000 */   nop
     /* D20 0088E6A0 CC77140C */  jal        InitAtStartOfGame__9CGangWarsFv
     /* D24 0088E6A4 00000000 */   nop
-    /* D28 0088E6A8 505A130C */  jal        func_004D6940
+    /* D28 0088E6A8 505A130C */  jal        Clear__14CConversationsFv
     /* D2C 0088E6AC 00000000 */   nop
     /* D30 0088E6B0 605F130C */  jal        Clear__25CPedToPlayerConversationsFv
     /* D34 0088E6B4 00000000 */   nop

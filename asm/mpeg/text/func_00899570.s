@@ -23,7 +23,7 @@ glabel func_00899570
     /* BC14 00899594 3000A5AF */  sw         $a1, 0x30($sp)
     /* BC18 00899598 2D200000 */  daddu      $a0, $zero, $zero
     /* BC1C 0089959C 3800B1AF */  sw         $s1, 0x38($sp)
-    /* BC20 008995A0 C8EE140C */  jal        func_0053BB20
+    /* BC20 008995A0 C8EE140C */  jal        FlushCache
     /* BC24 008995A4 3C00A0AF */   sw        $zero, 0x3C($sp)
     /* BC28 008995A8 3000A427 */  addiu      $a0, $sp, 0x30
     /* BC2C 008995AC 18EF140C */  jal        func_0053BC60

@@ -22,7 +22,7 @@ glabel RpAtomicSetGeometry
     /* 279BA4 00379A24 2D90C000 */   daddu     $s2, $a2, $zero
     /* 279BA8 00379A28 04002052 */  beql       $s1, $zero, .L00379A3C
     /* 279BAC 00379A2C 1800048E */   lw        $a0, 0x18($s0)
-    /* 279BB0 00379A30 ACF20D0C */  jal        func_0037CAB0
+    /* 279BB0 00379A30 ACF20D0C */  jal        RpGeometryAddRef
     /* 279BB4 00379A34 2D202002 */   daddu     $a0, $s1, $zero
     /* 279BB8 00379A38 1800048E */  lw         $a0, 0x18($s0)
   .L00379A3C:

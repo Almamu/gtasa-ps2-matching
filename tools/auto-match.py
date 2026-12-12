@@ -80,6 +80,25 @@ def select_target(target: str) -> None:
         SLOT = (img.vram, img.vram + len(img.data) + img.bss_size)
 
 
+def overlay_providers() -> dict[tuple[str, int], set[str]]:
+    """The overlay targets that define each named function in the shared slot."""
+    providers = collections.defaultdict(set)
+    for target, config in build.TARGETS.items():
+        if target == "main":
+            continue
+        starts = build.asm_objects(config)
+        for name, addr in build.symbol_addresses(config).items():
+            if starts.get(addr, (None, None))[1] == ".text" and not AUTO_NAME.match(name):
+                providers[name, addr].add(target)
+    return providers
+
+
+def overlay_alias(providers: dict[tuple[str, int], set[str]], name: str, existing: str, addr: int) -> bool:
+    """Both names refer to functions independently established in different overlays."""
+    first, second = providers.get((name, addr)), providers.get((existing, addr))
+    return bool(first and second and first.isdisjoint(second))
+
+
 def is_overlay(src: str) -> bool:
     return src.endswith("_overlay.cpp")
 
@@ -312,6 +331,7 @@ class Game:
         seen = set() if seen is None else seen
         self.reached = seen  # the static functions it calls, in turn (theirs placed with its constants)
         out, consts = {}, {}
+        paired_lows = set()
         for n, (i, kind, sym) in enumerate(relocs):
             local = sym.startswith("@") or binding.get(sym) == "l"
             if sym.startswith(".") or (local and sym not in data_syms and sym not in funcs):
@@ -341,21 +361,35 @@ class Game:
             value &= 0xFFFFFFFF
             target = consts if local else out
             if target.get(sym, value) != value:
-                # the same literal loaded from two addresses in one function (the game kept two copies): this load
-                # gets a copy of its own (`copies:`, keyed constant:function:offset)
-                if local and sym.startswith("@") and kind in ("R_MIPS_LITERAL", "R_MIPS_GPREL16") and name:
-                    consts[f"{sym}:{name}:{4 * i:x}"] = value
-                    continue
+                # The game's copies of one literal may be addressed by a single GP-relative relocation or
+                # a HI16/LO16 pair. Record each relocation that must be retargeted to the copy.
+                if local and sym.startswith("@") and name:
+                    if kind in ("R_MIPS_LITERAL", "R_MIPS_GPREL16"):
+                        consts[f"{sym}:{name}:{4 * i:x}"] = value
+                        continue
+                    if (kind == "R_MIPS_HI16" and lo > i and (sym, lo) not in paired_lows and sym in data_syms and
+                            not (data_relocs or {}).get(sym) and
+                            (words[lo][0] >> 21) & 31 == (comp >> 16) & 31):
+                        consts[f"{sym}:{name}:{4 * i:x}"] = value
+                        consts[f"{sym}:{name}:{4 * lo:x}"] = value
+                        paired_lows.add((sym, lo))
+                        continue
                 self.why = f'{sym}: used at two addresses'
                 return None
+            if kind == "R_MIPS_HI16":
+                paired_lows.add((sym, lo))
             target[sym] = value
         # every %lo and %hi has to agree with the address: a %lo's low half is the address's plus our addend's, and a
         # %hi's is the high half of that with the %lo using its register (a member at another offset shows here)
         values = {**out, **consts}
+
+        def value_at(sym: str, i: int) -> int:
+            return consts.get(f"{sym}:{name}:{4 * i:x}", values[sym])
+
         for n, (i, kind, sym) in enumerate(relocs):
             if kind != "R_MIPS_LO16" or sym not in values:
                 continue
-            if (values[sym] + sext16(words[i][0] & 0xFFFF)) & 0xFFFF != self.word(addr + 4 * i) & 0xFFFF:
+            if (value_at(sym, i) + sext16(words[i][0] & 0xFFFF)) & 0xFFFF != self.word(addr + 4 * i) & 0xFFFF:
                 self.why = f'{sym}: a %lo at +0x{4 * i:x} for another address'
                 return None
         for n, (i, kind, sym) in enumerate(relocs):
@@ -366,7 +400,7 @@ class Game:
                        (words[j][0] >> 21) & 31 == rt), None)
             if lo is None:
                 continue
-            full = values[sym] + ((words[i][0] & 0xFFFF) << 16) + sext16(words[lo][0] & 0xFFFF)
+            full = value_at(sym, i) + ((words[i][0] & 0xFFFF) << 16) + sext16(words[lo][0] & 0xFFFF)
             if ((full + 0x8000) >> 16) & 0xFFFF != self.word(addr + 4 * i) & 0xFFFF:
                 self.why = f'{sym}: a %hi at +0x{4 * i:x} for another address'
                 return None
@@ -460,6 +494,7 @@ def main() -> None:
                                      if not main_target or not is_overlay(str(p)))
     sources = [str(Path(s).resolve().relative_to(ROOT)) for s in sources]
     game = Game()
+    providers = overlay_providers() if main_target else {}
     if args.fresh:
         for n, a in read_auto_names().items():
             if game.known.get(n) == a and not any(n in other for other in other_names()):
@@ -718,10 +753,18 @@ def main() -> None:
             # the Metrowerks linker folds identical functions into one copy (every CPool<...>::Flush is
             # 0x301870): a function whose address another name already has is an alias of it, which
             # config/symbol_aliases.auto.txt gives the linker (splat takes one name an address)
-            def folded(n: str, a: int) -> bool:
-                return (TEXT[0] <= a < TEXT[1] or by_addr.get(a) in LINKER_NAMES) and names.get(n, game.known.get(n, aliases.get(n, a))) == a and \
-                    by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a])
-            if folded(name, addr):
+            def linked_alias(n: str, a: int) -> bool:
+                existing = by_addr.get(a)
+                if existing is None or existing == n or AUTO_NAME.match(existing):
+                    return False
+                if names.get(n, game.known.get(n, aliases.get(n, a))) != a:
+                    return False
+                if TEXT[0] <= a < TEXT[1] or existing in LINKER_NAMES:
+                    return True
+                # The same entry offset can have a different name in each overlay. Main must link
+                # both call names, while splat still needs a single label for the shared address.
+                return overlay_alias(providers, n, existing, a)
+            if linked_alias(name, addr):
                 aliases[name] = addr
                 skip("identical code another function places (an alias of it)", src, name, by_addr[addr])
                 continue
@@ -734,7 +777,7 @@ def main() -> None:
                                               if names.get(n, game.known.get(n, aliases.get(n, a))) != a
                                               else f"{by_addr.get(a)}")
                      for n, a in proposed.items()
-                     if not folded(n, a) and (names.get(n, a) != a or game.known.get(n, a) != a or
+                     if not linked_alias(n, a) and (names.get(n, a) != a or game.known.get(n, a) != a or
                                               aliases.get(n, a) != a or
                                               (by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a])))]
             # an overlay's own copy of an inline function main has: one address, which no other name has
@@ -751,7 +794,7 @@ def main() -> None:
                     own_placed[n] = a
                 by_addr[a] = own_name(n)
             for n, a in proposed.items():
-                if folded(n, a):
+                if linked_alias(n, a):
                     aliases[n] = a
                     continue
                 names[n] = a
@@ -764,8 +807,10 @@ def main() -> None:
             if second:
                 copies[name] = second
                 # the static functions it calls use the same copies (their constants resolved with its own)
-                for st in statics:
-                    copies.setdefault(st, {}).update({c: a for c, a in second.items() if ":" not in c})
+                inherited_copies = {c: a for c, a in second.items() if ":" not in c}
+                if inherited_copies:
+                    for st in statics:
+                        copies.setdefault(st, {}).update(inherited_copies)
             if lent:
                 borrows[name] = lent
                 for st in statics:  # (as its copies, the static functions it calls use these too)

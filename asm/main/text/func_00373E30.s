@@ -300,7 +300,7 @@ glabel func_00373E30
   .L00374248:
     /* 2743C8 00374248 2D20C002 */  daddu      $a0, $s6, $zero
   .L0037424C:
-    /* 2743CC 0037424C EED10D0C */  jal        func_003747B8
+    /* 2743CC 0037424C EED10D0C */  jal        RpSkinGeometrySetSkin
     /* 2743D0 00374250 2D280002 */   daddu     $a1, $s0, $zero
     /* 2743D4 00374254 08000010 */  b          .L00374278
     /* 2743D8 00374258 2D10A002 */   daddu     $v0, $s5, $zero

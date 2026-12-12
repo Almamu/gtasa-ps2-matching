@@ -83,6 +83,7 @@ void CLoadMonitor::EndFrame()
             movevec = ped->m_vecMoveSpeed;
             movevec *= TIMER_STEPS_PER_SECOND;
         }
+        // TODO(#325): Magnitude uses the shared PS2 accumulator and square-root implementations.
         movespeed = movevec.Magnitude();
         m_iCyclesThisFrame[eMoveSpeed] = movespeed;
     }
@@ -152,14 +153,16 @@ void CLoadMonitor::EndFrame()
                 m_fSmoothedValues[t] = 0.0f;
             }
 
-            // PC tests eMoveSpeed first and loads each arm's value at its own constant offset, so the two types are
-            // separate branches here (Android's single `t != 2 && t != 3` test, a switch or `||` don't give that).
+            // Only the two processor timings are measured in cycles. Read the smoothed value before querying the timer.
             if (t == eMoveSpeed)
                 val = m_fSmoothedValues[t];
             else if (t == eNumStreamingRequests)
                 val = m_fSmoothedValues[t];
             else
-                val = m_fSmoothedValues[t] / CTimer::GetCyclesPerMillisecond();
+            {
+                float smoothed = m_fSmoothedValues[t];
+                val = smoothed / CTimer::GetCyclesPerMillisecond();
+            }
 
             normalized = val / m_fPeakLevels[t];
 

@@ -116,7 +116,7 @@ glabel func_00375218
     /* 275530 003753B0 2D282002 */   daddu     $a1, $s1, $zero
     /* 275534 003753B4 05004010 */  beqz       $v0, .L003753CC
     /* 275538 003753B8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 27553C 003753BC EED10D0C */  jal        func_003747B8
+    /* 27553C 003753BC EED10D0C */  jal        RpSkinGeometrySetSkin
     /* 275540 003753C0 2D282002 */   daddu     $a1, $s1, $zero
     /* 275544 003753C4 02000010 */  b          .L003753D0
     /* 275548 003753C8 2D104002 */   daddu     $v0, $s2, $zero

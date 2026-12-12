@@ -1,6 +1,10 @@
 src: src/Game/ModelInfo/ModelInfoAccel.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- Begin__21CModelInfoAcceleratorFPc
+- End__21CModelInfoAcceleratorFPc
 - GetEntry__21CModelInfoAcceleratorFPP14CBaseModelInfoPiPc
 - GetNextModelInfoId__21CModelInfoAcceleratorFv
 - __dt__21CModelInfoAcceleratorFv
+constants:
+  Begin__21CModelInfoAcceleratorFPc+0x2c: 0x006687F8

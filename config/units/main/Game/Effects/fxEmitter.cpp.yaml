@@ -8,6 +8,7 @@ matched:
 - Init__11FxEmitter_cFP10FxPrimBP_cP10FxSystem_c
 - IsFxInfoPresent__13FxEmitterBP_cFi
 - Reset__11FxEmitter_cFv
+- RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df
 - RotateVecIntoVec__FP5RwV3dP5RwV3dP5RwV3d
 - UpdateParticle__13FxEmitterBP_cFfP14FxEmitterPrt_c
 - Update__11FxEmitter_cFff

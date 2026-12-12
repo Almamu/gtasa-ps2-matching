@@ -74,7 +74,7 @@ typedef struct
 
 void MatchAllModelStrings();
 
-const char *GetFilename(const char *pPath)
+inline const char *GetFilename(const char *pPath)
 {
     const char *pLastSlash = strrchr(pPath, '\\');
     // the rows can't tell this `else return pPath;` from an else-less return after a blank line (sel2)
@@ -84,11 +84,12 @@ const char *GetFilename(const char *pPath)
         return pPath;
 }
 
-void LoadingScreenLoadingFile(const char *pFilename)
-{
-    sprintf(gString, "Loading %s", GetFilename(pFilename));
-    LoadingScreen("Loading the Game", gString, NULL);
-}
+// The PS2 has a separate format string and title at each loading-screen call.
+#define LoadingScreenLoadingFile(filename) \
+    do { \
+        sprintf(gString, "Loading %s", GetFilename(filename)); \
+        LoadingScreen("Loading the Game", gString, NULL); \
+    } while (false)
 
 void PrintGapsInModelInfoArray()
 {
@@ -638,7 +639,7 @@ int32 CFileLoader::LoadAnimatedClumpObject(const char *pLine)
     return id;
 }
 
-int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
+inline int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
 {
     char *PathName[21];  // the DWARF's type: an array of pointers, used as the name's (large enough) buffer
     int32 nPathIndex;
@@ -647,7 +648,7 @@ int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
     return nPathIndex;
 }
 
-void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
+inline void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, width, density;
@@ -668,7 +669,7 @@ void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
                                   0);
 }
 
-void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
+inline void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, islandWidth, density;
@@ -1114,8 +1115,9 @@ static void AddBuildingInstancesToWorld(uint32 extra)
         pEntity = gpLoadedBuildings[i];
         if (pEntity->GetLodIndex() != -1)
         {
-            pEntity->SetLod(gpLoadedBuildings[pEntity->GetLodIndex()]);
-            pEntity->GetLod()->AddLodChild();
+            pLod = gpLoadedBuildings[pEntity->GetLodIndex()];
+            pEntity->SetLod(pLod);
+            pLod->AddLodChild();
         }
         else
             pEntity->SetLod(NULL);
@@ -1185,7 +1187,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fElasticity = 0.1f;
     // floats with half of it under water, as object.dat's percentage column works it out below
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fBuoyancyConstant =
-        OBJECT_INFINITE_MASS * PHYSICAL_GRAVITY * (100.0f / 50.0f);
+        ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fMass * PHYSICAL_GRAVITY * (100.0f / 50.0f);
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fUprootLimit = 0.0f;
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fCollisionDamageMultiplier = 1.0f;
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_nCollisionDamageEffect = 0;
@@ -1213,7 +1215,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
 
     int32 nObjectIndex = NUM_BUILTIN_OBJECT_INFOS;
 
-    for (pLine = CFileLoader::LoadLine(fid); pLine; pLine = CFileLoader::LoadLine(fid))
+    while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
     {
         if (*pLine == ';' || *pLine == '\0')
             continue;
@@ -1246,7 +1248,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
             ms_aObjectInfo[nObjectIndex].m_pFxSysBP = g_fxMan.FindFxSystemBP(fxName);
 
         ms_aObjectInfo[nObjectIndex].m_fBuoyancyConstant =
-            ms_aObjectInfo[nObjectIndex].m_fMass * (100.0f / fPercentSubmerged) * PHYSICAL_GRAVITY;
+            ms_aObjectInfo[nObjectIndex].m_fMass * PHYSICAL_GRAVITY * (100.0f / fPercentSubmerged);
         ms_aObjectInfo[nObjectIndex].m_nCollisionDamageEffect = Num1;
         ms_aObjectInfo[nObjectIndex].m_nCollisionSpecial = Num2;
         ms_aObjectInfo[nObjectIndex].m_CamAvoidThis = CamAvoid;
@@ -2015,7 +2017,7 @@ void CFileLoader::LoadScene(const char *pFilename)
 
     gNumLoadedBuildings = 0;
 
-    id = CFileMgr::OpenFile(pFilename, "rb");
+    id = CFileMgr::OpenFile(pFilename, "r");
 
     while ((pLine = LoadLine(id)) != NULL)
     {
@@ -2116,14 +2118,11 @@ void CFileLoader::LoadScene(const char *pFilename)
                     LoadTimeCyclesModifier(pLine);
                     break;
                 }
-
-                // "path" sections aren't read here: the first line of one ends the file. Android has a
-                // `case LOADING_IGNORE: goto done;` (its own note calls the goto a reconstruction), which puts the case
-                // in the jump table. PC's table starts at LOADING_INSTANCES (5b8916) and tests IGNORE here (5b8a09),
-                // so PC's code rules that form out (RV)
-                if (status == LOADING_IGNORE)
-                    break;
             }
+
+            // The first content line of a path section ends scene loading.
+            if (status == LOADING_IGNORE)
+                break;
         }
     }
 
@@ -2423,7 +2422,7 @@ void CVehicleModelInfo::LoadVehicleUpgrades()
     for (i = 0; i < 4; i++)
         ms_numWheelUpgrades[i] = 0;
 
-    for (pLine = CFileLoader::LoadLine(fd); pLine; pLine = CFileLoader::LoadLine(fd))
+    while ((pLine = CFileLoader::LoadLine(fd)) != NULL)
     {
         if (*pLine == '#' || *pLine == '\0')
             continue;
@@ -2449,10 +2448,9 @@ void CVehicleModelInfo::LoadVehicleUpgrades()
                 if (pToken)
                 {
                     int32 index = -1;
-                    CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(pToken, &index);
-
                     i = 0;
-                    for (pToken = strtok(NULL, whitespace); pToken; pToken = strtok(NULL, whitespace))
+                    CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(pToken, &index);
+                    while ((pToken = strtok(NULL, whitespace)) != NULL)
                     {
                         CAtomicModelInfo *pUpgradeInfo = (CAtomicModelInfo *)CModelInfo::GetModelInfo(pToken, &index);
                         pUpgradeInfo->SetupVehicleUpgradeFlags(pToken);
@@ -2489,7 +2487,7 @@ void CVehicleModelInfo::LoadVehicleUpgrades()
                 int32 index = -1;
                 sscanf(pLine, "%d", &wheelClass);
                 strtok(pLine, whitespace);
-                for (pToken = strtok(NULL, whitespace); pToken; pToken = strtok(NULL, whitespace))
+                while ((pToken = strtok(NULL, whitespace)) != NULL)
                 {
                     CAtomicModelInfo *pWheelInfo = (CAtomicModelInfo *)CModelInfo::GetModelInfo(pToken, &index);
                     pWheelInfo->SetupVehicleUpgradeFlags(pToken);
@@ -2762,21 +2760,22 @@ void CStreaming::Init2()
     ms_bIsInitialised = true;
 }
 
+extern RwRaster *GetRasterTex0(RwRaster *raster, uint32 *high, uint32 *low);
+extern RwRaster *SetRasterTex0(RwRaster *raster, uint32 high, uint32 low);
+
 void CVehicleModelInfo::SetupCommonData()
 {
     LoadVehicleColours();
-    CLoadingScreen::NewChunkLoaded();
 
     LoadVehicleUpgrades();
-    CLoadingScreen::NewChunkLoaded();
 
     LoadEnvironmentMaps();
-    CLoadingScreen::NewChunkLoaded();
 
+    CMemoryMgr::PushMemId(15);
     int32 txdSlot = CTxdStore::FindTxdSlot("vehicle");
     if (txdSlot == -1)
         txdSlot = CTxdStore::AddTxdSlot("vehicle");
-    CTxdStore::LoadTxd(txdSlot, "MODELS\\GENERIC\\VEHICLE.TXD");
+    CTxdStore::LoadTxd(txdSlot, "MODELS/GENERIC/VEHICLE.TXD");
     CTxdStore::AddRef(txdSlot);
 
     if (txdSlot != -1)
@@ -2784,7 +2783,13 @@ void CVehicleModelInfo::SetupCommonData()
     ms_pLightsTexture = RwTexDictionaryFindNamedTexture(vehicleTxd, "vehiclelights128");
     ms_pLightsOnTexture = RwTexDictionaryFindNamedTexture(vehicleTxd, "vehiclelightson128");
 
-    CLoadingScreen::NewChunkLoaded();
+    uint32 tex0High, tex0Low;
+    GetRasterTex0(RwTextureGetRaster(ms_pLightsOnTexture), &tex0High, &tex0Low);
+    // Set the low bits of the GS texture base pointer for the lights-on raster.
+    tex0Low &= ~0x18;
+    tex0Low |= 8;
+    SetRasterTex0(RwTextureGetRaster(ms_pLightsOnTexture), tex0High, tex0Low);
+    CMemoryMgr::PopMemId();
 
     CVehicleStructure::m_pInfoPool = new CPool<CVehicleStructure, CVehicleStructure>(NUM_VEHICLE_STRUCTURES, "VehicleStruct");
 
@@ -2888,11 +2893,13 @@ void CFileLoader::LoadLevel(const char *pDatFilename)
 
         if (!strncmp("TEXDICTION", pLine, 10))
         {
+            CMemoryMgr::PushMemId(15);
             strcpy(filename, pLine + 11);
             LoadingScreenLoadingFile(filename);
             pTxd = LoadTexDictionary(filename);
             AddTexDictionaries(pCurrentTxd, pTxd);
             RwTexDictionaryDestroy(pTxd);
+            CMemoryMgr::PopMemId();
         }
         else if (!strncmp("IMG", pLine, 3))
         {
@@ -2931,17 +2938,20 @@ void CFileLoader::LoadLevel(const char *pDatFilename)
 
             strcpy(filename, pLine + 4);
 
-            if (!startedLoadingIPLs)
+            if (startedLoadingIPLs == false)
             {
                 LoadingScreenLoadingFile("Object Data");
+                CMemoryMgr::PushMemId(2);
                 CObjectData::Initialise("DATA\\OBJECT.DAT", false);
                 LoadingScreenLoadingFile("Setup vehicle info data");
                 CVehicleModelInfo::SetupCommonData();
                 LoadingScreenLoadingFile("Streaming Init");
                 CStreaming::Init();
-                CLoadingScreen::NewChunkLoaded();
+                CMemoryMgr::PopMemId();
+                CMemoryMgr::PushMemId(16);
                 LoadingScreenLoadingFile("Collision");
                 CColStore::LoadAllBoundingBoxes();
+                CMemoryMgr::PopMemId();
 
                 for (int32 i = 0; i < NUM_MODEL_INFOS; i++)
                 {
@@ -2953,8 +2963,10 @@ void CFileLoader::LoadLevel(const char *pDatFilename)
                 startedLoadingIPLs = true;
             }
 
+            CMemoryMgr::PushMemId(2);
             LoadingScreenLoadingFile(filename);
             LoadScene(filename);
+            CMemoryMgr::PopMemId();
         }
         else if (!strncmp("SPLASH", pLine, 6))
         {

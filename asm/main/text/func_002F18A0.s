@@ -16,7 +16,7 @@ glabel func_002F18A0
     /* 1F1A2C 002F18AC 2000B17F */  sq         $s1, 0x20($sp)
     /* 1F1A30 002F18B0 1000B07F */  sq         $s0, 0x10($sp)
     /* 1F1A34 002F18B4 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1F1A38 002F18B8 580C81C7 */  lwc1       $f1, %gp_rel(D_0066BE48)($gp)
+    /* 1F1A38 002F18B8 580C81C7 */  lwc1       $f1, %gp_rel(Foggyness_SF__8CWeather)($gp)
     /* 1F1A3C 002F18BC 32000146 */  c.eq.s     $f0, $f1
     /* 1F1A40 002F18C0 2F010145 */  bc1t       .L002F1D80
     /* 1F1A44 002F18C4 7000013C */   lui       $at, %hi(D_006FE644)

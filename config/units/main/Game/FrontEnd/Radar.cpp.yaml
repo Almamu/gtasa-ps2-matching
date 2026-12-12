@@ -53,6 +53,7 @@ matched:
 - StreamRadarSections__6CRadarFii
 - TransformRadarPointToScreenSpace__6CRadarFR9CVector2DRC9CVector2D
 - TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
+- __ct__11sRadarTraceFv
 constants:
   COLMISSIONMARKER: 0x0064D0B0
   DisplayThisBlip__6CRadarFiSc+0xb8: 0x0064D2A0

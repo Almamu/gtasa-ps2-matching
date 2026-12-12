@@ -95,8 +95,8 @@ RpMaterial *CustomBuildingGetMaterialEffectsCB(RpMaterial *pMaterial, void *pDat
 // whether the geometry being set up has normals (0x66C630). Name invented
 bool gbCustomBuildingGeometryHasNormals;
 
-extern "C" RpMaterial *func_0058AE90(RpMaterial *pMaterial);
-extern "C" RpMaterial *func_0058BC80(RpMaterial *pMaterial);
+RpMaterial *BuildingDNUVAMaterialSetPipeline(RpMaterial *pMaterial);
+RpMaterial *BuildingUVAMaterialSetPipeline(RpMaterial *pMaterial);
 extern "C" void func_0052AC90(RpMaterial *pMaterial, RwTexture *pTexture);
 extern "C" RwTexture *func_0052AD40(RpMaterial *pMaterial);
 extern "C" RpMaterial *func_0052AD70(RpMaterial *pMaterial);
@@ -112,9 +112,9 @@ RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData)
     if (hasUVTransform)
     {
         if (useDayNightPipeline)
-            func_0058AE90(pMaterial);
+            BuildingDNUVAMaterialSetPipeline(pMaterial);
         else
-            func_0058BC80(pMaterial);
+            BuildingUVAMaterialSetPipeline(pMaterial);
     }
     else
     {
@@ -222,6 +222,11 @@ RwBool CCustomBuildingRenderer::IsCBPCMaterialPipelineAttached(RpMaterial *pMate
     }
 
     return FALSE;
+}
+
+RwRGBA *CCustomBuildingRenderer::CreateExtraVertColourPtr(RpGeometry *pGeometry)
+{
+    return CCustomBuildingDNPipeline::CreateExtraVertColourPtr(pGeometry);
 }
 
 void UpdateBuildingAmbientColours();

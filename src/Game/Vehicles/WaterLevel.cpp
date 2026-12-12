@@ -1657,15 +1657,20 @@ void CWaterLevel::CalculateWavesForCoordinate(Int32 X, Int32 Y, float BigWavesAm
     *pResultHighLight = CWeather::SunGlare * CLAMP(*pResultHighLight * Val1 - Val2, 0.0f, 0.99f);
 }
 
+// The PS2 converts the nonnegative wave phase to an unsigned table index (0x00183DA0).
+static inline float LookupWaterWaveSine(float angle)
+{
+    const UInt32 index = angle * SIN_TABLE_SIZE / TWOPI;
+    return CMaths::ms_SinTable[index & (SIN_TABLE_SIZE - 1)];
+}
+
 void CWaterLevel::CalculateWavesOnlyForCoordinate(Int32 X, Int32 Y, float BigWavesAmpl, float SmallWavesAmpl,
                                                   float *pResultHeight)
 {
     float Mult, ArgToSinus;
 
-    if (X < 0)
-        X = -X;
-    if (Y < 0)
-        Y = -Y;
+    X = X < 0 ? -X : X;
+    Y = Y < 0 ? -Y : Y;
 
     Mult = MultX[(X / 2) & 7] * MultY[(Y / 2) & 7];
 
@@ -1674,17 +1679,17 @@ void CWaterLevel::CalculateWavesOnlyForCoordinate(Int32 X, Int32 Y, float BigWav
     ArgToSinus = ((CTimer::GetTimeInMilliseconds() - m_nWaterTimeOffset) % WATER_BIG_WAVES_PERIOD) *
                      (TWOPI / WATER_BIG_WAVES_PERIOD_F) +
                  X * (TWOPI / WATER_BIG_WAVES_LENGTH) + Y * (TWOPI / WATER_BIG_WAVES_LENGTH);
-    *pResultHeight += Mult * BigWavesMult * BigWavesAmpl * CMaths::SinTabel(ArgToSinus);
+    *pResultHeight += BigWavesAmpl * (BigWavesMult * Mult) * LookupWaterWaveSine(ArgToSinus);
 
     ArgToSinus = ((CTimer::GetTimeInMilliseconds() - m_nWaterTimeOffset) % WATER_SMALL_WAVES1_PERIOD) *
                      (TWOPI / WATER_SMALL_WAVES1_PERIOD_F) +
                  X * (TWOPI / WATER_SMALL_WAVES1_LENGTH_X) + Y * (TWOPI / WATER_SMALL_WAVES1_LENGTH_Y);
-    *pResultHeight += Mult * SmallWavesMult1 * SmallWavesAmpl * CMaths::SinTabel(ArgToSinus);
+    *pResultHeight += SmallWavesMult1 * Mult * SmallWavesAmpl * LookupWaterWaveSine(ArgToSinus);
 
     ArgToSinus =
         ((CTimer::GetTimeInMilliseconds() - m_nWaterTimeOffset) % WATER_SMALL_WAVES2_PERIOD) *
             (TWOPI / WATER_SMALL_WAVES2_PERIOD_F) + Y * (TWOPI / WATER_SMALL_WAVES2_LENGTH);
-    *pResultHeight += Mult * SmallWavesMult2 * SmallWavesAmpl * CMaths::SinTabel(ArgToSinus);
+    *pResultHeight += SmallWavesAmpl * (SmallWavesMult2 * Mult) * LookupWaterWaveSine(ArgToSinus);
 }
 
 // PC draws the second layer too, and counts the vertices from 1

@@ -13,19 +13,19 @@ glabel func_0065A710
     /* 55A890 0065A710 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 55A894 0065A714 8500043C */  lui        $a0, %hi(ms_userLists__18CScripted2dEffects)
     /* 55A898 0065A718 4A00053C */  lui        $a1, %hi(__ct__15CEffectUserListFv)
-    /* 55A89C 0065A71C 4A00063C */  lui        $a2, %hi(func_004A3E20)
+    /* 55A89C 0065A71C 4A00063C */  lui        $a2, %hi(__dt__15CEffectUserListFv)
     /* 55A8A0 0065A720 0000BFFF */  sd         $ra, 0x0($sp)
     /* 55A8A4 0065A724 20D68424 */  addiu      $a0, $a0, %lo(ms_userLists__18CScripted2dEffects)
     /* 55A8A8 0065A728 703EA524 */  addiu      $a1, $a1, %lo(__ct__15CEffectUserListFv)
-    /* 55A8AC 0065A72C 203EC624 */  addiu      $a2, $a2, %lo(func_004A3E20)
+    /* 55A8AC 0065A72C 203EC624 */  addiu      $a2, $a2, %lo(__dt__15CEffectUserListFv)
     /* 55A8B0 0065A730 24000724 */  addiu      $a3, $zero, 0x24
     /* 55A8B4 0065A734 1859150C */  jal        __construct_array
     /* 55A8B8 0065A738 40000824 */   addiu     $t0, $zero, 0x40
     /* 55A8BC 0065A73C 8500043C */  lui        $a0, %hi(ms_effects__18CScripted2dEffects)
-    /* 55A8C0 0065A740 4A00053C */  lui        $a1, %hi(func_004A3E10)
+    /* 55A8C0 0065A740 4A00053C */  lui        $a1, %hi(__ct__9C2dEffectFv)
     /* 55A8C4 0065A744 40000724 */  addiu      $a3, $zero, 0x40
     /* 55A8C8 0065A748 20DF8424 */  addiu      $a0, $a0, %lo(ms_effects__18CScripted2dEffects)
-    /* 55A8CC 0065A74C 103EA524 */  addiu      $a1, $a1, %lo(func_004A3E10)
+    /* 55A8CC 0065A74C 103EA524 */  addiu      $a1, $a1, %lo(__ct__9C2dEffectFv)
     /* 55A8D0 0065A750 2D300000 */  daddu      $a2, $zero, $zero
     /* 55A8D4 0065A754 1859150C */  jal        __construct_array
     /* 55A8D8 0065A758 2D40E000 */   daddu     $t0, $a3, $zero

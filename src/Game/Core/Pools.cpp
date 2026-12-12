@@ -14,6 +14,7 @@
 #include "../Objects/CutsceneObject.h"
 #include "../Peds/PedIntelligence.h"
 #include "../Peds/copped.h"
+#include "../RwStuff/MemoryMgr.h"
 #include "../Task/Task.h"
 #include "../Vehicles/Heli.h"
 
@@ -43,10 +44,22 @@ CTaskAllocatorPool *CPools::ms_pTaskAllocatorPool = NULL;
 CPedIntelligencePool *CPools::ms_pPedIntelligencePool = NULL;
 CPedAttractorPool *CPools::ms_pPedAttractorPool = NULL;
 
-// In Android's order: with Initialise first, cl writes the CPool copies class by class in Initialise's order, as the
-// original's object has them (54f6d0-54ff10, 550180-550ef0)
+inline void PushMemId(int32 id)
+{
+    CMemoryMgr::PushMemId(id);
+}
+
+inline void PopMemId()
+{
+    CMemoryMgr::PopMemId();
+}
+
+// Pool allocations use memory ID 5 (0x266008).
+#pragma push
+#pragma optimize_for_size on
 void CPools::Initialise()
 {
+    PushMemId(5);
     ms_pPtrNodeSingleLinkPool = new CPtrNodeSingleLinkPool(NUM_PTRNODE_SINGLES, "PtrNode Single");
     ms_pPtrNodeDoubleLinkPool = new CPtrNodeDoubleLinkPool(NUM_PTRNODE_DOUBLES, "PtrNode Double");
     ms_pEntryInfoNodePool = new CEntryInfoNodePool(NUM_ENTRYINFONODES, "EntryInfoNode");
@@ -62,10 +75,10 @@ void CPools::Initialise()
     ms_pPatrolRoutePool = new CPatrolRoutePool(NUM_PATROLROUTES, "PatrolRoute");
     ms_pNodeRoutePool = new CNodeRoutePool(NUM_NODEROUTES, "NodeRoute");
     ms_pTaskAllocatorPool = new CTaskAllocatorPool(NUM_TASKALLOCATORS, "TaskAllocator");
-    ms_pPedIntelligencePool = new CPedIntelligencePool(NUM_PEDINTELLIGENCES, "PedIntelligence");
-    ms_pPedAttractorPool = new CPedAttractorPool(NUM_PEDATTRACTORS, "PedAttractors");
+    PopMemId();
 }
 
+#pragma pop
 void CPools::ShutDown()
 {
     int32 spaces = ms_pPtrNodeSingleLinkPool->GetNoOfUsedSpaces();
@@ -206,3 +219,6 @@ Int32 CPools::CheckBuildingAtomics()
 // The task and event pools' GetNoOfUsedSpaces (266fd0, 267170) are compiled for size: Metrowerks emits template
 // instances at the file's end, with the pragmas in force there
 #pragma optimize_for_size on
+
+// CEscalator::Update's free-space query calls this object-pool instantiation (0x2665C0).
+template class CPool<CObject, CCutsceneObject>;

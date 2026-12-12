@@ -27,7 +27,6 @@
 #include "../Peds/PedType.h"
 #include "../Peds/PopCycle.h"
 #include "../Pipes/CarFXRenderer.h"
-#include "../Pipes/CustomBuildingRenderer.h"
 #include "../Pipes/PC_GrassRenderer.h"
 #include "../Ragdoll/BoneNode.h"
 #include "../Ragdoll/IKChain.h"
@@ -125,6 +124,7 @@
 #include "../Weapons/WeaponEffects.h"
 #include "../Maths/Maths.h"
 #include "FileMgr.h"
+#include "../IOP/cdstream/CdStream.h"
 #include "../Renderer/sprite2d.h"
 #include "../Peds/PlayerPed.h"
 #include <new>
@@ -180,17 +180,91 @@ extern bool gPlayerPedVisible;
 
 RwBool Initialise3D(void *param)
 {
+    CMemoryMgr::PushMemId(21);
     if (RsRwInitialize(param))
     {
+        CMemoryMgr::PopMemId();
         return CGame::InitialiseRenderWare();
     }
+    CMemoryMgr::PopMemId();
     return FALSE;
+}
+
+extern "C" int DelayThread(int usec);
+extern "C" void SyncDCache(void *start, void *end);
+void AddDiscDirectoryToFileTable(const char *pDirectory, int32 sector, int32 numSectors, int32 layerStart);
+
+static const int DISC_DIRECTORY_CHANNEL = 4;
+static uint8 discDirectorySector[CDSTREAM_SECTOR_SIZE] __attribute__((aligned(64)));
+
+struct sceCdCLOCK
+{
+    uint8 stat;
+    uint8 second;
+    uint8 minute;
+    uint8 hour;
+    uint8 pad;
+    uint8 day;
+    uint8 month;
+    uint8 year;
+};
+
+extern "C" int sceCdReadClock(sceCdCLOCK *pClock);
+extern "C" int AddIntcHandler(int cause, int (*pHandler)(int), int next);
+int VBlankCounterHandler(int cause);  // 0x002456F0, name invented
+
+static const int DISC_VOLUME_DESCRIPTOR_SECTOR = 16;
+static const int DISC_ROOT_DIRECTORY_OFFSET = 156;
+static const int INTC_VBLANK_S = 2;
+
+inline void ReadDiscRootDirectory(int32 volumeSector, int32 &rootSector, int32 &rootSize)
+{
+    SyncDCache(discDirectorySector, discDirectorySector + sizeof(discDirectorySector));
+    int status = CdStreamRead(DISC_DIRECTORY_CHANNEL, discDirectorySector, volumeSector, 1);
+    while (CdStreamSync(DISC_DIRECTORY_CHANNEL) || !status)
+    {
+        DelayThread(1000);
+        status = CdStreamRead(DISC_DIRECTORY_CHANNEL, discDirectorySector, volumeSector, 1);
+    }
+
+    rootSector = discDirectorySector[DISC_ROOT_DIRECTORY_OFFSET + 2]
+        + (discDirectorySector[DISC_ROOT_DIRECTORY_OFFSET + 3] << 8)
+        + (discDirectorySector[DISC_ROOT_DIRECTORY_OFFSET + 4] << 16)
+        + (discDirectorySector[DISC_ROOT_DIRECTORY_OFFSET + 5] << 24);
+    rootSize = discDirectorySector[DISC_ROOT_DIRECTORY_OFFSET + 10]
+        + (discDirectorySector[DISC_ROOT_DIRECTORY_OFFSET + 11] << 8)
+        + (discDirectorySector[DISC_ROOT_DIRECTORY_OFFSET + 12] << 16)
+        + (discDirectorySector[DISC_ROOT_DIRECTORY_OFFSET + 13] << 24);
 }
 
 void GameInit()
 {
-    Initialise3D(NULL);
-    CGeneral::SetRandomSeed(RsTimer());
+    int32 rootSector;
+    int32 rootSize;
+    ReadDiscRootDirectory(DISC_VOLUME_DESCRIPTOR_SECTOR, rootSector, rootSize);
+    AddDiscDirectoryToFileTable("", rootSector, (rootSize + CDSTREAM_SECTOR_SIZE - 1) / CDSTREAM_SECTOR_SIZE, 0);
+    if (CFileMgr::IsDVDDualLayer())
+    {
+        ReadDiscRootDirectory(CFileMgr::GetDVDLayer1Start() + DISC_VOLUME_DESCRIPTOR_SECTOR, rootSector, rootSize);
+        AddDiscDirectoryToFileTable("", rootSector, (rootSize + CDSTREAM_SECTOR_SIZE - 1) / CDSTREAM_SECTOR_SIZE,
+            CFileMgr::GetDVDLayer1Start());
+    }
+
+    CMemoryMgr::PushMemId(21);
+    if (RsRwInitialize(NULL))
+    {
+        CMemoryMgr::PopMemId();
+        CGame::InitialiseRenderWare();
+    }
+    else
+    {
+        CMemoryMgr::PopMemId();
+    }
+
+    sceCdCLOCK clock;
+    sceCdReadClock(&clock);
+    srand(clock.second + (clock.minute + clock.day) * 3600);
+    AddIntcHandler(INTC_VBLANK_S, VBlankCounterHandler, 0);
 }
 // peds.col's hidden version string: one character every VERSION_CHAR_SPACING bytes from that offset, each stored
 // VERSION_CHAR_KEY higher, "grandtheftauto3" then the version name. Real names unknown: Android has the literals
@@ -201,26 +275,26 @@ void GameInit()
 void ValidateVersion()
 {
     char buffer[VERSION_MAX_CHARS];
-    // the DWARF's local (Init_overlay.cpp:466)
-    const char *pGta3 = "grandtheftauto3";
-    s_native id = CFileMgr::OpenFile("models\\coll\\peds.col", "rb");
+    s_native id = CFileMgr::OpenFile("models\\coll\\peds.col", "r");
     int32 i = 0;
 
     if (id != -1)
     {
         CFileMgr::Seek(id, VERSION_CHAR_SPACING, 0);
 
-        while (i < VERSION_MAX_CHARS)
+        char *pCharacter = buffer;
+        do
         {
-            CFileMgr::Read(id, &buffer[i], 1);
-            buffer[i] -= VERSION_CHAR_KEY;
-            if (buffer[i] == 0)
+            CFileMgr::Read(id, pCharacter, 1);
+            *pCharacter -= VERSION_CHAR_KEY;
+            if (*pCharacter == 0)
                 break;
+            pCharacter++;
             i++;
             CFileMgr::Seek(id, VERSION_CHAR_SPACING - 1, 1);
-        }
+        } while (i < VERSION_MAX_CHARS);
 
-        if (strncmp(buffer, pGta3, VERSION_PREFIX_LENGTH) == 0)
+        if (strncmp(buffer, "grandtheftauto3", VERSION_PREFIX_LENGTH) == 0)
         {
             strncpy(version_name, &buffer[VERSION_PREFIX_LENGTH], sizeof(version_name));
             CFileMgr::CloseFile(id);
@@ -235,17 +309,27 @@ void ValidateVersion()
 
 // (the PC's D3DDeviceRestoreCallback, chained to RenderWare's Direct3D device restore, is gone: Direct3D only)
 
+extern "C" RwBool RpSkySelectTrueTSClipper(RwBool enabled);
+extern "C" RwBool SetPipelineClippingEnabled(RwBool enabled);  // 0x0035AF50, name invented
+RwBool InitialiseDefaultAtomicPipelines();  // 0x0088ECD0, name invented
+
 bool CGame::InitialiseRenderWare()
 {
     RwBBox bbox;
 
     ValidateVersion();
-    D3DPoolsInitialise();
 
     CTxdStore::Initialise();
     CVisibilityPlugins::Initialise();
 
-    Scene.camera = CameraCreate(RsGlobal.screenWidth, RsGlobal.screenHeight, TRUE);
+    RpSkySelectTrueTSClipper(TRUE);
+    SetPipelineClippingEnabled(TRUE);
+
+    CMemoryMgr::PushMemId(30);
+    InitialiseDefaultAtomicPipelines();
+    CMemoryMgr::PopMemId();
+
+    Scene.camera = CameraCreate(DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT, TRUE);
     if (Scene.camera == NULL)
         return false;
 
@@ -274,15 +358,13 @@ bool CGame::InitialiseRenderWare()
 
     CreateDebugFont();
 
+    CMemoryMgr::PushMemId(15);
     CFont::Initialise();
     CHud::Initialise();
 
-    CPlayerSkin::Initialise();
+    CMemoryMgr::PopMemId();
 
     CPostEffects::Initialise();
-
-    m_pWorkingMatrix1 = RwMatrixCreate();
-    m_pWorkingMatrix2 = RwMatrixCreate();
 
     return true;
 }
@@ -294,21 +376,34 @@ bool DoHaspChecks()
     return true;
 }
 
+bool InitialiseAtomicMaterialPipelines();  // 0x00898DF0, name invented
+bool InitialiseImmediateMode3DPipelines();  // 0x0089DF50, name invented
+bool RegisterBuildingPipelines();  // 0x0089E4B0, name invented
+
 bool CGame::InitialiseEssentialsAfterRW()
 {
     TheText.Load(false);
 
-    if (!CCarFXRenderer::Initialise())
+    CMemoryMgr::PushMemId(30);
+    if (!InitialiseAtomicMaterialPipelines())
+        return false;
+    if (!InitialiseImmediateMode3DPipelines())
+        return false;
+    if (!CVehicleRendererPS2::Initialise())
         return false;
     if (!CGrassRenderer::Initialise())
         return false;
-    if (!CCustomBuildingRenderer::Initialise())
+    if (!RegisterBuildingPipelines())
         return false;
+    if (!CCarFXRenderer::Initialise())
+        return false;
+    CMemoryMgr::PopMemId();
 
     CTimer::Initialise();
     return true;
 }
 
+// TODO(#461): Recover the PS2 DMA wait at 0x0088E660–0x0088E694 before matching Init1.
 bool CGame::Init1(const char *pDatFile)
 {
     CMaths::InitMathsTables();
@@ -408,21 +503,28 @@ bool CGame::InitialiseCoreDataAfterRW()
     mod_HandlingManager.Initialise();
     g_surfaceInfos.Init();
     CPedStats::Initialise();
-    CTimeCycle::Initialise(false);
+    CTimeCycle::Initialise(true);
     CPopCycle::Initialise();
     CVehicleRecording::InitAtStartOfGame();
 
-    if (!AudioEngine.Initialise())
-        return false;
-    if (!g_breakMan.Init())
-        return false;
-    if (!g_boneNodeMan.Init())
-        return false;
-    // the original returns true only when the IK chain manager fails to initialise
-    if (!g_ikChainMan.Init())
-        return true;
+    LoadingScreen("Loading the Game", "Initialising audio", NULL);
+    CMemoryMgr::PushMemId(31);
+    AudioEngine.Initialise();
+    CMemoryMgr::PopMemId();
 
-    return false;
+    LoadingScreen("Loading the Game", "Fx System", NULL);
+    CMemoryMgr::PushMemId(23);
+    g_fx.Init();
+    CMemoryMgr::PopMemId();
+
+    LoadingScreen("Loading the Game", "Breakable Objects", NULL);
+    CMemoryMgr::PushMemId(25);
+    g_breakMan.Init();
+    CMemoryMgr::PopMemId();
+
+    g_boneNodeMan.Init();
+    g_ikChainMan.Init();
+    return true;
 }
 
 void ReadPlayerCoordsFile()
@@ -447,22 +549,27 @@ void ReadPlayerCoordsFile()
     }
 }
 
+RwBool InitialiseVehicleRendererPS2Texture();
+void EmptyStreamingFunction0();
+
 bool CGame::Init2(const char *pDatFile)
 {
     LoadingScreen("Loading the Game", "Add Particles", NULL);
 
-    CTheZones::PostZoneCreation();
+    CTheZones::CheckZonesForOverlap();
     CEntryExitManager::PostEntryExitsCreation();
+    CMemoryMgr::PopMemId();
 
     LoadingScreen("Loading the Game", "Setup paths", NULL);
 
+    CMemoryMgr::PushMemId(29);
     ThePaths.PreparePathData();
+    CMemoryMgr::PopMemId();
 
     for (Int32 C = 0; C < WORLD_MAX_PLAYERS; C++)
     {
         CWorld::Players[C].Clear();
     }
-    CWorld::Players[0].LoadPlayerSkin();
 
     TestModelIndices();
 
@@ -470,6 +577,7 @@ bool CGame::Init2(const char *pDatFile)
 
     CClothes::Init();
     CWaterLevel::WaterLevelInitialise();
+    InitialiseVehicleRendererPS2Texture();
 
     CDraw::SetFOV(INITIAL_FOV);
     CDraw::SetLODDistance(INITIAL_LOD_DISTANCE);
@@ -478,12 +586,14 @@ bool CGame::Init2(const char *pDatFile)
         return false;
 
     LoadingScreen("Loading the Game", "Setup streaming", NULL);
-    CStreaming::LoadInitialVehicles();
+    EmptyStreamingFunction0();
     CStreaming::LoadInitialPeds();
     CStreaming::LoadAllRequestedModels(false);
 
     LoadingScreen("Loading the Game", "Load animations", NULL);
+    CMemoryMgr::PushMemId(3);
     CAnimManager::LoadAnimFiles();
+    CMemoryMgr::PopMemId();
 
     LoadingScreen("Loading the Game", "Setup streaming", NULL);
     CStreaming::LoadInitialWeapons();
@@ -520,9 +630,11 @@ bool CGame::Init2(const char *pDatFile)
 
     LoadingScreen("Loading the Game", "Load scripts", NULL);
 
+    CMemoryMgr::PushMemId(19);
     CTheScripts::Init();
 
     CGangs::Initialise();
+    CMemoryMgr::PopMemId();
 
     LoadingScreen("Loading the Game", "Setup game variables", NULL);
 

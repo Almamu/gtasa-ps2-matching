@@ -67,7 +67,7 @@ glabel func_00895638
     /* 7D84 00895704 FAFF4004 */  bltz       $v0, .L008956F0
     /* 7D88 00895708 00000000 */   nop
     /* 7D8C 0089570C 2D200000 */  daddu      $a0, $zero, $zero
-    /* 7D90 00895710 C8EE140C */  jal        func_0053BB20
+    /* 7D90 00895710 C8EE140C */  jal        FlushCache
     /* 7D94 00895714 FF0F113C */   lui       $s1, (0xFFFFFFF >> 16)
     /* 7D98 00895718 FFFF3136 */  ori        $s1, $s1, (0xFFFFFFF & 0xFFFF)
     /* 7D9C 0089571C 18000324 */  addiu      $v1, $zero, 0x18

@@ -8,6 +8,7 @@ matched:
 - EmptyMainFunction2__Fv
 - IdleThread__FPv
 - InitialiseMemoryCard__Fv
+- InitialisePlatform__Fv
 - LoadGameIopModules__Fv
 - LoadIopModules__Fv
 - LoadingScreen__FPCcPCcPCc

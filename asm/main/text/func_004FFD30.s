@@ -46,7 +46,7 @@ glabel func_004FFD30
     /* 3FFF2C 004FFDAC 00000000 */  nop
   .L004FFDB0:
     /* 3FFF30 004FFDB0 4000038E */  lw         $v1, 0x40($s0)
-    /* 3FFF34 004FFDB4 CC09828F */  lw         $v0, %gp_rel(D_0066BBBC)($gp)
+    /* 3FFF34 004FFDB4 CC09828F */  lw         $v0, %gp_rel(ms_pLightsTexture__17CVehicleModelInfo)($gp)
     /* 3FFF38 004FFDB8 27006214 */  bne        $v1, $v0, .L004FFE58
     /* 3FFF3C 004FFDBC FFAF0234 */   ori       $v0, $zero, 0xAFFF
     /* 3FFF40 004FFDC0 0300A214 */  bne        $a1, $v0, .L004FFDD0
@@ -85,7 +85,7 @@ glabel func_004FFD30
     /* 3FFFB4 004FFE34 00004290 */  lbu        $v0, 0x0($v0)
     /* 3FFFB8 004FFE38 2D004010 */  beqz       $v0, .L004FFEF0
     /* 3FFFBC 004FFE3C 00000000 */   nop
-    /* 3FFFC0 004FFE40 D009838F */  lw         $v1, %gp_rel(D_0066BBC0)($gp)
+    /* 3FFFC0 004FFE40 D009838F */  lw         $v1, %gp_rel(ms_pLightsOnTexture__17CVehicleModelInfo)($gp)
     /* 3FFFC4 004FFE44 6000023C */  lui        $v0, %hi(D_005FBCF0)
     /* 3FFFC8 004FFE48 F0BC4224 */  addiu      $v0, $v0, %lo(D_005FBCF0)
     /* 3FFFCC 004FFE4C 400003AE */  sw         $v1, 0x40($s0)
@@ -146,7 +146,7 @@ glabel func_004FFD30
     /* 400090 004FFF10 2D280000 */   daddu     $a1, $zero, $zero
     /* 400094 004FFF14 0000248E */  lw         $a0, 0x0($s1)
     /* 400098 004FFF18 5C00A527 */  addiu      $a1, $sp, 0x5C
-    /* 40009C 004FFF1C F8A50D0C */  jal        func_003697E0
+    /* 40009C 004FFF1C F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
     /* 4000A0 004FFF20 5800A627 */   addiu     $a2, $sp, 0x58
     /* 4000A4 004FFF24 5C00A39F */  lwu        $v1, 0x5C($sp)
     /* 4000A8 004FFF28 5800A29F */  lwu        $v0, 0x58($sp)

@@ -464,7 +464,7 @@ void CWeather::Init()
 void CWeather::Update()
 {
     float NewInterpolationValue;
-    float DesiredRain, DesiredSandstorm, NewWindyness, OldWindyness;
+    float DesiredRain, DesiredSandstorm, OldWindyness, NewWindyness;
 
     if (!(CTimer::m_FrameCounter & WEATHER_REGION_FRAME_MASK))
         UpdateWeatherRegion(NULL);
@@ -608,10 +608,10 @@ void CWeather::Update()
     if (!IsSunny(NewWeatherType) && !IsExtraSunny(NewWeatherType))
         CloudCoverage += InterpolationValue;
 
-    if (OldWeatherType == WEATHER_FOGGY_SF || OldWeatherType == WEATHER_SANDSTORM_DESERT)
-        Foggyness = 1.0f - InterpolationValue;
-    else
+    if (OldWeatherType != WEATHER_FOGGY_SF && OldWeatherType != WEATHER_SANDSTORM_DESERT)
         Foggyness = 0.0f;
+    else
+        Foggyness = 1.0f - InterpolationValue;
     if (NewWeatherType == WEATHER_FOGGY_SF || NewWeatherType == WEATHER_SANDSTORM_DESERT)
         Foggyness += InterpolationValue;
 
@@ -632,16 +632,20 @@ void CWeather::Update()
     if (IsExtraSunny(NewWeatherType))
         ExtraSunnyness += InterpolationValue;
 
-    if (IsCloudy(OldWeatherType) && IsSunny(NewWeatherType) && InterpolationValue < 0.5f &&
-        CClock::GetGameClockHours() > 6 && CClock::GetGameClockHours() < 21)
-        Rainbow = 1.0f - ABS(InterpolationValue - 0.25f) * 4.0f;
+    if (IsCloudy(OldWeatherType) && IsSunny(NewWeatherType))
+    {
+        if (InterpolationValue < 0.5f && CClock::GetGameClockHours() > 6 && CClock::GetGameClockHours() < 21)
+            Rainbow = 1.0f - ABS(InterpolationValue - 0.25f) * 4.0f;
+        else
+            Rainbow = 0.0f;
+    }
     else
         Rainbow = 0.0f;
 
-    if (IsExtraSunny(OldWeatherType) || IsSunny(OldWeatherType))
-        SunGlare = 1.0f - InterpolationValue;
-    else
+    if (!IsExtraSunny(OldWeatherType) && !IsSunny(OldWeatherType))
         SunGlare = 0.0f;
+    else
+        SunGlare = 1.0f - InterpolationValue;
     if (IsExtraSunny(NewWeatherType) || IsSunny(NewWeatherType))
         SunGlare += InterpolationValue;
 
@@ -660,10 +664,10 @@ void CWeather::Update()
     Int32 hhw03 = WEATHER_EXTRASUNNY_VEGAS;
     Int32 hhw04 = WEATHER_EXTRASUNNY_LA;
 
-    if (OldWeatherType == hhw01 || OldWeatherType == hhw02 || OldWeatherType == hhw03 || OldWeatherType == hhw04)
-        HeatHaze = 1.0f - InterpolationValue;
-    else
+    if (OldWeatherType != hhw01 && OldWeatherType != hhw02 && OldWeatherType != hhw03 && OldWeatherType != hhw04)
         HeatHaze = 0.0f;
+    else
+        HeatHaze = 1.0f - InterpolationValue;
     if (NewWeatherType == hhw01 || NewWeatherType == hhw02 || NewWeatherType == hhw03 || NewWeatherType == hhw04)
         HeatHaze += InterpolationValue;
 
@@ -845,11 +849,11 @@ void CWeather::Update()
     if ((IsSunny(NewWeatherType) || IsExtraSunny(NewWeatherType)) && CGame::currArea == AREA_MAIN_MAP &&
         !CCutsceneMgr::IsCutsceneRunning())
     {
-        if (EVERY_N_FRAMES(8) && bPlayerInAir)
-            FindPlayerPed();
+        // Retail checks the ground and climbing cases separately (0x002BDCA0-0x002BDCEC).
+        if (EVERY_N_FRAMES(8) && (!bPlayerInAir || (bPlayerInAir && FindPlayerPed()->GetPosition().z < 7.5f)) &&
+            CClock::GetGameClockHours() > 6 && CClock::GetGameClockHours() < 18)
+            AddStreamAfterRain();
     }
-
-    AddHeatHaze();
 
     UpdateInTunnelness();
 
@@ -947,8 +951,7 @@ void CWeather::AddSandStormParticles()
         Pos.y += CGeneral::GetRandomNumberInRange(-20.0f, 20.0f);
         Pos.z += CGeneral::GetRandomNumberInRange(-2.0f, 5.0f);
 
-        CVector vel;
-        vel = WindDir * 25.0f;
+        CVector vel = 25.0f * WindDir;
 
         g_fx.m_fxSysSand2->AddParticle(&Pos, &vel, 0.0f, &fxMults, FX_NO_ZROT, FX_LIGHT_MULT_FULL,
                                        FX_LIGHT_MULT_LIMIT, 0);
@@ -998,10 +1001,10 @@ void CWeather::AddRain()
 
     if (Rain > 0.1f || rainAlpha != 0.0f)
     {
-        // RV: libGTASA declares unused CRGBA dummyCol (DWARF line 1208); declared, it calls PC's out-of-line
-        // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it
-        const int32 NumOfRainDrop = Rain * 5.0f;
-        const float range = MAX(40.0f, Rain * 10.0f);
+        // Retail clears the unused color declared in libGTASA (0x002BE430-0x002BE454).
+        RwRGBA dummyCol = {0, 0, 0, 0};
+        const int32 NumOfRainDrop = 5.0f * Rain;
+        const float range = MAX(40.0f, 10.0f * Rain);
         const int32 Splash_Num = 15 + (int32)(CWeather::Rain * 2.0f);
         Int32 i, j;
         Int16 Random;
@@ -1021,7 +1024,7 @@ void CWeather::AddRain()
             if (Random & 1)
                 Angle = (CGeneral::GetRandomNumber() & 255) * (6.28f / 256.0f);
             else
-                Angle = ((Random & 255) - 128) * 0.00625f + TheCamera.Orientation;
+                Angle = TheCamera.Orientation + 0.00625f * ((Random & 255) - 128);
 
             Pos.x = TheCamera.GetPosition().x + Distance * CMaths::Sin(Angle);
             Pos.y = TheCamera.GetPosition().y + Distance * CMaths::Cos(Angle);
@@ -1062,7 +1065,6 @@ void CWeather::AddRain()
 
             FxPrtMult_c fxMults(0.9f, 0.9f, 1.0f, rainAlpha, 1.0f, 0.0f, 0.2f);
 
-            CVector vel;
             CVector RoughPos;
             RoughPos = TheCamera.GetPosition();
             RoughPos.x += TheCamera.GetMatrix().GetForward().x * 10.0f;
@@ -1073,7 +1075,7 @@ void CWeather::AddRain()
             Pos.y += CGeneral::GetRandomNumberInRange(-20.0f, 20.0f);
             Pos.z += CGeneral::GetRandomNumberInRange(-2.0f, 5.0f);
 
-            vel = WindDir * 15.0f;
+            CVector vel = 15.0f * WindDir;
 
             g_fx.m_fxSysSand2->AddParticle(&Pos, &vel, 0.0f, &fxMults, FX_NO_ZROT, FX_LIGHT_MULT_FULL,
                                            FX_LIGHT_MULT_LIMIT, 0);

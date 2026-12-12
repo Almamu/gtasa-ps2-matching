@@ -177,7 +177,7 @@ glabel func_00247050
     /* 147444 002472C4 00000000 */  nop
   .L002472C8:
     /* 147448 002472C8 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 14744C 002472CC 3804160C */  jal        func_005810E0
+    /* 14744C 002472CC 3804160C */  jal        DisplayRadioStationName__12CAudioEngineFv
     /* 147450 002472D0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 147454 002472D4 24C00A0C */  jal        Draw__4CHudFv
     /* 147458 002472D8 00000000 */   nop
