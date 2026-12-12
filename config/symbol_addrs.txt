@@ -15,6 +15,10 @@ exit = 0x0054BAD0; // type:func
 // The cover check at 0x0040DDBC calls this helper.
 DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; // type:func
 
+// The cover and scripted-task array initializers call these element lifetime functions.
+__ct__11CCoverPointFv = 0x0050DC20; // type:func
+__dt__26CPedScriptedTaskRecordDataFv = 0x0048E480; // type:func
+
 _fbss = 0x0066B280;
 _end = 0x008A5200; // absolute:True
 _args = 0x0066CEC0;
