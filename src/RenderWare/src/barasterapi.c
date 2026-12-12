@@ -6,7 +6,8 @@ enum
     rwMEMHINTDUR_EVENT = 0x30000,
     rwID_RASTERMODULE = 0x407,
     E_RW_RASTERSTACKEMPTY = 0x15,
-    rwRASTERLOCKMIPLEVELSHIFT = 8
+    rwRASTERLOCKMIPLEVELSHIFT = 8,
+    rwRASTERPALETTELOCKED = 0x18
 };
 
 extern RwPluginRegistry rasterTKList;
@@ -237,4 +238,27 @@ void RwRasterSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPreal
 {
     _rwRasterFreeListBlockSize = blockSize;
     _rwRasterFreeListPreallocBlocks = numBlocksToPrealloc;
+}
+
+RwRaster *RwRasterUnlockPalette(RwRaster *raster)
+{
+    RwStandardFunc RasterUnlockPaletteFunc = RWSRCGLOBAL(stdFunc[rwSTANDARDRASTERUNLOCKPALETTE]);
+
+    RasterUnlockPaletteFunc(NULL, raster, 0);
+
+    raster->privateFlags &= ~rwRASTERPALETTELOCKED;
+
+    return raster;
+}
+
+RwUInt8 *RwRasterLockPalette(RwRaster *raster, RwInt32 lockMode)
+{
+    RwUInt8 *palettePtr;
+
+    if (RWSRCGLOBAL(stdFunc[rwSTANDARDRASTERLOCKPALETTE])(&palettePtr, raster, lockMode))
+    {
+        return palettePtr;
+    }
+
+    return NULL;
 }
