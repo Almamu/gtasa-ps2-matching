@@ -2,6 +2,7 @@ src: src/Game/Pipes/PC_GrassRenderer.cpp
 matched:
 - AddTriPlant__14CGrassRendererFP10PPTriPlantUi
 - ChangeCurrentPlantModelsSet__17CPPTriPlantBufferFi
+- DrawTriPlants__14CGrassRendererFP10PPTriPlantiPP8RpAtomicP11RwMatrixTag
 - FlushTriPlantBuffer__14CGrassRendererFv
 - Flush__17CPPTriPlantBufferFv
 - GetPPTriPlantPtr__17CPPTriPlantBufferFi

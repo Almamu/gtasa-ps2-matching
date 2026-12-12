@@ -1,8 +1,6 @@
 #include "PC_GrassRenderer.h"
 
-#include "../Core/General.h"
-#include "../Effects/fx.h"
-#include "../Maths/Maths.h"
+#include "../Renderer/PS2Im3D.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (850800-8508a0, #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
@@ -10,7 +8,6 @@
 // The file's .bss, from c02db8: the plain globals defined last to first, then the header constants, then
 // m_vecCameraPos and PPTriPlantBuffer, dynamically initialised, in the order they're met
 CVector CGrassRenderer::m_vecCameraPos;
-static RwTexture *_pPlantTexture;
 float CGrassRenderer::m_closeDist = 30.0f * 30.0f;
 float CGrassRenderer::m_windBending;
 float CGrassRenderer::m_farDist = 60.0f * 60.0f;
@@ -97,152 +94,48 @@ void SetPlantWindBending(float bending)
     CGrassRenderer::SetGlobalWindBending(bending);
 }
 
-static RpMaterial *setMatColourAndTextureCB(RpMaterial *pMat, void *pData)
-{
-    RwRGBA *pCol = (RwRGBA *)pData;
+extern RxPipeline *gGrassAtomicPipeline;
+// The following draw state names are inferred from the PS2 grass pipeline.
+extern RwMatrix *gGrassIdentityMatrix;
+extern PPTriPlant *gGrassTriangles;
+extern RwInt32 gGrassTextureIndex;
+extern RpAtomic **gGrassPlantModels;
 
-    pMat->color = *pCol;
-
-    RwTexture *pOldTexture = pMat->texture;
-    if (pOldTexture != _pPlantTexture)
-    {
-        RpMaterialSetTexture(pMat, _pPlantTexture);
-    }
-
-    return pMat;
-}
-
-static void SetMaterialColourAndTexture(RpAtomic *pAtomic, RwRGBA color, RwTexture *pTexture)
-{
-    RpGeometry *pGeom = RpAtomicGetGeometry(pAtomic);
-
-    _pPlantTexture = pTexture;
-
-    RpGeometryForAllMaterials(pGeom, setMatColourAndTextureCB, &color);
-}
-
-// Android's body. The alpha is an if/else, as libGTASA's rows have it (the test at 291, the fade at 297; Android stores
-// srcAlpha first and then overwrites it, reported as gtasa-android-matching#2423). The history is in the journals,
-// 2026-11-07 to 2026-11-18, and the symptoms they cite.
 RwBool CGrassRenderer::DrawTriPlants(PPTriPlant *triPlants, RwInt32 numTriPlants, RpAtomic **plantModelsTab,
                                      RwMatrix *pLTM)
 {
-    int32 TriIdx;
-
-    // TriIdx is stepped in two places, the far test's arm and the end of the body, not in Android's `for` header:
-    // libGTASA has the loop's one step (2cd6b2) on the loop's line at the keyword's column (242:3). In r15c splices of
-    // Android's file the header's `TriIdx++` keeps its `++` column and a single step at the end of the body its own
-    // line; only two steps, merged into one, take the keyword's column (a step-less `for` gives the same rows). On PC
-    // the two steps keep the three induction pointers apart, as the original's; Android's `for` merges them
-    TriIdx = 0;
-    while (TriIdx < numTriPlants)
+    if (!gGrassIdentityMatrix)
     {
-        PPTriPlant *pCurrTriPlant = &triPlants[TriIdx];
-
-        const CVector *v1 = &pCurrTriPlant->V1;
-        const CVector *v2 = &pCurrTriPlant->V2;
-        const CVector *v3 = &pCurrTriPlant->V3;
-
-        CVector diff = pCurrTriPlant->V1 - m_vecCameraPos;  // PC: the plant's center, which the PS2's hasn't
-        const float dist = diff.Magnitude();
-
-        float farDist = 0.0f;
-        if (g_fx.GetFxQuality() >= FX_QUALITY_HIGH)
-        {
-            farDist = m_farDist;
-        }
-        else
-        {
-            farDist = m_farDist * 0.5f;
-        }
-
-        const float farFadeLimit = farDist + GRASS_FAR_FADE_DIST;
-
-        if (dist > farFadeLimit)
-        {
-            TriIdx++;
-            continue;
-        }
-
-        RpAtomic *pAtomic = plantModelsTab[pCurrTriPlant->model_id];
-
-        RwFrame *pFrame = RpAtomicGetFrame(pAtomic);
-
-        RwMatrix *pRwMatrix = RwFrameGetMatrix(pFrame);
-
-        CGeneral::SetRandomSeed(pCurrTriPlant->seed);
-
-        RwRGBA PCcolour;
-        const uint8 srcAlpha = pCurrTriPlant->color.alpha;
-        if (dist < farDist)
-            PCcolour.alpha = srcAlpha;
-        else
-        {
-            int32 alpha = CMaths::Floor((farFadeLimit - dist) / GRASS_FAR_FADE_DIST * srcAlpha);
-            // #4452: the alpha and intensity clamp to a byte's 255
-            alpha = CMaths::Min(alpha, 255.0f);
-            alpha = CMaths::Max(alpha, 0.0f);
-            PCcolour.alpha = alpha;
-        }
-
-        const int16 intensityVar = pCurrTriPlant->intensity_var;
-        uint16 intensity = pCurrTriPlant->intensity;
-        intensity = CMaths::Min(intensity, 255.0f);
-
-        PCcolour.red = (pCurrTriPlant->color.red * intensity) >> 8;
-        PCcolour.green = (pCurrTriPlant->color.green * intensity) >> 8;
-        PCcolour.blue = (pCurrTriPlant->color.blue * intensity) >> 8;
-
-        SetMaterialColourAndTexture(pAtomic, PCcolour, NULL /* PC: the plant's texture_ptr, which the PS2's hasn't */);
-
-        const int32 count = pCurrTriPlant->num_plants;
-        for (int32 i = 0; i < count; i++)
-        {
-            const float s = CGeneral::GetRandomNumberInRange(0.0f, 1.0f);
-            const float t = CGeneral::GetRandomNumberInRange(0.0f, 1.0f);
-            CVector posPlant;
-            GenPointInTriangle(&posPlant, v1, v2, v3, s, t);
-
-            CVector diff = posPlant - m_vecCameraPos;
-            const float dist = diff.Magnitude();
-
-            const float nearFadeLimit = m_closeDist - 2.0f;
-            if (dist < nearFadeLimit)
-            {
-                CGeneral::GetRandomNumberInRange(0.0f, 1.0f);
-                CGeneral::GetRandomNumberInRange(0.0f, 1.0f);
-                CGeneral::GetRandomNumberInRange(0.0f, 1.0f);
-                continue;
-            }
-
-            RwFrameTranslate(pFrame, &posPlant, rwCOMBINEREPLACE);
-
-            const float variationXY = pCurrTriPlant->scale_var_xy;
-            const float scaleXY = pCurrTriPlant->scale.x + variationXY * CGeneral::GetRandomNumberInRange(0.0f, 1.0f);
-            pRwMatrix->right.x *= scaleXY;
-            pRwMatrix->up.y *= scaleXY;
-
-            const float variationZ = pCurrTriPlant->scale_var_z;
-            const float scaleZ = pCurrTriPlant->scale.y + variationZ * CGeneral::GetRandomNumberInRange(0.0f, 1.0f);
-            pRwMatrix->at.z *= scaleZ;
-
-            const float variationBend = pCurrTriPlant->wind_bend_var;
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3136).
-            // the bracket round the product makes the left factor the bigger operand, so it's computed
-            // first as the original's; with Android's text both are the same size and the hashes put the right first
-            const float bending = (1.0f + (variationBend * CGeneral::GetRandomNumberInRange(0.0f, 1.0f))) *
-                                  (m_windBending * pCurrTriPlant->wind_bend_scale);
-            pRwMatrix->at.x = bending;
-            pRwMatrix->at.y = bending;
-
-            RwMatrixUpdate(pRwMatrix);
-
-            RpAtomicRender(pAtomic);
-        }
-        TriIdx++;
+        gGrassIdentityMatrix = RwMatrixCreate();
+        RwMatrixSetIdentity(gGrassIdentityMatrix);
     }
 
-    return TRUE;
+    if (!pLTM)
+        pLTM = gGrassIdentityMatrix;
+
+    if (triPlants)
+    {
+        RwBool clip = func_0035AF60();
+        gGrassTriangles = triPlants;
+        PS2Im3DPool *pool = func_0036A358();
+        pool->elements = gGrassTriangles;
+        pool->stride = sizeof(PPTriPlant);
+        pool->stash.ltm = pLTM;
+        pool->stash.flags = 0;
+        pool->stash.pipeline = gGrassAtomicPipeline;
+        pool->stash.primType = rwPRIMTYPETRILIST;
+        pool->stash.indices = NULL;
+        pool->numElements = numTriPlants;
+        pool->stash.numIndices = numTriPlants;
+        pool->stash.numVerts = numTriPlants;
+        gGrassPlantModels = plantModelsTab;
+        gGrassTextureIndex = 0;
+        SetPipelineClippingEnabled(FALSE);
+        func_0036B7D8(gGrassAtomicPipeline, &pool->stash, TRUE);
+        SetPipelineClippingEnabled(clip);
+        return TRUE;
+    }
+    return FALSE;
 }
 
 CPPTriPlantBuffer::CPPTriPlantBuffer()
