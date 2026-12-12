@@ -427,27 +427,23 @@ void CMatrix::Reorthogonalise()
     float Length, RLength;
 
     TempUp.x = yx * zy - zx * yy;
-    TempUp.y = zx * xy - xx * zy;
+    TempUp.y = -xx * zy + zx * xy;
     TempUp.z = xx * yy - yx * xy;
 
     Length = CMaths::Sqrt(TempUp.x * TempUp.x + TempUp.y * TempUp.y + TempUp.z * TempUp.z);
     RLength = 1.0f / Length;
-    TempUp.x *= RLength;
-    TempUp.y *= RLength;
-    TempUp.z *= RLength;
+    TempUp *= RLength;
 
-    TempRight.x = yy * TempUp.z - zy * TempUp.y;
-    TempRight.y = zy * TempUp.x - xy * TempUp.z;
-    TempRight.z = xy * TempUp.y - yy * TempUp.x;
+    TempRight.x = -TempUp.y * zy + TempUp.z * yy;
+    TempRight.y = TempUp.x * zy - TempUp.z * xy;
+    TempRight.z = -TempUp.x * yy + TempUp.y * xy;
 
     Length = CMaths::Sqrt(TempRight.x * TempRight.x + TempRight.y * TempRight.y + TempRight.z * TempRight.z);
     RLength = 1.0f / Length;
-    TempRight.x *= RLength;
-    TempRight.y *= RLength;
-    TempRight.z *= RLength;
+    TempRight *= RLength;
 
     TempForward.x = TempUp.y * TempRight.z - TempUp.z * TempRight.y;
-    TempForward.y = TempUp.z * TempRight.x - TempUp.x * TempRight.z;
+    TempForward.y = -TempUp.x * TempRight.z + TempUp.z * TempRight.x;
     TempForward.z = TempUp.x * TempRight.y - TempUp.y * TempRight.x;
 
     xx = TempRight.x;
