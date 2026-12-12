@@ -57,7 +57,7 @@ glabel func_00895478
     /* 7BA0 00895520 0010023C */  lui        $v0, (0x1000E010 >> 16)
     /* 7BA4 00895524 03000424 */  addiu      $a0, $zero, 0x3
     /* 7BA8 00895528 10E04234 */  ori        $v0, $v0, (0x1000E010 & 0xFFFF)
-    /* 7BAC 0089552C 2EF1140C */  jal        func_0053C4B8
+    /* 7BAC 0089552C 2EF1140C */  jal        EnableDmac
     /* 7BB0 00895530 000043AC */   sw        $v1, 0x0($v0)
     /* 7BB4 00895534 5816150C */  jal        DIntr
     /* 7BB8 00895538 00000000 */   nop

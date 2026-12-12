@@ -113,11 +113,11 @@ glabel sceSifInitCmd
   .L0053E880:
     /* 43EA00 0053E880 05000424 */  addiu      $a0, $zero, 0x5
     /* 43EA04 0053E884 68ECA524 */  addiu      $a1, $a1, %lo(_sceSifCmdIntrHdlr)
-    /* 43EA08 0053E888 6CED140C */  jal        func_0053B5B0
+    /* 43EA08 0053E888 6CED140C */  jal        AddDmacHandler
     /* 43EA0C 0053E88C 2D300000 */   daddu     $a2, $zero, $zero
     /* 43EA10 0053E890 8700033C */  lui        $v1, %hi(D_0086E514)
     /* 43EA14 0053E894 05000424 */  addiu      $a0, $zero, 0x5
-    /* 43EA18 0053E898 2EF1140C */  jal        func_0053C4B8
+    /* 43EA18 0053E898 2EF1140C */  jal        EnableDmac
     /* 43EA1C 0053E89C 14E562AC */   sw        $v0, %lo(D_0086E514)($v1)
     /* 43EA20 0053E8A0 0080043C */  lui        $a0, (0x80000000 >> 16)
     /* 43EA24 0053E8A4 2CEF140C */  jal        func_0053BCB0
