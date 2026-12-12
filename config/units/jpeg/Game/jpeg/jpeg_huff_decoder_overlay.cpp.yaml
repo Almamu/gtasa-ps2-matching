@@ -1,0 +1,8 @@
+src: src/Game/jpeg/jpeg_huff_decoder_overlay.cpp
+matched:
+- decode_mcu
+- jinit_huff_decoder
+- jpeg_fill_bit_buffer
+- jpeg_huff_decode
+- jpeg_make_d_derived_tbl
+- start_pass_huff_decoder
