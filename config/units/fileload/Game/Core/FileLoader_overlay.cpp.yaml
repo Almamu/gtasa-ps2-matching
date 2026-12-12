@@ -14,6 +14,7 @@ matched:
 - LoadClumpFile__11CFileLoaderFPCc
 - LoadClumpObject__11CFileLoaderFPCc
 - LoadCollisionFileFirstTime__11CFileLoaderFPUcUiUc
+- LoadCollisionFile__11CFileLoaderFPCcUc
 - LoadCullZone__11CFileLoaderFPCc
 - LoadEntryExit__11CFileLoaderFPCc
 - LoadGarage__11CFileLoaderFPCc
@@ -62,6 +63,7 @@ constants:
   LoadCarGenerator__11CFileLoaderFPCci+0x34: 0x00896D40
   LoadCarPathNode__11CFileLoaderFPCciib+0x3c: 0x00896880
   LoadClumpObject__11CFileLoaderFPCc+0x4: 0x00896738
+  LoadCollisionFile__11CFileLoaderFPCcUc+0x80: 0x0089BC80
   LoadCullZone__11CFileLoaderFPCc+0x4: 0x00896DA0
   LoadCullZone__11CFileLoaderFPCc+0xf4: 0x00896DD0
   LoadEntryExit__11CFileLoaderFPCc+0x4: 0x00896C70
@@ -233,6 +235,7 @@ constants:
   MoveTexturesCB__FP9RwTexturePv: 0x0088E0E0
 shared:
   LoadAnimatedClumpObject__11CFileLoaderFPCc+0x1e8: 0x0066A8F8
+  LoadCollisionFile__11CFileLoaderFPCcUc+0x38: 0x0066A9B4
   LoadTXDParent__11CFileLoaderFPCc+0x4: 0x0066A9A8
   LoadVehicleColours__17CVehicleModelInfoFv+0x14: 0x0066AB04
   LoadVehicleObject__11CFileLoaderFPCc+0x18: 0x0066A900

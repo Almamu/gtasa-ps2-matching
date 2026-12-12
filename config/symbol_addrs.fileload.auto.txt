@@ -26,6 +26,7 @@ LoadZone__11CFileLoaderFPCc = 0x00892040; // type:func
 LoadCullZone__11CFileLoaderFPCc = 0x00892100; // type:func
 LoadOcclusionVolume__11CFileLoaderFPCcPCc = 0x00892270; // type:func
 LoadAudioZone__11CFileLoaderFPCc = 0x008923A0; // type:func
+LoadCollisionFile__11CFileLoaderFPCcUc = 0x008924A0; // type:func
 LoadCollisionFileFirstTime__11CFileLoaderFPUcUiUc = 0x00892640; // type:func
 MatchAllModelStrings__Fv = 0x008935F0; // type:func
 LoadVehicleColours__17CVehicleModelInfoFv = 0x00895040; // type:func

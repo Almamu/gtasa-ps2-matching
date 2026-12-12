@@ -133,7 +133,7 @@ glabel func_0088DA00
     /* 248 0088DBC8 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 24C 0088DBCC 2D300000 */   daddu     $a2, $zero, $zero
     /* 250 0088DBD0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 254 0088DBD4 2849220C */  jal        func_008924A0
+    /* 254 0088DBD4 2849220C */  jal        LoadCollisionFile__11CFileLoaderFPCcUc
     /* 258 0088DBD8 2D280000 */   daddu     $a1, $zero, $zero
     /* 25C 0088DBDC FC000010 */  b          .L0088DFD0
     /* 260 0088DBE0 00000000 */   nop
