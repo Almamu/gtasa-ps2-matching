@@ -9,3 +9,6 @@ matched:
 - readBufDelete
 - readBufEndGet
 - readBufEndPut
+- videoCallback
+constants:
+  videoCallback+0xe4: 0x0089D1F0
