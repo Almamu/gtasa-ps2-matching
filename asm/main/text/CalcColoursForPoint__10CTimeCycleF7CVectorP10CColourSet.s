@@ -773,10 +773,10 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178F34 00278DB4 00000000 */  nop
   .L00278DB8:
     /* 178F38 00278DB8 220082A6 */  sh         $v0, 0x22($s4)
-    /* 178F3C 00278DBC F808828F */  lw         $v0, %gp_rel(D_0066BAE8)($gp)
+    /* 178F3C 00278DBC F808828F */  lw         $v0, %gp_rel(m_FogReduction__10CTimeCycle)($gp)
     /* 178F40 00278DC0 0D004010 */  beqz       $v0, .L00278DF8
     /* 178F44 00278DC4 00000000 */   nop
-    /* 178F48 00278DC8 F808828F */  lw         $v0, %gp_rel(D_0066BAE8)($gp)
+    /* 178F48 00278DC8 F808828F */  lw         $v0, %gp_rel(m_FogReduction__10CTimeCycle)($gp)
     /* 178F4C 00278DCC 2241033C */  lui        $v1, (0x41228000 >> 16)
     /* 178F50 00278DD0 00806334 */  ori        $v1, $v1, (0x41228000 & 0xFFFF)
     /* 178F54 00278DD4 00088344 */  mtc1       $v1, $f1
@@ -2438,7 +2438,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A820 0027A6A0 00000000 */   nop
     /* 17A824 0027A6A4 00000000 */  nop
   .L0027A6A8:
-    /* 17A828 0027A6A8 F808828F */  lw         $v0, %gp_rel(D_0066BAE8)($gp)
+    /* 17A828 0027A6A8 F808828F */  lw         $v0, %gp_rel(m_FogReduction__10CTimeCycle)($gp)
     /* 17A82C 0027A6AC 01004224 */  addiu      $v0, $v0, 0x1
     /* 17A830 0027A6B0 40004128 */  slti       $at, $v0, 0x40
     /* 17A834 0027A6B4 04002010 */  beqz       $at, .L0027A6C8
@@ -2451,9 +2451,9 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A84C 0027A6CC 00000000 */  nop
   .L0027A6D0:
     /* 17A850 0027A6D0 0B000010 */  b          .L0027A700
-    /* 17A854 0027A6D4 F80882AF */   sw        $v0, %gp_rel(D_0066BAE8)($gp)
+    /* 17A854 0027A6D4 F80882AF */   sw        $v0, %gp_rel(m_FogReduction__10CTimeCycle)($gp)
   .L0027A6D8:
-    /* 17A858 0027A6D8 F808828F */  lw         $v0, %gp_rel(D_0066BAE8)($gp)
+    /* 17A858 0027A6D8 F808828F */  lw         $v0, %gp_rel(m_FogReduction__10CTimeCycle)($gp)
     /* 17A85C 0027A6DC FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 17A860 0027A6E0 03004018 */  blez       $v0, .L0027A6F0
     /* 17A864 0027A6E4 00000000 */   nop
@@ -2463,7 +2463,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A870 0027A6F0 2D100000 */  daddu      $v0, $zero, $zero
     /* 17A874 0027A6F4 00000000 */  nop
   .L0027A6F8:
-    /* 17A878 0027A6F8 F80882AF */  sw         $v0, %gp_rel(D_0066BAE8)($gp)
+    /* 17A878 0027A6F8 F80882AF */  sw         $v0, %gp_rel(m_FogReduction__10CTimeCycle)($gp)
     /* 17A87C 0027A6FC 00000000 */  nop
   .L0027A700:
     /* 17A880 0027A700 7000013C */  lui        $at, %hi(D_006FE644)

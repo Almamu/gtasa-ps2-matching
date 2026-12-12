@@ -83,6 +83,7 @@ UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds = 0x00599060; // type:func
 // PS2 weather update and rain particle routines.
 Update__8CWeatherFv = 0x002BC5E0; // type:func
 AddRain__8CWeatherFv = 0x002BE050; // type:func
+RenderRainStreaks__8CWeatherFv = 0x002BEB00; // type:func
 
 // used by CClock
 m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4

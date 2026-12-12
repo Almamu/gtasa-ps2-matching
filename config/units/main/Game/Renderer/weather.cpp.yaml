@@ -9,6 +9,7 @@ matched:
 - ForecastWeather__8CWeatherFii
 - Init__8CWeatherFv
 - ReleaseWeather__8CWeatherFv
+- RenderRainStreaks__8CWeatherFv
 - SetWeatherToAppropriateTypeNow__8CWeatherFv
 - UpdateInTunnelness__8CWeatherFv
 - UpdateWeatherRegion__8CWeatherFP7CVector
@@ -16,6 +17,10 @@ matched:
 constants:
   AddRain__8CWeatherFv+0x3c8: 0x0066BEC4
   AddRain__8CWeatherFv+0x87c: 0x00666F04
+  RenderRainStreaks__8CWeatherFv+0x158: 0x0066BECC
+  RenderRainStreaks__8CWeatherFv+0x170: 0x0066BEC8
+  RenderRainStreaks__8CWeatherFv+0x188: 0x0066BED0
+  RenderRainStreaks__8CWeatherFv+0x1a0: 0x0066BED4
   UpdateInTunnelness__8CWeatherFv+0xfc: 0x0066BED8
   UpdateInTunnelness__8CWeatherFv+0x148: 0x007C3D48
   UpdateInTunnelness__8CWeatherFv+0x170: 0x0066BEDC
