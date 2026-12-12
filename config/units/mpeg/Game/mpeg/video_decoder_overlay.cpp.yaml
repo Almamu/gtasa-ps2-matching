@@ -1,0 +1,14 @@
+src: src/Game/mpeg/video_decoder_overlay.cpp
+matched:
+- videoDecBeginPut
+- videoDecCreate
+- videoDecDelete
+- videoDecEndPut
+- videoDecFlush
+- videoDecGetState
+- videoDecPutTs
+- videoDecReset
+- videoDecSetState
+- videoDecSetStream
+shared:
+  videoDecFlush+0x14: 0x00668E90

@@ -14,6 +14,14 @@
   notes: >
     Two units: render, material and environment-map functions of a PS2 pipeline whose class isn't identified yet.
     CustomBuildingMaterialSetupCB (0x4BFDB0) calls into it.
+- key: mpeg-video-decoder
+  title: "MPEG overlay video decoder integration"
+  target: mpeg
+  start: 0x0089C130
+  end: 0x0089C410
+  notes: >-
+    The MPEG video's buffer and state wrappers, stream setup, timestamps and flush.
+    The PS2 SDK video decoder interface identifies the entry points.
 - key: pipeline-58aa30
   title: "PS2 pipeline cluster 0x58AA30–0x58BC80"
   start: 0x58AA30

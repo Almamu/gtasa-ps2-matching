@@ -37,7 +37,7 @@ glabel func_0089A970
     /* D04C 0089A9CC 6400A627 */  addiu      $a2, $sp, 0x64
     /* D050 0089A9D0 6800A727 */  addiu      $a3, $sp, 0x68
     /* D054 0089A9D4 6000A827 */  addiu      $t0, $sp, 0x60
-    /* D058 0089A9D8 9470220C */  jal        func_0089C250
+    /* D058 0089A9D8 9470220C */  jal        videoDecBeginPut
     /* D05C 0089A9DC 21204100 */   addu      $a0, $v0, $at
     /* D060 0089A9E0 6C00A48F */  lw         $a0, 0x6C($sp)
     /* D064 0089A9E4 0020033C */  lui        $v1, (0x20000000 >> 16)
@@ -65,7 +65,7 @@ glabel func_0089A970
     /* D0BC 0089AA3C 180086DE */  ld         $a2, 0x18($s4)
     /* D0C0 0089AA40 2D400002 */  daddu      $t0, $s0, $zero
     /* D0C4 0089AA44 6C00A78F */  lw         $a3, 0x6C($sp)
-    /* D0C8 0089AA48 B870220C */  jal        func_0089C2E0
+    /* D0C8 0089AA48 B870220C */  jal        videoDecPutTs
     /* D0CC 0089AA4C 21204100 */   addu      $a0, $v0, $at
     /* D0D0 0089AA50 03004014 */  bnez       $v0, .L0089AA60
     /* D0D4 0089AA54 8A00043C */   lui       $a0, %hi(D_0089D1F0)
@@ -76,7 +76,7 @@ glabel func_0089A970
     /* D0E4 0089AA64 6700013C */  lui        $at, (0x672F80 >> 16)
     /* D0E8 0089AA68 2D280002 */  daddu      $a1, $s0, $zero
     /* D0EC 0089AA6C 802F2134 */  ori        $at, $at, (0x672F80 & 0xFFFF)
-    /* D0F0 0089AA70 9870220C */  jal        func_0089C260
+    /* D0F0 0089AA70 9870220C */  jal        videoDecEndPut
     /* D0F4 0089AA74 21204100 */   addu      $a0, $v0, $at
     /* D0F8 0089AA78 2A101000 */  slt        $v0, $zero, $s0
     /* D0FC 0089AA7C 5000BFDF */  ld         $ra, 0x50($sp)
