@@ -124,14 +124,14 @@ glabel func_00398B88
     /* 298EA8 00398D28 04000012 */  beqz       $s0, .L00398D3C
     /* 298EAC 00398D2C 2D884000 */   daddu     $s1, $v0, $zero
     /* 298EB0 00398D30 2D280002 */  daddu      $a1, $s0, $zero
-    /* 298EB4 00398D34 0C690E0C */  jal        func_0039A430
+    /* 298EB4 00398D34 0C690E0C */  jal        RpMatFXMaterialSetEnvMapTexture__FP10RpMaterialP9RwTexture
     /* 298EB8 00398D38 2D208002 */   daddu     $a0, $s4, $zero
   .L00398D3C:
     /* 298EBC 00398D3C 2D284002 */  daddu      $a1, $s2, $zero
     /* 298EC0 00398D40 36690E0C */  jal        RpMatFXMaterialSetEnvMapFrame__FP10RpMaterialP7RwFrame
     /* 298EC4 00398D44 2D208002 */   daddu     $a0, $s4, $zero
     /* 298EC8 00398D48 2D208002 */  daddu      $a0, $s4, $zero
-    /* 298ECC 00398D4C 4A690E0C */  jal        func_0039A528
+    /* 298ECC 00398D4C 4A690E0C */  jal        RpMatFXMaterialSetEnvMapFrameBufferAlpha__FP10RpMateriali
     /* 298ED0 00398D50 2D282002 */   daddu     $a1, $s1, $zero
     /* 298ED4 00398D54 06A30046 */  mov.s      $f12, $f20
     /* 298ED8 00398D58 66690E0C */  jal        RpMatFXMaterialSetEnvMapCoefficient__FP10RpMaterialf
@@ -148,12 +148,12 @@ glabel func_00398B88
     /* 298F00 00398D80 0400A637 */   ori       $a2, $sp, 0x4
     /* 298F04 00398D84 03000012 */  beqz       $s0, .L00398D94
     /* 298F08 00398D88 2D280002 */   daddu     $a1, $s0, $zero
-    /* 298F0C 00398D8C C2690E0C */  jal        func_0039A708
+    /* 298F0C 00398D8C C2690E0C */  jal        RpMatFXMaterialSetDualTexture__FP10RpMaterialP9RwTexture
     /* 298F10 00398D90 2D208002 */   daddu     $a0, $s4, $zero
   .L00398D94:
     /* 298F14 00398D94 0400A68F */  lw         $a2, 0x4($sp)
     /* 298F18 00398D98 2D208002 */  daddu      $a0, $s4, $zero
-    /* 298F1C 00398D9C F2690E0C */  jal        func_0039A7C8
+    /* 298F1C 00398D9C F2690E0C */  jal        RpMatFXMaterialSetDualBlendModes__FP10RpMaterial15RwBlendFunctionT1
     /* 298F20 00398DA0 0000A58F */   lw        $a1, 0x0($sp)
     /* 298F24 00398DA4 0C000010 */  b          .L00398DD8
     /* 298F28 00398DA8 0100A226 */   addiu     $v0, $s5, 0x1

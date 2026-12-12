@@ -190,7 +190,7 @@ glabel func_003990B8
   .L00399340:
     /* 2994C0 00399340 07006012 */  beqz       $s3, .L00399360
     /* 2994C4 00399344 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2994C8 00399348 68670E0C */  jal        func_00399DA0
+    /* 2994C8 00399348 68670E0C */  jal        RpMatFXMaterialSetBumpMapTexture__FP10RpMaterialP9RwTexture
     /* 2994CC 0039934C 2D286002 */   daddu     $a1, $s3, $zero
     /* 2994D0 00399350 64190D0C */  jal        RwTextureDestroy
     /* 2994D4 00399354 2D206002 */   daddu     $a0, $s3, $zero
@@ -259,7 +259,7 @@ glabel func_003990B8
     /* 2995B4 00399434 2D100000 */   daddu     $v0, $zero, $zero
     /* 2995B8 00399438 05000012 */  beqz       $s0, .L00399450
     /* 2995BC 0039943C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2995C0 00399440 0C690E0C */  jal        func_0039A430
+    /* 2995C0 00399440 0C690E0C */  jal        RpMatFXMaterialSetEnvMapTexture__FP10RpMaterialP9RwTexture
     /* 2995C4 00399444 2D280002 */   daddu     $a1, $s0, $zero
     /* 2995C8 00399448 64190D0C */  jal        RwTextureDestroy
     /* 2995CC 0039944C 2D200002 */   daddu     $a0, $s0, $zero
@@ -268,7 +268,7 @@ glabel func_003990B8
     /* 2995D4 00399454 66690E0C */  jal        RpMatFXMaterialSetEnvMapCoefficient__FP10RpMaterialf
     /* 2995D8 00399458 2D208002 */   daddu     $a0, $s4, $zero
     /* 2995DC 0039945C 6800A58F */  lw         $a1, 0x68($sp)
-    /* 2995E0 00399460 4A690E0C */  jal        func_0039A528
+    /* 2995E0 00399460 4A690E0C */  jal        RpMatFXMaterialSetEnvMapFrameBufferAlpha__FP10RpMateriali
     /* 2995E4 00399464 2D208002 */   daddu     $a0, $s4, $zero
     /* 2995E8 00399468 36000010 */  b          .L00399544
     /* 2995EC 0039946C 0100A226 */   addiu     $v0, $s5, 0x1
@@ -320,14 +320,14 @@ glabel func_003990B8
     /* 299694 00399514 2D100000 */   daddu     $v0, $zero, $zero
     /* 299698 00399518 05000012 */  beqz       $s0, .L00399530
     /* 29969C 0039951C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2996A0 00399520 C2690E0C */  jal        func_0039A708
+    /* 2996A0 00399520 C2690E0C */  jal        RpMatFXMaterialSetDualTexture__FP10RpMaterialP9RwTexture
     /* 2996A4 00399524 2D280002 */   daddu     $a1, $s0, $zero
     /* 2996A8 00399528 64190D0C */  jal        RwTextureDestroy
     /* 2996AC 0039952C 2D200002 */   daddu     $a0, $s0, $zero
   .L00399530:
     /* 2996B0 00399530 3000A58F */  lw         $a1, 0x30($sp)
     /* 2996B4 00399534 2D208002 */  daddu      $a0, $s4, $zero
-    /* 2996B8 00399538 F2690E0C */  jal        func_0039A7C8
+    /* 2996B8 00399538 F2690E0C */  jal        RpMatFXMaterialSetDualBlendModes__FP10RpMaterial15RwBlendFunctionT1
     /* 2996BC 0039953C 3400A68F */   lw        $a2, 0x34($sp)
   jlabel .L00399540
     /* 2996C0 00399540 0100A226 */  addiu      $v0, $s5, 0x1

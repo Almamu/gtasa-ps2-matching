@@ -807,52 +807,6 @@ RpMaterial *RpMatFXMaterialSetEffects(RpMaterial *material, RpMatFXMaterialFlags
     return material;
 }
 
-RpMaterial *RpMatFXMaterialSetupBumpMap(RpMaterial *material, RwTexture *texture, RwFrame *frame, RwReal coef)
-{
-    if (!RpMatFXMaterialSetBumpMapTexture(material, texture))
-        return NULL;
-
-    if (!RpMatFXMaterialSetBumpMapFrame(material, frame))
-        return NULL;
-
-    if (!RpMatFXMaterialSetBumpMapCoefficient(material, coef))
-        return NULL;
-
-    return material;
-}
-
-RpMaterial *RpMatFXMaterialSetupEnvMap(RpMaterial *material, RwTexture *texture, RwFrame *frame,
-                                       RwBool useFrameBufferAlpha, RwReal coef)
-{
-    /* Android's doesn't test the results */
-    if (!RpMatFXMaterialSetEnvMapTexture(material, texture))
-        return NULL;
-
-    if (!RpMatFXMaterialSetEnvMapFrame(material, frame))
-        return NULL;
-
-    if (!RpMatFXMaterialSetEnvMapFrameBufferAlpha(material, useFrameBufferAlpha))
-        return NULL;
-
-    if (!RpMatFXMaterialSetEnvMapCoefficient(material, coef))
-        return NULL;
-
-    return material;
-}
-
-RpMaterial *RpMatFXMaterialSetupDualTexture(RpMaterial *material, RwTexture *texture, RwBlendFunction srcBlendMode,
-                                            RwBlendFunction dstBlendMode)
-{
-    /* Android's doesn't test the results */
-    if (!RpMatFXMaterialSetDualTexture(material, texture))
-        return NULL;
-
-    if (!RpMatFXMaterialSetDualBlendModes(material, srcBlendMode, dstBlendMode))
-        return NULL;
-
-    return material;
-}
-
 RpMaterial *RpMatFXMaterialSetBumpMapTexture(RpMaterial *material, RwTexture *bumpTexture)
 {
     MatFXBumpMapData *bumpMapData;
@@ -944,76 +898,6 @@ RpMaterial *RpMatFXMaterialSetBumpMapTexture(RpMaterial *material, RwTexture *bu
         raster = RwTextureGetRaster(baseTexture);
         bumpMapData->invBumpWidth = 1.0f / (RwReal)RwRasterGetWidth(raster);
     }
-
-    return material;
-}
-
-/* (sdk) No result local (Android's form, 38 for VC6's inliner): with braces round the single-statement `if` bodies in
-   MatFXGetData/MatFXGetConstData (84 each) and MatFXMaterialStreamRead, every inline verdict in this file is the SDK
-   object's (rw8's result local was a stand-in for those braces) */
-RpMaterial *RpMatFXMaterialSetEnvMapTexture(RpMaterial *material, RwTexture *texture)
-{
-    MatFXEnvMapData *envMapData;
-
-    envMapData = &MatFXGetData(material, rpMATFXEFFECTENVMAP)->envMap;
-
-    RwTextureAddRef(texture);
-
-    if (envMapData->texture)
-    {
-        RwTextureDestroy(envMapData->texture);
-        envMapData->texture = NULL;
-    }
-
-    envMapData->texture = texture;
-
-    return material;
-}
-
-RpMaterial *RpMatFXMaterialSetEnvMapFrameBufferAlpha(RpMaterial *material, RwBool useFrameBufferAlpha)
-{
-    MatFXEnvMapData *envMapData;
-
-    envMapData = &MatFXGetData(material, rpMATFXEFFECTENVMAP)->envMap;
-    envMapData->useFrameBufferAlpha = useFrameBufferAlpha;
-
-    return material;
-}
-
-RpMaterial *RpMatFXMaterialSetDualTexture(RpMaterial *material, RwTexture *texture)
-{
-    MatFXDualData *dualData;
-
-    dualData = &MatFXGetData(material, rpMATFXEFFECTDUAL)->dual;
-
-    RwTextureAddRef(texture);
-
-    if (dualData->texture)
-    {
-        RwTextureDestroy(dualData->texture);
-        dualData->texture = NULL;
-    }
-
-    dualData->texture = texture;
-
-    _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATETEXTUREADDRESS);
-    _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATETEXTURERASTER);
-
-    return material;
-}
-
-RpMaterial *RpMatFXMaterialSetDualBlendModes(RpMaterial *material, RwBlendFunction srcBlendMode,
-                                             RwBlendFunction dstBlendMode)
-{
-    MatFXDualData *dualData;
-
-    dualData = &MatFXGetData(material, rpMATFXEFFECTDUAL)->dual;
-
-    dualData->srcBlendMode = srcBlendMode;
-    dualData->dstBlendMode = dstBlendMode;
-
-    _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATESRCBLEND);
-    _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATEDESTBLEND);
 
     return material;
 }
