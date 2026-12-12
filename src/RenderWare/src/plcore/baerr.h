@@ -1,4 +1,5 @@
-#pragma once
+#ifndef RW_PLCORE_BAERR_H
+#define RW_PLCORE_BAERR_H
 
 #include <rwcore.h>
 
@@ -36,3 +37,5 @@ struct rwErrorGlobals
 void *_rwErrorOpen(void *instance, RwInt32 offset, RwInt32 size);
 
 void *_rwErrorClose(void *instance, RwInt32 offset, RwInt32 size);
+
+#endif
