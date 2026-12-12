@@ -253,8 +253,6 @@ void JPegCompressScreenToBuffer(RwCamera *pCamera, char **buffer, unsigned int *
     *size = g_tmp_buffer_offset;
 }
 
-// Decodes the menu's gallery image: buffer is only checked for NULL, the data comes from
-// FrontEndMenuManager.gallery_image_buffer, read sizeof(jpegBuffer) at a time
 bool8 JPegDecompressToVramFromBuffer(RwRaster *pRaster, char **buffer)
 {
     jpeg_source_mgr src_mgr;
@@ -264,16 +262,11 @@ bool8 JPegDecompressToVramFromBuffer(RwRaster *pRaster, char **buffer)
 
     gBufferId = 0;
 
-    int32 bytes = sizeof(jpegBuffer);  // unused: libGTASA's DWARF (451, const 204800)
-    memcpy(jpegBuffer, FrontEndMenuManager.gallery_image_buffer, sizeof(jpegBuffer));
-
     src_mgr.init_source = InitSource;
     src_mgr.fill_input_buffer = BufferFillInputBuffer;
     src_mgr.skip_input_data = BufferSkipInputData;
     src_mgr.resync_to_restart = jpeg_resync_to_restart;
     src_mgr.term_source = TermSource;
-
-    src_mgr.next_input_byte = jpegBuffer;
 
     JPegDecompressToRaster(pRaster, src_mgr);
 
