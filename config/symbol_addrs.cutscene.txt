@@ -1,1 +1,4 @@
 // Known symbols of CUTSCENE.PM
+
+// Both cutscene position splines and the roll/FOV splines are sampled here.
+Process_FlyBy__4CCamFRC7CVectorfff = 0x00892E00; // type:func

@@ -1410,7 +1410,7 @@ glabel func_002BC5E0
     /* 1BDB4C 002BD9CC 6C0C82E7 */   swc1      $f2, %gp_rel(Rain__8CWeather)($gp)
     /* 1BDB50 002BD9D0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1BDB54 002BD9D4 3C000010 */  b          .L002BDAC8
-    /* 1BDB58 002BD9D8 C40C82AF */   sw        $v0, %gp_rel(D_0066BEB4)($gp)
+    /* 1BDB58 002BD9D8 C40C82AF */   sw        $v0, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 1BDB5C 002BD9DC 00000000 */  nop
   .L002BD9E0:
     /* 1BDB60 002BD9E0 14004128 */  slti       $at, $v0, 0x14
@@ -1437,14 +1437,14 @@ glabel func_002BC5E0
     /* 1BDBAC 002BDA2C 00000000 */  nop
     /* 1BDBB0 002BDA30 00000000 */  nop
     /* 1BDBB4 002BDA34 24000010 */  b          .L002BDAC8
-    /* 1BDBB8 002BDA38 C40C80E7 */   swc1      $f0, %gp_rel(D_0066BEB4)($gp)
+    /* 1BDBB8 002BDA38 C40C80E7 */   swc1      $f0, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 1BDBBC 002BDA3C 00000000 */  nop
   .L002BDA40:
     /* 1BDBC0 002BDA40 07004128 */  slti       $at, $v0, 0x7
     /* 1BDBC4 002BDA44 04002014 */  bnez       $at, .L002BDA58
     /* 1BDBC8 002BDA48 00000000 */   nop
     /* 1BDBCC 002BDA4C 1E000010 */  b          .L002BDAC8
-    /* 1BDBD0 002BDA50 C40C80AF */   sw        $zero, %gp_rel(D_0066BEB4)($gp)
+    /* 1BDBD0 002BDA50 C40C80AF */   sw        $zero, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 1BDBD4 002BDA54 00000000 */  nop
   .L002BDA58:
     /* 1BDBD8 002BDA58 06004128 */  slti       $at, $v0, 0x6
@@ -1473,11 +1473,11 @@ glabel func_002BC5E0
     /* 1BDC2C 002BDAAC 00000000 */  nop
     /* 1BDC30 002BDAB0 01000146 */  sub.s      $f0, $f0, $f1
     /* 1BDC34 002BDAB4 04000010 */  b          .L002BDAC8
-    /* 1BDC38 002BDAB8 C40C80E7 */   swc1      $f0, %gp_rel(D_0066BEB4)($gp)
+    /* 1BDC38 002BDAB8 C40C80E7 */   swc1      $f0, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 1BDC3C 002BDABC 00000000 */  nop
   .L002BDAC0:
     /* 1BDC40 002BDAC0 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 1BDC44 002BDAC4 C40C82AF */  sw         $v0, %gp_rel(D_0066BEB4)($gp)
+    /* 1BDC44 002BDAC4 C40C82AF */  sw         $v0, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
   .L002BDAC8:
     /* 1BDC48 002BDAC8 540C82C7 */  lwc1       $f2, %gp_rel(Foggyness__8CWeather)($gp)
     /* 1BDC4C 002BDACC 6C0C80C7 */  lwc1       $f0, %gp_rel(Rain__8CWeather)($gp)
@@ -1513,7 +1513,7 @@ glabel func_002BC5E0
     /* 1BDCB4 002BDB34 00000000 */  nop
   .L002BDB38:
     /* 1BDCB8 002BDB38 940C81E7 */  swc1       $f1, %gp_rel(D_0066BE84)($gp)
-    /* 1BDCBC 002BDB3C C40C81C7 */  lwc1       $f1, %gp_rel(D_0066BEB4)($gp)
+    /* 1BDCBC 002BDB3C C40C81C7 */  lwc1       $f1, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 1BDCC0 002BDB40 4C0C80C7 */  lwc1       $f0, %gp_rel(WetRoads__8CWeather)($gp)
     /* 1BDCC4 002BDB44 36080046 */  c.le.s     $f1, $f0
     /* 1BDCC8 002BDB48 03000145 */  bc1t       .L002BDB58
@@ -1527,7 +1527,7 @@ glabel func_002BC5E0
     /* 1BDCE0 002BDB60 540C80C7 */  lwc1       $f0, %gp_rel(Foggyness__8CWeather)($gp)
     /* 1BDCE4 002BDB64 36080046 */  c.le.s     $f1, $f0
     /* 1BDCE8 002BDB68 03000145 */  bc1t       .L002BDB78
-    /* 1BDCEC 002BDB6C C40C81E7 */   swc1      $f1, %gp_rel(D_0066BEB4)($gp)
+    /* 1BDCEC 002BDB6C C40C81E7 */   swc1      $f1, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 1BDCF0 002BDB70 03000010 */  b          .L002BDB80
     /* 1BDCF4 002BDB74 00000000 */   nop
   .L002BDB78:
@@ -1537,7 +1537,7 @@ glabel func_002BC5E0
     /* 1BDD00 002BDB80 6C0C80C7 */  lwc1       $f0, %gp_rel(Rain__8CWeather)($gp)
     /* 1BDD04 002BDB84 36080046 */  c.le.s     $f1, $f0
     /* 1BDD08 002BDB88 03000145 */  bc1t       .L002BDB98
-    /* 1BDD0C 002BDB8C C40C81E7 */   swc1      $f1, %gp_rel(D_0066BEB4)($gp)
+    /* 1BDD0C 002BDB8C C40C81E7 */   swc1      $f1, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 1BDD10 002BDB90 03000010 */  b          .L002BDBA0
     /* 1BDD14 002BDB94 00000000 */   nop
   .L002BDB98:
@@ -1545,7 +1545,7 @@ glabel func_002BC5E0
     /* 1BDD1C 002BDB9C 00000000 */  nop
   .L002BDBA0:
     /* 1BDD20 002BDBA0 14F80A0C */  jal        func_002BE050
-    /* 1BDD24 002BDBA4 C40C81E7 */   swc1      $f1, %gp_rel(D_0066BEB4)($gp)
+    /* 1BDD24 002BDBA4 C40C81E7 */   swc1      $f1, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 1BDD28 002BDBA8 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1BDD2C 002BDBAC 4C90090C */  jal        FindPlayerPed__Fi
     /* 1BDD30 002BDBB0 2D800000 */   daddu     $s0, $zero, $zero

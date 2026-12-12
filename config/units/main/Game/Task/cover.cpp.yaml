@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddCoverPoint__6CCoverFiP7CEntityP7CVectorScUc
 - CanAccomodateAnotherPed__11CCoverPointFv
+- DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector
 - FindAndReserveCoverPoint__6CCoverFP4CPedR7CVectorb
 - FindCoordinatesCoverPoint__6CCoverFP11CCoverPointP4CPedR7CVectorR7CVector
 - FindCoverPointsForThisBuilding__6CCoverFP9CBuilding

@@ -1347,7 +1347,7 @@ glabel PreRender__7CEntityFv
     /* 130EA4 00230D24 7CC38397 */  lhu        $v1, %gp_rel(MI_TRAFFICLIGHTS)($gp)
     /* 130EA8 00230D28 15008314 */  bne        $a0, $v1, .L00230D80
     /* 130EAC 00230D2C 00000000 */   nop
-    /* 130EB0 00230D30 9001080C */  jal        func_00200640
+    /* 130EB0 00230D30 9001080C */  jal        DisplayActualLight__14CTrafficLightsFP7CEntity
     /* 130EB4 00230D34 2D204002 */   daddu     $a0, $s2, $zero
     /* 130EB8 00230D38 3D40023C */  lui        $v0, (0x403D3F7D >> 16)
     /* 130EBC 00230D3C 2D204002 */  daddu      $a0, $s2, $zero
@@ -1371,7 +1371,7 @@ glabel PreRender__7CEntityFv
     /* 130F00 00230D80 80C38397 */  lhu        $v1, %gp_rel(MI_TRAFFICLIGHTS_VERTICAL)($gp)
     /* 130F04 00230D84 06008314 */  bne        $a0, $v1, .L00230DA0
     /* 130F08 00230D88 00000000 */   nop
-    /* 130F0C 00230D8C 9001080C */  jal        func_00200640
+    /* 130F0C 00230D8C 9001080C */  jal        DisplayActualLight__14CTrafficLightsFP7CEntity
     /* 130F10 00230D90 2D204002 */   daddu     $a0, $s2, $zero
     /* 130F14 00230D94 A2000010 */  b          .L00231020
     /* 130F18 00230D98 00000000 */   nop
@@ -1380,7 +1380,7 @@ glabel PreRender__7CEntityFv
     /* 130F20 00230DA0 84C38397 */  lhu        $v1, %gp_rel(MI_TRAFFICLIGHTS_MIAMI)($gp)
     /* 130F24 00230DA4 12008314 */  bne        $a0, $v1, .L00230DF0
     /* 130F28 00230DA8 00000000 */   nop
-    /* 130F2C 00230DAC 9001080C */  jal        func_00200640
+    /* 130F2C 00230DAC 9001080C */  jal        DisplayActualLight__14CTrafficLightsFP7CEntity
     /* 130F30 00230DB0 2D204002 */   daddu     $a0, $s2, $zero
     /* 130F34 00230DB4 9940023C */  lui        $v0, (0x4099EB85 >> 16)
     /* 130F38 00230DB8 8041033C */  lui        $v1, (0x41800000 >> 16)
@@ -1401,7 +1401,7 @@ glabel PreRender__7CEntityFv
     /* 130F70 00230DF0 8CC38397 */  lhu        $v1, %gp_rel(MI_TRAFFICLIGHTS_TWOVERTICAL)($gp)
     /* 130F74 00230DF4 12008314 */  bne        $a0, $v1, .L00230E40
     /* 130F78 00230DF8 00000000 */   nop
-    /* 130F7C 00230DFC 9001080C */  jal        func_00200640
+    /* 130F7C 00230DFC 9001080C */  jal        DisplayActualLight__14CTrafficLightsFP7CEntity
     /* 130F80 00230E00 2D204002 */   daddu     $a0, $s2, $zero
     /* 130F84 00230E04 F040023C */  lui        $v0, (0x40F01893 >> 16)
     /* 130F88 00230E08 8041033C */  lui        $v1, (0x41800000 >> 16)
@@ -1422,7 +1422,7 @@ glabel PreRender__7CEntityFv
     /* 130FC0 00230E40 90C38397 */  lhu        $v1, %gp_rel(MI_TRAFFICLIGHTS_3)($gp)
     /* 130FC4 00230E44 06008314 */  bne        $a0, $v1, .L00230E60
     /* 130FC8 00230E48 00000000 */   nop
-    /* 130FCC 00230E4C 9001080C */  jal        func_00200640
+    /* 130FCC 00230E4C 9001080C */  jal        DisplayActualLight__14CTrafficLightsFP7CEntity
     /* 130FD0 00230E50 2D204002 */   daddu     $a0, $s2, $zero
     /* 130FD4 00230E54 72000010 */  b          .L00231020
     /* 130FD8 00230E58 00000000 */   nop
@@ -1435,7 +1435,7 @@ glabel PreRender__7CEntityFv
     /* 130FF0 00230E70 05008314 */  bne        $a0, $v1, .L00230E88
     /* 130FF4 00230E74 00000000 */   nop
   .L00230E78:
-    /* 130FF8 00230E78 9001080C */  jal        func_00200640
+    /* 130FF8 00230E78 9001080C */  jal        DisplayActualLight__14CTrafficLightsFP7CEntity
     /* 130FFC 00230E7C 2D204002 */   daddu     $a0, $s2, $zero
     /* 131000 00230E80 67000010 */  b          .L00231020
     /* 131004 00230E84 00000000 */   nop
@@ -1443,7 +1443,7 @@ glabel PreRender__7CEntityFv
     /* 131008 00230E88 98C38397 */  lhu        $v1, %gp_rel(MI_TRAFFICLIGHTS_5)($gp)
     /* 13100C 00230E8C 06008314 */  bne        $a0, $v1, .L00230EA8
     /* 131010 00230E90 00000000 */   nop
-    /* 131014 00230E94 9001080C */  jal        func_00200640
+    /* 131014 00230E94 9001080C */  jal        DisplayActualLight__14CTrafficLightsFP7CEntity
     /* 131018 00230E98 2D204002 */   daddu     $a0, $s2, $zero
     /* 13101C 00230E9C 60000010 */  b          .L00231020
     /* 131020 00230EA0 00000000 */   nop
@@ -1530,7 +1530,7 @@ glabel PreRender__7CEntityFv
     /* 131150 00230FD0 88C38397 */  lhu        $v1, %gp_rel(MI_TRAFFICLIGHTS_VEGAS)($gp)
     /* 131154 00230FD4 12008314 */  bne        $a0, $v1, .L00231020
     /* 131158 00230FD8 00000000 */   nop
-    /* 13115C 00230FDC 9001080C */  jal        func_00200640
+    /* 13115C 00230FDC 9001080C */  jal        DisplayActualLight__14CTrafficLightsFP7CEntity
     /* 131160 00230FE0 2D204002 */   daddu     $a0, $s2, $zero
     /* 131164 00230FE4 F040023C */  lui        $v0, (0x40F00000 >> 16)
     /* 131168 00230FE8 8041033C */  lui        $v1, (0x41800000 >> 16)
