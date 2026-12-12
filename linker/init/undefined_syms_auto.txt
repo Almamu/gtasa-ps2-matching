@@ -1,3 +1,5 @@
+D_0064A2B0 = 0x64A2B0;
+D_0064A350 = 0x64A350;
 m_colourLeftUOffset__12CPostEffects = 0x6686A8;
 m_colourRightUOffset__12CPostEffects = 0x6686AC;
 m_colourTopVOffset__12CPostEffects = 0x6686B0;
