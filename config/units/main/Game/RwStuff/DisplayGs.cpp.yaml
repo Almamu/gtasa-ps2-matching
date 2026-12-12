@@ -1,0 +1,3 @@
+src: src/Game/RwStuff/DisplayGs.cpp
+matched:
+- SetDisplayOffset__Fii
