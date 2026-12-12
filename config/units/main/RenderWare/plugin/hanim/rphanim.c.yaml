@@ -1,0 +1,10 @@
+src: src/RenderWare/plugin/hanim/rphanim.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RpHAnimFrameGetHierarchy
+- RpHAnimFrameGetID
+- RpHAnimFrameSetHierarchy
+- RpHAnimFrameSetID
+- RpHAnimHierarchyDetachFrameIndex
+- RpHAnimHierarchyGetMatrixArray
+- RpHAnimIDGetIndex

@@ -26,7 +26,7 @@ glabel func_0039CC80
     /* 29CE34 0039CCB4 D0CB0C0C */  jal        func_00332F40
     /* 29CE38 0039CCB8 0000A2AF */   sw        $v0, 0x0($sp)
     /* 29CE3C 0039CCBC 3E004010 */  beqz       $v0, .L0039CDB8
-    /* 29CE40 0039CCC0 1812828F */   lw        $v0, %gp_rel(D_0066C408)($gp)
+    /* 29CE40 0039CCC0 1812828F */   lw        $v0, %gp_rel(RpHAnimAtomicGlobals)($gp)
     /* 29CE44 0039CCC4 2D208002 */  daddu      $a0, $s4, $zero
     /* 29CE48 0039CCC8 04000624 */  addiu      $a2, $zero, 0x4
     /* 29CE4C 0039CCCC 21800202 */  addu       $s0, $s0, $v0

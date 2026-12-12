@@ -10,7 +10,7 @@
 nonmatching func_0039EBE8, 0x6C
 
 glabel func_0039EBE8
-    /* 29ED68 0039EBE8 1812828F */  lw         $v0, %gp_rel(D_0066C408)($gp)
+    /* 29ED68 0039EBE8 1812828F */  lw         $v0, %gp_rel(RpHAnimAtomicGlobals)($gp)
     /* 29ED6C 0039EBEC FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 29ED70 0039EBF0 21208200 */  addu       $a0, $a0, $v0
     /* 29ED74 0039EBF4 0000838C */  lw         $v1, 0x0($a0)

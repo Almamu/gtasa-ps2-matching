@@ -11,7 +11,7 @@ nonmatching func_0039CE08, 0x234
 
 glabel func_0039CE08
     /* 29CF88 0039CE08 60FFBD27 */  addiu      $sp, $sp, -0xA0
-    /* 29CF8C 0039CE0C 1812828F */  lw         $v0, %gp_rel(D_0066C408)($gp)
+    /* 29CF8C 0039CE0C 1812828F */  lw         $v0, %gp_rel(RpHAnimAtomicGlobals)($gp)
     /* 29CF90 0039CE10 7000B27F */  sq         $s2, 0x70($sp)
     /* 29CF94 0039CE14 2D28A003 */  daddu      $a1, $sp, $zero
     /* 29CF98 0039CE18 3000B67F */  sq         $s6, 0x30($sp)

@@ -45,7 +45,7 @@ glabel func_0039E298
     /* 29E490 0039E310 09F84000 */  jalr       $v0
     /* 29E494 0039E314 2D280002 */   daddu     $a1, $s0, $zero
     /* 29E498 0039E318 03004012 */  beqz       $s2, .L0039E328
-    /* 29E49C 0039E31C 1812828F */   lw        $v0, %gp_rel(D_0066C408)($gp)
+    /* 29E49C 0039E31C 1812828F */   lw        $v0, %gp_rel(RpHAnimAtomicGlobals)($gp)
     /* 29E4A0 0039E320 21104202 */  addu       $v0, $s2, $v0
     /* 29E4A4 0039E324 040040AC */  sw         $zero, 0x4($v0)
   .L0039E328:

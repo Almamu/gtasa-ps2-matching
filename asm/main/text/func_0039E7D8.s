@@ -19,7 +19,7 @@ glabel func_0039E7D8
     /* 29E970 0039E7F0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 29E974 0039E7F4 3000B17F */  sq         $s1, 0x30($sp)
     /* 29E978 0039E7F8 3A00133C */  lui        $s3, %hi(func_0039E7D8)
-    /* 29E97C 0039E7FC CA790E0C */  jal        func_0039E728
+    /* 29E97C 0039E7FC CA790E0C */  jal        RpHAnimFrameGetID
     /* 29E980 0039E800 0000518E */   lw        $s1, 0x0($s2)
     /* 29E984 0039E804 2D184000 */  daddu      $v1, $v0, $zero
     /* 29E988 0039E808 0400428E */  lw         $v0, 0x4($s2)

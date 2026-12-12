@@ -2,10 +2,8 @@
 
 #include <rwcore.h>
 #include <rpworld.h>
-#include "RenderWare/tool/anim/rtanim.h"
 #include <rphanim.h>
-/* RwFrameGetRootMacro */
-#include "RenderWare/src/baframe.h"
+#include "RenderWare/src/plcore/bamemory.h"
 
 /* The numbers left in this file: `+ 15` and `& ~15` align the matrix arrays to 16 bytes (for the SSE skinning), a
    hierarchy's stream header is 3 RwInt32s (and 3 more a node), and the free list's 128 is its block size (#4452) */
@@ -24,6 +22,40 @@ struct FrameLinkToHierarchyData
 /* the frame's animation extension, at the offset the plugin was registered with */
 #define FRAMEEXT(frame) RWPLUGINOFFSET(RpHAnimFrameExtension, frame, RpHAnimAtomicGlobals.engineOffset)
 #define FRAMEEXTCONST(frame) RWPLUGINOFFSETCONST(RpHAnimFrameExtension, frame, RpHAnimAtomicGlobals.engineOffset)
+
+typedef struct RpHAnimFrameExtension
+{
+    RwInt32 id;
+    RpHAnimHierarchy *hierarchy;
+} RpHAnimFrameExtension;
+
+typedef struct RpHAnimAtomicGlobalVars
+{
+    RwInt32 engineOffset;
+    RwFreeList *HAnimFreeList;
+} RpHAnimAtomicGlobalVars;
+
+enum
+{
+    rwID_HANIMPLUGIN = 0x11E,
+    rpHANIMSTREAMCURRENTVERSION = 0x100,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwFRAMEPRIVATEHIERARCHYSYNCLTM = 1,
+    rwFRAMEPRIVATEHIERARCHYSYNCOBJ = 2,
+    rwFRAMEPRIVATESUBTREESYNCLTM = 4,
+    rwFRAMEPRIVATESUBTREESYNCOBJ = 8
+};
+
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
+    RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
+extern void RpHAnimKeyFrameApply(void *matrix, void *frame);
+extern RtAnimInterpolator *RtAnimInterpolatorCreate(RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize);
+extern RtAnimInterpolator *RtAnimInterpolatorCreateSubInterpolator(RtAnimInterpolator *parentAnim,
+    RwInt32 startNode, RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize);
+extern void RtAnimInterpolatorDestroy(RtAnimInterpolator *anim);
+
+#define rtANIMGETINTERPFRAME(anim, index) ((void *)((RwUInt8 *)((anim) + 1) + (index) * (anim)->currentInterpKeyFrameSize))
 
 #define rpHANIMMAXSTACKDEPTH 32
 
@@ -73,7 +105,7 @@ static void *HAnimOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     RtAnimInterpolatorInfo interpInfo;
 
-    RpHAnimAtomicGlobals.HAnimFreeList = RwFreeListCreateAndPreallocateSpace(
+    RpHAnimAtomicGlobals.HAnimFreeList = func_00335D38(
         sizeof(RpHAnimHierarchy), _rpHAnimHierarchyFreeListBlockSize, sizeof(RwUInt32),
         _rpHAnimHierarchyFreeListPreallocBlocks, &_rpHAnimHierarchyFreeList, rwMEMHINTDUR_GLOBAL | rwID_HANIMPLUGIN);
     if (!RpHAnimAtomicGlobals.HAnimFreeList)
@@ -112,8 +144,8 @@ static void *HAnimConstructor(void *object, RwInt32 offset, RwInt32 size)
 {
     RpHAnimFrameExtension *frameExt = FRAMEEXT(object);
 
-    frameExt->hierarchy = NULL;
     frameExt->id = -1;
+    frameExt->hierarchy = NULL;
 
     return object;
 }
@@ -653,7 +685,7 @@ static RwBool HAnimHierarchyUpdateFramesOnly(RpHAnimHierarchy *hierarchy)
     RwMatrix parentMatrix;
     RwInt32 iNode;
     RwInt32 keyFrameSize;
-    RtAnimKeyFrameApplyCallBack keyFrameApplyCB;
+    RtAnimKeyFrameApplyCallBack *keyFrameApplyCB;
     RwMatrix *stackTop;
     RpHAnimNodeInfo *nodeInfo;
     void *nodeInterpFrame;
@@ -688,14 +720,14 @@ static RwBool HAnimHierarchyUpdateFramesOnly(RpHAnimHierarchy *hierarchy)
 
     if (flags & rpHANIMHIERARCHYUPDATELTMS)
     {
-        if (!(rwObjectGetPrivateFlags(RwFrameGetRootMacro(hierarchy->parentFrame)) &
+        if (!(rwObjectGetPrivateFlags(hierarchy->parentFrame->root) &
               (rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ)))
         {
             rwLinkListAddLLLink(&RWSRCGLOBAL(dirtyFrameList),
-                                &RwFrameGetRootMacro(hierarchy->parentFrame)->inDirtyListLink);
+                                &hierarchy->parentFrame->root->inDirtyListLink);
 
-            rwObjectSetPrivateFlags(RwFrameGetRootMacro(hierarchy->parentFrame),
-                                    rwObjectGetPrivateFlags(RwFrameGetRootMacro(hierarchy->parentFrame)) |
+            rwObjectSetPrivateFlags(hierarchy->parentFrame->root,
+                                    rwObjectGetPrivateFlags(hierarchy->parentFrame->root) |
                                         rwFRAMEPRIVATEHIERARCHYSYNCOBJ);
         }
     }
@@ -780,7 +812,7 @@ RwBool RpHAnimHierarchyUpdateMatrices(RpHAnimHierarchy *hierarchy)
     RwMatrix hierarchyLTM;
     RwMatrix identity;
     RwInt32 keyFrameSize;
-    RtAnimKeyFrameApplyCallBack keyFrameApplyCB;
+    RtAnimKeyFrameApplyCallBack *keyFrameApplyCB;
     RwMatrix *parentStack[rpHANIMMAXSTACKDEPTH];
     RwMatrix **stackTop;
     RwMatrix *parentMatrix;
@@ -858,14 +890,14 @@ RwBool RpHAnimHierarchyUpdateMatrices(RpHAnimHierarchy *hierarchy)
 
     if (flags & rpHANIMHIERARCHYUPDATELTMS)
     {
-        if (!(rwObjectGetPrivateFlags(RwFrameGetRootMacro(hierarchy->parentFrame)) &
+        if (!(rwObjectGetPrivateFlags(hierarchy->parentFrame->root) &
               (rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ)))
         {
             rwLinkListAddLLLink(&RWSRCGLOBAL(dirtyFrameList),
-                                &RwFrameGetRootMacro(hierarchy->parentFrame)->inDirtyListLink);
+                                &hierarchy->parentFrame->root->inDirtyListLink);
 
-            rwObjectSetPrivateFlags(RwFrameGetRootMacro(hierarchy->parentFrame),
-                                    rwObjectGetPrivateFlags(RwFrameGetRootMacro(hierarchy->parentFrame)) |
+            rwObjectSetPrivateFlags(hierarchy->parentFrame->root,
+                                    rwObjectGetPrivateFlags(hierarchy->parentFrame->root) |
                                         rwFRAMEPRIVATEHIERARCHYSYNCOBJ);
         }
     }

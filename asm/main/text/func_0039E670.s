@@ -35,7 +35,7 @@ glabel RpHAnimPluginAttach
     /* 29E844 0039E6C4 3A00053C */  lui        $a1, %hi(func_0039CE08)
     /* 29E848 0039E6C8 3A00063C */  lui        $a2, %hi(func_0039CC80)
     /* 29E84C 0039E6CC 3A00073C */  lui        $a3, %hi(func_0039EBE8)
-    /* 29E850 0039E6D0 181282AF */  sw         $v0, %gp_rel(D_0066C408)($gp)
+    /* 29E850 0039E6D0 181282AF */  sw         $v0, %gp_rel(RpHAnimAtomicGlobals)($gp)
     /* 29E854 0039E6D4 08CEA524 */  addiu      $a1, $a1, %lo(func_0039CE08)
     /* 29E858 0039E6D8 80CCC624 */  addiu      $a2, $a2, %lo(func_0039CC80)
     /* 29E85C 0039E6DC E8EBE724 */  addiu      $a3, $a3, %lo(func_0039EBE8)
@@ -43,7 +43,7 @@ glabel RpHAnimPluginAttach
     /* 29E864 0039E6E4 1E010424 */   addiu     $a0, $zero, 0x11E
     /* 29E868 0039E6E8 04004004 */  bltz       $v0, .L0039E6FC
     /* 29E86C 0039E6EC 2D180000 */   daddu     $v1, $zero, $zero
-    /* 29E870 0039E6F0 1812828F */  lw         $v0, %gp_rel(D_0066C408)($gp)
+    /* 29E870 0039E6F0 1812828F */  lw         $v0, %gp_rel(RpHAnimAtomicGlobals)($gp)
     /* 29E874 0039E6F4 00004228 */  slti       $v0, $v0, 0x0
     /* 29E878 0039E6F8 01004338 */  xori       $v1, $v0, 0x1
   .L0039E6FC:
