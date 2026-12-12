@@ -110,6 +110,8 @@ def sext16(v: int) -> int:
 def functions(obj: Path, gp0: int = 0):
     """{name: (words [(word, mask)], relocs [(index, type, symbol)])} and {name: binding}"""
     out = subprocess.run([OBJDUMP, "-d", "-r", "-z", str(obj)], capture_output=True, text=True, check=True).stdout
+    elf = mwobj.Object(obj)
+    section_objects = {elf.section_name(i): name for i, name in mwobj.rodata_section_objects(elf).items()}
     funcs = {}
     cur = None
     for line in out.splitlines():
@@ -119,7 +121,8 @@ def functions(obj: Path, gp0: int = 0):
             cur[0].append([int(m.group(2), 16), 0xFFFFFFFF])
         elif cur is not None and (m := RELOC.match(line)):
             cur[0][-1][1] = RELOC_MASK.get(m.group(2), 0)
-            cur[1].append((len(cur[0]) - 1, m.group(2), m.group(3)))
+            symbol = m.group(3)
+            cur[1].append((len(cur[0]) - 1, m.group(2), section_objects.get(symbol, symbol)))
     table = subprocess.run([OBJDUMP, "-t", str(obj)], capture_output=True, text=True, check=True).stdout
     binding = {}  # every symbol's: g (global), w (weak), l (local)
     for line in table.splitlines():

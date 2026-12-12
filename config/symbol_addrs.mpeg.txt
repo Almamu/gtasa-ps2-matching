@@ -44,6 +44,15 @@ setD4_CHCR = 0x0088E258; // type:func
 _ErrMessage = 0x00898B28; // type:func
 
 // Local helper copies in the MPEG SDK extension parser object.
+_sequenceExtension = 0x00892BB8; // type:func
+_quantMatrixExtension = 0x00892CF8; // type:func
+_sequenceScalableExtension = 0x00892DE0; // type:func
+_unknown_extension = 0x00892DF0; // type:func
+_pictureCodingExtension = 0x00892E00; // type:func
+_pictureSpatialScalableExtension = 0x00892FE8; // type:func
+_pictureTemporalScalableExtension = 0x00892FF8; // type:func
+_copyrightExtension = 0x00893458; // type:func
+_extensionAndUserData = 0x00893008; // type:func
 waitIpuIdleForExtension = 0x008931D8; // type:func
 _flushBuf = 0x00893210; // type:func
 flushBuf32 = 0x00893370; // type:func
