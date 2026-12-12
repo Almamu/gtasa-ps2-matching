@@ -1,14 +1,46 @@
-#include "bastream.h"
+#include <rwplcore.h>
 
-#include "baerr.h"
-
-#include <stdio.h>
 #include <string.h>
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/bastream.c#1 $";
+typedef struct rwStreamGlobals { RwFreeList *streamFreeList; } rwStreamGlobals;
 
-/* Android's (balibtyp.h): the file functions go through RwEngineInstance */
+enum
+{
+    SEEK_CUR = 1,
+    rwID_COREPLUGIN = 1,
+    rwID_STREAMMODULE = 0x404,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwMEMHINTFLAG_RESIZABLE = 0x1000000,
+    rwSTREAMSTACKSIZE = 0x200,
+    E_RW_BADOPEN = 0x80000002,
+    E_RW_ENDOFSTREAM = 0x5,
+    E_RW_INVSTREAMACCESSTYPE = 0xD,
+    E_RW_INVSTREAMTYPE = 0xE,
+    E_RW_NOMEM = 0x80000013,
+    E_RW_READ = 0x8000001A,
+    E_RW_WRITE = 0x8000001C
+};
+
+extern RwModuleInfo streamModule;
+extern RwInt32 _rwStreamFreeListBlockSize;
+extern RwInt32 _rwStreamFreeListPreallocBlocks;
+extern RwFreeList _rwStreamFreeList;
+
+extern RwFreeList *func_00335D38(RwInt32 size, RwInt32 entries, RwInt32 alignment, RwInt32 preallocate,
+                                 RwFreeList *storage, RwUInt32 hint);
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+
+#define SetStreamError(args) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_COREPLUGIN; \
+        error.errorCode = func_003331D8 args; \
+        func_003332A0(&error); \
+    } while (0)
+
 #define RwFopen(_name, _mode) (RWSRCGLOBAL(fileFuncs).rwfopen(_name, _mode))
 #define RwFclose(_fptr) (RWSRCGLOBAL(fileFuncs).rwfclose(_fptr))
 #define RwFread(_addr, _size, _count, _fptr) (RWSRCGLOBAL(fileFuncs).rwfread(_addr, _size, _count, _fptr))
@@ -16,9 +48,6 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/
 #define RwFeof(_fptr) (RWSRCGLOBAL(fileFuncs).rwfeof(_fptr))
 #define RwFseek(_fptr, _offset, _origin) (RWSRCGLOBAL(fileFuncs).rwfseek(_fptr, _offset, _origin))
 #define RwFtell(_fptr) (RWSRCGLOBAL(fileFuncs).rwftell(_fptr))
-
-/* The SDK's bastream.obj (rwcore.lib, stamped 48 build 9044) has the same bytes as the game, so the differences in the
-   drafts below are that compiler's against cl 13.00.9466 */
 
 #define RWSTREAMGLOBAL(var) (RWPLUGINOFFSET(rwStreamGlobals, RwEngineInstance, streamModule.globalsOffset)->var)
 
@@ -32,12 +61,6 @@ union _rwvoidptr
     void *voidptr;
 };
 
-static RwModuleInfo streamModule;
-
-static RwInt32 _rwStreamFreeListBlockSize = 16; /* a free list's default block size */
-static RwInt32 _rwStreamFreeListPreallocBlocks = 1;
-static RwFreeList _rwStreamFreeList;
-
 void RwStreamSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
     _rwStreamFreeListBlockSize = blockSize;
@@ -49,7 +72,7 @@ void *_rwStreamModuleOpen(void *instance, RwInt32 offset, RwInt32 size)
     streamModule.globalsOffset = offset;
 
     RWSTREAMGLOBAL(streamFreeList) =
-        RwFreeListCreateAndPreallocateSpace(sizeof(RwStream), _rwStreamFreeListBlockSize, sizeof(RwUInt32),
+        func_00335D38(sizeof(RwStream), _rwStreamFreeListBlockSize, sizeof(RwUInt32),
                                             _rwStreamFreeListPreallocBlocks, &_rwStreamFreeList,
                                             rwID_STREAMMODULE | rwMEMHINTDUR_GLOBAL);
     if (!RWSTREAMGLOBAL(streamFreeList))
@@ -92,9 +115,6 @@ static RwStream *StreamFileInitialize(RwStream *stream, const void *pData)
     return stream;
 }
 
-/* The result NULL at its declaration and set only once the file is open, and StreamMemoryInitialize's set in each case
-   and returned once (Android starts it at stream and sets NULL in the default case): RwStreamOpen, which inlines both,
-   keeps it in esi and clears it at the start of each case as the original does only this way */
 static RwStream *StreamFileNameInitialize(RwStream *stream, RwStreamAccessType accessType, const void *pData)
 {
     RwStream *result = NULL;
@@ -113,7 +133,7 @@ static RwStream *StreamFileNameInitialize(RwStream *stream, RwStreamAccessType a
         fp = RwFopen(cpFile, "ab");
         break;
     default:
-        RWERRORCORE((E_RW_INVSTREAMACCESSTYPE));
+        SetStreamError((E_RW_INVSTREAMACCESSTYPE));
         fp = NULL;
         break;
     }
@@ -125,8 +145,7 @@ static RwStream *StreamFileNameInitialize(RwStream *stream, RwStreamAccessType a
     }
     else
     {
-        /* PC's says which file it couldn't open, where Android's returns NULL without a word */
-        RWERRORCORE((E_RW_BADOPEN, cpFile));
+        SetStreamError((E_RW_BADOPEN, cpFile));
     }
 
     return result;
@@ -159,7 +178,7 @@ static RwStream *StreamMemoryInitialize(RwStream *stream, RwStreamAccessType acc
         result = stream;
         break;
     default:
-        RWERRORCORE((E_RW_INVSTREAMACCESSTYPE));
+        SetStreamError((E_RW_INVSTREAMACCESSTYPE));
         break;
     }
 
@@ -173,14 +192,9 @@ static RwStream *StreamCustomInitialize(RwStream *stream, const void *pData)
     return stream;
 }
 
-RwStream *_rwStreamInitialize(RwStream *stream, RwBool rwOwned, RwStreamType type, RwStreamAccessType accessType,
+RwStream *_rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv(RwStream *stream, RwBool rwOwned, RwStreamType type, RwStreamAccessType accessType,
                               const void *pData)
 {
-    /* Android's text sets it to NULL in the default case instead, which doesn't match under VC6. libGTASA's line
-       table has this form: the cases' calls are on lines 403, 407, 411 and 415 and the default's RWERROR on 419
-       (`case:`, the call, `break;` and a blank line each), the function's closing brace on 424, so the default has
-       only the error and its break, with the switch's brace and a blank line before the return. The DWARF also gives
-       each helper its own result local (rwnull) */
     RwStream *result = NULL;
 
     if (!stream)
@@ -207,7 +221,7 @@ RwStream *_rwStreamInitialize(RwStream *stream, RwBool rwOwned, RwStreamType typ
         result = StreamCustomInitialize(stream, pData);
         break;
     default:
-        RWERRORCORE((E_RW_INVSTREAMTYPE));
+        SetStreamError((E_RW_INVSTREAMTYPE));
         break;
     }
 
@@ -228,11 +242,11 @@ RwUInt32 RwStreamRead(RwStream *stream, void *buffer, RwUInt32 length)
         {
             if (RwFeof(fp))
             {
-                RWERRORCORE((E_RW_ENDOFSTREAM));
+                SetStreamError((E_RW_ENDOFSTREAM));
             }
             else
             {
-                RWERRORCORE((E_RW_READ));
+                SetStreamError((E_RW_READ));
             }
         }
 
@@ -246,7 +260,7 @@ RwUInt32 RwStreamRead(RwStream *stream, void *buffer, RwUInt32 length)
         if (length > (smpMem->nSize - smpMem->position))
         {
             length = smpMem->nSize - smpMem->position;
-            RWERRORCORE((E_RW_ENDOFSTREAM));
+            SetStreamError((E_RW_ENDOFSTREAM));
         }
 
         memcpy(buffer, smpMem->memBlock + smpMem->position, length);
@@ -257,7 +271,7 @@ RwUInt32 RwStreamRead(RwStream *stream, void *buffer, RwUInt32 length)
     case rwSTREAMCUSTOM:
         return stream->Type.custom.sfnread(stream->Type.custom.data, buffer, length);
     default:
-        RWERRORCORE((E_RW_INVSTREAMTYPE));
+        SetStreamError((E_RW_INVSTREAMTYPE));
         return 0;
     }
 }
@@ -274,7 +288,7 @@ RwStream *RwStreamWrite(RwStream *stream, const void *buffer, RwUInt32 length)
 
         if (nBytesWritten != length)
         {
-            RWERRORCORE((E_RW_WRITE));
+            SetStreamError((E_RW_WRITE));
             return NULL;
         }
 
@@ -289,7 +303,7 @@ RwStream *RwStreamWrite(RwStream *stream, const void *buffer, RwUInt32 length)
             smpMem->memBlock = (RwUInt8 *)RwMalloc(rwSTREAMSTACKSIZE, rwID_STREAMMODULE | rwMEMHINTDUR_EVENT);
             if (!smpMem->memBlock)
             {
-                RWERRORCORE((E_RW_NOMEM, rwSTREAMSTACKSIZE));
+                SetStreamError((E_RW_NOMEM, rwSTREAMSTACKSIZE));
                 return NULL;
             }
 
@@ -305,7 +319,7 @@ RwStream *RwStreamWrite(RwStream *stream, const void *buffer, RwUInt32 length)
 
             if (!pData)
             {
-                RWERRORCORE((E_RW_NOMEM, nAllocSize - smpMem->nSize));
+                SetStreamError((E_RW_NOMEM, nAllocSize - smpMem->nSize));
                 return NULL;
             }
 
@@ -326,13 +340,11 @@ RwStream *RwStreamWrite(RwStream *stream, const void *buffer, RwUInt32 length)
 
         return stream;
     default:
-        RWERRORCORE((E_RW_INVSTREAMTYPE));
+        SetStreamError((E_RW_INVSTREAMTYPE));
         return NULL;
     }
 }
 
-/* The file case keeps its result in a local, returned once: VC6 then saves edi only in that case, as the original
-   does (with a return in each branch it pushes edi on entry) */
 RwStream *RwStreamSkip(RwStream *stream, RwUInt32 offset)
 {
     if (offset == 0)
@@ -352,7 +364,7 @@ RwStream *RwStreamSkip(RwStream *stream, RwUInt32 offset)
         {
             if (RwFeof(fp))
             {
-                RWERRORCORE((E_RW_ENDOFSTREAM));
+                SetStreamError((E_RW_ENDOFSTREAM));
             }
 
             result = NULL;
@@ -371,7 +383,7 @@ RwStream *RwStreamSkip(RwStream *stream, RwUInt32 offset)
         if (offset + smpMem->position > smpMem->nSize)
         {
             smpMem->position = smpMem->nSize;
-            RWERRORCORE((E_RW_ENDOFSTREAM));
+            SetStreamError((E_RW_ENDOFSTREAM));
             return NULL;
         }
 
@@ -387,7 +399,7 @@ RwStream *RwStreamSkip(RwStream *stream, RwUInt32 offset)
 
         return stream;
     default:
-        RWERRORCORE((E_RW_INVSTREAMTYPE));
+        SetStreamError((E_RW_INVSTREAMTYPE));
         return NULL;
     }
 }
@@ -429,13 +441,13 @@ RwBool RwStreamClose(RwStream *stream, void *pData)
         result = TRUE;
         break;
     default:
-        RWERRORCORE((E_RW_INVSTREAMTYPE));
+        SetStreamError((E_RW_INVSTREAMTYPE));
         return FALSE;
     }
 
     if (stream->rwOwned)
     {
-        RwFreeListFree(RWSTREAMGLOBAL(streamFreeList), stream);
+        RWSRCGLOBAL(memoryFree)(RWSTREAMGLOBAL(streamFreeList), stream);
     }
 
     return result;
@@ -443,14 +455,12 @@ RwBool RwStreamClose(RwStream *stream, void *pData)
 
 RwStream *RwStreamOpen(RwStreamType type, RwStreamAccessType accessType, const void *pData)
 {
-    RwStream *stream = (RwStream *)RwFreeListAlloc(RWSTREAMGLOBAL(streamFreeList),
+    RwStream *stream = (RwStream *)RWSRCGLOBAL(memoryAlloc)(RWSTREAMGLOBAL(streamFreeList),
                                                    rwID_STREAMMODULE | rwMEMHINTDUR_EVENT);
 
-    /* one return, as libGTASA's has it (its epilogue on bastream.cpp 884's return row, and r4, the stream, set to NULL
-     * in the failure arm) */
-    if (!_rwStreamInitialize(stream, TRUE, type, accessType, pData))
+    if (!_rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv(stream, TRUE, type, accessType, pData))
     {
-        RwFreeListFree(RWSTREAMGLOBAL(streamFreeList), stream);
+        RWSRCGLOBAL(memoryFree)(RWSTREAMGLOBAL(streamFreeList), stream);
         stream = NULL;
     }
 
