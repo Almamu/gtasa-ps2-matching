@@ -408,9 +408,9 @@ glabel func_003BB610
     /* 2BBD30 003BBBB0 C4E0308C */  lw         $s0, %lo(D_006FE0C4)($at)
     /* 2BBD34 003BBBB4 04000316 */  bne        $s0, $v1, .L003BBBC8
     /* 2BBD38 003BBBB8 1803A0E7 */   swc1      $f0, 0x318($sp)
-    /* 2BBD3C 003BBBBC 6500013C */  lui        $at, %hi(D_00651350)
+    /* 2BBD3C 003BBBBC 6500013C */  lui        $at, %hi(ms_iDefaultTime__27CTaskComplexFollowNodeRoute)
     /* 2BBD40 003BBBC0 05000010 */  b          .L003BBBD8
-    /* 2BBD44 003BBBC4 5013308C */   lw        $s0, %lo(D_00651350)($at)
+    /* 2BBD44 003BBBC4 5013308C */   lw        $s0, %lo(ms_iDefaultTime__27CTaskComplexFollowNodeRoute)($at)
   .L003BBBC8:
     /* 2BBD48 003BBBC8 FEFF0224 */  addiu      $v0, $zero, -0x2
     /* 2BBD4C 003BBBCC 02000216 */  bne        $s0, $v0, .L003BBBD8

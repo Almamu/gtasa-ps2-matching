@@ -329,7 +329,7 @@ glabel Init__11CTheScriptsFv
     /* F9108 001F8F88 E093A524 */  addiu      $a1, $a1, %lo(ScriptSphereArray__11CTheScripts)
     /* F910C 001F8F8C 7C0480A3 */  sb         $zero, %gp_rel(bMiniGameInProgress__11CTheScripts)($gp)
     /* F9110 001F8F90 B80482AF */  sw         $v0, %gp_rel(ForceRandomCarModel__11CTheScripts)($gp)
-    /* F9114 001F8F94 800483A3 */  sb         $v1, %gp_rel(D_0066B670)($gp)
+    /* F9114 001F8F94 800483A3 */  sb         $v1, %gp_rel(bDisplayNonMiniGameHelpMessages__11CTheScripts)($gp)
     /* F9118 001F8F98 840480A3 */  sb         $zero, %gp_rel(bPlayerHasMetDebbieHarry__11CTheScripts)($gp)
     /* F911C 001F8F9C 880480A3 */  sb         $zero, %gp_rel(RiotIntensity__11CTheScripts)($gp)
     /* F9120 001F8FA0 8C0480A3 */  sb         $zero, %gp_rel(bPlayerIsOffTheMap__11CTheScripts)($gp)
