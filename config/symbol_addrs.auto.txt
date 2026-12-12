@@ -2704,6 +2704,7 @@ RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb = 0x0
 RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb = 0x002994E0; // type:func
 UpdateCoronaCoors__8CCoronasFUiRC7CVectorff = 0x00299BD0; // type:func
 DoSunAndMoon__8CCoronasFv = 0x00299D20; // type:func
+GetDayNightBalance__Fv = 0x0029A000; // type:func
 ProcessLightsForEntity__7CEntityFv = 0x0029A130; // type:func
 __ct__5CFireFv = 0x0029B9B0; // type:func
 Initialise__5CFireFv = 0x0029B9E0; // type:func
