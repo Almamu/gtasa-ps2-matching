@@ -155,7 +155,7 @@ glabel func_00895D10
     /* 859C 00895F1C D000A427 */  addiu      $a0, $sp, 0xD0
     /* 85A0 00895F20 2D28A001 */  daddu      $a1, $t5, $zero
     /* 85A4 00895F24 FFFF6634 */  ori        $a2, $v1, (0x80FFFFFF & 0xFFFF)
-    /* 85A8 00895F28 C855220C */  jal        func_00895720
+    /* 85A8 00895F28 C855220C */  jal        BlendDirtPalette__FPUiPCUiUiii
     /* 85AC 00895F2C 10000724 */   addiu     $a3, $zero, 0x10
     /* 85B0 00895F30 2D408001 */  daddu      $t0, $t4, $zero
     /* 85B4 00895F34 FF80033C */  lui        $v1, (0x80FFFFFF >> 16)
@@ -163,7 +163,7 @@ glabel func_00895D10
     /* 85BC 00895F3C FFFF0C25 */  addiu      $t4, $t0, -0x1
     /* 85C0 00895F40 2D28A001 */  daddu      $a1, $t5, $zero
     /* 85C4 00895F44 10000724 */  addiu      $a3, $zero, 0x10
-    /* 85C8 00895F48 C855220C */  jal        func_00895720
+    /* 85C8 00895F48 C855220C */  jal        BlendDirtPalette__FPUiPCUiUiii
     /* 85CC 00895F4C FFFF6634 */   ori       $a2, $v1, (0x80FFFFFF & 0xFFFF)
     /* 85D0 00895F50 FF006531 */  andi       $a1, $t3, 0xFF
     /* 85D4 00895F54 2D204000 */  daddu      $a0, $v0, $zero

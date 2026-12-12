@@ -13,6 +13,7 @@ matched:
 - Render__6CRopesFv
 - SetSpeedOfTopNode__6CRopesFUi7CVector
 - Shutdown__6CRopesFv
+- UpdateWeightInRope__5CRopeF7CVectorfP7CVector
 - Update__6CRopesFv
 constants:
   CreateHookObjectForRope__5CRopeFv+0x28: 0x006506E0

@@ -8,3 +8,21 @@ matched:
 - RemoveIfThisIsAProjectile__15CProjectileInfoFP7CObject
 - RemoveNotAdd__15CProjectileInfoFP7CEntity11eWeaponType7CVector
 - RemoveProjectile__15CProjectileInfoFP15CProjectileInfoP11CProjectile
+- Update__15CProjectileInfoFv
+constants:
+  Update__15CProjectileInfoFv+0x110: 0x00663C98
+  Update__15CProjectileInfoFv+0x674: 0x00663C9C
+  Update__15CProjectileInfoFv+0x6f4: 0x00663CA0
+  Update__15CProjectileInfoFv+0xf0c: 0x00663CA4
+  Update__15CProjectileInfoFv+0xf8c: 0x00664CBC
+  Update__15CProjectileInfoFv+0xf90: 0x00664CB8
+shared:
+  Update__15CProjectileInfoFv+0xf8: 0x00663BD0
+  Update__15CProjectileInfoFv+0x150: 0x00663504
+  Update__15CProjectileInfoFv+0x298: 0x00663848
+  Update__15CProjectileInfoFv+0x2a0: 0x006637F0
+  Update__15CProjectileInfoFv+0x378: 0x00663B54
+  Update__15CProjectileInfoFv+0x538: 0x00663B84
+  Update__15CProjectileInfoFv+0x564: 0x00663360
+  Update__15CProjectileInfoFv+0xf44: 0x00663B88
+  Update__15CProjectileInfoFv+0xf6c: 0x00663308

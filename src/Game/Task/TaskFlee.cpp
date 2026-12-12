@@ -589,14 +589,17 @@ CTask *CTaskComplexSmartFleeEntity::CreateNextSubTask(CPed *pPed)
 }
 #pragma auto_inline on
 
-// two CreateSubTask calls, which cl merges: written once, the shared call sets ecx after the push, not before
 CTask *CTaskComplexSmartFleeEntity::CreateFirstSubTask(CPed *pPed)
 {
-    CTask *pTask; // unused: libGTASA's DWARF declares it here (L855) with no location
+    CTask *pTask;
     if (m_pFleeEntity == NULL)
         return NULL;
     g_InterestingEvents.Add(CInterestingEvents::EPanickedPed, pPed);
-    if (!pPed->m_nPedFlags.bInVehicle)
+    if (pPed->m_nPedFlags.bInVehicle)
+    {
+        pTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT);
+    }
+    else
     {
         if (!g_ikChainMan.IsLooking(pPed))
         {
@@ -607,10 +610,10 @@ CTask *CTaskComplexSmartFleeEntity::CreateFirstSubTask(CPed *pPed)
             else
                 g_ikChainMan.LookAt("TaskSmartFleeEntity", pPed, m_pFleeEntity, FLEE_ENTITY_LOOK_TIME, -1, NULL, true,
                                     LOOK_AT_DEFAULT_SPEED, LOOK_AT_DEFAULT_BLEND_TIME, LOOK_AT_DEFAULT_PRIORITY, false);
-            return CreateSubTask(CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT);
         }
+        pTask = CreateSubTask(CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT);
     }
-    return CreateSubTask(CTaskTypes::TASK_COMPLEX_SMART_FLEE_POINT);
+    return pTask;
 }
 
 // the original saves edi only once past the first two tests, which needs the early return (Android has an else if),
