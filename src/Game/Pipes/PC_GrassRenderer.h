@@ -7,6 +7,8 @@
 #include "../Maths/Vector.h"
 #include "PC_PlantsMgr.h"
 
+struct PS2GrassMesh;
+
 class CGrassRenderer
 {
     static CVector m_vecCameraPos;
@@ -34,6 +36,7 @@ public:
     static void SetGlobalCameraPos(const CVector &camPos);
     static void SetCloseFarAlphaDist(float closeDist, float farDist);
     static void SetGlobalWindBending(float bending);
+    static RwBool8 WriteSetupPacket(const PS2GrassMesh *pMesh);
     static void SetCurrentScanCode(uint16 currScanCode);
 };
 

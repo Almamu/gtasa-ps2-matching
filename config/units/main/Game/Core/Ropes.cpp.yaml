@@ -14,9 +14,13 @@ matched:
 - SetSpeedOfTopNode__6CRopesFUi7CVector
 - Shutdown__6CRopesFv
 - UpdateWeightInRope__5CRopeF7CVectorfP7CVector
+- Update__5CRopeFv
 - Update__6CRopesFv
 - __ct__5CRopeFv
 constants:
   CreateHookObjectForRope__5CRopeFv+0x28: 0x006506E0
   CreateRopeForSwatPed__6CRopesFRC7CVector+0x18: 0x0066C438
   RegisterRope__6CRopesFUiUi7CVectorbUcbP9CPhysicali+0x4a4: 0x006506C0
+  Update__5CRopeFv+0xb1c: 0x00667CEC
+  Update__5CRopeFv+0xb24: 0x00667CE8
+  Update__5CRopeFv+0x135c: 0x00650700
