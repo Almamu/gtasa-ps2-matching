@@ -223,6 +223,86 @@ int32 InitialiseMemoryCard()
     return 0;
 }
 
+#ifdef GTA_PS2
+extern "C" int DelayThread(int usec);
+
+// Names inferred from the constructor table, startup movie code and main game loop.
+void InitialiseGlobalObjects();
+void PlayStartupMovies();
+void RunGame();
+extern bool gMemoryCardCheckedAtStartup;
+
+// The PS2 checks memory cards before startup movies only when card initialisation requests it.
+int main()
+{
+    InitialiseGlobalObjects();
+    InitialisePlatform();
+    if (!RsEventHandler(rsINITIALIZE, NULL))
+        return 0;
+
+    if (InitialiseMemoryCard())
+    {
+        LoadCodeOverlay("init.pm", _overlay_load);
+        GameInit();
+        DelayThread(2000000);
+        CGame::InitialiseEssentialsAfterRW();
+        FrontEndMenuManager.CheckMemoryCardAtStartUp();
+        gMemoryCardCheckedAtStartup = true;
+        PlayStartupMovies();
+        LoadCodeOverlay("init.pm", _overlay_load);
+    }
+    else
+    {
+        PlayStartupMovies();
+        LoadCodeOverlay("init.pm", _overlay_load);
+        GameInit();
+        DelayThread(2000000);
+        CGame::InitialiseEssentialsAfterRW();
+    }
+
+    CLoadingScreen::Init(true);
+    CGame::InitialiseCoreDataAfterRW();
+    RunGame();
+    return 0;
+}
+
+// The startup movie player changes the graphics mode while its PS2 overlay is loaded.
+RwBool SuspendGameGraphics();
+void ResumeGameGraphics();
+void InitialiseMpegPlayer();
+void ShutdownMpegPlayer();
+void PlayMpeg(const char *filename, RwBool canSkip, int minimumBytesBeforeSkip);
+
+extern RwBool gStartupMoviesPlayed;
+
+void PlayStartupMovies()
+{
+    if (gMemoryCardCheckedAtStartup)
+        SuspendGameGraphics();
+
+    LoadCodeOverlay("mpeg.pm", _overlay_load);
+    InitialiseMpegPlayer();
+
+    if (!gStartupMoviesPlayed)
+    {
+        float unskippableMegabytes = 2.75f;
+        PlayMpeg("movies\\vcpal.pss", false, static_cast<int>(unskippableMegabytes * 1000000.0f));
+    }
+
+    if (!gStartupMoviesPlayed)
+    {
+        gStartupMoviesPlayed = true;
+        PlayMpeg("movies\\open1pal.pss", true, 0);
+    }
+
+    ShutdownMpegPlayer();
+    ForgetCodeOverlay();
+
+    if (gMemoryCardCheckedAtStartup)
+        ResumeGameGraphics();
+}
+#endif
+
 // The PS2's IOP set-up, which its start-up (0x245820) runs: libkernl's and libsif's (eekernel.h, sifrpc.h, sifdev.h)
 extern "C" void sceSifInitRpc(unsigned int mode);
 extern "C" int sceSifRebootIop(const char *img);

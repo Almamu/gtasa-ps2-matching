@@ -1,7 +1,5 @@
-// libjpeg's interface, as far as the game's wrapper in jpeg.cpp uses it. libjpeg is a library, linked from its asm, so
-// these are declarations only. Written from the asm, not from libjpeg's source: only the members jpeg.cpp touches are
-// named, at the offsets its code reads and writes, and the sizes are the ones it passes to jpeg_CreateCompress and
-// jpeg_CreateDecompress. Names are those Android's jpeg.cpp uses.
+// The PS2 libjpeg ABI used by the game wrappers and compressor lifecycle code.
+// Fields are named where the game reads or writes them.
 #pragma once
 
 
@@ -12,6 +10,7 @@ typedef unsigned char boolean;
 typedef unsigned char JSAMPLE;
 typedef JSAMPLE *JSAMPROW;
 typedef JSAMPROW *JSAMPARRAY;
+typedef JSAMPARRAY *JSAMPIMAGE;
 typedef unsigned int JDIMENSION;
 typedef unsigned char JOCTET;
 
@@ -35,6 +34,12 @@ enum J_DCT_METHOD
     JDCT_FLOAT = 2,
 };
 
+struct jpeg_common_struct;
+struct jpeg_memory_mgr;
+struct jpeg_component_info;
+struct jpeg_scan_info;
+typedef jpeg_common_struct *j_common_ptr;
+
 struct jpeg_compress_struct;
 struct jpeg_decompress_struct;
 typedef jpeg_compress_struct *j_compress_ptr;
@@ -43,7 +48,15 @@ typedef jpeg_decompress_struct *j_decompress_ptr;
 // 0x84 bytes, from the frames of JPegCompressScreen and JPegDecompressToRaster
 struct jpeg_error_mgr
 {
-    char pad0[0x84];
+    void (*error_exit)(j_common_ptr cinfo);
+    char pad4[0x10];
+    int msg_code;
+    union
+    {
+        int i[8];
+        char s[80];
+    } msg_parm;
+    char pad68[0x1c];
 };
 
 struct jpeg_destination_mgr
@@ -66,21 +79,89 @@ struct jpeg_source_mgr
     void (*term_source)(j_decompress_ptr cinfo);
 };
 
+struct jpeg_progress_mgr
+{
+    void (*progress_monitor)(j_common_ptr cinfo);
+    long long pass_counter;
+    long long pass_limit;
+};
+
+struct jpeg_comp_master
+{
+    void (*prepare_for_pass)(j_compress_ptr cinfo);
+    void (*pass_startup)(j_compress_ptr cinfo);
+    void (*finish_pass)(j_compress_ptr cinfo);
+    boolean call_pass_startup;
+    boolean is_last_pass;
+};
+
+struct jpeg_c_coef_controller
+{
+    char pad0[4];
+    boolean (*compress_data)(j_compress_ptr cinfo, JSAMPIMAGE input_buf);
+};
+
+struct jpeg_marker_writer
+{
+    char pad0[0xc];
+    void (*write_file_trailer)(j_compress_ptr cinfo);
+};
+
+enum
+{
+    NUM_QUANT_TBLS = 4,
+    NUM_HUFF_TBLS = 4,
+};
+
+struct JQUANT_TBL
+{
+    unsigned short quantval[64];
+    boolean sent_table;
+};
+
+struct JHUFF_TBL
+{
+    unsigned char bits[17];
+    unsigned char huffval[256];
+    boolean sent_table;
+};
+
 // 0x168 bytes
 struct jpeg_compress_struct
 {
     jpeg_error_mgr *err;
-    char pad4[0x14];
+    jpeg_memory_mgr *mem;
+    jpeg_progress_mgr *progress;
+    void *client_data;
+    boolean is_decompressor;
+    char pad11[3];
+    int global_state;
     jpeg_destination_mgr *dest;
     JDIMENSION image_width;
     JDIMENSION image_height;
     int input_components;
     J_COLOR_SPACE in_color_space;
-    char pad2c[0x8c];
+    char pad2c[4];
+    double input_gamma;
+    char pad38[0xc];
+    jpeg_component_info *comp_info;
+    JQUANT_TBL *quant_tbl_ptrs[NUM_QUANT_TBLS];
+    JHUFF_TBL *dc_huff_tbl_ptrs[NUM_HUFF_TBLS];
+    JHUFF_TBL *ac_huff_tbl_ptrs[NUM_HUFF_TBLS];
+    char pad78[0x40];
     J_DCT_METHOD dct_method;
     char padbc[0x14];
     JDIMENSION next_scanline;
-    char padd4[0x94];
+    char padd4[0xc];
+    JDIMENSION total_iMCU_rows;
+    char pade4[0x58];
+    jpeg_comp_master *master;
+    char pad140[8];
+    jpeg_c_coef_controller *coef;
+    jpeg_marker_writer *marker;
+    char pad150[0x10];
+    jpeg_scan_info *script_space;
+    char pad164[4];
 };
 
 // 0x1b0 bytes
@@ -102,6 +183,7 @@ jpeg_error_mgr *jpeg_std_error(jpeg_error_mgr *err);
 void jpeg_CreateCompress(j_compress_ptr cinfo, int version, size_t structsize);
 void jpeg_CreateDecompress(j_decompress_ptr cinfo, int version, size_t structsize);
 void jpeg_destroy_compress(j_compress_ptr cinfo);
+void jpeg_suppress_tables(j_compress_ptr cinfo, boolean suppress);
 void jpeg_destroy_decompress(j_decompress_ptr cinfo);
 void jpeg_set_defaults(j_compress_ptr cinfo);
 void jpeg_start_compress(j_compress_ptr cinfo, boolean write_all_tables);

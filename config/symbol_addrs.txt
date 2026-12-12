@@ -244,8 +244,8 @@ D_00685940 = 0x00685940;
 D_0086A930 = 0x0086A930;
 // PS2 sprite-buffer submitters, named from their position, shape, colour and UV inputs.
 AddPS2Sprite__FRC5RwV3dffUcUcUcUsUci = 0x003C4350; // type:func (invented name)
-AddPS2SpriteRotated__FRC5RwV3dfffUcUcUcUsUci = 0x003C4490; // type:func (invented name)
-RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUcUcUcUsUci = 0x003C45E0; // type:func (invented name)
+AddPS2SpriteRotated__FRC5RwV3dfffUiUiUiUsUci = 0x003C4490; // type:func (invented name)
+RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUiUiUiUsUci = 0x003C45E0; // type:func (invented name)
 AddPS2ScreenSprite__FffffRC6RwRGBAUsUc = 0x003C45F0; // type:func (invented name)
 AddPS2ScreenSpriteUV__FffffRC6RwRGBAUsRC11RwTexCoordsRC11RwTexCoordsUc = 0x003C4700; // type:func (invented name)
 AddPS2SpriteCorners__FRC5RwV3dRC5RwV3dRC5RwV3dRC5RwV2dPCfRC6RwRGBAii = 0x003C4880; // type:func (invented name)
@@ -668,3 +668,8 @@ BuildingDNEnvMapInstance__FP16RxPS2AllPipeData = 0x00529D50; // type:func (inven
 // Bridge queries called by the entity light and player updates, respectively.
 ShouldLightsBeFlashing__7CBridgeFv = 0x00322870; // type:func
 ThisIsABridgeObjectMovingUp__7CBridgeFUi = 0x00322880; // type:func
+
+CoronaWhiteCoreSizeScale = 0x00666D50; // type:f32 (invented name)
+CoronaWhiteCoreRed = 0x00666D54; // type:f32 (invented name)
+CoronaWhiteCoreGreen = 0x00666D58; // type:f32 (invented name)
+CoronaWhiteCoreBlue = 0x00666D5C; // type:f32 (invented name)

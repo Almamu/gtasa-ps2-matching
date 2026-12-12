@@ -1,0 +1,6 @@
+src: src/Game/jpeg/jpeg_compress_overlay.cpp
+matched:
+- jpeg_CreateCompress__FP20jpeg_compress_structiUi
+- jpeg_destroy_compress__FP20jpeg_compress_struct
+- jpeg_finish_compress__FP20jpeg_compress_struct
+- jpeg_suppress_tables__FP20jpeg_compress_structUc
