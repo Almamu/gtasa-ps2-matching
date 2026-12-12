@@ -31,7 +31,7 @@ enum { MPEG_OUTPUT_RAW8 = 0 };
 
 #define MPEG_UNCACHED_BUFFER(buffer) ((void *)(((unsigned int)(buffer) & 0x0FFFFFFF) | 0x20000000))
 
-int func_00893AB8(sceMpeg *mpeg);
+int _getpic(sceMpeg *mpeg);
 
 void func_008938F0(void *state, u_long128 *data, int bytes);
 
@@ -52,7 +52,7 @@ int sceMpegGetPictureRAW8(sceMpeg *mpeg, sceIpuRAW8 *buffer, int mbCount)
     state->outputMode = MPEG_OUTPUT_RAW8;
     state->outputHeight = 0;
     state->outputWidth = 0;
-    return func_00893AB8(mpeg);
+    return _getpic(mpeg);
 }
 
 void _clearEach(MpegDecoderState *state);
