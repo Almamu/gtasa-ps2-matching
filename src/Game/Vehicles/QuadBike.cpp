@@ -16,9 +16,6 @@
 #include "../Peds/PlayerPed.h"
 #include "../Task/TaskTypes.h"
 
-// libGTASA puts ProcessAI's steering-lock conversion (row 288:86) at one column, its start: Maths.h's one-column
-// DEGTORAD. cl folds it into PC's one multiply by PI / 180 (was pHandling->fSteeringLock * (PI / 180.0f))
-
 #include "Bike.h"
 
 // The numbers left bare in this file (#4452) are tuning: the quad's air resistance, the wheelie and stoppie balance,
@@ -74,9 +71,8 @@ static const float QUAD_SPEED_DAMP_X = 0.5f;
 static const float QUAD_SPEED_DAMP_Y = 1.0f;
 static const float QUAD_SPEED_DAMPEXTRA_Y = 1.0f;
 
-// The turn forces are the DWARF's: TurnResistance reused for each force and the TurnOffset local (line 160) for each
-// offset, where a force local of our own needed m_pMat for the second offset's forward vector; the wheelie's MIN takes
-// the constant first, as the asm compares it (Android has it second).
+#pragma push
+#pragma inline_depth(8)  // Inline the vector arithmetic in the turn forces.
 void CQuadBike::ProcessControl()
 {
     if (GetStatus() == STATUS_PLAYER && bDoQuadDamping)
@@ -97,8 +93,8 @@ void CQuadBike::ProcessControl()
             }
             else
             {
-                fSpeedMultY = QUAD_SPEED_DAMPEXTRA_Y;
                 TurnResistance.x = QUAD_RESISTANCE_INAIR_X;
+                fSpeedMultY = QUAD_SPEED_DAMPEXTRA_Y;
             }
         }
         else if (m_aWheelCounts[REAR_LEFT_WHEEL] == 1.0f && m_aWheelCounts[REAR_RIGHT_WHEEL] == 1.0f)
@@ -113,8 +109,8 @@ void CQuadBike::ProcessControl()
             }
         }
 
-        TurnResistance.x = TurnResistance.x / (1.0f + m_vecTurnSpeedTemp.x * m_vecTurnSpeedTemp.x * fSpeedMultX);
-        TurnResistance.y = TurnResistance.y / (1.0f + m_vecTurnSpeedTemp.y * m_vecTurnSpeedTemp.y * fSpeedMultY);
+        TurnResistance.x *= 1.0f / (1.0f + fSpeedMultX * m_vecTurnSpeedTemp.x * m_vecTurnSpeedTemp.x);
+        TurnResistance.y *= 1.0f / (1.0f + fSpeedMultY * m_vecTurnSpeedTemp.y * m_vecTurnSpeedTemp.y);
 
         TurnResistance.x = CMaths::Pow(TurnResistance.x, CTimer::GetTimeStep());
         TurnResistance.y = CMaths::Pow(TurnResistance.y, CTimer::GetTimeStep());
@@ -132,13 +128,15 @@ void CQuadBike::ProcessControl()
     }
 
     CAutomobile::ProcessControl();
+
+    // The PS2 checks the postponed flag here (0x003D80F0), as in CMonsterTruck::ProcessControl.
+    if (GetWasPostponed())
+        return;
 }
 
-// Android's TweakFloats, where Android has them (after ProcessControl), in .rdata here after ProcessControl's constants
-// and ahead of the mouse steering's (871acc)
-static const float QUAD_INAIR_ROTF = 0.0015f;
-static const float QUAD_INAIR_ROTLIM = 0.03f;
-static const float QUAD_INAIR_MOUSE_MULT = 0.01f;
+// Air steering tuning in PS2 .sdata at 0x00667EB4 and 0x00667EB8.
+static float QUAD_INAIR_ROTF = 0.0015f;
+static float QUAD_INAIR_ROTLIM = 0.03f;
 
 // PC's mouse steering: these sit just before CQuadBike's vtable, and nothing says what they were called
 // real name unknown: named from its use in the mouse steering of ProcessControlInputs (was flt_871ad8)
@@ -168,6 +166,7 @@ void CQuadBike::ProcessControlInputs(uint8 CtrlNum)
     }
 }
 
+#pragma pop
 void CQuadBike::ProcessSuspension()
 {
     CAutomobile::ProcessSuspension();
@@ -231,15 +230,16 @@ bool CQuadBike::ProcessAI(uint32 &nProcContFlags)
             float fLeanForce = 0.0f;
             float fRotSpeed = DotProduct(m_vecTurnSpeed, GetMatrix().GetRight());
 
+            // TODO(#325): Both speed limits use the shared assembly for the retail accumulator and square root.
             if (RideAnimData.m_fLeanFwd < 0.0f && fRotSpeed < pBikeHandling->fLeanBakCOMMult)
             {
                 if (nNoOfContactWheels == 0)
                 {
-                    fLeanForce = RideAnimData.m_fLeanFwd * m_fTurnMass * QUAD_INAIR_ROTF;
+                    fLeanForce = QUAD_INAIR_ROTF * (RideAnimData.m_fLeanFwd * m_fTurnMass);
                 }
                 else if (GetBrakePedal() == 0.0f && !GetIsHandbrakeOn())
                 {
-                    fLeanForce = RideAnimData.m_fLeanFwd * m_fTurnMass * pBikeHandling->fLeanBakForceMult *
+                    fLeanForce = pBikeHandling->fLeanBakForceMult * (RideAnimData.m_fLeanFwd * m_fTurnMass) *
                                  MIN(0.1f, m_vecMoveSpeed.Magnitude());
                 }
 
@@ -250,11 +250,11 @@ bool CQuadBike::ProcessAI(uint32 &nProcContFlags)
             {
                 if (nNoOfContactWheels == 0)
                 {
-                    fLeanForce = RideAnimData.m_fLeanFwd * m_fTurnMass * QUAD_INAIR_ROTF;
+                    fLeanForce = QUAD_INAIR_ROTF * (RideAnimData.m_fLeanFwd * m_fTurnMass);
                 }
                 else if (GetBrakePedal() > 0.0f)
                 {
-                    fLeanForce = RideAnimData.m_fLeanFwd * m_fTurnMass * pBikeHandling->fLeanFwdForceMult *
+                    fLeanForce = pBikeHandling->fLeanFwdForceMult * (RideAnimData.m_fLeanFwd * m_fTurnMass) *
                                  MIN(0.1f, m_vecMoveSpeed.Magnitude());
                 }
 
@@ -265,38 +265,27 @@ bool CQuadBike::ProcessAI(uint32 &nProcContFlags)
             if (m_aWheelRatios[FRONT_LEFT_WHEEL] == 1.0f && m_aWheelRatios[REAR_LEFT_WHEEL] == 1.0f &&
                 m_aWheelRatios[FRONT_RIGHT_WHEEL] == 1.0f && m_aWheelRatios[REAR_RIGHT_WHEEL] == 1.0f && pPad)
             {
-                float fStickX = pPad->GetSteeringLeftRight() * (1.0f / PAD_STICK_RANGE);
-
-                if (CCamera::m_bUseMouse3rdPerson && CMaths::Abs(fStickX) < 0.05f)
-                {
-                    fStickX =
-                        CMaths::Min(1.5f, CMaths::Max(-1.5f, pPad->GetAmountMouseMoved().x * QUAD_INAIR_MOUSE_MULT));
-                }
-
                 if (GetIsHandbrakeOn())
                 {
-                    // fRotSpeed again, as in the other arm: libGTASA's DWARF gives fRotSpeed (declared at 241) a
-                    // location right after each arm's DotProduct (272 and 279, inlined once each). Android's text
-                    // writes the DotProduct in both tests: 389 bytes differ here, 293 below (430 both)
                     fRotSpeed = DotProduct(m_vecTurnSpeed, GetMatrix().GetUp());
 
-                    if ((fRotSpeed < QUAD_INAIR_ROTLIM && fStickX < 0.0f) ||
-                        (fRotSpeed > -QUAD_INAIR_ROTLIM && fStickX > 0.0f))
+                    if ((fRotSpeed < QUAD_INAIR_ROTLIM && pPad->GetSteeringLeftRight() < 0.0f) ||
+                        (fRotSpeed > -QUAD_INAIR_ROTLIM && pPad->GetSteeringLeftRight() > 0.0f))
                     {
-                        ApplyTurnForce((CTimer::GetTimeStep() * m_fTurnMass * QUAD_INAIR_ROTF * fStickX) *
-                                           GetMatrix().GetRight(),
+                        ApplyTurnForce(m_fTurnMass * (QUAD_INAIR_ROTF * ((pPad->GetSteeringLeftRight() / PAD_STICK_RANGE) *
+                                                                     CTimer::GetTimeStep())) * GetMatrix().GetRight(),
                                        m_vecCOM + GetMatrix().GetForward());
                     }
                 }
-                else if (!pPad->GetAccelerate())
+                else
                 {
                     fRotSpeed = DotProduct(m_vecTurnSpeed, GetMatrix().GetForward());
 
-                    if ((fRotSpeed < QUAD_INAIR_ROTLIM && fStickX < 0.0f) ||
-                        (fRotSpeed > -QUAD_INAIR_ROTLIM && fStickX > 0.0f))
+                    if ((fRotSpeed < QUAD_INAIR_ROTLIM && pPad->GetSteeringLeftRight() < 0.0f) ||
+                        (fRotSpeed > -QUAD_INAIR_ROTLIM && pPad->GetSteeringLeftRight() > 0.0f))
                     {
-                        ApplyTurnForce((CTimer::GetTimeStep() * m_fTurnMass * QUAD_INAIR_ROTF * fStickX) *
-                                           GetMatrix().GetRight(),
+                        ApplyTurnForce(m_fTurnMass * (QUAD_INAIR_ROTF * ((pPad->GetSteeringLeftRight() / PAD_STICK_RANGE) *
+                                                                     CTimer::GetTimeStep())) * GetMatrix().GetRight(),
                                        m_vecCOM + GetMatrix().GetUp());
                     }
                 }
@@ -305,7 +294,7 @@ bool CQuadBike::ProcessAI(uint32 &nProcContFlags)
             float fLeanRateOfChange = CMaths::Pow(pBikeHandling->fDesLeanReturnFrac, CTimer::GetTimeStep());
             RideAnimData.m_fLeanAngle = fLeanRateOfChange * RideAnimData.m_fLeanAngle -
                                         (1.0f - fLeanRateOfChange) * (pBikeHandling->fFullAnimAngle * m_fSteerAngle /
-                                                                      DEGTORAD(pHandling->fSteeringLock));
+                                                                      (PI * pHandling->fSteeringLock / 180.0f));
 
             DoDriveByShootings();
 

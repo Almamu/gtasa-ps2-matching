@@ -8,4 +8,5 @@ matched:
 - IsCBPCMaterialPipelineAttached__23CCustomBuildingRendererFP10RpMaterial
 - IsCBPCPipelineAttached__23CCustomBuildingRendererFP8RpAtomic
 - PluginAttach__23CCustomBuildingRendererFv
-- Shutdown__23CCustomBuildingRendererFv
+- UpdateBuildingAmbientColours__Fv
+- Update__23CCustomBuildingRendererFv

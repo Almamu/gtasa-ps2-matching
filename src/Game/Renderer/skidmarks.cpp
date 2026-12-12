@@ -64,44 +64,41 @@ void CSkidmarks::Update()
 {
     for (int32 C = 0; C < NUM_SKIDMARKS; C++)
     {
-        // pSkidmark is Android's (unused there). The original reads NumPoints through both names: its first test is
-        // scheduled above the Status store, as only a read through aSkidmarks[C] (the store's own name) can be, and the
-        // second is a separate memory compare, where a second read through the same name would share the first's load
         CActiveSkidmark *pSkidmark = &aSkidmarks[C];
 
-        switch (aSkidmarks[C].Status)
+        switch (pSkidmark->Status)
         {
         case CActiveSkidmark::ACTIVE:
-            if (!aSkidmarks[C].bUpdatedThisFrame)
+            if (!pSkidmark->bUpdatedThisFrame)
             {
-                aSkidmarks[C].Status = CActiveSkidmark::INACTIVE;
+                pSkidmark->Status = CActiveSkidmark::INACTIVE;
 
-                if (aSkidmarks[C].NumPoints < SKIDMARK_SHORT_POINTS)
+                if (pSkidmark->NumPoints < SKIDMARK_SHORT_POINTS)
                 {
-                    aSkidmarks[C].FadeOutTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_SHORT_FADE_TIME;
-                    aSkidmarks[C].RemoveTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_SHORT_REMOVE_TIME;
+                    pSkidmark->FadeOutTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_SHORT_FADE_TIME;
+                    pSkidmark->RemoveTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_SHORT_REMOVE_TIME;
                 }
                 else if (pSkidmark->NumPoints < SKIDMARK_MEDIUM_POINTS)
                 {
-                    aSkidmarks[C].FadeOutTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_MEDIUM_FADE_TIME;
-                    aSkidmarks[C].RemoveTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_MEDIUM_REMOVE_TIME;
+                    pSkidmark->FadeOutTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_MEDIUM_FADE_TIME;
+                    pSkidmark->RemoveTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_MEDIUM_REMOVE_TIME;
                 }
                 else
                 {
-                    aSkidmarks[C].FadeOutTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_LONG_FADE_TIME;
-                    aSkidmarks[C].RemoveTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_LONG_REMOVE_TIME;
+                    pSkidmark->FadeOutTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_LONG_FADE_TIME;
+                    pSkidmark->RemoveTime = CTimer::GetTimeInMilliseconds() + SKIDMARK_LONG_REMOVE_TIME;
                 }
             }
             break;
         case CActiveSkidmark::INACTIVE:
-            if (CTimer::GetTimeInMilliseconds() > aSkidmarks[C].RemoveTime)
+            if (CTimer::GetTimeInMilliseconds() > pSkidmark->RemoveTime)
             {
-                aSkidmarks[C].Status = CActiveSkidmark::EMPTY;
+                pSkidmark->Status = CActiveSkidmark::EMPTY;
             }
             break;
         }
 
-        aSkidmarks[C].bUpdatedThisFrame = false;
+        pSkidmark->bUpdatedThisFrame = false;
     }
 }
 

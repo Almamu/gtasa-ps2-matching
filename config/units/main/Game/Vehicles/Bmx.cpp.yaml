@@ -5,7 +5,9 @@ matched:
 - BurstTyre__4CBmxFUcb
 - FindWheelWidth__4CBmxFb
 - LaunchBunnyHopCB__4CBmxFP21CAnimBlendAssociationPv
+- ProcessBunnyHop__4CBmxFv
 - ProcessControl__4CBmxFv
+- ProcessDrivingAnims__4CBmxFP4CPedUc
 - SetUpWheelColModel__4CBmxFP9CColModel
 - __ct__4CBmxFiUc
 - __dt__4CBmxFv

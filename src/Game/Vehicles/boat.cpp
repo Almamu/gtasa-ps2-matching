@@ -760,21 +760,11 @@ void CBoat::Render()
 }
 
 static const float BOAT_STEER_SMOOTH_RATE = 0.2f;
-// PC's mouse steering: these follow BOAT_STEER_SMOOTH_RATE, and nothing says what they were called
-// real name unknown: named from its use in the mouse steering of CBoat::ProcessControlInputs (was fConst_872190)
-static const float BOAT_MOUSE_STEER_MULT = -0.0035f;
-// real name unknown: named from its use in the mouse steering of CBoat::ProcessControlInputs (was fConst_872194)
-static const float BOAT_MOUSE_STEER_RETURN_LIMIT = 0.5f;
-// real name unknown: named from its use in the mouse steering of CBoat::ProcessControlInputs (was fConst_872198)
-static const float BOAT_MOUSE_STEER_RETURN_RATE = 0.985f;
 
-
-// PC's: Android steers with GetNewSteeringAmt (touch), and PC with the mouse, as CAutomobile::ProcessControlInputs
-// does, the steering angle goes with the square of fSteer, and the pad number is clamped after it is stored
 void CBoat::ProcessControlInputs(uint8 CtrlNum)
 {
     nPadNum = CtrlNum;
-    if (CtrlNum > 3)
+    if (nPadNum > 3)
         nPadNum = 3;
 
     m_fBrakePedal += (CPad::GetPad(CtrlNum)->GetBrake() / 255.0f - m_fBrakePedal) * 0.1f;
@@ -787,19 +777,14 @@ void CBoat::ProcessControlInputs(uint8 CtrlNum)
     }
     else
     {
-        m_fGasPedal = -0.3f * m_fBrakePedal;
+        m_fGasPedal = 0.3f * -m_fBrakePedal;
     }
 
-    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
-    fSteer += (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer) * BOAT_STEER_SMOOTH_RATE *
-              CTimer::GetTimeStep();
-    CVehicle::m_nLastControlInput = 0;
+    fSteer += BOAT_STEER_SMOOTH_RATE * (-CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - fSteer);
+    fSteer = MIN(MAX(fSteer, -1.0f), 1.0f);
 
-
-    fSteer = CMaths::Max(-1.0f, CMaths::Min(1.0f, fSteer));
-
-    float fSteerSquared = fSteer >= 0.0f ? fSteer * fSteer : -(fSteer * fSteer);
-    SetSteerAngle(fSteerSquared * DEGTORAD(pHandling->fSteeringLock));
+    float fSteerSquared = fSteer >= 0.0f ? fSteer * fSteer : -fSteer * fSteer;
+    SetSteerAngle(fSteerSquared * (PI * pHandling->fSteeringLock / 180.0f));
 }
 
 void CBoat::DebugCode()

@@ -4,6 +4,9 @@
 RsTerminate__Fv = 0x0039B7B0; // type:func
 // crt0 (0x100008) clears .sbss/.bss, sets $gp, creates the main thread and heap, then calls main(argc, argv)
 
+// PS2 player group controller input and gang acquaintance responses.
+ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
+
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 exit = 0x0054BAD0; // type:func
@@ -21,6 +24,10 @@ two_over_pi = 0x00653620; // size:0x108 can_reference:False
 // Moving-things shutdown and pre-cloud rendering tail calls.
 Shutdown__13CMovingThingsFv = 0x002E0E30; // type:func
 Render_BeforeClouds__13CMovingThingsFv = 0x002E0E70; // type:func
+
+
+// PS2 collision step count for objects.
+SpecialEntityCalcCollisionSteps__7CObjectFRbRb = 0x001B33F0; // type:func
 
 // endless loop of nops whose address is put in a thread creation struct: the idle thread. spimdisasm merges it
 // into the function before, as nothing calls it
@@ -58,6 +65,10 @@ ms_Stored_nGameClockSeconds__6CClock = 0x0066B8CC; // size:0x2
 bClockHasBeenStored__6CClock = 0x0066B8D0; // size:0x1
 daysInMonth__6CClock = 0x005F9C28; // size:0xC (the code indexes it with the month, 1-12, from 0x5F9C27)
 
+
+// PS2 volumetric-cloud creation.
+VolumetricClouds_Create__7CCloudsFP7CVector = 0x002F0640; // type:func
+
 // The PS2 vehicle renderer's carfx1 texture loader (invented name).
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
@@ -65,6 +76,9 @@ InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4
 m_aCheatsActive__6CCheat = 0x0088D800; // bool8[92] (FASTWEATHER_CHEAT = 11 at 0x88D80B, MIDNIGHT 55, DUSK 56)
 IncrementStat__6CStatsFUsf = 0x002D2B00; // type:func
+
+
+RtQuatSetupSlerpCache = 0x003981C0; // type:func
 
 // "@@@@(#)$Id:", data of its own after CTaskSimpleCower's "Cower" (0x650AA8), which then fills its asm file
 // (tools/gen-split.py splits the analysis at every symbol)
@@ -74,9 +88,17 @@ D_00650AB0 = 0x00650AB0;
 // then fill their asm file
 D_00626130 = 0x00626130;
 
+// The per-frame update calls the skidmark state and fade timer update at 0x002434DC.
+Update__10CSkidmarksFv = 0x002D0050; // type:func
+
 // padding before fdlibm's two_over_pi, after CCheat::VehicleCheat's jump table (0x657E80, 12 entries), which then
 // fills its asm file
 D_00657EB0 = 0x00657EB0;
+
+// The BMX hop routine updates the crouch animation and installs the launch callback.
+ProcessBunnyHop__4CBmxFv = 0x003DCDA0; // type:func
+// The BMX rider animation override updates the pedalling and crank animation state.
+ProcessDrivingAnims__4CBmxFP4CPedUc = 0x003DC280; // type:func
 
 // Plant renderer entry points (0x0048C810–0x0048CAF8).
 DrawTriPlants__14CGrassRendererFP10PPTriPlantiPP8RpAtomicP11RwMatrixTag = 0x0048C690; // type:func
@@ -91,6 +113,12 @@ D_00667C84 = 0x00667C84;
 AllocEnvMapPipeAtomicData__24CCustomCarEnvMapPipelineFP8RpAtomic = 0x00508650; // type:func
 
 // two floats nothing references yet (588.8, 0.78) after CHud::DrawMissionTitle's 340.67 (0x663DAC), which then fills
+
+// The quad-bike body applies turn damping and then calls CAutomobile::ProcessControl.
+ProcessControl__9CQuadBikeFv = 0x003D7C50; // type:func
+// Quad-bike steering AI uses the rider's lean and the pad to apply turn force.
+ProcessAI__9CQuadBikeFRUi = 0x003D8120; // type:func
+
 // its asm file
 D_00663DB0 = 0x00663DB0;
 
@@ -151,6 +179,13 @@ BlowUpRCBuggy__11CPlayerInfoFb = 0x00265030; // type:func
 DeletePlayerSkin__11CPlayerInfoFv = 0x002650D0; // type:func
 __dt__15InteriorGroup_cFv = 0x004AB890;
 
+// The two building pipelines' ambient colours and their PS2 update (names invented).
+Update__23CCustomBuildingRendererFv = 0x004BFD20; // type:func
+UpdateDayNightBalanceParam__23CCustomBuildingRendererFv = 0x004C0120; // type:func
+UpdateBuildingAmbientColours__Fv = 0x004C0250; // type:func
+gBuildingAmbientColour = 0x00668118;
+gBuildingDNAmbientColour = 0x00668270;
+
 // the loading thread's static DMA-wait callback, in the same asm file as CLoadingScreen's thread (0x593370), which
 // then fills its own
 func_00593490 = 0x00593490; // type:func
@@ -177,6 +212,9 @@ CarFxMeshInstanceTest__FP16RxPS2AllPipeData = 0x0050FB80; // type:func
 CarFxPostMesh__FP16RxPS2AllPipeData = 0x0050FB90; // type:func
 // skyfs.c's (src/Game/skeleton/skyfs.cpp); auto-match kept naming it CAEMP3BankLoader::IsSoundLoaded
 SkyInstallFileSystem__Fv = 0x00113080; // type:func
+// CMonsterTruck::ProcessControl calls this routine for the wheel springs and damping.
+ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
+
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
@@ -246,11 +284,25 @@ D_0066C1FC = 0x0066C1FC;
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
 
+// RenderWare shutdown and its retail cleanup callees.
+ShutdownRenderWare__5CGameFv = 0x00242AB0; // type:func
+Shutdown__5CFontFv = 0x002A5950; // type:func
+DestroyDebugFont__Fv = 0x00110490; // type:func
+RpWorldRemoveCamera = 0x0038B268; // type:func
+RpWorldDestroy = 0x00388E80; // type:func
+
+// The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
+FinalShutdown__5CGameFv = 0x00242B60; // type:func
+Shutdown__9CTxdStoreFv = 0x00300E30; // type:func
+
 // CPedStats::Shutdown, called at 0x00242B70.
 Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+
+// The boat input override reads brake, acceleration and steering from the selected pad.
+ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
 // The plane's damage override updates its damaged components and fire effects.
 VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType = 0x0031D340; // type:func

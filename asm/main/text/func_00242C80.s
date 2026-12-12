@@ -92,7 +92,7 @@ glabel func_00242C80
     /* 142F34 00242DB4 A00780A3 */  sb         $zero, %gp_rel(gbLARiots_NoPoliceCars)($gp)
     /* 142F38 00242DB8 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 142F3C 00242DBC 9C0780A3 */   sb        $zero, %gp_rel(gbLARiots)($gp)
-    /* 142F40 00242DC0 B4E2070C */  jal        func_001F8AD0
+    /* 142F40 00242DC0 B4E2070C */  jal        Init__11CTheScriptsFv
     /* 142F44 00242DC4 00000000 */   nop
     /* 142F48 00242DC8 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 142F4C 00242DCC E8AF8427 */  addiu      $a0, $gp, %gp_rel(D_006661D8)
