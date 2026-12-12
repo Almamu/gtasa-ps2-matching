@@ -1278,7 +1278,7 @@ bool CPedGeometryAnalyser::GetIsLineOfSightClear(const CPed &ped, const CVector 
     const float fStartLength = w.NormaliseAndMag();
     CVector vTmp1, vTmp2;
     if (!sphere.IntersectRay(v1, w, vTmp1, vTmp2))
-        return true;
+        return false;  // A sphere miss returns false directly on the PS2 (0x00588594-0x00588598).
 
     CVector normals[4];
     float ds[4];
@@ -1293,8 +1293,14 @@ bool CPedGeometryAnalyser::GetIsLineOfSightClear(const CPed &ped, const CVector 
     int i;
     for (i = 0; i < 4; i++)
     {
-        const float f1 = DotProduct(v1, normals[i]) + ds[i];
-        const float f2 = DotProduct(v2, normals[i]) + ds[i];
+        const float f1 = ds[i] + DotProduct(v1, normals[i]);
+        const float f2 = ds[i] + DotProduct(v2, normals[i]);
+
+        // Retail also tests the endpoint signs before applying the plane tolerance (0x0058864C-0x00588658).
+        if (f1 > 0.0f)
+            bStartIsInside = false;
+        if (f2 > 0.0f)
+            bEndIsInside = false;
 
         int iSide1 = 0;
         if (f1 > fTolerance)
@@ -1319,7 +1325,7 @@ bool CPedGeometryAnalyser::GetIsLineOfSightClear(const CPed &ped, const CVector 
             const float fDot = DotProduct(normals[i], w);
             if (fDot > 0.001f)
             {
-                const float t = -(DotProduct(v1, normals[i]) + ds[i]) / fDot;
+                const float t = -(ds[i] + DotProduct(normals[i], v1)) / fDot;
                 CVector wt = w;
                 wt *= t;
                 v1.FromAdd(v1, wt);
@@ -1330,7 +1336,7 @@ bool CPedGeometryAnalyser::GetIsLineOfSightClear(const CPed &ped, const CVector 
             const float fDot = DotProduct(normals[i], w);
             if (fDot > 0.001f)
             {
-                const float t = -(DotProduct(v1, normals[i]) + ds[i]) / fDot;
+                const float t = -(ds[i] + DotProduct(normals[i], v1)) / fDot;
                 CVector wt = w;
                 wt *= t;
                 v2.FromAdd(v1, wt);

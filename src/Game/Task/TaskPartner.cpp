@@ -83,11 +83,10 @@ CTask *CTaskComplexPartner::CreateNextSubTask(CPed *pPed)
     {
         if (m_animsReferenced)
         {
-            if (m_numLoops)
-            {
-                m_numLoops--;
-                return GetPartnerSequence();
-            }
+            if (!m_numLoops)
+                return NULL;
+            m_numLoops--;
+            return GetPartnerSequence();
         }
         return NULL;
     }
@@ -116,6 +115,10 @@ CTask *CTaskComplexPartner::CreateNextSubTask(CPed *pPed)
         {
             if (GetPartnerState() == PS_DOING_PARTNER_SEQ)
             {
+                // The PS2 evaluates the horizontal separation at 0x004E8F98.
+                CVector separation = pPed->GetPosition() - m_pPartner->GetPosition();
+                // TODO(#325): Magnitude2D uses the shared inline square-root assembly.
+                float distance = separation.Magnitude2D();
                 m_state = PS_DOING_PARTNER_SEQ;
                 return new CTaskSimpleStandStill(PARTNER_STAND_TIME, false, false, 8.0f);
             }
@@ -135,19 +138,20 @@ CTask *CTaskComplexPartner::CreateNextSubTask(CPed *pPed)
             }
             else
             {
+                // TODO(#403): The 2D normalization paths use the shared reciprocal-square-root assembly.
                 vec.Normalise();
                 CVector2D target = partnerPos + vec;
-                vec = target - ourPos;
-                if (vec.Magnitude() > PARTNER_FINE_TUNE_STEP)
+                target = target - ourPos;
+                if (target.Magnitude() > PARTNER_FINE_TUNE_STEP)
                 {
-                    vec.Normalise();
-                    vec *= PARTNER_FINE_TUNE_STEP;
+                    target.Normalise();
+                    target *= PARTNER_FINE_TUNE_STEP;
                 }
 
                 CVector pedRight = pPed->m_pMat->GetRight();
                 CVector pedForward = pPed->m_pMat->GetForward();
-                pPed->m_extractedVelocity.x = DotProduct(vec, pedRight);
-                pPed->m_extractedVelocity.y = DotProduct(vec, pedForward);
+                pPed->m_extractedVelocity.x = DotProduct(target, pedRight);
+                pPed->m_extractedVelocity.y = DotProduct(target, pedForward);
                 return new CTaskSimpleStandStill(PARTNER_STAND_TIME, false, false, 8.0f);
             }
         }
@@ -187,7 +191,6 @@ CTask *CTaskComplexPartner::CreateNextSubTask(CPed *pPed)
             m_state = PS_AT_TARGET;
             return new CTaskSimpleStandStill(PARTNER_STAND_TIME, false, false, 8.0f);
         }
-        return NULL;
     }
     else if (m_state == PS_WAITING_FOR_TARGET_PT)
     {
@@ -202,7 +205,6 @@ CTask *CTaskComplexPartner::CreateNextSubTask(CPed *pPed)
             return new CTaskComplexGoToPointAndStandStill(PEDMOVE_WALK, m_targetPos, PARTNER_GOTO_TARGET_RADIUS, 0.0f,
                                                           false, true);
         }
-        return NULL;
     }
     else if (m_state == PS_WAITING_TO_SYNC)
     {
@@ -221,7 +223,6 @@ CTask *CTaskComplexPartner::CreateNextSubTask(CPed *pPed)
             m_state = PS_WAITING_FOR_TARGET_PT;
             return new CTaskSimpleStandStill(PARTNER_STAND_TIME, false, false, 8.0f);
         }
-        return NULL;
     }
 
     return NULL;

@@ -2,9 +2,13 @@ src: src/Game/Vehicles/Transmission.cpp
 matched:
 - CalculateDriveAcceleration__13cTransmissionFRCfRUcRfRCfPfPfUcUc
 - CalculateGearForSimpleCar__13cTransmissionFfRUc
+- InitGearRatios__13cTransmissionFv
 - __ct__13cTransmissionFv
 constants:
   CalculateDriveAcceleration__13cTransmissionFRCfRUcRfRCfPfPfUcUc+0xc: 0x0066B400
   CalculateDriveAcceleration__13cTransmissionFRCfRUcRfRCfPfPfUcUc+0x274: 0x0066B404
   CalculateDriveAcceleration__13cTransmissionFRCfRUcRfRCfPfPfUcUc+0x2ec: 0x0066B3FC
   CalculateDriveAcceleration__13cTransmissionFRCfRUcRfRCfPfPfUcUc+0x618: 0x00664ED8
+  InitGearRatios__13cTransmissionFv+0x68: 0x00664EBC
+  InitGearRatios__13cTransmissionFv+0xa8: 0x0066B3F4
+  InitGearRatios__13cTransmissionFv+0xc0: 0x0066B3F8
