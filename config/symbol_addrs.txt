@@ -303,3 +303,6 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
+
+// The script parking-node query calls this helper with ThePaths at 0x005035F0.
+FindParkingNodeInArea__9CPathFindFffffff = 0x001EFBB0; // type:func
