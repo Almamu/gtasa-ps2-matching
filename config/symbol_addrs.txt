@@ -418,3 +418,6 @@ ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
 // The camera's roof query, called at 0x00222BD0.
 FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
+
+// The two radar calls at 0x0026966C and 0x002696B0 draw concentric near-clip circles.
+DrawCircleAtNearClip__9CSprite2dFRC9CVector2DfRC5CRGBAi = 0x002B22F0; // type:func
