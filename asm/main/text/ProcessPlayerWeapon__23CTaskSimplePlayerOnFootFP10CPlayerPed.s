@@ -69,7 +69,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 363EF4 00463D74 5C07828E */  lw         $v0, 0x75C($s4)
     /* 363EF8 00463D78 03004010 */  beqz       $v0, .L00463D88
     /* 363EFC 00463D7C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 363F00 00463D80 4C9C060C */  jal        func_001A7130
+    /* 363F00 00463D80 4C9C060C */  jal        PlayerHasJustAttackedSomeone__10CPlayerPedFv
     /* 363F04 00463D84 00000000 */   nop
   .L00463D88:
     /* 363F08 00463D88 7007828E */  lw         $v0, 0x770($s4)

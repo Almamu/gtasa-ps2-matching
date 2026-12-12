@@ -6,6 +6,7 @@ matched:
 - AddWaterLevelTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenParUi
 - AddWaterLevelVertex__11CWaterLevelFii7CRenPar
 - AddWaveToResult__11CWaterLevelFffPfffP7CVector
+- AddWaveToResult__11CWaterLevelFiiPfff
 - BlockHit__11CWaterLevelFii
 - CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy
 - FillQuadsAndTrianglesList__11CWaterLevelFv
@@ -19,6 +20,7 @@ matched:
 - RenderFlatWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
 - RenderWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
 - ScanThroughBlocks__11CWaterLevelFv
+- SetCameraRange__11CWaterLevelFv
 - SetUpWaterFog__11CWaterLevelFiiii
 - SplitWaterRectangleAlongXLine__11CWaterLevelFiiiii7CRenPar7CRenPar7CRenPar7CRenPar
 - SplitWaterRectangleAlongYLine__11CWaterLevelFiiiii7CRenPar7CRenPar7CRenPar7CRenPar

@@ -367,12 +367,12 @@ glabel func_0031D340
   .L0031D874:
     /* 21D9F4 0031D874 FF000532 */  andi       $a1, $s0, 0xFF
   .L0031D878:
-    /* 21D9F8 0031D878 5C8A050C */  jal        func_00162970
+    /* 21D9F8 0031D878 5C8A050C */  jal        ProgressAeroplaneDamage__14CDamageManagerFUc
     /* 21D9FC 0031D87C E0058426 */   addiu     $a0, $s4, 0x5E0
     /* 21DA00 0031D880 2E004010 */  beqz       $v0, .L0031D93C
     /* 21DA04 0031D884 02CB1846 */   mul.s     $f12, $f25, $f24
     /* 21DA08 0031D888 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 21DA0C 0031D88C CC89050C */  jal        func_00162730
+    /* 21DA0C 0031D88C CC89050C */  jal        GetAeroplaneCompStatus__14CDamageManagerCFi
     /* 21DA10 0031D890 2D280002 */   daddu     $a1, $s0, $zero
     /* 21DA14 0031D894 01000324 */  addiu      $v1, $zero, 0x1
     /* 21DA18 0031D898 1D004314 */  bne        $v0, $v1, .L0031D910
@@ -410,7 +410,7 @@ glabel func_0031D340
   .L0031D90C:
     /* 21DA8C 0031D90C E0058426 */  addiu      $a0, $s4, 0x5E0
   .L0031D910:
-    /* 21DA90 0031D910 CC89050C */  jal        func_00162730
+    /* 21DA90 0031D910 CC89050C */  jal        GetAeroplaneCompStatus__14CDamageManagerCFi
     /* 21DA94 0031D914 2D280002 */   daddu     $a1, $s0, $zero
     /* 21DA98 0031D918 02000624 */  addiu      $a2, $zero, 0x2
     /* 21DA9C 0031D91C 06004614 */  bne        $v0, $a2, .L0031D938

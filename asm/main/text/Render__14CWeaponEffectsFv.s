@@ -223,7 +223,7 @@ glabel Render__14CWeaponEffectsFv
     /* 3FC34 0013FAB4 21104300 */  addu       $v0, $v0, $v1
     /* 3FC38 0013FAB8 00004890 */  lbu        $t0, 0x0($v0)
     /* 3FC3C 0013FABC 00908044 */  mtc1       $zero, $f18
-    /* 3FC40 0013FAC0 5479040C */  jal        func_0011E550
+    /* 3FC40 0013FAC0 5479040C */  jal        RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc
     /* 3FC44 0013FAC4 02AC0046 */   mul.s     $f16, $f21, $f0
     /* 3FC48 0013FAC8 BC01838F */  lw         $v1, %gp_rel(D_0066B3AC)($gp)
     /* 3FC4C 0013FACC 8200013C */  lui        $at, %hi(D_008250D0)
@@ -386,7 +386,7 @@ glabel Render__14CWeaponEffectsFv
     /* 3FEAC 0013FD2C FF006730 */  andi       $a3, $v1, 0xFF
     /* 3FEB0 0013FD30 410B0046 */  sub.s      $f13, $f1, $f0
     /* 3FEB4 0013FD34 00888244 */  mtc1       $v0, $f17
-    /* 3FEB8 0013FD38 5479040C */  jal        func_0011E550
+    /* 3FEB8 0013FD38 5479040C */  jal        RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc
     /* 3FEBC 0013FD3C 86A40046 */   mov.s     $f18, $f20
   .L0013FD40:
     /* 3FEC0 0013FD40 8200013C */  lui        $at, %hi(D_008250D0)
@@ -1442,7 +1442,7 @@ glabel Render__14CWeaponEffectsFv
     /* 40EE0 00140D60 02130346 */  mul.s      $f12, $f2, $f3
     /* 40EE4 00140D64 42130046 */  mul.s      $f13, $f2, $f0
     /* 40EE8 00140D68 00888244 */  mtc1       $v0, $f17
-    /* 40EEC 00140D6C 5479040C */  jal        func_0011E550
+    /* 40EEC 00140D6C 5479040C */  jal        RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc
     /* 40EF0 00140D70 067C0046 */   mov.s     $f16, $f15
     /* 40EF4 00140D74 7100013C */  lui        $at, %hi(D_0070988C)
     /* 40EF8 00140D78 8C98308C */  lw         $s0, %lo(D_0070988C)($at)
@@ -1625,7 +1625,7 @@ glabel Render__14CWeaponEffectsFv
     /* 4117C 00140FFC 82140346 */  mul.s      $f18, $f2, $f3
     /* 41180 00141000 C2230146 */  mul.s      $f15, $f4, $f1
     /* 41184 00141004 00888244 */  mtc1       $v0, $f17
-    /* 41188 00141008 5479040C */  jal        func_0011E550
+    /* 41188 00141008 5479040C */  jal        RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc
     /* 4118C 0014100C 02240046 */   mul.s     $f16, $f4, $f0
   .L00141010:
     /* 41190 00141010 8200013C */  lui        $at, %hi(D_008250D0)
@@ -1651,7 +1651,7 @@ glabel Render__14CWeaponEffectsFv
     /* 411D8 00141058 D0964224 */  addiu      $v0, $v0, %lo(Players__6CWorld)
     /* 411DC 0014105C 80180300 */  sll        $v1, $v1, 2
     /* 411E0 00141060 21104300 */  addu       $v0, $v0, $v1
-    /* 411E4 00141064 1096090C */  jal        func_00265840
+    /* 411E4 00141064 1096090C */  jal        Render__16CPlayerCrossHairFi
     /* 411E8 00141068 84014424 */   addiu     $a0, $v0, 0x184
     /* 411EC 0014106C 01003126 */  addiu      $s1, $s1, 0x1
   .L00141070:

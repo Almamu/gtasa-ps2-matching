@@ -27,7 +27,7 @@ dlabel __vt__5CHeli
     /* 55C804 0065C684 10811600 */ .word SpecialEntityPreCollisionStuff__8CVehicleFP9CPhysicalbRbRbRbRb
     /* 55C808 0065C688 00871600 */ .word SpecialEntityCalcCollisionSteps__8CVehicleFRbRb
     /* 55C80C 0065C68C 00CF2F00 */ .word PreRender__5CHeliFv
-    /* 55C810 0065C690 F0D42F00 */ .word func_002FD4F0
+    /* 55C810 0065C690 F0D42F00 */ .word Render__5CHeliFv
     /* 55C814 0065C694 D0072700 */ .word SetupLighting__8CVehicleFv
     /* 55C818 0065C698 10092700 */ .word RemoveLighting__8CVehicleFb
     /* 55C81C 0065C69C C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv

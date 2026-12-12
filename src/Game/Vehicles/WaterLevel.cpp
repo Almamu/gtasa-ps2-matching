@@ -2301,10 +2301,10 @@ void CWaterLevel::RenderFlatWaterRectangle_OneLayer(Int32 MinX, Int32 MaxX, Int3
 
 void CWaterLevel::SetCameraRange()
 {
-    CameraRangeMinX = 2 * (Int32)CMaths::Floor((TheCamera.GetPosition().x - DETAILEDWATERDIST) * 0.5f);
-    CameraRangeMaxX = 2 * (Int32)CMaths::Ceil((TheCamera.GetPosition().x + DETAILEDWATERDIST) * 0.5f);
-    CameraRangeMinY = 2 * (Int32)CMaths::Floor((TheCamera.GetPosition().y - DETAILEDWATERDIST) * 0.5f);
-    CameraRangeMaxY = 2 * (Int32)CMaths::Ceil((TheCamera.GetPosition().y + DETAILEDWATERDIST) * 0.5f);
+    CameraRangeMinX = 2 * (Int32)CMaths::Floor((TheCamera.GetPosition().x - DETAILEDWATERDIST) / 2.0f);
+    CameraRangeMaxX = 2 * (Int32)CMaths::Ceil((DETAILEDWATERDIST + TheCamera.GetPosition().x) / 2.0f);
+    CameraRangeMinY = 2 * (Int32)CMaths::Floor((TheCamera.GetPosition().y - DETAILEDWATERDIST) / 2.0f);
+    CameraRangeMaxY = 2 * (Int32)CMaths::Ceil((DETAILEDWATERDIST + TheCamera.GetPosition().y) / 2.0f);
 }
 
 
