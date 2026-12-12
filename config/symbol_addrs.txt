@@ -266,6 +266,16 @@ PS2TexturedTrianglesAlternateInstance__FP17PS2SpriteMeshDataPPv = 0x005A15B0; //
 PS2TexturedTrianglesAlternateWritePacket__Fv = 0x005A16F0; // type:func (invented name)
 PS2SpriteWritePacket__Fv = 0x0058D880; // type:func (invented name)
 
+// Cluster and packet callbacks registered by the PS2 sprite pipelines.
+PS2Sprite2dInstance__FP17PS2SpriteMeshDataPPv = 0x003C3780; // type:func (invented name)
+PS2Sprite2dWritePacket__Fv = 0x003C3870; // type:func (invented name)
+PS2SpriteQuadsAlternateInstance__FP17PS2SpriteMeshDataPPv = 0x004AC0B0; // type:func (invented name)
+PS2SpriteQuadsAlternateWritePacket__Fv = 0x004AC210; // type:func (invented name)
+PS2SpriteQuadsInstance__FP17PS2SpriteMeshDataPPv = 0x004ACCC0; // type:func (invented name)
+PS2SpriteQuadsWritePacket__Fv = 0x004ACDC0; // type:func (invented name)
+PS2TexturedTrianglesInstance__FP17PS2SpriteMeshDataPPv = 0x004B0A60; // type:func (invented name)
+PS2TexturedTrianglesWritePacket__Fv = 0x004B0BA0; // type:func (invented name)
+
 // Occluder arrays' constructors, identified from the static initializer at 0x0065A090.
 __ct__9CVuVectorFv = 0x003B6910; // type:func
 __ct__15CActiveOccluderFv = 0x003B6920; // type:func

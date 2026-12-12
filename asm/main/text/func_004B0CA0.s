@@ -16,7 +16,7 @@ glabel func_004B0CA0
     /* 3B0E28 004B0CA8 2000B27F */  sq         $s2, 0x20($sp)
     /* 3B0E2C 004B0CAC 1000B17F */  sq         $s1, 0x10($sp)
     /* 3B0E30 004B0CB0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3B0E34 004B0CB4 E8C2120C */  jal        func_004B0BA0
+    /* 3B0E34 004B0CB4 E8C2120C */  jal        PS2TexturedTrianglesWritePacket__Fv
     /* 3B0E38 004B0CB8 2D808000 */   daddu     $s0, $a0, $zero
     /* 3B0E3C 004B0CBC 80000324 */  addiu      $v1, $zero, 0x80
     /* 3B0E40 004B0CC0 FE000224 */  addiu      $v0, $zero, 0xFE
