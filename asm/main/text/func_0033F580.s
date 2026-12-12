@@ -33,14 +33,14 @@ glabel func_0033F580
     /* 23F748 0033F5C8 03002392 */  lbu        $v1, 0x3($s1)
     /* 23F74C 0033F5CC 03006330 */  andi       $v1, $v1, 0x3
     /* 23F750 0033F5D0 08006010 */  beqz       $v1, .L0033F5F4
-    /* 23F754 0033F5D4 6010838F */   lw        $v1, %gp_rel(D_0066C250)($gp)
+    /* 23F754 0033F5D4 6010838F */   lw        $v1, %gp_rel(frameModule)($gp)
     /* 23F758 0033F5D8 0800228E */  lw         $v0, 0x8($s1)
     /* 23F75C 0033F5DC 0C00238E */  lw         $v1, 0xC($s1)
     /* 23F760 0033F5E0 000062AC */  sw         $v0, 0x0($v1)
     /* 23F764 0033F5E4 0800248E */  lw         $a0, 0x8($s1)
     /* 23F768 0033F5E8 0C00228E */  lw         $v0, 0xC($s1)
     /* 23F76C 0033F5EC 040082AC */  sw         $v0, 0x4($a0)
-    /* 23F770 0033F5F0 6010838F */  lw         $v1, %gp_rel(D_0066C250)($gp)
+    /* 23F770 0033F5F0 6010838F */  lw         $v1, %gp_rel(frameModule)($gp)
   .L0033F5F4:
     /* 23F774 0033F5F4 8200043C */  lui        $a0, %hi(ourGlobals)
     /* 23F778 0033F5F8 B0508424 */  addiu      $a0, $a0, %lo(ourGlobals)

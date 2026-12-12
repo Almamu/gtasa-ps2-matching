@@ -1,0 +1,20 @@
+src: src/RenderWare/src/baframeapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwFrameAddChildNoUpdate
+- RwFrameCount
+- RwFrameCreate
+- RwFrameDirty
+- RwFrameForAllObjects
+- RwFrameGetLTM
+- RwFrameGetPluginOffset
+- RwFrameGetRoot
+- RwFrameInit
+- RwFrameRegisterPlugin
+- RwFrameSetFreeListCreateParams
+- RwFrameValidatePlugins
+- _rwFrameClose
+- _rwFrameOpen
+- _rwFrameSetStaticPluginsSize
+constants:
+  rwSetHierarchyRoot: 0x0033FF40

@@ -94,7 +94,7 @@ glabel RpHAnimHierarchyUpdateMatrices
     /* 29DCCC 0039DB4C 0400C48C */  lw         $a0, 0x4($a2)
     /* 29DCD0 0039DB50 2C008010 */  beqz       $a0, .L0039DC04
     /* 29DCD4 0039DB54 0200023C */   lui       $v0, (0x20003 >> 16)
-    /* 29DCD8 0039DB58 1CFF0C0C */  jal        func_0033FC70
+    /* 29DCD8 0039DB58 1CFF0C0C */  jal        RwFrameDirty
     /* 29DCDC 0039DB5C 2D808000 */   daddu     $s0, $a0, $zero
     /* 29DCE0 0039DB60 0C004054 */  bnel       $v0, $zero, .L0039DB94
     /* 29DCE4 0039DB64 1000037A */   lq        $v1, 0x10($s0)

@@ -969,6 +969,23 @@ _rwTextureFreeListPreallocBlocks = 0x006679AC; // type:s32
 _rwTexDictionaryFreeListBlockSize = 0x006679B0; // type:s32
 _rwTexDictionaryFreeListPreallocBlocks = 0x006679B4; // type:s32
 
+// RenderWare frame API.
+_rwFrameOpen = 0x0033FEB8; // type:func
+_rwFrameClose = 0x0033FE50; // type:func
+RwFrameSetFreeListCreateParams = 0x0033F9D0; // type:func
+RwFrameDirty = 0x0033FC70; // type:func
+RwFrameInit = 0x0033FA38; // type:func
+RwFrameGetRoot = 0x0033F928; // type:func
+RwFrameAddChildNoUpdate = 0x0033F8A0; // type:func
+RwFrameCount = 0x0033FC80; // type:func
+_rwFrameSetStaticPluginsSize = 0x0033FCD0; // type:func
+RwFrameGetPluginOffset = 0x0033FD48; // type:func
+RwFrameValidatePlugins = 0x0033FD70; // type:func
+_rwFrameFreeListBlockSize = 0x0066796C; // type:s32
+_rwFrameFreeListPreallocBlocks = 0x00667970; // type:s32
+frameModule = 0x0066C250; // size:0x8
+frameFreeList = 0x008290B0; // size:0x28
+
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func
 _rwPluginRegistryAddPluginStream = 0x00338458; // type:func

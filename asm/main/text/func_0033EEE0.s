@@ -11,7 +11,7 @@ nonmatching func_0033EEE0, 0x14C
 
 glabel func_0033EEE0
     /* 23F060 0033EEE0 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 23F064 0033EEE4 6010838F */  lw         $v1, %gp_rel(D_0066C250)($gp)
+    /* 23F064 0033EEE4 6010838F */  lw         $v1, %gp_rel(frameModule)($gp)
     /* 23F068 0033EEE8 8200063C */  lui        $a2, %hi(ourGlobals)
     /* 23F06C 0033EEEC 3000B17F */  sq         $s1, 0x30($sp)
     /* 23F070 0033EEF0 2000B27F */  sq         $s2, 0x20($sp)
