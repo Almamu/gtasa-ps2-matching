@@ -22,6 +22,10 @@ two_over_pi = 0x00653620; // size:0x108 can_reference:False
 Shutdown__13CMovingThingsFv = 0x002E0E30; // type:func
 Render_BeforeClouds__13CMovingThingsFv = 0x002E0E70; // type:func
 
+
+// PS2 collision step count for objects.
+SpecialEntityCalcCollisionSteps__7CObjectFRbRb = 0x001B33F0; // type:func
+
 // endless loop of nops whose address is put in a thread creation struct: the idle thread. spimdisasm merges it
 // into the function before, as nothing calls it
 func_00245F70 = 0x00245F70; // type:func
@@ -141,9 +145,6 @@ Shutdown__8CPedTypeFv = 0x0019FD30;
 BlowUpRCBuggy__11CPlayerInfoFb = 0x00265030; // type:func
 DeletePlayerSkin__11CPlayerInfoFv = 0x002650D0; // type:func
 __dt__15InteriorGroup_cFv = 0x004AB890;
-
-// PS2 collision step count for objects.
-SpecialEntityCalcCollisionSteps__7CObjectFRbRb = 0x001B33F0; // type:func
 
 // the loading thread's static DMA-wait callback, in the same asm file as CLoadingScreen's thread (0x593370), which
 // then fills its own
