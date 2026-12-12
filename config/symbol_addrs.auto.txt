@@ -9358,6 +9358,7 @@ D_0064A540 = 0x0064A540;
 gfRocketFrequencyVariations = 0x0064A5A0;
 gfFireFrequencyVariations = 0x0064A5C0;
 m_aCheatFunctions__6CCheat = 0x0064A5E0;
+m_aCheatHashKeys__6CCheat = 0x0064A750;
 D_0064B5A0 = 0x0064B5A0;
 HELI_CAM_DIST_AWAY_ONE = 0x0064CB30;
 HELI_CAM_DIST_AWAY_TWO = 0x0064CB38;

@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - ActivateCheat__6CCheatFUi
 - AddEvent__16CPedIntelligenceFR6CEventb
+- AddToCheatString__6CCheatFc
 - AdrenalineCheat__6CCheatFv
 - AllCarsAreGreatCheat__6CCheatFv
 - AllCarsAreShitCheat__6CCheatFv
@@ -123,6 +124,8 @@ matched:
 - __ct__7CVectorFRC7CVector
 - __ml__FRC7CVectorf
 constants:
+  AddToCheatString__6CCheatFc+0xfc: 0x00668DD0
+  AddToCheatString__6CCheatFc+0x134: 0x00668DD8
   BeachPartyCheat__6CCheatFv+0x30: 0x0064A900
   BeachPartyCheat__6CCheatFv+0x64: 0x00668DE0
   BeachPartyCheat__6CCheatFv+0x88: 0x0064A920
