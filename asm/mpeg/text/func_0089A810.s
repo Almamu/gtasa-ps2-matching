@@ -20,7 +20,7 @@ glabel func_0089A810
     /* CEAC 0089A82C 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CEB0 0089A830 6700013C */  lui        $at, (0x673094 >> 16)
     /* CEB4 0089A834 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
-    /* CEB8 0089A838 A872220C */  jal        func_0089CAA0
+    /* CEB8 0089A838 A872220C */  jal        voBufDelete
     /* CEBC 0089A83C 21204100 */   addu      $a0, $v0, $at
     /* CEC0 0089A840 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CEC4 0089A844 6700013C */  lui        $at, (0x672F40 >> 16)

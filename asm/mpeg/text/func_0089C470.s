@@ -19,7 +19,7 @@ glabel func_0089C470
     /* EB08 0089C488 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* EB0C 0089C48C 6700013C */  lui        $at, (0x673094 >> 16)
     /* EB10 0089C490 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
-    /* EB14 0089C494 AC72220C */  jal        func_0089CAB0
+    /* EB14 0089C494 AC72220C */  jal        voBufReset
     /* EB18 0089C498 21204100 */   addu      $a0, $v0, $at
     /* EB1C 0089C49C 3C71220C */  jal        func_0089C4F0
     /* EB20 0089C4A0 2D200002 */   daddu     $a0, $s0, $zero
