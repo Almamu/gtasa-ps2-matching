@@ -912,7 +912,7 @@ glabel func_003CA8B0
     /* 2CB7BC 003CB63C E000A527 */  addiu      $a1, $sp, 0xE0
     /* 2CB7C0 003CB640 00008244 */  mtc1       $v0, $f0
     /* 2CB7C4 003CB644 6003A627 */  addiu      $a2, $sp, 0x360
-    /* 2CB7C8 003CB648 34290F0C */  jal        func_003CA4D0
+    /* 2CB7C8 003CB648 34290F0C */  jal        RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df
     /* 2CB7CC 003CB64C 02030246 */   mul.s     $f12, $f0, $f2
     /* 2CB7D0 003CB650 6403A227 */  addiu      $v0, $sp, 0x364
     /* 2CB7D4 003CB654 000045C4 */  lwc1       $f5, 0x0($v0)

@@ -87,6 +87,9 @@ RtQuatSetupSlerpCache = 0x003981C0; // type:func
 // (tools/gen-split.py splits the analysis at every symbol)
 D_00650AB0 = 0x00650AB0;
 
+// The particle vector rotation using the sine lookup table.
+RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df = 0x003CA4D0; // type:func
+
 // a table of vu_005D8120 pointers after CPopulation::RequestAmbientPeds' TRICAS model IDs (0x626110, 8 words), which
 // then fill their asm file
 D_00626130 = 0x00626130;
