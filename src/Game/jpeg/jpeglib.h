@@ -144,6 +144,7 @@ struct jpeg_entropy_decoder
 {
     void (*start_pass)(j_decompress_ptr);
     boolean (*decode_mcu)(j_decompress_ptr, JBLOCK **);
+    boolean insufficient_data;
 };
 
 typedef void (*InverseDct)(j_decompress_ptr, jpeg_component_info *, short *, JSAMPARRAY, JDIMENSION);
@@ -161,6 +162,8 @@ struct jpeg_marker_reader
     boolean (*read_restart_marker)(j_decompress_ptr);
     boolean saw_SOI;
     boolean saw_SOF;
+    int next_restart_num;
+    unsigned int discarded_bytes;
 };
 
 // The PS2 jpeg_std_error at 0x0089F810 initializes fields through offset 0x88.
@@ -357,7 +360,8 @@ struct jpeg_decompress_struct
     int data_precision;
     jpeg_component_info *comp_info;
     boolean progressive_mode;
-    char padc9[0x37];
+    char padc9[0x33];
+    unsigned int restart_interval;
     boolean saw_JFIF_marker;
     char pad101[7];
     boolean saw_Adobe_marker;
@@ -375,7 +379,8 @@ struct jpeg_decompress_struct
     JDIMENSION MCU_rows_in_scan;
     int blocks_in_MCU;
     int MCU_membership[10];
-    char pad16c[0x14];
+    int Ss, Se, Ah, Al;
+    int unread_marker;
     struct jpeg_decomp_master *master;
     struct jpeg_d_main_controller *main;
     jpeg_d_coef_controller *coef;
