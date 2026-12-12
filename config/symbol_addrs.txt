@@ -117,6 +117,13 @@ D_0062638C = 0x0062638C;
 Shutdown__8CPedTypeFv = 0x0019FD30;
 __dt__15InteriorGroup_cFv = 0x004AB890;
 
+// The two building pipelines' ambient colours and their PS2 update (names invented).
+Update__23CCustomBuildingRendererFv = 0x004BFD20; // type:func
+UpdateDayNightBalanceParam__23CCustomBuildingRendererFv = 0x004C0120; // type:func
+UpdateBuildingAmbientColours__Fv = 0x004C0250; // type:func
+gBuildingAmbientColour = 0x00668118;
+gBuildingDNAmbientColour = 0x00668270;
+
 // the loading thread's static DMA-wait callback, in the same asm file as CLoadingScreen's thread (0x593370), which
 // then fills its own
 func_00593490 = 0x00593490; // type:func
@@ -169,12 +176,6 @@ __ct__21CRegisteredPointLightFv = 0x002A54A0; // type:func
 Process__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector = 0x00162F10; // type:func
 // The memory manager calls this constructor for its three heaps (0x00657F0C).
 __ct__11CMemoryHeapFv = 0x0010CD40; // type:func
-// The two building pipelines' ambient colours and their PS2 update (names invented).
-Update__23CCustomBuildingRendererFv = 0x004BFD20; // type:func
-UpdateDayNightBalanceParam__23CCustomBuildingRendererFv = 0x004C0120; // type:func
-UpdateBuildingAmbientColours__Fv = 0x004C0250; // type:func
-gBuildingAmbientColour = 0x00668118;
-gBuildingDNAmbientColour = 0x00668270;
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
 
