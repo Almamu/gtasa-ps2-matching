@@ -464,7 +464,7 @@ void CWeather::Init()
 void CWeather::Update()
 {
     float NewInterpolationValue;
-    float DesiredRain, DesiredSandstorm, NewWindyness, OldWindyness;
+    float DesiredRain, DesiredSandstorm, OldWindyness, NewWindyness;
 
     if (!(CTimer::m_FrameCounter & WEATHER_REGION_FRAME_MASK))
         UpdateWeatherRegion(NULL);
@@ -608,10 +608,10 @@ void CWeather::Update()
     if (!IsSunny(NewWeatherType) && !IsExtraSunny(NewWeatherType))
         CloudCoverage += InterpolationValue;
 
-    if (OldWeatherType == WEATHER_FOGGY_SF || OldWeatherType == WEATHER_SANDSTORM_DESERT)
-        Foggyness = 1.0f - InterpolationValue;
-    else
+    if (OldWeatherType != WEATHER_FOGGY_SF && OldWeatherType != WEATHER_SANDSTORM_DESERT)
         Foggyness = 0.0f;
+    else
+        Foggyness = 1.0f - InterpolationValue;
     if (NewWeatherType == WEATHER_FOGGY_SF || NewWeatherType == WEATHER_SANDSTORM_DESERT)
         Foggyness += InterpolationValue;
 
@@ -632,16 +632,20 @@ void CWeather::Update()
     if (IsExtraSunny(NewWeatherType))
         ExtraSunnyness += InterpolationValue;
 
-    if (IsCloudy(OldWeatherType) && IsSunny(NewWeatherType) && InterpolationValue < 0.5f &&
-        CClock::GetGameClockHours() > 6 && CClock::GetGameClockHours() < 21)
-        Rainbow = 1.0f - ABS(InterpolationValue - 0.25f) * 4.0f;
+    if (IsCloudy(OldWeatherType) && IsSunny(NewWeatherType))
+    {
+        if (InterpolationValue < 0.5f && CClock::GetGameClockHours() > 6 && CClock::GetGameClockHours() < 21)
+            Rainbow = 1.0f - ABS(InterpolationValue - 0.25f) * 4.0f;
+        else
+            Rainbow = 0.0f;
+    }
     else
         Rainbow = 0.0f;
 
-    if (IsExtraSunny(OldWeatherType) || IsSunny(OldWeatherType))
-        SunGlare = 1.0f - InterpolationValue;
-    else
+    if (!IsExtraSunny(OldWeatherType) && !IsSunny(OldWeatherType))
         SunGlare = 0.0f;
+    else
+        SunGlare = 1.0f - InterpolationValue;
     if (IsExtraSunny(NewWeatherType) || IsSunny(NewWeatherType))
         SunGlare += InterpolationValue;
 
@@ -660,10 +664,10 @@ void CWeather::Update()
     Int32 hhw03 = WEATHER_EXTRASUNNY_VEGAS;
     Int32 hhw04 = WEATHER_EXTRASUNNY_LA;
 
-    if (OldWeatherType == hhw01 || OldWeatherType == hhw02 || OldWeatherType == hhw03 || OldWeatherType == hhw04)
-        HeatHaze = 1.0f - InterpolationValue;
-    else
+    if (OldWeatherType != hhw01 && OldWeatherType != hhw02 && OldWeatherType != hhw03 && OldWeatherType != hhw04)
         HeatHaze = 0.0f;
+    else
+        HeatHaze = 1.0f - InterpolationValue;
     if (NewWeatherType == hhw01 || NewWeatherType == hhw02 || NewWeatherType == hhw03 || NewWeatherType == hhw04)
         HeatHaze += InterpolationValue;
 
@@ -845,11 +849,11 @@ void CWeather::Update()
     if ((IsSunny(NewWeatherType) || IsExtraSunny(NewWeatherType)) && CGame::currArea == AREA_MAIN_MAP &&
         !CCutsceneMgr::IsCutsceneRunning())
     {
-        if (EVERY_N_FRAMES(8) && bPlayerInAir)
-            FindPlayerPed();
+        // Retail checks the ground and climbing cases separately (0x002BDCA0-0x002BDCEC).
+        if (EVERY_N_FRAMES(8) && (!bPlayerInAir || (bPlayerInAir && FindPlayerPed()->GetPosition().z < 7.5f)) &&
+            CClock::GetGameClockHours() > 6 && CClock::GetGameClockHours() < 18)
+            AddStreamAfterRain();
     }
-
-    AddHeatHaze();
 
     UpdateInTunnelness();
 

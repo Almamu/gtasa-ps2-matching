@@ -2223,7 +2223,7 @@ glabel Render__12CPostEffectsFv
     /* 415C78 00515AF8 30168293 */  lbu        $v0, %gp_rel(m_bHeatHazeFX__12CPostEffects)($gp)
     /* 415C7C 00515AFC 10004014 */  bnez       $v0, .L00515B40
     /* 415C80 00515B00 00000000 */   nop
-    /* 415C84 00515B04 880C81C7 */  lwc1       $f1, %gp_rel(D_0066BE78)($gp)
+    /* 415C84 00515B04 880C81C7 */  lwc1       $f1, %gp_rel(HeatHaze__8CWeather)($gp)
     /* 415C88 00515B08 00008044 */  mtc1       $zero, $f0
     /* 415C8C 00515B0C 00000000 */  nop
     /* 415C90 00515B10 36080046 */  c.le.s     $f1, $f0
@@ -2259,13 +2259,13 @@ glabel Render__12CPostEffectsFv
     /* 415D00 00515B80 15000010 */  b          .L00515BD8
     /* 415D04 00515B84 00000000 */   nop
   .L00515B88:
-    /* 415D08 00515B88 880C81C7 */  lwc1       $f1, %gp_rel(D_0066BE78)($gp)
+    /* 415D08 00515B88 880C81C7 */  lwc1       $f1, %gp_rel(HeatHaze__8CWeather)($gp)
     /* 415D0C 00515B8C 00008044 */  mtc1       $zero, $f0
     /* 415D10 00515B90 00000000 */  nop
     /* 415D14 00515B94 36080046 */  c.le.s     $f1, $f0
     /* 415D18 00515B98 07000145 */  bc1t       .L00515BB8
     /* 415D1C 00515B9C 00000000 */   nop
-    /* 415D20 00515BA0 8C0C8CC7 */  lwc1       $f12, %gp_rel(D_0066BE7C)($gp)
+    /* 415D20 00515BA0 8C0C8CC7 */  lwc1       $f12, %gp_rel(HeatHazeFXControl__8CWeather)($gp)
     /* 415D24 00515BA4 9C5B140C */  jal        func_00516E70
     /* 415D28 00515BA8 2D200000 */   daddu     $a0, $zero, $zero
     /* 415D2C 00515BAC 0A000010 */  b          .L00515BD8

@@ -15,7 +15,7 @@ dlabel __vt__25CTaskComplexGoToAttractor
     /* 5612C4 00661144 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 5612C8 00661148 30DB4500 */ .word GetTaskType__25CTaskComplexGoToAttractorCFv
     /* 5612CC 0066114C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 5612D0 00661150 00A54500 */ .word MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent
+    /* 5612D0 00661150 00A54500 */ .word MakeAbortable__25CTaskComplexGoToAttractorFP4CPediPC6CEvent
     /* 5612D4 00661154 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 5612D8 00661158 30A54500 */ .word CreateNextSubTask__25CTaskComplexGoToAttractorFP4CPed
     /* 5612DC 0066115C C0A54500 */ .word CreateFirstSubTask__25CTaskComplexGoToAttractorFP4CPed

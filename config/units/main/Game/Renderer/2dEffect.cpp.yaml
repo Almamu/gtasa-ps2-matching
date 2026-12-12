@@ -14,6 +14,8 @@ matched:
 - __ct__15CEffectUserListFv
 - __ct__19CScriptedEffectPairFv
 - __ct__20CScriptedEffectPairsFv
+- __ct__9C2dEffectFv
+- __dt__15CEffectUserListFv
 - __dt__19CScriptedEffectPairFv
 - __dt__20CScriptedEffectPairsFv
 constants:

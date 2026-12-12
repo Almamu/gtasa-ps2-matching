@@ -1317,7 +1317,7 @@ CTaskComplexTrackEntity::~CTaskComplexTrackEntity()
 
 bool CTaskComplexTrackEntity::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
-    return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent) ? true : false;
+    return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
 }
 
 CTask *CTaskComplexTrackEntity::Clone() const

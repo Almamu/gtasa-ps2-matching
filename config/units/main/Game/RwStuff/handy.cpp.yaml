@@ -1,8 +1,10 @@
 src: src/Game/RwStuff/handy.cpp
 matched:
 - AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv
+- CreateDebugFont__Fv
 - DefinedState2d__Fv
 - DefinedState__Fv
+- DestroyDebugFont__Fv
 - FlushObrsPrintfs__Fv
 - Get2DEffectAtomicCallback__FP8RpAtomicPv
 - Get2DEffectAtomic__FP7RpClump

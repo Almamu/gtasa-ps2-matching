@@ -10,6 +10,9 @@ matched:
 - TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
 - TryToGenerateCopPed__9CSetPieceF9CVector2D
 - Update__10CSetPiecesFv
+- Update__9CSetPieceFv
 - __ct__9CSetPieceFv
 - __dt__17CTaskComplexBeCopFv
 - __dt__21CTaskComplexWanderCopFv
+constants:
+  Update__9CSetPieceFv+0xfc: 0x00650720

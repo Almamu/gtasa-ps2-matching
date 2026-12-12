@@ -2,6 +2,8 @@ src: src/Game/Core/LoadMonitor.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - BeginFrame__12CLoadMonitorFv
+- EndFrame__12CLoadMonitorFv
 - EndTimer__12CLoadMonitorF9ELoadType
+- Render__12CLoadMonitorFv
 - StartTimer__12CLoadMonitorF9ELoadType
 - __ct__12CLoadMonitorFv

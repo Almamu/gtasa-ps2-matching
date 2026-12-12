@@ -3349,8 +3349,8 @@ CTaskComplexGoToAttractor::~CTaskComplexGoToAttractor()
 
 bool CTaskComplexGoToAttractor::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
-    const bool b = m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
-    return b;
+    // TODO(#459): Metrowerks emits the retail byte normalization at 0x0045A520; a direct return becomes a tail call.
+    return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent) ? true : false;
 }
 
 CTask *CTaskComplexGoToAttractor::CreateNextSubTask(CPed *pPed)
