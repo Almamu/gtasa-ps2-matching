@@ -16,7 +16,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CF58 0065CDD8 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55CF5C 0065CDDC 50201400 */ .word SetModelIndex__11CAutomobileFUi
     /* 55CF60 0065CDE0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
-    /* 55CF64 0065CDE4 F0E72200 */ .word func_0022E7F0
+    /* 55CF64 0065CDE4 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55CF68 0065CDE8 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55CF6C 0065CDEC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55CF70 0065CDF0 50953C00 */ .word ProcessControl__13CMonsterTruckFv

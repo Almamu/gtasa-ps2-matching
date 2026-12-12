@@ -16,7 +16,7 @@ dlabel __vt__5CBike
     /* 55CA38 0065C8B8 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55CA3C 0065C8BC 20353200 */ .word SetModelIndex__5CBikeFUi
     /* 55CA40 0065C8C0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
-    /* 55CA44 0065C8C4 F0E72200 */ .word func_0022E7F0
+    /* 55CA44 0065C8C4 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55CA48 0065C8C8 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55CA4C 0065C8CC 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55CA50 0065C8D0 F0523200 */ .word ProcessControl__5CBikeFv

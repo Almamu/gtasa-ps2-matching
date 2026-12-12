@@ -343,6 +343,7 @@ void CEntity::CreateRwObject()
 
     CBaseModelInfo *pModel = CModelInfo::GetModelInfo(m_nModelIndex);
 
+    CMemoryMgr::PushMemId(2);  // instance creation uses memory ID 2 (0x0022E834)
     if (m_nFlags.bRenderDamaged)
     {
         CDamageAtomicModelInfo::SetCreateDamagedVersion(true);
@@ -352,13 +353,15 @@ void CEntity::CreateRwObject()
     else
         m_pRwObject = pModel->CreateInstance();
 
+    CMemoryMgr::PopMemId();
+
     if (m_pRwObject)
     {
         if (GetIsTypeBuilding())
             gBuildings++;
 
         if (HasFullTransform())
-            m_pMat->UpdateRwMatrix(&((RwFrame *)m_pRwObject->parent)->modelling);
+            GetMatrix().UpdateRwMatrix(&((RwFrame *)m_pRwObject->parent)->modelling);
         else
             m_transform.UpdateRwMatrix(&((RwFrame *)m_pRwObject->parent)->modelling);
 
@@ -366,8 +369,6 @@ void CEntity::CreateRwObject()
         {
             if (CTagManager::IsTag(this))
                 CTagManager::ResetAlpha(this);
-            if (m_pRwObject)
-                UpdateAtomicDNColours((RpAtomic *)m_pRwObject, true);
         }
         else if (RwObjectGetType(m_pRwObject) == rpCLUMP)
         {
@@ -405,13 +406,10 @@ void CEntity::CreateRwObject()
 
         CreateEffects();
 
-        RpAtomic *pAtomic;
-        if (RwObjectGetType(m_pRwObject) == rpATOMIC)
-            pAtomic = (RpAtomic *)m_pRwObject;
-        else
-            pAtomic = GetFirstAtomic((RpClump *)m_pRwObject);
-
-        if (!CCustomBuildingRenderer::IsCBPCPipelineAttached(pAtomic))
+        RwObject *pRwObject = GetRwObject();
+        if (!CCustomBuildingRenderer::IsCBPCPipelineAttached(
+                RwObjectGetType(pRwObject) == rpATOMIC ? (RpAtomic *)pRwObject :
+                                                        GetFirstAtomic((RpClump *)pRwObject)))
             m_nFlags.bLightObject = true;
     }
 }
