@@ -1,0 +1,5 @@
+src: src/RenderWare/src/plcore/bavectormult.c
+compiler: ee-gcc2.95.3-136
+matched:
+- VectorMultPoint
+- VectorMultVector

@@ -16,12 +16,12 @@ glabel _rwVectorOpen
     /* 2393DC 0033925C 3400023C */  lui        $v0, %hi(func_003395C8)
     /* 2393E0 00339260 2118A300 */  addu       $v1, $a1, $v1
     /* 2393E4 00339264 C8954224 */  addiu      $v0, $v0, %lo(func_003395C8)
-    /* 2393E8 00339268 3400063C */  lui        $a2, %hi(func_00339530)
+    /* 2393E8 00339268 3400063C */  lui        $a2, %hi(VectorMultPoint)
     /* 2393EC 0033926C 3400073C */  lui        $a3, %hi(func_00339318)
-    /* 2393F0 00339270 3400083C */  lui        $t0, %hi(func_00339798)
-    /* 2393F4 00339274 3095C624 */  addiu      $a2, $a2, %lo(func_00339530)
+    /* 2393F0 00339270 3400083C */  lui        $t0, %hi(VectorMultVector)
+    /* 2393F4 00339274 3095C624 */  addiu      $a2, $a2, %lo(VectorMultPoint)
     /* 2393F8 00339278 1893E724 */  addiu      $a3, $a3, %lo(func_00339318)
-    /* 2393FC 0033927C 98970825 */  addiu      $t0, $t0, %lo(func_00339798)
+    /* 2393FC 0033927C 98970825 */  addiu      $t0, $t0, %lo(VectorMultVector)
     /* 239400 00339280 01002925 */  addiu      $t1, $t1, 0x1
     /* 239404 00339284 140062AC */  sw         $v0, 0x14($v1)
     /* 239408 00339288 2D108000 */  daddu      $v0, $a0, $zero

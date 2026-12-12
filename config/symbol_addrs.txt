@@ -971,6 +971,8 @@ RwCameraSetViewOffset = 0x0033DA68; // type:func
 cameraTKList = 0x00600288; // size:0x18
 
 // RenderWare vector module.
+VectorMultPoint = 0x00339530; // type:func
+VectorMultVector = 0x00339798; // type:func
 RwV2dLength = 0x00339000; // type:func
 RwV2dNormalize = 0x00339020; // type:func
 _rwV3dNormalize = 0x003391D0; // type:func

@@ -18,9 +18,9 @@ typedef struct rwVectorGlobals
 extern RwModuleInfo vectorModule;
 #define RWVECTORGLOBAL(var) (RWPLUGINOFFSET(rwVectorGlobals, RwEngineInstance, vectorModule.globalsOffset)->var)
 
-extern RwV3d *func_00339530(RwV3d *, const RwV3d *, const RwMatrix *);
+extern RwV3d *VectorMultPoint(RwV3d *, const RwV3d *, const RwMatrix *);
 extern RwV3d *func_00339318(RwV3d *, const RwV3d *, RwInt32, const RwMatrix *);
-extern RwV3d *func_00339798(RwV3d *, const RwV3d *, const RwMatrix *);
+extern RwV3d *VectorMultVector(RwV3d *, const RwV3d *, const RwMatrix *);
 extern RwV3d *func_003395C8(RwV3d *, const RwV3d *, RwInt32, const RwMatrix *);
 
 RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, rwVectorMultFn multVector,
@@ -28,7 +28,7 @@ RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, 
 {
     if (!multPoint)
     {
-        multPoint = func_00339530;
+        multPoint = VectorMultPoint;
     }
     RWVECTORGLOBAL(multPoint) = multPoint;
 
@@ -40,7 +40,7 @@ RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, 
 
     if (!multVector)
     {
-        multVector = func_00339798;
+        multVector = VectorMultVector;
     }
     RWVECTORGLOBAL(multVector) = multVector;
 
@@ -86,9 +86,9 @@ void *_rwVectorOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     rwVectorGlobals *globals = RWPLUGINOFFSET(rwVectorGlobals, RwEngineInstance, offset);
 
-    globals->multPoint = func_00339530;
+    globals->multPoint = VectorMultPoint;
     globals->multPoints = func_00339318;
-    globals->multVector = func_00339798;
+    globals->multVector = VectorMultVector;
     globals->multVectors = func_003395C8;
     vectorModule.numInstances++;
     vectorModule.globalsOffset = offset;
