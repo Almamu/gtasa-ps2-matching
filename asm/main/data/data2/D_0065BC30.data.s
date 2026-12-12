@@ -19,7 +19,7 @@ dlabel __vt__13CEmergencyPed
     /* 55BDD4 0065BC54 F0E72200 */ .word func_0022E7F0
     /* 55BDD8 0065BC58 90101900 */ .word DeleteRwObject__4CPedFv
     /* 55BDDC 0065BC5C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
-    /* 55BDE0 0065BC60 30FC1800 */ .word func_0018FC30
+    /* 55BDE0 0065BC60 30FC1800 */ .word ProcessControl__13CEmergencyPedFv
     /* 55BDE4 0065BC64 40E52400 */ .word ProcessCollision__9CPhysicalFv
     /* 55BDE8 0065BC68 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55BDEC 0065BC6C 10FC2400 */ .word TestCollision__9CPhysicalFb
