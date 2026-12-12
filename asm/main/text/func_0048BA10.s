@@ -18,7 +18,7 @@ glabel func_0048BA10
     /* 38BBA4 0048BA24 0C00A78C */  lw         $a3, 0xC($a1)
     /* 38BBA8 0048BA28 1000A68C */  lw         $a2, 0x10($a1)
     /* 38BBAC 0048BA2C 0400638C */  lw         $v1, 0x4($v1)
-    /* 38BBB0 0048BA30 5C13848F */  lw         $a0, %gp_rel(D_0066C54C)($gp)
+    /* 38BBB0 0048BA30 5C13848F */  lw         $a0, %gp_rel(gGrassTriangles)($gp)
     /* 38BBB4 0048BA34 1400A58C */  lw         $a1, 0x14($a1)
     /* 38BBB8 0048BA38 2A080300 */  slt        $at, $zero, $v1
     /* 38BBBC 0048BA3C 54002010 */  beqz       $at, .L0048BB90
@@ -108,7 +108,7 @@ glabel func_0048BA10
     /* 38BD08 0048BB88 0800A524 */   addiu     $a1, $a1, 0x8
     /* 38BD0C 0048BB8C 00000000 */  nop
   .L0048BB90:
-    /* 38BD10 0048BB90 5C1384AF */  sw         $a0, %gp_rel(D_0066C54C)($gp)
+    /* 38BD10 0048BB90 5C1384AF */  sw         $a0, %gp_rel(gGrassTriangles)($gp)
     /* 38BD14 0048BB94 01000224 */  addiu      $v0, $zero, 0x1
     /* 38BD18 0048BB98 0800E003 */  jr         $ra
     /* 38BD1C 0048BB9C 1000BD27 */   addiu     $sp, $sp, 0x10

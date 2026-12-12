@@ -1,0 +1,8 @@
+src: src/Game/jpeg/jpeg_error_overlay.cpp
+matched:
+- jpeg_emit_message
+- jpeg_error_exit
+- jpeg_format_message
+- jpeg_output_message
+- jpeg_reset_error_mgr
+- jpeg_std_error__FP14jpeg_error_mgr

@@ -17,7 +17,7 @@ glabel func_0048BD10
     /* 38BE9C 0048BD1C 1000B17F */  sq         $s1, 0x10($sp)
     /* 38BEA0 0048BD20 0000B07F */  sq         $s0, 0x0($sp)
     /* 38BEA4 0048BD24 2D808000 */  daddu      $s0, $a0, $zero
-    /* 38BEA8 0048BD28 6413848F */  lw         $a0, %gp_rel(D_0066C554)($gp)
+    /* 38BEA8 0048BD28 6413848F */  lw         $a0, %gp_rel(gGrassPlantModels)($gp)
     /* 38BEAC 0048BD2C 04008010 */  beqz       $a0, .L0048BD40
     /* 38BEB0 0048BD30 00000000 */   nop
     /* 38BEB4 0048BD34 E82E120C */  jal        func_0048BBA0
@@ -427,7 +427,7 @@ glabel func_0048BD10
     /* 38C4B0 0048C330 801082AF */  sw         $v0, %gp_rel(D_0066C270)($gp)
     /* 38C4B4 0048C334 00000000 */  nop
   .L0048C338:
-    /* 38C4B8 0048C338 6013828F */  lw         $v0, %gp_rel(D_0066C550)($gp)
+    /* 38C4B8 0048C338 6013828F */  lw         $v0, %gp_rel(gGrassTextureIndex)($gp)
     /* 38C4BC 0048C33C 2B0002A2 */  sb         $v0, 0x2B($s0)
     /* 38C4C0 0048C340 0400038E */  lw         $v1, 0x4($s0)
     /* 38C4C4 0048C344 2B000492 */  lbu        $a0, 0x2B($s0)
