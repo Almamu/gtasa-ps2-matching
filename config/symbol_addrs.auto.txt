@@ -8143,6 +8143,7 @@ ComputeAnimDoorOffsets__17CVehicleAnimGroupFi = 0x005232E0; // type:func
 __dt__21CModelInfoAcceleratorFv = 0x00523480; // type:func
 __ct__17CVehicleAnimGroupFv = 0x005234D0; // type:func
 GetNextModelInfoId__21CModelInfoAcceleratorFv = 0x00523560; // type:func
+GetEntry__21CModelInfoAcceleratorFPP14CBaseModelInfoPiPc = 0x00523580; // type:func
 InitialiseSpecialAnimGroupsAttachedToCharModels__11CTheScriptsFv = 0x005236C0; // type:func
 AddToListOfSpecialAnimGroupsAttachedToCharModels__11CTheScriptsFiPc = 0x00523750; // type:func
 ScriptAttachAnimGroupToCharModel__11CTheScriptsFiPc = 0x00523830; // type:func

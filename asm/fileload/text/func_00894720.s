@@ -83,7 +83,7 @@ glabel func_00894720
     /* 6EA8 00894828 D000A527 */  addiu      $a1, $sp, 0xD0
     /* 6EAC 0089482C A0BD8424 */  addiu      $a0, $a0, %lo(D_0086BDA0)
     /* 6EB0 00894830 D400A627 */  addiu      $a2, $sp, 0xD4
-    /* 6EB4 00894834 608D140C */  jal        func_00523580
+    /* 6EB4 00894834 608D140C */  jal        GetEntry__21CModelInfoAcceleratorFPP14CBaseModelInfoPiPc
     /* 6EB8 00894838 2D380002 */   daddu     $a3, $s0, $zero
     /* 6EBC 0089483C D000A28F */  lw         $v0, 0xD0($sp)
     /* 6EC0 00894840 03004010 */  beqz       $v0, .L00894850
