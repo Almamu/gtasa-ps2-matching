@@ -16,3 +16,8 @@ ErrMessage = 0x0089A940; // type:func
 
 // Empty read-ring cleanup called by the movie teardown at 0x0089A824.
 readBufDelete = 0x0089ACF0; // type:func
+
+// Output-ring cleanup, called by the movie teardown at 0x0089A838.
+voBufDelete = 0x0089CAA0; // type:func
+// Output-ring reset, called by the video decoder at 0x0089C494.
+voBufReset = 0x0089CAB0; // type:func

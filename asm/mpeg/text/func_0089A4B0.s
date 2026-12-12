@@ -105,7 +105,7 @@ glabel func_0089A4B0
     /* CC9C 0089A61C 40A82134 */  ori        $at, $at, (0x32A840 & 0xFFFF)
     /* CCA0 0089A620 3E190300 */  dsrl32     $v1, $v1, 4
     /* CCA4 0089A624 2130A100 */  addu       $a2, $a1, $at
-    /* CCA8 0089A628 5872220C */  jal        func_0089C960
+    /* CCA8 0089A628 5872220C */  jal        voBufCreate
     /* CCAC 0089A62C 25286200 */   or        $a1, $v1, $v0
     /* CCB0 0089A630 8A00023C */  lui        $v0, %hi(defMain)
     /* CCB4 0089A634 5800013C */  lui        $at, (0x58F700 >> 16)

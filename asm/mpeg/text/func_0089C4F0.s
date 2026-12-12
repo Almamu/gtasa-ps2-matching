@@ -44,7 +44,7 @@ glabel func_0089C4F0
     /* EBE0 0089C560 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* EBE4 0089C564 6700013C */  lui        $at, (0x673094 >> 16)
     /* EBE8 0089C568 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
-    /* EBEC 0089C56C DC72220C */  jal        func_0089CB70
+    /* EBEC 0089C56C DC72220C */  jal        voBufGetData
     /* EBF0 0089C570 21204100 */   addu      $a0, $v0, $at
     /* EBF4 0089C574 2B180200 */  sltu       $v1, $zero, $v0
     /* EBF8 0089C578 01006338 */  xori       $v1, $v1, 0x1
@@ -121,7 +121,7 @@ glabel func_0089C4F0
     /* ED08 0089C688 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* ED0C 0089C68C 6700013C */  lui        $at, (0x673094 >> 16)
     /* ED10 0089C690 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
-    /* ED14 0089C694 B872220C */  jal        func_0089CAE0
+    /* ED14 0089C694 B872220C */  jal        voBufIncCount
     /* ED18 0089C698 21204100 */   addu      $a0, $v0, $at
     /* ED1C 0089C69C 1869220C */  jal        func_0089A460
     /* ED20 0089C6A0 00000000 */   nop

@@ -111,7 +111,7 @@ glabel func_0089A190
     /* C980 0089A300 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C984 0089A304 6700013C */  lui        $at, (0x673094 >> 16)
     /* C988 0089A308 94302134 */  ori        $at, $at, (0x673094 & 0xFFFF)
-    /* C98C 0089A30C B072220C */  jal        func_0089CAC0
+    /* C98C 0089A30C B072220C */  jal        voBufIsFull
     /* C990 0089A310 21204100 */   addu      $a0, $v0, $at
     /* C994 0089A314 12004010 */  beqz       $v0, .L0089A360
     /* C998 0089A318 00000000 */   nop
