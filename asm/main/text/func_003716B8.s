@@ -86,7 +86,7 @@ glabel func_003716B8
   .L003717CC:
     /* 27194C 003717CC 2D206002 */  daddu      $a0, $s3, $zero
   .L003717D0:
-    /* 271950 003717D0 62C70D0C */  jal        func_00371D88
+    /* 271950 003717D0 62C70D0C */  jal        RxHeapAlloc
     /* 271954 003717D4 2D284002 */   daddu     $a1, $s2, $zero
     /* 271958 003717D8 2D804000 */  daddu      $s0, $v0, $zero
     /* 27195C 003717DC 0C000056 */  bnel       $s0, $zero, .L00371810
@@ -107,7 +107,7 @@ glabel func_003716B8
     /* 271994 00371814 2C39150C */  jal        memcpy
     /* 271998 00371818 2D288002 */   daddu     $a1, $s4, $zero
     /* 27199C 0037181C 2D206002 */  daddu      $a0, $s3, $zero
-    /* 2719A0 00371820 A6C60D0C */  jal        func_00371A98
+    /* 2719A0 00371820 A6C60D0C */  jal        RxHeapFree
     /* 2719A4 00371824 2D288002 */   daddu     $a1, $s4, $zero
     /* 2719A8 00371828 2D100002 */  daddu      $v0, $s0, $zero
     /* 2719AC 0037182C 00000000 */  nop

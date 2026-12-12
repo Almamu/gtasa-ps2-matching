@@ -2,4 +2,5 @@ src: src/RenderWare/src/pipe/p2/p2heapapi.c
 compiler: ee-gcc2.95.3-136
 matched:
 - RxHeapDestroy
+- RxHeapRealloc
 - _rxHeapReset

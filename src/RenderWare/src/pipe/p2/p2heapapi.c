@@ -96,3 +96,10 @@ RwBool _rxHeapReset(RxHeap *heap)
 
     return TRUE;
 }
+
+extern void *func_00371850(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy);
+
+void *RxHeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
+{
+    return func_00371850(heap, block, newSize, allowCopy);
+}

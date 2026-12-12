@@ -341,6 +341,10 @@ static void *HeapReallocSmaller(RxHeap *heap, void *block, RwUInt32 newSize, rxH
     return block;
 }
 
+/* The SDK's p2heap.obj (48 build 9044) has the game's bytes. It calls RxHeapAlloc, which VC6 inlines here unless its
+ * body is a little bigger than Android's (RxHeapAlloc's --n != 0); it builds the shrunk or shifted part from
+ * blockHdr + 1, as HeapAllocFrom does, and HeapReallocSmaller negates delta once, where Android writes -delta twice
+ * (VC6 then folds the size to 0xffffffe0 - delta) */
 static void *HeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
 {
     void *result;
@@ -462,19 +466,6 @@ void *RxHeapAlloc(RxHeap *heap, RwUInt32 size)
 
     RWERRORCORE((E_RW_NOMEM, size));
     return NULL;
-}
-
-/* The SDK's p2heap.obj (48 build 9044) has the game's bytes. It calls RxHeapAlloc, which VC6 inlines here unless its
- * body is a little bigger than Android's (RxHeapAlloc's --n != 0); it builds the shrunk or shifted part from
- * blockHdr + 1, as HeapAllocFrom does, and HeapReallocSmaller negates delta once, where Android writes -delta twice
- * (VC6 then folds the size to 0xffffffe0 - delta) */
-void *RxHeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
-{
-    void *result;
-
-    result = HeapRealloc(heap, block, newSize, allowCopy);
-
-    return result;
 }
 
 extern RwBool _rxHeapReset(RxHeap *heap);

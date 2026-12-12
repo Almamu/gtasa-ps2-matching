@@ -54,7 +54,7 @@ glabel func_0036B458
     /* 26B678 0036B4F8 040040AE */  sw         $zero, 0x4($s2)
     /* 26B67C 0036B4FC 000042A6 */  sh         $v0, 0x0($s2)
     /* 26B680 0036B500 12280000 */  mflo       $a1
-    /* 26B684 0036B504 62C70D0C */  jal        func_00371D88
+    /* 26B684 0036B504 62C70D0C */  jal        RxHeapAlloc
     /* 26B688 0036B508 1000538E */   lw        $s3, 0x10($s2)
     /* 26B68C 0036B50C 2D204000 */  daddu      $a0, $v0, $zero
     /* 26B690 0036B510 0C0050AE */  sw         $s0, 0xC($s2)
