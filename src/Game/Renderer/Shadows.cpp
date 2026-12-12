@@ -96,12 +96,11 @@ void CShadows::Init()
 
     CTxdStore::PopCurrentTxd();
 
-    RwImVertexIndex *pIndex = ShadowIndexList;
     for (int32 C = 0; C < NUM_SHADOW_FAN_TRIANGLES; C++)
     {
-        *pIndex++ = 0;
-        *pIndex++ = C + 2;
-        *pIndex++ = C + 1;
+        ShadowIndexList[C * 3] = 0;
+        ShadowIndexList[C * 3 + 1] = C + 2;
+        ShadowIndexList[C * 3 + 2] = C + 1;
     }
 
     for (int32 C = 0; C < MAX_STATIC_SHADOWS; C++)
