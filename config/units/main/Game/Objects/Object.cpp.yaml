@@ -36,6 +36,7 @@ matched:
 - SetRelatedDummy__7CObjectFP12CDummyObject
 - SetRemapTexture__7CObjectFP9RwTexturei
 - SetRopeHeight__7CObjectFf
+- SpecialEntityCalcCollisionSteps__7CObjectFRbRb
 - Teleport__7CObjectF7CVectorUc
 - TryToExplode__7CObjectFv
 - TryToFreeUpTempObjects__7CObjectFi
@@ -48,3 +49,4 @@ matched:
 - __nw__7CObjectFUii
 constants:
   CanBeDeleted__7CObjectFv+0xc: 0x0064C0C0
+  SpecialEntityCalcCollisionSteps__7CObjectFRbRb+0x624: 0x00665230

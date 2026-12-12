@@ -32,6 +32,7 @@ matched:
 - FindPlayerSlotWithPedPointer__6CWorldFPv
 - FindPlayerSlotWithRemoteVehiclePointer__6CWorldFPv
 - FindPlayerSlotWithVehiclePointer__6CWorldFP7CEntity
+- FindRoofZFor3DCoord__6CWorldFfffPb
 - FindUnsuspectingTargetCar__6CWorldF7CVector7CVector
 - FindUnsuspectingTargetPed__6CWorldF7CVector7CVector
 - GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
@@ -70,3 +71,5 @@ matched:
 - __dt__13CRepeatSectorFv
 - __dt__18CPtrListDoubleLinkFv
 - __dt__7CSectorFv
+constants:
+  FindRoofZFor3DCoord__6CWorldFfffPb+0x1f8: 0x005FBA50
