@@ -9787,6 +9787,7 @@ __vt__25CAEWaterCannonAudioEntity = 0x006630D0;
 __vt__27CAEPoliceScannerAudioEntity = 0x006630E0;
 __vt__12COctTreeBase = 0x006630F0;
 __vt__8COctTree = 0x00663100;
+__vt__15CCutsceneObject = 0x00663110;
 ms_fFOV__5CDraw = 0x00664C80;
 gLimitPrecisionOfBinarySearch = 0x00664C90;
 bCamCollideWithVehicles__10CCollision = 0x00664C94;
