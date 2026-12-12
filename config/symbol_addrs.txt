@@ -211,3 +211,8 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+
+// The plane's damage override updates its damaged components and fire effects.
+VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType = 0x0031D340; // type:func
+// The plane's input override reads roll, pitch, yaw, throttle and landing gear controls.
+ProcessControlInputs__6CPlaneFUc = 0x0031A0C0; // type:func
