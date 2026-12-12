@@ -45,6 +45,7 @@ public:
     // the PS2's own (0x890390, the cutscene overlay): gives a ped model its m_pShadow, where
     // CCutsceneMgr::ms_useCutsceneShadows is set (CCutsceneMgr::CreateCutsceneObject)
     void CreateShadow();
+    CCutsceneShadow *GetCutsceneShadow() const { return m_pShadow; }
     virtual void PreRender();  // vtable 17
     void SetInitialPos(CVector &r_vecPos) { m_vecInitialPos = r_vecPos; }
     virtual bool SetupLighting();  // vtable 19
