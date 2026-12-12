@@ -89,6 +89,11 @@ D_00626130 = 0x00626130;
 // fills its asm file
 D_00657EB0 = 0x00657EB0;
 
+// The BMX hop routine updates the crouch animation and installs the launch callback.
+ProcessBunnyHop__4CBmxFv = 0x003DCDA0; // type:func
+// The BMX rider animation override updates the pedalling and crank animation state.
+ProcessDrivingAnims__4CBmxFP4CPedUc = 0x003DC280; // type:func
+
 // Plant renderer entry points (0x0048C810–0x0048CAF8).
 DrawTriPlants__14CGrassRendererFP10PPTriPlantiPP8RpAtomicP11RwMatrixTag = 0x0048C690; // type:func
 SetCloseFarAlphaDist__14CGrassRendererFff = 0x0048C840; // type:func
