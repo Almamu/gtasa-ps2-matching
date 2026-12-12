@@ -77,3 +77,60 @@ extern "C" int readBufEndGet(MovieReadRing *ring, int size)
     ring->count -= consumed;
     return consumed;
 }
+
+struct MpegDecoder;
+struct AudioDecoder;
+struct MoviePlaybackWork;
+
+struct MpegStreamPacket
+{
+    int callbackType;
+    const unsigned char *header;
+    const unsigned char *data;
+    unsigned int length;
+    long long pts;
+    long long dts;
+};
+
+extern MoviePlaybackWork *D_0066CC54;
+
+extern "C" int audioDecSendToIOP(AudioDecoder *);
+extern "C" void audioDecBeginPut(AudioDecoder *, unsigned char **, int *, unsigned char **, int *);
+extern "C" void audioDecEndPut(AudioDecoder *, int);
+extern "C" int copy2area(unsigned char *, int, unsigned char *, int,
+                          const unsigned char *, int, const unsigned char *, int);
+
+static inline AudioDecoder *movieAudioDecoder()
+{
+    // The movie work area stores its audio decoder at this offset (0x0089A950).
+    const unsigned int audioDecoderOffset = 0x673038;
+    return reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + audioDecoderOffset);
+}
+
+extern "C" void proceedAudio()
+{
+    audioDecSendToIOP(movieAudioDecoder());
+}
+
+extern "C" int pcmCallback(MpegDecoder *, MpegStreamPacket *packet, void *data)
+{
+    // Skip the private stream header before handing the PCM data to the decoder.
+    const int privateStreamHeaderSize = 4;
+    MovieReadRing *ring = static_cast<MovieReadRing *>(data);
+    const unsigned char *secondSource = ring->data;
+    const unsigned char *firstSource = packet->data + privateStreamHeaderSize;
+    if (firstSource >= ring->data + ring->size)
+        firstSource -= ring->size;
+
+    int length = packet->length - privateStreamHeaderSize;
+    int tail = ring->data + ring->size - firstSource;
+    int firstSize = tail > length ? length : tail;
+
+    unsigned char *firstDestination, *secondDestination;
+    int firstCapacity, secondCapacity;
+    audioDecBeginPut(movieAudioDecoder(), &firstDestination, &firstCapacity, &secondDestination, &secondCapacity);
+    int copied = copy2area(firstDestination, firstCapacity, secondDestination, secondCapacity,
+        firstSource, firstSize, secondSource, length - firstSize);
+    audioDecEndPut(movieAudioDecoder(), copied);
+    return copied > 0;
+}

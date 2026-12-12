@@ -82,13 +82,13 @@ glabel func_0089A4B0
     /* CC44 0089A5C4 AC30228C */  lw         $v0, (0x6730AC & 0xFFFF)($at)
     /* CC48 0089A5C8 0B004010 */  beqz       $v0, .L0089A5F8
     /* CC4C 0089A5CC 6700013C */   lui       $at, (0x672F80 >> 16)
-    /* CC50 0089A5D0 8A00073C */  lui        $a3, %hi(func_0089AAA0)
+    /* CC50 0089A5D0 8A00073C */  lui        $a3, %hi(pcmCallback)
     /* CC54 0089A5D4 802F2134 */  ori        $at, $at, (0x672F80 & 0xFFFF)
     /* CC58 0089A5D8 02000524 */  addiu      $a1, $zero, 0x2
     /* CC5C 0089A5DC 21206100 */  addu       $a0, $v1, $at
     /* CC60 0089A5E0 2D300000 */  daddu      $a2, $zero, $zero
     /* CC64 0089A5E4 5800013C */  lui        $at, (0x58FF00 >> 16)
-    /* CC68 0089A5E8 A0AAE724 */  addiu      $a3, $a3, %lo(func_0089AAA0)
+    /* CC68 0089A5E8 A0AAE724 */  addiu      $a3, $a3, %lo(pcmCallback)
     /* CC6C 0089A5EC 00FF2134 */  ori        $at, $at, (0x58FF00 & 0xFFFF)
     /* CC70 0089A5F0 8C70220C */  jal        videoDecSetStream
     /* CC74 0089A5F4 21406100 */   addu      $t0, $v1, $at

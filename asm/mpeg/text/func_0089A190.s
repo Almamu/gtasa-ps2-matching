@@ -104,7 +104,7 @@ glabel func_0089A190
     /* C968 0089A2E8 23801402 */  subu       $s0, $s0, $s4
     /* C96C 0089A2EC 00000000 */  nop
   .L0089A2F0:
-    /* C970 0089A2F0 546A220C */  jal        func_0089A950
+    /* C970 0089A2F0 546A220C */  jal        proceedAudio
     /* C974 0089A2F4 00000000 */   nop
     /* C978 0089A2F8 1900C016 */  bnez       $s6, .L0089A360
     /* C97C 0089A2FC 00000000 */   nop
