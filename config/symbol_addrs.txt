@@ -826,6 +826,13 @@ _rwVectorClose = 0x003392A8; // type:func
 _rwVectorSetMultFn = 0x003392C0; // type:func
 vectorModule = 0x0066C238; // type:s32
 
+// RenderWare material-list helpers.
+_rpMaterialListInitialize = 0x0037EFF8; // type:func
+_rpMaterialListDeinitialize = 0x0037F010; // type:func
+_rpMaterialListAlloc = 0x0037F128; // type:func
+_rpMaterialListGetMaterial = 0x0037F158; // type:func
+_rpMaterialListSetSize = 0x0037F170; // type:func
+
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func
 _rwPluginRegistryAddPluginStream = 0x00338458; // type:func

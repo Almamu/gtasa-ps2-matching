@@ -41,7 +41,7 @@ glabel RpGeometryDestroy
     /* 27CBDC 0037CA5C 00000000 */   nop
     /* 27CBE0 0037CA60 5C0000AE */  sw         $zero, 0x5C($s0)
   .L0037CA64:
-    /* 27CBE4 0037CA64 04FC0D0C */  jal        func_0037F010
+    /* 27CBE4 0037CA64 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27CBE8 0037CA68 20000426 */   addiu     $a0, $s0, 0x20
     /* 27CBEC 0037CA6C 0E000396 */  lhu        $v1, 0xE($s0)
     /* 27CBF0 0037CA70 B0502226 */  addiu      $v0, $s1, %lo(ourGlobals)

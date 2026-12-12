@@ -1,10 +1,40 @@
-#include <rwcore.h>
 #include <rpworld.h>
-/* RWERROR: rpdbgerr.h's release one, with the world plugin's ID from this folder's rpplugin.h */
-#include <rpdbgerr.h>
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/bamatlst.c#1 $";
+enum
+{
+    rwCHUNKHEADERSIZE = 12,
+    rwID_WORLDPLUGIN = 2,
+    rwID_MATERIALMODULE = 0x501,
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwLIBRARYBUILD = 0xFFFF,
+    rwMEMHINTDUR_FUNCTION = 0x10000,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwMEMHINTFLAG_RESIZABLE = 0x1000000,
+    E_RW_BADVERSION = 0x80000004,
+    E_RW_NOMEM = 0x80000013
+};
+
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
+extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
+extern RwUInt32 func_0037E278(const RpMaterial *material);
+extern RpMaterial *func_0037D8E8(RwStream *stream);
+extern const RpMaterial *func_0037DC68(const RpMaterial *material, RwStream *stream);
+
+#define SetWorldError(args) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_WORLDPLUGIN; \
+        error.errorCode = func_003331D8 args; \
+        func_003332A0(&error); \
+    } while (0)
+
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 /* how many entries a full material list grows by: name ours, not the original's (unconfirmed) */
 #define rpMATERIALLISTGRANULARITY 20
@@ -67,7 +97,7 @@ RpMaterialList *_rpMaterialListCopy(RpMaterialList *matListOut, const RpMaterial
         if (!matListOut->materials)
         {
             size_t memSize = sizeof(RpMaterial *) * matListOut->space;
-            RWERROR((E_RW_NOMEM, memSize));
+            SetWorldError((E_RW_NOMEM, memSize));
             return NULL;
         }
 
@@ -104,7 +134,7 @@ RpMaterialList *_rpMaterialListSetSize(RpMaterialList *matList, RwInt32 size)
 
         if (!materials)
         {
-            RWERROR((E_RW_NOMEM, memSize));
+            SetWorldError((E_RW_NOMEM, memSize));
             return NULL;
         }
 
@@ -115,7 +145,7 @@ RpMaterialList *_rpMaterialListSetSize(RpMaterialList *matList, RwInt32 size)
     return matList;
 }
 
-RwInt32 _rpMaterialListAppendMaterial(RpMaterialList *matList, RpMaterial *material)
+RwInt32 func_0037E5E0(RpMaterialList *matList, RpMaterial *material)
 {
     RpMaterial **materials;
     RwUInt32 count;
@@ -140,7 +170,7 @@ RwInt32 _rpMaterialListAppendMaterial(RpMaterialList *matList, RpMaterial *mater
 
         if (!materials)
         {
-            RWERROR((E_RW_NOMEM, memSize));
+            SetWorldError((E_RW_NOMEM, memSize));
             return -1;
         }
 
@@ -190,7 +220,7 @@ RwUInt32 _rpMaterialListStreamGetSize(const RpMaterialList *matList)
         }
 
         if (j < 0)
-            size += RpMaterialStreamGetSize(matList->materials[i]) + rwCHUNKHEADERSIZE;
+            size += func_0037E278(matList->materials[i]) + rwCHUNKHEADERSIZE;
     }
 
     return size;
@@ -206,7 +236,7 @@ const RpMaterialList *_rpMaterialListStreamWrite(const RpMaterialList *matList, 
     if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, MaterialListStreamGetSizeActual(matList)))
         return NULL;
 
-    if (!RwStreamWriteInt32(stream, &matList->numMaterials, sizeof(RwInt32)))
+    if (!func_00332F40(stream, &matList->numMaterials, sizeof(RwInt32)))
         return NULL;
 
     for (i = 0; i < matList->numMaterials; i++)
@@ -218,7 +248,7 @@ const RpMaterialList *_rpMaterialListStreamWrite(const RpMaterialList *matList, 
                 break;
         }
 
-        if (!RwStreamWriteInt32(stream, &j, sizeof(RwInt32)))
+        if (!func_00332F40(stream, &j, sizeof(RwInt32)))
             return NULL;
     }
 
@@ -233,7 +263,7 @@ const RpMaterialList *_rpMaterialListStreamWrite(const RpMaterialList *matList, 
 
         if (j < 0)
         {
-            if (!RpMaterialStreamWrite(matList->materials[i], stream))
+            if (!func_0037DC68(matList->materials[i], stream))
                 return NULL;
         }
     }
@@ -255,7 +285,7 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
     {
         RwBool status;
 
-        status = RwStreamReadInt32(stream, &len, sizeof(RwInt32)) != NULL;
+        status = func_00332FE0(stream, &len, sizeof(RwInt32)) != NULL;
         if (!status)
             return NULL;
 
@@ -272,7 +302,7 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
 
         matindex = (RwInt32 *)RwMalloc(sizeof(RwInt32) * len, rwMEMHINTDUR_FUNCTION | rwID_MATERIALMODULE);
 
-        status = RwStreamReadInt32(stream, matindex, sizeof(RwInt32) * len) != NULL;
+        status = func_00332FE0(stream, matindex, sizeof(RwInt32) * len) != NULL;
         if (!status)
         {
             RwFree(matindex);
@@ -290,7 +320,7 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
                 {
                     if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
                     {
-                        material = RpMaterialStreamRead(stream);
+                        material = func_0037D8E8(stream);
                         if (!material)
                         {
                             RwFree(matindex);
@@ -300,7 +330,7 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
                     }
                     else
                     {
-                        RWERROR((E_RW_BADVERSION));
+                        SetWorldError((E_RW_BADVERSION));
                         RwFree(matindex);
                         _rpMaterialListDeinitialize(matList);
                         return NULL;
@@ -319,7 +349,7 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
                 material->refCount++;
             }
 
-            _rpMaterialListAppendMaterial(matList, material);
+            func_0037E5E0(matList, material);
             RpMaterialDestroy(material);
         }
 
@@ -328,6 +358,6 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
         return matList;
     }
 
-    RWERROR((E_RW_BADVERSION));
+    SetWorldError((E_RW_BADVERSION));
     return NULL;
 }

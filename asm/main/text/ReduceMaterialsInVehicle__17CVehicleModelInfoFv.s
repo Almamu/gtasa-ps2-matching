@@ -56,7 +56,7 @@ glabel ReduceMaterialsInVehicle__17CVehicleModelInfoFv
     /* 190334 002901B4 00000000 */   nop
     /* 190338 002901B8 4CEE090C */  jal        GetCyclesPerMillisecond__6CTimerFv
     /* 19033C 002901BC 00000000 */   nop
-    /* 190340 002901C0 04FC0D0C */  jal        func_0037F010
+    /* 190340 002901C0 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 190344 002901C4 5000A427 */   addiu     $a0, $sp, 0x50
     /* 190348 002901C8 4C03040C */  jal        ReleaseScratchPad__10CMemoryMgrFv
     /* 19034C 002901CC 00000000 */   nop

@@ -51,7 +51,7 @@ glabel RpWorldCreate
     /* 2892FC 0038917C 020020A2 */  sb         $zero, 0x2($s1)
     /* 289300 00389180 030020A2 */  sb         $zero, 0x3($s1)
     /* 289304 00389184 040020AE */  sw         $zero, 0x4($s1)
-    /* 289308 00389188 FEFB0D0C */  jal        func_0037EFF8
+    /* 289308 00389188 FEFB0D0C */  jal        _rpMaterialListInitialize
     /* 28930C 0038918C 10002426 */   addiu     $a0, $s1, 0x10
     /* 289310 00389190 02001224 */  addiu      $s2, $zero, 0x2
     /* 289314 00389194 080020AE */  sw         $zero, 0x8($s1)
