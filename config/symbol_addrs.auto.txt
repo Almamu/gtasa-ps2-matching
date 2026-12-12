@@ -2971,6 +2971,7 @@ ReInit__10CStreamingFv = 0x002BFCF0; // type:func
 Update__10CStreamingFv = 0x002BFDC0; // type:func
 PurgeRequestList__10CStreamingFv = 0x002C0110; // type:func
 IsVeryBusy__10CStreamingFv = 0x002C01F0; // type:func
+RetryLoadFile__10CStreamingFi = 0x002C0220; // type:func
 AddModelsToRequestList__10CStreamingFRC7CVectorUi = 0x002C04C0; // type:func
 ProcessEntitiesInSectorList__10CStreamingFR8CPtrListfffffffUi = 0x002C09A0; // type:func
 ProcessEntitiesInSectorList__10CStreamingFR8CPtrListUi = 0x002C0D10; // type:func
