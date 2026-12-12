@@ -25,7 +25,7 @@ dlabel __vt__15CCutsceneObject
     /* 55C1AC 0065C02C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55C1B0 0065C030 60561B00 */ .word Teleport__7CObjectF7CVectorUc
     /* 55C1B4 0065C034 302E1B00 */ .word func_001B2E30
-    /* 55C1B8 0065C038 F0331B00 */ .word func_001B33F0
+    /* 55C1B8 0065C038 F0331B00 */ .word SpecialEntityCalcCollisionSteps__7CObjectFRbRb
     /* 55C1BC 0065C03C 902A1B00 */ .word func_001B2A90
     /* 55C1C0 0065C040 902D1B00 */ .word Render__7CObjectFv
     /* 55C1C4 0065C044 D0032700 */ .word SetupLighting__7CObjectFv
