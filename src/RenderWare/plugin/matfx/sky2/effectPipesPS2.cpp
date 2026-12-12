@@ -21,6 +21,13 @@ extern "C" RpWorldSector *_rpMatFXPipelineWorldSectorSetup(RpWorldSector *worldS
     return worldSector;
 }
 
+struct MatFXDualData;
+
+extern "C" RwBool _rpMatFXSetupDualRenderState(MatFXDualData *, RwRenderState)
+{
+    return TRUE;
+}
+
 extern "C" RwTexture *_rpMatFXSetupBumpMapTexture(const RwTexture *baseTexture, const RwTexture *effectTexture)
 {
     return func_00399698(baseTexture, effectTexture);

@@ -1219,6 +1219,7 @@ AddDmacHandler = 0x0053B5B0; // type:func
 EnableIntc = 0x0053C3E8; // type:func
 EnableDmac = 0x0053C4B8; // type:func
 
-// RenderWare PS2 MatFX pipeline lifecycle
+// RenderWare PS2 MatFX pipeline lifecycle and render state
+_rpMatFXSetupDualRenderState = 0x0039B0B8; // type:func
 _rpMatFXPipelinesCreate = 0x0039B290; // type:func
 _rpMatFXPipelinesDestroy = 0x0039B298; // type:func

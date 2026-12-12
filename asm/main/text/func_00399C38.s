@@ -83,7 +83,7 @@ glabel func_00399C38
     /* 299EB0 00399D30 2D204002 */  daddu      $a0, $s2, $zero
     /* 299EB4 00399D34 200002AE */  sw         $v0, 0x20($s0)
     /* 299EB8 00399D38 05000524 */  addiu      $a1, $zero, 0x5
-    /* 299EBC 00399D3C F2690E0C */  jal        func_0039A7C8
+    /* 299EBC 00399D3C F2690E0C */  jal        RpMatFXMaterialSetDualBlendModes__FP10RpMaterial15RwBlendFunctionT1
     /* 299EC0 00399D40 06000624 */   addiu     $a2, $zero, 0x6
     /* 299EC4 00399D44 0C000010 */  b          .L00399D78
     /* 299EC8 00399D48 00000000 */   nop
@@ -98,7 +98,7 @@ glabel func_00399C38
     /* 299EE4 00399D64 2D204002 */  daddu      $a0, $s2, $zero
     /* 299EE8 00399D68 200003AE */  sw         $v1, 0x20($s0)
     /* 299EEC 00399D6C 05000524 */  addiu      $a1, $zero, 0x5
-    /* 299EF0 00399D70 F2690E0C */  jal        func_0039A7C8
+    /* 299EF0 00399D70 F2690E0C */  jal        RpMatFXMaterialSetDualBlendModes__FP10RpMaterial15RwBlendFunctionT1
     /* 299EF4 00399D74 06000624 */   addiu     $a2, $zero, 0x6
   jlabel .L00399D78
     /* 299EF8 00399D78 F26B0E0C */  jal        func_0039AFC8

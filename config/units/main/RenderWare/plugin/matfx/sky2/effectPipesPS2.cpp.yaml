@@ -11,3 +11,4 @@ matched:
 - _rpMatFXPipelinesCreate
 - _rpMatFXPipelinesDestroy
 - _rpMatFXSetupBumpMapTexture
+- _rpMatFXSetupDualRenderState

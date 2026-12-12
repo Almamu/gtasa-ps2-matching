@@ -1,5 +1,57 @@
 #include "matfxdata.h"
 
+RpMaterial *RpMatFXMaterialSetBumpMapTexture(RpMaterial *material, RwTexture *texture);
+RpMaterial *RpMatFXMaterialSetBumpMapFrame(RpMaterial *, RwFrame *);
+RpMaterial *RpMatFXMaterialSetBumpMapCoefficient(RpMaterial *, RwReal);
+RpMaterial *RpMatFXMaterialSetEnvMapFrameBufferAlpha(RpMaterial *, RwBool);
+RpMaterial *RpMatFXMaterialSetDualTexture(RpMaterial *, RwTexture *);
+RpMaterial *RpMatFXMaterialSetDualBlendModes(RpMaterial *, RwBlendFunction, RwBlendFunction);
+
+
+RpMaterial *RpMatFXMaterialSetupBumpMap(RpMaterial *material, RwTexture *texture, RwFrame *frame, RwReal coef)
+{
+    if (!RpMatFXMaterialSetBumpMapTexture(material, texture))
+        return NULL;
+
+    if (!RpMatFXMaterialSetBumpMapFrame(material, frame))
+        return NULL;
+
+    if (!RpMatFXMaterialSetBumpMapCoefficient(material, coef))
+        return NULL;
+
+    return material;
+}
+
+RpMaterial *RpMatFXMaterialSetupEnvMap(RpMaterial *material, RwTexture *texture, RwFrame *frame,
+                                       RwBool useFrameBufferAlpha, RwReal coef)
+{
+    if (!RpMatFXMaterialSetEnvMapTexture(material, texture))
+        return NULL;
+
+    if (!RpMatFXMaterialSetEnvMapFrame(material, frame))
+        return NULL;
+
+    if (!RpMatFXMaterialSetEnvMapFrameBufferAlpha(material, useFrameBufferAlpha))
+        return NULL;
+
+    if (!RpMatFXMaterialSetEnvMapCoefficient(material, coef))
+        return NULL;
+
+    return material;
+}
+
+RpMaterial *RpMatFXMaterialSetupDualTexture(RpMaterial *material, RwTexture *texture, RwBlendFunction srcBlendMode,
+                                            RwBlendFunction dstBlendMode)
+{
+    if (!RpMatFXMaterialSetDualTexture(material, texture))
+        return NULL;
+
+    if (!RpMatFXMaterialSetDualBlendModes(material, srcBlendMode, dstBlendMode))
+        return NULL;
+
+    return material;
+}
+
 extern "C" RwInt32 MatFXMaterialDataOffset;
 
 namespace
@@ -221,6 +273,83 @@ const RpMaterial *RpMatFXMaterialGetUVTransformMatrices(const RpMaterial *materi
 
     if (NULL != dualTransform)
         *dualTransform = uvAnimData->dualTransform;
+
+    return material;
+}
+
+extern "C" void func_0039B060(RpMaterial *material);
+
+RpMaterial *RpMatFXMaterialSetEnvMapFrameBufferAlpha(RpMaterial *material, RwBool useFrameBufferAlpha)
+{
+    MatFXEnvMapData *envMapData;
+
+    envMapData = &MatFXGetData(material, rpMATFXEFFECTENVMAP)->envMap;
+    envMapData->useFrameBufferAlpha = useFrameBufferAlpha;
+    func_0039B060(material);
+
+    return material;
+}
+
+extern "C" RwBool _rpMatFXSetupDualRenderState(MatFXDualData *dualData, RwRenderState state);
+extern "C" void func_0039AEB8(RpMaterial *material);
+
+RpMaterial *RpMatFXMaterialSetEnvMapTexture(RpMaterial *material, RwTexture *texture)
+{
+    MatFXEnvMapData *envMapData;
+
+    envMapData = &MatFXGetData(material, rpMATFXEFFECTENVMAP)->envMap;
+
+    RwTexture *oldTexture = envMapData->texture;
+    RwTextureAddRef(texture);
+
+    if (oldTexture)
+    {
+        RwTextureDestroy(oldTexture);
+        envMapData->texture = NULL;
+    }
+
+    envMapData->texture = texture;
+
+    return material;
+}
+
+RpMaterial *RpMatFXMaterialSetDualTexture(RpMaterial *material, RwTexture *texture)
+{
+    MatFXDualData *dualData;
+
+    dualData = &MatFXGetData(material, rpMATFXEFFECTDUAL)->dual;
+
+    RwTexture *oldTexture = dualData->texture;
+    RwTextureAddRef(texture);
+
+    if (oldTexture)
+    {
+        RwTextureDestroy(oldTexture);
+        dualData->texture = NULL;
+    }
+
+    dualData->texture = texture;
+
+    _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATETEXTUREADDRESS);
+    _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATETEXTURERASTER);
+
+    return material;
+}
+
+RpMaterial *RpMatFXMaterialSetDualBlendModes(RpMaterial *material, RwBlendFunction srcBlendMode,
+                                             RwBlendFunction dstBlendMode)
+{
+    MatFXDualData *dualData;
+
+    dualData = &MatFXGetData(material, rpMATFXEFFECTDUAL)->dual;
+
+    dualData->srcBlendMode = srcBlendMode;
+    dualData->dstBlendMode = dstBlendMode;
+
+    _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATESRCBLEND);
+    _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATEDESTBLEND);
+
+    func_0039AEB8(material);
 
     return material;
 }
