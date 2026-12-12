@@ -196,7 +196,7 @@ extern "C" int readBufBeginPut(MovieReadRing *, unsigned char **);
 extern "C" int readBufEndPut(MovieReadRing *, int);
 extern "C" int readBufBeginGet(MovieReadRing *, unsigned char **);
 extern "C" int readBufEndGet(MovieReadRing *, int);
-extern "C" int func_0089AF30(MovieStreamFile *, unsigned char *, int);
+extern "C" int strFileRead(MovieStreamFile *, void *, int);
 extern "C" int func_00898550(VideoDecoder *, unsigned char *, int, MovieReadRing *, int);
 extern "C" void switchThread();
 extern "C" void proceedAudio();
@@ -242,7 +242,7 @@ extern "C" int readMpeg(VideoDecoder *video, MovieReadRing *ring, MovieStreamFil
         int available = readBufBeginPut(ring, &put);
         if (fileRemaining > 0 && available >= readSize)
         {
-            int read = func_0089AF30(file, put, readSize);
+            int read = strFileRead(file, put, readSize);
             readBufEndPut(ring, read);
             fileRemaining -= read;
         }

@@ -1,4 +1,5 @@
 #include "Game/Core/FileMgr.h"
+#include "Game/IOP/cdstream/CdStream.h"
 
 struct sceCdlFILE
 {
@@ -18,6 +19,7 @@ struct MovieStreamFile
 
 extern "C" int sceCdLayerSearchFile(sceCdlFILE *file, const char *path, int layer);
 extern "C" int printf(const char *, ...);
+extern "C" int DelayThread(int usec);
 extern int D_0066CC5C;
 
 extern "C" int strFileOpen(MovieStreamFile *file, const char *filename)
@@ -42,4 +44,21 @@ extern "C" int strFileOpen(MovieStreamFile *file, const char *filename)
 extern "C" int strFileClose(MovieStreamFile *)
 {
     return 1;
+}
+
+extern "C" int strFileRead(MovieStreamFile *file, void *buffer, int size)
+{
+    const int movieChannel = 4;
+    const int retryDelay = 1000000;
+    int sectors = (size + CDSTREAM_SECTOR_SIZE - 1) / CDSTREAM_SECTOR_SIZE;
+    int queued;
+    int firstSector = file->record.lsn + D_0066CC5C;
+    queued = CdStreamRead(movieChannel, buffer, firstSector, sectors);
+    while (CdStreamSync(movieChannel) || !queued)
+    {
+        DelayThread(retryDelay);
+        queued = CdStreamRead(movieChannel, buffer, firstSector, sectors);
+    }
+    D_0066CC5C += sectors;
+    return sectors * CDSTREAM_SECTOR_SIZE;
 }
