@@ -4,6 +4,7 @@ matched:
 - DoSunAndMoon__8CCoronasFv
 - GetDayNightBalance__Fv
 - Init__8CCoronasFv
+- ProcessLightsForEntity__7CEntityFv
 - RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb
 - RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb
 - RenderReflections__8CCoronasFv
@@ -14,6 +15,8 @@ matched:
 - __ct__17CRegisteredCoronaFv
 constants:
   Init__8CCoronasFv+0x20: 0x005FE8C0
+  ProcessLightsForEntity__7CEntityFv+0x11c: 0x005FE8D0
+  ProcessLightsForEntity__7CEntityFv+0x294: 0x0064D4A0
   Update__8CCoronasFv+0xe0: 0x0066BC70
   aCoronaSpriteNames: 0x005FE260
   aCoronaSpriteNamesm: 0x005FE370
