@@ -2625,6 +2625,7 @@ Insert__46CLink_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_FP46CLink_LT_Q218C
 Remove__46CLink_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fv = 0x00292CD0; // type:func
 Process__19COnscreenTimerEntryFv = 0x00292CF0; // type:func
 Init__14COnscreenTimerFv = 0x00292E20; // type:func
+ProcessForDisplay__14COnscreenTimerFv = 0x00292F40; // type:func
 Process__14COnscreenTimerFv = 0x002930E0; // type:func
 AddClock__14COnscreenTimerFUiPcb = 0x00293110; // type:func
 AddCounter__14COnscreenTimerFUiUsPcUs = 0x00293190; // type:func

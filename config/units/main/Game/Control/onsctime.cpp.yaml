@@ -6,7 +6,12 @@ matched:
 - ClearClock__14COnscreenTimerFUi
 - ClearCounter__14COnscreenTimerFUi
 - Init__14COnscreenTimerFv
+- ProcessForDisplay__14COnscreenTimerFv
 - Process__14COnscreenTimerFv
 - Process__19COnscreenTimerEntryFv
 - SetClockBeepCountdownSecs__14COnscreenTimerFUiUi
 - SetCounterFlashWhenFirstDisplayed__14COnscreenTimerFUiUc
+constants:
+  '@STRING@ProcessForDisplayClock__19COnscreenTimerEntryFv': 0x005FE248
+  ProcessForDisplay__14COnscreenTimerFv+0x138: 0x00666D1C
+  ProcessForDisplay__14COnscreenTimerFv+0x14c: 0x00666D20
