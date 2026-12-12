@@ -16,6 +16,7 @@ matched:
 - RenderIndicatorShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffs
 - RenderStaticShadows__8CShadowsFv
 - StoreCarLightShadow__8CShadowsFP8CVehicleiP9RwTextureP7CVectorffffUcUcUcf
+- StoreCutsceneShadow__FP7CEntityffffff
 - StoreShadowForPedObject__8CShadowsFP7CEntityffffff
 - StoreShadowForPole__8CShadowsFP7CEntityfffffUi
 - StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
