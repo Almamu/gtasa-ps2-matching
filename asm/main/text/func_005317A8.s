@@ -87,20 +87,20 @@ glabel func_005317A8
     /* 431A34 005318B4 24B05502 */  and        $s6, $s2, $s5
     /* 431A38 005318B8 3E901200 */  dsrl32     $s2, $s2, 0
     /* 431A3C 005318BC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 431A40 005318C0 06BD140C */  jal        func_0052F418
+    /* 431A40 005318C0 06BD140C */  jal        __muldi3
     /* 431A44 005318C4 2D20C002 */   daddu     $a0, $s6, $zero
     /* 431A48 005318C8 2D204002 */  daddu      $a0, $s2, $zero
     /* 431A4C 005318CC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 431A50 005318D0 06BD140C */  jal        func_0052F418
+    /* 431A50 005318D0 06BD140C */  jal        __muldi3
     /* 431A54 005318D4 2DA04000 */   daddu     $s4, $v0, $zero
     /* 431A58 005318D8 2D20C002 */  daddu      $a0, $s6, $zero
     /* 431A5C 005318DC 2D286002 */  daddu      $a1, $s3, $zero
-    /* 431A60 005318E0 06BD140C */  jal        func_0052F418
+    /* 431A60 005318E0 06BD140C */  jal        __muldi3
     /* 431A64 005318E4 2D884000 */   daddu     $s1, $v0, $zero
     /* 431A68 005318E8 2D204002 */  daddu      $a0, $s2, $zero
     /* 431A6C 005318EC 2D804000 */  daddu      $s0, $v0, $zero
     /* 431A70 005318F0 2D286002 */  daddu      $a1, $s3, $zero
-    /* 431A74 005318F4 06BD140C */  jal        func_0052F418
+    /* 431A74 005318F4 06BD140C */  jal        __muldi3
     /* 431A78 005318F8 2D803002 */   daddu     $s0, $s1, $s0
     /* 431A7C 005318FC 2B881102 */  sltu       $s1, $s0, $s1
     /* 431A80 00531900 3C301000 */  dsll32     $a2, $s0, 0

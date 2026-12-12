@@ -1,6 +1,13 @@
 src: src/Game/jpeg/jpeg_memory_system_overlay.cpp
 matched:
+- func_008A0280
+- func_008A03D0
+- func_008A13B0
+- jpeg_alloc_large
+- jpeg_alloc_small
+- jpeg_barray_io
 - jpeg_free_large
+- jpeg_free_pool
 - jpeg_free_small
 - jpeg_get_large
 - jpeg_get_small
@@ -8,3 +15,10 @@ matched:
 - jpeg_mem_init
 - jpeg_mem_term
 - jpeg_open_backing_store
+- jpeg_request_virt_barray
+- jpeg_request_virt_sarray
+- jpeg_sarray_io
+- jpeg_self_destruct
+constants:
+  firstPoolSlack: 0x008A29F8
+  laterPoolSlack: 0x008A2A00
