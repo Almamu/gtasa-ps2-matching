@@ -112,7 +112,7 @@ void CEntitySeekPosCalculatorFixedPos::ComputeEntitySeekPos(const CPed &ped, con
 CFollowLeaderOffSets::CFollowLeaderOffSets()
 {
     m_fScale = 1.0f;
-    float offset = 0.25f;
+    float offset = 0.25f * m_fScale;
 
     // as the original: the slots GetOffSet calls CENTRE_FRONT and RIGHT_FRONT get the right and centre offsets
     m_offsets[LEFT_FRONT] = CVector2D(-m_fScale, m_fScale);
@@ -129,9 +129,9 @@ CFollowLeaderOffSets::CFollowLeaderOffSets()
     m_movingOffsets[2] = CVector2D(0.0f, -(m_fScale + offset));
     m_movingOffsets[3] = CVector2D(-(m_fScale + offset), -(m_fScale + offset));
     m_movingOffsets[4] = CVector2D(m_fScale + offset, -(m_fScale + offset));
-    m_movingOffsets[5] = CVector2D(0.0f, -2.0f * (m_fScale + offset));
-    m_movingOffsets[6] = CVector2D(-m_fScale, -2.0f * (m_fScale + offset));
-    m_movingOffsets[7] = CVector2D(m_fScale, -2.0f * (m_fScale + offset));
+    m_movingOffsets[5] = CVector2D(0.0f, 2.0f * -(m_fScale + offset));
+    m_movingOffsets[6] = CVector2D(-m_fScale, 2.0f * -(m_fScale + offset));
+    m_movingOffsets[7] = CVector2D(m_fScale, 2.0f * -(m_fScale + offset));
 }
 
 CTaskComplexFollowLeaderInFormation::CTaskComplexFollowLeaderInFormation(CPedGroup *pPedGroup, CPed *pLeader,
