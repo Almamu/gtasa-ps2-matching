@@ -29,6 +29,8 @@ matched:
 - ScanSectorList_RequestModels__9CRendererFii
 - ScanSectorList__9CRendererFii
 - ScanWorld__9CRendererFv
+- SetupBigBuildingVisibility__9CRendererFP7CEntityRf
+- SetupEntityVisibility__9CRendererFP7CEntityRf
 - SetupLighting__15CCutsceneObjectFv
 - SetupLighting__4CPedFv
 - SetupLighting__7CEntityFv
