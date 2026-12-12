@@ -853,6 +853,7 @@ PreRenderWater__11CWaterLevelFv = 0x00182130; // type:func
 BlockHit__11CWaterLevelFii = 0x001839D0; // type:func
 ScanThroughBlocks__11CWaterLevelFv = 0x00183A90; // type:func
 CalculateWavesOnlyForCoordinate__11CWaterLevelFiiffPf = 0x00183C80; // type:func
+RenderHighDetailWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar = 0x00184050; // type:func
 RenderHighDetailWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar = 0x00184DF0; // type:func
 RenderFlatWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar = 0x00185890; // type:func
 RenderFlatWaterRectangle_OneLayer__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPari = 0x00185DD0; // type:func
