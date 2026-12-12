@@ -668,3 +668,6 @@ BuildingDNEnvMapInstance__FP16RxPS2AllPipeData = 0x00529D50; // type:func (inven
 // Bridge queries called by the entity light and player updates, respectively.
 ShouldLightsBeFlashing__7CBridgeFv = 0x00322870; // type:func
 ThisIsABridgeObjectMovingUp__7CBridgeFUi = 0x00322880; // type:func
+
+ReadCodeOverlay__FPCcPv = 0x003C68F0; // type:func (invented name)
+__initialize_cpp_rts_overlay = 0x005566F0; // type:func
