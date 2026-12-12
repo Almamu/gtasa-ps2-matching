@@ -26,12 +26,26 @@ typedef unsigned char JOCTET;
 
 enum J_COLOR_SPACE
 {
+    JCS_UNKNOWN = 0,
+    JCS_GRAYSCALE = 1,
     JCS_RGB = 2,
+    JCS_YCbCr = 3,
+    JCS_CMYK = 4,
+    JCS_YCCK = 5,
 };
 
 enum J_DCT_METHOD
 {
+    JDCT_ISLOW = 0,
+    JDCT_IFAST = 1,
     JDCT_FLOAT = 2,
+};
+
+enum J_DITHER_MODE
+{
+    JDITHER_NONE = 0,
+    JDITHER_ORDERED = 1,
+    JDITHER_FS = 2,
 };
 
 struct jpeg_common_struct;
@@ -238,17 +252,63 @@ struct jpeg_compress_struct
 struct jpeg_decompress_struct
 {
     jpeg_error_mgr *err;
-    char pad4[0x14];
+    jpeg_memory_mgr *mem;
+    jpeg_progress_mgr *progress;
+    void *client_data;
+    boolean is_decompressor;
+    char pad11[3];
+    int global_state;
     jpeg_source_mgr *src;
-    char pad1c[0x28];
+    JDIMENSION image_width;
+    JDIMENSION image_height;
+    int num_components;
+    J_COLOR_SPACE jpeg_color_space;
+    J_COLOR_SPACE out_color_space;
+    unsigned int scale_num;
+    unsigned int scale_denom;
+    double output_gamma;
+    boolean buffered_image;
+    boolean raw_data_out;
+    char pad42[2];
     J_DCT_METHOD dct_method;
-    char pad48[0x18];
+    boolean do_fancy_upsampling;
+    boolean do_block_smoothing;
+    boolean quantize_colors;
+    char pad4b;
+    J_DITHER_MODE dither_mode;
+    boolean two_pass_quantize;
+    char pad51[3];
+    int desired_number_of_colors;
+    boolean enable_1pass_quant;
+    boolean enable_external_quant;
+    boolean enable_2pass_quant;
+    char pad5b[5];
     JDIMENSION output_height;
-    char pad64[0x14];
+    char pad64[0x10];
+    JSAMPARRAY colormap;
     JDIMENSION output_scanline;
-    char pad7c[0x90];
+    int input_scan_number;
+    JDIMENSION input_iMCU_row;
+    int output_scan_number;
+    char pad88[8];
+    JQUANT_TBL *quant_tbl_ptrs[NUM_QUANT_TBLS];
+    JHUFF_TBL *dc_huff_tbl_ptrs[NUM_HUFF_TBLS];
+    JHUFF_TBL *ac_huff_tbl_ptrs[NUM_HUFF_TBLS];
+    char padc0[4];
+    jpeg_component_info *comp_info;
+    char padc8[0x38];
+    boolean saw_JFIF_marker;
+    char pad101[7];
+    boolean saw_Adobe_marker;
+    unsigned char Adobe_transform;
+    char pad10a[2];
     jpeg_marker_struct *marker_list;  // 0x10c, cleared by jpeg_abort at 0x00895138
-    char pad110[0xa0];
+    char pad110[0x70];
+    struct jpeg_decomp_master *master;
+    struct jpeg_d_main_controller *main;
+    char pad188[8];
+    struct jpeg_input_controller *inputctl;
+    char pad194[0x1c];
 };
 
 jpeg_error_mgr *jpeg_std_error(jpeg_error_mgr *err);

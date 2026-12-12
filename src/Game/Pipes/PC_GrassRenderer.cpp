@@ -241,3 +241,75 @@ RpAtomic **CPPTriPlantBuffer::GetPlantModelsTab(uint32 index)
     RpAtomic **plantModels = m_pPlantModelsTab[index];
     return plantModels;
 }
+
+extern RwUInt128 *D_0066C270;
+extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
+
+union PS2GrassDmaPacket
+{
+    RwUInt128 qword;
+    RwUInt64 dword[2];
+    RwUInt32 word[4];
+    RwReal real[4];
+};
+
+RwBool8 CGrassRenderer::WriteSetupPacket(const PS2GrassMesh *pMesh)
+{
+    const RwBool available = func_0034E968(0, 6);
+    if (available)
+    {
+        PS2GrassDmaPacket packet;
+        RwUInt128 *pDma = D_0066C270;
+        const RwUInt32 dmaTagCnt = 1u << 28;
+        const RwUInt32 dmaTagRef = 3u << 28;
+        const RwUInt32 vifStCycl4 = (1u << 24) | (4u << 8) | 4;
+        const RwUInt32 vifUnpackV4_32 = 0x6Cu << 24;
+        const RwUInt32 vifUnpackV4_16 = 0x6Du << 24;
+        const RwUInt32 vuConstantsAddress = 0x2DD;
+        const RwUInt32 vuMeshAddress = 0x2E0;
+        packet.word[0] = dmaTagCnt | 3;
+        packet.word[1] = 0;
+        packet.word[2] = vifStCycl4;
+        packet.word[3] = vifUnpackV4_32 | (3u << 16) | vuConstantsAddress;
+        *pDma++ = packet.qword;
+
+        // A strip uses one RGBAQ for all four vertices, each with ST and XYZF2.
+        const RwUInt32 gsST = 2;
+        const RwUInt32 gsRGBAQ = 1;
+        const RwUInt32 gsXYZF2 = 4;
+        const RwUInt32 vertexRegisters = gsST | (gsXYZF2 << 4);
+        const RwUInt32 packedRegistersLow = gsST | (gsRGBAQ << 4) | (gsXYZF2 << 8)
+            | (vertexRegisters << 12) | (vertexRegisters << 20) | (gsST << 28);
+        const RwUInt64 prim = 4 | (1u << 3) | (1u << 4) | (1u << 5) | (1u << 6);
+        const RwUInt64 packedRegisterCount = 9;
+        const RwUInt64 pre = 1;
+        // TODO(#692) Recover the GIFtag type that emits pcpyld before the 64-bit store.
+        const RwUInt128 gifTag = (packedRegisterCount << 60) | (prim << 47) | (pre << 46);
+        packet.dword[1] = packedRegistersLow | (static_cast<RwUInt64>(gsXYZF2) << 32);
+        packet.dword[0] = gifTag;
+        *pDma++ = packet.qword;
+
+        const RwReal fadeRange = m_farDist - m_closeDist;
+        packet.real[0] = m_farDist / fadeRange;
+        packet.real[1] = -1.0f / fadeRange;
+        packet.real[2] = m_windBending;
+        packet.real[3] = 1.0f;
+        *pDma++ = packet.qword;
+
+        const RwV3d camera = m_vecCameraPos;
+        packet.real[0] = camera.x;
+        packet.real[1] = camera.y;
+        packet.real[2] = camera.z;
+        packet.word[3] = 1;
+        *pDma++ = packet.qword;
+
+        // Reference the mesh's 96 DMA quadwords as 192 V4-16 vectors.
+        packet.word[0] = dmaTagRef | 96;
+        packet.word[1] = reinterpret_cast<RwUInt32>(pMesh);
+        packet.word[2] = vifStCycl4;
+        packet.word[3] = vifUnpackV4_16 | (192u << 16) | vuMeshAddress;
+        *pDma++ = packet.qword;
+        D_0066C270 = pDma;
+    }
+    return available;
+}

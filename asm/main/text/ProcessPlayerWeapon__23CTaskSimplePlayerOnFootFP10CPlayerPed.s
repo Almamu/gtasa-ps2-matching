@@ -885,7 +885,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 364AC8 00464948 E005638C */  lw         $v1, 0x5E0($v1)
     /* 364ACC 0046494C 06006214 */  bne        $v1, $v0, .L00464968
     /* 364AD0 00464950 00000000 */   nop
-    /* 364AD4 00464954 D09A80C7 */  lwc1       $f0, %gp_rel(D_00664CC0)($gp)
+    /* 364AD4 00464954 D09A80C7 */  lwc1       $f0, %gp_rel(ms_fExtinguisherAimAngle__7CWeapon)($gp)
     /* 364AD8 00464958 B804828E */  lw         $v0, 0x4B8($s4)
     /* 364ADC 0046495C 07000046 */  neg.s      $f0, $f0
     /* 364AE0 00464960 E7000010 */  b          .L00464D00
