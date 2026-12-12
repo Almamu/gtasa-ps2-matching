@@ -7,6 +7,7 @@ matched:
 - Shutdown__10CExplosionFv
 - TestForExplosionInArea__10CExplosionFiffffff
 - Update__10CExplosionFv
+- __ct__10CExplosionFv
 constants:
   Update__10CExplosionFv+0x180: 0x0064B890
   Update__10CExplosionFv+0x61c: 0x005F79B0

@@ -2,6 +2,7 @@ src: src/Game/Core/FileLoader_overlay.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddTexDictionaries__11CFileLoaderFP15RwTexDictionaryP15RwTexDictionary
+- BlendDirtPalette__FPUiPCUiUiii
 - FindPedRaceFromName__11CPopulationFPc
 - FindRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
 - Init__20CLinkList_LT_P7CEntity_GT_Fi
@@ -33,6 +34,7 @@ matched:
 - LoadWeaponObject__11CFileLoaderFPCc
 - LoadZone__11CFileLoaderFPCc
 - MatchAllModelStrings__Fv
+- SetDirtPaletteBank__FPUiUcPCUiPCUi
 - __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
 constants:
   Load2dEffect__11CFileLoaderFPCc+0x4: 0x008969A8

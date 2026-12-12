@@ -146,6 +146,7 @@ sFilename RadarBlipSpriteFilenames[MAX_RADAR_SPRITE_BLIPS] = {
 
 Int16 CRadar::MapLegendList[NUM_RADAR_TRACES];
 CRGBA CRadar::ArrowBlipColour[NUM_LEGEND_ARROW_COLOURS];
+// The PS2 static initializer calls the trace constructor at 0x00659014.
 sRadarTrace CRadar::ms_RadarTrace[NUM_RADAR_TRACES];
 CVector2D CRadar::vec2DRadarOrigin;
 float CRadar::m_radarRange;

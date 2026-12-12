@@ -457,31 +457,6 @@ void CProjectileInfo::RemoveProjectile(CProjectileInfo *pProjInfo, CProjectile *
 }
 
 
-// Updates every active projectile: the elasticity damping, the teargas, the rockets' smoke trail, the timeout and each
-// type's own movement and collision tests (an if chain where Android has a switch; PC's heat seeker is a projectile
-// type of its own with flare decoys). Matched with three invented parts (the first two accepted as readable on
-// 2026-11-24, the third FAKEMATCH #2820):
-// - the active test is Android's `pProjInfo->m_bProjectileActive`, which gives the loop top's i * 9 scaled by 4 in
-//   both addresses, but pProjInfo only gets its home slot at [esp+30h] (stored before the je, reloaded in the heat
-//   seeker's part) when the water test's FX removal also goes through pProjInfo, not Android's gaProjectileInfo[i];
-// - vecTestPos is only line 819's inlined GetPosition, without the DWARF's `+ m_vecMoveSpeed` (column 56), and the
-//   teargas arm's fx, fy and fz are declared without their constant 0 locations: with the sum, or any of the three
-//   values, moveVec's Magnitude sums z, y, x where the original sums x, z, y, a count lever. A plain copy of either
-//   operand matches; only the sum's arithmetic and the float values count (2026-11-17: Android's full form matches
-//   with 7 to 15 or 24 dead `int` probes ahead of it, the tagged form with 0, 19 or 28 to 31; const, chained, `+=` and
-//   one-line spellings are all 7 off);
-// - the teargas arm's body is in an `if (1)`, a C1 constant test (cfa's class L, gone before layout): one more 50/50
-//   halving of the call's inliner frequency (f 0.3125 -> 0.156, weight 56 -> 76 against 74), so
-//   CGeneral::GetRandomNumberInRange(0, 100) stays out of line as in the original (tg738, inl2). Rows leave no level
-//   for it: the body's 847:10, 849:11, 850:8 are one tab below the type test (839:8), as the rocket's are (v2820).
-//   Closest readable form: no level, 2659 bytes off; the `continue` top is neutral, and no readable code-less form
-//   halves the whole loop body either (c13). Other stand-ins: `bool b = true; if (b)` (class V, moves the layout),
-//   2479, and r4c's smaller `if (true && ...)` on the random test (it renumbers scopes, renaming statics A/D). See
-//   https://github.com/Almamu/gtasa-pc-matching/issues/2820#issuecomment-7206765099
-// The rest is backed: the active test wraps the loop body, where Android has `if (!...) continue;` (libGTASA's 778:7
-// and 778:18 put the member 11 columns after the condition's start, no `!`, and the rows after it are a tab deeper
-// than Android's text), the super missiles' `Accel = A;` ahead of D's Pow call copies the static through edx as the
-// original does (wl10), the molotov's `!(... < 2.0f)` test, and bSuperMissiles set by an `if`.
 void CProjectileInfo::Update()
 {
     for (int32 i = 0; i < MAX_PROJECTILES; i++)
@@ -491,11 +466,8 @@ void CProjectileInfo::Update()
 
         if (pProjInfo->m_bProjectileActive)
         {
-            if (pProj->m_nPhysicalFlags.bIsInWater)
-                // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2820). Android
-                // reads gaProjectileInfo[i]; libGTASA works the element's address out again for this line (780:57) as it
-                // does for pProjInfo-> reads (785:19), so its rows can't tell the two spellings of one address apart,
-                // and Android's spelling leaves pProjInfo in ebx with no home slot (196 masked lines off)
+            // The PS2 checks the FX pointer here (0x001316C8) before the helper checks it again.
+            if (pProj->m_nPhysicalFlags.bIsInWater && pProjInfo->m_fxSystem)
                 pProjInfo->RemoveFXSystem(false);
 
             if (pProjInfo->m_pEntProjectileOwner)
@@ -504,34 +476,26 @@ void CProjectileInfo::Update()
                     pProjInfo->m_pEntProjectileOwner = NULL;
             }
 
-            if ((pProjInfo->m_eProjectileType == WEAPONTYPE_REMOTE_SATCHEL_CHARGE ||
-                 pProjInfo->m_eProjectileType == WEAPONTYPE_GRENADE || pProjInfo->m_eProjectileType == WEAPONTYPE_TEARGAS) &&
-                pProj->m_fElasticity > 0.1f && CMaths::Abs(pProj->m_vecMoveSpeed.x) < 0.05f &&
-                CMaths::Abs(pProj->m_vecMoveSpeed.y) < 0.05f && CMaths::Abs(pProj->m_vecMoveSpeed.z) < 0.05f)
-                pProj->m_fElasticity = 0.03f;
-
+            if (pProj)
             {
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2820).
-                // the DWARF has vecTestPos = GetPosition() + m_vecMoveSpeed (line 819's column 56), and
-                // fx, fy, fz = 0
-                CVector vecTestPos = pProj->GetPosition();
+                // TODO(#364): The shared float absolute-value helper uses inline assembly.
+                if ((pProjInfo->m_eProjectileType == WEAPONTYPE_REMOTE_SATCHEL_CHARGE ||
+                     pProjInfo->m_eProjectileType == WEAPONTYPE_GRENADE || pProjInfo->m_eProjectileType == WEAPONTYPE_TEARGAS) &&
+                    pProj->m_fElasticity > 0.1f && CMaths::Abs(pProj->m_vecMoveSpeed.x) < 0.05f &&
+                    CMaths::Abs(pProj->m_vecMoveSpeed.y) < 0.05f && CMaths::Abs(pProj->m_vecMoveSpeed.z) < 0.05f)
+                    pProj->m_fElasticity = 0.03f;
+
+                CVector vecTestPos = pProj->GetPosition() + CTimer::GetTimeStep() * pProj->m_vecMoveSpeed;
 
                 if (pProjInfo->m_eProjectileType == WEAPONTYPE_TEARGAS)
                 {
-                    if (1) // FAKEMATCH (#2820): a constant test that halves the call's inliner frequency once more, so
-                           // GetRandomNumberInRange is called as in the original (the function's notes above)
+                    if (CTimer::GetTimeInMilliseconds() >
+                        pProjInfo->m_fTimeExpires - PROJECTILE_TEARGAS_GAS_TIME_LEFT)
                     {
-                        float fx, fy, fz;
-
-                        // the gas chokes peds once the canister has been out 2.5 s (it lasts 20 s, AddProjectile)
-                        if (CTimer::GetTimeInMilliseconds() >
-                            pProjInfo->m_fTimeExpires - PROJECTILE_TEARGAS_GAS_TIME_LEFT)
-                        {
-                            if (CGeneral::GetRandomNumberInRange(0, 100) < 10)
-                                CWorld::SetPedsChoking(pProj->GetPosition().x, pProj->GetPosition().y,
-                                                       pProj->GetPosition().z, PROJECTILE_TEARGAS_RADIUS,
-                                                       pProjInfo->m_pEntProjectileOwner);
-                        }
+                        if (CGeneral::GetRandomNumberInRange(0, 100) < 10)
+                            CWorld::SetPedsChoking(pProj->GetPosition().x, pProj->GetPosition().y,
+                                                   pProj->GetPosition().z, PROJECTILE_TEARGAS_RADIUS,
+                                                   pProjInfo->m_pEntProjectileOwner);
                     }
                 }
 
@@ -540,6 +504,7 @@ void CProjectileInfo::Update()
                 {
                     FxPrtMult_c fxMults(0.3f, 0.3f, 0.3f, 0.3f, 0.5f, 1.0f, 0.08f);
                     CVector moveVec = pProj->m_vecMoveSpeed * CTimer::GetTimeStep();
+                    // TODO(#325): The shared magnitude helpers use the retail accumulator and square-root sequence.
                     float rocketSpeed = moveVec.Magnitude();
                     int32 numParticles = MAX(1, (int32)rocketSpeed);
 
@@ -720,6 +685,7 @@ void CProjectileInfo::Update()
                                 OurPosInFuture = pProj->GetPosition();
 
                             float Dist = (pProj->GetPosition() - pMissileTarget->GetPosition()).Magnitude();
+                            // TODO(#351): The shared float minimum helper uses inline assembly.
                             float PredictTarget = CMaths::Min(Dist, 50.0f);
                             if (bSuperMissiles)
                                 PredictTarget = CMaths::Min(Dist, 1.5f);
@@ -800,6 +766,11 @@ void CProjectileInfo::Update()
                 }
 
                 pProjInfo->OldCoors = pProj->GetPosition();
+            }
+            else
+            {
+                pProjInfo->m_bProjectileActive = false;
+                pProjInfo->RemoveFXSystem(false);
             }
         }
     }

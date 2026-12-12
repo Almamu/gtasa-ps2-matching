@@ -60,10 +60,7 @@ def target_functions(target: str) -> tuple[list[tuple[int, int]], dict[int, str]
         if a not in names or (names[a].startswith(("func_", "D_")) and not name.startswith(("func_", "D_"))):
             names[a] = name
     funcs = [(v, s) for v, s, k in progress.symbol_sizes(t) if k in progress.CODE and not progress.is_library(target, v)]
-    matched = {addrs[s] for u in build.units(target) for s in u.get("matched") or [] if s in addrs}
-    # static functions placed by address (a unit's `constants`) are matched too, as tools/progress.py counts them
-    matched |= {a for u in build.units(target) for a in (u.get("constants") or {}).values() if isinstance(a, int)}
-    return sorted(funcs), names, matched
+    return sorted(funcs), names, progress.matched_addresses(target, addrs)
 
 
 def defined_functions(unit: dict) -> set[str]:
