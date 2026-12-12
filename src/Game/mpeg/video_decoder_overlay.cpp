@@ -1,3 +1,5 @@
+#include "video_input_buffer.h"
+
 struct MpegDecoder
 {
     int width;
@@ -10,27 +12,6 @@ struct MpegDecoder
     long long dts2nd;
     unsigned long long flags2nd;
     void *sys;
-};
-
-struct VideoTimestamp;
-
-struct VideoInputBuffer
-{
-    unsigned char *data;
-    void *dmaTags;
-    int tagCount;
-    int dmaStart;
-    int dmaCount;
-    int readBytes;
-    int bufferSize;
-    unsigned int dmaEnvironment[9];
-    int semaphore;
-    int active;
-    long long bytesSent;
-    VideoTimestamp *timestamps;
-    int timestampCapacity;
-    int timestampCount;
-    int timestampWrite;
 };
 
 enum VideoDecoderState
@@ -94,14 +75,6 @@ extern "C" unsigned int videoDecSetState(VideoDecoder *decoder, unsigned int sta
     decoder->state = state;
     return previous;
 }
-
-struct VideoTimestamp
-{
-    long long pts;
-    long long dts;
-    int position;
-    int length;
-};
 
 /* The player queues timestamps in its work area (0x0089C310 in MPEG.PM). */
 struct MoviePlaybackWork
