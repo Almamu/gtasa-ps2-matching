@@ -1021,6 +1021,29 @@ _rwCameraFreeListPreallocBlocks = 0x00667964; // type:s32
 cameraModule = 0x0066C248; // size:0x8
 _rwCameraFreeList = 0x00825088; // size:0x28
 
+// RenderWare image API.
+RwImageSetFreeListCreateParams = 0x00341C70; // type:func
+RwImageFormatSetFreeListCreateParams = 0x00341C80; // type:func
+RwImageCreate = 0x00341C90; // type:func
+RwImageDestroy = 0x00341D30; // type:func
+RwImageFreePixels = 0x00341EB0; // type:func
+RwImageGetPath = 0x00342100; // type:func
+RwRGBAToPixel = 0x00342230; // type:func
+RwRGBASetFromPixel = 0x00342260; // type:func
+RwImageGetGamma = 0x00342488; // type:func
+RwRGBAGammaCorrect = 0x003424A0; // type:func
+RwImageRegisterPlugin = 0x003424F8; // type:func
+RwImageGetPluginOffset = 0x00342540; // type:func
+RwImageValidatePlugins = 0x00342568; // type:func
+RwImageStreamGetSize = 0x003425A0; // type:func
+RwImageStreamWrite = 0x003425D0; // type:func
+imageTKList = 0x006003D0; // size:0x18
+_rwImageFreeListBlockSize = 0x00667974; // type:s32
+_rwImageFreeListPreallocBlocks = 0x00667978; // type:s32
+_rwImageFormatFreeListBlockSize = 0x0066797C; // type:s32
+_rwImageFormatFreeListPreallocBlocks = 0x00667980; // type:s32
+imageModule = 0x0066C258; // size:0x8
+
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func
 _rwPluginRegistryAddPluginStream = 0x00338458; // type:func

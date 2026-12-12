@@ -10,7 +10,7 @@
 nonmatching func_0089A460, 0x8
 
 glabel func_0089A460
-    /* CAE0 0089A460 D4ED1408 */  j          func_0053B750
+    /* CAE0 0089A460 D4ED1408 */  j          RotateThreadReadyQueue
     /* CAE4 0089A464 02000424 */   addiu     $a0, $zero, 0x2
 endlabel func_0089A460
     /* CAE8 0089A468 00000000 */  nop

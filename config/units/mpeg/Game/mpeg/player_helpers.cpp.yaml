@@ -1,0 +1,6 @@
+src: src/Game/mpeg/player_helpers.cpp
+matched:
+- ErrMessage
+- defMain
+constants:
+  ErrMessage+0x4: 0x0089D1D8

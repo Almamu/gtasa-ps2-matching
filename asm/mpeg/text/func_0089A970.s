@@ -69,7 +69,7 @@ glabel func_0089A970
     /* D0CC 0089AA4C 21204100 */   addu      $a0, $v0, $at
     /* D0D0 0089AA50 03004014 */  bnez       $v0, .L0089AA60
     /* D0D4 0089AA54 8A00043C */   lui       $a0, %hi(D_0089D1F0)
-    /* D0D8 0089AA58 506A220C */  jal        func_0089A940
+    /* D0D8 0089AA58 506A220C */  jal        ErrMessage
     /* D0DC 0089AA5C F0D18424 */   addiu     $a0, $a0, %lo(D_0089D1F0)
   .L0089AA60:
     /* D0E0 0089AA60 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

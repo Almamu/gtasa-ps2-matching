@@ -34,15 +34,15 @@ glabel func_00341280
     /* 241454 003412D4 0000228E */  lw         $v0, 0x0($s1)
     /* 241458 003412D8 01004230 */  andi       $v0, $v0, 0x1
     /* 24145C 003412DC 04004010 */  beqz       $v0, .L003412F0
-    /* 241460 003412E0 6000043C */   lui       $a0, %hi(D_006003D0)
-    /* 241464 003412E4 AC070D0C */  jal        func_00341EB0
+    /* 241460 003412E0 6000043C */   lui       $a0, %hi(imageTKList)
+    /* 241464 003412E4 AC070D0C */  jal        RwImageFreePixels
     /* 241468 003412E8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 24146C 003412EC 6000043C */  lui        $a0, %hi(D_006003D0)
+    /* 24146C 003412EC 6000043C */  lui        $a0, %hi(imageTKList)
   .L003412F0:
     /* 241470 003412F0 2D282002 */  daddu      $a1, $s1, $zero
     /* 241474 003412F4 76E30C0C */  jal        _rwPluginRegistryDeInitObject
-    /* 241478 003412F8 D0038424 */   addiu     $a0, $a0, %lo(D_006003D0)
-    /* 24147C 003412FC 6810868F */  lw         $a2, %gp_rel(D_0066C258)($gp)
+    /* 241478 003412F8 D0038424 */   addiu     $a0, $a0, %lo(imageTKList)
+    /* 24147C 003412FC 6810868F */  lw         $a2, %gp_rel(imageModule)($gp)
     /* 241480 00341300 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 241484 00341304 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 241488 00341308 2D282002 */  daddu      $a1, $s1, $zero
@@ -61,16 +61,16 @@ glabel func_00341280
   .L00341338:
     /* 2414B8 00341338 01004230 */  andi       $v0, $v0, 0x1
     /* 2414BC 0034133C 04004010 */  beqz       $v0, .L00341350
-    /* 2414C0 00341340 6000023C */   lui       $v0, %hi(D_006003D0)
-    /* 2414C4 00341344 AC070D0C */  jal        func_00341EB0
+    /* 2414C0 00341340 6000023C */   lui       $v0, %hi(imageTKList)
+    /* 2414C4 00341344 AC070D0C */  jal        RwImageFreePixels
     /* 2414C8 00341348 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2414CC 0034134C 6000023C */  lui        $v0, %hi(D_006003D0)
+    /* 2414CC 0034134C 6000023C */  lui        $v0, %hi(imageTKList)
   .L00341350:
     /* 2414D0 00341350 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2414D4 00341354 D0035324 */  addiu      $s3, $v0, %lo(D_006003D0)
+    /* 2414D4 00341354 D0035324 */  addiu      $s3, $v0, %lo(imageTKList)
     /* 2414D8 00341358 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 2414DC 0034135C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2414E0 00341360 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
+    /* 2414E0 00341360 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 2414E4 00341364 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 2414E8 00341368 B0505224 */  addiu      $s2, $v0, %lo(ourGlobals)
     /* 2414EC 0034136C 2D282002 */  daddu      $a1, $s1, $zero
@@ -82,13 +82,13 @@ glabel func_00341280
     /* 241504 00341384 01006330 */  andi       $v1, $v1, 0x1
     /* 241508 00341388 04006010 */  beqz       $v1, .L0034139C
     /* 24150C 0034138C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 241510 00341390 AC070D0C */  jal        func_00341EB0
+    /* 241510 00341390 AC070D0C */  jal        RwImageFreePixels
     /* 241514 00341394 2D200002 */   daddu     $a0, $s0, $zero
     /* 241518 00341398 2D206002 */  daddu      $a0, $s3, $zero
   .L0034139C:
     /* 24151C 0034139C 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 241520 003413A0 2D280002 */   daddu     $a1, $s0, $zero
-    /* 241524 003413A4 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
+    /* 241524 003413A4 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 241528 003413A8 2D280002 */  daddu      $a1, $s0, $zero
     /* 24152C 003413AC 4801428E */  lw         $v0, 0x148($s2)
     /* 241530 003413B0 21187200 */  addu       $v1, $v1, $s2
@@ -104,16 +104,16 @@ glabel func_00341280
     /* 241554 003413D4 0000028E */  lw         $v0, 0x0($s0)
     /* 241558 003413D8 01004230 */  andi       $v0, $v0, 0x1
     /* 24155C 003413DC 04004010 */  beqz       $v0, .L003413F0
-    /* 241560 003413E0 6000043C */   lui       $a0, %hi(D_006003D0)
-    /* 241564 003413E4 AC070D0C */  jal        func_00341EB0
+    /* 241560 003413E0 6000043C */   lui       $a0, %hi(imageTKList)
+    /* 241564 003413E4 AC070D0C */  jal        RwImageFreePixels
     /* 241568 003413E8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 24156C 003413EC 6000043C */  lui        $a0, %hi(D_006003D0)
+    /* 24156C 003413EC 6000043C */  lui        $a0, %hi(imageTKList)
   .L003413F0:
     /* 241570 003413F0 2D280002 */  daddu      $a1, $s0, $zero
     /* 241574 003413F4 76E30C0C */  jal        _rwPluginRegistryDeInitObject
-    /* 241578 003413F8 D0038424 */   addiu     $a0, $a0, %lo(D_006003D0)
+    /* 241578 003413F8 D0038424 */   addiu     $a0, $a0, %lo(imageTKList)
     /* 24157C 003413FC 8200033C */  lui        $v1, %hi(ourGlobals)
-    /* 241580 00341400 6810868F */  lw         $a2, %gp_rel(D_0066C258)($gp)
+    /* 241580 00341400 6810868F */  lw         $a2, %gp_rel(imageModule)($gp)
     /* 241584 00341404 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 241588 00341408 2D280002 */  daddu      $a1, $s0, $zero
     /* 24158C 0034140C 2130C300 */  addu       $a2, $a2, $v1

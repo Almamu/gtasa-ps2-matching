@@ -320,7 +320,7 @@ extern "C" int viBufStopDMA(VideoInputBuffer *buffer)
     SignalSema(buffer->semaphore);
     return 1;
 }
-extern "C" void func_0089A940(const char *);
+extern "C" void ErrMessage(const char *);
 
 extern "C" int viBufAddDMA(VideoInputBuffer *buffer)
 {
@@ -334,7 +334,7 @@ extern "C" int viBufAddDMA(VideoInputBuffer *buffer)
     WaitSema(buffer->semaphore);
     if (!buffer->active)
     {
-        func_0089A940("DMA ADD not active\n");
+        ErrMessage("DMA ADD not active\n");
         return 0;
     }
 

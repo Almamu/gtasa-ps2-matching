@@ -55,7 +55,7 @@ glabel func_0089C4F0
     /* EC0C 0089C58C 54060624 */   addiu     $a2, $zero, 0x654
     /* EC10 0089C590 03004104 */  bgez       $v0, .L0089C5A0
     /* EC14 0089C594 8A00043C */   lui       $a0, %hi(D_0089D260)
-    /* EC18 0089C598 506A220C */  jal        func_0089A940
+    /* EC18 0089C598 506A220C */  jal        ErrMessage
     /* EC1C 0089C59C 60D28424 */   addiu     $a0, $a0, %lo(D_0089D260)
   .L0089C5A0:
     /* EC20 0089C5A0 0800A28E */  lw         $v0, 0x8($s5)
