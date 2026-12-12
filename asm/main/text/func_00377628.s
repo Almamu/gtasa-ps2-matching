@@ -60,7 +60,7 @@ glabel func_00377628
     /* 277860 003776E0 2000A427 */   addiu     $a0, $sp, 0x20
     /* 277864 003776E4 00000000 */  nop
   .L003776E8:
-    /* 277868 003776E8 DEDE0D0C */  jal        func_00377B78
+    /* 277868 003776E8 DEDE0D0C */  jal        RpAtomicCreate
     /* 27786C 003776EC 00000000 */   nop
     /* 277870 003776F0 2D884000 */  daddu      $s1, $v0, $zero
     /* 277874 003776F4 6E002012 */  beqz       $s1, .L003778B0
@@ -84,7 +84,7 @@ glabel func_00377628
     /* 2778B8 00377738 2D300000 */  daddu      $a2, $zero, $zero
     /* 2778BC 0037773C 80100200 */  sll        $v0, $v0, 2
     /* 2778C0 00377740 21104300 */  addu       $v0, $v0, $v1
-    /* 2778C4 00377744 80E60D0C */  jal        func_00379A00
+    /* 2778C4 00377744 80E60D0C */  jal        RpAtomicSetGeometry
     /* 2778C8 00377748 0000458C */   lw        $a1, 0x0($v0)
     /* 2778CC 0037774C 36000010 */  b          .L00377828
     /* 2778D0 00377750 6000023C */   lui       $v0, %hi(D_006011F0)
@@ -111,7 +111,7 @@ glabel func_00377628
     /* 27791C 0037779C 0420422C */  sltiu      $v0, $v0, 0x2004
     /* 277920 003777A0 11004010 */  beqz       $v0, .L003777E8
     /* 277924 003777A4 00000000 */   nop
-    /* 277928 003777A8 88EE0D0C */  jal        func_0037BA20
+    /* 277928 003777A8 88EE0D0C */  jal        RpGeometryStreamRead
     /* 27792C 003777AC 2D204002 */   daddu     $a0, $s2, $zero
     /* 277930 003777B0 2D804000 */  daddu      $s0, $v0, $zero
     /* 277934 003777B4 16000056 */  bnel       $s0, $zero, .L00377810
@@ -140,7 +140,7 @@ glabel func_00377628
     /* 27798C 0037780C 5000A427 */   addiu     $a0, $sp, 0x50
   .L00377810:
     /* 277990 00377810 2D280002 */  daddu      $a1, $s0, $zero
-    /* 277994 00377814 80E60D0C */  jal        func_00379A00
+    /* 277994 00377814 80E60D0C */  jal        RpAtomicSetGeometry
     /* 277998 00377818 2D300000 */   daddu     $a2, $zero, $zero
     /* 27799C 0037781C 7CF20D0C */  jal        RpGeometryDestroy
     /* 2779A0 00377820 2D200002 */   daddu     $a0, $s0, $zero

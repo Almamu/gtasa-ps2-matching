@@ -15,7 +15,7 @@ glabel RpAtomicClone
     /* 279A18 00379898 3000B07F */  sq         $s0, 0x30($sp)
     /* 279A1C 0037989C 1000B27F */  sq         $s2, 0x10($sp)
     /* 279A20 003798A0 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 279A24 003798A4 DEDE0D0C */  jal        func_00377B78
+    /* 279A24 003798A4 DEDE0D0C */  jal        RpAtomicCreate
     /* 279A28 003798A8 2D888000 */   daddu     $s1, $a0, $zero
     /* 279A2C 003798AC 2D804000 */  daddu      $s0, $v0, $zero
     /* 279A30 003798B0 03000056 */  bnel       $s0, $zero, .L003798C0
