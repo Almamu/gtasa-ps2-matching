@@ -213,33 +213,6 @@ void _rpWorldSectorDestroyRecurse(RpSector *sector)
     }
 }
 
-RpWorldSector *_rpSectorDefaultRenderCallBack(RpWorldSector *sector)
-{
-    RxPipeline *pipeline;
-
-    if (sector->numTriangles <= 0)
-    {
-        return sector;
-    }
-
-    pipeline = sector->pipeline;
-    if (!pipeline)
-    {
-        pipeline = ((RpWorld *)RWSRCGLOBAL(curWorld))->pipeline;
-        if (!pipeline)
-        {
-            pipeline = RXPIPELINEGLOBAL(currentWorldSectorPipeline);
-        }
-    }
-
-    if (!RxPipelineExecute(pipeline, sector, TRUE))
-    {
-        return NULL;
-    }
-
-    return sector;
-}
-
 RwBool _rpWorldFindBBox(RpWorld *world, RwBBox *boundingBox)
 {
     RpSector *sector;
@@ -552,47 +525,6 @@ RpWorld *RpWorldUnlock(RpWorld *world)
             sectorStack[++stack] = planeSector->rightSubTree;
         }
     }
-
-    return world;
-}
-
-static RpWorldSector *WorldSectorRender(RpWorldSector *sector, void *pData)
-{
-    if (RpWorldSectorRender(sector))
-    {
-        RwLLLink *cur, *end;
-
-        cur = rwLinkListGetFirstLLLink(&sector->collAtomicsInWorldSector);
-        end = rwLinkListGetTerminator(&sector->collAtomicsInWorldSector);
-        while (cur != end)
-        {
-            RpTie *tie = rwLLLinkGetData(cur, RpTie, lAtomicInWorldSector);
-            RpAtomic *atomic = tie->apAtom;
-
-            if (rwObjectTestFlags(atomic, rpATOMICRENDER))
-            {
-                if (atomic->renderFrame != RWSRCGLOBAL(renderFrame))
-                {
-                    if (RwCameraFrustumTestSphere((RwCamera *)RWSRCGLOBAL(curCamera),
-                                                  RpAtomicGetWorldBoundingSphere(atomic)) != rwSPHEREOUTSIDE)
-                    {
-                        RpAtomicRender(atomic);
-                    }
-
-                    atomic->renderFrame = RWSRCGLOBAL(renderFrame);
-                }
-            }
-
-            cur = rwLLLinkGetNext(cur);
-        }
-    }
-
-    return sector;
-}
-
-RpWorld *RpWorldRender(RpWorld *world)
-{
-    RwCameraForAllSectorsInFrustum((RwCamera *)RWSRCGLOBAL(curCamera), WorldSectorRender, world);
 
     return world;
 }
