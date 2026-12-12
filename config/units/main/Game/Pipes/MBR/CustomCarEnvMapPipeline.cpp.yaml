@@ -7,6 +7,7 @@ matched:
 - Delete__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_FP29CustomSpecMapPipeMaterialData
 - DuplicateCustomEnvMapPipeMaterialData__24CCustomCarEnvMapPipelineFPP28CustomEnvMapPipeMaterialData
 - GetEnvMapMatrix__FPC16RxPS2AllPipeDataP7RwFramePC11RwMatrixTagP11RwMatrixTag
+- GetEnvMapTranslation__FPC16RxPS2AllPipeDataPC11RwMatrixTagP28CustomEnvMapPipeMaterialDataP26CustomEnvMapPipeAtomicDataP5RwV2d
 - GetFxEnvTexture__24CCustomCarEnvMapPipelineFP10RpMaterial
 - GetFxSpecSpecularity__24CCustomCarEnvMapPipelineFP10RpMaterial
 - GetFxSpecTexture__24CCustomCarEnvMapPipelineFP10RpMaterial
@@ -34,5 +35,12 @@ matched:
 constants:
   cachedEnvMapFrame: 0x0066C780
   cachedEnvMapMatrix: 0x008647B0
+  cachedMapAtomic: 0x0066C79C
+  cachedMapMaterial: 0x0066C7A4
+  cachedMapOffsetU: 0x0066C78C
+  cachedMapOffsetV: 0x0066C790
+  cachedMapPositionX: 0x0066C794
+  cachedMapPositionY: 0x0066C798
+  cachedMapRenderFrame: 0x0066C7A0
   cachedModel: 0x0066C784
   cachedRenderFrame: 0x0066C788

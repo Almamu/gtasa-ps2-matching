@@ -98,6 +98,107 @@ RwFrame *GetEnvMapMatrix(const RxPS2AllPipeData *pipeData, RwFrame *envMapFrame,
     return envMapFrame;
 }
 
+static float cachedMapOffsetU;
+static float cachedMapOffsetV;
+static float cachedMapPositionX;
+static float cachedMapPositionY;
+static const void *cachedMapAtomic;
+static RwUInt16 cachedMapRenderFrame;
+static CustomEnvMapPipeMaterialData *cachedMapMaterial;
+
+// The environment map alternates the direction of each repeat (0x005067D0).
+static inline float GetMirroredCoordinate(float coordinate, float spacing, bool mirrored)
+{
+    if (mirrored)
+        return CMaths::Abs((spacing * static_cast<int>(coordinate / spacing) - coordinate) / spacing);
+    else
+        return 1.0f - CMaths::Abs((spacing * static_cast<int>(coordinate / spacing) - coordinate) / spacing);
+}
+
+// GetEnvMapTranslation is an inferred name.
+RwBool GetEnvMapTranslation(const RxPS2AllPipeData *pipeData, const RwMatrix *matrix,
+                           CustomEnvMapPipeMaterialData *material, CustomEnvMapPipeAtomicData *atomicData,
+                           RwV2d *result)
+{
+    float offsetU = atomicData->fOffsetU;
+    void *atomic = pipeData->sourceObject;
+    const float spacingX = 50.0f * material->GetfEnvTransSclX();
+    const float spacingY = 50.0f * material->GetfEnvTransSclY();
+    const RwUInt32 renderFrame = RWSRCGLOBAL(renderFrame);
+    float offsetV;
+    if (cachedMapRenderFrame == renderFrame && cachedMapAtomic == atomic && cachedMapMaterial == material)
+    {
+        atomicData->fOffsetU = offsetU = cachedMapOffsetU;
+        offsetV = cachedMapOffsetV;
+        atomicData->fPrevMapPosX = cachedMapPositionX;
+        atomicData->fPrevMapPosY = cachedMapPositionY;
+        material->nCurrentRenderFrame = renderFrame;
+    }
+    else
+    {
+        material->nCurrentRenderFrame = renderFrame;
+        cachedMapRenderFrame = renderFrame;
+        cachedMapAtomic = atomic;
+        cachedMapMaterial = material;
+
+        const float x = matrix->pos.x;
+        const float y = matrix->pos.y;
+        const int tileX = static_cast<int>(x / spacingX);
+        const int tileY = static_cast<int>(y / spacingY);
+        const float xPhase = GetMirroredCoordinate(x, spacingX, (tileX & 1) != 0);
+        const float yPhase = GetMirroredCoordinate(y, spacingY, (tileY & 1) != 0);
+        const float phase = xPhase + yPhase;
+        const float previousX = atomicData->fPrevMapPosX;
+        const float previousY = atomicData->fPrevMapPosY;
+        const int previousTileX = static_cast<int>(previousX / spacingX);
+        const int previousTileY = static_cast<int>(previousY / spacingY);
+        const float previousXPhase = GetMirroredCoordinate(previousX, spacingX, (previousTileX & 1) != 0);
+        const float previousYPhase = GetMirroredCoordinate(previousY, spacingY, (previousTileY & 1) != 0);
+        const float previousPhase = previousXPhase + previousYPhase;
+
+        CVector move(x - previousX, y - previousY, 0.0f);
+        bool movingBackwards = false;
+        if (!(move.MagnitudeSqr() <= 0.0f))
+        {
+            CVector up = matrix->up;
+            move.Normalise();
+            up.Normalise();
+            if (DotProduct(move, up) < 0.0f)
+                movingBackwards = true;
+        }
+
+        if (movingBackwards)
+        {
+            offsetU -= CMaths::Abs(previousPhase - phase);
+            if (offsetU < 0.0f)
+                offsetU += 1.0f;
+        }
+        else
+        {
+            offsetU += CMaths::Abs(previousPhase - phase);
+            if (!(offsetU < 1.0f))
+                offsetU -= 1.0f;
+        }
+        atomicData->fOffsetU = offsetU;
+        cachedMapOffsetU = offsetU;
+        atomicData->fPrevMapPosX = x;
+        cachedMapPositionX = x;
+        atomicData->fPrevMapPosY = y;
+        cachedMapPositionY = y;
+
+        const CVector at = matrix->at;
+        offsetV = at.x + at.y;
+        offsetV = CMaths::Min(offsetV, 0.1f);
+        offsetV = CMaths::Max(offsetV, 0.0f);
+        if (at.z < 0.0f)
+            offsetV = 1.0f - offsetV;
+        cachedMapOffsetV = offsetV;
+    }
+    result->x = offsetU;
+    result->y = offsetV;
+    return TRUE;
+}
+
 CCustomCarEnvMapPipeline::CCustomCarEnvMapPipeline()
 {
 }
