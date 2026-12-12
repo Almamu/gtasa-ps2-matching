@@ -1050,37 +1050,3 @@ RwImage *RwImageGammaCorrect(RwImage *image)
 
     return image;
 }
-
-/* The conversions are rwplcore.h's RwInt32FromRealMacro (int32fromreal's fnstcw, or ah, 0xc, fldcw, fistp), where
-   Android casts */
-RwBool RwImageSetGamma(RwReal gammaValue)
-{
-    RwReal nGammaExp;
-    RwReal nGammaInv;
-    RwInt32 i;
-
-    RWIMAGEGLOBAL(gammaVal) = gammaValue;
-
-    nGammaExp = gammaValue;
-    nGammaInv = ((RwReal)1) / gammaValue;
-
-    RWIMAGEGLOBAL(gammaTable)[0] = 0;
-    RWIMAGEGLOBAL(invGammaTable)[0] = 0;
-
-    for (i = 1; i < rwIMAGEGAMMATABLESIZE; i++)
-    {
-        RwReal nT = ((RwReal)i) / ((RwReal)255);
-        RwReal scaled;
-        RwInt32 quantize;
-
-        scaled = (RwReal)pow(nT, nGammaInv) * ((RwReal)255);
-        quantize = RwInt32FromRealMacro(scaled + ((RwReal)0.5));
-        RWIMAGEGLOBAL(gammaTable)[i] = (RwUInt8)quantize;
-
-        scaled = (RwReal)pow(nT, nGammaExp) * ((RwReal)255);
-        quantize = RwInt32FromRealMacro(scaled + ((RwReal)0.5));
-        RWIMAGEGLOBAL(invGammaTable)[i] = (RwUInt8)quantize;
-    }
-
-    return TRUE;
-}

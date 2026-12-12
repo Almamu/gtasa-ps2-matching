@@ -73,7 +73,7 @@ glabel func_00340040
     /* 2402A4 00340124 6C10828F */  lw         $v0, %gp_rel(imageModule + 0x4)($gp)
     /* 2402A8 00340128 01004224 */  addiu      $v0, $v0, 0x1
     /* 2402AC 0034012C 6C1082AF */  sw         $v0, %gp_rel(imageModule + 0x4)($gp)
-    /* 2402B0 00340130 A6080D0C */  jal        func_00342298
+    /* 2402B0 00340130 A6080D0C */  jal        RwImageSetGamma
     /* 2402B4 00340134 00000000 */   nop
     /* 2402B8 00340138 6810838F */  lw         $v1, %gp_rel(imageModule)($gp)
     /* 2402BC 0034013C 0401053C */  lui        $a1, (0x1040018 >> 16)

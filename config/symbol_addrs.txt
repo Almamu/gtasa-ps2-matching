@@ -1094,6 +1094,7 @@ RwImageFreePixels = 0x00341EB0; // type:func
 RwImageGetPath = 0x00342100; // type:func
 RwRGBAToPixel = 0x00342230; // type:func
 RwRGBASetFromPixel = 0x00342260; // type:func
+RwImageSetGamma = 0x00342298; // type:func
 RwImageGetGamma = 0x00342488; // type:func
 RwRGBAGammaCorrect = 0x003424A0; // type:func
 RwImageRegisterPlugin = 0x003424F8; // type:func
