@@ -11,6 +11,34 @@
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 
+// libgraph's transfer packet occupies seven quadwords (0x008A3A00–0x008A3A70).
+struct sceGsLoadImage
+{
+    RwUInt128 packet[7];
+};
+
+// The first word in each DMA channel is its control register.
+struct sceDmaChan
+{
+    volatile uint32 chcr;
+};
+
+enum
+{
+    SCE_DMA_VIF1 = 1,
+    SCE_DMA_GIF = 2,
+    D_CHCR_STR_O = 8
+};
+
+extern "C" void SyncDCache(void *start, void *end);
+extern "C" int sceGsSyncPath(int mode, unsigned short timeout);
+extern "C" sceDmaChan *sceDmaGetChan(int id);
+extern "C" int sceGsSetDefLoadImage(sceGsLoadImage *pPacket, short basePointer, short bufferWidth, short pixelFormat,
+                                     short x, short y, short width, short height);
+extern "C" int sceGsExecLoadImage(sceGsLoadImage *pPacket, RwUInt128 *pPixels);
+extern "C" void func_0034DD70();
+extern "C" int32 func_0051C3C0(RwRaster *pRaster, int32 *pBufferWidth, int32 *pPixelFormat);
+
 // defined last to first of the original's .bss (bd0160-c02b84): the precompiled header lays out the last defined first
 unsigned int g_tmp_buffer_offset;
 unsigned int g_tmp_buffer_size;
@@ -19,6 +47,16 @@ static unsigned char jpegBuffer[JPEG_BUFFER_SIZE];
 static s_native gFileId;
 static int32 gBufferId;
 static __declspec(align(16)) uint8 gJPegScanline[JPEG_SCANLINE_BUFFER_SIZE];
+// libgraph's store packet occupies seven quadwords (0x008A3980–0x008A39F0).
+struct sceGsStoreImage
+{
+    RwUInt128 packet[7];
+};
+extern "C" int sceGsSetDefStoreImage(sceGsStoreImage *, short, short, short, short, short, short, short);
+extern "C" int sceGsExecStoreImage(sceGsStoreImage *, RwUInt128 *);
+RwRaster *GetGalleryRaster();
+static sceGsStoreImage gJpegStoreImage;  // 0x008A3980, invented name
+static sceGsLoadImage gJpegLoadImage;  // 0x008A3A00, invented name
 
 uint32 *pDst;
 
@@ -123,46 +161,78 @@ void HDTermDestination(j_compress_ptr cinfo)
         CFileMgr::Write(gFileId, (char *)jpegBuffer, size);
 }
 
+// Read the framebuffer dimensions together before setting up the compressor. Helper name invented.
+static inline void GetRasterDimensions(RwRaster *raster, int32 &width, int32 &height)
+{
+    width = RwRasterGetWidth(raster);
+    height = RwRasterGetHeight(raster);
+}
+
 void JPegCompressScreen(RwCamera *pCamera, jpeg_destination_mgr &dest_mgr)
 {
+    int32 width, height;
     jpeg_compress_struct cinfo;
     jpeg_error_mgr jerr;
 
-    RwImage *pImage = RsGrabScreen(pCamera);
+    RwRaster *pFrameBuffer = RwCameraGetRaster(pCamera);
+    RwRaster *pGalleryRaster = GetGalleryRaster();
+    GetRasterDimensions(pFrameBuffer, width, height);
 
     cinfo.err = jpeg_std_error(&jerr);
-
     jpeg_create_compress(&cinfo);
 
     cinfo.in_color_space = JCS_RGB;
     jpeg_set_defaults(&cinfo);
 
-    cinfo.image_width = pImage->width;
-    cinfo.image_height = pImage->height;
+    cinfo.image_width = width;
+    cinfo.image_height = height;
     cinfo.input_components = JPEG_BYTES_PER_PIXEL;
     cinfo.dct_method = JDCT_FLOAT;
-
     cinfo.dest = &dest_mgr;
 
     jpeg_start_compress(&cinfo, TRUE);
 
-    int32 scanline = 0;
-    uint8 *pBuffer = pImage->cpPixels;
+    func_0034DD70();
+    func_0034DD70();
 
-    uint8 *pScanBuffer = pBuffer;
-    while (cinfo.next_scanline < cinfo.image_height)
+    int32 scanline = 0;
+    int32 y;
+    int32 basePointer;
+    if (cinfo.next_scanline < cinfo.image_height)
     {
-        pScanBuffer = pBuffer + scanline * pImage->width * JPEG_BYTES_PER_PIXEL;
-        if (jpeg_write_scanlines(&cinfo, &pScanBuffer, 1) != 1)
-            break;
-        scanline++;
+        sceGsStoreImage *pStoreImageEnd = &gJpegStoreImage + 1;
+        do
+        {
+            uint8 *pScanBuffer;
+            int32 rasterWidth;
+            int32 pixelFormat;
+            y = scanline++;
+            basePointer = func_0051C3C0(pGalleryRaster, &rasterWidth, &pixelFormat);
+
+            sceGsSyncPath(0, 0xFFFF);
+            SyncDCache(gJPegScanline, gJPegScanline + sizeof(gJPegScanline));
+            sceGsSetDefStoreImage(&gJpegStoreImage, basePointer, rasterWidth >> 6, pixelFormat, 0, y, rasterWidth, 1);
+            SyncDCache(&gJpegStoreImage, pStoreImageEnd);
+
+            while ((sceDmaGetChan(SCE_DMA_VIF1)->chcr & (1 << D_CHCR_STR_O)))
+            {
+            }
+            while ((sceDmaGetChan(SCE_DMA_GIF)->chcr & (1 << D_CHCR_STR_O)))
+            {
+            }
+            sceGsSyncPath(0, 0xFFFF);
+
+            if (sceGsExecStoreImage(&gJpegStoreImage, reinterpret_cast<RwUInt128 *>(gJPegScanline)) == -1)
+                sceGsExecStoreImage(&gJpegStoreImage, reinterpret_cast<RwUInt128 *>(gJPegScanline));
+
+            pScanBuffer = gJPegScanline;
+            if (jpeg_write_scanlines(&cinfo, &pScanBuffer, 1) != 1)
+                break;
+        } while (cinfo.next_scanline < cinfo.image_height);
     }
 
     jpeg_finish_compress(&cinfo);
     jpeg_destroy_compress(&cinfo);
-
-    if (pImage)
-        RwImageDestroy(pImage);
 }
 
 bool CopyCameraRasterScanlineToTexture(RwRaster *pRaster, int32 scanline, uint32 start_x, uint32 end_x)
@@ -188,7 +258,6 @@ bool8 JPegDecompressToRaster(RwRaster *pRaster, jpeg_source_mgr &src_mgr)
 
     cinfo.err = jpeg_std_error(&jerr);
     jpeg_create_decompress(&cinfo);
-
     cinfo.src = &src_mgr;
 
     if (jpeg_read_header(&cinfo, TRUE) != JPEG_HEADER_OK)
@@ -198,41 +267,62 @@ bool8 JPegDecompressToRaster(RwRaster *pRaster, jpeg_source_mgr &src_mgr)
     }
 
     cinfo.dct_method = JDCT_FLOAT;
-
-    if (!jpeg_start_decompress(&cinfo))
+    if (!static_cast<bool8>(jpeg_start_decompress(&cinfo)))
     {
         jpeg_destroy_decompress(&cinfo);
         return false;
     }
 
-    int32 scanline = 0;
-    uint8 *pBuffer;
+    func_0034DD70();
+    func_0034DD70();
+
+    int32 rasterY = 0;
+    uint8 scanlineInBatch = 0;
     bool8 success = false;
-
-    pDst = (uint32 *)RwRasterLock(pRaster, 0, rwRASTERLOCKWRITE);
-
-    while (cinfo.output_scanline < cinfo.output_height)
+    if (cinfo.output_scanline < cinfo.output_height)
     {
-        pBuffer = gJPegScanline;
-        if (jpeg_read_scanlines(&cinfo, &pBuffer, 1) != 1)
+        sceGsLoadImage *pLoadImageEnd = &gJpegLoadImage + 1;
+        do
         {
-            success = false;
-            break;
-        }
-        success = true;
-        // only columns 64-576 of each scanline go into the raster (pDst advances 512 pixels a line)
-        CopyCameraRasterScanlineToTexture(pRaster, scanline, JPEG_CAPTURE_START_X, JPEG_CAPTURE_END_X);
-        scanline++;
-    }
+            uint8 *pBuffer = gJPegScanline;
+            if (jpeg_read_scanlines(&cinfo, &pBuffer, 1) != 1)
+            {
+                success = false;
+                break;
+            }
+            success = true;
+            if (scanlineInBatch == 0)
+            {
+                int32 width = RwRasterGetWidth(pRaster);
+                int32 bufferWidth, pixelFormat;
+                int32 basePointer = func_0051C3C0(pRaster, &bufferWidth, &pixelFormat);
 
-    RwRasterUnlock(pRaster);
-    pDst = NULL;
+                sceGsSyncPath(0, 0xFFFF);
+                SyncDCache(gJPegScanline, gJPegScanline + sizeof(gJPegScanline));
+                sceGsSetDefLoadImage(&gJpegLoadImage, basePointer, bufferWidth >> 6, pixelFormat, 0, rasterY, width, 1);
+                SyncDCache(&gJpegLoadImage, pLoadImageEnd);
+
+                while (sceDmaGetChan(SCE_DMA_VIF1)->chcr & (1 << D_CHCR_STR_O))
+                {
+                }
+                while (sceDmaGetChan(SCE_DMA_GIF)->chcr & (1 << D_CHCR_STR_O))
+                {
+                }
+                sceGsSyncPath(0, 0xFFFF);
+                if (sceGsExecLoadImage(&gJpegLoadImage, reinterpret_cast<RwUInt128 *>(gJPegScanline)) == -1)
+                    sceGsExecLoadImage(&gJpegLoadImage, reinterpret_cast<RwUInt128 *>(gJPegScanline));
+
+                rasterY++;
+            }
+            if (++scanlineInBatch >= 1)
+                scanlineInBatch = 0;
+        } while (cinfo.output_scanline < cinfo.output_height);
+    }
 
     if (success)
         jpeg_finish_decompress(&cinfo);
 
     jpeg_destroy_decompress(&cinfo);
-
     return success;
 }
 

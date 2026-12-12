@@ -2,7 +2,20 @@
 // overlay and what they reference
 McRead__FiPvi = 0x003D7A00;
 McSeek__Fiii = 0x003D7A60;
+jpeg_start_compress__FP20jpeg_compress_structUc = 0x0088DA00; // type:func
+jpeg_write_scanlines__FP20jpeg_compress_structPPUcUi = 0x0088DAD0; // type:func
+jpeg_set_defaults__FP20jpeg_compress_struct = 0x00895380; // type:func
+jpeg_CreateDecompress__FP22jpeg_decompress_structiUi = 0x00896BD0; // type:func
+jpeg_destroy_decompress__FP22jpeg_decompress_struct = 0x00896D00; // type:func
+jpeg_read_header__FP22jpeg_decompress_structUc = 0x00896FA0; // type:func
+jpeg_finish_decompress__FP22jpeg_decompress_struct = 0x00897190; // type:func
+jpeg_start_decompress__FP22jpeg_decompress_struct = 0x008972E0; // type:func
+jpeg_read_scanlines__FP22jpeg_decompress_structPPUcUi = 0x00897470; // type:func
 jpeg_resync_to_restart__FP22jpeg_decompress_structi = 0x0089DF40; // type:func
+jpeg_std_error__FP14jpeg_error_mgr = 0x0089F810; // type:func
+jpeg_CreateCompress__FP20jpeg_compress_structiUi = 0x008A16F0; // type:func
+jpeg_destroy_compress__FP20jpeg_compress_struct = 0x008A1820; // type:func
+jpeg_finish_compress__FP20jpeg_compress_struct = 0x008A18A0; // type:func
 InitSource__FP22jpeg_decompress_struct = 0x008A1A60; // type:func
 TermSource__FP22jpeg_decompress_struct = 0x008A1A70; // type:func
 BufferFillInputBuffer__FP22jpeg_decompress_struct = 0x008A1A80; // type:func
