@@ -508,6 +508,15 @@ SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14Buildi
 BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData = 0x004CF310; // type:func
 BuildingDayNightPostMesh__FP16RxPS2AllPipeData = 0x004CF320; // type:func
 
+// Vehicle material pipeline callbacks. Names invented.
+VehicleMeshInstanceTest__FP16rwPS2AllPipeData = 0x004FFCE0; // type:func
+VehiclePostMesh__FP16rwPS2AllPipeData = 0x004FFCF0; // type:func
+VehicleMeshInstance__FP16rwPS2AllPipeDataPv = 0x004FFD00; // type:func
+VehicleEnvMapMeshInstanceTest__FP16rwPS2AllPipeData = 0x00506D50; // type:func
+VehicleEnvMapPostMesh__FP16rwPS2AllPipeData = 0x00506D60; // type:func
+VehicleEnvMapMeshInstance__FP16rwPS2AllPipeDataPv = 0x00506D80; // type:func
+VehicleEnvMapUV2MeshInstance__FP16rwPS2AllPipeDataPv = 0x00506DB0; // type:func
+
 // Sets ADC flags in the car mesh vertex stream. Name invented.
 SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func
 
