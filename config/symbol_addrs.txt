@@ -180,6 +180,9 @@ D_00663DB0 = 0x00663DB0;
 
 // The plane's damage override updates its damaged components and fire effects.
 VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType = 0x0031D340; // type:func
+// The flying-control entry in the retail plane vtable at 0x0065C888.
+ProcessFlyingCarStuff__6CPlaneFv = 0x0031AA20; // type:func
+PreRender__6CPlaneFv = 0x0031BA30; // type:func
 // The plane's input override reads roll, pitch, yaw, throttle and landing gear controls.
 ProcessControlInputs__6CPlaneFUc = 0x0031A0C0; // type:func
 

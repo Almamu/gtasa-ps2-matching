@@ -432,7 +432,8 @@ void CPlane::ProcessFlyingCarStuff()
     CVector vecSmokePosn;
     m_nDamageControlWaveCounter += (uint32)(CTimer::GetTimeElapsedInMilliseconds() *
                                             CGeneral::GetRandomNumberInRange(1.0f - PLANE_DAMAGE_WAVE_COUNTER_VAR,
-                                                                             1.0 + PLANE_DAMAGE_WAVE_COUNTER_VAR));
+                                                                             1.0f + PLANE_DAMAGE_WAVE_COUNTER_VAR));
+    // TODO(#325): Magnitude uses the shared PS2 accumulator and square-root sequence.
     float fDamageControlSpeed = MIN(1.0f, m_vecMoveSpeed.Magnitude() * 3.0f);
 
     float fApplyYawControl = m_fYawControl;
@@ -445,6 +446,7 @@ void CPlane::ProcessFlyingCarStuff()
         Damage.SetAeroplaneCompStatus(PLANE_MOVING_PROP, DT_PLANE_MISSING);
 
         fApplyYawControl += 0.5f;
+        // TODO(#364): The roll checks use the existing PS2 absolute-value helper.
         if (CMaths::Abs(GetRoll()) < 3.0f * PI / 4.0f)
             fApplyRollControl += 0.75f;
         if (CMaths::Abs(GetRoll()) > PI / 2.0f)
@@ -458,13 +460,16 @@ void CPlane::ProcessFlyingCarStuff()
             float fDamageRatio = 0.0f;
             int nDamageLevel = Damage.GetAeroplaneCompStatus(nComp);
 
-            if (m_aCarNodes[nComp] && nDamageLevel > 0)
+            if (!m_aCarNodes[nComp])
+                continue;
+
+            if (nDamageLevel > 0)
             {
                 int nBounceIndex = -1;
-                // original bug: reads past BouncingPanels[2] into ChassisDoor
+                // TODO(#572): The retail fourth lookup reads into ChassisDoor (0x0031ADC8).
                 for (int i = 0; i <= NUM_BOUNCING_PANELS; i++)
                 {
-                    if (BouncingPanels[i].m_nComponentIndex == nComp)
+                    if (nComp == BouncingPanels[i].m_nComponentIndex)
                     {
                         nBounceIndex = i;
                         break;
@@ -589,6 +594,11 @@ void CPlane::ProcessFlyingCarStuff()
                     fDamageRatio = 0.25f * nDamageLevel;
                     break;
                 }
+                case PLANE_GEAR_L:
+                case PLANE_GEAR_R:
+                case PLANE_MISC_A:
+                case PLANE_MISC_B:
+                    break;
                 }
             }
 
@@ -632,6 +642,7 @@ void CPlane::ProcessFlyingCarStuff()
             eFlightModel nType = m_nModelIndex == MODEL_RCBARON ? FLIGHTMODEL_RCPLANE : FLIGHTMODEL_PLANE;
             if (HeightAboveCeiling(GetPosition().z, nType) > 0.0f)
             {
+                // TODO(#351): The ceiling clamps use the existing PS2 floating-point maximum helper.
                 fDesEngineSpeed *= CMaths::Max(0.0f, HeightAboveCeiling(GetPosition().z, nType) / 50.0f);
                 m_fThrottleControl =
                     CMaths::Max(-1.0f, m_fThrottleControl - HeightAboveCeiling(GetPosition().z, nType) / 25.0f);
@@ -654,7 +665,7 @@ void CPlane::ProcessFlyingCarStuff()
                               m_fThrottleControl);
         }
         else if (m_nVehicleFlags.bEngineOn &&
-                 (m_fEngineSpeed > PLANE_MIN_PROP_SPEED || m_vecMoveSpeed.MagnitudeSqr() > 0.05))
+                 (m_fEngineSpeed > PLANE_MIN_PROP_SPEED || m_vecMoveSpeed.MagnitudeSqr() > 0.05f))
         {
             if (GetModelIndex() == MODEL_HYDRA && GetStatus() == STATUS_PLAYER &&
                 m_nSuspensionHydraulics >= HARRIER_NOZZLE_SWITCH_LIMIT)
@@ -664,7 +675,7 @@ void CPlane::ProcessFlyingCarStuff()
                 pFlyingHandling = mod_HandlingManager.GetFlyingPointer(pHeliModelInfo->m_handlingId);
 
                 static float HARRIER_HOVER_THRUST_MULT = 0.25f;
-                if (m_fThrottleControl > 0.0 ||
+                if (m_fThrottleControl > 0.0f ||
                     !(nNoOfContactWheels >= MAX_WHEELS || m_nPhysicalFlags.bForceFullWaterCheck))
                     FlyingControl(FLIGHTMODEL_HELI, fApplyYawControl, fApplyPitchControl, -fApplyRollControl,
                                   HARRIER_HOVER_THRUST_MULT * m_fThrottleControl);
@@ -958,12 +969,13 @@ void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEn
 // nStreakId), which number the skirt DotProducts' argument temporaries as the pad did. Same bytes.
 void CPlane::PreRender()
 {
-    int32 alpha = 255;
+    int32 alpha;
     CQuaternion quat;
     CMatrix matrix;
     CVector posn;
     CVector vecDirn;
-    CVector vecDamageSkewDirn;
+    // TODO(#590): Keep the unused direction initialized to preserve the retail stores.
+    CVector vecDamageSkewDirn(0.0f, 1.0f, 0.0f);
     CVector vecDamageSkewPos;
     float fAngle;
     RpAtomic *pRotorAtomic = NULL;
@@ -983,8 +995,7 @@ void CPlane::PreRender()
         for (int32 i = 0; i < MAX_WHEELS; i++)
         {
             float ratio = 1.0f - m_fSuspensionLength[i] / m_fLineLength[i];
-            float wheelRatio = m_aWheelRatios[i];
-            ratio = (wheelRatio - ratio) / (1.0f - ratio);
+            ratio = (m_aWheelRatios[i] - ratio) / (1.0f - ratio);
 
             pModelInfo->GetWheelPosn(i, posn, true);
             float fHeight = posn.z + pHandling->fSuspensionUpperLimit;
@@ -1017,13 +1028,15 @@ void CPlane::PreRender()
     UpdateWheelMatrix(CAR_WHEEL_LR, nWheelOptions);
     UpdateWheelMatrix(CAR_WHEEL_RF, nWheelOptions);
     if (GetModelIndex() == MODEL_HYDRA)
-        nWheelOptions = WHEELMATRIX_NO_TILT | WHEELMATRIX_NO_STEER;
+        nWheelOptions |= WHEELMATRIX_NO_STEER;
     UpdateWheelMatrix(CAR_WHEEL_LF, nWheelOptions);
 
     float fPropStep = m_fEngineSpeed * CTimer::GetTimeStep();
     m_fPropellerAngle += fPropStep;
     while (m_fPropellerAngle > TWOPI)
         m_fPropellerAngle -= TWOPI;
+
+    alpha = 255.0f * (1.0f - MIN(1.0f, 2.0f * m_fEngineSpeed / (PI / 8.0f)));
 
     if (GetStatus() <= STATUS_PHYSICS)
     {
@@ -1058,6 +1071,7 @@ void CPlane::PreRender()
             float fExtendFlapsMult = 1.0f;
             float fExtendFlapAngle = 0.0f;
             float fGearDownLiftMult = pFlyingHandling->fGearDownLiftMult;
+            // TODO(#364): CMaths::Abs uses shared assembly for the retail abs.s instruction.
             if (fGearDownLiftMult > 1.0f && CMaths::Abs(m_fLGearAngle) < 1.0f &&
                 (m_aCarNodes[PLANE_GEAR_L] || m_aCarNodes[PLANE_GEAR_R]))
             {
@@ -1134,7 +1148,7 @@ void CPlane::PreRender()
                 vecDirn.Normalise();
             }
 
-            fAngle = m_fPitchControl * -(PLANE_ELEVATOR_ANGLE * PI / 180.0f);
+            fAngle = -m_fPitchControl * (PLANE_ELEVATOR_ANGLE * PI / 180.0f);
 
             quat.Set((RwV3d *)&vecDirn, fAngle);
             quat.Get(matrix.GetRwMatrix());
@@ -1156,13 +1170,13 @@ void CPlane::PreRender()
     int32 nCompStatic = PLANE_STATIC_PROP;
     int32 nCompMoving = PLANE_MOVING_PROP;
     float fRotationDirn = 1.0f;
-    while (true)
+    while (nCompStatic != 0)
     {
         if (m_aCarNodes[nCompStatic])
         {
             // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2371).
             // the bracket adds the C2 temporary that orders the hydraulics test's loads
-            SetComponentRotation(m_aCarNodes[nCompStatic], ROT_AXIS_Y, (fRotationDirn * m_fPropellerAngle) * 2.0f,
+            SetComponentRotation(m_aCarNodes[nCompStatic], ROT_AXIS_Y, 2.0f * fRotationDirn * m_fPropellerAngle,
                                  true);
 
             pRotorAtomic = NULL;
@@ -1178,15 +1192,17 @@ void CPlane::PreRender()
             pRotorAtomic = NULL;
             RwFrameForAllObjects(m_aCarNodes[nCompMoving], GetCurrentAtomicObjectCB, ppAtomicData);
             if (pRotorAtomic)
-                SetComponentAtomicAlpha(pRotorAtomic, 0);
+                SetComponentAtomicAlpha(pRotorAtomic, MAX(0, 150 - alpha));
         }
 
-        if (nCompStatic != PLANE_STATIC_PROP)
-            break;
-
-        nCompStatic = PLANE_STATIC_PROP2;
-        nCompMoving = PLANE_MOVING_PROP2;
-        fRotationDirn = -1.0f;
+        if (nCompStatic == PLANE_STATIC_PROP)
+        {
+            nCompStatic = PLANE_STATIC_PROP2;
+            nCompMoving = PLANE_MOVING_PROP2;
+            fRotationDirn = -1.0f;
+        }
+        else
+            nCompStatic = 0;
     }
 
     int nMainGearAxis = -1;
@@ -1244,7 +1260,7 @@ void CPlane::PreRender()
     {
         SetComponentRotation(m_aCarNodes[PLANE_MISC_A], nSecondaryGearAxis,
                              fSecondRetractAngleL * CMaths::Abs(m_fLGearAngle), true);
-        if (fSecondRetractAngleR > 0.0)
+        if (fSecondRetractAngleR > 0.0f)
             SetComponentRotation(m_aCarNodes[PLANE_MISC_B], nSecondaryGearAxis,
                                  fSecondRetractAngleR * CMaths::Abs(m_fLGearAngle), true);
     }
@@ -1284,11 +1300,10 @@ void CPlane::PreRender()
 
             for (int32 i = 0; i < HARRIER_NUM_NOZZLES; i++)
             {
-                RwMatrix *pParentMat = GetRwMatrix();
-                if (pParentMat && m_fxSysNozzle[i] == NULL)
+                if (m_fxSysNozzle[i] == NULL)
                 {
                     CVector offset(0.0f, 0.0f, 0.0f);
-                    m_fxSysNozzle[i] = g_fxMan.CreateFxSystem("jetthrust", (RwV3d *)&offset, pParentMat, false);
+                    m_fxSysNozzle[i] = g_fxMan.CreateFxSystem("jetthrust", (RwV3d *)&offset, GetRwMatrix(), false);
                     if (m_fxSysNozzle[i])
                     {
                         m_fxSysNozzle[i]->Play();
@@ -1376,8 +1391,8 @@ void CPlane::PreRender()
 
             float fAveFwdDiffZ =
                 ((m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL] - m_aWheelSuspensionHeights[REAR_LEFT_WHEEL]) +
-                 (m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL] - m_aWheelSuspensionHeights[REAR_RIGHT_WHEEL])) *
-                0.5f;
+                 (m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL] - m_aWheelSuspensionHeights[REAR_RIGHT_WHEEL])) /
+                2.0f;
             fAveFwdDiffZ /= pColData->m_pLineArray[FRONT_LEFT_WHEEL].m_vecStart.y -
                             pColData->m_pLineArray[REAR_LEFT_WHEEL].m_vecStart.y;
 
@@ -1393,8 +1408,8 @@ void CPlane::PreRender()
 
             float fAveRightDiffZ =
                 ((m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL] - m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL]) +
-                 (m_aWheelSuspensionHeights[REAR_RIGHT_WHEEL] - m_aWheelSuspensionHeights[REAR_LEFT_WHEEL])) *
-                0.5f;
+                 (m_aWheelSuspensionHeights[REAR_RIGHT_WHEEL] - m_aWheelSuspensionHeights[REAR_LEFT_WHEEL])) /
+                2.0f;
             fAveRightDiffZ /= pColData->m_pLineArray[REAR_RIGHT_WHEEL].m_vecStart.x -
                               pColData->m_pLineArray[REAR_LEFT_WHEEL].m_vecStart.x;
 
@@ -1406,12 +1421,9 @@ void CPlane::PreRender()
 
             matrix.GetRight().z = fRate * matrix.GetRight().z + (1.0f - fRate) * fAveRightDiffZ;
 
-            float fAveWheelZ =
-                (((m_aWheelSuspensionHeights[REAR_RIGHT_WHEEL] + m_aWheelSuspensionHeights[REAR_LEFT_WHEEL]) +
-                  m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL]) +
-                 m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL]) *
-                0.25f;
-            fAveWheelZ = 1.0f - (fAveWheelZ - wheelPosn.z) / (0.5f * pModelInfo->m_wheelScale);
+            const float fWheelScale = pModelInfo->GetWheelScale(true);
+            float fAveWheelZ = (((m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL] + m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL]) + m_aWheelSuspensionHeights[REAR_LEFT_WHEEL]) + m_aWheelSuspensionHeights[REAR_RIGHT_WHEEL]) / 4.0f;
+            fAveWheelZ = 1.0f - (fAveWheelZ - wheelPosn.z) / (0.5f * fWheelScale);
 
             static float SKIRT_SCALE_Z_MAX_LIMIT = 1.3f;
             if (fAveWheelZ > SKIRT_SCALE_Z_MAX_LIMIT)
@@ -1446,9 +1458,10 @@ void CPlane::PreRender()
     if (!m_nVehicleFlags.bIsDrowning && GetModelIndex() != MODEL_VORTEX && GetModelIndex() != MODEL_RCBARON)
     {
         float fUpSpeed = DotProduct(m_vecMoveSpeed, GetMatrix().GetUp());
-        float dotProd = fUpSpeed * pFlyingHandling->fAttackLiftMult * 6400.0f;
-        float fAbsDotProd = CMaths::Abs(dotProd);
-        dotProd = fAbsDotProd - 32.0f;
+        float dotProd = fUpSpeed;
+        dotProd *= (pFlyingHandling->fAttackLiftMult * 6400.0f);
+        dotProd = CMaths::Abs(dotProd);
+        dotProd -= 32.0f;
         float fStreakAlpha = MAX(0.0f, dotProd);
         uint8 alpha = fStreakAlpha;
 

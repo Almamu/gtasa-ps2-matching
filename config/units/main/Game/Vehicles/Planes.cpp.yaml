@@ -12,8 +12,10 @@ matched:
 - InitPlaneGenerationAndRemoval__6CPlaneFv
 - IsAlreadyFlying__6CPlaneFv
 - OpenDoor__6CPlaneFP4CPedi6eDoorsfb
+- PreRender__6CPlaneFv
 - ProcessControlInputs__6CPlaneFUc
 - ProcessControl__6CPlaneFv
+- ProcessFlyingCarStuff__6CPlaneFv
 - Render__6CPlaneFv
 - SetGearDown__6CPlaneFv
 - SetGearUp__6CPlaneFv
@@ -28,9 +30,49 @@ constants:
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x5b8: 0x006634BC
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x614: 0x00663CB4
   OpenDoor__6CPlaneFP4CPedi6eDoorsfb+0x34: 0x0066C1C8
+  PreRender__6CPlaneFv+0x35c: 0x006639BC
+  PreRender__6CPlaneFv+0x480: 0x006639C0
+  PreRender__6CPlaneFv+0x63c: 0x006639C4
+  PreRender__6CPlaneFv+0x8c8: 0x006639C8
+  PreRender__6CPlaneFv+0xac0: 0x006639CC
+  PreRender__6CPlaneFv+0xac4: 0x006639D0
+  PreRender__6CPlaneFv+0xadc: 0x006639D4
+  PreRender__6CPlaneFv+0xae8: 0x006639D8
+  PreRender__6CPlaneFv+0xaf0: 0x006639DC
+  PreRender__6CPlaneFv+0xb0c: 0x00663648
+  PreRender__6CPlaneFv+0xb1c: 0x006639E0
+  PreRender__6CPlaneFv+0xd8c: 0x00600180
+  PreRender__6CPlaneFv+0xe0c: 0x006639E4
+  PreRender__6CPlaneFv+0xe6c: 0x006639EC
+  PreRender__6CPlaneFv+0xee0: 0x006638BC
+  PreRender__6CPlaneFv+0x1058: 0x00667898
+  PreRender__6CPlaneFv+0x105c: 0x0066789C
+  PreRender__6CPlaneFv+0x11c8: 0x006678A0
+  PreRender__6CPlaneFv+0x11ec: 0x006678A4
+  PreRender__6CPlaneFv+0x1278: 0x006678A8
+  PreRender__6CPlaneFv+0x1324: 0x006678AC
+  PreRender__6CPlaneFv+0x13a0: 0x006678B0
+  PreRender__6CPlaneFv+0x13a4: 0x006678B4
+  PreRender__6CPlaneFv+0x1720: 0x006639AC
   ProcessControlInputs__6CPlaneFUc+0x4fc: 0x00667858
   ProcessControlInputs__6CPlaneFUc+0x8e4: 0x006639FC
-  ProcessControl__6CPlaneFv+0x25c: 0x006639AC
+  ProcessFlyingCarStuff__6CPlaneFv+0x290: 0x006637D4
+  ProcessFlyingCarStuff__6CPlaneFv+0x3c0: 0x0064E040
+  ProcessFlyingCarStuff__6CPlaneFv+0x3f4: 0x00667868
+  ProcessFlyingCarStuff__6CPlaneFv+0x46c: 0x0066786C
+  ProcessFlyingCarStuff__6CPlaneFv+0x4c4: 0x00667864
+  ProcessFlyingCarStuff__6CPlaneFv+0x538: 0x00667870
+  ProcessFlyingCarStuff__6CPlaneFv+0x590: 0x00667874
+  ProcessFlyingCarStuff__6CPlaneFv+0x5f8: 0x00667878
+  ProcessFlyingCarStuff__6CPlaneFv+0x654: 0x0066787C
+  ProcessFlyingCarStuff__6CPlaneFv+0x6ac: 0x00667880
+  ProcessFlyingCarStuff__6CPlaneFv+0x714: 0x00667884
+  ProcessFlyingCarStuff__6CPlaneFv+0x770: 0x00667888
+  ProcessFlyingCarStuff__6CPlaneFv+0x7c8: 0x0066788C
+  ProcessFlyingCarStuff__6CPlaneFv+0x830: 0x00667890
+  ProcessFlyingCarStuff__6CPlaneFv+0xa6c: 0x006639F0
+  ProcessFlyingCarStuff__6CPlaneFv+0xf18: 0x00667894
+  ProcessFlyingCarStuff__6CPlaneFv+0xf94: 0x006639F8
   VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType+0x54: 0x006639B4
   VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType+0x58c: 0x006639B8
   VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType+0x678: 0x00600190
@@ -40,11 +82,21 @@ shared:
   BlowUpCar__6CPlaneFP7CEntityUc+0x340: 0x006639B0
   BlowUpCar__6CPlaneFP7CEntityUc+0x448: 0x00663308
   FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb+0x94: 0x006632C0
-  ProcessControlInputs__6CPlaneFUc+0x78: 0x00663798
-  ProcessControlInputs__6CPlaneFUc+0x340: 0x00663988
+  PreRender__6CPlaneFv+0x29c: 0x0066352C
+  PreRender__6CPlaneFv+0x330: 0x00663938
+  PreRender__6CPlaneFv+0x55c: 0x00663848
+  PreRender__6CPlaneFv+0x6c4: 0x00663504
+  PreRender__6CPlaneFv+0xc70: 0x006637E0
+  PreRender__6CPlaneFv+0xe04: 0x00663758
+  PreRender__6CPlaneFv+0xe10: 0x006639E8
+  PreRender__6CPlaneFv+0xed4: 0x00663770
+  PreRender__6CPlaneFv+0x15c0: 0x00663988
+  PreRender__6CPlaneFv+0x16b4: 0x00663798
+  PreRender__6CPlaneFv+0x1740: 0x00663360
   ProcessControlInputs__6CPlaneFUc+0x75c: 0x006634A4
-  ProcessControl__6CPlaneFv+0x260: 0x00663360
-  ProcessControl__6CPlaneFv+0x28c: 0x006639E8
+  ProcessFlyingCarStuff__6CPlaneFv+0x738: 0x0066399C
+  ProcessFlyingCarStuff__6CPlaneFv+0xa7c: 0x00663978
+  ProcessFlyingCarStuff__6CPlaneFv+0xf6c: 0x006639F4
   __ct__6CPlaneFiUc+0x178: 0x0066346C
 borrows:
   FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb:
