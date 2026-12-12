@@ -4,5 +4,6 @@ matched:
 - AddBullet__11CBulletInfoFP7CEntity11eWeaponType7CVector7CVector
 - Initialise__11CBulletInfoFv
 - Update__11CBulletInfoFv
+- __ct__11CBulletInfoFv
 constants:
   gaBulletInfo: 0x006862E0

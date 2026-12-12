@@ -356,6 +356,8 @@ __ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 Update__10CCullZonesFv = 0x00306A00; // type:func
 
 // Element constructors used by the explosion and shot static arrays.
+// Used by the gaBulletInfo array initializer at 0x00658130.
+__ct__11CBulletInfoFv = 0x0012E0D0; // type:func
 __ct__10CExplosionFv = 0x001301B0; // type:func
 __ct__9CShotInfoFv = 0x00133850; // type:func
 
