@@ -12,7 +12,7 @@ nonmatching func_0088E5E8, 0x238
 glabel func_0088E5E8
     /* C68 0088E5E8 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* C6C 0088E5EC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* C70 0088E5F0 5C39220C */  jal        func_0088E570
+    /* C70 0088E5F0 5C39220C */  jal        setD4ControlForIpuInit
     /* C74 0088E5F4 01000424 */   addiu     $a0, $zero, 0x1
     /* C78 0088E5F8 0010023C */  lui        $v0, (0x10002010 >> 16)
     /* C7C 0088E5FC 0040033C */  lui        $v1, (0x40000000 >> 16)
