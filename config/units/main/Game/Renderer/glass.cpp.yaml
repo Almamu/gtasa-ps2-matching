@@ -4,6 +4,9 @@ matched:
 - AskForObjectToBeRenderedInGlass__6CGlassFP7CEntity
 - CarWindscreenShatters__6CGlassFP8CVehicleb
 - Init__6CGlassFv
+- Render__6CGlassFv
+- SetGlassHighlightRenderState__Fv
+- SetShatteredGlassRenderState__Fv
 - Update__6CGlassFv
 - WasGlassHitByBullet__6CGlassFP7CEntity7CVector
 - WindowRespondsToCollision__6CGlassFP7CEntityf7CVector7CVectorb

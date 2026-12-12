@@ -828,16 +828,26 @@ bool CGlass::HasGlassBeenShatteredAtCoors(float CoorsX, float CoorsY, float Coor
     return false;
 }
 
+// Invented names. The PS2 sets the states separately for each glass pass (0x0031FAA8 and 0x0031FAF8).
+void SetGlassHighlightRenderState()
+{
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpShadowExplosionTex));
+}
+
+void SetShatteredGlassRenderState()
+{
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpCrackedGlassTex));
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+}
+
+extern void RenderGlassPane(CFallingGlassPane *pane, int32 pass); // invented name
+
 void CGlass::Render()
 {
-    // the temporary buffers in three parts: the highlights from vertex 0 (index 0), the shattered panes from vertex
-    // 1024 (index 2048) and the reflections from vertex 1536 (index 3072)
-    TempBufferVerticesStoredHiLight = 0;
-    TempBufferIndicesStoredHiLight = 0;
-    TempBufferVerticesStoredShattered = GLASS_SHATTERED_FIRST_VERTEX;
-    TempBufferIndicesStoredShattered = GLASS_SHATTERED_FIRST_INDEX;
-    TempBufferVerticesStoredReflection = GLASS_REFLECTION_FIRST_VERTEX;
-    TempBufferIndicesStoredReflection = GLASS_REFLECTION_FIRST_INDEX;
+    InitPS2SpriteBuffer();
 
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
@@ -849,17 +859,21 @@ void CGlass::Render()
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
 
-    for (int32 C = 0; C < NUM_GLASS_PANES; C++)
+    SetGlassHighlightRenderState();
+    for (int32 i = 0; i < NUM_GLASS_PANES; ++i)
     {
-        if (aGlassPanes[C].Active)
-        {
-            aGlassPanes[C].Render();
-        }
+        if (aGlassPanes[i].Active)
+            RenderGlassPane(&aGlassPanes[i], 1);
     }
+    FlushPS2SpriteBuffer();
 
-    RenderHiLightPolys();
-    RenderShatteredPolys();
-    RenderReflectionPolys();
+    SetShatteredGlassRenderState();
+    for (int32 i = 0; i < NUM_GLASS_PANES; ++i)
+    {
+        if (aGlassPanes[i].Active)
+            RenderGlassPane(&aGlassPanes[i], 2);
+    }
+    FlushPS2SpriteBuffer();
 
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
