@@ -82,7 +82,7 @@ bool cBuoyancy::ProcessBuoyancy(CPhysical *pPhysical, float fBouyConst, CVector 
             CColModel &pedCol = pPhysical->GetColModel();
             VolumeUnderWater = fWaterLevel - pPhysical->GetPosition().z - -1.0f;
 
-            VolumeUnderWater *= 1.0f / 1.9f;
+            VolumeUnderWater /= 1.9f;
 
             bBuoyancyCalcValid = true;
             if (VolumeUnderWater > 1.0f)
@@ -97,9 +97,7 @@ bool cBuoyancy::ProcessBuoyancy(CPhysical *pPhysical, float fBouyConst, CVector 
 
             if (VolumeUnderWater > 0.0f && VolumeUnderWater < 1.0f)
             {
-                CVector pos1;
-                pos1.x = 0.0f;
-                pos1.y = 0.0f;
+                CVector pos1(0.0f, 0.0f, 0.0f);
                 pos1.z = fWaterLevel - pPhysical->GetPosition().z;
                 CVector pos2(pos1);
                 AddSplashParticles(pPhysical, pos1, pos2, -pPhysical->GetForward(), true);
@@ -114,9 +112,7 @@ bool cBuoyancy::ProcessBuoyancy(CPhysical *pPhysical, float fBouyConst, CVector 
 
         if (bIsBoat)
             return true;
-
-        if (fForce != 0.0f)
-            return true;
+        return fForce;
     }
 
     return false;
@@ -182,6 +178,7 @@ void cBuoyancy::PreCalcSetup(CPhysical *pPhysical, float fBouyConst)
             MinLimits.y *= 0.8f;
             MinLimits.z -= 0.1f;
             break;
+        case MODEL_PREDATOR:  // shares the default hull dimensions (0x1644a4)
         default:
             MaxLimits.y *= 1.05f;
             MinLimits.y *= 0.9f;
@@ -208,9 +205,9 @@ void cBuoyancy::PreCalcSetup(CPhysical *pPhysical, float fBouyConst)
         MinLimits.z *= 0.85f;
     }
 
-    xstep = (MaxLimits.x - MinLimits.x) * 0.5f;
-    ystep = (MaxLimits.y - MinLimits.y) * 0.5f;
-    zstep = (MaxLimits.z - MinLimits.z) * 0.5f;
+    xstep = (MaxLimits.x - MinLimits.x) / 2.0f;
+    ystep = (MaxLimits.y - MinLimits.y) / 2.0f;
+    zstep = (MaxLimits.z - MinLimits.z) / 2.0f;
 
     if (zstep > xstep && zstep > ystep)
     {
@@ -257,9 +254,10 @@ bool cBuoyancy::CalcBuoyancyForce(CPhysical *pPhysical, CVector *pCentreOfBuoyan
         pBuoyancyForce->y = 0.0f;
         pBuoyancyForce->z = VolumeUnderWater * BuoyancyConstant * CTimer::GetTimeStep();
 
-        float fDrag = pPhysical->m_vecMoveSpeed.z * pPhysical->m_fMass;
+        float fDrag = pPhysical->m_fMass * pPhysical->m_vecMoveSpeed.z;
         if (fDrag > pBuoyancyForce->z * 4.0f)
         {
+            // TODO(#351): Max uses the shared PS2 floating-point maximum instruction.
             pBuoyancyForce->z = CMaths::Max(0.0f, pBuoyancyForce->z - fDrag);
         }
 
@@ -269,7 +267,7 @@ bool cBuoyancy::CalcBuoyancyForce(CPhysical *pPhysical, CVector *pCentreOfBuoyan
     return false;
 }
 
-void cBuoyancy::FindWaterLevel(const CVector &ShipPos, CVector *pWaterLevelLocation, tWaterLevel *pWaterLevelStatus)
+inline void cBuoyancy::FindWaterLevel(const CVector &ShipPos, CVector *pWaterLevelLocation, tWaterLevel *pWaterLevelStatus)
 {
     *pWaterLevelStatus = IN_WATER;
 
@@ -325,9 +323,9 @@ void cBuoyancy::SimpleCalcBuoyancy(CPhysical *pPhysical)
 
     CVector waterValues[3][3];
 
-    for (i = 0, x = MinLimits.x; i < 3; i++, x += xstep)
+    for (i = 0, x = MinLimits.x; x <= MaxLimits.x; i++, x += xstep)
     {
-        for (j = 0, y = MinLimits.y; j < 3; j++, y += ystep)
+        for (j = 0, y = MinLimits.y; y <= MaxLimits.y; j++, y += ystep)
         {
             waterValues[i][j].x = waterValues[i][j].y = waterValues[i][j].z = 0.0f;
 
@@ -347,24 +345,23 @@ void cBuoyancy::SimpleCalcBuoyancy(CPhysical *pPhysical)
             }
             else
             {
-                waterValues[i][j].z = MinLimits.z;
+                waterValues[i][j].z = 0.0f;
             }
         }
     }
 
     VolumeUnderWater /= (MaxLimits.z - MinLimits.z) * 9.0f;
 
-    float zThresh = MinLimits.z + (MaxLimits.z - MinLimits.z) * 0.5f;
-
+    // The PS2 splash checks use fixed depth bounds (0x164d10).
     for (int32 x = 0; x < 2; x++)
     {
-        if (waterValues[x][0].z > zThresh && waterValues[x][0].z < MaxLimits.z && waterValues[x + 1][0].z > zThresh &&
-            waterValues[x + 1][0].z < MaxLimits.z)
+        if (waterValues[x][0].z > 0.0f && waterValues[x][0].z < 1.0f && waterValues[x + 1][0].z > 0.0f &&
+            waterValues[x + 1][0].z < 1.0f)
         {
             AddSplashParticles(pPhysical, waterValues[x][0], waterValues[x + 1][0], CVector(0.0f, -1.0f, 0.0f), false);
         }
-        if (waterValues[x][2].z > zThresh && waterValues[x][2].z < MaxLimits.z && waterValues[x + 1][2].z > zThresh &&
-            waterValues[x + 1][2].z < MaxLimits.z)
+        if (waterValues[x][2].z > 0.0f && waterValues[x][2].z < 1.0f && waterValues[x + 1][2].z > 0.0f &&
+            waterValues[x + 1][2].z < 1.0f)
         {
             AddSplashParticles(pPhysical, waterValues[x][2], waterValues[x + 1][2], CVector(0.0f, 1.0f, 0.0f), false);
         }
@@ -372,24 +369,28 @@ void cBuoyancy::SimpleCalcBuoyancy(CPhysical *pPhysical)
 
     for (int32 y = 0; y < 2; y++)
     {
-        if (waterValues[0][y].z > zThresh && waterValues[0][y].z < MaxLimits.z && waterValues[0][y + 1].z > zThresh &&
-            waterValues[0][y + 1].z < MaxLimits.z)
+        if (waterValues[0][y].z > 0.0f && waterValues[0][y].z < 1.0f && waterValues[0][y + 1].z > 0.0f &&
+            waterValues[0][y + 1].z < 1.0f)
         {
             AddSplashParticles(pPhysical, waterValues[0][y], waterValues[0][y + 1], CVector(-1.0f, 0.0f, 0.0f), false);
         }
-        if (waterValues[2][y].z > zThresh && waterValues[2][y].z < MaxLimits.z && waterValues[2][y + 1].z > zThresh &&
-            waterValues[2][y + 1].z < MaxLimits.z)
+        if (waterValues[2][y].z > 0.0f && waterValues[2][y].z < 1.0f && waterValues[2][y + 1].z > 0.0f &&
+            waterValues[2][y + 1].z < 1.0f)
         {
             AddSplashParticles(pPhysical, waterValues[2][y], waterValues[2][y + 1], CVector(1.0f, 0.0f, 0.0f), false);
         }
     }
 }
 
+// The PS2 inlines the complete vector blend here (0x1650c8).
+#pragma push
+#pragma inline_depth(6)
 float cBuoyancy::SimpleSumBuoyancyData(CVector &WaterLevelLocation, tWaterLevel WaterLevelStatus)
 {
     static float fFraction, fRemainingSlice, fThisVolume;
     static CVector AverageOfWaterLevel;
 
+    // TODO(#364): Abs uses the shared PS2 floating-point absolute-value instruction.
     fThisVolume = CMaths::Abs(WaterLevelLocation.z - MinLimits.z);
     fThisVolume -= 1.0f - fVolMultiplier;
     if (fThisVolume < 0.0f)
@@ -424,6 +425,8 @@ float cBuoyancy::SimpleSumBuoyancyData(CVector &WaterLevelLocation, tWaterLevel 
 cBuoyancy::~cBuoyancy()
 {
 }
+
+#pragma pop
 
 bool cBuoyancy::ProcessBuoyancyBoat(CVehicle *pVehicle, float fBouyConst, CVector *pCentreOfBuoyancy,
                                     CVector *pBuoyancyForce, bool bCollidingWithMap)
