@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddRemap__17CVehicleModelInfoFs
 - AddUpgradeLink__Q217CVehicleModelInfo18CLinkedUpgradeListFss
+- AddVehicleRemapTxd__FPCci
 - AddWheelUpgrade__17CVehicleModelInfoFii
 - ChooseComponent__17CVehicleModelInfoFv
 - ChooseSecondComponent__17CVehicleModelInfoFv
