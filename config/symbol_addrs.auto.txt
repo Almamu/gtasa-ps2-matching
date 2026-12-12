@@ -3540,6 +3540,7 @@ Render__6CGlassFv = 0x0031F9F0; // type:func
 RenderGlassPane__FP17CFallingGlassPanei = 0x0031FBB0; // type:func
 GeneratePanesForWindow__6CGlassFUi7CVector7CVector7CVector7CVector7CVectorfbbib = 0x003203C0; // type:func
 AskForObjectToBeRenderedInGlass__6CGlassFP7CEntity = 0x00320D30; // type:func
+CalcAlphaWithNormal__6CGlassFP7CVector = 0x00320D70; // type:func
 SetGlassHighlightRenderState__Fv = 0x00320E50; // type:func
 SetShatteredGlassRenderState__Fv = 0x00320EB0; // type:func
 WindowRespondsToCollision__6CGlassFP7CEntityf7CVector7CVectorb = 0x00320F10; // type:func

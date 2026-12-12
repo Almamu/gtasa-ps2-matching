@@ -171,7 +171,7 @@ glabel RenderGlassPane__FP17CFallingGlassPanei
     /* 21FF9C 0031FE1C 040081E4 */  swc1       $f1, 0x4($a0)
     /* 21FFA0 0031FE20 E440040C */  jal        Normalise__7CVectorFv
     /* 21FFA4 0031FE24 080080E4 */   swc1      $f0, 0x8($a0)
-    /* 21FFA8 0031FE28 5C830C0C */  jal        func_00320D70
+    /* 21FFA8 0031FE28 5C830C0C */  jal        CalcAlphaWithNormal__6CGlassFP7CVector
     /* 21FFAC 0031FE2C F000A427 */   addiu     $a0, $sp, 0xF0
     /* 21FFB0 0031FE30 FF004830 */  andi       $t0, $v0, 0xFF
     /* 21FFB4 0031FE34 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

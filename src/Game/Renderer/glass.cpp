@@ -168,21 +168,17 @@ void CGlass::AskForObjectToBeRenderedInGlass(CEntity *pEntity)
 
 UInt8 CGlass::CalcAlphaWithNormal(CVector *pNormal)
 {
-    CVector LightDir;
-    CVector CamForward;
-    CVector LookDir;
-    float DotProductToSun;
-    float DotProductOnNormal;
+    const CVector &forward = TheCamera.m_cameraMatrix.GetForward();
+    const float forwardX = forward.x;
+    const float forwardY = forward.y;
+    const float forwardZ = forward.z;
+    const float projection = 2.0f * (pNormal->x * forwardX + pNormal->y * forwardY + pNormal->z * forwardZ);
 
-    CamForward = TheCamera.m_cameraMatrix.GetForward();
-    DotProductOnNormal = DotProduct(*pNormal, CamForward);
-    LookDir = CamForward - *pNormal * (2.0f * DotProductOnNormal);
-    LightDir = CVector(0.57f, 0.57f, -0.57f);
-    DotProductToSun = DotProduct(LightDir, LookDir);
-
-    return DotProductToSun * DotProductToSun * DotProductToSun * DotProductToSun * DotProductToSun * DotProductToSun *
-               235.0f +
-           20.0f;
+    const CVector reflected(forwardX - projection * pNormal->x,
+                            forwardY - projection * pNormal->y,
+                            forwardZ - projection * pNormal->z);
+    const float sunDot = DotProduct(reflected, CVector(0.57f, 0.57f, -0.57f));
+    return sunDot * sunDot * sunDot * sunDot * sunDot * sunDot * 235.0f + 20.0f;
 }
 
 void CGlass::RenderHiLightPolys()
