@@ -4,5 +4,6 @@ matched:
 - RpAtomicSetDefaultPipeline
 - RpMaterialSetDefaultPipeline
 - RpWorldSetDefaultSectorPipeline
+- _rpWorldPipeAttach
 - _rpWorldPipelineClose
 - _rpWorldPipelineOpen

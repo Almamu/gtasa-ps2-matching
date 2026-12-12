@@ -39,7 +39,7 @@ extern void *_rpSectorClose(void *instance, RwInt32 offset, RwInt32 size);
 extern void *func_0038A448(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldClose(void *instance, RwInt32 offset, RwInt32 size);
-extern RwBool func_0038ADD8(void);
+extern RwBool _rpWorldObjRegisterExtensions(void);
 extern RwBool func_00396E78(void);
 
 extern RwPluginRegistry worldTKList;
@@ -94,7 +94,7 @@ RwBool RpWorldPluginAttach(void)
         return FALSE;
     }
 
-    if (!func_0038ADD8())
+    if (!_rpWorldObjRegisterExtensions())
     {
         return FALSE;
     }

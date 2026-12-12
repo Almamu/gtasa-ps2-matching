@@ -102,3 +102,8 @@ RwBool _rpWorldPipelineOpen(void)
     _rpWorldPipelineClose();
     return FALSE;
 }
+
+RwBool _rpWorldPipeAttach(void)
+{
+    return TRUE;
+}

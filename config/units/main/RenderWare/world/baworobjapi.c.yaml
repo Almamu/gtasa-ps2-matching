@@ -1,0 +1,17 @@
+src: src/RenderWare/world/baworobjapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rpWorldObjRegisterExtensions
+constants:
+  readGeometryMesh: 0x0038C710
+  readGeometryNative: 0x0038C798
+  readSectorMesh: 0x0038C8A0
+  readWorldSectorNative: 0x0038C808
+  sizeGeometryMesh: 0x0038C758
+  sizeGeometryNative: 0x0038C7C8
+  sizeSectorMesh: 0x0038C8F8
+  sizeWorldSectorNative: 0x0038C838
+  writeGeometryMesh: 0x0038C6E0
+  writeGeometryNative: 0x0038C778
+  writeSectorMesh: 0x0038C858
+  writeWorldSectorNative: 0x0038C7E8
