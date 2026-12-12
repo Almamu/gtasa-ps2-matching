@@ -225,6 +225,9 @@ ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
 
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
+// The CText constructor used by the static initializer for TheText at 0x006586E0.
+__ct__5CTextFv = 0x0018F000; // type:func
+
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
 __ct__12CAudioSphereFv = 0x00582320; // type:func
 // The integer overload forwards its wave parameters to CalculateWavesOnlyForCoordinate.
