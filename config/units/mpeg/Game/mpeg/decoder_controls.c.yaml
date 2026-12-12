@@ -7,10 +7,12 @@ matched:
 - _sceMpegSetBrokenLink
 - _sceMpegSetPtm
 - sceMpegClearRefBuff
+- sceMpegDelete
 - sceMpegGetDecodeMode
 - sceMpegGetPicture
 - sceMpegGetPictureAbort
 - sceMpegGetPictureRAW8xy
+- sceMpegIsEnd
 - sceMpegIsRefBuffEmpty
 - sceMpegResetDefaultPtsGap
 - sceMpegSetBuffType

@@ -36,7 +36,7 @@ extern "C" MpegCallback func_00898950(MpegDecoder *, int, int, MpegCallback, voi
 extern "C" void viBufBeginPut(VideoInputBuffer *, unsigned char **, int *, unsigned char **, int *);
 extern "C" void viBufEndPut(VideoInputBuffer *, int);
 extern "C" int viBufDelete(VideoInputBuffer *);
-extern "C" int func_00894310(MpegDecoder *);
+extern "C" int sceMpegDelete(MpegDecoder *);
 
 extern "C" int videoDecSetStream(VideoDecoder *decoder, int type, int channel, MpegCallback callback, void *data)
 {
@@ -63,7 +63,7 @@ extern "C" void videoDecReset(VideoDecoder *decoder)
 extern "C" int videoDecDelete(VideoDecoder *decoder)
 {
     viBufDelete(&decoder->input);
-    func_00894310(&decoder->mpeg);
+    sceMpegDelete(&decoder->mpeg);
     return 1;
 }
 

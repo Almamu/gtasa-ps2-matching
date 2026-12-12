@@ -21,7 +21,7 @@ typedef struct MpegDmaEnvironment
 
 typedef struct MpegDecoderState
 {
-    char unknown0[0x04];
+    int endOfStream;
     int referenceCount;
     char unknown08[0x60];
     MpegDmaEnvironment dmaEnvironment;
@@ -204,5 +204,15 @@ int _sceMpegDefaultStopDMA(sceMpeg *mpeg, void *callbackData, void *context)
 int _sceMpegDefaultRestartDMA(sceMpeg *mpeg, void *callbackData, void *context)
 {
     sceIpuRestartDMA(&mpeg->sys->dmaEnvironment);
+    return 1;
+}
+
+int sceMpegIsEnd(sceMpeg *mpeg)
+{
+    return mpeg->sys->endOfStream;
+}
+
+int sceMpegDelete(sceMpeg *mpeg)
+{
     return 1;
 }

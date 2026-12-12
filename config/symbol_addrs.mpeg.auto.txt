@@ -16,7 +16,6 @@ func_0088DE58 = 0x0088DE58; // type:func
 func_008935E8 = 0x008935E8; // type:func
 func_008936B8 = 0x008936B8; // type:func
 func_00893AB8 = 0x00893AB8; // type:func
-func_00894310 = 0x00894310; // type:func
 sceMpegGetPicture = 0x00894358; // type:func
 sceMpegGetPictureAbort = 0x008943E8; // type:func
 sceMpegReset = 0x008943F8; // type:func
