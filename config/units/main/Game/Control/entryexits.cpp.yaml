@@ -9,6 +9,7 @@ matched:
 - EnableBurglaryHouses__17CEntryExitManagerFb
 - FindNearestDoor__17CEntryExitManagerFRC10CEntryExitf
 - FindNearestEntryExit__17CEntryExitManagerFRC9CVector2Dfi
+- FindValidTeleportPoint__10CEntryExitFR7CVector
 - GenerateAmbientPeds__10CEntryExitFRC7CVector
 - GetEntryExitToDisplayNameOf__10CEntryExitFv
 - GetJustIndex__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
