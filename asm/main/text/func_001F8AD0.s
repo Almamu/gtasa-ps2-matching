@@ -755,9 +755,9 @@ glabel func_001F8AD0
     /* F977C 001F95FC 00000000 */   nop
     /* F9780 001F9600 9056120C */  jal        Init__10CPedGroupsFv
     /* F9784 001F9604 00000000 */   nop
-    /* F9788 001F9608 EC790F0C */  jal        func_003DE7B0
+    /* F9788 001F9608 EC790F0C */  jal        Init__24CInformFriendsEventQueueFv
     /* F978C 001F960C 00000000 */   nop
-    /* F9790 001F9610 F87A0F0C */  jal        func_003DEBE0
+    /* F9790 001F9610 F87A0F0C */  jal        Init__22CInformGroupEventQueueFv
     /* F9794 001F9614 00000000 */   nop
     /* F9798 001F9618 1813838F */  lw         $v1, %gp_rel(m_pPedDecisionTypes__19CDecisionMakerTypes)($gp)
     /* F979C 001F961C 92006014 */  bnez       $v1, .L001F9868

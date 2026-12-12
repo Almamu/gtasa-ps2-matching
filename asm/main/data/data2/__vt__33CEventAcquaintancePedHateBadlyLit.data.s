@@ -14,7 +14,7 @@ dlabel __vt__33CEventAcquaintancePedHateBadlyLit
     /* 561ED0 00661D50 104C4800 */ .word GetEventPriority__33CEventAcquaintancePedHateBadlyLitCFv
     /* 561ED4 00661D54 A0F91900 */ .word GetLifeTime__21CEventAcquaintancePedCFv
     /* 561ED8 00661D58 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 561EDC 00661D5C 40773E00 */ .word func_003E7740
+    /* 561EDC 00661D5C 40773E00 */ .word AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed
     /* 561EE0 00661D60 40753E00 */ .word AffectsPedGroup__21CEventAcquaintancePedCFP9CPedGroup
     /* 561EE4 00661D64 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 561EE8 00661D68 C0F31300 */ .word nullsub_479__Fv
