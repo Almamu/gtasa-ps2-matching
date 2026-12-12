@@ -81,7 +81,7 @@ glabel RequestModelStream__10CStreamingFi
   .L002C3658:
     /* 1C37D8 002C3658 740D848F */  lw         $a0, %gp_rel(D_0066BF64)($gp)
     /* 1C37DC 002C365C 8000023C */  lui        $v0, %hi(D_007FE970)
-    /* 1C37E0 002C3660 F80C858F */  lw         $a1, %gp_rel(D_0066BEE8)($gp)
+    /* 1C37E0 002C3660 F80C858F */  lw         $a1, %gp_rel(ms_interiorImageOffsets__10CStreaming)($gp)
     /* 1C37E4 002C3664 70E94224 */  addiu      $v0, $v0, %lo(D_007FE970)
     /* 1C37E8 002C3668 C0180400 */  sll        $v1, $a0, 3
     /* 1C37EC 002C366C 21186400 */  addu       $v1, $v1, $a0

@@ -357,7 +357,7 @@ glabel Init__10CStreamingFv
     /* 6B4C 008944CC A0BD8424 */  addiu      $a0, $a0, %lo(gModelInfoAccelerator)
     /* 6B50 008944D0 748D140C */  jal        Begin__21CModelInfoAcceleratorFPc
     /* 6B54 008944D4 4078A524 */   addiu     $a1, $a1, %lo(D_00897840)
-    /* 6B58 008944D8 6851220C */  jal        func_008945A0
+    /* 6B58 008944D8 6851220C */  jal        LoadCdDirectory__10CStreamingFv
     /* 6B5C 008944DC 00000000 */   nop
     /* 6B60 008944E0 8700043C */  lui        $a0, %hi(gModelInfoAccelerator)
     /* 6B64 008944E4 8900053C */  lui        $a1, %hi(D_00897860)

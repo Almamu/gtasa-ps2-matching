@@ -13,6 +13,8 @@ matched:
 - LoadAudioZone__11CFileLoaderFPCc
 - LoadCarGenerator__11CFileLoaderFPCci
 - LoadCarPathNode__11CFileLoaderFPCciib
+- LoadCdDirectory__10CStreamingFPCci
+- LoadCdDirectory__10CStreamingFv
 - LoadClumpFile__11CFileLoaderFPCc
 - LoadClumpObject__11CFileLoaderFPCc
 - LoadCollisionFileFirstTime__11CFileLoaderFPUcUiUc
@@ -75,6 +77,10 @@ constants:
   LoadAudioZone__11CFileLoaderFPCc+0x94: 0x00896E40
   LoadCarGenerator__11CFileLoaderFPCci+0x34: 0x00896D40
   LoadCarPathNode__11CFileLoaderFPCciib+0x3c: 0x00896880
+  LoadCdDirectory__10CStreamingFv+0x18: 0x00897880
+  LoadCdDirectory__10CStreamingFv+0x5c: 0x008978A0
+  LoadCdDirectory__10CStreamingFv+0xac: 0x008978C0
+  LoadCdDirectory__10CStreamingFv+0xd0: 0x008978E0
   LoadClumpObject__11CFileLoaderFPCc+0x4: 0x00896738
   LoadCollisionFile__11CFileLoaderFPCcUc+0x80: 0x0089BC80
   LoadCullZone__11CFileLoaderFPCc+0x4: 0x00896DA0
@@ -289,6 +295,16 @@ shared:
   Initialise__11CObjectDataFPcb+0x94: 0x0066A9B8
   Initialise__11CObjectDataFPcb+0x674: 0x0066A9BC
   LoadAnimatedClumpObject__11CFileLoaderFPCc+0x1e8: 0x0066A8F8
+  LoadCdDirectory__10CStreamingFPCci+0x20: 0x0066AA90
+  LoadCdDirectory__10CStreamingFPCci+0xf4: 0x0066AA94
+  LoadCdDirectory__10CStreamingFPCci+0x154: 0x0066AA98
+  LoadCdDirectory__10CStreamingFPCci+0x1bc: 0x0066AA9C
+  LoadCdDirectory__10CStreamingFPCci+0x214: 0x0066AAA0
+  LoadCdDirectory__10CStreamingFPCci+0x26c: 0x0066AAA4
+  LoadCdDirectory__10CStreamingFPCci+0x280: 0x0066AAA8
+  LoadCdDirectory__10CStreamingFPCci+0x2a4: 0x0066AAAC
+  LoadCdDirectory__10CStreamingFPCci+0x2dc: 0x0066AAB0
+  LoadCdDirectory__10CStreamingFPCci+0x314: 0x0066AAB4
   LoadCollisionFile__11CFileLoaderFPCcUc+0x38: 0x0066A9B4
   LoadLevel__11CFileLoaderFPCc+0x48: 0x0066A8C0
   LoadLevel__11CFileLoaderFPCc+0x6c: 0x0066A8C8

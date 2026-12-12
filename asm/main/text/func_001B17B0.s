@@ -13,7 +13,7 @@ glabel func_001B17B0
     /* B1930 001B17B0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* B1934 001B17B4 1000BFFF */  sd         $ra, 0x10($sp)
     /* B1938 001B17B8 0000B07F */  sq         $s0, 0x0($sp)
-    /* B193C 001B17BC FCB9080C */  jal        func_0022E7F0
+    /* B193C 001B17BC FCB9080C */  jal        CreateRwObject__7CEntityFv
     /* B1940 001B17C0 2D808000 */   daddu     $s0, $a0, $zero
     /* B1944 001B17C4 1800038E */  lw         $v1, 0x18($s0)
     /* B1948 001B17C8 1000BFDF */  ld         $ra, 0x10($sp)

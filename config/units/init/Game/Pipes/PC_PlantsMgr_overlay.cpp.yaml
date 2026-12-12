@@ -1,7 +1,12 @@
 src: src/Game/Pipes/PC_PlantsMgr_overlay.cpp
 matched:
 - AllocSurfProperties__17CPlantSurfPropMgrFUsUc
+- CreateGrassAtomicPipeline__FP10RxPipeline
+- CreateGrassPipelines__Fv
+- Initialise__14CGrassRendererFv
 - Initialise__17CPlantSurfPropMgrFv
+- LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc
 - ReloadConfig__9CPlantMgrFv
 constants:
   Initialise__17CPlantSurfPropMgrFv+0x144: 0x008A2C70
+  LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc+0x9c: 0x008A2B30

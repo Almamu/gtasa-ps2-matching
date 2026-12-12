@@ -322,6 +322,8 @@ void WaterCreatureManager_c::Exit()
     m_waterCreaturePool.RemoveAll();
 }
 
+#pragma push
+#pragma inline_depth(6)  // The retail update inlines both camera frustum tests.
 void WaterCreatureManager_c::Update(float deltaTime)
 {
     if (FindPlayerPed(0)->GetPlayerData()->m_waterCoverPerc > WATER_CREATURE_MIN_WATER_COVER)
@@ -340,7 +342,9 @@ void WaterCreatureManager_c::Update(float deltaTime)
             creaturePos *= CGeneral::GetRandomNumberInRange(WATER_CREATURE_ADD_MIN_DIST, WATER_CREATURE_ADD_MAX_DIST);
             creaturePos += TheCamera.GetPosition();
 
-            if (!TheCamera.IsSphereVisible(creaturePos, 3.0f))
+            // TODO(#548): The standard and mirror checks use the shared VU0 point transform.
+            const bool isVisible = TheCamera.IsSphereVisible(creaturePos, 3.0f);
+            if (!isVisible)
             {
                 float waterDepth, waterZ;
 
@@ -418,6 +422,7 @@ int32 WaterCreatureManager_c::GetRandomWaterCreatureId()
     return WC_DOLPHIN;
 }
 
+#pragma pop
 bool8 WaterCreatureManager_c::CanAddWaterCreatureAtPos(int32 id, CVector pos)
 {
     WaterCreatureInfo_t creatureInfo = ms_waterCreatureInfos[id];

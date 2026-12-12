@@ -12,21 +12,21 @@ nonmatching func_00659280, 0x1A8
 glabel func_00659280
     /* 559400 00659280 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 559404 00659284 7300043C */  lui        $a0, %hi(D_00728284)
-    /* 559408 00659288 2900053C */  lui        $a1, %hi(func_0028C6C0)
+    /* 559408 00659288 2900053C */  lui        $a1, %hi(__ct__16CAtomicModelInfoFv)
     /* 55940C 0065928C 2900063C */  lui        $a2, %hi(__dt__16CAtomicModelInfoFv)
     /* 559410 00659290 0000BFFF */  sd         $ra, 0x0($sp)
     /* 559414 00659294 84828424 */  addiu      $a0, $a0, %lo(D_00728284)
-    /* 559418 00659298 C0C6A524 */  addiu      $a1, $a1, %lo(func_0028C6C0)
+    /* 559418 00659298 C0C6A524 */  addiu      $a1, $a1, %lo(__ct__16CAtomicModelInfoFv)
     /* 55941C 0065929C 60C6C624 */  addiu      $a2, $a2, %lo(__dt__16CAtomicModelInfoFv)
     /* 559420 006592A0 20000724 */  addiu      $a3, $zero, 0x20
     /* 559424 006592A4 1859150C */  jal        __construct_array
     /* 559428 006592A8 9C360824 */   addiu     $t0, $zero, 0x369C
     /* 55942C 006592AC 7900043C */  lui        $a0, %hi(D_00795614)
-    /* 559430 006592B0 2900053C */  lui        $a1, %hi(func_0028C620)
+    /* 559430 006592B0 2900053C */  lui        $a1, %hi(__ct__22CDamageAtomicModelInfoFv)
     /* 559434 006592B4 2900063C */  lui        $a2, %hi(__dt__22CDamageAtomicModelInfoFv)
     /* 559438 006592B8 7300013C */  lui        $at, %hi(D_00728280)
     /* 55943C 006592BC 14568424 */  addiu      $a0, $a0, %lo(D_00795614)
-    /* 559440 006592C0 20C6A524 */  addiu      $a1, $a1, %lo(func_0028C620)
+    /* 559440 006592C0 20C6A524 */  addiu      $a1, $a1, %lo(__ct__22CDamageAtomicModelInfoFv)
     /* 559444 006592C4 B0C5C624 */  addiu      $a2, $a2, %lo(__dt__22CDamageAtomicModelInfoFv)
     /* 559448 006592C8 24000724 */  addiu      $a3, $zero, 0x24
     /* 55944C 006592CC 46000824 */  addiu      $t0, $zero, 0x46
@@ -66,22 +66,22 @@ glabel func_00659280
     /* 5594D4 00659354 1859150C */  jal        __construct_array
     /* 5594D8 00659358 206020AC */   sw        $zero, %lo(D_00796020)($at)
     /* 5594DC 0065935C 7900043C */  lui        $a0, %hi(D_00797824)
-    /* 5594E0 00659360 2900053C */  lui        $a1, %hi(func_0028C310)
+    /* 5594E0 00659360 2900053C */  lui        $a1, %hi(__ct__16CWeaponModelInfoFv)
     /* 5594E4 00659364 2900063C */  lui        $a2, %hi(__dt__16CWeaponModelInfoFv)
     /* 5594E8 00659368 7900013C */  lui        $at, %hi(D_007977F0)
     /* 5594EC 0065936C 24788424 */  addiu      $a0, $a0, %lo(D_00797824)
-    /* 5594F0 00659370 10C3A524 */  addiu      $a1, $a1, %lo(func_0028C310)
+    /* 5594F0 00659370 10C3A524 */  addiu      $a1, $a1, %lo(__ct__16CWeaponModelInfoFv)
     /* 5594F4 00659374 A0C2C624 */  addiu      $a2, $a2, %lo(__dt__16CWeaponModelInfoFv)
     /* 5594F8 00659378 28000724 */  addiu      $a3, $zero, 0x28
     /* 5594FC 0065937C 33000824 */  addiu      $t0, $zero, 0x33
     /* 559500 00659380 1859150C */  jal        __construct_array
     /* 559504 00659384 F07720AC */   sw        $zero, %lo(D_007977F0)($at)
     /* 559508 00659388 7A00043C */  lui        $a0, %hi(D_00798024)
-    /* 55950C 0065938C 2900053C */  lui        $a1, %hi(func_0028C260)
+    /* 55950C 0065938C 2900053C */  lui        $a1, %hi(__ct__15CClumpModelInfoFv)
     /* 559510 00659390 2900063C */  lui        $a2, %hi(__dt__15CClumpModelInfoFv)
     /* 559514 00659394 7900013C */  lui        $at, %hi(D_00797820)
     /* 559518 00659398 24808424 */  addiu      $a0, $a0, %lo(D_00798024)
-    /* 55951C 0065939C 60C2A524 */  addiu      $a1, $a1, %lo(func_0028C260)
+    /* 55951C 0065939C 60C2A524 */  addiu      $a1, $a1, %lo(__ct__15CClumpModelInfoFv)
     /* 559520 006593A0 00B5C624 */  addiu      $a2, $a2, %lo(__dt__15CClumpModelInfoFv)
     /* 559524 006593A4 24000724 */  addiu      $a3, $zero, 0x24
     /* 559528 006593A8 5C000824 */  addiu      $t0, $zero, 0x5C
