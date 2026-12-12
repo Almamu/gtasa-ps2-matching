@@ -13,6 +13,7 @@ matched:
 - GetFirstFreeSlot__14BreakManager_cFv
 - Init__13BreakObject_cFP7CObjectP5RwV3dfi
 - Init__14BreakManager_cFv
+- Render__13BreakObject_cFUc
 - Render__14BreakManager_cFUc
 - ResetAll__14BreakManager_cFv
 - SetGroupData__13BreakObject_cFP11RwMatrixTagP5RwV3df
