@@ -93,7 +93,11 @@ public:
 
     static bool IsActive() { return m_bActive; }
     static void LoadSplashes();  // the PS2's has no splash id (0x592648 passes none)
+#ifdef GTA_PS2
+    static void Init(bool bLegalScreen);
+#else
     static void Init(bool bLegalScreen, bool dont_reload);
+#endif
     static void Shutdown(bool bForce);
     static void Pause();
     static void Continue();

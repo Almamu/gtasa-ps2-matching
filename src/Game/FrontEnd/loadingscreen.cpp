@@ -365,7 +365,11 @@ int LoadingScreenVBlankHandler(int)
 }
 
 // The PS2's starts the loading screen's thread, a priority under the main thread's (0x592530)
+#ifdef GTA_PS2
+void CLoadingScreen::Init(bool bLegalScreen)
+#else
 void CLoadingScreen::Init(bool bLegalScreen, bool dont_reload)
+#endif
 {
     if (!m_bActive)
     {

@@ -4,7 +4,7 @@ matched:
 - Continue__14CLoadingScreenFv
 - DisplayNextSplash__14CLoadingScreenFv
 - GetClockTime__14CLoadingScreenFb
-- Init__14CLoadingScreenFbb
+- Init__14CLoadingScreenFb
 - LoadSplashes__14CLoadingScreenFv
 - LoadingScreenThread__FPv
 - LoadingScreenVBlankHandler__Fi
