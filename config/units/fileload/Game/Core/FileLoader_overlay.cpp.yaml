@@ -26,6 +26,7 @@ matched:
 - LoadPedObject__11CFileLoaderFPCc
 - LoadPedPathNode__11CFileLoaderFPCcii
 - LoadPickup__11CFileLoaderFPCc
+- LoadStuntJump__11CFileLoaderFPCc
 - LoadTXDParent__11CFileLoaderFPCc
 - LoadTexDictionary__11CFileLoaderFPCc
 - LoadTimeCyclesModifier__11CFileLoaderFPCc
@@ -113,6 +114,7 @@ constants:
   LoadPedPathNode__11CFileLoaderFPCcii+0x34: 0x00896850
   LoadPickup__11CFileLoaderFPCc+0x4: 0x00896D68
   LoadPickup__11CFileLoaderFPCc+0x58: 0x00897BA0
+  LoadStuntJump__11CFileLoaderFPCc+0x4: 0x00896D10
   LoadTimeCyclesModifier__11CFileLoaderFPCc+0x4: 0x00896CE0
   LoadTimeObject__11CFileLoaderFPCc+0x4: 0x00896690
   LoadTimeObject__11CFileLoaderFPCc+0x68: 0x008966A8
