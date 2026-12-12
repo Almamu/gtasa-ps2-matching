@@ -50,6 +50,7 @@ matched:
 - PedCanBeTargettedVehicleWise__10CPlayerPedFP4CPed
 - PickWeaponAllowedFor2Player__10CPlayerPedFv
 - ProcessAnimGroups__10CPlayerPedFv
+- ProcessGroupBehaviour__10CPlayerPedFP4CPad
 - ProcessWeaponSwitch__10CPlayerPedFP4CPad
 - ReactivatePlayerPed__10CPlayerPedFi
 - RemovePlayerPed__10CPlayerPedFi

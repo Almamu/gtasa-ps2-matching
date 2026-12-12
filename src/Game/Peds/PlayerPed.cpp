@@ -2206,7 +2206,8 @@ CPed *CPlayerPed::FindPedToAttack()
 
 void CPlayerPed::ProcessGroupBehaviour(CPad *pPad)
 {
-    CEntity *pTargetEnt = GetWeaponLockOnTarget();
+    // The PS2 counts frames held on the D-pad and disbands at 30 (0x001A6654, 0x001A678C).
+    const int32 disbandHoldFrames = 30;
 
     // ME (#3296): libGTASA's bIsMember, bHasGangMember, NumInGroup, nCurMember and pPed are mobile's group-member loop
     // (Android's text), which PC's group controls, driven by the press time alone, don't have (spl, rvn, 2026-11-21)
@@ -2214,20 +2215,22 @@ void CPlayerPed::ProcessGroupBehaviour(CPad *pPad)
     {
         if (pPad->GetGroupControlForward())
         {
-            GetPlayerData()->m_DPadUpPressedInMilliseconds += CTimer::GetTimeElapsedInMillisecondsNonClipped();
-            if (GetPlayerData()->m_DPadUpPressedInMilliseconds == PLAYER_GROUP_DISBAND_HOLD_TIME &&
+            GetPlayerData()->m_DPadUpPressedInMilliseconds++;
+            if (GetPlayerData()->m_DPadUpPressedInMilliseconds == disbandHoldFrames &&
                 !GetPlayerData()->m_GroupStuffDisabled)
                 DisbandPlayerGroup();
         }
         else
         {
-            if (GetPlayerData()->m_DPadUpPressedInMilliseconds != 0 &&
-                GetPlayerData()->m_DPadUpPressedInMilliseconds < PLAYER_GROUP_DISBAND_HOLD_TIME)
+            const CPlayerPedData *pData = GetPlayerData();
+            UInt8 heldFrames = pData->m_DPadUpPressedInMilliseconds;
+            if (heldFrames && heldFrames < disbandHoldFrames)
             {
+                CEntity *pTargetEnt = GetWeaponLockOnTarget();
                 if (pTargetEnt && pTargetEnt->GetIsTypePed() &&
                     (((CPed *)pTargetEnt)->GetPedType() == PEDTYPE_GANG2 || CCheat::IsRecruitCheatActive()))
                 {
-                    if (!GetPlayerData()->m_GroupStuffDisabled)
+                    if (!pData->m_GroupStuffDisabled)
                         MakeThisPedJoinOurGroup();
                 }
                 else
@@ -2244,15 +2247,16 @@ void CPlayerPed::ProcessGroupBehaviour(CPad *pPad)
     {
         if (pPad->GetGroupControlBack())
         {
-            GetPlayerData()->m_DPadDownPressedInMilliseconds += CTimer::GetTimeElapsedInMillisecondsNonClipped();
-            if (GetPlayerData()->m_DPadDownPressedInMilliseconds >= PLAYER_GROUP_DISBAND_HOLD_TIME)
+            GetPlayerData()->m_DPadDownPressedInMilliseconds++;
+            if (GetPlayerData()->m_DPadDownPressedInMilliseconds == disbandHoldFrames)
                 DisbandPlayerGroup();
         }
         else
         {
-            if (GetPlayerData()->m_DPadDownPressedInMilliseconds != 0 &&
-                GetPlayerData()->m_DPadDownPressedInMilliseconds < PLAYER_GROUP_DISBAND_HOLD_TIME)
+            UInt8 heldFrames = GetPlayerData()->m_DPadDownPressedInMilliseconds;
+            if (heldFrames && heldFrames < disbandHoldFrames)
             {
+                CEntity *pTargetEnt = GetWeaponLockOnTarget();
                 if (pTargetEnt && pTargetEnt->GetIsTypePed() && ((CPed *)pTargetEnt)->GetPedType() == PEDTYPE_GANG2)
                     MakeThisPedJoinOurGroup();
                 else
