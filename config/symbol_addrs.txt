@@ -584,3 +584,8 @@ CreateDebugFont__Fv = 0x00110480; // type:func
 RxPS2AllDefaultAtomicSetup = 0x00392368; // type:func (invented name)
 RegisterPS2Pipeline = 0x003C1838; // type:func (invented name)
 GetPS2Pipeline = 0x003C1888; // type:func (invented name)
+
+// PS2 day/night environment-map pipeline callback table at 0x008A31F0
+BuildingDNEnvMapInstanceTest__FP16RxPS2AllPipeData = 0x00529D20; // type:func (invented name)
+BuildingDNEnvMapPostMesh__FP16RxPS2AllPipeData = 0x00529D30; // type:func (invented name)
+BuildingDNEnvMapInstance__FP16RxPS2AllPipeData = 0x00529D50; // type:func (invented name)
