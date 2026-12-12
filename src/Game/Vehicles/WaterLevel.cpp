@@ -43,6 +43,37 @@ extern "C"
 }
 
 CWaterVertex CWaterLevel::m_aVertices[NUM_WATER_VERTICES];
+
+// PS2 water render queue at 0x0069D890. The entry and field names are inferred.
+struct CWaterRenderEntry
+{
+    Int16 Type;
+    Int16 Next;
+    Int32 X1;
+    Int32 X2;
+    Int32 X3;
+    Int32 Y1;
+    Int32 Y2;
+    Int32 Y3;
+    CRenPar P1;
+    CRenPar P2;
+    CRenPar P3;
+    CRenPar P4;
+};
+
+enum
+{
+    WATER_RENDER_FLAT_TRIANGLE,
+    WATER_RENDER_DETAILED_RECTANGLE,
+    WATER_RENDER_DETAILED_TRIANGLE,
+    NUM_WATER_RENDER_TYPES,
+    MAX_WATER_RENDER_ENTRIES = 40,
+};
+
+CWaterRenderEntry WaterRenderEntries[MAX_WATER_RENDER_ENTRIES];
+Int32 NumWaterRenderEntries;
+Int16 WaterRenderListHeads[NUM_WATER_RENDER_TYPES];
+
 bool CWaterLevel::m_bWaterFog = true;
 bool CWaterLevel::m_bWaterFogScript = true;
 Int32 CWaterLevel::m_WaterFogHourOfDayStart = 4;
@@ -2664,6 +2695,87 @@ void CWaterLevel::FindNearestWaterAndItsFlow()
 
     TheCamera.DistanceToWater = NearestDistFoundIgnoringFlatWater;
     TheCamera.HeightOfNearestWater = HeightOfNearestWaterIgnoringFlatWater;
+}
+
+// The PS2 groups queued water surfaces by render type. Each entry links to the previous head (0x00188E00).
+void QueueWaterRenderEntry(Int16 Type, Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
+                           Int32 X3, Int32 Y3, CRenPar P3, CRenPar P4)
+{
+    if (NumWaterRenderEntries < MAX_WATER_RENDER_ENTRIES)
+    {
+        WaterRenderEntries[NumWaterRenderEntries].Type = Type;
+        WaterRenderEntries[NumWaterRenderEntries].X1 = X1;
+        WaterRenderEntries[NumWaterRenderEntries].X2 = X2;
+        WaterRenderEntries[NumWaterRenderEntries].X3 = X3;
+        WaterRenderEntries[NumWaterRenderEntries].Y1 = Y1;
+        WaterRenderEntries[NumWaterRenderEntries].Y2 = Y2;
+        WaterRenderEntries[NumWaterRenderEntries].Y3 = Y3;
+        WaterRenderEntries[NumWaterRenderEntries].P1 = P1;
+        WaterRenderEntries[NumWaterRenderEntries].P2 = P2;
+        WaterRenderEntries[NumWaterRenderEntries].P3 = P3;
+        WaterRenderEntries[NumWaterRenderEntries].P4 = P4;
+        WaterRenderEntries[NumWaterRenderEntries].Next = WaterRenderListHeads[Type];
+        WaterRenderListHeads[Type] = NumWaterRenderEntries;
+        ++NumWaterRenderEntries;
+    }
+}
+
+// The PS2 queue uses one renderer per surface type. Renderer names are inferred.
+void RenderQueuedFlatWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
+                                   Int32 X3, Int32 Y3, CRenPar P3, Int32 Layer);
+void RenderQueuedDetailedWaterRectangle(Int32 X1, Int32 X2, Int32 Y1, Int32 Y2, CRenPar P1, CRenPar P2,
+                                        CRenPar P3, CRenPar P4, Int32 Layer, Int32, Int32, Int32, Int32);
+void RenderQueuedDetailedWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
+                                       Int32 X3, Int32 Y3, CRenPar P3, Int32 Layer, Int32, Int32, Int32);
+
+// Both texture layers are submitted before advancing to the next entry (0x00189080).
+void RenderQueuedWater()
+{
+    for (Int32 Type = 0; Type < NUM_WATER_RENDER_TYPES; ++Type)
+    {
+        for (Int16 Index = WaterRenderListHeads[Type]; Index >= 0; Index = WaterRenderEntries[Index].Next)
+        {
+            switch (Type)
+            {
+            case WATER_RENDER_DETAILED_TRIANGLE:
+                RenderQueuedDetailedWaterTriangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].Y1,
+                                                  WaterRenderEntries[Index].P1, WaterRenderEntries[Index].X2,
+                                                  WaterRenderEntries[Index].Y2, WaterRenderEntries[Index].P2,
+                                                  WaterRenderEntries[Index].X3, WaterRenderEntries[Index].Y3,
+                                                  WaterRenderEntries[Index].P3, WATERLAYER_MAIN, 0, 0, 0);
+                RenderQueuedDetailedWaterTriangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].Y1,
+                                                  WaterRenderEntries[Index].P1, WaterRenderEntries[Index].X2,
+                                                  WaterRenderEntries[Index].Y2, WaterRenderEntries[Index].P2,
+                                                  WaterRenderEntries[Index].X3, WaterRenderEntries[Index].Y3,
+                                                  WaterRenderEntries[Index].P3, WATERLAYER_SECOND, 0, 0, 0);
+                break;
+            case WATER_RENDER_FLAT_TRIANGLE:
+                RenderQueuedFlatWaterTriangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].Y1,
+                                              WaterRenderEntries[Index].P1, WaterRenderEntries[Index].X2,
+                                              WaterRenderEntries[Index].Y2, WaterRenderEntries[Index].P2,
+                                              WaterRenderEntries[Index].X3, WaterRenderEntries[Index].Y3,
+                                              WaterRenderEntries[Index].P3, WATERLAYER_MAIN);
+                RenderQueuedFlatWaterTriangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].Y1,
+                                              WaterRenderEntries[Index].P1, WaterRenderEntries[Index].X2,
+                                              WaterRenderEntries[Index].Y2, WaterRenderEntries[Index].P2,
+                                              WaterRenderEntries[Index].X3, WaterRenderEntries[Index].Y3,
+                                              WaterRenderEntries[Index].P3, WATERLAYER_SECOND);
+                break;
+            case WATER_RENDER_DETAILED_RECTANGLE:
+                RenderQueuedDetailedWaterRectangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].X2,
+                                                   WaterRenderEntries[Index].Y1, WaterRenderEntries[Index].Y2,
+                                                   WaterRenderEntries[Index].P1, WaterRenderEntries[Index].P2,
+                                                   WaterRenderEntries[Index].P3, WaterRenderEntries[Index].P4,
+                                                   WATERLAYER_MAIN, 0, 0, 0, 0);
+                RenderQueuedDetailedWaterRectangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].X2,
+                                                   WaterRenderEntries[Index].Y1, WaterRenderEntries[Index].Y2,
+                                                   WaterRenderEntries[Index].P1, WaterRenderEntries[Index].P2,
+                                                   WaterRenderEntries[Index].P3, WaterRenderEntries[Index].P4,
+                                                   WATERLAYER_SECOND, 0, 0, 0, 0);
+                break;
+            }
+        }
+    }
 }
 
 void CWaterLevel::RenderTransparentWater()

@@ -18,7 +18,9 @@ matched:
 - HandleBeachToysStuff__11CWaterLevelFv
 - MarkQuadsAndPolysToBeRendered__11CWaterLevelFiib
 - PreRenderWater__11CWaterLevelFv
+- QueueWaterRenderEntry__Fsii7CRenParii7CRenParii7CRenPar7CRenPar
 - RenderFlatWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
+- RenderQueuedWater__Fv
 - RenderWaterFog__11CWaterLevelFv
 - RenderWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
 - ScanThroughBlocks__11CWaterLevelFv
@@ -32,6 +34,8 @@ matched:
 - TestQuadToGetWaterLevel__11CWaterLevelFP10CWaterQuadfffPfPfPf
 - TestTriangleToGetWaterLevel__11CWaterLevelFP14CWaterTrianglefffPfPfPf
 - WaterLevelInitialise__11CWaterLevelFv
+- __ct__12CWaterVertexFv
+- __ct__17CWaterRenderEntryFv
 constants:
   CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy+0x6c: 0x0064BDE0
   CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy+0xd4: 0x0064BDC0

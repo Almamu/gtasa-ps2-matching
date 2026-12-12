@@ -16,6 +16,15 @@ __ct__13CStoredShadowFv = 0x0011D0D0; // type:func
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 InitialisePlatform__Fv = 0x00245820; // type:func
+
+// CWaterLevel startup constructs the render queue and water vertex arrays.
+__ct__17CWaterRenderEntryFv = 0x0018AE70; // type:func (invented name)
+__ct__12CWaterVertexFv = 0x0018AE80; // type:func
+QueueWaterRenderEntry__Fsii7CRenParii7CRenParii7CRenPar7CRenPar = 0x00188E00; // type:func (invented name)
+RenderQueuedWater__Fv = 0x00189080; // type:func (invented name)
+RenderQueuedDetailedWaterTriangle__Fii7CRenParii7CRenParii7CRenPariiii = 0x00184550; // type:func (invented name)
+RenderQueuedFlatWaterTriangle__Fii7CRenParii7CRenParii7CRenPari = 0x001849D0; // type:func (invented name)
+RenderQueuedDetailedWaterRectangle__Fiiii7CRenPar7CRenPar7CRenPar7CRenPariiiii = 0x00185390; // type:func (invented name)
 AppEventHandler__F7RsEventPv = 0x002473B0; // type:func
 exit = 0x0054BAD0; // type:func
 

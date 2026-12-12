@@ -15,7 +15,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 829D8 00182858 7000BFFF */  sd         $ra, 0x70($sp)
     /* 829DC 0018285C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 829E0 00182860 6000B47F */  sq         $s4, 0x60($sp)
-    /* 829E4 00182864 88028327 */  addiu      $v1, $gp, %gp_rel(D_0066B478)
+    /* 829E4 00182864 88028327 */  addiu      $v1, $gp, %gp_rel(WaterRenderListHeads)
     /* 829E8 00182868 5000B37F */  sq         $s3, 0x50($sp)
     /* 829EC 0018286C 4000B27F */  sq         $s2, 0x40($sp)
     /* 829F0 00182870 3000B17F */  sq         $s1, 0x30($sp)
@@ -25,7 +25,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 82A00 00182880 1400B5E7 */  swc1       $f21, 0x14($sp)
     /* 82A04 00182884 1000B4E7 */  swc1       $f20, 0x10($sp)
     /* 82A08 00182888 05000010 */  b          .L001828A0
-    /* 82A0C 0018288C 800280AF */   sw        $zero, %gp_rel(D_0066B470)($gp)
+    /* 82A0C 0018288C 800280AF */   sw        $zero, %gp_rel(NumWaterRenderEntries)($gp)
   .L00182890:
     /* 82A10 00182890 40100500 */  sll        $v0, $a1, 1
     /* 82A14 00182894 21106200 */  addu       $v0, $v1, $v0
@@ -1167,7 +1167,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 83AEC 0018396C 2A100202 */  slt        $v0, $s0, $v0
     /* 83AF0 00183970 97FF4014 */  bnez       $v0, .L001837D0
     /* 83AF4 00183974 00000000 */   nop
-    /* 83AF8 00183978 2024060C */  jal        func_00189080
+    /* 83AF8 00183978 2024060C */  jal        RenderQueuedWater__Fv
     /* 83AFC 0018397C 00000000 */   nop
     /* 83B00 00183980 EC150F0C */  jal        func_003C57B0
     /* 83B04 00183984 00000000 */   nop
