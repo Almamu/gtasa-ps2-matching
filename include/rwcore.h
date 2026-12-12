@@ -150,8 +150,6 @@ RwTextureCallBackRead RwTextureGetReadCallBack(void);
 extern const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict, RwStream *stream);
 extern RwUInt32 RwRGBAToPixel(RwRGBA *rgbIn, RwInt32 rasterFormat);
 extern RwRGBA *RwRGBASetFromPixel(RwRGBA *rgbOut, RwUInt32 pixelValue, RwInt32 rasterFormat);
-extern RwUInt8 *RwRasterLockPalette(RwRaster *raster, RwInt32 lockMode);
-extern RwRaster *RwRasterUnlockPalette(RwRaster *raster);
 extern RwImage *RwImageMakeMask(RwImage *image);
 extern RwImage *RwImageSetPixels(RwImage *image, RwUInt8 *pixels);
 extern RwImage *RwImageFindRasterFormat(RwImage *ipImage, RwInt32 nRasterType, RwInt32 *npWidth, RwInt32 *npHeight,
@@ -598,6 +596,8 @@ extern RwRaster *RwRasterCreate(RwInt32 width, RwInt32 height, RwInt32 depth, Rw
 extern RwBool RwRasterDestroy(RwRaster *raster);
 extern RwUInt8 *RwRasterLock(RwRaster *raster, RwUInt8 level, RwInt32 lockMode);
 extern RwRaster *RwRasterUnlock(RwRaster *raster);
+extern RwUInt8 *RwRasterLockPalette(RwRaster *raster, RwInt32 lockMode);
+extern RwRaster *RwRasterUnlockPalette(RwRaster *raster);
 extern RwRaster *RwRasterPushContext(RwRaster *raster);
 extern RwRaster *RwRasterPopContext(void);
 extern RwRaster *RwRasterRender(RwRaster *raster, RwInt32 x, RwInt32 y);
