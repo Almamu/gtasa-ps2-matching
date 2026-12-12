@@ -13,10 +13,6 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/uvanim/rp
 
 RpUVAnimMaterialGlobalVars RpUVAnimMaterialGlobals;
 
-extern RwInt32 _rpUVAnimCustomDataFreeListBlockSize;
-extern RwInt32 _rpUVAnimCustomDataFreeListPreallocBlocks;
-extern RwFreeList *_rpUVAnimCustomDataFreeList;
-
 const RwV3d rpUVAnimPivot = {-0.5f, -0.5f, 0.0f};
 const RwV3d rpUVAnimInvPivot = {0.5f, 0.5f, 0.0f};
 
@@ -75,12 +71,6 @@ static RwStream *UVAnimRead(RwStream *stream, RwInt32 binaryLength, void *object
 static RwStream *UVAnimWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
                              RwInt32 sizeInObject);
 static RwInt32 UVAnimSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
-
-void RpUVAnimSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rpUVAnimCustomDataFreeListBlockSize = blockSize;
-    _rpUVAnimCustomDataFreeListPreallocBlocks = numBlocksToPrealloc;
-}
 
 static void *UVAnimDestructor(void *object, RwInt32 offset, RwInt32 size)
 {
@@ -342,42 +332,6 @@ static RwInt32 UVAnimSize(const void *object, RwInt32 offsetInObject, RwInt32 si
     return size;
 }
 
-_rpUVAnimCustomData *_rpUVAnimCustomDataStreamRead(RwStream *stream)
-{
-    _rpUVAnimCustomData *customData =
-        (_rpUVAnimCustomData *)RwFreeListAlloc(_rpUVAnimCustomDataFreeList, rwMEMHINTDUR_EVENT | rwID_UVANIMPLUGIN);
-    if (!customData)
-        return NULL;
-
-    if (!RwStreamRead(stream, customData->name, sizeof(customData->name)))
-        return NULL;
-
-    if (!RwStreamReadInt32(stream, (RwInt32 *)customData->nodeToUVChannelMap, sizeof(customData->nodeToUVChannelMap)))
-        return NULL;
-
-    customData->refCount = 1;
-
-    return customData;
-}
-
-const _rpUVAnimCustomData *_rpUVAnimCustomDataStreamWrite(const _rpUVAnimCustomData *customData, RwStream *stream)
-{
-    if (!RwStreamWrite(stream, customData->name, sizeof(customData->name)))
-        return NULL;
-
-    if (!RwStreamWriteInt32(stream, (const RwInt32 *)customData->nodeToUVChannelMap,
-                            sizeof(customData->nodeToUVChannelMap)))
-        return NULL;
-
-    return customData;
-}
-
-RwUInt32 _rpUVAnimCustomDataStreamGetSize(const _rpUVAnimCustomData *customData)
-{
-    RwUInt32 size = sizeof(customData->name) + sizeof(customData->nodeToUVChannelMap);
-    return size;
-}
-
 static RpUVAnim *_rpUVAnimInit(RpUVAnim *anim, const RwChar *name, RwUInt32 numNodes, RwUInt32 *nodeToUVChannelMap)
 {
     _rpUVAnimCustomData *customData =
@@ -393,24 +347,6 @@ static RpUVAnim *_rpUVAnimInit(RpUVAnim *anim, const RwChar *name, RwUInt32 numN
     anim->customData = customData;
 
     return anim;
-}
-
-static RwBool _rpUVAnimDestruct(RpUVAnim *anim)
-{
-    {
-        _rpUVAnimCustomData *data = (_rpUVAnimCustomData *)anim->customData;
-
-        data->refCount--;
-
-        if (data->refCount == 0)
-        {
-            RwFreeListFree(_rpUVAnimCustomDataFreeList, anim->customData);
-
-            return TRUE;
-        }
-    }
-
-    return FALSE;
 }
 
 RpUVAnim *RpUVAnimCreate(const RwChar *name, RwUInt32 numNodes, RwUInt32 numFrames, RwReal duration,
@@ -436,16 +372,6 @@ RpUVAnim *RpUVAnimCreate(const RwChar *name, RwUInt32 numNodes, RwUInt32 numFram
     }
 
     return NULL;
-}
-
-RwBool RpUVAnimDestroy(RpUVAnim *anim)
-{
-    if (_rpUVAnimDestruct(anim))
-    {
-        RtAnimAnimationDestroy(anim);
-    }
-
-    return TRUE;
 }
 
 RpMaterial *RpMaterialUVAnimApplyUpdate(RpMaterial *material)

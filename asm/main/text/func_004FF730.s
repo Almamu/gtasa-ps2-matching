@@ -40,7 +40,7 @@ glabel func_004FF730
     /* 3FF910 004FF790 0000308E */  lw         $s0, 0x0($s1)
     /* 3FF914 004FF794 06000052 */  beql       $s0, $zero, .L004FF7B0
     /* 3FF918 004FF798 0400308E */   lw        $s0, 0x4($s1)
-    /* 3FF91C 004FF79C C8FC130C */  jal        func_004FF320
+    /* 3FF91C 004FF79C C8FC130C */  jal        RpUVAnimDestroy
     /* 3FF920 004FF7A0 0000048E */   lw        $a0, 0x0($s0)
     /* 3FF924 004FF7A4 6E040F0C */  jal        RtAnimInterpolatorDestroy
     /* 3FF928 004FF7A8 2D200002 */   daddu     $a0, $s0, $zero
@@ -48,7 +48,7 @@ glabel func_004FF730
   .L004FF7B0:
     /* 3FF930 004FF7B0 06000052 */  beql       $s0, $zero, .L004FF7CC
     /* 3FF934 004FF7B4 0800308E */   lw        $s0, 0x8($s1)
-    /* 3FF938 004FF7B8 C8FC130C */  jal        func_004FF320
+    /* 3FF938 004FF7B8 C8FC130C */  jal        RpUVAnimDestroy
     /* 3FF93C 004FF7BC 0000048E */   lw        $a0, 0x0($s0)
     /* 3FF940 004FF7C0 6E040F0C */  jal        RtAnimInterpolatorDestroy
     /* 3FF944 004FF7C4 2D200002 */   daddu     $a0, $s0, $zero
@@ -56,7 +56,7 @@ glabel func_004FF730
   .L004FF7CC:
     /* 3FF94C 004FF7CC 06000052 */  beql       $s0, $zero, .L004FF7E8
     /* 3FF950 004FF7D0 0C00308E */   lw        $s0, 0xC($s1)
-    /* 3FF954 004FF7D4 C8FC130C */  jal        func_004FF320
+    /* 3FF954 004FF7D4 C8FC130C */  jal        RpUVAnimDestroy
     /* 3FF958 004FF7D8 0000048E */   lw        $a0, 0x0($s0)
     /* 3FF95C 004FF7DC 6E040F0C */  jal        RtAnimInterpolatorDestroy
     /* 3FF960 004FF7E0 2D200002 */   daddu     $a0, $s0, $zero
@@ -64,7 +64,7 @@ glabel func_004FF730
   .L004FF7E8:
     /* 3FF968 004FF7E8 06000052 */  beql       $s0, $zero, .L004FF804
     /* 3FF96C 004FF7EC 10005226 */   addiu     $s2, $s2, 0x10
-    /* 3FF970 004FF7F0 C8FC130C */  jal        func_004FF320
+    /* 3FF970 004FF7F0 C8FC130C */  jal        RpUVAnimDestroy
     /* 3FF974 004FF7F4 0000048E */   lw        $a0, 0x0($s0)
     /* 3FF978 004FF7F8 6E040F0C */  jal        RtAnimInterpolatorDestroy
     /* 3FF97C 004FF7FC 2D200002 */   daddu     $a0, $s0, $zero

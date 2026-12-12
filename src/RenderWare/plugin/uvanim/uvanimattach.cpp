@@ -7,9 +7,6 @@
 #include "uvanimprivate.h"
 
 extern RwModuleInfo rpUVAnimModule;
-extern RwInt32 _rpUVAnimCustomDataFreeListBlockSize;
-extern RwInt32 _rpUVAnimCustomDataFreeListPreallocBlocks;
-extern RwFreeList *_rpUVAnimCustomDataFreeList;
 
 extern RtAnimInterpolatorInfo _rpUVAnimLinearInterpolatorInfo;
 extern RtAnimInterpolatorInfo _rpUVAnimParamInterpolatorInfo;

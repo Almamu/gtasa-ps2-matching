@@ -28,7 +28,7 @@ glabel func_004FDE38
     /* 3FDFF4 004FDE74 23004010 */  beqz       $v0, .L004FDF04
     /* 3FDFF8 004FDE78 2D100000 */   daddu     $v0, $zero, $zero
     /* 3FDFFC 004FDE7C 1400A48E */  lw         $a0, 0x14($s5)
-    /* 3FE000 004FDE80 46FC130C */  jal        func_004FF118
+    /* 3FE000 004FDE80 46FC130C */  jal        _rpUVAnimCustomDataStreamWrite
     /* 3FE004 004FDE84 2D288002 */   daddu     $a1, $s4, $zero
     /* 3FE008 004FDE88 03004054 */  bnel       $v0, $zero, .L004FDE98
     /* 3FE00C 004FDE8C 0400A28E */   lw        $v0, 0x4($s5)
