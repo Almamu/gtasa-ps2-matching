@@ -230,11 +230,33 @@ struct jpeg_source_mgr
     void (*term_source)(j_decompress_ptr cinfo);
 };
 
+struct jpeg_decomp_master
+{
+    void (*prepare_for_output_pass)(j_decompress_ptr);
+    void (*finish_output_pass)(j_decompress_ptr);
+    boolean is_dummy_pass;
+};
+
+struct jpeg_color_deconverter
+{
+    void (*start_pass)(j_decompress_ptr);
+    void (*color_convert)(j_decompress_ptr, JSAMPIMAGE, JDIMENSION, JSAMPARRAY, int);
+};
+
+struct jpeg_color_quantizer
+{
+    void (*start_pass)(j_decompress_ptr, boolean);
+    void (*color_quantize)(j_decompress_ptr, JSAMPARRAY, JSAMPARRAY, int);
+    void (*finish_pass)(j_decompress_ptr);
+};
+
 struct jpeg_progress_mgr
 {
     void (*progress_monitor)(j_common_ptr cinfo);
     long long pass_counter;
     long long pass_limit;
+    int completed_passes;
+    int total_passes;
 };
 
 struct jpeg_comp_master
@@ -367,7 +389,8 @@ struct jpeg_decompress_struct
     JDIMENSION output_height;
     int out_color_components;
     int output_components;
-    char pad6c[8];
+    int rec_outbuf_height;
+    char pad70[4];
     JSAMPARRAY colormap;
     JDIMENSION output_scanline;
     int input_scan_number;
@@ -421,7 +444,8 @@ struct jpeg_decompress_struct
     jpeg_inverse_dct *idct;
     jpeg_upsampler *upsample;
     struct jpeg_color_deconverter *cconvert;
-    char pad1a8[8];
+    jpeg_color_quantizer *cquantize;
+    char pad1ac[4];
 };
 
 jpeg_error_mgr *jpeg_std_error(jpeg_error_mgr *err);

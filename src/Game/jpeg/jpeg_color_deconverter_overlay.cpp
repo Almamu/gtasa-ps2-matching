@@ -1,11 +1,5 @@
 #include "jpeglib.h"
 
-struct jpeg_color_deconverter
-{
-    void (*start_pass)(j_decompress_ptr);
-    void (*color_convert)(j_decompress_ptr, JSAMPIMAGE, JDIMENSION, JSAMPARRAY, int);
-};
-
 struct jpeg_color_deconverter_impl
 {
     jpeg_color_deconverter pub;
