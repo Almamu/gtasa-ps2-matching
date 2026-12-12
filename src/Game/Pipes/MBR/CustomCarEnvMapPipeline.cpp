@@ -1,5 +1,6 @@
 #include "CustomCarEnvMapPipeline.h"
 #include "CustomPipelinesCommon.h"
+#include "../PS2VertexADC.h"
 #include "../../Maths/Vector.h"
 #include "../../RwStuff/PipelinePlugin.h"
 #include "../../../RenderWare/plugin/matfx/effectPipes.h"
@@ -59,6 +60,42 @@ void CCustomCarEnvMapPipeline::PreRenderUpdate()
 
     RwMatrixInvert(&invEnvMapMatrix1, RwFrameGetLTM(D_0066C760));
     RwMatrixInvert(&invEnvMapMatrix2, RwFrameGetLTM(D_0066C770));
+}
+
+static RwFrame *cachedEnvMapFrame;
+static const void *cachedModel;
+static RwUInt16 cachedRenderFrame;
+static RwMatrix cachedEnvMapMatrix;
+
+// The cache key uses the clump when present and the atomic otherwise (0x00506580).
+// GetEnvMapMatrix is an inferred name.
+RwFrame *GetEnvMapMatrix(const RxPS2AllPipeData *pipeData, RwFrame *envMapFrame,
+                        const RwMatrix *inverseEnvMapMatrix, RwMatrix *matrix)
+{
+    void *model = pipeData->sourceObject;
+    const RpAtomic *atomic = static_cast<const RpAtomic *>(model);
+    const RwUInt16 renderFrame = RWSRCGLOBAL(renderFrame);
+    RpClump *clump = RpAtomicGetClump(atomic);
+    if (clump)
+        model = clump;
+
+    if (model != cachedModel || envMapFrame != cachedEnvMapFrame || renderFrame != cachedRenderFrame)
+    {
+        RwMatrix *modelMatrix;
+        if (clump)
+            modelMatrix = RwFrameGetLTM(RpClumpGetFrame(clump));
+        else
+            modelMatrix = RwFrameGetLTM(RpAtomicGetFrame(atomic));
+        RwMatrixMultiply(&cachedEnvMapMatrix, modelMatrix, inverseEnvMapMatrix);
+        if (clump)
+            cachedModel = clump;
+        else
+            cachedModel = model;
+        cachedRenderFrame = renderFrame;
+        cachedEnvMapFrame = envMapFrame;
+    }
+    RwMatrixCopy(matrix, &cachedEnvMapMatrix);
+    return envMapFrame;
 }
 
 CCustomCarEnvMapPipeline::CCustomCarEnvMapPipeline()
