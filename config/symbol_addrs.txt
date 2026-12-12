@@ -183,6 +183,10 @@ Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:fun
 // The water-creature update moves the object and refreshes its world membership.
 Update__15WaterCreature_cFf = 0x003B6F40; // type:func
 
+// Lifetimes of the scripted-effect arrays, called from the static initializer at 0x0065A710.
+__ct__9C2dEffectFv = 0x004A3E10; // type:func
+__dt__15CEffectUserListFv = 0x004A3E20; // type:func
+
 // CAnimBlendAssociation::Init's static-association overload (its code is found there alone; the generated name was
 // the reference overload's)
 Init__21CAnimBlendAssociationFR27CAnimBlendStaticAssociation = 0x0010A790;
