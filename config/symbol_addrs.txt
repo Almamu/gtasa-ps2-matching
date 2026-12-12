@@ -96,6 +96,8 @@ Initialise__6CWorldFv = 0x0027DE40;
 __vt__16CWeaponModelInfo = 0x0065C9C0;
 __vt__22CDamageAtomicModelInfo = 0x0065D400;
 __vt__28CEventVehicleDamageCollision = 0x0065B890;
+// The TaskSeekEntity startup routine fills the follow-leader formation offsets here.
+__ct__20CFollowLeaderOffSetsFv = 0x004ADA90; // type:func
 // CPedGroup's default task allocators, placed by their slots (AllocateDefaultTasks known) and confirmed by GetType's
 // constant (4, 5, 3, 2, 1, 0)
 __vt__43CPedGroupDefaultTaskAllocatorSitInLeaderCar = 0x00661EA0;
