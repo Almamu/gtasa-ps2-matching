@@ -14,6 +14,7 @@ bool8 ReadLine(s_native id, char *pLine, int32 maxLen)
     return CFileMgr::ReadLine(id, pLine, maxLen);
 }
 
+// The PS2 tail-calls CFileMgr::CloseFile after the ReadLine wrapper (0x003D6D20).
 int32 CloseFile(s_native id)
 {
     return CFileMgr::CloseFile(id);
