@@ -326,7 +326,7 @@ void CPlantMgr::Render()
     RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
 }
 
-static float _CalcDistanceSqrToEntity(CEntity *pEntity, const CVector &pos)
+static inline float _CalcDistanceSqrToEntity(CEntity *pEntity, const CVector &pos)
 {
     CColModel *pColModel = &pEntity->GetColModel();
     CVector vecSphereCenter;
@@ -336,6 +336,7 @@ static float _CalcDistanceSqrToEntity(CEntity *pEntity, const CVector &pos)
     CVector distVec = pos - vecSphereCenter;
 
     const float colRadius = pColModel->GetBoundRadius();
+    // TODO(#325): Magnitude uses the shared PS2 accumulator and square-root sequence.
     float colDist = distVec.Magnitude();
 
     if (colDist > colRadius)
@@ -346,9 +347,9 @@ static float _CalcDistanceSqrToEntity(CEntity *pEntity, const CVector &pos)
     return colDistSqr;
 }
 
-// The quick path in an if/else with the full update, rather than its own return, gives the original's four pushes
-// ahead of the test of bQuickUpdate. _ColEntityCache_Add's shape decides the register the head is reloaded into after
-// its inlined copy (see there).
+// The PS2 inlines the complete collision-sphere distance calculation in both passes (0x489c88 and 0x48a1b0).
+#pragma push
+#pragma inline_depth(5)
 bool8 CPlantMgr::_ColEntityCache_Update(const CVector &camPos, bool8 bQuickUpdate)
 {
     if (bQuickUpdate)
@@ -371,23 +372,21 @@ bool8 CPlantMgr::_ColEntityCache_Update(const CVector &camPos, bool8 bQuickUpdat
             while (pEntry)
             {
                 CPlantColEntEntry *pNextEntry = pEntry->m_pNextEntry;
-                if (pEntry->m_pEntity)
+                if (!pEntry->m_pEntity)
+                {
+                    pEntry->ReleaseEntry();
+                }
+                else
                 {
                     const float distSqr = _CalcDistanceSqrToEntity(pEntry->m_pEntity, camPos);
                     if (distSqr > PLANTMGR_COLENTITY_RANGE_SQR || !pEntry->m_pEntity->IsInCurrentArea())
                         pEntry->ReleaseEntry();
                 }
-                else
-                {
-                    pEntry->ReleaseEntry();
-                }
                 pEntry = pNextEntry;
             }
         }
 
-        if (!m_UnusedColEntListHead)
-            return true;
-
+        if (m_UnusedColEntListHead)
         {
             const CVector vecCentre = camPos;
             const float Left = vecCentre.x - PLANTMGR_COLENTITY_RANGE;
@@ -413,10 +412,13 @@ bool8 CPlantMgr::_ColEntityCache_Update(const CVector &camPos, bool8 bQuickUpdat
                     while (pNode)
                     {
                         CEntity *pEntity = (CEntity *)pNode->GetPtr();
-                        pNode = pNode->GetNextPtr();
-
                         if (pEntity->m_nFlags.bIsProcObject)
+                        {
+                            pNode = pNode->GetNextPtr();
                             continue;
+                        }
+
+                        pNode = pNode->GetNextPtr();
 
                         if (pEntity->GetScanCode() != CWorld::GetCurrentScanCode())
                         {
@@ -431,11 +433,9 @@ bool8 CPlantMgr::_ColEntityCache_Update(const CVector &camPos, bool8 bQuickUpdat
                             // rows put this test and the IsInCurrentArea one a column deeper than the scan-code test (779:11, 792:11);
                             // pAtomicModelInfo shares pBaseModelInfo's range (r6 from +0x224), which an r15c splice gives for this if, not
                             // for Android's ?: (no location). An else arm and a NULL initialiser give the same DWARF and bytes
-                            CAtomicModelInfo *pAtomicModelInfo;
+                            CAtomicModelInfo *pAtomicModelInfo = NULL;
                             if (pBaseModelInfo->GetModelType() == MI_TYPE_ATOMIC)
                                 pAtomicModelInfo = (CAtomicModelInfo *)pBaseModelInfo;
-                            else
-                                pAtomicModelInfo = NULL;
 
                             if (pAtomicModelInfo && pAtomicModelInfo->GetIsPlantFriendly())
                             {
@@ -476,6 +476,8 @@ inline CPlantColEntEntry *CPlantMgr::_ColEntityCache_FindInCache(CEntity *pEntit
 
     return NULL;
 }
+
+#pragma pop
 
 CPlantColEntEntry *CPlantMgr::_ColEntityCache_Add(CEntity *pEntity, bool8 bCheckCacheFirst)
 {
