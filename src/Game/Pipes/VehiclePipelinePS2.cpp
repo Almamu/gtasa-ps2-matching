@@ -1,31 +1,11 @@
 // The PS2's other vehicle pipeline (4ffce0-500700): see CarFXRenderer.h. Its names are invented; only its atomic and
 // material setup are written yet, the car pipeline's (CarFXRenderer.cpp's 510250, 510300) for its own pipelines
 #include "CarFXRenderer.h"
+#include "../RwStuff/PS2PDSPipeline.h"
 #include <rpadc.h>
 
 RxPipeline *CVehiclePipelinePS2::ObjPipeline;
 RxPipeline *CVehiclePipelinePS2::MatPipeline;
-
-struct rwPS2AllPipeData;
-typedef RwBool (*PS2AtomicSetupCallback)(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
-
-struct PS2AtomicPipelineDefinition
-{
-    RwUInt32 pluginId;
-    RwUInt32 pipelineId;
-    PS2AtomicSetupCallback setup;
-    PS2AtomicSetupCallback finalize;
-    RxPipeline *pMaterialPipeline;
-};
-
-struct PS2PipelineRegistration
-{
-    const PS2AtomicPipelineDefinition *pDefinition;
-    RwUInt32 materialPipelineId;
-    RwUInt32 pipelineId;
-    RwUInt32 definitionType;
-    RxPipeline *pPipeline;
-};
 
 static const RwUInt32 VEHICLE_PDS_PIPELINE_ID = 0x53F20084;
 static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
@@ -33,9 +13,6 @@ static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
 RxPipeline *CreateVehicleMaterialPipeline();  // 0x0089D640, name invented
 extern "C" RwBool RxPS2AllDefaultAtomicSetup(rwPS2AllPipeData *pData,
     RwMatrix **ppViewMatrix);  // 0x00392368, name invented
-extern "C" PS2PipelineRegistration *RegisterPS2Pipeline(PS2PipelineRegistration *pRegistration);  // 0x003C1838, name invented
-extern "C" RxPipeline *GetPS2Pipeline(RwUInt32 pipelineId);  // 0x003C1888, name invented
-
 static inline RxPipeline *CreateVehicleAtomicPipeline(RxPipeline *pMaterialPipeline)
 {
     if (pMaterialPipeline == NULL)
