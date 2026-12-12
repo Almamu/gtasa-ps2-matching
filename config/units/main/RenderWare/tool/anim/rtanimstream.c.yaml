@@ -1,0 +1,7 @@
+src: src/RenderWare/tool/anim/rtanimstream.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RtAnimAnimationRead
+- RtAnimAnimationStreamGetSize
+- RtAnimAnimationStreamWrite
+- RtAnimAnimationWrite
