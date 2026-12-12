@@ -8940,6 +8940,7 @@ StopScanner__27CAEPoliceScannerAudioEntityFUc = 0x005A1530; // type:func
 aStdAnimDescs = 0x005EED10;
 ms_aAnimAssocDefinitions__12CAnimManager = 0x005F56B0;
 ms_aWeaponNames__11CWeaponInfo = 0x005F7BD0;
+G_aComponentDamage = 0x005F7D30;
 VehicleNames = 0x005F7E10;
 aDriveAnimIdsLow = 0x005F89E0;
 aDriveAnimIdsBoat = 0x005F89F0;
