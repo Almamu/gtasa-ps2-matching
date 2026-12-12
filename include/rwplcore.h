@@ -19,8 +19,13 @@ typedef RwInt32 RwBool;
 typedef long long RwInt64;
 typedef unsigned long long RwUInt64;
 typedef RwUInt8 RwBool8;  /* not RenderWare's: the game's bool8 */
+#if defined(__GNUC__) && !defined(__MWERKS__)
+typedef unsigned int RwUInt128 __attribute__((mode(TI)));
+typedef signed int RwInt128 __attribute__((mode(TI)));
+#else
 typedef unsigned __int128 RwUInt128;  /* the EE's quadwords (lq/sq) */
 typedef __int128 RwInt128;
+#endif
 
 #ifndef TRUE
 #define TRUE 1
