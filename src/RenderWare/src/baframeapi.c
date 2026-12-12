@@ -5,6 +5,8 @@ enum
 {
     rwFRAMEPRIVATEHIERARCHYSYNCLTM = 1,
     rwFRAMEPRIVATEHIERARCHYSYNCOBJ = 2,
+    rwFRAMEPRIVATESUBTREESYNCLTM = 4,
+    rwFRAMEPRIVATESUBTREESYNCOBJ = 8,
     rwFRAMEPRIVATESTATIC = 16,
     rwMEMHINTDUR_EVENT = 0x30000,
     rwMEMHINTDUR_GLOBAL = 0x40000
@@ -18,6 +20,7 @@ extern RwFreeList frameFreeList;
 extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
                                RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern void func_0033F030(RwFrame *frame);
+extern RwFrame *func_0033EEE0(RwFrame *frame, RwFrame *root);
 extern void func_003441E8(RwFrame *frame);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern RwBool _rwPluginRegistrySetStaticPluginsSize(RwPluginRegistry *registry, RwInt32 size);
@@ -201,4 +204,131 @@ RwInt32 RwFrameGetPluginOffset(RwUInt32 pluginID)
 RwBool RwFrameValidatePlugins(const RwFrame *frame)
 {
     return TRUE;
+}
+
+static inline RwFrame *FrameUpdateObjects(RwFrame *frame)
+{
+    RwFrame *root = RwFrameGetRootMacro(frame);
+    RwUInt32 oldFlags = rwObjectGetPrivateFlags(root);
+    if (!(oldFlags & (rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ)))
+    {
+        rwLinkListAddLLLink(&RWSRCGLOBAL(dirtyFrameList), &root->inDirtyListLink);
+    }
+
+    rwObjectSetPrivateFlags(RwFrameGetRootMacro(frame),
+                            oldFlags | (rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ));
+
+    rwObjectSetPrivateFlags(frame, rwObjectGetPrivateFlags(frame) |
+                                       (rwFRAMEPRIVATESUBTREESYNCLTM | rwFRAMEPRIVATESUBTREESYNCOBJ));
+
+    return frame;
+}
+
+RwFrame *RwFrameUpdateObjects(RwFrame *frame)
+{
+    return FrameUpdateObjects(frame);
+}
+
+RwFrame *RwFrameTranslate(RwFrame *frame, const RwV3d *v, RwOpCombineType combine)
+{
+    RwMatrixTranslate(&frame->modelling, v, combine);
+    FrameUpdateObjects(frame);
+
+    return frame;
+}
+
+RwFrame *RwFrameScale(RwFrame *frame, const RwV3d *v, RwOpCombineType combine)
+{
+    RwMatrixScale(&frame->modelling, v, combine);
+    FrameUpdateObjects(frame);
+
+    return frame;
+}
+
+RwFrame *RwFrameTransform(RwFrame *frame, const RwMatrix *m, RwOpCombineType combine)
+{
+    RwMatrixTransform(&frame->modelling, m, combine);
+    FrameUpdateObjects(frame);
+
+    return frame;
+}
+
+RwFrame *RwFrameRotate(RwFrame *frame, const RwV3d *axis, RwReal angle, RwOpCombineType combine)
+{
+    RwMatrixRotate(&frame->modelling, axis, angle, combine);
+    FrameUpdateObjects(frame);
+
+    return frame;
+}
+
+RwFrame *RwFrameOrthoNormalize(RwFrame *frame)
+{
+    RwMatrixOrthoNormalize(&frame->modelling, &frame->modelling);
+    FrameUpdateObjects(frame);
+
+    return frame;
+}
+
+inline RwFrame *_rwFrameCloneAndLinkClones(RwFrame *root)
+{
+    RwFrame *newFrame;
+
+    newFrame = func_0033EEE0(root, NULL);
+
+    if (newFrame)
+    {
+        rwObjectSetPrivateFlags(newFrame, rwObjectGetPrivateFlags(newFrame) &
+                                              ~(rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ));
+        RwFrameUpdateObjects(newFrame);
+    }
+
+    return newFrame;
+}
+
+inline RwFrame *_rwFramePurgeClone(RwFrame *root)
+{
+    RwFrame *parent;
+
+    parent = RwFrameGetParent(root);
+    if (parent)
+    {
+        rwSetHierarchyRoot(root, parent->root);
+    }
+    else
+    {
+        rwSetHierarchyRoot(root, root);
+    }
+
+    return root;
+}
+
+RwFrame *RwFrameCloneHierarchy(RwFrame *root)
+{
+    RwFrame *newFrame;
+
+    newFrame = _rwFrameCloneAndLinkClones(root);
+
+    _rwFramePurgeClone(root);
+
+    return newFrame;
+}
+
+RwFrame *RwFrameForAllChildren(RwFrame *frame, RwFrameCallBack callBack, void *data)
+{
+    RwFrame *child;
+
+    child = frame->child;
+    while (child)
+    {
+        RwFrame *next = child->next;
+
+        if (!callBack(child, data))
+        {
+            return frame;
+        }
+
+        child = next;
+    }
+
+    return frame;
 }

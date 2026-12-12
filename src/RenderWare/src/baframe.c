@@ -78,50 +78,6 @@ static RwFrame *rwFrameCloneRecurse(RwFrame *oldFrame, RwFrame *newRoot)
     return newFrame;
 }
 
-RwFrame *_rwFrameCloneAndLinkClones(RwFrame *root)
-{
-    RwFrame *newFrame;
-
-    newFrame = rwFrameCloneRecurse(root, NULL);
-
-    if (newFrame)
-    {
-        rwObjectSetPrivateFlags(newFrame, rwObjectGetPrivateFlags(newFrame) &
-                                              ~(rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ));
-        RwFrameUpdateObjects(newFrame);
-    }
-
-    return newFrame;
-}
-
-RwFrame *_rwFramePurgeClone(RwFrame *root)
-{
-    RwFrame *parent;
-
-    parent = RwFrameGetParent(root);
-    if (parent)
-    {
-        func_0033FF40(root, parent->root);
-    }
-    else
-    {
-        func_0033FF40(root, root);
-    }
-
-    return root;
-}
-
-RwFrame *RwFrameCloneHierarchy(RwFrame *root)
-{
-    RwFrame *newFrame;
-
-    newFrame = _rwFrameCloneAndLinkClones(root);
-
-    _rwFramePurgeClone(root);
-
-    return newFrame;
-}
-
 void _rwFrameInit(RwFrame *frame)
 {
     rwObjectInitialize(frame, rwFRAME, 0);
@@ -211,25 +167,6 @@ RwBool RwFrameDestroyHierarchy(RwFrame *frame)
     return TRUE;
 }
 
-RwFrame *RwFrameUpdateObjects(RwFrame *frame)
-{
-    RwUInt32 oldFlags;
-
-    oldFlags = rwObjectGetPrivateFlags(RwFrameGetRootMacro(frame));
-    if (!(oldFlags & (rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ)))
-    {
-        rwLinkListAddLLLink(&RWSRCGLOBAL(dirtyFrameList), &RwFrameGetRootMacro(frame)->inDirtyListLink);
-    }
-
-    rwObjectSetPrivateFlags(RwFrameGetRootMacro(frame),
-                            oldFlags | (rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ));
-
-    rwObjectSetPrivateFlags(frame, rwObjectGetPrivateFlags(frame) |
-                                       (rwFRAMEPRIVATESUBTREESYNCLTM | rwFRAMEPRIVATESUBTREESYNCOBJ));
-
-    return frame;
-}
-
 RwFrame *RwFrameAddChild(RwFrame *parent, RwFrame *child)
 {
     if (RwFrameGetParent(child))
@@ -285,69 +222,9 @@ RwFrame *RwFrameRemoveChild(RwFrame *child)
     return child;
 }
 
-RwFrame *RwFrameForAllChildren(RwFrame *frame, RwFrameCallBack callBack, void *data)
-{
-    RwFrame *child;
-
-    child = frame->child;
-    while (child)
-    {
-        RwFrame *next = child->next;
-
-        if (!callBack(child, data))
-        {
-            break;
-        }
-
-        child = next;
-    }
-
-    return frame;
-}
-
-RwFrame *RwFrameTranslate(RwFrame *frame, const RwV3d *v, RwOpCombineType combine)
-{
-    RwMatrixTranslate(&frame->modelling, v, combine);
-    RwFrameUpdateObjects(frame);
-
-    return frame;
-}
-
-RwFrame *RwFrameScale(RwFrame *frame, const RwV3d *v, RwOpCombineType combine)
-{
-    RwMatrixScale(&frame->modelling, v, combine);
-    RwFrameUpdateObjects(frame);
-
-    return frame;
-}
-
-RwFrame *RwFrameTransform(RwFrame *frame, const RwMatrix *m, RwOpCombineType combine)
-{
-    RwMatrixTransform(&frame->modelling, m, combine);
-    RwFrameUpdateObjects(frame);
-
-    return frame;
-}
-
-RwFrame *RwFrameRotate(RwFrame *frame, const RwV3d *axis, RwReal angle, RwOpCombineType combine)
-{
-    RwMatrixRotate(&frame->modelling, axis, angle, combine);
-    RwFrameUpdateObjects(frame);
-
-    return frame;
-}
-
 RwFrame *RwFrameSetIdentity(RwFrame *frame)
 {
     RwMatrixSetIdentityMacro(&frame->modelling);
-    RwFrameUpdateObjects(frame);
-
-    return frame;
-}
-
-RwFrame *RwFrameOrthoNormalize(RwFrame *frame)
-{
-    RwMatrixOrthoNormalize(&frame->modelling, &frame->modelling);
     RwFrameUpdateObjects(frame);
 
     return frame;
