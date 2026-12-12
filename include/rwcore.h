@@ -602,7 +602,7 @@ extern RwRaster *RwRasterPushContext(RwRaster *raster);
 extern RwRaster *RwRasterPopContext(void);
 extern RwRaster *RwRasterRender(RwRaster *raster, RwInt32 x, RwInt32 y);
 extern RwRaster *RwRasterRenderFast(RwRaster *raster, RwInt32 x, RwInt32 y);
-extern RwRaster *RwRasterClear(RwInt32 pixelValue);
+extern RwBool RwRasterClear(RwInt32 pixelValue);
 extern RwRaster *RwRasterSetFromImage(RwRaster *raster, RwImage *image);
 extern RwImage *RwImageCreate(RwInt32 width, RwInt32 height, RwInt32 depth);
 extern RwBool RwImageDestroy(RwImage *image);
