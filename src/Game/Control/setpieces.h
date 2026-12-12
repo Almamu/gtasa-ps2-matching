@@ -91,18 +91,19 @@ public:
         iHelperPoint2X = NewVal.x * SETPIECE_COORS_SCALE;
         iHelperPoint2Y = NewVal.y * SETPIECE_COORS_SCALE;
     }
-    float GetActivationAreaMinX() { return (iActivationAreaMinX / SETPIECE_COORS_SCALE); }
-    float GetActivationAreaMinY() { return (iActivationAreaMinY / SETPIECE_COORS_SCALE); }
-    float GetActivationAreaMaxX() { return (iActivationAreaMaxX / SETPIECE_COORS_SCALE); }
-    float GetActivationAreaMaxY() { return (iActivationAreaMaxY / SETPIECE_COORS_SCALE); }
-    float GetGenerationCoors1X() { return (iGenerationCoors1X / SETPIECE_COORS_SCALE); }
-    float GetGenerationCoors1Y() { return (iGenerationCoors1Y / SETPIECE_COORS_SCALE); }
-    float GetGenerationCoors2X() { return (iGenerationCoors2X / SETPIECE_COORS_SCALE); }
-    float GetGenerationCoors2Y() { return (iGenerationCoors2Y / SETPIECE_COORS_SCALE); }
-    float GetHelperPoint1X() { return (iHelperPoint1X / SETPIECE_COORS_SCALE); }
-    float GetHelperPoint1Y() { return (iHelperPoint1Y / SETPIECE_COORS_SCALE); }
-    float GetHelperPoint2X() { return (iHelperPoint2X / SETPIECE_COORS_SCALE); }
-    float GetHelperPoint2Y() { return (iHelperPoint2Y / SETPIECE_COORS_SCALE); }
+    // The PS2 decodes the quarter-unit coordinates with a reciprocal multiply (0x003AF440).
+    float GetActivationAreaMinX() { return ((1.0f / SETPIECE_COORS_SCALE) * iActivationAreaMinX); }
+    float GetActivationAreaMinY() { return ((1.0f / SETPIECE_COORS_SCALE) * iActivationAreaMinY); }
+    float GetActivationAreaMaxX() { return ((1.0f / SETPIECE_COORS_SCALE) * iActivationAreaMaxX); }
+    float GetActivationAreaMaxY() { return ((1.0f / SETPIECE_COORS_SCALE) * iActivationAreaMaxY); }
+    float GetGenerationCoors1X() { return ((1.0f / SETPIECE_COORS_SCALE) * iGenerationCoors1X); }
+    float GetGenerationCoors1Y() { return ((1.0f / SETPIECE_COORS_SCALE) * iGenerationCoors1Y); }
+    float GetGenerationCoors2X() { return ((1.0f / SETPIECE_COORS_SCALE) * iGenerationCoors2X); }
+    float GetGenerationCoors2Y() { return ((1.0f / SETPIECE_COORS_SCALE) * iGenerationCoors2Y); }
+    float GetHelperPoint1X() { return ((1.0f / SETPIECE_COORS_SCALE) * iHelperPoint1X); }
+    float GetHelperPoint1Y() { return ((1.0f / SETPIECE_COORS_SCALE) * iHelperPoint1Y); }
+    float GetHelperPoint2X() { return ((1.0f / SETPIECE_COORS_SCALE) * iHelperPoint2X); }
+    float GetHelperPoint2Y() { return ((1.0f / SETPIECE_COORS_SCALE) * iHelperPoint2Y); }
     CVector2D GetGenerationCoors1() { return CVector2D(GetGenerationCoors1X(), GetGenerationCoors1Y()); }
     CVector2D GetGenerationCoors2() { return CVector2D(GetGenerationCoors2X(), GetGenerationCoors2Y()); }
     CVector2D GetHelperPoint1() { return CVector2D(GetHelperPoint1X(), GetHelperPoint1Y()); }
