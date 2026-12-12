@@ -4,6 +4,9 @@
 RsTerminate__Fv = 0x0039B7B0; // type:func
 // crt0 (0x100008) clears .sbss/.bss, sets $gp, creates the main thread and heap, then calls main(argc, argv)
 
+// PS2 bird flock and movement update.
+Update__6CBirdsFv = 0x004B9560; // type:func
+
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 exit = 0x0054BAD0; // type:func
@@ -193,6 +196,3 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
-
-// PS2 bird flock and movement update.
-Update__6CBirdsFv = 0x004B9560; // type:func
