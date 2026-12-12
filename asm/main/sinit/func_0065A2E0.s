@@ -15,8 +15,8 @@ glabel func_0065A2E0
     /* 55A468 0065A2E8 52B86434 */  ori        $a0, $v1, (0x3F7EB852 & 0xFFFF)
     /* 55A46C 0065A2EC 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 55A470 0065A2F0 00E723AC */  sw         $v1, %lo(D_0083E700)($at)
-    /* 55A474 0065A2F4 8400013C */  lui        $at, %hi(D_0083E6F8)
-    /* 55A478 0065A2F8 F8E624AC */  sw         $a0, %lo(D_0083E6F8)($at)
+    /* 55A474 0065A2F4 8400013C */  lui        $at, %hi(vecQuadResistance)
+    /* 55A478 0065A2F8 F8E624AC */  sw         $a0, %lo(vecQuadResistance)($at)
     /* 55A47C 0065A2FC 8400013C */  lui        $at, %hi(D_0083E6FC)
     /* 55A480 0065A300 0800E003 */  jr         $ra
     /* 55A484 0065A304 FCE624AC */   sw        $a0, %lo(D_0083E6FC)($at)

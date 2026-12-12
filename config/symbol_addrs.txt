@@ -75,6 +75,11 @@ D_00667C84 = 0x00667C84;
 // its asm file
 D_00663DB0 = 0x00663DB0;
 
+// The quad-bike body applies turn damping and then calls CAutomobile::ProcessControl.
+ProcessControl__9CQuadBikeFv = 0x003D7C50; // type:func
+// Quad-bike steering AI uses the rider's lean and the pad to apply turn force.
+ProcessAI__9CQuadBikeFRUi = 0x003D8120; // type:func
+
 // the bss after CSprite's verts (0x685840, 0x100 bytes) and CPostEffects' hpS (0x86A750, 0x1E0 bytes), which then
 // end where their asm files do
 D_00685940 = 0x00685940;

@@ -4,7 +4,9 @@ matched:
 - Fix__9CQuadBikeFv
 - GetRideAnimData__9CQuadBikeFv
 - PreRender__9CQuadBikeFv
+- ProcessAI__9CQuadBikeFRUi
 - ProcessControlInputs__9CQuadBikeFUc
+- ProcessControl__9CQuadBikeFv
 - ProcessDrivingAnims__9CQuadBikeFP4CPedUc
 - ProcessSuspension__9CQuadBikeFv
 - ResetSuspension__9CQuadBikeFv
@@ -12,3 +14,6 @@ matched:
 - SetupSuspensionLines__9CQuadBikeFv
 - __ct__9CQuadBikeFiUc
 - __dt__9CQuadBikeFv
+constants:
+  QUAD_INAIR_ROTF: 0x00667EB4
+  QUAD_INAIR_ROTLIM: 0x00667EB8
