@@ -7,6 +7,12 @@ RsTerminate__Fv = 0x0039B7B0; // type:func
 // PS2 player group controller input and gang acquaintance responses.
 ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 
+// Water packets use a buffer separate from the sprite buffer.
+AddPS2FlatWaterTriangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC7CVector = 0x003C5340; // type:func (invented name)
+SetMode__20PS2WaterPacketBufferFi = 0x003C5980; // type:func (invented name)
+Reserve__20PS2WaterPacketBufferFi = 0x003C5880; // type:func (invented name)
+Commit__20PS2WaterPacketBufferFii = 0x003C5A60; // type:func (invented name)
+
 // CShadows startup constructs these four arrays.
 __ct__16CPermanentShadowFv = 0x0011D0A0; // type:func
 __ct__13CStaticShadowFv = 0x0011D0B0; // type:func

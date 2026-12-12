@@ -11594,6 +11594,7 @@ aOccluders__10COcclusion = 0x0082E7E0;
 aInteriorOccluders__10COcclusion = 0x00832E30;
 g_waterCreatureMan = 0x008344E0;
 gPS2SpriteBuffer = 0x00836270;
+gPS2WaterPacketBuffer = 0x0083CA90;
 ms_ValidSaveName__19CGenericGameStorage = 0x0083D430;
 ms_SaveFileNameJustSaved__19CGenericGameStorage = 0x0083D450;
 ms_Slots__19CGenericGameStorage = 0x0083D470;
