@@ -1,12 +1,16 @@
 src: src/Game/jpeg/jpeg_memory_system_overlay.cpp
 matched:
+- func_00895160
 - func_008A0280
 - func_008A03D0
 - func_008A06D0
 - func_008A0C90
 - func_008A0F00
 - func_008A13B0
+- jpeg_add_quant_table
+- jpeg_alloc_huff_table
 - jpeg_alloc_large
+- jpeg_alloc_quant_table
 - jpeg_alloc_small
 - jpeg_barray_io
 - jpeg_free_large
