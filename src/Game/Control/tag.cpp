@@ -18,6 +18,7 @@ void EmptyTagFunction() // real name unknown: an empty function nothing calls (w
 #include "../ModelInfo/AtomicModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../RwStuff/VisibilityPlugins.h"
+#include "../RwStuff/PS2DefaultMaterialPipeline.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (84b390-84b430, #383)
 #include "../Vehicles/handlingMgr.h"
 
@@ -206,11 +207,10 @@ CEntity *CTagManager::GetNearestTag(const CVector &posn)
     return ms_tagDesc[nearestTag].m_pEntity;
 }
 
-// The PS2's builds its tag pipe the first time an atomic is set up: the file's static at 0x4C2600 (still asm, named
-// here as an extern) fills gpTagMaterialPipe from a pipeline description (0x626280) whose render callback is 0x4C1DE0.
-// No geometry flags are changed (0x4C1D80)
-RxPipeline *CreateTagMaterialPipe();
+extern const PS2DefaultMaterialPipelineDefinition D_00626280;
+void CreateTagMaterialPipe();
 
+// The PS2 lazily creates the tag pipeline. No geometry flags are changed (0x4C1D80).
 void CTagManager::SetupAtomic(RpAtomic *pAtomic)
 {
     RpGeometry *pGeom = RpAtomicGetGeometry(pAtomic);
@@ -223,6 +223,13 @@ void CTagManager::SetupAtomic(RpAtomic *pAtomic)
     pMaterial->pipeline = gpTagMaterialPipe;
 
     SetAlpha(pAtomic, 0);
+}
+
+void CreateTagMaterialPipe()
+{
+    // The definition at 0x626280 uses the tag render callback at 0x4C1DE0.
+    PS2DefaultMaterialPipelineDefinition materialDefinition = D_00626280;
+    gpTagMaterialPipe = func_003C1F30(&materialDefinition);
 }
 
 void CTagManager::RenderTagForPC(RpAtomic *pAtomic)
