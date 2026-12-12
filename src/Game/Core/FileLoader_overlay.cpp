@@ -264,7 +264,7 @@ void CFileLoader::LoadObjectTypes(const char *pFilename)
     int32 index;
 
     s_native id;
-    id = CFileMgr::OpenFile(pFilename, "rb");
+    id = CFileMgr::OpenFile(pFilename, "r");
 
     char strFilename[255];
     strcpy(strFilename, pFilename);
@@ -364,7 +364,9 @@ void CFileLoader::LoadObjectTypes(const char *pFilename)
         }
     }
 
-    CFileMgr::CloseFile(id);
+    // TODO(#557): Recover the original close handling that emitted the error sentinel.
+    if (CFileMgr::CloseFile(id) == -1)
+        return;
 }
 
 void CFileLoader::ReloadObjectTypes(const char *pFilename)

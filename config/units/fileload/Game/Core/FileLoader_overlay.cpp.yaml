@@ -24,6 +24,7 @@ matched:
 - LoadEntryExit__11CFileLoaderFPCc
 - LoadGarage__11CFileLoaderFPCc
 - LoadLevel__11CFileLoaderFPCc
+- LoadObjectTypes__11CFileLoaderFPCc
 - LoadObject__11CFileLoaderFPCc
 - LoadOcclusionVolume__11CFileLoaderFPCcPCc
 - LoadPathHeader__11CFileLoaderFPCcRi
@@ -121,6 +122,7 @@ constants:
   LoadLevel__11CFileLoaderFPCc+0x4e8: 0x008965C0
   LoadLevel__11CFileLoaderFPCc+0x57c: 0x008965D8
   LoadLevel__11CFileLoaderFPCc+0x58c: 0x008965F0
+  LoadObjectTypes__11CFileLoaderFPCc+0x394: 0x00897B00
   LoadObject__11CFileLoaderFPCc+0x4: 0x00896608
   LoadObject__11CFileLoaderFPCc+0x58: 0x00896618
   LoadObject__11CFileLoaderFPCc+0xc0: 0x00896630
@@ -320,6 +322,7 @@ shared:
   LoadLevel__11CFileLoaderFPCc+0x2d8: 0x0066A8E0
   LoadLevel__11CFileLoaderFPCc+0x348: 0x0066A8E4
   LoadLevel__11CFileLoaderFPCc+0x5c4: 0x0066A8E8
+  LoadObjectTypes__11CFileLoaderFPCc+0xc: 0x0066A8F0
   LoadScene__11CFileLoaderFPCc+0x4: 0x0066A9B0
   LoadTXDParent__11CFileLoaderFPCc+0x4: 0x0066A9A8
   LoadVehicleColours__17CVehicleModelInfoFv+0x14: 0x0066AB04
