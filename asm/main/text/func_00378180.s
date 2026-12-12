@@ -51,7 +51,7 @@ glabel RpClumpStreamWrite
     /* 278398 00378218 4400A627 */  addiu      $a2, $sp, 0x44
     /* 27839C 0037821C 0000A3AF */  sw         $v1, 0x0($sp)
     /* 2783A0 00378220 2D206002 */  daddu      $a0, $s3, $zero
-    /* 2783A4 00378224 90E40D0C */  jal        func_00379240
+    /* 2783A4 00378224 90E40D0C */  jal        RpClumpForAllLights
     /* 2783A8 00378228 4400A0AF */   sw        $zero, 0x44($sp)
     /* 2783AC 0037822C 4400A38F */  lw         $v1, 0x44($sp)
     /* 2783B0 00378230 3800053C */  lui        $a1, %hi(func_00379FB8)
@@ -59,7 +59,7 @@ glabel RpClumpStreamWrite
     /* 2783B8 00378238 2D206002 */  daddu      $a0, $s3, $zero
     /* 2783BC 0037823C 0400A3AF */  sw         $v1, 0x4($sp)
     /* 2783C0 00378240 4800A627 */  addiu      $a2, $sp, 0x48
-    /* 2783C4 00378244 B0E40D0C */  jal        func_003792C0
+    /* 2783C4 00378244 B0E40D0C */  jal        RpClumpForAllCameras
     /* 2783C8 00378248 4800A0AF */   sw        $zero, 0x48($sp)
     /* 2783CC 0037824C 4800A38F */  lw         $v1, 0x48($sp)
     /* 2783D0 00378250 2D208002 */  daddu      $a0, $s4, $zero
@@ -317,7 +317,7 @@ glabel RpClumpStreamWrite
     /* 278754 003785D4 10007126 */  addiu      $s1, $s3, 0x10
     /* 278758 003785D8 0D007110 */  beq        $v1, $s1, .L00378610
     /* 27875C 003785DC 88A15224 */   addiu     $s2, $v0, %lo(func_0037A188)
-    /* 278760 003785E0 58C9848F */  lw         $a0, %gp_rel(D_00667B48)($gp)
+    /* 278760 003785E0 58C9848F */  lw         $a0, %gp_rel(_rpClumpLightExtOffset)($gp)
     /* 278764 003785E4 00000000 */  nop
   .L003785E8:
     /* 278768 003785E8 1000A527 */  addiu      $a1, $sp, 0x10
@@ -329,7 +329,7 @@ glabel RpClumpStreamWrite
     /* 278780 00378600 0800A28F */   lw        $v0, 0x8($sp)
     /* 278784 00378604 2D180002 */  daddu      $v1, $s0, $zero
     /* 278788 00378608 F7FF7154 */  bnel       $v1, $s1, .L003785E8
-    /* 27878C 0037860C 58C9848F */   lw        $a0, %gp_rel(D_00667B48)($gp)
+    /* 27878C 0037860C 58C9848F */   lw        $a0, %gp_rel(_rpClumpLightExtOffset)($gp)
   .L00378610:
     /* 278790 00378610 0800A28F */  lw         $v0, 0x8($sp)
   .L00378614:
@@ -341,7 +341,7 @@ glabel RpClumpStreamWrite
     /* 2787A8 00378628 18007126 */  addiu      $s1, $s3, 0x18
     /* 2787AC 0037862C 0C007110 */  beq        $v1, $s1, .L00378660
     /* 2787B0 00378630 20A25224 */   addiu     $s2, $v0, %lo(func_0037A220)
-    /* 2787B4 00378634 54C9848F */  lw         $a0, %gp_rel(D_00667B44)($gp)
+    /* 2787B4 00378634 54C9848F */  lw         $a0, %gp_rel(_rpClumpCameraExtOffset)($gp)
   .L00378638:
     /* 2787B8 00378638 1000A527 */  addiu      $a1, $sp, 0x10
     /* 2787BC 0037863C 0000708C */  lw         $s0, 0x0($v1)
@@ -352,7 +352,7 @@ glabel RpClumpStreamWrite
     /* 2787D0 00378650 2000A28F */   lw        $v0, 0x20($sp)
     /* 2787D4 00378654 2D180002 */  daddu      $v1, $s0, $zero
     /* 2787D8 00378658 F7FF7114 */  bne        $v1, $s1, .L00378638
-    /* 2787DC 0037865C 54C9848F */   lw        $a0, %gp_rel(D_00667B44)($gp)
+    /* 2787DC 0037865C 54C9848F */   lw        $a0, %gp_rel(_rpClumpCameraExtOffset)($gp)
   .L00378660:
     /* 2787E0 00378660 2000A28F */  lw         $v0, 0x20($sp)
   .L00378664:
@@ -384,11 +384,11 @@ glabel RpClumpStreamWrite
     /* 27883C 003786BC 2D20E002 */   daddu     $a0, $s7, $zero
     /* 278840 003786C0 2400A38F */  lw         $v1, 0x24($sp)
     /* 278844 003786C4 08006010 */  beqz       $v1, .L003786E8
-    /* 278848 003786C8 6000043C */   lui       $a0, %hi(D_00601208)
+    /* 278848 003786C8 6000043C */   lui       $a0, %hi(clumpTKList)
     /* 27884C 003786CC 2D306002 */  daddu      $a2, $s3, $zero
     /* 278850 003786D0 2D288002 */  daddu      $a1, $s4, $zero
     /* 278854 003786D4 42E10C0C */  jal        _rwPluginRegistryWriteDataChunks
-    /* 278858 003786D8 08128424 */   addiu     $a0, $a0, %lo(D_00601208)
+    /* 278858 003786D8 08128424 */   addiu     $a0, $a0, %lo(clumpTKList)
     /* 27885C 003786DC 0A980200 */  movz       $s3, $zero, $v0
     /* 278860 003786E0 02000010 */  b          .L003786EC
     /* 278864 003786E4 2D106002 */   daddu     $v0, $s3, $zero

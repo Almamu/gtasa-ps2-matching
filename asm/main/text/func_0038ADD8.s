@@ -142,7 +142,7 @@ glabel func_0038ADD8
     /* 28B15C 0038AFDC E88FA524 */  addiu      $a1, $a1, %lo(func_00378FE8)
     /* 28B160 0038AFE0 5890C624 */  addiu      $a2, $a2, %lo(func_00379058)
     /* 28B164 0038AFE4 C090E724 */  addiu      $a3, $a3, %lo(func_003790C0)
-    /* 28B168 0038AFE8 5AE70D0C */  jal        func_00379D68
+    /* 28B168 0038AFE8 5AE70D0C */  jal        RpAtomicRegisterPluginStream
     /* 28B16C 0038AFEC 1F000424 */   addiu     $a0, $zero, 0x1F
     /* 28B170 0038AFF0 2D400000 */  daddu      $t0, $zero, $zero
     /* 28B174 0038AFF4 1F000524 */  addiu      $a1, $zero, 0x1F

@@ -21,7 +21,7 @@ glabel func_003790E8
     /* 279288 00379108 72F70C0C */  jal        RwCameraRegisterPlugin
     /* 27928C 0037910C 2D400000 */   daddu     $t0, $zero, $zero
     /* 279290 00379110 0D004004 */  bltz       $v0, .L00379148
-    /* 279294 00379114 54C982AF */   sw        $v0, %gp_rel(D_00667B44)($gp)
+    /* 279294 00379114 54C982AF */   sw        $v0, %gp_rel(_rpClumpCameraExtOffset)($gp)
     /* 279298 00379118 3800063C */  lui        $a2, %hi(func_0037A0E0)
     /* 27929C 0037911C 3800073C */  lui        $a3, %hi(func_0037A100)
     /* 2792A0 00379120 E0A0C624 */  addiu      $a2, $a2, %lo(func_0037A0E0)
@@ -31,7 +31,7 @@ glabel func_003790E8
     /* 2792B0 00379130 5EF50D0C */  jal        RpLightRegisterPlugin
     /* 2792B4 00379134 2D400000 */   daddu     $t0, $zero, $zero
     /* 2792B8 00379138 00004328 */  slti       $v1, $v0, 0x0
-    /* 2792BC 0037913C 58C982AF */  sw         $v0, %gp_rel(D_00667B48)($gp)
+    /* 2792BC 0037913C 58C982AF */  sw         $v0, %gp_rel(_rpClumpLightExtOffset)($gp)
     /* 2792C0 00379140 02000010 */  b          .L0037914C
     /* 2792C4 00379144 01006238 */   xori      $v0, $v1, 0x1
   .L00379148:

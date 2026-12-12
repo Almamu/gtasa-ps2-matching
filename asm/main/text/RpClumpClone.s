@@ -51,9 +51,9 @@ glabel RpClumpClone
     /* 279900 00379780 0800A38F */  lw         $v1, 0x8($sp)
     /* 279904 00379784 0A006010 */  beqz       $v1, .L003797B0
     /* 279908 00379788 0000A68F */   lw        $a2, 0x0($sp)
-    /* 27990C 0037978C 6000043C */  lui        $a0, %hi(D_00601208)
+    /* 27990C 0037978C 6000043C */  lui        $a0, %hi(clumpTKList)
     /* 279910 00379790 0400A38F */  lw         $v1, 0x4($sp)
-    /* 279914 00379794 08128424 */  addiu      $a0, $a0, %lo(D_00601208)
+    /* 279914 00379794 08128424 */  addiu      $a0, $a0, %lo(clumpTKList)
     /* 279918 00379798 2800C28C */  lw         $v0, 0x28($a2)
     /* 27991C 0037979C 2D286000 */  daddu      $a1, $v1, $zero
     /* 279920 003797A0 8EE30C0C */  jal        _rwPluginRegistryCopyObject

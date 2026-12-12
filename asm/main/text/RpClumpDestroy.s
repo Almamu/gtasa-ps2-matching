@@ -14,10 +14,10 @@ glabel RpClumpDestroy
     /* 277E14 00377C94 3000B27F */  sq         $s2, 0x30($sp)
     /* 277E18 00377C98 2D908000 */  daddu      $s2, $a0, $zero
     /* 277E1C 00377C9C 4000B17F */  sq         $s1, 0x40($sp)
-    /* 277E20 00377CA0 6000043C */  lui        $a0, %hi(D_00601208)
+    /* 277E20 00377CA0 6000043C */  lui        $a0, %hi(clumpTKList)
     /* 277E24 00377CA4 2000B37F */  sq         $s3, 0x20($sp)
     /* 277E28 00377CA8 5000B07F */  sq         $s0, 0x50($sp)
-    /* 277E2C 00377CAC 08128424 */  addiu      $a0, $a0, %lo(D_00601208)
+    /* 277E2C 00377CAC 08128424 */  addiu      $a0, $a0, %lo(clumpTKList)
     /* 277E30 00377CB0 1000B47F */  sq         $s4, 0x10($sp)
     /* 277E34 00377CB4 2D284002 */  daddu      $a1, $s2, $zero
     /* 277E38 00377CB8 0000BFFF */  sd         $ra, 0x0($sp)
@@ -43,7 +43,7 @@ glabel RpClumpDestroy
     /* 277E80 00377D00 10005126 */  addiu      $s1, $s2, 0x10
     /* 277E84 00377D04 0B007110 */  beq        $v1, $s1, .L00377D34
     /* 277E88 00377D08 18005326 */   addiu     $s3, $s2, 0x18
-    /* 277E8C 00377D0C 58C9848F */  lw         $a0, %gp_rel(D_00667B48)($gp)
+    /* 277E8C 00377D0C 58C9848F */  lw         $a0, %gp_rel(_rpClumpLightExtOffset)($gp)
   .L00377D10:
     /* 277E90 00377D10 2D280000 */  daddu      $a1, $zero, $zero
     /* 277E94 00377D14 0000708C */  lw         $s0, 0x0($v1)
@@ -53,13 +53,13 @@ glabel RpClumpDestroy
     /* 277EA4 00377D24 03004010 */  beqz       $v0, .L00377D34
     /* 277EA8 00377D28 2D180002 */   daddu     $v1, $s0, $zero
     /* 277EAC 00377D2C F8FF7154 */  bnel       $v1, $s1, .L00377D10
-    /* 277EB0 00377D30 58C9848F */   lw        $a0, %gp_rel(D_00667B48)($gp)
+    /* 277EB0 00377D30 58C9848F */   lw        $a0, %gp_rel(_rpClumpLightExtOffset)($gp)
   .L00377D34:
     /* 277EB4 00377D34 3800023C */  lui        $v0, %hi(func_0037A148)
     /* 277EB8 00377D38 1800438E */  lw         $v1, 0x18($s2)
     /* 277EBC 00377D3C 0B007310 */  beq        $v1, $s3, .L00377D6C
     /* 277EC0 00377D40 48A15124 */   addiu     $s1, $v0, %lo(func_0037A148)
-    /* 277EC4 00377D44 54C9848F */  lw         $a0, %gp_rel(D_00667B44)($gp)
+    /* 277EC4 00377D44 54C9848F */  lw         $a0, %gp_rel(_rpClumpCameraExtOffset)($gp)
   .L00377D48:
     /* 277EC8 00377D48 2D280000 */  daddu      $a1, $zero, $zero
     /* 277ECC 00377D4C 0000708C */  lw         $s0, 0x0($v1)
@@ -69,7 +69,7 @@ glabel RpClumpDestroy
     /* 277EDC 00377D5C 03004010 */  beqz       $v0, .L00377D6C
     /* 277EE0 00377D60 2D180002 */   daddu     $v1, $s0, $zero
     /* 277EE4 00377D64 F8FF7314 */  bne        $v1, $s3, .L00377D48
-    /* 277EE8 00377D68 54C9848F */   lw        $a0, %gp_rel(D_00667B44)($gp)
+    /* 277EE8 00377D68 54C9848F */   lw        $a0, %gp_rel(_rpClumpCameraExtOffset)($gp)
   .L00377D6C:
     /* 277EEC 00377D6C 0400448E */  lw         $a0, 0x4($s2)
     /* 277EF0 00377D70 04008010 */  beqz       $a0, .L00377D84

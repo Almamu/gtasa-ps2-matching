@@ -16,10 +16,10 @@ glabel func_0037A388
     /* 27A514 0037A394 2D80A000 */  daddu      $s0, $a1, $zero
     /* 27A518 0037A398 0000BFFF */  sd         $ra, 0x0($sp)
     /* 27A51C 0037A39C 2D888000 */  daddu      $s1, $a0, $zero
-    /* 27A520 0037A3A0 6000043C */  lui        $a0, %hi(D_006011F0)
+    /* 27A520 0037A3A0 6000043C */  lui        $a0, %hi(atomicTKList)
     /* 27A524 0037A3A4 2D282002 */  daddu      $a1, $s1, $zero
     /* 27A528 0037A3A8 0000028E */  lw         $v0, 0x0($s0)
-    /* 27A52C 0037A3AC F0118424 */  addiu      $a0, $a0, %lo(D_006011F0)
+    /* 27A52C 0037A3AC F0118424 */  addiu      $a0, $a0, %lo(atomicTKList)
     /* 27A530 0037A3B0 28004224 */  addiu      $v0, $v0, 0x28
     /* 27A534 0037A3B4 BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 27A538 0037A3B8 000002AE */   sw        $v0, 0x0($s0)

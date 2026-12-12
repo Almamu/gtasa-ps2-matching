@@ -62,9 +62,9 @@ glabel RpAtomicCreate
     /* 277DB4 00377C34 03000324 */  addiu      $v1, $zero, 0x3
     /* 277DB8 00377C38 500000A6 */  sh         $zero, 0x50($s0)
     /* 277DBC 00377C3C 520000A6 */  sh         $zero, 0x52($s0)
-    /* 277DC0 00377C40 6000043C */  lui        $a0, %hi(D_006011F0)
+    /* 277DC0 00377C40 6000043C */  lui        $a0, %hi(atomicTKList)
     /* 277DC4 00377C44 5C0000AE */  sw         $zero, 0x5C($s0)
-    /* 277DC8 00377C48 F0118424 */  addiu      $a0, $a0, %lo(D_006011F0)
+    /* 277DC8 00377C48 F0118424 */  addiu      $a0, $a0, %lo(atomicTKList)
     /* 277DCC 00377C4C 440000AE */  sw         $zero, 0x44($s0)
     /* 277DD0 00377C50 2D280002 */  daddu      $a1, $s0, $zero
     /* 277DD4 00377C54 400000AE */  sw         $zero, 0x40($s0)

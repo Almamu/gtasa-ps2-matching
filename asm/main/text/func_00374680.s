@@ -39,15 +39,15 @@ glabel RpSkinPluginAttach
     /* 274868 003746E8 284EE724 */  addiu      $a3, $a3, %lo(func_00374E28)
     /* 27486C 003746EC A042A524 */  addiu      $a1, $a1, %lo(func_003742A0)
     /* 274870 003746F0 040002AE */  sw         $v0, 0x4($s0)
-    /* 274874 003746F4 5AE70D0C */  jal        func_00379D68
+    /* 274874 003746F4 5AE70D0C */  jal        RpAtomicRegisterPluginStream
     /* 274878 003746F8 16010424 */   addiu     $a0, $zero, 0x116
     /* 27487C 003746FC 3700053C */  lui        $a1, %hi(func_00374C20)
     /* 274880 00374700 16010424 */  addiu      $a0, $zero, 0x116
-    /* 274884 00374704 68E70D0C */  jal        func_00379DA0
+    /* 274884 00374704 68E70D0C */  jal        RpAtomicSetStreamAlwaysCallBack
     /* 274888 00374708 204CA524 */   addiu     $a1, $a1, %lo(func_00374C20)
     /* 27488C 0037470C 3700053C */  lui        $a1, %hi(func_00374CF0)
     /* 274890 00374710 16010424 */  addiu      $a0, $zero, 0x116
-    /* 274894 00374714 72E70D0C */  jal        func_00379DC8
+    /* 274894 00374714 72E70D0C */  jal        RpAtomicSetStreamRightsCallBack
     /* 274898 00374718 F04CA524 */   addiu     $a1, $a1, %lo(func_00374CF0)
     /* 27489C 0037471C 3700063C */  lui        $a2, %hi(func_00374B38)
     /* 2748A0 00374720 3700073C */  lui        $a3, %hi(func_00374B50)

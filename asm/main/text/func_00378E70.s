@@ -13,14 +13,14 @@ glabel func_00378E70
     /* 278FF0 00378E70 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 278FF4 00378E74 A01185AF */  sw         $a1, %gp_rel(D_0066C390)($gp)
     /* 278FF8 00378E78 1000B17F */  sq         $s1, 0x10($sp)
-    /* 278FFC 00378E7C 6000023C */  lui        $v0, %hi(D_006011F0)
+    /* 278FFC 00378E7C 6000023C */  lui        $v0, %hi(atomicTKList)
     /* 279000 00378E80 2D888000 */  daddu      $s1, $a0, $zero
     /* 279004 00378E84 8300083C */  lui        $t0, %hi(D_0082A928)
-    /* 279008 00378E88 F011448C */  lw         $a0, %lo(D_006011F0)($v0)
+    /* 279008 00378E88 F011448C */  lw         $a0, %lo(atomicTKList)($v0)
     /* 27900C 00378E8C 0400093C */  lui        $t1, (0x40010 >> 16)
-    /* 279010 00378E90 5CC9858F */  lw         $a1, %gp_rel(D_00667B4C)($gp)
+    /* 279010 00378E90 5CC9858F */  lw         $a1, %gp_rel(_rpAtomicFreeListBlockSize)($gp)
     /* 279014 00378E94 28A90825 */  addiu      $t0, $t0, %lo(D_0082A928)
-    /* 279018 00378E98 60C9878F */  lw         $a3, %gp_rel(D_00667B50)($gp)
+    /* 279018 00378E98 60C9878F */  lw         $a3, %gp_rel(_rpAtomicFreeListPreallocBlocks)($gp)
     /* 27901C 00378E9C 10000624 */  addiu      $a2, $zero, 0x10
     /* 279020 00378EA0 2000B07F */  sq         $s0, 0x20($sp)
     /* 279024 00378EA4 0000BFFF */  sd         $ra, 0x0($sp)
@@ -32,13 +32,13 @@ glabel func_00378E70
     /* 27903C 00378EBC 21209000 */  addu       $a0, $a0, $s0
     /* 279040 00378EC0 19004010 */  beqz       $v0, .L00378F28
     /* 279044 00378EC4 000082AC */   sw        $v0, 0x0($a0)
-    /* 279048 00378EC8 6000023C */  lui        $v0, %hi(D_00601208)
+    /* 279048 00378EC8 6000023C */  lui        $v0, %hi(clumpTKList)
     /* 27904C 00378ECC 8300083C */  lui        $t0, %hi(D_0082A950)
-    /* 279050 00378ED0 0812448C */  lw         $a0, %lo(D_00601208)($v0)
+    /* 279050 00378ED0 0812448C */  lw         $a0, %lo(clumpTKList)($v0)
     /* 279054 00378ED4 0400093C */  lui        $t1, (0x40014 >> 16)
-    /* 279058 00378ED8 64C9858F */  lw         $a1, %gp_rel(D_00667B54)($gp)
+    /* 279058 00378ED8 64C9858F */  lw         $a1, %gp_rel(_rpClumpFreeListBlockSize)($gp)
     /* 27905C 00378EDC 50A90825 */  addiu      $t0, $t0, %lo(D_0082A950)
-    /* 279060 00378EE0 68C9878F */  lw         $a3, %gp_rel(D_00667B58)($gp)
+    /* 279060 00378EE0 68C9878F */  lw         $a3, %gp_rel(_rpClumpFreeListPreallocBlocks)($gp)
     /* 279064 00378EE4 10000624 */  addiu      $a2, $zero, 0x10
     /* 279068 00378EE8 4ED70C0C */  jal        func_00335D38
     /* 27906C 00378EEC 14002935 */   ori       $t1, $t1, (0x40014 & 0xFFFF)

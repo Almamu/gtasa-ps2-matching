@@ -87,7 +87,7 @@ glabel func_00377628
     /* 2778C4 00377744 80E60D0C */  jal        RpAtomicSetGeometry
     /* 2778C8 00377748 0000458C */   lw        $a1, 0x0($v0)
     /* 2778CC 0037774C 36000010 */  b          .L00377828
-    /* 2778D0 00377750 6000023C */   lui       $v0, %hi(D_006011F0)
+    /* 2778D0 00377750 6000023C */   lui       $v0, %hi(atomicTKList)
   .L00377754:
     /* 2778D4 00377754 2D388002 */  daddu      $a3, $s4, $zero
     /* 2778D8 00377758 2D204002 */  daddu      $a0, $s2, $zero
@@ -144,10 +144,10 @@ glabel func_00377628
     /* 277998 00377818 2D300000 */   daddu     $a2, $zero, $zero
     /* 27799C 0037781C 7CF20D0C */  jal        RpGeometryDestroy
     /* 2779A0 00377820 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2779A4 00377824 6000023C */  lui        $v0, %hi(D_006011F0)
+    /* 2779A4 00377824 6000023C */  lui        $v0, %hi(atomicTKList)
   .L00377828:
     /* 2779A8 00377828 2D284002 */  daddu      $a1, $s2, $zero
-    /* 2779AC 0037782C F0115024 */  addiu      $s0, $v0, %lo(D_006011F0)
+    /* 2779AC 0037782C F0115024 */  addiu      $s0, $v0, %lo(atomicTKList)
     /* 2779B0 00377830 A81180AF */  sw         $zero, %gp_rel(D_0066C398)($gp)
     /* 2779B4 00377834 AC1180AF */  sw         $zero, %gp_rel(D_0066C39C)($gp)
     /* 2779B8 00377838 2D200002 */  daddu      $a0, $s0, $zero

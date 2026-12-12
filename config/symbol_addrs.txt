@@ -29,6 +29,39 @@ RwBBoxInitialize = 0x0033AB68; // type:func
 RwBBoxAddPoint = 0x0033ABA0; // type:func
 RwBBoxContainsPoint = 0x0033AC40; // type:func
 
+// RenderWare clump and atomic APIs.
+RpAtomicSetFreeListCreateParams = 0x00379158; // type:func
+RpClumpSetFreeListCreateParams = 0x00379168; // type:func
+RpClumpForAllLights = 0x00379240; // type:func
+RpClumpForAllCameras = 0x003792C0; // type:func
+RpClumpRemoveLight = 0x00379558; // type:func
+RpClumpAddLight = 0x00379590; // type:func
+RpClumpRemoveCamera = 0x003795C8; // type:func
+RpClumpAddCamera = 0x00379600; // type:func
+RpClumpSetCallBack = 0x00379AC8; // type:func
+RpClumpGetCallBack = 0x00379AE8; // type:func
+RpClumpGetNumLights = 0x00379B30; // type:func
+RpClumpGetNumCameras = 0x00379B60; // type:func
+RpLightGetClump = 0x00379B90; // type:func
+RwCameraGetClump = 0x00379BA0; // type:func
+RpAtomicRegisterPluginStream = 0x00379D68; // type:func
+RpAtomicSetStreamAlwaysCallBack = 0x00379DA0; // type:func
+RpAtomicSetStreamRightsCallBack = 0x00379DC8; // type:func
+RpClumpSetStreamAlwaysCallBack = 0x00379E28; // type:func
+RpAtomicGetPluginOffset = 0x00379E50; // type:func
+RpClumpGetPluginOffset = 0x00379E78; // type:func
+RpAtomicValidatePlugins = 0x00379EA0; // type:func
+RpClumpValidatePlugins = 0x00379EA8; // type:func
+ClumpCallBack = 0x0037A358; // type:func
+atomicTKList = 0x006011F0; // size:0x18
+clumpTKList = 0x00601208; // size:0x18
+_rpClumpCameraExtOffset = 0x00667B44; // type:s32
+_rpClumpLightExtOffset = 0x00667B48; // type:s32
+_rpAtomicFreeListBlockSize = 0x00667B4C; // type:s32
+_rpAtomicFreeListPreallocBlocks = 0x00667B50; // type:s32
+_rpClumpFreeListBlockSize = 0x00667B54; // type:s32
+_rpClumpFreeListPreallocBlocks = 0x00667B58; // type:s32
+
 // RenderWare geometry API.
 RpGeometryTriangleGetVertexIndices = 0x0037C798; // type:func
 RpGeometryTriangleGetMaterial = 0x0037C7D0; // type:func

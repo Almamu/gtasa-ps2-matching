@@ -14,9 +14,9 @@ glabel RpAtomicDestroy
     /* 279964 003797E4 2000B07F */  sq         $s0, 0x20($sp)
     /* 279968 003797E8 2D808000 */  daddu      $s0, $a0, $zero
     /* 27996C 003797EC 1000B17F */  sq         $s1, 0x10($sp)
-    /* 279970 003797F0 6000043C */  lui        $a0, %hi(D_006011F0)
+    /* 279970 003797F0 6000043C */  lui        $a0, %hi(atomicTKList)
     /* 279974 003797F4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 279978 003797F8 F0118424 */  addiu      $a0, $a0, %lo(D_006011F0)
+    /* 279978 003797F8 F0118424 */  addiu      $a0, $a0, %lo(atomicTKList)
     /* 27997C 003797FC 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 279980 00379800 2D280002 */   daddu     $a1, $s0, $zero
     /* 279984 00379804 1400048E */  lw         $a0, 0x14($s0)

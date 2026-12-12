@@ -225,7 +225,7 @@ glabel func_00377DC8
     /* 278240 003780C0 1000A38E */  lw         $v1, 0x10($s5)
     /* 278244 003780C4 0B007610 */  beq        $v1, $s6, .L003780F4
     /* 278248 003780C8 B8A25124 */   addiu     $s1, $v0, %lo(func_0037A2B8)
-    /* 27824C 003780CC 58C9848F */  lw         $a0, %gp_rel(D_00667B48)($gp)
+    /* 27824C 003780CC 58C9848F */  lw         $a0, %gp_rel(_rpClumpLightExtOffset)($gp)
   .L003780D0:
     /* 278250 003780D0 2D288002 */  daddu      $a1, $s4, $zero
     /* 278254 003780D4 0000708C */  lw         $s0, 0x0($v1)
@@ -235,13 +235,13 @@ glabel func_00377DC8
     /* 278264 003780E4 03004010 */  beqz       $v0, .L003780F4
     /* 278268 003780E8 2D180002 */   daddu     $v1, $s0, $zero
     /* 27826C 003780EC F8FF7654 */  bnel       $v1, $s6, .L003780D0
-    /* 278270 003780F0 58C9848F */   lw        $a0, %gp_rel(D_00667B48)($gp)
+    /* 278270 003780F0 58C9848F */   lw        $a0, %gp_rel(_rpClumpLightExtOffset)($gp)
   .L003780F4:
     /* 278274 003780F4 3800023C */  lui        $v0, %hi(func_0037A308)
     /* 278278 003780F8 1800A38E */  lw         $v1, 0x18($s5)
     /* 27827C 003780FC 0B007710 */  beq        $v1, $s7, .L0037812C
     /* 278280 00378100 08A35124 */   addiu     $s1, $v0, %lo(func_0037A308)
-    /* 278284 00378104 54C9848F */  lw         $a0, %gp_rel(D_00667B44)($gp)
+    /* 278284 00378104 54C9848F */  lw         $a0, %gp_rel(_rpClumpCameraExtOffset)($gp)
   .L00378108:
     /* 278288 00378108 2D288002 */  daddu      $a1, $s4, $zero
     /* 27828C 0037810C 0000708C */  lw         $s0, 0x0($v1)
@@ -251,12 +251,12 @@ glabel func_00377DC8
     /* 27829C 0037811C 03004010 */  beqz       $v0, .L0037812C
     /* 2782A0 00378120 2D180002 */   daddu     $v1, $s0, $zero
     /* 2782A4 00378124 F8FF7754 */  bnel       $v1, $s7, .L00378108
-    /* 2782A8 00378128 54C9848F */   lw        $a0, %gp_rel(D_00667B44)($gp)
+    /* 2782A8 00378128 54C9848F */   lw        $a0, %gp_rel(_rpClumpCameraExtOffset)($gp)
   .L0037812C:
-    /* 2782AC 0037812C 6000043C */  lui        $a0, %hi(D_00601208)
+    /* 2782AC 0037812C 6000043C */  lui        $a0, %hi(clumpTKList)
     /* 2782B0 00378130 2D28A002 */  daddu      $a1, $s5, $zero
     /* 2782B4 00378134 BCE10C0C */  jal        _rwPluginRegistryGetSize
-    /* 2782B8 00378138 08128424 */   addiu     $a0, $a0, %lo(D_00601208)
+    /* 2782B8 00378138 08128424 */   addiu     $a0, $a0, %lo(clumpTKList)
     /* 2782BC 0037813C 3000A38F */  lw         $v1, 0x30($sp)
     /* 2782C0 00378140 0C006324 */  addiu      $v1, $v1, 0xC
     /* 2782C4 00378144 21186200 */  addu       $v1, $v1, $v0

@@ -1,0 +1,335 @@
+#include "baclump.h"
+#include "../src/plcore/batkreg.h"
+
+#undef RpClumpSetCallBack
+#undef RpClumpGetCallBack
+
+enum { rpATOMICPRIVATEWORLDBOUNDDIRTY = 1 };
+
+extern RwPluginRegistry atomicTKList;
+extern RwPluginRegistry clumpTKList;
+extern RwInt32 _rpClumpCameraExtOffset, _rpClumpLightExtOffset;
+extern RwInt32 _rpAtomicFreeListBlockSize, _rpAtomicFreeListPreallocBlocks;
+extern RwInt32 _rpClumpFreeListBlockSize, _rpClumpFreeListPreallocBlocks;
+extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *, RwUInt32);
+extern RpClump *RpClumpForAllCameras(RpClump *, RwCameraCallBack, void *);
+
+typedef struct RpClumpCameraExt RpClumpCameraExt;
+
+struct RpClumpCameraExt
+{
+    RpClump *clump;
+    RwLLLink inClumpLink;
+};
+
+typedef struct RpClumpLightExt RpClumpLightExt;
+
+struct RpClumpLightExt
+{
+    RpClump *clump;
+    RwLLLink inClumpLink;
+};
+
+#define RPCLUMPLIGHTEXTFROMLIGHT(light) ((RpClumpLightExt *)((RwUInt8 *)(light) + _rpClumpLightExtOffset))
+#define RPLIGHTFROMCLUMPLIGHTEXT(ext) ((RpLight *)((RwUInt8 *)(ext) - _rpClumpLightExtOffset))
+#define RPCLUMPCAMERAEXTFROMCAMERA(camera) ((RpClumpCameraExt *)((RwUInt8 *)(camera) + _rpClumpCameraExtOffset))
+#define RPCAMERAFROMCLUMPCAMERAEXT(ext) ((RwCamera *)((RwUInt8 *)(ext) - _rpClumpCameraExtOffset))
+#define RPCLUMPLIGHTEXTFROMCONSTLIGHT(light) \
+    ((const RpClumpLightExt *)((const RwUInt8 *)(light) + _rpClumpLightExtOffset))
+#define RPCLUMPCAMERAEXTFROMCONSTCAMERA(camera) \
+    ((const RpClumpCameraExt *)((const RwUInt8 *)(camera) + _rpClumpCameraExtOffset))
+
+static RpAtomic *CountAtomic(RpAtomic *atomic, void *pData)
+{
+    (*(RwInt32 *)pData)++;
+
+    return atomic;
+}
+
+static RpLight *CountLight(RpLight *light, void *pData)
+{
+    (*(RwInt32 *)pData)++;
+
+    return light;
+}
+
+static RwCamera *CountCamera(RwCamera *camera, void *pData)
+{
+    (*(RwInt32 *)pData)++;
+
+    return camera;
+}
+
+RpClump *ClumpCallBack(RpClump *clump, void *data)
+{
+    return clump;
+}
+
+void RpAtomicSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
+{
+    _rpAtomicFreeListBlockSize = blockSize;
+    _rpAtomicFreeListPreallocBlocks = numBlocksToPrealloc;
+}
+
+void RpClumpSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
+{
+    _rpClumpFreeListBlockSize = blockSize;
+    _rpClumpFreeListPreallocBlocks = numBlocksToPrealloc;
+}
+
+RwInt32 RpClumpGetNumAtomics(RpClump *clump)
+{
+    RwInt32 nNumAtomics = 0;
+
+    RpClumpForAllAtomics(clump, CountAtomic, &nNumAtomics);
+
+    return nNumAtomics;
+}
+
+RwInt32 RpClumpGetNumLights(RpClump *clump)
+{
+    RwInt32 nNumLights = 0;
+
+    RpClumpForAllLights(clump, CountLight, &nNumLights);
+
+    return nNumLights;
+}
+
+RwInt32 RpClumpGetNumCameras(RpClump *clump)
+{
+    RwInt32 nNumCameras = 0;
+
+    RpClumpForAllCameras(clump, CountCamera, &nNumCameras);
+
+    return nNumCameras;
+}
+
+RpClump *RpClumpForAllAtomics(RpClump *clump, RpAtomicCallBack callback, void *pData)
+{
+    RwLLLink *end, *cur, *next;
+
+    cur = rwLinkListGetFirstLLLink(&clump->atomicList);
+    end = rwLinkListGetTerminator(&clump->atomicList);
+    while (cur != end)
+    {
+        RpAtomic *atomic = rwLLLinkGetData(cur, RpAtomic, inClumpLink);
+
+        next = rwLLLinkGetNext(cur);
+
+        if (!callback(atomic, pData))
+        {
+            return clump;
+        }
+
+        cur = next;
+    }
+
+    return clump;
+}
+
+RpClump *RpClumpForAllCameras(RpClump *clump, RwCameraCallBack callback, void *pData)
+{
+    RwLLLink *end, *cur, *next;
+
+    cur = rwLinkListGetFirstLLLink(&clump->cameraList);
+    end = rwLinkListGetTerminator(&clump->cameraList);
+    while (cur != end)
+    {
+        RwCamera *camera = RPCAMERAFROMCLUMPCAMERAEXT(rwLLLinkGetData(cur, RpClumpCameraExt, inClumpLink));
+
+        next = rwLLLinkGetNext(cur);
+
+        if (!callback(camera, pData))
+        {
+            return clump;
+        }
+
+        cur = next;
+    }
+
+    return clump;
+}
+
+RpClump *RpClumpForAllLights(RpClump *clump, RpLightCallBack callback, void *pData)
+{
+    RwLLLink *end, *cur, *next;
+
+    cur = rwLinkListGetFirstLLLink(&clump->lightList);
+    end = rwLinkListGetTerminator(&clump->lightList);
+    while (cur != end)
+    {
+        RpLight *light = RPLIGHTFROMCLUMPLIGHTEXT(rwLLLinkGetData(cur, RpClumpLightExt, inClumpLink));
+
+        next = rwLLLinkGetNext(cur);
+
+        if (!callback(light, pData))
+        {
+            return clump;
+        }
+
+        cur = next;
+    }
+
+    return clump;
+}
+
+RpClump *RpLightGetClump(const RpLight *light)
+{
+    const RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMCONSTLIGHT(light);
+
+    return lightExt->clump;
+}
+
+RpClump *RwCameraGetClump(const RwCamera *camera)
+{
+    const RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCONSTCAMERA(camera);
+
+    return cameraExt->clump;
+}
+
+RpClump *RpClumpSetCallBack(RpClump *clump, RpClumpCallBack callback)
+{
+    if (callback)
+    {
+        clump->callback = callback;
+    }
+    else
+    {
+        clump->callback = ClumpCallBack;
+    }
+
+    return clump;
+}
+
+RpClumpCallBack RpClumpGetCallBack(const RpClump *clump)
+{
+    if (clump->callback != ClumpCallBack)
+    {
+        return clump->callback;
+    }
+
+    return NULL;
+}
+
+RpClump *RpClumpAddLight(RpClump *clump, RpLight *light)
+{
+    RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMLIGHT(light);
+
+    RwLLLink *link = &lightExt->inClumpLink;
+    RwLLLink *list = &clump->lightList.link;
+
+    link->next = list->next;
+    lightExt->inClumpLink.prev = list;
+    lightExt->clump = clump;
+    list->next->prev = link;
+    list->next = link;
+
+    return clump;
+}
+
+RpClump *RpClumpRemoveLight(RpClump *clump, RpLight *light)
+{
+    RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMLIGHT(light);
+
+    lightExt->clump = NULL;
+    rwLinkListRemoveLLLink(&lightExt->inClumpLink);
+    lightExt->inClumpLink.next = NULL;
+    lightExt->inClumpLink.prev = NULL;
+
+    return clump;
+}
+
+RpClump *RpClumpAddCamera(RpClump *clump, RwCamera *camera)
+{
+    RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCAMERA(camera);
+
+    RwLLLink *link = &cameraExt->inClumpLink;
+    RwLLLink *list = &clump->cameraList.link;
+
+    link->next = list->next;
+    cameraExt->inClumpLink.prev = list;
+    cameraExt->clump = clump;
+    list->next->prev = link;
+    list->next = link;
+
+    return clump;
+}
+
+RpClump *RpClumpRemoveCamera(RpClump *clump, RwCamera *camera)
+{
+    RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCAMERA(camera);
+
+    cameraExt->clump = NULL;
+    rwLinkListRemoveLLLink(&cameraExt->inClumpLink);
+    cameraExt->inClumpLink.next = NULL;
+    cameraExt->inClumpLink.prev = NULL;
+
+    return clump;
+}
+
+RwInt32 RpAtomicRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                               RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
+{
+    return _rwPluginRegistryAddPlugin(&atomicTKList, size, pluginID, constructCB, destructCB, copyCB);
+}
+
+RwInt32 RpClumpRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                              RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
+{
+    return _rwPluginRegistryAddPlugin(&clumpTKList, size, pluginID, constructCB, destructCB, copyCB);
+}
+
+RwInt32 RpAtomicRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                     RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB)
+{
+    return _rwPluginRegistryAddPluginStream(&atomicTKList, pluginID, readCB, writeCB, getSizeCB);
+}
+
+RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB)
+{
+    return _rwPluginRegistryAddPlgnStrmlwysCB(&atomicTKList, pluginID, alwaysCB);
+}
+
+RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB)
+{
+    return _rwPluginRegistryAddPlgnStrmRightsCB(&atomicTKList, pluginID, rightsCB);
+}
+
+RwInt32 RpClumpRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                    RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB)
+{
+    return _rwPluginRegistryAddPluginStream(&clumpTKList, pluginID, readCB, writeCB, getSizeCB);
+}
+
+RwInt32 RpClumpSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB)
+{
+    return _rwPluginRegistryAddPlgnStrmlwysCB(&clumpTKList, pluginID, alwaysCB);
+}
+
+RwInt32 RpAtomicGetPluginOffset(RwUInt32 pluginID)
+{
+    return _rwPluginRegistryGetPluginOffset(&atomicTKList, pluginID);
+}
+
+RwInt32 RpClumpGetPluginOffset(RwUInt32 pluginID)
+{
+    return _rwPluginRegistryGetPluginOffset(&clumpTKList, pluginID);
+}
+
+RwBool RpAtomicValidatePlugins(const RpAtomic *atomic)
+{
+    return TRUE;
+}
+
+RwBool RpClumpValidatePlugins(const RpClump *clump)
+{
+    return TRUE;
+}
+
+RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame)
+{
+    _rwObjectHasFrameSetFrame(atomic, frame);
+    rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
+
+    return atomic;
+}

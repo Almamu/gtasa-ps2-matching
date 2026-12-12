@@ -44,7 +44,7 @@ glabel func_00396E78
     /* 297074 00396EF4 3900053C */  lui        $a1, %hi(func_00397378)
     /* 297078 00396EF8 0F050424 */  addiu      $a0, $zero, 0x50F
     /* 29707C 00396EFC 7873A524 */  addiu      $a1, $a1, %lo(func_00397378)
-    /* 297080 00396F00 68E70D0C */  jal        func_00379DA0
+    /* 297080 00396F00 68E70D0C */  jal        RpAtomicSetStreamAlwaysCallBack
     /* 297084 00396F04 001282AF */   sw        $v0, %gp_rel(D_0066C3F0)($gp)
     /* 297088 00396F08 3900053C */  lui        $a1, %hi(func_00397448)
     /* 29708C 00396F0C 2D804000 */  daddu      $s0, $v0, $zero
