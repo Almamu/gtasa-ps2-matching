@@ -466,6 +466,11 @@ BuildingUVAInstance__FP16RxPS2AllPipeData = 0x0058AEC0; // type:func (invented n
 BuildingUVAPostMesh__FP16RxPS2AllPipeData = 0x0058B810; // type:func (invented name)
 BuildingDNUVAMaterialSetPipeline__FP10RpMaterial = 0x0058AE90; // type:func (invented name)
 
+// The PS2's controller cheat polling, button input and stamina table entry.
+DoCheats__6CCheatFv = 0x0059D080; // type:func
+AddToCheatString__6CCheatFc = 0x0059D3E0; // type:func
+StaminaCheat__6CCheatFv = 0x0059FC60; // type:func
+
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
