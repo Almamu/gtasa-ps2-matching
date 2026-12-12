@@ -3343,6 +3343,7 @@ BuildCameraMatrixForScreens__8CMirrorsFP7CMatrix = 0x002FACF0; // type:func
 BuildCamMatrix__8CMirrorsFP7CMatrix7CVector7CVector = 0x002FAFC0; // type:func
 __ct__5CHeliFiUc = 0x002FB1D0; // type:func
 __dt__5CHeliFv = 0x002FB3B0; // type:func
+ProcessControl__5CHeliFv = 0x002FB4C0; // type:func
 GetForward__7CMatrixFv = 0x002FC1E0; // type:func
 ProcessControlInputs__5CHeliFUc = 0x002FC1F0; // type:func
 ProcessFlyingCarStuff__5CHeliFv = 0x002FC750; // type:func
