@@ -2817,10 +2817,48 @@ void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int ste
     }
 }
 
+// TODO(#395): Verify the retail optimizer settings for the palette pointer advances.
+#pragma push
+#pragma opt_propagation off
+void SetDirtPaletteBank(uint32 *palette, uint8 bank, const uint32 *lighter, const uint32 *darker)
+{
+    uint32 *entry = palette + 32 * bank;
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = lighter[0];
+        entry[1] = lighter[1];
+        entry += 2;
+        lighter += 2;
+    }
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = darker[0];
+        entry[1] = darker[1];
+        entry += 2;
+        darker += 2;
+    }
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = lighter[0];
+        entry[1] = lighter[1];
+        entry += 2;
+        lighter += 2;
+    }
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = darker[0];
+        entry[1] = darker[1];
+        entry += 2;
+        darker += 2;
+    }
+}
+
 void CStreaming::Init()
 {
     Init2();
 }
+
+#pragma pop
 
 void CFileLoader::LoadLevel(const char *pDatFilename)
 {

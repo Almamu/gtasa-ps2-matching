@@ -34,6 +34,7 @@ matched:
 - LoadWeaponObject__11CFileLoaderFPCc
 - LoadZone__11CFileLoaderFPCc
 - MatchAllModelStrings__Fv
+- SetDirtPaletteBank__FPUiUcPCUiPCUi
 - __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
 constants:
   Load2dEffect__11CFileLoaderFPCc+0x4: 0x008969A8

@@ -169,7 +169,7 @@ glabel func_00895D10
     /* 85D4 00895F54 2D204000 */  daddu      $a0, $v0, $zero
     /* 85D8 00895F58 D000A627 */  addiu      $a2, $sp, 0xD0
     /* 85DC 00895F5C 9000A727 */  addiu      $a3, $sp, 0x90
-    /* 85E0 00895F60 6455220C */  jal        func_00895590
+    /* 85E0 00895F60 6455220C */  jal        SetDirtPaletteBank__FPUiUcPCUiPCUi
     /* 85E4 00895F64 01006B25 */   addiu     $t3, $t3, 0x1
     /* 85E8 00895F68 01004A25 */  addiu      $t2, $t2, 0x1
     /* 85EC 00895F6C 08004329 */  slti       $v1, $t2, 0x8
