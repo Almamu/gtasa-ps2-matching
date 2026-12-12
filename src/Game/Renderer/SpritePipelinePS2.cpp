@@ -217,7 +217,7 @@ struct PS2TexturedTriangle
 extern const PS2TexturedTriangle *D_0066CC4C;
 extern RxPipeline *D_0066CC48;
 extern RwBool8 D_0066CC50;
-extern RwBool8 D_00668E88;
+extern bool D_00668E88;
 
 // The init overlay assigns the alternate triangle callbacks at 0x898CA4 and 0x898CB8.
 // The instance and packet writer names are invented.
@@ -267,8 +267,8 @@ RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt
         D_0066CC4C = triangles;
         const RwUInt64 primitive = D_00667A68;
         D_0066CC50 = (primitive & 0x20) != 0;
-        RwBool textured = (primitive & 0x10) != 0;
-        D_00668E88 = textured ? TRUE : FALSE;
+        const RwBool textured = (primitive & 0x10) != 0;
+        D_00668E88 = textured;
 
         PS2SpriteIm3DPool *pPool = func_0036A358();
         pPool->elements = (void *)D_0066CC4C;
