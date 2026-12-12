@@ -25,28 +25,6 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/bageo
 
 extern RwPluginRegistry geometryTKList;
 
-static RwModuleInfo geometryModule;
-
-void *_rpGeometryOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    geometryModule.globalsOffset = offset;
-    geometryModule.numInstances++;
-
-    return instance;
-}
-
-void *_rpGeometryClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    geometryModule.numInstances--;
-
-    return instance;
-}
-
-RwPluginRegEntry *_rpGeometryGetTKListFirstRegEntry(void)
-{
-    return geometryTKList.firstRegEntry;
-}
-
 RpGeometry *RpGeometryTransform(RpGeometry *geometry, const RwMatrix *matrix)
 {
     RwInt32 i;

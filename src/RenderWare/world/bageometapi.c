@@ -2,6 +2,8 @@
 
 #include <string.h>
 
+#include "../src/plcore/batkreg.h"
+
 extern void func_0037FAD8(RpMeshHeader *mesh);
 typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *header, void *data);
 extern RpMeshHeader *func_0037FC98(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
@@ -16,7 +18,6 @@ extern RwInt32 _rwPluginRegistryAddPluginStream(RwPluginRegistry *registry, RwUI
                                                 RwPluginDataChunkGetSizeCallBack getSize);
 
 enum { rpTRIANGLENOMATERIAL = 0xFFFF };
-typedef RwBool (*RwPluginDataChunkAlwaysCallBack)(void *object, RwInt32 offset, RwInt32 size);
 typedef struct RpGeometryChunkInfo
 {
     RwUInt32 format;
@@ -172,4 +173,26 @@ RpGeometryChunkInfo *_rpGeometryChunkInfoRead(RwStream *stream, RpGeometryChunkI
     *bytesRead = size + 12;
 
     return geometryChunkInfo;
+}
+
+static RwModuleInfo geometryModule;
+
+void *_rpGeometryOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    geometryModule.globalsOffset = offset;
+    geometryModule.numInstances++;
+
+    return instance;
+}
+
+void *_rpGeometryClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    geometryModule.numInstances--;
+
+    return instance;
+}
+
+RwPluginRegEntry *_rpGeometryGetTKListFirstRegEntry(void)
+{
+    return geometryTKList.firstRegEntry;
 }

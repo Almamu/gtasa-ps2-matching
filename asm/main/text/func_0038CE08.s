@@ -792,7 +792,7 @@ glabel func_0038CE08
     /* 28DAC0 0038D940 20000010 */  b          .L0038D9C4
     /* 28DAC4 0038D944 00000000 */   nop
   .L0038D948:
-    /* 28DAC8 0038D948 4CF10D0C */  jal        func_0037C530
+    /* 28DAC8 0038D948 4CF10D0C */  jal        _rpGeometryGetTKListFirstRegEntry
     /* 28DACC 0038D94C 00000000 */   nop
     /* 28DAD0 0038D950 2D804000 */  daddu      $s0, $v0, $zero
     /* 28DAD4 0038D954 0C000012 */  beqz       $s0, .L0038D988

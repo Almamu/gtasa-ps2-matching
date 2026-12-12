@@ -13,4 +13,9 @@ matched:
 - RpGeometryTriangleSetVertexIndices
 - RpGeometryValidatePlugins
 - _rpGeometryChunkInfoRead
+- _rpGeometryClose
+- _rpGeometryGetTKListFirstRegEntry
+- _rpGeometryOpen
 - func_0037C9A8
+constants:
+  geometryModule: 0x0066C3A0

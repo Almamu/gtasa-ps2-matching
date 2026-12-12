@@ -91,6 +91,8 @@ RpGeometryGetPluginOffset = 0x0037CB70; // type:func
 RpGeometryValidatePlugins = 0x0037CB98; // type:func
 _rpGeometryChunkInfoRead = 0x0037CBA0; // type:func
 geometryTKList = 0x00601220; // size:0x18
+geometryModule = 0x0066C3A0; // size:0x8
+_rpGeometryGetTKListFirstRegEntry = 0x0037C530; // type:func
 
 // The skeleton termination wrapper calls the PS2 platform stub.
 RsTerminate__Fv = 0x0039B7B0; // type:func

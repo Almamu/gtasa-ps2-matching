@@ -27,8 +27,8 @@ extern void *_rpMaterialOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpMaterialClose(void *instance, RwInt32 offset, RwInt32 size);
 extern void *func_0037F340(void *instance, RwInt32 offset, RwInt32 size);
 extern void *func_0037F8F8(void *instance, RwInt32 offset, RwInt32 size);
-extern void *func_0037C518(void *instance, RwInt32 offset, RwInt32 size);
-extern void *func_0037C500(void *instance, RwInt32 offset, RwInt32 size);
+extern void *_rpGeometryOpen(void *instance, RwInt32 offset, RwInt32 size);
+extern void *_rpGeometryClose(void *instance, RwInt32 offset, RwInt32 size);
 extern void *func_00378E70(void *instance, RwInt32 offset, RwInt32 size);
 extern void *func_00378F40(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpLightOpen(void *instance, RwInt32 offset, RwInt32 size);
@@ -68,7 +68,7 @@ RwBool RpWorldPluginAttach(void)
 
     state = RwEngineRegisterPlugin(sizeof(RwFreeList *), rwID_MATERIALMODULE, _rpMaterialOpen, _rpMaterialClose);
     state |= RwEngineRegisterPlugin(rpMESHGLOBALSSIZE, rwID_MESHMODULE, func_0037F340, func_0037F8F8);
-    state |= RwEngineRegisterPlugin(sizeof(RwFreeList *), rwID_GEOMETRYMODULE, func_0037C518, func_0037C500);
+    state |= RwEngineRegisterPlugin(sizeof(RwFreeList *), rwID_GEOMETRYMODULE, _rpGeometryOpen, _rpGeometryClose);
     state |= RwEngineRegisterPlugin(sizeof(rpClumpGlobals), rwID_CLUMPMODULE, func_00378E70, func_00378F40);
     state |= RwEngineRegisterPlugin(sizeof(RwFreeList *), rwID_LIGHTMODULE, _rpLightOpen, func_0037D0E8);
     state |= RwEngineRegisterPlugin(0, rwID_SECTORMODULE, _rpSectorOpen, _rpSectorClose);
