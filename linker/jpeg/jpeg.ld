@@ -457,13 +457,6 @@ SECTIONS
         build/asm/jpeg/data/data/jtbl_008A28E0.rodata.s.o(.rodata);
         build/asm/jpeg/data/data/jtbl_008A2900.rodata.s.o(.rodata);
         build/asm/jpeg/data/data/D_008A2930.rodata.s.o(.rodata);
-        build/asm/jpeg/data/data/D_008A2938.rodata.s.o(.rodata);
-        build/asm/jpeg/data/data/D_008A2940.rodata.s.o(.rodata);
-        build/asm/jpeg/data/data/D_008A2948.rodata.s.o(.rodata);
-        build/asm/jpeg/data/data/D_008A2950.rodata.s.o(.rodata);
-        build/asm/jpeg/data/data/D_008A2958.rodata.s.o(.rodata);
-        build/asm/jpeg/data/data/D_008A2960.rodata.s.o(.rodata);
-        build/asm/jpeg/data/data/D_008A2968.rodata.s.o(.rodata);
         build/asm/jpeg/data/data/D_008A2970.rodata.s.o(.rodata);
         build/asm/jpeg/data/data/D_008A29B0.rodata.s.o(.rodata);
         build/asm/jpeg/data/data/D_008A29F0.rodata.s.o(.rodata);

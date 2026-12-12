@@ -1232,7 +1232,7 @@ glabel LoadHandlingData__16cHandlingDataMgrFv
     /* 3F7C 008918FC 381C0300 */  dsll       $v1, $v1, 16
     /* 3F80 00891900 3C200400 */  dsll32     $a0, $a0, 0
     /* 3F84 00891904 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3F88 00891908 EAC5140C */  jal        func_005317A8
+    /* 3F88 00891908 EAC5140C */  jal        dpmul
     /* 3F8C 0089190C 25206400 */   or        $a0, $v1, $a0
     /* 3F90 00891910 9AC7140C */  jal        dptofp
     /* 3F94 00891914 2D204000 */   daddu     $a0, $v0, $zero

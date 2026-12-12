@@ -59,7 +59,7 @@ glabel printfloat
   .L0053D560:
     /* 43D6E0 0053D560 48800534 */  ori        $a1, $zero, 0x8048
     /* 43D6E4 0053D564 FC2B0500 */  dsll32     $a1, $a1, 15
-    /* 43D6E8 0053D568 EAC5140C */  jal        func_005317A8
+    /* 43D6E8 0053D568 EAC5140C */  jal        dpmul
     /* 43D6EC 0053D56C FFFF5226 */   addiu     $s2, $s2, -0x1
     /* 43D6F0 0053D570 2D804000 */  daddu      $s0, $v0, $zero
   .L0053D574:
@@ -97,7 +97,7 @@ glabel printfloat
   .L0053D5E4:
     /* 43D764 0053D5E4 6500013C */  lui        $at, %hi(D_00654128)
     /* 43D768 0053D5E8 284125DC */  ld         $a1, %lo(D_00654128)($at)
-    /* 43D76C 0053D5EC EAC5140C */  jal        func_005317A8
+    /* 43D76C 0053D5EC EAC5140C */  jal        dpmul
     /* 43D770 0053D5F0 2D200002 */   daddu     $a0, $s0, $zero
     /* 43D774 0053D5F4 8CC3140C */  jal        func_00530E30
     /* 43D778 0053D5F8 2D204000 */   daddu     $a0, $v0, $zero

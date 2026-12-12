@@ -30,7 +30,7 @@ glabel func_0054F7A0
   .L0054F7E0:
     /* 44F960 0054F7E0 48800534 */  ori        $a1, $zero, 0x8048
     /* 44F964 0054F7E4 FC2B0500 */  dsll32     $a1, $a1, 15
-    /* 44F968 0054F7E8 EAC5140C */  jal        func_005317A8
+    /* 44F968 0054F7E8 EAC5140C */  jal        dpmul
     /* 44F96C 0054F7EC FFFF1026 */   addiu     $s0, $s0, -0x1
     /* 44F970 0054F7F0 2D204000 */  daddu      $a0, $v0, $zero
     /* 44F974 0054F7F4 FAFF001E */  bgtz       $s0, .L0054F7E0
