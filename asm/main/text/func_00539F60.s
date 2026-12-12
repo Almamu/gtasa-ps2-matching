@@ -174,7 +174,7 @@ glabel func_00539F60
     /* 43A344 0053A1C4 3C240400 */  dsll32     $a0, $a0, 16
     /* 43A348 0053A1C8 2D286002 */  daddu      $a1, $s3, $zero
   .L0053A1CC:
-    /* 43A34C 0053A1CC 8CC6140C */  jal        func_00531A30
+    /* 43A34C 0053A1CC 8CC6140C */  jal        dpdiv
     /* 43A350 0053A1D0 00000000 */   nop
     /* 43A354 0053A1D4 2D984000 */  daddu      $s3, $v0, $zero
   .L0053A1D8:

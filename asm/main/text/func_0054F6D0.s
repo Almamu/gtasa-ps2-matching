@@ -55,7 +55,7 @@ glabel func_0054F6D0
   .L0054F774:
     /* 44F8F4 0054F774 2D204002 */  daddu      $a0, $s2, $zero
     /* 44F8F8 0054F778 2D280001 */  daddu      $a1, $t0, $zero
-    /* 44F8FC 0054F77C 8CC6140C */  jal        func_00531A30
+    /* 44F8FC 0054F77C 8CC6140C */  jal        dpdiv
     /* 44F900 0054F780 00000000 */   nop
     /* 44F904 0054F784 1000B0DF */  ld         $s0, 0x10($sp)
     /* 44F908 0054F788 1800B1DF */  ld         $s1, 0x18($sp)

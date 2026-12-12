@@ -50,7 +50,7 @@ glabel func_005354A8
     /* 4356B8 00535538 00000000 */   nop
     /* 4356BC 0053553C 2D204000 */  daddu      $a0, $v0, $zero
     /* 4356C0 00535540 2D284000 */  daddu      $a1, $v0, $zero
-    /* 4356C4 00535544 8CC6140C */  jal        func_00531A30
+    /* 4356C4 00535544 8CC6140C */  jal        dpdiv
     /* 4356C8 00535548 00000000 */   nop
     /* 4356CC 0053554C 97010010 */  b          .L00535BAC
     /* 4356D0 00535550 0000B0DF */   ld        $s0, 0x0($sp)
@@ -160,7 +160,7 @@ glabel func_005354A8
     /* 43586C 005356EC 00000000 */   nop
     /* 435870 005356F0 2D20A002 */  daddu      $a0, $s5, $zero
     /* 435874 005356F4 2D284000 */  daddu      $a1, $v0, $zero
-    /* 435878 005356F8 8CC6140C */  jal        func_00531A30
+    /* 435878 005356F8 8CC6140C */  jal        dpdiv
     /* 43587C 005356FC 00000000 */   nop
     /* 435880 00535700 2D200002 */  daddu      $a0, $s0, $zero
     /* 435884 00535704 2D284000 */  daddu      $a1, $v0, $zero
@@ -288,7 +288,7 @@ glabel func_005354A8
     /* 435A68 005358E8 2D20A002 */  daddu      $a0, $s5, $zero
     /* 435A6C 005358EC 2D280002 */  daddu      $a1, $s0, $zero
     /* 435A70 005358F0 2DA04000 */  daddu      $s4, $v0, $zero
-    /* 435A74 005358F4 8CC6140C */  jal        func_00531A30
+    /* 435A74 005358F4 8CC6140C */  jal        dpdiv
     /* 435A78 005358F8 00000000 */   nop
     /* 435A7C 005358FC 2D204000 */  daddu      $a0, $v0, $zero
     /* 435A80 00535900 2D288002 */  daddu      $a1, $s4, $zero
@@ -353,7 +353,7 @@ glabel func_005354A8
     /* 435B64 005359E4 00000000 */   nop
     /* 435B68 005359E8 2D200002 */  daddu      $a0, $s0, $zero
     /* 435B6C 005359EC 2D284000 */  daddu      $a1, $v0, $zero
-    /* 435B70 005359F0 8CC6140C */  jal        func_00531A30
+    /* 435B70 005359F0 8CC6140C */  jal        dpdiv
     /* 435B74 005359F4 00000000 */   nop
     /* 435B78 005359F8 2D204002 */  daddu      $a0, $s2, $zero
     /* 435B7C 005359FC 6500013C */  lui        $at, %hi(D_00653520)
@@ -445,7 +445,7 @@ glabel func_005354A8
     /* 435CD4 00535B54 00000000 */   nop
     /* 435CD8 00535B58 2D20A002 */  daddu      $a0, $s5, $zero
     /* 435CDC 00535B5C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 435CE0 00535B60 8CC6140C */  jal        func_00531A30
+    /* 435CE0 00535B60 8CC6140C */  jal        dpdiv
     /* 435CE4 00535B64 00000000 */   nop
     /* 435CE8 00535B68 2D288002 */  daddu      $a1, $s4, $zero
     /* 435CEC 00535B6C 2D204000 */  daddu      $a0, $v0, $zero
