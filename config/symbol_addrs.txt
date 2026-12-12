@@ -123,6 +123,7 @@ Render__9CPlantMgrFv = 0x00489470; // type:func
 RenderBottomFromHeight__7CCloudsFv = 0x002EF140; // type:func
 RenderSunReflection__8CCoronasFv = 0x002984E0; // type:func
 RenderWaterFog__11CWaterLevelFv = 0x0018A680; // type:func
+MovingFog_Update__7CCloudsFv = 0x002F18A0; // type:func
 MovingFogRender__7CCloudsFv = 0x002F1DA0; // type:func
 VolumetricCloudsRender__7CCloudsFv = 0x002F0C30; // type:func
 

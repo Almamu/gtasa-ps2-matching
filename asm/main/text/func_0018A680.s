@@ -39,7 +39,7 @@ glabel RenderWaterFog__11CWaterLevelFv
     /* 8A864 0018A6E4 00000000 */   nop
   .L0018A6E8:
     /* 8A868 0018A6E8 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
-    /* 8A86C 0018A6EC B4D480C7 */  lwc1       $f0, %gp_rel(D_006686A4)($gp)
+    /* 8A86C 0018A6EC B4D480C7 */  lwc1       $f0, %gp_rel(m_fWaterFXStartUnderWaterness__12CPostEffects)($gp)
     /* 8A870 0018A6F0 34080046 */  c.lt.s     $f1, $f0
     /* 8A874 0018A6F4 04000145 */  bc1t       .L0018A708
     /* 8A878 0018A6F8 00000000 */   nop
