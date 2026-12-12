@@ -53,7 +53,7 @@ glabel func_0089A970
     /* D08C 0089AA0C 3E210400 */  dsrl32     $a0, $a0, 4
     /* D090 0089AA10 3E110200 */  dsrl32     $v0, $v0, 4
     /* D094 0089AA14 25208300 */  or         $a0, $a0, $v1
-    /* D098 0089AA18 E06A220C */  jal        func_0089AB80
+    /* D098 0089AA18 E06A220C */  jal        copy2area
     /* D09C 0089AA1C 25304300 */   or        $a2, $v0, $v1
     /* D0A0 0089AA20 2D804000 */  daddu      $s0, $v0, $zero
     /* D0A4 0089AA24 0E00001A */  blez       $s0, .L0089AA60

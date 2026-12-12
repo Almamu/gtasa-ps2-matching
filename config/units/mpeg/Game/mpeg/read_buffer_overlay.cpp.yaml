@@ -1,0 +1,9 @@
+src: src/Game/mpeg/read_buffer_overlay.cpp
+matched:
+- copy2area
+- readBufBeginGet
+- readBufBeginPut
+- readBufCreate
+- readBufDelete
+- readBufEndGet
+- readBufEndPut

@@ -51,7 +51,7 @@ glabel func_0089AAA0
     /* D1B0 0089AB30 5800A68F */  lw         $a2, 0x58($sp)
     /* D1B4 0089AB34 2D484002 */  daddu      $t1, $s2, $zero
     /* D1B8 0089AB38 5000A78F */  lw         $a3, 0x50($sp)
-    /* D1BC 0089AB3C E06A220C */  jal        func_0089AB80
+    /* D1BC 0089AB3C E06A220C */  jal        copy2area
     /* D1C0 0089AB40 2D502002 */   daddu     $t2, $s1, $zero
     /* D1C4 0089AB44 2D804000 */  daddu      $s0, $v0, $zero
     /* D1C8 0089AB48 6700013C */  lui        $at, (0x673038 >> 16)
