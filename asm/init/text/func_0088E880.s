@@ -230,7 +230,7 @@ glabel func_0088E880
     /* 125C 0088EBDC 2D280000 */  daddu      $a1, $zero, $zero
     /* 1260 0088EBE0 B419090C */  jal        LoadingScreen__FPCcPCcPCc
     /* 1264 0088EBE4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1268 0088EBE8 BCC5130C */  jal        func_004F16F0
+    /* 1268 0088EBE8 BCC5130C */  jal        Init__9CShoppingFv
     /* 126C 0088EBEC F80F80A3 */   sb        $zero, 0xFF8($gp) /* Failed to symbolize address 0x0066C1E8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1270 0088EBF0 2D200000 */  daddu      $a0, $zero, $zero
     /* 1274 0088EBF4 2D280000 */  daddu      $a1, $zero, $zero

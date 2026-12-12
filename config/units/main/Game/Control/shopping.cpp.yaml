@@ -18,6 +18,7 @@ matched:
 - HasPlayerBought__9CShoppingFUi
 - IncrementStat2__9CShoppingFii
 - IncrementStat__9CShoppingFii
+- Init__9CShoppingFv
 - IsValidModForVehicle__FUiP8CVehicle
 - LoadPrices__9CShoppingFPCc
 - LoadShop__9CShoppingFPCc

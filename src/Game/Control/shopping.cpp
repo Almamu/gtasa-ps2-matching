@@ -68,8 +68,11 @@ void CShopping::Init()
     ms_numBuyableItems = 0;
     gClothesHaveBeenStored = false;
 
-    memset(ms_keys, 0, sizeof(ms_keys));
-    memset(ms_bHasBought, 0, sizeof(ms_bHasBought));
+    for (int32 i = 0; i < SHOPPING_MAX_BUYABLE_ITEMS; i++)
+    {
+        ms_bHasBought[i] = false;
+        ms_keys[i] = 0;
+    }
 
     LoadStats();
 }
