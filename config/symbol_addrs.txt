@@ -742,6 +742,9 @@ RwStreamWriteInt16 = 0x00332F68; // type:func
 RwStreamReadInt16 = 0x00332F90; // type:func
 RwStreamReadInt32 = 0x00333030; // type:func
 
+// RenderWare animation toolkit freelist settings.
+RtAnimAnimationFreeListCreateParams = 0x003C0968; // type:func
+
 // RenderWare stream lifecycle.
 RwStreamSetFreeListCreateParams = 0x00338020; // type:func
 _rwStreamModuleOpen = 0x003381F8; // type:func

@@ -11,7 +11,7 @@ nonmatching RtAnimAnimationCreate, 0x1C0
 
 glabel RtAnimAnimationCreate
     /* 2C0E78 003C0CF8 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 2C0E7C 003C0CFC 18CB828F */  lw         $v0, %gp_rel(D_00667D08)($gp)
+    /* 2C0E7C 003C0CFC 18CB828F */  lw         $v0, %gp_rel(RtAnimInterpolatorInfoBlockNumEntries)($gp)
     /* 2C0E80 003C0D00 3000B17F */  sq         $s1, 0x30($sp)
     /* 2C0E84 003C0D04 2D380000 */  daddu      $a3, $zero, $zero
     /* 2C0E88 003C0D08 2000B27F */  sq         $s2, 0x20($sp)

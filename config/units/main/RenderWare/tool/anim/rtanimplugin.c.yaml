@@ -1,0 +1,9 @@
+src: src/RenderWare/tool/anim/rtanimplugin.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RtAnimAnimationDestroy
+- RtAnimAnimationFreeListCreateParams
+- RtAnimInitialize
+constants:
+  AnimClose: 0x003C1718
+  AnimOpen: 0x003C16C0

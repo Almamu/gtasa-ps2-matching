@@ -32,7 +32,7 @@ glabel RtAnimAnimationStreamRead
     /* 2BFBB4 003BFA34 F8CB0C0C */  jal        func_00332FE0
     /* 2BFBB8 003BFA38 04000624 */   addiu     $a2, $zero, 0x4
     /* 2BFBBC 003BFA3C 05004014 */  bnez       $v0, .L003BFA54
-    /* 2BFBC0 003BFA40 18CB828F */   lw        $v0, %gp_rel(D_00667D08)($gp)
+    /* 2BFBC0 003BFA40 18CB828F */   lw        $v0, %gp_rel(RtAnimInterpolatorInfoBlockNumEntries)($gp)
     /* 2BFBC4 003BFA44 C3000010 */  b          .L003BFD54
     /* 2BFBC8 003BFA48 2D100000 */   daddu     $v0, $zero, $zero
   .L003BFA4C:
@@ -127,7 +127,7 @@ glabel RtAnimAnimationStreamRead
     /* 2BFD0C 003BFB8C E4CB0C0C */  jal        RwStreamReadInt16
     /* 2BFD10 003BFB90 04000624 */   addiu     $a2, $zero, 0x4
     /* 2BFD14 003BFB94 05004014 */  bnez       $v0, .L003BFBAC
-    /* 2BFD18 003BFB98 18CB828F */   lw        $v0, %gp_rel(D_00667D08)($gp)
+    /* 2BFD18 003BFB98 18CB828F */   lw        $v0, %gp_rel(RtAnimInterpolatorInfoBlockNumEntries)($gp)
     /* 2BFD1C 003BFB9C 6D000010 */  b          .L003BFD54
     /* 2BFD20 003BFBA0 2D100000 */   daddu     $v0, $zero, $zero
   .L003BFBA4:
