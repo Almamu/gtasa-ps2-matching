@@ -1,4 +1,5 @@
 #include "video_input_buffer.h"
+#include "video_output_buffer.h"
 
 struct MpegDecoder
 {
@@ -17,7 +18,9 @@ struct MpegDecoder
 enum VideoDecoderState
 {
     VIDEO_DECODER_NORMAL = 0,
-    VIDEO_DECODER_FLUSH = 2
+    VIDEO_DECODER_ABORT = 1,
+    VIDEO_DECODER_FLUSH = 2,
+    VIDEO_DECODER_END = 3
 };
 
 struct VideoDecoder
@@ -81,12 +84,15 @@ struct MoviePlaybackWork
 {
     unsigned char bufferMemory[0x672F80];
     VideoDecoder decoder;
+    // The output ring starts at 0x673094 in the movie work area.
+    unsigned char audioWork[0x673094 - 0x672F80 - sizeof(VideoDecoder)];
+    VideoOutputBuffer output;
 };
 
 extern MoviePlaybackWork *D_0066CC54;
 extern "C" int viBufPutTs(VideoInputBuffer *, VideoTimestamp *);
 extern "C" void viBufFlush(VideoInputBuffer *);
-extern "C" int func_0089C820(unsigned char *, int, unsigned char *, int,
+static int cpy2area(unsigned char *, int, unsigned char *, int,
                             const unsigned char *, int, const unsigned char *, int);
 
 extern "C" int videoDecPutTs(VideoDecoder *decoder, long long pts, long long dts,
@@ -118,7 +124,7 @@ extern "C" int videoDecFlush(VideoDecoder *decoder)
     if (firstLength + secondLength < static_cast<int>(sizeof(sequenceEnd)))
         return 0;
 
-    int copied = func_0089C820(uncachedVideoBuffer(first), firstLength,
+    int copied = cpy2area(uncachedVideoBuffer(first), firstLength,
         uncachedVideoBuffer(second), secondLength, sequenceEnd, sizeof(sequenceEnd), 0, 0);
     viBufEndPut(&D_0066CC54->decoder.input, copied);
     viBufFlush(&decoder->input);
@@ -223,4 +229,117 @@ extern "C" void switchThread()
 {
     const int defaultThreadPriority = 2;
     RotateThreadReadyQueue(defaultThreadPriority);
+}
+
+extern "C" int viBufCount(VideoInputBuffer *);
+extern "C" int sceMpegIsRefBuffEmpty(MpegDecoder *);
+
+static inline int videoDecInputCount(VideoDecoder *decoder)
+{
+    return viBufCount(&decoder->input);
+}
+
+extern "C" int videoDecIsFlushed(VideoDecoder *decoder)
+{
+    return videoDecInputCount(decoder) == 0 && sceMpegIsRefBuffEmpty(&decoder->mpeg);
+}
+
+extern "C" int viBufReset(VideoInputBuffer *);
+extern "C" int decBs0(VideoDecoder *);
+
+extern "C" void videoDecMain(void *data)
+{
+    VideoDecoder *decoder = static_cast<VideoDecoder *>(data);
+    viBufReset(&decoder->input);
+    voBufReset(&D_0066CC54->output);
+    decBs0(decoder);
+
+    const volatile int &queuedFrames = D_0066CC54->output.count;
+    while (queuedFrames)
+    {
+    }
+
+    decoder->state = VIDEO_DECODER_END;
+}
+
+extern "C" int sceMpegIsEnd(MpegDecoder *);
+extern "C" int sceMpegGetPicture(MpegDecoder *, void *, int);
+extern "C" int sceMpegReset(MpegDecoder *);
+extern "C" void ErrMessage(const char *);
+extern const char D_0089D260[];
+extern "C" void setImageTag(unsigned int *, unsigned char *, int, int, int);
+
+extern "C" int decBs0(VideoDecoder *decoder)
+{
+    const int maximumMacroblocks = (MAX_VIDEO_WIDTH / 16) * (MAX_VIDEO_HEIGHT / 16);
+    int status = 1;
+    MpegDecoder *mpeg = &decoder->mpeg;
+
+    while (!sceMpegIsEnd(&decoder->mpeg))
+    {
+        if (decoder->state == VIDEO_DECODER_ABORT)
+        {
+            status = -1;
+            printf("decode thread: aborted\n");
+            break;
+        }
+
+        VideoOutputFrame *frame;
+        while (!(frame = voBufGetData(&D_0066CC54->output)))
+            switchThread();
+
+        if (sceMpegGetPicture(mpeg, frame->pixels, maximumMacroblocks) < 0)
+            ErrMessage(D_0089D260);
+
+        if (mpeg->frameCount == 0)
+        {
+            int i;
+            int width = mpeg->width;
+            int height = mpeg->height;
+            for (i = 0; i < D_0066CC54->output.size; ++i)
+            {
+                setImageTag(D_0066CC54->output.tags[i].tags[0], D_0066CC54->output.data[i].pixels, 0,
+                    width, height);
+                setImageTag(D_0066CC54->output.tags[i].tags[1], D_0066CC54->output.data[i].pixels, 1,
+                    width, height);
+            }
+        }
+
+        voBufIncCount(&D_0066CC54->output);
+        switchThread();
+    }
+
+    sceMpegReset(mpeg);
+    return status;
+}
+
+extern "C" void *memcpy(void *, const void *, unsigned int);
+
+static int cpy2area(unsigned char *firstDestination, int firstCapacity, unsigned char *secondDestination,
+                          int secondCapacity, const unsigned char *firstSource, int firstSize,
+                          const unsigned char *secondSource, int secondSize)
+{
+    int length = firstSize + secondSize;
+    if (firstCapacity + secondCapacity < length)
+        return 0;
+
+    if (firstSize >= firstCapacity)
+    {
+        memcpy(firstDestination, firstSource, firstCapacity);
+        memcpy(secondDestination, firstSource + firstCapacity, firstSize - firstCapacity);
+        memcpy(secondDestination + firstSize - firstCapacity, secondSource, secondSize);
+    }
+    else if (secondSize >= firstCapacity - firstSize)
+    {
+        memcpy(firstDestination, firstSource, firstSize);
+        memcpy(firstDestination + firstSize, secondSource, firstCapacity - firstSize);
+        memcpy(secondDestination, secondSource + firstCapacity - firstSize,
+            secondSize - (firstCapacity - firstSize));
+    }
+    else
+    {
+        memcpy(firstDestination, firstSource, firstSize);
+        memcpy(firstDestination + firstSize, secondSource, secondSize);
+    }
+    return length;
 }

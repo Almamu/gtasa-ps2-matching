@@ -140,9 +140,9 @@ glabel func_0089A4B0
     /* CD28 0089A6A8 442F248C */  lw         $a0, (0x672F44 & 0xFFFF)($at)
     /* CD2C 0089A6AC 78F2140C */  jal        StartThread
     /* CD30 0089A6B0 2D280000 */   daddu     $a1, $zero, $zero
-    /* CD34 0089A6B4 8A00023C */  lui        $v0, %hi(func_0089C470)
+    /* CD34 0089A6B4 8A00023C */  lui        $v0, %hi(videoDecMain)
     /* CD38 0089A6B8 6600013C */  lui        $at, (0x66BF40 >> 16)
-    /* CD3C 0089A6BC 70C44224 */  addiu      $v0, $v0, %lo(func_0089C470)
+    /* CD3C 0089A6BC 70C44224 */  addiu      $v0, $v0, %lo(videoDecMain)
     /* CD40 0089A6C0 40BF2134 */  ori        $at, $at, (0x66BF40 & 0xFFFF)
     /* CD44 0089A6C4 000062AE */  sw         $v0, 0x0($s3)
     /* CD48 0089A6C8 00400524 */  addiu      $a1, $zero, 0x4000
