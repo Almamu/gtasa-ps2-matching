@@ -23,7 +23,7 @@ glabel func_00377A48
     /* 277BF0 00377A70 36DE0D0C */  jal        _rpAtomicResyncInterpolatedSphere
     /* 277BF4 00377A74 00000000 */   nop
   .L00377A78:
-    /* 277BF8 00377A78 1CFF0C0C */  jal        func_0033FC70
+    /* 277BF8 00377A78 1CFF0C0C */  jal        RwFrameDirty
     /* 277BFC 00377A7C 2D202002 */   daddu     $a0, $s1, $zero
     /* 277C00 00377A80 06004054 */  bnel       $v0, $zero, .L00377A9C
     /* 277C04 00377A84 2D202002 */   daddu     $a0, $s1, $zero

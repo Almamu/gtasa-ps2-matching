@@ -27,7 +27,7 @@ glabel func_0039D598
     /* 29D750 0039D5D0 0400508C */  lw         $s0, 0x4($v0)
     /* 29D754 0039D5D4 2E000012 */  beqz       $s0, .L0039D690
     /* 29D758 0039D5D8 0000B18E */   lw        $s1, 0x0($s5)
-    /* 29D75C 0039D5DC 1CFF0C0C */  jal        func_0033FC70
+    /* 29D75C 0039D5DC 1CFF0C0C */  jal        RwFrameDirty
     /* 29D760 0039D5E0 2D200002 */   daddu     $a0, $s0, $zero
     /* 29D764 0039D5E4 0E004054 */  bnel       $v0, $zero, .L0039D620
     /* 29D768 0039D5E8 1000037A */   lq        $v1, 0x10($s0)

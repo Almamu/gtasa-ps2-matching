@@ -20,7 +20,7 @@ glabel func_0033B690
     /* 23B82C 0033B6AC 3000B57F */  sq         $s5, 0x30($sp)
     /* 23B830 0033B6B0 4000B47F */  sq         $s4, 0x40($sp)
     /* 23B834 0033B6B4 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 23B838 0033B6B8 20FF0C0C */  jal        func_0033FC80
+    /* 23B838 0033B6B8 20FF0C0C */  jal        RwFrameCount
     /* 23B83C 0033B6BC 2D204002 */   daddu     $a0, $s2, $zero
     /* 23B840 0033B6C0 2DA84000 */  daddu      $s5, $v0, $zero
     /* 23B844 0033B6C4 8200033C */  lui        $v1, %hi(D_008251E4)

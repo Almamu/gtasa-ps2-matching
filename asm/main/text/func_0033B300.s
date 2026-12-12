@@ -156,7 +156,7 @@ glabel func_0033B300
   .L0033B52C:
     /* 23B6AC 0033B52C 2D282002 */  daddu      $a1, $s1, $zero
     /* 23B6B0 0033B530 21104400 */  addu       $v0, $v0, $a0
-    /* 23B6B4 0033B534 28FE0C0C */  jal        func_0033F8A0
+    /* 23B6B4 0033B534 28FE0C0C */  jal        RwFrameAddChildNoUpdate
     /* 23B6B8 0033B538 0000448C */   lw        $a0, 0x0($v0)
   .L0033B53C:
     /* 23B6BC 0033B53C 6800A28F */  lw         $v0, 0x68($sp)

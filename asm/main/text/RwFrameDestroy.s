@@ -37,7 +37,7 @@ glabel RwFrameDestroy
     /* 23FCEC 0033FB6C 9800028E */  lw         $v0, 0x98($s0)
   .L0033FB70:
     /* 23FCF0 0033FB70 0B004010 */  beqz       $v0, .L0033FBA0
-    /* 23FCF4 0033FB74 6010838F */   lw        $v1, %gp_rel(D_0066C250)($gp)
+    /* 23FCF4 0033FB74 6010838F */   lw        $v1, %gp_rel(frameModule)($gp)
     /* 23FCF8 0033FB78 040040AC */  sw         $zero, 0x4($v0)
     /* 23FCFC 0033FB7C 00000000 */  nop
   .L0033FB80:
@@ -48,7 +48,7 @@ glabel RwFrameDestroy
     /* 23FD10 0033FB90 00000000 */  nop
     /* 23FD14 0033FB94 FAFF4054 */  bnel       $v0, $zero, .L0033FB80
     /* 23FD18 0033FB98 040040AC */   sw        $zero, 0x4($v0)
-    /* 23FD1C 0033FB9C 6010838F */  lw         $v1, %gp_rel(D_0066C250)($gp)
+    /* 23FD1C 0033FB9C 6010838F */  lw         $v1, %gp_rel(frameModule)($gp)
   .L0033FBA0:
     /* 23FD20 0033FBA0 8200043C */  lui        $a0, %hi(ourGlobals)
     /* 23FD24 0033FBA4 B0508424 */  addiu      $a0, $a0, %lo(ourGlobals)
