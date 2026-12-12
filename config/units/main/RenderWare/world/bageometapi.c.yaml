@@ -1,0 +1,16 @@
+src: src/RenderWare/world/bageometapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RpGeometryAddRef
+- RpGeometryGetPluginOffset
+- RpGeometryLock
+- RpGeometryRegisterPlugin
+- RpGeometryRegisterPluginStream
+- RpGeometrySetStreamAlwaysCallBack
+- RpGeometryTriangleGetMaterial
+- RpGeometryTriangleGetVertexIndices
+- RpGeometryTriangleSetMaterial
+- RpGeometryTriangleSetVertexIndices
+- RpGeometryValidatePlugins
+- _rpGeometryChunkInfoRead
+- func_0037C9A8

@@ -15,6 +15,15 @@ ftell = 0x0054CE80; // type:func
 fwrite = 0x0054D400; // type:func
 fileReadMode = 0x00667900; // size:0x4 (invented name)
 
+// RenderWare geometry API.
+RpGeometryTriangleGetVertexIndices = 0x0037C798; // type:func
+RpGeometryTriangleGetMaterial = 0x0037C7D0; // type:func
+RpGeometrySetStreamAlwaysCallBack = 0x0037CB48; // type:func
+RpGeometryGetPluginOffset = 0x0037CB70; // type:func
+RpGeometryValidatePlugins = 0x0037CB98; // type:func
+_rpGeometryChunkInfoRead = 0x0037CBA0; // type:func
+geometryTKList = 0x00601220; // size:0x18
+
 // The skeleton termination wrapper calls the PS2 platform stub.
 RsTerminate__Fv = 0x0039B7B0; // type:func
 // crt0 (0x100008) clears .sbss/.bss, sets $gp, creates the main thread and heap, then calls main(argc, argv)

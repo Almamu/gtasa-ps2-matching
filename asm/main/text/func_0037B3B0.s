@@ -39,7 +39,7 @@ glabel func_0037B3B0
     /* 27B590 0037B410 1800238E */  lw         $v1, 0x18($s1)
     /* 27B594 0037B414 20002426 */  addiu      $a0, $s1, 0x20
     /* 27B598 0037B418 50006018 */  blez       $v1, .L0037B55C
-    /* 27B59C 0037B41C 6000123C */   lui       $s2, %hi(D_00601220)
+    /* 27B59C 0037B41C 6000123C */   lui       $s2, %hi(geometryTKList)
     /* 27B5A0 0037B420 2D506000 */  daddu      $t2, $v1, $zero
     /* 27B5A4 0037B424 5C00298E */  lw         $t1, 0x5C($s1)
     /* 27B5A8 0037B428 0C000224 */  addiu      $v0, $zero, 0xC
@@ -123,11 +123,11 @@ glabel func_0037B3B0
   .L0037B550:
     /* 27B6D0 0037B550 28001024 */  addiu      $s0, $zero, 0x28
     /* 27B6D4 0037B554 20002426 */  addiu      $a0, $s1, 0x20
-    /* 27B6D8 0037B558 6000123C */  lui        $s2, %hi(D_00601220)
+    /* 27B6D8 0037B558 6000123C */  lui        $s2, %hi(geometryTKList)
   .L0037B55C:
     /* 27B6DC 0037B55C 9EFC0D0C */  jal        func_0037F278
     /* 27B6E0 0037B560 18001026 */   addiu     $s0, $s0, 0x18
-    /* 27B6E4 0037B564 20124426 */  addiu      $a0, $s2, %lo(D_00601220)
+    /* 27B6E4 0037B564 20124426 */  addiu      $a0, $s2, %lo(geometryTKList)
     /* 27B6E8 0037B568 2D282002 */  daddu      $a1, $s1, $zero
     /* 27B6EC 0037B56C BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 27B6F0 0037B570 21800202 */   addu      $s0, $s0, $v0

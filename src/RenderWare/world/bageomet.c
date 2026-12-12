@@ -23,8 +23,7 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/bageo
 /* the bounding sphere's radius is the farthest vertex's distance with this much to spare */
 #define rpGEOMETRYBOUNDINGSPHERESCALE 1.001f  /* real name unknown */
 
-/* Static in the SDK's object (sizeof(RpGeometry) is the original's 0x60): the file's .data (8d6284) */
-static RwPluginRegistry geometryTKList = {sizeof(RpGeometry), sizeof(RpGeometry), 0, 0, NULL, NULL};
+extern RwPluginRegistry geometryTKList;
 
 static RwModuleInfo geometryModule;
 
@@ -329,73 +328,6 @@ RpGeometry *RpGeometryRemoveMorphTarget(RpGeometry *geometry, RwInt32 morphTarge
     return geometry;
 }
 
-const RpGeometry *RpGeometryTriangleSetVertexIndices(const RpGeometry *geometry, RpTriangle *triangle, RwUInt16 vert1,
-                                                     RwUInt16 vert2, RwUInt16 vert3)
-{
-    triangle->vertIndex[0] = vert1;
-    triangle->vertIndex[1] = vert2;
-    triangle->vertIndex[2] = vert3;
-
-    return geometry;
-}
-
-RpGeometry *RpGeometryTriangleSetMaterial(RpGeometry *geometry, RpTriangle *triangle, RpMaterial *material)
-{
-    if (material)
-    {
-        RwInt32 index;
-
-        index = _rpMaterialListFindMaterialIndex(&geometry->matList, material);
-        if (index < 0)
-        {
-            index = _rpMaterialListAppendMaterial(&geometry->matList, material);
-            if (index < 0)
-            {
-                return NULL;
-            }
-        }
-
-        triangle->matIndex = (RwUInt16)index;
-    }
-    else
-    {
-        triangle->matIndex = rpTRIANGLENOMATERIAL;
-    }
-
-    return geometry;
-}
-
-const RpGeometry *RpGeometryTriangleGetVertexIndices(const RpGeometry *geometry, const RpTriangle *triangle, RwUInt16 *vert1,
-                                                     RwUInt16 *vert2, RwUInt16 *vert3)
-{
-    if (vert1)
-    {
-        *vert1 = triangle->vertIndex[0];
-    }
-
-    if (vert2)
-    {
-        *vert2 = triangle->vertIndex[1];
-    }
-
-    if (vert3)
-    {
-        *vert3 = triangle->vertIndex[2];
-    }
-
-    return geometry;
-}
-
-RpMaterial *RpGeometryTriangleGetMaterial(const RpGeometry *geometry, const RpTriangle *triangle)
-{
-    if (triangle->matIndex == rpTRIANGLENOMATERIAL)
-    {
-        return NULL;
-    }
-
-    return geometry->matList.materials[triangle->matIndex];
-}
-
 RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack fpCallBack, void *pData)
 {
     RwInt32 numMaterials;
@@ -410,22 +342,6 @@ RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack f
         if (!fpCallBack(material, pData))
         {
             break;
-        }
-    }
-
-    return geometry;
-}
-
-RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode)
-{
-    geometry->lockedSinceLastInst |= lockMode;
-
-    if (lockMode & rpGEOMETRYLOCKPOLYGONS)
-    {
-        if (geometry->mesh)
-        {
-            _rpMeshDestroy(geometry->mesh);
-            geometry->mesh = NULL;
         }
     }
 
@@ -550,19 +466,6 @@ RpGeometry *RpGeometryUnlock(RpGeometry *geometry)
     }
 
     return geometry;
-}
-
-const RpGeometry *RpGeometryForAllMeshes(const RpGeometry *geometry, RpMeshCallBack fpCallBack, void *pData)
-{
-    if (geometry->mesh)
-    {
-        if (_rpMeshHeaderForAllMeshes(geometry->mesh, fpCallBack, pData))
-        {
-            return geometry;
-        }
-    }
-
-    return NULL;
 }
 
 /* (rwtag, 2026-11-15) MATCHES (0 against rpworld.lib's bageomet.obj) with the two volatile reads tagged FAKEMATCH #2666:
@@ -802,33 +705,6 @@ RwBool RpGeometryDestroy(RpGeometry *geometry)
         geometry->refCount--;
     }
 
-    return TRUE;
-}
-
-RwInt32 RpGeometryRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                                 RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
-{
-    return _rwPluginRegistryAddPlugin(&geometryTKList, size, pluginID, constructCB, destructCB, copyCB);
-}
-
-RwInt32 RpGeometryRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                       RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB)
-{
-    return _rwPluginRegistryAddPluginStream(&geometryTKList, pluginID, readCB, writeCB, getSizeCB);
-}
-
-RwInt32 RpGeometrySetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB)
-{
-    return _rwPluginRegistryAddPlgnStrmlwysCB(&geometryTKList, pluginID, alwaysCB);
-}
-
-RwInt32 RpGeometryGetPluginOffset(RwUInt32 pluginID)
-{
-    return _rwPluginRegistryGetPluginOffset(&geometryTKList, pluginID);
-}
-
-RwBool RpGeometryValidatePlugins(const RpGeometry *geometry)
-{
     return TRUE;
 }
 
@@ -1258,28 +1134,5 @@ RpGeometry *RpGeometryStreamRead(RwStream *streamArg)
     }
 
     return geometry;
-}
-
-RpGeometryChunkInfo *_rpGeometryChunkInfoRead(RwStream *stream, RpGeometryChunkInfo *geometryChunkInfo, RwInt32 *bytesRead)
-{
-    RwUInt32 size;
-    RwUInt32 version;
-
-    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
-    {
-        return NULL;
-    }
-
-    memset(geometryChunkInfo, 0, sizeof(_rpGeometry));
-
-    if (RwStreamRead(stream, geometryChunkInfo, sizeof(_rpGeometry)) != sizeof(_rpGeometry))
-    {
-        return NULL;
-    }
-
-    RwStreamSkip(stream, size - sizeof(_rpGeometry));
-    *bytesRead = size + rwCHUNKHEADERSIZE;
-
-    return geometryChunkInfo;
 }
 
