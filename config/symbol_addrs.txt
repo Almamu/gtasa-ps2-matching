@@ -132,6 +132,8 @@ __ct__12CAudioSphereFv = 0x00582320; // type:func
 __dt__4CPadFv = 0x0024B6B0; // type:func
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
 iSignalSema = 0x0053B8D0; // type:func
+// The sound manager uses this default constructor for both sound arrays (0x0065AE50).
+__ct__8CAESoundFv = 0x0056CE40; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
 Stop__8CCreditsFv = 0x00322F70; // type:func
 // the power-off thread's handler, split out of 0x584C00 (j iSignalSema; nop, then padding)

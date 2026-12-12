@@ -21,4 +21,5 @@ matched:
 - StopSound__8CAESoundFv
 - UnregisterWithPhysicalEntity__8CAESoundFv
 - __as__8CAESoundFR8CAESound
+- __ct__8CAESoundFv
 - __dt__8CAESoundFv
