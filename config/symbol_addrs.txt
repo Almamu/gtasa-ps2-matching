@@ -217,6 +217,12 @@ ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
 
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
+// AudioEngine.cpp's three-instruction forwarding methods. Each tail-calls its corresponding track-manager method.
+ResetStatistics__12CAudioEngineFv = 0x00580DA0; // type:func
+InitialiseRadioStationID__12CAudioEngineFSc = 0x00581070; // type:func
+GetRadioStationNameKey__12CAudioEngineFScPc = 0x005810C0; // type:func
+DisplayRadioStationName__12CAudioEngineFv = 0x005810E0; // type:func
+PauseBeatTrack__12CAudioEngineFUc = 0x00581630; // type:func
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
 __ct__12CAudioSphereFv = 0x00582320; // type:func
 // The integer overload forwards its wave parameters to CalculateWavesOnlyForCoordinate.
