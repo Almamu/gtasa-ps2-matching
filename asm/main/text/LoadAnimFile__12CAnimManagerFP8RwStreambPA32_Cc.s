@@ -293,7 +293,7 @@ glabel LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 901C 00108E9C 2D200002 */  daddu      $a0, $s0, $zero
     /* 9020 00108EA0 2D300000 */  daddu      $a2, $zero, $zero
     /* 9024 00108EA4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 9028 00108EA8 982E040C */  jal        func_0010BA60
+    /* 9028 00108EA8 982E040C */  jal        SetNumFrames__18CAnimBlendSequenceFibbPUc
     /* 902C 00108EAC 2D404002 */   daddu     $t0, $s2, $zero
     /* 9030 00108EB0 BC03A38F */  lw         $v1, 0x3BC($sp)
     /* 9034 00108EB4 2D208002 */  daddu      $a0, $s4, $zero
@@ -316,7 +316,7 @@ glabel LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 9074 00108EF4 2D200002 */  daddu      $a0, $s0, $zero
     /* 9078 00108EF8 01000624 */  addiu      $a2, $zero, 0x1
     /* 907C 00108EFC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 9080 00108F00 982E040C */  jal        func_0010BA60
+    /* 9080 00108F00 982E040C */  jal        SetNumFrames__18CAnimBlendSequenceFibbPUc
     /* 9084 00108F04 2D404002 */   daddu     $t0, $s2, $zero
     /* 9088 00108F08 BC03A28F */  lw         $v0, 0x3BC($sp)
     /* 908C 00108F0C 2D208002 */  daddu      $a0, $s4, $zero
@@ -335,7 +335,7 @@ glabel LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 90BC 00108F3C 2D200002 */  daddu      $a0, $s0, $zero
     /* 90C0 00108F40 2D300000 */  daddu      $a2, $zero, $zero
     /* 90C4 00108F44 01000724 */  addiu      $a3, $zero, 0x1
-    /* 90C8 00108F48 982E040C */  jal        func_0010BA60
+    /* 90C8 00108F48 982E040C */  jal        SetNumFrames__18CAnimBlendSequenceFibbPUc
     /* 90CC 00108F4C 2D404002 */   daddu     $t0, $s2, $zero
     /* 90D0 00108F50 BC03A38F */  lw         $v1, 0x3BC($sp)
     /* 90D4 00108F54 2D208002 */  daddu      $a0, $s4, $zero
@@ -358,7 +358,7 @@ glabel LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 9114 00108F94 01000624 */  addiu      $a2, $zero, 0x1
     /* 9118 00108F98 2D200002 */  daddu      $a0, $s0, $zero
     /* 911C 00108F9C 2D38C000 */  daddu      $a3, $a2, $zero
-    /* 9120 00108FA0 982E040C */  jal        func_0010BA60
+    /* 9120 00108FA0 982E040C */  jal        SetNumFrames__18CAnimBlendSequenceFibbPUc
     /* 9124 00108FA4 2D404002 */   daddu     $t0, $s2, $zero
     /* 9128 00108FA8 BC03A28F */  lw         $v0, 0x3BC($sp)
     /* 912C 00108FAC 2D208002 */  daddu      $a0, $s4, $zero
@@ -789,7 +789,7 @@ glabel LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 9758 001095D8 9002A227 */  addiu      $v0, $sp, 0x290
     /* 975C 001095DC 2D384002 */  daddu      $a3, $s2, $zero
     /* 9760 001095E0 1C00458C */  lw         $a1, 0x1C($v0)
-    /* 9764 001095E4 982E040C */  jal        func_0010BA60
+    /* 9764 001095E4 982E040C */  jal        SetNumFrames__18CAnimBlendSequenceFibbPUc
     /* 9768 001095E8 2D400000 */   daddu     $t0, $zero, $zero
     /* 976C 001095EC 22000010 */  b          .L00109678
     /* 9770 001095F0 00000000 */   nop
@@ -808,7 +808,7 @@ glabel LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 97A0 00109620 9002A227 */  addiu      $v0, $sp, 0x290
     /* 97A4 00109624 2D384002 */  daddu      $a3, $s2, $zero
     /* 97A8 00109628 1C00458C */  lw         $a1, 0x1C($v0)
-    /* 97AC 0010962C 982E040C */  jal        func_0010BA60
+    /* 97AC 0010962C 982E040C */  jal        SetNumFrames__18CAnimBlendSequenceFibbPUc
     /* 97B0 00109630 2D400000 */   daddu     $t0, $zero, $zero
     /* 97B4 00109634 10000010 */  b          .L00109678
     /* 97B8 00109638 00000000 */   nop
@@ -825,7 +825,7 @@ glabel LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
     /* 97E0 00109660 1C00458C */  lw         $a1, 0x1C($v0)
     /* 97E4 00109664 2D300000 */  daddu      $a2, $zero, $zero
     /* 97E8 00109668 2D384002 */  daddu      $a3, $s2, $zero
-    /* 97EC 0010966C 982E040C */  jal        func_0010BA60
+    /* 97EC 0010966C 982E040C */  jal        SetNumFrames__18CAnimBlendSequenceFibbPUc
     /* 97F0 00109670 2D400000 */   daddu     $t0, $zero, $zero
     /* 97F4 00109674 00000000 */  nop
   .L00109678:

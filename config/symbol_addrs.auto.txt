@@ -138,6 +138,7 @@ __dt__18CAnimBlendSequenceFv = 0x0010B910; // type:func
 SetName__18CAnimBlendSequenceFPCc = 0x0010B980; // type:func
 SetBoneTag__18CAnimBlendSequenceFi = 0x0010B9B0; // type:func
 GetDataSize__18CAnimBlendSequenceFb = 0x0010B9E0; // type:func
+SetNumFrames__18CAnimBlendSequenceFibbPUc = 0x0010BA60; // type:func
 RemoveQuaternionFlips__18CAnimBlendSequenceFv = 0x0010BB50; // type:func
 Uncompress__18CAnimBlendSequenceFPUc = 0x0010BCF0; // type:func
 RemoveUncompressedData__18CAnimBlendSequenceFPUc = 0x0010BFD0; // type:func

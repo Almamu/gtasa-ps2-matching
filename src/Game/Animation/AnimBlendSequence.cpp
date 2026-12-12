@@ -63,28 +63,31 @@ void CAnimBlendSequence::SetNumFrames(int32 iNumKeyFrames, bool bHasTranslation,
     {
         SetFlag(ABS_FLAG_HASROTATION | ABS_FLAG_HASTRANSLATION);
 
-        if (pKeyMem == NULL)
+        if (pKeyMem)
+            m_pKeyFrames = pKeyMem;
+        else
         {
             if (bCompressed)
-                pKeyMem = (uint8 *)CMemoryMgr::Malloc(iNumKeyFrames * sizeof(CCompressedAnimBlendKeyFrame), 0);
+                m_pKeyFrames = (uint8 *)CMemoryMgr::Malloc(iNumKeyFrames * sizeof(CCompressedAnimBlendKeyFrame), 0);
             else
-                pKeyMem = (uint8 *)CMemoryMgr::Malloc(iNumKeyFrames * sizeof(CAnimBlendKeyFrame), 0);
+                m_pKeyFrames = (uint8 *)CMemoryMgr::Malloc(iNumKeyFrames * sizeof(CAnimBlendKeyFrame), 0);
         }
     }
     else
     {
         SetFlag(ABS_FLAG_HASROTATION);
 
-        if (pKeyMem == NULL)
+        if (pKeyMem)
+            m_pKeyFrames = pKeyMem;
+        else
         {
             if (bCompressed)
-                pKeyMem = (uint8 *)CMemoryMgr::Malloc(iNumKeyFrames * sizeof(CCompressedAnimBlendKeyFrameNoTrans), 0);
+                m_pKeyFrames = (uint8 *)CMemoryMgr::Malloc(iNumKeyFrames * sizeof(CCompressedAnimBlendKeyFrameNoTrans), 0);
             else
-                pKeyMem = (uint8 *)CMemoryMgr::Malloc(iNumKeyFrames * sizeof(CAnimBlendKeyFrameNoTrans), 0);
+                m_pKeyFrames = (uint8 *)CMemoryMgr::Malloc(iNumKeyFrames * sizeof(CAnimBlendKeyFrameNoTrans), 0);
         }
     }
 
-    m_pKeyFrames = pKeyMem;
     m_iNumKeyFrames = iNumKeyFrames;
     if (bCompressed)
         SetFlag(ABS_FLAG_ISCOMPRESSED);
