@@ -908,5 +908,6 @@ float CTimeCycle::FindFarClipForCoors(CVector Coors)
 
 void CTimeCycle::Update()
 {
-    CalcColoursForPoint(TheCamera.GetPosition(), &m_CurrentColours);
+    CVector cameraPosition = TheCamera.GetPosition();
+    CalcColoursForPoint(cameraPosition, &m_CurrentColours);
 }
