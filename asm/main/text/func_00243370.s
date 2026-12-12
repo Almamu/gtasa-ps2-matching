@@ -303,7 +303,7 @@ glabel func_00243370
     /* 14394C 002437CC 03030146 */  div.s      $f12, $f0, $f1
     /* 143950 002437D0 00000000 */  nop
     /* 143954 002437D4 00000000 */  nop
-    /* 143958 002437D8 D0DF0E0C */  jal        func_003B7F40
+    /* 143958 002437D8 D0DF0E0C */  jal        Update__22WaterCreatureManager_cFf
     /* 14395C 002437DC 00000000 */   nop
     /* 143960 002437E0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143964 002437E4 00000000 */   nop

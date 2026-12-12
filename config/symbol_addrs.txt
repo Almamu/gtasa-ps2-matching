@@ -213,6 +213,8 @@ Update__6CBirdsFv = 0x004B9560; // type:func
 Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
 // The water-creature update moves the object and refreshes its world membership.
 Update__15WaterCreature_cFf = 0x003B6F40; // type:func
+// Updates the creature manager and rejects visible spawn positions.
+Update__22WaterCreatureManager_cFf = 0x003B7F40; // type:func
 
 // Lifetimes of the scripted-effect arrays, called from the static initializer at 0x0065A710.
 __ct__9C2dEffectFv = 0x004A3E10; // type:func
