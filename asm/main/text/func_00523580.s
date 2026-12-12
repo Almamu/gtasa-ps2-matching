@@ -16,7 +16,7 @@ glabel func_00523580
     /* 42370C 0052358C 1B008290 */  lbu        $v0, 0x1B($a0)
     /* 423710 00523590 05004010 */  beqz       $v0, .L005235A8
     /* 423714 00523594 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 423718 00523598 802E0A0C */  jal        func_0028BA00
+    /* 423718 00523598 802E0A0C */  jal        GetAcceleratedModelInfo__FP21CModelInfoAcceleratorPCcPi
     /* 42371C 0052359C 2D28E000 */   daddu     $a1, $a3, $zero
     /* 423720 005235A0 05000010 */  b          .L005235B8
     /* 423724 005235A4 000002AE */   sw        $v0, 0x0($s0)

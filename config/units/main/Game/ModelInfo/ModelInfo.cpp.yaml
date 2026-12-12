@@ -9,6 +9,7 @@ matched:
 - AddVehicleModel__10CModelInfoFi
 - AddWeaponModel__10CModelInfoFi
 - Get2dEffectStore__10CModelInfoFv
+- GetAcceleratedModelInfo__FP21CModelInfoAcceleratorPCcPi
 - GetModelInfoFromHashKey__10CModelInfoFUiPi
 - GetModelInfoUInt16__10CModelInfoFPCcPUs
 - GetModelInfo__10CModelInfoFPCcPi

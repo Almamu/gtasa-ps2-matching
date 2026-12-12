@@ -3,6 +3,7 @@
 #include "../RwStuff/handy.h"
 #include "BaseModelInfo.h"
 #include "ModelInfo.h"
+#include "ModelInfoAccel.h"
 #include "TimeModelInfo.h"
 #include "WeaponModelInfo.h"
 #include "PedModelInfo.h"
@@ -210,6 +211,25 @@ CBaseModelInfo *CModelInfo::GetModelInfo(const char *pName, int32 start, int32 e
 
         if (pModel && pModel->GetHashKey() == hashKey)
             return pModel;
+    }
+
+    return NULL;
+}
+
+// Invented name. Validates the next cached model index against the requested name (0x0028BA00).
+CBaseModelInfo *GetAcceleratedModelInfo(CModelInfoAccelerator *accelerator, const char *name, int32 *index)
+{
+    const uint32 id = accelerator->GetNextModelInfoId();
+    if (id == 0xFFFF)
+        return NULL;
+
+    CBaseModelInfo *model = CModelInfo::GetModelInfo(id);
+    if (model && model->GetHashKey() == CKeyGen::GetUppercaseKey(name))
+    {
+        // TODO(#286): The narrowing conversion gives Metrowerks the 16-bit mask at 0x0028BA70.
+        if (index)
+            *index = static_cast<uint16>(id);
+        return model;
     }
 
     return NULL;
