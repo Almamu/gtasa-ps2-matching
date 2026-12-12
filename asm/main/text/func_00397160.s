@@ -12,7 +12,7 @@ nonmatching func_00397160, 0x1C
 glabel func_00397160
     /* 2972E0 00397160 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 2972E4 00397164 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2972E8 00397168 BA360E0C */  jal        func_0038DAE8
+    /* 2972E8 00397168 BA360E0C */  jal        RpWorldSetDefaultSectorPipeline
     /* 2972EC 0039716C 2D200000 */   daddu     $a0, $zero, $zero
     /* 2972F0 00397170 0000BFDF */  ld         $ra, 0x0($sp)
     /* 2972F4 00397174 0800E003 */  jr         $ra

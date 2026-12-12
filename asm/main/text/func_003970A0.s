@@ -21,7 +21,7 @@ glabel func_003970A0
     /* 297240 003970C0 21186200 */  addu       $v1, $v1, $v0
     /* 297244 003970C4 0F008014 */  bnez       $a0, .L00397104
     /* 297248 003970C8 540064AC */   sw        $a0, 0x54($v1)
-    /* 29724C 003970CC C6360E0C */  jal        func_0038DB18
+    /* 29724C 003970CC C6360E0C */  jal        RpAtomicSetDefaultPipeline
     /* 297250 003970D0 2D200000 */   daddu     $a0, $zero, $zero
     /* 297254 003970D4 02000324 */  addiu      $v1, $zero, 0x2
     /* 297258 003970D8 6500053C */  lui        $a1, %hi(D_0064FE70)
@@ -36,7 +36,7 @@ glabel func_003970A0
     /* 29727C 003970FC 04000010 */  b          .L00397110
     /* 297280 00397100 01000224 */   addiu     $v0, $zero, 0x1
   .L00397104:
-    /* 297284 00397104 C6360E0C */  jal        func_0038DB18
+    /* 297284 00397104 C6360E0C */  jal        RpAtomicSetDefaultPipeline
     /* 297288 00397108 00000000 */   nop
     /* 29728C 0039710C 01000224 */  addiu      $v0, $zero, 0x1
   .L00397110:

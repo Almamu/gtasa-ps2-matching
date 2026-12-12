@@ -1,0 +1,8 @@
+src: src/RenderWare/world/pipe/p2/bapipewapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RpAtomicSetDefaultPipeline
+- RpMaterialSetDefaultPipeline
+- RpWorldSetDefaultSectorPipeline
+- _rpWorldPipelineClose
+- _rpWorldPipelineOpen
