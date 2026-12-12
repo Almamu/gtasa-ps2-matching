@@ -35,17 +35,23 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
         if not isinstance(seg, dict):
             continue
         rom_end = starts[i + 1]
-        init = [(seg["vram"] + s[0] - seg["start"], s[1]) for s in seg["subsegments"] if isinstance(s, list)]
-        bss = [(s["vram"], s["type"]) for s in seg["subsegments"] if isinstance(s, dict)]
+        init = [
+            (seg["vram"] + s[0] - seg["start"], s[1], s[2] if len(s) > 2 else "")
+            for s in seg["subsegments"] if isinstance(s, list)
+        ]
+        bss = [(s["vram"], s["type"], "") for s in seg["subsegments"] if isinstance(s, dict)]
         init_end = seg["vram"] + rom_end - seg["start"]
         for group, end in ((init, init_end), (bss, init_end + seg.get("bss_size", 0))):
             group.sort()
-            for j, (vram, kind) in enumerate(group):
+            for j, (vram, kind, name) in enumerate(group):
                 nxt = group[j + 1][0] if j + 1 < len(group) else end
                 size = nxt - vram
                 kind = kind.lstrip(".")
                 # The eight MWo3 overlays pad from the end of the header at 0x40 to the first instruction at 0x80.
                 if t["out"].endswith(".PM") and kind in CODE and vram == build.OVERLAY_SLOT[0] + 0x40 and size == 0x40:
+                    continue
+                # The INIT split keeps this zero-filled block in .text to preserve the retail overlay layout.
+                if name == "text/init_text_padding":
                     continue
                 out.append((vram, size, kind))
     return out

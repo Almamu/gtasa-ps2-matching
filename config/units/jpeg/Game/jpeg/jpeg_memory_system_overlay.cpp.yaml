@@ -1,0 +1,10 @@
+src: src/Game/jpeg/jpeg_memory_system_overlay.cpp
+matched:
+- jpeg_free_large
+- jpeg_free_small
+- jpeg_get_large
+- jpeg_get_small
+- jpeg_mem_available
+- jpeg_mem_init
+- jpeg_mem_term
+- jpeg_open_backing_store

@@ -322,7 +322,7 @@ void CWaterCannon::PushPeds()
 
                             RwV3d pos = pPed->GetPosition();
                             RwV3d vel1 = 0.3f * pPed->m_vecMoveSpeed;
-                            RwV3d vel2 = CVector(0.0f, 0.0f, 0.5f) + -0.3f * pPed->m_vecMoveSpeed;
+                            RwV3d vel2 = -0.3f * pPed->m_vecMoveSpeed + CVector(0.0f, 0.0f, 0.5f);
 
                             FxPrtMult_c fxMults(1.0f, 1.0f, 1.0f, 0.6f, 0.75f, 0.0f, 0.2f);
 

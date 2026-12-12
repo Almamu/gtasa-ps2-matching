@@ -153,14 +153,14 @@ CHeli::~CHeli()
 
 // The original's case 0 to 2 and no default are from its jump table. TWEAK_HELI_FIRE_PAUSE is Android's static: the
 // original compares with a writable 0.15f in .data (8d33a4).
-// bWanted holds the wanted-level test ahead of the police-helicopter speech: with the test written in place, the
-// search light's m_SearchLightY sums its two products the other way round. It replaces FAKEMATCH #2518's five
-// incremented unused locals (pad2, 2026-11-24). The search light's two sums are written as libGTASA's columns have
+// The search light's two sums are written as libGTASA's columns have
 // them (277/278: `=` 19, `*` 42, `+` 51, `*` 74, `-` 82, which is `m_OldSearchLightX[1] * Interp +
 // m_OldSearchLightX[2] * (1.0f - Interp)`); cl gives the same bytes for either operand order. The DWARF's locals are
 // all the text's (TargetSpeed has no location; `num` is GetRandomNumberInRange's). (tagm, 2026-11-16)
 // pSearchLightTarget is declared in the search light's block, as the DWARF scopes it (210); same bytes. The flags'
 // const-0 ranges start at +0x70, ahead of the block, so they keep their `= false` initialisers.
+#pragma push
+#pragma inline_depth(6)  // Inline the searchlight target vector arithmetic.
 void CHeli::ProcessControl()
 {
     CAutomobile::ProcessControl();
@@ -213,11 +213,14 @@ void CHeli::ProcessControl()
         }
 
         if (m_nPhysicalFlags.bIsInWater)
-            bFireSearchLightGun = bDoSearchLight = false;
+        {
+            bDoSearchLight = false;
+            bFireSearchLightGun = false;
+        }
 
         m_bSearchLightOn = bDoSearchLight;
 
-        if (bDoSearchLight)
+        if (m_bSearchLightOn)
         {
             Int32 TimePassed, WaitBeforeOpeningFire;
             float Interp, LightDist, XDiff, YDiff, DistSqr;
@@ -230,17 +233,17 @@ void CHeli::ProcessControl()
             }
             else
             {
-                TargetPos = GetPosition() + GetForward() * 10.0f + GetUp() * -30.0f;
+                TargetPos = GetPosition() + 10.0f * GetForward() + -30.0f * GetUp();
                 TargetSpeed = GetMoveSpeed();
             }
 
             TimePassed = CTimer::GetTimeInMilliseconds() - m_LastSearchLightSample;
             while (TimePassed > HELI_SEARCHLIGHT_SAMPLE_TIME)
             {
-                for (int32 C = NUM_HELI_SEARCHLIGHT_SAMPLES - 2; C >= 0; C--)
+                for (int32 C = NUM_HELI_SEARCHLIGHT_SAMPLES - 1; C > 0; C--)
                 {
-                    m_OldSearchLightX[C + 1] = m_OldSearchLightX[C];
-                    m_OldSearchLightY[C + 1] = m_OldSearchLightY[C];
+                    m_OldSearchLightX[C] = m_OldSearchLightX[C - 1];
+                    m_OldSearchLightY[C] = m_OldSearchLightY[C - 1];
                 }
 
                 m_OldSearchLightX[0] = TargetPos.x + TargetSpeed.x * 50.0f * 2.0f;
@@ -262,7 +265,7 @@ void CHeli::ProcessControl()
             else if (LightDist < HELI_SEARCHLIGHT_FULL_RANGE)
                 m_LightBrightness = 1.0f;
             else
-                m_LightBrightness = 1.0f + (LightDist - HELI_SEARCHLIGHT_FULL_RANGE) / -20.0f;
+                m_LightBrightness = 1.0f - (LightDist - HELI_SEARCHLIGHT_FULL_RANGE) / 20.0f;
 
             XDiff = TargetPos.x - m_SearchLightX;
             YDiff = TargetPos.y - m_SearchLightY;
@@ -304,8 +307,7 @@ void CHeli::ProcessControl()
                     break;
                 }
 
-                bool bWanted = FindPlayerPed()->GetWantedLevel() != 0;
-                if (bWanted)
+                if (FindPlayerPed()->GetWantedLevel())
                     AudioEngine.SayPedless(AUDIO_EVENT_SPEECH_PED, CONTEXT_GLOBAL_POLICE_HELICOPTER, this, 0, 1.0f, 0, 0, 0);
 
                 if (CCullZones::NoPolice())
@@ -339,15 +341,16 @@ void CHeli::ProcessControl()
                             CVector TargetCoors, ToExtendAWeeBit, Temp;
 
                             TargetCoors = TargetPos;
-                            TargetCoors.x += ((CGeneral::GetRandomNumber() & 255) - 128) * 0.02f;
-                            TargetCoors.y += ((CGeneral::GetRandomNumber() & 255) - 128) * 0.02f;
+                            // TODO(#661): Recover the signed 16-bit samples before the masks at 0x002FBDA4 and 0x002FBDDC.
+                            TargetCoors.x += ((static_cast<int16>(CGeneral::GetRandomNumber()) & 255) - 128) * 0.02f;
+                            TargetCoors.y += ((static_cast<int16>(CGeneral::GetRandomNumber()) & 255) - 128) * 0.02f;
 
                             ToExtendAWeeBit = TargetPos - ShotOrigin;
                             ToExtendAWeeBit.Normalise();
 
-                            TargetCoors += ToExtendAWeeBit * 3.0f;
+                            TargetCoors += 3.0f * ToExtendAWeeBit;
                             Temp = ShotOrigin;
-                            Temp += ToExtendAWeeBit * 3.0f;
+                            Temp += 3.0f * ToExtendAWeeBit;
 
                             FireOneInstantHitRound(&Temp, &TargetCoors, HELI_GUN_DAMAGE);
 
@@ -392,7 +395,7 @@ void CHeli::ProcessControl()
                                  false, NULL, HELI_SWAT_ROPE_LIFE_TIME);
             if (!m_SwatRopeActive[Rope])
             {
-                CVector Temp = Multiply3x3(GetMatrix(), FindSwatPositionRelativeToHeli(Rope) * 0.05f);
+                CVector Temp = Multiply3x3(GetMatrix(), 0.05f * FindSwatPositionRelativeToHeli(Rope));
                 Temp.z = 0.0f;
                 CRopes::SetSpeedOfTopNode((u_native)this + Rope, Temp);
             }
@@ -413,37 +416,36 @@ void CHeli::ProcessControl()
         if (fRandVal < fChance)
             g_InterestingEvents.Add(CInterestingEvents::EHelicopterOverhead, this);
     }
+    // TODO(#661): Recover the final flag test that the retail code leaves unused at 0x002FC1A8.
+    if (m_nFlags.bWasPostponed)
+        return;
 }
 
-// PC's mouse flying: these follow the handling header's constants in .rdata, and nothing says what they were called,
-// as Planes.cpp's
-// real name unknown: named from its use in the mouse flying of CHeli::ProcessControlInputs (was fConst_871674)
-static const float HELI_MOUSE_CONTROL_MULT = 0.0025f;
-// real name unknown: named from its use in the mouse flying of CHeli::ProcessControlInputs (was fConst_871678)
-static const float HELI_MOUSE_CONTROL_RETURN_LIMIT = 0.5f;
-// real name unknown: named from its use in the mouse flying of CHeli::ProcessControlInputs (was fConst_87167c)
-static const float HELI_MOUSE_CONTROL_RETURN_RATE = 0.98f;
-
-// PC's: Android reads the keyboard through CHID, and PC flies with the mouse, as CPlane::ProcessControlInputs does,
-// and turns with the look buttons
 void CHeli::ProcessControlInputs(uint8 CtrlNum)
 {
     CPad *pPad = CPad::GetPad(CtrlNum);
 
     m_fThrottleControl = (pPad->GetAccelerate() - pPad->GetBrake()) / 255.0f;
 
-    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
-    CVehicle::m_nLastControlInput = 0;
-    m_fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
-    m_fRollControl = -pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
+    if (!bHeliControlsCheat)
+    {
+        m_fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
+        m_fRollControl = -pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
 
+        m_fYawControl = pPad->GetLookRight();
+        if (pPad->GetLookLeft())
+            m_fYawControl = -1.0f;
+    }
+    else
+    {
+        m_fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
 
-    m_fPitchControl = CMaths::Max(-1.0f, CMaths::Min(1.0f, m_fPitchControl));
-    m_fRollControl = CMaths::Max(-1.0f, CMaths::Min(1.0f, m_fRollControl));
+        m_fRollControl = pPad->GetLookLeft();
+        if (pPad->GetLookRight())
+            m_fRollControl = -1.0f;
 
-    m_fYawControl = pPad->GetLookRight();
-    if (pPad->GetLookLeft())
-        m_fYawControl = -1.0f;
+        m_fYawControl = pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
+    }
 
     // the horn button hovers: pitch and roll steer against the heli's drift (clamped to +-2)
     if (pPad->GetHorn() && GetMatrix().GetUp().z > 0.0f)
@@ -468,11 +470,12 @@ void CHeli::ProcessControlInputs(uint8 CtrlNum)
     {
         FindPlayerPed()->KeepAreaAroundPlayerClear();
 
-        float Speed = m_vecMoveSpeed.Magnitude();
+        const CVector &moveSpeed = m_vecMoveSpeed;
+        float Speed = moveSpeed.Magnitude();
 
         if (Speed > 0.28f)
         {
-            SetMoveSpeed(m_vecMoveSpeed * (0.28f / Speed));
+            SetMoveSpeed((0.28f / Speed) * moveSpeed);
         }
     }
 
@@ -485,7 +488,7 @@ void CHeli::ProcessControlInputs(uint8 CtrlNum)
 }
 
 
-// The throttle test is against the double 0.0 (`fcomp qword`), as the original's is
+#pragma pop
 void CHeli::ProcessFlyingCarStuff()
 {
     bool bDoRotorWooop = false;
@@ -510,7 +513,7 @@ void CHeli::ProcessFlyingCarStuff()
             {
                 FlyingControl(FLIGHTMODEL_RCHELI, m_fYawControl, m_fPitchControl, m_fRollControl, m_fThrottleControl);
             }
-            else if (!(nNoOfContactWheels >= 4 || bSittingOnWater) || m_fThrottleControl > 0.0 ||
+            else if (!(nNoOfContactWheels >= 4 || bSittingOnWater) || m_fThrottleControl > 0.0f ||
                      CMaths::Abs(m_vecMoveSpeed.x) > 0.02f || CMaths::Abs(m_vecMoveSpeed.y) > 0.02f ||
                      CMaths::Abs(m_vecMoveSpeed.z) > 0.02f)
             {
@@ -528,23 +531,21 @@ void CHeli::ProcessFlyingCarStuff()
             RpAtomic **ppAtomicData = &pRotorAtomic;
             RwFrameForAllObjects(m_aCarNodes[HELI_STATIC_ROTOR], GetCurrentAtomicObjectCB, ppAtomicData);
             if (pRotorAtomic)
-            {
                 fRotorRadius = RpAtomicGetBoundingSphere(pRotorAtomic)->radius;
 
-                if (fRotorRadius > 0.1f)
-                {
-                    float fRotorImpactMult = 1.0f;
-                    if (GetModelIndex() == MODEL_RCRAIDER || GetModelIndex() == MODEL_RCGOBLIN)
-                        fRotorImpactMult = 0.9f;
-                    else if (GetModelIndex() == MODEL_SPARROW || GetModelIndex() == MODEL_SEASPAR)
-                        fRotorImpactMult = 0.8f;
-                    else if (GetModelIndex() == MODEL_HUNTER)
-                        fRotorImpactMult = 0.5f;
+            if (fRotorRadius > 0.1f)
+            {
+                float fRotorImpactMult = 1.0f;
+                if (GetModelIndex() == MODEL_RCRAIDER || GetModelIndex() == MODEL_RCGOBLIN)
+                    fRotorImpactMult = 0.9f;
+                else if (GetModelIndex() == MODEL_SPARROW || GetModelIndex() == MODEL_SEASPAR)
+                    fRotorImpactMult = 0.8f;
+                else if (GetModelIndex() == MODEL_HUNTER)
+                    fRotorImpactMult = 0.5f;
 
-                    if (GetStatus() == STATUS_PLAYER || GetStatus() == STATUS_PLAYER_REMOTE)
-                    {
-                        DoBladeCollision(matRotor.GetTranslate(), GetMatrix(), -3, fRotorRadius, fRotorImpactMult);
-                    }
+                if (GetStatus() == STATUS_PLAYER || GetStatus() == STATUS_PLAYER_REMOTE)
+                {
+                    DoBladeCollision(matRotor.GetTranslate(), GetMatrix(), -3, fRotorRadius, fRotorImpactMult);
                 }
             }
 
@@ -583,10 +584,10 @@ void CHeli::ProcessFlyingCarStuff()
 
     if (bDoRotorWooop && m_aCarNodes[HELI_STATIC_ROTOR])
     {
-        float fMag;
         CVector vecCameraOffset = TheCamera.GetPosition() - GetPosition();
+        float fMag = vecCameraOffset.MagnitudeSqr();
 
-        if (vecCameraOffset.MagnitudeSqr() < 400.0f && CMaths::Abs(PropRotate - m_aWheelPitchAngles[1]) > 0.5235988f)
+        if (fMag < 400.0f && CMaths::Abs(PropRotate - m_aWheelPitchAngles[1]) > 0.5235988f)
         {
             CMatrix rotorMat, tempMat;
             rotorMat.Attach(RwFrameGetMatrix(m_aCarNodes[HELI_STATIC_ROTOR]), false);
@@ -594,7 +595,7 @@ void CHeli::ProcessFlyingCarStuff()
             CVector vecRotorRight = rotorMat.GetRight();
             vecRotorRight = Multiply3x3(GetMatrix(), vecRotorRight);
 
-            fMag = CMaths::Sqrt(vecCameraOffset.MagnitudeSqr());
+            fMag = CMaths::Sqrt(fMag);
             vecCameraOffset /= MAX(0.01f, fMag);
 
             if (CMaths::Abs(DotProduct(vecCameraOffset, vecRotorRight)) > 0.95f)

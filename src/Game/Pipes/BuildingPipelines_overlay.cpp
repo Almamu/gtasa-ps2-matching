@@ -110,7 +110,65 @@ RwBool CCustomBuildingDNPipeline::CreatePipe()
     return TRUE;
 }
 
-extern "C" RxPipeline *func_0089E9F0();
+static inline RxPipeline *CreateBuildingEnvMapMaterialPipeline(PS2MaterialCluster &position, PS2MaterialCluster &texCoords,
+    PS2MaterialCluster &colour, PS2MaterialCluster &envMapColour, RwUInt32 colourFormat,
+    const RwUInt32 *definition, RwUInt32 pipelineId)
+{
+    memcpy(&position, &D_00601590, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(position, VifUnpackCommand(VIF_UNPACK_V4_16));
+
+    memcpy(&texCoords, &D_006015A0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(texCoords, VifUnpackCommand(VIF_UNPACK_V2_16));
+
+    memcpy(&colour, &D_006015B0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(colour, VifUnpackCommand(colourFormat, VIF_UNPACK_UNSIGNED));
+
+    memcpy(&envMapColour, &D_006015C0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(envMapColour, VifUnpackCommand(VIF_UNPACK_V4_8));
+
+    PS2PipelineRegistration registration;
+    registration.pDefinition = definition;
+    registration.materialPipelineId = 0;
+    registration.pipelineId = pipelineId;
+    registration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
+    registration.pPipeline = NULL;
+    RegisterPS2Pipeline(&registration);
+    return GetPS2Pipeline(pipelineId);
+}
+
+extern PS2MaterialCluster D_0086BE40;
+extern PS2MaterialCluster D_0086BE50;
+extern PS2MaterialCluster D_0086BE60;
+extern PS2MaterialCluster D_0086BE70;
+
+extern const RwUInt32 D_008A30D0[];
+extern const RwUInt32 vu_005E0710[];
+extern const RwUInt32 *D_006293E0[];
+
+extern "C" RxPipeline *func_0089E9F0()
+{
+    // TODO(#672) Recover the original VU program table initializer.
+    D_006293E0[4] = vu_005E0710;
+    D_006293E0[5] = vu_005E0710;
+    D_006293E0[1] = vu_005E0710;
+    D_006293E0[6] = vu_005E0710;
+    D_006293E0[7] = vu_005E0710;
+    D_006293E0[2] = vu_005E0710;
+    D_006293E0[3] = vu_005E0710;
+    D_006293E0[12] = vu_005E0710;
+    D_006293E0[13] = vu_005E0710;
+    D_006293E0[8] = vu_005E0710;
+    D_006293E0[9] = vu_005E0710;
+    D_006293E0[14] = vu_005E0710;
+    D_006293E0[15] = vu_005E0710;
+    D_006293E0[10] = vu_005E0710;
+    D_006293E0[11] = vu_005E0710;
+    D_006293E0[0] = vu_005E0710;
+
+    return CreateBuildingEnvMapMaterialPipeline(D_0086BE40, D_0086BE50, D_0086BE60, D_0086BE70,
+        VIF_UNPACK_V4_8, D_008A30D0, 0x53F2008D);
+}
+
 extern "C" RwBool func_0052BAA0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern RxPipeline *D_0066C91C;
 extern RxPipeline *D_0066C920;
@@ -128,7 +186,39 @@ extern "C" RwBool func_0089EC50()
     return TRUE;
 }
 
-extern "C" RxPipeline *func_0089ED10();
+extern PS2MaterialCluster D_0086BDC0;
+extern PS2MaterialCluster D_0086BDD0;
+extern PS2MaterialCluster D_0086BDE0;
+extern PS2MaterialCluster D_0086BDF0;
+
+extern const RwUInt32 D_008A3180[];
+extern const RwUInt32 vu_005E1FD0[];
+extern const RwUInt32 *D_00629340[];
+
+extern "C" RxPipeline *func_0089ED10()
+{
+    // TODO(#672) Recover the original VU program table initializer.
+    D_00629340[4] = vu_005E1FD0;
+    D_00629340[5] = vu_005E1FD0;
+    D_00629340[0] = vu_005E1FD0;
+    D_00629340[1] = vu_005E1FD0;
+    D_00629340[6] = vu_005E1FD0;
+    D_00629340[7] = vu_005E1FD0;
+    D_00629340[2] = vu_005E1FD0;
+    D_00629340[3] = vu_005E1FD0;
+    D_00629340[12] = vu_005E1FD0;
+    D_00629340[13] = vu_005E1FD0;
+    D_00629340[8] = vu_005E1FD0;
+    D_00629340[9] = vu_005E1FD0;
+    D_00629340[14] = vu_005E1FD0;
+    D_00629340[15] = vu_005E1FD0;
+    D_00629340[10] = vu_005E1FD0;
+    D_00629340[11] = vu_005E1FD0;
+
+    return CreateBuildingEnvMapMaterialPipeline(D_0086BDC0, D_0086BDD0, D_0086BDE0, D_0086BDF0,
+        VIF_UNPACK_V4_16, D_008A3180, 0x53F2008F);
+}
+
 extern "C" RwBool func_0052A830(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern RxPipeline *D_0066C900;
 extern RxPipeline *D_0066C904;

@@ -3,64 +3,64 @@
 #include <string.h>
 
 extern "C" RxPipeline *func_00896860();
-extern "C" RwBool func_003C4040(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2Sprite2dAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00896BA0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896BA0, func_003C4040)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896BA0, PS2Sprite2dAtomicSetup)
 
 extern RxPipeline *D_0066C46C;
 extern RxPipeline *D_0066C470;
 
 extern "C" RxPipeline *func_00896CB0();
-extern "C" RwBool func_0058E050(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2SpriteAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00896FE0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896FE0, func_0058E050)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896FE0, PS2SpriteAtomicSetup)
 
 extern RxPipeline *D_0066CB90;
 extern RxPipeline *D_0066CB94;
 
 extern "C" RxPipeline *func_008970F0();
-extern "C" RwBool func_004AD5D0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2SpriteQuadsAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_008974B0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008974B0, func_004AD5D0)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008974B0, PS2SpriteQuadsAtomicSetup)
 
 extern RxPipeline *D_0066C5C8;
 extern RxPipeline *D_0066C5CC;
 
 extern "C" RxPipeline *func_008975C0();
-extern "C" RwBool func_0058D470(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2SpriteCornersAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00897A70(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00897A70, func_0058D470)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00897A70, PS2SpriteCornersAtomicSetup)
 
 extern RxPipeline *D_0066CB7C;
 extern RxPipeline *D_0066CB80;
 
 extern "C" RxPipeline *func_00897B80();
-extern "C" RwBool func_004AC9D0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2SpriteQuadsAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00898020(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898020, func_004AC9D0)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898020, PS2SpriteQuadsAlternateAtomicSetup)
 
 extern RxPipeline *D_0066C5BC;
 extern RxPipeline *D_0066C5C0;
 
 extern "C" RxPipeline *func_00898130();
-extern "C" RwBool func_004B1410(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2TexturedTrianglesAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_008985F0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008985F0, func_004B1410)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008985F0, PS2TexturedTrianglesAtomicSetup)
 
 extern RxPipeline *D_0066C5DC;
 extern RxPipeline *D_0066C5E0;
 
 extern "C" RxPipeline *func_00898700();
-extern "C" RwBool func_005A1F40(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool PS2TexturedTrianglesAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *func_00898CE0(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898CE0, func_005A1F40)
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898CE0, PS2TexturedTrianglesAlternateAtomicSetup)
 
 extern RxPipeline *D_0066CC44;
 extern RxPipeline *D_0066CC48;

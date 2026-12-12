@@ -2428,11 +2428,11 @@ glabel Render__12CPostEffectsFv
     /* 415F58 00515DD8 00000000 */   nop
     /* 415F5C 00515DDC 00000000 */  nop
   .L00515DE0:
-    /* 415F60 00515DE0 70168293 */  lbu        $v0, %gp_rel(D_0066C860)($gp)
+    /* 415F60 00515DE0 70168293 */  lbu        $v0, %gp_rel(gUsePostEffectFogOverride)($gp)
     /* 415F64 00515DE4 04004010 */  beqz       $v0, .L00515DF8
     /* 415F68 00515DE8 00000000 */   nop
     /* 415F6C 00515DEC 006D140C */  jal        func_0051B400
-    /* 415F70 00515DF0 8CD4848F */   lw        $a0, %gp_rel(D_0066867C)($gp)
+    /* 415F70 00515DF0 8CD4848F */   lw        $a0, %gp_rel(gPostEffectFogShade)($gp)
     /* 415F74 00515DF4 00000000 */  nop
   .L00515DF8:
     /* 415F78 00515DF8 D057140C */  jal        func_00515F40

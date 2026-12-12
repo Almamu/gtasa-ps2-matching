@@ -15,16 +15,16 @@ glabel func_008A13B0
     /* 13A38 008A13B8 1000B17F */  sq         $s1, 0x10($sp)
     /* 13A3C 008A13BC 0000B07F */  sq         $s0, 0x0($sp)
     /* 13A40 008A13C0 2D888000 */  daddu      $s1, $a0, $zero
-    /* 13A44 008A13C4 7C85220C */  jal        func_008A15F0
+    /* 13A44 008A13C4 7C85220C */  jal        jpeg_mem_init
     /* 13A48 008A13C8 040080AC */   sw        $zero, 0x4($a0)
     /* 13A4C 008A13CC 3000A2FF */  sd         $v0, 0x30($sp)
     /* 13A50 008A13D0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 13A54 008A13D4 6085220C */  jal        func_008A1580
+    /* 13A54 008A13D4 6085220C */  jal        jpeg_get_small
     /* 13A58 008A13D8 68000524 */   addiu     $a1, $zero, 0x68
     /* 13A5C 008A13DC 2D804000 */  daddu      $s0, $v0, $zero
     /* 13A60 008A13E0 0D000016 */  bnez       $s0, .L008A1418
     /* 13A64 008A13E4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 13A68 008A13E8 8085220C */  jal        func_008A1600
+    /* 13A68 008A13E8 8085220C */  jal        jpeg_mem_term
     /* 13A6C 008A13EC 00000000 */   nop
     /* 13A70 008A13F0 0000228E */  lw         $v0, 0x0($s1)
     /* 13A74 008A13F4 36000324 */  addiu      $v1, $zero, 0x36

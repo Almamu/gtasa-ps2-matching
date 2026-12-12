@@ -1022,7 +1022,7 @@ int32 Interior_c::GetNumEmptyTiles(int32 x, int32 y, int32 dir, int32 size)
         bool8 fail = false;
         int32 currX = x;
 
-        while (!fail)
+        do
         {
             for (int32 i = 0; i < size; i++)
             {
@@ -1038,14 +1038,14 @@ int32 Interior_c::GetNumEmptyTiles(int32 x, int32 y, int32 dir, int32 size)
                 numEmpty++;
                 currX += increment;
             }
-        }
+        } while (!fail);
     }
     else
     {
         bool8 fail = false;
         int32 currY = y;
 
-        while (!fail)
+        do
         {
             for (int32 i = 0; i < size; i++)
             {
@@ -1061,7 +1061,7 @@ int32 Interior_c::GetNumEmptyTiles(int32 x, int32 y, int32 dir, int32 size)
                 numEmpty++;
                 currY += increment;
             }
-        }
+        } while (!fail);
     }
 
     return numEmpty;

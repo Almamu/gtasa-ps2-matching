@@ -19,7 +19,9 @@ matched:
 - MarkQuadsAndPolysToBeRendered__11CWaterLevelFiib
 - PreRenderWater__11CWaterLevelFv
 - QueueWaterRenderEntry__Fsii7CRenParii7CRenParii7CRenPar7CRenPar
+- RenderFlatWaterRectangle_OneLayer__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPari
 - RenderFlatWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
+- RenderQueuedFlatWaterTriangle__Fii7CRenParii7CRenParii7CRenPari
 - RenderQueuedWater__Fv
 - RenderWaterFog__11CWaterLevelFv
 - RenderWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
@@ -37,6 +39,7 @@ matched:
 - __ct__12CWaterVertexFv
 - __ct__17CWaterRenderEntryFv
 constants:
+  AlphaMain: 0x00664FA8
   CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy+0x6c: 0x0064BDE0
   CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy+0xd4: 0x0064BDC0
   CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy+0x118: 0x0064BD90
