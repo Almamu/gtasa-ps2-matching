@@ -188,7 +188,7 @@ glabel func_0088FBE8
     /* 24D8 0088FE58 2D28A003 */  daddu      $a1, $sp, $zero
     /* 24DC 0088FE5C 4C00A627 */  addiu      $a2, $sp, 0x4C
     /* 24E0 0088FE60 2D384002 */  daddu      $a3, $s2, $zero
-    /* 24E4 0088FE64 3A44220C */  jal        func_008910E8
+    /* 24E4 0088FE64 3A44220C */  jal        _skipMB0
     /* 24E8 0088FE68 4800A827 */   addiu     $t0, $sp, 0x48
     /* 24EC 0088FE6C 0C004010 */  beqz       $v0, .L0088FEA0
     /* 24F0 0088FE70 3000B127 */   addiu     $s1, $sp, 0x30
