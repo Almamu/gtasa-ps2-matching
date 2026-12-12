@@ -80,6 +80,25 @@ def select_target(target: str) -> None:
         SLOT = (img.vram, img.vram + len(img.data) + img.bss_size)
 
 
+def overlay_providers() -> dict[tuple[str, int], set[str]]:
+    """The overlay targets that define each named function in the shared slot."""
+    providers = collections.defaultdict(set)
+    for target, config in build.TARGETS.items():
+        if target == "main":
+            continue
+        starts = build.asm_objects(config)
+        for name, addr in build.symbol_addresses(config).items():
+            if starts.get(addr, (None, None))[1] == ".text" and not AUTO_NAME.match(name):
+                providers[name, addr].add(target)
+    return providers
+
+
+def overlay_alias(providers: dict[tuple[str, int], set[str]], name: str, existing: str, addr: int) -> bool:
+    """Both names refer to functions independently established in different overlays."""
+    first, second = providers.get((name, addr)), providers.get((existing, addr))
+    return bool(first and second and first.isdisjoint(second))
+
+
 def is_overlay(src: str) -> bool:
     return src.endswith("_overlay.cpp")
 
@@ -475,6 +494,7 @@ def main() -> None:
                                      if not main_target or not is_overlay(str(p)))
     sources = [str(Path(s).resolve().relative_to(ROOT)) for s in sources]
     game = Game()
+    providers = overlay_providers() if main_target else {}
     if args.fresh:
         for n, a in read_auto_names().items():
             if game.known.get(n) == a and not any(n in other for other in other_names()):
@@ -733,10 +753,18 @@ def main() -> None:
             # the Metrowerks linker folds identical functions into one copy (every CPool<...>::Flush is
             # 0x301870): a function whose address another name already has is an alias of it, which
             # config/symbol_aliases.auto.txt gives the linker (splat takes one name an address)
-            def folded(n: str, a: int) -> bool:
-                return (TEXT[0] <= a < TEXT[1] or by_addr.get(a) in LINKER_NAMES) and names.get(n, game.known.get(n, aliases.get(n, a))) == a and \
-                    by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a])
-            if folded(name, addr):
+            def linked_alias(n: str, a: int) -> bool:
+                existing = by_addr.get(a)
+                if existing is None or existing == n or AUTO_NAME.match(existing):
+                    return False
+                if names.get(n, game.known.get(n, aliases.get(n, a))) != a:
+                    return False
+                if TEXT[0] <= a < TEXT[1] or existing in LINKER_NAMES:
+                    return True
+                # The same entry offset can have a different name in each overlay. Main must link
+                # both call names, while splat still needs a single label for the shared address.
+                return overlay_alias(providers, n, existing, a)
+            if linked_alias(name, addr):
                 aliases[name] = addr
                 skip("identical code another function places (an alias of it)", src, name, by_addr[addr])
                 continue
@@ -749,7 +777,7 @@ def main() -> None:
                                               if names.get(n, game.known.get(n, aliases.get(n, a))) != a
                                               else f"{by_addr.get(a)}")
                      for n, a in proposed.items()
-                     if not folded(n, a) and (names.get(n, a) != a or game.known.get(n, a) != a or
+                     if not linked_alias(n, a) and (names.get(n, a) != a or game.known.get(n, a) != a or
                                               aliases.get(n, a) != a or
                                               (by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a])))]
             # an overlay's own copy of an inline function main has: one address, which no other name has
@@ -766,7 +794,7 @@ def main() -> None:
                     own_placed[n] = a
                 by_addr[a] = own_name(n)
             for n, a in proposed.items():
-                if folded(n, a):
+                if linked_alias(n, a):
                     aliases[n] = a
                     continue
                 names[n] = a
