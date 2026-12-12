@@ -20,7 +20,7 @@ glabel Render__12CPostEffectsFv
     /* 413D98 00513C18 88168283 */  lb         $v0, %gp_rel(D_0066C878)($gp)
     /* 413D9C 00513C1C 06004014 */  bnez       $v0, .L00513C38
     /* 413DA0 00513C20 00000000 */   nop
-    /* 413DA4 00513C24 D4D480C7 */  lwc1       $f0, %gp_rel(D_006686C4)($gp)
+    /* 413DA4 00513C24 D4D480C7 */  lwc1       $f0, %gp_rel(SCREEN_EXTRA_MULT_BASE_CAP__12CPostEffects)($gp)
     /* 413DA8 00513C28 01000224 */  addiu      $v0, $zero, 0x1
     /* 413DAC 00513C2C 881682A3 */  sb         $v0, %gp_rel(D_0066C878)($gp)
     /* 413DB0 00513C30 841680E7 */  swc1       $f0, %gp_rel(D_0066C874)($gp)
@@ -358,7 +358,7 @@ glabel Render__12CPostEffectsFv
     /* 414250 005140D0 00000000 */   nop
     /* 414254 005140D4 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 414258 005140D8 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 41425C 005140DC D0D480C7 */  lwc1       $f0, %gp_rel(D_006686C0)($gp)
+    /* 41425C 005140DC D0D480C7 */  lwc1       $f0, %gp_rel(SCREEN_EXTRA_MULT_CHANGE_RATE__12CPostEffects)($gp)
     /* 414260 005140E0 4C90090C */  jal        FindPlayerPed__Fi
     /* 414264 005140E4 02050146 */   mul.s     $f20, $f0, $f1
     /* 414268 005140E8 2D204000 */  daddu      $a0, $v0, $zero
@@ -395,7 +395,7 @@ glabel Render__12CPostEffectsFv
     /* 4142DC 0051415C 841680E7 */  swc1       $f0, %gp_rel(D_0066C874)($gp)
   .L00514160:
     /* 4142E0 00514160 841681C7 */  lwc1       $f1, %gp_rel(D_0066C874)($gp)
-    /* 4142E4 00514164 D4D480C7 */  lwc1       $f0, %gp_rel(D_006686C4)($gp)
+    /* 4142E4 00514164 D4D480C7 */  lwc1       $f0, %gp_rel(SCREEN_EXTRA_MULT_BASE_CAP__12CPostEffects)($gp)
     /* 4142E8 00514168 36080046 */  c.le.s     $f1, $f0
     /* 4142EC 0051416C 02000145 */  bc1t       .L00514178
     /* 4142F0 00514170 00000000 */   nop
@@ -403,9 +403,9 @@ glabel Render__12CPostEffectsFv
   .L00514178:
     /* 4142F8 00514178 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 4142FC 0051417C 841683C7 */  lwc1       $f3, %gp_rel(D_0066C874)($gp)
-    /* 414300 00514180 D4D481C7 */  lwc1       $f1, %gp_rel(D_006686C4)($gp)
+    /* 414300 00514180 D4D481C7 */  lwc1       $f1, %gp_rel(SCREEN_EXTRA_MULT_BASE_CAP__12CPostEffects)($gp)
     /* 414304 00514184 00108244 */  mtc1       $v0, $f2
-    /* 414308 00514188 D8D480C7 */  lwc1       $f0, %gp_rel(D_006686C8)($gp)
+    /* 414308 00514188 D8D480C7 */  lwc1       $f0, %gp_rel(SCREEN_EXTRA_MULT_BASE_MULT__12CPostEffects)($gp)
     /* 41430C 0051418C 43180146 */  div.s      $f1, $f3, $f1
     /* 414310 00514190 41100146 */  sub.s      $f1, $f2, $f1
     /* 414314 00514194 02000146 */  mul.s      $f0, $f0, $f1
@@ -2107,7 +2107,7 @@ glabel Render__12CPostEffectsFv
     /* 415AD8 00515958 346A140C */  jal        func_0051A8D0
     /* 415ADC 0051595C 01000524 */   addiu     $a1, $zero, 0x1
   .L00515960:
-    /* 415AE0 00515960 58168293 */  lbu        $v0, %gp_rel(D_0066C848)($gp)
+    /* 415AE0 00515960 58168293 */  lbu        $v0, %gp_rel(m_bRadiosity__12CPostEffects)($gp)
     /* 415AE4 00515964 14004010 */  beqz       $v0, .L005159B8
     /* 415AE8 00515968 00000000 */   nop
     /* 415AEC 0051596C 40168293 */  lbu        $v0, %gp_rel(m_bDarknessFilter__12CPostEffects)($gp)

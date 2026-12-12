@@ -673,7 +673,7 @@ glabel LoadCutsceneData_preload__12CCutsceneMgrFv
     /* AC8 0088E448 2D200000 */  daddu      $a0, $zero, $zero
     /* ACC 0088E44C 204C150C */  jal        strtok
     /* AD0 0088E450 F4FF8527 */   addiu     $a1, $gp, %gp_rel(D_0066B1E4)
-    /* AD4 0088E454 1029150C */  jal        func_0054A440
+    /* AD4 0088E454 1029150C */  jal        atof
     /* AD8 0088E458 2D204000 */   daddu     $a0, $v0, $zero
     /* ADC 0088E45C 9AC7140C */  jal        dptofp
     /* AE0 0088E460 2D204000 */   daddu     $a0, $v0, $zero
@@ -681,7 +681,7 @@ glabel LoadCutsceneData_preload__12CCutsceneMgrFv
     /* AE8 0088E468 2D200000 */  daddu      $a0, $zero, $zero
     /* AEC 0088E46C 204C150C */  jal        strtok
     /* AF0 0088E470 F8FF8527 */   addiu     $a1, $gp, %gp_rel(D_0066B1E8)
-    /* AF4 0088E474 1029150C */  jal        func_0054A440
+    /* AF4 0088E474 1029150C */  jal        atof
     /* AF8 0088E478 2D204000 */   daddu     $a0, $v0, $zero
     /* AFC 0088E47C 9AC7140C */  jal        dptofp
     /* B00 0088E480 2D204000 */   daddu     $a0, $v0, $zero
@@ -689,7 +689,7 @@ glabel LoadCutsceneData_preload__12CCutsceneMgrFv
     /* B08 0088E488 2D200000 */  daddu      $a0, $zero, $zero
     /* B0C 0088E48C 204C150C */  jal        strtok
     /* B10 0088E490 FCFF8527 */   addiu     $a1, $gp, %gp_rel(D_0066B1EC)
-    /* B14 0088E494 1029150C */  jal        func_0054A440
+    /* B14 0088E494 1029150C */  jal        atof
     /* B18 0088E498 2D204000 */   daddu     $a0, $v0, $zero
     /* B1C 0088E49C 9AC7140C */  jal        dptofp
     /* B20 0088E4A0 2D204000 */   daddu     $a0, $v0, $zero
@@ -697,7 +697,7 @@ glabel LoadCutsceneData_preload__12CCutsceneMgrFv
     /* B28 0088E4A8 2D200000 */  daddu      $a0, $zero, $zero
     /* B2C 0088E4AC 204C150C */  jal        strtok
     /* B30 0088E4B0 00008527 */   addiu     $a1, $gp, %gp_rel(D_66B1F0)
-    /* B34 0088E4B4 1029150C */  jal        func_0054A440
+    /* B34 0088E4B4 1029150C */  jal        atof
     /* B38 0088E4B8 2D204000 */   daddu     $a0, $v0, $zero
     /* B3C 0088E4BC 9AC7140C */  jal        dptofp
     /* B40 0088E4C0 2D204000 */   daddu     $a0, $v0, $zero
@@ -705,7 +705,7 @@ glabel LoadCutsceneData_preload__12CCutsceneMgrFv
     /* B48 0088E4C8 2D200000 */  daddu      $a0, $zero, $zero
     /* B4C 0088E4CC 204C150C */  jal        strtok
     /* B50 0088E4D0 04008527 */   addiu     $a1, $gp, %gp_rel(D_0066B1F4)
-    /* B54 0088E4D4 1029150C */  jal        func_0054A440
+    /* B54 0088E4D4 1029150C */  jal        atof
     /* B58 0088E4D8 2D204000 */   daddu     $a0, $v0, $zero
     /* B5C 0088E4DC 9AC7140C */  jal        dptofp
     /* B60 0088E4E0 2D204000 */   daddu     $a0, $v0, $zero
@@ -713,7 +713,7 @@ glabel LoadCutsceneData_preload__12CCutsceneMgrFv
     /* B68 0088E4E8 2D200000 */  daddu      $a0, $zero, $zero
     /* B6C 0088E4EC 204C150C */  jal        strtok
     /* B70 0088E4F0 08008527 */   addiu     $a1, $gp, %gp_rel(D_0066B1F8)
-    /* B74 0088E4F4 1029150C */  jal        func_0054A440
+    /* B74 0088E4F4 1029150C */  jal        atof
     /* B78 0088E4F8 2D204000 */   daddu     $a0, $v0, $zero
     /* B7C 0088E4FC 9AC7140C */  jal        dptofp
     /* B80 0088E500 2D204000 */   daddu     $a0, $v0, $zero

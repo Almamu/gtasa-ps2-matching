@@ -200,49 +200,49 @@ glabel func_0089C710
     /* F030 0089C9B0 2B000010 */  b          .L0089CA60
     /* F034 0089C9B4 0F0002A2 */   sb        $v0, 0xF($s0)
   jlabel .L0089C9B8
-    /* F038 0089C9B8 1029150C */  jal        func_0054A440
+    /* F038 0089C9B8 1029150C */  jal        atof
     /* F03C 0089C9BC 2D206002 */   daddu     $a0, $s3, $zero
     /* F040 0089C9C0 9AC7140C */  jal        dptofp
     /* F044 0089C9C4 2D204000 */   daddu     $a0, $v0, $zero
     /* F048 0089C9C8 25000010 */  b          .L0089CA60
     /* F04C 0089C9CC 140000E6 */   swc1      $f0, 0x14($s0)
   jlabel .L0089C9D0
-    /* F050 0089C9D0 1029150C */  jal        func_0054A440
+    /* F050 0089C9D0 1029150C */  jal        atof
     /* F054 0089C9D4 2D206002 */   daddu     $a0, $s3, $zero
     /* F058 0089C9D8 9AC7140C */  jal        dptofp
     /* F05C 0089C9DC 2D204000 */   daddu     $a0, $v0, $zero
     /* F060 0089C9E0 1F000010 */  b          .L0089CA60
     /* F064 0089C9E4 180000E6 */   swc1      $f0, 0x18($s0)
   jlabel .L0089C9E8
-    /* F068 0089C9E8 1029150C */  jal        func_0054A440
+    /* F068 0089C9E8 1029150C */  jal        atof
     /* F06C 0089C9EC 2D206002 */   daddu     $a0, $s3, $zero
     /* F070 0089C9F0 9AC7140C */  jal        dptofp
     /* F074 0089C9F4 2D204000 */   daddu     $a0, $v0, $zero
     /* F078 0089C9F8 19000010 */  b          .L0089CA60
     /* F07C 0089C9FC 1C0000E6 */   swc1      $f0, 0x1C($s0)
   jlabel .L0089CA00
-    /* F080 0089CA00 1029150C */  jal        func_0054A440
+    /* F080 0089CA00 1029150C */  jal        atof
     /* F084 0089CA04 2D206002 */   daddu     $a0, $s3, $zero
     /* F088 0089CA08 9AC7140C */  jal        dptofp
     /* F08C 0089CA0C 2D204000 */   daddu     $a0, $v0, $zero
     /* F090 0089CA10 13000010 */  b          .L0089CA60
     /* F094 0089CA14 200000E6 */   swc1      $f0, 0x20($s0)
   jlabel .L0089CA18
-    /* F098 0089CA18 1029150C */  jal        func_0054A440
+    /* F098 0089CA18 1029150C */  jal        atof
     /* F09C 0089CA1C 2D206002 */   daddu     $a0, $s3, $zero
     /* F0A0 0089CA20 9AC7140C */  jal        dptofp
     /* F0A4 0089CA24 2D204000 */   daddu     $a0, $v0, $zero
     /* F0A8 0089CA28 0D000010 */  b          .L0089CA60
     /* F0AC 0089CA2C 280000E6 */   swc1      $f0, 0x28($s0)
   jlabel .L0089CA30
-    /* F0B0 0089CA30 1029150C */  jal        func_0054A440
+    /* F0B0 0089CA30 1029150C */  jal        atof
     /* F0B4 0089CA34 2D206002 */   daddu     $a0, $s3, $zero
     /* F0B8 0089CA38 9AC7140C */  jal        dptofp
     /* F0BC 0089CA3C 2D204000 */   daddu     $a0, $v0, $zero
     /* F0C0 0089CA40 07000010 */  b          .L0089CA60
     /* F0C4 0089CA44 2C0000E6 */   swc1      $f0, 0x2C($s0)
   jlabel .L0089CA48
-    /* F0C8 0089CA48 1029150C */  jal        func_0054A440
+    /* F0C8 0089CA48 1029150C */  jal        atof
     /* F0CC 0089CA4C 2D206002 */   daddu     $a0, $s3, $zero
     /* F0D0 0089CA50 9AC7140C */  jal        dptofp
     /* F0D4 0089CA54 2D204000 */   daddu     $a0, $v0, $zero

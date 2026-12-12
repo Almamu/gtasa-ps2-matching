@@ -22,6 +22,7 @@ matched:
 - LoadPedGroups__11CPopulationFv
 - LoadPedStats__9CPedStatsFv
 - ReadAnimAssociationDefinitions__12CAnimManagerFv
+- ReadIniFile__10CStreamingFv
 constants:
   FindWeaponFireType__11CWeaponInfoFPCc+0x28: 0x008A25E0
   FindWeaponFireType__11CWeaponInfoFPCc+0x48: 0x008A25F0
@@ -52,6 +53,17 @@ constants:
   LoadPedStats__9CPedStatsFv+0x5c: 0x008A21C0
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0x20: 0x008A23F0
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0x64: 0x008A2408
+  ReadIniFile__10CStreamingFv+0x4: 0x008A2418
+  ReadIniFile__10CStreamingFv+0x98: 0x008A2428
+  ReadIniFile__10CStreamingFv+0xc0: 0x008A2438
+  ReadIniFile__10CStreamingFv+0xe8: 0x008A2450
+  ReadIniFile__10CStreamingFv+0x118: 0x008A2470
+  ReadIniFile__10CStreamingFv+0x148: 0x008A2490
+  ReadIniFile__10CStreamingFv+0x178: 0x008A24A8
+  ReadIniFile__10CStreamingFv+0x1a0: 0x008A24B8
+  ReadIniFile__10CStreamingFv+0x1f0: 0x008A24C8
+  ReadIniFile__10CStreamingFv+0x218: 0x008A24D8
+  ReadIniFile__10CStreamingFv+0x248: 0x008A24F0
   WeaponFilenames: 0x008A2130
   WeaponFilenames+0xc: 0x008A2078
   WeaponFilenames+0x10: 0x008A2088
@@ -121,6 +133,11 @@ shared:
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0x24: 0x0066A2A8
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0xb4: 0x0066A2AC
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0xd0: 0x0066A2B0
+  ReadIniFile__10CStreamingFv+0x14: 0x0066A2B4
+  ReadIniFile__10CStreamingFv+0x58: 0x0066A2B8
+  ReadIniFile__10CStreamingFv+0x68: 0x0066A2BC
+  ReadIniFile__10CStreamingFv+0x78: 0x0066A2C0
+  ReadIniFile__10CStreamingFv+0x1d0: 0x0066A2C8
   WeaponFilenames+0x0: 0x0066A218
   WeaponFilenames+0x4: 0x0066A220
   WeaponFilenames+0x8: 0x0066A228
