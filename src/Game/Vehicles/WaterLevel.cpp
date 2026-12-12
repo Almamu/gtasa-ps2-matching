@@ -3018,10 +3018,6 @@ void CWaterLevel::RenderTransparentWater()
 }
 
 
-// The order of the copies at the loop's end (vec2dDirA first) keeps vec2dDirA's floats off the x87 stack (dl2); the
-// width argument RenderWakeSegment ignores is the DWARF's never-set fTimeWidthMult, which shares fWaveZ's slot
-// (idalayout). bRenderSegment is reset at the top of the loop body: set between vec2dDirB.y's store and the length
-// sum (Android's place), it keeps the store and the reload apart, and cl writes `fstp; fld` where the original has `fst`.
 void CWaterLevel::RenderBoatWakes()
 {
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, texWaterwakeRaster);
@@ -3029,40 +3025,40 @@ void CWaterLevel::RenderBoatWakes()
     CVector2D vec2dDirA, vec2dDirB;
     CVector2D vec2dA, vec2dB, vec2dC, vec2dD;
 
+    InitPS2SpriteBuffer();
     CBoat::FillBoatList();
 
-    CBoat *pBoat;
     float fWakeWidthA, fWakeWidthB;
     float fWakeAlphaA, fWakeAlphaB;
     float fBoatWidth;
-    float fTimeWidthMult;
     float fWaveZ = -0.03f;
     float fDirnLengthTemp;
     bool bRenderSegment;
 
+    CBoat *pBoat;
     int16 LoopBoats = 0;
-    while (LoopBoats < MAX_WAKE_GENERATING_BOATS && (pBoat = CBoat::apFrameWakeGeneratingBoats[LoopBoats]) != NULL)
+    while (LoopBoats < MAX_WAKE_GENERATING_BOATS && CBoat::apFrameWakeGeneratingBoats[LoopBoats] != NULL)
     {
         {
-            vec2dDirA = CVector2D(pBoat->GetMatrix().GetForward());
+            pBoat = CBoat::apFrameWakeGeneratingBoats[LoopBoats];
+            const CBoat &Boat = *pBoat;
+            vec2dDirA = CVector2D(Boat.GetMatrix().GetForward());
 
             fBoatWidth = pBoat->GetColModel().GetBoundBoxMax().x * 0.65f;
-            // 460 is the Skimmer's model index
             if (pBoat->GetModelIndex() == MODEL_SKIMMER)
             {
                 fBoatWidth *= 0.4f;
             }
 
-            float widthMult = pBoat->m_fWakeBoatSpeed[0] * 0.04f + 0.5f;
-            fWakeWidthA = (CBoat::WAKE_LIFETIME - pBoat->m_fWakePtCounters[0]) * (widthMult / CBoat::WAKE_LIFETIME) *
-                          fBoatWidth;
-            fWakeWidthA += fBoatWidth;
-            fWakeAlphaA = pBoat->m_fWakeBoatSpeed[0] * 0.01f;
-            fWakeAlphaA *= 0.0f;
+            float widthMult = 0.5f + 4.0f * (0.01f * pBoat->m_fWakeBoatSpeed[0]);
+            fWakeWidthA = fBoatWidth + widthMult *
+                (fBoatWidth * ((CBoat::WAKE_LIFETIME - pBoat->m_fWakePtCounters[0]) / CBoat::WAKE_LIFETIME));
+            fWakeAlphaA = 0.0f;
+            fWakeAlphaA *= 0.15f + 0.01f * pBoat->m_fWakeBoatSpeed[0];
 
-            float fade = 1.0f;  // unused: libGTASA's DWARF fade (4619, constant 1.0) ahead of camToBoat
             CVector camToBoat = pBoat->GetPosition() - TheCamera.GetPosition();
             camToBoat.z = 0.0f;
+            // TODO(#325): Magnitude and wake direction normalization use the shared PS2 square-root sequence.
             float distToBoat = camToBoat.Magnitude();
             if (distToBoat > WATER_WAKE_FADE_START)
             {
@@ -3080,15 +3076,14 @@ void CWaterLevel::RenderBoatWakes()
                     WATER_WAKE_NORMALISE_LENGTH_SQR)
                 {
                     fDirnLengthTemp = CMaths::Sqrt(fDirnLengthTemp);
-                    vec2dDirB = vec2dDirB / fDirnLengthTemp;
+                    vec2dDirB = (1.0f / fDirnLengthTemp) * vec2dDirB;
                     if (fDirnLengthTemp > WATER_WAKE_MAX_SEGMENT_LENGTH)
                         bRenderSegment = false;
                 }
 
-                widthMult = pBoat->m_fWakeBoatSpeed[nWakePoint] * 0.04f + 0.5f;
-                fWakeWidthB = (CBoat::WAKE_LIFETIME - pBoat->m_fWakePtCounters[nWakePoint]) *
-                              (widthMult / CBoat::WAKE_LIFETIME) * fBoatWidth;
-                fWakeWidthB += fBoatWidth;
+                widthMult = 0.5f + 4.0f * (0.01f * pBoat->m_fWakeBoatSpeed[nWakePoint]);
+                fWakeWidthB = fBoatWidth + widthMult *
+                    (fBoatWidth * ((CBoat::WAKE_LIFETIME - pBoat->m_fWakePtCounters[nWakePoint]) / CBoat::WAKE_LIFETIME));
 
                 vec2dA.x = pBoat->m_vecWakeCoords[nWakePoint - 1].x - fWakeWidthA * vec2dDirA.y;
                 vec2dA.y = pBoat->m_vecWakeCoords[nWakePoint - 1].y + fWakeWidthA * vec2dDirA.x;
@@ -3106,7 +3101,7 @@ void CWaterLevel::RenderBoatWakes()
 
                 if (nWakePoint < WATER_WAKE_FADE_IN_POINTS)
                 {
-                    fWakeAlphaB = fWakeAlphaB * nWakePoint / WATER_WAKE_FADE_IN_POINTS_F;
+                    fWakeAlphaB *= nWakePoint / WATER_WAKE_FADE_IN_POINTS_F;
                 }
 
                 fWakeAlphaB *= pBoat->m_fWakeBoatSpeed[nWakePoint] * 0.01f + 0.15f;
@@ -3119,7 +3114,7 @@ void CWaterLevel::RenderBoatWakes()
 
                 if (bRenderSegment)
                 {
-                    RenderWakeSegment(vec2dA, vec2dB, vec2dC, vec2dD, fTimeWidthMult, fWakeWidthB, fWakeAlphaA,
+                    RenderWakeSegment(vec2dA, vec2dB, vec2dC, vec2dD, fWakeWidthA, fWakeWidthB, fWakeAlphaA,
                                       fWakeAlphaB, fWaveZ);
                 }
 
@@ -3131,7 +3126,7 @@ void CWaterLevel::RenderBoatWakes()
         LoopBoats++;
     }
 
-    RenderAndEmptyRenderBuffer();
+    FlushPS2SpriteBuffer();
 }
 
 // RenderBoatWakes (6ed9a0) only matches with this body in the file, since cl then knows it never reads fWidthA, so the
