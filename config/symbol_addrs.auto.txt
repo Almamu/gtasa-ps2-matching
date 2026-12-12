@@ -7827,6 +7827,7 @@ Clone__22CTaskComplexWanderFleeCFv = 0x004F15F0; // type:func
 GetWanderType__22CTaskComplexWanderFleeCFv = 0x004F1660; // type:func
 ScanForStuff__22CTaskComplexWanderFleeFP4CPed = 0x004F1670; // type:func
 GetPriceSectionFromName__9CShoppingFPCc = 0x004F1680; // type:func
+Init__9CShoppingFv = 0x004F16F0; // type:func
 ShutdownForRestart__9CShoppingFv = 0x004F1740; // type:func
 GetItemIndex__9CShoppingFUi = 0x004F1790; // type:func
 GetKey__9CShoppingFPCci = 0x004F17E0; // type:func
