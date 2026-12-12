@@ -240,57 +240,6 @@ RpWorldSector *_rpSectorDefaultRenderCallBack(RpWorldSector *sector)
     return sector;
 }
 
-RwBool _rpWorldForAllGlobalLights(RpLightCallBack callBack, void *pData)
-{
-    RpWorld *world;
-    RwLLLink *cur, *end, *next;
-
-    world = (RpWorld *)RWSRCGLOBAL(curWorld);
-
-    cur = rwLinkListGetFirstLLLink(&world->directionalLightList);
-    end = rwLinkListGetTerminator(&world->directionalLightList);
-    while (cur != end)
-    {
-        RpLight *light = rwLLLinkGetData(cur, RpLight, inWorld);
-
-        next = rwLLLinkGetNext(cur);
-        if (light)
-        {
-            if (!callBack(light, pData))
-            {
-                break;
-            }
-        }
-        cur = next;
-    }
-
-    return TRUE;
-}
-
-RpWorldSector *_rpWorldSectorForAllLocalLights(RpWorldSector *sector, RpLightCallBack callBack, void *pData)
-{
-    RwLLLink *cur, *end, *next;
-
-    cur = rwLinkListGetFirstLLLink(&sector->lightsInWorldSector);
-    end = rwLinkListGetTerminator(&sector->lightsInWorldSector);
-    while (cur != end)
-    {
-        RpLightTie *lightTie = rwLLLinkGetData(cur, RpLightTie, lightInWorldSector);
-
-        next = rwLLLinkGetNext(cur);
-        if (lightTie->light)
-        {
-            if (!callBack(lightTie->light, pData))
-            {
-                return sector;
-            }
-        }
-        cur = next;
-    }
-
-    return sector;
-}
-
 RwBool _rpWorldFindBBox(RpWorld *world, RwBBox *boundingBox)
 {
     RpSector *sector;
@@ -679,23 +628,6 @@ RwBool RpWorldDestroy(RpWorld *world)
     return TRUE;
 }
 
-RpWorld *RpWorldSetSectorRenderCallBack(RpWorld *world, RpWorldSectorCallBackRender fpCallBack)
-{
-    if (fpCallBack == NULL)
-    {
-        fpCallBack = _rpSectorDefaultRenderCallBack;
-    }
-
-    world->renderCallBack = fpCallBack;
-
-    return world;
-}
-
-RpWorldSectorCallBackRender RpWorldGetSectorRenderCallBack(const RpWorld *world)
-{
-    return world->renderCallBack;
-}
-
 RpWorld *RpWorldCreate(RwBBox *boundingBox)
 {
     RpWorld *world;
@@ -766,32 +698,6 @@ RpWorld *RpWorldCreate(RwBBox *boundingBox)
     }
 
     return world;
-}
-
-static RpWorldSector *WorldSectorInstance(RpWorldSector *sector, void *data)
-{
-    if (sector->repEntry)
-    {
-        RwResourcesFreeResEntry(sector->repEntry);
-    }
-
-    RpWorldSectorRender(sector);
-
-    return sector;
-}
-
-/* sub_74FB00 in the asm: Android has RpWorldInstance here, between RpWorldCreate and RpWorldForAllClumps, and the SDK's
- * baworld.obj has the game's bytes under that name */
-RwBool RpWorldInstance(RpWorld *world)
-{
-    if (!(world->flags & rpWORLDNATIVE))
-    {
-        world->flags |= rpWORLDNATIVEINSTANCE;
-        RpWorldForAllWorldSectors(world, WorldSectorInstance, NULL);
-        world->flags = (world->flags & ~rpWORLDNATIVEINSTANCE) | rpWORLDNATIVE;
-    }
-
-    return TRUE;
 }
 
 RpWorld *RpWorldForAllMaterials(RpWorld *world, RpMaterialCallBack fpCallBack, void *pData)
