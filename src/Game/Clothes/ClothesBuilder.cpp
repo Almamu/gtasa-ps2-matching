@@ -146,15 +146,12 @@ void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTe
     RwTexture *pTattoos = NULL;
     RwTexture *pTexture;
     RwTexDictionary *pTxd;
-    // Accepted as the original's: ME, mobile edited the function here
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #795).
-    // One variable for each of the frame's other slots, and the original probably had more; the
-    // three below are the DWARF's (1093-1095, no location in mobile's rewrite), and the feet's own gives the same code
-    int32 txd10, txd18, txd14;
+    int32 torsoTxdIndex;
+    int32 txd;
+    int32 nextTxd;
     int32 legsTxdIndex;
     int32 faceTxdIndex;
     int32 feetTxdIndex;
-    int32 txd;
     int32 i;
 
     txd = RequestTexture(pTextureKeys[CLOTHES_TEX_TATTOOS1]);
@@ -162,18 +159,10 @@ void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTe
     for (i = CLOTHES_TEX_TATTOOS1; i <= CLOTHES_TEX_TATTOOS9; i++)
     {
         if (i < CLOTHES_TEX_TATTOOS9)
-        {
-            pTattoos = PutOnClothes(pTattoos, txd, pTextureKeys[i + 1], &txd14);
-            // in both arms, as the frame shows (#795): the frame is packed before cross-jumping merges the two copies,
-            // and txd14 needs both for 7 references against txd18's 6 and the slot below it (one copy after the if
-            // ties at 6, and txd18 takes the slot)
-            txd = txd14;
-        }
+            pTattoos = PutOnClothes(pTattoos, txd, pTextureKeys[i + 1], &nextTxd);
         else
-        {
-            pTattoos = PutOnClothes(pTattoos, txd, CKeyGen::GetUppercaseKey(torsoTxdName), &txd18);
-            txd = txd14;
-        }
+            pTattoos = PutOnClothes(pTattoos, txd, CKeyGen::GetUppercaseKey(torsoTxdName), &torsoTxdIndex);
+        txd = nextTxd;
     }
 
     if (fatness < 0.0f)
@@ -184,9 +173,9 @@ void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTe
 
     // torso
     CStreaming::LoadAllRequestedModels(true);
-    txd10 = RequestTexture(pTextureKeys[CLOTHES_TEX_SHIRT]);
+    txd = RequestTexture(pTextureKeys[CLOTHES_TEX_SHIRT]);
     CStreaming::LoadRequestedModels();
-    pTxd = CTxdStore::GetTxd(txd18);
+    pTxd = CTxdStore::GetTxd(torsoTxdIndex);
     RwTexture *pNormal = RwTexDictionaryFindNamedTexture(pTxd, torsoTex);
     RwTexture *pFat = RwTexDictionaryFindNamedTexture(pTxd, fatTorsoTex);
     RwTexture *pRipped = RwTexDictionaryFindNamedTexture(pTxd, rippedTorsoTex);
@@ -198,14 +187,14 @@ void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTe
     }
     else
         BlendTextures(pTexture, pFat, pRipped, normal, fatness, strength, CLOTHES_BLEND_NUM_COLOURS);
-    CStreaming::RemoveModel(txd18 + RESOURCE_ID_TXD);
-    PutOnClothes(pTexture, txd10, CKeyGen::GetUppercaseKey(legsTxdName), &legsTxdIndex);
+    CStreaming::RemoveModel(torsoTxdIndex + RESOURCE_ID_TXD);
+    PutOnClothes(pTexture, txd, CKeyGen::GetUppercaseKey(legsTxdName), &legsTxdIndex);
     RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_SHIRT]);
     RwTexDictionaryAddTexture(pTargetTxd, pTexture);
 
     // legs
     CStreaming::LoadAllRequestedModels(true);
-    txd10 = RequestTexture(pTextureKeys[CLOTHES_TEX_TROUSERS]);
+    txd = RequestTexture(pTextureKeys[CLOTHES_TEX_TROUSERS]);
     CStreaming::LoadRequestedModels();
     pTxd = CTxdStore::GetTxd(legsTxdIndex);
     pNormal = RwTexDictionaryFindNamedTexture(pTxd, legsTex);
@@ -215,9 +204,9 @@ void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTe
     BlendTextures(pTexture, pFat, pRipped, normal, fatness, strength, CLOTHES_BLEND_NUM_COLOURS);
     CStreaming::RemoveModel(legsTxdIndex + RESOURCE_ID_TXD);
     if (pTextureKeys[CLOTHES_TEX_HEAD])
-        PutOnClothes(pTexture, txd10, pTextureKeys[CLOTHES_TEX_HEAD], &faceTxdIndex);
+        PutOnClothes(pTexture, txd, pTextureKeys[CLOTHES_TEX_HEAD], &faceTxdIndex);
     else
-        PutOnClothes(pTexture, txd10, CKeyGen::GetUppercaseKey(faceTxdName), &faceTxdIndex);
+        PutOnClothes(pTexture, txd, CKeyGen::GetUppercaseKey(faceTxdName), &faceTxdIndex);
     RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_TROUSERS]);
     RwTexDictionaryAddTexture(pTargetTxd, pTexture);
 
@@ -234,9 +223,10 @@ void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTe
     if (pNormal)
     {
         pTexture = CopyTexture(pNormal);
+        // The PS2 sums the two face-blend denominators in different orders (0x890E6C–0x890E90).
         if (pFat)
-            BlendTextures(pTexture, pFat, (normal + strength) / (normal + fatness + strength),
-                          fatness / (normal + fatness + strength), CLOTHES_BLEND_NUM_COLOURS);
+            BlendTextures(pTexture, pFat, (strength + normal) / (normal + (strength + fatness)),
+                          fatness / (fatness + (strength + normal)), CLOTHES_BLEND_NUM_COLOURS);
     }
     else
         pTexture = CopyTexture(GetFirstTexture(pTxd));
@@ -245,49 +235,40 @@ void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTe
     RwTexDictionaryAddTexture(pTargetTxd, pTexture);
 
     // feet
-    pTexture = PutOnClothes(NULL, feetTxdIndex, pTextureKeys[CLOTHES_TEX_NECKLACE], &txd10);
+    pTexture = PutOnClothes(NULL, feetTxdIndex, pTextureKeys[CLOTHES_TEX_NECKLACE], &txd);
     RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_SHOES]);
     RwTexDictionaryAddTexture(pTargetTxd, pTexture);
 
     // accessories
-    pTexture = PutOnClothes(NULL, txd10, pTextureKeys[CLOTHES_TEX_WATCH], &txd14);
+    pTexture = PutOnClothes(NULL, txd, pTextureKeys[CLOTHES_TEX_WATCH], &nextTxd);
     if (pTexture)
     {
         RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_NECKLACE]);
         RwTexDictionaryAddTexture(pTargetTxd, pTexture);
     }
-    pTexture = PutOnClothes(NULL, txd14, pTextureKeys[CLOTHES_TEX_GLASSES], &txd10);
+    pTexture = PutOnClothes(NULL, nextTxd, pTextureKeys[CLOTHES_TEX_GLASSES], &txd);
     if (pTexture)
     {
         RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_WATCH]);
         RwTexDictionaryAddTexture(pTargetTxd, pTexture);
     }
-    pTexture = PutOnClothes(NULL, txd10, pTextureKeys[CLOTHES_TEX_HAT], &txd14);
+    pTexture = PutOnClothes(NULL, txd, pTextureKeys[CLOTHES_TEX_HAT], &nextTxd);
     if (pTexture)
     {
         RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_GLASSES]);
         RwTexDictionaryAddTexture(pTargetTxd, pTexture);
     }
-    pTexture = PutOnClothes(NULL, txd14, pTextureKeys[CLOTHES_TEX_EXTRA1], &txd10);
+    pTexture = PutOnClothes(NULL, nextTxd, pTextureKeys[CLOTHES_TEX_EXTRA1], &txd);
     if (pTexture)
     {
         RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_HAT]);
         RwTexDictionaryAddTexture(pTargetTxd, pTexture);
     }
-    txd = txd10;
-    if (txd != -1)
+    pTexture = PutOnClothes(NULL, txd, 0, &nextTxd);
+    if (pTexture)
     {
-        CStreaming::LoadAllRequestedModels(true);
-        // two statements (#795): in the allocator's log only a named variable gives the first texture a range of its
-        // own, which takes esi and leaves txd edi, as the original has them (one statement gives txd esi)
-        pTexture = GetFirstTexture(CTxdStore::GetTxd(txd));
-        pTexture = CopyTexture(pTexture);
-        CStreaming::RemoveModel(txd + RESOURCE_ID_TXD);
-        if (pTexture)
-        {
-            RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_EXTRA1]);
-            RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-        }
+        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_EXTRA1]);
+        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
     }
 }
 
@@ -1309,43 +1290,63 @@ void CClothesBuilder::BlendTextures(RwTexture *pDest, RwTexture *pSrc, float r1,
 {
     RwRaster *pSrcRaster = RwTextureGetRaster(pSrc);
     RwRaster *pDestRaster = RwTextureGetRaster(pDest);
-    uint32 format;
     int32 i;
-    RwRGBA destColour;
-    RwRGBA srcColour;
+    RwRGBA colour;
 
     CTimer::Suspend();
+    CMemoryMgr::LockScratchPad();
+
     uint8 *pSrcPixels = RwRasterLock(pSrcRaster, 0, rwRASTERLOCKREAD);
     uint8 *pDestPixels = RwRasterLock(pDestRaster, 0, rwRASTERLOCKREADWRITE);
     uint8 *pSrcPixels2 = pSrcPixels;
     uint8 *pDestPixels2 = pDestPixels;
+    RwRGBA *pSrcPalette = (RwRGBA *)RwRasterLockPalette(pSrcRaster, rwRASTERLOCKREAD);
+    RwRGBA *pDestPalette = (RwRGBA *)RwRasterLockPalette(pDestRaster, rwRASTERLOCKREADWRITE);
 
-    for (i = 0; i < RwRasterGetWidth(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
+    // Collect the blended colours before mapping pixels to the reduced palette.
+    InitPaletteOctTree(CLOTHES_PALETTE_SIZE);
+    for (i = 0; i < RwRasterGetStride(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
     {
-        destColour.red = pDestPixels2[0];
-        destColour.green = pDestPixels2[1];
-        destColour.blue = pDestPixels2[2];
-        // pDestPixels, not the walked pDestPixels2: every pixel gets the first pixel's alpha (as in the original)
-        destColour.alpha = pDestPixels[3];
-        srcColour.red = pSrcPixels2[0];
-        srcColour.green = pSrcPixels2[1];
-        srcColour.blue = pSrcPixels2[2];
-        uint8 redValue = destColour.red * r1 + srcColour.red * r2;
-        destColour.red = CLAMP8(redValue);
-        uint8 greenValue = destColour.green * r1 + srcColour.green * r2;
-        destColour.green = CLAMP8(greenValue);
-        uint8 blueValue = destColour.blue * r1 + srcColour.blue * r2;
-        destColour.blue = CLAMP8(blueValue);
-        pDestPixels2[0] = destColour.red;
-        pDestPixels2[1] = destColour.green;
-        pDestPixels2[2] = destColour.blue;
-        pDestPixels2[3] = destColour.alpha;
-        pSrcPixels2 += 4;
-        pDestPixels2 += 4;
+        colour = pDestPalette[GetPaletteIndex(*pDestPixels)];
+        const RwRGBA &src = pSrcPalette[GetPaletteIndex(*pSrcPixels)];
+        uint8 red = src.red;
+        uint8 green = src.green;
+        uint8 blue = src.blue;
+        colour.red = (int32)(colour.red * r1 + red * r2);
+        colour.green = (int32)(colour.green * r1 + green * r2);
+        colour.blue = (int32)(colour.blue * r1 + blue * r2);
+        AddColour(&colour);
+        pSrcPixels++;
+        pDestPixels++;
     }
+    ReducePaletteOctTree(CLOTHES_PALETTE_SIZE - numColours);
+
+    RwRGBA *pTempPalette = (RwRGBA *)PC_Scratch;
+    FillPalette(pTempPalette);
+    for (i = 0; i < RwRasterGetStride(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
+    {
+        colour = pDestPalette[GetPaletteIndex(*pDestPixels2)];
+        const RwRGBA &src = pSrcPalette[GetPaletteIndex(*pSrcPixels2)];
+        uint8 red = src.red;
+        uint8 green = src.green;
+        uint8 blue = src.blue;
+        colour.red = (int32)(colour.red * r1 + red * r2);
+        colour.green = (int32)(colour.green * r1 + green * r2);
+        colour.blue = (int32)(colour.blue * r1 + blue * r2);
+        *pDestPixels2 = FindNearestColour(&colour);
+        pSrcPixels2++;
+        pDestPixels2++;
+    }
+
+    for (i = 0; i < CLOTHES_PALETTE_SIZE; i++)
+        pDestPalette[GetPaletteIndex(i)] = pTempPalette[i];
 
     RwRasterUnlock(pSrcRaster);
     RwRasterUnlock(pDestRaster);
+    RwRasterUnlockPalette(pSrcRaster);
+    RwRasterUnlockPalette(pDestRaster);
+    ShutdownPaletteOctTree();
+    CMemoryMgr::ReleaseScratchPad();
     CTimer::Resume();
 }
 
@@ -1355,48 +1356,78 @@ void CClothesBuilder::BlendTextures(RwTexture *pDest, RwTexture *pSrc, RwTexture
     RwRaster *pSrcRaster = RwTextureGetRaster(pSrc);
     RwRaster *pSrc2Raster = RwTextureGetRaster(pSrc2);
     RwRaster *pDestRaster = RwTextureGetRaster(pDest);
-    uint32 format;
     int32 i;
-    RwRGBA destColour;
-    RwRGBA srcColour;
-    RwRGBA src2Colour;
+    RwRGBA colour;
 
     CTimer::Suspend();
+    CMemoryMgr::LockScratchPad();
+
     uint8 *pSrcPixels = RwRasterLock(pSrcRaster, 0, rwRASTERLOCKREAD);
     uint8 *pSrc2Pixels = RwRasterLock(pSrc2Raster, 0, rwRASTERLOCKREAD);
     uint8 *pDestPixels = RwRasterLock(pDestRaster, 0, rwRASTERLOCKREADWRITE);
     uint8 *pSrcPixels2 = pSrcPixels;
     uint8 *pSrc2Pixels2 = pSrc2Pixels;
     uint8 *pDestPixels2 = pDestPixels;
+    RwRGBA *pSrcPalette = (RwRGBA *)RwRasterLockPalette(pSrcRaster, rwRASTERLOCKREAD);
+    RwRGBA *pSrc2Palette = (RwRGBA *)RwRasterLockPalette(pSrc2Raster, rwRASTERLOCKREAD);
+    RwRGBA *pDestPalette = (RwRGBA *)RwRasterLockPalette(pDestRaster, rwRASTERLOCKREADWRITE);
 
-    for (i = 0; i < RwRasterGetWidth(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
+    // Collect the blended colours before mapping pixels to the reduced palette.
+    InitPaletteOctTree(CLOTHES_PALETTE_SIZE);
+    for (i = 0; i < RwRasterGetStride(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
     {
-        destColour.red = pDestPixels2[0];
-        destColour.green = pDestPixels2[1];
-        destColour.blue = pDestPixels2[2];
-        srcColour.red = pSrcPixels2[0];
-        srcColour.green = pSrcPixels2[1];
-        srcColour.blue = pSrcPixels2[2];
-        src2Colour.red = pSrc2Pixels2[0];
-        src2Colour.green = pSrc2Pixels2[1];
-        src2Colour.blue = pSrc2Pixels2[2];
-        uint8 redValue = destColour.red * r1 + srcColour.red * r2 + src2Colour.red * r3;
-        destColour.red = CLAMP8(redValue);
-        uint8 greenValue = destColour.green * r1 + srcColour.green * r2 + src2Colour.green * r3;
-        destColour.green = CLAMP8(greenValue);
-        uint8 blueValue = destColour.blue * r1 + srcColour.blue * r2 + src2Colour.blue * r3;
-        destColour.blue = CLAMP8(blueValue);
-        pDestPixels2[0] = destColour.red;
-        pDestPixels2[1] = destColour.green;
-        pDestPixels2[2] = destColour.blue;
-        pSrcPixels2 += 4;
-        pSrc2Pixels2 += 4;
-        pDestPixels2 += 4;
+        colour = pDestPalette[GetPaletteIndex(*pDestPixels)];
+        const RwRGBA &src = pSrcPalette[GetPaletteIndex(*pSrcPixels)];
+        uint8 red = src.red;
+        uint8 green = src.green;
+        uint8 blue = src.blue;
+        const RwRGBA &src2 = pSrc2Palette[GetPaletteIndex(*pSrc2Pixels)];
+        uint8 red2 = src2.red;
+        uint8 green2 = src2.green;
+        uint8 blue2 = src2.blue;
+        colour.red = (int32)(colour.red * r1 + red * r2 + red2 * r3);
+        colour.green = (int32)(colour.green * r1 + green * r2 + green2 * r3);
+        colour.blue = (int32)(colour.blue * r1 + blue * r2 + blue2 * r3);
+        AddColour(&colour);
+        pSrcPixels++;
+        pSrc2Pixels++;
+        pDestPixels++;
     }
+    ReducePaletteOctTree(CLOTHES_PALETTE_SIZE - numColours);
+
+    RwRGBA *pTempPalette = (RwRGBA *)PC_Scratch;
+    FillPalette(pTempPalette);
+    for (i = 0; i < RwRasterGetStride(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
+    {
+        colour = pDestPalette[GetPaletteIndex(*pDestPixels2)];
+        const RwRGBA &src = pSrcPalette[GetPaletteIndex(*pSrcPixels2)];
+        uint8 red = src.red;
+        uint8 green = src.green;
+        uint8 blue = src.blue;
+        const RwRGBA &src2 = pSrc2Palette[GetPaletteIndex(*pSrc2Pixels2)];
+        uint8 red2 = src2.red;
+        uint8 green2 = src2.green;
+        uint8 blue2 = src2.blue;
+        colour.red = (int32)(colour.red * r1 + red * r2 + red2 * r3);
+        colour.green = (int32)(colour.green * r1 + green * r2 + green2 * r3);
+        colour.blue = (int32)(colour.blue * r1 + blue * r2 + blue2 * r3);
+        *pDestPixels2 = FindNearestColour(&colour);
+        pSrcPixels2++;
+        pSrc2Pixels2++;
+        pDestPixels2++;
+    }
+
+    for (i = 0; i < CLOTHES_PALETTE_SIZE; i++)
+        pDestPalette[GetPaletteIndex(i)] = pTempPalette[i];
 
     RwRasterUnlock(pSrcRaster);
     RwRasterUnlock(pSrc2Raster);
     RwRasterUnlock(pDestRaster);
+    RwRasterUnlockPalette(pSrcRaster);
+    RwRasterUnlockPalette(pSrc2Raster);
+    RwRasterUnlockPalette(pDestRaster);
+    ShutdownPaletteOctTree();
+    CMemoryMgr::ReleaseScratchPad();
     CTimer::Resume();
 }
 

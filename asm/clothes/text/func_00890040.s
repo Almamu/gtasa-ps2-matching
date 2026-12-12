@@ -227,14 +227,14 @@ glabel func_00890040
     /* 29D0 00890350 2D280002 */  daddu      $a1, $s0, $zero
     /* 29D4 00890354 A801ADC7 */  lwc1       $f13, 0x1A8($sp)
     /* 29D8 00890358 A401AEC7 */  lwc1       $f14, 0x1A4($sp)
-    /* 29DC 0089035C 1042220C */  jal        func_00890840
+    /* 29DC 0089035C 1042220C */  jal        ConstructTextures__15CClothesBuilderFP15RwTexDictionaryPUifff
     /* 29E0 00890360 2D20A002 */   daddu     $a0, $s5, $zero
     /* 29E4 00890364 00000000 */  nop
   .L00890368:
-    /* 29E8 00890368 8900113C */  lui        $s1, %hi(D_00894720)
+    /* 29E8 00890368 8900113C */  lui        $s1, %hi(clothesTextureNames)
     /* 29EC 0089036C 6001B227 */  addiu      $s2, $sp, 0x160
     /* 29F0 00890370 2DA00000 */  daddu      $s4, $zero, $zero
-    /* 29F4 00890374 20473126 */  addiu      $s1, $s1, %lo(D_00894720)
+    /* 29F4 00890374 20473126 */  addiu      $s1, $s1, %lo(clothesTextureNames)
     /* 29F8 00890378 2D804002 */  daddu      $s0, $s2, $zero
     /* 29FC 0089037C A101B627 */  addiu      $s6, $sp, 0x1A1
     /* 2A00 00890380 A201B727 */  addiu      $s7, $sp, 0x1A2
