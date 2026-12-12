@@ -16,7 +16,7 @@ glabel func_0038C8A0
     /* 28CA2C 0038C8AC 2D808000 */  daddu      $s0, $a0, $zero
     /* 28CA30 0038C8B0 2D88C000 */  daddu      $s1, $a2, $zero
     /* 28CA34 0038C8B4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 28CA38 0038C8B8 48280E0C */  jal        func_0038A120
+    /* 28CA38 0038C8B8 48280E0C */  jal        RpWorldSectorGetWorld
     /* 28CA3C 0038C8BC 2D202002 */   daddu     $a0, $s1, $zero
     /* 28CA40 0038C8C0 2D284000 */  daddu      $a1, $v0, $zero
     /* 28CA44 0038C8C4 2D200002 */  daddu      $a0, $s0, $zero

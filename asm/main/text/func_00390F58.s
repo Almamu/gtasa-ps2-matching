@@ -14,7 +14,7 @@ glabel func_00390F58
     /* 2910DC 00390F5C 1000B17F */  sq         $s1, 0x10($sp)
     /* 2910E0 00390F60 2000B07F */  sq         $s0, 0x20($sp)
     /* 2910E4 00390F64 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2910E8 00390F68 48280E0C */  jal        func_0038A120
+    /* 2910E8 00390F68 48280E0C */  jal        RpWorldSectorGetWorld
     /* 2910EC 00390F6C 2D888000 */   daddu     $s1, $a0, $zero
     /* 2910F0 00390F70 0800438C */  lw         $v1, 0x8($v0)
     /* 2910F4 00390F74 0001023C */  lui        $v0, (0x1000000 >> 16)

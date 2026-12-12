@@ -23,7 +23,7 @@ glabel func_003909C0
     /* 290B68 003909E8 4000B77F */  sq         $s7, 0x40($sp)
     /* 290B6C 003909EC 3000BE7F */  sq         $fp, 0x30($sp)
     /* 290B70 003909F0 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 290B74 003909F4 48280E0C */  jal        func_0038A120
+    /* 290B74 003909F4 48280E0C */  jal        RpWorldSectorGetWorld
     /* 290B78 003909F8 2D20C002 */   daddu     $a0, $s6, $zero
     /* 290B7C 003909FC 2D20A002 */  daddu      $a0, $s5, $zero
     /* 290B80 00390A00 01000524 */  addiu      $a1, $zero, 0x1

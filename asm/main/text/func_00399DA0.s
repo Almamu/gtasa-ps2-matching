@@ -141,7 +141,7 @@ glabel func_00399DA0
     /* 29A0F0 00399F70 0E006054 */  bnel       $v1, $zero, .L00399FAC
     /* 29A0F4 00399F74 5400628C */   lw        $v0, 0x54($v1)
     /* 29A0F8 00399F78 2D206002 */  daddu      $a0, $s3, $zero
-    /* 29A0FC 00399F7C D46C0E0C */  jal        func_0039B350
+    /* 29A0FC 00399F7C D46C0E0C */  jal        _rpMatFXSetupBumpMapTexture
     /* 29A100 00399F80 2D282002 */   daddu     $a1, $s1, $zero
     /* 29A104 00399F84 03004014 */  bnez       $v0, .L00399F94
     /* 29A108 00399F88 040042AE */   sw        $v0, 0x4($s2)
