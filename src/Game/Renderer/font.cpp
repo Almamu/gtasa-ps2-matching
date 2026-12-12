@@ -286,20 +286,19 @@ void CFont::LoadFontValues()
 
 void CFont::Shutdown()
 {
-    int32 fontTxdId;
-
     Sprite[0].Delete();
     Sprite[1].Delete();
 
-    fontTxdId = CTxdStore::FindTxdSlot("fonts");
+    uint8 symbol = FO_PS2_CROSS;
+    do
+    {
+        PS2Sprite[symbol].Delete();
+        symbol++;
+    } while (symbol <= FO_PS2_R3);
 
-    CTxdStore::RemoveTxdSlot(fontTxdId);
-
-    for (uint8 c = FO_PS2_DPAD_UP; c < FO_PS2_CROSS; c++)  // the d-pad's four, the only ones Initialise loads
-        PS2Sprite[c].Delete();
-
-    fontTxdId = CTxdStore::FindTxdSlot("ps2btns");
-    CTxdStore::RemoveTxdSlot(fontTxdId);
+    CTxdStore::RemoveTxdSlot(CTxdStore::FindTxdSlot("fonts"));
+    // The PS2 calls AddTxdSlot before removing the button slot (0x002A59AC).
+    CTxdStore::RemoveTxdSlot(CTxdStore::AddTxdSlot("ps2btns"));
 }
 
 // a button symbol's width at the current scale, as PrintChar draws it and RenderFontBuffer steps past it. Its own
