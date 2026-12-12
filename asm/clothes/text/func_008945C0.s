@@ -10,7 +10,7 @@
 nonmatching func_008945C0, 0x8
 
 glabel func_008945C0
-    /* 6C40 008945C0 B4362208 */  j          func_0088DAD0
+    /* 6C40 008945C0 B4362208 */  j          ShutdownPool__8COctTreeFv
     /* 6C44 008945C4 00000000 */   nop
 endlabel func_008945C0
     /* 6C48 008945C8 00000000 */  nop

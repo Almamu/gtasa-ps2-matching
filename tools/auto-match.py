@@ -615,8 +615,9 @@ def main() -> None:
                 todo = list(refs.items())
                 while todo:
                     n, a = todo.pop()
+                    main_addr = game.known.get(n, main_aliases.get(n))
                     if not SLOT or not SLOT[0] <= a < SLOT[1] or n not in funcs or binding.get(n, "w") != "w" or \
-                            n not in game.known or SLOT[0] <= game.known[n] < SLOT[1] or n in own:
+                            main_addr is None or SLOT[0] <= main_addr < SLOT[1] or n in own:
                         continue
                     body = trim(funcs[n][0])
                     if a not in game.starts or not game.matches(a, body) or not game.fits(a, body):

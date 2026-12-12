@@ -14,6 +14,7 @@ matched:
 - Insert__12COctTreeBaseFUcUcUc
 - ReduceBranches__12COctTreeBaseFi
 - ReduceTree__8COctTreeFv
+- ShutdownPool__8COctTreeFv
 - __ct__12COctTreeBaseFv
 - __dl__8COctTreeFPv
 - __dt__8COctTreeFv
@@ -24,4 +25,5 @@ shared:
   octNumber: 0x0066CC8C
   octReducible: 0x0066CC88
 own:
+  Flush__26CPool_LT_8COctTree_CM_8COctTree_GT_Fv: 0x0088F4A0
   New__26CPool_LT_8COctTree_CM_8COctTree_GT_Fv: 0x0088F590
