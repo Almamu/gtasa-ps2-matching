@@ -70,15 +70,7 @@ void jpeg_mem_term(j_common_ptr)
 }
 }
 
-typedef short JBLOCK[64];
-typedef JBLOCK **JBLOCKARRAY;
-
-struct jvirt_sarray_control;
-struct jvirt_barray_control;
 struct jpeg_pool_header;
-
-typedef jvirt_sarray_control *jvirt_sarray_ptr;
-typedef jvirt_barray_control *jvirt_barray_ptr;
 
 extern "C"
 {
@@ -93,23 +85,6 @@ void func_008A06D0(j_common_ptr);
 JSAMPARRAY func_008A0C90(j_common_ptr, jvirt_sarray_ptr, JDIMENSION, JDIMENSION, boolean);
 JBLOCKARRAY func_008A0F00(j_common_ptr, jvirt_barray_ptr, JDIMENSION, JDIMENSION, boolean);
 }
-
-struct jpeg_memory_mgr
-{
-    void *(*alloc_small)(j_common_ptr, int, size_t);
-    void *(*alloc_large)(j_common_ptr, int, size_t);
-    JSAMPARRAY (*alloc_sarray)(j_common_ptr, int, JDIMENSION, JDIMENSION);
-    JBLOCKARRAY (*alloc_barray)(j_common_ptr, int, JDIMENSION, JDIMENSION);
-    jvirt_sarray_ptr (*request_virt_sarray)(j_common_ptr, int, boolean, JDIMENSION, JDIMENSION, JDIMENSION);
-    jvirt_barray_ptr (*request_virt_barray)(j_common_ptr, int, boolean, JDIMENSION, JDIMENSION, JDIMENSION);
-    void (*realize_virt_arrays)(j_common_ptr);
-    JSAMPARRAY (*access_virt_sarray)(j_common_ptr, jvirt_sarray_ptr, JDIMENSION, JDIMENSION, boolean);
-    JBLOCKARRAY (*access_virt_barray)(j_common_ptr, jvirt_barray_ptr, JDIMENSION, JDIMENSION, boolean);
-    void (*free_pool)(j_common_ptr, int);
-    void (*self_destruct)(j_common_ptr);
-    long max_memory_to_use;
-    long max_alloc_chunk;
-};
 
 struct jpeg_memory_manager
 {
