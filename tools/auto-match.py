@@ -54,7 +54,7 @@ FLAG_SETS = ["-O4,p", "-O4"]
 EXTENSIONS = " -pragma 'cpp_extensions on'"
 MIN_WORDS = 4
 LOCALITY = 0x400
-SECTION_END_ALIGN = 0x80  # an overlay's text, initialised data and .bss each end at a multiple of 0x80  # how far before or after a file's other functions one of its functions can be
+SECTION_END_ALIGN = 0x80  # main text and the padded overlay section ends
 SYMBOL = re.compile(r"^[0-9a-f]+ <(\S+)>:$")
 INSN = re.compile(r"^\s*([0-9a-f]+):\s+([0-9a-f]{8})\s")
 RELOC = re.compile(r"^\s*([0-9a-f]+): (R_MIPS_\w+)\s+(\S+)")
@@ -182,8 +182,10 @@ class Game:
         self.next_start = {a: b for a, b in zip(starts, starts[1:])}
         # an overlay's sections end padded to 0x80 (its code, its initialised data, its .bss: tools/build.py aligns
         # them so): the last file of each ends there, which no file starts
-        self.ends = set()
-        if TARGET != "main":
+        if TARGET == "main":
+            # Main's text ends on a 0x80 boundary before the VU data.
+            self.ends = {TEXT[1]}
+        else:
             data_end = img.vram + len(img.data)
             self.ends = {TEXT[1], data_end, data_end + img.bss_size}
             # its static initialisers' code, after its read-only data (the first one the table names), starts at a
