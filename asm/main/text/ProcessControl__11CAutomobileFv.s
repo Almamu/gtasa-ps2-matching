@@ -982,7 +982,7 @@ glabel ProcessControl__11CAutomobileFv
     /* 4B8EC 0014B76C 2D38C002 */  daddu      $a3, $s6, $zero
     /* 4B8F0 0014B770 2D400002 */  daddu      $t0, $s0, $zero
     /* 4B8F4 0014B774 2D208002 */  daddu      $a0, $s4, $zero
-    /* 4B8F8 0014B778 10C6050C */  jal        func_00171840
+    /* 4B8F8 0014B778 10C6050C */  jal        ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb
     /* 4B8FC 0014B77C A8098626 */   addiu     $a2, $s4, 0x9A8
     /* 4B900 0014B780 41008292 */  lbu        $v0, 0x41($s4)
     /* 4B904 0014B784 01004230 */  andi       $v0, $v0, 0x1

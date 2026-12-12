@@ -28,7 +28,7 @@ glabel func_00391208
     /* 2913C4 00391244 D000B77F */  sq         $s7, 0xD0($sp)
     /* 2913C8 00391248 C000BE7F */  sq         $fp, 0xC0($sp)
     /* 2913CC 0039124C B000BFFF */  sd         $ra, 0xB0($sp)
-    /* 2913D0 00391250 F41180AF */  sw         $zero, %gp_rel(D_0066C3E4)($gp)
+    /* 2913D0 00391250 F41180AF */  sw         $zero, %gp_rel(gLightingPacketQuadwordCount)($gp)
     /* 2913D4 00391254 1400938C */  lw         $s3, 0x14($a0)
     /* 2913D8 00391258 0000A88C */  lw         $t0, 0x0($a1)
     /* 2913DC 0039125C 2D20A003 */  daddu      $a0, $sp, $zero
@@ -38,7 +38,7 @@ glabel func_00391208
     /* 2913EC 0039126C 2800A0A3 */  sb         $zero, 0x28($sp)
     /* 2913F0 00391270 2A00A0A3 */  sb         $zero, 0x2A($sp)
     /* 2913F4 00391274 21186200 */  addu       $v1, $v1, $v0
-    /* 2913F8 00391278 F01186AF */  sw         $a2, %gp_rel(D_0066C3E0)($gp)
+    /* 2913F8 00391278 F01186AF */  sw         $a2, %gp_rel(gLightingPacketCursor)($gp)
     /* 2913FC 0039127C 4400638C */  lw         $v1, 0x44($v1)
     /* 291400 00391280 A400A3AF */  sw         $v1, 0xA4($sp)
     /* 291404 00391284 5000A327 */  addiu      $v1, $sp, 0x50
@@ -59,46 +59,46 @@ glabel func_00391208
     /* 291440 003912C0 2000A28F */   lw        $v0, 0x20($sp)
     /* 291444 003912C4 02004228 */  slti       $v0, $v0, 0x2
     /* 291448 003912C8 04004014 */  bnez       $v0, .L003912DC
-    /* 29144C 003912CC F411848F */   lw        $a0, %gp_rel(D_0066C3E4)($gp)
+    /* 29144C 003912CC F411848F */   lw        $a0, %gp_rel(gLightingPacketQuadwordCount)($gp)
     /* 291450 003912D0 02000224 */  addiu      $v0, $zero, 0x2
     /* 291454 003912D4 2400A2AF */  sw         $v0, 0x24($sp)
-    /* 291458 003912D8 F411848F */  lw         $a0, %gp_rel(D_0066C3E4)($gp)
+    /* 291458 003912D8 F411848F */  lw         $a0, %gp_rel(gLightingPacketQuadwordCount)($gp)
   .L003912DC:
     /* 29145C 003912DC 06008014 */  bnez       $a0, .L003912F8
     /* 291460 003912E0 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 291464 003912E4 2400638E */  lw         $v1, 0x24($s3)
     /* 291468 003912E8 02000224 */  addiu      $v0, $zero, 0x2
-    /* 29146C 003912EC F41182AF */  sw         $v0, %gp_rel(D_0066C3E4)($gp)
+    /* 29146C 003912EC F41182AF */  sw         $v0, %gp_rel(gLightingPacketQuadwordCount)($gp)
     /* 291470 003912F0 23000010 */  b          .L00391380
-    /* 291474 003912F4 F01183AF */   sw        $v1, %gp_rel(D_0066C3E0)($gp)
+    /* 291474 003912F4 F01183AF */   sw        $v1, %gp_rel(gLightingPacketCursor)($gp)
   .L003912F8:
     /* 291478 003912F8 03008214 */  bne        $a0, $v0, .L00391308
     /* 29147C 003912FC FBFF0224 */   addiu     $v0, $zero, -0x5
     /* 291480 00391300 1F000010 */  b          .L00391380
-    /* 291484 00391304 F41180AF */   sw        $zero, %gp_rel(D_0066C3E4)($gp)
+    /* 291484 00391304 F41180AF */   sw        $zero, %gp_rel(gLightingPacketQuadwordCount)($gp)
   .L00391308:
     /* 291488 00391308 06008254 */  bnel       $a0, $v0, .L00391324
     /* 29148C 0039130C 2400638E */   lw        $v1, 0x24($s3)
     /* 291490 00391310 04000224 */  addiu      $v0, $zero, 0x4
     /* 291494 00391314 08000010 */  b          .L00391338
-    /* 291498 00391318 F41182AF */   sw        $v0, %gp_rel(D_0066C3E4)($gp)
+    /* 291498 00391318 F41182AF */   sw        $v0, %gp_rel(gLightingPacketQuadwordCount)($gp)
   .L0039131C:
     /* 29149C 0039131C 9A000010 */  b          .L00391588
     /* 2914A0 00391320 2D100000 */   daddu     $v0, $zero, $zero
   .L00391324:
     /* 2914A4 00391324 01008424 */  addiu      $a0, $a0, 0x1
-    /* 2914A8 00391328 F011858F */  lw         $a1, %gp_rel(D_0066C3E0)($gp)
+    /* 2914A8 00391328 F011858F */  lw         $a1, %gp_rel(gLightingPacketCursor)($gp)
     /* 2914AC 0039132C 10006278 */  lq         $v0, 0x10($v1)
-    /* 2914B0 00391330 F41184AF */  sw         $a0, %gp_rel(D_0066C3E4)($gp)
+    /* 2914B0 00391330 F41184AF */  sw         $a0, %gp_rel(gLightingPacketQuadwordCount)($gp)
     /* 2914B4 00391334 0000A27C */  sq         $v0, 0x0($a1)
   .L00391338:
     /* 2914B8 00391338 1C00639E */  lwu        $v1, 0x1C($s3)
     /* 2914BC 0039133C 006C053C */  lui        $a1, (0x6C000000 >> 16)
-    /* 2914C0 00391340 F411829F */  lwu        $v0, %gp_rel(D_0066C3E4)($gp)
+    /* 2914C0 00391340 F411829F */  lwu        $v0, %gp_rel(gLightingPacketQuadwordCount)($gp)
     /* 2914C4 00391344 0001073C */  lui        $a3, (0x1000404 >> 16)
     /* 2914C8 00391348 0404E734 */  ori        $a3, $a3, (0x1000404 & 0xFFFF)
     /* 2914CC 0039134C 25186500 */  or         $v1, $v1, $a1
-    /* 2914D0 00391350 F411848F */  lw         $a0, %gp_rel(D_0066C3E4)($gp)
+    /* 2914D0 00391350 F411848F */  lw         $a0, %gp_rel(gLightingPacketQuadwordCount)($gp)
     /* 2914D4 00391354 38140200 */  dsll       $v0, $v0, 16
     /* 2914D8 00391358 2D300000 */  daddu      $a2, $zero, $zero
     /* 2914DC 0039135C 25104300 */  or         $v0, $v0, $v1
@@ -106,16 +106,16 @@ glabel func_00391208
     /* 2914E4 00391364 3C100200 */  dsll32     $v0, $v0, 0
     /* 2914E8 00391368 01008424 */  addiu      $a0, $a0, 0x1
     /* 2914EC 0039136C 25104700 */  or         $v0, $v0, $a3
-    /* 2914F0 00391370 F41184AF */  sw         $a0, %gp_rel(D_0066C3E4)($gp)
+    /* 2914F0 00391370 F41184AF */  sw         $a0, %gp_rel(gLightingPacketQuadwordCount)($gp)
     /* 2914F4 00391374 89134670 */  pcpyld     $v0, $v0, $a2
-    /* 2914F8 00391378 F01185AF */  sw         $a1, %gp_rel(D_0066C3E0)($gp)
+    /* 2914F8 00391378 F01185AF */  sw         $a1, %gp_rel(gLightingPacketCursor)($gp)
     /* 2914FC 0039137C 0000A27C */  sq         $v0, 0x0($a1)
   .L00391380:
     /* 291500 00391380 A000A48F */  lw         $a0, 0xA0($sp)
     /* 291504 00391384 2DF00000 */  daddu      $fp, $zero, $zero
-    /* 291508 00391388 F011858F */  lw         $a1, %gp_rel(D_0066C3E0)($gp)
+    /* 291508 00391388 F011858F */  lw         $a1, %gp_rel(gLightingPacketCursor)($gp)
     /* 29150C 0039138C 2DB80000 */  daddu      $s7, $zero, $zero
-    /* 291510 00391390 F411868F */  lw         $a2, %gp_rel(D_0066C3E4)($gp)
+    /* 291510 00391390 F411868F */  lw         $a2, %gp_rel(gLightingPacketQuadwordCount)($gp)
     /* 291514 00391394 8E8F0D0C */  jal        func_00363E38
     /* 291518 00391398 2DA00000 */   daddu     $s4, $zero, $zero
     /* 29151C 0039139C 0C00B58F */  lw         $s5, 0xC($sp)

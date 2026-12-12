@@ -150,7 +150,7 @@ glabel func_004FFD30
     /* 4000A0 004FFF20 5800A627 */   addiu     $a2, $sp, 0x58
     /* 4000A4 004FFF24 5C00A39F */  lwu        $v1, 0x5C($sp)
     /* 4000A8 004FFF28 5800A29F */  lwu        $v0, 0x58($sp)
-    /* 4000AC 004FFF2C E812848F */  lw         $a0, %gp_rel(D_0066C4D8)($gp)
+    /* 4000AC 004FFF2C E812848F */  lw         $a0, %gp_rel(gDirtTexture)($gp)
     /* 4000B0 004FFF30 3C180300 */  dsll32     $v1, $v1, 0
     /* 4000B4 004FFF34 25906200 */  or         $s2, $v1, $v0
     /* 4000B8 004FFF38 23002416 */  bne        $s1, $a0, .L004FFFC8

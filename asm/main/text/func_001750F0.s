@@ -699,7 +699,7 @@ glabel AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorf
     /* 75C98 00175B18 21209102 */  addu       $a0, $s4, $s1
     /* 75C9C 00175B1C 2D38E002 */  daddu      $a3, $s7, $zero
     /* 75CA0 00175B20 D002A527 */  addiu      $a1, $sp, 0x2D0
-    /* 75CA4 00175B24 9C420B0C */  jal        func_002D0A70
+    /* 75CA4 00175B24 9C420B0C */  jal        RegisterOne__10CSkidmarksFUiRC7CVectorff13eSkidmarkTypePbf
     /* 75CA8 00175B28 86030046 */   mov.s     $f14, $f0
     /* 75CAC 00175B2C 54020010 */  b          .L00176480
     /* 75CB0 00175B30 00000000 */   nop
@@ -951,7 +951,7 @@ glabel AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorf
     /* 7605C 00175EDC 21209102 */  addu       $a0, $s4, $s1
     /* 76060 00175EE0 2D38E002 */  daddu      $a3, $s7, $zero
     /* 76064 00175EE4 9002A527 */  addiu      $a1, $sp, 0x290
-    /* 76068 00175EE8 9C420B0C */  jal        func_002D0A70
+    /* 76068 00175EE8 9C420B0C */  jal        RegisterOne__10CSkidmarksFUiRC7CVectorff13eSkidmarkTypePbf
     /* 7606C 00175EEC 86030046 */   mov.s     $f14, $f0
     /* 76070 00175EF0 63010010 */  b          .L00176480
     /* 76074 00175EF4 00000000 */   nop
@@ -1199,7 +1199,7 @@ glabel AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorf
     /* 76410 00176290 21209102 */  addu       $a0, $s4, $s1
     /* 76414 00176294 2D38E002 */  daddu      $a3, $s7, $zero
     /* 76418 00176298 5002A527 */  addiu      $a1, $sp, 0x250
-    /* 7641C 0017629C 9C420B0C */  jal        func_002D0A70
+    /* 7641C 0017629C 9C420B0C */  jal        RegisterOne__10CSkidmarksFUiRC7CVectorff13eSkidmarkTypePbf
     /* 76420 001762A0 86030046 */   mov.s     $f14, $f0
     /* 76424 001762A4 76000010 */  b          .L00176480
     /* 76428 001762A8 00000000 */   nop
@@ -1325,7 +1325,7 @@ glabel AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorf
     /* 765EC 0017646C 21209102 */  addu       $a0, $s4, $s1
     /* 765F0 00176470 2D38E002 */  daddu      $a3, $s7, $zero
     /* 765F4 00176474 4002A527 */  addiu      $a1, $sp, 0x240
-    /* 765F8 00176478 9C420B0C */  jal        func_002D0A70
+    /* 765F8 00176478 9C420B0C */  jal        RegisterOne__10CSkidmarksFUiRC7CVectorff13eSkidmarkTypePbf
     /* 765FC 0017647C 86030046 */   mov.s     $f14, $f0
   .L00176480:
     /* 76600 00176480 2D100000 */  daddu      $v0, $zero, $zero

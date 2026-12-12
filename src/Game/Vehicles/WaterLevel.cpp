@@ -43,6 +43,37 @@ extern "C"
 }
 
 CWaterVertex CWaterLevel::m_aVertices[NUM_WATER_VERTICES];
+
+// PS2 water render queue at 0x0069D890. The entry and field names are inferred.
+struct CWaterRenderEntry
+{
+    Int16 Type;
+    Int16 Next;
+    Int32 X1;
+    Int32 X2;
+    Int32 X3;
+    Int32 Y1;
+    Int32 Y2;
+    Int32 Y3;
+    CRenPar P1;
+    CRenPar P2;
+    CRenPar P3;
+    CRenPar P4;
+};
+
+enum
+{
+    WATER_RENDER_FLAT_TRIANGLE,
+    WATER_RENDER_DETAILED_RECTANGLE,
+    WATER_RENDER_DETAILED_TRIANGLE,
+    NUM_WATER_RENDER_TYPES,
+    MAX_WATER_RENDER_ENTRIES = 40,
+};
+
+CWaterRenderEntry WaterRenderEntries[MAX_WATER_RENDER_ENTRIES];
+Int32 NumWaterRenderEntries;
+Int16 WaterRenderListHeads[NUM_WATER_RENDER_TYPES];
+
 bool CWaterLevel::m_bWaterFog = true;
 bool CWaterLevel::m_bWaterFogScript = true;
 Int32 CWaterLevel::m_WaterFogHourOfDayStart = 4;
@@ -2666,6 +2697,87 @@ void CWaterLevel::FindNearestWaterAndItsFlow()
     TheCamera.HeightOfNearestWater = HeightOfNearestWaterIgnoringFlatWater;
 }
 
+// The PS2 groups queued water surfaces by render type. Each entry links to the previous head (0x00188E00).
+void QueueWaterRenderEntry(Int16 Type, Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
+                           Int32 X3, Int32 Y3, CRenPar P3, CRenPar P4)
+{
+    if (NumWaterRenderEntries < MAX_WATER_RENDER_ENTRIES)
+    {
+        WaterRenderEntries[NumWaterRenderEntries].Type = Type;
+        WaterRenderEntries[NumWaterRenderEntries].X1 = X1;
+        WaterRenderEntries[NumWaterRenderEntries].X2 = X2;
+        WaterRenderEntries[NumWaterRenderEntries].X3 = X3;
+        WaterRenderEntries[NumWaterRenderEntries].Y1 = Y1;
+        WaterRenderEntries[NumWaterRenderEntries].Y2 = Y2;
+        WaterRenderEntries[NumWaterRenderEntries].Y3 = Y3;
+        WaterRenderEntries[NumWaterRenderEntries].P1 = P1;
+        WaterRenderEntries[NumWaterRenderEntries].P2 = P2;
+        WaterRenderEntries[NumWaterRenderEntries].P3 = P3;
+        WaterRenderEntries[NumWaterRenderEntries].P4 = P4;
+        WaterRenderEntries[NumWaterRenderEntries].Next = WaterRenderListHeads[Type];
+        WaterRenderListHeads[Type] = NumWaterRenderEntries;
+        ++NumWaterRenderEntries;
+    }
+}
+
+// The PS2 queue uses one renderer per surface type. Renderer names are inferred.
+void RenderQueuedFlatWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
+                                   Int32 X3, Int32 Y3, CRenPar P3, Int32 Layer);
+void RenderQueuedDetailedWaterRectangle(Int32 X1, Int32 X2, Int32 Y1, Int32 Y2, CRenPar P1, CRenPar P2,
+                                        CRenPar P3, CRenPar P4, Int32 Layer, Int32, Int32, Int32, Int32);
+void RenderQueuedDetailedWaterTriangle(Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
+                                       Int32 X3, Int32 Y3, CRenPar P3, Int32 Layer, Int32, Int32, Int32);
+
+// Both texture layers are submitted before advancing to the next entry (0x00189080).
+void RenderQueuedWater()
+{
+    for (Int32 Type = 0; Type < NUM_WATER_RENDER_TYPES; ++Type)
+    {
+        for (Int16 Index = WaterRenderListHeads[Type]; Index >= 0; Index = WaterRenderEntries[Index].Next)
+        {
+            switch (Type)
+            {
+            case WATER_RENDER_DETAILED_TRIANGLE:
+                RenderQueuedDetailedWaterTriangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].Y1,
+                                                  WaterRenderEntries[Index].P1, WaterRenderEntries[Index].X2,
+                                                  WaterRenderEntries[Index].Y2, WaterRenderEntries[Index].P2,
+                                                  WaterRenderEntries[Index].X3, WaterRenderEntries[Index].Y3,
+                                                  WaterRenderEntries[Index].P3, WATERLAYER_MAIN, 0, 0, 0);
+                RenderQueuedDetailedWaterTriangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].Y1,
+                                                  WaterRenderEntries[Index].P1, WaterRenderEntries[Index].X2,
+                                                  WaterRenderEntries[Index].Y2, WaterRenderEntries[Index].P2,
+                                                  WaterRenderEntries[Index].X3, WaterRenderEntries[Index].Y3,
+                                                  WaterRenderEntries[Index].P3, WATERLAYER_SECOND, 0, 0, 0);
+                break;
+            case WATER_RENDER_FLAT_TRIANGLE:
+                RenderQueuedFlatWaterTriangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].Y1,
+                                              WaterRenderEntries[Index].P1, WaterRenderEntries[Index].X2,
+                                              WaterRenderEntries[Index].Y2, WaterRenderEntries[Index].P2,
+                                              WaterRenderEntries[Index].X3, WaterRenderEntries[Index].Y3,
+                                              WaterRenderEntries[Index].P3, WATERLAYER_MAIN);
+                RenderQueuedFlatWaterTriangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].Y1,
+                                              WaterRenderEntries[Index].P1, WaterRenderEntries[Index].X2,
+                                              WaterRenderEntries[Index].Y2, WaterRenderEntries[Index].P2,
+                                              WaterRenderEntries[Index].X3, WaterRenderEntries[Index].Y3,
+                                              WaterRenderEntries[Index].P3, WATERLAYER_SECOND);
+                break;
+            case WATER_RENDER_DETAILED_RECTANGLE:
+                RenderQueuedDetailedWaterRectangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].X2,
+                                                   WaterRenderEntries[Index].Y1, WaterRenderEntries[Index].Y2,
+                                                   WaterRenderEntries[Index].P1, WaterRenderEntries[Index].P2,
+                                                   WaterRenderEntries[Index].P3, WaterRenderEntries[Index].P4,
+                                                   WATERLAYER_MAIN, 0, 0, 0, 0);
+                RenderQueuedDetailedWaterRectangle(WaterRenderEntries[Index].X1, WaterRenderEntries[Index].X2,
+                                                   WaterRenderEntries[Index].Y1, WaterRenderEntries[Index].Y2,
+                                                   WaterRenderEntries[Index].P1, WaterRenderEntries[Index].P2,
+                                                   WaterRenderEntries[Index].P3, WaterRenderEntries[Index].P4,
+                                                   WATERLAYER_SECOND, 0, 0, 0, 0);
+                break;
+            }
+        }
+    }
+}
+
 void CWaterLevel::RenderTransparentWater()
 {
     if (!CGame::CanSeeWaterFromCurrArea())
@@ -3088,7 +3200,10 @@ void CWaterLevel::SetUpWaterFog(Int32 minX, Int32 minY, Int32 maxX, Int32 maxY)
     gWaterFogIndex++;
 }
 
-// unlike Android's, PC's inner loop has no n > 0 test around the buffer flush
+extern void InitPS2SpriteBuffer();
+extern void FlushPS2SpriteBuffer();
+extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
+
 void CWaterLevel::RenderWaterFog()
 {
     if (!m_bWaterFog || !m_bWaterFogScript)
@@ -3143,14 +3258,14 @@ void CWaterLevel::RenderWaterFog()
 
     if (fWaterFogInsideFader > 0.0f)
     {
-        Int32 waterFogInsideAlpha = m_WaterFogInsideCol.alpha * fWaterFogInsideFader;
+        Int32 waterFogInsideAlpha = fWaterFogInsideFader * m_WaterFogInsideCol.alpha;
 
         waterFogInsideAlpha = waterFogInsideAlpha * CWeather::WaterFogFXControl;
 
         CPostEffects::ImmediateModeRenderStatesStore();
         CPostEffects::ImmediateModeRenderStatesSet();
 
-        CPostEffects::DrawQuad(0.0f, 0.0f, RsGlobal.screenWidth, RsGlobal.screenHeight, m_WaterFogInsideCol.red,
+        CPostEffects::DrawQuad(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT, m_WaterFogInsideCol.red,
                                m_WaterFogInsideCol.green, m_WaterFogInsideCol.blue, waterFogInsideAlpha, NULL);
 
         CPostEffects::ImmediateModeRenderStatesReStore();
@@ -3165,75 +3280,58 @@ void CWaterLevel::RenderWaterFog()
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
 
-    Int32 n = 0;
-    RwUInt32 transformFlags = rwIM3D_VERTEXXYZ;
-    Int32 maxVertices = 2046;
+    InitPS2SpriteBuffer();
 
-    const Int32 alpha = m_WaterFogCol.alpha;
+    RwV3d positions[3];
+    RwTexCoords texCoords[3];
+    texCoords[0].u = texCoords[1].u = texCoords[2].u = 0.0f;
+    texCoords[0].v = texCoords[1].v = texCoords[2].v = 0.0f;
+
+    RwRGBA colors[3];
+    colors[0].red = colors[1].red = colors[2].red = m_WaterFogCol.red;
+    colors[0].green = colors[1].green = colors[2].green = m_WaterFogCol.green;
+    colors[0].blue = colors[1].blue = colors[2].blue = m_WaterFogCol.blue;
+    colors[0].alpha = colors[1].alpha = colors[2].alpha = m_WaterFogCol.alpha;
     volumeDensity = (1.0f - fWaterFogInsideFader) * volumeDensity;
 
     for (Int32 i = 0; i < numWaterFogVolumes; i++)
     {
-        Int32 minX = ms_WaterFog.minX[i];
-        Int32 minY = ms_WaterFog.minY[i];
-        Int32 maxX = ms_WaterFog.maxX[i];
-        Int32 maxY = ms_WaterFog.maxY[i];
-        float z = ms_WaterFog.z[i];
+        float z, minX, minY, maxX, maxY;
+        minX = ms_WaterFog.minX[i];
+        minY = ms_WaterFog.minY[i];
+        z = ms_WaterFog.z[i];
+        maxX = ms_WaterFog.maxX[i];
+        maxY = ms_WaterFog.maxY[i];
 
-        RwReal fx[6];
-        RwReal fy[6];
-
-        fx[0] = minX;
-        fy[0] = minY;
-
-        fx[1] = maxX;
-        fy[1] = minY;
-
-        fx[2] = maxX;
-        fy[2] = maxY;
-
-        fx[3] = minX;
-        fy[3] = minY;
-
-        fx[4] = maxX;
-        fy[4] = maxY;
-
-        fx[5] = minX;
-        fy[5] = maxY;
-
-        for (int32 d = 0; d < volumeDensity; d++)
+        for (Int32 layer = 0; layer < volumeDensity; layer++)
         {
-            for (int32 i = 0; i < 6; i++)
-            {
-                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[n], fx[i], fy[i], z);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[n], m_WaterFogCol.red, m_WaterFogCol.green,
-                                    m_WaterFogCol.blue, alpha);
-                n++;
+            positions[0].x = minX;
+            positions[0].y = minY;
+            positions[0].z = z;
+            positions[1].x = maxX;
+            positions[1].y = minY;
+            positions[1].z = z;
+            positions[2].x = maxX;
+            positions[2].y = maxY;
+            positions[2].z = z;
+            AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
 
-                if (n == maxVertices)
-                {
-                    if (RwIm3DTransform(TempVertexBuffer->m_3d, maxVertices, NULL, transformFlags))
-                    {
-                        RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
-                        RwIm3DEnd();
-                    }
-                    n = 0;
-                }
-            }
+            positions[0].x = minX;
+            positions[0].y = minY;
+            positions[0].z = z;
+            positions[1].x = maxX;
+            positions[1].y = maxY;
+            positions[1].z = z;
+            positions[2].x = minX;
+            positions[2].y = maxY;
+            positions[2].z = z;
+            AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
 
             z += fNextLayerHeightStep;
         }
     }
 
-    if (n > 0)
-    {
-        if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
-        {
-            RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
-            RwIm3DEnd();
-        }
-    }
-
+    FlushPS2SpriteBuffer();
     CPostEffects::ImmediateModeRenderStatesReStore();
 }
 

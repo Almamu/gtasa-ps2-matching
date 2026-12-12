@@ -326,7 +326,7 @@ glabel func_002A5A10
     /* 1A6020 002A5EA0 00088244 */  mtc1       $v0, $f1
     /* 1A6024 002A5EA4 00000000 */  nop
     /* 1A6028 002A5EA8 00080046 */  add.s      $f0, $f1, $f0
-    /* 1A602C 002A5EAC C0110F0C */  jal        func_003C4700
+    /* 1A602C 002A5EAC C0110F0C */  jal        AddPS2ScreenSpriteUV__FffffRC6RwRGBAUsRC11RwTexCoordsRC11RwTexCoordsUc
     /* 1A6030 002A5EB0 8400A0E7 */   swc1      $f0, 0x84($sp)
     /* 1A6034 002A5EB4 64000010 */  b          .L002A6048
     /* 1A6038 002A5EB8 00000000 */   nop
@@ -380,7 +380,7 @@ glabel func_002A5A10
     /* 1A60F4 002A5F74 00100046 */  add.s      $f0, $f2, $f0
     /* 1A60F8 002A5F78 40A30F46 */  add.s      $f13, $f20, $f15
     /* 1A60FC 002A5F7C 6C00A1E7 */  swc1       $f1, 0x6C($sp)
-    /* 1A6100 002A5F80 C0110F0C */  jal        func_003C4700
+    /* 1A6100 002A5F80 C0110F0C */  jal        AddPS2ScreenSpriteUV__FffffRC6RwRGBAUsRC11RwTexCoordsRC11RwTexCoordsUc
     /* 1A6104 002A5F84 7400A0E7 */   swc1      $f0, 0x74($sp)
     /* 1A6108 002A5F88 2F000010 */  b          .L002A6048
     /* 1A610C 002A5F8C 00000000 */   nop
@@ -429,7 +429,7 @@ glabel func_002A5A10
     /* 1A61B4 002A6034 00AB0E46 */  add.s      $f12, $f21, $f14
     /* 1A61B8 002A6038 40A30F46 */  add.s      $f13, $f20, $f15
     /* 1A61BC 002A603C 5800A1E7 */  swc1       $f1, 0x58($sp)
-    /* 1A61C0 002A6040 C0110F0C */  jal        func_003C4700
+    /* 1A61C0 002A6040 C0110F0C */  jal        AddPS2ScreenSpriteUV__FffffRC6RwRGBAUsRC11RwTexCoordsRC11RwTexCoordsUc
     /* 1A61C4 002A6044 5C00A0E7 */   swc1      $f0, 0x5C($sp)
   .L002A6048:
     /* 1A61C8 002A6048 3000BFDF */  ld         $ra, 0x30($sp)

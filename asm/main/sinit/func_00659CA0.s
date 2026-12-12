@@ -12,75 +12,75 @@ nonmatching func_00659CA0, 0x138
 glabel func_00659CA0
     /* 559E20 00659CA0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 559E24 00659CA4 8100043C */  lui        $a0, %hi(aTraces__13CBulletTraces)
-    /* 559E28 00659CA8 3000053C */  lui        $a1, %hi(func_002FB1C0)
+    /* 559E28 00659CA8 3000053C */  lui        $a1, %hi(__ct__12CBulletTraceFv)
     /* 559E2C 00659CAC 0000BFFF */  sd         $ra, 0x0($sp)
     /* 559E30 00659CB0 F0728424 */  addiu      $a0, $a0, %lo(aTraces__13CBulletTraces)
-    /* 559E34 00659CB4 C0B1A524 */  addiu      $a1, $a1, %lo(func_002FB1C0)
+    /* 559E34 00659CB4 C0B1A524 */  addiu      $a1, $a1, %lo(__ct__12CBulletTraceFv)
     /* 559E38 00659CB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 559E3C 00659CBC 2C000724 */  addiu      $a3, $zero, 0x2C
     /* 559E40 00659CC0 1859150C */  jal        __construct_array
     /* 559E44 00659CC4 10000824 */   addiu     $t0, $zero, 0x10
     /* 559E48 00659CC8 8100043C */  lui        $a0, %hi(aStreaks__18CMotionBlurStreaks)
-    /* 559E4C 00659CCC 3000053C */  lui        $a1, %hi(func_002FB1B0)
+    /* 559E4C 00659CCC 3000053C */  lui        $a1, %hi(__ct__27CRegisteredMotionBlurStreakFv)
     /* 559E50 00659CD0 B0758424 */  addiu      $a0, $a0, %lo(aStreaks__18CMotionBlurStreaks)
-    /* 559E54 00659CD4 B0B1A524 */  addiu      $a1, $a1, %lo(func_002FB1B0)
+    /* 559E54 00659CD4 B0B1A524 */  addiu      $a1, $a1, %lo(__ct__27CRegisteredMotionBlurStreakFv)
     /* 559E58 00659CD8 2D300000 */  daddu      $a2, $zero, $zero
     /* 559E5C 00659CDC 54000724 */  addiu      $a3, $zero, 0x54
     /* 559E60 00659CE0 1859150C */  jal        __construct_array
     /* 559E64 00659CE4 04000824 */   addiu     $t0, $zero, 0x4
     /* 559E68 00659CE8 8100043C */  lui        $a0, %hi(aBrightLights__13CBrightLights)
-    /* 559E6C 00659CEC 3000053C */  lui        $a1, %hi(func_002FB1A0)
+    /* 559E6C 00659CEC 3000053C */  lui        $a1, %hi(__ct__12CBrightLightFv)
     /* 559E70 00659CF0 00778424 */  addiu      $a0, $a0, %lo(aBrightLights__13CBrightLights)
-    /* 559E74 00659CF4 A0B1A524 */  addiu      $a1, $a1, %lo(func_002FB1A0)
+    /* 559E74 00659CF4 A0B1A524 */  addiu      $a1, $a1, %lo(__ct__12CBrightLightFv)
     /* 559E78 00659CF8 2D300000 */  daddu      $a2, $zero, $zero
     /* 559E7C 00659CFC 38000724 */  addiu      $a3, $zero, 0x38
     /* 559E80 00659D00 1859150C */  jal        __construct_array
     /* 559E84 00659D04 20000824 */   addiu     $t0, $zero, 0x20
     /* 559E88 00659D08 8100043C */  lui        $a0, %hi(aShinyTexts__11CShinyTexts)
-    /* 559E8C 00659D0C 3000053C */  lui        $a1, %hi(func_002FB190)
+    /* 559E8C 00659D0C 3000053C */  lui        $a1, %hi(__ct__10CShinyTextFv)
     /* 559E90 00659D10 007E8424 */  addiu      $a0, $a0, %lo(aShinyTexts__11CShinyTexts)
-    /* 559E94 00659D14 90B1A524 */  addiu      $a1, $a1, %lo(func_002FB190)
+    /* 559E94 00659D14 90B1A524 */  addiu      $a1, $a1, %lo(__ct__10CShinyTextFv)
     /* 559E98 00659D18 2D300000 */  daddu      $a2, $zero, $zero
     /* 559E9C 00659D1C 58000724 */  addiu      $a3, $zero, 0x58
     /* 559EA0 00659D20 1859150C */  jal        __construct_array
     /* 559EA4 00659D24 20000824 */   addiu     $t0, $zero, 0x20
     /* 559EA8 00659D28 8200043C */  lui        $a0, %hi(m_aMarkerArray__10C3dMarkers)
-    /* 559EAC 00659D2C 3000053C */  lui        $a1, %hi(func_002FB180)
-    /* 559EB0 00659D30 3000063C */  lui        $a2, %hi(func_002FB120)
+    /* 559EAC 00659D2C 3000053C */  lui        $a1, %hi(__ct__9C3dMarkerFv)
+    /* 559EB0 00659D30 3000063C */  lui        $a2, %hi(__dt__9C3dMarkerFv)
     /* 559EB4 00659D34 20898424 */  addiu      $a0, $a0, %lo(m_aMarkerArray__10C3dMarkers)
-    /* 559EB8 00659D38 80B1A524 */  addiu      $a1, $a1, %lo(func_002FB180)
-    /* 559EBC 00659D3C 20B1C624 */  addiu      $a2, $a2, %lo(func_002FB120)
+    /* 559EB8 00659D38 80B1A524 */  addiu      $a1, $a1, %lo(__ct__9C3dMarkerFv)
+    /* 559EBC 00659D3C 20B1C624 */  addiu      $a2, $a2, %lo(__dt__9C3dMarkerFv)
     /* 559EC0 00659D40 A0000724 */  addiu      $a3, $zero, 0xA0
     /* 559EC4 00659D44 1859150C */  jal        __construct_array
     /* 559EC8 00659D48 20000824 */   addiu     $t0, $zero, 0x20
     /* 559ECC 00659D4C 8200043C */  lui        $a0, %hi(m_aCheckPtArray__12CCheckpoints)
-    /* 559ED0 00659D50 3000053C */  lui        $a1, %hi(func_002FB110)
+    /* 559ED0 00659D50 3000053C */  lui        $a1, %hi(__ct__11CCheckpointFv)
     /* 559ED4 00659D54 209D8424 */  addiu      $a0, $a0, %lo(m_aCheckPtArray__12CCheckpoints)
-    /* 559ED8 00659D58 10B1A524 */  addiu      $a1, $a1, %lo(func_002FB110)
+    /* 559ED8 00659D58 10B1A524 */  addiu      $a1, $a1, %lo(__ct__11CCheckpointFv)
     /* 559EDC 00659D5C 2D300000 */  daddu      $a2, $zero, $zero
     /* 559EE0 00659D60 38000724 */  addiu      $a3, $zero, 0x38
     /* 559EE4 00659D64 1859150C */  jal        __construct_array
     /* 559EE8 00659D68 20000824 */   addiu     $t0, $zero, 0x20
     /* 559EEC 00659D6C 8200043C */  lui        $a0, %hi(D_0081A420)
-    /* 559EF0 00659D70 3000053C */  lui        $a1, %hi(func_002FB100)
+    /* 559EF0 00659D70 3000053C */  lui        $a1, %hi(__ct__8CLightFxFv)
     /* 559EF4 00659D74 20A48424 */  addiu      $a0, $a0, %lo(D_0081A420)
-    /* 559EF8 00659D78 00B1A524 */  addiu      $a1, $a1, %lo(func_002FB100)
+    /* 559EF8 00659D78 00B1A524 */  addiu      $a1, $a1, %lo(__ct__8CLightFxFv)
     /* 559EFC 00659D7C 2D300000 */  daddu      $a2, $zero, $zero
     /* 559F00 00659D80 50000724 */  addiu      $a3, $zero, 0x50
     /* 559F04 00659D84 1859150C */  jal        __construct_array
     /* 559F08 00659D88 20000824 */   addiu     $t0, $zero, 0x20
     /* 559F0C 00659D8C 8200043C */  lui        $a0, %hi(ms_user3dMarkers__10C3dMarkers)
-    /* 559F10 00659D90 3000053C */  lui        $a1, %hi(func_002FB0F0)
+    /* 559F10 00659D90 3000053C */  lui        $a1, %hi(__ct__Q210C3dMarkers13user3dMarkersFv)
     /* 559F14 00659D94 D0AE8424 */  addiu      $a0, $a0, %lo(ms_user3dMarkers__10C3dMarkers)
-    /* 559F18 00659D98 F0B0A524 */  addiu      $a1, $a1, %lo(func_002FB0F0)
+    /* 559F18 00659D98 F0B0A524 */  addiu      $a1, $a1, %lo(__ct__Q210C3dMarkers13user3dMarkersFv)
     /* 559F1C 00659D9C 2D300000 */  daddu      $a2, $zero, $zero
     /* 559F20 00659DA0 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 559F24 00659DA4 1859150C */  jal        __construct_array
     /* 559F28 00659DA8 05000824 */   addiu     $t0, $zero, 0x5
     /* 559F2C 00659DAC 8200043C */  lui        $a0, %hi(ms_directionArrows__10C3dMarkers)
-    /* 559F30 00659DB0 3000053C */  lui        $a1, %hi(func_002FB0E0)
+    /* 559F30 00659DB0 3000053C */  lui        $a1, %hi(__ct__Q210C3dMarkers15directionArrowsFv)
     /* 559F34 00659DB4 60AF8424 */  addiu      $a0, $a0, %lo(ms_directionArrows__10C3dMarkers)
-    /* 559F38 00659DB8 E0B0A524 */  addiu      $a1, $a1, %lo(func_002FB0E0)
+    /* 559F38 00659DB8 E0B0A524 */  addiu      $a1, $a1, %lo(__ct__Q210C3dMarkers15directionArrowsFv)
     /* 559F3C 00659DBC 2D300000 */  daddu      $a2, $zero, $zero
     /* 559F40 00659DC0 30000724 */  addiu      $a3, $zero, 0x30
     /* 559F44 00659DC4 1859150C */  jal        __construct_array

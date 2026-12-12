@@ -49,7 +49,7 @@ glabel func_002430F0
     /* 1432F8 00243178 00B08427 */  addiu      $a0, $gp, %gp_rel(D_006661F0)
     /* 1432FC 0024317C A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 143300 00243180 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
-    /* 143304 00243184 3C1C0F0C */  jal        func_003C70F0
+    /* 143304 00243184 3C1C0F0C */  jal        RestoreForStartLoad__19CGenericGameStorageFv
     /* 143308 00243188 00000000 */   nop
     /* 14330C 0024318C 08130B0C */  jal        RemoveBigBuildings__10CStreamingFv
     /* 143310 00243190 00000000 */   nop
@@ -59,7 +59,7 @@ glabel func_002430F0
     /* 14331C 0024319C 08B08427 */  addiu      $a0, $gp, %gp_rel(D_006661F8)
     /* 143320 002431A0 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 143324 002431A4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
-    /* 143328 002431A8 200B090C */  jal        func_00242C80
+    /* 143328 002431A8 200B090C */  jal        ReInitGameObjectVariables__5CGameFv
     /* 14332C 002431AC 00000000 */   nop
     /* 143330 002431B0 A0EC090C */  jal        InitForRestart__10CTimeCycleFv
     /* 143334 002431B4 00000000 */   nop
@@ -92,7 +92,7 @@ glabel func_002430F0
     /* 14339C 0024321C 2300022A */  slti       $v0, $s0, 0x23
     /* 1433A0 00243220 F7FF4014 */  bnez       $v0, .L00243200
     /* 1433A4 00243224 00000000 */   nop
-    /* 1433A8 00243228 001C0F0C */  jal        func_003C7000
+    /* 1433A8 00243228 001C0F0C */  jal        RestoreSavedScreenPosition__19CGenericGameStorageFv
     /* 1433AC 0024322C 00000000 */   nop
     /* 1433B0 00243230 10D40A0C */  jal        InitTrains__6CTrainFv
     /* 1433B4 00243234 00000000 */   nop
@@ -109,7 +109,7 @@ glabel func_002430F0
     /* 1433DC 0024325C 2D300000 */  daddu      $a2, $zero, $zero
     /* 1433E0 00243260 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1433E4 00243264 2D380000 */   daddu     $a3, $zero, $zero
-    /* 1433E8 00243268 CC0B090C */  jal        func_00242F30
+    /* 1433E8 00243268 CC0B090C */  jal        ShutDownForRestart__5CGameFv
     /* 1433EC 0024326C 00000000 */   nop
     /* 1433F0 00243270 5CEE090C */  jal        Stop__6CTimerFv
     /* 1433F4 00243274 00000000 */   nop
@@ -121,7 +121,7 @@ glabel func_002430F0
     /* 14340C 0024328C 80D9A524 */  addiu      $a1, $a1, %lo(_overlay_load)
     /* 143410 00243290 A01A0F0C */  jal        LoadCodeOverlay__FPCcPv
     /* 143414 00243294 ACFA20A0 */   sb        $zero, %lo(D_006FFAAC)($at)
-    /* 143418 00243298 200B090C */  jal        func_00242C80
+    /* 143418 00243298 200B090C */  jal        ReInitGameObjectVariables__5CGameFv
     /* 14341C 0024329C 00000000 */   nop
     /* 143420 002432A0 740780AF */  sw         $zero, %gp_rel(currLevel__5CGame)($gp)
     /* 143424 002432A4 B47B040C */  jal        SortOutCollisionAfterLoad__10CCollisionFv

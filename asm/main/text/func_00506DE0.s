@@ -186,7 +186,7 @@ glabel func_00506DE0
     /* 4071E0 00507060 D801A627 */   addiu     $a2, $sp, 0x1D8
     /* 4071E4 00507064 DC01A39F */  lwu        $v1, 0x1DC($sp)
     /* 4071E8 00507068 D801A29F */  lwu        $v0, 0x1D8($sp)
-    /* 4071EC 0050706C E812848F */  lw         $a0, %gp_rel(D_0066C4D8)($gp)
+    /* 4071EC 0050706C E812848F */  lw         $a0, %gp_rel(gDirtTexture)($gp)
     /* 4071F0 00507070 3C180300 */  dsll32     $v1, $v1, 0
     /* 4071F4 00507074 25106200 */  or         $v0, $v1, $v0
     /* 4071F8 00507078 D000A2FF */  sd         $v0, 0xD0($sp)

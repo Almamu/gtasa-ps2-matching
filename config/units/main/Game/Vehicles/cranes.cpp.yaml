@@ -1,4 +1,6 @@
 src: src/Game/Vehicles/cranes.cpp
 matched:
+- InitCranes__7CCranesFv
 - IsThisCarBeingTargettedByAnyCrane__7CCranesFP8CVehicle
 - IsThisCarPickedUp__7CCranesFffP8CVehicle
+- UpdateCranes__7CCranesFv

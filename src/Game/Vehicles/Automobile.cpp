@@ -2336,18 +2336,16 @@ void CAutomobile::SetDoorDamage(eDoors DoorID, bool bDontSpawnStuff)
 
 void CAutomobile::SetRandomDamage(bool bLotsOfDamage)
 {
-    int32 i, numDamagedDoors, nonDamaged, numDamagedPanels, rand, door, index, panel;
+    int32 numDamagedDoors, numDamagedPanels;
     bool DamagedDoors[MAX_DOORS];
     bool DamagedPanels[MAX_PANELS];
-    eDoors DoorID;
-    ePanels PanelID;
 
-    for (i = 0; i < MAX_DOORS; i++)
+    for (int32 i = 0; i < MAX_DOORS; i++)
     {
         DamagedDoors[i] = false;
     }
 
-    for (i = 0; i < MAX_PANELS; i++)
+    for (int32 i = 0; i < MAX_PANELS; i++)
     {
         if (i == REAR_LEFT_PANEL || i == REAR_RIGHT_PANEL || i == WINDSCREEN_PANEL)
             DamagedPanels[i] = true;
@@ -2372,17 +2370,19 @@ void CAutomobile::SetRandomDamage(bool bLotsOfDamage)
             numDamagedPanels = CGeneral::GetRandomNumberInRange(0, 1);
     }
 
-    for (i = 0; i < numDamagedDoors; i++)
+    for (int32 i = 0; i < numDamagedDoors; i++)
     {
-        rand = CGeneral::GetRandomNumberInRange(0, MAX_DOORS - i);
+        int32 index;
+        const int32 rand = CGeneral::GetRandomNumberInRange(0, MAX_DOORS - i);
 
+        int32 door;
         if (i == 0)
         {
             door = rand;
         }
         else
         {
-            nonDamaged = -1;
+            int32 nonDamaged = -1;
             door = -1;
             while (nonDamaged < rand && door < MAX_DOORS)
             {
@@ -2391,7 +2391,7 @@ void CAutomobile::SetRandomDamage(bool bLotsOfDamage)
             }
         }
 
-        DoorID = (eDoors)door;
+        const eDoors DoorID = (eDoors)door;
         index = CDamageManager::GetCarNodeIndexFromDoor(DoorID);
         if (Damage.GetDoorStatus(DoorID) == DT_DOOR_INTACT &&
             ((CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex()))->IsCompDamageModelAvailable(index))
@@ -2402,20 +2402,20 @@ void CAutomobile::SetRandomDamage(bool bLotsOfDamage)
         DamagedDoors[door] = true;
     }
 
-    for (i = 0; i < numDamagedPanels; i++)
+    for (int32 i = 0; i < numDamagedPanels; i++)
     {
-        rand = CGeneral::GetRandomNumberInRange(0, 4 - i);
+        const int32 rand = CGeneral::GetRandomNumberInRange(0, 4 - i);
 
-        nonDamaged = -1;
-        panel = -1;
+        int32 nonDamaged = -1;
+        int32 panel = -1;
         while (nonDamaged < rand && panel < MAX_PANELS)
         {
             if (!DamagedPanels[++panel])
                 nonDamaged++;
         }
 
-        PanelID = (ePanels)panel;
-        index = CDamageManager::GetCarNodeIndexFromPanel(PanelID);
+        const ePanels PanelID = (ePanels)panel;
+        const int32 index = CDamageManager::GetCarNodeIndexFromPanel(PanelID);
         if (Damage.GetPanelStatus(PanelID) == DT_PANEL_INTACT &&
             ((CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex()))->IsCompDamageModelAvailable(index))
         {

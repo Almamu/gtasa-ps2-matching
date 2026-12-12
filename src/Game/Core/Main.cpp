@@ -67,6 +67,7 @@
 #include "../RwStuff/handy.h"
 #include "../RwStuff/lights.h"
 #include "../RwStuff/PipelinePlugin.h"
+#include "../RwStuff/PS2PDSPipeline.h"
 #include <rpskin.h>
 #include <rtanim.h>
 #include <rphanim.h>
@@ -522,13 +523,68 @@ void DoRWStuffEndOfFrame()
 }
 
 
+extern "C" RwBool RpPDSPluginAttach(RwInt32 maximumPipelines);
+extern "C" RwBool RpADCPluginAttach();
+
+// The RenderWare world, immediate-mode, and skin pipeline definitions use these PDS entries.
+extern "C" const RwUInt8 D_00604AB0[];
+extern "C" const RwUInt8 D_00604B38[];
+extern "C" const RwUInt8 D_00604B50[];
+extern "C" const RwUInt8 D_00604B68[];
+extern "C" const RwUInt8 D_00604BF0[];
+extern "C" const RwUInt8 D_00604C78[];
+extern "C" const RwUInt8 D_00604C90[];
+extern "C" const RwUInt8 D_00604CD0[];
+extern "C" const RwUInt8 D_00604D58[];
+
+static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
+static const RwUInt32 PS2_OBJECT_PIPELINE_DEFINITION = 2;
+
+static inline void RegisterBuiltinMaterialPipeline(const void *definition, RwUInt32 pipelineId)
+{
+    PS2PipelineRegistration registration;
+    registration.pDefinition = definition;
+    registration.materialPipelineId = 0;
+    registration.pipelineId = pipelineId;
+    registration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
+    registration.pPipeline = NULL;
+    RegisterPS2Pipeline(&registration);
+}
+
+static inline void RegisterBuiltinObjectPipeline(const void *definition, RwUInt32 pipelineId,
+                                                 RwUInt32 materialPipelineId)
+{
+    PS2PipelineRegistration registration;
+    registration.pDefinition = definition;
+    registration.pipelineId = pipelineId;
+    registration.definitionType = PS2_OBJECT_PIPELINE_DEFINITION;
+    registration.pPipeline = NULL;
+    registration.materialPipelineId = materialPipelineId;
+    RegisterPS2Pipeline(&registration);
+}
+
 RwBool PluginAttach()
 {
+    if (!RpPDSPluginAttach(41))
+        return FALSE;
+
     if (!RpWorldPluginAttach())
         return FALSE;
 
+    RegisterBuiltinMaterialPipeline(D_00604AB0, 0x1001);
+    RegisterBuiltinObjectPipeline(D_00604B38, 0x1002, 0x1001);
+    RegisterBuiltinObjectPipeline(D_00604B50, 0x1003, 0x1001);
+
+    RegisterBuiltinMaterialPipeline(D_00604B68, 0x4);
+    RegisterBuiltinMaterialPipeline(D_00604BF0, 0x5);
+    RegisterBuiltinObjectPipeline(D_00604C78, 0x6, 0x4);
+    RegisterBuiltinObjectPipeline(D_00604C90, 0x7, 0x5);
+
     if (!RpSkinPluginAttach())
         return FALSE;
+
+    RegisterBuiltinMaterialPipeline(D_00604CD0, 0x11001);
+    RegisterBuiltinObjectPipeline(D_00604D58, 0x11002, 0x11001);
 
     if (!RtAnimInitialize())
         return FALSE;
@@ -557,10 +613,11 @@ RwBool PluginAttach()
     if (!CCustomBuildingRenderer::PluginAttach())
         return FALSE;
 
-    if (!CCarFXRenderer::RegisterPlugins())
+    if (!RpADCPluginAttach())
         return FALSE;
 
-    // (the PC's RpAnisotPluginAttach is gone: the PS2 has no RpAnisot)
+    if (!CCarFXRenderer::RegisterPlugins())
+        return FALSE;
 
     if (!BreakablePluginAttach())
         return FALSE;
@@ -569,9 +626,6 @@ RwBool PluginAttach()
         return FALSE;
 
     if (!C2dEffect::PluginAttach())
-        return FALSE;
-
-    if (!PipelinePluginAttach())
         return FALSE;
 
     return TRUE;
@@ -937,8 +991,6 @@ void RenderEffects()
     CPostEffects::Render();
 }
 
-// the scaled sizes go through SCALE_HUD_X and SCALE_HUD_Y: written out as `h / 2 + 170.0f * (h / 448.0f)`, cl does each sum's fiadd
-// after the first argument's push, and the macro's brackets round the product put it where the original has it
 void Render2dStuff()
 {
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
@@ -947,8 +999,6 @@ void Render2dStuff()
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-
-    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
 
     CPopCycle::Display();
 
@@ -959,6 +1009,7 @@ void Render2dStuff()
         TheCamera.DrawBordersForWideScreen();
     }
 
+    // The scope borders use the fixed PS2 viewport dimensions.
     eWeaponType weaponType;
     CPed *pPed = FindPlayerPed();
     if (pPed)
@@ -977,27 +1028,23 @@ void Render2dStuff()
 
         if (weaponType == WEAPONTYPE_ROCKET)
         {
-            CSprite2d::DrawRect(CRect(0.0f, 0.0f, RsGlobal.screenWidth,
-                                      HUD_CENTER_Y(ROCKET_SCOPE_CLEAR_TOP)),
+            CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT / 2.0f - ROCKET_SCOPE_CLEAR_TOP),
                                 black);
-            CSprite2d::DrawRect(CRect(0.0f, RsGlobal.screenHeight / 2 + SCALE_HUD_Y(ROCKET_SCOPE_CLEAR_BOTTOM),
-                                      RsGlobal.screenWidth, RsGlobal.screenHeight),
+            CSprite2d::DrawRect(CRect(0.0f, SCREEN_HEIGHT / 2.0f + ROCKET_SCOPE_CLEAR_BOTTOM,
+                                      SCREEN_WIDTH, SCREEN_HEIGHT),
                                 black);
         }
         else
         {
-            CSprite2d::DrawRect(CRect(0.0f, 0.0f, RsGlobal.screenWidth,
-                                      HUD_CENTER_Y(SNIPER_SCOPE_CLEAR_HALF_HEIGHT)),
+            CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT / 2.0f - SNIPER_SCOPE_CLEAR_HALF_HEIGHT),
                                 black);
-            CSprite2d::DrawRect(CRect(0.0f, RsGlobal.screenHeight / 2 + SCALE_HUD_Y(SNIPER_SCOPE_CLEAR_HALF_HEIGHT),
-                                      RsGlobal.screenWidth, RsGlobal.screenHeight),
+            CSprite2d::DrawRect(CRect(0.0f, SCREEN_HEIGHT / 2.0f + SNIPER_SCOPE_CLEAR_HALF_HEIGHT,
+                                      SCREEN_WIDTH, SCREEN_HEIGHT),
                                 black);
         }
-        CSprite2d::DrawRect(CRect(0.0f, 0.0f, RsGlobal.screenWidth / 2 - SCALE_HUD_X(SCOPE_CLEAR_HALF_WIDTH),
-                                  RsGlobal.screenHeight),
-                            black);
-        CSprite2d::DrawRect(CRect(RsGlobal.screenWidth / 2 + SCALE_HUD_X(SCOPE_CLEAR_HALF_WIDTH), 0.0f,
-                                  RsGlobal.screenWidth, RsGlobal.screenHeight),
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH / 2.0f - SCOPE_CLEAR_HALF_WIDTH, SCREEN_HEIGHT), black);
+        CSprite2d::DrawRect(CRect(SCREEN_WIDTH / 2.0f + SCOPE_CLEAR_HALF_WIDTH, 0.0f,
+                                  SCREEN_WIDTH, SCREEN_HEIGHT),
                             black);
     }
 

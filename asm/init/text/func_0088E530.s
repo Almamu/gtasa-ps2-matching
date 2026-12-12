@@ -127,7 +127,7 @@ glabel func_0088E530
     /* D68 0088E6E8 5F000010 */  b          .L0088E868
     /* D6C 0088E6EC 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E6F0:
-    /* D70 0088E6F0 14AE0B0C */  jal        func_002EB850
+    /* D70 0088E6F0 14AE0B0C */  jal        Init__11CReferencesFv
     /* D74 0088E6F4 00000000 */   nop
     /* D78 0088E6F8 40B5080C */  jal        DebugInitTextBuffer__6CDebugFv
     /* D7C 0088E6FC 00000000 */   nop
@@ -211,7 +211,7 @@ glabel func_0088E530
     /* EB4 0088E834 8494070C */  jal        Init__9CPathFindFv
     /* EB8 0088E838 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* EBC 0088E83C 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* EC0 0088E840 A8A9070C */  jal        func_001EA6A0
+    /* EC0 0088E840 A8A9070C */  jal        AllocatePathFindInfoMem__9CPathFindFv
     /* EC4 0088E844 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* EC8 0088E848 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* ECC 0088E84C 00000000 */   nop

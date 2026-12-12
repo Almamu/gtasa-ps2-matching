@@ -23,7 +23,7 @@ glabel RunGame__Fv
     /* 1468A8 00246728 2CED090C */  jal        Initialise__6CTimerFv
     /* 1468AC 0024672C 00000000 */   nop
     /* 1468B0 00246730 6000043C */  lui        $a0, %hi(D_005FA598)
-    /* 1468B4 00246734 E40A090C */  jal        func_00242B90
+    /* 1468B4 00246734 E40A090C */  jal        Initialise__5CGameFPCc
     /* 1468B8 00246738 98A58424 */   addiu     $a0, $a0, %lo(D_005FA598)
     /* 1468BC 0024673C 6000043C */  lui        $a0, %hi(D_005FA5A8)
     /* 1468C0 00246740 A8A58424 */  addiu      $a0, $a0, %lo(D_005FA5A8)
@@ -74,7 +74,7 @@ glabel RunGame__Fv
     /* 146960 002467E0 12000424 */  addiu      $a0, $zero, 0x12
     /* 146964 002467E4 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 146968 002467E8 F00A80AF */   sw        $zero, %gp_rel(NumLights__12CPointLights)($gp)
-    /* 14696C 002467EC DC0C090C */  jal        func_00243370
+    /* 14696C 002467EC DC0C090C */  jal        Process__5CGameFv
     /* 146970 002467F0 00000000 */   nop
     /* 146974 002467F4 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 146978 002467F8 00000000 */   nop
@@ -268,7 +268,7 @@ glabel RunGame__Fv
     /* 146C48 00246AC8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 146C4C 00246ACC BC7F080C */  jal        RenderMotionBlur__7CCameraFv
     /* 146C50 00246AD0 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
-    /* 146C54 00246AD4 141C090C */  jal        func_00247050
+    /* 146C54 00246AD4 141C090C */  jal        Render2dStuff__Fv
     /* 146C58 00246AD8 00000000 */   nop
     /* 146C5C 00246ADC 18000010 */  b          .L00246B40
     /* 146C60 00246AE0 00000000 */   nop
@@ -344,7 +344,7 @@ glabel RunGame__Fv
     /* 146D64 00246BE4 00000000 */   nop
     /* 146D68 00246BE8 B423090C */  jal        StopPadsShaking__4CPadFv
     /* 146D6C 00246BEC 00000000 */   nop
-    /* 146D70 00246BF0 CC0B090C */  jal        func_00242F30
+    /* 146D70 00246BF0 CC0B090C */  jal        ShutDownForRestart__5CGameFv
     /* 146D74 00246BF4 00000000 */   nop
     /* 146D78 00246BF8 5CEE090C */  jal        Stop__6CTimerFv
     /* 146D7C 00246BFC 00000000 */   nop

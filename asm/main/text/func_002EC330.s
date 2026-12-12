@@ -782,7 +782,7 @@ glabel Render__7CCloudsFv
     /* 1ED004 002ECE84 21106200 */  addu       $v0, $v1, $v0
     /* 1ED008 002ECE88 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1ED00C 002ECE8C 02080046 */  mul.s      $f0, $f1, $f0
-    /* 1ED010 002ECE90 D4100F0C */  jal        func_003C4350
+    /* 1ED010 002ECE90 D4100F0C */  jal        AddPS2Sprite__FRC5RwV3dffUcUcUcUsUci
     /* 1ED014 002ECE94 42AB0046 */   mul.s     $f13, $f21, $f0
     /* 1ED018 002ECE98 01003126 */  addiu      $s1, $s1, 0x1
     /* 1ED01C 002ECE9C 00000000 */  nop
@@ -851,7 +851,7 @@ glabel Render__7CCloudsFv
     /* 1ED10C 002ECF8C 42031546 */  mul.s      $f13, $f0, $f21
     /* 1ED110 002ECF90 FF004532 */  andi       $a1, $s2, 0xFF
     /* 1ED114 002ECF94 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 1ED118 002ECF98 D4100F0C */  jal        func_003C4350
+    /* 1ED118 002ECF98 D4100F0C */  jal        AddPS2Sprite__FRC5RwV3dffUcUcUcUsUci
     /* 1ED11C 002ECF9C 2D38A000 */   daddu     $a3, $a1, $zero
     /* 1ED120 002ECFA0 A4130F0C */  jal        FlushPS2SpriteBuffer__Fv
     /* 1ED124 002ECFA4 00000000 */   nop
@@ -1098,7 +1098,7 @@ glabel Render__7CCloudsFv
     /* 1ED488 002ED308 000060C5 */  lwc1       $f0, 0x0($t3)
     /* 1ED48C 002ED30C 02180046 */  mul.s      $f0, $f3, $f0
     /* 1ED490 002ED310 00100046 */  add.s      $f0, $f2, $f0
-    /* 1ED494 002ED314 24110F0C */  jal        func_003C4490
+    /* 1ED494 002ED314 24110F0C */  jal        AddPS2SpriteRotated__FRC5RwV3dfffUcUcUcUsUci
     /* 1ED498 002ED318 2001A0E7 */   swc1      $f0, 0x120($sp)
     /* 1ED49C 002ED31C 01001026 */  addiu      $s0, $s0, 0x1
   .L002ED320:
@@ -1272,7 +1272,7 @@ glabel Render__7CCloudsFv
     /* 1ED700 002ED580 FF000924 */  addiu      $t1, $zero, 0xFF
     /* 1ED704 002ED584 020B1646 */  mul.s      $f12, $f1, $f22
     /* 1ED708 002ED588 2D500000 */  daddu      $t2, $zero, $zero
-    /* 1ED70C 002ED58C D4100F0C */  jal        func_003C4350
+    /* 1ED70C 002ED58C D4100F0C */  jal        AddPS2Sprite__FRC5RwV3dffUcUcUcUsUci
     /* 1ED710 002ED590 42031546 */   mul.s     $f13, $f0, $f21
     /* 1ED714 002ED594 01001026 */  addiu      $s0, $s0, 0x1
   .L002ED598:

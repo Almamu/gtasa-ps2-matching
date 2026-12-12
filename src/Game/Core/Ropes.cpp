@@ -26,6 +26,7 @@
 #include "ModelIds.h"
 #include "../Control/replay.h"
 
+// The initializer at 0x0065A050 constructs eight ropes with the callback at 0x003AEFE0.
 CRope CRopes::aRopes[MAX_ROPES];
 Int32 CRopes::PlayerControlsCrane;
 

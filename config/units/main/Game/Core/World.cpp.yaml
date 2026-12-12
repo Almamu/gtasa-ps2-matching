@@ -70,9 +70,12 @@ matched:
 - VehicleDamage__8CVehicleFfUsP7CEntityP7CVectorP7CVector11eWeaponType
 - __ct__13CRepeatSectorFv
 - __ct__18CPtrListDoubleLinkFv
+- __ct__18CPtrListSingleLinkFv
+- __ct__7CSectorFv
 - __dt__11CPlayerInfoFv
 - __dt__13CRepeatSectorFv
 - __dt__18CPtrListDoubleLinkFv
+- __dt__18CPtrListSingleLinkFv
 - __dt__7CSectorFv
 constants:
   FindRoofZFor3DCoord__6CWorldFfffPb+0x1f8: 0x005FBA50

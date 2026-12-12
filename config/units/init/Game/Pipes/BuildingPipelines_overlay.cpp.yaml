@@ -1,3 +1,27 @@
 src: src/Game/Pipes/BuildingPipelines_overlay.cpp
 matched:
+- CreatePipe__23CCustomBuildingPipelineFv
+- CreatePipe__25CCustomBuildingDNPipelineFv
 - RegisterBuildingPipelines__Fv
+- func_0089E550
+- func_0089E7A0
+- func_0089EC50
+- func_0089EF70
+- func_0089F030
+- func_0089F1C0
+- func_0089F280
+- func_0089F410
+constants:
+  CreatePipe__23CCustomBuildingPipelineFv+0x40: 0x008A3000
+  CreatePipe__25CCustomBuildingDNPipelineFv+0x40: 0x008A30B0
+  func_0089EC50+0x40: 0x008A3160
+  func_0089EF70+0x40: 0x008A3210
+  func_0089F1C0+0x40: 0x008A32C0
+  func_0089F410+0x40: 0x008A3370
+shared:
+  CreatePipe__23CCustomBuildingPipelineFv+0x38: 0x0066CC64
+  CreatePipe__25CCustomBuildingDNPipelineFv+0x38: 0x0066CC68
+  func_0089EC50+0x38: 0x0066CC6C
+  func_0089EF70+0x38: 0x0066CC70
+  func_0089F1C0+0x38: 0x0066CC74
+  func_0089F410+0x38: 0x0066CC78

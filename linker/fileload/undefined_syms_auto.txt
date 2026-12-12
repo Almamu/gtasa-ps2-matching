@@ -1,2 +1,8 @@
 ms_pLightsTexture__17CVehicleModelInfo = 0x66BBBC;
 ms_pLightsOnTexture__17CVehicleModelInfo = 0x66BBC0;
+ms_bEnableRequestListPurge__10CStreaming = 0x66BF10;
+ms_lastCullZone__10CStreaming = 0x66BF24;
+ms_channelError__10CStreaming = 0x66BF3C;
+ms_streamingBufferSize__10CStreaming = 0x66BF44;
+ms_pStreamingBuffer__10CStreaming = 0x66BF48;
+gDirtTexture = 0x66C4D8;

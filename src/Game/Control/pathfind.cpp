@@ -727,6 +727,14 @@ void CPathFind::FindNextNodeWandering(UInt8 GraphType, CVector CurrentCoors, CNo
                 if ((pStartNode->SwitchedOff || !pAdjNode->SwitchedOff) &&
                     (pStartNode->DontWanderHere || !pAdjNode->DontWanderHere))
                 {
+                    // TODO(#568): Retail adjusts these unused positions at 0x001E6E40. Recover the original use.
+                    CVector debugStart;
+                    debugStart = CurrentCoors;
+                    debugStart.z += 1.0f;
+                    CVector debugEnd;
+                    debugEnd = pAdjNode->GetCoors();
+                    debugEnd.z += 1.0f;
+
                     DiffX = pAdjNode->GetCoors().x - pStartNode->GetCoors().x;
                     DiffY = pAdjNode->GetCoors().y - pStartNode->GetCoors().y;
 
@@ -946,9 +954,9 @@ bool CPathFind::GeneratePedCreationCoors_Interior(float CentreX, float CentreY, 
                                                   CNodeAddress *pFromNode, CNodeAddress *pToNode, float *pFraction)
 {
     CNodeAddress TargetNode;
-    Int32 Tries, Region, RandomLink, Tries2;
+    Int32 Tries, RandomLink, Tries2;
+    Int32 Region;
     float GroundZ;
-    CVector Coors;
     float DistNode1;
     bool FoundGround;
     Int32 Node1;
@@ -987,15 +995,15 @@ bool CPathFind::GeneratePedCreationCoors_Interior(float CentreX, float CentreY, 
                             {
                                 *pFraction = (CGeneral::GetRandomNumber() & 255) / 256.0f;
 
-                                Coors =
+                                *pResult =
                                     pNode1->GetCoors() * (1.0f - *pFraction) + pTargetNode->GetCoors() * *pFraction;
-                                *pResult = Coors;
 
                                 GroundZ = CWorld::FindGroundZFor3DCoord(pResult->x, pResult->y,
                                                                         pResult->z + PF_PED_CREATION_GROUND_PROBE,
                                                                         &FoundGround, NULL);
                                 if (FoundGround)
                                 {
+                                    // TODO(#364): The ground height test uses CMaths::Abs(float)'s PS2 inline assembly.
                                     if (CMaths::Abs(GroundZ - pResult->z) < PF_PED_CREATION_MAX_GROUND_DIFF)
                                     {
                                         pResult->z = GroundZ;
@@ -1030,7 +1038,7 @@ bool CPathFind::TestCoorsCloseness(CVector Coors, UInt8 GraphType, CVector Playe
 float CPathFind::CalcRoadDensity(float TestX, float TestY)
 {
     float DensityCount = 0.0f;
-    Int32 Region, Node, Link;
+    Int32 Node, Link, Region;
     Int32 DbgNodesInArea = 0;  // unused: libGTASA's DWARF (2950, const 0)
     float DeltaX, DeltaY, Length;
     CPathNode *pNode, *pOtherNode;
@@ -1043,9 +1051,11 @@ float CPathFind::CalcRoadDensity(float TestX, float TestY)
             for (Node = 0; Node < NumNodesCarNodes[Region]; Node++)
             {
                 pNode = &pNodes[Region][Node];
+                // TODO(#364): The node bounds test uses CMaths::Abs(float)'s PS2 inline assembly.
                 if (CMaths::Abs(pNode->GetCoors().x - TestX) < PF_ROAD_DENSITY_RANGE &&
                     CMaths::Abs(pNode->GetCoors().y - TestY) < PF_ROAD_DENSITY_RANGE)
                 {
+                    DbgNodesInArea++;
                     if (pNode->NumberAdjNodes)
                     {
                         for (Link = 0; Link < pNode->NumberAdjNodes; Link++)
@@ -1057,6 +1067,7 @@ float CPathFind::CalcRoadDensity(float TestX, float TestY)
 
                                 DeltaX = pNode->GetCoors().x - pOtherNode->GetCoors().x;
                                 DeltaY = pNode->GetCoors().y - pOtherNode->GetCoors().y;
+                                // TODO(#325): The link length uses CMaths::Sqrt's PS2 inline assembly.
                                 Length = CMaths::Sqrt(DeltaX * DeltaX + DeltaY * DeltaY);
 
                                 CLinkAddress AdjacentLink = pAdjacentLinks[Region][pNode->IndexAdjacentNodes + Link];
@@ -1064,6 +1075,10 @@ float CPathFind::CalcRoadDensity(float TestX, float TestY)
                                 {
                                     DensityCount += Length * FindLinkPointer(AdjacentLink)->LanesTo;
                                     DensityCount += Length * FindLinkPointer(AdjacentLink)->LanesFro;
+                                    // TODO(#429): These unused locals reproduce the two address copies at
+                                    // 0x001E89A0 and 0x001E89A8. Recover the original bookkeeping.
+                                    Int32 DbgLanesTo = FindLinkPointer(AdjacentLink)->LanesTo;
+                                    Int32 DbgLanesFro = FindLinkPointer(AdjacentLink)->LanesFro;
                                 }
                             }
                         }

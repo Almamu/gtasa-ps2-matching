@@ -105,7 +105,7 @@ glabel RenderWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
     /* 86634 001864B4 0800ACFF */  sd         $t4, 0x8($sp)
     /* 86638 001864B8 9000AA27 */  addiu      $t2, $sp, 0x90
     /* 8663C 001864BC 2D584000 */  daddu      $t3, $v0, $zero
-    /* 86640 001864C0 8023060C */  jal        func_00188E00
+    /* 86640 001864C0 8023060C */  jal        QueueWaterRenderEntry__Fsii7CRenParii7CRenParii7CRenPar7CRenPar
     /* 86644 001864C4 1000A3FF */   sd        $v1, 0x10($sp)
   .L001864C8:
     /* 86648 001864C8 99000010 */  b          .L00186730
@@ -182,7 +182,7 @@ glabel RenderWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
     /* 8674C 001865CC 0800ACFF */  sd         $t4, 0x8($sp)
     /* 86750 001865D0 5000AA27 */  addiu      $t2, $sp, 0x50
     /* 86754 001865D4 2D584000 */  daddu      $t3, $v0, $zero
-    /* 86758 001865D8 8023060C */  jal        func_00188E00
+    /* 86758 001865D8 8023060C */  jal        QueueWaterRenderEntry__Fsii7CRenParii7CRenParii7CRenPar7CRenPar
     /* 8675C 001865DC 1000A3FF */   sd        $v1, 0x10($sp)
   .L001865E0:
     /* 86760 001865E0 53000010 */  b          .L00186730

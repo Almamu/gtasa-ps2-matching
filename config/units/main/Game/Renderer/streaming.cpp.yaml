@@ -65,11 +65,13 @@ matched:
 - ReclassifyLoadedCars__10CStreamingFv
 - RemoveAllUnusedModels__10CStreamingFv
 - RemoveBigBuildings__10CStreamingFv
+- RemoveBuildingsNotInArea__10CStreamingFi
 - RemoveCarModel__10CStreamingFi
 - RemoveCurrentZonesModels__10CStreamingFv
 - RemoveDodgyPedsFromRandomSlots__10CStreamingFv
 - RemoveEntity__10CStreamingFP16CLink_LT_P7CEntity_GT_
 - RemoveInappropriatePedModels__10CStreamingFv
+- RemoveLeastUsedModel__10CStreamingFUi
 - RemoveLeastUsedTxds__10CStreamingFi
 - RemoveLoadedVehicle__10CStreamingFv
 - RemoveLoadedZoneModel__10CStreamingFv
@@ -98,6 +100,7 @@ matched:
 - StreamVehiclesAndPeds_Always__10CStreamingFRC7CVector
 - StreamVehiclesAndPeds__10CStreamingFv
 - StreamZoneModels_Gangs__10CStreamingFRC7CVector
+- StreamZoneModels__10CStreamingFRC7CVector
 - WeAreTryingToPhaseVehicleOut__10CStreamingFi
 constants:
   GetDefaultCabDriverModel__10CStreamingFv+0x18: 0x0066BF88

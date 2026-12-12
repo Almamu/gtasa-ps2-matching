@@ -344,6 +344,7 @@ segments:
       - [0xA060, rodata, data/D_008979E0]
       - [0xA0A0, rodata, data/D_00897A20]
       - [0xA110, rodata, data/D_00897A90]
+      - [0xA124, rodata, data/D_00897AA4]
       - [0xA180, rodata, data/jtbl_00897B00]
       - [0xA1B0, rodata, data/jtbl_00897B30]
       - [0xA1E0, rodata, data/jtbl_00897B60]
