@@ -253,6 +253,7 @@ __ct__16FurnitureGroup_cFv = 0x004AC080; // type:func
 
 // The two building pipelines' ambient colours and their PS2 update (names invented).
 Update__23CCustomBuildingRendererFv = 0x004BFD20; // type:func
+CreateExtraVertColourPtr__23CCustomBuildingRendererFP10RpGeometry = 0x004C0110; // type:func (name inferred from the road-sign builder)
 UpdateDayNightBalanceParam__23CCustomBuildingRendererFv = 0x004C0120; // type:func
 UpdateBuildingAmbientColours__Fv = 0x004C0250; // type:func
 gBuildingAmbientColour = 0x00668118;
