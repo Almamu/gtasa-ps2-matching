@@ -4,3 +4,4 @@ matched:
 - AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
 - ProcessVerticalLineUsingCache__12CPointLightsF7CVectorPf
 - RemoveLightsAffectingObject__12CPointLightsFv
+- __ct__21CRegisteredPointLightFv
