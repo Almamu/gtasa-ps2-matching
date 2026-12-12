@@ -11,12 +11,12 @@ nonmatching func_0033E0D8, 0x1EC
 
 glabel func_0033E0D8
     /* 23E258 0033E0D8 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 23E25C 0033E0DC 3300063C */  lui        $a2, %hi(func_00333218)
-    /* 23E260 0033E0E0 3300073C */  lui        $a3, %hi(func_00333248)
+    /* 23E25C 0033E0DC 3300063C */  lui        $a2, %hi(_rwErrorOpen)
+    /* 23E260 0033E0E0 3300073C */  lui        $a3, %hi(_rwErrorClose)
     /* 23E264 0033E0E4 1000B07F */  sq         $s0, 0x10($sp)
     /* 23E268 0033E0E8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23E26C 0033E0EC 1832C624 */  addiu      $a2, $a2, %lo(func_00333218)
-    /* 23E270 0033E0F0 4832E724 */  addiu      $a3, $a3, %lo(func_00333248)
+    /* 23E26C 0033E0EC 1832C624 */  addiu      $a2, $a2, %lo(_rwErrorOpen)
+    /* 23E270 0033E0F0 4832E724 */  addiu      $a3, $a3, %lo(_rwErrorClose)
     /* 23E274 0033E0F4 08000424 */  addiu      $a0, $zero, 0x8
     /* 23E278 0033E0F8 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E27C 0033E0FC 0F040524 */   addiu     $a1, $zero, 0x40F

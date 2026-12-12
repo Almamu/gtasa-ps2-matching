@@ -612,11 +612,19 @@ UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector = 0x00303250; // type:func
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
 
-// RenderWare binary stream writers.
+// RenderWare binary stream readers and writers.
 RwStreamWriteReal = 0x00332EA8; // type:func
 RwStreamWriteInt16 = 0x00332F68; // type:func
 RwStreamReadInt16 = 0x00332F90; // type:func
 RwStreamReadInt32 = 0x00333030; // type:func
+
+// RenderWare error module.
+func_003331D8 = 0x003331D8; // type:func
+_rwErrorOpen = 0x00333218; // type:func
+_rwErrorClose = 0x00333248; // type:func
+RwErrorGet = 0x00333260; // type:func
+func_003332A0 = 0x003332A0; // type:func
+errorModule = 0x0066C208; // size:0x8
 
 // RenderWare shutdown and its retail cleanup callees.
 ShutdownRenderWare__5CGameFv = 0x00242AB0; // type:func

@@ -1,25 +1,5 @@
 #include "jpeglib.h"
 
-enum J_BUF_MODE
-{
-    JBUF_PASS_THRU,
-    JBUF_SAVE_SOURCE,
-    JBUF_CRANK_DEST,
-    JBUF_SAVE_AND_PASS,
-};
-
-struct jpeg_c_prep_controller
-{
-    void (*start_pass)(j_compress_ptr, J_BUF_MODE);
-    void (*pre_process_data)(j_compress_ptr, JSAMPARRAY, JDIMENSION *, JDIMENSION, JSAMPIMAGE, JDIMENSION *, JDIMENSION);
-};
-
-struct jpeg_color_converter
-{
-    void (*start_pass)(j_compress_ptr);
-    void (*color_convert)(j_compress_ptr, JSAMPARRAY, JSAMPIMAGE, JDIMENSION, int);
-};
-
 struct jpeg_prep_controller
 {
     jpeg_c_prep_controller pub;

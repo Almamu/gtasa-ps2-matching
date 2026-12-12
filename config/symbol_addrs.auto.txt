@@ -849,6 +849,7 @@ GetWaterLevel__11CWaterLevelFfffPfbP7CVector = 0x00180D80; // type:func
 GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf = 0x00180E60; // type:func
 TestQuadToGetWaterLevel__11CWaterLevelFP10CWaterQuadfffPfPfPf = 0x00181120; // type:func
 TestTriangleToGetWaterLevel__11CWaterLevelFP14CWaterTrianglefffPfPfPf = 0x00181540; // type:func
+TestLineAgainstWater__11CWaterLevelF7CVector7CVectorP7CVector = 0x001819C0; // type:func
 PreRenderWater__11CWaterLevelFv = 0x00182130; // type:func
 BlockHit__11CWaterLevelFii = 0x001839D0; // type:func
 ScanThroughBlocks__11CWaterLevelFv = 0x00183A90; // type:func

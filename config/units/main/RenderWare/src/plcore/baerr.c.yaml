@@ -1,0 +1,8 @@
+src: src/RenderWare/src/plcore/baerr.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwErrorGet
+- _rwErrorClose
+- _rwErrorOpen
+- func_003331D8
+- func_003332A0
