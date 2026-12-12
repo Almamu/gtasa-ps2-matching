@@ -188,7 +188,7 @@ CPlantSurfProp *CPlantSurfPropMgr::AllocSurfProperties(uint16 nSurfaceType, bool
 }
 
 // Android's is empty. PC's reads data\plants.dat: one surface's plant per line, as 18 fields
-bool8 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
+int32 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
 {
     CFileMgr::SetDir("DATA");
     s_native fd = CFileMgr::OpenFile(pFilename, "r");
@@ -249,7 +249,8 @@ bool8 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
                 pPlantData->m_nModelID = atoi(pToken);
                 break;
             case 4:
-                pPlantData->m_nTextureID = atoi(pToken);
+                pPlantData->m_textureOffset.x = 0.0f;
+                pPlantData->m_textureOffset.y = static_cast<uint16>(atoi(pToken)) * 0.25f;
                 break;
             case 5:
                 pPlantData->m_rgbaColor.red = atoi(pToken);
@@ -326,7 +327,8 @@ bool8 CPlantSurfPropMgr::Initialise()
         {
             pSurfProp->m_PlantData[n].m_nModelID = 0xFFFF;
 
-            pSurfProp->m_PlantData[n].m_nTextureID = 0;
+            pSurfProp->m_PlantData[n].m_textureOffset.x = 0.0f;
+            pSurfProp->m_PlantData[n].m_textureOffset.y = 0.0f;
             pSurfProp->m_PlantData[n].m_rgbaColor = CRGBA(255, 255, 255, 255);
 
             pSurfProp->m_PlantData[n].m_nIntensity = 255;

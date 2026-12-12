@@ -17,7 +17,7 @@
 struct CPlantSurfPropPlantData
 {
     uint16 m_nModelID;
-    uint16 m_nTextureID;
+    RwV2d m_textureOffset;  // Name inferred from the plant texture column (0x0089C908).
     RwRGBA m_rgbaColor;
     uint8 m_nIntensity;
     uint8 m_nIntensityVar;
@@ -49,5 +49,5 @@ public:
     static CPlantSurfProp *GetSurfProperties(uint16 nSurfaceType);
     static CPlantSurfProp *AllocSurfProperties(uint16 nSurfaceType, bool8 restartAlloc);
 private:
-    static bool8 LoadPlantsDat(const char *pFilename);
+    static int32 LoadPlantsDat(const char *pFilename);
 };
