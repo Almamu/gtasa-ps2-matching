@@ -380,7 +380,7 @@ glabel RpClumpStreamRead
     /* 278DEC 00378C6C 2D380000 */   daddu     $a3, $zero, $zero
     /* 278DF0 00378C70 07004010 */  beqz       $v0, .L00378C90
     /* 278DF4 00378C74 3400A28F */   lw        $v0, 0x34($sp)
-    /* 278DF8 00378C78 32EB0C0C */  jal        func_0033ACC8
+    /* 278DF8 00378C78 32EB0C0C */  jal        RwCameraStreamRead
     /* 278DFC 00378C7C 2D204002 */   daddu     $a0, $s2, $zero
     /* 278E00 00378C80 2D804000 */  daddu      $s0, $v0, $zero
     /* 278E04 00378C84 24000016 */  bnez       $s0, .L00378D18

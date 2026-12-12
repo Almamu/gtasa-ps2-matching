@@ -18,7 +18,7 @@ glabel func_0037A308
     /* 27A49C 0037A31C 2D888000 */  daddu      $s1, $a0, $zero
     /* 27A4A0 0037A320 0000028E */  lw         $v0, 0x0($s0)
     /* 27A4A4 0037A324 10004224 */  addiu      $v0, $v0, 0x10
-    /* 27A4A8 0037A328 90EB0C0C */  jal        func_0033AE40
+    /* 27A4A8 0037A328 90EB0C0C */  jal        RwCameraStreamGetSize
     /* 27A4AC 0037A32C 000002AE */   sw        $v0, 0x0($s0)
     /* 27A4B0 0037A330 0000038E */  lw         $v1, 0x0($s0)
     /* 27A4B4 0037A334 0000BFDF */  ld         $ra, 0x0($sp)

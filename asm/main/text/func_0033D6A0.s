@@ -84,8 +84,8 @@ glabel RwCameraCreate
     /* 23D938 0033D7B8 02000546 */  mul.s      $f0, $f0, $f5
     /* 23D93C 0033D7BC 900000E6 */  swc1       $f0, 0x90($s0)
     /* 23D940 0033D7C0 2C0000AE */  sw         $zero, 0x2C($s0)
-    /* 23D944 0033D7C4 6000043C */  lui        $a0, %hi(D_00600288)
-    /* 23D948 0033D7C8 88028424 */  addiu      $a0, $a0, %lo(D_00600288)
+    /* 23D944 0033D7C4 6000043C */  lui        $a0, %hi(cameraTKList)
+    /* 23D948 0033D7C8 88028424 */  addiu      $a0, $a0, %lo(cameraTKList)
     /* 23D94C 0033D7CC 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 23D950 0033D7D0 2D280002 */   daddu     $a1, $s0, $zero
     /* 23D954 0033D7D4 2D100002 */  daddu      $v0, $s0, $zero
