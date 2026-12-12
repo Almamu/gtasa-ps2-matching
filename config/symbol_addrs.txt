@@ -206,6 +206,11 @@ GetNoOfFreeSpaces__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv = 0x002E2B10; 
 // The plane-trail array's element constructor in the fluff static initializer.
 __ct__11CPlaneTrailFv = 0x002E2B40; // type:func
 
+Initialise__6CPoolsFv = 0x00266000; // type:func
+// Wrapper names inferred from the calls to the memory manager.
+PopMemId__Fv = 0x00266230; // type:func
+PushMemId__Fi = 0x00266240; // type:func
+
 // Pool allocation and flag setup called from CPools::Initialise.
 __ct__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FiPCc = 0x00266B90; // type:func
 SetReference__28CPool_LT_9CBuilding_CM_9CBuilding_GT_Fii = 0x00266C30; // type:func
