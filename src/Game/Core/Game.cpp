@@ -2,6 +2,7 @@
 #include <string.h>
 #include <vector>
 #include "Game.h"
+#include "CodeOverlay.h"
 #include "Camera.h"
 #include "Clock.h"
 #include "CodeOverlay.h"
@@ -200,6 +201,7 @@ void CGame::InitAfterLostFocus()
 bool CGame::Initialise(const char *pDatFile)
 {
     Init1(pDatFile);
+    LoadCodeOverlay("fileload.pm", _overlay_load);
 
     CColAccel::startCache();
 
@@ -207,19 +209,24 @@ bool CGame::Initialise(const char *pDatFile)
     CFileLoader::LoadLevel(pDatFile);
 
     CColAccel::endCache();
+    ForgetCodeOverlay();
 
+    LoadCodeOverlay("init.pm", _overlay_load);
     Init2(pDatFile);
-
-    InitUnknownRenderingSubsystem();
+    ForgetCodeOverlay();
 
     LoadingScreen("Loading the Game", "Start script", NULL);
 
-    CTheScripts::StartTestScript();
-    CTheScripts::Process();
+    if (!FrontEndMenuManager.WantsToLoad)
+    {
+        CTheScripts::StartTestScript();
+        CTheScripts::Process();
+        TheCamera.Process();
+    }
 
-    TheCamera.Process();
-
+    LoadCodeOverlay("init.pm", _overlay_load);
     Init3(pDatFile);
+    ForgetCodeOverlay();
 
     return true;
 }

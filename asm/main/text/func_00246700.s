@@ -23,7 +23,7 @@ glabel func_00246700
     /* 1468A8 00246728 2CED090C */  jal        Initialise__6CTimerFv
     /* 1468AC 0024672C 00000000 */   nop
     /* 1468B0 00246730 6000043C */  lui        $a0, %hi(D_005FA598)
-    /* 1468B4 00246734 E40A090C */  jal        func_00242B90
+    /* 1468B4 00246734 E40A090C */  jal        Initialise__5CGameFPCc
     /* 1468B8 00246738 98A58424 */   addiu     $a0, $a0, %lo(D_005FA598)
     /* 1468BC 0024673C 6000043C */  lui        $a0, %hi(D_005FA5A8)
     /* 1468C0 00246740 A8A58424 */  addiu      $a0, $a0, %lo(D_005FA5A8)

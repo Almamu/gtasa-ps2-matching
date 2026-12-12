@@ -4094,7 +4094,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C44EC 001C436C 00000000 */  nop
     /* C44F0 001C4370 19004014 */  bnez       $v0, .L001C43D8
     /* C44F4 001C4374 2D206002 */   daddu     $a0, $s3, $zero
-    /* C44F8 001C4378 5C21050C */  jal        func_00148570
+    /* C44F8 001C4378 5C21050C */  jal        SetRandomDamage__11CAutomobileFb
     /* C44FC 001C437C 2D280000 */   daddu     $a1, $zero, $zero
     /* C4500 001C4380 15000010 */  b          .L001C43D8
     /* C4504 001C4384 00000000 */   nop
@@ -4117,7 +4117,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C4544 001C43C4 00000000 */  nop
     /* C4548 001C43C8 03004014 */  bnez       $v0, .L001C43D8
     /* C454C 001C43CC 2D206002 */   daddu     $a0, $s3, $zero
-    /* C4550 001C43D0 5C21050C */  jal        func_00148570
+    /* C4550 001C43D0 5C21050C */  jal        SetRandomDamage__11CAutomobileFb
     /* C4554 001C43D4 01000524 */   addiu     $a1, $zero, 0x1
   .L001C43D8:
     /* C4558 001C43D8 D005638E */  lw         $v1, 0x5D0($s3)

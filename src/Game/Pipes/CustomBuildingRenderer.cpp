@@ -102,7 +102,19 @@ extern "C" RwTexture *func_0052AD40(RpMaterial *pMaterial);
 extern "C" RpMaterial *func_0052AD70(RpMaterial *pMaterial);
 extern "C" void func_0052BF00(RpMaterial *pMaterial, RwTexture *pTexture);
 extern "C" RwTexture *func_0052BFB0(RpMaterial *pMaterial);
-extern "C" RpMaterial *func_0052BFE0(RpMaterial *pMaterial);
+extern RxPipeline *D_0066C91C;
+
+// The environment-map material pipeline is used when the geometry supplies normals.
+RpMaterial *BuildingEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
+{
+    if (pMaterial && D_0066C91C)
+    {
+        pMaterial->pipeline = D_0066C91C;
+        return pMaterial;
+    }
+
+    return NULL;
+}
 
 RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData)
 {
@@ -133,7 +145,7 @@ RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData)
             {
                 func_0052BF00(pMaterial, NULL);
                 if (func_0052BFB0(pMaterial) && gbCustomBuildingGeometryHasNormals)
-                    func_0052BFE0(pMaterial);
+                    BuildingEnvMapMaterialSetPipeline(pMaterial);
                 else
                     CCustomBuildingPipeline::CustomPipeMaterialSetup(pMaterial);
             }

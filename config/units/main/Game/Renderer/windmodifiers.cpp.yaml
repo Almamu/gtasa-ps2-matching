@@ -2,3 +2,4 @@ src: src/Game/Renderer/windmodifiers.cpp
 matched:
 - FindWindModifier__14CWindModifiersF7CVectorPfPf
 - RegisterOne__14CWindModifiersF7CVectorif
+- __ct__13CWindModifierFv
