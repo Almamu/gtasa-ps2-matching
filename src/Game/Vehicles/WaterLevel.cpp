@@ -2003,13 +2003,21 @@ void CWaterLevel::RenderFlatWaterTriangle_OneLayer(Int32 X1, Int32 Y1, CRenPar P
 // PC draws the second layer too, counts the polys as triangles and splits at a whole number of polys; the visibility
 // test's locals are at function level, as libGTASA's DWARF has them (3315-3318). SplitWaterRectangleAlongYLine's
 // body is in place, calling CRenPar::Interpolate out of line, which cl gives with that function defined after this one
+void QueueWaterRenderEntry(Int16 Type, Int32 X1, Int32 Y1, CRenPar P1, Int32 X2, Int32 Y2, CRenPar P2,
+                           Int32 X3, Int32 Y3, CRenPar P3, CRenPar P4);
+
+// The PS2 inlines the standard and mirror frustum checks (0x184f08 and 0x185094).
+#pragma push
+#pragma inline_depth(6)
 void CWaterLevel::RenderHighDetailWaterRectangle(Int32 MinX, Int32 MaxX, Int32 Y1, Int32 Y2, CRenPar P1, CRenPar P2,
                                                  CRenPar P3, CRenPar P4)
 {
-    CVector CenterPos((MinX + MaxX) * 0.5f, (Y1 + Y2) * 0.5f, P1.m_Z);
+    CVector CenterPos((MaxX + MinX) * 0.5f, (Y1 + Y2) * 0.5f, P1.m_Z);
     float dX = (MaxX - MinX) * 0.5f;
     float dY = (Y1 - Y2) * 0.5f;
+    // TODO(#325): Sqrt uses the shared PS2 square-root sequence.
     float Radius = CMaths::Sqrt(dX * dX + dY * dY);
+    // TODO(#548): The standard and mirror checks use the shared VU0 point transform.
     if (!TheCamera.IsSphereVisible(CenterPos, Radius))
         return;
 
@@ -2036,21 +2044,17 @@ void CWaterLevel::RenderHighDetailWaterRectangle(Int32 MinX, Int32 MaxX, Int32 Y
     {
         if (XSizeInPolys > YSizeInPolys)
         {
-            SplitWaterRectangleAlongXLine(MinX + (XSizeInPolys / 2) * 2, MinX, MaxX, Y1, Y2, P1, P2, P3, P4);
+            SplitWaterRectangleAlongXLine(MinX + (((MaxX - MinX) / 2) / 2) * 2, MinX, MaxX, Y1, Y2, P1, P2, P3, P4);
         }
         else
         {
-            SplitWaterRectangleAlongYLine(MinY + (YSizeInPolys / 2) * 2, MinX, MaxX, Y1, Y2, P1, P2, P3, P4);
+            SplitWaterRectangleAlongYLine(MinY + (((MaxY - MinY) / 2) / 2) * 2, MinX, MaxX, Y1, Y2, P1, P2, P3, P4);
         }
+        return;
     }
-    else
-    {
-        SetUpWaterFog(MinX, MinY, MaxX, MaxY);
-        RenderHighDetailWaterRectangle_OneLayer(MinX, MaxX, Y1, Y2, P1, P2, P3, P4, WATERLAYER_MAIN, PolysNeeded,
-                                                VerticesNeeded, XSizeInPolys, YSizeInPolys);
-        RenderHighDetailWaterRectangle_OneLayer(MinX, MaxX, Y1, Y2, P1, P2, P3, P4, WATERLAYER_SECOND, PolysNeeded,
-                                                VerticesNeeded, XSizeInPolys, YSizeInPolys);
-    }
+
+    SetUpWaterFog(MinX, MinY, MaxX, MaxY);
+    QueueWaterRenderEntry(WATER_RENDER_DETAILED_RECTANGLE, MinX, Y1, P1, MaxX, Y2, P2, 0, 0, P3, P4);
 }
 
 
@@ -2223,6 +2227,8 @@ void CWaterLevel::RenderHighDetailWaterRectangle_OneLayer(Int32 MinX, Int32 MaxX
         }
     }
 }
+
+#pragma pop
 
 void CWaterLevel::RenderFlatWaterRectangle(Int32 MinX, Int32 MaxX, Int32 Y1, Int32 Y2, CRenPar P1, CRenPar P2,
                                            CRenPar P3, CRenPar P4)
