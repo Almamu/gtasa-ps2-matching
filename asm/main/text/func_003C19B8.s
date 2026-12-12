@@ -14,7 +14,7 @@ glabel func_003C19B8
     /* 2C1B3C 003C19BC 1000B07F */  sq         $s0, 0x10($sp)
     /* 2C1B40 003C19C0 2D808000 */  daddu      $s0, $a0, $zero
     /* 2C1B44 003C19C4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2C1B48 003C19C8 22060F0C */  jal        func_003C1888
+    /* 2C1B48 003C19C8 22060F0C */  jal        GetPS2Pipeline
     /* 2C1B4C 003C19CC 2D20E000 */   daddu     $a0, $a3, $zero
     /* 2C1B50 003C19D0 7C0002AE */  sw         $v0, 0x7C($s0)
     /* 2C1B54 003C19D4 1000B07B */  lq         $s0, 0x10($sp)

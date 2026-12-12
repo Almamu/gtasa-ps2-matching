@@ -3,9 +3,11 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - DoSunAndMoon__8CCoronasFv
 - Init__8CCoronasFv
+- RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb
 - RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb
 - RenderReflections__8CCoronasFv
 - UpdateCoronaCoors__8CCoronasFUiRC7CVectorff
+- Update__17CRegisteredCoronaFv
 - Update__8CCoronasFv
 - __ct__17CRegisteredCoronaFv
 constants:

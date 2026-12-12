@@ -182,10 +182,10 @@ glabel func_0089D100
     /* FA24 0089D3A4 C846228C */  lw         $v0, (0x8646C8 & 0xFFFF)($at)
     /* FA28 0089D3A8 08004234 */  ori        $v0, $v0, 0x8
     /* FA2C 0089D3AC 8600013C */  lui        $at, (0x8646C8 >> 16)
-    /* FA30 0089D3B0 0E060F0C */  jal        func_003C1838
+    /* FA30 0089D3B0 0E060F0C */  jal        RegisterPS2Pipeline
     /* FA34 0089D3B4 C84622AC */   sw        $v0, (0x8646C8 & 0xFFFF)($at)
     /* FA38 0089D3B8 F253023C */  lui        $v0, (0x53F20087 >> 16)
-    /* FA3C 0089D3BC 22060F0C */  jal        func_003C1888
+    /* FA3C 0089D3BC 22060F0C */  jal        GetPS2Pipeline
     /* FA40 0089D3C0 87004434 */   ori       $a0, $v0, (0x53F20087 & 0xFFFF)
     /* FA44 0089D3C4 2D804000 */  daddu      $s0, $v0, $zero
     /* FA48 0089D3C8 8A00033C */  lui        $v1, %hi(D_008A2D70)
@@ -199,10 +199,10 @@ glabel func_0089D100
     /* FA68 0089D3E8 4000A3AF */  sw         $v1, 0x40($sp)
     /* FA6C 0089D3EC 4C00A2AF */  sw         $v0, 0x4C($sp)
     /* FA70 0089D3F0 4400A0AF */  sw         $zero, 0x44($sp)
-    /* FA74 0089D3F4 0E060F0C */  jal        func_003C1838
+    /* FA74 0089D3F4 0E060F0C */  jal        RegisterPS2Pipeline
     /* FA78 0089D3F8 5000A0AF */   sw        $zero, 0x50($sp)
     /* FA7C 0089D3FC F253023C */  lui        $v0, (0x53F2008B >> 16)
-    /* FA80 0089D400 22060F0C */  jal        func_003C1888
+    /* FA80 0089D400 22060F0C */  jal        GetPS2Pipeline
     /* FA84 0089D404 8B004434 */   ori       $a0, $v0, (0x53F2008B & 0xFFFF)
     /* FA88 0089D408 000022AE */  sw         $v0, 0x0($s1)
     /* FA8C 0089D40C 2D100002 */  daddu      $v0, $s0, $zero

@@ -55,16 +55,16 @@ glabel func_0038DBC8
     /* 28DDE8 0038DC68 2DA00000 */  daddu      $s4, $zero, $zero
     /* 28DDEC 0038DC6C 00000000 */  nop
   .L0038DC70:
-    /* 28DDF0 0038DC70 22060F0C */  jal        func_003C1888
+    /* 28DDF0 0038DC70 22060F0C */  jal        GetPS2Pipeline
     /* 28DDF4 0038DC74 04000424 */   addiu     $a0, $zero, 0x4
     /* 28DDF8 0038DC78 2D984000 */  daddu      $s3, $v0, $zero
-    /* 28DDFC 0038DC7C 22060F0C */  jal        func_003C1888
+    /* 28DDFC 0038DC7C 22060F0C */  jal        GetPS2Pipeline
     /* 28DE00 0038DC80 06000424 */   addiu     $a0, $zero, 0x6
     /* 28DE04 0038DC84 2D804000 */  daddu      $s0, $v0, $zero
-    /* 28DE08 0038DC88 22060F0C */  jal        func_003C1888
+    /* 28DE08 0038DC88 22060F0C */  jal        GetPS2Pipeline
     /* 28DE0C 0038DC8C 05000424 */   addiu     $a0, $zero, 0x5
     /* 28DE10 0038DC90 2D904000 */  daddu      $s2, $v0, $zero
-    /* 28DE14 0038DC94 22060F0C */  jal        func_003C1888
+    /* 28DE14 0038DC94 22060F0C */  jal        GetPS2Pipeline
     /* 28DE18 0038DC98 07000424 */   addiu     $a0, $zero, 0x7
     /* 28DE1C 0038DC9C 7811858F */  lw         $a1, %gp_rel(D_0066C368)($gp)
     /* 28DE20 0038DCA0 8200033C */  lui        $v1, %hi(ourGlobals)

@@ -1,7 +1,7 @@
 #include "CutsceneShadow.h"
+#include "../RwStuff/handy.h"
 
 extern void SetRasterCacheLock(RwRaster *pRaster, int lock);
-extern RpAtomic *GetFirstAtomic(RpClump *pClump);
 extern RwBool Im2DRenderQuad(float x1, float y1, float x2, float y2, float screenZ, float recipCamZ, float uvOffset);
 static RwBool Im2DRenderGradientQuad(int topAlpha, int bottomAlpha, float x1, float y1, float x2, float y2,
                                    float screenZ, float recipCamZ, float uvOffset);
@@ -218,6 +218,40 @@ RwCamera *CutsceneShadowCamera::Update(RpAtomic *pAtomic)
     return pCamera;
 }
 
+static inline void SetShadowLight(CutsceneShadowCamera &camera, RpLight *light)
+{
+    RwFrame *cameraFrame = RwCameraGetFrame(camera.pCamera);
+    RwFrame *lightFrame = RpLightGetFrame(light);
+    RwMatrix *cameraMatrix = RwFrameGetMatrix(cameraFrame);
+    RwMatrix *lightMatrix = RwFrameGetMatrix(lightFrame);
+    cameraMatrix->right = lightMatrix->right;
+    cameraMatrix->up = lightMatrix->up;
+    cameraMatrix->at = lightMatrix->at;
+    RwMatrixUpdate(cameraMatrix);
+    RwFrameUpdateObjects(cameraFrame);
+}
+
+static inline void SetShadowFrustum(CutsceneShadowCamera &camera, RwReal radius)
+{
+    RwCameraSetFarClipPlane(camera.pCamera, 2.0f * radius);
+    RwCameraSetNearClipPlane(camera.pCamera, 0.001f * radius);
+    RwV2d viewWindow;
+    viewWindow.x = radius;
+    viewWindow.y = radius;
+    RwCameraSetViewWindow(camera.pCamera, &viewWindow);
+}
+
+static inline void SetShadowCenter(CutsceneShadowCamera &camera, const RwV3d *center)
+{
+    RwFrame *frame = RwCameraGetFrame(camera.pCamera);
+    RwMatrix *matrix = RwFrameGetMatrix(frame);
+    matrix->pos = *center;
+    RwV3dIncrementScaled(&matrix->pos, &matrix->at, -0.5f * RwCameraGetFarClipPlane(camera.pCamera));
+    RwMatrixUpdate(matrix);
+    RwFrameUpdateObjects(frame);
+    RwFrameOrthoNormalize(frame);
+}
+
 void CCutsceneShadow::UpdateShadow()
 {
     switch (m_objectType)
@@ -232,13 +266,7 @@ void CCutsceneShadow::UpdateShadow()
         break;
     }
 
-    RwFrame *frame = RwCameraGetFrame(m_shadowCamera.pCamera);
-    RwMatrix *matrix = RwFrameGetMatrix(frame);
-    matrix->pos = m_worldBounds.center;
-    RwV3dIncrementScaled(&matrix->pos, &matrix->at, -0.5f * RwCameraGetFarClipPlane(m_shadowCamera.pCamera));
-    RwMatrixUpdate(matrix);
-    RwFrameUpdateObjects(frame);
-    RwFrameOrthoNormalize(frame);
+    SetShadowCenter(m_shadowCamera, &m_worldBounds.center);
 
     switch (m_objectType)
     {
@@ -286,17 +314,7 @@ RwFrame *CCutsceneShadow::SetLightProperties(float azimuth, float elevation, boo
     RwFrameRotate(frame, &xAxis, elevation, rwCOMBINEPOSTCONCAT);
 
     if (updateCamera)
-    {
-        RwFrame *cameraFrame = RwCameraGetFrame(m_shadowCamera.pCamera);
-        RwFrame *lightFrame = RpLightGetFrame(m_pLight);
-        RwMatrix *cameraMatrix = RwFrameGetMatrix(cameraFrame);
-        RwMatrix *lightMatrix = RwFrameGetMatrix(lightFrame);
-        cameraMatrix->right = lightMatrix->right;
-        cameraMatrix->up = lightMatrix->up;
-        cameraMatrix->at = lightMatrix->at;
-        RwMatrixUpdate(cameraMatrix);
-        RwFrameUpdateObjects(cameraFrame);
-    }
+        SetShadowLight(m_shadowCamera, m_pLight);
 
     return frame;
 }
@@ -503,6 +521,162 @@ RwRaster *CutsceneShadowCamera::MakeGradientRaster()
         RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
         RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
         RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEGOURAUD);
+
+        (RwCameraEndUpdate)(pCamera);
+    }
+
+    return pRaster;
+}
+
+bool CCutsceneShadow::Create(RwObject *object, int resolution, bool resample, int blurPasses, bool gradient)
+{
+    if (!object)
+        return false;
+    m_pLight = RpLightCreate(rpLIGHTDIRECTIONAL);
+    if (!m_pLight)
+        return false;
+
+    RwRGBAReal color;
+    color.blue = 0.8f;
+    color.green = 0.8f;
+    color.red = 0.8f;
+    color.alpha = 0.0f;
+    RpLightSetColor(m_pLight, &color);
+    RpLightSetFrame(m_pLight, RwFrameCreate());
+    SetLightProperties(180.0f, 90.0f, false);
+
+    m_pObject = object;
+    m_objectType = RwObjectGetType(m_pObject);
+    switch (m_objectType)
+    {
+    case rpATOMIC:
+    case rpCLUMP:
+        break;
+    default:
+        Destroy();
+        return false;
+    }
+
+    switch (m_objectType)
+    {
+    case rpCLUMP:
+    {
+        RpClump *clump = (RpClump *)m_pObject;
+        RpClumpGetBoundingSphere(clump, &m_localBounds, true);
+        m_worldBounds.radius = m_localBounds.radius;
+        RwV3dTransformPoints(&m_worldBounds.center, &m_localBounds.center, 1, RwFrameGetMatrix(RpClumpGetFrame(clump)));
+        break;
+    }
+    case rpATOMIC:
+    {
+        RpAtomic *atomic = (RpAtomic *)m_pObject;
+        m_localBounds = *RpAtomicGetBoundingSphere(atomic);
+        m_worldBounds.radius = m_localBounds.radius;
+        RwV3dTransformPoints(&m_worldBounds.center, &m_localBounds.center, 1, RwFrameGetMatrix(RpAtomicGetFrame(atomic)));
+        break;
+    }
+    }
+
+    if (!m_shadowCamera.Create(resolution))
+    {
+        Destroy();
+        return false;
+    }
+
+    m_nBlurPasses = blurPasses;
+    m_bResample = resample;
+    m_bDrawGradient = gradient;
+    if (m_bResample && !m_resampleCamera.Create(resolution - 1))
+    {
+        Destroy();
+        return false;
+    }
+
+    if (m_nBlurPasses)
+    {
+        const int blurResolution = resample ? resolution - 1 : resolution;
+        if (!m_blurCamera.Create(blurResolution))
+        {
+            Destroy();
+            return false;
+        }
+    }
+
+    if (m_bDrawGradient)
+    {
+        if (resample)
+            --resolution;
+        if (!m_gradientCamera.Create(resolution))
+        {
+            Destroy();
+            return false;
+        }
+        m_gradientCamera.MakeGradientRaster();
+    }
+
+    SetShadowLight(m_shadowCamera, m_pLight);
+    // Retail sets the same frustum separately for atomics at 0x00891E70 and clumps at 0x00891ED0.
+    switch (m_objectType)
+    {
+    case rpATOMIC:
+        SetShadowFrustum(m_shadowCamera, 1.1f * m_localBounds.radius);
+        break;
+    case rpCLUMP:
+        SetShadowFrustum(m_shadowCamera, 1.1f * m_localBounds.radius);
+        break;
+    }
+    SetShadowCenter(m_shadowCamera, &m_worldBounds.center);
+    return true;
+}
+
+RwRaster *CutsceneShadowCamera::DrawOutlineBorder(const RwRGBA &color)
+{
+    RwRaster *pRaster = RwCameraGetRaster(pCamera);
+    const float size = (float)RwRasterGetWidth(pRaster) - 1.0f;
+    const float screenZ = RwIm2DGetNearScreenZ();
+    const float recipCamZ = 1.0f / RwCameraGetNearClipPlane(pCamera);
+
+    RwIm2DVertex verts[4];
+
+    RwIm2DVertexSetScreenX(&verts[0], 0.0f);
+    RwIm2DVertexSetScreenY(&verts[0], 0.0f);
+    RwIm2DVertexSetScreenZ(&verts[0], screenZ);
+    RwIm2DVertexSetIntRGBA(&verts[0], color.red, color.green, color.blue, color.alpha);
+    RwIm2DVertexSetRecipCameraZ(&verts[0], recipCamZ);
+
+    RwIm2DVertex *vert = &verts[1];
+    RwIm2DVertexSetScreenX(vert, size);
+    RwIm2DVertexSetScreenY(vert, 0.0f);
+    RwIm2DVertexSetScreenZ(vert, screenZ);
+    RwIm2DVertexSetIntRGBA(vert, color.red, color.green, color.blue, color.alpha);
+    RwIm2DVertexSetRecipCameraZ(vert, recipCamZ);
+
+    vert = &verts[2];
+    RwIm2DVertexSetScreenX(vert, size);
+    RwIm2DVertexSetScreenY(vert, size);
+    RwIm2DVertexSetScreenZ(vert, screenZ);
+    RwIm2DVertexSetIntRGBA(vert, color.red, color.green, color.blue, color.alpha);
+    RwIm2DVertexSetRecipCameraZ(vert, recipCamZ);
+
+    vert = &verts[3];
+    RwIm2DVertexSetScreenX(vert, 0.0f);
+    RwIm2DVertexSetScreenY(vert, size);
+    RwIm2DVertexSetScreenZ(vert, screenZ);
+    RwIm2DVertexSetIntRGBA(vert, color.red, color.green, color.blue, color.alpha);
+    RwIm2DVertexSetRecipCameraZ(vert, recipCamZ);
+
+    RwImVertexIndex indices[5] = {0, 1, 2, 3, 0};
+
+    if ((RwCameraBeginUpdate)(pCamera))
+    {
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
+        RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
+
+        RwIm2DRenderIndexedPrimitive(rwPRIMTYPEPOLYLINE, verts, 4, indices, 5);
+
+        RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+        RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
 
         (RwCameraEndUpdate)(pCamera);
     }

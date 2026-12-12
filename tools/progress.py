@@ -42,7 +42,12 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
             group.sort()
             for j, (vram, kind) in enumerate(group):
                 nxt = group[j + 1][0] if j + 1 < len(group) else end
-                out.append((vram, nxt - vram, kind.lstrip(".")))
+                size = nxt - vram
+                kind = kind.lstrip(".")
+                # The eight MWo3 overlays pad from the end of the header at 0x40 to the first instruction at 0x80.
+                if t["out"].endswith(".PM") and kind in CODE and vram == build.OVERLAY_SLOT[0] + 0x40 and size == 0x40:
+                    continue
+                out.append((vram, size, kind))
     return out
 
 
