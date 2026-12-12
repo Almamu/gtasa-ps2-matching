@@ -69,6 +69,9 @@ D_00667C84 = 0x00667C84;
 // its asm file
 D_00663DB0 = 0x00663DB0;
 
+// PS2 trailer support-leg and farm-trailer animation.
+PreRender__8CTrailerFv = 0x003D9D60; // type:func
+
 // the bss after CSprite's verts (0x685840, 0x100 bytes) and CPostEffects' hpS (0x86A750, 0x1E0 bytes), which then
 // end where their asm files do
 D_00685940 = 0x00685940;

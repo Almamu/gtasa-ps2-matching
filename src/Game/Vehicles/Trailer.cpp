@@ -371,8 +371,9 @@ void CTrailer::PreRender()
     CMatrix matrix;
     CVector posn;
 
-    if (m_aCarNodes[CAR_MISC_A] && pColData->m_nNoOfLines > MAX_WHEELS &&
-        (m_vecMoveSpeed.x != 0.0f || m_vecMoveSpeed.y != 0.0f || m_vecMoveSpeed.z != 0.0 || m_vecTurnSpeed.x != 0.0f ||
+    // The PS2 checks the support node and movement before updating the support leg (0x003D9DA0).
+    if (m_aCarNodes[CAR_MISC_A] &&
+        (m_vecMoveSpeed.x != 0.0f || m_vecMoveSpeed.y != 0.0f || m_vecMoveSpeed.z != 0.0f || m_vecTurnSpeed.x != 0.0f ||
          m_vecTurnSpeed.y != 0.0f || m_vecTurnSpeed.z != 0.0f || !m_nNoOfStaticFrames))
     {
         matrix.Attach(RwFrameGetMatrix(m_aCarNodes[CAR_MISC_A]), false);
