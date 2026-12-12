@@ -15,7 +15,7 @@ glabel func_0089A810
     /* CE98 0089A818 0000BFFF */  sd         $ra, 0x0($sp)
     /* CE9C 0089A81C 00FF2134 */  ori        $at, $at, (0x58FF00 & 0xFFFF)
     /* CEA0 0089A820 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* CEA4 0089A824 3C6B220C */  jal        func_0089ACF0
+    /* CEA4 0089A824 3C6B220C */  jal        readBufDelete
     /* CEA8 0089A828 21204100 */   addu      $a0, $v0, $at
     /* CEAC 0089A82C 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CEB0 0089A830 6700013C */  lui        $at, (0x673094 >> 16)

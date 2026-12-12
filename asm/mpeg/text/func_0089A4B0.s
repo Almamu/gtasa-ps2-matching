@@ -31,7 +31,7 @@ glabel func_0089A4B0
     /* CB78 0089A4F8 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CB7C 0089A4FC 5800013C */  lui        $at, (0x58FF00 >> 16)
     /* CB80 0089A500 00FF2134 */  ori        $at, $at, (0x58FF00 & 0xFFFF)
-    /* CB84 0089A504 306B220C */  jal        func_0089ACC0
+    /* CB84 0089A504 306B220C */  jal        readBufCreate
     /* CB88 0089A508 21204100 */   addu      $a0, $v0, $at
     /* CB8C 0089A50C 641A838F */  lw         $v1, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CB90 0089A510 6700013C */  lui        $at, (0x672F80 >> 16)
