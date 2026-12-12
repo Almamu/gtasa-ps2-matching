@@ -82,23 +82,6 @@ RtDictSchema *RtDictSchemaRemoveDict(RtDictSchema *schema, RtDict *dict)
     return NULL;
 }
 
-RtDict *_rtDictSchemaInitDict(RtDictSchema *schema, RtDict *dict)
-{
-    dict->entries = _rwSListCreate(sizeof(RtDictEntryType), schema->dictChunkType | rtDICTSLISTHINT);
-    if (dict->entries == NULL)
-        return NULL;
-
-    dict->schema = schema;
-
-    if (RtDictSchemaAddDict(schema, dict) == NULL)
-    {
-        _rwSListDestroy(dict->entries);
-        return NULL;
-    }
-
-    return dict;
-}
-
 RwBool _rtDictDestruct(RtDict *dict)
 {
     Iterator iter;
@@ -114,14 +97,6 @@ RwBool _rtDictDestruct(RtDict *dict)
 
     _rwSListDestroy(dict->entries);
     return TRUE;
-}
-
-RtDictEntryType RtDictAddEntry(RtDict *dict, RtDictEntryType entry)
-{
-    *(RtDictEntryType *)_rwSListGetNewEntry(dict->entries, dict->schema->dictChunkType | rtDICTSLISTHINT) = entry;
-    dict->schema->addRefCB(entry);
-
-    return (RtDictEntryType)dict;
 }
 
 RtDictEntryType RtDictFindNamedEntry(RtDict *dict, const RwChar *name)

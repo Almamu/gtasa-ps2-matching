@@ -74,7 +74,7 @@ glabel RtDictSchemaStreamReadDict__FP12RtDictSchemaP8RwStream
     /* 3FD028 004FCEA8 2D900000 */   daddu     $s2, $zero, $zero
     /* 3FD02C 004FCEAC 00000000 */  nop
   .L004FCEB0:
-    /* 3FD030 004FCEB0 12F7130C */  jal        func_004FDC48
+    /* 3FD030 004FCEB0 12F7130C */  jal        _rtDictSchemaInitDict__FP12RtDictSchemaP6RtDict
     /* 3FD034 004FCEB4 2D280002 */   daddu     $a1, $s0, $zero
     /* 3FD038 004FCEB8 05004054 */  bnel       $v0, $zero, .L004FCED0
     /* 3FD03C 004FCEBC 2D900002 */   daddu     $s2, $s0, $zero
