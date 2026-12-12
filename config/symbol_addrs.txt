@@ -13,6 +13,8 @@ AddPS2FlatWaterRectangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CR
 SetMode__20PS2WaterPacketBufferFi = 0x003C5980; // type:func (invented name)
 Reserve__20PS2WaterPacketBufferFi = 0x003C5880; // type:func (invented name)
 Commit__20PS2WaterPacketBufferFii = 0x003C5A60; // type:func (invented name)
+FlushPS2WaterPackets__Fv = 0x003C57B0; // type:func (invented name)
+Flush__20PS2WaterPacketBufferFv = 0x003C57C0; // type:func (invented name)
 PS2WaterInstance__FP20PS2WaterInstanceDataPPv = 0x003C5B40; // type:func (invented name)
 
 // CShadows startup constructs these four arrays.

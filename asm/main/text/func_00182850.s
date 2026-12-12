@@ -1169,7 +1169,7 @@ glabel RenderWater__11CWaterLevelFv
     /* 83AF4 00183974 00000000 */   nop
     /* 83AF8 00183978 2024060C */  jal        RenderQueuedWater__Fv
     /* 83AFC 0018397C 00000000 */   nop
-    /* 83B00 00183980 EC150F0C */  jal        func_003C57B0
+    /* 83B00 00183980 EC150F0C */  jal        FlushPS2WaterPackets__Fv
     /* 83B04 00183984 00000000 */   nop
     /* 83B08 00183988 F024060C */  jal        func_001893C0
     /* 83B0C 0018398C 00000000 */   nop

@@ -16,6 +16,7 @@ struct PS2WaterPacketBuffer
     void SetMode(Int32 requestedMode);
     void *Reserve(Int32 requested);
     void Commit(Int32 expectedMode, Int32 written);
+    void Flush();
 };
 
 enum
@@ -79,6 +80,12 @@ void AddPS2FlatWaterRectangle(const CVector2D &origin, const CVector2D &extents,
     packet->firstHeights = firstHeights;
     packet->lastHeights = lastHeights;
     gPS2WaterPacketBuffer.Commit(WATER_PACKET_FLAT_RECTANGLE, 1);
+}
+
+// Water rendering flushes the global buffer after submitting the frame's queued surfaces (0x00183980).
+void FlushPS2WaterPackets()
+{
+    gPS2WaterPacketBuffer.Flush();
 }
 
 struct PS2WaterInstanceData
