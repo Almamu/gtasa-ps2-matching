@@ -4,6 +4,7 @@ matched:
 - FireTruckControl__11CAutomobileFP5CFire
 - Init__12CWaterCannonFv
 - Init__13CWaterCannonsFv
+- PushPeds__12CWaterCannonFv
 - Render__12CWaterCannonFv
 - Render__13CWaterCannonsFv
 - UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector
