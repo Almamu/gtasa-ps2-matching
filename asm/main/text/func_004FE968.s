@@ -11,7 +11,7 @@ nonmatching func_004FE968, 0x260
 
 glabel func_004FE968
     /* 3FEAE8 004FE968 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 3FEAEC 004FE96C 4015828F */  lw         $v0, %gp_rel(D_0066C730)($gp)
+    /* 3FEAEC 004FE96C 4015828F */  lw         $v0, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FEAF0 004FE970 4000B27F */  sq         $s2, 0x40($sp)
     /* 3FEAF4 004FE974 01000524 */  addiu      $a1, $zero, 0x1
     /* 3FEAF8 004FE978 2000B47F */  sq         $s4, 0x20($sp)

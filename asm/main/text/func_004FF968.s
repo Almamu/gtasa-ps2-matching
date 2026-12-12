@@ -11,7 +11,7 @@ nonmatching func_004FF968, 0x1F8
 
 glabel func_004FF968
     /* 3FFAE8 004FF968 A0FFBD27 */  addiu      $sp, $sp, -0x60
-    /* 3FFAEC 004FF96C 4015828F */  lw         $v0, %gp_rel(D_0066C730)($gp)
+    /* 3FFAEC 004FF96C 4015828F */  lw         $v0, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FFAF0 004FF970 3000B27F */  sq         $s2, 0x30($sp)
     /* 3FFAF4 004FF974 04000324 */  addiu      $v1, $zero, 0x4
     /* 3FFAF8 004FF978 5000B07F */  sq         $s0, 0x50($sp)
@@ -102,7 +102,7 @@ glabel func_004FF968
     /* 3FFC20 004FFAA0 0000048E */  lw         $a0, 0x0($s0)
     /* 3FFC24 004FFAA4 08008050 */  beql       $a0, $zero, .L004FFAC8
     /* 3FFC28 004FFAA8 0400048E */   lw        $a0, 0x4($s0)
-    /* 3FFC2C 004FFAAC E8FC130C */  jal        func_004FF3A0
+    /* 3FFC2C 004FFAAC E8FC130C */  jal        RpUVAnimGetName
     /* 3FFC30 004FFAB0 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFC34 004FFAB4 2D284000 */  daddu      $a1, $v0, $zero
     /* 3FFC38 004FFAB8 2D204002 */  daddu      $a0, $s2, $zero
@@ -112,7 +112,7 @@ glabel func_004FF968
   .L004FFAC8:
     /* 3FFC48 004FFAC8 08008050 */  beql       $a0, $zero, .L004FFAEC
     /* 3FFC4C 004FFACC 0800048E */   lw        $a0, 0x8($s0)
-    /* 3FFC50 004FFAD0 E8FC130C */  jal        func_004FF3A0
+    /* 3FFC50 004FFAD0 E8FC130C */  jal        RpUVAnimGetName
     /* 3FFC54 004FFAD4 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFC58 004FFAD8 2D284000 */  daddu      $a1, $v0, $zero
     /* 3FFC5C 004FFADC 2D204002 */  daddu      $a0, $s2, $zero
@@ -122,7 +122,7 @@ glabel func_004FF968
   .L004FFAEC:
     /* 3FFC6C 004FFAEC 08008050 */  beql       $a0, $zero, .L004FFB10
     /* 3FFC70 004FFAF0 0C00048E */   lw        $a0, 0xC($s0)
-    /* 3FFC74 004FFAF4 E8FC130C */  jal        func_004FF3A0
+    /* 3FFC74 004FFAF4 E8FC130C */  jal        RpUVAnimGetName
     /* 3FFC78 004FFAF8 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFC7C 004FFAFC 2D284000 */  daddu      $a1, $v0, $zero
     /* 3FFC80 004FFB00 2D204002 */  daddu      $a0, $s2, $zero
@@ -132,7 +132,7 @@ glabel func_004FF968
   .L004FFB10:
     /* 3FFC90 004FFB10 08008050 */  beql       $a0, $zero, .L004FFB34
     /* 3FFC94 004FFB14 10003126 */   addiu     $s1, $s1, 0x10
-    /* 3FFC98 004FFB18 E8FC130C */  jal        func_004FF3A0
+    /* 3FFC98 004FFB18 E8FC130C */  jal        RpUVAnimGetName
     /* 3FFC9C 004FFB1C 0000848C */   lw        $a0, 0x0($a0)
     /* 3FFCA0 004FFB20 2D284000 */  daddu      $a1, $v0, $zero
     /* 3FFCA4 004FFB24 2D204002 */  daddu      $a0, $s2, $zero

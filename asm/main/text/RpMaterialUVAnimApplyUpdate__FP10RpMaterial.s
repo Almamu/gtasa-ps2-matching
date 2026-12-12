@@ -11,7 +11,7 @@ nonmatching RpMaterialUVAnimApplyUpdate__FP10RpMaterial, 0x324
 
 glabel RpMaterialUVAnimApplyUpdate__FP10RpMaterial
     /* 3FED48 004FEBC8 F0FEBD27 */  addiu      $sp, $sp, -0x110
-    /* 3FED4C 004FEBCC 4015828F */  lw         $v0, %gp_rel(D_0066C730)($gp)
+    /* 3FED4C 004FEBCC 4015828F */  lw         $v0, %gp_rel(RpUVAnimMaterialGlobals)($gp)
     /* 3FED50 004FEBD0 5000A4AF */  sw         $a0, 0x50($sp)
     /* 3FED54 004FEBD4 7000BE7F */  sq         $fp, 0x70($sp)
     /* 3FED58 004FEBD8 0200043C */  lui        $a0, (0x20003 >> 16)

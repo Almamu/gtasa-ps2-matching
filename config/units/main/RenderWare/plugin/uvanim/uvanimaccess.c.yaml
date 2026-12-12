@@ -1,0 +1,7 @@
+src: src/RenderWare/plugin/uvanim/uvanimaccess.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RpMaterialUVAnimGetInterpolator
+- RpMaterialUVAnimSetInterpolator
+- RpUVAnimAddRef
+- RpUVAnimGetName
