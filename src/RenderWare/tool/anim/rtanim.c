@@ -501,25 +501,6 @@ RwBool RtAnimInterpolatorAddTogether(RtAnimInterpolator *outAnim, RtAnimInterpol
     return TRUE;
 }
 
-RtAnimInterpolator *RtAnimInterpolatorCreateSubInterpolator(RtAnimInterpolator *parentAnim, RwInt32 startNode,
-                                                            RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize)
-{
-    RtAnimInterpolator *anim;
-
-    if (maxInterpKeyFrameSize == -1)
-    {
-        maxInterpKeyFrameSize = parentAnim->maxInterpKeyFrameSize;
-    }
-
-    anim = RtAnimInterpolatorCreate(numNodes, maxInterpKeyFrameSize);
-
-    anim->parentAnimation = parentAnim;
-    anim->offsetInParent = startNode;
-    anim->isSubInterpolator = TRUE;
-
-    return anim;
-}
-
 /* `== TRUE` is what gives the original's `mov eax, 1` and `cmp` */
 RwBool RtAnimInterpolatorBlendSubInterpolator(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim1,
                                               RtAnimInterpolator *inAnim2, RwReal alpha)

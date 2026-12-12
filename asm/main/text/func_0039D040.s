@@ -63,7 +63,7 @@ glabel func_0039D040
     /* 29D27C 0039D0FC 2D304002 */  daddu      $a2, $s2, $zero
     /* 29D280 0039D100 040032AE */  sw         $s2, 0x4($s1)
     /* 29D284 0039D104 2D38A002 */  daddu      $a3, $s5, $zero
-    /* 29D288 0039D108 4A050F0C */  jal        func_003C1528
+    /* 29D288 0039D108 4A050F0C */  jal        RtAnimInterpolatorCreateSubInterpolator
     /* 29D28C 0039D10C 2D286002 */   daddu     $a1, $s3, $zero
     /* 29D290 0039D110 04006016 */  bnez       $s3, .L0039D124
     /* 29D294 0039D114 200022AE */   sw        $v0, 0x20($s1)
