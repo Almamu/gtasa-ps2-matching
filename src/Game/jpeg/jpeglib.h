@@ -49,6 +49,7 @@ enum J_DITHER_MODE
 };
 
 struct jpeg_common_struct;
+struct JQUANT_TBL;
 // 0x54-byte stride in jpeg_set_colorspace at 0x00895CC0.
 struct jpeg_component_info
 {
@@ -62,7 +63,8 @@ struct jpeg_component_info
     JDIMENSION width_in_blocks;
     JDIMENSION height_in_blocks;
     int DCT_scaled_size;
-    char pad28[8];
+    JDIMENSION downsampled_width;
+    JDIMENSION downsampled_height;
     boolean component_needed;
     char pad31[3];
     int MCU_width;
@@ -71,7 +73,7 @@ struct jpeg_component_info
     int MCU_sample_width;
     int last_col_width;
     int last_row_height;
-    struct JQUANT_TBL *quant_table;
+    JQUANT_TBL *quant_table;
     void *dct_table;
 };
 
@@ -127,6 +129,38 @@ struct jpeg_memory_mgr
     void (*self_destruct)(j_common_ptr);
     long max_memory_to_use;
     long max_alloc_chunk;
+};
+
+struct jpeg_d_coef_controller
+{
+    void (*start_input_pass)(j_decompress_ptr);
+    int (*consume_data)(j_decompress_ptr);
+    void (*start_output_pass)(j_decompress_ptr);
+    int (*decompress_data)(j_decompress_ptr, JSAMPIMAGE);
+    jvirt_barray_ptr *coef_arrays;
+};
+
+struct jpeg_entropy_decoder
+{
+    void (*start_pass)(j_decompress_ptr);
+    boolean (*decode_mcu)(j_decompress_ptr, JBLOCK **);
+};
+
+typedef void (*InverseDct)(j_decompress_ptr, jpeg_component_info *, short *, JSAMPARRAY, JDIMENSION);
+
+struct jpeg_inverse_dct
+{
+    void (*start_pass)(j_decompress_ptr);
+    InverseDct inverse_DCT[4];
+};
+
+struct jpeg_marker_reader
+{
+    void (*reset_marker_reader)(j_decompress_ptr);
+    int (*read_markers)(j_decompress_ptr);
+    boolean (*read_restart_marker)(j_decompress_ptr);
+    boolean saw_SOI;
+    boolean saw_SOF;
 };
 
 // The PS2 jpeg_std_error at 0x0089F810 initializes fields through offset 0x88.
@@ -316,36 +350,40 @@ struct jpeg_decompress_struct
     JDIMENSION input_iMCU_row;
     int output_scan_number;
     JDIMENSION output_iMCU_row;
-    char pad8c[4];
+    int (*coef_bits)[64];
     JQUANT_TBL *quant_tbl_ptrs[NUM_QUANT_TBLS];
     JHUFF_TBL *dc_huff_tbl_ptrs[NUM_HUFF_TBLS];
     JHUFF_TBL *ac_huff_tbl_ptrs[NUM_HUFF_TBLS];
-    char padc0[4];
+    int data_precision;
     jpeg_component_info *comp_info;
-    char padc8[0x38];
+    boolean progressive_mode;
+    char padc9[0x37];
     boolean saw_JFIF_marker;
     char pad101[7];
     boolean saw_Adobe_marker;
     unsigned char Adobe_transform;
     char pad10a[2];
     jpeg_marker_struct *marker_list;  // 0x10c, cleared by jpeg_abort at 0x00895138
-    char pad110[0xc];
+    int max_h_samp_factor;
+    int max_v_samp_factor;
+    int min_DCT_scaled_size;
     JDIMENSION total_iMCU_rows;
     JSAMPLE *sample_range_limit;
     int comps_in_scan;
     jpeg_component_info *cur_comp_info[4];
     JDIMENSION MCUs_per_row;
-    char pad13c[4];
+    JDIMENSION MCU_rows_in_scan;
     int blocks_in_MCU;
-    char pad144[0x3c];
+    int MCU_membership[10];
+    char pad16c[0x14];
     struct jpeg_decomp_master *master;
     struct jpeg_d_main_controller *main;
-    struct jpeg_d_coef_controller *coef;
+    jpeg_d_coef_controller *coef;
     char pad18c[4];
     struct jpeg_input_controller *inputctl;
-    char pad194[4];
-    struct jpeg_entropy_decoder *entropy;
-    struct jpeg_inverse_dct *idct;
+    jpeg_marker_reader *marker;
+    jpeg_entropy_decoder *entropy;
+    jpeg_inverse_dct *idct;
     char pad1a0[4];
     struct jpeg_color_deconverter *cconvert;
     char pad1a8[8];
