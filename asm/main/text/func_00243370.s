@@ -76,7 +76,7 @@ glabel func_00243370
     /* 1435E0 00243460 00000000 */   nop
     /* 1435E4 00243464 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 1435E8 00243468 00000000 */   nop
-    /* 1435EC 0024346C 2074160C */  jal        func_0059D080
+    /* 1435EC 0024346C 2074160C */  jal        DoCheats__6CCheatFv
     /* 1435F0 00243470 00000000 */   nop
     /* 1435F4 00243474 B4B3080C */  jal        Update__6CClockFv
     /* 1435F8 00243478 00000000 */   nop
