@@ -200,19 +200,13 @@ struct MatFXAtomicData
 #define MATFXWORLDSECTORGETCONSTDATA(_sector) \
     ((const MatFXWorldSectorData *)(((const RwUInt8 *)(_sector)) + MatFXWorldSectorDataOffset))
 
-static RwFreeList _rpMatFXMaterialDataFreeList;
 
 RwInt32 MatFXMaterialDataOffset = 0;
-/* set to 0: the original has it in the file's .bss between the two offsets (c9ab78), not with the commons, which
-   VC6 gives only to a definition with an initialiser */
-RwMatFXInfo MatFXInfo = {{0, 0}, NULL};
+extern RwMatFXInfo MatFXInfo;
 
 extern RwInt32 MatFXAtomicDataOffset;
 extern RwInt32 MatFXWorldSectorDataOffset;
 
-static void *MatFXOpen(void *instance, RwInt32 offset, RwInt32 size);
-static void *MatFXClose(void *instance, RwInt32 offset, RwInt32 size);
-static void *MatFXMaterialDestructor(void *object, RwInt32 offset, RwInt32 size);
 static void *MatFXMaterialCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
 static RwStream *MatFXMaterialStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
                                          RwInt32 sizeInObject);
@@ -220,57 +214,7 @@ static RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength
                                           RwInt32 offsetInObject, RwInt32 sizeInObject);
 static RwInt32 MatFXMaterialStreamGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
 
-static void *MatFXClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (--MatFXInfo.Module.numInstances == 0)
-        _rpMatFXPipelinesDestroy();
-
-    if (MatFXInfo.MaterialData)
-    {
-        RwFreeListDestroy(MatFXInfo.MaterialData);
-        MatFXInfo.MaterialData = NULL;
-    }
-
-    return instance;
-}
-
-static void *MatFXOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (MatFXInfo.Module.numInstances == 0)
-    {
-        MatFXInfo.MaterialData = RwFreeListCreateAndPreallocateSpace(
-            sizeof(rpMatFXMaterialData), _rpMatFXMaterialDataFreeListBlockSize, sizeof(RwUInt32),
-            _rpMatFXMaterialDataFreeListPreallocBlocks, &_rpMatFXMaterialDataFreeList,
-            rwMEMHINTDUR_GLOBAL | rwID_MATERIALEFFECTSPLUGIN);
-        if (MatFXInfo.MaterialData == NULL)
-            return NULL;
-
-        if (!_rpMatFXPipelinesCreate())
-            return NULL;
-    }
-
-    MatFXInfo.Module.numInstances++;
-
-    return instance;
-}
-
 static rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData);
-
-static void *MatFXMaterialDestructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    rpMatFXMaterialData *materialData;
-
-    materialData = *MATFXMATERIALGETDATA(object);
-
-    if (materialData)
-    {
-        MatFXMaterialDataClean(materialData);
-        RwFreeListFree(MatFXInfo.MaterialData, materialData);
-        *MATFXMATERIALGETDATA(object) = NULL;
-    }
-
-    return object;
-}
 
 static rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData)
 {

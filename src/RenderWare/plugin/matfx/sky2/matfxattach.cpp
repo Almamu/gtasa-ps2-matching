@@ -1,4 +1,6 @@
-#include <rpmatfx.h>
+#include <string.h>
+
+#include "matfxdata.h"
 
 extern "C" RwInt32 MatFXMaterialDataOffset;
 extern RwInt32 MatFXAtomicDataOffset;
@@ -11,15 +13,27 @@ extern "C" RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size,RwUInt32 pluginID,Rw
 extern "C" RwInt32 RpWorldSectorRegisterPluginStream(RwUInt32 pluginID,RwPluginDataChunkReadCallBack read,
     RwPluginDataChunkWriteCallBack write,RwPluginDataChunkGetSizeCallBack size);
 
-extern "C" void *func_0039AB90(void *,RwInt32,RwInt32);
-extern "C" void *func_0039AB28(void *,RwInt32,RwInt32);
-extern "C" void *func_0039AC48(void *,RwInt32,RwInt32);
+struct RwMatFXInfo
+{
+    RwModuleInfo Module;
+    RwFreeList *MaterialData;
+};
+
+extern RwMatFXInfo MatFXInfo;
+extern RwFreeList _rpMatFXMaterialDataFreeList;
+extern RwInt32 _rpMatFXMaterialDataFreeListBlockSize;
+extern RwInt32 _rpMatFXMaterialDataFreeListPreallocBlocks;
+extern "C" RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
+    RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
+extern "C" RwBool _rpMatFXPipelinesCreate(void);
+extern "C" RwBool _rpMatFXPipelinesDestroy(void);
+
+
 extern "C" void *func_00398B88(void *,const void *,RwInt32,RwInt32);
 extern "C" RwStream *func_003990B8(RwStream *,RwInt32,void *,RwInt32,RwInt32);
 extern "C" RwStream *func_00398E20(RwStream *,RwInt32,const void *,RwInt32,RwInt32);
 extern "C" RwInt32 func_00399588(const void *,RwInt32,RwInt32);
 
-struct rpMatFXMaterialData;
 struct MatFXAtomicData { RwBool enabled; };
 struct MatFXWorldSectorData { RwBool enabled; };
 
@@ -29,7 +43,41 @@ struct MatFXWorldSectorData { RwBool enabled; };
 #define MATFXWORLDSECTORGETDATA(sector) RWPLUGINOFFSET(MatFXWorldSectorData, sector, MatFXWorldSectorDataOffset)
 #define MATFXWORLDSECTORGETCONSTDATA(sector) ((const MatFXWorldSectorData *)(((const RwUInt8 *)(sector)) + MatFXWorldSectorDataOffset))
 
-enum { rwID_MATERIALEFFECTSPLUGIN = 0x120 };
+enum { rwID_MATERIALEFFECTSPLUGIN = 0x120, rwMEMHINTDUR_GLOBAL = 0x40000 };
+
+static void *MatFXClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    if (--MatFXInfo.Module.numInstances == 0)
+        _rpMatFXPipelinesDestroy();
+
+    if (MatFXInfo.MaterialData)
+    {
+        RwFreeListDestroy(MatFXInfo.MaterialData);
+        MatFXInfo.MaterialData = NULL;
+    }
+
+    return instance;
+}
+
+static void *MatFXOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    if (MatFXInfo.Module.numInstances == 0)
+    {
+        MatFXInfo.MaterialData = func_00335D38(
+            sizeof(rpMatFXMaterialData), _rpMatFXMaterialDataFreeListBlockSize, __alignof__(rpMatFXMaterialData),
+            _rpMatFXMaterialDataFreeListPreallocBlocks, &_rpMatFXMaterialDataFreeList,
+            rwMEMHINTDUR_GLOBAL | rwID_MATERIALEFFECTSPLUGIN);
+        if (MatFXInfo.MaterialData == NULL)
+            return NULL;
+
+        if (!_rpMatFXPipelinesCreate())
+            return NULL;
+    }
+
+    MatFXInfo.Module.numInstances++;
+
+    return instance;
+}
 
 static void *MatFXMaterialConstructor(void *object, RwInt32 offset, RwInt32 size)
 {
@@ -178,17 +226,90 @@ static RwInt32 MatFXWorldSectorStreamGetSize(const void *object, RwInt32 offsetI
     return 0;
 }
 
+static rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData);
+
+static void *MatFXMaterialDestructor(void *object, RwInt32 offset, RwInt32 size)
+{
+    rpMatFXMaterialData *materialData;
+
+    materialData = *MATFXMATERIALGETDATA(object);
+
+    if (materialData)
+    {
+        MatFXMaterialDataClean(materialData);
+        RWSRCGLOBAL(memoryFree)(MatFXInfo.MaterialData, materialData);
+        *MATFXMATERIALGETDATA(object) = NULL;
+    }
+
+    return object;
+}
+
+static rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData)
+{
+    RwUInt8 pass;
+
+    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
+    {
+        switch (materialData->data[pass].flag)
+        {
+        case rpMATFXEFFECTNULL:
+            break;
+        case rpMATFXEFFECTBUMPMAP:
+        {
+            MatFXBumpMapData *bumpMapData = &materialData->data[pass].data.bumpMap;
+
+            if (bumpMapData->bumpTexture)
+                RwTextureDestroy(bumpMapData->bumpTexture);
+
+            if (bumpMapData->texture)
+                RwTextureDestroy(bumpMapData->texture);
+        }
+        break;
+        case rpMATFXEFFECTENVMAP:
+        {
+            MatFXEnvMapData *envMapData = &materialData->data[pass].data.envMap;
+
+            if (envMapData->texture)
+                RwTextureDestroy(envMapData->texture);
+        }
+        break;
+        case rpMATFXEFFECTDUAL:
+        {
+            MatFXDualData *dualData = &materialData->data[pass].data.dual;
+
+            if (dualData->texture)
+                RwTextureDestroy(dualData->texture);
+        }
+        break;
+        case rpMATFXEFFECTUVTRANSFORM:
+        {
+            MatFXUVAnimData *uvAnimData = &materialData->data[pass].data.uvAnim;
+
+            uvAnimData->baseTransform = NULL;
+            uvAnimData->dualTransform = NULL;
+        }
+        break;
+        default:
+            break;
+        }
+    }
+
+    memset(materialData, 0, sizeof(rpMatFXMaterialData));
+
+    return materialData;
+}
+
 RwBool RpMatFXPluginAttach(void)
 {
     RwInt32 offset;
 
-    offset = RwEngineRegisterPlugin(0, rwID_MATERIALEFFECTSPLUGIN, func_0039AB90, func_0039AB28);
+    offset = RwEngineRegisterPlugin(0, rwID_MATERIALEFFECTSPLUGIN, MatFXOpen, MatFXClose);
     if (offset < 0)
         return FALSE;
 
     MatFXMaterialDataOffset =
         RpMaterialRegisterPlugin(sizeof(rpMatFXMaterialData *), rwID_MATERIALEFFECTSPLUGIN, MatFXMaterialConstructor,
-                                 func_0039AC48, func_00398B88);
+                                 MatFXMaterialDestructor, func_00398B88);
     if (MatFXMaterialDataOffset < 0)
         return FALSE;
 

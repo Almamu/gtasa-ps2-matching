@@ -118,3 +118,13 @@ RwBool RpMatFXWorldSectorQueryEffects(RpWorldSector *worldSector)
 
     return worldSectorData->enabled;
 }
+
+extern "C" RwBool _rpMatFXPipelinesCreate(void)
+{
+    return TRUE;
+}
+
+extern "C" RwBool _rpMatFXPipelinesDestroy(void)
+{
+    return TRUE;
+}

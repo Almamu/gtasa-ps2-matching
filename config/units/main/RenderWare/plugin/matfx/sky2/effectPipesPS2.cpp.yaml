@@ -8,4 +8,6 @@ matched:
 - RpMatFXWorldSectorQueryEffects__FP13RpWorldSector
 - _rpMatFXPipelineAtomicSetup
 - _rpMatFXPipelineWorldSectorSetup
+- _rpMatFXPipelinesCreate
+- _rpMatFXPipelinesDestroy
 - _rpMatFXSetupBumpMapTexture
