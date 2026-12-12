@@ -140,7 +140,7 @@ glabel func_008A0C90
     /* 134D8 008A0E58 0000C28E */  lw         $v0, 0x0($s6)
     /* 134DC 008A0E5C 21105000 */  addu       $v0, $v0, $s0
     /* 134E0 008A0E60 0000448C */  lw         $a0, 0x0($v0)
-    /* 134E4 008A0E64 B885220C */  jal        func_008A16E0
+    /* 134E4 008A0E64 B885220C */  jal        jzero_far
     /* 134E8 008A0E68 2D282002 */   daddu     $a1, $s1, $zero
     /* 134EC 008A0E6C 01005226 */  addiu      $s2, $s2, 0x1
     /* 134F0 008A0E70 2B105302 */  sltu       $v0, $s2, $s3

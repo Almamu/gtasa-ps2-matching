@@ -61,7 +61,7 @@ glabel func_008A0130
     /* 12864 008A01E4 00000000 */  nop
   .L008A01E8:
     /* 12868 008A01E8 10004526 */  addiu      $a1, $s2, 0x10
-    /* 1286C 008A01EC 6885220C */  jal        func_008A15A0
+    /* 1286C 008A01EC 6885220C */  jal        jpeg_get_large
     /* 12870 008A01F0 2D208002 */   daddu     $a0, $s4, $zero
     /* 12874 008A01F4 2D804000 */  daddu      $s0, $v0, $zero
     /* 12878 008A01F8 0B000016 */  bnez       $s0, .L008A0228

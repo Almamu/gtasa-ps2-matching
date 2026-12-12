@@ -324,13 +324,13 @@ glabel _sceSnprintf
   .L0053DAB0:
     /* 43DC30 0053DAB0 2D200002 */  daddu      $a0, $s0, $zero
     /* 43DC34 0053DAB4 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 43DC38 0053DAB8 CABE140C */  jal        func_0052FB28
+    /* 43DC38 0053DAB8 CABE140C */  jal        __moddi3
     /* 43DC3C 0053DABC 7000A87F */   sq        $t0, 0x70($sp)
     /* 43DC40 0053DAC0 30004264 */  daddiu     $v0, $v0, 0x30
     /* 43DC44 0053DAC4 2D200002 */  daddu      $a0, $s0, $zero
     /* 43DC48 0053DAC8 FF004230 */  andi       $v0, $v0, 0xFF
     /* 43DC4C 0053DACC 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 43DC50 0053DAD0 24BD140C */  jal        func_0052F490
+    /* 43DC50 0053DAD0 24BD140C */  jal        __divdi3
     /* 43DC54 0053DAD4 000022A2 */   sb        $v0, 0x0($s1)
     /* 43DC58 0053DAD8 FFFF3126 */  addiu      $s1, $s1, -0x1
     /* 43DC5C 0053DADC 2D804000 */  daddu      $s0, $v0, $zero

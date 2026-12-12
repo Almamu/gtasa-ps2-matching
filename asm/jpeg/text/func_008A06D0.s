@@ -73,7 +73,7 @@ glabel func_008A06D0
     /* 12E28 008A07A8 580027DE */  ld         $a3, 0x58($s1)
     /* 12E2C 008A07AC 2D204002 */  daddu      $a0, $s2, $zero
     /* 12E30 008A07B0 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12E34 008A07B4 7085220C */  jal        func_008A15C0
+    /* 12E34 008A07B4 7085220C */  jal        jpeg_mem_available
     /* 12E38 008A07B8 2D306002 */   daddu     $a2, $s3, $zero
     /* 12E3C 008A07BC 2D204000 */  daddu      $a0, $v0, $zero
     /* 12E40 008A07C0 2A189300 */  slt        $v1, $a0, $s3
@@ -83,7 +83,7 @@ glabel func_008A06D0
     /* 12E50 008A07D0 00CA7034 */   ori       $s0, $v1, (0x3B9ACA00 & 0xFFFF)
     /* 12E54 008A07D4 00000000 */  nop
   .L008A07D8:
-    /* 12E58 008A07D8 24BD140C */  jal        func_0052F490
+    /* 12E58 008A07D8 24BD140C */  jal        __divdi3
     /* 12E5C 008A07DC 2D288002 */   daddu     $a1, $s4, $zero
     /* 12E60 008A07E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 12E64 008A07E4 0200001E */  bgtz       $s0, .L008A07F0
@@ -103,7 +103,7 @@ glabel func_008A06D0
     /* 12E94 008A0814 3C101500 */  dsll32     $v0, $s5, 0
     /* 12E98 008A0818 3E100200 */  dsrl32     $v0, $v0, 0
     /* 12E9C 008A081C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12EA0 008A0820 24BD140C */  jal        func_0052F490
+    /* 12EA0 008A0820 24BD140C */  jal        __divdi3
     /* 12EA4 008A0824 FFFF4464 */   daddiu    $a0, $v0, -0x1
     /* 12EA8 008A0828 01004264 */  daddiu     $v0, $v0, 0x1
     /* 12EAC 008A082C 2A080202 */  slt        $at, $s0, $v0
@@ -130,7 +130,7 @@ glabel func_008A06D0
     /* 12EFC 008A087C 3C180300 */  dsll32     $v1, $v1, 0
     /* 12F00 008A0880 3C100200 */  dsll32     $v0, $v0, 0
     /* 12F04 008A0884 3E180300 */  dsrl32     $v1, $v1, 0
-    /* 12F08 008A0888 7485220C */  jal        func_008A15D0
+    /* 12F08 008A0888 7485220C */  jal        jpeg_open_backing_store
     /* 12F0C 008A088C 25304300 */   or        $a2, $v0, $v1
     /* 12F10 008A0890 01000224 */  addiu      $v0, $zero, 0x1
     /* 12F14 008A0894 220062A2 */  sb         $v0, 0x22($s3)
@@ -166,7 +166,7 @@ glabel func_008A06D0
     /* 12F7C 008A08FC 3C101500 */  dsll32     $v0, $s5, 0
     /* 12F80 008A0900 3E100200 */  dsrl32     $v0, $v0, 0
     /* 12F84 008A0904 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12F88 008A0908 24BD140C */  jal        func_0052F490
+    /* 12F88 008A0908 24BD140C */  jal        __divdi3
     /* 12F8C 008A090C FFFF4464 */   daddiu    $a0, $v0, -0x1
     /* 12F90 008A0910 01004264 */  daddiu     $v0, $v0, 0x1
     /* 12F94 008A0914 2A080202 */  slt        $at, $s0, $v0
@@ -194,7 +194,7 @@ glabel func_008A06D0
     /* 12FE8 008A0968 3C100200 */  dsll32     $v0, $v0, 0
     /* 12FEC 008A096C 3E180300 */  dsrl32     $v1, $v1, 0
     /* 12FF0 008A0970 25104300 */  or         $v0, $v0, $v1
-    /* 12FF4 008A0974 7485220C */  jal        func_008A15D0
+    /* 12FF4 008A0974 7485220C */  jal        jpeg_open_backing_store
     /* 12FF8 008A0978 F8310200 */   dsll      $a2, $v0, 7
     /* 12FFC 008A097C 01000224 */  addiu      $v0, $zero, 0x1
     /* 13000 008A0980 220062A2 */  sb         $v0, 0x22($s3)

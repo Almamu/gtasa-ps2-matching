@@ -23,6 +23,7 @@ Init__22CInformGroupEventQueueFv = 0x3DEBE0;
 PS2TexturedTrianglesInstance__FP17PS2SpriteMeshDataPPv = 0x4B0A60;
 Clear__14CConversationsFv = 0x4D6940;
 memcpy = 0x54E4B0;
+memset = 0x54E668;
 BuildingDNUVAMaterialSetPipeline__FP10RpMaterial = 0x58AE90;
 BuildingUVAMaterialSetPipeline__FP10RpMaterial = 0x58BC80;
 PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi = 0x58D690;

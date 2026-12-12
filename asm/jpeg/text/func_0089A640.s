@@ -72,14 +72,14 @@ glabel func_0089A640
   .L0089A720:
     /* CDA0 0089A720 1001628E */  lw         $v0, 0x110($s3)
     /* CDA4 0089A724 1C00649E */  lwu        $a0, 0x1C($s3)
-    /* CDA8 0089A728 8485220C */  jal        func_008A1610
+    /* CDA8 0089A728 8485220C */  jal        jdiv_round_up
     /* CDAC 0089A72C C0280200 */   sll       $a1, $v0, 3
     /* CDB0 0089A730 3C100200 */  dsll32     $v0, $v0, 0
     /* CDB4 0089A734 3F100200 */  dsra32     $v0, $v0, 0
     /* CDB8 0089A738 380162AE */  sw         $v0, 0x138($s3)
     /* CDBC 0089A73C 1401628E */  lw         $v0, 0x114($s3)
     /* CDC0 0089A740 2000649E */  lwu        $a0, 0x20($s3)
-    /* CDC4 0089A744 8485220C */  jal        func_008A1610
+    /* CDC4 0089A744 8485220C */  jal        jdiv_round_up
     /* CDC8 0089A748 C0280200 */   sll       $a1, $v0, 3
     /* CDCC 0089A74C 3C180200 */  dsll32     $v1, $v0, 0
     /* CDD0 0089A750 3F180300 */  dsra32     $v1, $v1, 0

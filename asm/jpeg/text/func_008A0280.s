@@ -28,7 +28,7 @@ glabel func_008A0280
     /* 1293C 008A02BC 0000B07F */  sq         $s0, 0x0($sp)
     /* 12940 008A02C0 3E280500 */  dsrl32     $a1, $a1, 0
     /* 12944 008A02C4 0400918C */  lw         $s1, 0x4($a0)
-    /* 12948 008A02C8 24BD140C */  jal        func_0052F490
+    /* 12948 008A02C8 24BD140C */  jal        __divdi3
     /* 1294C 008A02CC F0C94434 */   ori       $a0, $v0, (0x3B9AC9F0 & 0xFFFF)
     /* 12950 008A02D0 2D804000 */  daddu      $s0, $v0, $zero
     /* 12954 008A02D4 0800001E */  bgtz       $s0, .L008A02F8

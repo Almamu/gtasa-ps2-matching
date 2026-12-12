@@ -23,7 +23,7 @@ glabel func_008964B0
     /* 8B58 008964D8 2D20C000 */  daddu      $a0, $a2, $zero
     /* 8B5C 008964DC 2D280000 */  daddu      $a1, $zero, $zero
     /* 8B60 008964E0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 8B64 008964E4 9885220C */  jal        func_008A1660
+    /* 8B64 008964E4 9885220C */  jal        jcopy_sample_rows
     /* 8B68 008964E8 2D380000 */   daddu     $a3, $zero, $zero
     /* 8B6C 008964EC 1C00238E */  lw         $v1, 0x1C($s1)
     /* 8B70 008964F0 1C00488E */  lw         $t0, 0x1C($s2)

@@ -50,7 +50,7 @@ glabel func_0089EF80
     /* 11688 0089F008 2D206002 */  daddu      $a0, $s3, $zero
     /* 1168C 0089F00C 2D284002 */  daddu      $a1, $s2, $zero
     /* 11690 0089F010 2D306002 */  daddu      $a2, $s3, $zero
-    /* 11694 0089F014 9885220C */  jal        func_008A1660
+    /* 11694 0089F014 9885220C */  jal        jcopy_sample_rows
     /* 11698 0089F018 01000824 */   addiu     $t0, $zero, 0x1
     /* 1169C 0089F01C 1401838E */  lw         $v1, 0x114($s4)
     /* 116A0 0089F020 02005226 */  addiu      $s2, $s2, 0x2

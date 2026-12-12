@@ -26,10 +26,10 @@ glabel func_008A1340
     /* 139F0 008A1370 00000000 */   nop
     /* 139F4 008A1374 0400258E */  lw         $a1, 0x4($s1)
     /* 139F8 008A1378 2D202002 */  daddu      $a0, $s1, $zero
-    /* 139FC 008A137C 6485220C */  jal        func_008A1590
+    /* 139FC 008A137C 6485220C */  jal        jpeg_free_small
     /* 13A00 008A1380 68000624 */   addiu     $a2, $zero, 0x68
     /* 13A04 008A1384 2D202002 */  daddu      $a0, $s1, $zero
-    /* 13A08 008A1388 8085220C */  jal        func_008A1600
+    /* 13A08 008A1388 8085220C */  jal        jpeg_mem_term
     /* 13A0C 008A138C 040020AE */   sw        $zero, 0x4($s1)
     /* 13A10 008A1390 2000BFDF */  ld         $ra, 0x20($sp)
     /* 13A14 008A1394 1000B17B */  lq         $s1, 0x10($sp)
