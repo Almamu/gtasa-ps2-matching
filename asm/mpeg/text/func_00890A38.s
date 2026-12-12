@@ -85,7 +85,7 @@ glabel func_00890A38
     /* 31C4 00890B44 07006214 */  bne        $v1, $v0, .L00890B64
     /* 31C8 00890B48 58D4A526 */   addiu     $a1, $s5, %lo(D_0089D458)
     /* 31CC 00890B4C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 31D0 00890B50 3844220C */  jal        func_008910E0
+    /* 31D0 00890B50 3844220C */  jal        flushMacroblockBits
     /* 31D4 00890B54 0B000524 */   addiu     $a1, $zero, 0xB
   .L00890B58:
     /* 31D8 00890B58 0A000010 */  b          .L00890B84
