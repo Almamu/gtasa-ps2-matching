@@ -24,7 +24,6 @@ jpegMemoryEnvName = 0x0066A8B0;
 jpegMemoryEnvFormat = 0x0066A8B8;
 jpeg_start_compress__FP20jpeg_compress_structUc = 0x0088DA00; // type:func
 jpeg_write_scanlines__FP20jpeg_compress_structPPUcUi = 0x0088DAD0; // type:func
-func_00894360 = 0x00894360; // type:func
 func_0088E770 = 0x0088E770; // type:func
 func_0088F1D0 = 0x0088F1D0; // type:func
 func_0088FE60 = 0x0088FE60; // type:func
