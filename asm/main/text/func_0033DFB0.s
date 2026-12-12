@@ -32,7 +32,7 @@ glabel func_0033DFB0
     /* 23E178 0033DFF8 0C010426 */  addiu      $a0, $s0, 0x10C
   .L0033DFFC:
     /* 23E17C 0033DFFC 24010526 */  addiu      $a1, $s0, 0x124
-    /* 23E180 0033E000 9EEA0C0C */  jal        func_0033AA78
+    /* 23E180 0033E000 9EEA0C0C */  jal        RwBBoxCalculate
     /* 23E184 0033E004 08000624 */   addiu     $a2, $zero, 0x8
     /* 23E188 0033E008 2D100002 */  daddu      $v0, $s0, $zero
     /* 23E18C 0033E00C 0000BFDF */  ld         $ra, 0x0($sp)

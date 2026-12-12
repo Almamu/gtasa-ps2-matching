@@ -1,0 +1,7 @@
+src: src/RenderWare/src/babbox.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwBBoxAddPoint
+- RwBBoxCalculate
+- RwBBoxContainsPoint
+- RwBBoxInitialize

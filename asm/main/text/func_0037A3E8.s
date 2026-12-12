@@ -23,7 +23,7 @@ glabel RpMorphTargetCalcBoundingSphere
     /* 27A590 0037A410 0000228E */  lw         $v0, 0x0($s1)
     /* 27A594 0037A414 1400258E */  lw         $a1, 0x14($s1)
     /* 27A598 0037A418 1400508C */  lw         $s0, 0x14($v0)
-    /* 27A59C 0037A41C 9EEA0C0C */  jal        func_0033AA78
+    /* 27A59C 0037A41C 9EEA0C0C */  jal        RwBBoxCalculate
     /* 27A5A0 0037A420 2D300002 */   daddu     $a2, $s0, $zero
     /* 27A5A4 0037A424 1C00A4C7 */  lwc1       $f4, 0x1C($sp)
     /* 27A5A8 0037A428 1000A0C7 */  lwc1       $f0, 0x10($sp)
