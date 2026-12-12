@@ -20,7 +20,7 @@ glabel func_0048BD10
     /* 38BEA8 0048BD28 6413848F */  lw         $a0, %gp_rel(gGrassPlantModels)($gp)
     /* 38BEAC 0048BD2C 04008010 */  beqz       $a0, .L0048BD40
     /* 38BEB0 0048BD30 00000000 */   nop
-    /* 38BEB4 0048BD34 E82E120C */  jal        func_0048BBA0
+    /* 38BEB4 0048BD34 E82E120C */  jal        WriteSetupPacket__14CGrassRendererFPC12PS2GrassMesh
     /* 38BEB8 0048BD38 00000000 */   nop
     /* 38BEBC 0048BD3C 00000000 */  nop
   .L0048BD40:

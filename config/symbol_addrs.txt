@@ -698,3 +698,5 @@ CoronaWhiteCoreBlue = 0x00666D5C; // type:f32 (invented name)
 jpegMemoryEnvName = 0x0066A8B0; // type:asciz (invented name)
 jpegMemoryEnvFormat = 0x0066A8B8; // type:asciz (invented name)
 jpegErrorOutputFormat = 0x0066A8A8; // type:asciz (invented name)
+
+WriteSetupPacket__14CGrassRendererFPC12PS2GrassMesh = 0x0048BBA0; // type:func (invented name)

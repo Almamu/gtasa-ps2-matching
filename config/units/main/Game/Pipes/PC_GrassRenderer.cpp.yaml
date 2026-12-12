@@ -16,6 +16,7 @@ matched:
 - SetPlantModelsTab__14CGrassRendererFUiPP8RpAtomic
 - SetPlantModelsTab__17CPPTriPlantBufferFUiPP8RpAtomic
 - SetPlantWindBending__Ff
+- WriteSetupPacket__14CGrassRendererFPC12PS2GrassMesh
 constants:
   PPTriPlantBuffer: 0x00846B80
   m_currScanCode: 0x00668054
