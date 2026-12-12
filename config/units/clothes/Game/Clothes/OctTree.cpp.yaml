@@ -16,6 +16,7 @@ matched:
 - ReduceTree__8COctTreeFv
 - ShutdownPool__8COctTreeFv
 - __ct__12COctTreeBaseFv
+- __ct__26CPool_LT_8COctTree_CM_8COctTree_GT_FPCc
 - __dl__8COctTreeFPv
 - __dt__8COctTreeFv
 - empty__8COctTreeFv
