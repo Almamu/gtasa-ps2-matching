@@ -280,7 +280,7 @@ void CCam::Process_FlyBy(const CVector &ThisCamsTarget, float TargetOrientation,
     CVector TempRight, TempUp;
     float RollValue = 0.0f;
     float Timer;
-    int NoOfPoints;
+    int LastPointIndex;
     static UInt32 ArrayMarkerSource = 0;
     static UInt32 ArrayMarkerFront = 0;
     static UInt32 ArrayMarkerUp = 0;
@@ -295,9 +295,9 @@ void CCam::Process_FlyBy(const CVector &ThisCamsTarget, float TargetOrientation,
         if (!TheCamera.m_bStartingSpline)
         {
             m_fTimeElapsedFloat = 0.0f;
-            NoOfPoints = TheCamera.m_arrPathArray[SPLINE_SOURCE].m_arr_PathData[0];
+            LastPointIndex = (int)TheCamera.m_arrPathArray[SPLINE_SOURCE].m_arr_PathData[0] - 1;
             m_uiFinishTime =
-                TheCamera.m_arrPathArray[SPLINE_SOURCE].m_arr_PathData[NoOfPoints * NO_OF_ELEMENTS_IN_VECTOR_PATH - 9] *
+                TheCamera.m_arrPathArray[SPLINE_SOURCE].m_arr_PathData[LastPointIndex * NO_OF_ELEMENTS_IN_VECTOR_PATH + 1] *
                 1000.0f;
             TheCamera.m_bStartingSpline = true;
             // each marker starts at the second point's time: the segment from the first point to the second
@@ -347,11 +347,10 @@ void CCam::Process_FlyBy(const CVector &ThisCamsTarget, float TargetOrientation,
             }
             FindSplinePathPositionFloat(&RollValue, TheCamera.m_arrPathArray[SPLINE_UP].m_arr_PathData, Timer,
                                         ArrayMarkerUp);
-            // Android stores the angle back in RollValue (RollValue = RollValue * PI / 180.0f, then + HALFPI;
-            // libGTASA's rows 425:13/462:13 put that multiply and divide at one column, the macro), which has to go
-            // through memory here, as its address is taken: the original keeps it on the FPU stack
-            Up.x = CMaths::Cos(DEGTORAD(RollValue) + HALFPI);
-            Up.z = CMaths::Sin(DEGTORAD(RollValue) + HALFPI);
+            RollValue = DEGTORAD(RollValue);
+            RollValue += HALFPI;
+            Up.x = CMaths::Cos(RollValue);
+            Up.z = CMaths::Sin(RollValue);
 
             while ((TheCamera.m_arrPathArray[SPLINE_FOV].m_arr_PathData[ArrayMarkerFOV] -
                     TheCamera.m_arrPathArray[SPLINE_FOV].m_arr_PathData[1]) *
@@ -380,9 +379,9 @@ void CCam::Process_FlyBy(const CVector &ThisCamsTarget, float TargetOrientation,
             ArrayMarkerFront =
                 ((int)TheCamera.m_arrPathArray[SPLINE_FRONT].m_arr_PathData[0] - 1) * NO_OF_ELEMENTS_IN_VECTOR_PATH + 1;
             ArrayMarkerUp =
-                (int)TheCamera.m_arrPathArray[SPLINE_UP].m_arr_PathData[0] * NO_OF_ELEMENTS_IN_FLOAT_PATH - 3;
+                ((int)TheCamera.m_arrPathArray[SPLINE_UP].m_arr_PathData[0] - 1) * NO_OF_ELEMENTS_IN_FLOAT_PATH + 1;
             ArrayMarkerFOV =
-                (int)TheCamera.m_arrPathArray[SPLINE_FOV].m_arr_PathData[0] * NO_OF_ELEMENTS_IN_FLOAT_PATH - 3;
+                ((int)TheCamera.m_arrPathArray[SPLINE_FOV].m_arr_PathData[0] - 1) * NO_OF_ELEMENTS_IN_FLOAT_PATH + 1;
 
             FindSplinePathPositionVector(&Source, TheCamera.m_arrPathArray[SPLINE_SOURCE].m_arr_PathData, Timer,
                                          ArrayMarkerSource);
@@ -390,8 +389,10 @@ void CCam::Process_FlyBy(const CVector &ThisCamsTarget, float TargetOrientation,
                                          ArrayMarkerFront);
             FindSplinePathPositionFloat(&RollValue, TheCamera.m_arrPathArray[SPLINE_UP].m_arr_PathData, Timer,
                                         ArrayMarkerUp);
-            Up.x = CMaths::Cos(DEGTORAD(RollValue) + HALFPI);
-            Up.z = CMaths::Sin(DEGTORAD(RollValue) + HALFPI);
+            RollValue = DEGTORAD(RollValue);
+            RollValue += HALFPI;
+            Up.x = CMaths::Cos(RollValue);
+            Up.z = CMaths::Sin(RollValue);
             FindSplinePathPositionFloat(&PsuedoFOV, TheCamera.m_arrPathArray[SPLINE_FOV].m_arr_PathData, Timer,
                                         ArrayMarkerFOV);
 

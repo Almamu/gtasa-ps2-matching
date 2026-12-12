@@ -122,6 +122,11 @@ ProcessAI__9CQuadBikeFRUi = 0x003D8120; // type:func
 // its asm file
 D_00663DB0 = 0x00663DB0;
 
+// The plane's damage override updates its damaged components and fire effects.
+VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType = 0x0031D340; // type:func
+// The plane's input override reads roll, pitch, yaw, throttle and landing gear controls.
+ProcessControlInputs__6CPlaneFUc = 0x0031A0C0; // type:func
+
 // PS2 trailer support-leg and farm-trailer animation.
 PreRender__8CTrailerFv = 0x003D9D60; // type:func
 
@@ -145,6 +150,11 @@ __vt__25CEventAcquaintancePedLike = 0x00661D90;
 __vt__25CEventDontJoinPlayerGroup = 0x0065BE10;
 __vt__19CEventNewGangMember = 0x0065BE60;
 __vt__35CEventLeaderQuitEnteringCarAsDriver = 0x00660390;
+
+// The water-creature initializer creates and positions its object before adding it to the world.
+Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
+// The water-creature update moves the object and refreshes its world membership.
+Update__15WaterCreature_cFf = 0x003B6F40; // type:func
 
 // CAnimBlendAssociation::Init's static-association overload (its code is found there alone; the generated name was
 // the reference overload's)
@@ -281,6 +291,9 @@ Init__10CSkidmarksFv = 0x002CFF30; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
 
+// CWaterCannons::UpdateOne, which inlines the stream input update in both paths.
+UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector = 0x00303250; // type:func
+
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
 
@@ -304,7 +317,5 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
-// The plane's damage override updates its damaged components and fire effects.
-VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType = 0x0031D340; // type:func
-// The plane's input override reads roll, pitch, yaw, throttle and landing gear controls.
-ProcessControlInputs__6CPlaneFUc = 0x0031A0C0; // type:func
+// The camera's roof query, called at 0x00222BD0.
+FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
