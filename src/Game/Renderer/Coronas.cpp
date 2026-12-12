@@ -175,15 +175,15 @@ void CRegisteredCorona::Update()
         return;
     }
 
-    if (LOSCheck && ((CCoronas::SunBlockedByClouds && Identifier == SPECIALCORONA_SUNCORONA) ||
-                     !CWorld::GetIsLineOfSightClear(Coordinates, CVector(TheCamera.GetPosition()), true, false, false,
+    if (LOSCheck == TRUE && ((CCoronas::SunBlockedByClouds && Identifier == SPECIALCORONA_SUNCORONA) ||
+                     !CWorld::GetIsLineOfSightClear(Coordinates, TheCamera.GetPosition(), true, false, false,
                                                     false, false, false, false)))
     {
-        FadedIntensity = CMaths::Max(0.0f, FadedIntensity - CTimer::GetTimeStep() * FadeSpeed);
+        FadedIntensity = MAX(0.0f, FadedIntensity - CTimer::GetTimeStep() * FadeSpeed);
     }
     else if (OffScreen || (OnlyFromBelow && TheCamera.GetPosition().z > Coordinates.z))
     {
-        FadedIntensity = CMaths::Max(0.0f, FadedIntensity - CTimer::GetTimeStep() * FadeSpeed);
+        FadedIntensity = MAX(0.0f, FadedIntensity - CTimer::GetTimeStep() * FadeSpeed);
     }
     else
     {

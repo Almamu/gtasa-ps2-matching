@@ -10505,6 +10505,7 @@ ProcessCounter__17CTheCarGenerators = 0x0066BC50;
 GenerateEvenIfPlayerIsCloseCounter__17CTheCarGenerators = 0x0066BC54;
 SunScreenX__8CCoronas = 0x0066BC5C;
 SunScreenY__8CCoronas = 0x0066BC60;
+SunBlockedByClouds__8CCoronas = 0x0066BC64;
 bChangeBrightnessImmediately__8CCoronas = 0x0066BC68;
 NumCoronas__8CCoronas = 0x0066BC6C;
 NumberOfHospitalRestarts__8CRestart = 0x0066BC74;
