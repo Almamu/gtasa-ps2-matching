@@ -545,7 +545,7 @@ glabel func_00385348
     /* 285C68 00385AE8 10002925 */   addiu     $t1, $t1, 0x10
   .L00385AEC:
     /* 285C6C 00385AEC 2D204001 */  daddu      $a0, $t2, $zero
-    /* 285C70 00385AF0 70FF0D0C */  jal        func_0037FDC0
+    /* 285C70 00385AF0 70FF0D0C */  jal        _rpMeshHeaderCreate
     /* 285C74 00385AF4 2D980000 */   daddu     $s3, $zero, $zero
     /* 285C78 00385AF8 2DB84000 */  daddu      $s7, $v0, $zero
     /* 285C7C 00385AFC 0C00A78F */  lw         $a3, 0xC($sp)

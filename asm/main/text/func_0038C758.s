@@ -13,7 +13,7 @@ glabel func_0038C758
     /* 28C8D8 0038C758 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 28C8DC 0038C75C 2D288000 */  daddu      $a1, $a0, $zero
     /* 28C8E0 0038C760 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 28C8E4 0038C764 4AFF0D0C */  jal        func_0037FD28
+    /* 28C8E4 0038C764 4AFF0D0C */  jal        _rpMeshSize
     /* 28C8E8 0038C768 5400A48C */   lw        $a0, 0x54($a1)
     /* 28C8EC 0038C76C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 28C8F0 0038C770 0800E003 */  jr         $ra
