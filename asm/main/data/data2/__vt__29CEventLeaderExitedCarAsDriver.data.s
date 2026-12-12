@@ -15,7 +15,7 @@ dlabel __vt__29CEventLeaderExitedCarAsDriver
     /* 55E974 0065E7F4 80C53F00 */ .word GetLifeTime__29CEventLeaderExitedCarAsDriverCFv
     /* 55E978 0065E7F8 40F31300 */ .word Clone__22CEventEditableResponseCFv
     /* 55E97C 0065E7FC E0C53F00 */ .word AffectsPed__29CEventLeaderExitedCarAsDriverCFP4CPed
-    /* 55E980 0065E800 40993E00 */ .word func_003E9940
+    /* 55E980 0065E800 40993E00 */ .word AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup
     /* 55E984 0065E804 B0F31300 */ .word IsCriminalEvent__6CEventCFv
     /* 55E988 0065E808 C0F31300 */ .word nullsub_479__Fv
     /* 55E98C 0065E80C 90F31300 */ .word HasEditableResponse__22CEventEditableResponseCFv

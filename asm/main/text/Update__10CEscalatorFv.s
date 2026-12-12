@@ -58,7 +58,7 @@ glabel Update__10CEscalatorFv
     /* 1E215C 002E1FDC 34100046 */  c.lt.s     $f2, $f0
     /* 1E2160 002E1FE0 7F000045 */  bc1f       .L002E21E0
     /* 1E2164 002E1FE4 00000000 */   nop
-    /* 1E2168 002E1FE8 C48A0B0C */  jal        func_002E2B10
+    /* 1E2168 002E1FE8 C48A0B0C */  jal        GetNoOfFreeSpaces__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
     /* 1E216C 002E1FEC 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 1E2170 002E1FF0 7400458E */  lw         $a1, 0x74($s2)
     /* 1E2174 002E1FF4 7800448E */  lw         $a0, 0x78($s2)

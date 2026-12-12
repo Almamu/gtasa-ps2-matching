@@ -299,25 +299,23 @@ float HARRIER_NOZZLE_ROTATERATE = 25.0f;
 // value, and a file's folded objects come after its plain .data (8d33f0)
 CVector vecRCBaronGunPos(0.0f, 0.45f, 0.0f);
 
+#pragma push
+#pragma inline_depth(8)  // Inline the vector scaling in the speed limit.
 void CPlane::ProcessControlInputs(uint8 CtrlNum)
 {
     float fSpeed = DotProduct(m_vecMoveSpeed, GetMatrix().GetForward());
 
-    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
-    CVehicle::m_nLastControlInput = 0;
-    m_fRollControl += CTimer::GetTimeStep() *
-                      (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - m_fRollControl) * 0.2f;
-    m_fPitchControl += CTimer::GetTimeStep() *
-                       (CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - m_fPitchControl) * 0.2f;
-
-
+    m_fRollControl += 0.2f * (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - m_fRollControl) *
+                      CTimer::GetTimeStep();
     m_fRollControl = MIN(MAX(m_fRollControl, -1.0f), 1.0f);
+    m_fPitchControl += 0.2f * (CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - m_fPitchControl) *
+                       CTimer::GetTimeStep();
     m_fPitchControl = MIN(MAX(m_fPitchControl, -1.0f), 1.0f);
 
     if (GetModelIndex() == MODEL_VORTEX)
     {
-        m_fYawControl += CTimer::GetTimeStep() *
-                         (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - m_fYawControl) * 0.2f;
+        m_fYawControl += 0.2f * (CPad::GetPad(CtrlNum)->GetSteeringLeftRight() / PAD_STICK_RANGE - m_fYawControl) *
+                         CTimer::GetTimeStep();
         m_fYawControl = MIN(MAX(m_fYawControl, -1.0f), 1.0f);
     }
     else
@@ -325,19 +323,11 @@ void CPlane::ProcessControlInputs(uint8 CtrlNum)
         float fYawControl = CPad::GetPad(CtrlNum)->GetLookRight();
         if (CPad::GetPad(CtrlNum)->GetLookLeft())
             fYawControl = -1.0f;
-        m_fYawControl += (fYawControl - m_fYawControl) * CTimer::GetTimeStep() * 0.2f;
+        m_fYawControl += 0.2f * (fYawControl - m_fYawControl) * CTimer::GetTimeStep();
         m_fYawControl = MIN(MAX(m_fYawControl, -1.0f), 1.0f);
     }
 
-    // Android multiplies by the MAX in place. The original keeps it deep on the x87 stack (`fmul st(1)`, popped after
-    // the store), which is what a named float local gives (PR #2084, a value left deep on the x87 stack is a named local)
-    // No steer-multiplier local, as the DWARF has none (pads, 2026-11-18: the invented fSteerMult is no longer needed).
-    // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2387). MAX's operands are
-    // the other way round from Android's MAX(1.0f - fSpeed, 0.1f), and libGTASA can't tell them apart: its row 438 has
-    // the whole MAX at the macro's column, and Android's Planes.cpp compiled under r15c with either order gives the
-    // same code and rows (mac, #2387). Android's order, with or without its `(fSteeringLock * -PI / 180.0f)` bracket,
-    // differs under cl
-    SetSteerAngle(m_fYawControl * -DEGTORAD(pHandling->fSteeringLock) * MAX(0.1f, 1.0f - fSpeed));
+    SetSteerAngle(-m_fYawControl * DEGTORAD(pHandling->fSteeringLock) * MAX(0.1f, 1.0f - fSpeed));
 
     if (GetModelIndex() == MODEL_VORTEX && CPad::GetPad(CtrlNum)->GetHandBrake())
     {
@@ -383,12 +373,13 @@ void CPlane::ProcessControlInputs(uint8 CtrlNum)
             SetGearUp();
     }
 
+    // TODO(#364): The shared Abs helper preserves the retail floating-point instruction order.
     if (GetModelIndex() == MODEL_HYDRA && CMaths::Abs(CPad::GetPad(CtrlNum)->GetCarGunUpDown()) > 10.0f)
     {
         m_nOldSuspensionHydraulics = m_nSuspensionHydraulics;
         m_nSuspensionHydraulics =
-            MAX(0, m_nSuspensionHydraulics + (int16)(CTimer::GetTimeStep() * CPad::GetPad(CtrlNum)->GetCarGunUpDown() *
-                                                     HARRIER_NOZZLE_ROTATERATE / PAD_STICK_RANGE));
+            MAX(0, m_nSuspensionHydraulics + (int16)(HARRIER_NOZZLE_ROTATERATE * CPad::GetPad(CtrlNum)->GetCarGunUpDown() *
+                                                     CTimer::GetTimeStep() / PAD_STICK_RANGE));
 
         if (m_nSuspensionHydraulics > HARRIER_NOZZLE_ROTATE_LIMIT)
             m_nSuspensionHydraulics = HARRIER_NOZZLE_ROTATE_LIMIT;
@@ -405,6 +396,7 @@ void CPlane::ProcessControlInputs(uint8 CtrlNum)
         else
             SetBrakePedal(CPad::GetPad(CtrlNum)->GetBrake() / 255.0f);
     }
+    // TODO(#325): Both speed checks use Magnitude's shared accumulator and square-root assembly.
     else if (m_vecMoveSpeed.Magnitude() < 0.1f && CPad::GetPad(CtrlNum)->GetBrake() < 10 &&
              CPad::GetPad(CtrlNum)->GetAccelerate() < 10)
     {
@@ -423,9 +415,10 @@ void CPlane::ProcessControlInputs(uint8 CtrlNum)
 
         FindPlayerPed()->KeepAreaAroundPlayerClear();
 
-        float Speed = m_vecMoveSpeed.Magnitude();
+        const CVector &moveSpeed = GetMoveSpeed();
+        float Speed = moveSpeed.Magnitude();
         if (Speed > 0.28f)
-            SetMoveSpeed(m_vecMoveSpeed * (0.28f / Speed));
+            SetMoveSpeed(moveSpeed * (0.28f / Speed));
     }
 }
 
@@ -706,6 +699,7 @@ float PLANE_DAMAGE_THRESHHOLD = 500.0f;
 float PLANE_DAMAGE_SCALE_MASS = 10000.0f;
 float PLANE_DAMAGE_DESTROY_THRESHHOLD = 5000.0f;
 
+#pragma pop
 void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEntity, CVector *pVecDamagePos,
                            CVector *pVecDamageNormal, eWeaponType weaponType)
 {
@@ -732,12 +726,14 @@ void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEn
     {
         fImpulse = GetDamageImpulseMagnitude();
         fAffectHealthMult = 1.0f;
+        // TODO(#351): CMaths::Max uses shared assembly for the retail max.s instruction.
         fDamageThreshhold *= CMaths::Max(1.0f, m_fMass / PLANE_DAMAGE_SCALE_MASS);
         fDestroyThreshhold *= m_fMass / PLANE_DAMAGE_SCALE_MASS;
 
         // The original's DWARF has one GetDamageEntity here, on its own line ahead of pVecDamagePos's (Planes.cpp:1598),
         // no local for it and one GetIsTypePed at the ped test: the parameter takes it
         pDamageEntity = GetDamageEntity();
+        pVecDamageNormal = &m_vecDamageNormal;
         pVecDamagePos = &m_vecDamagePos;
 
         if (fImpulse <= 0.0f)
@@ -752,7 +748,8 @@ void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEn
     else
     {
         bool8 bIgnore = false;
-        if (!CanVehicleBeDamaged(pDamageEntity, weaponType, &bIgnore))
+        const Bool8 canBeDamaged = CanVehicleBeDamaged(pDamageEntity, weaponType, &bIgnore);
+        if (!canBeDamaged)
             return;
 
         if (weaponType != WEAPONTYPE_ROCKET && weaponType != WEAPONTYPE_ROCKET_HS &&
@@ -807,6 +804,7 @@ void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEn
             if (m_aCarNodes[i])
             {
                 vecComponentPos = CVector(RwFrameGetMatrix(m_aCarNodes[i])->pos);
+                // TODO(#325): MagnitudeSqr and Sqrt use shared assembly for the retail accumulator and square root.
                 fComponentDist = (vecComponentPos - vecDamageLocal).MagnitudeSqr();
                 if (fComponentDist < fClosestDist * fClosestDist)
                 {
@@ -851,7 +849,7 @@ void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEn
                 }
             }
 
-            dmgDrawCarCollidingParticles(*pVecDamagePos, fAffectHealthMult * fImpulse, weaponType);
+            dmgDrawCarCollidingParticles(*pVecDamagePos, fImpulse * fAffectHealthMult, weaponType);
 
             vecComponentPos = CVector(RwFrameGetMatrix(m_aCarNodes[nClosestComponent])->pos);
 
@@ -862,18 +860,15 @@ void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEn
             }
 
             RwMatrix *pParentMat = GetRwMatrix();
-            if (pParentMat)
-            {
-                m_fxSysFire = g_fxMan.CreateFxSystem("fire_med", &vecComponentPos, pParentMat, false);
+            m_fxSysFire = g_fxMan.CreateFxSystem("fire_med", &vecComponentPos, pParentMat, false);
 
-                if (m_fxSysFire)
-                {
-                    m_fxSysFire->Play();
-                    RwV3d velAdd = -m_vecMoveSpeed * 5.0f;
-                    m_fxSysFire->SetVelAdd(&velAdd);
-                    m_fxSysFire->SetLocalParticles(true);
-                    m_fireTime = CGeneral::GetRandomNumberInRange(PLANE_FIRE_MIN_TIME, PLANE_FIRE_MAX_TIME);
-                }
+            if (m_fxSysFire)
+            {
+                m_fxSysFire->Play();
+                RwV3d velAdd = -m_vecMoveSpeed * 5.0f;
+                m_fxSysFire->SetVelAdd(&velAdd);
+                m_fxSysFire->SetLocalParticles(true);
+                m_fireTime = CGeneral::GetRandomNumberInRange(PLANE_FIRE_MIN_TIME, PLANE_FIRE_MAX_TIME);
             }
         }
     }
@@ -1773,7 +1768,7 @@ void CPlane::DoPlaneGenerationAndRemoval()
                     if (GenPlane_Status == PGEN_NOPLANE)
                     {
                         if (CWeather::WeatherRegion != WEATHERREGION_DEFAULT &&
-                            CWeather::WeatherRegion != WEATHERREGION_DESERT && !CPopCycle::m_bCurrentZoneIsGangArea &&
+                            CWeather::WeatherRegion != WEATHERREGION_DESERT &&
                             CWeather::OldWeatherType != WEATHER_SANDSTORM_DESERT &&
                             CWeather::NewWeatherType != WEATHER_SANDSTORM_DESERT &&
                             CTimer::GetTimeInMilliseconds() > GenPlane_LastTimeGenerated + PLANE_GEN_BIG_PLANE_TIME &&
@@ -1829,7 +1824,7 @@ void CPlane::DoPlaneGenerationAndRemoval()
                     pHeli->SetMoveSpeed(CMaths::Cos(PlaneOrientation) * FlightSpeed,
                                         CMaths::Sin(PlaneOrientation) * FlightSpeed, 0.0f);
                     pHeli->m_nVehicleFlags.bNeverUseSmallerRemovalRange = true;
-                    pHeli->ExtendedRemovalRange = CAR_MAX_EXTENDED_REMOVAL_RANGE;
+                    pHeli->ExtendedRemovalRange = 180;  // 0x0031E9C0, as in the PS2 plane constructor.
                     pHeli->AutoPilot.CruiseSpeed = PLANE_GEN_HELI_CRUISE_SPEED;
                     pHeli->SetEngineOn(true);
 
@@ -1844,7 +1839,7 @@ void CPlane::DoPlaneGenerationAndRemoval()
                         {
                             pHeli->AutoPilot.Mission = CAutoPilot::MISSION_HELI_FOLLOW_ENTITY;
                             pHeli->AutoPilot.pTargetEntity = pVictimCar;
-                            REGREF(pVictimCar, &pHeli->AutoPilot.pTargetEntity);
+                            REGREF(pHeli->AutoPilot.pTargetEntity, &pHeli->AutoPilot.pTargetEntity);
                             pHeli->m_nHeliFlags.bUseSearchLightOnTarget = true;
                             pHeli->AutoPilot.bWarnTargetEntity = true;
                             pHeli->AutoPilot.bLeaveAfterAWhile = true;
@@ -1858,7 +1853,7 @@ void CPlane::DoPlaneGenerationAndRemoval()
                         {
                             pHeli->AutoPilot.Mission = CAutoPilot::MISSION_HELI_FOLLOW_ENTITY;
                             pHeli->AutoPilot.pTargetEntity = pVictimPed;
-                            REGREF(pVictimPed, &pHeli->AutoPilot.pTargetEntity);
+                            REGREF(pHeli->AutoPilot.pTargetEntity, &pHeli->AutoPilot.pTargetEntity);
                             pHeli->m_nHeliFlags.bUseSearchLightOnTarget = true;
                             pHeli->AutoPilot.bWarnTargetEntity = true;
                             pHeli->AutoPilot.bLeaveAfterAWhile = true;

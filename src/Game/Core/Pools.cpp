@@ -206,3 +206,6 @@ Int32 CPools::CheckBuildingAtomics()
 // The task and event pools' GetNoOfUsedSpaces (266fd0, 267170) are compiled for size: Metrowerks emits template
 // instances at the file's end, with the pragmas in force there
 #pragma optimize_for_size on
+
+// CEscalator::Update's free-space query calls this object-pool instantiation (0x2665C0).
+template class CPool<CObject, CCutsceneObject>;

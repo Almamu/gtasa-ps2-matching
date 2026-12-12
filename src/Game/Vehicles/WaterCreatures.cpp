@@ -43,6 +43,8 @@ WaterCreature_c::~WaterCreature_c()
 {
 }
 
+#pragma push
+#pragma inline_depth(6)  // Inline the vector math in creature spawning and movement.
 bool8 WaterCreature_c::Init(int32 id, CVector *pos, WaterCreature_c *pLeader, float waterLevel, float waterDepth)
 {
     if (CObject::nNoTempObjects >= MAX_TEMP_OBJECTS)
@@ -71,7 +73,6 @@ bool8 WaterCreature_c::Init(int32 id, CVector *pos, WaterCreature_c *pLeader, fl
         m_pObject->SetIsStatic(true);
         m_pObject->m_nFlags.bUnderwater = true;
         m_pObject->m_nPhysicalFlags.bDoGravity = false;
-        m_pObject->m_nFlags.bUsesCollision = false;
         m_pObject->ObjectCreatedBy = GAME_OBJECT;
 
         if (id == WC_JELLYFISH1 || id == WC_JELLYFISH2)
@@ -93,6 +94,7 @@ bool8 WaterCreature_c::Init(int32 id, CVector *pos, WaterCreature_c *pLeader, fl
             m_pObject->SetPosition(newPos);
             m_targetHeading = pLeader->m_pObject->GetHeading();
             m_speed = CGeneral::GetRandomNumberInRange(creatureInfo.minSpeed, pLeader->m_speed);
+            m_speedBurstMult = 0;
         }
         else
         {
@@ -100,9 +102,9 @@ bool8 WaterCreature_c::Init(int32 id, CVector *pos, WaterCreature_c *pLeader, fl
             m_pObject->SetPosition(*pos);
             m_targetHeading = CGeneral::GetRandomNumberInRange(-PI, PI);
             m_speed = CGeneral::GetRandomNumberInRange(creatureInfo.minSpeed, creatureInfo.maxSpeed);
+            m_speedBurstMult = 0;
         }
 
-        m_speedBurstMult = 0;
         m_processingCollision = true;
 
         m_pObject->SetHeading(m_targetHeading);
@@ -155,13 +157,14 @@ void WaterCreature_c::Update(float deltaTime)
         if (m_pLeader->m_speedBurstMult > 0)
             speed = m_pLeader->m_speedBurst;
 
+        const float catchUpDistance = dist - 2.0f;
         if (dist > 2.0f)
         {
-            speed = speed * (dist - 2.0f) * 1.1f;
+            speed *= 1.1f * catchUpDistance;
         }
 
         CVector pos = m_pObject->GetPosition();
-        float distToTravel = MIN(speed * deltaTime, MAX(dist - 0.01f, 0.0f));
+        float distToTravel = MIN(deltaTime * speed, MAX(dist - 0.01f, 0.0f));
         pos += m_pObject->GetForward() * distToTravel;
         m_pObject->SetPosition(pos);
 
@@ -252,10 +255,7 @@ void WaterCreature_c::Update(float deltaTime)
             m_speedBurstTime += (uint16)(deltaTime * 1000.0f);
             float burstRatio = 1.0f - m_speedBurstTime / (float)m_speedBurstLength;
             burstRatio = MAX(burstRatio, 0.0f);
-            // Android's `speed += speed * (...)` folds into speed * (x + 1); the original adds the increment as a value of its
-            // own, which the brackets (a paren node) and a named increment (`float speedInc = ...; speed += speedInc;`)
-            // give alike, with the same code
-            speed += (speed * (m_speedBurstMult * 0.1f) * burstRatio);
+            speed += speed * (burstRatio * (0.1f * m_speedBurstMult));
             if (m_speedBurstTime >= m_speedBurstLength)
                 m_speedBurstMult = 0;
             m_speedBurst = speed;
@@ -283,6 +283,7 @@ void WaterCreature_c::Update(float deltaTime)
     CWorld::Add(m_pObject);
 
     CVector vec = m_pObject->GetPosition() - TheCamera.GetPosition();
+    // TODO(#325): MagnitudeSqr uses the shared assembly for the retail accumulator sequence.
     float distToPlayerSqr = vec.MagnitudeSqr();
     if (distToPlayerSqr > WATER_CREATURE_REMOVE_DIST_SQR)
         g_waterCreatureMan.TryToExitGroup(this);
@@ -292,6 +293,7 @@ WaterCreatureManager_c::WaterCreatureManager_c()
 {
 }
 
+#pragma pop
 WaterCreatureManager_c::~WaterCreatureManager_c()
 {
 }

@@ -180,10 +180,13 @@ extern bool gPlayerPedVisible;
 
 RwBool Initialise3D(void *param)
 {
+    CMemoryMgr::PushMemId(21);
     if (RsRwInitialize(param))
     {
+        CMemoryMgr::PopMemId();
         return CGame::InitialiseRenderWare();
     }
+    CMemoryMgr::PopMemId();
     return FALSE;
 }
 

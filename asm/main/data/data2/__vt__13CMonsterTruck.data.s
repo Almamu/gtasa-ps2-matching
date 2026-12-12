@@ -65,7 +65,7 @@ dlabel __vt__13CMonsterTruck
     /* 55D01C 0065CE9C F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55D020 0065CEA0 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D024 0065CEA4 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
-    /* 55D028 0065CEA8 10661400 */ .word func_00146610
+    /* 55D028 0065CEA8 10661400 */ .word VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType
     /* 55D02C 0065CEAC 00BE1600 */ .word CanPedStepOutCar__8CVehicleCFb
     /* 55D030 0065CEB0 90BF1600 */ .word CanPedJumpOutCar__8CVehicleCFP4CPed
     /* 55D034 0065CEB4 E0A11500 */ .word GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle

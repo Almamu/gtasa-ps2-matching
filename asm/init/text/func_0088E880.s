@@ -118,7 +118,7 @@ glabel func_0088E880
     /* 109C 0088EA1C 2D300000 */   daddu     $a2, $zero, $zero
     /* 10A0 0088EA20 5C43060C */  jal        Initialise__4CPedFv
     /* 10A4 0088EA24 00000000 */   nop
-    /* 10A8 0088EA28 5CBD090C */  jal        func_0026F570
+    /* 10A8 0088EA28 5CBD090C */  jal        Init__9CRendererFv
     /* 10AC 0088EA2C 00000000 */   nop
     /* 10B0 0088EA30 8A00043C */  lui        $a0, %hi(D_008A1E30)
     /* 10B4 0088EA34 8A00053C */  lui        $a1, %hi(D_008A1E50)
@@ -222,9 +222,9 @@ glabel func_0088E880
     /* 123C 0088EBBC 00000000 */   nop
     /* 1240 0088EBC0 9056120C */  jal        Init__10CPedGroupsFv
     /* 1244 0088EBC4 00000000 */   nop
-    /* 1248 0088EBC8 EC790F0C */  jal        func_003DE7B0
+    /* 1248 0088EBC8 EC790F0C */  jal        Init__24CInformFriendsEventQueueFv
     /* 124C 0088EBCC 00000000 */   nop
-    /* 1250 0088EBD0 F87A0F0C */  jal        func_003DEBE0
+    /* 1250 0088EBD0 F87A0F0C */  jal        Init__22CInformGroupEventQueueFv
     /* 1254 0088EBD4 00000000 */   nop
     /* 1258 0088EBD8 2D200000 */  daddu      $a0, $zero, $zero
     /* 125C 0088EBDC 2D280000 */  daddu      $a1, $zero, $zero

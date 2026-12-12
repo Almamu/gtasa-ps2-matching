@@ -1333,10 +1333,8 @@ bool CTaskSimpleFight::FindTargetOnGround(CPed *pPed)
                 bPedOnGround = true;
             else if (((CPed *)m_pTargetEntity)->m_nPedFlags.bIsDucking)
             {
-                // the subtract first: libGTASA's row for it (1707) is two lines past the else if's (1705), and only this
-                // order gives bPedOnGround libGTASA's const 0 DIE under r15c (the store's dbg.value is then dropped)
-                fGroundRangeFwd -= FIGHT_GROUND_TARGET_FWD_MARGIN;
                 bPedOnGround = true;
+                fGroundRangeFwd -= FIGHT_GROUND_TARGET_FWD_MARGIN;
             }
 
             if (bPedOnGround)
@@ -1347,7 +1345,11 @@ bool CTaskSimpleFight::FindTargetOnGround(CPed *pPed)
                     ((CTaskSimpleFall *)pTaskSimplest)->GetAnim()->GetCurrentTime() <
                         ((CTaskSimpleFall *)pTaskSimplest)->GetAnim()->GetTotalTime())
                     return false;
+            }
 
+            if (bPedOnGround)
+            {
+                // TODO(#364): The ground range tests use CMaths::Abs(float)'s PS2 inline assembly.
                 if (CMaths::Abs(DotProduct(m_pTargetEntity->GetPosition() - pPed->GetPosition(),
                                            m_pTargetEntity->GetMatrix().GetForward())) < fGroundRangeFwd &&
                     CMaths::Abs(DotProduct(m_pTargetEntity->GetPosition() - pPed->GetPosition(),
@@ -1390,14 +1392,14 @@ bool CTaskSimpleFight::FindTargetOnGround(CPed *pPed)
                     fHeadingDiff = fHeading - pPed->GetCurrentHeading();
                     if (fHeadingDiff < -PI)
                         fHeadingDiff += TWOPI;
-                    else if (fHeadingDiff > PI)
+                    else if (!(fHeadingDiff <= PI))
                         fHeadingDiff -= TWOPI;
                     if (fHeadingDiff < 0.0f)
                         fHeadingDiff *= -1.0f;
 
                     if (fHeadingDiff < PI / 3.0f)
                     {
-                        if (pStoredPed == NULL || (pStoredPed->m_nHealth <= 0.0f && pTestPed->m_nHealth > 0.0) ||
+                        if (pStoredPed == NULL || (pStoredPed->m_nHealth <= 0.0f && !(pTestPed->m_nHealth <= 0.0f)) ||
                             fHeadingDiff < fStoredHeadingDiff)
                         {
                             pStoredPed = pTestPed;

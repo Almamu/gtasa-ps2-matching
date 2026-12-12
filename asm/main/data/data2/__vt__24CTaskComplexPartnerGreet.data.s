@@ -17,7 +17,7 @@ dlabel __vt__24CTaskComplexPartnerGreet
     /* 562DCC 00662C4C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562DD0 00662C50 C0F71900 */ .word MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
     /* 562DD4 00662C54 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
-    /* 562DD8 00662C58 808C4E00 */ .word func_004E8C80
+    /* 562DD8 00662C58 808C4E00 */ .word CreateNextSubTask__19CTaskComplexPartnerFP4CPed
     /* 562DDC 00662C5C 40A44E00 */ .word CreateFirstSubTask__24CTaskComplexPartnerGreetFP4CPed
     /* 562DE0 00662C60 A0974E00 */ .word ControlSubTask__19CTaskComplexPartnerFP4CPed
     /* 562DE4 00662C64 00A54E00 */ .word StreamRequiredAnims__24CTaskComplexPartnerGreetFv

@@ -3101,11 +3101,14 @@ void CCam::Process_Rocket(const CVector &ThisCamsTarget, float TargetOrientation
         if (fStickY < 0.0f)
             fSignY = -1.0f;
 
+        float fTimeStep = CTimer::GetTimeStep();
         float StickBetaOffset = 0.0571428575f * (FOV / CAM_LOOK_RATE_FOV) *
-                                (fSignX * (fStickX / 100.0f * fStickX / 100.0f)) * CTimer::GetTimeStep();
+                                (fSignX * (fStickX / 100.0f * fStickX / 100.0f));
+        StickBetaOffset *= fTimeStep;
         float StickAlphaOffset = 0.0714285746f * (FOV / CAM_LOOK_RATE_FOV) *
-                                 (fSignY * (fStickY / 150.0f * fStickY / 150.0f)) * CTimer::GetTimeStep();
+                                 (fSignY * (fStickY / 150.0f * fStickY / 150.0f));
         Beta += StickBetaOffset;
+        StickAlphaOffset *= fTimeStep;
         Alpha += StickAlphaOffset;
         ClipBeta();
 
@@ -3186,11 +3189,11 @@ void CCam::Process_Rocket(const CVector &ThisCamsTarget, float TargetOrientation
             }
             else
             {
+                gCrossHair[0].m_bLockedOn = false;
                 gCrossHair[0].m_red = 255;
                 gCrossHair[0].m_green = 255;
                 gCrossHair[0].m_blue = 255;
                 gCrossHair[0].clearTargetTimer = 0;
-                gCrossHair[0].m_bLockedOn = false;
             }
 
             pPlayerPedData->m_LastHSMissileTarget = pTargetEntity;
@@ -10792,7 +10795,9 @@ bool CCam::LookRight(bool bIsRight)
 
         CVector CarForward = CamTargetEntity->GetMatrix().GetForward();
         CarForward.Normalise();
-        float CarAngle = CGeneral::GetATanOfXY(CarForward.x, CarForward.y) + Offset * signForLeftRightSwitch;
+        float CarAngle = CGeneral::GetATanOfXY(CarForward.x, CarForward.y);
+        Offset *= signForLeftRightSwitch;
+        CarAngle += Offset;
 
         Source.x = TargetCoors.x + GroundDistance * CMaths::Cos(CarAngle);
         Source.y = TargetCoors.y + GroundDistance * CMaths::Sin(CarAngle);

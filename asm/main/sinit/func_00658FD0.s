@@ -22,9 +22,9 @@ glabel func_00658FD0
     /* 559174 00658FF4 1859150C */  jal        __construct_array
     /* 559178 00658FF8 06000824 */   addiu     $t0, $zero, 0x6
     /* 55917C 00658FFC 7000043C */  lui        $a0, %hi(ms_RadarTrace__6CRadar)
-    /* 559180 00659000 2700053C */  lui        $a1, %hi(func_0026F550)
+    /* 559180 00659000 2700053C */  lui        $a1, %hi(__ct__11sRadarTraceFv)
     /* 559184 00659004 00208424 */  addiu      $a0, $a0, %lo(ms_RadarTrace__6CRadar)
-    /* 559188 00659008 50F5A524 */  addiu      $a1, $a1, %lo(func_0026F550)
+    /* 559188 00659008 50F5A524 */  addiu      $a1, $a1, %lo(__ct__11sRadarTraceFv)
     /* 55918C 0065900C 2D300000 */  daddu      $a2, $zero, $zero
     /* 559190 00659010 28000724 */  addiu      $a3, $zero, 0x28
     /* 559194 00659014 1859150C */  jal        __construct_array

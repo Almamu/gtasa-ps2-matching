@@ -9,6 +9,7 @@
 #include "../Vehicles/handlingMgr.h"
 #include "../Core/Stats.h"
 
+// The PS2 array initializer at 0x00658210 uses out-of-line constructor and destructor copies.
 CWeaponInfo aWeaponInfo[NUM_WEAPON_INFOS];
 
 tAnimAimOffsets CWeaponInfo::ms_aWeaponAimOffsets[NUM_WEAPON_AIM_OFFSETS];

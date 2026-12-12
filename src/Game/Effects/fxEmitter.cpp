@@ -145,10 +145,21 @@ void RotateVecIntoVec(RwV3d *vecRes, RwV3d *vec, RwV3d *vecAlign)
 
 }
 
+// This PS2 rotation uses unsigned sine table indices (0x003CA518 and 0x003CA56C).
+static inline float FxSinTable(float angle)
+{
+    return CMaths::ms_SinTable[(UInt32)(angle * SIN_TABLE_SIZE / TWOPI) & (SIN_TABLE_SIZE - 1)];
+}
+
+static inline float FxCosTable(float angle)
+{
+    return CMaths::ms_SinTable[(UInt32)(angle * SIN_TABLE_SIZE / TWOPI + SIN_TABLE_SIZE / 4) & (SIN_TABLE_SIZE - 1)];
+}
+
 void RotateVecAboutVec(RwV3d *vecRes, RwV3d *vec, RwV3d *axis, float angle)
 {
-    float c = CMaths::CosTabel(angle);
-    float s = CMaths::SinTabel(angle);
+    float c = FxCosTable(angle);
+    float s = FxSinTable(angle);
     float t = 1.0f - c;
 
     float txx = t * axis->x * axis->x;

@@ -404,7 +404,7 @@ glabel func_003CC2D0
     /* 2CCA34 003CC8B4 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 2CCA38 003CC8B8 00008244 */  mtc1       $v0, $f0
     /* 2CCA3C 003CC8BC 7002A627 */  addiu      $a2, $sp, 0x270
-    /* 2CCA40 003CC8C0 34290F0C */  jal        func_003CA4D0
+    /* 2CCA40 003CC8C0 34290F0C */  jal        RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df
     /* 2CCA44 003CC8C4 02030246 */   mul.s     $f12, $f0, $f2
     /* 2CCA48 003CC8C8 7402A227 */  addiu      $v0, $sp, 0x274
     /* 2CCA4C 003CC8CC 000045C4 */  lwc1       $f5, 0x0($v0)
