@@ -402,7 +402,7 @@ CTask *CTaskManager::GetSimplestTask(CTask *pTask)
     return pSimplestTask;
 }
 
-// six levels deep, as SetNextSubTask above (left: one branch of the unrolled loops goes to a branch, 0x4627F0)
+// The PS2 inlines six recursive levels, as in SetNextSubTask.
 #pragma push
 #pragma inline_depth(6)
 void CTaskManager::ParentsControlChildren(CTask *pTask)
@@ -422,11 +422,9 @@ void CTaskManager::ParentsControlChildren(CTask *pTask)
         pOldSubTask->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_URGENT, NULL);
         pComplexTask->SetSubTask(pNewSubTask);
         AddSubTasks(pNewSubTask);
+        return;
     }
-    else
-    {
-        ParentsControlChildren(pComplexTask->GetSubTask());
-    }
+    ParentsControlChildren(pComplexTask->GetSubTask());
 }
 
 #pragma pop

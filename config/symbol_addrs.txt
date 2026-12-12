@@ -72,6 +72,10 @@ VolumetricClouds_Create__7CCloudsFP7CVector = 0x002F0640; // type:func
 // The PS2 vehicle renderer's carfx1 texture loader (invented name).
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
+// PS2 weather update and rain particle routines.
+Update__8CWeatherFv = 0x002BC5E0; // type:func
+AddRain__8CWeatherFv = 0x002BE050; // type:func
+
 // used by CClock
 m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4
 m_aCheatsActive__6CCheat = 0x0088D800; // bool8[92] (FASTWEATHER_CHEAT = 11 at 0x88D80B, MIDNIGHT 55, DUSK 56)
@@ -304,6 +308,5 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
-// PS2 weather update and rain particle routines.
-Update__8CWeatherFv = 0x002BC5E0; // type:func
-AddRain__8CWeatherFv = 0x002BE050; // type:func
+// The camera's roof query, called at 0x00222BD0.
+FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
