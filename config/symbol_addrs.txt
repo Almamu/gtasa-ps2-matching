@@ -99,6 +99,11 @@ __vt__25CEventDontJoinPlayerGroup = 0x0065BE10;
 __vt__19CEventNewGangMember = 0x0065BE60;
 __vt__35CEventLeaderQuitEnteringCarAsDriver = 0x00660390;
 
+// The water-creature initializer creates and positions its object before adding it to the world.
+Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
+// The water-creature update moves the object and refreshes its world membership.
+Update__15WaterCreature_cFf = 0x003B6F40; // type:func
+
 // CAnimBlendAssociation::Init's static-association overload (its code is found there alone; the generated name was
 // the reference overload's)
 Init__21CAnimBlendAssociationFR27CAnimBlendStaticAssociation = 0x0010A790;
@@ -193,8 +198,3 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
-
-// The water-creature initializer creates and positions its object before adding it to the world.
-Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
-// The water-creature update moves the object and refreshes its world membership.
-Update__15WaterCreature_cFf = 0x003B6F40; // type:func
