@@ -268,15 +268,55 @@ struct jpeg_comp_master
     boolean is_last_pass;
 };
 
+enum J_BUF_MODE
+{
+    JBUF_PASS_THRU,
+    JBUF_SAVE_SOURCE,
+    JBUF_CRANK_DEST,
+    JBUF_SAVE_AND_PASS,
+};
+
+struct jpeg_c_prep_controller
+{
+    void (*start_pass)(j_compress_ptr, J_BUF_MODE);
+    void (*pre_process_data)(j_compress_ptr, JSAMPARRAY, JDIMENSION *, JDIMENSION, JSAMPIMAGE, JDIMENSION *, JDIMENSION);
+};
+
+struct jpeg_color_converter
+{
+    void (*start_pass)(j_compress_ptr);
+    void (*color_convert)(j_compress_ptr, JSAMPARRAY, JSAMPIMAGE, JDIMENSION, int);
+};
+
+struct jpeg_c_main_controller
+{
+    void (*start_pass)(j_compress_ptr, J_BUF_MODE);
+    void (*process_data)(j_compress_ptr, JSAMPARRAY, JDIMENSION *, JDIMENSION);
+};
+
+struct jpeg_forward_dct
+{
+    void (*start_pass)(j_compress_ptr);
+};
+
+struct jpeg_entropy_encoder
+{
+    void (*start_pass)(j_compress_ptr, boolean);
+    boolean (*encode_mcu)(j_compress_ptr, JBLOCK **);
+    void (*finish_pass)(j_compress_ptr);
+};
+
 struct jpeg_c_coef_controller
 {
-    char pad0[4];
+    void (*start_pass)(j_compress_ptr, J_BUF_MODE);
     boolean (*compress_data)(j_compress_ptr cinfo, JSAMPIMAGE input_buf);
 };
 
 struct jpeg_marker_writer
 {
-    char pad0[0xc];
+    void (*write_file_header)(j_compress_ptr);
+    void (*write_frame_header)(j_compress_ptr);
+    void (*write_scan_header)(j_compress_ptr);
     void (*write_file_trailer)(j_compress_ptr cinfo);
 };
 
@@ -333,19 +373,27 @@ struct jpeg_compress_struct
     boolean write_Adobe_marker;
     char padcd[3];
     JDIMENSION next_scanline;
-    char padd4[4];
+    boolean progressive_mode;
+    char padd5[3];
     int max_h_samp_factor;
     int max_v_samp_factor;
     JDIMENSION total_iMCU_rows;
-    char pade4[0x58];
+    int comps_in_scan;
+    jpeg_component_info *cur_comp_info[4];
+    JDIMENSION MCUs_per_row;
+    JDIMENSION MCU_rows_in_scan;
+    int blocks_in_MCU;
+    int MCU_membership[10];
+    int Ss, Se, Ah, Al;
     jpeg_comp_master *master;
-    char pad140[4];
+    jpeg_c_main_controller *main;
     jpeg_c_prep_controller *prep;
     jpeg_c_coef_controller *coef;
     jpeg_marker_writer *marker;
     jpeg_color_converter *cconvert;
     jpeg_downsampler *downsample;
-    char pad158[8];
+    jpeg_forward_dct *fdct;
+    jpeg_entropy_encoder *entropy;
     jpeg_scan_info *script_space;
     char pad164[4];
 };
