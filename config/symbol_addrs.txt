@@ -127,6 +127,12 @@ SetCloseFarAlphaDist__14CGrassRendererFff = 0x0048C840; // type:func
 FlushTriPlantBuffer__14CGrassRendererFv = 0x0048C9B0; // type:func
 SetPlantAlphaDistances__Fff = 0x0048C9F0; // type:func (invented name)
 
+// The material and texture constructors called by the road-sign builder.
+RpMaterialCreate = 0x0037DFE8; // type:func
+CreateRoadsignTexture__18CCustomRoadsignMgrFPci = 0x004FB700; // type:func
+// The four-byte road-sign palette initializer precedes three zero words.
+D_00668568 = 0x00668568;
+
 // two zero words after TxdLoad.cpp's numberTextures (0x667C80, -1), which then fills its asm file
 D_00667C84 = 0x00667C84;
 
