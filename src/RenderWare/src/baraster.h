@@ -1,6 +1,9 @@
-#pragma once
+#ifndef BARASTER_H
+#define BARASTER_H
 
 #include <rwcore.h>
+
+#define rwRASTERCONTEXTSTACKSIZE 10
 
 typedef struct rwRasterGlobals rwRasterGlobals;
 
@@ -16,3 +19,5 @@ struct rwRasterGlobals
 void *_rwRasterClose(void *instance, RwInt32 offset, RwInt32 size);
 
 void *_rwRasterOpen(void *instance, RwInt32 offset, RwInt32 size);
+
+#endif /* BARASTER_H */
