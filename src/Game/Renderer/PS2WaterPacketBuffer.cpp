@@ -3,6 +3,7 @@
 #include "Game/Maths/Vector.h"
 #include "Game/Maths/Vector2D.h"
 #include "color.h"
+#include "PS2Im3D.h"
 
 // The water packet slots start at 0x10 and are 0x60 bytes each (0x003C5950).
 // The type, buffer, and function names are inferred from the PS2 callers.
@@ -172,4 +173,155 @@ RwBool PS2WaterInstance(PS2WaterInstanceData *pData, void **clusters)
     }
     D_0066C49C = packet;
     return TRUE;
+}
+
+union PS2WaterDmaPacket
+{
+    RwUInt128 qword;
+    RwUInt64 dword[2];
+    RwUInt32 word[4];
+    RwReal real[4];
+};
+
+extern RwUInt128 *D_0066C270;
+extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
+extern RwReal D_0066C488;
+extern RwReal D_00667D40, D_00667D44, D_00667D48, D_00667D4C;
+extern RwReal D_00667D50, D_00667D54, D_00667D58, D_00667D5C, D_00667D60, D_00667D64;
+extern RwV3d D_0083D3B0;
+
+// 0x003C5D70, name invented
+RwBool8 PS2WaterWriteSetupPacket()
+{
+    const RwBool8 available = func_0034E968(0, 7);
+    if (available)
+    {
+        PS2WaterDmaPacket packet;
+        const RwUInt32 dmaTagCnt = 1u << 28;
+        const RwUInt32 vifStCycl4 = (1u << 24) | (4u << 8) | 4;
+        const RwUInt32 vifUnpackV4_32 = 0x6Cu << 24;
+        const RwUInt32 vuConstantsAddress = 0x3C5;
+        packet.word[0] = dmaTagCnt | 5;
+        packet.word[1] = 0;
+        packet.word[2] = vifStCycl4;
+        packet.word[3] = vifUnpackV4_32 | (5u << 16) | vuConstantsAddress;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        packet.real[0] = D_00667D40;
+        packet.real[1] = D_00667D44;
+        packet.real[2] = D_00667D48;
+        packet.real[3] = D_00667D4C;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        const RwReal blendEndSq = D_00667D64;
+        const RwReal blendRangeSq = blendEndSq - D_0066C488;
+        packet.real[0] = blendEndSq / blendRangeSq;
+        packet.real[1] = -1.0f / blendRangeSq;
+        packet.real[2] = D_00667D50;
+        packet.real[3] = D_00667D54;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        packet.real[0] = D_00667D58;
+        packet.real[1] = D_00667D5C;
+        packet.real[2] = D_00667D60;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        packet.real[0] = D_0083D3B0.x;
+        packet.real[1] = D_0083D3B0.y;
+        packet.real[2] = D_0083D3B0.z;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        // The packed GIFtag lists ST, RGBAQ and XYZF2 for each of the triangle's three vertices.
+        const RwUInt32 gsST = 2;
+        const RwUInt32 gsRGBAQ = 1;
+        const RwUInt32 gsXYZF2 = 4;
+        const RwUInt32 vertexRegisters = gsST | (gsRGBAQ << 4) | (gsXYZF2 << 8);
+        const RwUInt32 packedRegistersLow = vertexRegisters | (vertexRegisters << 12) | (vertexRegisters << 24);
+        const RwUInt64 prim = 3 | (1u << 3) | (1u << 4) | (1u << 5) | (1u << 6);
+        const RwUInt64 packedRegisterCount = 9;
+        const RwUInt64 pre = 1;
+        // TODO(#692) Recover the original quadword GIFtag type and low-half assignment.
+        const RwUInt128 gifTag = (packedRegisterCount << 60) | (prim << 47) | (pre << 46);
+        packet.dword[1] = packedRegistersLow | (static_cast<RwUInt64>(gsXYZF2) << 32);
+        packet.dword[0] = gifTag;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+    }
+    return available;
+}
+
+extern RwMatrix *D_0066C490;
+extern RxPipeline *gImmediateMode3DAtomicPipeline;
+
+enum PS2WaterShape
+{
+    WATER_SHAPE_FLAT_TRIANGLE = 1,
+    WATER_SHAPE_DETAILED_TRIANGLE,
+    WATER_SHAPE_FLAT_RECTANGLE,
+    WATER_SHAPE_DETAILED_RECTANGLE
+};
+
+enum PS2WaterProgram
+{
+    WATER_FLAT_TRIANGLE_PROGRAM,
+    WATER_DETAILED_TRIANGLE_PROGRAM,
+    WATER_FLAT_RECTANGLE_PROGRAM,
+    WATER_DETAILED_RECTANGLE_PROGRAM
+};
+extern PS2WaterProgram D_00667D68;
+
+// 0x003C6720, name invented
+RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,
+    RwMatrix *pMatrix, PS2WaterShape shape)
+{
+    if (D_0066C490 == NULL)
+    {
+        D_0066C490 = RwMatrixCreate();
+        RwMatrixSetIdentity(D_0066C490);
+    }
+    if (pMatrix == NULL)
+        pMatrix = D_0066C490;
+
+    if (packets)
+    {
+        RwBool clip = func_0035AF60();
+        D_0066C49C = packets;
+        PS2Im3DPool *pPool = func_0036A358();
+        pPool->elements = (void *)D_0066C49C;
+        pPool->stride = sizeof(PS2WaterInstancePacket);
+        pPool->stash.ltm = pMatrix;
+        pPool->stash.flags = 0;
+        pPool->stash.pipeline = gImmediateMode3DAtomicPipeline;
+        pPool->stash.primType = rwPRIMTYPETRILIST;
+        pPool->stash.indices = NULL;
+        pPool->numElements = count;
+        pPool->stash.numIndices = count;
+        pPool->stash.numVerts = count;
+
+        switch (shape)
+        {
+        case WATER_SHAPE_DETAILED_TRIANGLE:
+            D_00667D68 = WATER_DETAILED_TRIANGLE_PROGRAM;
+            break;
+        case WATER_SHAPE_FLAT_TRIANGLE:
+            D_00667D68 = WATER_FLAT_TRIANGLE_PROGRAM;
+            break;
+        case WATER_SHAPE_DETAILED_RECTANGLE:
+            D_00667D68 = WATER_DETAILED_RECTANGLE_PROGRAM;
+            break;
+        case WATER_SHAPE_FLAT_RECTANGLE:
+            D_00667D68 = WATER_FLAT_RECTANGLE_PROGRAM;
+            break;
+        }
+        SetPipelineClippingEnabled(FALSE);
+        func_0036B7D8(gImmediateMode3DAtomicPipeline, &pPool->stash, TRUE);
+        SetPipelineClippingEnabled(clip);
+        return TRUE;
+    }
+    return FALSE;
 }

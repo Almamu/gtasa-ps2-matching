@@ -809,3 +809,67 @@ extern "C" void func_008A13B0(j_common_ptr cinfo)
         }
     }
 }
+
+// libjpeg jpeg_destroy. Existing overlay callers use this symbol directly.
+extern "C" void func_00895160(j_common_ptr cinfo)
+{
+    if (cinfo->mem)
+        cinfo->mem->self_destruct(cinfo);
+    cinfo->mem = NULL;
+    cinfo->global_state = 0;
+}
+
+extern "C" JQUANT_TBL *jpeg_alloc_quant_table(j_common_ptr cinfo)
+{
+    JQUANT_TBL *table = static_cast<JQUANT_TBL *>(cinfo->mem->alloc_small(cinfo, 0, sizeof(JQUANT_TBL)));
+    table->sent_table = FALSE;
+    return table;
+}
+
+extern "C" JHUFF_TBL *jpeg_alloc_huff_table(j_common_ptr cinfo)
+{
+    JHUFF_TBL *table = static_cast<JHUFF_TBL *>(cinfo->mem->alloc_small(cinfo, 0, sizeof(JHUFF_TBL)));
+    table->sent_table = FALSE;
+    return table;
+}
+
+extern "C" void jpeg_add_quant_table(j_compress_ptr cinfo, int tableIndex, const unsigned int *basicTable,
+                                     int scale, boolean forceBaseline)
+{
+    enum
+    {
+        CSTATE_START = 100,
+        JERR_BAD_STATE = 20,
+        JERR_DQT_INDEX = 31,
+    };
+
+    if (cinfo->global_state != CSTATE_START)
+    {
+        cinfo->err->msg_code = JERR_BAD_STATE;
+        cinfo->err->msg_parm.i[0] = cinfo->global_state;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    if (tableIndex < 0 || tableIndex >= NUM_QUANT_TBLS)
+    {
+        cinfo->err->msg_code = JERR_DQT_INDEX;
+        cinfo->err->msg_parm.i[0] = tableIndex;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+
+    JQUANT_TBL *&table = cinfo->quant_tbl_ptrs[tableIndex];
+    if (!table)
+        table = jpeg_alloc_quant_table(reinterpret_cast<j_common_ptr>(cinfo));
+
+    for (int i = 0; i < 64; ++i)
+    {
+        long value = ((long)basicTable[i] * scale + 50L) / 100L;
+        if (value <= 0)
+            value = 1;
+        if (value > 32767)
+            value = 32767;
+        if (forceBaseline && value > 255)
+            value = 255;
+        table->quantval[i] = (unsigned short)value;
+    }
+    table->sent_table = FALSE;
+}

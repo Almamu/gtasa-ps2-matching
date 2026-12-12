@@ -15,7 +15,7 @@ glabel func_003C5F20
     /* 2C60A4 003C5F24 2000BFFF */  sd         $ra, 0x20($sp)
     /* 2C60A8 003C5F28 1000B17F */  sq         $s1, 0x10($sp)
     /* 2C60AC 003C5F2C 2D888000 */  daddu      $s1, $a0, $zero
-    /* 2C60B0 003C5F30 5C170F0C */  jal        func_003C5D70
+    /* 2C60B0 003C5F30 5C170F0C */  jal        PS2WaterWriteSetupPacket__Fv
     /* 2C60B4 003C5F34 0000B07F */   sq        $s0, 0x0($sp)
     /* 2C60B8 003C5F38 40C887DF */  ld         $a3, %gp_rel(D_00667A30)($gp)
     /* 2C60BC 003C5F3C 0F001024 */  addiu      $s0, $zero, 0xF

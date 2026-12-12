@@ -37,7 +37,7 @@ glabel Reserve__20PS2WaterPacketBufferFi
   .L003C58E0:
     /* 2C5A60 003C58E0 2D288000 */  daddu      $a1, $a0, $zero
     /* 2C5A64 003C58E4 10000426 */  addiu      $a0, $s0, 0x10
-    /* 2C5A68 003C58E8 C8190F0C */  jal        func_003C6720
+    /* 2C5A68 003C58E8 C8190F0C */  jal        PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
     /* 2C5A6C 003C58EC 2D300000 */   daddu     $a2, $zero, $zero
     /* 2C5A70 003C58F0 15000010 */  b          .L003C5948
     /* 2C5A74 003C58F4 00000000 */   nop
@@ -45,7 +45,7 @@ glabel Reserve__20PS2WaterPacketBufferFi
     /* 2C5A78 003C58F8 2D288000 */  daddu      $a1, $a0, $zero
     /* 2C5A7C 003C58FC 10000426 */  addiu      $a0, $s0, 0x10
     /* 2C5A80 003C5900 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2C5A84 003C5904 C8190F0C */  jal        func_003C6720
+    /* 2C5A84 003C5904 C8190F0C */  jal        PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
     /* 2C5A88 003C5908 04000724 */   addiu     $a3, $zero, 0x4
     /* 2C5A8C 003C590C 0E000010 */  b          .L003C5948
     /* 2C5A90 003C5910 00000000 */   nop
@@ -53,7 +53,7 @@ glabel Reserve__20PS2WaterPacketBufferFi
   .L003C5918:
     /* 2C5A98 003C5918 2D288000 */  daddu      $a1, $a0, $zero
     /* 2C5A9C 003C591C 10000426 */  addiu      $a0, $s0, 0x10
-    /* 2C5AA0 003C5920 C8190F0C */  jal        func_003C6720
+    /* 2C5AA0 003C5920 C8190F0C */  jal        PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
     /* 2C5AA4 003C5924 2D300000 */   daddu     $a2, $zero, $zero
     /* 2C5AA8 003C5928 07000010 */  b          .L003C5948
     /* 2C5AAC 003C592C 00000000 */   nop
@@ -61,7 +61,7 @@ glabel Reserve__20PS2WaterPacketBufferFi
     /* 2C5AB0 003C5930 2D288000 */  daddu      $a1, $a0, $zero
     /* 2C5AB4 003C5934 10000426 */  addiu      $a0, $s0, 0x10
     /* 2C5AB8 003C5938 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2C5ABC 003C593C C8190F0C */  jal        func_003C6720
+    /* 2C5ABC 003C593C C8190F0C */  jal        PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
     /* 2C5AC0 003C5940 02000724 */   addiu     $a3, $zero, 0x2
     /* 2C5AC4 003C5944 00000000 */  nop
   .L003C5948:

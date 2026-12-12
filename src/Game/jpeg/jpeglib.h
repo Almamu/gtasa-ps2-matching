@@ -38,6 +38,7 @@ struct jpeg_common_struct;
 struct jpeg_memory_mgr;
 struct jpeg_component_info;
 struct jpeg_scan_info;
+struct jpeg_marker_struct;
 typedef jpeg_common_struct *j_common_ptr;
 
 struct jpeg_compress_struct;
@@ -185,7 +186,9 @@ struct jpeg_decompress_struct
     JDIMENSION output_height;
     char pad64[0x14];
     JDIMENSION output_scanline;
-    char pad7c[0x134];
+    char pad7c[0x90];
+    jpeg_marker_struct *marker_list;  // 0x10c, cleared by jpeg_abort at 0x00895138
+    char pad110[0xa0];
 };
 
 jpeg_error_mgr *jpeg_std_error(jpeg_error_mgr *err);
