@@ -248,7 +248,7 @@ bool CEventHandlerHistory::TakesPriorityOverCurrentEvent(const CEvent &newEvent)
         else
         {
             return newEvent.TakesPriorityOver(*m_pCurrentEventPassive) &&
-                   (!m_pStoredEventActive || newEvent.TakesPriorityOver(*m_pStoredEventActive));
+                   (m_pStoredEventActive == NULL || newEvent.TakesPriorityOver(*m_pStoredEventActive));
         }
     }
     else
@@ -386,92 +386,88 @@ void CEventHandler::HandleEvents()
             m_history.RecordAbortedTask(NULL);
             m_history.ClearAllEvents();
         }
+        return;
     }
-    else if (m_history.GetCurrentEvent() && !m_history.GetCurrentEvent()->CanBeInterruptedBySameEvent() &&
+
+    if (m_history.GetCurrentEvent() && !m_history.GetCurrentEvent()->CanBeInterruptedBySameEvent() &&
              m_history.GetCurrentEvent()->GetEventType() == pHighestPriorityEvent->GetEventType())
     {
         pPedIntelligence->RemoveEvent(pHighestPriorityEvent);
         pPedIntelligence->RemoveInvalidEvents(false);
         pPedIntelligence->ReorganiseEvents();
-        pHighestPriorityEvent = NULL;
         if (pTaskEventResponse == NULL)
         {
             m_history.RecordAbortedTask(NULL);
             m_history.ClearAllEvents();
         }
+        return;
     }
-    else
-    {
-        if (m_history.TakesPriorityOverCurrentEvent(*pHighestPriorityEvent))
-        {
-            bool bReadyForNewTask = true;
-            CTask *pTaskActive = pPedIntelligence->GetTaskActive();
-            // plain truth tests on the PS2 (no masking of the flag: 0x3EF020)
-            if (pTaskActive && !pTaskActive->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_URGENT, pHighestPriorityEvent))
-            {
-                bReadyForNewTask = false;
-            }
-            if (bReadyForNewTask)
-            {
-                pPedIntelligence->StopTimers(pHighestPriorityEvent);
-            }
 
-            // PC tests the response task first, where Android has `!aborted && !response`, then `aborted && !response`
-            if (pTaskEventResponse == NULL)
+    if (m_history.TakesPriorityOverCurrentEvent(*pHighestPriorityEvent))
+    {
+        bool bReadyForNewTask = true;
+        CTask *pTaskActive = pPedIntelligence->GetTaskActive();
+        // plain truth tests on the PS2 (no masking of the flag: 0x3EF020)
+        if (pTaskActive && !pTaskActive->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_URGENT, pHighestPriorityEvent))
+        {
+            bReadyForNewTask = false;
+        }
+        if (bReadyForNewTask)
+        {
+            pPedIntelligence->StopTimers(pHighestPriorityEvent);
+        }
+
+        if (pTaskEventResponse == NULL && pAbortedTaskEventResponse == NULL)
+        {
+            if (!bReadyForNewTask)
             {
-                if (pAbortedTaskEventResponse == NULL)
-                {
-                    if (bReadyForNewTask == false)
-                    {
-                        pHighestPriorityEvent->UnTick();
-                    }
-                    else
-                    {
-                        ComputeEventResponseTask(pHighestPriorityEvent, NULL);
-                        if (m_pTaskEventResponse)
-                        {
-                            m_history.RecordCurrentEvent(m_pPed, *pHighestPriorityEvent);
-                        }
-                        SetEventResponseTask(*pHighestPriorityEvent);
-                        pPedIntelligence->RemoveEvent(pHighestPriorityEvent);
-                    }
-                }
-                else
-                {
-                    ComputeEventResponseTask(pHighestPriorityEvent, pAbortedTaskEventResponse);
-                    m_history.RecordAbortedTask(NULL);
-                    if (m_pTaskEventResponse)
-                    {
-                        m_history.RecordCurrentEvent(m_pPed, *pHighestPriorityEvent);
-                    }
-                    SetEventResponseTask(*pHighestPriorityEvent);
-                    pPedIntelligence->RemoveEvent(pHighestPriorityEvent);
-                }
+                pHighestPriorityEvent->UnTick();
             }
             else
             {
-                if (bReadyForNewTask)
+                ComputeEventResponseTask(pHighestPriorityEvent, pAbortedTaskEventResponse);
+                if (m_pTaskEventResponse)
                 {
-                    ComputeEventResponseTask(pHighestPriorityEvent, pAbortedTaskEventResponse);
-                    m_history.RecordAbortedTask(NULL);
-                    if (m_pTaskEventResponse)
-                    {
-                        m_history.RecordCurrentEvent(m_pPed, *pHighestPriorityEvent);
-                    }
-                    SetEventResponseTask(*pHighestPriorityEvent);
-                    pPedIntelligence->RemoveEvent(pHighestPriorityEvent);
+                    m_history.RecordCurrentEvent(m_pPed, *pHighestPriorityEvent);
                 }
-                else
-                {
-                    pHighestPriorityEvent->UnTick();
-                    pTaskActive->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_LEISURE, pHighestPriorityEvent);
-                    m_history.RecordAbortedTask(pTaskEventResponse);
-                }
+                SetEventResponseTask(*pHighestPriorityEvent);
+                pPedIntelligence->RemoveEvent(pHighestPriorityEvent);
             }
         }
-        pPedIntelligence->RemoveInvalidEvents(false);
-        pPedIntelligence->ReorganiseEvents();
+        else if (pTaskEventResponse == NULL && pAbortedTaskEventResponse != NULL)
+        {
+            ComputeEventResponseTask(pHighestPriorityEvent, pAbortedTaskEventResponse);
+            m_history.RecordAbortedTask(NULL);
+            if (m_pTaskEventResponse)
+            {
+                m_history.RecordCurrentEvent(m_pPed, *pHighestPriorityEvent);
+            }
+            SetEventResponseTask(*pHighestPriorityEvent);
+            pPedIntelligence->RemoveEvent(pHighestPriorityEvent);
+        }
+        else
+        {
+            if (bReadyForNewTask)
+            {
+                ComputeEventResponseTask(pHighestPriorityEvent, pAbortedTaskEventResponse);
+                m_history.RecordAbortedTask(NULL);
+                if (m_pTaskEventResponse)
+                {
+                    m_history.RecordCurrentEvent(m_pPed, *pHighestPriorityEvent);
+                }
+                SetEventResponseTask(*pHighestPriorityEvent);
+                pPedIntelligence->RemoveEvent(pHighestPriorityEvent);
+            }
+            else
+            {
+                pHighestPriorityEvent->UnTick();
+                pTaskActive->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_LEISURE, pHighestPriorityEvent);
+                m_history.RecordAbortedTask(pTaskEventResponse);
+            }
+        }
     }
+    pPedIntelligence->RemoveInvalidEvents(false);
+    pPedIntelligence->ReorganiseEvents();
 }
 
 CTask *CEventHandler::ComputeEventResponseTask(const CPed &ped, const CEvent &rEvent)

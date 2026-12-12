@@ -700,7 +700,7 @@ glabel FireTruckControl__11CAutomobileFP5CFire
     /* 2040EC 00303F6C 0801A5E7 */  swc1       $f5, 0x108($sp)
     /* 2040F0 00303F70 1001A4E7 */  swc1       $f4, 0x110($sp)
     /* 2040F4 00303F74 1401A2E7 */  swc1       $f2, 0x114($sp)
-    /* 2040F8 00303F78 940C0C0C */  jal        func_00303250
+    /* 2040F8 00303F78 940C0C0C */  jal        UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector
     /* 2040FC 00303F7C 1801A0E7 */   swc1      $f0, 0x118($sp)
   .L00303F80:
     /* 204100 00303F80 4000BFDF */  ld         $ra, 0x40($sp)
