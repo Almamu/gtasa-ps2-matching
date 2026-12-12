@@ -10,8 +10,7 @@ CProjectile::CProjectile(int32 nModelIndex)
     m_fTurnMass = 1.0f;
     m_fAirResistance = 0.99999f;
     m_fElasticity = 0.75f;
-    // 0.0008f is one bit off: the original's constant is a quotient
-    m_fBuoyancyConstant = 0.8f / 1000.0f;
+    m_fBuoyancyConstant = 0.1f * (0.008f * m_fMass);
 
     m_nFlags.bTunnelTransition = true;
 
