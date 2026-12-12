@@ -3703,6 +3703,7 @@ RwFrameRegisterPlugin = 0x0033FD00; // type:func
 _rwFrameCloneAndLinkClones = 0x0033FD78; // type:func
 RwRasterCreate = 0x00342E90; // type:func
 RwRasterDestroy = 0x00342F90; // type:func
+RwRasterPopContext = 0x00343238; // type:func
 RwRasterLock = 0x003433E0; // type:func
 RwRasterUnlock = 0x00343420; // type:func
 func_003441E8 = 0x003441E8; // type:func

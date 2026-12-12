@@ -262,3 +262,17 @@ RwUInt8 *RwRasterLockPalette(RwRaster *raster, RwInt32 lockMode)
 
     return NULL;
 }
+
+RwRaster *RwRasterPopContext(void)
+{
+    rwRasterGlobals *globals = RWPLUGINOFFSET(rwRasterGlobals, RwEngineInstance, rasterModule.globalsOffset);
+    RwInt32 top = globals->rasterSP--;
+    RwRaster *raster = globals->rasterStack[top];
+
+    if (!RWSRCGLOBAL(stdFunc[rwSTANDARDSETRASTERCONTEXT])(NULL, globals->rasterStack[globals->rasterSP], 0))
+    {
+        raster = NULL;
+    }
+
+    return raster;
+}
