@@ -6512,6 +6512,7 @@ CreateSubTask__25CTaskComplexPolicePursuitCFiP4CPed = 0x0046D230; // type:func
 __ct__24CTaskComplexKillCriminalFP4CPedb = 0x0046D410; // type:func
 __dt__24CTaskComplexKillCriminalFv = 0x0046D4E0; // type:func
 MakeAbortable__24CTaskComplexKillCriminalFP4CPediPC6CEvent = 0x0046D670; // type:func
+CreateFirstSubTask__24CTaskComplexKillCriminalFP4CPed = 0x0046D950; // type:func
 CreateNextSubTask__24CTaskComplexKillCriminalFP4CPed = 0x0046E0D0; // type:func
 ControlSubTask__24CTaskComplexKillCriminalFP4CPed = 0x0046E7C0; // type:func
 CreateSubTask__24CTaskComplexKillCriminalCFiP4CPedb = 0x0046FBD0; // type:func
