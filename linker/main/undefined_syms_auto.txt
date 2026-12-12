@@ -72,6 +72,7 @@ D_0066A23E = 0x66A23E;
 D_0066A242 = 0x66A242;
 D_0066A246 = 0x66A246;
 D_0066A5D2 = 0x66A5D2;
+D_0066BF48 = 0x66BF48;
 D_893C98 = 0x893C98;
 ms_pCutsceneObjects__12CCutsceneMgr = 0x893CB0;
 ms_aUncompressedCutsceneAnims__12CCutsceneMgr = 0x894ED0;
