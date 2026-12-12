@@ -16,6 +16,7 @@ matched:
 - Render__17CVehicleRecordingFv
 - RequestRecordingFile__17CVehicleRecordingFi
 - RestoreInfoForCar__17CVehicleRecordingFP8CVehicleP22CVehicleStateEachFrameb
+- SaveOrRetrieveDataForThisFrame__17CVehicleRecordingFv
 - SetPlaybackSpeed__17CVehicleRecordingFP8CVehiclef
 - SetRecordingToPointClosestToCoors__17CVehicleRecordingFi7CVector
 - ShutDown__17CVehicleRecordingFv

@@ -1445,6 +1445,7 @@ PausePlaybackRecordedCar__17CVehicleRecordingFP8CVehicle = 0x001F0780; // type:f
 UnpausePlaybackRecordedCar__17CVehicleRecordingFP8CVehicle = 0x001F07F0; // type:func
 ChangeCarPlaybackToUseAI__17CVehicleRecordingFP8CVehicle = 0x001F0860; // type:func
 SkipToEndAndStopPlaybackRecordedCar__17CVehicleRecordingFP8CVehicle = 0x001F0A50; // type:func
+SaveOrRetrieveDataForThisFrame__17CVehicleRecordingFv = 0x001F0BF0; // type:func
 RestoreInfoForCar__17CVehicleRecordingFP8CVehicleP22CVehicleStateEachFrameb = 0x001F11E0; // type:func
 InterpolateInfoForCar__17CVehicleRecordingFP8CVehicleP22CVehicleStateEachFramef = 0x001F1490; // type:func
 SkipForwardInRecording__17CVehicleRecordingFP8CVehiclef = 0x001F17E0; // type:func
