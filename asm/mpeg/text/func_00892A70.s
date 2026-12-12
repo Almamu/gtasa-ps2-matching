@@ -61,7 +61,7 @@ glabel func_00892A70
     /* 51A0 00892B20 01000524 */   addiu     $a1, $zero, 0x1
     /* 51A4 00892B24 FAFF4014 */  bnez       $v0, .L00892B10
     /* 51A8 00892B28 2D200002 */   daddu     $a0, $s0, $zero
-    /* 51AC 00892B2C 024C220C */  jal        func_00893008
+    /* 51AC 00892B2C 024C220C */  jal        _extensionAndUserData
     /* 51B0 00892B30 2D200002 */   daddu     $a0, $s0, $zero
     /* 51B4 00892B34 6001038E */  lw         $v1, 0x160($s0)
     /* 51B8 00892B38 2D280000 */  daddu      $a1, $zero, $zero
