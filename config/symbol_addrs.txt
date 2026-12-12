@@ -102,6 +102,9 @@ PreRender__8CTrailerFv = 0x003D9D60; // type:func
 D_00685940 = 0x00685940;
 D_0086A930 = 0x0086A930;
 
+// Occlusion.cpp's outline containment test.
+OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder = 0x003B1B90; // type:func
+
 // event vtables placed by their slots (every slot whose function's address is known holds it; the getters return
 // the event's type), one place each
 __vt__13CEventSeenCop = 0x0065DF00;
