@@ -73,7 +73,6 @@ extern RwBool RpMaterialUVAnimExists(const RpMaterial *material);
 
 static void *UVAnimOpen(void *instance, RwInt32 offset, RwInt32 size);
 static void *UVAnimClose(void *instance, RwInt32 offset, RwInt32 size);
-static void *UVAnimConstructor(void *object, RwInt32 offset, RwInt32 size);
 static void *UVAnimDestructor(void *object, RwInt32 offset, RwInt32 size);
 static void *UVAnimCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
 static RwStream *UVAnimRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
@@ -81,25 +80,6 @@ static RwStream *UVAnimRead(RwStream *stream, RwInt32 binaryLength, void *object
 static RwStream *UVAnimWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
                              RwInt32 sizeInObject);
 static RwInt32 UVAnimSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
-
-RwBool RpUVAnimPluginAttach(void)
-{
-    RwInt32 success;
-
-    success = RwEngineRegisterPlugin(0, rwID_UVANIMPLUGIN, UVAnimOpen, UVAnimClose);
-    if (success < 0)
-        return FALSE;
-
-    RpUVAnimMaterialGlobals.engineOffset = RpMaterialRegisterPlugin(
-        sizeof(RpUVAnimMaterialExtension), rwID_UVANIMPLUGIN, UVAnimConstructor, UVAnimDestructor, UVAnimCopy);
-
-    success = RpMaterialRegisterPluginStream(rwID_UVANIMPLUGIN, UVAnimRead, UVAnimWrite, UVAnimSize);
-
-    if (success < 0 || RpUVAnimMaterialGlobals.engineOffset < 0)
-        return FALSE;
-
-    return TRUE;
-}
 
 static void *UVAnimOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -139,13 +119,6 @@ void RpUVAnimSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPreal
 {
     _rpUVAnimCustomDataFreeListBlockSize = blockSize;
     _rpUVAnimCustomDataFreeListPreallocBlocks = numBlocksToPrealloc;
-}
-
-static void *UVAnimConstructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    memset(MATERIALUVANIMEXTFROMMATERIAL(object), 0, sizeof(RpUVAnimMaterialExtension));
-
-    return object;
 }
 
 static void *UVAnimDestructor(void *object, RwInt32 offset, RwInt32 size)

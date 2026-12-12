@@ -9,6 +9,7 @@ typedef RtAnimInterpolator RpUVAnimInterpolator;
 
 enum
 {
+    rwID_UVANIMPLUGIN = 0x135,
     RP_UVANIM_APPLIEDCHANNELS = 2,
     RP_UVANIM_MAXSLOTS = 8,
     RP_UVANIM_MAXNAME = 32
