@@ -16,6 +16,10 @@ exit = 0x0054BAD0; // type:func
 // The cover check at 0x0040DDBC calls this helper.
 DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; // type:func
 
+// The cover and scripted-task array initializers call these element lifetime functions.
+__ct__11CCoverPointFv = 0x0050DC20; // type:func
+__dt__26CPedScriptedTaskRecordDataFv = 0x0048E480; // type:func
+
 _fbss = 0x0066B280;
 _end = 0x008A5200; // absolute:True
 _args = 0x0066CEC0;
@@ -26,6 +30,9 @@ _overlay_load = 0x0088D980; // absolute:True
 // fdlibm (libm): 24-bit chunks of 2/pi for __ieee754_rem_pio2; some look like addresses by chance
 two_over_pi = 0x00653620; // size:0x108 can_reference:False
 
+// Projectile info startup constructs the gaProjectileInfo array.
+__ct__15CProjectileInfoFv = 0x00132D00; // type:func
+
 // Moving-things shutdown and pre-cloud rendering tail calls.
 Shutdown__13CMovingThingsFv = 0x002E0E30; // type:func
 Render_BeforeClouds__13CMovingThingsFv = 0x002E0E70; // type:func
@@ -33,6 +40,12 @@ Render_BeforeClouds__13CMovingThingsFv = 0x002E0E70; // type:func
 
 // PS2 collision step count for objects.
 SpecialEntityCalcCollisionSteps__7CObjectFRbRb = 0x001B33F0; // type:func
+
+// CPlantMgr startup constructs its collision cache and local triangle arrays.
+__dt__17CPlantColEntEntryFv = 0x0048B950; // type:func
+__ct__17CPlantColEntEntryFv = 0x0048B9A0; // type:func
+__dt__12CPlantLocTriFv = 0x0048B9B0; // type:func
+__ct__12CPlantLocTriFv = 0x0048BA00; // type:func
 
 // endless loop of nops whose address is put in a thread creation struct: the idle thread. spimdisasm merges it
 // into the function before, as nothing calls it
@@ -43,6 +56,9 @@ RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc = 0x0011E550; // typ
 // The player update dispatches the vehicle crosshair at 0x00265400.
 Update__16CPlayerCrossHairFiP4CPad = 0x00265400; // type:func
 Render__16CPlayerCrossHairFi = 0x00265840; // type:func
+
+// Init1 calls the reference-list initializer at 0x0088E6F0.
+Init__11CReferencesFv = 0x002EB850; // type:func
 
 // CClock (src/Game/Core/Clock.cpp)
 Initialise__6CClockFUi = 0x0022CCC0; // type:func
@@ -157,6 +173,11 @@ ProcessControl__9CQuadBikeFv = 0x003D7C50; // type:func
 // Quad-bike steering AI uses the rider's lean and the pad to apply turn force.
 ProcessAI__9CQuadBikeFRUi = 0x003D8120; // type:func
 
+// The boat vtable names these overrides at 0x0065B97C, 0x0065B980, and 0x0065B960.
+PreRender__5CBoatFv = 0x0015F1F0; // type:func
+Render__5CBoatFv = 0x0015F930; // type:func
+ProcessControl__5CBoatFv = 0x001604E0; // type:func
+
 // its asm file
 D_00663DB0 = 0x00663DB0;
 
@@ -172,6 +193,13 @@ PreRender__8CTrailerFv = 0x003D9D60; // type:func
 // end where their asm files do
 D_00685940 = 0x00685940;
 D_0086A930 = 0x0086A930;
+// PS2 sprite-buffer submitters, named from their position, shape, colour and UV inputs.
+AddPS2Sprite__FRC5RwV3dffUcUcUcUsUci = 0x003C4350; // type:func (invented name)
+AddPS2SpriteRotated__FRC5RwV3dfffUcUcUcUsUci = 0x003C4490; // type:func (invented name)
+AddPS2ScreenSprite__FffffRC6RwRGBAUsUc = 0x003C45F0; // type:func (invented name)
+AddPS2ScreenSpriteUV__FffffRC6RwRGBAUsRC11RwTexCoordsRC11RwTexCoordsUc = 0x003C4700; // type:func (invented name)
+AddPS2SpriteCorners__FRC5RwV3dRC5RwV3dRC5RwV3dRC5RwV2dPCfRC6RwRGBAii = 0x003C4880; // type:func (invented name)
+
 
 // PS2 sprite batch operations used by both triangle submission routines (names invented).
 AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb = 0x003C4CB0; // type:func
@@ -185,6 +213,12 @@ Commit__15PS2SpriteBufferFii = 0x003C51D0; // type:func
 
 // PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
 AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
+
+// The PS2 sprite-buffer draw and instancing routines.
+PS2SpriteInstance__FP17PS2SpriteMeshDataPPv = 0x0058D790; // type:func (invented name)
+PS2SpriteCornersInstance__FP17PS2SpriteMeshDataPPv = 0x0058CB10; // type:func (invented name)
+PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag = 0x0058E270; // type:func (invented name)
+PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi = 0x0058D690; // type:func (invented name)
 
 // Occluder arrays' constructors, identified from the static initializer at 0x0065A090.
 __ct__9CVuVectorFv = 0x003B6910; // type:func
@@ -271,6 +305,9 @@ __vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans = 0x00661F20;
 
 // The script parking-node query calls this helper with ThePaths at 0x005035F0.
 FindParkingNodeInArea__9CPathFindFffffff = 0x001EFBB0; // type:func
+// The Init overlay calls these empty methods during path setup (0x0088E8E4 and 0x0088E840).
+PreparePathData__9CPathFindFv = 0x001E5370; // type:func
+AllocatePathFindInfoMem__9CPathFindFv = 0x001EA6A0; // type:func
 
 // Sector queries used by the quadtree traversal and insertion routines.
 FindSector__13CQuadTreeNodeFRC9CVector2D = 0x004DA9D0; // type:func
@@ -421,6 +458,9 @@ __ct__5CBirdFv = 0x004BB060; // type:func
 
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
+// CRopes::aRopes array constructor callback at 0x0065A050.
+__ct__5CRopeFv = 0x003AEFE0; // type:func
+
 // The procedural object pool constructs 512 EntityItem_c entries at 0x0065AC74.
 __dt__12EntityItem_cFv = 0x005115C0; // type:func
 __ct__12EntityItem_cFv = 0x00511620; // type:func

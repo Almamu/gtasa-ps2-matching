@@ -46,6 +46,7 @@ public:
     RwFrame *SetLightProperties(float azimuth, float elevation, bool updateCamera);
     RwTexture *GetShadowRwTexture();
     CutsceneShadowCamera *GetShadowCamera(int camera);
+    const RwSphere &GetWorldBounds() const { return m_worldBounds; }
     void UpdateShadow();  // 0x00892220, name invented
     RwTexture *Update();
     void DrawBorderAroundTexture(const RwRGBA &color);

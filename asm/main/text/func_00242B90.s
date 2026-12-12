@@ -54,7 +54,7 @@ glabel func_00242B90
     /* 142DB4 00242C34 74E7070C */  jal        Process__11CTheScriptsFv
     /* 142DB8 00242C38 00000000 */   nop
     /* 142DBC 00242C3C 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 142DC0 00242C40 E071080C */  jal        func_0021C780
+    /* 142DC0 00242C40 E071080C */  jal        Process__7CCameraFv
     /* 142DC4 00242C44 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L00242C48:
     /* 142DC8 00242C48 8900053C */  lui        $a1, %hi(_overlay_load)

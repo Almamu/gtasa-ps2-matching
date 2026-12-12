@@ -1,0 +1,6 @@
+src: src/Game/Renderer/SpritePipelinePS2.cpp
+matched:
+- PS2SpriteCornersInstance__FP17PS2SpriteMeshDataPPv
+- PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi
+- PS2SpriteInstance__FP17PS2SpriteMeshDataPPv
+- PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag

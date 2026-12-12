@@ -204,10 +204,8 @@ void CBoat::PreRender()
     while (m_fPropellerAngle > TWOPI)
         m_fPropellerAngle -= TWOPI;
 
-    // Android counts up to 10 in steps of 2, and the original tests for 8 and moves 10, 11 and -1.0f in as constants,
-    // which cl 13 only gives from source that assigns them after a test for 8 (it doesn't peel the loop). libGTASA can't
-    // say otherwise, as clang unrolled the loop
-    while (true)
+    // Advance to the second propeller, then end at component zero (0x0015F460).
+    while (nCompStatic != 0)
     {
         if (m_aBoatNodes[nCompStatic])
         {
@@ -229,19 +227,18 @@ void CBoat::PreRender()
                 SetComponentAtomicAlpha(pRotorAtomic, MAX(0, 150 - nPropAlpha));
         }
 
-        if (nCompStatic != BOAT_STATIC_PROP)
-            break;
-
-        nCompStatic = BOAT_STATIC_PROP2;
-        nCompMoving = BOAT_MOVING_PROP2;
-        fRotationDirn = -1.0f;
+        if (nCompStatic == BOAT_STATIC_PROP)
+        {
+            nCompStatic = BOAT_STATIC_PROP2;
+            nCompMoving = BOAT_MOVING_PROP2;
+            fRotationDirn = -1.0f;
+        }
+        else
+            nCompStatic = 0;
     }
 
-    // A switch with one case, as libGTASA's row 415 shows: the compare at the keyword (:2) with no load in the main
-    // file (GetModelIndex inlined); an `if` puts the compare at the condition's start
-    switch (GetModelIndex())
+    if (GetModelIndex() == MODEL_MARQUIS)
     {
-    case MODEL_MARQUIS:
         if (m_aBoatNodes[BOAT_FLAP_LEFT])
         {
             matrix.Attach(RwFrameGetMatrix(m_aBoatNodes[BOAT_FLAP_LEFT]), false);
@@ -256,7 +253,6 @@ void CBoat::PreRender()
             matrix.Translate(posn);
             matrix.UpdateRW();
         }
-        break;
     }
 
     if (GetModelIndex() == MODEL_PREDATOR || GetModelIndex() == MODEL_REEFER || GetModelIndex() == MODEL_TROPIC)
@@ -273,14 +269,16 @@ void CBoat::PreRender()
     m_vecOldMoveSpeed = m_vecMoveSpeed + m_vecMoveFriction;
     m_vecOldTurnSpeed = m_vecTurnSpeed + m_vecTurnFriction;
 
+    // TODO(#325): Magnitude uses the shared PS2 accumulator and square-root sequence.
     float fVelMag = m_vecMoveSpeed.Magnitude();
 
     for (int32 i = 0; i < 2; i++)
     {
         RwV3d propPos;
-        RwMatrix *pParentMat = GetRwMatrix();
+        // The FX use a local copy with the propeller position (0x0015F710).
+        CMatrix propMatrix;
 
-        if (m_fxSysProp[i] == NULL && pParentMat)
+        if (m_fxSysProp[i] == NULL)
         {
             if (m_aBoatNodes[i * 2 + BOAT_STATIC_PROP])
             {
@@ -288,12 +286,12 @@ void CBoat::PreRender()
 
                 propPos = RwFrameGetLTM(m_aBoatNodes[i * 2 + BOAT_STATIC_PROP])->pos;
 
-                pParentMat->pos.x = propPos.x;
-                pParentMat->pos.y = propPos.y;
-                pParentMat->pos.z = propPos.z;
-                RwMatrixUpdate(pParentMat);
+                propMatrix = GetMatrix();
+                propMatrix.tx = propPos.x;
+                propMatrix.ty = propPos.y;
+                propMatrix.tz = propPos.z;
 
-                m_fxSysProp[i] = g_fxMan.CreateFxSystem("boat_prop", &offset, pParentMat, false);
+                m_fxSysProp[i] = g_fxMan.CreateFxSystem("boat_prop", &offset, (RwMatrix *)&propMatrix, false);
                 if (m_fxSysProp[i])
                 {
                     m_fxSysProp[i]->Play();
@@ -317,13 +315,13 @@ void CBoat::PreRender()
 
                 propPos = RwFrameGetLTM(m_aBoatNodes[i * 2 + BOAT_STATIC_PROP])->pos;
 
-                pParentMat->pos.x = propPos.x;
-                pParentMat->pos.y = propPos.y;
-                pParentMat->pos.z = propPos.z;
-                RwMatrixUpdate(pParentMat);
+                propMatrix = GetMatrix();
+                propMatrix.tx = propPos.x;
+                propMatrix.ty = propPos.y;
+                propMatrix.tz = propPos.z;
 
-                m_fxSysProp[i]->SetMatrix(pParentMat);
-                m_fxSysProp[i]->SetConstTime(true, CMaths::Min(1.0f, 2.0f * fVelMag));
+                m_fxSysProp[i]->SetMatrix((RwMatrix *)&propMatrix);
+                m_fxSysProp[i]->SetConstTime(true, MIN(1.0f, 2.0f * fVelMag));
             }
         }
     }
@@ -361,7 +359,7 @@ void CBoat::ProcessControl()
     if (m_nPhysicalFlags.bRenderScorched)
     {
         if (m_fBuoyancyConstant > m_fMass * PHYSICAL_GRAVITY * 100.0f / 125.0f)
-            m_fBuoyancyConstant += m_fMass * -0.001f * PHYSICAL_GRAVITY;
+            m_fBuoyancyConstant -= 0.001f * m_fMass * PHYSICAL_GRAVITY;
     }
 
     if (FindPlayerPed()->GetWantedLevel() > 0)
@@ -438,6 +436,7 @@ void CBoat::ProcessControl()
         SetGasPedal(0.0f);
 
         CVector vecTemp = GetPosition() - FindPlayerCentreOfWorld_NoSniperShift(0);
+        // TODO(#325): Magnitude uses the shared PS2 accumulator and square-root sequence.
         if (vecTemp.Magnitude() > SECOND_LOD_DISTANCE)
         {
             m_vecMoveSpeed = CVector(0.0f, 0.0f, 0.0f);
@@ -467,7 +466,7 @@ void CBoat::ProcessControl()
             fDesEngineSpeed = CPlane::PLANE_STD_PROP_SPEED +
                               m_fGasPedal * (CPlane::PLANE_STD_PROP_SPEED - CPlane::PLANE_MIN_PROP_SPEED);
 
-        m_fEngineSpeed += (fDesEngineSpeed - m_fEngineSpeed) * CTimer::GetTimeStep() * fRateOfChange;
+        m_fEngineSpeed += fRateOfChange * (fDesEngineSpeed - m_fEngineSpeed) * CTimer::GetTimeStep();
     }
     else if (m_fEngineSpeed > 0.0f)
     {
@@ -513,17 +512,25 @@ void CBoat::ProcessControl()
             ABS(GetPosition().y - TheCamera.GetPosition().y) < BOAT_DAMAGE_FX_RANGE)
         {
             CVector DamagePosition;
+            // TODO(#564): Retail computes these smoke values without using them in the fire FX call (0x00160E94).
+            const float speedSqr = m_vecMoveSpeed.MagnitudeSqr();
+            CVector smokeVelocity(0.8f * m_vecMoveSpeed.x, 0.8f * m_vecMoveSpeed.y, 0.8f * m_vecMoveSpeed.z);
 
             switch (m_nModelIndex)
             {
             case MODEL_SPEEDER:
                 DamagePosition = CVector(0.4f, -2.4f, 0.8f);
+                smokeVelocity += 0.05f * GetMatrix().GetRight();
+                smokeVelocity.z += 0.2f * m_vecMoveSpeed.z;
                 break;
             case MODEL_REEFER:
                 DamagePosition = CVector(2.0f, -1.0f, 0.5f);
+                smokeVelocity += 0.07f * GetMatrix().GetRight();
                 break;
+            case MODEL_PREDATOR:
             default:
                 DamagePosition = CVector(-1.5f, -0.5f, 1.2f);
+                smokeVelocity -= 0.08f * GetMatrix().GetRight();
                 break;
             }
 
@@ -533,18 +540,15 @@ void CBoat::ProcessControl()
             {
                 if (m_fxSysEngFire == NULL)
                 {
-                    RwMatrix *pParentMat = GetRwMatrix();
-                    if (pParentMat)
+                    RwMatrix *pMatrix = GetRwMatrix();
+                    m_fxSysEngFire = g_fxMan.CreateFxSystem("fire_car", &DamagePosition, pMatrix, false);
+
+                    if (m_fxSysEngFire)
                     {
-                        m_fxSysEngFire = g_fxMan.CreateFxSystem("fire_car", &DamagePosition, pParentMat, false);
+                        m_fxSysEngFire->Play();
 
-                        if (m_fxSysEngFire)
-                        {
-                            m_fxSysEngFire->Play();
-
-                            CEventVehicleOnFire event(this);
-                            GetEventGlobalGroup()->Add(event, false);
-                        }
+                        CEventVehicleOnFire event(this);
+                        GetEventGlobalGroup()->Add(event, false);
                     }
                 }
 
@@ -576,7 +580,7 @@ void CBoat::ProcessControl()
 
     if (GetModelIndex() == MODEL_SKIMMER)
     {
-        if (m_fEngineSpeed > CPlane::PLANE_MIN_PROP_SPEED || m_vecMoveSpeed.MagnitudeSqr() > 0.05)
+        if (m_fEngineSpeed > CPlane::PLANE_MIN_PROP_SPEED || m_vecMoveSpeed.MagnitudeSqr() > 0.05f)
             FlyingControl(FLIGHTMODEL_PLANE, FLYING_CONTROL_FROM_PAD, FLYING_CONTROL_FROM_PAD, FLYING_CONTROL_FROM_PAD,
                           FLYING_CONTROL_FROM_PAD);
     }
@@ -620,7 +624,7 @@ void CBoat::Render()
     if (!CCheat::IsCheatActive(CCheat::ONLYRENDERWHEELS_CHEAT))
         CVehicle::Render();
 
-    if (GetModelIndex() == MODEL_SKIMMER)
+    if (m_nModelIndex == MODEL_SKIMMER)
         return;
 
     KeepWaterOutIndices[0] = 0;
@@ -713,16 +717,14 @@ void CBoat::Render()
 
     if (!CCheat::IsCheatActive(CCheat::ONLYRENDERWHEELS_CHEAT))
     {
-        RwMatrix TempMat;
-        GetMatrix().UpdateRwMatrix(&TempMat);
-        if (RwIm3DTransform(KeepWaterOutVertices, KEEP_WATER_OUT_NUM_VERTICES, &TempMat, rwIM3D_VERTEXUV))
+        if (RwIm3DTransform(KeepWaterOutVertices, KEEP_WATER_OUT_NUM_VERTICES, GetRwMatrix(), rwIM3D_VERTEXUV))
         {
             RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, KeepWaterOutIndices, KEEP_WATER_OUT_NUM_INDICES);
             RwIm3DEnd();
         }
     }
 
-    bool bDoSecondPoly = false;  // unused
+    bool bDoSecondPoly = false;
     // A switch with one case, as libGTASA's row 694 shows: the compare at the keyword (:2) and the member's load in the
     // main file 7 further right (:9), as the switch above has them (595:2/595:9); no GetModelIndex record at 694
     switch (m_nModelIndex)
@@ -732,7 +734,12 @@ void CBoat::Render()
         RwIm3DVertexSetPos(&KeepWaterOutVertices[1], 1.087f, 0.831f, 0.381f);
         RwIm3DVertexSetPos(&KeepWaterOutVertices[2], -1.097f, -2.977f, 0.381f);
         RwIm3DVertexSetPos(&KeepWaterOutVertices[3], 1.097f, -2.977f, 0.381f);
+        bDoSecondPoly = true;
+        break;
+    }
 
+    if (bDoSecondPoly)
+    {
         RwIm3DVertexSetU(&KeepWaterOutVertices[0], 0.0f);
         RwIm3DVertexSetV(&KeepWaterOutVertices[0], 0.0f);
         RwIm3DVertexSetU(&KeepWaterOutVertices[1], 1.0f);
@@ -744,9 +751,7 @@ void CBoat::Render()
 
         if (!CCheat::IsCheatActive(CCheat::ONLYRENDERWHEELS_CHEAT))
         {
-            RwMatrix TempMat;
-            GetMatrix().UpdateRwMatrix(&TempMat);
-            if (RwIm3DTransform(KeepWaterOutVertices, KEEP_WATER_OUT_NUM_VERTICES, &TempMat, rwIM3D_VERTEXUV))
+            if (RwIm3DTransform(KeepWaterOutVertices, KEEP_WATER_OUT_NUM_VERTICES, GetRwMatrix(), rwIM3D_VERTEXUV))
             {
                 RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, KeepWaterOutIndices, KEEP_WATER_OUT_NUM_INDICES);
                 RwIm3DEnd();
