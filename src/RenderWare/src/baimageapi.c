@@ -1,6 +1,8 @@
 #include "baimage.h"
 #include "plcore/batkreg.h"
 
+#include <math.h>
+
 enum
 {
     rwCHUNKHEADERSIZE = 12,
@@ -188,4 +190,31 @@ const RwImage *RwImageStreamWrite(const RwImage *image, RwStream *stream)
     }
 
     return image;
+}
+
+RwBool RwImageSetGamma(RwReal gammaValue)
+{
+    RwReal inverseGamma = 1.0f / gammaValue;
+    RwInt32 i;
+
+    RWIMAGEGLOBAL(gammaVal) = gammaValue;
+    RWIMAGEGLOBAL(gammaTable)[0] = 0;
+    RWIMAGEGLOBAL(invGammaTable)[0] = 0;
+
+    for (i = 1; i < rwIMAGEGAMMATABLESIZE; i++)
+    {
+        RwReal channel = (RwReal)i * (1.0f / 255.0f);
+        RwReal corrected;
+        RwInt32 quantized;
+
+        corrected = powf(channel, inverseGamma) * 255.0f;
+        quantized = (RwInt32)(corrected + 0.5f);
+        RWIMAGEGLOBAL(gammaTable)[i] = (RwUInt8)quantized;
+
+        corrected = powf(channel, gammaValue) * 255.0f;
+        quantized = (RwInt32)(corrected + 0.5f);
+        RWIMAGEGLOBAL(invGammaTable)[i] = (RwUInt8)quantized;
+    }
+
+    return TRUE;
 }

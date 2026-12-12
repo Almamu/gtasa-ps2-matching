@@ -1,5 +1,6 @@
 src: src/RenderWare/src/baimageapi.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -funroll-loops
 matched:
 - RwImageCreate
 - RwImageDestroy
@@ -10,9 +11,12 @@ matched:
 - RwImageGetPluginOffset
 - RwImageRegisterPlugin
 - RwImageSetFreeListCreateParams
+- RwImageSetGamma
 - RwImageStreamGetSize
 - RwImageStreamWrite
 - RwImageValidatePlugins
 - RwRGBAGammaCorrect
 - RwRGBASetFromPixel
 - RwRGBAToPixel
+constants:
+  RwImageSetGamma+0x64: 0x0066320C

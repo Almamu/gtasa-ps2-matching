@@ -43,7 +43,7 @@ glabel RwEngineStart
     /* 23E8A4 0033E724 2D280002 */   daddu     $a1, $s0, $zero
     /* 23E8A8 0033E728 0D004050 */  beql       $v0, $zero, .L0033E760
     /* 23E8AC 0033E72C 0400228E */   lw        $v0, 0x4($s1)
-    /* 23E8B0 0033E730 A6080D0C */  jal        func_00342298
+    /* 23E8B0 0033E730 A6080D0C */  jal        RwImageSetGamma
     /* 23E8B4 0033E734 10000CC6 */   lwc1      $f12, 0x10($s0)
     /* 23E8B8 0033E738 0400228E */  lw         $v0, 0x4($s1)
     /* 23E8BC 0033E73C 11000424 */  addiu      $a0, $zero, 0x11
