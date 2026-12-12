@@ -142,6 +142,9 @@ BlowUpRCBuggy__11CPlayerInfoFb = 0x00265030; // type:func
 DeletePlayerSkin__11CPlayerInfoFv = 0x002650D0; // type:func
 __dt__15InteriorGroup_cFv = 0x004AB890;
 
+// PS2 collision step count for objects.
+SpecialEntityCalcCollisionSteps__7CObjectFRbRb = 0x001B33F0; // type:func
+
 // the loading thread's static DMA-wait callback, in the same asm file as CLoadingScreen's thread (0x593370), which
 // then fills its own
 func_00593490 = 0x00593490; // type:func
@@ -221,6 +224,3 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
-
-// PS2 collision step count for objects.
-SpecialEntityCalcCollisionSteps__7CObjectFRbRb = 0x001B33F0; // type:func
