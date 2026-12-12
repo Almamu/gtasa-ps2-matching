@@ -2,10 +2,8 @@
 #include "PedType.h"
 #include "../Vehicles/Vehicle.h"
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2919; closed as unimprovable, maintainer 2026-11-19)
-// EmptyEmergencyPedFunction is written as a free function with an invented name: nothing in
-// the exe refers to it, so its class, name and parameters are unknown, and only its address puts it here.
-void EmptyEmergencyPedFunction() // real name unknown: an empty function nothing calls (was sub_5DE330)
+// The PS2 folds the empty methods into this function (0x0018FD00). The label is an invented name.
+void EmptyEmergencyPedFunction()
 {
 }
 
@@ -29,12 +27,9 @@ void CEmergencyPed::ProcessControl()
     if (GetPedState() == PED_DIE)
         return;
     GetWeapon()->Update(NULL);
-    // PC keeps a switch on the ped type that Android doesn't have: a medic does nothing, and a fireman calls
-    // IsPedInControl and drops the result
     switch (m_nPedType)
     {
     case PEDTYPE_MEDIC:
-        MedicAI();
         break;
     case PEDTYPE_FIRE:
         if (IsPedInControl())

@@ -901,6 +901,7 @@ SpecialEntityCalcCollisionSteps__7CEntityFRbRb = 0x0018FB50; // type:func
 FlagToDestroyWhenNextProcessed__7CEntityFv = 0x0018FB60; // type:func
 __ct__13CEmergencyPedFUiUi = 0x0018FB70; // type:func
 __dt__13CEmergencyPedFv = 0x0018FBD0; // type:func
+ProcessControl__13CEmergencyPedFv = 0x0018FC30; // type:func
 EmptyEmergencyPedFunction__Fv = 0x0018FD00; // type:func
 __ct__4CPedFUi = 0x0018FD10; // type:func
 __dt__25CEventAcquaintancePedHateFv = 0x00190A40; // type:func
