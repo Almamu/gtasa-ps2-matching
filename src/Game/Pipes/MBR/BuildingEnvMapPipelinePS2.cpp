@@ -1,3 +1,5 @@
+#include "CustomCarEnvMapPipeline.h"
+
 #include <rpworld.h>
 
 struct RxPS2AllPipeData;
@@ -87,4 +89,53 @@ RwFrame *GetBuildingDNEnvMapViewMatrix(const BuildingPipelineObjectData *pData, 
 
     *pMatrix = D_0086BE00;
     return pViewFrame;
+}
+
+// The environment-map material pipeline registers the callbacks at 0x008A3140,
+// 0x008A3148 and 0x008A3150. The callback names are invented.
+extern const RwChar D_00629460[]; // "CVBuildingEnvMapPipe"
+
+RwBool BuildingEnvMapInstanceTest(RxPS2AllPipeData *pData)
+{
+    return func_00393E18(pData);
+}
+
+RwBool BuildingEnvMapInstance(RxPS2AllPipeData *pData)
+{
+    func_005090C0(pData, D_00629460);
+    return FALSE;
+}
+
+RwBool BuildingEnvMapPostMesh(RxPS2AllPipeData *)
+{
+    func_00508F00();
+    return TRUE;
+}
+
+extern RxPipeline *D_0066C900;
+
+RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
+{
+    if (pMaterial && D_0066C900)
+    {
+        pMaterial->pipeline = D_0066C900;
+        return pMaterial;
+    }
+    return NULL;
+}
+
+RwTexture *GetBuildingDNEnvMapTexture(RpMaterial *pMaterial)
+{
+    CustomEnvMapPipeMaterialData *pData = ENVMAPPIPEDATAPTR(pMaterial);
+    if (pData)
+        return pData->pEnvTexture;
+    return NULL;
+}
+
+RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial)
+{
+    CustomEnvMapPipeMaterialData *pData = ENVMAPPIPEDATAPTR(pMaterial);
+    if (pData)
+        return pData->pEnvTexture;
+    return NULL;
 }

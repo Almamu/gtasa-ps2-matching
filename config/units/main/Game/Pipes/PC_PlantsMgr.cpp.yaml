@@ -8,6 +8,7 @@ matched:
 - PreUpdateOnceForNewCameraPos__9CPlantMgrFRC7CVector
 - ReleaseEntry__17CPlantColEntEntryFv
 - Release__12CPlantLocTriFv
+- Render__9CPlantMgrFv
 - SetPlantFriendlyFlagInAtomicMI__9CPlantMgrFP16CAtomicModelInfo
 - UpdateAmbientColor__9CPlantMgrFv
 - Update__9CPlantMgrFRC7CVector

@@ -52,6 +52,22 @@ struct PS2FlatWaterRectanglePacket
     CVector2D lastHeights;
 };
 
+struct PS2DetailedWaterRectanglePacket
+{
+    CVector2D origin;
+    CVector2D extents;
+    CVector2D textureOrigin;
+    CVector2D textureStep;
+    CRGBA colour;
+    UInt32 padding[3];
+    CVector2D firstHeights;
+    CVector2D lastHeights;
+    CVector2D firstSmallWaves;
+    CVector2D lastSmallWaves;
+    CVector2D firstBigWaves;
+    CVector2D lastBigWaves;
+};
+
 extern PS2WaterPacketBuffer gPS2WaterPacketBuffer;
 
 void AddPS2FlatWaterTriangle(const CVector2D &origin, const CVector2D &extents, const CVector2D &textureOrigin,
@@ -83,6 +99,35 @@ void AddPS2FlatWaterRectangle(const CVector2D &origin, const CVector2D &extents,
     packet->firstHeights = firstHeights;
     packet->lastHeights = lastHeights;
     gPS2WaterPacketBuffer.Commit(WATER_PACKET_FLAT_RECTANGLE, 1);
+}
+
+// The PS2 truncates extents to whole units before halving them for the detailed packet.
+void AddPS2DetailedWaterRectangle(const CVector2D &origin, const CVector2D &extents, const CVector2D &textureOrigin,
+                                 const CVector2D &textureExtents, const CRGBA &colour, const CVector2D &firstHeights,
+                                 const CVector2D &lastHeights, const CVector2D &firstSmallWaves,
+                                 const CVector2D &lastSmallWaves, const CVector2D &firstBigWaves,
+                                 const CVector2D &lastBigWaves)
+{
+    gPS2WaterPacketBuffer.SetMode(WATER_PACKET_DETAILED_RECTANGLE);
+    PS2DetailedWaterRectanglePacket *packet = static_cast<PS2DetailedWaterRectanglePacket*>(gPS2WaterPacketBuffer.Reserve(1));
+    packet->origin = origin;
+    packet->extents.x = 0.5f * static_cast<Int32>(extents.x);
+    packet->extents.y = 0.5f * static_cast<Int32>(extents.y);
+    packet->textureOrigin = textureOrigin;
+    const float width = packet->extents.x;
+    const float u = textureExtents.x;
+    packet->textureStep.x = u / width;
+    const float height = packet->extents.y;
+    const float v = textureExtents.y;
+    packet->textureStep.y = v / height;
+    packet->colour = colour;
+    packet->firstHeights = firstHeights;
+    packet->lastHeights = lastHeights;
+    packet->firstSmallWaves = firstSmallWaves;
+    packet->lastSmallWaves = lastSmallWaves;
+    packet->firstBigWaves = firstBigWaves;
+    packet->lastBigWaves = lastBigWaves;
+    gPS2WaterPacketBuffer.Commit(WATER_PACKET_DETAILED_RECTANGLE, 1);
 }
 
 // Water rendering flushes the global buffer after submitting the frame's queued surfaces (0x00183980).
