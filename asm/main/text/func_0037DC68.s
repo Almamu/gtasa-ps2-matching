@@ -21,7 +21,7 @@ glabel func_0037DC68
     /* 27DE08 0037DC88 0000048E */  lw         $a0, 0x0($s0)
     /* 27DE0C 0037DC8C 04008010 */  beqz       $a0, .L0037DCA0
     /* 27DE10 0037DC90 28001224 */   addiu     $s2, $zero, 0x28
-    /* 27DE14 0037DC94 4CF00C0C */  jal        func_0033C130
+    /* 27DE14 0037DC94 4CF00C0C */  jal        RwTextureStreamGetSize
     /* 27DE18 0037DC98 00000000 */   nop
     /* 27DE1C 0037DC9C 34005224 */  addiu      $s2, $v0, 0x34
   .L0037DCA0:
@@ -79,7 +79,7 @@ glabel func_0037DC68
     /* 27DEDC 0037DD5C 0000048E */  lw         $a0, 0x0($s0)
     /* 27DEE0 0037DD60 05008010 */  beqz       $a0, .L0037DD78
     /* 27DEE4 0037DD64 2D300002 */   daddu     $a2, $s0, $zero
-    /* 27DEE8 0037DD68 3EEE0C0C */  jal        func_0033B8F8
+    /* 27DEE8 0037DD68 3EEE0C0C */  jal        RwTextureStreamWrite
     /* 27DEEC 0037DD6C 2D282002 */   daddu     $a1, $s1, $zero
     /* 27DEF0 0037DD70 E2FF4010 */  beqz       $v0, .L0037DCFC
     /* 27DEF4 0037DD74 2D300002 */   daddu     $a2, $s0, $zero

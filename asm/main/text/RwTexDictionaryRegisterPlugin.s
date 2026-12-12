@@ -16,9 +16,9 @@ glabel RwTexDictionaryRegisterPlugin
     /* 246AFC 0034697C 2D50C000 */  daddu      $t2, $a2, $zero
     /* 246B00 00346980 2D58E000 */  daddu      $t3, $a3, $zero
     /* 246B04 00346984 2D480001 */  daddu      $t1, $t0, $zero
-    /* 246B08 00346988 6000043C */  lui        $a0, %hi(D_00600418)
+    /* 246B08 00346988 6000043C */  lui        $a0, %hi(texDictTKList)
     /* 246B0C 0034698C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 246B10 00346990 18048424 */  addiu      $a0, $a0, %lo(D_00600418)
+    /* 246B10 00346990 18048424 */  addiu      $a0, $a0, %lo(texDictTKList)
     /* 246B14 00346994 2D284000 */  daddu      $a1, $v0, $zero
     /* 246B18 00346998 2D306000 */  daddu      $a2, $v1, $zero
     /* 246B1C 0034699C 2D384001 */  daddu      $a3, $t2, $zero

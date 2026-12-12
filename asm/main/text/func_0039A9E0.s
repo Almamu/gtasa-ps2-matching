@@ -28,7 +28,7 @@ glabel func_0039A9E0
   .L0039AA1C:
     /* 29AB9C 0039AA1C 06004010 */  beqz       $v0, .L0039AA38
     /* 29ABA0 0039AA20 2D202002 */   daddu     $a0, $s1, $zero
-    /* 29ABA4 0039AA24 3EEE0C0C */  jal        func_0033B8F8
+    /* 29ABA4 0039AA24 3EEE0C0C */  jal        RwTextureStreamWrite
     /* 29ABA8 0039AA28 2D280002 */   daddu     $a1, $s0, $zero
     /* 29ABAC 0039AA2C 2D184000 */  daddu      $v1, $v0, $zero
     /* 29ABB0 0039AA30 02006010 */  beqz       $v1, .L0039AA3C
