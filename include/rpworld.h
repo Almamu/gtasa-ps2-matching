@@ -150,6 +150,36 @@ typedef RpGeometry *(*RpGeometryCallBack)(RpGeometry *geometry, void *data);
 #define RpMorphTargetGetVertexNormals(m) ((m)->normals)
 #define RpMorphTargetGetBoundingSphere(m) (&((m)->boundingSphere))
 
+/* World sector layout used by the PS2 sector plugin (0x00601290). */
+typedef struct RpVertexNormal
+{
+    RwInt8 x;
+    RwInt8 y;
+    RwInt8 z;
+    RwUInt8 pad;
+} RpVertexNormal;
+
+struct RpWorldSector
+{
+    RwInt32 type;
+    RpTriangle *triangles;
+    RwV3d *vertices;
+    RpVertexNormal *normals;
+    RwTexCoords *texCoords[rwMAXTEXTURECOORDS];
+    RwRGBA *preLitLum;
+    RwResEntry *repEntry;
+    RwLinkList collAtomicsInWorldSector;
+    RwLinkList lightsInWorldSector;
+    RwBBox boundingBox;
+    RwBBox tightBoundingBox;
+    RpMeshHeader *mesh;
+    RxPipeline *pipeline;
+    RwUInt16 matListWindowBase;
+    RwUInt16 numVertices;
+    RwUInt16 numTriangles;
+    RwUInt16 pad;
+};
+
 /* atomics */
 typedef struct RpInterpolator
 {

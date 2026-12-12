@@ -62,7 +62,7 @@ glabel func_0089A4B0
     /* CBF4 0089A574 21204100 */  addu       $a0, $v0, $at
     /* CBF8 0089A578 5D00013C */  lui        $at, (0x5DFF40 >> 16)
     /* CBFC 0089A57C 40FF2134 */  ori        $at, $at, (0x5DFF40 & 0xFFFF)
-    /* CC00 0089A580 5063220C */  jal        func_00898D40
+    /* CC00 0089A580 5063220C */  jal        audioDecCreate
     /* CC04 0089A584 21284100 */   addu      $a1, $v0, $at
     /* CC08 0089A588 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CC0C 0089A58C 6700013C */  lui        $at, (0x672F80 >> 16)
@@ -173,7 +173,7 @@ glabel func_0089A4B0
     /* CDAC 0089A72C 6700013C */  lui        $at, (0x672F48 >> 16)
     /* CDB0 0089A730 482F2134 */  ori        $at, $at, (0x672F48 & 0xFFFF)
     /* CDB4 0089A734 2D288002 */  daddu      $a1, $s4, $zero
-    /* CDB8 0089A738 A06B220C */  jal        func_0089AE80
+    /* CDB8 0089A738 A06B220C */  jal        strFileOpen
     /* CDBC 0089A73C 21204100 */   addu      $a0, $v0, $at
     /* CDC0 0089A740 2B100200 */  sltu       $v0, $zero, $v0
     /* CDC4 0089A744 01004238 */  xori       $v0, $v0, 0x1
@@ -188,7 +188,7 @@ glabel func_0089A4B0
     /* CDE4 0089A764 6700013C */  lui        $at, (0x672F48 >> 16)
     /* CDE8 0089A768 482F2134 */  ori        $at, $at, (0x672F48 & 0xFFFF)
     /* CDEC 0089A76C 2D288002 */  daddu      $a1, $s4, $zero
-    /* CDF0 0089A770 A06B220C */  jal        func_0089AE80
+    /* CDF0 0089A770 A06B220C */  jal        strFileOpen
     /* CDF4 0089A774 21204100 */   addu      $a0, $v0, $at
     /* CDF8 0089A778 2B100200 */  sltu       $v0, $zero, $v0
     /* CDFC 0089A77C 01004238 */  xori       $v0, $v0, 0x1

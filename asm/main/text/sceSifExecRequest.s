@@ -109,7 +109,7 @@ glabel sceSifExecRequest
     /* 43FFF0 0053FE70 2D20A003 */  daddu      $a0, $sp, $zero
     /* 43FFF4 0053FE74 00000000 */  nop
   .L0053FE78:
-    /* 43FFF8 0053FE78 18EF140C */  jal        func_0053BC60
+    /* 43FFF8 0053FE78 18EF140C */  jal        sceSifSetDma
     /* 43FFFC 0053FE7C 2D286002 */   daddu     $a1, $s3, $zero
     /* 440000 0053FE80 0D004014 */  bnez       $v0, .L0053FEB8
     /* 440004 0053FE84 7000BFDF */   ld        $ra, 0x70($sp)
