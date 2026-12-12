@@ -310,7 +310,7 @@ static void getCharPXPY(uint8 letter, int32 *PX, int32 *PY)
     *PY = py;
 }
 
-// a palette line needs its 3 components, each clamped to 255; the alpha is always 128 (Android's values)
+// The parser takes three color components per entry and always sets alpha to 128.
 bool8 CCustomCarPlateMgr::LoadPlatecharsetDat(const char *pFilename, uint8 *pDstPal, int32 maxNumPalettes,
                                               int32 maxNumPalColors)
 {
@@ -318,13 +318,9 @@ bool8 CCustomCarPlateMgr::LoadPlatecharsetDat(const char *pFilename, uint8 *pDst
     s_native fid = CFileMgr::OpenFile(pFilename, "r");
     CFileMgr::SetDir("");
 
-    const uint32 maxDestPalCount = maxNumPalettes * maxNumPalColors;
     uint32 *pDestPal = (uint32 *)pDstPal;
-    uint32 pDestPalCount = 0;
 
     char *pLine;
-    uint32 tokenCount = 0;
-    int32 lineCount = 0;
 
     while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
     {
@@ -334,8 +330,7 @@ bool8 CCustomCarPlateMgr::LoadPlatecharsetDat(const char *pFilename, uint8 *pDst
         if (pLine[0] == ';')
             continue;
 
-        // PC clears the count before splitting the line, where Android does it after
-        tokenCount = 0;
+        uint32 tokenCount = 0;
         char seps[] = " \t";
         char *token = strtok(pLine, seps);
         RwRGBA rgba;
@@ -373,10 +368,9 @@ bool8 CCustomCarPlateMgr::LoadPlatecharsetDat(const char *pFilename, uint8 *pDst
 
         rgba.alpha = 128;
 
-        // packed by hand where Android reads the struct as a uint32, which keeps it in memory here
-        const uint32 elem = (rgba.alpha << 24) | (rgba.blue << 16) | (rgba.green << 8) | rgba.red;
-        pDestPal[pDestPalCount++] = elem;
-        lineCount++;
+        // Pack the palette entry with red in the low byte.
+        const uint32 rgb = rgba.red | ((rgba.blue << 16) | (rgba.green << 8));
+        *pDestPal++ = rgb | (uint32(rgba.alpha) << 24);
     }
 
     CFileMgr::CloseFile(fid);

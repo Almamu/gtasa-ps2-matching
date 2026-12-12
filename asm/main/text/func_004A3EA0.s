@@ -104,7 +104,7 @@ glabel Initialise__18CCustomCarPlateMgrFv
     /* 3A4184 004A4004 3000A527 */  addiu      $a1, $sp, 0x30
     /* 3A4188 004A4008 A05C8424 */  addiu      $a0, $a0, %lo(D_00625CA0)
     /* 3A418C 004A400C 03000624 */  addiu      $a2, $zero, 0x3
-    /* 3A4190 004A4010 AC93120C */  jal        func_004A4EB0
+    /* 3A4190 004A4010 AC93120C */  jal        LoadPlatecharsetDat__18CCustomCarPlateMgrFPCcPUcii
     /* 3A4194 004A4014 10000724 */   addiu     $a3, $zero, 0x10
     /* 3A4198 004A4018 03004014 */  bnez       $v0, .L004A4028
     /* 3A419C 004A401C 00000000 */   nop
