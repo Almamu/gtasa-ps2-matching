@@ -205,7 +205,7 @@ glabel RpMaterialUVAnimApplyUpdate__FP10RpMaterial
     /* 3FF020 004FEEA0 80100300 */   sll       $v0, $v1, 2
     /* 3FF024 004FEEA4 0400C68F */  lw         $a2, 0x4($fp)
     /* 3FF028 004FEEA8 0000C58F */  lw         $a1, 0x0($fp)
-    /* 3FF02C 004FEEAC 466A0E0C */  jal        func_0039A918
+    /* 3FF02C 004FEEAC 466A0E0C */  jal        RpMatFXMaterialSetUVTransformMatrices__FP10RpMaterialP11RwMatrixTagT1
     /* 3FF030 004FEEB0 5000A48F */   lw        $a0, 0x50($sp)
     /* 3FF034 004FEEB4 5000A28F */  lw         $v0, 0x50($sp)
     /* 3FF038 004FEEB8 F000B07B */  lq         $s0, 0xF0($sp)

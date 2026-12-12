@@ -81,17 +81,17 @@ glabel func_00398B88
   jlabel .L00398C88
     /* 298E08 00398C88 2190C503 */  addu       $s2, $fp, $a1
     /* 298E0C 00398C8C 2188C502 */  addu       $s1, $s6, $a1
-    /* 298E10 00398C90 E6680E0C */  jal        func_0039A398
+    /* 298E10 00398C90 E6680E0C */  jal        RpMatFXMaterialGetBumpMapFrame__FPC10RpMaterial
     /* 298E14 00398C94 2D206002 */   daddu     $a0, $s3, $zero
     /* 298E18 00398C98 2D804000 */  daddu      $s0, $v0, $zero
-    /* 298E1C 00398C9C F8680E0C */  jal        func_0039A3E0
+    /* 298E1C 00398C9C F8680E0C */  jal        RpMatFXMaterialGetBumpMapCoefficient__FPC10RpMaterial
     /* 298E20 00398CA0 2D206002 */   daddu     $a0, $s3, $zero
     /* 298E24 00398CA4 06050046 */  mov.s      $f20, $f0
     /* 298E28 00398CA8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 298E2C 00398CAC 98680E0C */  jal        func_0039A260
+    /* 298E2C 00398CAC 98680E0C */  jal        RpMatFXMaterialSetBumpMapFrame__FP10RpMaterialP7RwFrame
     /* 298E30 00398CB0 2D208002 */   daddu     $a0, $s4, $zero
     /* 298E34 00398CB4 06A30046 */  mov.s      $f12, $f20
-    /* 298E38 00398CB8 AC680E0C */  jal        func_0039A2B0
+    /* 298E38 00398CB8 AC680E0C */  jal        RpMatFXMaterialSetBumpMapCoefficient__FP10RpMaterialf
     /* 298E3C 00398CBC 2D208002 */   daddu     $a0, $s4, $zero
     /* 298E40 00398CC0 0400238E */  lw         $v1, 0x4($s1)
     /* 298E44 00398CC4 040043AE */  sw         $v1, 0x4($s2)
@@ -110,16 +110,16 @@ glabel func_00398B88
     /* 298E74 00398CF4 37000010 */  b          .L00398DD4
     /* 298E78 00398CF8 540062AC */   sw        $v0, 0x54($v1)
   jlabel .L00398CFC
-    /* 298E7C 00398CFC 7A690E0C */  jal        func_0039A5E8
+    /* 298E7C 00398CFC 7A690E0C */  jal        RpMatFXMaterialGetEnvMapTexture__FPC10RpMaterial
     /* 298E80 00398D00 2D206002 */   daddu     $a0, $s3, $zero
     /* 298E84 00398D04 2D206002 */  daddu      $a0, $s3, $zero
-    /* 298E88 00398D08 8C690E0C */  jal        func_0039A630
+    /* 298E88 00398D08 8C690E0C */  jal        RpMatFXMaterialGetEnvMapFrame__FPC10RpMaterial
     /* 298E8C 00398D0C 2D804000 */   daddu     $s0, $v0, $zero
     /* 298E90 00398D10 2D904000 */  daddu      $s2, $v0, $zero
-    /* 298E94 00398D14 B0690E0C */  jal        func_0039A6C0
+    /* 298E94 00398D14 B0690E0C */  jal        RpMatFXMaterialGetEnvMapCoefficient__FPC10RpMaterial
     /* 298E98 00398D18 2D206002 */   daddu     $a0, $s3, $zero
     /* 298E9C 00398D1C 06050046 */  mov.s      $f20, $f0
-    /* 298EA0 00398D20 9E690E0C */  jal        func_0039A678
+    /* 298EA0 00398D20 9E690E0C */  jal        RpMatFXMaterialGetEnvMapFrameBufferAlpha__FPC10RpMaterial
     /* 298EA4 00398D24 2D206002 */   daddu     $a0, $s3, $zero
     /* 298EA8 00398D28 04000012 */  beqz       $s0, .L00398D3C
     /* 298EAC 00398D2C 2D884000 */   daddu     $s1, $v0, $zero
@@ -128,23 +128,23 @@ glabel func_00398B88
     /* 298EB8 00398D38 2D208002 */   daddu     $a0, $s4, $zero
   .L00398D3C:
     /* 298EBC 00398D3C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 298EC0 00398D40 36690E0C */  jal        func_0039A4D8
+    /* 298EC0 00398D40 36690E0C */  jal        RpMatFXMaterialSetEnvMapFrame__FP10RpMaterialP7RwFrame
     /* 298EC4 00398D44 2D208002 */   daddu     $a0, $s4, $zero
     /* 298EC8 00398D48 2D208002 */  daddu      $a0, $s4, $zero
     /* 298ECC 00398D4C 4A690E0C */  jal        func_0039A528
     /* 298ED0 00398D50 2D282002 */   daddu     $a1, $s1, $zero
     /* 298ED4 00398D54 06A30046 */  mov.s      $f12, $f20
-    /* 298ED8 00398D58 66690E0C */  jal        func_0039A598
+    /* 298ED8 00398D58 66690E0C */  jal        RpMatFXMaterialSetEnvMapCoefficient__FP10RpMaterialf
     /* 298EDC 00398D5C 2D208002 */   daddu     $a0, $s4, $zero
     /* 298EE0 00398D60 1D000010 */  b          .L00398DD8
     /* 298EE4 00398D64 0100A226 */   addiu     $v0, $s5, 0x1
   jlabel .L00398D68
-    /* 298EE8 00398D68 1A6A0E0C */  jal        func_0039A868
+    /* 298EE8 00398D68 1A6A0E0C */  jal        RpMatFXMaterialGetDualTexture__FPC10RpMaterial
     /* 298EEC 00398D6C 2D206002 */   daddu     $a0, $s3, $zero
     /* 298EF0 00398D70 2D804000 */  daddu      $s0, $v0, $zero
     /* 298EF4 00398D74 2D206002 */  daddu      $a0, $s3, $zero
     /* 298EF8 00398D78 2D28A003 */  daddu      $a1, $sp, $zero
-    /* 298EFC 00398D7C 2C6A0E0C */  jal        func_0039A8B0
+    /* 298EFC 00398D7C 2C6A0E0C */  jal        RpMatFXMaterialGetDualBlendModes__FPC10RpMaterialP15RwBlendFunctionT1
     /* 298F00 00398D80 0400A637 */   ori       $a2, $sp, 0x4
     /* 298F04 00398D84 03000012 */  beqz       $s0, .L00398D94
     /* 298F08 00398D88 2D280002 */   daddu     $a1, $s0, $zero
@@ -160,12 +160,12 @@ glabel func_00398B88
   jlabel .L00398DAC
     /* 298F2C 00398DAC 2D206002 */  daddu      $a0, $s3, $zero
     /* 298F30 00398DB0 0800A537 */  ori        $a1, $sp, 0x8
-    /* 298F34 00398DB4 5C6A0E0C */  jal        func_0039A970
+    /* 298F34 00398DB4 5C6A0E0C */  jal        RpMatFXMaterialGetUVTransformMatrices__FPC10RpMaterialPP11RwMatrixTagT1
     /* 298F38 00398DB8 0C00A637 */   ori       $a2, $sp, 0xC
     /* 298F3C 00398DBC 0800A58F */  lw         $a1, 0x8($sp)
     /* 298F40 00398DC0 2D208002 */  daddu      $a0, $s4, $zero
     /* 298F44 00398DC4 0C00A68F */  lw         $a2, 0xC($sp)
-    /* 298F48 00398DC8 466A0E0C */  jal        func_0039A918
+    /* 298F48 00398DC8 466A0E0C */  jal        RpMatFXMaterialSetUVTransformMatrices__FP10RpMaterialP11RwMatrixTagT1
     /* 298F4C 00398DCC 2D984000 */   daddu     $s3, $v0, $zero
     /* 298F50 00398DD0 2DA04000 */  daddu      $s4, $v0, $zero
   jlabel .L00398DD4

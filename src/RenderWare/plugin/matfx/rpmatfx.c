@@ -1180,18 +1180,6 @@ RpMaterial *RpMatFXMaterialSetupDualTexture(RpMaterial *material, RwTexture *tex
     return material;
 }
 
-RpMatFXMaterialFlags RpMatFXMaterialGetEffects(const RpMaterial *material)
-{
-    const rpMatFXMaterialData *materialData;
-
-    materialData = *MATFXMATERIALGETCONSTDATA(material);
-
-    if (materialData == NULL)
-        return rpMATFXEFFECTNULL;
-
-    return materialData->flags;
-}
-
 RpMaterial *RpMatFXMaterialSetBumpMapTexture(RpMaterial *material, RwTexture *bumpTexture)
 {
     MatFXBumpMapData *bumpMapData;
@@ -1290,63 +1278,6 @@ RpMaterial *RpMatFXMaterialSetBumpMapTexture(RpMaterial *material, RwTexture *bu
 /* (sdk) No result local (Android's form, 38 for VC6's inliner): with braces round the single-statement `if` bodies in
    MatFXGetData/MatFXGetConstData (84 each) and MatFXMaterialStreamRead, every inline verdict in this file is the SDK
    object's (rw8's result local was a stand-in for those braces) */
-RpMaterial *RpMatFXMaterialSetBumpMapFrame(RpMaterial *material, RwFrame *frame)
-{
-    MatFXBumpMapData *bumpMapData;
-
-    bumpMapData = &MatFXGetData(material, rpMATFXEFFECTBUMPMAP)->bumpMap;
-    bumpMapData->frame = frame;
-
-    return material;
-}
-
-RpMaterial *RpMatFXMaterialSetBumpMapCoefficient(RpMaterial *material, RwReal coef)
-{
-    MatFXBumpMapData *bumpMapData;
-
-    bumpMapData = &MatFXGetData(material, rpMATFXEFFECTBUMPMAP)->bumpMap;
-    /* kept negated: the getter and the stream writer negate it back */
-    bumpMapData->coef = -coef;
-
-    return material;
-}
-
-RwTexture *RpMatFXMaterialGetBumpMapBumpedTexture(const RpMaterial *material)
-{
-    const MatFXBumpMapData *bumpMapData;
-
-    bumpMapData = &MatFXGetConstData(material, rpMATFXEFFECTBUMPMAP)->bumpMap;
-
-    return bumpMapData->texture;
-}
-
-RwTexture *RpMatFXMaterialGetBumpMapTexture(const RpMaterial *material)
-{
-    const MatFXBumpMapData *bumpMapData;
-
-    bumpMapData = &MatFXGetConstData(material, rpMATFXEFFECTBUMPMAP)->bumpMap;
-
-    return bumpMapData->bumpTexture;
-}
-
-RwFrame *RpMatFXMaterialGetBumpMapFrame(const RpMaterial *material)
-{
-    const MatFXBumpMapData *bumpMapData;
-
-    bumpMapData = &MatFXGetConstData(material, rpMATFXEFFECTBUMPMAP)->bumpMap;
-
-    return bumpMapData->frame;
-}
-
-RwReal RpMatFXMaterialGetBumpMapCoefficient(const RpMaterial *material)
-{
-    const MatFXBumpMapData *bumpMapData;
-
-    bumpMapData = &MatFXGetConstData(material, rpMATFXEFFECTBUMPMAP)->bumpMap;
-
-    return -bumpMapData->coef;
-}
-
 RpMaterial *RpMatFXMaterialSetEnvMapTexture(RpMaterial *material, RwTexture *texture)
 {
     MatFXEnvMapData *envMapData;
@@ -1366,16 +1297,6 @@ RpMaterial *RpMatFXMaterialSetEnvMapTexture(RpMaterial *material, RwTexture *tex
     return material;
 }
 
-RpMaterial *RpMatFXMaterialSetEnvMapFrame(RpMaterial *material, RwFrame *frame)
-{
-    MatFXEnvMapData *envMapData;
-
-    envMapData = &MatFXGetData(material, rpMATFXEFFECTENVMAP)->envMap;
-    envMapData->frame = frame;
-
-    return material;
-}
-
 RpMaterial *RpMatFXMaterialSetEnvMapFrameBufferAlpha(RpMaterial *material, RwBool useFrameBufferAlpha)
 {
     MatFXEnvMapData *envMapData;
@@ -1384,54 +1305,6 @@ RpMaterial *RpMatFXMaterialSetEnvMapFrameBufferAlpha(RpMaterial *material, RwBoo
     envMapData->useFrameBufferAlpha = useFrameBufferAlpha;
 
     return material;
-}
-
-RpMaterial *RpMatFXMaterialSetEnvMapCoefficient(RpMaterial *material, RwReal coef)
-{
-    MatFXEnvMapData *envMapData;
-
-    envMapData = &MatFXGetData(material, rpMATFXEFFECTENVMAP)->envMap;
-    envMapData->coef = coef;
-
-    return material;
-}
-
-RwTexture *RpMatFXMaterialGetEnvMapTexture(const RpMaterial *material)
-{
-    const MatFXEnvMapData *envMapData;
-
-    envMapData = &MatFXGetConstData(material, rpMATFXEFFECTENVMAP)->envMap;
-
-    return envMapData->texture;
-}
-
-RwFrame *RpMatFXMaterialGetEnvMapFrame(const RpMaterial *material)
-{
-    const MatFXEnvMapData *envMapData;
-
-    envMapData = &MatFXGetConstData(material, rpMATFXEFFECTENVMAP)->envMap;
-
-    return envMapData->frame;
-}
-
-RwBool RpMatFXMaterialGetEnvMapFrameBufferAlpha(const RpMaterial *material)
-{
-    const MatFXEnvMapData *envMapData;
-
-    envMapData = &MatFXGetConstData(material, rpMATFXEFFECTENVMAP)->envMap;
-
-    return envMapData->useFrameBufferAlpha;
-}
-
-RwReal RpMatFXMaterialGetEnvMapCoefficient(const RpMaterial *material)
-{
-    const MatFXEnvMapData *envMapData;
-
-    envMapData = &MatFXGetConstData(material, rpMATFXEFFECTENVMAP)->envMap;
-
-    /* RWRETURN(envMapData->coef) as the SDK writes its returns: the bracket makes MatFXMaterialCopy copy the
-       coefficient through the FPU, as the original does */
-    return (envMapData->coef);
 }
 
 RpMaterial *RpMatFXMaterialSetDualTexture(RpMaterial *material, RwTexture *texture)
@@ -1468,57 +1341,6 @@ RpMaterial *RpMatFXMaterialSetDualBlendModes(RpMaterial *material, RwBlendFuncti
 
     _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATESRCBLEND);
     _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATEDESTBLEND);
-
-    return material;
-}
-
-RwTexture *RpMatFXMaterialGetDualTexture(const RpMaterial *material)
-{
-    const MatFXDualData *dualData;
-
-    dualData = &MatFXGetConstData(material, rpMATFXEFFECTDUAL)->dual;
-
-    return dualData->texture;
-}
-
-const RpMaterial *RpMatFXMaterialGetDualBlendModes(const RpMaterial *material, RwBlendFunction *srcBlendMode,
-                                                   RwBlendFunction *dstBlendMode)
-{
-    const MatFXDualData *dualData;
-
-    dualData = &MatFXGetConstData(material, rpMATFXEFFECTDUAL)->dual;
-
-    *srcBlendMode = dualData->srcBlendMode;
-    *dstBlendMode = dualData->dstBlendMode;
-
-    return material;
-}
-
-RpMaterial *RpMatFXMaterialSetUVTransformMatrices(RpMaterial *material, RwMatrix *baseTransform,
-                                                  RwMatrix *dualTransform)
-{
-    MatFXUVAnimData *uvAnimData;
-
-    uvAnimData = &MatFXGetData(material, rpMATFXEFFECTUVTRANSFORM)->uvAnim;
-
-    uvAnimData->baseTransform = baseTransform;
-    uvAnimData->dualTransform = dualTransform;
-
-    return material;
-}
-
-const RpMaterial *RpMatFXMaterialGetUVTransformMatrices(const RpMaterial *material, RwMatrix **baseTransform,
-                                                        RwMatrix **dualTransform)
-{
-    const MatFXUVAnimData *uvAnimData;
-
-    uvAnimData = &MatFXGetConstData(material, rpMATFXEFFECTUVTRANSFORM)->uvAnim;
-
-    if (NULL != baseTransform)
-        *baseTransform = uvAnimData->baseTransform;
-
-    if (NULL != dualTransform)
-        *dualTransform = uvAnimData->dualTransform;
 
     return material;
 }
