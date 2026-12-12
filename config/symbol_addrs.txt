@@ -130,6 +130,8 @@ SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
 __dt__4CPadFv = 0x0024B6B0; // type:func
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
 iSignalSema = 0x0053B8D0; // type:func
+// CPedStats::Shutdown, called at 0x00242B70.
+Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
 Stop__8CCreditsFv = 0x00322F70; // type:func
 // the power-off thread's handler, split out of 0x584C00 (j iSignalSema; nop, then padding)

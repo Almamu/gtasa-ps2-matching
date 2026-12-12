@@ -14,7 +14,7 @@ glabel func_00242B60
     /* 142CE4 00242B64 0000BFFF */  sd         $ra, 0x0($sp)
     /* 142CE8 00242B68 8C030C0C */  jal        func_00300E30
     /* 142CEC 00242B6C 00000000 */   nop
-    /* 142CF0 00242B70 3880060C */  jal        func_001A00E0
+    /* 142CF0 00242B70 3880060C */  jal        Shutdown__9CPedStatsFv
     /* 142CF4 00242B74 00000000 */   nop
     /* 142CF8 00242B78 4C000C0C */  jal        CdStreamShutdown__Fv
     /* 142CFC 00242B7C 00000000 */   nop

@@ -122,6 +122,7 @@ uint32 CPedType::GetPedFlag(int32 nPedType)
     return 0;
 }
 
+// The PS2 tail-calls array delete on ms_apPedStats (0x001A00E0).
 void CPedStats::Shutdown()
 {
     delete[] ms_apPedStats;
