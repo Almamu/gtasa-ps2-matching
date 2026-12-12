@@ -6,6 +6,7 @@
 #include "../Renderer/Streaming.h"
 #include "../Renderer/color.h"
 #include "../RwStuff/PS2AtomicPipelineBuilder.h"
+#include "../RwStuff/PS2MaterialPipeline.h"
 #include "../RwStuff/TxdStore.h"
 #include "../RwStuff/handy.h"
 #include "../VU/CustomGrassPipe/PlantSurfPropMgr.h"
@@ -308,7 +309,87 @@ int32 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
 
 extern RxPipeline *gGrassMaterialPipeline;
 extern RxPipeline *gGrassAtomicPipeline;
-RxPipeline *CreateGrassMaterialPipeline();  // 0x0089CB00, name invented
+extern "C" RxNodeDefinition *func_00395758();
+extern "C" void func_003954D8(RxPipelineNode *, const PS2MaterialCluster *, RwUInt32);
+extern "C" void func_00395768(RxPipelineNode *, RwUInt32, RwUInt32, RwUInt32);
+extern "C" void func_00395AE0(RxPipelineNode *, RwUInt32);
+extern "C" void func_00395B10(RxPipelineNode *, const RwUInt32 **, RwUInt32);
+extern "C" void func_00395B90(RxPipelineNode *, RwUInt32, void *);
+extern "C" RwBool func_00394E38(void *);
+extern "C" RwBool func_0048BA10(void *, void **);
+extern "C" RwBool func_0048BD10(void *);
+
+extern const PS2MaterialCluster D_00601540;
+extern const PS2MaterialCluster D_00601560;
+extern const PS2MaterialCluster D_00601570;
+extern PS2MaterialCluster D_00846B20;
+extern PS2MaterialCluster D_00846B30;
+extern PS2MaterialCluster D_00846B40;
+extern PS2MaterialCluster D_00846B50;
+extern PS2MaterialCluster D_00846B60;
+extern PS2MaterialCluster D_00846B70;
+
+extern const RwUInt32 vu_005D1F80[];
+extern const RwUInt32 *D_00625AF0[];
+
+static const RwUInt32 VIF_UNPACK_V4_32 = 12;
+static inline void SetGrassVertexClusterFlags(PS2MaterialCluster &cluster)
+{
+    cluster.vifCommand &= ~0x2000;
+    cluster.vifCommand |= 4;
+    cluster.vifCommand |= 1;
+    cluster.vifCommand |= 8;
+}
+
+RxPipeline *CreateGrassMaterialPipeline()  // 0x0089CB00, name invented
+{
+    RxNodeDefinition *pDefinition;
+    RxPipelineNode *pNode;
+
+    RxPipeline *pPipeline = RxPipelineCreate();
+    if (pPipeline)
+    {
+        RxLockedPipe *pLocked = RxPipelineLock(pPipeline);
+        pDefinition = func_00395758();
+        if (!pDefinition)
+            return NULL;
+
+        RxLockedPipeAddFragment(pLocked, NULL, pDefinition, NULL);
+        pNode = RxPipelineFindNodeByName(pLocked, pDefinition->name, NULL, NULL);
+        memcpy(&D_00846B20, &D_00601540, sizeof(PS2MaterialCluster));
+        SetGrassVertexClusterFlags(D_00846B20);
+        memcpy(&D_00846B30, &D_00601560, sizeof(PS2MaterialCluster));
+        SetGrassVertexClusterFlags(D_00846B30);
+        memcpy(&D_00846B50, &D_00601570, sizeof(PS2MaterialCluster));
+        SetGrassVertexClusterFlags(D_00846B50);
+        memcpy(&D_00846B40, &D_00601590, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_00846B40, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&D_00846B60, &D_006015A0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_00846B60, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&D_00846B70, &D_006015B0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(D_00846B70, VifUnpackCommand(VIF_UNPACK_V4_32));
+
+        func_003954D8(pNode, &D_00846B20, 1);
+        func_003954D8(pNode, &D_00846B30, 3);
+        func_003954D8(pNode, &D_00846B50, 4);
+        func_003954D8(pNode, &D_00846B40, 6);
+        func_003954D8(pNode, &D_00846B60, 7);
+        func_003954D8(pNode, &D_00846B70, 8);
+        func_00395768(pNode, 6, 12, 4);
+
+        pPipeline = RxLockedPipeUnlock(pLocked);
+        pNode = RxPipelineFindNodeByName(pPipeline, pDefinition->name, NULL, NULL);
+        func_00395AE0(pNode, 72);
+        for (int32 i = 0; i < 32; i++)
+            D_00625AF0[i] = vu_005D1F80;
+        func_00395B10(pNode, D_00625AF0, 32);
+        func_00395B90(pNode, 1, NULL);
+        func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
+        func_00395B90(pNode, 3, reinterpret_cast<void *>(func_0048BA10));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_0048BD10));
+    }
+    return pPipeline;
+}
 
 RwBool GrassAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);  // 0x0048C470, name invented
 
