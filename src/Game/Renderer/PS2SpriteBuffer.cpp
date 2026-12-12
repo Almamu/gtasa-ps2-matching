@@ -166,12 +166,12 @@ void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const RwTexCoo
     gPS2SpriteBuffer.Commit(mode, 1);
 }
 
-void PS2Sprite2dRender(PS2SpriteVertex *sprites, RwInt32 count, RwMatrix *matrix, RwBool alternate);
+RwBool PS2Sprite2dRender(PS2SpriteVertex *sprites, RwInt32 count, RwMatrix *matrix, RwBool alternate);
 RwBool PS2SpriteRender(PS2SpriteVertex *sprites, RwUInt32 count, RwMatrix *matrix);
-void PS2SpriteQuadsRender(PS2SpriteQuad *quads, RwInt32 count, RwMatrix *matrix, RwBool fog);
+RwBool PS2SpriteQuadsRender(PS2SpriteQuad *quads, RwInt32 count, RwMatrix *matrix, RwBool fog);
 RwBool PS2SpriteCornersRender(PS2SpriteCorners *corners, RwUInt32 count, RwMatrix *matrix, RwBool alternate);
-void PS2SpriteQuadsAlternateRender(PS2SpriteQuad *quads, RwInt32 count, RwMatrix *matrix);
-void PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
+RwBool PS2SpriteQuadsAlternateRender(PS2SpriteCorners *corners, RwInt32 count, RwMatrix *matrix);
+RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
 RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
 
 RwInt32 PS2SpriteBuffer::Flush()
@@ -200,7 +200,7 @@ RwInt32 PS2SpriteBuffer::Flush()
             PS2SpriteCornersRender(corners, flushed, NULL, FALSE);
             break;
         case 6:
-            PS2SpriteQuadsAlternateRender(quads, flushed, NULL);
+            PS2SpriteQuadsAlternateRender(corners, flushed, NULL);
             break;
         case 7:
             PS2SpriteCornersRender(corners, flushed, NULL, TRUE);
