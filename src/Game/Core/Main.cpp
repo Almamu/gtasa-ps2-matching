@@ -144,6 +144,76 @@ void EmptyMainFunction3() // real name unknown: an empty function nothing calls 
 {
 }
 
+#include "localisation.h"
+#include "../RwStuff/MemoryMgr.h"
+
+// libscf.h language values returned by sceScfGetLanguage.
+enum
+{
+    SCE_FRENCH_LANGUAGE = 2,
+    SCE_SPANISH_LANGUAGE = 3,
+    SCE_GERMAN_LANGUAGE = 4,
+    SCE_ITALIAN_LANGUAGE = 5,
+};
+extern "C" int sceScfGetLanguage();
+extern "C" int sceSifInitIopHeap();
+void ResetIop();
+void LoadIopModules();
+void LoadGameIopModules();
+void CreateIdleThread();
+void PreparePowerOff();
+
+// 0x245820: initialize the console and choose the game's initial language (name inferred).
+void InitialisePlatform()
+{
+    CLocalisation::Initialise();
+    CMemoryMgr::Init();
+    CFileMgr::InitCdSystem();
+    ResetIop();
+    sceSifInitIopHeap();
+    CFileMgr::InitCd();
+    LoadIopModules();
+    LoadGameIopModules();
+    CreateIdleThread();
+    PreparePowerOff();
+    CPad::Initialise();
+    CPad::GetPad(0)->Mode = 0;
+
+    FrontEndMenuManager.m_SystemLanguage = LANGUAGE_ENGLISH;
+    int language = sceScfGetLanguage();
+    CLocalisation::SetNormalGame();
+
+    switch (language)
+    {
+    case SCE_GERMAN_LANGUAGE:
+        FrontEndMenuManager.m_PrefsLanguage = LANGUAGE_GERMAN;
+        FrontEndMenuManager.m_SystemLanguage = LANGUAGE_GERMAN;
+        FrontEndMenuManager.m_PrefsShowSubtitles = true;
+        break;
+    case SCE_FRENCH_LANGUAGE:
+        FrontEndMenuManager.m_PrefsLanguage = LANGUAGE_FRENCH;
+        FrontEndMenuManager.m_SystemLanguage = LANGUAGE_FRENCH;
+        CLocalisation::SetFrenchGame();
+        FrontEndMenuManager.m_PrefsShowSubtitles = true;
+        break;
+    case SCE_SPANISH_LANGUAGE:
+        FrontEndMenuManager.m_PrefsLanguage = LANGUAGE_SPANISH;
+        FrontEndMenuManager.m_SystemLanguage = LANGUAGE_SPANISH;
+        FrontEndMenuManager.m_PrefsShowSubtitles = true;
+        break;
+    case SCE_ITALIAN_LANGUAGE:
+        FrontEndMenuManager.m_PrefsLanguage = LANGUAGE_ITALIAN;
+        FrontEndMenuManager.m_SystemLanguage = LANGUAGE_ITALIAN;
+        FrontEndMenuManager.m_PrefsShowSubtitles = true;
+        break;
+    default:
+        FrontEndMenuManager.m_PrefsLanguage = LANGUAGE_ENGLISH;
+        FrontEndMenuManager.m_SystemLanguage = LANGUAGE_ENGLISH;
+        FrontEndMenuManager.m_PrefsShowSubtitles = false;
+        break;
+    }
+}
+
 // 0x245A50 (real name unknown): loads the memory card's code overlay and initialises the card
 int32 InitialiseMemoryCard()
 {
