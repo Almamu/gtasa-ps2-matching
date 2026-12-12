@@ -27,6 +27,7 @@ LoadScene__11CFileLoaderFPCc = 0x00890DA0; // type:func
 LoadEntryExit__11CFileLoaderFPCc = 0x008917A0; // type:func
 LoadGarage__11CFileLoaderFPCc = 0x00891A00; // type:func
 LoadTimeCyclesModifier__11CFileLoaderFPCc = 0x00891AB0; // type:func
+LoadStuntJump__11CFileLoaderFPCc = 0x00891BA0; // type:func
 LoadCarGenerator__11CFileLoaderFPCci = 0x00891D80; // type:func
 LoadPickup__11CFileLoaderFPCc = 0x00891E10; // type:func
 LoadZone__11CFileLoaderFPCc = 0x00892040; // type:func
