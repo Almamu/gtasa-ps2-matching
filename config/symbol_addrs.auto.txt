@@ -2865,6 +2865,7 @@ FindNumCarriagesPulled__6CTrainFv = 0x002B7D80; // type:func
 TrainHitStuff__FR8CPtrListP7CEntity = 0x002B7DB0; // type:func
 DisableRandomTrains__6CTrainFb = 0x002B8790; // type:func
 RemoveMissionTrains__6CTrainFv = 0x002B8C90; // type:func
+RemoveOneMissionTrain__6CTrainFP6CTrain = 0x002B8D70; // type:func
 RemoveAllTrains__6CTrainFv = 0x002B8DD0; // type:func
 ReleaseMissionTrains__6CTrainFv = 0x002B8F00; // type:func
 ReleaseOneMissionTrain__6CTrainFP6CTrain = 0x002B8FD0; // type:func

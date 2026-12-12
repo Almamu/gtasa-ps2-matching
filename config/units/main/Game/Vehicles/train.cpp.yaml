@@ -24,6 +24,7 @@ matched:
 - ReleaseOneMissionTrain__6CTrainFP6CTrain
 - RemoveAllTrains__6CTrainFv
 - RemoveMissionTrains__6CTrainFv
+- RemoveOneMissionTrain__6CTrainFP6CTrain
 - Render__6CTrainFv
 - SetModelIndex__6CTrainFUi
 - SetNewTrainPosition__6CTrainFP6CTrain7CVector
