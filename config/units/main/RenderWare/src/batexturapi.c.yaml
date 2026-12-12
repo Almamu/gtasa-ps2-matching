@@ -13,6 +13,7 @@ matched:
 - RwTextureCreate
 - RwTextureGenerateMipmapName
 - RwTextureGetAutoMipmapping
+- RwTextureGetFindCallBack
 - RwTextureGetMipmapGenerationCallBack
 - RwTextureGetMipmapNameCallBack
 - RwTextureGetMipmapping
@@ -21,10 +22,13 @@ matched:
 - RwTextureRasterGenerateMipmaps
 - RwTextureRegisterPlugin
 - RwTextureSetAutoMipmapping
+- RwTextureSetFindCallBack
 - RwTextureSetFreeListCreateParams
 - RwTextureSetMipmapGenerationCallBack
 - RwTextureSetMipmapNameCallBack
 - RwTextureSetMipmapping
 - RwTextureSetRaster
+- RwTextureSetReadCallBack
 - RwTextureValidatePlugins
 - _rwTextureGetAutoMipMapState
+- _rwTextureSetAutoMipMapState

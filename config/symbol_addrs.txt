@@ -1075,6 +1075,7 @@ texDictTKList = 0x00600418; // size:0x18
 _rwObjectHasFrameReleaseFrame = 0x00346BF8; // type:func
 
 // RenderWare texture API.
+_rwTextureSetAutoMipMapState = 0x003461A8; // type:func
 RwTextureSetReadCallBack = 0x003461F8; // type:func
 RwTextureGetFindCallBack = 0x00346218; // type:func
 RwTextureSetFindCallBack = 0x00346230; // type:func

@@ -239,3 +239,30 @@ RwBool RwTexDictionaryValidatePlugins(const RwTexDictionary *dict)
 {
     return TRUE;
 }
+
+RwBool RwTextureSetFindCallBack(RwTextureCallBackFind fpCallBack)
+{
+    RWTEXTUREGLOBAL(textureFindFunc) = fpCallBack;
+
+    return TRUE;
+}
+
+RwTextureCallBackFind RwTextureGetFindCallBack(void)
+{
+    return RWTEXTUREGLOBAL(textureFindFunc);
+}
+
+RwBool RwTextureSetReadCallBack(RwTextureCallBackRead fpCallBack)
+{
+    RWTEXTUREGLOBAL(textureReadFunc) = fpCallBack;
+
+    return TRUE;
+}
+
+RwBool _rwTextureSetAutoMipMapState(RwBool enable)
+{
+    RWTEXTUREGLOBAL(mipmapping) = enable;
+    RWTEXTUREGLOBAL(autoMipmapping) = enable;
+
+    return TRUE;
+}

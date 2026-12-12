@@ -44,33 +44,6 @@ static RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *mas
 extern RwBool PalettizeMipmaps(RwRGBA *MipPalette, RwImage *sourceImage, RwImage **mipArray, RwInt32 totalMipLevels,
                                RwInt32 depth);
 
-RwBool RwTextureSetFindCallBack(RwTextureCallBackFind fpCallBack)
-{
-    RWTEXTUREGLOBAL(textureFindFunc) = fpCallBack;
-
-    return TRUE;
-}
-
-RwTextureCallBackFind RwTextureGetFindCallBack(void)
-{
-    return RWTEXTUREGLOBAL(textureFindFunc);
-}
-
-RwBool RwTextureSetReadCallBack(RwTextureCallBackRead fpCallBack)
-{
-    RWTEXTUREGLOBAL(textureReadFunc) = fpCallBack;
-
-    return TRUE;
-}
-
-RwBool _rwTextureSetAutoMipMapState(RwBool enable)
-{
-    RwTextureSetMipmapping(enable);
-    RwTextureSetAutoMipmapping(enable);
-
-    return TRUE;
-}
-
 RwTexDictionary *RwTexDictionaryCreate(void)
 {
     RwTexDictionary *dict;
