@@ -23,7 +23,7 @@ glabel ProcessLightsForEntity__7CEntityFv
     /* 19A2D8 0029A158 5000B07F */  sq         $s0, 0x50($sp)
     /* 19A2DC 0029A15C 4800B6E7 */  swc1       $f22, 0x48($sp)
     /* 19A2E0 0029A160 4400B5E7 */  swc1       $f21, 0x44($sp)
-    /* 19A2E4 0029A164 00680A0C */  jal        func_0029A000
+    /* 19A2E4 0029A164 00680A0C */  jal        GetDayNightBalance__Fv
     /* 19A2E8 0029A168 4000B4E7 */   swc1      $f20, 0x40($sp)
     /* 19A2EC 0029A16C 1D008392 */  lbu        $v1, 0x1D($s4)
     /* 19A2F0 0029A170 BC1F0300 */  dsll32     $v1, $v1, 30
