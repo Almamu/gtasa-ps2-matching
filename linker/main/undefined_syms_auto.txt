@@ -72,6 +72,7 @@ D_0066A23E = 0x66A23E;
 D_0066A242 = 0x66A242;
 D_0066A246 = 0x66A246;
 D_0066A5D2 = 0x66A5D2;
+jpegErrorOutputFormat = 0x66A8A8;
 jpegMemoryEnvName = 0x66A8B0;
 jpegMemoryEnvFormat = 0x66A8B8;
 D_0066C4D8 = 0x66C4D8;
