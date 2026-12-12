@@ -9,6 +9,7 @@ ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
+InitialisePlatform__Fv = 0x00245820; // type:func
 exit = 0x0054BAD0; // type:func
 
 // The cover check at 0x0040DDBC calls this helper.
