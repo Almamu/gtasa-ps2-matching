@@ -43,7 +43,7 @@ glabel ProcessLineOfSight__10CCollisionFRC8CColLineRC7CMatrixR9CColModelR9CColPo
     /* 223C4 00122244 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 223C8 00122248 02000524 */  addiu      $a1, $zero, 0x2
     /* 223CC 0012224C C000A627 */  addiu      $a2, $sp, 0xC0
-    /* 223D0 00122250 508A0C0C */  jal        func_00322940
+    /* 223D0 00122250 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 223D4 00122254 10000824 */   addiu     $t0, $zero, 0x10
     /* 223D8 00122258 0000E7C6 */  lwc1       $f7, 0x0($s7)
     /* 223DC 0012225C 803F023C */  lui        $v0, (0x3F800000 >> 16)

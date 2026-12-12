@@ -143,7 +143,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 23D40 00123BC0 0800878E */  lw         $a3, 0x8($s4)
     /* 23D44 00123BC4 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 23D48 00123BC8 0070043C */  lui        $a0, (0x70000000 >> 16)
-    /* 23D4C 00123BCC 508A0C0C */  jal        func_00322940
+    /* 23D4C 00123BCC 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 23D50 00123BD0 14000824 */   addiu     $t0, $zero, 0x14
     /* 23D54 00123BD4 0E000010 */  b          .L00123C10
     /* 23D58 00123BD8 2D980000 */   daddu     $s3, $zero, $zero
@@ -270,7 +270,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 23F08 00123D88 0800C78E */  lw         $a3, 0x8($s6)
     /* 23F0C 00123D8C 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 23F10 00123D90 2D30C003 */  daddu      $a2, $fp, $zero
-    /* 23F14 00123D94 508A0C0C */  jal        func_00322940
+    /* 23F14 00123D94 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 23F18 00123D98 14000824 */   addiu     $t0, $zero, 0x14
     /* 23F1C 00123D9C 0E000010 */  b          .L00123DD8
     /* 23F20 00123DA0 2D980000 */   daddu     $s3, $zero, $zero
@@ -403,7 +403,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 240E4 00123F64 24000824 */  addiu      $t0, $zero, 0x24
     /* 240E8 00123F68 00190200 */  sll        $v1, $v0, 4
     /* 240EC 00123F6C C001A28F */  lw         $v0, 0x1C0($sp)
-    /* 240F0 00123F70 508A0C0C */  jal        func_00322940
+    /* 240F0 00123F70 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 240F4 00123F74 21204300 */   addu      $a0, $v0, $v1
     /* 240F8 00123F78 0F000010 */  b          .L00123FB8
     /* 240FC 00123F7C 2D980000 */   daddu     $s3, $zero, $zero
@@ -1325,7 +1325,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 24E50 00124CD0 2002A68F */  lw         $a2, 0x220($sp)
     /* 24E54 00124CD4 0070043C */  lui        $a0, (0x70000000 >> 16)
     /* 24E58 00124CD8 1000878E */  lw         $a3, 0x10($s4)
-    /* 24E5C 00124CDC 508A0C0C */  jal        func_00322940
+    /* 24E5C 00124CDC 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 24E60 00124CE0 24000824 */   addiu     $t0, $zero, 0x24
     /* 24E64 00124CE4 0E000010 */  b          .L00124D20
     /* 24E68 00124CE8 2D980000 */   daddu     $s3, $zero, $zero
@@ -2346,7 +2346,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 25DB8 00125C38 3F160200 */  dsra32     $v0, $v0, 24
     /* 25DBC 00125C3C 1000878E */  lw         $a3, 0x10($s4)
     /* 25DC0 00125C40 40280200 */  sll        $a1, $v0, 1
-    /* 25DC4 00125C44 508A0C0C */  jal        func_00322940
+    /* 25DC4 00125C44 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 25DC8 00125C48 10000824 */   addiu     $t0, $zero, 0x10
     /* 25DCC 00125C4C 00000000 */  nop
   .L00125C50:
