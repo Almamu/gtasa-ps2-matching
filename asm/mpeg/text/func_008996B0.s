@@ -133,7 +133,7 @@ glabel func_008996B0
     /* BF04 00899884 8000A427 */  addiu      $a0, $sp, 0x80
     /* BF08 00899888 2D280000 */  daddu      $a1, $zero, $zero
     /* BF0C 0089988C 2D300000 */  daddu      $a2, $zero, $zero
-    /* BF10 00899890 E236220C */  jal        func_0088DB88
+    /* BF10 00899890 E236220C */  jal        sceGifPkEnd
     /* BF14 00899894 2D380000 */   daddu     $a3, $zero, $zero
     /* BF18 00899898 9000A57B */  lq         $a1, 0x90($sp)
     /* BF1C 0089989C 0637220C */  jal        sceGifPkOpenGifTag
@@ -165,9 +165,9 @@ glabel func_008996B0
     /* BF84 00899904 05000524 */  addiu      $a1, $zero, 0x5
     /* BF88 00899908 3637220C */  jal        sceGifPkAddGsAD
     /* BF8C 0089990C 002D4634 */   ori       $a2, $v0, 0x2D00
-    /* BF90 00899910 0C37220C */  jal        func_0088DC30
+    /* BF90 00899910 0C37220C */  jal        sceGifPkCloseGifTag
     /* BF94 00899914 8000A427 */   addiu     $a0, $sp, 0x80
-    /* BF98 00899918 8836220C */  jal        func_0088DA20
+    /* BF98 00899918 8836220C */  jal        sceGifPkTerminate
     /* BF9C 0089991C 8000A427 */   addiu     $a0, $sp, 0x80
     /* BFA0 00899920 C8EE140C */  jal        FlushCache
     /* BFA4 00899924 2D200000 */   daddu     $a0, $zero, $zero

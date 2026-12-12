@@ -1,0 +1,6 @@
+src: src/Game/mpeg/video_image_packet_overlay.cpp
+matched:
+- setImageTag
+constants:
+  setImageTag+0xc: 0x0089D150
+  setImageTag+0x34: 0x0089D160
