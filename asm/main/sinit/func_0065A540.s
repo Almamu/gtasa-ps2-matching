@@ -13,7 +13,7 @@ glabel func_0065A540
     /* 55A6C0 0065A540 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 55A6C4 0065A544 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 55A6C8 0065A548 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 55A6CC 0065A54C 34138427 */  addiu      $a0, $gp, %gp_rel(D_0066C524)
+    /* 55A6CC 0065A54C 34138427 */  addiu      $a0, $gp, %gp_rel(m_AmbientColor__9CPlantMgr)
     /* 55A6D0 0065A550 2D30A000 */  daddu      $a2, $a1, $zero
     /* 55A6D4 0065A554 2D38A000 */  daddu      $a3, $a1, $zero
     /* 55A6D8 0065A558 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc

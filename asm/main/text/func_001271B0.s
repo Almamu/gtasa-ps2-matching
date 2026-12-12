@@ -34,7 +34,7 @@ glabel TestLineWithSpecificTris__10CCollisionFRC8CColLineRC7CMatrixR9CColModelUc
     /* 27380 00127200 9000A427 */  addiu      $a0, $sp, 0x90
     /* 27384 00127204 02000524 */  addiu      $a1, $zero, 0x2
     /* 27388 00127208 B000A627 */  addiu      $a2, $sp, 0xB0
-    /* 2738C 0012720C 508A0C0C */  jal        func_00322940
+    /* 2738C 0012720C 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 27390 00127210 10000824 */   addiu     $t0, $zero, 0x10
     /* 27394 00127214 2D284002 */  daddu      $a1, $s2, $zero
     /* 27398 00127218 2482040C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox

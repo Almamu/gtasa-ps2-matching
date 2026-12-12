@@ -23,6 +23,7 @@
 #include "../Core/World.h"
 #include "../Effects/fx.h"
 #include "../Maths/Maths.h"
+#include "../Maths/VuVector.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../Objects/ProcObjects.h"
 #include "../Renderer/Streaming.h"
@@ -174,12 +175,12 @@ void CPlantMgr::UpdateAmbientColor()
     vecAmbientColor.x = CTimeCycle::GetAmbientRed();
     vecAmbientColor.y = CTimeCycle::GetAmbientGreen();
     vecAmbientColor.z = CTimeCycle::GetAmbientBlue();
-    vecAmbientColor *= 2.5f;
+    // The PS2 uses an ambient multiplier of 1.0 (0x00489274).
+    vecAmbientColor *= 1.0f;
 
-    // Android's sums: cl 13 compiles each `(uint16)(c * 255.0f) + 64` to the original's `64 - ftol(c * -255.0f)`
-    uint16 ambientColorRed = (uint16)(vecAmbientColor.x * 255.0f) + 64;
-    uint16 ambientColorGreen = (uint16)(vecAmbientColor.y * 255.0f) + 64;
-    uint16 ambientColorBlue = (uint16)(vecAmbientColor.z * 255.0f) + 64;
+    uint16 ambientColorRed = (uint16)(vecAmbientColor.x * 255.0f);
+    uint16 ambientColorGreen = (uint16)(vecAmbientColor.y * 255.0f);
+    uint16 ambientColorBlue = (uint16)(vecAmbientColor.z * 255.0f);
 
     if (ambientColorRed > 255)
         ambientColorRed = 255;
@@ -518,8 +519,6 @@ bool8 CPlantMgr::_ProcessEntryCollisionDataSections(CPlantColEntEntry *pEntry, c
         return false;
 
     const int32 numEntryColTris = pEntry->m_nNumTris;
-    if (pColData->m_nNoOfTriangles != numEntryColTris)
-        return false;
 
     _ProcessEntryCollisionDataSections_RemoveLocTris(pEntry, camPos, iTriProcessSkipMask, 0, numEntryColTris - 1);
 
@@ -530,15 +529,16 @@ bool8 CPlantMgr::_ProcessEntryCollisionDataSections(CPlantColEntEntry *pEntry, c
         {
             const CColModelSection &section = pColData->GetColModelSection(i);
             CVector bb[2] = {section.bb.m_vecMin, section.bb.m_vecMax};
-            CVector tBB[2];
+            CVuVector tBB[2];
 
-            TransformPoints(tBB, 2, pEntity->GetMatrix(), bb);
+            TransformPoints(tBB, 2, pEntity->GetMatrix(), bb, sizeof(CVector));
 
             CSphere rangeCamSphere;
             CBox sectionBBox;
-            sectionBBox.Set(tBB[0], tBB[1]);
+            sectionBBox.Set(CVector(tBB[0]), CVector(tBB[1]));
             sectionBBox.Recalc();
-            rangeCamSphere.Set(PLANTMGR_LOCTRI_RANGE, camPos);
+            // The PS2 checks plant sections within 80 units of the camera (0x0048A5DC).
+            rangeCamSphere.Set(80.0f, camPos);
 
             if (CCollision::TestSphereBox(rangeCamSphere, sectionBBox))
                 _ProcessEntryCollisionDataSections_AddLocTris(pEntry, camPos, iTriProcessSkipMask, section.startIndex,

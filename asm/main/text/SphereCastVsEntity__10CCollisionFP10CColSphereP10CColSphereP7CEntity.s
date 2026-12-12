@@ -64,7 +64,7 @@ glabel SphereCastVsEntity__10CCollisionFP10CColSphereP10CColSphereP7CEntity
     /* 29E30 00129CB0 02000524 */  addiu      $a1, $zero, 0x2
     /* 29E34 00129CB4 8002A627 */  addiu      $a2, $sp, 0x280
     /* 29E38 00129CB8 6002A727 */  addiu      $a3, $sp, 0x260
-    /* 29E3C 00129CBC 508A0C0C */  jal        func_00322940
+    /* 29E3C 00129CBC 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 29E40 00129CC0 10000824 */   addiu     $t0, $zero, 0x10
     /* 29E44 00129CC4 4002A2C7 */  lwc1       $f2, 0x240($sp)
     /* 29E48 00129CC8 E002A427 */  addiu      $a0, $sp, 0x2E0
