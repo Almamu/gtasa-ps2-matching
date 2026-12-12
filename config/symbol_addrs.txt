@@ -164,3 +164,6 @@ D_0066C1FC = 0x0066C1FC;
 
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
+
+// The two tables at 0x00624C80 and 0x00624CF0 classify vehicle upgrades.
+SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func
