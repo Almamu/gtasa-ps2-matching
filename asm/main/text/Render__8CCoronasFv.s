@@ -749,7 +749,7 @@ glabel Render__8CCoronasFv
     /* 197D60 00297BE0 00308244 */  mtc1       $v0, $f6
     /* 197D64 00297BE4 400B0046 */  add.s      $f13, $f1, $f0
     /* 197D68 00297BE8 82330546 */  mul.s      $f14, $f6, $f5
-    /* 197D6C 00297BEC 7C110F0C */  jal        func_003C45F0
+    /* 197D6C 00297BEC 7C110F0C */  jal        AddPS2ScreenSprite__FffffRC6RwRGBAUsUc
     /* 197D70 00297BF0 C6730046 */   mov.s     $f15, $f14
     /* 197D74 00297BF4 14005226 */  addiu      $s2, $s2, 0x14
     /* 197D78 00297BF8 10004286 */  lh         $v0, 0x10($s2)
@@ -844,7 +844,7 @@ glabel Render__8CCoronasFv
     /* 197ECC 00297D4C 00408344 */  mtc1       $v1, $f8
     /* 197ED0 00297D50 400B0046 */  add.s      $f13, $f1, $f0
     /* 197ED4 00297D54 82430746 */  mul.s      $f14, $f8, $f7
-    /* 197ED8 00297D58 7C110F0C */  jal        func_003C45F0
+    /* 197ED8 00297D58 7C110F0C */  jal        AddPS2ScreenSprite__FffffRC6RwRGBAUsUc
     /* 197EDC 00297D5C C6730046 */   mov.s     $f15, $f14
     /* 197EE0 00297D60 8043023C */  lui        $v0, (0x43800000 >> 16)
     /* 197EE4 00297D64 6001A0A3 */  sb         $zero, 0x160($sp)
@@ -908,7 +908,7 @@ glabel Render__8CCoronasFv
     /* 197FC4 00297E44 400B0046 */  add.s      $f13, $f1, $f0
     /* 197FC8 00297E48 FFFF4530 */  andi       $a1, $v0, 0xFFFF
     /* 197FCC 00297E4C 823B0646 */  mul.s      $f14, $f7, $f6
-    /* 197FD0 00297E50 7C110F0C */  jal        func_003C45F0
+    /* 197FD0 00297E50 7C110F0C */  jal        AddPS2ScreenSprite__FffffRC6RwRGBAUsUc
     /* 197FD4 00297E54 C6730046 */   mov.s     $f15, $f14
     /* 197FD8 00297E58 14005226 */  addiu      $s2, $s2, 0x14
     /* 197FDC 00297E5C 10004286 */  lh         $v0, 0x10($s2)
