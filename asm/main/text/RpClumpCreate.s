@@ -46,7 +46,7 @@ glabel RpClumpCreate
     /* 27983C 003796BC 280002AE */  sw         $v0, 0x28($s0)
     /* 279840 003796C0 080008AE */  sw         $t0, 0x8($s0)
     /* 279844 003796C4 100006AE */  sw         $a2, 0x10($s0)
-    /* 279848 003796C8 50E30C0C */  jal        func_00338D40
+    /* 279848 003796C8 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 27984C 003796CC 180007AE */   sw        $a3, 0x18($s0)
     /* 279850 003796D0 03000010 */  b          .L003796E0
     /* 279854 003796D4 2D100002 */   daddu     $v0, $s0, $zero

@@ -98,7 +98,7 @@ glabel RpAtomicClone
     /* 279B50 003799D0 5B0008B2 */  sdl        $t0, 0x5B($s0)
     /* 279B54 003799D4 540008B6 */  sdr        $t0, 0x54($s0)
     /* 279B58 003799D8 5C0002AE */  sw         $v0, 0x5C($s0)
-    /* 279B5C 003799DC 8EE30C0C */  jal        func_00338E38
+    /* 279B5C 003799DC 8EE30C0C */  jal        _rwPluginRegistryCopyObject
     /* 279B60 003799E0 2D280002 */   daddu     $a1, $s0, $zero
     /* 279B64 003799E4 2D100002 */  daddu      $v0, $s0, $zero
   .L003799E8:

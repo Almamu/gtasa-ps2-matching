@@ -83,11 +83,11 @@ glabel func_0033EEE0
   .L0033EFEC:
     /* 23F16C 0033EFEC 2D282002 */  daddu      $a1, $s1, $zero
     /* 23F170 0033EFF0 B8031026 */  addiu      $s0, $s0, %lo(D_006003B8)
-    /* 23F174 0033EFF4 50E30C0C */  jal        func_00338D40
+    /* 23F174 0033EFF4 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 23F178 0033EFF8 2D200002 */   daddu     $a0, $s0, $zero
     /* 23F17C 0033EFFC 2D200002 */  daddu      $a0, $s0, $zero
     /* 23F180 0033F000 2D304002 */  daddu      $a2, $s2, $zero
-    /* 23F184 0033F004 8EE30C0C */  jal        func_00338E38
+    /* 23F184 0033F004 8EE30C0C */  jal        _rwPluginRegistryCopyObject
     /* 23F188 0033F008 2D282002 */   daddu     $a1, $s1, $zero
     /* 23F18C 0033F00C 2D102002 */  daddu      $v0, $s1, $zero
   .L0033F010:

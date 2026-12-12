@@ -30,7 +30,7 @@ glabel func_0033C340
     /* 23C504 0033C384 0C004224 */  addiu      $v0, $v0, 0xC
     /* 23C508 0033C388 2D282002 */  daddu      $a1, $s1, $zero
     /* 23C50C 0033C38C 21104300 */  addu       $v0, $v0, $v1
-    /* 23C510 0033C390 BCE10C0C */  jal        func_003386F0
+    /* 23C510 0033C390 BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 23C514 0033C394 000002AE */   sw        $v0, 0x0($s0)
     /* 23C518 0033C398 0000038E */  lw         $v1, 0x0($s0)
     /* 23C51C 0033C39C 0C006324 */  addiu      $v1, $v1, 0xC

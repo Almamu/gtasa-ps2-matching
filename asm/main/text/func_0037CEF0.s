@@ -87,7 +87,7 @@ glabel func_0037CEF0
     /* 27D18C 0037D00C 2D300002 */  daddu      $a2, $s0, $zero
     /* 27D190 0037D010 38128424 */  addiu      $a0, $a0, %lo(D_00601238)
     /* 27D194 0037D014 020002A2 */  sb         $v0, 0x2($s0)
-    /* 27D198 0037D018 B2E00C0C */  jal        func_003382C8
+    /* 27D198 0037D018 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 27D19C 0037D01C 2D282002 */   daddu     $a1, $s1, $zero
     /* 27D1A0 0037D020 0A800200 */  movz       $s0, $zero, $v0
     /* 27D1A4 0037D024 0B000010 */  b          .L0037D054

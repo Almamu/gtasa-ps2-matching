@@ -22,7 +22,7 @@ glabel RpMaterialRegisterPlugin
     /* 27E31C 0037E19C 2D284000 */  daddu      $a1, $v0, $zero
     /* 27E320 0037E1A0 2D306000 */  daddu      $a2, $v1, $zero
     /* 27E324 0037E1A4 2D384001 */  daddu      $a3, $t2, $zero
-    /* 27E328 0037E1A8 42E20C0C */  jal        func_00338908
+    /* 27E328 0037E1A8 42E20C0C */  jal        _rwPluginRegistryAddPlugin
     /* 27E32C 0037E1AC 2D406001 */   daddu     $t0, $t3, $zero
     /* 27E330 0037E1B0 0000BFDF */  ld         $ra, 0x0($sp)
     /* 27E334 0037E1B4 0800E003 */  jr         $ra

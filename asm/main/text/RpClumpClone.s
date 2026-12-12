@@ -56,7 +56,7 @@ glabel RpClumpClone
     /* 279914 00379794 08128424 */  addiu      $a0, $a0, %lo(D_00601208)
     /* 279918 00379798 2800C28C */  lw         $v0, 0x28($a2)
     /* 27991C 0037979C 2D286000 */  daddu      $a1, $v1, $zero
-    /* 279920 003797A0 8EE30C0C */  jal        func_00338E38
+    /* 279920 003797A0 8EE30C0C */  jal        _rwPluginRegistryCopyObject
     /* 279924 003797A4 280062AC */   sw        $v0, 0x28($v1)
     /* 279928 003797A8 05000010 */  b          .L003797C0
     /* 27992C 003797AC 0400A28F */   lw        $v0, 0x4($sp)

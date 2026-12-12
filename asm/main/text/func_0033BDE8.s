@@ -113,7 +113,7 @@ glabel func_0033BDE8
     /* 23C0EC 0033BF6C 4800A68F */   lw        $a2, 0x48($sp)
     /* 23C0F0 0033BF70 2E00C010 */  beqz       $a2, .L0033C02C
     /* 23C0F4 0033BF74 0004A426 */   addiu     $a0, $s5, %lo(D_00600400)
-    /* 23C0F8 0033BF78 B2E00C0C */  jal        func_003382C8
+    /* 23C0F8 0033BF78 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 23C0FC 0033BF7C 2D282002 */   daddu     $a1, $s1, $zero
     /* 23C100 0033BF80 33004010 */  beqz       $v0, .L0033C050
     /* 23C104 0033BF84 4800A58F */   lw        $a1, 0x48($sp)
@@ -128,7 +128,7 @@ glabel func_0033BDE8
     /* 23C124 0033BFA4 6000043C */  lui        $a0, %hi(D_00600418)
     /* 23C128 0033BFA8 2D282002 */  daddu      $a1, $s1, $zero
     /* 23C12C 0033BFAC 18048424 */  addiu      $a0, $a0, %lo(D_00600418)
-    /* 23C130 0033BFB0 B2E00C0C */  jal        func_003382C8
+    /* 23C130 0033BFB0 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 23C134 0033BFB4 2D300002 */   daddu     $a2, $s0, $zero
     /* 23C138 0033BFB8 38004014 */  bnez       $v0, .L0033C09C
     /* 23C13C 0033BFBC 2D100002 */   daddu     $v0, $s0, $zero

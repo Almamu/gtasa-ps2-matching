@@ -26,7 +26,7 @@ glabel func_0033C1F0
     /* 23C3A4 0033C224 0A006010 */  beqz       $v1, .L0033C250
     /* 23C3A8 0033C228 6000043C */   lui       $a0, %hi(D_00600418)
     /* 23C3AC 0033C22C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 23C3B0 0033C230 BCE10C0C */  jal        func_003386F0
+    /* 23C3B0 0033C230 BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 23C3B4 0033C234 18048424 */   addiu     $a0, $a0, %lo(D_00600418)
     /* 23C3B8 0033C238 0000A38F */  lw         $v1, 0x0($sp)
     /* 23C3BC 0033C23C 0C006324 */  addiu      $v1, $v1, 0xC

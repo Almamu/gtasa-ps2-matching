@@ -60,7 +60,7 @@ glabel RwRasterCreate
     /* 2430CC 00342F4C 2D100000 */   daddu     $v0, $zero, $zero
   .L00342F50:
     /* 2430D0 00342F50 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2430D4 00342F54 50E30C0C */  jal        func_00338D40
+    /* 2430D4 00342F54 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 2430D8 00342F58 E8038424 */   addiu     $a0, $a0, %lo(D_006003E8)
     /* 2430DC 00342F5C 02000010 */  b          .L00342F68
     /* 2430E0 00342F60 2D100002 */   daddu     $v0, $s0, $zero

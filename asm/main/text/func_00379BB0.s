@@ -20,7 +20,7 @@ glabel func_00379BB0
     /* 279D4C 00379BCC 6000043C */  lui        $a0, %hi(D_006011F0)
     /* 279D50 00379BD0 2D282002 */  daddu      $a1, $s1, $zero
     /* 279D54 00379BD4 2D804000 */  daddu      $s0, $v0, $zero
-    /* 279D58 00379BD8 BCE10C0C */  jal        func_003386F0
+    /* 279D58 00379BD8 BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 279D5C 00379BDC F0118424 */   addiu     $a0, $a0, %lo(D_006011F0)
     /* 279D60 00379BE0 34001026 */  addiu      $s0, $s0, 0x34
     /* 279D64 00379BE4 1000B17B */  lq         $s1, 0x10($sp)

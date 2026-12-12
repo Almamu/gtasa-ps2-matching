@@ -93,7 +93,7 @@ glabel func_0033D7F0
     /* 23DAA4 0033D924 8C0001E6 */  swc1       $f1, 0x8C($s0)
     /* 23DAA8 0033D928 01000246 */  sub.s      $f0, $f0, $f2
     /* 23DAAC 0033D92C 02000346 */  mul.s      $f0, $f0, $f3
-    /* 23DAB0 0033D930 8EE30C0C */  jal        func_00338E38
+    /* 23DAB0 0033D930 8EE30C0C */  jal        _rwPluginRegistryCopyObject
     /* 23DAB4 0033D934 900000E6 */   swc1      $f0, 0x90($s0)
     /* 23DAB8 0033D938 2D100002 */  daddu      $v0, $s0, $zero
   .L0033D93C:

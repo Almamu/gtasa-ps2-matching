@@ -81,7 +81,7 @@ glabel func_003407E8
     /* 240A64 003408E4 140000AE */  sw         $zero, 0x14($s0)
     /* 240A68 003408E8 2D900002 */  daddu      $s2, $s0, $zero
     /* 240A6C 003408EC 180000AE */  sw         $zero, 0x18($s0)
-    /* 240A70 003408F0 50E30C0C */  jal        func_00338D40
+    /* 240A70 003408F0 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 240A74 003408F4 000000AE */   sw        $zero, 0x0($s0)
   .L003408F8:
     /* 240A78 003408F8 03004056 */  bnel       $s2, $zero, .L00340908
@@ -161,7 +161,7 @@ glabel func_003407E8
     /* 240B84 00340A04 6000043C */  lui        $a0, %hi(D_006003D0)
   .L00340A08:
     /* 240B88 00340A08 2D284002 */  daddu      $a1, $s2, $zero
-    /* 240B8C 00340A0C 76E30C0C */  jal        func_00338DD8
+    /* 240B8C 00340A0C 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 240B90 00340A10 D0038424 */   addiu     $a0, $a0, %lo(D_006003D0)
     /* 240B94 00340A14 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
     /* 240B98 00340A18 B050E426 */  addiu      $a0, $s7, %lo(ourGlobals)
@@ -243,7 +243,7 @@ glabel func_003407E8
     /* 240CB8 00340B38 180040AE */  sw         $zero, 0x18($s2)
     /* 240CBC 00340B3C D0038424 */  addiu      $a0, $a0, %lo(D_006003D0)
     /* 240CC0 00340B40 000043AE */  sw         $v1, 0x0($s2)
-    /* 240CC4 00340B44 76E30C0C */  jal        func_00338DD8
+    /* 240CC4 00340B44 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 240CC8 00340B48 2D284002 */   daddu     $a1, $s2, $zero
     /* 240CCC 00340B4C 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
     /* 240CD0 00340B50 2D284002 */  daddu      $a1, $s2, $zero

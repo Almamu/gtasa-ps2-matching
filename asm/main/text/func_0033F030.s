@@ -59,7 +59,7 @@ glabel func_0033F030
     /* 23F268 0033F0E8 B8038424 */  addiu      $a0, $a0, %lo(D_006003B8)
     /* 23F26C 0033F0EC 2D286000 */  daddu      $a1, $v1, $zero
     /* 23F270 0033F0F0 9C0060AC */  sw         $zero, 0x9C($v1)
-    /* 23F274 0033F0F4 50E30C0C */  jal        func_00338D40
+    /* 23F274 0033F0F4 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 23F278 0033F0F8 A00063AC */   sw        $v1, 0xA0($v1)
     /* 23F27C 0033F0FC 0000BFDF */  ld         $ra, 0x0($sp)
     /* 23F280 0033F100 0800E003 */  jr         $ra

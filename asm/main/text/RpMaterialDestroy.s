@@ -20,7 +20,7 @@ glabel RpMaterialDestroy
     /* 27E23C 0037E0BC 18000496 */   lhu       $a0, 0x18($s0)
     /* 27E240 0037E0C0 6000043C */  lui        $a0, %hi(D_00601250)
     /* 27E244 0037E0C4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 27E248 0037E0C8 76E30C0C */  jal        func_00338DD8
+    /* 27E248 0037E0C8 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27E24C 0037E0CC 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27E250 0037E0D0 2D200002 */  daddu      $a0, $s0, $zero
     /* 27E254 0037E0D4 48F80D0C */  jal        RpMaterialSetTexture

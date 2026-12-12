@@ -56,7 +56,7 @@ glabel RpLightCreate
     /* 27D39C 0037D21C 180000E6 */  swc1       $f0, 0x18($s0)
     /* 27D3A0 0037D220 1C0000E6 */  swc1       $f0, 0x1C($s0)
     /* 27D3A4 0037D224 200000E6 */  swc1       $f0, 0x20($s0)
-    /* 27D3A8 0037D228 50E30C0C */  jal        func_00338D40
+    /* 27D3A8 0037D228 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 27D3AC 0037D22C 2C0006AE */   sw        $a2, 0x2C($s0)
     /* 27D3B0 0037D230 03000010 */  b          .L0037D240
     /* 27D3B4 0037D234 2D100002 */   daddu     $v0, $s0, $zero

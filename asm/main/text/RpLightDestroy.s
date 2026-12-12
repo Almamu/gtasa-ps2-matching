@@ -16,7 +16,7 @@ glabel RpLightDestroy
     /* 27D3E4 0037D264 0000BFFF */  sd         $ra, 0x0($sp)
     /* 27D3E8 0037D268 6000043C */  lui        $a0, %hi(D_00601238)
     /* 27D3EC 0037D26C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 27D3F0 0037D270 76E30C0C */  jal        func_00338DD8
+    /* 27D3F0 0037D270 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27D3F4 0037D274 38128424 */   addiu     $a0, $a0, %lo(D_00601238)
     /* 27D3F8 0037D278 FE1A0D0C */  jal        func_00346BF8
     /* 27D3FC 0037D27C 2D200002 */   daddu     $a0, $s0, $zero

@@ -57,7 +57,7 @@ glabel func_003417E8
     /* 241A14 00341894 140000AE */  sw         $zero, 0x14($s0)
     /* 241A18 00341898 2D900002 */  daddu      $s2, $s0, $zero
     /* 241A1C 0034189C 180000AE */  sw         $zero, 0x18($s0)
-    /* 241A20 003418A0 50E30C0C */  jal        func_00338D40
+    /* 241A20 003418A0 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 241A24 003418A4 000000AE */   sw        $zero, 0x0($s0)
   .L003418A8:
     /* 241A28 003418A8 0C00448E */  lw         $a0, 0xC($s2)

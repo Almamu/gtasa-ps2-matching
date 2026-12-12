@@ -305,7 +305,7 @@ glabel func_0037B598
     /* 27BB50 0037B9D0 6000043C */   lui       $a0, %hi(D_00601220)
     /* 27BB54 0037B9D4 2D302002 */  daddu      $a2, $s1, $zero
     /* 27BB58 0037B9D8 2D286002 */  daddu      $a1, $s3, $zero
-    /* 27BB5C 0037B9DC 42E10C0C */  jal        func_00338508
+    /* 27BB5C 0037B9DC 42E10C0C */  jal        _rwPluginRegistryWriteDataChunks
     /* 27BB60 0037B9E0 20128424 */   addiu     $a0, $a0, %lo(D_00601220)
     /* 27BB64 0037B9E4 0A880200 */  movz       $s1, $zero, $v0
     /* 27BB68 0037B9E8 02000010 */  b          .L0037B9F4

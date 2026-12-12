@@ -715,3 +715,28 @@ jpegMemoryEnvFormat = 0x0066A8B8; // type:asciz (invented name)
 jpegErrorOutputFormat = 0x0066A8A8; // type:asciz (invented name)
 
 WriteSetupPacket__14CGrassRendererFPC12PS2GrassMesh = 0x0048BBA0; // type:func (invented name)
+
+// RenderWare toolkit plugin registry and binary streaming.
+_rwPluginRegistryReadDataChunks = 0x003382C8; // type:func
+_rwPluginRegistryAddPluginStream = 0x00338458; // type:func
+_rwPluginRegistryAddPlgnStrmlwysCB = 0x00338498; // type:func
+_rwPluginRegistryAddPlgnStrmRightsCB = 0x003384D0; // type:func
+_rwPluginRegistryWriteDataChunks = 0x00338508; // type:func
+_rwPluginRegistrySkipDataChunks = 0x00338648; // type:func
+_rwPluginRegistryGetSize = 0x003386F0; // type:func
+_rwPluginRegistryInvokeRights = 0x00338768; // type:func
+_rwPluginRegistryClose = 0x003387D8; // type:func
+_rwPluginRegistryAddPlugin = 0x00338908; // type:func
+_rwPluginRegistryOpen = 0x00338C68; // type:func
+RwPluginRegistrySetFreeListCreateParams = 0x00338CB8; // type:func
+_rwPluginRegistrySetStaticPluginsSize = 0x00338CC8; // type:func
+_rwPluginRegistryGetPluginOffset = 0x00338D10; // type:func
+_rwPluginRegistryInitObject = 0x00338D40; // type:func
+_rwPluginRegistryDeInitObject = 0x00338DD8; // type:func
+_rwPluginRegistryCopyObject = 0x00338E38; // type:func
+toolkitNonFLRegList = 0x00667934; // type:u32
+numRegToolkits = 0x00667938; // type:u32
+_rwPluginRegFreeListBlockSize = 0x0066793C; // type:s32
+_rwPluginRegListPreallocBlocks = 0x00667940; // type:s32
+toolkitRegEntries = 0x0066C230; // type:u32
+toolkitRegEntriesSpace = 0x00825038; // type:char

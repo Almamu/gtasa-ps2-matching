@@ -31,7 +31,7 @@ glabel RpGeometryDestroy
     /* 27CBB4 0037CA34 8200113C */  lui        $s1, %hi(ourGlobals)
     /* 27CBB8 0037CA38 6000043C */  lui        $a0, %hi(D_00601220)
     /* 27CBBC 0037CA3C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 27CBC0 0037CA40 76E30C0C */  jal        func_00338DD8
+    /* 27CBC0 0037CA40 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 27CBC4 0037CA44 20128424 */   addiu     $a0, $a0, %lo(D_00601220)
     /* 27CBC8 0037CA48 5C00048E */  lw         $a0, 0x5C($s0)
     /* 27CBCC 0037CA4C 05008010 */  beqz       $a0, .L0037CA64
