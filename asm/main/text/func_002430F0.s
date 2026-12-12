@@ -24,7 +24,7 @@ glabel func_002430F0
     /* 14329C 0024311C 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 1432A0 00243120 ACFA2290 */  lbu        $v0, %lo(D_006FFAAC)($at)
     /* 1432A4 00243124 10004010 */  beqz       $v0, .L00243168
-    /* 1432A8 00243128 281380AF */   sw        $zero, %gp_rel(D_0066C518)($gp)
+    /* 1432A8 00243128 281380AF */   sw        $zero, %gp_rel(m_sDeadPedWalkingTimer__13CEventScanner)($gp)
     /* 1432AC 0024312C 08004010 */  beqz       $v0, .L00243150
     /* 1432B0 00243130 7000043C */   lui       $a0, %hi(FrontEndMenuManager)
     /* 1432B4 00243134 F0AF8527 */  addiu      $a1, $gp, %gp_rel(D_006661E0)

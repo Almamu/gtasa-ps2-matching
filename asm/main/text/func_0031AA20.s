@@ -847,8 +847,8 @@ glabel func_0031AA20
     /* 21B7F0 0031B670 00000000 */  nop
     /* 21B7F4 0031B674 36080046 */  c.le.s     $f1, $f0
     /* 21B7F8 0031B678 06000145 */  bc1t       .L0031B694
-    /* 21B7FC 0031B67C 5CC697C7 */   lwc1      $f23, %gp_rel(D_0066784C)($gp)
-    /* 21B800 0031B680 60C680C7 */  lwc1       $f0, %gp_rel(D_00667850)($gp)
+    /* 21B7FC 0031B67C 5CC697C7 */   lwc1      $f23, %gp_rel(PLANE_STD_PROP_SPEED__6CPlane)($gp)
+    /* 21B800 0031B680 60C680C7 */  lwc1       $f0, %gp_rel(PLANE_MAX_PROP_SPEED__6CPlane)($gp)
     /* 21B804 0031B684 01001746 */  sub.s      $f0, $f0, $f23
     /* 21B808 0031B688 02080046 */  mul.s      $f0, $f1, $f0
     /* 21B80C 0031B68C 08000010 */  b          .L0031B6B0
@@ -857,7 +857,7 @@ glabel func_0031AA20
     /* 21B814 0031B694 34080046 */  c.lt.s     $f1, $f0
     /* 21B818 0031B698 05000045 */  bc1f       .L0031B6B0
     /* 21B81C 0031B69C 00000000 */   nop
-    /* 21B820 0031B6A0 58C680C7 */  lwc1       $f0, %gp_rel(D_00667848)($gp)
+    /* 21B820 0031B6A0 58C680C7 */  lwc1       $f0, %gp_rel(PLANE_MIN_PROP_SPEED__6CPlane)($gp)
     /* 21B824 0031B6A4 01B80046 */  sub.s      $f0, $f23, $f0
     /* 21B828 0031B6A8 02080046 */  mul.s      $f0, $f1, $f0
     /* 21B82C 0031B6AC C0BD0046 */  add.s      $f23, $f23, $f0
@@ -934,7 +934,7 @@ glabel func_0031AA20
     /* 21B924 0031B7A4 FC0900E6 */  swc1       $f0, 0x9FC($s0)
   .L0031B7A8:
     /* 21B928 0031B7A8 2C0A02C6 */  lwc1       $f2, 0xA2C($s0)
-    /* 21B92C 0031B7AC 64C680C7 */  lwc1       $f0, %gp_rel(D_00667854)($gp)
+    /* 21B92C 0031B7AC 64C680C7 */  lwc1       $f0, %gp_rel(PLANE_ROC_PROP_SPEED__6CPlane)($gp)
     /* 21B930 0031B7B0 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 21B934 0031B7B4 41B80246 */  sub.s      $f1, $f23, $f2
     /* 21B938 0031B7B8 02000146 */  mul.s      $f0, $f0, $f1
@@ -986,7 +986,7 @@ glabel func_0031AA20
     /* 21B9E8 0031B868 62006010 */  beqz       $v1, .L0031B9F4
     /* 21B9EC 0031B86C 00000000 */   nop
     /* 21B9F0 0031B870 2C0A01C6 */  lwc1       $f1, 0xA2C($s0)
-    /* 21B9F4 0031B874 58C680C7 */  lwc1       $f0, %gp_rel(D_00667848)($gp)
+    /* 21B9F4 0031B874 58C680C7 */  lwc1       $f0, %gp_rel(PLANE_MIN_PROP_SPEED__6CPlane)($gp)
     /* 21B9F8 0031B878 36080046 */  c.le.s     $f1, $f0
     /* 21B9FC 0031B87C 0B000045 */  bc1f       .L0031B8AC
     /* 21BA00 0031B880 44000326 */   addiu     $v1, $s0, 0x44
@@ -1067,7 +1067,7 @@ glabel func_0031AA20
     /* 21BB18 0031B998 36100146 */  c.le.s     $f2, $f1
     /* 21BB1C 0031B99C 0D000145 */  bc1t       .L0031B9D4
     /* 21BB20 0031B9A0 00000000 */   nop
-    /* 21BB24 0031B9A4 5CC680C7 */  lwc1       $f0, %gp_rel(D_0066784C)($gp)
+    /* 21BB24 0031B9A4 5CC680C7 */  lwc1       $f0, %gp_rel(PLANE_STD_PROP_SPEED__6CPlane)($gp)
     /* 21BB28 0031B9A8 36100046 */  c.le.s     $f2, $f0
     /* 21BB2C 0031B9AC 06000145 */  bc1t       .L0031B9C8
     /* 21BB30 0031B9B0 01100146 */   sub.s     $f0, $f2, $f1

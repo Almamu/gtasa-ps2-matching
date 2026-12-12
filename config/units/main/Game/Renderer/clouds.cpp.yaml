@@ -3,6 +3,8 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - Init__7CCloudsFv
 - MovingFogInit__7CCloudsFv
+- MovingFogRender__7CCloudsFv
+- MovingFog_Update__7CCloudsFv
 - SetUpOneSkyPoly__7CCloudsF7CVector7CVector7CVector7CVectorUcUcUcUcUcUc
 - Update__7CCloudsFv
 - VolumetricCloudsInit__7CCloudsFv
@@ -15,3 +17,4 @@ constants:
   Init__7CCloudsFv+0x50: 0x00667528
   Init__7CCloudsFv+0x54: 0x005FFCE8
   Init__7CCloudsFv+0x58: 0x005FFCF8
+  fgMovingFogAlphaFader: 0x00667534

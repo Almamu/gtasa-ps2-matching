@@ -8,6 +8,7 @@ matched:
 - AddWaveToResult__11CWaterLevelFffPfffP7CVector
 - AddWaveToResult__11CWaterLevelFiiPfff
 - BlockHit__11CWaterLevelFii
+- CalculateWavesOnlyForCoordinate__11CWaterLevelFiiffPf
 - CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy
 - FillQuadsAndTrianglesList__11CWaterLevelFv
 - FindNearestWaterAndItsFlow__11CWaterLevelFv
@@ -18,6 +19,7 @@ matched:
 - MarkQuadsAndPolysToBeRendered__11CWaterLevelFiib
 - PreRenderWater__11CWaterLevelFv
 - RenderFlatWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
+- RenderWaterFog__11CWaterLevelFv
 - RenderWaterRectangle__11CWaterLevelFiiii7CRenPar7CRenPar7CRenPar7CRenPar
 - ScanThroughBlocks__11CWaterLevelFv
 - SetCameraRange__11CWaterLevelFv
@@ -36,6 +38,8 @@ constants:
   CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy+0x118: 0x0064BD90
   HandleBeachToysStuff__11CWaterLevelFv+0x44: 0x0066B4E4
   HandleBeachToysStuff__11CWaterLevelFv+0x58: 0x0069EA38
+  MultX: 0x005F8C50
+  MultY: 0x005F8C70
   WaterLevelInitialise__11CWaterLevelFv+0xa8: 0x005F8AF0
   WaterLevelInitialise__11CWaterLevelFv+0xc0: 0x005F8B00
   WaterLevelInitialise__11CWaterLevelFv+0xd8: 0x00664F98
@@ -46,5 +50,7 @@ constants:
   WaterLevelInitialise__11CWaterLevelFv+0x76c: 0x005F8C28
   WaterLevelInitialise__11CWaterLevelFv+0x794: 0x00664FA0
   WaterLevelInitialise__11CWaterLevelFv+0x7bc: 0x005F8C38
+  fWaterFogInsideFader: 0x0066B4DC
+  fWaterFogVolumeLeaveFadeWaitTimer: 0x0066B4E0
   gWaterFogIndex: 0x0066B4D4
   gbPlayerIsInsideWaterFog: 0x0066B4D8

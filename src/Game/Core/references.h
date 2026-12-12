@@ -2,8 +2,8 @@
 
 #include "dma.h"
 
-// CReferences::aRefs, the references to entities the game can hold at once. Real name unknown: Android has the literal
-#define NUM_REFERENCES 3000  // real name unknown
+// CReferences::Init terminates the PS2 list at entry 2249 (0x002EB9C8).
+#define NUM_REFERENCES 2250  // real name unknown
 
 class CReference
 {

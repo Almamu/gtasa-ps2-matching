@@ -235,14 +235,14 @@ glabel func_0036E388
     /* 26E820 0036E6A0 E5FF4014 */  bnez       $v0, .L0036E638
     /* 26E824 0036E6A4 80100500 */   sll       $v0, $a1, 2
   .L0036E6A8:
-    /* 26E828 0036E6A8 52B70D0C */  jal        func_0036DD48
+    /* 26E828 0036E6A8 52B70D0C */  jal        RxPipelineLock
     /* 26E82C 0036E6AC 2D208002 */   daddu     $a0, $s4, $zero
     /* 26E830 0036E6B0 2D804000 */  daddu      $s0, $v0, $zero
     /* 26E834 0036E6B4 DA000012 */  beqz       $s0, .L0036EA20
     /* 26E838 0036E6B8 2D200002 */   daddu     $a0, $s0, $zero
     /* 26E83C 0036E6BC 2D306002 */  daddu      $a2, $s3, $zero
     /* 26E840 0036E6C0 1000A527 */  addiu      $a1, $sp, 0x10
-    /* 26E844 0036E6C4 B6B70D0C */  jal        func_0036DED8
+    /* 26E844 0036E6C4 B6B70D0C */  jal        RxLockedPipeAddFragment
     /* 26E848 0036E6C8 2D380000 */   daddu     $a3, $zero, $zero
     /* 26E84C 0036E6CC 1000A38F */  lw         $v1, 0x10($sp)
     /* 26E850 0036E6D0 28000424 */  addiu      $a0, $zero, 0x28
@@ -461,12 +461,12 @@ glabel func_0036E388
     /* 26EB60 0036E9E0 0100C854 */  bnel       $a2, $t0, .L0036E9E8
     /* 26EB64 0036E9E4 0000E6AC */   sw        $a2, 0x0($a3)
   .L0036E9E8:
-    /* 26EB68 0036E9E8 C8B40D0C */  jal        func_0036D320
+    /* 26EB68 0036E9E8 C8B40D0C */  jal        RxLockedPipeUnlock
     /* 26EB6C 0036E9EC 2D200002 */   daddu     $a0, $s0, $zero
     /* 26EB70 0036E9F0 2DA04000 */  daddu      $s4, $v0, $zero
     /* 26EB74 0036E9F4 04008056 */  bnel       $s4, $zero, .L0036EA08
     /* 26EB78 0036E9F8 8200023C */   lui       $v0, %hi(ourGlobals)
-    /* 26EB7C 0036E9FC A4AD0D0C */  jal        func_0036B690
+    /* 26EB7C 0036E9FC A4AD0D0C */  jal        RxPipelineDestroy
     /* 26EB80 0036EA00 2D200002 */   daddu     $a0, $s0, $zero
     /* 26EB84 0036EA04 8200023C */  lui        $v0, %hi(ourGlobals)
   .L0036EA08:

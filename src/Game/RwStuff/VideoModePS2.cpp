@@ -1,0 +1,41 @@
+#include <rwcore.h>
+
+#include "../Core/dma.h"
+
+// RenderWare extends its raster mode with CRT dimensions and GS buffer settings. Type name invented.
+struct Ps2VideoMode
+{
+    RwVideoMode raster;
+    RwInt32 displayWidth;
+    RwInt32 displayHeight;
+    RwInt32 displayDepth;
+    RwInt32 displayFlags;
+    RwUInt32 unknown28;
+    RwUInt32 unknown2C;
+    RwUInt8 drawBuffers;
+    RwUInt8 displayBuffers;
+    RwUInt8 displayMode;
+    RwUInt8 unknown33;
+};
+
+extern "C" Ps2VideoMode *func_0035AB98();
+
+extern "C" void func_00511BC0()
+{
+    Ps2VideoMode *mode = func_0035AB98();
+    mode->raster.width = DEFAULT_SCREEN_WIDTH;
+    mode->raster.height = DEFAULT_SCREEN_HEIGHT;
+    mode->raster.depth = 32;
+    mode->raster.flags = 0;
+    mode->raster.format = 0;
+    mode->displayWidth = DEFAULT_SCREEN_WIDTH;
+    mode->displayHeight = 512;
+    mode->displayDepth = 16;
+    mode->displayFlags = rwVIDEOMODEINTERLACE;
+    mode->unknown2C = 0;
+    mode->drawBuffers = 1;
+    mode->displayBuffers = 1;
+    mode->displayMode = 0;
+    mode->unknown33 = 0;
+    RwEngineSetVideoMode(-1);
+}

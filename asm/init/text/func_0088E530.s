@@ -107,7 +107,7 @@ glabel func_0088E530
     /* D1C 0088E69C 00000000 */   nop
     /* D20 0088E6A0 CC77140C */  jal        InitAtStartOfGame__9CGangWarsFv
     /* D24 0088E6A4 00000000 */   nop
-    /* D28 0088E6A8 505A130C */  jal        func_004D6940
+    /* D28 0088E6A8 505A130C */  jal        Clear__14CConversationsFv
     /* D2C 0088E6AC 00000000 */   nop
     /* D30 0088E6B0 605F130C */  jal        Clear__25CPedToPlayerConversationsFv
     /* D34 0088E6B4 00000000 */   nop
@@ -120,14 +120,14 @@ glabel func_0088E530
     /* D50 0088E6D0 65000010 */  b          .L0088E868
     /* D54 0088E6D4 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E6D8:
-    /* D58 0088E6D8 94ED130C */  jal        func_004FB650
+    /* D58 0088E6D8 94ED130C */  jal        Initialise__18CCustomRoadsignMgrFv
     /* D5C 0088E6DC 00000000 */   nop
     /* D60 0088E6E0 03004014 */  bnez       $v0, .L0088E6F0
     /* D64 0088E6E4 00000000 */   nop
     /* D68 0088E6E8 5F000010 */  b          .L0088E868
     /* D6C 0088E6EC 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E6F0:
-    /* D70 0088E6F0 14AE0B0C */  jal        func_002EB850
+    /* D70 0088E6F0 14AE0B0C */  jal        Init__11CReferencesFv
     /* D74 0088E6F4 00000000 */   nop
     /* D78 0088E6F8 40B5080C */  jal        DebugInitTextBuffer__6CDebugFv
     /* D7C 0088E6FC 00000000 */   nop
@@ -211,7 +211,7 @@ glabel func_0088E530
     /* EB4 0088E834 8494070C */  jal        Init__9CPathFindFv
     /* EB8 0088E838 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* EBC 0088E83C 6A00043C */  lui        $a0, %hi(ThePaths)
-    /* EC0 0088E840 A8A9070C */  jal        func_001EA6A0
+    /* EC0 0088E840 A8A9070C */  jal        AllocatePathFindInfoMem__9CPathFindFv
     /* EC4 0088E844 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* EC8 0088E848 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* ECC 0088E84C 00000000 */   nop

@@ -33,6 +33,7 @@
 #include "../ModelInfo/TimeModelInfo.h"
 #include "../ModelInfo/ClumpModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
+#include "../ModelInfo/ModelInfoAccel.h"
 #include "../ModelInfo/VehicleModelInfo.h"
 #include "../ModelInfo/PedModelInfo.h"
 #include "../ModelInfo/WeaponModelInfo.h"
@@ -639,7 +640,7 @@ int32 CFileLoader::LoadAnimatedClumpObject(const char *pLine)
     return id;
 }
 
-int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
+inline int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
 {
     char *PathName[21];  // the DWARF's type: an array of pointers, used as the name's (large enough) buffer
     int32 nPathIndex;
@@ -648,7 +649,7 @@ int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
     return nPathIndex;
 }
 
-void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
+inline void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, width, density;
@@ -669,7 +670,7 @@ void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
                                   0);
 }
 
-void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
+inline void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, islandWidth, density;
@@ -1115,8 +1116,9 @@ static void AddBuildingInstancesToWorld(uint32 extra)
         pEntity = gpLoadedBuildings[i];
         if (pEntity->GetLodIndex() != -1)
         {
-            pEntity->SetLod(gpLoadedBuildings[pEntity->GetLodIndex()]);
-            pEntity->GetLod()->AddLodChild();
+            pLod = gpLoadedBuildings[pEntity->GetLodIndex()];
+            pEntity->SetLod(pLod);
+            pLod->AddLodChild();
         }
         else
             pEntity->SetLod(NULL);
@@ -1186,7 +1188,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fElasticity = 0.1f;
     // floats with half of it under water, as object.dat's percentage column works it out below
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fBuoyancyConstant =
-        OBJECT_INFINITE_MASS * PHYSICAL_GRAVITY * (100.0f / 50.0f);
+        ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fMass * PHYSICAL_GRAVITY * (100.0f / 50.0f);
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fUprootLimit = 0.0f;
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_fCollisionDamageMultiplier = 1.0f;
     ms_aObjectInfo[OBJECT_INFO_DEFAULT].m_nCollisionDamageEffect = 0;
@@ -1214,7 +1216,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
 
     int32 nObjectIndex = NUM_BUILTIN_OBJECT_INFOS;
 
-    for (pLine = CFileLoader::LoadLine(fid); pLine; pLine = CFileLoader::LoadLine(fid))
+    while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
     {
         if (*pLine == ';' || *pLine == '\0')
             continue;
@@ -1247,7 +1249,7 @@ void CObjectData::Initialise(char *pFilename, bool bReload)
             ms_aObjectInfo[nObjectIndex].m_pFxSysBP = g_fxMan.FindFxSystemBP(fxName);
 
         ms_aObjectInfo[nObjectIndex].m_fBuoyancyConstant =
-            ms_aObjectInfo[nObjectIndex].m_fMass * (100.0f / fPercentSubmerged) * PHYSICAL_GRAVITY;
+            ms_aObjectInfo[nObjectIndex].m_fMass * PHYSICAL_GRAVITY * (100.0f / fPercentSubmerged);
         ms_aObjectInfo[nObjectIndex].m_nCollisionDamageEffect = Num1;
         ms_aObjectInfo[nObjectIndex].m_nCollisionSpecial = Num2;
         ms_aObjectInfo[nObjectIndex].m_CamAvoidThis = CamAvoid;
@@ -2016,7 +2018,7 @@ void CFileLoader::LoadScene(const char *pFilename)
 
     gNumLoadedBuildings = 0;
 
-    id = CFileMgr::OpenFile(pFilename, "rb");
+    id = CFileMgr::OpenFile(pFilename, "r");
 
     while ((pLine = LoadLine(id)) != NULL)
     {
@@ -2117,14 +2119,11 @@ void CFileLoader::LoadScene(const char *pFilename)
                     LoadTimeCyclesModifier(pLine);
                     break;
                 }
-
-                // "path" sections aren't read here: the first line of one ends the file. Android has a
-                // `case LOADING_IGNORE: goto done;` (its own note calls the goto a reconstruction), which puts the case
-                // in the jump table. PC's table starts at LOADING_INSTANCES (5b8916) and tests IGNORE here (5b8a09),
-                // so PC's code rules that form out (RV)
-                if (status == LOADING_IGNORE)
-                    break;
             }
+
+            // The first content line of a path section ends scene loading.
+            if (status == LOADING_IGNORE)
+                break;
         }
     }
 
@@ -2222,16 +2221,30 @@ void CFileLoader::LoadTimeCyclesModifier(const char *pLine)
     CTimeCycle::AddOne(bBox, farClip, index, fPercentage, fRange, fLODMult);
 }
 
+extern CModelInfoAccelerator gModelInfoAccelerator;
+
 void CStreaming::LoadCdDirectory()
 {
     int32 prevModel = -1;  // unused: libGTASA's DWARF (4652, const -1)
     int32 i;
 
-    ms_imageOffsets[0] = 0;
-    for (i = 1; i < NUM_STREAMING_IMAGES; i++)
-        ms_imageOffsets[i] = -1;
+    while (!CFileMgr::GetCdFile("\\MODELS\\GTA3.IMG;1", ms_imageOffsets[0], ms_imageSizes[0]))
+    {
+    }
 
-    ms_imageSize = GetGTA3ImgSize();
+    for (i = 1; i < NUM_STREAMING_IMAGES; i++)
+    {
+        sprintf(gString, "\\MODELS\\GTA3_%d.IMG;1", i);
+        if (!CFileMgr::GetCdFile(gString, ms_imageOffsets[i], ms_imageSizes[i]))
+            ms_imageOffsets[i] = -1;
+    }
+
+    if (!CFileMgr::GetCdFile("\\MODELS\\GTA_INT.IMG;1", ms_interiorImageOffsets[0], ms_imageSize))
+        ms_interiorImageOffsets[0] = -1;
+    if (!CFileMgr::GetCdFile("\\MODELS\\GTA_INT1.IMG;1", ms_interiorImageOffsets[1], ms_imageSize))
+        ms_interiorImageOffsets[1] = -1;
+
+    ms_imageSize = ms_imageSizes[0];
 
     // original bug: the name is read before the bound is tested, so with all eight images in use it reads past
     // ms_files
@@ -2247,20 +2260,17 @@ void CStreaming::LoadCdDirectory()
     ms_imageSize /= CDSTREAM_SECTOR_SIZE;
 }
 
-// Android's, with PC's reads, and the unused `isValid` Android declares put to use: the unknown extension's arm clears
-// it and the GetCdPosnAndSize test is skipped for it. cl threads that arm's jump straight to the `prevModel = -1`
-// below, keeping the arm in place after the SCM arm as the original does (a `prevModel = -1; continue;` there, or a
-// goto, is tail-merged and laid out at the end of the loop).
 void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
 {
     s_native fid;
     uint32 posn, size;
     int32 index;
+    CBaseModelInfo *pModelInfo;
     char *pDot;
     int32 prevModel = -1;
     bool isValid;
 
-    fid = CFileMgr::OpenFile(pDirName, "rb");
+    fid = CFileMgr::OpenFile(pDirName, "r");
 
     if (fid > 0)
     {
@@ -2275,31 +2285,25 @@ void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
         {
             CFileMgr::Read(fid, (char *)&info, sizeof(info));
 
+            isValid = false;
             if (info.size > ms_streamingBufferSize)
                 ms_streamingBufferSize = info.size;
 
             info.name[sizeof(info.name) - 1] = '\0';
             pDot = strchr(info.name, '.');
 
-            // a model's name is 20 characters at most (the 21-character buffers the IDE loaders read into)
-            if (pDot == NULL || pDot - info.name > 20)
-            {
-                info.name[sizeof(info.name) - 1] = '\0';
-                prevModel = -1;
-                continue;
-            }
-
             *pDot = '\0';
-            isValid = true;
 
             if (!strnicmp(pDot + 1, "DFF", 3))
             {
-                if (CModelInfo::GetModelInfo(info.name, &index) == NULL)
+                gModelInfoAccelerator.GetEntry(&pModelInfo, &index, info.name);
+                if (pModelInfo != NULL)
+                    isValid = true;
+                else
                 {
-                    info.posn |= imgIndex << 24;  // the image's index in the position's top byte
+                    info.posn |= imgIndex << 24;
                     ms_pExtraObjectsDir->AddItem(info);
                     prevModel = -1;
-                    continue;
                 }
             }
             else if (!strnicmp(pDot + 1, "TXD", 3))
@@ -2311,6 +2315,7 @@ void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
                     AddVehicleRemapTxd(info.name, index);
                 }
                 index += RESOURCE_ID_TXD;
+                isValid = true;
             }
             else if (!strnicmp(pDot + 1, "COL", 3))
             {
@@ -2318,6 +2323,7 @@ void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
                 if (index == -1)
                     index = CColStore::AddColSlot(info.name);
                 index += RESOURCE_ID_COL;
+                isValid = true;
             }
             else if (!strnicmp(pDot + 1, "IPL", 3))
             {
@@ -2325,43 +2331,53 @@ void CStreaming::LoadCdDirectory(const char *pDirName, int32 imgIndex)
                 if (index == -1)
                     index = CIplStore::AddIplSlot(info.name);
                 index += RESOURCE_ID_IPL;
+                isValid = true;
             }
             else if (!strnicmp(pDot + 1, "DAT", 3))
             {
                 sscanf(&info.name[5], "%d", &index);  // the path region's number, after "nodes"
                 index += RESOURCE_ID_DAT;
+                isValid = true;
             }
             else if (!strnicmp(pDot + 1, "IFP", 3))
             {
-                index = CAnimManager::RegisterAnimBlock(info.name) + RESOURCE_ID_IFP;
+                index = CAnimManager::RegisterAnimBlock(info.name);
+                isValid = true;
+                index += RESOURCE_ID_IFP;
             }
             else if (!strnicmp(pDot + 1, "RRR", 3))
             {
-                index = CVehicleRecording::RegisterRecordingFile(info.name) + RESOURCE_ID_RRR;
+                index = CVehicleRecording::RegisterRecordingFile(info.name);
+                isValid = true;
+                index += RESOURCE_ID_RRR;
             }
             else if (!strnicmp(pDot + 1, "SCM", 3))
             {
-                index = CTheScripts::StreamedScripts.RegisterScript(info.name) + RESOURCE_ID_SCM;
+                index = CTheScripts::StreamedScripts.RegisterScript(info.name);
+                isValid = true;
+                index += RESOURCE_ID_SCM;
             }
             else
             {
                 *pDot = '.';
-                isValid = false;
+                prevModel = -1;
             }
 
-            if (isValid && !ms_aInfoForModel[index].GetCdPosnAndSize(posn, size))
+            if (isValid)
             {
-                ms_aInfoForModel[index].SetCdImage(imgIndex);
-                if (info.realSize != 0)
-                    info.size = info.realSize;
-                ms_aInfoForModel[index].SetCdPosnAndSize(info.posn, info.size);
-                ms_aInfoForModel[index].ClearFlags();
-                if (prevModel != -1)
-                    ms_aInfoForModel[prevModel].SetNextModelOnCd(index);
-                prevModel = index;
+                if (ms_aInfoForModel[index].GetCdPosnAndSize(posn, size))
+                    prevModel = -1;
+                else
+                {
+                    ms_aInfoForModel[index].SetCdImage(imgIndex);
+                    if (info.realSize != 0)
+                        info.size = info.realSize;
+                    ms_aInfoForModel[index].SetCdPosnAndSize(info.posn, info.size);
+                    if (prevModel != -1)
+                        ms_aInfoForModel[prevModel].SetNextModelOnCd(index);
+                    prevModel = index;
+                }
             }
-            else
-                prevModel = -1;
         }
 
         CFileMgr::CloseFile(fid);
@@ -2818,6 +2834,26 @@ void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int ste
         const uint32 b = uint32(blue + fraction * (targetBlue - blue)) & 255;
         const uint32 g = uint32(green + fraction * (targetGreen - green)) & 255;
         const uint32 r = uint32(red + fraction * (targetRed - red)) & 255;
+        *dest = (a << 24) | (b << 16) | (g << 8) | r;
+        ++source;
+        ++dest;
+    }
+}
+
+void BrightenDirtPalette(uint32 *dest, const uint32 *source, float offset)
+{
+    for (int i = 0; i < 16; ++i)
+    {
+        const uint32 color = *source;
+        const float alpha = float((color >> 24) & 255);
+        const float blue = float((color >> 16) & 255) + offset;
+        const float green = float((color >> 8) & 255) + offset;
+        const float red = float(color & 255) + offset;
+
+        const uint32 a = (uint8)uint32(alpha > 255.0f ? 255.0f : alpha);
+        const uint32 b = (uint8)uint32(blue > 255.0f ? 255.0f : blue);
+        const uint32 g = (uint8)uint32(green > 255.0f ? 255.0f : green);
+        const uint32 r = (uint8)uint32(red > 255.0f ? 255.0f : red);
         *dest = (a << 24) | (b << 16) | (g << 8) | r;
         ++source;
         ++dest;

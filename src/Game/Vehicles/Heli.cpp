@@ -1287,13 +1287,16 @@ bool CHeli::SendDownSwat()
     if (m_nSwatOnBoard == 0)
         return false;
 
-    if (m_nPhysicalFlags.bIsInWater || !CStreaming::HasModelLoaded(MODEL_SWAT))
+    if (m_nPhysicalFlags.bIsInWater)
         return false;
 
+    if (!CStreaming::HasModelLoaded(MODEL_SWAT))
+        return false;
 
     if (CGeneral::GetRandomNumber() & 127)
         return false;
 
+    // TODO(#325): Magnitude uses the shared PS2 accumulator and square-root sequence.
     if ((GetPosition() - TargetPedCoors).Magnitude() > 50.0f)
         return false;
 

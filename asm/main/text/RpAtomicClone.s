@@ -42,7 +42,7 @@ glabel RpAtomicClone
     /* 279A80 00379900 00000000 */   nop
     /* 279A84 00379904 04004052 */  beql       $s2, $zero, .L00379918
     /* 279A88 00379908 1800048E */   lw        $a0, 0x18($s0)
-    /* 279A8C 0037990C ACF20D0C */  jal        func_0037CAB0
+    /* 279A8C 0037990C ACF20D0C */  jal        RpGeometryAddRef
     /* 279A90 00379910 2D204002 */   daddu     $a0, $s2, $zero
     /* 279A94 00379914 1800048E */  lw         $a0, 0x18($s0)
   .L00379918:

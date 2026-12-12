@@ -1,6 +1,7 @@
 src: src/Game/Core/Main.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- AppEventHandler__F7RsEventPv
 - CreateIdleThread__Fv
 - DoFade__Fv
 - DoRWStuffEndOfFrame__Fv

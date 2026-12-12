@@ -147,7 +147,9 @@ UInt16 RandomWindowVals[64] = {
 float GetDayNightBalance()
 {
     float fBDN = 0.0f;
-    const float minutes = CClock::GetMinutesSinceMidnight();
+    const UInt32 minute = CClock::ms_nGameClockMinutes;
+    const Int32 totalMinutes = minute + CClock::ms_nGameClockHours * CLOCK_MINUTES_PER_HOUR;
+    const float minutes = CClock::ms_nGameClockSeconds / 60.0f + totalMinutes;
 
     if (minutes < DAYNIGHT_NIGHT_END_MINUTES)
         fBDN = 1.0f;

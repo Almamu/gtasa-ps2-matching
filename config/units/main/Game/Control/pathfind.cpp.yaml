@@ -7,7 +7,9 @@ matched:
 - AddInteriorLink__9CPathFindFii
 - AddNodeToList__9CPathFindFP9CPathNodei
 - AddNodeToNewInterior__9CPathFindFfffbScScScScScSc
+- AllocatePathFindInfoMem__9CPathFindFv
 - AreNodesLoadedForArea__9CPathFindFffff
+- CalcRoadDensity__9CPathFindFff
 - CompleteNewInterior__9CPathFindFP12CNodeAddress
 - ComputeRoute__9CPathFindFUcRC7CVectorRC7CVectorRC12CNodeAddressR10CNodeRoute
 - CountNeighboursToBeSwitchedOff__9CPathFindFP9CPathNode
@@ -28,6 +30,7 @@ matched:
 - FindXRegionForCoors__9CPathFindFf
 - FindYCoorsForRegion__9CPathFindFi
 - FindYRegionForCoors__9CPathFindFf
+- GeneratePedCreationCoors_Interior__9CPathFindFffP7CVectorP12CNodeAddressP12CNodeAddressPf
 - GeneratePedCreationCoors__9CPathFindFffffffP7CVectorP12CNodeAddressP12CNodeAddressPfbP7CMatrix
 - Init__9CPathFindFv
 - IsWaterNodeNearby__9CPathFindF7CVectorf
@@ -36,6 +39,7 @@ matched:
 - MakeRequestForNodesToBeLoaded__9CPathFindFffff
 - MarkRoadNodeAsDontWander__9CPathFindFfff
 - OneWayLaneOffset__12CCarPathLinkFv
+- PreparePathData__9CPathFindFv
 - ReInit__9CPathFindFv
 - RecordNodesClosestToCoors__9CPathFindF7CVectorUciP12CNodeAddressfbbbb
 - ReleaseRequestedNodes__9CPathFindFv

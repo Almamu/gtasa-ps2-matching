@@ -14,12 +14,12 @@ glabel func_00896CB0
     /* 9334 00896CB4 3000BFFF */  sd         $ra, 0x30($sp)
     /* 9338 00896CB8 2000B27F */  sq         $s2, 0x20($sp)
     /* 933C 00896CBC 1000B17F */  sq         $s1, 0x10($sp)
-    /* 9340 00896CC0 80AD0D0C */  jal        func_0036B600
+    /* 9340 00896CC0 80AD0D0C */  jal        RxPipelineCreate
     /* 9344 00896CC4 0000B07F */   sq        $s0, 0x0($sp)
     /* 9348 00896CC8 2D884000 */  daddu      $s1, $v0, $zero
     /* 934C 00896CCC BC002012 */  beqz       $s1, .L00896FC0
     /* 9350 00896CD0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 9354 00896CD4 52B70D0C */  jal        func_0036DD48
+    /* 9354 00896CD4 52B70D0C */  jal        RxPipelineLock
     /* 9358 00896CD8 00000000 */   nop
     /* 935C 00896CDC D6550E0C */  jal        func_00395758
     /* 9360 00896CE0 2D804000 */   daddu     $s0, $v0, $zero
@@ -32,12 +32,12 @@ glabel func_00896CB0
     /* 9378 00896CF8 2D200002 */  daddu      $a0, $s0, $zero
     /* 937C 00896CFC 2D280000 */  daddu      $a1, $zero, $zero
     /* 9380 00896D00 2D304002 */  daddu      $a2, $s2, $zero
-    /* 9384 00896D04 B6B70D0C */  jal        func_0036DED8
+    /* 9384 00896D04 B6B70D0C */  jal        RxLockedPipeAddFragment
     /* 9388 00896D08 2D380000 */   daddu     $a3, $zero, $zero
     /* 938C 00896D0C 0000458E */  lw         $a1, 0x0($s2)
     /* 9390 00896D10 2D200002 */  daddu      $a0, $s0, $zero
     /* 9394 00896D14 2D300000 */  daddu      $a2, $zero, $zero
-    /* 9398 00896D18 B6BC0D0C */  jal        func_0036F2D8
+    /* 9398 00896D18 B6BC0D0C */  jal        RxPipelineFindNodeByName
     /* 939C 00896D1C 2D380000 */   daddu     $a3, $zero, $zero
     /* 93A0 00896D20 8900043C */  lui        $a0, %hi(D_0088D140)
     /* 93A4 00896D24 6000053C */  lui        $a1, %hi(D_00601530)
@@ -167,13 +167,13 @@ glabel func_00896CB0
     /* 9594 00896F14 10000624 */  addiu      $a2, $zero, 0x10
     /* 9598 00896F18 DA550E0C */  jal        func_00395768
     /* 959C 00896F1C 05000724 */   addiu     $a3, $zero, 0x5
-    /* 95A0 00896F20 C8B40D0C */  jal        func_0036D320
+    /* 95A0 00896F20 C8B40D0C */  jal        RxLockedPipeUnlock
     /* 95A4 00896F24 2D200002 */   daddu     $a0, $s0, $zero
     /* 95A8 00896F28 0000458E */  lw         $a1, 0x0($s2)
     /* 95AC 00896F2C 2D884000 */  daddu      $s1, $v0, $zero
     /* 95B0 00896F30 2D202002 */  daddu      $a0, $s1, $zero
     /* 95B4 00896F34 2D300000 */  daddu      $a2, $zero, $zero
-    /* 95B8 00896F38 B6BC0D0C */  jal        func_0036F2D8
+    /* 95B8 00896F38 B6BC0D0C */  jal        RxPipelineFindNodeByName
     /* 95BC 00896F3C 2D380000 */   daddu     $a3, $zero, $zero
     /* 95C0 00896F40 2D804000 */  daddu      $s0, $v0, $zero
     /* 95C4 00896F44 40000524 */  addiu      $a1, $zero, 0x40
@@ -197,11 +197,11 @@ glabel func_00896CB0
     /* 960C 00896F8C 02000524 */  addiu      $a1, $zero, 0x2
     /* 9610 00896F90 E4560E0C */  jal        func_00395B90
     /* 9614 00896F94 384EC624 */   addiu     $a2, $a2, %lo(func_00394E38)
-    /* 9618 00896F98 5900063C */  lui        $a2, %hi(func_0058D790)
+    /* 9618 00896F98 5900063C */  lui        $a2, %hi(PS2SpriteInstance__FP17PS2SpriteMeshDataPPv)
     /* 961C 00896F9C 2D200002 */  daddu      $a0, $s0, $zero
     /* 9620 00896FA0 03000524 */  addiu      $a1, $zero, 0x3
     /* 9624 00896FA4 E4560E0C */  jal        func_00395B90
-    /* 9628 00896FA8 90D7C624 */   addiu     $a2, $a2, %lo(func_0058D790)
+    /* 9628 00896FA8 90D7C624 */   addiu     $a2, $a2, %lo(PS2SpriteInstance__FP17PS2SpriteMeshDataPPv)
     /* 962C 00896FAC 5900063C */  lui        $a2, %hi(func_0058D930)
     /* 9630 00896FB0 2D200002 */  daddu      $a0, $s0, $zero
     /* 9634 00896FB4 04000524 */  addiu      $a1, $zero, 0x4

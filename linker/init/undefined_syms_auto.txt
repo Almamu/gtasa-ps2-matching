@@ -1,3 +1,5 @@
+D_0064A2B0 = 0x64A2B0;
+D_0064A350 = 0x64A350;
 m_colourLeftUOffset__12CPostEffects = 0x6686A8;
 m_colourRightUOffset__12CPostEffects = 0x6686AC;
 m_colourTopVOffset__12CPostEffects = 0x6686B0;
@@ -6,6 +8,10 @@ SCREEN_EXTRA_MULT_CHANGE_RATE__12CPostEffects = 0x6686C0;
 SCREEN_EXTRA_MULT_BASE_CAP__12CPostEffects = 0x6686C4;
 SCREEN_EXTRA_MULT_BASE_MULT__12CPostEffects = 0x6686C8;
 ms_fLODDistance__5CDraw = 0x66B2E8;
+gImmediateMode3DMaterialPipeline = 0x66C494;
+gImmediateMode3DAtomicPipeline = 0x66C498;
+gGrassMaterialPipeline = 0x66C544;
+gGrassAtomicPipeline = 0x66C548;
 m_countSurfPropsAllocated__17CPlantSurfPropMgr = 0x66C55C;
 m_bRadiosity__12CPostEffects = 0x66C848;
 m_sfLogLookup__15CAEAudioUtility = 0x8801D0;

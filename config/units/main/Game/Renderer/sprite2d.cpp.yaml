@@ -2,6 +2,8 @@ src: src/Game/Renderer/sprite2d.cpp
 matched:
 - Delete__9CSprite2dFv
 - Draw2DPolygon__9CSprite2dFffffffffRC5CRGBA
+- DrawBarChart__9CSprite2dFffUsUcfScbb5CRGBA5CRGBA
+- DrawCircleAtNearClip__9CSprite2dFRC9CVector2DfRC5CRGBAi
 - DrawRect__9CSprite2dFRC5CRectRC5CRGBA
 - DrawRect__9CSprite2dFRC5CRectRC5CRGBARC5CRGBARC5CRGBARC5CRGBA
 - Draw__9CSprite2dFRC5CRectRC5CRGBA
@@ -19,3 +21,5 @@ matched:
 - SetVertices__9CSprite2dFiPfPfRC5CRGBA
 - __ct__9CSprite2dFv
 - __dt__9CSprite2dFv
+constants:
+  DrawBarChart__9CSprite2dFffUsUcfScbb5CRGBA5CRGBA+0x814: 0x00666EE0

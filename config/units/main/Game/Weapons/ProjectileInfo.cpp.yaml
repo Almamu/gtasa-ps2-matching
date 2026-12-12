@@ -9,6 +9,7 @@ matched:
 - RemoveNotAdd__15CProjectileInfoFP7CEntity11eWeaponType7CVector
 - RemoveProjectile__15CProjectileInfoFP15CProjectileInfoP11CProjectile
 - Update__15CProjectileInfoFv
+- __ct__15CProjectileInfoFv
 constants:
   Update__15CProjectileInfoFv+0x110: 0x00663C98
   Update__15CProjectileInfoFv+0x674: 0x00663C9C

@@ -146,15 +146,8 @@ CPedStuckChecker::CPedStuckChecker()
     m_nStuck = PED_NOT_STUCK;
 }
 
-// PC's differs from Android's in its flow: the second early-out falls through to the m_nStuck test, the
-// stand-for-jump branch sets m_nStuck itself, the counter's reset test comes first and the MAXes take 0.01f first.
-// The `!(... < ...)` is the original's test, a `<` on the line's hit plus one against the ped's height.
 bool CPedStuckChecker::TestPedStuck(CPed *pPed, CEventGroup *pEventGroup)
 {
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #1067).
-    // at function scope, so the store in the stand-for-jump branch stays, as the scope goes on past
-    // the calls after it. libGTASA's DWARF declares pEntity in the else block (line 100, after vecCheckDelta);
-    // `CEntity *pEntity = NULL;` there is 6 masked instructions off (fscope, 2026-11-16)
     CEntity *pEntity;
 
     if (!pPed->GetUsesCollision() || pPed->m_pAttachToEntity || pPed->GetPedState() == PED_DIE ||
@@ -165,18 +158,11 @@ bool CPedStuckChecker::TestPedStuck(CPed *pPed, CEventGroup *pEventGroup)
         return false;
     }
 
-    int32 nSolution = 0;
-
-    if (pPed->GetIsStanding() || pPed->GetWasStanding() ||
-        !((pPed->GetDamageEntity() && pPed->GetDamageImpulseMagnitude() > 0.0f) ||
-          (pPed->IsPlayer() && pPed->GetIsStuck())) ||
-        pPed->GetPedIntelligence()->GetTaskSwim() || pPed->GetPedIntelligence()->GetTaskJetPack() ||
-        pPed->GetPedIntelligence()->GetTaskClimb())
-    {
-        m_nStuckCounter = 0;
-        m_nStuck = PED_NOT_STUCK;
-    }
-    else
+    if (!pPed->GetIsStanding() && !pPed->GetWasStanding() &&
+        ((pPed->GetDamageEntity() && pPed->GetDamageImpulseMagnitude() > 0.0f) ||
+         (pPed->IsPlayer() && pPed->GetIsStuck())) &&
+        !pPed->GetPedIntelligence()->GetTaskSwim() && !pPed->GetPedIntelligence()->GetTaskJetPack() &&
+        !pPed->GetPedIntelligence()->GetTaskClimb())
     {
         CColPoint cCol1, cCol2;
         float fZ2 = 0.0f, fZ1 = 0.0f;
@@ -196,27 +182,24 @@ bool CPedStuckChecker::TestPedStuck(CPed *pPed, CEventGroup *pEventGroup)
             m_nStuckCounter++;
         }
 
-        if ((m_nStuckCounter > TIMER_STEPS_PER_SECOND / (MAX(0.01f, CTimer::GetTimeStep()) * 4.0f) &&
+        if ((m_nStuckCounter > TIMER_STEPS_PER_SECOND / (MAX(0.5f, CTimer::GetTimeStep()) * 4.0f) &&
              vecMoveDelta.MagnitudeSqr() < m_nStuckCounter * 0.01f) ||
             (pPed->m_nNoOfCollisionRecords > 1 &&
-             m_nStuckCounter > TIMER_STEPS_PER_SECOND / (MAX(0.01f, CTimer::GetTimeStep()) * 2.0f) &&
+             m_nStuckCounter > TIMER_STEPS_PER_SECOND / (MAX(0.5f, CTimer::GetTimeStep()) * 2.0f) &&
              CMaths::Abs(vecMoveDelta.z) < m_nStuckCounter * 0.004f))
         {
             if (!((3 + pPed->RandomSeed + CTimer::m_FrameCounter) & 7))
             {
-                vecCheckDelta = pPed->GetPosition();
-                vecCheckDelta.z += 1.0f;
+                fZ1 = 1.0f;
+                const CVector &position = pPed->GetPosition();
+                vecCheckDelta = position;
+                vecCheckDelta.z = fZ1 + vecCheckDelta.z;
                 fZ2 = pPed->GetPosition().z - 1.0f;
                 if (CWorld::ProcessVerticalLine(vecCheckDelta, fZ2, cCol1, pEntity, true, true, false, true, false,
                                                 false, NULL))
                 {
-                    if ((pPed->m_nPedFlags.bHeadStuckInCollision &&
-                         !(cCol1.GetPosition().z + 1.0f < pPed->GetPosition().z)) ||
-                        (pPed->GetDamageImpulseMagnitude() > 0.0f && pPed->GetDamageEntity() &&
-                         pPed->GetDamageEntity()->GetIsTypePed() && pPed->m_vecDamageNormal.z > 0.3f))
-                    {
-                    }
-                    else
+                    if (!pPed->m_nPedFlags.bHeadStuckInCollision ||
+                        cCol1.GetPosition().z + 1.0f < pPed->GetPosition().z)
                     {
                         vecCheckDelta.z = cCol1.GetPosition().z + 1.0f;
                         pPed->SetPosition(vecCheckDelta);
@@ -226,24 +209,22 @@ bool CPedStuckChecker::TestPedStuck(CPed *pPed, CEventGroup *pEventGroup)
                     }
 
                     pPed->SetIsStanding(true);
-                    m_nStuckCounter = 0;
                     m_nStuck = PED_NOT_STUCK;
+                    m_nStuckCounter = 0;
                 }
             }
             else
             {
-                // The original stores the player data in pEntity here, and nothing reads it (was FAKEMATCH #1067).
-                // cl 13 keeps a dead store to a local whose address escapes only when a call can follow it in the
-                // local's scope (GetEventOfType below, as pEntity is at function scope), and an escaped local's slot
-                // is shared with nothing in its scope, so a store into pEntity's slot that survives is pEntity's own
-                // (esc, 2026-11-25)
-                pEntity = (CEntity *)pPed->GetPlayerData();
-                m_nStuck = PED_STUCK_STAND_FOR_JUMP;
+                // TODO(#524) Recover the source of the two retail branches at 0x4787B8.
+                if (pPed->GetPlayerData())
+                    m_nStuck = PED_STUCK_STAND_FOR_JUMP;
+                else
+                    m_nStuck = PED_STUCK_STAND_FOR_JUMP;
             }
         }
         else if (pPed->m_nNoOfCollisionRecords == 1 && pPed->m_aCollisionRecordPtrs[0] &&
                  pPed->m_aCollisionRecordPtrs[0]->GetIsTypeBuilding() &&
-                 m_nStuckCounter > TIMER_STEPS_PER_SECOND / (MAX(0.01f, CTimer::GetTimeStep()) * 2.0f) &&
+                 m_nStuckCounter > TIMER_STEPS_PER_SECOND / (MAX(0.5f, CTimer::GetTimeStep()) * 2.0f) &&
                  CMaths::Abs(vecMoveDelta.z) < m_nStuckCounter * 0.004f)
         {
             vecCheckDelta.x = -vecMoveDelta.y;
@@ -276,9 +257,7 @@ bool CPedStuckChecker::TestPedStuck(CPed *pPed, CEventGroup *pEventGroup)
             else if (fZ2 > pPed->GetPosition().z - 1.0f && fZ2 < STUCK_NO_GROUND_Z1)
                 nPlaceOnGround = 2;
 
-            if (nPlaceOnGround > 0 && !pPed->m_nPedFlags.bHeadStuckInCollision &&
-                !(pPed->GetDamageImpulseMagnitude() > 0.0f && pPed->GetDamageEntity() &&
-                  pPed->GetDamageEntity()->GetIsTypePed() && pPed->m_vecDamageNormal.z > 0.3f))
+            if (nPlaceOnGround > 0 && !pPed->m_nPedFlags.bHeadStuckInCollision)
             {
                 if (nPlaceOnGround == 2)
                     pPed->SetPosition(cCol2.GetPosition());
@@ -306,6 +285,11 @@ bool CPedStuckChecker::TestPedStuck(CPed *pPed, CEventGroup *pEventGroup)
             m_nStuck = PED_STUCK_JUMP_FALLOFF_SIDE;
         }
     }
+    else
+    {
+        m_nStuckCounter = 0;
+        m_nStuck = PED_NOT_STUCK;
+    }
 
     if (m_nStuck != PED_NOT_STUCK)
     {
@@ -315,17 +299,13 @@ bool CPedStuckChecker::TestPedStuck(CPed *pPed, CEventGroup *pEventGroup)
             bUnderWater = true;
 
         if (bUnderWater)
-        {
             pPed->SetIsStanding(false);
-            return false;
-        }
-
+        else
         {
             CEventStuckInAir event(pPed);
             pEventGroup->Add(event, false);
+            return true;
         }
-
-        return true;
     }
 
     return false;
@@ -345,14 +325,6 @@ CEntityScanner::CEntityScanner()
 }
 
 CEntityScanner::~CEntityScanner()
-{
-    Clear();
-}
-
-CAttractorScanner::CAttractorScanner()
-    : m_bActivated(true),
-      m_pPreviousEffect(NULL),
-      m_pPreviousEntity(NULL)
 {
     Clear();
 }
@@ -572,6 +544,14 @@ void CAttractorScanner::Clear()
         if (i != QT_SHELTER && i != QT_SCRIPTED)
             m_minDistanceSquared[i] = 5.0f * 5.0f;
     }
+}
+
+inline CAttractorScanner::CAttractorScanner()
+    : m_bActivated(true),
+      m_pPreviousEffect(NULL),
+      m_pPreviousEntity(NULL)
+{
+    Clear();
 }
 
 // PC sets m_pPreviousEntity before m_pPreviousEffect, where Android sets the effect first
@@ -2078,20 +2058,29 @@ int CDecisionMakerTypes::CopyDecisionMaker(const int index, const int iType, con
     }
 }
 
-// PC sets m_fMaxInformFriendDistance to a literal 15.0f (an immediate), where Android's uses ms_fSenseRange, and a gang
-// ped's seeing range before its hearing range
+const float CPedIntelligence::ms_fSenseRange = 15.0f;
+const float CPedIntelligence::ms_fSenseRangeOfMissionPeds = 30.0f;
+const float CPedIntelligence::ms_fSenseRangeOfGangPeds = 40.0f;
+const float CPedIntelligence::ms_fFollowNodeThresholdDistance = 30.0f;
+
+inline CEventScanner::CEventScanner() : m_acquaintanceScanner(true, false, false)
+{
+    m_startTime = CTimer::GetTimeInMilliseconds() + CGeneral::GetRandomNumberInRange(0, 3000);
+}
+
+// The PS2 constructor inlines both scanner initializers before setting the gang ped ranges (0x480AE0–0x480C20).
 CPedIntelligence::CPedIntelligence(CPed *pPed)
     : m_pPed(pPed),
-      m_eventGroup(pPed),
       m_taskManager(pPed),
       m_eventHandler(pPed),
+      m_eventGroup(pPed),
       m_iDecisionMakerType(CDecisionMakerTypes::DEFAULT_DECISION_MAKER),
       m_iDecisionMakerTypeInGroup(CDecisionMakerTypes::DEFAULT_DECISION_MAKER),
       m_fHearingRange(ms_fSenseRange),
       m_fSeeingRange(ms_fSenseRange),
-      m_fFollowNodeThresholdDistance(ms_fFollowNodeThresholdDistance),
       m_iMaxNumFriendsToInform(3),
       m_fMaxInformFriendDistance(15.0f),
+      m_fFollowNodeThresholdDistance(ms_fFollowNodeThresholdDistance),
       m_iNextEventResponseSequence(-1),
       m_iHighestPriorityEventType(CEventTypes::EVENT_NONE),
       m_iHighestPriorityEventPriority(0),
@@ -2616,11 +2605,6 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
     m_bAlreadyHitByCar = false;
 }
 
-CEventScanner::CEventScanner() : m_acquaintanceScanner(true, false, false)
-{
-    m_startTime = CTimer::GetTimeInMilliseconds() + CGeneral::GetRandomNumberInRange(0, 3000);
-}
-
 void CEventScanner::ScanForEventsNow(const CPed &ped, const int iScanType)
 {
     CPedIntelligence *pPedIntelligence = ped.GetPedIntelligence();
@@ -2686,9 +2670,10 @@ void CEventScanner::ScanForEvents(CPed &ped)
         if (ped.m_pFire)
         {
             CEventOnFire event;
-            CTask *pCurrentTask;
-            if (!ped.IsPlayer() && (pCurrentTask = pedIntelligence.GetTaskActiveSimplest()) != NULL &&
-                !pCurrentTask->MakeAbortable(&ped, CTask::ABORT_PRIORITY_URGENT, &event))
+            CTask *pCurrentTask = NULL;
+            if (!ped.IsPlayer())
+                pCurrentTask = pedIntelligence.GetTaskActiveSimplest();
+            if (pCurrentTask && !pCurrentTask->MakeAbortable(&ped, CTask::ABORT_PRIORITY_URGENT, &event))
             {
                 CWeapon::GenerateDamageEvent(&ped, ped.m_pFire->m_pEntityStartedFire, WEAPONTYPE_FLAMETHROWER, 5,
                                              PED_SPHERE_CHEST, 0);
@@ -2702,17 +2687,15 @@ void CEventScanner::ScanForEvents(CPed &ped)
         m_sexyPedScanner.ScanForSexyPedEvents(ped, pedIntelligence.GetNearbyPeds(), CEntityScanner::MAX_NUM_ENTITIES);
 
         {
-            CPed *pTargetPed;
+            CPed *pTargetPed = NULL;
             CTask *pTaskActive = ped.GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT);
             if (pTaskActive)
-            {
                 pTargetPed = ((CTaskComplexKillPedOnFoot *)pTaskActive)->GetTargetPed();
-                if (pTargetPed && pTargetPed->m_pEntityStandingOn && ped.m_pEntityStandingOn &&
-                    pTargetPed->m_pEntityStandingOn->GetAreaCode() != ped.m_pEntityStandingOn->GetAreaCode())
-                {
-                    CEventAreaCodes event(pTargetPed);
-                    ped.GetPedIntelligence()->AddEvent(event, false);
-                }
+            if (pTargetPed && pTargetPed->m_pEntityStandingOn && ped.m_pEntityStandingOn &&
+                pTargetPed->m_pEntityStandingOn->GetAreaCode() != ped.m_pEntityStandingOn->GetAreaCode())
+            {
+                CEventAreaCodes event(pTargetPed);
+                ped.GetPedIntelligence()->AddEvent(event, false);
             }
         }
 
@@ -2728,12 +2711,15 @@ void CEventScanner::ScanForEvents(CPed &ped)
         }
 
         if (ped.m_nPedFlags.bInVehicle && ped.m_pMyVehicle &&
-            ped.m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT && !ped.IsPlayer() &&
-            FindPlayerPed()->m_pEntityStandingOn == ped.m_pMyVehicle)
+            ped.m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT && !ped.IsPlayer())
         {
-            CEventPedEnteredMyVehicle event(FindPlayerPed(), ped.m_pMyVehicle, 10);
-            event.SetResponseTaskType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR_AND_FLEE);
-            ped.GetPedIntelligence()->AddEvent(event, false);
+            CVehicle *pVehicle = ped.m_pMyVehicle;
+            if (FindPlayerPed()->m_pEntityStandingOn == pVehicle)
+            {
+                CEventPedEnteredMyVehicle event(FindPlayerPed(), pVehicle, 10);
+                event.SetResponseTaskType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR_AND_FLEE);
+                ped.GetPedIntelligence()->AddEvent(event, false);
+            }
         }
 
         if (ped.m_nHealth <= 0.0f && ped.IsAlive())
@@ -3351,10 +3337,6 @@ void CPedIntelligence::ProcessAfterPreRender()
 }
 
 // ahead of ProcessStaticCounter's ms_iNumCollisionFramesTolerance, for the exe's .rdata order (Android's :2536-2541)
-const float CPedIntelligence::ms_fSenseRange = 15.0f;
-const float CPedIntelligence::ms_fSenseRangeOfMissionPeds = 30.0f;
-const float CPedIntelligence::ms_fSenseRangeOfGangPeds = 40.0f;
-const float CPedIntelligence::ms_fFollowNodeThresholdDistance = 30.0f;
 const int CPedIntelligence::ms_iStaticCounterStuckCount = 30;
 
 void CPedIntelligence::ProcessEventHandler()

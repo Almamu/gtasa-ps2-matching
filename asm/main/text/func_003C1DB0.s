@@ -26,7 +26,7 @@ glabel func_003C1DB0
     /* 2C1F60 003C1DE0 1000448C */  lw         $a0, 0x10($v0)
     /* 2C1F64 003C1DE4 04008050 */  beql       $a0, $zero, .L003C1DF8
     /* 2C1F68 003C1DE8 0400028E */   lw        $v0, 0x4($s0)
-    /* 2C1F6C 003C1DEC A4AD0D0C */  jal        func_0036B690
+    /* 2C1F6C 003C1DEC A4AD0D0C */  jal        RxPipelineDestroy
     /* 2C1F70 003C1DF0 00000000 */   nop
     /* 2C1F74 003C1DF4 0400028E */  lw         $v0, 0x4($s0)
   .L003C1DF8:

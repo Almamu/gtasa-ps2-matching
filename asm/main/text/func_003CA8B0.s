@@ -1739,7 +1739,7 @@ glabel func_003CA8B0
     /* 2CC354 003CC1D4 5803A227 */  addiu      $v0, $sp, 0x358
     /* 2CC358 003CC1D8 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 2CC35C 003CC1DC 8802A227 */  addiu      $v0, $sp, 0x288
-    /* 2CC360 003CC1E0 20120F0C */  jal        func_003C4880
+    /* 2CC360 003CC1E0 20120F0C */  jal        AddPS2SpriteCorners__FRC5RwV3dRC5RwV3dRC5RwV3dRC5RwV2dPCfRC6RwRGBAii
     /* 2CC364 003CC1E4 000040E4 */   swc1      $f0, 0x0($v0)
     /* 2CC368 003CC1E8 23000010 */  b          .L003CC278
     /* 2CC36C 003CC1EC 00000000 */   nop
@@ -1776,7 +1776,7 @@ glabel func_003CA8B0
     /* 2CC3E4 003CC264 5803A227 */  addiu      $v0, $sp, 0x358
     /* 2CC3E8 003CC268 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 2CC3EC 003CC26C 5802A227 */  addiu      $v0, $sp, 0x258
-    /* 2CC3F0 003CC270 20120F0C */  jal        func_003C4880
+    /* 2CC3F0 003CC270 20120F0C */  jal        AddPS2SpriteCorners__FRC5RwV3dRC5RwV3dRC5RwV3dRC5RwV2dPCfRC6RwRGBAii
     /* 2CC3F4 003CC274 000040E4 */   swc1      $f0, 0x0($v0)
   .L003CC278:
     /* 2CC3F8 003CC278 0400528E */  lw         $s2, 0x4($s2)

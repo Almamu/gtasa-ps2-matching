@@ -1,0 +1,18 @@
+src: src/Game/Renderer/PS2SpriteBuffer.cpp
+matched:
+- AddPS2ScreenSpriteUV__FffffRC6RwRGBAUsRC11RwTexCoordsRC11RwTexCoordsUc
+- AddPS2ScreenSprite__FffffRC6RwRGBAUsUc
+- AddPS2SpriteCorners__FRC5RwV3dRC5RwV3dRC5RwV3dRC5RwV2dPCfRC6RwRGBAii
+- AddPS2SpriteRotated__FRC5RwV3dfffUcUcUcUsUci
+- AddPS2SpriteTriangleWithVertexColors__FPC5RwV3dPC11RwTexCoordsPC6RwRGBAb
+- AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc
+- AddPS2Sprite__FRC5RwV3dffUcUcUcUsUci
+- Commit__15PS2SpriteBufferFii
+- Flush__15PS2SpriteBufferFv
+- ReserveCorners__15PS2SpriteBufferFi
+- ReserveQuads__15PS2SpriteBufferFi
+- ReserveSprites__15PS2SpriteBufferFi
+- ReserveTexturedTriangles__15PS2SpriteBufferFi
+- SetMode__15PS2SpriteBufferFi
+constants:
+  Flush__15PS2SpriteBufferFv+0x28: 0x00650AE0

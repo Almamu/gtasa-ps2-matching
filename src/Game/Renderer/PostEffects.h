@@ -11,7 +11,7 @@ class CRGBA;
 // the heat haze's particles (hpX, hpY and hpS: a scanned rectangle each). Real name unknown: Android has the literal
 #define NUM_HEAT_HAZE_PARTICLES 120  // real name unknown; the PS2's (516e10: hpX to hpY is 0x1e0 bytes)
 // the grain texture's width and height (Initialise fills it with random bytes). Real name unknown
-#define GRAIN_RASTER_SIZE 256  // real name unknown
+#define GRAIN_RASTER_SIZE 64  // the PS2 allocates a 64 by 64 grain raster (0x00511B3C)
 // its pixels: 32-bit (rwRASTERFORMAT8888), 4 bytes each, all four set to one random byte. Real names unknown
 #define GRAIN_RASTER_DEPTH 32  // real name unknown
 #define GRAIN_PIXEL_BYTES 4  // real name unknown

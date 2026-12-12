@@ -315,7 +315,7 @@ glabel func_00246700
     /* 146CF8 00246B78 D81C090C */  jal        Render2dStuffAfterFade__Fv
     /* 146CFC 00246B7C 00000000 */   nop
     /* 146D00 00246B80 8900043C */  lui        $a0, %hi(g_LoadMonitor)
-    /* 146D04 00246B84 E056160C */  jal        func_00595B80
+    /* 146D04 00246B84 E056160C */  jal        Render__12CLoadMonitorFv
     /* 146D08 00246B88 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
     /* 146D0C 00246B8C 44B5080C */  jal        DebugDisplayTextBuffer__6CDebugFv
     /* 146D10 00246B90 00000000 */   nop

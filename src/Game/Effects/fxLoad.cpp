@@ -805,14 +805,10 @@ bool8 FxManager_c::LoadFxProject(char *filename)
     strcpy(txdFilename, filename);
     int32 len = (int32)strlen(txdFilename);
 
-    // "PC.txd" over the name's ".fxp" (its last 4 characters) and on past it
-    txdFilename[len - 4] = 'P';
-    txdFilename[len - 3] = 'C';
-    txdFilename[len - 2] = '.';
-    txdFilename[len - 1] = 't';
-    txdFilename[len] = 'x';
-    txdFilename[len + 1] = 'd';
-    txdFilename[len + 2] = '\0';
+    // Keep the extension's dot and replace "fxp" with "txd".
+    txdFilename[len - 3] = 't';
+    txdFilename[len - 2] = 'x';
+    txdFilename[len - 1] = 'd';
 
     m_txdIndex = CTxdStore::AddTxdSlot("fx");
     CTxdStore::LoadTxd(m_txdIndex, txdFilename);

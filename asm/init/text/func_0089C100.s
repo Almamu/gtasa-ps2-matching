@@ -72,7 +72,7 @@ glabel func_0089C100
     /* E868 0089C1E8 A02B4224 */  addiu      $v0, $v0, %lo(D_008A2BA0)
     /* E86C 0089C1EC 000002AE */  sw         $v0, 0x0($s0)
     /* E870 0089C1F0 006B248C */  lw         $a0, (0x846B00 & 0xFFFF)($at)
-    /* E874 0089C1F4 CC6F220C */  jal        func_0089BF30
+    /* E874 0089C1F4 CC6F220C */  jal        LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc
     /* E878 0089C1F8 4000A527 */   addiu     $a1, $sp, 0x40
     /* E87C 0089C1FC 04004014 */  bnez       $v0, .L0089C210
     /* E880 0089C200 00000000 */   nop
@@ -94,7 +94,7 @@ glabel func_0089C100
     /* E8BC 0089C23C E02B4224 */  addiu      $v0, $v0, %lo(D_008A2BE0)
     /* E8C0 0089C240 000002AE */  sw         $v0, 0x0($s0)
     /* E8C4 0089C244 046B248C */  lw         $a0, (0x846B04 & 0xFFFF)($at)
-    /* E8C8 0089C248 CC6F220C */  jal        func_0089BF30
+    /* E8C8 0089C248 CC6F220C */  jal        LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc
     /* E8CC 0089C24C 4000A527 */   addiu     $a1, $sp, 0x40
     /* E8D0 0089C250 03004014 */  bnez       $v0, .L0089C260
     /* E8D4 0089C254 00000000 */   nop
@@ -115,7 +115,7 @@ glabel func_0089C100
     /* E90C 0089C28C 202C4224 */  addiu      $v0, $v0, %lo(D_008A2C20)
     /* E910 0089C290 000002AE */  sw         $v0, 0x0($s0)
     /* E914 0089C294 086B248C */  lw         $a0, (0x846B08 & 0xFFFF)($at)
-    /* E918 0089C298 CC6F220C */  jal        func_0089BF30
+    /* E918 0089C298 CC6F220C */  jal        LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc
     /* E91C 0089C29C 4000A527 */   addiu     $a1, $sp, 0x40
     /* E920 0089C2A0 03004014 */  bnez       $v0, .L0089C2B0
     /* E924 0089C2A4 00000000 */   nop
@@ -136,7 +136,7 @@ glabel func_0089C100
     /* E95C 0089C2DC 602C4224 */  addiu      $v0, $v0, %lo(D_008A2C60)
     /* E960 0089C2E0 000002AE */  sw         $v0, 0x0($s0)
     /* E964 0089C2E4 0C6B248C */  lw         $a0, (0x846B0C & 0xFFFF)($at)
-    /* E968 0089C2E8 CC6F220C */  jal        func_0089BF30
+    /* E968 0089C2E8 CC6F220C */  jal        LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc
     /* E96C 0089C2EC 4000A527 */   addiu     $a1, $sp, 0x40
     /* E970 0089C2F0 03004014 */  bnez       $v0, .L0089C300
     /* E974 0089C2F4 00000000 */   nop

@@ -951,8 +951,7 @@ void CWeather::AddSandStormParticles()
         Pos.y += CGeneral::GetRandomNumberInRange(-20.0f, 20.0f);
         Pos.z += CGeneral::GetRandomNumberInRange(-2.0f, 5.0f);
 
-        CVector vel;
-        vel = WindDir * 25.0f;
+        CVector vel = 25.0f * WindDir;
 
         g_fx.m_fxSysSand2->AddParticle(&Pos, &vel, 0.0f, &fxMults, FX_NO_ZROT, FX_LIGHT_MULT_FULL,
                                        FX_LIGHT_MULT_LIMIT, 0);
@@ -1002,10 +1001,10 @@ void CWeather::AddRain()
 
     if (Rain > 0.1f || rainAlpha != 0.0f)
     {
-        // RV: libGTASA declares unused CRGBA dummyCol (DWARF line 1208); declared, it calls PC's out-of-line
-        // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it
-        const int32 NumOfRainDrop = Rain * 5.0f;
-        const float range = MAX(40.0f, Rain * 10.0f);
+        // Retail clears the unused color declared in libGTASA (0x002BE430-0x002BE454).
+        RwRGBA dummyCol = {0, 0, 0, 0};
+        const int32 NumOfRainDrop = 5.0f * Rain;
+        const float range = MAX(40.0f, 10.0f * Rain);
         const int32 Splash_Num = 15 + (int32)(CWeather::Rain * 2.0f);
         Int32 i, j;
         Int16 Random;
@@ -1025,7 +1024,7 @@ void CWeather::AddRain()
             if (Random & 1)
                 Angle = (CGeneral::GetRandomNumber() & 255) * (6.28f / 256.0f);
             else
-                Angle = ((Random & 255) - 128) * 0.00625f + TheCamera.Orientation;
+                Angle = TheCamera.Orientation + 0.00625f * ((Random & 255) - 128);
 
             Pos.x = TheCamera.GetPosition().x + Distance * CMaths::Sin(Angle);
             Pos.y = TheCamera.GetPosition().y + Distance * CMaths::Cos(Angle);
@@ -1066,7 +1065,6 @@ void CWeather::AddRain()
 
             FxPrtMult_c fxMults(0.9f, 0.9f, 1.0f, rainAlpha, 1.0f, 0.0f, 0.2f);
 
-            CVector vel;
             CVector RoughPos;
             RoughPos = TheCamera.GetPosition();
             RoughPos.x += TheCamera.GetMatrix().GetForward().x * 10.0f;
@@ -1077,7 +1075,7 @@ void CWeather::AddRain()
             Pos.y += CGeneral::GetRandomNumberInRange(-20.0f, 20.0f);
             Pos.z += CGeneral::GetRandomNumberInRange(-2.0f, 5.0f);
 
-            vel = WindDir * 15.0f;
+            CVector vel = 15.0f * WindDir;
 
             g_fx.m_fxSysSand2->AddParticle(&Pos, &vel, 0.0f, &fxMults, FX_NO_ZROT, FX_LIGHT_MULT_FULL,
                                            FX_LIGHT_MULT_LIMIT, 0);
@@ -1092,7 +1090,7 @@ void CWeather::RenderRainStreaks()
     if (CTimer::m_CodePause)
         return;
 
-    RainStrength = (64.0f - CTimeCycle::m_FogReduction) / 64.0f * RainStrength;
+    RainStrength = RainStrength * ((64.0f - CTimeCycle::m_FogReduction) / 64.0f);
 
     if (CurrentRainParticleStrength < RainStrength)
         CurrentRainParticleStrength++;
@@ -1131,7 +1129,7 @@ void CWeather::RenderRainStreaks()
         }
     }
 
-    float x, z, y;
+    float x, y, z;
     float ySize;
 
     CVector vec;
@@ -1154,15 +1152,15 @@ void CWeather::RenderRainStreaks()
 
         if (i & 1)
         {
-            x = xCoor[i] - Wind * WindDir.x * 0.1f;
-            y = yCoor[i] - Wind * WindDir.y * 0.1f;
-            z = zCoor[i] - Wind * WindDir.z * 0.1f;
+            x = xCoor[i] - 0.1f * Wind * WindDir.x;
+            y = yCoor[i] - 0.1f * Wind * WindDir.y;
+            z = zCoor[i] - 0.1f * Wind * WindDir.z;
         }
         else
         {
-            x = xCoor[i] - Wind * WindDir.x * Rain * 0.1f;
-            y = yCoor[i] - Wind * WindDir.y * Rain * 0.1f;
-            z = zCoor[i] - Wind * WindDir.z * Rain * 0.1f;
+            x = xCoor[i] - 0.1f * Rain * Wind * WindDir.x;
+            y = yCoor[i] - 0.1f * Rain * Wind * WindDir.y;
+            z = zCoor[i] - 0.1f * Rain * Wind * WindDir.z;
         }
 
         ySize = CGeneral::GetRandomNumberInRange(0.1f, 0.5f);
@@ -1171,10 +1169,10 @@ void CWeather::RenderRainStreaks()
         TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 1;
 
         CVector ShiftRandom;
-        float fDropRandom = 0.2f;  // unused (libGTASA's DWARF declares it, its location list 0.2f from here on)
-        ShiftRandom.x = CGeneral::GetRandomNumberInRange(-0.2f, 0.2f);
-        ShiftRandom.y = CGeneral::GetRandomNumberInRange(-0.2f, 0.2f);
-        ShiftRandom.z = CGeneral::GetRandomNumberInRange(-0.1f, 0.1f);
+        float fDropRandom = 0.2f;
+        ShiftRandom.x = CGeneral::GetRandomNumberInRange(-fDropRandom, fDropRandom);
+        ShiftRandom.y = CGeneral::GetRandomNumberInRange(-fDropRandom, fDropRandom);
+        ShiftRandom.z = CGeneral::GetRandomNumberInRange(-fDropRandom / 2.0f, fDropRandom / 2.0f);
 
         RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored], 210, 210, 230, rainAlpha[i]);
         RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored], ShiftRandom.x + xCoor[i],

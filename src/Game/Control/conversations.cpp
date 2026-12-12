@@ -97,8 +97,6 @@ void CConversationForPed::Clear(bool bDontClearNodes)
     m_LastChange = m_LastTimeWeWereCloseEnough = 0;
 }
 
-// the bytes are right but for the padding before the two loops. The original has junk after its ret, so it looks
-// rewritten after compiling
 void CConversations::Clear()
 {
     Int32 C;
@@ -108,9 +106,12 @@ void CConversations::Clear()
         m_aConversations[C].Clear(true);
     }
 
+    // The retail remainder loop addresses the node fields independently (0x004D6AD0).
     for (C = 0; C < NUM_CONVERSATION_NODES; C++)
     {
-        m_aNodes[C].Clear();
+        m_aNodes[C].m_Name[0] = '\0';
+        m_aNodes[C].m_NodeYes = m_aNodes[C].m_NodeNo = -1;
+        m_aNodes[C].m_Speech = m_aNodes[C].m_SpeechN = m_aNodes[C].m_SpeechY = 0;
     }
 
     m_bSettingUpConversation = false;

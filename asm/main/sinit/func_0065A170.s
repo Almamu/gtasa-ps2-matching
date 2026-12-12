@@ -10,9 +10,9 @@
 nonmatching func_0065A170, 0x24
 
 glabel func_0065A170
-    /* 55A2F0 0065A170 8300013C */  lui        $at, %hi(D_00836270)
+    /* 55A2F0 0065A170 8300013C */  lui        $at, %hi(gPS2SpriteBuffer)
     /* 55A2F4 0065A174 8300033C */  lui        $v1, %hi(D_00836A80)
-    /* 55A2F8 0065A178 706220AC */  sw         $zero, %lo(D_00836270)($at)
+    /* 55A2F8 0065A178 706220AC */  sw         $zero, %lo(gPS2SpriteBuffer)($at)
     /* 55A2FC 0065A17C 806A6324 */  addiu      $v1, $v1, %lo(D_00836A80)
     /* 55A300 0065A180 01000424 */  addiu      $a0, $zero, 0x1
     /* 55A304 0065A184 8400013C */  lui        $at, %hi(D_0083CA80)

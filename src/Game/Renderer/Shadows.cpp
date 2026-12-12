@@ -761,10 +761,6 @@ void CShadows::StoreShadowForTree(CEntity *pTree)
 {
 }
 
-// PC starts with AreStencilShadowsEnabled, which Android and the PS2 (115e50) don't have, and the displacements' bracket closes after the half length
-// (-(Length * 0.5f) * sun) where Android's goes round the whole product: with a bracket round the product cl has a
-// bracket pseudo-instruction between each fmul and its fchs, which holds the x87 chain back in the scheduler and lets
-// the intensity's division in ahead of it (45 bytes).
 void CShadows::StoreShadowForPole(CEntity *pPole, float OffsetX, float OffsetY, float ShiftUp, float Length,
                                   float Width, UInt32 Number)
 {
@@ -787,21 +783,20 @@ void CShadows::StoreShadowForPole(CEntity *pPole, float OffsetX, float OffsetY, 
         ShadowPos.y += pPole->GetMatrix().GetForward().y * OffsetY + pPole->GetMatrix().GetRight().y * OffsetX;
         ShadowPos.z += ShiftUp;
 
-        DisplacementX = -(Length * 0.5f) * CTimeCycle::m_VectorToSun[CTimeCycle::m_CurrentStoredValue].x;
-        DisplacementY = -(Length * 0.5f) * CTimeCycle::m_VectorToSun[CTimeCycle::m_CurrentStoredValue].y;
+        DisplacementX = (Length * 0.5f) * -CTimeCycle::m_VectorToSun[CTimeCycle::m_CurrentStoredValue].x;
+        DisplacementY = (Length * 0.5f) * -CTimeCycle::m_VectorToSun[CTimeCycle::m_CurrentStoredValue].y;
         ShadowPos.x += DisplacementX;
         ShadowPos.y += DisplacementY;
 
-        StoreStaticShadow((u_native)pPole + Number + POLE_SHADOW_ID_OFFSET, SHAD_TYPE_DARK, gpPostShadowTex, &ShadowPos,
-                          DisplacementX,
-                          DisplacementY, CTimeCycle::m_fShadowSideX[CTimeCycle::m_CurrentStoredValue] * Width,
+        StoreStaticShadow((u_native)pPole + POLE_SHADOW_ID_OFFSET + Number, SHAD_TYPE_DARK, gpPostShadowTex, &ShadowPos,
+                          DisplacementX, DisplacementY, CTimeCycle::m_fShadowSideX[CTimeCycle::m_CurrentStoredValue] * Width,
                           CTimeCycle::m_fShadowSideY[CTimeCycle::m_CurrentStoredValue] * Width,
                           (Int16)(2 * ShadowStrength / 3), 0, 0, 0, 9.0f, 1.0f, STATIC_SHADOW_DEFAULT_DRAW_DIST, false,
                           0.0f);
     }
 }
 
-void CShadows::SetRenderModeForShadowType(UInt8 ShadowType)
+static inline void SetRenderModeForShadow(UInt8 ShadowType)
 {
     switch (ShadowType)
     {
@@ -822,6 +817,11 @@ void CShadows::SetRenderModeForShadowType(UInt8 ShadowType)
         RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCCOLOR);
         break;
     }
+}
+
+void CShadows::SetRenderModeForShadowType(UInt8 ShadowType)
+{
+    SetRenderModeForShadow(ShadowType);
 }
 
 // One corner of a quad on the water: U and V are worked out first, each with its own copy of the corner's offset from
@@ -1023,18 +1023,18 @@ void CShadows::RenderStoredShadows()
 
 #undef WATER_SHADOW_VERTEX
 
-// PC has no skipDraw here and takes no argument (Android's renderAdditive; Main.cpp's calls push nothing): every shadow
-// is drawn
+// Name inferred from the PS2 sprite buffer routine at 0x003C4CB0.
+extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const RwTexCoords *uv, const RwRGBA *colors,
+                                                 bool translucent);
+
 void CShadows::RenderStaticShadows()
 {
-    RenderBuffer::ClearRenderBuffer();
+    InitPS2SpriteBuffer();
 
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
-    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
 
     for (int32 ShadowNum = 0; ShadowNum < MAX_STATIC_SHADOWS; ShadowNum++)
         aStaticShadows[ShadowNum].bRendered = false;
@@ -1044,45 +1044,65 @@ void CShadows::RenderStaticShadows()
         if (!aStaticShadows[ShadowNum].pFirstBunch || aStaticShadows[ShadowNum].bRendered)
             continue;
 
-        SetRenderModeForShadowType(aStaticShadows[ShadowNum].Type);
+        SetRenderModeForShadow(aStaticShadows[ShadowNum].Type);
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(aStaticShadows[ShadowNum].pTex));
 
         for (int32 RenderShadowNum = ShadowNum; RenderShadowNum < MAX_STATIC_SHADOWS; RenderShadowNum++)
         {
-            if (!aStaticShadows[RenderShadowNum].pFirstBunch || aStaticShadows[ShadowNum].Type != aStaticShadows[RenderShadowNum].Type ||
-                aStaticShadows[ShadowNum].pTex != aStaticShadows[RenderShadowNum].pTex)
+            CPolyBunch *pBunch = aStaticShadows[RenderShadowNum].pFirstBunch;
+            if (!pBunch)
                 continue;
-
-            for (CPolyBunch *pCurrentBunch = aStaticShadows[RenderShadowNum].pFirstBunch; pCurrentBunch; pCurrentBunch = pCurrentBunch->pNext)
+            if (aStaticShadows[ShadowNum].Type != aStaticShadows[RenderShadowNum].Type)
+                continue;
+            if (aStaticShadows[ShadowNum].pTex == aStaticShadows[RenderShadowNum].pTex)
             {
-                uint8 colR, colG, colB;
-                AffectColourWithLighting(aStaticShadows[RenderShadowNum].Type, aStaticShadows[RenderShadowNum].lightingMult,
-                                         aStaticShadows[RenderShadowNum].Red, aStaticShadows[RenderShadowNum].Green, aStaticShadows[RenderShadowNum].Blue, &colR,
-                                         &colG, &colB);
-
-                RwIm3DVertex *pVertices;
-                RwImVertexIndex *pIndices;
-                RenderBuffer::StartStoring((pCurrentBunch->NumPoints - 2) * 3, pCurrentBunch->NumPoints, &pIndices, &pVertices);
-                Int32 QuickAlpha = aStaticShadows[RenderShadowNum].Brightness * (1.0f - CWeather::Foggyness * 0.5f);
-
-                for (int32 C = 0; C < pCurrentBunch->NumPoints; C++)
+                for (; pBunch; pBunch = pBunch->pNext)
                 {
-                    RwIm3DVertexSetRGBA(&pVertices[C], colR, colG, colB, QuickAlpha);
-                    RwIm3DVertexSetU(&pVertices[C], pCurrentBunch->nTextureX[C] * 0.005f);
-                    RwIm3DVertexSetV(&pVertices[C], pCurrentBunch->nTextureY[C] * 0.005f);
-                    RwIm3DVertexSetPos(&pVertices[C], pCurrentBunch->Coors[C].x, pCurrentBunch->Coors[C].y,
-                                       pCurrentBunch->Coors[C].z + 0.06f);
-                }
-                for (int32 C = 0; C < (pCurrentBunch->NumPoints - 2) * 3; C++)
-                    pIndices[C] = ShadowIndexList[C];
+                    RwV3d positions[3];
+                    RwTexCoords texCoords[3];
+                    RwRGBA colors[3];
+                    uint8 colR, colG, colB;
+                    AffectColourWithLighting(aStaticShadows[RenderShadowNum].Type, aStaticShadows[RenderShadowNum].lightingMult,
+                                             aStaticShadows[RenderShadowNum].Red, aStaticShadows[RenderShadowNum].Green,
+                                             aStaticShadows[RenderShadowNum].Blue, &colR, &colG, &colB);
+                    colors[0].red = colors[1].red = colors[2].red = colR;
+                    colors[0].green = colors[1].green = colors[2].green = colG;
+                    colors[0].blue = colors[1].blue = colors[2].blue = colB;
+                    Int32 alpha = aStaticShadows[RenderShadowNum].Brightness * (1.0f - CWeather::Foggyness * 0.5f);
 
-                RenderBuffer::StopStoring();
+                    const int32 triangleCount = pBunch->NumPoints - 2;
+                    for (int32 triangle = 0; triangle < triangleCount; triangle++)
+                    {
+                        const RwImVertexIndex *indices = &ShadowIndexList[triangle * 3];
+                        const int32 first = indices[0];
+                        const int32 second = indices[1];
+                        const int32 third = indices[2];
+
+                        positions[0] = pBunch->Coors[first];
+                        texCoords[0].u = pBunch->nTextureX[first] * 0.005f;
+                        texCoords[0].v = pBunch->nTextureY[first] * 0.005f;
+                        colors[0].alpha = alpha;
+
+                        positions[1] = pBunch->Coors[second];
+                        texCoords[1].u = pBunch->nTextureX[second] * 0.005f;
+                        texCoords[1].v = pBunch->nTextureY[second] * 0.005f;
+                        colors[1].alpha = alpha;
+
+                        positions[2] = pBunch->Coors[third];
+                        texCoords[2].u = pBunch->nTextureX[third] * 0.005f;
+                        texCoords[2].v = pBunch->nTextureY[third] * 0.005f;
+                        colors[2].alpha = alpha;
+
+                        AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
+                    }
+                }
+                aStaticShadows[RenderShadowNum].bRendered = true;
             }
-            aStaticShadows[RenderShadowNum].bRendered = true;
         }
-        RenderBuffer::RenderStuffInBuffer();
+        FlushPS2SpriteBuffer();
     }
 
+    FlushPS2SpriteBuffer();
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
 }

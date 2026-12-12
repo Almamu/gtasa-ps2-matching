@@ -2496,7 +2496,7 @@ glabel func_00501780
     /* 403CB4 00503B34 2D282002 */  daddu      $a1, $s1, $zero
     /* 403CB8 00503B38 D801B6E7 */  swc1       $f22, 0x1D8($sp)
     /* 403CBC 00503B3C DC01B5E7 */  swc1       $f21, 0x1DC($sp)
-    /* 403CC0 00503B40 48DE0A0C */  jal        func_002B7920
+    /* 403CC0 00503B40 48DE0A0C */  jal        MarkSurroundingEntitiesForCollisionWithTrain__F7CVectorfP7CEntity
     /* 403CC4 00503B44 E001B4E7 */   swc1      $f20, 0x1E0($sp)
     /* 403CC8 00503B48 C801B6E7 */  swc1       $f22, 0x1C8($sp)
     /* 403CCC 00503B4C C801A527 */  addiu      $a1, $sp, 0x1C8
