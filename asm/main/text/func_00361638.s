@@ -41,10 +41,10 @@ glabel func_00361638
   jlabel .L003616A8
     /* 261828 003616A8 0A1B0D0C */  jal        func_00346C28
     /* 26182C 003616AC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 261830 003616B0 F2F80C0C */  jal        func_0033E3C8
+    /* 261830 003616B0 F2F80C0C */  jal        RwEngineGetCurrentVideoMode
     /* 261834 003616B4 2D904000 */   daddu     $s2, $v0, $zero
     /* 261838 003616B8 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 26183C 003616BC 3AFB0C0C */  jal        func_0033ECE8
+    /* 26183C 003616BC 3AFB0C0C */  jal        RwEngineGetVideoModeInfo
     /* 261840 003616C0 2D284000 */   daddu     $a1, $v0, $zero
     /* 261844 003616C4 0800A38F */  lw         $v1, 0x8($sp)
     /* 261848 003616C8 10000224 */  addiu      $v0, $zero, 0x10
