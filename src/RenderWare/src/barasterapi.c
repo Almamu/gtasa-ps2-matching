@@ -13,7 +13,7 @@ extern RwPluginRegistry rasterTKList;
 extern RwModuleInfo rasterModule;
 extern RwInt32 _rwRasterFreeListBlockSize;
 extern RwInt32 _rwRasterFreeListPreallocBlocks;
-extern void func_003377B0(void);
+extern void _rwResourcesPurge(void);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *, void *);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *, RwUInt32);
 
@@ -162,7 +162,7 @@ RwRaster *RwRasterShowRaster(RwRaster *raster, void *dev, RwUInt32 flags)
 
     RasterShowRasterFunc = RWSRCGLOBAL(stdFunc[rwSTANDARDRASTERSHOWRASTER]);
 
-    func_003377B0();
+    _rwResourcesPurge();
 
     if (RasterShowRasterFunc(raster, dev, flags))
     {
