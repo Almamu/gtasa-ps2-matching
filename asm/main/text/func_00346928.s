@@ -16,9 +16,9 @@ glabel func_00346928
     /* 246AB4 00346934 2D50C000 */  daddu      $t2, $a2, $zero
     /* 246AB8 00346938 2D58E000 */  daddu      $t3, $a3, $zero
     /* 246ABC 0034693C 2D480001 */  daddu      $t1, $t0, $zero
-    /* 246AC0 00346940 6000043C */  lui        $a0, %hi(D_00600400)
+    /* 246AC0 00346940 6000043C */  lui        $a0, %hi(textureTKList)
     /* 246AC4 00346944 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 246AC8 00346948 00048424 */  addiu      $a0, $a0, %lo(D_00600400)
+    /* 246AC8 00346948 00048424 */  addiu      $a0, $a0, %lo(textureTKList)
     /* 246ACC 0034694C 2D284000 */  daddu      $a1, $v0, $zero
     /* 246AD0 00346950 2D306000 */  daddu      $a2, $v1, $zero
     /* 246AD4 00346954 2D384001 */  daddu      $a3, $t2, $zero

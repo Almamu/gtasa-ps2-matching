@@ -48,7 +48,7 @@ glabel func_0035B028
     /* 25B234 0035B0B4 E0B0A524 */  addiu      $a1, $a1, %lo(func_0035B0E0)
     /* 25B238 0035B0B8 58B1C624 */  addiu      $a2, $a2, %lo(func_0035B158)
     /* 25B23C 0035B0BC B0B1E724 */  addiu      $a3, $a3, %lo(func_0035B1B0)
-    /* 25B240 0035B0C0 34F00C0C */  jal        func_0033C0D0
+    /* 25B240 0035B0C0 34F00C0C */  jal        RwTextureRegisterPluginStream
     /* 25B244 0035B0C4 10010424 */   addiu     $a0, $zero, 0x110
     /* 25B248 0035B0C8 27180200 */  nor        $v1, $zero, $v0
     /* 25B24C 0035B0CC 481182AF */  sw         $v0, %gp_rel(D_0066C338)($gp)

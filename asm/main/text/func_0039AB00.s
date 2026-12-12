@@ -14,7 +14,7 @@ glabel func_0039AB00
     /* 29AC84 0039AB04 04000224 */  addiu      $v0, $zero, 0x4
     /* 29AC88 0039AB08 04008010 */  beqz       $a0, .L0039AB1C
     /* 29AC8C 0039AB0C 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 29AC90 0039AB10 4CF00C0C */  jal        func_0033C130
+    /* 29AC90 0039AB10 4CF00C0C */  jal        RwTextureStreamGetSize
     /* 29AC94 0039AB14 00000000 */   nop
     /* 29AC98 0039AB18 10004224 */  addiu      $v0, $v0, 0x10
   .L0039AB1C:

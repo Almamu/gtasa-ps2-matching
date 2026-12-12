@@ -79,7 +79,7 @@ glabel func_00398E20
   .L00398F18:
     /* 299098 00398F18 05004010 */  beqz       $v0, .L00398F30
     /* 29909C 00398F1C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2990A0 00398F20 3EEE0C0C */  jal        func_0033B8F8
+    /* 2990A0 00398F20 3EEE0C0C */  jal        RwTextureStreamWrite
     /* 2990A4 00398F24 2D282002 */   daddu     $a1, $s1, $zero
     /* 2990A8 00398F28 02004010 */  beqz       $v0, .L00398F34
     /* 2990AC 00398F2C 2D180000 */   daddu     $v1, $zero, $zero
@@ -127,7 +127,7 @@ glabel func_00398E20
   .L00398FC4:
     /* 299144 00398FC4 05004010 */  beqz       $v0, .L00398FDC
     /* 299148 00398FC8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 29914C 00398FCC 3EEE0C0C */  jal        func_0033B8F8
+    /* 29914C 00398FCC 3EEE0C0C */  jal        RwTextureStreamWrite
     /* 299150 00398FD0 2D282002 */   daddu     $a1, $s1, $zero
     /* 299154 00398FD4 02004010 */  beqz       $v0, .L00398FE0
     /* 299158 00398FD8 2D180000 */   daddu     $v1, $zero, $zero
@@ -168,7 +168,7 @@ glabel func_00398E20
   .L00399058:
     /* 2991D8 00399058 05004010 */  beqz       $v0, .L00399070
     /* 2991DC 0039905C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2991E0 00399060 3EEE0C0C */  jal        func_0033B8F8
+    /* 2991E0 00399060 3EEE0C0C */  jal        RwTextureStreamWrite
     /* 2991E4 00399064 2D282002 */   daddu     $a1, $s1, $zero
     /* 2991E8 00399068 02004010 */  beqz       $v0, .L00399074
     /* 2991EC 0039906C 2D180000 */   daddu     $v1, $zero, $zero
