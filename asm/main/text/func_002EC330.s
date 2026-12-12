@@ -1098,7 +1098,7 @@ glabel Render__7CCloudsFv
     /* 1ED488 002ED308 000060C5 */  lwc1       $f0, 0x0($t3)
     /* 1ED48C 002ED30C 02180046 */  mul.s      $f0, $f3, $f0
     /* 1ED490 002ED310 00100046 */  add.s      $f0, $f2, $f0
-    /* 1ED494 002ED314 24110F0C */  jal        AddPS2SpriteRotated__FRC5RwV3dfffUcUcUcUsUci
+    /* 1ED494 002ED314 24110F0C */  jal        AddPS2SpriteRotated__FRC5RwV3dfffUiUiUiUsUci
     /* 1ED498 002ED318 2001A0E7 */   swc1      $f0, 0x120($sp)
     /* 1ED49C 002ED31C 01001026 */  addiu      $s0, $s0, 0x1
   .L002ED320:

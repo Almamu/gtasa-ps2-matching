@@ -540,7 +540,7 @@ glabel RenderFogEffect__12CPointLightsFv
     /* 1A4D54 002A4BD4 2D500000 */  daddu      $t2, $zero, $zero
     /* 1A4D58 002A4BD8 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1A4D5C 002A4BDC 02A30046 */  mul.s      $f12, $f20, $f0
-    /* 1A4D60 002A4BE0 78110F0C */  jal        RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUcUcUcUsUci
+    /* 1A4D60 002A4BE0 78110F0C */  jal        RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUiUiUiUsUci
     /* 1A4D64 002A4BE4 46630046 */   mov.s     $f13, $f12
   .L002A4BE8:
     /* 1A4D68 002A4BE8 04003126 */  addiu      $s1, $s1, 0x4
@@ -980,7 +980,7 @@ glabel RenderFogEffect__12CPointLightsFv
     /* 1A53A0 002A5220 D800A427 */  addiu      $a0, $sp, 0xD8
     /* 1A53A4 002A5224 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1A53A8 002A5228 02A30046 */  mul.s      $f12, $f20, $f0
-    /* 1A53AC 002A522C 78110F0C */  jal        RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUcUcUcUsUci
+    /* 1A53AC 002A522C 78110F0C */  jal        RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUiUiUiUsUci
     /* 1A53B0 002A5230 46630046 */   mov.s     $f13, $f12
     /* 1A53B4 002A5234 00000000 */  nop
   .L002A5238:
