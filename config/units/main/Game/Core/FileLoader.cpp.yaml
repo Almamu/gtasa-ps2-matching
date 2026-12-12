@@ -7,6 +7,7 @@ matched:
 - GetNameAndDamage__FPCcPcRb
 - LoadAtomicFile__11CFileLoaderFP8RwStreamUi
 - LoadCarGenerator__11CFileLoaderFP17CFileCarGeneratori
+- LoadClumpFile__11CFileLoaderFP8RwStreamUi
 - LoadCollisionFile__11CFileLoaderFPUcUiUc
 - LoadCollisionModelVer2__11CFileLoaderFPUcUiR9CColModelPCc
 - LoadCollisionModel__11CFileLoaderFPUcR9CColModelPCc
@@ -15,5 +16,6 @@ matched:
 - LoadObjectInstance__11CFileLoaderFPCc
 - SetRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
 constants:
+  ClumpAtomicCloneAndAttach__FP8RpAtomicPv: 0x003C7680
   LoadObjectInstance__11CFileLoaderFPCc+0x4: 0x00624B20
   gpRelatedModelInfoIndex: 0x0066C4D4
