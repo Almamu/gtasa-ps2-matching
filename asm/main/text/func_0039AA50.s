@@ -29,13 +29,13 @@ glabel func_0039AA50
     /* 29AC10 0039AA90 2D380000 */   daddu     $a3, $zero, $zero
     /* 29AC14 0039AA94 15004010 */  beqz       $v0, .L0039AAEC
     /* 29AC18 0039AA98 2D100000 */   daddu     $v0, $zero, $zero
-    /* 29AC1C 0039AA9C 98CC0C0C */  jal        func_00333260
+    /* 29AC1C 0039AA9C 98CC0C0C */  jal        RwErrorGet
     /* 29AC20 0039AAA0 2D20A003 */   daddu     $a0, $sp, $zero
     /* 29AC24 0039AAA4 90EE0C0C */  jal        func_0033BA40
     /* 29AC28 0039AAA8 2D200002 */   daddu     $a0, $s0, $zero
     /* 29AC2C 0039AAAC 0E004014 */  bnez       $v0, .L0039AAE8
     /* 29AC30 0039AAB0 000022AE */   sw        $v0, 0x0($s1)
-    /* 29AC34 0039AAB4 98CC0C0C */  jal        func_00333260
+    /* 29AC34 0039AAB4 98CC0C0C */  jal        RwErrorGet
     /* 29AC38 0039AAB8 2D20A003 */   daddu     $a0, $sp, $zero
     /* 29AC3C 0039AABC 0400A38F */  lw         $v1, 0x4($sp)
     /* 29AC40 0039AAC0 0080023C */  lui        $v0, (0x80000000 >> 16)
