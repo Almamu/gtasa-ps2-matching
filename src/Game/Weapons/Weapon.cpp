@@ -1080,7 +1080,7 @@ void CWeapon::DoBulletImpact(CEntity *pEntity, CEntity *pHitEntity, CVector *pSh
         if (nIncrementalHit)
         {
             Temp = pColPoint->GetPosition() - *pShotOrigin;
-            Temp = 0.4f * Temp + *pShotOrigin;
+            Temp = *pShotOrigin + 0.4f * Temp;
         }
         else
             Temp = *pShotOrigin;
@@ -1147,7 +1147,7 @@ void CWeapon::DoBulletImpact(CEntity *pEntity, CEntity *pHitEntity, CVector *pSh
             if (pEntity->GetIsTypePed())
                 pThisPed = (CPed *)pEntity;
 
-            if (pThisPed && pThisPed->GetPedType() == pHitPed->GetPedType() &&
+            if (pThisPed && pHitPed && pThisPed->GetPedType() == pHitPed->GetPedType() &&
                 pThisPed->GetPedType() != PEDTYPE_CIVMALE && pThisPed->GetPedType() != PEDTYPE_CIVFEMALE &&
                 !pThisPed->IsPlayer())
                 return;
@@ -1176,7 +1176,7 @@ void CWeapon::DoBulletImpact(CEntity *pEntity, CEntity *pHitEntity, CVector *pSh
                 if (nIncrementalHit < 0)
                     DamageDone *= -nIncrementalHit;
 
-                if (pEntity->GetIsTypePed() && ((CPed *)pEntity)->IsPlayer() &&
+                if (pEntity && pEntity->GetIsTypePed() && ((CPed *)pEntity)->IsPlayer() &&
                     (pHitEntity->GetPosition() - *pShotOrigin).Magnitude() < 1.0f &&
                     !pHitPed->m_nPedFlags.bNoCriticalHits && m_eWeaponType != WEAPONTYPE_SHOTGUN &&
                     m_eWeaponType != WEAPONTYPE_SPAS12_SHOTGUN)
@@ -1186,7 +1186,7 @@ void CWeapon::DoBulletImpact(CEntity *pEntity, CEntity *pHitEntity, CVector *pSh
                                                           (ePedPieceTypes)pColPoint->GetPieceTypeB(), dir);
             }
 
-            if (pEntity->GetIsTypePed() && ((CPed *)pEntity)->IsPlayer())
+            if (pEntity && pEntity->GetIsTypePed() && ((CPed *)pEntity)->IsPlayer())
             {
                 CCrime::ReportCrime(CRIME_SHOOT_PED, pHitEntity, (CPed *)pEntity);
             }
@@ -1343,6 +1343,8 @@ void CWeapon::DoBulletImpact(CEntity *pEntity, CEntity *pHitEntity, CVector *pSh
                                        pEntity, m_eWeaponType);
                 break;
             }
+            case ENTITY_TYPE_PED:
+            case ENTITY_TYPE_DUMMY:
             default:
                 break;
             }
@@ -1363,9 +1365,14 @@ void CWeapon::DoBulletImpact(CEntity *pEntity, CEntity *pHitEntity, CVector *pSh
     }
     else
     {
-        // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2403).
-        // An inline constructor's call is needed (see above), its arguments are a guess
-        CVector VecTarget(0.0f, 0.0f, 0.0f);
+        // The PS2 computes a shortened endpoint but passes pShotTarget to AddTrace (0x001381B8–0x00138298).
+        float fTraceRange;
+        if (30.0f < pWeaponInfo->GetWeaponRange())
+            fTraceRange = 30.0f;
+        else
+            fTraceRange = pWeaponInfo->GetWeaponRange();
+        CVector VecTarget;
+        VecTarget = *pShotOrigin + (*pShotTarget - *pShotOrigin) * (fTraceRange / pWeaponInfo->GetWeaponRange());
         CBulletTraces::AddTrace(pShotOrigin, pShotTarget, m_eWeaponType, pEntity);
     }
 
