@@ -6972,6 +6972,7 @@ _UpdateLocTris__9CPlantMgrFRC7CVectori = 0x0048AE00; // type:func
 MoveLocTriToList__9CPlantMgrFPP12CPlantLocTriPP12CPlantLocTriP12CPlantLocTri = 0x0048AE70; // type:func
 MoveColEntToList__9CPlantMgrFPP17CPlantColEntEntryPP17CPlantColEntEntryP17CPlantColEntEntry = 0x0048AEF0; // type:func
 SetPlantFriendlyFlagInAtomicMI__9CPlantMgrFP16CAtomicModelInfo = 0x0048AF70; // type:func
+Add__12CPlantLocTriFRC5RwV3dRC5RwV3dRC5RwV3dUcUcUcUc = 0x0048B090; // type:func
 Release__12CPlantLocTriFv = 0x0048B610; // type:func
 AddEntry__17CPlantColEntEntryFP7CEntity = 0x0048B710; // type:func
 ReleaseEntry__17CPlantColEntEntryFv = 0x0048B880; // type:func
