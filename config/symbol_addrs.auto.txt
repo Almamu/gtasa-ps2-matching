@@ -8845,6 +8845,7 @@ __ct__12CLoadMonitorFv = 0x00595420; // type:func
 BeginFrame__12CLoadMonitorFv = 0x005954C0; // type:func
 StartTimer__12CLoadMonitorF9ELoadType = 0x005954E0; // type:func
 EndTimer__12CLoadMonitorF9ELoadType = 0x00595520; // type:func
+EndFrame__12CLoadMonitorFv = 0x00595570; // type:func
 VirtualChannelSoundAllocated__20CAEWeaponAudioEntityFsP8CAESound = 0x00595B90; // type:func
 UpdateParameters__20CAEWeaponAudioEntityFP8CAESounds = 0x00595BD0; // type:func
 Initialise__20CAEWeaponAudioEntityFv = 0x005960C0; // type:func

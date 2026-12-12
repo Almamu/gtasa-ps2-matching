@@ -167,7 +167,7 @@ glabel func_00243370
     /* 143740 002435C0 140E0A0C */  jal        Process__6CWorldFv
     /* 143744 002435C4 00000000 */   nop
     /* 143748 002435C8 8900043C */  lui        $a0, %hi(g_LoadMonitor)
-    /* 14374C 002435CC 5C55160C */  jal        func_00595570
+    /* 14374C 002435CC 5C55160C */  jal        EndFrame__12CLoadMonitorFv
     /* 143750 002435D0 B0D28424 */   addiu     $a0, $a0, %lo(g_LoadMonitor)
     /* 143754 002435D4 58098293 */  lbu        $v0, %gp_rel(bSkipProcessThisFrame__6CTimer)($gp)
     /* 143758 002435D8 11004014 */  bnez       $v0, .L00243620

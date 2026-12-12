@@ -472,5 +472,8 @@ ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 // The camera's roof query, called at 0x00222BD0.
 FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func
 
+// The idle renderer calls the empty load-monitor display hook at 0x00246B84.
+Render__12CLoadMonitorFv = 0x00595B80; // type:func
+
 // The debug font startup call is at 0x0088E2F8.
 CreateDebugFont__Fv = 0x00110480; // type:func
