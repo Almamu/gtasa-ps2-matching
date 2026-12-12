@@ -263,7 +263,7 @@ glabel func_0089C550
     /* EF68 0089C8E8 0000428E */  lw         $v0, 0x0($s2)
     /* EF6C 0089C8EC 04004014 */  bnez       $v0, .L0089C900
     /* EF70 0089C8F0 2D206002 */   daddu     $a0, $s3, $zero
-    /* EF74 0089C8F4 7454220C */  jal        func_008951D0
+    /* EF74 0089C8F4 7454220C */  jal        jpeg_alloc_huff_table
     /* EF78 0089C8F8 00000000 */   nop
     /* EF7C 0089C8FC 000042AE */  sw         $v0, 0x0($s2)
   .L0089C900:
