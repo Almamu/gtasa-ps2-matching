@@ -360,13 +360,22 @@ struct jpeg_decompress_struct
     int data_precision;
     jpeg_component_info *comp_info;
     boolean progressive_mode;
-    char padc9[0x33];
+    boolean arith_code;
+    unsigned char arith_dc_L[16];
+    unsigned char arith_dc_U[16];
+    unsigned char arith_ac_K[16];
+    char padfa[2];
     unsigned int restart_interval;
     boolean saw_JFIF_marker;
-    char pad101[7];
+    unsigned char JFIF_major_version;
+    unsigned char JFIF_minor_version;
+    unsigned char density_unit;
+    unsigned short X_density;
+    unsigned short Y_density;
     boolean saw_Adobe_marker;
     unsigned char Adobe_transform;
-    char pad10a[2];
+    boolean CCIR601_sampling;
+    char pad10b;
     jpeg_marker_struct *marker_list;  // 0x10c, cleared by jpeg_abort at 0x00895138
     int max_h_samp_factor;
     int max_v_samp_factor;
