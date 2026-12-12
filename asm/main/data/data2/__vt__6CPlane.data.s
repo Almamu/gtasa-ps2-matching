@@ -33,7 +33,7 @@ dlabel __vt__6CPlane
     /* 55C94C 0065C7CC C0EA1500 */ .word FlagToDestroyWhenNextProcessed__8CVehicleFv
     /* 55C950 0065C7D0 90471500 */ .word ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint
     /* 55C954 0065C7D4 60EE1400 */ .word ProcessControlCollisionCheck__11CAutomobileFb
-    /* 55C958 0065C7D8 C0A03100 */ .word func_0031A0C0
+    /* 55C958 0065C7D8 C0A03100 */ .word ProcessControlInputs__6CPlaneFUc
     /* 55C95C 0065C7DC 704E1400 */ .word GetComponentWorldPosition__11CAutomobileFiR7CVector
     /* 55C960 0065C7E0 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55C964 0065C7E4 80DB3100 */ .word OpenDoor__6CPlaneFP4CPedi6eDoorsfb
@@ -65,7 +65,7 @@ dlabel __vt__6CPlane
     /* 55C9CC 0065C84C F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55C9D0 0065C850 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55C9D4 0065C854 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
-    /* 55C9D8 0065C858 40D33100 */ .word func_0031D340
+    /* 55C9D8 0065C858 40D33100 */ .word VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType
     /* 55C9DC 0065C85C 00BE1600 */ .word CanPedStepOutCar__8CVehicleCFb
     /* 55C9E0 0065C860 90BF1600 */ .word CanPedJumpOutCar__8CVehicleCFP4CPed
     /* 55C9E4 0065C864 E0A11500 */ .word GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle

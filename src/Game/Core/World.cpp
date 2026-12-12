@@ -302,6 +302,8 @@ void CWorld::ClearForRestart()
     CPools::CheckPoolsEmpty();
 }
 
+// Retail inlines Add into ProcessAttachedEntities (0x0028428C) and Remove into the sector cleanup functions.
+#pragma auto_inline on
 void CWorld::Add(CEntity *pEntity)
 {
     pEntity->UpdateRwMatrix();
@@ -313,9 +315,6 @@ void CWorld::Add(CEntity *pEntity)
         ((CPhysical *)pEntity)->AddToMovingList();
 }
 
-// The PS2 inlines Remove into the functions after it (RemoveFallenCars 0x2880e0, ClearCarsFromArea 0x289330,
-// RemoveEntityInsteadOfProcessingIt): auto-inlining from here on
-#pragma auto_inline on
 void CWorld::Remove(CEntity *pEntity)
 {
     pEntity->Remove();
@@ -1007,17 +1006,22 @@ bool CWorld::ProcessLineOfSightSectorList(CPtrList &list, const CColLine &line, 
                 // A ped is tested against its animated spheres; the options reach peds with their collision off
                 if (pEntity8->GetIsTypePed())
                 {
-                    if (pEntity8->GetUsesCollision() || ((CPed *)pEntity8)->m_pAttachToEntity ||
-                        (bProcessDeadPeds && !((CPed *)pEntity8)->IsAlive()) ||
-                        (bProcessBikers && ((CPed *)pEntity8)->m_nPedFlags.bTestForShotInVehicle))
+                    if (!(pEntity8->GetUsesCollision() || ((CPed *)pEntity8)->m_pAttachToEntity ||
+                          (bProcessDeadPeds && !((CPed *)pEntity8)->IsAlive()) ||
+                          (bProcessBikers && ((CPed *)pEntity8)->m_nPedFlags.bTestForShotInVehicle)))
+                        pColModel = NULL;
+                    else
                         pColModel = ((CPedModelInfo *)CModelInfo::GetModelInfo(pEntity8->GetModelIndex()))
                                         ->AnimatePedColModelSkinned((RpClump *)pEntity8->m_pRwObject);
                 }
                 else if (pEntity8->GetUsesCollision())
                     pColModel = &pEntity8->GetColModel();
 
-                CCollisionData *pColData;
-                if (pColModel && (pColData = pColModel->GetCollisionData()) != NULL)
+                CCollisionData *pColData = NULL;
+                if (pColModel)
+                    pColData = pColModel->GetCollisionData();
+
+                if (pColData)
                 {
                     float fConeRadius = 0.0f;
                     // Weapon spread makes the shot a cone: the model grows by the cone's radius at the
@@ -1031,7 +1035,7 @@ bool CWorld::ProcessLineOfSightSectorList(CPtrList &list, const CColLine &line, 
                         pColModel->m_boxBound.m_vecMax.x += fConeRadius;
                         pColModel->m_boxBound.m_vecMax.y += fConeRadius;
                         pColModel->m_boxBound.m_vecMax.z += fConeRadius;
-                        pColModel->m_sphereBound.m_fRadius += fConeRadius;
+                        pColModel->GetBoundSphere().m_fRadius += fConeRadius;
                         for (int i = 0; i < pColData->m_nNoOfSpheres; i++)
                             pColData->m_pSphereArray[i].m_fRadius += fConeRadius;
                     }
@@ -1634,6 +1638,10 @@ void CWorld::ProcessForAnimViewer()
     }
 }
 
+// PS2 SDK, eekernel.h.
+extern "C" void FlushCache(int mode);
+static const int WRITEBACK_DCACHE = 0;
+
 void CWorld::Process()
 {
     CPtrNode *pNode = ms_listMovingEntityPtrs.GetHeadPtr();
@@ -1690,6 +1698,8 @@ void CWorld::Process()
         }
         return;
     }
+
+    FlushCache(WRITEBACK_DCACHE);
 
     pNode = ms_listMovingEntityPtrs.GetHeadPtr();
     while (pNode)

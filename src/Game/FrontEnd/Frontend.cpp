@@ -120,57 +120,54 @@ char *FrontEndFilenames[SPRITEI_MAX_NUM][2] = {
 };
 
 
-// Android's place, ahead of Initialise. It calls SetDefaultPreferences, defined further down, so cl holds it, and it
-// comes out after SmallMessageScreen and the held copies of CMousePointerStateHelper() and GETTIMEINMILLISECONDS,
-// ahead of Initialise, as the original has it (574350) (#3751 fea)
 CMenuManager::CMenuManager()
 {
-    CurrentPadInUse = 0;
-    m_field1ade = false;
-    m_DeleteAllNextDefine = false;
-    m_DeleteAllBoundControls = false;
-    m_PrefsSubSystem = 0;
-    SetDefaultPreferences(SCR_DISPLAY_ADVANCED);
-    SetDefaultPreferences(SCR_CONTROLLER_CONFIG_PC);
-    m_fieldec = NULL;
-    pControlEdit = NULL;
-    m_field1ae8 = false;
-    // (the PC's OS_Language = LANG_ENGLISH, a windows.h constant, is gone: the PS2 has no OS language)
-    m_PrefsLastUserTrackID = 0;
-    m_ControlMethod = 0;
-    CCamera::m_bUseMouse3rdPerson = true;
-    ListSelection = 0;
-    m_MainMenu = true;
-    MousePosX = WinMousePosX;
-    MousePosY = WinMousePosY;
-    oldMousePosX = 0;
-    oldMousePosY = 0;
-    DisplayTheMouse = false;
-    MouseInBounds = NO_SELECTION;
+    m_fieldps2_fc = 0;
+    m_fieldps2_100 = 0;
+    m_fieldps2_f8 = false;
     m_field2c = 0;
     bPauseWhenInWidescreen = false;
-    SetDefaultPreferences(SCR_AUDIO);
-    SetDefaultPreferences(SCR_DISPLAY);
-    m_PrefsRadioStation = CAEAudioUtility::GetRandomNumberInRange(RS_CLASSIC_HIP_HOP, RS_OFF);
+    m_field4 = STATS_SCROLL_SPEED_NORMAL;
+    m_field0 = true;
+    m_PrefsAudioOutputMode = AE_OUTPUT_MODE_STEREO;
+    m_PrefsSfxVolume = VOLUME_MAX;
+    m_PrefsMusicVolume = VOLUME_MAX;
+    m_PrefsUseBass = true;
+    m_PrefsAutoRetune = true;
     m_field5a = false;
     m_field5b = false;
+    m_PrefsRadioStation = CAEAudioUtility::GetRandomNumberInRange(RS_CLASSIC_HIP_HOP, RS_OFF);
+    m_fieldps2_5c = true;
+    m_fieldps2_5d = -1;
+    m_field3c = BRIGHTNESS_DEFAULT;
+    m_PrefsLOD = CRenderer::GetLodDistanceScale();
+    m_KeyPressedCode = -1;
     bFrontEnd_ReloadObrTxtGxt = false;
+    m_PrefsShowSubtitles = true;
+    m_PrefsShowLegend = false;
+    m_PrefsUseWideScreen = false;
+    m_PrefsFrameLimiter = false;
+    m_fieldps2_51 = true;
+    m_fieldps2_52 = true;
     m_PrefsLanguage = LANGUAGE_ENGLISH;
-    m_PrefsKeyboardLanguage = LANGUAGE_ENGLISH;
     m_previousLanguage = LANGUAGE_ENGLISH;
     m_SystemLanguage = LANGUAGE_ENGLISH;
+    m_fieldps2_54 = false;
+    m_PrefsUseVibration = true;
+    m_PrefsDisplayHud = true;
+    m_field24 = 0;
+    for (UInt8 i = 0; i < NUM_MAP_LEGEND_GROUPS; i++)
+        m_field45[i] = true;
     m_DisplayControllerOnFoot = false;
     m_field32 = false;
     m_field33 = false;
+    m_PrefsKeyboardLanguage = 1;
     m_field5c = false;
     m_field5f = false;
     WantsToLoad = false;
     m_fieldf4 = false;
-    m_field4 = STATS_SCROLL_SPEED_NORMAL;
-    m_field0 = true;
-    m_KeyPressedCode = -1;
-    m_PrefsUseVibration = true;
-    NEW_MAP_SCALE = MAP_MIN_SCALE;
+    // The PS2 initializes the map scale to 500.0 at 0x0023359C.
+    NEW_MAP_SCALE = 500.0f;
     MAP_OFFSET_X = MAP_CENTRE_X;
     MAP_OFFSET_Y = MAP_CENTRE_Y;
 }

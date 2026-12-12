@@ -38,7 +38,7 @@ glabel LoadCodeOverlay__FPCcPv
     /* 2C6C5C 003C6ADC 004B8424 */  addiu      $a0, $a0, %lo(D_00624B00)
     /* 2C6C60 003C6AE0 343E150C */  jal        printf
     /* 2C6C64 003C6AE4 2D288002 */   daddu     $a1, $s4, $zero
-    /* 2C6C68 003C6AE8 C8EE140C */  jal        func_0053BB20
+    /* 2C6C68 003C6AE8 C8EE140C */  jal        FlushCache
     /* 2C6C6C 003C6AEC 02000424 */   addiu     $a0, $zero, 0x2
     /* 2C6C70 003C6AF0 20EE090C */  jal        Suspend__6CTimerFv
     /* 2C6C74 003C6AF4 00000000 */   nop
@@ -48,7 +48,7 @@ glabel LoadCodeOverlay__FPCcPv
     /* 2C6C84 003C6B04 1400708E */  lw         $s0, 0x14($s3)
     /* 2C6C88 003C6B08 2D904000 */  daddu      $s2, $v0, $zero
     /* 2C6C8C 003C6B0C 02000424 */  addiu      $a0, $zero, 0x2
-    /* 2C6C90 003C6B10 C8EE140C */  jal        func_0053BB20
+    /* 2C6C90 003C6B10 C8EE140C */  jal        FlushCache
     /* 2C6C94 003C6B14 2D886002 */   daddu     $s1, $s3, $zero
     /* 2C6C98 003C6B18 07000012 */  beqz       $s0, .L003C6B38
     /* 2C6C9C 003C6B1C 00000000 */   nop

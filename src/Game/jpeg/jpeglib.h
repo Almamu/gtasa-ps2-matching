@@ -108,7 +108,7 @@ void jpeg_start_compress(j_compress_ptr cinfo, boolean write_all_tables);
 JDIMENSION jpeg_write_scanlines(j_compress_ptr cinfo, JSAMPARRAY scanlines, JDIMENSION num_lines);
 void jpeg_finish_compress(j_compress_ptr cinfo);
 int jpeg_read_header(j_decompress_ptr cinfo, boolean require_image);
-boolean jpeg_start_decompress(j_decompress_ptr cinfo);
+int jpeg_start_decompress(j_decompress_ptr cinfo);
 JDIMENSION jpeg_read_scanlines(j_decompress_ptr cinfo, JSAMPARRAY scanlines, JDIMENSION max_lines);
 boolean jpeg_finish_decompress(j_decompress_ptr cinfo);
 boolean jpeg_resync_to_restart(j_decompress_ptr cinfo, int desired);

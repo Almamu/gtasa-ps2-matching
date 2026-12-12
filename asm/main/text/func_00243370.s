@@ -164,7 +164,7 @@ glabel func_00243370
     /* 143734 002435B4 00000000 */   nop
     /* 143738 002435B8 54530A0C */  jal        Process__12CUserDisplayFv
     /* 14373C 002435BC 00000000 */   nop
-    /* 143740 002435C0 140E0A0C */  jal        func_00283850
+    /* 143740 002435C0 140E0A0C */  jal        Process__6CWorldFv
     /* 143744 002435C4 00000000 */   nop
     /* 143748 002435C8 8900043C */  lui        $a0, %hi(g_LoadMonitor)
     /* 14374C 002435CC 5C55160C */  jal        EndFrame__12CLoadMonitorFv

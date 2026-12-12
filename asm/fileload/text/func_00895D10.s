@@ -169,7 +169,7 @@ glabel func_00895D10
     /* 85D4 00895F54 2D204000 */  daddu      $a0, $v0, $zero
     /* 85D8 00895F58 D000A627 */  addiu      $a2, $sp, 0xD0
     /* 85DC 00895F5C 9000A727 */  addiu      $a3, $sp, 0x90
-    /* 85E0 00895F60 6455220C */  jal        func_00895590
+    /* 85E0 00895F60 6455220C */  jal        SetDirtPaletteBank__FPUiUcPCUiPCUi
     /* 85E4 00895F64 01006B25 */   addiu     $t3, $t3, 0x1
     /* 85E8 00895F68 01004A25 */  addiu      $t2, $t2, 0x1
     /* 85EC 00895F6C 08004329 */  slti       $v1, $t2, 0x8
@@ -184,12 +184,12 @@ glabel func_00895D10
     /* 8610 00895F90 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 8614 00895F94 2D20A002 */   daddu     $a0, $s5, $zero
     /* 8618 00895F98 E812848F */  lw         $a0, 0x12E8($gp) /* Failed to symbolize address 0x0066C4D8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 861C 00895F9C 90190D0C */  jal        func_00346640
+    /* 861C 00895F9C 90190D0C */  jal        RwTextureSetRaster
     /* 8620 00895FA0 2D280000 */   daddu     $a1, $zero, $zero
     /* 8624 00895FA4 E40B0D0C */  jal        RwRasterDestroy
     /* 8628 00895FA8 2D208002 */   daddu     $a0, $s4, $zero
     /* 862C 00895FAC E812848F */  lw         $a0, 0x12E8($gp) /* Failed to symbolize address 0x0066C4D8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 8630 00895FB0 90190D0C */  jal        func_00346640
+    /* 8630 00895FB0 90190D0C */  jal        RwTextureSetRaster
     /* 8634 00895FB4 2D28A002 */   daddu     $a1, $s5, $zero
     /* 8638 00895FB8 E812858F */  lw         $a1, 0x12E8($gp) /* Failed to symbolize address 0x0066C4D8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 863C 00895FBC 00FF0324 */  addiu      $v1, $zero, -0x100

@@ -79,8 +79,8 @@ enum RpGeometryLockMode
     rpGEOMETRYLOCKTEXCOORDS = 0x10,
     rpGEOMETRYLOCKTEXCOORDS1 = 0x10,
     rpGEOMETRYLOCKTEXCOORDS2 = 0x20,
-    rpGEOMETRYLOCKTEXCOORDSALL = 0xF0,
-    rpGEOMETRYLOCKALL = 0xFF,
+    rpGEOMETRYLOCKTEXCOORDSALL = 0xFF0,
+    rpGEOMETRYLOCKALL = 0xFFF,  /* CLOTHES.PM: BlendGeometry passes this mask at 0x891244. */
     rpGEOMETRYLOCKMODEFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
 };
 typedef enum RpGeometryLockMode RpGeometryLockMode;
@@ -144,7 +144,6 @@ typedef RpGeometry *(*RpGeometryCallBack)(RpGeometry *geometry, void *data);
 #define RpGeometryGetPreLightColors(g) ((g)->preLitLum)
 #define RpGeometryGetVertexTexCoords(g, idx) ((g)->texCoords[(idx) - 1])
 #define RpGeometryGetTriangles(g) ((g)->triangles)
-#define RpGeometryAddRef(g) ((g)->refCount++, (g))
 #define _rpGeometryAddRef(g) ((g)->refCount++)
 #define RpMorphTargetSetBoundingSphere(m, s) ((m)->boundingSphere = *(s), (m))
 #define RpMorphTargetGetVertices(m) ((m)->verts)
@@ -289,6 +288,7 @@ extern RwInt32 RpMaterialRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPlugi
                                         RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 extern RpGeometry *RpGeometryCreate(RwInt32 numVert, RwInt32 numTriangles, RwUInt32 format);
 extern RwBool RpGeometryDestroy(RpGeometry *geometry);
+extern RpGeometry *RpGeometryAddRef(RpGeometry *geometry);
 extern RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode);
 extern RpGeometry *RpGeometryUnlock(RpGeometry *geometry);
 extern const RpGeometry *RpGeometryTriangleSetVertexIndices(const RpGeometry *geometry, RpTriangle *triangle,

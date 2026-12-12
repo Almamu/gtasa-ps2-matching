@@ -12,6 +12,8 @@ matched:
 - Extract__22CGangWarsSaveStructureFv
 - Extract__24CPlayerInfoSaveStructureFP11CPlayerInfo
 - Extract__29CSimpleVariablesSaveStructureFRUi
+- GetJustIndex_NoFreeAssert__22CPool_LT_6CDummy_CM_6CDummy_GT_FP6CDummy
+- GetJustIndex_NoFreeAssert__28CPool_LT_9CBuilding_CM_9CBuilding_GT_FP9CBuilding
 - GetJustIndex_NoFreeAssert__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
 - GetJustIndex_NoFreeAssert__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
 - IsValidPtr__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FP10CEntryExit
@@ -19,6 +21,7 @@ matched:
 - LoadPedPool__6CPoolsFv
 - LoadUser3dMarkers__10C3dMarkersFv
 - Load__10CGameLogicFv
+- Load__10CPlayerPedFv
 - Load__10CSetPiecesFv
 - Load__10CStreamingFv
 - Load__11CAutomobileFv
@@ -47,6 +50,7 @@ matched:
 - SavePedPool__6CPoolsFv
 - SaveUser3dMarkers__10C3dMarkersFv
 - Save__10CGameLogicFv
+- Save__10CPlayerPedFv
 - Save__10CSetPiecesFv
 - Save__10CStreamingFv
 - Save__11CAutomobileFv

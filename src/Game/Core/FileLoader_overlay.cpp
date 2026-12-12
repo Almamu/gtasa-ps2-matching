@@ -74,7 +74,7 @@ typedef struct
 
 void MatchAllModelStrings();
 
-const char *GetFilename(const char *pPath)
+inline const char *GetFilename(const char *pPath)
 {
     const char *pLastSlash = strrchr(pPath, '\\');
     // the rows can't tell this `else return pPath;` from an else-less return after a blank line (sel2)
@@ -84,11 +84,12 @@ const char *GetFilename(const char *pPath)
         return pPath;
 }
 
-void LoadingScreenLoadingFile(const char *pFilename)
-{
-    sprintf(gString, "Loading %s", GetFilename(pFilename));
-    LoadingScreen("Loading the Game", gString, NULL);
-}
+// The PS2 has a separate format string and title at each loading-screen call.
+#define LoadingScreenLoadingFile(filename) \
+    do { \
+        sprintf(gString, "Loading %s", GetFilename(filename)); \
+        LoadingScreen("Loading the Game", gString, NULL); \
+    } while (false)
 
 void PrintGapsInModelInfoArray()
 {
@@ -2817,10 +2818,48 @@ void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int ste
     }
 }
 
+// TODO(#395): Verify the retail optimizer settings for the palette pointer advances.
+#pragma push
+#pragma opt_propagation off
+void SetDirtPaletteBank(uint32 *palette, uint8 bank, const uint32 *lighter, const uint32 *darker)
+{
+    uint32 *entry = palette + 32 * bank;
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = lighter[0];
+        entry[1] = lighter[1];
+        entry += 2;
+        lighter += 2;
+    }
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = darker[0];
+        entry[1] = darker[1];
+        entry += 2;
+        darker += 2;
+    }
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = lighter[0];
+        entry[1] = lighter[1];
+        entry += 2;
+        lighter += 2;
+    }
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = darker[0];
+        entry[1] = darker[1];
+        entry += 2;
+        darker += 2;
+    }
+}
+
 void CStreaming::Init()
 {
     Init2();
 }
+
+#pragma pop
 
 void CFileLoader::LoadLevel(const char *pDatFilename)
 {
@@ -2850,11 +2889,13 @@ void CFileLoader::LoadLevel(const char *pDatFilename)
 
         if (!strncmp("TEXDICTION", pLine, 10))
         {
+            CMemoryMgr::PushMemId(15);
             strcpy(filename, pLine + 11);
             LoadingScreenLoadingFile(filename);
             pTxd = LoadTexDictionary(filename);
             AddTexDictionaries(pCurrentTxd, pTxd);
             RwTexDictionaryDestroy(pTxd);
+            CMemoryMgr::PopMemId();
         }
         else if (!strncmp("IMG", pLine, 3))
         {
@@ -2893,17 +2934,20 @@ void CFileLoader::LoadLevel(const char *pDatFilename)
 
             strcpy(filename, pLine + 4);
 
-            if (!startedLoadingIPLs)
+            if (startedLoadingIPLs == false)
             {
                 LoadingScreenLoadingFile("Object Data");
+                CMemoryMgr::PushMemId(2);
                 CObjectData::Initialise("DATA\\OBJECT.DAT", false);
                 LoadingScreenLoadingFile("Setup vehicle info data");
                 CVehicleModelInfo::SetupCommonData();
                 LoadingScreenLoadingFile("Streaming Init");
                 CStreaming::Init();
-                CLoadingScreen::NewChunkLoaded();
+                CMemoryMgr::PopMemId();
+                CMemoryMgr::PushMemId(16);
                 LoadingScreenLoadingFile("Collision");
                 CColStore::LoadAllBoundingBoxes();
+                CMemoryMgr::PopMemId();
 
                 for (int32 i = 0; i < NUM_MODEL_INFOS; i++)
                 {
@@ -2915,8 +2959,10 @@ void CFileLoader::LoadLevel(const char *pDatFilename)
                 startedLoadingIPLs = true;
             }
 
+            CMemoryMgr::PushMemId(2);
             LoadingScreenLoadingFile(filename);
             LoadScene(filename);
+            CMemoryMgr::PopMemId();
         }
         else if (!strncmp("SPLASH", pLine, 6))
         {

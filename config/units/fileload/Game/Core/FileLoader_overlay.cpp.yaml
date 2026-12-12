@@ -19,6 +19,7 @@ matched:
 - LoadCullZone__11CFileLoaderFPCc
 - LoadEntryExit__11CFileLoaderFPCc
 - LoadGarage__11CFileLoaderFPCc
+- LoadLevel__11CFileLoaderFPCc
 - LoadObject__11CFileLoaderFPCc
 - LoadOcclusionVolume__11CFileLoaderFPCcPCc
 - LoadPathHeader__11CFileLoaderFPCcRi
@@ -34,6 +35,7 @@ matched:
 - LoadWeaponObject__11CFileLoaderFPCc
 - LoadZone__11CFileLoaderFPCc
 - MatchAllModelStrings__Fv
+- SetDirtPaletteBank__FPUiUcPCUiPCUi
 - __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
 constants:
   Load2dEffect__11CFileLoaderFPCc+0x4: 0x008969A8
@@ -69,6 +71,35 @@ constants:
   LoadCullZone__11CFileLoaderFPCc+0xf4: 0x00896DD0
   LoadEntryExit__11CFileLoaderFPCc+0x4: 0x00896C70
   LoadGarage__11CFileLoaderFPCc+0x4: 0x00896CB0
+  LoadLevel__11CFileLoaderFPCc+0x80: 0x00896380
+  LoadLevel__11CFileLoaderFPCc+0xcc: 0x00896390
+  LoadLevel__11CFileLoaderFPCc+0xdc: 0x008963A0
+  LoadLevel__11CFileLoaderFPCc+0x144: 0x008963C0
+  LoadLevel__11CFileLoaderFPCc+0x1a8: 0x008963D8
+  LoadLevel__11CFileLoaderFPCc+0x1b8: 0x008963F0
+  LoadLevel__11CFileLoaderFPCc+0x1e8: 0x00896408
+  LoadLevel__11CFileLoaderFPCc+0x224: 0x00896418
+  LoadLevel__11CFileLoaderFPCc+0x234: 0x00896430
+  LoadLevel__11CFileLoaderFPCc+0x260: 0x00896448
+  LoadLevel__11CFileLoaderFPCc+0x29c: 0x00896458
+  LoadLevel__11CFileLoaderFPCc+0x2ac: 0x00896470
+  LoadLevel__11CFileLoaderFPCc+0x310: 0x00896488
+  LoadLevel__11CFileLoaderFPCc+0x320: 0x008964A0
+  LoadLevel__11CFileLoaderFPCc+0x388: 0x008964B8
+  LoadLevel__11CFileLoaderFPCc+0x3ac: 0x008964C8
+  LoadLevel__11CFileLoaderFPCc+0x3c0: 0x008964E0
+  LoadLevel__11CFileLoaderFPCc+0x3e0: 0x00896500
+  LoadLevel__11CFileLoaderFPCc+0x3f0: 0x00896510
+  LoadLevel__11CFileLoaderFPCc+0x414: 0x00896528
+  LoadLevel__11CFileLoaderFPCc+0x428: 0x00896540
+  LoadLevel__11CFileLoaderFPCc+0x448: 0x00896558
+  LoadLevel__11CFileLoaderFPCc+0x46c: 0x00896568
+  LoadLevel__11CFileLoaderFPCc+0x480: 0x00896580
+  LoadLevel__11CFileLoaderFPCc+0x4b0: 0x00896598
+  LoadLevel__11CFileLoaderFPCc+0x4d4: 0x008965A8
+  LoadLevel__11CFileLoaderFPCc+0x4e8: 0x008965C0
+  LoadLevel__11CFileLoaderFPCc+0x57c: 0x008965D8
+  LoadLevel__11CFileLoaderFPCc+0x58c: 0x008965F0
   LoadObject__11CFileLoaderFPCc+0x4: 0x00896608
   LoadObject__11CFileLoaderFPCc+0x58: 0x00896618
   LoadObject__11CFileLoaderFPCc+0xc0: 0x00896630
@@ -237,6 +268,13 @@ constants:
 shared:
   LoadAnimatedClumpObject__11CFileLoaderFPCc+0x1e8: 0x0066A8F8
   LoadCollisionFile__11CFileLoaderFPCcUc+0x38: 0x0066A9B4
+  LoadLevel__11CFileLoaderFPCc+0x48: 0x0066A8C0
+  LoadLevel__11CFileLoaderFPCc+0x6c: 0x0066A8C8
+  LoadLevel__11CFileLoaderFPCc+0x128: 0x0066A8D0
+  LoadLevel__11CFileLoaderFPCc+0x170: 0x0066A8D8
+  LoadLevel__11CFileLoaderFPCc+0x2d8: 0x0066A8E0
+  LoadLevel__11CFileLoaderFPCc+0x348: 0x0066A8E4
+  LoadLevel__11CFileLoaderFPCc+0x5c4: 0x0066A8E8
   LoadTXDParent__11CFileLoaderFPCc+0x4: 0x0066A9A8
   LoadVehicleColours__17CVehicleModelInfoFv+0x14: 0x0066AB04
   LoadVehicleObject__11CFileLoaderFPCc+0x18: 0x0066A900
