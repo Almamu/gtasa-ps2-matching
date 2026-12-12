@@ -161,6 +161,10 @@ D_00657EB0 = 0x00657EB0;
 
 // The BMX hop routine updates the crouch animation and installs the launch callback.
 ProcessBunnyHop__4CBmxFv = 0x003DCDA0; // type:func
+// The BMX ProcessAI override is in the retail vtable at 0x0065D860.
+ProcessAI__4CBmxFRUi = 0x003DB210; // type:func
+// The BMX PreRender override is in the retail vtable at 0x0065D79C.
+PreRender__4CBmxFv = 0x003DD2A0; // type:func
 // The BMX rider animation override updates the pedalling and crank animation state.
 ProcessDrivingAnims__4CBmxFP4CPedUc = 0x003DC280; // type:func
 
