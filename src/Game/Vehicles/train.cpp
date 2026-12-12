@@ -449,8 +449,8 @@ void CTrain::FindCoorsFromPositionOnTrack(float Position, Int32 Track, CVector *
 void MarkSurroundingEntitiesForCollisionWithTrain(CVector CenterPoint, float Size, CEntity *pException)
 {
     float MinX, MaxX, MinY, MaxY;
-    Int32 nTop, nRight, nBottom, nLeft;
-    Int32 LoopY, LoopX;
+    Int32 nBottom, nLeft, nRight, nTop;
+    Int32 LoopX, LoopY;
 
     MinX = CenterPoint.x - Size;
     MaxX = CenterPoint.x + Size;
@@ -526,19 +526,6 @@ bool CTrain::FindMaximumSpeedToStopAtStations(float *pMaxSpeed)
     return false;
 }
 
-Int32 CTrain::FindNumCarriagesPulled()
-{
-    Int32 Number = 0;
-    CTrain *pTrain = this;
-
-    while (pTrain->pLinkedToBackward)
-    {
-        Number++;
-        pTrain = pTrain->pLinkedToBackward;
-    }
-    return Number;
-}
-
 void TrainHitStuff(CPtrList &list, CEntity *pException)
 {
     CPhysical *pPhysical;
@@ -601,7 +588,7 @@ void CTrain::RemoveRandomPassenger()
             if (pDriver == player)
                 return;
         }
-        else if (iSide == 0)
+        if (iSide == 0)
         {
             if (pDriver != player)
                 return;
@@ -625,14 +612,14 @@ void CTrain::RemoveRandomPassenger()
     if ((CGeneral::GetRandomNumber() & 0xFFFF) < 100)
         iCarRating = 25;
 
-    CPed *pPed = CPopulation::AddPedInCar(this, iSide == 0, iCarRating, 0, false, false);
+    CPed *pPed = CPopulation::AddPedInCar(this, !iSide, iCarRating, 0, false, false);
     if (pPed == NULL)
         return;
 
     pPed->m_nPedFlags.bJustGotOffTrain = true;
     m_NumPassengersOnTrain--;
     m_pRandomPedForTrain = pPed;
-    REGREF(pPed, (CEntity **)&m_pRandomPedForTrain);
+    REGREF(m_pRandomPedForTrain, (CEntity **)&m_pRandomPedForTrain);
 
     CTaskComplexLeaveCarAndWander *pTaskLeaveCarAndWander = new CTaskComplexLeaveCarAndWander(this, 0, 0, true);
     CPedIntelligence *pPedAI = pPed->GetPedIntelligence();
@@ -1178,11 +1165,6 @@ void CTrain::Teleport(CVector NewCoors, Bool8 bClearOrientation)
     CWorld::Add(this);
 }
 
-bool CTrain::FindSideStationIsOn()
-{
-    return m_nTrainFlags.bDirection;
-}
-
 bool CTrain::IsNextStationAllowed(CTrain *pTrain)
 {
     CTrain *pEngine;
@@ -1273,31 +1255,6 @@ void CTrain::FindNextStationPositionInDirection(bool bDir, float PosOnTrack, flo
     *pResultPosOnTrack = StationDist[Station];
 }
 
-uint8 CTrainNode::GetLightingFromCollision()
-{
-    if (bLightingHasBeenCalculated)
-        return lighting;
-
-    CVector TestCoors;
-    CColPoint TestColPoint;
-    CEntity *TestEntity;
-    bool ReturnValue = false;
-
-    TestCoors.x = CoorX / 8.0f;
-    TestCoors.y = CoorY / 8.0f;
-    // The bracket round the divide is libGTASA's (row 110: the `/` at 23 and the `+` at 31, one and two columns later)
-    TestCoors.z = (CoorZ / 8.0f) + 1.0f;
-    ReturnValue = CWorld::ProcessVerticalLine(TestCoors, -1000.0f, TestColPoint, TestEntity, true, false, false, false,
-                                              false, false, NULL);
-    if (ReturnValue)
-    {
-        lighting = TestColPoint.GetLightingB();
-        bLightingHasBeenCalculated = true;
-        return lighting;
-    }
-    return 72;
-}
-
 void CTrain::InitTrains()
 {
     bDisableRandomTrains = false;
@@ -1328,7 +1285,6 @@ void CTrain::InitTrains()
 void CTrain::CreateMissionTrain(CVector StartCoors, bool bDirection, UInt32 TrainConfig, CTrain **ppEngine,
                                 CTrain **ppLastCarriage, Int32 Node, Int32 TrackType, bool bIsMissionTrain)
 {
-    Int32 CarriageIndex = 0, *pTrainConfig;
     CTrain *pTrainsToBeAdded[MAX_TRAIN_CARRIAGES];
     UInt32 NumTrainsToBeAdded = 0;
 
@@ -1336,8 +1292,9 @@ void CTrain::CreateMissionTrain(CVector StartCoors, bool bDirection, UInt32 Trai
         Node = FindClosestTrackNode(StartCoors, &TrackType);
     float TrackDist = pTrackNodes[TrackType][Node].GetLengthFromStart();
 
+    Int32 CarriageIndex = 0;
     CTrain *pNewTrain, *pPreviousTrain = NULL;
-    pTrainConfig = TrainConfigs[TrainConfig];
+    const Int32 *pTrainConfig = TrainConfigs[TrainConfig];
     while (pTrainConfig[CarriageIndex])
     {
         pNewTrain = new CTrain(pTrainConfig[CarriageIndex], PERMANENT_VEHICLE);
@@ -1398,14 +1355,14 @@ void CTrain::CreateMissionTrain(CVector StartCoors, bool bDirection, UInt32 Trai
             *ppLastCarriage = pNewTrain;
 
         pNewTrain->pLinkedToForward = pPreviousTrain;
-        if (pPreviousTrain)
-            REGREF(pPreviousTrain, (CEntity **)&pNewTrain->pLinkedToForward);
+        if (pNewTrain->pLinkedToForward)
+            REGREF(pNewTrain->pLinkedToForward, (CEntity **)&pNewTrain->pLinkedToForward);
         pNewTrain->pLinkedToBackward = NULL;
 
         if (pPreviousTrain)
         {
             pPreviousTrain->pLinkedToBackward = pNewTrain;
-            REGREF(pNewTrain, (CEntity **)&pPreviousTrain->pLinkedToBackward);
+            REGREF(pPreviousTrain->pLinkedToBackward, (CEntity **)&pPreviousTrain->pLinkedToBackward);
         }
 
         pNewTrain->ProcessControl();
@@ -1458,19 +1415,18 @@ void CTrain::AddNearbyPedAsRandomPassenger()
             return;
     }
 
-    int iSide = FindSideStationIsOn();
+    Int32 iSide = FindSideStationIsOn();
 
     if (m_NumPassengersOnTrain == m_NumPassengersToBoard)
         return;
 
     if (m_pRandomPedForTrain)
     {
-        if ((!m_pRandomPedForTrain->m_nPedFlags.bJustGotOffTrain && !m_pRandomPedForTrain->m_nPedFlags.bInVehicle) ||
-            (m_pRandomPedForTrain->m_nPedFlags.bJustGotOffTrain && m_pRandomPedForTrain->m_nPedFlags.bInVehicle))
+        if (!m_pRandomPedForTrain->m_nPedFlags.bJustGotOffTrain && !m_pRandomPedForTrain->m_nPedFlags.bInVehicle)
             return;
-        if (m_pRandomPedForTrain->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR_AND_WANDER))
+        if ((m_pRandomPedForTrain->m_nPedFlags.bJustGotOffTrain && m_pRandomPedForTrain->m_nPedFlags.bInVehicle) ||
+            m_pRandomPedForTrain->GetPedIntelligence()->FindTaskByType(CTaskTypes::TASK_COMPLEX_LEAVE_CAR_AND_WANDER))
             return;
-
         TIDYREF(m_pRandomPedForTrain, (CEntity **)&m_pRandomPedForTrain);
         if (!m_pRandomPedForTrain->m_nPedFlags.bJustGotOffTrain && m_pRandomPedForTrain->m_nPedFlags.bInVehicle &&
             m_pRandomPedForTrain->m_pMyVehicle == this)
@@ -1507,6 +1463,7 @@ void CTrain::AddNearbyPedAsRandomPassenger()
 
         vDiff = pPed->GetPosition() - GetPosition();
         vDiff.z = 0.0f;
+        // TODO(#325): The shared helper supplies the PS2 accumulator sequence at 0x002B8434.
         float fDistSqr = vDiff.MagnitudeSqr();
         if (fDistSqr > fMaxBoardingDistanceSqr)
             continue;
@@ -1522,12 +1479,11 @@ void CTrain::AddNearbyPedAsRandomPassenger()
         }
     }
 
-    // an if around the rest where Android returns early: the block lets iDoor share fRightPlaneDist's stack slot
     if (pClosestFreePed)
     {
         CVector vWorldDoorPos, vLocalDoorPos;
-        int iDoor = 0;
-        bool ret = CCarEnterExit::GetNearestCarDoor(*pClosestFreePed, *this, vWorldDoorPos, iDoor);
+        int iDoor;
+        CCarEnterExit::GetNearestCarDoor(*pClosestFreePed, *this, vWorldDoorPos, iDoor);
         CMatrix mInvTrainMat;
         Invert(GetMatrix(), mInvTrainMat);
         vLocalDoorPos = mInvTrainMat * vWorldDoorPos;
@@ -1537,7 +1493,8 @@ void CTrain::AddNearbyPedAsRandomPassenger()
             vLocalDoorPos += GetMatrix().GetRight();
 
         TTaskComplexSeekEntityXYOffset *pTaskSeekEntity = new TTaskComplexSeekEntityXYOffset(
-            this, 50000, 1000, TTaskComplexSeekEntityXYOffset::ms_fTargetRadius,
+            this, TTaskComplexSeekEntityXYOffset::ms_iMaxSeekTime, TTaskComplexSeekEntityXYOffset::ms_iPeriod,
+            TTaskComplexSeekEntityXYOffset::ms_fTargetRadius,
             TTaskComplexSeekEntityXYOffset::ms_fSlowDownDistance,
             TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange, true, true);
         CEntitySeekPosCalculatorXYOffset seekPosCalculator(vLocalDoorPos);
@@ -1562,15 +1519,15 @@ void CTrain::AddNearbyPedAsRandomPassenger()
 
         m_NumPassengersOnTrain++;
         m_pRandomPedForTrain = pClosestFreePed;
-        REGREF(pClosestFreePed, (CEntity **)&m_pRandomPedForTrain);
+        REGREF(m_pRandomPedForTrain, (CEntity **)&m_pRandomPedForTrain);
     }
 }
 
-// (idapool, 2026-11-14) The static-frame test brackets each MagnitudeSqr() read, as CAutomobile's and CBike's do:
-// libGTASA's row 1428 has its multiply at column 77, which only `(m_vecAverageTurnSpeed.MagnitudeSqr()) <=` gives (75
-// without), and 1427's 79 is the same one-character excess CAutomobile's first line has. Same bytes here; under the
-// if/return GetPosition the two paren nodes open the C2 temporary pool that numbers the bend's and the end's split
-// members past 2048, so the function matches there too (docs/symptoms/2026-11-14-2001-*).
+bool CTrain::FindSideStationIsOn()
+{
+    return m_nTrainFlags.bDirection;
+}
+
 // (solo38, 2026-11-14) Matches in the DWARF's form, with CMaths::Min/Max the original's if/else (Maths.h): DerailSpeed
 // and BendyLimit are statics declared in the function where the DWARF has them (lines 1052 and 1072, no location), the
 // bend test is the DWARF's inlined DotProduct, and the three reference locals FAKEMATCH #2323 had are gone. Under the
@@ -1624,9 +1581,10 @@ void CTrain::AddNearbyPedAsRandomPassenger()
 // derail speed (the original reads the static twice).
 void CTrain::ProcessControl()
 {
+#pragma inline_depth(5)  // The PS2 also inlines the nested vector constructors in this routine.
     float CurrentDist, NextDist, SegmentLength;
     UInt16 NextNode, TempCurrentNode;
-    float Inter, PositionOnTrackFront, RearZ, RearY, RearX, FrontX, FrontY, FrontZ;
+    float Inter, RearX, RearY, RearZ, FrontX, FrontY, FrontZ;
     CVector TempUp, TempFront, TempRight, OldPosition;
     float fOldHeading;
     float TotalLengthOfTrack_T;
@@ -1749,7 +1707,7 @@ void CTrain::ProcessControl()
                 else
                 {
                     Gas = 0.0f;
-                    Brake = MIN(SpeedDiff * -30.0f, 1.0f);
+                    Brake = MIN(-SpeedDiff * 30.0f, 1.0f);
                     Brake *= 255.0f;
                 }
             }
@@ -1757,26 +1715,27 @@ void CTrain::ProcessControl()
             if (m_nTrainFlags.bIsForcedToSlowDown)
             {
                 CVector VecToBarrier;
-                if (CGameLogic::CalcDistanceToForbiddenTrainCrossing(GetPosition(), m_vecMoveSpeed, true,
+                if (CGameLogic::CalcDistanceToForbiddenTrainCrossing(GetPosition(), GetMoveSpeed(), true,
                                                                      &VecToBarrier) < 230.0f)
                 {
-                    if (DotProduct(VecToBarrier, GetForward()) > 0.0f)
+                    // TODO(#351): The shared Min and Max wrappers supply the retail PS2 float instructions.
+                    if (DotProduct(GetForward(), VecToBarrier) > 0.0f)
                         Gas = CMaths::Min(0.0f, Gas);
                     else
                         Gas = CMaths::Max(0.0f, Gas);
 
-                    if (CGameLogic::CalcDistanceToForbiddenTrainCrossing(GetPosition(), m_vecMoveSpeed, false,
+                    if (CGameLogic::CalcDistanceToForbiddenTrainCrossing(GetPosition(), GetMoveSpeed(), false,
                                                                          &VecToBarrier) < 230.0f)
                         Brake = 512.0f;
                 }
             }
 
             // Gas and Brake run 0-255 (512 for a forced stop at a crossing), scaled by 1/256
-            LinearSpeed += ((Gas * 0.00390625f) * CTimer::GetTimeStep()) * 0.002f / (NumWagons + 3);
-            if (Brake != 0.0f)
+            LinearSpeed += ((Gas / 256.0f) * CTimer::GetTimeStep()) * 0.002f / (NumWagons + 3);
+            if (Brake)
             {
                 float AbsSpeed = ABS(LinearSpeed);
-                float BrakingThisFrame = ((Brake * 0.00390625f) * CTimer::GetTimeStep()) * 0.006f / (NumWagons + 3);
+                float BrakingThisFrame = ((Brake / 256.0f) * CTimer::GetTimeStep()) * 0.006f / (NumWagons + 3);
                 if (AbsSpeed < BrakingThisFrame)
                     LinearSpeed = 0.0f;
                 else if (LinearSpeed < 0.0f)
@@ -1944,7 +1903,7 @@ void CTrain::ProcessControl()
 
         float WagonLength = CModelInfo::GetColModel(GetModelIndex()).GetBoundBox().m_vecMax.y -
                             CModelInfo::GetColModel(GetModelIndex()).GetBoundBox().m_vecMin.y;
-        PositionOnTrackFront = PositionOnTrack + WagonLength;
+        float PositionOnTrackFront = PositionOnTrack + WagonLength;
         if (PositionOnTrackFront > TotalLengthOfTrack_T)
             PositionOnTrackFront -= TotalLengthOfTrack_T;
 
@@ -2023,7 +1982,7 @@ void CTrain::ProcessControl()
             fHeadingDiff += TWOPI;
         SetTurnSpeed(0.0f, 0.0f, fHeadingDiff / CTimer::GetTimeStep());
 
-        if (m_nTrainFlags.bDerailed)
+        if (m_nTrainFlags.bDerailed == true)
         {
             SetMoveSpeed(-1.0f * m_vecMoveSpeed);
             SetTurnSpeed(-1.0f * m_vecTurnSpeed);
@@ -2031,21 +1990,6 @@ void CTrain::ProcessControl()
             SetMoveSpeed(-1.0f * m_vecMoveSpeed);
             SetTurnSpeed(-1.0f * m_vecTurnSpeed);
             CPhysical::ProcessControl();
-        }
-        else
-        {
-            m_vecMoveSpeed.x = CMaths::Max(m_vecMoveSpeed.x, -2.0f);
-            m_vecMoveSpeed.x = CMaths::Min(m_vecMoveSpeed.x, 2.0f);
-            m_vecMoveSpeed.y = CMaths::Max(m_vecMoveSpeed.y, -2.0f);
-            m_vecMoveSpeed.y = CMaths::Min(m_vecMoveSpeed.y, 2.0f);
-            m_vecMoveSpeed.z = CMaths::Max(m_vecMoveSpeed.z, -2.0f);
-            m_vecMoveSpeed.z = CMaths::Min(m_vecMoveSpeed.z, 2.0f);
-            m_vecTurnSpeed.x = CMaths::Max(m_vecTurnSpeed.x, -0.1f);
-            m_vecTurnSpeed.x = CMaths::Min(m_vecTurnSpeed.x, 0.1f);
-            m_vecTurnSpeed.y = CMaths::Max(m_vecTurnSpeed.y, -0.1f);
-            m_vecTurnSpeed.y = CMaths::Min(m_vecTurnSpeed.y, 0.1f);
-            m_vecTurnSpeed.z = CMaths::Max(m_vecTurnSpeed.z, -0.1f);
-            m_vecTurnSpeed.z = CMaths::Min(m_vecTurnSpeed.z, 0.1f);
         }
     }
     else
@@ -2069,8 +2013,9 @@ void CTrain::ProcessControl()
 
             m_vecAverageMoveSpeed = (m_vecAverageMoveSpeed + m_vecMoveSpeed) / 2.0f;
             m_vecAverageTurnSpeed = (m_vecAverageTurnSpeed + m_vecTurnSpeed) / 2.0f;
-            if ((m_vecAverageMoveSpeed.MagnitudeSqr()) <= CMaths::Sqr(fMoveSpeedLimit * CTimer::GetTimeStep()) &&
-                (m_vecAverageTurnSpeed.MagnitudeSqr()) <= CMaths::Sqr(fTurnSpeedLimit * CTimer::GetTimeStep()) &&
+            // TODO(#325): The shared vector helpers supply the retail PS2 magnitude arithmetic.
+            if (m_vecAverageMoveSpeed.MagnitudeSqr() <= CMaths::Sqr(fMoveSpeedLimit * CTimer::GetTimeStep()) &&
+                m_vecAverageTurnSpeed.MagnitudeSqr() <= CMaths::Sqr(fTurnSpeedLimit * CTimer::GetTimeStep()) &&
                 GetDistanceTravelled() < fDistanceLimit &&
                 !(GetDamageImpulseMagnitude() > 0.0f && GetDamageEntity() && GetDamageEntity()->GetIsTypePed()))
             {
@@ -2103,7 +2048,7 @@ void CTrain::ProcessControl()
             {
                 m_nPhysicalFlags.bForceFullWaterCheck = true;
                 float fBuoyancyFraction =
-                    BuoyancyForce.z / (MAX(0.01f, CTimer::GetTimeStep()) * m_fMass * PHYSICAL_GRAVITY);
+                    BuoyancyForce.z / (PHYSICAL_GRAVITY * m_fMass * MAX(0.5f, CTimer::GetTimeStep()));
                 float fPow = CMaths::Pow(1.0f - fBuoyancyFraction * 0.05f, CTimer::GetTimeStep());
                 m_vecMoveSpeed *= fPow;
                 m_vecTurnSpeed *= fPow;
@@ -2136,3 +2081,41 @@ void CTrain::ProcessControl()
         CCarCtrl::ScanForPedDanger(this);
 }
 
+
+Int32 CTrain::FindNumCarriagesPulled()
+{
+    Int32 Number = 0;
+    CTrain *pTrain = this;
+
+    while (pTrain->pLinkedToBackward)
+    {
+        Number++;
+        pTrain = pTrain->pLinkedToBackward;
+    }
+    return Number;
+}
+
+uint8 CTrainNode::GetLightingFromCollision()
+{
+    if (bLightingHasBeenCalculated)
+        return lighting;
+
+    CVector TestCoors;
+    CColPoint TestColPoint;
+    CEntity *TestEntity;
+    bool ReturnValue = false;
+
+    TestCoors.x = CoorX / 8.0f;
+    TestCoors.y = CoorY / 8.0f;
+    // The bracket round the divide is libGTASA's (row 110: the `/` at 23 and the `+` at 31, one and two columns later)
+    TestCoors.z = (CoorZ / 8.0f) + 1.0f;
+    ReturnValue = CWorld::ProcessVerticalLine(TestCoors, -1000.0f, TestColPoint, TestEntity, true, false, false, false,
+                                              false, false, NULL);
+    if (ReturnValue)
+    {
+        lighting = TestColPoint.GetLightingB();
+        bLightingHasBeenCalculated = true;
+        return lighting;
+    }
+    return 72;
+}

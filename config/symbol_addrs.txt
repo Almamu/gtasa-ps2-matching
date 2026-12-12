@@ -447,6 +447,16 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
+// CTrain vtable ProcessControl entry at 0x0065C4F0.
+ProcessControl__6CTrainFv = 0x002B51F0; // type:func
+// Train collision scan called at 0x002B738C and 0x00503B40.
+MarkSurroundingEntitiesForCollisionWithTrain__F7CVectorfP7CEntity = 0x002B7920; // type:func
+// Passenger departure called by CTrain::ProcessControl.
+RemoveRandomPassenger__6CTrainFv = 0x002B7EA0; // type:func
+// Passenger boarding called by CTrain::ProcessControl.
+AddNearbyPedAsRandomPassenger__6CTrainFv = 0x002B80F0; // type:func
+// Mission train creation called by CTrain::DoTrainGenerationAndRemoval.
+CreateMissionTrain__6CTrainF7CVectorbUiPP6CTrainPP6CTrainiib = 0x002B87A0; // type:func
 
 // The two inform queues' init calls at 0x001F9608 and 0x001F9610.
 Init__24CInformFriendsEventQueueFv = 0x003DE7B0; // type:func
