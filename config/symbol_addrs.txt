@@ -370,6 +370,9 @@ __ct__16CWeaponModelInfoFv = 0x0028C310; // type:func
 __ct__22CDamageAtomicModelInfoFv = 0x0028C620; // type:func
 __ct__16CAtomicModelInfoFv = 0x0028C6C0; // type:func
 
+// Skidmark registration is called from tyre rendering. The array initializer at 0x00659BD0 passes the constructor.
+RegisterOne__10CSkidmarksFUiRC7CVectorff13eSkidmarkTypePbf = 0x002D0A70; // type:func
+__ct__15CActiveSkidmarkFv = 0x002D1310; // type:func
 // The streaming code calls this texture-dictionary getter at 0x002C7F28.
 Process__4CCamFv = 0x00201AC0; // type:func
 CreateRwObject__7CEntityFv = 0x0022E7F0; // type:func

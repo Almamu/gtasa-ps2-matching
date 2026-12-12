@@ -239,6 +239,9 @@ void CSkidmarks::RegisterOne(UInt32 ID, const CVector &Coors, float CarFrontX, f
     RegisterOne(ID, Coors, CarFrontX, CarFrontY, type, pBloody, Width);
 }
 
+// The PS2 inlines the main and mirror frustum checks when recycling a skidmark (0x002D0DD0).
+#pragma inline_depth(4)
+
 void CSkidmarks::RegisterOne(UInt32 ID, const CVector &Coors, float CarFrontX, float CarFrontY, eSkidmarkType Type,
                              bool *pBloody, float Width)
 {
