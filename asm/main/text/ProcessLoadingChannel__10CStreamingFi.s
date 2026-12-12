@@ -53,7 +53,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2DC0 002C2C40 0000638C */  lw         $v1, 0x0($v1)
     /* 1C2DC4 002C2C44 0000058E */  lw         $a1, 0x0($s0)
     /* 1C2DC8 002C2C48 C01A0300 */  sll        $v1, $v1, 11
-    /* 1C2DCC 002C2C4C 400A0B0C */  jal        func_002C2900
+    /* 1C2DCC 002C2C4C 400A0B0C */  jal        FinishLoadingLargeFile__10CStreamingFPci
     /* 1C2DD0 002C2C50 21204300 */   addu      $a0, $v0, $v1
     /* 1C2DD4 002C2C54 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1C2DD8 002C2C58 73000010 */  b          .L002C2E28
