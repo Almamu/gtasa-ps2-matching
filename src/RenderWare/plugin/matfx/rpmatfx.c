@@ -8,14 +8,8 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/ma
 
 /* The rest of rpmatfx.c is still in asm (#382) */
 
-static RwInt32 _rpMatFXMaterialDataFreeListBlockSize = 128; /* a free list's default block size */
-static RwInt32 _rpMatFXMaterialDataFreeListPreallocBlocks = 1;
-
-void RpMatFXMaterialDataSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rpMatFXMaterialDataFreeListBlockSize = blockSize;
-    _rpMatFXMaterialDataFreeListPreallocBlocks = numBlocksToPrealloc;
-}
+extern RwInt32 _rpMatFXMaterialDataFreeListBlockSize;
+extern RwInt32 _rpMatFXMaterialDataFreeListPreallocBlocks;
 
 RwStream *_rpMatFXStreamWriteTexture(RwStream *stream, const RwTexture *texture)
 {
@@ -277,8 +271,8 @@ RwInt32 MatFXMaterialDataOffset = 0;
    VC6 gives only to a definition with an initialiser */
 RwMatFXInfo MatFXInfo = {{0, 0}, NULL};
 
-static RwInt32 MatFXAtomicDataOffset = 0;
-static RwInt32 MatFXWorldSectorDataOffset = 0;
+extern RwInt32 MatFXAtomicDataOffset;
+extern RwInt32 MatFXWorldSectorDataOffset;
 
 static void *MatFXOpen(void *instance, RwInt32 offset, RwInt32 size);
 static void *MatFXClose(void *instance, RwInt32 offset, RwInt32 size);
@@ -1093,54 +1087,6 @@ static RwInt32 MatFXWorldSectorStreamGetSize(const void *object, RwInt32 offsetI
         return sizeof(RwBool);
 
     return 0;
-}
-
-RpAtomic *RpMatFXAtomicEnableEffects(RpAtomic *atomic)
-{
-    MatFXAtomicData *atomicData;
-
-    atomicData = MATFXATOMICGETDATA(atomic);
-
-    if (!atomicData->enabled)
-    {
-        if (!_rpMatFXPipelineAtomicSetup(atomic))
-            return NULL;
-
-        atomicData->enabled = TRUE;
-    }
-
-    return atomic;
-}
-
-RwBool RpMatFXAtomicQueryEffects(RpAtomic *atomic)
-{
-    MatFXAtomicData *atomicData = MATFXATOMICGETDATA(atomic);
-
-    return atomicData->enabled;
-}
-
-RpWorldSector *RpMatFXWorldSectorEnableEffects(RpWorldSector *worldSector)
-{
-    MatFXWorldSectorData *worldSectorData;
-
-    worldSectorData = MATFXWORLDSECTORGETDATA(worldSector);
-
-    if (!worldSectorData->enabled)
-    {
-        if (!_rpMatFXPipelineWorldSectorSetup(worldSector))
-            return NULL;
-
-        worldSectorData->enabled = TRUE;
-    }
-
-    return worldSector;
-}
-
-RwBool RpMatFXWorldSectorQueryEffects(RpWorldSector *worldSector)
-{
-    MatFXWorldSectorData *worldSectorData = MATFXWORLDSECTORGETDATA(worldSector);
-
-    return worldSectorData->enabled;
 }
 
 RpMaterial *RpMatFXMaterialSetEffects(RpMaterial *material, RpMatFXMaterialFlags flags)

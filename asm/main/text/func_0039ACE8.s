@@ -10,7 +10,7 @@
 nonmatching func_0039ACE8, 0x24
 
 glabel func_0039ACE8
-    /* 29AE68 0039ACE8 70CA828F */  lw         $v0, %gp_rel(D_00667C60)($gp)
+    /* 29AE68 0039ACE8 70CA828F */  lw         $v0, %gp_rel(MatFXAtomicDataOffset)($gp)
     /* 29AE6C 0039ACEC 2128A200 */  addu       $a1, $a1, $v0
     /* 29AE70 0039ACF0 0000A38C */  lw         $v1, 0x0($a1)
     /* 29AE74 0039ACF4 03006010 */  beqz       $v1, .L0039AD04

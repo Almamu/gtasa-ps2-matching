@@ -44,7 +44,7 @@ glabel PreRender__7CEntityFv
     /* 12FBF8 0022FA78 1C00138E */  lw         $s3, 0x1C($s0)
     /* 12FBFC 0022FA7C 0C006012 */  beqz       $s3, .L0022FAB0
     /* 12FC00 0022FA80 2D206002 */   daddu     $a0, $s3, $zero
-    /* 12FC04 0022FA84 1A680E0C */  jal        func_0039A068
+    /* 12FC04 0022FA84 1A680E0C */  jal        RpMatFXAtomicQueryEffects__FP8RpAtomic
     /* 12FC08 0022FA88 00000000 */   nop
     /* 12FC0C 0022FA8C 08004010 */  beqz       $v0, .L0022FAB0
     /* 12FC10 0022FA90 00000000 */   nop

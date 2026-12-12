@@ -26,7 +26,7 @@ glabel func_0039AD40
   .L0039AD74:
     /* 29AEF4 0039AD74 04004010 */  beqz       $v0, .L0039AD88
     /* 29AEF8 0039AD78 2D100002 */   daddu     $v0, $s0, $zero
-    /* 29AEFC 0039AD7C 02680E0C */  jal        func_0039A008
+    /* 29AEFC 0039AD7C 02680E0C */  jal        RpMatFXAtomicEnableEffects__FP8RpAtomic
     /* 29AF00 0039AD80 2D202002 */   daddu     $a0, $s1, $zero
     /* 29AF04 0039AD84 2D100002 */  daddu      $v0, $s0, $zero
   .L0039AD88:

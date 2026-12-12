@@ -26,7 +26,7 @@ glabel func_0039AE40
   .L0039AE74:
     /* 29AFF4 0039AE74 04004010 */  beqz       $v0, .L0039AE88
     /* 29AFF8 0039AE78 2D100002 */   daddu     $v0, $s0, $zero
-    /* 29AFFC 0039AE7C 1E680E0C */  jal        func_0039A078
+    /* 29AFFC 0039AE7C 1E680E0C */  jal        RpMatFXWorldSectorEnableEffects__FP13RpWorldSector
     /* 29B000 0039AE80 2D202002 */   daddu     $a0, $s1, $zero
     /* 29B004 0039AE84 2D100002 */  daddu      $v0, $s0, $zero
   .L0039AE88:
