@@ -172,7 +172,7 @@ glabel func_00890680
     /* 2F5C 008908DC 0000AFC4 */  lwc1       $f15, 0x0($a1)
     /* 2F60 008908E0 000070C4 */  lwc1       $f16, 0x0($v1)
     /* 2F64 008908E4 000051C4 */  lwc1       $f17, 0x0($v0)
-    /* 2F68 008908E8 8054040C */  jal        func_00115200
+    /* 2F68 008908E8 8054040C */  jal        StoreVisiblePedShadow__FP7CEntityffffff
     /* 2F6C 008908EC 2D202002 */   daddu     $a0, $s1, $zero
   .L008908F0:
     /* 2F70 008908F0 22002386 */  lh         $v1, 0x22($s1)
