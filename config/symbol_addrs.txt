@@ -58,6 +58,11 @@ D_00650AB0 = 0x00650AB0;
 // then fill their asm file
 D_00626130 = 0x00626130;
 
+
+// PS2 weather update and rain particle routines.
+Update__8CWeatherFv = 0x002BC5E0; // type:func
+AddRain__8CWeatherFv = 0x002BE050; // type:func
+
 // padding before fdlibm's two_over_pi, after CCheat::VehicleCheat's jump table (0x657E80, 12 entries), which then
 // fills its asm file
 D_00657EB0 = 0x00657EB0;

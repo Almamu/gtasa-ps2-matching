@@ -48,7 +48,7 @@ glabel func_0018A680
     /* 8A884 0018A704 00000000 */  nop
   .L0018A708:
     /* 8A888 0018A708 909D80C7 */  lwc1       $f0, %gp_rel(D_00664F80)($gp)
-    /* 8A88C 0018A70C 900C84C7 */  lwc1       $f4, %gp_rel(D_0066BE80)($gp)
+    /* 8A88C 0018A70C 900C84C7 */  lwc1       $f4, %gp_rel(WaterFogFXControl__8CWeather)($gp)
     /* 8A890 0018A710 20008046 */  cvt.s.w    $f0, $f0
     /* 8A894 0018A714 02200046 */  mul.s      $f0, $f4, $f0
     /* 8A898 0018A718 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>

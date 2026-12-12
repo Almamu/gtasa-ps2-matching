@@ -384,7 +384,7 @@ glabel func_00200640
     /* 100D20 00200BA0 02000146 */  mul.s      $f0, $f0, $f1
     /* 100D24 00200BA4 C3002010 */  beqz       $at, .L00200EB4
     /* 100D28 00200BA8 0000C0E6 */   swc1      $f0, 0x0($s6)
-    /* 100D2C 00200BAC C40C81C7 */  lwc1       $f1, %gp_rel(D_0066BEB4)($gp)
+    /* 100D2C 00200BAC C40C81C7 */  lwc1       $f1, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 100D30 00200BB0 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 100D34 00200BB4 00008344 */  mtc1       $v1, $f0
     /* 100D38 00200BB8 00000000 */  nop
@@ -439,7 +439,7 @@ glabel func_00200640
     /* 100DF0 00200C70 B08E0A0C */  jal        AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
     /* 100DF4 00200C74 C2130046 */   mul.s     $f15, $f2, $f0
   .L00200C78:
-    /* 100DF8 00200C78 C40C83C7 */  lwc1       $f3, %gp_rel(D_0066BEB4)($gp)
+    /* 100DF8 00200C78 C40C83C7 */  lwc1       $f3, %gp_rel(TrafficLightsBrightness__8CWeather)($gp)
     /* 100DFC 00200C7C 888180C7 */  lwc1       $f0, %gp_rel(D_00663378)($gp)
     /* 100E00 00200C80 36180046 */  c.le.s     $f3, $f0
     /* 100E04 00200C84 8B000145 */  bc1t       .L00200EB4
