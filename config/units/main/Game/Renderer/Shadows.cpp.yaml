@@ -13,6 +13,7 @@ matched:
 - RemoveOilInArea__8CShadowsFffff
 - RenderExtraPlayerShadows__8CShadowsFv
 - RenderIndicatorShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffs
+- RenderStaticShadows__8CShadowsFv
 - StoreCarLightShadow__8CShadowsFP8CVehicleiP9RwTextureP7CVectorffffUcUcUcf
 - StoreShadowForPedObject__8CShadowsFP7CEntityffffff
 - StoreShadowForPole__8CShadowsFP7CEntityfffffUi
@@ -25,5 +26,7 @@ matched:
 - UpdateStaticShadows__8CShadowsFv
 constants:
   COLMISSIONMARKER: 0x0064B7A8
+  RenderStaticShadows__8CShadowsFv+0x118: 0x0064B820
+  ShadowIndexList: 0x00685600
   StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE+0x4b4: 0x0064B7D0
   StoreShadowToBeRendered__8CShadowsFUcP7CVectorffffsUcUcUc+0x24: 0x0064B7B0
