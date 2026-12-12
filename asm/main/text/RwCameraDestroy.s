@@ -16,7 +16,7 @@ glabel RwCameraDestroy
     /* 23DB94 0033DA14 0000BFFF */  sd         $ra, 0x0($sp)
     /* 23DB98 0033DA18 6000043C */  lui        $a0, %hi(D_00600288)
     /* 23DB9C 0033DA1C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 23DBA0 0033DA20 76E30C0C */  jal        func_00338DD8
+    /* 23DBA0 0033DA20 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 23DBA4 0033DA24 88028424 */   addiu     $a0, $a0, %lo(D_00600288)
     /* 23DBA8 0033DA28 FE1A0D0C */  jal        func_00346BF8
     /* 23DBAC 0033DA2C 2D200002 */   daddu     $a0, $s0, $zero

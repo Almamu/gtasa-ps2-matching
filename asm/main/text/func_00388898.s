@@ -15,7 +15,7 @@ glabel func_00388898
     /* 288A20 003888A0 2D288000 */  daddu      $a1, $a0, $zero
     /* 288A24 003888A4 6000023C */  lui        $v0, %hi(D_00601290)
     /* 288A28 003888A8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 288A2C 003888AC 26E10C0C */  jal        func_00338498
+    /* 288A2C 003888AC 26E10C0C */  jal        _rwPluginRegistryAddPlgnStrmlwysCB
     /* 288A30 003888B0 90124424 */   addiu     $a0, $v0, %lo(D_00601290)
     /* 288A34 003888B4 0000BFDF */  ld         $ra, 0x0($sp)
     /* 288A38 003888B8 0800E003 */  jr         $ra

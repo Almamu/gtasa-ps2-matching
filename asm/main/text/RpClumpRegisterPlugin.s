@@ -22,7 +22,7 @@ glabel RpClumpRegisterPlugin
     /* 279EC4 00379D44 2D284000 */  daddu      $a1, $v0, $zero
     /* 279EC8 00379D48 2D306000 */  daddu      $a2, $v1, $zero
     /* 279ECC 00379D4C 2D384001 */  daddu      $a3, $t2, $zero
-    /* 279ED0 00379D50 42E20C0C */  jal        func_00338908
+    /* 279ED0 00379D50 42E20C0C */  jal        _rwPluginRegistryAddPlugin
     /* 279ED4 00379D54 2D406001 */   daddu     $t0, $t3, $zero
     /* 279ED8 00379D58 0000BFDF */  ld         $ra, 0x0($sp)
     /* 279EDC 00379D5C 0800E003 */  jr         $ra

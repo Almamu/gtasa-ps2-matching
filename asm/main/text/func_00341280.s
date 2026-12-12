@@ -40,7 +40,7 @@ glabel func_00341280
     /* 24146C 003412EC 6000043C */  lui        $a0, %hi(D_006003D0)
   .L003412F0:
     /* 241470 003412F0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 241474 003412F4 76E30C0C */  jal        func_00338DD8
+    /* 241474 003412F4 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 241478 003412F8 D0038424 */   addiu     $a0, $a0, %lo(D_006003D0)
     /* 24147C 003412FC 6810868F */  lw         $a2, %gp_rel(D_0066C258)($gp)
     /* 241480 00341300 8200033C */  lui        $v1, %hi(ourGlobals)
@@ -68,7 +68,7 @@ glabel func_00341280
   .L00341350:
     /* 2414D0 00341350 2D282002 */  daddu      $a1, $s1, $zero
     /* 2414D4 00341354 D0035324 */  addiu      $s3, $v0, %lo(D_006003D0)
-    /* 2414D8 00341358 76E30C0C */  jal        func_00338DD8
+    /* 2414D8 00341358 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 2414DC 0034135C 2D206002 */   daddu     $a0, $s3, $zero
     /* 2414E0 00341360 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
     /* 2414E4 00341364 8200023C */  lui        $v0, %hi(ourGlobals)
@@ -86,7 +86,7 @@ glabel func_00341280
     /* 241514 00341394 2D200002 */   daddu     $a0, $s0, $zero
     /* 241518 00341398 2D206002 */  daddu      $a0, $s3, $zero
   .L0034139C:
-    /* 24151C 0034139C 76E30C0C */  jal        func_00338DD8
+    /* 24151C 0034139C 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 241520 003413A0 2D280002 */   daddu     $a1, $s0, $zero
     /* 241524 003413A4 6810838F */  lw         $v1, %gp_rel(D_0066C258)($gp)
     /* 241528 003413A8 2D280002 */  daddu      $a1, $s0, $zero
@@ -110,7 +110,7 @@ glabel func_00341280
     /* 24156C 003413EC 6000043C */  lui        $a0, %hi(D_006003D0)
   .L003413F0:
     /* 241570 003413F0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 241574 003413F4 76E30C0C */  jal        func_00338DD8
+    /* 241574 003413F4 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 241578 003413F8 D0038424 */   addiu     $a0, $a0, %lo(D_006003D0)
     /* 24157C 003413FC 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 241580 00341400 6810868F */  lw         $a2, %gp_rel(D_0066C258)($gp)

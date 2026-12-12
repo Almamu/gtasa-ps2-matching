@@ -1,0 +1,11 @@
+src: src/RenderWare/src/plcore/batkbin.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rwPluginRegistryAddPlgnStrmRightsCB
+- _rwPluginRegistryAddPlgnStrmlwysCB
+- _rwPluginRegistryAddPluginStream
+- _rwPluginRegistryGetSize
+- _rwPluginRegistryInvokeRights
+- _rwPluginRegistryReadDataChunks
+- _rwPluginRegistrySkipDataChunks
+- _rwPluginRegistryWriteDataChunks

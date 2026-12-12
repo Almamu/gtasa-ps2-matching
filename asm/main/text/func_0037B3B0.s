@@ -129,7 +129,7 @@ glabel func_0037B3B0
     /* 27B6E0 0037B560 18001026 */   addiu     $s0, $s0, 0x18
     /* 27B6E4 0037B564 20124426 */  addiu      $a0, $s2, %lo(D_00601220)
     /* 27B6E8 0037B568 2D282002 */  daddu      $a1, $s1, $zero
-    /* 27B6EC 0037B56C BCE10C0C */  jal        func_003386F0
+    /* 27B6EC 0037B56C BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 27B6F0 0037B570 21800202 */   addu      $s0, $s0, $v0
     /* 27B6F4 0037B574 0C001026 */  addiu      $s0, $s0, 0xC
     /* 27B6F8 0037B578 2000B17B */  lq         $s1, 0x20($sp)

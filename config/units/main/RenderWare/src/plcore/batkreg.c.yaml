@@ -1,0 +1,13 @@
+src: src/RenderWare/src/plcore/batkreg.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwPluginRegistrySetFreeListCreateParams
+- _rwPluginRegistryClose
+- _rwPluginRegistryCopyObject
+- _rwPluginRegistryDeInitObject
+- _rwPluginRegistryGetPluginOffset
+- _rwPluginRegistryInitObject
+- _rwPluginRegistryOpen
+- _rwPluginRegistrySetStaticPluginsSize
+constants:
+  rwDestroyEntry: 0x00338EA8

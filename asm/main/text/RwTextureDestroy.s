@@ -21,7 +21,7 @@ glabel RwTextureDestroy
     /* 246730 003465B0 6000043C */  lui        $a0, %hi(D_00600400)
     /* 246734 003465B4 540003AE */  sw         $v1, 0x54($s0)
     /* 246738 003465B8 00048424 */  addiu      $a0, $a0, %lo(D_00600400)
-    /* 24673C 003465BC 76E30C0C */  jal        func_00338DD8
+    /* 24673C 003465BC 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 246740 003465C0 2D280002 */   daddu     $a1, $s0, $zero
     /* 246744 003465C4 0400038E */  lw         $v1, 0x4($s0)
     /* 246748 003465C8 08006050 */  beql       $v1, $zero, .L003465EC

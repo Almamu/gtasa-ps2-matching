@@ -19,7 +19,7 @@ glabel RpGeometryRegisterPluginStream
     /* 27CCA8 0037CB28 0000BFFF */  sd         $ra, 0x0($sp)
     /* 27CCAC 0037CB2C 20124424 */  addiu      $a0, $v0, %lo(D_00601220)
     /* 27CCB0 0037CB30 2D306000 */  daddu      $a2, $v1, $zero
-    /* 27CCB4 0037CB34 16E10C0C */  jal        func_00338458
+    /* 27CCB4 0037CB34 16E10C0C */  jal        _rwPluginRegistryAddPluginStream
     /* 27CCB8 0037CB38 2D382001 */   daddu     $a3, $t1, $zero
     /* 27CCBC 0037CB3C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 27CCC0 0037CB40 0800E003 */  jr         $ra

@@ -28,7 +28,7 @@ glabel func_0033FF98
     /* 240150 0033FFD0 6000043C */  lui        $a0, %hi(D_006003B8)
   .L0033FFD4:
     /* 240154 0033FFD4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 240158 0033FFD8 76E30C0C */  jal        func_00338DD8
+    /* 240158 0033FFD8 76E30C0C */  jal        _rwPluginRegistryDeInitObject
     /* 24015C 0033FFDC B8038424 */   addiu     $a0, $a0, %lo(D_006003B8)
     /* 240160 0033FFE0 03002392 */  lbu        $v1, 0x3($s1)
     /* 240164 0033FFE4 03006330 */  andi       $v1, $v1, 0x3

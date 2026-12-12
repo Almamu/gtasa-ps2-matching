@@ -14,7 +14,7 @@ glabel func_003469E0
     /* 246B64 003469E4 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 246B68 003469E8 6000043C */  lui        $a0, %hi(D_00600418)
     /* 246B6C 003469EC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 246B70 003469F0 44E30C0C */  jal        func_00338D10
+    /* 246B70 003469F0 44E30C0C */  jal        _rwPluginRegistryGetPluginOffset
     /* 246B74 003469F4 18048424 */   addiu     $a0, $a0, %lo(D_00600418)
     /* 246B78 003469F8 0000BFDF */  ld         $ra, 0x0($sp)
     /* 246B7C 003469FC 0800E003 */  jr         $ra

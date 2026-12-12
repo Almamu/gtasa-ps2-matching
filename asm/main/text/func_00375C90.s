@@ -51,7 +51,7 @@ glabel func_00375C90
     /* 275EA0 00375D20 21800302 */  addu       $s0, $s0, $v1
   .L00375D24:
     /* 275EA4 00375D24 6000043C */  lui        $a0, %hi(D_00601290)
-    /* 275EA8 00375D28 BCE10C0C */  jal        func_003386F0
+    /* 275EA8 00375D28 BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 275EAC 00375D2C 90128424 */   addiu     $a0, $a0, %lo(D_00601290)
     /* 275EB0 00375D30 21100202 */  addu       $v0, $s0, $v0
     /* 275EB4 00375D34 06000010 */  b          .L00375D50
@@ -95,7 +95,7 @@ glabel func_00375C90
     /* 275F3C 00375DBC 21800302 */  addu       $s0, $s0, $v1
   .L00375DC0:
     /* 275F40 00375DC0 6000043C */  lui        $a0, %hi(D_00601290)
-    /* 275F44 00375DC4 BCE10C0C */  jal        func_003386F0
+    /* 275F44 00375DC4 BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 275F48 00375DC8 90128424 */   addiu     $a0, $a0, %lo(D_00601290)
     /* 275F4C 00375DCC 18000326 */  addiu      $v1, $s0, 0x18
     /* 275F50 00375DD0 0C002426 */  addiu      $a0, $s1, 0xC

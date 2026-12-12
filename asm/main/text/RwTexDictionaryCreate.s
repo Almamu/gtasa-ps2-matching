@@ -45,7 +45,7 @@ glabel RwTexDictionaryCreate
     /* 2465A0 00346420 040047AC */  sw         $a3, 0x4($v0)
     /* 2465A4 00346424 000067AC */  sw         $a3, 0x0($v1)
     /* 2465A8 00346428 0C0008AE */  sw         $t0, 0xC($s0)
-    /* 2465AC 0034642C 50E30C0C */  jal        func_00338D40
+    /* 2465AC 0034642C 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 2465B0 00346430 080008AE */   sw        $t0, 0x8($s0)
     /* 2465B4 00346434 02000010 */  b          .L00346440
     /* 2465B8 00346438 2D100002 */   daddu     $v0, $s0, $zero

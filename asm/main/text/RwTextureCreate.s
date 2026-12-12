@@ -36,7 +36,7 @@ glabel RwTextureCreate
     /* 2466E4 00346564 2D280002 */  daddu      $a1, $s0, $zero
     /* 2466E8 00346568 300000A2 */  sb         $zero, 0x30($s0)
     /* 2466EC 0034656C 540002AE */  sw         $v0, 0x54($s0)
-    /* 2466F0 00346570 50E30C0C */  jal        func_00338D40
+    /* 2466F0 00346570 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 2466F4 00346574 500003AE */   sw        $v1, 0x50($s0)
   .L00346578:
     /* 2466F8 00346578 2D100002 */  daddu      $v0, $s0, $zero

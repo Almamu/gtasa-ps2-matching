@@ -38,7 +38,7 @@ glabel func_00341C90
     /* 241E74 00341CF4 2D280002 */  daddu      $a1, $s0, $zero
     /* 241E78 00341CF8 140000AE */  sw         $zero, 0x14($s0)
     /* 241E7C 00341CFC 180000AE */  sw         $zero, 0x18($s0)
-    /* 241E80 00341D00 50E30C0C */  jal        func_00338D40
+    /* 241E80 00341D00 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 241E84 00341D04 000000AE */   sw        $zero, 0x0($s0)
     /* 241E88 00341D08 02000010 */  b          .L00341D14
     /* 241E8C 00341D0C 2D100002 */   daddu     $v0, $s0, $zero

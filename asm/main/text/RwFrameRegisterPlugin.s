@@ -22,7 +22,7 @@ glabel RwFrameRegisterPlugin
     /* 23FEA4 0033FD24 2D284000 */  daddu      $a1, $v0, $zero
     /* 23FEA8 0033FD28 2D306000 */  daddu      $a2, $v1, $zero
     /* 23FEAC 0033FD2C 2D384001 */  daddu      $a3, $t2, $zero
-    /* 23FEB0 0033FD30 42E20C0C */  jal        func_00338908
+    /* 23FEB0 0033FD30 42E20C0C */  jal        _rwPluginRegistryAddPlugin
     /* 23FEB4 0033FD34 2D406001 */   daddu     $t0, $t3, $zero
     /* 23FEB8 0033FD38 0000BFDF */  ld         $ra, 0x0($sp)
     /* 23FEBC 0033FD3C 0800E003 */  jr         $ra
