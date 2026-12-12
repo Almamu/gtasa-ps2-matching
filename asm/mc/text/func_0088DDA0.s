@@ -117,7 +117,7 @@ glabel func_0088DDA0
     /* 59C 0088DF1C 00000000 */   nop
     /* 5A0 0088DF20 05004010 */  beqz       $v0, .L0088DF38
     /* 5A4 0088DF24 00000000 */   nop
-    /* 5A8 0088DF28 8C55220C */  jal        func_00895630
+    /* 5A8 0088DF28 8C55220C */  jal        LoadObjectPool__6CPoolsFv
     /* 5AC 0088DF2C 00000000 */   nop
     /* 5B0 0088DF30 03000010 */  b          .L0088DF40
     /* 5B4 0088DF34 FF004230 */   andi      $v0, $v0, 0xFF

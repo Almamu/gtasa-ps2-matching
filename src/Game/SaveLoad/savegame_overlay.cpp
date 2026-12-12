@@ -979,7 +979,24 @@ bool CPools::SaveObjectPool()
             ModelIndex = pObject->GetModelIndex();
             CGenericGameStorage::SaveDataToWorkBuffer(&PoolIndex, sizeof(PoolIndex));
             CGenericGameStorage::SaveDataToWorkBuffer(&ModelIndex, sizeof(ModelIndex));
-            pObject->Save();
+
+            int32 SizeOfSaveStructure = sizeof(CObjectSaveStructure);
+            CObjectSaveStructure ObjectSaveStructure;
+            ObjectSaveStructure.m_CompressedMatrix.CompressFromFullMatrix(pObject->GetMatrix());
+
+            ObjectSaveStructure.m_ObjMessage = pObject->ObjectMessage;
+            ObjectSaveStructure.m_ObjMessageAmount = pObject->ObjectMessageAmount;
+            ObjectSaveStructure.m_nEndOfLifeTime = pObject->m_nEndOfLifeTime;
+            ObjectSaveStructure.m_nEntityFlags = pObject->m_nFlags;
+
+            ObjectSaveStructure.m_pad = 0;
+
+            ObjectSaveStructure.m_nObjectFlags = pObject->m_nObjectFlags;
+            ObjectSaveStructure.m_ObjectCreatedBy = pObject->ObjectCreatedBy;
+            ObjectSaveStructure.m_CollisionDamageEffect = pObject->m_nCollisionDamageEffect;
+            ObjectSaveStructure.m_StoredCollisionDamageEffect = pObject->m_nStoredCollisionDamageEffect;
+            CGenericGameStorage::SaveDataToWorkBuffer(&SizeOfSaveStructure, sizeof(SizeOfSaveStructure));
+            CGenericGameStorage::SaveDataToWorkBuffer(&ObjectSaveStructure, sizeof(ObjectSaveStructure));
         }
     }
     return true;
@@ -1005,7 +1022,23 @@ bool CPools::LoadObjectPool()
             CPopulation::ConvertToDummyObject(ms_pObjectPool->GetSlot(PoolIndex >> POOL_INDEX_SHIFT));
 
         pNewObject = new (PoolIndex) CObject(ModelIndex, false);
-        pNewObject->Load();
+
+        int32 SizeOfSaveStructure;
+        CObjectSaveStructure ObjectSaveStructure;
+        CGenericGameStorage::LoadDataFromWorkBuffer(&SizeOfSaveStructure, sizeof(SizeOfSaveStructure));
+        CGenericGameStorage::LoadDataFromWorkBuffer(&ObjectSaveStructure, sizeof(ObjectSaveStructure));
+        ObjectSaveStructure.m_CompressedMatrix.DecompressIntoFullMatrix(pNewObject->GetMatrix());
+
+        pNewObject->ObjectMessage = ObjectSaveStructure.m_ObjMessage;
+        pNewObject->ObjectMessageAmount = ObjectSaveStructure.m_ObjMessageAmount;
+        pNewObject->m_nEndOfLifeTime = ObjectSaveStructure.m_nEndOfLifeTime;
+        pNewObject->m_nFlags = ObjectSaveStructure.m_nEntityFlags;
+
+        pNewObject->m_nObjectFlags = ObjectSaveStructure.m_nObjectFlags;
+        pNewObject->ObjectCreatedBy = ObjectSaveStructure.m_ObjectCreatedBy;
+
+        pNewObject->m_nCollisionDamageEffect = ObjectSaveStructure.m_CollisionDamageEffect;
+        pNewObject->m_nStoredCollisionDamageEffect = ObjectSaveStructure.m_StoredCollisionDamageEffect;
         CWorld::Add(pNewObject);
     }
 

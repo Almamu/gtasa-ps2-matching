@@ -97,6 +97,7 @@ Load__11CAutomobileFv = 0x00895220; // type:func
 Save__10CStreamingFv = 0x00895310; // type:func
 Load__10CStreamingFv = 0x00895390; // type:func
 SaveObjectPool__6CPoolsFv = 0x00895410; // type:func
+LoadObjectPool__6CPoolsFv = 0x00895630; // type:func
 SavePedPool__6CPoolsFv = 0x00895810; // type:func
 LoadPedPool__6CPoolsFv = 0x008959C0; // type:func
 Save__9CTheZonesFv = 0x00895AB0; // type:func
