@@ -1,3 +1,7 @@
 src: src/Game/Pipes/PC_PlantsMgr_overlay.cpp
 matched:
+- AllocSurfProperties__17CPlantSurfPropMgrFUsUc
+- Initialise__17CPlantSurfPropMgrFv
 - ReloadConfig__9CPlantMgrFv
+constants:
+  Initialise__17CPlantSurfPropMgrFv+0x144: 0x008A2C70

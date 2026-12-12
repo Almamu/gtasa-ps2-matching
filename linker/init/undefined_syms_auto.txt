@@ -1,1 +1,2 @@
+m_countSurfPropsAllocated__17CPlantSurfPropMgr = 0x66C55C;
 m_sfLogLookup__15CAEAudioUtility = 0x8801D0;

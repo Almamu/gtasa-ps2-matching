@@ -3,6 +3,8 @@
 RpLightCreate = 0x0037D170;
 RpLightSetRadius = 0x0037D2B8;
 RpWorldAddLight = 0x0038B608;
+m_countSurfPropsAllocated__17CPlantSurfPropMgr = 0x0066C55C;
+m_SurfPropTab__17CPlantSurfPropMgr = 0x00847E30;
 m_sfLogLookup__15CAEAudioUtility = 0x008801D0;
 Init3__5CGameFPCc = 0x0088EC20; // type:func
 CameraCreate__Fiii = 0x0088EDD0; // type:func
@@ -36,6 +38,8 @@ Load__10FxPrimBP_cFiiP10FxName32_t = 0x008998D0; // type:func
 Load__15FxInfoManager_cFii = 0x00899D20; // type:func
 ReloadConfig__9CPlantMgrFv = 0x0089C380; // type:func
 Initialise__17CPlantSurfPropMgrFv = 0x0089C510; // type:func
+AllocSurfProperties__17CPlantSurfPropMgrFUsUc = 0x0089C690; // type:func
+LoadPlantsDat__17CPlantSurfPropMgrFPCc = 0x0089C710; // type:func
 Initialise__23CCustomBuildingRendererFv = 0x0089D0C0; // type:func
 CreatePipe__23CCustomBuildingPipelineFv = 0x0089D430; // type:func
 CreatePipe__25CCustomBuildingDNPipelineFv = 0x0089D840; // type:func
