@@ -35,7 +35,6 @@ enum J_DCT_METHOD
 };
 
 struct jpeg_common_struct;
-struct jpeg_memory_mgr;
 // 0x54-byte stride in jpeg_set_colorspace at 0x00895CC0.
 struct jpeg_component_info
 {
@@ -46,17 +45,53 @@ struct jpeg_component_info
     int quant_tbl_no;
     int dc_tbl_no;
     int ac_tbl_no;
-    char pad1c[0x38];
+    JDIMENSION width_in_blocks;
+    char pad20[0x34];
 };
 
 struct jpeg_scan_info;
 struct jpeg_marker_struct;
+struct jpeg_c_prep_controller;
+struct jpeg_color_converter;
 typedef jpeg_common_struct *j_common_ptr;
 
 struct jpeg_compress_struct;
 struct jpeg_decompress_struct;
 typedef jpeg_compress_struct *j_compress_ptr;
 typedef jpeg_decompress_struct *j_decompress_ptr;
+
+struct jpeg_downsampler
+{
+    void (*start_pass)(j_compress_ptr);
+    void (*downsample)(j_compress_ptr, JSAMPIMAGE, JDIMENSION, JSAMPIMAGE, JDIMENSION);
+    boolean need_context_rows;
+};
+
+typedef short JBLOCK[64];
+typedef JBLOCK **JBLOCKARRAY;
+
+struct jvirt_sarray_control;
+struct jvirt_barray_control;
+
+typedef jvirt_sarray_control *jvirt_sarray_ptr;
+typedef jvirt_barray_control *jvirt_barray_ptr;
+
+struct jpeg_memory_mgr
+{
+    void *(*alloc_small)(j_common_ptr, int, size_t);
+    void *(*alloc_large)(j_common_ptr, int, size_t);
+    JSAMPARRAY (*alloc_sarray)(j_common_ptr, int, JDIMENSION, JDIMENSION);
+    JBLOCKARRAY (*alloc_barray)(j_common_ptr, int, JDIMENSION, JDIMENSION);
+    jvirt_sarray_ptr (*request_virt_sarray)(j_common_ptr, int, boolean, JDIMENSION, JDIMENSION, JDIMENSION);
+    jvirt_barray_ptr (*request_virt_barray)(j_common_ptr, int, boolean, JDIMENSION, JDIMENSION, JDIMENSION);
+    void (*realize_virt_arrays)(j_common_ptr);
+    JSAMPARRAY (*access_virt_sarray)(j_common_ptr, jvirt_sarray_ptr, JDIMENSION, JDIMENSION, boolean);
+    JBLOCKARRAY (*access_virt_barray)(j_common_ptr, jvirt_barray_ptr, JDIMENSION, JDIMENSION, boolean);
+    void (*free_pool)(j_common_ptr, int);
+    void (*self_destruct)(j_common_ptr);
+    long max_memory_to_use;
+    long max_alloc_chunk;
+};
 
 // The PS2 jpeg_std_error at 0x0089F810 initializes fields through offset 0x88.
 struct jpeg_error_mgr
@@ -172,7 +207,9 @@ struct jpeg_compress_struct
     JQUANT_TBL *quant_tbl_ptrs[NUM_QUANT_TBLS];
     JHUFF_TBL *dc_huff_tbl_ptrs[NUM_HUFF_TBLS];
     JHUFF_TBL *ac_huff_tbl_ptrs[NUM_HUFF_TBLS];
-    char pad78[0x40];
+    char pad78[0x3b];
+    boolean CCIR601_sampling;
+    char padb4[4];
     J_DCT_METHOD dct_method;
     char padbc[8];
     boolean write_JFIF_header;
@@ -180,14 +217,19 @@ struct jpeg_compress_struct
     boolean write_Adobe_marker;
     char padcd[3];
     JDIMENSION next_scanline;
-    char padd4[0xc];
+    char padd4[4];
+    int max_h_samp_factor;
+    int max_v_samp_factor;
     JDIMENSION total_iMCU_rows;
     char pade4[0x58];
     jpeg_comp_master *master;
-    char pad140[8];
+    char pad140[4];
+    jpeg_c_prep_controller *prep;
     jpeg_c_coef_controller *coef;
     jpeg_marker_writer *marker;
-    char pad150[0x10];
+    jpeg_color_converter *cconvert;
+    jpeg_downsampler *downsample;
+    char pad158[8];
     jpeg_scan_info *script_space;
     char pad164[4];
 };
