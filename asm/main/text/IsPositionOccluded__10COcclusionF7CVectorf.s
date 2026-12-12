@@ -25,7 +25,7 @@ glabel IsPositionOccluded__10COcclusionF7CVectorf
     /* 2B6660 003B64E0 000062E4 */  swc1       $f2, 0x0($v1)
     /* 2B6664 003B64E4 040061E4 */  swc1       $f1, 0x4($v1)
     /* 2B6668 003B64E8 080060E4 */  swc1       $f0, 0x8($v1)
-    /* 2B666C 003B64EC 5C12828F */  lw         $v0, %gp_rel(D_0066C44C)($gp)
+    /* 2B666C 003B64EC 5C12828F */  lw         $v0, %gp_rel(NumActiveOccluders__10COcclusion)($gp)
     /* 2B6670 003B64F0 03004014 */  bnez       $v0, .L003B6500
     /* 2B6674 003B64F4 46650046 */   mov.s     $f21, $f12
     /* 2B6678 003B64F8 FB000010 */  b          .L003B68E8
@@ -113,7 +113,7 @@ glabel IsPositionOccluded__10COcclusionF7CVectorf
     /* 2B67AC 003B662C 02A81446 */  mul.s      $f0, $f21, $f20
     /* 2B67B0 003B6630 8300093C */  lui        $t1, %hi(D_00833108)
     /* 2B67B4 003B6634 8300083C */  lui        $t0, %hi(D_00833104)
-    /* 2B67B8 003B6638 8300073C */  lui        $a3, %hi(D_00833100)
+    /* 2B67B8 003B6638 8300073C */  lui        $a3, %hi(aActiveOccluders__10COcclusion)
     /* 2B67BC 003B663C 8300063C */  lui        $a2, %hi(D_0083317A)
     /* 2B67C0 003B6640 8300033C */  lui        $v1, %hi(D_008331A0)
     /* 2B67C4 003B6644 8300183C */  lui        $t8, %hi(D_0083317B)
@@ -124,7 +124,7 @@ glabel IsPositionOccluded__10COcclusionF7CVectorf
     /* 2B67D8 003B6658 0C314A25 */  addiu      $t2, $t2, %lo(D_0083310C)
     /* 2B67DC 003B665C 08312925 */  addiu      $t1, $t1, %lo(D_00833108)
     /* 2B67E0 003B6660 04310825 */  addiu      $t0, $t0, %lo(D_00833104)
-    /* 2B67E4 003B6664 0031E724 */  addiu      $a3, $a3, %lo(D_00833100)
+    /* 2B67E4 003B6664 0031E724 */  addiu      $a3, $a3, %lo(aActiveOccluders__10COcclusion)
     /* 2B67E8 003B6668 7A31C624 */  addiu      $a2, $a2, %lo(D_0083317A)
     /* 2B67EC 003B666C B000A527 */  addiu      $a1, $sp, 0xB0
     /* 2B67F0 003B6670 8000A427 */  addiu      $a0, $sp, 0x80
@@ -295,7 +295,7 @@ glabel IsPositionOccluded__10COcclusionF7CVectorf
     /* 2B6A48 003B68C8 0100CE25 */  addiu      $t6, $t6, 0x1
     /* 2B6A4C 003B68CC 00000000 */  nop
   .L003B68D0:
-    /* 2B6A50 003B68D0 5C12828F */  lw         $v0, %gp_rel(D_0066C44C)($gp)
+    /* 2B6A50 003B68D0 5C12828F */  lw         $v0, %gp_rel(NumActiveOccluders__10COcclusion)($gp)
     /* 2B6A54 003B68D4 2A10C201 */  slt        $v0, $t6, $v0
     /* 2B6A58 003B68D8 6BFF4014 */  bnez       $v0, .L003B6688
     /* 2B6A5C 003B68DC 00000000 */   nop
