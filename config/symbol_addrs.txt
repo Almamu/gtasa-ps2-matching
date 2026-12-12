@@ -149,6 +149,9 @@ __vt__25CEventDontJoinPlayerGroup = 0x0065BE10;
 __vt__19CEventNewGangMember = 0x0065BE60;
 __vt__35CEventLeaderQuitEnteringCarAsDriver = 0x00660390;
 
+// PS2 bird flock and movement update.
+Update__6CBirdsFv = 0x004B9560; // type:func
+
 // The water-creature initializer creates and positions its object before adding it to the world.
 Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
 // The water-creature update moves the object and refreshes its world membership.
