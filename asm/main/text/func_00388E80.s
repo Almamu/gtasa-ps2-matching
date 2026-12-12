@@ -69,7 +69,7 @@ glabel RpWorldDestroy
     /* 2890C4 00388F44 EEFF4306 */  bgezl      $s2, .L00388F00
     /* 2890C8 00388F48 0000028E */   lw        $v0, 0x0($s0)
   .L00388F4C:
-    /* 2890CC 00388F4C 04FC0D0C */  jal        func_0037F010
+    /* 2890CC 00388F4C 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 2890D0 00388F50 2D206002 */   daddu     $a0, $s3, $zero
     /* 2890D4 00388F54 03008392 */  lbu        $v1, 0x3($s4)
     /* 2890D8 00388F58 01006330 */  andi       $v1, $v1, 0x1

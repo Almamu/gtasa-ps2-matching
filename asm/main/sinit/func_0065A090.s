@@ -11,10 +11,10 @@ nonmatching func_0065A090, 0x74
 
 glabel func_0065A090
     /* 55A210 0065A090 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 55A214 0065A094 8300043C */  lui        $a0, %hi(D_00833100)
+    /* 55A214 0065A094 8300043C */  lui        $a0, %hi(aActiveOccluders__10COcclusion)
     /* 55A218 0065A098 3B00053C */  lui        $a1, %hi(__ct__15CActiveOccluderFv)
     /* 55A21C 0065A09C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 55A220 0065A0A0 00318424 */  addiu      $a0, $a0, %lo(D_00833100)
+    /* 55A220 0065A0A0 00318424 */  addiu      $a0, $a0, %lo(aActiveOccluders__10COcclusion)
     /* 55A224 0065A0A4 2069A524 */  addiu      $a1, $a1, %lo(__ct__15CActiveOccluderFv)
     /* 55A228 0065A0A8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55A22C 0065A0AC AC000724 */  addiu      $a3, $zero, 0xAC

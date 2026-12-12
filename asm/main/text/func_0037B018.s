@@ -97,7 +97,7 @@ glabel RpGeometryCreate
     /* 27B2C4 0037B144 8E002012 */  beqz       $s1, .L0037B380
     /* 27B2C8 0037B148 2D100000 */   daddu     $v0, $zero, $zero
     /* 27B2CC 0037B14C 20002426 */  addiu      $a0, $s1, 0x20
-    /* 27B2D0 0037B150 FEFB0D0C */  jal        func_0037EFF8
+    /* 27B2D0 0037B150 FEFB0D0C */  jal        _rpMaterialListInitialize
     /* 27B2D4 0037B154 2DB88000 */   daddu     $s7, $a0, $zero
     /* 27B2D8 0037B158 88004010 */  beqz       $v0, .L0037B37C
     /* 27B2DC 0037B15C 08000224 */   addiu     $v0, $zero, 0x8
@@ -242,7 +242,7 @@ glabel RpGeometryCreate
     /* 27B4D8 0037B358 09000010 */  b          .L0037B380
     /* 27B4DC 0037B35C 2D102002 */   daddu     $v0, $s1, $zero
   .L0037B360:
-    /* 27B4E0 0037B360 04FC0D0C */  jal        func_0037F010
+    /* 27B4E0 0037B360 04FC0D0C */  jal        _rpMaterialListDeinitialize
     /* 27B4E4 0037B364 2D20E002 */   daddu     $a0, $s7, $zero
     /* 27B4E8 0037B368 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 27B4EC 0037B36C B0504324 */  addiu      $v1, $v0, %lo(ourGlobals)

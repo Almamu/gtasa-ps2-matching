@@ -660,6 +660,11 @@ _rwStreamFreeListPreallocBlocks = 0x0066791C; // type:s32
 streamModule = 0x0066C228; // size:0x8
 _rwStreamFreeList = 0x00825010; // type:char
 
+// RenderWare color module.
+_rwColorOpen = 0x003331A8; // type:func
+_rwColorClose = 0x003331C0; // type:func
+colorModule = 0x0066C200; // size:0x8
+
 // RenderWare error module.
 func_003331D8 = 0x003331D8; // type:func
 _rwErrorOpen = 0x00333218; // type:func
@@ -825,6 +830,13 @@ _rwVectorOpen = 0x00339250; // type:func
 _rwVectorClose = 0x003392A8; // type:func
 _rwVectorSetMultFn = 0x003392C0; // type:func
 vectorModule = 0x0066C238; // type:s32
+
+// RenderWare material-list helpers.
+_rpMaterialListInitialize = 0x0037EFF8; // type:func
+_rpMaterialListDeinitialize = 0x0037F010; // type:func
+_rpMaterialListAlloc = 0x0037F128; // type:func
+_rpMaterialListGetMaterial = 0x0037F158; // type:func
+_rpMaterialListSetSize = 0x0037F170; // type:func
 
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func

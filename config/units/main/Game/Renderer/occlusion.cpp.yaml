@@ -4,5 +4,6 @@ matched:
 - AddOne__10COcclusionFfffffffffUib
 - Init__10COcclusionFv
 - OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder
+- ProcessBeforeRendering__10COcclusionFv
 - __ct__15CActiveOccluderFv
 - __ct__9CVuVectorFv

@@ -708,11 +708,8 @@ void COcclusion::ProcessBeforeRendering()
         {
             Int32 Tries;
             // 16 far-away occluders a frame, moved to the nearby list when they're near the camera
-            for (Tries = 0; Tries < OCCLUDERS_FAR_AWAY_PER_FRAME; Tries++)
+            for (Tries = 0; Tries < OCCLUDERS_FAR_AWAY_PER_FRAME && ListWalkThroughFA != -1; Tries++)
             {
-                if (ListWalkThroughFA == -1)
-                    break;
-
                 if (aOccluders[ListWalkThroughFA].NearCamera())
                 {
                     Int16 OurIndex = ListWalkThroughFA;
