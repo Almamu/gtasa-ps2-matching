@@ -4,6 +4,7 @@ matched:
 - FlushSpriteBuffer__7CSpriteFv
 - InitSpriteBuffer__7CSpriteFv
 - RenderBufferedOneXLUSprite__7CSpriteFfffffUcUcUcsfUc
+- RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc
 - RenderOneXLUSprite_Triangle__7CSpriteFfffffffUcUcUcsfUc
 - RenderOneXLUSprite__7CSpriteFfffffUcUcUcsfUcUcUc
 constants:

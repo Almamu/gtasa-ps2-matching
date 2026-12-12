@@ -499,22 +499,22 @@ void CSprite::RenderOneXLUSprite_Rotate_Aspect(float ScreenX, float ScreenY, flo
             return;
 
         Multiplier = (ScreenZ - SPRITE_NEAR_FADE_END) * 255.0f;
-        R = R * Multiplier >> 8;
-        G = G * Multiplier >> 8;
-        B = B * Multiplier >> 8;
-        Intensity16 = Intensity16 * Multiplier >> 8;
+        R = Multiplier * R >> 8;
+        G = Multiplier * G >> 8;
+        B = Multiplier * B >> 8;
+        Intensity16 = Multiplier * Intensity16 >> 8;
     }
 
     SinRot = CMaths::Sin(Rotation);
     CosRot = CMaths::Cos(Rotation);
 
     x[0] = (-CosRot - SinRot) * SizeX + ScreenX;
-    x[1] = (SinRot - CosRot) * SizeX + ScreenX;
-    x[2] = (SinRot + CosRot) * SizeX + ScreenX;
+    x[1] = (-CosRot + SinRot) * SizeX + ScreenX;
+    x[2] = (CosRot + SinRot) * SizeX + ScreenX;
     x[3] = (CosRot - SinRot) * SizeX + ScreenX;
 
-    y[0] = (SinRot - CosRot) * SizeY + ScreenY;
-    y[1] = (SinRot + CosRot) * SizeY + ScreenY;
+    y[0] = (-CosRot + SinRot) * SizeY + ScreenY;
+    y[1] = (CosRot + SinRot) * SizeY + ScreenY;
     y[2] = (CosRot - SinRot) * SizeY + ScreenY;
     y[3] = (-CosRot - SinRot) * SizeY + ScreenY;
 
