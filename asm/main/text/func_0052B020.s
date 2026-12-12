@@ -52,7 +52,7 @@ glabel func_0052B020
     /* 42B238 0052B0B8 3C180300 */  dsll32     $v1, $v1, 0
     /* 42B23C 0052B0BC 25986200 */  or         $s3, $v1, $v0
   .L0052B0C0:
-    /* 42B240 0052B0C0 ECAF140C */  jal        func_0052BFB0
+    /* 42B240 0052B0C0 ECAF140C */  jal        GetBuildingEnvMapTexture__FP10RpMaterial
     /* 42B244 0052B0C4 2D202002 */   daddu     $a0, $s1, $zero
     /* 42B248 0052B0C8 2D884000 */  daddu      $s1, $v0, $zero
     /* 42B24C 0052B0CC 0E002012 */  beqz       $s1, .L0052B108

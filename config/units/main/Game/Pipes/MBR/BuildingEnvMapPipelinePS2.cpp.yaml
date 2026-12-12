@@ -2,5 +2,11 @@ src: src/Game/Pipes/MBR/BuildingEnvMapPipelinePS2.cpp
 matched:
 - BuildingDNEnvMapInstanceTest__FP16RxPS2AllPipeData
 - BuildingDNEnvMapInstance__FP16RxPS2AllPipeData
+- BuildingDNEnvMapMaterialSetPipeline__FP10RpMaterial
 - BuildingDNEnvMapPostMesh__FP16RxPS2AllPipeData
+- BuildingEnvMapInstanceTest__FP16RxPS2AllPipeData
+- BuildingEnvMapInstance__FP16RxPS2AllPipeData
+- BuildingEnvMapPostMesh__FP16RxPS2AllPipeData
+- GetBuildingDNEnvMapTexture__FP10RpMaterial
 - GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag
+- GetBuildingEnvMapTexture__FP10RpMaterial
