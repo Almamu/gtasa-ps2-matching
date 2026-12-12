@@ -118,7 +118,7 @@ glabel func_0088E880
     /* 109C 0088EA1C 2D300000 */   daddu     $a2, $zero, $zero
     /* 10A0 0088EA20 5C43060C */  jal        Initialise__4CPedFv
     /* 10A4 0088EA24 00000000 */   nop
-    /* 10A8 0088EA28 5CBD090C */  jal        func_0026F570
+    /* 10A8 0088EA28 5CBD090C */  jal        Init__9CRendererFv
     /* 10AC 0088EA2C 00000000 */   nop
     /* 10B0 0088EA30 8A00043C */  lui        $a0, %hi(D_008A1E30)
     /* 10B4 0088EA34 8A00053C */  lui        $a1, %hi(D_008A1E50)

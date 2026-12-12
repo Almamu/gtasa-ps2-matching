@@ -303,3 +303,7 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
+
+// The radar trace element constructor and the renderer initialization stub.
+__ct__11sRadarTraceFv = 0x0026F550; // type:func
+Init__9CRendererFv = 0x0026F570; // type:func
