@@ -18,7 +18,7 @@ glabel func_00892CF8
     /* 538C 00892D0C 2D808000 */   daddu     $s0, $a0, $zero
     /* 5390 00892D10 0C004010 */  beqz       $v0, .L00892D44
     /* 5394 00892D14 500802AE */   sw        $v0, 0x850($s0)
-    /* 5398 00892D18 764C220C */  jal        func_008931D8
+    /* 5398 00892D18 764C220C */  jal        waitIpuIdleForExtension
     /* 539C 00892D1C 2D200002 */   daddu     $a0, $s0, $zero
     /* 53A0 00892D20 0010023C */  lui        $v0, (0x10002000 >> 16)
     /* 53A4 00892D24 0050033C */  lui        $v1, (0x50000000 >> 16)
@@ -27,7 +27,7 @@ glabel func_00892CF8
     /* 53B0 00892D30 000043AC */  sw         $v1, 0x0($v0)
     /* 53B4 00892D34 2D200002 */  daddu      $a0, $s0, $zero
     /* 53B8 00892D38 2C0803AE */  sw         $v1, 0x82C($s0)
-    /* 53BC 00892D3C 764C220C */  jal        func_008931D8
+    /* 53BC 00892D3C 764C220C */  jal        waitIpuIdleForExtension
     /* 53C0 00892D40 280805AE */   sw        $a1, 0x828($s0)
   .L00892D44:
     /* 53C4 00892D44 2D200002 */  daddu      $a0, $s0, $zero
@@ -35,7 +35,7 @@ glabel func_00892CF8
     /* 53CC 00892D4C 01000524 */   addiu     $a1, $zero, 0x1
     /* 53D0 00892D50 0D004010 */  beqz       $v0, .L00892D88
     /* 53D4 00892D54 540802AE */   sw        $v0, 0x854($s0)
-    /* 53D8 00892D58 764C220C */  jal        func_008931D8
+    /* 53D8 00892D58 764C220C */  jal        waitIpuIdleForExtension
     /* 53DC 00892D5C 2D200002 */   daddu     $a0, $s0, $zero
     /* 53E0 00892D60 0010023C */  lui        $v0, (0x10002000 >> 16)
     /* 53E4 00892D64 0058033C */  lui        $v1, (0x58000000 >> 16)
@@ -45,7 +45,7 @@ glabel func_00892CF8
     /* 53F4 00892D74 01000524 */  addiu      $a1, $zero, 0x1
     /* 53F8 00892D78 2C0804AE */  sw         $a0, 0x82C($s0)
     /* 53FC 00892D7C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 5400 00892D80 764C220C */  jal        func_008931D8
+    /* 5400 00892D80 764C220C */  jal        waitIpuIdleForExtension
     /* 5404 00892D84 280805AE */   sw        $a1, 0x828($s0)
   .L00892D88:
     /* 5408 00892D88 2D200002 */  daddu      $a0, $s0, $zero
