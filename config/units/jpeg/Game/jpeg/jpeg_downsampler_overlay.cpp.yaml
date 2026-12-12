@@ -1,0 +1,9 @@
+src: src/Game/jpeg/jpeg_downsampler_overlay.cpp
+matched:
+- fullsize_downsample
+- h2v1_downsample
+- h2v2_downsample
+- int_downsample
+- jinit_downsampler
+- sep_downsample
+- start_pass_downsample
