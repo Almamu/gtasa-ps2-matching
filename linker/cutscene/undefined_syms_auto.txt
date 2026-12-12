@@ -1,4 +1,3 @@
-D_66B1F0 = 0x66B1F0;
 m_PrevExtraColour__12CCutsceneMgr = 0x66CCE0;
 m_PrevExtraColourOn__12CCutsceneMgr = 0x66CCE4;
 m_fPrevPedDensity__12CCutsceneMgr = 0x66CCE8;

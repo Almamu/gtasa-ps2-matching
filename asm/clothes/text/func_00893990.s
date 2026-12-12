@@ -63,19 +63,19 @@ glabel func_00893990
     /* 60D8 00893A58 E000B3AF */  sw         $s3, 0xE0($sp)
     /* 60DC 00893A5C D000B6AF */  sw         $s6, 0xD0($sp)
     /* 60E0 00893A60 2D90E002 */  daddu      $s2, $s7, $zero
-    /* 60E4 00893A64 180D0D0C */  jal        func_00343460
+    /* 60E4 00893A64 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 60E8 00893A68 C000BEAF */   sw        $fp, 0xC0($sp)
     /* 60EC 00893A6C 1001A48F */  lw         $a0, 0x110($sp)
     /* 60F0 00893A70 02000524 */  addiu      $a1, $zero, 0x2
-    /* 60F4 00893A74 180D0D0C */  jal        func_00343460
+    /* 60F4 00893A74 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 60F8 00893A78 BC00A2AF */   sw        $v0, 0xBC($sp)
     /* 60FC 00893A7C 0001A48F */  lw         $a0, 0x100($sp)
     /* 6100 00893A80 03000524 */  addiu      $a1, $zero, 0x3
-    /* 6104 00893A84 180D0D0C */  jal        func_00343460
+    /* 6104 00893A84 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 6108 00893A88 B800A2AF */   sw        $v0, 0xB8($sp)
     /* 610C 00893A8C F000A48F */  lw         $a0, 0xF0($sp)
     /* 6110 00893A90 02000524 */  addiu      $a1, $zero, 0x2
-    /* 6114 00893A94 180D0D0C */  jal        func_00343460
+    /* 6114 00893A94 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 6118 00893A98 B400A2AF */   sw        $v0, 0xB4($sp)
     /* 611C 00893A9C B000A2AF */  sw         $v0, 0xB0($sp)
     /* 6120 00893AA0 6051220C */  jal        InitPaletteOctTree__15CClothesBuilderFi
@@ -786,13 +786,13 @@ glabel func_00893990
     /* 6B80 00894500 0001A48F */   lw        $a0, 0x100($sp)
     /* 6B84 00894504 080D0D0C */  jal        RwRasterUnlock
     /* 6B88 00894508 F000A48F */   lw        $a0, 0xF0($sp)
-    /* 6B8C 0089450C 260D0D0C */  jal        func_00343498
+    /* 6B8C 0089450C 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 6B90 00894510 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 6B94 00894514 260D0D0C */  jal        func_00343498
+    /* 6B94 00894514 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 6B98 00894518 1001A48F */   lw        $a0, 0x110($sp)
-    /* 6B9C 0089451C 260D0D0C */  jal        func_00343498
+    /* 6B9C 0089451C 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 6BA0 00894520 0001A48F */   lw        $a0, 0x100($sp)
-    /* 6BA4 00894524 260D0D0C */  jal        func_00343498
+    /* 6BA4 00894524 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 6BA8 00894528 F000A48F */   lw        $a0, 0xF0($sp)
     /* 6BAC 0089452C 7051220C */  jal        func_008945C0
     /* 6BB0 00894530 00000000 */   nop

@@ -2137,7 +2137,7 @@ glabel func_00501780
   .L005035E8:
     /* 403768 005035E8 6A00053C */  lui        $a1, %hi(ThePaths)
     /* 40376C 005035EC 6802A427 */  addiu      $a0, $sp, 0x268
-    /* 403770 005035F0 ECBE070C */  jal        func_001EFBB0
+    /* 403770 005035F0 ECBE070C */  jal        FindParkingNodeInArea__9CPathFindFffffff
     /* 403774 005035F4 8062A524 */   addiu     $a1, $a1, %lo(ThePaths)
     /* 403778 005035F8 6802A2C7 */  lwc1       $f2, 0x268($sp)
     /* 40377C 005035FC 7000013C */  lui        $at, %hi(ScriptParams)

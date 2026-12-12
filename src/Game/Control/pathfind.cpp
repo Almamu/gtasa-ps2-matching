@@ -3032,13 +3032,12 @@ CLinkAddress CPathFind::FindLinkBetweenNodes(CNodeAddress Node1, CNodeAddress No
 CVector CPathFind::FindParkingNodeInArea(float MinX, float MaxX, float MinY, float MaxY, float MinZ, float MaxZ)
 {
     Int32 Region, Index;
-    Int32 StartNode, Node, EndNode;
+    Int32 StartNode, EndNode, Node;
     static Int32 LookingForIndex = 0;
     CVector Found0, FoundIndex;
-    bool bFound0, bFoundIndex;
+    bool bFoundIndex;
 
     Index = 0;
-    bFound0 = false;
     bFoundIndex = false;
 
     for (Region = 0; Region < NUM_PATH_MAP_AREAS; Region++)
@@ -3059,10 +3058,7 @@ CVector CPathFind::FindParkingNodeInArea(float MinX, float MaxX, float MinY, flo
                     if (pNode->SpecialFunction == CPathNode::SPECIAL_PARKING_PERPENDICULAR)
                     {
                         if (Index == 0)
-                        {
                             Found0 = pNode->GetCoors();
-                            bFound0 = true;
-                        }
                         if (Index == LookingForIndex)
                         {
                             FoundIndex = pNode->GetCoors();
@@ -3079,10 +3075,8 @@ CVector CPathFind::FindParkingNodeInArea(float MinX, float MaxX, float MinY, flo
     if (LookingForIndex >= Index)
         LookingForIndex = 0;
 
-    if (!bFound0)
-        return CVector(0.0f, 0.0f, 0.0f);
-
     if (bFoundIndex)
         return FoundIndex;
+    // Retail copies the first node slot at 0x001EFF40 even when the search never filled it.
     return Found0;
 }

@@ -99,7 +99,7 @@ static bool gbCameraStill;
 static int32 gStreamingFlags;
 bool CRenderer::ms_bRenderOutsideTunnels;
 bool CRenderer::ms_bRenderTunnels;
-float CRenderer::ms_lodDistScale = 1.2f;
+float CRenderer::ms_lodDistScale = 1.0f;  // the PS2 value at 0x0066669C
 float CRenderer::ms_lowLodDistScale = 1.0f;
 // the low LOD scale's range, as heights and a scale, which aren't folded so are variables
 static float gfLowLodScaleMinHeight = 80.0f;

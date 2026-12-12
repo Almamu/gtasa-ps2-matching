@@ -239,7 +239,7 @@ glabel func_003890E8
   .L0038944C:
     /* 2895CC 0038944C 04004014 */  bnez       $v0, .L00389460
     /* 2895D0 00389450 2D102002 */   daddu     $v0, $s1, $zero
-    /* 2895D4 00389454 A0230E0C */  jal        func_00388E80
+    /* 2895D4 00389454 A0230E0C */  jal        RpWorldDestroy
     /* 2895D8 00389458 2D202002 */   daddu     $a0, $s1, $zero
     /* 2895DC 0038945C 2D100000 */  daddu      $v0, $zero, $zero
   .L00389460:

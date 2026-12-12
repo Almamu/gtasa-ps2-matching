@@ -11,6 +11,9 @@ _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 exit = 0x0054BAD0; // type:func
 
+// The cover check at 0x0040DDBC calls this helper.
+DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; // type:func
+
 _fbss = 0x0066B280;
 _end = 0x008A5200; // absolute:True
 _args = 0x0066CEC0;
@@ -100,6 +103,21 @@ ProcessBunnyHop__4CBmxFv = 0x003DCDA0; // type:func
 // The BMX rider animation override updates the pedalling and crank animation state.
 ProcessDrivingAnims__4CBmxFP4CPedUc = 0x003DC280; // type:func
 
+// Rendering passes called by RenderScene.
+Render__7CCloudsFv = 0x002EC330; // type:func
+RenderPreWorldFilter__Fv = 0x005132E0; // type:func (invented name)
+RenderEverythingBarRoads__9CRendererFv = 0x0026FBF0; // type:func
+RenderPostWorldFilter__Fv = 0x005138A0; // type:func (invented name)
+RenderWater__11CWaterLevelFv = 0x00182850; // type:func
+RenderStaticShadows__8CShadowsFv = 0x00117700; // type:func
+RenderStoredShadows__8CShadowsFv = 0x00116180; // type:func
+Render__9CPlantMgrFv = 0x00489470; // type:func
+RenderBottomFromHeight__7CCloudsFv = 0x002EF140; // type:func
+RenderSunReflection__8CCoronasFv = 0x002984E0; // type:func
+RenderWaterFog__11CWaterLevelFv = 0x0018A680; // type:func
+MovingFogRender__7CCloudsFv = 0x002F1DA0; // type:func
+VolumetricCloudsRender__7CCloudsFv = 0x002F0C30; // type:func
+
 // Plant renderer entry points (0x0048C810–0x0048CAF8).
 DrawTriPlants__14CGrassRendererFP10PPTriPlantiPP8RpAtomicP11RwMatrixTag = 0x0048C690; // type:func
 SetCloseFarAlphaDist__14CGrassRendererFff = 0x0048C840; // type:func
@@ -122,6 +140,11 @@ ProcessAI__9CQuadBikeFRUi = 0x003D8120; // type:func
 // its asm file
 D_00663DB0 = 0x00663DB0;
 
+// The plane's damage override updates its damaged components and fire effects.
+VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType = 0x0031D340; // type:func
+// The plane's input override reads roll, pitch, yaw, throttle and landing gear controls.
+ProcessControlInputs__6CPlaneFUc = 0x0031A0C0; // type:func
+
 // PS2 trailer support-leg and farm-trailer animation.
 PreRender__8CTrailerFv = 0x003D9D60; // type:func
 
@@ -129,6 +152,9 @@ PreRender__8CTrailerFv = 0x003D9D60; // type:func
 // end where their asm files do
 D_00685940 = 0x00685940;
 D_0086A930 = 0x0086A930;
+
+// PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
+AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
 
 // Occlusion.cpp's outline containment test.
 OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder = 0x003B1B90; // type:func
@@ -145,6 +171,14 @@ __vt__25CEventAcquaintancePedLike = 0x00661D90;
 __vt__25CEventDontJoinPlayerGroup = 0x0065BE10;
 __vt__19CEventNewGangMember = 0x0065BE60;
 __vt__35CEventLeaderQuitEnteringCarAsDriver = 0x00660390;
+
+// PS2 bird flock and movement update.
+Update__6CBirdsFv = 0x004B9560; // type:func
+
+// The water-creature initializer creates and positions its object before adding it to the world.
+Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
+// The water-creature update moves the object and refreshes its world membership.
+Update__15WaterCreature_cFf = 0x003B6F40; // type:func
 
 // CAnimBlendAssociation::Init's static-association overload (its code is found there alone; the generated name was
 // the reference overload's)
@@ -165,6 +199,12 @@ __vt__33CPedGroupDefaultTaskAllocatorChat = 0x00661EF0;
 __vt__39CPedGroupDefaultTaskAllocatorStandStill = 0x00661F00;
 __vt__42CPedGroupDefaultTaskAllocatorFollowLimited = 0x00661F10;
 __vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans = 0x00661F20;
+
+// The script parking-node query calls this helper with ThePaths at 0x005035F0.
+FindParkingNodeInArea__9CPathFindFffffff = 0x001EFBB0; // type:func
+// The Init overlay calls these empty methods during path setup (0x0088E8E4 and 0x0088E840).
+PreparePathData__9CPathFindFv = 0x001E5370; // type:func
+AllocatePathFindInfoMem__9CPathFindFv = 0x001EA6A0; // type:func
 
 // Sector queries used by the quadtree traversal and insertion routines.
 FindSector__13CQuadTreeNodeFRC9CVector2D = 0x004DA9D0; // type:func
@@ -217,6 +257,9 @@ ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
 
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
+// The CText constructor used by the static initializer for TheText at 0x006586E0.
+__ct__5CTextFv = 0x0018F000; // type:func
+
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
 __ct__12CAudioSphereFv = 0x00582320; // type:func
 // The integer overload forwards its wave parameters to CalculateWavesOnlyForCoordinate.
@@ -226,10 +269,22 @@ SetCameraRange__11CWaterLevelFv = 0x001861B0; // type:func
 
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
+// Element constructor and destructor copies used by the script arrays at 0x00658B60.
+__ct__25script_searchlight_structFv = 0x001FFBF0; // type:func
+__dt__22intro_script_rectangleFv = 0x001FFC00; // type:func
+__ct__22intro_script_rectangleFv = 0x001FFC50; // type:func
+__dt__15intro_text_lineFv = 0x001FFC60; // type:func
+__ct__15intro_text_lineFv = 0x001FFCB0; // type:func
+__ct__20script_sphere_structFv = 0x001FFCC0; // type:func
+
 // The scripted roadblock array initializer uses this constructor at 0x00658B2C.
 __ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 // The frame-phased cull-zone update called from the game loop.
 Update__10CCullZonesFv = 0x00306A00; // type:func
+
+// Element constructors used by the explosion and shot static arrays.
+__ct__10CExplosionFv = 0x001301B0; // type:func
+__ct__9CShotInfoFv = 0x00133850; // type:func
 
 // The player weapon task reports attacks to the player's group.
 PlayerHasJustAttackedSomeone__10CPlayerPedFv = 0x001A7130; // type:func
@@ -246,6 +301,10 @@ ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type
 __ct__8CAESoundFv = 0x0056CE40; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
 Stop__8CCreditsFv = 0x00322F70; // type:func
+// Element constructors used by the TimeCycle static initializer at 0x006590B0.
+__ct__7CVectorFv = 0x0027B480; // type:func
+__ct__13CTimeCycleBoxFv = 0x0027B490; // type:func
+
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
 // The procedural object pool constructs 512 EntityItem_c entries at 0x0065AC74.
@@ -261,9 +320,19 @@ Render__5CHeliFv = 0x002FD4F0; // type:func
 // The helicopter update maintains the police and news helicopter slots.
 UpdateHelis__5CHeliFv = 0x002FD820; // type:func
 
+// The FrontEndMenuManager static initializer calls this constructor at 0x00658EE4.
+__ct__12CMenuManagerFv = 0x00233470; // type:func
+
+// Camera::Process and the front-end constructor read the renderer scale.
+ms_lodDistScale__9CRenderer = 0x0066669C;
+
 // the front end's (Frontend.cpp, invented name), between SaveSettings and DisplayHelperTextPS2; CAudioEngine's
 // DisablePoliceScanner compiles to the same three instructions, and auto-match kept taking it
 SetScreenPosition__12CMenuManagerFii = 0x00241280; // type:func
+// The CWeaponInfo array constructor and destructor callbacks at 0x00658210.
+__dt__11CWeaponInfoFv = 0x00141370; // type:func
+__ct__11CWeaponInfoFv = 0x001413C0; // type:func
+
 // The automobile collision-point array initializer uses this constructor at 0x00658254.
 __ct__9CColPointFv = 0x0015ECC0; // type:func
 // moves the GS display (invented name): not CAEPoliceScannerAudioEntity::DisableScanner
@@ -281,8 +350,22 @@ Init__10CSkidmarksFv = 0x002CFF30; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
 
+// CWaterCannons::UpdateOne, which inlines the stream input update in both paths.
+UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector = 0x00303250; // type:func
+
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
+
+// RenderWare shutdown and its retail cleanup callees.
+ShutdownRenderWare__5CGameFv = 0x00242AB0; // type:func
+Shutdown__5CFontFv = 0x002A5950; // type:func
+DestroyDebugFont__Fv = 0x00110490; // type:func
+RpWorldRemoveCamera = 0x0038B268; // type:func
+RpWorldDestroy = 0x00388E80; // type:func
+
+// The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
+FinalShutdown__5CGameFv = 0x00242B60; // type:func
+Shutdown__9CTxdStoreFv = 0x00300E30; // type:func
 
 // CPedStats::Shutdown, called at 0x00242B70.
 Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
@@ -290,8 +373,16 @@ Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
 // Converts handling.cfg acceleration, velocity, braking and mass to game units.
 ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // type:func
 
+// The two inform queues' init calls at 0x001F9608 and 0x001F9610.
+Init__24CInformFriendsEventQueueFv = 0x003DE7B0; // type:func
+Init__22CInformGroupEventQueueFv = 0x003DEBE0; // type:func
+
+// AffectsPed/AffectsPedGroup slots at 0x00661D5C and 0x0065E800.
+AffectsPed__33CEventAcquaintancePedHateBadlyLitCFP4CPed = 0x003E7740; // type:func
+AffectsPedGroup__29CEventLeaderExitedCarAsDriverCFP9CPedGroup = 0x003E9940; // type:func
+
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
-// The Init overlay calls these empty methods during path setup (0x0088E8E4 and 0x0088E840).
-PreparePathData__9CPathFindFv = 0x001E5370; // type:func
-AllocatePathFindInfoMem__9CPathFindFv = 0x001EA6A0; // type:func
+
+// The camera's roof query, called at 0x00222BD0.
+FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func

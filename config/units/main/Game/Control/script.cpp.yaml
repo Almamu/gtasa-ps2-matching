@@ -48,9 +48,15 @@ matched:
 - UpdatePC__14CRunningScriptFi
 - WipeLocalVariableMemoryForMissionScript__11CTheScriptsFv
 - __ct__14CDecisionMakerFv
+- __ct__15intro_text_lineFv
+- __ct__20script_sphere_structFv
+- __ct__22intro_script_rectangleFv
+- __ct__25script_searchlight_structFv
 - __dt__14CDecisionMakerFv
 - __dt__15CTaskSimpleNoneFv
+- __dt__15intro_text_lineFv
 - __dt__22CTaskSimpleFinishBrainFv
+- __dt__22intro_script_rectangleFv
 constants:
   CheckIfCollisionHasLoadedForMissionObjects__15CMissionCleanupFv+0x30: 0x0064C600
   DrawScriptSpritesAndRectangles__11CTheScriptsFUc+0x94: 0x0064C7B0

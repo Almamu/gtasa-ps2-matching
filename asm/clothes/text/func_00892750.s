@@ -45,11 +45,11 @@ glabel func_00892750
     /* 4E50 008927D0 2D20A002 */  daddu      $a0, $s5, $zero
     /* 4E54 008927D4 02000524 */  addiu      $a1, $zero, 0x2
     /* 4E58 008927D8 2D886002 */  daddu      $s1, $s3, $zero
-    /* 4E5C 008927DC 180D0D0C */  jal        func_00343460
+    /* 4E5C 008927DC 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 4E60 008927E0 2D804002 */   daddu     $s0, $s2, $zero
     /* 4E64 008927E4 C000A48F */  lw         $a0, 0xC0($sp)
     /* 4E68 008927E8 03000524 */  addiu      $a1, $zero, 0x3
-    /* 4E6C 008927EC 180D0D0C */  jal        func_00343460
+    /* 4E6C 008927EC 180D0D0C */  jal        RwRasterLockPalette__FP8RwRasteri
     /* 4E70 008927F0 BC00A2AF */   sw        $v0, 0xBC($sp)
     /* 4E74 008927F4 2DB04000 */  daddu      $s6, $v0, $zero
     /* 4E78 008927F8 6051220C */  jal        InitPaletteOctTree__15CClothesBuilderFi
@@ -534,9 +534,9 @@ glabel func_00892750
     /* 5580 00892F00 2D20A002 */   daddu     $a0, $s5, $zero
     /* 5584 00892F04 080D0D0C */  jal        RwRasterUnlock
     /* 5588 00892F08 C000A48F */   lw        $a0, 0xC0($sp)
-    /* 558C 00892F0C 260D0D0C */  jal        func_00343498
+    /* 558C 00892F0C 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 5590 00892F10 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 5594 00892F14 260D0D0C */  jal        func_00343498
+    /* 5594 00892F14 260D0D0C */  jal        RwRasterUnlockPalette__FP8RwRaster
     /* 5598 00892F18 C000A48F */   lw        $a0, 0xC0($sp)
     /* 559C 00892F1C 7051220C */  jal        func_008945C0
     /* 55A0 00892F20 00000000 */   nop

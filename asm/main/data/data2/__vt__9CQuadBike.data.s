@@ -65,7 +65,7 @@ dlabel __vt__9CQuadBike
     /* 55D74C 0065D5CC F0B11500 */ .word GetHeightAboveRoad__11CAutomobileCFv
     /* 55D750 0065D5D0 50701500 */ .word PlayCarHorn__11CAutomobileFv
     /* 55D754 0065D5D4 F0E61500 */ .word GetNumContactWheels__11CAutomobileFv
-    /* 55D758 0065D5D8 10661400 */ .word func_00146610
+    /* 55D758 0065D5D8 10661400 */ .word VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType
     /* 55D75C 0065D5DC 00BE1600 */ .word CanPedStepOutCar__8CVehicleCFb
     /* 55D760 0065D5E0 90BF1600 */ .word CanPedJumpOutCar__8CVehicleCFP4CPed
     /* 55D764 0065D5E4 E0A11500 */ .word GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle

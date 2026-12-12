@@ -1666,7 +1666,7 @@ glabel func_0021C780
     /* 11E17C 0021DFFC 00088244 */  mtc1       $v0, $f1
     /* 11E180 0021E000 00000000 */  nop
     /* 11E184 0021E004 F40020E6 */  swc1       $f0, 0xF4($s1)
-    /* 11E188 0021E008 ACB482C7 */  lwc1       $f2, %gp_rel(D_0066669C)($gp)
+    /* 11E188 0021E008 ACB482C7 */  lwc1       $f2, %gp_rel(ms_lodDistScale__9CRenderer)($gp)
     /* 11E18C 0021E00C F00020C6 */  lwc1       $f0, 0xF0($s1)
     /* 11E190 0021E010 02000246 */  mul.s      $f0, $f0, $f2
     /* 11E194 0021E014 F00020E6 */  swc1       $f0, 0xF0($s1)

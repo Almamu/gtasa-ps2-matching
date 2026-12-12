@@ -2791,10 +2791,74 @@ void CVehicleModelInfo::SetupCommonData()
     CCarFXRenderer::InitialiseDirtTexture();
 }
 
+void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int steps, int step)
+{
+    const float fraction = float(step) * (1.0f / float(steps - 1));
+    const float targetAlpha = float((target >> 24) & 255);
+    const float targetBlue = float((target >> 16) & 255);
+    const float targetGreen = float((target >> 8) & 255);
+    const float targetRed = float(target & 255);
+
+    for (int i = 0; i < 16; ++i)
+    {
+        const uint32 color = *source;
+        const float alpha = float((color >> 24) & 255);
+        const float blue = float((color >> 16) & 255);
+        const float green = float((color >> 8) & 255);
+        const float red = float(color & 255);
+
+        const uint32 a = uint32(alpha + fraction * (targetAlpha - alpha)) & 255;
+        const uint32 b = uint32(blue + fraction * (targetBlue - blue)) & 255;
+        const uint32 g = uint32(green + fraction * (targetGreen - green)) & 255;
+        const uint32 r = uint32(red + fraction * (targetRed - red)) & 255;
+        *dest = (a << 24) | (b << 16) | (g << 8) | r;
+        ++source;
+        ++dest;
+    }
+}
+
+// TODO(#395): Verify the retail optimizer settings for the palette pointer advances.
+#pragma push
+#pragma opt_propagation off
+void SetDirtPaletteBank(uint32 *palette, uint8 bank, const uint32 *lighter, const uint32 *darker)
+{
+    uint32 *entry = palette + 32 * bank;
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = lighter[0];
+        entry[1] = lighter[1];
+        entry += 2;
+        lighter += 2;
+    }
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = darker[0];
+        entry[1] = darker[1];
+        entry += 2;
+        darker += 2;
+    }
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = lighter[0];
+        entry[1] = lighter[1];
+        entry += 2;
+        lighter += 2;
+    }
+    for (int pair = 0; pair < 4; ++pair)
+    {
+        entry[0] = darker[0];
+        entry[1] = darker[1];
+        entry += 2;
+        darker += 2;
+    }
+}
+
 void CStreaming::Init()
 {
     Init2();
 }
+
+#pragma pop
 
 void CFileLoader::LoadLevel(const char *pDatFilename)
 {

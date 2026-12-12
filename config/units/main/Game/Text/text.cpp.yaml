@@ -11,6 +11,7 @@ matched:
 - Load__5CTextFUc
 - TextCopy__FPcPCc
 - Unload__5CTextFUc
+- __ct__5CTextFv
 constants:
   Get__5CTextFPCc+0x38: 0x0066506C
   Get__5CTextFPCc+0x1b0: 0x00665070

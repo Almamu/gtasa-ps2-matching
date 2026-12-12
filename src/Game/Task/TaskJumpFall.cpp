@@ -1178,6 +1178,9 @@ void CTaskSimpleInAir::DeleteInAirAnimCB(CAnimBlendAssociation *pAnim, void *pDa
 
 void CTaskSimpleInAir::ApplyRollAndPitch(CPed *pPed)
 {
+    // Retail reads the fall-to-death flag at 0x004C51D0, but this routine has no effect.
+    if (!m_bIsFallingToDeath)
+        return;
 }
 
 CTaskSimpleLand::CTaskSimpleLand(const AnimationId anim)
