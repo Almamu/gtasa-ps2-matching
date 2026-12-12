@@ -16,7 +16,9 @@ struct jpeg_main_controller
 enum { CTX_PREPARE_FOR_IMCU, CTX_PROCESS_IMCU, CTX_POSTPONED_ROW };
 enum { JPOOL_IMAGE = 1, JERR_BAD_BUFFER_MODE = 4, JERR_NOTIMPL = 47 };
 
-extern "C" void make_funny_pointers(j_decompress_ptr cinfo)
+extern "C"
+{
+static void make_funny_pointers(j_decompress_ptr cinfo)
 {
     jpeg_main_controller *main = reinterpret_cast<jpeg_main_controller *>(cinfo->main);
     int ci, i, rgroup;
@@ -39,6 +41,7 @@ extern "C" void make_funny_pointers(j_decompress_ptr cinfo)
         for (i = 0; i < rgroup; ++i)
             first[i - rgroup] = first[0];
     }
+}
 }
 
 extern "C" void set_wraparound_pointers(j_decompress_ptr cinfo)
@@ -84,7 +87,35 @@ extern "C" void set_bottom_pointers(j_decompress_ptr cinfo)
     }
 }
 
-extern "C" void func_0089B590(j_decompress_ptr, int);
+extern "C" void process_data_simple_main(j_decompress_ptr, JSAMPARRAY, JDIMENSION *, JDIMENSION);
+extern "C" void process_data_context_main(j_decompress_ptr, JSAMPARRAY, JDIMENSION *, JDIMENSION);
+
+// IJG's decompressor start_pass_main uses a separate name from the compressor callback (0x0089B590).
+extern "C" void start_pass_d_main(j_decompress_ptr cinfo, int mode)
+{
+    jpeg_main_controller *main = reinterpret_cast<jpeg_main_controller *>(cinfo->main);
+    switch (mode)
+    {
+    case JBUF_PASS_THRU:
+        if (cinfo->upsample->need_context_rows)
+        {
+            main->pub.process_data = process_data_context_main;
+            make_funny_pointers(cinfo);
+            main->whichptr = 0;
+            main->context_state = CTX_PREPARE_FOR_IMCU;
+            main->iMCU_row_ctr = 0;
+        }
+        else
+            main->pub.process_data = process_data_simple_main;
+        main->buffer_full = FALSE;
+        main->rowgroup_ctr = 0;
+        break;
+    default:
+        cinfo->err->msg_code = JERR_BAD_BUFFER_MODE;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+        break;
+    }
+}
 
 extern "C" void process_data_simple_main(j_decompress_ptr cinfo, JSAMPARRAY output, JDIMENSION *out_rows, JDIMENSION capacity)
 {
@@ -179,7 +210,7 @@ extern "C" void func_0089B8D0(j_decompress_ptr cinfo, boolean need_full_buffer)
     main = static_cast<jpeg_main_controller *>(cinfo->mem->alloc_small(
         reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_main_controller)));
     cinfo->main = &main->pub;
-    main->pub.start_pass = func_0089B590;
+    main->pub.start_pass = start_pass_d_main;
     if (need_full_buffer)
     {
         cinfo->err->msg_code = JERR_BAD_BUFFER_MODE;
