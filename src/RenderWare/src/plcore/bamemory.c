@@ -1,23 +1,40 @@
-#include "bamemory.h"
+#include <rwplcore.h>
 
 #include <stdlib.h>
 #include <string.h>
 
-/* The numbers left in this file are the free lists' heap of used-entry bits: one bit an entry, 8 to a byte (`+ 7`,
-   `>> 3`), the first entry in the top bit (0x80) (#4452) */
+struct RwFreeList
+{
+    RwUInt32 entrySize;
+    RwUInt32 entriesPerBlock;
+    RwUInt32 heapSize;
+    RwUInt32 alignment;
+    RwLinkList blockList;
+    RwUInt32 flags;
+    RwLLLink link;
+};
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/bamemory.c#2 $";
+enum
+{
+    rwFREELISTFLAG_STATIC = 1,
+    rwFREELISTFLAG_FREEBLOCKS = 2,
+    rwMEMHINTDUR_FUNCTION = 0x10000,
+    rwMEMHINTDUR_GLOBAL = 0x40000
+};
 
-/* The name of _freeListModuleOpen, which Android doesn't have, comes from the SDK's bamemory.obj */
-static RwBool FreeListsEnabled = TRUE;
+typedef void (*RwFreeListCallBack)(void *entry, void *data);
 
-static RwLinkList _freeListList;
-static RwFreeList _masterFreeList;
-/* Set to 0: the original's .bss has the two after the lists, in this order (c9a630, c9a634), which VC6 gives only to
-   statics with an initialiser (symptom 2026-11-19-2241) */
-static RwBool _freeListModuleOpen = FALSE;
-static RwFreeList *_masterFreeListPtr = NULL;
+#define RwMemoryHintGetDuration(hint) ((hint) & 0xFF0000)
+
+extern RwBool FreeListsEnabled;
+extern RwLinkList _freeListList;
+extern RwFreeList _masterFreeList;
+extern RwBool _freeListModuleOpen;
+extern RwFreeList *_masterFreeListPtr;
+
+extern RwFreeList *func_00336D90(RwUInt32 entrySize, RwUInt32 entriesPerBlock, RwUInt32 alignment,
+                                 RwUInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
+
 
 /* the master free list (of the free lists themselves): entries per block */
 #define rwMASTERFREELISTBLOCKSIZE 16  /* real name unknown */
@@ -35,7 +52,7 @@ RwFreeList *RwFreeListCreate(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32
     return FreeListCreate(entrySize, entriesPerBlock, alignment, 1, NULL, hint);
 }
 
-static void _RwFreeListFree(RwFreeList *freeList)
+static inline void _RwFreeListFree(RwFreeList *freeList)
 {
     RwLLLink *link;
     RwLLLink *lastLink;
@@ -45,8 +62,9 @@ static void _RwFreeListFree(RwFreeList *freeList)
 
     while (link != lastLink)
     {
+        void (*release)(void *) = RWSRCGLOBAL(memoryFuncs).rwfree;
         rwLinkListRemoveLLLink(link);
-        RwFree(link);
+        release(link);
         link = rwLinkListGetFirstLLLink(&freeList->blockList);
     }
 
@@ -58,7 +76,7 @@ static void _RwFreeListFree(RwFreeList *freeList)
         }
         else
         {
-            RwFreeListFree(_masterFreeListPtr, freeList);
+            RWSRCGLOBAL(memoryFree)(_masterFreeListPtr, freeList);
         }
     }
 }
@@ -76,7 +94,7 @@ static RwFreeList *FreeListCreate(RwUInt32 entrySize, RwUInt32 entriesPerBlock, 
 
     if (!alignment)
     {
-        alignment = sizeof(RwUInt32);
+        alignment = sizeof(RwUInt128);
     }
 
     if (!freeList)
@@ -318,9 +336,6 @@ RwInt32 RwFreeListPurge(RwFreeList *freeList)
 }
 
 
-/* heapEntries is set before link, where Android sets link first: VC6 sorts the aligned entry's sum by C2's symbol
-   numbers, which follow the order the locals are first used, and the original adds link first, so its link has the
-   higher number (VC6's commute log: alignment, link, heapEntries, 7; the SDK's bamemory.obj has the game's bytes) */
 RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RwFreeListCallBack fpCallBack, void *pData)
 {
     RwUInt32 heapEntries;
@@ -397,13 +412,13 @@ RwInt32 RwFreeListPurgeAllFreeLists(void)
     return memoryFreed;
 }
 
-static RwBool _rwFreeListModuleOpen(void)
+static inline RwBool _rwFreeListModuleOpen(void)
 {
     rwLinkListInitialize(&_freeListList);
     _freeListModuleOpen = TRUE;
 
     _masterFreeListPtr =
-        FreeListCreate(sizeof(RwFreeList), rwMASTERFREELISTBLOCKSIZE, sizeof(RwUInt32), 0, &_masterFreeList,
+        func_00336D90(sizeof(RwFreeList), rwMASTERFREELISTBLOCKSIZE, sizeof(RwUInt128), 0, &_masterFreeList,
                        rwMEMHINTDUR_GLOBAL);
     if (!_masterFreeListPtr)
     {
@@ -414,18 +429,6 @@ static RwBool _rwFreeListModuleOpen(void)
     rwLinkListRemoveLLLink(&_masterFreeListPtr->link);
 
     return TRUE;
-}
-
-static void _rwFreeListModuleClose(void)
-{
-    while (rwLinkListGetFirstLLLink(&_freeListList) != rwLinkListGetTerminator(&_freeListList))
-    {
-        RwFreeListDestroy(rwLLLinkGetData(rwLinkListGetFirstLLLink(&_freeListList), RwFreeList, link));
-    }
-
-    RwFreeListDestroy(_masterFreeListPtr);
-    _masterFreeListPtr = NULL;
-    _freeListModuleOpen = FALSE;
 }
 
 static void *HMalloc(size_t size, RwUInt32 hint)
@@ -467,7 +470,14 @@ RwBool _rwMemoryOpen(const RwMemoryFunctions *memFuncs)
 
 void _rwMemoryClose(void)
 {
-    _rwFreeListModuleClose();
+    RwLLLink *link;
+
+    while ((link = rwLinkListGetFirstLLLink(&_freeListList)) != rwLinkListGetTerminator(&_freeListList))
+        RwFreeListDestroy(rwLLLinkGetData(link, RwFreeList, link));
+
+    RwFreeListDestroy(_masterFreeListPtr);
+    _masterFreeListPtr = NULL;
+    _freeListModuleOpen = FALSE;
 }
 
 RwMemoryFunctions *RwOsGetMemoryInterface(void)

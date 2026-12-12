@@ -11,7 +11,7 @@ nonmatching RwFreeListCreate, 0x368
 
 glabel RwFreeListCreate
     /* 235B50 003359D0 70FFBD27 */  addiu      $sp, $sp, -0x90
-    /* 235B54 003359D4 1CC7828F */  lw         $v0, %gp_rel(D_0066790C)($gp)
+    /* 235B54 003359D4 1CC7828F */  lw         $v0, %gp_rel(FreeListsEnabled)($gp)
     /* 235B58 003359D8 2000B67F */  sq         $s6, 0x20($sp)
     /* 235B5C 003359DC 7000B17F */  sq         $s1, 0x70($sp)
     /* 235B60 003359E0 10001624 */  addiu      $s6, $zero, 0x10
@@ -21,7 +21,7 @@ glabel RwFreeListCreate
     /* 235B70 003359F0 2D908000 */  daddu      $s2, $a0, $zero
     /* 235B74 003359F4 3000B57F */  sq         $s5, 0x30($sp)
     /* 235B78 003359F8 2D98A000 */  daddu      $s3, $a1, $zero
-    /* 235B7C 003359FC 24C7888F */  lw         $t0, %gp_rel(D_00667914)($gp)
+    /* 235B7C 003359FC 24C7888F */  lw         $t0, %gp_rel(_masterFreeListPtr)($gp)
     /* 235B80 00335A00 2DA8E000 */  daddu      $s5, $a3, $zero
     /* 235B84 00335A04 8000B07F */  sq         $s0, 0x80($sp)
     /* 235B88 00335A08 0BB0C600 */  movn       $s6, $a2, $a2
@@ -217,15 +217,15 @@ glabel RwFreeListCreate
     /* 235E5C 00335CDC B7FF2056 */  bnel       $s1, $zero, .L00335BBC
     /* 235E60 00335CE0 3401E28E */   lw        $v0, 0x134($s7)
   .L00335CE4:
-    /* 235E64 00335CE4 2810848F */  lw         $a0, %gp_rel(D_0066C218)($gp)
-    /* 235E68 00335CE8 28108227 */  addiu      $v0, $gp, %gp_rel(D_0066C218)
+    /* 235E64 00335CE4 2810848F */  lw         $a0, %gp_rel(_freeListList)($gp)
+    /* 235E68 00335CE8 28108227 */  addiu      $v0, $gp, %gp_rel(_freeListList)
     /* 235E6C 00335CEC 200002AE */  sw         $v0, 0x20($s0)
     /* 235E70 00335CF0 1C000326 */  addiu      $v1, $s0, 0x1C
     /* 235E74 00335CF4 1C0004AE */  sw         $a0, 0x1C($s0)
     /* 235E78 00335CF8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 235E7C 00335CFC 2810828F */  lw         $v0, %gp_rel(D_0066C218)($gp)
+    /* 235E7C 00335CFC 2810828F */  lw         $v0, %gp_rel(_freeListList)($gp)
     /* 235E80 00335D00 040043AC */  sw         $v1, 0x4($v0)
-    /* 235E84 00335D04 281083AF */  sw         $v1, %gp_rel(D_0066C218)($gp)
+    /* 235E84 00335D04 281083AF */  sw         $v1, %gp_rel(_freeListList)($gp)
   .L00335D08:
     /* 235E88 00335D08 8000B07B */  lq         $s0, 0x80($sp)
     /* 235E8C 00335D0C 2D108000 */  daddu      $v0, $a0, $zero
