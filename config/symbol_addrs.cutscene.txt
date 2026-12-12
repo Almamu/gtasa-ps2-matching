@@ -1,4 +1,7 @@
 // Known symbols of CUTSCENE.PM
 
+// The particle-effect CSV delimiter is stored at the main executable GP address.
+_gp = 0x0066B1F0; // absolute:True
+
 // Both cutscene position splines and the roll/FOV splines are sampled here.
 Process_FlyBy__4CCamFRC7CVectorfff = 0x00892E00; // type:func
