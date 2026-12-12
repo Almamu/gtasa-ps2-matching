@@ -10,7 +10,7 @@
 nonmatching func_003C45E0, 0x8
 
 glabel func_003C45E0
-    /* 2C4760 003C45E0 24110F08 */  j          func_003C4490
+    /* 2C4760 003C45E0 24110F08 */  j          AddPS2SpriteRotated__FRC5RwV3dfffUcUcUcUsUci
     /* 2C4764 003C45E4 00000000 */   nop
 endlabel func_003C45E0
     /* 2C4768 003C45E8 00000000 */  nop
