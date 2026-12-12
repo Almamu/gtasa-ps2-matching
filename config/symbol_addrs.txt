@@ -438,6 +438,13 @@ DestroyDebugFont__Fv = 0x00110490; // type:func
 RpWorldRemoveCamera = 0x0038B268; // type:func
 RpWorldDestroy = 0x00388E80; // type:func
 
+// Sends a SWAT ped down the helicopter rope from the call at 0x002FBFDC.
+SendDownSwat__5CHeliFv = 0x002FF5E0; // type:func
+
+// The script switch at 0x00527858 and searchlight array initializer at 0x00659DE0.
+SwitchPoliceHelis__5CHeliFb = 0x00300060; // type:func
+__ct__15HeliSearchLightFv = 0x00300090; // type:func
+
 // The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
 FinalShutdown__5CGameFv = 0x00242B60; // type:func
 Shutdown__9CTxdStoreFv = 0x00300E30; // type:func
