@@ -391,25 +391,10 @@ bool CRoadBlocks::GenerateRoadBlockPedsForCar(CVehicle *pVehicle, int nOrientati
     return true;
 }
 
-// OurMat's translation is read and written through its members where libGTASA's columns show the original did (r4d,
-// 2026-11-25, Android's text with each form spliced in and compiled with r15c): `OurMat.tx +=`/`OurMat.ty +=` fit 947
-// and 948 exactly (14, 17, 46, 52), `OurMat.tz -= BoundBoxMin.z` 954 (15, 30), `OurMat.tz +=` 801's `+=` (15), and the
-// ground test's `OurMat.tz =` 950's `=` (14); `GetTranslate().` puts each 14 columns later. The objects are placed with
-// CPlaceable's three-float SetPosition, the inline libGTASA has at 782 and 968, whose two rows are 22 columns apart, as
-// `OurMat.tx, OurMat.ty, OurMat.tz` puts them. With these, cl numbers OurMat's members as the original did (the dead
-// flag block that #2751 tracked did that before). The four car arms' RandomRot right-hand sides are in brackets for the
-// scheduler's nodes (the barrier's has libGTASA's columns, see there; the brackets were accepted as readable,
-// 2026-11-24). The cars' z adjustment is PC's `(z - min) + 0.3f`, as the compact exe computes it (Android and Steam's
-// VC10 build add `0.3f - min`). Other forms read off the asm, before it matched: ModelIndex == 433 before
-// bGangRoadBlock, AlongLine += at the top of each placing branch so that both end in RotateZ, the random rotations in
-// float ((... & 255) - 128.0f), SetTotalDamage before the blow-up, bStartFire cleared before the gang test, if/else for
-// NumPedsForRoadBlock and PedsPositionForRoadBlock, the barriers' matrix written member by member (frame 0x10c), and
-// the AutoPilot lanes stored OldLane first. cl only emits the inline copy of CMatrix::SetTranslateOnly (460c50) for
-// this function.
 void CRoadBlocks::CreateRoadBlockBetween2Points(CVector Point1, CVector Point2, Bool bGangRoadBlock)
 {
-    float Width, Gap, CarLength, CarWidth, AlongLine, RandomRot, BarrierLength, BarrierWidth;
-    CVector DiffUnit, TowardPlayerUnit, Diff, Center;
+    float Width, CarWidth, CarLength, Gap, AlongLine, RandomRot, BarrierLength, BarrierWidth;
+    CVector Diff, Center, DiffUnit, TowardPlayerUnit;
     Int32 Num, NumCars, NumObjects;
     CMatrix OurMat;
     UInt32 ModelIndex;
@@ -421,6 +406,7 @@ void CRoadBlocks::CreateRoadBlockBetween2Points(CVector Point1, CVector Point2, 
 
     Diff = Point2 - Point1;
 
+    // TODO(#325): The road width uses CVector::Magnitude's PS2 inline assembly.
     Width = Diff.Magnitude();
     Center = (Point1 + Point2) * 0.5f;
     DiffUnit = Diff;
@@ -550,13 +536,11 @@ void CRoadBlocks::CreateRoadBlockBetween2Points(CVector Point1, CVector Point2, 
 
             if (bGangRoadBlock)
             {
-                // the brackets' scheduler node orders the shared RotateZ tail's loads
-                RandomRot = (((CGeneral::GetRandomNumber() & 255) - 128.0f) * ROADBLOCK_GANG_FACING_ROT_SCALE);
+                RandomRot = ((CGeneral::GetRandomNumber() & 255) - 128.0f) * ROADBLOCK_GANG_FACING_ROT_SCALE;
             }
             else
             {
-                // the brackets' scheduler node orders the shared RotateZ tail's loads
-                RandomRot = (((CGeneral::GetRandomNumber() & 255) - 128.0f) * ROADBLOCK_FACING_ROT_SCALE);
+                RandomRot = ((CGeneral::GetRandomNumber() & 255) - 128.0f) * ROADBLOCK_FACING_ROT_SCALE;
             }
 
             OurMat.RotateZ(RandomRot);
@@ -607,13 +591,11 @@ void CRoadBlocks::CreateRoadBlockBetween2Points(CVector Point1, CVector Point2, 
 
             if (bGangRoadBlock)
             {
-                // the brackets' scheduler node orders the shared RotateZ tail's loads
-                RandomRot = (((CGeneral::GetRandomNumber() & 255) - 128.0f) * ROADBLOCK_GANG_ACROSS_ROT_SCALE);
+                RandomRot = ((CGeneral::GetRandomNumber() & 255) - 128.0f) * ROADBLOCK_GANG_ACROSS_ROT_SCALE;
             }
             else
             {
-                // the brackets' scheduler node orders the shared RotateZ tail's loads
-                RandomRot = (((CGeneral::GetRandomNumber() & 255) - 128.0f) * ROADBLOCK_ACROSS_ROT_SCALE);
+                RandomRot = ((CGeneral::GetRandomNumber() & 255) - 128.0f) * ROADBLOCK_ACROSS_ROT_SCALE;
             }
 
             OurMat.RotateZ(RandomRot);
@@ -623,11 +605,11 @@ void CRoadBlocks::CreateRoadBlockBetween2Points(CVector Point1, CVector Point2, 
 
         if (bPlaceOnSide)
         {
-            OurMat.GetTranslate().z = OurMat.GetTranslate().z - BoundBoxMin.x + ROADBLOCK_CAR_Z_OFFSET;
+            OurMat.GetTranslate().z += ROADBLOCK_CAR_Z_OFFSET - BoundBoxMin.x;
         }
         else
         {
-            OurMat.GetTranslate().z = OurMat.GetTranslate().z - BoundBoxMin.z + ROADBLOCK_CAR_Z_OFFSET;
+            OurMat.GetTranslate().z += ROADBLOCK_CAR_Z_OFFSET - BoundBoxMin.z;
         }
 
         AlongLine += CarLength * 0.5f + Gap;
@@ -679,13 +661,13 @@ void CRoadBlocks::CreateRoadBlockBetween2Points(CVector Point1, CVector Point2, 
 
                 CCarCtrl::JoinCarWithRoadSystem(pNewCar);
 
-                pNewCar->m_nVehicleFlags.bEngineOn = false;
+                pNewCar->m_nVehicleFlags.bIsLocked = false;
                 pNewCar->AutoPilot.Mission = CAutoPilot::MISSION_NONE;
                 pNewCar->AutoPilot.TempAction = CAutoPilot::TEMPACT_NONE;
                 pNewCar->AutoPilot.NewLane = pNewCar->AutoPilot.OldLane = 0;
                 pNewCar->AutoPilot.CruiseSpeed = pNewCar->AutoPilot.ActualSpeed = 0;
                 pNewCar->m_nVehicleFlags.bNeverUseSmallerRemovalRange = true;
-                pNewCar->m_nVehicleFlags.bIsLocked = false;
+                pNewCar->m_nVehicleFlags.bEngineOn = false;
 
                 bStartFire = false;
 
@@ -794,16 +776,17 @@ void CRoadBlocks::CreateRoadBlockBetween2Points(CVector Point1, CVector Point2, 
 
         BarrierLength = BoundBoxMax.x - BoundBoxMin.x + ROADBLOCK_BARRIER_LENGTH_MARGIN;
         NumObjects = Width / BarrierLength;
-        NumObjects = MIN(ROADBLOCK_MAX_BARRIERS, NumObjects);
+        if (NumObjects > ROADBLOCK_MAX_BARRIERS)
+            NumObjects = ROADBLOCK_MAX_BARRIERS;
 
-        Gap = Width - BarrierLength * NumObjects;
+        Gap = Width - NumObjects * BarrierLength;
         Gap /= NumObjects + 1;
 
-        CObject::DeleteAllTempObjectsInArea(Center, Width * 0.5f);
+        CObject::DeleteAllTempObjectsInArea(Center, Width / 2.0f);
 
         for (Num = 0; Num < NumObjects; Num++)
         {
-            AlongLine = Gap * (Num + 1) + BarrierLength * (Num + 0.5f);
+            AlongLine = Gap * (Num + 1) + (Num + 0.5f) * BarrierLength;
 
             OurMat.SetUnity();
             OurMat.SetTranslate(0.0f, 0.0f, 0.0f);
@@ -817,11 +800,7 @@ void CRoadBlocks::CreateRoadBlockBetween2Points(CVector Point1, CVector Point2, 
             OurMat.yz = 0.0f;
             OurMat.zz = 1.0f;
 
-            // libGTASA's columns (942: the multiply at 23, the subtraction at 65) are this text's, at the file's spacing:
-            // the constant first, where Android has it last, and 42 characters from the `*` to the `-`, three more
-            // than `0.003f * ((CGeneral::GetRandomNumber() & 255) - 128.0f)` has. Of the bracket placements that use
-            // those three, this one alone matches; the brackets' scheduler node moves the block's region cut.
-            RandomRot = 0.003f * ((((CGeneral::GetRandomNumber()) & 255) - 128.0f));
+            RandomRot = 0.003f * ((CGeneral::GetRandomNumber() & 255) - 128.0f);
             OurMat.RotateZ(RandomRot);
 
             OurMat.SetTranslateOnly(Point1 + AlongLine * DiffUnit + ROADBLOCK_BARRIER_DIST * TowardPlayerUnit);
