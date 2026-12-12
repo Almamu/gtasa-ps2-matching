@@ -16,7 +16,7 @@ dlabel __vt__12CDummyObject
     /* 55C0B8 0065BF38 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55C0BC 0065BF3C 60DB2200 */ .word SetModelIndex__7CEntityFUi
     /* 55C0C0 0065BF40 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
-    /* 55C0C4 0065BF44 F0E72200 */ .word func_0022E7F0
+    /* 55C0C4 0065BF44 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55C0C8 0065BF48 B0ED2200 */ .word DeleteRwObject__7CEntityFv
     /* 55C0CC 0065BF4C A0EF2200 */ .word func_0022EFA0
     /* 55C0D0 0065BF50 00FB1800 */ .word ProcessControl__7CEntityFv

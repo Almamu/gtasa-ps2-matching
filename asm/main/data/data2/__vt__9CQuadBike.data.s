@@ -16,7 +16,7 @@ dlabel __vt__9CQuadBike
     /* 55D688 0065D508 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55D68C 0065D50C 50201400 */ .word SetModelIndex__11CAutomobileFUi
     /* 55D690 0065D510 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
-    /* 55D694 0065D514 F0E72200 */ .word func_0022E7F0
+    /* 55D694 0065D514 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55D698 0065D518 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55D69C 0065D51C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55D6A0 0065D520 507C3D00 */ .word ProcessControl__9CQuadBikeFv

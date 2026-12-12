@@ -1090,7 +1090,7 @@ void CWeather::RenderRainStreaks()
     if (CTimer::m_CodePause)
         return;
 
-    RainStrength = (64.0f - CTimeCycle::m_FogReduction) / 64.0f * RainStrength;
+    RainStrength = RainStrength * ((64.0f - CTimeCycle::m_FogReduction) / 64.0f);
 
     if (CurrentRainParticleStrength < RainStrength)
         CurrentRainParticleStrength++;
@@ -1129,7 +1129,7 @@ void CWeather::RenderRainStreaks()
         }
     }
 
-    float x, z, y;
+    float x, y, z;
     float ySize;
 
     CVector vec;
@@ -1152,15 +1152,15 @@ void CWeather::RenderRainStreaks()
 
         if (i & 1)
         {
-            x = xCoor[i] - Wind * WindDir.x * 0.1f;
-            y = yCoor[i] - Wind * WindDir.y * 0.1f;
-            z = zCoor[i] - Wind * WindDir.z * 0.1f;
+            x = xCoor[i] - 0.1f * Wind * WindDir.x;
+            y = yCoor[i] - 0.1f * Wind * WindDir.y;
+            z = zCoor[i] - 0.1f * Wind * WindDir.z;
         }
         else
         {
-            x = xCoor[i] - Wind * WindDir.x * Rain * 0.1f;
-            y = yCoor[i] - Wind * WindDir.y * Rain * 0.1f;
-            z = zCoor[i] - Wind * WindDir.z * Rain * 0.1f;
+            x = xCoor[i] - 0.1f * Rain * Wind * WindDir.x;
+            y = yCoor[i] - 0.1f * Rain * Wind * WindDir.y;
+            z = zCoor[i] - 0.1f * Rain * Wind * WindDir.z;
         }
 
         ySize = CGeneral::GetRandomNumberInRange(0.1f, 0.5f);
@@ -1169,10 +1169,10 @@ void CWeather::RenderRainStreaks()
         TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 1;
 
         CVector ShiftRandom;
-        float fDropRandom = 0.2f;  // unused (libGTASA's DWARF declares it, its location list 0.2f from here on)
-        ShiftRandom.x = CGeneral::GetRandomNumberInRange(-0.2f, 0.2f);
-        ShiftRandom.y = CGeneral::GetRandomNumberInRange(-0.2f, 0.2f);
-        ShiftRandom.z = CGeneral::GetRandomNumberInRange(-0.1f, 0.1f);
+        float fDropRandom = 0.2f;
+        ShiftRandom.x = CGeneral::GetRandomNumberInRange(-fDropRandom, fDropRandom);
+        ShiftRandom.y = CGeneral::GetRandomNumberInRange(-fDropRandom, fDropRandom);
+        ShiftRandom.z = CGeneral::GetRandomNumberInRange(-fDropRandom / 2.0f, fDropRandom / 2.0f);
 
         RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored], 210, 210, 230, rainAlpha[i]);
         RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored], ShiftRandom.x + xCoor[i],

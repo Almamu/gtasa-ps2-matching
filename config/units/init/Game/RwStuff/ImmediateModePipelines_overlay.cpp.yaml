@@ -1,0 +1,5 @@
+src: src/Game/RwStuff/ImmediateModePipelines_overlay.cpp
+matched:
+- CreateImmediateMode3DAtomicPipeline__FP10RxPipeline
+- CreateImmediateMode3DPipelines__Fv
+- InitialiseImmediateMode3DPipelines__Fv

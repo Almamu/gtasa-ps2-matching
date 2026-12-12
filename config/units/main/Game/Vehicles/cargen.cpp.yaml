@@ -6,6 +6,7 @@ matched:
 - CheckForBlockage__13CCarGeneratorFi
 - CheckIfWithinRangeOfAnyPlayers__13CCarGeneratorFv
 - CreateCarGenerator__17CTheCarGeneratorsFffffissUcUcUcUsUsUcUc
+- DoInternalProcessing__13CCarGeneratorFv
 - Init__17CTheCarGeneratorsFv
 - Process__13CCarGeneratorFv
 - Process__17CTheCarGeneratorsFv
@@ -13,3 +14,7 @@ matched:
 - Setup__13CCarGeneratorFffffissUcUcUcUsUsUcUc
 - SwitchOff__13CCarGeneratorFv
 - SwitchOn__13CCarGeneratorFv
+constants:
+  DoInternalProcessing__13CCarGeneratorFv+0x538: 0x0064D470
+  DoInternalProcessing__13CCarGeneratorFv+0xb84: 0x0066BC58
+  DoInternalProcessing__13CCarGeneratorFv+0xb8c: 0x007BFB68

@@ -2232,7 +2232,7 @@ glabel Render__12CPostEffectsFv
     /* 415C9C 00515B1C F4E62290 */  lbu        $v0, %lo(D_0083E6F4)($at)
     /* 415CA0 00515B20 07004014 */  bnez       $v0, .L00515B40
     /* 415CA4 00515B24 00000000 */   nop
-    /* 415CA8 00515B28 B4D481C7 */  lwc1       $f1, %gp_rel(D_006686A4)($gp)
+    /* 415CA8 00515B28 B4D481C7 */  lwc1       $f1, %gp_rel(m_fWaterFXStartUnderWaterness__12CPostEffects)($gp)
     /* 415CAC 00515B2C 600C80C7 */  lwc1       $f0, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 415CB0 00515B30 34000146 */  c.lt.s     $f0, $f1
     /* 415CB4 00515B34 28000145 */  bc1t       .L00515BD8
@@ -2248,7 +2248,7 @@ glabel Render__12CPostEffectsFv
     /* 415CD8 00515B58 1F000010 */  b          .L00515BD8
     /* 415CDC 00515B5C 00000000 */   nop
   .L00515B60:
-    /* 415CE0 00515B60 B4D481C7 */  lwc1       $f1, %gp_rel(D_006686A4)($gp)
+    /* 415CE0 00515B60 B4D481C7 */  lwc1       $f1, %gp_rel(m_fWaterFXStartUnderWaterness__12CPostEffects)($gp)
     /* 415CE4 00515B64 600C80C7 */  lwc1       $f0, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 415CE8 00515B68 34000146 */  c.lt.s     $f0, $f1
     /* 415CEC 00515B6C 06000145 */  bc1t       .L00515B88
@@ -2284,7 +2284,7 @@ glabel Render__12CPostEffectsFv
     /* 415D58 00515BD8 74168293 */  lbu        $v0, %gp_rel(m_waterEnable__12CPostEffects)($gp)
     /* 415D5C 00515BDC 06004014 */  bnez       $v0, .L00515BF8
     /* 415D60 00515BE0 00000000 */   nop
-    /* 415D64 00515BE4 B4D481C7 */  lwc1       $f1, %gp_rel(D_006686A4)($gp)
+    /* 415D64 00515BE4 B4D481C7 */  lwc1       $f1, %gp_rel(m_fWaterFXStartUnderWaterness__12CPostEffects)($gp)
     /* 415D68 00515BE8 600C80C7 */  lwc1       $f0, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 415D6C 00515BEC 34000146 */  c.lt.s     $f0, $f1
     /* 415D70 00515BF0 75000145 */  bc1t       .L00515DC8

@@ -10,6 +10,7 @@ ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 InitialisePlatform__Fv = 0x00245820; // type:func
+AppEventHandler__F7RsEventPv = 0x002473B0; // type:func
 exit = 0x0054BAD0; // type:func
 
 // The cover check at 0x0040DDBC calls this helper.
@@ -76,9 +77,13 @@ VolumetricClouds_Create__7CCloudsFP7CVector = 0x002F0640; // type:func
 // The PS2 vehicle renderer's carfx1 texture loader (invented name).
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
+// The first virtual weather audio callback at 0x6630A8.
+UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds = 0x00599060; // type:func
+
 // PS2 weather update and rain particle routines.
 Update__8CWeatherFv = 0x002BC5E0; // type:func
 AddRain__8CWeatherFv = 0x002BE050; // type:func
+RenderRainStreaks__8CWeatherFv = 0x002BEB00; // type:func
 
 // used by CClock
 m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4
@@ -123,6 +128,7 @@ Render__9CPlantMgrFv = 0x00489470; // type:func
 RenderBottomFromHeight__7CCloudsFv = 0x002EF140; // type:func
 RenderSunReflection__8CCoronasFv = 0x002984E0; // type:func
 RenderWaterFog__11CWaterLevelFv = 0x0018A680; // type:func
+MovingFog_Update__7CCloudsFv = 0x002F18A0; // type:func
 MovingFogRender__7CCloudsFv = 0x002F1DA0; // type:func
 VolumetricCloudsRender__7CCloudsFv = 0x002F0C30; // type:func
 
@@ -180,6 +186,12 @@ Commit__15PS2SpriteBufferFii = 0x003C51D0; // type:func
 // PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
 AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
 
+// The PS2 sprite-buffer draw and instancing routines.
+PS2SpriteInstance__FP17PS2SpriteMeshDataPPv = 0x0058D790; // type:func (invented name)
+PS2SpriteCornersInstance__FP17PS2SpriteMeshDataPPv = 0x0058CB10; // type:func (invented name)
+PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag = 0x0058E270; // type:func (invented name)
+PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi = 0x0058D690; // type:func (invented name)
+
 // Occluder arrays' constructors, identified from the static initializer at 0x0065A090.
 __ct__9CVuVectorFv = 0x003B6910; // type:func
 __ct__15CActiveOccluderFv = 0x003B6920; // type:func
@@ -207,6 +219,8 @@ Update__6CBirdsFv = 0x004B9560; // type:func
 Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
 // The water-creature update moves the object and refreshes its world membership.
 Update__15WaterCreature_cFf = 0x003B6F40; // type:func
+// Updates the creature manager and rejects visible spawn positions.
+Update__22WaterCreatureManager_cFf = 0x003B7F40; // type:func
 
 // Lifetimes of the scripted-effect arrays, called from the static initializer at 0x0065A710.
 __ct__9C2dEffectFv = 0x004A3E10; // type:func
@@ -314,8 +328,20 @@ GetSavedLevel__11CMemoryCardFv = 0x008917F0; // type:func
 D_005F7790 = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
 CdStreamShutdown__Fv = 0x00300130; // type:func
+// Constructor and destructor hooks passed by the world array initializer at 0x00659130.
+__dt__18CPtrListSingleLinkFv = 0x0028A860; // type:func
+__ct__18CPtrListSingleLinkFv = 0x0028A8C0; // type:func
+__ct__7CSectorFv = 0x0028AA50; // type:func
+
+// Constructor hooks passed by the model store initializer at 0x00659280.
+__ct__15CClumpModelInfoFv = 0x0028C260; // type:func
+__ct__16CWeaponModelInfoFv = 0x0028C310; // type:func
+__ct__22CDamageAtomicModelInfoFv = 0x0028C620; // type:func
+__ct__16CAtomicModelInfoFv = 0x0028C6C0; // type:func
+
 // The streaming code calls this texture-dictionary getter at 0x002C7F28.
 Process__4CCamFv = 0x00201AC0; // type:func
+CreateRwObject__7CEntityFv = 0x0022E7F0; // type:func
 GetTexDictionary__14CBaseModelInfoFv = 0x002C7F50; // type:func
 // The two tables at 0x00624C80 and 0x00624CF0 classify vehicle upgrades.
 SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc = 0x003D7160; // type:func
@@ -457,6 +483,13 @@ DestroyDebugFont__Fv = 0x00110490; // type:func
 RpWorldRemoveCamera = 0x0038B268; // type:func
 RpWorldDestroy = 0x00388E80; // type:func
 
+// Sends a SWAT ped down the helicopter rope from the call at 0x002FBFDC.
+SendDownSwat__5CHeliFv = 0x002FF5E0; // type:func
+
+// The script switch at 0x00527858 and searchlight array initializer at 0x00659DE0.
+SwitchPoliceHelis__5CHeliFb = 0x00300060; // type:func
+__ct__15HeliSearchLightFv = 0x00300090; // type:func
+
 // The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
 FinalShutdown__5CGameFv = 0x00242B60; // type:func
 Shutdown__9CTxdStoreFv = 0x00300E30; // type:func
@@ -496,11 +529,10 @@ BuildingUVAInstance__FP16RxPS2AllPipeData = 0x0058AEC0; // type:func (invented n
 BuildingUVAPostMesh__FP16RxPS2AllPipeData = 0x0058B810; // type:func (invented name)
 BuildingDNUVAMaterialSetPipeline__FP10RpMaterial = 0x0058AE90; // type:func (invented name)
 
-// The PS2 sprite-buffer draw and instancing routines.
-PS2SpriteInstance__FP17PS2SpriteMeshDataPPv = 0x0058D790; // type:func (invented name)
-PS2SpriteCornersInstance__FP17PS2SpriteMeshDataPPv = 0x0058CB10; // type:func (invented name)
-PS2SpriteRender__FP15PS2SpriteVertexUiP11RwMatrixTag = 0x0058E270; // type:func (invented name)
-PS2SpriteCornersRender__FP16PS2SpriteCornersUiP11RwMatrixTagi = 0x0058D690; // type:func (invented name)
+// The PS2's controller cheat polling, button input and stamina table entry.
+DoCheats__6CCheatFv = 0x0059D080; // type:func
+AddToCheatString__6CCheatFc = 0x0059D3E0; // type:func
+StaminaCheat__6CCheatFv = 0x0059FC60; // type:func
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func

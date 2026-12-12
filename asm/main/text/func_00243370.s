@@ -76,7 +76,7 @@ glabel func_00243370
     /* 1435E0 00243460 00000000 */   nop
     /* 1435E4 00243464 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 1435E8 00243468 00000000 */   nop
-    /* 1435EC 0024346C 2074160C */  jal        func_0059D080
+    /* 1435EC 0024346C 2074160C */  jal        DoCheats__6CCheatFv
     /* 1435F0 00243470 00000000 */   nop
     /* 1435F4 00243474 B4B3080C */  jal        Update__6CClockFv
     /* 1435F8 00243478 00000000 */   nop
@@ -303,7 +303,7 @@ glabel func_00243370
     /* 14394C 002437CC 03030146 */  div.s      $f12, $f0, $f1
     /* 143950 002437D0 00000000 */  nop
     /* 143954 002437D4 00000000 */  nop
-    /* 143958 002437D8 D0DF0E0C */  jal        func_003B7F40
+    /* 143958 002437D8 D0DF0E0C */  jal        Update__22WaterCreatureManager_cFf
     /* 14395C 002437DC 00000000 */   nop
     /* 143960 002437E0 B005040C */  jal        PopMemId__10CMemoryMgrFv
     /* 143964 002437E4 00000000 */   nop

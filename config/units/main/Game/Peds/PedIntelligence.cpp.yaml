@@ -138,6 +138,7 @@ matched:
 - Set__15CDecisionSimpleFPiPUci
 - Set__9CDecisionFPiPA4_fPA2_iPA6_f
 - TestForStealthKill__16CPedIntelligenceFP4CPedb
+- TestPedStuck__16CPedStuckCheckerFP4CPedP11CEventGroup
 - UnloadDecisionMaker__29CDecisionMakerTypesFileLoaderFi
 - __ct__16CPedIntelligenceFP4CPed
 - __ct__18CInterestingEventsFv

@@ -15,7 +15,7 @@ glabel func_0039B440
     /* 29B5C8 0039B448 1000B17F */  sq         $s1, 0x10($sp)
     /* 29B5CC 0039B44C 0000B07F */  sq         $s0, 0x0($sp)
     /* 29B5D0 0039B450 2D888000 */  daddu      $s1, $a0, $zero
-    /* 29B5D4 0039B454 EC1C090C */  jal        func_002473B0
+    /* 29B5D4 0039B454 EC1C090C */  jal        AppEventHandler__F7RsEventPv
     /* 29B5D8 0039B458 2D80A000 */   daddu     $s0, $a1, $zero
     /* 29B5DC 0039B45C 1E000324 */  addiu      $v1, $zero, 0x1E
     /* 29B5E0 0039B460 03002316 */  bne        $s1, $v1, .L0039B470

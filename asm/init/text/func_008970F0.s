@@ -14,12 +14,12 @@ glabel func_008970F0
     /* 9774 008970F4 3000BFFF */  sd         $ra, 0x30($sp)
     /* 9778 008970F8 2000B27F */  sq         $s2, 0x20($sp)
     /* 977C 008970FC 1000B17F */  sq         $s1, 0x10($sp)
-    /* 9780 00897100 80AD0D0C */  jal        func_0036B600
+    /* 9780 00897100 80AD0D0C */  jal        RxPipelineCreate
     /* 9784 00897104 0000B07F */   sq        $s0, 0x0($sp)
     /* 9788 00897108 2D884000 */  daddu      $s1, $v0, $zero
     /* 978C 0089710C DE002012 */  beqz       $s1, .L00897488
     /* 9790 00897110 2D202002 */   daddu     $a0, $s1, $zero
-    /* 9794 00897114 52B70D0C */  jal        func_0036DD48
+    /* 9794 00897114 52B70D0C */  jal        RxPipelineLock
     /* 9798 00897118 00000000 */   nop
     /* 979C 0089711C D6550E0C */  jal        func_00395758
     /* 97A0 00897120 2D804000 */   daddu     $s0, $v0, $zero
@@ -32,12 +32,12 @@ glabel func_008970F0
     /* 97B8 00897138 2D200002 */  daddu      $a0, $s0, $zero
     /* 97BC 0089713C 2D280000 */  daddu      $a1, $zero, $zero
     /* 97C0 00897140 2D304002 */  daddu      $a2, $s2, $zero
-    /* 97C4 00897144 B6B70D0C */  jal        func_0036DED8
+    /* 97C4 00897144 B6B70D0C */  jal        RxLockedPipeAddFragment
     /* 97C8 00897148 2D380000 */   daddu     $a3, $zero, $zero
     /* 97CC 0089714C 0000458E */  lw         $a1, 0x0($s2)
     /* 97D0 00897150 2D200002 */  daddu      $a0, $s0, $zero
     /* 97D4 00897154 2D300000 */  daddu      $a2, $zero, $zero
-    /* 97D8 00897158 B6BC0D0C */  jal        func_0036F2D8
+    /* 97D8 00897158 B6BC0D0C */  jal        RxPipelineFindNodeByName
     /* 97DC 0089715C 2D380000 */   daddu     $a3, $zero, $zero
     /* 97E0 00897160 8500043C */  lui        $a0, %hi(D_008563B0)
     /* 97E4 00897164 6000053C */  lui        $a1, %hi(D_00601530)
@@ -196,13 +196,13 @@ glabel func_008970F0
     /* 9A48 008973C8 1C000624 */  addiu      $a2, $zero, 0x1C
     /* 9A4C 008973CC DA550E0C */  jal        func_00395768
     /* 9A50 008973D0 09000724 */   addiu     $a3, $zero, 0x9
-    /* 9A54 008973D4 C8B40D0C */  jal        func_0036D320
+    /* 9A54 008973D4 C8B40D0C */  jal        RxLockedPipeUnlock
     /* 9A58 008973D8 2D200002 */   daddu     $a0, $s0, $zero
     /* 9A5C 008973DC 0000458E */  lw         $a1, 0x0($s2)
     /* 9A60 008973E0 2D884000 */  daddu      $s1, $v0, $zero
     /* 9A64 008973E4 2D202002 */  daddu      $a0, $s1, $zero
     /* 9A68 008973E8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 9A6C 008973EC B6BC0D0C */  jal        func_0036F2D8
+    /* 9A6C 008973EC B6BC0D0C */  jal        RxPipelineFindNodeByName
     /* 9A70 008973F0 2D380000 */   daddu     $a3, $zero, $zero
     /* 9A74 008973F4 2D804000 */  daddu      $s0, $v0, $zero
     /* 9A78 008973F8 8C000524 */  addiu      $a1, $zero, 0x8C
