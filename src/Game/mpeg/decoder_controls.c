@@ -164,7 +164,7 @@ int sceMpegClearRefBuff(sceMpeg *mpeg)
     return 1;
 }
 
-extern int func_00893AB8(sceMpeg *mpeg);
+extern int _getpic(sceMpeg *mpeg);
 
 enum MpegPictureOutput
 {
@@ -183,7 +183,7 @@ int sceMpegGetPictureRAW8xy(sceMpeg *mpeg, void *buffer, int mbWidth, int mbHeig
     state->outputMacroblocks = mbWidth * mbHeight;
     state->outputWidth = mbWidth * 16;
     state->outputMode = MPEG_OUTPUT_RAW8;
-    return func_00893AB8(mpeg);
+    return _getpic(mpeg);
 }
 
 int sceMpegGetPicture(sceMpeg *mpeg, void *buffer, int mbCount)
@@ -194,7 +194,7 @@ int sceMpegGetPicture(sceMpeg *mpeg, void *buffer, int mbCount)
     state->outputMacroblocks = mbCount;
     state->outputHeight = 0;
     state->outputWidth = 0;
-    return func_00893AB8(mpeg);
+    return _getpic(mpeg);
 }
 
 extern void sceIpuStopDMA(MpegDmaEnvironment *environment);

@@ -1,0 +1,6 @@
+src: src/Game/mpeg/getpic.c
+compiler: ee-gcc2.9-991111
+matched:
+- _getpic
+constants:
+  _getpic+0xcc: 0x0089D7B0
