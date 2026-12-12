@@ -7,6 +7,12 @@ RsTerminate__Fv = 0x0039B7B0; // type:func
 // PS2 player group controller input and gang acquaintance responses.
 ProcessGroupBehaviour__10CPlayerPedFP4CPad = 0x001A6610; // type:func
 
+// CShadows startup constructs these four arrays.
+__ct__16CPermanentShadowFv = 0x0011D0A0; // type:func
+__ct__13CStaticShadowFv = 0x0011D0B0; // type:func
+__ct__10CPolyBunchFv = 0x0011D0C0; // type:func
+__ct__13CStoredShadowFv = 0x0011D0D0; // type:func
+
 _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 InitialisePlatform__Fv = 0x00245820; // type:func

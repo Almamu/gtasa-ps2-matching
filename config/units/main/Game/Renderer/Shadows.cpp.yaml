@@ -24,6 +24,10 @@ matched:
 - TidyUpShadows__8CShadowsFv
 - UpdatePermanentShadows__8CShadowsFv
 - UpdateStaticShadows__8CShadowsFv
+- __ct__10CPolyBunchFv
+- __ct__13CStaticShadowFv
+- __ct__13CStoredShadowFv
+- __ct__16CPermanentShadowFv
 constants:
   COLMISSIONMARKER: 0x0064B7A8
   RenderStaticShadows__8CShadowsFv+0x118: 0x0064B820
