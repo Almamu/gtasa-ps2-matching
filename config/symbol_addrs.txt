@@ -81,9 +81,6 @@ D_00667C84 = 0x00667C84;
 // its asm file
 D_00663DB0 = 0x00663DB0;
 
-// PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
-AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
-
 // the bss after CSprite's verts (0x685840, 0x100 bytes) and CPostEffects' hpS (0x86A750, 0x1E0 bytes), which then
 // end where their asm files do
 D_00685940 = 0x00685940;
@@ -131,6 +128,9 @@ D_0062638C = 0x0062638C;
 // byte-identical to ours, but too short (4 instructions) or too plain to find at an unnamed address
 Shutdown__8CPedTypeFv = 0x0019FD30;
 __dt__15InteriorGroup_cFv = 0x004AB890;
+
+// PS2 sprite-buffer triangle submission, called by breakable geometry. Name invented.
+AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc = 0x003C4AC0; // type:func
 
 // the loading thread's static DMA-wait callback, in the same asm file as CLoadingScreen's thread (0x593370), which
 // then fills its own
