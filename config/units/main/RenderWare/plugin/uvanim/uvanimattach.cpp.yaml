@@ -3,4 +3,6 @@ compiler: ee-gcc2.95.3-136
 matched:
 - RpUVAnimPluginAttach__Fv
 constants:
+  UVAnimClose__FPvii: 0x004FFC88
   UVAnimConstructor__FPvii: 0x004FF6F8
+  UVAnimOpen__FPvii: 0x004FFC08

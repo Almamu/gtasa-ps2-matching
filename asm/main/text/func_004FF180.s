@@ -10,8 +10,8 @@
 nonmatching func_004FF180, 0xC
 
 glabel func_004FF180
-    /* 3FF300 004FF180 88D384AF */  sw         $a0, %gp_rel(D_00668578)($gp)
+    /* 3FF300 004FF180 88D384AF */  sw         $a0, %gp_rel(_rpUVAnimCustomDataFreeListBlockSize)($gp)
     /* 3FF304 004FF184 0800E003 */  jr         $ra
-    /* 3FF308 004FF188 8CD385AF */   sw        $a1, %gp_rel(D_0066857C)($gp)
+    /* 3FF308 004FF188 8CD385AF */   sw        $a1, %gp_rel(_rpUVAnimCustomDataFreeListPreallocBlocks)($gp)
 endlabel func_004FF180
     /* 3FF30C 004FF18C 00000000 */  nop

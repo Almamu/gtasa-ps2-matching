@@ -11,14 +11,11 @@
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/uvanim/rpuvanim.c#18 $";
 
-/* set to 0: the original has it in the file's .bss after _rpUVAnimCustomDataFreeList (c978f8), not with the
-   commons, which VC6 gives only to a definition with an initialiser */
-RwModuleInfo rpUVAnimModule = {0, 0};
 RpUVAnimMaterialGlobalVars RpUVAnimMaterialGlobals;
 
-static RwInt32 _rpUVAnimCustomDataFreeListBlockSize = 128; /* a free list's default block size */
-static RwInt32 _rpUVAnimCustomDataFreeListPreallocBlocks = 1;
-static RwFreeList *_rpUVAnimCustomDataFreeList;
+extern RwInt32 _rpUVAnimCustomDataFreeListBlockSize;
+extern RwInt32 _rpUVAnimCustomDataFreeListPreallocBlocks;
+extern RwFreeList *_rpUVAnimCustomDataFreeList;
 
 const RwV3d rpUVAnimPivot = {-0.5f, -0.5f, 0.0f};
 const RwV3d rpUVAnimInvPivot = {0.5f, 0.5f, 0.0f};
@@ -71,8 +68,6 @@ RtAnimInterpolatorInfo _rpUVAnimParamInterpolatorInfo = {
 
 extern RwBool RpMaterialUVAnimExists(const RpMaterial *material);
 
-static void *UVAnimOpen(void *instance, RwInt32 offset, RwInt32 size);
-static void *UVAnimClose(void *instance, RwInt32 offset, RwInt32 size);
 static void *UVAnimDestructor(void *object, RwInt32 offset, RwInt32 size);
 static void *UVAnimCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
 static RwStream *UVAnimRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
@@ -80,40 +75,6 @@ static RwStream *UVAnimRead(RwStream *stream, RwInt32 binaryLength, void *object
 static RwStream *UVAnimWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
                              RwInt32 sizeInObject);
 static RwInt32 UVAnimSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
-
-static void *UVAnimOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    _rpUVAnimCustomDataFreeList = RwFreeListCreateAndPreallocateSpace(
-        sizeof(_rpUVAnimCustomData), _rpUVAnimCustomDataFreeListBlockSize, sizeof(RwUInt32),
-        _rpUVAnimCustomDataFreeListPreallocBlocks, _rpUVAnimCustomDataFreeList,
-        rwMEMHINTDUR_GLOBAL | rwID_UVANIMPLUGIN);
-    if (!_rpUVAnimCustomDataFreeList)
-        instance = NULL;
-
-    RtDictSchemaInit(&_rpUVAnimDictSchema);
-
-    RtAnimRegisterInterpolationScheme(&_rpUVAnimLinearInterpolatorInfo);
-    RtAnimRegisterInterpolationScheme(&_rpUVAnimParamInterpolatorInfo);
-
-    rpUVAnimModule.numInstances++;
-
-    return instance;
-}
-
-static void *UVAnimClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    rpUVAnimModule.numInstances--;
-
-    RtDictSchemaDestruct(&_rpUVAnimDictSchema);
-
-    if (_rpUVAnimCustomDataFreeList)
-    {
-        RwFreeListDestroy(_rpUVAnimCustomDataFreeList);
-        _rpUVAnimCustomDataFreeList = NULL;
-    }
-
-    return instance;
-}
 
 void RpUVAnimSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {

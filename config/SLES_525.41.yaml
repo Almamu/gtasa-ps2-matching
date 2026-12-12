@@ -20375,7 +20375,7 @@ segments:
       - [0x5686E0, sdata, sdata/D_00668560]
       - [0x5686E4, sdata, sdata/D_00668564]
       - [0x5686E8, sdata, sdata/D_00668568]
-      - [0x5686F4, sdata, sdata/D_00668574]
+      - [0x5686F0, sdata, sdata/D_00668570]
       - [0x5686F8, sdata, sdata/D_00668578]
       - [0x5686FC, sdata, sdata/D_0066857C]
       - [0x568700, sdata, sdata/D_00668580]

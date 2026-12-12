@@ -11,7 +11,7 @@ nonmatching func_004FDF60, 0x9C
 
 glabel func_004FDF60
     /* 3FE0E0 004FDF60 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 3FE0E4 004FDF64 6200023C */  lui        $v0, %hi(D_006272B8)
+    /* 3FE0E4 004FDF64 6200023C */  lui        $v0, %hi(_rpUVAnimLinearInterpolatorInfo)
     /* 3FE0E8 004FDF68 3000B07F */  sq         $s0, 0x30($sp)
     /* 3FE0EC 004FDF6C 2000B17F */  sq         $s1, 0x20($sp)
     /* 3FE0F0 004FDF70 2D80A000 */  daddu      $s0, $a1, $zero
@@ -19,7 +19,7 @@ glabel func_004FDF60
     /* 3FE0F8 004FDF78 2D888000 */  daddu      $s1, $a0, $zero
     /* 3FE0FC 004FDF7C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 3FE100 004FDF80 2D90E000 */  daddu      $s2, $a3, $zero
-    /* 3FE104 004FDF84 B872448C */  lw         $a0, %lo(D_006272B8)($v0)
+    /* 3FE104 004FDF84 B872448C */  lw         $a0, %lo(_rpUVAnimLinearInterpolatorInfo)($v0)
     /* 3FE108 004FDF88 0000238E */  lw         $v1, 0x0($s1)
     /* 3FE10C 004FDF8C 000006AE */  sw         $a2, 0x0($s0)
     /* 3FE110 004FDF90 0000628C */  lw         $v0, 0x0($v1)
@@ -32,8 +32,8 @@ glabel func_004FDF60
     /* 3FE12C 004FDFAC 2D100000 */   daddu     $v0, $zero, $zero
   .L004FDFB0:
     /* 3FE130 004FDFB0 0000258E */  lw         $a1, 0x0($s1)
-    /* 3FE134 004FDFB4 6200023C */  lui        $v0, %hi(D_006272E8)
-    /* 3FE138 004FDFB8 E872448C */  lw         $a0, %lo(D_006272E8)($v0)
+    /* 3FE134 004FDFB4 6200023C */  lui        $v0, %hi(_rpUVAnimParamInterpolatorInfo)
+    /* 3FE138 004FDFB8 E872448C */  lw         $a0, %lo(_rpUVAnimParamInterpolatorInfo)($v0)
     /* 3FE13C 004FDFBC 0000A38C */  lw         $v1, 0x0($a1)
     /* 3FE140 004FDFC0 08006454 */  bnel       $v1, $a0, .L004FDFE4
     /* 3FE144 004FDFC4 2D100000 */   daddu     $v0, $zero, $zero
