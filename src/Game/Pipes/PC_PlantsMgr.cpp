@@ -122,30 +122,24 @@ void CPlantMgr::Shutdown()
         CTxdStore::RemoveTxdSlot(grassTxdId);
 }
 
+// The PS2 plant update shares these values with the cache warm-up (0x489130).
+extern float gPlantTriangleMinDistanceSquared; // invented name
+uint8 nUpdateEntCache = 0;
+
 bool8 CPlantMgr::PreUpdateOnceForNewCameraPos(const CVector &newCameraPos)
 {
-    float bending;
+    gPlantTriangleMinDistanceSquared = 0.0f;
+    nUpdateEntCache = 31;
+    for (int32 i = 0; i < 8; ++i)
+        Update(newCameraPos);
 
-    AdvanceCurrentScanCode();
-    CGrassRenderer::SetCurrentScanCode(GetCurrentScanCode());
-
-    CGrassRenderer::SetGlobalCameraPos(newCameraPos);
-
-    UpdateAmbientColor();
-
-    bending = CalculateWindBending();
-    CGrassRenderer::SetGlobalWindBending(bending);
-
-    _ColEntityCache_Update(newCameraPos, false);
-
-    _UpdateLocTris(newCameraPos, PLANTMGR_PROCESS_ALL_TRIS);
-
+    nUpdateEntCache = 31;
+    gPlantTriangleMinDistanceSquared = 65.0f * 65.0f;
     return true;
 }
 
 bool8 CPlantMgr::Update(const CVector &cameraPos)
 {
-    static uint8 nUpdateEntCache = 0;
     static uint8 nLocTriSkipCounter = 0;
     float bending;
 
@@ -159,8 +153,7 @@ bool8 CPlantMgr::Update(const CVector &cameraPos)
     bending = CalculateWindBending();
     CGrassRenderer::SetGlobalWindBending(bending);
 
-    nUpdateEntCache++;
-    if ((nUpdateEntCache & 31) == 0)
+    if ((++nUpdateEntCache & 31) == 0)
         _ColEntityCache_Update(cameraPos, false);
     else
         _ColEntityCache_Update(cameraPos, true);
