@@ -1,0 +1,10 @@
+src: src/Game/jpeg/jpeg_marker_reader_overlay.cpp
+matched:
+- first_marker
+- func_0089E120
+- jpeg_resync_to_restart__FP22jpeg_decompress_structi
+- next_marker
+- read_markers
+- read_restart_marker
+- reset_marker_reader
+- skip_variable
