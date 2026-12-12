@@ -3,6 +3,7 @@
 
 CPCKeyboard PS2Keyboard;
 
+// Retail PS2 leaves these keyboard queries disabled (script commands 1845 and 1846).
 bool8 CPCKeyboard::GetKeyJustDown(uint16 key_code, uint8 use_mode, char *usage)
 {
     return false;
