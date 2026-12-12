@@ -18,7 +18,7 @@ glabel RwEngineTerm
     /* 23ECEC 0033EB6C 0000BFFF */   sd        $ra, 0x0($sp)
     /* 23ECF0 0033EB70 F6E10C0C */  jal        _rwPluginRegistryClose
     /* 23ECF4 0033EB74 00000000 */   nop
-    /* 23ECF8 0033EB78 E8CC0C0C */  jal        func_003333A0
+    /* 23ECF8 0033EB78 E8CC0C0C */  jal        _rwFileSystemClose
     /* 23ECFC 0033EB7C 00000000 */   nop
     /* 23ED00 0033EB80 DEDA0C0C */  jal        func_00336B78
     /* 23ED04 0033EB84 00000000 */   nop

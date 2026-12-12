@@ -42,7 +42,7 @@ glabel func_00550A50
     /* 450C3C 00550ABC 08008230 */  andi       $v0, $a0, 0x8
     /* 450C40 00550AC0 0C004050 */  beql       $v0, $zero, .L00550AF4
     /* 450C44 00550AC4 04008234 */   ori       $v0, $a0, 0x4
-    /* 450C48 00550AC8 242F150C */  jal        func_0054BC90
+    /* 450C48 00550AC8 242F150C */  jal        fflush
     /* 450C4C 00550ACC 2D200002 */   daddu     $a0, $s0, $zero
     /* 450C50 00550AD0 3A004014 */  bnez       $v0, .L00550BBC
     /* 450C54 00550AD4 FFFF0224 */   addiu     $v0, $zero, -0x1
