@@ -1,4 +1,5 @@
-#pragma once
+#ifndef RESMEM_H
+#define RESMEM_H
 
 #include <rwcore.h>
 
@@ -17,3 +18,5 @@ void *_rwResHeapRealloc(void *memory, RwUInt32 size);
 
 RwBool _rwResHeapGetStats(void *resHeap, RwUInt32 *totalAllocated, RwUInt32 *totalFree, RwUInt32 *largestAllocated,
                           RwUInt32 *largestFree, RwUInt32 *smallestAllocated, RwUInt32 *smallestFree);
+
+#endif /* RESMEM_H */
