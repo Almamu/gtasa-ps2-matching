@@ -15,6 +15,11 @@ Reserve__20PS2WaterPacketBufferFi = 0x003C5880; // type:func (invented name)
 Commit__20PS2WaterPacketBufferFii = 0x003C5A60; // type:func (invented name)
 PS2WaterInstance__FP20PS2WaterInstanceDataPPv = 0x003C5B40; // type:func (invented name)
 
+// These keyboard stubs are called by script commands 1845 and 1846.
+GetKeyJustDown__11CPCKeyboardFUsUcPc = 0x0048DC70; // type:func
+GetKeyDown__11CPCKeyboardFUsUcPc = 0x0048DC80; // type:func
+PS2Keyboard = 0x0066C560;
+
 // CShadows startup constructs these four arrays.
 __ct__16CPermanentShadowFv = 0x0011D0A0; // type:func
 __ct__13CStaticShadowFv = 0x0011D0B0; // type:func
