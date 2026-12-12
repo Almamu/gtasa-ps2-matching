@@ -8,6 +8,10 @@ matched:
 - GetShadowCamera__15CCutsceneShadowFi
 - GetShadowRwTexture__15CCutsceneShadowFv
 - IsCreated__15CCutsceneShadowCFv
+- MakeGradientRaster__20CutsceneShadowCameraFv
+- RasterBlur__20CutsceneShadowCameraFP8RwRasteri
+- RasterGradient__20CutsceneShadowCameraFP8RwRaster
+- RasterResample__20CutsceneShadowCameraFP8RwRaster
 - SetLightProperties__15CCutsceneShadowFffb
 - UpdateShadow__15CCutsceneShadowFv
 - Update__15CCutsceneShadowFv
@@ -15,6 +19,7 @@ matched:
 - __ct__15CCutsceneShadowFv
 - __dt__15CCutsceneShadowFv
 constants:
+  Im2DRenderGradientQuad__Fiifffffff: 0x008925D0
   RenderShadowAtomicCB__FP8RpAtomicPv: 0x00890CA0
   SetLightProperties__15CCutsceneShadowFffb+0x4: 0x00893B70
   SetLightProperties__15CCutsceneShadowFffb+0x28: 0x00893B60
