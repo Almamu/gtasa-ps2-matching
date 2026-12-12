@@ -1,18 +1,7 @@
-#include <rwplcore.h>
+#include "bamemory.h"
 
 #include <stdlib.h>
 #include <string.h>
-
-struct RwFreeList
-{
-    RwUInt32 entrySize;
-    RwUInt32 entriesPerBlock;
-    RwUInt32 heapSize;
-    RwUInt32 alignment;
-    RwLinkList blockList;
-    RwUInt32 flags;
-    RwLLLink link;
-};
 
 enum
 {
