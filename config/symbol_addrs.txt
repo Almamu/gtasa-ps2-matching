@@ -154,6 +154,9 @@ __ct__8CAESoundFv = 0x0056CE40; // type:func
 Stop__8CCreditsFv = 0x00322F70; // type:func
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
+// The procedural object pool constructs 512 EntityItem_c entries at 0x0065AC74.
+__dt__12EntityItem_cFv = 0x005115C0; // type:func
+__ct__12EntityItem_cFv = 0x00511620; // type:func
 // the power-off thread's handler, split out of 0x584C00 (j iSignalSema; nop, then padding)
 func_00584C70 = 0x00584C70; // type:func
 // Fx_c::Update dispatches to the effects manager (called at 0x00243748).
