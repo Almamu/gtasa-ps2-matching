@@ -90,6 +90,7 @@ ImageConvertDepth = 0x00341440; // type:func
 RwImageResample = 0x00343B40; // type:func
 
 // RenderWare geometry API.
+RpGeometryAddMorphTargets = 0x0037A540; // type:func
 RpGeometryTriangleGetVertexIndices = 0x0037C798; // type:func
 RpGeometryTriangleGetMaterial = 0x0037C7D0; // type:func
 RpGeometrySetStreamAlwaysCallBack = 0x0037CB48; // type:func

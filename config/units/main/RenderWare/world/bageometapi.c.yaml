@@ -1,6 +1,7 @@
 src: src/RenderWare/world/bageometapi.c
 compiler: ee-gcc2.95.3-136
 matched:
+- RpGeometryAddMorphTarget
 - RpGeometryAddRef
 - RpGeometryGetPluginOffset
 - RpGeometryLock
