@@ -1,0 +1,10 @@
+src: src/Game/jpeg/jpeg_compress_color_overlay.cpp
+matched:
+- cmyk_ycck_convert
+- compress_grayscale_convert
+- func_0088F1D0
+- null_compress_convert
+- rgb_gray_convert
+- rgb_ycc_convert
+- rgb_ycc_start
+- start_pass_compress_color
