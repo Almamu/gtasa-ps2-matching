@@ -1371,6 +1371,7 @@ GetNoOfFreeSpaces__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fv = 0x001E4530; // type:fu
 GetNoOfUsedSpaces__23CPool_LT_8CVehicle_CM_5CHeli_GT_Fv = 0x001E4560; // type:func
 CalcSpeedScaleFactor__7CCurvesFRC7CVectorRC7CVectorffff = 0x001E45B0; // type:func
 CalcCurvePoint__7CCurvesFRC7CVectorRC7CVectorRC7CVectorRC7CVectorfiR7CVectorR7CVector = 0x001E4860; // type:func
+CalcCorrectedDist__7CCurvesFfffPf = 0x001E5110; // type:func
 Init__9CPathFindFv = 0x001E5210; // type:func
 ReInit__9CPathFindFv = 0x001E5340; // type:func
 LoadPathFindData__9CPathFindFP8RwStreami = 0x001E5380; // type:func
