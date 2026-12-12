@@ -2431,6 +2431,7 @@ GetModelInfo__10CModelInfoFPCcPi = 0x0028B7D0; // type:func
 GetModelInfoFromHashKey__10CModelInfoFUiPi = 0x0028B8D0; // type:func
 GetModelInfoUInt16__10CModelInfoFPCcPUs = 0x0028B930; // type:func
 GetModelInfo__10CModelInfoFPCcii = 0x0028B970; // type:func
+GetAcceleratedModelInfo__FP21CModelInfoAcceleratorPCcPi = 0x0028BA00; // type:func
 AddAtomicModel__10CModelInfoFi = 0x0028BAB0; // type:func
 AddDamageAtomicModel__10CModelInfoFi = 0x0028BB30; // type:func
 AddTimeModel__10CModelInfoFi = 0x0028BBB0; // type:func
