@@ -53,7 +53,7 @@ extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length,
 extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
                                RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwFreeList *func_00336928(RwFreeList *list, void (*callback)(void *, void *), void *data);
-extern void func_00346BF8(void *object);
+extern void _rwObjectHasFrameReleaseFrame(void *object);
 
 #define SetWorldError(code) \
     do \
@@ -321,7 +321,7 @@ RwBool RpLightDestroy(RpLight *light)
 {
     _rwPluginRegistryDeInitObject(&lightTKList, light);
 
-    func_00346BF8(light);
+    _rwObjectHasFrameReleaseFrame(light);
 
     RWSRCGLOBAL(memoryFree)(RWLIGHTGLOBAL(lightFreeList), light);
 
