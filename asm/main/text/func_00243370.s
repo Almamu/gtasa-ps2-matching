@@ -234,7 +234,7 @@ glabel func_00243370
   .L002436C4:
     /* 143844 002436C4 34E68424 */  addiu      $a0, $a0, %lo(D_006FE634)
   .L002436C8:
-    /* 143848 002436C8 6824120C */  jal        func_004891A0
+    /* 143848 002436C8 6824120C */  jal        Update__9CPlantMgrFRC7CVector
     /* 14384C 002436CC 00000000 */   nop
     /* 143850 002436D0 9C05040C */  jal        PushMemId__10CMemoryMgrFi
     /* 143854 002436D4 14000424 */   addiu     $a0, $zero, 0x14

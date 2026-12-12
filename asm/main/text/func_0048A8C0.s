@@ -34,7 +34,7 @@ glabel func_0048A8C0
     /* 38AA94 0048A914 2C00558C */  lw         $s5, 0x2C($v0)
     /* 38AA98 0048A918 2A087700 */  slt        $at, $v1, $s7
     /* 38AA9C 0048A91C 28012014 */  bnez       $at, .L0048ADC0
-    /* 38AAA0 0048A920 54CE94C7 */   lwc1      $f20, %gp_rel(D_00668044)($gp)
+    /* 38AAA0 0048A920 54CE94C7 */   lwc1      $f20, %gp_rel(gPlantTriangleMinDistanceSquared)($gp)
     /* 38AAA4 0048A924 80881700 */  sll        $s1, $s7, 2
     /* 38AAA8 0048A928 C0F01700 */  sll        $fp, $s7, 3
     /* 38AAAC 0048A92C 00000000 */  nop
