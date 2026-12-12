@@ -91,7 +91,7 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C37FC 002C367C 00000000 */  nop
   .L002C3680:
     /* 1C3800 002C3680 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1C3804 002C3684 FC0B0B0C */  jal        func_002C2FF0
+    /* 1C3804 002C3684 FC0B0B0C */  jal        GetNextFileOnCd__10CStreamingFib
     /* 1C3808 002C3688 01000524 */   addiu     $a1, $zero, 0x1
     /* 1C380C 002C368C 2D984000 */  daddu      $s3, $v0, $zero
     /* 1C3810 002C3690 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -122,7 +122,7 @@ glabel RequestModelStream__10CStreamingFi
   .L002C36F0:
     /* 1C3870 002C36F0 D000A28F */  lw         $v0, 0xD0($sp)
     /* 1C3874 002C36F4 01000524 */  addiu      $a1, $zero, 0x1
-    /* 1C3878 002C36F8 FC0B0B0C */  jal        func_002C2FF0
+    /* 1C3878 002C36F8 FC0B0B0C */  jal        GetNextFileOnCd__10CStreamingFib
     /* 1C387C 002C36FC 21205400 */   addu      $a0, $v0, $s4
     /* 1C3880 002C3700 2D984000 */  daddu      $s3, $v0, $zero
     /* 1C3884 002C3704 FFFF0324 */  addiu      $v1, $zero, -0x1

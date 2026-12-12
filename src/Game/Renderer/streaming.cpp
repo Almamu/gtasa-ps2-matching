@@ -1212,53 +1212,60 @@ bool CStreaming::ConvertBufferToObject(char *pBuffer, int32 index, int32 ch)
 
 bool CStreaming::FinishLoadingLargeFile(char *pBuffer, int32 index)
 {
+    // The large-file state is set on successful startup for a supported resource (0x002C2378).
+    bool loaded;
     RwMemory memInfo;
-    bool fail = false, rt;  // fail is unused (libGTASA's DWARF: const 0)
     CBaseModelInfo *pModelInfo;
 
-    if (ms_aInfoForModel[index].GetStatus() != STRINFO_LOADING_LARGEFILE)
+    CStreamingInfo *pInfo = &ms_aInfoForModel[index];
+    if (pInfo->GetStatus() != STRINFO_LOADING_LARGEFILE)
     {
         if (index < RESOURCE_ID_TXD)
             CModelInfo::GetModelInfo(index)->RemoveRef();
         return false;
     }
 
+    memInfo.length = pInfo->GetCdSize() * CDSTREAM_SECTOR_SIZE;
     memInfo.start = (RwUInt8 *)pBuffer;
-    memInfo.length = ms_aInfoForModel[index].GetCdSize() * CDSTREAM_SECTOR_SIZE;
 
     RwStream *pStream = _rwStreamInitialize(&gStreamingStream, FALSE, rwSTREAMMEMORY, rwSTREAMREAD, &memInfo);
 
     if (index < RESOURCE_ID_TXD)
     {
         pModelInfo = CModelInfo::GetModelInfo(index);
+        CMemoryMgr::PushMemId(8);
         CTxdStore::SetCurrentTxd(pModelInfo->GetTexDictionary());
-        rt = CFileLoader::FinishLoadClumpFile(pStream, index);
-        if (rt)
-            rt = AddToLoadedVehiclesList(index);
+        loaded = CFileLoader::FinishLoadClumpFile(pStream, index);
+        if (loaded)
+            loaded = AddToLoadedVehiclesList(index);
+        CMemoryMgr::PopMemId();
         pModelInfo->RemoveRef();
         CTxdStore::RemoveRefWithoutDelete(pModelInfo->GetTexDictionary());
         if (pModelInfo->GetAnimFileIndex() != -1)
             CAnimManager::RemoveAnimBlockRefWithoutDelete(pModelInfo->GetAnimFileIndex());
     }
-    else if (index < RESOURCE_ID_COL)
+    else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
     {
         CTxdStore::AddRef(index - RESOURCE_ID_TXD);
-        rt = CTxdStore::FinishLoadTxd(index - RESOURCE_ID_TXD, pStream);
+        CMemoryMgr::PushMemId(11);
+        loaded = CTxdStore::FinishLoadTxd(index - RESOURCE_ID_TXD, pStream);
+        CMemoryMgr::PopMemId();
         CTxdStore::RemoveRefWithoutDelete(index - RESOURCE_ID_TXD);
     }
 
     RwStreamClose(pStream, &memInfo);
 
     ms_aInfoForModel[index].SetStatus(STRINFO_LOADED);
-    ms_memoryUsed += ms_aInfoForModel[index].GetCdSize() * CDSTREAM_SECTOR_SIZE;
 
-    if (!rt)
+    if (loaded == false)
     {
         RemoveModel(index);
         RequestModel(index, ms_aInfoForModel[index].GetFlags());
+        ms_memoryUsed = StreamingMemoryUsed();
         return false;
     }
 
+    ms_memoryUsed = StreamingMemoryUsed();
     return true;
 }
 
@@ -1365,12 +1372,12 @@ int32 CStreaming::GetNextFileOnCd(int32 cdPosn, bool bUsePriority)
         if (index < RESOURCE_ID_TXD)
         {
             CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(index);
-            int32 txd = pModelInfo->GetTexDictionary();
-            int32 status = ms_aInfoForModel[txd + RESOURCE_ID_TXD].GetStatus();
+            int32 txd = pModelInfo->GetTexDictionary() + RESOURCE_ID_TXD;
+            int32 status = ms_aInfoForModel[txd].GetStatus();
             if (status != STRINFO_LOADED && status != STRINFO_LOADING)
             {
                 pRequest = pNextRequest;
-                RequestModel(txd + RESOURCE_ID_TXD, ms_aInfoForModel[index].GetFlags());
+                RequestModel(txd, ms_aInfoForModel[index].GetFlags());
                 continue;
             }
             int32 animIndex = pModelInfo->GetAnimFileIndex();
@@ -1386,7 +1393,7 @@ int32 CStreaming::GetNextFileOnCd(int32 cdPosn, bool bUsePriority)
                 }
             }
         }
-        else if (index < RESOURCE_ID_COL)
+        else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
         {
             int32 parentTxd = CTxdStore::GetParentTxdSlot(index - RESOURCE_ID_TXD);
             if (parentTxd != -1)

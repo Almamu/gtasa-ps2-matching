@@ -38,7 +38,7 @@ glabel func_002C1F10
     /* 1C20F4 002C1F74 02150200 */  srl        $v0, $v0, 20
     /* 1C20F8 002C1F78 A800B6AF */  sw         $s6, 0xA8($sp)
     /* 1C20FC 002C1F7C C0AA0200 */  sll        $s5, $v0, 11
-    /* 1C2100 002C1F80 2CDE0C0C */  jal        func_003378B0
+    /* 1C2100 002C1F80 2CDE0C0C */  jal        _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv
     /* 1C2104 002C1F84 AC00B5AF */   sw        $s5, 0xAC($sp)
     /* 1C2108 002C1F88 E83A812A */  slti       $at, $s4, 0x3AE8
     /* 1C210C 002C1F8C B4002010 */  beqz       $at, .L002C2260
@@ -127,7 +127,7 @@ glabel func_002C1F10
     /* 1C2244 002C20C4 B0EA8424 */  addiu      $a0, $a0, %lo(D_007FEAB0)
     /* 1C2248 002C20C8 03000624 */  addiu      $a2, $zero, 0x3
     /* 1C224C 002C20CC 01000724 */  addiu      $a3, $zero, 0x1
-    /* 1C2250 002C20D0 2CDE0C0C */  jal        func_003378B0
+    /* 1C2250 002C20D0 2CDE0C0C */  jal        _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv
     /* 1C2254 002C20D4 A800A827 */   addiu     $t0, $sp, 0xA8
     /* 1C2258 002C20D8 2D204000 */  daddu      $a0, $v0, $zero
     /* 1C225C 002C20DC 541D0F0C */  jal        LoadAtomicFile__11CFileLoaderFP8RwStreamUi

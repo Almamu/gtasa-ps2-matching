@@ -34,7 +34,7 @@ glabel RwStreamOpen
     /* 238204 00338084 2D384002 */  daddu      $a3, $s2, $zero
     /* 238208 00338088 2D400002 */  daddu      $t0, $s0, $zero
     /* 23820C 0033808C 2D206002 */  daddu      $a0, $s3, $zero
-    /* 238210 00338090 2CDE0C0C */  jal        func_003378B0
+    /* 238210 00338090 2CDE0C0C */  jal        _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv
     /* 238214 00338094 01000524 */   addiu     $a1, $zero, 0x1
     /* 238218 00338098 09004014 */  bnez       $v0, .L003380C0
     /* 23821C 0033809C 2D106002 */   daddu     $v0, $s3, $zero

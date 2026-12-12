@@ -20,6 +20,7 @@ matched:
 - DisableCopBikes__10CStreamingFb
 - EmptyStreamingFunction0__Fv
 - FindMIPedSlotForInterior__10CStreamingFi
+- FinishLoadingLargeFile__10CStreamingFPci
 - FlushChannels__10CStreamingFv
 - FlushRequestList__10CStreamingFv
 - ForceLayerToRead__10CStreamingFi
@@ -32,6 +33,7 @@ matched:
 - GetDefaultFireEngineModel__10CStreamingFv
 - GetDefaultFiremanModel__10CStreamingFv
 - GetDefaultMedicModel__10CStreamingFv
+- GetNextFileOnCd__10CStreamingFib
 - GetTexDictionary__14CBaseModelInfoFv
 - HasSpecialCharLoaded__10CStreamingFi
 - HasVehicleUpgradeLoaded__10CStreamingFi
@@ -133,6 +135,7 @@ constants:
   gGta3ImageIndex: 0x0066BF60
   gGtaIntImageIndex: 0x0066BF64
   gMedicList: 0x005FF210
+  gStreamingStream: 0x007FEAB0
   gTimeBeforeChangeVehicles: 0x0066BF70
   gbForceLayerRead: 0x0066BF74
   pCurrentRenderLink: 0x0066BF84
