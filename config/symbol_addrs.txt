@@ -11,6 +11,9 @@ _start = 0x00100008; // type:func
 main = 0x00245710; // type:func
 exit = 0x0054BAD0; // type:func
 
+// The cover check at 0x0040DDBC calls this helper.
+DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; // type:func
+
 _fbss = 0x0066B280;
 _end = 0x008A5200; // absolute:True
 _args = 0x0066CEC0;
@@ -146,6 +149,11 @@ __vt__25CEventDontJoinPlayerGroup = 0x0065BE10;
 __vt__19CEventNewGangMember = 0x0065BE60;
 __vt__35CEventLeaderQuitEnteringCarAsDriver = 0x00660390;
 
+// The water-creature initializer creates and positions its object before adding it to the world.
+Init__15WaterCreature_cFiP7CVectorP15WaterCreature_cff = 0x003B69C0; // type:func
+// The water-creature update moves the object and refreshes its world membership.
+Update__15WaterCreature_cFf = 0x003B6F40; // type:func
+
 // CAnimBlendAssociation::Init's static-association overload (its code is found there alone; the generated name was
 // the reference overload's)
 Init__21CAnimBlendAssociationFR27CAnimBlendStaticAssociation = 0x0010A790;
@@ -217,6 +225,9 @@ ProcessSuspension__13CMonsterTruckFv = 0x003C97D0; // type:func
 
 // invented name (AudioEngine.cpp): three instructions, too short to find unnamed
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
+// The CText constructor used by the static initializer for TheText at 0x006586E0.
+__ct__5CTextFv = 0x0018F000; // type:func
+
 // The audio-zone array initializer uses this constructor at 0x0065B3D4.
 __ct__12CAudioSphereFv = 0x00582320; // type:func
 // The integer overload forwards its wave parameters to CalculateWavesOnlyForCoordinate.
@@ -281,8 +292,22 @@ Init__10CSkidmarksFv = 0x002CFF30; // type:func
 // split from fBikeSteerSquared (0x66C1F8): another file's .sbss, which CBike::ProcessControlInputs' unit doesn't place
 D_0066C1FC = 0x0066C1FC;
 
+// CWaterCannons::UpdateOne, which inlines the stream input update in both paths.
+UpdateOne__13CWaterCannonsFUiP7CVectorP7CVector = 0x00303250; // type:func
+
 OpenFile__FPCcPCc = 0x003D6D00; // type:func
 CloseFile__Fi = 0x003D6D20; // type:func
+
+// RenderWare shutdown and its retail cleanup callees.
+ShutdownRenderWare__5CGameFv = 0x00242AB0; // type:func
+Shutdown__5CFontFv = 0x002A5950; // type:func
+DestroyDebugFont__Fv = 0x00110490; // type:func
+RpWorldRemoveCamera = 0x0038B268; // type:func
+RpWorldDestroy = 0x00388E80; // type:func
+
+// The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
+FinalShutdown__5CGameFv = 0x00242B60; // type:func
+Shutdown__9CTxdStoreFv = 0x00300E30; // type:func
 
 // CPedStats::Shutdown, called at 0x00242B70.
 Shutdown__9CPedStatsFv = 0x001A00E0; // type:func
@@ -293,5 +318,5 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
 
-// The CText constructor used by the static initializer for TheText at 0x006586E0.
-__ct__5CTextFv = 0x0018F000; // type:func
+// The camera's roof query, called at 0x00222BD0.
+FindRoofZFor3DCoord__6CWorldFfffPb = 0x00286EC0; // type:func

@@ -10,6 +10,7 @@ matched:
 - FindCriminalRatingString__6CStatsFv
 - FindMaxNumberOfGroupMembers__6CStatsFv
 - FindMostFavoriteRadioStation__6CStatsFv
+- GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
 - GetFullFavoriteRadioStationList__6CStatsFv
 - GetPercentageProgress__6CStatsFv
 - GetStatValue__6CStatsFUs
@@ -101,6 +102,35 @@ constants:
   FindCriminalRatingString__6CStatsFv+0x7d4: 0x00667148
   FindCriminalRatingString__6CStatsFv+0x828: 0x00667150
   FindCriminalRatingString__6CStatsFv+0x83c: 0x00667158
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x10: 0x0064D940
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x90: 0x00667370
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0xb8: 0x00667374
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0xbc: 0x0066737C
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0xc0: 0x00667380
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x140: 0x00667388
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x14c: 0x00667384
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x150: 0x00663308
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x194: 0x0066738C
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x1a0: 0x00667390
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x204: 0x00667394
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x22c: 0x00667398
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x274: 0x0066739C
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x29c: 0x006673A0
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x2cc: 0x006673A4
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x2d4: 0x006673A8
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x334: 0x006673AC
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x33c: 0x006673B0
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x3b4: 0x006673B4
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x3e4: 0x006673B8
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x424: 0x00667378
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x470: 0x006673BC
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x4ac: 0x006673C0
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x4e8: 0x006673C4
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x508: 0x006673C8
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x514: 0x006673CC
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x56c: 0x006673D0
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x578: 0x006673D4
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0x598: 0x006673D8
   LoadActionReactionStats__6CStatsFv+0x4: 0x00667360
   LoadActionReactionStats__6CStatsFv+0x1c: 0x005FF930
   LoadActionReactionStats__6CStatsFv+0x20: 0x00667364
@@ -116,12 +146,12 @@ constants:
   UpdateRespectStat__6CStatsFUc+0x24: 0x00667368
   UpdateRespectStat__6CStatsFUc+0x30: 0x006639B0
   UpdateRespectStat__6CStatsFUc+0x70: 0x00663A1C
-  UpdateRespectStat__6CStatsFUc+0xb0: 0x00663308
   UpdateRespectStat__6CStatsFUc+0xf0: 0x006639E8
   UpdateSexAppealStat__6CStatsFv+0x54: 0x0066C040
   UpdateStatsWhenCycling__6CStatsFbP4CBmx+0x230: 0x0066398C
   UpdateStatsWhenCycling__6CStatsFbP4CBmx+0x268: 0x00663854
 shared:
+  GetFatAndMuscleModifier__6CStatsF17eStatModAbilities+0xcc: 0x00663304
   UpdateRespectStat__6CStatsFUc+0x78: 0x00663504
   UpdateRespectStat__6CStatsFUc+0x80: 0x00663798
   UpdateSexAppealStat__6CStatsFv+0x20c: 0x00663848
