@@ -69,8 +69,6 @@ static RwUInt8 *ImageGetScratchMem(RwInt32 size);
 
 static RwChar *ImageDetermineExtender(RwChar *pathname, void *data);
 
-static RwBool ImageStraightCopy(RwImage *ipDestin, const RwImage *ipSource);
-
 static RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource);
 
 /* Original bug, as in Android: the image formats' free list takes the images' block size */
@@ -838,32 +836,6 @@ RwImage *RwImageReadMaskedImage(const RwChar *imageName, const RwChar *maskName)
     return image;
 }
 
-static RwBool ImageStraightCopy(RwImage *ipDestin, const RwImage *ipSource)
-{
-    RwInt32 i;
-    RwInt32 nSpanLength;
-    const RwUInt8 *cpSrc;
-    RwUInt8 *cpDst;
-
-    /* PC tests and sizes the palette by the source's depth, where Android takes the destination's */
-    if (ipDestin->palette && ipSource->palette && (ipSource->depth <= 8))
-    {
-        memcpy(ipDestin->palette, ipSource->palette, (1 << ipSource->depth) * sizeof(RwRGBA));
-    }
-
-    nSpanLength = ((ipDestin->depth + 7) >> 3) * ipDestin->width;
-    cpSrc = ipSource->cpPixels;
-    cpDst = ipDestin->cpPixels;
-    for (i = 0; i < ipDestin->height; i++)
-    {
-        memcpy(cpDst, cpSrc, nSpanLength);
-        cpDst += ipDestin->stride;
-        cpSrc += ipSource->stride;
-    }
-
-    return TRUE;
-}
-
 static RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource)
 {
     RwBool result = FALSE;
@@ -922,31 +894,6 @@ static RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource)
     }
 
     return TRUE;
-}
-
-RwImage *RwImageCopy(RwImage *destImage, const RwImage *sourceImage)
-{
-    /* PC tests ImageStraightCopy's result too (RwImageApplyMask's call of it, not inlined, is tested), where Android
-       ignores it */
-    if (destImage->depth == sourceImage->depth)
-    {
-        if (!ImageStraightCopy(destImage, sourceImage))
-        {
-            destImage = NULL;
-        }
-    }
-    else
-    {
-        if (!ImageConvertDepth(destImage, sourceImage))
-        {
-            destImage = NULL;
-        }
-    }
-
-    destImage->flags &= ~rwIMAGEGAMMACORRECTED;
-    destImage->flags |= sourceImage->flags & rwIMAGEGAMMACORRECTED;
-
-    return destImage;
 }
 
 RwImage *RwImageStreamRead(RwStream *stream)

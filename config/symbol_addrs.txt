@@ -76,6 +76,7 @@ RwImageReadMaskedImage = 0x00341280; // type:func
 RwImageCreateResample = 0x00343E88; // type:func
 RwImageAllocatePixels = 0x00341DA0; // type:func
 RwImageCopy = 0x00341F00; // type:func
+ImageConvertDepth = 0x00341440; // type:func
 RwImageResample = 0x00343B40; // type:func
 
 // RenderWare geometry API.
