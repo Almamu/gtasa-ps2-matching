@@ -122,6 +122,8 @@ void CRenderer::Shutdown()
 {
 }
 
+extern "C" void SyncDCache(void *start, void *end);
+
 void CRenderer::ConstructRenderList()
 {
     Int32 TunnelAttrFlags = CCullZones::FindTunnelAttributesForCoors(TheCamera.GetPosition());
@@ -149,15 +151,18 @@ void CRenderer::ConstructRenderList()
             if (ratio > 1.0f)
                 ratio = 1.0f;
 
-            ms_lowLodDistScale = ratio * (gfLowLodScaleMax - 1.0f) + 1.0f;
+            ms_lowLodDistScale = 1.0f + (gfLowLodScaleMax - 1.0f) * ratio;
         }
     }
 
-    ms_lowLodDistScale = CTimeCycle::GetLODMultiplier() * ms_lowLodDistScale;
+    ms_lowLodDistScale *= CTimeCycle::GetLODMultiplier();
 
     CMirrors::BeforeConstructRenderList();
 
     COcclusion::ProcessBeforeRendering();
+
+    SyncDCache(ms_aVisibleEntityPtrs, ms_aVisibleEntityPtrs + MAX_VISIBLE_ENTITY_PTRS);
+    SyncDCache(ms_aInVisibleEntityPtrs, ms_aInVisibleEntityPtrs + MAX_INVISIBLE_ENTITY_PTRS);
 
     ms_nNoOfVisibleEntities = 0;
     ms_nNoOfVisibleLods = 0;

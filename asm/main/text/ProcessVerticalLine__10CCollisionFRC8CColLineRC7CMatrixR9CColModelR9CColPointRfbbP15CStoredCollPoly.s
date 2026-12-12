@@ -40,7 +40,7 @@ glabel ProcessVerticalLine__10CCollisionFRC8CColLineRC7CMatrixR9CColModelR9CColP
     /* 22F18 00122D98 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 22F1C 00122D9C 02000524 */  addiu      $a1, $zero, 0x2
     /* 22F20 00122DA0 2001A627 */  addiu      $a2, $sp, 0x120
-    /* 22F24 00122DA4 508A0C0C */  jal        func_00322940
+    /* 22F24 00122DA4 508A0C0C */  jal        TransformPoints__FP9CVuVectoriRC7CMatrixPCvi
     /* 22F28 00122DA8 10000824 */   addiu     $t0, $zero, 0x10
     /* 22F2C 00122DAC 000067C6 */  lwc1       $f7, 0x0($s3)
     /* 22F30 00122DB0 803F023C */  lui        $v0, (0x3F800000 >> 16)

@@ -417,7 +417,7 @@ glabel Render__9CPlantMgrFv
     /* 389BCC 00489A4C FF006830 */  andi       $t0, $v1, 0xFF
     /* 389BD0 00489A50 B900A593 */  lbu        $a1, 0xB9($sp)
     /* 389BD4 00489A54 BA00A393 */  lbu        $v1, 0xBA($sp)
-    /* 389BD8 00489A58 34138693 */  lbu        $a2, %gp_rel(D_0066C524)($gp)
+    /* 389BD8 00489A58 34138693 */  lbu        $a2, %gp_rel(m_AmbientColor__9CPlantMgr)($gp)
     /* 389BDC 00489A5C 35138493 */  lbu        $a0, %gp_rel(D_0066C525)($gp)
     /* 389BE0 00489A60 36138293 */  lbu        $v0, %gp_rel(D_0066C526)($gp)
     /* 389BE4 00489A64 1838E800 */  mult       $a3, $a3, $t0

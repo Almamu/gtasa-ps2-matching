@@ -2158,12 +2158,12 @@ glabel func_00527550
     /* 429570 005293F0 C80042A2 */  sb         $v0, 0xC8($s2)
     /* 429574 005293F4 7C0482A3 */  sb         $v0, %gp_rel(bMiniGameInProgress__11CTheScripts)($gp)
     /* 429578 005293F8 05000010 */  b          .L00529410
-    /* 42957C 005293FC 800480A3 */   sb        $zero, %gp_rel(D_0066B670)($gp)
+    /* 42957C 005293FC 800480A3 */   sb        $zero, %gp_rel(bDisplayNonMiniGameHelpMessages__11CTheScripts)($gp)
   .L00529400:
     /* 429580 00529400 C80040A2 */  sb         $zero, 0xC8($s2)
     /* 429584 00529404 01000224 */  addiu      $v0, $zero, 0x1
     /* 429588 00529408 7C0480A3 */  sb         $zero, %gp_rel(bMiniGameInProgress__11CTheScripts)($gp)
-    /* 42958C 0052940C 800482A3 */  sb         $v0, %gp_rel(D_0066B670)($gp)
+    /* 42958C 0052940C 800482A3 */  sb         $v0, %gp_rel(bDisplayNonMiniGameHelpMessages__11CTheScripts)($gp)
   .L00529410:
     /* 429590 00529410 F9000010 */  b          .L005297F8
     /* 429594 00529414 2D100000 */   daddu     $v0, $zero, $zero

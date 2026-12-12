@@ -109,8 +109,9 @@ PS2SpriteCorners *PS2SpriteBuffer::ReserveCorners(RwInt32 requested)
 }
 
 extern PS2SpriteBuffer gPS2SpriteBuffer;
-// InitPS2SpriteBuffer saves the screen depth for overlay sprites at 0x3C4EB0.
+// The PS2 sprite buffer caches the near and far screen depths at 0x003C4EB0.
 extern RwReal D_0066C480;
+extern RwReal D_0066C47C;
 extern "C" float sinf(float angle);
 extern "C" float cosf(float angle);
 
@@ -165,12 +166,12 @@ void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const RwTexCoo
     gPS2SpriteBuffer.Commit(mode, 1);
 }
 
-void PS2Sprite2dRender(PS2SpriteVertex *sprites, RwInt32 count, RwMatrix *matrix, RwBool alternate);
+RwBool PS2Sprite2dRender(PS2SpriteVertex *sprites, RwInt32 count, RwMatrix *matrix, RwBool alternate);
 RwBool PS2SpriteRender(PS2SpriteVertex *sprites, RwUInt32 count, RwMatrix *matrix);
-void PS2SpriteQuadsRender(PS2SpriteQuad *quads, RwInt32 count, RwMatrix *matrix, RwBool fog);
+RwBool PS2SpriteQuadsRender(PS2SpriteQuad *quads, RwInt32 count, RwMatrix *matrix, RwBool fog);
 RwBool PS2SpriteCornersRender(PS2SpriteCorners *corners, RwUInt32 count, RwMatrix *matrix, RwBool alternate);
-void PS2SpriteQuadsAlternateRender(PS2SpriteQuad *quads, RwInt32 count, RwMatrix *matrix);
-void PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
+RwBool PS2SpriteQuadsAlternateRender(PS2SpriteCorners *corners, RwInt32 count, RwMatrix *matrix);
+RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
 RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
 
 RwInt32 PS2SpriteBuffer::Flush()
@@ -199,7 +200,7 @@ RwInt32 PS2SpriteBuffer::Flush()
             PS2SpriteCornersRender(corners, flushed, NULL, FALSE);
             break;
         case 6:
-            PS2SpriteQuadsAlternateRender(quads, flushed, NULL);
+            PS2SpriteQuadsAlternateRender(corners, flushed, NULL);
             break;
         case 7:
             PS2SpriteCornersRender(corners, flushed, NULL, TRUE);
@@ -214,6 +215,17 @@ RwInt32 PS2SpriteBuffer::Flush()
         count = 0;
     }
     return flushed;
+}
+
+void FlushPS2SpriteBuffer()
+{
+    gPS2SpriteBuffer.Flush();
+}
+
+void InitPS2SpriteBuffer()
+{
+    D_0066C480 = RwIm2DGetNearScreenZ();
+    D_0066C47C = RwIm2DGetFarScreenZ();
 }
 
 // These five submitter names are inferred from the data written to the sprite buffer.
@@ -259,6 +271,14 @@ void AddPS2SpriteRotated(const RwV3d &position, RwReal halfWidth, RwReal halfHei
     pVertex->sine = sinf(angle);
     pVertex->cosine = cosf(angle);
     gPS2SpriteBuffer.Commit(mode, 1);
+}
+
+// Name inferred from the fog and corona submissions at 0x002A4BE0 and 0x00297818.
+void RenderPS2BufferedRotatedSprite(const RwV3d &position, RwReal halfWidth, RwReal halfHeight, RwReal angle,
+                                   RwUInt8 red, RwUInt8 green, RwUInt8 blue, RwUInt16 intensity, RwUInt8 alpha,
+                                   RwBool alternate)
+{
+    AddPS2SpriteRotated(position, halfWidth, halfHeight, angle, red, green, blue, intensity, alpha, alternate);
 }
 
 void AddPS2ScreenSprite(RwReal x, RwReal y, RwReal halfWidth, RwReal halfHeight, const RwRGBA &colour,

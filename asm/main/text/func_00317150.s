@@ -386,7 +386,7 @@ glabel func_00317150
   .L003176D8:
     /* 217858 003176D8 1001A5DF */  ld         $a1, 0x110($sp)
     /* 21785C 003176DC 2801A427 */  addiu      $a0, $sp, 0x128
-    /* 217860 003176E0 E44F0A0C */  jal        func_00293F90
+    /* 217860 003176E0 E44F0A0C */  jal        DoesPointLieWithinZoneWithGivenName__9CTheZonesFPC7CVectorUx9eZoneType
     /* 217864 003176E4 2D300000 */   daddu     $a2, $zero, $zero
     /* 217868 003176E8 03004010 */  beqz       $v0, .L003176F8
     /* 21786C 003176EC 00000000 */   nop

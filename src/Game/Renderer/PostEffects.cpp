@@ -300,15 +300,19 @@ void CPostEffects::SetupBackBufferVertex()
 
 void CPostEffects::Initialise()
 {
-    SetupBackBufferVertex();
-    // 32 bits a pixel: each of the 4 bytes gets its own random value
+    HeatHazeFXInit();
+    ImmediateModeFilterStuffInitialize();
     m_pGrainRaster = RwRasterCreate(GRAIN_RASTER_SIZE, GRAIN_RASTER_SIZE, GRAIN_RASTER_DEPTH,
-                                    rwRASTERTYPETEXTURE | rwRASTERFORMAT8888);
+                                   rwRASTERTYPETEXTURE | rwRASTERFORMAT8888);
     if (m_pGrainRaster)
     {
+        const RwInt64 pixelCount = static_cast<RwInt64>(GRAIN_RASTER_SIZE) * GRAIN_RASTER_SIZE;
+        Int32 i;
         RwUInt8 *pPixels = RwRasterLock(m_pGrainRaster, 0, rwRASTERLOCKWRITE);
-        for (Int32 i = 0; i < GRAIN_RASTER_SIZE * GRAIN_RASTER_SIZE * GRAIN_PIXEL_BYTES; i += GRAIN_PIXEL_BYTES)
-            pPixels[i] = pPixels[i + 1] = pPixels[i + 2] = pPixels[i + 3] = rand();
+        for (i = 0; i < pixelCount; i++, pPixels += GRAIN_PIXEL_BYTES)
+        {
+            pPixels[0] = pPixels[1] = pPixels[2] = pPixels[3] = rand();
+        }
         RwRasterUnlock(m_pGrainRaster);
     }
 }
@@ -327,45 +331,45 @@ void CPostEffects::DoScreenModeDependentInitializations()
     HeatHazeFXInit();
 }
 
-// ms_imf.quad's corners are its subscripts (a strip of 4 vertices); the colours are full or grey channels
+RwRaster *GetGalleryRaster();
+
+// The immediate-mode filter uses a full-screen triangle and a separate quad.
 void CPostEffects::ImmediateModeFilterStuffInitialize()
 {
     RwUInt8 r, g, b, a;
 
-    ms_imf.screenZ = RwIm2DGetNearScreenZ();
-    ms_imf.recipCameraZ = 1.0f / RwCameraGetNearClipPlane(Scene.camera);
     ms_imf.uMinTri = 0.0f;
-    ms_imf.uMaxTri = 2.0f;
     ms_imf.vMinTri = 0.0f;
+    ms_imf.screenZ = 3276.0f;
+    ms_imf.recipCameraZ = 1.0f / 6.0f;
+    ms_imf.uMaxTri = 2.0f;
     ms_imf.vMaxTri = 2.0f;
-    ms_imf.pRasterDrawBuffer = pRasterFrontBuffer;
+    ms_imf.pRasterDrawBuffer = GetGalleryRaster();
     ms_imf.sizeDrawBufferX = RwRasterGetWidth(ms_imf.pRasterDrawBuffer);
     ms_imf.sizeDrawBufferY = RwRasterGetHeight(ms_imf.pRasterDrawBuffer);
 
     RwReal fScreenSizeX = (RwReal)ms_imf.sizeDrawBufferX;
     RwReal fScreenSizeY = (RwReal)ms_imf.sizeDrawBufferY;
-    Int32 iScreenSizeX;
-    Int32 iScreenSizeY;
 
     RwIm2DVertexSetScreenX(&ms_imf.triangle[0], 0.0f);
     RwIm2DVertexSetScreenY(&ms_imf.triangle[0], 0.0f);
     RwIm2DVertexSetScreenZ(&ms_imf.triangle[0], ms_imf.screenZ);
-    RwIm2DVertexSetU(&ms_imf.triangle[0], 0.0f, ms_imf.recipCameraZ);
-    RwIm2DVertexSetV(&ms_imf.triangle[0], 0.0f, ms_imf.recipCameraZ);
+    RwIm2DVertexSetU(&ms_imf.triangle[0], ms_imf.uMinTri, ms_imf.recipCameraZ);
+    RwIm2DVertexSetV(&ms_imf.triangle[0], ms_imf.vMinTri, ms_imf.recipCameraZ);
     RwIm2DVertexSetRecipCameraZ(&ms_imf.triangle[0], ms_imf.recipCameraZ);
 
     RwIm2DVertexSetScreenX(&ms_imf.triangle[1], 2.0f * fScreenSizeX);
     RwIm2DVertexSetScreenY(&ms_imf.triangle[1], 0.0f);
     RwIm2DVertexSetScreenZ(&ms_imf.triangle[1], ms_imf.screenZ);
-    RwIm2DVertexSetU(&ms_imf.triangle[1], 2.0f, ms_imf.recipCameraZ);
-    RwIm2DVertexSetV(&ms_imf.triangle[1], 0.0f, ms_imf.recipCameraZ);
+    RwIm2DVertexSetU(&ms_imf.triangle[1], ms_imf.uMaxTri, ms_imf.recipCameraZ);
+    RwIm2DVertexSetV(&ms_imf.triangle[1], ms_imf.vMinTri, ms_imf.recipCameraZ);
     RwIm2DVertexSetRecipCameraZ(&ms_imf.triangle[1], ms_imf.recipCameraZ);
 
     RwIm2DVertexSetScreenX(&ms_imf.triangle[2], 0.0f);
     RwIm2DVertexSetScreenY(&ms_imf.triangle[2], 2.0f * fScreenSizeY);
     RwIm2DVertexSetScreenZ(&ms_imf.triangle[2], ms_imf.screenZ);
-    RwIm2DVertexSetU(&ms_imf.triangle[2], 0.0f, ms_imf.recipCameraZ);
-    RwIm2DVertexSetV(&ms_imf.triangle[2], 2.0f, ms_imf.recipCameraZ);
+    RwIm2DVertexSetU(&ms_imf.triangle[2], ms_imf.uMinTri, ms_imf.recipCameraZ);
+    RwIm2DVertexSetV(&ms_imf.triangle[2], ms_imf.vMaxTri, ms_imf.recipCameraZ);
     RwIm2DVertexSetRecipCameraZ(&ms_imf.triangle[2], ms_imf.recipCameraZ);
 
     r = 0;
@@ -384,7 +388,7 @@ void CPostEffects::ImmediateModeFilterStuffInitialize()
     RwIm2DVertexSetScreenX(&ms_imf.quad[1], 0.0f);
     RwIm2DVertexSetScreenY(&ms_imf.quad[1], 0.0f);
     RwIm2DVertexSetScreenZ(&ms_imf.quad[1], ms_imf.screenZ);
-    RwIm2DVertexSetU(&ms_imf.quad[1], 0.0f, ms_imf.recipCameraZ);
+    RwIm2DVertexSetU(&ms_imf.quad[1], 1.0f, ms_imf.recipCameraZ);
     RwIm2DVertexSetV(&ms_imf.quad[1], 0.0f, ms_imf.recipCameraZ);
     RwIm2DVertexSetRecipCameraZ(&ms_imf.quad[1], ms_imf.recipCameraZ);
     RwIm2DVertexSetIntRGBA(&ms_imf.quad[1], r, g, b, a);
@@ -393,36 +397,21 @@ void CPostEffects::ImmediateModeFilterStuffInitialize()
     RwIm2DVertexSetScreenY(&ms_imf.quad[2], 0.0f);
     RwIm2DVertexSetScreenZ(&ms_imf.quad[2], ms_imf.screenZ);
     RwIm2DVertexSetU(&ms_imf.quad[2], 0.0f, ms_imf.recipCameraZ);
-    RwIm2DVertexSetV(&ms_imf.quad[2], 0.0f, ms_imf.recipCameraZ);
+    RwIm2DVertexSetV(&ms_imf.quad[2], 1.0f, ms_imf.recipCameraZ);
     RwIm2DVertexSetRecipCameraZ(&ms_imf.quad[2], ms_imf.recipCameraZ);
     RwIm2DVertexSetIntRGBA(&ms_imf.quad[2], r, g, b, a);
 
     RwIm2DVertexSetScreenX(&ms_imf.quad[3], 0.0f);
     RwIm2DVertexSetScreenY(&ms_imf.quad[3], 0.0f);
     RwIm2DVertexSetScreenZ(&ms_imf.quad[3], ms_imf.screenZ);
-    RwIm2DVertexSetU(&ms_imf.quad[3], 0.0f, ms_imf.recipCameraZ);
-    RwIm2DVertexSetV(&ms_imf.quad[3], 0.0f, ms_imf.recipCameraZ);
+    RwIm2DVertexSetU(&ms_imf.quad[3], 1.0f, ms_imf.recipCameraZ);
+    RwIm2DVertexSetV(&ms_imf.quad[3], 1.0f, ms_imf.recipCameraZ);
     RwIm2DVertexSetRecipCameraZ(&ms_imf.quad[3], ms_imf.recipCameraZ);
     RwIm2DVertexSetIntRGBA(&ms_imf.quad[3], r, g, b, a);
 
     DrawQuadSetDefaultUVs();
-
-    RwRaster *pRaster = RwCameraGetRaster(Scene.camera);
-    iScreenSizeX = RwRasterGetWidth(pRaster);
-    iScreenSizeY = RwRasterGetHeight(pRaster);
-    RwInt32 logWidth, logHeight;
-    RwInt32 w;
-    RwInt32 h;
-    logWidth = (RwUInt32)(log((float)iScreenSizeX) / log(2.0f));
-    logHeight = (RwUInt32)(log((float)iScreenSizeY) / log(2.0f));
-    w = (RwUInt32)pow(2.0f, (float)(logWidth + 1));
-    h = (RwUInt32)pow(2.0f, (float)(logHeight + 1));
-
-    ms_imf.fFrontBufferU1 = 0.0f;
-    ms_imf.fFrontBufferV1 = 0.0f;
-    ms_imf.fFrontBufferU2 = (float)RsGlobal.screenWidth / (float)w;
-    ms_imf.fFrontBufferV2 = (float)RsGlobal.screenHeight / (float)h;
 }
+
 
 void CPostEffects::ImmediateModeRenderStatesStore()
 {

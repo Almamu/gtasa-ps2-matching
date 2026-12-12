@@ -496,6 +496,8 @@ Bool8 CTheZones::DoesPointLieWithinZoneWithGivenName(const CVector *pPoint, UInt
             }
         }
         break;
+    case ZONE_LOCAL_NAVIGATION:
+        break;
     case ZONE_INFORMATION:
         for (FindIndex = 0; FindIndex < TotalNumberOfNavigationZones; FindIndex++)
         {
@@ -506,6 +508,8 @@ Bool8 CTheZones::DoesPointLieWithinZoneWithGivenName(const CVector *pPoint, UInt
                     return true;
             }
         }
+        break;
+    case ZONE_MAP:
         break;
     }
 

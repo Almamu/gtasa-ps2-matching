@@ -3,4 +3,5 @@
 
 #include <rwcore.h>
 
+void GameInit();
 RwBool Initialise3D(void *param);

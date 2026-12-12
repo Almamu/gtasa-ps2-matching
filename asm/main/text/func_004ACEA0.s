@@ -16,7 +16,7 @@ glabel func_004ACEA0
     /* 3AD028 004ACEA8 2000B27F */  sq         $s2, 0x20($sp)
     /* 3AD02C 004ACEAC 1000B17F */  sq         $s1, 0x10($sp)
     /* 3AD030 004ACEB0 2D908000 */  daddu      $s2, $a0, $zero
-    /* 3AD034 004ACEB4 70B3120C */  jal        func_004ACDC0
+    /* 3AD034 004ACEB4 70B3120C */  jal        PS2SpriteQuadsWritePacket__Fv
     /* 3AD038 004ACEB8 0000B07F */   sq        $s0, 0x0($sp)
     /* 3AD03C 004ACEBC 80000324 */  addiu      $v1, $zero, 0x80
     /* 3AD040 004ACEC0 FE000224 */  addiu      $v0, $zero, 0xFE

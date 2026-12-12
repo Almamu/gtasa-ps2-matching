@@ -13,12 +13,16 @@ matched:
 - LoadGameIopModules__Fv
 - LoadIopModules__Fv
 - LoadingScreen__FPCcPCcPCc
+- PlayStartupMovies__Fv
+- PluginAttach__Fv
 - Render2dStuffAfterFade__Fv
+- Render2dStuff__Fv
 - RenderEffects__Fv
 - RenderScene__Fv
 - ResetIop__Fv
 - RunGame__Fv
 - drawMenu__Fv
+- main
 constants:
   IdleThreadStack: 0x007001F0
   InitialiseMemoryCard__Fv+0xc: 0x00666250
@@ -62,6 +66,9 @@ constants:
   LoadIopModules__Fv+0x2b0: 0x00666288
   LoadIopModules__Fv+0x2c0: 0x005FA4A8
   LoadIopModules__Fv+0x2e8: 0x005FA4C0
+  PlayStartupMovies__Fv+0x24: 0x00666248
+  PlayStartupMovies__Fv+0x44: 0x005FA2A0
+  PlayStartupMovies__Fv+0x74: 0x005FA2C0
   RenderScene__Fv+0x15c: 0x006662B4
   RenderScene__Fv+0x160: 0x006662B0
   ResetIop__Fv+0x4: 0x005FA2D8
@@ -72,3 +79,6 @@ constants:
   RunGame__Fv+0x3c: 0x005FA5A8
   RunGame__Fv+0x5c: 0x006662A0
   RunGame__Fv+0x540: 0x006662A8
+  main+0x48: 0x00666230
+  main+0x8c: 0x00666238
+  main+0xac: 0x00666240

@@ -1446,6 +1446,14 @@ void CClothesBuilder::BlendTextures(RwTexture *pDest, RwTexture *pSrc, RwTexture
     CTimer::Resume();
 }
 
+#pragma push
+#pragma auto_inline on
+static inline uint8 BlendTattooChannel(uint8 current, uint8 tattoo, uint8 alpha)
+{
+    return current + (uint8)(((tattoo - current) * alpha) >> 7);
+}
+#pragma pop
+
 void CClothesBuilder::BlendTextures(RwTexture *pDest, RwTexture *pSrc, RwTexture *pSrc2, float r1, float r2, float r3,
                                     int32 numColours, RwTexture *pTattoos)
 {
@@ -1453,14 +1461,12 @@ void CClothesBuilder::BlendTextures(RwTexture *pDest, RwTexture *pSrc, RwTexture
     RwRaster *pSrc2Raster = RwTextureGetRaster(pSrc2);
     RwRaster *pDestRaster = RwTextureGetRaster(pDest);
     RwRaster *pTattooRaster = RwTextureGetRaster(pTattoos);
-    uint32 format;
     int32 i;
-    RwRGBA destColour;
-    RwRGBA srcColour;
-    RwRGBA src2Colour;
-    RwRGBA tattooColour;
+    RwRGBA colour;
 
     CTimer::Suspend();
+    CMemoryMgr::LockScratchPad();
+
     uint8 *pSrcPixels = RwRasterLock(pSrcRaster, 0, rwRASTERLOCKREAD);
     uint8 *pSrc2Pixels = RwRasterLock(pSrc2Raster, 0, rwRASTERLOCKREAD);
     uint8 *pDestPixels = RwRasterLock(pDestRaster, 0, rwRASTERLOCKREADWRITE);
@@ -1469,45 +1475,73 @@ void CClothesBuilder::BlendTextures(RwTexture *pDest, RwTexture *pSrc, RwTexture
     uint8 *pSrc2Pixels2 = pSrc2Pixels;
     uint8 *pDestPixels2 = pDestPixels;
     uint8 *pTattooPixels2 = pTattooPixels;
+    RwRGBA *pSrcPalette = (RwRGBA *)RwRasterLockPalette(pSrcRaster, rwRASTERLOCKREAD);
+    RwRGBA *pSrc2Palette = (RwRGBA *)RwRasterLockPalette(pSrc2Raster, rwRASTERLOCKREAD);
+    RwRGBA *pDestPalette = (RwRGBA *)RwRasterLockPalette(pDestRaster, rwRASTERLOCKREADWRITE);
 
-    for (i = 0; i < RwRasterGetWidth(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
+    RwRGBA *pTattooPalette = (RwRGBA *)RwRasterLockPalette(pTattooRaster, rwRASTERLOCKREAD);
+
+    InitPaletteOctTree(CLOTHES_PALETTE_SIZE);
+    for (i = 0; i < RwRasterGetStride(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
     {
-        destColour.red = pDestPixels2[0];
-        destColour.green = pDestPixels2[1];
-        destColour.blue = pDestPixels2[2];
-        srcColour.red = pSrcPixels2[0];
-        srcColour.green = pSrcPixels2[1];
-        srcColour.blue = pSrcPixels2[2];
-        src2Colour.red = pSrc2Pixels2[0];
-        src2Colour.green = pSrc2Pixels2[1];
-        src2Colour.blue = pSrc2Pixels2[2];
-        tattooColour.red = pTattooPixels2[0];
-        tattooColour.green = pTattooPixels2[1];
-        tattooColour.blue = pTattooPixels2[2];
-        tattooColour.alpha = pTattooPixels2[3];
-        uint8 redValue = destColour.red * r1 + srcColour.red * r2 + src2Colour.red * r3;
-        destColour.red = CLAMP8(redValue);
-        uint8 greenValue = destColour.green * r1 + srcColour.green * r2 + src2Colour.green * r3;
-        destColour.green = CLAMP8(greenValue);
-        uint8 blueValue = destColour.blue * r1 + srcColour.blue * r2 + src2Colour.blue * r3;
-        destColour.blue = CLAMP8(blueValue);
-        uint8 alpha = tattooColour.alpha;
-        destColour.red += ((tattooColour.red - destColour.red) * alpha / 255.0f);
-        destColour.green += ((tattooColour.green - destColour.green) * alpha / 255.0f);
-        destColour.blue += ((tattooColour.blue - destColour.blue) * alpha / 255.0f);
-        pDestPixels2[0] = destColour.red;
-        pDestPixels2[1] = destColour.green;
-        pDestPixels2[2] = destColour.blue;
-        pSrcPixels2 += 4;
-        pSrc2Pixels2 += 4;
-        pDestPixels2 += 4;
-        pTattooPixels2 += 4;
+        colour = pDestPalette[GetPaletteIndex(*pDestPixels)];
+        const RwRGBA &src = pSrcPalette[GetPaletteIndex(*pSrcPixels)];
+        const RwRGBA &src2 = pSrc2Palette[GetPaletteIndex(*pSrc2Pixels)];
+        const RwRGBA &tattoo = pTattooPalette[GetPaletteIndex(*pTattooPixels)];
+        uint8 red = src.red, green = src.green, blue = src.blue;
+        uint8 red2 = src2.red, green2 = src2.green, blue2 = src2.blue;
+        uint8 tattooRed = tattoo.red, tattooGreen = tattoo.green, tattooBlue = tattoo.blue, alpha = tattoo.alpha;
+        colour.red = (int32)(colour.red * r1 + red * r2 + red2 * r3);
+        colour.green = (int32)(colour.green * r1 + green * r2 + green2 * r3);
+        colour.blue = (int32)(colour.blue * r1 + blue * r2 + blue2 * r3);
+        colour.red = BlendTattooChannel(colour.red, tattooRed, alpha);
+        colour.green = BlendTattooChannel(colour.green, tattooGreen, alpha);
+        colour.blue = BlendTattooChannel(colour.blue, tattooBlue, alpha);
+        AddColour(&colour);
+        pSrcPixels++;
+        pSrc2Pixels++;
+        pDestPixels++;
+        pTattooPixels++;
     }
+    ReducePaletteOctTree(CLOTHES_PALETTE_SIZE - numColours);
+
+    RwRGBA *pTempPalette = (RwRGBA *)PC_Scratch;
+    FillPalette(pTempPalette);
+    for (i = 0; i < RwRasterGetStride(pSrcRaster) * RwRasterGetHeight(pSrcRaster); i++)
+    {
+        colour = pDestPalette[GetPaletteIndex(*pDestPixels2)];
+        const RwRGBA &src = pSrcPalette[GetPaletteIndex(*pSrcPixels2)];
+        const RwRGBA &src2 = pSrc2Palette[GetPaletteIndex(*pSrc2Pixels2)];
+        const RwRGBA &tattoo = pTattooPalette[GetPaletteIndex(*pTattooPixels2)];
+        uint8 red = src.red, green = src.green, blue = src.blue;
+        uint8 red2 = src2.red, green2 = src2.green, blue2 = src2.blue;
+        uint8 tattooRed = tattoo.red, tattooGreen = tattoo.green, tattooBlue = tattoo.blue, alpha = tattoo.alpha;
+        colour.red = (int32)(colour.red * r1 + red * r2 + red2 * r3);
+        colour.green = (int32)(colour.green * r1 + green * r2 + green2 * r3);
+        colour.blue = (int32)(colour.blue * r1 + blue * r2 + blue2 * r3);
+        colour.red = BlendTattooChannel(colour.red, tattooRed, alpha);
+        colour.green = BlendTattooChannel(colour.green, tattooGreen, alpha);
+        colour.blue = BlendTattooChannel(colour.blue, tattooBlue, alpha);
+        *pDestPixels2 = FindNearestColour(&colour);
+        pSrcPixels2++;
+        pSrc2Pixels2++;
+        pDestPixels2++;
+        pTattooPixels2++;
+    }
+
+    for (i = 0; i < CLOTHES_PALETTE_SIZE; i++)
+        pDestPalette[GetPaletteIndex(i)] = pTempPalette[i];
 
     RwRasterUnlock(pSrcRaster);
     RwRasterUnlock(pSrc2Raster);
     RwRasterUnlock(pDestRaster);
     RwRasterUnlock(pTattooRaster);
+    RwRasterUnlockPalette(pSrcRaster);
+    RwRasterUnlockPalette(pSrc2Raster);
+    RwRasterUnlockPalette(pDestRaster);
+    RwRasterUnlockPalette(pTattooRaster);
+    ShutdownPaletteOctTree();
+    CMemoryMgr::ReleaseScratchPad();
     CTimer::Resume();
 }
 

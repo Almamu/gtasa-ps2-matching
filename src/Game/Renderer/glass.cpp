@@ -82,23 +82,22 @@ void CGlass::Init()
 
 void CFallingGlassPane::Update()
 {
-    const float SLOMO = 1.0f;
     const float WINDSCREENSLOMO = 0.35f;
 
     if (CTimer::GetTimeInMilliseconds() >= TimeOfActivation)
     {
         if (bWindScreen)
         {
-            Matrix.GetTranslate().x += CTimer::GetTimeStep() * MoveSpeed.x * WINDSCREENSLOMO;
-            Matrix.GetTranslate().y += CTimer::GetTimeStep() * MoveSpeed.y * WINDSCREENSLOMO;
-            Matrix.GetTranslate().z += CTimer::GetTimeStep() * MoveSpeed.z * WINDSCREENSLOMO;
+            Matrix.tx += WINDSCREENSLOMO * (MoveSpeed.x * CTimer::GetTimeStep());
+            Matrix.ty += WINDSCREENSLOMO * (MoveSpeed.y * CTimer::GetTimeStep());
+            Matrix.tz += WINDSCREENSLOMO * (MoveSpeed.z * CTimer::GetTimeStep());
             MoveSpeed.z -= GLASS_WINDSCREEN_PANE_GRAVITY * CTimer::GetTimeStep();
         }
         else
         {
-            Matrix.GetTranslate().x += CTimer::GetTimeStep() * MoveSpeed.x * SLOMO;
-            Matrix.GetTranslate().y += CTimer::GetTimeStep() * MoveSpeed.y * SLOMO;
-            Matrix.GetTranslate().z += CTimer::GetTimeStep() * MoveSpeed.z * SLOMO;
+            Matrix.tx += MoveSpeed.x * CTimer::GetTimeStep();
+            Matrix.ty += MoveSpeed.y * CTimer::GetTimeStep();
+            Matrix.tz += MoveSpeed.z * CTimer::GetTimeStep();
             MoveSpeed.z -= GLASS_PANE_GRAVITY * CTimer::GetTimeStep();
         }
 
@@ -115,11 +114,11 @@ void CFallingGlassPane::Update()
         Matrix.yz += vec.y;
         Matrix.zz += vec.z;
 
-        if (Matrix.GetTranslate().z < GroundZ)
+        if (Matrix.tz < GroundZ)
         {
             Active = false;
 
-            CVector vecTemp(Matrix.GetTranslate().x, Matrix.GetTranslate().y, GroundZ);
+            CVector vecTemp(Matrix.tx, Matrix.ty, GroundZ);
             AudioEngine.ReportGlassCollisionEvent(AUDIO_EVENT_GLASS_HIT_GROUND, vecTemp);
 
             if (!bWindScreen)
@@ -951,6 +950,7 @@ void CGlass::BreakGlassPhysically(CVector Coors, float Radius)
                         MaxZ = CMaths::Max(CMaths::Max(aVec[0].z, aVec[1].z), CMaths::Max(aVec[2].z, aVec[3].z));
 
                         Int32 OtherPoint = 1;
+                        // TODO(#325) Replace the shared PS2 square-root implementation.
                         float OtherPointDist = (aVec[1] - aVec[0]).Magnitude2D();
 
                         for (Int32 C = 2; C <= 3; C++)
@@ -974,8 +974,8 @@ void CGlass::BreakGlassPhysically(CVector Coors, float Radius)
                                                pObject->m_nObjectFlags.bGlassShattered, false, 1, false);
 
                         pObject->m_nObjectFlags.bGlassBrokenAltogether = true;
-                        pObject->m_nFlags.bUsesCollision = false;
                         pObject->m_nFlags.bIsVisible = false;
+                        pObject->m_nFlags.bUsesCollision = false;
                     }
                     else
                     {

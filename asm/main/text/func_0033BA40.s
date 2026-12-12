@@ -57,24 +57,24 @@ glabel func_0033BA40
     /* 23BC6C 0033BAEC 0400422C */  sltiu      $v0, $v0, 0x4
     /* 23BC70 0033BAF0 0E004010 */  beqz       $v0, .L0033BB2C
     /* 23BC74 0033BAF4 00000000 */   nop
-    /* 23BC78 0033BAF8 14180D0C */  jal        func_00346050
+    /* 23BC78 0033BAF8 14180D0C */  jal        RwTextureSetMipmapping
     /* 23BC7C 0033BAFC 01000424 */   addiu     $a0, $zero, 0x1
     /* 23BC80 0033BB00 01000332 */  andi       $v1, $s0, 0x1
     /* 23BC84 0033BB04 05006010 */  beqz       $v1, .L0033BB1C
     /* 23BC88 0033BB08 00000000 */   nop
-    /* 23BC8C 0033BB0C 22180D0C */  jal        func_00346088
+    /* 23BC8C 0033BB0C 22180D0C */  jal        RwTextureSetAutoMipmapping
     /* 23BC90 0033BB10 2D200000 */   daddu     $a0, $zero, $zero
     /* 23BC94 0033BB14 0A000010 */  b          .L0033BB40
     /* 23BC98 0033BB18 2D20A003 */   daddu     $a0, $sp, $zero
   .L0033BB1C:
-    /* 23BC9C 0033BB1C 22180D0C */  jal        func_00346088
+    /* 23BC9C 0033BB1C 22180D0C */  jal        RwTextureSetAutoMipmapping
     /* 23BCA0 0033BB20 01000424 */   addiu     $a0, $zero, 0x1
     /* 23BCA4 0033BB24 06000010 */  b          .L0033BB40
     /* 23BCA8 0033BB28 2D20A003 */   daddu     $a0, $sp, $zero
   .L0033BB2C:
-    /* 23BCAC 0033BB2C 14180D0C */  jal        func_00346050
+    /* 23BCAC 0033BB2C 14180D0C */  jal        RwTextureSetMipmapping
     /* 23BCB0 0033BB30 2D200000 */   daddu     $a0, $zero, $zero
-    /* 23BCB4 0033BB34 22180D0C */  jal        func_00346088
+    /* 23BCB4 0033BB34 22180D0C */  jal        RwTextureSetAutoMipmapping
     /* 23BCB8 0033BB38 2D200000 */   daddu     $a0, $zero, $zero
     /* 23BCBC 0033BB3C 2D20A003 */  daddu      $a0, $sp, $zero
   .L0033BB40:
@@ -82,9 +82,9 @@ glabel func_0033BA40
     /* 23BCC4 0033BB44 2D286002 */   daddu     $a1, $s3, $zero
     /* 23BCC8 0033BB48 07004014 */  bnez       $v0, .L0033BB68
     /* 23BCCC 0033BB4C 8000B027 */   addiu     $s0, $sp, 0x80
-    /* 23BCD0 0033BB50 14180D0C */  jal        func_00346050
+    /* 23BCD0 0033BB50 14180D0C */  jal        RwTextureSetMipmapping
     /* 23BCD4 0033BB54 2D202002 */   daddu     $a0, $s1, $zero
-    /* 23BCD8 0033BB58 22180D0C */  jal        func_00346088
+    /* 23BCD8 0033BB58 22180D0C */  jal        RwTextureSetAutoMipmapping
     /* 23BCDC 0033BB5C 2D204002 */   daddu     $a0, $s2, $zero
     /* 23BCE0 0033BB60 36000010 */  b          .L0033BC3C
     /* 23BCE4 0033BB64 2D100000 */   daddu     $v0, $zero, $zero
@@ -94,9 +94,9 @@ glabel func_0033BA40
     /* 23BCF0 0033BB70 2D200002 */   daddu     $a0, $s0, $zero
     /* 23BCF4 0033BB74 07004014 */  bnez       $v0, .L0033BB94
     /* 23BCF8 0033BB78 2D280002 */   daddu     $a1, $s0, $zero
-    /* 23BCFC 0033BB7C 14180D0C */  jal        func_00346050
+    /* 23BCFC 0033BB7C 14180D0C */  jal        RwTextureSetMipmapping
     /* 23BD00 0033BB80 2D202002 */   daddu     $a0, $s1, $zero
-    /* 23BD04 0033BB84 22180D0C */  jal        func_00346088
+    /* 23BD04 0033BB84 22180D0C */  jal        RwTextureSetAutoMipmapping
     /* 23BD08 0033BB88 2D204002 */   daddu     $a0, $s2, $zero
     /* 23BD0C 0033BB8C 2B000010 */  b          .L0033BC3C
     /* 23BD10 0033BB90 2D100000 */   daddu     $v0, $zero, $zero
@@ -110,9 +110,9 @@ glabel func_0033BA40
     /* 23BD2C 0033BBAC 2D286002 */  daddu      $a1, $s3, $zero
     /* 23BD30 0033BBB0 92E10C0C */  jal        func_00338648
     /* 23BD34 0033BBB4 00048424 */   addiu     $a0, $a0, %lo(D_00600400)
-    /* 23BD38 0033BBB8 14180D0C */  jal        func_00346050
+    /* 23BD38 0033BBB8 14180D0C */  jal        RwTextureSetMipmapping
     /* 23BD3C 0033BBBC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 23BD40 0033BBC0 22180D0C */  jal        func_00346088
+    /* 23BD40 0033BBC0 22180D0C */  jal        RwTextureSetAutoMipmapping
     /* 23BD44 0033BBC4 2D204002 */   daddu     $a0, $s2, $zero
     /* 23BD48 0033BBC8 1C000010 */  b          .L0033BC3C
     /* 23BD4C 0033BBCC 2D100000 */   daddu     $v0, $zero, $zero
@@ -123,9 +123,9 @@ glabel func_0033BA40
     /* 23BD5C 0033BBDC 1801A297 */  lhu        $v0, 0x118($sp)
     /* 23BD60 0033BBE0 500002AE */  sw         $v0, 0x50($s0)
   .L0033BBE4:
-    /* 23BD64 0033BBE4 14180D0C */  jal        func_00346050
+    /* 23BD64 0033BBE4 14180D0C */  jal        RwTextureSetMipmapping
     /* 23BD68 0033BBE8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 23BD6C 0033BBEC 22180D0C */  jal        func_00346088
+    /* 23BD6C 0033BBEC 22180D0C */  jal        RwTextureSetAutoMipmapping
     /* 23BD70 0033BBF0 2D204002 */   daddu     $a0, $s2, $zero
     /* 23BD74 0033BBF4 6000043C */  lui        $a0, %hi(D_00600400)
     /* 23BD78 0033BBF8 2D300002 */  daddu      $a2, $s0, $zero

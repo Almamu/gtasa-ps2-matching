@@ -16,7 +16,7 @@ glabel func_005A17F0
     /* 4A1978 005A17F8 2000B27F */  sq         $s2, 0x20($sp)
     /* 4A197C 005A17FC 1000B17F */  sq         $s1, 0x10($sp)
     /* 4A1980 005A1800 0000B07F */  sq         $s0, 0x0($sp)
-    /* 4A1984 005A1804 BC85160C */  jal        func_005A16F0
+    /* 4A1984 005A1804 BC85160C */  jal        PS2TexturedTrianglesAlternateWritePacket__Fv
     /* 4A1988 005A1808 2D808000 */   daddu     $s0, $a0, $zero
     /* 4A198C 005A180C 80000324 */  addiu      $v1, $zero, 0x80
     /* 4A1990 005A1810 FE000224 */  addiu      $v0, $zero, 0xFE

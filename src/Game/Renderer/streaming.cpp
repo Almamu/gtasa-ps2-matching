@@ -1,4 +1,4 @@
-#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here
+#pragma inline_depth(6)  // the PS2 inlines deeper than Metrowerks' default here
 #pragma auto_inline on
 // Android's streaming.cpp, checked against this binary.
 #include "Streaming.h"
@@ -118,6 +118,7 @@ void EmptyStreamingFunction3() // real name unknown: an empty function nothing c
 #include "../Core/Pad.h"
 #include "../Core/Timer.h"
 #include "../Core/player.h"
+#include "../FrontEnd/Frontend.h"
 #include "../FrontEnd/Radar.h"
 #include "../FrontEnd/loadingscreen.h"
 #include "../Maths/Maths.h"
@@ -390,11 +391,19 @@ void CStreaming::UpdateMemoryUsed()
 {
 }
 
+// PS2: the memory manager's total for the streamed IDs (0x2BFDDC and 0x2C1B28). Name invented.
+static inline int32 StreamingMemoryUsed()
+{
+    return CMemoryMgr::GetMemoryUsed(7) + CMemoryMgr::GetMemoryUsed(8) + CMemoryMgr::GetMemoryUsed(11) +
+           CMemoryMgr::GetMemoryUsed(12) + CMemoryMgr::GetMemoryUsed(13);
+}
+
 void CStreaming::Update()
 {
     bool bOnSubway = false;  // the DWARF's const 0 (unused)
 
     g_LoadMonitor.SetTimeForThisFrame(eNumStreamingRequests, ms_numModelsRequested);
+    ms_memoryUsed = StreamingMemoryUsed();
 
     if (TIMER_PAUSED)
         return;
@@ -426,7 +435,8 @@ void CStreaming::Update()
         if (!IsVeryBusy())
         {
             StreamVehiclesAndPeds();
-            StreamZoneModels(FindPlayerCoors());
+            if (CMemoryMgr::GetLargestFreeBlock() > 200000)
+                StreamZoneModels(FindPlayerCoors());
         }
     }
 
@@ -485,7 +495,10 @@ void CStreaming::UpdateForAnimViewer()
     sprintf(gString, "Requested %d, memory size %dK\n", ms_numModelsRequested, 2 * ms_memoryUsed);
 }
 
-// inlined into ProcessLoadingChannel on the PS2 (no caller calls it)
+// PS2 SDK disc and cache operations used when retrying a read.
+extern "C" int sceCdBreak();
+extern "C" void SyncDCache(void *start, void *end);
+
 #pragma auto_inline on
 void CStreaming::RetryLoadFile(int32 ch)
 {
@@ -498,6 +511,15 @@ void CStreaming::RetryLoadFile(int32 ch)
 
     while (ms_channelError != -1)
     {
+        const int32 error = ms_channel[ch].error;
+        if (error == 0xFD || error == 0x12)
+            FrontEndMenuManager.MessageScreen("NOCD", true, false);
+        else if (error == 0xFB || error == 0x31)
+            FrontEndMenuManager.MessageScreen("OPENCD", true, false);
+        else if (error == 0xFC)
+            FrontEndMenuManager.MessageScreen("WRONGCD", true, false);
+        else
+            FrontEndMenuManager.MessageScreen("CDERROR", true, false);
         switch (ms_channel[ch].status)
         {
         case STATUS_ERROR:
@@ -505,6 +527,11 @@ void CStreaming::RetryLoadFile(int32 ch)
             cdStreamStatus = CdStreamGetStatus(ch);
             if (cdStreamStatus == CDSTREAM_STATUS_READING)
             {
+                if (ms_channel[ch].attempts > 100)
+                {
+                    ms_channel[ch].attempts = 3;
+                    sceCdBreak();
+                }
                 cdStreamStatus = CdStreamGetStatus(ch);
                 if (cdStreamStatus == CDSTREAM_STATUS_READING)
                     break;
@@ -512,6 +539,7 @@ void CStreaming::RetryLoadFile(int32 ch)
             else if (cdStreamStatus == CDSTREAM_STATUS_QUEUED)
                 break;
         case STATUS_IDLE:
+            SyncDCache(ms_pStreamingBuffer[ch], ms_pStreamingBuffer[ch] + ms_channel[ch].loadSize * CDSTREAM_SECTOR_SIZE);
             CdStreamRead(ch, ms_pStreamingBuffer[ch], ms_channel[ch].loadStart, ms_channel[ch].loadSize);
             ms_channel[ch].status = STATUS_LOADING;
             ms_channel[ch].loadTime = -600;
@@ -846,13 +874,6 @@ void CStreaming::RequestModel(int32 index, int32 flags)
     ms_aInfoForModel[index].ClearFlags();
     ms_aInfoForModel[index].SetFlag(flags);
     ms_aInfoForModel[index].SetStatus(STRINFO_LOADREQUESTED);
-}
-
-// PS2: the memory the streamed ids use, as the memory manager counts it (RemoveModel, 2c1b28); the name is invented
-static inline int32 StreamingMemoryUsed()
-{
-    return CMemoryMgr::GetMemoryUsed(7) + CMemoryMgr::GetMemoryUsed(8) + CMemoryMgr::GetMemoryUsed(11) +
-           CMemoryMgr::GetMemoryUsed(12) + CMemoryMgr::GetMemoryUsed(13);
 }
 
 void CStreaming::RemoveModel(int32 index)
@@ -1974,8 +1995,9 @@ void CStreaming::RemoveBuildingsNotInArea(int32 area)
             // the PS2 keeps a big building's request under its own test (2c4ec0), dead after the first
             if (!pEntity->IsInArea(area) && !pEntity->m_nFlags.bIsBIGBuilding)
             {
+                const int32 modelIndex = pEntity->GetModelIndex();
                 if (pEntity->m_nFlags.bIsBIGBuilding)
-                    RequestModel(pEntity->GetModelIndex(), 0);
+                    RequestModel(modelIndex, 0);
                 if (!pEntity->m_nFlags.bImBeingRendered)
                     pEntity->DeleteRwObject();
             }
@@ -2442,7 +2464,7 @@ bool CStreaming::RemoveLeastUsedModel(uint32 ignoreFlags)
                 return true;
             }
         }
-        else if (index < RESOURCE_ID_COL)
+        else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
         {
             index -= RESOURCE_ID_TXD;
             if (CTxdStore::GetNumRefs(index) == 0 && !IsTxdUsedByRequestedModels(index))
@@ -2774,7 +2796,8 @@ void CStreaming::SetMissionDoesntRequireModel(int32 index)
     if (index < RESOURCE_ID_TXD)
     {
         int32 txdIndex = CModelInfo::GetModelInfo(index)->GetTexDictionary();
-        SetMissionDoesntRequireModel(txdIndex + RESOURCE_ID_TXD);
+        txdIndex += RESOURCE_ID_TXD;
+        SetMissionDoesntRequireModel(txdIndex);
     }
 }
 
@@ -3199,7 +3222,8 @@ void CStreaming::StreamZoneModels(const CVector &posn)
             if (index2 != index && index2 >= 0)
             {
                 RequestModel(index2, STRFLAG_DONTDELETE | STRFLAG_FORCE_LOAD);
-                ms_aInfoForModel[index2].ClearFlag(STRFLAG_DONTDELETE);
+                // The PS2 clears the outgoing model's flag here (0x002CADF8).
+                ms_aInfoForModel[index].ClearFlag(STRFLAG_DONTDELETE);
                 if (ms_numPedsLoaded == MAX_PEDS_LOADED)
                 {
                     SetModelIsDeletable(index);

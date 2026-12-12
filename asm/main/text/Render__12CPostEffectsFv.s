@@ -2448,7 +2448,7 @@ glabel Render__12CPostEffectsFv
     /* 415FA0 00515E20 08004284 */  lh         $v0, 0x8($v0)
     /* 415FA4 00515E24 04004014 */  bnez       $v0, .L00515E38
     /* 415FA8 00515E28 00000000 */   nop
-    /* 415FAC 00515E2C 68168293 */  lbu        $v0, %gp_rel(D_0066C858)($gp)
+    /* 415FAC 00515E2C 68168293 */  lbu        $v0, %gp_rel(m_bSavePhotoFromScript__12CPostEffects)($gp)
     /* 415FB0 00515E30 03004010 */  beqz       $v0, .L00515E40
     /* 415FB4 00515E34 00000000 */   nop
   .L00515E38:
@@ -2512,7 +2512,7 @@ glabel Render__12CPostEffectsFv
   .L00515F10:
     /* 416090 00515F10 941680A3 */  sb         $zero, %gp_rel(D_0066C884)($gp)
     /* 416094 00515F14 A80180A3 */  sb         $zero, %gp_rel(ms_bTakePhoto__7CWeapon)($gp)
-    /* 416098 00515F18 681680A3 */  sb         $zero, %gp_rel(D_0066C858)($gp)
+    /* 416098 00515F18 681680A3 */  sb         $zero, %gp_rel(m_bSavePhotoFromScript__12CPostEffects)($gp)
     /* 41609C 00515F1C 00000000 */  nop
   .L00515F20:
     /* 4160A0 00515F20 0C6D0E0C */  jal        RsCameraBeginUpdate__FP8RwCamera

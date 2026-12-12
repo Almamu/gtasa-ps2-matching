@@ -23,7 +23,7 @@ glabel func_003C5450
     /* 2C55F8 003C5478 3000B37F */  sq         $s3, 0x30($sp)
     /* 2C55FC 003C547C 2DA0A000 */  daddu      $s4, $a1, $zero
     /* 2C5600 003C5480 2000B27F */  sq         $s2, 0x20($sp)
-    /* 2C5604 003C5484 8400043C */  lui        $a0, %hi(D_0083CA90)
+    /* 2C5604 003C5484 8400043C */  lui        $a0, %hi(gPS2WaterPacketBuffer)
     /* 2C5608 003C5488 1000B17F */  sq         $s1, 0x10($sp)
     /* 2C560C 003C548C 2D98C000 */  daddu      $s3, $a2, $zero
     /* 2C5610 003C5490 0000B07F */  sq         $s0, 0x0($sp)
@@ -31,19 +31,19 @@ glabel func_003C5450
     /* 2C5618 003C5498 B000BE8F */  lw         $fp, 0xB0($sp)
     /* 2C561C 003C549C 2D880001 */  daddu      $s1, $t0, $zero
     /* 2C5620 003C54A0 2D802001 */  daddu      $s0, $t1, $zero
-    /* 2C5624 003C54A4 90CA8424 */  addiu      $a0, $a0, %lo(D_0083CA90)
-    /* 2C5628 003C54A8 60160F0C */  jal        func_003C5980
+    /* 2C5624 003C54A4 90CA8424 */  addiu      $a0, $a0, %lo(gPS2WaterPacketBuffer)
+    /* 2C5628 003C54A8 60160F0C */  jal        SetMode__20PS2WaterPacketBufferFi
     /* 2C562C 003C54AC 03000524 */   addiu     $a1, $zero, 0x3
-    /* 2C5630 003C54B0 8400043C */  lui        $a0, %hi(D_0083CA90)
+    /* 2C5630 003C54B0 8400043C */  lui        $a0, %hi(gPS2WaterPacketBuffer)
     /* 2C5634 003C54B4 01000524 */  addiu      $a1, $zero, 0x1
-    /* 2C5638 003C54B8 20160F0C */  jal        func_003C5880
-    /* 2C563C 003C54BC 90CA8424 */   addiu     $a0, $a0, %lo(D_0083CA90)
+    /* 2C5638 003C54B8 20160F0C */  jal        Reserve__20PS2WaterPacketBufferFi
+    /* 2C563C 003C54BC 90CA8424 */   addiu     $a0, $a0, %lo(gPS2WaterPacketBuffer)
     /* 2C5640 003C54C0 0000A0C6 */  lwc1       $f0, 0x0($s5)
     /* 2C5644 003C54C4 003F033C */  lui        $v1, (0x3F000000 >> 16)
-    /* 2C5648 003C54C8 8400043C */  lui        $a0, %hi(D_0083CA90)
+    /* 2C5648 003C54C8 8400043C */  lui        $a0, %hi(gPS2WaterPacketBuffer)
     /* 2C564C 003C54CC 03000524 */  addiu      $a1, $zero, 0x3
     /* 2C5650 003C54D0 00088344 */  mtc1       $v1, $f1
-    /* 2C5654 003C54D4 90CA8424 */  addiu      $a0, $a0, %lo(D_0083CA90)
+    /* 2C5654 003C54D4 90CA8424 */  addiu      $a0, $a0, %lo(gPS2WaterPacketBuffer)
     /* 2C5658 003C54D8 01000624 */  addiu      $a2, $zero, 0x1
     /* 2C565C 003C54DC 000040E4 */  swc1       $f0, 0x0($v0)
     /* 2C5660 003C54E0 0400A0C6 */  lwc1       $f0, 0x4($s5)
@@ -105,7 +105,7 @@ glabel func_003C5450
     /* 2C5740 003C55C0 0000C0C7 */  lwc1       $f0, 0x0($fp)
     /* 2C5744 003C55C4 580040E4 */  swc1       $f0, 0x58($v0)
     /* 2C5748 003C55C8 0400C0C7 */  lwc1       $f0, 0x4($fp)
-    /* 2C574C 003C55CC 98160F0C */  jal        func_003C5A60
+    /* 2C574C 003C55CC 98160F0C */  jal        Commit__20PS2WaterPacketBufferFii
     /* 2C5750 003C55D0 5C0040E4 */   swc1      $f0, 0x5C($v0)
     /* 2C5754 003C55D4 9000BFDF */  ld         $ra, 0x90($sp)
     /* 2C5758 003C55D8 8000BE7B */  lq         $fp, 0x80($sp)

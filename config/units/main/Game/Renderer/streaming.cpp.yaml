@@ -65,11 +65,13 @@ matched:
 - ReclassifyLoadedCars__10CStreamingFv
 - RemoveAllUnusedModels__10CStreamingFv
 - RemoveBigBuildings__10CStreamingFv
+- RemoveBuildingsNotInArea__10CStreamingFi
 - RemoveCarModel__10CStreamingFi
 - RemoveCurrentZonesModels__10CStreamingFv
 - RemoveDodgyPedsFromRandomSlots__10CStreamingFv
 - RemoveEntity__10CStreamingFP16CLink_LT_P7CEntity_GT_
 - RemoveInappropriatePedModels__10CStreamingFv
+- RemoveLeastUsedModel__10CStreamingFUi
 - RemoveLeastUsedTxds__10CStreamingFi
 - RemoveLoadedVehicle__10CStreamingFv
 - RemoveLoadedZoneModel__10CStreamingFv
@@ -84,8 +86,11 @@ matched:
 - RequestSpecialChar__10CStreamingFiPCci
 - RequestSpecialModel__10CStreamingFiPCci
 - RequestVehicleUpgrade__10CStreamingFii
+- RetryLoadFile__10CStreamingFi
 - SetCdPosnAndSize__14CStreamingInfoFUiUi
 - SetLoadVehiclesInLoadScene__10CStreamingFb
+- SetMissionDoesntRequireModel__10CStreamingFi
+- SetMissionDoesntRequireSpecialChar__10CStreamingFi
 - SetModelIsDeletable__10CStreamingFi
 - SetModelTxdIsDeletable__10CStreamingFi
 - StartRenderEntities__10CStreamingFv
@@ -98,6 +103,8 @@ matched:
 - StreamVehiclesAndPeds_Always__10CStreamingFRC7CVector
 - StreamVehiclesAndPeds__10CStreamingFv
 - StreamZoneModels_Gangs__10CStreamingFRC7CVector
+- StreamZoneModels__10CStreamingFRC7CVector
+- Update__10CStreamingFv
 - WeAreTryingToPhaseVehicleOut__10CStreamingFi
 constants:
   GetDefaultCabDriverModel__10CStreamingFv+0x18: 0x0066BF88
@@ -106,6 +113,10 @@ constants:
   LoadAllRequestedModels__10CStreamingFb+0x20: 0x0066BF80
   LoadRequestedModels__10CStreamingFv+0x14: 0x0066BF7C
   RequestSpecialModel__10CStreamingFiPCci+0x36c: 0x00666F38
+  RetryLoadFile__10CStreamingFi+0x70: 0x00666F18
+  RetryLoadFile__10CStreamingFi+0xa8: 0x00666F20
+  RetryLoadFile__10CStreamingFi+0xcc: 0x00666F28
+  RetryLoadFile__10CStreamingFi+0xf0: 0x00666F30
   StreamOneNewCar__10CStreamingFv+0x170: 0x0066BF98
   StreamVehiclesAndPeds_Always__10CStreamingFRC7CVector+0xe0: 0x0066BF9C
   StreamVehiclesAndPeds__10CStreamingFv+0xca0: 0x0066BFA0

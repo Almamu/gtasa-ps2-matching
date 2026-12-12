@@ -1325,10 +1325,11 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
     static CVector Texture[2][SHADOW_CLIP_MAX_POINTS];
     static CVector Points[4];
     CVector *pToList, *pFromList, *pToTexture, *pFromTexture;
+    RwRGBA colors[3];
     CVector Vtx1, Vtx2, Vtx3;
     Int32 i, PointsOnToList, PointsOnFromList;
     float DeltaX, DeltaY, Distance, OldDistance, Interp;
-    Int16 InOrOut, ToList, FromList;
+    Int16 InOrOut, FromList, ToList;
     // InOrOut's values: the DWARF's anonymous enum, declared in this function (Shadows.cpp:2579)
     enum
     {
@@ -1365,7 +1366,7 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
 
     const float ShadowZXFormed = pShadowPos->z - pEntity->GetPosition().z;
 
-    float MinTX, MaxTX, MinTY, MaxTY;
+    float MinTX, MinTY, MaxTX, MaxTY;
 
     MinTX = CMaths::Min(CMaths::Min(Points[0].x, Points[1].x), CMaths::Min(Points[2].x, Points[3].x));
     MaxTX = CMaths::Max(CMaths::Max(Points[0].x, Points[1].x), CMaths::Max(Points[2].x, Points[3].x));
@@ -1376,7 +1377,7 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
 
     for (i = 0; i < NumSect; i++)
     {
-        bool bDoThisSegment = true;
+        bool bDoThisSegment = false;
         Int32 StartTri, EndTri;
         if (pColData->m_useColModelSections)
         {
@@ -1386,14 +1387,14 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
             {
                 StartTri = section.startIndex;
                 EndTri = section.endIndex + 1;
+                bDoThisSegment = true;
             }
-            else
-                bDoThisSegment = false;
         }
         else
         {
             StartTri = 0;
             EndTri = pColData->m_nNoOfTriangles;
+            bDoThisSegment = true;
         }
 
         if (bDoThisSegment)
@@ -1433,11 +1434,11 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                             Texture[0][3].x = 0.0f;
                                             Texture[0][3].y = 1.0f;
 
-                                            PointsOnToList = 0;
-                                            InOrOut = INOROUT_FIRST;
-                                            PointsOnFromList = 4;
                                             ToList = 1;
                                             FromList = 0;
+                                            PointsOnFromList = 4;
+                                            PointsOnToList = 0;
+                                            InOrOut = INOROUT_FIRST;
 
                                             pToList = List[ToList];
                                             pFromList = List[FromList];
@@ -1495,6 +1496,8 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                 {
                                                     switch (InOrOut)
                                                     {
+                                                    case INOROUT_FIRST:
+                                                        break;
                                                     case INOROUT_IN:
                                                         OldDistance = (pFromList[Point - 1].x - Vtx1.x) * DeltaY -
                                                                       (pFromList[Point - 1].y - Vtx1.y) * DeltaX;
@@ -1512,6 +1515,8 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                         pToList[PointsOnToList++].y =
                                                             pFromList[Point].y * Interp +
                                                             pFromList[Point - 1].y * (1.0f - Interp);
+                                                        break;
+                                                    case INOROUT_OUT:
                                                         break;
                                                     }
                                                     InOrOut = INOROUT_OUT;
@@ -1541,16 +1546,16 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                     pFromList[PointsOnFromList - 1].y * (1.0f - Interp);
                                             }
 
+                                            FromList = (FromList + 1) % 2;
+                                            ToList = (ToList + 1) % 2;
                                             PointsOnFromList = PointsOnToList;
-                                            FromList = ToList;
-                                            ToList = 1 - ToList;
-                                            pFromList = List[FromList];
-                                            pToList = List[ToList];
-                                            pFromTexture = Texture[FromList];
-                                            pToTexture = Texture[ToList];
-
                                             PointsOnToList = 0;
+                                            pToList = List[ToList];
+                                            pFromList = List[FromList];
+                                            pToTexture = Texture[ToList];
+                                            pFromTexture = Texture[FromList];
                                             InOrOut = INOROUT_FIRST;
+
                                             for (int32 Point = 0; Point < PointsOnFromList; Point++)
                                             {
                                                 DeltaX = Vtx3.x - Vtx2.x;
@@ -1602,6 +1607,8 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                 {
                                                     switch (InOrOut)
                                                     {
+                                                    case INOROUT_FIRST:
+                                                        break;
                                                     case INOROUT_IN:
                                                         OldDistance = (pFromList[Point - 1].x - Vtx2.x) * DeltaY -
                                                                       (pFromList[Point - 1].y - Vtx2.y) * DeltaX;
@@ -1619,6 +1626,8 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                         pToList[PointsOnToList++].y =
                                                             pFromList[Point].y * Interp +
                                                             pFromList[Point - 1].y * (1.0f - Interp);
+                                                        break;
+                                                    case INOROUT_OUT:
                                                         break;
                                                     }
                                                     InOrOut = INOROUT_OUT;
@@ -1649,16 +1658,16 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                     (pFromList[PointsOnFromList - 1].y * (1.0f - Interp));
                                             }
 
+                                            FromList = (FromList + 1) % 2;
+                                            ToList = (ToList + 1) % 2;
                                             PointsOnFromList = PointsOnToList;
-                                            FromList = ToList;
-                                            ToList = 1 - ToList;
-                                            pFromList = List[FromList];
-                                            pToList = List[ToList];
-                                            pFromTexture = Texture[FromList];
-                                            pToTexture = Texture[ToList];
-
                                             PointsOnToList = 0;
+                                            pToList = List[ToList];
+                                            pFromList = List[FromList];
+                                            pToTexture = Texture[ToList];
+                                            pFromTexture = Texture[FromList];
                                             InOrOut = INOROUT_FIRST;
+
                                             for (int32 Point = 0; Point < PointsOnFromList; Point++)
                                             {
                                                 DeltaX = Vtx1.x - Vtx3.x;
@@ -1710,6 +1719,8 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                 {
                                                     switch (InOrOut)
                                                     {
+                                                    case INOROUT_FIRST:
+                                                        break;
                                                     case INOROUT_IN:
                                                         OldDistance = (pFromList[Point - 1].x - Vtx3.x) * DeltaY -
                                                                       (pFromList[Point - 1].y - Vtx3.y) * DeltaX;
@@ -1727,6 +1738,8 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                         pToList[PointsOnToList++].y =
                                                             pFromList[Point].y * Interp +
                                                             pFromList[Point - 1].y * (1.0f - Interp);
+                                                        break;
+                                                    case INOROUT_OUT:
                                                         break;
                                                     }
                                                     InOrOut = INOROUT_OUT;
@@ -1760,30 +1773,18 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                 CVector normal;
                                                 pColData->m_pTrianglePlaneArray[Tri].GetNormal(normal);
                                                 const float NormOffSet = DotProduct(normal, Vtx1);
-                                                // The products' operands are the original's order, where Android has
-                                                // normal's first: libGTASA's 3030-3031 put each `*` after pToList[C]'s
-                                                // member (3030: `.x` at 42, `*` at 44, `+` at 55). The single bracket
-                                                // pairs here and in the world transform below (each product, the
-                                                // two-product sum and this whole right-hand side) aren't in libGTASA's
-                                                // columns: cl 13 needs their paren nodes, copied five times by the
-                                                // unroller here, for the bunch loop's C * 12 temporary to rank above
-                                                // pOurBunch at +129a (tv8491; 8447 or more is needed). Without this
-                                                // whole-RHS pair or without the transform's pairs it is 1 byte at
-                                                // +129a; with none of them, 2076 bytes from +4e.
                                                 for (int32 C = 0; C < PointsOnToList; C++)
-                                                    pToList[C].z = (-(((pToList[C].x * normal.x) +
-                                                                       (pToList[C].y * normal.y)) -
-                                                                      NormOffSet) /
-                                                                    normal.z);
+                                                    pToList[C].z = -(pToList[C].x * normal.x + pToList[C].y * normal.y - NormOffSet) /
+                                                                 normal.z;
 
                                                 for (int32 C = 0; C < PointsOnToList; C++)
                                                 {
                                                     const float TempListX = pToList[C].x;
-                                                    pToList[C].x = ((pToList[C].x * pEntity->GetMatrix().GetRight().x) +
-                                                                    (pToList[C].y * pEntity->GetMatrix().GetForward().x)) +
+                                                    pToList[C].x = pToList[C].x * pEntity->GetMatrix().GetRight().x +
+                                                                   pToList[C].y * pEntity->GetMatrix().GetForward().x +
                                                                    pEntity->GetPosition().x;
-                                                    pToList[C].y = ((TempListX * pEntity->GetMatrix().GetRight().y) +
-                                                                    (pToList[C].y * pEntity->GetMatrix().GetForward().y)) +
+                                                    pToList[C].y = TempListX * pEntity->GetMatrix().GetRight().y +
+                                                                   pToList[C].y * pEntity->GetMatrix().GetForward().y +
                                                                    pEntity->GetPosition().y;
                                                     // libGTASA's 3042 keeps the load, the add and the store on
                                                     // the `+=` (27), GetPosition().z's member at 53
@@ -1811,25 +1812,33 @@ void CShadows::CastShadowEntityXY(CEntity *pEntity, float XMin, float YMin, floa
                                                 }
                                                 else
                                                 {
-                                                    RwIm3DVertex *pVertices;
-                                                    RwImVertexIndex *pIndices;
-                                                    RenderBuffer::StartStoring((PointsOnToList - 2) * 3, PointsOnToList,
-                                                                               &pIndices, &pVertices);
                                                     uint8 colR, colG, colB;
-                                                    AffectColourWithLighting(ShadowType, *lightingMult, Red, Green,
-                                                                             Blue, &colR, &colG, &colB);
-                                                    for (int32 C = 0; C < PointsOnToList; C++)
+                                                    AffectColourWithLighting(ShadowType, *lightingMult, Red, Green, Blue, &colR, &colG, &colB);
+                                                    colors[0].alpha = colors[1].alpha = colors[2].alpha = Brightness;
+                                                    colors[0].red = colors[1].red = colors[2].red = colR;
+                                                    colors[0].green = colors[1].green = colors[2].green = colG;
+                                                    colors[0].blue = colors[1].blue = colors[2].blue = colB;
+
+                                                    const int32 triangleCount = PointsOnToList - 2;
+                                                    for (int32 C = 0; C < triangleCount; C++)
                                                     {
-                                                        RwIm3DVertexSetRGBA(&pVertices[C], colR, colG, colB,
-                                                                            Brightness);
-                                                        RwIm3DVertexSetU(&pVertices[C], pToTexture[C].x * TextureScale);
-                                                        RwIm3DVertexSetV(&pVertices[C], pToTexture[C].y * TextureScale);
-                                                        RwIm3DVertexSetPos(&pVertices[C], pToList[C].x, pToList[C].y,
-                                                                           pToList[C].z + 0.06f);
+                                                        RwV3d positions[3];
+                                                        RwTexCoords uv[3];
+                                                        const int32 first = ShadowIndexList[C * 3];
+                                                        const int32 second = ShadowIndexList[C * 3 + 1];
+                                                        const int32 third = ShadowIndexList[C * 3 + 2];
+
+                                                        positions[0] = pToList[first];
+                                                        uv[0].u = TextureScale * pToTexture[first].x;
+                                                        uv[0].v = TextureScale * pToTexture[first].y;
+                                                        positions[1] = pToList[second];
+                                                        uv[1].u = TextureScale * pToTexture[second].x;
+                                                        uv[1].v = TextureScale * pToTexture[second].y;
+                                                        positions[2] = pToList[third];
+                                                        uv[2].u = TextureScale * pToTexture[third].x;
+                                                        uv[2].v = TextureScale * pToTexture[third].y;
+                                                        AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
                                                     }
-                                                    for (int32 C = 0; C < (PointsOnToList - 2) * 3; C++)
-                                                        pIndices[C] = ShadowIndexList[C];
-                                                    RenderBuffer::StopStoring();
                                                 }
                                             }
                                         }

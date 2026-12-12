@@ -91,7 +91,7 @@ static PresetView *PresetViews = NULL;
 static RwInt32 NumPresetViews = 0;
 static RwInt32 CurrentPresetView = -1;
 
-// PC only: the name is the asm's label. "-vms" on the command line clears it
+// The "-vms" command-line argument clears the default video mode flag.
 RwBool DefaultVideoMode = TRUE;
 
 RsGlobalType RsGlobal;
@@ -139,7 +139,7 @@ RwBool RsRegisterImageLoader()
     return TRUE;
 }
 
-static RwBool RsSetDebug()
+static inline RwBool RsSetDebug()
 {
     return TRUE;
 }
@@ -154,9 +154,18 @@ void RsMouseSetPos(RwV2d *pos)
     psMouseSetPos(pos);
 }
 
+#ifdef GTA_PS2
+extern "C" void func_00511BC0();
+#endif
+
 RwBool RsSelectDevice()
 {
+#ifdef GTA_PS2
+    func_00511BC0();
+    return TRUE;
+#else
     return psSelectDevice();
+#endif
 }
 
 RwBool RsInputDeviceAttach(RsInputDeviceType inputDevice, RsInputEventHandler inputEventHandler)
@@ -182,14 +191,14 @@ RwBool RsInputDeviceAttach(RsInputDeviceType inputDevice, RsInputEventHandler in
     return TRUE;
 }
 
-static RwBool rsCommandLine(RwChar *arg)
+static inline RwBool rsCommandLine(RwChar *arg)
 {
     RsEventHandler(rsFILELOAD, arg);
 
     return TRUE;
 }
 
-static RwBool rsPreInitCommandLine(RwChar *arg)
+static inline RwBool rsPreInitCommandLine(RwChar *arg)
 {
     if (!strcmp(arg, "-vms"))
     {
@@ -529,7 +538,12 @@ RsEventStatus RsEventHandler(RsEvent event, void *param)
             result = (RsSetDebug() ? rsEVENTPROCESSED : rsEVENTERROR);
             break;
         case rsREGISTERIMAGELOADER:
+#ifdef GTA_PS2
+            // PS2 has no platform image loaders to register here.
+            result = rsEVENTPROCESSED;
+#else
             result = (RsRegisterImageLoader() ? rsEVENTPROCESSED : rsEVENTERROR);
+#endif
             break;
         case rsRWTERMINATE:
             RsRwTerminate();
@@ -566,11 +580,27 @@ void psTerminate()
 {
 }
 
+#ifdef GTA_PS2
+extern "C" int D_00667AF0;
+extern "C" RwBool func_0034FDB0(RwUInt32 bufferSize, RwUInt16 entryCount, void *memory);
+extern "C" void func_0034F9E8(RwUInt8 value);
+extern "C" RwBool func_0035ACE0(RwBool enabled);
+extern "C" void func_00511C40();
+#endif
+
 RwBool RsRwInitialize(void *displayID)
 {
     RwEngineOpenParams openParams;
 
+#ifdef GTA_PS2
+    D_00667AF0 = 240;
+    func_0034FDB0(0x180000, 0x1000, NULL);
+    func_0034F9E8(2);
+
+    if (!RwEngineInit(psGetMemoryFunctions(), 0, 20000))
+#else
     if (!RwEngineInit(psGetMemoryFunctions(), 0, RS_RESOURCE_ARENA_SIZE))
+#endif
         return FALSE;
 
     RsEventHandler(rsINITDEBUG, NULL);
@@ -583,6 +613,14 @@ RwBool RsRwInitialize(void *displayID)
     if (RsEventHandler(rsINPUTDEVICEATTACH, NULL) == rsEVENTERROR)
         return FALSE;
 
+#ifdef GTA_PS2
+    if (!func_0035ACE0(true))
+    {
+        RwEngineTerm();
+        return FALSE;
+    }
+#endif
+
     openParams.displayID = displayID;
 
     if (!RwEngineOpen(&openParams))
@@ -590,6 +628,15 @@ RwBool RsRwInitialize(void *displayID)
         RwEngineTerm();
         return FALSE;
     }
+
+#ifdef GTA_PS2
+    if (!func_0035ACE0(true))
+    {
+        RwEngineClose();
+        RwEngineTerm();
+        return FALSE;
+    }
+#endif
 
     if (RsEventHandler(rsSELECTDEVICE, displayID) == rsEVENTERROR)
     {
@@ -605,11 +652,18 @@ RwBool RsRwInitialize(void *displayID)
         return FALSE;
     }
 
+#ifdef GTA_PS2
+    func_00511C40();
+#endif
     RsEventHandler(rsREGISTERIMAGELOADER, NULL);
 
     psNativeTextureSupport();
 
+#ifdef GTA_PS2
+    RwTextureSetMipmapping(FALSE);
+#else
     RwTextureSetMipmapping(TRUE);
+#endif
     RwTextureSetAutoMipmapping(FALSE);
 
     return TRUE;
