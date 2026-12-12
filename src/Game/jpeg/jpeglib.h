@@ -155,6 +155,27 @@ struct jpeg_inverse_dct
     InverseDct inverse_DCT[4];
 };
 
+struct jpeg_d_main_controller
+{
+    void (*start_pass)(j_decompress_ptr, int);
+    void (*process_data)(j_decompress_ptr, JSAMPARRAY, JDIMENSION *, JDIMENSION);
+};
+
+struct jpeg_d_post_controller
+{
+    void (*start_pass)(j_decompress_ptr, int);
+    void (*post_process_data)(j_decompress_ptr, JSAMPIMAGE, JDIMENSION *, JDIMENSION,
+                              JSAMPARRAY, JDIMENSION *, JDIMENSION);
+};
+
+struct jpeg_upsampler
+{
+    void (*start_pass)(j_decompress_ptr);
+    void (*upsample)(j_decompress_ptr, JSAMPIMAGE, JDIMENSION *, JDIMENSION,
+                     JSAMPARRAY, JDIMENSION *, JDIMENSION);
+    boolean need_context_rows;
+};
+
 struct jpeg_marker_reader
 {
     void (*reset_marker_reader)(j_decompress_ptr);
@@ -382,14 +403,14 @@ struct jpeg_decompress_struct
     int Ss, Se, Ah, Al;
     int unread_marker;
     struct jpeg_decomp_master *master;
-    struct jpeg_d_main_controller *main;
+    jpeg_d_main_controller *main;
     jpeg_d_coef_controller *coef;
-    char pad18c[4];
+    jpeg_d_post_controller *post;
     struct jpeg_input_controller *inputctl;
     jpeg_marker_reader *marker;
     jpeg_entropy_decoder *entropy;
     jpeg_inverse_dct *idct;
-    char pad1a0[4];
+    jpeg_upsampler *upsample;
     struct jpeg_color_deconverter *cconvert;
     char pad1a8[8];
 };
