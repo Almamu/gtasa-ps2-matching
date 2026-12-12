@@ -23114,8 +23114,7 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C21C, name: sbss/D_0066C21C }
       - { start: 0x56b400, type: sbss, vram: 0x0066C220, name: sbss/D_0066C220 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C224, name: sbss/D_0066C224 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C228, name: sbss/D_0066C228 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C22C, name: sbss/D_0066C22C }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C228, name: sbss/streamModule }
       - { start: 0x56b400, type: sbss, vram: 0x0066C230, name: sbss/D_0066C230 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C238, name: sbss/D_0066C238 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C23C, name: sbss/D_0066C23C }

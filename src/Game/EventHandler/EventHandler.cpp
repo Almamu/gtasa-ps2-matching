@@ -4553,11 +4553,10 @@ void CEventHandler::ComputeSpecialResponse(CEvent *pEvent, CTask *pTaskActive, C
 void CEventHandler::ComputeGotKnockedOverByCarResponse(CEvent *pEvent, CTask *pTaskActive, CTask *pTaskActiveSimplest)
 {
     CEventGotKnockedOverByCar *pEventKnockedOver = (CEventGotKnockedOverByCar *)pEvent;
-    if (pEventKnockedOver->GetVehicle() == NULL)
+    CVehicle *const pVehicle = pEventKnockedOver->GetVehicle();
+    if (!pVehicle)
         return;
-
-    CVehicle *pVehicle = pEventKnockedOver->GetVehicle();
-    CPed *pDriver = pVehicle->pDriver;
+    CPed *const pDriver = pVehicle->pDriver;
     const int iTaskType = pEventKnockedOver->GetResponseTaskType();
     switch (iTaskType)
     {

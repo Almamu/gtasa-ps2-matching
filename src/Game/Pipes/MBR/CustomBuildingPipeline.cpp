@@ -3,6 +3,7 @@
 // them (their copies and the functions come out in the original's order); which header gave it isn't known (#4885)
 #include "../../../Game/Audio/AEUserRadioTrackManager.h"
 #include "CustomBuildingPipeline.h"
+#include "../PS2VertexADC.h"
 #include "CustomCarEnvMapPipeline.h"
 #include "CustomPipelinesCommon.h"
 #include "../../RwStuff/PipelinePlugin.h"
@@ -167,4 +168,23 @@ float CCustomBuildingPipeline::GetFxEnvShininess(RpMaterial *pMaterial)
         return 0.0f;
 
     return pData->GetfShininess();
+}
+
+extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
+
+// Names invented. Callbacks for the building material pipeline.
+RwBool SetBuildingVertexADC(const RxPS2AllPipeData *pData, const RwInt8 *pADC,
+                            const RpMeshHeader *pHeader, BuildingVertex *pVertex)
+{
+    return ApplyPS2VertexADC(pData, pADC, pHeader, pVertex);
+}
+
+RwBool BuildingMeshInstanceTest(RxPS2AllPipeData *pData)
+{
+    return func_00393E18(pData);
+}
+
+RwBool BuildingPostMesh(RxPS2AllPipeData *)
+{
+    return TRUE;
 }

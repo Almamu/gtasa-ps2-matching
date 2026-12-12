@@ -170,7 +170,7 @@ glabel func_00535BD0
     /* 435F90 00535E10 01000224 */   addiu     $v0, $zero, 0x1
   .L00535E14:
     /* 435F94 00535E14 2D208001 */  daddu      $a0, $t4, $zero
-    /* 435F98 00535E18 8CC6140C */  jal        func_00531A30
+    /* 435F98 00535E18 8CC6140C */  jal        dpdiv
     /* 435F9C 00535E1C 00000000 */   nop
     /* 435FA0 00535E20 2D204000 */  daddu      $a0, $v0, $zero
     /* 435FA4 00535E24 66E9140C */  jal        func_0053A598
