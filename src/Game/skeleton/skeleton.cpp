@@ -581,6 +581,11 @@ void psTerminate()
 }
 
 #ifdef GTA_PS2
+RwBool psNativeTextureSupport()
+{
+    return TRUE;
+}
+
 extern "C" int D_00667AF0;
 extern "C" RwBool func_0034FDB0(RwUInt32 bufferSize, RwUInt16 entryCount, void *memory);
 extern "C" void func_0034F9E8(RwUInt8 value);
