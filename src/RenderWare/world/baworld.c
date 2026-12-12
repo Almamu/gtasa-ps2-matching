@@ -1017,21 +1017,6 @@ RwBool RpWorldValidatePlugins(RpWorld *world)
     return valid;
 }
 
-static void *WorldClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (RWWORLDGLOBAL(worldListFreeList))
-    {
-        RwFreeListDestroy(RWWORLDGLOBAL(worldListFreeList));
-        RWWORLDGLOBAL(worldListFreeList) = NULL;
-    }
-
-    _rpWorldPipelineClose();
-
-    worldModule.numInstances--;
-
-    return instance;
-}
-
 static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     worldModule.globalsOffset = offset;
@@ -1054,40 +1039,4 @@ static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size)
     worldModule.numInstances++;
 
     return instance;
-}
-
-RwBool RpWorldPluginAttach(void)
-{
-    RwInt32 state;
-
-    state = RwEngineRegisterPlugin(sizeof(rpMaterialGlobals), rwID_MATERIALMODULE, _rpMaterialOpen, _rpMaterialClose);
-    state |= RwEngineRegisterPlugin(sizeof(rpMeshGlobals), rwID_MESHMODULE, _rpMeshOpen, _rpMeshClose);
-    state |= RwEngineRegisterPlugin(sizeof(RwFreeList *), rwID_GEOMETRYMODULE, _rpGeometryOpen, _rpGeometryClose);
-    state |= RwEngineRegisterPlugin(sizeof(rpClumpGlobals), rwID_CLUMPMODULE, _rpClumpOpen, _rpClumpClose);
-    state |= RwEngineRegisterPlugin(sizeof(rpLightGlobals), rwID_LIGHTMODULE, _rpLightOpen, _rpLightClose);
-    state |= RwEngineRegisterPlugin(0, rwID_SECTORMODULE, _rpSectorOpen, _rpSectorClose);
-    state |= RwEngineRegisterPlugin(sizeof(rpWorldGlobals), rwID_WORLDMODULE, WorldOpen, WorldClose);
-    state |= RwEngineRegisterPlugin(0, rwID_BINWORLDMODULE, _rpBinaryWorldOpen, _rpBinaryWorldClose);
-
-    if (state < 0)
-    {
-        return FALSE;
-    }
-
-    if (!_rpWorldObjRegisterExtensions())
-    {
-        return FALSE;
-    }
-
-    if (!_rpClumpRegisterExtensions())
-    {
-        return FALSE;
-    }
-
-    if (!_rxWorldDevicePluginAttach())
-    {
-        return FALSE;
-    }
-
-    return TRUE;
 }

@@ -22,7 +22,6 @@ static RwUInt32 lastSeenSectExtraData;
 static RwUInt32 lastSeenWorldExtraData;
 static RwUInt32 lastSeenWorldRightsPluginId;
 static RwUInt32 lastSeenSectRightsPluginId;
-static RwModuleInfo binWorldModule;
 
 RwStream *_rpReadWorldRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
 {
@@ -1152,19 +1151,4 @@ _rpWorld *_rpWorldChunkInfoRead(RwStream *stream, _rpWorld *worldChunkInfo, RwIn
     *bytesRead = size + rwCHUNKHEADERSIZE;
 
     return worldChunkInfo;
-}
-
-void *_rpBinaryWorldClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    binWorldModule.numInstances--;
-
-    return instance;
-}
-
-/* PC's doesn't store globalsOffset, as Android's does (the SDK's babinwor.obj has the game's bytes) */
-void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    binWorldModule.numInstances++;
-
-    return instance;
 }

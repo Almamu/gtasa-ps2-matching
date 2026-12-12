@@ -1,0 +1,6 @@
+src: src/RenderWare/world/baworldapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RpWorldPluginAttach
+constants:
+  WorldClose: 0x0038A3D8
