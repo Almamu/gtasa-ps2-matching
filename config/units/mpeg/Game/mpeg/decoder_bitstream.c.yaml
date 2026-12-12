@@ -1,6 +1,7 @@
 src: src/Game/mpeg/decoder_bitstream.c
 compiler: ee-gcc2.9-991111
 matched:
+- _clearEach
 - sceMpegAddBs
 - sceMpegGetPictureRAW8
 - sceMpegReset
