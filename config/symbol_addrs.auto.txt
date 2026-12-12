@@ -2752,6 +2752,7 @@ GetNextSpace__5CFontFPc = 0x002A7FD0; // type:func
 ParseToken__5CFontFPcR5CRGBAUcPc = 0x002A8010; // type:func
 FilterOutTokensFromString__5CFontFPc = 0x002A8650; // type:func
 RenderFontBuffer__Fv = 0x002A8710; // type:func
+FindSubFontCharacter__5CFontFUcUc = 0x002A8720; // type:func
 SetScale__5CFontFff = 0x002A88F0; // type:func
 SetScaleLang__5CFontFff = 0x002A8910; // type:func
 SetSlantRefPoint__5CFontFff = 0x002A89C0; // type:func

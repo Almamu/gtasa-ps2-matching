@@ -149,7 +149,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A7444 002A72C4 45242590 */  lbu        $a1, %lo(D_007C2445)($at)
     /* 1A7448 002A72C8 0500A010 */  beqz       $a1, .L002A72E0
     /* 1A744C 002A72CC 2D180000 */   daddu     $v1, $zero, $zero
-    /* 1A7450 002A72D0 C8A10A0C */  jal        func_002A8720
+    /* 1A7450 002A72D0 C8A10A0C */  jal        FindSubFontCharacter__5CFontFUcUc
     /* 1A7454 002A72D4 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A7458 002A72D8 FF004330 */  andi       $v1, $v0, 0xFF
     /* 1A745C 002A72DC 00000000 */  nop
@@ -401,7 +401,7 @@ glabel ProcessCurrentString__5CFontFUcffPc
     /* 1A77CC 002A764C 45242590 */  lbu        $a1, %lo(D_007C2445)($at)
     /* 1A77D0 002A7650 0500A010 */  beqz       $a1, .L002A7668
     /* 1A77D4 002A7654 2D180000 */   daddu     $v1, $zero, $zero
-    /* 1A77D8 002A7658 C8A10A0C */  jal        func_002A8720
+    /* 1A77D8 002A7658 C8A10A0C */  jal        FindSubFontCharacter__5CFontFUcUc
     /* 1A77DC 002A765C 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A77E0 002A7660 FF004330 */  andi       $v1, $v0, 0xFF
     /* 1A77E4 002A7664 00000000 */  nop

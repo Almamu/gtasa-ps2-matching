@@ -1153,60 +1153,40 @@ uint8 CFont::FindSubFontCharacter(uint8 Character, uint8 subfont_type)
     if (subfont_type == SUBFONT_STANDARD)
     {
         if (Character == 26)
-            return 154;
-
+            Character += 128;
         if (Character >= 8 && Character <= 9)
-        {
             Character += 86;
-            return Character;
-        }
-
         if (Character == 4)
-            return 93;
+            Character += 89;
         if (Character == 7)
-            return 206;
+            Character = 206;
         if (Character == 14)
-            return 207;
+            Character = 207;
         if (Character == 1)
-            return 208;
+            Character = 208;
     }
 
     if (Character == 143)
-        return 205;
+        Character = 205;
     if (Character == 31)
-        return 91;
+        Character += 60;
     if (Character == 6)
-        return 10;
+        Character += 53;
     if (Character == 62)
-        return 32;
+        Character = 64;
 
     if (Character >= 16 && Character <= 25)
-    {
         Character += 128;
-        return Character;
-    }
     if (Character >= 33 && Character <= 58)
-    {
         Character += 122;
-        return Character;
-    }
     if (Character >= 65 && Character <= 90)
-    {
         Character += 90;
-        return Character;
-    }
     if (Character >= 96 && Character <= 118)
-    {
         Character += 85;
-        return Character;
-    }
     if (Character >= 119 && Character <= 140)
-    {
         Character += 62;
-        return Character;
-    }
     if (Character >= 141 && Character <= 142)
-        return 204;
+        Character = 204;
 
     return Character;
 }
