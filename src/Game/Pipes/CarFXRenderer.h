@@ -42,6 +42,7 @@ public:
 class CVehicleRendererPS2
 {
 public:
+    static RwBool Initialise();  // 0x0089D0C0
     static RwBool IsPipelineAttached(RpAtomic *pAtomic);  // 3c8d20
     static RpAtomic *AtomicSetup(RpAtomic *pAtomic, void *data);  // 3c8fa0
 };
@@ -52,6 +53,7 @@ public:
 class CVehiclePipelinePS2
 {
 public:
+    static RwBool CreatePipe();  // 0x0089D840
     static RxPipeline *ObjPipeline;  // 0x66C73C
     static RxPipeline *MatPipeline;  // 0x66C738
     static RpAtomic *CustomPipeAtomicSetup(RpAtomic *pAtomic);  // 500620

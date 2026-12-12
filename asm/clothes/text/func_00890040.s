@@ -248,7 +248,7 @@ glabel func_00890040
     /* 2A1C 0089039C 00000000 */   nop
     /* 2A20 008903A0 4CF680C7 */  lwc1       $f0, -0x9B4($gp) /* Failed to symbolize address 0x0066A83C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2A24 008903A4 A001A227 */  addiu      $v0, $sp, 0x1A0
-    /* 2A28 008903A8 FAF70D0C */  jal        func_0037DFE8
+    /* 2A28 008903A8 FAF70D0C */  jal        RpMaterialCreate
     /* 2A2C 008903AC 000040E4 */   swc1      $f0, 0x0($v0)
     /* 2A30 008903B0 000002AE */  sw         $v0, 0x0($s0)
     /* 2A34 008903B4 0000038E */  lw         $v1, 0x0($s0)
@@ -279,7 +279,7 @@ glabel func_00890040
     /* 2A90 00890410 3001A427 */  addiu      $a0, $sp, 0x130
     /* 2A94 00890414 A801ADC7 */  lwc1       $f13, 0x1A8($sp)
     /* 2A98 00890418 A401AEC7 */  lwc1       $f14, 0x1A4($sp)
-    /* 2A9C 0089041C 4047220C */  jal        func_00891D00
+    /* 2A9C 0089041C 4047220C */  jal        ConstructGeometryArray__15CClothesBuilderFPP10RpGeometryPUifff
     /* 2AA0 00890420 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 2AA4 00890424 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 2AA8 00890428 AC00A48F */   lw        $a0, 0xAC($sp)

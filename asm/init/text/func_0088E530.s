@@ -37,7 +37,7 @@ glabel func_0088E530
     /* C0C 0088E58C 01006334 */  ori        $v1, $v1, 0x1
     /* C10 0088E590 0110013C */  lui        $at, (0x10010000 >> 16)
     /* C14 0088E594 20E023AC */  sw         $v1, -0x1FE0($at)
-    /* C18 0088E598 0098090C */  jal        func_00266000
+    /* C18 0088E598 0098090C */  jal        Initialise__6CPoolsFv
     /* C1C 0088E59C 0000A2AC */   sw        $v0, 0x0($a1)
     /* C20 0088E5A0 C47F090C */  jal        InitMatrixArray__10CPlaceableFv
     /* C24 0088E5A4 00000000 */   nop

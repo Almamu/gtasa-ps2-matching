@@ -2424,7 +2424,7 @@ void CVehicleModelInfo::LoadVehicleUpgrades()
     for (i = 0; i < 4; i++)
         ms_numWheelUpgrades[i] = 0;
 
-    for (pLine = CFileLoader::LoadLine(fd); pLine; pLine = CFileLoader::LoadLine(fd))
+    while ((pLine = CFileLoader::LoadLine(fd)) != NULL)
     {
         if (*pLine == '#' || *pLine == '\0')
             continue;
@@ -2450,10 +2450,9 @@ void CVehicleModelInfo::LoadVehicleUpgrades()
                 if (pToken)
                 {
                     int32 index = -1;
-                    CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(pToken, &index);
-
                     i = 0;
-                    for (pToken = strtok(NULL, whitespace); pToken; pToken = strtok(NULL, whitespace))
+                    CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(pToken, &index);
+                    while ((pToken = strtok(NULL, whitespace)) != NULL)
                     {
                         CAtomicModelInfo *pUpgradeInfo = (CAtomicModelInfo *)CModelInfo::GetModelInfo(pToken, &index);
                         pUpgradeInfo->SetupVehicleUpgradeFlags(pToken);
@@ -2490,7 +2489,7 @@ void CVehicleModelInfo::LoadVehicleUpgrades()
                 int32 index = -1;
                 sscanf(pLine, "%d", &wheelClass);
                 strtok(pLine, whitespace);
-                for (pToken = strtok(NULL, whitespace); pToken; pToken = strtok(NULL, whitespace))
+                while ((pToken = strtok(NULL, whitespace)) != NULL)
                 {
                     CAtomicModelInfo *pWheelInfo = (CAtomicModelInfo *)CModelInfo::GetModelInfo(pToken, &index);
                     pWheelInfo->SetupVehicleUpgradeFlags(pToken);
@@ -2763,21 +2762,22 @@ void CStreaming::Init2()
     ms_bIsInitialised = true;
 }
 
+extern RwRaster *GetRasterTex0(RwRaster *raster, uint32 *high, uint32 *low);
+extern RwRaster *SetRasterTex0(RwRaster *raster, uint32 high, uint32 low);
+
 void CVehicleModelInfo::SetupCommonData()
 {
     LoadVehicleColours();
-    CLoadingScreen::NewChunkLoaded();
 
     LoadVehicleUpgrades();
-    CLoadingScreen::NewChunkLoaded();
 
     LoadEnvironmentMaps();
-    CLoadingScreen::NewChunkLoaded();
 
+    CMemoryMgr::PushMemId(15);
     int32 txdSlot = CTxdStore::FindTxdSlot("vehicle");
     if (txdSlot == -1)
         txdSlot = CTxdStore::AddTxdSlot("vehicle");
-    CTxdStore::LoadTxd(txdSlot, "MODELS\\GENERIC\\VEHICLE.TXD");
+    CTxdStore::LoadTxd(txdSlot, "MODELS/GENERIC/VEHICLE.TXD");
     CTxdStore::AddRef(txdSlot);
 
     if (txdSlot != -1)
@@ -2785,7 +2785,13 @@ void CVehicleModelInfo::SetupCommonData()
     ms_pLightsTexture = RwTexDictionaryFindNamedTexture(vehicleTxd, "vehiclelights128");
     ms_pLightsOnTexture = RwTexDictionaryFindNamedTexture(vehicleTxd, "vehiclelightson128");
 
-    CLoadingScreen::NewChunkLoaded();
+    uint32 tex0High, tex0Low;
+    GetRasterTex0(RwTextureGetRaster(ms_pLightsOnTexture), &tex0High, &tex0Low);
+    // Set the low bits of the GS texture base pointer for the lights-on raster.
+    tex0Low &= ~0x18;
+    tex0Low |= 8;
+    SetRasterTex0(RwTextureGetRaster(ms_pLightsOnTexture), tex0High, tex0Low);
+    CMemoryMgr::PopMemId();
 
     CVehicleStructure::m_pInfoPool = new CPool<CVehicleStructure, CVehicleStructure>(NUM_VEHICLE_STRUCTURES, "VehicleStruct");
 

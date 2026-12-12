@@ -1,2 +1,3 @@
+ms_numRuleTags__8CClothes = 0x66C634;
 ms_bFailed__8COctTree = 0x66CC84;
 D_70000020 = 0x70000020;

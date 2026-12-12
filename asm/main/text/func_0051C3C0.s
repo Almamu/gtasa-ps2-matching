@@ -17,7 +17,7 @@ glabel func_0051C3C0
     /* 41C550 0051C3D0 2D88A000 */  daddu      $s1, $a1, $zero
     /* 41C554 0051C3D4 2D80C000 */  daddu      $s0, $a2, $zero
     /* 41C558 0051C3D8 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 41C55C 0051C3DC F8A50D0C */  jal        func_003697E0
+    /* 41C55C 0051C3DC F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
     /* 41C560 0051C3E0 3800A627 */   addiu     $a2, $sp, 0x38
     /* 41C564 0051C3E4 3800A38F */  lw         $v1, 0x38($sp)
     /* 41C568 0051C3E8 FF3F6230 */  andi       $v0, $v1, 0x3FFF
