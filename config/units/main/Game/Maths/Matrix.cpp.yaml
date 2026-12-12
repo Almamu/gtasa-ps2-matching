@@ -8,6 +8,7 @@ matched:
 - ForceUpVector__7CMatrixF7CVector
 - Invert__FRC7CMatrix
 - Invert__FRC7CMatrixR7CMatrix
+- Reorthogonalise__7CMatrixFv
 - ResetOrientation__7CMatrixFv
 - RotateX__7CMatrixFf
 - RotateY__7CMatrixFf
