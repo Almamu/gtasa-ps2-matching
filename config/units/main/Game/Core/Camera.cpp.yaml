@@ -118,6 +118,7 @@ matched:
 - Process_DW_PlaneCam3__4CCamFb
 - Process_DW_PlaneSpotterCam__4CCamFb
 - Process_Fixed__4CCamFRC7CVectorfff
+- Process_FollowCar_SA__4CCamFRC7CVectorfffb
 - Process_M16_1stPerson__4CCamFRC7CVectorfff
 - Process_Rocket__4CCamFRC7CVectorfffb
 - Process_SpecialFixedForSyphon__4CCamFRC7CVectorfff
@@ -463,6 +464,25 @@ constants:
   Process_DW_PlaneSpotterCam__4CCamFb+0x5b0: 0x0066B874
   Process_DW_PlaneSpotterCam__4CCamFb+0x5bc: 0x00665658
   Process_DW_PlaneSpotterCam__4CCamFb+0x5c8: 0x0066B870
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x300: 0x0066B774
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x324: 0x00665394
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x3b4: 0x00665398
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x554: 0x0066539C
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x688: 0x006653A0
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0xf9c: 0x006653A8
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0xfc4: 0x006653A4
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0xfd0: 0x006653AC
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x14d8: 0x006653B0
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x14f4: 0x006653B4
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x151c: 0x0066B778
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x1548: 0x006653B8
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x1610: 0x006653BC
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x1704: 0x006653C0
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x177c: 0x006653C4
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x17fc: 0x006653C8
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x1800: 0x006653D0
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x1820: 0x006653CC
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0x1824: 0x006653D4
   Process_M16_1stPerson__4CCamFRC7CVectorfff+0x50: 0x00663B28
   Process_M16_1stPerson__4CCamFRC7CVectorfff+0x54: 0x00663B50
   Process_M16_1stPerson__4CCamFRC7CVectorfff+0xf0: 0x0066B78C
@@ -526,6 +546,7 @@ shared:
   Fade__7CCameraFfs+0x40: 0x00663848
   LookRight__4CCamFb+0x4dc: 0x0066397C
   LookRight__4CCamFb+0x4f8: 0x00663B84
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb+0xe00: 0x00663854
   Process_M16_1stPerson__4CCamFRC7CVectorfff+0x6cc: 0x00663308
 copies:
   AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf:
@@ -591,6 +612,11 @@ copies:
     Process_Cam_TwoPlayer__4CCamFv:0x618: 0x00663BE8
   Process_Fixed__4CCamFRC7CVectorfff:
     CamControl__7CCameraFv+0x15bc: 0x00663BD0
+  Process_FollowCar_SA__4CCamFRC7CVectorfffb:
+    CamControl__7CCameraFv+0x3d88: 0x00663AE0
+    MakeAngleLessThan180__FRf+0x48: 0x00663ADC
+    Process_FollowCar_SA__4CCamFRC7CVectorfffb:0x168c: 0x00663AE8
+    Process_FollowCar_SA__4CCamFRC7CVectorfffb:0x169c: 0x00663AEC
   Process_M16_1stPerson__4CCamFRC7CVectorfff:
     CamControl__7CCameraFv+0x3d88: 0x00663B40
     Init__4CCamFv+0xd8: 0x00663B70

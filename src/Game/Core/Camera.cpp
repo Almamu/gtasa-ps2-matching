@@ -11993,10 +11993,9 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
             sBlendExtraPos = CMaths::Min(1.0f, sBlendExtraPos + BLEND_EXTRA_POS_RATE * CTimer::GetTimeStep());
 
         static float TRAILER_CAMDIST_MULT = 0.5f;
-        CarLength += (pVehicle->m_pVehicleBeingTowed->GetColModel().GetBoundBoxMax() -
-                      pVehicle->m_pVehicleBeingTowed->GetColModel().GetBoundBoxMin())
-                         .Magnitude() *
-                     TRAILER_CAMDIST_MULT * sBlendExtraPos;
+        CarLength += sBlendExtraPos * TRAILER_CAMDIST_MULT *
+                     (pVehicle->m_pVehicleBeingTowed->GetColModel().GetBoundBoxMax() -
+                      pVehicle->m_pVehicleBeingTowed->GetColModel().GetBoundBoxMin()).Magnitude();
         CarHeight += (CMaths::Max(CarHeight, pVehicle->m_pVehicleBeingTowed->GetColModel().GetBoundBoxMax().z) -
                       CarHeight) *
                      sBlendExtraPos;
@@ -12015,7 +12014,7 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
             sBlendExtraPos = CMaths::Max(0.0f, sBlendExtraPos - BLEND_EXTRA_POS_RATE * CTimer::GetTimeStep());
 
         static float BIKE_WITH_PASSENGER_HEIGHT_ADD = 0.4f;
-        CarHeight += BIKE_WITH_PASSENGER_HEIGHT_ADD * sBlendExtraPos;
+        CarHeight += sBlendExtraPos * BIKE_WITH_PASSENGER_HEIGHT_ADD;
     }
     else
     {
@@ -12119,8 +12118,9 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
         fTargetBeta += TWOPI;
 
     float fHeadingBeta = 0.0f;
-    if (pVehicle->GetMoveSpeed().Magnitude2D() > 0.02f)
-        fHeadingBeta = CMaths::ATan2(-pVehicle->GetMoveSpeed().x, pVehicle->GetMoveSpeed().y) - HALFPI;
+    const CVector &moveSpeed = pVehicle->GetMoveSpeed();
+    if (moveSpeed.Magnitude2D() > 0.02f)
+        fHeadingBeta = CMaths::ATan2(-moveSpeed.x, moveSpeed.y) - HALFPI;
     else
         fHeadingBeta = fTargetBeta;
 
@@ -12135,9 +12135,7 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
 
         float fAltSpeed = DotProduct(Front, pVehicle->GetMoveSpeed());
         fAltSpeed = (pVehicle->GetMoveSpeed() - fAltSpeed * Front).Magnitude();
-        // RV (#3296): libGTASA inlines CMaths::Min here (4328, Android's text), but it gives other bytes (5245b0 is
-        // 0x11 bytes shorter: the DotProduct and Magnitude above are scheduled differently) (mth, 2026-11-21)
-        fDiffMult = MIN(1.0f, fDiffMult * fAltSpeed);
+        fDiffMult = MIN(1.0f, fAltSpeed * fDiffMult);
     }
 
     // RV (#3296): libGTASA inlines CMaths::Max(CMaths::Min(...)) for this cap (4330, Android's one-line
@@ -12180,8 +12178,9 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
             float fVehicleHeight = pVehicle->GetHeightAboveRoad();
             fVehicleHeight += vecTargetCoords.z - pVehicle->GetPosition().z;
 
-            float fBetaDiff = CMaths::ASin(CMaths::Abs(CMaths::Sin(Beta - (pVehicle->GetHeading() - HALFPI))));
             float fCornerAngle = CMaths::ATan2(vehCol.GetBoundBoxMax().x, -vehCol.GetBoundBoxMin().y);
+            float fBetaDiff = Beta - (pVehicle->GetHeading() - HALFPI);
+            fBetaDiff = CMaths::ASin(CMaths::Abs(CMaths::Sin(fBetaDiff)));
 
             static float STICK_DOWN_WIDTH_ADD = 1.2f;
             static float STICK_DOWN_LENGTH_ADD = 1.5f;
@@ -12194,11 +12193,11 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
             else
                 fVehicleDist = (STICK_DOWN_LENGTH_ADD - vehCol.GetBoundBoxMin().y) / CMaths::Cos(fBetaDiff);
 
-            fAlphaUpLimit =
-                CMaths::Cos(Beta - (pVehicle->GetHeading() - HALFPI)) *
-                    CMaths::ATan2(pVehicle->GetMatrix().GetForward().z,
-                                  pVehicle->GetMatrix().GetForward().Magnitude2D()) +
-                CMaths::ATan2(fVehicleHeight, fVehicleDist * STICK_DOWN_DIST_LIMIT_MULT);
+            fVehicleDist *= STICK_DOWN_DIST_LIMIT_MULT;
+            fAlphaUpLimit = CMaths::ATan2(fVehicleHeight, fVehicleDist);
+            fAlphaUpLimit += CMaths::Cos(Beta - (pVehicle->GetHeading() - HALFPI)) *
+                             CMaths::ATan2(pVehicle->GetMatrix().GetForward().z,
+                                           pVehicle->GetMatrix().GetForward().Magnitude2D());
 
             if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
                 ((CAutomobile *)pVehicle)->nNoOfContactWheels > 1 &&
@@ -12216,8 +12215,8 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
     else if (fTargetAlpha < -CARCAM_SET[nType].fDownLimit)
         fTargetAlpha = -CARCAM_SET[nType].fDownLimit;
 
-    fDiffCap = CTimer::GetTimeStep() * CARCAM_SET[nType].fDiffAlphaCap;
     fDiffMult = CMaths::Pow(CARCAM_SET[nType].fDiffAlphaRate, CTimer::GetTimeStep());
+    fDiffCap = CTimer::GetTimeStep() * CARCAM_SET[nType].fDiffAlphaCap;
 
     // RV (#3296): libGTASA inlines CMaths::Max(CMaths::Min(...)) for this cap (4409, Android's one-line
     // form), but PC caps with these tests: that form gives other bytes (5245b0 differs) (mth, 2026-11-21)
@@ -12230,27 +12229,22 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
     float StickBetaOffset = -pPad->AimWeaponLeftRight(NULL);
     float StickAlphaOffset = pPad->AimWeaponUpDown(NULL);
 
-    if (CCamera::m_bUseMouse3rdPerson)
-        StickAlphaOffset = 0.0f;
-
-    float fFOVScale = FOV / CAM_LOOK_RATE_FOV;
-    StickBetaOffset = CMaths::Abs(StickBetaOffset) * (fFOVScale / 14.0f) * StickBetaOffset * AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS;
-    StickAlphaOffset = CMaths::Abs(StickAlphaOffset) * (fFOVScale * (0.6f / 14.0f)) * StickAlphaOffset * AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS;
+    StickBetaOffset = (1.0f / 14.0f * (FOV / CAM_LOOK_RATE_FOV)) *
+                      (StickBetaOffset * (AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS * CMaths::Abs(StickBetaOffset)));
+    StickAlphaOffset = (0.6f / 14.0f * (FOV / CAM_LOOK_RATE_FOV)) *
+                       (StickAlphaOffset * (AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS * CMaths::Abs(StickAlphaOffset)));
 
     bool bFixAlphaAngle = true;
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3324).
-    // libGTASA's DWARF declares ModelIndex uint32 (line 4436); with uint32 the function is 1975 bytes
-    // off
-    int16 ModelIndex = pVehicle->GetModelIndex();
+    int32 ModelIndex = pVehicle->GetModelIndex();
     if (ModelIndex == MODEL_PACKER || ModelIndex == MODEL_DOZER || ModelIndex == MODEL_DUMPER ||
         ModelIndex == MODEL_CEMENT || ModelIndex == MODEL_ANDROM || ModelIndex == MODEL_HYDRA ||
         ModelIndex == MODEL_TOWTRUCK || ModelIndex == MODEL_FORKLIFT || ModelIndex == MODEL_TRACTOR)
         StickAlphaOffset = 0.0f;
     else if (ModelIndex == MODEL_RCTIGER ||
-             pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR && (pVehicle->hFlagsLocal & HF_HYDRAULICS_INSTALLED))
+             (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR && (pVehicle->hFlagsLocal & HF_HYDRAULICS_INSTALLED)))
     {
-        StickBetaOffset = 0.0f;
         StickAlphaOffset = 0.0f;
+        StickBetaOffset = 0.0f;
     }
     else
         bFixAlphaAngle = false;
@@ -12266,16 +12260,13 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
         pVehicle->pDriver->GetPedIntelligence()->GetTaskActive()->GetTaskType() != CTaskTypes::TASK_COMPLEX_LEAVE_CAR)
     {
         float fStickY = pPad->GetSteeringUpDown();
-        StickAlphaOffset +=
-            CMaths::Abs(fStickY) * ((FOV / CAM_LOOK_RATE_FOV) * (0.6f / 14.0f)) * fStickY * AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS * 0.5f;
+        fStickY = (0.6f / 14.0f * (FOV / CAM_LOOK_RATE_FOV)) *
+                  (fStickY * (0.5f * AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS * CMaths::Abs(fStickY)));
+        StickAlphaOffset += fStickY;
     }
 
     if (StickAlphaOffset > 0.0f)
         StickAlphaOffset *= 0.5f;
-
-    bool bUsingMouse = false;
-    // no mouse look on the PS2: its CControllerState has no mouse look button, and CCamera::m_bUseMouse3rdPerson is
-    // read by three functions there
 
     if (pVehicle->pPassengers[0] && pVehicle->pPassengers[0]->GetPedIntelligence()->GetTaskActive() &&
         pVehicle->pPassengers[0]->GetPedIntelligence()->GetTaskActive()->GetTaskType() ==
@@ -12286,7 +12277,7 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
         {
             static float PROSTITUTE_CAM_ALPHA_ANGLE = 0.1f;
             static float PROSTITUTE_CAM_ALPHA_RATE = 0.0035f;
-            if (fAlphaUpLimit - PROSTITUTE_CAM_ALPHA_ANGLE > Alpha)
+            if (Alpha < fAlphaUpLimit - PROSTITUTE_CAM_ALPHA_ANGLE)
                 StickAlphaOffset = CTimer::GetTimeStep() * PROSTITUTE_CAM_ALPHA_RATE;
             else
                 StickAlphaOffset = 0.0f;
@@ -12301,7 +12292,7 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
         if (gLastCamMode != MODE_CAM_ON_A_STRING)
             gAcquiredAlpha = false;
 
-        if (!gAcquiredAlpha && CMaths::Abs(fCamAlpha + Alpha) > 0.05f)
+        if (!gAcquiredAlpha && CMaths::Abs(Alpha + fCamAlpha) > 0.05f)
             StickAlphaOffset = (-fCamAlpha - Alpha) * gStickAlphaFix;
         else
             gAcquiredAlpha = true;
@@ -12320,17 +12311,14 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
     else if (fCamControlBetaSpeed < -fDiffCap)
         fCamControlBetaSpeed = -fDiffCap;
 
-    BetaSpeed = (1.0f - fDiffMult) * fCamControlBetaSpeed + fDiffMult * BetaSpeed;
+    BetaSpeed = fDiffMult * BetaSpeed + (1.0f - fDiffMult) * fCamControlBetaSpeed;
 
     // real name unknown: named from its use in CCam::Process_FollowCar_SA (was unk_8ccebc)
     static float fCarBetaSpeedMin = 0.0001f;
     if (CMaths::Abs(BetaSpeed) < fCarBetaSpeedMin)
         BetaSpeed = 0.0f;
 
-    if (bUsingMouse)
-        Beta += StickBetaOffset;
-    else
-        Beta += CTimer::GetTimeStep() * BetaSpeed;
+    Beta += CTimer::GetTimeStep() * BetaSpeed;
 
     if (TheCamera.m_bJustCameOutOfGarage)
         Beta = CGeneral::GetATanOfXY(Front.x, Front.y) + PI;
@@ -12353,7 +12341,7 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
         }
     }
 
-    AlphaSpeed = (1.0f - fDiffMult) * StickAlphaOffset + fDiffMult * AlphaSpeed;
+    AlphaSpeed = fDiffMult * AlphaSpeed + (1.0f - fDiffMult) * StickAlphaOffset;
 
     if (StickAlphaOffset > 0.0f)
         fDiffCap *= 0.5f;
@@ -12368,16 +12356,8 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
     if (CMaths::Abs(AlphaSpeed) < fCarAlphaSpeedMin)
         AlphaSpeed = 0.0f;
 
-    if (bUsingMouse)
-    {
-        fTargetAlpha += StickAlphaOffset;
-        Alpha += StickAlphaOffset;
-    }
-    else
-    {
-        fTargetAlpha += CTimer::GetTimeStep() * AlphaSpeed;
-        Alpha += fTargetDiff;
-    }
+    fTargetAlpha += CTimer::GetTimeStep() * AlphaSpeed;
+    Alpha += fTargetDiff;
 
     if (Alpha > fAlphaUpLimit)
     {
