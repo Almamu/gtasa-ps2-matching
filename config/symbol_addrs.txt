@@ -303,3 +303,11 @@ ConvertDataToGameUnits__16cHandlingDataMgrFP13tHandlingData = 0x001660F0; // typ
 
 // The boat input override reads brake, acceleration and steering from the selected pad.
 ProcessControlInputs__5CBoatFUc = 0x00160280; // type:func
+
+// Element constructor and destructor copies used by the script arrays at 0x00658B60.
+__ct__25script_searchlight_structFv = 0x001FFBF0; // type:func
+__dt__22intro_script_rectangleFv = 0x001FFC00; // type:func
+__ct__22intro_script_rectangleFv = 0x001FFC50; // type:func
+__dt__15intro_text_lineFv = 0x001FFC60; // type:func
+__ct__15intro_text_lineFv = 0x001FFCB0; // type:func
+__ct__20script_sphere_structFv = 0x001FFCC0; // type:func
