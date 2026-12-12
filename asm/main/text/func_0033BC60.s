@@ -26,13 +26,13 @@ glabel func_0033BC60
     /* 23BE14 0033BC94 40C3A524 */   addiu     $a1, $a1, %lo(func_0033C340)
     /* 23BE18 0033BC98 2400A38F */  lw         $v1, 0x24($sp)
     /* 23BE1C 0033BC9C 03006014 */  bnez       $v1, .L0033BCAC
-    /* 23BE20 0033BCA0 6000043C */   lui       $a0, %hi(D_00600418)
+    /* 23BE20 0033BCA0 6000043C */   lui       $a0, %hi(texDictTKList)
     /* 23BE24 0033BCA4 08000010 */  b          .L0033BCC8
     /* 23BE28 0033BCA8 2D180000 */   daddu     $v1, $zero, $zero
   .L0033BCAC:
     /* 23BE2C 0033BCAC 2D280002 */  daddu      $a1, $s0, $zero
     /* 23BE30 0033BCB0 BCE10C0C */  jal        _rwPluginRegistryGetSize
-    /* 23BE34 0033BCB4 18048424 */   addiu     $a0, $a0, %lo(D_00600418)
+    /* 23BE34 0033BCB4 18048424 */   addiu     $a0, $a0, %lo(texDictTKList)
     /* 23BE38 0033BCB8 2000A38F */  lw         $v1, 0x20($sp)
     /* 23BE3C 0033BCBC 0C006324 */  addiu      $v1, $v1, 0xC
     /* 23BE40 0033BCC0 21186200 */  addu       $v1, $v1, $v0
@@ -97,9 +97,9 @@ glabel func_0033BC60
     /* 23BF20 0033BDA0 1400A2AF */  sw         $v0, 0x14($sp)
     /* 23BF24 0033BDA4 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23BF28 0033BDA8 1000B1AF */   sw        $s1, 0x10($sp)
-    /* 23BF2C 0033BDAC 6000043C */  lui        $a0, %hi(D_00600418)
+    /* 23BF2C 0033BDAC 6000043C */  lui        $a0, %hi(texDictTKList)
     /* 23BF30 0033BDB0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 23BF34 0033BDB4 18048424 */  addiu      $a0, $a0, %lo(D_00600418)
+    /* 23BF34 0033BDB4 18048424 */  addiu      $a0, $a0, %lo(texDictTKList)
     /* 23BF38 0033BDB8 42E10C0C */  jal        _rwPluginRegistryWriteDataChunks
     /* 23BF3C 0033BDBC 2D300002 */   daddu     $a2, $s0, $zero
     /* 23BF40 0033BDC0 01004050 */  beql       $v0, $zero, .L0033BDC8

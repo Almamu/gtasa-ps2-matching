@@ -859,6 +859,18 @@ materialRightsPlugin = 0x0066C3B8; // type:u32
 materialRightsValue = 0x0066C3BC; // type:u32
 _rpMaterialFreeList = 0x0082A9A0; // size:0x28
 
+// RenderWare texture streaming.
+RwTextureStreamWrite = 0x0033B8F8; // type:func
+RwTextureRegisterPluginStream = 0x0033C0D0; // type:func
+RwTextureSetStreamAlwaysCallBack = 0x0033C108; // type:func
+RwTextureStreamGetSize = 0x0033C130; // type:func
+RwTexDictionaryRegisterPluginStream = 0x0033C190; // type:func
+RwTexDictionarySetStreamAlwaysCallBack = 0x0033C1C8; // type:func
+RwTexDictionaryStreamGetSize = 0x0033C1F0; // type:func
+_rwTextureChunkInfoRead = 0x0033C268; // type:func
+textureTKList = 0x00600400; // size:0x18
+texDictTKList = 0x00600418; // size:0x18
+
 // RenderWare toolkit plugin registry and binary streaming.
 _rwPluginRegistryReadDataChunks = 0x003382C8; // type:func
 _rwPluginRegistryAddPluginStream = 0x00338458; // type:func

@@ -26,9 +26,9 @@ glabel func_0033C3E8
     /* 23C59C 0033C41C 09F84000 */  jalr       $v0
     /* 23C5A0 0033C420 2D282002 */   daddu     $a1, $s1, $zero
     /* 23C5A4 0033C424 1D004010 */  beqz       $v0, .L0033C49C
-    /* 23C5A8 0033C428 6000023C */   lui       $v0, %hi(D_00600400)
+    /* 23C5A8 0033C428 6000023C */   lui       $v0, %hi(textureTKList)
     /* 23C5AC 0033C42C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 23C5B0 0033C430 00045224 */  addiu      $s2, $v0, %lo(D_00600400)
+    /* 23C5B0 0033C430 00045224 */  addiu      $s2, $v0, %lo(textureTKList)
     /* 23C5B4 0033C434 BCE10C0C */  jal        _rwPluginRegistryGetSize
     /* 23C5B8 0033C438 2D204002 */   daddu     $a0, $s2, $zero
     /* 23C5BC 0033C43C 0000A38F */  lw         $v1, 0x0($sp)
