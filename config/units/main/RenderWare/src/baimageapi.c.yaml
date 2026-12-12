@@ -2,6 +2,7 @@ src: src/RenderWare/src/baimageapi.c
 compiler: ee-gcc2.95.3-136
 flags: -O2 -funroll-loops
 matched:
+- RwImageCopy
 - RwImageCreate
 - RwImageDestroy
 - RwImageFormatSetFreeListCreateParams

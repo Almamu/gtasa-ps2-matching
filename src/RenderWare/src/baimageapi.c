@@ -2,9 +2,13 @@
 #include "plcore/batkreg.h"
 
 #include <math.h>
+#include <string.h>
+
+extern RwBool ImageConvertDepth(RwImage *destImage, const RwImage *sourceImage);
 
 enum
 {
+    rwIMAGEGAMMACORRECTED = 2,
     rwCHUNKHEADERSIZE = 12,
     rwLIBRARYCURRENTVERSION = 0x36003,
     rwLIBRARYBUILD = 0xFFFF,
@@ -217,4 +221,52 @@ RwBool RwImageSetGamma(RwReal gammaValue)
     }
 
     return TRUE;
+}
+
+static inline RwBool ImageStraightCopy(RwImage *ipDestin, const RwImage *ipSource)
+{
+    RwInt32 i;
+    RwInt32 nSpanLength;
+    const RwUInt8 *cpSrc;
+    RwUInt8 *cpDst;
+
+    if (ipDestin->palette && ipSource->palette && (ipSource->depth <= 8))
+    {
+        memcpy(ipDestin->palette, ipSource->palette, (1 << ipSource->depth) * sizeof(RwRGBA));
+    }
+
+    nSpanLength = ((ipDestin->depth + 7) >> 3) * ipDestin->width;
+    cpSrc = ipSource->cpPixels;
+    cpDst = ipDestin->cpPixels;
+    for (i = 0; i < ipDestin->height; i++)
+    {
+        memcpy(cpDst, cpSrc, nSpanLength);
+        cpDst += ipDestin->stride;
+        cpSrc += ipSource->stride;
+    }
+
+    return TRUE;
+}
+
+RwImage *RwImageCopy(RwImage *destImage, const RwImage *sourceImage)
+{
+    if (destImage->depth == sourceImage->depth)
+    {
+        if (!ImageStraightCopy(destImage, sourceImage))
+        {
+            destImage = NULL;
+        }
+    }
+    else
+    {
+        if (!ImageConvertDepth(destImage, sourceImage))
+        {
+            destImage = NULL;
+        }
+    }
+
+    destImage->flags &= ~rwIMAGEGAMMACORRECTED;
+    destImage->flags |= sourceImage->flags & rwIMAGEGAMMACORRECTED;
+
+    return destImage;
 }
