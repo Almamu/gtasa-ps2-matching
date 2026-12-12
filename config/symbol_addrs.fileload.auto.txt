@@ -30,6 +30,7 @@ LoadCollisionFile__11CFileLoaderFPCcUc = 0x008924A0; // type:func
 LoadCollisionFileFirstTime__11CFileLoaderFPUcUiUc = 0x00892640; // type:func
 MatchAllModelStrings__Fv = 0x008935F0; // type:func
 LoadVehicleColours__17CVehicleModelInfoFv = 0x00895040; // type:func
+BlendDirtPalette__FPUiPCUiUiii = 0x00895720; // type:func
 FindPedRaceFromName__11CPopulationFPc = 0x00895C60; // type:func
 Init__20CLinkList_LT_P7CEntity_GT_Fi = 0x00896010; // type:func
 __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc = 0x008960D0; // type:func

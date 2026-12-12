@@ -15,6 +15,7 @@ matched:
 - PlayerControlZeldaWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
 - PlayerControlZelda__23CTaskSimplePlayerOnFootFP10CPlayerPedb
 - ProcessControlAI__15CTaskSimpleSwimFP4CPed
+- ProcessEffects__15CTaskSimpleSwimFP4CPed
 - ProcessPed__15CTaskSimpleSwimFP4CPed
 - ProcessPed__23CTaskSimplePlayerOnFootFP4CPed
 - ProcessSwimAnims__15CTaskSimpleSwimFP4CPed
@@ -23,18 +24,33 @@ matched:
 - __dt__15CTaskSimpleSwimFv
 - __dt__23CTaskSimplePlayerOnFootFv
 constants:
+  '@STRING@CreateFxSystem__15CTaskSimpleSwimFP4CPedP11RwMatrixTag': 0x00625660
   Clone__23CTaskSimplePlayerOnFootCFv+0x28: 0x006256B0
   PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0xe8: 0x00625640
   PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x1ec: 0x0066C4FC
   PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x224: 0x00667FE4
   PlayerControlDucked__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x170: 0x00667FE8
   ProcessControlAI__15CTaskSimpleSwimFP4CPed+0x5c4: 0x00667FF4
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x3b8: 0x006638F8
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x3c8: 0x00625670
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x43c: 0x00625680
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x4b0: 0x00625690
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x524: 0x006256A0
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x6ac: 0x0066C500
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x6d4: 0x00840570
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x2a8: 0x006513E0
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x5f4: 0x006638A4
   __ct__23CTaskSimplePlayerOnFootFv+0x18: 0x00625620
 shared:
   PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x2b0: 0x006635FC
   PlayerControlFighter__23CTaskSimplePlayerOnFootFP10CPlayerPed+0xc4: 0x0066353C
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x78: 0x006638D0
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x294: 0x006637A4
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x298: 0x00663360
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x6d8: 0x00663848
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x5cc: 0x00663540
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x600: 0x006632C0
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x6e4: 0x00663758
+borrows:
+  ProcessEffects__15CTaskSimpleSwimFP4CPed:
+    PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x2b0: 0x00663798

@@ -1,6 +1,7 @@
 src: src/Game/Control/trafficlights.cpp
 flags: -O4 -pragma 'cpp_extensions on'
 matched:
+- DisplayActualLight__14CTrafficLightsFP7CEntity
 - FindOrientationForTrafficLightType__14CTrafficLightsFP7CEntity
 - FindTrafficLightTypeFromOrientation__14CTrafficLightsFf
 - FindTrafficLightType__14CTrafficLightsFP7CEntity
@@ -13,5 +14,33 @@ matched:
 - ShouldCarStopForBridge__14CTrafficLightsFP8CVehicle
 - ShouldCarStopForLight__14CTrafficLightsFP8CVehicleb
 constants:
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x6c: 0x00663374
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x5ec: 0x006652A8
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x63c: 0x00663378
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x890: 0x0066337C
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x898: 0x00663380
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x89c: 0x00663384
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x8a0: 0x00663388
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x8a4: 0x0066338C
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x8bc: 0x0066B6E4
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x8c8: 0x00663390
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x8cc: 0x006FE278
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x8d4: 0x00663394
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x8dc: 0x00663398
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x8f4: 0x0066B6E8
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x900: 0x0066339C
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x904: 0x006FE288
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x914: 0x006633A0
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x970: 0x0066B6EC
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x97c: 0x006633A4
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x980: 0x006FE298
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x988: 0x006633A8
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x990: 0x006633AC
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x9a8: 0x0066B6F0
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x9b8: 0x006FE2A8
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x9c0: 0x006633B0
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x9c8: 0x006633B4
   FindOrientationForTrafficLightType__14CTrafficLightsFP7CEntity+0x60: 0x0066321C
   ShouldCarStopForLight__14CTrafficLightsFP8CVehicleb+0x208: 0x00663788
+shared:
+  DisplayActualLight__14CTrafficLightsFP7CEntity+0x294: 0x00663304

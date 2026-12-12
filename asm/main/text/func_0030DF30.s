@@ -1647,7 +1647,7 @@ glabel func_0030DF30
     /* 20F88C 0030F70C 2D02A427 */  addiu      $a0, $sp, 0x22D
     /* 20F890 0030F710 C401ADC7 */  lwc1       $f13, 0x1C4($sp)
     /* 20F894 0030F714 C801AEC7 */  lwc1       $f14, 0x1C8($sp)
-    /* 20F898 0030F718 B01B0A0C */  jal        func_00286EC0
+    /* 20F898 0030F718 B01B0A0C */  jal        FindRoofZFor3DCoord__6CWorldFfffPb
     /* 20F89C 0030F71C 2D02A0A3 */   sb        $zero, 0x22D($sp)
     /* 20F8A0 0030F720 2D02A293 */  lbu        $v0, 0x22D($sp)
     /* 20F8A4 0030F724 14004014 */  bnez       $v0, .L0030F778

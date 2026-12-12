@@ -173,15 +173,13 @@ void CRope::CreateHookObjectForRope()
     m_WinchDisabled = 0;
 }
 
-// Each loop declares a DistBetweenLinks next to OldCoors, where libGTASA's DWARF has the three (Ropes.cpp:329, 347, 361),
-// but PC works the length out twice, for the test and again for the divisor (two fsqrts a loop), where Android's text
-// tests the local
 bool CRope::UpdateWeightInRope(CVector WeightCoors, float RelativeWeight, CVector *pNewWeightCoors)
 {
     Int32 i;
     CVector RopeBase = aCoors[FixedAtNode];
     float RopeLength = (ROPE_NUM_POINTS - 1 - FixedAtNode) * m_SegmentLength;
     CVector Diff = WeightCoors - RopeBase;
+    // TODO(#325): The rope distance calculations use CVector::Magnitude's PS2 inline assembly.
     float Dist = Diff.Magnitude();
 
     aCoors[31] = WeightCoors;
@@ -193,12 +191,11 @@ bool CRope::UpdateWeightInRope(CVector WeightCoors, float RelativeWeight, CVecto
             for (Int32 Point = ROPE_NUM_POINTS - 1; Point > FixedAtNode + 1; Point--)
             {
                 CVector OldCoors = aCoors[Point - 1];
-                float DistBetweenLinks;
                 if ((aCoors[Point] - aCoors[Point - 1]).Magnitude() > m_SegmentLength)
                 {
-                    DistBetweenLinks = (aCoors[Point] - aCoors[Point - 1]).Magnitude();
                     aCoors[Point - 1] =
-                        aCoors[Point] + (aCoors[Point - 1] - aCoors[Point]) * (m_SegmentLength / DistBetweenLinks);
+                        aCoors[Point] + (aCoors[Point - 1] - aCoors[Point]) *
+                                            (m_SegmentLength / (aCoors[Point] - aCoors[Point - 1]).Magnitude());
                     aSpeeds[Point - 1] = (aCoors[Point - 1] - OldCoors) / CTimer::GetTimeStep();
                 }
                 else
@@ -207,27 +204,25 @@ bool CRope::UpdateWeightInRope(CVector WeightCoors, float RelativeWeight, CVecto
             for (Int32 Point = FixedAtNode + 1; Point < ROPE_NUM_POINTS - 1; Point++)
             {
                 CVector OldCoors = aCoors[Point];
-                float DistBetweenLinks;
                 if ((aCoors[Point] - aCoors[Point - 1]).Magnitude() > m_SegmentLength)
                 {
-                    DistBetweenLinks = (aCoors[Point] - aCoors[Point - 1]).Magnitude();
                     aCoors[Point] =
-                        aCoors[Point - 1] + (aCoors[Point] - aCoors[Point - 1]) * (m_SegmentLength / DistBetweenLinks);
+                        aCoors[Point - 1] + (aCoors[Point] - aCoors[Point - 1]) *
+                                                (m_SegmentLength / (aCoors[Point] - aCoors[Point - 1]).Magnitude());
                 }
             }
         }
         for (Int32 Point = ROPE_NUM_POINTS - 1; Point > FixedAtNode + 1; Point--)
         {
             CVector OldCoors = aCoors[Point - 1];
-            float DistBetweenLinks;
             if ((aCoors[Point] - aCoors[Point - 1]).Magnitude() > m_SegmentLength)
             {
-                DistBetweenLinks = (aCoors[Point] - aCoors[Point - 1]).Magnitude();
                 aCoors[Point - 1] =
-                    aCoors[Point] + (aCoors[Point - 1] - aCoors[Point]) * (m_SegmentLength / DistBetweenLinks);
+                    aCoors[Point] + (aCoors[Point - 1] - aCoors[Point]) *
+                                            (m_SegmentLength / (aCoors[Point] - aCoors[Point - 1]).Magnitude());
             }
             else
-                break;
+                return false;
         }
         return false;
     }

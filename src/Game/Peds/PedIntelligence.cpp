@@ -3140,18 +3140,17 @@ void CPedIntelligence::FlushImmediately(const bool bRestartDefaultTasks)
     if (pTask && pTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_HOLD_ENTITY)
     {
         CTaskSimpleHoldEntity *pHoldEntityTask = (CTaskSimpleHoldEntity *)pTask;
-        if (pHoldEntityTask->GetEntityBeingHeld())
+        if (!pHoldEntityTask->GetEntityBeingHeld())
+            pTaskHold = NULL;
+        else if (pHoldEntityTask->GetEntityBeingHeld()->GetIsTypeObject())
         {
-            if (pHoldEntityTask->GetEntityBeingHeld()->GetIsTypeObject())
-            {
-                objCreatedBy = ((CObject *)pHoldEntityTask->GetEntityBeingHeld())->ObjectCreatedBy;
-                bVisible = pHoldEntityTask->GetEntityBeingHeld()->m_nFlags.bIsVisible;
-                pTaskHold = pTask->Clone();
-            }
-            else
-            {
-                pTaskHold = pTask->Clone();
-            }
+            objCreatedBy = ((CObject *)pHoldEntityTask->GetEntityBeingHeld())->ObjectCreatedBy;
+            bVisible = pHoldEntityTask->GetEntityBeingHeld()->m_nFlags.bIsVisible;
+            pTaskHold = pTask->Clone();
+        }
+        else
+        {
+            pTaskHold = pTask->Clone();
         }
     }
 
@@ -3171,7 +3170,7 @@ void CPedIntelligence::FlushImmediately(const bool bRestartDefaultTasks)
     if (pTaskGroup)
     {
         CPedGroup *pPedGroup = CPedGroups::GetPedsGroup(m_pPed);
-        if (pPedGroup && !m_pPed->IsPlayer())
+        if (pPedGroup)
         {
             pPedGroup->GetGroupIntelligence()->ComputeDefaultTasks(m_pPed);
             AddTaskPrimary(pTaskGroup, false);
