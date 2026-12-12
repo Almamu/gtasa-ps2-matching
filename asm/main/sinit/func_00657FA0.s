@@ -20,9 +20,9 @@ glabel func_00657FA0
     /* 55813C 00657FBC 34000724 */  addiu      $a3, $zero, 0x34
     /* 558140 00657FC0 1859150C */  jal        __construct_array
     /* 558144 00657FC4 30000824 */   addiu     $t0, $zero, 0x30
-    /* 558148 00657FC8 6800043C */  lui        $a0, %hi(D_0067AD40)
+    /* 558148 00657FC8 6800043C */  lui        $a0, %hi(aPolyBunches__8CShadows)
     /* 55814C 00657FCC 1200053C */  lui        $a1, %hi(__ct__10CPolyBunchFv)
-    /* 558150 00657FD0 40AD8424 */  addiu      $a0, $a0, %lo(D_0067AD40)
+    /* 558150 00657FD0 40AD8424 */  addiu      $a0, $a0, %lo(aPolyBunches__8CShadows)
     /* 558154 00657FD4 C0D0A524 */  addiu      $a1, $a1, %lo(__ct__10CPolyBunchFv)
     /* 558158 00657FD8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55815C 00657FDC 68000724 */  addiu      $a3, $zero, 0x68

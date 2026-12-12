@@ -28,7 +28,7 @@ glabel RpGeometryCreate
     /* 27B1D4 0037B054 03004014 */  bnez       $v0, .L0037B064
     /* 27B1D8 0037B058 1000BFFF */   sd        $ra, 0x10($sp)
     /* 27B1DC 0037B05C 0E00C306 */  bgezl      $s6, .L0037B098
-    /* 27B1E0 0037B060 6000033C */   lui       $v1, %hi(D_00601220)
+    /* 27B1E0 0037B060 6000033C */   lui       $v1, %hi(geometryTKList)
   .L0037B064:
     /* 27B1E4 0037B064 C5008006 */  bltz       $s4, .L0037B37C
     /* 27B1E8 0037B068 2A107400 */   slt       $v0, $v1, $s4
@@ -49,7 +49,7 @@ glabel RpGeometryCreate
     /* 27B220 0037B0A0 2DF06000 */  daddu      $fp, $v1, $zero
     /* 27B224 0037B0A4 FF00B332 */  andi       $s3, $s5, 0xFF
     /* 27B228 0037B0A8 03004010 */  beqz       $v0, .L0037B0B8
-    /* 27B22C 0037B0AC 2012648C */   lw        $a0, %lo(D_00601220)($v1)
+    /* 27B22C 0037B0AC 2012648C */   lw        $a0, %lo(geometryTKList)($v1)
     /* 27B230 0037B0B0 06000010 */  b          .L0037B0CC
     /* 27B234 0037B0B4 02940200 */   srl       $s2, $v0, 16
   .L0037B0B8:
@@ -130,7 +130,7 @@ glabel RpGeometryCreate
     /* 27B348 0037B1C8 100036AE */  sw         $s6, 0x10($s1)
     /* 27B34C 0037B1CC 5B006014 */  bnez       $v1, .L0037B33C
     /* 27B350 0037B1D0 140034AE */   sw        $s4, 0x14($s1)
-    /* 27B354 0037B1D4 2012C28F */  lw         $v0, %lo(D_00601220)($fp)
+    /* 27B354 0037B1D4 2012C28F */  lw         $v0, %lo(geometryTKList)($fp)
     /* 27B358 0037B1D8 08006332 */  andi       $v1, $s3, 0x8
     /* 27B35C 0037B1DC 06006010 */  beqz       $v1, .L0037B1F8
     /* 27B360 0037B1E0 21282202 */   addu      $a1, $s1, $v0
@@ -236,7 +236,7 @@ glabel RpGeometryCreate
     /* 27B4C0 0037B340 50E90D0C */  jal        func_0037A540
     /* 27B4C4 0037B344 01000524 */   addiu     $a1, $zero, 0x1
     /* 27B4C8 0037B348 05004004 */  bltz       $v0, .L0037B360
-    /* 27B4CC 0037B34C 2012C427 */   addiu     $a0, $fp, %lo(D_00601220)
+    /* 27B4CC 0037B34C 2012C427 */   addiu     $a0, $fp, %lo(geometryTKList)
     /* 27B4D0 0037B350 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 27B4D4 0037B354 2D282002 */   daddu     $a1, $s1, $zero
     /* 27B4D8 0037B358 09000010 */  b          .L0037B380

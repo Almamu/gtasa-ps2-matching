@@ -114,6 +114,7 @@ def data_symbols(path: Path) -> dict[str, tuple[int, str, bytes, int]]:
 
 SHT_REL = 9
 R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16 = 2, 4, 5, 6
+R_MIPS_GPREL16 = 7
 
 
 def data_relocations(path: Path) -> dict[str, list[tuple[int, int, str]]]:
@@ -141,6 +142,15 @@ def data_relocations(path: Path) -> dict[str, list[tuple[int, int, str]]]:
                 if value <= r_off < value + size:
                     out.setdefault(owner, []).append((r_off - value, r_info & 0xFF, names.get(r_info >> 8, "")))
     return out
+
+
+def initial_gp(path: Path) -> int:
+    """The object GP used in the addends of its local MIPS GP-relative relocations."""
+    obj = Object(path)
+    for i, section in enumerate(obj.sections):
+        if obj.section_name(i) == ".reginfo" and section[5] == 24:
+            return struct.unpack_from("<I", obj.data, section[4] + 20)[0]
+    return 0
 
 
 def gcc_jump_table_sections(obj: Object, symtab_index: int, section_symbols: dict[int, int],
@@ -186,7 +196,8 @@ def prepare_gcc_object(path: Path) -> None:
 
     section_symbols = {}
     owners = {}
-    for index, _, info, section, offset in symbols:
+    small_bss_candidates = {}
+    for index, name, info, section, offset in symbols:
         kind = info & 0xF
         if not 0 < section < obj.shnum:
             continue
@@ -195,6 +206,22 @@ def prepare_gcc_object(path: Path) -> None:
         elif kind in (STT_FUNC, STT_OBJECT):
             _, value, _, _, _, _ = SYM.unpack_from(obj.data, offset)
             owners.setdefault(section, []).append((index, value))
+        elif info == 0 and name and obj.sections[section][1] == SHT_NOBITS and obj.section_name(section) == ".sbss":
+            _, value, size, _, _, _ = SYM.unpack_from(obj.data, offset)
+            if size:
+                small_bss_candidates.setdefault(section, []).append((index, offset, value, size))
+
+    # Old GAS marks a static small-BSS object as NOTYPE even when its size
+    # covers the complete section. Give it its object type so it can be placed.
+    small_bss_redirects = {}
+    for section, candidates in small_bss_candidates.items():
+        if section not in section_symbols or section in owners or len(candidates) != 1:
+            continue
+        index, offset, value, size = candidates[0]
+        if value == 0 and size == obj.sections[section][5]:
+            obj.data[offset + 12] = STT_OBJECT
+            owners[section] = [(index, 0)]
+            small_bss_redirects[section_symbols[section]] = index
 
     jump_tables = gcc_jump_table_sections(obj, symtab_index, section_symbols, owners)
     if jump_tables:
@@ -241,6 +268,8 @@ def prepare_gcc_object(path: Path) -> None:
             symbol, kind = info >> 8, info & 0xFF
             if kind in absolute_relocations:
                 symbol = redirects.get(symbol, symbol)
+            elif kind == R_MIPS_GPREL16:  # this owner and the section symbol are both local
+                symbol = small_bss_redirects.get(symbol, symbol)
             struct.pack_into("<I", obj.data, offset + 4, (indices[symbol] << 8) | kind)
     obj.save()
 

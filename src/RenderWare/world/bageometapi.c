@@ -1,0 +1,175 @@
+#include <rpworld.h>
+
+#include <string.h>
+
+extern void func_0037FAD8(RpMeshHeader *mesh);
+typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *header, void *data);
+extern RpMeshHeader *func_0037FC98(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
+
+extern RwPluginRegistry geometryTKList;
+extern RwInt32 _rwPluginRegistryAddPlugin(RwPluginRegistry *registry, RwInt32 size, RwUInt32 id,
+                                          RwPluginObjectConstructor construct, RwPluginObjectDestructor destruct,
+                                          RwPluginObjectCopy copy);
+extern RwInt32 _rwPluginRegistryAddPluginStream(RwPluginRegistry *registry, RwUInt32 id,
+                                                RwPluginDataChunkReadCallBack read,
+                                                RwPluginDataChunkWriteCallBack write,
+                                                RwPluginDataChunkGetSizeCallBack getSize);
+
+enum { rpTRIANGLENOMATERIAL = 0xFFFF };
+typedef RwBool (*RwPluginDataChunkAlwaysCallBack)(void *object, RwInt32 offset, RwInt32 size);
+typedef struct RpGeometryChunkInfo
+{
+    RwUInt32 format;
+    RwInt32 numTriangles;
+    RwInt32 numVertices;
+    RwInt32 numMorphTargets;
+} RpGeometryChunkInfo;
+
+extern RwInt32 func_0037E5E0(RpMaterialList *list, RpMaterial *material);
+extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 id,
+                                                 RwPluginDataChunkAlwaysCallBack callback);
+extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
+
+const RpGeometry *RpGeometryTriangleSetVertexIndices(const RpGeometry *geometry, RpTriangle *triangle, RwUInt16 first,
+                                                     RwUInt16 second, RwUInt16 third)
+{
+    triangle->vertIndex[0] = first;
+    triangle->vertIndex[1] = second;
+    triangle->vertIndex[2] = third;
+    return geometry;
+}
+
+RpGeometry *RpGeometryTriangleSetMaterial(RpGeometry *geometry, RpTriangle *triangle, RpMaterial *material)
+{
+    if (material)
+    {
+        RwInt32 index;
+
+        index = _rpMaterialListFindMaterialIndex(&geometry->matList, material);
+        if (index < 0)
+        {
+            index = func_0037E5E0(&geometry->matList, material);
+            if (index < 0)
+            {
+                return NULL;
+            }
+        }
+
+        triangle->matIndex = (RwUInt16)index;
+    }
+    else
+    {
+        triangle->matIndex = rpTRIANGLENOMATERIAL;
+    }
+
+    return geometry;
+}
+
+const RpGeometry *RpGeometryTriangleGetVertexIndices(const RpGeometry *geometry, const RpTriangle *triangle, RwUInt16 *vert1,
+                                                     RwUInt16 *vert2, RwUInt16 *vert3)
+{
+    if (vert1)
+    {
+        *vert1 = triangle->vertIndex[0];
+    }
+
+    if (vert2)
+    {
+        *vert2 = triangle->vertIndex[1];
+    }
+
+    if (vert3)
+    {
+        *vert3 = triangle->vertIndex[2];
+    }
+
+    return geometry;
+}
+
+RpMaterial *RpGeometryTriangleGetMaterial(const RpGeometry *geometry, const RpTriangle *triangle)
+{
+    if (triangle->matIndex == rpTRIANGLENOMATERIAL)
+    {
+        return NULL;
+    }
+
+    return geometry->matList.materials[triangle->matIndex];
+}
+
+RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode)
+{
+    geometry->lockedSinceLastInst |= lockMode;
+    if (lockMode & rpGEOMETRYLOCKPOLYGONS)
+    {
+        if (geometry->mesh)
+        {
+            func_0037FAD8(geometry->mesh);
+            geometry->mesh = NULL;
+        }
+    }
+    return geometry;
+}
+
+/* RpGeometryForAllMeshes retains the symbol already used by the ADC plugin. */
+RpGeometry *func_0037C9A8(RpGeometry *geometry, RpMeshCallBack callback, void *data)
+{
+    if (geometry->mesh && func_0037FC98(geometry->mesh, callback, data))
+        return geometry;
+    return NULL;
+}
+
+RpGeometry *RpGeometryAddRef(RpGeometry *geometry)
+{
+    geometry->refCount++;
+    return geometry;
+}
+
+RwInt32 RpGeometryRegisterPlugin(RwInt32 size, RwUInt32 id, RwPluginObjectConstructor construct,
+                                 RwPluginObjectDestructor destruct, RwPluginObjectCopy copy)
+{
+    return _rwPluginRegistryAddPlugin(&geometryTKList, size, id, construct, destruct, copy);
+}
+
+RwInt32 RpGeometryRegisterPluginStream(RwUInt32 id, RwPluginDataChunkReadCallBack read,
+                                       RwPluginDataChunkWriteCallBack write, RwPluginDataChunkGetSizeCallBack getSize)
+{
+    return _rwPluginRegistryAddPluginStream(&geometryTKList, id, read, write, getSize);
+}
+
+RwInt32 RpGeometrySetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB)
+{
+    return _rwPluginRegistryAddPlgnStrmlwysCB(&geometryTKList, pluginID, alwaysCB);
+}
+
+RwInt32 RpGeometryGetPluginOffset(RwUInt32 pluginID)
+{
+    return _rwPluginRegistryGetPluginOffset(&geometryTKList, pluginID);
+}
+
+RwBool RpGeometryValidatePlugins(const RpGeometry *geometry)
+{
+    return TRUE;
+}
+
+RpGeometryChunkInfo *_rpGeometryChunkInfoRead(RwStream *stream, RpGeometryChunkInfo *geometryChunkInfo, RwInt32 *bytesRead)
+{
+    RwUInt32 size;
+    RwUInt32 version;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+    {
+        return NULL;
+    }
+
+    memset(geometryChunkInfo, 0, sizeof(RpGeometryChunkInfo));
+
+    if (RwStreamRead(stream, geometryChunkInfo, sizeof(RpGeometryChunkInfo)) != sizeof(RpGeometryChunkInfo))
+    {
+        return NULL;
+    }
+
+    RwStreamSkip(stream, size - sizeof(RpGeometryChunkInfo));
+    *bytesRead = size + 12;
+
+    return geometryChunkInfo;
+}

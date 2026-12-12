@@ -84,7 +84,7 @@ glabel printfloat
   .L0053D5B8:
     /* 43D738 0053D5B8 48800534 */  ori        $a1, $zero, 0x8048
     /* 43D73C 0053D5BC FC2B0500 */  dsll32     $a1, $a1, 15
-    /* 43D740 0053D5C0 8CC6140C */  jal        func_00531A30
+    /* 43D740 0053D5C0 8CC6140C */  jal        dpdiv
     /* 43D744 0053D5C4 01005226 */   addiu     $s2, $s2, 0x1
     /* 43D748 0053D5C8 2D804000 */  daddu      $s0, $v0, $zero
   .L0053D5CC:

@@ -12,6 +12,7 @@ matched:
 - Free__13CStaticShadowFv
 - GeneratePolysForStaticShadow__8CShadowsFs
 - GunShotSetsOilOnFire__8CShadowsFPC7CVectorPC7CVector
+- Init__8CShadowsFv
 - RemoveOilInArea__8CShadowsFffff
 - RenderExtraPlayerShadows__8CShadowsFv
 - RenderIndicatorShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffs
@@ -41,6 +42,19 @@ constants:
   CastShadowEntityXY__8CShadowsFP7CEntityffffP7CVectorffffsUcUcUcffPP10CPolyBunchPUci+0xd0: 0x00685720
   CastShadowEntityXY__8CShadowsFP7CEntityffffP7CVectorffffsUcUcUcffPP10CPolyBunchPUci+0x108: 0x0066B340
   CastShadowEntityXY__8CShadowsFP7CEntityffffP7CVectorffffsUcUcUcffPP10CPolyBunchPUci+0x110: 0x00685810
+  Init__8CShadowsFv+0x10: 0x005F77B8
+  Init__8CShadowsFv+0x24: 0x005F77C8
+  Init__8CShadowsFv+0x34: 0x005F77D8
+  Init__8CShadowsFv+0x48: 0x005F77E8
+  Init__8CShadowsFv+0x5c: 0x005F77F8
+  Init__8CShadowsFv+0x70: 0x005F7808
+  Init__8CShadowsFv+0x84: 0x005F7818
+  Init__8CShadowsFv+0x98: 0x005F7828
+  Init__8CShadowsFv+0xac: 0x005F7838
+  Init__8CShadowsFv+0xc0: 0x005F7848
+  Init__8CShadowsFv+0xd8: 0x00664C88
+  Init__8CShadowsFv+0xe4: 0x005F7858
+  Init__8CShadowsFv+0xf8: 0x005F7868
   IntersectEntityRenderTriangleCB__FP7CVectorP7CVectorPv: 0x0011B020
   RenderStaticShadows__8CShadowsFv+0x118: 0x0064B820
   ShadowIndexList: 0x00685600
