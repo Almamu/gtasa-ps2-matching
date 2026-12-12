@@ -142,7 +142,7 @@ glabel func_0089A2F0
     /* CB50 0089A4D0 3C180300 */  dsll32     $v1, $v1, 0
     /* CB54 0089A4D4 3C100200 */  dsll32     $v0, $v0, 0
     /* CB58 0089A4D8 3E180300 */  dsrl32     $v1, $v1, 0
-    /* CB5C 0089A4DC 8485220C */  jal        func_008A1610
+    /* CB5C 0089A4DC 8485220C */  jal        jdiv_round_up
     /* CB60 0089A4E0 25204300 */   or        $a0, $v0, $v1
     /* CB64 0089A4E4 3C100200 */  dsll32     $v0, $v0, 0
     /* CB68 0089A4E8 3F100200 */  dsra32     $v0, $v0, 0
@@ -158,7 +158,7 @@ glabel func_0089A2F0
     /* CB90 0089A510 3C180300 */  dsll32     $v1, $v1, 0
     /* CB94 0089A514 3C100200 */  dsll32     $v0, $v0, 0
     /* CB98 0089A518 3E180300 */  dsrl32     $v1, $v1, 0
-    /* CB9C 0089A51C 8485220C */  jal        func_008A1610
+    /* CB9C 0089A51C 8485220C */  jal        jdiv_round_up
     /* CBA0 0089A520 25204300 */   or        $a0, $v0, $v1
     /* CBA4 0089A524 3C100200 */  dsll32     $v0, $v0, 0
     /* CBA8 0089A528 3F100200 */  dsra32     $v0, $v0, 0
@@ -174,7 +174,7 @@ glabel func_0089A2F0
     /* CBD0 0089A550 3C180300 */  dsll32     $v1, $v1, 0
     /* CBD4 0089A554 3C100200 */  dsll32     $v0, $v0, 0
     /* CBD8 0089A558 3E180300 */  dsrl32     $v1, $v1, 0
-    /* CBDC 0089A55C 8485220C */  jal        func_008A1610
+    /* CBDC 0089A55C 8485220C */  jal        jdiv_round_up
     /* CBE0 0089A560 25204300 */   or        $a0, $v0, $v1
     /* CBE4 0089A564 3C100200 */  dsll32     $v0, $v0, 0
     /* CBE8 0089A568 3F100200 */  dsra32     $v0, $v0, 0
@@ -190,7 +190,7 @@ glabel func_0089A2F0
     /* CC10 0089A590 3C180300 */  dsll32     $v1, $v1, 0
     /* CC14 0089A594 3C100200 */  dsll32     $v0, $v0, 0
     /* CC18 0089A598 3E180300 */  dsrl32     $v1, $v1, 0
-    /* CC1C 0089A59C 8485220C */  jal        func_008A1610
+    /* CC1C 0089A59C 8485220C */  jal        jdiv_round_up
     /* CC20 0089A5A0 25204300 */   or        $a0, $v0, $v1
     /* CC24 0089A5A4 3C180200 */  dsll32     $v1, $v0, 0
     /* CC28 0089A5A8 01003126 */  addiu      $s1, $s1, 0x1
@@ -206,7 +206,7 @@ glabel func_0089A2F0
   .L0089A5D0:
     /* CC50 0089A5D0 1401428E */  lw         $v0, 0x114($s2)
     /* CC54 0089A5D4 2000449E */  lwu        $a0, 0x20($s2)
-    /* CC58 0089A5D8 8485220C */  jal        func_008A1610
+    /* CC58 0089A5D8 8485220C */  jal        jdiv_round_up
     /* CC5C 0089A5DC C0280200 */   sll       $a1, $v0, 3
     /* CC60 0089A5E0 3C180200 */  dsll32     $v1, $v0, 0
     /* CC64 0089A5E4 3F180300 */  dsra32     $v1, $v1, 0

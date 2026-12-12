@@ -107,7 +107,7 @@ glabel func_0089FEF0
   .L008A0048:
     /* 126C8 008A0048 21805102 */  addu       $s0, $s2, $s1
     /* 126CC 008A004C 2D20C002 */  daddu      $a0, $s6, $zero
-    /* 126D0 008A0050 6085220C */  jal        func_008A1580
+    /* 126D0 008A0050 6085220C */  jal        jpeg_get_small
     /* 126D4 008A0054 2D280002 */   daddu     $a1, $s0, $zero
     /* 126D8 008A0058 11004014 */  bnez       $v0, .L008A00A0
     /* 126DC 008A005C 00000000 */   nop
