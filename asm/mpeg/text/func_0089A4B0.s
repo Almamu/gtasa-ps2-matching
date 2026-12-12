@@ -62,7 +62,7 @@ glabel func_0089A4B0
     /* CBF4 0089A574 21204100 */  addu       $a0, $v0, $at
     /* CBF8 0089A578 5D00013C */  lui        $at, (0x5DFF40 >> 16)
     /* CBFC 0089A57C 40FF2134 */  ori        $at, $at, (0x5DFF40 & 0xFFFF)
-    /* CC00 0089A580 5063220C */  jal        func_00898D40
+    /* CC00 0089A580 5063220C */  jal        audioDecCreate
     /* CC04 0089A584 21284100 */   addu      $a1, $v0, $at
     /* CC08 0089A588 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CC0C 0089A58C 6700013C */  lui        $at, (0x672F80 >> 16)
