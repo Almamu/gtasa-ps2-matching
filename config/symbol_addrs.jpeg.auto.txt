@@ -45,6 +45,7 @@ func_0089CD40 = 0x0089CD40; // type:func
 jpeg_resync_to_restart__FP22jpeg_decompress_structi = 0x0089DF40; // type:func
 func_0089E120 = 0x0089E120; // type:func
 func_0089E980 = 0x0089E980; // type:func
+func_0089F2C0 = 0x0089F2C0; // type:func
 jpeg_std_error__FP14jpeg_error_mgr = 0x0089F810; // type:func
 func_0089FAA0 = 0x0089FAA0; // type:func
 func_008A0280 = 0x008A0280; // type:func
