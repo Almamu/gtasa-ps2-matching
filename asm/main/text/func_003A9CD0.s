@@ -262,7 +262,7 @@ glabel func_003A9CD0
     /* 2AA1E0 003AA060 0800428C */  lw         $v0, 0x8($v0)
     /* 2AA1E4 003AA064 40004230 */  andi       $v0, $v0, 0x40
     /* 2AA1E8 003AA068 2B100200 */  sltu       $v0, $zero, $v0
-    /* 2AA1EC 003AA06C A4A60E0C */  jal        func_003A9A90
+    /* 2AA1EC 003AA06C A4A60E0C */  jal        SetupDefaultAtomicLighting__FP16rwPS2AllPipeData
     /* 2AA1F0 003AA070 2A0042A2 */   sb        $v0, 0x2A($s2)
     /* 2AA1F4 003AA074 4000BFDF */  ld         $ra, 0x40($sp)
     /* 2AA1F8 003AA078 01000224 */  addiu      $v0, $zero, 0x1

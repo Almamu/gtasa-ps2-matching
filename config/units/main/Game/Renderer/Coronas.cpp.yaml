@@ -8,6 +8,7 @@ matched:
 - RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb
 - RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb
 - RenderReflections__8CCoronasFv
+- Render__8CCoronasFv
 - UpdateCoronaCoors__8CCoronasFUiRC7CVectorff
 - Update__17CRegisteredCoronaFv
 - Update__8CCoronasFv

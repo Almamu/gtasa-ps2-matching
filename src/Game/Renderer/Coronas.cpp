@@ -249,6 +249,18 @@ void CCoronas::Update()
     }
 }
 
+void RenderPS2BufferedRotatedSprite(const RwV3d &, RwReal, RwReal, RwReal, RwUInt32, RwUInt32, RwUInt32,
+                                   RwUInt16, RwUInt8, RwBool);
+void AddPS2ScreenSprite(RwReal, RwReal, RwReal, RwReal, const RwRGBA &, RwUInt16, RwUInt8);
+
+// White-core tuning values read separately at 0x00297834 (names inferred).
+float CoronaWhiteCoreSizeScale = 0.1f;
+float CoronaWhiteCoreRed = 100.0f;
+float CoronaWhiteCoreGreen = 100.0f;
+float CoronaWhiteCoreBlue = 100.0f;
+
+#pragma push
+#pragma inline_depth(5)
 void CCoronas::Render()
 {
     Int16 Index, Intensity16;
@@ -261,6 +273,7 @@ void CCoronas::Render()
     Int32 HalfScreenWidth, HalfScreenHeight;
     bool bCurrentZTest;
 
+    const float spriteScale = 640.0f * (DEFAULT_FOV / CDraw::GetFOV());
     frameBuffer = RwCameraGetRaster(Scene.camera);
     ScreenWidth = RwRasterGetWidth(frameBuffer);
     ScreenHeight = RwRasterGetHeight(frameBuffer);
@@ -301,8 +314,8 @@ void CCoronas::Render()
             {
                 aCoronas[Index].OffScreen = false;
 
-                if (ShinyDudeScreen.x < 0.0f || ShinyDudeScreen.y < 0.0f || ShinyDudeScreen.x > ScreenWidth ||
-                    ShinyDudeScreen.y > ScreenHeight)
+                if (ShinyDudeScreen.x < 0.0f || ShinyDudeScreen.y < 0.0f || !(ShinyDudeScreen.x <= ScreenWidth) ||
+                    !(ShinyDudeScreen.y <= ScreenHeight))
                 {
                     aCoronas[Index].OffScreen = true;
                 }
@@ -323,22 +336,22 @@ void CCoronas::Render()
                                                    (aCoronas[Index].Range * 0.5f);
                         }
 
-                        Intensity16 = Intensity * aCoronas[Index].FadedIntensity;
+                        Intensity16 = Intensity * (Int32)aCoronas[Index].FadedIntensity;
 
                         switch (aCoronas[Index].LOSCheck)
                         {
-                        case LOSCHECK_OFF:
-                            if (!bCurrentZTest)
-                            {
-                                RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-                                bCurrentZTest = true;
-                            }
-                            break;
                         case LOSCHECK_ON:
                             if (bCurrentZTest)
                             {
                                 RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
                                 bCurrentZTest = false;
+                            }
+                            break;
+                        case LOSCHECK_OFF:
+                            if (!bCurrentZTest)
+                            {
+                                RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+                                bCurrentZTest = true;
                             }
                             break;
                         }
@@ -350,7 +363,6 @@ void CCoronas::Render()
                             if (aCoronas[Index].Identifier == SPECIALCORONA_SUNCORE)
                                 ShinyDudeScreen.z = RwCameraGetFarClipPlane(Scene.camera) * 0.95f;
 
-                            RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
                             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(aCoronas[Index].pTex));
 
                             CVector Coordinates = coronaCoords;
@@ -358,27 +370,31 @@ void CCoronas::Render()
                             PullBack.Normalise();
                             Coordinates -= PullBack * aCoronas[Index].PullTowardsCam;
 
-                            const bool8 bUseClipper = true;
+                            InitPS2SpriteBuffer();
+                            const float size = spriteScale * (FogEffect * aCoronas[Index].Size);
+                            RenderPS2BufferedRotatedSprite(
+                                Coordinates, size, size, 20.0f * RecipZ,
+                                (UInt32)((UInt32)aCoronas[Index].Red / FogEffect),
+                                (UInt32)((UInt32)aCoronas[Index].Green / FogEffect),
+                                (UInt32)((UInt32)aCoronas[Index].Blue / FogEffect), Intensity16, 255, FALSE);
 
-                            if (CSprite::CalcScreenCoors(Coordinates, &ShinyDudeScreen, &ScaleX, &ScaleY, true, true))
+                            if (aCoronas[Index].WhiteCore)
                             {
-                                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2397).
-                                // SizeY isn't in the DWARF. Passed straight, as Android has it, cl
-                                // multiplies ScaleY by FogEffect first
-                                float SizeY = aCoronas[Index].Size * ScaleY * FogEffect;
-                                CSprite::RenderOneXLUSprite_Rotate_Aspect(
-                                    ShinyDudeScreen.x, ShinyDudeScreen.y, ShinyDudeScreen.z,
-                                    aCoronas[Index].Size * ScaleX, SizeY,
-                                    aCoronas[Index].Red / FogEffect, aCoronas[Index].Green / FogEffect,
-                                    aCoronas[Index].Blue / FogEffect, Intensity16, RecipZ * 20.0f, 0.0f, 255);
+                                const float innerSize = CoronaWhiteCoreSizeScale * (spriteScale * (FogEffect * aCoronas[Index].Size));
+                                RenderPS2BufferedRotatedSprite(
+                                    Coordinates, innerSize, innerSize, 30.0f * RecipZ,
+                                    (UInt32)(CoronaWhiteCoreRed / FogEffect), (UInt32)(CoronaWhiteCoreGreen / FogEffect),
+                                    (UInt32)(CoronaWhiteCoreBlue / FogEffect), Intensity16, 255, FALSE);
                             }
+                            FlushPS2SpriteBuffer();
                         }
 
-                        if (aCoronas[Index].FlareType)
+                        const Int32 flareType = aCoronas[Index].FlareType;
+                        if (flareType)
                         {
                             CFlareDefinition *pFlareDef;
 
-                            switch (aCoronas[Index].FlareType)
+                            switch (flareType)
                             {
                             case FLARETYPE_SUN:
                                 pFlareDef = SunFlareDef;
@@ -386,34 +402,29 @@ void CCoronas::Render()
                             case FLARETYPE_HEADLIGHTS:
                                 pFlareDef = HeadLightsFlareDef;
                                 break;
+                            case FLARETYPE_NONE:
+                                break;
                             }
 
                             RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
-                            float Mult = aCoronas[Index].FadedIntensity * CGeneral::GetRandomNumberInRange(0.7f, 1.0f) /
+                            float Mult = (UInt32)aCoronas[Index].FadedIntensity * CGeneral::GetRandomNumberInRange(0.7f, 1.0f) /
                                          65536.0f;
                             RwRenderStateSet(rwRENDERSTATETEXTURERASTER,
                                              RwTextureGetRaster(gpCoronaTexture[CORONATYPE_SHINYSTAR]));
 
+                            InitPS2SpriteBuffer();
                             while (pFlareDef->Sprite)
                             {
                                 RwRGBA TempCol;
-                                TempCol.red = aCoronas[Index].Red * pFlareDef->RedMult * Mult;
-                                TempCol.green = aCoronas[Index].Green * pFlareDef->GreenMult * Mult;
-                                TempCol.blue = aCoronas[Index].Blue * pFlareDef->BlueMult * Mult;
+                                TempCol.red = (UInt32)(Mult * (aCoronas[Index].Red * pFlareDef->RedMult));
+                                TempCol.green = (UInt32)(Mult * (aCoronas[Index].Green * pFlareDef->GreenMult));
+                                TempCol.blue = (UInt32)(Mult * (aCoronas[Index].Blue * pFlareDef->BlueMult));
                                 TempCol.alpha = 255;
 
-                                CColPoint colPoint;
-                                CEntity *pHitEntity;
-
-                                if (!CWorld::ProcessLineOfSight(coronaCoords, TheCamera.GetPosition(), colPoint,
-                                                                pHitEntity, false, true, true, false, false, false,
-                                                                false, true))
-                                {
-                                    CSprite::RenderBufferedOneXLUSprite2D(
-                                        pFlareDef->Position * (ShinyDudeScreen.x - HalfScreenWidth) + HalfScreenWidth,
-                                        pFlareDef->Position * (ShinyDudeScreen.y - HalfScreenHeight) + HalfScreenHeight,
-                                        pFlareDef->Size * 4.0f, pFlareDef->Size * 4.0f, TempCol, 255, 255);
-                                }
+                                AddPS2ScreenSprite(
+                                    pFlareDef->Position * (ShinyDudeScreen.x - HalfScreenWidth) + HalfScreenWidth,
+                                    pFlareDef->Position * (ShinyDudeScreen.y - HalfScreenHeight) + HalfScreenHeight,
+                                    pFlareDef->Size * 4.0f, pFlareDef->Size * 4.0f, TempCol, 255, 255);
 
                                 pFlareDef++;
                             }
@@ -427,37 +438,38 @@ void CCoronas::Render()
                                 while (pFlareDef->Sprite)
                                 {
                                     RwRGBA TempCol;
-                                    TempCol.red = CWeather::HeadLightsSpectrum *
-                                                  (aCoronas[Index].Red * pFlareDef->RedMult) / 256.0f;
+                                    TempCol.red = (UInt32)(CWeather::HeadLightsSpectrum *
+                                                          (aCoronas[Index].Red * pFlareDef->RedMult) / 256.0f);
                                     TempCol.green = 0;
                                     TempCol.blue = 0;
                                     TempCol.alpha = 255;
 
-                                    CSprite::RenderBufferedOneXLUSprite2D(
+                                    AddPS2ScreenSprite(
                                         (pFlareDef->Position + 0.05f) * (ShinyDudeScreen.x - HalfScreenWidth) +
                                             HalfScreenWidth,
                                         (pFlareDef->Position + 0.05f) * (ShinyDudeScreen.y - HalfScreenHeight) +
                                             HalfScreenHeight,
-                                        pFlareDef->Size, pFlareDef->Size, TempCol,
-                                        (pFlareDef->IntensityMult * Intensity16) >> 8, 255);
+                                        pFlareDef->Size * 4.0f, pFlareDef->Size * 4.0f, TempCol,
+                                        (Intensity16 * pFlareDef->IntensityMult) >> 8, 255);
 
                                     TempCol.red = 0;
                                     TempCol.green = 0;
-                                    TempCol.blue = CWeather::HeadLightsSpectrum *
-                                                   (aCoronas[Index].Blue * pFlareDef->BlueMult) / 256.0f;
+                                    TempCol.blue = (UInt32)(CWeather::HeadLightsSpectrum *
+                                                           (aCoronas[Index].Blue * pFlareDef->BlueMult) / 256.0f);
                                     TempCol.alpha = 255;
 
-                                    CSprite::RenderBufferedOneXLUSprite2D(
+                                    AddPS2ScreenSprite(
                                         (pFlareDef->Position - 0.05f) * (ShinyDudeScreen.x - HalfScreenWidth) +
                                             HalfScreenWidth,
                                         (pFlareDef->Position - 0.05f) * (ShinyDudeScreen.y - HalfScreenHeight) +
                                             HalfScreenHeight,
-                                        pFlareDef->Size, pFlareDef->Size, TempCol,
-                                        (pFlareDef->IntensityMult * Intensity16) >> 8, 255);
+                                        pFlareDef->Size * 4.0f, pFlareDef->Size * 4.0f, TempCol,
+                                        (Intensity16 * pFlareDef->IntensityMult) >> 8, 255);
 
                                     pFlareDef++;
                                 }
                             }
+                            FlushPS2SpriteBuffer();
                         }
                     }
                 }
@@ -468,8 +480,6 @@ void CCoronas::Render()
             }
         }
     }
-
-    CSprite::FlushSpriteBuffer();
 }
 
 void CCoronas::RenderReflections()
@@ -612,6 +622,8 @@ float FadeVectorLocation(CVector Location, float Range)
 
     return 1.0f;
 }
+
+#pragma pop
 
 void CCoronas::RenderSunReflection()
 {
