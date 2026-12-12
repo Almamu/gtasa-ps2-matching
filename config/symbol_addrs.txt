@@ -128,6 +128,8 @@ SkyInstallFileSystem__Fv = 0x00113080; // type:func
 SetAudioOutputMode__12CAudioEngineFSc = 0x00580DC0; // type:func
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
+// The scripted roadblock array initializer uses this constructor at 0x00658B2C.
+__ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
 iSignalSema = 0x0053B8D0; // type:func
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
