@@ -173,7 +173,7 @@ glabel func_0089A4B0
     /* CDAC 0089A72C 6700013C */  lui        $at, (0x672F48 >> 16)
     /* CDB0 0089A730 482F2134 */  ori        $at, $at, (0x672F48 & 0xFFFF)
     /* CDB4 0089A734 2D288002 */  daddu      $a1, $s4, $zero
-    /* CDB8 0089A738 A06B220C */  jal        func_0089AE80
+    /* CDB8 0089A738 A06B220C */  jal        strFileOpen
     /* CDBC 0089A73C 21204100 */   addu      $a0, $v0, $at
     /* CDC0 0089A740 2B100200 */  sltu       $v0, $zero, $v0
     /* CDC4 0089A744 01004238 */  xori       $v0, $v0, 0x1
@@ -188,7 +188,7 @@ glabel func_0089A4B0
     /* CDE4 0089A764 6700013C */  lui        $at, (0x672F48 >> 16)
     /* CDE8 0089A768 482F2134 */  ori        $at, $at, (0x672F48 & 0xFFFF)
     /* CDEC 0089A76C 2D288002 */  daddu      $a1, $s4, $zero
-    /* CDF0 0089A770 A06B220C */  jal        func_0089AE80
+    /* CDF0 0089A770 A06B220C */  jal        strFileOpen
     /* CDF4 0089A774 21204100 */   addu      $a0, $v0, $at
     /* CDF8 0089A778 2B100200 */  sltu       $v0, $zero, $v0
     /* CDFC 0089A77C 01004238 */  xori       $v0, $v0, 0x1
