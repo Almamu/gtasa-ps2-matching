@@ -2,6 +2,9 @@ src: src/Game/jpeg/jpeg_memory_system_overlay.cpp
 matched:
 - func_008A0280
 - func_008A03D0
+- func_008A06D0
+- func_008A0C90
+- func_008A0F00
 - func_008A13B0
 - jpeg_alloc_large
 - jpeg_alloc_small

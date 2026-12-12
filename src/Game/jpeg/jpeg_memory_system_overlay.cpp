@@ -20,8 +20,10 @@ struct backing_store_struct;
 enum
 {
     JERR_BAD_POOL_ID = 14,
+    JERR_BAD_VIRTUAL_ACCESS = 22,
     JERR_NO_BACKING_STORE = 49,
     JERR_OUT_OF_MEMORY = 54,
+    JERR_VIRTUAL_BUG = 69,
     JERR_WIDTH_OVERFLOW = 70,
 };
 
@@ -445,6 +447,247 @@ extern "C" void jpeg_barray_io(j_common_ptr cinfo, jvirt_barray_ptr array, boole
         row += array->rowsperchunk;
         rowsInMemory = array->rows_in_mem;
     }
+}
+
+// libjpeg realize_virt_arrays. The existing overlay symbol is used by callers.
+extern "C" void func_008A06D0(j_common_ptr cinfo)
+{
+    jpeg_memory_manager *mem = reinterpret_cast<jpeg_memory_manager *>(cinfo->mem);
+    long minimum = 0;
+    long maximum = 0;
+    long heights;
+    jvirt_sarray_ptr sampleArray;
+    jvirt_barray_ptr blockArray;
+
+    for (sampleArray = mem->virt_sarray_list; sampleArray != NULL; sampleArray = sampleArray->next)
+    {
+        if (!sampleArray->mem_buffer)
+        {
+            minimum += (long)sampleArray->maxaccess * (long)sampleArray->samplesperrow;
+            maximum += (long)sampleArray->rows_in_array * (long)sampleArray->samplesperrow;
+        }
+    }
+    for (blockArray = mem->virt_barray_list; blockArray != NULL; blockArray = blockArray->next)
+    {
+        if (!blockArray->mem_buffer)
+        {
+            minimum += (long)blockArray->maxaccess * (long)blockArray->blocksperrow * sizeof(JBLOCK);
+            maximum += (long)blockArray->rows_in_array * (long)blockArray->blocksperrow * sizeof(JBLOCK);
+        }
+    }
+
+    if (minimum <= 0)
+        return;
+
+    long available = jpeg_mem_available(cinfo, minimum, maximum, mem->total_space_allocated);
+    long maxHeights;
+    if (available >= maximum)
+        maxHeights = 1000000000L;
+    else
+    {
+        maxHeights = available / minimum;
+        if (maxHeights <= 0)
+            maxHeights = 1;
+    }
+
+    for (sampleArray = mem->virt_sarray_list; sampleArray != NULL; sampleArray = sampleArray->next)
+    {
+        if (!sampleArray->mem_buffer)
+        {
+            heights = ((long)sampleArray->rows_in_array - 1) / (long)sampleArray->maxaccess + 1;
+            if (heights <= maxHeights)
+                sampleArray->rows_in_mem = sampleArray->rows_in_array;
+            else
+            {
+                sampleArray->rows_in_mem = (JDIMENSION)(maxHeights * (long)sampleArray->maxaccess);
+                jpeg_open_backing_store(cinfo, &sampleArray->backing_store,
+                                        (long)sampleArray->rows_in_array * (long)sampleArray->samplesperrow * sizeof(JSAMPLE));
+                sampleArray->b_s_open = TRUE;
+            }
+            sampleArray->mem_buffer = func_008A0280(cinfo, 1, sampleArray->samplesperrow, sampleArray->rows_in_mem);
+            sampleArray->rowsperchunk = mem->last_rowsperchunk;
+            sampleArray->cur_start_row = 0;
+            sampleArray->first_undef_row = 0;
+            sampleArray->dirty = FALSE;
+        }
+    }
+    for (blockArray = mem->virt_barray_list; blockArray != NULL; blockArray = blockArray->next)
+    {
+        if (!blockArray->mem_buffer)
+        {
+            heights = ((long)blockArray->rows_in_array - 1) / (long)blockArray->maxaccess + 1;
+            if (heights <= maxHeights)
+                blockArray->rows_in_mem = blockArray->rows_in_array;
+            else
+            {
+                blockArray->rows_in_mem = (JDIMENSION)(maxHeights * (long)blockArray->maxaccess);
+                jpeg_open_backing_store(cinfo, &blockArray->backing_store,
+                                        (long)blockArray->rows_in_array * (long)blockArray->blocksperrow * sizeof(JBLOCK));
+                blockArray->b_s_open = TRUE;
+            }
+            blockArray->mem_buffer = func_008A03D0(cinfo, 1, blockArray->blocksperrow, blockArray->rows_in_mem);
+            blockArray->rowsperchunk = mem->last_rowsperchunk;
+            blockArray->cur_start_row = 0;
+            blockArray->first_undef_row = 0;
+            blockArray->dirty = FALSE;
+        }
+    }
+}
+
+extern "C" void jzero_far(void *, size_t);
+
+// libjpeg access_virt_sarray. The existing overlay symbol is used by callers.
+extern "C" JSAMPARRAY func_008A0C90(j_common_ptr cinfo, jvirt_sarray_ptr array,
+                                                  JDIMENSION start, JDIMENSION count, boolean writable)
+{
+    JDIMENSION end = start + count;
+    if (end > array->rows_in_array || count > array->maxaccess || array->mem_buffer == NULL)
+    {
+        cinfo->err->msg_code = JERR_BAD_VIRTUAL_ACCESS;
+        cinfo->err->error_exit(cinfo);
+    }
+
+    if (start < array->cur_start_row || end > array->cur_start_row + array->rows_in_mem)
+    {
+        if (!array->b_s_open)
+        {
+            cinfo->err->msg_code = JERR_VIRTUAL_BUG;
+            cinfo->err->error_exit(cinfo);
+        }
+        if (array->dirty)
+        {
+            jpeg_sarray_io(cinfo, array, TRUE);
+            array->dirty = FALSE;
+        }
+
+        if (start > array->cur_start_row)
+            array->cur_start_row = start;
+        else
+        {
+            long first = (long)end - array->rows_in_mem;
+            if (first < 0)
+                first = 0;
+            array->cur_start_row = (JDIMENSION)first;
+        }
+        jpeg_sarray_io(cinfo, array, FALSE);
+    }
+
+    if (array->first_undef_row < end)
+    {
+        JDIMENSION first;
+        if (array->first_undef_row < start)
+        {
+            if (writable)
+            {
+                cinfo->err->msg_code = JERR_BAD_VIRTUAL_ACCESS;
+                cinfo->err->error_exit(cinfo);
+            }
+            first = start;
+        }
+        else
+            first = array->first_undef_row;
+
+        if (writable)
+            array->first_undef_row = end;
+
+        if (array->pre_zero)
+        {
+            size_t bytesPerRow = array->samplesperrow * sizeof(JSAMPLE);
+            first -= array->cur_start_row;
+            end -= array->cur_start_row;
+            while (first < end)
+            {
+                jzero_far(array->mem_buffer[first], bytesPerRow);
+                ++first;
+            }
+        }
+        else if (!writable)
+        {
+            cinfo->err->msg_code = JERR_BAD_VIRTUAL_ACCESS;
+            cinfo->err->error_exit(cinfo);
+        }
+    }
+
+    if (writable)
+        array->dirty = TRUE;
+    return array->mem_buffer + (start - array->cur_start_row);
+}
+
+// libjpeg access_virt_barray. The existing overlay symbol is used by callers.
+extern "C" JBLOCKARRAY func_008A0F00(j_common_ptr cinfo, jvirt_barray_ptr array,
+                                                  JDIMENSION start, JDIMENSION count, boolean writable)
+{
+    JDIMENSION end = start + count;
+    if (end > array->rows_in_array || count > array->maxaccess || array->mem_buffer == NULL)
+    {
+        cinfo->err->msg_code = JERR_BAD_VIRTUAL_ACCESS;
+        cinfo->err->error_exit(cinfo);
+    }
+
+    if (start < array->cur_start_row || end > array->cur_start_row + array->rows_in_mem)
+    {
+        if (!array->b_s_open)
+        {
+            cinfo->err->msg_code = JERR_VIRTUAL_BUG;
+            cinfo->err->error_exit(cinfo);
+        }
+        if (array->dirty)
+        {
+            jpeg_barray_io(cinfo, array, TRUE);
+            array->dirty = FALSE;
+        }
+
+        if (start > array->cur_start_row)
+            array->cur_start_row = start;
+        else
+        {
+            long first = (long)end - array->rows_in_mem;
+            if (first < 0)
+                first = 0;
+            array->cur_start_row = (JDIMENSION)first;
+        }
+        jpeg_barray_io(cinfo, array, FALSE);
+    }
+
+    if (array->first_undef_row < end)
+    {
+        JDIMENSION first;
+        if (array->first_undef_row < start)
+        {
+            if (writable)
+            {
+                cinfo->err->msg_code = JERR_BAD_VIRTUAL_ACCESS;
+                cinfo->err->error_exit(cinfo);
+            }
+            first = start;
+        }
+        else
+            first = array->first_undef_row;
+
+        if (writable)
+            array->first_undef_row = end;
+
+        if (array->pre_zero)
+        {
+            size_t bytesPerRow = array->blocksperrow * sizeof(JBLOCK);
+            first -= array->cur_start_row;
+            end -= array->cur_start_row;
+            while (first < end)
+            {
+                jzero_far(array->mem_buffer[first], bytesPerRow);
+                ++first;
+            }
+        }
+        else if (!writable)
+        {
+            cinfo->err->msg_code = JERR_BAD_VIRTUAL_ACCESS;
+            cinfo->err->error_exit(cinfo);
+        }
+    }
+
+    if (writable)
+        array->dirty = TRUE;
+    return array->mem_buffer + (start - array->cur_start_row);
 }
 
 extern "C" void jpeg_free_pool(j_common_ptr cinfo, int pool)
