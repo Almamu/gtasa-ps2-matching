@@ -113,6 +113,7 @@ static const float TEST_BASE_LIGHTING_VAL = 0.05f;
 // used once with no meaning beyond it. Android's Renderer.cpp has 45 of their 48 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
 
+// Called by the PS2 initialization overlay at 0x0088EA28.
 void CRenderer::Init()
 {
 }
