@@ -1,5 +1,6 @@
 src: src/Game/Clothes/OctTree.cpp
 matched:
+- .p__sinit_OctTree.cpp
 - Delete__26CPool_LT_8COctTree_CM_8COctTree_GT_FP8COctTree
 - FillPalette__12COctTreeBaseFPUc
 - FillPalette__8COctTreeFPUc
@@ -19,10 +20,12 @@ matched:
 - __ct__26CPool_LT_8COctTree_CM_8COctTree_GT_FPCc
 - __dl__8COctTreeFPv
 - __dt__8COctTreeFv
+- __sinit_OctTree.cpp
 - empty__8COctTreeFv
 constants:
   octTreePool: 0x00894880
 shared:
+  __sinit_OctTree.cpp+0x4: 0x0066A740
   octNumber: 0x0066CC8C
   octReducible: 0x0066CC88
 own:

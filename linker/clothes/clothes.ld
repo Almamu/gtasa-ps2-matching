@@ -136,11 +136,13 @@ SECTIONS
         build/asm/clothes/data/data/D_00894764.rodata.s.o(.rodata);
         build/asm/clothes/data/data/D_00894780.rodata.s.o(.rodata);
         build/asm/clothes/data/data/jtbl_00894790.rodata.s.o(.rodata);
-        build/asm/clothes/data/data/D_00894800.rodata.s.o(.rodata);
+        build/asm/clothes/data/data/__sinit_OctTree.cpp.rodata.s.o(.rodata);
+        build/asm/clothes/data/data/__sinit_ClothesBuilder.cpp.rodata.s.o(.rodata);
         clothes_RODATA_END = .;
         clothes_RODATA_SIZE = ABSOLUTE(clothes_RODATA_END - clothes_RODATA_START);
         clothes_CTOR_START = .;
         build/asm/clothes/data/ctors.ctor.s.o(.ctor);
+        build/asm/clothes/data/clothes_builder_ctor.ctor.s.o(.ctor);
         clothes_CTOR_END = .;
         clothes_CTOR_SIZE = ABSOLUTE(clothes_CTOR_END - clothes_CTOR_START);
         clothes_DATA_START = .;

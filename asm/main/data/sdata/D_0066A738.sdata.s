@@ -15,8 +15,4 @@ dlabel D_0066A738
     /* 56A8BC 0066A73C */ .asciz ""
     /* 00000000 */
 .align 2
-.align 2
-    /* 56A8C0 0066A740 */ .asciz "OctTree"
-    /* 4F63745472656500 */
-.align 2
 enddlabel D_0066A738
