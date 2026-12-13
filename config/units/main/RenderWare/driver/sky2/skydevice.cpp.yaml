@@ -1,0 +1,7 @@
+src: src/RenderWare/driver/sky2/skydevice.cpp
+compiler: ee-gcc2.95.3-136
+matched:
+- _rwDeviceRegisterPlugin
+constants:
+  SkyMipmapStreamGetSize__FPCvii: 0x0035B1B0
+  SkyMipmapStreamWrite__FP8RwStreamiPCvii: 0x0035B158
