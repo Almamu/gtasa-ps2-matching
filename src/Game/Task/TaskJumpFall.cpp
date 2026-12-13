@@ -2774,7 +2774,7 @@ CEntity *CTaskSimpleClimb::ScanToGrabSectorList(CPtrList &list, CPed *pPed, CVec
                                 if (DotProduct(vecNormal, vecDiff) < 0.0f)
                                     vecNormal *= -1.0f;
 
-                                if (DotProduct(vecNormal, pPed->GetMatrix().GetForward()) > CLIMB_EDGE_FACING_MIN_DOT)
+                                if (DotProduct(pPed->GetMatrix().GetForward(), vecNormal) > CLIMB_EDGE_FACING_MIN_DOT)
                                 {
                                     vecTargetPos = CWorld::m_aTempColPts[0].GetPosition();
                                     fGrabHeading = CMaths::ATan2(-vecNormal.x, vecNormal.y);
@@ -2808,7 +2808,7 @@ CEntity *CTaskSimpleClimb::ScanToGrabSectorList(CPtrList &list, CPed *pPed, CVec
                                     if (DotProduct(vecNormal, vecDiff) < 0.0f)
                                         vecNormal *= -1.0f;
 
-                                    if (DotProduct(vecNormal, pPed->GetMatrix().GetForward()) >
+                                    if (DotProduct(pPed->GetMatrix().GetForward(), vecNormal) >
                                         CLIMB_EDGE_FACING_MIN_DOT)
                                     {
                                         vecTargetPos = CWorld::m_aTempColPts[0].GetPosition();
