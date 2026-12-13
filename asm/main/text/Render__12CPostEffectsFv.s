@@ -2424,7 +2424,7 @@ glabel Render__12CPostEffectsFv
     /* 415F48 00515DC8 48168293 */  lbu        $v0, %gp_rel(m_bCCTV__12CPostEffects)($gp)
     /* 415F4C 00515DCC 04004010 */  beqz       $v0, .L00515DE0
     /* 415F50 00515DD0 00000000 */   nop
-    /* 415F54 00515DD4 5462140C */  jal        func_00518950
+    /* 415F54 00515DD4 5462140C */  jal        CCTV__12CPostEffectsFv
     /* 415F58 00515DD8 00000000 */   nop
     /* 415F5C 00515DDC 00000000 */  nop
   .L00515DE0:

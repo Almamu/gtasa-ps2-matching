@@ -1,6 +1,7 @@
 src: src/Game/Renderer/PostEffects.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- CCTV__12CPostEffectsFv
 - DarknessFilter__12CPostEffectsFi
 - DrawQuadSetDefaultUVs__12CPostEffectsFv
 - DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
