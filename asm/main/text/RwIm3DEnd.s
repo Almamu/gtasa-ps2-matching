@@ -12,7 +12,7 @@ nonmatching RwIm3DEnd, 0x4C
 glabel RwIm3DEnd
     /* 26A598 0036A418 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 26A59C 0036A41C F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 26A5A0 0036A420 7811868F */  lw         $a2, %gp_rel(D_0066C368)($gp)
+    /* 26A5A0 0036A420 7811868F */  lw         $a2, %gp_rel(_rwIm3DModule)($gp)
     /* 26A5A4 0036A424 B0504424 */  addiu      $a0, $v0, %lo(ourGlobals)
     /* 26A5A8 0036A428 0000BFFF */  sd         $ra, 0x0($sp)
     /* 26A5AC 0036A42C 2118C400 */  addu       $v1, $a2, $a0

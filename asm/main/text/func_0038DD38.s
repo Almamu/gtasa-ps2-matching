@@ -30,7 +30,7 @@ glabel func_0038DD38
     /* 28DEFC 0038DD7C 2D200000 */   daddu     $a0, $zero, $zero
     /* 28DF00 0038DD80 E4A90D0C */  jal        func_0036A790
     /* 28DF04 0038DD84 2D200000 */   daddu     $a0, $zero, $zero
-    /* 28DF08 0038DD88 7811838F */  lw         $v1, %gp_rel(D_0066C368)($gp)
+    /* 28DF08 0038DD88 7811838F */  lw         $v1, %gp_rel(_rwIm3DModule)($gp)
     /* 28DF0C 0038DD8C 8200103C */  lui        $s0, %hi(ourGlobals)
     /* 28DF10 0038DD90 B0501026 */  addiu      $s0, $s0, %lo(ourGlobals)
     /* 28DF14 0038DD94 21187000 */  addu       $v1, $v1, $s0
@@ -43,7 +43,7 @@ glabel func_0038DD38
     /* 28DF30 0038DDB0 280060AC */  sw         $zero, 0x28($v1)
     /* 28DF34 0038DDB4 A4AD0D0C */  jal        RxPipelineDestroy
     /* 28DF38 0038DDB8 200060AC */   sw        $zero, 0x20($v1)
-    /* 28DF3C 0038DDBC 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 28DF3C 0038DDBC 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 28DF40 0038DDC0 0000BFDF */  ld         $ra, 0x0($sp)
     /* 28DF44 0038DDC4 21105000 */  addu       $v0, $v0, $s0
     /* 28DF48 0038DDC8 1000B07B */  lq         $s0, 0x10($sp)

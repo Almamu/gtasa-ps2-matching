@@ -12,7 +12,7 @@ nonmatching func_0038DDD8, 0x28
 glabel func_0038DDD8
     /* 28DF58 0038DDD8 06000224 */  addiu      $v0, $zero, 0x6
     /* 28DF5C 0038DDDC 06008210 */  beq        $a0, $v0, .L0038DDF8
-    /* 28DF60 0038DDE0 7811838F */   lw        $v1, %gp_rel(D_0066C368)($gp)
+    /* 28DF60 0038DDE0 7811838F */   lw        $v1, %gp_rel(_rwIm3DModule)($gp)
     /* 28DF64 0038DDE4 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 28DF68 0038DDE8 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 28DF6C 0038DDEC 21186200 */  addu       $v1, $v1, $v0

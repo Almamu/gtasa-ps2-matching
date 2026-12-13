@@ -11,7 +11,7 @@ nonmatching func_0036A560, 0x114
 
 glabel func_0036A560
     /* 26A6E0 0036A560 80FFBD27 */  addiu      $sp, $sp, -0x80
-    /* 26A6E4 0036A564 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 26A6E4 0036A564 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 26A6E8 0036A568 5000B27F */  sq         $s2, 0x50($sp)
     /* 26A6EC 0036A56C 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 26A6F0 0036A570 6000B17F */  sq         $s1, 0x60($sp)
@@ -30,7 +30,7 @@ glabel func_0036A560
     /* 26A724 0036A5A4 2B801000 */   sltu      $s0, $zero, $s0
     /* 26A728 0036A5A8 20000012 */  beqz       $s0, .L0036A62C
     /* 26A72C 0036A5AC 2D884000 */   daddu     $s1, $v0, $zero
-    /* 26A730 0036A5B0 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 26A730 0036A5B0 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 26A734 0036A5B4 03000724 */  addiu      $a3, $zero, 0x3
     /* 26A738 0036A5B8 2D202002 */  daddu      $a0, $s1, $zero
     /* 26A73C 0036A5BC 06000524 */  addiu      $a1, $zero, 0x6

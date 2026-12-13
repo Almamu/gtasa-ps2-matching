@@ -1,0 +1,10 @@
+src: src/RenderWare/src/pipe/p2/baim3dapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RwIm3DGetRenderPipeline
+- RwIm3DGetTransformPipeline
+- _rwIm3DClose
+- _rwIm3DGetPool
+- _rwIm3DOpen
+constants:
+  RwIm3DGetRenderPipeline+0x1c: 0x0064F600

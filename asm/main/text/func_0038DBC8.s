@@ -66,7 +66,7 @@ glabel func_0038DBC8
     /* 28DE10 0038DC90 2D904000 */  daddu      $s2, $v0, $zero
     /* 28DE14 0038DC94 22060F0C */  jal        GetPS2Pipeline
     /* 28DE18 0038DC98 07000424 */   addiu     $a0, $zero, 0x7
-    /* 28DE1C 0038DC9C 7811858F */  lw         $a1, %gp_rel(D_0066C368)($gp)
+    /* 28DE1C 0038DC9C 7811858F */  lw         $a1, %gp_rel(_rwIm3DModule)($gp)
     /* 28DE20 0038DCA0 8200033C */  lui        $v1, %hi(ourGlobals)
     /* 28DE24 0038DCA4 B0506324 */  addiu      $v1, $v1, %lo(ourGlobals)
     /* 28DE28 0038DCA8 2D884000 */  daddu      $s1, $v0, $zero

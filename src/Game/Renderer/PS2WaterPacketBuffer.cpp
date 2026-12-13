@@ -338,7 +338,7 @@ RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,
     {
         RwBool clip = func_0035AF60();
         D_0066C49C = packets;
-        PS2Im3DPool *pPool = func_0036A358();
+        PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)D_0066C49C;
         pPool->stride = sizeof(PS2WaterInstancePacket);
         pPool->stash.ltm = pMatrix;
