@@ -768,6 +768,7 @@ __ct__11CWeaponInfoFv = 0x001413C0; // type:func
 __ct__9CColPointFv = 0x0015ECC0; // type:func
 // moves the GS display (invented name): not CAEPoliceScannerAudioEntity::DisableScanner
 SetDisplayOffset__Fii = 0x00512340; // type:func
+BuildGalleryDisplayPacket__FP19GallerySpritePacketi = 0x00512510; // type:func (invented name)
 // The point-light array initializer passes this constructor at 0x00659938.
 __ct__21CRegisteredPointLightFv = 0x002A54A0; // type:func
 // The stream loader and its atomic clone callback in FileLoader.cpp.
