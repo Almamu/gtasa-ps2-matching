@@ -29,7 +29,7 @@ glabel _rwPluginRegistryAddPlugin
     /* 238AC8 00338948 7000B47F */  sq         $s4, 0x70($sp)
     /* 238ACC 0033894C B9004010 */  beqz       $v0, .L00338C34
     /* 238AD0 00338950 2000BFFF */   sd        $ra, 0x20($sp)
-    /* 238AD4 00338954 9EFB0C0C */  jal        func_0033EE78
+    /* 238AD4 00338954 9EFB0C0C */  jal        _rwGetNumEngineInstances
     /* 238AD8 00338958 00000000 */   nop
     /* 238ADC 0033895C 0A004010 */  beqz       $v0, .L00338988
     /* 238AE0 00338960 01000224 */   addiu     $v0, $zero, 0x1
