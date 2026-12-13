@@ -457,3 +457,11 @@ RwFrame *RwFrameRemoveChild(RwFrame *child)
 
     return child;
 }
+
+RwFrame *RwFrameSetIdentity(RwFrame *frame)
+{
+    RwMatrixSetIdentityMacro(&frame->modelling);
+    FrameUpdateObjects(frame);
+
+    return frame;
+}
