@@ -146,7 +146,7 @@ glabel func_004FFD30
     /* 400090 004FFF10 2D280000 */   daddu     $a1, $zero, $zero
     /* 400094 004FFF14 0000248E */  lw         $a0, 0x0($s1)
     /* 400098 004FFF18 5C00A527 */  addiu      $a1, $sp, 0x5C
-    /* 40009C 004FFF1C F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
+    /* 40009C 004FFF1C F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiT1
     /* 4000A0 004FFF20 5800A627 */   addiu     $a2, $sp, 0x58
     /* 4000A4 004FFF24 5C00A39F */  lwu        $v1, 0x5C($sp)
     /* 4000A8 004FFF28 5800A29F */  lwu        $v0, 0x58($sp)
