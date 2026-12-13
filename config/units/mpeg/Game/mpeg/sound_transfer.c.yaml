@@ -1,8 +1,9 @@
 src: src/Game/mpeg/sound_transfer.c
 compiler: ee-gcc2.9-991111
-flags: -O2 -G0
+flags: -O2 -G0 -Ideps/sdk-3.0.3/rtlibs/common/include
 matched:
 - sceSdCallBack
+- sceSdRemote
 - sceSdRemoteInit
 - sceSdTransToIOP
 constants:

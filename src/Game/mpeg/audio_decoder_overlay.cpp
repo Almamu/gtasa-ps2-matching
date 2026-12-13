@@ -55,7 +55,7 @@ enum
     AUDIO_CHANNEL_VOLUME_MAX = 0x7FFF
 };
 
-extern "C" int func_0088DE58(int, int, ...);
+extern "C" int sceSdRemote(int, int, ...);
 extern "C" int func_00543D40(void *);
 extern "C" void audioDecReset(AudioDecoder *);
 extern "C" void changeInputVolume(unsigned int);
@@ -71,7 +71,7 @@ extern "C" int audioDecDelete(AudioDecoder *decoder)
 extern "C" void audioDecResume(AudioDecoder *decoder)
 {
     changeInputVolume(AUDIO_CHANNEL_VOLUME_MAX);
-    func_0088DE58(AUDIO_IOP_SERVER, AUDIO_BLOCK_TRANSFER, AUDIO_DMA_CHANNEL, AUDIO_WRITE_FROM_LOOP,
+    sceSdRemote(AUDIO_IOP_SERVER, AUDIO_BLOCK_TRANSFER, AUDIO_DMA_CHANNEL, AUDIO_WRITE_FROM_LOOP,
         decoder->iopBuffer, (decoder->iopBufferSize / AUDIO_DMA_UNIT_SIZE) * AUDIO_DMA_UNIT_SIZE,
         decoder->iopBuffer + decoder->iopPausePosition);
     decoder->state = AUDIO_PLAY;
@@ -115,15 +115,15 @@ extern "C" void changeMasterVolume(unsigned int value)
 {
     for (int core = 0; core < 2; ++core)
     {
-        func_0088DE58(AUDIO_IOP_SERVER, AUDIO_SET_PARAMETER, AUDIO_MASTER_LEFT | core, value);
-        func_0088DE58(AUDIO_IOP_SERVER, AUDIO_SET_PARAMETER, AUDIO_MASTER_RIGHT | core, value);
+        sceSdRemote(AUDIO_IOP_SERVER, AUDIO_SET_PARAMETER, AUDIO_MASTER_LEFT | core, value);
+        sceSdRemote(AUDIO_IOP_SERVER, AUDIO_SET_PARAMETER, AUDIO_MASTER_RIGHT | core, value);
     }
 }
 
 extern "C" void changeInputVolume(unsigned int value)
 {
-    func_0088DE58(AUDIO_IOP_SERVER, AUDIO_SET_PARAMETER, AUDIO_INPUT_LEFT, value);
-    func_0088DE58(AUDIO_IOP_SERVER, AUDIO_SET_PARAMETER, AUDIO_INPUT_RIGHT, value);
+    sceSdRemote(AUDIO_IOP_SERVER, AUDIO_SET_PARAMETER, AUDIO_INPUT_LEFT, value);
+    sceSdRemote(AUDIO_IOP_SERVER, AUDIO_SET_PARAMETER, AUDIO_INPUT_RIGHT, value);
 }
 
 extern "C" void audioDecReset(AudioDecoder *decoder)
@@ -136,10 +136,10 @@ extern "C" void audioDecReset(AudioDecoder *decoder)
 
     decoder->state = AUDIO_PAUSE;
     changeInputVolume(0);
-    int position = func_0088DE58(AUDIO_IOP_SERVER, AUDIO_BLOCK_TRANSFER, AUDIO_DMA_CHANNEL,
+    int position = sceSdRemote(AUDIO_IOP_SERVER, AUDIO_BLOCK_TRANSFER, AUDIO_DMA_CHANNEL,
         audioStopTransfer, 0, 0) & 0x00FFFFFF;
     decoder->iopPausePosition = position - decoder->iopBuffer;
-    func_0088DE58(AUDIO_IOP_SERVER, audioVoiceTransfer, AUDIO_DMA_CHANNEL, audioVoiceWriteDMA,
+    sceSdRemote(AUDIO_IOP_SERVER, audioVoiceTransfer, AUDIO_DMA_CHANNEL, audioVoiceWriteDMA,
         decoder->iopSilence, spuSilenceAddress, silenceSize);
 
     decoder->state = AUDIO_INIT;
@@ -195,7 +195,7 @@ extern "C" int audioDecSendToIOP(AudioDecoder *decoder)
         break;
     case AUDIO_PLAY:
     {
-        int position = (func_0088DE58(AUDIO_IOP_SERVER, audioBlockTransferStatus, AUDIO_DMA_CHANNEL)
+        int position = (sceSdRemote(AUDIO_IOP_SERVER, audioBlockTransferStatus, AUDIO_DMA_CHANNEL)
             & 0x00FFFFFF) - decoder->iopBuffer;
         iopGetArea(&firstDestination, &firstCapacity, &secondDestination, &secondCapacity, decoder, position);
         break;
