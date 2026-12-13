@@ -1,6 +1,14 @@
 src: src/RenderWare/driver/sky2/skydevice.cpp
 compiler: ee-gcc2.95.3-136
 matched:
+- GetDefaultMipmapK__Fv
+- GetDefaultMipmapL__Fv
+- GetTextureMipmapK__FPC9RwTexture
+- GetTextureMipmapL__FPC9RwTexture
+- SetDefaultMipmapK__Ff
+- SetDefaultMipmapL__FUi
+- SetTextureMipmapK__FP9RwTexturef
+- SetTextureMipmapL__FP9RwTextureUi
 - _rwDeviceRegisterPlugin
 constants:
   SkyMipmapStreamGetSize__FPCvii: 0x0035B1B0
