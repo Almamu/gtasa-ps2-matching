@@ -4,6 +4,7 @@ matched:
 - _extensionAndUserData
 - _flushBuf
 - _pictureDisplayExtension
+- _pictureHeader
 - _sceMpegNextHeader
 - flushBuf32
 - flushByteBoundary

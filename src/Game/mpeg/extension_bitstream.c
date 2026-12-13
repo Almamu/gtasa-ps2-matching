@@ -6,7 +6,11 @@ typedef struct MpegExtensionState
     int progressiveSequence;
     char unknown150[0x10];
     int pictureType;
-    char unknown164[0x20];
+    int fullPelForward;
+    int forwardFCode;
+    int fullPelBackward;
+    int backwardFCode;
+    char unknown174[0x10];
     int pictureStructure;
     int topFieldFirst;
     char unknown18C[8];
@@ -14,10 +18,15 @@ typedef struct MpegExtensionState
     int unknown198;
     int horizontalOffset[3];
     int verticalOffset[3];
-    char unknown1B4[0x684];
+    char unknown1B4[8];
+    int temporalReference;
+    char unknown1C0[0x678];
     long pts;
     long dts;
-    char unknown848[0x20];
+    char unknown848[0x14];
+    int temporalBase;
+    int maxTemporalReference;
+    int temporalReset;
     sceMpeg *mpeg;
     char unknown86C[0xC];
     int abortPicture;
@@ -57,7 +66,46 @@ unsigned int _sceMpegPeepBit(MpegExtensionState *state, int count);
 unsigned int func_00890E98(MpegExtensionState *state, int count);
 void func_00892720(MpegExtensionState *state);
 void _groupOfPicturesHeader(MpegExtensionState *state);
-void func_00892A70(MpegExtensionState *state);
+void _extensionAndUserData(MpegExtensionState *state);
+
+void _pictureHeader(MpegExtensionState *state)
+{
+    int temporalReference = func_00890E98(state, 10);
+    int wrap;
+    int reference;
+
+    state->pictureType = func_00890E98(state, 3);
+    func_00890E98(state, 16);
+    if (state->pictureType == SCE_MPEG_P_PIC || state->pictureType == SCE_MPEG_B_PIC)
+    {
+        state->fullPelForward = func_00890E98(state, 1);
+        state->forwardFCode = func_00890E98(state, 3);
+    }
+    if (state->pictureType == SCE_MPEG_B_PIC)
+    {
+        state->fullPelBackward = func_00890E98(state, 1);
+        state->backwardFCode = func_00890E98(state, 3);
+    }
+    while (func_00890E98(state, 1))
+        _flushBuf(state, 8);
+
+    _extensionAndUserData(state);
+    wrap = 0;
+    reference = 0;
+    if (state->pictureType != SCE_MPEG_B_PIC && temporalReference != 0)
+    {
+        if (temporalReference < 0)
+            wrap = !state->temporalReset;
+        state->temporalReset = 0;
+        reference = temporalReference;
+    }
+
+    state->temporalReference = state->temporalBase + temporalReference;
+    if (wrap && reference >= temporalReference)
+        state->temporalReference += 1024;
+    state->maxTemporalReference = state->maxTemporalReference < state->temporalReference
+        ? state->temporalReference : state->maxTemporalReference;
+}
 
 enum MpegStartCode
 {
@@ -92,7 +140,7 @@ int _sceMpegNextHeader(MpegExtensionState *state)
         case MPEG_PICTURE_START:
         {
             sceMpegCbDataTimeStamp event;
-            func_00892A70(state);
+            _pictureHeader(state);
             event.type = sceMpegCbTimeStamp;
             event.pts = -1;
             event.dts = -1;
