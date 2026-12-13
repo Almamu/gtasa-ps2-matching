@@ -57,7 +57,7 @@ glabel func_00377418
     /* 27763C 003774BC 0C00A0AF */   sw        $zero, 0xC($sp)
     /* 277640 003774C0 0400258E */  lw         $a1, 0x4($s1)
     /* 277644 003774C4 04000426 */  addiu      $a0, $s0, 0x4
-    /* 277648 003774C8 E2ED0C0C */  jal        func_0033B788
+    /* 277648 003774C8 E2ED0C0C */  jal        _rwFrameListFindFrame
     /* 27764C 003774CC 2D30A003 */   daddu     $a2, $sp, $zero
     /* 277650 003774D0 07004054 */  bnel       $v0, $zero, .L003774F0
     /* 277654 003774D4 1000028E */   lw        $v0, 0x10($s0)

@@ -5,3 +5,4 @@ matched:
 - RwFrameRegisterPluginStream
 - RwFrameSetStreamAlwaysCallBack
 - _rwFrameListDeinitialize
+- _rwFrameListFindFrame
