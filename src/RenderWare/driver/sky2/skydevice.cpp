@@ -1,4 +1,5 @@
 #include <rwcore.h>
+#include <string.h>
 
 extern "C" RwInt32 RwRasterRegisterPlugin(RwInt32 size, RwUInt32 id, RwPluginObjectConstructor construct,
                                            RwPluginObjectDestructor destruct, RwPluginObjectCopy copy);
@@ -256,4 +257,43 @@ extern "C" RwBool SkyNativeTextureGetSize(void *sizeOut, void *textureIn, RwInt3
     const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, raster, skyRasterExt);
     *size = ext->pixelDataSize + ext->paletteDataSize + *size + 3 * rwCHUNKHEADERSIZE + skyNATIVE_RASTER_HEADER_SIZE;
     return TRUE;
+}
+
+extern "C" RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern "C" const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
+extern "C" RwRaster *func_00357340(RwStream *stream, RwRaster *raster, RwUInt32 size);
+
+struct SkyNativeTextureHeader
+{
+    RwChar platform[4];
+    RwUInt32 filterAddressing;
+};
+
+enum { rwLIBRARYCURRENTVERSION = 0x36003, rwLIBRARYBUILD = 0xFFFF };
+
+// The native texture chunk starts with the four-byte platform tag (0x003579B4).
+extern "C" RwBool SkyNativeTextureWrite(void *streamIn, void *textureIn, RwInt32)
+{
+    RwStream *stream = static_cast<RwStream *>(streamIn);
+    RwTexture *texture = static_cast<RwTexture *>(textureIn);
+    RwRaster *raster = texture->raster;
+    if (!func_00332E50(stream, rwID_STRUCT, sizeof(SkyNativeTextureHeader), rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD))
+        return FALSE;
+
+    SkyNativeTextureHeader header;
+    memcpy(header.platform, "PS2", sizeof(header.platform));
+    header.filterAddressing = texture->filterAddressing & 0xFFFF;
+    if (!RwStreamWrite(stream, &header, sizeof(header)))
+        return FALSE;
+    if (!_rwStringStreamWrite(texture->name, stream))
+        return FALSE;
+    if (!_rwStringStreamWrite(texture->mask, stream))
+        return FALSE;
+
+    const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, raster, skyRasterExt);
+    const RwUInt32 rasterSize = ext->pixelDataSize + ext->paletteDataSize + 2 * rwCHUNKHEADERSIZE + skyNATIVE_RASTER_HEADER_SIZE;
+    if (!func_00332E50(stream, rwID_STRUCT, rasterSize, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD))
+        return FALSE;
+
+    return func_00357340(stream, raster, rasterSize) != NULL;
 }

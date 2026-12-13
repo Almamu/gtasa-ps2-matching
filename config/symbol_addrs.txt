@@ -24,6 +24,9 @@ skyClamp_1 = 0x00667A48;
 skyPrim_State = 0x00667A68;
 skyAlphaTex = 0x0066C314;
 
+// The zero-filled region after the four-byte Sky native texture tag.
+D_00667AAC = 0x00667AAC; // size:0x14
+
 // RenderWare resource heap.
 _rwResHeapAlloc = 0x00339818; // type:func
 _rwResHeapInit = 0x00339CB0; // type:func
