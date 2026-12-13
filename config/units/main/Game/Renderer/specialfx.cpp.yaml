@@ -45,6 +45,7 @@ matched:
 - Render__18CMotionBlurStreaksFv
 - Render__27CRegisteredMotionBlurStreakFv
 - Render__9C3dMarkerFv
+- SetHeading__12CCheckpointsFUif
 - ShutDown__8CMirrorsFv
 - Shutdown__10C3dMarkersFv
 - Shutdown__10CSpecialFXFv

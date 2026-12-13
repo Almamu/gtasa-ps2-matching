@@ -2255,18 +2255,22 @@ void CCheckpoints::UpdatePos(uint32 nIdentifier, CVector &newPos)
     }
 }
 
+static void SetCheckpointDirection(int32 index, float fHeading)
+{
+    CVector *pVec = &CCheckpoints::m_aCheckPtArray[index].m_pointDir;
+    const float radians = DEGTORAD(fHeading);
+    pVec->x = cos(radians);
+    pVec->y = sin(radians);
+    pVec->Normalise();
+}
+
 void CCheckpoints::SetHeading(uint32 nIdentifier, float fHeading)
 {
     for (int32 i = 0; i < MAX_NUM_CHECKPOINTS; i++)
     {
         if (m_aCheckPtArray[i].m_nIdentifier == nIdentifier)
         {
-            CVector *pVec = &m_aCheckPtArray[i].m_pointDir;
-
-            pVec->x = cos(DEGTORAD(fHeading));
-            pVec->y = sin(DEGTORAD(fHeading));
-            pVec->Normalise();
-
+            SetCheckpointDirection(i, fHeading);
             return;
         }
     }
