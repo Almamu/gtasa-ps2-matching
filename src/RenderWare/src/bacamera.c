@@ -37,13 +37,9 @@ extern RwModuleInfo cameraModule;
     }
 
 static RwCamera *CameraUpdateZShiftScale(RwCamera *camera);
-/* Static, as in Android and the SDK's object. They're all compiled in the matching build, so VC6 emits
- * CameraBuildParallelClipPlanes, which only CameraSync calls, and RwCameraCreate reaches the asm's CameraSync through an
- * alias (#458) */
-static void CameraBuildPerspClipPlanes(RwCamera *camera);
-static void CameraBuildParallelClipPlanes(RwCamera *camera);
-static RwCamera *CameraBuildParallelViewMatrix(RwCamera *camera);
-static RwObjectHasFrame *CameraSync(RwObjectHasFrame *type);
+extern RwObjectHasFrame *CameraSync(RwObjectHasFrame *type);
+extern RwCamera *CameraBeginUpdate(RwCamera *camera);
+extern RwCamera *CameraEndUpdate(RwCamera *camera);
 
 static RwCamera *CameraUpdateZShiftScale(RwCamera *camera)
 {
@@ -108,7 +104,7 @@ static RwCamera *CameraUpdateZShiftScale(RwCamera *camera)
    corner i + rwCAMERANUMFRUSTUMPLANECORNERS is behind near corner i; the corners stay bare subscripts, as the order
    here names them. frustumPlanes are bacamera.h's rwCAMERAFRUSTUM* (far, near, then the sides through the corners:
    -right, +up, +right, -up), the same in CameraBuildParallelClipPlanes */
-static void CameraBuildPerspClipPlanes(RwCamera *camera)
+void CameraBuildPerspClipPlanes(RwCamera *camera)
 {
     RwV3d vRight, vUp, vTmp, vCOP, vTmp2;
     RwMatrix *cameraLTM =
@@ -225,7 +221,7 @@ static void CameraBuildPerspClipPlanes(RwCamera *camera)
  * nested brackets; with the x half's second scale line in one statement it is tv391 and pos.z's first two products
  * swap (pfv's 4 bytes). Each of the 14 pairs taken out alone, the split undone in either half, or either dot product
  * written in place puts the function 26 to 273 bytes off (cs2, 2026-11-27). */
-static RwCamera *CameraBuildPerspViewMatrix(RwCamera *camera)
+RwCamera *CameraBuildPerspViewMatrix(RwCamera *camera)
 {
     RwReal scale;
     RwV3d vVector;
@@ -269,7 +265,7 @@ static RwCamera *CameraBuildPerspViewMatrix(RwCamera *camera)
 
 /* The corners after the transform and the planes are reached through locals, where Android writes camera->...: VC6
  * gives the original's code only with both (0x4eb and 0x47c bytes with one or the other) */
-static void CameraBuildParallelClipPlanes(RwCamera *camera)
+void CameraBuildParallelClipPlanes(RwCamera *camera)
 {
     RwReal farPlane, nearPlane;
     RwReal width, height;
@@ -364,7 +360,7 @@ static void CameraBuildParallelClipPlanes(RwCamera *camera)
  * every 82 nodes, and each pair round arithmetic or a member read is one paren node: the x half needs 80 nodes ahead of
  * the first cut and the y half 77 ahead of the second, as in the SDK object. These are the pairs that give both counts
  * (pfv, 2026-11-26): each one taken out alone puts the function 4 to 56 lines off. */
-static RwCamera *CameraBuildParallelViewMatrix(RwCamera *camera)
+RwCamera *CameraBuildParallelViewMatrix(RwCamera *camera)
 {
     RwReal scale;
     RwV3d vVector;
@@ -402,63 +398,6 @@ static RwCamera *CameraBuildParallelViewMatrix(RwCamera *camera)
     RwMatrixOptimize(viewMatrix, NULL);
 
     return camera;
-}
-
-/* Matches with CameraBuildPerspViewMatrix as it is above (its comment has what that takes). */
-static RwObjectHasFrame *CameraSync(RwObjectHasFrame *type)
-{
-    RwCamera *camera = (RwCamera *)type;
-
-    if (camera->projectionType == rwPERSPECTIVE)
-    {
-        CameraBuildPerspViewMatrix(camera);
-        CameraBuildPerspClipPlanes(camera);
-    }
-    else
-    {
-        CameraBuildParallelViewMatrix(camera);
-        CameraBuildParallelClipPlanes(camera);
-    }
-
-    RwBBoxCalculate(&camera->frustumBoundBox, camera->frustumCorners, rwCAMERANUMFRUSTUMCORNERS);
-
-    return type;
-}
-
-static RwCamera *CameraEndUpdate(RwCamera *camera)
-{
-    RwStandardFunc CameraEndUpdateFunc;
-
-    CameraEndUpdateFunc = RWSRCGLOBAL(stdFunc[rwSTANDARDCAMERAENDUPDATE]);
-
-    if (CameraEndUpdateFunc(NULL, (void *)camera, 0))
-    {
-        RWSRCGLOBAL(curCamera) = NULL;
-
-        return camera;
-    }
-
-    return NULL;
-}
-
-static RwCamera *CameraBeginUpdate(RwCamera *camera)
-{
-    RwStandardFunc CameraBeginUpdateFunc;
-
-    RWSRCGLOBAL(curCamera) = camera;
-
-    _rwFrameSyncDirty();
-
-    CameraBeginUpdateFunc = RWSRCGLOBAL(stdFunc[rwSTANDARDCAMERABEGINUPDATE]);
-
-    if (CameraBeginUpdateFunc(NULL, (void *)camera, 0))
-    {
-        _rwPipeInitForCamera(camera);
-
-        return camera;
-    }
-
-    return NULL;
 }
 
 RwCamera *RwCameraSetNearClipPlane(RwCamera *camera, RwReal nearClip)

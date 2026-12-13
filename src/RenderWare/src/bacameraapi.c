@@ -6,6 +6,7 @@
 enum
 {
     rwCAMERANUMFRUSTUMPLANES = 6,
+    rwCAMERANUMFRUSTUMCORNERS = 8,
     rwMEMHINTDUR_GLOBAL = 0x40000
 };
 
@@ -20,6 +21,14 @@ extern void _rwObjectHasFrameReleaseFrame(void *object);
 extern RwRaster *RwRasterShowRaster(RwRaster *raster, void *device, RwUInt32 flags);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
+
+extern RwCamera *CameraBuildPerspViewMatrix(RwCamera *camera);
+extern void CameraBuildPerspClipPlanes(RwCamera *camera);
+extern RwCamera *CameraBuildParallelViewMatrix(RwCamera *camera);
+extern void CameraBuildParallelClipPlanes(RwCamera *camera);
+extern RwBBox *RwBBoxCalculate(RwBBox *bbox, const RwV3d *verts, RwInt32 count);
+extern RwBool _rwFrameSyncDirty(void);
+extern void _rwPipeInitForCamera(const RwCamera *camera);
 
 #define RWCAMERAFREELIST (*RWPLUGINOFFSET(RwFreeList *, RwEngineInstance, cameraModule.globalsOffset))
 
@@ -196,4 +205,60 @@ RwBool RwCameraDestroy(RwCamera *camera)
     RWSRCGLOBAL(memoryFree)(RWCAMERAFREELIST, camera);
 
     return TRUE;
+}
+
+RwObjectHasFrame *CameraSync(RwObjectHasFrame *type)
+{
+    RwCamera *camera = (RwCamera *)type;
+
+    if (camera->projectionType == rwPERSPECTIVE)
+    {
+        CameraBuildPerspViewMatrix(camera);
+        CameraBuildPerspClipPlanes(camera);
+    }
+    else
+    {
+        CameraBuildParallelViewMatrix(camera);
+        CameraBuildParallelClipPlanes(camera);
+    }
+
+    RwBBoxCalculate(&camera->frustumBoundBox, camera->frustumCorners, rwCAMERANUMFRUSTUMCORNERS);
+
+    return type;
+}
+
+RwCamera *CameraEndUpdate(RwCamera *camera)
+{
+    RwStandardFunc CameraEndUpdateFunc;
+
+    CameraEndUpdateFunc = RWSRCGLOBAL(stdFunc[rwSTANDARDCAMERAENDUPDATE]);
+
+    if (CameraEndUpdateFunc(NULL, (void *)camera, 0))
+    {
+        RWSRCGLOBAL(curCamera) = NULL;
+
+        return camera;
+    }
+
+    return NULL;
+}
+
+RwCamera *CameraBeginUpdate(RwCamera *camera)
+{
+    RwStandardFunc CameraBeginUpdateFunc;
+
+    RWSRCGLOBAL(curCamera) = camera;
+
+    _rwFrameSyncDirty();
+
+    CameraBeginUpdateFunc = RWSRCGLOBAL(stdFunc[rwSTANDARDCAMERABEGINUPDATE]);
+
+    if (CameraBeginUpdateFunc(NULL, (void *)camera, 0))
+    {
+        _rwPipeInitForCamera(camera);
+
+        return camera;
+    }
+
+    return NULL;
 }
