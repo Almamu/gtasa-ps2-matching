@@ -7,5 +7,4 @@ matched:
 - RwV3dTransformPoints
 - RwV3dTransformVector
 - RwV3dTransformVectors
-- _rwVectorClose
 - _rwVectorSetMultFn
