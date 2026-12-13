@@ -10,4 +10,5 @@ matched:
 - _rpMeshGetNextSerialNumber
 - _rpMeshHeaderCreate
 - _rpMeshHeaderDestroy
+- _rpMeshOpen
 - _rpMeshSize
