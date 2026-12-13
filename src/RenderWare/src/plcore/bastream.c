@@ -313,7 +313,7 @@ RwStream *RwStreamWrite(RwStream *stream, const void *buffer, RwUInt32 length)
         /* grow the block by at least rwSTREAMSTACKSIZE */
         if ((smpMem->nSize - smpMem->position) < length)
         {
-            RwUInt32 nAllocSize = (length < rwSTREAMSTACKSIZE) ? smpMem->nSize + rwSTREAMSTACKSIZE : smpMem->nSize + length;
+            RwUInt32 nAllocSize = (length < rwSTREAMSTACKSIZE) ? rwSTREAMSTACKSIZE + smpMem->nSize : length + smpMem->nSize;
             void *pData = RwRealloc(smpMem->memBlock, nAllocSize,
                                     rwID_STREAMMODULE | rwMEMHINTDUR_EVENT | rwMEMHINTFLAG_RESIZABLE);
 
@@ -379,15 +379,16 @@ RwStream *RwStreamSkip(RwStream *stream, RwUInt32 offset)
     case rwSTREAMMEMORY:
     {
         RwStreamMemory *smpMem = &stream->Type.memory;
+        RwUInt32 position = smpMem->position + offset;
 
-        if (offset + smpMem->position > smpMem->nSize)
+        if (position > smpMem->nSize)
         {
             smpMem->position = smpMem->nSize;
             SetStreamError((E_RW_ENDOFSTREAM));
             return NULL;
         }
 
-        smpMem->position += offset;
+        smpMem->position = position;
 
         return stream;
     }
