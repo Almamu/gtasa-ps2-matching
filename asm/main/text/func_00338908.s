@@ -202,20 +202,20 @@ glabel _rwPluginRegistryAddPlugin
     /* 238D38 00338BB8 180000AE */  sw         $zero, 0x18($s0)
     /* 238D3C 00338BBC 0300E014 */  bnez       $a3, .L00338BCC
     /* 238D40 00338BC0 1C0000AE */   sw        $zero, 0x1C($s0)
-    /* 238D44 00338BC4 3400023C */  lui        $v0, %hi(func_00338EF0)
-    /* 238D48 00338BC8 F08E4724 */  addiu      $a3, $v0, %lo(func_00338EF0)
+    /* 238D44 00338BC4 3400023C */  lui        $v0, %hi(PluginDefaultConstructor)
+    /* 238D48 00338BC8 F08E4724 */  addiu      $a3, $v0, %lo(PluginDefaultConstructor)
   .L00338BCC:
     /* 238D4C 00338BCC 2D40E002 */  daddu      $t0, $s7, $zero
     /* 238D50 00338BD0 03000015 */  bnez       $t0, .L00338BE0
     /* 238D54 00338BD4 200007AE */   sw        $a3, 0x20($s0)
-    /* 238D58 00338BD8 3400023C */  lui        $v0, %hi(func_00338EF8)
-    /* 238D5C 00338BDC F88E4824 */  addiu      $t0, $v0, %lo(func_00338EF8)
+    /* 238D58 00338BD8 3400023C */  lui        $v0, %hi(PluginDefaultDestructor)
+    /* 238D5C 00338BDC F88E4824 */  addiu      $t0, $v0, %lo(PluginDefaultDestructor)
   .L00338BE0:
     /* 238D60 00338BE0 2D48C003 */  daddu      $t1, $fp, $zero
     /* 238D64 00338BE4 03002015 */  bnez       $t1, .L00338BF4
     /* 238D68 00338BE8 240008AE */   sw        $t0, 0x24($s0)
-    /* 238D6C 00338BEC 3400023C */  lui        $v0, %hi(func_00338F00)
-    /* 238D70 00338BF0 008F4924 */  addiu      $t1, $v0, %lo(func_00338F00)
+    /* 238D6C 00338BEC 3400023C */  lui        $v0, %hi(PluginDefaultCopy)
+    /* 238D70 00338BF0 008F4924 */  addiu      $t1, $v0, %lo(PluginDefaultCopy)
   .L00338BF4:
     /* 238D74 00338BF4 300000AE */  sw         $zero, 0x30($s0)
     /* 238D78 00338BF8 340000AE */  sw         $zero, 0x34($s0)
