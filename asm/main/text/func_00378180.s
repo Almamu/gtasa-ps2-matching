@@ -312,11 +312,11 @@ glabel RpClumpStreamWrite
     /* 278740 003785C0 13004018 */  blez       $v0, .L00378610
     /* 278744 003785C4 2400A28F */   lw        $v0, 0x24($sp)
     /* 278748 003785C8 11004010 */  beqz       $v0, .L00378610
-    /* 27874C 003785CC 3800023C */   lui       $v0, %hi(func_0037A188)
+    /* 27874C 003785CC 3800023C */   lui       $v0, %hi(ClumpLightStreamWrite)
     /* 278750 003785D0 1000638E */  lw         $v1, 0x10($s3)
     /* 278754 003785D4 10007126 */  addiu      $s1, $s3, 0x10
     /* 278758 003785D8 0D007110 */  beq        $v1, $s1, .L00378610
-    /* 27875C 003785DC 88A15224 */   addiu     $s2, $v0, %lo(func_0037A188)
+    /* 27875C 003785DC 88A15224 */   addiu     $s2, $v0, %lo(ClumpLightStreamWrite)
     /* 278760 003785E0 58C9848F */  lw         $a0, %gp_rel(_rpClumpLightExtOffset)($gp)
     /* 278764 003785E4 00000000 */  nop
   .L003785E8:
@@ -336,11 +336,11 @@ glabel RpClumpStreamWrite
     /* 278794 00378614 12004018 */  blez       $v0, .L00378660
     /* 278798 00378618 2400A28F */   lw        $v0, 0x24($sp)
     /* 27879C 0037861C 10004010 */  beqz       $v0, .L00378660
-    /* 2787A0 00378620 3800023C */   lui       $v0, %hi(func_0037A220)
+    /* 2787A0 00378620 3800023C */   lui       $v0, %hi(ClumpCameraStreamWrite)
     /* 2787A4 00378624 1800638E */  lw         $v1, 0x18($s3)
     /* 2787A8 00378628 18007126 */  addiu      $s1, $s3, 0x18
     /* 2787AC 0037862C 0C007110 */  beq        $v1, $s1, .L00378660
-    /* 2787B0 00378630 20A25224 */   addiu     $s2, $v0, %lo(func_0037A220)
+    /* 2787B0 00378630 20A25224 */   addiu     $s2, $v0, %lo(ClumpCameraStreamWrite)
     /* 2787B4 00378634 54C9848F */  lw         $a0, %gp_rel(_rpClumpCameraExtOffset)($gp)
   .L00378638:
     /* 2787B8 00378638 1000A527 */  addiu      $a1, $sp, 0x10

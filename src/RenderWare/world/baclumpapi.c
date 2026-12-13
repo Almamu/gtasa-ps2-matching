@@ -4,6 +4,9 @@
 #include "../src/plcore/baresour.h"
 #include "../src/pipe/p2/pipelineglobals.h"
 
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+
 #undef RpClumpSetCallBack
 #undef RpClumpGetCallBack
 
@@ -11,11 +14,16 @@ enum
 {
     rpATOMICPRIVATEWORLDBOUNDDIRTY = 1,
     rwCHUNKHEADERSIZE = 12,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwLIBRARYBUILD = 0xFFFF,
     rwMEMHINTDUR_GLOBAL = 0x40000
 };
 
 extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
 extern RwUInt32 func_0037B3B0(const RpGeometry *geometry);
+extern const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream);
+extern const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream);
+extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 bytes);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 bytes);
 extern RwUInt32 lastSeenRightsPluginId;
@@ -876,4 +884,69 @@ RpClump *RpClumpClone(RpClump *clump)
     _rwPluginRegistryCopyObject(&clumpTKList, clumpCloneStatus.newClump, clumpCloneStatus.oldClump);
 
     return clumpCloneStatus.newClump;
+}
+
+extern RwUInt32 RpLightStreamGetSize(const RpLight *light);
+extern RwUInt32 RwCameraStreamGetSize(const RwCamera *camera);
+
+RpLight *ClumpLightStreamWrite(RpLight *light, void *pData)
+{
+    RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
+    RwInt32 frameIndex;
+
+    if (_rwFrameListFindFrame(&status->fl, (RwFrame *)rwObjectGetParent(light), &frameIndex) &&
+        RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
+        func_00332F40(status->stream, &frameIndex, sizeof(RwInt32)) && RpLightStreamWrite(light, status->stream))
+    {
+        return light;
+    }
+
+    status->success = FALSE;
+    return NULL;
+}
+
+RwCamera *ClumpCameraStreamWrite(RwCamera *camera, void *pData)
+{
+    RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
+    RwInt32 frameIndex;
+
+    if (_rwFrameListFindFrame(&status->fl, (RwFrame *)rwObjectGetParent(camera), &frameIndex) &&
+        RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
+        func_00332F40(status->stream, &frameIndex, sizeof(RwInt32)) && RwCameraStreamWrite(camera, status->stream))
+    {
+        return camera;
+    }
+
+    status->success = FALSE;
+    return NULL;
+}
+
+RpLight *ClumpLightAddSize(RpLight *light, void *pData)
+{
+    RwUInt32 *size = (RwUInt32 *)pData;
+
+    *size += rwCHUNKHEADERSIZE + sizeof(RwInt32);
+    *size += RpLightStreamGetSize(light) + rwCHUNKHEADERSIZE;
+
+    return light;
+}
+
+RwCamera *ClumpCameraAddSize(RwCamera *camera, void *pData)
+{
+    RwUInt32 *size = (RwUInt32 *)pData;
+
+    *size += rwCHUNKHEADERSIZE + sizeof(RwInt32);
+    *size += RwCameraStreamGetSize(camera) + rwCHUNKHEADERSIZE;
+
+    return camera;
+}
+
+RpAtomic *ClumpAtomicAddSize(RpAtomic *atomic, void *pData)
+{
+    RwUInt32 *size = (RwUInt32 *)pData;
+
+    *size += rpATOMICSTREAMSTRUCTSIZE;
+    *size += _rwPluginRegistryGetSize(&atomicTKList, atomic) + rwCHUNKHEADERSIZE;
+
+    return atomic;
 }
