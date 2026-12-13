@@ -60,3 +60,6 @@ flushBuf32 = 0x00893370; // type:func
 flushMacroblockBits = 0x008910E0; // type:func
 sceMpegDispCenterOffX = 0x00894790; // type:func
 sceMpegDispCenterOffY = 0x008947A0; // type:func
+
+// GIF DMA completion callback.
+onMovieImageComplete = 0x00899EA0; // type:func (invented name)

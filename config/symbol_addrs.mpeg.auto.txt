@@ -116,7 +116,6 @@ changeInputVolume = 0x00899660; // type:func
 clearGsMem = 0x008996B0; // type:func
 setImageTag = 0x00899980; // type:func
 func_00899C80 = 0x00899C80; // type:func
-func_00899EA0 = 0x00899EA0; // type:func
 startDisplay = 0x00899EF0; // type:func
 endDisplay = 0x00899F50; // type:func
 allocateMoviePlayerWork = 0x00899F70; // type:func

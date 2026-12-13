@@ -320,7 +320,7 @@ extern "C" int AddDmacHandler(int, int (*)(int), int);
 extern "C" int EnableIntc(int);
 extern "C" int EnableDmac(int);
 extern "C" int func_00899C80(int);
-extern "C" int func_00899EA0(int);
+extern "C" int onMovieImageComplete(int);
 
 static inline unsigned char *movieWorkBytes()
 {
@@ -386,7 +386,7 @@ extern "C" void initAll(const char *filename)
     int vblankHandler = AddIntcHandler(vblankInterrupt, func_00899C80, 0);
     moviePlayerMemory()->vblankHandler = vblankHandler;
     EnableIntc(vblankInterrupt);
-    int endImageHandler = AddDmacHandler(gifChannel, func_00899EA0, 0);
+    int endImageHandler = AddDmacHandler(gifChannel, onMovieImageComplete, 0);
     moviePlayerMemory()->endImageHandler = endImageHandler;
     EnableDmac(gifChannel);
 }

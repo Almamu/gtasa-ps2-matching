@@ -2,6 +2,7 @@ src: src/Game/mpeg/video_image_packet_overlay.cpp
 matched:
 - clearGsMem
 - endDisplay
+- onMovieImageComplete
 - setImageTag
 - startDisplay
 constants:
