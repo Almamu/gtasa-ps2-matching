@@ -83,6 +83,33 @@ struct RxPipelineNode
     RwUInt32 initializationDataSize;
 };
 
+typedef struct RxPipelineNodeParam RxPipelineNodeParam;
+typedef RwUInt32 (*RxConfigMsgHandlerFn)(RxPipelineNode *, RwUInt32, RwUInt32, void *);
+
+typedef struct RxNodeMethods
+{
+    RwBool (*nodeBody)(RxPipelineNode *, const RxPipelineNodeParam *);
+    RwBool (*nodeInit)(RxNodeDefinition *);
+    void (*nodeTerm)(RxNodeDefinition *);
+    RwBool (*pipelineNodeInit)(RxPipelineNode *);
+    void (*pipelineNodeTerm)(RxPipelineNode *);
+    RwBool (*pipelineNodeConfig)(RxPipelineNode *, RxPipeline *);
+    RxConfigMsgHandlerFn configMsgHandler;
+} RxNodeMethods;
+
+/* The cluster count is the first I/O specification field at offset 0x20 in the node definition. */
+typedef struct RxIoSpec
+{
+    RwUInt32 numClustersOfInterest;
+} RxIoSpec;
+
+struct RxNodeDefinition
+{
+    const RwChar *name;
+    RxNodeMethods nodeMethods;
+    RxIoSpec io;
+};
+
 extern RxPipelineNode *func_0036B040(RxPipelineNode *node, RxPipeline *pipeline);
 
 void RxPipelineDestroy(RxPipeline *Pipeline)
@@ -112,4 +139,38 @@ void RxPipelineDestroy(RxPipeline *Pipeline)
 
         RWSRCGLOBAL(memoryFree)(RXPIPELINEGLOBAL(pipesFreeList), Pipeline);
     }
+}
+
+RwUInt32 RxPipelineNodeSendConfigMsg(RxPipelineNode *dest, RwUInt32 msg, RwUInt32 intparam, void *ptrparam)
+{
+    if (dest != NULL)
+    {
+        RxConfigMsgHandlerFn configmsghandler = dest->nodeDef->nodeMethods.configMsgHandler;
+
+        if (configmsghandler != NULL)
+        {
+            return configmsghandler(dest, msg, intparam, ptrparam);
+        }
+
+        return 0;
+    }
+
+    return (RwUInt32)-1;
+}
+
+RxPipelineCluster *RxPipelineNodeGetPipelineCluster(RxPipelineNode *node, RwUInt32 clustersOfInterestIndex)
+{
+    RxPipelineCluster *result = NULL;
+
+    if (node != NULL && clustersOfInterestIndex < node->nodeDef->io.numClustersOfInterest)
+    {
+        RwUInt32 packetSlotIndex = node->inputToClusterSlot[clustersOfInterestIndex];
+
+        if (packetSlotIndex != (RwUInt32)-1)
+        {
+            result = node->slotClusterRefs[packetSlotIndex];
+        }
+    }
+
+    return result;
 }

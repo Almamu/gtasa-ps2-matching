@@ -5,5 +5,7 @@ matched:
 - RxHeapGetGlobalHeap
 - RxPipelineCreate
 - RxPipelineDestroy
+- RxPipelineNodeGetPipelineCluster
+- RxPipelineNodeSendConfigMsg
 - RxPipelineSetFreeListCreateParams
 - _rxPipelineClose

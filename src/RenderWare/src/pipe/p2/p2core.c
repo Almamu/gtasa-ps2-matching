@@ -239,23 +239,6 @@ RxCluster *RxClusterLockWrite(RxPacket *packet, RwUInt32 clusterIndex, RxPipelin
     return NULL;
 }
 
-RwUInt32 RxPipelineNodeSendConfigMsg(RxPipelineNode *dest, RwUInt32 msg, RwUInt32 intparam, void *ptrparam)
-{
-    if (dest != NULL)
-    {
-        RxConfigMsgHandlerFn configmsghandler = dest->nodeDef->nodeMethods.configMsgHandler;
-
-        if (configmsghandler != NULL)
-        {
-            return configmsghandler(dest, msg, intparam, ptrparam);
-        }
-
-        return 0;
-    }
-
-    return (RwUInt32)-1;
-}
-
 RxPipelineNode *RxPipelineNodeForAllConnectedOutputs(RxPipelineNode *node, RxPipeline *pipeline,
                                                      RxPipelineNodeOutputCallBack callbackfn, void *callbackdata)
 {
@@ -287,23 +270,6 @@ RxPipelineNode *RxPipelineNodeForAllConnectedOutputs(RxPipelineNode *node, RxPip
 
 void _rwPipelineCheckForTramplingOfNodePrivateSpace(RxPipeline *pipeline)
 {
-}
-
-RxPipelineCluster *RxPipelineNodeGetPipelineCluster(RxPipelineNode *node, RwUInt32 clustersOfInterestIndex)
-{
-    RxPipelineCluster *result = NULL;
-
-    if (node != NULL && clustersOfInterestIndex < node->nodeDef->io.numClustersOfInterest)
-    {
-        RwUInt32 packetSlotIndex = node->inputToClusterSlot[clustersOfInterestIndex];
-
-        if (packetSlotIndex != (RwUInt32)-1)
-        {
-            result = node->slotClusterRefs[packetSlotIndex];
-        }
-    }
-
-    return result;
 }
 
 RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset)
