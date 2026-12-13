@@ -2435,7 +2435,7 @@ glabel Render__12CPostEffectsFv
     /* 415F70 00515DF0 8CD4848F */   lw        $a0, %gp_rel(gPostEffectFogShade)($gp)
     /* 415F74 00515DF4 00000000 */  nop
   .L00515DF8:
-    /* 415F78 00515DF8 D057140C */  jal        func_00515F40
+    /* 415F78 00515DF8 D057140C */  jal        RestorePostEffectRenderState__Fv
     /* 415F7C 00515DFC 00000000 */   nop
     /* 415F80 00515E00 90168293 */  lbu        $v0, %gp_rel(D_0066C880)($gp)
     /* 415F84 00515E04 12004014 */  bnez       $v0, .L00515E50

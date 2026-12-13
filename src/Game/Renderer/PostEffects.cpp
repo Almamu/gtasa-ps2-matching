@@ -1,6 +1,7 @@
 #pragma auto_inline on
 #include "PostEffects.h"
 #include "../RwStuff/handy.h"
+#include "../RwStuff/PS2GSState.h"
 #include "../RwStuff/lights.h"
 #include "../RwStuff/setup.h"
 #include "../skeleton/skeleton.h"
@@ -25,6 +26,8 @@
 #include <time.h>
 #include <math.h>
 #include <stdio.h>
+#include <sys/types.h>
+#include <eestruct.h>
 #include "../Core/General.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (854750-8547f0, #383)
 #include "../Vehicles/handlingMgr.h"
@@ -965,6 +968,47 @@ void CPostEffects::Render()
     }
 }
 
+extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
+extern "C" RwInt32 func_0051C3C0(RwRaster *pRaster, RwInt32 *pBufferWidth, RwInt32 *pPixelFormat);
+extern RwUInt128 *D_0066C270;
+extern RwInt16 D_0066C8A0;
+extern "C" RwInt64 D_00667A20;
+extern long D_00667A40;
+extern long D_00667A58;
+
+// TODO(#964) Uses the shared MAKE128 quadword packing primitive.
+#define APPEND_POST_EFFECT_REGISTER(packet, address, value) \
+    do \
+    { \
+        RwUInt128 packed; \
+        MAKE128(packed, address, value); \
+        *(packet)++ = packed; \
+        ++D_0066C8A0; \
+    } while (0)
+
+// Restore the GS state cached by Sky after CPostEffects::Render (0x00515DF8). The name is inferred.
+void RestorePostEffectRenderState()
+{
+    const RwInt32 registerCount = 4;
+    if (func_0034E968(0x80000000u, registerCount + 1))
+    {
+        RwUInt128 *packet = D_0066C270;
+        RwUInt128 word;
+        MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
+        *packet++ = word;
+        D_0066C8A0 = 0;
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, skyTest_1);
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, D_00667A58);
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FOGCOL, D_00667A40);
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20);
+        D_0066C270 = packet;
+    }
+}
+
 void CPostEffects::NightVision(RwRGBA colour)
 {
     RwRaster *pDrawBuffer = ms_imf.pRasterDrawBuffer;
@@ -1864,30 +1908,46 @@ bool CPostEffects::IsVisionFXActive()
 
 void CPostEffects::SetFilterMainColour(RwRaster *pRaster, RwRGBA colour)
 {
-    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERNEAREST);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRasterFrontBuffer);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
+    RwInt32 width, format;
+    const RwUInt32 basePointer = func_0051C3C0(pRaster, &width, &format);
+    const RwInt32 registerCount = 12;
+    if (func_0034E968(0x80000000u, registerCount + 1))
+    {
+        RwUInt128 *packet = D_0066C270;
+        RwUInt128 word;
+        MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
+        *packet++ = word;
+        D_0066C8A0 = 0;
 
-    RwIm2DVertexSetIntRGBA(&pe_vertex[0], colour.red, colour.green, colour.blue, colour.alpha);
-    RwIm2DVertexSetIntRGBA(&pe_vertex[1], colour.red, colour.green, colour.blue, colour.alpha);
-    RwIm2DVertexSetIntRGBA(&pe_vertex[2], colour.red, colour.green, colour.blue, colour.alpha);
-    RwIm2DVertexSetIntRGBA(&pe_vertex[3], colour.red, colour.green, colour.blue, colour.alpha);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
 
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDDESTALPHA);
-    RwIm2DRenderIndexedPrimitive(rwPRIMTYPETRILIST, pe_vertex, PE_QUAD_NUM_VERTICES, pe_index, PE_QUAD_NUM_INDICES);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
 
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 0, 1, 0));
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                    SCE_GS_SET_TEX0(basePointer, width >> 6, format, 10, 10, 1, 0, 0, 0, 0, 0, 1));
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 0, 0, 1, 0, 0));
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(colour.red, colour.green, colour.blue, colour.alpha, 0));
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+        D_0066C270 = packet;
+    }
 }
+
+#undef APPEND_POST_EFFECT_REGISTER
 
 void CPostEffects::ColourFilter(RwRGBA col1, RwRGBA col2)
 {

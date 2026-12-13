@@ -329,6 +329,7 @@ Render__7CCloudsFv = 0x002EC330; // type:func
 RenderPreWorldFilter__Fv = 0x005132E0; // type:func (invented name)
 RenderEverythingBarRoads__9CRendererFv = 0x0026FBF0; // type:func
 RenderPostWorldFilter__Fv = 0x005138A0; // type:func (invented name)
+RestorePostEffectRenderState__Fv = 0x00515F40; // type:func (invented name)
 RenderSeaBedSegment__11CWaterLevelFiiffff = 0x00182280; // type:func
 RenderDetailedSeaBedSegment__11CWaterLevelFiiffff = 0x001824B0; // type:func
 RenderBoatWakes__11CWaterLevelFv = 0x001893C0; // type:func
