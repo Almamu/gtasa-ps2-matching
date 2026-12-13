@@ -206,7 +206,7 @@ SECTIONS
         build/asm/cutscene/text/func_00892BD0.s.o(.data);
         build/asm/cutscene/text/func_00892E00.s.o(.data);
         build/asm/cutscene/text/func_00893550.s.o(.data);
-        build/asm/cutscene/data/data2/D_00893C14.data.s.o(.data);
+        build/asm/cutscene/data/data2/overlay_data_padding.data.s.o(.data);
         cutscene_DATA_END = .;
         cutscene_DATA_SIZE = ABSOLUTE(cutscene_DATA_END - cutscene_DATA_START);
     }

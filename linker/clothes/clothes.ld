@@ -192,7 +192,7 @@ SECTIONS
         build/asm/clothes/text/AddColour__15CClothesBuilderFP6RwRGBA.s.o(.data);
         build/asm/clothes/text/func_00894610.s.o(.data);
         build/asm/clothes/text/func_00894620.s.o(.data);
-        build/asm/clothes/data/data2/D_00894848.data.s.o(.data);
+        build/asm/clothes/data/data2/overlay_data_padding.data.s.o(.data);
         clothes_DATA_END = .;
         clothes_DATA_SIZE = ABSOLUTE(clothes_DATA_END - clothes_DATA_START);
     }
