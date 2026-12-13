@@ -1,3 +1,6 @@
+#include <libmpeg.h>
+#include <eekernel.h>
+
 typedef struct MpegStreamIdFormat
 {
     unsigned long id;
@@ -19,7 +22,7 @@ static MpegStreamIdFormat _strmap[] =
     { 0xBD90000000UL, 0xFFFF000000UL }
 };
 
-unsigned long _sceMpegType2id(unsigned int type, int channel)
+inline unsigned long _sceMpegType2id(unsigned int type, int channel)
 {
     unsigned long id = 0;
     int shift = 0;
@@ -29,6 +32,7 @@ unsigned long _sceMpegType2id(unsigned int type, int channel)
         switch (_strmap[type].mask)
         {
         case 0xFFFFFFFFFFUL:
+            shift = 0;
             break;
         case 0xFFFF000000UL:
             shift = 24;
@@ -44,4 +48,50 @@ unsigned long _sceMpegType2id(unsigned int type, int channel)
     }
 
     return id;
+}
+
+typedef struct MpegStreamCallbackEntry
+{
+    unsigned long id;
+    unsigned long mask;
+    sceMpegCallback function;
+    void *data;
+    void *moduleGp;
+} MpegStreamCallbackEntry;
+
+typedef struct MpegStreamCallbackState
+{
+    char decoder[0x60];
+    MpegStreamCallbackEntry *entries;
+    int count;
+} MpegStreamCallbackState;
+
+sceMpegCallback sceMpegAddStrCallback(sceMpeg *mpeg, sceMpegStrType type, int channel,
+                                     sceMpegCallback function, void *data)
+{
+    MpegStreamCallbackState *state = mpeg->sys;
+    MpegStreamCallbackEntry *entries = state->entries;
+    sceMpegCallback previous = 0;
+    unsigned long id = _sceMpegType2id(type, channel);
+    int index;
+
+    for (index = 0; index < state->count; ++index)
+    {
+        if (id == entries[index].id)
+        {
+            previous = entries[index].function;
+            break;
+        }
+    }
+    if (index < 64)
+    {
+        entries[index].id = id;
+        entries[index].function = function;
+        entries[index].data = data;
+        entries[index].mask = _strmap[type].mask;
+        entries[index].moduleGp = GetGp(); /* TODO(#945): Replace the SDK inline-assembly GP read. */
+        ++state->count;
+    }
+
+    return previous;
 }
