@@ -21,45 +21,9 @@ RxHeap *_rxHeapGlobal = NULL;
 
 static RwInt32 _rxPipesFreeListBlockSize = 64; /* a free list's default block size */
 static RwInt32 _rxPipesFreeListPreallocBlocks = 1;
-static RwFreeList _rxPipesFreeList;
+RwFreeList _rxPipesFreeList;
 
 #include "p2define.h"
-
-RwBool _rxPipelineOpen(void)
-{
-    if (!RxPipelineInstanced)
-    {
-        _rxHeapGlobal = RxHeapCreate(_rxHeapInitialSize);
-
-        if (_rxHeapGlobal != NULL)
-        {
-            RXPIPELINEGLOBAL(pipesFreeList) =
-                RwFreeListCreateAndPreallocateSpace(sizeof(RxPipeline), _rxPipesFreeListBlockSize, sizeof(RwUInt32),
-                                                    _rxPipesFreeListPreallocBlocks, &_rxPipesFreeList,
-                                                    rwMEMHINTDUR_GLOBAL | rwID_PIPEMODULE);
-
-            if (RXPIPELINEGLOBAL(pipesFreeList) == NULL)
-            {
-                RxHeapDestroy(_rxHeapGlobal);
-                _rxHeapGlobal = NULL;
-
-                return FALSE;
-            }
-
-            RXPIPELINEGLOBAL(maxNodesPerPipe) = _rxPipelineMaxNodes;
-
-            RxRenderStateVectorSetDefaultRenderStateVector(&RXPIPELINEGLOBAL(defaultRenderState));
-
-            rwLLLinkInitialize(&RXPIPELINEGLOBAL(allPipelines).link);
-
-            RxPipelineInstanced = TRUE;
-
-            return TRUE;
-        }
-    }
-
-    return FALSE;
-}
 
 RxPipelineNode *PipelineNodeDestroy(RxPipelineNode *node, RxPipeline *pipeline)
 {
