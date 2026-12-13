@@ -34,17 +34,17 @@ glabel RwCameraCreate
     /* 23D870 0033D6F0 020000A2 */  sb         $zero, 0x2($s0)
     /* 23D874 0033D6F4 030000A2 */  sb         $zero, 0x3($s0)
     /* 23D878 0033D6F8 040000AE */  sw         $zero, 0x4($s0)
-    /* 23D87C 0033D6FC 3400023C */  lui        $v0, %hi(func_0033DFB0)
-    /* 23D880 0033D700 B0DF4224 */  addiu      $v0, $v0, %lo(func_0033DFB0)
+    /* 23D87C 0033D6FC 3400023C */  lui        $v0, %hi(CameraSync)
+    /* 23D880 0033D700 B0DF4224 */  addiu      $v0, $v0, %lo(CameraSync)
     /* 23D884 0033D704 100002AE */  sw         $v0, 0x10($s0)
-    /* 23D888 0033D708 3400033C */  lui        $v1, %hi(func_0033E078)
+    /* 23D888 0033D708 3400033C */  lui        $v1, %hi(CameraBeginUpdate)
     /* 23D88C 0033D70C 803F013C */  lui        $at, (0x3F800000 >> 16)
     /* 23D890 0033D710 00008144 */  mtc1       $at, $f0
-    /* 23D894 0033D714 3400023C */  lui        $v0, %hi(func_0033E020)
+    /* 23D894 0033D714 3400023C */  lui        $v0, %hi(CameraEndUpdate)
     /* 23D898 0033D718 00208044 */  mtc1       $zero, $f4
-    /* 23D89C 0033D71C 78E06324 */  addiu      $v1, $v1, %lo(func_0033E078)
+    /* 23D89C 0033D71C 78E06324 */  addiu      $v1, $v1, %lo(CameraBeginUpdate)
     /* 23D8A0 0033D720 388083C7 */  lwc1       $f3, %gp_rel(D_00663228)($gp)
-    /* 23D8A4 0033D724 20E04224 */  addiu      $v0, $v0, %lo(func_0033E020)
+    /* 23D8A4 0033D724 20E04224 */  addiu      $v0, $v0, %lo(CameraEndUpdate)
     /* 23D8A8 0033D728 2041013C */  lui        $at, (0x41200000 >> 16)
     /* 23D8AC 0033D72C 00108144 */  mtc1       $at, $f2
     /* 23D8B0 0033D730 01000424 */  addiu      $a0, $zero, 0x1
