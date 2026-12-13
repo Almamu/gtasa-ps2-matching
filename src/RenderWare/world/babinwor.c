@@ -964,50 +964,6 @@ RpWorld *RpWorldStreamRead(RwStream *stream)
     return world;
 }
 
-_rpWorldSector *_rpWorldSectorChunkInfoRead(RwStream *stream, _rpWorldSector *worldSectorChunkInfo, RwInt32 *bytesRead)
-{
-    RwUInt32 size;
-
-    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, NULL))
-    {
-        return NULL;
-    }
-
-    memset(worldSectorChunkInfo, 0, sizeof(_rpWorldSector));
-
-    if (RwStreamRead(stream, worldSectorChunkInfo, sizeof(_rpWorldSector)) != sizeof(_rpWorldSector))
-    {
-        return NULL;
-    }
-
-    *bytesRead = size + rwCHUNKHEADERSIZE;
-    RwStreamSkip(stream, size - sizeof(_rpWorldSector));
-
-    return worldSectorChunkInfo;
-}
-
-_rpPlaneSector *_rpPlaneSectorChunkInfoRead(RwStream *stream, _rpPlaneSector *planeSectorChunkInfo, RwInt32 *bytesRead)
-{
-    RwUInt32 size;
-
-    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, NULL))
-    {
-        return NULL;
-    }
-
-    memset(planeSectorChunkInfo, 0, sizeof(_rpPlaneSector));
-
-    if (RwStreamRead(stream, planeSectorChunkInfo, sizeof(_rpPlaneSector)) != sizeof(_rpPlaneSector))
-    {
-        return NULL;
-    }
-
-    *bytesRead = size + rwCHUNKHEADERSIZE;
-    RwStreamSkip(stream, size - sizeof(_rpPlaneSector));
-
-    return planeSectorChunkInfo;
-}
-
 _rpWorld *_rpWorldChunkInfoRead(RwStream *stream, _rpWorld *worldChunkInfo, RwInt32 *bytesRead)
 {
     RwUInt32 size;
