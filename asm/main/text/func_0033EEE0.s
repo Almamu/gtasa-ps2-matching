@@ -33,7 +33,7 @@ glabel func_0033EEE0
     /* 23F0B0 0033EF30 37000010 */  b          .L0033F010
     /* 23F0B4 0033EF34 2D100000 */   daddu     $v0, $zero, $zero
   .L0033EF38:
-    /* 23F0B8 0033EF38 60FD0C0C */  jal        func_0033F580
+    /* 23F0B8 0033EF38 60FD0C0C */  jal        RwFrameDestroyHierarchy
     /* 23F0BC 0033EF3C 2D202002 */   daddu     $a0, $s1, $zero
     /* 23F0C0 0033EF40 33000010 */  b          .L0033F010
     /* 23F0C4 0033EF44 2D100000 */   daddu     $v0, $zero, $zero

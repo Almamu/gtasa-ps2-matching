@@ -74,7 +74,7 @@ glabel RpClumpDestroy
     /* 277EEC 00377D6C 0400448E */  lw         $a0, 0x4($s2)
     /* 277EF0 00377D70 04008010 */  beqz       $a0, .L00377D84
     /* 277EF4 00377D74 A011838F */   lw        $v1, %gp_rel(D_0066C390)($gp)
-    /* 277EF8 00377D78 60FD0C0C */  jal        func_0033F580
+    /* 277EF8 00377D78 60FD0C0C */  jal        RwFrameDestroyHierarchy
     /* 277EFC 00377D7C 00000000 */   nop
     /* 277F00 00377D80 A011838F */  lw         $v1, %gp_rel(D_0066C390)($gp)
   .L00377D84:
