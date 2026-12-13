@@ -2,6 +2,7 @@
 
 extern RwBool D_00667AD0;
 extern RwBool D_00667AD4;
+extern RwRaster *D_00667A60;
 extern RwRaster *D_00667A64;
 
 extern "C" RwBool RpSkySelectTrueTSClipper(RwBool enabled)
@@ -25,6 +26,12 @@ extern "C" RwBool SetPipelineClippingEnabled(RwBool enabled)
 extern "C" RwBool func_0035AF60()
 {
     return D_00667AD4;
+}
+
+// The Sky SDK's display-buffer getter is just before the draw-buffer getter at 0x0035B020.
+extern "C" RwRaster *RpSkyGetDisplayBufferRaster()
+{
+    return D_00667A60;
 }
 
 RwRaster *GetGalleryRaster()

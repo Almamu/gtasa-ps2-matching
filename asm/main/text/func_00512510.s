@@ -18,7 +18,7 @@ glabel func_00512510
     /* 4126A4 00512524 2D888000 */  daddu      $s1, $a0, $zero
     /* 4126A8 00512528 086C0D0C */  jal        GetGalleryRaster__Fv
     /* 4126AC 0051252C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 4126B0 00512530 066C0D0C */  jal        func_0035B018
+    /* 4126B0 00512530 066C0D0C */  jal        RpSkyGetDisplayBufferRaster
     /* 4126B4 00512534 2D804000 */   daddu     $s0, $v0, $zero
     /* 4126B8 00512538 2D200002 */  daddu      $a0, $s0, $zero
     /* 4126BC 0051253C 5C00A527 */  addiu      $a1, $sp, 0x5C

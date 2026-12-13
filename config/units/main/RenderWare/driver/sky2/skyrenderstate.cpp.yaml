@@ -3,6 +3,7 @@ compiler: ee-gcc2.95.3-136
 matched:
 - GetGalleryRaster__Fv
 - GetSkyRenderState
+- RpSkyGetDisplayBufferRaster
 - RpSkyGetTrueTSClipper
 - RpSkySelectTrueTSClipper
 - SetPipelineClippingEnabled
