@@ -2,7 +2,35 @@
 
 #include "../../plcore/baerr.h"
 
-/* The numbers left in this file are OpaqueWhite's channels (#4452) */
+#include "pipelineglobals.h"
+
+enum
+{
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwID_PIPEMODULE = 0x409,
+    rwID_COREPLUGIN = 1
+};
+
+enum
+{
+    rxRENDERSTATEFLAG_TEXTUREPERSPECTIVE = 1,
+    rxRENDERSTATEFLAG_ZTESTENABLE = 2,
+    rxRENDERSTATEFLAG_ZWRITEENABLE = 4,
+    rxRENDERSTATEFLAG_VERTEXALPHAENABLE = 8
+};
+
+/* Error IDs used by the render state vector routines at 0x003724D8–0x00372A18. */
+#define E_RW_NOMEM 0x80000013u
+#define E_RW_NULLP 0x80000016u
+#define E_RW_PLUGINNOTINIT 0x80000018u
+
+/* These two error entry points retain address-based linker names. */
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
+extern RwInt32 func_003331D8(RwInt32 error, ...);
+extern RwError *func_003332A0(RwError *error);
+extern RxRenderStateVector *RxRenderStateVectorLoadDriverState(RxRenderStateVector *rsvp);
+extern void RxRenderStateVectorDestroy(RxRenderStateVector *rsvp);
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/pipe/p2/p2renderstate.c#1 $";
@@ -27,12 +55,7 @@ RxRenderStateVector *RxRenderStateVectorSetDefaultRenderStateVector(RxRenderStat
         }
         else
         {
-            RwRGBA OpaqueWhite;
-
-            OpaqueWhite.red = 255; /* full: opaque white */
-            OpaqueWhite.green = 255;
-            OpaqueWhite.blue = 255;
-            OpaqueWhite.alpha = 255;
+            const RwRGBA OpaqueWhite = {255, 255, 255, 255};
 
             rsvp->Flags =
                 rxRENDERSTATEFLAG_TEXTUREPERSPECTIVE | rxRENDERSTATEFLAG_ZTESTENABLE | rxRENDERSTATEFLAG_ZWRITEENABLE;

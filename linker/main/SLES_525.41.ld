@@ -55538,6 +55538,7 @@ SECTIONS
         build/asm/main/data/sdata/D_00667B20.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B24.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B28.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667B2C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B34.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B38.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B44.sdata.s.o(.sdata);

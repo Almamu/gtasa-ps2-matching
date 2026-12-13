@@ -1244,3 +1244,5 @@ _rpMatFXPipelinesDestroy = 0x0039B298; // type:func
 
 // RenderWare pipeline module hook
 _rwPipeAttach = 0x0036A838; // type:func
+
+D_00667B2C = 0x00667B2C; // type:u8 size:0x8
