@@ -1,0 +1,12 @@
+src: src/RenderWare/driver/sky2/texturecache.cpp
+compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
+matched:
+- ClearTextureCacheLocks__Fv
+- FlushTextureCache__Fv
+- GetRasterCacheUploadCallBack__Fv
+- GetTextureCacheBase__Fv
+- GetTextureCacheSize__Fv
+- SetRasterCacheUploadCallBack__FPFP8RwRasteri_v
+- SetTextureCacheBase__Fi
+- SetTextureCacheDisabled__Fi

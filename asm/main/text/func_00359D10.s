@@ -84,7 +84,7 @@ glabel ResumeGameGraphics__Fv
     /* 259F8C 00359E0C 06000324 */  addiu      $v1, $zero, 0x6
     /* 259F90 00359E10 10E04234 */  ori        $v0, $v0, (0x1000E010 & 0xFFFF)
     /* 259F94 00359E14 000043AC */  sw         $v1, 0x0($v0)
-    /* 259F98 00359E18 ACA40D0C */  jal        func_003692B0
+    /* 259F98 00359E18 ACA40D0C */  jal        FlushTextureCache__Fv
     /* 259F9C 00359E1C 00000000 */   nop
     /* 259FA0 00359E20 245F0D0C */  jal        func_00357C90
     /* 259FA4 00359E24 00000000 */   nop
