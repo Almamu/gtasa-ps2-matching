@@ -73,8 +73,8 @@ RwInt16 _rpMeshGetNextSerialNumber(void)
 
 typedef struct RpBuildMeshTriangle
 {
-    RpMaterial *material;
     RwUInt16 vertIndex[3];
+    RpMaterial *material;
     RwUInt16 matIndex;
     RwUInt16 textureIndex;
     RwUInt16 rasterIndex;
@@ -160,4 +160,43 @@ RpBuildMesh *_rpBuildMeshCreate(RwUInt32 bufferSize)
 
     MeshOutOfMemory(sizeof(RpBuildMesh));
     return NULL;
+}
+
+RpBuildMesh *_rpBuildMeshAddTriangle(RpBuildMesh *mesh, RpMaterial *material, RwInt32 vert1, RwInt32 vert2,
+                                     RwInt32 vert3, RwUInt16 matIndex, RwUInt16 textureIndex, RwUInt16 rasterIndex,
+                                     RwUInt16 pipelineIndex)
+{
+    if (mesh->numTriangles >= mesh->triangleBufferSize)
+    {
+        RpBuildMeshTriangle *newMeshTriangles;
+        RwUInt32 size = sizeof(RpBuildMeshTriangle) * (mesh->numTriangles + 1);
+
+        if (mesh->numTriangles)
+            newMeshTriangles = (RpBuildMeshTriangle *)RwRealloc(mesh->meshTriangles, size,
+                rwMEMHINTDUR_EVENT | rwMEMHINTFLAG_RESIZABLE | rwID_MESHMODULE);
+        else
+            newMeshTriangles = (RpBuildMeshTriangle *)RwMalloc(size,
+                rwMEMHINTDUR_EVENT | rwMEMHINTFLAG_RESIZABLE | rwID_MESHMODULE);
+
+        if (!newMeshTriangles)
+        {
+            MeshOutOfMemory(size);
+            return NULL;
+        }
+
+        mesh->meshTriangles = newMeshTriangles;
+        mesh->triangleBufferSize = mesh->numTriangles + 1;
+    }
+
+    mesh->meshTriangles[mesh->numTriangles].material = material;
+    mesh->meshTriangles[mesh->numTriangles].vertIndex[0] = (RwUInt16)vert1;
+    mesh->meshTriangles[mesh->numTriangles].vertIndex[1] = (RwUInt16)vert2;
+    mesh->meshTriangles[mesh->numTriangles].vertIndex[2] = (RwUInt16)vert3;
+    mesh->meshTriangles[mesh->numTriangles].matIndex = matIndex;
+    mesh->meshTriangles[mesh->numTriangles].textureIndex = textureIndex;
+    mesh->meshTriangles[mesh->numTriangles].rasterIndex = rasterIndex;
+    mesh->meshTriangles[mesh->numTriangles].pipelineIndex = pipelineIndex;
+    mesh->numTriangles++;
+
+    return mesh;
 }

@@ -154,7 +154,7 @@ glabel RpGeometryUnlock
     /* 27B0CC 0037AF4C 02000796 */  lhu        $a3, 0x2($s0)
     /* 27B0D0 0037AF50 04000896 */  lhu        $t0, 0x4($s0)
     /* 27B0D4 0037AF54 0000A4AF */  sw         $a0, 0x0($sp)
-    /* 27B0D8 0037AF58 CCFE0D0C */  jal        func_0037FB30
+    /* 27B0D8 0037AF58 CCFE0D0C */  jal        _rpBuildMeshAddTriangle
     /* 27B0DC 0037AF5C 1400A48F */   lw        $a0, 0x14($sp)
     /* 27B0E0 0037AF60 1000638E */  lw         $v1, 0x10($s3)
     /* 27B0E4 0037AF64 2A184302 */  slt        $v1, $s2, $v1

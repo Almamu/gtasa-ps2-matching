@@ -147,7 +147,7 @@ glabel func_00388918
     /* 288C84 00388B04 02000795 */  lhu        $a3, 0x2($t0)
     /* 288C88 00388B08 04000895 */  lhu        $t0, 0x4($t0)
     /* 288C8C 00388B0C 0000A4AF */  sw         $a0, 0x0($sp)
-    /* 288C90 00388B10 CCFE0D0C */  jal        func_0037FB30
+    /* 288C90 00388B10 CCFE0D0C */  jal        _rpBuildMeshAddTriangle
     /* 288C94 00388B14 2D20C003 */   daddu     $a0, $fp, $zero
     /* 288C98 00388B18 8400E396 */  lhu        $v1, 0x84($s7)
     /* 288C9C 00388B1C 2D200002 */  daddu      $a0, $s0, $zero
