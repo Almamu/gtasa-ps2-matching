@@ -12,50 +12,9 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/pipe/p2
 
 /* The SDK's own baim3d.obj (rwcore.lib) has the game's bytes for every function here, and the same members */
 
-/* the most vertices RwIm3DTransform takes (its indices are 16 bits: 65536 pass, and numElements then holds 0) */
-#define rwIM3DMAXVERTICES 65536  /* real name unknown */
-
 RwModuleInfo _rwIm3DModule;
 
 rwImmediGlobals *_rwIm3DGlobals = NULL;
-
-void *RwIm3DTransform(RwIm3DVertex *pVerts, RwUInt32 numVerts, RwMatrix *ltm, RwUInt32 flags)
-{
-    if (numVerts > rwIM3DMAXVERTICES)
-    {
-        RWERRORCORE((E_RX_TOOMANYVERTS));
-    }
-    else
-    {
-        RWIM3DGLOBAL(curPool).numElements = (RwUInt16)numVerts;
-        RWIM3DGLOBAL(curPool).elements = (void *)pVerts;
-        RWIM3DGLOBAL(curPool).stride = sizeof(RwIm3DVertex);
-
-        RWIM3DGLOBAL(curPool).stash.ltm = ltm;
-        RWIM3DGLOBAL(curPool).stash.flags = flags | rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA;
-
-        if (RxPipelineExecute(RWIM3DGLOBAL(im3DTransformPipeline), (void *)&RWIM3DGLOBAL(curPool), TRUE))
-        {
-            return pVerts;
-        }
-    }
-
-    return NULL;
-}
-
-RwBool RwIm3DEnd(void)
-{
-    RwBool im3dactive = (RWIM3DGLOBAL(curPool).elements != NULL);
-
-    if (!im3dactive)
-    {
-        return FALSE;
-    }
-
-    memset(&RWIM3DGLOBAL(curPool), 0, sizeof(rwIm3DPool));
-
-    return TRUE;
-}
 
 RwBool RwIm3DRenderIndexedPrimitive(RwPrimitiveType primType, RwImVertexIndex *indices, RwInt32 numIndices)
 {
@@ -253,13 +212,6 @@ RwBool RwIm3DRenderLine(RwInt32 vert1, RwInt32 vert2)
     }
 
     return FALSE;
-}
-
-RxPipeline *RwIm3DSetTransformPipeline(RxPipeline *pipeline)
-{
-    RWIM3DGLOBAL(im3DTransformPipeline) = pipeline != NULL ? pipeline : RWIM3DGLOBAL(platformIm3DTransformPipeline);
-
-    return RWIM3DGLOBAL(im3DTransformPipeline);
 }
 
 RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primType)

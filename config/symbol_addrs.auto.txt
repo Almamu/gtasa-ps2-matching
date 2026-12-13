@@ -3788,6 +3788,7 @@ RwIm3DTransform = 0x0036A370; // type:func
 RwIm3DEnd = 0x0036A418; // type:func
 RwIm3DGetTransformPipeline = 0x0036A678; // type:func
 RwIm3DGetRenderPipeline = 0x0036A690; // type:func
+RwIm3DSetTransformPipeline = 0x0036A790; // type:func
 _rwRenderPipelineOpen = 0x0036A7E0; // type:func
 _rwRenderPipelineClose = 0x0036A810; // type:func
 _rwPipeInitForCamera = 0x0036A840; // type:func

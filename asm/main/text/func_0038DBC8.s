@@ -79,7 +79,7 @@ glabel func_0038DBC8
     /* 28DE44 0038DCC4 2400B0AC */  sw         $s0, 0x24($a1)
     /* 28DE48 0038DCC8 2800B0AC */  sw         $s0, 0x28($a1)
     /* 28DE4C 0038DCCC 2C00B1AC */  sw         $s1, 0x2C($a1)
-    /* 28DE50 0038DCD0 E4A90D0C */  jal        func_0036A790
+    /* 28DE50 0038DCD0 E4A90D0C */  jal        RwIm3DSetTransformPipeline
     /* 28DE54 0038DCD4 3000B1AC */   sw        $s1, 0x30($a1)
     /* 28DE58 0038DCD8 2D200002 */  daddu      $a0, $s0, $zero
     /* 28DE5C 0038DCDC E8A70D0C */  jal        func_00369FA0
