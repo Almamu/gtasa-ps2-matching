@@ -25,6 +25,7 @@ extern RwBool _rwFileSystemOpen(void);
 extern RwBool _rwStringOpen(void);
 extern void _rwStringClose(void);
 extern RwBool _rwDeviceRegisterPlugin(void);
+extern RwBool RwImageSetGamma(RwReal gamma);
 extern void *func_003360A8(RwFreeList *freeList, RwUInt32 hint);
 extern RwFreeList *func_00336618(RwFreeList *freeList, void *entry);
 
@@ -412,4 +413,45 @@ RwBool RwEngineInit(const RwMemoryFunctions *memFuncs, RwUInt32 initFlags, RwUIn
     }
 
     return result;
+}
+
+RwBool RwEngineStop(void)
+{
+    RwBool result;
+    RwDevice *const device = &RWSRCGLOBAL(dOpenDevice);
+
+    _rwDeviceSystemRequest(device, rwDEVICESYSTEMINITIATESTOP, NULL, NULL, 0);
+
+    _rwPluginRegistryDeInitObject(&engineTKList, RwEngineInstance);
+
+    result = _rwDeviceSystemRequest(device, rwDEVICESYSTEMSTOP, NULL, NULL, 0);
+    if (result)
+    {
+        RWSRCGLOBAL(engineStatus) = rwENGINESTATUSOPENED;
+    }
+
+    return result;
+}
+
+RwBool RwEngineStart(void)
+{
+    RwDevice *const device = &RWSRCGLOBAL(dOpenDevice);
+
+    if (_rwDeviceSystemRequest(device, rwDEVICESYSTEMSTART, NULL, NULL, 0))
+    {
+        if (_rwPluginRegistryInitObject(&engineTKList, RwEngineInstance))
+        {
+            RwImageSetGamma(RWSRCGLOBAL(dOpenDevice).gammaCorrection);
+
+            _rwDeviceSystemRequest(device, rwDEVICESYSTEMFINALIZESTART, NULL, NULL, 0);
+
+            RWSRCGLOBAL(engineStatus) = rwENGINESTATUSSTARTED;
+
+            return TRUE;
+        }
+
+        _rwDeviceSystemRequest(device, rwDEVICESYSTEMSTOP, NULL, NULL, 0);
+    }
+
+    return FALSE;
 }
