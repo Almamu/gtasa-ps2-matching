@@ -5,8 +5,8 @@ extern "C" RwInt32 RwRasterRegisterPlugin(RwInt32 size, RwUInt32 id, RwPluginObj
 extern "C" RwInt32 RwTextureRegisterPluginStream(RwUInt32 id, RwPluginDataChunkReadCallBack read,
                                                  RwPluginDataChunkWriteCallBack write, RwPluginDataChunkGetSizeCallBack size);
 
-extern "C" RwStream *func_0035B0E0(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size);
 // The names of the Sky mipmap stream callbacks are inferred.
+static RwStream *SkyMipmapStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size);
 static RwStream *SkyMipmapStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offset, RwInt32 size);
 static RwInt32 SkyMipmapStreamGetSize(const void *object, RwInt32 offset, RwInt32 size);
 
@@ -35,7 +35,7 @@ extern "C" RwBool _rwDeviceRegisterPlugin()
             D_0066C338 = RwTextureRegisterPlugin(0, rwID_SKYMIPMAP, NULL, NULL, NULL);
             if ((success = (D_0066C338 >= 0)))
             {
-                D_0066C338 = RwTextureRegisterPluginStream(rwID_SKYMIPMAP, func_0035B0E0, SkyMipmapStreamWrite,
+                D_0066C338 = RwTextureRegisterPluginStream(rwID_SKYMIPMAP, SkyMipmapStreamRead, SkyMipmapStreamWrite,
                                                            SkyMipmapStreamGetSize);
                 success = D_0066C338 >= 0;
             }
@@ -44,6 +44,7 @@ extern "C" RwBool _rwDeviceRegisterPlugin()
     return success;
 }
 
+extern "C" RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
 extern "C" RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
 
 struct SkyRasterMipmapState
@@ -51,6 +52,20 @@ struct SkyRasterMipmapState
     RwUInt8 rasterState[0x14];
     RwUInt16 mipmapParameters;
 };
+
+static RwStream *SkyMipmapStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32, RwInt32)
+{
+    RwTexture *texture = static_cast<RwTexture *>(object);
+    RwInt32 mipmapParameters;
+    if (binaryLength == sizeof(mipmapParameters) && texture && texture->raster &&
+        func_00332FE0(stream, &mipmapParameters, sizeof(mipmapParameters)))
+    {
+        SkyRasterMipmapState *ext = RWPLUGINOFFSET(SkyRasterMipmapState, texture->raster, skyRasterExt);
+        ext->mipmapParameters = static_cast<RwUInt16>(mipmapParameters);
+        return stream;
+    }
+    return NULL;
+}
 
 static RwStream *SkyMipmapStreamWrite(RwStream *stream, RwInt32, const void *object, RwInt32, RwInt32)
 {
@@ -162,4 +177,22 @@ RwInt32 GetTextureMipmapL(const RwTexture *texture)
     }
 
     return 0;
+}
+
+// Sky SDK standard callbacks. The texture setter and the render-order hint are registered at 0x00600DFC and 0x00600E54.
+extern "C" RwBool SkyTextureSetRaster(void *out, void *inOut, RwInt32)
+{
+    RwTexture *texture = static_cast<RwTexture *>(out);
+    texture->raster = static_cast<RwRaster *>(inOut);
+    return TRUE;
+}
+
+extern "C" RwBool SkyHintRenderFront2Back(void *, void *, RwInt32)
+{
+    return TRUE;
+}
+
+extern "C" RwBool SkyNoStandard(void *, void *, RwInt32)
+{
+    return FALSE;
 }

@@ -9,7 +9,11 @@ matched:
 - SetDefaultMipmapL__FUi
 - SetTextureMipmapK__FP9RwTexturef
 - SetTextureMipmapL__FP9RwTextureUi
+- SkyHintRenderFront2Back
+- SkyNoStandard
+- SkyTextureSetRaster
 - _rwDeviceRegisterPlugin
 constants:
   SkyMipmapStreamGetSize__FPCvii: 0x0035B1B0
+  SkyMipmapStreamRead__FP8RwStreamiPvii: 0x0035B0E0
   SkyMipmapStreamWrite__FP8RwStreamiPCvii: 0x0035B158

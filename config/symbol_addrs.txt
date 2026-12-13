@@ -1302,6 +1302,11 @@ PluginDefaultConstructor = 0x00338EF0; // type:func
 PluginDefaultDestructor = 0x00338EF8; // type:func
 PluginDefaultCopy = 0x00338F00; // type:func
 
+// Sky device standard callbacks from the SDK and the retail standards table.
+SkyTextureSetRaster = 0x0035B320; // type:func
+SkyHintRenderFront2Back = 0x0035B5D8; // type:func
+SkyNoStandard = 0x0035B5E0; // type:func
+
 // Sky device API table getter used by RwEngineOpen.
 _rwDeviceGetHandle = 0x0035AB30; // type:func
 _rpMeshOpen = 0x0037F340; // type:func
