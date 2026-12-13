@@ -18,12 +18,14 @@ matched:
 - SetupCutsceneToStart__12CCutsceneMgrFv
 - StartCutscene__12CCutsceneMgrFv
 - Update_overlay__12CCutsceneMgrFv
+- ms_aUncompressedCutsceneAnims__12CCutsceneMgr
 - ms_bRepeatObject__12CCutsceneMgr
 - ms_cLoadAnimName__12CCutsceneMgr
 - ms_cLoadObjectName__12CCutsceneMgr
 - ms_cTextOutput__12CCutsceneMgr
 - ms_crToHideItems__12CCutsceneMgr
 - ms_cutsceneAssociations__12CCutsceneMgr
+- ms_cutsceneOffset__12CCutsceneMgr
 - ms_iAttachObjectToBone__12CCutsceneMgr
 - ms_iModelIndex__12CCutsceneMgr
 - ms_iTextDuration__12CCutsceneMgr

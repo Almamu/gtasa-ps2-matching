@@ -270,8 +270,6 @@ SECTIONS
         build/asm/cutscene/text/func_00893550.s.o(.bss);
         build/asm/cutscene/data/bss/D_00893C80.bss.s.o(.bss);
         build/asm/cutscene/data/bss/D_00893C98.bss.s.o(.bss);
-        build/asm/cutscene/data/bss/D_00893C9C.bss.s.o(.bss);
-        build/asm/cutscene/data/bss/D_00893CA0.bss.s.o(.bss);
         build/asm/cutscene/data/bss/D_00893CB0.bss.s.o(.bss);
         build/asm/cutscene/data/bss/D_00893D80.bss.s.o(.bss);
         build/asm/cutscene/data/bss/D_008943C0.bss.s.o(.bss);
@@ -280,13 +278,6 @@ SECTIONS
         build/asm/cutscene/data/bss/D_00894CD0.bss.s.o(.bss);
         build/asm/cutscene/data/bss/D_00894DD0.bss.s.o(.bss);
         build/asm/cutscene/data/bss/D_00894ED0.bss.s.o(.bss);
-        build/asm/cutscene/data/bss/D_00894EF0.bss.s.o(.bss);
-        build/asm/cutscene/data/bss/D_00894F10.bss.s.o(.bss);
-        build/asm/cutscene/data/bss/D_00894F30.bss.s.o(.bss);
-        build/asm/cutscene/data/bss/D_00894F50.bss.s.o(.bss);
-        build/asm/cutscene/data/bss/D_00894F70.bss.s.o(.bss);
-        build/asm/cutscene/data/bss/D_00894F90.bss.s.o(.bss);
-        build/asm/cutscene/data/bss/D_00894FB0.bss.s.o(.bss);
         build/asm/cutscene/data/bss/D_00894FD0.bss.s.o(.bss);
         build/asm/cutscene/data/bss/D_00895230.bss.s.o(.bss);
         build/asm/cutscene/data/bss/D_00895270.bss.s.o(.bss);
