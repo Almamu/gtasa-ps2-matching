@@ -21,7 +21,7 @@ glabel func_0038C5A8
     /* 28C748 0038C5C8 0000428C */  lw         $v0, 0x0($v0)
     /* 28C74C 0038C5CC 04008214 */  bne        $a0, $v0, .L0038C5E0
     /* 28C750 0038C5D0 2D100002 */   daddu     $v0, $s0, $zero
-    /* 28C754 0038C5D4 BA2C0E0C */  jal        func_0038B2E8
+    /* 28C754 0038C5D4 BA2C0E0C */  jal        RpWorldRemoveAtomic
     /* 28C758 0038C5D8 2D280002 */   daddu     $a1, $s0, $zero
   .L0038C5DC:
     /* 28C75C 0038C5DC 2D100002 */  daddu      $v0, $s0, $zero
