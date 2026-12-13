@@ -39,6 +39,7 @@ matched:
 - SetRemapTexture__7CObjectFP9RwTexturei
 - SetRopeHeight__7CObjectFf
 - SpecialEntityCalcCollisionSteps__7CObjectFRbRb
+- SpecialEntityPreCollisionStuff__7CObjectFP9CPhysicalbRbRbRbRb
 - Teleport__7CObjectF7CVectorUc
 - TryToExplode__7CObjectFv
 - TryToFreeUpTempObjects__7CObjectFi
