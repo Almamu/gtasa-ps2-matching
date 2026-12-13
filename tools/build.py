@@ -48,7 +48,8 @@ MSL = "deps/codewarrior-ps2-r3.04/PS2_Support/Msl"
 MWCC_FLAGS = ["-nostdinc", "-gccinc", "-wchar_t", "on", "-str", "noreuse", "-Iinclude",
               f"-I{MSL}/MSL_C++/MSL_MIPS/Include", f"-I{MSL}/MSL_C++/MSL_Common/Include",
               f"-I{MSL}/MSL_C/MSL_MIPS/Include/PS2/cname", "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/ee/include",
-              "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921/include", "-Isrc", "-prefix", "ps2_prefix.h"]
+              "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921/include", "-Isrc",
+              "-Ideps/sdk-3.0.3/rtlibs/ee/include", "-prefix", "ps2_prefix.h"]
 DEFAULT_CFLAGS = "-O4,p"
 
 TARGETS = {

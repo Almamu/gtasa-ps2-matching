@@ -1,6 +1,23 @@
 // the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
 #pragma auto_inline on
 #include "tag.h"
+#include <eekernel.h>
+// eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls, but the original inlines DI's loop (di, sync.p,
+// mfc0 of Status until its EIE bit reads clear) and EI: the header's own inline forms, below its mapping for when DI and
+// EI aren't defined
+#undef DI
+#undef EI
+#define EI()                    __asm__ volatile("ei")
+#define DI() \
+{ \
+      u_int stat; \
+      do { \
+        __asm__ volatile (".p2align 3"); \
+        __asm__ volatile ("di"); \
+        __asm__ volatile ("sync.p"); \
+        __asm__ volatile ("mfc0 %0, $12" : "=r"(stat):); \
+      } while (stat & 0x00010000); \
+}
 #include <float.h>
 #include "garages.h"
 #include "../Core/Camera.h"
@@ -304,11 +321,10 @@ extern RwUInt128 D_00601040;
 
 // The tag material pipeline's bridge callback (0x4C1DE0, named in the definition at 0x626280): the tag is drawn
 // opaque, with the GS alpha test rejecting the texels below a reference worked out from the atomic's alpha, so a
-// tag appears as it's sprayed. The rest is RenderWare's default bridge. Name invented.
-// Doesn't match yet: the original's code is what Metrowerks gives a function holding an `asm volatile` (no constant
-// folding of the VIF counts, every global reloaded, constants materialised where they're used) but with the zero
-// extensions after its byte loads still eliminated, which a volatile MAKE128 prevents (lbu then andi 0xff): its
-// volatile asm is the SDK's DI()/EI(), which these intrinsics don't reproduce
+// tag appears as it's sprayed. The rest is RenderWare's default bridge, each of its upload macros a block with its own
+// tmp/tmp1/ltmp. Name invented.
+// Doesn't match yet (16 instructions, all in the end of the VIF uploads): the original materialises DI()'s hoisted
+// 0x10000 (lui) first in that block, in $t1, where ours gets $v1 and is scheduled last, just before the loop
 RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
 {
     RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
@@ -320,7 +336,8 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
     RwUInt32 alpha = CTagManager::GetAlpha(pAtomic);
     // TEST_1: alpha test on (ATE), passing texels at or above (ATST GEQUAL) the reference (AREF), which falls from
     // 127 to 7 as the tag's alpha rises
-    RwUInt32 ref = (255 - (RwUInt32)(240.0f * alpha / 255.0f)) / 2;
+    RwUInt32 ref = (RwUInt32)(240.0f * alpha / 255.0f);
+    ref = (255 - ref) / 2;
     RwUInt32 test = 0xD;
     test |= ref << 4;
     SetSkyRenderState(3, (void *)test);
@@ -381,23 +398,23 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
 
     // the GIF tag
     {
+        RwUInt64 tmp;
         RwUInt128 ltmp;
-        RwUInt64 tmp = ((RwUInt64)0x6C0103FA << 32) | 0x01000404;
+        RwInt32 prim;
+        tmp = ((RwUInt64)0x6C0103FA << 32) | 0x01000404;
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
-    }
-    D_0066C318 = pData->matCol.alpha != 255;
-    if (D_0066C318 | skyAlphaTex)
-        skyPrim_State |= 0x40;
-    else
-        skyPrim_State &= ~0x40;
-    {
-        RwInt32 prim = skyPrim_State | pData->primType;
-        RwUInt64 tmp = ((RwUInt64 *)&D_00600F90)[0];
-        RwUInt64 tmp1 = ((RwUInt64 *)&D_00600F90)[1];
-        tmp = (tmp & ~((RwUInt64)0x7FF << 47)) | (((RwUInt64)prim & 0x7FF) << 47);
-        MAKE128(D_00600F90, tmp1, tmp);
-        ADD_TO_PKT(D_00600F90);
+        D_0066C318 = pData->matCol.alpha != 255;
+        if (D_0066C318 | skyAlphaTex)
+            skyPrim_State |= 0x40;
+        else
+            skyPrim_State &= ~0x40;
+        prim = skyPrim_State | pData->primType;
+        tmp = ((RwUInt64 *)&D_00600F90)[0] & ~((RwUInt64)0x7FF << 47);
+        tmp |= ((RwUInt64)prim & 0x7FF) << 47;
+        MAKE128(ltmp, ((RwUInt64 *)&D_00600F90)[1], tmp);
+        D_00600F90 = ltmp;
+        ADD_TO_PKT(ltmp);
     }
 
     // the material colour
@@ -424,31 +441,29 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
     func_0038E6C0(pData->surfProps, pData->spExtra);
 
     // the clipping information
-    RwUInt32 transType = pData->transType & 7;
     {
+        RwUInt64 tmp, tmp1;
         RwUInt128 ltmp;
-        RwUInt64 tmp = ((RwUInt64)0x6C0303FD << 32) | 0x01000404;
+        RwUInt32 transType = pData->transType & 7;
+        tmp = ((RwUInt64)0x6C0303FD << 32) | 0x01000404;
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
-    }
-    if ((D_00667AD0 && !(transType & 4)) || (D_00667AD4 && (transType & 4)))
-    {
-        transType |= 8;
-        ADD_TO_PKT(D_00601030);
-        ADD_TO_PKT(D_00601040);
-    }
-    else
-    {
-        ADD_TO_PKT(D_00601010);
-        ADD_TO_PKT(D_00601020);
-    }
-    D_00667AC8 = 0;
-    if (D_0066C31C == 3)
-        D_00667AC8 = 0x20;
-    {
-        RwUInt64 tmp = ((RwUInt64)D_00667ACC << 32) | D_00667AC8;
-        RwUInt64 tmp1 = transType;
-        RwUInt128 ltmp;
+        if ((D_00667AD0 && !(transType & 4)) || (D_00667AD4 && (transType & 4)))
+        {
+            transType |= 8;
+            ADD_TO_PKT(D_00601030);
+            ADD_TO_PKT(D_00601040);
+        }
+        else
+        {
+            ADD_TO_PKT(D_00601010);
+            ADD_TO_PKT(D_00601020);
+        }
+        D_00667AC8 = 0;
+        if (D_0066C31C == 3)
+            D_00667AC8 = 0x20;
+        tmp = ((RwUInt64)D_00667ACC << 32) | D_00667AC8;
+        tmp1 = transType;
         MAKE128(ltmp, tmp, tmp1);
         ADD_TO_PKT(ltmp);
     }
@@ -467,13 +482,16 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
             MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x47;
-            MAKE128(ltmp, tmp1, skyTest_1);
+            tmp = skyTest_1;
+            MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x14;
-            MAKE128(ltmp, tmp1, D_00667A50);
+            tmp = D_00667A50;
+            MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x8;
-            MAKE128(ltmp, tmp1, skyClamp_1);
+            tmp = skyClamp_1;
+            MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
         }
         else
@@ -488,7 +506,8 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
             MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x47;
-            MAKE128(ltmp, tmp1, skyTest_1);
+            tmp = skyTest_1;
+            MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
         }
     }
@@ -517,17 +536,10 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
         ADD_TO_PKT(ltmp);
     }
 
-    // the instance data is referenced by one more DMA chain: counted with interrupts off (the SDK's DI(), written
-    // with the compiler's intrinsics: di, sync.p, then mfc0 of Status until its EIE bit reads clear), then EI()
-    long status;
-    do
-    {
-        __I_c0(0x39);       // di
-        __I_word(0x40F);    // sync.p
-        status = __I_mfc0(2, 12);
-    } while (status & 0x10000);
+    // the instance data is referenced by one more DMA chain: counted with interrupts off
+    DI();
     pHeader->refCnt++;
-    __I_c0(0x38);           // ei
+    EI();
     pHeader->clrCnt++;
     if (pHeader->clrCnt == 1)
         func_0034FA68(pHeader);

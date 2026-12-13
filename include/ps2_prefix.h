@@ -17,6 +17,11 @@
    function's static object (CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire's CPhysical, 598490) included */
 #pragma no_static_dtors on
 
+/* the EE's quadwords as CodeWarrior's own PS2 prefix (PREFIX_PS2.h) types them for the SDK's headers, whose
+   eetypes.h has them only for gcc */
+typedef signed __int128 long128;
+typedef unsigned __int128 u_long128;
+
 #define __int64 long long
 #define __forceinline inline
 #define __inline inline

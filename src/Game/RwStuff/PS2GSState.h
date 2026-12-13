@@ -15,4 +15,4 @@ extern RwBool skyAlphaTex;
 // TODO(#964) RenderWare writes this GS register-to-quadword packing as inline asm, and Metrowerks 3.0b52 has no C or
 // intrinsic route to pcpyld: no shift or bitwise operator on __int128 ("illegal data size"), no __I_pcpyld, and a
 // union of the halves goes through a stack temporary
-#define MAKE128(RES, MSB, LSB) asm volatile("pcpyld %0, %1, %2" : "=r"(RES) : "r"(MSB), "r"(LSB))
+#define MAKE128(RES, MSB, LSB) asm("pcpyld %0, %1, %2" : "=r"(RES) : "r"(MSB), "r"(LSB))
