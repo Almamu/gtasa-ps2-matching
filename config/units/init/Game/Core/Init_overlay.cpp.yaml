@@ -10,6 +10,7 @@ matched:
 - Init3__5CGameFPCc
 - InitModelIndices__Fv
 - Init__33CLinkList_LT_P19CAnimBlendHierarchy_GT_Fi
+- Init__7CCameraFv
 - Initialise3D__FPv
 - InitialiseCoreDataAfterRW__5CGameFv
 - InitialiseEssentialsAfterRW__5CGameFv
@@ -27,6 +28,7 @@ matched:
 - LoadMeleeData__16CTaskSimpleFightFv
 - LoadPedGroups__11CPopulationFv
 - LoadPedStats__9CPedStatsFv
+- LoadWeaponData__11CWeaponInfoFv
 - ReadAnimAssociationDefinitions__12CAnimManagerFv
 - ReadIniFile__10CStreamingFv
 - ValidateVersion__Fv
@@ -84,6 +86,11 @@ constants:
   LoadPedGroups__11CPopulationFv+0x30: 0x008A2610
   LoadPedStats__9CPedStatsFv+0x4: 0x008A21A0
   LoadPedStats__9CPedStatsFv+0x5c: 0x008A21C0
+  LoadWeaponData__11CWeaponInfoFv+0x4: 0x008A2510
+  LoadWeaponData__11CWeaponInfoFv+0x88: 0x008A2520
+  LoadWeaponData__11CWeaponInfoFv+0x298: 0x008A2550
+  LoadWeaponData__11CWeaponInfoFv+0x630: 0x008A25B0
+  LoadWeaponData__11CWeaponInfoFv+0x728: 0x008A25D0
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0x20: 0x008A23F0
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0x64: 0x008A2408
   ReadIniFile__10CStreamingFv+0x4: 0x008A2418
@@ -168,6 +175,10 @@ shared:
   LoadPedGroups__11CPopulationFv+0x34: 0x0066A310
   LoadPedGroups__11CPopulationFv+0x48: 0x0066A314
   LoadPedStats__9CPedStatsFv+0x14: 0x0066A260
+  LoadWeaponData__11CWeaponInfoFv+0x14: 0x0066A2D0
+  LoadWeaponData__11CWeaponInfoFv+0x150: 0x0066A2D8
+  LoadWeaponData__11CWeaponInfoFv+0x38c: 0x0066A2E0
+  LoadWeaponData__11CWeaponInfoFv+0x71c: 0x0066A2E8
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0x4: 0x0066A2A4
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0x24: 0x0066A2A8
   ReadAnimAssociationDefinitions__12CAnimManagerFv+0xb4: 0x0066A2AC

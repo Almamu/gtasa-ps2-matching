@@ -1901,10 +1901,11 @@ void CPopCycle::Initialise()
 
 void CCamera::Init()
 {
-    // PC's clears m_pRwCamera again after the memset, sets only the vertical mouse acceleration below, scales
-    // m_cameraMatrix and assigns the zooms in chains (stored right to left)
-    memset((uint8 *)this + sizeof(CPlaceable), 0, sizeof(CCamera) - sizeof(CPlaceable));
-    m_pRwCamera = NULL;
+    if (!FrontEndMenuManager.WantsToLoad && !FrontEndMenuManager.m_WantsToRestartGame)
+    {
+        memset((uint8 *)this + sizeof(CPlaceable), 0, sizeof(CCamera) - sizeof(CPlaceable));
+        m_pRwCamera = NULL;
+    }
 
     TheCamera.InitialiseScriptableComponents();
 
@@ -1925,7 +1926,7 @@ void CCamera::Init()
     m_bVehicleSuspenHigh = false;
 
     Cams[0].m_fMinRealGroundDist = MIN_REAL_GROUND_DIST;
-    Cams[0].m_fTargetCloseInDist = INIT_TARGET_ZM_CLOSE_IN - MIN_REAL_GROUND_DIST;
+    Cams[0].m_fTargetCloseInDist = INIT_TARGET_ZM_CLOSE_IN - Cams[0].m_fMinRealGroundDist;
     Cams[0].m_fTargetZoomGroundOne = -0.55f;
     Cams[0].m_fTargetZoomGroundTwo = 1.5f;
     Cams[0].m_fTargetZoomGroundThree = 3.6f;
@@ -1938,6 +1939,8 @@ void CCamera::Init()
     m_bMoveCamToAvoidGeom = false;
     ClearPlayerWeaponMode();
     m_bInATunnelAndABigVehicle = false;
+    // The PS2 resets the Obbe camera mode here (0x008948C4) and again with the other mode parameters.
+    m_iModeObbeCamIsInForCar = NOT_IN_OBBE_MODE_YET;
 
     Cams[0].CamTargetEntity = NULL;
     Cams[1].CamTargetEntity = NULL;
@@ -2013,7 +2016,7 @@ void CCamera::Init()
 
     m_PedOrientForBehindOrInFront = 0.0f;
 
-    if (FrontEndMenuManager.m_WantsToRestartGame == FALSE)
+    if (FrontEndMenuManager.WantsToLoad == FALSE && FrontEndMenuManager.m_WantsToRestartGame == FALSE)
     {
         m_bFading = false;
         CDraw::FadeValue = 0;
@@ -2021,10 +2024,9 @@ void CCamera::Init()
         m_bMusicFading = false;
         m_fTimeToFadeMusic = 0.0f;
         m_fFloatingFadeMusic = 0.0f;
-        m_fMouseAccelVertical = 0.0015f;
     }
 
-    if (FrontEndMenuManager.m_WantsToRestartGame == TRUE)
+    if (FrontEndMenuManager.WantsToLoad == TRUE || FrontEndMenuManager.m_WantsToRestartGame == TRUE)
     {
         m_fTimeToFadeMusic = 0.0f;
     }
@@ -2390,7 +2392,6 @@ void CWeaponInfo::LoadWeaponData()
     eWeaponType WeaponType;
     int16 WeaponTypeSlot;
     char *pLine;
-    bool bAssocWeaponModel = false;
     char aIdent[8];
     char aWeaponName[32], aFireType[32];
     float fRange1, fRange2;
@@ -2422,6 +2423,7 @@ void CWeaponInfo::LoadWeaponData()
         aFireType[0] = '\0';
         aComboName[0] = '\0';
         aAnimGroupName[0] = '\0';
+        bool bAssocWeaponModel = false;
 
         if (*pLine == '\xa3')
         {
@@ -2532,16 +2534,11 @@ void CWeaponInfo::LoadWeaponData()
                 aWeaponInfo[WeaponTypeSlot].m_nAimOffsetIndex =
                     aWeaponInfo[WeaponTypeSlot].m_animGroup - ANIM_ATTACK_PYTHON;
 
-            // a weapon's model takes the entry of the standard skill. The else and the reset at the loop's end, not at
-            // its start, leave the DWARF's one value for the flag: the constant 0 of its declaration
-            if (nSkillLevel == WEAPONSKILL_STD && WeaponType != WEAPONTYPE_DETONATOR)
-            {
-                bAssocWeaponModel = true;
-            }
-            else
-            {
+            // The weapon model uses the standard-skill entry.
+            if (nSkillLevel != WEAPONSKILL_STD || WeaponType == WEAPONTYPE_DETONATOR)
                 bAssocWeaponModel = false;
-            }
+            else
+                bAssocWeaponModel = true;
 
             // the loops' lengths, snapped to whole frames of BASE_FRAME and then shortened a little
             float BASE_FRAME = 0.02f;
@@ -2587,7 +2584,6 @@ void CWeaponInfo::LoadWeaponData()
             CWeaponModelInfo *pModelInfo = (CWeaponModelInfo *)CModelInfo::GetModelInfo(nModelId);
             pModelInfo->SetWeaponInfo(WeaponType);
         }
-        bAssocWeaponModel = false;
     }
 
     CFileMgr::CloseFile(fid);
