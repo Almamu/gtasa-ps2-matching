@@ -340,65 +340,6 @@ RwImage *RwImageApplyMask(RwImage *image, const RwImage *mask)
     }
 }
 
-const RwChar *RwImageSetPath(const RwChar *path)
-{
-    RwInt32 size = (RwInt32)rwstrlen(path) + 1;
-
-    if (size > RWIMAGEGLOBAL(imagePathSize))
-    {
-        RwChar *newPath;
-
-        newPath = (RwChar *)RwRealloc(RWIMAGEGLOBAL(imagePath), size,
-                                      rwID_IMAGEMODULE | rwMEMHINTDUR_GLOBAL | rwMEMHINTFLAG_RESIZABLE);
-        if (!newPath)
-        {
-            RWERRORCORE((E_RW_NOMEM, size));
-            return NULL;
-        }
-
-        RWIMAGEGLOBAL(imagePath) = newPath;
-        RWIMAGEGLOBAL(imagePathSize) = size;
-    }
-
-    memcpy(RWIMAGEGLOBAL(imagePath), path, size);
-
-    return path;
-}
-
-void _rwImageSwapPath(RwChar **path, RwInt32 *size)
-{
-    *path = RWIMAGEGLOBAL(imagePath);
-    *size = RWIMAGEGLOBAL(imagePathSize);
-    RWIMAGEGLOBAL(imagePath) = *path;
-    RWIMAGEGLOBAL(imagePathSize) = *size;
-}
-
-RwImage *RwImageWrite(RwImage *image, const RwChar *imageName)
-{
-    const RwChar *extender;
-
-    extender = rwstrrchr(imageName, '.');
-    if (extender)
-    {
-        rwImageFormat *format = RWIMAGEGLOBAL(imageFormats);
-
-        while (format)
-        {
-            if (!rwstrcmp(format->lcExtension, extender) || !rwstrcmp(format->ucExtension, extender))
-            {
-                if (format->writeImage)
-                {
-                    return format->writeImage(image, imageName);
-                }
-            }
-
-            format = format->nextFormat;
-        }
-    }
-
-    return NULL;
-}
-
 RwImage *RwImageReadMaskedImage(const RwChar *imageName, const RwChar *maskName)
 {
     RwImage *image;
