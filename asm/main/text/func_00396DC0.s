@@ -46,7 +46,7 @@ glabel func_00396DC0
     /* 296FC0 00396E40 0800048D */  lw         $a0, 0x8($t0)
     /* 296FC4 00396E44 2D304002 */  daddu      $a2, $s2, $zero
     /* 296FC8 00396E48 2D386002 */  daddu      $a3, $s3, $zero
-    /* 296FCC 00396E4C A6DC0C0C */  jal        func_00337298
+    /* 296FCC 00396E4C A6DC0C0C */  jal        RwResourcesAllocateResEntry
     /* 296FD0 00396E50 2D282002 */   daddu     $a1, $s1, $zero
     /* 296FD4 00396E54 000022AE */  sw         $v0, 0x0($s1)
   .L00396E58:

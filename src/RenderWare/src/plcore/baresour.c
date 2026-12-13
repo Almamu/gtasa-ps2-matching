@@ -1,33 +1,44 @@
-#include <rwcore.h>
-
-#include "baerr.h"
+#include "baresour.h"
+#include "batkreg.h"
 #include "resmem.h"
 
-/* The file's RCS id, which the exe holds with these bytes */
+/* The RCS identification string is present in the retail executable. */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/baresour.c#1 $";
 
-/* PC's resources arena is a heap of its own (resmem), made at the arena's size, where Android's entries come from
-   RwMalloc. The SDK's baresour.obj (rwcore.lib, stamped 48 build 9044) has the same bytes as the game, so the
-   differences in the drafts below are that compiler's against cl 13.00.9466 */
+enum
+{
+    rwID_COREPLUGIN = 1,
+    rwID_RESOURCESMODULE = 0x40B,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    E_RW_NOMEM = 0x80000013,
+    E_RW_INSUFFICIENTRESOURCES = 0xC
+};
 
-extern RwModuleInfo resourcesModule;
+#define SetResourceError(code, size) \
+    do \
+    { \
+        RegistryError error; \
+        error.pluginID = rwID_COREPLUGIN; \
+        error.errorCode = func_003331D8(code, size); \
+        func_003332A0(&error); \
+    } while (0)
 
-/* PC's makes the arena's heap here, at the size it's given, where Android's only sets the lists up */
-static rwResources *ResourcesInit(rwResources *res, RwUInt32 size)
+static inline rwResources *ResourcesInit(rwResources *res, RwUInt32 size)
 {
     if (size > 0)
     {
         res->memHeap = RwMalloc(size, rwID_RESOURCESMODULE | rwMEMHINTDUR_GLOBAL);
         if (!res->memHeap)
         {
-            RWERRORCORE((E_RW_NOMEM, size));
+            SetResourceError(E_RW_NOMEM, size);
             return NULL;
         }
 
         if (!_rwResHeapInit(res->memHeap, size))
         {
             RwFree(res->memHeap);
-            RWERRORCORE((E_RW_INSUFFICIENTRESOURCES, 0));
+            SetResourceError(E_RW_INSUFFICIENTRESOURCES, 0);
             return NULL;
         }
     }
@@ -46,9 +57,6 @@ static rwResources *ResourcesInit(rwResources *res, RwUInt32 size)
 
     return res;
 }
-
-/* _rwResourcesOpen (807c90), _rwResourcesClose (807d80) and RwResourcesFreeResEntry, from Android's baresour.cpp, are
-   filed under #374's chunk (babinfrm.cpp). RwResourcesFreeResEntry is here as the functions below inline it */
 
 void *_rwResourcesOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -81,7 +89,7 @@ void *_rwResourcesClose(void *instance, RwInt32 offset, RwInt32 size)
     return instance;
 }
 
-RwBool RwResourcesFreeResEntry(RwResEntry *entry)
+inline RwBool RwResourcesFreeResEntry(RwResEntry *entry)
 {
     if (entry->destroyNotify)
     {
@@ -166,7 +174,7 @@ RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRef, RwIn
         *ownerRef = NULL;
     }
 
-    RWERRORCORE((E_RW_INSUFFICIENTRESOURCES, size));
+    SetResourceError(E_RW_INSUFFICIENTRESOURCES, size);
     return NULL;
 }
 
@@ -193,14 +201,14 @@ RwBool RwResourcesSetArenaSize(RwUInt32 size)
     if (!res->memHeap)
     {
         res->maxSize = 0;
-        RWERRORCORE((E_RW_NOMEM, size));
+        SetResourceError(E_RW_NOMEM, size);
         return FALSE;
     }
 
     if (!_rwResHeapInit(res->memHeap, size))
     {
         RwFree(res->memHeap);
-        RWERRORCORE((E_RW_INSUFFICIENTRESOURCES, 0));
+        SetResourceError(E_RW_INSUFFICIENTRESOURCES, 0);
         return FALSE;
     }
 
@@ -230,4 +238,68 @@ RwBool RwResourcesEmptyArena(void)
     RWRESOURCESGLOBAL(res.reusageSize) = 0;
 
     return TRUE;
+}
+
+void _rwResourcesPurge(void)
+{
+    RwLinkList *freeEntries, *usedEntries;
+
+    usedEntries = RWRESOURCESGLOBAL(res.usedEntries);
+    freeEntries = RWRESOURCESGLOBAL(res.freeEntries);
+
+    /* move the free entries to the end of the used list, then swap the lists: everything ends up free again */
+    if (!rwLinkListEmpty(freeEntries))
+    {
+        if (rwLinkListEmpty(usedEntries))
+        {
+            usedEntries->link.next = freeEntries->link.next;
+            usedEntries->link.next->prev = &usedEntries->link;
+            usedEntries->link.prev = freeEntries->link.prev;
+            usedEntries->link.prev->next = &usedEntries->link;
+
+            rwLinkListInitialize(freeEntries);
+        }
+        else
+        {
+            RwLLLink *first, *last;
+
+            last = usedEntries->link.prev;
+            first = freeEntries->link.next;
+
+            last->next = first;
+            first->prev = last;
+
+            last = freeEntries->link.prev;
+
+            last->next = &usedEntries->link;
+            usedEntries->link.prev = last;
+
+            rwLinkListInitialize(freeEntries);
+        }
+    }
+
+    RWRESOURCESGLOBAL(res.usedEntries) = freeEntries;
+    RWRESOURCESGLOBAL(res.freeEntries) = usedEntries;
+    RWRESOURCESGLOBAL(res.reusageSize) = 0;
+}
+RwInt32 RwResourcesGetArenaSize(void)
+{
+    return RWRESOURCESGLOBAL(res.maxSize);
+}
+RwInt32 RwResourcesGetArenaUsage(void)
+{
+    RwLLLink *cur, *end;
+    RwInt32 usage = RWRESOURCESGLOBAL(res.reusageSize);
+
+    cur = rwLinkListGetFirstLLLink(RWRESOURCESGLOBAL(res.usedEntries));
+    end = rwLinkListGetTerminator(RWRESOURCESGLOBAL(res.usedEntries));
+    while (cur != end)
+    {
+        RwResEntry *entry = rwLLLinkGetData(cur, RwResEntry, link);
+
+        usage += entry->size;
+        cur = rwLLLinkGetNext(cur);
+    }
+
+    return usage;
 }

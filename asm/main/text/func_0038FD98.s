@@ -44,7 +44,7 @@ glabel func_0038FD98
     /* 28FF90 0038FE10 100000AE */   sw        $zero, 0x10($s0)
     /* 28FF94 0038FE14 5A3F0E0C */  jal        func_0038FD68
     /* 28FF98 0038FE18 2D200002 */   daddu     $a0, $s0, $zero
-    /* 28FF9C 0038FE1C C4DD0C0C */  jal        func_00337710
+    /* 28FF9C 0038FE1C C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 28FFA0 0038FE20 2D200002 */   daddu     $a0, $s0, $zero
     /* 28FFA4 0038FE24 02000010 */  b          .L0038FE30
     /* 28FFA8 0038FE28 2D102002 */   daddu     $v0, $s1, $zero

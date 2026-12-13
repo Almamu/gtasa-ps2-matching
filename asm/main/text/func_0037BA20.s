@@ -89,7 +89,7 @@ glabel RpGeometryStreamRead
     /* 27BCC4 0037BB44 5800248E */  lw         $a0, 0x58($s1)
     /* 27BCC8 0037BB48 04008050 */  beql       $a0, $zero, .L0037BB5C
     /* 27BCCC 0037BB4C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27BCD0 0037BB50 C4DD0C0C */  jal        func_00337710
+    /* 27BCD0 0037BB50 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27BCD4 0037BB54 00000000 */   nop
     /* 27BCD8 0037BB58 2D202002 */  daddu      $a0, $s1, $zero
   .L0037BB5C:
@@ -147,7 +147,7 @@ glabel RpGeometryStreamRead
     /* 27BD9C 0037BC1C 5800248E */  lw         $a0, 0x58($s1)
     /* 27BDA0 0037BC20 04008050 */  beql       $a0, $zero, .L0037BC34
     /* 27BDA4 0037BC24 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27BDA8 0037BC28 C4DD0C0C */  jal        func_00337710
+    /* 27BDA8 0037BC28 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27BDAC 0037BC2C 00000000 */   nop
     /* 27BDB0 0037BC30 2D202002 */  daddu      $a0, $s1, $zero
   .L0037BC34:
@@ -208,7 +208,7 @@ glabel RpGeometryStreamRead
     /* 27BE78 0037BCF8 5800248E */  lw         $a0, 0x58($s1)
     /* 27BE7C 0037BCFC 04008050 */  beql       $a0, $zero, .L0037BD10
     /* 27BE80 0037BD00 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27BE84 0037BD04 C4DD0C0C */  jal        func_00337710
+    /* 27BE84 0037BD04 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27BE88 0037BD08 00000000 */   nop
     /* 27BE8C 0037BD0C 2D202002 */  daddu      $a0, $s1, $zero
   .L0037BD10:
@@ -264,7 +264,7 @@ glabel RpGeometryStreamRead
     /* 27BF40 0037BDC0 5800248E */  lw         $a0, 0x58($s1)
     /* 27BF44 0037BDC4 04008050 */  beql       $a0, $zero, .L0037BDD8
     /* 27BF48 0037BDC8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27BF4C 0037BDCC C4DD0C0C */  jal        func_00337710
+    /* 27BF4C 0037BDCC C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27BF50 0037BDD0 00000000 */   nop
     /* 27BF54 0037BDD4 2D202002 */  daddu      $a0, $s1, $zero
   .L0037BDD8:
@@ -343,7 +343,7 @@ glabel RpGeometryStreamRead
     /* 27C05C 0037BEDC 5800248E */  lw         $a0, 0x58($s1)
     /* 27C060 0037BEE0 04008050 */  beql       $a0, $zero, .L0037BEF4
     /* 27C064 0037BEE4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27C068 0037BEE8 C4DD0C0C */  jal        func_00337710
+    /* 27C068 0037BEE8 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27C06C 0037BEEC 00000000 */   nop
     /* 27C070 0037BEF0 2D202002 */  daddu      $a0, $s1, $zero
   .L0037BEF4:
@@ -402,7 +402,7 @@ glabel RpGeometryStreamRead
     /* 27C138 0037BFB8 5800248E */  lw         $a0, 0x58($s1)
     /* 27C13C 0037BFBC 04008050 */  beql       $a0, $zero, .L0037BFD0
     /* 27C140 0037BFC0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27C144 0037BFC4 C4DD0C0C */  jal        func_00337710
+    /* 27C144 0037BFC4 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27C148 0037BFC8 00000000 */   nop
     /* 27C14C 0037BFCC 2D202002 */  daddu      $a0, $s1, $zero
   .L0037BFD0:
@@ -448,7 +448,7 @@ glabel RpGeometryStreamRead
     /* 27C1E0 0037C060 5800248E */  lw         $a0, 0x58($s1)
     /* 27C1E4 0037C064 04008050 */  beql       $a0, $zero, .L0037C078
     /* 27C1E8 0037C068 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27C1EC 0037C06C C4DD0C0C */  jal        func_00337710
+    /* 27C1EC 0037C06C C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27C1F0 0037C070 00000000 */   nop
     /* 27C1F4 0037C074 2D202002 */  daddu      $a0, $s1, $zero
   .L0037C078:
@@ -496,7 +496,7 @@ glabel RpGeometryStreamRead
     /* 27C290 0037C110 5800248E */  lw         $a0, 0x58($s1)
     /* 27C294 0037C114 04008050 */  beql       $a0, $zero, .L0037C128
     /* 27C298 0037C118 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27C29C 0037C11C C4DD0C0C */  jal        func_00337710
+    /* 27C29C 0037C11C C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27C2A0 0037C120 00000000 */   nop
     /* 27C2A4 0037C124 2D202002 */  daddu      $a0, $s1, $zero
   .L0037C128:
@@ -555,7 +555,7 @@ glabel RpGeometryStreamRead
     /* 27C364 0037C1E4 5800248E */  lw         $a0, 0x58($s1)
     /* 27C368 0037C1E8 04008050 */  beql       $a0, $zero, .L0037C1FC
     /* 27C36C 0037C1EC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27C370 0037C1F0 C4DD0C0C */  jal        func_00337710
+    /* 27C370 0037C1F0 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27C374 0037C1F4 00000000 */   nop
     /* 27C378 0037C1F8 2D202002 */  daddu      $a0, $s1, $zero
   .L0037C1FC:
@@ -624,7 +624,7 @@ glabel RpGeometryStreamRead
     /* 27C458 0037C2D8 5800248E */  lw         $a0, 0x58($s1)
     /* 27C45C 0037C2DC 04008050 */  beql       $a0, $zero, .L0037C2F0
     /* 27C460 0037C2E0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27C464 0037C2E4 C4DD0C0C */  jal        func_00337710
+    /* 27C464 0037C2E4 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27C468 0037C2E8 00000000 */   nop
     /* 27C46C 0037C2EC 2D202002 */  daddu      $a0, $s1, $zero
   .L0037C2F0:
@@ -680,7 +680,7 @@ glabel RpGeometryStreamRead
     /* 27C524 0037C3A4 5800248E */  lw         $a0, 0x58($s1)
     /* 27C528 0037C3A8 04008050 */  beql       $a0, $zero, .L0037C3BC
     /* 27C52C 0037C3AC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27C530 0037C3B0 C4DD0C0C */  jal        func_00337710
+    /* 27C530 0037C3B0 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27C534 0037C3B4 00000000 */   nop
     /* 27C538 0037C3B8 2D202002 */  daddu      $a0, $s1, $zero
   .L0037C3BC:
@@ -725,7 +725,7 @@ glabel RpGeometryStreamRead
     /* 27C5C8 0037C448 5800248E */  lw         $a0, 0x58($s1)
     /* 27C5CC 0037C44C 04008050 */  beql       $a0, $zero, .L0037C460
     /* 27C5D0 0037C450 2D202002 */   daddu     $a0, $s1, $zero
-    /* 27C5D4 0037C454 C4DD0C0C */  jal        func_00337710
+    /* 27C5D4 0037C454 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27C5D8 0037C458 00000000 */   nop
     /* 27C5DC 0037C45C 2D202002 */  daddu      $a0, $s1, $zero
   .L0037C460:

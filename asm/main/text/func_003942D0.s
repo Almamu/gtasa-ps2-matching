@@ -51,7 +51,7 @@ glabel func_003942D0
     /* 2944E0 00394360 2D386002 */  daddu      $a3, $s3, $zero
     /* 2944E4 00394364 2D284002 */  daddu      $a1, $s2, $zero
   .L00394368:
-    /* 2944E8 00394368 A6DC0C0C */  jal        func_00337298
+    /* 2944E8 00394368 A6DC0C0C */  jal        RwResourcesAllocateResEntry
     /* 2944EC 0039436C 00000000 */   nop
     /* 2944F0 00394370 000042AE */  sw         $v0, 0x0($s2)
   .L00394374:

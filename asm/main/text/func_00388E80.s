@@ -86,7 +86,7 @@ glabel RpWorldDestroy
     /* 289104 00388F84 3400248E */  lw         $a0, 0x34($s1)
     /* 289108 00388F88 04008050 */  beql       $a0, $zero, .L00388F9C
     /* 28910C 00388F8C 3800308E */   lw        $s0, 0x38($s1)
-    /* 289110 00388F90 C4DD0C0C */  jal        func_00337710
+    /* 289110 00388F90 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 289114 00388F94 00000000 */   nop
     /* 289118 00388F98 3800308E */  lw         $s0, 0x38($s1)
   .L00388F9C:
