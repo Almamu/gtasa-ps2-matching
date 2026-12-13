@@ -46,8 +46,73 @@ extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegis
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 
 #define RWIMAGEGLOBAL(var) (RWPLUGINOFFSET(rwImageGlobals, RwEngineInstance, imageModule.globalsOffset)->var)
+#define rwstrncpy(dst, src, count) RWSRCGLOBAL(stringFuncs).vecStrncpy(dst, src, count)
+#define rwstrlwr(str) RWSRCGLOBAL(stringFuncs).vecStrLwr(str)
+#define rwstrupr(str) RWSRCGLOBAL(stringFuncs).vecStrUpr(str)
 #define RwStreamWriteChunkHeader(stream, type, size) \
     func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+RwBool RwImageRegisterImageFormat(const RwChar *extension, RwImageCallBackRead imageRead,
+                                  RwImageCallBackWrite imageWrite)
+{
+    RwChar lcExtension[rwIMAGEFORMATEXTENSIONLENGTH];
+    rwImageFormat *imageFormat;
+    rwImageFormat *newFormat;
+
+    lcExtension[0] = '.';
+    rwstrncpy(&lcExtension[1], extension, rwIMAGEFORMATEXTENSIONLENGTH - 2);
+    lcExtension[rwIMAGEFORMATEXTENSIONLENGTH - 1] = '\0';
+    rwstrlwr(lcExtension);
+
+    imageFormat = RWIMAGEGLOBAL(imageFormats);
+    newFormat = NULL;
+    while (imageFormat && !newFormat)
+    {
+        if (!rwstrcmp(imageFormat->lcExtension, lcExtension))
+        {
+            newFormat = imageFormat;
+        }
+        else
+        {
+            imageFormat = imageFormat->nextFormat;
+        }
+    }
+
+    if (!newFormat)
+    {
+        newFormat = (rwImageFormat *)RWSRCGLOBAL(memoryAlloc)(RWIMAGEGLOBAL(imageFormatFreeList),
+                                                             rwID_IMAGEMODULE | rwMEMHINTDUR_EVENT);
+        if (!newFormat)
+        {
+            return FALSE;
+        }
+
+        memcpy(newFormat->lcExtension, lcExtension, sizeof(lcExtension));
+
+        newFormat->ucExtension[0] = '.';
+        rwstrncpy(&newFormat->ucExtension[1], extension, rwIMAGEFORMATEXTENSIONLENGTH - 2);
+        newFormat->ucExtension[rwIMAGEFORMATEXTENSIONLENGTH - 1] = '\0';
+        rwstrupr(newFormat->ucExtension);
+
+        newFormat->readImage = NULL;
+        newFormat->writeImage = NULL;
+
+        newFormat->nextFormat = RWIMAGEGLOBAL(imageFormats);
+        RWIMAGEGLOBAL(imageFormats) = newFormat;
+    }
+
+    if (imageRead)
+    {
+        newFormat->readImage = imageRead;
+    }
+
+    if (imageWrite)
+    {
+        newFormat->writeImage = imageWrite;
+    }
+
+    return TRUE;
+}
+
 void RwImageSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
     _rwImageFreeListBlockSize = blockSize;

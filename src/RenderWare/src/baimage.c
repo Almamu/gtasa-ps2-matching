@@ -373,68 +373,6 @@ void _rwImageSwapPath(RwChar **path, RwInt32 *size)
     RWIMAGEGLOBAL(imagePathSize) = *size;
 }
 
-RwBool RwImageRegisterImageFormat(const RwChar *extension, RwImageCallBackRead imageRead,
-                                  RwImageCallBackWrite imageWrite)
-{
-    RwChar lcExtension[rwIMAGEFORMATEXTENSIONLENGTH];
-    rwImageFormat *imageFormat;
-    rwImageFormat *newFormat;
-
-    lcExtension[0] = '.';
-    rwstrncpy(&lcExtension[1], extension, rwIMAGEFORMATEXTENSIONLENGTH - 2);
-    lcExtension[rwIMAGEFORMATEXTENSIONLENGTH - 1] = '\0';
-    rwstrlwr(lcExtension);
-
-    imageFormat = RWIMAGEGLOBAL(imageFormats);
-    newFormat = NULL;
-    while (imageFormat && !newFormat)
-    {
-        if (!rwstrcmp(imageFormat->lcExtension, lcExtension))
-        {
-            newFormat = imageFormat;
-        }
-        else
-        {
-            imageFormat = imageFormat->nextFormat;
-        }
-    }
-
-    if (!newFormat)
-    {
-        newFormat = (rwImageFormat *)RwFreeListAlloc(RWIMAGEGLOBAL(imageFormatFreeList),
-                                                     rwID_IMAGEMODULE | rwMEMHINTDUR_EVENT);
-        if (!newFormat)
-        {
-            return FALSE;
-        }
-
-        memcpy(newFormat->lcExtension, lcExtension, sizeof(lcExtension));
-
-        newFormat->ucExtension[0] = '.';
-        rwstrncpy(&newFormat->ucExtension[1], extension, rwIMAGEFORMATEXTENSIONLENGTH - 2);
-        newFormat->ucExtension[rwIMAGEFORMATEXTENSIONLENGTH - 1] = '\0';
-        rwstrupr(newFormat->ucExtension);
-
-        newFormat->readImage = NULL;
-        newFormat->writeImage = NULL;
-
-        newFormat->nextFormat = RWIMAGEGLOBAL(imageFormats);
-        RWIMAGEGLOBAL(imageFormats) = newFormat;
-    }
-
-    if (imageRead)
-    {
-        newFormat->readImage = imageRead;
-    }
-
-    if (imageWrite)
-    {
-        newFormat->writeImage = imageWrite;
-    }
-
-    return TRUE;
-}
-
 RwImage *RwImageWrite(RwImage *image, const RwChar *imageName)
 {
     const RwChar *extender;
