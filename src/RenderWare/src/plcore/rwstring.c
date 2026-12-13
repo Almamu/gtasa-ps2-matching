@@ -34,49 +34,10 @@ extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length,
 /* the string readers' buffers: a streamed string is read and converted this many characters at a time */
 #define rwSTRINGSTREAMBUFFERLENGTH 64  /* real name unknown */
 
-typedef union RwPtrChar RwPtrChar;
-
-union RwPtrChar
-{
-    RwChar *ptrChar;
-    const RwChar *constptrChar;
-};
-
 extern const RwChar nullString[1];
-
-static int StrICmp(const RwChar *s1, const RwChar *s2)
-{
-    if (s1 && s2)
-    {
-        RwChar c1, c2;
-
-        do
-        {
-            c1 = *s1;
-            c2 = *s2;
-
-            if (c1 >= 'A' && c1 <= 'Z')
-            {
-                c1 = (RwChar)(c1 + ('a' - 'A'));
-            }
-
-            if (c2 >= 'A' && c2 <= 'Z')
-            {
-                c2 = (RwChar)(c2 + ('a' - 'A'));
-            }
-
-            if (c1 != c2)
-            {
-                return c1 - c2;
-            }
-
-            s1++;
-            s2++;
-        } while (c1 && c2);
-    }
-
-    return 0;
-}
+extern int StrICmp(const RwChar *s1, const RwChar *s2);
+extern RwChar *StrChr(const RwChar *s, int c);
+extern RwChar *StrRChr(const RwChar *s, int c);
 
 static RwChar *StrUpr(RwChar *s)
 {
@@ -116,53 +77,6 @@ static RwChar *StrLwr(RwChar *s)
     }
 
     return s;
-}
-
-static RwChar *StrChr(const RwChar *s, int c)
-{
-    RwPtrChar result;
-    const RwChar match = (RwChar)c;
-    RwChar ch;
-
-    result.ptrChar = NULL;
-
-    do
-    {
-        ch = *s;
-
-        if (ch == match)
-        {
-            result.constptrChar = s;
-            break;
-        }
-
-        s++;
-    } while (ch);
-
-    return result.ptrChar;
-}
-
-static RwChar *StrRChr(const RwChar *s, int c)
-{
-    RwPtrChar result;
-    const RwChar match = (RwChar)c;
-    RwChar ch;
-
-    result.ptrChar = NULL;
-
-    do
-    {
-        ch = *s;
-
-        if (ch == match)
-        {
-            result.constptrChar = s;
-        }
-
-        s++;
-    } while (ch);
-
-    return result.ptrChar;
 }
 
 RwBool _rwStringOpen(void)
