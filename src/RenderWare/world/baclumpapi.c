@@ -1,4 +1,5 @@
 #include "baclump.h"
+#include "../src/plcore/bamemory.h"
 #include "../src/plcore/batkreg.h"
 #include "../src/plcore/baresour.h"
 #include "../src/pipe/p2/pipelineglobals.h"
@@ -6,12 +7,20 @@
 #undef RpClumpSetCallBack
 #undef RpClumpGetCallBack
 
-enum { rpATOMICPRIVATEWORLDBOUNDDIRTY = 1 };
+enum
+{
+    rpATOMICPRIVATEWORLDBOUNDDIRTY = 1,
+    rwMEMHINTDUR_GLOBAL = 0x40000
+};
 
 extern RxPipeline *func_0036B7D8(RxPipeline *pipeline, void *data, RwBool heapReset);
 extern RwModuleInfo D_0066C390;
 extern RpWorld *RpAtomicGetWorld(const RpAtomic *atomic);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
+                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
+extern RwFreeList _rpAtomicFreeList, _rpClumpFreeList;
+extern RwFreeList *RwFreeListForAllUsed(RwFreeList *list, void (*callback)(void *, void *), void *data);
 extern void _rwObjectHasFrameReleaseFrame(void *object);
 extern void func_00390DF0(RpGeometry *geometry);
 extern RwPluginRegistry atomicTKList;
@@ -116,7 +125,7 @@ RwInt32 RpClumpGetNumCameras(RpClump *clump)
     return nNumCameras;
 }
 
-RpClump *RpClumpForAllAtomics(RpClump *clump, RpAtomicCallBack callback, void *pData)
+inline RpClump *RpClumpForAllAtomics(RpClump *clump, RpAtomicCallBack callback, void *pData)
 {
     RwLLLink *end, *cur, *next;
 
@@ -139,7 +148,7 @@ RpClump *RpClumpForAllAtomics(RpClump *clump, RpAtomicCallBack callback, void *p
     return clump;
 }
 
-RpClump *RpClumpForAllCameras(RpClump *clump, RwCameraCallBack callback, void *pData)
+inline RpClump *RpClumpForAllCameras(RpClump *clump, RwCameraCallBack callback, void *pData)
 {
     RwLLLink *end, *cur, *next;
 
@@ -162,7 +171,7 @@ RpClump *RpClumpForAllCameras(RpClump *clump, RwCameraCallBack callback, void *p
     return clump;
 }
 
-RpClump *RpClumpForAllLights(RpClump *clump, RpLightCallBack callback, void *pData)
+inline RpClump *RpClumpForAllLights(RpClump *clump, RpLightCallBack callback, void *pData)
 {
     RwLLLink *end, *cur, *next;
 
@@ -550,4 +559,110 @@ RwBool RpAtomicInstance(RpAtomic *atomic)
     geometry->flags = (geometry->flags & ~rpGEOMETRYNATIVEINSTANCE) | rpGEOMETRYNATIVE;
 
     return TRUE;
+}
+
+static RpLight *DestroyClumpLight(RpLight *light, void *data);
+static RwCamera *DestroyClumpCamera(RwCamera *camera, void *data);
+static RpAtomic *DestroyClumpAtomic(RpAtomic *atomic, void *pData);
+
+RwBool RpClumpDestroy(RpClump *clump)
+{
+    RwFrame *frame;
+
+    _rwPluginRegistryDeInitObject(&clumpTKList, clump);
+
+    RpClumpForAllAtomics(clump, DestroyClumpAtomic, NULL);
+    RpClumpForAllLights(clump, DestroyClumpLight, NULL);
+    RpClumpForAllCameras(clump, DestroyClumpCamera, NULL);
+
+    frame = RpClumpGetFrame(clump);
+    if (frame)
+    {
+        RwFrameDestroyHierarchy(frame);
+    }
+
+    RWSRCGLOBAL(memoryFree)(RWCLUMPGLOBAL(clumpFreeList), clump);
+
+    return TRUE;
+}
+
+static void ClumpTidyDestroyClump(void *object, void *data)
+{
+    RpClumpDestroy((RpClump *)object);
+}
+
+static void ClumpTidyDestroyAtomic(void *object, void *data)
+{
+    RpAtomicDestroy((RpAtomic *)object);
+}
+
+static RpLight *DestroyClumpLight(RpLight *light, void *data)
+{
+    const RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMCONSTLIGHT(light);
+
+    RpClumpRemoveLight(lightExt->clump, light);
+    RpLightDestroy(light);
+
+    return light;
+}
+
+static RwCamera *DestroyClumpCamera(RwCamera *camera, void *data)
+{
+    const RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCONSTCAMERA(camera);
+
+    RpClumpRemoveCamera(cameraExt->clump, camera);
+    RwCameraDestroy(camera);
+
+    return camera;
+}
+
+static RpAtomic *DestroyClumpAtomic(RpAtomic *atomic, void *pData)
+{
+    RpAtomicDestroy(atomic);
+
+    return atomic;
+}
+
+void *_rpClumpClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    RwFreeListForAllUsed(RWCLUMPGLOBAL(clumpFreeList), ClumpTidyDestroyClump, NULL);
+    RwFreeListForAllUsed(RWCLUMPGLOBAL(atomicFreeList), ClumpTidyDestroyAtomic, NULL);
+
+    RwFreeListDestroy(RWCLUMPGLOBAL(atomicFreeList));
+    RwFreeListDestroy(RWCLUMPGLOBAL(clumpFreeList));
+
+    RWCLUMPGLOBAL(atomicFreeList) = NULL;
+    RWCLUMPGLOBAL(clumpFreeList) = NULL;
+
+    D_0066C390.numInstances--;
+
+    return instance;
+}
+
+void *_rpClumpOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    D_0066C390.globalsOffset = offset;
+
+    RWCLUMPGLOBAL(atomicFreeList) =
+        func_00335D38(atomicTKList.sizeOfStruct, _rpAtomicFreeListBlockSize, 16,
+                      _rpAtomicFreeListPreallocBlocks, &_rpAtomicFreeList,
+                      rwMEMHINTDUR_GLOBAL | rwID_CLUMP);
+    if (RWCLUMPGLOBAL(atomicFreeList))
+    {
+        RWCLUMPGLOBAL(clumpFreeList) =
+            func_00335D38(clumpTKList.sizeOfStruct, _rpClumpFreeListBlockSize, 16,
+                          _rpClumpFreeListPreallocBlocks, &_rpClumpFreeList,
+                          rwMEMHINTDUR_GLOBAL | rwID_ATOMIC);
+        if (RWCLUMPGLOBAL(clumpFreeList))
+        {
+            D_0066C390.numInstances++;
+
+            return instance;
+        }
+
+        RwFreeListDestroy(RWCLUMPGLOBAL(atomicFreeList));
+        RWCLUMPGLOBAL(atomicFreeList) = NULL;
+    }
+
+    return NULL;
 }

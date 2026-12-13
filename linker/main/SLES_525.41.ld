@@ -62645,8 +62645,8 @@ SECTIONS
         build/asm/main/data/bss/D_0082A8C0.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A8D8.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A900.bss.s.o(.bss);
-        build/asm/main/data/bss/D_0082A928.bss.s.o(.bss);
-        build/asm/main/data/bss/D_0082A950.bss.s.o(.bss);
+        build/asm/main/data/bss/_rpAtomicFreeList.bss.s.o(.bss);
+        build/asm/main/data/bss/_rpClumpFreeList.bss.s.o(.bss);
         build/asm/main/data/bss/_rpLightFreeList.bss.s.o(.bss);
         build/asm/main/data/bss/_rpMaterialFreeList.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A9C8.bss.s.o(.bss);

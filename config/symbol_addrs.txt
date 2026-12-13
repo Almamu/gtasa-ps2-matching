@@ -70,6 +70,8 @@ RpAtomicValidatePlugins = 0x00379EA0; // type:func
 RpClumpValidatePlugins = 0x00379EA8; // type:func
 ClumpCallBack = 0x0037A358; // type:func
 AtomicSync = 0x00379FD0; // type:func
+_rpClumpOpen = 0x00378E70; // type:func
+_rpClumpClose = 0x00378F40; // type:func
 atomicTKList = 0x006011F0; // size:0x18
 clumpTKList = 0x00601208; // size:0x18
 _rpClumpCameraExtOffset = 0x00667B44; // type:s32
@@ -78,6 +80,8 @@ _rpAtomicFreeListBlockSize = 0x00667B4C; // type:s32
 _rpAtomicFreeListPreallocBlocks = 0x00667B50; // type:s32
 _rpClumpFreeListBlockSize = 0x00667B54; // type:s32
 _rpClumpFreeListPreallocBlocks = 0x00667B58; // type:s32
+_rpAtomicFreeList = 0x0082A928; // size:0x28
+_rpClumpFreeList = 0x0082A950; // size:0x28
 
 // RenderWare image and raster conversion API.
 RwRasterRead = 0x00342920; // type:func

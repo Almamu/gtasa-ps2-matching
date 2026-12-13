@@ -134,16 +134,6 @@ static RwUInt32 lastSeenExtraData;
    order its undefined names are asked for in, which sets the order LINK 7.0 pulls rwcore's members in (bapipe,
    baresour, batkreg, baerr, batkbin, babincam; #3752). The types are declared ahead of the TKLists, at libGTASA's
    decl_lines (110-140). */
-static void ClumpTidyDestroyClump(void *object, void *data)
-{
-    RpClumpDestroy((RpClump *)object);
-}
-
-static void ClumpTidyDestroyAtomic(void *object, void *data)
-{
-    RpAtomicDestroy((RpAtomic *)object);
-}
-
 RwStream *_rpReadAtomicRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
 {
     if (!RwStreamReadInt32(s, (RwInt32 *)&lastSeenRightsPluginId, sizeof(RwInt32)))
@@ -436,26 +426,6 @@ static rpGeometryList *GeometryListStreamRead(RwStream *stream, rpGeometryList *
     }
 }
 
-static RpLight *DestroyClumpLight(RpLight *light, void *data)
-{
-    const RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMCONSTLIGHT(light);
-
-    RpClumpRemoveLight(lightExt->clump, light);
-    RpLightDestroy(light);
-
-    return light;
-}
-
-static RwCamera *DestroyClumpCamera(RwCamera *camera, void *data)
-{
-    const RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCONSTCAMERA(camera);
-
-    RpClumpRemoveCamera(cameraExt->clump, camera);
-    RwCameraDestroy(camera);
-
-    return camera;
-}
-
 static RpLight *ClumpLightStreamWrite(RpLight *light, void *pData)
 {
     RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
@@ -506,13 +476,6 @@ static RwCamera *ClumpCameraAddSize(RwCamera *camera, void *pData)
     *size += RwCameraStreamGetSize(camera) + rwCHUNKHEADERSIZE;
 
     return camera;
-}
-
-static RpAtomic *DestroyClumpAtomic(RpAtomic *atomic, void *pData)
-{
-    RpAtomicDestroy(atomic);
-
-    return atomic;
 }
 
 static RpAtomic *ClumpAtomicAddSize(RpAtomic *atomic, void *pData)
@@ -802,63 +765,6 @@ const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic)
     return &atomic->worldBoundingSphere;
 }
 
-void *_rpClumpClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    RwFreeListForAllUsed(RWCLUMPGLOBAL(clumpFreeList), ClumpTidyDestroyClump, NULL);
-    RwFreeListForAllUsed(RWCLUMPGLOBAL(atomicFreeList), ClumpTidyDestroyAtomic, NULL);
-
-    RwFreeListDestroy(RWCLUMPGLOBAL(atomicFreeList));
-    RwFreeListDestroy(RWCLUMPGLOBAL(clumpFreeList));
-
-    RWCLUMPGLOBAL(atomicFreeList) = NULL;
-    RWCLUMPGLOBAL(clumpFreeList) = NULL;
-
-    clumpModule.numInstances--;
-
-    return instance;
-}
-
-/* The free lists and their parameters beside their setters, where libGTASA's DWARF declares them (decl_lines
-   1662-1694). rpworld.lib's baclump.obj lists initialised statics up front whatever their place, so it doesn't
-   place them */
-extern RwInt32 _rpAtomicFreeListBlockSize;
-extern RwInt32 _rpAtomicFreeListPreallocBlocks;
-static RwFreeList _rpAtomicFreeList;
-
-extern RwInt32 _rpClumpFreeListBlockSize;
-extern RwInt32 _rpClumpFreeListPreallocBlocks;
-static RwFreeList _rpClumpFreeList;
-
-void *_rpClumpOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    clumpModule.globalsOffset = offset;
-
-    RWCLUMPGLOBAL(atomicFreeList) =
-        RwFreeListCreateAndPreallocateSpace(atomicTKList.sizeOfStruct, _rpAtomicFreeListBlockSize, sizeof(RwUInt32),
-                                            _rpAtomicFreeListPreallocBlocks, &_rpAtomicFreeList,
-                                            rwMEMHINTDUR_GLOBAL | rwID_CLUMP);
-    if (!RWCLUMPGLOBAL(atomicFreeList))
-    {
-        return NULL;
-    }
-
-    RWCLUMPGLOBAL(clumpFreeList) =
-        RwFreeListCreateAndPreallocateSpace(clumpTKList.sizeOfStruct, _rpClumpFreeListBlockSize, sizeof(RwUInt32),
-                                            _rpClumpFreeListPreallocBlocks, &_rpClumpFreeList,
-                                            rwMEMHINTDUR_GLOBAL | rwID_ATOMIC);
-    if (RWCLUMPGLOBAL(clumpFreeList))
-    {
-        clumpModule.numInstances++;
-
-        return instance;
-    }
-
-    RwFreeListDestroy(RWCLUMPGLOBAL(atomicFreeList));
-    RWCLUMPGLOBAL(atomicFreeList) = NULL;
-
-    return NULL;
-}
-
 RpClump *RpClumpCreateSpace(const RwV3d *position, RwReal radius)
 {
     RpClump *clump;
@@ -1135,27 +1041,6 @@ RpClump *RpClumpCreate(void)
     _rwPluginRegistryInitObject(&clumpTKList, clump);
 
     return clump;
-}
-
-RwBool RpClumpDestroy(RpClump *clump)
-{
-    RwFrame *frame;
-
-    _rwPluginRegistryDeInitObject(&clumpTKList, clump);
-
-    RpClumpForAllAtomics(clump, DestroyClumpAtomic, NULL);
-    RpClumpForAllLights(clump, DestroyClumpLight, NULL);
-    RpClumpForAllCameras(clump, DestroyClumpCamera, NULL);
-
-    frame = RpClumpGetFrame(clump);
-    if (frame)
-    {
-        RwFrameDestroyHierarchy(frame);
-    }
-
-    RwFreeListFree(RWCLUMPGLOBAL(clumpFreeList), clump);
-
-    return TRUE;
 }
 
 RwUInt32 RpAtomicStreamGetSize(RpAtomic *atomic)
