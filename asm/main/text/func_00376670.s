@@ -198,7 +198,7 @@ glabel func_00376670
     /* 276AA8 00376928 030002A2 */  sb         $v0, 0x3($s0)
     /* 276AAC 0037692C 2D282002 */  daddu      $a1, $s1, $zero
     /* 276AB0 00376930 2D200002 */  daddu      $a0, $s0, $zero
-    /* 276AB4 00376934 F8260E0C */  jal        func_00389BE0
+    /* 276AB4 00376934 F8260E0C */  jal        _rpWorldRegisterWorld
     /* 276AB8 00376938 02001424 */   addiu     $s4, $zero, 0x2
     /* 276ABC 0037693C 080013AE */  sw         $s3, 0x8($s0)
     /* 276AC0 00376940 0C0014AE */  sw         $s4, 0xC($s0)
@@ -377,7 +377,7 @@ glabel func_00376670
     /* 276D48 00376BC8 2D300002 */   daddu     $a2, $s0, $zero
     /* 276D4C 00376BCC 09004014 */  bnez       $v0, .L00376BF4
     /* 276D50 00376BD0 9011858F */   lw        $a1, %gp_rel(D_0066C380)($gp)
-    /* 276D54 00376BD4 1C270E0C */  jal        func_00389C70
+    /* 276D54 00376BD4 1C270E0C */  jal        _rpWorldUnregisterWorld
     /* 276D58 00376BD8 2D200002 */   daddu     $a0, $s0, $zero
     /* 276D5C 00376BDC B050C327 */  addiu      $v1, $fp, %lo(ourGlobals)
     /* 276D60 00376BE0 3801628C */  lw         $v0, 0x138($v1)
