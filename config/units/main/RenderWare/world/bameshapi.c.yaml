@@ -5,6 +5,7 @@ matched:
 - _rpBuildMeshAddTriangle
 - _rpBuildMeshCreate
 - _rpBuildMeshDestroy
+- _rpMeshClose
 - _rpMeshDestroy
 - _rpMeshGetNextSerialNumber
 - _rpMeshHeaderCreate
