@@ -3930,7 +3930,6 @@ RpGeometryDestroy = 0x0037C9F0; // type:func
 RpGeometryAddRef = 0x0037CAB0; // type:func
 RpGeometryRegisterPlugin = 0x0037CAC8; // type:func
 RpGeometryRegisterPluginStream = 0x0037CB10; // type:func
-func_0037D0E8 = 0x0037D0E8; // type:func
 RpLightCreate = 0x0037D170; // type:func
 RpLightDestroy = 0x0037D258; // type:func
 RpLightSetRadius = 0x0037D2B8; // type:func

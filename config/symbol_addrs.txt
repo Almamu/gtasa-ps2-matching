@@ -1055,6 +1055,7 @@ vectorModule = 0x0066C238; // type:s32
 
 // RenderWare light module.
 _rpLightOpen = 0x0037D068; // type:func
+_rpLightClose = 0x0037D0E8; // type:func
 RpLightSetFreeListCreateParams = 0x0037D160; // type:func
 RpLightSetConeAngle = 0x0037D358; // type:func
 RpLightStreamGetSize = 0x0037D3B0; // type:func
