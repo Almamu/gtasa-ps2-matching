@@ -161,7 +161,7 @@ glabel func_00388BD0
   .L00388DE0:
     /* 288F60 00388DE0 05008050 */  beql       $a0, $zero, .L00388DF8
     /* 288F64 00388DE4 3801628E */   lw        $v0, 0x138($s3)
-    /* 288F68 00388DE8 B6FE0D0C */  jal        func_0037FAD8
+    /* 288F68 00388DE8 B6FE0D0C */  jal        _rpMeshDestroy
     /* 288F6C 00388DEC 00000000 */   nop
     /* 288F70 00388DF0 780040AE */  sw         $zero, 0x78($s2)
     /* 288F74 00388DF4 3801628E */  lw         $v0, 0x138($s3)

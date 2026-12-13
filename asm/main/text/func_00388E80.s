@@ -51,7 +51,7 @@ glabel RpWorldDestroy
     /* 289088 00388F08 7800048E */  lw         $a0, 0x78($s0)
     /* 28908C 00388F0C 05008050 */  beql       $a0, $zero, .L00388F24
     /* 289090 00388F10 0000308E */   lw        $s0, 0x0($s1)
-    /* 289094 00388F14 B6FE0D0C */  jal        func_0037FAD8
+    /* 289094 00388F14 B6FE0D0C */  jal        _rpMeshDestroy
     /* 289098 00388F18 00000000 */   nop
     /* 28909C 00388F1C 780000AE */  sw         $zero, 0x78($s0)
     /* 2890A0 00388F20 0000308E */  lw         $s0, 0x0($s1)
@@ -118,7 +118,7 @@ glabel RpWorldDestroy
     /* 289170 00388FF0 7800248E */  lw         $a0, 0x78($s1)
     /* 289174 00388FF4 1E008050 */  beql       $a0, $zero, .L00389070
     /* 289178 00388FF8 A812C426 */   addiu     $a0, $s6, %lo(worldTKList)
-    /* 28917C 00388FFC B6FE0D0C */  jal        func_0037FAD8
+    /* 28917C 00388FFC B6FE0D0C */  jal        _rpMeshDestroy
     /* 289180 00389000 00000000 */   nop
     /* 289184 00389004 19000010 */  b          .L0038906C
     /* 289188 00389008 780020AE */   sw        $zero, 0x78($s1)

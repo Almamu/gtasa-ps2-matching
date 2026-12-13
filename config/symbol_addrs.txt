@@ -1287,3 +1287,6 @@ PluginDefaultCopy = 0x00338F00; // type:func
 
 // Sky device API table getter used by RwEngineOpen.
 _rwDeviceGetHandle = 0x0035AB30; // type:func
+_rpBuildMeshCreate = 0x0037F970; // type:func
+_rpBuildMeshDestroy = 0x0037FA78; // type:func
+_rpMeshDestroy = 0x0037FAD8; // type:func

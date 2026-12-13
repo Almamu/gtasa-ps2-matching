@@ -4,7 +4,7 @@
 
 #include "../src/plcore/batkreg.h"
 
-extern void func_0037FAD8(RpMeshHeader *mesh);
+extern RwBool _rpMeshDestroy(RpMeshHeader *mesh);
 typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *header, void *data);
 extern RpMeshHeader *func_0037FC98(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
 
@@ -111,7 +111,7 @@ RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode)
     {
         if (geometry->mesh)
         {
-            func_0037FAD8(geometry->mesh);
+            _rpMeshDestroy(geometry->mesh);
             geometry->mesh = NULL;
         }
     }
