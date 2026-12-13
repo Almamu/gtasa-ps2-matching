@@ -1,6 +1,6 @@
 src: src/RenderWare/src/baimageapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -funroll-loops
+flags: -O2 -funroll-loops -fstrict-aliasing
 matched:
 - RwImageCopy
 - RwImageCreate
@@ -19,5 +19,7 @@ matched:
 - RwRGBAGammaCorrect
 - RwRGBASetFromPixel
 - RwRGBAToPixel
+- _rwImageClose
+- _rwImageOpen
 constants:
   RwImageSetGamma+0x64: 0x0066320C

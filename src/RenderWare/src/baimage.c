@@ -37,19 +37,13 @@ extern RwPluginRegistry imageTKList;
 
 extern RwInt32 _rwImageFreeListBlockSize;
 extern RwInt32 _rwImageFreeListPreallocBlocks;
-static RwFreeList _rwImageFreeList;
 
 /* _rwImageFormatFreeListBlockSize isn't in Android, which drops the block size: its name and value are the SDK's
    baimage.obj's (and the asm's) */
 extern RwInt32 _rwImageFormatFreeListBlockSize;
 extern RwInt32 _rwImageFormatFreeListPreallocBlocks;
-static RwFreeList _rwImageFormatFreeList;
 
 extern RwModuleInfo imageModule;
-
-/* the image path's and scratch memory's first sizes (both grow as needed) */
-#define rwIMAGEPATHINITIALSIZE 256  /* real name unknown */
-#define rwIMAGESCRATCHINITIALSIZE 256  /* real name unknown */
 
 /* the room RwImageRead's path search leaves past a file's name (RwImageFindFileType's leaves room for an extension) */
 #define rwIMAGEREADPATHEXTRABYTES 5  /* real name unknown */
@@ -70,107 +64,6 @@ static RwUInt8 *ImageGetScratchMem(RwInt32 size);
 static RwChar *ImageDetermineExtender(RwChar *pathname, void *data);
 
 static RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource);
-
-/* Original bug, as in Android: the image formats' free list takes the images' block size */
-void *_rwImageOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    imageModule.globalsOffset = offset;
-
-    RWIMAGEGLOBAL(imageFreeList) = RwFreeListCreateAndPreallocateSpace(
-        imageTKList.sizeOfStruct, _rwImageFreeListBlockSize, sizeof(RwUInt32), _rwImageFreeListPreallocBlocks,
-        &_rwImageFreeList, rwID_IMAGE | rwMEMHINTDUR_GLOBAL);
-    if (!RWIMAGEGLOBAL(imageFreeList))
-    {
-        return NULL;
-    }
-
-    RWIMAGEGLOBAL(imageFormatFreeList) = RwFreeListCreateAndPreallocateSpace(
-        sizeof(rwImageFormat), _rwImageFreeListBlockSize, sizeof(RwUInt32), _rwImageFormatFreeListPreallocBlocks,
-        &_rwImageFormatFreeList, rwID_IMAGEMODULE | rwMEMHINTDUR_GLOBAL);
-    if (!RWIMAGEGLOBAL(imageFormatFreeList))
-    {
-        RwFreeListDestroy(RWIMAGEGLOBAL(imageFreeList));
-        RWIMAGEGLOBAL(imageFreeList) = NULL;
-        return NULL;
-    }
-
-    RWIMAGEGLOBAL(imagePathSize) = rwIMAGEPATHINITIALSIZE;
-    RWIMAGEGLOBAL(imagePath) = (RwChar *)RwMalloc(RWIMAGEGLOBAL(imagePathSize),
-                                                  rwID_IMAGEMODULE | rwMEMHINTDUR_GLOBAL | rwMEMHINTFLAG_RESIZABLE);
-    if (!RWIMAGEGLOBAL(imagePath))
-    {
-        RwFreeListDestroy(RWIMAGEGLOBAL(imageFormatFreeList));
-        RWIMAGEGLOBAL(imageFormatFreeList) = NULL;
-        RwFreeListDestroy(RWIMAGEGLOBAL(imageFreeList));
-        RWIMAGEGLOBAL(imageFreeList) = NULL;
-        return NULL;
-    }
-
-    RWIMAGEGLOBAL(imagePath)[0] = '\0';
-
-    imageModule.numInstances++;
-
-    RwImageSetGamma((RwReal)1);
-
-    RWIMAGEGLOBAL(imageFormats) = NULL;
-
-    RWIMAGEGLOBAL(scratchMemSize) = rwIMAGESCRATCHINITIALSIZE;
-    RWIMAGEGLOBAL(scratchMem) = (RwUInt8 *)RwMalloc(RWIMAGEGLOBAL(scratchMemSize),
-                                                    rwID_IMAGE | rwMEMHINTDUR_GLOBAL | rwMEMHINTFLAG_RESIZABLE);
-    if (!RWIMAGEGLOBAL(scratchMem))
-    {
-        RwFree(RWIMAGEGLOBAL(imagePath));
-        RWIMAGEGLOBAL(imagePath) = NULL;
-        RWIMAGEGLOBAL(imagePathSize) = 0;
-        RwFreeListDestroy(RWIMAGEGLOBAL(imageFormatFreeList));
-        RWIMAGEGLOBAL(imageFormatFreeList) = NULL;
-        RwFreeListDestroy(RWIMAGEGLOBAL(imageFreeList));
-        RWIMAGEGLOBAL(imageFreeList) = NULL;
-        return NULL;
-    }
-
-    return instance;
-}
-void *_rwImageClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (RWIMAGEGLOBAL(scratchMem))
-    {
-        RwFree(RWIMAGEGLOBAL(scratchMem));
-        RWIMAGEGLOBAL(scratchMem) = NULL;
-        RWIMAGEGLOBAL(scratchMemSize) = 0;
-    }
-
-    if (RWIMAGEGLOBAL(imagePath))
-    {
-        RwFree(RWIMAGEGLOBAL(imagePath));
-        RWIMAGEGLOBAL(imagePath) = NULL;
-        RWIMAGEGLOBAL(imagePathSize) = 0;
-    }
-
-    while (RWIMAGEGLOBAL(imageFormats))
-    {
-        rwImageFormat *formatToDestroy = RWIMAGEGLOBAL(imageFormats);
-
-        RWIMAGEGLOBAL(imageFormats) = formatToDestroy->nextFormat;
-        RwFreeListFree(RWIMAGEGLOBAL(imageFormatFreeList), formatToDestroy);
-    }
-
-    if (RWIMAGEGLOBAL(imageFormatFreeList))
-    {
-        RwFreeListDestroy(RWIMAGEGLOBAL(imageFormatFreeList));
-        RWIMAGEGLOBAL(imageFormatFreeList) = NULL;
-    }
-
-    if (RWIMAGEGLOBAL(imageFreeList))
-    {
-        RwFreeListDestroy(RWIMAGEGLOBAL(imageFreeList));
-        RWIMAGEGLOBAL(imageFreeList) = NULL;
-    }
-
-    imageModule.numInstances--;
-
-    return instance;
-}
 
 void _rwImageGammaUnCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls)
 {
