@@ -12,22 +12,9 @@
 #include "../Vehicles/handlingMgr.h"
 #include "../Control/replay.h"
 
-// LittleTest
-#include "../Core/Pad.h"
-
 CActiveSkidmark CSkidmarks::aSkidmarks[NUM_SKIDMARKS];
 
-RwRGBA SKID_COLOR_DEFAULT = {0, 0, 0, 255};
-RwRGBA SKID_COLOR_SAND = {69, 69, 61, 255};
-RwRGBA SKID_COLOR_MUD = {45, 31, 4, 255};
-RwRGBA SKID_COLOR_BLOOD = {32, 0, 0, 255};
-
-// The numbers left bare in this file (#4452) are Android's literals too: the two vertices a point (Point * 2, the
-// index list's C * 2 + k), the colours' 255 and 128, the day and night lighting's 0.6 and 0.4, and the 1000 ms
-// back that makes a new skidmark store its next point at once
-
 static RwTexture *gpSkidTex;
-static RwImVertexIndex SkidmarkIndexList[NUM_SKIDMARK_POINTS * SKIDMARK_INDICES_PER_POINT];
 
 void CSkidmarks::Init()
 {
@@ -114,8 +101,64 @@ void CSkidmarks::Update()
 // member read its member's column, so `aSkidmarks[C].Type` would be at 26 or 27; aud62). With that form the loop's
 // NumPoints read ties the outer pointer's two best candidates, RemoveTime and NumPoints, and the pointer sits at +340
 // instead of +332 (35 bytes) (unr2, 2026-11-25).
+extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
+
+// Draw the two triangles for this segment and return the next point index.
+static inline int32 RenderSkidmarkSegment(CActiveSkidmark *pSkidmark, int32 Point, int16 Brightness,
+                                          int16 NextBrightness, RwRGBA *colors)
+{
+    int32 nextPoint = Point + 1;
+    RwV3d positions[3];
+    RwTexCoords texCoords[3];
+    positions[0].x = pSkidmark->aPoints[Point].x + pSkidmark->SidesX[Point];
+    positions[0].y = pSkidmark->aPoints[Point].y + pSkidmark->SidesY[Point];
+    positions[0].z = pSkidmark->aPoints[Point].z + SKIDMARK_HEIGHT_ABOVE_GROUND;
+    texCoords[0].u = 0.0f;
+    texCoords[0].v = Point * SKIDMARK_V_PER_POINT;
+    colors[0].alpha = Brightness;
+
+    positions[1].x = pSkidmark->aPoints[nextPoint].x + pSkidmark->SidesX[nextPoint];
+    positions[1].y = pSkidmark->aPoints[nextPoint].y + pSkidmark->SidesY[nextPoint];
+    positions[1].z = pSkidmark->aPoints[nextPoint].z + SKIDMARK_HEIGHT_ABOVE_GROUND;
+    texCoords[1].u = 0.0f;
+    texCoords[1].v = nextPoint * SKIDMARK_V_PER_POINT;
+    colors[1].alpha = NextBrightness;
+
+    positions[2].x = pSkidmark->aPoints[Point].x - pSkidmark->SidesX[Point];
+    positions[2].y = pSkidmark->aPoints[Point].y - pSkidmark->SidesY[Point];
+    positions[2].z = pSkidmark->aPoints[Point].z + SKIDMARK_HEIGHT_ABOVE_GROUND;
+    texCoords[2].u = 1.0f;
+    texCoords[2].v = Point * SKIDMARK_V_PER_POINT;
+    colors[2].alpha = Brightness;
+    AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, false);
+
+    positions[0].x = pSkidmark->aPoints[Point].x - pSkidmark->SidesX[Point];
+    positions[0].y = pSkidmark->aPoints[Point].y - pSkidmark->SidesY[Point];
+    positions[0].z = pSkidmark->aPoints[Point].z + SKIDMARK_HEIGHT_ABOVE_GROUND;
+    texCoords[0].u = 1.0f;
+    texCoords[0].v = Point * SKIDMARK_V_PER_POINT;
+    colors[0].alpha = Brightness;
+
+    positions[1].x = pSkidmark->aPoints[nextPoint].x + pSkidmark->SidesX[nextPoint];
+    positions[1].y = pSkidmark->aPoints[nextPoint].y + pSkidmark->SidesY[nextPoint];
+    positions[1].z = pSkidmark->aPoints[nextPoint].z + SKIDMARK_HEIGHT_ABOVE_GROUND;
+    texCoords[1].u = 0.0f;
+    texCoords[1].v = nextPoint * SKIDMARK_V_PER_POINT;
+    colors[1].alpha = NextBrightness;
+
+    positions[2].x = pSkidmark->aPoints[nextPoint].x - pSkidmark->SidesX[nextPoint];
+    positions[2].y = pSkidmark->aPoints[nextPoint].y - pSkidmark->SidesY[nextPoint];
+    positions[2].z = pSkidmark->aPoints[nextPoint].z + SKIDMARK_HEIGHT_ABOVE_GROUND;
+    texCoords[2].u = 1.0f;
+    texCoords[2].v = nextPoint * SKIDMARK_V_PER_POINT;
+    colors[2].alpha = NextBrightness;
+    AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, false);
+    return Point + 1;
+}
+
 void CSkidmarks::Render()
 {
+    InitPS2SpriteBuffer();
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
@@ -130,26 +173,35 @@ void CSkidmarks::Render()
 
         if (pSkidmark->Status != CActiveSkidmark::EMPTY && pSkidmark->NumPoints >= 1)
         {
-            // Accepted as the original's: RV, PC's own code excludes mobile's form
-            // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3489).
-            // libGTASA's DWARF declares skidColor as a CRGBA (451, as Android's
-            // CRGBA skidColor(0, 0, 0, 255)); with that form cl calls PC's out-of-line CRGBA::CRGBA and differs (475 bytes)
+            // The PS2 stores separate colour constants for each surface type (0x002D0278).
             RwRGBA skidColor = {0, 0, 0, 255};
 
             switch (pSkidmark->Type)
             {
             case SKIDMARKTYPE_BLOODY:
-                skidColor = SKID_COLOR_BLOOD;
+            {
+                RwRGBA bloodColor = {32, 0, 0, 255};
+                skidColor = bloodColor;
                 break;
+            }
             case SKIDMARKTYPE_MUDDY:
-                skidColor = SKID_COLOR_MUD;
+            {
+                RwRGBA mudColor = {45, 31, 4, 255};
+                skidColor = mudColor;
                 break;
+            }
             case SKIDMARKTYPE_SANDY:
-                skidColor = SKID_COLOR_SAND;
+            {
+                RwRGBA sandColor = {69, 69, 61, 255};
+                skidColor = sandColor;
                 break;
+            }
             case SKIDMARKTYPE_DEFAULT:
-                skidColor = SKID_COLOR_DEFAULT;
+            {
+                RwRGBA defaultColor = {0, 0, 0, 255};
+                skidColor = defaultColor;
                 break;
+            }
             }
 
             float dayNightLightingMult = 1.0f - cbrGetDayNightBalanceParam();
@@ -157,9 +209,12 @@ void CSkidmarks::Render()
 
             float colMult = dayNightLightingMult;
 
-            skidColor.red = skidColor.red * colMult;
-            skidColor.green = skidColor.green * colMult;
-            skidColor.blue = skidColor.blue * colMult;
+            skidColor.red = colMult * skidColor.red;
+            skidColor.green = colMult * skidColor.green;
+            skidColor.blue = colMult * skidColor.blue;
+
+            RwRGBA colors[3];
+            colors[0] = colors[1] = colors[2] = skidColor;
 
             int16 OverAllI;
 
@@ -176,51 +231,24 @@ void CSkidmarks::Render()
 
             const int32 numPoints = pSkidmark->NumPoints;
 
-            for (int32 Point = 0; Point <= numPoints; Point++)
+            for (int32 Point = 0; Point < numPoints;)
             {
                 int16 Brightness = 128;
-
-                // The member, not numPoints: libGTASA's columns put this test's `||` at 501:20 and its `&&` at
-                // 501:54, so the operand after `Point == ` is 20 characters long, `pSkidmark->NumPoints`
-                if (Point == 0 || (Point == pSkidmark->NumPoints && pSkidmark->Status == CActiveSkidmark::INACTIVE))
+                int16 NextBrightness = 128;
+                if (Point == 0)
                     Brightness = 0;
+                if (Point == numPoints - 1 && pSkidmark->Status == CActiveSkidmark::INACTIVE)
+                    NextBrightness = 0;
 
                 Brightness = (Brightness * OverAllI) >> 8;
+                NextBrightness = (NextBrightness * OverAllI) >> 8;
 
-                RwIm3DVertex *vert = &TempVertexBuffer->m_3d[Point * 2];
-
-                RwIm3DVertexSetRGBA(vert, skidColor.red, skidColor.green, skidColor.blue, Brightness);
-                RwIm3DVertexSetPos(vert, pSkidmark->aPoints[Point].x + pSkidmark->SidesX[Point],
-                                   pSkidmark->aPoints[Point].y + pSkidmark->SidesY[Point],
-                                   pSkidmark->aPoints[Point].z + SKIDMARK_HEIGHT_ABOVE_GROUND);
-                RwIm3DVertexSetU(vert, 0.0f);
-                RwIm3DVertexSetV(vert, Point * SKIDMARK_V_PER_POINT);
-
-                // The DWARF's one `vert` moves on to the second vertex: libGTASA's rows for its setters (515,
-                // 516-518, 519, 520) are laid out as the first vertex's (507, 508-510, 511, 512), which Android's
-                // `&TempVertexBuffer->m_3d[Point * 2 + 1]` arguments don't fit, and 513-514 leave a row-less line for
-                // this assignment. It computes the second address before the second SetPos reads aPoints, which gives
-                // the original's latch steps (SidesX, vertex, aPoints).
-                vert = &TempVertexBuffer->m_3d[Point * 2 + 1];
-                RwIm3DVertexSetRGBA(vert, skidColor.red, skidColor.green, skidColor.blue, Brightness);
-                RwIm3DVertexSetPos(vert, pSkidmark->aPoints[Point].x - pSkidmark->SidesX[Point],
-                                   pSkidmark->aPoints[Point].y - pSkidmark->SidesY[Point],
-                                   pSkidmark->aPoints[Point].z + SKIDMARK_HEIGHT_ABOVE_GROUND);
-                RwIm3DVertexSetU(vert, 1.0f);
-                RwIm3DVertexSetV(vert, Point * SKIDMARK_V_PER_POINT);
-            }
-
-            LittleTest();
-
-            if (RwIm3DTransform(TempVertexBuffer->m_3d, pSkidmark->NumPoints * 2 + 2, NULL, rwIM3D_VERTEXUV))
-            {
-                RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, SkidmarkIndexList,
-                                             pSkidmark->NumPoints * SKIDMARK_INDICES_PER_POINT);
-                RwIm3DEnd();
+                Point = RenderSkidmarkSegment(pSkidmark, Point, Brightness, NextBrightness, colors);
             }
         }
     }
 
+    FlushPS2SpriteBuffer();
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
