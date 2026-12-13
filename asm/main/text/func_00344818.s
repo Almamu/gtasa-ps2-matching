@@ -55,7 +55,7 @@ glabel func_00344818
     /* 244A40 003448C0 0002A427 */   addiu     $a0, $sp, 0x200
     /* 244A44 003448C4 FF00A0A3 */  sb         $zero, 0xFF($sp)
   .L003448C8:
-    /* 244A48 003448C8 5C090D0C */  jal        func_00342570
+    /* 244A48 003448C8 5C090D0C */  jal        RwImageFindFileType
     /* 244A4C 003448CC 2D200002 */   daddu     $a0, $s0, $zero
     /* 244A50 003448D0 2D284000 */  daddu      $a1, $v0, $zero
     /* 244A54 003448D4 0500A050 */  beql       $a1, $zero, .L003448EC
@@ -93,7 +93,7 @@ glabel func_00344818
     /* 244AD0 00344950 1002A427 */   addiu     $a0, $sp, 0x210
     /* 244AD4 00344954 FF01A0A3 */  sb         $zero, 0x1FF($sp)
   .L00344958:
-    /* 244AD8 00344958 5C090D0C */  jal        func_00342570
+    /* 244AD8 00344958 5C090D0C */  jal        RwImageFindFileType
     /* 244ADC 0034495C 2D202002 */   daddu     $a0, $s1, $zero
     /* 244AE0 00344960 2D284000 */  daddu      $a1, $v0, $zero
     /* 244AE4 00344964 0500A050 */  beql       $a1, $zero, .L0034497C

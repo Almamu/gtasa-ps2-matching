@@ -3730,6 +3730,7 @@ RwFrameRegisterPlugin = 0x0033FD00; // type:func
 _rwFrameCloneAndLinkClones = 0x0033FD78; // type:func
 _rwImageOpen = 0x00340040; // type:func
 _rwImageClose = 0x003401E0; // type:func
+func_00340CC0 = 0x00340CC0; // type:func
 _rwRasterOpen = 0x00342DA8; // type:func
 RwRasterCreate = 0x00342E90; // type:func
 RwRasterDestroy = 0x00342F90; // type:func
