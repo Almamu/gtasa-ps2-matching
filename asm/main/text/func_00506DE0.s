@@ -182,7 +182,7 @@ glabel func_00506DE0
     /* 4071D0 00507050 2D280000 */   daddu     $a1, $zero, $zero
     /* 4071D4 00507054 0000248E */  lw         $a0, 0x0($s1)
     /* 4071D8 00507058 DC01A527 */  addiu      $a1, $sp, 0x1DC
-    /* 4071DC 0050705C F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
+    /* 4071DC 0050705C F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiT1
     /* 4071E0 00507060 D801A627 */   addiu     $a2, $sp, 0x1D8
     /* 4071E4 00507064 DC01A39F */  lwu        $v1, 0x1DC($sp)
     /* 4071E8 00507068 D801A29F */  lwu        $v0, 0x1D8($sp)
@@ -264,7 +264,7 @@ glabel func_00506DE0
     /* 40730C 0050718C 01000524 */   addiu     $a1, $zero, 0x1
     /* 407310 00507190 0000048E */  lw         $a0, 0x0($s0)
     /* 407314 00507194 DC01A527 */  addiu      $a1, $sp, 0x1DC
-    /* 407318 00507198 F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
+    /* 407318 00507198 F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiT1
     /* 40731C 0050719C D801A627 */   addiu     $a2, $sp, 0x1D8
     /* 407320 005071A0 DC01A39F */  lwu        $v1, 0x1DC($sp)
     /* 407324 005071A4 D801A29F */  lwu        $v0, 0x1D8($sp)
@@ -295,7 +295,7 @@ glabel func_00506DE0
     /* 407380 00507200 01000524 */   addiu     $a1, $zero, 0x1
     /* 407384 00507204 0000A48E */  lw         $a0, 0x0($s5)
     /* 407388 00507208 DC01A527 */  addiu      $a1, $sp, 0x1DC
-    /* 40738C 0050720C F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiPUi
+    /* 40738C 0050720C F8A50D0C */  jal        GetRasterTex0__FP8RwRasterPUiT1
     /* 407390 00507210 D801A627 */   addiu     $a2, $sp, 0x1D8
     /* 407394 00507214 DC01A39F */  lwu        $v1, 0x1DC($sp)
     /* 407398 00507218 D801A29F */  lwu        $v0, 0x1D8($sp)
