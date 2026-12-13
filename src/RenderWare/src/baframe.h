@@ -1,4 +1,5 @@
-#pragma once
+#ifndef RW_BAFRAME_H
+#define RW_BAFRAME_H
 
 #include <rwcore.h>
 
@@ -10,6 +11,17 @@ struct rwFrameGlobals
 {
     RwFreeList *frames;
 };
+
+enum
+{
+    rwFRAMEPRIVATEHIERARCHYSYNCLTM = 1,
+    rwFRAMEPRIVATEHIERARCHYSYNCOBJ = 2,
+    rwFRAMEPRIVATESUBTREESYNCLTM = 4,
+    rwFRAMEPRIVATESUBTREESYNCOBJ = 8,
+    rwFRAMEPRIVATESTATIC = 16
+};
+
+void _rwFrameSyncHierarchyLTM(RwFrame *frame);
 
 /* RenderWare's (macros) */
 #define RwFrameGetRootMacro(_f) ((_f)->root)
@@ -32,3 +44,5 @@ void *_rwFrameOpen(void *instance, RwInt32 offset, RwInt32 size);
 void *_rwFrameClose(void *instance, RwInt32 offset, RwInt32 size);
 void _rwFrameInternalDeInit(RwFrame *frame);
 RwInt32 _rwFrameSetStaticPluginsSize(RwInt32 size);
+
+#endif /* RW_BAFRAME_H */

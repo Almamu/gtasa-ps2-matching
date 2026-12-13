@@ -1,0 +1,10 @@
+src: src/RenderWare/src/basync.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rwFrameSyncDirty
+- _rwFrameSyncHierarchyLTM
+constants:
+  FrameSyncHierarchy: 0x00343FA0
+  FrameSyncHierarchyLTMRecurse: 0x00344400
+  FrameSyncHierarchyRecurse: 0x003442B0
+  FrameSyncHierarchyRecurseNoLTM: 0x00344378

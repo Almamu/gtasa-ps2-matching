@@ -1,11 +1,31 @@
-#include <rwcore.h>
+#include "baframe.h"
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/basync.c#1 $";
 
+/* Android's line table and the PC object confirm the empty-list check before dispatching the sync callback. */
+static inline void FrameSyncObjects(RwFrame *frame)
+{
+    if (!rwLinkListEmpty(&frame->objectList))
+    {
+        RwLLLink *current, *end;
+
+        current = rwLinkListGetFirstLLLink(&frame->objectList);
+        end = rwLinkListGetTerminator(&frame->objectList);
+        while (current != end)
+        {
+            RwObjectHasFrame *object;
+
+            object = rwLLLinkGetData(current, RwObjectHasFrame, lFrame);
+            object->sync(object);
+            current = rwLLLinkGetNext(current);
+        }
+    }
+}
+
 /* Updates a dirty root's descendants: a frame's LTM is rebuilt from its parent's when it or an ancestor is marked
  * (the flags accumulate down the hierarchy), and its objects are synced */
-static void FrameSyncHierarchyRecurse(RwFrame *frame, RwInt32 flags)
+static inline void FrameSyncHierarchyRecurse(RwFrame *frame, RwInt32 flags)
 {
     while (frame)
     {
@@ -16,19 +36,7 @@ static void FrameSyncHierarchyRecurse(RwFrame *frame, RwInt32 flags)
             RwMatrixMultiply(&frame->ltm, &frame->modelling, &RwFrameGetParent(frame)->ltm);
         }
 
-        {
-            RwLLLink *current, *end;
-
-            current = rwLinkListGetFirstLLLink(&frame->objectList);
-            end = rwLinkListGetTerminator(&frame->objectList);
-            while (current != end)
-            {
-                RwObjectHasFrame *object = rwLLLinkGetData(current, RwObjectHasFrame, lFrame);
-
-                object->sync(object);
-                current = rwLLLinkGetNext(current);
-            }
-        }
+        FrameSyncObjects(frame);
 
         rwObjectSetPrivateFlags(frame, rwObjectGetPrivateFlags(frame) &
                                            ~(rwFRAMEPRIVATESUBTREESYNCLTM | rwFRAMEPRIVATESUBTREESYNCOBJ));
@@ -39,32 +47,11 @@ static void FrameSyncHierarchyRecurse(RwFrame *frame, RwInt32 flags)
     }
 }
 
-/* (rwline, 2026-11-14) Matches. libGTASA's line table (the same SDK code built as C++, with DWARF) settled it:
-   the first link's load and its compare sit on one row at the column of a macro inside an `if (` (two lines above the
-   locals' declarations), the object loop's body is one level deeper than the `while` that holds it, and the callback's
-   load and call share one column (a macro: rwObjectHasFrameSync). With the list tested by rwLinkListEmpty round the
-   loop, VC6 gives rwcore.lib's basync.obj byte for byte (frame in ebp, the end in edi): the extra test is the weight
-   the notes below were missing. The Android rows were reproduced exactly by compiling this form with Android's own
-   clang (r15c). */
-static void FrameSyncHierarchyRecurseNoLTM(RwFrame *frame)
+static inline void FrameSyncHierarchyRecurseNoLTM(RwFrame *frame)
 {
     while (frame)
     {
-        if (!rwLinkListEmpty(&frame->objectList))
-        {
-            RwLLLink *current, *end;
-
-            current = rwLinkListGetFirstLLLink(&frame->objectList);
-            end = rwLinkListGetTerminator(&frame->objectList);
-            while (current != end)
-            {
-                RwObjectHasFrame *object;
-
-                object = rwLLLinkGetData(current, RwObjectHasFrame, lFrame);
-                rwObjectHasFrameSync(object);
-                current = rwLLLinkGetNext(current);
-            }
-        }
+        FrameSyncObjects(frame);
 
         rwObjectSetPrivateFlags(frame, rwObjectGetPrivateFlags(frame) & ~rwFRAMEPRIVATESUBTREESYNCOBJ);
 
@@ -74,7 +61,7 @@ static void FrameSyncHierarchyRecurseNoLTM(RwFrame *frame)
     }
 }
 
-/* inlined into _rwFrameSyncDirty, with no address of its own */
+/* Synchronize a dirty hierarchy from its root. */
 static void FrameSyncHierarchy(RwFrame *frame)
 {
     RwInt32 oldFlags = rwObjectGetPrivateFlags(frame);
@@ -86,37 +73,13 @@ static void FrameSyncHierarchy(RwFrame *frame)
             RwMatrixCopy(&frame->ltm, &frame->modelling);
         }
 
-        {
-            RwLLLink *current, *end;
-
-            current = rwLinkListGetFirstLLLink(&frame->objectList);
-            end = rwLinkListGetTerminator(&frame->objectList);
-            while (current != end)
-            {
-                RwObjectHasFrame *object = rwLLLinkGetData(current, RwObjectHasFrame, lFrame);
-
-                object->sync(object);
-                current = rwLLLinkGetNext(current);
-            }
-        }
+        FrameSyncObjects(frame);
 
         FrameSyncHierarchyRecurse(frame->child, oldFlags & rwFRAMEPRIVATESUBTREESYNCLTM);
     }
     else
     {
-        {
-            RwLLLink *current, *end;
-
-            current = rwLinkListGetFirstLLLink(&frame->objectList);
-            end = rwLinkListGetTerminator(&frame->objectList);
-            while (current != end)
-            {
-                RwObjectHasFrame *object = rwLLLinkGetData(current, RwObjectHasFrame, lFrame);
-
-                object->sync(object);
-                current = rwLLLinkGetNext(current);
-            }
-        }
+        FrameSyncObjects(frame);
 
         FrameSyncHierarchyRecurseNoLTM(frame->child);
     }
@@ -145,7 +108,7 @@ RwBool _rwFrameSyncDirty(void)
     return TRUE;
 }
 
-static void FrameSyncHierarchyLTMRecurse(RwFrame *frame, RwInt32 flags)
+static inline void FrameSyncHierarchyLTMRecurse(RwFrame *frame, RwInt32 flags)
 {
     while (frame)
     {
