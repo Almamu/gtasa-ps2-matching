@@ -51,7 +51,7 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
                 if t["out"].endswith(".PM") and kind in CODE and vram == build.OVERLAY_SLOT[0] + 0x40 and size == 0x40:
                     continue
                 # These splits keep alignment bytes to preserve the retail overlay layout.
-                if name in ("text/init_text_padding", "data2/overlay_data_padding"):
+                if name in ("text/init_text_padding", "data2/overlay_data_padding", "data/readonly_alignment_padding"):
                     continue
                 # MWo3 links generated initializer code after read-only data, outside the header's text span.
                 if kind == "rodata" and name.startswith("data/__sinit_"):

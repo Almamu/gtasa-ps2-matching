@@ -133,7 +133,7 @@ SECTIONS
         build/asm/clothes/data/data/D_00894710.rodata.s.o(.rodata);
         build/asm/clothes/data/data/D_00894720.rodata.s.o(.rodata);
         build/asm/clothes/data/data/D_00894750.rodata.s.o(.rodata);
-        build/asm/clothes/data/data/D_00894764.rodata.s.o(.rodata);
+        build/asm/clothes/data/data/readonly_alignment_padding.rodata.s.o(.rodata);
         build/asm/clothes/data/data/D_00894780.rodata.s.o(.rodata);
         build/asm/clothes/data/data/jtbl_00894790.rodata.s.o(.rodata);
         build/asm/clothes/data/data/__sinit_OctTree.cpp.rodata.s.o(.rodata);
