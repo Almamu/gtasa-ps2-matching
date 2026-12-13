@@ -338,67 +338,11 @@ static rpGeometryList *GeometryListStreamRead(RwStream *stream, rpGeometryList *
     }
 }
 
-static RpLight *ClumpLightStreamWrite(RpLight *light, void *pData)
-{
-    RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
-    RwInt32 frameIndex;
-
-    if (_rwFrameListFindFrame(&status->fl, RpLightGetFrame(light), &frameIndex) &&
-        RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
-        RwStreamWriteInt32(status->stream, &frameIndex, sizeof(RwInt32)) && RpLightStreamWrite(light, status->stream))
-    {
-        return light;
-    }
-
-    status->success = FALSE;
-    return NULL;
-}
-
-static RwCamera *ClumpCameraStreamWrite(RwCamera *camera, void *pData)
-{
-    RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
-    RwInt32 frameIndex;
-
-    if (_rwFrameListFindFrame(&status->fl, RwCameraGetFrame(camera), &frameIndex) &&
-        RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
-        RwStreamWriteInt32(status->stream, &frameIndex, sizeof(RwInt32)) && RwCameraStreamWrite(camera, status->stream))
-    {
-        return camera;
-    }
-
-    status->success = FALSE;
-    return NULL;
-}
-
-static RpLight *ClumpLightAddSize(RpLight *light, void *pData)
-{
-    RwUInt32 *size = (RwUInt32 *)pData;
-
-    *size += rwCHUNKHEADERSIZE + sizeof(RwInt32);
-    *size += RpLightStreamGetSize(light) + rwCHUNKHEADERSIZE;
-
-    return light;
-}
-
-static RwCamera *ClumpCameraAddSize(RwCamera *camera, void *pData)
-{
-    RwUInt32 *size = (RwUInt32 *)pData;
-
-    *size += rwCHUNKHEADERSIZE + sizeof(RwInt32);
-    *size += RwCameraStreamGetSize(camera) + rwCHUNKHEADERSIZE;
-
-    return camera;
-}
-
-static RpAtomic *ClumpAtomicAddSize(RpAtomic *atomic, void *pData)
-{
-    RwUInt32 *size = (RwUInt32 *)pData;
-
-    *size += rwCHUNKHEADERSIZE + sizeof(_rpAtomicBinary) + rwCHUNKHEADERSIZE;
-    *size += _rwPluginRegistryGetSize(&atomicTKList, atomic) + rwCHUNKHEADERSIZE;
-
-    return atomic;
-}
+extern RpLight *ClumpLightStreamWrite(RpLight *light, void *pData);
+extern RwCamera *ClumpCameraStreamWrite(RwCamera *camera, void *pData);
+extern RpLight *ClumpLightAddSize(RpLight *light, void *pData);
+extern RwCamera *ClumpCameraAddSize(RwCamera *camera, void *pData);
+extern RpAtomic *ClumpAtomicAddSize(RpAtomic *atomic, void *pData);
 
 static RpAtomic *ClumpAtomicStreamRead(RwStream *stream, rwFrameList *fl, rpGeometryList *gl);
 

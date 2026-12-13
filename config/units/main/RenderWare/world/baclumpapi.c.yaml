@@ -4,7 +4,12 @@ flags: -O2 -fstrict-aliasing
 matched:
 - AtomicDefaultRenderCallBack
 - AtomicSync
+- ClumpAtomicAddSize
 - ClumpCallBack
+- ClumpCameraAddSize
+- ClumpCameraStreamWrite
+- ClumpLightAddSize
+- ClumpLightStreamWrite
 - RpAtomicDestroy
 - RpAtomicGetPluginOffset
 - RpAtomicInstance

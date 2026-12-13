@@ -206,10 +206,10 @@ glabel func_00377DC8
     /* 278200 00378080 00000000 */   nop
     /* 278204 00378084 1000A0AF */  sw         $zero, 0x10($sp)
   .L00378088:
-    /* 278208 00378088 3800023C */  lui        $v0, %hi(func_0037A388)
+    /* 278208 00378088 3800023C */  lui        $v0, %hi(ClumpAtomicAddSize)
     /* 27820C 0037808C 0800A38E */  lw         $v1, 0x8($s5)
     /* 278210 00378090 0A007210 */  beq        $v1, $s2, .L003780BC
-    /* 278214 00378094 88A35124 */   addiu     $s1, $v0, %lo(func_0037A388)
+    /* 278214 00378094 88A35124 */   addiu     $s1, $v0, %lo(ClumpAtomicAddSize)
     /* 278218 00378098 C0FF6424 */  addiu      $a0, $v1, -0x40
     /* 27821C 0037809C 00000000 */  nop
   .L003780A0:
@@ -221,10 +221,10 @@ glabel func_00377DC8
     /* 278234 003780B4 FAFF7214 */  bne        $v1, $s2, .L003780A0
     /* 278238 003780B8 C0FF6424 */   addiu     $a0, $v1, -0x40
   .L003780BC:
-    /* 27823C 003780BC 3800023C */  lui        $v0, %hi(func_0037A2B8)
+    /* 27823C 003780BC 3800023C */  lui        $v0, %hi(ClumpLightAddSize)
     /* 278240 003780C0 1000A38E */  lw         $v1, 0x10($s5)
     /* 278244 003780C4 0B007610 */  beq        $v1, $s6, .L003780F4
-    /* 278248 003780C8 B8A25124 */   addiu     $s1, $v0, %lo(func_0037A2B8)
+    /* 278248 003780C8 B8A25124 */   addiu     $s1, $v0, %lo(ClumpLightAddSize)
     /* 27824C 003780CC 58C9848F */  lw         $a0, %gp_rel(_rpClumpLightExtOffset)($gp)
   .L003780D0:
     /* 278250 003780D0 2D288002 */  daddu      $a1, $s4, $zero
@@ -237,10 +237,10 @@ glabel func_00377DC8
     /* 27826C 003780EC F8FF7654 */  bnel       $v1, $s6, .L003780D0
     /* 278270 003780F0 58C9848F */   lw        $a0, %gp_rel(_rpClumpLightExtOffset)($gp)
   .L003780F4:
-    /* 278274 003780F4 3800023C */  lui        $v0, %hi(func_0037A308)
+    /* 278274 003780F4 3800023C */  lui        $v0, %hi(ClumpCameraAddSize)
     /* 278278 003780F8 1800A38E */  lw         $v1, 0x18($s5)
     /* 27827C 003780FC 0B007710 */  beq        $v1, $s7, .L0037812C
-    /* 278280 00378100 08A35124 */   addiu     $s1, $v0, %lo(func_0037A308)
+    /* 278280 00378100 08A35124 */   addiu     $s1, $v0, %lo(ClumpCameraAddSize)
     /* 278284 00378104 54C9848F */  lw         $a0, %gp_rel(_rpClumpCameraExtOffset)($gp)
   .L00378108:
     /* 278288 00378108 2D288002 */  daddu      $a1, $s4, $zero
