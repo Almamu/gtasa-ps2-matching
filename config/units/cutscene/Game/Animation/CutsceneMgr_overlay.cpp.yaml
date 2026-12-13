@@ -18,6 +18,19 @@ matched:
 - SetupCutsceneToStart__12CCutsceneMgrFv
 - StartCutscene__12CCutsceneMgrFv
 - Update_overlay__12CCutsceneMgrFv
+- ms_bRepeatObject__12CCutsceneMgr
+- ms_cLoadAnimName__12CCutsceneMgr
+- ms_cLoadObjectName__12CCutsceneMgr
+- ms_cTextOutput__12CCutsceneMgr
+- ms_crToHideItems__12CCutsceneMgr
+- ms_cutsceneAssociations__12CCutsceneMgr
+- ms_iAttachObjectToBone__12CCutsceneMgr
+- ms_iModelIndex__12CCutsceneMgr
+- ms_iTextDuration__12CCutsceneMgr
+- ms_iTextStartTime__12CCutsceneMgr
+- ms_pCutsceneObjects__12CCutsceneMgr
+- ms_pHiddenEntities__12CCutsceneMgr
+- ms_pParticleEffects__12CCutsceneMgr
 constants:
   LoadCutsceneData_postload__12CCutsceneMgrFv+0x14: 0x00893B30
   LoadCutsceneData_postload__12CCutsceneMgrFv+0xf4: 0x00893B40
