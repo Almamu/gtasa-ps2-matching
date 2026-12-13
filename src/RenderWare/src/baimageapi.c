@@ -479,6 +479,70 @@ enum
         func_003332A0(&error); \
     } while (0)
 
+RwImage *RwImageWrite(RwImage *image, const RwChar *imageName)
+{
+    const RwChar *extender;
+
+    extender = rwstrrchr(imageName, '.');
+    if (extender)
+    {
+        rwImageFormat *format = RWIMAGEGLOBAL(imageFormats);
+
+        while (format)
+        {
+            if (!rwstrcmp(format->lcExtension, extender) || !rwstrcmp(format->ucExtension, extender))
+            {
+                if (format->writeImage)
+                {
+                    goto writeImage;
+                }
+            }
+
+            format = format->nextFormat;
+        }
+        return NULL;
+
+    writeImage:
+        return format->writeImage(image, imageName);
+    }
+
+    return NULL;
+}
+
+RwChar *RwImageSetPath(const RwChar *path)
+{
+    RwInt32 size = (RwInt32)rwstrlen(path) + 1;
+
+    if (size > RWIMAGEGLOBAL(imagePathSize))
+    {
+        RwChar *newPath;
+
+        newPath = (RwChar *)RwRealloc(RWIMAGEGLOBAL(imagePath), size,
+                                      rwID_IMAGEMODULE | rwMEMHINTDUR_GLOBAL | rwMEMHINTFLAG_RESIZABLE);
+        if (!newPath)
+        {
+            SetImageError((E_RW_NOMEM, size));
+            return NULL;
+        }
+
+        RWIMAGEGLOBAL(imagePath) = newPath;
+        RWIMAGEGLOBAL(imagePathSize) = size;
+    }
+
+    memcpy(RWIMAGEGLOBAL(imagePath), path, size);
+
+    return (RwChar *)path;
+}
+
+/* Retail writes the current path to the outputs and then back to the module globals. */
+void _rwImageSwapPath(RwChar **path, RwInt32 *size)
+{
+    *path = RWIMAGEGLOBAL(imagePath);
+    *size = RWIMAGEGLOBAL(imagePathSize);
+    RWIMAGEGLOBAL(imagePath) = *path;
+    RWIMAGEGLOBAL(imagePathSize) = *size;
+}
+
 static inline RwUInt8 *ImageGetScratchMem(RwInt32 size)
 {
     if (size > RWIMAGEGLOBAL(scratchMemSize))

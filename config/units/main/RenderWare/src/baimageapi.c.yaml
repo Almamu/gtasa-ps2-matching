@@ -18,14 +18,17 @@ matched:
 - RwImageRegisterPlugin
 - RwImageSetFreeListCreateParams
 - RwImageSetGamma
+- RwImageSetPath
 - RwImageStreamGetSize
 - RwImageStreamWrite
 - RwImageValidatePlugins
+- RwImageWrite
 - RwRGBAGammaCorrect
 - RwRGBASetFromPixel
 - RwRGBAToPixel
 - _rwImageClose
 - _rwImageOpen
+- _rwImageSwapPath
 constants:
   ImageDetermineExtender: 0x00342838
   RwImageSetGamma+0x64: 0x0066320C
