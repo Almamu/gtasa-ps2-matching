@@ -1,13 +1,9 @@
 #include <rwcore.h>
+#include "baframe.h"
 #include "plcore/batkreg.h"
 
 enum
 {
-    rwFRAMEPRIVATEHIERARCHYSYNCLTM = 1,
-    rwFRAMEPRIVATEHIERARCHYSYNCOBJ = 2,
-    rwFRAMEPRIVATESUBTREESYNCLTM = 4,
-    rwFRAMEPRIVATESUBTREESYNCOBJ = 8,
-    rwFRAMEPRIVATESTATIC = 16,
     rwMEMHINTDUR_EVENT = 0x30000,
     rwMEMHINTDUR_GLOBAL = 0x40000
 };
@@ -21,12 +17,10 @@ extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwI
                                RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern void func_0033F030(RwFrame *frame);
 extern RwFrame *func_0033EEE0(RwFrame *frame, RwFrame *root);
-extern void func_003441E8(RwFrame *frame);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern RwBool _rwPluginRegistrySetStaticPluginsSize(RwPluginRegistry *registry, RwInt32 size);
 
 #define RWFRAMEFREELIST (*RWPLUGINOFFSET(RwFreeList *, RwEngineInstance, frameModule.globalsOffset))
-#define RwFrameGetRootMacro(frame) ((frame)->root)
 #define rwObjectTestPrivateFlags(object, flags) (rwObjectGetPrivateFlags(object) & (flags))
 
 void *_rwFrameOpen(void *instance, RwInt32 offset, RwInt32 size)
@@ -117,7 +111,7 @@ RwMatrix *RwFrameGetLTM(RwFrame *frame)
 {
     if (rwObjectTestPrivateFlags(RwFrameGetRootMacro(frame), rwFRAMEPRIVATEHIERARCHYSYNCLTM))
     {
-        func_003441E8(RwFrameGetRootMacro(frame));
+        _rwFrameSyncHierarchyLTM(RwFrameGetRootMacro(frame));
     }
 
     return &frame->ltm;

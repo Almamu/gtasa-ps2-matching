@@ -17,7 +17,7 @@ glabel func_0033E078
     /* 23E208 0033E088 2D888000 */  daddu      $s1, $a0, $zero
     /* 23E20C 0033E08C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 23E210 0033E090 B05011AE */  sw         $s1, %lo(ourGlobals)($s0)
-    /* 23E214 0033E094 60100D0C */  jal        func_00344180
+    /* 23E214 0033E094 60100D0C */  jal        _rwFrameSyncDirty
     /* 23E218 0033E098 B0501026 */   addiu     $s0, $s0, %lo(ourGlobals)
     /* 23E21C 0033E09C 4C00028E */  lw         $v0, 0x4C($s0)
     /* 23E220 0033E0A0 2D200000 */  daddu      $a0, $zero, $zero
