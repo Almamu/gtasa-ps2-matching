@@ -8668,6 +8668,7 @@ modff = 0x0053B110; // type:func
 sinf = 0x0053B268; // type:func
 tanf = 0x0053B350; // type:func
 acos = 0x0053B3C8; // type:func
+atan2 = 0x0053B3E0; // type:func
 acosf = 0x0053B3F8; // type:func
 asinf = 0x0053B410; // type:func
 atan2f = 0x0053B428; // type:func

@@ -13,6 +13,7 @@ matched:
 - Init__10BoneNode_cFiP23RpHAnimBlendInterpFrame
 - Init__17BoneNodeManager_cFv
 - Limit__10BoneNode_cFf
+- QuatToEuler__10BoneNode_cFP6RtQuatP5RwV3d
 - Reset__17BoneNodeManager_cFv
 - ReturnBoneNode__17BoneNodeManager_cFP10BoneNode_c
 - __ct__10BoneNode_cFv
