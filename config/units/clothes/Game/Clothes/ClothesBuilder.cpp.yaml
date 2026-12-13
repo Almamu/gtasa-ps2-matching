@@ -26,6 +26,7 @@ matched:
 - RemoveTexturesCB__FP9RwTexturePv
 - ShutdownPaletteOctTree__15CClothesBuilderFv
 - __sinit_ClothesBuilder.cpp
+- gBoneIndices
 constants:
   CreateSkinnedClump__15CClothesBuilderFP7RpClumpP15RwTexDictionaryR15CPedClothesDescPC15CPedClothesDescb+0x64: 0x00894750
   InstanceAtomicCB__FP8RpAtomicPv: 0x0088F9D0

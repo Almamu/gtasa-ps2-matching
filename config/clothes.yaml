@@ -120,10 +120,7 @@ segments:
       # Post-constructor alignment from 0x00894848 to 0x00894880.
       - [0x6EC8, data, data2/overlay_data_padding]
       - { start: 0x6f00, type: bss, vram: 0x00894880, name: bss/D_00894880 }
-      - { start: 0x6f00, type: bss, vram: 0x00894884, name: bss/D_00894884 }
-      - { start: 0x6f00, type: bss, vram: 0x00894891, name: bss/D_00894891 }
       - { start: 0x6f00, type: bss, vram: 0x008948A0, name: bss/D_008948A0 }
-      - { start: 0x6f00, type: bss, vram: 0x008948CC, name: bss/D_008948CC }
       - { start: 0x6f00, type: bss, vram: 0x008948D0, name: bss/D_008948D0 }
       - { start: 0x6f00, type: bss, vram: 0x00898D90, name: bss/D_00898D90 }
       - { start: 0x6f00, type: bss, vram: 0x00898DA0, name: bss/gBoneIndices }
