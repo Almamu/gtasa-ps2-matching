@@ -300,7 +300,17 @@ def prepare_gcc_object(path: Path) -> None:
     jump_tables = gcc_jump_table_sections(obj, symtab_index, section_symbols, owners)
     gp = object_gp(obj)
     literal_loads = gcc_float_literals(obj, symtab_index, section_symbols, owners, gp)
-    named_sections = jump_tables + sorted({section for section, _ in literal_loads.values()})
+    # Some EE GCC constants are a single word in .sdata with only a section symbol.
+    # An object at offset zero gives absolute relocations a placeable target.
+    small_data_words = [
+        section for section in section_symbols
+        if section not in owners
+        and obj.section_name(section) == ".sdata"
+        and obj.sections[section][1] == SHT_PROGBITS
+        and obj.sections[section][2] & SHF_ALLOC
+        and obj.sections[section][5] == 4
+    ]
+    named_sections = jump_tables + small_data_words + sorted({section for section, _ in literal_loads.values()})
     named_indices = {}
     if named_sections:
         strtab = obj.sections[symtab[6]]
