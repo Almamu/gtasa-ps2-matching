@@ -101,7 +101,7 @@ glabel func_00898550
     /* AD18 00898698 04006214 */  bne        $v1, $v0, .L008986AC
     /* AD1C 0089869C 2D202002 */   daddu     $a0, $s1, $zero
   .L008986A0:
-    /* AD20 008986A0 4058220C */  jal        func_00896100
+    /* AD20 008986A0 4058220C */  jal        _pack_header
     /* AD24 008986A4 2D284002 */   daddu     $a1, $s2, $zero
     /* AD28 008986A8 000025DE */  ld         $a1, 0x0($s1)
   .L008986AC:

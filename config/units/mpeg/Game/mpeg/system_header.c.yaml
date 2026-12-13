@@ -1,0 +1,5 @@
+src: src/Game/mpeg/system_header.c
+compiler: ee-gcc2.9-991111
+matched:
+- _pack_header
+- _system_header
