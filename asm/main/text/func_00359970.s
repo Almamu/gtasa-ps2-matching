@@ -203,9 +203,9 @@ glabel func_00359970
     /* 259D94 00359C14 6000023C */  lui        $v0, %hi(D_00600D98)
     /* 259D98 00359C18 2000E018 */  blez       $a3, .L00359C9C
     /* 259D9C 00359C1C 980D4824 */   addiu     $t0, $v0, %lo(D_00600D98)
-    /* 259DA0 00359C20 3600023C */  lui        $v0, %hi(func_0035B5E0)
+    /* 259DA0 00359C20 3600023C */  lui        $v0, %hi(SkyNoStandard)
     /* 259DA4 00359C24 23180700 */  negu       $v1, $a3
-    /* 259DA8 00359C28 E0B54624 */  addiu      $a2, $v0, %lo(func_0035B5E0)
+    /* 259DA8 00359C28 E0B54624 */  addiu      $a2, $v0, %lo(SkyNoStandard)
     /* 259DAC 00359C2C 03006330 */  andi       $v1, $v1, 0x3
     /* 259DB0 00359C30 2D20E000 */  daddu      $a0, $a3, $zero
     /* 259DB4 00359C34 10006010 */  beqz       $v1, .L00359C78
