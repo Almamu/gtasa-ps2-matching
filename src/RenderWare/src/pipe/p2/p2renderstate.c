@@ -57,16 +57,7 @@ RxRenderStateVector *RxRenderStateVectorSetDefaultRenderStateVector(RxRenderStat
     return rsvp;
 }
 
-const RxRenderStateVector *RxRenderStateVectorGetDefaultRenderStateVector(void)
-{
-    if (RWSRCGLOBAL(engineStatus) == rwENGINESTATUSSTARTED)
-    {
-        return &RXPIPELINEGLOBAL(defaultRenderState);
-    }
-
-    RWERRORCORE((E_RW_PLUGINNOTINIT));
-    return NULL;
-}
+extern void RxRenderStateVectorDestroy(RxRenderStateVector *rsvp);
 
 RxRenderStateVector *RxRenderStateVectorCreate(RwBool current)
 {
@@ -105,18 +96,6 @@ RxRenderStateVector *RxRenderStateVectorCreate(RwBool current)
     }
 
     return NewVector;
-}
-
-void RxRenderStateVectorDestroy(RxRenderStateVector *rsvp)
-{
-    if (rsvp != NULL)
-    {
-        RwFree(rsvp);
-    }
-    else
-    {
-        RWERRORCORE((E_RW_NULLP));
-    }
 }
 
 RxRenderStateVector *RxRenderStateVectorLoadDriverState(RxRenderStateVector *rsvp)
