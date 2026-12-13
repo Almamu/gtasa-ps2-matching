@@ -10,8 +10,16 @@
 enum
 {
     rpATOMICPRIVATEWORLDBOUNDDIRTY = 1,
+    rwCHUNKHEADERSIZE = 12,
     rwMEMHINTDUR_GLOBAL = 0x40000
 };
+
+extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
+extern RwUInt32 func_0037B3B0(const RpGeometry *geometry);
+extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 bytes);
+extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 bytes);
+extern RwUInt32 lastSeenRightsPluginId;
+extern RwUInt32 lastSeenExtraData;
 
 extern RxPipeline *func_0036B7D8(RxPipeline *pipeline, void *data, RwBool heapReset);
 extern RwModuleInfo D_0066C390;
@@ -665,4 +673,120 @@ void *_rpClumpOpen(void *instance, RwInt32 offset, RwInt32 size)
     }
 
     return NULL;
+}
+
+RwStream *_rpReadAtomicRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
+{
+    if (!func_00332FE0(s, &lastSeenRightsPluginId, sizeof(RwInt32)))
+    {
+        return NULL;
+    }
+
+    if (len == sizeof(RwInt32) * 2)
+    {
+        if (!func_00332FE0(s, &lastSeenExtraData, sizeof(RwInt32)))
+        {
+            return NULL;
+        }
+    }
+
+    return s;
+}
+
+RwStream *_rpWriteAtomicRights(RwStream *s, RwInt32 len, const void *obj, RwInt32 off, RwInt32 size)
+{
+    const RpAtomic *at = (const RpAtomic *)obj;
+
+    if (!func_00332F40(s, &at->pipeline->pluginId, sizeof(RwInt32)))
+    {
+        return NULL;
+    }
+
+    if (!func_00332F40(s, &at->pipeline->pluginData, sizeof(RwInt32)))
+    {
+        return NULL;
+    }
+
+    return s;
+}
+
+RwInt32 _rpSizeAtomicRights(const void *obj, RwInt32 off, RwInt32 size)
+{
+    const RpAtomic *at = (const RpAtomic *)obj;
+
+    if (at->pipeline && at->pipeline->pluginId)
+    {
+        return sizeof(RwInt32) * 2;
+    }
+
+    return 0;
+}
+
+typedef struct rpGeometryList rpGeometryList;
+
+struct rpGeometryList
+{
+    RpGeometry **geometries;
+    RwInt32 numGeoms;
+};
+
+typedef struct RpClumpStreamWriteStatus RpClumpStreamWriteStatus;
+
+struct RpClumpStreamWriteStatus
+{
+    RwStream *stream;
+    rwFrameList fl;
+    rpGeometryList gl;
+    RwBool success;
+};
+
+typedef struct rpAtomicBinary _rpAtomicBinary;
+
+struct rpAtomicBinary
+{
+    RwInt32 frameIndex;
+    RwInt32 geomIndex;
+    RwInt32 flags;
+    RwInt32 unused;
+};
+
+/* what an atomic streams besides its geometry's chunk and its plugins' data: its struct chunk (the header and
+   _rpAtomicBinary) and one more chunk's header (0x28) */
+#define rpATOMICSTREAMSTRUCTSIZE \
+    (rwCHUNKHEADERSIZE + sizeof(_rpAtomicBinary) + rwCHUNKHEADERSIZE)
+
+extern RpAtomic *func_00377418(RpAtomic *atomic, RpClumpStreamWriteStatus *status);
+extern RpAtomic *func_00377628(RwStream *stream, rwFrameList *fl, rpGeometryList *gl);
+
+RwUInt32 RpAtomicStreamGetSize(RpAtomic *atomic)
+{
+    RwUInt32 size;
+
+    size = func_0037B3B0(atomic->geometry) + rpATOMICSTREAMSTRUCTSIZE;
+    size += _rwPluginRegistryGetSize(&atomicTKList, atomic) + rwCHUNKHEADERSIZE;
+
+    return size;
+}
+
+RpAtomic *RpAtomicStreamWrite(RpAtomic *atomic, RwStream *stream)
+{
+    RpClumpStreamWriteStatus streamStatus;
+
+    streamStatus.success = TRUE;
+    streamStatus.stream = stream;
+    streamStatus.fl.numFrames = 0;
+    streamStatus.gl.numGeoms = 0;
+
+    return func_00377418(atomic, &streamStatus);
+}
+
+RpAtomic *RpAtomicStreamRead(RwStream *stream)
+{
+    rwFrameList fl;
+    rpGeometryList gl;
+
+    fl.numFrames = 0;
+    gl.numGeoms = 0;
+
+    return func_00377628(stream, &fl, &gl);
 }

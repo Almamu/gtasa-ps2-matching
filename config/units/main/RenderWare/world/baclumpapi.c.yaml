@@ -15,6 +15,9 @@ matched:
 - RpAtomicSetGeometry
 - RpAtomicSetStreamAlwaysCallBack
 - RpAtomicSetStreamRightsCallBack
+- RpAtomicStreamGetSize
+- RpAtomicStreamRead
+- RpAtomicStreamWrite
 - RpAtomicValidatePlugins
 - RpClumpAddAtomic
 - RpClumpAddCamera
@@ -43,6 +46,9 @@ matched:
 - _rpClumpClose
 - _rpClumpOpen
 - _rpClumpRegisterExtensions
+- _rpReadAtomicRights
+- _rpSizeAtomicRights
+- _rpWriteAtomicRights
 constants:
   ClumpDeInitCameraExt: 0x0037A0D8
   ClumpDeInitLightExt: 0x0037A100

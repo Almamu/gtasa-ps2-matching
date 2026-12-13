@@ -134,53 +134,6 @@ static RwUInt32 lastSeenExtraData;
    order its undefined names are asked for in, which sets the order LINK 7.0 pulls rwcore's members in (bapipe,
    baresour, batkreg, baerr, batkbin, babincam; #3752). The types are declared ahead of the TKLists, at libGTASA's
    decl_lines (110-140). */
-RwStream *_rpReadAtomicRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
-{
-    if (!RwStreamReadInt32(s, (RwInt32 *)&lastSeenRightsPluginId, sizeof(RwInt32)))
-    {
-        return NULL;
-    }
-
-    if (len == sizeof(RwInt32) * 2)
-    {
-        if (!RwStreamReadInt32(s, (RwInt32 *)&lastSeenExtraData, sizeof(RwInt32)))
-        {
-            return NULL;
-        }
-    }
-
-    return s;
-}
-
-RwStream *_rpWriteAtomicRights(RwStream *s, RwInt32 len, const void *obj, RwInt32 off, RwInt32 size)
-{
-    const RpAtomic *at = (const RpAtomic *)obj;
-
-    if (!RwStreamWriteInt32(s, (RwInt32 *)&at->pipeline->pluginId, sizeof(RwInt32)))
-    {
-        return NULL;
-    }
-
-    if (!RwStreamWriteInt32(s, (RwInt32 *)&at->pipeline->pluginData, sizeof(RwInt32)))
-    {
-        return NULL;
-    }
-
-    return s;
-}
-
-RwInt32 _rpSizeAtomicRights(const void *obj, RwInt32 off, RwInt32 size)
-{
-    const RpAtomic *at = (const RpAtomic *)obj;
-
-    if (at->pipeline && at->pipeline->pluginId)
-    {
-        return sizeof(RwInt32) * 2;
-    }
-
-    return 0;
-}
-
 /* Reversed from this binary, with names of statics from the SDK's baclump.obj */
 
 void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic);
@@ -1043,16 +996,6 @@ RpClump *RpClumpCreate(void)
     return clump;
 }
 
-RwUInt32 RpAtomicStreamGetSize(RpAtomic *atomic)
-{
-    RwUInt32 size;
-
-    size = RpGeometryStreamGetSize(atomic->geometry) + rpATOMICSTREAMSTRUCTSIZE;
-    size += _rwPluginRegistryGetSize(&atomicTKList, atomic) + rwCHUNKHEADERSIZE;
-
-    return size;
-}
-
 RwUInt32 RpClumpStreamGetSize(RpClump *clump)
 {
     RwUInt32 size;
@@ -1085,18 +1028,6 @@ RwUInt32 RpClumpStreamGetSize(RpClump *clump)
     size += _rwPluginRegistryGetSize(&clumpTKList, clump) + rwCHUNKHEADERSIZE;
 
     return size;
-}
-
-RpAtomic *RpAtomicStreamWrite(RpAtomic *atomic, RwStream *stream)
-{
-    RpClumpStreamWriteStatus streamStatus;
-
-    streamStatus.success = TRUE;
-    streamStatus.stream = stream;
-    streamStatus.fl.numFrames = 0;
-    streamStatus.gl.numGeoms = 0;
-
-    return ClumpAtomicStreamWrite(atomic, &streamStatus);
 }
 
 RpClump *RpClumpStreamWrite(RpClump *clump, RwStream *stream)
@@ -1175,17 +1106,6 @@ RpClump *RpClumpStreamWrite(RpClump *clump, RwStream *stream)
     }
 
     return clump;
-}
-
-RpAtomic *RpAtomicStreamRead(RwStream *stream)
-{
-    rwFrameList fl;
-    rpGeometryList gl;
-
-    fl.numFrames = 0;
-    gl.numGeoms = 0;
-
-    return ClumpAtomicStreamRead(stream, &fl, &gl);
 }
 
 /* Matches (rwline2). The shape is rwl's (below), and libGTASA's columns give the three reads tested through status:
