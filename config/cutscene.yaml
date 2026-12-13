@@ -117,7 +117,7 @@ segments:
       - [0x61E0, rodata, data/D_00893B60]
       - [0x61F0, rodata, data/D_00893B70]
       - [0x6200, rodata, data/jtbl_00893B80]
-      - [0x6280, rodata, data/D_00893C00]
+      - [0x6280, rodata, data/__sinit_CutsceneMgr_overlay.cpp]
       - [0x6290, ctor, ctors]
       - [0x6294, data, data2/D_00893C14]
       - { start: 0x6300, type: bss, vram: 0x00893C80, name: bss/D_00893C80 }

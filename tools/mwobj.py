@@ -64,6 +64,8 @@ _ESCAPES = {"<": "_LT_", ">": "_GT_", ",": "_CM_", " ": "_", "-": "_MI_", "*": "
 def linker_name(sym: str) -> str:
     """a name splat and linker scripts take: Metrowerks mangles template arguments literally
     (__dt__Q23std40vector<P4CPed,Q23std17allocator<P4CPed>>Fv), which neither does"""
+    if sym.startswith(("__sinit_", ".p__sinit_")):
+        sym = sym.rstrip()  # Metrowerks pads these generated names with spaces.
     if LINKER_NAME.match(sym):
         return sym
     return re.sub(r"[^A-Za-z0-9_.$@]", lambda m: _ESCAPES.get(m.group(), f"_x{ord(m.group()):02X}_"), sym)
