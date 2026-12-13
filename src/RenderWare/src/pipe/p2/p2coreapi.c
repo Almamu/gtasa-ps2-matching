@@ -1,6 +1,8 @@
 #include <rwcore.h>
+#include <string.h>
 
 #include "pipelineglobals.h"
+#include "../../plcore/baerr.h"
 
 typedef struct RxHeap RxHeap;
 extern RwBool RxPipelineInstanced;
@@ -33,4 +35,81 @@ void RxPipelineSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPre
 RxHeap *RxHeapGetGlobalHeap(void)
 {
     return _rxHeapGlobal;
+}
+
+enum { rwMEMHINTDUR_EVENT = 0x30000, rwID_PIPEMODULE = 0x409, rwID_COREPLUGIN = 1 };
+#define E_RW_NOMEM 0x80000013u
+extern RwInt32 func_003331D8(RwInt32 error, ...);
+extern RwError *func_003332A0(RwError *error);
+
+/* These two error entry points retain address-based linker names. */
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
+
+RxPipeline *RxPipelineCreate(void)
+{
+    RxPipeline *pipeline;
+
+    pipeline = (RxPipeline *)RWSRCGLOBAL(memoryAlloc)(RXPIPELINEGLOBAL(pipesFreeList), rwMEMHINTDUR_EVENT | rwID_PIPEMODULE);
+
+    if (pipeline != NULL)
+    {
+        memset(pipeline, 0, sizeof(RxPipeline));
+        pipeline->locked = FALSE;
+
+        return pipeline;
+    }
+
+    RWERRORCORE((E_RW_NOMEM, sizeof(RxPipeline)));
+    return NULL;
+}
+
+typedef struct RxNodeDefinition RxNodeDefinition;
+typedef struct RxPipelineNode RxPipelineNode;
+typedef struct RxPipelineCluster RxPipelineCluster;
+typedef struct RxPipelineNodeTopSortData RxPipelineNodeTopSortData;
+
+struct RxPipelineNode
+{
+    RxNodeDefinition *nodeDef;
+    RwUInt32 numOutputs;
+    RwUInt32 *outputs;
+    RxPipelineCluster **slotClusterRefs;
+    RwUInt32 *slotsContinue;
+    void *privateData;
+    RwUInt32 *inputToClusterSlot;
+    RxPipelineNodeTopSortData *topSortData;
+    void *initializationData;
+    RwUInt32 initializationDataSize;
+};
+
+extern RxPipelineNode *func_0036B040(RxPipelineNode *node, RxPipeline *pipeline);
+
+void RxPipelineDestroy(RxPipeline *Pipeline)
+{
+    if (Pipeline != NULL)
+    {
+        RwUInt32 i, numNodes;
+        RxPipelineNode *Node;
+
+        Node = Pipeline->nodes;
+
+        numNodes = Pipeline->numNodes;
+        for (i = 0; i < numNodes; i++)
+        {
+            func_0036B040(Node, Pipeline);
+            Node++;
+        }
+
+        Pipeline->nodes = NULL;
+
+        if (Pipeline->superBlock != NULL)
+        {
+            RwFree(Pipeline->superBlock);
+            Pipeline->superBlock = NULL;
+            Pipeline->superBlockSize = 0;
+        }
+
+        RWSRCGLOBAL(memoryFree)(RXPIPELINEGLOBAL(pipesFreeList), Pipeline);
+    }
 }

@@ -3748,6 +3748,7 @@ RwIm3DRenderPrimitive = 0x00369E18; // type:func
 func_0036A358 = 0x0036A358; // type:func
 RwIm3DTransform = 0x0036A370; // type:func
 RwIm3DEnd = 0x0036A418; // type:func
+func_0036B040 = 0x0036B040; // type:func
 RxPipelineSetFreeListCreateParams = 0x0036B590; // type:func
 _rxPipelineClose = 0x0036B5A0; // type:func
 RxPipelineCreate = 0x0036B600; // type:func
