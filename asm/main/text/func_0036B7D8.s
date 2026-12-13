@@ -22,20 +22,20 @@ glabel func_0036B7D8
     /* 26B97C 0036B7FC 20C9848F */  lw         $a0, %gp_rel(_rxHeapGlobal)($gp)
     /* 26B980 0036B800 1800828C */  lw         $v0, 0x18($a0)
     /* 26B984 0036B804 04004010 */  beqz       $v0, .L0036B818
-    /* 26B988 0036B808 8300123C */   lui       $s2, %hi(D_0082A8C0)
+    /* 26B988 0036B808 8300123C */   lui       $s2, %hi(_rxExecCtxGlobal)
     /* 26B98C 0036B80C 02C90D0C */  jal        _rxHeapReset
     /* 26B990 0036B810 00000000 */   nop
   .L0036B814:
-    /* 26B994 0036B814 8300123C */  lui        $s2, %hi(D_0082A8C0)
+    /* 26B994 0036B814 8300123C */  lui        $s2, %hi(_rxExecCtxGlobal)
   .L0036B818:
     /* 26B998 0036B818 20C9838F */  lw         $v1, %gp_rel(_rxHeapGlobal)($gp)
-    /* 26B99C 0036B81C C0A85126 */  addiu      $s1, $s2, %lo(D_0082A8C0)
+    /* 26B99C 0036B81C C0A85126 */  addiu      $s1, $s2, %lo(_rxExecCtxGlobal)
     /* 26B9A0 0036B820 01000224 */  addiu      $v0, $zero, 0x1
     /* 26B9A4 0036B824 0800048E */  lw         $a0, 0x8($s0)
     /* 26B9A8 0036B828 080022AE */  sw         $v0, 0x8($s1)
     /* 26B9AC 0036B82C 100033AE */  sw         $s3, 0x10($s1)
     /* 26B9B0 0036B830 140023AE */  sw         $v1, 0x14($s1)
-    /* 26B9B4 0036B834 C0A850AE */  sw         $s0, %lo(D_0082A8C0)($s2)
+    /* 26B9B4 0036B834 C0A850AE */  sw         $s0, %lo(_rxExecCtxGlobal)($s2)
     /* 26B9B8 0036B838 100000AE */  sw         $zero, 0x10($s0)
     /* 26B9BC 0036B83C 0000838C */  lw         $v1, 0x0($a0)
     /* 26B9C0 0036B840 0400628C */  lw         $v0, 0x4($v1)
@@ -55,7 +55,7 @@ glabel func_0036B7D8
   .L0036B874:
     /* 26B9F4 0036B874 0800238E */  lw         $v1, 0x8($s1)
     /* 26B9F8 0036B878 2D100000 */  daddu      $v0, $zero, $zero
-    /* 26B9FC 0036B87C C0A840AE */  sw         $zero, %lo(D_0082A8C0)($s2)
+    /* 26B9FC 0036B87C C0A840AE */  sw         $zero, %lo(_rxExecCtxGlobal)($s2)
     /* 26BA00 0036B880 0B100302 */  movn       $v0, $s0, $v1
     /* 26BA04 0036B884 100020AE */  sw         $zero, 0x10($s1)
     /* 26BA08 0036B888 140020AE */  sw         $zero, 0x14($s1)

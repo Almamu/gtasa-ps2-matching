@@ -173,3 +173,46 @@ RwBool _rxPipelineOpen(void)
 
     return FALSE;
 }
+
+typedef struct RxPacket
+{
+    RwUInt16 flags;
+    RwUInt16 numClusters;
+    RxPipeline *pipeline;
+    RwUInt32 *inputToClusterSlot;
+    RwUInt32 *slotsContinue;
+    RxPipelineCluster **slotClusterRefs;
+} RxPacket;
+
+struct RxPipelineNodeParam
+{
+    void *dataParam;
+    RxHeap *heap;
+};
+
+typedef struct RxExecutionContext
+{
+    RxPipeline *pipeline;
+    RwUInt32 reserved04;
+    RwBool exitCode;
+    RwUInt32 reserved0C;
+    RxPipelineNodeParam params;
+} RxExecutionContext;
+
+enum { rxPKST_PACKETLESS, rxPKST_UNUSED, rxPKST_INUSE, rxPKST_PENDING };
+
+extern RxExecutionContext _rxExecCtxGlobal;
+
+RxPacket *RxPacketCreate(RxPipelineNode *self)
+{
+    RxPacket *createdPacket;
+
+    _rxExecCtxGlobal.pipeline->embeddedPacketState = rxPKST_INUSE;
+    createdPacket = _rxExecCtxGlobal.pipeline->embeddedPacket;
+
+    createdPacket->inputToClusterSlot = self->inputToClusterSlot;
+    createdPacket->slotsContinue = self->slotsContinue;
+    createdPacket->slotClusterRefs = self->slotClusterRefs;
+
+    return createdPacket;
+}

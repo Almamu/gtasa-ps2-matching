@@ -3838,6 +3838,7 @@ RxPipelineCreate = 0x0036B600; // type:func
 RxPipelineDestroy = 0x0036B690; // type:func
 RxHeapGetGlobalHeap = 0x0036B7D0; // type:func
 func_0036B7D8 = 0x0036B7D8; // type:func
+RxPacketCreate = 0x0036B8A8; // type:func
 RxClusterSetStride = 0x0036B8E0; // type:func
 RxClusterSetExternalData = 0x0036B8F0; // type:func
 RxClusterSetData = 0x0036B988; // type:func
