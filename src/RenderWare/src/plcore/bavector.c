@@ -1,19 +1,6 @@
-#include <rwplcore.h>
+#include "bavector.h"
 
 #include <math.h>
-
-typedef RwV3d *(*rwVectorMultFn)(RwV3d *, const RwV3d *, const RwMatrix *);
-typedef RwV3d *(*rwVectorsMultFn)(RwV3d *, const RwV3d *, RwInt32, const RwMatrix *);
-
-typedef struct rwVectorGlobals
-{
-    void *SqrtTab;
-    void *InvSqrtTab;
-    rwVectorMultFn multPoint;
-    rwVectorsMultFn multPoints;
-    rwVectorMultFn multVector;
-    rwVectorsMultFn multVectors;
-} rwVectorGlobals;
 
 extern RwModuleInfo vectorModule;
 #define RWVECTORGLOBAL(var) (RWPLUGINOFFSET(rwVectorGlobals, RwEngineInstance, vectorModule.globalsOffset)->var)

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef RW_BASTREAM_H
+#define RW_BASTREAM_H
 
 #include <rwcore.h>
 
@@ -15,3 +16,5 @@ struct rwStreamGlobals
 void *_rwStreamModuleOpen(void *instance, RwInt32 offset, RwInt32 size);
 
 void *_rwStreamModuleClose(void *instance, RwInt32 offset, RwInt32 size);
+
+#endif /* RW_BASTREAM_H */

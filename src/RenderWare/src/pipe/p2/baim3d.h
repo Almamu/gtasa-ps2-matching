@@ -8,7 +8,7 @@ typedef struct PS2Im3DStash PS2Im3DStash;
 typedef struct RxCamSpace3DVertex RxCamSpace3DVertex;
 typedef struct RxScrSpace2DVertex RxScrSpace2DVertex;
 typedef struct RxMeshStateVector RxMeshStateVector;
-typedef struct RxRenderStateVector RxRenderStateVector;
+struct RxRenderStateVector;
 
 /* The PS2 Im3D pool holds its pipeline execution data after the vertex stride. */
 struct PS2Im3DStash
@@ -20,7 +20,7 @@ struct PS2Im3DStash
     RxCamSpace3DVertex *camVerts;
     RxScrSpace2DVertex *devVerts;
     RxMeshStateVector *meshState;
-    RxRenderStateVector *renderState;
+    struct RxRenderStateVector *renderState;
     RxPipeline *pipeline;
     RwPrimitiveType primType;
     RwImVertexIndex *indices;

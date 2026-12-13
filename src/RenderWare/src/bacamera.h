@@ -1,4 +1,5 @@
-#pragma once
+#ifndef RW_BACAMERA_H
+#define RW_BACAMERA_H
 
 #include <rwcore.h>
 
@@ -34,3 +35,5 @@ void *_rwCameraOpen(void *instance, RwInt32 offset, RwInt32 size);
 
 /* defined in bacamera.c (only declared there, as the asm's copy is the one linked) */
 extern RwPluginRegistry cameraTKList;
+
+#endif /* RW_BACAMERA_H */
