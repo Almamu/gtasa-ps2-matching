@@ -22,6 +22,7 @@ matched:
 - RpClumpAddAtomic
 - RpClumpAddCamera
 - RpClumpAddLight
+- RpClumpClone
 - RpClumpDestroy
 - RpClumpForAllAtomics
 - RpClumpForAllCameras
@@ -50,6 +51,7 @@ matched:
 - _rpSizeAtomicRights
 - _rpWriteAtomicRights
 constants:
+  ClumpAtomicCloneAndAttach: 0x0037A018
   ClumpDeInitCameraExt: 0x0037A0D8
   ClumpDeInitLightExt: 0x0037A100
   ClumpInitCameraEx: 0x0037A0B8
