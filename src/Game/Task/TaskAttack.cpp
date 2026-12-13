@@ -1051,6 +1051,8 @@ uint8 CTaskSimpleFight::FightStrike(CPed *pPed, CVector &vec)
         if (pCloseEntity == NULL)
             continue;
 
+        nHit = false;
+
         fTempDist = currentCombo.aRadius[m_nCurrentMove] + pCloseEntity->GetBoundRadius();
         if (pHitPed && currentCombo.aHitLevel[m_nCurrentMove] >= MHIT_LEVEL_HIGH_LONG)
             fTempDist += currentCombo.aRadius[m_nCurrentMove] * 0.5f;
@@ -1073,7 +1075,6 @@ uint8 CTaskSimpleFight::FightStrike(CPed *pPed, CVector &vec)
                     CColModel *pColModel = ((CPedModelInfo *)CModelInfo::GetModelInfo(pHitPed->m_nModelIndex))
                                                ->AnimatePedColModelSkinnedWorld((RpClump *)pHitPed->m_pRwObject);
                     CCollisionData *pColData = pColModel->GetCollisionData();
-                    nHit = false;
                     while (nCountLoops < 2)
                     {
                         for (int j = 0; j < pColData->m_nNoOfSpheres; j++)
@@ -1095,8 +1096,8 @@ uint8 CTaskSimpleFight::FightStrike(CPed *pPed, CVector &vec)
                         }
                         if (!nHit && currentCombo.aHitLevel[m_nCurrentMove] >= MHIT_LEVEL_HIGH_LONG)
                         {
-                            vec += pPed->GetMatrix().GetForward() * FIGHT_LONG_STRIKE_STEP *
-                                currentCombo.aRadius[m_nCurrentMove];
+                            vec += FIGHT_LONG_STRIKE_STEP * pPed->GetMatrix().GetForward() *
+                                   currentCombo.aRadius[m_nCurrentMove];
                             nCountLoops++;
                         }
                         else
