@@ -1309,6 +1309,8 @@ PluginDefaultCopy = 0x00338F00; // type:func
 
 // Sky device standard callbacks from the SDK and the retail standards table.
 SkyTextureSetRaster = 0x0035B320; // type:func
+SkyRasterLockPalette = 0x0035B330; // type:func
+SkyNativeTextureGetSize = 0x0035B548; // type:func
 SkyHintRenderFront2Back = 0x0035B5D8; // type:func
 SkyNoStandard = 0x0035B5E0; // type:func
 

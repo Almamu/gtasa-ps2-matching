@@ -47,10 +47,13 @@ extern "C" RwBool _rwDeviceRegisterPlugin()
 extern "C" RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
 extern "C" RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
 
-struct SkyRasterMipmapState
+struct SkyRasterStreamState
 {
     RwUInt8 rasterState[0x14];
     RwUInt16 mipmapParameters;
+    RwUInt8 rasterState16[0x28 - 0x16];
+    RwUInt32 pixelDataSize;
+    RwUInt32 paletteDataSize;
 };
 
 static RwStream *SkyMipmapStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32, RwInt32)
@@ -60,7 +63,7 @@ static RwStream *SkyMipmapStreamRead(RwStream *stream, RwInt32 binaryLength, voi
     if (binaryLength == sizeof(mipmapParameters) && texture && texture->raster &&
         func_00332FE0(stream, &mipmapParameters, sizeof(mipmapParameters)))
     {
-        SkyRasterMipmapState *ext = RWPLUGINOFFSET(SkyRasterMipmapState, texture->raster, skyRasterExt);
+        SkyRasterStreamState *ext = RWPLUGINOFFSET(SkyRasterStreamState, texture->raster, skyRasterExt);
         ext->mipmapParameters = static_cast<RwUInt16>(mipmapParameters);
         return stream;
     }
@@ -72,7 +75,7 @@ static RwStream *SkyMipmapStreamWrite(RwStream *stream, RwInt32, const void *obj
     const RwTexture *texture = static_cast<const RwTexture *>(object);
     if (texture && texture->raster)
     {
-        const SkyRasterMipmapState *ext = RWPLUGINOFFSETCONST(SkyRasterMipmapState, texture->raster, skyRasterExt);
+        const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, texture->raster, skyRasterExt);
         RwInt32 mipmapParameters = ext->mipmapParameters;
         if (!func_00332F40(stream, &mipmapParameters, sizeof(mipmapParameters)))
             stream = NULL;
@@ -132,7 +135,7 @@ RwTexture *SetTextureMipmapK(RwTexture *texture, RwReal bias)
     if (texture && texture->raster)
     {
         const RwInt32 k = ClampTextureMipmapK(bias);
-        SkyRasterMipmapState *ext = RWPLUGINOFFSET(SkyRasterMipmapState, texture->raster, skyRasterExt);
+        SkyRasterStreamState *ext = RWPLUGINOFFSET(SkyRasterStreamState, texture->raster, skyRasterExt);
         ext->mipmapParameters = (ext->mipmapParameters & ~0xFFFu) | (k & 0xFFF);
         return texture;
     }
@@ -146,7 +149,7 @@ RwTexture *SetTextureMipmapL(RwTexture *texture, RwUInt32 l)
     {
         if (l > 3)
             l = 3;
-        SkyRasterMipmapState *ext = RWPLUGINOFFSET(SkyRasterMipmapState, texture->raster, skyRasterExt);
+        SkyRasterStreamState *ext = RWPLUGINOFFSET(SkyRasterStreamState, texture->raster, skyRasterExt);
         ext->mipmapParameters = (ext->mipmapParameters & ~0x3000u) | (l << 12);
         return texture;
     }
@@ -158,7 +161,7 @@ RwReal GetTextureMipmapK(const RwTexture *texture)
 {
     if (texture && texture->raster)
     {
-        const SkyRasterMipmapState *ext = RWPLUGINOFFSETCONST(SkyRasterMipmapState, texture->raster, skyRasterExt);
+        const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, texture->raster, skyRasterExt);
         RwInt32 k = ext->mipmapParameters & 0xFFF;
         if (k & 0x800)
             k |= ~0xFFF;
@@ -172,7 +175,7 @@ RwInt32 GetTextureMipmapL(const RwTexture *texture)
 {
     if (texture && texture->raster)
     {
-        const SkyRasterMipmapState *ext = RWPLUGINOFFSETCONST(SkyRasterMipmapState, texture->raster, skyRasterExt);
+        const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, texture->raster, skyRasterExt);
         return (ext->mipmapParameters & 0x3000) >> 12;
     }
 
@@ -187,6 +190,38 @@ extern "C" RwBool SkyTextureSetRaster(void *out, void *inOut, RwInt32)
     return TRUE;
 }
 
+extern "C" void func_00368DD8(RwRaster *raster);
+
+enum
+{
+    skyRASTER_RETAIN_PALETTE_CACHE = 0x40, // Inferred from the invalidation guard at 0x0035B37C.
+    rwRASTERPALETTELOCKEDREAD = 0x08,
+    rwRASTERPALETTELOCKEDWRITE = 0x10
+};
+
+extern "C" RwBool SkyRasterLockPalette(void *paletteOut, void *rasterIn, RwInt32 lockMode)
+{
+    RwRaster *raster = static_cast<RwRaster *>(rasterIn);
+    RwUInt8 **palette = static_cast<RwUInt8 **>(paletteOut);
+    if (raster->cFormat & ((rwRASTERFORMATPAL4 | rwRASTERFORMATPAL8) >> 8))
+    {
+        if (raster->cFlags & rwRASTERDONTALLOCATE)
+            return FALSE;
+
+        const RwInt32 writing = lockMode & rwRASTERLOCKWRITE;
+        if (writing && !(raster->cFlags & skyRASTER_RETAIN_PALETTE_CACHE))
+            func_00368DD8(raster);
+
+        *palette = raster->palette;
+        if (writing)
+            raster->privateFlags |= rwRASTERPALETTELOCKEDWRITE;
+        if (lockMode & rwRASTERLOCKREAD)
+            raster->privateFlags |= rwRASTERPALETTELOCKEDREAD;
+        return TRUE;
+    }
+    return FALSE;
+}
+
 extern "C" RwBool SkyHintRenderFront2Back(void *, void *, RwInt32)
 {
     return TRUE;
@@ -195,4 +230,30 @@ extern "C" RwBool SkyHintRenderFront2Back(void *, void *, RwInt32)
 extern "C" RwBool SkyNoStandard(void *, void *, RwInt32)
 {
     return FALSE;
+}
+
+extern "C" RwUInt32 _rwStringStreamGetSize(const RwChar *string);
+
+enum
+{
+    rwCHUNKHEADERSIZE = 12,
+    skyNATIVE_TEXTURE_HEADER_SIZE = 8,
+    skyNATIVE_RASTER_HEADER_SIZE = 0x40
+};
+
+// The texture and raster chunks are written at 0x003579A0, 0x00357A20, 0x00357464 and 0x00357498.
+extern "C" RwBool SkyNativeTextureGetSize(void *sizeOut, void *textureIn, RwInt32)
+{
+    const RwTexture *texture = static_cast<RwTexture *>(textureIn);
+    RwUInt32 *size = static_cast<RwUInt32 *>(sizeOut);
+
+    *size = rwCHUNKHEADERSIZE + skyNATIVE_TEXTURE_HEADER_SIZE;
+    *size += rwCHUNKHEADERSIZE + _rwStringStreamGetSize(texture->name);
+    const RwUInt32 maskSize = _rwStringStreamGetSize(texture->mask);
+    const RwRaster *raster = texture->raster;
+    *size += rwCHUNKHEADERSIZE + maskSize;
+
+    const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, raster, skyRasterExt);
+    *size = ext->pixelDataSize + ext->paletteDataSize + *size + 3 * rwCHUNKHEADERSIZE + skyNATIVE_RASTER_HEADER_SIZE;
+    return TRUE;
 }

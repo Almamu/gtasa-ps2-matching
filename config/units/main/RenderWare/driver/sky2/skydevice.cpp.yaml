@@ -10,7 +10,9 @@ matched:
 - SetTextureMipmapK__FP9RwTexturef
 - SetTextureMipmapL__FP9RwTextureUi
 - SkyHintRenderFront2Back
+- SkyNativeTextureGetSize
 - SkyNoStandard
+- SkyRasterLockPalette
 - SkyTextureSetRaster
 - _rwDeviceRegisterPlugin
 constants:
