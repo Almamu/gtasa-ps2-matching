@@ -143,3 +143,16 @@ void ClearTextureCacheLocks()
 
     D_00601180.lastLockedEntry = D_00601180.entryCapacity;
 }
+
+// Name inferred from the cache-disabled guard and the raster presence flag at 0x00369900.
+RwRaster *SetRasterCachePresent(RwRaster *raster, RwBool present)
+{
+    if (!D_00601180.enabled)
+    {
+        SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+        // With cache management disabled, the link slot holds a presence sentinel (0x0036992C).
+        ext->cacheEntry = reinterpret_cast<SkyTextureCacheEntry *>(static_cast<RwUInt32>(present != FALSE));
+        return raster;
+    }
+    return NULL;
+}

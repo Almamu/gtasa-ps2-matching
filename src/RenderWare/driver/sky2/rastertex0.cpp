@@ -89,3 +89,15 @@ RwRaster *GetRasterMipTbp(RwRaster *raster, RwUInt32 *high1, RwUInt32 *low1, RwU
     *high2 = ext->mipTbp2High;
     return raster;
 }
+
+extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
+                              RwUInt32 bufferWidth, RwUInt32 bitsPerPixel, RwUInt32 pixelStorageMode, RwInt32 stride);
+
+// The DMA upload at 0x00369940 requires a 16-byte source address. Name inferred.
+RwBool SkyRasterUploadAlignedPixels(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
+                                   RwUInt32 bufferWidth, RwUInt32 bitsPerPixel, RwUInt32 pixelStorageMode, RwInt32 stride)
+{
+    if ((reinterpret_cast<RwUInt32>(pixels) & 0xF) == 0)
+        func_00367258(width, height, pixels, basePointer, bufferWidth, bitsPerPixel, pixelStorageMode, stride);
+    return TRUE;
+}
