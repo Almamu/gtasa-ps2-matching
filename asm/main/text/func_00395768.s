@@ -28,7 +28,7 @@ glabel func_00395768
     /* 295924 003957A4 2D100000 */   daddu     $v0, $zero, $zero
     /* 295928 003957A8 3400605A */  blezl      $s3, .L0039587C
     /* 29592C 003957AC 4000B07B */   lq        $s0, 0x40($sp)
-    /* 295930 003957B0 60BC0D0C */  jal        func_0036F180
+    /* 295930 003957B0 60BC0D0C */  jal        RxPipelineNodeGetInitData
     /* 295934 003957B4 2D202002 */   daddu     $a0, $s1, $zero
     /* 295938 003957B8 2D284000 */  daddu      $a1, $v0, $zero
     /* 29593C 003957BC 0700A050 */  beql       $a1, $zero, .L003957DC
@@ -41,7 +41,7 @@ glabel func_00395768
     /* 295954 003957D4 28000010 */  b          .L00395878
     /* 295958 003957D8 2D100000 */   daddu     $v0, $zero, $zero
   .L003957DC:
-    /* 29595C 003957DC 62BC0D0C */  jal        func_0036F188
+    /* 29595C 003957DC 62BC0D0C */  jal        RxPipelineNodeCreateInitData
     /* 295960 003957E0 40000524 */   addiu     $a1, $zero, 0x40
     /* 295964 003957E4 2D204000 */  daddu      $a0, $v0, $zero
     /* 295968 003957E8 13008010 */  beqz       $a0, .L00395838
@@ -69,7 +69,7 @@ glabel func_00395768
   .L0039583C:
     /* 2959BC 0039583C 0E00A010 */  beqz       $a1, .L00395878
     /* 2959C0 00395840 2D100000 */   daddu     $v0, $zero, $zero
-    /* 2959C4 00395844 60BC0D0C */  jal        func_0036F180
+    /* 2959C4 00395844 60BC0D0C */  jal        RxPipelineNodeGetInitData
     /* 2959C8 00395848 2D202002 */   daddu     $a0, $s1, $zero
     /* 2959CC 0039584C 2D284000 */  daddu      $a1, $v0, $zero
     /* 2959D0 00395850 40181000 */  sll        $v1, $s0, 1

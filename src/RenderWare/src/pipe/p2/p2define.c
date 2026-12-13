@@ -695,25 +695,9 @@ RwUInt32 *RxPipelineNodeFindOutputByName(RxPipelineNode *node, const RwChar *out
     return NULL;
 }
 
-RwUInt32 *RxPipelineNodeFindOutputByIndex(RxPipelineNode *node, RwUInt32 outputindex)
-{
-    if (node != NULL && node->nodeDef != NULL && outputindex < node->numOutputs)
-    {
-        return &node->outputs[outputindex];
-    }
+extern RwUInt32 *RxPipelineNodeFindOutputByIndex(RxPipelineNode *node, RwUInt32 outputindex);
 
-    return NULL;
-}
-
-RxPipelineNode *RxPipelineNodeFindInput(RxPipelineNode *node)
-{
-    if (node != NULL && node->nodeDef != NULL)
-    {
-        return node;
-    }
-
-    return NULL;
-}
+extern RxPipelineNode *RxPipelineNodeFindInput(RxPipelineNode *node);
 
 RxPipeline *RxPipelineNodeRequestCluster(RxPipeline *pipeline, RxPipelineNode *node, RxClusterDefinition *clusterDef)
 {
@@ -777,32 +761,6 @@ RxPipeline *RxPipelineNodeReplaceCluster(RxPipeline *pipeline, RxPipelineNode *n
     }
 
     return NULL;
-}
-
-void *RxPipelineNodeCreateInitData(RxPipelineNode *node, RwUInt32 size)
-{
-    if (node->initializationData != NULL)
-    {
-        RwFree(node->initializationData);
-        node->initializationData = NULL;
-        node->initializationDataSize = 0;
-    }
-
-    node->initializationData = RwMalloc(size, rwMEMHINTDUR_EVENT | rwID_PIPEMODULE);
-    if (node->initializationData == NULL)
-    {
-        RWERRORCORE((E_RW_NOMEM, size));
-        return NULL;
-    }
-
-    node->initializationDataSize = size;
-
-    return node->initializationData;
-}
-
-void *RxPipelineNodeGetInitData(RxPipelineNode *node)
-{
-    return node->initializationData;
 }
 
 /* (vc6frame, 2026-11-15) Matches rwcore.lib's object. The frame (0x14) comes from PipelineUnlockTopSort's result going
@@ -1115,47 +1073,6 @@ RxPipeline *RxPipelineLock(RxPipeline *pipeline)
     return pipeline;
 }
 
-RxPipeline *RxPipelineClone(RxPipeline *pipeline)
-{
-    if (pipeline != NULL && !pipeline->locked)
-    {
-        RxPipeline *clonePipe;
-        RxPipeline *result;
-
-        clonePipe = RxPipelineCreate();
-
-        if (clonePipe != NULL)
-        {
-            clonePipe->pluginId = pipeline->pluginId;
-            clonePipe->pluginData = pipeline->pluginData;
-
-            if (pipeline->numNodes == 0)
-            {
-                return clonePipe;
-            }
-
-            result = RxPipelineLock(clonePipe);
-
-            if (result != NULL)
-            {
-                if (LockPipelineExpandData(clonePipe, pipeline))
-                {
-                    result = RxLockedPipeUnlock(clonePipe);
-
-                    if (result != NULL)
-                    {
-                        return clonePipe;
-                    }
-                }
-            }
-
-            _rxPipelineDestroy(clonePipe);
-        }
-    }
-
-    return NULL;
-}
-
 RxPipelineNode *RxPipelineFindNodeByName(RxPipeline *pipeline, const RwChar *name, RxPipelineNode *start,
                                          RwInt32 *nodeIndex)
 {
@@ -1204,15 +1121,7 @@ RxPipelineNode *RxPipelineFindNodeByName(RxPipeline *pipeline, const RwChar *nam
     return NULL;
 }
 
-RxPipelineNode *RxPipelineFindNodeByIndex(RxPipeline *pipeline, RwUInt32 nodeindex)
-{
-    if (pipeline != NULL && nodeindex < pipeline->numNodes)
-    {
-        return &pipeline->nodes[nodeindex];
-    }
-
-    return NULL;
-}
+extern RxPipelineNode *RxPipelineFindNodeByIndex(RxPipeline *pipeline, RwUInt32 nodeindex);
 
 /* The original inlines RxLockedPipeAddPath. prevnode is NULL from its declaration (the original zeroes it, in esi,
  * ahead of the too-many-nodes test; Android sets it after va_start): set after va_start, VC6 kept pipeline out of ebp
@@ -1348,25 +1257,6 @@ RxPipeline *RxLockedPipeReplaceNode(RxPipeline *pipeline, RxPipelineNode *node, 
         PipelineNodeDestroy(node, pipeline);
 
         return pipeline;
-    }
-
-    return NULL;
-}
-
-RxPipeline *RxLockedPipeDeleteNode(RxPipeline *pipeline, RxPipelineNode *node)
-{
-    RwBool deletable;
-
-    if (pipeline != NULL && pipeline->locked && node != NULL)
-    {
-        deletable = (node->nodeDef != NULL);
-
-        if (deletable)
-        {
-            PipelineNodeDestroy(node, pipeline);
-
-            return pipeline;
-        }
     }
 
     return NULL;

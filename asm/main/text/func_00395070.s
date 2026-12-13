@@ -15,7 +15,7 @@ glabel func_00395070
     /* 2951F8 00395078 2005BFFF */  sd         $ra, 0x520($sp)
     /* 2951FC 0039507C 2D880000 */  daddu      $s1, $zero, $zero
     /* 295200 00395080 4005B07F */  sq         $s0, 0x540($sp)
-    /* 295204 00395084 60BC0D0C */  jal        func_0036F180
+    /* 295204 00395084 60BC0D0C */  jal        RxPipelineNodeGetInitData
     /* 295208 00395088 1400908C */   lw        $s0, 0x14($a0)
     /* 29520C 0039508C 2D484000 */  daddu      $t1, $v0, $zero
     /* 295210 00395090 E7002051 */  beql       $t1, $zero, .L00395430
