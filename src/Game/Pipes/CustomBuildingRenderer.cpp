@@ -267,7 +267,10 @@ void CCustomBuildingRenderer::Update()
 void CCustomBuildingRenderer::UpdateDayNightBalanceParam()
 {
     float fBDN = 0.0f;
-    const float minutes = CClock::GetMinutesSinceMidnight();
+    const uint32 hoursInMinutes = CClock::GetGameClockHours() * CLOCK_MINUTES_PER_HOUR;
+    const uint32 minutesInCurrentHour = CClock::GetGameClockMinutes();
+    const int minutesElapsed = minutesInCurrentHour + hoursInMinutes;
+    const float minutes = CClock::ms_nGameClockSeconds / static_cast<float>(CLOCK_SECONDS_PER_MINUTE) + minutesElapsed;
 
     // 1 is night and 0 day: night until 6:00, fading to day by 7:00, day until 20:00, fading to night by 21:00
     if (minutes < BUILDING_DN_DAWN_START)
