@@ -38,14 +38,10 @@ struct RwPluginRegistry
 RwBool _rwPluginRegistryOpen(void);
 RwBool _rwPluginRegistryClose(void);
 
-typedef struct RegistryError
-{
-    RwInt32 pluginID;
-    RwInt32 errorCode;
-} RegistryError;
+typedef RwError RegistryError;
 
 extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern void func_003332A0(RegistryError *error);
+extern RwError *func_003332A0(RwError *error);
 
 #define SetRegistryError(code) \
     do \
