@@ -5495,6 +5495,8 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateSubTask(int iSubTaskType, CPed *pPe
             fTimeLapsed = CTimer::GetTimeInMilliseconds() - m_iNeedToMoveInCloserTime;
         else
             fTimeLapsed = 0.0f;
+        // The PS2 reads the target before the first seek-time test (0x40F83C).
+        CPed *pTargetPed = m_pTargetPed;
         float fRadius;
         if (fTimeLapsed < fMinTime)
             pSubTask = new TTaskComplexSeekEntityStandard(m_pTargetPed, 50000, 1000,
@@ -5505,7 +5507,7 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateSubTask(int iSubTaskType, CPed *pPe
         else if (fTimeLapsed > fMaxTime)
         {
             CVector vDir;
-            vDir.FromSubtract(m_pTargetPed->GetPosition(), pPed->GetPosition());
+            vDir.FromSubtract(pTargetPed->GetPosition(), pPed->GetPosition());
             vDir.z = 0.0f;
             vDir.Normalise();
             CVector vNorm(-vDir.y, vDir.x, 0.0f);
@@ -7120,43 +7122,59 @@ CTask *CTaskComplexRoadRage::CreateSubTask(int iSubTaskType, CPed *pPed) const
 {
     if (m_pTargetPed == NULL)
         return NULL;
+    CTask *pSubTask;
     switch (iSubTaskType)
     {
     case CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT:
-        return new CTaskComplexKillPedOnFoot(m_pTargetPed, -1, CTaskComplexKillPedOnFoot::NO_DUCKING, 0, 0,
-                                             CTaskComplexKillPedOnFoot::COMPETENCE_AVERAGE);
+        pSubTask = new CTaskComplexKillPedOnFoot(m_pTargetPed, -1, CTaskComplexKillPedOnFoot::NO_DUCKING, 0, 0,
+                                               CTaskComplexKillPedOnFoot::COMPETENCE_AVERAGE);
+        break;
     case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
-        return new CTaskComplexLeaveCar(pPed->m_pMyVehicle, 0, 0, true, false);
+        pSubTask = new CTaskComplexLeaveCar(pPed->m_pMyVehicle, 0, 0, true, false);
+        break;
     case CTaskTypes::TASK_COMPLEX_TURN_TO_FACE_ENTITY:
-        return new CTaskComplexTurnToFaceEntityOrCoord(m_pTargetPed, CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac,
-                                                       CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
+        pSubTask = new CTaskComplexTurnToFaceEntityOrCoord(
+            m_pTargetPed, CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac,
+            CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
+        break;
     case CTaskTypes::TASK_SIMPLE_SHAKE_FIST:
-        return new CTaskSimpleShakeFist();
+        pSubTask = new CTaskSimpleShakeFist();
+        break;
     case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
         if (m_pTargetPed->m_pMyVehicle)
         {
             float inflictorRadius =
                 CModelInfo::GetColModel(m_pTargetPed->m_pMyVehicle->GetModelIndex()).GetBoundRadius();
             // Android passes 2.0f twice here; the original reads the template's constants
-            return new TTaskComplexSeekEntityStandard(m_pTargetPed->m_pMyVehicle, ROAD_RAGE_SEEK_TIME,
-                                                      ATTACK_SEEK_PERIOD, inflictorRadius + 1.0f,
-                                                      TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
-                                                      TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
-                                                      true, true);
+            pSubTask = new TTaskComplexSeekEntityStandard(
+                m_pTargetPed->m_pMyVehicle, ROAD_RAGE_SEEK_TIME, ATTACK_SEEK_PERIOD, inflictorRadius + 1.0f,
+                TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
+                TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
+            break;
         }
-        return new CTaskComplexKillPedOnFoot(m_pTargetPed, -1, CTaskComplexKillPedOnFoot::NO_DUCKING, 0, 0,
-                                             CTaskComplexKillPedOnFoot::COMPETENCE_AVERAGE);
+        pSubTask = new CTaskComplexKillPedOnFoot(m_pTargetPed, -1, CTaskComplexKillPedOnFoot::NO_DUCKING, 0, 0,
+                                               CTaskComplexKillPedOnFoot::COMPETENCE_AVERAGE);
+        break;
     case CTaskTypes::TASK_COMPLEX_DESTROY_CAR:
         if (m_pTargetPed->m_pMyVehicle)
-            return new CTaskComplexDestroyCar(m_pTargetPed->m_pMyVehicle, 0, 0, 0);
-        return new CTaskComplexKillPedOnFoot(m_pTargetPed, -1, CTaskComplexKillPedOnFoot::NO_DUCKING, 0, 0,
-                                             CTaskComplexKillPedOnFoot::COMPETENCE_AVERAGE);
+        {
+            pSubTask = new CTaskComplexDestroyCar(m_pTargetPed->m_pMyVehicle, 0, 0, 0);
+            break;
+        }
+        pSubTask = new CTaskComplexKillPedOnFoot(m_pTargetPed, -1, CTaskComplexKillPedOnFoot::NO_DUCKING, 0, 0,
+                                               CTaskComplexKillPedOnFoot::COMPETENCE_AVERAGE);
+        break;
     case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER:
-        return new CTaskComplexEnterCarAsDriver(pPed->m_pMyVehicle);
+        pSubTask = new CTaskComplexEnterCarAsDriver(pPed->m_pMyVehicle);
+        break;
     case CTaskTypes::TASK_FINISHED:
-        return NULL;
+        pSubTask = NULL;
+        break;
+    default:
+        pSubTask = NULL;
+        break;
     }
-    return NULL;
+    return pSubTask;
 }
 
 // No constructor on the PS2: nothing builds a CTaskComplexKillAllThreats, and the code its constructor would have
