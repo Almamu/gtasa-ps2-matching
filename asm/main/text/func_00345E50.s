@@ -100,18 +100,18 @@ glabel func_00345E50
   .L00345FA0:
     /* 246120 00345FA0 7810828F */  lw         $v0, %gp_rel(textureModule)($gp)
     /* 246124 00345FA4 B0509026 */  addiu      $s0, $s4, %lo(ourGlobals)
-    /* 246128 00345FA8 A0C785AF */  sw         $a1, %gp_rel(D_00667990)($gp)
+    /* 246128 00345FA8 A0C785AF */  sw         $a1, %gp_rel(dummyTexDict)($gp)
     /* 24612C 00345FAC 21405000 */  addu       $t0, $v0, $s0
     /* 246130 00345FB0 1300A010 */  beqz       $a1, .L00346000
     /* 246134 00345FB4 100005AD */   sw        $a1, 0x10($t0)
-    /* 246138 00345FB8 3400023C */  lui        $v0, %hi(func_00346B00)
-    /* 24613C 00345FBC 3400033C */  lui        $v1, %hi(func_00346AB8)
-    /* 246140 00345FC0 006B4224 */  addiu      $v0, $v0, %lo(func_00346B00)
+    /* 246138 00345FB8 3400023C */  lui        $v0, %hi(TextureDefaultFind)
+    /* 24613C 00345FBC 3400033C */  lui        $v1, %hi(TextureDefaultRead)
+    /* 246140 00345FC0 006B4224 */  addiu      $v0, $v0, %lo(TextureDefaultFind)
     /* 246144 00345FC4 3400043C */  lui        $a0, %hi(func_003455B0)
-    /* 246148 00345FC8 3400053C */  lui        $a1, %hi(func_00346A18)
-    /* 24614C 00345FCC B86A6324 */  addiu      $v1, $v1, %lo(func_00346AB8)
+    /* 246148 00345FC8 3400053C */  lui        $a1, %hi(TextureDefaultMipmapName)
+    /* 24614C 00345FCC B86A6324 */  addiu      $v1, $v1, %lo(TextureDefaultRead)
     /* 246150 00345FD0 B0558424 */  addiu      $a0, $a0, %lo(func_003455B0)
-    /* 246154 00345FD4 186AA524 */  addiu      $a1, $a1, %lo(func_00346A18)
+    /* 246154 00345FD4 186AA524 */  addiu      $a1, $a1, %lo(TextureDefaultMipmapName)
     /* 246158 00345FD8 180002AD */  sw         $v0, 0x18($t0)
     /* 24615C 00345FDC 2D106002 */  daddu      $v0, $s3, $zero
     /* 246160 00345FE0 140003AD */  sw         $v1, 0x14($t0)

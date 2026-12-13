@@ -85,9 +85,9 @@ glabel func_0033E0D8
     /* 23E378 0033E1F8 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E37C 0033E1FC 07040524 */   addiu     $a1, $zero, 0x407
     /* 23E380 0033E200 3400063C */  lui        $a2, %hi(func_00345E50)
-    /* 23E384 0033E204 3400073C */  lui        $a3, %hi(func_00345CB8)
+    /* 23E384 0033E204 3400073C */  lui        $a3, %hi(_rwTextureClose)
     /* 23E388 0033E208 505EC624 */  addiu      $a2, $a2, %lo(func_00345E50)
-    /* 23E38C 0033E20C B85CE724 */  addiu      $a3, $a3, %lo(func_00345CB8)
+    /* 23E38C 0033E20C B85CE724 */  addiu      $a3, $a3, %lo(_rwTextureClose)
     /* 23E390 0033E210 25800202 */  or         $s0, $s0, $v0
     /* 23E394 0033E214 34000424 */  addiu      $a0, $zero, 0x34
     /* 23E398 0033E218 BCFA0C0C */  jal        RwEngineRegisterPlugin

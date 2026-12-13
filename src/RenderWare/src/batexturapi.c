@@ -3,9 +3,11 @@
 #include "batextur.h"
 #include "plcore/batkreg.h"
 
-enum { rwID_COREPLUGIN = 1, E_RW_READTEXMASK = 0x16, rwMEMHINTDUR_EVENT = 0x30000 };
+enum { rwID_COREPLUGIN = 1, E_RW_READTEXMASK = 0x16, rwMEMHINTDUR_EVENT = 0x30000, rwTEXTUREMAXMIPLEVELS = 16 };
 
 extern const RwChar nullTextureMaskName[];
+extern const RwChar textureMipmapSuffixDigits[];
+extern RwTexDictionary *dummyTexDict;
 extern RwModuleInfo textureModule;
 extern RwInt32 _rwTextureFreeListBlockSize;
 extern RwInt32 _rwTextureFreeListPreallocBlocks;
@@ -15,6 +17,9 @@ extern RwInt32 _rwTexDictionaryFreeListPreallocBlocks;
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
 extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
+
+extern RwTexture *TextureDefaultNormalRead(const RwChar *name, const RwChar *maskName);
+extern RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *maskName);
 
 #define SetTextureError(args) \
     do \
@@ -298,7 +303,7 @@ RwTexDictionary *RwTexDictionaryCreate(void)
     return dict;
 }
 
-RwBool RwTexDictionaryDestroy(RwTexDictionary *dict)
+static inline RwBool TextureDictionaryDestroy(RwTexDictionary *dict)
 {
     if (RWTEXTUREGLOBAL(currentTexDict) == dict)
     {
@@ -314,6 +319,11 @@ RwBool RwTexDictionaryDestroy(RwTexDictionary *dict)
     RWSRCGLOBAL(memoryFree)(RWTEXTUREGLOBAL(texDictFreeList), dict);
 
     return TRUE;
+}
+
+RwBool RwTexDictionaryDestroy(RwTexDictionary *dict)
+{
+    return TextureDictionaryDestroy(dict);
 }
 
 RwBool RwTextureDestroy(RwTexture *texture)
@@ -391,4 +401,146 @@ RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
     }
 
     return texture;
+}
+
+void *_rwTextureClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    if (RWTEXTUREGLOBAL(scratchMem))
+    {
+        RwFree(RWTEXTUREGLOBAL(scratchMem));
+        RWTEXTUREGLOBAL(scratchMem) = NULL;
+        RWTEXTUREGLOBAL(scratchMemSize) = 0;
+    }
+
+    if (RWTEXTUREGLOBAL(textureFreeList) && RWTEXTUREGLOBAL(texDictFreeList))
+    {
+        RwLLLink *cur, *end;
+
+        cur = rwLinkListGetFirstLLLink(&RWTEXTUREGLOBAL(texDictList));
+        end = rwLinkListGetTerminator(&RWTEXTUREGLOBAL(texDictList));
+
+        while (cur != end)
+        {
+            RwTexDictionary *dict = rwLLLinkGetData(cur, RwTexDictionary, lInInstance);
+            RwLLLink *next = rwLLLinkGetNext(cur);
+
+            if (dict == dummyTexDict)
+            {
+                TextureDictionaryDestroy(dummyTexDict);
+                dummyTexDict = NULL;
+                break;
+            }
+
+            cur = next;
+        }
+    }
+
+    if (RWTEXTUREGLOBAL(textureFreeList))
+    {
+        RwFreeListDestroy(RWTEXTUREGLOBAL(textureFreeList));
+        RWTEXTUREGLOBAL(textureFreeList) = NULL;
+    }
+
+    if (RWTEXTUREGLOBAL(texDictFreeList))
+    {
+        RwFreeListDestroy(RWTEXTUREGLOBAL(texDictFreeList));
+        RWTEXTUREGLOBAL(texDictFreeList) = NULL;
+    }
+
+    textureModule.numInstances--;
+
+    return instance;
+}
+
+RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName)
+{
+    RwTexture *texture;
+
+    if (RWTEXTUREGLOBAL(mipmapping))
+    {
+        texture = TextureDefaultMipmapRead(name, maskName);
+    }
+    else
+    {
+        texture = TextureDefaultNormalRead(name, maskName);
+    }
+
+    return texture;
+}
+
+
+RwTexture *TextureDefaultFind(const RwChar *name)
+{
+    RwTexDictionary *dict;
+    RwTexture *result;
+
+    dict = RWTEXTUREGLOBAL(currentTexDict);
+    if (dict)
+    {
+        result = RwTexDictionaryFindNamedTexture(dict, name);
+        return result;
+    }
+    else
+    {
+        RwLLLink *end, *cur;
+
+        end = rwLinkListGetTerminator(&RWTEXTUREGLOBAL(texDictList));
+        cur = rwLinkListGetFirstLLLink(&RWTEXTUREGLOBAL(texDictList));
+
+        while (cur != end)
+        {
+            dict = rwLLLinkGetData(cur, RwTexDictionary, lInInstance);
+
+            result = RwTexDictionaryFindNamedTexture(dict, name);
+            if (result)
+            {
+                return result;
+            }
+
+            cur = rwLLLinkGetNext(cur);
+        }
+    }
+
+    return NULL;
+}
+
+
+static inline RwChar CalculateIndexCharacter(RwUInt8 mipLevel)
+{
+    RwChar result;
+
+    if (mipLevel > 0 && mipLevel < rwTEXTUREMAXMIPLEVELS)
+    {
+        result = textureMipmapSuffixDigits[mipLevel];
+    }
+    else
+    {
+        result = '\0';
+    }
+
+    return result;
+}
+
+
+RwBool TextureDefaultMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format)
+{
+    RwChar suffix;
+    RwChar mipCharacterString[3]; /* "m", the level's character and the terminator */
+
+    mipCharacterString[0] = 'm';
+    suffix = CalculateIndexCharacter(mipLevel);
+    mipCharacterString[1] = suffix;
+    mipCharacterString[2] = '\0';
+
+    if (suffix)
+    {
+        rwstrcat(name, mipCharacterString);
+
+        if (maskName && maskName[0])
+        {
+            rwstrcat(maskName, mipCharacterString);
+        }
+    }
+
+    return TRUE;
 }
