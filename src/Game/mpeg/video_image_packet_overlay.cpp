@@ -1,11 +1,11 @@
-// EE-width aliases used by the SDK register definitions.
-typedef unsigned int u_int;
-typedef unsigned long long u_long;
-typedef unsigned __int128 u_long128;
-typedef unsigned short u_short;
-typedef unsigned char u_char;
-#include "../../../deps/sdk-3.0.3/rtlibs/ee/include/eestruct.h"
+#include <eekernel.h>
+#include "video_output_buffer.h"
 #include "Game/RwStuff/MemoryMgr.h"
+
+// The SDK register setters expect a 64-bit u_long on the EE.
+#define u_long unsigned long long
+typedef unsigned __int128 u_long128;
+#include "../../../deps/sdk-3.0.3/rtlibs/ee/include/eestruct.h"
 
 typedef unsigned __int128 GifQuadword;
 
@@ -117,7 +117,9 @@ struct MovieDisplayWork
     unsigned char displayBuffers[0x800];
     int countVblanks;
     int vblankCount;
-    unsigned char playbackBuffers[0x6730A8 - 0x808];
+    int imageTransferPending;
+    unsigned char playbackBuffers[0x673094 - 0x80C];
+    VideoOutputBuffer output;
     int droppedFrames;
     unsigned char displayState[0x673110 - 0x6730AC];
     sceGifTag gifTag;
@@ -194,4 +196,18 @@ extern "C" void endDisplay()
 {
     movieDisplay()->countVblanks = 0;
     movieDisplay()->droppedFrames = 0;
+}
+
+extern "C" void voBufDecCount(VideoOutputBuffer *);
+
+// 0x00899EA0, name invented.
+extern "C" int onMovieImageComplete(int)
+{
+    if (movieDisplay()->imageTransferPending)
+    {
+        voBufDecCount(&movieDisplay()->output);
+        movieDisplay()->imageTransferPending = 0;
+    }
+    ExitHandler();
+    return 0;
 }
