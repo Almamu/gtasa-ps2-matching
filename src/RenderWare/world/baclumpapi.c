@@ -790,3 +790,90 @@ RpAtomic *RpAtomicStreamRead(RwStream *stream)
 
     return func_00377628(stream, &fl, &gl);
 }
+
+extern const RwPluginRegistry *_rwPluginRegistryCopyObject(const RwPluginRegistry *registry, void *destination,
+                                                           const void *source);
+
+enum { rwID_WORLDPLUGIN = 2, rpERROR_ATOMICNOFRAME = 5 };
+#define RWERRORWORLD(code) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_WORLDPLUGIN; \
+        error.errorCode = func_003331D8(code); \
+        func_003332A0(&error); \
+    } while (0)
+
+typedef struct RpClumpCloneStatus RpClumpCloneStatus;
+
+struct RpClumpCloneStatus
+{
+    RpClump *oldClump;
+    RpClump *newClump;
+    RwBool success;
+};
+
+static RpAtomic *ClumpAtomicCloneAndAttach(RpAtomic *atomic, void *pData)
+{
+    RpClumpCloneStatus *cloneStatus = (RpClumpCloneStatus *)pData;
+    RpAtomic *newAtomic;
+    RwFrame *frame;
+
+    newAtomic = RpAtomicClone(atomic);
+    if (!newAtomic)
+    {
+        cloneStatus->success = FALSE;
+        return NULL;
+    }
+
+    frame = RpAtomicGetFrame(atomic);
+    if (frame)
+    {
+        RpAtomicSetFrame(newAtomic, frame->root);
+        RpClumpAddAtomic(cloneStatus->newClump, newAtomic);
+
+        return atomic;
+    }
+
+    RpAtomicDestroy(newAtomic);
+    RWERRORWORLD(rpERROR_ATOMICNOFRAME);
+    return NULL;
+}
+
+RpClump *RpClumpClone(RpClump *clump)
+{
+    RpClumpCloneStatus clumpCloneStatus;
+    RwFrame *clone;
+
+    clumpCloneStatus.oldClump = clump;
+    clumpCloneStatus.newClump = RpClumpCreate();
+    if (!clumpCloneStatus.newClump)
+    {
+        return NULL;
+    }
+
+    clone = _rwFrameCloneAndLinkClones(RpClumpGetFrame(clumpCloneStatus.oldClump));
+    RpClumpSetFrame(clumpCloneStatus.newClump, clone);
+    if (!clone)
+    {
+        RpClumpDestroy(clumpCloneStatus.newClump);
+        return NULL;
+    }
+
+    clumpCloneStatus.success = TRUE;
+    RpClumpForAllAtomics(clumpCloneStatus.oldClump, ClumpAtomicCloneAndAttach, &clumpCloneStatus);
+
+    _rwFramePurgeClone(RpClumpGetFrame(clumpCloneStatus.oldClump));
+
+    if (!clumpCloneStatus.success)
+    {
+        RpClumpDestroy(clumpCloneStatus.newClump);
+        return NULL;
+    }
+
+    clumpCloneStatus.newClump->callback = clumpCloneStatus.oldClump->callback;
+
+    _rwPluginRegistryCopyObject(&clumpTKList, clumpCloneStatus.newClump, clumpCloneStatus.oldClump);
+
+    return clumpCloneStatus.newClump;
+}
