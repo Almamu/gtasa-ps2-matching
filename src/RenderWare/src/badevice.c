@@ -85,18 +85,6 @@ static RwBool CorePluginAttach(void)
     return state >= 0;
 }
 
-static void *MallocWrapper(RwFreeList *fl, RwUInt32 hint)
-{
-    return RwMalloc(fl->entrySize, hint);
-}
-
-static RwFreeList *FreeWrapper(RwFreeList *fl, void *pData)
-{
-    RwFree(pData);
-
-    return fl;
-}
-
 /* inlined into RwEngineOpen, with no address of its own */
 static RwBool EngineOpen(RwDevice *device, RwEngineOpenParams *initParams)
 {
@@ -138,24 +126,6 @@ static RwBool EngineOpen(RwDevice *device, RwEngineOpenParams *initParams)
     RWERRORCORE((E_RW_NOMEM, engineTKList.sizeOfStruct));
 
     return FALSE;
-}
-
-RwUInt32 _rwGetNumEngineInstances(void)
-{
-    return engineInstancesOpened;
-}
-
-/* Clearing the argument and returning it once is the SDK's own idiom, as HAnimOpen and UVAnimOpen write it; Android's
-   returns NULL from the test, which cl 13 makes branchless (neg, sbb, and) */
-RwSubSystemInfo *RwEngineGetSubSystemInfo(RwSubSystemInfo *subSystemInfo, RwInt32 subSystemIndex)
-{
-    if (!_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETSUBSYSTEMINFO, subSystemInfo, NULL,
-                                subSystemIndex))
-    {
-        subSystemInfo = NULL;
-    }
-
-    return subSystemInfo;
 }
 
 RwBool RwEngineStop(void)
@@ -234,73 +204,6 @@ RwBool RwEngineOpen(RwEngineOpenParams *initParams)
     else
     {
         RWERRORCORE((E_RW_BADENGINESTATE));
-    }
-
-    return result;
-}
-
-RwBool RwEngineInit(const RwMemoryFunctions *memFuncs, RwUInt32 initFlags, RwUInt32 resArenaSize)
-{
-    RwBool result = FALSE;
-
-    RwEngineInstance = &staticGlobals;
-
-    if (initFlags & rwENGINEINITNOFREELISTS)
-    {
-        RWSRCGLOBAL(memoryAlloc) = MallocWrapper;
-        RWSRCGLOBAL(memoryFree) = FreeWrapper;
-        _rwFreeListEnable(FALSE);
-    }
-    else
-    {
-        RWSRCGLOBAL(memoryAlloc) = _rwFreeListAllocReal;
-        RWSRCGLOBAL(memoryFree) = _rwFreeListFreeReal;
-        _rwFreeListEnable(TRUE);
-    }
-
-    RWSRCGLOBAL(resArenaInitSize) = resArenaSize;
-
-    if (RWSRCGLOBAL(engineStatus) == rwENGINESTATUSIDLE)
-    {
-        /* open each module in turn; on a failure, close the ones already opened, in reverse order */
-        result = _rwStringOpen();
-        if (result)
-        {
-            result = _rwMemoryOpen(memFuncs);
-            if (result)
-            {
-                result = _rwFileSystemOpen();
-                if (result)
-                {
-                    result = _rwPluginRegistryOpen();
-                    if (result)
-                    {
-                        if (!CorePluginAttach())
-                        {
-                            result = FALSE;
-                        }
-                        else
-                        {
-                            result = _rwDeviceRegisterPlugin();
-                            if (result)
-                            {
-                                RWSRCGLOBAL(engineStatus) = rwENGINESTATUSINITED;
-
-                                return result;
-                            }
-                        }
-
-                        _rwPluginRegistryClose();
-                    }
-
-                    _rwFileSystemClose();
-                }
-
-                _rwMemoryClose();
-            }
-
-            _rwStringClose();
-        }
     }
 
     return result;

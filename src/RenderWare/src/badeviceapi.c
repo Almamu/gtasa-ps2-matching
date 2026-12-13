@@ -1,11 +1,18 @@
 #include "plcore/badevice.h"
+#include "plcore/bamemory.h"
 #include "plcore/batkreg.h"
 
 extern RwPluginRegistry engineTKList;
 extern RwUInt32 engineInstancesOpened;
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern void _rwFileSystemClose(void);
-extern void _rwMemoryClose(void);
+extern RwBool _rwFileSystemOpen(void);
+extern RwBool _rwStringOpen(void);
+extern void _rwStringClose(void);
+extern RwBool _rwDeviceRegisterPlugin(void);
+extern RwBool func_0033E0D8(void);
+extern void *func_003360A8(RwFreeList *freeList, RwUInt32 hint);
+extern RwFreeList *func_00336618(RwFreeList *freeList, void *entry);
 
 typedef RwBool (*RwDeviceSystemFn)(RwInt32 request, void *out, void *inOut, RwInt32 numIn);
 enum
@@ -28,6 +35,7 @@ enum
     rwDEVICESYSTEMGETMAXTEXTURESIZE = 19,
     rwID_COREPLUGIN = 1,
     E_RW_SYSTEMREQUEST = 0x18,
+    rwENGINEINITNOFREELISTS = 1,
     rwLIBRARYCURRENTVERSION = 0x36003
 };
 
@@ -88,6 +96,22 @@ inline RwBool _rwDeviceSystemRequest(RwDevice *device, RwInt32 requestID, void *
     }
 
     return result;
+}
+
+RwUInt32 _rwGetNumEngineInstances(void)
+{
+    return engineInstancesOpened;
+}
+
+RwSubSystemInfo *RwEngineGetSubSystemInfo(RwSubSystemInfo *subSystemInfo, RwInt32 subSystemIndex)
+{
+    if (!_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETSUBSYSTEMINFO, subSystemInfo, NULL,
+                                subSystemIndex))
+    {
+        subSystemInfo = NULL;
+    }
+
+    return subSystemInfo;
 }
 
 RwInt32 RwEngineGetNumSubSystems(void)
@@ -247,6 +271,80 @@ RwBool RwEngineTerm(void)
         _rwMemoryClose();
 
         RWSRCGLOBAL(engineStatus) = rwENGINESTATUSIDLE;
+    }
+
+    return result;
+}
+
+static void *MallocWrapper(RwFreeList *fl, RwUInt32 hint)
+{
+    return RwMalloc(fl->entrySize, hint);
+}
+
+static RwFreeList *FreeWrapper(RwFreeList *fl, void *pData)
+{
+    RwFree(pData);
+
+    return fl;
+}
+
+RwBool RwEngineInit(const RwMemoryFunctions *memFuncs, RwUInt32 initFlags, RwUInt32 resArenaSize)
+{
+    RwBool result = FALSE;
+
+    if (initFlags & rwENGINEINITNOFREELISTS)
+    {
+        RWSRCGLOBAL(memoryAlloc) = MallocWrapper;
+        RWSRCGLOBAL(memoryFree) = FreeWrapper;
+        _rwFreeListEnable(FALSE);
+    }
+    else
+    {
+        RWSRCGLOBAL(memoryAlloc) = func_003360A8;
+        RWSRCGLOBAL(memoryFree) = func_00336618;
+        _rwFreeListEnable(TRUE);
+    }
+
+    RWSRCGLOBAL(resArenaInitSize) = resArenaSize;
+
+    if (RWSRCGLOBAL(engineStatus) == rwENGINESTATUSIDLE)
+    {
+        /* open each module in turn; on a failure, close the ones already opened, in reverse order */
+        result = _rwStringOpen();
+        if (result)
+        {
+            result = _rwMemoryOpen(memFuncs);
+            if (result)
+            {
+                result = _rwFileSystemOpen();
+                if (result)
+                {
+                    result = _rwPluginRegistryOpen();
+                    if (result)
+                    {
+                        result = func_0033E0D8();
+                        if (result)
+                        {
+                            result = _rwDeviceRegisterPlugin();
+                            if (result)
+                            {
+                                RWSRCGLOBAL(engineStatus) = rwENGINESTATUSINITED;
+
+                                return result;
+                            }
+                        }
+
+                        _rwPluginRegistryClose();
+                    }
+
+                    _rwFileSystemClose();
+                }
+
+                _rwMemoryClose();
+            }
+
+            _rwStringClose();
+        }
     }
 
     return result;

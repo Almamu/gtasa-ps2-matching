@@ -9,15 +9,20 @@ matched:
 - RwEngineGetNumSubSystems
 - RwEngineGetNumVideoModes
 - RwEngineGetPluginOffset
+- RwEngineGetSubSystemInfo
 - RwEngineGetTextureMemorySize
 - RwEngineGetVersion
 - RwEngineGetVideoModeInfo
+- RwEngineInit
 - RwEngineRegisterPlugin
 - RwEngineSetFocus
 - RwEngineSetSubSystem
 - RwEngineSetVideoMode
 - RwEngineTerm
 - _rwDeviceSystemRequest
+- _rwGetNumEngineInstances
 constants:
+  FreeWrapper: 0x0033EEA8
+  MallocWrapper: 0x0033EE80
   _rwDeviceSystemRequest+0x54: 0x0064E320
   singleSubSystemName: 0x0064E2F8
