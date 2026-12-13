@@ -1,0 +1,5 @@
+src: src/RenderWare/src/pipe/p2/p2renderstateapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RxRenderStateVectorDestroy
+- RxRenderStateVectorGetDefaultRenderStateVector

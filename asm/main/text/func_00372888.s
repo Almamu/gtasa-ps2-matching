@@ -35,7 +35,7 @@ glabel func_00372888
     /* 272A60 003728E0 2D200002 */   daddu     $a0, $s0, $zero
     /* 272A64 003728E4 31004014 */  bnez       $v0, .L003729AC
     /* 272A68 003728E8 2D100002 */   daddu     $v0, $s0, $zero
-    /* 272A6C 003728EC 72CA0D0C */  jal        func_003729C8
+    /* 272A6C 003728EC 72CA0D0C */  jal        RxRenderStateVectorDestroy
     /* 272A70 003728F0 2D200002 */   daddu     $a0, $s0, $zero
     /* 272A74 003728F4 2D000010 */  b          .L003729AC
     /* 272A78 003728F8 2D100002 */   daddu     $v0, $s0, $zero
