@@ -42,7 +42,7 @@ glabel func_0038FD98
     /* 28FF88 0038FE08 0400028E */  lw         $v0, 0x4($s0)
     /* 28FF8C 0038FE0C 07004054 */  bnel       $v0, $zero, .L0038FE2C
     /* 28FF90 0038FE10 100000AE */   sw        $zero, 0x10($s0)
-    /* 28FF94 0038FE14 5A3F0E0C */  jal        func_0038FD68
+    /* 28FF94 0038FE14 5A3F0E0C */  jal        SkyMeshEntryDestroyNotify
     /* 28FF98 0038FE18 2D200002 */   daddu     $a0, $s0, $zero
     /* 28FF9C 0038FE1C C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 28FFA0 0038FE20 2D200002 */   daddu     $a0, $s0, $zero

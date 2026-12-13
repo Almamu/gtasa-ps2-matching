@@ -53,13 +53,13 @@ glabel func_003915B8
     /* 2917D4 00391654 2D304000 */  daddu      $a2, $v0, $zero
     /* 2917D8 00391658 0000628E */  lw         $v0, 0x0($s3)
     /* 2917DC 0039165C 03004010 */  beqz       $v0, .L0039166C
-    /* 2917E0 00391660 3900073C */   lui       $a3, %hi(func_0038FD68)
+    /* 2917E0 00391660 3900073C */   lui       $a3, %hi(SkyMeshEntryDestroyNotify)
     /* 2917E4 00391664 100040AC */  sw         $zero, 0x10($v0)
     /* 2917E8 00391668 000060AE */  sw         $zero, 0x0($s3)
   .L0039166C:
     /* 2917EC 0039166C 0400828E */  lw         $v0, 0x4($s4)
     /* 2917F0 00391670 2D286002 */  daddu      $a1, $s3, $zero
-    /* 2917F4 00391674 68FDE724 */  addiu      $a3, $a3, %lo(func_0038FD68)
+    /* 2917F4 00391674 68FDE724 */  addiu      $a3, $a3, %lo(SkyMeshEntryDestroyNotify)
     /* 2917F8 00391678 09F84000 */  jalr       $v0
     /* 2917FC 0039167C 2D204002 */   daddu     $a0, $s2, $zero
     /* 291800 00391680 2D284000 */  daddu      $a1, $v0, $zero

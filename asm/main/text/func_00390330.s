@@ -102,8 +102,8 @@ glabel func_00390330
     /* 2905FC 0039047C CEFF0012 */  beqz       $s0, .L003903B8
     /* 290600 00390480 000090AE */   sw        $s0, 0x0($s4)
     /* 290604 00390484 1800A28F */  lw         $v0, 0x18($sp)
-    /* 290608 00390488 3900033C */  lui        $v1, %hi(func_0038FD68)
-    /* 29060C 0039048C 68FD6324 */  addiu      $v1, $v1, %lo(func_0038FD68)
+    /* 290608 00390488 3900033C */  lui        $v1, %hi(SkyMeshEntryDestroyNotify)
+    /* 29060C 0039048C 68FD6324 */  addiu      $v1, $v1, %lo(SkyMeshEntryDestroyNotify)
     /* 290610 00390490 000000AE */  sw         $zero, 0x0($s0)
     /* 290614 00390494 2F024224 */  addiu      $v0, $v0, 0x22F
     /* 290618 00390498 040000AE */  sw         $zero, 0x4($s0)

@@ -36,7 +36,7 @@ glabel func_0038FEB8
     /* 290090 0038FF10 0400028E */  lw         $v0, 0x4($s0)
     /* 290094 0038FF14 07004054 */  bnel       $v0, $zero, .L0038FF34
     /* 290098 0038FF18 100000AE */   sw        $zero, 0x10($s0)
-    /* 29009C 0038FF1C 5A3F0E0C */  jal        func_0038FD68
+    /* 29009C 0038FF1C 5A3F0E0C */  jal        SkyMeshEntryDestroyNotify
     /* 2900A0 0038FF20 2D200002 */   daddu     $a0, $s0, $zero
     /* 2900A4 0038FF24 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 2900A8 0038FF28 2D200002 */   daddu     $a0, $s0, $zero
