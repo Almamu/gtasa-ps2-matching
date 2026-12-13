@@ -85,6 +85,7 @@ _sceMpegAlalcAlloc = 0x008948E0; // type:func
 _sceMpegAlalcReset = 0x00894950; // type:func
 _sceMpegDefaultStopDMA = 0x00894968; // type:func
 _sceMpegDefaultRestartDMA = 0x00894990; // type:func
+_cpr8 = 0x008949B8; // type:func
 func_00894C48 = 0x00894C48; // type:func
 func_00894F08 = 0x00894F08; // type:func
 _sceMpegFlush = 0x00895328; // type:func
