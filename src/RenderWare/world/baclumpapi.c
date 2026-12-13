@@ -13,6 +13,7 @@ extern RwModuleInfo D_0066C390;
 extern RpWorld *RpAtomicGetWorld(const RpAtomic *atomic);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
 extern void _rwObjectHasFrameReleaseFrame(void *object);
+extern void func_00390DF0(RpGeometry *geometry);
 extern RwPluginRegistry atomicTKList;
 extern RwPluginRegistry clumpTKList;
 extern RwInt32 _rpClumpCameraExtOffset, _rpClumpLightExtOffset;
@@ -496,4 +497,57 @@ RpClump *RpClumpRemoveAtomic(RpClump *clump, RpAtomic *atomic)
     atomic->clump = NULL;
 
     return clump;
+}
+
+RpClump *RpClumpRender(RpClump *clump)
+{
+    RpClump *result = clump;
+    RwLLLink *cur;
+    RwLLLink *end;
+
+    cur = rwLinkListGetFirstLLLink(&clump->atomicList);
+    end = rwLinkListGetTerminator(&clump->atomicList);
+
+    while (cur != end)
+    {
+        RpAtomic *atomic = rwLLLinkGetData(cur, RpAtomic, inClumpLink);
+
+        if (RpAtomicGetFlags(atomic) & rpATOMICRENDER)
+        {
+            RwFrameGetLTM(RpAtomicGetFrame(atomic));
+
+            if (!RpAtomicRender(atomic))
+            {
+                result = NULL;
+            }
+        }
+
+        cur = rwLLLinkGetNext(cur);
+    }
+
+    return result;
+}
+
+RwBool RpAtomicInstance(RpAtomic *atomic)
+{
+    RpGeometry *geometry = atomic->geometry;
+
+    if (geometry->numMorphTargets != 1)
+    {
+        return FALSE;
+    }
+
+    if (geometry->flags & rpGEOMETRYNATIVE)
+    {
+        return TRUE;
+    }
+
+    /* Drop cached Sky mesh resources before generating the native instance. */
+    func_00390DF0(geometry);
+
+    geometry->flags |= rpGEOMETRYNATIVEINSTANCE;
+    RpAtomicRender(atomic);
+    geometry->flags = (geometry->flags & ~rpGEOMETRYNATIVEINSTANCE) | rpGEOMETRYNATIVE;
+
+    return TRUE;
 }
