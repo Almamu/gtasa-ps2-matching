@@ -1,9 +1,15 @@
+#include <rpworld.h>
+
 #include "../../src/pipe/p2/p2nodetypes.h"
 
 typedef struct SkyMaterialPipeData
 {
     RwUInt32 reserved[2];
     void *sourceObject;
+    RwUInt32 reservedC[7];
+    RwUInt8 vifFlags;
+    RwUInt8 primitiveGroupSize;
+    RwBool8 modulateMaterialColour;
 } SkyMaterialPipeData;
 
 extern RwBool func_00392DF0(SkyMaterialPipeData *data);
@@ -141,4 +147,55 @@ RxPipelineNode *func_00395B90(RxPipelineNode *node, RwUInt32 callbackType, void 
         default:
             return NULL;
     }
+}
+
+/* Callback names inferred from the light flags and material modulation state. */
+typedef struct SkyLightTransform
+{
+    RwUInt32 reserved[4];
+    RwMatrix matrix;
+    RwReal firstScale;
+    RwReal secondScale;
+} SkyLightTransform;
+
+extern void func_00391AD8(RpLight *light, const RwMatrix *matrix, RwReal firstScale, RwReal secondScale);
+
+RpLight *SkyAddWorldLight(RpLight *light, void *data)
+{
+    if (rwObjectGetFlags(light) & rpLIGHTLIGHTWORLD)
+        func_00391AD8(light, NULL, 1.0f, 1.0f);
+    return light;
+}
+
+RpLight *SkyAddAtomicLight(RpLight *light, void *data)
+{
+    const SkyLightTransform *transform = data;
+    if (rwObjectGetFlags(light) & rpLIGHTLIGHTATOMICS)
+        func_00391AD8(light, &transform->matrix, transform->firstScale, transform->secondScale);
+    return light;
+}
+
+RpLight *SkyAddAtomicLightOnce(RpLight *light, void *data)
+{
+    const SkyLightTransform *transform = data;
+    if (light->lightFrame != RWSRCGLOBAL(lightFrame))
+    {
+        if (RpLightGetFlags(light) & rpLIGHTLIGHTATOMICS)
+            func_00391AD8(light, &transform->matrix, transform->firstScale, transform->secondScale);
+        light->lightFrame = RWSRCGLOBAL(lightFrame);
+    }
+    return light;
+}
+
+enum { rpWORLDMODULATEMATERIALCOLOR = 0x40 };
+
+void SkySetAtomicColourModulation(const RpAtomic *atomic, SkyMaterialPipeData *data)
+{
+    data->modulateMaterialColour = (atomic->geometry->flags & rpGEOMETRYMODULATEMATERIALCOLOR) != 0;
+}
+
+void SkySetSectorColourModulation(SkyMaterialPipeData *data)
+{
+    const RpWorld *world = (const RpWorld *)RWSRCGLOBAL(curWorld);
+    data->modulateMaterialColour = (world->flags & rpWORLDMODULATEMATERIALCOLOR) != 0;
 }

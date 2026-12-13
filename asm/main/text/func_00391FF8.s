@@ -72,8 +72,8 @@ glabel func_00391FF8
     /* 29225C 003920DC 00000000 */  nop
   .L003920E0:
     /* 292260 003920E0 5400268E */  lw         $a2, 0x54($s1)
-    /* 292264 003920E4 3900043C */  lui        $a0, %hi(func_00393EF8)
-    /* 292268 003920E8 F83E8424 */  addiu      $a0, $a0, %lo(func_00393EF8)
+    /* 292264 003920E4 3900043C */  lui        $a0, %hi(SkyAddAtomicLight)
+    /* 292268 003920E8 F83E8424 */  addiu      $a0, $a0, %lo(SkyAddAtomicLight)
     /* 29226C 003920EC 2D28A003 */  daddu      $a1, $sp, $zero
     /* 292270 003920F0 0C00C38C */  lw         $v1, 0xC($a2)
     /* 292274 003920F4 64009526 */  addiu      $s5, $s4, 0x64
