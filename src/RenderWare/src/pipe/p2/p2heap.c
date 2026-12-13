@@ -12,14 +12,11 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/pipe/p2
 /* The heap's sizes (all real names unknown):
    - its free block list grows by this many entries;
    - a super block's start is aligned to 128 bytes, and every block's size to 32 (add the mask, then mask it off);
-   - the smallest block, and the smallest heap RxHeapCreate makes;
    - a free block is split, or a shrinking block gives up its tail, only when that leaves this much or more;
    - HeapGrow's message buffer. */
 #define rxHEAPFREEBLOCKSGROWBY 32  /* real name unknown */
 #define rxHEAPSUPERBLOCKALIGNMASK 127  /* real name unknown */
 #define rxHEAPBLOCKALIGNMASK 31  /* real name unknown */
-#define rxHEAPMINBLOCKSIZE 32  /* real name unknown */
-#define rxHEAPMINSIZE 1024  /* real name unknown */
 #define rxHEAPMINSPLITSIZE 256  /* real name unknown */
 #define rxHEAPMESSAGELENGTH 256  /* real name unknown */
 
@@ -469,52 +466,3 @@ void *RxHeapAlloc(RxHeap *heap, RwUInt32 size)
 }
 
 extern RwBool _rxHeapReset(RxHeap *heap);
-
-RxHeap *RxHeapCreate(RwUInt32 size)
-{
-    RxHeap *heap;
-
-    if (size < rxHEAPMINSIZE)
-    {
-        size = rxHEAPMINSIZE;
-    }
-
-    heap = (RxHeap *)RwMalloc(sizeof(RxHeap), rwMEMHINTDUR_GLOBAL | rwID_PIPEMODULE);
-
-    if (heap != NULL)
-    {
-        rxHeapSuperBlockDescriptor *superBlock;
-
-        size = (size + rxHEAPBLOCKALIGNMASK) & ~rxHEAPBLOCKALIGNMASK;
-
-        /* three block headers (HeapSuperBlockReset's begin, principal and end) and the smallest allocation */
-        if (size < 3 * sizeof(rxHeapBlockHeader) + rxHEAPMINBLOCKSIZE)
-        {
-            size = 3 * sizeof(rxHeapBlockHeader) + rxHEAPMINBLOCKSIZE;
-        }
-
-        superBlock = HeapSuperBlockCreate(size);
-
-        if (superBlock != NULL)
-        {
-            heap->superBlockSize = size;
-            heap->head = superBlock;
-
-            heap->freeBlocks = NULL;
-            heap->entriesAlloced = 0;
-
-            heap->dirty = TRUE;
-
-            if (_rxHeapReset(heap))
-            {
-                return heap;
-            }
-
-            HeapSuperBlockDestroy(superBlock);
-        }
-
-        RwFree(heap);
-    }
-
-    return NULL;
-}

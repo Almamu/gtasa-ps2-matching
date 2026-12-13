@@ -56,7 +56,7 @@ void RxHeapDestroy(RxHeap *heap)
 
 extern RwBool func_00371460(rxHeapSuperBlockDescriptor *block, rxHeapSuperBlockDescriptor *next, RxHeap *heap);
 
-RwBool _rxHeapReset(RxHeap *heap)
+inline RwBool _rxHeapReset(RxHeap *heap)
 {
     rxHeapSuperBlockDescriptor *prev;
     rxHeapSuperBlockDescriptor *iter;
@@ -102,4 +102,85 @@ extern void *func_00371850(RxHeap *heap, void *block, RwUInt32 newSize, RwBool a
 void *RxHeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
 {
     return func_00371850(heap, block, newSize, allowCopy);
+}
+
+enum
+{
+    rxHEAPSUPERBLOCKALIGNMASK = 127,
+    rxHEAPBLOCKALIGNMASK = 31,
+    rxHEAPMINBLOCKSIZE = 32,
+    rxHEAPMINSIZE = 1024,
+    rxHEAPBLOCKHEADERSIZE = 32,
+    rwMEMHINTFLAG_RESIZABLE = 0x1000000,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwID_PIPEMODULE = 0x409
+};
+
+static inline rxHeapSuperBlockDescriptor *HeapSuperBlockCreate(RwUInt32 size)
+{
+    rxHeapSuperBlockDescriptor *superBlock;
+
+    superBlock = (rxHeapSuperBlockDescriptor *)RwMalloc(
+        sizeof(rxHeapSuperBlockDescriptor) + size + rxHEAPSUPERBLOCKALIGNMASK,
+        rwMEMHINTFLAG_RESIZABLE | rwMEMHINTDUR_GLOBAL | rwID_PIPEMODULE);
+
+    if (superBlock != NULL)
+    {
+        superBlock->start =
+            (void *)(((RwUInt32)(superBlock + 1) + rxHEAPSUPERBLOCKALIGNMASK) & ~rxHEAPSUPERBLOCKALIGNMASK);
+        superBlock->size = size;
+        superBlock->next = NULL;
+    }
+
+    return superBlock;
+}
+
+
+RxHeap *RxHeapCreate(RwUInt32 size)
+{
+    RxHeap *heap;
+
+    if (size < rxHEAPMINSIZE)
+    {
+        size = rxHEAPMINSIZE;
+    }
+
+    heap = (RxHeap *)RwMalloc(sizeof(RxHeap), rwMEMHINTDUR_GLOBAL | rwID_PIPEMODULE);
+
+    if (heap != NULL)
+    {
+        rxHeapSuperBlockDescriptor *superBlock;
+
+        size = (size + rxHEAPBLOCKALIGNMASK) & ~rxHEAPBLOCKALIGNMASK;
+
+        /* three block headers (HeapSuperBlockReset's begin, principal and end) and the smallest allocation */
+        if (size < 3 * rxHEAPBLOCKHEADERSIZE + rxHEAPMINBLOCKSIZE)
+        {
+            size = 3 * rxHEAPBLOCKHEADERSIZE + rxHEAPMINBLOCKSIZE;
+        }
+
+        superBlock = HeapSuperBlockCreate(size);
+
+        if (superBlock != NULL)
+        {
+            heap->superBlockSize = size;
+            heap->head = superBlock;
+
+            heap->freeBlocks = NULL;
+            heap->entriesAlloced = 0;
+
+            heap->dirty = TRUE;
+
+            if (_rxHeapReset(heap))
+            {
+                return heap;
+            }
+
+            HeapSuperBlockDestroy(superBlock);
+        }
+
+        RwFree(heap);
+    }
+
+    return NULL;
 }
