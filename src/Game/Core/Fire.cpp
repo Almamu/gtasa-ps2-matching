@@ -969,7 +969,7 @@ void CFireManager::Update()
 
     for (int32 i = 0; i < MAX_NUM_FIRES; i++)
     {
-        if (m_Fires[i].m_bActive)
+        if (m_Fires[i].m_bActive == true)
             m_Fires[i].ProcessFire();
     }
 
@@ -989,21 +989,15 @@ void CFireManager::Update()
 
             CVector camToPt = Coors - TheCamera.GetPosition();
             camToPt.Normalise();
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3473).
-            // contradicted: libGTASA's DWARF inlines DotProduct and CPlaceable::GetForward here
-            // (Fire.cpp:250) and has no Forward local, as Android's DotProduct(camToPt, TheCamera.GetForward()) has
-            // it. That text (either argument order) is 6 bytes off on d86537224: the sum loads y, x where the original
-            // loads z, y. The sum written out (#1261): with members read only inside inlines, C2 splits both vectors
-            // late (symbols $609-$753 in the commute log), z's square wraps the hash and the sum goes y, x, z; read
-            // here, they're split first ($18-$27) and the sum goes z, y, x, as the original's does
-            CVector Forward = TheCamera.GetForward();
-            float dot = camToPt.x * Forward.x + camToPt.y * Forward.y + camToPt.z * Forward.z;
+            float dot = DotProduct(camToPt, TheCamera.GetForward());
 
             if (pEnt && pEnt->m_nFlags.bDontCastShadowsOn)
             {
                 if (bGroundFound && Coors.z > 0.5f)
                 {
-                    if (dot > FIRE_RIOT_SMOKE_DOT || CGeneral::GetRandomTrueFalse())
+                    // The PS2 compares the dot product in single precision (0x0029C098).
+                    const float smokeDotThreshold = FIRE_RIOT_SMOKE_DOT;
+                    if (dot > smokeDotThreshold || CGeneral::GetRandomTrueFalse())
                     {
                         FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("riot_smoke", &Coors, NULL, true);
                         if (pFxSys)
@@ -1055,14 +1049,16 @@ void CFireManager::Update()
                 TotalStrength += m_Fires[C].m_Strength;
                 Int32 Weight = CMaths::Ceil(m_Fires[C].m_Strength);
                 TotalWeight += Weight;
+                GroupCenter += m_Fires[C].m_vLocation * Weight;
                 bFireUsed[C] = true;
                 FiresLeft--;
-                GroupCenter += m_Fires[C].m_vLocation * Weight;
             }
         }
 
         if (TotalStrength > FIRE_GROUP_GLOW_STRENGTH && TotalWeight != 0)
         {
+            // The PS2 normalizes the weighted center here (0x0029C3E0).
+            GroupCenter /= TotalWeight;
             // the fires' glow (the shadow and four coronas): a dim orange, flickering by Random
             static UInt8 R2 = 64;
             static UInt8 G2 = 50;
@@ -1072,7 +1068,7 @@ void CFireManager::Update()
             CVector TempCoors = m_Fires[BiggestFire].m_vLocation;
             TempCoors.z += 5.0f;
             CShadows::StoreStaticShadow((u_native)&m_Fires[BiggestFire], SHAD_TYPE_ADDITIVE, gpShadowExplosionTex,
-                                        &TempCoors, Size * 1.2f, 0.0f, 0.0f, Size * -1.2f, 0, R2 * Random, G2 * Random,
+                                        &TempCoors, Size * 1.2f, 0.0f, 0.0f, -Size * 1.2f, 0, R2 * Random, G2 * Random,
                                         B2 * Random, 10.0f, 1.0f, STATIC_SHADOW_DEFAULT_DRAW_DIST, false, 0.0f);
 
             if (TotalStrength > FIRE_GROUP_CORONA_STRENGTH)

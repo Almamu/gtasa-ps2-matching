@@ -23,6 +23,7 @@ matched:
 - StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
 - StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci
 - TryToStartFireAtCoors__13CCreepingFireF7CVectorScbbf
+- Update__12CFireManagerFv
 - Update__13CCreepingFireFv
 - __ct__5CFireFv
 - __dt__5CFireFv
@@ -44,3 +45,7 @@ constants:
   StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x4c8: 0x00666D90
   StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x4fc: 0x005FE990
   StartScriptFire__12CFireManagerFRC7CVectorP7CEntityfUcSci+0x524: 0x005FE9A0
+  Update__12CFireManagerFv+0x33c: 0x005FE8E0
+  Update__12CFireManagerFv+0x724: 0x00666D60
+  Update__12CFireManagerFv+0x794: 0x00666D64
+  Update__12CFireManagerFv+0x808: 0x00666D68
