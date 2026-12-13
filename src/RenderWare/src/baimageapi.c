@@ -543,6 +543,103 @@ void _rwImageSwapPath(RwChar **path, RwInt32 *size)
     RWIMAGEGLOBAL(imagePathSize) = *size;
 }
 
+RwImage *RwImageAllocatePixels(RwImage *image)
+{
+    RwBool hasPalette;
+    RwInt32 paletteSize;
+    RwInt32 pixelsSize;
+    RwInt32 total;
+    RwInt32 depth = image->depth;
+
+    hasPalette = (depth == 4 || depth == 8);
+    paletteSize = hasPalette ? (1L << depth) * sizeof(RwRGBA) : 0;
+
+    image->stride = (((image->depth + 7) >> 3) * image->width + 3) & ~3;
+    pixelsSize = image->stride * image->height;
+    total = pixelsSize + paletteSize;
+
+    image->cpPixels = (RwUInt8 *)RwMalloc(total, rwMEMHINTDUR_EVENT | rwID_IMAGE);
+    if (!image->cpPixels)
+    {
+        SetImageError((E_RW_NOMEM, total));
+        return NULL;
+    }
+
+    image->palette = hasPalette ? (RwRGBA *)(image->cpPixels + pixelsSize) : NULL;
+
+    image->flags |= rwIMAGEALLOCATED;
+
+    return image;
+}
+
+RwImage *RwImageResize(RwImage *image, RwInt32 width, RwInt32 height)
+{
+    if ((image->flags & rwIMAGEALLOCATED) && image->cpPixels)
+    {
+        RwInt32 i;
+        RwInt32 minWidth;
+        RwInt32 minHeight;
+        RwInt32 spanLength;
+        RwUInt8 *cpNewPixels;
+        RwRGBA *newPalette;
+        RwInt32 stride;
+        const RwUInt8 *cpSrc;
+        RwUInt8 *cpDst;
+        RwUInt32 pixelsSize;
+        RwUInt32 totalSize;
+        const RwBool imagePalette = (image->depth == 4) || (image->depth == 8);
+
+        {
+            const RwUInt32 paletteSize = imagePalette ? ((1L << image->depth) * sizeof(RwRGBA)) : 0;
+
+            stride = (image->depth + 7) >> 3;
+            stride *= width;
+            stride = (stride + 3) & ~3;
+            pixelsSize = stride * height;
+
+            totalSize = pixelsSize + paletteSize;
+
+            cpNewPixels = (RwUInt8 *)RwMalloc(totalSize, rwID_IMAGE | rwMEMHINTDUR_EVENT);
+            if (!cpNewPixels)
+            {
+                SetImageError((E_RW_NOMEM, totalSize));
+                return NULL;
+            }
+
+            newPalette = imagePalette ? (RwRGBA *)(cpNewPixels + pixelsSize) : NULL;
+
+            if (imagePalette)
+            {
+                memcpy(newPalette, image->palette, paletteSize);
+            }
+        }
+
+        minWidth = (width < image->width) ? width : image->width;
+        minHeight = (height < image->height) ? height : image->height;
+
+        spanLength = ((image->depth + 7) >> 3) * minWidth;
+        cpSrc = image->cpPixels;
+        cpDst = cpNewPixels;
+        for (i = 0; i < minHeight; i++)
+        {
+            memcpy(cpDst, cpSrc, spanLength);
+            cpDst += stride;
+            cpSrc += image->stride;
+        }
+
+        RwFree(image->cpPixels);
+
+        image->cpPixels = cpNewPixels;
+        image->palette = newPalette;
+        image->stride = stride;
+    }
+
+    image->width = width;
+    image->height = height;
+
+    return image;
+}
+
 static inline RwUInt8 *ImageGetScratchMem(RwInt32 size)
 {
     if (size > RWIMAGEGLOBAL(scratchMemSize))

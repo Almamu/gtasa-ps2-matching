@@ -4,6 +4,7 @@ flags: -O2 -funroll-loops -fstrict-aliasing
 matched:
 - ImageAttempRead
 - ImagePathForAllFullNames
+- RwImageAllocatePixels
 - RwImageCopy
 - RwImageCreate
 - RwImageDestroy
@@ -16,6 +17,7 @@ matched:
 - RwImageRead
 - RwImageRegisterImageFormat
 - RwImageRegisterPlugin
+- RwImageResize
 - RwImageSetFreeListCreateParams
 - RwImageSetGamma
 - RwImageSetPath
