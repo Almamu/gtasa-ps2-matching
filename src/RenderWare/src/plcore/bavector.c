@@ -99,7 +99,10 @@ RwReal RwV3dLength(const RwV3d *in)
 
 RwReal RwV2dLength(const RwV2d *in)
 {
-    return sqrtf(in->x * in->x + in->y * in->y);
+    const RwReal y = in->y;
+    const RwReal x = in->x;
+
+    return sqrtf(x * x + y * y);
 }
 
 RwReal RwV3dNormalize(RwV3d *out, const RwV3d *in)
