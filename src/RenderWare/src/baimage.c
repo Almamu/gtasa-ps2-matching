@@ -15,14 +15,6 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/baima
 /* The file's own types (libGTASA's DWARF declares them in baimage.cpp; Android's baimage.h has them) */
 typedef RwChar *rwPathCallBack(RwChar *, void *);
 
-typedef struct _imageReadData imageReadData;
-
-struct _imageReadData
-{
-    RwImageCallBackRead readImage;
-    RwImage *image;
-};
-
 typedef struct __rwImage _rwImage;
 
 struct __rwImage
@@ -45,9 +37,6 @@ extern RwInt32 _rwImageFormatFreeListPreallocBlocks;
 
 extern RwModuleInfo imageModule;
 
-/* the room RwImageRead's path search leaves past a file's name (RwImageFindFileType's leaves room for an extension) */
-#define rwIMAGEREADPATHEXTRABYTES 5  /* real name unknown */
-
 /* Depths here are bits a pixel (4 and 8 palettised, 32 RGBA): a row is ((depth + 7) >> 3) bytes a pixel, padded to 4
    bytes (`+ 3) & ~3`), and the gamma tables map 0-255. The free lists' 128 and 3 are their block sizes, as their
    variables say (#4452) */
@@ -57,11 +46,8 @@ extern RwModuleInfo imageModule;
 
 static const RwChar *ImagePathForAllFullNames(const RwChar *filename, RwInt32 extraBytes, rwPathCallBack *callBack,
                                               void *data);
-static RwChar *ImageAttempRead(RwChar *pathname, void *data);
 
 static RwUInt8 *ImageGetScratchMem(RwInt32 size);
-
-static RwChar *ImageDetermineExtender(RwChar *pathname, void *data);
 
 static RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource);
 
@@ -393,56 +379,6 @@ void _rwImageSwapPath(RwChar **path, RwInt32 *size)
     RWIMAGEGLOBAL(imagePathSize) = *size;
 }
 
-RwImage *RwImageRead(const RwChar *imageName)
-{
-    const RwChar *lastSeparator;
-    const RwChar *testSeparator;
-    const RwChar *extender;
-
-    lastSeparator = imageName;
-    testSeparator = rwstrrchr(imageName, ':');
-    if (testSeparator)
-    {
-        lastSeparator = testSeparator;
-    }
-
-    testSeparator = rwstrrchr(lastSeparator, '/');
-    lastSeparator = testSeparator ? testSeparator : lastSeparator;
-
-    testSeparator = rwstrrchr(lastSeparator, '\\');
-    lastSeparator = testSeparator ? testSeparator : lastSeparator;
-
-    extender = rwstrrchr(lastSeparator, '.');
-    if (extender)
-    {
-        rwImageFormat *imageFormat = RWIMAGEGLOBAL(imageFormats);
-
-        while (imageFormat)
-        {
-            if (!rwstrcmp(imageFormat->lcExtension, extender) || !rwstrcmp(imageFormat->ucExtension, extender))
-            {
-                if (imageFormat->readImage)
-                {
-                    imageReadData imageData;
-
-                    imageData.readImage = imageFormat->readImage;
-                    imageData.image = NULL;
-
-                    ImagePathForAllFullNames(imageName, rwIMAGEREADPATHEXTRABYTES, ImageAttempRead, &imageData);
-
-                    return imageData.image;
-                }
-
-                return NULL;
-            }
-
-            imageFormat = imageFormat->nextFormat;
-        }
-    }
-
-    return NULL;
-}
-
 /* Compiled in the matching build, so that it and ImageGetScratchMem can be static. Android's order, the single-name
    case first and then the path loop: VC6 numbers a function's locals in the order of their first use (its parameters
    last to first ahead of them), and an add puts the higher-numbered operand first. With the loop first, fullname is
@@ -542,62 +478,6 @@ static RwUInt8 *ImageGetScratchMem(RwInt32 size)
     }
 
     return RWIMAGEGLOBAL(scratchMem);
-}
-
-static RwChar *ImageAttempRead(RwChar *pathname, void *data)
-{
-    imageReadData *imageData = (imageReadData *)data;
-
-    if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
-    {
-        imageData->image = imageData->readImage(pathname);
-        if (imageData->image)
-        {
-            return NULL;
-        }
-    }
-
-    return pathname;
-}
-
-const RwChar *RwImageFindFileType(const RwChar *imageName)
-{
-    RwChar *extender = NULL;
-
-    ImagePathForAllFullNames(imageName, rwIMAGEFORMATEXTENSIONLENGTH, ImageDetermineExtender, &extender);
-
-    return extender;
-}
-
-static RwChar *ImageDetermineExtender(RwChar *pathname, void *data)
-{
-    RwChar **extender = (RwChar **)data;
-    rwImageFormat *imageFormat;
-    RwChar *extPos;
-
-    extPos = pathname + rwstrlen(pathname);
-    imageFormat = RWIMAGEGLOBAL(imageFormats);
-
-    while (imageFormat)
-    {
-        rwstrcpy(extPos, imageFormat->lcExtension);
-        if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
-        {
-            *extender = imageFormat->lcExtension;
-            return NULL;
-        }
-
-        rwstrcpy(extPos, imageFormat->ucExtension);
-        if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
-        {
-            *extender = imageFormat->ucExtension;
-            return NULL;
-        }
-
-        imageFormat = imageFormat->nextFormat;
-    }
-
-    return pathname;
 }
 
 RwBool RwImageRegisterImageFormat(const RwChar *extension, RwImageCallBackRead imageRead,

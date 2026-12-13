@@ -70,9 +70,9 @@ glabel RwImageRead
     /* 241220 003410A0 2D100000 */   daddu     $v0, $zero, $zero
   .L003410A4:
     /* 241224 003410A4 0000A4AF */  sw         $a0, 0x0($sp)
-    /* 241228 003410A8 3400063C */  lui        $a2, %hi(func_003427D8)
+    /* 241228 003410A8 3400063C */  lui        $a2, %hi(ImageAttempRead)
     /* 24122C 003410AC 2D206002 */  daddu      $a0, $s3, $zero
-    /* 241230 003410B0 D827C624 */  addiu      $a2, $a2, %lo(func_003427D8)
+    /* 241230 003410B0 D827C624 */  addiu      $a2, $a2, %lo(ImageAttempRead)
     /* 241234 003410B4 0400A0AF */  sw         $zero, 0x4($sp)
     /* 241238 003410B8 05000524 */  addiu      $a1, $zero, 0x5
     /* 24123C 003410BC 30030D0C */  jal        func_00340CC0

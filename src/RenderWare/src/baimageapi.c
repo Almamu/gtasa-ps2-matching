@@ -380,3 +380,128 @@ void *_rwImageClose(void *instance, RwInt32 offset, RwInt32 size)
 
     return instance;
 }
+
+typedef struct _imageReadData imageReadData;
+
+struct _imageReadData
+{
+    RwImageCallBackRead readImage;
+    RwImage *image;
+};
+
+typedef RwChar *rwPathCallBack(RwChar *pathname, void *data);
+extern const RwChar *func_00340CC0(const RwChar *filename, RwInt32 extraBytes, rwPathCallBack *callback,
+                                  void *data);
+
+RwChar *ImageAttempRead(RwChar *pathname, void *data);
+static RwChar *ImageDetermineExtender(RwChar *pathname, void *data);
+
+/* Extra bytes for the file path passed to the image reader. */
+#define rwIMAGEREADPATHEXTRABYTES 5
+#define rwstrrchr(str, c) RWSRCGLOBAL(stringFuncs).vecStrrchr(str, c)
+
+RwImage *RwImageRead(const RwChar *imageName)
+{
+    const RwChar *lastSeparator;
+    const RwChar *testSeparator;
+    const RwChar *extender;
+
+    lastSeparator = imageName;
+    testSeparator = rwstrrchr(imageName, ':');
+    if (testSeparator)
+    {
+        lastSeparator = testSeparator;
+    }
+
+    testSeparator = rwstrrchr(lastSeparator, '/');
+    lastSeparator = testSeparator ? testSeparator : lastSeparator;
+
+    testSeparator = rwstrrchr(lastSeparator, '\\');
+    lastSeparator = testSeparator ? testSeparator : lastSeparator;
+
+    extender = rwstrrchr(lastSeparator, '.');
+    if (extender)
+    {
+        rwImageFormat *imageFormat = RWIMAGEGLOBAL(imageFormats);
+
+        while (imageFormat)
+        {
+            if (!rwstrcmp(imageFormat->lcExtension, extender) || !rwstrcmp(imageFormat->ucExtension, extender))
+            {
+                if (imageFormat->readImage)
+                {
+                    imageReadData imageData;
+
+                    imageData.readImage = imageFormat->readImage;
+                    imageData.image = NULL;
+
+                    func_00340CC0(imageName, rwIMAGEREADPATHEXTRABYTES, ImageAttempRead, &imageData);
+
+                    return imageData.image;
+                }
+
+                return NULL;
+            }
+
+            imageFormat = imageFormat->nextFormat;
+        }
+    }
+
+    return NULL;
+}
+
+RwChar *ImageAttempRead(RwChar *pathname, void *data)
+{
+    imageReadData *imageData = (imageReadData *)data;
+
+    if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
+    {
+        imageData->image = imageData->readImage(pathname);
+        if (imageData->image)
+        {
+            return NULL;
+        }
+    }
+
+    return pathname;
+}
+
+const RwChar *RwImageFindFileType(const RwChar *imageName)
+{
+    RwChar *extender = NULL;
+
+    func_00340CC0(imageName, rwIMAGEFORMATEXTENSIONLENGTH, ImageDetermineExtender, &extender);
+
+    return extender;
+}
+
+static RwChar *ImageDetermineExtender(RwChar *pathname, void *data)
+{
+    RwChar **extender = (RwChar **)data;
+    rwImageFormat *imageFormat;
+    RwChar *extPos;
+
+    extPos = pathname + rwstrlen(pathname);
+    imageFormat = RWIMAGEGLOBAL(imageFormats);
+
+    while (imageFormat)
+    {
+        rwstrcpy(extPos, imageFormat->lcExtension);
+        if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
+        {
+            *extender = imageFormat->lcExtension;
+            return NULL;
+        }
+
+        rwstrcpy(extPos, imageFormat->ucExtension);
+        if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
+        {
+            *extender = imageFormat->ucExtension;
+            return NULL;
+        }
+
+        imageFormat = imageFormat->nextFormat;
+    }
+
+    return pathname;
+}
