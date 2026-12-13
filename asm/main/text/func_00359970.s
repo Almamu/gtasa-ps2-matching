@@ -109,7 +109,7 @@ glabel func_00359970
     /* 259C4C 00359ACC 45000010 */  b          .L00359BE4
     /* 259C50 00359AD0 3811828F */   lw        $v0, %gp_rel(D_0066C328)($gp)
   jlabel .L00359AD4
-    /* 259C54 00359AD4 CC6A0D0C */  jal        func_0035AB30
+    /* 259C54 00359AD4 CC6A0D0C */  jal        _rwDeviceGetHandle
     /* 259C58 00359AD8 00000000 */   nop
     /* 259C5C 00359ADC 07004368 */  ldl        $v1, 0x7($v0)
     /* 259C60 00359AE0 0000436C */  ldr        $v1, 0x0($v0)

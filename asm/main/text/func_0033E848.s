@@ -28,7 +28,7 @@ glabel RwEngineOpen
     /* 23EA04 0033E884 2B801300 */  sltu       $s0, $zero, $s3
     /* 23EA08 0033E888 24000012 */  beqz       $s0, .L0033E91C
     /* 23EA0C 0033E88C 01000224 */   addiu     $v0, $zero, 0x1
-    /* 23EA10 0033E890 CC6A0D0C */  jal        func_0035AB30
+    /* 23EA10 0033E890 CC6A0D0C */  jal        _rwDeviceGetHandle
     /* 23EA14 0033E894 00000000 */   nop
     /* 23EA18 0033E898 2D884000 */  daddu      $s1, $v0, $zero
     /* 23EA1C 0033E89C 2B800200 */  sltu       $s0, $zero, $v0

@@ -1,0 +1,11 @@
+src: src/RenderWare/driver/sky2/skydisplay.cpp
+compiler: ee-gcc2.95.3-136
+matched:
+- SetSkyFrameBufferWidth__Fi
+- SkyLog2__FUi
+- _rwDeviceGetHandle
+- func_0035AB98
+- func_0035ACE0
+constants:
+  func_0035ACE0+0x14: 0x0066325C
+  func_0035ACE0+0x20: 0x00663260
