@@ -252,10 +252,7 @@ SECTIONS
         build/asm/clothes/text/func_00894610.s.o(.bss);
         build/asm/clothes/text/func_00894620.s.o(.bss);
         build/asm/clothes/data/bss/D_00894880.bss.s.o(.bss);
-        build/asm/clothes/data/bss/D_00894884.bss.s.o(.bss);
-        build/asm/clothes/data/bss/D_00894891.bss.s.o(.bss);
         build/asm/clothes/data/bss/D_008948A0.bss.s.o(.bss);
-        build/asm/clothes/data/bss/D_008948CC.bss.s.o(.bss);
         build/asm/clothes/data/bss/D_008948D0.bss.s.o(.bss);
         build/asm/clothes/data/bss/D_00898D90.bss.s.o(.bss);
         build/asm/clothes/data/bss/gBoneIndices.bss.s.o(.bss);
