@@ -225,3 +225,142 @@ void SkySetSectorViewMatrix(RwMatrix **viewMatrix)
     RwCamera *camera = (RwCamera *)RWSRCGLOBAL(curCamera);
     *viewMatrix = &camera->viewMatrix;
 }
+
+typedef struct SkyMaterialCluster SkyMaterialCluster;
+
+enum
+{
+    SKY_MATERIAL_CLUSTER_COUNT = 10,
+    SKY_MATERIAL_TRIANGLE_BATCHES = 0x03,
+    SKY_MATERIAL_LINE_BATCHES = 0x0C,
+    SKY_MATERIAL_POINT_BATCHES = 0x10,
+    SKY_MATERIAL_DEFAULT_VERTICES = 0x114,
+    SKY_MATERIAL_DEFAULT_BATCHES = 4
+};
+
+/* The pipeline node initializes this 0x40-byte block before configuring primitive batches (0x003957DC). */
+typedef struct SkyMaterialInitData
+{
+    const SkyMaterialCluster *clusters[SKY_MATERIAL_CLUSTER_COUNT];
+    RwUInt32 reserved[2];
+    RwInt32 stripVertexCount;
+    RwInt32 listVertexCount;
+    RwInt32 batchCount;
+    RwUInt32 flags;
+} SkyMaterialInitData;
+
+extern void *RxPipelineNodeGetInitData(RxPipelineNode *node);
+extern void *RxPipelineNodeCreateInitData(RxPipelineNode *node, RwUInt32 size);
+
+static inline RwBool CreateSkyMaterialInitData(RxPipelineNode *node)
+{
+    SkyMaterialInitData *data = RxPipelineNodeCreateInitData(node, sizeof(SkyMaterialInitData));
+    RwInt32 i;
+    if (data)
+    {
+        const SkyMaterialCluster **cluster = data->clusters;
+        for (i = 0; i < SKY_MATERIAL_CLUSTER_COUNT; ++i)
+            *cluster++ = NULL;
+        data->flags = 0;
+        data->listVertexCount = SKY_MATERIAL_DEFAULT_VERTICES;
+        data->batchCount = SKY_MATERIAL_DEFAULT_BATCHES;
+        data->stripVertexCount = SKY_MATERIAL_DEFAULT_VERTICES;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+RxPipelineNode *func_00395768(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
+                             RwInt32 primitivesPerBatch)
+{
+    SkyMaterialInitData *data;
+    RwInt32 listVerts;
+    if (!node)
+        return NULL;
+    if (batchCount <= 0)
+        return NULL;
+    if (verticesPerBatch < 3)
+        return NULL;
+    if (primitivesPerBatch <= 0)
+        return NULL;
+
+    data = RxPipelineNodeGetInitData(node);
+    if (data)
+    {
+        if (data->flags & (SKY_MATERIAL_LINE_BATCHES | SKY_MATERIAL_POINT_BATCHES))
+            return NULL;
+    }
+    else
+    {
+        if (!CreateSkyMaterialInitData(node))
+            return NULL;
+        data = RxPipelineNodeGetInitData(node);
+    }
+
+    listVerts = (2 * batchCount) + batchCount;
+    data->flags = SKY_MATERIAL_TRIANGLE_BATCHES;
+    data->batchCount = batchCount;
+    data->stripVertexCount = verticesPerBatch * batchCount;
+    data->listVertexCount = primitivesPerBatch * listVerts;
+    return node;
+}
+
+RxPipelineNode *func_00395898(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
+                             RwInt32 primitivesPerBatch)
+{
+    SkyMaterialInitData *data;
+    RwInt32 listVerts;
+    if (!node)
+        return NULL;
+    if (batchCount <= 0)
+        return NULL;
+    if (verticesPerBatch < 2)
+        return NULL;
+    if (primitivesPerBatch <= 0)
+        return NULL;
+
+    data = RxPipelineNodeGetInitData(node);
+    if (data)
+    {
+        if (data->flags & (SKY_MATERIAL_TRIANGLE_BATCHES | SKY_MATERIAL_POINT_BATCHES))
+            return NULL;
+    }
+    else
+    {
+        if (!CreateSkyMaterialInitData(node))
+            return NULL;
+        data = RxPipelineNodeGetInitData(node);
+    }
+
+    listVerts = 2 * batchCount;
+    data->flags = SKY_MATERIAL_LINE_BATCHES;
+    data->batchCount = batchCount;
+    data->stripVertexCount = verticesPerBatch * batchCount;
+    data->listVertexCount = primitivesPerBatch * listVerts;
+    return node;
+}
+
+RxPipelineNode *func_003959C0(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch)
+{
+    SkyMaterialInitData *data;
+    if (!node || batchCount <= 0 || verticesPerBatch <= 0)
+        return NULL;
+
+    data = RxPipelineNodeGetInitData(node);
+    if (data)
+    {
+        if (data->flags & (SKY_MATERIAL_TRIANGLE_BATCHES | SKY_MATERIAL_LINE_BATCHES))
+            return NULL;
+    }
+    else
+    {
+        if (!CreateSkyMaterialInitData(node))
+            return NULL;
+        data = RxPipelineNodeGetInitData(node);
+    }
+
+    data->flags = SKY_MATERIAL_POINT_BATCHES;
+    data->batchCount = batchCount;
+    data->listVertexCount = verticesPerBatch * batchCount;
+    return node;
+}
