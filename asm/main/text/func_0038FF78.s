@@ -45,7 +45,7 @@ glabel func_0038FF78
     /* 290178 0038FFF8 0400D08E */  lw         $s0, 0x4($s6)
     /* 29017C 0038FFFC 0800D126 */  addiu      $s1, $s6, 0x8
     /* 290180 00390000 01001424 */  addiu      $s4, $zero, 0x1
-    /* 290184 00390004 5A3F0E0C */  jal        func_0038FD68
+    /* 290184 00390004 5A3F0E0C */  jal        SkyMeshEntryDestroyNotify
     /* 290188 00390008 2D200002 */   daddu     $a0, $s0, $zero
     /* 29018C 0039000C 2000028E */  lw         $v0, 0x20($s0)
     /* 290190 00390010 0800038E */  lw         $v1, 0x8($s0)
@@ -56,7 +56,7 @@ glabel func_0038FF78
   .L00390024:
     /* 2901A4 00390024 01009426 */  addiu      $s4, $s4, 0x1
     /* 2901A8 00390028 04003126 */  addiu      $s1, $s1, 0x4
-    /* 2901AC 0039002C 5A3F0E0C */  jal        func_0038FD68
+    /* 2901AC 0039002C 5A3F0E0C */  jal        SkyMeshEntryDestroyNotify
     /* 2901B0 00390030 2D200002 */   daddu     $a0, $s0, $zero
     /* 2901B4 00390034 2000038E */  lw         $v1, 0x20($s0)
     /* 2901B8 00390038 BC016426 */  addiu      $a0, $s3, 0x1BC
@@ -69,7 +69,7 @@ glabel func_0038FF78
   .L00390050:
     /* 2901D0 00390050 01009426 */  addiu      $s4, $s4, 0x1
     /* 2901D4 00390054 04003126 */  addiu      $s1, $s1, 0x4
-    /* 2901D8 00390058 5A3F0E0C */  jal        func_0038FD68
+    /* 2901D8 00390058 5A3F0E0C */  jal        SkyMeshEntryDestroyNotify
     /* 2901DC 0039005C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2901E0 00390060 2000038E */  lw         $v1, 0x20($s0)
     /* 2901E4 00390064 BC016426 */  addiu      $a0, $s3, 0x1BC
@@ -85,7 +85,7 @@ glabel func_0038FF78
   .L00390088:
     /* 290208 00390088 0000508E */  lw         $s0, 0x0($s2)
     /* 29020C 0039008C 04009426 */  addiu      $s4, $s4, 0x4
-    /* 290210 00390090 5A3F0E0C */  jal        func_0038FD68
+    /* 290210 00390090 5A3F0E0C */  jal        SkyMeshEntryDestroyNotify
     /* 290214 00390094 2D200002 */   daddu     $a0, $s0, $zero
     /* 290218 00390098 2000038E */  lw         $v1, 0x20($s0)
     /* 29021C 0039009C BC016426 */  addiu      $a0, $s3, 0x1BC
@@ -94,7 +94,7 @@ glabel func_0038FF78
     /* 290228 003900A8 0400518E */  lw         $s1, 0x4($s2)
     /* 29022C 003900AC 23104300 */  subu       $v0, $v0, $v1
     /* 290230 003900B0 21988200 */  addu       $s3, $a0, $v0
-    /* 290234 003900B4 5A3F0E0C */  jal        func_0038FD68
+    /* 290234 003900B4 5A3F0E0C */  jal        SkyMeshEntryDestroyNotify
     /* 290238 003900B8 2D202002 */   daddu     $a0, $s1, $zero
     /* 29023C 003900BC 2000238E */  lw         $v1, 0x20($s1)
     /* 290240 003900C0 BC016426 */  addiu      $a0, $s3, 0x1BC
@@ -103,7 +103,7 @@ glabel func_0038FF78
     /* 29024C 003900CC 0800508E */  lw         $s0, 0x8($s2)
     /* 290250 003900D0 23104300 */  subu       $v0, $v0, $v1
     /* 290254 003900D4 21988200 */  addu       $s3, $a0, $v0
-    /* 290258 003900D8 5A3F0E0C */  jal        func_0038FD68
+    /* 290258 003900D8 5A3F0E0C */  jal        SkyMeshEntryDestroyNotify
     /* 29025C 003900DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 290260 003900E0 2000028E */  lw         $v0, 0x20($s0)
     /* 290264 003900E4 BC016426 */  addiu      $a0, $s3, 0x1BC
@@ -113,7 +113,7 @@ glabel func_0038FF78
     /* 290274 003900F4 23186200 */  subu       $v1, $v1, $v0
     /* 290278 003900F8 10005226 */  addiu      $s2, $s2, 0x10
     /* 29027C 003900FC 21988300 */  addu       $s3, $a0, $v1
-    /* 290280 00390100 5A3F0E0C */  jal        func_0038FD68
+    /* 290280 00390100 5A3F0E0C */  jal        SkyMeshEntryDestroyNotify
     /* 290284 00390104 2D202002 */   daddu     $a0, $s1, $zero
     /* 290288 00390108 2000238E */  lw         $v1, 0x20($s1)
     /* 29028C 0039010C BC016426 */  addiu      $a0, $s3, 0x1BC
