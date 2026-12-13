@@ -374,7 +374,7 @@ def asm_objects(t: dict) -> dict[int, tuple[str, str]]:
                 kind, name, vram = sub["type"], sub["name"], sub["vram"]
             if kind == "asm":
                 out[vram] = (f"{asm}/{name}.s", ".text")
-            elif kind in ("data", "rodata", "sdata", "sbss", "bss"):
+            elif kind in ("data", "rodata", "sdata", "sbss", "bss", "ctor"):
                 out[vram] = (f"{asm}/data/{name}.{kind}.s", f".{kind}")
     return out
 
@@ -702,7 +702,6 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
         script, n = re.subn(rf"^(\s*\.\w+) 0x{fixed:X} :", rf"\1 {expr} :", script, flags=re.M)
         assert n == 1, f"{ld}: no section at 0x{fixed:X}"
     script = link_headers(script, t)
-    script = link_units(script, t, unit_objs, nonmatching)
     if name == "main":
         # Main's text ends on a 0x80 boundary before the VU data.
         script = script.replace("        text_TEXT_END = .;", "        . = ALIGN(0x80);\n        text_TEXT_END = .;")
@@ -711,16 +710,29 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
         # the padding, a unit's object in its place doesn't
         script = re.sub(rf"^(\s*)({re.escape(name)}_(TEXT|DATA|BSS)_END = \.;)", r"\1. = ALIGN(0x80);\n\1\2", script,
                         flags=re.M)
-        # and so does its read-only data, before its static initialisers' code (the first one its table names)
-        ctors = t["asm"] / "data/ctors.ctor.s"
-        if ctors.exists() and (m := re.search(r"\.word (\S+)", ctors.read_text())):
-            addr = symbol_addresses(t).get(m.group(1))
-            if addr is None and (d := re.fullmatch(r"D_([0-9A-F]{8})", m.group(1))):
-                addr = int(d.group(1), 16)
-            asm, _ = asm_objects(t).get(addr, (None, None))
-            if asm:
-                script = re.sub(rf"^(\s*)(build/{re.escape(asm)}\.o\()", r"\1. = ALIGN(0x80);\n\1\2", script, count=1,
-                                flags=re.M)
+        # The initializer code follows read-only data aligned to 0x80. Apply this before replacing its asm.
+        addrs, objects = symbol_addresses(t), asm_objects(t)
+        placed_inits = {
+            addrs[s] for unit, _, sections in unit_objs for s in unit.get("matched", [])
+            if sections[s].startswith(".init.")
+        }
+        ctor_asm = t["asm"] / "data/ctors.ctor.s"
+        first_init = min(placed_inits, default=None)
+        if ctor_asm.exists() and (m := re.search(r"\.word (\S+)", ctor_asm.read_text())):
+            first_init = addrs.get(m[1], first_init)
+            if d := re.fullmatch(r"D_([0-9A-F]{8})", m[1]):
+                first_init = int(d[1], 16)
+        asm, _ = objects.get(first_init, (None, None))
+        if asm:
+            script = re.sub(rf"^(\s*)(build/{re.escape(asm)}\.o\()", r"\1. = ALIGN(0x80);\n\1\2", script,
+                            count=1, flags=re.M)
+        if placed_inits:
+            # Compiled .init sections can omit the padding immediately before the constructor table.
+            ctor_start = min(addr for addr, (_, section) in objects.items() if section == ".ctor")
+            align = lowest_bit_alignment(ctor_start)
+            script = script.replace(f"        {name}_RODATA_END = .;",
+                                    f"        . = ALIGN({align});\n        {name}_RODATA_END = .;")
+    script = link_units(script, t, unit_objs, nonmatching)
     patched = out_dir / (t["ld"] + ".patched")
     patched.write_text(script)
 

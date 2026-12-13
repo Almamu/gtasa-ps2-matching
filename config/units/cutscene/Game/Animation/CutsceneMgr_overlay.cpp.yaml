@@ -1,6 +1,7 @@
 src: src/Game/Animation/CutsceneMgr_overlay.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- .p__sinit_CutsceneMgr_overlay.cpp
 - AttachObjectToBone__12CCutsceneMgrFP7CObjectP7CObjecti
 - CalculateBoundingSphereRadiusCB__FP8RpAtomicPv
 - CreateCutsceneObject__12CCutsceneMgrFi
@@ -18,6 +19,7 @@ matched:
 - SetupCutsceneToStart__12CCutsceneMgrFv
 - StartCutscene__12CCutsceneMgrFv
 - Update_overlay__12CCutsceneMgrFv
+- __sinit_CutsceneMgr_overlay.cpp
 - ms_aUncompressedCutsceneAnims__12CCutsceneMgr
 - ms_bRepeatObject__12CCutsceneMgr
 - ms_cLoadAnimName__12CCutsceneMgr

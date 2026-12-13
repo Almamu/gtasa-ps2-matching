@@ -13,3 +13,7 @@ Update__15CCutsceneShadowFv = 0x00892460; // type:func
 
 // Both cutscene position splines and the roll/FOV splines are sampled here.
 Process_FlyBy__4CCamFRC7CVectorfff = 0x00892E00; // type:func
+
+// The overlay constructor table points to the generated initializer for ms_cutsceneAssociations.
+__sinit_CutsceneMgr_overlay.cpp = 0x00893C00;
+.p__sinit_CutsceneMgr_overlay.cpp = 0x00893C10;

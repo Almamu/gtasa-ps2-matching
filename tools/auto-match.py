@@ -299,7 +299,9 @@ class Game:
         return self.main_image.data[off:off + size] == body
 
     def word(self, addr: int) -> int:
-        return self.words[(addr - TEXT[0]) // 4]
+        if TEXT[0] <= addr < TEXT[1]:
+            return self.words[(addr - TEXT[0]) // 4]
+        return self.data_word(addr)
 
     def data_word(self, addr: int) -> int:
         off = addr - self.image.vram
@@ -996,6 +998,49 @@ def stable_keys(obj: Path, matched: list[str], constants: dict, shared: dict, co
             {key(f): {load(k): a for k, a in m.items()} for f, m in borrows.items()})
 
 
+def overlay_initializers(game: "Game", obj: Path) -> set[str]:
+    """Match named overlay startup code and the compiler's pointer to it together."""
+    named = {name for name in game.known if name.startswith("__sinit_")}
+    if not named or not game.image.ctors or game.image.ctors[0] == game.image.ctors[1]:
+        return set()
+    elf = mwobj.Object(obj)
+    candidates = [name for _, name, _, index, _ in elf.symbols()
+                  if name in named
+                  and 0 < index < elf.shnum and elf.section_name(index) == ".init"]
+    if not candidates:
+        return set()
+    funcs, binding = functions(obj)
+    data = mwobj.data_symbols(obj)
+    relocations = mwobj.data_relocations(obj)
+    names = {**build.symbol_addresses(build.TARGETS["main"]), **game.known}
+    begin, end = game.image.ctors
+    matched = set()
+    for name in candidates:
+        entry = ".p" + name
+        addr, pointer = names[name], names.get(entry, 0)
+        if not begin <= pointer < end or game.data_word(pointer) != addr:
+            continue
+        if game.data_objects.get(addr) != ".rodata" or game.data_objects.get(pointer) != ".ctor":
+            continue
+        entry_data = data.get(entry)
+        if entry_data is None or entry_data[1:] != (".ctor", bytes(4), 4):
+            continue
+        if relocations.get(entry) != [(0, mwobj.R_MIPS_32, name)]:
+            continue
+        words, relocs = funcs.get(name, ([], []))
+        limit = game.next_of(addr)
+        if not words or limit is None or addr + len(words) * 4 > limit:
+            continue
+        if any((game.word(addr + i * 4) ^ word) & mask for i, (word, mask) in enumerate(words)):
+            continue
+        if any(game.word(a) for a in range(addr + len(words) * 4, limit, 4)):
+            continue
+        refs = game.references(addr, words, relocs, binding, data, funcs, data_relocs=relocations, name=name)
+        if refs is not None and not refs[1] and all(names.get(n) == a for n, a in refs[0].items()):
+            matched.update((name, entry))
+    return matched
+
+
 def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
     """each processed file's unit (config/units/<target>/<file>.yaml): only those, so a run over some files leaves
     every other unit's file as it is"""
@@ -1009,9 +1054,12 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
             unit.pop("flags", None)
         # the file's functions as found now (a match that no longer holds goes); its variables, listed by hand, stay
         # (a function the file no longer defines goes: it was deleted from the source)
-        kept = [s for s in unit.get("matched") or [] if s not in defined and
+        kept = [s for s in unit.get("matched") or [] if s not in defined and not s.startswith(("__sinit_", ".p__sinit_")) and
                 s in game.known and not TEXT[0] <= game.known[s] < TEXT[1]]  # (variables have a data address)
-        unit["matched"] = sorted(set(kept) | set(funcs))
+        startup = overlay_initializers(game, obj) if target != "main" else set()
+        if startup:
+            print(f"{src}: {len(startup) // 2} overlay initializer(s) and table entries matched")
+        unit["matched"] = sorted(set(kept) | set(funcs) | startup)
         constants, shared, copies, borrows = stable_keys(obj, unit["matched"], constants, shared, copies, borrows)
         # the anonymous constants and static variables they use, by address (keyed by a relocation to each), those
         # another file places (merged literals: this file's references go to that file's), second copies of a

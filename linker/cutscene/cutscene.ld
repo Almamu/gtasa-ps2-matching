@@ -145,7 +145,7 @@ SECTIONS
         build/asm/cutscene/data/data/D_00893B60.rodata.s.o(.rodata);
         build/asm/cutscene/data/data/D_00893B70.rodata.s.o(.rodata);
         build/asm/cutscene/data/data/jtbl_00893B80.rodata.s.o(.rodata);
-        build/asm/cutscene/data/data/D_00893C00.rodata.s.o(.rodata);
+        build/asm/cutscene/data/data/__sinit_CutsceneMgr_overlay.cpp.rodata.s.o(.rodata);
         cutscene_RODATA_END = .;
         cutscene_RODATA_SIZE = ABSOLUTE(cutscene_RODATA_END - cutscene_RODATA_START);
         cutscene_CTOR_START = .;

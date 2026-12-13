@@ -53,6 +53,9 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
                 # The INIT split keeps this zero-filled block in .text to preserve the retail overlay layout.
                 if name == "text/init_text_padding":
                     continue
+                # MWo3 links generated initializer code after read-only data, outside the header's text span.
+                if kind == "rodata" and name.startswith("data/__sinit_"):
+                    kind = "asm"
                 out.append((vram, size, kind))
     return out
 
