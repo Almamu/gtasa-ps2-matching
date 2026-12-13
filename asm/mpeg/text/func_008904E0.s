@@ -47,7 +47,7 @@ glabel func_008904E0
     /* 2BE8 00890568 000043AC */  sw         $v1, 0x0($v0)
     /* 2BEC 0089056C 2D200002 */  daddu      $a0, $s0, $zero
     /* 2BF0 00890570 280800AE */  sw         $zero, 0x828($s0)
-    /* 2BF4 00890574 4643220C */  jal        func_00890D18
+    /* 2BF4 00890574 4643220C */  jal        _sceMpegWaitIpuIdle64
     /* 2BF8 00890578 2C0805AE */   sw        $a1, 0x82C($s0)
     /* 2BFC 0089057C 2D304000 */  daddu      $a2, $v0, $zero
     /* 2C00 00890580 0010033C */  lui        $v1, (0x10002030 >> 16)
