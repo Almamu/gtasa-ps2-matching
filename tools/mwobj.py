@@ -261,6 +261,104 @@ def gcc_jump_table_sections(obj: Object, symtab_index: int, section_symbols: dic
     return tables
 
 
+def gcc_jump_table_references(obj: Object, rel: list[int], symbol: int) -> dict[int, tuple[int, int]] | None:
+    """Map the addends in a code section's paired relocations to their file offsets."""
+    section = obj.sections[rel[7]]
+    references = {}
+    high = None
+    for offset in range(rel[4], rel[4] + rel[5], 8):
+        place, info = struct.unpack_from("<II", obj.data, offset)
+        if info >> 8 != symbol:
+            continue
+        if not section[2] & SHF_EXECINSTR or place % 4 or place + 4 > section[5]:
+            return None
+        kind = info & 0xFF
+        if kind == R_MIPS_HI16 and high is None:
+            high = offset
+        elif kind == R_MIPS_LO16 and high is not None:
+            high_place, = struct.unpack_from("<I", obj.data, high)
+            hi, = struct.unpack_from("<H", obj.data, section[4] + high_place)
+            lo, = struct.unpack_from("<h", obj.data, section[4] + place)
+            references[high] = ((hi << 16) + lo, section[4] + high_place)
+            references[offset] = ((hi << 16) + lo, section[4] + place)
+            high = None
+        else:
+            return None
+    return references if high is None else None
+
+
+def gcc_split_jump_tables(obj: Object, symtab_index: int, section_symbols: dict[int, int],
+                          owners: dict[int, list[tuple[int, int]]]) -> tuple[list[int], dict[int, tuple[int, int]]]:
+    """Split a read-only pool of jump tables at the code references that name each table."""
+    named_data = {section for _, name, info, section, _ in obj.symbols()
+                  if name and info & 0xF != STT_SECTION}
+    reloc_sections = [rel for rel in obj.sections if rel[1] == SHT_REL and rel[6] == symtab_index
+                      and 0 < rel[7] < obj.shnum]
+    tables = []
+    loads = {}
+    for rel in reloc_sections:
+        section = rel[7]
+        pool = obj.sections[section]
+        symbol = section_symbols.get(section)
+        if (symbol is None or section in named_data or pool[1] != SHT_PROGBITS or pool[2] != SHF_ALLOC
+                or not obj.section_name(section).startswith(".rodata")):
+            continue
+        refs_by_code = [(code_rel[7], gcc_jump_table_references(obj, code_rel, symbol))
+                        for code_rel in reloc_sections]
+        if any(refs is None for _, refs in refs_by_code):
+            continue
+        refs_by_start = {}
+        for code, refs in refs_by_code:
+            for offset, (start, instruction) in (refs or {}).items():
+                refs_by_start.setdefault(start, []).append((code, offset, instruction))
+        starts = sorted(refs_by_start)
+        if len(starts) < 2 or starts[0] != 0:
+            continue
+        entries = list(struct.iter_unpack("<II", obj.data[rel[4]:rel[4] + rel[5]]))
+        words = dict(entries)
+        if len(words) != len(entries) or any(address % 4 or address + 4 > pool[5] for address in words):
+            continue
+        groups = []
+        for start, limit in zip(starts, starts[1:] + [pool[5]]):
+            if start % 4 or not 0 <= start < limit <= pool[5]:
+                break
+            code, _, _ = refs_by_start[start][0]
+            if (code not in section_symbols or len(owners.get(code, [])) != 1
+                    or owners[code][0][1] != 0 or any(owner != code for owner, _, _ in refs_by_start[start])):
+                break
+            target = section_symbols[code] << 8 | R_MIPS_32
+            addresses = sorted(address for address in words if start <= address < limit)
+            if not addresses or addresses != list(range(start, addresses[-1] + 4, 4)):
+                break
+            end = addresses[-1] + 4
+            if any(obj.data[pool[4] + end:pool[4] + limit]):
+                break
+            addends = struct.iter_unpack("<I", obj.data[pool[4] + start:pool[4] + end])
+            if any(words[address] != target or addend % 4 or addend >= obj.sections[code][5]
+                   for address, (addend,) in zip(addresses, addends)):
+                break
+            groups.append((start, end, target))
+        if len(groups) != len(starts):
+            continue
+
+        obj.data += b"\0" * (-len(obj.data) % 4)
+        for start, end, target in groups:
+            index = len(obj.sections)
+            data = pool.copy()
+            data[4], data[5], data[8] = pool[4] + start, end - start, 4
+            obj.sections.append(data)
+            records = b"".join(struct.pack("<II", offset, target) for offset in range(0, end - start, 4))
+            rel_section = rel.copy()
+            rel_section[4], rel_section[5], rel_section[7] = len(obj.data), len(records), index
+            obj.data += records
+            obj.sections.append(rel_section)
+            tables.append(index)
+            for _, offset, instruction in refs_by_start[start]:
+                loads[offset] = (index, instruction)
+        pool[2], pool[5], rel[5] = 0, 0, 0
+    return tables, loads
+
+
 def prepare_gcc_object(path: Path) -> None:
     """Normalize EE GCC's ELF section references and local-symbol boundary."""
     obj = Object(path)
@@ -298,6 +396,8 @@ def prepare_gcc_object(path: Path) -> None:
             small_bss_redirects[section_symbols[section]] = index
 
     jump_tables = gcc_jump_table_sections(obj, symtab_index, section_symbols, owners)
+    shared_tables, table_loads = gcc_split_jump_tables(obj, symtab_index, section_symbols, owners)
+    jump_tables += shared_tables
     gp = object_gp(obj)
     literal_loads = gcc_float_literals(obj, symtab_index, section_symbols, owners, gp)
     # Some EE GCC constants are a single word in .sdata with only a section symbol.
@@ -360,6 +460,10 @@ def prepare_gcc_object(path: Path) -> None:
                 symbol, kind = named_indices[section], R_MIPS_GPREL16
                 word, = struct.unpack_from("<I", obj.data, instruction)
                 struct.pack_into("<I", obj.data, instruction, (word & 0xFFFF0000) | (-gp & 0xFFFF))
+            elif offset in table_loads:
+                section, instruction = table_loads[offset]
+                symbol = named_indices[section]
+                struct.pack_into("<H", obj.data, instruction, 0)
             elif kind in absolute_relocations:
                 symbol = redirects.get(symbol, symbol)
             elif kind == R_MIPS_GPREL16:  # this owner and the section symbol are both local
