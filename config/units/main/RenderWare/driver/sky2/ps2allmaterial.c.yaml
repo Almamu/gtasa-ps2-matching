@@ -1,5 +1,6 @@
 src: src/RenderWare/driver/sky2/ps2allmaterial.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -funroll-loops
 matched:
 - GetSkyMaterialVifPrograms
 - SkyAddAtomicLight
@@ -13,6 +14,9 @@ matched:
 - SkySetSectorColourModulation
 - SkySetSectorViewMatrix
 - func_00395758
+- func_00395768
+- func_00395898
+- func_003959C0
 - func_00395AE0
 - func_00395B10
 - func_00395B90
