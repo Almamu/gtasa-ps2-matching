@@ -58780,10 +58780,10 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C36C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C370.sbss.s.o(.sbss);
         build/asm/main/data/sbss/binWorldModule.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C380.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C384.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C388.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C38C.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/lastSeenWorldRightsPluginId.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/lastSeenWorldExtraData.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/lastSeenSectRightsPluginId.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/lastSeenSectExtraData.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C390.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C394.sbss.s.o(.sbss);
         build/asm/main/data/sbss/lastSeenRightsPluginId.sbss.s.o(.sbss);

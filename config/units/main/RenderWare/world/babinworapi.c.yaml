@@ -3,5 +3,11 @@ compiler: ee-gcc2.95.3-136
 matched:
 - _rpBinaryWorldClose
 - _rpBinaryWorldOpen
+- _rpReadSectRights
+- _rpReadWorldRights
+- _rpSizeSectRights
+- _rpSizeWorldRights
+- _rpWriteSectRights
+- _rpWriteWorldRights
 constants:
   binWorldModule: 0x0066C378

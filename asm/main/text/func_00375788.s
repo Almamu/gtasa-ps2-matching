@@ -308,16 +308,16 @@ glabel func_00375788
     /* 275D64 00375BE4 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 275D68 00375BE8 2D200002 */   daddu     $a0, $s0, $zero
     /* 275D6C 00375BEC 2D28E002 */  daddu      $a1, $s7, $zero
-    /* 275D70 00375BF0 981180AF */  sw         $zero, %gp_rel(D_0066C388)($gp)
-    /* 275D74 00375BF4 9C1180AF */  sw         $zero, %gp_rel(D_0066C38C)($gp)
+    /* 275D70 00375BF0 981180AF */  sw         $zero, %gp_rel(lastSeenSectRightsPluginId)($gp)
+    /* 275D74 00375BF4 9C1180AF */  sw         $zero, %gp_rel(lastSeenSectExtraData)($gp)
     /* 275D78 00375BF8 2D200002 */  daddu      $a0, $s0, $zero
     /* 275D7C 00375BFC B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 275D80 00375C00 2D304002 */   daddu     $a2, $s2, $zero
     /* 275D84 00375C04 0AA00200 */  movz       $s4, $zero, $v0
     /* 275D88 00375C08 08008012 */  beqz       $s4, .L00375C2C
-    /* 275D8C 00375C0C 9811858F */   lw        $a1, %gp_rel(D_0066C388)($gp)
+    /* 275D8C 00375C0C 9811858F */   lw        $a1, %gp_rel(lastSeenSectRightsPluginId)($gp)
     /* 275D90 00375C10 1200A010 */  beqz       $a1, .L00375C5C
-    /* 275D94 00375C14 9C11878F */   lw        $a3, %gp_rel(D_0066C38C)($gp)
+    /* 275D94 00375C14 9C11878F */   lw        $a3, %gp_rel(lastSeenSectExtraData)($gp)
     /* 275D98 00375C18 2D200002 */  daddu      $a0, $s0, $zero
     /* 275D9C 00375C1C DAE10C0C */  jal        _rwPluginRegistryInvokeRights
     /* 275DA0 00375C20 2D304002 */   daddu     $a2, $s2, $zero

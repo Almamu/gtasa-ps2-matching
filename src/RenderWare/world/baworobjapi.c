@@ -65,16 +65,16 @@ extern void *func_0038C4C8(void *, RwInt32, RwInt32);
 
 /* Stream rights callbacks live in the clump, material and binary-world modules. */
 extern RwStream *_rpReadAtomicRights(RwStream *, RwInt32, void *, RwInt32, RwInt32);
-extern RwStream *func_00376DF8(RwStream *, RwInt32, void *, RwInt32, RwInt32);
-extern RwStream *func_00376EF8(RwStream *, RwInt32, void *, RwInt32, RwInt32);
+extern RwStream *_rpReadWorldRights(RwStream *, RwInt32, void *, RwInt32, RwInt32);
+extern RwStream *_rpReadSectRights(RwStream *, RwInt32, void *, RwInt32, RwInt32);
 extern RwStream *_rpReadMaterialRights(RwStream *, RwInt32, void *, RwInt32, RwInt32);
 extern RwStream *_rpWriteAtomicRights(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
-extern RwStream *func_00376E68(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
-extern RwStream *func_00376F68(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
+extern RwStream *_rpWriteWorldRights(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
+extern RwStream *_rpWriteSectRights(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
 extern RwStream *_rpWriteMaterialRights(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
 extern RwInt32 _rpSizeAtomicRights(const void *, RwInt32, RwInt32);
-extern RwInt32 func_00376ED0(const void *, RwInt32, RwInt32);
-extern RwInt32 func_00376FD0(const void *, RwInt32, RwInt32);
+extern RwInt32 _rpSizeWorldRights(const void *, RwInt32, RwInt32);
+extern RwInt32 _rpSizeSectRights(const void *, RwInt32, RwInt32);
 extern RwInt32 _rpSizeMaterialRights(const void *, RwInt32, RwInt32);
 extern RwBool _rpWorldPipeAttach(void);
 extern RwInt32 RpLightRegisterPlugin(RwInt32, RwUInt32, RwPluginObjectConstructor, RwPluginObjectDestructor, RwPluginObjectCopy);
@@ -508,10 +508,10 @@ RwBool _rpWorldObjRegisterExtensions(void)
                                            _rpSizeAtomicRights);
     status |= RpWorldRegisterPlugin(0, rwID_RIGHTTORENDER, NULL, NULL, NULL);
     status |=
-        RpWorldRegisterPluginStream(rwID_RIGHTTORENDER, func_00376DF8, func_00376E68, func_00376ED0);
+        RpWorldRegisterPluginStream(rwID_RIGHTTORENDER, _rpReadWorldRights, _rpWriteWorldRights, _rpSizeWorldRights);
     status |= RpWorldSectorRegisterPlugin(0, rwID_RIGHTTORENDER, NULL, NULL, NULL);
     status |=
-        RpWorldSectorRegisterPluginStream(rwID_RIGHTTORENDER, func_00376EF8, func_00376F68, func_00376FD0);
+        RpWorldSectorRegisterPluginStream(rwID_RIGHTTORENDER, _rpReadSectRights, _rpWriteSectRights, _rpSizeSectRights);
 
     /* The PS2 also registers material stream rights. */
     status |= RpMaterialRegisterPlugin(0, rwID_RIGHTTORENDER, NULL, NULL, NULL);
