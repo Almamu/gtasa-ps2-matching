@@ -1,6 +1,8 @@
 #include <rwcore.h>
 #include <rpworld.h>
 
+#include "../src/plcore/baresour.h"
+
 enum { rwID_WORLDOBJMODULE = 0x509, rwID_BINMESHPLUGIN = 0x50E, rwID_NATIVEDATAPLUGIN = 0x510 };
 
 typedef struct RpWorldCameraExt RpWorldCameraExt;
@@ -216,7 +218,6 @@ static RwInt32 sizeSectorMesh(const void *object, RwInt32 offsetInObject, RwInt3
 }
 
 extern RwModuleInfo D_0066C3D8;
-extern RpWorld *func_0038B428(RpWorld *world, RpClump *clump);
 
 #define RWWORLDOBJGLOBAL(var) (RWPLUGINOFFSET(rpWorldObjGlobals, RwEngineInstance, D_0066C3D8.globalsOffset)->var)
 #define WORLDCAMERAEXTFROMCAMERA(camera) ((RpWorldCameraExt *)(((RwUInt8 *)(camera)) + D_00667BA0))
@@ -272,7 +273,7 @@ static void *WorldCopyClumpExt(void *dstObject, const void *srcObject, RwInt32 o
 
     if (srcClumpExt->world)
     {
-        func_0038B428(srcClumpExt->world, (RpClump *)dstObject);
+        RpWorldAddClump(srcClumpExt->world, (RpClump *)dstObject);
     }
 
     return dstObject;
@@ -396,6 +397,19 @@ RpWorld *RpLightGetWorld(const RpLight *light)
 extern RwFreeList D_0082A9F0, D_0082AA18;
 extern RwInt32 D_00667BB0, D_00667BB4, D_00667BB8, D_00667BBC;
 extern RwFreeList *func_00335D38(RwInt32 size, RwInt32 entries, RwInt32 alignment, RwInt32 blocks, RwFreeList *freelist, RwUInt32 hint);
+
+void RpTieSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
+{
+    D_00667BB0 = blockSize;
+    D_00667BB4 = numBlocksToPrealloc;
+}
+
+void RpLightTieSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
+{
+    D_00667BB8 = blockSize;
+    D_00667BBC = numBlocksToPrealloc;
+}
+
 enum
 {
     rwMEMHINTDUR_GLOBAL = 0x40000,
@@ -515,4 +529,114 @@ RwBool _rpWorldObjRegisterExtensions(void)
     }
 
     return TRUE;
+}
+
+/* Sky light ties link a light and a sector. The removal loop accesses the second link at +0xC (0x0038B6EC). */
+typedef struct RpLightTie
+{
+    RwLLLink lightInWorldSector;
+    RpLight *light;
+    RwLLLink WorldSectorInLight;
+    RpWorldSector *sect;
+} RpLightTie;
+
+static inline void LightDestroyTies(RpLight *light)
+{
+    RwLLLink *cur, *end;
+    RpLightTie *tie;
+
+    cur = rwLinkListGetFirstLLLink(&light->WorldSectorsInLight);
+    end = rwLinkListGetTerminator(&light->WorldSectorsInLight);
+    while (cur != end)
+    {
+        tie = rwLLLinkGetData(cur, RpLightTie, WorldSectorInLight);
+        cur = rwLLLinkGetNext(cur);
+        rwLinkListRemoveLLLink(&tie->WorldSectorInLight);
+        rwLinkListRemoveLLLink(&tie->lightInWorldSector);
+        RWSRCGLOBAL(memoryFree)(RWWORLDOBJGLOBAL(lightTieFreeList), tie);
+    }
+}
+
+RpWorld *RpWorldRemoveLight(RpWorld *world, RpLight *light)
+{
+    RpWorldLightExt *lightExt = WORLDLIGHTEXTFROMLIGHT(light);
+
+    lightExt->world = NULL;
+
+    LightDestroyTies(light);
+
+    rwLinkListRemoveLLLink(&light->inWorld);
+
+    return world;
+}
+
+typedef struct RpTie
+{
+    RwLLLink lAtomicInWorldSector;
+    RpAtomic *apAtom;
+    RwLLLink lWorldSectorInAtomic;
+    RpWorldSector *worldSector;
+} RpTie;
+
+static inline void AtomicDestroyTies(RpAtomic *atomic)
+{
+    RwLLLink *cur, *end;
+    RpTie *tie;
+
+    cur = rwLinkListGetFirstLLLink(&atomic->llWorldSectorsInAtomic);
+    end = rwLinkListGetTerminator(&atomic->llWorldSectorsInAtomic);
+    while (cur != end)
+    {
+        tie = rwLLLinkGetData(cur, RpTie, lWorldSectorInAtomic);
+        cur = rwLLLinkGetNext(cur);
+        if (tie->apAtom && tie->worldSector)
+        {
+            rwLinkListRemoveLLLink(&tie->lWorldSectorInAtomic);
+            rwLinkListRemoveLLLink(&tie->lAtomicInWorldSector);
+            RWSRCGLOBAL(memoryFree)(RWWORLDOBJGLOBAL(tieFreeList), tie);
+        }
+    }
+}
+
+RpWorld *RpWorldRemoveAtomic(RpWorld *world, RpAtomic *atomic)
+{
+    RpWorldAtomicExt *atomicExt = WORLDATOMICEXTFROMATOMIC(atomic);
+
+    if (atomic->repEntry)
+        RwResourcesFreeResEntry(atomic->repEntry);
+
+    AtomicDestroyTies(atomic);
+
+    atomicExt->world = NULL;
+
+    return world;
+}
+
+extern RpAtomic *func_0038C578(RpAtomic *, void *);
+extern RpLight *func_0038C5F0(RpLight *, void *);
+extern RwCamera *func_0038C668(RwCamera *, void *);
+extern RpClump *RpClumpForAllCameras(RpClump *, RwCameraCallBack, void *);
+extern RwMatrix *func_00334700(RwMatrix *, void *);
+RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump)
+{
+    RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCLUMP(clump);
+    RwFrame *clumpFrame = RpClumpGetFrame(clump);
+
+    rwLinkListAddLLLink(&world->clumpList, &clump->inWorldLink);
+    world->numClumpsInWorld++;
+    clumpExt->world = world;
+
+    RpClumpForAllAtomics(clump, func_0038C578, world);
+    RpClumpForAllLights(clump, func_0038C5F0, world);
+    RpClumpForAllCameras(clump, func_0038C668, world);
+
+    if (clumpFrame)
+    {
+        func_00334700(RwFrameGetMatrix(clumpFrame), NULL);
+        RwFrameUpdateObjects(clumpFrame);
+    }
+
+    clumpExt->unk4 = RWWORLDOBJGLOBAL(unk8);
+
+    return world;
 }
