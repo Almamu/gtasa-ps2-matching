@@ -7,6 +7,7 @@
 
 enum
 {
+    rwMEMHINTDUR_GLOBAL = 0x40000,
     rwID_MATERIALMODULE = 0x501,
     rwID_MESHMODULE,
     rwID_GEOMETRYMODULE,
@@ -16,7 +17,10 @@ enum
     rwID_SECTORMODULE = 0x50A,
     rwID_BINWORLDMODULE,
     /* The mesh extension reserves 0x30 bytes in the registration at 0x003894CC. */
-    rpMESHGLOBALSSIZE = 0x30
+    rpMESHGLOBALSSIZE = 0x30,
+    rpWORLDLISTFREELISTBLOCKSIZE = 8,
+    rpWORLDLISTFREELISTALIGNMENT = 4,
+    rpWORLDLISTFREELISTPREALLOCBLOCKS = 1
 };
 
 typedef struct rpWorldGlobals
@@ -37,7 +41,7 @@ extern void *_rpLightOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpLightClose(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpSectorOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpSectorClose(void *instance, RwInt32 offset, RwInt32 size);
-extern void *func_0038A448(void *instance, RwInt32 offset, RwInt32 size);
+static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldClose(void *instance, RwInt32 offset, RwInt32 size);
 extern RwBool _rpWorldObjRegisterExtensions(void);
@@ -59,6 +63,10 @@ extern RpWorld *func_00389FA0(RpWorld *world, RpWorldSectorCallBack callback, vo
 
 extern RwModuleInfo D_0066C3D0;
 extern void _rpWorldPipelineClose(void);
+extern RwBool _rpWorldPipelineOpen(void);
+extern RwFreeList D_0082A9C8;
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
+                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 
 #define RWWORLDGLOBAL(var) (RWPLUGINOFFSET(rpWorldGlobals, RwEngineInstance, D_0066C3D0.globalsOffset)->var)
 
@@ -87,7 +95,7 @@ RwBool RpWorldPluginAttach(void)
     state |= RwEngineRegisterPlugin(sizeof(rpClumpGlobals), rwID_CLUMPMODULE, func_00378E70, func_00378F40);
     state |= RwEngineRegisterPlugin(sizeof(RwFreeList *), rwID_LIGHTMODULE, _rpLightOpen, _rpLightClose);
     state |= RwEngineRegisterPlugin(0, rwID_SECTORMODULE, _rpSectorOpen, _rpSectorClose);
-    state |= RwEngineRegisterPlugin(sizeof(rpWorldGlobals), rwID_WORLDMODULE, func_0038A448, WorldClose);
+    state |= RwEngineRegisterPlugin(sizeof(rpWorldGlobals), rwID_WORLDMODULE, WorldOpen, WorldClose);
     state |= RwEngineRegisterPlugin(0, rwID_BINWORLDMODULE, _rpBinaryWorldOpen, _rpBinaryWorldClose);
 
     if (state < 0)
@@ -482,4 +490,61 @@ RpWorld *RpWorldRender(RpWorld *world)
     func_0038BA38((RwCamera *)RWSRCGLOBAL(curCamera), WorldSectorRender, world);
 
     return world;
+}
+
+void _rpWorldRegisterWorld(RpWorld *world, RwUInt32 memorySize)
+{
+    RpListedWorld *listedWorld;
+
+    listedWorld = (RpListedWorld *)RWSRCGLOBAL(memoryAlloc)(RWWORLDGLOBAL(worldListFreeList),
+                                                          rwMEMHINTDUR_GLOBAL | rwID_WORLDMODULE);
+    if (listedWorld)
+    {
+        listedWorld->world = world;
+        listedWorld->memorySize = memorySize;
+        rwLinkListAddLLLink(&RWWORLDGLOBAL(worldListHead), &listedWorld->nextEl);
+    }
+}
+
+void _rpWorldUnregisterWorld(RpWorld *world)
+{
+    RwLLLink *cur, *end;
+
+    end = rwLinkListGetTerminator(&RWWORLDGLOBAL(worldListHead));
+    cur = end;
+    while ((cur = rwLLLinkGetNext(cur)) != end)
+    {
+        RpListedWorld *listedWorld = rwLLLinkGetData(cur, RpListedWorld, nextEl);
+
+        if (listedWorld->world == world)
+        {
+            rwLinkListRemoveLLLink(&listedWorld->nextEl);
+            RWSRCGLOBAL(memoryFree)(RWWORLDGLOBAL(worldListFreeList), listedWorld);
+            return;
+        }
+    }
+}
+
+static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    D_0066C3D0.globalsOffset = offset;
+
+    if (!_rpWorldPipelineOpen())
+    {
+        return NULL;
+    }
+
+    RWWORLDGLOBAL(worldListFreeList) = func_00335D38(
+        sizeof(RpListedWorld), rpWORLDLISTFREELISTBLOCKSIZE, rpWORLDLISTFREELISTALIGNMENT,
+        rpWORLDLISTFREELISTPREALLOCBLOCKS, &D_0082A9C8, rwMEMHINTDUR_GLOBAL | rwID_WORLD);
+    if (!RWWORLDGLOBAL(worldListFreeList))
+    {
+        return NULL;
+    }
+
+    rwLinkListInitialize(&RWWORLDGLOBAL(worldListHead));
+
+    D_0066C3D0.numInstances++;
+
+    return instance;
 }
