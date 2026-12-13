@@ -84,6 +84,7 @@ matched:
 - ProcessPed__18CTaskSimpleJetPackFP4CPed
 - RenderJetPack__18CTaskSimpleJetPackFP4CPed
 - RightFootLanded__15CTaskSimpleLandFv
+- ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb
 - ScanToGrab__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcbbbP7CVector
 - SetDownTime__24CTaskComplexFallAndGetUpFi
 - StartAnim__16CTaskSimpleClimbFP4CPed
@@ -161,6 +162,9 @@ constants:
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x19c: 0x00668258
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x210: 0x0066825C
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x338: 0x00626360
+  ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb+0x40: 0x0066C650
+  ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb+0x58: 0x00857C30
+  ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb+0x574: 0x006635A8
   StartAnim__16CTaskSimpleClimbFP4CPed+0x24: 0x00651A20
   StartLaunchAnim__15CTaskSimpleJumpFP4CPed+0x194: 0x006635D0
   aTempPedColPts: 0x00857570
@@ -205,6 +209,8 @@ copies:
   Launch__15CTaskSimpleJumpFP4CPed:
     CreateColModel__16CTaskSimpleClimbFv+0x638: 0x006635B4
     CreateColModel__16CTaskSimpleClimbFv+0x770: 0x006635C4
+  ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb:
+    GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x230: 0x006635AC
 borrows:
   CreateColModel__16CTaskSimpleClimbFv:
     CreateColModel__16CTaskSimpleClimbFv+0x638: 0x006634FC
@@ -212,3 +218,5 @@ borrows:
     CreateColModel__16CTaskSimpleClimbFv+0x638: 0x00663988
   RenderJetPack__18CTaskSimpleJetPackFP4CPed:
     GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x2b0: 0x006636EC
+  ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb:
+    CreateColModel__16CTaskSimpleClimbFv+0x638: 0x006634FC
