@@ -1,6 +1,10 @@
 src: src/RenderWare/src/batexturapi.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
 matched:
+- RwTexDictionaryAddTexture
+- RwTexDictionaryCreate
+- RwTexDictionaryDestroy
 - RwTexDictionaryForAllTexDictionaries
 - RwTexDictionaryForAllTextures
 - RwTexDictionaryGetCurrent
@@ -11,6 +15,7 @@ matched:
 - RwTexDictionarySetFreeListCreateParams
 - RwTexDictionaryValidatePlugins
 - RwTextureCreate
+- RwTextureDestroy
 - RwTextureGenerateMipmapName
 - RwTextureGetAutoMipmapping
 - RwTextureGetFindCallBack
@@ -20,6 +25,7 @@ matched:
 - RwTextureGetPluginOffset
 - RwTextureGetReadCallBack
 - RwTextureRasterGenerateMipmaps
+- RwTextureRead
 - RwTextureRegisterPlugin
 - RwTextureSetAutoMipmapping
 - RwTextureSetFindCallBack
