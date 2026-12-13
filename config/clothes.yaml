@@ -115,7 +115,8 @@ segments:
       - [0x6E10, rodata, data/jtbl_00894790]
       - [0x6E80, rodata, data/D_00894800]
       - [0x6ec0, ctor, ctors]
-      - [0x6EC8, data, data2/D_00894848]
+      # Post-constructor alignment from 0x00894848 to 0x00894880.
+      - [0x6EC8, data, data2/overlay_data_padding]
       - { start: 0x6f00, type: bss, vram: 0x00894880, name: bss/D_00894880 }
       - { start: 0x6f00, type: bss, vram: 0x00894884, name: bss/D_00894884 }
       - { start: 0x6f00, type: bss, vram: 0x00894891, name: bss/D_00894891 }

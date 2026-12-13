@@ -50,8 +50,8 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
                 # The eight MWo3 overlays pad from the end of the header at 0x40 to the first instruction at 0x80.
                 if t["out"].endswith(".PM") and kind in CODE and vram == build.OVERLAY_SLOT[0] + 0x40 and size == 0x40:
                     continue
-                # The INIT split keeps this zero-filled block in .text to preserve the retail overlay layout.
-                if name == "text/init_text_padding":
+                # These splits keep alignment bytes to preserve the retail overlay layout.
+                if name in ("text/init_text_padding", "data2/overlay_data_padding"):
                     continue
                 # MWo3 links generated initializer code after read-only data, outside the header's text span.
                 if kind == "rodata" and name.startswith("data/__sinit_"):
