@@ -2,6 +2,7 @@ src: src/Game/mpeg/sound_transfer.c
 compiler: ee-gcc2.9-991111
 flags: -O2 -G0
 matched:
+- sceSdCallBack
 - sceSdRemoteInit
 - sceSdTransToIOP
 constants:

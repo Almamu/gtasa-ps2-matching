@@ -74,3 +74,12 @@ int sceSdRemoteInit(void)
     FlushCache(0);
     return 0;
 }
+
+sceSifEndFunc sceSdCallBack(sceSifEndFunc callback)
+{
+    sceSifEndFunc previous = D_0089CC80;
+
+    D_0089CC80 = callback;
+    D_0089CC84 = GetGp(); /* TODO(#945): Replace the SDK inline-assembly GP read. */
+    return previous;
+}
