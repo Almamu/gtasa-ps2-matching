@@ -26,6 +26,7 @@ matched:
 - Initialise__9CPopCycleFv
 - LightsCreate__FP7RpWorld
 - LoadCarGroups__11CPopulationFv
+- LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv
 - LoadEventIndices__19CDecisionMakerTypesFPiPCc
 - LoadHandlingData__16cHandlingDataMgrFv
 - LoadMeleeData__16CTaskSimpleFightFv
@@ -80,6 +81,20 @@ constants:
   Initialise__9CPopCycleFv+0x34: 0x008A2390
   Initialise__9CPopCycleFv+0x170: 0x008A23A0
   LoadCarGroups__11CPopulationFv+0x30: 0x008A2620
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x314: 0x008A21F8
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x5d4: 0x008A2208
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x894: 0x008A2218
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0xb54: 0x008A2228
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0xe14: 0x008A2238
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x10a8: 0x008A2248
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x10cc: 0x008A2258
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x10e0: 0x008A2268
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x10f4: 0x008A2278
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x1108: 0x008A2288
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x111c: 0x008A2298
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x1130: 0x008A22A8
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x1144: 0x008A22B8
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x1158: 0x008A22C8
   LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x60: 0x008A21E8
   LoadHandlingData__16cHandlingDataMgrFv+0x38: 0x008A2178
   LoadHandlingData__16cHandlingDataMgrFv+0x78: 0x008A2188
@@ -183,6 +198,7 @@ shared:
   LoadCarGroups__11CPopulationFv+0x4: 0x0066A318
   LoadCarGroups__11CPopulationFv+0x34: 0x0066A320
   LoadCarGroups__11CPopulationFv+0x48: 0x0066A324
+  LoadDefaultDecisionMaker__29CDecisionMakerTypesFileLoaderFv+0x10bc: 0x0066A278
   LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x5c: 0x0066A264
   LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x74: 0x0066A268
   LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x80: 0x0066A26C
@@ -224,3 +240,5 @@ shared:
   WeaponFilenames+0x8: 0x0066A228
 own:
   Insert__29CLink_LT_P19CAnimBlendHierarchy_GT_FP29CLink_LT_P19CAnimBlendHierarchy_GT_: 0x00896840
+  __ct__14CDecisionMakerFv: 0x00893110
+  __dt__14CDecisionMakerFv: 0x008930C0
