@@ -11,7 +11,6 @@ extern RwPluginRegistry rasterTKList;
 extern RwInt32 _rwRasterFreeListBlockSize;
 extern RwInt32 _rwRasterFreeListPreallocBlocks;
 extern RwModuleInfo rasterModule;
-static RwFreeList _rwRasterFreeList;
 
 RwRaster *RwRasterPushContext(RwRaster *raster)
 {
@@ -46,34 +45,4 @@ RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rect)
     }
 
     return NULL;
-}
-
-void *_rwRasterOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    rasterModule.globalsOffset = offset;
-
-    memset(&RWRASTERGLOBAL(dummyRaster), 0, sizeof(RwRaster));
-    RWRASTERGLOBAL(dummyRaster).width = 0;
-    RWRASTERGLOBAL(dummyRaster).height = 0;
-    RWRASTERGLOBAL(dummyRaster).depth = 0;
-    RWRASTERGLOBAL(dummyRaster).cFlags = rwRASTERDONTALLOCATE;
-    RWRASTERGLOBAL(dummyRaster).cpPixels = NULL;
-    RWRASTERGLOBAL(dummyRaster).palette = NULL;
-    RWRASTERGLOBAL(dummyRaster).cType = rwRASTERTYPENORMAL;
-
-    RWRASTERGLOBAL(rasterSP) = 0;
-    RWRASTERGLOBAL(rasterStack[0]) = &RWRASTERGLOBAL(dummyRaster);
-
-    RWRASTERGLOBAL(rasterFreeList) =
-        RwFreeListCreateAndPreallocateSpace(rasterTKList.sizeOfStruct, _rwRasterFreeListBlockSize, sizeof(RwUInt32),
-                                            _rwRasterFreeListPreallocBlocks, &_rwRasterFreeList,
-                                            rwMEMHINTDUR_GLOBAL | rwID_RASTERMODULE);
-    if (!RWRASTERGLOBAL(rasterFreeList))
-    {
-        return NULL;
-    }
-
-    rasterModule.numInstances++;
-
-    return instance;
 }

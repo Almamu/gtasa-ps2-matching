@@ -1,9 +1,12 @@
 #include "baraster.h"
 #include "plcore/batkreg.h"
 
+#include <string.h>
+
 enum
 {
     rwMEMHINTDUR_EVENT = 0x30000,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
     rwID_RASTERMODULE = 0x407,
     E_RW_RASTERSTACKEMPTY = 0x15,
     rwRASTERLOCKMIPLEVELSHIFT = 8,
@@ -12,6 +15,9 @@ enum
 
 extern RwPluginRegistry rasterTKList;
 extern RwModuleInfo rasterModule;
+extern RwFreeList _rwRasterFreeList;
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment, RwInt32 count,
+                                  RwFreeList *freeList, RwUInt32 hint);
 extern RwInt32 _rwRasterFreeListBlockSize;
 extern RwInt32 _rwRasterFreeListPreallocBlocks;
 extern void _rwResourcesPurge(void);
@@ -275,4 +281,34 @@ RwRaster *RwRasterPopContext(void)
     }
 
     return raster;
+}
+
+void *_rwRasterOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    rasterModule.globalsOffset = offset;
+
+    memset(&RWRASTERGLOBAL(dummyRaster), 0, sizeof(RwRaster));
+    RWRASTERGLOBAL(dummyRaster).width = 0;
+    RWRASTERGLOBAL(dummyRaster).height = 0;
+    RWRASTERGLOBAL(dummyRaster).depth = 0;
+    RWRASTERGLOBAL(dummyRaster).cFlags = rwRASTERDONTALLOCATE;
+    RWRASTERGLOBAL(dummyRaster).cpPixels = NULL;
+    RWRASTERGLOBAL(dummyRaster).palette = NULL;
+    RWRASTERGLOBAL(dummyRaster).cType = rwRASTERTYPENORMAL;
+
+    RWRASTERGLOBAL(rasterSP) = 0;
+    RWRASTERGLOBAL(rasterStack[0]) = &RWRASTERGLOBAL(dummyRaster);
+
+    RWRASTERGLOBAL(rasterFreeList) =
+        func_00335D38(rasterTKList.sizeOfStruct, _rwRasterFreeListBlockSize, sizeof(RwUInt32),
+                                            _rwRasterFreeListPreallocBlocks, &_rwRasterFreeList,
+                                            rwMEMHINTDUR_GLOBAL | rwID_RASTERMODULE);
+    if (!RWRASTERGLOBAL(rasterFreeList))
+    {
+        return NULL;
+    }
+
+    rasterModule.numInstances++;
+
+    return instance;
 }

@@ -22,3 +22,4 @@ matched:
 - RwRasterUnlockPalette
 - RwRasterValidatePlugins
 - _rwRasterClose
+- _rwRasterOpen
