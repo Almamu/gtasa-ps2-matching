@@ -28,7 +28,7 @@ glabel func_00388BD0
     /* 288D8C 00388C0C 3400448E */  lw         $a0, 0x34($s2)
     /* 288D90 00388C10 04008050 */  beql       $a0, $zero, .L00388C24
     /* 288D94 00388C14 3800508E */   lw        $s0, 0x38($s2)
-    /* 288D98 00388C18 C4DD0C0C */  jal        func_00337710
+    /* 288D98 00388C18 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 288D9C 00388C1C 00000000 */   nop
     /* 288DA0 00388C20 3800508E */  lw         $s0, 0x38($s2)
   .L00388C24:

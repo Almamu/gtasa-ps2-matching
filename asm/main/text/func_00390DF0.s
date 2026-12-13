@@ -54,7 +54,7 @@ glabel func_00390DF0
     /* 291008 00390E88 0400448E */  lw         $a0, 0x4($s2)
     /* 29100C 00390E8C 03008010 */  beqz       $a0, .L00390E9C
     /* 291010 00390E90 08005026 */   addiu     $s0, $s2, 0x8
-    /* 291014 00390E94 C4DD0C0C */  jal        func_00337710
+    /* 291014 00390E94 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 291018 00390E98 00000000 */   nop
   .L00390E9C:
     /* 29101C 00390E9C 01001124 */  addiu      $s1, $zero, 0x1
@@ -62,7 +62,7 @@ glabel func_00390DF0
   .L00390EA4:
     /* 291024 00390EA4 03008010 */  beqz       $a0, .L00390EB4
     /* 291028 00390EA8 04001026 */   addiu     $s0, $s0, 0x4
-    /* 29102C 00390EAC C4DD0C0C */  jal        func_00337710
+    /* 29102C 00390EAC C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 291030 00390EB0 00000000 */   nop
   .L00390EB4:
     /* 291034 00390EB4 01003126 */  addiu      $s1, $s1, 0x1
@@ -71,7 +71,7 @@ glabel func_00390DF0
   .L00390EBC:
     /* 29103C 00390EBC 03008010 */  beqz       $a0, .L00390ECC
     /* 291040 00390EC0 01003126 */   addiu     $s1, $s1, 0x1
-    /* 291044 00390EC4 C4DD0C0C */  jal        func_00337710
+    /* 291044 00390EC4 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 291048 00390EC8 00000000 */   nop
   .L00390ECC:
     /* 29104C 00390ECC 2B103302 */  sltu       $v0, $s1, $s3
@@ -82,25 +82,25 @@ glabel func_00390DF0
   .L00390EDC:
     /* 29105C 00390EDC 04008050 */  beql       $a0, $zero, .L00390EF0
     /* 291060 00390EE0 0400048E */   lw        $a0, 0x4($s0)
-    /* 291064 00390EE4 C4DD0C0C */  jal        func_00337710
+    /* 291064 00390EE4 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 291068 00390EE8 00000000 */   nop
     /* 29106C 00390EEC 0400048E */  lw         $a0, 0x4($s0)
   .L00390EF0:
     /* 291070 00390EF0 04008050 */  beql       $a0, $zero, .L00390F04
     /* 291074 00390EF4 0800048E */   lw        $a0, 0x8($s0)
-    /* 291078 00390EF8 C4DD0C0C */  jal        func_00337710
+    /* 291078 00390EF8 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 29107C 00390EFC 00000000 */   nop
     /* 291080 00390F00 0800048E */  lw         $a0, 0x8($s0)
   .L00390F04:
     /* 291084 00390F04 04008050 */  beql       $a0, $zero, .L00390F18
     /* 291088 00390F08 0C00048E */   lw        $a0, 0xC($s0)
-    /* 29108C 00390F0C C4DD0C0C */  jal        func_00337710
+    /* 29108C 00390F0C C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 291090 00390F10 00000000 */   nop
     /* 291094 00390F14 0C00048E */  lw         $a0, 0xC($s0)
   .L00390F18:
     /* 291098 00390F18 03008010 */  beqz       $a0, .L00390F28
     /* 29109C 00390F1C 04003126 */   addiu     $s1, $s1, 0x4
-    /* 2910A0 00390F20 C4DD0C0C */  jal        func_00337710
+    /* 2910A0 00390F20 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 2910A4 00390F24 00000000 */   nop
   .L00390F28:
     /* 2910A8 00390F28 2B103302 */  sltu       $v0, $s1, $s3

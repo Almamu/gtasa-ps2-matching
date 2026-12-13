@@ -22,7 +22,7 @@ glabel RpGeometryDestroy
     /* 27CB94 0037CA14 5800048E */  lw         $a0, 0x58($s0)
     /* 27CB98 0037CA18 04008050 */  beql       $a0, $zero, .L0037CA2C
     /* 27CB9C 0037CA1C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 27CBA0 0037CA20 C4DD0C0C */  jal        func_00337710
+    /* 27CBA0 0037CA20 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 27CBA4 0037CA24 00000000 */   nop
     /* 27CBA8 0037CA28 2D200002 */  daddu      $a0, $s0, $zero
   .L0037CA2C:

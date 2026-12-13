@@ -118,11 +118,11 @@ glabel func_0033E0D8
     /* 23E3FC 0033E27C 7C000424 */  addiu      $a0, $zero, 0x7C
     /* 23E400 0033E280 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E404 0033E284 0A040524 */   addiu     $a1, $zero, 0x40A
-    /* 23E408 0033E288 3300063C */  lui        $a2, %hi(func_00337160)
-    /* 23E40C 0033E28C 3300073C */  lui        $a3, %hi(func_00337838)
+    /* 23E408 0033E288 3300063C */  lui        $a2, %hi(_rwResourcesOpen)
+    /* 23E40C 0033E28C 3300073C */  lui        $a3, %hi(_rwResourcesClose)
     /* 23E410 0033E290 25800202 */  or         $s0, $s0, $v0
-    /* 23E414 0033E294 6071C624 */  addiu      $a2, $a2, %lo(func_00337160)
-    /* 23E418 0033E298 3878E724 */  addiu      $a3, $a3, %lo(func_00337838)
+    /* 23E414 0033E294 6071C624 */  addiu      $a2, $a2, %lo(_rwResourcesOpen)
+    /* 23E418 0033E298 3878E724 */  addiu      $a3, $a3, %lo(_rwResourcesClose)
     /* 23E41C 0033E29C 28000424 */  addiu      $a0, $zero, 0x28
     /* 23E420 0033E2A0 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 23E424 0033E2A4 0B040524 */   addiu     $a1, $zero, 0x40B

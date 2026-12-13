@@ -38,7 +38,7 @@ glabel func_0038FEB8
     /* 290098 0038FF18 100000AE */   sw        $zero, 0x10($s0)
     /* 29009C 0038FF1C 5A3F0E0C */  jal        func_0038FD68
     /* 2900A0 0038FF20 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2900A4 0038FF24 C4DD0C0C */  jal        func_00337710
+    /* 2900A4 0038FF24 C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 2900A8 0038FF28 2D200002 */   daddu     $a0, $s0, $zero
     /* 2900AC 0038FF2C 02000010 */  b          .L0038FF38
     /* 2900B0 0038FF30 2D102002 */   daddu     $v0, $s1, $zero

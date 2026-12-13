@@ -23,7 +23,7 @@ glabel func_0038B2E8
     /* 28B490 0038B310 1400238E */  lw         $v1, 0x14($s1)
     /* 28B494 0038B314 03006010 */  beqz       $v1, .L0038B324
     /* 28B498 0038B318 2DA08000 */   daddu     $s4, $a0, $zero
-    /* 28B49C 0038B31C C4DD0C0C */  jal        func_00337710
+    /* 28B49C 0038B31C C4DD0C0C */  jal        RwResourcesFreeResEntry
     /* 28B4A0 0038B320 2D206000 */   daddu     $a0, $v1, $zero
   .L0038B324:
     /* 28B4A4 0038B324 6400308E */  lw         $s0, 0x64($s1)
