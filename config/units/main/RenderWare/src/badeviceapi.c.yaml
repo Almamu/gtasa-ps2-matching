@@ -22,6 +22,7 @@ matched:
 - _rwDeviceSystemRequest
 - _rwGetNumEngineInstances
 constants:
+  CorePluginAttach: 0x0033E0D8
   FreeWrapper: 0x0033EEA8
   MallocWrapper: 0x0033EE80
   _rwDeviceSystemRequest+0x54: 0x0064E320

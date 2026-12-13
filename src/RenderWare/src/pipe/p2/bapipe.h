@@ -1,4 +1,5 @@
-#pragma once
+#ifndef RW_BAPIPE_H
+#define RW_BAPIPE_H
 
 #include <rwcore.h>
 
@@ -10,3 +11,5 @@ void *_rwRenderPipelineOpen(void *instance, RwInt32 offset, RwInt32 size);
 void *_rwRenderPipelineClose(void *instance, RwInt32 offset, RwInt32 size);
 RwBool _rwPipeAttach(void);
 void _rwPipeInitForCamera(const RwCamera *camera);
+
+#endif /* RW_BAPIPE_H */
