@@ -41,7 +41,7 @@ RwFreeList *RwFreeListCreate(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32
     return FreeListCreate(entrySize, entriesPerBlock, alignment, 1, NULL, hint);
 }
 
-static inline void _RwFreeListFree(RwFreeList *freeList)
+inline void _RwFreeListFree(RwFreeList *freeList)
 {
     RwLLLink *link;
     RwLLLink *lastLink;
@@ -328,13 +328,16 @@ RwInt32 RwFreeListPurge(RwFreeList *freeList)
 RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RwFreeListCallBack fpCallBack, void *pData)
 {
     RwUInt32 heapEntries;
-    RwLLLink *link, *nextLink;
+    RwLLLink *link, *end;
 
     heapEntries = freeList->heapSize;
+    end = rwLinkListGetTerminator(&freeList->blockList);
     link = rwLinkListGetFirstLLLink(&freeList->blockList);
 
-    while (link != rwLinkListGetTerminator(&freeList->blockList))
+    while (link != end)
     {
+        const RwUInt8 *heap = (const RwUInt8 *)link + sizeof(RwLLLink);
+        RwLLLink *nextLink;
         RwUInt8 *heapCopy;
         RwUInt32 heapElement;
         RwUInt8 mask;
@@ -346,7 +349,7 @@ RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RwFreeListCallBack fpCall
             return NULL;
         }
 
-        memcpy(heapCopy, ((RwUInt8 *)link) + sizeof(RwLLLink), heapEntries);
+        memcpy(heapCopy, heap, heapEntries);
         nextLink = rwLLLinkGetNext(link);
 
         for (i = 0; i < heapEntries; i++)
@@ -355,15 +358,17 @@ RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RwFreeListCallBack fpCall
 
             if (heapElement)
             {
-                for (j = 0; j < 8; j++)
+                RwUInt32 entryIndex = i << 3;
+                const RwUInt32 entriesOffset = sizeof(RwLLLink) + heapEntries;
+                for (j = 0; j < 8; j++, entryIndex++)
                 {
                     mask = (RwUInt8)(0x80 >> j);
 
                     if (heapElement & mask)
                     {
-                        fpCallBack((RwUInt8 *)(((RwUInt32)link + sizeof(RwLLLink) + heapEntries + freeList->alignment - 1) &
+                        fpCallBack((RwUInt8 *)(((RwUInt32)link + entriesOffset + freeList->alignment - 1) &
                                                ~(freeList->alignment - 1)) +
-                                       ((i << 3) + j) * freeList->entrySize,
+                                       entryIndex * freeList->entrySize,
                                    pData);
                     }
                 }

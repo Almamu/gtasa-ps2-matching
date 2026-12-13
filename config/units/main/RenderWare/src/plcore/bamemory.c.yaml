@@ -1,10 +1,13 @@
 src: src/RenderWare/src/plcore/bamemory.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -funroll-loops
 matched:
 - RwFreeListDestroy
+- RwFreeListForAllUsed
 - RwFreeListGetFlags
 - RwFreeListSetFlags
 - RwOsGetMemoryInterface
+- _RwFreeListFree
 - _rwFreeListEnable
 - _rwMemoryClose
 - _rwMemoryOpen

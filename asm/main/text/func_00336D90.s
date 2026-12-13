@@ -52,7 +52,7 @@ glabel func_00336D90
     /* 236FA4 00336E24 06000010 */  b          .L00336E40
     /* 236FA8 00336E28 02000224 */   addiu     $v0, $zero, 0x2
   .L00336E2C:
-    /* 236FAC 00336E2C 34DB0C0C */  jal        func_00336CD0
+    /* 236FAC 00336E2C 34DB0C0C */  jal        _RwFreeListFree
     /* 236FB0 00336E30 2D200002 */   daddu     $a0, $s0, $zero
     /* 236FB4 00336E34 A6000010 */  b          .L003370D0
     /* 236FB8 00336E38 2D100000 */   daddu     $v0, $zero, $zero

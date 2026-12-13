@@ -81,7 +81,7 @@ RwBool _rwPluginRegistryOpen(void)
 }
 
 typedef void (*RegistryEntryCallBack)(void *entry, void *data);
-extern RwFreeList *func_00336928(RwFreeList *freeList, RegistryEntryCallBack callback, void *data);
+extern RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RegistryEntryCallBack callback, void *data);
 extern void *func_003360A8(RwFreeList *freeList, RwUInt32 hint);
 extern RwPluginRegistry **toolkitNonFLRegList;
 
@@ -106,7 +106,7 @@ RwBool _rwPluginRegistryClose(void)
     {
         RwUInt32 i;
 
-        func_00336928(toolkitRegEntries, rwDestroyEntry, toolkitRegEntries);
+        RwFreeListForAllUsed(toolkitRegEntries, rwDestroyEntry, toolkitRegEntries);
 
         if (RWSRCGLOBAL(memoryAlloc) != func_003360A8)
         {

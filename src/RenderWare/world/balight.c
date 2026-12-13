@@ -52,7 +52,7 @@ extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRe
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
                                RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
-extern RwFreeList *func_00336928(RwFreeList *list, void (*callback)(void *, void *), void *data);
+extern RwFreeList *RwFreeListForAllUsed(RwFreeList *list, void (*callback)(void *, void *), void *data);
 extern void _rwObjectHasFrameReleaseFrame(void *object);
 
 #define SetWorldError(code) \
@@ -365,7 +365,7 @@ RpLight *RpLightCreate(RwInt32 type)
 
 void *_rpLightClose(void *instance, RwInt32 offset, RwInt32 size)
 {
-    func_00336928(RWLIGHTGLOBAL(lightFreeList), LightTidyDestroyLight, NULL);
+    RwFreeListForAllUsed(RWLIGHTGLOBAL(lightFreeList), LightTidyDestroyLight, NULL);
     RwFreeListDestroy(RWLIGHTGLOBAL(lightFreeList));
     RWLIGHTGLOBAL(lightFreeList) = NULL;
 

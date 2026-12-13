@@ -52,7 +52,7 @@ glabel func_00335D38
     /* 235F4C 00335DCC AA000010 */  b          .L00336078
     /* 235F50 00335DD0 2D200000 */   daddu     $a0, $zero, $zero
   .L00335DD4:
-    /* 235F54 00335DD4 34DB0C0C */  jal        func_00336CD0
+    /* 235F54 00335DD4 34DB0C0C */  jal        _RwFreeListFree
     /* 235F58 00335DD8 2D200002 */   daddu     $a0, $s0, $zero
     /* 235F5C 00335DDC A6000010 */  b          .L00336078
     /* 235F60 00335DE0 2D200000 */   daddu     $a0, $zero, $zero
