@@ -270,7 +270,7 @@ int main()
 
 // The startup movie player changes the graphics mode while its PS2 overlay is loaded.
 RwBool SuspendGameGraphics();
-void ResumeGameGraphics();
+RwBool ResumeGameGraphics();
 void InitialiseMpegPlayer();
 void ShutdownMpegPlayer();
 void PlayMpeg(const char *filename, RwBool canSkip, int minimumBytesBeforeSkip);
