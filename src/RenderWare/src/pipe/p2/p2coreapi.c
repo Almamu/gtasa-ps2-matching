@@ -9,7 +9,15 @@ typedef struct RxHeap RxHeap;
 extern RwBool RxPipelineInstanced;
 extern RxHeap *_rxHeapGlobal;
 extern RwInt32 _rxPipesFreeListBlockSize, _rxPipesFreeListPreallocBlocks;
+extern RwInt32 _rxHeapInitialSize;
+extern RwInt32 _rxPipelineMaxNodes;
+extern RwFreeList _rxPipesFreeList;
+
+extern RxHeap *RxHeapCreate(RwUInt32 size);
 extern void RxHeapDestroy(RxHeap *heap);
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment,
+                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
+extern RxRenderStateVector *RxRenderStateVectorSetDefaultRenderStateVector(RxRenderStateVector *state);
 
 RwBool _rxPipelineClose(void)
 {
@@ -38,7 +46,7 @@ RxHeap *RxHeapGetGlobalHeap(void)
     return _rxHeapGlobal;
 }
 
-enum { rwMEMHINTDUR_EVENT = 0x30000, rwID_PIPEMODULE = 0x409, rwID_COREPLUGIN = 1 };
+enum { rwMEMHINTDUR_EVENT = 0x30000, rwMEMHINTDUR_GLOBAL = 0x40000, rwID_PIPEMODULE = 0x409, rwID_COREPLUGIN = 1 };
 #define E_RW_NOMEM 0x80000013u
 extern RwInt32 func_003331D8(RwInt32 error, ...);
 extern RwError *func_003332A0(RwError *error);
@@ -128,4 +136,40 @@ RxPipelineCluster *RxPipelineNodeGetPipelineCluster(RxPipelineNode *node, RwUInt
     }
 
     return result;
+}
+
+RwBool _rxPipelineOpen(void)
+{
+    if (!RxPipelineInstanced)
+    {
+        _rxHeapGlobal = RxHeapCreate(_rxHeapInitialSize);
+
+        if (_rxHeapGlobal != NULL)
+        {
+            RXPIPELINEGLOBAL(pipesFreeList) =
+                func_00335D38(sizeof(RxPipeline), _rxPipesFreeListBlockSize, sizeof(RwUInt32),
+                             _rxPipesFreeListPreallocBlocks, &_rxPipesFreeList,
+                             rwMEMHINTDUR_GLOBAL | rwID_PIPEMODULE);
+
+            if (RXPIPELINEGLOBAL(pipesFreeList) == NULL)
+            {
+                RxHeapDestroy(_rxHeapGlobal);
+                _rxHeapGlobal = NULL;
+
+                return FALSE;
+            }
+
+            RXPIPELINEGLOBAL(maxNodesPerPipe) = _rxPipelineMaxNodes;
+
+            RxRenderStateVectorSetDefaultRenderStateVector(&RXPIPELINEGLOBAL(defaultRenderState));
+
+            RxPipelineInstanced = TRUE;
+            RXPIPELINEGLOBAL(allPipelines).link.prev = NULL;
+            RXPIPELINEGLOBAL(allPipelines).link.next = NULL;
+
+            return TRUE;
+        }
+    }
+
+    return FALSE;
 }
