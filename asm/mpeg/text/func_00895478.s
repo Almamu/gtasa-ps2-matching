@@ -88,7 +88,7 @@ glabel func_00895478
     /* 7C18 00895598 04000624 */  addiu      $a2, $zero, 0x4
     /* 7C1C 0089559C 6808248E */  lw         $a0, 0x868($s1)
     /* 7C20 008955A0 2D28A003 */  daddu      $a1, $sp, $zero
-    /* 7C24 008955A4 5451220C */  jal        func_00894550
+    /* 7C24 008955A4 5451220C */  jal        _sceMpegDispatchMpegCallback
     /* 7C28 008955A8 0000A6AF */   sw        $a2, 0x0($sp)
     /* 7C2C 008955AC 2400A48F */  lw         $a0, 0x24($sp)
     /* 7C30 008955B0 3000A38F */  lw         $v1, 0x30($sp)

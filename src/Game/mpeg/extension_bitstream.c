@@ -1,4 +1,4 @@
-#include <libmpeg.h>
+#include "decoder_callbacks.h"
 
 typedef struct MpegExtensionState
 {
@@ -58,7 +58,6 @@ unsigned int func_00890E98(MpegExtensionState *state, int count);
 void func_00892720(MpegExtensionState *state);
 void _groupOfPicturesHeader(MpegExtensionState *state);
 void func_00892A70(MpegExtensionState *state);
-int func_00894550(sceMpeg *mpeg, sceMpegCbDataTimeStamp *event);
 
 enum MpegStartCode
 {
@@ -97,7 +96,7 @@ int _sceMpegNextHeader(MpegExtensionState *state)
             event.type = sceMpegCbTimeStamp;
             event.pts = -1;
             event.dts = -1;
-            func_00894550(state->mpeg, &event);
+            _sceMpegDispatchMpegCallback(state->mpeg, (sceMpegCbData *)&event);
             state->pts = event.pts;
             state->dts = event.dts;
             return state->pictureType;

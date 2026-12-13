@@ -1,4 +1,4 @@
-#include <libmpeg.h>
+#include "decoder_callbacks.h"
 
 typedef struct MpegErrorState
 {
@@ -8,7 +8,6 @@ typedef struct MpegErrorState
     sceMpeg *mpeg;
 } MpegErrorState;
 
-int func_00894550(sceMpeg *mpeg, sceMpegCbDataError *error);
 void _ErrMessage(const char *message);
 
 int func_0053E588(const char *format, ...);
@@ -28,7 +27,7 @@ void _sceMpegError(MpegErrorState *state, const char *message)
         sceMpegCbDataError error;
         error.type = sceMpegCbError;
         error.errMessage = (char *)message;
-        func_00894550(mpeg, &error);
+        _sceMpegDispatchMpegCallback(mpeg, (sceMpegCbData *)&error);
     }
     else
     {
@@ -71,10 +70,10 @@ void _sceMpegErrorBdec(MpegErrorState *state)
 
     _sceMpegError(state, bdecError);
     event.type = sceMpegCbStopDMA;
-    func_00894550(state->mpeg, &event.error);
+    _sceMpegDispatchMpegCallback(state->mpeg, &event);
     sceIpuReset();
     event.type = sceMpegCbRestartDMA;
-    func_00894550(state->mpeg, &event.error);
+    _sceMpegDispatchMpegCallback(state->mpeg, &event);
 
     interruptsWereEnabled = DIntr();
     *D_ENABLEW = *D_ENABLER | dmaSuspend;

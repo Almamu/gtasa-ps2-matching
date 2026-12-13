@@ -1,0 +1,6 @@
+src: src/Game/mpeg/decoder_callbacks.c
+compiler: ee-gcc2.9-991111
+matched:
+- _sceMpegDispatchMpegCallback
+- _sceMpegDispatchMpegCbNodata
+- sceMpegAddCallback
