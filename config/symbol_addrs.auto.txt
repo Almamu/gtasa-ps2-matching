@@ -3942,7 +3942,6 @@ RpMaterialRegisterPlugin = 0x0037E178; // type:func
 RpMaterialRegisterPluginStream = 0x0037E1C0; // type:func
 func_0037E5E0 = 0x0037E5E0; // type:func
 _rpMaterialListFindMaterialIndex = 0x0037F238; // type:func
-func_0037F340 = 0x0037F340; // type:func
 func_0037F420 = 0x0037F420; // type:func
 func_0037F680 = 0x0037F680; // type:func
 _rpMeshGetNextSerialNumber = 0x0037F948; // type:func
