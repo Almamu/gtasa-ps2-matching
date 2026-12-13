@@ -4,10 +4,12 @@ matched:
 - BuildingDNUVAInstance__FP16RxPS2AllPipeData
 - BuildingDNUVAMaterialSetPipeline__FP10RpMaterial
 - BuildingDNUVAPostMesh__FP16RxPS2AllPipeData
+- BuildingDayNightUVAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag
 - BuildingUVAInstanceTest__FP16RxPS2AllPipeData
 - BuildingUVAInstance__FP16RxPS2AllPipeData
 - BuildingUVAMaterialSetPipeline__FP10RpMaterial
 - BuildingUVAPostMesh__FP16RxPS2AllPipeData
+- BuildingUVAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag
 constants:
   BuildingDNUVAInstance__FP16RxPS2AllPipeData+0x4: 0x0064A330
   BuildingUVAInstance__FP16RxPS2AllPipeData+0x4: 0x0064A3D0
