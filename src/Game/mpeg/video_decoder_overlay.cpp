@@ -32,7 +32,7 @@ struct VideoDecoder
 
 typedef int (*MpegCallback)(MpegDecoder *, void *, void *);
 
-extern "C" MpegCallback func_00898950(MpegDecoder *, int, int, MpegCallback, void *);
+extern "C" MpegCallback sceMpegAddStrCallback(MpegDecoder *, int, int, MpegCallback, void *);
 extern "C" void viBufBeginPut(VideoInputBuffer *, unsigned char **, int *, unsigned char **, int *);
 extern "C" void viBufEndPut(VideoInputBuffer *, int);
 extern "C" int viBufDelete(VideoInputBuffer *);
@@ -40,7 +40,7 @@ extern "C" int sceMpegDelete(MpegDecoder *);
 
 extern "C" int videoDecSetStream(VideoDecoder *decoder, int type, int channel, MpegCallback callback, void *data)
 {
-    func_00898950(&decoder->mpeg, type, channel, callback, data);
+    sceMpegAddStrCallback(&decoder->mpeg, type, channel, callback, data);
     return 1;
 }
 
