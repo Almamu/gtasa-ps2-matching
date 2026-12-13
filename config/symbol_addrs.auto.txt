@@ -8753,6 +8753,7 @@ InitialiseSpecialAnimGroupsAttachedToCharModels__11CTheScriptsFv = 0x005236C0; /
 AddToListOfSpecialAnimGroupsAttachedToCharModels__11CTheScriptsFiPc = 0x00523750; // type:func
 ScriptAttachAnimGroupToCharModel__11CTheScriptsFiPc = 0x00523830; // type:func
 IsVecIn2dAngledArea__FR7CVectorfffff = 0x00529830; // type:func
+swap_LT_f_GT___3stdFRfRf_v = 0x00529AE0; // type:func
 GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag = 0x00529B00; // type:func
 BuildingEnvMapMaterialSetPipeline__FP10RpMaterial = 0x0052BFE0; // type:func
 Initialise__11CMenuSystemFv = 0x0052C010; // type:func

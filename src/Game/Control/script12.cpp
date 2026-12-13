@@ -1928,6 +1928,9 @@ bool IsVecIn3dAngledArea(CVector &vecPos, float TargetX1, float TargetY1, float 
 // copy to the cleanup by ScriptParams[0]; 2441 (SET_HELP_MESSAGE_BOX_SIZE) isn't in Android's; 2443 and 2444 compare with 16 and 8; 2463 truncates
 // the flag to a byte; the char flags convert with (bool); 2484 reads the range into fRadius; 2487 returns early;
 // 2488 passes ScriptParams[6] as is; 2496 tests IsVecIn2dAngledArea's result as is
+// The retail handler calls std::swap<float> out of line (0x52964C, 0x52966C, 0x52968C).
+// TODO(#1197): Preserve the other retail inlining choices when matching this handler.
+#pragma inline_depth(0)
 Int8 CRunningScript::ProcessCommands2400To2499(Int32 CurrCommand)
 {
     CPed *pPed;
@@ -2830,7 +2833,6 @@ Int8 CRunningScript::ProcessCommands2400To2499(Int32 CurrCommand)
         float fY2 = *(float *)&ScriptParams[4];
         float fZ2 = *(float *)&ScriptParams[5];
 
-        // std::swap, whose copy (474850) comes from here
         if (fX1 > fX2)
             std::swap(fX1, fX2);
         if (fY1 > fY2)
