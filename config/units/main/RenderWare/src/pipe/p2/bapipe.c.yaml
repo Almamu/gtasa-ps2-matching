@@ -1,0 +1,7 @@
+src: src/RenderWare/src/pipe/p2/bapipe.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rwPipeAttach
+- _rwPipeInitForCamera
+- _rwRenderPipelineClose
+- _rwRenderPipelineOpen

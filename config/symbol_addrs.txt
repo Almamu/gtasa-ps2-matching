@@ -1240,3 +1240,6 @@ EnableDmac = 0x0053C4B8; // type:func
 _rpMatFXSetupDualRenderState = 0x0039B0B8; // type:func
 _rpMatFXPipelinesCreate = 0x0039B290; // type:func
 _rpMatFXPipelinesDestroy = 0x0039B298; // type:func
+
+// RenderWare pipeline module hook
+_rwPipeAttach = 0x0036A838; // type:func
