@@ -67,3 +67,22 @@ RpMaterial *BuildingDNUVAMaterialSetPipeline(RpMaterial *pMaterial)
 
     return NULL;
 }
+
+#pragma push
+#pragma auto_inline on
+// These callbacks embed the shared mesh-cache and clip-mode helpers.
+#pragma inline_depth(3)
+#include "PS2BuildingAtomicSetup.h"
+
+// Registered by the INIT pipeline definition at 0x008A3378. Name inferred.
+RwBool BuildingDayNightUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
+{
+    return SetupBuildingAtomic(pData, matrix);
+}
+
+// Registered by the INIT pipeline definition at 0x008A32C8. Name inferred.
+RwBool BuildingUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
+{
+    return SetupBuildingAtomic(pData, matrix);
+}
+#pragma pop

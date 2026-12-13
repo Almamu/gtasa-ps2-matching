@@ -444,3 +444,16 @@ RwBool BuildingDayNightPostMesh(RxPS2AllPipeData *)
 {
     return TRUE;
 }
+
+#pragma push
+#pragma auto_inline on
+// These callbacks embed the shared mesh-cache and clip-mode helpers.
+#pragma inline_depth(3)
+#include "PS2BuildingAtomicSetup.h"
+
+// Registered by the INIT pipeline definition at 0x008A30B8. Name inferred.
+RwBool BuildingDayNightAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
+{
+    return SetupBuildingAtomic(pData, matrix);
+}
+#pragma pop

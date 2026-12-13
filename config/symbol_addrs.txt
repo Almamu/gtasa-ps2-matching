@@ -595,6 +595,12 @@ SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14Buildi
 BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData = 0x004CF310; // type:func
 BuildingDayNightPostMesh__FP16RxPS2AllPipeData = 0x004CF320; // type:func
 
+BuildingDayNightAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004CF330; // type:func (invented name)
+BuildingDayNightEnvMapAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0052A830; // type:func (invented name)
+BuildingEnvMapAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0052BAA0; // type:func (invented name)
+BuildingDayNightUVAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0058AA30; // type:func (invented name)
+BuildingUVAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0058B820; // type:func (invented name)
+
 // Vehicle material pipeline callbacks. Names invented.
 VehicleMeshInstanceTest__FP16rwPS2AllPipeData = 0x004FFCE0; // type:func
 VehiclePostMesh__FP16rwPS2AllPipeData = 0x004FFCF0; // type:func

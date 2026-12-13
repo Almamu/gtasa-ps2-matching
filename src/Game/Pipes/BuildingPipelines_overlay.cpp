@@ -63,7 +63,7 @@ extern "C" RxPipeline *func_0089E7A0()
         VIF_UNPACK_V4_16, D_008A3020, BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID);
 }
 
-extern "C" RwBool func_004CF330(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool BuildingDayNightAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 template <RwUInt32 PipelineId, PS2AtomicSetupCallback Setup>
 static inline RxPipeline *CreateBuildingAtomicPipeline(RxPipeline *pMaterialPipeline)
@@ -103,7 +103,7 @@ RwBool CCustomBuildingDNPipeline::CreatePipe()
     if (MatPipeline == NULL)
         return FALSE;
 
-    ObjPipeline = CreateBuildingAtomicPipeline<BUILDING_DAY_NIGHT_PDS_PIPELINE_ID, func_004CF330>(MatPipeline);
+    ObjPipeline = CreateBuildingAtomicPipeline<BUILDING_DAY_NIGHT_PDS_PIPELINE_ID, BuildingDayNightAtomicPipelineSetup>(MatPipeline);
     if (ObjPipeline == NULL)
         return FALSE;
 
@@ -169,7 +169,7 @@ extern "C" RxPipeline *func_0089E9F0()
         VIF_UNPACK_V4_8, D_008A30D0, 0x53F2008D);
 }
 
-extern "C" RwBool func_0052BAA0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool BuildingEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern RxPipeline *D_0066C91C;
 extern RxPipeline *D_0066C920;
 
@@ -179,7 +179,7 @@ extern "C" RwBool func_0089EC50()
     if (D_0066C91C == NULL)
         return FALSE;
 
-    D_0066C920 = CreateBuildingAtomicPipeline<0x53F2008C, func_0052BAA0>(D_0066C91C);
+    D_0066C920 = CreateBuildingAtomicPipeline<0x53F2008C, BuildingEnvMapAtomicPipelineSetup>(D_0066C91C);
     if (D_0066C920 == NULL)
         return FALSE;
 
@@ -219,7 +219,7 @@ extern "C" RxPipeline *func_0089ED10()
         VIF_UNPACK_V4_16, D_008A3180, 0x53F2008F);
 }
 
-extern "C" RwBool func_0052A830(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool BuildingDayNightEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern RxPipeline *D_0066C900;
 extern RxPipeline *D_0066C904;
 
@@ -229,7 +229,7 @@ extern "C" RwBool func_0089EF70()
     if (D_0066C900 == NULL)
         return FALSE;
 
-    D_0066C904 = CreateBuildingAtomicPipeline<0x53F2008E, func_0052A830>(D_0066C900);
+    D_0066C904 = CreateBuildingAtomicPipeline<0x53F2008E, BuildingDayNightEnvMapAtomicPipelineSetup>(D_0066C900);
     if (D_0066C904 == NULL)
         return FALSE;
 
@@ -250,7 +250,7 @@ extern "C" RxPipeline *func_0089F030()
         VIF_UNPACK_V4_8, D_008A3230, 0x53F20091);
 }
 
-extern "C" RwBool func_0058B820(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool BuildingUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern RxPipeline *D_0066CB48;
 extern RxPipeline *D_0066CB4C;
 
@@ -260,7 +260,7 @@ extern "C" RwBool func_0089F1C0()
     if (D_0066CB48 == NULL)
         return FALSE;
 
-    D_0066CB4C = CreateBuildingAtomicPipeline<0x53F20090, func_0058B820>(D_0066CB48);
+    D_0066CB4C = CreateBuildingAtomicPipeline<0x53F20090, BuildingUVAtomicPipelineSetup>(D_0066CB48);
     if (D_0066CB4C == NULL)
         return FALSE;
 
@@ -281,7 +281,7 @@ extern "C" RxPipeline *func_0089F280()
         VIF_UNPACK_V4_16, D_008A32E0, 0x53F20093);
 }
 
-extern "C" RwBool func_0058AA30(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool BuildingDayNightUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern RxPipeline *D_0066CB40;
 extern RxPipeline *D_0066CB44;
 
@@ -291,7 +291,7 @@ extern "C" RwBool func_0089F410()
     if (D_0066CB40 == NULL)
         return FALSE;
 
-    D_0066CB44 = CreateBuildingAtomicPipeline<0x53F20092, func_0058AA30>(D_0066CB40);
+    D_0066CB44 = CreateBuildingAtomicPipeline<0x53F20092, BuildingDayNightUVAtomicPipelineSetup>(D_0066CB40);
     if (D_0066CB44 == NULL)
         return FALSE;
 

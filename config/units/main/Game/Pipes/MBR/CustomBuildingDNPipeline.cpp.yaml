@@ -1,5 +1,6 @@
 src: src/Game/Pipes/MBR/CustomBuildingDNPipeline.cpp
 matched:
+- BuildingDayNightAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag
 - BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData
 - BuildingDayNightPostMesh__FP16RxPS2AllPipeData
 - CreateExtraVertColourPtr__25CCustomBuildingDNPipelineFP10RpGeometry
