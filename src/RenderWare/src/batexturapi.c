@@ -1,8 +1,11 @@
+#include <rpworld.h>
+
 #include "batextur.h"
 #include "plcore/batkreg.h"
 
-enum { rwMEMHINTDUR_EVENT = 0x30000 };
+enum { rwID_COREPLUGIN = 1, E_RW_READTEXMASK = 0x16, rwMEMHINTDUR_EVENT = 0x30000 };
 
+extern const RwChar nullTextureMaskName[];
 extern RwModuleInfo textureModule;
 extern RwInt32 _rwTextureFreeListBlockSize;
 extern RwInt32 _rwTextureFreeListPreallocBlocks;
@@ -11,6 +14,16 @@ extern RwInt32 _rwTexDictionaryFreeListPreallocBlocks;
 
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
 extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
+extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
+
+#define SetTextureError(args) \
+    do \
+    { \
+        RegistryError error; \
+        error.pluginID = rwID_COREPLUGIN; \
+        error.errorCode = func_003331D8 args; \
+        func_003332A0(&error); \
+    } while (0)
 
 #define RWTEXTUREGLOBAL(var) (RWPLUGINOFFSET(rwTextureGlobals, RwEngineInstance, textureModule.globalsOffset)->var)
 
@@ -265,4 +278,117 @@ RwBool _rwTextureSetAutoMipMapState(RwBool enable)
     RWTEXTUREGLOBAL(autoMipmapping) = enable;
 
     return TRUE;
+}
+
+RwTexDictionary *RwTexDictionaryCreate(void)
+{
+    RwTexDictionary *dict;
+
+    dict = (RwTexDictionary *)RWSRCGLOBAL(memoryAlloc)(RWTEXTUREGLOBAL(texDictFreeList), rwMEMHINTDUR_EVENT | rwID_TEXDICTIONARY);
+    if (!dict)
+    {
+        return NULL;
+    }
+
+    rwObjectInitialize(dict, rwTEXDICTIONARY, 0);
+    rwLinkListAddLLLink(&RWTEXTUREGLOBAL(texDictList), &dict->lInInstance);
+    rwLinkListInitialize(&dict->texturesInDict);
+    _rwPluginRegistryInitObject(&texDictTKList, dict);
+
+    return dict;
+}
+
+RwBool RwTexDictionaryDestroy(RwTexDictionary *dict)
+{
+    if (RWTEXTUREGLOBAL(currentTexDict) == dict)
+    {
+        RWTEXTUREGLOBAL(currentTexDict) = NULL;
+    }
+
+    RwTexDictionaryForAllTextures(dict, (RwTextureCallBack)RwTextureDestroy, NULL);
+
+    _rwPluginRegistryDeInitObject(&texDictTKList, dict);
+
+    rwLinkListRemoveLLLink(&dict->lInInstance);
+
+    RWSRCGLOBAL(memoryFree)(RWTEXTUREGLOBAL(texDictFreeList), dict);
+
+    return TRUE;
+}
+
+RwBool RwTextureDestroy(RwTexture *texture)
+{
+    if (--texture->refCount <= 0)
+    {
+        texture->refCount++;
+        _rwPluginRegistryDeInitObject(&textureTKList, texture);
+
+        if (texture->dict)
+        {
+            rwLinkListRemoveLLLink(&texture->lInDictionary);
+        }
+
+        if (texture->raster)
+        {
+            RwRasterDestroy(texture->raster);
+            texture->raster = NULL;
+        }
+
+        texture->refCount--;
+        RWSRCGLOBAL(memoryFree)(RWTEXTUREGLOBAL(textureFreeList), texture);
+    }
+
+    return TRUE;
+}
+
+static inline RwTexture *TextureDictionaryAdd(RwTexDictionary *dict, RwTexture *texture)
+{
+    if (texture->dict)
+    {
+        rwLinkListRemoveLLLink(&texture->lInDictionary);
+    }
+
+    texture->dict = dict;
+    rwLinkListAddLLLink(&dict->texturesInDict, &texture->lInDictionary);
+
+    return texture;
+}
+
+RwTexture *RwTexDictionaryAddTexture(RwTexDictionary *dict, RwTexture *texture)
+{
+    return TextureDictionaryAdd(dict, texture);
+}
+
+RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
+{
+    RwTexture *texture;
+
+    texture = RWTEXTUREGLOBAL(textureFindFunc)(name);
+    if (texture)
+    {
+        texture->refCount++;
+        return texture;
+    }
+
+    texture = RWTEXTUREGLOBAL(textureReadFunc)(name, maskName);
+    if (!texture)
+    {
+        if (maskName)
+        {
+            SetTextureError((E_RW_READTEXMASK, name, maskName));
+        }
+        else
+        {
+            SetTextureError((E_RW_READTEXMASK, name, nullTextureMaskName));
+        }
+
+        return NULL;
+    }
+
+    if (RWTEXTUREGLOBAL(currentTexDict))
+    {
+        TextureDictionaryAdd(RWTEXTUREGLOBAL(currentTexDict), texture);
+    }
+
+    return texture;
 }

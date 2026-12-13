@@ -44,67 +44,6 @@ static RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *mas
 extern RwBool PalettizeMipmaps(RwRGBA *MipPalette, RwImage *sourceImage, RwImage **mipArray, RwInt32 totalMipLevels,
                                RwInt32 depth);
 
-RwTexDictionary *RwTexDictionaryCreate(void)
-{
-    RwTexDictionary *dict;
-
-    dict = (RwTexDictionary *)RwFreeListAlloc(RWTEXTUREGLOBAL(texDictFreeList), rwMEMHINTDUR_EVENT | rwID_TEXDICTIONARY);
-    if (!dict)
-    {
-        return NULL;
-    }
-
-    rwObjectInitialize(dict, rwTEXDICTIONARY, 0);
-    rwLinkListAddLLLink(&RWTEXTUREGLOBAL(texDictList), &dict->lInInstance);
-    rwLinkListInitialize(&dict->texturesInDict);
-    _rwPluginRegistryInitObject(&texDictTKList, dict);
-
-    return dict;
-}
-
-RwBool RwTexDictionaryDestroy(RwTexDictionary *dict)
-{
-    if (RWTEXTUREGLOBAL(currentTexDict) == dict)
-    {
-        RWTEXTUREGLOBAL(currentTexDict) = NULL;
-    }
-
-    RwTexDictionaryForAllTextures(dict, (RwTextureCallBack)RwTextureDestroy, NULL);
-
-    _rwPluginRegistryDeInitObject(&texDictTKList, dict);
-
-    rwLinkListRemoveLLLink(&dict->lInInstance);
-
-    RwFreeListFree(RWTEXTUREGLOBAL(texDictFreeList), dict);
-
-    return TRUE;
-}
-
-RwBool RwTextureDestroy(RwTexture *texture)
-{
-    if (--texture->refCount <= 0)
-    {
-        texture->refCount++;
-        _rwPluginRegistryDeInitObject(&textureTKList, texture);
-
-        if (texture->dict)
-        {
-            rwLinkListRemoveLLLink(&texture->lInDictionary);
-        }
-
-        if (texture->raster)
-        {
-            RwRasterDestroy(texture->raster);
-            texture->raster = NULL;
-        }
-
-        texture->refCount--;
-        RwFreeListFree(RWTEXTUREGLOBAL(textureFreeList), texture);
-    }
-
-    return TRUE;
-}
-
 /* RenderWare's bounded string copy (Android's form: its DWARF has the block locals n and trunc) */
 #define rwstrncpyChecked(_dst, _src, _size)                                                                           \
     {                                                                                                                  \
@@ -130,19 +69,6 @@ RwTexture *RwTextureSetName(RwTexture *texture, const RwChar *name)
 RwTexture *RwTextureSetMaskName(RwTexture *texture, const RwChar *maskName)
 {
     rwstrncpyChecked(texture->mask, maskName, rwTEXTUREBASENAMELENGTH);
-
-    return texture;
-}
-
-RwTexture *RwTexDictionaryAddTexture(RwTexDictionary *dict, RwTexture *texture)
-{
-    if (texture->dict)
-    {
-        rwLinkListRemoveLLLink(&texture->lInDictionary);
-    }
-
-    texture->dict = dict;
-    rwLinkListAddLLLink(&dict->texturesInDict, &texture->lInDictionary);
 
     return texture;
 }
@@ -207,41 +133,6 @@ RwTexture *RwTexDictionaryFindNamedTexture(RwTexDictionary *dict, const RwChar *
     }
 
     return NULL;
-}
-
-RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
-{
-    RwTexture *texture;
-
-    texture = RWTEXTUREGLOBAL(textureFindFunc)(name);
-    if (texture)
-    {
-        texture->refCount++;
-    }
-    else
-    {
-        texture = RWTEXTUREGLOBAL(textureReadFunc)(name, maskName);
-        if (!texture)
-        {
-            if (maskName)
-            {
-                RWERRORCORE((E_RW_READTEXMASK, name, maskName));
-            }
-            else
-            {
-                RWERRORCORE((E_RW_READTEXMASK, name, RWSTRING("(null)")));
-            }
-
-            return NULL;
-        }
-
-        if (RWTEXTUREGLOBAL(currentTexDict))
-        {
-            RwTexDictionaryAddTexture(RWTEXTUREGLOBAL(currentTexDict), texture);
-        }
-    }
-
-    return texture;
 }
 
 static RwChar CalculateIndexCharacter(RwUInt8 mipLevel)
