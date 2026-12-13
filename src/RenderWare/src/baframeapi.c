@@ -123,6 +123,79 @@ RwMatrix *RwFrameGetLTM(RwFrame *frame)
     return &frame->ltm;
 }
 
+inline void _rwFrameInternalDeInit(RwFrame *frame)
+{
+    RwFrame *child;
+
+    _rwPluginRegistryDeInitObject(&frameTKList, frame);
+
+    if (RwFrameGetParent(frame))
+    {
+        RwFrameRemoveChild(frame);
+    }
+
+    if (rwObjectTestPrivateFlags(frame, rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ))
+    {
+        rwLinkListRemoveLLLink(&frame->inDirtyListLink);
+    }
+
+    child = frame->child;
+    while (child)
+    {
+        rwObjectSetParent(child, NULL);
+        child = child->next;
+    }
+}
+
+RwBool RwFrameDestroy(RwFrame *frame)
+{
+    _rwFrameInternalDeInit(frame);
+
+    RWSRCGLOBAL(memoryFree)(RWFRAMEFREELIST, frame);
+
+    return TRUE;
+}
+
+RwBool RwFrameDeInit(RwFrame *frame)
+{
+    _rwFrameInternalDeInit(frame);
+
+    return TRUE;
+}
+
+static inline void rwFrameDestroyRecurse(RwFrame *frame)
+{
+    if (frame)
+    {
+        RwFrame *child;
+
+        child = frame->child;
+        while (child)
+        {
+            RwFrame *next = child->next;
+
+            rwFrameDestroyRecurse(child);
+            child = next;
+        }
+
+        _rwPluginRegistryDeInitObject(&frameTKList, frame);
+
+        if (rwObjectTestPrivateFlags(frame, rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ))
+        {
+            rwLinkListRemoveLLLink(&frame->inDirtyListLink);
+        }
+
+        RWSRCGLOBAL(memoryFree)(RWFRAMEFREELIST, frame);
+    }
+}
+
+RwBool RwFrameDestroyHierarchy(RwFrame *frame)
+{
+    rwFrameDestroyRecurse(frame);
+
+    return TRUE;
+}
+
 RwFrame *(RwFrameGetRoot)(const RwFrame *frame)
 {
     return RwFrameGetRootMacro(frame);
@@ -331,4 +404,62 @@ RwFrame *RwFrameForAllChildren(RwFrame *frame, RwFrameCallBack callBack, void *d
     }
 
     return frame;
+}
+
+RwFrame *RwFrameAddChild(RwFrame *parent, RwFrame *child)
+{
+    RwFrame *next;
+
+    if (RwFrameGetParent(child))
+    {
+        RwFrameRemoveChild(child);
+    }
+
+    next = parent->child;
+    rwObjectSetParent(child, parent);
+    child->next = next;
+    parent->child = child;
+
+    rwSetHierarchyRoot(child, parent->root);
+
+    if (rwObjectTestPrivateFlags(child, rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ))
+    {
+        rwLinkListRemoveLLLink(&child->inDirtyListLink);
+        rwObjectSetPrivateFlags(child, rwObjectGetPrivateFlags(child) & ~(rwFRAMEPRIVATEHIERARCHYSYNCLTM |
+                                                                          rwFRAMEPRIVATEHIERARCHYSYNCOBJ));
+    }
+
+    FrameUpdateObjects(child);
+
+    return parent;
+}
+
+RwFrame *RwFrameRemoveChild(RwFrame *child)
+{
+    RwFrame *curFrame;
+
+    curFrame = RwFrameGetParent(child)->child;
+
+    if (curFrame == child)
+    {
+        RwFrameGetParent(child)->child = child->next;
+    }
+    else
+    {
+        while (curFrame->next != child)
+        {
+            curFrame = curFrame->next;
+        }
+
+        curFrame->next = child->next;
+    }
+
+    rwObjectSetParent(child, NULL);
+    child->next = NULL;
+
+    rwSetHierarchyRoot(child, child);
+
+    FrameUpdateObjects(child);
+
+    return child;
 }

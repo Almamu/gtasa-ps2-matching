@@ -184,7 +184,7 @@ glabel func_0033B300
     /* 23B704 0033B584 2D100000 */   daddu     $v0, $zero, $zero
   .L0033B588:
     /* 23B708 0033B588 0000628E */  lw         $v0, 0x0($s3)
-    /* 23B70C 0033B58C 60FD0C0C */  jal        func_0033F580
+    /* 23B70C 0033B58C 60FD0C0C */  jal        RwFrameDestroyHierarchy
     /* 23B710 0033B590 0000448C */   lw        $a0, 0x0($v0)
   .L0033B594:
     /* 23B714 0033B594 B050C327 */  addiu      $v1, $fp, %lo(ourGlobals)
