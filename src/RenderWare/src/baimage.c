@@ -13,7 +13,6 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/baima
 #define RWIMAGEGLOBAL(var) (RWPLUGINOFFSET(rwImageGlobals, RwEngineInstance, imageModule.globalsOffset)->var)
 
 /* The file's own types (libGTASA's DWARF declares them in baimage.cpp; Android's baimage.h has them) */
-typedef RwChar *rwPathCallBack(RwChar *, void *);
 
 typedef struct __rwImage _rwImage;
 
@@ -43,11 +42,6 @@ extern RwModuleInfo imageModule;
 
 /* ImageCopy's switch: the source's depth in the high byte, the destination's in the low one */
 #define IMAGECOPYDEPTHS(_srcDepth, _dstDepth) (((_srcDepth) << 8) | (_dstDepth))  /* real name unknown */
-
-static const RwChar *ImagePathForAllFullNames(const RwChar *filename, RwInt32 extraBytes, rwPathCallBack *callBack,
-                                              void *data);
-
-static RwUInt8 *ImageGetScratchMem(RwInt32 size);
 
 static RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource);
 
@@ -377,107 +371,6 @@ void _rwImageSwapPath(RwChar **path, RwInt32 *size)
     *size = RWIMAGEGLOBAL(imagePathSize);
     RWIMAGEGLOBAL(imagePath) = *path;
     RWIMAGEGLOBAL(imagePathSize) = *size;
-}
-
-/* Compiled in the matching build, so that it and ImageGetScratchMem can be static. Android's order, the single-name
-   case first and then the path loop: VC6 numbers a function's locals in the order of their first use (its parameters
-   last to first ahead of them), and an add puts the higher-numbered operand first. With the loop first, fullname is
-   used last and `fullname + pathElementLength` becomes a lea after the memcpy; with the single-name case first, fullname
-   is used before pathElementLength, so the sum is `pathElementLength + fullname`, an add into pathElementLength's
-   register inside the inlined memcpy, as in the original (sdkreg) */
-static const RwChar *ImagePathForAllFullNames(const RwChar *filename, RwInt32 extraBytes, rwPathCallBack *callBack,
-                                              void *data)
-{
-    RwInt32 pathsize;
-    RwChar *fullname;
-    RwChar *pathElement;
-
-    pathElement = RWIMAGEGLOBAL(imagePath);
-
-    /* PC returns filename where Android returns NULL, except when the scratch memory can't be had */
-    if (_rwpathisabsolute(filename) || !pathElement || !pathElement[0])
-    {
-        pathsize = (RwInt32)rwstrlen(filename) + extraBytes;
-
-        fullname = (RwChar *)ImageGetScratchMem(pathsize);
-        if (!fullname)
-        {
-            return NULL;
-        }
-
-        rwstrcpy(fullname, filename);
-        callBack(fullname, data);
-
-        return filename;
-    }
-
-    while (pathElement && pathElement[0])
-    {
-        RwChar *nextPathElement;
-        RwInt32 pathElementLength;
-
-        /* searched twice (a leftover; both calls are in the original) */
-        nextPathElement = rwstrchr(pathElement, ';');
-        nextPathElement = rwstrchr(pathElement, ';');
-        if (nextPathElement)
-        {
-            pathElementLength = (RwInt32)(nextPathElement - pathElement);
-            nextPathElement++;
-        }
-        else
-        {
-            pathElementLength = (RwInt32)rwstrlen(pathElement);
-        }
-
-        pathsize = (RwInt32)rwstrlen(filename) + pathElementLength + extraBytes;
-
-        fullname = (RwChar *)ImageGetScratchMem(pathsize);
-        if (!fullname)
-        {
-            return NULL;
-        }
-
-        memcpy(fullname, pathElement, pathElementLength);
-        rwstrcpy(&fullname[pathElementLength], filename);
-
-        if (!callBack(fullname, data))
-        {
-            return filename;
-        }
-
-        pathElement = nextPathElement;
-    }
-
-    return filename;
-}
-
-static RwUInt8 *ImageGetScratchMem(RwInt32 size)
-{
-    if (size > RWIMAGEGLOBAL(scratchMemSize))
-    {
-        RwUInt8 *newBuf;
-
-        if (RWIMAGEGLOBAL(scratchMem))
-        {
-            newBuf = (RwUInt8 *)RwRealloc(RWIMAGEGLOBAL(scratchMem), size,
-                                          rwID_IMAGE | rwMEMHINTDUR_GLOBAL | rwMEMHINTFLAG_RESIZABLE);
-        }
-        else
-        {
-            newBuf = (RwUInt8 *)RwMalloc(size, rwID_IMAGE | rwMEMHINTDUR_GLOBAL | rwMEMHINTFLAG_RESIZABLE);
-        }
-
-        if (!newBuf)
-        {
-            RWERRORCORE((E_RW_NOMEM, size));
-            return NULL;
-        }
-
-        RWIMAGEGLOBAL(scratchMem) = newBuf;
-        RWIMAGEGLOBAL(scratchMemSize) = size;
-    }
-
-    return RWIMAGEGLOBAL(scratchMem);
 }
 
 RwBool RwImageRegisterImageFormat(const RwChar *extension, RwImageCallBackRead imageRead,

@@ -3,6 +3,7 @@ compiler: ee-gcc2.95.3-136
 flags: -O2 -funroll-loops -fstrict-aliasing
 matched:
 - ImageAttempRead
+- ImagePathForAllFullNames
 - RwImageCopy
 - RwImageCreate
 - RwImageDestroy
@@ -12,6 +13,7 @@ matched:
 - RwImageGetGamma
 - RwImageGetPath
 - RwImageGetPluginOffset
+- RwImageRead
 - RwImageRegisterPlugin
 - RwImageSetFreeListCreateParams
 - RwImageSetGamma
