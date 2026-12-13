@@ -733,7 +733,7 @@ void CObject::SpecialEntityPreCollisionStuff(CPhysical *pPhysical, bool bDoingSh
         else if (GetIsStuck() || pPhysical->GetIsStuck())
             bForceSoftCol = true;
     }
-    else if (m_nPhysicalFlags.bDoorPhysics || m_nPhysicalFlags.bHangingPhysics)
+    else if (m_nPhysicalFlags.bHangingPhysics || m_nPhysicalFlags.bDoorPhysics)
     {
         if (bDoingShift || GetIsStuck())
             bSkipTestEntirely = true;
@@ -758,10 +758,15 @@ void CObject::SpecialEntityPreCollisionStuff(CPhysical *pPhysical, bool bDoingSh
         {
             bSkipTestEntirely = true;
         }
-        else if (ObjectCreatedBy == TEMP_OBJECT || m_nObjectFlags.bHasExploded || !GetIsStatic())
+        else if (ObjectCreatedBy == TEMP_OBJECT || m_nObjectFlags.bHasExploded == TRUE || !GetIsStatic())
         {
-            if (pPhysical->GetModelIndex() == MODEL_DUMPER || pPhysical->GetModelIndex() == MODEL_DOZER ||
-                pPhysical->GetModelIndex() == MODEL_FORKLIFT)
+            // The PS2 repeats the vehicle exclusion test here (0x001B3110).
+            if (m_pNOCollisionVehicle == pPhysical)
+            {
+                bSkipCol = true;
+            }
+            else if (pPhysical->GetModelIndex() == MODEL_DUMPER || pPhysical->GetModelIndex() == MODEL_DOZER ||
+                     pPhysical->GetModelIndex() == MODEL_FORKLIFT)
             {
                 if (GetIsStuck() || pPhysical->GetIsStuck())
                     bForceSoftCol = true;
@@ -802,7 +807,7 @@ void CObject::SpecialEntityPreCollisionStuff(CPhysical *pPhysical, bool bDoingSh
     {
         CObject *pOtherObject = (CObject *)pPhysical;
         if (pOtherObject->m_pObjectInfo->m_fUprootLimit > 0.0f && pOtherObject->m_pAttachToEntity == NULL &&
-            !(pOtherObject->m_nPhysicalFlags.bInfiniteMass && !pOtherObject->m_nPhysicalFlags.bInfiniteMassFixed) &&
+            !(pOtherObject->m_nPhysicalFlags.bInfiniteMass == TRUE && !pOtherObject->m_nPhysicalFlags.bInfiniteMassFixed) &&
             m_fMass < pOtherObject->m_fMass * 10.0f)
         {
             bForceBuildingCol = true;

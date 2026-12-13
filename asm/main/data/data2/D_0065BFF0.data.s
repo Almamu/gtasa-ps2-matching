@@ -24,7 +24,7 @@ dlabel __vt__11CProjectile
     /* 55C1A8 0065C028 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55C1AC 0065C02C 10FC2400 */ .word TestCollision__9CPhysicalFb
     /* 55C1B0 0065C030 60561B00 */ .word Teleport__7CObjectF7CVectorUc
-    /* 55C1B4 0065C034 302E1B00 */ .word func_001B2E30
+    /* 55C1B4 0065C034 302E1B00 */ .word SpecialEntityPreCollisionStuff__7CObjectFP9CPhysicalbRbRbRbRb
     /* 55C1B8 0065C038 F0331B00 */ .word SpecialEntityCalcCollisionSteps__7CObjectFRbRb
     /* 55C1BC 0065C03C 902A1B00 */ .word PreRender__7CObjectFv
     /* 55C1C0 0065C040 902D1B00 */ .word Render__7CObjectFv
