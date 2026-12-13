@@ -22,7 +22,7 @@ glabel func_0037D0E8
     /* 27D28C 0037D10C 21105000 */  addu       $v0, $v0, $s0
     /* 27D290 0037D110 0000448C */  lw         $a0, 0x0($v0)
     /* 27D294 0037D114 50D6A524 */  addiu      $a1, $a1, %lo(func_0037D650)
-    /* 27D298 0037D118 4ADA0C0C */  jal        func_00336928
+    /* 27D298 0037D118 4ADA0C0C */  jal        RwFreeListForAllUsed
     /* 27D29C 0037D11C 2D300000 */   daddu     $a2, $zero, $zero
     /* 27D2A0 0037D120 B811838F */  lw         $v1, %gp_rel(lightModule)($gp)
     /* 27D2A4 0037D124 21187000 */  addu       $v1, $v1, $s0

@@ -50,7 +50,7 @@ glabel RwFreeListCreate
     /* 235BDC 00335A5C AA000010 */  b          .L00335D08
     /* 235BE0 00335A60 2D200000 */   daddu     $a0, $zero, $zero
   .L00335A64:
-    /* 235BE4 00335A64 34DB0C0C */  jal        func_00336CD0
+    /* 235BE4 00335A64 34DB0C0C */  jal        _RwFreeListFree
     /* 235BE8 00335A68 2D200002 */   daddu     $a0, $s0, $zero
     /* 235BEC 00335A6C A6000010 */  b          .L00335D08
     /* 235BF0 00335A70 2D200000 */   daddu     $a0, $zero, $zero

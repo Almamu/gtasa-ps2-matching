@@ -22,14 +22,14 @@ glabel func_00378F40
     /* 2790E4 00378F64 21105000 */  addu       $v0, $v0, $s0
     /* 2790E8 00378F68 0400448C */  lw         $a0, 0x4($v0)
     /* 2790EC 00378F6C 489FA524 */  addiu      $a1, $a1, %lo(func_00379F48)
-    /* 2790F0 00378F70 4ADA0C0C */  jal        func_00336928
+    /* 2790F0 00378F70 4ADA0C0C */  jal        RwFreeListForAllUsed
     /* 2790F4 00378F74 2D300000 */   daddu     $a2, $zero, $zero
     /* 2790F8 00378F78 A011838F */  lw         $v1, %gp_rel(D_0066C390)($gp)
     /* 2790FC 00378F7C 3800053C */  lui        $a1, %hi(func_00379F68)
     /* 279100 00378F80 689FA524 */  addiu      $a1, $a1, %lo(func_00379F68)
     /* 279104 00378F84 2D300000 */  daddu      $a2, $zero, $zero
     /* 279108 00378F88 21187000 */  addu       $v1, $v1, $s0
-    /* 27910C 00378F8C 4ADA0C0C */  jal        func_00336928
+    /* 27910C 00378F8C 4ADA0C0C */  jal        RwFreeListForAllUsed
     /* 279110 00378F90 0000648C */   lw        $a0, 0x0($v1)
     /* 279114 00378F94 A011838F */  lw         $v1, %gp_rel(D_0066C390)($gp)
     /* 279118 00378F98 21187000 */  addu       $v1, $v1, $s0
