@@ -1,11 +1,18 @@
 #include "baclump.h"
 #include "../src/plcore/batkreg.h"
+#include "../src/plcore/baresour.h"
+#include "../src/pipe/p2/pipelineglobals.h"
 
 #undef RpClumpSetCallBack
 #undef RpClumpGetCallBack
 
 enum { rpATOMICPRIVATEWORLDBOUNDDIRTY = 1 };
 
+extern RxPipeline *func_0036B7D8(RxPipeline *pipeline, void *data, RwBool heapReset);
+extern RwModuleInfo D_0066C390;
+extern RpWorld *RpAtomicGetWorld(const RpAtomic *atomic);
+extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
+extern void _rwObjectHasFrameReleaseFrame(void *object);
 extern RwPluginRegistry atomicTKList;
 extern RwPluginRegistry clumpTKList;
 extern RwInt32 _rpClumpCameraExtOffset, _rpClumpLightExtOffset;
@@ -31,6 +38,8 @@ struct RpClumpLightExt
     RpClump *clump;
     RwLLLink inClumpLink;
 };
+
+#define RWCLUMPGLOBAL(var) (RWPLUGINOFFSET(rpClumpGlobals, RwEngineInstance, D_0066C390.globalsOffset)->var)
 
 #define RPCLUMPLIGHTEXTFROMLIGHT(light) ((RpClumpLightExt *)((RwUInt8 *)(light) + _rpClumpLightExtOffset))
 #define RPLIGHTFROMCLUMPLIGHTEXT(ext) ((RpLight *)((RwUInt8 *)(ext) - _rpClumpLightExtOffset))
@@ -384,4 +393,107 @@ RwBool _rpClumpRegisterExtensions(void)
     }
 
     return TRUE;
+}
+
+RwObjectHasFrame *AtomicSync(RwObjectHasFrame *object)
+{
+    RpAtomic *atomic = (RpAtomic *)object;
+    RpInterpolator *interpolator = &atomic->interpolator;
+
+    if (interpolator->flags & rpINTERPOLATORDIRTYSPHERE)
+    {
+        _rpAtomicResyncInterpolatedSphere(atomic);
+    }
+
+    rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
+
+    return object;
+}
+
+RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic)
+{
+    RxPipeline *pipeline = atomic->pipeline;
+
+    if (!pipeline)
+    {
+        pipeline = RXPIPELINEGLOBAL(currentAtomicPipeline);
+    }
+
+    if (func_0036B7D8(pipeline, atomic, TRUE))
+    {
+        return atomic;
+    }
+
+    return NULL;
+}
+
+inline RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwUInt32 flags)
+{
+    if (geometry != atomic->geometry)
+    {
+        if (geometry)
+        {
+            RpGeometryAddRef(geometry);
+        }
+
+        if (atomic->geometry)
+        {
+            RpGeometryDestroy(atomic->geometry);
+        }
+
+        atomic->geometry = geometry;
+
+        if (!(flags & rpATOMICSAMEBOUNDINGSPHERE))
+        {
+            if (geometry)
+            {
+                atomic->boundingSphere = geometry->morphTarget[0].boundingSphere;
+            }
+
+            {
+                RwFrame *frame = RpAtomicGetFrame(atomic);
+
+                if (frame && RpAtomicGetWorld(atomic))
+                {
+                    RwFrameUpdateObjects(frame);
+                }
+            }
+        }
+    }
+
+    return atomic;
+}
+
+RwBool RpAtomicDestroy(RpAtomic *atomic)
+{
+    _rwPluginRegistryDeInitObject(&atomicTKList, atomic);
+
+    if (atomic->repEntry)
+    {
+        RwResourcesFreeResEntry(atomic->repEntry);
+    }
+
+    RpAtomicSetGeometry(atomic, NULL, 0);
+
+    _rwObjectHasFrameReleaseFrame(atomic);
+
+    RWSRCGLOBAL(memoryFree)(RWCLUMPGLOBAL(atomicFreeList), atomic);
+
+    return TRUE;
+}
+
+RpClump *RpClumpAddAtomic(RpClump *clump, RpAtomic *atomic)
+{
+    rwLinkListAddLLLink(&clump->atomicList, &atomic->inClumpLink);
+    atomic->clump = clump;
+
+    return clump;
+}
+
+RpClump *RpClumpRemoveAtomic(RpClump *clump, RpAtomic *atomic)
+{
+    rwLinkListRemoveLLLink(&atomic->inClumpLink);
+    atomic->clump = NULL;
+
+    return clump;
 }

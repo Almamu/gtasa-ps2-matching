@@ -196,37 +196,8 @@ RwInt32 _rpSizeAtomicRights(const void *obj, RwInt32 off, RwInt32 size)
 void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic);
 extern RpClump *ClumpCallBack(RpClump *clump, void *data);
 
-static RwObjectHasFrame *AtomicSync(RwObjectHasFrame *object)
-{
-    RpAtomic *atomic = (RpAtomic *)object;
-    RpInterpolator *interpolator = &atomic->interpolator;
-
-    if (interpolator->flags & rpINTERPOLATORDIRTYSPHERE)
-    {
-        _rpAtomicResyncInterpolatedSphere(atomic);
-    }
-
-    rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
-
-    return object;
-}
-
-RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic)
-{
-    RxPipeline *pipeline = atomic->pipeline;
-
-    if (!pipeline)
-    {
-        pipeline = RXPIPELINEGLOBAL(currentAtomicPipeline);
-    }
-
-    if (RxPipelineExecute(pipeline, atomic, TRUE))
-    {
-        return atomic;
-    }
-
-    return NULL;
-}
+extern RwObjectHasFrame *AtomicSync(RwObjectHasFrame *object);
+extern RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic);
 
 /* Always inlined in the original, so it has no address. A plain static, as Android has it: VC6 inlines it into its one
    caller and then runs out of budget for the second RpClumpDestroy as the original does (calling RpAtomicDestroy,
@@ -1020,61 +991,6 @@ RpAtomic *RpAtomicCreate(void)
     return atomic;
 }
 
-RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwUInt32 flags)
-{
-    if (geometry != atomic->geometry)
-    {
-        if (geometry)
-        {
-            _rpGeometryAddRef(geometry);
-        }
-
-        if (atomic->geometry)
-        {
-            RpGeometryDestroy(atomic->geometry);
-        }
-
-        atomic->geometry = geometry;
-
-        if (!(flags & rpATOMICSAMEBOUNDINGSPHERE))
-        {
-            if (geometry)
-            {
-                atomic->boundingSphere = geometry->morphTarget[0].boundingSphere;
-            }
-
-            {
-                RwFrame *frame = RpAtomicGetFrame(atomic);
-
-                if (frame && RpAtomicGetWorld(atomic))
-                {
-                    RwFrameUpdateObjects(frame);
-                }
-            }
-        }
-    }
-
-    return atomic;
-}
-
-RwBool RpAtomicDestroy(RpAtomic *atomic)
-{
-    _rwPluginRegistryDeInitObject(&atomicTKList, atomic);
-
-    if (atomic->repEntry)
-    {
-        RwResourcesFreeResEntry(atomic->repEntry);
-    }
-
-    RpAtomicSetGeometry(atomic, NULL, 0);
-
-    _rwObjectHasFrameReleaseFrame(atomic);
-
-    RwFreeListFree(RWCLUMPGLOBAL(atomicFreeList), atomic);
-
-    return TRUE;
-}
-
 RpAtomic *RpAtomicClone(RpAtomic *atomic)
 {
     RpAtomic *newAtomic;
@@ -1269,22 +1185,6 @@ RwBool RpClumpDestroy(RpClump *clump)
     RwFreeListFree(RWCLUMPGLOBAL(clumpFreeList), clump);
 
     return TRUE;
-}
-
-RpClump *RpClumpAddAtomic(RpClump *clump, RpAtomic *atomic)
-{
-    rwLinkListAddLLLink(&clump->atomicList, &atomic->inClumpLink);
-    atomic->clump = clump;
-
-    return clump;
-}
-
-RpClump *RpClumpRemoveAtomic(RpClump *clump, RpAtomic *atomic)
-{
-    rwLinkListRemoveLLLink(&atomic->inClumpLink);
-    atomic->clump = NULL;
-
-    return clump;
 }
 
 RwUInt32 RpAtomicStreamGetSize(RpAtomic *atomic)

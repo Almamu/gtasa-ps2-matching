@@ -1,15 +1,21 @@
 src: src/RenderWare/world/baclumpapi.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
 matched:
+- AtomicDefaultRenderCallBack
+- AtomicSync
 - ClumpCallBack
+- RpAtomicDestroy
 - RpAtomicGetPluginOffset
 - RpAtomicRegisterPlugin
 - RpAtomicRegisterPluginStream
 - RpAtomicSetFrame
 - RpAtomicSetFreeListCreateParams
+- RpAtomicSetGeometry
 - RpAtomicSetStreamAlwaysCallBack
 - RpAtomicSetStreamRightsCallBack
 - RpAtomicValidatePlugins
+- RpClumpAddAtomic
 - RpClumpAddCamera
 - RpClumpAddLight
 - RpClumpForAllAtomics
@@ -22,6 +28,7 @@ matched:
 - RpClumpGetPluginOffset
 - RpClumpRegisterPlugin
 - RpClumpRegisterPluginStream
+- RpClumpRemoveAtomic
 - RpClumpRemoveCamera
 - RpClumpRemoveLight
 - RpClumpSetCallBack
