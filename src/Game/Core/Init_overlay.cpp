@@ -1640,6 +1640,9 @@ void CDecisionMakerTypes::LoadEventIndices(int *pMap, const char *pName)
 
 // filed under PedIntelligence.cpp in functions.csv, but it's Android's Init_overlay.cpp function and sits among this
 // file's; compiling it here emits the Set*DecisionMaker copies at 5bd510-5bd5d0 and CDecisionMaker's operator= (5bd4e0)
+// The PS2 inlines manager construction and per-decision copies here (0x00891F30).
+#pragma push
+#pragma inline_depth(8)
 void CDecisionMakerTypesFileLoader::LoadDefaultDecisionMaker()
 {
     CDecisionMakerTypes::GetDecisionMakerTypes()->LoadEventIndices();
@@ -1794,6 +1797,8 @@ void CTimeCycle::Initialise(bool bPalFile)
 
     m_bExtraColourOn = false;
 }
+
+#pragma pop
 
 void CPopCycle::Initialise()
 {
