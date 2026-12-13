@@ -175,7 +175,7 @@ glabel func_00359970
   jlabel .L00359BC0
     /* 259D40 00359BC0 5E850D0C */  jal        func_00361578
     /* 259D44 00359BC4 00000000 */   nop
-    /* 259D48 00359BC8 D06A0D0C */  jal        func_0035AB40
+    /* 259D48 00359BC8 D06A0D0C */  jal        DestroyGalleryRasters__Fv
     /* 259D4C 00359BCC 00000000 */   nop
     /* 259D50 00359BD0 869A0D0C */  jal        func_00366A18
     /* 259D54 00359BD4 00000000 */   nop
