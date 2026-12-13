@@ -28,7 +28,7 @@ glabel func_0038DD38
     /* 28DEF4 0038DD74 03000524 */  addiu      $a1, $zero, 0x3
     /* 28DEF8 0038DD78 E8A70D0C */  jal        func_00369FA0
     /* 28DEFC 0038DD7C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 28DF00 0038DD80 E4A90D0C */  jal        func_0036A790
+    /* 28DF00 0038DD80 E4A90D0C */  jal        RwIm3DSetTransformPipeline
     /* 28DF04 0038DD84 2D200000 */   daddu     $a0, $zero, $zero
     /* 28DF08 0038DD88 7811838F */  lw         $v1, %gp_rel(_rwIm3DModule)($gp)
     /* 28DF0C 0038DD8C 8200103C */  lui        $s0, %hi(ourGlobals)

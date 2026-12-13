@@ -1,9 +1,17 @@
 src: src/RenderWare/src/pipe/p2/baim3dapi.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
 matched:
+- RwIm3DEnd
 - RwIm3DGetRenderPipeline
 - RwIm3DGetTransformPipeline
+- RwIm3DSetTransformPipeline
+- RwIm3DTransform
 - _rwIm3DClose
+- _rwIm3DCreatePlatformRenderPipelines
+- _rwIm3DCreatePlatformTransformPipeline
+- _rwIm3DDestroyPlatformRenderPipelines
+- _rwIm3DDestroyPlatformTransformPipeline
 - _rwIm3DGetPool
 - _rwIm3DOpen
 constants:
