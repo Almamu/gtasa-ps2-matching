@@ -1,0 +1,4 @@
+src: src/Game/mpeg/motion_dispatch.c
+compiler: ee-gcc2.9-991111
+matched:
+- func_0088F788
