@@ -15,10 +15,10 @@ glabel func_00396E78
     /* 297000 00396E80 2000B07F */  sq         $s0, 0x20($sp)
     /* 297004 00396E84 D0710825 */  addiu      $t0, $t0, %lo(func_003971D0)
     /* 297008 00396E88 1000B17F */  sq         $s1, 0x10($sp)
-    /* 29700C 00396E8C 3900103C */  lui        $s0, %hi(func_00397180)
-    /* 297010 00396E90 3900113C */  lui        $s1, %hi(func_00397190)
-    /* 297014 00396E94 80711026 */  addiu      $s0, $s0, %lo(func_00397180)
-    /* 297018 00396E98 90713126 */  addiu      $s1, $s1, %lo(func_00397190)
+    /* 29700C 00396E8C 3900103C */  lui        $s0, %hi(SkyMeshCachePluginConstruct)
+    /* 297010 00396E90 3900113C */  lui        $s1, %hi(SkyMeshCachePluginDestruct)
+    /* 297014 00396E94 80711026 */  addiu      $s0, $s0, %lo(SkyMeshCachePluginConstruct)
+    /* 297018 00396E98 90713126 */  addiu      $s1, $s1, %lo(SkyMeshCachePluginDestruct)
     /* 29701C 00396E9C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 297020 00396EA0 2D300002 */  daddu      $a2, $s0, $zero
     /* 297024 00396EA4 2D382002 */  daddu      $a3, $s1, $zero
