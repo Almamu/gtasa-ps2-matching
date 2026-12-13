@@ -1377,7 +1377,7 @@ glabel func_00527550
     /* 428A40 005288C0 05004010 */  beqz       $v0, .L005288D8
     /* 428A44 005288C4 00000000 */   nop
     /* 428A48 005288C8 0400448C */  lw         $a0, 0x4($v0)
-    /* 428A4C 005288CC D0E40B0C */  jal        func_002F9340
+    /* 428A4C 005288CC D0E40B0C */  jal        SetHeading__12CCheckpointsFUif
     /* 428A50 005288D0 06BB0046 */   mov.s     $f12, $f23
     /* 428A54 005288D4 00000000 */  nop
   .L005288D8:
