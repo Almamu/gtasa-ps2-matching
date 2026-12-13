@@ -1,0 +1,145 @@
+#include <rwcore.h>
+
+typedef void (*SkyRasterCacheUploadCallBack)(RwRaster *raster, RwBool lock);
+
+struct SkyTextureCacheEntry
+{
+    RwRaster *raster;
+    RwInt32 base;
+    RwInt32 size;
+};
+
+struct SkyTextureCache
+{
+    RwBool enabled;
+    RwUInt32 newestEntry;
+    RwUInt32 oldestEntry;
+    RwUInt32 entryCapacity;
+    RwUInt32 lastLockedEntry;
+    SkyTextureCacheEntry *entries;
+    RwInt32 base;
+    RwInt32 size;
+    SkyRasterCacheUploadCallBack uploadRaster;
+    RwRaster *lastUploadedRaster;
+    RwUInt8 usageState[12];
+    RwInt32 initialBase;
+};
+
+extern SkyTextureCache D_00601180;
+
+// Sky texture cache names are inferred.
+RwBool SetTextureCacheDisabled(RwBool disabled)
+{
+    if (D_00601180.base == -1)
+    {
+        D_00601180.enabled = !disabled;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+RwInt32 GetTextureCacheBase()
+{
+    return D_00601180.base;
+}
+
+RwInt32 GetTextureCacheSize()
+{
+    return D_00601180.size;
+}
+
+RwBool SetRasterCacheUploadCallBack(SkyRasterCacheUploadCallBack callback)
+{
+    D_00601180.uploadRaster = callback;
+    return TRUE;
+}
+
+SkyRasterCacheUploadCallBack GetRasterCacheUploadCallBack()
+{
+    return D_00601180.uploadRaster;
+}
+
+extern RwInt32 skyRasterExt;
+extern RwRaster *D_0066C310;
+
+static const RwUInt32 noCacheEntry = 0xFFFFFFFFu;
+
+struct SkyRasterCacheLink
+{
+    RwUInt8 rasterState[0x17];
+    RwUInt8 cacheLocked;
+    RwUInt8 rasterRegistersAndState[0x40];
+    SkyTextureCacheEntry *cacheEntry;
+};
+
+void FlushTextureCache()
+{
+    if (!D_00601180.enabled)
+        return;
+
+    if (D_00601180.newestEntry != noCacheEntry)
+    {
+        RwUInt32 index = D_00601180.oldestEntry - 1;
+        do
+        {
+            ++index;
+            if (index == D_00601180.lastLockedEntry)
+                index = 0;
+
+            RwRaster *raster = D_00601180.entries[index].raster;
+            if (raster)
+            {
+                SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+                ext->cacheEntry = NULL;
+                if (D_00601180.entries[index].raster == D_00601180.lastUploadedRaster)
+                    D_00601180.lastUploadedRaster = NULL;
+                D_00601180.entries[index].raster = NULL;
+            }
+        } while (index != D_00601180.newestEntry);
+    }
+
+    D_0066C310 = NULL;
+    D_00601180.newestEntry = noCacheEntry;
+    D_00601180.oldestEntry = noCacheEntry;
+}
+
+RwBool SetTextureCacheBase(RwInt32 base)
+{
+    if (D_00601180.base == -1 || !D_00601180.enabled)
+        return FALSE;
+
+    // Round up to the texture cache allocation boundary.
+    base = (base + 0x7FF) & ~0x7FF;
+    const RwInt32 end = D_00601180.lastLockedEntry != D_00601180.entryCapacity
+                          ? D_00601180.entries[D_00601180.lastLockedEntry].base
+                          : D_00601180.base + D_00601180.size;
+    if (base < D_00601180.initialBase || base >= end)
+        return FALSE;
+
+    FlushTextureCache();
+    D_00601180.size -= base - D_00601180.base;
+    D_00601180.base = base;
+    return TRUE;
+}
+
+void ClearTextureCacheLocks()
+{
+    if (!D_00601180.enabled)
+        return;
+
+    for (RwUInt32 index = D_00601180.lastLockedEntry; index < D_00601180.entryCapacity; ++index)
+    {
+        RwRaster *raster = D_00601180.entries[index].raster;
+        if (raster)
+        {
+            SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+            ext->cacheLocked = FALSE;
+            ext->cacheEntry = NULL;
+            if (D_00601180.entries[index].raster == D_00601180.lastUploadedRaster)
+                D_00601180.lastUploadedRaster = NULL;
+            D_00601180.entries[index].raster = NULL;
+        }
+    }
+
+    D_00601180.lastLockedEntry = D_00601180.entryCapacity;
+}
