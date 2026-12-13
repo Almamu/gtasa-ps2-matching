@@ -972,6 +972,7 @@ extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
 extern "C" RwInt32 func_0051C3C0(RwRaster *pRaster, RwInt32 *pBufferWidth, RwInt32 *pPixelFormat);
 extern RwUInt128 *D_0066C270;
 extern RwInt16 D_0066C8A0;
+extern "C" RwInt32 func_0051C420(RwInt32 *pPixelFormat);
 extern "C" RwInt64 D_00667A20;
 extern long D_00667A40;
 extern long D_00667A58;
@@ -1676,38 +1677,46 @@ void CPostEffects::DarknessFilter(Int32 alpha)
 
 void CPostEffects::CCTV()
 {
-    Int32 lineY;
+    RwRaster *raster = GetGalleryRaster();
+    RwInt32 width, colorFormat, depthFormat;
+    // The retail setup queries the gallery and depth raster formats before reserving the scanline packet (0x0051896C).
+    func_0051C3C0(raster, &width, &colorFormat);
+    func_0051C420(&depthFormat);
+    func_0051C3C0(raster, &width, &colorFormat);
 
-    RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSCLAMP);
-    RwCameraEndUpdate(Scene.camera);
-    RwRasterPushContext(pRasterFrontBuffer);
-    RwRasterRenderFast(RwCameraGetRaster(Scene.camera), 0, 0);
-    RwRasterPopContext();
-    RsCameraBeginUpdate(Scene.camera);
+    const RwInt32 lineHeight = 2;
+    const RwInt32 numLines = DEFAULT_SCREEN_HEIGHT / (lineHeight * 2);
+    const RwInt32 registerCount = 8 + 4 * numLines;
+    RwInt32 y = 0;
+    if (!func_0034E968(0x80000000u, registerCount + 1))
+        return;
 
-    lineY = 0;
-    Int32 lineHeight = SCALE_HUD_Y(2.0f);
-    Int32 numLines = RsGlobal.screenHeight / (lineHeight * 2);
+    RwUInt128 *packet = D_0066C270;
+    RwUInt128 word;
+    MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
+    *packet++ = word;
+    D_0066C8A0 = 0;
 
-    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERNEAREST);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRasterFrontBuffer);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 2, 1, (m_CCTVcol.alpha >> 1)));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 1, 0, 1, 0, 0));
 
-    Int32 intensity;
-    ImmediateModeRenderStatesStore();
-    ImmediateModeRenderStatesSet();
-    for (Int32 i = 0; i < numLines; i++)
+    for (RwInt32 line = 0; line < numLines; line++)
     {
-        DrawQuad(0.0f, lineY, RsGlobal.screenWidth, lineHeight, m_CCTVcol.red, m_CCTVcol.green, m_CCTVcol.blue, 255,
-                 pRasterFrontBuffer);
-        lineY += lineHeight * 2;
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ,
+                                    SCE_GS_SET_RGBAQ(m_CCTVcol.red, m_CCTVcol.green, m_CCTVcol.blue, 255, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, y * 16, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ,
+                                    SCE_GS_SET_RGBAQ(m_CCTVcol.red, m_CCTVcol.green, m_CCTVcol.blue, 255, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(DEFAULT_SCREEN_WIDTH * 16, (y + lineHeight) * 16, 0));
+        y += lineHeight * 2;
     }
-    ImmediateModeRenderStatesReStore();
+    D_0066C270 = packet;
 }
 
 void CPostEffects::Fog()

@@ -10921,6 +10921,7 @@ m_HeatHazeFXScanSizeY__12CPostEffects = 0x0066862C;
 m_HeatHazeFXRenderSizeX__12CPostEffects = 0x00668630;
 m_HeatHazeFXRenderSizeY__12CPostEffects = 0x00668634;
 m_DarknessFilterAlphaDefault__12CPostEffects = 0x00668638;
+m_CCTVcol__12CPostEffects = 0x00668640;
 m_bSpeedFXUserFlagCurrentFrame__12CPostEffects = 0x00668650;
 gPostEffectFogShade = 0x0066867C;
 gPostEffectFarClip = 0x00668680;
