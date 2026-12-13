@@ -11,7 +11,7 @@ nonmatching RwIm3DRenderPrimitive, 0x188
 
 glabel RwIm3DRenderPrimitive
     /* 269F98 00369E18 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 269F9C 00369E1C 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 269F9C 00369E1C 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 269FA0 00369E20 5000B17F */  sq         $s1, 0x50($sp)
     /* 269FA4 00369E24 3000B37F */  sq         $s3, 0x30($sp)
     /* 269FA8 00369E28 8200113C */  lui        $s1, %hi(ourGlobals)
@@ -26,7 +26,7 @@ glabel RwIm3DRenderPrimitive
     /* 269FCC 00369E4C 2B801000 */   sltu      $s0, $zero, $s0
     /* 269FD0 00369E50 43000012 */  beqz       $s0, .L00369F60
     /* 269FD4 00369E54 2D382002 */   daddu     $a3, $s1, $zero
-    /* 269FD8 00369E58 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 269FD8 00369E58 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 269FDC 00369E5C FFFF4626 */  addiu      $a2, $s2, -0x1
     /* 269FE0 00369E60 0500C52C */  sltiu      $a1, $a2, 0x5
     /* 269FE4 00369E64 21205300 */  addu       $a0, $v0, $s3
@@ -46,35 +46,35 @@ glabel RwIm3DRenderPrimitive
     /* 26A01C 00369E9C 08008000 */  jr         $a0
     /* 26A020 00369EA0 00000000 */   nop
   jlabel .L00369EA4
-    /* 26A024 00369EA4 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 26A024 00369EA4 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 26A028 00369EA8 B050E324 */  addiu      $v1, $a3, %lo(ourGlobals)
     /* 26A02C 00369EAC 21104300 */  addu       $v0, $v0, $v1
     /* 26A030 00369EB0 0400448C */  lw         $a0, 0x4($v0)
     /* 26A034 00369EB4 22000010 */  b          .L00369F40
     /* 26A038 00369EB8 200024AE */   sw        $a0, 0x20($s1)
   jlabel .L00369EBC
-    /* 26A03C 00369EBC 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 26A03C 00369EBC 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 26A040 00369EC0 B050E324 */  addiu      $v1, $a3, 0x50B0
     /* 26A044 00369EC4 21104300 */  addu       $v0, $v0, $v1
     /* 26A048 00369EC8 0800448C */  lw         $a0, 0x8($v0)
     /* 26A04C 00369ECC 1C000010 */  b          .L00369F40
     /* 26A050 00369ED0 200024AE */   sw        $a0, 0x20($s1)
   jlabel .L00369ED4
-    /* 26A054 00369ED4 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 26A054 00369ED4 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 26A058 00369ED8 B050E324 */  addiu      $v1, $a3, 0x50B0
     /* 26A05C 00369EDC 21104300 */  addu       $v0, $v0, $v1
     /* 26A060 00369EE0 0C00448C */  lw         $a0, 0xC($v0)
     /* 26A064 00369EE4 16000010 */  b          .L00369F40
     /* 26A068 00369EE8 200024AE */   sw        $a0, 0x20($s1)
   jlabel .L00369EEC
-    /* 26A06C 00369EEC 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 26A06C 00369EEC 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 26A070 00369EF0 B050E324 */  addiu      $v1, $a3, 0x50B0
     /* 26A074 00369EF4 21104300 */  addu       $v0, $v0, $v1
     /* 26A078 00369EF8 1000448C */  lw         $a0, 0x10($v0)
     /* 26A07C 00369EFC 10000010 */  b          .L00369F40
     /* 26A080 00369F00 200024AE */   sw        $a0, 0x20($s1)
   jlabel .L00369F04
-    /* 26A084 00369F04 7811828F */  lw         $v0, %gp_rel(D_0066C368)($gp)
+    /* 26A084 00369F04 7811828F */  lw         $v0, %gp_rel(_rwIm3DModule)($gp)
     /* 26A088 00369F08 B050E324 */  addiu      $v1, $a3, 0x50B0
     /* 26A08C 00369F0C 21104300 */  addu       $v0, $v0, $v1
     /* 26A090 00369F10 1400448C */  lw         $a0, 0x14($v0)

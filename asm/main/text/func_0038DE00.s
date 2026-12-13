@@ -17,7 +17,7 @@ glabel func_0038DE00
     /* 28DF90 0038DE10 2D100000 */   daddu     $v0, $zero, $zero
   .L0038DE14:
     /* 28DF94 0038DE14 06004014 */  bnez       $v0, .L0038DE30
-    /* 28DF98 0038DE18 7811838F */   lw        $v1, %gp_rel(D_0066C368)($gp)
+    /* 28DF98 0038DE18 7811838F */   lw        $v1, %gp_rel(_rwIm3DModule)($gp)
     /* 28DF9C 0038DE1C 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 28DFA0 0038DE20 B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
     /* 28DFA4 0038DE24 21186200 */  addu       $v1, $v1, $v0

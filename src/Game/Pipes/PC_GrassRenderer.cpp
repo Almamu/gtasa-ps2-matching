@@ -117,7 +117,7 @@ RwBool CGrassRenderer::DrawTriPlants(PPTriPlant *triPlants, RwInt32 numTriPlants
     {
         RwBool clip = func_0035AF60();
         gGrassTriangles = triPlants;
-        PS2Im3DPool *pool = func_0036A358();
+        PS2Im3DPool *pool = _rwIm3DGetPool();
         pool->elements = gGrassTriangles;
         pool->stride = sizeof(PPTriPlant);
         pool->stash.ltm = pLTM;

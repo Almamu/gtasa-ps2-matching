@@ -122,7 +122,7 @@ RwBool PS2SpriteRender(PS2SpriteVertex *pVerts, RwUInt32 count, RwMatrix *matrix
     {
         RwBool clip = func_0035AF60();
         D_0066CB98 = pVerts;
-        PS2Im3DPool *pPool = func_0036A358();
+        PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)D_0066CB98;
         pPool->stride = sizeof(PS2SpriteVertex);
         pPool->stash.ltm = matrix;
@@ -148,7 +148,7 @@ RwBool PS2SpriteCornersRender(PS2SpriteCorners *pVerts, RwUInt32 count, RwMatrix
         RwBool clip = func_0035AF60();
         D_0066CB84 = pVerts;
         D_0066CB88 = (skyPrim_State & 0x20) != 0;
-        PS2Im3DPool *pPool = func_0036A358();
+        PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)D_0066CB84;
         // The RenderWare pool uses an 80-byte stride (0x58D874).
         pPool->stride = 0x50;
@@ -235,7 +235,7 @@ RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt
         const RwBool textured = (primitive & 0x10) != 0;
         D_00668E88 = textured;
 
-        PS2Im3DPool *pPool = func_0036A358();
+        PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)D_0066CC4C;
         pPool->stride = sizeof(PS2TexturedTriangle);
         pPool->stash.ltm = matrix;
@@ -396,7 +396,7 @@ RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count,
         RwBool textured = (primitive & 0x10) != 0;
         D_006680BC = textured;
 
-        PS2Im3DPool *pPool = func_0036A358();
+        PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)D_0066C5E4;
         pPool->stride = sizeof(PS2TexturedTriangle);
         pPool->stash.ltm = matrix;
@@ -441,7 +441,7 @@ RwBool PS2SpriteQuadsRender(PS2SpriteQuad *vertices, RwInt32 count, RwMatrix *ma
         RwBool clip = func_0035AF60();
         D_0066C5D0 = vertices;
         D_0066C5D4 = fog;
-        PS2Im3DPool *pPool = func_0036A358();
+        PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)D_0066C5D0;
         pPool->stride = sizeof(PS2SpriteQuad);
         pPool->stash.ltm = matrix;
@@ -466,7 +466,7 @@ RwBool PS2SpriteQuadsAlternateRender(PS2SpriteCorners *vertices, RwInt32 count, 
     {
         RwBool clip = func_0035AF60();
         D_0066C5C4 = vertices;
-        PS2Im3DPool *pPool = func_0036A358();
+        PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)D_0066C5C4;
         pPool->stride = sizeof(PS2SpriteCorners);
         pPool->stash.ltm = matrix;
@@ -491,7 +491,7 @@ RwBool PS2Sprite2dRender(PS2SpriteVertex *vertices, RwInt32 count, RwMatrix *mat
     {
         RwBool clip = func_0035AF60();
         D_0066C474 = vertices;
-        PS2Im3DPool *pPool = func_0036A358();
+        PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)D_0066C474;
         pPool->stride = sizeof(PS2SpriteVertex);
         pPool->stash.ltm = matrix;
@@ -817,7 +817,7 @@ static inline void SetImmediateModeClipMode(const PS2Im3DStash &stash, RwInt32 *
 static inline RwBool SetupPS2ImmediateModeAtomic(rwPS2AllPipeData *pObject, RwMatrix **pMatrix,
                                                  const RxRenderStateVector *pRenderState)
 {
-    PS2Im3DPool *pPool = func_0036A358();
+    PS2Im3DPool *pPool = _rwIm3DGetPool();
     PS2Im3DStash &stash = pPool->stash;
     pObject->meshCache = &D_00667BE8;
     pObject->meshState = &D_00601370;

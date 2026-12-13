@@ -255,57 +255,6 @@ RwBool RwIm3DRenderLine(RwInt32 vert1, RwInt32 vert2)
     return FALSE;
 }
 
-RxPipeline *RwIm3DGetTransformPipeline(void)
-{
-    return RWIM3DGLOBAL(im3DTransformPipeline);
-}
-
-RxPipeline *RwIm3DGetRenderPipeline(RwPrimitiveType primType)
-{
-    RxPipeline *result = NULL;
-
-    switch (primType)
-    {
-    case rwPRIMTYPETRILIST:
-    {
-        result = RWIM3DGLOBAL(im3DRenderPipelines).triList;
-        break;
-    }
-    case rwPRIMTYPETRIFAN:
-    {
-        result = RWIM3DGLOBAL(im3DRenderPipelines).triFan;
-        break;
-    }
-    case rwPRIMTYPETRISTRIP:
-    {
-        result = RWIM3DGLOBAL(im3DRenderPipelines).triStrip;
-        break;
-    }
-    case rwPRIMTYPELINELIST:
-    {
-        result = RWIM3DGLOBAL(im3DRenderPipelines).lineList;
-        break;
-    }
-    case rwPRIMTYPEPOLYLINE:
-    {
-        result = RWIM3DGLOBAL(im3DRenderPipelines).polyLine;
-        break;
-    }
-    case rwPRIMTYPEPOINTLIST:
-    {
-        result = RWIM3DGLOBAL(im3DRenderPipelines).pointList;
-        break;
-    }
-    default:
-    {
-        RWERRORCORE((E_RX_INVALIDPRIMTYPE, primType));
-        break;
-    }
-    }
-
-    return result;
-}
-
 RxPipeline *RwIm3DSetTransformPipeline(RxPipeline *pipeline)
 {
     RWIM3DGLOBAL(im3DTransformPipeline) = pipeline != NULL ? pipeline : RWIM3DGLOBAL(platformIm3DTransformPipeline);
@@ -447,42 +396,4 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
     }
 
     return pipeline;
-}
-
-rwIm3DPool *_rwIm3DGetPool(void)
-{
-    rwIm3DPool *pool = &RWIM3DGLOBAL(curPool);
-
-    return pool;
-}
-
-void *_rwIm3DClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    _rwIm3DDestroyPlatformRenderPipelines(&RWIM3DGLOBAL(platformIm3DRenderPipelines));
-    _rwIm3DDestroyPlatformTransformPipeline(&RWIM3DGLOBAL(platformIm3DTransformPipeline));
-
-    _rwIm3DModule.numInstances--;
-
-    return instance;
-}
-
-void *_rwIm3DOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    _rwIm3DModule.globalsOffset = offset;
-
-    _rwIm3DGlobals = RWPLUGINOFFSET(rwImmediGlobals, RwEngineInstance, offset);
-
-    _rwIm3DModule.numInstances++;
-
-    memset(_rwIm3DGlobals, 0, sizeof(rwImmediGlobals));
-
-    if (_rwIm3DCreatePlatformTransformPipeline(&RWIM3DGLOBAL(platformIm3DTransformPipeline)) &&
-        _rwIm3DCreatePlatformRenderPipelines(&RWIM3DGLOBAL(platformIm3DRenderPipelines)))
-    {
-        return instance;
-    }
-
-    _rwIm3DClose(instance, offset, size);
-
-    return NULL;
 }
