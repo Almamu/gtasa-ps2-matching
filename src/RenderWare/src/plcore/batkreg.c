@@ -150,9 +150,9 @@ RwBool _rwPluginRegistryClose(void)
 
 extern RwInt32 func_0033EE78(void);
 
-static void *PluginDefaultConstructor(void *object, RwInt32 offset, RwInt32 size);
-static void *PluginDefaultDestructor(void *object, RwInt32 offset, RwInt32 size);
-static void *PluginDefaultCopy(void *destination, const void *source, RwInt32 offset, RwInt32 size);
+void *PluginDefaultConstructor(void *object, RwInt32 offset, RwInt32 size);
+void *PluginDefaultDestructor(void *object, RwInt32 offset, RwInt32 size);
+void *PluginDefaultCopy(void *destination, const void *source, RwInt32 offset, RwInt32 size);
 
 RwInt32 _rwPluginRegistryAddPlugin(RwPluginRegistry *reg, RwInt32 size, RwUInt32 pluginID,
                                    RwPluginObjectConstructor constructCB, RwPluginObjectDestructor destructCB,
@@ -270,17 +270,17 @@ RwInt32 _rwPluginRegistryAddPlugin(RwPluginRegistry *reg, RwInt32 size, RwUInt32
     return -1;
 }
 
-static void *PluginDefaultConstructor(void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)
+void *PluginDefaultConstructor(void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)
 {
     return object;
 }
 
-static void *PluginDefaultDestructor(void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)
+void *PluginDefaultDestructor(void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)
 {
     return object;
 }
 
-static void *PluginDefaultCopy(void *dstObject, const void *srcObject, RwInt32 offsetInObject, RwInt32 sizeInObject)
+void *PluginDefaultCopy(void *dstObject, const void *srcObject, RwInt32 offsetInObject, RwInt32 sizeInObject)
 {
     return dstObject;
 }

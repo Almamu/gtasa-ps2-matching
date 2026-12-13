@@ -1,6 +1,9 @@
 src: src/RenderWare/src/plcore/batkreg.c
 compiler: ee-gcc2.95.3-136
 matched:
+- PluginDefaultConstructor
+- PluginDefaultCopy
+- PluginDefaultDestructor
 - RwPluginRegistrySetFreeListCreateParams
 - _rwPluginRegistryClose
 - _rwPluginRegistryCopyObject
