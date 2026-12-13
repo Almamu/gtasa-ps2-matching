@@ -7,6 +7,7 @@ matched:
 - GetRasterCacheUploadCallBack__Fv
 - GetTextureCacheBase__Fv
 - GetTextureCacheSize__Fv
+- SetRasterCachePresent__FP8RwRasteri
 - SetRasterCacheUploadCallBack__FPFP8RwRasteri_v
 - SetTextureCacheBase__Fi
 - SetTextureCacheDisabled__Fi

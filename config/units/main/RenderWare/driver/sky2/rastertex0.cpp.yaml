@@ -9,3 +9,4 @@ matched:
 - SetRasterMipTbp__FP8RwRasterUiUiUiUi
 - SetRasterTex0BasePointer__FP8RwRasterUi
 - SetRasterTex0__FP8RwRasterUiUi
+- SkyRasterUploadAlignedPixels__FiiPCvUiUiUiUii
