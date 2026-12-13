@@ -19,6 +19,7 @@ void EmptyTagFunction() // real name unknown: an empty function nothing calls (w
 #include "../ModelInfo/ModelInfo.h"
 #include "../RwStuff/VisibilityPlugins.h"
 #include "../RwStuff/PS2DefaultMaterialPipeline.h"
+#include "../RwStuff/PS2GSState.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (84b390-84b430, #383)
 #include "../Vehicles/handlingMgr.h"
 
@@ -232,14 +233,264 @@ void CreateTagMaterialPipe()
     gpTagMaterialPipe = func_003C1F30(&materialDefinition);
 }
 
-void CTagManager::RenderTagForPC(RpAtomic *pAtomic)
+// RenderWare's PS2 all-in-one material pipeline data (RxPS2AllPipeData), as the bridge callbacks read it
+struct RxPS2AllMatPvtData
 {
-    RwRGBA matCol;
-    RpGeometry *pGeom = RpAtomicGetGeometry(pAtomic);
-    RpMaterial *pMaterial = RpGeometryGetMaterial(pGeom, TAG_MATERIAL_INDEX);
-    matCol = *RpMaterialGetColor(pMaterial);
-    matCol.alpha = GetAlpha(pAtomic) * CVisibilityPlugins::GetUserValue(pAtomic) / 255;
-    RpMaterialSetColor(pMaterial, &matCol);
+    void *callbacks[5];
+    RwInt32 vifOffset;
+    void **vu1CodeArray;
+};
 
-    RpAtomicRender(pAtomic);
+struct RxPS2AllPipeData
+{
+    void *objPvtData;
+    RxPS2AllMatPvtData *matPvtData;
+    void *sourceObject;
+    const RpMeshHeader *meshHeader;
+    void *meshCache;
+    RwUInt32 objInstance;
+    RwUInt32 objIdentifier;
+    RwReal spExtra;
+    RwInt32 numMorphTargets;
+    RwUInt32 fastMorphing;
+    RwUInt8 transType;
+    RwUInt8 primType;
+    RwUInt8 matModulate;
+    RwUInt8 vu1CodeIndex;
+    const RpMesh *mesh;
+    RwResEntry **cacheEntryRef;
+    RwUInt32 meshInstance;
+    RwUInt32 meshIdentifier;
+    const RwSurfaceProperties *surfProps;
+    RwTexture *texture;
+    RwRGBA matCol;
+};
+
+// what follows a mesh's RwResEntry: the counts of the DMA chains that reference its instance data
+struct PS2AllResEntryHeader
+{
+    RwInt32 refCnt;
+    RwInt32 clrCnt;
+    RwUInt128 *data;
+};
+
+extern "C" RwBool GetSkyRenderState(int32 state, void *value);
+extern "C" RwBool SetSkyRenderState(int32 state, void *value);
+extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
+extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
+extern "C" void func_003695B0(RwRaster *raster);
+extern "C" RwBool func_003689C8(RwRaster *raster, RwBool wait);
+extern "C" void func_0038E5F0(RwTextureFilterMode mode);
+extern "C" void func_0038E648(const RwRGBA *colour, RwReal scale);
+extern "C" void func_0038E6C0(const RwSurfaceProperties *surfProps, RwReal extra);
+extern RwUInt128 *D_0066C270;
+extern RwRaster *D_0066C310;
+extern RwBool D_0066C318;
+extern RwInt32 D_0066C31C;
+extern RwBool D_00667AD0;
+extern RwBool D_00667AD4;
+extern RwUInt32 D_00667AC8;
+extern RwUInt32 D_00667ACC;
+extern void *D_00667AC4;
+extern long D_00667A50;
+extern RwUInt128 D_00600F90;
+extern RwUInt128 D_00601010;
+extern RwUInt128 D_00601020;
+extern RwUInt128 D_00601030;
+extern RwUInt128 D_00601040;
+
+
+// A DMA quadword from its two halves
+union PS2Quadword
+{
+    RwUInt128 qword;
+    RwUInt64 dword[2];
+};
+
+static inline RwUInt128 MakeQuadword(RwUInt64 hi, RwUInt64 lo)
+{
+    PS2Quadword q;
+    q.dword[0] = lo;
+    q.dword[1] = hi;
+    return q.qword;
+}
+
+#define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
+
+// The tag material pipeline's bridge callback (0x4C1DE0, named in the definition at 0x626280): the tag is drawn
+// opaque, with the GS alpha test rejecting the texels below a reference worked out from the atomic's alpha, so a
+// tag appears as it's sprayed. The rest is RenderWare's default bridge. Name invented.
+// Doesn't match yet (#964): the original packs each DMA quadword from its two halves in registers with pcpyld
+// (RenderWare's MAKE128, an asm), which Metrowerks can't express in C/C++: it has no 128-bit shift or bitwise operator
+// ("illegal data size") and no pcpyld intrinsic, and this union goes through a stack temporary instead
+RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
+    long savedTest;
+    RwUInt64 tmp, tmp1;
+
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDZERO);
+    GetSkyRenderState(3, &savedTest);
+    RwUInt32 alpha = CTagManager::GetAlpha(pAtomic);
+    // TEST_1: alpha test on (ATE), passing texels at or above (ATST GEQUAL) the reference (AREF), which falls from
+    // 127 to 7 as the tag's alpha rises
+    RwUInt32 test = 0xD;
+    test |= ((255 - (RwUInt32)(240.0f * alpha / 255.0f)) / 2) << 4;
+    SetSkyRenderState(3, (void *)test);
+
+    // asynchronous texture upload
+    if (pData->texture)
+        func_003695B0(pData->texture->raster);
+
+    // synchronous texture upload
+    RwTexture *pTexture = pData->texture;
+    RwRaster *pRaster = pTexture ? pTexture->raster : NULL;
+    skyAlphaTex = FALSE;
+    if (pRaster)
+    {
+        RwUInt32 format = pRaster->cFormat & (rwRASTERFORMATMASK >> 8);
+        skyAlphaTex |= (format == (rwRASTERFORMAT1555 >> 8)) | (format == (rwRASTERFORMAT8888 >> 8));
+    }
+    if (pRaster != D_0066C310)
+    {
+        if (pRaster)
+        {
+            skyPrim_State |= 0x10;
+            func_003689C8(pRaster, FALSE);
+        }
+        else
+            skyPrim_State &= ~0x10;
+        D_0066C310 = pRaster;
+        if (pTexture)
+        {
+            func_0038E5F0(RwTextureGetFilterMode(pTexture));
+            skyClamp_1 = 0;
+            if (RwTextureGetAddressingU(pTexture) == rwTEXTUREADDRESSCLAMP)
+                skyClamp_1 |= 1;
+            if (RwTextureGetAddressingV(pTexture) == rwTEXTUREADDRESSCLAMP)
+                skyClamp_1 |= 4;
+        }
+    }
+    if (skyAlphaTex)
+        skyTest_1 |= 1;
+    else
+        skyTest_1 &= ~1;
+
+    // start the VIF uploads
+    RwUInt32 numInitialQW = 15;
+    RwUInt32 numExtraQW = 1;
+    func_0034E968(0, numInitialQW + 2 + numExtraQW);
+    if (numInitialQW)
+    {
+        tmp = (1 << 28) | (RwUInt64)numInitialQW;
+        ADD_TO_PKT(MakeQuadword(0, tmp));
+    }
+
+    // the GIF tag
+    tmp = ((RwUInt64)0x6C0103FA << 32) | 0x01000404;
+    ADD_TO_PKT(MakeQuadword(tmp, 0));
+    D_0066C318 = pData->matCol.alpha != 255;
+    if (D_0066C318 | skyAlphaTex)
+        skyPrim_State |= 0x40;
+    else
+        skyPrim_State &= ~0x40;
+    {
+        RwInt32 prim = skyPrim_State | pData->primType;
+        tmp = ((RwUInt64 *)&D_00600F90)[0];
+        tmp1 = ((RwUInt64 *)&D_00600F90)[1];
+        tmp = (tmp & ~((RwUInt64)0x7FF << 47)) | ((RwUInt64)(prim & 0x7FF) << 47);
+        D_00600F90 = MakeQuadword(tmp1, tmp);
+        ADD_TO_PKT(D_00600F90);
+    }
+
+    // the material colour
+    tmp = ((RwUInt64)0x6C0103FB << 32) | 0x01000404;
+    ADD_TO_PKT(MakeQuadword(tmp, 0));
+    RwReal colScale;
+    if (skyPrim_State & 0x10)
+        colScale = 128.1f / (255.0f * 255.0f);
+    else
+        colScale = 1.0f / 255.0f;
+    func_0038E648(&pData->matCol, colScale);
+
+    // the surface properties
+    tmp = ((RwUInt64)0x6C0103FC << 32) | 0x01000404;
+    ADD_TO_PKT(MakeQuadword(tmp, 0));
+    func_0038E6C0(pData->surfProps, pData->spExtra);
+
+    // the clipping information
+    RwUInt32 transType = pData->transType & 7;
+    tmp = ((RwUInt64)0x6C0303FD << 32) | 0x01000404;
+    ADD_TO_PKT(MakeQuadword(tmp, 0));
+    if ((D_00667AD0 && !(transType & 4)) || (D_00667AD4 && (transType & 4)))
+    {
+        transType |= 8;
+        ADD_TO_PKT(D_00601030);
+        ADD_TO_PKT(D_00601040);
+    }
+    else
+    {
+        ADD_TO_PKT(D_00601010);
+        ADD_TO_PKT(D_00601020);
+    }
+    D_00667AC8 = 0;
+    if (D_0066C31C == 3)
+        D_00667AC8 = 0x20;
+    tmp = ((RwUInt64)D_00667ACC << 32) | D_00667AC8;
+    ADD_TO_PKT(MakeQuadword(transType, tmp));
+
+    // the texture state
+    if (pData->texture)
+    {
+        ADD_TO_PKT(MakeQuadword((RwUInt64)0x50000004 << 32, 0));
+        ADD_TO_PKT(MakeQuadword(0xE, ((RwUInt64)0x10000000 << 32) | 0x8003));
+        ADD_TO_PKT(MakeQuadword(0x47, skyTest_1));
+        ADD_TO_PKT(MakeQuadword(0x14, D_00667A50));
+        ADD_TO_PKT(MakeQuadword(0x8, skyClamp_1));
+    }
+    else
+    {
+        RwUInt128 zero = 0;
+        ADD_TO_PKT(zero);
+        ADD_TO_PKT(zero);
+        ADD_TO_PKT(MakeQuadword((RwUInt64)0x50000002 << 32, 0));
+        ADD_TO_PKT(MakeQuadword(0xE, ((RwUInt64)0x10000000 << 32) | 0x8001));
+        ADD_TO_PKT(MakeQuadword(0x47, skyTest_1));
+    }
+
+    // the VU1 code
+    pData->vu1CodeIndex = ((pData->transType & 0x20) >> 5) | ((pData->transType & 0x18) >> 2);
+    void *code = pData->matPvtData->vu1CodeArray[pData->vu1CodeIndex];
+    if (code != D_00667AC4)
+    {
+        ADD_TO_PKT(MakeQuadword(0, ((RwUInt64)(RwUInt32)code << 32) | 0x50000000));
+        D_00667AC4 = code;
+    }
+
+    // end the VIF uploads
+    PS2AllResEntryHeader *pHeader = (PS2AllResEntryHeader *)(*pData->cacheEntryRef + 1);
+    tmp = ((RwUInt64)(RwUInt32)pHeader->data << 32) | 0x50000000;
+    tmp1 = ((RwUInt64)(pData->matPvtData->vifOffset | 0x02000000) << 32) | 0x03000000;
+    ADD_TO_PKT(MakeQuadword(tmp1, tmp));
+
+    // the instance data is referenced by one more DMA chain: counted with interrupts off (the SDK's DI(), written
+    // with the compiler's intrinsics: di, sync.p, then mfc0 of Status until its EIE bit reads clear), then EI()
+    long status;
+    do
+    {
+        __I_c0(0x39);       // di
+        __I_word(0x40F);    // sync.p
+        status = __I_mfc0(2, 12);
+    } while (status & 0x10000);
+    pHeader->refCnt++;
+    __I_c0(0x38);           // ei
+    pHeader->clrCnt++;
+    if (pHeader->clrCnt == 1)
+        func_0034FA68(pHeader);
+
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+    SetSkyRenderState(3, (void *)savedTest);
+    return TRUE;
 }

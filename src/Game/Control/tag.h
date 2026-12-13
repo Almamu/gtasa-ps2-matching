@@ -43,7 +43,6 @@ public:
     static void UpdateNumTagged();
     static void SetAlphaInArea(CRect &area, uint8 alpha);
     static CEntity *GetNearestTag(const CVector &posn);
-    static void RenderTagForPC(RpAtomic *pAtomic);
     static bool Save();
     static bool Load();
 private:
