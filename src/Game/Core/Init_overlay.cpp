@@ -1401,7 +1401,7 @@ void cHandlingDataMgr::LoadHandlingData()
             CVehicleAnimGroup v;
             v.Set(firstGroup + ANIM_VEH_STD, secondGroup + ANIM_VEH_STD, flags, specialFlags, criticalAnimTimes,
                   processDoorStartTimes, processDoorStopTimes);
-            CVehicleAnimGroupData::Set(index, v);
+            CVehicleAnimGroupData::m_vehicleAnimGroups[index].From(v);
         }
         else
         {
@@ -1456,7 +1456,7 @@ void cHandlingDataMgr::LoadHandlingData()
                     pHand->Transmission.m_fMaxVelocity = atof(token);
                     break;
                 case 13:
-                    pHand->Transmission.m_fEngineAcceleration = atof(token) * 0.4;
+                    pHand->Transmission.m_fEngineAcceleration = atof(token) * 0.4f;
                     break;
                 case 14:
                     pHand->Transmission.m_fEngineInertia = atof(token);
@@ -1684,9 +1684,6 @@ void CDecisionMakerTypesFileLoader::LoadDefaultDecisionMaker()
     LoadDecisionMaker("RANDOM2.grp", 1, false);
 }
 
-// PC's has no colorcycle.dat part and works the sun's direction out from two angles. The hour is an Int16 here, where
-// Android has an int: that gives the original's two stack counters for it (the hour and twice it), with a third counting
-// down, and its frame
 void CTimeCycle::Initialise(bool bPalFile)
 {
     int32 nAmbR, nAmbG, nAmbB, nAmbR_Obj, nAmbG_Obj, nAmbB_Obj, nSkyTopR, nSkyTopG, nSkyTopB, nSkyBotR, nSkyBotG,
@@ -1699,31 +1696,25 @@ void CTimeCycle::Initialise(bool bPalFile)
     float fPostFx1Red, fPostFx1Green, fPostFx1Blue, fPostFx1Alpha;
     float fPostFx2Red, fPostFx2Green, fPostFx2Blue, fPostFx2Alpha;
     float fCloudAlpha;
-    // RV (#3296): libGTASA's location list starts fDirLightMult at a constant 1.28f (+0x1e), which Android's
-    // `float fDirLightMult = 1.28f;` reproduces under r15c. Its address goes to sscanf, so cl 13 keeps that store (953
-    // bytes off from +0xf, and a 1.28f constant PC's .rdata doesn't have), and PC has none (cro)
     float fDirLightMult;
     s_native fid;
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3324).
-    // libGTASA's DWARF declares i an int (line 3616); as an int the function is 906 bytes off (and the
-    // file's next two functions move): cl indexes with the int itself (esi, `lea edi, [esi+esi]`), where the original
-    // keeps two offsets and a down-counter from 23, as cl does for an Int16. PC never holds i's value, so its code
-    // shows no width either way
     Int16 i;
-    Int16 Weathers;
+    int32 Weathers;
     char *pLine;
 
     CFileMgr::SetDir("DATA");
-    fid = CFileMgr::OpenFile("TIMECYC.DAT", "rb");
+    fid = CFileMgr::OpenFile("TIMECYCP.DAT", "rb");
     CFileMgr::SetDir("");
 
     for (i = 0; i < NUM_TIMECYCLE_WEATHERS; i++)
     {
         for (Weathers = 0; Weathers < NUM_TIMECYCLE_HOURS; Weathers++)
         {
-            for (pLine = CFileLoader::LoadLine(fid); pLine && (pLine[0] == '/' || pLine[0] == '\0');
-                 pLine = CFileLoader::LoadLine(fid))
-                ;
+            while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
+            {
+                if (pLine[0] != '/' && pLine[0] != '\0')
+                    break;
+            }
 
             sscanf(pLine,
                    "%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %f %f %f %d %d %d %f %f %f %d %d %d "
@@ -1777,29 +1768,26 @@ void CTimeCycle::Initialise(bool bPalFile)
             m_fPostFx1Red[Weathers][i] = fPostFx1Red;
             m_fPostFx1Green[Weathers][i] = fPostFx1Green;
             m_fPostFx1Blue[Weathers][i] = fPostFx1Blue;
+            m_fPostFx1Alpha[Weathers][i] = fPostFx1Alpha;
             m_fPostFx2Red[Weathers][i] = fPostFx2Red;
             m_fPostFx2Green[Weathers][i] = fPostFx2Green;
             m_fPostFx2Blue[Weathers][i] = fPostFx2Blue;
-            m_fPostFx1Alpha[Weathers][i] = fPostFx1Alpha * 2.0f;
-            m_fPostFx2Alpha[Weathers][i] = fPostFx2Alpha * 2.0f;
+            m_fPostFx2Alpha[Weathers][i] = fPostFx2Alpha;
             m_fCloudAlpha[Weathers][i] = fCloudAlpha;
             m_nHighLightMinIntensity[Weathers][i] = nHighLightMinIntensity;
             m_nWaterFogAlpha[Weathers][i] = nWaterFogAlpha;
-            m_nDirectionalMult[Weathers][i] = fDirLightMult;
-            m_nDirectionalMult[Weathers][i] *= 100.0f;
+            // The PS2 truncates the file value before applying the scale (0x00893CE0).
+            m_nDirectionalMult[Weathers][i] = static_cast<uint32>(fDirLightMult) * 100.0f;
         }
     }
 
     CFileMgr::CloseFile(fid);
 
-    // A stand-in for text neither binary can recover (was FAKEMATCH #3489's fAzimuth local), accepted as class K by
-    // the maintainer (#3296, 2026-11-20), as SpawnFlyingComponent's 0.10666668f (#1075) is. Android writes
-    // -3.0f * PI / 4.0f at both calls, and libGTASA's DWARF has no local here (the direction folds to constants).
-    // cl folds that product in double, so the double passed to cos and sin differs in its low bits (86a6c8); the
-    // original's is the product rounded to float, and -2.3561945f is that float
-    m_vecDirnLightToSun.x = cos(-2.3561945f) * cos(PI / 4.0f);
-    m_vecDirnLightToSun.y = sin(-2.3561945f) * cos(PI / 4.0f);
-    m_vecDirnLightToSun.z = sin(PI / 4.0f);
+    const float elevation = PI / 4.0f;
+    const float azimuth = -3.0f * PI / 4.0f;
+    m_vecDirnLightToSun.x = CMaths::Cos(azimuth) * CMaths::Cos(elevation);
+    m_vecDirnLightToSun.y = CMaths::Sin(azimuth) * CMaths::Cos(elevation);
+    m_vecDirnLightToSun.z = CMaths::Sin(elevation);
     m_vecDirnLightToSun.Normalise();
 
     m_FogReduction = 0;
@@ -1822,9 +1810,11 @@ void CPopCycle::Initialise()
         {
             for (Time = 0; Time < POPCYCLE_TIMESLOTS; Time++)
             {
-                for (pLine = CFileLoader::LoadLine(fid); pLine && (pLine[0] == '/' || pLine[0] == '\0');
-                     pLine = CFileLoader::LoadLine(fid))
-                    ;
+                while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
+                {
+                    if (pLine[0] != '/' && pLine[0] != '\0')
+                        break;
+                }
 
                 Int32 nMaxNumPeds, nMaxNumCars, nPercDealers, nPercGang, nPercCops, nPercOther;
                 Int32 nPercTypeGroup0, nPercTypeGroup1, nPercTypeGroup2, nPercTypeGroup3, nPercTypeGroup4,
@@ -1871,8 +1861,8 @@ void CPopCycle::Initialise()
                 }
                 for (Int32 C = 0; C < POPCYCLE_TYPEGROUPS; C++)
                 {
-                    m_nPercTypeGroup[Time][TimeOfWeek][Zone][C] =
-                        m_nPercTypeGroup[Time][TimeOfWeek][Zone][C] * (100.0f / TotalVal);
+                    uint8 &group = m_nPercTypeGroup[Time][TimeOfWeek][Zone][C];
+                    group *= 100.0f / TotalVal;
                 }
 
                 TotalVal = 0;

@@ -15,6 +15,7 @@ matched:
 - InitialiseCoreDataAfterRW__5CGameFv
 - InitialiseEssentialsAfterRW__5CGameFv
 - InitialiseRenderWare__5CGameFv
+- Initialise__10CTimeCycleFb
 - Initialise__11CWeaponInfoFv
 - Initialise__12CAnimManagerFv
 - Initialise__14CTempColModelsFv
@@ -22,9 +23,11 @@ matched:
 - Initialise__4CHudFv
 - Initialise__5CFontFv
 - Initialise__9CPedStatsFv
+- Initialise__9CPopCycleFv
 - LightsCreate__FP7RpWorld
 - LoadCarGroups__11CPopulationFv
 - LoadEventIndices__19CDecisionMakerTypesFPiPCc
+- LoadHandlingData__16cHandlingDataMgrFv
 - LoadMeleeData__16CTaskSimpleFightFv
 - LoadPedGroups__11CPopulationFv
 - LoadPedStats__9CPedStatsFv
@@ -67,13 +70,24 @@ constants:
   InitialiseCoreDataAfterRW__5CGameFv+0x80: 0x008A1B98
   InitialiseCoreDataAfterRW__5CGameFv+0xb0: 0x008A1BB0
   InitialiseCoreDataAfterRW__5CGameFv+0xb4: 0x008A1BD0
+  Initialise__10CTimeCycleFb+0x38: 0x008A22D8
+  Initialise__10CTimeCycleFb+0x3a8: 0x008A22F0
   Initialise__4CHudFv+0x20: 0x008A2168
   Initialise__5CFontFv+0x18: 0x008A2020
   Initialise__5CFontFv+0x15c: 0x008A2040
   Initialise__5CFontFv+0x1b0: 0x008A2058
   Initialise__5CFontFv+0x1b4: 0x008A2068
+  Initialise__9CPopCycleFv+0x34: 0x008A2390
+  Initialise__9CPopCycleFv+0x170: 0x008A23A0
   LoadCarGroups__11CPopulationFv+0x30: 0x008A2620
   LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x60: 0x008A21E8
+  LoadHandlingData__16cHandlingDataMgrFv+0x38: 0x008A2178
+  LoadHandlingData__16cHandlingDataMgrFv+0x78: 0x008A2188
+  LoadHandlingData__16cHandlingDataMgrFv+0xd4: 0x008A4840
+  LoadHandlingData__16cHandlingDataMgrFv+0x2fc: 0x008A47E0
+  LoadHandlingData__16cHandlingDataMgrFv+0x5b4: 0x008A47A0
+  LoadHandlingData__16cHandlingDataMgrFv+0x7bc: 0x008A4710
+  LoadHandlingData__16cHandlingDataMgrFv+0xfc4: 0x008A4680
   LoadMeleeData__16CTaskSimpleFightFv+0xbc: 0x008A2630
   LoadMeleeData__16CTaskSimpleFightFv+0x1bc: 0x008A2640
   LoadMeleeData__16CTaskSimpleFightFv+0x1e8: 0x008A2650
@@ -126,6 +140,9 @@ shared:
   FindWeaponFireType__11CWeaponInfoFPCc+0xb0: 0x0066A300
   GameInit__Fv+0x108: 0x0066A138
   GameInit__Fv+0x228: 0x0066A13C
+  Initialise__10CTimeCycleFb+0x4: 0x0066A280
+  Initialise__10CTimeCycleFb+0x3c: 0x0066A288
+  Initialise__10CTimeCycleFb+0x50: 0x0066A28C
   Initialise__12CAnimManagerFv+0x34: 0x0066A2A0
   Initialise__4CHudFv+0x4: 0x0066A230
   Initialise__5CFontFv+0x4: 0x0066A150
@@ -160,6 +177,9 @@ shared:
   Initialise__5CFontFv+0x28c: 0x0066A20C
   Initialise__5CFontFv+0x294: 0x0066A210
   Initialise__5CFontFv+0x2a0: 0x0066A214
+  Initialise__9CPopCycleFv+0x4: 0x0066A290
+  Initialise__9CPopCycleFv+0x38: 0x0066A298
+  Initialise__9CPopCycleFv+0x4c: 0x0066A29C
   LoadCarGroups__11CPopulationFv+0x4: 0x0066A318
   LoadCarGroups__11CPopulationFv+0x34: 0x0066A320
   LoadCarGroups__11CPopulationFv+0x48: 0x0066A324
@@ -167,6 +187,16 @@ shared:
   LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x74: 0x0066A268
   LoadEventIndices__19CDecisionMakerTypesFPiPCc+0x80: 0x0066A26C
   LoadEventIndices__19CDecisionMakerTypesFPiPCc+0xb4: 0x0066A270
+  LoadHandlingData__16cHandlingDataMgrFv+0x24: 0x0066A248
+  LoadHandlingData__16cHandlingDataMgrFv+0x3c: 0x0066A250
+  LoadHandlingData__16cHandlingDataMgrFv+0x50: 0x0066A254
+  LoadHandlingData__16cHandlingDataMgrFv+0xa8: 0x0066A234
+  LoadHandlingData__16cHandlingDataMgrFv+0x2cc: 0x0066A238
+  LoadHandlingData__16cHandlingDataMgrFv+0x584: 0x0066A23C
+  LoadHandlingData__16cHandlingDataMgrFv+0x784: 0x0066A240
+  LoadHandlingData__16cHandlingDataMgrFv+0xf98: 0x0066A244
+  LoadHandlingData__16cHandlingDataMgrFv+0x12e4: 0x0066A258
+  LoadHandlingData__16cHandlingDataMgrFv+0x12fc: 0x0066A25C
   LoadMeleeData__16CTaskSimpleFightFv+0xd4: 0x0066A328
   LoadMeleeData__16CTaskSimpleFightFv+0x2ac: 0x0066A330
   LoadMeleeData__16CTaskSimpleFightFv+0x31c: 0x0066A338
