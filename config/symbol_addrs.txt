@@ -590,6 +590,7 @@ SetFxSpecTexture__24CCustomCarEnvMapPipelineFP10RpMaterialP9RwTexture = 0x00507D
 SetBuildingVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex = 0x004BE940; // type:func
 BuildingMeshInstanceTest__FP16RxPS2AllPipeData = 0x004BF7A0; // type:func
 BuildingPostMesh__FP16RxPS2AllPipeData = 0x004BF7B0; // type:func
+BuildingAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004BF7C0; // type:func (invented name)
 SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex = 0x004CE360; // type:func
 BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData = 0x004CF310; // type:func
 BuildingDayNightPostMesh__FP16RxPS2AllPipeData = 0x004CF320; // type:func

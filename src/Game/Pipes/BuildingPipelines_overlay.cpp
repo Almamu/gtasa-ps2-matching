@@ -8,7 +8,7 @@ static const RwUInt32 BUILDING_PDS_PIPELINE_ID = 0x53F20080;
 static const RwUInt32 BUILDING_DAY_NIGHT_PDS_PIPELINE_ID = 0x53F20082;
 static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
 
-extern "C" RwBool func_004BF7C0(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool BuildingAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern PS2MaterialCluster D_008566B0;
 extern PS2MaterialCluster D_008566C0;
 extern PS2MaterialCluster D_008566D0;
@@ -90,7 +90,7 @@ RwBool CCustomBuildingPipeline::CreatePipe()
     if (MatPipeline == NULL)
         return FALSE;
 
-    ObjPipeline = CreateBuildingAtomicPipeline<BUILDING_PDS_PIPELINE_ID, func_004BF7C0>(MatPipeline);
+    ObjPipeline = CreateBuildingAtomicPipeline<BUILDING_PDS_PIPELINE_ID, BuildingAtomicPipelineSetup>(MatPipeline);
     if (ObjPipeline == NULL)
         return FALSE;
 
