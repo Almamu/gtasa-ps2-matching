@@ -1,16 +1,30 @@
 #include "baim3d.h"
+#include "../../plcore/batkreg.h"
 
-#include <string.h>
+typedef struct RxHeap RxHeap;
+extern RxHeap *RxHeapGetGlobalHeap(void);
+extern void *RxHeapAlloc(RxHeap *heap, RwUInt32 size);
+extern void RxHeapFree(RxHeap *heap, void *memory);
+extern RxPipeline *func_0036B7D8(RxPipeline *pipeline, void *data, RwBool heapReset);
 
-#include "d3d9/im3dpipe.h"
-#include "../../plcore/baerr.h"
+enum
+{
+    rwID_COREPLUGIN = 1,
+    E_RX_IM3DNOTACTIVE = 0x23,
+    E_RX_INVALIDPRIMTYPE = 0x25
+};
 
-/* The number left in this file is a triangle's 3 indices (#4452) */
+#define SetIm3DError(args) \
+    do \
+    { \
+        RegistryError error; \
+        error.pluginID = rwID_COREPLUGIN; \
+        error.errorCode = func_003331D8 args; \
+        func_003332A0(&error); \
+    } while (0)
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/pipe/p2/baim3d.c#1 $";
-
-/* The SDK's own baim3d.obj (rwcore.lib) has the game's bytes for every function here, and the same members */
 
 RwModuleInfo _rwIm3DModule;
 
@@ -22,7 +36,7 @@ RwBool RwIm3DRenderIndexedPrimitive(RwPrimitiveType primType, RwImVertexIndex *i
 
     if (im3dactive)
     {
-        _rwIm3DPoolStash *stash = &RWIM3DGLOBAL(curPool).stash;
+        PS2Im3DStash *stash = &RWIM3DGLOBAL(curPool).stash;
 
         stash->pipeline = NULL;
         stash->primType = primType;
@@ -60,19 +74,19 @@ RwBool RwIm3DRenderIndexedPrimitive(RwPrimitiveType primType, RwImVertexIndex *i
         }
         default:
         {
-            RWERRORCORE((E_RX_INVALIDPRIMTYPE, primType));
+            SetIm3DError((E_RX_INVALIDPRIMTYPE, primType));
             break;
         }
         }
 
-        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
+        if (func_0036B7D8(stash->pipeline, (void *)stash, FALSE))
         {
             return TRUE;
         }
     }
     else
     {
-        RWERRORCORE((E_RX_IM3DNOTACTIVE));
+        SetIm3DError((E_RX_IM3DNOTACTIVE));
     }
 
     return FALSE;
@@ -81,11 +95,12 @@ RwBool RwIm3DRenderIndexedPrimitive(RwPrimitiveType primType, RwImVertexIndex *i
 RwBool RwIm3DRenderPrimitive(RwPrimitiveType primType)
 {
     RwBool im3dactive = (RWIM3DGLOBAL(curPool).elements != NULL);
-    RxHeap *heap = RxHeapGetGlobalHeap();
+    /* RenderWare fetches the heap before dispatching unindexed primitives. */
+    RxHeapGetGlobalHeap();
 
     if (im3dactive)
     {
-        _rwIm3DPoolStash *stash = &RWIM3DGLOBAL(curPool).stash;
+        PS2Im3DStash *stash = &RWIM3DGLOBAL(curPool).stash;
 
         stash->pipeline = NULL;
         stash->primType = primType;
@@ -121,19 +136,19 @@ RwBool RwIm3DRenderPrimitive(RwPrimitiveType primType)
         }
         default:
         {
-            RWERRORCORE((E_RX_INVALIDPRIMTYPE, primType));
+            SetIm3DError((E_RX_INVALIDPRIMTYPE, primType));
             break;
         }
         }
 
-        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
+        if (func_0036B7D8(stash->pipeline, (void *)stash, FALSE))
         {
             return TRUE;
         }
     }
     else
     {
-        RWERRORCORE((E_RX_IM3DNOTACTIVE));
+        SetIm3DError((E_RX_IM3DNOTACTIVE));
     }
 
     return FALSE;
@@ -146,20 +161,20 @@ RwBool RwIm3DRenderTriangle(RwInt32 vert1, RwInt32 vert2, RwInt32 vert3)
 
     if (im3dactive)
     {
-        _rwIm3DPoolStash *stash = &RWIM3DGLOBAL(curPool).stash;
+        PS2Im3DStash *stash = &RWIM3DGLOBAL(curPool).stash;
 
         stash->pipeline = RWIM3DGLOBAL(im3DRenderPipelines).triList;
         stash->primType = rwPRIMTYPETRILIST;
         stash->indices = NULL;
         stash->numIndices = 3; /* one triangle */
 
-        stash->indices = (RxVertexIndex *)RxHeapAlloc(heap, 3 * sizeof(RxVertexIndex));
+        stash->indices = (RwImVertexIndex *)RxHeapAlloc(heap, 3 * sizeof(RwImVertexIndex));
 
-        stash->indices[0] = (RxVertexIndex)vert1;
-        stash->indices[1] = (RxVertexIndex)vert2;
-        stash->indices[2] = (RxVertexIndex)vert3;
+        stash->indices[0] = (RwImVertexIndex)vert1;
+        stash->indices[1] = (RwImVertexIndex)vert2;
+        stash->indices[2] = (RwImVertexIndex)vert3;
 
-        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
+        if (func_0036B7D8(stash->pipeline, (void *)stash, FALSE))
         {
             RxHeapFree(heap, stash->indices);
             return TRUE;
@@ -169,7 +184,7 @@ RwBool RwIm3DRenderTriangle(RwInt32 vert1, RwInt32 vert2, RwInt32 vert3)
     }
     else
     {
-        RWERRORCORE((E_RX_IM3DNOTACTIVE));
+        SetIm3DError((E_RX_IM3DNOTACTIVE));
     }
 
     return FALSE;
@@ -186,19 +201,19 @@ RwBool RwIm3DRenderLine(RwInt32 vert1, RwInt32 vert2)
 
     if (im3dactive)
     {
-        _rwIm3DPoolStash *stash = &RWIM3DGLOBAL(curPool).stash;
+        PS2Im3DStash *stash = &RWIM3DGLOBAL(curPool).stash;
 
         stash->pipeline = RWIM3DGLOBAL(im3DRenderPipelines).lineList;
         stash->primType = rwPRIMTYPELINELIST;
         stash->indices = NULL;
         stash->numIndices = 2;
 
-        stash->indices = (RxVertexIndex *)RxHeapAlloc(heap, 2 * sizeof(RxVertexIndex));
+        stash->indices = (RwImVertexIndex *)RxHeapAlloc(heap, 2 * sizeof(RwImVertexIndex));
 
-        stash->indices[0] = (RxVertexIndex)vert1;
-        stash->indices[1] = (RxVertexIndex)vert2;
+        stash->indices[0] = (RwImVertexIndex)vert1;
+        stash->indices[1] = (RwImVertexIndex)vert2;
 
-        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
+        if (func_0036B7D8(stash->pipeline, (void *)stash, FALSE))
         {
             RxHeapFree(heap, stash->indices);
             return TRUE;
@@ -208,7 +223,7 @@ RwBool RwIm3DRenderLine(RwInt32 vert1, RwInt32 vert2)
     }
     else
     {
-        RWERRORCORE((E_RX_IM3DNOTACTIVE));
+        SetIm3DError((E_RX_IM3DNOTACTIVE));
     }
 
     return FALSE;
@@ -252,7 +267,7 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
         }
         default:
         {
-            RWERRORCORE((E_RX_INVALIDPRIMTYPE, primType));
+            SetIm3DError((E_RX_INVALIDPRIMTYPE, primType));
             return NULL;
         }
         }
@@ -341,7 +356,7 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
         }
         default:
         {
-            RWERRORCORE((E_RX_INVALIDPRIMTYPE, primType));
+            SetIm3DError((E_RX_INVALIDPRIMTYPE, primType));
             return NULL;
         }
         }
