@@ -57289,6 +57289,7 @@ SECTIONS
         build/asm/main/data/sdata/D_0066A728.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066A730.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066A738.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/octTreePoolName.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066A748.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066A750.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066A758.sdata.s.o(.sdata);

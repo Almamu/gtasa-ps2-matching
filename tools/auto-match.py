@@ -998,7 +998,8 @@ def stable_keys(obj: Path, matched: list[str], constants: dict, shared: dict, co
             {key(f): {load(k): a for k, a in m.items()} for f, m in borrows.items()})
 
 
-def overlay_initializers(game: "Game", obj: Path) -> set[str]:
+def overlay_initializers(game: "Game", obj: Path, constants: dict[str, int],
+                         shared: dict[str, int]) -> set[str]:
     """Match named overlay startup code and the compiler's pointer to it together."""
     named = {name for name in game.known if name.startswith("__sinit_")}
     if not named or not game.image.ctors or game.image.ctors[0] == game.image.ctors[1]:
@@ -1036,8 +1037,17 @@ def overlay_initializers(game: "Game", obj: Path) -> set[str]:
         if any(game.word(a) for a in range(addr + len(words) * 4, limit, 4)):
             continue
         refs = game.references(addr, words, relocs, binding, data, funcs, data_relocs=relocations, name=name)
-        if refs is not None and not refs[1] and all(names.get(n) == a for n, a in refs[0].items()):
-            matched.update((name, entry))
+        if refs is None or any(names.get(n) != a for n, a in refs[0].items()):
+            continue
+        local = refs[1]
+        borrowed = {n: a for n, a in local.items() if not SLOT[0] <= a < SLOT[1]}
+        if any(shared.get(n, a) != a for n, a in borrowed.items()):
+            continue
+        # The rest of the initializer's local references must already have storage placed by this unit.
+        if any(constants.get(n) != a for n, a in local.items() if n not in borrowed):
+            continue
+        shared.update(borrowed)
+        matched.update((name, entry))
     return matched
 
 
@@ -1056,7 +1066,7 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
         # (a function the file no longer defines goes: it was deleted from the source)
         kept = [s for s in unit.get("matched") or [] if s not in defined and not s.startswith(("__sinit_", ".p__sinit_")) and
                 s in game.known and not TEXT[0] <= game.known[s] < TEXT[1]]  # (variables have a data address)
-        startup = overlay_initializers(game, obj) if target != "main" else set()
+        startup = overlay_initializers(game, obj, constants, shared) if target != "main" else set()
         if startup:
             print(f"{src}: {len(startup) // 2} overlay initializer(s) and table entries matched")
         unit["matched"] = sorted(set(kept) | set(funcs) | startup)
