@@ -20,9 +20,9 @@ glabel func_00396D58
     /* 296EF4 00396D74 20004230 */  andi       $v0, $v0, 0x20
     /* 296EF8 00396D78 0B004010 */  beqz       $v0, .L00396DA8
     /* 296EFC 00396D7C 0800918C */   lw        $s1, 0x8($a0)
-    /* 296F00 00396D80 3900103C */  lui        $s0, %hi(func_00396A38)
+    /* 296F00 00396D80 3900103C */  lui        $s0, %hi(SkyAddWorldLight)
     /* 296F04 00396D84 2D280000 */  daddu      $a1, $zero, $zero
-    /* 296F08 00396D88 386A1026 */  addiu      $s0, $s0, %lo(func_00396A38)
+    /* 296F08 00396D88 386A1026 */  addiu      $s0, $s0, %lo(SkyAddWorldLight)
     /* 296F0C 00396D8C 3A260E0C */  jal        _rpWorldForAllGlobalLights
     /* 296F10 00396D90 2D200002 */   daddu     $a0, $s0, $zero
     /* 296F14 00396D94 2D202002 */  daddu      $a0, $s1, $zero

@@ -339,8 +339,8 @@ glabel func_003C2ED8
     /* 2C34FC 003C337C 00000000 */  nop
   .L003C3380:
     /* 2C3500 003C3380 5400468E */  lw         $a2, 0x54($s2)
-    /* 2C3504 003C3384 3900043C */  lui        $a0, %hi(func_00393EF8)
-    /* 2C3508 003C3388 F83E8424 */  addiu      $a0, $a0, %lo(func_00393EF8)
+    /* 2C3504 003C3384 3900043C */  lui        $a0, %hi(SkyAddAtomicLight)
+    /* 2C3508 003C3388 F83E8424 */  addiu      $a0, $a0, %lo(SkyAddAtomicLight)
     /* 2C350C 003C338C 2D28A003 */  daddu      $a1, $sp, $zero
     /* 2C3510 003C3390 0C00C38C */  lw         $v1, 0xC($a2)
     /* 2C3514 003C3394 64009626 */  addiu      $s6, $s4, 0x64
@@ -406,7 +406,7 @@ glabel func_003C2ED8
     /* 2C35FC 003C347C 00000000 */  nop
     /* 2C3600 003C3480 04000245 */  bc1fl      .L003C3494
     /* 2C3604 003C3484 0000318E */   lw        $s1, 0x0($s1)
-    /* 2C3608 003C3488 BE4F0E0C */  jal        func_00393EF8
+    /* 2C3608 003C3488 BE4F0E0C */  jal        SkyAddAtomicLight
     /* 2C360C 003C348C 2D28A003 */   daddu     $a1, $sp, $zero
   .L003C3490:
     /* 2C3610 003C3490 0000318E */  lw         $s1, 0x0($s1)
