@@ -26,12 +26,12 @@ glabel func_0035C490
     /* 25C644 0035C4C4 1000BE7F */  sq         $fp, 0x10($sp)
     /* 25C648 0035C4C8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 25C64C 0035C4CC 0C00648E */  lw         $a0, 0xC($s3)
-    /* 25C650 0035C4D0 EA6A0D0C */  jal        func_0035ABA8
+    /* 25C650 0035C4D0 EA6A0D0C */  jal        SkyLog2__FUi
     /* 25C654 0035C4D4 FFFF8424 */   addiu     $a0, $a0, -0x1
     /* 25C658 0035C4D8 1000648E */  lw         $a0, 0x10($s3)
     /* 25C65C 0035C4DC 01004224 */  addiu      $v0, $v0, 0x1
     /* 25C660 0035C4E0 04B05000 */  sllv       $s6, $s0, $v0
-    /* 25C664 0035C4E4 EA6A0D0C */  jal        func_0035ABA8
+    /* 25C664 0035C4E4 EA6A0D0C */  jal        SkyLog2__FUi
     /* 25C668 0035C4E8 FFFF8424 */   addiu     $a0, $a0, -0x1
     /* 25C66C 0035C4EC 1400638E */  lw         $v1, 0x14($s3)
     /* 25C670 0035C4F0 01004224 */  addiu      $v0, $v0, 0x1
@@ -106,11 +106,11 @@ glabel func_0035C490
     /* 25C768 0035C5E8 00000000 */   nop
     /* 25C76C 0035C5EC 180000AE */  sw         $zero, 0x18($s0)
   .L0035C5F0:
-    /* 25C770 0035C5F0 EA6A0D0C */  jal        func_0035ABA8
+    /* 25C770 0035C5F0 EA6A0D0C */  jal        SkyLog2__FUi
     /* 25C774 0035C5F4 2D20C002 */   daddu     $a0, $s6, $zero
     /* 25C778 0035C5F8 0F004230 */  andi       $v0, $v0, 0xF
     /* 25C77C 0035C5FC 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 25C780 0035C600 EA6A0D0C */  jal        func_0035ABA8
+    /* 25C780 0035C600 EA6A0D0C */  jal        SkyLog2__FUi
     /* 25C784 0035C604 80960200 */   sll       $s2, $v0, 26
     /* 25C788 0035C608 05008012 */  beqz       $s4, .L0035C620
     /* 25C78C 0035C60C 801F0200 */   sll       $v1, $v0, 30
@@ -123,7 +123,7 @@ glabel func_0035C490
     /* 25C7A4 0035C624 25104202 */  or         $v0, $s2, $v0
   .L0035C628:
     /* 25C7A8 0035C628 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 25C7AC 0035C62C EA6A0D0C */  jal        func_0035ABA8
+    /* 25C7AC 0035C62C EA6A0D0C */  jal        SkyLog2__FUi
     /* 25C7B0 0035C630 080022AE */   sw        $v0, 0x8($s1)
     /* 25C7B4 0035C634 0F004230 */  andi       $v0, $v0, 0xF
     /* 25C7B8 0035C638 140020A6 */  sh         $zero, 0x14($s1)
