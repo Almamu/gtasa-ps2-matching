@@ -93,11 +93,3 @@ void _rwFrameInit(RwFrame *frame)
 
     _rwPluginRegistryInitObject(&frameTKList, frame);
 }
-
-RwFrame *RwFrameSetIdentity(RwFrame *frame)
-{
-    RwMatrixSetIdentityMacro(&frame->modelling);
-    RwFrameUpdateObjects(frame);
-
-    return frame;
-}

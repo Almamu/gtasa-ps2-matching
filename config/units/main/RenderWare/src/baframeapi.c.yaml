@@ -1,5 +1,6 @@
 src: src/RenderWare/src/baframeapi.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
 matched:
 - RwFrameAddChild
 - RwFrameAddChildNoUpdate
@@ -22,6 +23,7 @@ matched:
 - RwFrameRotate
 - RwFrameScale
 - RwFrameSetFreeListCreateParams
+- RwFrameSetIdentity
 - RwFrameTransform
 - RwFrameTranslate
 - RwFrameUpdateObjects
