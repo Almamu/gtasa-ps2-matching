@@ -2,5 +2,10 @@ src: src/RenderWare/src/pipe/p2/baim3d.c
 compiler: ee-gcc2.95.3-136
 flags: -O2 -fstrict-aliasing
 matched:
+- RwIm3DRenderIndexedPrimitive
 - RwIm3DRenderLine
+- RwIm3DRenderPrimitive
 - RwIm3DRenderTriangle
+constants:
+  RwIm3DRenderIndexedPrimitive+0x50: 0x0064F580
+  RwIm3DRenderPrimitive+0x70: 0x0064F5A0
