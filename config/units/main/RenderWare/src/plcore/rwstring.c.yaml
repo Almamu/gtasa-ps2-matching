@@ -3,5 +3,9 @@ compiler: ee-gcc2.95.3-136
 matched:
 - _rwStringClose
 - _rwStringDestroy
+- _rwStringOpen
 - _rwStringStreamGetSize
 - _rwStringStreamWrite
+constants:
+  StrLwr: 0x0033A970
+  StrUpr: 0x0033A928
