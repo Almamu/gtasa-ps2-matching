@@ -58786,8 +58786,8 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C38C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C390.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C394.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C398.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C39C.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/lastSeenRightsPluginId.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/lastSeenExtraData.sbss.s.o(.sbss);
         build/asm/main/data/sbss/geometryModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/lightModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/materialModule.sbss.s.o(.sbss);

@@ -64,15 +64,15 @@ extern void *func_0038C460(void *, RwInt32, RwInt32);
 extern void *func_0038C4C8(void *, RwInt32, RwInt32);
 
 /* Stream rights callbacks live in the clump, material and binary-world modules. */
-extern RwStream *func_00378FE8(RwStream *, RwInt32, void *, RwInt32, RwInt32);
+extern RwStream *_rpReadAtomicRights(RwStream *, RwInt32, void *, RwInt32, RwInt32);
 extern RwStream *func_00376DF8(RwStream *, RwInt32, void *, RwInt32, RwInt32);
 extern RwStream *func_00376EF8(RwStream *, RwInt32, void *, RwInt32, RwInt32);
 extern RwStream *_rpReadMaterialRights(RwStream *, RwInt32, void *, RwInt32, RwInt32);
-extern RwStream *func_00379058(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
+extern RwStream *_rpWriteAtomicRights(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
 extern RwStream *func_00376E68(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
 extern RwStream *func_00376F68(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
 extern RwStream *_rpWriteMaterialRights(RwStream *, RwInt32, const void *, RwInt32, RwInt32);
-extern RwInt32 func_003790C0(const void *, RwInt32, RwInt32);
+extern RwInt32 _rpSizeAtomicRights(const void *, RwInt32, RwInt32);
 extern RwInt32 func_00376ED0(const void *, RwInt32, RwInt32);
 extern RwInt32 func_00376FD0(const void *, RwInt32, RwInt32);
 extern RwInt32 _rpSizeMaterialRights(const void *, RwInt32, RwInt32);
@@ -504,8 +504,8 @@ RwBool _rpWorldObjRegisterExtensions(void)
                                                 sizeWorldSectorNative);
 
     status |= RpAtomicRegisterPlugin(0, rwID_RIGHTTORENDER, NULL, NULL, NULL);
-    status |= RpAtomicRegisterPluginStream(rwID_RIGHTTORENDER, func_00378FE8, func_00379058,
-                                           func_003790C0);
+    status |= RpAtomicRegisterPluginStream(rwID_RIGHTTORENDER, _rpReadAtomicRights, _rpWriteAtomicRights,
+                                           _rpSizeAtomicRights);
     status |= RpWorldRegisterPlugin(0, rwID_RIGHTTORENDER, NULL, NULL, NULL);
     status |=
         RpWorldRegisterPluginStream(rwID_RIGHTTORENDER, func_00376DF8, func_00376E68, func_00376ED0);
