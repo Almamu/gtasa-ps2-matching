@@ -3944,7 +3944,6 @@ _rpMaterialListFindMaterialIndex = 0x0037F238; // type:func
 func_0037F340 = 0x0037F340; // type:func
 func_0037F420 = 0x0037F420; // type:func
 func_0037F680 = 0x0037F680; // type:func
-func_0037F8F8 = 0x0037F8F8; // type:func
 _rpMeshGetNextSerialNumber = 0x0037F948; // type:func
 func_0037FC98 = 0x0037FC98; // type:func
 _rpMeshSize = 0x0037FD28; // type:func

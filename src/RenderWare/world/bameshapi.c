@@ -11,8 +11,8 @@ enum
     rpWORLDNATIVE = 0x01000000
 };
 
-/* RenderWare mesh module offset at 0x0066C3C0. */
-extern RwInt32 D_0066C3C0;
+/* RenderWare mesh module state at 0x0066C3C0. */
+extern RwModuleInfo D_0066C3C0;
 
 /* The mesh globals begin with a 16-bit mesh serial number. */
 typedef struct rpMeshGlobals
@@ -20,7 +20,7 @@ typedef struct rpMeshGlobals
     RwInt16 nextSerialNum;
 } rpMeshGlobals;
 
-#define RPMESHGLOBAL(var) (RWPLUGINOFFSET(rpMeshGlobals, RwEngineInstance, D_0066C3C0)->var)
+#define RPMESHGLOBAL(var) (RWPLUGINOFFSET(rpMeshGlobals, RwEngineInstance, D_0066C3C0.globalsOffset)->var)
 #define RpWorldGetFlags(world) ((world)->flags)
 
 typedef struct binMeshHeader binMeshHeader;
@@ -90,6 +90,18 @@ typedef struct RpBuildMesh
 
 /* The build-mesh free list is managed by the mesh module. */
 extern RwFreeList *D_00667B88;
+
+void *_rpMeshClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    D_0066C3C0.numInstances--;
+    if (D_0066C3C0.numInstances == 0 && D_00667B88)
+    {
+        RwFreeListDestroy(D_00667B88);
+        D_00667B88 = NULL;
+    }
+
+    return instance;
+}
 
 RwBool _rpBuildMeshDestroy(RpBuildMesh *mesh)
 {
