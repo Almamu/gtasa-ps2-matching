@@ -18,7 +18,7 @@ glabel func_0037A188
     /* 27A31C 0037A19C 1000BFFF */  sd         $ra, 0x10($sp)
     /* 27A320 0037A1A0 2D888000 */  daddu      $s1, $a0, $zero
     /* 27A324 0037A1A4 04000426 */  addiu      $a0, $s0, 0x4
-    /* 27A328 0037A1A8 E2ED0C0C */  jal        func_0033B788
+    /* 27A328 0037A1A8 E2ED0C0C */  jal        _rwFrameListFindFrame
     /* 27A32C 0037A1AC 0400258E */   lw        $a1, 0x4($s1)
     /* 27A330 0037A1B0 13004010 */  beqz       $v0, .L0037A200
     /* 27A334 0037A1B4 0300073C */   lui       $a3, (0x36003 >> 16)

@@ -83,22 +83,6 @@ rwFrameList *_rwFrameListInitialize(rwFrameList *frameList, RwFrame *frame)
     return frameList;
 }
 
-RwBool _rwFrameListFindFrame(const rwFrameList *frameList, const RwFrame *frame, RwInt32 *npIndex)
-{
-    RwInt32 i;
-
-    for (i = 0; i < frameList->numFrames; i++)
-    {
-        if (frameList->frames[i] == frame)
-        {
-            *npIndex = i;
-            return TRUE;
-        }
-    }
-
-    return FALSE;
-}
-
 static RwUInt32 FrameListStreamGetSizeActual(const rwFrameList *frameList)
 {
     RwUInt32 size;

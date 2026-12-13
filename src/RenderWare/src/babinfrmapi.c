@@ -30,6 +30,29 @@ RwInt32 RwFrameSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlway
     return plug;
 }
 
+RwBool _rwFrameListFindFrame(const rwFrameList *frameList, const RwFrame *frame, RwInt32 *npIndex)
+{
+    RwInt32 i = 0;
+    RwFrame **current;
+
+    if (i < frameList->numFrames)
+    {
+        current = frameList->frames;
+        do
+        {
+            if (*current == frame)
+            {
+                *npIndex = i;
+                return TRUE;
+            }
+            ++i;
+            ++current;
+        } while (i < frameList->numFrames);
+    }
+
+    return FALSE;
+}
+
 rwFrameList *_rwFrameListDeinitialize(rwFrameList *frameList)
 {
     if (frameList->numFrames)
@@ -39,4 +62,3 @@ rwFrameList *_rwFrameListDeinitialize(rwFrameList *frameList)
 
     return frameList;
 }
-

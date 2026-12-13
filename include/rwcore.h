@@ -585,6 +585,7 @@ extern "C" {
 extern RwChar *RwImageSetPath(const RwChar *path);
 extern void RxPipelineDestroy(RxPipeline *pipeline);
 extern rwFrameList *_rwFrameListStreamRead(RwStream *stream, rwFrameList *frameList);
+extern RwBool _rwFrameListFindFrame(const rwFrameList *frameList, const RwFrame *frame, RwInt32 *index);
 extern rwFrameList *_rwFrameListDeinitialize(rwFrameList *frameList);
 /* rasters, images, textures */
 extern RwRaster *RwRasterCreate(RwInt32 width, RwInt32 height, RwInt32 depth, RwInt32 flags);
