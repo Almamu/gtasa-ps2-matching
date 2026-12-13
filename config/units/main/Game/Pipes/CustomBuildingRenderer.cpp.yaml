@@ -12,4 +12,5 @@ matched:
 - IsCBPCPipelineAttached__23CCustomBuildingRendererFP8RpAtomic
 - PluginAttach__23CCustomBuildingRendererFv
 - UpdateBuildingAmbientColours__Fv
+- UpdateDayNightBalanceParam__23CCustomBuildingRendererFv
 - Update__23CCustomBuildingRendererFv
