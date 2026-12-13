@@ -21,11 +21,13 @@ matched:
 - NightVision__12CPostEffectsF6RwRGBA
 - RenderPostWorldFilter__Fv
 - RenderPreWorldFilter__Fv
+- RestorePostEffectRenderState__Fv
 - ScriptDarknessFilterSwitch__12CPostEffectsFbi
 - ScriptHeatHazeFXSwitch__12CPostEffectsFb
 - ScriptInfraredVisionSwitch__12CPostEffectsFb
 - ScriptNightVisionSwitch__12CPostEffectsFb
 - ScriptResetForEffects__12CPostEffectsFv
+- SetFilterMainColour__12CPostEffectsFP8RwRaster6RwRGBA
 - Update__12CPostEffectsFv
 constants:
   fDayNightBalanceParamOld: 0x0066C890
