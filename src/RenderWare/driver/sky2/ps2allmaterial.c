@@ -6,7 +6,9 @@ typedef struct SkyMaterialPipeData
 {
     RwUInt32 reserved[2];
     void *sourceObject;
-    RwUInt32 reservedC[7];
+    RwUInt32 reservedC[2];
+    RwUInt32 instanceFlags;
+    RwUInt32 reserved18[4];
     RwUInt8 vifFlags;
     RwUInt8 primitiveGroupSize;
     RwBool8 modulateMaterialColour;
@@ -36,6 +38,10 @@ typedef struct SkyMaterialNodeData
     RwUInt32 vuDataSize;
     const SkyVifProgram *vifPrograms;
     RwUInt32 numVifPrograms;
+    RwUInt32 reserved20[(0xC0 - 0x20) / sizeof(RwUInt32)];
+    RwInt32 stripVerticesPerBatch;
+    RwUInt32 reservedC4[(0x1F8 - 0xC4) / sizeof(RwUInt32)];
+    RwInt32 listVerticesPerBatch;
 } SkyMaterialNodeData;
 
 extern RxNodeDefinition D_006013C0;
@@ -213,6 +219,13 @@ RwBool SkyIm3DMaterialPostMesh(SkyMaterialPipeData *data)
     return TRUE;
 }
 
+/* The Im3D material setup also initializes this field at 0x0039443C. Name inferred. */
+void SkySetIm3DInstanceFlags(SkyMaterialPipeData *data)
+{
+    enum { SKY_IM3D_DEFAULT_INSTANCE_FLAGS = 0x7FFF8 };
+    data->instanceFlags = SKY_IM3D_DEFAULT_INSTANCE_FLAGS;
+}
+
 /* The PS2AllMat.csl node stores this body in its definition at 0x006013C0. Name inferred. */
 RwBool SkyMaterialNodeBody(RxPipelineNode *node, const RxPipelineNodeParam *params)
 {
@@ -234,6 +247,7 @@ enum
     SKY_MATERIAL_TRIANGLE_BATCHES = 0x03,
     SKY_MATERIAL_LINE_BATCHES = 0x0C,
     SKY_MATERIAL_POINT_BATCHES = 0x10,
+    SKY_MATERIAL_STRIP_BATCHES = 0x09,
     SKY_MATERIAL_DEFAULT_VERTICES = 0x114,
     SKY_MATERIAL_DEFAULT_BATCHES = 4
 };
@@ -363,4 +377,13 @@ RxPipelineNode *func_003959C0(RxPipelineNode *node, RwInt32 batchCount, RwInt32 
     data->batchCount = batchCount;
     data->listVertexCount = verticesPerBatch * batchCount;
     return node;
+}
+
+/* Name inferred from the strip and list batch sizes used during instancing (0x003939D4 and 0x003950B4). */
+RwInt32 SkyMaterialGetVerticesPerBatch(const RxPipelineNode *node, RwUInt32 flags)
+{
+    const SkyMaterialNodeData *data = node->privateData;
+    if ((flags & SKY_MATERIAL_STRIP_BATCHES) == 0)
+        return data->listVerticesPerBatch;
+    return data->stripVerticesPerBatch;
 }

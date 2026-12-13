@@ -8,9 +8,11 @@ matched:
 - SkyAddWorldLight
 - SkyIm3DMaterialInstance
 - SkyIm3DMaterialPostMesh
+- SkyMaterialGetVerticesPerBatch
 - SkyMaterialInstance
 - SkyMaterialNodeBody
 - SkySetAtomicColourModulation
+- SkySetIm3DInstanceFlags
 - SkySetSectorColourModulation
 - SkySetSectorViewMatrix
 - func_00395758
