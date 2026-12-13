@@ -26,6 +26,12 @@ RwTexture *CCustomCarPlateMgr::pPlatebackTexTab[CARPLATEMGR_PLATEDESIGN_NUM];
 RwTexture *CCustomCarPlateMgr::pCharsetTex;
 
 
+// The four 16-entry PS2 palettes begin at 0x00851580. Storage names are inferred.
+static uint16 aCharsetPalette[16];
+static uint16 aSfPalette[16];
+static uint16 aVegasPalette[16];
+static uint16 aLaPalette[16];
+
 bool8 CCustomCarPlateMgr::Initialise()
 {
     int32 particleTxdId = CTxdStore::FindTxdSlot("vehicle");
@@ -58,11 +64,65 @@ bool8 CCustomCarPlateMgr::Initialise()
 
     CTxdStore::PopCurrentTxd();
 
+    RwUInt32 palette[CARPLATEMGR_PLATEDESIGN_NUM][16] = {};
+    if (!LoadPlatecharsetDat("NUMPLATE.DAT", (uint8 *)palette, CARPLATEMGR_PLATEDESIGN_NUM, 16))
+        return FALSE;
+
+    pPalette1555Tab[CARPLATE_DESIGN_SF] = aSfPalette;
+    pPalette1555Tab[CARPLATE_DESIGN_VEGAS] = aVegasPalette;
+    pPalette1555Tab[CARPLATE_DESIGN_LA] = aLaPalette;
+
+    for (int32 design = 0; design < CARPLATEMGR_PLATEDESIGN_NUM; design++)
+    {
+        RwUInt32 *source = palette[design];
+        uint16 *dest = pPalette1555Tab[design];
+        for (int32 color = 0; color < 16; color++)
+        {
+            RwUInt32 src = source[color];
+            uint16 packed;
+            // TODO(#1168) Replace the EE ppac5 color conversion with an intrinsic.
+            asm volatile
+            {
+                ppac5 t0, src
+                andi packed, t0, 0xffff
+            }
+            dest[color] = packed;
+        }
+    }
+
     RwRaster *pCharsetRaster = RwTextureGetRaster(pCharsetTex);
-
+    RwInt32 format = RwRasterGetFormat(pCharsetRaster) & rwRASTERFORMATPIXELFORMATMASK;
     pLockedCharsetRaster = RwRasterLock(pCharsetRaster, 0, rwRASTERLOCKREAD);
+    if (!pLockedCharsetRaster)
+        return FALSE;
 
-    return pLockedCharsetRaster != NULL;
+    RwUInt8 *charsetPalette = RwRasterLockPalette(pCharsetRaster, rwRASTERLOCKREAD);
+    if (!charsetPalette)
+        return FALSE;
+
+    if (format == rwRASTERFORMAT8888)
+    {
+        for (int32 color = 0; color < 16; color++)
+        {
+            RwUInt32 src = ((RwUInt32 *)charsetPalette)[color];
+            uint16 packed;
+            // TODO(#1168) Replace the EE ppac5 color conversion with an intrinsic.
+            asm volatile
+            {
+                ppac5 t0, src
+                andi packed, t0, 0xffff
+            }
+            aCharsetPalette[color] = packed;
+        }
+    }
+    else if (format == rwRASTERFORMAT1555)
+    {
+        for (int32 color = 0; color < 16; color++)
+            aCharsetPalette[color] = ((uint16 *)charsetPalette)[color];
+    }
+
+    RwRasterUnlockPalette(pCharsetRaster);
+    return TRUE;
 }
 
 // a plate's text: two letters and two digits (its first 4 characters), then groups of a space, a digit and two letters
