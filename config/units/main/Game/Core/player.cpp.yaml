@@ -12,6 +12,7 @@ matched:
 - FindClosestCarSectorList__11CPlayerInfoFR8CPtrListP4CPedffffPfPP8CVehicle
 - FindObjectToSteal__11CPlayerInfoFP4CPed
 - FindPlayerCentreOfWorldForMap__Fi
+- FindPlayerCentreOfWorld_NoSniperShift__Fi
 - FindPlayerCentreOfWorld__Fi
 - FindPlayerCoors__Fi
 - FindPlayerEntity__Fi
