@@ -7,6 +7,7 @@ matched:
 - ClumpCallBack
 - RpAtomicDestroy
 - RpAtomicGetPluginOffset
+- RpAtomicInstance
 - RpAtomicRegisterPlugin
 - RpAtomicRegisterPluginStream
 - RpAtomicSetFrame
@@ -31,6 +32,7 @@ matched:
 - RpClumpRemoveAtomic
 - RpClumpRemoveCamera
 - RpClumpRemoveLight
+- RpClumpRender
 - RpClumpSetCallBack
 - RpClumpSetFreeListCreateParams
 - RpClumpSetStreamAlwaysCallBack

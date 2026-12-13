@@ -4026,6 +4026,7 @@ func_00390330 = 0x00390330; // type:func
 func_00390600 = 0x00390600; // type:func
 func_003909C0 = 0x003909C0; // type:func
 func_00390C98 = 0x00390C98; // type:func
+func_00390DF0 = 0x00390DF0; // type:func
 func_00390F58 = 0x00390F58; // type:func
 func_003910D8 = 0x003910D8; // type:func
 RxNodeDefinitionGetPS2Atomic = 0x00391908; // type:func

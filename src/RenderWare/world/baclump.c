@@ -912,35 +912,6 @@ RpClump *RpClumpCreateSpace(const RwV3d *position, RwReal radius)
     return clump;
 }
 
-RpClump *RpClumpRender(RpClump *clump)
-{
-    RpClump *result = clump;
-    RwLLLink *cur;
-    RwLLLink *end;
-
-    cur = rwLinkListGetFirstLLLink(&clump->atomicList);
-    end = rwLinkListGetTerminator(&clump->atomicList);
-
-    while (cur != end)
-    {
-        RpAtomic *atomic = rwLLLinkGetData(cur, RpAtomic, inClumpLink);
-
-        if (RpAtomicGetFlags(atomic) & rpATOMICRENDER)
-        {
-            RwFrameGetLTM(RpAtomicGetFrame(atomic));
-
-            if (!RpAtomicRender(atomic))
-            {
-                result = NULL;
-            }
-        }
-
-        cur = rwLLLinkGetNext(cur);
-    }
-
-    return result;
-}
-
 RpAtomic *RpAtomicCreate(void)
 {
     RpAtomic *atomic;
@@ -1540,28 +1511,4 @@ RpClumpChunkInfo *_rpClumpChunkInfoRead(RwStream *stream, RpClumpChunkInfo *clum
     *bytesRead = size + rwCHUNKHEADERSIZE;
 
     return clumpChunkInfo;
-}
-
-RwBool RpAtomicInstance(RpAtomic *atomic)
-{
-    RpGeometry *geometry = atomic->geometry;
-
-    if (geometry->numMorphTargets != 1)
-    {
-        return FALSE;
-    }
-
-    if (!(geometry->flags & rpGEOMETRYNATIVE))
-    {
-        if (geometry->repEntry)
-        {
-            RwResourcesFreeResEntry(geometry->repEntry);
-        }
-
-        geometry->flags |= rpGEOMETRYNATIVEINSTANCE;
-        RpAtomicRender(atomic);
-        geometry->flags = (geometry->flags & ~rpGEOMETRYNATIVEINSTANCE) | rpGEOMETRYNATIVE;
-    }
-
-    return TRUE;
 }
