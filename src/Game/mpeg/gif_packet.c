@@ -89,3 +89,39 @@ void sceGifPkEnd(GifPacket *packet, unsigned int option1, unsigned int option2, 
     cursor[0] = 0;
     packet->current = cursor + 3;
 }
+
+void sceGifPkRef(GifPacket *packet, GifQuadword *reference, unsigned int count,
+                 unsigned int option1, unsigned int option2, unsigned int flags)
+{
+    unsigned int *cursor;
+    sceGifPkTerminate(packet);
+    cursor = packet->current;
+    count |= 0x30000000;
+    *cursor++ = flags | count;
+    cursor[0] = (unsigned int)reference & 0x9FFFFFFF;
+    cursor[1] = option1;
+    cursor[2] = option2;
+    packet->current = cursor + 3;
+}
+
+void sceGifPkCloseGifTag(GifPacket *packet)
+{
+    unsigned long *tag = packet->gifTag;
+    unsigned long tagWord = *tag;
+    unsigned int words = (unsigned long *)packet->current - tag - 2;
+    unsigned int format = (unsigned int)(tagWord >> 58) & 3;
+    unsigned int loops;
+    unsigned int registers;
+
+    loops = format == 1 ? words : words >> 1;
+    if (format != 2)
+    {
+        registers = tagWord >> 60;
+        if (!registers)
+            registers = 16;
+        loops = (loops + registers - 1) / registers;
+    }
+    packet->gifTag = 0;
+    *tag = tagWord + loops;
+    packet->current = padGifPacket(packet->current);
+}
