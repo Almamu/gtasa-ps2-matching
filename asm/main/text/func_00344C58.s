@@ -160,13 +160,13 @@ glabel TextureDefaultNormalRead
     /* 245000 00344E80 06004012 */  beqz       $s2, .L00344E9C
     /* 245004 00344E84 6600053C */   lui       $a1, %hi(D_00667998)
     /* 245008 00344E88 2D284002 */  daddu      $a1, $s2, $zero
-    /* 24500C 00344E8C BC180D0C */  jal        func_003462F0
+    /* 24500C 00344E8C BC180D0C */  jal        RwTextureSetMaskName
     /* 245010 00344E90 2D200002 */   daddu     $a0, $s0, $zero
     /* 245014 00344E94 05000010 */  b          .L00344EAC
     /* 245018 00344E98 2D100002 */   daddu     $v0, $s0, $zero
   .L00344E9C:
     /* 24501C 00344E9C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 245020 00344EA0 BC180D0C */  jal        func_003462F0
+    /* 245020 00344EA0 BC180D0C */  jal        RwTextureSetMaskName
     /* 245024 00344EA4 9879A524 */   addiu     $a1, $a1, %lo(D_00667998)
     /* 245028 00344EA8 2D100002 */  daddu      $v0, $s0, $zero
   .L00344EAC:
