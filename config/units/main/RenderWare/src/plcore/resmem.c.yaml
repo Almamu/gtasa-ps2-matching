@@ -1,6 +1,8 @@
 src: src/RenderWare/src/plcore/resmem.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
 matched:
+- _rwResHeapAlloc
 - _rwResHeapCalloc
 - _rwResHeapClose
 - _rwResHeapFree

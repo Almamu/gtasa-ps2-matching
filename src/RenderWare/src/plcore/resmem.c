@@ -46,7 +46,7 @@ struct rwResHeapBlockHeader
  * matches). Android's `!` is no evidence against it: Android's r15c
  * gives libGTASA's code and rows (482:9, 503:9) for all three spellings, so its decompiler picked one (zsrv's triage
  * on #821). */
-static void splitBlock(rwResHeapBlockHeader *block, RwUInt32 size)
+static inline void splitBlock(rwResHeapBlockHeader *block, RwUInt32 size)
 {
     rwResHeapBlockHeader *newBlock = (rwResHeapBlockHeader *)((RwUInt8 *)block + size + sizeof(rwResHeapBlockHeader));
 
@@ -92,11 +92,12 @@ RwBool _rwResHeapInit(void *resHeap, RwUInt32 size)
     firstBlock = (rwResHeapBlockHeader *)start;
     firstBlock->next = NULL;
     firstBlock->prev = NULL;
-    heapInfo->firstFreeBlock = firstBlock;
     firstBlock->size = blockSize;
     firstBlock->heap = heapInfo;
     firstBlock->flags = (rwResHeapBlockFlags)0;
+
     heapInfo->firstBlock = firstBlock;
+    heapInfo->firstFreeBlock = firstBlock;
 
     return TRUE;
 }
