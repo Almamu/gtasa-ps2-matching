@@ -64,6 +64,7 @@ matched:
 - PossiblyStreamCarOutAfterCreation__10CStreamingFi
 - ProcessEntitiesInSectorList__10CStreamingFR8CPtrListUi
 - ProcessEntitiesInSectorList__10CStreamingFR8CPtrListfffffffUi
+- ProcessLoadingChannel__10CStreamingFi
 - PurgeRequestList__10CStreamingFv
 - ReInit__10CStreamingFv
 - ReclassifyLoadedCars__10CStreamingFv
