@@ -4109,6 +4109,7 @@ func_0039AC48 = 0x0039AC48; // type:func
 func_0039AEB8 = 0x0039AEB8; // type:func
 _rpMatFXSetupMaterialRenderState = 0x0039AFC8; // type:func
 _rpMatFXSetupEnvMapAlpha = 0x0039B060; // type:func
+RpMatFXGetPS2Pipeline__FUi = 0x0039B0C0; // type:func
 _rpMatFXPipelineAtomicSetup = 0x0039B2A0; // type:func
 _rpMatFXPipelineWorldSectorSetup = 0x0039B2F8; // type:func
 _rpMatFXSetupBumpMapTexture = 0x0039B350; // type:func

@@ -207,3 +207,20 @@ extern "C" void _rpMatFXSetupMaterialRenderState(RpMaterial *material)
         break;
     }
 }
+
+/* The Sky pipeline slots are one-based (0x0039B0C4). The lookup table is at 0x00601608. */
+static const RwUInt32 matFXPipelineIds[] =
+{
+    MATFX_ATOMIC_PIPELINE,
+    MATFX_ATOMIC_UV2_PIPELINE,
+    MATFX_WORLD_SECTOR_PIPELINE,
+    MATFX_WORLD_SECTOR_UV2_PIPELINE,
+    0x1100B,
+    0x1100C
+};
+
+// Name inferred from the MatFX pipeline ID lookup at 0x0039B0C0.
+RxPipeline *RpMatFXGetPS2Pipeline(RwUInt32 pipeline)
+{
+    return GetPS2Pipeline(matFXPipelineIds[pipeline - 1]);
+}
