@@ -1,0 +1,8 @@
+src: src/RenderWare/src/pipe/p2/p2renderstate.c
+compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
+matched:
+- RxRenderStateVectorLoadDriverState
+- RxRenderStateVectorSetDefaultRenderStateVector
+constants:
+  RxRenderStateVectorSetDefaultRenderStateVector+0x98: 0x00667B28
