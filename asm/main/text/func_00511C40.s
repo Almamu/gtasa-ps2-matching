@@ -23,7 +23,7 @@ glabel func_00511C40
     /* 411DE8 00511C68 3000B37F */  sq         $s3, 0x30($sp)
     /* 411DEC 00511C6C 2000B27F */  sq         $s2, 0x20($sp)
     /* 411DF0 00511C70 1000B17F */  sq         $s1, 0x10($sp)
-    /* 411DF4 00511C74 4449140C */  jal        func_00512510
+    /* 411DF4 00511C74 4449140C */  jal        BuildGalleryDisplayPacket__FP19GallerySpritePacketi
     /* 411DF8 00511C78 0000B07F */   sq        $s0, 0x0($sp)
     /* 411DFC 00511C7C 8300013C */  lui        $at, %hi(D_008299B8)
     /* 411E00 00511C80 80FF043C */  lui        $a0, (0xFF800FFF >> 16)
