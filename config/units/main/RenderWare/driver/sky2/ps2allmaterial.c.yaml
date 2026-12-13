@@ -1,4 +1,11 @@
 src: src/RenderWare/driver/sky2/ps2allmaterial.c
 compiler: ee-gcc2.95.3-136
 matched:
+- GetSkyMaterialVifPrograms
 - SkyMaterialInstance
+- func_00395758
+- func_00395AE0
+- func_00395B10
+- func_00395B90
+constants:
+  func_00395B90+0x24: 0x0064FD70
