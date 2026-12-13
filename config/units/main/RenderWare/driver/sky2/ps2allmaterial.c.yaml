@@ -5,9 +5,13 @@ matched:
 - SkyAddAtomicLight
 - SkyAddAtomicLightOnce
 - SkyAddWorldLight
+- SkyIm3DMaterialInstance
+- SkyIm3DMaterialPostMesh
 - SkyMaterialInstance
+- SkyMaterialNodeBody
 - SkySetAtomicColourModulation
 - SkySetSectorColourModulation
+- SkySetSectorViewMatrix
 - func_00395758
 - func_00395AE0
 - func_00395B10

@@ -199,3 +199,29 @@ void SkySetSectorColourModulation(SkyMaterialPipeData *data)
     const RpWorld *world = (const RpWorld *)RWSRCGLOBAL(curWorld);
     data->modulateMaterialColour = (world->flags & rpWORLDMODULATEMATERIALCOLOR) != 0;
 }
+
+extern RwBool func_00394970(SkyMaterialPipeData *data);
+
+/* The immediate-mode material pipeline at 0x00604B68 installs these two callbacks. Names inferred. */
+RwBool SkyIm3DMaterialInstance(SkyMaterialPipeData *data)
+{
+    return func_00394970(data);
+}
+
+RwBool SkyIm3DMaterialPostMesh(SkyMaterialPipeData *data)
+{
+    return TRUE;
+}
+
+/* The PS2AllMat.csl node stores this body in its definition at 0x006013C0. Name inferred. */
+RwBool SkyMaterialNodeBody(RxPipelineNode *node, const RxPipelineNodeParam *params)
+{
+    return FALSE;
+}
+
+/* World-sector vertices already use world coordinates (0x00396B90). Name inferred. */
+void SkySetSectorViewMatrix(RwMatrix **viewMatrix)
+{
+    RwCamera *camera = (RwCamera *)RWSRCGLOBAL(curCamera);
+    *viewMatrix = &camera->viewMatrix;
+}
