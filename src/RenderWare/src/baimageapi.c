@@ -13,7 +13,12 @@ enum
     rwLIBRARYCURRENTVERSION = 0x36003,
     rwLIBRARYBUILD = 0xFFFF,
     rwIMAGEALLOCATED = 1,
-    rwMEMHINTDUR_EVENT = 0x30000
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwIMAGEPATHINITIALSIZE = 256,
+    rwIMAGESCRATCHINITIALSIZE = 256,
+    rwID_IMAGEMODULE = 0x406,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwMEMHINTFLAG_RESIZABLE = 0x1000000
 };
 
 typedef struct _rwImage
@@ -30,6 +35,10 @@ extern RwInt32 _rwImageFreeListBlockSize;
 extern RwInt32 _rwImageFreeListPreallocBlocks;
 extern RwInt32 _rwImageFormatFreeListBlockSize;
 extern RwInt32 _rwImageFormatFreeListPreallocBlocks;
+extern RwFreeList _rwImageFreeList;
+extern RwFreeList _rwImageFormatFreeList;
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment,
+                               RwInt32 preallocatedBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwImage *RwImageFreePixels(RwImage *image);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
@@ -269,4 +278,105 @@ RwImage *RwImageCopy(RwImage *destImage, const RwImage *sourceImage)
     destImage->flags |= sourceImage->flags & rwIMAGEGAMMACORRECTED;
 
     return destImage;
+}
+
+/* The retail image module uses the image block size for its format free list. */
+void *_rwImageOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    imageModule.globalsOffset = offset;
+
+    RWIMAGEGLOBAL(imageFreeList) = func_00335D38(
+        imageTKList.sizeOfStruct, _rwImageFreeListBlockSize, sizeof(RwUInt32), _rwImageFreeListPreallocBlocks,
+        &_rwImageFreeList, rwID_IMAGE | rwMEMHINTDUR_GLOBAL);
+    if (!RWIMAGEGLOBAL(imageFreeList))
+    {
+        return NULL;
+    }
+
+    RWIMAGEGLOBAL(imageFormatFreeList) = func_00335D38(
+        sizeof(rwImageFormat), _rwImageFreeListBlockSize, sizeof(RwUInt32), _rwImageFormatFreeListPreallocBlocks,
+        &_rwImageFormatFreeList, rwID_IMAGEMODULE | rwMEMHINTDUR_GLOBAL);
+    if (!RWIMAGEGLOBAL(imageFormatFreeList))
+    {
+        RwFreeListDestroy(RWIMAGEGLOBAL(imageFreeList));
+        RWIMAGEGLOBAL(imageFreeList) = NULL;
+        return NULL;
+    }
+
+    RWIMAGEGLOBAL(imagePathSize) = rwIMAGEPATHINITIALSIZE;
+    RWIMAGEGLOBAL(imagePath) = (RwChar *)RwMalloc(RWIMAGEGLOBAL(imagePathSize),
+                                                  rwID_IMAGEMODULE | rwMEMHINTDUR_GLOBAL | rwMEMHINTFLAG_RESIZABLE);
+    if (!RWIMAGEGLOBAL(imagePath))
+    {
+        RwFreeListDestroy(RWIMAGEGLOBAL(imageFormatFreeList));
+        RWIMAGEGLOBAL(imageFormatFreeList) = NULL;
+        RwFreeListDestroy(RWIMAGEGLOBAL(imageFreeList));
+        RWIMAGEGLOBAL(imageFreeList) = NULL;
+        return NULL;
+    }
+
+    RWIMAGEGLOBAL(imagePath)[0] = '\0';
+
+    imageModule.numInstances++;
+
+    RwImageSetGamma((RwReal)1);
+
+    RWIMAGEGLOBAL(imageFormats) = NULL;
+
+    RWIMAGEGLOBAL(scratchMemSize) = rwIMAGESCRATCHINITIALSIZE;
+    RWIMAGEGLOBAL(scratchMem) = (RwUInt8 *)RwMalloc(RWIMAGEGLOBAL(scratchMemSize),
+                                                    rwID_IMAGE | rwMEMHINTDUR_GLOBAL | rwMEMHINTFLAG_RESIZABLE);
+    if (!RWIMAGEGLOBAL(scratchMem))
+    {
+        RwFree(RWIMAGEGLOBAL(imagePath));
+        RWIMAGEGLOBAL(imagePath) = NULL;
+        RWIMAGEGLOBAL(imagePathSize) = 0;
+        RwFreeListDestroy(RWIMAGEGLOBAL(imageFormatFreeList));
+        RWIMAGEGLOBAL(imageFormatFreeList) = NULL;
+        RwFreeListDestroy(RWIMAGEGLOBAL(imageFreeList));
+        RWIMAGEGLOBAL(imageFreeList) = NULL;
+        return NULL;
+    }
+
+    return instance;
+}
+void *_rwImageClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    if (RWIMAGEGLOBAL(scratchMem))
+    {
+        RwFree(RWIMAGEGLOBAL(scratchMem));
+        RWIMAGEGLOBAL(scratchMem) = NULL;
+        RWIMAGEGLOBAL(scratchMemSize) = 0;
+    }
+
+    if (RWIMAGEGLOBAL(imagePath))
+    {
+        RwFree(RWIMAGEGLOBAL(imagePath));
+        RWIMAGEGLOBAL(imagePath) = NULL;
+        RWIMAGEGLOBAL(imagePathSize) = 0;
+    }
+
+    while (RWIMAGEGLOBAL(imageFormats))
+    {
+        rwImageFormat *formatToDestroy = RWIMAGEGLOBAL(imageFormats);
+
+        RWIMAGEGLOBAL(imageFormats) = formatToDestroy->nextFormat;
+        RWSRCGLOBAL(memoryFree)(RWIMAGEGLOBAL(imageFormatFreeList), formatToDestroy);
+    }
+
+    if (RWIMAGEGLOBAL(imageFormatFreeList))
+    {
+        RwFreeListDestroy(RWIMAGEGLOBAL(imageFormatFreeList));
+        RWIMAGEGLOBAL(imageFormatFreeList) = NULL;
+    }
+
+    if (RWIMAGEGLOBAL(imageFreeList))
+    {
+        RwFreeListDestroy(RWIMAGEGLOBAL(imageFreeList));
+        RWIMAGEGLOBAL(imageFreeList) = NULL;
+    }
+
+    imageModule.numInstances--;
+
+    return instance;
 }
