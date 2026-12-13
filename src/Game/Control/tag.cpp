@@ -300,34 +300,19 @@ extern RwUInt128 D_00601030;
 extern RwUInt128 D_00601040;
 
 
-// A DMA quadword from its two halves
-union PS2Quadword
-{
-    RwUInt128 qword;
-    RwUInt64 dword[2];
-};
-
-static inline RwUInt128 MakeQuadword(RwUInt64 hi, RwUInt64 lo)
-{
-    PS2Quadword q;
-    q.dword[0] = lo;
-    q.dword[1] = hi;
-    return q.qword;
-}
-
 #define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
 
 // The tag material pipeline's bridge callback (0x4C1DE0, named in the definition at 0x626280): the tag is drawn
 // opaque, with the GS alpha test rejecting the texels below a reference worked out from the atomic's alpha, so a
 // tag appears as it's sprayed. The rest is RenderWare's default bridge. Name invented.
-// Doesn't match yet (#964): the original packs each DMA quadword from its two halves in registers with pcpyld
-// (RenderWare's MAKE128, an asm), which Metrowerks can't express in C/C++: it has no 128-bit shift or bitwise operator
-// ("illegal data size") and no pcpyld intrinsic, and this union goes through a stack temporary instead
+// Doesn't match yet: the original's code is what Metrowerks gives a function holding an `asm volatile` (no constant
+// folding of the VIF counts, every global reloaded, constants materialised where they're used) but with the zero
+// extensions after its byte loads still eliminated, which a volatile MAKE128 prevents (lbu then andi 0xff): its
+// volatile asm is the SDK's DI()/EI(), which these intrinsics don't reproduce
 RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
 {
     RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
-    long savedTest;
-    RwUInt64 tmp, tmp1;
+    RwUInt32 savedTest;
 
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDZERO);
@@ -335,8 +320,9 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
     RwUInt32 alpha = CTagManager::GetAlpha(pAtomic);
     // TEST_1: alpha test on (ATE), passing texels at or above (ATST GEQUAL) the reference (AREF), which falls from
     // 127 to 7 as the tag's alpha rises
+    RwUInt32 ref = (255 - (RwUInt32)(240.0f * alpha / 255.0f)) / 2;
     RwUInt32 test = 0xD;
-    test |= ((255 - (RwUInt32)(240.0f * alpha / 255.0f)) / 2) << 4;
+    test |= ref << 4;
     SetSkyRenderState(3, (void *)test);
 
     // asynchronous texture upload
@@ -345,11 +331,13 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
 
     // synchronous texture upload
     RwTexture *pTexture = pData->texture;
-    RwRaster *pRaster = pTexture ? pTexture->raster : NULL;
+    RwRaster *pRaster = NULL;
+    if (pTexture)
+        pRaster = pTexture->raster;
     skyAlphaTex = FALSE;
     if (pRaster)
     {
-        RwUInt32 format = pRaster->cFormat & (rwRASTERFORMATMASK >> 8);
+        RwUInt32 format = pRaster->cFormat & (rwRASTERFORMATPIXELFORMATMASK >> 8);
         skyAlphaTex |= (format == (rwRASTERFORMAT1555 >> 8)) | (format == (rwRASTERFORMAT8888 >> 8));
     }
     if (pRaster != D_0066C310)
@@ -378,18 +366,26 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
         skyTest_1 &= ~1;
 
     // start the VIF uploads
-    RwUInt32 numInitialQW = 15;
-    RwUInt32 numExtraQW = 1;
-    func_0034E968(0, numInitialQW + 2 + numExtraQW);
-    if (numInitialQW)
     {
-        tmp = (1 << 28) | (RwUInt64)numInitialQW;
-        ADD_TO_PKT(MakeQuadword(0, tmp));
+        RwUInt32 numInitialQW = 15;
+        RwUInt32 numExtraQW = 1;
+        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        if (numInitialQW)
+        {
+            RwUInt128 ltmp;
+            RwUInt64 tmp = (1 << 28) | (RwUInt64)numInitialQW;
+            MAKE128(ltmp, 0L, tmp);
+            ADD_TO_PKT(ltmp);
+        }
     }
 
     // the GIF tag
-    tmp = ((RwUInt64)0x6C0103FA << 32) | 0x01000404;
-    ADD_TO_PKT(MakeQuadword(tmp, 0));
+    {
+        RwUInt128 ltmp;
+        RwUInt64 tmp = ((RwUInt64)0x6C0103FA << 32) | 0x01000404;
+        MAKE128(ltmp, tmp, 0L);
+        ADD_TO_PKT(ltmp);
+    }
     D_0066C318 = pData->matCol.alpha != 255;
     if (D_0066C318 | skyAlphaTex)
         skyPrim_State |= 0x40;
@@ -397,16 +393,20 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
         skyPrim_State &= ~0x40;
     {
         RwInt32 prim = skyPrim_State | pData->primType;
-        tmp = ((RwUInt64 *)&D_00600F90)[0];
-        tmp1 = ((RwUInt64 *)&D_00600F90)[1];
-        tmp = (tmp & ~((RwUInt64)0x7FF << 47)) | ((RwUInt64)(prim & 0x7FF) << 47);
-        D_00600F90 = MakeQuadword(tmp1, tmp);
+        RwUInt64 tmp = ((RwUInt64 *)&D_00600F90)[0];
+        RwUInt64 tmp1 = ((RwUInt64 *)&D_00600F90)[1];
+        tmp = (tmp & ~((RwUInt64)0x7FF << 47)) | (((RwUInt64)prim & 0x7FF) << 47);
+        MAKE128(D_00600F90, tmp1, tmp);
         ADD_TO_PKT(D_00600F90);
     }
 
     // the material colour
-    tmp = ((RwUInt64)0x6C0103FB << 32) | 0x01000404;
-    ADD_TO_PKT(MakeQuadword(tmp, 0));
+    {
+        RwUInt128 ltmp;
+        RwUInt64 tmp = ((RwUInt64)0x6C0103FB << 32) | 0x01000404;
+        MAKE128(ltmp, tmp, 0L);
+        ADD_TO_PKT(ltmp);
+    }
     RwReal colScale;
     if (skyPrim_State & 0x10)
         colScale = 128.1f / (255.0f * 255.0f);
@@ -415,14 +415,22 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
     func_0038E648(&pData->matCol, colScale);
 
     // the surface properties
-    tmp = ((RwUInt64)0x6C0103FC << 32) | 0x01000404;
-    ADD_TO_PKT(MakeQuadword(tmp, 0));
+    {
+        RwUInt128 ltmp;
+        RwUInt64 tmp = ((RwUInt64)0x6C0103FC << 32) | 0x01000404;
+        MAKE128(ltmp, tmp, 0L);
+        ADD_TO_PKT(ltmp);
+    }
     func_0038E6C0(pData->surfProps, pData->spExtra);
 
     // the clipping information
     RwUInt32 transType = pData->transType & 7;
-    tmp = ((RwUInt64)0x6C0303FD << 32) | 0x01000404;
-    ADD_TO_PKT(MakeQuadword(tmp, 0));
+    {
+        RwUInt128 ltmp;
+        RwUInt64 tmp = ((RwUInt64)0x6C0303FD << 32) | 0x01000404;
+        MAKE128(ltmp, tmp, 0L);
+        ADD_TO_PKT(ltmp);
+    }
     if ((D_00667AD0 && !(transType & 4)) || (D_00667AD4 && (transType & 4)))
     {
         transType |= 8;
@@ -437,42 +445,77 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
     D_00667AC8 = 0;
     if (D_0066C31C == 3)
         D_00667AC8 = 0x20;
-    tmp = ((RwUInt64)D_00667ACC << 32) | D_00667AC8;
-    ADD_TO_PKT(MakeQuadword(transType, tmp));
+    {
+        RwUInt64 tmp = ((RwUInt64)D_00667ACC << 32) | D_00667AC8;
+        RwUInt64 tmp1 = transType;
+        RwUInt128 ltmp;
+        MAKE128(ltmp, tmp, tmp1);
+        ADD_TO_PKT(ltmp);
+    }
 
     // the texture state
-    if (pData->texture)
     {
-        ADD_TO_PKT(MakeQuadword((RwUInt64)0x50000004 << 32, 0));
-        ADD_TO_PKT(MakeQuadword(0xE, ((RwUInt64)0x10000000 << 32) | 0x8003));
-        ADD_TO_PKT(MakeQuadword(0x47, skyTest_1));
-        ADD_TO_PKT(MakeQuadword(0x14, D_00667A50));
-        ADD_TO_PKT(MakeQuadword(0x8, skyClamp_1));
-    }
-    else
-    {
-        RwUInt128 zero = 0;
-        ADD_TO_PKT(zero);
-        ADD_TO_PKT(zero);
-        ADD_TO_PKT(MakeQuadword((RwUInt64)0x50000002 << 32, 0));
-        ADD_TO_PKT(MakeQuadword(0xE, ((RwUInt64)0x10000000 << 32) | 0x8001));
-        ADD_TO_PKT(MakeQuadword(0x47, skyTest_1));
+        RwUInt64 tmp, tmp1;
+        RwUInt128 ltmp = 0;
+        if (pData->texture)
+        {
+            tmp1 = (RwUInt64)0x50000004 << 32;
+            MAKE128(ltmp, tmp1, 0L);
+            ADD_TO_PKT(ltmp);
+            tmp = ((RwUInt64)0x10000000 << 32) | 0x8003;
+            tmp1 = 0xE;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp1 = 0x47;
+            MAKE128(ltmp, tmp1, skyTest_1);
+            ADD_TO_PKT(ltmp);
+            tmp1 = 0x14;
+            MAKE128(ltmp, tmp1, D_00667A50);
+            ADD_TO_PKT(ltmp);
+            tmp1 = 0x8;
+            MAKE128(ltmp, tmp1, skyClamp_1);
+            ADD_TO_PKT(ltmp);
+        }
+        else
+        {
+            ADD_TO_PKT(ltmp);
+            ADD_TO_PKT(ltmp);
+            tmp1 = (RwUInt64)0x50000002 << 32;
+            MAKE128(ltmp, tmp1, 0L);
+            ADD_TO_PKT(ltmp);
+            tmp = ((RwUInt64)0x10000000 << 32) | 0x8001;
+            tmp1 = 0xE;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp1 = 0x47;
+            MAKE128(ltmp, tmp1, skyTest_1);
+            ADD_TO_PKT(ltmp);
+        }
     }
 
     // the VU1 code
     pData->vu1CodeIndex = ((pData->transType & 0x20) >> 5) | ((pData->transType & 0x18) >> 2);
-    void *code = pData->matPvtData->vu1CodeArray[pData->vu1CodeIndex];
-    if (code != D_00667AC4)
     {
-        ADD_TO_PKT(MakeQuadword(0, ((RwUInt64)(RwUInt32)code << 32) | 0x50000000));
-        D_00667AC4 = code;
+        void *code = pData->matPvtData->vu1CodeArray[pData->vu1CodeIndex];
+        if (D_00667AC4 != code)
+        {
+            RwUInt128 ltmp;
+            RwUInt64 tmp = ((RwUInt64)(RwUInt32)code << 32) | 0x50000000;
+            MAKE128(ltmp, 0L, tmp);
+            ADD_TO_PKT(ltmp);
+            D_00667AC4 = code;
+        }
     }
 
     // end the VIF uploads
     PS2AllResEntryHeader *pHeader = (PS2AllResEntryHeader *)(*pData->cacheEntryRef + 1);
-    tmp = ((RwUInt64)(RwUInt32)pHeader->data << 32) | 0x50000000;
-    tmp1 = ((RwUInt64)(pData->matPvtData->vifOffset | 0x02000000) << 32) | 0x03000000;
-    ADD_TO_PKT(MakeQuadword(tmp1, tmp));
+    {
+        RwUInt128 ltmp;
+        RwUInt64 tmp = ((RwUInt64)(RwUInt32)pHeader->data << 32) | 0x50000000;
+        RwUInt64 tmp1 = (((RwUInt64)pData->matPvtData->vifOffset | 0x02000000) << 32) | 0x03000000;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+    }
 
     // the instance data is referenced by one more DMA chain: counted with interrupts off (the SDK's DI(), written
     // with the compiler's intrinsics: di, sync.p, then mfc0 of Status until its EIE bit reads clear), then EI()
