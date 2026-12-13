@@ -1278,9 +1278,9 @@ bool CStreaming::ProcessLoadingChannel(int32 ch)
     {
         if (ms_channel[ch].status == STATUS_LOADING_LARGEFILE)
         {
-            index = ms_channel[ch].currentLoading[0];
             ms_channel[ch].status = STATUS_IDLE;
-            FinishLoadingLargeFile(&ms_pStreamingBuffer[ch][ms_channel[ch].bufferOffset[0] * CDSTREAM_SECTOR_SIZE], index);
+            FinishLoadingLargeFile(&ms_pStreamingBuffer[ch][ms_channel[ch].bufferOffset[0] * CDSTREAM_SECTOR_SIZE],
+                                   ms_channel[ch].currentLoading[0]);
             ms_channel[ch].currentLoading[0] = -1;
         }
         else
@@ -1288,9 +1288,9 @@ bool CStreaming::ProcessLoadingChannel(int32 ch)
             ms_channel[ch].status = STATUS_IDLE;
             for (i = 0; i < NUM_STREAMING_CHANNEL_MODELS; i++)
             {
-                index = ms_channel[ch].currentLoading[i];
-                if (index == -1)
+                if (ms_channel[ch].currentLoading[i] == -1)
                     continue;
+                index = ms_channel[ch].currentLoading[i];
 
                 size = ms_aInfoForModel[index].GetCdSize();
 
@@ -1317,10 +1317,11 @@ bool CStreaming::ProcessLoadingChannel(int32 ch)
                     ms_channel[ch].status = STATUS_LOADING_LARGEFILE;
                     ms_channel[ch].bufferOffset[0] = ms_channel[ch].bufferOffset[i];
                     ms_channel[ch].currentLoading[0] = index;
-                    if (i == 0)
-                        continue;
+                    if (i != 0)
+                        ms_channel[ch].currentLoading[i] = -1;
                 }
-                ms_channel[ch].currentLoading[i] = -1;
+                else
+                    ms_channel[ch].currentLoading[i] = -1;
             }
         }
 
@@ -1332,16 +1333,33 @@ bool CStreaming::ProcessLoadingChannel(int32 ch)
         }
         return true;
     }
-
-    if (status == CDSTREAM_STATUS_READING || status == CDSTREAM_STATUS_QUEUED)
-        return false;
-    ms_channel[ch].error = status;
-    ms_channel[ch].status = STATUS_ERROR;
-    if (ms_channelError != -1)
-        return false;
-    ms_channelError = ch;
-    RetryLoadFile(ch);
-    return true;
+    else if (status != CDSTREAM_STATUS_READING && status != CDSTREAM_STATUS_QUEUED)
+    {
+        ms_channel[ch].status = STATUS_ERROR;
+        ms_channel[ch].error = status;
+        if (ms_channelError != -1)
+            return false;
+        ms_channelError = ch;
+        RetryLoadFile(ch);
+        return true;
+    }
+    else if (status == CDSTREAM_STATUS_READING)
+    {
+        // A read still in progress can time out (0x002C2F10).
+        ms_channel[ch].loadTime++;
+        if (ms_channel[ch].loadTime > 100)
+        {
+            ms_channel[ch].status = STATUS_ERROR;
+            ms_channel[ch].error = CDSTREAM_STATUS_READ_ERROR;
+            ms_channel[ch].attempts = 3;
+            if (ms_channelError != -1)
+                return false;
+            ms_channelError = ch;
+            RetryLoadFile(ch);
+            return true;
+        }
+    }
+    return false;
 }
 
 int32 CStreaming::GetNextFileOnCd(int32 cdPosn, bool bUsePriority)
