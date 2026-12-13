@@ -84,6 +84,7 @@ RwImageSetFromRaster = 0x00342A70; // type:func
 RwRasterSetFromImage = 0x00342AD8; // type:func
 RwRasterReadMaskedRaster = 0x00342C50; // type:func
 RwImageFindRasterFormat = 0x00342D00; // type:func
+ImagePathForAllFullNames = 0x00340CC0; // type:func
 RwImageRead = 0x00340FC8; // type:func
 RwImageFindFileType = 0x00342570; // type:func
 ImageAttempRead = 0x003427D8; // type:func
