@@ -451,7 +451,8 @@ const CVector &FindPlayerCentreOfWorld_NoSniperShift(Int32 Player)
         return FindPlayerVehicle(Player)->GetPosition();
     if (CWorld::Players[Player].pPed)
         return CWorld::Players[Player].pPed->GetPosition();
-    return NullVec;
+    // The PS2's zero-vector fallback returns a reference to a temporary (0x2644B8).
+    return CVector(0.0f, 0.0f, 0.0f);
 }
 
 CVector FindPlayerCentreOfWorldForMap(Int32 Player)
