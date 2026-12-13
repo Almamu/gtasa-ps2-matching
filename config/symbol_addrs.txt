@@ -69,6 +69,7 @@ RpClumpGetPluginOffset = 0x00379E78; // type:func
 RpAtomicValidatePlugins = 0x00379EA0; // type:func
 RpClumpValidatePlugins = 0x00379EA8; // type:func
 ClumpCallBack = 0x0037A358; // type:func
+AtomicSync = 0x00379FD0; // type:func
 atomicTKList = 0x006011F0; // size:0x18
 clumpTKList = 0x00601208; // size:0x18
 _rpClumpCameraExtOffset = 0x00667B44; // type:s32

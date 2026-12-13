@@ -31,8 +31,8 @@ glabel RpAtomicCreate
     /* 277D3C 00377BBC 010000A2 */  sb         $zero, 0x1($s0)
     /* 277D40 00377BC0 000003A2 */  sb         $v1, 0x0($s0)
     /* 277D44 00377BC4 040000AE */  sw         $zero, 0x4($s0)
-    /* 277D48 00377BC8 3800023C */  lui        $v0, %hi(func_00379FD0)
-    /* 277D4C 00377BCC D09F4224 */  addiu      $v0, $v0, %lo(func_00379FD0)
+    /* 277D48 00377BC8 3800023C */  lui        $v0, %hi(AtomicSync)
+    /* 277D4C 00377BCC D09F4224 */  addiu      $v0, $v0, %lo(AtomicSync)
     /* 277D50 00377BD0 100002AE */  sw         $v0, 0x10($s0)
     /* 277D54 00377BD4 140000AE */  sw         $zero, 0x14($s0)
     /* 277D58 00377BD8 05000224 */  addiu      $v0, $zero, 0x5
