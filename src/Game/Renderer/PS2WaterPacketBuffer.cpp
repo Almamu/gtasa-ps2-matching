@@ -40,6 +40,22 @@ struct PS2FlatWaterTrianglePacket
     UInt32 heightPadding;
 };
 
+struct PS2DetailedWaterTrianglePacket
+{
+    CVector2D origin;
+    CVector2D extents;
+    CVector2D textureOrigin;
+    CVector2D textureStep;
+    CRGBA colour;
+    UInt32 padding[3];
+    CVector heights;
+    float heightPadding;
+    CVector smallWaves;
+    float smallWavePadding;
+    CVector bigWaves;
+    float bigWavePadding;
+};
+
 struct PS2FlatWaterRectanglePacket
 {
     CVector2D origin;
@@ -83,6 +99,32 @@ void AddPS2FlatWaterTriangle(const CVector2D &origin, const CVector2D &extents, 
     packet->heights = heights;
     packet->heightPadding = 0;
     gPS2WaterPacketBuffer.Commit(WATER_PACKET_FLAT_TRIANGLE, 1);
+}
+
+// Detailed triangles use the absolute half-extents for the texture step (0x003C56CC).
+void AddPS2DetailedWaterTriangle(const CVector2D &origin, const CVector2D &extents, const CVector2D &textureOrigin,
+                                const CVector2D &textureExtents, const CRGBA &colour, const CVector &heights,
+                                const CVector &smallWaves, const CVector &bigWaves)
+{
+    gPS2WaterPacketBuffer.SetMode(WATER_PACKET_DETAILED_TRIANGLE);
+    PS2DetailedWaterTrianglePacket *packet = static_cast<PS2DetailedWaterTrianglePacket *>(gPS2WaterPacketBuffer.Reserve(1));
+    packet->origin = origin;
+    const float halfWidth = 0.5f * static_cast<Int32>(extents.x);
+    const float halfHeight = 0.5f * static_cast<Int32>(extents.y);
+    const float width = CMaths::Abs(halfWidth);
+    const float height = CMaths::Abs(halfHeight);
+    packet->extents.Set(halfWidth, halfHeight);
+    packet->textureOrigin = textureOrigin;
+    packet->textureStep.x = textureExtents.x / width;
+    packet->textureStep.y = textureExtents.y / height;
+    packet->colour = colour;
+    packet->heights = heights;
+    packet->heightPadding = 0.0f;
+    packet->smallWaves = smallWaves;
+    packet->smallWavePadding = 0.0f;
+    packet->bigWaves = bigWaves;
+    packet->bigWavePadding = 0.0f;
+    gPS2WaterPacketBuffer.Commit(WATER_PACKET_DETAILED_TRIANGLE, 1);
 }
 
 void AddPS2FlatWaterRectangle(const CVector2D &origin, const CVector2D &extents, const CVector2D &textureOrigin,
