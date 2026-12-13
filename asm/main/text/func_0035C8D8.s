@@ -109,7 +109,7 @@ glabel func_0035C8D8
     /* 25CBC4 0035CA44 2D28C003 */  daddu      $a1, $fp, $zero
     /* 25CBC8 0035CA48 80100200 */  sll        $v0, $v0, 2
     /* 25CBCC 0035CA4C 21105300 */  addu       $v0, $v0, $s3
-    /* 25CBD0 0035CA50 1A0C0D0C */  jal        func_00343068
+    /* 25CBD0 0035CA50 1A0C0D0C */  jal        RwRasterSubRaster
     /* 25CBD4 0035CA54 0000448C */   lw        $a0, 0x0($v0)
     /* 25CBD8 0035CA58 6011838F */  lw         $v1, %gp_rel(D_0066C350)($gp)
     /* 25CBDC 0035CA5C 80180300 */  sll        $v1, $v1, 2
