@@ -111,7 +111,7 @@ glabel func_0035FAF0
     /* 25FDE4 0035FC64 2D288002 */  daddu      $a1, $s4, $zero
     /* 25FDE8 0035FC68 80100200 */  sll        $v0, $v0, 2
     /* 25FDEC 0035FC6C 21105300 */  addu       $v0, $v0, $s3
-    /* 25FDF0 0035FC70 1A0C0D0C */  jal        func_00343068
+    /* 25FDF0 0035FC70 1A0C0D0C */  jal        RwRasterSubRaster
     /* 25FDF4 0035FC74 0000448C */   lw        $a0, 0x0($v0)
     /* 25FDF8 0035FC78 6011838F */  lw         $v1, %gp_rel(D_0066C350)($gp)
     /* 25FDFC 0035FC7C 80180300 */  sll        $v1, $v1, 2

@@ -29,19 +29,20 @@ RwRaster *RwRasterPushContext(RwRaster *raster)
 
 RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rect)
 {
-    if (subRaster->cFlags & rwRASTERDONTALLOCATE)
+    if (!(subRaster->cFlags & rwRASTERDONTALLOCATE))
     {
-        subRaster->width = rect->w;
-        subRaster->height = rect->h;
-        subRaster->nOffsetX = (RwInt16)(raster->nOffsetX + rect->x);
-        subRaster->nOffsetY = (RwInt16)(raster->nOffsetY + rect->y);
+        return NULL;
+    }
 
-        if (RWSRCGLOBAL(stdFunc[rwSTANDARDRASTERSUBRASTER])(subRaster, raster, 0))
-        {
-            subRaster->parent = raster->parent;
+    subRaster->width = rect->w;
+    subRaster->height = rect->h;
+    subRaster->nOffsetX = (RwInt16)(raster->nOffsetX + rect->x);
+    subRaster->nOffsetY = (RwInt16)(raster->nOffsetY + rect->y);
 
-            return subRaster;
-        }
+    if (RWSRCGLOBAL(stdFunc[rwSTANDARDRASTERSUBRASTER])(subRaster, raster, 0))
+    {
+        subRaster->parent = raster->parent;
+        return subRaster;
     }
 
     return NULL;
