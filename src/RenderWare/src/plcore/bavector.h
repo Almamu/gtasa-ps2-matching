@@ -16,7 +16,7 @@ typedef struct rwVectorGlobals
     rwVectorsMultFn multVectors;
 } rwVectorGlobals;
 
-/* functions (defined in bavector.c) */
+/* Vector module functions. */
 RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, rwVectorMultFn multVector,
                           rwVectorsMultFn multVectors);
 

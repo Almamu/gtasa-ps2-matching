@@ -69,25 +69,6 @@ RwV3d *RwV3dTransformVectors(RwV3d *vectorsOut, const RwV3d *vectorsIn, RwInt32 
     return vectorsOut;
 }
 
-void *_rwVectorOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    rwVectorGlobals *globals = RWPLUGINOFFSET(rwVectorGlobals, RwEngineInstance, offset);
-
-    globals->multPoint = VectorMultPoint;
-    globals->multPoints = func_00339318;
-    globals->multVector = VectorMultVector;
-    globals->multVectors = func_003395C8;
-    vectorModule.numInstances++;
-    vectorModule.globalsOffset = offset;
-    return instance;
-}
-
-void *_rwVectorClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    vectorModule.numInstances--;
-    return instance;
-}
-
 extern RwInt32 func_003331D8(RwInt32 value, ...);
 extern RwError *func_003332A0(RwError *error);
 
