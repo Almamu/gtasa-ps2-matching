@@ -88,6 +88,7 @@ ImagePathForAllFullNames = 0x00340CC0; // type:func
 RwImageRead = 0x00340FC8; // type:func
 RwImageFindFileType = 0x00342570; // type:func
 ImageAttempRead = 0x003427D8; // type:func
+RwImageRegisterImageFormat = 0x003410F0; // type:func
 RwImageReadMaskedImage = 0x00341280; // type:func
 RwImageCreateResample = 0x00343E88; // type:func
 RwImageAllocatePixels = 0x00341DA0; // type:func
