@@ -1250,6 +1250,10 @@ _rpMatFXSetupDualRenderState = 0x0039B0B8; // type:func
 _rpMatFXPipelinesCreate = 0x0039B290; // type:func
 _rpMatFXPipelinesDestroy = 0x0039B298; // type:func
 
+// RenderWare immediate-mode indexed line and triangle submission.
+RwIm3DRenderLine = 0x0036A468; // type:func
+RwIm3DRenderTriangle = 0x0036A560; // type:func
+
 // RenderWare pipeline module hook
 _rwPipeAttach = 0x0036A838; // type:func
 
