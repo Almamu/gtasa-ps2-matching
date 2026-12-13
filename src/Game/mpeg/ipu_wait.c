@@ -1,4 +1,4 @@
-#include <libmpeg.h>
+#include "decoder_callbacks.h"
 
 typedef struct MpegIpuWaitState
 {
@@ -14,7 +14,6 @@ typedef struct MpegIpuWaitState
     int abortPicture;
 } MpegIpuWaitState;
 
-int func_008945C8(sceMpeg *mpeg);
 void _sceMpegStopIpuDma(void);
 
 void _sceMpegWaitIpuIdle(MpegIpuWaitState *state)
@@ -31,7 +30,7 @@ void _sceMpegWaitIpuIdle(MpegIpuWaitState *state)
         if ((command == SCE_IPU_BDEC || command == SCE_IPU_VDEC || command == SCE_IPU_FDEC)
             && availableBits < 32 && !*D4_QWC)
         {
-            func_008945C8(state->mpeg);
+            _sceMpegDispatchMpegCbNodata(state->mpeg);
             polls = 0;
             if (state->abortPicture)
             {
@@ -42,7 +41,7 @@ void _sceMpegWaitIpuIdle(MpegIpuWaitState *state)
 
         if (polls++ > 5000)
         {
-            func_008945C8(state->mpeg);
+            _sceMpegDispatchMpegCbNodata(state->mpeg);
             polls = 0;
             if (state->abortPicture)
             {

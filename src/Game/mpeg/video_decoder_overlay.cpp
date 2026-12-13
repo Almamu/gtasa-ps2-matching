@@ -134,7 +134,7 @@ extern "C" int videoDecFlush(VideoDecoder *decoder)
 }
 
 extern "C" int func_008936B8(MpegDecoder *, unsigned char *, int);
-extern "C" MpegCallback func_008944D0(MpegDecoder *, int, MpegCallback, void *);
+extern "C" MpegCallback sceMpegAddCallback(MpegDecoder *, int, MpegCallback, void *);
 extern "C" int mpegError(MpegDecoder *, void *, void *);
 extern "C" int mpegNodata(MpegDecoder *, void *, void *);
 extern "C" int mpegStopDMA(MpegDecoder *, void *, void *);
@@ -156,11 +156,11 @@ extern "C" int videoDecCreate(VideoDecoder *decoder, unsigned char *work, int wo
 {
     func_008936B8(&decoder->mpeg, work, workSize);
 
-    func_008944D0(&decoder->mpeg, MPEG_CALLBACK_ERROR, mpegError, 0);
-    func_008944D0(&decoder->mpeg, MPEG_CALLBACK_NO_DATA, mpegNodata, 0);
-    func_008944D0(&decoder->mpeg, MPEG_CALLBACK_STOP_DMA, mpegStopDMA, 0);
-    func_008944D0(&decoder->mpeg, MPEG_CALLBACK_RESTART_DMA, mpegRestartDMA, 0);
-    func_008944D0(&decoder->mpeg, MPEG_CALLBACK_TIMESTAMP, mpegTS, 0);
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_ERROR, mpegError, 0);
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_NO_DATA, mpegNodata, 0);
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_STOP_DMA, mpegStopDMA, 0);
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_RESTART_DMA, mpegRestartDMA, 0);
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_TIMESTAMP, mpegTS, 0);
 
     videoDecReset(decoder);
     viBufCreate(&decoder->input, input, dmaTags, tagCount, timestamps, timestampCount);

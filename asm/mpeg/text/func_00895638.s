@@ -27,7 +27,7 @@ glabel func_00895638
     /* 7CF0 00895670 1000428E */  lw         $v0, 0x10($s2)
     /* 7CF4 00895674 6808048E */  lw         $a0, 0x868($s0)
     /* 7CF8 00895678 18986200 */  mult       $s3, $v1, $v0
-    /* 7CFC 0089567C 5451220C */  jal        func_00894550
+    /* 7CFC 0089567C 5451220C */  jal        _sceMpegDispatchMpegCallback
     /* 7D00 00895680 0000A6AF */   sw        $a2, 0x0($sp)
     /* 7D04 00895684 0010033C */  lui        $v1, (0x10002010 >> 16)
     /* 7D08 00895688 10206334 */  ori        $v1, $v1, (0x10002010 & 0xFFFF)
@@ -178,7 +178,7 @@ glabel func_00895638
     /* 7F28 008958A8 04000224 */  addiu      $v0, $zero, 0x4
     /* 7F2C 008958AC 6808048E */  lw         $a0, 0x868($s0)
     /* 7F30 008958B0 000082AE */  sw         $v0, 0x0($s4)
-    /* 7F34 008958B4 5451220C */  jal        func_00894550
+    /* 7F34 008958B4 5451220C */  jal        _sceMpegDispatchMpegCallback
     /* 7F38 008958B8 3000A527 */   addiu     $a1, $sp, 0x30
     /* 7F3C 008958BC 0010033C */  lui        $v1, (0x1000B000 >> 16)
     /* 7F40 008958C0 00B06334 */  ori        $v1, $v1, (0x1000B000 & 0xFFFF)
@@ -297,7 +297,7 @@ glabel func_00895638
     /* 80D8 00895A58 04000224 */  addiu      $v0, $zero, 0x4
     /* 80DC 00895A5C 6808048E */  lw         $a0, 0x868($s0)
     /* 80E0 00895A60 000082AE */  sw         $v0, 0x0($s4)
-    /* 80E4 00895A64 5451220C */  jal        func_00894550
+    /* 80E4 00895A64 5451220C */  jal        _sceMpegDispatchMpegCallback
     /* 80E8 00895A68 3000A527 */   addiu     $a1, $sp, 0x30
     /* 80EC 00895A6C 0010033C */  lui        $v1, (0x1000B000 >> 16)
     /* 80F0 00895A70 00B06334 */  ori        $v1, $v1, (0x1000B000 & 0xFFFF)
@@ -332,7 +332,7 @@ glabel func_00895638
   .L00895AD8:
     /* 8158 00895AD8 03000224 */  addiu      $v0, $zero, 0x3
     /* 815C 00895ADC 0000A2AF */  sw         $v0, 0x0($sp)
-    /* 8160 00895AE0 5451220C */  jal        func_00894550
+    /* 8160 00895AE0 5451220C */  jal        _sceMpegDispatchMpegCallback
     /* 8164 00895AE4 2D28A003 */   daddu     $a1, $sp, $zero
     /* 8168 00895AE8 C000BFDF */  ld         $ra, 0xC0($sp)
     /* 816C 00895AEC B000B6DF */  ld         $s6, 0xB0($sp)

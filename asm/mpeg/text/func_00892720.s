@@ -65,7 +65,7 @@ glabel func_00892720
     /* 4E68 008927E8 8A00103C */  lui        $s0, %hi(D_0089CD80)
     /* 4E6C 008927EC 0000A2AF */  sw         $v0, 0x0($sp)
     /* 4E70 008927F0 80CD1026 */  addiu      $s0, $s0, %lo(D_0089CD80)
-    /* 4E74 008927F4 5451220C */  jal        func_00894550
+    /* 4E74 008927F4 5451220C */  jal        _sceMpegDispatchMpegCallback
     /* 4E78 008927F8 2D28A003 */   daddu     $a1, $sp, $zero
     /* 4E7C 008927FC 0050123C */  lui        $s2, (0x50000000 >> 16)
     /* 4E80 00892800 764C220C */  jal        waitIpuIdleForExtension
@@ -105,7 +105,7 @@ glabel func_00892720
     /* 4F04 00892884 03000224 */  addiu      $v0, $zero, 0x3
     /* 4F08 00892888 6808248E */  lw         $a0, 0x868($s1)
     /* 4F0C 0089288C 0000A2AF */  sw         $v0, 0x0($sp)
-    /* 4F10 00892890 5451220C */  jal        func_00894550
+    /* 4F10 00892890 5451220C */  jal        _sceMpegDispatchMpegCallback
     /* 4F14 00892894 2D28A003 */   daddu     $a1, $sp, $zero
     /* 4F18 00892898 2D202002 */  daddu      $a0, $s1, $zero
   .L0089289C:
@@ -133,7 +133,7 @@ glabel func_00892720
     /* 4F6C 008928EC 8A00103C */  lui        $s0, %hi(D_0089CDC0)
     /* 4F70 008928F0 0000A2AF */  sw         $v0, 0x0($sp)
     /* 4F74 008928F4 C0CD1026 */  addiu      $s0, $s0, %lo(D_0089CDC0)
-    /* 4F78 008928F8 5451220C */  jal        func_00894550
+    /* 4F78 008928F8 5451220C */  jal        _sceMpegDispatchMpegCallback
     /* 4F7C 008928FC 2D28A003 */   daddu     $a1, $sp, $zero
     /* 4F80 00892900 764C220C */  jal        waitIpuIdleForExtension
     /* 4F84 00892904 2D202002 */   daddu     $a0, $s1, $zero
@@ -175,7 +175,7 @@ glabel func_00892720
     /* 5010 00892990 03000224 */  addiu      $v0, $zero, 0x3
     /* 5014 00892994 6808248E */  lw         $a0, 0x868($s1)
     /* 5018 00892998 0000A2AF */  sw         $v0, 0x0($sp)
-    /* 501C 0089299C 5451220C */  jal        func_00894550
+    /* 501C 0089299C 5451220C */  jal        _sceMpegDispatchMpegCallback
     /* 5020 008929A0 2D28A003 */   daddu     $a1, $sp, $zero
   .L008929A4:
     /* 5024 008929A4 024C220C */  jal        _extensionAndUserData

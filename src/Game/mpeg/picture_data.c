@@ -1,4 +1,4 @@
-#include <libmpeg.h>
+#include "decoder_callbacks.h"
 
 typedef struct MpegPictureDataState
 {
@@ -21,7 +21,6 @@ typedef struct MpegPictureDataState
 
 int func_0088FBE8(MpegPictureDataState *state, int macroblocks);
 void _waitIpuIdle(MpegPictureDataState *state);
-int func_008945C8(sceMpeg *mpeg);
 void _sceMpegStopIpuDma(void);
 void _sceMpegErrorBdec(MpegPictureDataState *state);
 void func_0088F788(MpegPictureDataState *state, int firstMacroblock);
@@ -40,7 +39,7 @@ static inline int waitForPictureOutput(MpegPictureDataState *state)
         do
         {
             if (!*D4_QWC && !(*D4_CHCR & 0x100))
-                func_008945C8(state->mpeg);
+                _sceMpegDispatchMpegCbNodata(state->mpeg);
             if (state->abortPicture)
             {
                 _sceMpegStopIpuDma();

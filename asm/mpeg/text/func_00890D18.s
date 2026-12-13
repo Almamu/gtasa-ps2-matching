@@ -70,7 +70,7 @@ glabel func_00890D18
     /* 3470 00890DF0 0000828E */  lw         $v0, 0x0($s4)
     /* 3474 00890DF4 07004014 */  bnez       $v0, .L00890E14
     /* 3478 00890DF8 2D10C000 */   daddu     $v0, $a2, $zero
-    /* 347C 00890DFC 7251220C */  jal        func_008945C8
+    /* 347C 00890DFC 7251220C */  jal        _sceMpegDispatchMpegCbNodata
     /* 3480 00890E00 6808048E */   lw        $a0, 0x868($s0)
     /* 3484 00890E04 7808038E */  lw         $v1, 0x878($s0)
     /* 3488 00890E08 0A006014 */  bnez       $v1, .L00890E34
@@ -80,7 +80,7 @@ glabel func_00890D18
     /* 3494 00890E14 F5014228 */  slti       $v0, $v0, 0x1F5
     /* 3498 00890E18 0A004014 */  bnez       $v0, .L00890E44
     /* 349C 00890E1C 0100C624 */   addiu     $a2, $a2, 0x1
-    /* 34A0 00890E20 7251220C */  jal        func_008945C8
+    /* 34A0 00890E20 7251220C */  jal        _sceMpegDispatchMpegCbNodata
     /* 34A4 00890E24 6808048E */   lw        $a0, 0x868($s0)
     /* 34A8 00890E28 7808038E */  lw         $v1, 0x878($s0)
     /* 34AC 00890E2C 05006010 */  beqz       $v1, .L00890E44

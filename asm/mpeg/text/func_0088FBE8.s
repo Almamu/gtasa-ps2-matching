@@ -72,7 +72,7 @@ glabel func_0088FBE8
     /* 2348 0088FCC8 00014230 */  andi       $v0, $v0, 0x100
     /* 234C 0088FCCC 04004054 */  bnel       $v0, $zero, .L0088FCE0
     /* 2350 0088FCD0 7808028E */   lw        $v0, 0x878($s0)
-    /* 2354 0088FCD4 7251220C */  jal        func_008945C8
+    /* 2354 0088FCD4 7251220C */  jal        _sceMpegDispatchMpegCbNodata
     /* 2358 0088FCD8 6808048E */   lw        $a0, 0x868($s0)
     /* 235C 0088FCDC 7808028E */  lw         $v0, 0x878($s0)
   .L0088FCE0:
