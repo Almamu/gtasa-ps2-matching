@@ -15,7 +15,7 @@ typedef struct MpegIpuWaitState
 } MpegIpuWaitState;
 
 void _waitIpuIdle(MpegIpuWaitState *state);
-long func_00890D18(MpegIpuWaitState *state);
+long _sceMpegWaitIpuIdle64(MpegIpuWaitState *state);
 
 unsigned int func_00890E98(MpegIpuWaitState *state, int count)
 {
@@ -29,7 +29,7 @@ unsigned int func_00890E98(MpegIpuWaitState *state, int count)
         *IPU_CMD = SCE_IPU_FDEC;
         state->refreshBits = 0;
         state->ipuCommand = SCE_IPU_FDEC;
-        state->bits = func_00890D18(state);
+        state->bits = _sceMpegWaitIpuIdle64(state);
     }
     state->bitCount = 32;
     readCommand = SCE_IPU_FDEC | count;
@@ -42,6 +42,6 @@ unsigned int func_00890E98(MpegIpuWaitState *state, int count)
         state->refreshBits = 0;
     else
         state->refreshBits = 1;
-    state->bits = func_00890D18(state);
+    state->bits = _sceMpegWaitIpuIdle64(state);
     return result;
 }

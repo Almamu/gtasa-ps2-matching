@@ -54,7 +54,44 @@ void _sceMpegWaitIpuIdle(MpegIpuWaitState *state)
     state->ipuCommand = 0;
 }
 
-long func_00890D18(MpegIpuWaitState *state);
+long _sceMpegWaitIpuIdle64(MpegIpuWaitState *state)
+{
+    volatile long *const commandRegister = (volatile long *)IPU_CMD;
+    long result;
+    int polls = 0;
+    while ((result = *commandRegister) < 0 && !(*IPU_CTRL & IPU_CTRL_ECD_M))
+    {
+        unsigned int position = *IPU_BP;
+        unsigned int availableBits =
+            ((position & 0xFF00) >> 1) + ((position & IPU_BP_FP_M) >> 9) - (position & IPU_BP_BP_M);
+        unsigned int command = state->ipuCommand;
+        if ((command == SCE_IPU_BDEC || command == SCE_IPU_VDEC || command == SCE_IPU_FDEC)
+            && availableBits < 32 && !*D4_QWC)
+        {
+            _sceMpegDispatchMpegCbNodata(state->mpeg);
+            polls = 0;
+            if (state->abortPicture)
+            {
+                _sceMpegStopIpuDma();
+                break;
+            }
+        }
+
+        if (polls++ > 500)
+        {
+            _sceMpegDispatchMpegCbNodata(state->mpeg);
+            polls = 0;
+            if (state->abortPicture)
+            {
+                _sceMpegStopIpuDma();
+                break;
+            }
+        }
+    }
+
+    state->ipuCommand = 0;
+    return result;
+}
 
 void _waitIpuIdle(MpegIpuWaitState *state)
 {
@@ -71,7 +108,7 @@ unsigned int _sceMpegPeepBit(MpegIpuWaitState *state, int count)
         *IPU_CMD = SCE_IPU_FDEC;
         state->refreshBits = 0;
         state->ipuCommand = SCE_IPU_FDEC;
-        state->bits = func_00890D18(state);
+        state->bits = _sceMpegWaitIpuIdle64(state);
         state->bitCount = 32;
     }
     return state->bits >> (32 - count);
@@ -90,7 +127,7 @@ void _sceMpegFlushBuf(MpegIpuWaitState *state, unsigned int count)
         state->refreshBits = 0;
     else
         state->refreshBits = 1;
-    bits = func_00890D18(state);
+    bits = _sceMpegWaitIpuIdle64(state);
     state->bits = bits;
     state->bitCount = 32;
 }

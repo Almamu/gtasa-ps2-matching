@@ -37,7 +37,7 @@ glabel func_0088FF18
     /* 25F8 0088FF78 000043AC */  sw         $v1, 0x0($v0)
     /* 25FC 0088FF7C 2D202002 */  daddu      $a0, $s1, $zero
     /* 2600 0088FF80 280820AE */  sw         $zero, 0x828($s1)
-    /* 2604 0088FF84 4643220C */  jal        func_00890D18
+    /* 2604 0088FF84 4643220C */  jal        _sceMpegWaitIpuIdle64
     /* 2608 0088FF88 2C0825AE */   sw        $a1, 0x82C($s1)
     /* 260C 0088FF8C 2D304000 */  daddu      $a2, $v0, $zero
     /* 2610 0088FF90 0010033C */  lui        $v1, (0x10002030 >> 16)
@@ -121,7 +121,7 @@ glabel func_0088FF18
     /* 272C 008900AC 000043AC */  sw         $v1, 0x0($v0)
     /* 2730 008900B0 2D202002 */  daddu      $a0, $s1, $zero
     /* 2734 008900B4 280820AE */  sw         $zero, 0x828($s1)
-    /* 2738 008900B8 4643220C */  jal        func_00890D18
+    /* 2738 008900B8 4643220C */  jal        _sceMpegWaitIpuIdle64
     /* 273C 008900BC 2C0825AE */   sw        $a1, 0x82C($s1)
     /* 2740 008900C0 2D304000 */  daddu      $a2, $v0, $zero
     /* 2744 008900C4 0010033C */  lui        $v1, (0x10002030 >> 16)
@@ -160,7 +160,7 @@ glabel func_0088FF18
     /* 27BC 0089013C 000043AC */  sw         $v1, 0x0($v0)
     /* 27C0 00890140 2D202002 */  daddu      $a0, $s1, $zero
     /* 27C4 00890144 280820AE */  sw         $zero, 0x828($s1)
-    /* 27C8 00890148 4643220C */  jal        func_00890D18
+    /* 27C8 00890148 4643220C */  jal        _sceMpegWaitIpuIdle64
     /* 27CC 0089014C 2C0825AE */   sw        $a1, 0x82C($s1)
     /* 27D0 00890150 2D304000 */  daddu      $a2, $v0, $zero
     /* 27D4 00890154 0010033C */  lui        $v1, (0x10002030 >> 16)
@@ -256,7 +256,7 @@ glabel func_0088FF18
     /* 2918 00890298 000043AC */  sw         $v1, 0x0($v0)
     /* 291C 0089029C 2D202002 */  daddu      $a0, $s1, $zero
     /* 2920 008902A0 280820AE */  sw         $zero, 0x828($s1)
-    /* 2924 008902A4 4643220C */  jal        func_00890D18
+    /* 2924 008902A4 4643220C */  jal        _sceMpegWaitIpuIdle64
     /* 2928 008902A8 2C0825AE */   sw        $a1, 0x82C($s1)
     /* 292C 008902AC 2D304000 */  daddu      $a2, $v0, $zero
     /* 2930 008902B0 0010033C */  lui        $v1, (0x10002030 >> 16)
