@@ -18,104 +18,10 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/babin
    rwplcore.h's rwLIBRARYVERSION34001 and the like */
 #define rwLIBRARYVERSION34003 0x34003  /* real name unknown */
 
-static RwUInt32 lastSeenSectExtraData;
-static RwUInt32 lastSeenWorldExtraData;
-static RwUInt32 lastSeenWorldRightsPluginId;
-static RwUInt32 lastSeenSectRightsPluginId;
-
-RwStream *_rpReadWorldRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
-{
-    if (!RwStreamReadInt32(s, (RwInt32 *)&lastSeenWorldRightsPluginId, sizeof(RwInt32)))
-    {
-        return NULL;
-    }
-
-    if (len == sizeof(RwInt32) * 2)
-    {
-        if (!RwStreamReadInt32(s, (RwInt32 *)&lastSeenWorldExtraData, sizeof(RwInt32)))
-        {
-            return NULL;
-        }
-    }
-
-    return s;
-}
-
-RwStream *_rpWriteWorldRights(RwStream *s, RwInt32 len, const void *obj, RwInt32 off, RwInt32 size)
-{
-    const RpWorld *world = (const RpWorld *)obj;
-
-    if (!RwStreamWriteInt32(s, (RwInt32 *)&world->pipeline->pluginId, sizeof(RwInt32)))
-    {
-        return NULL;
-    }
-
-    if (!RwStreamWriteInt32(s, (RwInt32 *)&world->pipeline->pluginData, sizeof(RwInt32)))
-    {
-        return NULL;
-    }
-
-    return s;
-}
-
-RwInt32 _rpSizeWorldRights(const void *obj, RwInt32 off, RwInt32 size)
-{
-    const RpWorld *world = (const RpWorld *)obj;
-
-    if (world->pipeline && world->pipeline->pluginId)
-    {
-        return sizeof(RwInt32) * 2;
-    }
-
-    return 0;
-}
-
-RwStream *_rpReadSectRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
-{
-    if (!RwStreamReadInt32(s, (RwInt32 *)&lastSeenSectRightsPluginId, sizeof(RwInt32)))
-    {
-        return NULL;
-    }
-
-    if (len == sizeof(RwInt32) * 2)
-    {
-        if (!RwStreamReadInt32(s, (RwInt32 *)&lastSeenSectExtraData, sizeof(RwInt32)))
-        {
-            return NULL;
-        }
-    }
-
-    return s;
-}
-
-RwStream *_rpWriteSectRights(RwStream *s, RwInt32 len, const void *obj, RwInt32 off, RwInt32 size)
-{
-    const RpWorldSector *sector = (const RpWorldSector *)obj;
-
-    if (!RwStreamWriteInt32(s, (RwInt32 *)&sector->pipeline->pluginId, sizeof(RwInt32)))
-    {
-        return NULL;
-    }
-
-    if (!RwStreamWriteInt32(s, (RwInt32 *)&sector->pipeline->pluginData, sizeof(RwInt32)))
-    {
-        return NULL;
-    }
-
-    return s;
-}
-
-RwInt32 _rpSizeSectRights(const void *obj, RwInt32 off, RwInt32 size)
-{
-    const RpWorldSector *sector = (const RpWorldSector *)obj;
-
-    if (sector->pipeline && sector->pipeline->pluginId)
-    {
-        return sizeof(RwInt32) * 2;
-    }
-
-    return 0;
-}
+extern RwUInt32 lastSeenSectExtraData;
+extern RwUInt32 lastSeenWorldExtraData;
+extern RwUInt32 lastSeenWorldRightsPluginId;
+extern RwUInt32 lastSeenSectRightsPluginId;
 
 static RwUInt32 WorldSectorStreamGetSizeActual(const RpWorldSector *worldSector, const RpWorld *world, RwUInt32 flags)
 {

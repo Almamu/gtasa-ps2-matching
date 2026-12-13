@@ -370,13 +370,13 @@ glabel func_00376670
     /* 276D2C 00376BAC 50E30C0C */  jal        _rwPluginRegistryInitObject
     /* 276D30 00376BB0 2D202002 */   daddu     $a0, $s1, $zero
     /* 276D34 00376BB4 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 276D38 00376BB8 901180AF */  sw         $zero, %gp_rel(D_0066C380)($gp)
-    /* 276D3C 00376BBC 941180AF */  sw         $zero, %gp_rel(D_0066C384)($gp)
+    /* 276D38 00376BB8 901180AF */  sw         $zero, %gp_rel(lastSeenWorldRightsPluginId)($gp)
+    /* 276D3C 00376BBC 941180AF */  sw         $zero, %gp_rel(lastSeenWorldExtraData)($gp)
     /* 276D40 00376BC0 2D202002 */  daddu      $a0, $s1, $zero
     /* 276D44 00376BC4 B2E00C0C */  jal        _rwPluginRegistryReadDataChunks
     /* 276D48 00376BC8 2D300002 */   daddu     $a2, $s0, $zero
     /* 276D4C 00376BCC 09004014 */  bnez       $v0, .L00376BF4
-    /* 276D50 00376BD0 9011858F */   lw        $a1, %gp_rel(D_0066C380)($gp)
+    /* 276D50 00376BD0 9011858F */   lw        $a1, %gp_rel(lastSeenWorldRightsPluginId)($gp)
     /* 276D54 00376BD4 1C270E0C */  jal        _rpWorldUnregisterWorld
     /* 276D58 00376BD8 2D200002 */   daddu     $a0, $s0, $zero
     /* 276D5C 00376BDC B050C327 */  addiu      $v1, $fp, %lo(ourGlobals)
@@ -387,7 +387,7 @@ glabel func_00376670
     /* 276D70 00376BF0 2D100000 */   daddu     $v0, $zero, $zero
   .L00376BF4:
     /* 276D74 00376BF4 0400A010 */  beqz       $a1, .L00376C08
-    /* 276D78 00376BF8 9411878F */   lw        $a3, %gp_rel(D_0066C384)($gp)
+    /* 276D78 00376BF8 9411878F */   lw        $a3, %gp_rel(lastSeenWorldExtraData)($gp)
     /* 276D7C 00376BFC 2D202002 */  daddu      $a0, $s1, $zero
     /* 276D80 00376C00 DAE10C0C */  jal        _rwPluginRegistryInvokeRights
     /* 276D84 00376C04 2D300002 */   daddu     $a2, $s0, $zero
