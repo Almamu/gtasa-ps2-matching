@@ -64,7 +64,7 @@ glabel func_0051A8D0
     /* 41AB10 0051A990 1816848F */  lw         $a0, %gp_rel(m_pGrainRaster__12CPostEffects)($gp)
     /* 41AB14 0051A994 F6A30D0C */  jal        SetRasterCacheLock__FP8RwRasteri
     /* 41AB18 0051A998 01000524 */   addiu     $a1, $zero, 0x1
-    /* 41AB1C 0051A99C ECA50D0C */  jal        func_003697B0
+    /* 41AB1C 0051A99C ECA50D0C */  jal        GetRasterTex0BasePointer__FP8RwRaster
     /* 41AB20 0051A9A0 1816848F */   lw        $a0, %gp_rel(m_pGrainRaster__12CPostEffects)($gp)
     /* 41AB24 0051A9A4 2D884000 */  daddu      $s1, $v0, $zero
     /* 41AB28 0051A9A8 0080043C */  lui        $a0, (0x80000000 >> 16)
