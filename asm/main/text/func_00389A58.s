@@ -31,7 +31,7 @@ glabel func_00389A58
     /* 289C18 00389A98 7800048E */  lw         $a0, 0x78($s0)
     /* 289C1C 00389A9C 05008050 */  beql       $a0, $zero, .L00389AB4
     /* 289C20 00389AA0 0000308E */   lw        $s0, 0x0($s1)
-    /* 289C24 00389AA4 B6FE0D0C */  jal        func_0037FAD8
+    /* 289C24 00389AA4 B6FE0D0C */  jal        _rpMeshDestroy
     /* 289C28 00389AA8 00000000 */   nop
     /* 289C2C 00389AAC 780000AE */  sw         $zero, 0x78($s0)
     /* 289C30 00389AB0 0000308E */  lw         $s0, 0x0($s1)

@@ -33,7 +33,7 @@ glabel func_00389B00
     /* 289CCC 00389B4C 7800038E */  lw         $v1, 0x78($s0)
     /* 289CD0 00389B50 0E006014 */  bnez       $v1, .L00389B8C
     /* 289CD4 00389B54 21988200 */   addu      $s3, $a0, $v0
-    /* 289CD8 00389B58 5CFE0D0C */  jal        func_0037F970
+    /* 289CD8 00389B58 5CFE0D0C */  jal        _rpBuildMeshCreate
     /* 289CDC 00389B5C 84000496 */   lhu       $a0, 0x84($s0)
     /* 289CE0 00389B60 08004010 */  beqz       $v0, .L00389B84
     /* 289CE4 00389B64 2D204002 */   daddu     $a0, $s2, $zero

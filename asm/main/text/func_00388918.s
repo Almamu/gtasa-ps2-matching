@@ -182,7 +182,7 @@ glabel func_00388918
   .L00388B84:
     /* 288D04 00388B84 05004054 */  bnel       $v0, $zero, .L00388B9C
     /* 288D08 00388B88 7800E2AE */   sw        $v0, 0x78($s7)
-    /* 288D0C 00388B8C 9EFE0D0C */  jal        func_0037FA78
+    /* 288D0C 00388B8C 9EFE0D0C */  jal        _rpBuildMeshDestroy
     /* 288D10 00388B90 2D20C003 */   daddu     $a0, $fp, $zero
     /* 288D14 00388B94 02000010 */  b          .L00388BA0
     /* 288D18 00388B98 2D100000 */   daddu     $v0, $zero, $zero

@@ -27,7 +27,7 @@ glabel RpGeometryUnlock
     /* 27AF00 0037AD80 5400628E */  lw         $v0, 0x54($s3)
     /* 27AF04 0037AD84 97004014 */  bnez       $v0, .L0037AFE4
     /* 27AF08 0037AD88 2DF00000 */   daddu     $fp, $zero, $zero
-    /* 27AF0C 0037AD8C 5CFE0D0C */  jal        func_0037F970
+    /* 27AF0C 0037AD8C 5CFE0D0C */  jal        _rpBuildMeshCreate
     /* 27AF10 0037AD90 1000648E */   lw        $a0, 0x10($s3)
     /* 27AF14 0037AD94 91004010 */  beqz       $v0, .L0037AFDC
     /* 27AF18 0037AD98 1400A2AF */   sw        $v0, 0x14($sp)
@@ -190,7 +190,7 @@ glabel RpGeometryUnlock
     /* 27B14C 0037AFCC 05000010 */  b          .L0037AFE4
     /* 27B150 0037AFD0 540062AE */   sw        $v0, 0x54($s3)
   .L0037AFD4:
-    /* 27B154 0037AFD4 9EFE0D0C */  jal        func_0037FA78
+    /* 27B154 0037AFD4 9EFE0D0C */  jal        _rpBuildMeshDestroy
     /* 27B158 0037AFD8 1400A48F */   lw        $a0, 0x14($sp)
   .L0037AFDC:
     /* 27B15C 0037AFDC 02000010 */  b          .L0037AFE8

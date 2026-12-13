@@ -5,6 +5,9 @@ enum
 {
     rwMEMHINTDUR_EVENT = 0x30000,
     rwID_MESHMODULE = 0x502,
+    rwID_WORLDPLUGIN = 2,
+    rwMEMHINTFLAG_RESIZABLE = 0x1000000,
+    E_RW_NOMEM = 0x80000013,
     rpWORLDNATIVE = 0x01000000
 };
 
@@ -66,4 +69,95 @@ RwInt16 _rpMeshGetNextSerialNumber(void)
     RPMESHGLOBAL(nextSerialNum)++;
 
     return serialNum;
+}
+
+typedef struct RpBuildMeshTriangle
+{
+    RpMaterial *material;
+    RwUInt16 vertIndex[3];
+    RwUInt16 matIndex;
+    RwUInt16 textureIndex;
+    RwUInt16 rasterIndex;
+    RwUInt16 pipelineIndex;
+} RpBuildMeshTriangle;
+
+typedef struct RpBuildMesh
+{
+    RwUInt32 triangleBufferSize;
+    RwUInt32 numTriangles;
+    RpBuildMeshTriangle *meshTriangles;
+} RpBuildMesh;
+
+/* The build-mesh free list is managed by the mesh module. */
+extern RwFreeList *D_00667B88;
+
+RwBool _rpBuildMeshDestroy(RpBuildMesh *mesh)
+{
+    if (mesh->meshTriangles)
+    {
+        RwFree(mesh->meshTriangles);
+        mesh->meshTriangles = NULL;
+    }
+
+    RWSRCGLOBAL(memoryFree)(D_00667B88, mesh);
+
+    return TRUE;
+}
+
+RwBool _rpMeshDestroy(RpMeshHeader *mesh)
+{
+    if (mesh->flags != 0 || mesh->numMeshes != 0 || mesh->serialNum != 0 || mesh->totalIndicesInMesh != 0 ||
+        mesh->firstMeshOffset != 0)
+        RwFree(mesh);
+
+    return TRUE;
+}
+
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+
+#define MeshOutOfMemory(size) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_WORLDPLUGIN; \
+        error.errorCode = func_003331D8(E_RW_NOMEM, size); \
+        func_003332A0(&error); \
+    } while (0)
+
+RpBuildMesh *_rpBuildMeshCreate(RwUInt32 bufferSize)
+{
+    RpBuildMesh *mesh;
+
+    mesh = (RpBuildMesh *)RWSRCGLOBAL(memoryAlloc)(D_00667B88, rwMEMHINTDUR_EVENT | rwID_MESHMODULE);
+    if (mesh)
+    {
+        mesh->numTriangles = 0;
+
+        if (bufferSize)
+        {
+            RwUInt32 size = sizeof(RpBuildMeshTriangle) * bufferSize;
+
+            mesh->meshTriangles = (RpBuildMeshTriangle *)RwMalloc(
+                size, rwMEMHINTDUR_EVENT | rwMEMHINTFLAG_RESIZABLE | rwID_MESHMODULE);
+            if (!mesh->meshTriangles)
+            {
+                RWSRCGLOBAL(memoryFree)(D_00667B88, mesh);
+                MeshOutOfMemory(size);
+                return NULL;
+            }
+
+            mesh->triangleBufferSize = bufferSize;
+        }
+        else
+        {
+            mesh->meshTriangles = NULL;
+            mesh->triangleBufferSize = 0;
+        }
+
+        return mesh;
+    }
+
+    MeshOutOfMemory(sizeof(RpBuildMesh));
+    return NULL;
 }
