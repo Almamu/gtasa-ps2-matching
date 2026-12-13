@@ -1,0 +1,11 @@
+src: src/RenderWare/driver/sky2/skyrenderstate.cpp
+compiler: ee-gcc2.95.3-136
+matched:
+- GetGalleryRaster__Fv
+- GetSkyRenderState
+- RpSkyGetTrueTSClipper
+- RpSkySelectTrueTSClipper
+- SetPipelineClippingEnabled
+- func_0035AF60
+constants:
+  GetSkyRenderState+0xc: 0x0064EEF0
