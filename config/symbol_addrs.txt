@@ -1333,3 +1333,5 @@ _rpBuildMeshCreate = 0x0037F970; // type:func
 _rpBuildMeshDestroy = 0x0037FA78; // type:func
 _rpMeshDestroy = 0x0037FAD8; // type:func
 _rpBuildMeshAddTriangle = 0x0037FB30; // type:func
+
+_rxExecCtxGlobal = 0x0082A8C0;

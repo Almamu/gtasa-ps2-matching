@@ -62644,7 +62644,7 @@ SECTIONS
         build/asm/main/data/bss/D_0082A800.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A870.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A880.bss.s.o(.bss);
-        build/asm/main/data/bss/D_0082A8C0.bss.s.o(.bss);
+        build/asm/main/data/bss/_rxExecCtxGlobal.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A8D8.bss.s.o(.bss);
         build/asm/main/data/bss/D_0082A900.bss.s.o(.bss);
         build/asm/main/data/bss/_rpAtomicFreeList.bss.s.o(.bss);

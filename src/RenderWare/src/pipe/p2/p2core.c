@@ -145,20 +145,6 @@ RxPipelineNode *PipelineNodeDestroy(RxPipelineNode *node, RxPipeline *pipeline)
 
 extern RxHeap *RxHeapGetGlobalHeap(void);
 
-RxPacket *RxPacketCreate(RxPipelineNode *self)
-{
-    RxPacket *createdPacket;
-
-    _rxExecCtxGlobal.pipeline->embeddedPacketState = rxPKST_INUSE;
-    createdPacket = _rxExecCtxGlobal.pipeline->embeddedPacket;
-
-    createdPacket->inputToClusterSlot = self->inputToClusterSlot;
-    createdPacket->slotsContinue = self->slotsContinue;
-    createdPacket->slotClusterRefs = self->slotClusterRefs;
-
-    return createdPacket;
-}
-
 RxCluster *RxClusterInitializeData(RxCluster *cluster, RwUInt32 numElements, RwUInt16 stride);
 
 RxCluster *RxClusterLockWrite(RxPacket *packet, RwUInt32 clusterIndex, RxPipelineNode *node)
