@@ -3797,6 +3797,7 @@ _rwDeviceRegisterPlugin = 0x0035B028; // type:func
 func_0035B0E0 = 0x0035B0E0; // type:func
 func_00367258 = 0x00367258; // type:func
 func_003675B8 = 0x003675B8; // type:func
+func_00368DD8 = 0x00368DD8; // type:func
 SetRasterCacheLock__FP8RwRasteri = 0x00368FD8; // type:func
 FlushTextureCache__Fv = 0x003692B0; // type:func
 ClearTextureCacheLocks__Fv = 0x00369680; // type:func
