@@ -32,15 +32,13 @@ RwPluginRegistry texDictTKList = {sizeof(RwTexDictionary), sizeof(RwTexDictionar
 
 extern RwModuleInfo textureModule;
 
-/* Static, as in the SDK's batextur.obj, and set to NULL: the original's .bss has it after the free lists and the
-   module (c97b78), which VC6 gives only to a static with an initialiser (symptom 2026-11-19-2241) */
-static RwTexDictionary *dummyTexDict = NULL;
+extern RwTexDictionary *dummyTexDict;
 
 /* Still in asm, or drafts: static in the SDK's object */
 extern RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName);
 extern RwImage *TextureImageReadAndSize(const RwChar *name, const RwChar *maskName, RwInt32 format, RwInt32 *width,
                                         RwInt32 *height, RwInt32 *depth, RwInt32 *flags);
-static RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *maskName);
+RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *maskName);
 extern RwBool PalettizeMipmaps(RwRGBA *MipPalette, RwImage *sourceImage, RwImage **mipArray, RwInt32 totalMipLevels,
                                RwInt32 depth);
 
@@ -135,94 +133,6 @@ RwTexture *RwTexDictionaryFindNamedTexture(RwTexDictionary *dict, const RwChar *
     return NULL;
 }
 
-static RwChar CalculateIndexCharacter(RwUInt8 mipLevel)
-{
-    static const RwChar character[] = "0123456789abcdef";
-    RwChar result;
-
-    if (mipLevel > 0 && mipLevel < rwTEXTUREMAXMIPLEVELS)
-    {
-        result = character[mipLevel];
-    }
-    else
-    {
-        result = '\0';
-    }
-
-    return result;
-}
-
-static RwBool TextureDefaultMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format)
-{
-    RwChar mipCharacterString[3]; /* "m", the level's character and the terminator */
-
-    mipCharacterString[0] = 'm';
-    mipCharacterString[1] = CalculateIndexCharacter(mipLevel);
-    mipCharacterString[2] = '\0';
-
-    if (mipCharacterString[1])
-    {
-        rwstrcat(name, mipCharacterString);
-
-        if (maskName && maskName[0])
-        {
-            rwstrcat(maskName, mipCharacterString);
-        }
-    }
-
-    return TRUE;
-}
-
-/* RwTexDictionaryDestroy is inlined, with the RwTexDictionaryForAllTextures it inlines in turn */
-void *_rwTextureClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (RWTEXTUREGLOBAL(scratchMem))
-    {
-        RwFree(RWTEXTUREGLOBAL(scratchMem));
-        RWTEXTUREGLOBAL(scratchMem) = NULL;
-        RWTEXTUREGLOBAL(scratchMemSize) = 0;
-    }
-
-    if (RWTEXTUREGLOBAL(textureFreeList) && RWTEXTUREGLOBAL(texDictFreeList))
-    {
-        RwLLLink *cur, *end;
-
-        cur = rwLinkListGetFirstLLLink(&RWTEXTUREGLOBAL(texDictList));
-        end = rwLinkListGetTerminator(&RWTEXTUREGLOBAL(texDictList));
-
-        while (cur != end)
-        {
-            RwTexDictionary *dict = rwLLLinkGetData(cur, RwTexDictionary, lInInstance);
-            RwLLLink *next = rwLLLinkGetNext(cur);
-
-            if (dict == dummyTexDict)
-            {
-                RwTexDictionaryDestroy(dummyTexDict);
-                dummyTexDict = NULL;
-                break;
-            }
-
-            cur = next;
-        }
-    }
-
-    if (RWTEXTUREGLOBAL(textureFreeList))
-    {
-        RwFreeListDestroy(RWTEXTUREGLOBAL(textureFreeList));
-        RWTEXTUREGLOBAL(textureFreeList) = NULL;
-    }
-
-    if (RWTEXTUREGLOBAL(texDictFreeList))
-    {
-        RwFreeListDestroy(RWTEXTUREGLOBAL(texDictFreeList));
-        RWTEXTUREGLOBAL(texDictFreeList) = NULL;
-    }
-
-    textureModule.numInstances--;
-
-    return instance;
-}
-
 /* Storage shared by this module's initialization and the native free-list setters. */
 extern RwInt32 _rwTextureFreeListBlockSize;
 extern RwInt32 _rwTextureFreeListPreallocBlocks;
@@ -232,10 +142,9 @@ extern RwInt32 _rwTexDictionaryFreeListBlockSize;
 extern RwInt32 _rwTexDictionaryFreeListPreallocBlocks;
 static RwFreeList _rwTexDictionaryFreeList;
 
-/* The default find and mipmap callbacks _rwTextureOpen installs, defined further down. Declared here, by their first
-   user: at the top of the file, with batextur.h declaring _rwTextureOpen and _rwTextureClose, the free lists' numbers
-   swap _rwTextureOpen's RwEngineInstance and module offset registers (#2045's lea, symptom 2026-11-12-1657) */
-static RwTexture *TextureDefaultFind(const RwChar *name);
+/* The default find and mipmap callbacks installed by _rwTextureOpen. */
+extern RwTexture *TextureDefaultFind(const RwChar *name);
+extern RwBool TextureDefaultMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format);
 static RwRaster *TextureRasterDefaultBuildMipmaps(RwRaster *raster, RwImage *sourceImage);
 
 void *_rwTextureOpen(void *instance, RwInt32 offset, RwInt32 size)
@@ -295,7 +204,7 @@ void *_rwTextureOpen(void *instance, RwInt32 offset, RwInt32 size)
 
 /* Static in the SDK's object, as Android's: the original inlines it into TextureDefaultRead, and in it
    RwTextureCreate (a draft) and RwTextureSetName */
-static RwTexture *TextureDefaultNormalRead(const RwChar *name, const RwChar *maskName)
+RwTexture *TextureDefaultNormalRead(const RwChar *name, const RwChar *maskName)
 {
     RwRGBA MipPalette[rwTEXTUREMAXPALETTEENTRIES];
     RwChar mipName[rwTEXTUREMIPMAPNAMELENGTH];
@@ -372,30 +281,6 @@ static RwTexture *TextureDefaultNormalRead(const RwChar *name, const RwChar *mas
     else
     {
         RwTextureSetMaskName(texture, "");
-    }
-
-    return texture;
-}
-
-/* Static in the SDK's object; Android's form, with TextureDefaultNormalRead inlined (the original's 0x61c frame).
-   The functions after it are in the original's address order (TextureDefaultRead, PalettizeMipmaps,
-   TextureImageReadAndSize, TextureDefaultMipmapRead, TextureRasterDefaultBuildMipmaps, TextureDefaultFind; Android's
-   file has the helpers first). That order is what matches (s24, 2026-11-13): with PalettizeMipmaps' body above it,
-   VC6 keeps the image (whose address goes to it) in esi and the zero in ebx, apparently from what it has seen of the
-   callee (cl 13 does the same, docs/symptoms/2026-11-13-0720-*); defined below it, the image stays in memory and the
-   zero takes esi, as in the original (446 bytes -> match). The rwstrncpyChecked form of
-   RwTextureSetName/SetMaskName (tri4) gives the inline budget that calls RwTextureSetMaskName for "". */
-RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName)
-{
-    RwTexture *texture;
-
-    if (RWTEXTUREGLOBAL(mipmapping))
-    {
-        texture = TextureDefaultMipmapRead(name, maskName);
-    }
-    else
-    {
-        texture = TextureDefaultNormalRead(name, maskName);
     }
 
     return texture;
@@ -622,7 +507,7 @@ RwImage *TextureImageReadAndSize(const RwChar *name, const RwChar *maskName, RwI
 /* Static in the SDK's object; TextureDefaultRead, its only caller, is a draft compiled in the matching build for it. The
    automatic mipmaps' arm comes first and the cleanup loop pre-decrements, as the original's layout has them (Android
    has the arms the other way round and `while (mipLevel-- > 0)`). */
-static RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *maskName)
+RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *maskName)
 {
     RwImage *mipArray[rwTEXTUREMAXMIPLEVELS];
     RwRGBA MipPalette[rwTEXTUREMAXPALETTEENTRIES];
@@ -950,40 +835,4 @@ static RwRaster *TextureRasterDefaultBuildMipmaps(RwRaster *raster, RwImage *sou
     raster->cFormat |= autoMipmap;
 
     return raster;
-}
-
-/* RwTexDictionaryFindNamedTexture is inlined in both places */
-static RwTexture *TextureDefaultFind(const RwChar *name)
-{
-    RwTexDictionary *dict;
-    RwTexture *result;
-
-    dict = RWTEXTUREGLOBAL(currentTexDict);
-    if (dict)
-    {
-        result = RwTexDictionaryFindNamedTexture(dict, name);
-        return result;
-    }
-    else
-    {
-        RwLLLink *end, *cur;
-
-        end = rwLinkListGetTerminator(&RWTEXTUREGLOBAL(texDictList));
-        cur = rwLinkListGetFirstLLLink(&RWTEXTUREGLOBAL(texDictList));
-
-        while (cur != end)
-        {
-            dict = rwLLLinkGetData(cur, RwTexDictionary, lInInstance);
-
-            result = RwTexDictionaryFindNamedTexture(dict, name);
-            if (result)
-            {
-                return result;
-            }
-
-            cur = rwLLLinkGetNext(cur);
-        }
-    }
-
-    return NULL;
 }

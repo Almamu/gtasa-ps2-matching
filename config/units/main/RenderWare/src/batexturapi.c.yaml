@@ -36,5 +36,9 @@ matched:
 - RwTextureSetRaster
 - RwTextureSetReadCallBack
 - RwTextureValidatePlugins
+- TextureDefaultFind
+- TextureDefaultMipmapName
+- TextureDefaultRead
+- _rwTextureClose
 - _rwTextureGetAutoMipMapState
 - _rwTextureSetAutoMipMapState

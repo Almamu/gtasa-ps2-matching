@@ -13,7 +13,9 @@ fread = 0x0054C3E8; // type:func
 fseek = 0x0054C970; // type:func
 ftell = 0x0054CE80; // type:func
 fwrite = 0x0054D400; // type:func
+textureMipmapSuffixDigits = 0x0064E378; // size:0x11 (invented name)
 fileReadMode = 0x00667900; // size:0x4 (invented name)
+dummyTexDict = 0x00667990; // size:0x4
 nullTextureMaskName = 0x006679A0; // size:0x8 (invented name)
 
 // RenderWare Sky GS state, from the Sky SDK declarations and the basky object layout.
