@@ -15,31 +15,6 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/tool/anim
 extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
 RtAnimInterpolatorInfo RtAnimInterpolatorInfoBlock[rtANIMMAXINTERPOLATORS];
 
-RwBool RtAnimRegisterInterpolationScheme(RtAnimInterpolatorInfo *interpInfo)
-{
-    if (RtAnimInterpolatorInfoBlockNumEntries < rtANIMMAXINTERPOLATORS)
-    {
-        RwInt32 i;
-
-        for (i = 0; i < RtAnimInterpolatorInfoBlockNumEntries; i++)
-        {
-            if (RtAnimInterpolatorInfoBlock[i].typeID == interpInfo->typeID)
-            {
-                RWERROR((E_RT_ANIM_INTERP_IDINUSE));
-                return FALSE;
-            }
-        }
-
-        RtAnimInterpolatorInfoBlock[RtAnimInterpolatorInfoBlockNumEntries] = *interpInfo;
-        RtAnimInterpolatorInfoBlockNumEntries++;
-
-        return TRUE;
-    }
-
-    RWERROR((E_RT_ANIM_INTERP_BLOCKFULL));
-    return FALSE;
-}
-
 RtAnimInterpolatorInfo *RtAnimGetInterpolatorInfo(RwInt32 typeID)
 {
     RwInt32 i;

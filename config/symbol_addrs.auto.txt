@@ -12518,6 +12518,7 @@ aInteriorOccluders__10COcclusion = 0x00832E30;
 aActiveOccluders__10COcclusion = 0x00833100;
 g_waterCreatureMan = 0x008344E0;
 RtAnimAnimationFreeListSpace = 0x00835F00;
+D_00835F28 = 0x00835F28;
 gPS2SpriteBuffer = 0x00836270;
 gPS2WaterPacketBuffer = 0x0083CA90;
 D_0083D3B0 = 0x0083D3B0;
