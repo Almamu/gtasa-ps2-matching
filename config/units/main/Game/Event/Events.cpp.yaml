@@ -476,6 +476,7 @@ matched:
 - __dt__30CEventPotentialWalkIntoVehicleFv
 - __dt__6CEventFv
 - __nw__6CEventFUi
+- __sinit_Events.cpp
 constants:
   AccountForPedDamageStats__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponse+0x2c: 0x00663480
   AffectsPed__15CEventAttractorCFP4CPed+0x198: 0x00663284

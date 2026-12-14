@@ -532,7 +532,7 @@ nonmatching D_0065B62C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B62C
-    /* 55B7AC 0065B62C 10A36500 */ .word func_0065A310
+    /* 55B7AC 0065B62C 10A36500 */ .word __sinit_Events.cpp
 enddlabel D_0065B62C
 
 nonmatching D_0065B630
