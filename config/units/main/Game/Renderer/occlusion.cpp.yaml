@@ -5,6 +5,7 @@ matched:
 - FarAwayList__10COcclusion
 - Init__10COcclusionFv
 - ListWalkThroughFA__10COcclusion
+- NearCamera__9COccluderFv
 - NearbyList__10COcclusion
 - OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder
 - PreviousListWalkThroughFA__10COcclusion

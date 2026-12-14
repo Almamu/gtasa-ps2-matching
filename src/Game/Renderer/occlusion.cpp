@@ -517,9 +517,11 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 
 bool COccluder::NearCamera()
 {
-    return (TheCamera.GetPosition() - CVector(GetCenterX(), GetCenterY(), GetCenterZ())).Magnitude() -
-               MAX(GetLength(), GetWidth()) * 0.5f <
-           OCCLUDER_NEAR_CAMERA_DIST;
+    CVector delta, centre;
+    centre = CVector(GetCenterX(), GetCenterY(), GetCenterZ());
+    const CVector &camera = TheCamera.GetPosition();
+    delta.Set(camera.x - centre.x, camera.y - centre.y, camera.z - centre.z);
+    return delta.Magnitude() - 0.5f * MAX(GetLength(), GetWidth()) < OCCLUDER_NEAR_CAMERA_DIST;
 }
 
 bool CActiveOccluder::IsPointBehindOccluder(CVector Pos, float Radius)
