@@ -11,6 +11,7 @@ matched:
 - SetAmbientColours__Fv
 - SetBrightMarkerColours__Ff
 - SetDirectionalColours__FP10RwRGBAReal
+- SetLightColoursForPedsCarsAndObjects__Ff
 - SetLightsForInfraredVisionDefaultObjects__Fv
 - SetLightsForNightVision__Fv
 - SetLightsWithTimeOfDayColour__FP7RpWorld

@@ -2807,13 +2807,13 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17ADA8 0027AC28 7000013C */  lui        $at, %hi(D_007068C4)
     /* 17ADAC 0027AC2C C46821C4 */  lwc1       $f1, %lo(D_007068C4)($at)
     /* 17ADB0 0027AC30 81100646 */  sub.s      $f2, $f2, $f6
-    /* 17ADB4 0027AC34 100982E7 */  swc1       $f2, %gp_rel(D_0066BB00)($gp)
+    /* 17ADB4 0027AC34 100982E7 */  swc1       $f2, %gp_rel(m_BrightnessAddedToAmbientRed__10CTimeCycle)($gp)
     /* 17ADB8 0027AC38 7000013C */  lui        $at, %hi(D_007068C8)
     /* 17ADBC 0027AC3C C86820C4 */  lwc1       $f0, %lo(D_007068C8)($at)
     /* 17ADC0 0027AC40 41080546 */  sub.s      $f1, $f1, $f5
-    /* 17ADC4 0027AC44 140981E7 */  swc1       $f1, %gp_rel(D_0066BB04)($gp)
+    /* 17ADC4 0027AC44 140981E7 */  swc1       $f1, %gp_rel(m_BrightnessAddedToAmbientGreen__10CTimeCycle)($gp)
     /* 17ADC8 0027AC48 01000446 */  sub.s      $f0, $f0, $f4
-    /* 17ADCC 0027AC4C 180980E7 */  swc1       $f0, %gp_rel(D_0066BB08)($gp)
+    /* 17ADCC 0027AC4C 180980E7 */  swc1       $f0, %gp_rel(m_BrightnessAddedToAmbientBlue__10CTimeCycle)($gp)
   .L0027AC50:
     /* 17ADD0 0027AC50 3BC5023C */  lui        $v0, (0xC53B8000 >> 16)
     /* 17ADD4 0027AC54 800CA1C7 */  lwc1       $f1, 0xC80($sp)
