@@ -76,7 +76,7 @@ glabel RwStreamFindChunk
     /* 232D38 00332BB8 1C00A4AF */  sw         $a0, 0x1C($sp)
   .L00332BBC:
     /* 232D3C 00332BBC 1800A2AF */  sw         $v0, 0x18($sp)
-    /* 232D40 00332BC0 A0CA0C0C */  jal        func_00332A80
+    /* 232D40 00332BC0 A0CA0C0C */  jal        ChunkIsComplex
     /* 232D44 00332BC4 1000A427 */   addiu     $a0, $sp, 0x10
     /* 232D48 00332BC8 03006012 */  beqz       $s3, .L00332BD8
     /* 232D4C 00332BCC 2000A2AF */   sw        $v0, 0x20($sp)
