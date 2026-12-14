@@ -160,7 +160,7 @@ glabel func_00359970
     /* 259D08 00359B88 C00340AC */  sw         $zero, 0x3C0($v0)
     /* 259D0C 00359B8C CC0340AC */  sw         $zero, 0x3CC($v0)
     /* 259D10 00359B90 C80340AC */  sw         $zero, 0x3C8($v0)
-    /* 259D14 00359B94 3AA10D0C */  jal        func_003684E8
+    /* 259D14 00359B94 3AA10D0C */  jal        skyTexCacheCloseCache
     /* 259D18 00359B98 C40340AC */   sw        $zero, 0x3C4($v0)
     /* 259D1C 00359B9C 01000324 */  addiu      $v1, $zero, 0x1
     /* 259D20 00359BA0 401180AF */  sw         $zero, %gp_rel(D_0066C330)($gp)
