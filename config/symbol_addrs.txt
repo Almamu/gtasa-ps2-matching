@@ -1703,3 +1703,6 @@ _rpSkinGetMeshBoneRLE = 0x003734D0; // type:func
 
 // Both CMemoryHeap::MoveMemory overloads call this free-block selection helper.
 WhereShouldMemoryMove__11CMemoryHeapFPv = 0x0010DBD0; // type:func
+
+// CEntity::GetBoundRect transforms the four corners of the model bounding box.
+GetBoundRect__7CEntityCFv = 0x0022EFA0; // type:func

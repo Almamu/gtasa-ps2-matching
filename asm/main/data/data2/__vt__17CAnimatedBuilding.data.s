@@ -18,7 +18,7 @@ dlabel __vt__17CAnimatedBuilding
     /* 55C260 0065C0E0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55C264 0065C0E4 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55C268 0065C0E8 B0ED2200 */ .word DeleteRwObject__7CEntityFv
-    /* 55C26C 0065C0EC A0EF2200 */ .word func_0022EFA0
+    /* 55C26C 0065C0EC A0EF2200 */ .word GetBoundRect__7CEntityCFv
     /* 55C270 0065C0F0 90182000 */ .word ProcessControl__17CAnimatedBuildingFv
     /* 55C274 0065C0F4 A0182000 */ .word ProcessCollision__17CAnimatedBuildingFv
     /* 55C278 0065C0F8 20FB1800 */ .word ProcessShift__7CEntityFv

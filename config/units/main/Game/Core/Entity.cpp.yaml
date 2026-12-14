@@ -13,6 +13,7 @@ matched:
 - DoesNotCollideWithFlyers__7CEntityFv
 - FindTriggerPointCoors__7CEntityFi
 - GetBoundCentre__7CEntityCFv
+- GetBoundRect__7CEntityCFv
 - GetColModel__7CEntityFv
 - GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
 - GetIsOnScreen__7CEntityFv
@@ -25,6 +26,7 @@ matched:
 - ModifyMatrixForCrane__7CEntityFv
 - ModifyMatrixForTreeInWind__7CEntityFv
 - PreRenderForGlassWindow__7CEntityFv
+- PreRender__7CEntityFv
 - Remove__7CEntityFv
 - Render__7CEntityFv
 - SetModelIndexNoCreate__7CEntityFUi
