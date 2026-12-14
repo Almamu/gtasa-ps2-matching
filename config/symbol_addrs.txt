@@ -1791,3 +1791,7 @@ ProcessCommands1300To1399__14CRunningScriptFi = 0x003A7F90; // type:func
 // Script commands 1600 to 1699 and 1700 to 1799 (script9.cpp): jump tables from 0x642 and 0x6A4.
 ProcessCommands1600To1699__14CRunningScriptFi = 0x0049AB10; // type:func
 ProcessCommands1700To1799__14CRunningScriptFi = 0x0049D820; // type:func
+
+// Script commands 1800 to 1899 and 1900 to 1999 (script10.cpp): jump tables from 0x708 and 0x76C.
+ProcessCommands1800To1899__14CRunningScriptFi = 0x004D1080; // type:func
+ProcessCommands1900To1999__14CRunningScriptFi = 0x004D4470; // type:func

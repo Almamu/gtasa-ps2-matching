@@ -29,6 +29,7 @@ matched:
 - IsSimpleTask__12CTaskComplexCFv
 - MakeAbortable__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP4CPediPC6CEvent
 - MarkAttractorScriptBrainWithThisNameAsNoLongerNeeded__17CScriptsForBrainsFPCc
+- ProcessCommands1900To1999__14CRunningScriptFi
 - ProcessPed__24CTaskSimpleCarDriveTimedFP4CPed
 - ProcessWaitingForScriptBrainArray__11CTheScriptsFv
 - RemoveFromWaitingForScriptBrainArray__11CTheScriptsFP7CEntitys
@@ -46,5 +47,6 @@ matched:
 - __dt__24CTaskSimpleCarDriveTimedFv
 - __dt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_Fv
 constants:
+  ProcessCommands1900To1999__14CRunningScriptFi+0x58: 0x00651BD0
   ScriptTaskPickUpObject__14CRunningScriptFi+0xa8: 0x00668278
   ScriptTaskPickUpObject__14CRunningScriptFi+0xd0: 0x00668280
