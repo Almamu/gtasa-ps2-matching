@@ -11,6 +11,7 @@ matched:
 - viBufModifyPts
 - viBufPutTs
 - viBufReset
+- viBufRestartDMA
 - viBufStopDMA
 constants:
   viBufAddDMA+0x2c: 0x0089D220
