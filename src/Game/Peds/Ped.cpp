@@ -122,6 +122,7 @@ float fTempBikeY = 0.7f;
 float fTempBikeZ = 0.65f;
 
 static CVector vecVehicleSeatPosOffset(0.0f, 0.0f, -0.5f);
+static CColPoint aTempPedColPts[MAX_COLLISION_POINTS];
 CVector vecTestTemp(-1.0f, -1.0f, -1.0f);
 
 CVector aStdBonePosisions[303] = {
@@ -161,8 +162,6 @@ static const float FALL_HURT_SPEED_DIE = -0.6f;
 const float BIKE_RIDING_SKILL_LIMIT = 1000.0f;
 
 #include "../Core/Main.h"
-
-static CColPoint aTempPedColPts[MAX_COLLISION_POINTS];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Ped.cpp has 208 of their 209 values as literals too, and no name is

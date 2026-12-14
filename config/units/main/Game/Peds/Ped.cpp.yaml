@@ -116,6 +116,10 @@ matched:
 - __dt__4CPedFv
 - __nw__4CPedFUi
 - __nw__4CPedFUii
+- __sinit_Ped.cpp
+- aStdBonePosisions
+- vecTestTemp
+- vecVehicleSeatPosOffset
 constants:
   AddWeaponModel__4CPedFi+0x84: 0x005F8D88
   AddWeaponModel__4CPedFi+0x120: 0x005F8D98
@@ -173,6 +177,7 @@ constants:
   UpdatePosition__4CPedFv+0x440: 0x00663910
   UpdatePosition__4CPedFv+0x560: 0x006637C0
   UpdatePosition__4CPedFv+0x5b0: 0x00663914
+  __sinit_Ped.cpp+0x308: 0x00663370
   aTempPedColPts: 0x006A0310
   fBikeBodyWobble: 0x00665098
   fBikeNeckWobble: 0x00665094
@@ -180,6 +185,7 @@ constants:
   particleProduceFootDust__FP4CPedRC7CVectorfi: 0x00197320
   particleProduceFootDust__FP4CPedRC7CVectorfi+0x178: 0x00663830
   particleProduceFootSplash__FP4CPedRC7CVectorfi: 0x001970E0
+  vecVehicleSeatPosOffset: 0x006A0300
 shared:
   CalculateNewVelocity__4CPedFv+0x2c: 0x006632C0
   CalculateNewVelocity__4CPedFv+0xf4: 0x00663764
@@ -231,6 +237,10 @@ copies:
     SetPedPositionInCar__4CPedFv+0x3b0: 0x00663424
   UpdatePosition__4CPedFv:
     CalculateNewVelocity__4CPedFv+0x5a4: 0x006638F0
+  __sinit_Ped.cpp:
+    CalculateNewVelocity__4CPedFv+0x124: 0x00663368
+    DoFootLanded__4CPedFbUc+0x390: 0x0066335C
+    PreRenderAfterTest__4CPedFv+0x1108: 0x00663348
   particleProduceFootDust__FP4CPedRC7CVectorfi:
     CalculateNewVelocity__4CPedFv+0x88: 0x006636EC
     CalculateNewVelocity__4CPedFv+0x124: 0x0066382C
@@ -248,3 +258,10 @@ borrows:
     PlayFootSteps__4CPedFv+0x2a8: 0x00663320
   ProcessControl__4CPedFv:
     CalculateNewVelocity__4CPedFv+0x580: 0x0066380C
+  __sinit_Ped.cpp:
+    CalculateNewVelocity__4CPedFv+0xf4: 0x00663364
+    DoFootLanded__4CPedFbUc+0xc4: 0x00663284
+    PlayFootSteps__4CPedFv+0x6ac: 0x00663308
+    PositionAnyPedOutOfCollision__4CPedFv+0x17c: 0x00663360
+    __sinit_Ped.cpp+0x78: 0x00663304
+    __sinit_Ped.cpp+0x300: 0x0066336C
