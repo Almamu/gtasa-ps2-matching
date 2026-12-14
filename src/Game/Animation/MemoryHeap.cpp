@@ -520,6 +520,16 @@ char *CMemoryHeap::MoveHeapBlock(HeapFreeBlockDesc *pNewBlock, HeapBlockDesc *pO
     return (char *)GetMemPtrFromHeapBlock(&pNewBlock->hb);
 }
 
+static inline bool IsRestrictedMoveSizeAllowed(size_t newSize, const size_t &oldSize)
+{
+    const float newSizeInBytes = newSize;
+    return newSizeInBytes < sizeof(HeapBlockDesc) + HEAP_RESTRICTED_MOVE_MAX_GROWTH * oldSize;
+}
+
+// TODO(#378): Confirm the original CSE setting. The PS2 reloads the block size
+// for the free-list search and again for the restricted-growth check.
+#pragma push
+#pragma opt_common_subs off
 HeapFreeBlockDesc *CMemoryHeap::WhereShouldMemoryMove(void *pMem)
 {
     HeapBlockDesc *pBlock = GetHeapBlockFromMemPtr(pMem);
@@ -527,26 +537,38 @@ HeapFreeBlockDesc *CMemoryHeap::WhereShouldMemoryMove(void *pMem)
     HeapFreeBlockDesc *pNewBlock;
     int32 totalSize = (int32)pBlock->blockSize;
 
+    if (!pBlock->isAllocated)
+    {
+        printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 958);
+        __I_break(1);
+    }
+
     // the block's size once merged with its free neighbours: only worth moving if a free block elsewhere fits it
     // without taking the whole hole
     pNextBlock = GetNextHeapBlock(pBlock);
 
     if (!pNextBlock->isAllocated)
         totalSize += pNextBlock->blockSize + sizeof(HeapBlockDesc);
-    if (!pBlock->m_pPrevBlock->isAllocated)
-        totalSize += pBlock->m_pPrevBlock->blockSize + sizeof(HeapBlockDesc);
+    HeapBlockDesc *pPrevBlock = pBlock->m_pPrevBlock;
+    if (!pPrevBlock->isAllocated)
+        totalSize += pPrevBlock->blockSize + sizeof(HeapBlockDesc);
 
-    if (totalSize == pBlock->blockSize)
+    const size_t size = pBlock->blockSize;
+    if (totalSize == size)
         return NULL;
 
-    pNewBlock = m_startFreeBlock.FindSmallestFreeBlock((int32)pBlock->blockSize);
-    if (pNewBlock->hb.blockSize < totalSize - sizeof(HeapBlockDesc) &&
-        (m_restrictMemoryMove == false ||
-         pNewBlock->hb.blockSize < pBlock->blockSize * HEAP_RESTRICTED_MOVE_MAX_GROWTH + sizeof(HeapBlockDesc)))
+    pNewBlock = m_startFreeBlock.m_pNextFreeBlock;
+    size_t newBlockSize;
+    while ((newBlockSize = pNewBlock->hb.blockSize) < size)
+        pNewBlock = pNewBlock->m_pNextFreeBlock;
+    if (newBlockSize < totalSize - sizeof(HeapBlockDesc) &&
+        (!m_restrictMemoryMove || IsRestrictedMoveSizeAllowed(newBlockSize, pBlock->blockSize)))
         return pNewBlock;
 
     return NULL;
 }
+
+#pragma pop
 
 void *CMemoryHeap::MoveMemory(void *pMem)
 {

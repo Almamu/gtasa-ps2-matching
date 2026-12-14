@@ -1646,3 +1646,6 @@ LightSync = 0x0037D670; // type:func
 _rpSkinGetMeshBoneRemapIndices = 0x003734C0; // type:func
 _rpSkinGetMeshBoneRLECount = 0x003734C8; // type:func
 _rpSkinGetMeshBoneRLE = 0x003734D0; // type:func
+
+// Both CMemoryHeap::MoveMemory overloads call this free-block selection helper.
+WhereShouldMemoryMove__11CMemoryHeapFPv = 0x0010DBD0; // type:func

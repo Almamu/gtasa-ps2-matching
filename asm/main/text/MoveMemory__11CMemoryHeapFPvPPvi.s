@@ -40,7 +40,7 @@ glabel MoveMemory__11CMemoryHeapFPvPPvi
     /* E48C 0010E30C 4D000000 */  break      0, 1
   .L0010E310:
     /* E490 0010E310 2D208002 */  daddu      $a0, $s4, $zero
-    /* E494 0010E314 F436040C */  jal        func_0010DBD0
+    /* E494 0010E314 F436040C */  jal        WhereShouldMemoryMove__11CMemoryHeapFPv
     /* E498 0010E318 2D286002 */   daddu     $a1, $s3, $zero
     /* E49C 0010E31C 2D904000 */  daddu      $s2, $v0, $zero
     /* E4A0 0010E320 27014012 */  beqz       $s2, .L0010E7C0
