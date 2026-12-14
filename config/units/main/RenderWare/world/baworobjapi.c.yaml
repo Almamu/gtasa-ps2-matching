@@ -19,6 +19,9 @@ matched:
 - RwCameraGetWorld
 - _rpWorldObjRegisterExtensions
 constants:
+  WorldAddClumpAtomic: 0x0038C578
+  WorldAddClumpCamera: 0x0038C668
+  WorldAddClumpLight: 0x0038C5F0
   WorldCopyAtomicExt: 0x0038C310
   WorldCopyCameraExt: 0x0038C218
   WorldCopyClumpExt: 0x0038C418
@@ -27,6 +30,9 @@ constants:
   WorldInitClumpExt: 0x0038C3E8
   WorldObjectClose: 0x0038C128
   WorldObjectOpen: 0x0038C048
+  WorldRemoveClumpAtomic: 0x0038C5A8
+  WorldRemoveClumpCamera: 0x0038C698
+  WorldRemoveClumpLight: 0x0038C620
   readGeometryMesh: 0x0038C710
   readGeometryNative: 0x0038C798
   readSectorMesh: 0x0038C8A0

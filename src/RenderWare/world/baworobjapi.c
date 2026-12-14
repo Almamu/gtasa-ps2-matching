@@ -612,9 +612,27 @@ RpWorld *RpWorldRemoveAtomic(RpWorld *world, RpAtomic *atomic)
     return world;
 }
 
-extern RpAtomic *func_0038C578(RpAtomic *, void *);
-extern RpLight *func_0038C5F0(RpLight *, void *);
-extern RwCamera *func_0038C668(RwCamera *, void *);
+static RpAtomic *WorldAddClumpAtomic(RpAtomic *atomic, void *data)
+{
+    RpWorldAddAtomic((RpWorld *)data, atomic);
+
+    return atomic;
+}
+
+static RpLight *WorldAddClumpLight(RpLight *light, void *data)
+{
+    RpWorldAddLight((RpWorld *)data, light);
+
+    return light;
+}
+
+static RwCamera *WorldAddClumpCamera(RwCamera *camera, void *data)
+{
+    RpWorldAddCamera((RpWorld *)data, camera);
+
+    return camera;
+}
+
 extern RpClump *RpClumpForAllCameras(RpClump *, RwCameraCallBack, void *);
 extern RwMatrix *func_00334700(RwMatrix *, void *);
 RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump)
@@ -626,9 +644,9 @@ RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump)
     world->numClumpsInWorld++;
     clumpExt->world = world;
 
-    RpClumpForAllAtomics(clump, func_0038C578, world);
-    RpClumpForAllLights(clump, func_0038C5F0, world);
-    RpClumpForAllCameras(clump, func_0038C668, world);
+    RpClumpForAllAtomics(clump, WorldAddClumpAtomic, world);
+    RpClumpForAllLights(clump, WorldAddClumpLight, world);
+    RpClumpForAllCameras(clump, WorldAddClumpCamera, world);
 
     if (clumpFrame)
     {
@@ -641,9 +659,45 @@ RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump)
     return world;
 }
 
-extern RpAtomic *func_0038C5A8(RpAtomic *, void *);
-extern RpLight *func_0038C620(RpLight *, void *);
-extern RwCamera *func_0038C698(RwCamera *, void *);
+static RpAtomic *WorldRemoveClumpAtomic(RpAtomic *atomic, void *data)
+{
+    RpWorld *const world = (RpWorld *)data;
+    RpWorldAtomicExt *atomicExt = WORLDATOMICEXTFROMATOMIC(atomic);
+
+    if (atomicExt && world == atomicExt->world)
+    {
+        RpWorldRemoveAtomic(world, atomic);
+    }
+
+    return atomic;
+}
+
+static RpLight *WorldRemoveClumpLight(RpLight *light, void *data)
+{
+    RpWorld *const world = (RpWorld *)data;
+    RpWorldLightExt *lightExt = WORLDLIGHTEXTFROMLIGHT(light);
+
+    if (lightExt && world == lightExt->world)
+    {
+        RpWorldRemoveLight(world, light);
+    }
+
+    return light;
+}
+
+static RwCamera *WorldRemoveClumpCamera(RwCamera *camera, void *data)
+{
+    RpWorld *const world = (RpWorld *)data;
+    RpWorldCameraExt *cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
+
+    if (cameraExt && world == cameraExt->world)
+    {
+        RpWorldRemoveCamera(world, camera);
+    }
+
+    return camera;
+}
+
 extern RwInt32 func_003331D8(RwInt32, ...);
 extern RwError *func_003332A0(RwError *);
 
@@ -673,9 +727,9 @@ RpWorld *RpWorldRemoveClump(RpWorld *world, RpClump *clump)
 
         rwLinkListRemoveLLLink(&clump->inWorldLink);
 
-        RpClumpForAllAtomics(clump, func_0038C5A8, world);
-        RpClumpForAllLights(clump, func_0038C620, world);
-        RpClumpForAllCameras(clump, func_0038C698, world);
+        RpClumpForAllAtomics(clump, WorldRemoveClumpAtomic, world);
+        RpClumpForAllLights(clump, WorldRemoveClumpLight, world);
+        RpClumpForAllCameras(clump, WorldRemoveClumpCamera, world);
 
         clumpExt->world = NULL;
 
