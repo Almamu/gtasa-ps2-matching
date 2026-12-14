@@ -1,6 +1,6 @@
 src: src/RenderWare/src/babinfrmapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing
+flags: -O2 -fstrict-aliasing -freduce-all-givs -funroll-loops
 matched:
 - RwFrameListSetAutoUpdate
 - RwFrameRegisterPluginStream
@@ -8,5 +8,7 @@ matched:
 - _rwFrameListDeinitialize
 - _rwFrameListFindFrame
 - _rwFrameListInitialize
+- _rwFrameListStreamGetSize
+- _rwFrameListStreamWrite
 constants:
   breadthFirst: 0x0033B8A0
