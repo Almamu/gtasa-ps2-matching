@@ -17,6 +17,7 @@ typedef unsigned long OctantMap;
 enum
 {
     palQuantChannelCount = 4,
+    palQuantChannelBits = 8,
     palQuantBranchBits = 4,
     palQuantBranchCount = 1 << palQuantBranchBits,
     palQuantMaxPalette = 256
@@ -60,6 +61,10 @@ typedef struct RwPalQuant
     RwFreeList *cubefreelist;
 } RwPalQuant;
 
+extern void func_0034A408(_rwPalQuantLeafNode *leaf, const RwRGBA *origin); /* Adjust the leaf to its color origin. */
+extern void func_0034A518(_rwPalQuantLeafNode *result, const _rwPalQuantLeafNode *first, const _rwPalQuantLeafNode *second); /* StatsAdd */
+extern void func_0034A788(RwRGBA *color, _rwPalQuantLeafNode *leaf); /* RepresentativeColor */
+
 // Traverses one nibble per branch until it reaches the palette index (0x0034CFC4–0x0034CFE4).
 RwUInt8 GetIndex(_rwPalQuantOctNode *root, OctantMap octants, RwInt32 depth)
 {
@@ -95,4 +100,106 @@ void RwPalQuantTerm(RwPalQuant *pq)
     DeleteOctTree(pq, pq->root, QuantDepth);
     pq->root = NULL;
     RwFreeListDestroy(pq->cubefreelist);
+}
+
+static inline void InitLeaf(_rwPalQuantLeafNode *Leaf)
+{
+    Leaf->palIndex = 0;
+    Leaf->weight = 0.0f;
+    Leaf->ac.red = 0.0f;
+    Leaf->ac.green = 0.0f;
+    Leaf->ac.blue = 0.0f;
+    Leaf->ac.alpha = 0.0f;
+    Leaf->var = 0.0f;
+}
+
+_rwPalQuantLeafNode *CalcNodeWeights(_rwPalQuantOctNode *root, RwRGBA *origin, RwInt32 depth)
+{
+    _rwPalQuantLeafNode *result = NULL;
+
+    if (root)
+    {
+        result = &root->Leaf;
+
+        if (depth > 0)
+        {
+            RwInt32 i;
+
+            InitLeaf(result);
+
+            for (i = 0; i < palQuantBranchCount; i++)
+            {
+                RwRGBA suborigin;
+                /* Convert the tree level to the bit position in a full channel (0x0034CC08–0x0034CC14). */
+                RwUInt32 depthBias = QuantDepth - (palQuantChannelBits - 1);
+                RwInt32 shift = depth - depthBias;
+                _rwPalQuantLeafNode *leaf;
+
+                suborigin.red = origin->red + (((i >> 3) & 1) << shift);
+                suborigin.green = origin->green + (((i >> 2) & 1) << shift);
+                suborigin.blue = origin->blue + (((i >> 1) & 1) << shift);
+                suborigin.alpha = origin->alpha + ((i & 1) << shift);
+
+                leaf = CalcNodeWeights(root->Branch.dir[i], &suborigin, depth - 1);
+                if (leaf)
+                {
+                    func_0034A518(&root->Leaf, &root->Leaf, leaf);
+                }
+            }
+        }
+        else
+        {
+            func_0034A408(result, origin);
+        }
+    }
+
+    return result;
+}
+
+RwInt32 CountLeafs(_rwPalQuantOctNode *root, RwInt32 depth)
+{
+    RwInt32 n = 0;
+
+    if (root)
+    {
+        if (depth > 0)
+        {
+            RwInt32 i;
+
+            for (i = 0; i < palQuantBranchCount; i++)
+            {
+                n += CountLeafs(root->Branch.dir[i], depth - 1);
+            }
+        }
+        else
+        {
+            n = 1;
+        }
+    }
+
+    return n;
+}
+
+RwInt32 ExtractNodes(_rwPalQuantOctNode *root, RwRGBA *palette, RwInt32 nodeIndex, RwInt32 depth)
+{
+    if (root)
+    {
+        if (depth > 0)
+        {
+            RwInt32 i;
+
+            for (i = 0; i < palQuantBranchCount; i++)
+            {
+                nodeIndex = ExtractNodes(root->Branch.dir[i], palette, nodeIndex, depth - 1);
+            }
+        }
+        else
+        {
+            func_0034A788(&palette[nodeIndex], &root->Leaf);
+            root->Leaf.palIndex = (RwUInt8)nodeIndex;
+            nodeIndex++;
+        }
+    }
+
+    return nodeIndex;
 }
