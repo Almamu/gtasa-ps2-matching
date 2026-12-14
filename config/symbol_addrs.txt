@@ -56,6 +56,14 @@ SkinGeometryCopy = 0x00374BC0; // type:func
 SkinAtomicConstructor = 0x00374BC8; // type:func
 SkinAtomicDestructor = 0x00374BE0; // type:func
 SkinAtomicCopy = 0x00374C00; // type:func
+RpSkinAtomicGetType = 0x003749A8; // type:func
+SkinOpen = 0x003749D8; // type:func
+SkinGeometryDestructor = 0x00374B50; // type:func
+SkinAtomicWrite = 0x00374E20; // type:func
+SkinAtomicGetSize = 0x00374E28; // type:func
+_rpSkinDeinitialize = 0x003753F0; // type:func
+_rpSkinPipelinesCreate = 0x00375448; // type:func
+_rpSkinPipelinesDestroy = 0x00375450; // type:func
 
 // RenderWare animation interpolator callbacks.
 RtAnimInterpolatorSetAnimLoopCallBack = 0x003C1338; // type:func

@@ -1,5 +1,7 @@
 #include <rpskin.h>
 
+#include <string.h>
+
 typedef struct SkinBoneData
 {
     RwUInt32 numBones;
@@ -15,13 +17,24 @@ typedef struct SkinVertexMaps
     RwMatrixWeights *matrixWeights;
 } SkinVertexMaps;
 
+typedef struct SkinSplitData
+{
+    RwUInt32 boneLimit;
+    RwUInt32 numMeshes;
+    RwUInt32 numRLE;
+    RwUInt8 *matrixRemapIndices;
+    RwUInt8 *meshRLECount;
+    RwUInt8 *meshRLE;
+} SkinSplitData;
+
 struct RpSkin
 {
     SkinBoneData boneData;
     SkinVertexMaps vertexMaps;
-    /* The PS2 split query reads the mesh count at offset 0x30 (0x00374910). */
-    RwUInt8 reserved[0x14];
-    RwUInt32 numSplitMeshes;
+    /* The PS2 split data begins at 0x2C (0x003735CC). */
+    RwUInt8 platformData[0x10];
+    SkinSplitData skinSplitData;
+    void *unaligned;
 };
 
 typedef struct SkinAtomicData
@@ -34,11 +47,32 @@ typedef struct SkinGlobals
     RwInt32 engineOffset;
     RwInt32 atomicOffset;
     RwInt32 geometryOffset;
+    RwMatrix *alignedMatrixCache;
+    void *unalignedMatrixCache;
+    RwUInt32 numMatrices;
+    RwFreeList *freeList;
+    RwModuleInfo module;
 } SkinGlobals;
 
 extern SkinGlobals D_006011C0;
 extern RwInt32 D_00667B34;
 extern RwInt32 D_00667B38;
+extern RwFreeList D_0082A900;
+
+enum
+{
+    rwID_SKINPLUGIN = 0x116,
+    rwID_MATERIALEFFECTSPLUGIN = 0x120,
+    rwID_TOONPLUGIN = 0x12E,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rpSKINPIPELINESKINGENERIC = 1,
+    rpSKINPIPELINESKINMATFX = 2,
+    rpSKINPIPELINESKINTOON = 4,
+    rpSKINMAXBONES = 256
+};
+
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment,
+                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 
 #define RPSKINATOMICGETDATA(atomic) RWPLUGINOFFSET(SkinAtomicData, (atomic), D_006011C0.atomicOffset)
 #define RPSKINATOMICGETCONSTDATA(atomic) RWPLUGINOFFSET(const SkinAtomicData, (atomic), D_006011C0.atomicOffset)
@@ -88,7 +122,7 @@ const RwMatrix *RpSkinGetSkinToBoneMatrices(RpSkin *skin)
 
 RwBool RpSkinIsSplit(RpSkin *skin)
 {
-    return skin->numSplitMeshes > 0;
+    return skin->skinSplitData.numMeshes > 0;
 }
 
 void *SkinGeometryConstructor(void *object, RwInt32 offset, RwInt32 size)
@@ -124,4 +158,146 @@ void *SkinAtomicCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwI
 {
     RPSKINATOMICGETDATA(dstObject)->hierarchy = RPSKINATOMICGETCONSTDATA(srcObject)->hierarchy;
     return dstObject;
+}
+
+extern RpGeometry *func_00374E30(RpGeometry *geometry);
+RwBool _rpSkinSplitDataDestroy(RpSkin *skin)
+{
+    SkinSplitData *skinSplitData = &skin->skinSplitData;
+
+    if (skinSplitData->matrixRemapIndices)
+    {
+        RwFree(skinSplitData->matrixRemapIndices);
+    }
+
+    skinSplitData->boneLimit = 0;
+    skinSplitData->numMeshes = 0;
+    skinSplitData->numRLE = 0;
+    skinSplitData->matrixRemapIndices = NULL;
+    skinSplitData->meshRLECount = NULL;
+    skinSplitData->meshRLE = NULL;
+    return TRUE;
+}
+
+RpSkin *RpSkinDestroy(RpSkin *skin)
+{
+    if (skin->unaligned)
+    {
+        RwFree(skin->unaligned);
+    }
+
+    _rpSkinSplitDataDestroy(skin);
+    RWSRCGLOBAL(memoryFree)(D_006011C0.freeList, skin);
+    return NULL;
+}
+
+RpGeometry *_rpSkinDeinitialize(RpGeometry *geometry)
+{
+    return geometry;
+}
+
+RpGeometry *RpSkinGeometrySetSkin(RpGeometry *geometry, RpSkin *skin)
+{
+    RpSkin *oldSkin = *RPSKINGEOMETRYGETDATA(geometry);
+
+    if (skin != oldSkin)
+    {
+        if (oldSkin)
+        {
+            _rpSkinDeinitialize(geometry);
+        }
+
+        *RPSKINGEOMETRYGETDATA(geometry) = skin;
+        if (skin && !func_00374E30(geometry))
+        {
+            return NULL;
+        }
+    }
+
+    return geometry;
+}
+
+RpSkinType RpSkinAtomicGetType(RpAtomic *atomic)
+{
+    RxPipeline *pipeline = atomic->pipeline;
+
+    RpSkinType type = rpNASKINTYPE;
+
+    if (pipeline->pluginId == rwID_SKINPLUGIN)
+    {
+        type = (RpSkinType)pipeline->pluginData;
+    }
+
+    return type;
+}
+
+void *SkinGeometryDestructor(void *object, RwInt32 offset, RwInt32 size)
+{
+    RpGeometry *geometry = (RpGeometry *)object;
+    RpSkin *skin = *RPSKINGEOMETRYGETDATA(geometry);
+
+    if (skin)
+    {
+        _rpSkinDeinitialize(geometry);
+        *RPSKINGEOMETRYGETDATA(geometry) = RpSkinDestroy(skin);
+    }
+
+    return object;
+}
+
+RwStream *SkinAtomicWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
+                          RwInt32 sizeInObject)
+{
+    return stream;
+}
+
+RwInt32 SkinAtomicGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)
+{
+    return 0;
+}
+
+RwBool _rpSkinPipelinesCreate(RwUInt32 pipelines)
+{
+    return TRUE;
+}
+
+RwBool _rpSkinPipelinesDestroy(void)
+{
+    return TRUE;
+}
+
+void *SkinOpen(void *instance, RwInt32 offset, RwInt32 pluginSize)
+{
+    if (D_006011C0.module.numInstances == 0)
+    {
+        RwUInt32 pipes;
+        RwUInt32 size;
+
+        pipes = rpSKINPIPELINESKINGENERIC;
+
+        if (RwEngineGetPluginOffset(rwID_MATERIALEFFECTSPLUGIN) != -1)
+        {
+            pipes |= rpSKINPIPELINESKINMATFX;
+        }
+
+        if (RwEngineGetPluginOffset(rwID_TOONPLUGIN) != -1)
+        {
+            pipes |= rpSKINPIPELINESKINTOON;
+        }
+
+        _rpSkinPipelinesCreate(pipes);
+
+        D_006011C0.freeList =
+            func_00335D38(sizeof(RpSkin), D_00667B34, sizeof(RwUInt32), D_00667B38, &D_0082A900,
+                          rwID_SKINPLUGIN | rwMEMHINTDUR_GLOBAL);
+
+        size = sizeof(RwMatrix) * rpSKINMAXBONES + 15;
+        D_006011C0.unalignedMatrixCache = RwMalloc(size, rwID_SKINPLUGIN | rwMEMHINTDUR_GLOBAL);
+        memset(D_006011C0.unalignedMatrixCache, 0, size);
+        D_006011C0.alignedMatrixCache = (RwMatrix *)(((RwUInt32)D_006011C0.unalignedMatrixCache + 15) & ~15);
+    }
+
+    D_006011C0.module.numInstances++;
+
+    return instance;
 }
