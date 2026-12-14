@@ -26,6 +26,7 @@ matched:
 - ObjectFireDamage__7CObjectFfP7CEntity
 - PreRender__7CObjectFv
 - ProcessControlLogic__7CObjectFv
+- ProcessControl__7CObjectFv
 - ProcessSamSiteBehaviour__7CObjectFv
 - ProcessTrainCrossingBehaviour__7CObjectFv
 - RefModelInfo__7CObjectFi
@@ -52,4 +53,7 @@ matched:
 - __nw__7CObjectFUii
 constants:
   CanBeDeleted__7CObjectFv+0xc: 0x0064C0C0
+  ProcessControl__7CObjectFv+0xa40: 0x00665224
+  ProcessControl__7CObjectFv+0xa88: 0x00665228
+  ProcessControl__7CObjectFv+0xac8: 0x0066522C
   SpecialEntityCalcCollisionSteps__7CObjectFRbRb+0x624: 0x00665230

@@ -19,7 +19,7 @@ dlabel __vt__11CProjectile
     /* 55C194 0065C014 B0171B00 */ .word func_001B17B0
     /* 55C198 0065C018 B0ED2200 */ .word DeleteRwObject__7CEntityFv
     /* 55C19C 0065C01C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
-    /* 55C1A0 0065C020 70181B00 */ .word func_001B1870
+    /* 55C1A0 0065C020 70181B00 */ .word ProcessControl__7CObjectFv
     /* 55C1A4 0065C024 40E52400 */ .word ProcessCollision__9CPhysicalFv
     /* 55C1A8 0065C028 E0F52400 */ .word ProcessShift__9CPhysicalFv
     /* 55C1AC 0065C02C 10FC2400 */ .word TestCollision__9CPhysicalFb
