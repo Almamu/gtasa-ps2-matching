@@ -21,6 +21,7 @@ enum
 
 extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
 extern RwUInt32 func_0037B3B0(const RpGeometry *geometry);
+extern RpGeometry *RpGeometryCreateSpace(RwReal radius);
 extern const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream);
 extern const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
@@ -451,6 +452,59 @@ RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic)
     }
 
     return NULL;
+}
+
+RpClump *RpClumpCreateSpace(const RwV3d *position, RwReal radius)
+{
+    RpClump *clump;
+    RpGeometry *geometry;
+    RwFrame *frame;
+    RpAtomic *atomic;
+    RwV3d *pos;
+
+    geometry = RpGeometryCreateSpace(radius);
+    if (!geometry)
+    {
+        return NULL;
+    }
+
+    frame = RwFrameCreate();
+    if (!frame)
+    {
+        RpGeometryDestroy(geometry);
+        return NULL;
+    }
+
+    pos = &RwFrameGetMatrix(frame)->pos;
+    *pos = *position;
+
+    atomic = RpAtomicCreate();
+    if (!atomic)
+    {
+        RwFrameDestroy(frame);
+        RpGeometryDestroy(geometry);
+        return NULL;
+    }
+
+    clump = RpClumpCreate();
+    if (!clump)
+    {
+        RpAtomicDestroy(atomic);
+        RwFrameDestroy(frame);
+        RpGeometryDestroy(geometry);
+        return NULL;
+    }
+
+    RpAtomicSetFrame(atomic, frame);
+    RpAtomicSetGeometry(atomic, geometry, 0);
+    /* The space atomic is excluded from rendering (0x00379410–0x00379420). */
+    RpAtomicSetFlags(atomic, RpAtomicGetFlags(atomic) & ~rpATOMICRENDER);
+    RpGeometryDestroy(geometry);
+
+    RpClumpAddAtomic(clump, atomic);
+    RpClumpSetFrame(clump, frame);
+
+    return clump;
 }
 
 inline RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwUInt32 flags)

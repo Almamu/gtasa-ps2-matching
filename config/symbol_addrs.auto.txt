@@ -3996,6 +3996,7 @@ _rpClumpRegisterExtensions = 0x003790E8; // type:func
 AtomicDefaultRenderCallBack = 0x00379178; // type:func
 RpClumpForAllAtomics = 0x003791C8; // type:func
 RpAtomicSetFrame = 0x00379340; // type:func
+RpClumpCreateSpace = 0x00379378; // type:func
 RpClumpRender = 0x00379478; // type:func
 RpClumpRemoveAtomic = 0x00379500; // type:func
 RpClumpAddAtomic = 0x00379528; // type:func

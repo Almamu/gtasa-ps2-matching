@@ -28,6 +28,7 @@ matched:
 - RpClumpAddCamera
 - RpClumpAddLight
 - RpClumpClone
+- RpClumpCreateSpace
 - RpClumpDestroy
 - RpClumpForAllAtomics
 - RpClumpForAllCameras
