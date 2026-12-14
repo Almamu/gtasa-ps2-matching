@@ -96,9 +96,6 @@ public:
     static void SetAtomicRenderCallback(RpAtomic *pAtomic, RpAtomicCallBackRender renderCB);
     static void SetRenderWareCamera(RwCamera *pCamera);
     static float GetDistanceSquaredFromCamera(RwV3d *pVec);
-    static void RenderWeaponPedsForPC();
-    static void ResetWeaponPedsForPC() { ms_weaponPedsForPC.Clear(); }
-    static void AddWeaponPedForPC(CPed *pPed) { ms_weaponPedsForPC.Insert(pPed); }
 private:
     static void *AtomicConstructor(void *atom, RwInt32 offset, RwInt32 size);
     static void *AtomicCopyConstructor(void *pDestAtom, const void *pSrcAtom, RwInt32 offset, RwInt32 size);
@@ -146,7 +143,6 @@ private:
     static CLinkList<CVisibilityPlugins::AlphaObjectInfo> m_alphaUnderwaterEntityList;
     static CLinkList<CVisibilityPlugins::AlphaObjectInfo> m_alphaBoatAtomicList;
     static CLinkList<CVisibilityPlugins::AlphaObjectInfo> m_alphaReallyDrawLastList;
-    static CLinkList<CPed *> ms_weaponPedsForPC;
 };
 
 inline bool operator>=(const CVisibilityPlugins::AlphaObjectInfo &a, const CVisibilityPlugins::AlphaObjectInfo &b)

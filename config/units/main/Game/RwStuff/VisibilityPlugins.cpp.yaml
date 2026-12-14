@@ -78,6 +78,7 @@ matched:
 - Shutdown__18CVisibilityPluginsFv
 - Shutdown__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fv
 - VehicleVisibilityCB__18CVisibilityPluginsFP7RpClump
+- __sinit_VisibilityPlugins.cpp
 constants:
   clearClumpForAllAtomicsFlagCB__FP8RpAtomicPv: 0x00290BF0
   gAngleWithHorizontal: 0x0066BC1C

@@ -648,6 +648,7 @@ MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent = 0x004E1CA0; // type:
 
 // VehicleModelInfo.cpp initializer referenced by the main constructor table at 0x0065B58C.
 __sinit_VehicleModelInfo.cpp = 0x00659430; // type:func
+__sinit_VisibilityPlugins.cpp = 0x00659440; // type:func (table 0x0065B590)
 
 // CPedGroup's default task allocators, placed by their slots (AllocateDefaultTasks known) and confirmed by GetType's
 // constant (4, 5, 3, 2, 1, 0)

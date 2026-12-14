@@ -939,8 +939,6 @@ void CPostEffects::Render()
         CTimer::Suspend();
         if (m_SavePhotoInGallery)
         {
-            CVisibilityPlugins::RenderWeaponPedsForPC();
-            CVisibilityPlugins::ResetWeaponPedsForPC();
             CFileMgr::SetDirMyDocuments();
             uint32 file_count = 1;
             sprintf(gString, "Gallery\\gallery%d.jpg", file_count);
