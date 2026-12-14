@@ -10,7 +10,7 @@
 nonmatching func_0034A2D0, 0x134
 
 glabel func_0034A2D0
-    /* 24A450 0034A2D0 C8C7878F */  lw         $a3, %gp_rel(D_006679B8)($gp)
+    /* 24A450 0034A2D0 C8C7878F */  lw         $a3, %gp_rel(QuantDepth)($gp)
     /* 24A454 0034A2D4 08000324 */  addiu      $v1, $zero, 0x8
     /* 24A458 0034A2D8 01000224 */  addiu      $v0, $zero, 0x1
     /* 24A45C 0034A2DC 0000A690 */  lbu        $a2, 0x0($a1)

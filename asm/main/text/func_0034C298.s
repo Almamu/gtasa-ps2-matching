@@ -77,7 +77,7 @@ glabel func_0034C298
     /* 24C508 0034C388 80100200 */  sll        $v0, $v0, 2
     /* 24C50C 0034C38C 0400A68F */  lw         $a2, 0x4($sp)
     /* 24C510 0034C390 21106200 */  addu       $v0, $v1, $v0
-    /* 24C514 0034C394 C8C7888F */  lw         $t0, %gp_rel(D_006679B8)($gp)
+    /* 24C514 0034C394 C8C7888F */  lw         $t0, %gp_rel(QuantDepth)($gp)
     /* 24C518 0034C398 00004390 */  lbu        $v1, 0x0($v0)
     /* 24C51C 0034C39C 01004490 */  lbu        $a0, 0x1($v0)
     /* 24C520 0034C3A0 23386801 */  subu       $a3, $t3, $t0
@@ -119,7 +119,7 @@ glabel func_0034C298
     /* 24C5AC 0034C42C 21102201 */  addu       $v0, $t1, $v0
     /* 24C5B0 0034C430 1C00448C */  lw         $a0, 0x1C($v0)
     /* 24C5B4 0034C434 3000AA7F */  sq         $t2, 0x30($sp)
-    /* 24C5B8 0034C438 EC330D0C */  jal        func_0034CFB0
+    /* 24C5B8 0034C438 EC330D0C */  jal        GetIndex
     /* 24C5BC 0034C43C 4000AB7F */   sq        $t3, 0x40($sp)
     /* 24C5C0 0034C440 4000AB7B */  lq         $t3, 0x40($sp)
     /* 24C5C4 0034C444 3000AA7B */  lq         $t2, 0x30($sp)
@@ -178,7 +178,7 @@ glabel func_0034C298
     /* 24C680 0034C500 A0917424 */  addiu      $s4, $v1, %lo(D_008291A0)
     /* 24C684 0034C504 04001026 */  addiu      $s0, $s0, 0x4
   .L0034C508:
-    /* 24C688 0034C508 C8C7888F */  lw         $t0, %gp_rel(D_006679B8)($gp)
+    /* 24C688 0034C508 C8C7888F */  lw         $t0, %gp_rel(QuantDepth)($gp)
     /* 24C68C 0034C50C FDFF0392 */  lbu        $v1, -0x3($s0)
     /* 24C690 0034C510 FEFF0492 */  lbu        $a0, -0x2($s0)
     /* 24C694 0034C514 23384801 */  subu       $a3, $t2, $t0
@@ -221,7 +221,7 @@ glabel func_0034C298
     /* 24C724 0034C5A4 21106200 */  addu       $v0, $v1, $v0
     /* 24C728 0034C5A8 1C00448C */  lw         $a0, 0x1C($v0)
     /* 24C72C 0034C5AC 2000A97F */  sq         $t1, 0x20($sp)
-    /* 24C730 0034C5B0 EC330D0C */  jal        func_0034CFB0
+    /* 24C730 0034C5B0 EC330D0C */  jal        GetIndex
     /* 24C734 0034C5B4 3000AA7F */   sq        $t2, 0x30($sp)
     /* 24C738 0034C5B8 3000AA7B */  lq         $t2, 0x30($sp)
     /* 24C73C 0034C5BC 2000A97B */  lq         $t1, 0x20($sp)
@@ -307,7 +307,7 @@ glabel func_0034C298
     /* 24C854 0034C6D4 80100200 */  sll        $v0, $v0, 2
     /* 24C858 0034C6D8 0400A68F */  lw         $a2, 0x4($sp)
     /* 24C85C 0034C6DC 21106200 */  addu       $v0, $v1, $v0
-    /* 24C860 0034C6E0 C8C7888F */  lw         $t0, %gp_rel(D_006679B8)($gp)
+    /* 24C860 0034C6E0 C8C7888F */  lw         $t0, %gp_rel(QuantDepth)($gp)
     /* 24C864 0034C6E4 00004390 */  lbu        $v1, 0x0($v0)
     /* 24C868 0034C6E8 01004490 */  lbu        $a0, 0x1($v0)
     /* 24C86C 0034C6EC 23386801 */  subu       $a3, $t3, $t0
@@ -349,7 +349,7 @@ glabel func_0034C298
     /* 24C8F8 0034C778 21102201 */  addu       $v0, $t1, $v0
     /* 24C8FC 0034C77C 1C00448C */  lw         $a0, 0x1C($v0)
     /* 24C900 0034C780 3000AA7F */  sq         $t2, 0x30($sp)
-    /* 24C904 0034C784 EC330D0C */  jal        func_0034CFB0
+    /* 24C904 0034C784 EC330D0C */  jal        GetIndex
     /* 24C908 0034C788 4000AB7F */   sq        $t3, 0x40($sp)
     /* 24C90C 0034C78C 4000AB7B */  lq         $t3, 0x40($sp)
     /* 24C910 0034C790 3000AA7B */  lq         $t2, 0x30($sp)
@@ -394,7 +394,7 @@ glabel func_0034C298
     /* 24C99C 0034C81C 00000000 */  nop
   .L0034C820:
     /* 24C9A0 0034C820 04001026 */  addiu      $s0, $s0, 0x4
-    /* 24C9A4 0034C824 C8C7888F */  lw         $t0, %gp_rel(D_006679B8)($gp)
+    /* 24C9A4 0034C824 C8C7888F */  lw         $t0, %gp_rel(QuantDepth)($gp)
     /* 24C9A8 0034C828 FDFF0392 */  lbu        $v1, -0x3($s0)
     /* 24C9AC 0034C82C FEFF0492 */  lbu        $a0, -0x2($s0)
     /* 24C9B0 0034C830 23384801 */  subu       $a3, $t2, $t0
@@ -437,7 +437,7 @@ glabel func_0034C298
     /* 24CA40 0034C8C0 21106200 */  addu       $v0, $v1, $v0
     /* 24CA44 0034C8C4 1C00448C */  lw         $a0, 0x1C($v0)
     /* 24CA48 0034C8C8 2000A97F */  sq         $t1, 0x20($sp)
-    /* 24CA4C 0034C8CC EC330D0C */  jal        func_0034CFB0
+    /* 24CA4C 0034C8CC EC330D0C */  jal        GetIndex
     /* 24CA50 0034C8D0 3000AA7F */   sq        $t2, 0x30($sp)
     /* 24CA54 0034C8D4 3000AA7B */  lq         $t2, 0x30($sp)
     /* 24CA58 0034C8D8 2000A97B */  lq         $t1, 0x20($sp)

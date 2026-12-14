@@ -11,7 +11,7 @@ nonmatching func_0034CA70, 0x120
 
 glabel func_0034CA70
     /* 24CBF0 0034CA70 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 24CBF4 0034CA74 C8C7868F */  lw         $a2, %gp_rel(D_006679B8)($gp)
+    /* 24CBF4 0034CA74 C8C7868F */  lw         $a2, %gp_rel(QuantDepth)($gp)
     /* 24CBF8 0034CA78 4000B27F */  sq         $s2, 0x40($sp)
     /* 24CBFC 0034CA7C 6000B07F */  sq         $s0, 0x60($sp)
     /* 24CC00 0034CA80 2D908000 */  daddu      $s2, $a0, $zero

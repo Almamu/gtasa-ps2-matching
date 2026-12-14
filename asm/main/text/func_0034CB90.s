@@ -37,7 +37,7 @@ glabel func_0034CB90
     /* 24CD70 0034CBF0 100080AE */  sw         $zero, 0x10($s4)
     /* 24CD74 0034CBF4 140080AE */  sw         $zero, 0x14($s4)
   .L0034CBF8:
-    /* 24CD78 0034CBF8 C8C7828F */  lw         $v0, %gp_rel(D_006679B8)($gp)
+    /* 24CD78 0034CBF8 C8C7828F */  lw         $v0, %gp_rel(QuantDepth)($gp)
     /* 24CD7C 0034CBFC C3201100 */  sra        $a0, $s1, 3
     /* 24CD80 0034CC00 83281100 */  sra        $a1, $s1, 2
     /* 24CD84 0034CC04 43301100 */  sra        $a2, $s1, 1
@@ -73,7 +73,7 @@ glabel func_0034CB90
     /* 24CDFC 0034CC7C 46290D0C */  jal        func_0034A518
     /* 24CE00 0034CC80 2D284002 */   daddu     $a1, $s2, $zero
   .L0034CC84:
-    /* 24CE04 0034CC84 C8C7828F */  lw         $v0, %gp_rel(D_006679B8)($gp)
+    /* 24CE04 0034CC84 C8C7828F */  lw         $v0, %gp_rel(QuantDepth)($gp)
     /* 24CE08 0034CC88 01002326 */  addiu      $v1, $s1, 0x1
     /* 24CE0C 0034CC8C C3280300 */  sra        $a1, $v1, 3
     /* 24CE10 0034CC90 83300300 */  sra        $a2, $v1, 2
