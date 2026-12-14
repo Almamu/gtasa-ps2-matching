@@ -280,7 +280,7 @@ nonmatching D_0065B59C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B59C
-    /* 55B71C 0065B59C A0946500 */ .word func_006594A0
+    /* 55B71C 0065B59C A0946500 */ .word __sinit_Fire.cpp
 enddlabel D_0065B59C
 
 nonmatching D_0065B5A0
@@ -623,7 +623,7 @@ nonmatching D_0065B660
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B660
-    /* 55B7E0 0065B660 E0A66500 */ .word func_0065A6E0
+    /* 55B7E0 0065B660 E0A66500 */ .word __sinit_BreakObject.cpp
 enddlabel D_0065B660
 
 nonmatching D_0065B664
@@ -721,7 +721,7 @@ nonmatching D_0065B698
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B698
-    /* 55B818 0065B698 20AC6500 */ .word func_0065AC20
+    /* 55B818 0065B698 20AC6500 */ .word __sinit_ProcObjects.cpp
 enddlabel D_0065B698
 
 nonmatching D_0065B69C

@@ -824,6 +824,11 @@ __ct__13CTimeCycleBoxFv = 0x0027B490; // type:func
 // The bird array's static initializer uses this constructor (0x0065A934).
 __ct__5CBirdFv = 0x004BB060; // type:func
 
+// Fire, breakable object, and procedural object initializers in the main constructor table.
+__sinit_Fire.cpp = 0x006594A0; // type:func
+__sinit_BreakObject.cpp = 0x0065A6E0; // type:func
+__sinit_ProcObjects.cpp = 0x0065AC20; // type:func
+
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
 // CRopes::aRopes array constructor callback at 0x0065A050.

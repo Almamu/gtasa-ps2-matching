@@ -16,6 +16,7 @@ matched:
 - __ct__17ProcSurfaceInfo_cFv
 - __dt__12EntityItem_cFv
 - __dt__17ProcSurfaceInfo_cFv
+- __sinit_ProcObjects.cpp
 constants:
   AddObject__17ProcSurfaceInfo_cF7CVector7CVectorUc+0xb8: 0x00627640
   LoadDataFile__15ProcObjectMan_cFv+0x4: 0x006685D8
