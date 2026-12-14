@@ -332,7 +332,7 @@ Int8 CRunningScript::ProcessCommands800To899(Int32 CurrCommand)
             {
                 if (pVehicle->GetVehicleAppearance() == APR_CAR || pVehicle->GetVehicleAppearance() == APR_BIKE)
                 {
-                    if (!pVehicle->GetIsLawEnforcer())
+                    if (pVehicle->GetIsLawEnforcer() == false)
                     {
                         if ((pVehicle->GetModelIndex() == ScriptParams[4] || ScriptParams[4] < 0) &&
                             pVehicle->CanBeDeleted())
@@ -370,11 +370,18 @@ Int8 CRunningScript::ProcessCommands800To899(Int32 CurrCommand)
             ArrayIndex = -ModelIndex;
             ModelIndex = CTheScripts::UsedObjectArray[ArrayIndex].Index;
         }
+        // The PS2 tests the pickup type here and does nothing with the result (0x3109E4): a check whose reaction was
+        // compiled out leaves only its condition. Which check it was isn't known (TODO(#1414): the text is a guess
+        // that gives the same code; an empty `if` would be dropped by Metrowerks altogether)
+        (void)(ScriptParams[1] == PICKUP_ON_STREET || ScriptParams[1] == PICKUP_ONCE);
         NewX = *(float *)&ScriptParams[3];
         NewY = *(float *)&ScriptParams[4];
         NewZ = *(float *)&ScriptParams[5];
         if (NewZ <= SCRIPT_FIND_GROUND_Z)
-            NewZ = CWorld::FindGroundZForCoord(NewX, NewY) + 0.5f;
+        {
+            NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
+            NewZ += 0.5f;
+        }
         PickupIndex = CPickups::GetActualPickupIndex(CollectNextParameterWithoutIncreasingPC());
         PickupIndex = CPickups::GenerateNewOne(CVector(NewX, NewY, NewZ), ModelIndex, ScriptParams[1], ScriptParams[2],
                                                0, false, NULL);
@@ -787,9 +794,10 @@ Int8 CRunningScript::ProcessCommands800To899(Int32 CurrCommand)
         CollectParameters(5);
         pObj = CPools::GetObjectPool().GetAt(ScriptParams[0]);
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[1]);
-        CPhysical::PlacePhysicalRelativeToOtherPhysical(
-            pVehicle, pObj,
-            CVector(*(float *)&ScriptParams[2], *(float *)&ScriptParams[3], *(float *)&ScriptParams[4]));
+        NewX = *(float *)&ScriptParams[2];
+        NewY = *(float *)&ScriptParams[3];
+        NewZ = *(float *)&ScriptParams[4];
+        CPhysical::PlacePhysicalRelativeToOtherPhysical(pVehicle, pObj, CVector(NewX, NewY, NewZ));
         return 0;
     case COMMAND_MAKE_OBJECT_TARGETTABLE:
         CollectParameters(2);
@@ -894,14 +902,14 @@ Int8 CRunningScript::ProcessCommands800To899(Int32 CurrCommand)
             {
                 if (ScriptParams[5])
                 {
-                    pClosestObj->m_nFlags.bUsesCollision = true;
                     pClosestObj->m_nFlags.bIsVisible = true;
+                    pClosestObj->m_nFlags.bUsesCollision = true;
                     CTheScripts::AddToInvisibilitySwapArray(pClosestObj, true);
                 }
                 else
                 {
-                    pClosestObj->m_nFlags.bUsesCollision = false;
                     pClosestObj->m_nFlags.bIsVisible = false;
+                    pClosestObj->m_nFlags.bUsesCollision = false;
                     CTheScripts::AddToInvisibilitySwapArray(pClosestObj, false);
                 }
             }
@@ -993,10 +1001,11 @@ Int8 CRunningScript::ProcessCommands800To899(Int32 CurrCommand)
     case COMMAND_SET_OBJECT_VELOCITY:
         CollectParameters(4);
         pObj = CPools::GetObjectPool().GetAt(ScriptParams[0]);
-        NewX = *(float *)&ScriptParams[1];
-        NewY = *(float *)&ScriptParams[2];
-        NewZ = *(float *)&ScriptParams[3];
-        pObj->SetMoveSpeed(NewX / TIMER_STEPS_PER_SECOND, NewY / TIMER_STEPS_PER_SECOND, NewZ / TIMER_STEPS_PER_SECOND);
+        XComponent = *(float *)&ScriptParams[1];
+        YComponent = *(float *)&ScriptParams[2];
+        ZComponent = *(float *)&ScriptParams[3];
+        pObj->SetMoveSpeed(XComponent / TIMER_STEPS_PER_SECOND, YComponent / TIMER_STEPS_PER_SECOND,
+                           ZComponent / TIMER_STEPS_PER_SECOND);
         return 0;
     case COMMAND_SET_OBJECT_COLLISION:
         CollectParameters(2);
@@ -1316,20 +1325,21 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
         CollectParameters(9);
         CentreX = *(float *)&ScriptParams[1];
         CentreY = *(float *)&ScriptParams[2];
-        Width = *(float *)&ScriptParams[3] * 0.5f;
-        Height = *(float *)&ScriptParams[4] * 0.5f;
+        // the PS2 halves by dividing and stores the rectangle without scaling it to the screen (0x313730)
+        Width = *(float *)&ScriptParams[3] / 2.0f;
+        Height = *(float *)&ScriptParams[4] / 2.0f;
+        MinX = CentreX - Width;
+        MaxX = CentreX + Width;
+        MinY = CentreY - Height;
+        MaxY = CentreY + Height;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].eWindowType =
             WINDOW_SPRITE_NO_ROTATION;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptSpriteIndex =
             ScriptParams[0] - 1;
-        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMinX =
-            ((CentreX - Width) * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)));
-        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMinY =
-            (CentreY - Height) * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
-        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxX =
-            ((CentreX + Width) * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)));
-        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxY =
-            (CentreY + Height) * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
+        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMinX = MinX;
+        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMinY = MinY;
+        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxX = MaxX;
+        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxY = MaxY;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectRotation = 0.0f;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectColour =
             CRGBA(ScriptParams[5], ScriptParams[6], ScriptParams[7], ScriptParams[8]);
@@ -1340,18 +1350,18 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
         CollectParameters(8);
         CentreX = *(float *)&ScriptParams[0];
         CentreY = *(float *)&ScriptParams[1];
-        Width = *(float *)&ScriptParams[2] * 0.5f;
-        Height = *(float *)&ScriptParams[3] * 0.5f;
+        Width = *(float *)&ScriptParams[2] / 2.0f;
+        Height = *(float *)&ScriptParams[3] / 2.0f;
+        MinX = CentreX - Width;
+        MaxX = CentreX + Width;
+        MinY = CentreY - Height;
+        MaxY = CentreY + Height;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].eWindowType = WINDOW_SOLID_COLOUR;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptSpriteIndex = -1;
-        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMinX =
-            ((CentreX - Width) * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)));
-        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMinY =
-            (CentreY - Height) * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
-        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxX =
-            ((CentreX + Width) * (DEFAULT_SCREEN_WIDTH * (1.0f / DEFAULT_HUD_WIDTH)));
-        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxY =
-            (CentreY + Height) * (DEFAULT_SCREEN_HEIGHT * (1.0f / DEFAULT_HUD_HEIGHT));
+        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMinX = MinX;
+        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMinY = MinY;
+        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxX = MaxX;
+        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxY = MaxY;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectRotation = 0.0f;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectColour =
             CRGBA(ScriptParams[4], ScriptParams[5], ScriptParams[6], ScriptParams[7]);
@@ -1367,6 +1377,9 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
                 FileName[CharLoop] += 'a' - 'A';
         }
         txdIndex = CTxdStore::FindTxdSlot("script");
+        // the PS2 tests the slot and ignores the answer (0x313B2C), like an assert left with its condition alone
+        // (TODO(#1414): whatever the check was, this is a guess at its text)
+        CTxdStore::IsValidSlot(txdIndex);
         CTxdStore::PushCurrentTxd();
         CTxdStore::SetCurrentTxd(txdIndex);
         CTheScripts::ScriptSprites[ScriptParams[0] - 1].SetTexture(FileName);
@@ -1496,9 +1509,10 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
         NewZ = *(float *)&ScriptParams[2];
         if (NewZ <= SCRIPT_FIND_GROUND_Z)
             NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
+        Radius = *(float *)&ScriptParams[3];
         TempCoors = CVector(NewX, NewY, NewZ);
-        C3dMarkers::PlaceMarkerSet((u_native)this + (u_native)PCPointer, MARKER3D_CYLINDER2, TempCoors,
-                                   *(float *)&ScriptParams[3], COLMISSIONMARKER.red, COLMISSIONMARKER.green,
+        C3dMarkers::PlaceMarkerSet((u_native)this + (u_native)PCPointer, MARKER3D_CYLINDER2, TempCoors, Radius,
+                                   COLMISSIONMARKER.red, COLMISSIONMARKER.green,
                                    COLMISSIONMARKER.blue, BLIP_MARKER_SET_ALPHA, BLIP_MARKER_SET_PERIOD, 0.1f, 0);
         return 0;
     case COMMAND_SET_CAR_STATUS:
@@ -1527,6 +1541,8 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
         strncpy(ScriptName, FileName, SCRIPT_TEXT_LABEL_LENGTH);
         return 0;
     case COMMAND_SAVE_INT_TO_DEBUG_FILE:
+        CollectParameters(1);
+        return 0;
     case COMMAND_SAVE_FLOAT_TO_DEBUG_FILE:
         CollectParameters(1);
         return 0;
@@ -1713,7 +1729,10 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
         Bool Countdown;
 
         CollectParameters(1);
-        Countdown = ScriptParams[0] != 0;
+        if (ScriptParams[0])
+            Countdown = TRUE;
+        else
+            Countdown = FALSE;
         ReadTextLabelFromScript(TextLabel, SCRIPT_TEXT_LABEL_LENGTH);
         pString = TheText.Get(TextLabel);
         CUserDisplay::OnscnTimer.AddClock(VarIndex, TextLabel, Countdown);
@@ -1764,6 +1783,7 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
                 case VEHICLE_TYPE_TRAILER:
                     pNewVehicle = new CTrailer(RandomModel, RANDOM_VEHICLE);
                     break;
+                case VEHICLE_TYPE_CAR:
                 default:
                     pNewVehicle = new CAutomobile(RandomModel, RANDOM_VEHICLE, true);
                     break;
@@ -1783,8 +1803,7 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
                 pNewVehicle->AutoPilot.SetMission(CAutoPilot::MISSION_NONE);
                 pNewVehicle->AutoPilot.TempAction = CAutoPilot::TEMPACT_NONE;
                 pNewVehicle->AutoPilot.DrivingMode = CAutoPilot::DRIVINGMODE_STOPFORCARS;
-                pNewVehicle->AutoPilot.ActualSpeed = 9.0f;
-                pNewVehicle->AutoPilot.CruiseSpeed = 9;
+                pNewVehicle->AutoPilot.CruiseSpeed = pNewVehicle->AutoPilot.ActualSpeed = 9.0f;
                 pNewVehicle->AutoPilot.OldLane = 0;
                 pNewVehicle->AutoPilot.NewLane = 0;
                 pNewVehicle->m_nVehicleFlags.bEngineOn = false;
@@ -1801,16 +1820,16 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
         return 0;
     case COMMAND_IS_CAR_VISIBLY_DAMAGED:
         CollectParameters(1);
-        LatestCmpFlagResult = FALSE;
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
+        LatestCmpFlagResult = FALSE;
         if (pVehicle->m_nVehicleFlags.bIsDamaged)
             LatestCmpFlagResult = TRUE;
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
     case COMMAND_DOES_OBJECT_EXIST:
         CollectParameters(1);
-        LatestCmpFlagResult = FALSE;
         pObj = CPools::GetObjectPool().GetAt(ScriptParams[0]);
+        LatestCmpFlagResult = FALSE;
         if (pObj)
             LatestCmpFlagResult = TRUE;
         UpdateCompareFlag(LatestCmpFlagResult);
@@ -1826,6 +1845,7 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
         return 0;
     case COMMAND_ADD_STUCK_CAR_CHECK:
         CollectParameters(3);
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         CTheScripts::StuckCars.AddCarToCheck(ScriptParams[0], *(float *)&ScriptParams[1], ScriptParams[2], 0, 0, 0, 0,
                                              0);
         return 0;
@@ -1835,6 +1855,7 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
         return 0;
     case COMMAND_IS_CAR_STUCK:
         CollectParameters(1);
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         LatestCmpFlagResult = FALSE;
         if (CTheScripts::StuckCars.HasCarBeenStuckForAWhile(ScriptParams[0]))
             LatestCmpFlagResult = TRUE;
@@ -1882,7 +1903,8 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
                 ScriptParams[0] = *(Int32 *)&Temp.x;
                 ScriptParams[1] = *(Int32 *)&Temp.y;
                 ScriptParams[2] = *(Int32 *)&Temp.z;
-                *(float *)&ScriptParams[3] = ThePaths.FindNodeOrientationForCarPlacement(ResultNode);
+                NewHeading = ThePaths.FindNodeOrientationForCarPlacement(ResultNode);
+                ScriptParams[3] = *(Int32 *)&NewHeading;
                 LatestCmpFlagResult = TRUE;
             }
             else
@@ -1941,7 +1963,8 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
     case COMMAND_ADD_BLIP_FOR_PICKUP:
         CollectParameters(1);
         ActualIndex = CPickups::GetActualPickupIndex(ScriptParams[0]);
-        BlipIndex = CRadar::GetActualBlipArrayIndex(CollectNextParameterWithoutIncreasingPC());
+        BlipIndex = CollectNextParameterWithoutIncreasingPC();
+        BlipIndex = CRadar::GetActualBlipArrayIndex(BlipIndex);
         BlipIndex =
             CRadar::SetEntityBlip(BLIPTYPE_PICKUP, ScriptParams[0], BLIP_COLOUR_BLUE_ALT, BLIPDISPLAY_BOTH, ScriptName);
         CRadar::ChangeBlipScale(BlipIndex, BLIP_SCALE_SCRIPT);

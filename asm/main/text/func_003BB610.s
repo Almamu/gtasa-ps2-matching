@@ -624,7 +624,7 @@ glabel func_003BB610
     /* 2BC03C 003BBEBC B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 2BC040 003BBEC0 5CF7110C */  jal        GetPedDMName__29CDecisionMakerTypesFileLoaderFiPc
     /* 2BC044 003BBEC4 B001A527 */   addiu     $a1, $sp, 0x1B0
-    /* 2BC048 003BBEC8 A8DE070C */  jal        func_001F7AA0
+    /* 2BC048 003BBEC8 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 2BC04C 003BBECC 2D204002 */   daddu     $a0, $s2, $zero
     /* 2BC050 003BBED0 2D204000 */  daddu      $a0, $v0, $zero
     /* 2BC054 003BBED4 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -931,7 +931,7 @@ glabel func_003BB610
     /* 2BC4B0 003BC330 D7050010 */  b          .L003BDA90
     /* 2BC4B4 003BC334 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L003BC338
-    /* 2BC4B8 003BC338 A8DE070C */  jal        func_001F7AA0
+    /* 2BC4B8 003BC338 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 2BC4BC 003BC33C 00000000 */   nop
     /* 2BC4C0 003BC340 2D204000 */  daddu      $a0, $v0, $zero
     /* 2BC4C4 003BC344 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -1165,7 +1165,7 @@ glabel func_003BB610
   jlabel .L003BC688
     /* 2BC808 003BC688 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 2BC80C 003BC68C 06000524 */   addiu     $a1, $zero, 0x6
-    /* 2BC810 003BC690 A8DE070C */  jal        func_001F7AA0
+    /* 2BC810 003BC690 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 2BC814 003BC694 2D204002 */   daddu     $a0, $s2, $zero
     /* 2BC818 003BC698 2D204000 */  daddu      $a0, $v0, $zero
     /* 2BC81C 003BC69C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -1896,7 +1896,7 @@ glabel func_003BB610
     /* 2BD2B4 003BD134 01000524 */   addiu     $a1, $zero, 0x1
     /* 2BD2B8 003BD138 7000013C */  lui        $at, %hi(ScriptParams)
     /* 2BD2BC 003BD13C B0E0308C */  lw         $s0, %lo(ScriptParams)($at)
-    /* 2BD2C0 003BD140 A8DE070C */  jal        func_001F7AA0
+    /* 2BD2C0 003BD140 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 2BD2C4 003BD144 2D204002 */   daddu     $a0, $s2, $zero
     /* 2BD2C8 003BD148 2D204000 */  daddu      $a0, $v0, $zero
     /* 2BD2CC 003BD14C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc

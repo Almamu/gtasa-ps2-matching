@@ -458,7 +458,7 @@ glabel func_003B8B10
     /* 2B92F0 003B9170 E9080010 */  b          .L003BB518
     /* 2B92F4 003B9174 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L003B9178
-    /* 2B92F8 003B9178 94E0070C */  jal        func_001F8250
+    /* 2B92F8 003B9178 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 2B92FC 003B917C 00000000 */   nop
     /* 2B9300 003B9180 FFFF5030 */  andi       $s0, $v0, 0xFFFF
     /* 2B9304 003B9184 2D204002 */  daddu      $a0, $s2, $zero

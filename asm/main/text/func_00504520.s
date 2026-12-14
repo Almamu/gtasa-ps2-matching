@@ -1197,12 +1197,12 @@ glabel func_00504520
     /* 4057A0 00505620 2D100000 */   daddu     $v0, $zero, $zero
     /* 4057A4 00505624 00000000 */  nop
   jlabel .L00505628
-    /* 4057A8 00505628 94E0070C */  jal        func_001F8250
+    /* 4057A8 00505628 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 4057AC 0050562C 00000000 */   nop
     /* 4057B0 00505630 8B030010 */  b          .L00506460
     /* 4057B4 00505634 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00505638
-    /* 4057B8 00505638 94E0070C */  jal        func_001F8250
+    /* 4057B8 00505638 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 4057BC 0050563C 00000000 */   nop
     /* 4057C0 00505640 87030010 */  b          .L00506460
     /* 4057C4 00505644 2D100000 */   daddu     $v0, $zero, $zero
@@ -1210,12 +1210,12 @@ glabel func_00504520
     /* 4057C8 00505648 85030010 */  b          .L00506460
     /* 4057CC 0050564C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00505650
-    /* 4057D0 00505650 94E0070C */  jal        func_001F8250
+    /* 4057D0 00505650 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 4057D4 00505654 00000000 */   nop
     /* 4057D8 00505658 81030010 */  b          .L00506460
     /* 4057DC 0050565C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00505660
-    /* 4057E0 00505660 94E0070C */  jal        func_001F8250
+    /* 4057E0 00505660 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 4057E4 00505664 00000000 */   nop
     /* 4057E8 00505668 7D030010 */  b          .L00506460
     /* 4057EC 0050566C 2D100000 */   daddu     $v0, $zero, $zero
@@ -1810,7 +1810,7 @@ glabel func_00504520
     /* 40603C 00505EBC B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 406040 00505EC0 ECFE070C */  jal        GetAt__21CPool_LT_4CPed_CM_7CCopPed_GT_Fi
     /* 406044 00505EC4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* 406048 00505EC8 A8DE070C */  jal        func_001F7AA0
+    /* 406048 00505EC8 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 40604C 00505ECC 2D200002 */   daddu     $a0, $s0, $zero
     /* 406050 00505ED0 2D884000 */  daddu      $s1, $v0, $zero
     /* 406054 00505ED4 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
@@ -2118,7 +2118,7 @@ glabel func_00504520
     /* 4064A8 00506328 4D000010 */  b          .L00506460
     /* 4064AC 0050632C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00506330
-    /* 4064B0 00506330 94E0070C */  jal        func_001F8250
+    /* 4064B0 00506330 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 4064B4 00506334 00000000 */   nop
     /* 4064B8 00506338 FFFF5130 */  andi       $s1, $v0, 0xFFFF
     /* 4064BC 0050633C 2D200002 */  daddu      $a0, $s0, $zero

@@ -522,7 +522,7 @@ glabel func_0030BF90
     /* 20C890 0030C710 00050146 */  add.s      $f20, $f0, $f1
     /* 20C894 0030C714 00000000 */  nop
   .L0030C718:
-    /* 20C898 0030C718 A8DE070C */  jal        func_001F7AA0
+    /* 20C898 0030C718 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 20C89C 0030C71C 2D204002 */   daddu     $a0, $s2, $zero
     /* 20C8A0 0030C720 E87F0B0C */  jal        GetActualPickupIndex__8CPickupsFi
     /* 20C8A4 0030C724 2D204000 */   daddu     $a0, $v0, $zero

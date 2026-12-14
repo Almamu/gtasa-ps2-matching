@@ -193,7 +193,7 @@ glabel func_003A7F90
     /* 2A83D4 003A8254 1001A527 */  addiu      $a1, $sp, 0x110
     /* 2A83D8 003A8258 643B060C */  jal        Get__5CTextFPCc
     /* 2A83DC 003A825C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
-    /* 2A83E0 003A8260 A8DE070C */  jal        func_001F7AA0
+    /* 2A83E0 003A8260 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 2A83E4 003A8264 2D200002 */   daddu     $a0, $s0, $zero
     /* 2A83E8 003A8268 E87F0B0C */  jal        GetActualPickupIndex__8CPickupsFi
     /* 2A83EC 003A826C 2D204000 */   daddu     $a0, $v0, $zero
@@ -245,7 +245,7 @@ glabel func_003A7F90
     /* 2A849C 003A831C 1001A527 */  addiu      $a1, $sp, 0x110
     /* 2A84A0 003A8320 643B060C */  jal        Get__5CTextFPCc
     /* 2A84A4 003A8324 90F38424 */   addiu     $a0, $a0, %lo(TheText)
-    /* 2A84A8 003A8328 A8DE070C */  jal        func_001F7AA0
+    /* 2A84A8 003A8328 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 2A84AC 003A832C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2A84B0 003A8330 E87F0B0C */  jal        GetActualPickupIndex__8CPickupsFi
     /* 2A84B4 003A8334 2D204000 */   daddu     $a0, $v0, $zero
@@ -1412,7 +1412,7 @@ glabel func_003A7F90
     /* 2A9548 003A93C8 46AB0046 */   mov.s     $f13, $f21
     /* 2A954C 003A93CC 06050046 */  mov.s      $f20, $f0
   .L003A93D0:
-    /* 2A9550 003A93D0 A8DE070C */  jal        func_001F7AA0
+    /* 2A9550 003A93D0 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 2A9554 003A93D4 2D200002 */   daddu     $a0, $s0, $zero
     /* 2A9558 003A93D8 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 2A955C 003A93DC 2D204000 */   daddu     $a0, $v0, $zero

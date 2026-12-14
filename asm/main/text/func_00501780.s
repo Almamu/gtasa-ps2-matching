@@ -613,7 +613,7 @@ glabel func_00501780
     /* 4021D0 00502050 00000000 */   nop
     /* 4021D4 00502054 2D884000 */  daddu      $s1, $v0, $zero
   .L00502058:
-    /* 4021D8 00502058 A8DE070C */  jal        func_001F7AA0
+    /* 4021D8 00502058 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 4021DC 0050205C 2D208002 */   daddu     $a0, $s4, $zero
     /* 4021E0 00502060 2D204000 */  daddu      $a0, $v0, $zero
     /* 4021E4 00502064 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -825,7 +825,7 @@ glabel func_00501780
     /* 4024C8 00502348 00000000 */   nop
     /* 4024CC 0050234C 2D884000 */  daddu      $s1, $v0, $zero
   .L00502350:
-    /* 4024D0 00502350 A8DE070C */  jal        func_001F7AA0
+    /* 4024D0 00502350 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 4024D4 00502354 2D208002 */   daddu     $a0, $s4, $zero
     /* 4024D8 00502358 2D204000 */  daddu      $a0, $v0, $zero
     /* 4024DC 0050235C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc

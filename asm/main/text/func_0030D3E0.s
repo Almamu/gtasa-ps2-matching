@@ -400,7 +400,7 @@ glabel func_0030D3E0
     /* 20DAE8 0030D968 46AB0046 */   mov.s     $f13, $f21
     /* 20DAEC 0030D96C 06050046 */  mov.s      $f20, $f0
   .L0030D970:
-    /* 20DAF0 0030D970 A8DE070C */  jal        func_001F7AA0
+    /* 20DAF0 0030D970 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 20DAF4 0030D974 2D204002 */   daddu     $a0, $s2, $zero
     /* 20DAF8 0030D978 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 20DAFC 0030D97C 2D204000 */   daddu     $a0, $v0, $zero
@@ -444,7 +444,7 @@ glabel func_0030D3E0
     /* 20DB90 0030DA10 46AB0046 */   mov.s     $f13, $f21
     /* 20DB94 0030DA14 06050046 */  mov.s      $f20, $f0
   .L0030DA18:
-    /* 20DB98 0030DA18 A8DE070C */  jal        func_001F7AA0
+    /* 20DB98 0030DA18 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 20DB9C 0030DA1C 2D204002 */   daddu     $a0, $s2, $zero
     /* 20DBA0 0030DA20 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
     /* 20DBA4 0030DA24 2D204000 */   daddu     $a0, $v0, $zero

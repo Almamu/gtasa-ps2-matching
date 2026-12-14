@@ -42,6 +42,9 @@
 // used once with no meaning beyond it. Android's script2.cpp has 26 of their 26 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
 
+// TODO(#202): not matched yet. The game's comparison chain leaves every branch delay slot empty where Metrowerks
+// fills every other one with the next comparison's constant (0x317180), and its locals take more saved registers
+// (s0-s4, f20-f23, `this` in s3)
 Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
 {
     Bool8 LatestCmpFlagResult;
@@ -76,9 +79,7 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
         CollectParameters(12);
         NewX = *(float *)&ScriptParams[0];
         NewY = *(float *)&ScriptParams[1];
-        NewZ = *(float *)&ScriptParams[2];
-        if (NewZ > SCRIPT_FIND_GROUND_Z)
-            NewZ += 0.015f;
+        NewZ = *(float *)&ScriptParams[2];  // no raise by 0.015 on the PS2 (0x317440)
         CarGeneratorIndex = CTheCarGenerators::CreateCarGenerator(
             NewX, NewY, NewZ, *(float *)&ScriptParams[3], ScriptParams[4],
             ScriptParams[5], ScriptParams[6], ScriptParams[7], ScriptParams[8], ScriptParams[9], ScriptParams[10],

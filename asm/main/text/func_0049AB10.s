@@ -201,7 +201,7 @@ glabel func_0049AB10
     /* 39AF3C 0049ADBC 2D202002 */  daddu      $a0, $s1, $zero
     /* 39AF40 0049ADC0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39AF44 0049ADC4 04000524 */   addiu     $a1, $zero, 0x4
-    /* 39AF48 0049ADC8 A8DE070C */  jal        func_001F7AA0
+    /* 39AF48 0049ADC8 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39AF4C 0049ADCC 2D202002 */   daddu     $a0, $s1, $zero
     /* 39AF50 0049ADD0 2D204000 */  daddu      $a0, $v0, $zero
     /* 39AF54 0049ADD4 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -785,7 +785,7 @@ glabel func_0049AB10
     /* 39B798 0049B618 73080010 */  b          .L0049D7E8
     /* 39B79C 0049B61C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049B620
-    /* 39B7A0 0049B620 94E0070C */  jal        func_001F8250
+    /* 39B7A0 0049B620 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 39B7A4 0049B624 00000000 */   nop
     /* 39B7A8 0049B628 2D202002 */  daddu      $a0, $s1, $zero
     /* 39B7AC 0049B62C 6002A527 */  addiu      $a1, $sp, 0x260
@@ -794,7 +794,7 @@ glabel func_0049AB10
     /* 39B7B8 0049B638 6B080010 */  b          .L0049D7E8
     /* 39B7BC 0049B63C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049B640
-    /* 39B7C0 0049B640 94E0070C */  jal        func_001F8250
+    /* 39B7C0 0049B640 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 39B7C4 0049B644 00000000 */   nop
     /* 39B7C8 0049B648 2D202002 */  daddu      $a0, $s1, $zero
     /* 39B7CC 0049B64C 6002A527 */  addiu      $a1, $sp, 0x260
@@ -803,7 +803,7 @@ glabel func_0049AB10
     /* 39B7D8 0049B658 63080010 */  b          .L0049D7E8
     /* 39B7DC 0049B65C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049B660
-    /* 39B7E0 0049B660 94E0070C */  jal        func_001F8250
+    /* 39B7E0 0049B660 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 39B7E4 0049B664 00000000 */   nop
     /* 39B7E8 0049B668 2D202002 */  daddu      $a0, $s1, $zero
     /* 39B7EC 0049B66C 6002A527 */  addiu      $a1, $sp, 0x260
@@ -812,7 +812,7 @@ glabel func_0049AB10
     /* 39B7F8 0049B678 5B080010 */  b          .L0049D7E8
     /* 39B7FC 0049B67C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049B680
-    /* 39B800 0049B680 94E0070C */  jal        func_001F8250
+    /* 39B800 0049B680 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 39B804 0049B684 00000000 */   nop
     /* 39B808 0049B688 2D202002 */  daddu      $a0, $s1, $zero
     /* 39B80C 0049B68C 6002A527 */  addiu      $a1, $sp, 0x260
@@ -982,7 +982,7 @@ glabel func_0049AB10
     /* 39BA64 0049B8E4 2D202002 */  daddu      $a0, $s1, $zero
     /* 39BA68 0049B8E8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39BA6C 0049B8EC 05000524 */   addiu     $a1, $zero, 0x5
-    /* 39BA70 0049B8F0 A8DE070C */  jal        func_001F7AA0
+    /* 39BA70 0049B8F0 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39BA74 0049B8F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 39BA78 0049B8F8 2D204000 */  daddu      $a0, $v0, $zero
     /* 39BA7C 0049B8FC 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -1105,7 +1105,7 @@ glabel func_0049AB10
     /* 39BC24 0049BAA4 2D202002 */  daddu      $a0, $s1, $zero
     /* 39BC28 0049BAA8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39BC2C 0049BAAC 08000524 */   addiu     $a1, $zero, 0x8
-    /* 39BC30 0049BAB0 A8DE070C */  jal        func_001F7AA0
+    /* 39BC30 0049BAB0 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39BC34 0049BAB4 2D202002 */   daddu     $a0, $s1, $zero
     /* 39BC38 0049BAB8 2D204000 */  daddu      $a0, $v0, $zero
     /* 39BC3C 0049BABC 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -1232,7 +1232,7 @@ glabel func_0049AB10
     /* 39BDFC 0049BC7C 2D202002 */  daddu      $a0, $s1, $zero
     /* 39BE00 0049BC80 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39BE04 0049BC84 05000524 */   addiu     $a1, $zero, 0x5
-    /* 39BE08 0049BC88 A8DE070C */  jal        func_001F7AA0
+    /* 39BE08 0049BC88 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39BE0C 0049BC8C 2D202002 */   daddu     $a0, $s1, $zero
     /* 39BE10 0049BC90 2D204000 */  daddu      $a0, $v0, $zero
     /* 39BE14 0049BC94 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -1355,7 +1355,7 @@ glabel func_0049AB10
     /* 39BFBC 0049BE3C 2D202002 */  daddu      $a0, $s1, $zero
     /* 39BFC0 0049BE40 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39BFC4 0049BE44 08000524 */   addiu     $a1, $zero, 0x8
-    /* 39BFC8 0049BE48 A8DE070C */  jal        func_001F7AA0
+    /* 39BFC8 0049BE48 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39BFCC 0049BE4C 2D202002 */   daddu     $a0, $s1, $zero
     /* 39BFD0 0049BE50 2D204000 */  daddu      $a0, $v0, $zero
     /* 39BFD4 0049BE54 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -1482,7 +1482,7 @@ glabel func_0049AB10
     /* 39C194 0049C014 2D202002 */  daddu      $a0, $s1, $zero
     /* 39C198 0049C018 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39C19C 0049C01C 05000524 */   addiu     $a1, $zero, 0x5
-    /* 39C1A0 0049C020 A8DE070C */  jal        func_001F7AA0
+    /* 39C1A0 0049C020 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39C1A4 0049C024 2D202002 */   daddu     $a0, $s1, $zero
     /* 39C1A8 0049C028 2D204000 */  daddu      $a0, $v0, $zero
     /* 39C1AC 0049C02C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -1605,7 +1605,7 @@ glabel func_0049AB10
     /* 39C354 0049C1D4 2D202002 */  daddu      $a0, $s1, $zero
     /* 39C358 0049C1D8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39C35C 0049C1DC 08000524 */   addiu     $a1, $zero, 0x8
-    /* 39C360 0049C1E0 A8DE070C */  jal        func_001F7AA0
+    /* 39C360 0049C1E0 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39C364 0049C1E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 39C368 0049C1E8 2D204000 */  daddu      $a0, $v0, $zero
     /* 39C36C 0049C1EC 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc

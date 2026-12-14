@@ -595,7 +595,7 @@ glabel func_003A62E0
     /* 2A6CF0 003A6B70 06050046 */  mov.s      $f20, $f0
     /* 2A6CF4 003A6B74 00000000 */  nop
   .L003A6B78:
-    /* 2A6CF8 003A6B78 A8DE070C */  jal        func_001F7AA0
+    /* 2A6CF8 003A6B78 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 2A6CFC 003A6B7C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2A6D00 003A6B80 2D884000 */  daddu      $s1, $v0, $zero
     /* 2A6D04 003A6B84 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
@@ -1314,7 +1314,7 @@ glabel func_003A62E0
     /* 2A7750 003A75D0 65020010 */  b          .L003A7F68
     /* 2A7754 003A75D4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L003A75D8
-    /* 2A7758 003A75D8 94E0070C */  jal        func_001F8250
+    /* 2A7758 003A75D8 94E0070C */  jal        GetIndexOfGlobalVariable__14CRunningScriptFv
     /* 2A775C 003A75DC 00000000 */   nop
     /* 2A7760 003A75E0 FFFF5130 */  andi       $s1, $v0, 0xFFFF
     /* 2A7764 003A75E4 2D200002 */  daddu      $a0, $s0, $zero

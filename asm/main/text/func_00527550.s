@@ -624,7 +624,7 @@ glabel func_00527550
     /* 427F88 00527E08 00000000 */   nop
     /* 427F8C 00527E0C 2D884000 */  daddu      $s1, $v0, $zero
   .L00527E10:
-    /* 427F90 00527E10 A8DE070C */  jal        func_001F7AA0
+    /* 427F90 00527E10 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 427F94 00527E14 2D204002 */   daddu     $a0, $s2, $zero
     /* 427F98 00527E18 2D804000 */  daddu      $s0, $v0, $zero
     /* 427F9C 00527E1C 07000524 */  addiu      $a1, $zero, 0x7

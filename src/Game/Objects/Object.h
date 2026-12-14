@@ -210,7 +210,7 @@ public:
                       eWeaponType WeaponUsed);
     bool8 IsObjectDamaged()
     {
-        if (m_nFlags.bRenderDamaged || !m_nFlags.bIsVisible)
+        if (m_nFlags.bRenderDamaged == TRUE || !m_nFlags.bIsVisible)
             return TRUE;
         return FALSE;
     }

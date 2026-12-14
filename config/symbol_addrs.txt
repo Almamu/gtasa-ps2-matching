@@ -1772,3 +1772,10 @@ SphereCastVersusVsPoly__10CCollisionFP10CColSphereP10CColSphereP12CColTriangleP1
 
 // Script commands 400 to 499 (script2.cpp): its switch tests 0x1F3 (COMMAND_IS_CAR_IN_AIR_PROPER) down to 0x190.
 ProcessCommands400To499__14CRunningScriptFi = 0x00318A00; // type:func
+
+// Script commands 300 to 399 (script2.cpp): its switch tests 0x18F (COMMAND_IS_CAR_STUCK_ON_ROOF) down to 0x137 (COMMAND_IS_CAR_MODEL).
+ProcessCommands300To399__14CRunningScriptFi = 0x00317150; // type:func
+
+// Script commands 800 to 899 and 900 to 999 (script4.cpp): the first tests 0x383 down, the second jumps through a table from 0x384.
+ProcessCommands800To899__14CRunningScriptFi = 0x003102A0; // type:func
+ProcessCommands900To999__14CRunningScriptFi = 0x00313480; // type:func

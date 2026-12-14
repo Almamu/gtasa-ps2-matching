@@ -492,7 +492,7 @@ glabel func_0049D820
     /* 39E09C 0049DF1C B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E0A0 0049DF20 64F7110C */  jal        GetGrpDMName__29CDecisionMakerTypesFileLoaderFiPc
     /* 39E0A4 0049DF24 E000A527 */   addiu     $a1, $sp, 0xE0
-    /* 39E0A8 0049DF28 A8DE070C */  jal        func_001F7AA0
+    /* 39E0A8 0049DF28 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39E0AC 0049DF2C 2D204002 */   daddu     $a0, $s2, $zero
     /* 39E0B0 0049DF30 2D204000 */  daddu      $a0, $v0, $zero
     /* 39E0B4 0049DF34 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -597,7 +597,7 @@ glabel func_0049D820
   jlabel .L0049E0A0
     /* 39E220 0049E0A0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E224 0049E0A4 08000524 */   addiu     $a1, $zero, 0x8
-    /* 39E228 0049E0A8 A8DE070C */  jal        func_001F7AA0
+    /* 39E228 0049E0A8 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39E22C 0049E0AC 2D204002 */   daddu     $a0, $s2, $zero
     /* 39E230 0049E0B0 2D204000 */  daddu      $a0, $v0, $zero
     /* 39E234 0049E0B4 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -1129,7 +1129,7 @@ glabel func_0049D820
   jlabel .L0049E858
     /* 39E9D8 0049E858 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E9DC 0049E85C 09000524 */   addiu     $a1, $zero, 0x9
-    /* 39E9E0 0049E860 A8DE070C */  jal        func_001F7AA0
+    /* 39E9E0 0049E860 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39E9E4 0049E864 2D204002 */   daddu     $a0, $s2, $zero
     /* 39E9E8 0049E868 2D204000 */  daddu      $a0, $v0, $zero
     /* 39E9EC 0049E86C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
@@ -1278,7 +1278,7 @@ glabel func_0049D820
     /* 39EC0C 0049EA8C B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39EC10 0049EA90 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39EC14 0049EA94 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39EC18 0049EA98 A8DE070C */  jal        func_001F7AA0
+    /* 39EC18 0049EA98 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39EC1C 0049EA9C 2D204002 */   daddu     $a0, $s2, $zero
     /* 39EC20 0049EAA0 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EC24 0049EAA4 209F090C */  jal        GetActualBlipArrayIndex__6CRadarFi
@@ -1494,7 +1494,7 @@ glabel func_0049D820
   jlabel .L0049EDA0
     /* 39EF20 0049EDA0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EF24 0049EDA4 08000524 */   addiu     $a1, $zero, 0x8
-    /* 39EF28 0049EDA8 A8DE070C */  jal        func_001F7AA0
+    /* 39EF28 0049EDA8 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 39EF2C 0049EDAC 2D204002 */   daddu     $a0, $s2, $zero
     /* 39EF30 0049EDB0 2D204000 */  daddu      $a0, $v0, $zero
     /* 39EF34 0049EDB4 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc

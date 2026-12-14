@@ -1563,7 +1563,7 @@ glabel func_00331190
     /* 232988 00332808 00000146 */  add.s      $f0, $f0, $f1
     /* 23298C 0033280C 5001A0E7 */  swc1       $f0, 0x150($sp)
   .L00332810:
-    /* 232990 00332810 A8DE070C */  jal        func_001F7AA0
+    /* 232990 00332810 A8DE070C */  jal        CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
     /* 232994 00332814 2D204002 */   daddu     $a0, $s2, $zero
     /* 232998 00332818 E87F0B0C */  jal        GetActualPickupIndex__8CPickupsFi
     /* 23299C 0033281C 2D204000 */   daddu     $a0, $v0, $zero
