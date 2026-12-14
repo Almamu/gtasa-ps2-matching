@@ -1,0 +1,4 @@
+src: src/Game/Renderer/PS2WaterSetup.cpp
+matched:
+- PS2WaterWriteSetupPacket__Fv
+- __sinit_PS2WaterSetup.cpp

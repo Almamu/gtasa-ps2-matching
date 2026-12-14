@@ -1373,7 +1373,7 @@ void RenderQueuedWater();
 extern RwReal D_0066C488;
 extern RwReal D_00667D40, D_00667D44, D_00667D48, D_00667D4C;
 extern RwReal D_00667D50, D_00667D54, D_00667D58, D_00667D5C, D_00667D60, D_00667D64;
-extern RwV3d D_0083D3B0;
+extern CVector D_0083D3B0;
 
 #pragma push
 #pragma inline_depth(6)

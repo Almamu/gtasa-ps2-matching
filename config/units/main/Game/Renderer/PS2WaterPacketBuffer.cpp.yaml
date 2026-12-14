@@ -9,7 +9,6 @@ matched:
 - Flush__20PS2WaterPacketBufferFv
 - PS2WaterInstance__FP20PS2WaterInstanceDataPPv
 - PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape
-- PS2WaterWriteSetupPacket__Fv
 - Reserve__20PS2WaterPacketBufferFi
 - SetMode__20PS2WaterPacketBufferFi
 - __sinit_PS2WaterPacketBuffer.cpp

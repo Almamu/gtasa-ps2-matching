@@ -1,0 +1,82 @@
+#include "Game/Maths/Vector.h"
+
+union PS2WaterDmaPacket
+{
+    RwUInt128 qword;
+    RwUInt64 dword[2];
+    RwUInt32 word[4];
+    RwReal real[4];
+};
+
+extern RwUInt128 *D_0066C270;
+extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
+extern RwReal D_0066C488;
+extern RwReal D_00667D40, D_00667D44, D_00667D48, D_00667D4C;
+extern RwReal D_00667D50, D_00667D54, D_00667D58, D_00667D5C, D_00667D60, D_00667D64;
+// The setup packet reads the camera position saved by CWaterLevel::RenderWater.
+CVector D_0083D3B0(0.0f, 0.0f, 0.0f);
+
+// 0x003C5D70, name invented
+RwBool8 PS2WaterWriteSetupPacket()
+{
+    const RwBool8 available = func_0034E968(0, 7);
+    if (available)
+    {
+        PS2WaterDmaPacket packet;
+        const RwUInt32 dmaTagCnt = 1u << 28;
+        const RwUInt32 vifStCycl4 = (1u << 24) | (4u << 8) | 4;
+        const RwUInt32 vifUnpackV4_32 = 0x6Cu << 24;
+        const RwUInt32 vuConstantsAddress = 0x3C5;
+        packet.word[0] = dmaTagCnt | 5;
+        packet.word[1] = 0;
+        packet.word[2] = vifStCycl4;
+        packet.word[3] = vifUnpackV4_32 | (5u << 16) | vuConstantsAddress;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        packet.real[0] = D_00667D40;
+        packet.real[1] = D_00667D44;
+        packet.real[2] = D_00667D48;
+        packet.real[3] = D_00667D4C;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        const RwReal blendEndSq = D_00667D64;
+        const RwReal blendRangeSq = blendEndSq - D_0066C488;
+        packet.real[0] = blendEndSq / blendRangeSq;
+        packet.real[1] = -1.0f / blendRangeSq;
+        packet.real[2] = D_00667D50;
+        packet.real[3] = D_00667D54;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        packet.real[0] = D_00667D58;
+        packet.real[1] = D_00667D5C;
+        packet.real[2] = D_00667D60;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        packet.real[0] = D_0083D3B0.x;
+        packet.real[1] = D_0083D3B0.y;
+        packet.real[2] = D_0083D3B0.z;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+
+        // The packed GIFtag lists ST, RGBAQ and XYZF2 for each of the triangle's three vertices.
+        const RwUInt32 gsST = 2;
+        const RwUInt32 gsRGBAQ = 1;
+        const RwUInt32 gsXYZF2 = 4;
+        const RwUInt32 vertexRegisters = gsST | (gsRGBAQ << 4) | (gsXYZF2 << 8);
+        const RwUInt32 packedRegistersLow = vertexRegisters | (vertexRegisters << 12) | (vertexRegisters << 24);
+        const RwUInt64 prim = 3 | (1u << 3) | (1u << 4) | (1u << 5) | (1u << 6);
+        const RwUInt64 packedRegisterCount = 9;
+        const RwUInt64 pre = 1;
+        // TODO(#692) Recover the original quadword GIFtag type and low-half assignment.
+        const RwUInt128 gifTag = (packedRegisterCount << 60) | (prim << 47) | (pre << 46);
+        packet.dword[1] = packedRegistersLow | (static_cast<RwUInt64>(gsXYZF2) << 32);
+        packet.dword[0] = gifTag;
+        *D_0066C270 = packet.qword;
+        D_0066C270++;
+    }
+    return available;
+}
