@@ -1715,3 +1715,6 @@ WhereShouldMemoryMove__11CMemoryHeapFPv = 0x0010DBD0; // type:func
 
 // CEntity::GetBoundRect transforms the four corners of the model bounding box.
 GetBoundRect__7CEntityCFv = 0x0022EFA0; // type:func
+
+// PS2 PDS registration lookup. The name is inferred from GetPS2Pipeline.
+FindPS2PipelineRegistration = 0x003C1E48; // type:func
