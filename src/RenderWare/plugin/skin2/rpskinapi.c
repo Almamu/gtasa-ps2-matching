@@ -2,6 +2,8 @@
 
 #include <string.h>
 
+#include "../../src/plcore/batkreg.h"
+
 typedef struct SkinBoneData
 {
     RwUInt32 numBones;
@@ -300,4 +302,35 @@ void *SkinOpen(void *instance, RwInt32 offset, RwInt32 pluginSize)
     D_006011C0.module.numInstances++;
 
     return instance;
+}
+
+extern void *func_00374AC8(void *instance, RwInt32 offset, RwInt32 size);
+extern RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size);
+extern RwBool func_00374C20(void *object, RwInt32 offset, RwInt32 size);
+extern RwBool func_00374CF0(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData);
+extern RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size);
+extern RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offset, RwInt32 size);
+extern RwInt32 func_00374D90(const void *object, RwInt32 offset, RwInt32 size);
+extern RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack callback);
+extern RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack callback);
+
+RwBool RpSkinPluginAttach(void)
+{
+    D_006011C0.engineOffset = RwEngineRegisterPlugin(0, rwID_SKINPLUGIN, SkinOpen, func_00374AC8);
+
+    D_006011C0.atomicOffset = RpAtomicRegisterPlugin(sizeof(SkinAtomicData), rwID_SKINPLUGIN, SkinAtomicConstructor,
+                                                         SkinAtomicDestructor, SkinAtomicCopy);
+
+    RpAtomicRegisterPluginStream(rwID_SKINPLUGIN, func_003742A0, SkinAtomicWrite, SkinAtomicGetSize);
+
+    RpAtomicSetStreamAlwaysCallBack(rwID_SKINPLUGIN, func_00374C20);
+
+    RpAtomicSetStreamRightsCallBack(rwID_SKINPLUGIN, func_00374CF0);
+
+    D_006011C0.geometryOffset = RpGeometryRegisterPlugin(sizeof(RpSkin *), rwID_SKINPLUGIN, SkinGeometryConstructor,
+                                                             SkinGeometryDestructor, SkinGeometryCopy);
+
+    RpGeometryRegisterPluginStream(rwID_SKINPLUGIN, func_00373E30, func_00373D00, func_00374D90);
+
+    return TRUE;
 }

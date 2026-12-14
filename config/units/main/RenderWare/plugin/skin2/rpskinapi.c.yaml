@@ -12,6 +12,7 @@ matched:
 - RpSkinGetVertexBoneIndices
 - RpSkinGetVertexBoneWeights
 - RpSkinIsSplit
+- RpSkinPluginAttach
 - RpSkinSetFreeListCreateParams
 - SkinAtomicConstructor
 - SkinAtomicCopy
