@@ -1,9 +1,11 @@
 src: src/RenderWare/plugin/skin2/rpskinapi.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
 matched:
 - RpSkinAtomicGetHAnimHierarchy
 - RpSkinAtomicGetType
 - RpSkinAtomicSetHAnimHierarchy
+- RpSkinCreate
 - RpSkinDestroy
 - RpSkinGeometryGetSkin
 - RpSkinGeometrySetSkin
@@ -36,3 +38,5 @@ matched:
 - _rpSkinSplitDataStreamGetSize
 - _rpSkinSplitDataStreamRead
 - _rpSkinSplitDataStreamWrite
+- func_00374AC8
+- func_003753F8

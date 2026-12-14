@@ -208,26 +208,6 @@ static RpSkin *SkinCreate(RwUInt32 numVertices, RwUInt32 numBones, RwUInt32 numB
 
 extern void *SkinOpen(void *instance, RwInt32 offset, RwInt32 size);
 
-static void *SkinClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    _rpSkinGlobals.module.numInstances--;
-
-    if (_rpSkinGlobals.module.numInstances == 0)
-    {
-        RwBool success;
-
-        success = _rpSkinPipelinesDestroy();
-
-        RwFreeListDestroy(_rpSkinGlobals.freeList);
-        _rpSkinGlobals.freeList = NULL;
-
-        RwFree(_rpSkinGlobals.matrixCache.unaligned);
-        _rpSkinGlobals.matrixCache.unaligned = NULL;
-    }
-
-    return instance;
-}
-
 extern void *SkinGeometryConstructor(void *object, RwInt32 offset, RwInt32 size);
 
 extern void *SkinGeometryDestructor(void *object, RwInt32 offset, RwInt32 size);
@@ -491,20 +471,6 @@ extern RwStream *SkinAtomicWrite(RwStream *stream, RwInt32 binaryLength, const v
                                  RwInt32 sizeInObject);
 
 extern RwInt32 SkinAtomicGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
-
-/* Matches with SkinCreateSkinData's usedBoneList test written `NULL != usedBoneList` (rwline2): VC6 keeps that test of
-   the caller's local array after inlining (`lea eax, [esp+14h]; test eax, eax`), as the original does, where
-   `usedBoneList` or `usedBoneList != NULL` folds it away, and then keeps the size in numUsedBones' slot for the memset.
-   (rw4, rw7, rw8, rwl, rwline: the size in a local or not, result locals, the copy in a block of its own) */
-RpSkin *RpSkinCreate(RwUInt32 numVertices, RwUInt32 numBones, RwMatrixWeights *vertexWeights, RwUInt32 *vertexIndices,
-                     RwMatrix *inverseMatrices)
-{
-    RpSkin *skin;
-
-    skin = SkinCreate(numVertices, numBones, 0, 0, vertexWeights, vertexIndices, inverseMatrices);
-
-    return skin;
-}
 
 RpAtomic *RpSkinAtomicSetType(RpAtomic *atomic, RpSkinType type)
 {
