@@ -19,6 +19,7 @@ fwrite = 0x0054D400; // type:func
 
 // The Clothes OctTree initializer gets this string from main small data.
 octTreePoolName = 0x0066A740; // size:0x8 (invented name)
+__sinit_clothes.cpp = 0x0065A950; // type:func (table 0x0065B678)
 
 textureMipmapSuffixDigits = 0x0064E378; // size:0x11 (invented name)
 fileReadMode = 0x00667900; // size:0x4 (invented name)

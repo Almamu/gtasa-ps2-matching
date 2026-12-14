@@ -22,6 +22,7 @@ matched:
 - SetTextureAndModel__15CPedClothesDescFPCcPCci
 - SetTextureAndModel__15CPedClothesDescFUiUii
 - __ct__15CPedClothesDescFv
+- __sinit_clothes.cpp
 constants:
   GetClothesModelFromName__FPCc+0x4: 0x00668130
   GetClothesModelFromName__FPCc+0x30: 0x00668138
