@@ -1220,6 +1220,7 @@ Create__7CObjectFP12CDummyObject = 0x001B1060; // type:func
 Init__7CObjectFv = 0x001B10F0; // type:func
 CanBeDeleted__7CObjectFv = 0x001B17E0; // type:func
 SetRelatedDummy__7CObjectFP12CDummyObject = 0x001B1850; // type:func
+ProcessControl__7CObjectFv = 0x001B1870; // type:func
 ProcessControlLogic__7CObjectFv = 0x001B2500; // type:func
 DoBurnEffect__7CObjectFv = 0x001B2760; // type:func
 PreRender__7CObjectFv = 0x001B2A90; // type:func

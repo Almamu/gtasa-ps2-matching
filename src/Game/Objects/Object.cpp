@@ -378,22 +378,20 @@ void CObject::SetRelatedDummy(CDummyObject *pDummy)
     REGREF(pDummy, (CEntity **)&m_pRelatedDummy);
 }
 
-// Android's, with PC's own test of the car below: a forklift (530) only counts with its word at 0x86c above 0
 void CObject::ProcessControl()
 {
-    bool bIsAnimated = false;
-
     CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(m_nModelIndex);
+    bool bIsAnimated = false;
     if (pModelInfo->GetRwModelType() == rpCLUMP && ((CClumpModelInfo *)pModelInfo)->GetIsAnimated() && GetRwObject())
         bIsAnimated = true;
 
+    // A forklift qualifies only while its suspension hydraulics are active (0x001B19B4).
     if (GetDamageImpulseMagnitude() > 0.0f && m_nObjectFlags.bLandedOnMovingCol && m_pAttachToEntity == NULL &&
-        !IsMIMagnet(GetModelIndex()) && !m_nPhysicalFlags.bDoorPhysics && !m_nPhysicalFlags.bHangingPhysics &&
+        !IsMIMagnet(GetModelIndex()) && !m_nPhysicalFlags.bHangingPhysics && !m_nPhysicalFlags.bDoorPhysics &&
         GetDamageEntity() &&
         (GetDamageEntity()->GetModelIndex() == MODEL_DUMPER ||
          (GetDamageEntity()->GetModelIndex() == MODEL_FORKLIFT &&
-          ((CAutomobile *)GetDamageEntity())->m_nSuspensionHydraulics > 0)) &&
-        !CRopes::IsCarriedByRope(this))
+          ((CAutomobile *)GetDamageEntity())->m_nSuspensionHydraulics > 0)))
     {
         if (m_nCollisionDamageEffect && GetDamageImpulseMagnitude() > 5.0f)
             ObjectDamage(GetDamageImpulseMagnitude(), &m_vecDamagePos, &m_vecDamageNormal, GetDamageEntity(),
@@ -401,10 +399,10 @@ void CObject::ProcessControl()
 
         if (m_vecDamageNormal.z > 0.3f)
         {
-            CVehicle *pCar = (CVehicle *)GetDamageEntity();
             m_nNoOfStaticFrames = 0;
+            CPhysical *pCar = (CPhysical *)GetDamageEntity();
             CVector vecOffset = GetPosition() - pCar->GetPosition();
-            CVector vecSpeed = pCar->GetSpeed(vecOffset) - m_vecMoveSpeed;
+            CVector vecSpeed = pCar->GetSpeed(vecOffset) - GetMoveSpeed();
             if (vecSpeed.MagnitudeSqr() < OBJECT_AUTO_ATTACH_SPEED &&
                 m_vecTurnSpeed.MagnitudeSqr() < OBJECT_AUTO_ATTACH_ROTSPEED)
             {
@@ -416,8 +414,8 @@ void CObject::ProcessControl()
 
     m_nObjectFlags.bLandedOnMovingCol = false;
 
-    if (!GetIsStuck() && !GetIsStatic() && !m_nPhysicalFlags.bDoorPhysics && !m_nPhysicalFlags.bHangingPhysics &&
-        !m_nPhysicalFlags.bPoolBallPhysics)
+    if (!GetIsStuck() && !GetIsStatic() && !m_nPhysicalFlags.bHangingPhysics && !m_nPhysicalFlags.bPoolBallPhysics &&
+        !m_nPhysicalFlags.bDoorPhysics)
     {
         m_vecAverageMoveSpeed = (m_vecAverageMoveSpeed + m_vecMoveSpeed) / 2.0f;
         m_vecAverageTurnSpeed = (m_vecAverageTurnSpeed + m_vecTurnSpeed) / 2.0f;
@@ -453,8 +451,8 @@ void CObject::ProcessControl()
     CVector BuoyancyForce;
     if (mod_Buoyancy.ProcessBuoyancy(this, m_fBuoyancyConstant, &CentreOfBuoyancy, &BuoyancyForce))
     {
-        m_nPhysicalFlags.bForceFullWaterCheck = true;
         m_nPhysicalFlags.bIsInWater = true;
+        m_nPhysicalFlags.bForceFullWaterCheck = true;
 
         SetIsStatic(false);
 
@@ -465,7 +463,8 @@ void CObject::ProcessControl()
         m_vecMoveSpeed *= fPow;
         m_vecTurnSpeed *= fPow;
     }
-    else if (m_nModelIndex != MI_BUOY)
+    // The failed buoyancy check clears this flag for every model, including buoys (0x001B1FA8).
+    else
     {
         m_nPhysicalFlags.bForceFullWaterCheck = false;
     }
@@ -526,10 +525,7 @@ void CObject::ProcessControl()
         if (fSwingSpring != 0.0f && m_nObjectFlags.bWasDoorLocked)
             AudioEngine.ReportDoorMovement(this);
 
-        if (GetIsStuck() || GetIsStatic())
-            return;
-
-        if (CMaths::Abs(fSwingSpring) < 0.01f &&
+        if (!GetIsStuck() && !GetIsStatic() && CMaths::Abs(fSwingSpring) < 0.01f &&
             (m_nObjectFlags.bWasDoorLocked || CMaths::Abs(m_vecTurnSpeed.z) < 0.01f))
         {
             SetIsStatic(true);
@@ -538,6 +534,8 @@ void CObject::ProcessControl()
 
             if (m_nObjectFlags.bWasDoorLocked && m_nObjectFlags.bDoorOpenedEnough)
                 LockDoor();
+
+            return;
         }
     }
 }
