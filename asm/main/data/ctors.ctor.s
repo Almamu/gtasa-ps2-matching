@@ -770,7 +770,7 @@ nonmatching D_0065B6B4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6B4
-    /* 55B834 0065B6B4 50AD6500 */ .word func_0065AD50
+    /* 55B834 0065B6B4 50AD6500 */ .word __sinit_AEPedAudioEntity.cpp
 enddlabel D_0065B6B4
 
 nonmatching D_0065B6B8
