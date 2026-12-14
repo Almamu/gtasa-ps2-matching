@@ -731,6 +731,7 @@ func_00593490 = 0x00593490; // type:func
 McInit__Fv = 0x003D7940; // type:func
 // The main executable queries the save level through the memory-card overlay.
 GetSavedLevel__11CMemoryCardFv = 0x008917F0; // type:func
+__sinit_MemoryCard.cpp = 0x0065A1E0; // type:func (table 0x0065B61C)
 // skyfs's DMA words after "Cannot find %s on CD\n" (SkyInstallFileSystem/SkyFSOpen read them)
 D_005F7790 = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed

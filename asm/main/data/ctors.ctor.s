@@ -504,7 +504,7 @@ nonmatching D_0065B61C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B61C
-    /* 55B79C 0065B61C E0A16500 */ .word func_0065A1E0
+    /* 55B79C 0065B61C E0A16500 */ .word __sinit_MemoryCard.cpp
 enddlabel D_0065B61C
 
 nonmatching D_0065B620
