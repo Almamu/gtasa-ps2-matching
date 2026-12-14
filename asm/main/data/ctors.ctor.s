@@ -147,7 +147,7 @@ nonmatching D_0065B550
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B550
-    /* 55B6D0 0065B550 908A6500 */ .word func_00658A90
+    /* 55B6D0 0065B550 908A6500 */ .word __sinit_Population.cpp
 enddlabel D_0065B550
 
 nonmatching D_0065B554
@@ -189,7 +189,7 @@ nonmatching D_0065B568
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B568
-    /* 55B6E8 0065B568 F08E6500 */ .word func_00658EF0
+    /* 55B6E8 0065B568 F08E6500 */ .word __sinit_Main.cpp
 enddlabel D_0065B568
 
 nonmatching D_0065B56C
@@ -217,14 +217,14 @@ nonmatching D_0065B578
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B578
-    /* 55B6F8 0065B578 90906500 */ .word func_00659090
+    /* 55B6F8 0065B578 90906500 */ .word __sinit_Renderer.cpp
 enddlabel D_0065B578
 
 nonmatching D_0065B57C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B57C
-    /* 55B6FC 0065B57C A0906500 */ .word func_006590A0
+    /* 55B6FC 0065B57C A0906500 */ .word __sinit_SurfaceTable.cpp
 enddlabel D_0065B57C
 
 nonmatching D_0065B580
@@ -357,7 +357,7 @@ nonmatching D_0065B5C8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5C8
-    /* 55B748 0065B5C8 F09B6500 */ .word func_00659BF0
+    /* 55B748 0065B5C8 F09B6500 */ .word __sinit_pickups.cpp
 enddlabel D_0065B5C8
 
 nonmatching D_0065B5CC
@@ -378,7 +378,7 @@ nonmatching D_0065B5D4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5D4
-    /* 55B754 0065B5D4 909C6500 */ .word func_00659C90
+    /* 55B754 0065B5D4 909C6500 */ .word __sinit_clouds.cpp
 enddlabel D_0065B5D4
 
 nonmatching D_0065B5D8
@@ -441,7 +441,7 @@ nonmatching D_0065B5F8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5F8
-    /* 55B778 0065B5F8 00A06500 */ .word func_0065A000
+    /* 55B778 0065B5F8 00A06500 */ .word __sinit_ColStore.cpp
 enddlabel D_0065B5F8
 
 nonmatching D_0065B5FC
@@ -553,7 +553,7 @@ nonmatching D_0065B638
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B638
-    /* 55B7B8 0065B638 20A46500 */ .word func_0065A420
+    /* 55B7B8 0065B638 20A46500 */ .word __sinit_TaskCarUtils.cpp
 enddlabel D_0065B638
 
 nonmatching D_0065B63C
@@ -679,7 +679,7 @@ nonmatching D_0065B680
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B680
-    /* 55B800 0065B680 40AA6500 */ .word func_0065AA40
+    /* 55B800 0065B680 40AA6500 */ .word __sinit_IplStore.cpp
 enddlabel D_0065B680
 
 nonmatching D_0065B684
@@ -735,7 +735,7 @@ nonmatching D_0065B6A0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6A0
-    /* 55B820 0065B6A0 C0AC6500 */ .word func_0065ACC0
+    /* 55B820 0065B6A0 C0AC6500 */ .word __sinit_gangwars.cpp
 enddlabel D_0065B6A0
 
 nonmatching D_0065B6A4
