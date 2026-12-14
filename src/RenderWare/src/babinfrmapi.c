@@ -8,9 +8,12 @@
 enum
 {
     rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwMEMHINTDUR_EVENT = 0x30000,
     rwID_COREPLUGIN = 1,
     E_RW_NOMEM = 0x80000013,
+    E_RW_BADVERSION = 0x80000004,
     rwCHUNKHEADERSIZE = 12,
+    rwLIBRARYBASEVERSION = 0x34000,
     rwLIBRARYCURRENTVERSION = 0x36003,
     rwLIBRARYBUILD = 0xFFFF
 };
@@ -19,6 +22,15 @@ extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const 
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                                const void *object);
+
+extern RwFrame *RwFrameAddChildNoUpdate(RwFrame *parent, RwFrame *child);
+extern RwReal _rwMatrixNormalError(const RwMatrix *matrix);
+extern RwReal _rwMatrixOrthogonalError(const RwMatrix *matrix);
+extern RwReal func_003355F0(const RwMatrix *matrix); /* _rwMatrixDeterminant */
+extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
+                                                              void *object);
+
+#define rwFRAMESTREAMORTHONORMALTOLERANCE 0.01f
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
     func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
@@ -236,6 +248,108 @@ const rwFrameList *_rwFrameListStreamWrite(const rwFrameList *frameList, RwStrea
 
         if (!_rwPluginRegistryWriteDataChunks(&frameTKList, stream, frame))
         {
+            return NULL;
+        }
+    }
+
+    return frameList;
+}
+
+rwFrameList *_rwFrameListStreamRead(RwStream *stream, rwFrameList *frameList)
+{
+    rwStreamFrameList fl;
+    RwInt32 i;
+    RwUInt32 size;
+    RwUInt32 version;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+    {
+        return NULL;
+    }
+
+    if ((version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION))
+    {
+        if (RwStreamRead(stream, &fl, sizeof(fl)) != sizeof(fl))
+        {
+            return NULL;
+        }
+
+        frameList->numFrames = fl.numFrames;
+
+        frameList->frames = (RwFrame **)RwMalloc(sizeof(RwFrame *) * fl.numFrames, rwMEMHINTDUR_EVENT | rwID_FRAMELIST);
+        if (!frameList->frames)
+        {
+            RWERRORCORE((E_RW_NOMEM, sizeof(RwFrame *) * fl.numFrames));
+            return NULL;
+        }
+
+        for (i = 0; i < fl.numFrames; i++)
+        {
+            rwStreamFrame f;
+            RwFrame *frame;
+            RwMatrix *mat;
+
+            if (RwStreamRead(stream, &f, sizeof(f)) != sizeof(f))
+            {
+                RwFree(frameList->frames);
+                return NULL;
+            }
+
+            frame = RwFrameCreate();
+            if (!frame)
+            {
+                RwFree(frameList->frames);
+                return NULL;
+            }
+
+            mat = &frame->modelling;
+            mat->right = f.right;
+            mat->up = f.up;
+            mat->at = f.at;
+            mat->pos = f.pos;
+
+            /* The streamed basis must be orthonormal and positively oriented (0x0033B49C–0x0033B4D4). */
+            if (_rwMatrixNormalError(mat) <= rwFRAMESTREAMORTHONORMALTOLERANCE &&
+                _rwMatrixOrthogonalError(mat) <= rwFRAMESTREAMORTHONORMALTOLERANCE &&
+                func_003355F0(mat) >= 1.0f - rwFRAMESTREAMORTHONORMALTOLERANCE)
+            {
+                rwMatrixSetFlags(mat, rwMatrixGetFlags(mat) & ~rwMATRIXINTERNALIDENTITY);
+            }
+            else
+            {
+                rwMatrixSetFlags(mat, rwMatrixGetFlags(mat) & ~(rwMATRIXINTERNALIDENTITY | rwMATRIXTYPEMASK));
+            }
+
+            frameList->frames[i] = frame;
+
+            if (f.parentIndex >= 0)
+            {
+                if (_rwFrameListDirtyListUpdate)
+                {
+                    RwFrameAddChild(frameList->frames[f.parentIndex], frame);
+                }
+                else
+                {
+                    RwFrameAddChildNoUpdate(frameList->frames[f.parentIndex], frame);
+                }
+            }
+        }
+    }
+    else
+    {
+        RWERRORCORE((E_RW_BADVERSION));
+        return NULL;
+    }
+
+    /* Plugin extensions follow the complete frame table (0x0033B5AC). */
+    for (i = 0; i < fl.numFrames; i++)
+    {
+        RwFrame *frame = frameList->frames[i];
+
+        if (!_rwPluginRegistryReadDataChunks(&frameTKList, stream, frame))
+        {
+            RwFrameDestroyHierarchy(frameList->frames[0]);
+            RwFree(frameList->frames);
             return NULL;
         }
     }
