@@ -614,49 +614,6 @@ RpGeometry *_rpGeometryAddRef(RpGeometry *geometry)
     return geometry;
 }
 
-/* Static, as in the SDK's object, which inlines it into RpGeometryDestroy and calls it from RpGeometryStreamRead's
-   last three failures, which is why it has a copy (#756) */
-static RwBool GeometryAnnihilate(RpGeometry *geometry)
-{
-    geometry->refCount++;
-    RpGeometryLock(geometry, rpGEOMETRYLOCKALL);
-
-    _rwPluginRegistryDeInitObject(&geometryTKList, geometry);
-
-    if (geometry->morphTarget)
-    {
-        RwFree(geometry->morphTarget);
-        geometry->morphTarget = NULL;
-    }
-
-    _rpMaterialListDeinitialize(&geometry->matList);
-    geometry->refCount--;
-
-    RwFree(geometry);
-
-    return TRUE;
-}
-
-RwBool RpGeometryDestroy(RpGeometry *geometry)
-{
-    if (geometry->refCount - 1 <= 0)
-    {
-        if (geometry->repEntry)
-        {
-            RwResourcesFreeResEntry(geometry->repEntry);
-        }
-
-        geometry->refCount--;
-        GeometryAnnihilate(geometry);
-    }
-    else
-    {
-        geometry->refCount--;
-    }
-
-    return TRUE;
-}
-
 RwUInt32 RpGeometryStreamGetSize(const RpGeometry *geometry)
 {
     RwUInt32 size;

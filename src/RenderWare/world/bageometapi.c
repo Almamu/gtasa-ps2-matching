@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "../src/plcore/baresour.h"
 #include "../src/plcore/batkreg.h"
 
 extern RwBool _rpMeshDestroy(RpMeshHeader *mesh);
@@ -228,4 +229,45 @@ RpGeometry *RpGeometryCreateSpace(RwReal radius)
     }
 
     return geometry;
+}
+
+static inline RwBool GeometryAnnihilate(RpGeometry *geometry)
+{
+    geometry->refCount++;
+    RpGeometryLock(geometry, rpGEOMETRYLOCKALL);
+
+    _rwPluginRegistryDeInitObject(&geometryTKList, geometry);
+
+    if (geometry->morphTarget)
+    {
+        RwFree(geometry->morphTarget);
+        geometry->morphTarget = NULL;
+    }
+
+    _rpMaterialListDeinitialize(&geometry->matList);
+    geometry->refCount--;
+
+    RwFree(geometry);
+
+    return TRUE;
+}
+
+RwBool RpGeometryDestroy(RpGeometry *geometry)
+{
+    if (geometry->refCount - 1 <= 0)
+    {
+        if (geometry->repEntry)
+        {
+            RwResourcesFreeResEntry(geometry->repEntry);
+        }
+
+        geometry->refCount--;
+        GeometryAnnihilate(geometry);
+    }
+    else
+    {
+        geometry->refCount--;
+    }
+
+    return TRUE;
 }
