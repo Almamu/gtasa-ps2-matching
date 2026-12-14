@@ -92,10 +92,10 @@ struct RxPipelineNodeTopSortData
     struct rxReq *req;
 };
 
-/* Not matched yet (214/262 words): the outputs' shuffle copies with the destination in a copy of `output` and
-   checks only its alignment, where the original copies from a separate next-output pointer (an `or` of both
-   addresses' low bits) and moves `output` itself; the registers of the loops after it differ from there on.
-   Written as the PC version's (output = nextOutput) it gets the `or` but still copies the destination (184/262). */
+/* TODO(#1041): not matched yet (214/262 words): the outputs' shuffle copies with the destination in a copy of `output`
+   and checks only its alignment, where the original copies from a separate next-output pointer (an `or` of both
+   addresses' low bits) and moves `output` itself; the registers of the loops after it differ from there on. Written as
+   the PC version's (output = nextOutput) it gets the `or` but still copies the destination (184/262). */
 RxPipelineNode *PipelineNodeDestroy(RxPipelineNode *node, RxPipeline *pipeline)
 {
     if (pipeline->locked == FALSE)
@@ -491,9 +491,27 @@ RxCluster *RxClusterLockWrite(RxPacket *packet, RwUInt32 clusterIndex, RxPipelin
 extern void _rxHeapReset(RxHeap *heap);
 extern void _rxPacketDestroy(RxPacket *packet);
 
-/* Not matched yet (34/52 words): same instructions, scheduled differently. The original loads node->nodeDef only
-   after its stores to _rxExecCtxGlobal and the packet state (ours hoists it above them, into the heap test's delay
-   slot), and its later branches aren't branch-likely (a nop follows the exit code's beql). */
+/* Runs a pipeline from its first node, then destroys the packet a node left behind (real name unknown). Written as a
+   statement macro, RenderWare's MACRO_START/MACRO_STOP form (do { } while (0)): gcc 2.95's scheduler doesn't move
+   insns across the loop notes that form leaves, and reorg predicts a branch to the label at its end as not taken; as
+   plain statements node->nodeDef is loaded above the stores to _rxExecCtxGlobal, the exit code's branch loses the nop
+   after it and the packet state test becomes a branch-likely (0x36B7D8). TODO(#1423): RenderWare's own macro, if it
+   had one */
+#define rxPipelineRunFirstNode(_pipeline, _node)                                                                       \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        if (!(_node)->nodeDef->nodeMethods.nodeBody((_node), &_rxExecCtxGlobal.params))                                \
+        {                                                                                                              \
+            _rxExecCtxGlobal.exitCode = FALSE;                                                                         \
+        }                                                                                                              \
+                                                                                                                       \
+        if ((_pipeline)->embeddedPacketState > rxPKST_UNUSED)                                                          \
+        {                                                                                                              \
+            (_pipeline)->embeddedPacketState = rxPKST_INUSE;                                                           \
+            _rxPacketDestroy((_pipeline)->embeddedPacket);                                                             \
+        }                                                                                                              \
+    } while (0)
+
 RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset)
 {
     RxPipelineNode *node;
@@ -515,16 +533,7 @@ RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset
 
     node = pipeline->nodes;
 
-    if (!node->nodeDef->nodeMethods.nodeBody(node, &_rxExecCtxGlobal.params))
-    {
-        _rxExecCtxGlobal.exitCode = FALSE;
-    }
-
-    if (pipeline->embeddedPacketState > rxPKST_UNUSED)
-    {
-        pipeline->embeddedPacketState = rxPKST_INUSE;
-        _rxPacketDestroy(pipeline->embeddedPacket);
-    }
+    rxPipelineRunFirstNode(pipeline, node);
 
     _rxExecCtxGlobal.pipeline = NULL;
     _rxExecCtxGlobal.params.dataParam = NULL;

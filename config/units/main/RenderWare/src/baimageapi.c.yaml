@@ -3,6 +3,7 @@ compiler: ee-gcc2.95.3-136
 flags: -O2 -finline-functions -funroll-loops -fstrict-aliasing -freduce-all-givs
 matched:
 - ImageAttempRead
+- ImageConvertDepth
 - ImagePathForAllFullNames
 - RwImageAllocatePixels
 - RwImageApplyMask
@@ -18,6 +19,7 @@ matched:
 - RwImageGetPluginOffset
 - RwImageMakeMask
 - RwImageRead
+- RwImageReadMaskedImage
 - RwImageRegisterImageFormat
 - RwImageRegisterPlugin
 - RwImageResize

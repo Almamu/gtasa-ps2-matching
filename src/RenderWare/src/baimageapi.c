@@ -1017,54 +1017,47 @@ RwImage *RwImageApplyMask(RwImage *image, const RwImage *mask)
     return image;
 }
 
-/* TODO(#885): near miss. gcc merges the two "destroy both images" blocks the other way round: the original keeps the
-   RwImageMakeMask one and branches back to it after RwImageApplyMask (0x341280), here the first jumps to the second;
-   and the mask's read failure shares the last RwFreeListFree call's tail here, not in the original */
 RwImage *RwImageReadMaskedImage(const RwChar *imageName, const RwChar *maskName)
 {
     RwImage *image;
 
     image = RwImageRead(imageName);
-    if (!image)
+    if (image)
     {
-        return NULL;
+        if (maskName && maskName[0])
+        {
+            RwImage *mask;
+
+            mask = RwImageRead(maskName);
+            if (!mask)
+            {
+                RwImageDestroy(image);
+                return NULL;
+            }
+
+            if (!RwImageMakeMask(mask))
+            {
+                RwImageDestroy(image);
+                RwImageDestroy(mask);
+                return NULL;
+            }
+
+            if (!RwImageApplyMask(image, mask))
+            {
+                RwImageDestroy(image);
+                RwImageDestroy(mask);
+                return NULL;
+            }
+
+            RwImageDestroy(mask);
+        }
+
+        return image;
     }
 
-    if (maskName && maskName[0])
-    {
-        RwImage *mask;
-
-        mask = RwImageRead(maskName);
-        if (!mask)
-        {
-            RwImageDestroy(image);
-            return NULL;
-        }
-
-        if (!RwImageMakeMask(mask))
-        {
-            RwImageDestroy(image);
-            RwImageDestroy(mask);
-            return NULL;
-        }
-
-        if (!RwImageApplyMask(image, mask))
-        {
-            RwImageDestroy(image);
-            RwImageDestroy(mask);
-            return NULL;
-        }
-
-        RwImageDestroy(mask);
-    }
-
-    return image;
+    return NULL;
 }
 
-/* TODO(#885): near miss (231 of 234 words). The switch's last test, for IMAGECOPYDEPTHS(32, 32), is "branch to the
-   default if not equal, then set the result" in the original (0x341440 + 0xcc), "branch to the same-depth case if
-   equal, else to the default" here; giving 32 to 32 its own first case body fixes it but then sends 4 to 4, 8 to 8
-   and the empty loops there too */
 RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource)
 {
     RwBool result = FALSE;
@@ -1090,6 +1083,11 @@ RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource)
 
     switch (switchKey)
     {
+    case IMAGECOPYDEPTHS(4, 4):
+    case IMAGECOPYDEPTHS(8, 8):
+    case IMAGECOPYDEPTHS(32, 32):
+        result = TRUE;
+        break;
     case IMAGECOPYDEPTHS(4, 8):
         for (i = 0; i < height; i++)
         {
@@ -1113,11 +1111,6 @@ RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource)
             cpSrc += ipSource->stride;
             cpDst += ipDestin->stride;
         }
-        result = TRUE;
-        break;
-    case IMAGECOPYDEPTHS(4, 4):
-    case IMAGECOPYDEPTHS(8, 8):
-    case IMAGECOPYDEPTHS(32, 32):
         result = TRUE;
         break;
     case IMAGECOPYDEPTHS(32, 4):
