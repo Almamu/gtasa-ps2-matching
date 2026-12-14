@@ -103,7 +103,7 @@ glabel func_0036A848
     /* 26AB20 0036A9A0 BFFF4014 */  bnez       $v0, .L0036A8A0
     /* 26AB24 0036A9A4 1820AE00 */   mult      $a0, $a1, $t6
   .L0036A9A8:
-    /* 26AB28 0036A9A8 26AB0D0C */  jal        func_0036AC98
+    /* 26AB28 0036A9A8 26AB0D0C */  jal        _rxPacketDestroy
     /* 26AB2C 0036A9AC 2D200001 */   daddu     $a0, $t0, $zero
     /* 26AB30 0036A9B0 0800038E */  lw         $v1, 0x8($s0)
     /* 26AB34 0036A9B4 03000224 */  addiu      $v0, $zero, 0x3

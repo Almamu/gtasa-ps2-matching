@@ -164,6 +164,15 @@ RwImageResample = 0x00343B40; // type:func
 
 // RenderWare pipeline SDK names.
 RxClusterUnlock = 0x0036BB80; // type:func
+_rxPacketDestroy = 0x0036AC98; // type:func
+PipelineNodeDestroy = 0x0036B040; // type:func
+RxClusterLockWrite = 0x0036B458; // type:func
+RxPipelineExecute = 0x0036B7D8; // type:func
+RxPipelineNodeForAllConnectedOutputs = 0x0036BBC8; // type:func
+_NodeClone = 0x0036C508; // type:func
+RxPipelineNodeCloneDefinition = 0x0036EEC0; // type:func
+RxPipelineNodeRequestCluster = 0x0036EF60; // type:func
+RxPipelineNodeReplaceCluster = 0x0036F0A0; // type:func
 RxHeapFree = 0x00371A98; // type:func
 RxHeapAlloc = 0x00371D88; // type:func
 RxHeapRealloc = 0x003724B8; // type:func

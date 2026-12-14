@@ -72,7 +72,7 @@ glabel RxLockedPipeAddFragment
     /* 26E13C 0036DFBC 00000000 */  nop
   .L0036DFC0:
     /* 26E140 0036DFC0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 26E144 0036DFC4 10AC0D0C */  jal        func_0036B040
+    /* 26E144 0036DFC4 10AC0D0C */  jal        PipelineNodeDestroy
     /* 26E148 0036DFC8 2D282002 */   daddu     $a1, $s1, $zero
     /* 26E14C 0036DFCC 24000010 */  b          .L0036E060
     /* 26E150 0036DFD0 00000000 */   nop
@@ -144,21 +144,21 @@ glabel RxLockedPipeAddFragment
     /* 26E234 0036E0B4 2D282002 */   daddu     $a1, $s1, $zero
     /* 26E238 0036E0B8 0800248E */  lw         $a0, 0x8($s1)
     /* 26E23C 0036E0BC FFFF7326 */  addiu      $s3, $s3, -0x1
-    /* 26E240 0036E0C0 10AC0D0C */  jal        func_0036B040
+    /* 26E240 0036E0C0 10AC0D0C */  jal        PipelineNodeDestroy
     /* 26E244 0036E0C4 21209000 */   addu      $a0, $a0, $s0
     /* 26E248 0036E0C8 D8FF1026 */  addiu      $s0, $s0, -0x28
   .L0036E0CC:
     /* 26E24C 0036E0CC 0800248E */  lw         $a0, 0x8($s1)
     /* 26E250 0036E0D0 2D282002 */  daddu      $a1, $s1, $zero
     /* 26E254 0036E0D4 FFFF7326 */  addiu      $s3, $s3, -0x1
-    /* 26E258 0036E0D8 10AC0D0C */  jal        func_0036B040
+    /* 26E258 0036E0D8 10AC0D0C */  jal        PipelineNodeDestroy
     /* 26E25C 0036E0DC 21209000 */   addu      $a0, $a0, $s0
     /* 26E260 0036E0E0 D8FF1026 */  addiu      $s0, $s0, -0x28
   .L0036E0E4:
     /* 26E264 0036E0E4 0800248E */  lw         $a0, 0x8($s1)
     /* 26E268 0036E0E8 2D282002 */  daddu      $a1, $s1, $zero
     /* 26E26C 0036E0EC FFFF7326 */  addiu      $s3, $s3, -0x1
-    /* 26E270 0036E0F0 10AC0D0C */  jal        func_0036B040
+    /* 26E270 0036E0F0 10AC0D0C */  jal        PipelineNodeDestroy
     /* 26E274 0036E0F4 21209000 */   addu      $a0, $a0, $s0
     /* 26E278 0036E0F8 2D007212 */  beq        $s3, $s2, .L0036E1B0
     /* 26E27C 0036E0FC D8FF1026 */   addiu     $s0, $s0, -0x28
@@ -167,23 +167,23 @@ glabel RxLockedPipeAddFragment
   .L0036E104:
     /* 26E284 0036E104 2D282002 */  daddu      $a1, $s1, $zero
     /* 26E288 0036E108 FCFF7326 */  addiu      $s3, $s3, -0x4
-    /* 26E28C 0036E10C 10AC0D0C */  jal        func_0036B040
+    /* 26E28C 0036E10C 10AC0D0C */  jal        PipelineNodeDestroy
     /* 26E290 0036E110 21209000 */   addu      $a0, $a0, $s0
     /* 26E294 0036E114 0800238E */  lw         $v1, 0x8($s1)
     /* 26E298 0036E118 D8FF0426 */  addiu      $a0, $s0, -0x28
     /* 26E29C 0036E11C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 26E2A0 0036E120 10AC0D0C */  jal        func_0036B040
+    /* 26E2A0 0036E120 10AC0D0C */  jal        PipelineNodeDestroy
     /* 26E2A4 0036E124 21206400 */   addu      $a0, $v1, $a0
     /* 26E2A8 0036E128 0800238E */  lw         $v1, 0x8($s1)
     /* 26E2AC 0036E12C B0FF0426 */  addiu      $a0, $s0, -0x50
     /* 26E2B0 0036E130 2D282002 */  daddu      $a1, $s1, $zero
-    /* 26E2B4 0036E134 10AC0D0C */  jal        func_0036B040
+    /* 26E2B4 0036E134 10AC0D0C */  jal        PipelineNodeDestroy
     /* 26E2B8 0036E138 21206400 */   addu      $a0, $v1, $a0
     /* 26E2BC 0036E13C 0800238E */  lw         $v1, 0x8($s1)
     /* 26E2C0 0036E140 88FF0426 */  addiu      $a0, $s0, -0x78
     /* 26E2C4 0036E144 2D282002 */  daddu      $a1, $s1, $zero
     /* 26E2C8 0036E148 60FF1026 */  addiu      $s0, $s0, -0xA0
-    /* 26E2CC 0036E14C 10AC0D0C */  jal        func_0036B040
+    /* 26E2CC 0036E14C 10AC0D0C */  jal        PipelineNodeDestroy
     /* 26E2D0 0036E150 21206400 */   addu      $a0, $v1, $a0
     /* 26E2D4 0036E154 EBFF7256 */  bnel       $s3, $s2, .L0036E104
     /* 26E2D8 0036E158 0800248E */   lw        $a0, 0x8($s1)

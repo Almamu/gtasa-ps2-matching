@@ -5,7 +5,7 @@ typedef struct RxHeap RxHeap;
 extern RxHeap *RxHeapGetGlobalHeap(void);
 extern void *RxHeapAlloc(RxHeap *heap, RwUInt32 size);
 extern void RxHeapFree(RxHeap *heap, void *memory);
-extern RxPipeline *func_0036B7D8(RxPipeline *pipeline, void *data, RwBool heapReset);
+extern RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset);
 
 enum
 {
@@ -79,7 +79,7 @@ RwBool RwIm3DRenderIndexedPrimitive(RwPrimitiveType primType, RwImVertexIndex *i
         }
         }
 
-        if (func_0036B7D8(stash->pipeline, (void *)stash, FALSE))
+        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
         {
             return TRUE;
         }
@@ -141,7 +141,7 @@ RwBool RwIm3DRenderPrimitive(RwPrimitiveType primType)
         }
         }
 
-        if (func_0036B7D8(stash->pipeline, (void *)stash, FALSE))
+        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
         {
             return TRUE;
         }
@@ -174,7 +174,7 @@ RwBool RwIm3DRenderTriangle(RwInt32 vert1, RwInt32 vert2, RwInt32 vert3)
         stash->indices[1] = (RwImVertexIndex)vert2;
         stash->indices[2] = (RwImVertexIndex)vert3;
 
-        if (func_0036B7D8(stash->pipeline, (void *)stash, FALSE))
+        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
         {
             RxHeapFree(heap, stash->indices);
             return TRUE;
@@ -213,7 +213,7 @@ RwBool RwIm3DRenderLine(RwInt32 vert1, RwInt32 vert2)
         stash->indices[0] = (RwImVertexIndex)vert1;
         stash->indices[1] = (RwImVertexIndex)vert2;
 
-        if (func_0036B7D8(stash->pipeline, (void *)stash, FALSE))
+        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
         {
             RxHeapFree(heap, stash->indices);
             return TRUE;

@@ -319,7 +319,7 @@ glabel func_0036E388
     /* 26E954 0036E7D4 F2FF4014 */  bnez       $v0, .L0036E7A0
     /* 26E958 0036E7D8 30006324 */   addiu     $v1, $v1, 0x30
   .L0036E7DC:
-    /* 26E95C 0036E7DC 42B10D0C */  jal        func_0036C508
+    /* 26E95C 0036E7DC 42B10D0C */  jal        _NodeClone
     /* 26E960 0036E7E0 2D206002 */   daddu     $a0, $s3, $zero
     /* 26E964 0036E7E4 2D184000 */  daddu      $v1, $v0, $zero
     /* 26E968 0036E7E8 08006010 */  beqz       $v1, .L0036E80C

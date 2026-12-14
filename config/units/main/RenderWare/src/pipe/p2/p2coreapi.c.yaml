@@ -1,11 +1,13 @@
 src: src/RenderWare/src/pipe/p2/p2coreapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing -funroll-loops
+flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
+- RxClusterLockWrite
 - RxHeapGetGlobalHeap
 - RxPacketCreate
 - RxPipelineCreate
 - RxPipelineDestroy
+- RxPipelineNodeForAllConnectedOutputs
 - RxPipelineNodeGetPipelineCluster
 - RxPipelineNodeSendConfigMsg
 - RxPipelineSetFreeListCreateParams

@@ -507,6 +507,18 @@ enum RwIm3DTransformFlags
 
 typedef struct RxPipeline RxPipeline;
 typedef struct RwResEntry RwResEntry;
+
+/* RenderWare 3.6's (p2core.h): the state of a pipeline's embedded packet */
+enum rxEmbeddedPacketState
+{
+    rxPKST_PACKETLESS = 0,
+    rxPKST_UNUSED = 1,
+    rxPKST_INUSE = 2,
+    rxPKST_PENDING = 3,
+    rxEMBEDDEDPACKETSTATE_FORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
+typedef enum rxEmbeddedPacketState rxEmbeddedPacketState;
+
 /* RenderWare 3.6's (p2core.h). The PS2's pipeline checks read pluginId (0x2c) and pluginData (0x30), as
    CCustomBuildingRenderer::IsCBPCPipelineAttached does (4bfff0) */
 struct RxPipeline
@@ -515,7 +527,7 @@ struct RxPipeline
     RwUInt32 numNodes;
     struct RxPipelineNode *nodes;
     RwUInt32 packetNumClusterSlots;
-    RwInt32 embeddedPacketState; /* rxEmbeddedPacketState */
+    rxEmbeddedPacketState embeddedPacketState;
     struct RxPacket *embeddedPacket;
     RwUInt32 numInputRequirements;
     struct RxPipelineRequiresCluster *inputRequirements;

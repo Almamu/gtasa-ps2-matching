@@ -410,7 +410,7 @@ RwBool RpWorldInstance(RpWorld *world)
     return TRUE;
 }
 
-extern RxPipeline *func_0036B7D8(RxPipeline *pipe, void *data, RwBool tight);
+extern RxPipeline *RxPipelineExecute(RxPipeline *pipe, void *data, RwBool tight);
 
 RpWorldSector *_rpSectorDefaultRenderCallBack(RpWorldSector *sector)
 {
@@ -431,7 +431,7 @@ RpWorldSector *_rpSectorDefaultRenderCallBack(RpWorldSector *sector)
         }
     }
 
-    if (!func_0036B7D8(pipeline, sector, TRUE))
+    if (!RxPipelineExecute(pipeline, sector, TRUE))
     {
         return NULL;
     }

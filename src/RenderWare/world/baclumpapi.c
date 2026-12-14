@@ -30,7 +30,7 @@ extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 byte
 extern RwUInt32 lastSeenRightsPluginId;
 extern RwUInt32 lastSeenExtraData;
 
-extern RxPipeline *func_0036B7D8(RxPipeline *pipeline, void *data, RwBool heapReset);
+extern RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset);
 extern RwModuleInfo D_0066C390;
 extern RpWorld *RpAtomicGetWorld(const RpAtomic *atomic);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
@@ -446,7 +446,7 @@ RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic)
         pipeline = RXPIPELINEGLOBAL(currentAtomicPipeline);
     }
 
-    if (func_0036B7D8(pipeline, atomic, TRUE))
+    if (RxPipelineExecute(pipeline, atomic, TRUE))
     {
         return atomic;
     }

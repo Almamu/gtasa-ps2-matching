@@ -134,7 +134,7 @@ RwBool PS2SpriteRender(PS2SpriteVertex *pVerts, RwUInt32 count, RwMatrix *matrix
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(TRUE);
-        func_0036B7D8(D_0066CB94, &pPool->stash, TRUE);
+        RxPipelineExecute(D_0066CB94, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -165,7 +165,7 @@ RwBool PS2SpriteCornersRender(PS2SpriteCorners *pVerts, RwUInt32 count, RwMatrix
         else
             D_0066CB8C = FALSE;
         SetPipelineClippingEnabled(TRUE);
-        func_0036B7D8(D_0066CB80, &pPool->stash, TRUE);
+        RxPipelineExecute(D_0066CB80, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -247,7 +247,7 @@ RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(TRUE);
-        func_0036B7D8(D_0066CC48, &pPool->stash, TRUE);
+        RxPipelineExecute(D_0066CC48, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -408,7 +408,7 @@ RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count,
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(FALSE);
-        func_0036B7D8(D_0066C5E0, &pPool->stash, TRUE);
+        RxPipelineExecute(D_0066C5E0, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -453,7 +453,7 @@ RwBool PS2SpriteQuadsRender(PS2SpriteQuad *vertices, RwInt32 count, RwMatrix *ma
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(FALSE);
-        func_0036B7D8(D_0066C5CC, &pPool->stash, TRUE);
+        RxPipelineExecute(D_0066C5CC, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -478,7 +478,7 @@ RwBool PS2SpriteQuadsAlternateRender(PS2SpriteCorners *vertices, RwInt32 count, 
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(FALSE);
-        func_0036B7D8(D_0066C5C0, &pPool->stash, TRUE);
+        RxPipelineExecute(D_0066C5C0, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -507,7 +507,7 @@ RwBool PS2Sprite2dRender(PS2SpriteVertex *vertices, RwInt32 count, RwMatrix *mat
         else
             D_0066C478 = FALSE;
         SetPipelineClippingEnabled(FALSE);
-        func_0036B7D8(D_0066C470, &pPool->stash, TRUE);
+        RxPipelineExecute(D_0066C470, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }

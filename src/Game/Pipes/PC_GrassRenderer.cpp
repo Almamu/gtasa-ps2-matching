@@ -91,7 +91,7 @@ RwBool CGrassRenderer::DrawTriPlants(PPTriPlant *triPlants, RwInt32 numTriPlants
         gGrassPlantModels = plantModelsTab;
         gGrassTextureIndex = 0;
         SetPipelineClippingEnabled(FALSE);
-        func_0036B7D8(gGrassAtomicPipeline, &pool->stash, TRUE);
+        RxPipelineExecute(gGrassAtomicPipeline, &pool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }

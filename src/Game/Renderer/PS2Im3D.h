@@ -6,4 +6,4 @@
 
 extern "C" RwBool func_0035AF60();
 extern "C" RwBool SetPipelineClippingEnabled(RwBool clip);
-extern "C" RxPipeline *func_0036B7D8(RxPipeline *pipe, void *data, RwBool heapReset);
+extern "C" RxPipeline *RxPipelineExecute(RxPipeline *pipe, void *data, RwBool heapReset);

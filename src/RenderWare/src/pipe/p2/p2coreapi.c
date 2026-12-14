@@ -5,7 +5,17 @@
 #include "p2nodetypes.h"
 #include "../../plcore/baerr.h"
 
-typedef struct RxHeap RxHeap;
+typedef struct RxHeap
+{
+    RwUInt32 superBlockSize;
+    struct rxHeapSuperBlockDescriptor *head;
+    struct rxHeapBlockHeader *headBlock;
+    struct rxHeapFreeBlock *freeBlocks;
+    RwUInt32 entriesAlloced;
+    RwUInt32 entriesUsed;
+    RwBool dirty;
+} RxHeap;
+
 extern RwBool RxPipelineInstanced;
 extern RxHeap *_rxHeapGlobal;
 extern RwInt32 _rxPipesFreeListBlockSize, _rxPipesFreeListPreallocBlocks;
@@ -73,7 +83,133 @@ RxPipeline *RxPipelineCreate(void)
     return NULL;
 }
 
-extern RxPipelineNode *func_0036B040(RxPipelineNode *node, RxPipeline *pipeline);
+#define RXNODEMAXOUTPUTS 32
+
+struct RxPipelineNodeTopSortData
+{
+    RwUInt32 numIns;
+    RwUInt32 numInsVisited;
+    struct rxReq *req;
+};
+
+/* Not matched yet (214/262 words): the outputs' shuffle copies with the destination in a copy of `output` and
+   checks only its alignment, where the original copies from a separate next-output pointer (an `or` of both
+   addresses' low bits) and moves `output` itself; the registers of the loops after it differ from there on.
+   Written as the PC version's (output = nextOutput) it gets the `or` but still copies the destination (184/262). */
+RxPipelineNode *PipelineNodeDestroy(RxPipelineNode *node, RxPipeline *pipeline)
+{
+    if (pipeline->locked == FALSE)
+    {
+        if (node->nodeDef->nodeMethods.pipelineNodeTerm != NULL)
+        {
+            node->nodeDef->nodeMethods.pipelineNodeTerm(node);
+        }
+
+        node->nodeDef->InputPipesCnt--;
+
+        if (node->nodeDef->InputPipesCnt == 0)
+        {
+            if (node->nodeDef->nodeMethods.nodeTerm != NULL)
+            {
+                node->nodeDef->nodeMethods.nodeTerm(node->nodeDef);
+            }
+
+            if (node->nodeDef->editable)
+            {
+                RwFree(node->nodeDef);
+                node->nodeDef = NULL;
+            }
+        }
+
+        if (node->initializationData != NULL)
+        {
+            RwFree(node->initializationData);
+            node->initializationData = NULL;
+            node->initializationDataSize = 0;
+        }
+
+        memset(node, 0, sizeof(RxPipelineNode));
+    }
+    else
+    {
+        RwUInt32 nodeIndex;
+
+        if (node->initializationData != NULL)
+        {
+            RwFree(node->initializationData);
+            node->initializationData = NULL;
+            node->initializationDataSize = 0;
+        }
+
+        if (node->nodeDef->InputPipesCnt == 0)
+        {
+            if (node->nodeDef->editable)
+            {
+                RwFree(node->nodeDef);
+                node->nodeDef = NULL;
+            }
+        }
+
+        nodeIndex = node - pipeline->nodes;
+
+        if (nodeIndex < pipeline->numNodes - 1)
+        {
+            RxPipelineNodeTopSortData *topSortData, *nextTopSortData;
+            RwUInt32 *output;
+            RwUInt32 i, j;
+
+            output = (RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)] + nodeIndex * RXNODEMAXOUTPUTS;
+            for (i = nodeIndex; i < pipeline->numNodes - 1; i++)
+            {
+                memcpy(output, output + RXNODEMAXOUTPUTS, RXNODEMAXOUTPUTS * sizeof(RwUInt32));
+                output += RXNODEMAXOUTPUTS;
+            }
+
+            /* The original starts at the first node's sort data, not nodeIndex's */
+            topSortData =
+                (RxPipelineNodeTopSortData *)((RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)] +
+                                              RXPIPELINEGLOBAL(maxNodesPerPipe) * RXNODEMAXOUTPUTS);
+            nextTopSortData = topSortData + 1;
+            for (i = nodeIndex; i < pipeline->numNodes - 1; i++)
+            {
+                *topSortData = *nextTopSortData;
+
+                topSortData = nextTopSortData;
+                nextTopSortData++;
+            }
+
+            for (i = nodeIndex; i < pipeline->numNodes - 1; i++)
+            {
+                memcpy(&(pipeline->nodes[i]), &(pipeline->nodes[i + 1]), sizeof(RxPipelineNode));
+
+                pipeline->nodes[i].outputs -= RXNODEMAXOUTPUTS;
+                pipeline->nodes[i].topSortData -= 1;
+            }
+
+            for (i = 0; i < pipeline->numNodes - 1; i++)
+            {
+                for (j = 0; j < pipeline->nodes[i].numOutputs; j++)
+                {
+                    if (pipeline->nodes[i].outputs[j] >= nodeIndex)
+                    {
+                        if (pipeline->nodes[i].outputs[j] == nodeIndex)
+                        {
+                            pipeline->nodes[i].outputs[j] = (RwUInt32)-1;
+                        }
+                        else
+                        {
+                            pipeline->nodes[i].outputs[j]--;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    pipeline->numNodes--;
+
+    return node;
+}
 
 void RxPipelineDestroy(RxPipeline *Pipeline)
 {
@@ -87,7 +223,7 @@ void RxPipelineDestroy(RxPipeline *Pipeline)
         numNodes = Pipeline->numNodes;
         for (i = 0; i < numNodes; i++)
         {
-            func_0036B040(Node, Pipeline);
+            PipelineNodeDestroy(Node, Pipeline);
             Node++;
         }
 
@@ -119,6 +255,38 @@ RwUInt32 RxPipelineNodeSendConfigMsg(RxPipelineNode *dest, RwUInt32 msg, RwUInt3
     }
 
     return (RwUInt32)-1;
+}
+
+typedef RxPipelineNode *(*RxPipelineNodeOutputCallBack)(RxPipelineNode *node, RxPipelineNode *outputnode,
+                                                         void *callbackdata);
+
+RxPipelineNode *RxPipelineNodeForAllConnectedOutputs(RxPipelineNode *node, RxPipeline *pipeline,
+                                                     RxPipelineNodeOutputCallBack callbackfn, void *callbackdata)
+{
+    if (node != NULL && pipeline != NULL)
+    {
+        if (node >= pipeline->nodes && node < &pipeline->nodes[pipeline->numNodes] && callbackfn != NULL)
+        {
+            RwUInt32 n;
+
+            for (n = 0; n < node->numOutputs; n++)
+            {
+                RwUInt32 outputindex = node->outputs[n];
+
+                if (outputindex < pipeline->numNodes)
+                {
+                    if (callbackfn(node, &pipeline->nodes[outputindex], callbackdata) == NULL)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            return node;
+        }
+    }
+
+    return NULL;
 }
 
 RxPipelineCluster *RxPipelineNodeGetPipelineCluster(RxPipelineNode *node, RwUInt32 clustersOfInterestIndex)
@@ -174,6 +342,33 @@ RwBool _rxPipelineOpen(void)
     return FALSE;
 }
 
+typedef struct RxCluster
+{
+    RwUInt16 flags;
+    RwUInt16 stride;
+    void *data;
+    void *currentData;
+    RwUInt32 numAlloced;
+    RwUInt32 numUsed;
+    RxPipelineCluster *clusterRef;
+    RwUInt32 attributes;
+} RxCluster;
+
+struct RxPipelineCluster
+{
+    RxClusterDefinition *clusterRef;
+    RwUInt32 creationAttributes;
+};
+
+enum
+{
+    rxCLFLAGS_NULL = 0x00,
+    rxCLFLAGS_CLUSTERVALID = 0x01,
+    rxCLFLAGS_EXTERNAL = 0x02,
+    rxCLFLAGS_EXTERNALMODIFIABLE = 0x04 | rxCLFLAGS_EXTERNAL,
+    rxCLFLAGS_MODIFIED = 0x08
+};
+
 typedef struct RxPacket
 {
     RwUInt16 flags;
@@ -182,6 +377,7 @@ typedef struct RxPacket
     RwUInt32 *inputToClusterSlot;
     RwUInt32 *slotsContinue;
     RxPipelineCluster **slotClusterRefs;
+    RxCluster clusters[1];
 } RxPacket;
 
 struct RxPipelineNodeParam
@@ -199,7 +395,6 @@ typedef struct RxExecutionContext
     RxPipelineNodeParam params;
 } RxExecutionContext;
 
-enum { rxPKST_PACKETLESS, rxPKST_UNUSED, rxPKST_INUSE, rxPKST_PENDING };
 
 extern RxExecutionContext _rxExecCtxGlobal;
 
@@ -215,4 +410,130 @@ RxPacket *RxPacketCreate(RxPipelineNode *self)
     createdPacket->slotClusterRefs = self->slotClusterRefs;
 
     return createdPacket;
+}
+
+extern void RxHeapFree(RxHeap *heap, void *memory);
+extern void *RxHeapAlloc(RxHeap *heap, RwUInt32 size);
+
+/* RxClusterInitializeData (p2clusterapi.c), which the original expands in place in RxClusterLockWrite: the release
+   build's inline form of it, which gcc can expand here */
+static inline RxCluster *ClusterInitializeData(RxCluster *cluster, RwUInt32 numElements, RwUInt16 stride)
+{
+    void *allocResult;
+
+    if (cluster->data != NULL && !(cluster->flags & rxCLFLAGS_EXTERNAL))
+    {
+        RxHeapFree(_rxHeapGlobal, cluster->data);
+    }
+
+    allocResult = RxHeapAlloc(_rxHeapGlobal, numElements * stride);
+
+    cluster->data = allocResult;
+    cluster->currentData = allocResult;
+
+    cluster->numAlloced = numElements;
+    cluster->numUsed = 0;
+
+    cluster->flags |= rxCLFLAGS_CLUSTERVALID;
+    cluster->stride = stride;
+
+    return cluster;
+}
+
+RxCluster *RxClusterLockWrite(RxPacket *packet, RwUInt32 clusterIndex, RxPipelineNode *node)
+{
+    RwUInt32 slot = packet->inputToClusterSlot[clusterIndex];
+
+    if (slot != (RwUInt32)-1)
+    {
+        RxCluster *cluster = &packet->clusters[slot];
+
+        if (cluster->clusterRef == NULL)
+        {
+            RxPipelineCluster *pipelineClusterRef = packet->slotClusterRefs[slot];
+
+            cluster->clusterRef = pipelineClusterRef;
+            cluster->attributes = pipelineClusterRef->creationAttributes;
+        }
+
+        cluster->flags |= rxCLFLAGS_MODIFIED;
+
+        if ((cluster->flags & rxCLFLAGS_EXTERNALMODIFIABLE) == rxCLFLAGS_EXTERNAL)
+        {
+            void *p = cluster->data;
+            RwUInt32 numAlloced = cluster->numAlloced;
+            RwUInt32 numUsed = cluster->numUsed;
+
+            cluster->flags &= ~rxCLFLAGS_EXTERNAL;
+            cluster->data = NULL;
+
+            if (ClusterInitializeData(cluster, numAlloced, cluster->stride) == NULL)
+            {
+                cluster->flags |= rxCLFLAGS_EXTERNAL;
+                cluster->data = p;
+
+                return NULL;
+            }
+
+            cluster->numUsed = numUsed;
+
+            memcpy(cluster->data, p, numUsed * cluster->stride);
+        }
+
+        cluster->currentData = cluster->data;
+
+        return cluster;
+    }
+
+    return NULL;
+}
+
+extern void _rxHeapReset(RxHeap *heap);
+extern void _rxPacketDestroy(RxPacket *packet);
+
+/* Not matched yet (34/52 words): same instructions, scheduled differently. The original loads node->nodeDef only
+   after its stores to _rxExecCtxGlobal and the packet state (ours hoists it above them, into the heap test's delay
+   slot), and its later branches aren't branch-likely (a nop follows the exit code's beql). */
+RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset)
+{
+    RxPipelineNode *node;
+
+    if (heapReset)
+    {
+        if (_rxHeapGlobal->dirty)
+        {
+            _rxHeapReset(_rxHeapGlobal);
+        }
+    }
+
+    _rxExecCtxGlobal.pipeline = pipeline;
+    _rxExecCtxGlobal.exitCode = TRUE;
+    _rxExecCtxGlobal.params.dataParam = data;
+    _rxExecCtxGlobal.params.heap = _rxHeapGlobal;
+
+    pipeline->embeddedPacketState = rxPKST_PACKETLESS;
+
+    node = pipeline->nodes;
+
+    if (!node->nodeDef->nodeMethods.nodeBody(node, &_rxExecCtxGlobal.params))
+    {
+        _rxExecCtxGlobal.exitCode = FALSE;
+    }
+
+    if (pipeline->embeddedPacketState > rxPKST_UNUSED)
+    {
+        pipeline->embeddedPacketState = rxPKST_INUSE;
+        _rxPacketDestroy(pipeline->embeddedPacket);
+    }
+
+    _rxExecCtxGlobal.pipeline = NULL;
+    _rxExecCtxGlobal.params.dataParam = NULL;
+    _rxExecCtxGlobal.params.heap = NULL;
+
+    if (!_rxExecCtxGlobal.exitCode)
+    {
+        return NULL;
+    }
+
+    return pipeline;
 }

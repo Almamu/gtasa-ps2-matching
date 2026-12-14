@@ -36,10 +36,33 @@ typedef struct RxNodeMethods
     RxConfigMsgHandlerFn configMsgHandler;
 } RxNodeMethods;
 
-/* The cluster count is the first I/O specification field at offset 0x20 in the node definition. */
+typedef struct RxClusterDefinition RxClusterDefinition;
+
+typedef enum RxClusterValidityReq
+{
+    rxCLREQ_DONTWANT = 0,
+    rxCLREQ_REQUIRED = 1,
+    rxCLREQ_OPTIONAL = 2,
+    rxCLUSTERVALIDITYREQFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+} RxClusterValidityReq;
+
+typedef struct RxClusterRef
+{
+    RxClusterDefinition *clusterDef;
+    RwUInt32 creationAttributes; /* RxClusterForcePresent */
+    RwUInt32 reserved;
+} RxClusterRef;
+
+typedef struct RxOutputSpec RxOutputSpec;
+
+/* The I/O specification starts at offset 0x20 in the node definition. */
 typedef struct RxIoSpec
 {
     RwUInt32 numClustersOfInterest;
+    RxClusterRef *clustersOfInterest;
+    RxClusterValidityReq *inputRequirements;
+    RwUInt32 numOutputs;
+    RxOutputSpec *outputs;
 } RxIoSpec;
 
 struct RxNodeDefinition
@@ -47,6 +70,9 @@ struct RxNodeDefinition
     const RwChar *name;
     RxNodeMethods nodeMethods;
     RxIoSpec io;
+    RwUInt32 pipelineNodePrivateDataSize;
+    RwBool editable; /* RxNodeDefEditable */
+    RwInt32 InputPipesCnt;
 };
 
 #endif

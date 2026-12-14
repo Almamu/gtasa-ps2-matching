@@ -11,7 +11,7 @@ enum
     rwIM3DMAXVERTICES = 65536
 };
 
-extern RxPipeline *func_0036B7D8(RxPipeline *pipe, void *data, RwBool heapReset);
+extern RxPipeline *RxPipelineExecute(RxPipeline *pipe, void *data, RwBool heapReset);
 extern RwBool _rwIm3DCreatePlatformTransformPipeline(RxPipeline **pipeline);
 extern RwBool _rwIm3DCreatePlatformRenderPipelines(rwIm3DRenderPipelines *pipelines);
 extern void _rwIm3DDestroyPlatformTransformPipeline(RxPipeline **pipeline);
@@ -166,7 +166,7 @@ void *RwIm3DTransform(RwIm3DVertex *pVerts, RwUInt32 numVerts, RwMatrix *ltm, Rw
         RWIM3DGLOBAL(curPool).stash.ltm = ltm;
         RWIM3DGLOBAL(curPool).stash.flags = flags | rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA;
 
-        if (func_0036B7D8(RWIM3DGLOBAL(im3DTransformPipeline), (void *)&RWIM3DGLOBAL(curPool), TRUE))
+        if (RxPipelineExecute(RWIM3DGLOBAL(im3DTransformPipeline), (void *)&RWIM3DGLOBAL(curPool), TRUE))
         {
             return pVerts;
         }

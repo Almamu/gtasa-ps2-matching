@@ -108,7 +108,7 @@ glabel func_0036E1E8
     /* 26E4CC 0036E34C 1810ED00 */   mult      $v0, $a3, $t5
   .L0036E350:
     /* 26E4D0 0036E350 2D206002 */  daddu      $a0, $s3, $zero
-    /* 26E4D4 0036E354 10AC0D0C */  jal        func_0036B040
+    /* 26E4D4 0036E354 10AC0D0C */  jal        PipelineNodeDestroy
     /* 26E4D8 0036E358 2D282002 */   daddu     $a1, $s1, $zero
     /* 26E4DC 0036E35C 02000010 */  b          .L0036E368
     /* 26E4E0 0036E360 2D102002 */   daddu     $v0, $s1, $zero

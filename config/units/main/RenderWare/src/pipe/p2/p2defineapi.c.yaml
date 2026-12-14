@@ -1,10 +1,15 @@
 src: src/RenderWare/src/pipe/p2/p2defineapi.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - RxLockedPipeDeleteNode
 - RxPipelineClone
 - RxPipelineFindNodeByIndex
+- RxPipelineFindNodeByName
+- RxPipelineNodeCloneDefinition
 - RxPipelineNodeCreateInitData
 - RxPipelineNodeFindInput
 - RxPipelineNodeFindOutputByIndex
 - RxPipelineNodeGetInitData
+- RxPipelineNodeReplaceCluster
+- RxPipelineNodeRequestCluster

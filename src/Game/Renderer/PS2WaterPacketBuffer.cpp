@@ -332,7 +332,7 @@ RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,
             break;
         }
         SetPipelineClippingEnabled(FALSE);
-        func_0036B7D8(gImmediateMode3DAtomicPipeline, &pPool->stash, TRUE);
+        RxPipelineExecute(gImmediateMode3DAtomicPipeline, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
