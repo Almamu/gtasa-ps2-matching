@@ -1109,11 +1109,12 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
                 continue
             placed_addresses = set(constants.values())
             placed_addresses.update(a for literals in copies.values() for a in literals.values())
-            if any(n in constants or not can_place_storage(n, a) or a in placed_addresses
+            if any(not can_place_storage(n, a) or a in placed_addresses
                    for n, a in pending.items()):
                 continue
             startup_borrows = {n: a for n, a in pending.items() if a in blocked}
-            startup_copies = {n: a for n, a in pending.items() if n in shared and n not in startup_borrows}
+            startup_copies = {n: a for n, a in pending.items()
+                              if (n in constants or n in shared) and n not in startup_borrows}
             # A startup literal may already belong to another unit, or be a distinct copy of a value the
             # compiler pooled with a runtime literal. Redirect only this initializer's relocations.
             if any(not verified_literal(n, a) for n, a in (startup_borrows | startup_copies).items()):
