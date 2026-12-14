@@ -3,6 +3,7 @@
 #include <eeregs.h>
 #include <libdma.h>
 #include <libgraph.h>
+#include <string.h>
 
 extern RwBool D_00667A1C;
 extern RwBool D_0066C330;
@@ -18,9 +19,14 @@ void FlushTextureCache();
 
 struct SkyDisplayMode
 {
-    RwUInt8 modeData[0x24];
+    RwInt32 frameWidth, frameHeight, frameDepth;
+    RwUInt8 frameModeData[8];
+    RwInt32 frameRasterFormat;
+    RwInt32 displayWidth, displayHeight, displayDepth;
     RwUInt32 flags;
-    RwUInt8 fieldData[0xA];
+    RwUInt8 displayModeData[4];
+    RwInt32 displayRasterFormat;
+    RwUInt8 fieldData[2];
     RwUInt8 gsMode;
 };
 
@@ -85,4 +91,88 @@ RwBool DestroyGalleryRasters()
     }
 
     return deviceOpen;
+}
+
+struct SkyFrameBufferRasterState
+{
+    RwUInt8 rasterState[8];
+    RwUInt32 tex0Low, tex0High, clutOffset;
+    RwUInt16 mipmapParameters;
+    RwUInt8 mipmapSettings;
+    RwUInt8 cacheLocked;
+};
+
+extern RwInt32 skyRasterExt;
+extern long D_00667A28; // GS FRAME_1 register shadow.
+extern RwBool8 D_00667A04;
+
+static inline RwInt32 FindRasterDimensionMSB(RwUInt32 value)
+{
+    RwInt32 exponent = -1;
+    while (value)
+    {
+        value >>= 1;
+        ++exponent;
+    }
+    return exponent;
+}
+
+RwInt32 SkyLog2(RwUInt32 value)
+{
+    return FindRasterDimensionMSB(value);
+}
+
+static inline void InitialiseFrameBufferRaster(RwRaster *raster)
+{
+    raster->cType = rwRASTERTYPECAMERATEXTURE | rwRASTERDONTALLOCATE;
+    // The active video mode supplies positive dimensions, rounded up to powers of two at 0x00359FDC and 0x0035A1CC.
+    const RwUInt32 widthRemainder = raster->width & ((1u << FindRasterDimensionMSB(raster->width)) - 1);
+    if (widthRemainder)
+        raster->width = (raster->width - widthRemainder) * 2;
+    const RwUInt32 heightRemainder = raster->height & ((1u << FindRasterDimensionMSB(raster->height)) - 1);
+    if (heightRemainder)
+        raster->height = (raster->height - heightRemainder) * 2;
+}
+
+static inline void SetFrameBufferRasterRegisters(RwRaster *raster, SkyFrameBufferRasterState *ext,
+                                                  RwInt32 bufferWidth, RwInt32 psm)
+{
+    ext->tex0Low = (bufferWidth << GS_TEX0_TBW_O) | (psm << GS_TEX0_PSM_O);
+    const RwInt32 textureWidth = FindRasterDimensionMSB(raster->width) & 0xF;
+    ext->tex0High = 0;
+    ext->tex0Low |= textureWidth << GS_TEX0_TW_O;
+    ext->tex0Low |= static_cast<RwUInt32>(FindRasterDimensionMSB(raster->height)) << GS_TEX0_TH_O;
+    ext->tex0High |= (FindRasterDimensionMSB(raster->height) & 0xF) >> (32 - GS_TEX0_TH_O);
+    ext->cacheLocked = TRUE;
+    ext->mipmapSettings = 0;
+}
+
+extern "C" RwRaster *SkyCreateFBRaster()
+{
+    RwRaster *raster = RwRasterCreate(D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, D_0082A3D0.frameDepth,
+                                      D_0082A3D0.frameRasterFormat | rwRASTERTYPECAMERA);
+    InitialiseFrameBufferRaster(raster);
+
+    SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
+    const RwInt32 bufferWidth = (D_00667A28 >> GS_FRAME_FBW_O) & (GS_FRAME_FBW_M >> GS_FRAME_FBW_O);
+    const RwInt32 psm = (D_00667A28 >> GS_FRAME_PSM_O) & (GS_FRAME_PSM_M >> GS_FRAME_PSM_O);
+    SetFrameBufferRasterRegisters(raster, ext, bufferWidth, psm);
+    return raster;
+}
+
+extern "C" RwRaster *SkyCreateDBRaster()
+{
+    D_00667A04 = TRUE;
+    RwRaster *raster = RwRasterCreate(D_0082A3D0.displayWidth, D_0082A3D0.displayHeight, D_0082A3D0.displayDepth,
+                                      D_0082A3D0.displayRasterFormat | rwRASTERTYPECAMERA);
+    D_00667A04 = FALSE;
+    InitialiseFrameBufferRaster(raster);
+
+    SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
+    long displayFrame;
+    memcpy(&displayFrame, &D_008299A0.disp[0].dispfb, sizeof(displayFrame));
+    const RwInt32 bufferWidth = (displayFrame >> GS_DISPFB2_FBW_O) & (GS_DISPFB2_FBW_M >> GS_DISPFB2_FBW_O);
+    const RwInt32 psm = (displayFrame >> GS_DISPFB2_PSM_O) & (GS_DISPFB2_PSM_M >> GS_DISPFB2_PSM_O);
+    SetFrameBufferRasterRegisters(raster, ext, bufferWidth, psm);
+    return raster;
 }
