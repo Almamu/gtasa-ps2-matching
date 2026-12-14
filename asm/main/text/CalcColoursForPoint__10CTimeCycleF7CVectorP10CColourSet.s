@@ -229,9 +229,9 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178770 002785F0 340C8487 */  lh         $a0, %gp_rel(OldWeatherType__8CWeather)($gp)
     /* 178774 002785F4 380C8387 */  lh         $v1, %gp_rel(NewWeatherType__8CWeather)($gp)
     /* 178778 002785F8 940CA28F */  lw         $v0, 0xC94($sp)
-    /* 17877C 002785FC 1C0984A7 */  sh         $a0, %gp_rel(D_0066BB0C)($gp)
+    /* 17877C 002785FC 1C0984A7 */  sh         $a0, %gp_rel(oldWeather)($gp)
     /* 178780 00278600 11004010 */  beqz       $v0, .L00278648
-    /* 178784 00278604 200983A7 */   sh        $v1, %gp_rel(D_0066BB10)($gp)
+    /* 178784 00278604 200983A7 */   sh        $v1, %gp_rel(newWeather)($gp)
     /* 178788 00278608 1C00428C */  lw         $v0, 0x1C($v0)
     /* 17878C 0027860C 08004128 */  slti       $at, $v0, 0x8
     /* 178790 00278610 03002010 */  beqz       $at, .L00278620

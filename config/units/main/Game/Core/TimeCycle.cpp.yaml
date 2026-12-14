@@ -17,3 +17,7 @@ matched:
 - __ct__10CColourSetFii
 - __ct__13CTimeCycleBoxFv
 - __ct__7CVectorFv
+- __sinit_TimeCycle.cpp
+constants:
+  newWeather: 0x0066BB10
+  oldWeather: 0x0066BB0C
