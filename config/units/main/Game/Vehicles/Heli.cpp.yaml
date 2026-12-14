@@ -25,6 +25,7 @@ matched:
 - __ct__15HeliSearchLightFv
 - __ct__5CHeliFiUc
 - __dt__5CHeliFv
+- __sinit_Heli.cpp
 - nullsub_428__Fv
 constants:
   PreRender__5CHeliFv+0x29c: 0x00667564

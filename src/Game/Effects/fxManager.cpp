@@ -14,12 +14,12 @@
 // The numbers left bare in this file (#4452), Android's literals too: a triangle's 180 degrees, the brightness' 0.6f
 // and 0.4f over the day and night balance, and the debug text's 128 bytes
 
-FxManager_c g_fxMan;
-
-FxManager_c::FxManager_c()
+inline FxManager_c::FxManager_c()
 {
     m_emitterParticles = NULL;
 }
+
+FxManager_c g_fxMan;
 
 FxManager_c::~FxManager_c()
 {

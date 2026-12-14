@@ -18,5 +18,6 @@ matched:
 - Update__11FxManager_cFP8RwCameraf
 - __ct__14FxEmitterPrt_cFv
 - __dt__14FxEmitterPrt_cFv
+- __sinit_fxManager.cpp
 constants:
   FindFxSystemBP__11FxManager_cFPc+0x58: 0x00624B70
