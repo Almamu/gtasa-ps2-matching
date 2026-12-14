@@ -12765,6 +12765,7 @@ Initialise__10CTimeCycleFb = 0x00893190;
 ValidateSaveDirectory__11CMemoryCardFSc = 0x00893260;
 SaveSlot__11CMemoryCardFSc = 0x00893440;
 DeleteSlot__11CMemoryCardFScb = 0x00893950;
+ms_cutsceneOffset__12CCutsceneMgr = 0x00893C98;
 ms_pCutsceneObjects__12CCutsceneMgr = 0x00893CB0;
 Initialise__9CPopCycleFv = 0x008940A0;
 Init__7CCameraFv = 0x008947A0;

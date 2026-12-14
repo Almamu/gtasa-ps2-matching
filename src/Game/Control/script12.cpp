@@ -176,7 +176,8 @@ Bool8 CTheScripts::ScriptAttachAnimGroupToCharModel(Int32 PedModelIndex, Char *p
 // 0x168-byte frame), sets the flag on both branches and passes CurrCommand; 2221 and 2268 read the position into NewX
 // and NewY and the range into fRadius, and 2221 links the exit back through pLink, tests IsPlayer() as is and
 // extracol <= 0; 2257 copies the offset's members as ints; 2283 builds its zero velocity before normalising.
-// TODO(#33): SET_OBJECT_SCALE (0x52482C) loads the scale into $f12 where this inlines SetObjectScale through $f0.
+// 2212 and 2258 read their float through temp_float (the one variable takes $f12, being UpdateMovingCollision's
+// argument, which is where SET_OBJECT_SCALE loads its scale at 0x52482C).
 Int8 CRunningScript::ProcessCommands2200To2299(Int32 CurrCommand)
 {
     CPed *pPed;
@@ -389,7 +390,8 @@ Int8 CRunningScript::ProcessCommands2200To2299(Int32 CurrCommand)
     case COMMAND_CONTROL_MOVABLE_VEHICLE_PART:
         CollectParameters(2);
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
-        ((CAutomobile *)pVehicle)->UpdateMovingCollision(*(float *)&ScriptParams[1]);
+        temp_float = *(float *)&ScriptParams[1];
+        ((CAutomobile *)pVehicle)->UpdateMovingCollision(temp_float);
         return 0;
     case COMMAND_WINCH_CAN_PICK_VEHICLE_UP:
         CollectParameters(2);
@@ -647,7 +649,8 @@ Int8 CRunningScript::ProcessCommands2200To2299(Int32 CurrCommand)
         CollectParameters(2);
         {
             CObject *pObject = CPools::GetObjectPool().GetAt(ScriptParams[0]);
-            pObject->SetObjectScale(*(float *)&ScriptParams[1]);
+            temp_float = *(float *)&ScriptParams[1];
+            pObject->SetObjectScale(temp_float);
         }
         return 0;
     case COMMAND_GET_CURRENT_POPULATION_ZONE_TYPE:

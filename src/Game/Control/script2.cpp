@@ -42,9 +42,12 @@
 // used once with no meaning beyond it. Android's script2.cpp has 26 of their 26 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
 
-// TODO(#202): not matched yet. The game's comparison chain leaves every branch delay slot empty where Metrowerks
+// TODO(#1415): not matched yet. The game's comparison chain leaves every branch delay slot empty where Metrowerks
 // fills every other one with the next comparison's constant (0x317180), and its locals take more saved registers
-// (s0-s4, f20-f23, `this` in s3)
+// (s0-s4, f20-f23, `this` in s3). The whole function is compiled as if without variable lifetimes (one register per
+// variable: `#pragma opt_lifetimes off` gives the game's prologue), without branch delay slots filled from the
+// fall-through and without if/else assignments turned into set-on-compare (IS_CAR_MODEL at 0x31740C branches into
+// s4); no pragma, unit flag or compiler version tried gives all three, and 400To499 shows none of them.
 Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
 {
     Bool8 LatestCmpFlagResult;
