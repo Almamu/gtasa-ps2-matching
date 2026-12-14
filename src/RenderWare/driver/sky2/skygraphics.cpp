@@ -11,7 +11,25 @@ extern RwRaster *D_00667A64;
 extern RwRaster *D_00667A60;
 extern "C" void func_0034F510();
 extern RwInt32 D_00667A7C;
-extern sceGsDBuffDc D_008299A0;
+struct SkyDisplayRegisters
+{
+    tGS_DISPFB2 frameBuffer;
+    tGS_DISPLAY2 display;
+};
+
+struct GallerySpritePacket;
+
+// The gallery setup backs up the display registers and stores its four packet pointers (0x00511CD0 and 0x00511D08).
+struct SkyFlipData
+{
+    sceGsDBuffDc buffers;
+    SkyDisplayRegisters previousDisplay[2];
+    sceGsDispEnv galleryDisplay[2];
+    SkyDisplayRegisters savedDisplay[2];
+    const GallerySpritePacket *galleryPackets[4];
+};
+
+extern SkyFlipData D_008299A0;
 extern RwUInt128 D_0082A300[];
 extern "C" void func_00357C90();
 extern "C" RwBool func_0034F3E0();
@@ -49,7 +67,7 @@ RwBool ResumeGameGraphics()
     else
         sceGsResetGraph(0, SCE_GS_NOINTERLACE, D_0082A3D0.gsMode, SCE_GS_FRAME);
 
-    sceGsSwapDBuffDc(&D_008299A0, D_00667A7C++);
+    sceGsSwapDBuffDc(&D_008299A0.buffers, D_00667A7C++);
     sceDmaSendN(sceDmaGetChan(SCE_DMA_GIF), D_0082A300, 13);
     while (sceGsSyncPath(1, 0))
     {
@@ -170,9 +188,36 @@ extern "C" RwRaster *SkyCreateDBRaster()
 
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
     long displayFrame;
-    memcpy(&displayFrame, &D_008299A0.disp[0].dispfb, sizeof(displayFrame));
+    memcpy(&displayFrame, &D_008299A0.buffers.disp[0].dispfb, sizeof(displayFrame));
     const RwInt32 bufferWidth = (displayFrame >> GS_DISPFB2_FBW_O) & (GS_DISPFB2_FBW_M >> GS_DISPFB2_FBW_O);
     const RwInt32 psm = (displayFrame >> GS_DISPFB2_PSM_O) & (GS_DISPFB2_PSM_M >> GS_DISPFB2_PSM_O);
     SetFrameBufferRasterRegisters(raster, ext, bufferWidth, psm);
     return raster;
+}
+
+extern long skyRenderTime;
+extern RwBool skyRenderTimeInProgress;
+extern RwBool skyTexCacheRestoreRequired;
+
+extern "C" void skyTexCacheEndFrame();
+extern "C" void _rwDMAReqFlip(SkyFlipData *buffers, RwInt32 frame);
+extern "C" void _rpSkyFrameBufferRastersUpdate();
+
+extern "C" RwBool SkyRasterShowRaster(void *, void *, RwInt32)
+{
+    if (skyRenderTime)
+    {
+        skyRenderTime = 0;
+        skyRenderTimeInProgress = FALSE;
+    }
+
+    skyTexCacheEndFrame();
+    _rwDMAReqFlip(&D_008299A0, static_cast<RwUInt8>(D_00667A7C++));
+    _rpSkyFrameBufferRastersUpdate();
+
+    if (D_008299A0.galleryPackets[0] || D_008299A0.galleryPackets[1] ||
+        D_008299A0.galleryPackets[2] || D_008299A0.galleryPackets[3])
+        skyTexCacheRestoreRequired = TRUE;
+
+    return TRUE;
 }

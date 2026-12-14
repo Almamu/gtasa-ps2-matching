@@ -465,7 +465,7 @@ glabel func_0035A420
     /* 25AC38 0035AAB8 01000224 */  addiu      $v0, $zero, 0x1
     /* 25AC3C 0035AABC 40C888DF */  ld         $t0, %gp_rel(skyTest_1)($gp)
     /* 25AC40 0035AAC0 47000724 */  addiu      $a3, $zero, 0x47
-    /* 25AC44 0035AAC4 B4C882AF */  sw         $v0, %gp_rel(D_00667AA4)($gp)
+    /* 25AC44 0035AAC4 B4C882AF */  sw         $v0, %gp_rel(skyTexCacheRestoreRequired)($gp)
     /* 25AC48 0035AAC8 893BE870 */  pcpyld     $a3, $a3, $t0
     /* 25AC4C 0035AACC 8010838F */  lw         $v1, %gp_rel(D_0066C270)($gp)
     /* 25AC50 0035AAD0 0000677C */  sq         $a3, 0x0($v1)
