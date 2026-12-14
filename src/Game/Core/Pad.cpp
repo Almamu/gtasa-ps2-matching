@@ -41,10 +41,6 @@ bool8 CPad::bSniperAllowMovement = false;
 // Android's (Pad.cpp:75), the file's .data (8cd782)
 bool8 CPad::bSniperAimWithRightStick = true;
 
-// Android's (Pad.cpp:78-81)
-CMouseControllerState CPad::PCTempMouseControllerState;
-CMouseControllerState CPad::NewMouseControllerState;
-CMouseControllerState CPad::OldMouseControllerState;
 CPad Pads[MAX_PADS];
 
 // win/osw.cpp's IsForeground, isCurrentModeFullscreen, DInput_InitMouseDevice, DInput8_GetMouseState and CapturePad.

@@ -85,6 +85,7 @@ matched:
 - WeaponJustDown__4CPadFP10CPlayerPed
 - __ct__4CPadFv
 - __dt__4CPadFv
+- __sinit_Pad.cpp
 constants:
   GetAnaloguePadDown__4CPadFv+0x14: 0x0066B9D4
   GetAnaloguePadLeftJustUp__4CPadFv+0x10: 0x0066B9E0
