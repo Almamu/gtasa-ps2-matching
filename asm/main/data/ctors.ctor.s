@@ -35,7 +35,7 @@ nonmatching D_0065B510
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B510
-    /* 55B690 0065B510 60806500 */ .word func_00658060
+    /* 55B690 0065B510 60806500 */ .word __sinit_TempColModels.cpp
 enddlabel D_0065B510
 
 nonmatching D_0065B514
@@ -385,7 +385,7 @@ nonmatching D_0065B5D8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5D8
-    /* 55B758 0065B5D8 A09C6500 */ .word func_00659CA0
+    /* 55B758 0065B5D8 A09C6500 */ .word __sinit_specialfx.cpp
 enddlabel D_0065B5D8
 
 nonmatching D_0065B5DC
