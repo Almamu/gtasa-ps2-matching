@@ -31,4 +31,5 @@ matched:
 - _rpSkinPipelinesDestroy
 - _rpSkinSplitDataDestroy
 - _rpSkinSplitDataStreamGetSize
+- _rpSkinSplitDataStreamRead
 - _rpSkinSplitDataStreamWrite

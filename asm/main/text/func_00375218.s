@@ -112,7 +112,7 @@ glabel func_00375218
     /* 275520 003753A0 0B005214 */  bne        $v0, $s2, .L003753D0
     /* 275524 003753A4 2D100000 */   daddu     $v0, $zero, $zero
     /* 275528 003753A8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 27552C 003753AC CECC0D0C */  jal        func_00373338
+    /* 27552C 003753AC CECC0D0C */  jal        _rpSkinSplitDataStreamRead
     /* 275530 003753B0 2D282002 */   daddu     $a1, $s1, $zero
     /* 275534 003753B4 05004010 */  beqz       $v0, .L003753CC
     /* 275538 003753B8 2D208002 */   daddu     $a0, $s4, $zero
