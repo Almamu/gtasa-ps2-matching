@@ -574,7 +574,7 @@ nonmatching D_0065B644
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B644
-    /* 55B7C4 0065B644 30A56500 */ .word func_0065A530
+    /* 55B7C4 0065B644 30A56500 */ .word __sinit_fx.cpp
 enddlabel D_0065B644
 
 nonmatching D_0065B648
