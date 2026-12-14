@@ -55605,6 +55605,7 @@ SECTIONS
         build/asm/main/data/sdata/NearbyList__10COcclusion.sdata.s.o(.sdata);
         build/asm/main/data/sdata/ListWalkThroughFA__10COcclusion.sdata.s.o(.sdata);
         build/asm/main/data/sdata/PreviousListWalkThroughFA__10COcclusion.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667D00.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667D08.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667D0C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667D10.sdata.s.o(.sdata);
