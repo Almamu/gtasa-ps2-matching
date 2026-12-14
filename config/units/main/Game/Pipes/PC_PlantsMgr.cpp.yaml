@@ -22,5 +22,6 @@ matched:
 - __ct__17CPlantColEntEntryFv
 - __dt__12CPlantLocTriFv
 - __dt__17CPlantColEntEntryFv
+- __sinit_PC_PlantsMgr.cpp
 constants:
   Update__9CPlantMgrFRC7CVector+0x80: 0x0066C538
