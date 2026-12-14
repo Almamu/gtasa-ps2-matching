@@ -3,6 +3,7 @@ compiler: ee-gcc2.95.3-136
 matched:
 - RpGeometryAddMorphTarget
 - RpGeometryAddRef
+- RpGeometryCreateSpace
 - RpGeometryGetPluginOffset
 - RpGeometryLock
 - RpGeometryRegisterPlugin

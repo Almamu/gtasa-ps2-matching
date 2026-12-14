@@ -1339,3 +1339,5 @@ _rpMeshDestroy = 0x0037FAD8; // type:func
 _rpBuildMeshAddTriangle = 0x0037FB30; // type:func
 
 _rxExecCtxGlobal = 0x0082A8C0;
+
+LightSync = 0x0037D670; // type:func
