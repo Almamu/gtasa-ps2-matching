@@ -140,7 +140,7 @@ nonmatching D_0065B54C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B54C
-    /* 55B6CC 0065B54C F0866500 */ .word func_006586F0
+    /* 55B6CC 0065B54C F0866500 */ .word __sinit_Ped.cpp
 enddlabel D_0065B54C
 
 nonmatching D_0065B550
