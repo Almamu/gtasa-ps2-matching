@@ -199,7 +199,7 @@ extern "C" RwBool SkyTextureSetRaster(void *out, void *inOut, RwInt32)
     return TRUE;
 }
 
-extern "C" void func_00368DD8(RwRaster *raster);
+extern "C" void RpSkyTexCacheReleaseRaster(RwRaster *raster);
 
 enum
 {
@@ -219,7 +219,7 @@ extern "C" RwBool SkyRasterLockPalette(void *paletteOut, void *rasterIn, RwInt32
 
         const RwInt32 writing = lockMode & rwRASTERLOCKWRITE;
         if (writing && !(raster->cFlags & skyRASTER_RETAIN_PALETTE_CACHE))
-            func_00368DD8(raster);
+            RpSkyTexCacheReleaseRaster(raster);
 
         *palette = raster->palette;
         if (writing)

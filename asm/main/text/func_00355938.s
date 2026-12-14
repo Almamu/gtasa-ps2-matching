@@ -24,7 +24,7 @@ glabel func_00355938
     /* 255AE4 00355964 F6A30D0C */  jal        SetRasterCacheLock__FP8RwRasteri
     /* 255AE8 00355968 2D280000 */   daddu     $a1, $zero, $zero
   .L0035596C:
-    /* 255AEC 0035596C 76A30D0C */  jal        func_00368DD8
+    /* 255AEC 0035596C 76A30D0C */  jal        RpSkyTexCacheReleaseRaster
     /* 255AF0 00355970 2D200002 */   daddu     $a0, $s0, $zero
     /* 255AF4 00355974 21000292 */  lbu        $v0, 0x21($s0)
     /* 255AF8 00355978 80004230 */  andi       $v0, $v0, 0x80
