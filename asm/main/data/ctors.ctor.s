@@ -161,7 +161,7 @@ nonmatching D_0065B558
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B558
-    /* 55B6D8 0065B558 008B6500 */ .word func_00658B00
+    /* 55B6D8 0065B558 008B6500 */ .word __sinit_roadblocks.cpp
 enddlabel D_0065B558
 
 nonmatching D_0065B55C
@@ -287,7 +287,7 @@ nonmatching D_0065B5A0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5A0
-    /* 55B720 0065B5A0 E0956500 */ .word func_006595E0
+    /* 55B720 0065B5A0 E0956500 */ .word __sinit_restart.cpp
 enddlabel D_0065B5A0
 
 nonmatching D_0065B5A4

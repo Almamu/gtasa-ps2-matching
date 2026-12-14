@@ -9,3 +9,4 @@ matched:
 - Initialise__8CRestartFv
 - OverrideNextRestart__8CRestartFRC7CVectorf
 - SetRespawnPointForDurationOfMission__8CRestartF7CVector
+- __sinit_restart.cpp

@@ -1032,6 +1032,13 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
         if target == "main":
             if addr not in table or addr not in game.starts:
                 continue
+            # The compiler can repeat a padded .ctor symbol name. Main keeps the retail
+            # table, so its object only needs a unique pointer to the initializer.
+            entries = [symbol for symbol, value in data.items()
+                       if value[1] == ".ctor" and relocations.get(symbol) == [(0, mwobj.R_MIPS_32, name)]]
+            if len(entries) != 1:
+                continue
+            entry = entries[0]
         else:
             pointer = names.get(entry, 0)
             if not begin <= pointer < end or game.data_word(pointer) != addr:

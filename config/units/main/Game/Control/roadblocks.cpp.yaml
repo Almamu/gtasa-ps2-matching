@@ -11,6 +11,7 @@ matched:
 - Init__11CRoadBlocksFv
 - RegisterScriptRoadBlock__11CRoadBlocksF7CVector7CVectorb
 - __ct__16CScriptRoadBlockFv
+- __sinit_roadblocks.cpp
 constants:
   Init__11CRoadBlocksFv+0x90: 0x005F9270
   Init__11CRoadBlocksFv+0x9c: 0x00665258
