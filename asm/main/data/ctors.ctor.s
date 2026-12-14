@@ -175,7 +175,7 @@ nonmatching D_0065B560
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B560
-    /* 55B6E0 0065B560 D08C6500 */ .word func_00658CD0
+    /* 55B6E0 0065B560 D08C6500 */ .word __sinit_Camera.cpp
 enddlabel D_0065B560
 
 nonmatching D_0065B564

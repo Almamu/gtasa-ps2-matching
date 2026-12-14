@@ -1060,6 +1060,12 @@ Render__5CHeliFv = 0x002FD4F0; // type:func
 // The helicopter update maintains the police and news helicopter slots.
 UpdateHelis__5CHeliFv = 0x002FD820; // type:func
 
+// Camera startup and its data references.
+__sinit_Camera.cpp = 0x00658CD0; // type:func (table 0x0065B560)
+HELI_CAM_DIST_AWAY_FIVE = 0x0064CB50;
+LookatOffset = 0x006FF4C0;
+vecHeadCamOffset = 0x006FF4D0;
+
 // Main constructor table entries for the front-end menu and user display (0x0065B564 and 0x0065B594).
 __sinit_Frontend.cpp = 0x00658EE0; // type:func
 __sinit_user.cpp = 0x00659470; // type:func

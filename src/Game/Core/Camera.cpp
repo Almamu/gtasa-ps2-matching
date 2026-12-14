@@ -298,6 +298,13 @@ static float DrunkRotation = 0.0f;
 // The camera's turn toward SET_HEADING_FOR_ATTACHED_PLAYER's heading this frame, in Process_M16_1stPerson and
 // Process_AimWeapon
 #define ATTACHED_HEADING_STEP CTheScripts::fCameraHeadingStepWhenPlayerIsAttached
+// The PS2 initializes the heli camera distance limits before constructing TheCamera.
+const int HELI_CAM_MAX_DIST_AWAY_ONE = HELI_CAM_DIST_AWAY_ONE + 10.0f;
+const int HELI_CAM_MAX_DIST_AWAY_TWO = HELI_CAM_DIST_AWAY_TWO + 20.0f;
+const int HELI_CAM_MAX_DIST_AWAY_THREE = HELI_CAM_DIST_AWAY_THREE + 25.0f;
+const int HELI_CAM_MAX_DIST_AWAY_FOUR = HELI_CAM_DIST_AWAY_FOUR + 34.0f;
+const int HELI_CAM_MAX_DIST_AWAY_FIVE = HELI_CAM_DIST_AWAY_FIVE + 20.0f;
+
 // the DWARF's Camera.cpp:294 (Android's 225), between DrunkRotation (272) and gCinematicModeSwitchDir (297)
 CCamera TheCamera;
 int8 gCinematicModeSwitchDir = 1;
@@ -699,6 +706,15 @@ enum
 // PC subtracts constants from two tweak values (both 0.3) where Android has the results folded (-0.7 and -0.2)
 static float gDuckBugFixLo = 0.3f;
 static float gDuckBugFixMed = 0.3f;
+
+// The PS2 constructs these offsets before the mirror matrix and collision settings.
+static CVector vecPedPosEst(0.0f, 0.0f, 10000.0f);
+static CVector vecPedPosTrend(0.0f, 0.0f, 0.0f);
+// Android's (its 2542, the DWARF's 3259), which nothing on PC reads
+CVector LookatOffset(0.0f, 0.0f, 0.326f);
+static CVector vecHeadCamOffset(0.06f, 0.05f, 0.0f);
+CVector vecWheelCamBoatOffset(-0.5f, -0.8f, 0.3f);
+CVector vecWheelCamBoatOffsetAlt(0.2f, -0.2f, -0.3f);
 
 // Android's 9937 (the DWARF's 13337). The .bss's constructed run is in definition order: gHandShaker,
 // gTargetCoordsForLookingBehind, TheCamera and gIdleCam (at their Android places above, #3622), then this
@@ -1838,17 +1854,6 @@ void CCam::Process_1stPerson(const CVector &ThisCamsTarget, float TargetOrientat
 
     ResetStatics = false;
 }
-
-// the camera's CVectors, folded constructors, which cl puts after the rest of the file's .data in their own definition
-// order: vecPedPosEst (a file static Process_FollowPed_SA reads), LookatOffset, vecHeadCamOffset (this function's) and
-// the wheel camera's two (8ccc3c-8ccc78)
-static CVector vecPedPosEst(0.0f, 0.0f, 10000.0f);
-static CVector vecPedPosTrend(0.0f, 0.0f, 0.0f);
-// Android's (its 2542, the DWARF's 3259), which nothing on PC reads
-CVector LookatOffset(0.0f, 0.0f, 0.326f);
-static CVector vecHeadCamOffset(0.06f, 0.05f, 0.0f);
-CVector vecWheelCamBoatOffset(-0.5f, -0.8f, 0.3f);
-CVector vecWheelCamBoatOffsetAlt(0.2f, -0.2f, -0.3f);
 
 // PC's input is Process_Rocket's: the mouse, or else the pad's look, squared and signed, read in one if/else and turned
 // into the offsets in a second one on bUsingMouse. It clears four statics of its own on reset, clamps the sniper FOV
@@ -9861,11 +9866,6 @@ const int HELI_CAM_DIST_AWAY_TWO = 30;
 const int HELI_CAM_DIST_AWAY_THREE = 25;
 const int HELI_CAM_DIST_AWAY_FOUR = 23;
 const int HELI_CAM_DIST_AWAY_FIVE = 16;
-const int HELI_CAM_MAX_DIST_AWAY_ONE = HELI_CAM_DIST_AWAY_ONE + 10.0f;
-const int HELI_CAM_MAX_DIST_AWAY_TWO = HELI_CAM_DIST_AWAY_TWO + 20.0f;
-const int HELI_CAM_MAX_DIST_AWAY_THREE = HELI_CAM_DIST_AWAY_THREE + 25.0f;
-const int HELI_CAM_MAX_DIST_AWAY_FOUR = HELI_CAM_DIST_AWAY_FOUR + 34.0f;
-const int HELI_CAM_MAX_DIST_AWAY_FIVE = HELI_CAM_DIST_AWAY_FIVE + 20.0f;
 const int HELI_CAM_DIST_TOO_CLOSE_ONE = 3;
 const int HELI_CAM_DIST_TOO_CLOSE_TWO = 3;
 const int HELI_CAM_DIST_TOO_CLOSE_THREE = 2;
