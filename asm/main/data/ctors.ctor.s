@@ -448,7 +448,7 @@ nonmatching D_0065B5FC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5FC
-    /* 55B77C 0065B5FC 10A06500 */ .word func_0065A010
+    /* 55B77C 0065B5FC 10A06500 */ .word __sinit_PedAttractor.cpp
 enddlabel D_0065B5FC
 
 nonmatching D_0065B600
@@ -539,14 +539,14 @@ nonmatching D_0065B630
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B630
-    /* 55B7B0 0065B630 70A36500 */ .word func_0065A370
+    /* 55B7B0 0065B630 70A36500 */ .word __sinit_TaskAttack.cpp
 enddlabel D_0065B630
 
 nonmatching D_0065B634
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B634
-    /* 55B7B4 0065B634 C0A36500 */ .word func_0065A3C0
+    /* 55B7B4 0065B634 C0A36500 */ .word __sinit_TaskBasic.cpp
 enddlabel D_0065B634
 
 nonmatching D_0065B638
@@ -567,7 +567,7 @@ nonmatching D_0065B640
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B640
-    /* 55B7C0 0065B640 20A56500 */ .word func_0065A520
+    /* 55B7C0 0065B640 20A56500 */ .word __sinit_PedIntelligence.cpp
 enddlabel D_0065B640
 
 nonmatching D_0065B644
@@ -609,7 +609,7 @@ nonmatching D_0065B658
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B658
-    /* 55B7D8 0065B658 40A66500 */ .word func_0065A640
+    /* 55B7D8 0065B658 40A66500 */ .word __sinit_PedTaskRecord.cpp
 enddlabel D_0065B658
 
 nonmatching D_0065B65C

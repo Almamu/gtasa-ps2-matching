@@ -229,6 +229,7 @@ matched:
 - __dt__36CTaskComplexSeekCoverUntilTargetDeadFv
 - __dt__39CTaskSimpleSetCharIgnoreWeaponRangeFlagFv
 - __dt__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_Fv
+- __sinit_TaskAttack.cpp
 constants:
   AE_DOUBLE_HIT_DELAYS_MS: 0x00625218
   AimGun__17CTaskSimpleUseGunFP4CPed+0x240: 0x00625268

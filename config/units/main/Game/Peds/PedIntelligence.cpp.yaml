@@ -158,6 +158,7 @@ matched:
 - __dt__28CEventPedCollisionWithPlayerFv
 - __dt__28CEventPlayerCollisionWithPedFv
 - __dt__33CEventAcquaintancePedHateBadlyLitFv
+- __sinit_PedIntelligence.cpp
 constants:
   GetUsingParachute__16CPedIntelligenceCFv+0x90: 0x006258D8
   LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcR14CDecisionMaker+0x34: 0x00625770

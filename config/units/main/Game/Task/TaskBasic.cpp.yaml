@@ -419,6 +419,7 @@ matched:
 - __dt__42CTaskComplexCrossRoadLookAndAchieveHeadingFv
 - __dt__43CTaskComplexUseClosestFreeScriptedAttractorFv
 - __dt__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFv
+- __sinit_TaskBasic.cpp
 constants:
   '@STRING@__ct__22CTaskSimpleHitFromBackFv': 0x006511D8
   '@STRING@__ct__22CTaskSimpleHitFromLeftFv': 0x006511C8
