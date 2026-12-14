@@ -54,7 +54,6 @@ func_0089E120 = 0x0089E120; // type:func
 func_0089E980 = 0x0089E980; // type:func
 func_0089F2C0 = 0x0089F2C0; // type:func
 jpeg_std_error__FP14jpeg_error_mgr = 0x0089F810; // type:func
-func_0089FAA0 = 0x0089FAA0; // type:func
 func_008A0280 = 0x008A0280; // type:func
 func_008A03D0 = 0x008A03D0; // type:func
 func_008A06D0 = 0x008A06D0; // type:func
