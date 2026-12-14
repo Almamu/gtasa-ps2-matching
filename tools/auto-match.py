@@ -1051,6 +1051,73 @@ def overlay_initializers(game: "Game", obj: Path, constants: dict[str, int],
     return matched
 
 
+def overlay_pointer_data(game: "Game", obj: Path, functions: list[str], matched: set[str],
+                         constants: dict[str, int], shared: dict[str, int]) -> set[str]:
+    """Verify named overlay pointer tables and literal data reached through named main pointers."""
+    tables = {name for name in matched if game.data_objects.get(game.known[name]) == ".rodata"}
+    if not tables:
+        return set()
+    data = mwobj.data_symbols(obj)
+    relocs = mwobj.data_relocations(obj)
+    tables &= relocs.keys() & data.keys()
+    if not tables:
+        return set()
+
+    low, high = SLOT
+    placed = {**constants, **shared}
+    names = {**game.known, **placed}
+
+    def place_literal(name: str, address: int, pending: dict[str, int]) -> bool:
+        if name not in data or not name.startswith("@") or relocs.get(name):
+            return False
+        if placed.get(name, address) != address or pending.get(name, address) != address:
+            return False
+        _, section, body, size = data[name]
+        if not game.constant_fits(address, section, body, size):
+            return False
+        pending[name] = address
+        return True
+
+    def keep_literals(pending: dict[str, int]) -> None:
+        for name, address in pending.items():
+            (constants if low <= address < high else shared)[name] = address
+        placed.update(pending)
+        names.update(pending)
+
+    rejected = set()
+    for name in sorted(tables):
+        _, section, body, size = data[name]
+        pending = {}
+        if game.constant_fits(names[name], section, body, size, relocs[name], names.get,
+                              lambda n, a: place_literal(n, a, pending)):
+            keep_literals(pending)
+        else:
+            rejected.add(name)
+
+    refs = mwobj.relocation_map(obj)
+    pointers = {name for fn in functions for name in refs.get(fn, {}).values()
+                if name in data and name in names and data[name][1] == ".sdata" and not low <= names[name] < high}
+    if not pointers:
+        return rejected
+    if game.main_image is None:
+        game.main_image = load_image(str(build.TARGETS["main"]["original"]))
+    image = game.main_image
+    for name in sorted(pointers):
+        entries = relocs.get(name, [])
+        if len(entries) != 1 or entries[0][:2] != (0, mwobj.R_MIPS_32) or data[name][3] != 4:
+            continue
+        off = names[name] - image.vram
+        if not 0 <= off <= len(image.data) - 4:
+            continue
+        raw = int.from_bytes(image.data[off:off + 4], "little")
+        addend = int.from_bytes(data[name][2], "little")
+        address = (raw - addend) & 0xFFFFFFFF
+        pending = {}
+        if low <= address < high and place_literal(entries[0][2], address, pending):
+            keep_literals(pending)
+    return rejected
+
+
 def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
     """each processed file's unit (config/units/<target>/<file>.yaml): only those, so a run over some files leaves
     every other unit's file as it is"""
@@ -1069,7 +1136,10 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
         startup = overlay_initializers(game, obj, constants, shared) if target != "main" else set()
         if startup:
             print(f"{src}: {len(startup) // 2} overlay initializer(s) and table entries matched")
-        unit["matched"] = sorted(set(kept) | set(funcs) | startup)
+        named_data = set(kept)
+        if target != "main":
+            named_data -= overlay_pointer_data(game, obj, funcs, named_data, constants, shared)
+        unit["matched"] = sorted(named_data | set(funcs) | startup)
         constants, shared, copies, borrows = stable_keys(obj, unit["matched"], constants, shared, copies, borrows)
         # the anonymous constants and static variables they use, by address (keyed by a relocation to each), those
         # another file places (merged literals: this file's references go to that file's), second copies of a

@@ -26,16 +26,27 @@ matched:
 - RemoveTexturesCB__FP9RwTexturePv
 - ShutdownPaletteOctTree__15CClothesBuilderFv
 - __sinit_ClothesBuilder.cpp
+- clothesTextureNames
 - gBoneIndices
 constants:
   CreateSkinnedClump__15CClothesBuilderFP7RpClumpP15RwTexDictionaryR15CPedClothesDescPC15CPedClothesDescb+0x64: 0x00894750
   InstanceAtomicCB__FP8RpAtomicPv: 0x0088F9D0
   PreprocessClothesDesc__15CClothesBuilderFR15CPedClothesDescb+0x8c: 0x00894790
   WorkOutRatios__FR15CPedClothesDescRfRfRf: 0x0088F850
+  clothesTextureNames+0x14: 0x00894710
   directoryBuffer: 0x008948D0
+  faceTxdName+0x0: 0x008946A0
+  fatFaceTex+0x0: 0x00894700
+  fatLegsTex+0x0: 0x008946E0
+  fatTorsoTex+0x0: 0x008946C0
+  feetTxdName+0x0: 0x008946B0
   gOctTree: 0x008948A0
   gPlayerImageDir: 0x00898D90
+  legsTxdName+0x0: 0x00894690
   paletteGroupOrder: 0x00894780
+  rippedLegsTex+0x0: 0x008946F0
+  rippedTorsoTex+0x0: 0x008946D0
+  torsoTxdName+0x0: 0x00894680
 shared:
   ConstructGeometryArray__15CClothesBuilderFPP10RpGeometryPUifff+0x70: 0x0066A878
   ConstructGeometryArray__15CClothesBuilderFPP10RpGeometryPUifff+0xdc: 0x0066A880
@@ -52,3 +63,12 @@ shared:
   CreateSkinnedClump__15CClothesBuilderFP7RpClumpP15RwTexDictionaryR15CPedClothesDescPC15CPedClothesDescb+0x360: 0x0066A83C
   PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi+0x88: 0x0066A840
   PutOnClothes__15CClothesBuilderFP9RwTextureiUiPi+0x1a0: 0x0066A848
+  clothesTextureNames+0x0: 0x0066A7E8
+  clothesTextureNames+0x4: 0x0066A7F0
+  clothesTextureNames+0x8: 0x0066A7F8
+  clothesTextureNames+0xc: 0x0066A800
+  clothesTextureNames+0x10: 0x0066A808
+  clothesTextureNames+0x18: 0x0066A810
+  clothesTextureNames+0x1c: 0x0066A818
+  clothesTextureNames+0x20: 0x0066A820
+  clothesTextureNames+0x24: 0x0066A828
