@@ -1,0 +1,11 @@
+src: src/RenderWare/world/bameshopapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RpBuildMeshGenerateDefaultIgnoreWindingTriStrip
+- RpBuildMeshGenerateDefaultTriStrip
+- RpBuildMeshGenerateExhaustiveIgnoreWindingTriStrip
+- RpBuildMeshGenerateExhaustiveTriStrip
+- RpBuildMeshGeneratePreprocessIgnoreWindingTriStrip
+- RpBuildMeshGeneratePreprocessTriStrip
+- RpMeshGetTriStripMethod
+- RpMeshSetTriStripMethod

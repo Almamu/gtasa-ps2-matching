@@ -7,5 +7,5 @@
 nonmatching D_00601288
 
 dlabel D_00601288
-    /* 501408 00601288 B8853800 */ .word func_003885B8
+    /* 501408 00601288 B8853800 */ .word RpBuildMeshGenerateDefaultTriStrip
 enddlabel D_00601288
