@@ -8,15 +8,21 @@
 #undef DI
 #undef EI
 #define EI()                    __asm__ volatile("ei")
+// TODO(#1424) DI() keeps the Status mask in a local, as Sony's own interrupt-disable code does (the _DIntr inline in
+// the SDK's libpfont sample misc_inl.c), rather than the header's literal 0x00010000: Metrowerks folds a literal (or a
+// const local) into the loop test and hoists its lui out of the loop at the very end of the block before it, where a
+// plain local is set where it's declared, so its lui is scheduled with that block's other constants, as the game's
+// PS2All bridges all have it (0x4AC904, 0x4BF6F0, 0x52A760, ...)
 #define DI() \
 { \
       u_int stat; \
+      u_int mask = 0x00010000; \
       do { \
         __asm__ volatile (".p2align 3"); \
         __asm__ volatile ("di"); \
         __asm__ volatile ("sync.p"); \
         __asm__ volatile ("mfc0 %0, $12" : "=r"(stat):); \
-      } while (stat & 0x00010000); \
+      } while (stat & mask); \
 }
 #include <float.h>
 #include "garages.h"
@@ -323,8 +329,6 @@ extern RwUInt128 D_00601040;
 // opaque, with the GS alpha test rejecting the texels below a reference worked out from the atomic's alpha, so a
 // tag appears as it's sprayed. The rest is RenderWare's default bridge, each of its upload macros a block with its own
 // tmp/tmp1/ltmp. Name invented.
-// TODO(#1411) Doesn't match yet (16 instructions, all in the end of the VIF uploads): the original materialises DI()'s hoisted
-// 0x10000 (lui) first in that block, in $t1, where ours gets $v1 and is scheduled last, just before the loop
 RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
 {
     RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;

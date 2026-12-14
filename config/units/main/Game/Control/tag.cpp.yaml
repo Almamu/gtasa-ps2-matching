@@ -18,6 +18,7 @@ matched:
 - SetAlpha__11CTagManagerFP8RpAtomicUc
 - SetupAtomic__11CTagManagerFP8RpAtomic
 - ShutdownForRestart__11CTagManagerFv
+- TagBridgeCallBack__FP16RxPS2AllPipeData
 - UpdateNumTagged__11CTagManagerFv
 constants:
   SetAlpha__11CTagManagerFP7CEntityUc+0xdc: 0x006681C8
