@@ -62375,9 +62375,7 @@ SECTIONS
         build/asm/main/data/bss/D_00822426.bss.s.o(.bss);
         build/asm/main/data/bss/D_00822427.bss.s.o(.bss);
         build/asm/main/data/bss/D_00822AD0.bss.s.o(.bss);
-        build/asm/main/data/bss/D_008230D0.bss.s.o(.bss);
-        build/asm/main/data/bss/D_008230D4.bss.s.o(.bss);
-        build/asm/main/data/bss/D_008230D8.bss.s.o(.bss);
+        build/asm/main/data/bss/vecRCBaronGunPos.bss.s.o(.bss);
         build/asm/main/data/bss/apEntitiesToBeRendered__6CGlass.bss.s.o(.bss);
         build/asm/main/data/bss/aGlassPanes__6CGlass.bss.s.o(.bss);
         build/asm/main/data/bss/D_008231C5.bss.s.o(.bss);

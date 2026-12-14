@@ -413,7 +413,7 @@ nonmatching D_0065B5E8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5E8
-    /* 55B768 0065B5E8 A09E6500 */ .word func_00659EA0
+    /* 55B768 0065B5E8 A09E6500 */ .word __sinit_Planes.cpp
 enddlabel D_0065B5E8
 
 nonmatching D_0065B5EC
