@@ -145,7 +145,7 @@ glabel func_0037D8E8
     /* 27DC68 0037DAE8 0420632C */  sltiu      $v1, $v1, 0x2004
     /* 27DC6C 0037DAEC 05006050 */  beql       $v1, $zero, .L0037DB04
     /* 27DC70 0037DAF0 18002386 */   lh        $v1, 0x18($s1)
-    /* 27DC74 0037DAF4 90EE0C0C */  jal        func_0033BA40
+    /* 27DC74 0037DAF4 90EE0C0C */  jal        RwTextureStreamRead
     /* 27DC78 0037DAF8 2D204002 */   daddu     $a0, $s2, $zero
     /* 27DC7C 0037DAFC 1F000010 */  b          .L0037DB7C
     /* 27DC80 0037DB00 000022AE */   sw        $v0, 0x0($s1)

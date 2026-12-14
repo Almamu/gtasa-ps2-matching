@@ -212,10 +212,10 @@ RwTexture *RwTextureStreamRead(RwStream *stream)
         }
 
         filtering = (RwTextureFilterMode)(texFiltAddr.filterAndAddress & rwTEXTUREFILTERMODEMASK);
-        addressingU = (RwTextureAddressMode)((texFiltAddr.filterAndAddress & rwTEXTUREADDRESSINGUMASK) >>
-                                             rwTEXTUREADDRESSINGUSHIFT);
-        addressingV = (RwTextureAddressMode)((texFiltAddr.filterAndAddress & rwTEXTUREADDRESSINGVMASK) >>
-                                             rwTEXTUREADDRESSINGVSHIFT);
+        addressingU = (RwTextureAddressMode)((texFiltAddr.filterAndAddress >> rwTEXTUREADDRESSINGUSHIFT) &
+                                             (rwTEXTUREADDRESSINGUMASK >> rwTEXTUREADDRESSINGUSHIFT));
+        addressingV = (RwTextureAddressMode)((texFiltAddr.filterAndAddress >> rwTEXTUREADDRESSINGVSHIFT) &
+                                             (rwTEXTUREADDRESSINGVMASK >> rwTEXTUREADDRESSINGVSHIFT));
 
         /* older streams only stored one addressing mode, for both directions */
         if (addressingV == rwTEXTUREADDRESSNATEXTUREADDRESS)
