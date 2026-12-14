@@ -21,7 +21,7 @@ nonmatching D_0065B508
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B508
-    /* 55B688 0065B508 A07F6500 */ .word func_00657FA0
+    /* 55B688 0065B508 A07F6500 */ .word __sinit_Shadows.cpp
 enddlabel D_0065B508
 
 nonmatching D_0065B50C

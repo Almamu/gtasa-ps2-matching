@@ -33,6 +33,7 @@ matched:
 - __ct__13CStaticShadowFv
 - __ct__13CStoredShadowFv
 - __ct__16CPermanentShadowFv
+- __sinit_Shadows.cpp
 constants:
   COLMISSIONMARKER: 0x0064B7A8
   CastShadowEntityXYZ__8CShadowsFP7CEntityP7CVectorffffsUcUcUcffPP10CPolyBunchP15CCutsceneShadowPUc+0x90: 0x005F7878

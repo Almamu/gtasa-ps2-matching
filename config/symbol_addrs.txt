@@ -194,7 +194,8 @@ GetKeyJustDown__11CPCKeyboardFUsUcPc = 0x0048DC70; // type:func
 GetKeyDown__11CPCKeyboardFUsUcPc = 0x0048DC80; // type:func
 PS2Keyboard = 0x0066C560;
 
-// CShadows startup constructs these four arrays.
+// The Shadows.cpp initializer at main constructor-table slot 0x0065B508 constructs the four shadow arrays.
+__sinit_Shadows.cpp = 0x00657FA0; // type:func
 __ct__16CPermanentShadowFv = 0x0011D0A0; // type:func
 __ct__13CStaticShadowFv = 0x0011D0B0; // type:func
 __ct__10CPolyBunchFv = 0x0011D0C0; // type:func
