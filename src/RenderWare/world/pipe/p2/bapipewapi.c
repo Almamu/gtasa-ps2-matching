@@ -2,6 +2,7 @@
 #include <rpworld.h>
 
 #include "../../../src/pipe/p2/baim3d.h"
+#include "../../../src/pipe/p2/p2nodetypes.h"
 #include "../../../src/pipe/p2/pipelineglobals.h"
 
 extern RxPipeline *func_00369FA0(RxPipeline *pipeline, RwPrimitiveType primType);
@@ -132,4 +133,29 @@ RxPipeline *func_0038DDD8(RwPrimitiveType primType)
 RxPipeline *func_0038DE48(void)
 {
     return RWIM3DGLOBAL(platformIm3DTransformPipeline);
+}
+
+struct RxPipelineNodeParam
+{
+    void *dataParam;
+    struct RxHeap *heap;
+};
+
+/* The PS2Im3DFastTransform node definition at 0x006012E0 uses this callback. */
+RwBool func_0038DE60(RxPipelineNode *node, const RxPipelineNodeParam *params)
+{
+    PS2Im3DPool *pool = (PS2Im3DPool *)params->dataParam;
+
+    if (!pool->numElements)
+    {
+        return FALSE;
+    }
+
+    pool->stash.objVerts = pool->elements;
+    if (!(pool->stash.flags & rwIM3D_VERTEXUV))
+    {
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
+    }
+
+    return TRUE;
 }
