@@ -24,6 +24,11 @@ matched:
 - SkinGeometryDestructor
 - SkinOpen
 - _rpSkinDeinitialize
+- _rpSkinGetMeshBoneRLE
+- _rpSkinGetMeshBoneRLECount
+- _rpSkinGetMeshBoneRemapIndices
 - _rpSkinPipelinesCreate
 - _rpSkinPipelinesDestroy
 - _rpSkinSplitDataDestroy
+- _rpSkinSplitDataStreamGetSize
+- _rpSkinSplitDataStreamWrite
