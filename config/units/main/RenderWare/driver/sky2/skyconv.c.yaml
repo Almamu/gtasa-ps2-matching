@@ -1,6 +1,9 @@
 src: src/RenderWare/driver/sky2/skyconv.c
 compiler: ee-gcc2.95.3-136
 matched:
+- _rwSkyImageFindRasterFormat
 - _rwSkyPixelToRGB
 - _rwSkyRGBToPixel
 - _rwSkyRasterSetImage
+constants:
+  _rwSkyImageFindRasterFormat+0x54: 0x0064F200
