@@ -77,6 +77,7 @@ matched:
 - MakeAbortable__24CTaskComplexFallAndGetUpFP4CPediPC6CEvent
 - ProcessAnims__18CTaskSimpleJetPackFP4CPed
 - ProcessControlAI__18CTaskSimpleJetPackFP4CPed
+- ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed
 - ProcessFall__15CTaskSimpleFallFP4CPed
 - ProcessPed__15CTaskSimpleFallFP4CPed
 - ProcessPed__15CTaskSimpleJumpFP4CPed
@@ -161,9 +162,11 @@ constants:
   Launch__15CTaskSimpleJumpFP4CPed+0x58: 0x006635B8
   Launch__15CTaskSimpleJumpFP4CPed+0x5c: 0x006635BC
   MAX_PLAYER_DOWNTIME: 0x006681D8
+  ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed+0x25c: 0x00663A48
+  ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed+0x458: 0x00663A50
+  ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed+0x620: 0x006635A8
   ProcessFall__15CTaskSimpleFallFP4CPed+0x17c: 0x006635EC
   ProcessPed__15CTaskSimpleLandFP4CPed+0x5c: 0x00626308
-  ProcessThrust__18CTaskSimpleJetPackFP4CPed+0x48: 0x00663A50
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x14c: 0x00668254
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x180: 0x00626350
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x19c: 0x00668258
@@ -171,7 +174,6 @@ constants:
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x338: 0x00626360
   ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb+0x40: 0x0066C650
   ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb+0x58: 0x00857C30
-  ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb+0x574: 0x006635A8
   StartAnim__16CTaskSimpleClimbFP4CPed+0x24: 0x00651A20
   StartLaunchAnim__15CTaskSimpleJumpFP4CPed+0x194: 0x006635D0
   aTempPedColPts: 0x00857570
@@ -222,6 +224,12 @@ borrows:
     CalcFall__23CTaskComplexFallToDeathFP4CPedRiRb+0x23c: 0x00663304
     CreateColModel__16CTaskSimpleClimbFv+0x48: 0x00663500
     CreateColModel__16CTaskSimpleClimbFv+0x638: 0x006634FC
+  ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed:
+    CreateColModel__16CTaskSimpleClimbFv+0x638: 0x00663988
+    GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x2b0: 0x00663938
+    Launch__15CTaskSimpleJumpFP4CPed+0x84: 0x006638BC
+    ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed+0x620: 0x006639E8
+    ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed:0x26c: 0x00663A4C
   ProcessPed__18CTaskSimpleJetPackFP4CPed:
     CreateColModel__16CTaskSimpleClimbFv+0x638: 0x00663988
   RenderJetPack__18CTaskSimpleJetPackFP4CPed:
