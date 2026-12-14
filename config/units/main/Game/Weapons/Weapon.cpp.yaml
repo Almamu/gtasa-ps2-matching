@@ -42,6 +42,7 @@ matched:
 - UpdateWeapons__7CWeaponFv
 - Update__7CWeaponFP4CPed
 - __ct__7CWeaponF11eWeaponTypei
+- __sinit_Weapon.cpp
 constants:
   AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x108: 0x006634C4
   DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi+0xf4: 0x00663488

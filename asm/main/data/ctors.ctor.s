@@ -70,7 +70,7 @@ nonmatching D_0065B524
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B524
-    /* 55B6A4 0065B524 D0816500 */ .word func_006581D0
+    /* 55B6A4 0065B524 D0816500 */ .word __sinit_Weapon.cpp
 enddlabel D_0065B524
 
 nonmatching D_0065B528
@@ -210,7 +210,7 @@ nonmatching D_0065B574
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B574
-    /* 55B6F4 0065B574 D08F6500 */ .word func_00658FD0
+    /* 55B6F4 0065B574 D08F6500 */ .word __sinit_Radar.cpp
 enddlabel D_0065B574
 
 nonmatching D_0065B578
@@ -364,7 +364,7 @@ nonmatching D_0065B5CC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5CC
-    /* 55B74C 0065B5CC 009C6500 */ .word func_00659C00
+    /* 55B74C 0065B5CC 009C6500 */ .word __sinit_fluff.cpp
 enddlabel D_0065B5CC
 
 nonmatching D_0065B5D0
