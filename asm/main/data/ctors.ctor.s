@@ -588,14 +588,14 @@ nonmatching D_0065B64C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B64C
-    /* 55B7CC 0065B64C C0A56500 */ .word func_0065A5C0
+    /* 55B7CC 0065B64C C0A56500 */ .word __sinit_PC_GrassRenderer.cpp
 enddlabel D_0065B64C
 
 nonmatching D_0065B650
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B650
-    /* 55B7D0 0065B650 E0A56500 */ .word func_0065A5E0
+    /* 55B7D0 0065B650 E0A56500 */ .word __sinit_PPTriPlantBuffer.cpp
 enddlabel D_0065B650
 
 nonmatching D_0065B654

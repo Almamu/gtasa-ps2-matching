@@ -68,9 +68,7 @@ class CPPTriPlantBuffer
     RpAtomic **m_pPlantModelsTab[NUM_PPPLANTBUF_MODEL_SETS];
 
 public:
-    // defined in PC_GrassRenderer.cpp at libGTASA's places (:414/:429), not inline (both are strong symbols in libGTASA),
-    // with copies at 5db090 and 5dac70: the static initialiser (8508c0) inlines the constructor with only the table's
-    // stores, as cl drops the two zero stores to the static there
+    // The main PS2 startup routine (0x0065A5E0) inlines this constructor and clears all six state fields.
     CPPTriPlantBuffer();
     ~CPPTriPlantBuffer();
     void Flush();
