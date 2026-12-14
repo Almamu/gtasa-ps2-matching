@@ -363,7 +363,7 @@ class Game:
         self.reached = seen  # the static functions it calls, in turn (theirs placed with its constants)
         out, consts = {}, {}
         paired_lows = set()
-        for n, (i, kind, sym) in enumerate(relocs):
+        for i, kind, sym in relocs:
             local = sym.startswith("@") or binding.get(sym) == "l"
             if sym.startswith(".") or (local and sym not in data_syms and sym not in funcs):
                 self.why = f'{sym}: a section or a local that is neither a constant nor a function'
@@ -374,9 +374,13 @@ class Game:
                 value = ((orig & 0x3FFFFFF) << 2) | (pc & 0xF0000000)
                 value -= (comp & 0x3FFFFFF) << 2
             elif kind == "R_MIPS_HI16":
-                lo = next((j for j, k, s in relocs[n + 1:] if k == "R_MIPS_LO16" and s == sym), None)
-                if lo is None:  # a %hi in a loop's back-branch delay slot: its %lo is at the top of the loop
-                    lo = next((j for j, k, s in reversed(relocs[:n]) if k == "R_MIPS_LO16" and s == sym), None)
+                # One symbol can have interleaved HI/LO loads with different member offsets.
+                hi_reg = (comp >> 16) & 31
+                lows = [j for j, k, s in relocs if k == "R_MIPS_LO16" and s == sym]
+                same_register = [j for j in lows if (words[j][0] >> 21) & 31 == hi_reg]
+                lows = same_register or lows
+                # A loop's back-branch delay slot can contain a %hi for the %lo at the top.
+                lo = next((j for j in lows if j > i), lows[-1] if lows else None)
                 if lo is None:
                     self.why = f'{sym}: %hi without its %lo'
                     return None

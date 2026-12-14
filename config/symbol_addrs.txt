@@ -486,6 +486,7 @@ ReserveQuads__15PS2SpriteBufferFi = 0x003C5090; // type:func
 ReserveCorners__15PS2SpriteBufferFi = 0x003C50E0; // type:func
 ReserveTexturedTriangles__15PS2SpriteBufferFi = 0x003C5130; // type:func
 SetMode__15PS2SpriteBufferFi = 0x003C5180; // type:func
+__sinit_PS2SpriteBuffer.cpp = 0x0065A170; // type:func (table 0x0065B610)
 Commit__15PS2SpriteBufferFii = 0x003C51D0; // type:func
 
 // PS2 immediate-mode atomic setup callbacks

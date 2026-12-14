@@ -17,5 +17,8 @@ matched:
 - ReserveSprites__15PS2SpriteBufferFi
 - ReserveTexturedTriangles__15PS2SpriteBufferFi
 - SetMode__15PS2SpriteBufferFi
+- TempBufferRenderIndexList
+- TempVertexBuffer
+- __sinit_PS2SpriteBuffer.cpp
 constants:
   Flush__15PS2SpriteBufferFv+0x28: 0x00650AE0

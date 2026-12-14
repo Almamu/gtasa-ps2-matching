@@ -26,10 +26,6 @@
 // Android's definitions, in the order the precompiled header lays out reversed as the original has them (c4b8d0-c6a160)
 bool32 CSprite::m_bFlushSpriteBufferSwitchZTest;
 static int32 nSpriteBufferIndex;
-static VertexBuffer aTempVertexBuffer;
-VertexBuffer *TempVertexBuffer = &aTempVertexBuffer;
-static RwImVertexIndex aTempBufferRenderIndexList[TEMPBUFFERINDEXSIZE];
-RwImVertexIndex *TempBufferRenderIndexList = aTempBufferRenderIndexList;
 Int32 TempBufferIndicesStored;
 Int32 TempBufferVerticesStored;
 static RwIm2DVertex verts[SPRITE_NUM_VERTICES];

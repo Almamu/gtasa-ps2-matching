@@ -1,5 +1,6 @@
 #include "rwcore.h"
 #include "Game/Core/TimeCycle.h"
+#include "Sprite.h"
 
 // The packet writer at 0x003C4CB0 stores the positions, fixed-point UVs and colors in that order.
 struct PS2TexturedTriangle
@@ -38,6 +39,13 @@ struct PS2SpriteQuad
     RwUInt8 pad44[12];
 };
 
+// The immediate-mode index and vertex pools share the sprite packet storage (0x0065A170).
+struct PS2ImmediateModeBuffers
+{
+    RwImVertexIndex indices[TEMPBUFFERINDEXSIZE];
+    RwUInt8 vertexStorage[0x6000];
+};
+
 struct PS2SpriteBuffer
 {
     RwInt32 count;
@@ -49,8 +57,14 @@ struct PS2SpriteBuffer
         PS2SpriteQuad quads[256];
         PS2SpriteCorners corners[256];
         RwUInt8 packets[0x6800];
+        PS2ImmediateModeBuffers immediateMode;
     };
     RwUInt8 mode;  // 0x6810, used by the render dispatch at 0x003C4EDC.
+
+    PS2SpriteBuffer() : count(0), mode(1)
+    {
+        TempVertexBuffer = reinterpret_cast<VertexBuffer *>(immediateMode.vertexStorage);
+    }
 
     RwInt32 Flush();
     PS2SpriteVertex *ReserveSprites(RwInt32 requested);
@@ -108,7 +122,10 @@ PS2SpriteCorners *PS2SpriteBuffer::ReserveCorners(RwInt32 requested)
     return &corners[count];
 }
 
-extern PS2SpriteBuffer gPS2SpriteBuffer;
+VertexBuffer *TempVertexBuffer;
+PS2SpriteBuffer gPS2SpriteBuffer;
+RwImVertexIndex *TempBufferRenderIndexList = gPS2SpriteBuffer.immediateMode.indices;
+
 // The PS2 sprite buffer caches the near and far screen depths at 0x003C4EB0.
 extern RwReal D_0066C480;
 extern RwReal D_0066C47C;
