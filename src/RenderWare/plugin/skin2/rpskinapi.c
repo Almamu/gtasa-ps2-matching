@@ -181,6 +181,61 @@ RwBool _rpSkinSplitDataDestroy(RpSkin *skin)
     return TRUE;
 }
 
+RwUInt8 *_rpSkinGetMeshBoneRemapIndices(RpSkin *skin)
+{
+    return skin->skinSplitData.matrixRemapIndices;
+}
+
+RwUInt8 *_rpSkinGetMeshBoneRLECount(RpSkin *skin)
+{
+    return skin->skinSplitData.meshRLECount;
+}
+
+RwUInt8 *_rpSkinGetMeshBoneRLE(RpSkin *skin)
+{
+    return skin->skinSplitData.meshRLE;
+}
+
+extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
+
+RwStream *_rpSkinSplitDataStreamWrite(RwStream *stream, const RpSkin *skin)
+{
+    RwInt32 streamSize;
+    const SkinSplitData *skinSplitData;
+
+    skinSplitData = &skin->skinSplitData;
+
+    if (!func_00332F40(stream, (const RwInt32 *)&skinSplitData->boneLimit, sizeof(RwInt32)))
+        return NULL;
+
+    if (!func_00332F40(stream, (const RwInt32 *)&skinSplitData->numMeshes, sizeof(RwInt32)))
+        return NULL;
+
+    if (!func_00332F40(stream, (const RwInt32 *)&skinSplitData->numRLE, sizeof(RwInt32)))
+        return NULL;
+
+    if (skin->skinSplitData.numMeshes != 0)
+    {
+        streamSize = skin->boneData.numBones + skinSplitData->numMeshes * 2 + skinSplitData->numRLE * 2;
+        if (!RwStreamWrite(stream, skinSplitData->matrixRemapIndices, streamSize))
+            return NULL;
+    }
+
+    return stream;
+}
+
+RwInt32 _rpSkinSplitDataStreamGetSize(const RpSkin *skin)
+{
+    RwUInt32 streamSize;
+
+    streamSize = sizeof(RwInt32) * 3; /* the split data's three ints */
+
+    if (skin->skinSplitData.numMeshes != 0)
+        streamSize += skin->boneData.numBones + skin->skinSplitData.numMeshes * 2 + skin->skinSplitData.numRLE * 2;
+
+    return streamSize;
+}
+
 RpSkin *RpSkinDestroy(RpSkin *skin)
 {
     if (skin->unaligned)

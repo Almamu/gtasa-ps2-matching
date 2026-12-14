@@ -1521,3 +1521,7 @@ _rpBuildMeshAddTriangle = 0x0037FB30; // type:func
 _rxExecCtxGlobal = 0x0082A8C0;
 
 LightSync = 0x0037D670; // type:func
+
+_rpSkinGetMeshBoneRemapIndices = 0x003734C0; // type:func
+_rpSkinGetMeshBoneRLECount = 0x003734C8; // type:func
+_rpSkinGetMeshBoneRLE = 0x003734D0; // type:func

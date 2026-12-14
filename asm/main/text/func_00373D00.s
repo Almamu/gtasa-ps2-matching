@@ -68,7 +68,7 @@ glabel func_00373D00
     /* 273F5C 00373DDC 80310600 */   sll       $a2, $a2, 6
     /* 273F60 00373DE0 05004010 */  beqz       $v0, .L00373DF8
     /* 273F64 00373DE4 2D280002 */   daddu     $a1, $s0, $zero
-    /* 273F68 00373DE8 86CD0D0C */  jal        func_00373618
+    /* 273F68 00373DE8 86CD0D0C */  jal        _rpSkinSplitDataStreamWrite
     /* 273F6C 00373DEC 2D202002 */   daddu     $a0, $s1, $zero
     /* 273F70 00373DF0 09004014 */  bnez       $v0, .L00373E18
     /* 273F74 00373DF4 2D102002 */   daddu     $v0, $s1, $zero

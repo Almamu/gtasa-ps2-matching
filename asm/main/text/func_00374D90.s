@@ -34,7 +34,7 @@ glabel func_00374D90
     /* 274F64 00374DE4 21800602 */  addu       $s0, $s0, $a2
     /* 274F68 00374DE8 80110200 */  sll        $v0, $v0, 6
     /* 274F6C 00374DEC 21800302 */  addu       $s0, $s0, $v1
-    /* 274F70 00374DF0 B4CD0D0C */  jal        func_003736D0
+    /* 274F70 00374DF0 B4CD0D0C */  jal        _rpSkinSplitDataStreamGetSize
     /* 274F74 00374DF4 21800202 */   addu      $s0, $s0, $v0
     /* 274F78 00374DF8 04000010 */  b          .L00374E0C
     /* 274F7C 00374DFC 21800202 */   addu      $s0, $s0, $v0
