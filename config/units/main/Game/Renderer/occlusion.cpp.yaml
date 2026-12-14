@@ -7,3 +7,4 @@ matched:
 - ProcessBeforeRendering__10COcclusionFv
 - __ct__15CActiveOccluderFv
 - __ct__9CVuVectorFv
+- __sinit_occlusion.cpp
