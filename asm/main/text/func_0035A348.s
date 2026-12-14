@@ -51,9 +51,9 @@ glabel func_0035A348
     /* 25A560 0035A3E0 08A4A0AD */  sw         $zero, %lo(D_0082A408)($t5)
     /* 25A564 0035A3E4 18A480AD */  sw         $zero, %lo(D_0082A418)($t4)
     /* 25A568 0035A3E8 28A440AD */  sw         $zero, %lo(D_0082A428)($t2)
-    /* 25A56C 0035A3EC DE670D0C */  jal        func_00359F78
+    /* 25A56C 0035A3EC DE670D0C */  jal        SkyCreateFBRaster
     /* 25A570 0035A3F0 38A460AD */   sw        $zero, %lo(D_0082A438)($t3)
-    /* 25A574 0035A3F4 56680D0C */  jal        func_0035A158
+    /* 25A574 0035A3F4 56680D0C */  jal        SkyCreateDBRaster
     /* 25A578 0035A3F8 74C882AF */   sw        $v0, %gp_rel(D_00667A64)($gp)
     /* 25A57C 0035A3FC 92670D0C */  jal        func_00359E48
     /* 25A580 0035A400 70C882AF */   sw        $v0, %gp_rel(D_00667A60)($gp)

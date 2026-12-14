@@ -3,4 +3,7 @@ compiler: ee-gcc2.95.3-136
 matched:
 - DestroyGalleryRasters__Fv
 - ResumeGameGraphics__Fv
+- SkyCreateDBRaster
+- SkyCreateFBRaster
+- SkyLog2__FUi
 - SuspendGameGraphics__Fv

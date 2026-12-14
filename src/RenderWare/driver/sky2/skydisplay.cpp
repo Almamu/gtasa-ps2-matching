@@ -13,7 +13,7 @@ extern "C" RwDevice *_rwDeviceGetHandle()
     return &D_00600E78;
 }
 
-// The names of the Sky display settings and logarithm helper are inferred.
+// The names of the Sky display settings are inferred.
 // Selects 32-bit or 16-bit depth storage before the graphics device opens.
 extern "C" RwBool func_0035ACE0(RwBool enabled)
 {
@@ -49,15 +49,4 @@ RwBool SetSkyFrameBufferWidth(RwInt32 width)
 extern "C" const SkyDisplayMode *func_0035AB98()
 {
     return &D_0082A3D0;
-}
-
-RwInt32 SkyLog2(RwUInt32 value)
-{
-    RwInt32 exponent = -1;
-    while (value)
-    {
-        value >>= 1;
-        ++exponent;
-    }
-    return exponent;
 }
