@@ -20018,6 +20018,7 @@ segments:
       - [0x567E74, sdata, sdata/NearbyList__10COcclusion]
       - [0x567E78, sdata, sdata/ListWalkThroughFA__10COcclusion]
       - [0x567E7C, sdata, sdata/PreviousListWalkThroughFA__10COcclusion]
+      - [0x567E80, sdata, sdata/D_00667D00]
       - [0x567E88, sdata, sdata/D_00667D08]
       - [0x567E8C, sdata, sdata/D_00667D0C]
       - [0x567E90, sdata, sdata/D_00667D10]

@@ -431,6 +431,9 @@ D_00668568 = 0x00668568;
 // two zero words after TxdLoad.cpp's numberTextures (0x667C80, -1), which then fills its asm file
 D_00667C84 = 0x00667C84;
 
+// Two zero words after the occluder list heads and before RenderWare's animation settings.
+D_00667D00 = 0x00667D00;
+
 // The car environment-map render callback allocates its per-atomic plugin data here.
 AllocEnvMapPipeAtomicData__24CCustomCarEnvMapPipelineFP8RpAtomic = 0x00508650; // type:func
 

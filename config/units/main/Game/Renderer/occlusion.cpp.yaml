@@ -2,8 +2,12 @@ src: src/Game/Renderer/occlusion.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddOne__10COcclusionFfffffffffUib
+- FarAwayList__10COcclusion
 - Init__10COcclusionFv
+- ListWalkThroughFA__10COcclusion
+- NearbyList__10COcclusion
 - OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder
+- PreviousListWalkThroughFA__10COcclusion
 - ProcessBeforeRendering__10COcclusionFv
 - __ct__15CActiveOccluderFv
 - __ct__9CVuVectorFv
