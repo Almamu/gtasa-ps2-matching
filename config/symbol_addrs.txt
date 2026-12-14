@@ -537,6 +537,17 @@ __dt__28CScriptedBrainTaskStoreEntryFv = 0x00425DF0; // type:func
 
 // The TaskSeekEntity startup routine fills the follow-leader formation offsets here.
 __ct__20CFollowLeaderOffSetsFv = 0x004ADA90; // type:func
+// PedAttractor.cpp initializer referenced by the main constructor table at 0x0065B5FC.
+__sinit_PedAttractor.cpp = 0x0065A010; // type:func
+// TaskAttack.cpp initializer referenced by the main constructor table at 0x0065B630.
+__sinit_TaskAttack.cpp = 0x0065A370; // type:func
+// TaskBasic.cpp initializer referenced by the main constructor table at 0x0065B634.
+__sinit_TaskBasic.cpp = 0x0065A3C0; // type:func
+// PedIntelligence.cpp initializer referenced by the main constructor table at 0x0065B640.
+__sinit_PedIntelligence.cpp = 0x0065A520; // type:func
+// PedTaskRecord.cpp initializer referenced by the main constructor table at 0x0065B658.
+__sinit_PedTaskRecord.cpp = 0x0065A640; // type:func
+
 // The task vtables identify these two abort overrides at 0x00661150 and 0x00662940.
 MakeAbortable__25CTaskComplexGoToAttractorFP4CPediPC6CEvent = 0x0045A500; // type:func
 MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent = 0x004E1CA0; // type:func
