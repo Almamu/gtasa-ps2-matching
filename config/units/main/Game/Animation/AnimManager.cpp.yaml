@@ -31,5 +31,6 @@ matched:
 - Remove__33CLinkList_LT_P19CAnimBlendHierarchy_GT_FP29CLink_LT_P19CAnimBlendHierarchy_GT_
 - UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
 - __ct__10CAnimBlockFv
+- __sinit_AnimManager.cpp
 constants:
   LoadAnimFiles__12CAnimManagerFv+0x4: 0x005EED00

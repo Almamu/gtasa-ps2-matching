@@ -14,7 +14,7 @@ nonmatching D_0065B504
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B504
-    /* 55B684 0065B504 407F6500 */ .word func_00657F40
+    /* 55B684 0065B504 407F6500 */ .word __sinit_AnimManager.cpp
 enddlabel D_0065B504
 
 nonmatching D_0065B508
