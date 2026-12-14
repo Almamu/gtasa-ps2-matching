@@ -323,7 +323,7 @@ extern RwUInt128 D_00601040;
 // opaque, with the GS alpha test rejecting the texels below a reference worked out from the atomic's alpha, so a
 // tag appears as it's sprayed. The rest is RenderWare's default bridge, each of its upload macros a block with its own
 // tmp/tmp1/ltmp. Name invented.
-// Doesn't match yet (16 instructions, all in the end of the VIF uploads): the original materialises DI()'s hoisted
+// TODO(#1411) Doesn't match yet (16 instructions, all in the end of the VIF uploads): the original materialises DI()'s hoisted
 // 0x10000 (lui) first in that block, in $t1, where ours gets $v1 and is scheduled last, just before the loop
 RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
 {

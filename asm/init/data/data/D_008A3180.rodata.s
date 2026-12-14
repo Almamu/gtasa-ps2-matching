@@ -38,7 +38,7 @@ dlabel D_008A3180
     /* 15870 008A31F0 209D5200 */ .word BuildingDNEnvMapInstanceTest__FP16RxPS2AllPipeData
     /* 15874 008A31F4 58263900 */ .word func_00392658
     /* 15878 008A31F8 509D5200 */ .word BuildingDNEnvMapInstance__FP16RxPS2AllPipeData
-    /* 1587C 008A31FC 809D5200 */ .word func_00529D80
+    /* 1587C 008A31FC 809D5200 */ .word BuildingDNEnvMapBridgeCallBack__FP16RxPS2AllPipeData
     /* 15880 008A3200 309D5200 */ .word BuildingDNEnvMapPostMesh__FP16RxPS2AllPipeData
     /* 15884 008A3204 00000000 */ .word 0x00000000
     /* 15888 008A3208 00000000 */ .word 0x00000000
