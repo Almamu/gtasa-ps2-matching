@@ -22,8 +22,10 @@ matched:
 - SkinGeometryConstructor
 - SkinGeometryCopy
 - SkinGeometryDestructor
+- SkinGeometrySize
 - SkinOpen
 - _rpSkinDeinitialize
+- _rpSkinGetAlignedMatrixCache
 - _rpSkinGetMeshBoneRLE
 - _rpSkinGetMeshBoneRLECount
 - _rpSkinGetMeshBoneRemapIndices

@@ -273,39 +273,6 @@ static RwBool SkinAtomicRights(void *object, RwInt32 offset, RwInt32 size, RwUIn
     return TRUE;
 }
 
-static RwInt32 SkinGeometrySize(const void *object, RwInt32 offset, RwInt32 bytes)
-{
-    const RpGeometry *geometry;
-    const RpSkin *skin;
-    RwInt32 size = 0;
-
-    geometry = (const RpGeometry *)object;
-    skin = *RPSKINGEOMETRYGETCONSTDATA(geometry);
-
-    if (skin != NULL)
-    {
-        if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
-        {
-            RwUInt32 numVertices;
-
-            numVertices = RpGeometryGetNumVertices(geometry);
-
-            size = sizeof(RwUInt32) + skin->boneData.numUsedBones;
-            size += sizeof(RwUInt32) * numVertices;
-            size += sizeof(RwMatrixWeights) * numVertices;
-            size += sizeof(RwMatrix) * skin->boneData.numBones;
-
-            size += _rpSkinSplitDataStreamGetSize(skin);
-        }
-        else
-        {
-            size = _rpSkinGeometryNativeSize(geometry);
-        }
-    }
-
-    return size;
-}
-
 /* Android tests for the native geometry first and casts the bone count to RwUInt8; this order and the mask are the
    original's code layout and its and eax, 0xff */
 static RwStream *SkinGeometryWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
@@ -524,11 +491,6 @@ extern RwStream *SkinAtomicWrite(RwStream *stream, RwInt32 binaryLength, const v
                                  RwInt32 sizeInObject);
 
 extern RwInt32 SkinAtomicGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
-
-RwMatrix *_rpSkinGetAlignedMatrixCache(void)
-{
-    return _rpSkinGlobals.matrixCache.aligned;
-}
 
 /* Matches with SkinCreateSkinData's usedBoneList test written `NULL != usedBoneList` (rwline2): VC6 keeps that test of
    the caller's local array after inlining (`lea eax, [esp+14h]; test eax, eax`), as the original does, where
