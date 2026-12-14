@@ -55,7 +55,7 @@ glabel func_0035A348
     /* 25A570 0035A3F0 38A460AD */   sw        $zero, %lo(D_0082A438)($t3)
     /* 25A574 0035A3F4 56680D0C */  jal        SkyCreateDBRaster
     /* 25A578 0035A3F8 74C882AF */   sw        $v0, %gp_rel(D_00667A64)($gp)
-    /* 25A57C 0035A3FC 92670D0C */  jal        func_00359E48
+    /* 25A57C 0035A3FC 92670D0C */  jal        _rpSkyFrameBufferRastersUpdate
     /* 25A580 0035A400 70C882AF */   sw        $v0, %gp_rel(D_00667A60)($gp)
     /* 25A584 0035A404 02000010 */  b          .L0035A410
     /* 25A588 0035A408 01000224 */   addiu     $v0, $zero, 0x1

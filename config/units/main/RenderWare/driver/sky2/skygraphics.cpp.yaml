@@ -5,5 +5,6 @@ matched:
 - ResumeGameGraphics__Fv
 - SkyCreateDBRaster
 - SkyCreateFBRaster
+- SkyRasterShowRaster
 - SuspendGameGraphics__Fv
 - _rwSkyFindMSB

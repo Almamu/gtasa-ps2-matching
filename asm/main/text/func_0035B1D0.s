@@ -19,7 +19,7 @@ glabel func_0035B1D0
     /* 25B368 0035B1E8 20006290 */  lbu        $v0, 0x20($v1)
     /* 25B36C 0035B1EC 07004230 */  andi       $v0, $v0, 0x7
     /* 25B370 0035B1F0 1D004414 */  bne        $v0, $a0, .L0035B268
-    /* 25B374 0035B1F4 28C8828F */   lw        $v0, %gp_rel(D_00667A18)($gp)
+    /* 25B374 0035B1F4 28C8828F */   lw        $v0, %gp_rel(skyRenderTimeInProgress)($gp)
     /* 25B378 0035B1F8 0080043C */  lui        $a0, (0x80000000 >> 16)
     /* 25B37C 0035B1FC 5A3A0D0C */  jal        func_0034E968
     /* 25B380 0035B200 02000524 */   addiu     $a1, $zero, 0x2
@@ -43,14 +43,14 @@ glabel func_0035B1D0
     /* 25B3C8 0035B248 23008290 */  lbu        $v0, 0x23($a0)
     /* 25B3CC 0035B24C 90004230 */  andi       $v0, $v0, 0x90
     /* 25B3D0 0035B250 05004314 */  bne        $v0, $v1, .L0035B268
-    /* 25B3D4 0035B254 28C8828F */   lw        $v0, %gp_rel(D_00667A18)($gp)
+    /* 25B3D4 0035B254 28C8828F */   lw        $v0, %gp_rel(skyRenderTimeInProgress)($gp)
     /* 25B3D8 0035B258 08690D0C */  jal        func_0035A420
     /* 25B3DC 0035B25C 00000000 */   nop
-    /* 25B3E0 0035B260 28C8828F */  lw         $v0, %gp_rel(D_00667A18)($gp)
+    /* 25B3E0 0035B260 28C8828F */  lw         $v0, %gp_rel(skyRenderTimeInProgress)($gp)
     /* 25B3E4 0035B264 00000000 */  nop
   .L0035B268:
     /* 25B3E8 0035B268 01004054 */  bnel       $v0, $zero, .L0035B270
-    /* 25B3EC 0035B26C 28C880AF */   sw        $zero, %gp_rel(D_00667A18)($gp)
+    /* 25B3EC 0035B26C 28C880AF */   sw        $zero, %gp_rel(skyRenderTimeInProgress)($gp)
   .L0035B270:
     /* 25B3F0 0035B270 1000B07B */  lq         $s0, 0x10($sp)
     /* 25B3F4 0035B274 01000224 */  addiu      $v0, $zero, 0x1

@@ -47,11 +47,11 @@ glabel func_00350EF8
   .L00350F78:
     /* 2510F8 00350F78 C23E0D0C */  jal        func_0034FB08
     /* 2510FC 00350F7C 00000000 */   nop
-    /* 251100 00350F80 28C8828F */  lw         $v0, %gp_rel(D_00667A18)($gp)
+    /* 251100 00350F80 28C8828F */  lw         $v0, %gp_rel(skyRenderTimeInProgress)($gp)
     /* 251104 00350F84 04004054 */  bnel       $v0, $zero, .L00350F98
     /* 251108 00350F88 6000448E */   lw        $a0, 0x60($s2)
     /* 25110C 00350F8C 01000224 */  addiu      $v0, $zero, 0x1
-    /* 251110 00350F90 28C882AF */  sw         $v0, %gp_rel(D_00667A18)($gp)
+    /* 251110 00350F90 28C882AF */  sw         $v0, %gp_rel(skyRenderTimeInProgress)($gp)
     /* 251114 00350F94 6000448E */  lw         $a0, 0x60($s2)
   .L00350F98:
     /* 251118 00350F98 05000324 */  addiu      $v1, $zero, 0x5
@@ -92,12 +92,12 @@ glabel func_00350EF8
   .L00351018:
     /* 251198 00351018 38C883FF */  sd         $v1, %gp_rel(D_00667A28)($gp)
   .L0035101C:
-    /* 25119C 0035101C B4C8828F */  lw         $v0, %gp_rel(D_00667AA4)($gp)
+    /* 25119C 0035101C B4C8828F */  lw         $v0, %gp_rel(skyTexCacheRestoreRequired)($gp)
     /* 2511A0 00351020 04004010 */  beqz       $v0, .L00351034
     /* 2511A4 00351024 00000000 */   nop
     /* 2511A8 00351028 DAA40D0C */  jal        func_00369368
     /* 2511AC 0035102C 00000000 */   nop
-    /* 2511B0 00351030 B4C880AF */  sw         $zero, %gp_rel(D_00667AA4)($gp)
+    /* 2511B0 00351030 B4C880AF */  sw         $zero, %gp_rel(skyTexCacheRestoreRequired)($gp)
   .L00351034:
     /* 2511B4 00351034 0080043C */  lui        $a0, (0x80000000 >> 16)
     /* 2511B8 00351038 5A3A0D0C */  jal        func_0034E968

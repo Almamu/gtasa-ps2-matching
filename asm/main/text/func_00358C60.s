@@ -710,7 +710,7 @@ glabel func_00358C60
     /* 25985C 003596DC 01000324 */  addiu      $v1, $zero, 0x1
     /* 259860 003596E0 01000424 */  addiu      $a0, $zero, 0x1
     /* 259864 003596E4 0CC883AF */  sw         $v1, %gp_rel(D_006679FC)($gp)
-    /* 259868 003596E8 B4C880AF */  sw         $zero, %gp_rel(D_00667AA4)($gp)
+    /* 259868 003596E8 B4C880AF */  sw         $zero, %gp_rel(skyTexCacheRestoreRequired)($gp)
     /* 25986C 003596EC 4827150C */  jal        sceDmaGetChan
     /* 259870 003596F0 2CC880AF */   sw        $zero, %gp_rel(D_00667A1C)($gp)
     /* 259874 003596F4 6500053C */  lui        $a1, %hi(D_0064B600)

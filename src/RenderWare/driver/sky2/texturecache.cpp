@@ -1,6 +1,7 @@
 #include <rwcore.h>
 
 typedef void (*SkyRasterCacheUploadCallBack)(RwRaster *raster, RwBool lock);
+typedef void (*SkyCacheReleaseCallBack)(RwRaster *raster);
 
 struct SkyTextureCacheEntry
 {
@@ -23,6 +24,7 @@ struct SkyTextureCache
     RwRaster *lastUploadedRaster;
     RwUInt8 usageState[12];
     RwInt32 initialBase;
+    SkyCacheReleaseCallBack releaseRaster;
 };
 
 extern SkyTextureCache D_00601180;
@@ -155,4 +157,20 @@ RwRaster *SetRasterCachePresent(RwRaster *raster, RwBool present)
         return raster;
     }
     return NULL;
+}
+
+// The retail SDK leaves the cache frame-end hook empty (0x00369AC0).
+extern "C" void skyTexCacheEndFrame()
+{
+}
+
+extern "C" RwBool RpSkyTexCacheSetReleaseCallBack(SkyCacheReleaseCallBack callback)
+{
+    D_00601180.releaseRaster = callback;
+    return TRUE;
+}
+
+extern "C" SkyCacheReleaseCallBack RpSkyTexCacheGetReleaseCallBack()
+{
+    return D_00601180.releaseRaster;
 }
