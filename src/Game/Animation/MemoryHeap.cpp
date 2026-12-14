@@ -171,7 +171,7 @@ HeapFreeBlockDesc *CMemoryHeap::AppendFreeBlocks(HeapFreeBlockDesc *pBlock)
     return pBlock;
 }
 
-void CMemoryHeap::FillInBlockData(HeapBlockDesc *pBlock, HeapBlockDesc *pNextBlock, const size_t size)
+inline void CMemoryHeap::FillInBlockData(HeapBlockDesc *pBlock, HeapBlockDesc *pNextBlock, const size_t size)
 {
     HeapFreeBlockDesc *pNewBlock;
 
@@ -179,17 +179,29 @@ void CMemoryHeap::FillInBlockData(HeapBlockDesc *pBlock, HeapBlockDesc *pNextBlo
 
     pNewBlock = (HeapFreeBlockDesc *)GetNextHeapBlock(pBlock);
 
+    if (pNextBlock < (HeapBlockDesc *)pNewBlock)
+    {
+        printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 259);
+        __I_break(1);
+    }
+
     if ((HeapBlockDesc *)pNewBlock < pNextBlock - 1)
     {
         RegisterMalloc(pBlock);
 
-        pNewBlock->hb.blockSize = (uint8 *)pNextBlock - (uint8 *)pNewBlock - sizeof(HeapBlockDesc);
+        pNewBlock->hb.blockSize = (uint8 *)pNextBlock - (uint8 *)pNewBlock - (int32)sizeof(HeapBlockDesc);
         pNewBlock->hb.isAllocated = false;
         pNewBlock->hb.m_pPrevBlock = pBlock;
 
         pNextBlock->m_pPrevBlock = &pNewBlock->hb;
 
         pNewBlock = AppendFreeBlocks(pNewBlock);
+
+        if (pNewBlock->hb.blockSize == 0)
+        {
+            printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 276);
+            __I_break(1);
+        }
 
         if (m_pCommonSizes && pNewBlock->hb.blockSize <= MAX_COMMON_SIZE)
         {
@@ -211,6 +223,9 @@ void CMemoryHeap::FillInBlockData(HeapBlockDesc *pBlock, HeapBlockDesc *pNextBlo
     }
 }
 
+// TODO(#378): Confirm the original inline depth for the allocation path.
+#pragma push
+#pragma inline_depth(4)
 void *CMemoryHeap::Malloc(size_t size)
 {
     HeapFreeBlockDesc *pBlock;
@@ -218,12 +233,15 @@ void *CMemoryHeap::Malloc(size_t size)
     // sizes are rounded up to 16 bytes; up to 1024 bytes, a free block of the common sizes' lists (one list per
     // multiple of 16, Init's 64) is taken first, the size's own or the next larger one that has a block
     if (size & (HEAP_BLOCK_ALIGNMENT - 1))
-        size = (size & ~(HEAP_BLOCK_ALIGNMENT - 1)) + HEAP_BLOCK_ALIGNMENT;
+    {
+        size &= ~(HEAP_BLOCK_ALIGNMENT - 1);
+        size += HEAP_BLOCK_ALIGNMENT;
+    }
 
     if (m_pCommonSizes && size <= MAX_COMMON_SIZE)
     {
-        int32 index = (int32)(size >> HEAP_BLOCK_ALIGNMENT_SHIFT);
-        for (index = index - 1; index < NUM_COMMON_SIZES; index++)
+        int32 count = (int32)(size >> HEAP_BLOCK_ALIGNMENT_SHIFT);
+        for (int32 index = count - 1; index < NUM_COMMON_SIZES; index++)
         {
             HeapBlockDesc *pSmallBlock = m_pCommonSizes[index].Malloc();
             if (pSmallBlock)
@@ -236,6 +254,21 @@ void *CMemoryHeap::Malloc(size_t size)
 
     for (pBlock = m_startFreeBlock.m_pNextFreeBlock; pBlock != &m_endFreeBlock; pBlock = pBlock->m_pNextFreeBlock)
     {
+        if (pBlock->hb.isAllocated)
+        {
+            printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 341);
+            __I_break(1);
+        }
+        if ((uint8 *)pBlock < m_pHeap || &pBlock->hb > m_pHeapEnd)
+        {
+            printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 342, "Block outside of memory");
+            __I_break(1);
+        }
+        if (!GetNextHeapBlock(&pBlock->hb)->isAllocated)
+        {
+            printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 343);
+            __I_break(1);
+        }
         if (pBlock->hb.blockSize >= size)
         {
             pBlock->RemoveHeapFreeBlock();
@@ -246,6 +279,8 @@ void *CMemoryHeap::Malloc(size_t size)
 
     return NULL;
 }
+
+#pragma pop
 
 void CMemoryHeap::Free(void *pMem)
 {
