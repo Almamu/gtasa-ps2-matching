@@ -1727,29 +1727,30 @@ void CPostEffects::Fog()
     ImmediateModeRenderStatesSet();
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
 
-    float cx = RsGlobal.screenWidth * 0.5f;
-    float cy = RsGlobal.screenHeight * 0.5f;
-    float sx = RsGlobal.screenWidth / 1.5f;
-    float sy = RsGlobal.screenHeight / 1.5f;
-    float fAlpha = 11.0f;  // unused (libGTASA's DWARF declares it, its location list 11.0f from here on)
+    float cx = SCREEN_WIDTH * 0.5f;
+    float cy = SCREEN_HEIGHT * 0.5f;
+    float sx = SCREEN_WIDTH / 1.5f;
+    float sy = SCREEN_HEIGHT / 1.5f;
+    float fAlpha = 11.0f;
+    // TODO(#325) Magnitude uses the existing PS2 square-root primitive.
     float fSpeed = FindPlayerSpeed().Magnitude();
-    float fFadeSpeed;  // unused: the DWARF has it with no location (libGTASA inlines GetTimeStep at the += line)
+    float fFadeSpeed = CTimer::GetTimeStep() / 4.0f;
     float fMaxMoveRadius = 160.0f;
 
     if (fSpeed > 0.06f)
     {
-        gfFogRadius += CTimer::GetTimeStep() * 0.25f;
+        gfFogRadius += fFadeSpeed;
         if (gfFogRadius > fMaxMoveRadius)
             gfFogRadius = fMaxMoveRadius;
     }
     else
     {
-        gfFogRadius -= CTimer::GetTimeStep() * 0.25f;
+        gfFogRadius -= fFadeSpeed;
         if (gfFogRadius < 0.0f)
             gfFogRadius = 0.0f;
     }
 
-    Int32 alpha = 11;
+    Int32 alpha = fAlpha;
     Int32 r = CTimeCycle::GetFogRed(), g = CTimeCycle::GetFogGreen(), b = CTimeCycle::GetFogBlue();
     Int32 fxLoop = 10;
 
@@ -1757,9 +1758,9 @@ void CPostEffects::Fog()
     {
         float radX = cx * 0.5f + gfFogRadius;
         float radY = cy * 0.5f + gfFogRadius;
-        float n = DEGTORAD(i * 36.0f + gfFogAngle);
-        float x = cx + radX * CMaths::Cos(n);
-        float y = cy + radY * CMaths::Sin(n);
+        float offset = i * 36.0f;
+        float x = cx + radX * CMaths::Cos(PI * (gfFogAngle + offset) / 180.0f);
+        float y = cy + radY * CMaths::Sin(PI * (gfFogAngle + offset) / 180.0f);
         DrawQuad(x - sx * 0.5f, y - sy * 0.5f, sx, sy, r, g, b, alpha, pRaster);
     }
 
@@ -1767,9 +1768,9 @@ void CPostEffects::Fog()
     {
         float radX = cx * 0.7f + gfFogRadius;
         float radY = cy * 0.7f + gfFogRadius;
-        float n = DEGTORAD(-(i * 36.0f + gfFogAngle));
-        float x = cx + radX * CMaths::Cos(n);
-        float y = cy + radY * CMaths::Sin(n);
+        float offset = i * 36.0f;
+        float x = cx + radX * CMaths::Cos(PI * -(gfFogAngle + offset) / 180.0f);
+        float y = cy + radY * CMaths::Sin(PI * -(gfFogAngle + offset) / 180.0f);
         DrawQuad(x - sx * 0.5f, y - sy * 0.5f, sx, sy, r, g, b, alpha, pRaster);
     }
 

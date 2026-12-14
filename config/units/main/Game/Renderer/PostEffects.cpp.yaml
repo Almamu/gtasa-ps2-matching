@@ -7,6 +7,7 @@ matched:
 - DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
 - FilterFX_RestoreDayNightBalance__12CPostEffectsFv
 - FilterFX_StoreAndSetDayNightBalance__12CPostEffectsFv
+- Fog__12CPostEffectsFv
 - HeatHazeFXInit__12CPostEffectsFv
 - ImmediateModeFilterStuffInitialize__12CPostEffectsFv
 - ImmediateModeRenderStatesReStore__12CPostEffectsFv
@@ -32,6 +33,8 @@ matched:
 - Update__12CPostEffectsFv
 constants:
   fDayNightBalanceParamOld: 0x0066C890
+  gfFogAngle: 0x0066C888
+  gfFogRadius: 0x0066C88C
   hpS: 0x0086A750
   hpX: 0x0086A390
   hpY: 0x0086A570
