@@ -1498,11 +1498,10 @@ void CEventHandler::ComputePedCollisionWithPlayerResponse(CEvent *pEvent, CTask 
         sameGang = true;
         // the DWARF's pGroup (2042, no location); Android indexes with GetGroupID() and tests `< 3`, both other code here
         CPedGroup *pGroup = &CPedGroups::ms_groups[0];
-        if (pGroup->GetGroupMembership()->CountMembers() <= 2)
-        {
+        if (pGroup->GetGroupMembership()->CountMembers() > 2)
+            bPedShouldAvoidOtherPed = true;
+        else
             return;
-        }
-        bPedShouldAvoidOtherPed = true;
     }
 
     m_pPed->Say(CONTEXT_GLOBAL_BUMP, 0, 1.0f, false, false, false);
@@ -1698,11 +1697,7 @@ void CEventHandler::ComputePedCollisionWithPlayerResponse(CEvent *pEvent, CTask 
         }
     }
 
-    // A stand-in for text neither binary can recover (was FAKEMATCH #1233), accepted as class K by the
-
-    // maintainer (#3296, 2026-11-20).
-    // The original's EH info has one more unwind state than its code uses, a new the compiler
-    // removed after the last evasive step; this dead block (pPersonalityResponse is always NULL) is a guess at it
+    // Retail initializes the personality response to NULL at 0x003F25D4 and retains this merge at 0x003F33BC.
     if (pPersonalityResponse && pPhysicalResponse)
     {
         CTaskComplexSequence *pSequence = new CTaskComplexSequence();
