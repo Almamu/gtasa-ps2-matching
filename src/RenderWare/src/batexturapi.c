@@ -544,3 +544,60 @@ RwBool TextureDefaultMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel
 
     return TRUE;
 }
+
+static inline RwBool StringCompare(const RwChar *cpA, const RwChar *cpB)
+{
+    while (*cpA && *cpB)
+    {
+        RwChar cA = *cpA;
+        RwChar cB = *cpB;
+
+        if ((cA >= 'a') && (cA <= 'z'))
+        {
+            cA = cA - 'a' + 'A';
+        }
+
+        if ((cB >= 'a') && (cB <= 'z'))
+        {
+            cB = cB - 'a' + 'A';
+        }
+
+        if (cA != cB)
+        {
+            return FALSE;
+        }
+
+        cpA++;
+        cpB++;
+    }
+
+    if (*cpA == *cpB)
+    {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+RwTexture *RwTexDictionaryFindNamedTexture(RwTexDictionary *dict, const RwChar *name)
+{
+    RwLLLink *cur, *end;
+
+    cur = rwLinkListGetFirstLLLink(&dict->texturesInDict);
+    end = rwLinkListGetTerminator(&dict->texturesInDict);
+
+    while (cur != end)
+    {
+        RwTexture *texture = rwLLLinkGetData(cur, RwTexture, lInDictionary);
+
+        /* The SDK checks the name address before scanning it (0x00346728–0x00346738). */
+        if (texture->name && StringCompare(texture->name, name))
+        {
+            return texture;
+        }
+
+        cur = rwLLLinkGetNext(cur);
+    }
+
+    return NULL;
+}
