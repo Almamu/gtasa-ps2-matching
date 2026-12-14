@@ -42,7 +42,7 @@ nonmatching D_0065B514
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B514
-    /* 55B694 0065B514 30816500 */ .word func_00658130
+    /* 55B694 0065B514 30816500 */ .word __sinit_BulletInfo.cpp
 enddlabel D_0065B514
 
 nonmatching D_0065B518
@@ -56,14 +56,14 @@ nonmatching D_0065B51C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B51C
-    /* 55B69C 0065B51C 90816500 */ .word func_00658190
+    /* 55B69C 0065B51C 90816500 */ .word __sinit_ProjectileInfo.cpp
 enddlabel D_0065B51C
 
 nonmatching D_0065B520
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B520
-    /* 55B6A0 0065B520 B0816500 */ .word func_006581B0
+    /* 55B6A0 0065B520 B0816500 */ .word __sinit_ShotInfo.cpp
 enddlabel D_0065B520
 
 nonmatching D_0065B524
@@ -77,14 +77,14 @@ nonmatching D_0065B528
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B528
-    /* 55B6A8 0065B528 E0816500 */ .word func_006581E0
+    /* 55B6A8 0065B528 E0816500 */ .word __sinit_WeaponEffects.cpp
 enddlabel D_0065B528
 
 nonmatching D_0065B52C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B52C
-    /* 55B6AC 0065B52C 10826500 */ .word func_00658210
+    /* 55B6AC 0065B52C 10826500 */ .word __sinit_WeaponInfo.cpp
 enddlabel D_0065B52C
 
 nonmatching D_0065B530
