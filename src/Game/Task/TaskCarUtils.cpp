@@ -2131,8 +2131,7 @@ CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pV
     else
         fWideVehicleXBlendOffset = pVehicle->pHandling->fSeatOffsetDist * XBlend;
 
-    // left unset for the animations no case names (ANIM_VEH_GETOUT_WINDOW, the jump outs), as in the original, where
-    // that reads whatever is on the stack
+    // The original leaves the offset type unset for the jump-outs, rolling close, and unhandled animations.
     int iOffsetType;
     if (pAnim == NULL)
         iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_FRONT_DOOR;
@@ -2166,8 +2165,6 @@ CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pV
         case ANIM_VEH_OPEN_OUTSIDE_LOCKED_RHS:
             iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_FRONT_DOOR;
             break;
-        case ANIM_STD_CRAWLOUT_LHS:
-        case ANIM_STD_CRAWLOUT_RHS:
         case ANIM_VEH_GETOUT_FRONT_LHS:
         case ANIM_VEH_GETOUT_FRONT_RHS:
         case ANIM_VEH_GETOUT_REAR_LHS:
@@ -2178,11 +2175,17 @@ CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pV
         case ANIM_VEH_CLOSE_OUTSIDE_REAR_RHS:
         case ANIM_VEH_FALL_OUT_LHS:
         case ANIM_VEH_FALL_OUT_RHS:
+        case ANIM_STD_CRAWLOUT_LHS:
+        case ANIM_STD_CRAWLOUT_RHS:
             iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_OUT_FRONT_DOOR;
             break;
         case ANIM_VEH_JACKED_LHS:
         case ANIM_VEH_JACKED_RHS:
             iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_JACKED_LHS;
+            break;
+        case ANIM_VEH_JUMPOUT_LHS:
+        case ANIM_VEH_JUMPOUT_RHS:
+        case ANIM_VEH_CLOSE_DOOR_ROLLING:
             break;
         }
     }
@@ -2190,6 +2193,13 @@ CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pV
     switch (iOffsetType)
     {
     case CVehicleAnimGroup::ANIM_OFFSET_GET_IN_FRONT_DOOR:
+        if (m_iTargetDoor == CAR_DOOR_LF || m_iTargetDoor == CAR_DOOR_RF)
+            iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_FRONT_DOOR;
+        else if (m_iTargetDoor == CAR_DOOR_LR || m_iTargetDoor == CAR_DOOR_RR)
+            iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_REAR_DOOR;
+        else if (m_iTargetDoor == CAR_WINDSCREEN)
+            iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_WINDOW;
+        break;
     case CVehicleAnimGroup::ANIM_OFFSET_GET_OUT_FRONT_DOOR:
         if (m_iTargetDoor == CAR_DOOR_LF || m_iTargetDoor == CAR_DOOR_RF)
             iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_FRONT_DOOR;
@@ -2199,13 +2209,7 @@ CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pV
             iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_WINDOW;
         break;
     case CVehicleAnimGroup::ANIM_OFFSET_JACKED_LHS:
-        // Both arms are the same, and the original still reads m_iTargetDoor here: its door test lived until after
-        // register allocation, when the cross-jumper sent both arms into case 0/3's `iOffsetType = 0` (two `merge
-        // sunk` lines in the block log) and left the dead load. cl drops a test with no arms long before that
-        if (m_iTargetDoor == CAR_DOOR_LF || m_iTargetDoor == CAR_DOOR_RF)
-            iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_FRONT_DOOR;
-        else
-            iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_FRONT_DOOR;
+        iOffsetType = CVehicleAnimGroup::ANIM_OFFSET_GET_IN_FRONT_DOOR;
         break;
     }
 
@@ -2225,7 +2229,8 @@ CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pV
     {
     case CAR_DOOR_LF:
         vecLocalSeatPosition = pModelInfo->GetFrontSeatPosn();
-        vecLocalSeatPosition.x = -(vecLocalSeatPosition.x + fWideVehicleXBlendOffset);
+        vecLocalSeatPosition.x += fWideVehicleXBlendOffset;
+        vecLocalSeatPosition.x = -vecLocalSeatPosition.x;
         vecPositionToRunAnim = vecLocalSeatPosition - vecAnimationOffset;
         break;
     case CAR_DOOR_RF:
@@ -2236,7 +2241,8 @@ CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pV
         break;
     case CAR_DOOR_LR:
         vecLocalSeatPosition = pModelInfo->GetBackSeatPosn();
-        vecLocalSeatPosition.x = -(vecLocalSeatPosition.x + fWideVehicleXBlendOffset);
+        vecLocalSeatPosition.x += fWideVehicleXBlendOffset;
+        vecLocalSeatPosition.x = -vecLocalSeatPosition.x;
         vecPositionToRunAnim = vecLocalSeatPosition - vecAnimationOffset;
         break;
     case CAR_DOOR_RR:
@@ -2247,7 +2253,7 @@ CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pV
         break;
     case CAR_WINDSCREEN:
         vecLocalSeatPosition = pModelInfo->GetFrontSeatPosn();
-        vecPositionToRunAnim = vecAnimationOffset + vecLocalSeatPosition;
+        vecPositionToRunAnim = vecLocalSeatPosition + vecAnimationOffset;
         break;
     default:
         vecLocalSeatPosition = pModelInfo->GetFrontSeatPosn();
