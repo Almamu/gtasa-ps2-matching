@@ -249,12 +249,12 @@ int *sceMpegDispCenterOffY(sceMpeg *mpeg)
 }
 
 int _decodeOrSkipFrame(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
-int func_00894098(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
+int _decodeOrSkipField(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
 
 int _decodeOrSkip(sceMpeg *mpeg, int decodeIndex, int decodeLimit)
 {
     const int framePicture = 3;
     if (mpeg->sys->pictureStructure == framePicture)
         return _decodeOrSkipFrame(mpeg, decodeIndex, decodeLimit);
-    return func_00894098(mpeg, decodeIndex, decodeLimit);
+    return _decodeOrSkipField(mpeg, decodeIndex, decodeLimit);
 }
