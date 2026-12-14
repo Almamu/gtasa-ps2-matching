@@ -2563,11 +2563,11 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A9E8 0027A868 600C82C7 */  lwc1       $f2, %gp_rel(UnderWaterness__8CWeather)($gp)
     /* 17A9EC 0027A86C FF006230 */  andi       $v0, $v1, 0xFF
     /* 17A9F0 0027A870 FF004230 */  andi       $v0, $v0, 0xFF
-    /* 17A9F4 0027A874 0C0982A3 */  sb         $v0, %gp_rel(D_0066BAFC)($gp)
+    /* 17A9F4 0027A874 0C0982A3 */  sb         $v0, %gp_rel(m_BelowHorizonGrey__10CTimeCycle)($gp)
     /* 17A9F8 0027A878 0D0982A3 */  sb         $v0, %gp_rel(D_0066BAFD)($gp)
     /* 17A9FC 0027A87C 41080046 */  sub.s      $f1, $f1, $f0
     /* 17AA00 0027A880 0E0982A3 */  sb         $v0, %gp_rel(D_0066BAFE)($gp)
-    /* 17AA04 0027A884 0C098293 */  lbu        $v0, %gp_rel(D_0066BAFC)($gp)
+    /* 17AA04 0027A884 0C098293 */  lbu        $v0, %gp_rel(m_BelowHorizonGrey__10CTimeCycle)($gp)
     /* 17AA08 0027A888 FF004230 */  andi       $v0, $v0, 0xFF
     /* 17AA0C 0027A88C 00008244 */  mtc1       $v0, $f0
     /* 17AA10 0027A890 00000000 */  nop
@@ -2599,7 +2599,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17AA78 0027A8F8 00088344 */  mtc1       $v1, $f1
     /* 17AA7C 0027A8FC FF004230 */  andi       $v0, $v0, 0xFF
     /* 17AA80 0027A900 600C82C7 */  lwc1       $f2, %gp_rel(UnderWaterness__8CWeather)($gp)
-    /* 17AA84 0027A904 0C0982A3 */  sb         $v0, %gp_rel(D_0066BAFC)($gp)
+    /* 17AA84 0027A904 0C0982A3 */  sb         $v0, %gp_rel(m_BelowHorizonGrey__10CTimeCycle)($gp)
     /* 17AA88 0027A908 41080046 */  sub.s      $f1, $f1, $f0
     /* 17AA8C 0027A90C 00008544 */  mtc1       $a1, $f0
     /* 17AA90 0027A910 00000000 */  nop
