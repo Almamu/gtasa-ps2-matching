@@ -6,6 +6,7 @@ matched:
 - AddEntityToList__15CMissionCleanupFiUc
 - AddScriptToList__14CRunningScriptFPP14CRunningScript
 - AsLodAtomicModelInfoPtr__14CBaseModelInfoFv
+- AttemptToWarpVehicle__14CStuckCarCheckFP8CVehicleR7CVectorf
 - CheckIfCollisionHasLoadedForMissionObjects__15CMissionCleanupFv
 - CheckScriptVersion__11CTheScriptsFiPc
 - CheckStreamedScriptVersion__11CTheScriptsFP8RwStreamPc
@@ -33,7 +34,9 @@ matched:
 - MakeAbortable__15CTaskSimpleNoneFP4CPediPC6CEvent
 - ProcessCommands0To99__14CRunningScriptFi
 - ProcessPed__15CTaskSimpleNoneFP4CPed
+- Process__11CTheScriptsFv
 - Process__14CRunningScriptFv
+- Process__14CStuckCarCheckFv
 - Process__15CMissionCleanupFv
 - RemoveCarFromCheck__14CStuckCarCheckFi
 - RemoveCarFromCheck__19CUpsideDownCarCheckFi
@@ -70,3 +73,7 @@ constants:
   RemoveEntityFromList__15CMissionCleanupFiUc+0x54: 0x0064C640
   RemoveScriptTextureDictionary__11CTheScriptsFv+0x40: 0x00665268
   ShutdownThisScript__14CRunningScriptFv+0x5c: 0x0064C7D0
+shared:
+  AttemptToWarpVehicle__14CStuckCarCheckFP8CVehicleR7CVectorf+0x340: 0x006632C0
+  Process__14CStuckCarCheckFv+0x1f4: 0x00663848
+  Process__14CStuckCarCheckFv+0x618: 0x00663534
