@@ -252,7 +252,7 @@ nonmatching D_0065B58C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B58C
-    /* 55B70C 0065B58C 30946500 */ .word func_00659430
+    /* 55B70C 0065B58C 30946500 */ .word __sinit_VehicleModelInfo.cpp
 enddlabel D_0065B58C
 
 nonmatching D_0065B590
