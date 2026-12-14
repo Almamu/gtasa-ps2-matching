@@ -110,7 +110,8 @@ segments:
       - [0x6D90, rodata, data/D_00894710]
       - [0x6DA0, rodata, data/D_00894720]
       - [0x6DD0, rodata, data/D_00894750]
-      - [0x6DE4, rodata, data/D_00894764]
+      # Zero fill to the palette-order table's 0x20 boundary at 0x00894780.
+      - [0x6DE4, rodata, data/readonly_alignment_padding]
       - [0x6E00, rodata, data/D_00894780]
       - [0x6E10, rodata, data/jtbl_00894790]
       - [0x6E80, rodata, data/__sinit_OctTree.cpp]
