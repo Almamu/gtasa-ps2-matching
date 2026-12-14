@@ -378,7 +378,7 @@ static float AE_DUMMY_IDLE_MIN_FREQ = 0.85f;
 static float AE_DUMMY_IDLE_MAX_FREQ = 1.2f;
 static float AE_DUMMY_IDLE_FREQ_RANGE = AE_DUMMY_IDLE_MAX_FREQ - AE_DUMMY_IDLE_MIN_FREQ;
 static float AE_DUMMY_IDLE_MIN_VOL = -3.0f;
-static float AE_DUMMY_IDLE_MAX_VOL = 0.0f;
+static float AE_DUMMY_IDLE_MAX_VOL = -0.0f;
 static float AE_DUMMY_IDLE_VOL_RANGE = AE_DUMMY_IDLE_MAX_VOL - AE_DUMMY_IDLE_MIN_VOL;
 // unused: nothing reads these, and Android has nothing there
 // real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbc04)
@@ -426,9 +426,9 @@ static float AE_PLAYER_AC_MAX_FREQ = 1.25f;
 // real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_b6ba30)
 static float AE_PLAYER_AC_FREQ_RANGE = AE_PLAYER_AC_MAX_FREQ - AE_PLAYER_AC_BASE_FREQ;
 static float AE_PLAYER_AC_BASE_VOL = -2.0f;
-static float AE_PLAYER_AC_MAX_VOL = 0.0f;
+static float AE_PLAYER_AC_MAX_VOL = -0.0f;
 static float AE_PLAYER_AC_VOL_RANGE = AE_PLAYER_AC_MAX_VOL - AE_PLAYER_AC_BASE_VOL;
-static float AE_PLAYER_AC_GEAR_VOL_OFFSET = AE_PLAYER_AC_VOL_RANGE * 0.2f;
+static float AE_PLAYER_AC_GEAR_VOL_OFFSET = AE_PLAYER_AC_VOL_RANGE / 5.0f;
 static float AE_PLAYER_AC_SINGLE_GEAR_VOL = AE_PLAYER_AC_BASE_VOL;
 static float AE_PLAYER_AC_SINGLE_GEAR_FREQ = 1.0f;
 static float AE_PLAYER_ID_BASE_FREQ = 0.85f;
@@ -461,7 +461,7 @@ static float AE_PLAYER_OFF_MAX_VOL = -1.0f;
 static float AE_PLAYER_OFF_VOL_RANGE = AE_PLAYER_OFF_MAX_VOL - AE_PLAYER_OFF_BASE_VOL;
 static float AE_PLAYER_REV_BASE_FREQ = 1.0f;
 static float AE_PLAYER_REV_BASE_VOL = -4.0f;
-static float AE_PLAYER_REV_MAX_VOL = 0.0f;
+static float AE_PLAYER_REV_MAX_VOL = -0.0f;
 static float AE_PLAYER_REV_VOL_RANGE = AE_PLAYER_REV_MAX_VOL - AE_PLAYER_REV_BASE_VOL;
 static float AE_MAX_SLIDE_FREQ = 0.2f;
 static float AE_WHEELSPIN_MIN_FREQ = 0.2f;
