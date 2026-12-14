@@ -33,15 +33,15 @@ public:
     bool ProcessLineSegment(Int32 Pnt1, Int32 Pnt2, CActiveOccluder *pActive);
     bool NearCamera();
 
-    float GetCenterX() { return iCenterX / OCCLUDER_UNITS_PER_METRE; }
-    float GetCenterY() { return iCenterY / OCCLUDER_UNITS_PER_METRE; }
-    float GetCenterZ() { return iCenterZ / OCCLUDER_UNITS_PER_METRE; }
+    float GetCenterX() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iCenterX; }
+    float GetCenterY() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iCenterY; }
+    float GetCenterZ() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iCenterZ; }
     void SetCenterX(float Val) { iCenterX = Val * OCCLUDER_UNITS_PER_METRE; }
     void SetCenterY(float Val) { iCenterY = Val * OCCLUDER_UNITS_PER_METRE; }
     void SetCenterZ(float Val) { iCenterZ = Val * OCCLUDER_UNITS_PER_METRE; }
 
-    float GetLength() { return iLength / OCCLUDER_UNITS_PER_METRE; }
-    float GetWidth() { return iWidth / OCCLUDER_UNITS_PER_METRE; }
+    float GetLength() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iLength; }
+    float GetWidth() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iWidth; }
     float GetHeight() { return iHeight / OCCLUDER_UNITS_PER_METRE; }
     void SetLength(float Val) { iLength = Val * OCCLUDER_UNITS_PER_METRE; }
     void SetWidth(float Val) { iWidth = Val * OCCLUDER_UNITS_PER_METRE; }
