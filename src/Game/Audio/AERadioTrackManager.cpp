@@ -990,8 +990,11 @@ void CAERadioTrackManager::CheckForMissionStatsChanges()
                 LastMonth += 12;
             GameClockDaysPassed += CClock::daysInMonth[LastMonth];
         }
-        // the days first and the hours difference after them (5666F0-566760)
-        GameClockHoursPassed = GameClockDaysPassed * 24 + (CClock::GetGameClockHours() - m_nStatsLastHitGameClockHours);
+        const UInt8 CurrentHour = CClock::GetGameClockHours();
+        const Int16 LastHour = m_nStatsLastHitGameClockHours;
+        const Int32 FullDayHours = GameClockDaysPassed * CLOCK_HOURS_PER_DAY;
+        const Int32 HourDifference = CurrentHour - LastHour;
+        GameClockHoursPassed = FullDayHours + HourDifference;
         if (GameClockHoursPassed >= m_nStatsLastHitTimeOutHours)
             m_nSpecialDJBanterPending = DJ_BANTER_TYPE_NONE;
     }
