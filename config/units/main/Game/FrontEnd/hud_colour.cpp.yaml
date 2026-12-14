@@ -5,3 +5,4 @@ matched:
 - GetRGB__11CHudColoursFUcUc
 - SetRGBAValue__11CHudColoursFUcUcUcUcUc
 - __ct__11CHudColoursFv
+- __sinit_hud_colour.cpp
