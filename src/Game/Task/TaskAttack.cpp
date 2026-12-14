@@ -5756,7 +5756,7 @@ bool CTaskSimpleGangDriveBy::ProcessPed(CPed *pPed)
         {
             if (pPed->m_pMyVehicle->GetVehicleType() == VEHICLE_TYPE_CAR)
             {
-                uint8 nDoor = 0;
+                uint8 nDoor = CAR_NULL;
                 if (pPed == pPed->m_pMyVehicle->pPassengers[0])
                 {
                     nDoor = CAR_DOOR_RF;
@@ -5772,7 +5772,7 @@ bool CTaskSimpleGangDriveBy::ProcessPed(CPed *pPed)
                     nDoor = CAR_DOOR_RR;
                     m_bSeatRHS = true;
                 }
-                if (nDoor != CAR_NULL)
+                if (nDoor)
                     pPed->m_pMyVehicle->SetWindowOpenFlag(nDoor);
             }
             m_nRequiredAnimGroup = ANIM_GANG_DRIVEBY;
@@ -5833,8 +5833,11 @@ bool CTaskSimpleGangDriveBy::ProcessPed(CPed *pPed)
                 m_pAnim->SetFlag(ABA_FLAG_ISPLAYING);
                 if (m_nNextCommand > m_nLastCommand)
                     m_nLastCommand = m_nNextCommand;
+                // Retail clears the queued command before this test (0x410B5C).
                 m_nNextCommand = GCOMMAND_NONE;
-                if (m_nLastCommand == GCOMMAND_FIREBURST)
+                if (m_nNextCommand == GCOMMAND_FIREBURST && m_nBurstShots == 0)
+                    m_nBurstShots = CGeneral::GetRandomNumberInRange(2, m_pWeaponInfo->GetWeaponAmmo());
+                else if (m_nLastCommand == GCOMMAND_FIREBURST)
                     m_nBurstShots -= 1;
                 else
                     m_nBurstShots = 0;
@@ -5884,15 +5887,18 @@ bool CTaskSimpleGangDriveBy::ProcessPed(CPed *pPed)
             else if (m_nAttackTimer <= 0)
                 m_nAttackTimer = 2 * CTimer::GetTimeElapsedInMilliseconds();
             break;
-        case GCOMMAND_END_LEISURE:
-        case GCOMMAND_END_NOW:
-            m_nNextCommand = GCOMMAND_END_NOW;
-            break;
         case GCOMMAND_FIRE:
         case GCOMMAND_FIREBURST:
+            if (m_bInWeaponRange)
+                m_nNextCommand = GCOMMAND_AIM;
+            break;
         case GCOMMAND_RELOAD:
             if (m_bInWeaponRange)
                 m_nNextCommand = GCOMMAND_AIM;
+            break;
+        case GCOMMAND_END_LEISURE:
+        case GCOMMAND_END_NOW:
+            m_nNextCommand = GCOMMAND_END_NOW;
             break;
         default:
             if (m_bInWeaponRange)
