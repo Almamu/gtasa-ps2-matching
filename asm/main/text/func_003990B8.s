@@ -102,7 +102,7 @@ glabel func_003990B8
     /* 299388 00399208 2D100000 */   daddu     $v0, $zero, $zero
     /* 29938C 0039920C 98CC0C0C */  jal        RwErrorGet
     /* 299390 00399210 2D20A003 */   daddu     $a0, $sp, $zero
-    /* 299394 00399214 90EE0C0C */  jal        func_0033BA40
+    /* 299394 00399214 90EE0C0C */  jal        RwTextureStreamRead
     /* 299398 00399218 2D202002 */   daddu     $a0, $s1, $zero
     /* 29939C 0039921C 2D804000 */  daddu      $s0, $v0, $zero
     /* 2993A0 00399220 0F000016 */  bnez       $s0, .L00399260
@@ -142,7 +142,7 @@ glabel func_003990B8
     /* 299418 00399298 2D100000 */   daddu     $v0, $zero, $zero
     /* 29941C 0039929C 98CC0C0C */  jal        RwErrorGet
     /* 299420 003992A0 1000A427 */   addiu     $a0, $sp, 0x10
-    /* 299424 003992A4 90EE0C0C */  jal        func_0033BA40
+    /* 299424 003992A4 90EE0C0C */  jal        RwTextureStreamRead
     /* 299428 003992A8 2D202002 */   daddu     $a0, $s1, $zero
     /* 29942C 003992AC 2D984000 */  daddu      $s3, $v0, $zero
     /* 299430 003992B0 0F006016 */  bnez       $s3, .L003992F0
@@ -234,7 +234,7 @@ glabel func_003990B8
     /* 29955C 003993DC 2D100000 */   daddu     $v0, $zero, $zero
     /* 299560 003993E0 98CC0C0C */  jal        RwErrorGet
     /* 299564 003993E4 2000A427 */   addiu     $a0, $sp, 0x20
-    /* 299568 003993E8 90EE0C0C */  jal        func_0033BA40
+    /* 299568 003993E8 90EE0C0C */  jal        RwTextureStreamRead
     /* 29956C 003993EC 2D202002 */   daddu     $a0, $s1, $zero
     /* 299570 003993F0 2D804000 */  daddu      $s0, $v0, $zero
     /* 299574 003993F4 0E000016 */  bnez       $s0, .L00399430
@@ -295,7 +295,7 @@ glabel func_003990B8
     /* 29963C 003994BC 2D100000 */   daddu     $v0, $zero, $zero
     /* 299640 003994C0 98CC0C0C */  jal        RwErrorGet
     /* 299644 003994C4 4000A427 */   addiu     $a0, $sp, 0x40
-    /* 299648 003994C8 90EE0C0C */  jal        func_0033BA40
+    /* 299648 003994C8 90EE0C0C */  jal        RwTextureStreamRead
     /* 29964C 003994CC 2D202002 */   daddu     $a0, $s1, $zero
     /* 299650 003994D0 2D804000 */  daddu      $s0, $v0, $zero
     /* 299654 003994D4 0E000016 */  bnez       $s0, .L00399510

@@ -4,7 +4,7 @@ extern "C" RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt
 extern "C" RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
 extern "C" const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream);
 extern "C" RwUInt32 RwTextureStreamGetSize(const RwTexture *texture);
-extern "C" RwTexture *func_0033BA40(RwStream *stream);
+extern "C" RwTexture *RwTextureStreamRead(RwStream *stream);
 extern "C" RwError *func_003332A0(RwError *error);
 
 enum { rwCHUNKHEADERSIZE = 12 };
@@ -45,7 +45,7 @@ RwStream *_rpMatFXStreamReadTexture(RwStream *stream, RwTexture **texture)
 
         RwErrorGet(&err);
 
-        *texture = func_0033BA40(stream);
+        *texture = RwTextureStreamRead(stream);
 
         /* a texture that isn't found (or whose mask couldn't be read) isn't an error: the effect goes on without it */
         if (*texture == NULL)

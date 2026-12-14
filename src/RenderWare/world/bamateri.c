@@ -57,7 +57,7 @@ extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length,
 extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
                                RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwBool RwTextureDestroy(RwTexture *texture);
-extern RwTexture *func_0033BA40(RwStream *stream);
+extern RwTexture *RwTextureStreamRead(RwStream *stream);
 extern RwUInt32 RwTextureStreamGetSize(const RwTexture *texture);
 extern const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream);
 
@@ -353,7 +353,7 @@ RpMaterial *RpMaterialStreamRead(RwStream *stream)
             }
 
             if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
-                material->texture = func_0033BA40(stream);
+                material->texture = RwTextureStreamRead(stream);
             else
             {
                 RpMaterialDestroy(material);
