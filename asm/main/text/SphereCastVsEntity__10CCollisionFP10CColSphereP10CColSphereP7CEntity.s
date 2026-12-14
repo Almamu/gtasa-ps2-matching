@@ -555,7 +555,7 @@ glabel SphereCastVsEntity__10CCollisionFP10CColSphereP10CColSphereP7CEntity
     /* 2A580 0012A400 21104300 */  addu       $v0, $v0, $v1
     /* 2A584 0012A404 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 2A588 0012A408 B000A78F */  lw         $a3, 0xB0($sp)
-    /* 2A58C 0012A40C FCA2040C */  jal        func_00128BF0
+    /* 2A58C 0012A40C FCA2040C */  jal        SphereCastVersusVsPoly__10CCollisionFP10CColSphereP10CColSphereP12CColTriangleP17CColTrianglePlaneP16CompressedVector
     /* 2A590 0012A410 2D40E002 */   daddu     $t0, $s7, $zero
     /* 2A594 0012A414 FF004230 */  andi       $v0, $v0, 0xFF
     /* 2A598 0012A418 1B004010 */  beqz       $v0, .L0012A488
@@ -611,7 +611,7 @@ glabel SphereCastVsEntity__10CCollisionFP10CColSphereP10CColSphereP7CEntity
     /* 2A650 0012A4D0 C002A427 */  addiu      $a0, $sp, 0x2C0
     /* 2A654 0012A4D4 B000A78F */  lw         $a3, 0xB0($sp)
     /* 2A658 0012A4D8 E002A527 */  addiu      $a1, $sp, 0x2E0
-    /* 2A65C 0012A4DC FCA2040C */  jal        func_00128BF0
+    /* 2A65C 0012A4DC FCA2040C */  jal        SphereCastVersusVsPoly__10CCollisionFP10CColSphereP10CColSphereP12CColTriangleP17CColTrianglePlaneP16CompressedVector
     /* 2A660 0012A4E0 2D40E002 */   daddu     $t0, $s7, $zero
     /* 2A664 0012A4E4 1E004010 */  beqz       $v0, .L0012A560
     /* 2A668 0012A4E8 00000000 */   nop
@@ -692,7 +692,7 @@ glabel SphereCastVsEntity__10CCollisionFP10CColSphereP10CColSphereP7CEntity
     /* 2A768 0012A5E8 E000A28F */  lw         $v0, 0xE0($sp)
     /* 2A76C 0012A5EC 2D30C003 */  daddu      $a2, $fp, $zero
     /* 2A770 0012A5F0 21B04300 */  addu       $s6, $v0, $v1
-    /* 2A774 0012A5F4 FCA2040C */  jal        func_00128BF0
+    /* 2A774 0012A5F4 FCA2040C */  jal        SphereCastVersusVsPoly__10CCollisionFP10CColSphereP10CColSphereP12CColTriangleP17CColTrianglePlaneP16CompressedVector
     /* 2A778 0012A5F8 2D38C002 */   daddu     $a3, $s6, $zero
     /* 2A77C 0012A5FC 1C004010 */  beqz       $v0, .L0012A670
     /* 2A780 0012A600 00000000 */   nop
@@ -746,7 +746,7 @@ glabel SphereCastVsEntity__10CCollisionFP10CColSphereP10CColSphereP7CEntity
     /* 2A830 0012A6B0 2D38C002 */  daddu      $a3, $s6, $zero
     /* 2A834 0012A6B4 C002A427 */  addiu      $a0, $sp, 0x2C0
     /* 2A838 0012A6B8 E002A527 */  addiu      $a1, $sp, 0x2E0
-    /* 2A83C 0012A6BC FCA2040C */  jal        func_00128BF0
+    /* 2A83C 0012A6BC FCA2040C */  jal        SphereCastVersusVsPoly__10CCollisionFP10CColSphereP10CColSphereP12CColTriangleP17CColTrianglePlaneP16CompressedVector
     /* 2A840 0012A6C0 2D40E002 */   daddu     $t0, $s7, $zero
     /* 2A844 0012A6C4 1E004010 */  beqz       $v0, .L0012A740
     /* 2A848 0012A6C8 00000000 */   nop

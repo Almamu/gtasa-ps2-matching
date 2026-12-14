@@ -3399,105 +3399,57 @@ void CCollision::ClosestPointOnPoly(CColTriangle *pP, CVector *pVerts, CVector *
     Closest3(cpol, pClosest);
 }
 
-float ClosestSquaredDistanceBetweenFiniteLines(CVector *p1, CVector *p3, CVector *p4, CVector *u, float a)
+// Moves a point along a vector onto the plane through a point with the given normal, when the vector takes it there from
+// in front of the plane. Inlined twice into the PS2's SphereCastVersusVsPoly (128d3c and 129a40). Real name unknown
+inline bool MovePointOntoPlane(CVector &point, const CVector &onPlane, const CVector &n, const CVector &v)
 {
-    CVector v = *p4 - *p3;
-    CVector w = *p1 - *p3;
-    float b = DotProduct(*u, v);
-    float c = DotProduct(v, v);
-    float d = DotProduct(*u, w);
-    float e = DotProduct(v, w);
-    float D = a * c - b * b;
-    float sc, sN, sD = D;
-    float tc, tN, tD = D;
-
-    if (D < 0.00001f)
-    {
-        sN = 0.0f;
-        sD = 1.0f;
-        tN = e;
-        tD = c;
-    }
-    else
-    {
-        sN = b * e - c * d;
-        tN = a * e - b * d;
-        if (sN < 0.0f)
-        {
-            sN = 0.0f;
-            tN = e;
-            tD = c;
-        }
-        else if (sN > sD)
-        {
-            sN = sD;
-            tN = e + b;
-            tD = c;
-        }
-    }
-
-    if (tN < 0.0f)
-    {
-        tN = 0.0f;
-        if (-d < 0.0f)
-            sN = 0.0f;
-        else if (-d > a)
-            sN = sD;
-        else
-        {
-            sN = -d;
-            sD = a;
-        }
-    }
-    else if (tN > tD)
-    {
-        tN = tD;
-        float x = b - d;
-        if (x < 0.0f)
-            sN = 0.0f;
-        else if (x > a)
-            sN = sD;
-        else
-        {
-            sN = x;
-            sD = a;
-        }
-    }
-
-    sc = CMaths::Abs(sN) < 0.00001f ? 0.0f : sN / sD;
-    tc = CMaths::Abs(tN) < 0.00001f ? 0.0f : tN / tD;
-
-    CVector dP = w + sc * *u - tc * v;
-    return dP.MagnitudeSqr();
+    CVector d = onPlane - point;
+    float t = DotProduct(d, n);
+    if (t > 0.0f)
+        return false;
+    float s = DotProduct(v, n);
+    if (t <= s)
+        return false;
+    point += v * (t / s);
+    return true;
 }
 
+// The PS2's: the triangle is skipped when see-through, and both spheres are tested against it on VU0 before the cast.
+// The sweep's start is then moved onto the plane, and when that misses the triangle the line from its closest point
+// back along the cast is tested against the start sphere. The camera's top cast also casts the start's bottom to the
+// end's top.
+// NONMATCHING (TODO(#169)): the game inlines TestSphereTriangle here (both vcallms 0x3a0) but calls PointInPoly
+// (12910c, 129b70) and, in the inlined ClosestPointOnLine, operator*(float, const CVector &) (129240) out of line.
+// Metrowerks' auto-inliner does the opposite with this file's settings: TestSphereTriangle's asm makes it too big
+// for the default inline_max_auto_size (it goes in from 50; ProcessColModels shows the same), PointInPoly is small
+// enough (up to 10 keeps it out) and inline_depth(8) reaches the CVector product (6 stops there). With all three
+// forced the frame and the code are 1037 words to the game's 1012 (88%): GetNormal's and GetNormalOffset's
+// decompression is still the header's (the game's has no sign extension of the shorts and multiplies the offset
+// by 1/128), and the edge tests' stack slots differ
 bool CCollision::SphereCastVersusVsPoly(CColSphere *pA, CColSphere *pB, CColTriangle *pP, CColTrianglePlane *pPlane,
                                         CollisionVector *pVerts)
 {
-    CVector vel = pB->m_vecCentre - pA->m_vecCentre;
-    CVector *v = &vel;
-    float v2 = vel.MagnitudeSqr();
-    CVector V[3], n, pip, a = pA->m_vecCentre;
+    if (g_surfaceInfos.IsSeeThrough(pP->m_nSurfaceType))
+        return false;
+    if (TestSphereTriangle(*pA, pVerts, *pP, *pPlane))
+        return true;
+
+    CVector V[3], pip, n;
     float r = pA->m_fRadius;
 
     pPlane->GetNormal(n);
-    float pdtp = DotProduct(a, n) - pPlane->GetNormalOffset();
+    float pdtp = DotProduct(pA->m_vecCentre, n) - pPlane->GetNormalOffset();
     DecompressTranslationVector(V[0], pVerts[pP->m_nIndex1]);
+    CVector vel = pB->m_vecCentre - pA->m_vecCentre;
     if (CMaths::Abs(pdtp) > r)
     {
-        pip = a - n * r;
-        CVector d = V[0] - pip;
-        float t = DotProduct(d, n);
-        if (t > 0.0f)
+        pip = pA->m_vecCentre - n * r;
+        if (!MovePointOntoPlane(pip, V[0], n, vel))
             return false;
-        float s = DotProduct(n, *v);
-        if (t <= s)
-            return false;
-        pip += *v * (t / s);
     }
     else
     {
-        pip = a - n * pdtp;
+        pip = pA->m_vecCentre - n * pdtp;
     }
     DecompressTranslationVector(V[1], pVerts[pP->m_nIndex2]);
     DecompressTranslationVector(V[2], pVerts[pP->m_nIndex3]);
@@ -3505,14 +3457,25 @@ bool CCollision::SphereCastVersusVsPoly(CColSphere *pA, CColSphere *pB, CColTria
     if (PointInPoly(&pip, pP, &n, V))
         return true;
 
-    r = r * r;
-    if (ClosestSquaredDistanceBetweenFiniteLines(&a, &V[0], &V[1], v, v2) < r)
+    ClosestPointOnPoly(pP, V, &pip);
+    CColLine line(pip, pip - vel);
+    if (TestLineSphere(line, *pA))
         return true;
-    if (ClosestSquaredDistanceBetweenFiniteLines(&a, &V[2], &V[1], v, v2) < r)
+    if (TestSphereTriangle(*pB, pVerts, *pP, *pPlane))
         return true;
-    return ClosestSquaredDistanceBetweenFiniteLines(&a, &V[0], &V[2], v, v2) < r;
-}
 
+    if (!gTopSphereCastTest)
+        return false;
+
+    CVector a = pA->m_vecCentre;
+    CVector b = pB->m_vecCentre;
+    a.z -= r;
+    b.z += r;
+    CVector v = b - a;
+    if (MovePointOntoPlane(a, V[0], n, v) && PointInPoly(&a, pP, &n, V))
+        return true;
+    return false;
+}
 
 bool CCollision::SphereCastVsEntity(CColSphere *pA, CColSphere *pB, CEntity *pEntity)
 {

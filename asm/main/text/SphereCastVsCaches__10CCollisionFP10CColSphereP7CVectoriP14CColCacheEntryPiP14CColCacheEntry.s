@@ -222,7 +222,7 @@ glabel SphereCastVsCaches__10CCollisionFP10CColSphereP7CVectoriP14CColCacheEntry
     /* 2ADC4 0012AC44 2130C203 */  addu       $a2, $fp, $v0
     /* 2ADC8 0012AC48 2138E202 */  addu       $a3, $s7, $v0
     /* 2ADCC 0012AC4C 0002A527 */  addiu      $a1, $sp, 0x200
-    /* 2ADD0 0012AC50 FCA2040C */  jal        func_00128BF0
+    /* 2ADD0 0012AC50 FCA2040C */  jal        SphereCastVersusVsPoly__10CCollisionFP10CColSphereP10CColSphereP12CColTriangleP17CColTrianglePlaneP16CompressedVector
     /* 2ADD4 0012AC54 2D40C002 */   daddu     $t0, $s6, $zero
     /* 2ADD8 0012AC58 5B014010 */  beqz       $v0, .L0012B1C8
     /* 2ADDC 0012AC5C 00000000 */   nop
@@ -249,7 +249,7 @@ glabel SphereCastVsCaches__10CCollisionFP10CColSphereP7CVectoriP14CColCacheEntry
     /* 2AE2C 0012ACAC C0101400 */  sll        $v0, $s4, 3
     /* 2AE30 0012ACB0 2D40C002 */  daddu      $t0, $s6, $zero
     /* 2AE34 0012ACB4 2130C203 */  addu       $a2, $fp, $v0
-    /* 2AE38 0012ACB8 FCA2040C */  jal        func_00128BF0
+    /* 2AE38 0012ACB8 FCA2040C */  jal        SphereCastVersusVsPoly__10CCollisionFP10CColSphereP10CColSphereP12CColTriangleP17CColTrianglePlaneP16CompressedVector
     /* 2AE3C 0012ACBC 2138E202 */   addu      $a3, $s7, $v0
     /* 2AE40 0012ACC0 41014010 */  beqz       $v0, .L0012B1C8
     /* 2AE44 0012ACC4 00000000 */   nop

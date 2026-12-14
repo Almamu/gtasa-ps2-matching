@@ -543,10 +543,12 @@ Int8 CRunningScript::ProcessCommands400To499(Int32 CurrCommand)
     {
     case COMMAND_ADD_UPSIDEDOWN_CAR_CHECK:
         CollectParameters(1);
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         CTheScripts::UpsideDownCars.AddCarToCheck(ScriptParams[0]);
         return 0;
     case COMMAND_REMOVE_UPSIDEDOWN_CAR_CHECK:
         CollectParameters(1);
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         CTheScripts::UpsideDownCars.RemoveCarFromCheck(ScriptParams[0]);
         return 0;
     case COMMAND_IS_CHAR_IN_AREA_ON_FOOT_2D:
@@ -574,7 +576,9 @@ Int8 CRunningScript::ProcessCommands400To499(Int32 CurrCommand)
     case COMMAND_GIVE_WEAPON_TO_CHAR:
         CollectParameters(3);
         pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
-        WeaponSlot = pPed->GiveWeapon((eWeaponType)ScriptParams[1], ScriptParams[2], true);
+        // the weapon type read through a pointer, like the floats: a plain cast evaluates the arguments the other way
+        // round (the ammo is loaded first at 0x318CC0)
+        WeaponSlot = pPed->GiveWeapon(*(eWeaponType *)&ScriptParams[1], ScriptParams[2], true);
         if (pPed->IsPlayer())
         {
             pPed->GetPlayerData()->m_nChosenWeapon = WeaponSlot;
@@ -623,7 +627,7 @@ Int8 CRunningScript::ProcessCommands400To499(Int32 CurrCommand)
                 if (pPed->m_WeaponSlots[loop].m_eWeaponType == ScriptParams[1])
                 {
                     if (pPed->IsPlayer())
-                        pPed->GetPlayerData()->m_nChosenWeapon = loop;
+                        ((CPlayerPed *)pPed)->GetPlayerData()->m_nChosenWeapon = loop;
                     else
                         pPed->SetCurrentWeapon(loop);
                 }
@@ -652,7 +656,7 @@ Int8 CRunningScript::ProcessCommands400To499(Int32 CurrCommand)
         return 0;
     case COMMAND_GET_GAME_TIMER:
         CurrentTime = CTimer::GetTimeInMilliseconds();
-        ScriptParams[0] = CurrentTime;
+        ScriptParams[0] = *(Int32 *)&CurrentTime;
         StoreParameters(1);
         return 0;
     case COMMAND_STORE_WANTED_LEVEL:
@@ -691,10 +695,12 @@ Int8 CRunningScript::ProcessCommands400To499(Int32 CurrCommand)
         return 0;
     case COMMAND_DONT_REMOVE_CHAR:
         CollectParameters(1);
+        pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
         CTheScripts::MissionCleanUp.RemoveEntityFromList(ScriptParams[0], CLEANUP_CHAR);
         return 0;
     case COMMAND_DONT_REMOVE_OBJECT:
         CollectParameters(1);
+        pObj = CPools::GetObjectPool().GetAt(ScriptParams[0]);
         CTheScripts::MissionCleanUp.RemoveEntityFromList(ScriptParams[0], CLEANUP_OBJECT);
         return 0;
     case COMMAND_CREATE_CHAR_AS_PASSENGER:
@@ -723,6 +729,7 @@ Int8 CRunningScript::ProcessCommands400To499(Int32 CurrCommand)
             task.SetIsWarpingPedIntoCar();
             task.ProcessPed(pPed);
         }
+        TempCoors = pVehicle->GetPosition();
         CPopulation::ms_nTotalMissionPeds++;
         CWorld::Add(pPed);
         ScriptParams[0] = CPools::GetPedPool().GetIndex(pPed);
