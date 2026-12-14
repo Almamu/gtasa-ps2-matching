@@ -497,7 +497,7 @@ nonmatching D_0065B618
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B618
-    /* 55B798 0065B618 C0A16500 */ .word func_0065A1C0
+    /* 55B798 0065B618 C0A16500 */ .word __sinit_PS2WaterSetup.cpp
 enddlabel D_0065B618
 
 nonmatching D_0065B61C
