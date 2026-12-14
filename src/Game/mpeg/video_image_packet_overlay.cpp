@@ -6,6 +6,7 @@
 #define u_long unsigned long long
 typedef unsigned __int128 u_long128;
 #include "../../../deps/sdk-3.0.3/rtlibs/ee/include/eestruct.h"
+#include <eeregs.h>
 
 typedef unsigned __int128 GifQuadword;
 
@@ -112,18 +113,28 @@ struct MovieDrawEnvironment
     unsigned long long xyOffset;
 };
 
+struct MovieDoubleBuffer
+{
+    unsigned char display[0x50];
+    sceGifTag gifTag;
+    MovieDrawEnvironment draw0;
+    unsigned char nextDraw[0xF0 - sizeof(MovieDrawEnvironment)];
+    MovieDrawEnvironment draw1;
+};
+
 struct MovieDisplayWork
 {
     unsigned char displayBuffers[0x800];
     int countVblanks;
     int vblankCount;
     int imageTransferPending;
-    unsigned char playbackBuffers[0x673094 - 0x80C];
+    int displayField;
+    int pathStatus;
+    unsigned char playbackBuffers[0x673094 - 0x814];
     VideoOutputBuffer output;
     int droppedFrames;
-    unsigned char displayState[0x673110 - 0x6730AC];
-    sceGifTag gifTag;
-    MovieDrawEnvironment draw;
+    unsigned char displayState[0x6730C0 - 0x6730AC];
+    MovieDoubleBuffer buffers;
 };
 
 extern MoviePlaybackWork *D_0066CC54;
@@ -136,10 +147,7 @@ extern "C" int sceGsPutDrawEnv(sceGifTag *);
 extern "C" int sceGsSyncPath(int, int);
 extern "C" void FlushCache(int);
 
-static inline MovieDisplayWork *movieDisplay()
-{
-    return reinterpret_cast<MovieDisplayWork *>(D_0066CC54);
-}
+#define MOVIE_DISPLAY_WORK (reinterpret_cast<MovieDisplayWork *>(D_0066CC54))
 
 extern "C" void clearGsMem(int red, int green, int blue, int width, int height)
 {
@@ -148,18 +156,18 @@ extern "C" void clearGsMem(int red, int green, int blue, int width, int height)
     GifQuadword *packetBase = static_cast<GifQuadword *>(CMemoryMgr::Malloc(sizeof(GifQuadword) * 6, 0));
 
     sceDmaChan *dmaGif = sceDmaGetChan(2);
-    SCE_GIF_CLEAR_TAG(&movieDisplay()->gifTag);
-    movieDisplay()->gifTag.NLOOP = 8;
-    movieDisplay()->gifTag.EOP = 1;
-    movieDisplay()->gifTag.NREG = 1;
-    movieDisplay()->gifTag.REGS0 = 0xE;
+    SCE_GIF_CLEAR_TAG(&MOVIE_DISPLAY_WORK->buffers.gifTag);
+    MOVIE_DISPLAY_WORK->buffers.gifTag.NLOOP = 8;
+    MOVIE_DISPLAY_WORK->buffers.gifTag.EOP = 1;
+    MOVIE_DISPLAY_WORK->buffers.gifTag.NREG = 1;
+    MOVIE_DISPLAY_WORK->buffers.gifTag.REGS0 = 0xE;
 
     int heightPages = (height / 2 + 31) / 32 + (height + 31) / 32;
-    sceGsSetDefDrawEnv(&movieDisplay()->draw, 0, width, heightPages * 64, 0, 0);
-    movieDisplay()->draw.xyOffset = SCE_GS_SET_XYOFFSET_1(0, 0);
+    sceGsSetDefDrawEnv(&MOVIE_DISPLAY_WORK->buffers.draw0, 0, width, heightPages * 64, 0, 0);
+    MOVIE_DISPLAY_WORK->buffers.draw0.xyOffset = SCE_GS_SET_XYOFFSET_1(0, 0);
     FlushCache(0);
     sceGsSyncPath(0, 0);
-    sceGsPutDrawEnv(&movieDisplay()->gifTag);
+    sceGsPutDrawEnv(&MOVIE_DISPLAY_WORK->buffers.gifTag);
 
     sceGifPkInit(&packet, packetBase);
     sceGifPkReset(&packet);
@@ -187,15 +195,75 @@ extern "C" void startDisplay(int waitEven)
     {
     }
 
-    movieDisplay()->droppedFrames = 0;
-    movieDisplay()->countVblanks = 1;
-    movieDisplay()->vblankCount = 0;
+    MOVIE_DISPLAY_WORK->droppedFrames = 0;
+    MOVIE_DISPLAY_WORK->countVblanks = 1;
+    MOVIE_DISPLAY_WORK->vblankCount = 0;
 }
 
 extern "C" void endDisplay()
 {
-    movieDisplay()->countVblanks = 0;
-    movieDisplay()->droppedFrames = 0;
+    MOVIE_DISPLAY_WORK->countVblanks = 0;
+    MOVIE_DISPLAY_WORK->droppedFrames = 0;
+}
+
+extern "C" VideoOutputTag *voBufGetTag(VideoOutputBuffer *);
+extern "C" int sceGsSwapDBuff(MovieDoubleBuffer *, int);
+extern "C" void sceGsSetHalfOffset(MovieDrawEnvironment *, short, short, short);
+
+enum { VIDEO_OUTPUT_FIRST_FIELD_SENT = 1 };
+
+// 0x00899C80, name invented.
+extern "C" int onMovieVBlank(int)
+{
+    const int gifChannel = 2;
+    sceDmaChan *dmaGif = sceDmaGetChan(gifChannel);
+    const unsigned long long csr = DGET_GS_CSR();
+    MOVIE_DISPLAY_WORK->displayField = (csr >> GS_CSR_FIELD_O) & 1;
+    if (MOVIE_DISPLAY_WORK->countVblanks)
+    {
+        ++MOVIE_DISPLAY_WORK->vblankCount;
+        const int pathStatus = sceGsSyncPath(1, 0);
+        MOVIE_DISPLAY_WORK->pathStatus = pathStatus;
+        if (!MOVIE_DISPLAY_WORK->pathStatus)
+        {
+            VideoOutputTag *tag = voBufGetTag(&MOVIE_DISPLAY_WORK->output);
+            if (!tag)
+            {
+                ++MOVIE_DISPLAY_WORK->droppedFrames;
+                ExitHandler();
+                return 0;
+            }
+
+            MovieDrawEnvironment *draw;
+            if (MOVIE_DISPLAY_WORK->displayField & 1)
+                draw = reinterpret_cast<MovieDrawEnvironment *>(
+                    (reinterpret_cast<unsigned int>(&MOVIE_DISPLAY_WORK->buffers.draw1) & 0x0FFFFFFF) | 0x20000000);
+            else
+                draw = reinterpret_cast<MovieDrawEnvironment *>(
+                    (reinterpret_cast<unsigned int>(&MOVIE_DISPLAY_WORK->buffers.draw0) & 0x0FFFFFFF) | 0x20000000);
+            const short center = 2048;
+            sceGsSetHalfOffset(draw, center, center, MOVIE_DISPLAY_WORK->displayField ^ 1);
+
+            if (!MOVIE_DISPLAY_WORK->displayField && tag->status == VIDEO_OUTPUT_FULL)
+            {
+                sceGsSwapDBuff(&MOVIE_DISPLAY_WORK->buffers, 0);
+                sceGsSyncPath(0, 0);
+                sceDmaSend(dmaGif, reinterpret_cast<GifQuadword *>(tag->tags[0]));
+                tag->status = VIDEO_OUTPUT_FIRST_FIELD_SENT;
+            }
+            else if (MOVIE_DISPLAY_WORK->displayField == 1 && tag->status == VIDEO_OUTPUT_FIRST_FIELD_SENT)
+            {
+                sceGsSwapDBuff(&MOVIE_DISPLAY_WORK->buffers, 1);
+                sceGsSyncPath(0, 0);
+                sceDmaSend(dmaGif, reinterpret_cast<GifQuadword *>(tag->tags[1]));
+                tag->status = VIDEO_OUTPUT_EMPTY;
+                MOVIE_DISPLAY_WORK->imageTransferPending = true;
+            }
+        }
+    }
+
+    ExitHandler();
+    return 0;
 }
 
 extern "C" void voBufDecCount(VideoOutputBuffer *);
@@ -203,10 +271,10 @@ extern "C" void voBufDecCount(VideoOutputBuffer *);
 // 0x00899EA0, name invented.
 extern "C" int onMovieImageComplete(int)
 {
-    if (movieDisplay()->imageTransferPending)
+    if (MOVIE_DISPLAY_WORK->imageTransferPending)
     {
-        voBufDecCount(&movieDisplay()->output);
-        movieDisplay()->imageTransferPending = 0;
+        voBufDecCount(&MOVIE_DISPLAY_WORK->output);
+        MOVIE_DISPLAY_WORK->imageTransferPending = 0;
     }
     ExitHandler();
     return 0;
