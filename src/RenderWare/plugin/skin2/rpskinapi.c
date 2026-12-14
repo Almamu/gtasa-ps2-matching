@@ -324,6 +324,11 @@ RwBool _rpSkinPipelinesDestroy(void)
     return TRUE;
 }
 
+RwMatrix *_rpSkinGetAlignedMatrixCache(void)
+{
+    return D_006011C0.alignedMatrixCache;
+}
+
 void *SkinOpen(void *instance, RwInt32 offset, RwInt32 pluginSize)
 {
     if (D_006011C0.module.numInstances == 0)
@@ -366,7 +371,42 @@ extern RwBool func_00374C20(void *object, RwInt32 offset, RwInt32 size);
 extern RwBool func_00374CF0(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData);
 extern RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size);
 extern RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offset, RwInt32 size);
-extern RwInt32 func_00374D90(const void *object, RwInt32 offset, RwInt32 size);
+/* _rpSkinGeometryNativeSize retains its address-based linker name. */
+extern RwInt32 func_003753F8(const RpGeometry *geometry);
+
+RwInt32 SkinGeometrySize(const void *object, RwInt32 offset, RwInt32 bytes)
+{
+    const RpGeometry *geometry;
+    const RpSkin *skin;
+    RwInt32 size = 0;
+
+    geometry = (const RpGeometry *)object;
+    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
+
+    if (skin != NULL)
+    {
+        if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
+        {
+            RwUInt32 numVertices;
+
+            numVertices = RpGeometryGetNumVertices(geometry);
+
+            size = sizeof(RwUInt32) + skin->boneData.numUsedBones;
+            size += sizeof(RwUInt32) * numVertices;
+            size += sizeof(RwMatrixWeights) * numVertices;
+            size += sizeof(RwMatrix) * skin->boneData.numBones;
+
+            size += _rpSkinSplitDataStreamGetSize(skin);
+        }
+        else
+        {
+            size = func_003753F8(geometry);
+        }
+    }
+
+    return size;
+}
+
 extern RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack callback);
 extern RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack callback);
 
@@ -386,7 +426,7 @@ RwBool RpSkinPluginAttach(void)
     D_006011C0.geometryOffset = RpGeometryRegisterPlugin(sizeof(RpSkin *), rwID_SKINPLUGIN, SkinGeometryConstructor,
                                                              SkinGeometryDestructor, SkinGeometryCopy);
 
-    RpGeometryRegisterPluginStream(rwID_SKINPLUGIN, func_00373E30, func_00373D00, func_00374D90);
+    RpGeometryRegisterPluginStream(rwID_SKINPLUGIN, func_00373E30, func_00373D00, SkinGeometrySize);
 
     return TRUE;
 }
