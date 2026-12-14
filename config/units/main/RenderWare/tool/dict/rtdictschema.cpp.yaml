@@ -3,11 +3,16 @@ compiler: ee-gcc2.95.3-136
 flags: -O2 -finline-functions -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - RtDictAddEntry__FP6RtDictPv
+- RtDictDestroy__FP6RtDict
+- RtDictFindNamedEntry__FP6RtDictPCc
+- RtDictForAllEntries__FPC6RtDictPFPvPv_PvPv
 - RtDictSchemaAddDict__FP12RtDictSchemaP6RtDict
 - RtDictSchemaCreateDict__FP12RtDictSchema
 - RtDictSchemaDestruct__FP12RtDictSchema
+- RtDictSchemaForAllDictionaries__FP12RtDictSchemaPFP6RtDictPv_P6RtDictPv
 - RtDictSchemaGetCurrentDict__FP12RtDictSchema
 - RtDictSchemaInit__FP12RtDictSchema
 - RtDictSchemaRemoveDict__FP12RtDictSchemaP6RtDict
 - RtDictSchemaSetCurrentDict__FP12RtDictSchemaP6RtDict
+- RtDictStreamGetSize__FPC6RtDict
 - _rtDictSchemaInitDict__FP12RtDictSchemaP6RtDict

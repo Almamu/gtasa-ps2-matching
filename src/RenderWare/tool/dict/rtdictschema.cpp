@@ -55,18 +55,23 @@ struct BinaryDict
     RwUInt32 size;
 };
 
-/* Near miss for every function that walks a list with an Iterator (RtDictSchemaForAllDictionaries, RtDictDestroy's
-   inlined _rtDictDestruct, RtDictFindNamedEntry, RtDictForAllEntries, RtDictRemoveEntry, RtDictStreamGetSize): after
-   the second _rwSListGet* call the game stores iter.cur before it loads iter.end for the first test
-   (sw v0,0(sp); lw v1,4(sp); beq), while this schedules the load first and puts the store in the branch's delay slot.
-   Flags (sched, aliasing, -mcpu) and loop shapes don't change it. RtDictFindNamedEntry also loads getNameCB after the
-   list's begin/end in the game, and RtDictRemoveEntry's loop is laid out differently. TODO(#942) */
+/* A list walk's position: the list's entries from cur up to end */
 typedef struct Iterator Iterator;
 struct Iterator
 {
     void **cur;
     void **end;
 };
+
+/* Starts a walk over a list's entries. The do/while (0) is the game's own: its loop notes keep gcc's scheduler from
+   moving the load of iter.end (the first test) above the store of iter.cur, which the game does in every walk
+   (0x4fd68c: sw v0,0(sp); lw v1,4(sp); beq) */
+#define IteratorInit(iter, list)                      \
+    do                                                \
+    {                                                 \
+        (iter).end = (void **)_rwSListGetEnd(list);   \
+        (iter).cur = (void **)_rwSListGetBegin(list); \
+    } while (0)
 
 /* the memory hint for a dictionary and its lists; the schema's list of dictionaries is rwMEMHINTDUR_GLOBAL */
 #define rtDICTSLISTHINT rwMEMHINTDUR_EVENT
@@ -144,8 +149,7 @@ RwBool RtDictSchemaForAllDictionaries(RtDictSchema *schema, RtDictCallBack *call
 {
     Iterator iter;
 
-    iter.end = (void **)_rwSListGetEnd(schema->dictionaries);
-    iter.cur = (void **)_rwSListGetBegin(schema->dictionaries);
+    IteratorInit(iter, schema->dictionaries);
     while (iter.cur != iter.end)
     {
         _rwPtrDict ptrDict;
@@ -172,8 +176,7 @@ static RwBool _rtDictDestruct(RtDict *dict)
 {
     Iterator iter;
 
-    iter.end = (void **)_rwSListGetEnd(dict->entries);
-    iter.cur = (void **)_rwSListGetBegin(dict->entries);
+    IteratorInit(iter, dict->entries);
     while (iter.cur != iter.end)
     {
         _rwPtrDictEntry ptrDictEntry;
@@ -213,8 +216,7 @@ RtDictEntryType RtDictFindNamedEntry(RtDict *dict, const RwChar *name)
     {
         RtDictEntryGetNameCallBack *getNameCB = dict->schema->getNameCB;
 
-        iter.end = (void **)_rwSListGetEnd(dict->entries);
-        iter.cur = (void **)_rwSListGetBegin(dict->entries);
+        IteratorInit(iter, dict->entries);
         while (iter.cur != iter.end)
         {
             _rwPtrDictEntry ptrDictEntry;
@@ -233,8 +235,7 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
 {
     Iterator iter;
 
-    iter.end = (void **)_rwSListGetEnd(dict->entries);
-    iter.cur = (void **)_rwSListGetBegin(dict->entries);
+    IteratorInit(iter, dict->entries);
     while (iter.cur != iter.end)
     {
         _rwPtrDictEntry ptrDictEntry;
@@ -246,12 +247,15 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
     return dict;
 }
 
+/* Near miss: the game's loop isn't rotated: the entry test comes first with the increment just before it (0x4fdb48),
+   the start jumps over the increment, both share one beq (0x4fdb50), and the removal follows the loop, falling into the
+   return; this rotates the loop (test at the bottom, removal in the middle). while/for/for (;;)/break/goto shapes don't
+   give it. TODO(#942) */
 RtDict *RtDictRemoveEntry(RtDict *dict, RtDictEntryType entry)
 {
     Iterator iter;
 
-    iter.end = (void **)_rwSListGetEnd(dict->entries);
-    iter.cur = (void **)_rwSListGetBegin(dict->entries);
+    IteratorInit(iter, dict->entries);
     while (iter.cur != iter.end)
     {
         RtDictEntryType *dictEntry = (RtDictEntryType *)iter.cur;
@@ -276,8 +280,7 @@ RwUInt32 RtDictStreamGetSize(const RtDict *dict)
     RwUInt32 size = sizeof(BinaryDict) + rwCHUNKHEADERSIZE;
     Iterator iter;
 
-    iter.end = (void **)_rwSListGetEnd(dict->entries);
-    iter.cur = (void **)_rwSListGetBegin(dict->entries);
+    IteratorInit(iter, dict->entries);
     while (iter.cur != iter.end)
     {
         RtDictEntryConstType entry = *iter.cur;
