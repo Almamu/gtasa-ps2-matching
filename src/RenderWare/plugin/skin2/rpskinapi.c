@@ -66,6 +66,7 @@ enum
     rwID_SKINPLUGIN = 0x116,
     rwID_MATERIALEFFECTSPLUGIN = 0x120,
     rwID_TOONPLUGIN = 0x12E,
+    rwMEMHINTDUR_EVENT = 0x30000,
     rwMEMHINTDUR_GLOBAL = 0x40000,
     rpSKINPIPELINESKINGENERIC = 1,
     rpSKINPIPELINESKINMATFX = 2,
@@ -388,4 +389,70 @@ RwBool RpSkinPluginAttach(void)
     RpGeometryRegisterPluginStream(rwID_SKINPLUGIN, func_00373E30, func_00373D00, func_00374D90);
 
     return TRUE;
+}
+
+extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
+
+inline RpSkin *_rpSkinSplitDataCreate(RpSkin *skin, RwUInt32 boneLimit, RwUInt32 numMatrices, RwUInt32 numMeshes,
+                                    RwUInt32 numRLE)
+{
+    SkinSplitData *skinSplitData;
+    RwUInt32 size;
+    RwUInt32 meshBytes;
+    RwUInt8 *meshRLECount;
+
+    skinSplitData = &skin->skinSplitData;
+
+    _rpSkinSplitDataDestroy(skin);
+
+    /* one buffer: the matrix remap indices, then two bytes per mesh (the RLE counts) and two per RLE entry */
+    meshBytes = numMeshes * 2;
+    size = numMatrices + meshBytes + numRLE * 2;
+    skinSplitData->matrixRemapIndices = (RwUInt8 *)RwMalloc(size, rwID_SKINPLUGIN | rwMEMHINTDUR_EVENT);
+    if (skinSplitData->matrixRemapIndices == NULL)
+        return NULL;
+
+    memset(skinSplitData->matrixRemapIndices, 0, size);
+
+    meshRLECount = &skinSplitData->matrixRemapIndices[numMatrices];
+    skinSplitData->boneLimit = boneLimit;
+    skinSplitData->numMeshes = numMeshes;
+    skinSplitData->numRLE = numRLE;
+    skinSplitData->meshRLE = &meshRLECount[meshBytes];
+    skinSplitData->meshRLECount = meshRLECount;
+
+    return skin;
+}
+
+RwStream *_rpSkinSplitDataStreamRead(RwStream *stream, RpSkin *skin)
+{
+    RwInt32 streamSize, numMeshes, numRLE, boneLimit;
+    SkinSplitData *skinSplitData;
+
+    skinSplitData = &skin->skinSplitData;
+
+    if (!func_00332FE0(stream, &boneLimit, sizeof(RwInt32)))
+        return NULL;
+
+    if (!func_00332FE0(stream, &numMeshes, sizeof(RwInt32)))
+        return NULL;
+
+    if (!func_00332FE0(stream, &numRLE, sizeof(RwInt32)))
+        return NULL;
+
+    if (numMeshes > 0)
+    {
+        if (!_rpSkinSplitDataCreate(skin, boneLimit, skin->boneData.numBones, numMeshes, numRLE))
+            return NULL;
+
+        streamSize = skin->boneData.numBones + skinSplitData->numMeshes * 2 + skinSplitData->numRLE * 2;
+        if (!RwStreamRead(stream, skinSplitData->matrixRemapIndices, streamSize))
+        {
+            /* The failed read frees the embedded split-data address (0x00373478). */
+            RwFree(skinSplitData);
+            return NULL;
+        }
+    }
+
+    return stream;
 }
