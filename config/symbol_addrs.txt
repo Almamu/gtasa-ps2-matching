@@ -743,6 +743,9 @@ GetRadioStationNameKey__12CAudioEngineFScPc = 0x005810C0; // type:func
 DisplayRadioStationName__12CAudioEngineFv = 0x005810E0; // type:func
 PauseBeatTrack__12CAudioEngineFUc = 0x00581630; // type:func
 
+// TheText initializer referenced by the main constructor table at 0x0065B548.
+__sinit_text.cpp = 0x006586E0; // type:func
+
 // The CText constructor used by the static initializer for TheText at 0x006586E0.
 __ct__5CTextFv = 0x0018F000; // type:func
 
@@ -856,6 +859,10 @@ __sinit_windmodifiers.cpp = 0x00659FE0; // type:func (table 0x0065B5F4)
 Render__5CHeliFv = 0x002FD4F0; // type:func
 // The helicopter update maintains the police and news helicopter slots.
 UpdateHelis__5CHeliFv = 0x002FD820; // type:func
+
+// Main constructor table entries for the front-end menu and user display (0x0065B564 and 0x0065B594).
+__sinit_Frontend.cpp = 0x00658EE0; // type:func
+__sinit_user.cpp = 0x00659470; // type:func
 
 // The FrontEndMenuManager static initializer calls this constructor at 0x00658EE4.
 __ct__12CMenuManagerFv = 0x00233470; // type:func

@@ -133,7 +133,7 @@ nonmatching D_0065B548
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B548
-    /* 55B6C8 0065B548 E0866500 */ .word func_006586E0
+    /* 55B6C8 0065B548 E0866500 */ .word __sinit_text.cpp
 enddlabel D_0065B548
 
 nonmatching D_0065B54C
@@ -182,7 +182,7 @@ nonmatching D_0065B564
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B564
-    /* 55B6E4 0065B564 E08E6500 */ .word func_00658EE0
+    /* 55B6E4 0065B564 E08E6500 */ .word __sinit_Frontend.cpp
 enddlabel D_0065B564
 
 nonmatching D_0065B568
@@ -266,7 +266,7 @@ nonmatching D_0065B594
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B594
-    /* 55B714 0065B594 70946500 */ .word func_00659470
+    /* 55B714 0065B594 70946500 */ .word __sinit_user.cpp
 enddlabel D_0065B594
 
 nonmatching D_0065B598

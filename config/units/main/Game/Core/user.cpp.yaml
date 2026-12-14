@@ -7,3 +7,4 @@ matched:
 - ProcessAfterFrontEndShutDown__10CPlaceNameFv
 - Process__10CPlaceNameFv
 - Process__12CUserDisplayFv
+- __sinit_user.cpp
