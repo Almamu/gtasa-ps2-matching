@@ -467,13 +467,13 @@ glabel TextureDefaultMipmapRead
     /* 2456D4 00345554 06002012 */  beqz       $s1, .L00345570
     /* 2456D8 00345558 6600053C */   lui       $a1, %hi(D_00667998)
     /* 2456DC 0034555C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2456E0 00345560 BC180D0C */  jal        func_003462F0
+    /* 2456E0 00345560 BC180D0C */  jal        RwTextureSetMaskName
     /* 2456E4 00345564 2D200002 */   daddu     $a0, $s0, $zero
     /* 2456E8 00345568 05000010 */  b          .L00345580
     /* 2456EC 0034556C 2D100002 */   daddu     $v0, $s0, $zero
   .L00345570:
     /* 2456F0 00345570 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2456F4 00345574 BC180D0C */  jal        func_003462F0
+    /* 2456F4 00345574 BC180D0C */  jal        RwTextureSetMaskName
     /* 2456F8 00345578 9879A524 */   addiu     $a1, $a1, %lo(D_00667998)
     /* 2456FC 0034557C 2D100002 */  daddu      $v0, $s0, $zero
   .L00345580:
