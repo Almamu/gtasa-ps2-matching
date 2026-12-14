@@ -33,6 +33,7 @@ matched:
 - StoreClothesState__9CShoppingFv
 - StoreVehicleMods__9CShoppingFv
 - UpdateStats__9CShoppingFib
+- __sinit_shopping.cpp
 constants:
   BuyCarMod__FUi: 0x004F2A20
   Buy__9CShoppingFUii+0x104: 0x00651ED0
