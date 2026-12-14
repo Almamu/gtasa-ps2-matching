@@ -533,8 +533,31 @@ uint32 CMemoryHeap::GetDebugInfo(void *pMem)
     return pDesc->m_debugInfo;
 }
 
+extern "C" void FlushCache(int mode);
+static const int WRITEBACK_DCACHE = 0;
+
 void ScratchPadMemcpy(void *dest, void *src, size_t size)
 {
+    if ((u_native)dest & (HEAP_BLOCK_ALIGNMENT - 1))
+    {
+        printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 807);
+        __I_break(1);
+    }
+    if ((u_native)src & (HEAP_BLOCK_ALIGNMENT - 1))
+    {
+        printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 808);
+        __I_break(1);
+    }
+    if (size & (HEAP_BLOCK_ALIGNMENT - 1))
+    {
+        printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 809);
+        __I_break(1);
+    }
+    if (size == 0)
+    {
+        printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 810);
+        __I_break(1);
+    }
     memcpy(dest, src, size);
 }
 
@@ -546,7 +569,14 @@ char *CMemoryHeap::MoveHeapBlock(HeapFreeBlockDesc *pNewBlock, HeapBlockDesc *pO
     FillInBlockData(&pNewBlock->hb, GetNextHeapBlock(&pNewBlock->hb), pOldBlock->blockSize);
     m_id = id;
 
-    memcpy(GetMemPtrFromHeapBlock(&pNewBlock->hb), GetMemPtrFromHeapBlock(pOldBlock), pOldBlock->blockSize);
+    // The retail copy switches to the aligned path at 0x600 bytes (0x10E000).
+    if (pOldBlock->blockSize < 0x600)
+        memcpy(GetMemPtrFromHeapBlock(&pNewBlock->hb), GetMemPtrFromHeapBlock(pOldBlock), pOldBlock->blockSize);
+    else
+    {
+        FlushCache(WRITEBACK_DCACHE);
+        ScratchPadMemcpy(GetMemPtrFromHeapBlock(&pNewBlock->hb), GetMemPtrFromHeapBlock(pOldBlock), pOldBlock->blockSize);
+    }
 
     memMoved += pOldBlock->blockSize;
 
@@ -605,6 +635,9 @@ HeapFreeBlockDesc *CMemoryHeap::WhereShouldMemoryMove(void *pMem)
 
 #pragma pop
 
+// TODO(#378): Confirm the original inline depth for the block relocation path.
+#pragma push
+#pragma inline_depth(4)
 void *CMemoryHeap::MoveMemory(void *pMem)
 {
     HeapFreeBlockDesc *pNewBlock = WhereShouldMemoryMove(pMem);
@@ -612,6 +645,8 @@ void *CMemoryHeap::MoveMemory(void *pMem)
         return MoveHeapBlock(pNewBlock, GetHeapBlockFromMemPtr(pMem));
     return pMem;
 }
+
+#pragma pop
 
 void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
 {

@@ -251,10 +251,10 @@ glabel MoveMemory__11CMemoryHeapFPvPPvi
     /* E7A4 0010E624 0000D0AF */  sw         $s0, 0x0($fp)
     /* E7A8 0010E628 1000A226 */  addiu      $v0, $s5, 0x10
     /* E7AC 0010E62C F0FF5024 */  addiu      $s0, $v0, -0x10
-    /* E7B0 0010E630 C400838F */  lw         $v1, %gp_rel(D_0066B2B4)($gp)
+    /* E7B0 0010E630 C400838F */  lw         $v1, %gp_rel(memMoved)($gp)
     /* E7B4 0010E634 0000A28E */  lw         $v0, 0x0($s5)
     /* E7B8 0010E638 21106200 */  addu       $v0, $v1, $v0
-    /* E7BC 0010E63C C40082AF */  sw         $v0, %gp_rel(D_0066B2B4)($gp)
+    /* E7BC 0010E63C C40082AF */  sw         $v0, %gp_rel(memMoved)($gp)
     /* E7C0 0010E640 0400A292 */  lbu        $v0, 0x4($s5)
     /* E7C4 0010E644 0A004014 */  bnez       $v0, .L0010E670
     /* E7C8 0010E648 5F00043C */   lui       $a0, %hi(D_005F76D0)
