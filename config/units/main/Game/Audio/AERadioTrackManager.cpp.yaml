@@ -5,6 +5,7 @@ matched:
 - AddDJBanterIndexToHistory__20CAERadioTrackManagerFSci
 - AddIdentIndexToHistory__20CAERadioTrackManagerFSci
 - AddMusicTrackIndexToHistory__20CAERadioTrackManagerFScSc
+- CheckForMissionStatsChanges__20CAERadioTrackManagerFv
 - CheckForPause__20CAERadioTrackManagerFv
 - CheckForStationRetuneDuringPause__20CAERadioTrackManagerFv
 - CheckForStationRetune__20CAERadioTrackManagerFv
