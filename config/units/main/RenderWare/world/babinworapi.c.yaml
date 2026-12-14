@@ -8,6 +8,7 @@ matched:
 - _rpReadWorldRights
 - _rpSizeSectRights
 - _rpSizeWorldRights
+- _rpWorldChunkInfoRead
 - _rpWorldSectorChunkInfoRead
 - _rpWriteSectRights
 - _rpWriteWorldRights

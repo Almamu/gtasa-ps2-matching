@@ -1077,23 +1077,3 @@ RpClump *RpClumpStreamRead(RwStream *stream)
         return NULL;
     }
 }
-
-/* Not Android's: PC reads the three counts whatever the version, with no RwMemNative32 */
-RpClumpChunkInfo *_rpClumpChunkInfoRead(RwStream *stream, RpClumpChunkInfo *clumpChunkInfo, RwInt32 *bytesRead)
-{
-    RwUInt32 size, version;
-
-    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
-    {
-        return NULL;
-    }
-
-    if (RwStreamRead(stream, clumpChunkInfo, sizeof(RpClumpChunkInfo)) != sizeof(RpClumpChunkInfo))
-    {
-        return NULL;
-    }
-
-    *bytesRead = size + rwCHUNKHEADERSIZE;
-
-    return clumpChunkInfo;
-}

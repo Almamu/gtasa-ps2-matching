@@ -950,3 +950,22 @@ RpAtomic *ClumpAtomicAddSize(RpAtomic *atomic, void *pData)
 
     return atomic;
 }
+
+RpClumpChunkInfo *_rpClumpChunkInfoRead(RwStream *stream, RpClumpChunkInfo *clumpChunkInfo, RwInt32 *bytesRead)
+{
+    RwUInt32 size, version;
+
+    if (RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+    {
+        RwUInt32 sizeOfInfo = sizeof(*clumpChunkInfo);
+        RwUInt32 bytes = RwStreamRead(stream, clumpChunkInfo, sizeOfInfo);
+
+        if (bytes == sizeOfInfo)
+        {
+            *bytesRead = size + rwCHUNKHEADERSIZE;
+            return clumpChunkInfo;
+        }
+    }
+
+    return NULL;
+}
