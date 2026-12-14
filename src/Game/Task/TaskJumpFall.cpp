@@ -3150,35 +3150,27 @@ void CTaskSimpleJetPack::ProcessControlInput(CPlayerPed *pPlayerPed)
     CVector2D vec2DStickVector = CVector2D(pPad->GetPedWalkLeftRight(), pPad->GetPedWalkUpDown());
     float moveBlendRatio = vec2DStickVector.Magnitude() / PLAYER_STICK_PER_MOVE_BLEND;
 
-    if (CCamera::m_bUseMouse3rdPerson && !pPlayerPed->GetIsStanding())
+    if (pPlayerPed->GetWeaponLockOnTarget() || pPlayerPed->GetIsStanding() || pPad->GetTarget())
     {
-        vec2DStickVector = vec2DStickVector / PAD_STICK_RANGE;
+        if (moveBlendRatio > 0.0f)
+        {
+            float fStickAngle = CGeneral::GetRadianAngleBetweenPoints(0.0f, 0.0f, -vec2DStickVector.x, vec2DStickVector.y);
+            fStickAngle = fStickAngle - TheCamera.Orientation;
+            pPlayerPed->m_fDesiredHeading = CGeneral::LimitRadianAngle(fStickAngle);
 
-        CVector vecCamFront = TheCamera.Cams[TheCamera.ActiveCam].Front;
-        if (TheCamera.GetLookDirection() != LOOKING_FORWARD)
-            vecCamFront *= -1.0f;
-
-        pPlayerPed->m_fDesiredHeading = CMaths::ATan2(-vecCamFront.x, vecCamFront.y);
-
-        float fAngleRate = CMaths::Pow(JETPACK_ANGLE_RATE, CTimer::GetTimeStep());
-        m_fThrustAngle = fAngleRate * m_fThrustAngle + (1.0f - fAngleRate) * vec2DStickVector.y * THRUST_MAX_ANGLE;
-
-        if (vec2DStickVector.x < 0.0f)
-            m_fThrustStrafe = CMaths::Max(-1.0f, m_fThrustStrafe - JETPACK_STRAFE_RATE * CTimer::GetTimeStep());
-        else if (vec2DStickVector.x > 0.0f)
-            m_fThrustStrafe = CMaths::Min(1.0f, m_fThrustStrafe + JETPACK_STRAFE_RATE * CTimer::GetTimeStep());
-        else if (m_fThrustStrafe > 0.0f)
-            m_fThrustStrafe = CMaths::Max(0.0f, m_fThrustStrafe - JETPACK_STRAFE_DECAY_RATE * CTimer::GetTimeStep());
-        else if (m_fThrustStrafe < 0.0f)
-            m_fThrustStrafe = CMaths::Min(0.0f, m_fThrustStrafe + JETPACK_STRAFE_DECAY_RATE * CTimer::GetTimeStep());
+            m_fThrustAngle =
+                JETPACK_BLEND_RATIO_TO_STICK * ((-JETPACK_STICK_THRUST_ANGLE_FRAC * THRUST_MAX_ANGLE) * moveBlendRatio);
+        }
+        else
+            pPlayerPed->GetPlayerData()->m_moveBlendRatio = 0.0f;
     }
-    else if (!pPlayerPed->GetWeaponLockOnTarget() && !pPlayerPed->GetIsStanding() && !pPad->GetTarget())
+    else
     {
-        vec2DStickVector = vec2DStickVector / PAD_STICK_RANGE;
+        vec2DStickVector = (1.0f / PAD_STICK_RANGE) * vec2DStickVector;
 
         if (vec2DStickVector.x != 0.0f)
         {
-            pPlayerPed->m_fDesiredHeading += vec2DStickVector.x * CTimer::GetTimeStep() * JETPACK_TURN_RATE;
+            pPlayerPed->m_fDesiredHeading += JETPACK_TURN_RATE * vec2DStickVector.x * CTimer::GetTimeStep();
             if (pPlayerPed->m_fDesiredHeading > PI)
                 pPlayerPed->m_fDesiredHeading -= TWOPI;
             else if (pPlayerPed->m_fDesiredHeading < -PI)
@@ -3188,17 +3180,6 @@ void CTaskSimpleJetPack::ProcessControlInput(CPlayerPed *pPlayerPed)
         float fAngleRate = CMaths::Pow(JETPACK_ANGLE_RATE, CTimer::GetTimeStep());
         m_fThrustAngle = fAngleRate * m_fThrustAngle + (1.0f - fAngleRate) * vec2DStickVector.y * THRUST_MAX_ANGLE;
     }
-    else if (moveBlendRatio > 0.0f)
-    {
-        float fStickAngle = CGeneral::GetRadianAngleBetweenPoints(0.0f, 0.0f, -vec2DStickVector.x, vec2DStickVector.y);
-        fStickAngle = fStickAngle - TheCamera.Orientation;
-        pPlayerPed->m_fDesiredHeading = CGeneral::LimitRadianAngle(fStickAngle);
-
-        m_fThrustAngle =
-            THRUST_MAX_ANGLE * moveBlendRatio * (-JETPACK_STICK_THRUST_ANGLE_FRAC * JETPACK_BLEND_RATIO_TO_STICK);
-    }
-    else
-        pPlayerPed->GetPlayerData()->m_moveBlendRatio = 0.0f;
 
     if (pPlayerPed->GetWeaponLockOnTarget() && !pPlayerPed->GetIsStanding())
     {
@@ -3216,22 +3197,7 @@ void CTaskSimpleJetPack::ProcessControlInput(CPlayerPed *pPlayerPed)
         }
     }
 
-    if (CCamera::m_bUseMouse3rdPerson && !pPlayerPed->GetIsStanding())
-    {
-        m_nThrustStop = 0;
-        if (pPad->GetBrake())
-            m_nThrustFwd = -1;
-        else if (pPad->GetAccelerate() || vec2DStickVector.y != 0.0f)
-            m_nThrustFwd = 1;
-        else
-            m_nThrustFwd = 0;
-
-        if (m_fThrustStrafe > 0.0f)
-            m_fThrustStrafe = CMaths::Max(0.0f, m_fThrustStrafe - JETPACK_STRAFE_DECAY_RATE * CTimer::GetTimeStep());
-        else if (m_fThrustStrafe < 0.0f)
-            m_fThrustStrafe = CMaths::Min(0.0f, m_fThrustStrafe + JETPACK_STRAFE_DECAY_RATE * CTimer::GetTimeStep());
-    }
-    else if (pPad->GetLookBehindForCar())
+    if (pPad->GetLookBehindForCar())
     {
         m_nThrustStop = 1;
         m_nThrustFwd = 0;
@@ -3242,8 +3208,10 @@ void CTaskSimpleJetPack::ProcessControlInput(CPlayerPed *pPlayerPed)
         m_nThrustStop = 0;
         if (pPad->GetBrake())
             m_nThrustFwd = -1;
+        else if (pPad->GetAccelerate())
+            m_nThrustFwd = 1;
         else
-            m_nThrustFwd = pPad->GetAccelerate() != 0;
+            m_nThrustFwd = 0;
 
         if (pPad->GetLookLeft() && !pPad->GetTarget())
             m_fThrustStrafe = CMaths::Max(-1.0f, m_fThrustStrafe - JETPACK_STRAFE_RATE * CTimer::GetTimeStep());
