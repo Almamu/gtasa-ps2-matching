@@ -418,8 +418,8 @@ inline RpSkin *_rpSkinSplitDataCreate(RpSkin *skin, RwUInt32 boneLimit, RwUInt32
     skinSplitData->boneLimit = boneLimit;
     skinSplitData->numMeshes = numMeshes;
     skinSplitData->numRLE = numRLE;
-    skinSplitData->meshRLE = &meshRLECount[meshBytes];
     skinSplitData->meshRLECount = meshRLECount;
+    skinSplitData->meshRLE = &meshRLECount[meshBytes];
 
     return skin;
 }
