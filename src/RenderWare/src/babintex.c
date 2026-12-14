@@ -30,7 +30,7 @@ extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, Rw
 extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
 extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                                const void *object);
-extern RwChar *func_0033A3B8(RwChar *string, RwStream *stream);
+extern RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream);
 extern const RwPluginRegistry *_rwPluginRegistrySkipDataChunks(const RwPluginRegistry *registry, RwStream *stream);
 extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                               void *object);
@@ -249,14 +249,14 @@ RwTexture *RwTextureStreamRead(RwStream *stream)
             RwTextureSetAutoMipmapping(FALSE);
         }
 
-        if (!func_0033A3B8(textureName, stream))
+        if (!_rwStringStreamFindAndRead(textureName, stream))
         {
             RwTextureSetMipmapping(mipmapState);
             RwTextureSetAutoMipmapping(autoMipmapState);
             return NULL;
         }
 
-        if (!func_0033A3B8(textureMask, stream))
+        if (!_rwStringStreamFindAndRead(textureMask, stream))
         {
             RwTextureSetMipmapping(mipmapState);
             RwTextureSetAutoMipmapping(autoMipmapState);

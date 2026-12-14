@@ -1,6 +1,6 @@
 src: src/RenderWare/src/plcore/rwstring.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -freduce-all-givs
+flags: -O2 -freduce-all-givs -funroll-loops
 matched:
 - IsAbsolutePath
 - StrChr
@@ -8,6 +8,7 @@ matched:
 - _rwStringClose
 - _rwStringDestroy
 - _rwStringOpen
+- _rwStringStreamFindAndRead
 - _rwStringStreamGetSize
 - _rwStringStreamWrite
 constants:

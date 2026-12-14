@@ -23,7 +23,7 @@ extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwI
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
-extern RwChar *func_0033A3B8(RwChar *string, RwStream *stream);
+extern RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream);
 extern RwUInt32 _rwStringStreamGetSize(const RwChar *string);
 extern const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
 extern RwUInt32 RwChunkGroupStreamGetSize(const RwChunkGroup *grp);
@@ -118,7 +118,7 @@ RwChunkGroup *RwChunkGroupBeginStreamRead(RwStream *stream)
     if (grp)
     {
         if (func_00332FE0(stream, &version, sizeof(RwInt32)) != stream ||
-            func_0033A3B8(grp->name, stream) != grp->name)
+            _rwStringStreamFindAndRead(grp->name, stream) != grp->name)
         {
             ChunkGroupDestroy(grp);
             return NULL;
