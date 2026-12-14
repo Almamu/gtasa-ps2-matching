@@ -831,11 +831,29 @@ ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type
 // Both random road-car generation paths supply the damage severity flag.
 SetRandomDamage__11CAutomobileFb = 0x00148570; // type:func
 
-// Audio initializers in the main constructor table at 0x0065B6B0, 0x0065B6BC, 0x0065B6D8, and 0x0065B6E0.
+// Audio initializers in the main constructor table at 0x0065B6B0, 0x0065B6B4, 0x0065B6BC, 0x0065B6D8, and 0x0065B6E0.
 __sinit_AECutsceneTrackManager.cpp = 0x0065AD40; // type:func
+__sinit_AEPedAudioEntity.cpp = 0x0065AD50; // type:func
 __sinit_AERadioTrackManager.cpp = 0x0065AE40; // type:func
 __sinit_AEAmbienceTrackManager.cpp = 0x0065B420; // type:func
 __sinit_AEWeatherAudioEntity.cpp = 0x0065B480; // type:func
+
+// Pedestrian audio tuning inputs and computed ranges used by its main initializer at 0x0065AD50.
+AE_JETPACK_GAS_MAX_FREQ = 0x00668890;
+AE_JETPACK_THRUST_MAX_FREQ = 0x006688A0;
+AE_SHIRT_FLAP_BIKE_MAX_FREQ = 0x006688F0;
+AE_SHIRT_FLAP_PARACHUTE_MAX_FREQ = 0x00668900;
+AE_SHIRT_FLAP2_BIKE_MIN_FREQ = 0x0066890C;
+AE_SHIRT_FLAP2_BIKE_MAX_FREQ = 0x00668910;
+AE_SHIRT_FLAP2_PARACHUTE_MIN_FREQ = 0x00668914;
+AE_SHIRT_FLAP2_PARACHUTE_MAX_FREQ = 0x00668918;
+AE_JETPACK_GAS_VOLUME_RANGE = 0x0066C954;
+AE_JETPACK_GAS_FREQ_RANGE = 0x0066C958;
+AE_JETPACK_THRUST_VOLUME_RANGE = 0x0066C95C;
+AE_JETPACK_ROAR_VOLUME_RANGE = 0x0066C964;
+AE_JETPACK_ROAR_FREQ_RANGE = 0x0066C968;
+AE_SHIRT_FLAP2_BIKE_FREQ_RANGE = 0x0066C974;
+AE_SHIRT_FLAP2_PARACHUTE_FREQ_RANGE = 0x0066C978;
 
 // The speech-slot array initializer passes these callbacks at 0x0065AE10.
 __dt__16CAEPedSpeechSlotFv = 0x005646E0; // type:func
