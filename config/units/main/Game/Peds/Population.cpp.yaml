@@ -4,6 +4,7 @@ matched:
 - AddMember__15CLoadedCarGroupFi
 - AddPedAtAttractor__11CPopulationFiP9C2dEffect7CVectorP7CEntityi
 - AddPedInCar__11CPopulationFP8CVehiclebiibb
+- AddToPopulation__11CPopulationFffff
 - ArePedStatsCompatible__11CPopulationFii
 - ChooseCivilianCoupleOccupations__11CPopulationFRiRi
 - ChooseCivilianOccupationForVehicle__11CPopulationFbP8CVehicle
