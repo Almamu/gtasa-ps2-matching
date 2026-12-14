@@ -196,7 +196,7 @@ nonmatching D_0065B56C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B56C
-    /* 55B6EC 0065B56C 008F6500 */ .word func_00658F00
+    /* 55B6EC 0065B56C 008F6500 */ .word __sinit_Pad.cpp
 enddlabel D_0065B56C
 
 nonmatching D_0065B570

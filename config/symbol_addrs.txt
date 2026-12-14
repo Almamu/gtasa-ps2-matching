@@ -819,6 +819,7 @@ SetCameraRange__11CWaterLevelFv = 0x001861B0; // type:func
 
 // the inline ~CPad that Pad.cpp's __sinit registers for Pads
 __dt__4CPadFv = 0x0024B6B0; // type:func
+__sinit_Pad.cpp = 0x00658F00; // type:func
 // Element constructor and destructor copies used by the script arrays at 0x00658B60.
 __ct__25script_searchlight_structFv = 0x001FFBF0; // type:func
 __dt__22intro_script_rectangleFv = 0x001FFC00; // type:func
