@@ -13,6 +13,7 @@ matched:
 - Update__17CRegisteredCoronaFv
 - Update__8CCoronasFv
 - __ct__17CRegisteredCoronaFv
+- __sinit_Coronas.cpp
 constants:
   Init__8CCoronasFv+0x20: 0x005FE8C0
   ProcessLightsForEntity__7CEntityFv+0x11c: 0x005FE8D0
