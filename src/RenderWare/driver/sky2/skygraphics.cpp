@@ -117,7 +117,7 @@ static inline RwInt32 FindRasterDimensionMSB(RwUInt32 value)
     return exponent;
 }
 
-RwInt32 SkyLog2(RwUInt32 value)
+extern "C" RwInt32 _rwSkyFindMSB(RwUInt32 value)
 {
     return FindRasterDimensionMSB(value);
 }
