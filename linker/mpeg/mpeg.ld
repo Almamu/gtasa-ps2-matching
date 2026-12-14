@@ -112,7 +112,7 @@ SECTIONS
         build/asm/mpeg/text/func_00893C70.s.o(.text);
         build/asm/mpeg/text/func_00893F28.s.o(.text);
         build/asm/mpeg/text/func_00894098.s.o(.text);
-        build/asm/mpeg/text/func_00894260.s.o(.text);
+        build/asm/mpeg/text/sceMpegInit.s.o(.text);
         build/asm/mpeg/text/func_00894310.s.o(.text);
         build/asm/mpeg/text/func_00894318.s.o(.text);
         build/asm/mpeg/text/func_00894358.s.o(.text);
@@ -347,7 +347,7 @@ SECTIONS
         build/asm/mpeg/text/func_00893C70.s.o(.rodata);
         build/asm/mpeg/text/func_00893F28.s.o(.rodata);
         build/asm/mpeg/text/func_00894098.s.o(.rodata);
-        build/asm/mpeg/text/func_00894260.s.o(.rodata);
+        build/asm/mpeg/text/sceMpegInit.s.o(.rodata);
         build/asm/mpeg/text/func_00894310.s.o(.rodata);
         build/asm/mpeg/text/func_00894318.s.o(.rodata);
         build/asm/mpeg/text/func_00894358.s.o(.rodata);
@@ -660,7 +660,7 @@ SECTIONS
         build/asm/mpeg/text/func_00893C70.s.o(.data);
         build/asm/mpeg/text/func_00893F28.s.o(.data);
         build/asm/mpeg/text/func_00894098.s.o(.data);
-        build/asm/mpeg/text/func_00894260.s.o(.data);
+        build/asm/mpeg/text/sceMpegInit.s.o(.data);
         build/asm/mpeg/text/func_00894310.s.o(.data);
         build/asm/mpeg/text/func_00894318.s.o(.data);
         build/asm/mpeg/text/func_00894358.s.o(.data);
@@ -900,7 +900,7 @@ SECTIONS
         build/asm/mpeg/text/func_00893C70.s.o(.bss);
         build/asm/mpeg/text/func_00893F28.s.o(.bss);
         build/asm/mpeg/text/func_00894098.s.o(.bss);
-        build/asm/mpeg/text/func_00894260.s.o(.bss);
+        build/asm/mpeg/text/sceMpegInit.s.o(.bss);
         build/asm/mpeg/text/func_00894310.s.o(.bss);
         build/asm/mpeg/text/func_00894318.s.o(.bss);
         build/asm/mpeg/text/func_00894358.s.o(.bss);

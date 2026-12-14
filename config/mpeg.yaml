@@ -140,7 +140,7 @@ segments:
       - [0x62F0, asm, text/func_00893C70]
       - [0x65A8, asm, text/func_00893F28]
       - [0x6718, asm, text/func_00894098]
-      - [0x68E0, asm, text/func_00894260]
+      - [0x68E0, asm, text/sceMpegInit]
       - [0x6990, asm, text/func_00894310]
       - [0x6998, asm, text/func_00894318]
       - [0x69D8, asm, text/func_00894358]

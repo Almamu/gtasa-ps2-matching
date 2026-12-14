@@ -35,7 +35,7 @@ extern "C" int sceGsResetGraph(short, short, short, short);
 extern "C" void clearGsMem(int, int, int, int, int);
 extern "C" int sceGsSetDefDBuff(void *, short, short, short, short, short, short);
 extern "C" void FlushCache(int);
-extern "C" void func_00894260();
+extern "C" int sceMpegInit(void);
 extern "C" int sceSdRemoteInit();
 extern "C" int sceSdRemote(int, int, ...);
 
@@ -84,7 +84,7 @@ extern "C" void initializeMoviePlayer()
     sceGsSetDefDBuff(reinterpret_cast<unsigned char *>(D_0066CC54) + movieDrawBufferOffset,
         0, displayWidth, displayHeight / 2, 0, 0, 1);
     FlushCache(0);
-    func_00894260();
+    sceMpegInit();
     sceSdRemoteInit();
     sceSdRemote(1, 0x8000, 0);
 }

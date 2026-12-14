@@ -63,3 +63,4 @@ sceMpegDispCenterOffY = 0x008947A0; // type:func
 
 // GIF DMA completion callback.
 onMovieImageComplete = 0x00899EA0; // type:func (invented name)
+sceMpegInit = 0x00894260; // type:func
