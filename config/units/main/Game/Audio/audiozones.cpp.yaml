@@ -6,3 +6,4 @@ matched:
 - SwitchAudioZone__11CAudioZonesFPcb
 - Update__11CAudioZonesFb7CVector
 - __ct__12CAudioSphereFv
+- __sinit_audiozones.cpp

@@ -350,7 +350,7 @@ nonmatching D_0065B5C4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5C4
-    /* 55B744 0065B5C4 D09B6500 */ .word func_00659BD0
+    /* 55B744 0065B5C4 D09B6500 */ .word __sinit_skidmarks.cpp
 enddlabel D_0065B5C4
 
 nonmatching D_0065B5C8
@@ -819,14 +819,14 @@ nonmatching D_0065B6D0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6D0
-    /* 55B850 0065B6D0 D0B36500 */ .word func_0065B3D0
+    /* 55B850 0065B6D0 D0B36500 */ .word __sinit_audiozones.cpp
 enddlabel D_0065B6D0
 
 nonmatching D_0065B6D4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6D4
-    /* 55B854 0065B6D4 F0B36500 */ .word func_0065B3F0
+    /* 55B854 0065B6D4 F0B36500 */ .word __sinit_loadingscreen.cpp
 enddlabel D_0065B6D4
 
 nonmatching D_0065B6D8

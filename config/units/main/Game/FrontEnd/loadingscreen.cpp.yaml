@@ -16,6 +16,7 @@ matched:
 - Shutdown__14CLoadingScreenFb
 - StartFading__14CLoadingScreenFv
 - Update__14CLoadingScreenFv
+- __sinit_loadingscreen.cpp
 constants:
   LoadSplashes__14CLoadingScreenFv+0x4: 0x0064A560
   LoadSplashes__14CLoadingScreenFv+0x30: 0x00668DB0
