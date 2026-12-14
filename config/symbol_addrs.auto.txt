@@ -4086,6 +4086,7 @@ func_0038DBC8 = 0x0038DBC8; // type:func
 func_0038DD38 = 0x0038DD38; // type:func
 func_0038DDD8 = 0x0038DDD8; // type:func
 func_0038DE48 = 0x0038DE48; // type:func
+func_0038DE60 = 0x0038DE60; // type:func
 func_0038E5F0 = 0x0038E5F0; // type:func
 SkyMeshEntryDestroyNotify = 0x0038FD68; // type:func
 func_0038FD98 = 0x0038FD98; // type:func
