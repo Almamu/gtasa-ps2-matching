@@ -1,0 +1,4 @@
+src: src/Game/Core/StaticInitializers.cpp
+matched:
+- InitialiseGlobalObjects__Fv
+- __initialize_cpp_rts_overlay

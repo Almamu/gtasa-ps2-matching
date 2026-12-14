@@ -1013,6 +1013,8 @@ AE_GOLFCART_VOL_RANGE = 0x0066CB08;
 __ct__8CAESoundFv = 0x0056CE40; // type:func
 ReadCodeOverlay__FPCcPv = 0x003C68F0; // type:func (invented name)
 __initialize_cpp_rts_overlay = 0x005566F0; // type:func
+// The exception table passed by InitialiseGlobalObjects is empty.
+__exception_table_start__ = 0x00663180;
 
 // credits.cpp's: calls ForgetCodeOverlay, two instructions
 Stop__8CCreditsFv = 0x00322F70; // type:func
