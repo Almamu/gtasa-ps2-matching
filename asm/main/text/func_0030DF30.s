@@ -1566,7 +1566,7 @@ glabel func_0030DF30
     /* 20F750 0030F5D0 69006012 */  beqz       $s3, .L0030F778
     /* 20F754 0030F5D4 00000000 */   nop
     /* 20F758 0030F5D8 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* 20F75C 0030F5DC 2804948F */  lw         $s4, %gp_rel(D_0066B618)($gp)
+    /* 20F75C 0030F5DC 2804948F */  lw         $s4, %gp_rel(LastRandomPedId__11CTheScripts)($gp)
     /* 20F760 0030F5E0 887E060C */  jal        GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
     /* 20F764 0030F5E4 2D286002 */   daddu     $a1, $s3, $zero
     /* 20F768 0030F5E8 63008212 */  beq        $s4, $v0, .L0030F778
@@ -1659,7 +1659,7 @@ glabel func_0030DF30
     /* 20F8BC 0030F73C 2D206002 */  daddu      $a0, $s3, $zero
     /* 20F8C0 0030F740 02000524 */  addiu      $a1, $zero, 0x2
     /* 20F8C4 0030F744 6843060C */  jal        SetCharCreatedBy__4CPedFUc
-    /* 20F8C8 0030F748 280491AF */   sw        $s1, %gp_rel(D_0066B618)($gp)
+    /* 20F8C8 0030F748 280491AF */   sw        $s1, %gp_rel(LastRandomPedId__11CTheScripts)($gp)
     /* 20F8CC 0030F74C 3403828F */  lw         $v0, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
     /* 20F8D0 0030F750 01004224 */  addiu      $v0, $v0, 0x1
     /* 20F8D4 0030F754 340382AF */  sw         $v0, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
@@ -2121,7 +2121,7 @@ glabel func_0030DF30
     /* 20FF60 0030FDE0 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 20FF64 0030FDE4 0000A9FF */  sd         $t1, 0x0($sp)
     /* 20FF68 0030FDE8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 20FF6C 0030FDEC BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 20FF6C 0030FDEC BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 20FF70 0030FDF0 2D502001 */  daddu      $t2, $t1, $zero
     /* 20FF74 0030FDF4 2B100200 */  sltu       $v0, $zero, $v0
     /* 20FF78 0030FDF8 0800A2FF */  sd         $v0, 0x8($sp)
@@ -2137,7 +2137,7 @@ glabel func_0030DF30
     /* 20FFA0 0030FE20 01000324 */  addiu      $v1, $zero, 0x1
     /* 20FFA4 0030FE24 2D100000 */  daddu      $v0, $zero, $zero
     /* 20FFA8 0030FE28 11010010 */  b          .L00310270
-    /* 20FFAC 0030FE2C BC0483A3 */   sb        $v1, %gp_rel(D_0066B6AC)($gp)
+    /* 20FFAC 0030FE2C BC0483A3 */   sb        $v1, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
   .L0030FE30:
     /* 20FFB0 0030FE30 D001A527 */  addiu      $a1, $sp, 0x1D0
     /* 20FFB4 0030FE34 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
@@ -2154,7 +2154,7 @@ glabel func_0030DF30
     /* 20FFE0 0030FE60 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 20FFE4 0030FE64 0000AAFF */  sd         $t2, 0x0($sp)
     /* 20FFE8 0030FE68 2D202002 */  daddu      $a0, $s1, $zero
-    /* 20FFEC 0030FE6C BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 20FFEC 0030FE6C BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 20FFF0 0030FE70 2B100200 */  sltu       $v0, $zero, $v0
     /* 20FFF4 0030FE74 0800A2FF */  sd         $v0, 0x8($sp)
     /* 20FFF8 0030FE78 BCE0258C */  lw         $a1, %lo(D_006FE0BC)($at)
@@ -2171,7 +2171,7 @@ glabel func_0030DF30
     /* 210024 0030FEA4 01000324 */  addiu      $v1, $zero, 0x1
     /* 210028 0030FEA8 2D100000 */  daddu      $v0, $zero, $zero
     /* 21002C 0030FEAC F0000010 */  b          .L00310270
-    /* 210030 0030FEB0 BC0483A3 */   sb        $v1, %gp_rel(D_0066B6AC)($gp)
+    /* 210030 0030FEB0 BC0483A3 */   sb        $v1, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 210034 0030FEB4 00000000 */  nop
   .L0030FEB8:
     /* 210038 0030FEB8 D001A527 */  addiu      $a1, $sp, 0x1D0
@@ -2188,7 +2188,7 @@ glabel func_0030DF30
     /* 210064 0030FEE4 FFFF0B24 */  addiu      $t3, $zero, -0x1
     /* 210068 0030FEE8 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 21006C 0030FEEC 0000ABFF */  sd         $t3, 0x0($sp)
-    /* 210070 0030FEF0 BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 210070 0030FEF0 BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 210074 0030FEF4 2B100200 */  sltu       $v0, $zero, $v0
     /* 210078 0030FEF8 0800A2FF */  sd         $v0, 0x8($sp)
     /* 21007C 0030FEFC C0E0258C */  lw         $a1, %lo(D_006FE0C0)($at)
@@ -2207,7 +2207,7 @@ glabel func_0030DF30
     /* 2100B0 0030FF30 01000324 */  addiu      $v1, $zero, 0x1
     /* 2100B4 0030FF34 2D100000 */  daddu      $v0, $zero, $zero
     /* 2100B8 0030FF38 CD000010 */  b          .L00310270
-    /* 2100BC 0030FF3C BC0483A3 */   sb        $v1, %gp_rel(D_0066B6AC)($gp)
+    /* 2100BC 0030FF3C BC0483A3 */   sb        $v1, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
   .L0030FF40:
     /* 2100C0 0030FF40 D001A527 */  addiu      $a1, $sp, 0x1D0
     /* 2100C4 0030FF44 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
@@ -2223,7 +2223,7 @@ glabel func_0030DF30
     /* 2100EC 0030FF6C FFFF0B24 */  addiu      $t3, $zero, -0x1
     /* 2100F0 0030FF70 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 2100F4 0030FF74 0000ABFF */  sd         $t3, 0x0($sp)
-    /* 2100F8 0030FF78 BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 2100F8 0030FF78 BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 2100FC 0030FF7C 2B100200 */  sltu       $v0, $zero, $v0
     /* 210100 0030FF80 0800A2FF */  sd         $v0, 0x8($sp)
     /* 210104 0030FF84 C0E0258C */  lw         $a1, %lo(D_006FE0C0)($at)
@@ -2242,7 +2242,7 @@ glabel func_0030DF30
     /* 210138 0030FFB8 01000324 */  addiu      $v1, $zero, 0x1
     /* 21013C 0030FFBC 2D100000 */  daddu      $v0, $zero, $zero
     /* 210140 0030FFC0 AB000010 */  b          .L00310270
-    /* 210144 0030FFC4 BC0483A3 */   sb        $v1, %gp_rel(D_0066B6AC)($gp)
+    /* 210144 0030FFC4 BC0483A3 */   sb        $v1, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
   .L0030FFC8:
     /* 210148 0030FFC8 D001A527 */  addiu      $a1, $sp, 0x1D0
     /* 21014C 0030FFCC 80DC070C */  jal        ReadTextLabelFromScript__14CRunningScriptFPcUc
@@ -2259,7 +2259,7 @@ glabel func_0030DF30
     /* 210178 0030FFF8 C4E0228C */  lw         $v0, %lo(D_006FE0C4)($at)
     /* 21017C 0030FFFC 0000A2FF */  sd         $v0, 0x0($sp)
     /* 210180 00310000 7000013C */  lui        $at, %hi(D_006FE0C8)
-    /* 210184 00310004 BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 210184 00310004 BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 210188 00310008 2B100200 */  sltu       $v0, $zero, $v0
     /* 21018C 0031000C 0800A2FF */  sd         $v0, 0x8($sp)
     /* 210190 00310010 C8E0258C */  lw         $a1, %lo(D_006FE0C8)($at)
@@ -2280,7 +2280,7 @@ glabel func_0030DF30
     /* 2101CC 0031004C 01000324 */  addiu      $v1, $zero, 0x1
     /* 2101D0 00310050 2D100000 */  daddu      $v0, $zero, $zero
     /* 2101D4 00310054 86000010 */  b          .L00310270
-    /* 2101D8 00310058 BC0483A3 */   sb        $v1, %gp_rel(D_0066B6AC)($gp)
+    /* 2101D8 00310058 BC0483A3 */   sb        $v1, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 2101DC 0031005C 00000000 */  nop
   .L00310060:
     /* 2101E0 00310060 F4DD070C */  jal        CollectParameters__14CRunningScriptFs

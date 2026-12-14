@@ -54,7 +54,7 @@ glabel func_00313480
     /* 2136A0 00313520 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 2136A4 00313524 02000524 */   addiu     $a1, $zero, 0x2
     /* 2136A8 00313528 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 2136AC 0031352C BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 2136AC 0031352C BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 2136B0 00313530 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 2136B4 00313534 2D202002 */  daddu      $a0, $s1, $zero
     /* 2136B8 00313538 2D384002 */  daddu      $a3, $s2, $zero
@@ -65,7 +65,7 @@ glabel func_00313480
     /* 2136CC 0031354C 01000324 */  addiu      $v1, $zero, 0x1
     /* 2136D0 00313550 2D100000 */  daddu      $v0, $zero, $zero
     /* 2136D4 00313554 7E080010 */  b          .L00315750
-    /* 2136D8 00313558 BC0483A3 */   sb        $v1, %gp_rel(D_0066B6AC)($gp)
+    /* 2136D8 00313558 BC0483A3 */   sb        $v1, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 2136DC 0031355C 00000000 */  nop
   jlabel .L00313560
     /* 2136E0 00313560 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -2393,7 +2393,7 @@ glabel func_00313480
     /* 215840 003156C0 2D300000 */  daddu      $a2, $zero, $zero
     /* 215844 003156C4 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 215848 003156C8 2D380000 */   daddu     $a3, $zero, $zero
-    /* 21584C 003156CC BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 21584C 003156CC BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 215850 003156D0 09004010 */  beqz       $v0, .L003156F8
     /* 215854 003156D4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 215858 003156D8 2D202002 */  daddu      $a0, $s1, $zero
@@ -2406,7 +2406,7 @@ glabel func_00313480
     /* 215874 003156F4 2D580000 */   daddu     $t3, $zero, $zero
   .L003156F8:
     /* 215878 003156F8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 21587C 003156FC BC0482A3 */  sb         $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 21587C 003156FC BC0482A3 */  sb         $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 215880 00315700 13000010 */  b          .L00315750
     /* 215884 00315704 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00315708
