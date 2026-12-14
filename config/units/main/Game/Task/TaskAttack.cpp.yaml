@@ -161,6 +161,7 @@ matched:
 - PlayerTarget__22CTaskSimpleGangDriveByFP4CPed
 - ProcessPed__16CTaskSimpleBeHitFP4CPed
 - ProcessPed__16CTaskSimpleFightFP4CPed
+- ProcessPed__17CTaskSimpleUseGunFP4CPed
 - ProcessPed__18CTaskSimpleChokingFP4CPed
 - ProcessPed__21CTaskSimpleGunControlFP4CPed
 - ProcessPed__22CTaskSimpleGangDriveByFP4CPed
@@ -282,6 +283,7 @@ constants:
   MakeAbortable__26CTaskSimpleFightingControlFP4CPediPC6CEvent+0x188: 0x00663698
   MakeAbortable__27CTaskComplexDestroyCarMeleeFP4CPediPC6CEvent+0xe4: 0x006636F0
   ProcessPed__16CTaskSimpleFightFP4CPed+0x3f8: 0x00667F00
+  ProcessPed__17CTaskSimpleUseGunFP4CPed+0xf48: 0x00663644
   ProcessPed__21CTaskSimpleGunControlFP4CPed+0x36c: 0x006510F0
   ProcessPed__22CTaskSimpleGangDriveByFP4CPed+0x8d8: 0x00651110
   ProcessPed__22CTaskSimpleStealthKillFP4CPed+0x118: 0x00663600
@@ -303,6 +305,10 @@ shared:
   ControlSubTask__27CTaskComplexDestroyCarMeleeFP4CPed+0x134: 0x00663360
   ControlSubTask__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP4CPed+0x3a8: 0x006635FC
   LookForTarget__22CTaskSimpleGangDriveByFP4CPed+0x330: 0x00663438
+  ProcessPed__17CTaskSimpleUseGunFP4CPed+0x67c: 0x00663540
+  ProcessPed__17CTaskSimpleUseGunFP4CPed+0xf44: 0x00663640
+  ProcessPed__17CTaskSimpleUseGunFP4CPed+0xf60: 0x00663648
+  ProcessPed__17CTaskSimpleUseGunFP4CPed+0xfe0: 0x00663528
 copies:
   CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xd0: 0x006636A8
@@ -320,6 +326,9 @@ copies:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xdc: 0x00663430
     PlayerTarget__22CTaskSimpleGangDriveByFP4CPed:0x140: 0x00663434
     PlayerTarget__22CTaskSimpleGangDriveByFP4CPed:0x164: 0x00663434
+  ProcessPed__17CTaskSimpleUseGunFP4CPed:
+    CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xdc: 0x00663638
+    ProcessPed__17CTaskSimpleUseGunFP4CPed:0xf10: 0x0066363C
 borrows:
   AimGun__22CTaskSimpleGangDriveByFP4CPed:
     AimGun__22CTaskSimpleGangDriveByFP4CPed+0x4cc: 0x00663498
@@ -342,5 +351,7 @@ borrows:
   LookForTarget__22CTaskSimpleGangDriveByFP4CPed:
     LookForTarget__22CTaskSimpleGangDriveByFP4CPed:0x1b8: 0x00663440
     LookForTarget__22CTaskSimpleGangDriveByFP4CPed:0x34c: 0x00663440
+  ProcessPed__17CTaskSimpleUseGunFP4CPed:
+    CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xd0: 0x0066361C
   UpdateChoke__18CTaskSimpleChokingFP4CPedP4CPedUc:
     BeHitWhileBlocking__16CTaskSimpleFightFP4CPedP4CPedScSc+0xac: 0x00663848
