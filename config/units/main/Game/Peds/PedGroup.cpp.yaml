@@ -129,6 +129,7 @@ matched:
 - __dt__32CEventPlayerCommandToGroupAttackFv
 - __dt__40CTaskSimpleWaitUntilLeaderAreaCodesMatchFv
 - __dt__9CPedGroupFv
+- __sinit_PedGroup.cpp
 constants:
   '@STRING@__ct__15CTaskSimpleChatFi': 0x006514C8
   ComputeDoDealResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed+0x1d0: 0x00625B90
