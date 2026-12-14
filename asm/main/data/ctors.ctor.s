@@ -329,7 +329,7 @@ nonmatching D_0065B5B8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5B8
-    /* 55B738 0065B5B8 409A6500 */ .word func_00659A40
+    /* 55B738 0065B5B8 409A6500 */ .word __sinit_train.cpp
 enddlabel D_0065B5B8
 
 nonmatching D_0065B5BC
@@ -476,7 +476,7 @@ nonmatching D_0065B60C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B60C
-    /* 55B78C 0065B60C 10A16500 */ .word func_0065A110
+    /* 55B78C 0065B60C 10A16500 */ .word __sinit_WaterCreatures.cpp
 enddlabel D_0065B60C
 
 nonmatching D_0065B610
@@ -525,7 +525,7 @@ nonmatching D_0065B628
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B628
-    /* 55B7A8 0065B628 E0A26500 */ .word func_0065A2E0
+    /* 55B7A8 0065B628 E0A26500 */ .word __sinit_QuadBike.cpp
 enddlabel D_0065B628
 
 nonmatching D_0065B62C

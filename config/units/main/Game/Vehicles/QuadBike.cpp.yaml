@@ -14,6 +14,7 @@ matched:
 - SetupSuspensionLines__9CQuadBikeFv
 - __ct__9CQuadBikeFiUc
 - __dt__9CQuadBikeFv
+- __sinit_QuadBike.cpp
 constants:
   QUAD_INAIR_ROTF: 0x00667EB4
   QUAD_INAIR_ROTLIM: 0x00667EB8
