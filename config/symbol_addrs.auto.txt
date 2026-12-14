@@ -8,6 +8,7 @@ InternalRealloc__10CMemoryMgrFPvUi = 0x00100320; // type:func
 Malloc__10CMemoryMgrFUiUi = 0x001005E0; // type:func
 Free__10CMemoryMgrFPv = 0x00100780; // type:func
 Realloc__10CMemoryMgrFPvUiUi = 0x00100850; // type:func
+Calloc__10CMemoryMgrFUiUiUi = 0x00100B10; // type:func
 InitScratchPad__10CMemoryMgrFv = 0x00100CC0; // type:func
 MallocFromScratchPad__10CMemoryMgrFUi = 0x00100CE0; // type:func
 LockScratchPad__10CMemoryMgrFv = 0x00100D20; // type:func
