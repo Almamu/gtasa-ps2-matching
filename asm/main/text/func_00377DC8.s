@@ -28,7 +28,7 @@ glabel func_00377DC8
     /* 277F84 00377E04 3000A2AF */   sw        $v0, 0x30($sp)
     /* 277F88 00377E08 D1004010 */  beqz       $v0, .L00378150
     /* 277F8C 00377E0C 2D100000 */   daddu     $v0, $zero, $zero
-    /* 277F90 00377E10 02EE0C0C */  jal        func_0033B808
+    /* 277F90 00377E10 02EE0C0C */  jal        _rwFrameListStreamGetSize
     /* 277F94 00377E14 2D20A003 */   daddu     $a0, $sp, $zero
     /* 277F98 00377E18 3000A38F */  lw         $v1, 0x30($sp)
     /* 277F9C 00377E1C 2D20A003 */  daddu      $a0, $sp, $zero
