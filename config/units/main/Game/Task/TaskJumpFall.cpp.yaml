@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - ApplyRollAndPitch__16CTaskSimpleInAirFP4CPed
 - ApplyRollAndPitch__18CTaskSimpleJetPackFP4CPed
+- CalcFall__23CTaskComplexFallToDeathFP4CPedRiRb
 - Clone__15CTaskSimpleFallCFv
 - Clone__15CTaskSimpleJumpCFv
 - Clone__15CTaskSimpleLandCFv
@@ -82,6 +83,7 @@ matched:
 - ProcessPed__15CTaskSimpleLandFP4CPed
 - ProcessPed__16CTaskSimpleGetUpFP4CPed
 - ProcessPed__18CTaskSimpleJetPackFP4CPed
+- ProcessThrust__18CTaskSimpleJetPackFP4CPed
 - RenderJetPack__18CTaskSimpleJetPackFP4CPed
 - RightFootLanded__15CTaskSimpleLandFv
 - ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb
@@ -125,6 +127,7 @@ matched:
 - __dt__30CTaskComplexGetUpAndStandStillFv
 - __sinit_TaskJumpFall.cpp
 constants:
+  CalcFall__23CTaskComplexFallToDeathFP4CPedRiRb+0x60: 0x00626320
   ControlSubTask__23CTaskComplexFallToDeathFP4CPed+0x10c: 0x00663868
   CreateColModel__16CTaskSimpleClimbFv+0x38: 0x00663548
   CreateColModel__16CTaskSimpleClimbFv+0x40: 0x006634C8
@@ -160,6 +163,7 @@ constants:
   MAX_PLAYER_DOWNTIME: 0x006681D8
   ProcessFall__15CTaskSimpleFallFP4CPed+0x17c: 0x006635EC
   ProcessPed__15CTaskSimpleLandFP4CPed+0x5c: 0x00626308
+  ProcessThrust__18CTaskSimpleJetPackFP4CPed+0x48: 0x00663A50
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x14c: 0x00668254
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x180: 0x00626350
   RenderJetPack__18CTaskSimpleJetPackFP4CPed+0x19c: 0x00668258
@@ -173,6 +177,7 @@ constants:
   aTempPedColPts: 0x00857570
 shared:
   ApplyRollAndPitch__18CTaskSimpleJetPackFP4CPed+0x50: 0x006632C0
+  CalcFall__23CTaskComplexFallToDeathFP4CPedRiRb+0x23c: 0x00663758
   ControlSubTask__24CTaskComplexInAirAndLandFP4CPed+0x8c: 0x00663320
   CreateColModel__16CTaskSimpleClimbFv+0x70: 0x0066354C
   CreateColModel__16CTaskSimpleClimbFv+0x1d4: 0x00663508
@@ -181,7 +186,6 @@ shared:
   CreateColModel__16CTaskSimpleClimbFv+0x574: 0x00663318
   CreateColModel__16CTaskSimpleClimbFv+0x5a8: 0x00663574
   CreateColModel__16CTaskSimpleClimbFv+0x638: 0x00663764
-  CreateColModel__16CTaskSimpleClimbFv+0x6a0: 0x00663304
   CreateColModel__16CTaskSimpleClimbFv+0x6d4: 0x0066352C
   CreateColModel__16CTaskSimpleClimbFv+0x6dc: 0x00663580
   CreateColModel__16CTaskSimpleClimbFv+0x738: 0x006633F0
@@ -215,6 +219,7 @@ copies:
     GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x230: 0x006635AC
 borrows:
   CreateColModel__16CTaskSimpleClimbFv:
+    CalcFall__23CTaskComplexFallToDeathFP4CPedRiRb+0x23c: 0x00663304
     CreateColModel__16CTaskSimpleClimbFv+0x48: 0x00663500
     CreateColModel__16CTaskSimpleClimbFv+0x638: 0x006634FC
   ProcessPed__18CTaskSimpleJetPackFP4CPed:

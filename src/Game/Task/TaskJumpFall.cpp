@@ -1,3 +1,6 @@
+// TODO(#1268): Confirm the original unit setting for the inlined vector constructors.
+#pragma inline_depth(4)
+
 // Every function matches. CTaskSimpleClimb::ScanToGrabSectorList has no gotos: the line table's column-7 branches
 // (3278, 3288, 3289, 3294, 3299) are `&&`s starting the continuation lines of one `if` (3277-3300) whose else (at
 // seven tabs) holds the 3363 switch; SimplifyCFG turns its `!=` chains into switches and folds them into the else's
@@ -1542,10 +1545,7 @@ bool CTaskComplexFallToDeath::CalcFall(CPed *pPed, int &iFallDir, bool &bOverRai
                 testpt4 += vFallNudgeVec * FALL_TO_DEATH_PAST_EDGE_DIST;
                 bool bClearAtShinHeight =
                     CWorld::GetIsLineOfSightClear(testpt3, testpt4, true, true, false, true, false, false, false);
-                if (bClearAtShinHeight)
-                    bOverRailing = false;
-                else
-                    bOverRailing = true;
+                bOverRailing = !bClearAtShinHeight;
                 return true;
             }
         }
@@ -3306,7 +3306,7 @@ void CTaskSimpleJetPack::ProcessThrust(CPed *pPed)
             // brake against the motion. The minus is on the speed: line 3987's columns leave no room for it
             // (m_fMass at column 46 is `pPed->ApplyMoveForce(vecDirn*fForce*pPed->m_fMass` at three tabs). PC's
             // multiplies -1 by it
-            CVector vecDirn = -1.0f * pPed->m_vecMoveSpeed / CMaths::Sqrt(fSpeed);
+            CVector vecDirn = -1.0f * pPed->GetMoveSpeed() / CMaths::Sqrt(fSpeed);
             pPed->ApplyMoveForce(vecDirn * fForce * pPed->m_fMass);
         }
     }
@@ -3328,10 +3328,10 @@ void CTaskSimpleJetPack::ProcessThrust(CPed *pPed)
 
             float fThrustLimit = 1.0f;
             if (pPed->GetPosition().z > TheCamera.CalculateGroundHeight(2) + JETPACK_HEIGHT_LIMIT_ABOVE_GROUND)
-                fThrustLimit = CMaths::Max(0.0f, (pPed->GetPosition().z - (TheCamera.CalculateGroundHeight(2) +
-                                                                           JETPACK_HEIGHT_LIMIT_ABOVE_GROUND)) /
-                                                         -JETPACK_HEIGHT_LIMIT_FADE +
-                                                     1.0f);
+                fThrustLimit = CMaths::Max(
+                    0.0f, 1.0f - (pPed->GetPosition().z - (TheCamera.CalculateGroundHeight(2) +
+                                                          JETPACK_HEIGHT_LIMIT_ABOVE_GROUND)) /
+                                     JETPACK_HEIGHT_LIMIT_FADE);
 
             pPed->ApplyMoveForce(vecForce * PHYSICAL_GRAVITY * fThrustLimit * THRUST_FULL * pPed->m_fMass *
                                  CTimer::GetTimeStep());
@@ -3349,7 +3349,7 @@ void CTaskSimpleJetPack::ProcessThrust(CPed *pPed)
     if (pPed->GetIsStanding() || pPed->GetWasStanding())
         fChange = 0.0f;
 
-    m_fLegSwingFwdSpeed -= LEG_SWING_DELTA_V_MULT * fChange;
+    m_fLegSwingFwdSpeed -= fChange * LEG_SWING_DELTA_V_MULT;
     m_fLegSwingFwdSpeed -= CMaths::Sin(m_fLegSwingFwd) * LEG_SWING_GRAVITY_MULT * CTimer::GetTimeStep();
     m_fLegSwingFwdSpeed *= fDampMult;
 
@@ -3363,7 +3363,7 @@ void CTaskSimpleJetPack::ProcessThrust(CPed *pPed)
     if (pPed->GetIsStanding() || pPed->GetWasStanding())
         fChange = 0.0f;
 
-    m_fLegSwingSideSpeed -= LEG_SWING_DELTA_V_MULT * fChange;
+    m_fLegSwingSideSpeed -= fChange * LEG_SWING_DELTA_V_MULT;
     m_fLegSwingSideSpeed -= CMaths::Sin(m_fLegSwingSide) * LEG_SWING_GRAVITY_MULT * CTimer::GetTimeStep();
     m_fLegSwingSideSpeed *= fDampMult;
 
@@ -3380,11 +3380,8 @@ void CTaskSimpleJetPack::ProcessThrust(CPed *pPed)
 
     m_vecOldSpeed = pPed->GetMoveSpeed();
 
-    if (!m_bIsFinished)
-    {
-        pPed->m_PedAudioEntity.TurnOnJetPack();
-        pPed->m_PedAudioEntity.UpdateJetPack(m_nThrustFwd, m_fThrustAngle);
-    }
+    pPed->m_PedAudioEntity.TurnOnJetPack();
+    pPed->m_PedAudioEntity.UpdateJetPack(m_nThrustFwd, m_fThrustAngle);
 }
 
 void CTaskSimpleJetPack::ApplyRollAndPitch(CPed *pPed)

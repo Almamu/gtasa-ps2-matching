@@ -306,7 +306,7 @@ glabel ProcessControlInput__18CTaskSimpleJetPackFP10CPlayerPed
     /* 3CC0E4 004CBF64 A800A4C7 */  lwc1       $f4, 0xA8($sp)
     /* 3CC0E8 004CBF68 8C0028C6 */  lwc1       $f8, 0x8C($s1)
     /* 3CC0EC 004CBF6C 608887C7 */  lwc1       $f7, %gp_rel(D_00663A50)($gp)
-    /* 3CC0F0 004CBF70 38D081C7 */  lwc1       $f1, %gp_rel(D_00668228)($gp)
+    /* 3CC0F0 004CBF70 38D081C7 */  lwc1       $f1, %gp_rel(THRUST_FULL__18CTaskSimpleJetPack)($gp)
     /* 3CC0F4 004CBF74 82310246 */  mul.s      $f6, $f6, $f2
     /* 3CC0F8 004CBF78 42290446 */  mul.s      $f5, $f5, $f4
     /* 3CC0FC 004CBF7C B000A2C7 */  lwc1       $f2, 0xB0($sp)
