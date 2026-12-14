@@ -18,6 +18,7 @@ matched:
 - ProcessEffects__15CTaskSimpleSwimFP4CPed
 - ProcessPed__15CTaskSimpleSwimFP4CPed
 - ProcessPed__23CTaskSimplePlayerOnFootFP4CPed
+- ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
 - ProcessSwimAnims__15CTaskSimpleSwimFP4CPed
 - __ct__15CTaskSimpleSwimFPC7CVectorP4CPed
 - __ct__23CTaskSimplePlayerOnFootFv
@@ -38,6 +39,8 @@ constants:
   ProcessEffects__15CTaskSimpleSwimFP4CPed+0x524: 0x006256A0
   ProcessEffects__15CTaskSimpleSwimFP4CPed+0x6ac: 0x0066C500
   ProcessEffects__15CTaskSimpleSwimFP4CPed+0x6d4: 0x00840570
+  ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x1134: 0x00667FE0
+  ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x20a0: 0x00625630
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x2a8: 0x006513E0
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x5f4: 0x006638A4
   __ct__23CTaskSimplePlayerOnFootFv+0x18: 0x00625620
@@ -48,6 +51,7 @@ shared:
   ProcessEffects__15CTaskSimpleSwimFP4CPed+0x294: 0x006637A4
   ProcessEffects__15CTaskSimpleSwimFP4CPed+0x298: 0x00663360
   ProcessEffects__15CTaskSimpleSwimFP4CPed+0x6d8: 0x00663848
+  ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x3a4: 0x00663558
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x5cc: 0x00663540
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x600: 0x006632C0
   ProcessSwimAnims__15CTaskSimpleSwimFP4CPed+0x6e4: 0x00663758

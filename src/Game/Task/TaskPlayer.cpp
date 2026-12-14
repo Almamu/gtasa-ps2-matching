@@ -252,6 +252,9 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
                 TheCamera.SetNewPlayerWeaponMode(CCam::MODE_CAMERA, 0, 0);
             else
                 TheCamera.SetNewPlayerWeaponMode(CCam::MODE_M16_1STPERSON, 0, 0);
+            pPlayerPed->GetPlayerData()->m_moveBlendRatio = 0.0f;
+            CAnimManager::BlendAnimation((RpClump *)pPlayerPed->m_pRwObject, pPlayerPed->m_motionAnimGroup,
+                                         ANIM_STD_IDLE, 1000.0f);
             pPlayerPed->SetPedState(PED_SNIPER_MODE);
             return;
         }
@@ -278,22 +281,19 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
     {
         int8 nAttackCombo = 0;
         bool bTargeting = false;
-        CPed *pTargetPed = NULL;
         CAnimBlendAssociation *pStealthReadyAnim;
 
         if (pPlayerPed->GetWeaponLockOnTarget() || pPad->GetTarget() ||
             pPlayerPed->GetPedIntelligence()->GetTaskSecondaryAttack())
         {
-            if (pPlayerPed->GetWeaponLockOnTarget() && pPlayerPed->GetWeaponLockOnTarget()->GetIsTypePed())
-                pTargetPed = (CPed *)pPlayerPed->GetWeaponLockOnTarget();
-
-            if (pTargetPed && pPad->GetTarget() &&
+            if (pPlayerPed->GetWeaponLockOnTarget() && pPlayerPed->GetWeaponLockOnTarget()->GetIsTypePed() &&
+                pPad->GetTarget() &&
                 pPlayerPed->GetPlayerData()->m_moveBlendRatio < PLAYER_STEALTH_MAX_MOVE_BLEND &&
                 pPlayerPed->GetMoveState() != PEDMOVE_SPRINT &&
                 !pPlayerPed->GetPedIntelligence()->GetTaskSecondaryAttack() && pWeaponInfo->GetStealthAnimGroup() &&
                 CAnimManager::GetAnimBlendAssoc(pWeaponInfo->GetStealthAnimGroup())->GetAnimBlock() &&
                 CAnimManager::GetAnimBlendAssoc(pWeaponInfo->GetStealthAnimGroup())->GetAnimBlock()->m_loaded &&
-                pPlayerPed->GetPedIntelligence()->TestForStealthKill(pTargetPed, false))
+                pPlayerPed->GetPedIntelligence()->TestForStealthKill((CPed *)pPlayerPed->GetWeaponLockOnTarget(), false))
             {
                 if (pPlayerPed->m_nPedFlags.bIsDucking)
                 {
@@ -322,8 +322,8 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
                 bTargeting = true;
             int8 nButtonPress = pPad->MeleeAttackJustDown(bTargeting);
             if (nButtonPress && pStealthReadyAnim &&
-                pStealthReadyAnim->GetBlendAmount() > PLAYER_STEALTH_READY_MIN_BLEND && pTargetPed &&
-                pPlayerPed->GetPedIntelligence()->TestForStealthKill(pTargetPed, true))
+                pStealthReadyAnim->GetBlendAmount() > PLAYER_STEALTH_READY_MIN_BLEND &&
+                pPlayerPed->GetPedIntelligence()->TestForStealthKill((CPed *)pPlayerPed->GetWeaponLockOnTarget(), true))
                 nAttackCombo = MCOMMAND_STEALTH_KILL;
             else if (nButtonPress == PAD_MELEE_ATTACK_CIRCLE)
                 nAttackCombo = MCOMMAND_ATTACK_1;
@@ -354,11 +354,12 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
         {
             if (nAttackCombo == MCOMMAND_STEALTH_KILL)
             {
-                CTask *pTaskKill = new CTaskSimpleStealthKill(true, pTargetPed, pWeaponInfo->GetStealthAnimGroup());
+                CTask *pTaskKill = new CTaskSimpleStealthKill(
+                    true, (CPed *)pPlayerPed->GetWeaponLockOnTarget(), pWeaponInfo->GetStealthAnimGroup());
                 pPlayerPed->GetPedIntelligence()->AddTaskPrimary(pTaskKill, false);
 
                 // libGTASA's DWARF local (386); its columns read it in the event's constructor (389:139/160)
-                CPed *pHitPed = pTargetPed;
+                CPed *pHitPed = (CPed *)pPlayerPed->GetWeaponLockOnTarget();
                 CPedDamageResponseCalculator damageResponseCalculator(
                     pPlayerPed, 0.0f, pPlayerPed->GetWeapon()->GetWeaponType(), PED_SPHERE_CHEST, false);
                 CEventDamage event(pPlayerPed, CTimer::GetTimeInMilliseconds(),
@@ -402,13 +403,15 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
                 pPlayerPed->GetWeapon()->Fire(pPlayerPed, &pPlayerPed->GetPosition(), &pPlayerPed->GetPosition(), NULL,
                                               NULL, NULL);
                 break;
-            case WEAPONTYPE_NIGHTVISION:
             case WEAPONTYPE_INFRARED:
+            case WEAPONTYPE_NIGHTVISION:
                 if (!pPlayerPed->GetPedIntelligence()->GetTaskPrimary())
                 {
                     pPlayerPed->GetPedIntelligence()->AddTaskPrimary(new CTaskComplexUseGoggles(), false);
                     pPlayerPed->GetPlayerData()->m_bDontAllowWeaponChange = true;
                 }
+                break;
+            case WEAPONTYPE_PARACHUTE:
                 break;
             default:
                 break;
@@ -508,8 +511,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
         ((CTaskSimpleThrowProjectile *)pPlayerPed->GetPedIntelligence()->GetTaskSecondaryAttack())
             ->ControlThrow(true, NULL, NULL);
 
-    if (pPlayerPed->GetWeapon()->GetWeaponState() == WEAPONSTATE_RELOADING &&
-        pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_RELOAD))
+    if (pPlayerPed->GetWeapon()->GetWeaponState() == WEAPONSTATE_RELOADING && pWeaponInfo->GetReloadAnim())
     {
         CAnimBlendAssociation *pReloadAnim;
         if (pPlayerPed->GetPedIntelligence()->GetTaskUseGun())
@@ -561,21 +563,33 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
             }
             else
             {
-                if (((CMaths::Abs(pPad->AimWeaponLeftRight(pPlayerPed)) > PLAYER_LOCKON_BREAK_AIM_STICK ||
-                      CMaths::Abs(pPad->AimWeaponUpDown(pPlayerPed)) > PLAYER_LOCKON_BREAK_AIM_STICK) &&
-                     !CGameLogic::IsCoopGameGoingOn()) ||
-                    !pPlayerPed->GetWeaponLockOnTarget() || CCamera::m_bUseMouse3rdPerson == true ||
-                    (pPlayerPed->GetWeaponLockOnTarget() && pPlayerPed->GetWeaponLockOnTarget()->GetIsTypePed() &&
-                     (!CPlayerPed::PedCanBeTargettedVehicleWise((CPed *)pPlayerPed->GetWeaponLockOnTarget()) ||
-                      (!CLocalisation::KickingWhenDown() &&
-                       (((CPed *)pPlayerPed->GetWeaponLockOnTarget())->GetPedState() == PED_DIE ||
-                        ((CPed *)pPlayerPed->GetWeaponLockOnTarget())->GetPedState() == PED_DEAD)))) ||
-                    pPlayerPed->DoesTargetHaveToBeBroken(pPlayerPed->GetWeaponLockOnTarget(),
-                                                         pPlayerPed->GetWeapon()) ||
-                    (!pPlayerPed->m_nPedFlags.bCanPointGunAtTarget &&
-                     !CWeaponInfo::GetWeaponInfo(pPlayerPed->GetWeapon()->GetWeaponType(),
-                                                 pPlayerPed->GetWeaponSkill())
-                          ->IsWeaponFlagSet(WEAPONINFO_CANAIM)))
+                if ((CMaths::Abs(pPad->AimWeaponLeftRight(pPlayerPed)) > PLAYER_LOCKON_BREAK_AIM_STICK ||
+                     CMaths::Abs(pPad->AimWeaponUpDown(pPlayerPed)) > PLAYER_LOCKON_BREAK_AIM_STICK) &&
+                    !CGameLogic::IsCoopGameGoingOn())
+                {
+                    pPlayerPed->ClearWeaponTarget();
+                    pPlayerPed->GetPlayerData()->m_bFreeAiming = true;
+                }
+                else if (!pPlayerPed->GetWeaponLockOnTarget() || CCamera::m_bUseMouse3rdPerson == true)
+                {
+                    pPlayerPed->ClearWeaponTarget();
+                    pPlayerPed->GetPlayerData()->m_bFreeAiming = true;
+                }
+                else if (pPlayerPed->GetWeaponLockOnTarget() && pPlayerPed->GetWeaponLockOnTarget()->GetIsTypePed() &&
+                         (!CPlayerPed::PedCanBeTargettedVehicleWise((CPed *)pPlayerPed->GetWeaponLockOnTarget()) ||
+                          (!CLocalisation::KickingWhenDown() &&
+                           (((CPed *)pPlayerPed->GetWeaponLockOnTarget())->GetPedState() == PED_DIE ||
+                            ((CPed *)pPlayerPed->GetWeaponLockOnTarget())->GetPedState() == PED_DEAD))))
+                {
+                    pPlayerPed->ClearWeaponTarget();
+                    pPlayerPed->GetPlayerData()->m_bFreeAiming = true;
+                }
+                else if (pPlayerPed->DoesTargetHaveToBeBroken(pPlayerPed->GetWeaponLockOnTarget(),
+                                                               pPlayerPed->GetWeapon()) ||
+                         (!pPlayerPed->m_nPedFlags.bCanPointGunAtTarget &&
+                          !CWeaponInfo::GetWeaponInfo(pPlayerPed->GetWeapon()->GetWeaponType(),
+                                                      pPlayerPed->GetWeaponSkill())
+                               ->IsWeaponFlagSet(WEAPONINFO_CANAIM)))
                 {
                     pPlayerPed->ClearWeaponTarget();
                     pPlayerPed->GetPlayerData()->m_bFreeAiming = true;
@@ -625,8 +639,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
                 pPlayerPed->GetPlayerData()->m_bFreeAiming = true;
         }
         else if (pPlayerPed->GetPlayerData()->m_bFreeAiming && pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_CANAIM) &&
-                 (pPad->ShiftTargetLeftJustDown() || pPad->ShiftTargetRightJustDown()) &&
-                 !CCamera::m_bUseMouse3rdPerson)
+                 (pPad->ShiftTargetLeftJustDown() || pPad->ShiftTargetRightJustDown()))
         {
             if (pPlayerPed->GetWeaponLockOnTarget())
             {
@@ -722,7 +735,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
     }
 
 LOOK_AT:
-    pPlayerPed->GetPlayerData()->m_bHaveTargetSelected = pPlayerPed->GetWeaponLockOnTarget() ? true : false;
+    pPlayerPed->GetPlayerData()->m_bHaveTargetSelected = pPlayerPed->GetWeaponLockOnTarget() != NULL;
 
     CEntity *currTarget = pPlayerPed->GetWeaponLockOnTarget();
     bool targetOnGround = false;
@@ -730,7 +743,7 @@ LOOK_AT:
         targetOnGround =
             ((CPed *)currTarget)->m_nPedFlags.bFallenDown || ((CPed *)currTarget)->GetPedState() == PED_DEAD;
 
-    bool8 abortIK = false;  // unused: libGTASA's DWARF (853, const 0)
+    bool8 abortIK = false;
     if (currTarget && ((pWeaponInfo->GetWeaponFireType() == FIRETYPE_MELEE &&
                         (!pPlayerPed->GetPedIntelligence()->GetTaskFighting() || targetOnGround)) ||
                        (!pPlayerPed->m_nPedFlags.bIsDucking && pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM))))
@@ -748,17 +761,16 @@ LOOK_AT:
                                     false, LOOK_AT_DEFAULT_SPEED, LOOK_AT_DEFAULT_BLEND_TIME, LOOK_AT_DEFAULT_PRIORITY,
                                     false);
             }
-            // the original's goto, not Android's `m_lastLookAtEntity = currTarget; return;` (an r15c splice): libGTASA
-            // has one store row, on a real line (895:21), which a single store gives; Android's two stores merge into
-            // a line-0 row. Android's form is also 3 bytes longer under cl
-            goto SET_LAST;
         }
+        else
+            abortIK = true;
     }
+    else
+        abortIK = true;
 
-    if (m_lastLookAtEntity && g_ikChainMan.IsLooking(pPlayerPed) &&
+    if (abortIK && m_lastLookAtEntity && g_ikChainMan.IsLooking(pPlayerPed) &&
         g_ikChainMan.GetLookAtEntity(pPlayerPed) == m_lastLookAtEntity)
         g_ikChainMan.AbortLookAt(pPlayerPed);
-SET_LAST:
     m_lastLookAtEntity = currTarget;
 }
 
