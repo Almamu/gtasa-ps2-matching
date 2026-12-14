@@ -602,7 +602,7 @@ nonmatching D_0065B654
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B654
-    /* 55B7D4 0065B654 20A66500 */ .word func_0065A620
+    /* 55B7D4 0065B654 20A66500 */ .word __sinit_PlantSurfPropMgr.cpp
 enddlabel D_0065B654
 
 nonmatching D_0065B658
