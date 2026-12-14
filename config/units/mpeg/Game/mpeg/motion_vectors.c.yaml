@@ -2,3 +2,5 @@ src: src/Game/mpeg/motion_vectors.c
 compiler: ee-gcc2.9-991111
 matched:
 - _motionVectors
+constants:
+  _motionVector: 0x0088FF18
