@@ -35,29 +35,7 @@ struct SortVert
 #include "../../bageomet.h"
 #include "mbr/wrldpipe.h"
 
-static int SortVertsByMaterialCB(const void *data1, const void *data2)
-{
-    const SortVert *vert1 = (const SortVert *)data1;
-    const SortVert *vert2 = (const SortVert *)data2;
-
-    if (vert1->matIndex > vert2->matIndex)
-    {
-        return 1;
-    }
-    if (vert1->matIndex < vert2->matIndex)
-    {
-        return -1;
-    }
-    if (vert1->origIndex > vert2->origIndex)
-    {
-        return 1;
-    }
-    if (vert1->origIndex < vert2->origIndex)
-    {
-        return -1;
-    }
-    return 0;
-}
+extern int func_0038DB78(const void *data1, const void *data2);
 
 const RpGeometry *RpGeometryIsCorrectlySorted(const RpGeometry *geometry, RwBool *result)
 {
@@ -188,14 +166,14 @@ RpGeometry *RpGeometrySortByMaterial(const RpGeometry *source, RpGeometrySortByM
         }
     }
 
-    qsort(sortVerts, source->numTriangles * 3, sizeof(SortVert), SortVertsByMaterialCB);
+    qsort(sortVerts, source->numTriangles * 3, sizeof(SortVert), func_0038DB78);
 
     currentIndex = -1;
     for (i = 0; i < source->numTriangles * 3; i++)
     {
         SortVert *curSortVert = &sortVerts[i];
 
-        if (i == 0 || SortVertsByMaterialCB(curSortVert - 1, curSortVert) != 0)
+        if (i == 0 || func_0038DB78(curSortVert - 1, curSortVert) != 0)
         {
             currentIndex++;
         }
@@ -234,7 +212,7 @@ RpGeometry *RpGeometrySortByMaterial(const RpGeometry *source, RpGeometrySortByM
         faceIndex = faceIndex & ~triVert;
         triVert >>= SORTVERTCORNERSHIFT;
 
-        if (i == 0 || SortVertsByMaterialCB(curSortVert - 1, curSortVert) != 0)
+        if (i == 0 || func_0038DB78(curSortVert - 1, curSortVert) != 0)
         {
             currentIndex++;
         }
