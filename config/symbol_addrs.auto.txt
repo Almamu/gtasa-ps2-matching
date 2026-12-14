@@ -5512,6 +5512,7 @@ __dt__30CTaskComplexKillPedOnFootArmedFv = 0x0040D510; // type:func
 MakeAbortable__30CTaskComplexKillPedOnFootArmedFP4CPediPC6CEvent = 0x0040D590; // type:func
 CreateFirstSubTask__30CTaskComplexKillPedOnFootArmedFP4CPed = 0x0040D660; // type:func
 IsPedInLeaderFiringLine__30CTaskComplexKillPedOnFootArmedCFP4CPed = 0x0040E840; // type:func
+ControlSubTask__30CTaskComplexKillPedOnFootArmedFP4CPed = 0x0040EBE0; // type:func
 CreateSubTask__30CTaskComplexKillPedOnFootArmedFiP4CPed = 0x0040F510; // type:func
 LineOfSightClearForAttack__30CTaskComplexKillPedOnFootArmedFP4CPed = 0x0040FD10; // type:func
 __ct__22CTaskSimpleGangDriveByFP7CEntityPC7CVectorfScScb = 0x00410150; // type:func

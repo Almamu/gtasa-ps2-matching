@@ -5333,10 +5333,15 @@ CTask *CTaskComplexKillPedOnFootArmed::ControlSubTask(CPed *pPed)
         {
             switch (m_pSubTask->GetTaskType())
             {
+            case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+            case CTaskTypes::TASK_SIMPLE_PAUSE:
+            case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_SHOOTING:
+            case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
+                break;
             case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
             {
                 bool bStopAndAttack = false;
-                bool bInLeaderFiringLine = false;  // unused: libGTASA's DWARF (7350, const 0)
+                bool bInLeaderFiringLine = false;
                 if (!pPed->m_nPedFlags.bStayInSamePlace &&
                     (m_pTargetPed->GetPosition() - pPed->GetPosition()).Magnitude() < pWeaponInfo->GetTargetRange() * 0.5f)
                 {
@@ -5346,6 +5351,8 @@ CTask *CTaskComplexKillPedOnFootArmed::ControlSubTask(CPed *pPed)
                         bStopAndAttack = true;
                 }
                 if (IsPedInLeaderFiringLine(pPed))
+                    bInLeaderFiringLine = true;
+                if (bInLeaderFiringLine)
                     pNewSubtask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
                 else if ((bStopAndAttack || pPed->m_nPedFlags.bStayInSamePlace) && LineOfSightClearForAttack(pPed))
                     pNewSubtask = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
@@ -5381,21 +5388,21 @@ CTask *CTaskComplexKillPedOnFootArmed::ControlSubTask(CPed *pPed)
                             switch (m_StrafeDirection)
                             {
                             case STRAFEDIR_LEFT:
-                                MoveDir = CVector2D(-1.0f, 0.0f);
+                                MoveDir.Set(-1.0f, 0.0f);
                                 break;
                             case STRAFEDIR_RIGHT:
-                                MoveDir = CVector2D(1.0f, 0.0f);
+                                MoveDir.Set(1.0f, 0.0f);
                                 break;
                             case STRAFEDIR_FORWARD:
-                                MoveDir = CVector2D(0.0f, -1.0f);
+                                MoveDir.Set(0.0f, -1.0f);
                                 break;
                             case STRAFEDIR_BACK:
-                                MoveDir = CVector2D(0.0f, 1.0f);
+                                MoveDir.Set(0.0f, 1.0f);
                                 break;
                             }
                         }
                         else if (fRange2Target < KILL_PED_ARMED_MIN_RANGE && !pPed->m_nPedFlags.bStayInSamePlace)
-                            MoveDir = CVector2D(0.0f, 1.0f);
+                            MoveDir.Set(0.0f, 1.0f);
                         else if (m_bStrafeBack)
                         {
                             switch (m_StrafeDirection)
@@ -5437,6 +5444,12 @@ CTask *CTaskComplexKillPedOnFootArmed::ControlSubTask(CPed *pPed)
                 }
                 break;
             }
+            case CTaskTypes::TASK_SIMPLE_THROW_CTRL:
+            case CTaskTypes::TASK_SIMPLE_DUCK:
+            case CTaskTypes::TASK_FINISHED:
+            case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
+            case CTaskTypes::TASK_COMPLEX_MOVE_BACK_AND_JUMP:
+                break;
             }
         }
     }
