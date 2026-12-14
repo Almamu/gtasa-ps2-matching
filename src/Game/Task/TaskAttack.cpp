@@ -1874,8 +1874,8 @@ bool CTaskSimpleUseGun::ProcessPed(CPed *pPed)
         AbortIK(pPed);
     }
 
-    if (bPositionBlocked == true &&
-        (m_pAnim != NULL || (m_nNextCommand >= GCOMMAND_AIM && m_nNextCommand <= GCOMMAND_FIREBURST)))
+    if (bPositionBlocked &&
+        (m_pAnim != NULL || (m_nNextCommand > GCOMMAND_NONE && m_nNextCommand < GCOMMAND_RELOAD)))
     {
         if (m_pAnim)
         {
@@ -1898,14 +1898,15 @@ bool CTaskSimpleUseGun::ProcessPed(CPed *pPed)
     {
         if (m_nLastCommand == GCOMMAND_RELOAD)
         {
-            if (m_pAnim->GetAnimId() != ANIM_WEAPON_RELOAD && m_pAnim->GetAnimId() != ANIM_WEAPON_RELOAD_CROUCH &&
+            if (m_pAnim && m_pAnim->GetAnimId() != ANIM_WEAPON_RELOAD &&
+                m_pAnim->GetAnimId() != ANIM_WEAPON_RELOAD_CROUCH &&
                 m_pAnim->GetBlendDelta() >= 0.0f)
                 m_pAnim->SetBlendDelta(-4.0f);
         }
         else if (m_nLastCommand == GCOMMAND_PISTOLWHIP)
         {
             tMeleeComboSet &currentCombo = CTaskSimpleFight::m_aComboData[MCOMBO_PISTOL_WHIP - MCOMBO_UNARMED_1];
-            int32 nAttack = pPed->m_nPedFlags.bIsDucking;
+            eMeleeAttacks nAttack = pPed->m_nPedFlags.bIsDucking ? MATTACK_2 : MATTACK_1;
 
             if (m_pAnim->GetBlendAmount() > ATTACK_ANIM_BLENDED_IN && m_pAnim->GetBlendDelta() >= 0.0f &&
                 m_pAnim->GetCurrentTime() > currentCombo.aFireTime[nAttack] &&
@@ -1969,9 +1970,12 @@ bool CTaskSimpleUseGun::ProcessPed(CPed *pPed)
                         if (m_nNextCommand > m_nLastCommand)
                             m_nLastCommand = m_nNextCommand;
 
+                        // Retail clears the queued command before this test (0x404FF8).
                         m_nNextCommand = GCOMMAND_NONE;
 
-                        if (m_nLastCommand == GCOMMAND_FIREBURST && m_nBurstShots > 0)
+                        if (m_nNextCommand == GCOMMAND_FIREBURST && m_nBurstShots == 0)
+                            m_nBurstShots = m_nBurstLength - 1;
+                        else if (m_nLastCommand == GCOMMAND_FIREBURST && m_nBurstShots > 0)
                             m_nBurstShots -= 1;
                         else
                             m_nBurstShots = 0;
@@ -2048,7 +2052,7 @@ bool CTaskSimpleUseGun::ProcessPed(CPed *pPed)
             if (m_pAnim->GetCurrentTime() > fLoopEnd && m_pAnim->GetCurrentTime() - m_pAnim->GetTimeStep() <= fLoopEnd)
             {
                 if (m_nNextCommand == GCOMMAND_FIRE || m_nNextCommand == GCOMMAND_FIREBURST ||
-                    (m_nLastCommand == GCOMMAND_FIREBURST && m_nBurstShots > 0 && m_nNextCommand != GCOMMAND_RELOAD))
+                    (m_nLastCommand == GCOMMAND_FIREBURST && m_nBurstShots > 0))
                 {
                     m_pAnim->SetCurrentTime(fLoopStart);
                     if (pPed->GetWeapon()->GetWeaponState() == WEAPONSTATE_RELOADING)
@@ -2056,14 +2060,12 @@ bool CTaskSimpleUseGun::ProcessPed(CPed *pPed)
                     else
                         m_pAnim->SetFlag(ABA_FLAG_ISPLAYING);
 
-                    if (m_nNextCommand == GCOMMAND_FIRE || m_nNextCommand == GCOMMAND_FIREBURST)
-                    {
-                        if (m_nNextCommand > m_nLastCommand)
-                            m_nLastCommand = m_nNextCommand;
-                        if (m_nNextCommand == GCOMMAND_FIREBURST && m_nBurstShots == 0)
-                            m_nBurstShots = m_nBurstLength;
-                        m_nNextCommand = GCOMMAND_NONE;
-                    }
+                    if (m_nNextCommand > m_nLastCommand)
+                        m_nLastCommand = m_nNextCommand;
+                    // The loop restart also clears the command before checking the burst (0x405440).
+                    m_nNextCommand = GCOMMAND_NONE;
+                    if (m_nNextCommand == GCOMMAND_FIREBURST && m_nBurstShots == 0)
+                        m_nBurstShots = m_nBurstLength;
                 }
                 else if (m_nNextCommand == GCOMMAND_AIM)
                 {
@@ -2083,7 +2085,7 @@ bool CTaskSimpleUseGun::ProcessPed(CPed *pPed)
                     m_pAnim->SetBlendDelta(-1.0f);
             }
         }
-        else if (m_nLastCommand == GCOMMAND_NONE && m_pAnim->GetBlendAmount() > 0.0f &&
+        else if (m_nLastCommand == GCOMMAND_NONE && m_pAnim && m_pAnim->GetBlendAmount() > 0.0f &&
                  m_pAnim->GetBlendDelta() >= 0.0f)
             m_pAnim->SetBlendDelta(-4.0f);
 
@@ -2127,7 +2129,7 @@ bool CTaskSimpleUseGun::ProcessPed(CPed *pPed)
                     fTargetHeading < PISTOL_AIM_RIGHT_LIMIT + targetDead * PISTOL_AIM_DEAD_TARGET)
                     m_bSkipAim = true;
 
-                float dotProd = DotProduct(pPed->GetUp(), vecTempTarget);
+                float dotProd = DotProduct(vecTempTarget, pPed->GetUp());
                 if (targetDead && dotProd < -USE_GUN_DEAD_TARGET_BELOW_DOT)
                     m_bSkipAim = true;
             }

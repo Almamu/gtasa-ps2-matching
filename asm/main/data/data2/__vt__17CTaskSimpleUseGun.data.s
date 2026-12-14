@@ -16,7 +16,7 @@ dlabel __vt__17CTaskSimpleUseGun
     /* 55F0D8 0065EF58 10764100 */ .word GetTaskType__17CTaskSimpleUseGunCFv
     /* 55F0DC 0065EF5C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F0E0 0065EF60 20474000 */ .word MakeAbortable__17CTaskSimpleUseGunFP4CPediPC6CEvent
-    /* 55F0E4 0065EF64 10484000 */ .word func_00404810
+    /* 55F0E4 0065EF64 10484000 */ .word ProcessPed__17CTaskSimpleUseGunFP4CPed
     /* 55F0E8 0065EF68 A05A4000 */ .word SetPedPosition__17CTaskSimpleUseGunFP4CPed
     /* 55F0EC 0065EF6C 00000000 */ .word 0x00000000
 enddlabel __vt__17CTaskSimpleUseGun
