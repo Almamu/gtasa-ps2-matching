@@ -28,6 +28,7 @@ matched:
 - Update__10CGameLogicFv
 - __ct__7CWeaponFv
 - __dt__7CWeaponFv
+- __sinit_gamelogic.cpp
 constants:
   AreaLasVegas: 0x007C1B90
   AreaSanFran: 0x007C1B20

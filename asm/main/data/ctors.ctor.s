@@ -294,7 +294,7 @@ nonmatching D_0065B5A4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5A4
-    /* 55B724 0065B5A4 40966500 */ .word func_00659640
+    /* 55B724 0065B5A4 40966500 */ .word __sinit_gamelogic.cpp
 enddlabel D_0065B5A4
 
 nonmatching D_0065B5A8
@@ -371,7 +371,7 @@ nonmatching D_0065B5D0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5D0
-    /* 55B750 0065B5D0 609C6500 */ .word func_00659C60
+    /* 55B750 0065B5D0 609C6500 */ .word __sinit_garages.cpp
 enddlabel D_0065B5D0
 
 nonmatching D_0065B5D4

@@ -64,6 +64,7 @@ matched:
 - Update__8CGaragesFv
 - __ct__7CGarageFv
 - __dt__7CGarageFv
+- __sinit_garages.cpp
 constants:
   InitDoorsAtStart__7CGarageFv+0x7c: 0x0064DA00
   PlayerArrestedOrDied__7CGarageFv+0xc: 0x0064DBD0
