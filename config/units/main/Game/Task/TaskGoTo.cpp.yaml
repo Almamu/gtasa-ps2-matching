@@ -224,6 +224,7 @@ matched:
 - __dt__39CTaskComplexAvoidOtherPedWhileWanderingFv
 - __dt__39CTaskComplexGoToPointAndStandStillTimedFv
 - __dt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_Fv
+- __sinit_TaskGoTo.cpp
 constants:
   '@STRING@Clear__19CAnimNameDescriptorFv': 0x006513A0
   '@STRING@Clear__19CAnimNameDescriptorFv@0': 0x00651398
@@ -239,6 +240,7 @@ constants:
   SetUpIK__15CTaskSimpleGoToFP4CPed+0x260: 0x0066368C
   SetUpIK__25CTaskSimpleAchieveHeadingFP4CPed+0x184: 0x006255F0
   SetUpIK__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed+0x1f0: 0x00625600
+  __sinit_TaskGoTo.cpp+0x18: 0x00663684
   g_PedIkDiffDot: 0x006512E8
   offsetBeforeOpen: 0x00667FD8
   offsetFromDoorHinge: 0x00667FD4
