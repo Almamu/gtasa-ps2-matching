@@ -8,7 +8,7 @@ struct jpeg_inverse_dct_controller
     int currentMethod[4];
 };
 
-extern "C" void func_0089FAA0(j_decompress_ptr, jpeg_component_info *, short *, JSAMPARRAY, JDIMENSION);
+extern "C" void jpeg_idct_float(j_decompress_ptr, jpeg_component_info *, short *, JSAMPARRAY, JDIMENSION);
 
 extern "C" void start_pass_idctmgr(j_decompress_ptr cinfo)
 {
@@ -40,7 +40,7 @@ extern "C" void start_pass_idctmgr(j_decompress_ptr cinfo)
             {
             case JDCT_FLOAT:
                 method = JDCT_FLOAT;
-                inverse = func_0089FAA0;
+                inverse = jpeg_idct_float;
                 break;
             default:
                 cinfo->err->msg_code = JERR_NOT_COMPILED;
