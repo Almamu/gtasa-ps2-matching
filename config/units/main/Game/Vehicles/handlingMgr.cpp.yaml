@@ -6,3 +6,4 @@ matched:
 - GetBoatPointer__16cHandlingDataMgrFUc
 - GetFlyingPointer__16cHandlingDataMgrFUc
 - GetHandlingId__16cHandlingDataMgrFPCc
+- __sinit_handlingMgr.cpp

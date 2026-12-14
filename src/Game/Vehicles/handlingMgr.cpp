@@ -81,7 +81,7 @@ int cHandlingDataMgr::FindExactWord(char *szLine, char *szArray, int nWidth, int
 
 // Android's place (handlingMgr.cpp:64): tHandlingData's, tFlyingHandlingData's and tBoatHandlingData's implicit
 // constructors come out here, at their first user, as the original's 6f4fa0-6f4fc0 do, and the constructor waits
-cHandlingDataMgr::cHandlingDataMgr()
+inline cHandlingDataMgr::cHandlingDataMgr()
 {
     memset(this, 0, sizeof(cHandlingDataMgr));
 }
