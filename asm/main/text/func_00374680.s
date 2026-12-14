@@ -21,14 +21,14 @@ glabel RpSkinPluginAttach
     /* 274820 003746A0 BCFA0C0C */  jal        RwEngineRegisterPlugin
     /* 274824 003746A4 16010524 */   addiu     $a1, $zero, 0x116
     /* 274828 003746A8 6000103C */  lui        $s0, %hi(D_006011C0)
-    /* 27482C 003746AC 3700063C */  lui        $a2, %hi(func_00374BC8)
+    /* 27482C 003746AC 3700063C */  lui        $a2, %hi(SkinAtomicConstructor)
     /* 274830 003746B0 C01102AE */  sw         $v0, %lo(D_006011C0)($s0)
-    /* 274834 003746B4 3700073C */  lui        $a3, %hi(func_00374BE0)
-    /* 274838 003746B8 3700083C */  lui        $t0, %hi(func_00374C00)
+    /* 274834 003746B4 3700073C */  lui        $a3, %hi(SkinAtomicDestructor)
+    /* 274838 003746B8 3700083C */  lui        $t0, %hi(SkinAtomicCopy)
     /* 27483C 003746BC C0111026 */  addiu      $s0, $s0, %lo(D_006011C0)
-    /* 274840 003746C0 004C0825 */  addiu      $t0, $t0, %lo(func_00374C00)
-    /* 274844 003746C4 C84BC624 */  addiu      $a2, $a2, %lo(func_00374BC8)
-    /* 274848 003746C8 E04BE724 */  addiu      $a3, $a3, %lo(func_00374BE0)
+    /* 274840 003746C0 004C0825 */  addiu      $t0, $t0, %lo(SkinAtomicCopy)
+    /* 274844 003746C4 C84BC624 */  addiu      $a2, $a2, %lo(SkinAtomicConstructor)
+    /* 274848 003746C8 E04BE724 */  addiu      $a3, $a3, %lo(SkinAtomicDestructor)
     /* 27484C 003746CC 16010524 */  addiu      $a1, $zero, 0x116
     /* 274850 003746D0 36E70D0C */  jal        RpAtomicRegisterPlugin
     /* 274854 003746D4 04000424 */   addiu     $a0, $zero, 0x4
@@ -49,12 +49,12 @@ glabel RpSkinPluginAttach
     /* 274890 00374710 16010424 */  addiu      $a0, $zero, 0x116
     /* 274894 00374714 72E70D0C */  jal        RpAtomicSetStreamRightsCallBack
     /* 274898 00374718 F04CA524 */   addiu     $a1, $a1, %lo(func_00374CF0)
-    /* 27489C 0037471C 3700063C */  lui        $a2, %hi(func_00374B38)
+    /* 27489C 0037471C 3700063C */  lui        $a2, %hi(SkinGeometryConstructor)
     /* 2748A0 00374720 3700073C */  lui        $a3, %hi(func_00374B50)
-    /* 2748A4 00374724 3700083C */  lui        $t0, %hi(func_00374BC0)
-    /* 2748A8 00374728 384BC624 */  addiu      $a2, $a2, %lo(func_00374B38)
+    /* 2748A4 00374724 3700083C */  lui        $t0, %hi(SkinGeometryCopy)
+    /* 2748A8 00374728 384BC624 */  addiu      $a2, $a2, %lo(SkinGeometryConstructor)
     /* 2748AC 0037472C 504BE724 */  addiu      $a3, $a3, %lo(func_00374B50)
-    /* 2748B0 00374730 C04B0825 */  addiu      $t0, $t0, %lo(func_00374BC0)
+    /* 2748B0 00374730 C04B0825 */  addiu      $t0, $t0, %lo(SkinGeometryCopy)
     /* 2748B4 00374734 16010524 */  addiu      $a1, $zero, 0x116
     /* 2748B8 00374738 B2F20D0C */  jal        RpGeometryRegisterPlugin
     /* 2748BC 0037473C 04000424 */   addiu     $a0, $zero, 0x4

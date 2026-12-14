@@ -48,6 +48,15 @@ RwBBoxContainsPoint = 0x0033AC40; // type:func
 // RenderWare HAnim hierarchy freelist settings.
 RpHAnimHierarchySetFreeListCreateParams = 0x0039DF90; // type:func
 
+// RenderWare skin plugin accessors and callbacks.
+RpSkinSetFreeListCreateParams = 0x00374778; // type:func
+RpSkinIsSplit = 0x00374910; // type:func
+SkinGeometryConstructor = 0x00374B38; // type:func
+SkinGeometryCopy = 0x00374BC0; // type:func
+SkinAtomicConstructor = 0x00374BC8; // type:func
+SkinAtomicDestructor = 0x00374BE0; // type:func
+SkinAtomicCopy = 0x00374C00; // type:func
+
 // RenderWare animation interpolator callbacks.
 RtAnimInterpolatorSetAnimLoopCallBack = 0x003C1338; // type:func
 RtAnimInterpolatorSetAnimCallBack = 0x003C1348; // type:func
