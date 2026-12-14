@@ -2117,8 +2117,6 @@ CVector CTaskUtilityLineUpPedWithCar::GetPositionToOpenCarDoor(CVehicle *pVehicl
     return vecPositionToRunAnim;
 }
 
-#pragma push
-#pragma inline_depth(4)
 CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pVehicle, float XBlend,
                                                                     CAnimBlendAssociation *pAnim)
 {
@@ -2274,7 +2272,6 @@ CVector CTaskUtilityLineUpPedWithCar::GetLocalPositionToOpenCarDoor(CVehicle *pV
 
     return vecPositionToRunAnim;
 }
-#pragma pop
 
 void CCarEnterExit::QuitEnteringCar(CPed *pPed, CVehicle *pVehicle, const int iTargetDoor, bool bCarJacker)
 {
