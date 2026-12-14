@@ -200,7 +200,7 @@ glabel func_0088FBE8
     /* 2504 0088FE84 4800A78F */  lw         $a3, 0x48($sp)
     /* 2508 0088FE88 2D200002 */  daddu      $a0, $s0, $zero
     /* 250C 0088FE8C 4C00A88F */  lw         $t0, 0x4C($sp)
-    /* 2510 0088FE90 2C3C220C */  jal        func_0088F0B0
+    /* 2510 0088FE90 2C3C220C */  jal        _motionComp0
     /* 2514 0088FE94 2D48A003 */   daddu     $t1, $sp, $zero
     /* 2518 0088FE98 04004014 */  bnez       $v0, .L0088FEAC
     /* 251C 0088FE9C 4000A48F */   lw        $a0, 0x40($sp)
