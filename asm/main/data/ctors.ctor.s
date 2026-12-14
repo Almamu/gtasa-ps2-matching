@@ -630,7 +630,7 @@ nonmatching D_0065B664
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B664
-    /* 55B7E4 0065B664 10A76500 */ .word func_0065A710
+    /* 55B7E4 0065B664 10A76500 */ .word __sinit_2dEffect.cpp
 enddlabel D_0065B664
 
 nonmatching D_0065B668
@@ -812,7 +812,7 @@ nonmatching D_0065B6CC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6CC
-    /* 55B84C 0065B6CC C0B36500 */ .word func_0065B3C0
+    /* 55B84C 0065B6CC C0B36500 */ .word __sinit_hud_colour.cpp
 enddlabel D_0065B6CC
 
 nonmatching D_0065B6D0

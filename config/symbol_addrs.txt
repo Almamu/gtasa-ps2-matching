@@ -496,6 +496,10 @@ Update__15WaterCreature_cFf = 0x003B6F40; // type:func
 // Updates the creature manager and rejects visible spawn positions.
 Update__22WaterCreatureManager_cFf = 0x003B7F40; // type:func
 
+// Scripted effects and HUD colour initializers at constructor entries 0x0065B664 and 0x0065B6CC.
+__sinit_2dEffect.cpp = 0x0065A710; // type:func
+__sinit_hud_colour.cpp = 0x0065B3C0; // type:func
+
 // Lifetimes of the scripted-effect arrays, called from the static initializer at 0x0065A710.
 __ct__9C2dEffectFv = 0x004A3E10; // type:func
 __dt__15CEffectUserListFv = 0x004A3E20; // type:func
