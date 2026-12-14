@@ -292,8 +292,6 @@ Bool8 CPlayerPed::CanPlayerStartMission()
 }
 
 
-#pragma push
-#pragma inline_depth(5)
 void CPlayerPed::ProcessControl()
 {
     if (GetPlayerData()->m_nCarDangerCounter > 0)
@@ -634,7 +632,6 @@ void CPlayerPed::ProcessControl()
     if (IsHidden() && !CEntryExitManager::WeAreInInteriorTransition())
         Say(CONTEXT_GLOBAL_BREATHING, 0, 1.0f, false, false, false);
 }
-#pragma pop
 
 bool CPlayerPed::IsHidden() const
 {
