@@ -71,6 +71,7 @@ matched:
 - UnMarkAllRoadNodesAsDontWander__9CPathFindFv
 - UpdateStreaming__9CPathFindFb
 - __ct__12CNodeAddressFv
+- __sinit_pathfind.cpp
 constants:
   FindParkingNodeInArea__9CPathFindFffffff+0x50: 0x0066B5F8
   ThisNodeWillLeadIntoADeadEnd__9CPathFindFP9CPathNodeP9CPathNode+0x14: 0x0064C5D0

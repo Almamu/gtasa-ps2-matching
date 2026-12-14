@@ -154,7 +154,7 @@ nonmatching D_0065B554
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B554
-    /* 55B6D4 0065B554 A08A6500 */ .word func_00658AA0
+    /* 55B6D4 0065B554 A08A6500 */ .word __sinit_pathfind.cpp
 enddlabel D_0065B554
 
 nonmatching D_0065B558

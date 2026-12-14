@@ -13,6 +13,7 @@
 #include "../Collision/Collision.h"
 #include "../Maths/Vector2D.h"
 #include "../Renderer/Streaming.h"
+#include "../Renderer/Sprite.h"
 #include "../RwStuff/MemoryMgr.h"
 #include "../Vehicles/Automobile.h"
 #include "../ModelInfo/VehicleModelInfo.h"
@@ -59,9 +60,6 @@ Int32 NumDetachedPedNodeGroups = 0;
 Int32 NumDetachedCarNodeGroups = 0;
 
 Int32 NumTempExternalNodes = 0;
-
-// static in Android, but a static array written at several offsets fails the data check
-CNodeAddress aNodesToBeCleared[CPathFind::PF_MAXNUMNODES_INSEARCH];
 
 Int16 DummyResult;
 Int16 DummyResult2;
@@ -259,6 +257,9 @@ void CPathFind::DoPathSearch(UInt8 GraphType, CVector StartCoors, CNodeAddress S
                              float CutoffDistForNodeSearch, CNodeAddress *pGivenTargetNode, float MaxSearchDistance,
                              bool bDontGoAgainstTraffic, CNodeAddress NodeToAvoid, bool bAmphibiousVehicle, bool bBoat)
 {
+    // The PS2 path search uses the shared vertex storage as its node scratch buffer.
+    CNodeAddress *aNodesToBeCleared = reinterpret_cast<CNodeAddress *>(TempVertexBuffer);
+
     Int32 NumNodesToBeCleared;
     Int32 CandidateDist, Node;
     // CurrentRoughDist first (the DWARF lists it first): the loop's phis, and arm64's zeroing order, follow
