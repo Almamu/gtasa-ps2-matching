@@ -13,7 +13,9 @@ matched:
 - RpWorldAddLight
 - RpWorldRemoveAtomic
 - RpWorldRemoveCamera
+- RpWorldRemoveClump
 - RpWorldRemoveLight
+- RwCameraForAllClumpsInFrustum
 - RwCameraGetWorld
 - _rpWorldObjRegisterExtensions
 constants:

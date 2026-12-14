@@ -640,3 +640,116 @@ RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump)
 
     return world;
 }
+
+extern RpAtomic *func_0038C5A8(RpAtomic *, void *);
+extern RpLight *func_0038C620(RpLight *, void *);
+extern RwCamera *func_0038C698(RwCamera *, void *);
+extern RwInt32 func_003331D8(RwInt32, ...);
+extern RwError *func_003332A0(RwError *);
+
+enum { rwID_WORLDPLUGIN = 2, E_RP_WORLD_CLUMPNOTINWORLD = 4 };
+
+#define SetWorldError(code) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_WORLDPLUGIN; \
+        error.errorCode = func_003331D8(code); \
+        func_003332A0(&error); \
+    } while (0)
+
+RpWorld *RpWorldRemoveClump(RpWorld *world, RpClump *clump)
+{
+    RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCLUMP(clump);
+
+    if (clumpExt->world)
+    {
+        clumpExt->world->numClumpsInWorld--;
+
+        if (&clump->inWorldLink == clumpExt->world->currentClumpLink)
+        {
+            clumpExt->world->currentClumpLink = rwLLLinkGetNext(&clump->inWorldLink);
+        }
+
+        rwLinkListRemoveLLLink(&clump->inWorldLink);
+
+        RpClumpForAllAtomics(clump, func_0038C5A8, world);
+        RpClumpForAllLights(clump, func_0038C620, world);
+        RpClumpForAllCameras(clump, func_0038C698, world);
+
+        clumpExt->world = NULL;
+
+        return world;
+    }
+
+    SetWorldError(E_RP_WORLD_CLUMPNOTINWORLD);
+    return NULL;
+}
+
+#undef SetWorldError
+
+extern const RwSphere *func_00377A48(RpAtomic *atomic);
+
+RwCamera *RwCameraForAllClumpsInFrustum(RwCamera *camera, void *data)
+{
+    RpWorldCameraExt *cameraExt;
+    RpWorldSector **frustumSectors;
+    RwInt32 sectorsRemaining, sectorIndex;
+    RwInt32 renderFrame;
+
+    RWWORLDOBJGLOBAL(unk8)++;
+    renderFrame = RWWORLDOBJGLOBAL(unk8);
+
+    cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
+    frustumSectors = cameraExt->frustumSectors;
+    for (sectorsRemaining = cameraExt->position, sectorIndex = 0; sectorsRemaining != 0;
+         sectorsRemaining--, sectorIndex++)
+    {
+        RwLLLink *cur, *end;
+        RpTie dummyTie;
+        RwLinkList *list;
+
+        dummyTie.worldSector = NULL;
+        dummyTie.apAtom = NULL;
+        list = &frustumSectors[sectorIndex]->collAtomicsInWorldSector;
+
+        cur = rwLinkListGetFirstLLLink(list);
+        end = rwLinkListGetTerminator(list);
+        while (cur != end)
+        {
+            RpTie *tie = rwLLLinkGetData(cur, RpTie, lAtomicInWorldSector);
+            RpClump *clump = tie->apAtom->clump;
+
+            /* Preserve the next link if the callback removes this atomic. */
+            dummyTie.lAtomicInWorldSector.next = cur->next;
+            dummyTie.lAtomicInWorldSector.prev = cur;
+            cur->next->prev = &dummyTie.lAtomicInWorldSector;
+            cur->next = &dummyTie.lAtomicInWorldSector;
+
+            if (clump)
+            {
+                RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCLUMP(clump);
+
+                if (clumpExt->unk4 != renderFrame)
+                {
+                    const RwSphere *sphere = func_00377A48(tie->apAtom);
+
+                    if (RwCameraFrustumTestSphere(camera, sphere) != rwSPHEREOUTSIDE)
+                    {
+                        clumpExt->unk4 = renderFrame;
+                        if (!clump->callback(clump, data))
+                        {
+                            rwLinkListRemoveLLLink(&dummyTie.lAtomicInWorldSector);
+                            return camera;
+                        }
+                    }
+                }
+            }
+
+            cur = dummyTie.lAtomicInWorldSector.next;
+            rwLinkListRemoveLLLink(&dummyTie.lAtomicInWorldSector);
+        }
+    }
+
+    return camera;
+}
