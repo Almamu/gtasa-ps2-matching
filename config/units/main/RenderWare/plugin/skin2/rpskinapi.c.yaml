@@ -1,0 +1,17 @@
+src: src/RenderWare/plugin/skin2/rpskinapi.c
+compiler: ee-gcc2.95.3-136
+matched:
+- RpSkinAtomicGetHAnimHierarchy
+- RpSkinAtomicSetHAnimHierarchy
+- RpSkinGeometryGetSkin
+- RpSkinGetNumBones
+- RpSkinGetSkinToBoneMatrices
+- RpSkinGetVertexBoneIndices
+- RpSkinGetVertexBoneWeights
+- RpSkinIsSplit
+- RpSkinSetFreeListCreateParams
+- SkinAtomicConstructor
+- SkinAtomicCopy
+- SkinAtomicDestructor
+- SkinGeometryConstructor
+- SkinGeometryCopy

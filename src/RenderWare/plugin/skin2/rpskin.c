@@ -210,12 +210,6 @@ static RwInt32 _rpSkinFreeListBlockSize = 20;
 static RwInt32 _rpSkinFreeListPreallocBlocks = 1;
 static RwFreeList _rpSkinFreeList;
 
-void RpSkinSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
-{
-    _rpSkinFreeListBlockSize = blockSize;
-    _rpSkinFreeListPreallocBlocks = numBlocksToPrealloc;
-}
-
 static void *SkinOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     if (_rpSkinGlobals.module.numInstances == 0)
@@ -270,12 +264,7 @@ static void *SkinClose(void *instance, RwInt32 offset, RwInt32 size)
     return instance;
 }
 
-static void *SkinGeometryConstructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    *RPSKINGEOMETRYGETDATA(object) = NULL;
-
-    return object;
-}
+extern void *SkinGeometryConstructor(void *object, RwInt32 offset, RwInt32 size);
 
 static void *SkinGeometryDestructor(void *object, RwInt32 offset, RwInt32 size)
 {
@@ -295,48 +284,13 @@ static void *SkinGeometryDestructor(void *object, RwInt32 offset, RwInt32 size)
     return object;
 }
 
-static void *SkinGeometryCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
-{
-    return dstObject;
-}
+extern void *SkinGeometryCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
 
-static void *SkinAtomicConstructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    RpAtomic *atomic = (RpAtomic *)object;
-    SkinAtomicData *atomicData = RPSKINATOMICGETDATA(atomic);
+extern void *SkinAtomicConstructor(void *object, RwInt32 offset, RwInt32 size);
 
-    /* Accepted as the original's: RW, libGTASA's RenderWare build isn't PC's SDK objects
-       (maintainer, 2026-11-20, #3296; was FAKEMATCH #529).
-       Android sets hierarchy to NULL, which cl stores at [ecx + eax]; the original adds the offset once
-       (add ecx, eax, then [ecx]), which only clearing the whole struct gets (VC6 too stores Android's at [ecx + eax]) */
-    memset(atomicData, 0, sizeof(SkinAtomicData));
+extern void *SkinAtomicDestructor(void *object, RwInt32 offset, RwInt32 size);
 
-    return object;
-}
-
-static void *SkinAtomicDestructor(void *object, RwInt32 offset, RwInt32 size)
-{
-    RpAtomic *atomic = (RpAtomic *)object;
-    SkinAtomicData *atomicData = RPSKINATOMICGETDATA(atomic);
-
-    if (atomicData->hierarchy)
-        atomicData->hierarchy = NULL;
-
-    return object;
-}
-
-static void *SkinAtomicCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
-{
-    const RpAtomic *srcAtomic = (const RpAtomic *)srcObject;
-    const SkinAtomicData *srcAtomicData = RPSKINATOMICGETCONSTDATA(srcAtomic);
-
-    RpAtomic *dstAtomic = (RpAtomic *)dstObject;
-    SkinAtomicData *dstAtomicData = RPSKINATOMICGETDATA(dstAtomic);
-
-    dstAtomicData->hierarchy = srcAtomicData->hierarchy;
-
-    return dstObject;
-}
+extern void *SkinAtomicCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
 
 static RwBool SkinAtomicAlways(void *object, RwInt32 offset, RwInt32 size)
 {
@@ -657,31 +611,6 @@ RwBool RpSkinPluginAttach(void)
     return TRUE;
 }
 
-RpAtomic *RpSkinAtomicSetHAnimHierarchy(RpAtomic *atomic, RpHAnimHierarchy *hierarchy)
-{
-    SkinAtomicData *atomicData = RPSKINATOMICGETDATA(atomic);
-
-    atomicData->hierarchy = hierarchy;
-
-    return atomic;
-}
-
-RpHAnimHierarchy *RpSkinAtomicGetHAnimHierarchy(const RpAtomic *atomic)
-{
-    const SkinAtomicData *atomicData = RPSKINATOMICGETCONSTDATA(atomic);
-
-    return atomicData->hierarchy;
-}
-
-RpSkin *RpSkinGeometryGetSkin(RpGeometry *geometry)
-{
-    RpSkin *skin;
-
-    skin = *RPSKINGEOMETRYGETDATA(geometry);
-
-    return skin;
-}
-
 RpGeometry *RpSkinGeometrySetSkin(RpGeometry *geometry, RpSkin *skin)
 {
     RpSkin *oldSkin;
@@ -729,35 +658,6 @@ RpSkin *RpSkinDestroy(RpSkin *skin)
     RwFreeListFree(_rpSkinGlobals.freeList, skin);
 
     return NULL;
-}
-
-RwUInt32 RpSkinGetNumBones(RpSkin *skin)
-{
-    return skin->boneData.numBones;
-}
-
-const RwMatrixWeights *RpSkinGetVertexBoneWeights(RpSkin *skin)
-{
-    return skin->vertexMaps.matrixWeights;
-}
-
-const RwUInt32 *RpSkinGetVertexBoneIndices(RpSkin *skin)
-{
-    return skin->vertexMaps.matrixIndices;
-}
-
-const RwMatrix *RpSkinGetSkinToBoneMatrices(RpSkin *skin)
-{
-    return skin->boneData.invBoneToSkinMat;
-}
-
-RwBool RpSkinIsSplit(RpSkin *skin)
-{
-    RwBool result;
-
-    result = skin->skinSplitData.numMeshes > 0;
-
-    return result;
 }
 
 RpAtomic *RpSkinAtomicSetType(RpAtomic *atomic, RpSkinType type)
