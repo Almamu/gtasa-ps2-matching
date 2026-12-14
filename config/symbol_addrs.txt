@@ -1250,6 +1250,10 @@ __sinit_train.cpp = 0x00659A40; // type:func
 __sinit_WaterCreatures.cpp = 0x0065A110; // type:func
 __sinit_QuadBike.cpp = 0x0065A2E0; // type:func
 
+// The Bike.cpp initializer at main constructor-table slot 0x0065B5F0 initializes the handlebar offsets.
+__sinit_Bike.cpp = 0x00659EF0; // type:func
+vecTweakHandleBarPos = 0x00824FA0;
+
 // Mission train creation called by CTrain::DoTrainGenerationAndRemoval.
 CreateMissionTrain__6CTrainF7CVectorbUiPP6CTrainPP6CTrainiib = 0x002B87A0; // type:func
 
