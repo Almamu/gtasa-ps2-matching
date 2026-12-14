@@ -322,7 +322,7 @@ nonmatching D_0065B5B4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5B4
-    /* 55B734 0065B5B4 209A6500 */ .word func_00659A20
+    /* 55B734 0065B5B4 209A6500 */ .word __sinit_pedplacement.cpp
 enddlabel D_0065B5B4
 
 nonmatching D_0065B5B8
@@ -399,7 +399,7 @@ nonmatching D_0065B5E0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5E0
-    /* 55B760 0065B5E0 409E6500 */ .word func_00659E40
+    /* 55B760 0065B5E0 409E6500 */ .word __sinit_Gangs.cpp
 enddlabel D_0065B5E0
 
 nonmatching D_0065B5E4
@@ -672,7 +672,7 @@ nonmatching D_0065B67C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B67C
-    /* 55B7FC 0065B67C D0A96500 */ .word func_0065A9D0
+    /* 55B7FC 0065B67C D0A96500 */ .word __sinit_TaskJumpFall.cpp
 enddlabel D_0065B67C
 
 nonmatching D_0065B680
@@ -693,7 +693,7 @@ nonmatching D_0065B688
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B688
-    /* 55B808 0065B688 60AA6500 */ .word func_0065AA60
+    /* 55B808 0065B688 60AA6500 */ .word __sinit_formation.cpp
 enddlabel D_0065B688
 
 nonmatching D_0065B68C
@@ -714,7 +714,7 @@ nonmatching D_0065B694
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B694
-    /* 55B814 0065B694 E0AB6500 */ .word func_0065ABE0
+    /* 55B814 0065B694 E0AB6500 */ .word __sinit_cover.cpp
 enddlabel D_0065B694
 
 nonmatching D_0065B698

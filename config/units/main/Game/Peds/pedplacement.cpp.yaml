@@ -4,5 +4,6 @@ matched:
 - FindZCoorForPed__13CPedPlacementFP7CVector
 - IsPositionClearForPed__13CPedPlacementFRC7CVectorfiPP7CEntityUcUcUc
 - IsPositionClearOfCars__13CPedPlacementFPC4CPed
+- __sinit_pedplacement.cpp
 constants:
   aTempPedColPts: 0x007C35F0

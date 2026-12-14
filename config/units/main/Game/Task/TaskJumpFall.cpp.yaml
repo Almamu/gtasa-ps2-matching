@@ -122,6 +122,7 @@ matched:
 - __dt__24CTaskComplexFallAndGetUpFv
 - __dt__24CTaskComplexInAirAndLandFv
 - __dt__30CTaskComplexGetUpAndStandStillFv
+- __sinit_TaskJumpFall.cpp
 constants:
   ControlSubTask__23CTaskComplexFallToDeathFP4CPed+0x10c: 0x00663868
   CreateColModel__16CTaskSimpleClimbFv+0x38: 0x00663548

@@ -17,3 +17,4 @@ matched:
 - ShouldThisBuildingHaveItsCoverPointsCreated__6CCoverFP9CBuilding
 - Update__6CCoverFv
 - __ct__11CCoverPointFv
+- __sinit_cover.cpp
