@@ -14,7 +14,7 @@ struct PS2PipelineRegistry
 extern PS2PipelineRegistry D_00604A7C;
 extern "C" PS2PipelineRegistry *func_003C1D48(PS2PipelineRegistry *pRegistry, RwUInt32 capacity);
 extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS2PipelineRegistration *pRegistration);
-extern "C" PS2PipelineRegistration *func_003C1E48(PS2PipelineRegistry *pRegistry, RwUInt32 pipelineId);
+extern "C" PS2PipelineRegistration *FindPS2PipelineRegistration(PS2PipelineRegistry *pRegistry, RwUInt32 pipelineId);
 
 extern "C" PS2PipelineRegistration *RegisterPS2Pipeline(PS2PipelineRegistration *pRegistration)
 {
@@ -28,7 +28,7 @@ extern "C" PS2PipelineRegistration *RegisterPS2Pipeline(PS2PipelineRegistration 
 
 extern "C" RxPipeline *GetPS2Pipeline(RwUInt32 pipelineId)
 {
-    PS2PipelineRegistration *pRegistration = func_003C1E48(&D_00604A7C, pipelineId);
+    PS2PipelineRegistration *pRegistration = FindPS2PipelineRegistration(&D_00604A7C, pipelineId);
     return pRegistration ? pRegistration->pPipeline : NULL;
 }
 
@@ -133,4 +133,14 @@ extern "C" RwBool RpPDSPluginAttach(RwInt32 initialCapacity)
     RpAtomicSetStreamRightsCallBack(rwID_PDSPLUGIN, func_003C1988);
     RpWorldSectorSetStreamRightsCallBack(rwID_PDSPLUGIN, func_003C19B8);
     return TRUE;
+}
+
+extern "C" PS2PipelineRegistration *FindPS2PipelineRegistration(PS2PipelineRegistry *pRegistry, RwUInt32 pipelineId)
+{
+    for (RwUInt32 i = 0; i < pRegistry->count; ++i)
+    {
+        if (pipelineId == pRegistry->entries[i].pipelineId)
+            return &pRegistry->entries[i];
+    }
+    return NULL;
 }
