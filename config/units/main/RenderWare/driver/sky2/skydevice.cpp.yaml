@@ -16,6 +16,8 @@ matched:
 - SkyRasterLockPalette
 - SkyTextureSetRaster
 - _rwDeviceRegisterPlugin
+- _skyRasterGetTwiddling
+- _skyRasterSetTwiddling
 constants:
   SkyMipmapStreamGetSize__FPCvii: 0x0035B1B0
   SkyMipmapStreamRead__FP8RwStreamiPvii: 0x0035B0E0

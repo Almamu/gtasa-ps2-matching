@@ -55,6 +55,8 @@ struct SkyRasterStreamState
     RwUInt8 rasterState16[0x28 - 0x16];
     RwUInt32 pixelDataSize;
     RwUInt32 paletteDataSize;
+    RwUInt8 rasterState30[0x36 - 0x30];
+    RwUInt8 twiddlingFlags;
 };
 
 static RwStream *SkyMipmapStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32, RwInt32)
@@ -296,4 +298,38 @@ extern "C" RwBool SkyNativeTextureWrite(void *streamIn, void *textureIn, RwInt32
         return FALSE;
 
     return func_00357340(stream, raster, rasterSize) != NULL;
+}
+
+enum
+{
+    skyRASTERTWIDDLED8 = 0x2,
+    skyRASTERTWIDDLED4 = 0x4
+};
+
+extern "C" RwBool _skyRasterGetTwiddling(const RwRaster *raster)
+{
+    const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, raster, skyRasterExt);
+    return (ext->twiddlingFlags & (skyRASTERTWIDDLED8 | skyRASTERTWIDDLED4)) != 0;
+}
+
+// The driver sets the palette format bit before applying the disable request (0x0035AC98, 0x0035ACC0).
+extern "C" RwRaster *_skyRasterSetTwiddling(RwRaster *raster, RwBool enabled)
+{
+    SkyRasterStreamState *ext = RWPLUGINOFFSET(SkyRasterStreamState, raster, skyRasterExt);
+    const RwUInt32 format = RwRasterGetFormat(raster);
+    if (format & rwRASTERFORMATPAL8)
+    {
+        ext->twiddlingFlags |= skyRASTERTWIDDLED8;
+        if (!enabled)
+            ext->twiddlingFlags &= ~skyRASTERTWIDDLED8;
+        return raster;
+    }
+    else if (format & rwRASTERFORMATPAL4)
+    {
+        ext->twiddlingFlags |= skyRASTERTWIDDLED4;
+        if (!enabled)
+            ext->twiddlingFlags &= ~skyRASTERTWIDDLED4;
+        return raster;
+    }
+    return NULL;
 }
