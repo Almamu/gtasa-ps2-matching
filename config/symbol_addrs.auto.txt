@@ -11158,6 +11158,7 @@ ms_numAnimations__12CAnimManager = 0x0066B2A4;
 ms_numAnimBlocks__12CAnimManager = 0x0066B2A8;
 ms_aAnimAssocGroups__12CAnimManager = 0x0066B2AC;
 ms_numAnimAssocDefinitions__12CAnimManager = 0x0066B2B0;
+memMoved = 0x0066B2B4;
 ClumpOffset = 0x0066B2B8;
 pAmbient = 0x0066B2BC;
 pDirect = 0x0066B2C0;
