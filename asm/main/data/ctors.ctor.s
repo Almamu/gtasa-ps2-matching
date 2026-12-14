@@ -7,7 +7,7 @@
 nonmatching D_0065B500
 
 dlabel D_0065B500
-    /* 55B680 0065B500 007F6500 */ .word func_00657F00
+    /* 55B680 0065B500 007F6500 */ .word __sinit_MemoryMgr.cpp
 enddlabel D_0065B500
 
 nonmatching D_0065B504
