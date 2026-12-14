@@ -416,12 +416,12 @@ void CClouds::RenderSkyPolys()
     CRGBA InterpolatedGreyColour;
     float I = CMaths::Max(0.0f, CMaths::Min(1.0f, (TheCamera.GetPosition().z - 25.0f) / 80.0f));
     I = CMaths::Max(I, CWeather::Foggyness);
-    InterpolatedGreyColour.red = CMaths::MultNorm(CTimeCycle::GetBelowHorizonGreyRed(), (1.0f - I)) +
-                                 CMaths::MultNorm(CTimeCycle::GetFogRed(), I);
-    InterpolatedGreyColour.green = CMaths::MultNorm(CTimeCycle::GetBelowHorizonGreyGreen(), (1.0f - I)) +
-                                   CMaths::MultNorm(CTimeCycle::GetFogGreen(), I);
-    InterpolatedGreyColour.blue = CMaths::MultNorm(CTimeCycle::GetBelowHorizonGreyBlue(), (1.0f - I)) +
-                                  CMaths::MultNorm(CTimeCycle::GetFogBlue(), I);
+    const RwReal belowRed = CMaths::MultNorm(CTimeCycle::GetBelowHorizonGreyRed(), 1.0f - I);
+    InterpolatedGreyColour.red = belowRed + CMaths::MultNorm(CTimeCycle::GetFogRed(), I);
+    const RwReal belowGreen = CMaths::MultNorm(CTimeCycle::GetBelowHorizonGreyGreen(), 1.0f - I);
+    InterpolatedGreyColour.green = belowGreen + CMaths::MultNorm(CTimeCycle::GetFogGreen(), I);
+    const RwReal belowBlue = CMaths::MultNorm(CTimeCycle::GetBelowHorizonGreyBlue(), 1.0f - I);
+    InterpolatedGreyColour.blue = belowBlue + CMaths::MultNorm(CTimeCycle::GetFogBlue(), I);
 
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
@@ -436,35 +436,35 @@ void CClouds::RenderSkyPolys()
     TempBufferVerticesStored = 0;
 
     SetUpOneSkyPoly(Center + (Forward - Right * 1.4f + CVector(0.0f, 0.0f, 0.5f)) * 30.0f,
-                    Center + (Right * 1.4f + Forward + CVector(0.0f, 0.0f, 0.5f)) * 30.0f, Center + (Forward - Right * 1.4f) * 30.0f,
-                    Center + (Right * 1.4f + Forward) * 30.0f, CTimeCycle::GetSkyTopRed(), CTimeCycle::GetSkyTopGreen(),
+                    Center + (Forward + Right * 1.4f + CVector(0.0f, 0.0f, 0.5f)) * 30.0f, Center + (Forward - Right * 1.4f) * 30.0f,
+                    Center + (Forward + Right * 1.4f) * 30.0f, CTimeCycle::GetSkyTopRed(), CTimeCycle::GetSkyTopGreen(),
                     CTimeCycle::GetSkyTopBlue(), CTimeCycle::GetFogRed(), CTimeCycle::GetFogGreen(),
                     CTimeCycle::GetFogBlue());
 
-    SetUpOneSkyPoly(Center + (Forward - Right * 1.4f) * 30.0f, Center + (Right * 1.4f + Forward) * 30.0f,
+    SetUpOneSkyPoly(Center + (Forward - Right * 1.4f) * 30.0f, Center + (Forward + Right * 1.4f) * 30.0f,
                     Center + (Forward - Right * 1.4f - CVector(0.0f, 0.0f, 0.1f)) * 30.0f,
-                    Center + (Right * 1.4f + Forward - CVector(0.0f, 0.0f, 0.1f)) * 30.0f, CTimeCycle::GetFogRed(),
+                    Center + (Forward + Right * 1.4f - CVector(0.0f, 0.0f, 0.1f)) * 30.0f, CTimeCycle::GetFogRed(),
                     CTimeCycle::GetFogGreen(), CTimeCycle::GetFogBlue(), CTimeCycle::GetFogRed(),
                     CTimeCycle::GetFogGreen(), CTimeCycle::GetFogBlue());
 
     SetUpOneSkyPoly(Center + (Forward - Right * 1.4f - CVector(0.0f, 0.0f, 0.1f)) * 30.0f,
-                    Center + (Right * 1.4f + Forward - CVector(0.0f, 0.0f, 0.1f)) * 30.0f,
+                    Center + (Forward + Right * 1.4f - CVector(0.0f, 0.0f, 0.1f)) * 30.0f,
                     Center + (Forward - Right * 1.4f - CVector(0.0f, 0.0f, 0.3f)) * 30.0f,
-                    Center + (Right * 1.4f + Forward - CVector(0.0f, 0.0f, 0.3f)) * 30.0f, CTimeCycle::GetFogRed(),
+                    Center + (Forward + Right * 1.4f - CVector(0.0f, 0.0f, 0.3f)) * 30.0f, CTimeCycle::GetFogRed(),
                     CTimeCycle::GetFogGreen(), CTimeCycle::GetFogBlue(), InterpolatedGreyColour.red,
                     InterpolatedGreyColour.green, InterpolatedGreyColour.blue);
 
     SetUpOneSkyPoly(Center + (Forward - Right * 1.4f + CVector(0.0f, 0.0f, 0.5f)) * 30.0f,
-                    Center + (Right * 1.4f + Forward + CVector(0.0f, 0.0f, 0.5f)) * 30.0f,
+                    Center + (Forward + Right * 1.4f + CVector(0.0f, 0.0f, 0.5f)) * 30.0f,
                     Center + (-Forward - Right * 1.4f + CVector(0.0f, 0.0f, 0.5f)) * 30.0f,
                     Center + (-Forward + Right * 1.4f + CVector(0.0f, 0.0f, 0.5f)) * 30.0f, CTimeCycle::GetSkyTopRed(),
                     CTimeCycle::GetSkyTopGreen(), CTimeCycle::GetSkyTopBlue(), CTimeCycle::GetSkyTopRed(),
                     CTimeCycle::GetSkyTopGreen(), CTimeCycle::GetSkyTopBlue());
 
-    SetUpOneSkyPoly(Center + (Forward - Right * 1.4f - CVector(0.0f, 0.0f, 0.3f)) * 30.0f,
-                    Center + (Right * 1.4f + Forward - CVector(0.0f, 0.0f, 0.3f)) * 30.0f,
-                    Center + (-Forward - Right * 1.4f - CVector(0.0f, 0.0f, 0.3f)) * 30.0f,
-                    Center + (-Forward + Right * 1.4f - CVector(0.0f, 0.0f, 0.3f)) * 30.0f, InterpolatedGreyColour.red,
+    SetUpOneSkyPoly(Center + (Forward - Right * 1.4f + CVector(0.0f, 0.0f, -0.3f)) * 30.0f,
+                    Center + (Forward + Right * 1.4f + CVector(0.0f, 0.0f, -0.3f)) * 30.0f,
+                    Center + (-Forward - Right * 1.4f + CVector(0.0f, 0.0f, -0.3f)) * 30.0f,
+                    Center + (-Forward + Right * 1.4f + CVector(0.0f, 0.0f, -0.3f)) * 30.0f, InterpolatedGreyColour.red,
                     InterpolatedGreyColour.green, InterpolatedGreyColour.blue, InterpolatedGreyColour.red,
                     InterpolatedGreyColour.green, InterpolatedGreyColour.blue);
 

@@ -29,7 +29,7 @@ glabel func_006590B0
     /* 559270 006590F0 1859150C */  jal        __construct_array
     /* 559274 006590F4 10000824 */   addiu     $t0, $zero, 0x10
     /* 559278 006590F8 46000524 */  addiu      $a1, $zero, 0x46
-    /* 55927C 006590FC 0C098427 */  addiu      $a0, $gp, %gp_rel(D_0066BAFC)
+    /* 55927C 006590FC 0C098427 */  addiu      $a0, $gp, %gp_rel(m_BelowHorizonGrey__10CTimeCycle)
     /* 559280 00659100 2D30A000 */  daddu      $a2, $a1, $zero
     /* 559284 00659104 2D38A000 */  daddu      $a3, $a1, $zero
     /* 559288 00659108 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc

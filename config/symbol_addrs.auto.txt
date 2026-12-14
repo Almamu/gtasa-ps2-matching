@@ -11373,6 +11373,7 @@ m_ExtraColour__10CTimeCycle = 0x0066BAEC;
 m_ExtraColourWeatherType__10CTimeCycle = 0x0066BAF0;
 m_bExtraColourOn__10CTimeCycle = 0x0066BAF4;
 m_ExtraColourInter__10CTimeCycle = 0x0066BAF8;
+m_BelowHorizonGrey__10CTimeCycle = 0x0066BAFC;
 m_BrightnessAddedToAmbientRed__10CTimeCycle = 0x0066BB00;
 m_BrightnessAddedToAmbientGreen__10CTimeCycle = 0x0066BB04;
 m_BrightnessAddedToAmbientBlue__10CTimeCycle = 0x0066BB08;
