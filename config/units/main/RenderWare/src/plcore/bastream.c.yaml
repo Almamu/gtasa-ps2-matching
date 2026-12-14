@@ -8,5 +8,6 @@ matched:
 - RwStreamSetFreeListCreateParams
 - RwStreamSkip
 - RwStreamWrite
+- _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv
 - _rwStreamModuleClose
 - _rwStreamModuleOpen
