@@ -737,6 +737,10 @@ __ct__11CBulletInfoFv = 0x0012E0D0; // type:func
 __ct__10CExplosionFv = 0x001301B0; // type:func
 __ct__9CShotInfoFv = 0x00133850; // type:func
 
+// Game logic and garage initializers in the main constructor table at 0x0065B5A4 and 0x0065B5D0.
+__sinit_gamelogic.cpp = 0x00659640; // type:func
+__sinit_garages.cpp = 0x00659C60; // type:func
+
 // The player weapon task reports attacks to the player's group.
 PlayerHasJustAttackedSomeone__10CPlayerPedFv = 0x001A7130; // type:func
 PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
