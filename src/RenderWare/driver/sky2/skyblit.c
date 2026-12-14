@@ -186,10 +186,10 @@ RwBool scaledSpriteClip(RwRect *source, RwRect *destination)
 
 // 0x0035C490: name invented. Rebuilds a blit raster's TEX0, MIPTBP and texture cache sizes once the raster
 // render functions have made it a sub raster of their source, freeing the palette and mip level copies it had.
-// TODO(#1269): near-miss. The original keeps 0x4000 in $fp from before the mip loop (and computes `width >> 6`
-// after the loop's pointer set-up), as if both were hoisted out of the loop; the 32-bit depth case keeps its page
-// count in $v1 so its `<< 11` and store aren't cross-jumped with the 16-bit case's; the final stores and the
-// mip loop's set-up are scheduled differently.
+// TODO(#1269): near-miss (260/273 words). Left: the original computes `width >> 6` after the mip loop's pointer
+// set-up and puts the MIPTBP low word's `li $fp, 0x4000` (not the pointer's addiu) in the first test's delay slot; the
+// 32-bit case multiplies into $v1 (here $v0, then `sll $v1`); the palettised case keeps the page count in $v0 and the
+// palette offset in $v1 (swapped here) with hasPalette's `li` before the shift.
 void skyBlitRasterSetTexRegs(RwRaster *raster)
 {
     SkyBlitRasterExt *ext = RWPLUGINOFFSET(SkyBlitRasterExt, raster, skyRasterExt);
@@ -198,6 +198,8 @@ void skyBlitRasterSetTexRegs(RwRaster *raster)
     RwInt32 bytesPerPixel = (raster->depth + 7) >> 3;
     RwInt32 i;
     RwUInt32 tbw;
+    RwUInt32 size;
+    RwUInt32 mipTbp;
 
     if (ext->palette)
     {
@@ -205,6 +207,7 @@ void skyBlitRasterSetTexRegs(RwRaster *raster)
         ext->palette = NULL;
     }
     tbw = width >> 6;
+    mipTbp = 1 << 14; // MIPTBP1/2's low word: no mip levels, buffer width 1
     for (i = 0; i < 7; i++)
     {
         if (ext->mipPixels[i])
@@ -258,8 +261,9 @@ void skyBlitRasterSetTexRegs(RwRaster *raster)
 
     if (raster->depth > 16)
     {
+        size = ((raster->height + 31) / 32) * ((raster->width + 63) / 64) << 11;
+        ext->texCacheSize = size;
         ext->hasPalette = 0;
-        ext->texCacheSize = ((raster->height + 31) / 32) * ((raster->width + 63) / 64) << 11;
     }
     else if (raster->depth == 16)
     {
@@ -268,8 +272,6 @@ void skyBlitRasterSetTexRegs(RwRaster *raster)
     }
     else
     {
-        RwUInt32 size;
-
         if (raster->depth == 8)
             size = (RwInt32)(((raster->width + 127) / 128) * (unsigned long)(RwUInt32)((raster->height + 63) / 64)) << 11;
         else
@@ -279,9 +281,9 @@ void skyBlitRasterSetTexRegs(RwRaster *raster)
         ext->paletteOffset = (size + 0x800) >> 6;
     }
 
-    ext->mipTbp2Low = 1 << 14;
-    ext->mipTbp1Low = 1 << 14;
-    ext->maxMipLevel = 0;
-    ext->mipTbp2High = 0x400004;
+    ext->mipTbp1Low = mipTbp;
     ext->mipTbp1High = 0x400004;
+    ext->mipTbp2Low = mipTbp;
+    ext->mipTbp2High = 0x400004;
+    ext->maxMipLevel = 0;
 }
