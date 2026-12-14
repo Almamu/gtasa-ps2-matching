@@ -49,7 +49,7 @@ glabel func_0035E490
     /* 25E6A0 0035E520 2130C200 */  addu       $a2, $a2, $v0
     /* 25E6A4 0035E524 1C00A8AF */  sw         $t0, 0x1C($sp)
     /* 25E6A8 0035E528 1800A3AF */  sw         $v1, 0x18($sp)
-    /* 25E6AC 0035E52C AA700D0C */  jal        func_0035C2A8
+    /* 25E6AC 0035E52C AA700D0C */  jal        scaledSpriteClip
     /* 25E6B0 0035E530 1400A6AF */   sw        $a2, 0x14($sp)
     /* 25E6B4 0035E534 62054010 */  beqz       $v0, .L0035FAC0
     /* 25E6B8 0035E538 01000224 */   addiu     $v0, $zero, 0x1

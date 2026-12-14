@@ -104,3 +104,53 @@ RwBool unScaledSpriteClip(RwRect *source, RwRect *destination)
     }
     return FALSE;
 }
+
+// Scale the source crop by the current destination dimensions before each clipped edge.
+RwBool scaledSpriteClip(RwRect *source, RwRect *destination)
+{
+    if (destination->x + destination->w > destClipRect.x &&
+        destination->y + destination->h > destClipRect.y &&
+        destination->x < destClipRect.x + destClipRect.w &&
+        destination->y < destClipRect.y + destClipRect.h)
+    {
+        if (destination->x < destClipRect.x)
+        {
+            const RwInt32 clipped = destClipRect.x - destination->x;
+            const RwInt32 sourceClip = clipped * source->w / destination->w;
+            destination->w -= clipped;
+            source->w -= sourceClip;
+            destination->x = destClipRect.x;
+            source->x += sourceClip;
+        }
+
+        if (destination->x + destination->w > destClipRect.x + destClipRect.w)
+        {
+            const RwInt32 clipped = destination->x + destination->w - (destClipRect.x + destClipRect.w);
+            const RwInt32 sourceClip = clipped * source->w / destination->w;
+            destination->w -= clipped;
+            source->w -= sourceClip;
+        }
+
+        if (destination->y < destClipRect.y)
+        {
+            const RwInt32 clipped = destClipRect.y - destination->y;
+            const RwInt32 sourceClip = clipped * source->h / destination->h;
+            destination->h -= clipped;
+            source->h -= sourceClip;
+            destination->y = destClipRect.y;
+            source->y += sourceClip;
+        }
+
+        if (destination->y + destination->h > destClipRect.y + destClipRect.h)
+        {
+            const RwInt32 clipped = destination->y + destination->h - (destClipRect.y + destClipRect.h);
+            const RwInt32 sourceClip = clipped * source->h / destination->h;
+            destination->h -= clipped;
+            source->h -= sourceClip;
+        }
+
+        if (destination->w > 0 && destination->h > 0 && source->w > 0 && source->h > 0)
+            return TRUE;
+    }
+    return FALSE;
+}
