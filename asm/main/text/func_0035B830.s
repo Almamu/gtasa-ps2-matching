@@ -67,7 +67,7 @@ glabel func_0035B830
     /* 25BA7C 0035B8FC 3000A224 */  addiu      $v0, $a1, 0x30
     /* 25BA80 0035B900 801082AF */  sw         $v0, %gp_rel(D_0066C270)($gp)
     /* 25BA84 0035B904 45000424 */  addiu      $a0, $zero, 0x45
-    /* 25BA88 0035B908 5011838F */  lw         $v1, %gp_rel(D_0066C340)($gp)
+    /* 25BA88 0035B908 5011838F */  lw         $v1, %gp_rel(skyCurRas)($gp)
     /* 25BA8C 0035B90C 1400628C */  lw         $v0, 0x14($v1)
     /* 25BA90 0035B910 1800422C */  sltiu      $v0, $v0, 0x18
     /* 25BA94 0035B914 891B8270 */  pcpyld     $v1, $a0, $v0
@@ -121,7 +121,7 @@ glabel func_0035B830
     /* 25BB4C 0035B9CC 10004224 */  addiu      $v0, $v0, 0x10
     /* 25BB50 0035B9D0 801082AF */  sw         $v0, %gp_rel(D_0066C270)($gp)
     /* 25BB54 0035B9D4 60C887DF */  ld         $a3, %gp_rel(D_00667A50)($gp)
-    /* 25BB58 0035B9D8 5011868F */  lw         $a2, %gp_rel(D_0066C340)($gp)
+    /* 25BB58 0035B9D8 5011868F */  lw         $a2, %gp_rel(skyCurRas)($gp)
     /* 25BB5C 0035B9DC 1FFE0424 */  addiu      $a0, $zero, -0x1E1
     /* 25BB60 0035B9E0 60000524 */  addiu      $a1, $zero, 0x60
     /* 25BB64 0035B9E4 2420E400 */  and        $a0, $a3, $a0
