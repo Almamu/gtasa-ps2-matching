@@ -913,7 +913,7 @@ void CObject::SetIsStatic(bool bIsStatic)
 {
     CEntity::SetIsStatic(bIsStatic);
 
-    if (!bIsStatic && m_nPhysicalFlags.bDoorPhysics && m_fOriginalAngle < OBJECT_ANGLE_SET_ABOVE)
+    if (bIsStatic == false && m_nPhysicalFlags.bDoorPhysics && m_fOriginalAngle < OBJECT_ANGLE_SET_ABOVE)
         m_fOriginalAngle = GetHeading();
 
     m_nPhysicalFlags.bDoorHitEndStop = false;

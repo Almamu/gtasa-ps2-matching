@@ -33,6 +33,7 @@ matched:
 - ReleaseObjectCarriedWithRope__7CObjectFv
 - RemoveFromControlCodeList__7CObjectFv
 - Render__7CObjectFv
+- SetIsStatic__7CObjectFb
 - SetMatrixForTrainCrossing__7CObjectFP7CMatrixf
 - SetNotFreeAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
 - SetObjectTargettable__7CObjectFUc

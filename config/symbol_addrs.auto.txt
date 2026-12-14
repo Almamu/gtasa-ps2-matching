@@ -1227,6 +1227,7 @@ DoBurnEffect__7CObjectFv = 0x001B2760; // type:func
 PreRender__7CObjectFv = 0x001B2A90; // type:func
 Render__7CObjectFv = 0x001B2D90; // type:func
 SpecialEntityPreCollisionStuff__7CObjectFP9CPhysicalbRbRbRbRb = 0x001B2E30; // type:func
+SetIsStatic__7CObjectFb = 0x001B3B80; // type:func
 ProcessSamSiteBehaviour__7CObjectFv = 0x001B3C50; // type:func
 SetMatrixForTrainCrossing__7CObjectFP7CMatrixf = 0x001B41F0; // type:func
 ProcessTrainCrossingBehaviour__7CObjectFv = 0x001B4300; // type:func
