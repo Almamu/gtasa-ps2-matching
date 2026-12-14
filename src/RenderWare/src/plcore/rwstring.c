@@ -1,4 +1,5 @@
 #include <rwplcore.h>
+#include <ctype.h>
 #include <string.h>
 
 #include "batkreg.h"
@@ -276,4 +277,19 @@ RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream)
     }
 
     return NULL;
+}
+
+RwBool IsAbsolutePath(const RwChar *path)
+{
+    RwBool absolute = FALSE;
+
+    if (path)
+    {
+        if (path[0] == '\\' || (isalpha(path[0]) && path[1] == ':'))
+        {
+            absolute = TRUE;
+        }
+    }
+
+    return absolute;
 }
