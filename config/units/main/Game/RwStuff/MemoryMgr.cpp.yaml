@@ -1,13 +1,16 @@
 src: src/Game/RwStuff/MemoryMgr.cpp
 matched:
+- Calloc__10CMemoryMgrFUiUiUi
 - FreeAlign__10CMemoryMgrFPv
 - Free__10CMemoryMgrFPv
 - GetLargestFreeBlock__10CMemoryMgrFv
 - GetMemoryUsed__10CMemoryMgrFi
+- InitMemoryTracking__10CMemoryMgrFi
 - InitScratchPad__10CMemoryMgrFv
 - Init__10CMemoryMgrFv
 - InternalRealloc__10CMemoryMgrFPvUi
 - LockScratchPad__10CMemoryMgrFv
+- MallocAlign__10CMemoryMgrFUiUiUi
 - MallocFromScratchPad__10CMemoryMgrFUi
 - Malloc__10CMemoryMgrFUiUi
 - MoveMemory__10CMemoryMgrFPv

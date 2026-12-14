@@ -190,7 +190,7 @@ void *CMemoryMgr::Malloc(size_t size, uint32 hint)
     while (pMem == NULL)
     {
         ReleaseMemoryMgrSema(gMemoryMgrSema);
-        int32 memUsed = CStreaming::ms_memoryUsed;
+        const int32 memUsed = CStreaming::ms_memoryUsed;
         attempts++;
         CStreaming::MakeSpaceFor(CStreaming::ms_memoryAvailable + 0x3e800 - memUsed);
         if (attempts > 10)
