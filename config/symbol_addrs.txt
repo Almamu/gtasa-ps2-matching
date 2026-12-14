@@ -714,7 +714,9 @@ __dt__18CPtrListSingleLinkFv = 0x0028A860; // type:func
 __ct__18CPtrListSingleLinkFv = 0x0028A8C0; // type:func
 __ct__7CSectorFv = 0x0028AA50; // type:func
 
-// Constructor hooks passed by the model store initializer at 0x00659280.
+// The main constructor-table entry at 0x0065B588 constructs the model stores.
+__sinit_ModelInfo.cpp = 0x00659280; // type:func
+// Element constructors passed by the model store initializer.
 __ct__15CClumpModelInfoFv = 0x0028C260; // type:func
 __ct__16CWeaponModelInfoFv = 0x0028C310; // type:func
 __ct__22CDamageAtomicModelInfoFv = 0x0028C620; // type:func
