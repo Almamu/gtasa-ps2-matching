@@ -720,9 +720,9 @@ glabel func_003A7F90
     /* 2A8B64 003A89E4 26000524 */  addiu      $a1, $zero, 0x26
     /* 2A8B68 003A89E8 18CE040C */  jal        __ct__7CWeaponF11eWeaponTypei
     /* 2A8B6C 003A89EC 88130624 */   addiu     $a2, $zero, 0x1388
-    /* 2A8B70 003A89F0 8200033C */  lui        $v1, %hi(D_0081B2B0)
+    /* 2A8B70 003A89F0 8200033C */  lui        $v1, %hi(vecHunterGunPos__11CAutomobile)
     /* 2A8B74 003A89F4 0001A627 */  addiu      $a2, $sp, 0x100
-    /* 2A8B78 003A89F8 B0B26324 */  addiu      $v1, $v1, %lo(D_0081B2B0)
+    /* 2A8B78 003A89F8 B0B26324 */  addiu      $v1, $v1, %lo(vecHunterGunPos__11CAutomobile)
     /* 2A8B7C 003A89FC D000A427 */  addiu      $a0, $sp, 0xD0
     /* 2A8B80 003A8A00 000062DC */  ld         $v0, 0x0($v1)
     /* 2A8B84 003A8A04 080060C4 */  lwc1       $f0, 0x8($v1)

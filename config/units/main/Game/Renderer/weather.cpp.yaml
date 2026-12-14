@@ -11,9 +11,11 @@ matched:
 - ReleaseWeather__8CWeatherFv
 - RenderRainStreaks__8CWeatherFv
 - SetWeatherToAppropriateTypeNow__8CWeatherFv
+- TwisterPos__8CWeather
 - UpdateInTunnelness__8CWeatherFv
 - UpdateWeatherRegion__8CWeatherFP7CVector
 - Update__8CWeatherFv
+- __sinit_weather.cpp
 constants:
   AddRain__8CWeatherFv+0x3c8: 0x0066BEC4
   AddRain__8CWeatherFv+0x87c: 0x00666F04

@@ -336,7 +336,7 @@ nonmatching D_0065B5BC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5BC
-    /* 55B73C 0065B5BC 809B6500 */ .word func_00659B80
+    /* 55B73C 0065B5BC 809B6500 */ .word __sinit_weather.cpp
 enddlabel D_0065B5BC
 
 nonmatching D_0065B5C0
@@ -392,7 +392,7 @@ nonmatching D_0065B5DC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5DC
-    /* 55B75C 0065B5DC E09D6500 */ .word func_00659DE0
+    /* 55B75C 0065B5DC E09D6500 */ .word __sinit_Heli.cpp
 enddlabel D_0065B5DC
 
 nonmatching D_0065B5E0
@@ -518,7 +518,7 @@ nonmatching D_0065B624
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B624
-    /* 55B7A4 0065B624 80A26500 */ .word func_0065A280
+    /* 55B7A4 0065B624 80A26500 */ .word __sinit_fxManager.cpp
 enddlabel D_0065B624
 
 nonmatching D_0065B628

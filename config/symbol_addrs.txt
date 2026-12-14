@@ -331,9 +331,14 @@ VolumetricClouds_Create__7CCloudsFP7CVector = 0x002F0640; // type:func
 // The PS2 vehicle renderer's carfx1 texture loader (invented name).
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
-// The first virtual weather audio callback at 0x6630A8.
+// The weather audio vtable and its virtual callbacks.
+__vt__21CAEWeatherAudioEntity = 0x006630A0;
 UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds = 0x00599060; // type:func
 VirtualChannelSoundAllocated__21CAEWeatherAudioEntityFsP8CAESound = 0x005993C0; // type:func
+
+// The weather.cpp initializer at main constructor-table slot 0x0065B5BC constructs TwisterPos.
+__sinit_weather.cpp = 0x00659B80; // type:func
+TwisterPos__8CWeather = 0x007C3D20;
 
 // PS2 weather update and rain particle routines.
 Update__8CWeatherFv = 0x002BC5E0; // type:func
@@ -585,6 +590,9 @@ __sinit_Events.cpp = 0x0065A310; // type:func
 
 // The fx.cpp initializer at main constructor-table slot 0x0065B644 constructs the entity-FX list.
 __sinit_fx.cpp = 0x0065A530; // type:func
+
+// The fxManager.cpp initializer at main constructor-table slot 0x0065B624 constructs g_fxMan.
+__sinit_fxManager.cpp = 0x0065A280; // type:func
 
 // PedAttractor.cpp initializer referenced by the main constructor table at 0x0065B5FC.
 __sinit_PedAttractor.cpp = 0x0065A010; // type:func
@@ -1131,6 +1139,9 @@ __sinit_shopping.cpp = 0x0065AA50; // type:func
 // The script switch at 0x00527858 and searchlight array initializer at 0x00659DE0.
 SwitchPoliceHelis__5CHeliFb = 0x00300060; // type:func
 __ct__15HeliSearchLightFv = 0x00300090; // type:func
+// The Heli.cpp initializer at main constructor-table slot 0x0065B5DC constructs the searchlights and gun offset.
+__sinit_Heli.cpp = 0x00659DE0; // type:func
+vecHunterGunPos__11CAutomobile = 0x0081B2B0;
 
 // The PS2 final shutdown calls the TXD store pool destructor, ped stats shutdown and CD stream shutdown.
 FinalShutdown__5CGameFv = 0x00242B60; // type:func
