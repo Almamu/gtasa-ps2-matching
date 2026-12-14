@@ -7,5 +7,13 @@ matched:
 - InitialiseSpecialAnimGroupsAttachedToCharModels__11CTheScriptsFv
 - IsDoorFullyOpen__8CVehicleCFUi
 - IsVecIn2dAngledArea__FR7CVectorfffff
+- ProcessCommands2300To2399__14CRunningScriptFi
+- ProcessCommands2400To2499__14CRunningScriptFi
 - ScriptAttachAnimGroupToCharModel__11CTheScriptsFiPc
 - swap_LT_f_GT___3stdFRfRf_v
+constants:
+  ProcessCommands2300To2399__14CRunningScriptFi+0x38: 0x00652A30
+  ProcessCommands2300To2399__14CRunningScriptFi+0xf74: 0x00668820
+  ProcessCommands2400To2499__14CRunningScriptFi+0x44: 0x00652C10
+  ProcessCommands2400To2499__14CRunningScriptFi+0x110: 0x00668828
+  ProcessCommands2400To2499__14CRunningScriptFi+0x368: 0x00652BC0
