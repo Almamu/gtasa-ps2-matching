@@ -44,6 +44,8 @@ extern "C" int DelayThread(int usec);  // the PS2 waits 1 ms a round in each of 
 // The numbers left bare in this file (#4452): the effects fader's 0.005f step a frame, and the menu volumes' 64
 // (Frontend.h's VOLUME_MAX, which this file doesn't include)
 
+// The PS2 startup routine (0x0065B220) inlines the nested audio entity constructors.
+#pragma inline_depth(6)
 CAudioEngine AudioEngine;
 
 void CAudioEngine::Service()

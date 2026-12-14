@@ -11,13 +11,13 @@ nonmatching func_00658150, 0x40
 
 glabel func_00658150
     /* 5582D0 00658150 6800013C */  lui        $at, %hi(D_00686470)
-    /* 5582D4 00658154 6600023C */  lui        $v0, %hi(D_00663070)
+    /* 5582D4 00658154 6600023C */  lui        $v0, %hi(__vt__23CAEExplosionAudioEntity)
     /* 5582D8 00658158 706420AC */  sw         $zero, %lo(D_00686470)($at)
     /* 5582DC 0065815C 6800043C */  lui        $a0, %hi(D_006864E0)
     /* 5582E0 00658160 6800013C */  lui        $at, %hi(D_006864DC)
     /* 5582E4 00658164 1300053C */  lui        $a1, %hi(__ct__10CExplosionFv)
     /* 5582E8 00658168 DC6420A0 */  sb         $zero, %lo(D_006864DC)($at)
-    /* 5582EC 0065816C 70304224 */  addiu      $v0, $v0, %lo(D_00663070)
+    /* 5582EC 0065816C 70304224 */  addiu      $v0, $v0, %lo(__vt__23CAEExplosionAudioEntity)
     /* 5582F0 00658170 6800013C */  lui        $at, %hi(D_00686460)
     /* 5582F4 00658174 E0648424 */  addiu      $a0, $a0, %lo(D_006864E0)
     /* 5582F8 00658178 606422AC */  sw         $v0, %lo(D_00686460)($at)

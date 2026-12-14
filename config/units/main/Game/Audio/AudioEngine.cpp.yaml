@@ -75,3 +75,4 @@ matched:
 - StopCutsceneTrack__12CAudioEngineFUc
 - StopPoliceScanner__12CAudioEngineFUc
 - StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
+- __sinit_AudioEngine.cpp

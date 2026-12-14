@@ -805,7 +805,7 @@ nonmatching D_0065B6C8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6C8
-    /* 55B848 0065B6C8 20B26500 */ .word func_0065B220
+    /* 55B848 0065B6C8 20B26500 */ .word __sinit_AudioEngine.cpp
 enddlabel D_0065B6C8
 
 nonmatching D_0065B6CC

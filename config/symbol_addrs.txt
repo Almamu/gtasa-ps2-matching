@@ -872,6 +872,14 @@ AE_JETPACK_ROAR_FREQ_RANGE = 0x0066C968;
 AE_SHIRT_FLAP2_BIKE_FREQ_RANGE = 0x0066C974;
 AE_SHIRT_FLAP2_PARACHUTE_FREQ_RANGE = 0x0066C978;
 
+// AudioEngine's main constructor-table entry at 0x0065B6C8 and the nested audio entity vtables it stores.
+__sinit_AudioEngine.cpp = 0x0065B220; // type:func
+__vt__22CAEFrontendAudioEntity = 0x00662FA0;
+__vt__26CAEGlobalWeaponAudioEntity = 0x00663040;
+__vt__23CAECollisionAudioEntity = 0x00663060;
+__vt__23CAEExplosionAudioEntity = 0x00663070;
+__vt__20CAEScriptAudioEntity = 0x00663080;
+
 // The speech-slot array initializer passes these callbacks at 0x0065AE10.
 __dt__16CAEPedSpeechSlotFv = 0x005646E0; // type:func
 __ct__16CAEPedSpeechSlotFv = 0x00564730; // type:func
