@@ -436,10 +436,10 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2E97C 0012E7FC 00000000 */   nop
     /* 2E980 0012E800 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2E984 0012E804 06004010 */  beqz       $v0, .L0012E820
-    /* 2E988 0012E808 6800043C */   lui       $a0, %hi(D_00686460)
+    /* 2E988 0012E808 6800043C */   lui       $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2E98C 0012E80C 81000524 */  addiu      $a1, $zero, 0x81
     /* 2E990 0012E810 00608044 */  mtc1       $zero, $f12
-    /* 2E994 0012E814 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2E994 0012E814 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2E998 0012E818 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2E99C 0012E81C 04002626 */   addiu     $a2, $s1, 0x4
   .L0012E820:
@@ -570,9 +570,9 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2EB60 0012E9E0 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2EB64 0012E9E4 08004010 */  beqz       $v0, .L0012EA08
     /* 2EB68 0012E9E8 10C2023C */   lui       $v0, (0xC2100000 >> 16)
-    /* 2EB6C 0012E9EC 6800043C */  lui        $a0, %hi(D_00686460)
+    /* 2EB6C 0012E9EC 6800043C */  lui        $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2EB70 0012E9F0 00608244 */  mtc1       $v0, $f12
-    /* 2EB74 0012E9F4 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2EB74 0012E9F4 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2EB78 0012E9F8 81000524 */  addiu      $a1, $zero, 0x81
     /* 2EB7C 0012E9FC 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2EB80 0012EA00 04002626 */   addiu     $a2, $s1, 0x4
@@ -711,10 +711,10 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2ED5C 0012EBDC 00000000 */   nop
     /* 2ED60 0012EBE0 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2ED64 0012EBE4 06004010 */  beqz       $v0, .L0012EC00
-    /* 2ED68 0012EBE8 6800043C */   lui       $a0, %hi(D_00686460)
+    /* 2ED68 0012EBE8 6800043C */   lui       $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2ED6C 0012EBEC 81000524 */  addiu      $a1, $zero, 0x81
     /* 2ED70 0012EBF0 00608044 */  mtc1       $zero, $f12
-    /* 2ED74 0012EBF4 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2ED74 0012EBF4 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2ED78 0012EBF8 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2ED7C 0012EBFC 04002626 */   addiu     $a2, $s1, 0x4
   .L0012EC00:
@@ -808,10 +808,10 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2EEC0 0012ED40 00000000 */   nop
     /* 2EEC4 0012ED44 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2EEC8 0012ED48 07004010 */  beqz       $v0, .L0012ED68
-    /* 2EECC 0012ED4C 6800043C */   lui       $a0, %hi(D_00686460)
+    /* 2EECC 0012ED4C 6800043C */   lui       $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2EED0 0012ED50 81000524 */  addiu      $a1, $zero, 0x81
     /* 2EED4 0012ED54 00608044 */  mtc1       $zero, $f12
-    /* 2EED8 0012ED58 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2EED8 0012ED58 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2EEDC 0012ED5C 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2EEE0 0012ED60 04002626 */   addiu     $a2, $s1, 0x4
     /* 2EEE4 0012ED64 00000000 */  nop
@@ -912,10 +912,10 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F034 0012EEB4 00000000 */   nop
     /* 2F038 0012EEB8 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2F03C 0012EEBC 06004010 */  beqz       $v0, .L0012EED8
-    /* 2F040 0012EEC0 6800043C */   lui       $a0, %hi(D_00686460)
+    /* 2F040 0012EEC0 6800043C */   lui       $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2F044 0012EEC4 81000524 */  addiu      $a1, $zero, 0x81
     /* 2F048 0012EEC8 00608044 */  mtc1       $zero, $f12
-    /* 2F04C 0012EECC 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2F04C 0012EECC 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2F050 0012EED0 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2F054 0012EED4 04002626 */   addiu     $a2, $s1, 0x4
   .L0012EED8:
@@ -973,10 +973,10 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F110 0012EF90 0801A0E7 */  swc1       $f0, 0x108($sp)
     /* 2F114 0012EF94 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2F118 0012EF98 3B014010 */  beqz       $v0, .L0012F488
-    /* 2F11C 0012EF9C 6800043C */   lui       $a0, %hi(D_00686460)
+    /* 2F11C 0012EF9C 6800043C */   lui       $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2F120 0012EFA0 81000524 */  addiu      $a1, $zero, 0x81
     /* 2F124 0012EFA4 00608044 */  mtc1       $zero, $f12
-    /* 2F128 0012EFA8 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2F128 0012EFA8 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2F12C 0012EFAC 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2F130 0012EFB0 04002626 */   addiu     $a2, $s1, 0x4
     /* 2F134 0012EFB4 34010010 */  b          .L0012F488
@@ -1016,10 +1016,10 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F1A8 0012F028 140022AE */  sw         $v0, 0x14($s1)
     /* 2F1AC 0012F02C 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2F1B0 0012F030 15014010 */  beqz       $v0, .L0012F488
-    /* 2F1B4 0012F034 6800043C */   lui       $a0, %hi(D_00686460)
+    /* 2F1B4 0012F034 6800043C */   lui       $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2F1B8 0012F038 81000524 */  addiu      $a1, $zero, 0x81
     /* 2F1BC 0012F03C 00608044 */  mtc1       $zero, $f12
-    /* 2F1C0 0012F040 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2F1C0 0012F040 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2F1C4 0012F044 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2F1C8 0012F048 04002626 */   addiu     $a2, $s1, 0x4
     /* 2F1CC 0012F04C 0E010010 */  b          .L0012F488
@@ -1115,10 +1115,10 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F30C 0012F18C 00000000 */   nop
     /* 2F310 0012F190 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2F314 0012F194 06004010 */  beqz       $v0, .L0012F1B0
-    /* 2F318 0012F198 6800043C */   lui       $a0, %hi(D_00686460)
+    /* 2F318 0012F198 6800043C */   lui       $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2F31C 0012F19C 81000524 */  addiu      $a1, $zero, 0x81
     /* 2F320 0012F1A0 00608044 */  mtc1       $zero, $f12
-    /* 2F324 0012F1A4 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2F324 0012F1A4 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2F328 0012F1A8 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2F32C 0012F1AC 04002626 */   addiu     $a2, $s1, 0x4
   .L0012F1B0:
@@ -1216,10 +1216,10 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F474 0012F2F4 00000000 */   nop
     /* 2F478 0012F2F8 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2F47C 0012F2FC 06004010 */  beqz       $v0, .L0012F318
-    /* 2F480 0012F300 6800043C */   lui       $a0, %hi(D_00686460)
+    /* 2F480 0012F300 6800043C */   lui       $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2F484 0012F304 81000524 */  addiu      $a1, $zero, 0x81
     /* 2F488 0012F308 00608044 */  mtc1       $zero, $f12
-    /* 2F48C 0012F30C 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2F48C 0012F30C 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2F490 0012F310 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2F494 0012F314 04002626 */   addiu     $a2, $s1, 0x4
   .L0012F318:
@@ -1317,10 +1317,10 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F5DC 0012F45C 00000000 */   nop
     /* 2F5E0 0012F460 2A002292 */  lbu        $v0, 0x2A($s1)
     /* 2F5E4 0012F464 06004010 */  beqz       $v0, .L0012F480
-    /* 2F5E8 0012F468 6800043C */   lui       $a0, %hi(D_00686460)
+    /* 2F5E8 0012F468 6800043C */   lui       $a0, %hi(m_ExplosionAudioEntity__10CExplosion)
     /* 2F5EC 0012F46C 81000524 */  addiu      $a1, $zero, 0x81
     /* 2F5F0 0012F470 00608044 */  mtc1       $zero, $f12
-    /* 2F5F4 0012F474 60648424 */  addiu      $a0, $a0, %lo(D_00686460)
+    /* 2F5F4 0012F474 60648424 */  addiu      $a0, $a0, %lo(m_ExplosionAudioEntity__10CExplosion)
     /* 2F5F8 0012F478 2C2F160C */  jal        AddAudioEvent__23CAEExplosionAudioEntityFiR7CVectorf
     /* 2F5FC 0012F47C 04002626 */   addiu     $a2, $s1, 0x4
   .L0012F480:

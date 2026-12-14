@@ -102,6 +102,7 @@ matched:
 - __ct__9CColPointFv
 - __dt__11CAutomobileFv
 - __dt__28CEventVehicleDamageCollisionFv
+- __sinit_Automobile.cpp
 - dmgDrawCarCollidingParticles__11CAutomobileFRC7CVectorf11eWeaponType
 constants:
   AddMovingCollisionSpeed__11CAutomobileFR7CVector+0x298: 0x00664E00
@@ -127,5 +128,6 @@ constants:
   RcbanditCheck1CarWheels__11CAutomobileCFR8CPtrList+0x58: 0x0068AB10
   SpawnFlyingComponent__11CAutomobileFiUi+0x118: 0x0064BA00
   pOldMatTexture: 0x0066B3CC
+  vecBARREL_END: 0x0064BAB0
   vecTURBAR: 0x0064BAC0
   vecTURRET_CENTRE: 0x0064BAA0

@@ -49,7 +49,7 @@ nonmatching D_0065B518
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B518
-    /* 55B698 0065B518 50816500 */ .word func_00658150
+    /* 55B698 0065B518 50816500 */ .word __sinit_Explosion.cpp
 enddlabel D_0065B518
 
 nonmatching D_0065B51C
@@ -91,7 +91,7 @@ nonmatching D_0065B530
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B530
-    /* 55B6B0 0065B530 40826500 */ .word func_00658240
+    /* 55B6B0 0065B530 40826500 */ .word __sinit_Automobile.cpp
 enddlabel D_0065B530
 
 nonmatching D_0065B534
