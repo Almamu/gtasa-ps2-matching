@@ -11,6 +11,9 @@ matched:
 - VolumetricCloudsInit__7CCloudsFv
 - VolumetricCloudsRender__7CCloudsFv
 - VolumetricClouds_Create__7CCloudsFP7CVector
+- m_bVolumetricCloudHeightSwitch__7CClouds
+- m_fVolumetricCloudDensity__7CClouds
+- m_fVolumetricCloudWindMoveFactor__7CClouds
 constants:
   Init__7CCloudsFv+0x10: 0x005FFCC8
   Init__7CCloudsFv+0x24: 0x00667518
