@@ -13,7 +13,7 @@ enum
     E_RW_READ = 0x8000001A
 };
 
-static RwBool ChunkIsComplex(RwChunkHeaderInfo *chunkHeaderInfo)
+RwBool ChunkIsComplex(RwChunkHeaderInfo *chunkHeaderInfo)
 {
     switch (chunkHeaderInfo->type)
     {
@@ -37,8 +37,6 @@ static RwBool ChunkIsComplex(RwChunkHeaderInfo *chunkHeaderInfo)
         return TRUE;
     case rwID_WORLD:
         return TRUE;
-    case rwID_SPLINE:
-        return FALSE;
     case rwID_MATRIX:
         return FALSE;
     case rwID_FRAMELIST:
@@ -53,16 +51,6 @@ static RwBool ChunkIsComplex(RwChunkHeaderInfo *chunkHeaderInfo)
         return FALSE;
     case rwID_ATOMIC:
         return TRUE;
-    case rwID_TEXTURENATIVE:
-        return FALSE;
-    case rwID_TEXDICTIONARY:
-        return FALSE;
-    case rwID_ANIMDATABASE:
-        return FALSE;
-    case rwID_IMAGE:
-        return FALSE;
-    case rwID_SKINANIMATION:
-        return FALSE;
     case rwID_GEOMETRYLIST:
         return TRUE;
     }
@@ -108,8 +96,9 @@ static inline RwBool ReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 
 {
     _rwMark mark;
     RwChunkHeaderInfo chunkHeaderInfo;
+    RwBool success = RwStreamRead(stream, &mark, sizeof(mark)) == sizeof(mark);
 
-    if (RwStreamRead(stream, &mark, sizeof(_rwMark)) != sizeof(_rwMark))
+    if (!success)
     {
         SetStreamError(E_RW_READ);
         return FALSE;
@@ -151,7 +140,8 @@ static inline RwBool ReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 
     return TRUE;
 }
 
-RwBool _rwStreamReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version,
+/* _rwStreamReadChunkHeader retains its address-based linker name. */
+RwBool func_00333080(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version,
                                 RwUInt32 *buildNum)
 {
     return ReadChunkHeader(stream, type, length, version, buildNum);
