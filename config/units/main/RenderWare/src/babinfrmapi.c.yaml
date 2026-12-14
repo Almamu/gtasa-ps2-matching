@@ -1,8 +1,12 @@
 src: src/RenderWare/src/babinfrmapi.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
 matched:
 - RwFrameListSetAutoUpdate
 - RwFrameRegisterPluginStream
 - RwFrameSetStreamAlwaysCallBack
 - _rwFrameListDeinitialize
 - _rwFrameListFindFrame
+- _rwFrameListInitialize
+constants:
+  breadthFirst: 0x0033B8A0

@@ -24,7 +24,7 @@ glabel func_00377DC8
     /* 277F74 00377DF4 5000B77F */  sq         $s7, 0x50($sp)
     /* 277F78 00377DF8 4000BFFF */  sd         $ra, 0x40($sp)
     /* 277F7C 00377DFC 0400A58E */  lw         $a1, 0x4($s5)
-    /* 277F80 00377E00 A4ED0C0C */  jal        func_0033B690
+    /* 277F80 00377E00 A4ED0C0C */  jal        _rwFrameListInitialize
     /* 277F84 00377E04 3000A2AF */   sw        $v0, 0x30($sp)
     /* 277F88 00377E08 D1004010 */  beqz       $v0, .L00378150
     /* 277F8C 00377E0C 2D100000 */   daddu     $v0, $zero, $zero
