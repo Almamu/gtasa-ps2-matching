@@ -3970,6 +3970,7 @@ func_00374C20 = 0x00374C20; // type:func
 func_00374CF0 = 0x00374CF0; // type:func
 SkinGeometrySize = 0x00374D90; // type:func
 func_00374E30 = 0x00374E30; // type:func
+_rpSkinGeometryNativeRead = 0x00375218; // type:func
 func_003753F8 = 0x003753F8; // type:func
 _rpWorldChunkInfoRead = 0x00376C58; // type:func
 _rpBinaryWorldOpen = 0x00376DC8; // type:func

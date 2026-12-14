@@ -27,6 +27,7 @@ matched:
 - SkinGeometrySize
 - SkinOpen
 - _rpSkinDeinitialize
+- _rpSkinGeometryNativeRead
 - _rpSkinGetAlignedMatrixCache
 - _rpSkinGetMeshBoneRLE
 - _rpSkinGetMeshBoneRLECount
