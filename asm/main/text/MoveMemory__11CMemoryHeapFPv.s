@@ -19,7 +19,7 @@ glabel MoveMemory__11CMemoryHeapFPv
     /* DF08 0010DD88 2D98A000 */  daddu      $s3, $a1, $zero
     /* DF0C 0010DD8C 1000B17F */  sq         $s1, 0x10($sp)
     /* DF10 0010DD90 2D908000 */  daddu      $s2, $a0, $zero
-    /* DF14 0010DD94 F436040C */  jal        func_0010DBD0
+    /* DF14 0010DD94 F436040C */  jal        WhereShouldMemoryMove__11CMemoryHeapFPv
     /* DF18 0010DD98 0000B07F */   sq        $s0, 0x0($sp)
     /* DF1C 0010DD9C 2D884000 */  daddu      $s1, $v0, $zero
     /* DF20 0010DDA0 33012012 */  beqz       $s1, .L0010E270
