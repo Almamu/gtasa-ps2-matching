@@ -586,9 +586,80 @@ bool8 CPlantMgr::Initialise()
     return true;
 }
 
-struct PS2GrassMesh;
+struct PS2GrassPosition
+{
+    int16 x;
+    int16 y;
+    int16 z;
+    int16 w;
+};
+
+struct PS2GrassTexCoord
+{
+    int16 u;
+    int16 v;
+};
+
+struct PS2GrassMesh
+{
+    PS2GrassPosition positions01[2];
+    PS2GrassTexCoord texCoords01[2];
+    PS2GrassPosition positions23[2];
+    PS2GrassTexCoord texCoords23[2];
+};
+
+static inline void PackGrassPosition(PS2GrassPosition &out, const RwV3d &in)
+{
+    const CVector position(in);
+    const float fixedScale = 4096.0f;
+    out.x = position.x * fixedScale;
+    out.y = position.y * fixedScale;
+    out.z = position.z * fixedScale;
+    out.w = 0;
+}
+
+static inline void PackGrassTexCoord(PS2GrassTexCoord &out, const RwTexCoords &in,
+    const RwV2d &scale, const RwV2d &offset)
+{
+    const float fixedScale = 4096.0f;
+    const float u = offset.x + scale.x * in.u;
+    const float v = offset.y + scale.y * in.v;
+    out.u = u * fixedScale;
+    out.v = v * fixedScale;
+}
+
 PS2GrassMesh *InstanceGrassMesh(PS2GrassMesh *pMesh, RpAtomic *pAtomic, const RwV2d *pTexScale,
-    const RwV2d *pTexOffset);  // 0x0089BB30, name invented
+    const RwV2d *pTexOffset)  // 0x0089BB30, name invented
+{
+    RpGeometry *geometry = RpAtomicGetGeometry(pAtomic);
+    const RwTexCoords *texCoords = RpGeometryGetVertexTexCoords(geometry, rwTEXTURECOORDINATEINDEX0);
+    const RwV3d *positions = RpGeometryGetMorphTarget(geometry, 0)->verts;
+    const RpMeshHeader *header = geometry->mesh;
+    const RpMesh *mesh = reinterpret_cast<const RpMesh *>(
+        reinterpret_cast<const RwUInt8 *>(header) + header->firstMeshOffset + sizeof(RpMeshHeader));
+
+    const int32 numGrassModelVertices = 32;
+    const int32 numVerticesPerPacket = 4;
+    for (int32 i = 0; i < numGrassModelVertices; i += numVerticesPerPacket, ++pMesh)
+    {
+        const RwImVertexIndex *indices = mesh->indices + i;
+        const int32 index0 = indices[0];
+        const int32 index1 = indices[1];
+        const int32 index2 = indices[2];
+        const int32 index3 = indices[3];
+
+        PackGrassPosition(pMesh->positions01[0], positions[index0]);
+        PackGrassPosition(pMesh->positions01[1], positions[index1]);
+        PackGrassTexCoord(pMesh->texCoords01[0], texCoords[index0], *pTexScale, *pTexOffset);
+        PackGrassTexCoord(pMesh->texCoords01[1], texCoords[index1], *pTexScale, *pTexOffset);
+
+        PackGrassPosition(pMesh->positions23[0], positions[index2]);
+        PackGrassPosition(pMesh->positions23[1], positions[index3]);
+        PackGrassTexCoord(pMesh->texCoords23[0], texCoords[index2], *pTexScale, *pTexOffset);
+        PackGrassTexCoord(pMesh->texCoords23[1], texCoords[index3], *pTexScale, *pTexOffset);
+    }
+    return pMesh;
+}
 
 bool8 LoadGrassModelSetPS2(PS2GrassMesh *pModels, const char **ppNames)  // 0x0089BF30, name invented
 {
