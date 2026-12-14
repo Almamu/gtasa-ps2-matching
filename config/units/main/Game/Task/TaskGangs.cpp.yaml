@@ -32,6 +32,7 @@ matched:
 - ControlSubTask__22CTaskComplexGangLeaderFP4CPed
 - ControlSubTask__22CTaskComplexPassObjectFP4CPed
 - ControlSubTask__22CTaskComplexStareAtPedFP4CPed
+- ControlSubTask__22CTaskGangHassleVehicleFP4CPed
 - ControlSubTask__23CTaskComplexSignalAtPedFP4CPed
 - ControlSubTask__23CTaskComplexTrackEntityFP4CPed
 - ControlSubTask__23CTaskGoToVehicleAndLeanFP4CPed
@@ -162,6 +163,10 @@ constants:
   ControlSubTask__22CTaskComplexStareAtPedFP4CPed+0xec: 0x00668368
   ControlSubTask__22CTaskComplexStareAtPedFP4CPed+0x140: 0x00626968
   ControlSubTask__22CTaskComplexStareAtPedFP4CPed+0x1b8: 0x00626978
+  ControlSubTask__22CTaskGangHassleVehicleFP4CPed+0xac: 0x00668330
+  ControlSubTask__22CTaskGangHassleVehicleFP4CPed+0x110: 0x00668338
+  ControlSubTask__22CTaskGangHassleVehicleFP4CPed+0x460: 0x00626950
+  ControlSubTask__22CTaskGangHassleVehicleFP4CPed+0xb68: 0x00663A0C
   ControlSubTask__23CTaskComplexSignalAtPedFP4CPed+0x2c: 0x00668378
   ControlSubTask__23CTaskComplexSignalAtPedFP4CPed+0x8c: 0x00668380
   ControlSubTask__23CTaskGoToVehicleAndLeanFP4CPed+0xfc: 0x00663A10
@@ -196,9 +201,10 @@ shared:
   CalcMoveRatio__23CTaskComplexTrackEntityFP4CPed+0x4: 0x006636CC
   CalcMoveRatio__23CTaskComplexTrackEntityFP4CPed+0x60: 0x00663798
   ControlSubTask__22CTaskComplexGangLeaderFP4CPed+0x220: 0x00663988
+  ControlSubTask__22CTaskGangHassleVehicleFP4CPed+0x6a0: 0x006639E8
+  ControlSubTask__22CTaskGangHassleVehicleFP4CPed+0xb18: 0x00663758
   ControlSubTask__23CTaskGoToVehicleAndLeanFP4CPed+0x19c: 0x00663A14
   ControlSubTask__24CTaskComplexGangFollowerFP4CPed+0x434: 0x00663574
-  CreateFirstSubTask__23CTaskGoToVehicleAndLeanFP4CPed+0x108: 0x006639E8
   CreateNextSubTask__24CTaskComplexGangFollowerFP4CPed+0x19c: 0x00663848
 borrows:
   CalcMoveRatio__23CTaskComplexTrackEntityFP4CPed:

@@ -8246,6 +8246,7 @@ __dt__22CTaskGangHassleVehicleFv = 0x004E2620; // type:func
 Clone__22CTaskGangHassleVehicleCFv = 0x004E2700; // type:func
 CreateNextSubTask__22CTaskGangHassleVehicleFP4CPed = 0x004E2750; // type:func
 CreateFirstSubTask__22CTaskGangHassleVehicleFP4CPed = 0x004E28C0; // type:func
+ControlSubTask__22CTaskGangHassleVehicleFP4CPed = 0x004E2AE0; // type:func
 GetTargetHeading__22CTaskGangHassleVehicleFP4CPed = 0x004E38E0; // type:func
 CalcTargetOffset__22CTaskGangHassleVehicleFv = 0x004E39C0; // type:func
 __ct__18CTaskGangHasslePedFP4CPediii = 0x004E3B80; // type:func
