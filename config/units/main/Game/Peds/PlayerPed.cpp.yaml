@@ -53,6 +53,7 @@ matched:
 - PlayerHasJustAttackedSomeone__10CPlayerPedFv
 - PlayerWantsToAttack__10CPlayerPedFv
 - ProcessAnimGroups__10CPlayerPedFv
+- ProcessControl__10CPlayerPedFv
 - ProcessGroupBehaviour__10CPlayerPedFP4CPad
 - ProcessWeaponSwitch__10CPlayerPedFP4CPad
 - ReactivatePlayerPed__10CPlayerPedFi
@@ -83,17 +84,25 @@ constants:
   MakeThisPedJoinOurGroup__10CPlayerPedFv+0x440: 0x006651A0
   ProcessAnimGroups__10CPlayerPedFv+0x20: 0x00663A30
   ProcessAnimGroups__10CPlayerPedFv+0x224: 0x005F8F90
+  ProcessControl__10CPlayerPedFv+0x2fc: 0x00663A2C
+  ProcessControl__10CPlayerPedFv+0xc94: 0x00663A34
+  ProcessControl__10CPlayerPedFv+0xca4: 0x00663A38
+  ProcessControl__10CPlayerPedFv+0xcb4: 0x00663A3C
   SetPlayerMoveBlendRatio__10CPlayerPedFP7CVector+0xe8: 0x00663688
   __ct__10CPlayerPedFi+0xa0: 0x005F8F80
 shared:
   EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x154: 0x006632C0
   EvaluateTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x198: 0x0066321C
-  FindPedToAttack__10CPlayerPedFv+0x1dc: 0x00663CB0
+  FindPedToAttack__10CPlayerPedFv+0x1dc: 0x00663798
   FindTargetPriority__10CPlayerPedFP7CEntity+0x20: 0x00663988
   FindTargetPriority__10CPlayerPedFP7CEntity+0x78: 0x006639E8
   FindTargetPriority__10CPlayerPedFP7CEntity+0xac: 0x00663308
   FindWeaponLockOnTarget__10CPlayerPedFv+0x274: 0x00663498
   LOSBlockedBetweenPeds__FP7CEntityP7CEntity+0x50: 0x006634A4
+  ProcessControl__10CPlayerPedFv+0x22c: 0x00663298
+  ProcessControl__10CPlayerPedFv+0x244: 0x006638E4
+  ProcessControl__10CPlayerPedFv+0x9b8: 0x00663848
+  ProcessControl__10CPlayerPedFv+0xc84: 0x006636AC
 copies:
   EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb:
     EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x15c: 0x00663670
@@ -116,3 +125,5 @@ borrows:
     FindPedToAttack__10CPlayerPedFv+0x1dc: 0x006635FC
   FindTargetPriority__10CPlayerPedFP7CEntity:
     FindTargetPriority__10CPlayerPedFP7CEntity+0x20: 0x0066364C
+  GetWeaponRadiusOnScreen__10CPlayerPedFv:
+    FindPedToAttack__10CPlayerPedFv+0x1dc: 0x00663CB0
