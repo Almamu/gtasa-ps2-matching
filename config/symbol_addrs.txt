@@ -1264,6 +1264,9 @@ RemoveRandomPassenger__6CTrainFv = 0x002B7EA0; // type:func
 AddNearbyPedAsRandomPassenger__6CTrainFv = 0x002B80F0; // type:func
 // Main constructor table entries for the train, water-creature and quad-bike initializers.
 __sinit_train.cpp = 0x00659A40; // type:func
+__sinit_occlusion.cpp = 0x0065A090; // type:func
+gOccluderCoors = 0x008343D0;
+gOccluderCoorsOnScreen = 0x00834460;
 __sinit_WaterCreatures.cpp = 0x0065A110; // type:func
 __sinit_QuadBike.cpp = 0x0065A2E0; // type:func
 

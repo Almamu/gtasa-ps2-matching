@@ -469,7 +469,7 @@ nonmatching D_0065B608
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B608
-    /* 55B788 0065B608 90A06500 */ .word func_0065A090
+    /* 55B788 0065B608 90A06500 */ .word __sinit_occlusion.cpp
 enddlabel D_0065B608
 
 nonmatching D_0065B60C
