@@ -104,6 +104,8 @@ enum
 class CMemoryCardInfo
 {
 public:
+    CMemoryCardInfo();
+
     int8 field_0;  // 0x00
     bool8 bHasValidSave;  // 0x01: the card's save checked out (0x88F698)
     int32 port;  // 0x04
@@ -117,6 +119,8 @@ public:
 class CMemoryCard
 {
 public:
+    CMemoryCard();
+
     CMemoryCardInfo Cards[2];  // 0x000
     int8 CurrentCard;  // 0xc80
     const char *pErrorMessage;  // 0xc84: the GXT key of the error's message (0x890600)

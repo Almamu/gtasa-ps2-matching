@@ -1,0 +1,3 @@
+src: src/Game/SaveLoad/MemoryCard.cpp
+matched:
+- __sinit_MemoryCard.cpp
