@@ -98,7 +98,7 @@ nonmatching D_0065B534
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B534
-    /* 55B6B4 0065B534 80836500 */ .word func_00658380
+    /* 55B6B4 0065B534 80836500 */ .word __sinit_boat.cpp
 enddlabel D_0065B534
 
 nonmatching D_0065B538

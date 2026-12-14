@@ -18,6 +18,8 @@ matched:
 - Teleport__5CBoatF7CVectorUc
 - __ct__5CBoatFiUc
 - __dt__5CBoatFv
+- __sinit_boat.cpp
+- fTimeMult
 constants:
   KeepWaterOutIndices: 0x0068AB70
   KeepWaterOutVertices: 0x0068AB80
