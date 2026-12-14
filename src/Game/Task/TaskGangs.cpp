@@ -3092,10 +3092,6 @@ CTask *CTaskComplexProstituteSolicit::CreateNextSubTask(CPed *pPed)
     return pNextSubTask;
 }
 
-// From Android's, with three forms the asm shows: the original calls CPedIntelligence::GetNearbyPeds out of line before
-// the scan loop (#1045's form, the index inside the loop), and CMaths::Min and Max for the shake's force (404330,
-// 420800); the force's product is multiplied at its push; and the audio test is `and ebp, 0FFFFh; cmp ebp, 0FFh`,
-// `(iRand & 0xffff) < 255` and not a 16-bit compare.
 CTask *CTaskComplexProstituteSolicit::ControlSubTask(CPed *pPed)
 {
     if (m_bHavingSex && !m_bSexCamModeEnabled)
@@ -3105,19 +3101,19 @@ CTask *CTaskComplexProstituteSolicit::ControlSubTask(CPed *pPed)
 
     int iNewSubTaskType = CTaskTypes::TASK_NONE;
 
-    if (IsTaskValid(pPed, m_pPunterPed) == false)
+    if (!IsTaskValid(pPed, m_pPunterPed))
     {
-        m_bSexCamModeEnabled = false;
         m_bHadEnough = true;
+        m_bSexCamModeEnabled = false;
     }
 
-    int iTimeDeltaInMs = CTimer::GetTimeElapsedInMilliseconds();
+    int32 iTimeDeltaInMs = 1000.0f * CTimer::GetTimeStepInSeconds();
 
     if (m_bHadEnough)
     {
         if (m_iShagTimeLeft)
         {
-            m_iShagTimeLeft -= iTimeDeltaInMs;
+            m_iShagTimeLeft -= (int16)iTimeDeltaInMs;
             if (m_iShagTimeLeft > 0)
                 return m_pSubTask;
 
@@ -3161,15 +3157,15 @@ CTask *CTaskComplexProstituteSolicit::ControlSubTask(CPed *pPed)
         if (TheCamera.WhoIsInControlOfTheCamera == SCRIPT_CAM_CONTROL)
         {
             m_iLastTimeCarMoving = iTimeInMs;
-            m_bWaitAfterEnteringCar = true;
             m_bSexCamModeEnabled = false;
+            m_bWaitAfterEnteringCar = true;
             m_bNoMoreHealth = true;
             m_iShagTimeLeft = PROSTITUTE_SHAG_RESUME_TIME;
 
             return m_pSubTask;
         }
 
-        CVector vSpeedPerSec = m_pPunterPed->m_pMyVehicle->m_vecMoveSpeed * 50.0f;
+        CVector vSpeedPerSec = 50.0f * m_pPunterPed->m_pMyVehicle->m_vecMoveSpeed;
         float fVelSqr = vSpeedPerSec.MagnitudeSqr();
 
         bool bCarIsStopped = fVelSqr < ms_fSlowEnoughSpeedForSexSqr;
@@ -3270,8 +3266,6 @@ CTask *CTaskComplexProstituteSolicit::ControlSubTask(CPed *pPed)
                 m_bWaitingToStopInSecludedSpot = true;
                 m_bNoMoreHealth = true;
 
-                // Android's chain has the pad's 8000 store last (`else if (!bPadQuitPressed) {...} else`): the
-                // original's failed pad path goes straight to it, which cl 13 gives only with it ahead of the 3000 test
                 if (bPadQuitPressed && (iRand < 0x7fffffff / 4 || m_iShagTimeLeft < PROSTITUTE_SHAG_NEARLY_OVER_TIME))
                 {
                     m_bHadEnough = true;
@@ -3279,23 +3273,26 @@ CTask *CTaskComplexProstituteSolicit::ControlSubTask(CPed *pPed)
                     char *pString = TheText.Get("PROS_09");
                     CMessages::AddMessage(pString, PROSTITUTE_MESSAGE_TIME, 1, true);
                 }
-                else if (bPadQuitPressed)
-                    m_iShagTimeLeft = PROSTITUTE_SHAG_RESUME_TIME;
-                else if (m_iShagTimeLeft < PROSTITUTE_SHAG_NEARLY_OVER_TIME)
+                else if (!bPadQuitPressed)
                 {
-                    m_bHadEnough = true;
-                    m_iShagTimeLeft = 0;
+                    if (m_iShagTimeLeft < PROSTITUTE_SHAG_NEARLY_OVER_TIME)
+                    {
+                        m_bHadEnough = true;
+                        m_iShagTimeLeft = 0;
+                    }
+                    else
+                    {
+                        char *pString = TheText.Get("PROS_01");
+                        CMessages::AddMessage(pString, PROSTITUTE_MESSAGE_TIME, 1, true);
+                        m_iShagTimeLeft = PROSTITUTE_SHAG_RESUME_TIME;
+                    }
                 }
                 else
-                {
-                    char *pString = TheText.Get("PROS_01");
-                    CMessages::AddMessage(pString, PROSTITUTE_MESSAGE_TIME, 1, true);
                     m_iShagTimeLeft = PROSTITUTE_SHAG_RESUME_TIME;
-                }
             }
             else
             {
-                m_iShaggingFreq -= iTimeDeltaInMs;
+                m_iShaggingFreq -= (int16)iTimeDeltaInMs;
                 if (m_iShaggingFreq <= 0)
                 {
                     float fRand =
@@ -3323,15 +3320,10 @@ CTask *CTaskComplexProstituteSolicit::ControlSubTask(CPed *pPed)
                         CMaths::Max(CMaths::Min(PROSTITUTE_BOUNCE_MAX_FORCE, fVehicleMass / PROSTITUTE_BOUNCE_MASS_DIV),
                                     fPunterMass);
 
-                    // each arm subtracts, where Android selects the vector (#2754): libGTASA's offset loads and
-                    // subtractions (51c264-51c274) have no rows of their own, as r15c gives this form (clang sinks the
-                    // two arms' copies into one with a merged location); Android's select gives each its own row. The
-                    // columns agree: the product at 5291:13 and the test at 5293:7 put `fRand * fForceVal` and the
-                    // unbracketed `(iRand & 1) ?` each at the start of an argument line
-                    m_pPunterPed->m_pMyVehicle->ApplyTurnForce(
-                        0.0f, 0.0f, fRand * fForceVal,
-                        (iRand & 1) ? vPedPos.x - vVehiclePos.x : pPed->GetPosition().x - vVehiclePos.x,
-                        (iRand & 1) ? vPedPos.y - vVehiclePos.y : pPed->GetPosition().y - vVehiclePos.y, 0.0f);
+                    float fOffsetY = (iRand & 1) ? vPedPos.y - vVehiclePos.y : pPed->GetPosition().y - vVehiclePos.y;
+                    float fOffsetX = (iRand & 1) ? vPedPos.x - vVehiclePos.x : pPed->GetPosition().x - vVehiclePos.x;
+                    CVehicle *pVehicle = m_pPunterPed->m_pMyVehicle;
+                    pVehicle->ApplyTurnForce(CVector(0.0f, 0.0f, fRand * fForceVal), CVector(fOffsetX, fOffsetY, 0.0f));
 
                     m_pPunterPed->m_pMyVehicle->m_VehicleAudioEntity.AddAudioEvent(AUDIO_EVENT_SUSPENSION_BOUNCE, 0.0f);
 
@@ -3346,12 +3338,12 @@ CTask *CTaskComplexProstituteSolicit::ControlSubTask(CPed *pPed)
                     }
                 }
 
-                m_iShagTimeLeft -= iTimeDeltaInMs;
+                m_iShagTimeLeft -= (int16)iTimeDeltaInMs;
                 if (m_iShagTimeLeft <= 0)
                 {
                     m_iShagTimeLeft = PROSTITUTE_SHAG_END_TIME;
-                    m_bHavingSex = false;
                     m_bHadEnough = true;
+                    m_bHavingSex = false;
                 }
 
                 if (iTimeInMs - m_iSecondsCounter > 1000)
@@ -3373,8 +3365,8 @@ CTask *CTaskComplexProstituteSolicit::ControlSubTask(CPed *pPed)
                     else
                     {
                         pPlayerInfo->Score = 0;
-                        m_bHavingSex = false;
                         m_bHadEnough = true;
+                        m_bHavingSex = false;
                         m_iShagTimeLeft = 0;
 
                         CMessages::ClearMessages(false);

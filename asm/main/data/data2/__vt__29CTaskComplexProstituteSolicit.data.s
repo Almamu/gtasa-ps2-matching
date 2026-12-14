@@ -19,7 +19,7 @@ dlabel __vt__29CTaskComplexProstituteSolicit
     /* 562864 006626E4 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 562868 006626E8 B06F4E00 */ .word CreateNextSubTask__29CTaskComplexProstituteSolicitFP4CPed
     /* 56286C 006626EC 906E4E00 */ .word CreateFirstSubTask__29CTaskComplexProstituteSolicitFP4CPed
-    /* 562870 006626F0 F0724E00 */ .word func_004E72F0
+    /* 562870 006626F0 F0724E00 */ .word ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed
     /* 562874 006626F4 00000000 */ .word 0x00000000
     /* 562878 006626F8 00000000 */ .word 0x00000000
     /* 56287C 006626FC 00000000 */ .word 0x00000000
