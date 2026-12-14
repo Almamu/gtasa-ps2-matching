@@ -560,6 +560,9 @@ __vt__39CPedGroupDefaultTaskAllocatorStandStill = 0x00661F00;
 __vt__42CPedGroupDefaultTaskAllocatorFollowLimited = 0x00661F10;
 __vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans = 0x00661F20;
 
+// WaterLevel.cpp initializer referenced by the main constructor table at 0x0065B544.
+__sinit_WaterLevel.cpp = 0x00658680; // type:func
+
 // AnimManager.cpp initializer referenced by the main constructor table at 0x0065B504.
 __sinit_AnimManager.cpp = 0x00657F40; // type:func
 

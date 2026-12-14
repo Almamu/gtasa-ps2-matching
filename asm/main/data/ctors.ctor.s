@@ -126,7 +126,7 @@ nonmatching D_0065B544
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B544
-    /* 55B6C4 0065B544 80866500 */ .word func_00658680
+    /* 55B6C4 0065B544 80866500 */ .word __sinit_WaterLevel.cpp
 enddlabel D_0065B544
 
 nonmatching D_0065B548

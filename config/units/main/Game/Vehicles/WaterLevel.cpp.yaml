@@ -47,6 +47,7 @@ matched:
 - WaterLevelInitialise__11CWaterLevelFv
 - __ct__12CWaterVertexFv
 - __ct__17CWaterRenderEntryFv
+- __sinit_WaterLevel.cpp
 constants:
   AlphaMain: 0x00664FA8
   CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy+0x6c: 0x0064BDE0
