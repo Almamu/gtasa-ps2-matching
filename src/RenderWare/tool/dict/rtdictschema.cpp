@@ -250,7 +250,9 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
 /* Near miss: the game's loop isn't rotated: the entry test comes first with the increment just before it (0x4fdb48),
    the start jumps over the increment, both share one beq (0x4fdb50), and the removal follows the loop, falling into the
    return; this rotates the loop (test at the bottom, removal in the middle). while/for/for (;;)/break/goto shapes don't
-   give it. TODO(#942) */
+   give it. for (;;) with `if (iter.cur == iter.end) return NULL;` at the top and a break after the removal gets the
+   game's block order, but its test reloads iter.cur where the game compares the value just stored (v0) and only the
+   body reloads it. TODO(#942) */
 RtDict *RtDictRemoveEntry(RtDict *dict, RtDictEntryType entry)
 {
     Iterator iter;

@@ -95,7 +95,9 @@ struct RxPipelineNodeTopSortData
 /* TODO(#1041): not matched yet (214/262 words): the outputs' shuffle copies with the destination in a copy of `output`
    and checks only its alignment, where the original copies from a separate next-output pointer (an `or` of both
    addresses' low bits) and moves `output` itself; the registers of the loops after it differ from there on. Written as
-   the PC version's (output = nextOutput) it gets the `or` but still copies the destination (184/262). */
+   the PC version's (output = nextOutput) it gets the `or` but still copies the destination (184/262). With the copy
+   first and `output = nextOutput; nextOutput = output + RXNODEMAXOUTPUTS;` after it, the destination is `output`
+   itself as in the game, but gcse then reuses the copy's end pointer for nextOutput (two extra moves, 264 words). */
 RxPipelineNode *PipelineNodeDestroy(RxPipelineNode *node, RxPipeline *pipeline)
 {
     if (pipeline->locked == FALSE)

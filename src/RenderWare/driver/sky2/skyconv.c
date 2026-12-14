@@ -474,9 +474,11 @@ static void SkyRGBAFrom8888(RwRGBA *color, RwUInt32 pixel)
 
 // Reads a raster back into an image of its size: palettised images take the raster's palette (and its indices, a 4-bit
 // raster's unpacked to a byte each), 32-bit ones the colours themselves (0x003617C0).
-// TODO(#1283): 630/978 words match; same size and shape. What's left is register allocation: the shared x counter
-// is t4 in the original (t0 here) and the palette pointer a1 (a2 here), which renames the temporaries of every
-// palette loop and the 32-bit image's palettised rows.
+// TODO(#1283): 744/978 words match; same size and shape. One counter, i, serves the palette loops and the pixel loops
+// alike (a separate x was 630/978). What's left is the palette pointer: a1 in the original, a2 here; the original
+// copies it into a2 before each palette loop and loop.c ends the loop on the source pointer (src + 0x20), where this
+// ends it on the palette giv (palette + 0x40), which renames the temporaries of every palette loop. Swapping the
+// helpers' parameters, statement macros, palette + i, a pointer walk and declaration orders don't change it.
 RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
 {
     RwImage *image = (RwImage *)imageIn;
@@ -486,7 +488,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
     RwUInt8 *srcPixels;
     RwUInt8 *dstPixels;
     RwRGBA *palette;
-    RwInt32 i, x, y;
+    RwInt32 i, y;
 
     if (!rasterLocked && !RwRasterLock(raster, 0, rwRASTERLOCKREAD))
         return FALSE;
@@ -532,9 +534,9 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt8 *src = srcPixels;
                 RwUInt8 *dst = dstPixels;
 
-                for (x = 0; x < raster->width; x++)
+                for (i = 0; i < raster->width; i++)
                 {
-                    if ((x + raster->nOffsetX) & 1)
+                    if ((i + raster->nOffsetX) & 1)
                         *dst = *src++ >> 4;
                     else
                         *dst = *src & 0x0F;
@@ -583,9 +585,9 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt8 *src = srcPixels;
                 RwUInt8 *dst = dstPixels;
 
-                for (x = 0; x < raster->width; x++)
+                for (i = 0; i < raster->width; i++)
                 {
-                    if ((x + raster->nOffsetX) & 1)
+                    if ((i + raster->nOffsetX) & 1)
                         *dst = *src++ >> 4;
                     else
                         *dst = *src & 0x0F;
@@ -645,11 +647,11 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt16 *rasterPalette = (const RwUInt16 *)raster->palette;
                 const RwUInt8 *src = srcPixels;
 
-                for (x = 0; x < raster->width; x++)
+                for (i = 0; i < raster->width; i++)
                 {
                     RwUInt32 index;
 
-                    if ((x + raster->nOffsetX) & 1)
+                    if ((i + raster->nOffsetX) & 1)
                         index = *src++ >> 4;
                     else
                         index = *src & 0x0F;
@@ -663,11 +665,11 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt32 *rasterPalette = (const RwUInt32 *)raster->palette;
                 const RwUInt8 *src = srcPixels;
 
-                for (x = 0; x < raster->width; x++)
+                for (i = 0; i < raster->width; i++)
                 {
                     RwUInt32 index;
 
-                    if ((x + raster->nOffsetX) & 1)
+                    if ((i + raster->nOffsetX) & 1)
                         index = *src++ >> 4;
                     else
                         index = *src & 0x0F;
@@ -682,7 +684,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt16 *rasterPalette = (const RwUInt16 *)raster->palette;
                 const RwUInt8 *src = srcPixels;
 
-                for (x = 0; x < raster->width; x++)
+                for (i = 0; i < raster->width; i++)
                 {
                     const RwUInt32 index = *src++;
 
@@ -696,7 +698,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt32 *rasterPalette = (const RwUInt32 *)raster->palette;
                 const RwUInt8 *src = srcPixels;
 
-                for (x = 0; x < raster->width; x++)
+                for (i = 0; i < raster->width; i++)
                 {
                     const RwUInt32 index = *src++;
 
@@ -710,7 +712,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
             {
                 const RwUInt16 *src = (const RwUInt16 *)srcPixels;
 
-                for (x = 0; x < raster->width; x++)
+                for (i = 0; i < raster->width; i++)
                 {
                     SkyRGBAFrom1555(dst, *src++);
                     dst++;
@@ -721,7 +723,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
             {
                 const RwUInt8 *src = srcPixels;
 
-                for (x = 0; x < raster->width; x++)
+                for (i = 0; i < raster->width; i++)
                 {
                     const RwUInt32 pixel = src[0] | (src[1] << 8) | (src[2] << 16);
 
@@ -738,7 +740,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
             {
                 const RwUInt32 *src = (const RwUInt32 *)srcPixels;
 
-                for (x = 0; x < raster->width; x++)
+                for (i = 0; i < raster->width; i++)
                 {
                     SkyRGBAFrom8888(dst, *src++);
                     dst++;
