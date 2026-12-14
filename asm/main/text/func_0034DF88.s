@@ -70,7 +70,7 @@ glabel func_0034DF88
     /* 24E1D4 0034E054 AC1080AF */  sw         $zero, %gp_rel(D_0066C29C)($gp)
     /* 24E1D8 0034E058 B01080AF */  sw         $zero, %gp_rel(D_0066C2A0)($gp)
   .L0034E05C:
-    /* 24E1DC 0034E05C DC10858F */  lw         $a1, %gp_rel(D_0066C2CC)($gp)
+    /* 24E1DC 0034E05C DC10858F */  lw         $a1, %gp_rel(rwDMABufCtrlPtr)($gp)
     /* 24E1E0 0034E060 D810828F */  lw         $v0, %gp_rel(D_0066C2C8)($gp)
     /* 24E1E4 0034E064 2B10A200 */  sltu       $v0, $a1, $v0
     /* 24E1E8 0034E068 05004010 */  beqz       $v0, .L0034E080
@@ -78,7 +78,7 @@ glabel func_0034DF88
     /* 24E1F0 0034E070 0000B0AC */  sw         $s0, 0x0($a1)
     /* 24E1F4 0034E074 0400B1AC */  sw         $s1, 0x4($a1)
     /* 24E1F8 0034E078 1B000010 */  b          .L0034E0E8
-    /* 24E1FC 0034E07C DC1082AF */   sw        $v0, %gp_rel(D_0066C2CC)($gp)
+    /* 24E1FC 0034E07C DC1082AF */   sw        $v0, %gp_rel(rwDMABufCtrlPtr)($gp)
   .L0034E080:
     /* 24E200 0034E080 D410828F */  lw         $v0, %gp_rel(D_0066C2C4)($gp)
     /* 24E204 0034E084 FFFF033C */  lui        $v1, (0xFFFFFFC0 >> 16)
@@ -93,7 +93,7 @@ glabel func_0034DF88
     /* 24E228 0034E0A8 0000B0AC */  sw         $s0, 0x0($a1)
     /* 24E22C 0034E0AC 0400B1AC */  sw         $s1, 0x4($a1)
     /* 24E230 0034E0B0 5C370D0C */  jal        func_0034DD70
-    /* 24E234 0034E0B4 DC1082AF */   sw        $v0, %gp_rel(D_0066C2CC)($gp)
+    /* 24E234 0034E0B4 DC1082AF */   sw        $v0, %gp_rel(rwDMABufCtrlPtr)($gp)
     /* 24E238 0034E0B8 0C000010 */  b          .L0034E0EC
     /* 24E23C 0034E0BC 2000B07B */   lq        $s0, 0x20($sp)
   .L0034E0C0:
@@ -106,7 +106,7 @@ glabel func_0034DF88
     /* 24E258 0034E0D8 D81082AF */  sw         $v0, %gp_rel(D_0066C2C8)($gp)
     /* 24E25C 0034E0DC 0000D0AC */  sw         $s0, 0x0($a2)
     /* 24E260 0034E0E0 0400D1AC */  sw         $s1, 0x4($a2)
-    /* 24E264 0034E0E4 DC1083AF */  sw         $v1, %gp_rel(D_0066C2CC)($gp)
+    /* 24E264 0034E0E4 DC1083AF */  sw         $v1, %gp_rel(rwDMABufCtrlPtr)($gp)
   .L0034E0E8:
     /* 24E268 0034E0E8 2000B07B */  lq         $s0, 0x20($sp)
   .L0034E0EC:

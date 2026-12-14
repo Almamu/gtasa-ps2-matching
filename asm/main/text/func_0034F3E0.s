@@ -23,20 +23,20 @@ glabel func_0034F3E0
     /* 24F588 0034F408 2D300000 */   daddu     $a2, $zero, $zero
     /* 24F58C 0034F40C FFFF1124 */  addiu      $s1, $zero, -0x1
     /* 24F590 0034F410 39005110 */  beq        $v0, $s1, .L0034F4F8
-    /* 24F594 0034F414 E8C782AF */   sw        $v0, %gp_rel(D_006679D8)($gp)
-    /* 24F598 0034F418 3500023C */  lui        $v0, %hi(func_0034D118)
+    /* 24F594 0034F414 E8C782AF */   sw        $v0, %gp_rel(rwVSYNCHandlerHid)($gp)
+    /* 24F598 0034F418 3500023C */  lui        $v0, %hi(rwDMAHandler)
     /* 24F59C 0034F41C 01000424 */  addiu      $a0, $zero, 0x1
-    /* 24F5A0 0034F420 18D15024 */  addiu      $s0, $v0, %lo(func_0034D118)
+    /* 24F5A0 0034F420 18D15024 */  addiu      $s0, $v0, %lo(rwDMAHandler)
     /* 24F5A4 0034F424 2D300000 */  daddu      $a2, $zero, $zero
     /* 24F5A8 0034F428 6CED140C */  jal        AddDmacHandler
     /* 24F5AC 0034F42C 2D280002 */   daddu     $a1, $s0, $zero
     /* 24F5B0 0034F430 06005114 */  bne        $v0, $s1, .L0034F44C
-    /* 24F5B4 0034F434 ECC782AF */   sw        $v0, %gp_rel(D_006679DC)($gp)
-    /* 24F5B8 0034F438 E8C7858F */  lw         $a1, %gp_rel(D_006679D8)($gp)
+    /* 24F5B4 0034F434 ECC782AF */   sw        $v0, %gp_rel(rwDMAHandlerVIF1Hid)($gp)
+    /* 24F5B8 0034F438 E8C7858F */  lw         $a1, %gp_rel(rwVSYNCHandlerHid)($gp)
     /* 24F5BC 0034F43C 68ED140C */  jal        RemoveIntcHandler
     /* 24F5C0 0034F440 02000424 */   addiu     $a0, $zero, 0x2
     /* 24F5C4 0034F444 2C000010 */  b          .L0034F4F8
-    /* 24F5C8 0034F448 E8C791AF */   sw        $s1, %gp_rel(D_006679D8)($gp)
+    /* 24F5C8 0034F448 E8C791AF */   sw        $s1, %gp_rel(rwVSYNCHandlerHid)($gp)
   .L0034F44C:
     /* 24F5CC 0034F44C 2D280002 */  daddu      $a1, $s0, $zero
     /* 24F5D0 0034F450 02000424 */  addiu      $a0, $zero, 0x2
@@ -44,18 +44,18 @@ glabel func_0034F3E0
     /* 24F5D8 0034F458 2D300000 */   daddu     $a2, $zero, $zero
     /* 24F5DC 0034F45C 2D804000 */  daddu      $s0, $v0, $zero
     /* 24F5E0 0034F460 1D001112 */  beq        $s0, $s1, .L0034F4D8
-    /* 24F5E4 0034F464 F0C790AF */   sw        $s0, %gp_rel(D_006679E0)($gp)
+    /* 24F5E4 0034F464 F0C790AF */   sw        $s0, %gp_rel(rwDMAHandlerGIFHid)($gp)
     /* 24F5E8 0034F468 01000224 */  addiu      $v0, $zero, 0x1
     /* 24F5EC 0034F46C 02000424 */  addiu      $a0, $zero, 0x2
     /* 24F5F0 0034F470 FAF0140C */  jal        EnableIntc
     /* 24F5F4 0034F474 011182A3 */   sb        $v0, %gp_rel(D_0066C2F1)($gp)
     /* 24F5F8 0034F478 01000424 */  addiu      $a0, $zero, 0x1
     /* 24F5FC 0034F47C 2EF1140C */  jal        EnableDmac
-    /* 24F600 0034F480 F4C782A3 */   sb        $v0, %gp_rel(D_006679E4)($gp)
+    /* 24F600 0034F480 F4C782A3 */   sb        $v0, %gp_rel(rwDMAOwnVSYNC)($gp)
     /* 24F604 0034F484 02000424 */  addiu      $a0, $zero, 0x2
     /* 24F608 0034F488 2EF1140C */  jal        EnableDmac
-    /* 24F60C 0034F48C F5C782A3 */   sb        $v0, %gp_rel(D_006679E5)($gp)
-    /* 24F610 0034F490 F6C782A3 */  sb         $v0, %gp_rel(D_006679E6)($gp)
+    /* 24F60C 0034F48C F5C782A3 */   sb        $v0, %gp_rel(rwDMAOwnVIF1)($gp)
+    /* 24F610 0034F490 F6C782A3 */  sb         $v0, %gp_rel(rwDMAOwnGIF)($gp)
     /* 24F614 0034F494 0010033C */  lui        $v1, (0x10003820 >> 16)
     /* 24F618 0034F498 20386334 */  ori        $v1, $v1, (0x10003820 & 0xFFFF)
     /* 24F61C 0034F49C 0010063C */  lui        $a2, (0x1000E000 >> 16)
@@ -74,14 +74,14 @@ glabel func_0034F3E0
     /* 24F650 0034F4D0 0B000010 */  b          .L0034F500
     /* 24F654 0034F4D4 2000B07B */   lq        $s0, 0x20($sp)
   .L0034F4D8:
-    /* 24F658 0034F4D8 ECC7858F */  lw         $a1, %gp_rel(D_006679DC)($gp)
+    /* 24F658 0034F4D8 ECC7858F */  lw         $a1, %gp_rel(rwDMAHandlerVIF1Hid)($gp)
     /* 24F65C 0034F4DC 74ED140C */  jal        RemoveDmacHandler
     /* 24F660 0034F4E0 01000424 */   addiu     $a0, $zero, 0x1
-    /* 24F664 0034F4E4 E8C7858F */  lw         $a1, %gp_rel(D_006679D8)($gp)
+    /* 24F664 0034F4E4 E8C7858F */  lw         $a1, %gp_rel(rwVSYNCHandlerHid)($gp)
     /* 24F668 0034F4E8 02000424 */  addiu      $a0, $zero, 0x2
     /* 24F66C 0034F4EC 68ED140C */  jal        RemoveIntcHandler
-    /* 24F670 0034F4F0 ECC790AF */   sw        $s0, %gp_rel(D_006679DC)($gp)
-    /* 24F674 0034F4F4 E8C790AF */  sw         $s0, %gp_rel(D_006679D8)($gp)
+    /* 24F670 0034F4F0 ECC790AF */   sw        $s0, %gp_rel(rwDMAHandlerVIF1Hid)($gp)
+    /* 24F674 0034F4F4 E8C790AF */  sw         $s0, %gp_rel(rwVSYNCHandlerHid)($gp)
   .L0034F4F8:
     /* 24F678 0034F4F8 2D100000 */  daddu      $v0, $zero, $zero
     /* 24F67C 0034F4FC 2000B07B */  lq         $s0, 0x20($sp)

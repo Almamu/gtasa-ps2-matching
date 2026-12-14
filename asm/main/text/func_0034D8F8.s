@@ -251,7 +251,7 @@ glabel func_0034D8F8
     /* 24DDE4 0034DC64 000044AC */  sw         $a0, 0x0($v0)
     /* 24DDE8 0034DC68 040043AC */  sw         $v1, 0x4($v0)
   .L0034DC6C:
-    /* 24DDEC 0034DC6C DC10858F */  lw         $a1, %gp_rel(D_0066C2CC)($gp)
+    /* 24DDEC 0034DC6C DC10858F */  lw         $a1, %gp_rel(rwDMABufCtrlPtr)($gp)
     /* 24DDF0 0034DC70 E010828F */  lw         $v0, %gp_rel(D_0066C2D0)($gp)
     /* 24DDF4 0034DC74 E410848F */  lw         $a0, %gp_rel(D_0066C2D4)($gp)
     /* 24DDF8 0034DC78 EC10838F */  lw         $v1, %gp_rel(D_0066C2DC)($gp)
@@ -261,9 +261,9 @@ glabel func_0034D8F8
     /* 24DE08 0034DC88 AC1083AF */  sw         $v1, %gp_rel(D_0066C29C)($gp)
     /* 24DE0C 0034DC8C A81084AF */  sw         $a0, %gp_rel(D_0066C298)($gp)
     /* 24DE10 0034DC90 03008010 */  beqz       $a0, .L0034DCA0
-    /* 24DE14 0034DC94 DC1085AF */   sw        $a1, %gp_rel(D_0066C2CC)($gp)
+    /* 24DE14 0034DC94 DC1085AF */   sw        $a1, %gp_rel(rwDMABufCtrlPtr)($gp)
     /* 24DE18 0034DC98 0800A224 */  addiu      $v0, $a1, 0x8
-    /* 24DE1C 0034DC9C DC1082AF */  sw         $v0, %gp_rel(D_0066C2CC)($gp)
+    /* 24DE1C 0034DC9C DC1082AF */  sw         $v0, %gp_rel(rwDMABufCtrlPtr)($gp)
   .L0034DCA0:
     /* 24DE20 0034DCA0 08118397 */  lhu        $v1, %gp_rel(D_0066C2F8)($gp)
     /* 24DE24 0034DCA4 0A118297 */  lhu        $v0, %gp_rel(D_0066C2FA)($gp)

@@ -68,10 +68,10 @@ glabel _rwDMAUnhook
     /* 24F758 0034F5D8 B01080AF */  sw         $zero, %gp_rel(D_0066C2A0)($gp)
   .L0034F5DC:
     /* 24F75C 0034F5DC 08118497 */  lhu        $a0, %gp_rel(D_0066C2F8)($gp)
-    /* 24F760 0034F5E0 B8109527 */  addiu      $s5, $gp, %gp_rel(D_0066C2A8)
+    /* 24F760 0034F5E0 B8109527 */  addiu      $s5, $gp, %gp_rel(rwDMADmaBufs)
     /* 24F764 0034F5E4 0A119497 */  lhu        $s4, %gp_rel(D_0066C2FA)($gp)
     /* 24F768 0034F5E8 21009410 */  beq        $a0, $s4, .L0034F670
-    /* 24F76C 0034F5EC C4108293 */   lbu       $v0, %gp_rel(D_0066C2B4)($gp)
+    /* 24F76C 0034F5EC C4108293 */   lbu       $v0, %gp_rel(rwDMACurrentBuf)($gp)
     /* 24F770 0034F5F0 081180A7 */  sh         $zero, %gp_rel(D_0066C2F8)($gp)
     /* 24F774 0034F5F4 0A1180A7 */  sh         $zero, %gp_rel(D_0066C2FA)($gp)
     /* 24F778 0034F5F8 80180400 */  sll        $v1, $a0, 2
@@ -106,9 +106,9 @@ glabel _rwDMAUnhook
     /* 24F7E0 0034F660 0A200200 */  movz       $a0, $zero, $v0
     /* 24F7E4 0034F664 E6FF9414 */  bne        $a0, $s4, .L0034F600
     /* 24F7E8 0034F668 80180400 */   sll       $v1, $a0, 2
-    /* 24F7EC 0034F66C C4108293 */  lbu        $v0, %gp_rel(D_0066C2B4)($gp)
+    /* 24F7EC 0034F66C C4108293 */  lbu        $v0, %gp_rel(rwDMACurrentBuf)($gp)
   .L0034F670:
-    /* 24F7F0 0034F670 DC10848F */  lw         $a0, %gp_rel(D_0066C2CC)($gp)
+    /* 24F7F0 0034F670 DC10848F */  lw         $a0, %gp_rel(rwDMABufCtrlPtr)($gp)
     /* 24F7F4 0034F674 80100200 */  sll        $v0, $v0, 2
     /* 24F7F8 0034F678 21105500 */  addu       $v0, $v0, $s5
     /* 24F7FC 0034F67C 0000438C */  lw         $v1, 0x0($v0)
@@ -117,20 +117,20 @@ glabel _rwDMAUnhook
     /* 24F808 0034F688 5C370D0C */  jal        func_0034DD70
     /* 24F80C 0034F68C 00000000 */   nop
   .L0034F690:
-    /* 24F810 0034F690 F0108293 */  lbu        $v0, %gp_rel(D_0066C2E0)($gp)
+    /* 24F810 0034F690 F0108293 */  lbu        $v0, %gp_rel(rwDMADispatching)($gp)
     /* 24F814 0034F694 00000000 */  nop
     /* 24F818 0034F698 00000000 */  nop
     /* 24F81C 0034F69C 00000000 */  nop
     /* 24F820 0034F6A0 00000000 */  nop
     /* 24F824 0034F6A4 FAFF4014 */  bnez       $v0, .L0034F690
     /* 24F828 0034F6A8 00000000 */   nop
-    /* 24F82C 0034F6AC 8F108293 */  lbu        $v0, %gp_rel(D_0066C27F)($gp)
+    /* 24F82C 0034F6AC 8F108293 */  lbu        $v0, %gp_rel(_rwDMAFlipPending)($gp)
     /* 24F830 0034F6B0 F7FF4014 */  bnez       $v0, .L0034F690
     /* 24F834 0034F6B4 00000000 */   nop
-    /* 24F838 0034F6B8 F0108293 */  lbu        $v0, %gp_rel(D_0066C2E0)($gp)
+    /* 24F838 0034F6B8 F0108293 */  lbu        $v0, %gp_rel(rwDMADispatching)($gp)
     /* 24F83C 0034F6BC F4FF4014 */  bnez       $v0, .L0034F690
     /* 24F840 0034F6C0 00000000 */   nop
-    /* 24F844 0034F6C4 343F0D0C */  jal        func_0034FCD0
+    /* 24F844 0034F6C4 343F0D0C */  jal        SkyDMARemoveHandlers
     /* 24F848 0034F6C8 00000000 */   nop
     /* 24F84C 0034F6CC 6000B07B */  lq         $s0, 0x60($sp)
     /* 24F850 0034F6D0 5000B17B */  lq         $s1, 0x50($sp)

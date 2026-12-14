@@ -45,7 +45,7 @@ glabel func_00350EF8
     /* 2510F0 00350F70 2D100000 */   daddu     $v0, $zero, $zero
     /* 2510F4 00350F74 00000000 */  nop
   .L00350F78:
-    /* 2510F8 00350F78 C23E0D0C */  jal        func_0034FB08
+    /* 2510F8 00350F78 C23E0D0C */  jal        _rwDMAWaitQueue
     /* 2510FC 00350F7C 00000000 */   nop
     /* 251100 00350F80 28C8828F */  lw         $v0, %gp_rel(skyRenderTimeInProgress)($gp)
     /* 251104 00350F84 04004054 */  bnel       $v0, $zero, .L00350F98
@@ -149,7 +149,7 @@ glabel func_00350EF8
     /* 251268 003510E8 8E108393 */  lbu        $v1, %gp_rel(D_0066C27E)($gp)
     /* 25126C 003510EC 8D108293 */  lbu        $v0, %gp_rel(D_0066C27D)($gp)
     /* 251270 003510F0 01006330 */  andi       $v1, $v1, 0x1
-    /* 251274 003510F4 8F108493 */  lbu        $a0, %gp_rel(D_0066C27F)($gp)
+    /* 251274 003510F4 8F108493 */  lbu        $a0, %gp_rel(_rwDMAFlipPending)($gp)
     /* 251278 003510F8 26104300 */  xor        $v0, $v0, $v1
     /* 25127C 003510FC 26104400 */  xor        $v0, $v0, $a0
     /* 251280 00351100 38000042 */  ei /* handwritten instruction */

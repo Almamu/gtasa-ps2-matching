@@ -19,7 +19,7 @@ glabel func_003518F8
     /* 251A8C 0035190C 2D908000 */  daddu      $s2, $a0, $zero
     /* 251A90 00351910 4000B07F */  sq         $s0, 0x40($sp)
     /* 251A94 00351914 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 251A98 00351918 C23E0D0C */  jal        func_0034FB08
+    /* 251A98 00351918 C23E0D0C */  jal        _rwDMAWaitQueue
     /* 251A9C 0035191C 2D98C000 */   daddu     $s3, $a2, $zero
     /* 251AA0 00351920 6000448E */  lw         $a0, 0x60($s2)
     /* 251AA4 00351924 05000324 */  addiu      $v1, $zero, 0x5
@@ -277,7 +277,7 @@ glabel func_003518F8
     /* 251E5C 00351CDC 8E108393 */  lbu        $v1, %gp_rel(D_0066C27E)($gp)
     /* 251E60 00351CE0 8D108293 */  lbu        $v0, %gp_rel(D_0066C27D)($gp)
     /* 251E64 00351CE4 01006330 */  andi       $v1, $v1, 0x1
-    /* 251E68 00351CE8 8F108493 */  lbu        $a0, %gp_rel(D_0066C27F)($gp)
+    /* 251E68 00351CE8 8F108493 */  lbu        $a0, %gp_rel(_rwDMAFlipPending)($gp)
     /* 251E6C 00351CEC 26104300 */  xor        $v0, $v0, $v1
     /* 251E70 00351CF0 26104400 */  xor        $v0, $v0, $a0
     /* 251E74 00351CF4 38000042 */  ei /* handwritten instruction */
