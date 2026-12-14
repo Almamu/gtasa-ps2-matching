@@ -1006,6 +1006,10 @@ Update__4Fx_cFP8RwCameraf = 0x00484E60; // type:func
 __sinit_birds.cpp = 0x0065A930; // type:func (table 0x0065B674)
 __sinit_windmodifiers.cpp = 0x00659FE0; // type:func (table 0x0065B5F4)
 
+// Grass camera and plant-buffer initializer entries at 0x0065B64C and 0x0065B650.
+__sinit_PC_GrassRenderer.cpp = 0x0065A5C0; // type:func
+__sinit_PPTriPlantBuffer.cpp = 0x0065A5E0; // type:func
+
 // The helicopter render override updates the visible rotor components before drawing the entity.
 Render__5CHeliFv = 0x002FD4F0; // type:func
 // The helicopter update maintains the police and news helicopter slots.
