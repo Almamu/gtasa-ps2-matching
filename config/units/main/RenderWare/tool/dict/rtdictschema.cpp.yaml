@@ -1,11 +1,13 @@
 src: src/RenderWare/tool/dict/rtdictschema.cpp
 compiler: ee-gcc2.95.3-136
-flags: -O2 -finline-functions -fstrict-aliasing
+flags: -O2 -finline-functions -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - RtDictAddEntry__FP6RtDictPv
 - RtDictSchemaAddDict__FP12RtDictSchemaP6RtDict
+- RtDictSchemaCreateDict__FP12RtDictSchema
 - RtDictSchemaDestruct__FP12RtDictSchema
 - RtDictSchemaGetCurrentDict__FP12RtDictSchema
 - RtDictSchemaInit__FP12RtDictSchema
+- RtDictSchemaRemoveDict__FP12RtDictSchemaP6RtDict
 - RtDictSchemaSetCurrentDict__FP12RtDictSchemaP6RtDict
 - _rtDictSchemaInitDict__FP12RtDictSchemaP6RtDict

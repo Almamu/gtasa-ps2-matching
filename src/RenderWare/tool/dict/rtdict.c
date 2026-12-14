@@ -8,7 +8,8 @@
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/uvanim/dict.c";
 
 /* The dictionary toolkit (the SDK's tool/dict/rtdict.obj in rtdict.lib, which has the game's bytes). Its functions were
-   filed under rtbmp's chunk (#355), as they follow rtbmp.obj in the game. */
+   filed under rtbmp's chunk (#355), as they follow rtbmp.obj in the game. The rest of the toolkit is in
+   rtdictschema.cpp (0x004FD2D8-0x004FDCD8), which is built; these two precede that range. */
 
 typedef union _rwPtrDictEntry _rwPtrDictEntry;
 union _rwPtrDictEntry
@@ -39,161 +40,6 @@ struct Iterator
 
 /* the memory hint for a dictionary and its lists; the schema's list of dictionaries is rwMEMHINTDUR_GLOBAL */
 #define rtDICTSLISTHINT rwMEMHINTDUR_EVENT
-
-RtDict *RtDictSchemaCreateDict(RtDictSchema *schema)
-{
-    RtDict *dict;
-    RwUInt32 size = sizeof(RtDict);
-
-    dict = (RtDict *)RwMalloc(size, schema->dictChunkType | rtDICTSLISTHINT);
-    if (dict == NULL)
-    {
-        RWERROR((E_RW_NOMEM, size));
-        return NULL;
-    }
-
-    if (_rtDictSchemaInitDict(schema, dict) == NULL)
-    {
-        RwFree(dict);
-        return NULL;
-    }
-
-    return dict;
-}
-
-RtDictSchema *RtDictSchemaRemoveDict(RtDictSchema *schema, RtDict *dict)
-{
-    RtDict **current = (RtDict **)_rwSListGetBegin(schema->dictionaries);
-    RtDict **end = (RtDict **)_rwSListGetEnd(schema->dictionaries);
-
-    while (current != end)
-    {
-        if (dict == *current)
-        {
-            /* the last dictionary takes the removed one's place */
-            *current =
-                *(RtDict **)_rwSListGetEntry(schema->dictionaries, _rwSListGetNumEntries(schema->dictionaries) - 1);
-            _rwSListDestroyEndEntries(schema->dictionaries, 1);
-            return schema;
-        }
-        current++;
-    }
-
-    return NULL;
-}
-
-RwBool _rtDictDestruct(RtDict *dict)
-{
-    Iterator iter;
-
-    iter.end = (void **)_rwSListGetEnd(dict->entries);
-    iter.cur = (void **)_rwSListGetBegin(dict->entries);
-    while (iter.cur != iter.end)
-    {
-        _rwPtrDictEntry ptrDictEntry;
-        ptrDictEntry.ptrEntry = *iter.cur++;
-        dict->schema->destroyCB(ptrDictEntry.ptrEntry);
-    }
-
-    _rwSListDestroy(dict->entries);
-    return TRUE;
-}
-
-RtDictEntryType RtDictFindNamedEntry(RtDict *dict, const RwChar *name)
-{
-    Iterator iter;
-
-    {
-        RtDictEntryGetNameCallBack *getNameCB = dict->schema->getNameCB;
-
-        iter.end = (void **)_rwSListGetEnd(dict->entries);
-        iter.cur = (void **)_rwSListGetBegin(dict->entries);
-        while (iter.cur != iter.end)
-        {
-            _rwPtrDictEntry ptrDictEntry;
-            ptrDictEntry.ptrEntry = *iter.cur;
-            if (rwstrcmp(getNameCB(ptrDictEntry.constptrEntry), name) == 0)
-                return ptrDictEntry.ptrEntry;
-            iter.cur++;
-        }
-    }
-
-    return NULL;
-}
-
-/* returning in the loop, not breaking out of it: the original has a return of its own there */
-const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callBack, void *data)
-{
-    Iterator iter;
-
-    iter.end = (void **)_rwSListGetEnd(dict->entries);
-    iter.cur = (void **)_rwSListGetBegin(dict->entries);
-    while (iter.cur != iter.end)
-    {
-        _rwPtrDictEntry ptrDictEntry;
-        ptrDictEntry.ptrEntry = *iter.cur++;
-        if (callBack(ptrDictEntry.ptrEntry, data) == NULL)
-            return dict;
-    }
-
-    return dict;
-}
-
-RtDict *RtDictRemoveEntry(RtDict *dict, RtDictEntryType entry)
-{
-    Iterator iter;
-
-    iter.end = (void **)_rwSListGetEnd(dict->entries);
-    iter.cur = (void **)_rwSListGetBegin(dict->entries);
-    while (iter.cur != iter.end)
-    {
-        RtDictEntryType *dictEntry = (RtDictEntryType *)iter.cur;
-        if (*dictEntry == entry)
-        {
-            dict->schema->destroyCB(*dictEntry);
-
-            /* original bug: meant to move the last entry into the removed one's place (as RtDictSchemaRemoveDict
-               does), this stores the address of the slot one past the last instead */
-            *dictEntry = _rwSListGetEntry(dict->entries, _rwSListGetNumEntries(dict->entries));
-            _rwSListDestroyEndEntries(dict->entries, 1);
-            return dict;
-        }
-        iter.cur++;
-    }
-
-    return NULL;
-}
-
-RwBool RtDictDestroy(RtDict *dict)
-{
-    if (dict == dict->schema->current)
-        dict->schema->current = NULL;
-
-    RtDictSchemaRemoveDict(dict->schema, dict);
-    _rtDictDestruct(dict);
-
-    RwFree(dict);
-
-    return TRUE;
-}
-
-RwUInt32 RtDictStreamGetSize(const RtDict *dict)
-{
-    RwUInt32 size = sizeof(BinaryDict) + rwCHUNKHEADERSIZE;
-    Iterator iter;
-
-    iter.end = (void **)_rwSListGetEnd(dict->entries);
-    iter.cur = (void **)_rwSListGetBegin(dict->entries);
-    while (iter.cur != iter.end)
-    {
-        RtDictEntryConstType entry = *iter.cur;
-
-        size += dict->schema->streamGetSizeCB(entry) + rwCHUNKHEADERSIZE;
-        iter.cur++;
-    }
-
-    return size;
-}
 
 RtDict *RtDictSchemaStreamReadDict(RtDictSchema *schema, RwStream *stream)
 {
@@ -277,19 +123,3 @@ const RtDict *RtDictStreamWrite(const RtDict *dict, RwStream *stream)
     return dict;
 }
 
-RwBool RtDictSchemaForAllDictionaries(RtDictSchema *schema, RtDictCallBack *callBack, void *data)
-{
-    Iterator iter;
-
-    iter.end = (void **)_rwSListGetEnd(schema->dictionaries);
-    iter.cur = (void **)_rwSListGetBegin(schema->dictionaries);
-    while (iter.cur != iter.end)
-    {
-        _rwPtrDict ptrDict;
-        ptrDict.ptrDict = (RtDict *)*iter.cur++;
-        if (callBack(ptrDict.ptrDict, data) == NULL)
-            break;
-    }
-
-    return TRUE;
-}

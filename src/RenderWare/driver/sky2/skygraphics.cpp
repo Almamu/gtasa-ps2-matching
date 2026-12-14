@@ -118,6 +118,8 @@ struct SkyFrameBufferRasterState
     RwUInt16 mipmapParameters;
     RwUInt8 mipmapSettings;
     RwUInt8 cacheLocked;
+    RwUInt8 rasterRegistersAndState[0x40];
+    struct SkyTextureCacheEntry *cacheEntry;
 };
 
 extern RwInt32 skyRasterExt;
@@ -201,7 +203,72 @@ extern RwBool skyTexCacheRestoreRequired;
 
 extern "C" void skyTexCacheEndFrame();
 extern "C" void _rwDMAReqFlip(SkyFlipData *buffers, RwInt32 frame);
-extern "C" void _rpSkyFrameBufferRastersUpdate();
+
+// The texture cache's entry (texturecache.cpp): the raster that owns a span of GS memory.
+struct SkyTextureCacheEntry
+{
+    RwRaster *raster;
+    RwInt32 base;
+    RwInt32 size;
+};
+
+// The frame buffers' entries, one per buffer of each double-buffered pair, 16 bytes apart (name invented).
+struct SkyFrameBufferCacheEntry
+{
+    SkyTextureCacheEntry entry;
+    RwUInt32 unused;
+};
+
+extern SkyFrameBufferCacheEntry D_0082A408[2];
+extern SkyFrameBufferCacheEntry D_0082A428[2];
+
+/* Points a frame buffer raster's TEX0 (TBP0, and CBP: its CLUT follows the pixels) at a buffer and makes the raster
+   that buffer's owner, taking it from the buffer it owned before. A block, not a MACRO_START/MACRO_STOP do-while: that
+   loop puts a label alignment nop into the second copy, which the game doesn't have. The raster is read again from the
+   global for the owner store (the game reloads it after the stores through the entries). Names invented.
+   Near miss (24/76 words): the game loads TEX0's two words and computes TBP0 & 0x3FFF before any store, then stores
+   TEX0 high, the owner, TEX0 low and the cache entry; here TEX0 low is loaded after the owner store, which shifts the
+   register allocation by one (ext in t0, not t1). TODO(#1132) */
+#define SkyFrameBufferRasterUpdateMacro(_raster, _buffer)                                                         \
+    {                                                                                                             \
+        SkyFrameBufferRasterState *_ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, (_raster), skyRasterExt);    \
+        RwUInt32 _basePointer;                                                                                    \
+                                                                                                                  \
+        if (_ext->cacheEntry)                                                                                     \
+        {                                                                                                         \
+            _ext->cacheEntry->raster = NULL;                                                                      \
+            _ext->cacheEntry = NULL;                                                                              \
+        }                                                                                                         \
+                                                                                                                  \
+        /* the buffer's base in GS words, as a 64-word block address */                                          \
+        _basePointer = static_cast<RwUInt32>((_buffer)->entry.base) >> 6;                                         \
+        _ext->tex0High = (_ext->tex0High & ~static_cast<RwUInt32>(GS_TEX0_CBP_M >> 32)) |                         \
+                         (((_basePointer + _ext->clutOffset) & 0x3FFF) << (GS_TEX0_CBP_O - 32));                  \
+        (_buffer)->entry.raster = (_raster);                                                                      \
+        _ext->tex0Low = (_ext->tex0Low & ~GS_TEX0_TBP0_M) | (_basePointer & 0x3FFF);                              \
+        _ext->cacheEntry = &(_buffer)->entry;                                                                     \
+    }
+
+extern "C" void _rpSkyFrameBufferRastersUpdate()
+{
+    SkyFrameBufferCacheEntry *frameBuffer;
+    SkyFrameBufferCacheEntry *displayBuffer;
+    if (D_00667A7C & 1)
+    {
+        frameBuffer = &D_0082A428[0];
+        displayBuffer = &D_0082A408[0];
+    }
+    else
+    {
+        frameBuffer = &D_0082A428[1];
+        displayBuffer = &D_0082A408[1];
+    }
+
+    if (D_00667A60)
+        SkyFrameBufferRasterUpdateMacro(D_00667A60, frameBuffer);
+    if (D_00667A64)
+        SkyFrameBufferRasterUpdateMacro(D_00667A64, displayBuffer);
+}
 
 extern "C" RwBool SkyRasterShowRaster(void *, void *, RwInt32)
 {

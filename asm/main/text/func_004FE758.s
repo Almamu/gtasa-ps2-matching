@@ -33,7 +33,7 @@ glabel func_004FE758
     /* 3FE924 004FE7A4 80728424 */   addiu     $a0, $a0, %lo(_rpUVAnimDictSchema)
     /* 3FE928 004FE7A8 2F004010 */  beqz       $v0, .L004FE868
     /* 3FE92C 004FE7AC 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3FE930 004FE7B0 72F6130C */  jal        func_004FD9C8
+    /* 3FE930 004FE7B0 72F6130C */  jal        RtDictFindNamedEntry__FP6RtDictPCc
     /* 3FE934 004FE7B4 2D28A003 */   daddu     $a1, $sp, $zero
     /* 3FE938 004FE7B8 05004010 */  beqz       $v0, .L004FE7D0
     /* 3FE93C 004FE7BC 000082AE */   sw        $v0, 0x0($s4)
