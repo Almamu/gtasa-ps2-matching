@@ -14,3 +14,4 @@ matched:
 - __ct__11CMatrixLinkFv
 - __dt__10CPlaceableFv
 - __dt__11CMatrixLinkFv
+- __sinit_Placeable.cpp
