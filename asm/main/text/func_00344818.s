@@ -234,7 +234,7 @@ glabel func_00344818
     /* 244CDC 00344B5C 4C070D0C */  jal        RwImageDestroy
     /* 244CE0 00344B60 2D202002 */   daddu     $a0, $s1, $zero
     /* 244CE4 00344B64 2D880002 */  daddu      $s1, $s0, $zero
-    /* 244CE8 00344B68 9C320D0C */  jal        func_0034CA70
+    /* 244CE8 00344B68 9C320D0C */  jal        RwPalQuantTerm
     /* 244CEC 00344B6C 3006A427 */   addiu     $a0, $sp, 0x630
     /* 244CF0 00344B70 2B000010 */  b          .L00344C20
     /* 244CF4 00344B74 2D102002 */   daddu     $v0, $s1, $zero
@@ -278,7 +278,7 @@ glabel func_00344818
     /* 244D88 00344C08 4C070D0C */  jal        RwImageDestroy
     /* 244D8C 00344C0C 2D202002 */   daddu     $a0, $s1, $zero
     /* 244D90 00344C10 2D880002 */  daddu      $s1, $s0, $zero
-    /* 244D94 00344C14 9C320D0C */  jal        func_0034CA70
+    /* 244D94 00344C14 9C320D0C */  jal        RwPalQuantTerm
     /* 244D98 00344C18 404AA427 */   addiu     $a0, $sp, 0x4A40
     /* 244D9C 00344C1C 2D102002 */  daddu      $v0, $s1, $zero
   .L00344C20:
