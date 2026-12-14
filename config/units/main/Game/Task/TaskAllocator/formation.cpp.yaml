@@ -15,3 +15,4 @@ matched:
 - RemovePedsAttackingPedType__8CPedListFi
 - RemovePedsThatDontListenToPlayer__8CPedListFv
 - ReturnTargetPedForPed__10CFormationFP4CPedPP4CPed
+- __sinit_formation.cpp

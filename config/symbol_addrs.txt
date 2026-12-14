@@ -224,6 +224,17 @@ DoesCoverPointStillProvideCover__6CCoverFP11CCoverPoint7CVector = 0x0050D920; //
 __ct__11CCoverPointFv = 0x0050DC20; // type:func
 __dt__26CPedScriptedTaskRecordDataFv = 0x0048E480; // type:func
 
+// pedplacement.cpp initializer referenced by the main constructor table at 0x0065B5B4.
+__sinit_pedplacement.cpp = 0x00659A20; // type:func
+// Gangs.cpp initializer referenced by the main constructor table at 0x0065B5E0.
+__sinit_Gangs.cpp = 0x00659E40; // type:func
+// TaskJumpFall.cpp initializer referenced by the main constructor table at 0x0065B67C.
+__sinit_TaskJumpFall.cpp = 0x0065A9D0; // type:func
+// formation.cpp initializer referenced by the main constructor table at 0x0065B688.
+__sinit_formation.cpp = 0x0065AA60; // type:func
+// cover.cpp initializer referenced by the main constructor table at 0x0065B694.
+__sinit_cover.cpp = 0x0065ABE0; // type:func
+
 _fbss = 0x0066B280;
 _end = 0x008A5200; // absolute:True
 _args = 0x0066CEC0;
