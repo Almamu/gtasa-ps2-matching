@@ -749,7 +749,7 @@ nonmatching D_0065B6A8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6A8
-    /* 55B828 0065B6A8 00AD6500 */ .word func_0065AD00
+    /* 55B828 0065B6A8 00AD6500 */ .word __sinit_ModelInfoAccel.cpp
 enddlabel D_0065B6A8
 
 nonmatching D_0065B6AC

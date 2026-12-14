@@ -899,6 +899,9 @@ __sinit_Fire.cpp = 0x006594A0; // type:func
 __sinit_BreakObject.cpp = 0x0065A6E0; // type:func
 __sinit_ProcObjects.cpp = 0x0065AC20; // type:func
 
+// The model info accelerator's main constructor-table entry is at 0x0065B6A8.
+__sinit_ModelInfoAccel.cpp = 0x0065AD00; // type:func
+
 // The corona array initializer passes this constructor at 0x00659484.
 __ct__17CRegisteredCoronaFv = 0x0029B9A0; // type:func
 // CRopes::aRopes array constructor callback at 0x0065A050.

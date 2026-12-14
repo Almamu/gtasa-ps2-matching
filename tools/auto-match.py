@@ -1027,6 +1027,17 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
     data = mwobj.data_symbols(obj)
     relocations = mwobj.data_relocations(obj)
     names = {**build.symbol_addresses(build.TARGETS["main"]), **game.known}
+
+    def can_place_storage(symbol: str, address: int) -> bool:
+        if symbol not in data:
+            return False
+        if game.known.get(symbol) == address:
+            return True
+        section = data[symbol][1]
+        return (symbol.startswith("@") and mwobj.is_numbered(symbol) and
+                section in (".rodata", ".sdata", ".lit4", ".lit8") and
+                not relocations.get(symbol) and address not in game.by_addr)
+
     matched = set()
     for name in candidates:
         entry = ".p" + name
@@ -1069,11 +1080,11 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
             continue
         pending = {n: a for n, a in local.items() if n not in borrowed and constants.get(n) != a}
         # references() already verified the object's contents, extent and alignment. Main startup can be the
-        # only code that uses a local object, so place a named and otherwise unclaimed object with it.
+        # only code that uses a local object, so place an unclaimed named object or anonymous literal with it.
         if pending:
             if target != "main" or len(set(pending.values())) != len(pending):
                 continue
-            if any(n in constants or n in shared or n not in data or game.known.get(n) != a or
+            if any(n in constants or n in shared or not can_place_storage(n, a) or
                    a in blocked or a in constants.values() for n, a in pending.items()):
                 continue
             constants.update(pending)

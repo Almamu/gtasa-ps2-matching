@@ -1,3 +1,4 @@
+#pragma auto_inline on
 #include "ModelInfoAccel.h"
 #include "ModelInfo.h"
 #include "../Core/FileMgr.h"
@@ -95,7 +96,7 @@ void CModelInfoAccelerator::Begin(char *pFileName)
     }
 }
 
-extern CModelInfoAccelerator gModelInfoAccelerator;
+CModelInfoAccelerator gModelInfoAccelerator;
 void CModelInfoAccelerator::End(char *pFileName)
 {
     if (!m_bHasRun)
