@@ -65,6 +65,7 @@ matched:
 - JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
 - MapCouldMoveInThisArea__8CCarCtrlFff
 - PickNextNodeAccordingStrategy__8CCarCtrlFP8CVehicle
+- PickNextNodeRandomly__8CCarCtrlFP8CVehicle
 - PickNextNodeToChaseCar__8CCarCtrlFP8CVehiclefffP8CVehicle
 - PickNextNodeToFollowPath__8CCarCtrlFP8CVehicle
 - PossiblyRemoveVehicle__8CCarCtrlFP8CVehicle
