@@ -87,6 +87,7 @@ matched:
 - ScanToGrabSectorList__16CTaskSimpleClimbFR8CPtrListP4CPedR7CVectorRfRUcbbb
 - ScanToGrab__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcbbbP7CVector
 - SetDownTime__24CTaskComplexFallAndGetUpFi
+- StartAnim__15CTaskSimpleFallFP4CPed
 - StartAnim__16CTaskSimpleClimbFP4CPed
 - StartAnim__16CTaskSimpleGetUpFP4CPed
 - StartLaunchAnim__15CTaskSimpleJumpFP4CPed
@@ -127,6 +128,7 @@ constants:
   ControlSubTask__23CTaskComplexFallToDeathFP4CPed+0x10c: 0x00663868
   CreateColModel__16CTaskSimpleClimbFv+0x38: 0x00663548
   CreateColModel__16CTaskSimpleClimbFv+0x40: 0x006634C8
+  CreateColModel__16CTaskSimpleClimbFv+0x48: 0x006635A0
   CreateColModel__16CTaskSimpleClimbFv+0xa4: 0x00663550
   CreateColModel__16CTaskSimpleClimbFv+0x104: 0x00663554
   CreateColModel__16CTaskSimpleClimbFv+0x138: 0x00663270
@@ -172,7 +174,6 @@ constants:
 shared:
   ApplyRollAndPitch__18CTaskSimpleJetPackFP4CPed+0x50: 0x006632C0
   ControlSubTask__24CTaskComplexInAirAndLandFP4CPed+0x8c: 0x00663320
-  CreateColModel__16CTaskSimpleClimbFv+0x48: 0x00663500
   CreateColModel__16CTaskSimpleClimbFv+0x70: 0x0066354C
   CreateColModel__16CTaskSimpleClimbFv+0x1d4: 0x00663508
   CreateColModel__16CTaskSimpleClimbFv+0x53c: 0x00663360
@@ -214,6 +215,7 @@ copies:
     GetCameraStickModifier__16CTaskSimpleClimbFP4CPedRfRfRfRf+0x230: 0x006635AC
 borrows:
   CreateColModel__16CTaskSimpleClimbFv:
+    CreateColModel__16CTaskSimpleClimbFv+0x48: 0x00663500
     CreateColModel__16CTaskSimpleClimbFv+0x638: 0x006634FC
   ProcessPed__18CTaskSimpleJetPackFP4CPed:
     CreateColModel__16CTaskSimpleClimbFv+0x638: 0x00663988

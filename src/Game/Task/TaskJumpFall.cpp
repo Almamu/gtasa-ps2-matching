@@ -578,7 +578,6 @@ bool CTaskSimpleFall::StartAnim(CPed *pPed)
 
         if (m_pAnim)
             m_pAnim->SetFinishCallback(FinishAnimFallCB, this);
-        // a return in each branch on the PS2 (0x4C3824, 0x4C38A0)
         return true;
     }
     else
@@ -592,7 +591,6 @@ bool CTaskSimpleFall::StartAnim(CPed *pPed)
             m_pAnim->SetFlag(ABA_FLAG_ISPLAYING | ABA_FLAG_ISBLENDAUTOREMOVE);
             m_pAnim->ClearFlag(ABA_FLAG_ISFINISHAUTOREMOVE);
             m_pAnim->SetFinishCallback(FinishAnimFallCB, this);
-            return true;
         }
         else
         {
