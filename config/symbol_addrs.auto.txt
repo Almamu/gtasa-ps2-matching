@@ -4005,6 +4005,7 @@ RpLightCreate = 0x0037D170; // type:func
 RpLightDestroy = 0x0037D258; // type:func
 RpLightSetRadius = 0x0037D2B8; // type:func
 RpLightSetColor = 0x0037D2F8; // type:func
+RpMaterialStreamWrite = 0x0037DC68; // type:func
 RpMaterialCreate = 0x0037DFE8; // type:func
 RpMaterialDestroy = 0x0037E0A0; // type:func
 RpMaterialSetTexture = 0x0037E120; // type:func

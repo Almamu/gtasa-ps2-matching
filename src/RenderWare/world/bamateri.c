@@ -383,7 +383,7 @@ RpMaterial *RpMaterialStreamRead(RwStream *stream)
     }
 }
 
-RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material)
+inline RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material)
 {
     RwUInt32 size;
 
@@ -406,7 +406,10 @@ const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStream *st
         return NULL;
 
     matChunk.flags = 0;
-    matChunk.textured = material->texture != NULL;
+    if (material->texture)
+        matChunk.textured = TRUE;
+    else
+        matChunk.textured = FALSE;
     matChunk.surfaceProps = material->surfaceProps;
     matChunk.color = material->color;
 
