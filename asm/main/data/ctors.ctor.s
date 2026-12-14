@@ -273,7 +273,7 @@ nonmatching D_0065B598
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B598
-    /* 55B718 0065B598 80946500 */ .word func_00659480
+    /* 55B718 0065B598 80946500 */ .word __sinit_Coronas.cpp
 enddlabel D_0065B598
 
 nonmatching D_0065B59C
