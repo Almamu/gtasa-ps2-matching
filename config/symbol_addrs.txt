@@ -1032,6 +1032,9 @@ __sinit_windmodifiers.cpp = 0x00659FE0; // type:func (table 0x0065B5F4)
 __sinit_PC_GrassRenderer.cpp = 0x0065A5C0; // type:func
 __sinit_PPTriPlantBuffer.cpp = 0x0065A5E0; // type:func
 
+// PlantSurfPropMgr.cpp constructs the surface table at main constructor-table slot 0x0065B654.
+__sinit_PlantSurfPropMgr.cpp = 0x0065A620; // type:func
+
 // The helicopter render override updates the visible rotor components before drawing the entity.
 Render__5CHeliFv = 0x002FD4F0; // type:func
 // The helicopter update maintains the police and news helicopter slots.
