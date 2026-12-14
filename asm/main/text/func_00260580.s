@@ -2049,7 +2049,7 @@ glabel Process__11CPlayerInfoFi
     /* 16240C 0026228C 8C98228C */  lw         $v0, %lo(D_0070988C)($at)
     /* 162410 00262290 05004010 */  beqz       $v0, .L002622A8
     /* 162414 00262294 00000000 */   nop
-    /* 162418 00262298 DC0A8293 */  lbu        $v0, %gp_rel(D_0066BCCC)($gp)
+    /* 162418 00262298 DC0A8293 */  lbu        $v0, %gp_rel(bPlayersCanBeInSeparateCars__10CGameLogic)($gp)
     /* 16241C 0026229C 14004010 */  beqz       $v0, .L002622F0
     /* 162420 002622A0 00000000 */   nop
     /* 162424 002622A4 00000000 */  nop

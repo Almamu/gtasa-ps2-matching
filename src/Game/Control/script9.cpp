@@ -1,3 +1,6 @@
+// the PS2 has AddScriptEffectSystem, RemoveScriptEffectSystem and MoveSearchLightToEntity in place in the command
+// handlers (49ae90, 49b03c, 49e320)
+#pragma auto_inline on
 #include "script.h"
 #include "commands.h"
 #include "pickups.h"
@@ -69,8 +72,7 @@
 // used once with no meaning beyond it. Android's script9.cpp has 20 of their 20 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
 
-// Equivalent: the original pads the loop with the 3-byte lea esp, [esp] (8d 24 24) where cl writes the 4-byte form (8d 64 24 00),
-// one of the copy protection's rewrites, so every later byte is one off. The rest is the same
+// inline on the PS2: the CREATE_FX_SYSTEM commands have it in place (49ae90) and there's no copy of its own
 int32 CTheScripts::AddScriptEffectSystem(FxSystem_c *pNewFXSystem)
 {
     UInt32 Index = 0;
@@ -337,7 +339,7 @@ void CTheScripts::MoveSearchLightToEntity(int32 ScriptSearchLightIndex, CEntity 
 
         TIDYREF(pSearchLight->pSearchLightTargetEntity, (CEntity **)&pSearchLight->pSearchLightTargetEntity);
         pSearchLight->pSearchLightTargetEntity = pNewSearchLightTargetEntity;
-        REGREF(pNewSearchLightTargetEntity, &pSearchLight->pSearchLightTargetEntity);
+        REGREF(pSearchLight->pSearchLightTargetEntity, &pSearchLight->pSearchLightTargetEntity);
     }
 }
 
@@ -698,12 +700,18 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             CPed *pPedUsingEffect = GetPedAttractorManager()->GetPedUsingEffect(&effect, NULL);
             if (-1 == iPedID)
             {
-                LatestCmpFlagResult = (pPedUsingEffect != NULL);
+                if (pPedUsingEffect)
+                    LatestCmpFlagResult = TRUE;
+                else
+                    LatestCmpFlagResult = FALSE;
             }
             else
             {
                 pPed = CPools::GetPedPool().GetAt(iPedID);
-                LatestCmpFlagResult = (pPed == pPedUsingEffect);
+                if (pPed == pPedUsingEffect)
+                    LatestCmpFlagResult = TRUE;
+                else
+                    LatestCmpFlagResult = FALSE;
             }
         }
         UpdateCompareFlag(LatestCmpFlagResult);
@@ -783,10 +791,8 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         CollectParameters(2);
         const int iPedID = ScriptParams[0];
 
-        const float fFollowNodeThresholdDistance = *(float *)&ScriptParams[1];
-
-        CPools::GetPedPool().GetAt(iPedID)->GetPedIntelligence()->SetFollowNodeThresholdDistance(
-            fFollowNodeThresholdDistance);
+        pPed = CPools::GetPedPool().GetAt(iPedID);
+        pPed->GetPedIntelligence()->SetFollowNodeThresholdDistance(*(float *)&ScriptParams[1]);
     }
         return 0;
     case COMMAND_ADD_PEDMODEL_AS_ATTRACTOR_USER:
@@ -814,10 +820,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
         }
 
-        RwV3d FXPosition;
-        FXPosition.x = NewX;
-        FXPosition.y = NewY;
-        FXPosition.z = NewZ;
+        RwV3d FXPosition = {NewX, NewY, NewZ};  // cleared byte by byte first on the PS2 (49ae10)
 
         if (ScriptParams[3])
             pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, NULL, true);
@@ -921,7 +924,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         CollectParameters(1);
 
         temp_float = CStats::GetStatValue(ScriptParams[0]);
-        *(float *)&ScriptParams[0] = temp_float;
+        ScriptParams[0] = *(Int32 *)&temp_float;
         StoreParameters(1);
         return 0;
     case COMMAND_SET_OBJECT_RENDER_SCORCHED:
@@ -1010,6 +1013,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         }
         return 0;
     case COMMAND_SET_ATTRACTOR_PAIR:
+        return 0;
     case COMMAND_PLACE_CHAR_AT_ATTRACTOR:
         return 0;
     case COMMAND_GET_PICKUP_COORDINATES:
@@ -1034,9 +1038,9 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
     case COMMAND_REMOVE_DECISION_MAKER:
     {
         CollectParameters(1);
-        const int UniqueID = ScriptParams[0];
+        int UniqueID = ScriptParams[0];
 
-        const int iDecisionMakerIndex = CTheScripts::GetActualScriptThingIndex(UniqueID, SCRIPT_THING_DECISION_MAKER);
+        int iDecisionMakerIndex = CTheScripts::GetActualScriptThingIndex(UniqueID, SCRIPT_THING_DECISION_MAKER);
 
         if ((iDecisionMakerIndex >= 0) && (iDecisionMakerIndex < CDecisionMakerTypes::MAX_NUM_DECISION_MAKER_TYPES))
         {
@@ -1135,7 +1139,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
     case COMMAND_CREATE_FX_SYSTEM_ON_CHAR:
     {
         Char FXName[32];
-        FxSystem_c *pNewFxSystem = NULL;
+        FxSystem_c *pNewFxSystem;
 
         ReadTextLabelFromScript(FXName, sizeof(FXName));
 
@@ -1155,24 +1159,13 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
         }
 
-        RwV3d FXPosition;
-        FXPosition.x = NewX;
-        FXPosition.y = NewY;
-        FXPosition.z = NewZ;
+        RwV3d FXPosition = {NewX, NewY, NewZ};  // cleared byte by byte first on the PS2 (49ae10)
 
-        if (!pPed->GetRwObject())
-        {
-            pPed->CreateRwObject();
-        }
-        RwMatrix *pParentMat = pPed->GetRwMatrix();
-
-        if (pParentMat)
-        {
-            if (ScriptParams[4])
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, pParentMat, true);
-            else
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, pParentMat, false);
-        }
+        // the PS2's is the entity's own matrix, with no RwObject made for it (49b980)
+        if (ScriptParams[4])
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, (RwMatrix *)pPed->m_pMat, true);
+        else
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, (RwMatrix *)pPed->m_pMat, false);
 
         if (pNewFxSystem)
         {
@@ -1192,7 +1185,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
     case COMMAND_CREATE_FX_SYSTEM_ON_CHAR_WITH_DIRECTION:
     {
         Char FXName[32];
-        FxSystem_c *pNewFxSystem = NULL;
+        FxSystem_c *pNewFxSystem;
         RwMatrix EffectOrientationMatrix;
 
         ReadTextLabelFromScript(FXName, sizeof(FXName));
@@ -1222,19 +1215,10 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         CVector DirectionVector(DirX, DirY, DirZ);
         g_fx.CreateMatFromVec(&EffectOrientationMatrix, &PositionVector, &DirectionVector);
 
-        if (pPed->GetRwObject() == NULL)
-        {
-            pPed->CreateRwObject();
-        }
-        RwMatrix *pParentMat = pPed->GetRwMatrix();
-
-        if (pParentMat)
-        {
-            if (ScriptParams[7])
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, pParentMat, true);
-            else
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, pParentMat, false);
-        }
+        if (ScriptParams[7])
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, (RwMatrix *)pPed->m_pMat, true);
+        else
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, (RwMatrix *)pPed->m_pMat, false);
 
         if (pNewFxSystem)
         {
@@ -1254,7 +1238,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
     case COMMAND_CREATE_FX_SYSTEM_ON_CAR:
     {
         Char FXName[32];
-        FxSystem_c *pNewFxSystem = NULL;
+        FxSystem_c *pNewFxSystem;
 
         ReadTextLabelFromScript(FXName, sizeof(FXName));
 
@@ -1274,24 +1258,12 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
         }
 
-        RwV3d FXPosition;
-        FXPosition.x = NewX;
-        FXPosition.y = NewY;
-        FXPosition.z = NewZ;
+        RwV3d FXPosition = {NewX, NewY, NewZ};  // cleared byte by byte first on the PS2 (49ae10)
 
-        if (!pVehicle->GetRwObject())
-        {
-            pVehicle->CreateRwObject();
-        }
-        RwMatrix *pParentMat = pVehicle->GetRwMatrix();
-
-        if (pParentMat)
-        {
-            if (ScriptParams[4])
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, pParentMat, true);
-            else
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, pParentMat, false);
-        }
+        if (ScriptParams[4])
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, (RwMatrix *)pVehicle->m_pMat, true);
+        else
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, (RwMatrix *)pVehicle->m_pMat, false);
 
         if (pNewFxSystem)
         {
@@ -1311,7 +1283,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
     case COMMAND_CREATE_FX_SYSTEM_ON_CAR_WITH_DIRECTION:
     {
         Char FXName[32];
-        FxSystem_c *pNewFxSystem = NULL;
+        FxSystem_c *pNewFxSystem;
         RwMatrix EffectOrientationMatrix;
 
         ReadTextLabelFromScript(FXName, sizeof(FXName));
@@ -1341,19 +1313,10 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         CVector DirectionVector(DirX, DirY, DirZ);
         g_fx.CreateMatFromVec(&EffectOrientationMatrix, &PositionVector, &DirectionVector);
 
-        if (pVehicle->GetRwObject() == NULL)
-        {
-            pVehicle->CreateRwObject();
-        }
-        RwMatrix *pParentMat = pVehicle->GetRwMatrix();
-
-        if (pParentMat)
-        {
-            if (ScriptParams[7])
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, pParentMat, true);
-            else
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, pParentMat, false);
-        }
+        if (ScriptParams[7])
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, (RwMatrix *)pVehicle->m_pMat, true);
+        else
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, (RwMatrix *)pVehicle->m_pMat, false);
 
         if (pNewFxSystem)
         {
@@ -1373,7 +1336,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
     case COMMAND_CREATE_FX_SYSTEM_ON_OBJECT:
     {
         Char FXName[32];
-        FxSystem_c *pNewFxSystem = NULL;
+        FxSystem_c *pNewFxSystem;
 
         ReadTextLabelFromScript(FXName, sizeof(FXName));
 
@@ -1393,24 +1356,12 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
         }
 
-        RwV3d FXPosition;
-        FXPosition.x = NewX;
-        FXPosition.y = NewY;
-        FXPosition.z = NewZ;
+        RwV3d FXPosition = {NewX, NewY, NewZ};  // cleared byte by byte first on the PS2 (49ae10)
 
-        if (!pObj->GetRwObject())
-        {
-            pObj->CreateRwObject();
-        }
-        RwMatrix *pParentMat = pObj->GetRwMatrix();
-
-        if (pParentMat)
-        {
-            if (ScriptParams[4])
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, pParentMat, true);
-            else
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, pParentMat, false);
-        }
+        if (ScriptParams[4])
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, (RwMatrix *)pObj->m_pMat, true);
+        else
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &FXPosition, (RwMatrix *)pObj->m_pMat, false);
 
         if (pNewFxSystem)
         {
@@ -1430,7 +1381,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
     case COMMAND_CREATE_FX_SYSTEM_ON_OBJECT_WITH_DIRECTION:
     {
         Char FXName[32];
-        FxSystem_c *pNewFxSystem = NULL;
+        FxSystem_c *pNewFxSystem;
         RwMatrix EffectOrientationMatrix;
 
         ReadTextLabelFromScript(FXName, sizeof(FXName));
@@ -1460,19 +1411,10 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         CVector DirectionVector(DirX, DirY, DirZ);
         g_fx.CreateMatFromVec(&EffectOrientationMatrix, &PositionVector, &DirectionVector);
 
-        if (pObj->GetRwObject() == NULL)
-        {
-            pObj->CreateRwObject();
-        }
-        RwMatrix *pParentMat = pObj->GetRwMatrix();
-
-        if (pParentMat)
-        {
-            if (ScriptParams[7])
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, pParentMat, true);
-            else
-                pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, pParentMat, false);
-        }
+        if (ScriptParams[7])
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, (RwMatrix *)pObj->m_pMat, true);
+        else
+            pNewFxSystem = g_fxMan.CreateFxSystem(FXName, &EffectOrientationMatrix, (RwMatrix *)pObj->m_pMat, false);
 
         if (pNewFxSystem)
         {
@@ -1490,7 +1432,9 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
     }
         return 0;
     case COMMAND_ADD_QUEUED_DIALOGUE:
+        return 0;
     case COMMAND_IS_DIALOGUE_FINISHED:
+        return 0;
     case COMMAND_IS_DIALOGUE_PLAYING:
         return 0;
     case COMMAND_TASK_DESTROY_CAR:
@@ -1598,8 +1542,8 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             LookAt = CVector(*(float *)&ScriptParams[4], *(float *)&ScriptParams[5], *(float *)&ScriptParams[6]);
             Tilt = *(float *)&ScriptParams[7];
 
-            TheCamera.TakeControlAttachToEntity(NULL, CPools::GetVehiclePool().GetAt(iVehicleID), Offset, LookAt, Tilt,
-                                                iSwitchMode, 1);
+            pVehicle = CPools::GetVehiclePool().GetAt(iVehicleID);
+            TheCamera.TakeControlAttachToEntity(NULL, pVehicle, Offset, LookAt, Tilt, iSwitchMode, 1);
         }
         return 0;
     case COMMAND_ATTACH_CAMERA_TO_VEHICLE_LOOK_AT_VEHICLE:
@@ -1616,8 +1560,8 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             Tilt = *(float *)&ScriptParams[5];
 
             pVehicle = CPools::GetVehiclePool().GetAt(iVehicleID);
-            TheCamera.TakeControlAttachToEntity(CPools::GetVehiclePool().GetAt(iVehicleID2), pVehicle, Offset, LookAt,
-                                                Tilt, iSwitchMode, 1);
+            pSecondVehicle = CPools::GetVehiclePool().GetAt(iVehicleID2);
+            TheCamera.TakeControlAttachToEntity(pSecondVehicle, pVehicle, Offset, LookAt, Tilt, iSwitchMode, 1);
         }
         return 0;
     case COMMAND_ATTACH_CAMERA_TO_VEHICLE_LOOK_AT_CHAR:
@@ -1634,8 +1578,8 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             Tilt = *(float *)&ScriptParams[5];
 
             pVehicle = CPools::GetVehiclePool().GetAt(iVehicleID);
-            TheCamera.TakeControlAttachToEntity(CPools::GetPedPool().GetAt(iCharID), pVehicle, Offset, LookAt, Tilt,
-                                                iSwitchMode, 1);
+            pPed = CPools::GetPedPool().GetAt(iCharID);
+            TheCamera.TakeControlAttachToEntity(pPed, pVehicle, Offset, LookAt, Tilt, iSwitchMode, 1);
         }
         return 0;
     case COMMAND_ATTACH_CAMERA_TO_CHAR:
@@ -1651,8 +1595,8 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             LookAt = CVector(*(float *)&ScriptParams[4], *(float *)&ScriptParams[5], *(float *)&ScriptParams[6]);
             Tilt = *(float *)&ScriptParams[7];
 
-            TheCamera.TakeControlAttachToEntity(NULL, CPools::GetPedPool().GetAt(iCharID), Offset, LookAt, Tilt,
-                                                iSwitchMode, 1);
+            pPed = CPools::GetPedPool().GetAt(iCharID);
+            TheCamera.TakeControlAttachToEntity(NULL, pPed, Offset, LookAt, Tilt, iSwitchMode, 1);
         }
         return 0;
     case COMMAND_ATTACH_CAMERA_TO_CHAR_LOOK_AT_VEHICLE:
@@ -1668,9 +1612,9 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             Offset = CVector(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2], *(float *)&ScriptParams[3]);
             Tilt = *(float *)&ScriptParams[5];
 
-            TheCamera.TakeControlAttachToEntity(CPools::GetVehiclePool().GetAt(iVehicleID),
-                                                CPools::GetPedPool().GetAt(iCharID), Offset, LookAt, Tilt, iSwitchMode,
-                                                1);
+            pVehicle = CPools::GetVehiclePool().GetAt(iVehicleID);
+            pPed = CPools::GetPedPool().GetAt(iCharID);
+            TheCamera.TakeControlAttachToEntity(pVehicle, pPed, Offset, LookAt, Tilt, iSwitchMode, 1);
         }
         return 0;
     case COMMAND_ATTACH_CAMERA_TO_CHAR_LOOK_AT_CHAR:
@@ -1686,9 +1630,9 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
             Offset = CVector(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2], *(float *)&ScriptParams[3]);
             Tilt = *(float *)&ScriptParams[5];
 
-            TheCamera.TakeControlAttachToEntity(CPools::GetPedPool().GetAt(iCharID2),
-                                                CPools::GetPedPool().GetAt(iCharID), Offset, LookAt, Tilt, iSwitchMode,
-                                                1);
+            pSecondPed = CPools::GetPedPool().GetAt(iCharID2);
+            pPed = CPools::GetPedPool().GetAt(iCharID);
+            TheCamera.TakeControlAttachToEntity(pSecondPed, pPed, Offset, LookAt, Tilt, iSwitchMode, 1);
         }
         return 0;
     case COMMAND_FORCE_CAR_LIGHTS:
@@ -1716,16 +1660,18 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         TempCoors.x = *(float *)&ScriptParams[2];
         TempCoors.y = *(float *)&ScriptParams[3];
         TempCoors.z = *(float *)&ScriptParams[4];
-        TempVec = CVector(*(float *)&ScriptParams[5] * PI / 180.0f, *(float *)&ScriptParams[6] * PI / 180.0f,
-                          *(float *)&ScriptParams[7] * PI / 180.0f);
+        TempVec.x = DEGTORAD(*(float *)&ScriptParams[5]);
+        TempVec.y = DEGTORAD(*(float *)&ScriptParams[6]);
+        TempVec.z = DEGTORAD(*(float *)&ScriptParams[7]);
         pObj->AttachEntityToEntity(pVehicle, TempCoors, TempVec);
         return 0;
     case COMMAND_DETACH_OBJECT:
         CollectParameters(5);
         pObj = CPools::GetObjectPool().GetAt(ScriptParams[0]);
         TempVec.x = *(float *)&ScriptParams[1];
-        TempVec.y = -1.0f * *(float *)&ScriptParams[2];
+        TempVec.y = *(float *)&ScriptParams[2];
         TempVec.z = *(float *)&ScriptParams[3];
+        TempVec.y *= -1.0f;
         if (pObj)
         {
             if (pObj->m_pAttachToEntity)
@@ -1765,8 +1711,9 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         CollectParameters(5);
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         TempVec.x = *(float *)&ScriptParams[1];
-        TempVec.y = -1.0f * *(float *)&ScriptParams[2];
+        TempVec.y = *(float *)&ScriptParams[2];
         TempVec.z = *(float *)&ScriptParams[3];
+        TempVec.y *= -1.0f;
         if (pVehicle)
         {
             if (pVehicle->m_pAttachToEntity)
@@ -1894,18 +1841,18 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
     case COMMAND_GET_ACTIVE_CAMERA_COORDINATES:
-        *(float *)&ScriptParams[0] = TheCamera.Cams[TheCamera.ActiveCam].Source.x;
-        *(float *)&ScriptParams[1] = TheCamera.Cams[TheCamera.ActiveCam].Source.y;
-        *(float *)&ScriptParams[2] = TheCamera.Cams[TheCamera.ActiveCam].Source.z;
+        ScriptParams[0] = *(Int32 *)&TheCamera.Cams[TheCamera.ActiveCam].Source.x;
+        ScriptParams[1] = *(Int32 *)&TheCamera.Cams[TheCamera.ActiveCam].Source.y;
+        ScriptParams[2] = *(Int32 *)&TheCamera.Cams[TheCamera.ActiveCam].Source.z;
         StoreParameters(3);
         return 0;
     case COMMAND_GET_ACTIVE_CAMERA_POINT_AT:
         temp_float = TheCamera.Cams[TheCamera.ActiveCam].Source.x + TheCamera.Cams[TheCamera.ActiveCam].Front.x;
-        *(float *)&ScriptParams[0] = temp_float;
+        ScriptParams[0] = *(Int32 *)&temp_float;
         temp_float = TheCamera.Cams[TheCamera.ActiveCam].Source.y + TheCamera.Cams[TheCamera.ActiveCam].Front.y;
-        *(float *)&ScriptParams[1] = temp_float;
+        ScriptParams[1] = *(Int32 *)&temp_float;
         temp_float = TheCamera.Cams[TheCamera.ActiveCam].Source.z + TheCamera.Cams[TheCamera.ActiveCam].Front.z;
-        *(float *)&ScriptParams[2] = temp_float;
+        ScriptParams[2] = *(Int32 *)&temp_float;
         StoreParameters(3);
         return 0;
     case COMMAND_GET_CLOSEST_BUYABLE_OBJECT_TO_PLAYER:
@@ -1947,8 +1894,9 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         TempCoors.x = *(float *)&ScriptParams[2];
         TempCoors.y = *(float *)&ScriptParams[3];
         TempCoors.z = *(float *)&ScriptParams[4];
-        TempVec = CVector(*(float *)&ScriptParams[5] * PI / 180.0f, *(float *)&ScriptParams[6] * PI / 180.0f,
-                          *(float *)&ScriptParams[7] * PI / 180.0f);
+        TempVec.x = DEGTORAD(*(float *)&ScriptParams[5]);
+        TempVec.y = DEGTORAD(*(float *)&ScriptParams[6]);
+        TempVec.z = DEGTORAD(*(float *)&ScriptParams[7]);
         pObj->AttachEntityToEntity(pSecondObj, TempCoors, TempVec);
         return 0;
     case COMMAND_ATTACH_OBJECT_TO_CHAR:
@@ -1958,15 +1906,21 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         TempCoors.x = *(float *)&ScriptParams[2];
         TempCoors.y = *(float *)&ScriptParams[3];
         TempCoors.z = *(float *)&ScriptParams[4];
-        TempVec = CVector(*(float *)&ScriptParams[5] * PI / 180.0f, *(float *)&ScriptParams[6] * PI / 180.0f,
-                          *(float *)&ScriptParams[7] * PI / 180.0f);
+        TempVec.x = DEGTORAD(*(float *)&ScriptParams[5]);
+        TempVec.y = DEGTORAD(*(float *)&ScriptParams[6]);
+        TempVec.z = DEGTORAD(*(float *)&ScriptParams[7]);
         pObj->AttachEntityToEntity(pPed, TempCoors, TempVec);
         return 0;
     case COMMAND_ATTACH_CAMERA_TO_OBJECT:
+        return 0;
     case COMMAND_ATTACH_CAMERA_TO_OBJECT_LOOK_AT_VEHICLE:
+        return 0;
     case COMMAND_ATTACH_CAMERA_TO_OBJECT_LOOK_AT_CHAR:
+        return 0;
     case COMMAND_ATTACH_CAMERA_TO_OBJECT_LOOK_AT_OBJECT:
+        return 0;
     case COMMAND_ATTACH_CAMERA_TO_CHAR_LOOK_AT_OBJECT:
+        return 0;
     case COMMAND_ATTACH_CAMERA_TO_VEHICLE_LOOK_AT_OBJECT:
         return 0;
     case COMMAND_GET_CAR_SPEED_VECTOR:
@@ -1984,7 +1938,8 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
     case COMMAND_GET_CAR_MASS:
         CollectParameters(1);
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
-        *(float *)&ScriptParams[0] = pVehicle->GetMass();
+        temp_float = pVehicle->GetMass();
+        ScriptParams[0] = *(Int32 *)&temp_float;
         StoreParameters(1);
         return 0;
         // [CASES 1651-1699 END]
@@ -2001,7 +1956,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
 // GET_CHAR_SPEED calls Magnitude in two branches; DISABLE_PLAYER_SPRINT reads the player's ped in each branch;
 // SET_GROUP_DECISION_MAKER starts from -1; LOAD_GROUP_DECISION_MAKER's loader takes no index to replace;
 // GO_TO_COORD_WHILE_AIMING tests for no target first; GET_SCRIPT_FIRE_COORDS and GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING
-// copy floats as their bits (the latter zeroes through temp_float); ARE_ANY_CHARS_NEAR_CHAR tests its flag in the
+// copy floats as their bits (both zero through temp_float, the former converting it to an integer); ARE_ANY_CHARS_NEAR_CHAR tests its flag in the
 // loop's condition; the tag commands assign a CRect temporary; ATTACH_CHAR_TO_BIKE and TASK_GOTO_CHAR_OFFSET convert
 // their angles with DEGTORAD, whose outer brackets have cl multiply straight after the fld as the original does;
 // GET_NUMBER_OF_FIRES_IN_RANGE reads its range into Radius, not temp_float (frame-model.py original puts that store in
@@ -2110,7 +2065,8 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
 
         if (iMaxSeekTime < 0)
         {
-            pTask = new TTaskComplexSeekEntityRadiusAngleOffset(pOtherPed, SCRIPT_SEEK_TIME, 1000,
+            pTask = new TTaskComplexSeekEntityRadiusAngleOffset(pOtherPed, TTaskComplexSeekEntityRadiusAngleOffset::ms_iMaxSeekTime,
+                                                                TTaskComplexSeekEntityRadiusAngleOffset::ms_iPeriod,
                                                                 TTaskComplexSeekEntityRadiusAngleOffset::ms_fTargetRadius,
                                                                 TTaskComplexSeekEntityRadiusAngleOffset::ms_fSlowDownDistance,
                                                                 TTaskComplexSeekEntityRadiusAngleOffset::ms_fFollowNodeThresholdHeightChange,
@@ -2118,7 +2074,8 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
         }
         else
         {
-            pTask = new TTaskComplexSeekEntityRadiusAngleOffset(pOtherPed, iMaxSeekTime, 1000,
+            pTask = new TTaskComplexSeekEntityRadiusAngleOffset(pOtherPed, iMaxSeekTime,
+                                                                TTaskComplexSeekEntityRadiusAngleOffset::ms_iPeriod,
                                                                 TTaskComplexSeekEntityRadiusAngleOffset::ms_fTargetRadius,
                                                                 TTaskComplexSeekEntityRadiusAngleOffset::ms_fSlowDownDistance,
                                                                 TTaskComplexSeekEntityRadiusAngleOffset::ms_fFollowNodeThresholdHeightChange,
@@ -2168,8 +2125,10 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
     }
     case COMMAND_IS_RECORDING_GOING_ON_FOR_CAR:
         CollectParameters(1);
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
 
-        UpdateCompareFlag(FALSE);
+        LatestCmpFlagResult = FALSE;
+        UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
     case COMMAND_HIDE_CHAR_WEAPON_FOR_SCRIPTED_CUTSCENE:
     {
@@ -2220,7 +2179,7 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
 
         CharSpeed *= TIMER_STEPS_PER_SECOND;
 
-        *(float *)&ScriptParams[0] = CharSpeed;
+        ScriptParams[0] = *(Int32 *)&CharSpeed;
         StoreParameters(1);
         return 0;
     }
@@ -2343,9 +2302,9 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
     case COMMAND_DOES_SEARCHLIGHT_EXIST:
         CollectParameters(1);
 
+        LatestCmpFlagResult = FALSE;
         ActualIndex = CTheScripts::GetActualScriptThingIndex(ScriptParams[0], SCRIPT_THING_SEARCHLIGHT);
 
-        LatestCmpFlagResult = FALSE;
         if (ActualIndex >= 0)
         {
             LatestCmpFlagResult = TRUE;
@@ -2465,7 +2424,7 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
 
         temp_float = ((CAutomobile *)pVehicle)->GetCarRoll();
 
-        *(float *)&ScriptParams[0] = temp_float;
+        ScriptParams[0] = *(Int32 *)&temp_float;
         StoreParameters(1);
         return 0;
     case COMMAND_POINT_SEARCHLIGHT_AT_VEHICLE:
@@ -2559,9 +2518,9 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
 
         ActualSearchlightIndex = CTheScripts::GetActualScriptThingIndex(ScriptParams[0], SCRIPT_THING_SEARCHLIGHT);
 
-        TempID = CollectNextParameterWithoutIncreasingPC();
+        BlipIndex = CollectNextParameterWithoutIncreasingPC();
 
-        BlipIndex = CRadar::GetActualBlipArrayIndex(TempID);
+        BlipIndex = CRadar::GetActualBlipArrayIndex(BlipIndex);
 
         BlipIndex = CRadar::SetEntityBlip(BLIPTYPE_SEARCHLIGHT, ScriptParams[0], 0, BLIPDISPLAY_BOTH, ScriptName);
 
@@ -2602,7 +2561,10 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
     case COMMAND_SET_LA_RIOTS:
         CollectParameters(1);
 
-        gbLARiots = ScriptParams[0];
+        if (ScriptParams[0])
+            gbLARiots = TRUE;
+        else
+            gbLARiots = FALSE;
         return 0;
     case COMMAND_REMOVE_CHAR_FROM_GROUP:
         CollectParameters(1);
@@ -2650,7 +2612,10 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
     case COMMAND_SWITCH_EMERGENCY_SERVICES:
         CollectParameters(1);
 
-        CCarCtrl::bAllowEmergencyServicesToBeCreated = ScriptParams[0];
+        if (ScriptParams[0])
+            CCarCtrl::bAllowEmergencyServicesToBeCreated = TRUE;
+        else
+            CCarCtrl::bAllowEmergencyServicesToBeCreated = FALSE;
         return 0;
     case COMMAND_SET_VAR_TEXT_LABEL16:
         pGlobalVar = GetPointerToScriptVariable(SCOPE_GLOBAL);
@@ -2813,7 +2778,8 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
 
             const int iMaxSeekTime = ScriptParams[2];
             const float fSeekRadius = *(float *)&ScriptParams[3];
-            pTask = new TTaskComplexSeekEntityStandard(pTargetObject, iMaxSeekTime, 1000, fSeekRadius,
+            pTask = new TTaskComplexSeekEntityStandard(pTargetObject, iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod,
+                                                       fSeekRadius,
                                                        TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
                                                        TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
                                                        true, true);
@@ -3086,7 +3052,8 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
 
             if (iGroupID >= 0 && iGroupID < CPedGroups::MAX_NUM_GROUPS)
             {
-                CPedGroups::ms_groups[iGroupID].GetGroupMembership()->SetMaxSeparation(*(float *)&ScriptParams[1]);
+                temp_float = *(float *)&ScriptParams[1];
+                CPedGroups::ms_groups[iGroupID].GetGroupMembership()->SetMaxSeparation(temp_float);
             }
         }
         return 0;
@@ -3124,14 +3091,18 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
         }
         else
         {
-            ScriptParams[0] = 0;
-            ScriptParams[1] = 0;
-            ScriptParams[2] = 0;
+            // zero through temp_float, converted to an integer: the original stores the float zero and its conversion
+            // (49fad4)
+            temp_float = 0.0f;
+            ScriptParams[0] = temp_float;
+            ScriptParams[1] = temp_float;
+            ScriptParams[2] = temp_float;
         }
 
         StoreParameters(3);
         return 0;
     case COMMAND_CLEAR_TWO_PLAYER_CAMERA_MODE:
+        return 0;
     case COMMAND_SET_PLAYER_PASSENGER_CAN_SHOOT:
         return 0;
     case COMMAND_GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING:
@@ -3158,7 +3129,8 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
                 ScriptParams[1] = *(Int32 *)&Temp.y;
                 ScriptParams[2] = *(Int32 *)&Temp.z;
 
-                *(float *)&ScriptParams[3] = ThePaths.FindNodeOrientationForCarPlacement(ResultNode);
+                NewHeading = ThePaths.FindNodeOrientationForCarPlacement(ResultNode);
+                ScriptParams[3] = *(Int32 *)&NewHeading;
                 LatestCmpFlagResult = TRUE;
             }
             else
@@ -3181,12 +3153,16 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
     case COMMAND_SET_PLAYERS_CAN_BE_IN_SEPARATE_CARS:
         CollectParameters(1);
 
-        CGameLogic::bPlayersCanBeInSeparateCars = ScriptParams[0];
+        if (ScriptParams[0])
+            CGameLogic::bPlayersCanBeInSeparateCars = TRUE;
+        else
+            CGameLogic::bPlayersCanBeInSeparateCars = FALSE;
         return 0;
     case COMMAND_SWITCH_PLAYER_CROSSHAIR:
         return 0;
     case COMMAND_DOES_CAR_HAVE_STUCK_CAR_CHECK:
         CollectParameters(1);
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
 
         LatestCmpFlagResult = FALSE;
         if (CTheScripts::StuckCars.IsCarInStuckCarArray(ScriptParams[0]))
@@ -3210,13 +3186,13 @@ Int8 CRunningScript::ProcessCommands1700To1799(Int32 CurrCommand)
 
         CharPos = pPed->GetPosition();
 
-        RadiusSqr = *(float *)&ScriptParams[1];
-        RadiusSqr = RadiusSqr * RadiusSqr;
+        Radius = *(float *)&ScriptParams[1];
+        RadiusSqr = Radius * Radius;
 
         PedPoolIndex = CPools::GetPedPool().GetSize();
         LatestCmpFlagResult = FALSE;
         // PC tests the flag in the loop's condition, where Android breaks out
-        while (PedPoolIndex-- && !LatestCmpFlagResult)
+        while (PedPoolIndex-- && LatestCmpFlagResult == FALSE)
         {
             pSecondPed = CPools::GetPedPool().GetSlot(PedPoolIndex);
             if (pSecondPed && pSecondPed != pPed)

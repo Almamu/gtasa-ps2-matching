@@ -2342,7 +2342,7 @@ glabel func_003B8B10
     /* 2BAE38 003BACB8 01000824 */   addiu     $t0, $zero, 0x1
     /* 2BAE3C 003BACBC 00000000 */  nop
   .L003BACC0:
-    /* 2BAE40 003BACC0 40CE888F */  lw         $t0, %gp_rel(D_00668030)($gp)
+    /* 2BAE40 003BACC0 40CE888F */  lw         $t0, %gp_rel(ms_iDesiredMoveState__16CPedIntelligence)($gp)
     /* 2BAE44 003BACC4 06000324 */  addiu      $v1, $zero, 0x6
     /* 2BAE48 003BACC8 2D204002 */  daddu      $a0, $s2, $zero
     /* 2BAE4C 003BACCC 2D28C002 */  daddu      $a1, $s6, $zero
@@ -2350,7 +2350,7 @@ glabel func_003B8B10
     /* 2BAE54 003BACD4 2D304000 */  daddu      $a2, $v0, $zero
     /* 2BAE58 003BACD8 1C0048AC */  sw         $t0, 0x1C($v0)
     /* 2BAE5C 003BACDC 18E9070C */  jal        GivePedScriptedTask__14CRunningScriptFiP5CTaski
-    /* 2BAE60 003BACE0 40CE83AF */   sw        $v1, %gp_rel(D_00668030)($gp)
+    /* 2BAE60 003BACE0 40CE83AF */   sw        $v1, %gp_rel(ms_iDesiredMoveState__16CPedIntelligence)($gp)
     /* 2BAE64 003BACE4 0C020010 */  b          .L003BB518
     /* 2BAE68 003BACE8 2D100000 */   daddu     $v0, $zero, $zero
     /* 2BAE6C 003BACEC 00000000 */  nop
@@ -2406,7 +2406,7 @@ glabel func_003B8B10
     /* 2BAF20 003BADA0 2D204000 */   daddu     $a0, $v0, $zero
     /* 2BAF24 003BADA4 00000000 */  nop
   .L003BADA8:
-    /* 2BAF28 003BADA8 40CE888F */  lw         $t0, %gp_rel(D_00668030)($gp)
+    /* 2BAF28 003BADA8 40CE888F */  lw         $t0, %gp_rel(ms_iDesiredMoveState__16CPedIntelligence)($gp)
     /* 2BAF2C 003BADAC 06000324 */  addiu      $v1, $zero, 0x6
     /* 2BAF30 003BADB0 2D204002 */  daddu      $a0, $s2, $zero
     /* 2BAF34 003BADB4 2D288002 */  daddu      $a1, $s4, $zero
@@ -2414,7 +2414,7 @@ glabel func_003B8B10
     /* 2BAF3C 003BADBC 2D304000 */  daddu      $a2, $v0, $zero
     /* 2BAF40 003BADC0 140048AC */  sw         $t0, 0x14($v0)
     /* 2BAF44 003BADC4 18E9070C */  jal        GivePedScriptedTask__14CRunningScriptFiP5CTaski
-    /* 2BAF48 003BADC8 40CE83AF */   sw        $v1, %gp_rel(D_00668030)($gp)
+    /* 2BAF48 003BADC8 40CE83AF */   sw        $v1, %gp_rel(ms_iDesiredMoveState__16CPedIntelligence)($gp)
     /* 2BAF4C 003BADCC D2010010 */  b          .L003BB518
     /* 2BAF50 003BADD0 2D100000 */   daddu     $v0, $zero, $zero
     /* 2BAF54 003BADD4 00000000 */  nop

@@ -961,7 +961,7 @@ glabel func_004D4470
     /* 3D536C 004D51EC 2D100000 */  daddu      $v0, $zero, $zero
     /* 3D5370 004D51F0 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 3D5374 004D51F4 DA030010 */  b          .L004D6160
-    /* 3D5378 004D51F8 40CE83AF */   sw        $v1, %gp_rel(D_00668030)($gp)
+    /* 3D5378 004D51F8 40CE83AF */   sw        $v1, %gp_rel(ms_iDesiredMoveState__16CPedIntelligence)($gp)
     /* 3D537C 004D51FC 00000000 */  nop
   jlabel .L004D5200
     /* 3D5380 004D5200 D7030010 */  b          .L004D6160

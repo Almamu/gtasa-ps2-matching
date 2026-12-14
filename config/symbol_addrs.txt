@@ -1783,3 +1783,11 @@ ProcessCommands900To999__14CRunningScriptFi = 0x00313480; // type:func
 // Script commands 1000 to 1099 and 1100 to 1199 (script6.cpp): the first tests 0x44B down to 0x3E8, the second 0x4AF down.
 ProcessCommands1000To1099__14CRunningScriptFi = 0x0032FF10; // type:func
 ProcessCommands1100To1199__14CRunningScriptFi = 0x00331190; // type:func
+
+// Script commands 1200 to 1299 and 1300 to 1399 (script7.cpp): the first jumps through a table from 0x4B0, the second tests 0x575 down.
+ProcessCommands1200To1299__14CRunningScriptFi = 0x003A62E0; // type:func
+ProcessCommands1300To1399__14CRunningScriptFi = 0x003A7F90; // type:func
+
+// Script commands 1600 to 1699 and 1700 to 1799 (script9.cpp): jump tables from 0x642 and 0x6A4.
+ProcessCommands1600To1699__14CRunningScriptFi = 0x0049AB10; // type:func
+ProcessCommands1700To1799__14CRunningScriptFi = 0x0049D820; // type:func

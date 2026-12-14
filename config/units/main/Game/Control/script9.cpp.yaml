@@ -12,6 +12,8 @@ matched:
 - MoveSearchLightBetweenTwoPoints__11CTheScriptsFifffffff
 - OpenDoor__8CVehicleFP4CPedi6eDoorsfb
 - ProcessAllSearchLights__11CTheScriptsFv
+- ProcessCommands1600To1699__14CRunningScriptFi
+- ProcessCommands1700To1799__14CRunningScriptFi
 - RemoveScriptCheckpoint__11CTheScriptsFi
 - RemoveScriptEffectSystem__11CTheScriptsFi
 - RemoveScriptSearchLight__11CTheScriptsFi
@@ -21,3 +23,9 @@ constants:
   AddScriptCheckpoint__11CTheScriptsFfffffffi+0xdc: 0x006514E0
   COLMISSIONTORUS: 0x006514D8
   COLMISSIONTUBE: 0x006514D0
+  ProcessCommands1600To1699__14CRunningScriptFi+0x44: 0x00651510
+  ProcessCommands1600To1699__14CRunningScriptFi+0x790: 0x00625BF0
+  ProcessCommands1600To1699__14CRunningScriptFi+0x1b08: 0x00625C10
+  ProcessCommands1700To1799__14CRunningScriptFi+0x80: 0x006516F0
+  ProcessCommands1700To1799__14CRunningScriptFi+0x424: 0x00625C30
+  ProcessCommands1700To1799__14CRunningScriptFi+0x1cdc: 0x006516A0
