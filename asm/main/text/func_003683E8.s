@@ -50,8 +50,8 @@ glabel func_003683E8
     /* 2685F8 00368478 04000010 */  b          .L0036848C
     /* 2685FC 0036847C 2C0003AE */   sw        $v1, 0x2C($s0)
   .L00368480:
-    /* 268600 00368480 3700023C */  lui        $v0, %hi(func_00369C80)
-    /* 268604 00368484 809C4224 */  addiu      $v0, $v0, %lo(func_00369C80)
+    /* 268600 00368480 3700023C */  lui        $v0, %hi(_skyTexCacheNullUploadRaster)
+    /* 268604 00368484 809C4224 */  addiu      $v0, $v0, %lo(_skyTexCacheNullUploadRaster)
     /* 268608 00368488 200002AE */  sw         $v0, 0x20($s0)
   .L0036848C:
     /* 26860C 0036848C 2D380000 */  daddu      $a3, $zero, $zero
