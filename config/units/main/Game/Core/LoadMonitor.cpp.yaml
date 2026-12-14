@@ -7,3 +7,4 @@ matched:
 - Render__12CLoadMonitorFv
 - StartTimer__12CLoadMonitorF9ELoadType
 - __ct__12CLoadMonitorFv
+- __sinit_LoadMonitor.cpp

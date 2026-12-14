@@ -203,7 +203,7 @@ nonmatching D_0065B570
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B570
-    /* 55B6F0 0065B570 308F6500 */ .word func_00658F30
+    /* 55B6F0 0065B570 308F6500 */ .word __sinit_Placeable.cpp
 enddlabel D_0065B570
 
 nonmatching D_0065B574
@@ -455,7 +455,7 @@ nonmatching D_0065B600
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B600
-    /* 55B780 0065B600 50A06500 */ .word func_0065A050
+    /* 55B780 0065B600 50A06500 */ .word __sinit_Ropes.cpp
 enddlabel D_0065B600
 
 nonmatching D_0065B604
@@ -840,7 +840,7 @@ nonmatching D_0065B6DC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6DC
-    /* 55B85C 0065B6DC 70B46500 */ .word func_0065B470
+    /* 55B85C 0065B6DC 70B46500 */ .word __sinit_LoadMonitor.cpp
 enddlabel D_0065B6DC
 
 nonmatching D_0065B6E0

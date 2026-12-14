@@ -552,6 +552,11 @@ __vt__43CPedGroupDefaultTaskAllocatorFollowAnyMeans = 0x00661F20;
 // AnimManager.cpp initializer referenced by the main constructor table at 0x0065B504.
 __sinit_AnimManager.cpp = 0x00657F40; // type:func
 
+// Main constructor table entries for the placement, rope and loading-monitor initializers.
+__sinit_Placeable.cpp = 0x00658F30; // type:func
+__sinit_Ropes.cpp = 0x0065A050; // type:func
+__sinit_LoadMonitor.cpp = 0x0065B470; // type:func
+
 // PedGroup.cpp initializer referenced by the main constructor table at 0x0065B65C.
 __sinit_PedGroup.cpp = 0x0065A670; // type:func
 
