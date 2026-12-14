@@ -299,7 +299,7 @@ segments:
       - [0xF3E0, rodata, data/D_0089CD60]
       - [0xF400, rodata, data/D_0089CD80]
       - [0xF440, rodata, data/D_0089CDC0]
-      - [0xF480, rodata, data/D_0089CE00]
+      - [0xF480, rodata, data/_showCount]
       - [0xF4C0, rodata, data/D_0089CE40]
       - [0xF560, rodata, data/D_0089CEE0]
       - [0xF580, rodata, data/D_0089CF00]
