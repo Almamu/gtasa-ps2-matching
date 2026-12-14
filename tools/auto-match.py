@@ -998,11 +998,22 @@ def stable_keys(obj: Path, matched: list[str], constants: dict, shared: dict, co
             {key(f): {load(k): a for k, a in m.items()} for f, m in borrows.items()})
 
 
-def overlay_initializers(game: "Game", obj: Path, constants: dict[str, int],
-                         shared: dict[str, int]) -> set[str]:
-    """Match named overlay startup code and the compiler's pointer to it together."""
+def initializers(game: "Game", obj: Path, constants: dict[str, int],
+                 shared: dict[str, int], target: str) -> set[str]:
+    """Match named startup code and validate its constructor table entry."""
     named = {name for name in game.known if name.startswith("__sinit_")}
-    if not named or not game.image.ctors or game.image.ctors[0] == game.image.ctors[1]:
+    if not named:
+        return set()
+    if target == "main":
+        # Main's constructor pointers share one retained assembly section.
+        begin = next((addr for addr, section in game.data_objects.items() if section == ".ctor"), None)
+        end = game.next_of(begin) if begin is not None else None
+        if end is None:
+            return set()
+        table = {game.data_word(addr) for addr in range(begin, end, 4)}
+    elif game.image.ctors and game.image.ctors[0] != game.image.ctors[1]:
+        begin, end = game.image.ctors
+    else:
         return set()
     elf = mwobj.Object(obj)
     candidates = [name for _, name, _, index, _ in elf.symbols()
@@ -1014,15 +1025,19 @@ def overlay_initializers(game: "Game", obj: Path, constants: dict[str, int],
     data = mwobj.data_symbols(obj)
     relocations = mwobj.data_relocations(obj)
     names = {**build.symbol_addresses(build.TARGETS["main"]), **game.known}
-    begin, end = game.image.ctors
     matched = set()
     for name in candidates:
         entry = ".p" + name
-        addr, pointer = names[name], names.get(entry, 0)
-        if not begin <= pointer < end or game.data_word(pointer) != addr:
-            continue
-        if game.data_objects.get(addr) != ".rodata" or game.data_objects.get(pointer) != ".ctor":
-            continue
+        addr = names[name]
+        if target == "main":
+            if addr not in table or addr not in game.starts:
+                continue
+        else:
+            pointer = names.get(entry, 0)
+            if not begin <= pointer < end or game.data_word(pointer) != addr:
+                continue
+            if game.data_objects.get(addr) != ".rodata" or game.data_objects.get(pointer) != ".ctor":
+                continue
         entry_data = data.get(entry)
         if entry_data is None or entry_data[1:] != (".ctor", bytes(4), 4):
             continue
@@ -1040,14 +1055,16 @@ def overlay_initializers(game: "Game", obj: Path, constants: dict[str, int],
         if refs is None or any(names.get(n) != a for n, a in refs[0].items()):
             continue
         local = refs[1]
-        borrowed = {n: a for n, a in local.items() if not SLOT[0] <= a < SLOT[1]}
+        borrowed = {n: a for n, a in local.items() if target != "main" and not SLOT[0] <= a < SLOT[1]}
         if any(shared.get(n, a) != a for n, a in borrowed.items()):
             continue
         # The rest of the initializer's local references must already have storage placed by this unit.
         if any(constants.get(n) != a for n, a in local.items() if n not in borrowed):
             continue
         shared.update(borrowed)
-        matched.update((name, entry))
+        matched.add(name)
+        if target != "main":
+            matched.add(entry)
     return matched
 
 
@@ -1133,8 +1150,10 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
         # (a function the file no longer defines goes: it was deleted from the source)
         kept = [s for s in unit.get("matched") or [] if s not in defined and not s.startswith(("__sinit_", ".p__sinit_")) and
                 s in game.known and not TEXT[0] <= game.known[s] < TEXT[1]]  # (variables have a data address)
-        startup = overlay_initializers(game, obj, constants, shared) if target != "main" else set()
-        if startup:
+        startup = initializers(game, obj, constants, shared, target)
+        if startup and target == "main":
+            print(f"{src}: {len(startup)} main initializer(s) matched")
+        elif startup:
             print(f"{src}: {len(startup) // 2} overlay initializer(s) and table entries matched")
         named_data = set(kept)
         if target != "main":

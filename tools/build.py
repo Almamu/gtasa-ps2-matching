@@ -648,6 +648,11 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dic
     # an inline copy or template instance this unit places: every other unit using it has a weak copy, in a section
     # that isn't placed (discarded), so this one has to be the definition the linker takes
     mwobj.strengthen(obj, matched | set(constants))  # inline functions' strings (@STRING@...) too
+    if target == "main":
+        # The retained constructor table references these compiler-local functions from a different object.
+        startup = sorted(s for s in matched if sections[s].startswith(".init."))
+        if startup:
+            run([PREFIX + "objcopy", *[arg for s in startup for arg in ("--globalize-symbol", s)], str(obj)])
     return unit, sections
 
 
