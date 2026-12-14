@@ -474,6 +474,8 @@ ProcessFlyingCarStuff__6CPlaneFv = 0x0031AA20; // type:func
 PreRender__6CPlaneFv = 0x0031BA30; // type:func
 // The plane's input override reads roll, pitch, yaw, throttle and landing gear controls.
 ProcessControlInputs__6CPlaneFUc = 0x0031A0C0; // type:func
+__sinit_Planes.cpp = 0x00659EA0; // type:func (table 0x0065B5E8)
+vecRCBaronGunPos = 0x008230D0; // size:0xC
 
 // PS2 trailer support-leg and farm-trailer animation.
 PreRender__8CTrailerFv = 0x003D9D60; // type:func

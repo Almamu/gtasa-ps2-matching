@@ -25,6 +25,7 @@ matched:
 - VehicleDamage__6CPlaneFfUsP7CEntityP7CVectorP7CVector11eWeaponType
 - __ct__6CPlaneFiUc
 - __dt__6CPlaneFv
+- __sinit_Planes.cpp
 constants:
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x2e0: 0x0064E080
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x5b8: 0x006634BC
@@ -101,3 +102,5 @@ shared:
 borrows:
   FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb:
     FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb+0x94: 0x00663BA8
+  __sinit_Planes.cpp:
+    __sinit_Planes.cpp+0x0: 0x00663298
