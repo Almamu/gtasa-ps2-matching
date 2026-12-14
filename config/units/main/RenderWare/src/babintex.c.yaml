@@ -11,6 +11,7 @@ matched:
 - RwTextureStreamRead
 - RwTextureStreamWrite
 - _rwTextureChunkInfoRead
+- destroyTexture
 constants:
   addNativeTextureSize: 0x0033C340
   countTexturesInDictionary: 0x0033C3D0

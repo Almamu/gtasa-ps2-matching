@@ -74,7 +74,7 @@ glabel func_0033BDE8
     /* 23C058 0033BED8 8200023C */  lui        $v0, %hi(ourGlobals)
     /* 23C05C 0033BEDC B0505724 */  addiu      $s7, $v0, %lo(ourGlobals)
     /* 23C060 0033BEE0 00C05236 */  ori        $s2, $s2, (0xFFFCC000 & 0xFFFF)
-    /* 23C064 0033BEE4 3400163C */  lui        $s6, %hi(func_0033C4C0)
+    /* 23C064 0033BEE4 3400163C */  lui        $s6, %hi(destroyTexture)
     /* 23C068 0033BEE8 01001324 */  addiu      $s3, $zero, 0x1
     /* 23C06C 0033BEEC 6000153C */  lui        $s5, %hi(textureTKList)
     /* 23C070 0033BEF0 FFFF1434 */  ori        $s4, $zero, 0xFFFF
@@ -91,7 +91,7 @@ glabel func_0033BDE8
     /* 23C098 0033BF18 0420422C */  sltiu      $v0, $v0, 0x2004
     /* 23C09C 0033BF1C 0E004054 */  bnel       $v0, $zero, .L0033BF58
     /* 23C0A0 0033BF20 B000E28E */   lw        $v0, 0xB0($s7)
-    /* 23C0A4 0033BF24 C0C4C526 */  addiu      $a1, $s6, %lo(func_0033C4C0)
+    /* 23C0A4 0033BF24 C0C4C526 */  addiu      $a1, $s6, %lo(destroyTexture)
     /* 23C0A8 0033BF28 2D200002 */  daddu      $a0, $s0, $zero
     /* 23C0AC 0033BF2C 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C0B0 0033BF30 2D300000 */   daddu     $a2, $zero, $zero
@@ -132,9 +132,9 @@ glabel func_0033BDE8
     /* 23C134 0033BFB4 2D300002 */   daddu     $a2, $s0, $zero
     /* 23C138 0033BFB8 38004014 */  bnez       $v0, .L0033C09C
     /* 23C13C 0033BFBC 2D100002 */   daddu     $v0, $s0, $zero
-    /* 23C140 0033BFC0 3400053C */  lui        $a1, %hi(func_0033C4C0)
+    /* 23C140 0033BFC0 3400053C */  lui        $a1, %hi(destroyTexture)
     /* 23C144 0033BFC4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 23C148 0033BFC8 C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
+    /* 23C148 0033BFC8 C0C4A524 */  addiu      $a1, $a1, %lo(destroyTexture)
     /* 23C14C 0033BFCC 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C150 0033BFD0 2D300000 */   daddu     $a2, $zero, $zero
     /* 23C154 0033BFD4 16190D0C */  jal        RwTexDictionaryDestroy
@@ -142,9 +142,9 @@ glabel func_0033BDE8
     /* 23C15C 0033BFDC 2F000010 */  b          .L0033C09C
     /* 23C160 0033BFE0 2D100000 */   daddu     $v0, $zero, $zero
   .L0033BFE4:
-    /* 23C164 0033BFE4 3400053C */  lui        $a1, %hi(func_0033C4C0)
+    /* 23C164 0033BFE4 3400053C */  lui        $a1, %hi(destroyTexture)
     /* 23C168 0033BFE8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 23C16C 0033BFEC C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
+    /* 23C16C 0033BFEC C0C4A524 */  addiu      $a1, $a1, %lo(destroyTexture)
     /* 23C170 0033BFF0 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C174 0033BFF4 2D300000 */   daddu     $a2, $zero, $zero
     /* 23C178 0033BFF8 16190D0C */  jal        RwTexDictionaryDestroy
@@ -152,9 +152,9 @@ glabel func_0033BDE8
     /* 23C180 0033C000 26000010 */  b          .L0033C09C
     /* 23C184 0033C004 2D100000 */   daddu     $v0, $zero, $zero
   .L0033C008:
-    /* 23C188 0033C008 3400053C */  lui        $a1, %hi(func_0033C4C0)
+    /* 23C188 0033C008 3400053C */  lui        $a1, %hi(destroyTexture)
     /* 23C18C 0033C00C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 23C190 0033C010 C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
+    /* 23C190 0033C010 C0C4A524 */  addiu      $a1, $a1, %lo(destroyTexture)
     /* 23C194 0033C014 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C198 0033C018 2D300000 */   daddu     $a2, $zero, $zero
     /* 23C19C 0033C01C 16190D0C */  jal        RwTexDictionaryDestroy
@@ -162,9 +162,9 @@ glabel func_0033BDE8
     /* 23C1A4 0033C024 1D000010 */  b          .L0033C09C
     /* 23C1A8 0033C028 2D100000 */   daddu     $v0, $zero, $zero
   .L0033C02C:
-    /* 23C1AC 0033C02C 3400053C */  lui        $a1, %hi(func_0033C4C0)
+    /* 23C1AC 0033C02C 3400053C */  lui        $a1, %hi(destroyTexture)
     /* 23C1B0 0033C030 2D200002 */  daddu      $a0, $s0, $zero
-    /* 23C1B4 0033C034 C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
+    /* 23C1B4 0033C034 C0C4A524 */  addiu      $a1, $a1, %lo(destroyTexture)
     /* 23C1B8 0033C038 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C1BC 0033C03C 2D300000 */   daddu     $a2, $zero, $zero
     /* 23C1C0 0033C040 16190D0C */  jal        RwTexDictionaryDestroy
@@ -172,9 +172,9 @@ glabel func_0033BDE8
     /* 23C1C8 0033C048 14000010 */  b          .L0033C09C
     /* 23C1CC 0033C04C 2D100000 */   daddu     $v0, $zero, $zero
   .L0033C050:
-    /* 23C1D0 0033C050 3400053C */  lui        $a1, %hi(func_0033C4C0)
+    /* 23C1D0 0033C050 3400053C */  lui        $a1, %hi(destroyTexture)
     /* 23C1D4 0033C054 2D200002 */  daddu      $a0, $s0, $zero
-    /* 23C1D8 0033C058 C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
+    /* 23C1D8 0033C058 C0C4A524 */  addiu      $a1, $a1, %lo(destroyTexture)
     /* 23C1DC 0033C05C 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C1E0 0033C060 2D300000 */   daddu     $a2, $zero, $zero
     /* 23C1E4 0033C064 16190D0C */  jal        RwTexDictionaryDestroy
