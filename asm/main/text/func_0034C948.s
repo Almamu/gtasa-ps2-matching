@@ -11,7 +11,7 @@ nonmatching func_0034C948, 0x124
 
 glabel func_0034C948
     /* 24CAC8 0034C948 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 24CACC 0034C94C C8C7838F */  lw         $v1, %gp_rel(D_006679B8)($gp)
+    /* 24CACC 0034C94C C8C7838F */  lw         $v1, %gp_rel(QuantDepth)($gp)
     /* 24CAD0 0034C950 1000B07F */  sq         $s0, 0x10($sp)
     /* 24CAD4 0034C954 01000224 */  addiu      $v0, $zero, 0x1
     /* 24CAD8 0034C958 0000BFFF */  sd         $ra, 0x0($sp)
