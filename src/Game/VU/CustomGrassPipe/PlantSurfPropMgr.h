@@ -32,6 +32,8 @@ struct CPlantSurfPropPlantData
 
 struct CPlantSurfProp
 {
+    CPlantSurfProp() {}  // The PS2 array initializer at 0x0065A620 constructs each element.
+
     uint16 m_nPlantSlotID;
     CPlantSurfPropPlantData m_PlantData[PLANTSURFPROP_NUM_PLANTS];
 };
