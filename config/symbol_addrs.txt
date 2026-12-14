@@ -438,9 +438,11 @@ ProcessControlInputs__6CPlaneFUc = 0x0031A0C0; // type:func
 // PS2 trailer support-leg and farm-trailer animation.
 PreRender__8CTrailerFv = 0x003D9D60; // type:func
 
-// the bss after CSprite's verts (0x685840, 0x100 bytes) and CPostEffects' hpS (0x86A750, 0x1E0 bytes), which then
-// end where their asm files do
-D_00685940 = 0x00685940;
+// The Collision.cpp initializer at main constructor-table slot 0x0065B50C constructs this local timer.
+__sinit_Collision.cpp = 0x00658040; // type:func
+loopTimer = 0x00685940;
+
+// The .bss after CPostEffects::hpS (0x86A750, 0x1E0 bytes).
 D_0086A930 = 0x0086A930;
 // PS2 sprite-buffer submitters, named from their position, shape, colour and UV inputs.
 AddPS2Sprite__FRC5RwV3dffUcUcUcUsUci = 0x003C4350; // type:func (invented name)
