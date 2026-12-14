@@ -97,7 +97,7 @@ void *_rwStreamModuleClose(void *instance, RwInt32 offset, RwInt32 size)
     return instance;
 }
 
-static RwStream *StreamFileInitialize(RwStream *stream, const void *pData)
+static inline RwStream *StreamFileInitialize(RwStream *stream, const void *pData)
 {
     _rwvoidptr voidptr;
 
@@ -115,26 +115,29 @@ static RwStream *StreamFileInitialize(RwStream *stream, const void *pData)
     return stream;
 }
 
-static RwStream *StreamFileNameInitialize(RwStream *stream, RwStreamAccessType accessType, const void *pData)
+extern const RwChar D_00667920[]; // "rb"
+extern const RwChar D_00667928[]; // "wb"
+extern const RwChar D_00667930[]; // "ab"
+
+static inline RwStream *StreamFileNameInitialize(RwStream *stream, RwStreamAccessType accessType, const void *pData)
 {
     RwStream *result = NULL;
-    void *fp;
+    void *fp = NULL;
     const RwChar *cpFile = (const RwChar *)pData;
 
     switch (accessType)
     {
     case rwSTREAMREAD:
-        fp = RwFopen(cpFile, "rb");
+        fp = RwFopen(cpFile, D_00667920);
         break;
     case rwSTREAMWRITE:
-        fp = RwFopen(cpFile, "wb");
+        fp = RwFopen(cpFile, D_00667928);
         break;
     case rwSTREAMAPPEND:
-        fp = RwFopen(cpFile, "ab");
+        fp = RwFopen(cpFile, D_00667930);
         break;
     default:
         SetStreamError((E_RW_INVSTREAMACCESSTYPE));
-        fp = NULL;
         break;
     }
 
@@ -151,7 +154,7 @@ static RwStream *StreamFileNameInitialize(RwStream *stream, RwStreamAccessType a
     return result;
 }
 
-static RwStream *StreamMemoryInitialize(RwStream *stream, RwStreamAccessType accessType, const void *pData)
+static inline RwStream *StreamMemoryInitialize(RwStream *stream, RwStreamAccessType accessType, const void *pData)
 {
     const RwMemory *mepMem = (const RwMemory *)pData;
     RwStream *result = NULL;
@@ -185,7 +188,7 @@ static RwStream *StreamMemoryInitialize(RwStream *stream, RwStreamAccessType acc
     return result;
 }
 
-static RwStream *StreamCustomInitialize(RwStream *stream, const void *pData)
+static inline RwStream *StreamCustomInitialize(RwStream *stream, const void *pData)
 {
     memcpy(&stream->Type.custom, pData, sizeof(RwStreamCustom));
 
