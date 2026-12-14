@@ -13,7 +13,7 @@ glabel func_003580F8
     /* 258278 003580F8 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 25827C 003580FC 1000B07F */  sq         $s0, 0x10($sp)
     /* 258280 00358100 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 258284 00358104 729A0D0C */  jal        func_003669C8
+    /* 258284 00358104 729A0D0C */  jal        _rwSkyOverloadPipelines
     /* 258288 00358108 2D800000 */   daddu     $s0, $zero, $zero
     /* 25828C 0035810C 42850D0C */  jal        _rwSkyRasterFinaliseStart
     /* 258290 00358110 00000000 */   nop
@@ -25,7 +25,7 @@ glabel func_003580F8
   .L00358128:
     /* 2582A8 00358128 05000016 */  bnez       $s0, .L00358140
     /* 2582AC 0035812C 3600043C */   lui       $a0, %hi(func_0035B5E8)
-    /* 2582B0 00358130 869A0D0C */  jal        func_00366A18
+    /* 2582B0 00358130 869A0D0C */  jal        _rwSkyUnOverloadPipelines
     /* 2582B4 00358134 00000000 */   nop
     /* 2582B8 00358138 0D000010 */  b          .L00358170
     /* 2582BC 0035813C 8300053C */   lui       $a1, %hi(D_0082A2C0)

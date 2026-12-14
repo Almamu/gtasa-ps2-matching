@@ -1,0 +1,9 @@
+src: src/RenderWare/driver/sky2/skyinst.c
+compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
+matched:
+- SkyIm2DRenderIndexedPrimitive
+- SkyIm2DRenderLine
+- SkyIm2DRenderTriangle
+- _rwSkyOverloadPipelines
+- _rwSkyUnOverloadPipelines
