@@ -22,15 +22,15 @@ glabel func_0034F9F0
     /* 24FB8C 0034FA0C 00000000 */  nop
     /* 24FB90 0034FA10 FAFF6014 */  bnez       $v1, .L0034F9FC
     /* 24FB94 0034FA14 00000000 */   nop
-    /* 24FB98 0034FA18 F0108393 */  lbu        $v1, %gp_rel(D_0066C2E0)($gp)
+    /* 24FB98 0034FA18 F0108393 */  lbu        $v1, %gp_rel(rwDMADispatching)($gp)
     /* 24FB9C 0034FA1C 0C006010 */  beqz       $v1, .L0034FA50
-    /* 24FBA0 0034FA20 F810828F */   lw        $v0, %gp_rel(D_0066C2E8)($gp)
+    /* 24FBA0 0034FA20 F810828F */   lw        $v0, %gp_rel(rwDMADispatchPtr)($gp)
     /* 24FBA4 0034FA24 4F000424 */  addiu      $a0, $zero, 0x4F
     /* 24FBA8 0034FA28 F8FF4390 */  lbu        $v1, -0x8($v0)
     /* 24FBAC 0034FA2C 08006414 */  bne        $v1, $a0, .L0034FA50
     /* 24FBB0 0034FA30 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 24FBB4 0034FA34 F01080A3 */  sb         $zero, %gp_rel(D_0066C2E0)($gp)
-    /* 24FBB8 0034FA38 46340D0C */  jal        func_0034D118
+    /* 24FBB4 0034FA34 F01080A3 */  sb         $zero, %gp_rel(rwDMADispatching)($gp)
+    /* 24FBB8 0034FA38 46340D0C */  jal        rwDMAHandler
     /* 24FBBC 0034FA3C 00000000 */   nop
     /* 24FBC0 0034FA40 38000042 */  ei /* handwritten instruction */
     /* 24FBC4 0034FA44 04000010 */  b          .L0034FA58

@@ -71,7 +71,7 @@ glabel func_0035BC00
     /* 25BE60 0035BCE0 8E108393 */  lbu        $v1, %gp_rel(D_0066C27E)($gp)
     /* 25BE64 0035BCE4 8D108293 */  lbu        $v0, %gp_rel(D_0066C27D)($gp)
     /* 25BE68 0035BCE8 01006330 */  andi       $v1, $v1, 0x1
-    /* 25BE6C 0035BCEC 8F108493 */  lbu        $a0, %gp_rel(D_0066C27F)($gp)
+    /* 25BE6C 0035BCEC 8F108493 */  lbu        $a0, %gp_rel(_rwDMAFlipPending)($gp)
     /* 25BE70 0035BCF0 26104300 */  xor        $v0, $v0, $v1
     /* 25BE74 0035BCF4 26104400 */  xor        $v0, $v0, $a0
     /* 25BE78 0035BCF8 38000042 */  ei /* handwritten instruction */

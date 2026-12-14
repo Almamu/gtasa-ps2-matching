@@ -66,17 +66,17 @@ glabel func_0034DD70
     /* 24DFB0 0034DE30 B01080AF */  sw         $zero, %gp_rel(D_0066C2A0)($gp)
   .L0034DE34:
     /* 24DFB4 0034DE34 D010838F */  lw         $v1, %gp_rel(D_0066C2C0)($gp)
-    /* 24DFB8 0034DE38 B8109127 */  addiu      $s1, $gp, %gp_rel(D_0066C2A8)
+    /* 24DFB8 0034DE38 B8109127 */  addiu      $s1, $gp, %gp_rel(rwDMADmaBufs)
     /* 24DFBC 0034DE3C D410828F */  lw         $v0, %gp_rel(D_0066C2C4)($gp)
     /* 24DFC0 0034DE40 23906200 */  subu       $s2, $v1, $v0
     /* 24DFC4 0034DE44 00000000 */  nop
   .L0034DE48:
-    /* 24DFC8 0034DE48 F810838F */  lw         $v1, %gp_rel(D_0066C2E8)($gp)
+    /* 24DFC8 0034DE48 F810838F */  lw         $v1, %gp_rel(rwDMADispatchPtr)($gp)
     /* 24DFCC 0034DE4C 2D800000 */  daddu      $s0, $zero, $zero
-    /* 24DFD0 0034DE50 FC10828F */  lw         $v0, %gp_rel(D_0066C2EC)($gp)
+    /* 24DFD0 0034DE50 FC10828F */  lw         $v0, %gp_rel(rwDMADispatchEnd)($gp)
     /* 24DFD4 0034DE54 05006254 */  bnel       $v1, $v0, .L0034DE6C
     /* 24DFD8 0034DE58 01001024 */   addiu     $s0, $zero, 0x1
-    /* 24DFDC 0034DE5C F0108293 */  lbu        $v0, %gp_rel(D_0066C2E0)($gp)
+    /* 24DFDC 0034DE5C F0108293 */  lbu        $v0, %gp_rel(rwDMADispatching)($gp)
     /* 24DFE0 0034DE60 03004010 */  beqz       $v0, .L0034DE70
     /* 24DFE4 0034DE64 D8C7828F */   lw        $v0, %gp_rel(rwDMAHYieldFunc)($gp)
     /* 24DFE8 0034DE68 01001024 */  addiu      $s0, $zero, 0x1
@@ -98,17 +98,17 @@ glabel func_0034DD70
     /* 24E018 0034DE98 00000000 */  nop
     /* 24E01C 0034DE9C FAFF4014 */  bnez       $v0, .L0034DE88
     /* 24E020 0034DEA0 00000000 */   nop
-    /* 24E024 0034DEA4 C4108393 */  lbu        $v1, %gp_rel(D_0066C2B4)($gp)
-    /* 24E028 0034DEA8 DC10848F */  lw         $a0, %gp_rel(D_0066C2CC)($gp)
+    /* 24E024 0034DEA4 C4108393 */  lbu        $v1, %gp_rel(rwDMACurrentBuf)($gp)
+    /* 24E028 0034DEA8 DC10848F */  lw         $a0, %gp_rel(rwDMABufCtrlPtr)($gp)
     /* 24E02C 0034DEAC 80180300 */  sll        $v1, $v1, 2
     /* 24E030 0034DEB0 21187100 */  addu       $v1, $v1, $s1
-    /* 24E034 0034DEB4 FC1084AF */  sw         $a0, %gp_rel(D_0066C2EC)($gp)
+    /* 24E034 0034DEB4 FC1084AF */  sw         $a0, %gp_rel(rwDMADispatchEnd)($gp)
     /* 24E038 0034DEB8 0000628C */  lw         $v0, 0x0($v1)
-    /* 24E03C 0034DEBC F81082AF */  sw         $v0, %gp_rel(D_0066C2E8)($gp)
+    /* 24E03C 0034DEBC F81082AF */  sw         $v0, %gp_rel(rwDMADispatchPtr)($gp)
     /* 24E040 0034DEC0 38000042 */  ei /* handwritten instruction */
-    /* 24E044 0034DEC4 C4108293 */  lbu        $v0, %gp_rel(D_0066C2B4)($gp)
+    /* 24E044 0034DEC4 C4108293 */  lbu        $v0, %gp_rel(rwDMACurrentBuf)($gp)
     /* 24E048 0034DEC8 01004238 */  xori       $v0, $v0, 0x1
-    /* 24E04C 0034DECC C41082A3 */  sb         $v0, %gp_rel(D_0066C2B4)($gp)
+    /* 24E04C 0034DECC C41082A3 */  sb         $v0, %gp_rel(rwDMACurrentBuf)($gp)
     /* 24E050 0034DED0 FF004330 */  andi       $v1, $v0, 0xFF
     /* 24E054 0034DED4 2D206000 */  daddu      $a0, $v1, $zero
     /* 24E058 0034DED8 2D286000 */  daddu      $a1, $v1, $zero
@@ -128,11 +128,11 @@ glabel func_0034DD70
     /* 24E090 0034DF10 2120C500 */  addu       $a0, $a2, $a1
     /* 24E094 0034DF14 D81082AF */  sw         $v0, %gp_rel(D_0066C2C8)($gp)
     /* 24E098 0034DF18 C81084AF */  sw         $a0, %gp_rel(D_0066C2B8)($gp)
-    /* 24E09C 0034DF1C DC1086AF */  sw         $a2, %gp_rel(D_0066C2CC)($gp)
+    /* 24E09C 0034DF1C DC1086AF */  sw         $a2, %gp_rel(rwDMABufCtrlPtr)($gp)
     /* 24E0A0 0034DF20 D01084AF */  sw         $a0, %gp_rel(D_0066C2C0)($gp)
     /* 24E0A4 0034DF24 801080AF */  sw         $zero, %gp_rel(D_0066C270)($gp)
     /* 24E0A8 0034DF28 841080AF */  sw         $zero, %gp_rel(D_0066C274)($gp)
-    /* 24E0AC 0034DF2C C4108293 */  lbu        $v0, %gp_rel(D_0066C2B4)($gp)
+    /* 24E0AC 0034DF2C C4108293 */  lbu        $v0, %gp_rel(rwDMACurrentBuf)($gp)
     /* 24E0B0 0034DF30 80100200 */  sll        $v0, $v0, 2
     /* 24E0B4 0034DF34 21105100 */  addu       $v0, $v0, $s1
     /* 24E0B8 0034DF38 0000448C */  lw         $a0, 0x0($v0)
@@ -147,7 +147,7 @@ glabel func_0034DD70
     /* 24E0D8 0034DF58 00000000 */  nop
     /* 24E0DC 0034DF5C FAFF4014 */  bnez       $v0, .L0034DF48
     /* 24E0E0 0034DF60 00000000 */   nop
-    /* 24E0E4 0034DF64 46340D0C */  jal        func_0034D118
+    /* 24E0E4 0034DF64 46340D0C */  jal        rwDMAHandler
     /* 24E0E8 0034DF68 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 24E0EC 0034DF6C 38000042 */  ei /* handwritten instruction */
     /* 24E0F0 0034DF70 3000B07B */  lq         $s0, 0x30($sp)

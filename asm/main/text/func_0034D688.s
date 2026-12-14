@@ -168,7 +168,7 @@ glabel func_0034D688
     /* 24DA3C 0034D8BC 03000010 */  b          .L0034D8CC
     /* 24DA40 0034D8C0 00000000 */   nop
   .L0034D8C4:
-    /* 24DA44 0034D8C4 46340D0C */  jal        func_0034D118
+    /* 24DA44 0034D8C4 46340D0C */  jal        rwDMAHandler
     /* 24DA48 0034D8C8 FFFF0424 */   addiu     $a0, $zero, -0x1
   .L0034D8CC:
     /* 24DA4C 0034D8CC 24E05202 */  and        $gp, $s2, $s2

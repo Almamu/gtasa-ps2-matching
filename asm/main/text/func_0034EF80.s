@@ -146,9 +146,9 @@ glabel func_0034EF80
     /* 24F2E8 0034F168 2D100000 */   daddu     $v0, $zero, $zero
     /* 24F2EC 0034F16C 3E360D0C */  jal        func_0034D8F8
     /* 24F2F0 0034F170 EC10918F */   lw        $s1, %gp_rel(D_0066C2DC)($gp)
-    /* 24F2F4 0034F174 C4108293 */  lbu        $v0, %gp_rel(D_0066C2B4)($gp)
-    /* 24F2F8 0034F178 B8108427 */  addiu      $a0, $gp, %gp_rel(D_0066C2A8)
-    /* 24F2FC 0034F17C DC10858F */  lw         $a1, %gp_rel(D_0066C2CC)($gp)
+    /* 24F2F4 0034F174 C4108293 */  lbu        $v0, %gp_rel(rwDMACurrentBuf)($gp)
+    /* 24F2F8 0034F178 B8108427 */  addiu      $a0, $gp, %gp_rel(rwDMADmaBufs)
+    /* 24F2FC 0034F17C DC10858F */  lw         $a1, %gp_rel(rwDMABufCtrlPtr)($gp)
     /* 24F300 0034F180 80100200 */  sll        $v0, $v0, 2
     /* 24F304 0034F184 21104400 */  addu       $v0, $v0, $a0
     /* 24F308 0034F188 0000438C */  lw         $v1, 0x0($v0)

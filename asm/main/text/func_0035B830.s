@@ -149,7 +149,7 @@ glabel func_0035B830
     /* 25BBB8 0035BA38 8E108393 */  lbu        $v1, %gp_rel(D_0066C27E)($gp)
     /* 25BBBC 0035BA3C 8D108293 */  lbu        $v0, %gp_rel(D_0066C27D)($gp)
     /* 25BBC0 0035BA40 01006330 */  andi       $v1, $v1, 0x1
-    /* 25BBC4 0035BA44 8F108493 */  lbu        $a0, %gp_rel(D_0066C27F)($gp)
+    /* 25BBC4 0035BA44 8F108493 */  lbu        $a0, %gp_rel(_rwDMAFlipPending)($gp)
     /* 25BBC8 0035BA48 26104300 */  xor        $v0, $v0, $v1
     /* 25BBCC 0035BA4C 26104400 */  xor        $v0, $v0, $a0
     /* 25BBD0 0035BA50 38000042 */  ei /* handwritten instruction */

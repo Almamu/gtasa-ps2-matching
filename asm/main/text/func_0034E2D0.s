@@ -68,7 +68,7 @@ glabel _rwDMAReqFlip
     /* 24E524 0034E3A4 F2FF4014 */  bnez       $v0, .L0034E370
     /* 24E528 0034E3A8 A000A524 */   addiu     $a1, $a1, 0xA0
     /* 24E52C 0034E3AC 801085AF */  sw         $a1, %gp_rel(D_0066C270)($gp)
-    /* 24E530 0034E3B0 00118293 */  lbu        $v0, %gp_rel(D_0066C2F0)($gp)
+    /* 24E530 0034E3B0 00118293 */  lbu        $v0, %gp_rel(rwDMAWaited)($gp)
     /* 24E534 0034E3B4 04004010 */  beqz       $v0, .L0034E3C8
     /* 24E538 0034E3B8 01000224 */   addiu     $v0, $zero, 0x1
     /* 24E53C 0034E3BC 5C370D0C */  jal        func_0034DD70
@@ -77,7 +77,7 @@ glabel _rwDMAReqFlip
   .L0034E3C8:
     /* 24E548 0034E3C8 01002332 */  andi       $v1, $s1, 0x1
     /* 24E54C 0034E3CC 06006010 */  beqz       $v1, .L0034E3E8
-    /* 24E550 0034E3D0 001182A3 */   sb        $v0, %gp_rel(D_0066C2F0)($gp)
+    /* 24E550 0034E3D0 001182A3 */   sb        $v0, %gp_rel(rwDMAWaited)($gp)
     /* 24E554 0034E3D4 2D200002 */  daddu      $a0, $s0, $zero
     /* 24E558 0034E3D8 E2370D0C */  jal        func_0034DF88
     /* 24E55C 0034E3DC 41000524 */   addiu     $a1, $zero, 0x41
@@ -99,16 +99,16 @@ glabel _rwDMAReqFlip
     /* 24E594 0034E414 8E108393 */  lbu        $v1, %gp_rel(D_0066C27E)($gp)
     /* 24E598 0034E418 01006324 */  addiu      $v1, $v1, 0x1
     /* 24E59C 0034E41C 8E1083A3 */  sb         $v1, %gp_rel(D_0066C27E)($gp)
-    /* 24E5A0 0034E420 F0108293 */  lbu        $v0, %gp_rel(D_0066C2E0)($gp)
+    /* 24E5A0 0034E420 F0108293 */  lbu        $v0, %gp_rel(rwDMADispatching)($gp)
     /* 24E5A4 0034E424 09004014 */  bnez       $v0, .L0034E44C
     /* 24E5A8 0034E428 00000000 */   nop
-    /* 24E5AC 0034E42C 8F108293 */  lbu        $v0, %gp_rel(D_0066C27F)($gp)
+    /* 24E5AC 0034E42C 8F108293 */  lbu        $v0, %gp_rel(_rwDMAFlipPending)($gp)
     /* 24E5B0 0034E430 06004014 */  bnez       $v0, .L0034E44C
     /* 24E5B4 0034E434 00000000 */   nop
-    /* 24E5B8 0034E438 F0108293 */  lbu        $v0, %gp_rel(D_0066C2E0)($gp)
+    /* 24E5B8 0034E438 F0108293 */  lbu        $v0, %gp_rel(rwDMADispatching)($gp)
     /* 24E5BC 0034E43C 03004014 */  bnez       $v0, .L0034E44C
     /* 24E5C0 0034E440 00000000 */   nop
-    /* 24E5C4 0034E444 46340D0C */  jal        func_0034D118
+    /* 24E5C4 0034E444 46340D0C */  jal        rwDMAHandler
     /* 24E5C8 0034E448 FFFF0424 */   addiu     $a0, $zero, -0x1
   .L0034E44C:
     /* 24E5CC 0034E44C 38000042 */  ei /* handwritten instruction */
