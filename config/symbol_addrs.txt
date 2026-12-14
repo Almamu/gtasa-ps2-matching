@@ -624,6 +624,9 @@ __sinit_Events.cpp = 0x0065A310; // type:func
 __sinit_fx.cpp = 0x0065A530; // type:func
 
 // The fxManager.cpp initializer at main constructor-table slot 0x0065B624 constructs g_fxMan.
+__sinit_FileLoader.cpp = 0x0065A240; // type:func (table 0x0065B620)
+D_0083E640 = 0x0083E640;
+D_0083E650 = 0x0083E650;
 __sinit_fxManager.cpp = 0x0065A280; // type:func
 
 // Ped.cpp initializer referenced by the main constructor table at 0x0065B54C.
