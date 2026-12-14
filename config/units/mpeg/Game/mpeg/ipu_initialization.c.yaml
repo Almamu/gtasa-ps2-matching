@@ -2,3 +2,6 @@ src: src/Game/mpeg/ipu_initialization.c
 compiler: ee-gcc2.9-991111
 matched:
 - func_0088E5E8
+constants:
+  iqval: 0x0089CCD0
+  vqval: 0x0089CD20

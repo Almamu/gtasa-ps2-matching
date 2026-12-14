@@ -1,15 +1,50 @@
 #include <libipu.h>
 
 void setD4ControlForIpuInit(int enabled);
-/* TODO(#1065): Verify the SDK table declarations. Volatile reads preserve each FIFO load/store pair. */
-extern const volatile u_long128 D_0089CCD0[];
-extern const volatile u_long128 D_0089CD20[];
+static const union
+{
+    unsigned char bytes[80];
+    u_long128 quadwords[5];
+} iqval =
+{
+    {
+        0x08, 0x10, 0x10, 0x13, 0x10, 0x13, 0x16, 0x16,
+        0x16, 0x16, 0x16, 0x16, 0x1A, 0x18, 0x1A, 0x1B,
+        0x1B, 0x1B, 0x1A, 0x1A, 0x1A, 0x1A, 0x1B, 0x1B,
+        0x1B, 0x1D, 0x1D, 0x1D, 0x22, 0x22, 0x22, 0x1D,
+        0x1D, 0x1D, 0x1B, 0x1B, 0x1D, 0x1D, 0x20, 0x20,
+        0x22, 0x22, 0x25, 0x26, 0x25, 0x23, 0x23, 0x22,
+        0x23, 0x26, 0x26, 0x28, 0x28, 0x28, 0x30, 0x30,
+        0x2E, 0x2E, 0x38, 0x38, 0x3A, 0x45, 0x45, 0x53,
+        0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10,
+        0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10,
+    }
+};
+static const union
+{
+    unsigned char bytes[32];
+    u_long128 quadwords[2];
+} vqval =
+{
+    {
+        0x00, 0x00, 0x21, 0x04, 0x42, 0x08, 0xE0, 0x03,
+        0x84, 0x10, 0xA5, 0x14, 0xC6, 0x18, 0xE7, 0x1C,
+        0x1F, 0x00, 0x29, 0x25, 0x4A, 0x29, 0x00, 0x7C,
+        0x8C, 0x31, 0xAD, 0x35, 0xFF, 0x7F, 0xCE, 0x39,
+    }
+};
 
 static inline void waitForIpu(void)
 {
     while (sceIpuIsBusy())
     {
     }
+}
+
+/* TODO(#1065): Verify how the SDK preserves each FIFO load/store pair. */
+static inline void writeIpuInput(const volatile u_long128 *quadword)
+{
+    DPUT_IPU_in_FIFO(*quadword);
 }
 
 void func_0088E5E8(void)
@@ -19,20 +54,20 @@ void func_0088E5E8(void)
     waitForIpu();
     sceIpuBCLR(0);
     waitForIpu();
-    *IPU_in_FIFO = D_0089CCD0[0];
-    *IPU_in_FIFO = D_0089CCD0[1];
-    *IPU_in_FIFO = D_0089CCD0[2];
-    *IPU_in_FIFO = D_0089CCD0[3];
-    *IPU_in_FIFO = D_0089CCD0[4];
-    *IPU_in_FIFO = D_0089CCD0[4];
-    *IPU_in_FIFO = D_0089CCD0[4];
-    *IPU_in_FIFO = D_0089CCD0[4];
+    writeIpuInput(&iqval.quadwords[0]);
+    writeIpuInput(&iqval.quadwords[1]);
+    writeIpuInput(&iqval.quadwords[2]);
+    writeIpuInput(&iqval.quadwords[3]);
+    writeIpuInput(&iqval.quadwords[4]);
+    writeIpuInput(&iqval.quadwords[4]);
+    writeIpuInput(&iqval.quadwords[4]);
+    writeIpuInput(&iqval.quadwords[4]);
     sceIpuSETIQ(SCE_IPU_SETIQ_INTRA, 0);
     waitForIpu();
     sceIpuSETIQ(SCE_IPU_SETIQ_NONINTRA, 0);
     waitForIpu();
-    *IPU_in_FIFO = D_0089CD20[0];
-    *IPU_in_FIFO = D_0089CD20[1];
+    writeIpuInput(&vqval.quadwords[0]);
+    writeIpuInput(&vqval.quadwords[1]);
     sceIpuSETVQ();
     waitForIpu();
     sceIpuSETTH(0, 0);
