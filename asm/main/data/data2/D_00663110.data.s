@@ -13,7 +13,7 @@ dlabel __vt__15CCutsceneObject
     /* 56329C 0066311C F0BB2400 */ .word Add__9CPhysicalFv
     /* 5632A0 00663120 00192300 */ .word Add__7CEntityFRC5CRect
     /* 5632A4 00663124 A0BE2400 */ .word Remove__9CPhysicalFv
-    /* 5632A8 00663128 803B1B00 */ .word func_001B3B80
+    /* 5632A8 00663128 803B1B00 */ .word SetIsStatic__7CObjectFb
     /* 5632AC 0066312C F0028900 */ .word 0x008902F0
     /* 5632B0 00663130 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 5632B4 00663134 B0171B00 */ .word func_001B17B0

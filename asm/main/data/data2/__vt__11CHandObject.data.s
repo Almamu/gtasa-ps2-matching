@@ -13,7 +13,7 @@ dlabel __vt__11CHandObject
     /* 5627DC 0066265C F0BB2400 */ .word Add__9CPhysicalFv
     /* 5627E0 00662660 00192300 */ .word Add__7CEntityFRC5CRect
     /* 5627E4 00662664 A0BE2400 */ .word Remove__9CPhysicalFv
-    /* 5627E8 00662668 803B1B00 */ .word func_001B3B80
+    /* 5627E8 00662668 803B1B00 */ .word SetIsStatic__7CObjectFb
     /* 5627EC 0066266C 60DB2200 */ .word SetModelIndex__7CEntityFUi
     /* 5627F0 00662670 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 5627F4 00662674 B0171B00 */ .word func_001B17B0

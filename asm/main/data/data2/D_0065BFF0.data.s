@@ -13,7 +13,7 @@ dlabel __vt__11CProjectile
     /* 55C17C 0065BFFC F0BB2400 */ .word Add__9CPhysicalFv
     /* 55C180 0065C000 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55C184 0065C004 A0BE2400 */ .word Remove__9CPhysicalFv
-    /* 55C188 0065C008 803B1B00 */ .word func_001B3B80
+    /* 55C188 0065C008 803B1B00 */ .word SetIsStatic__7CObjectFb
     /* 55C18C 0065C00C 60DB2200 */ .word SetModelIndex__7CEntityFUi
     /* 55C190 0065C010 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55C194 0065C014 B0171B00 */ .word func_001B17B0
