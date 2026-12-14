@@ -567,6 +567,10 @@ __sinit_restart.cpp = 0x006595E0; // type:func
 // Coronas.cpp initializer referenced by the main constructor table at 0x0065B598.
 __sinit_Coronas.cpp = 0x00659480; // type:func
 
+// Ragdoll initializers in the main constructor table at 0x0065B68C and 0x0065B690.
+__sinit_BoneNode.cpp = 0x0065AB30; // type:func
+__sinit_IKChain.cpp = 0x0065AB80; // type:func
+
 // The script parking-node query calls this helper with ThePaths at 0x005035F0.
 FindParkingNodeInArea__9CPathFindFffffff = 0x001EFBB0; // type:func
 // The Init overlay calls these empty methods during path setup (0x0088E8E4 and 0x0088E840).

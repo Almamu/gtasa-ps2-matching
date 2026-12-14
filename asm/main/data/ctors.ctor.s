@@ -700,14 +700,14 @@ nonmatching D_0065B68C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B68C
-    /* 55B80C 0065B68C 30AB6500 */ .word func_0065AB30
+    /* 55B80C 0065B68C 30AB6500 */ .word __sinit_BoneNode.cpp
 enddlabel D_0065B68C
 
 nonmatching D_0065B690
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B690
-    /* 55B810 0065B690 80AB6500 */ .word func_0065AB80
+    /* 55B810 0065B690 80AB6500 */ .word __sinit_IKChain.cpp
 enddlabel D_0065B690
 
 nonmatching D_0065B694
