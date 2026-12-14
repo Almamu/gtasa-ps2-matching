@@ -10,7 +10,7 @@ dlabel __vt__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOff
     /* 5621E0 00662060 00000000 */ .word 0x00000000
     /* 5621E4 00662064 00000000 */ .word 0x00000000
     /* 5621E8 00662068 D0064B00 */ .word __dt__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_Fv
-    /* 5621EC 0066206C 80074B00 */ .word func_004B0780
+    /* 5621EC 0066206C 80074B00 */ .word Clone__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_CFv
     /* 5621F0 00662070 70B02B00 */ .word GetSubTask__12CTaskComplexCFv
     /* 5621F4 00662074 80B02B00 */ .word IsSimpleTask__12CTaskComplexCFv
     /* 5621F8 00662078 80084B00 */ .word GetTaskType__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_CFv
