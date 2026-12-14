@@ -301,7 +301,7 @@ nonmatching D_0065B5A8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5A8
-    /* 55B728 0065B5A8 30996500 */ .word func_00659930
+    /* 55B728 0065B5A8 30996500 */ .word __sinit_PointLights.cpp
 enddlabel D_0065B5A8
 
 nonmatching D_0065B5AC
