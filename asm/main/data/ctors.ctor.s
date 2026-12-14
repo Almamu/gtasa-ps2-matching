@@ -343,7 +343,7 @@ nonmatching D_0065B5C0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5C0
-    /* 55B740 0065B5C0 C09B6500 */ .word func_00659BC0
+    /* 55B740 0065B5C0 C09B6500 */ .word __sinit_streaming.cpp
 enddlabel D_0065B5C0
 
 nonmatching D_0065B5C4
