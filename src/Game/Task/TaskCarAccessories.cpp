@@ -376,8 +376,8 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::ControlSubTask(CPed *pPed)
             }
             if (bFoundValidDoor)
             {
-                vDiff = vOldTarget - vNewTarget;
                 pReturnTask = m_pSubTask;
+                vDiff.FromSubtract(vOldTarget, vNewTarget);
                 m_vTarget = vNewTarget;
                 m_iTargetDoor = iNewTargetDoor;
                 CTaskSimpleGoToPoint *p = (CTaskSimpleGoToPoint *)m_pSubTask;
@@ -413,22 +413,29 @@ CTask *CTaskComplexGoToCarDoorAndStandStill::ControlSubTask(CPed *pPed)
         else
         {
             vNewTarget = CCarEnterExit::GetPositionToOpenCarDoor(*m_pTargetVehicle, m_iTargetDoor);
+            // The PS2 also computes the target displacement for a fixed seat (0x00435370).
+            CVector vDiff;
+            vDiff.FromSubtract(m_vTarget, vNewTarget);
             m_vTarget = vNewTarget;
             CTaskSimpleGoToPoint *p = (CTaskSimpleGoToPoint *)m_pSubTask;
             p->SetTarget(m_vTarget, m_fTargetRadius, false);
             pReturnTask = m_pSubTask;
         }
-        pPed->m_nPedFlags.bPushOtherPeds = true;
+        if (pPed)
+            pPed->m_nPedFlags.bPushOtherPeds = true;
         break;
     // this order on the PS2 (compared from the last up: 0x434ECC)
     case CTaskTypes::TASK_SIMPLE_STAND_STILL:
     case CTaskTypes::TASK_SIMPLE_CAR_WAIT_FOR_DOOR_NOT_TO_BE_IN_USE:
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_NEAR_CAR_DOOR_UNTIL_DOOR_NOT_IN_USE:
     case CTaskTypes::TASK_SIMPLE_PAUSE:
-        if (m_iTargetDoor)
-            m_vTarget = CCarEnterExit::GetPositionToOpenCarDoor(*m_pTargetVehicle, m_iTargetDoor);
+    {
+        const int iDoor = m_iTargetDoor;
+        if (iDoor)
+            m_vTarget = CCarEnterExit::GetPositionToOpenCarDoor(*m_pTargetVehicle, iDoor);
         pReturnTask = m_pSubTask;
         break;
+    }
     }
     return pReturnTask;
 }

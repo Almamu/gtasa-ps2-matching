@@ -47,6 +47,7 @@ matched:
 - ControlSubTask__25CTaskComplexGetOnBoatSeatFP4CPed
 - ControlSubTask__31CTaskComplexCarSlowBeDraggedOutFP4CPed
 - ControlSubTask__33CTaskComplexGoToBoatSteeringWheelFP4CPed
+- ControlSubTask__36CTaskComplexGoToCarDoorAndStandStillFP4CPed
 - ControlSubTask__41CTaskComplexCarSlowBeDraggedOutAndStandUpFP4CPed
 - CreateFirstSubTask__25CTaskComplexGetOnBoatSeatFP4CPed
 - CreateFirstSubTask__31CTaskComplexCarSlowBeDraggedOutFP4CPed
@@ -264,6 +265,7 @@ matched:
 - __dt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFv
 constants:
   ControlSubTask__33CTaskComplexGoToBoatSteeringWheelFP4CPed+0xf8: 0x006636CC
+  ControlSubTask__36CTaskComplexGoToCarDoorAndStandStillFP4CPed+0x1e4: 0x006636A0
   PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei+0x274: 0x006634FC
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x44: 0x00663700
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x98: 0x00663704

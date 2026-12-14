@@ -6296,6 +6296,7 @@ IsVehicleInRange__36CTaskComplexGoToCarDoorAndStandStillCFRC4CPed = 0x004344B0; 
 CreateFirstSubTask__36CTaskComplexGoToCarDoorAndStandStillFP4CPed = 0x00434550; // type:func
 ComputeRouteToDoor__36CTaskComplexGoToCarDoorAndStandStillFRC4CPed = 0x00434900; // type:func
 CreateSubTask__36CTaskComplexGoToCarDoorAndStandStillCFiP4CPed = 0x00434C10; // type:func
+ControlSubTask__36CTaskComplexGoToCarDoorAndStandStillFP4CPed = 0x00434E30; // type:func
 __ct__19CTaskSimpleCarAlignFP8CVehicleRC7CVectoriP28CTaskUtilityLineUpPedWithCar = 0x004354E0; // type:func
 __dt__19CTaskSimpleCarAlignFv = 0x00435590; // type:func
 MakeAbortable__19CTaskSimpleCarAlignFP4CPediPC6CEvent = 0x00435630; // type:func
