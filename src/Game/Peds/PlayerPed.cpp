@@ -292,6 +292,8 @@ Bool8 CPlayerPed::CanPlayerStartMission()
 }
 
 
+#pragma push
+#pragma inline_depth(5)
 void CPlayerPed::ProcessControl()
 {
     if (GetPlayerData()->m_nCarDangerCounter > 0)
@@ -328,16 +330,21 @@ void CPlayerPed::ProcessControl()
 
     CPad *pPad = GetPadFromPlayer();
 
-    GetPlayerWanted()->Update();
+    CWanted *pWanted = NULL;
+    if (GetPlayerData())
+        pWanted = GetPlayerData()->m_Wanted;
+    pWanted->Update();
 
     PruneReferences();
 
-    if (GetWeapon()->GetWeaponType() == WEAPONTYPE_MINIGUN)
+    eWeaponType weaponType = GetWeapon()->GetWeaponType();
+    if (weaponType == WEAPONTYPE_MINIGUN)
     {
-        CWeaponInfo *pWeaponInfo = CWeaponInfo::GetWeaponInfo(WEAPONTYPE_MINIGUN, WEAPONSKILL_STD);
-        CAnimBlendAssociation *pAnim;
-        if (GetPedIntelligence()->GetTaskUseGun() &&
-            (pAnim = GetPedIntelligence()->GetTaskUseGun()->GetAnim()) != NULL &&
+        CWeaponInfo *pWeaponInfo = CWeaponInfo::GetWeaponInfo(weaponType, WEAPONSKILL_STD);
+        CAnimBlendAssociation *pAnim = NULL;
+        if (GetPedIntelligence()->GetTaskUseGun())
+            pAnim = GetPedIntelligence()->GetTaskUseGun()->GetAnim();
+        if (pAnim &&
             pAnim->GetCurrentTime() - pAnim->GetTimeStep() < pWeaponInfo->GetAnimLoopEnd(false))
         {
             if (GetPlayerData()->m_fGunSpinSpeed < CHAINGUN_SPIN_MAXSPEED)
@@ -398,25 +405,27 @@ void CPlayerPed::ProcessControl()
 
             if (targetHealth > 0.0f && !pTargetPed->m_nPedFlags.bInVehicle &&
                 pTargetPed->GetMoveState() != PEDMOVE_STILL)
-                vecDrawTargetPos += pTargetPed->m_vecMoveSpeed * CTimer::GetTimeStep();
+                vecDrawTargetPos += CTimer::GetTimeStep() * pTargetPed->m_vecMoveSpeed;
             else if (pTargetPed->m_nPedFlags.bInVehicle && pTargetPed->m_pMyVehicle)
-                vecDrawTargetPos +=
-                    (pTargetPed->m_pMyVehicle->m_vecMoveSpeed + pTargetPed->m_pMyVehicle->m_vecTurnSpeed) *
-                    CTimer::GetTimeStep();
+            {
+                const float fTimeStep = CTimer::GetTimeStep();
+                vecDrawTargetPos += fTimeStep * (pTargetPed->m_pMyVehicle->m_vecMoveSpeed +
+                                                pTargetPed->m_pMyVehicle->m_vecTurnSpeed);
+            }
         }
         else if (GetWeaponLockOnTarget()->GetIsTypeVehicle())
         {
             CVehicle *pTargetVehicle = (CVehicle *)GetWeaponLockOnTarget();
             targetHealth = pTargetVehicle->m_nHealth / 1000.0f;
-            vecDrawTargetPos =
-                pTargetVehicle->GetPosition() +
-                (pTargetVehicle->m_vecMoveSpeed + pTargetVehicle->m_vecTurnSpeed) * CTimer::GetTimeStep();
+            const float fTimeStep = CTimer::GetTimeStep();
+            vecDrawTargetPos = pTargetVehicle->GetPosition() +
+                               fTimeStep * (pTargetVehicle->m_vecMoveSpeed + pTargetVehicle->m_vecTurnSpeed);
         }
         else if (GetWeaponLockOnTarget()->GetIsTypeObject())
         {
             CObject *pTargetObj = (CObject *)GetWeaponLockOnTarget();
             targetHealth = pTargetObj->m_fHealth / 1000.0f;
-            vecDrawTargetPos = pTargetObj->GetPosition() + pTargetObj->m_vecMoveSpeed * CTimer::GetTimeStep();
+            vecDrawTargetPos = pTargetObj->GetPosition() + CTimer::GetTimeStep() * pTargetObj->m_vecMoveSpeed;
         }
         else
         {
@@ -440,25 +449,15 @@ void CPlayerPed::ProcessControl()
         CWeaponEffects::MarkTarget(GetPedType(), vecDrawTargetPos, Red, Green, Blue, 255, dist, 0);
     }
 
-    // both recovery calls take the rate from a local (was FAKEMATCH #1208, an always-true `!= PEDMOVE_SPRINT` test):
-    // a non-constant argument keeps the default's call out of line and merged with the NONE case's, as the original has
-    float fRecoverRate = 1.0f;
-    switch (GetMoveState())
+    if (GetMoveState() != PEDMOVE_NONE)
     {
-    default:
-        if (GetMoveState() == PEDMOVE_RUN || GetMoveState() == PEDMOVE_SPRINT)
-        {
-            if (GetMoveState() == PEDMOVE_RUN)
-                HandleSprintEnergy(false, 0.3f);
-        }
-        else
-            HandleSprintEnergy(false, fRecoverRate);
-        break;
-    case PEDMOVE_NONE:
-        if (m_nPedFlags.bInVehicle && m_pMyVehicle && m_pMyVehicle->GetVehicleType() != VEHICLE_TYPE_BMX)
-            HandleSprintEnergy(false, fRecoverRate);
-        break;
+        if (GetMoveState() != PEDMOVE_RUN && GetMoveState() != PEDMOVE_SPRINT)
+            HandleSprintEnergy(false, 1.0f);
+        else if (GetMoveState() == PEDMOVE_RUN)
+            HandleSprintEnergy(false, 0.3f);
     }
+    else if (m_nPedFlags.bInVehicle && m_pMyVehicle && m_pMyVehicle->GetVehicleType() != VEHICLE_TYPE_BMX)
+        HandleSprintEnergy(false, 1.0f);
 
     GetWeapon()->Update(this);
 
@@ -492,9 +491,13 @@ void CPlayerPed::ProcessControl()
             }
         }
 
-        if (pPad && IsPedShootable() && GetPedState() != PED_ANSWER_MOBILE &&
-            CWorld::Players[CWorld::FindPlayerSlotWithPedPointer(this)].pRemoteVehicle == NULL)
-            ProcessWeaponSwitch(pPad);
+        if (pPad && IsPedShootable() && GetPedState() != PED_ANSWER_MOBILE)
+        {
+            int32 lastPedState = m_nLastPedState;
+            if (lastPedState != PED_ANSWER_MOBILE &&
+                CWorld::Players[CWorld::FindPlayerSlotWithPedPointer(this)].pRemoteVehicle == NULL)
+                ProcessWeaponSwitch(pPad);
+        }
 
         ProcessAnimGroups();
 
@@ -508,7 +511,9 @@ void CPlayerPed::ProcessControl()
 
             float fAbsDiff = CMaths::Abs(fCamHeading - m_fCurrentHeading);
 
-            if (GetPedState() != PED_ATTACK && fAbsDiff > (PI / 6.0f) && fAbsDiff < (PI * 11.0f / 6.0f))
+            if (GetPedState() == PED_ATTACK)
+                ClearLookFlag();
+            else if (fAbsDiff > (PI / 6.0f) && fAbsDiff < (PI * 11.0f / 6.0f))
             {
                 if (fAbsDiff > (PI * 5.0f / 6.0f) && fAbsDiff < (PI * 7.0f / 6.0f))
                 {
@@ -536,12 +541,9 @@ void CPlayerPed::ProcessControl()
             SetLookTimer(250);
         }
 
-        CVector2D vec2DMoveSpeed = CVector2D::ConvertTo2D(m_vecMoveSpeed);
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #4006).
-        // stands in for Android's `vec2DMoveSpeed.Magnitude()`, written out with the y term first:
-        // with the minigun's GetAnimLoopStart/End calls above (the original's, by its copies at 608f00/61c0f0), the call
-        // pops y first here (10 bytes at +a3f), and this order gives the original's
-        if (CMaths::Sqrt(vec2DMoveSpeed.y * vec2DMoveSpeed.y + vec2DMoveSpeed.x * vec2DMoveSpeed.x) < 0.1f)
+        CVector2D vec2DMoveSpeed;
+        vec2DMoveSpeed = CVector2D::ConvertTo2D(GetMoveSpeed());
+        if (vec2DMoveSpeed.Magnitude() < 0.1f)
         {
             if (GetPlayerData()->m_nStandStillTimer == 0)
                 GetPlayerData()->m_nStandStillTimer = CTimer::GetTimeInMilliseconds() + 500;
@@ -632,6 +634,7 @@ void CPlayerPed::ProcessControl()
     if (IsHidden() && !CEntryExitManager::WeAreInInteriorTransition())
         Say(CONTEXT_GLOBAL_BREATHING, 0, 1.0f, false, false, false);
 }
+#pragma pop
 
 bool CPlayerPed::IsHidden() const
 {
