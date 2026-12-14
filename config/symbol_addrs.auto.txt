@@ -3675,7 +3675,6 @@ func_0033A3B8 = 0x0033A3B8; // type:func
 StrICmp = 0x0033A8B8; // type:func
 StrChr = 0x0033A9B8; // type:func
 StrRChr = 0x0033A9F0; // type:func
-func_0033AA28 = 0x0033AA28; // type:func
 RwFrameRegisterPluginStream = 0x0033B630; // type:func
 _rwFrameListFindFrame = 0x0033B788; // type:func
 _rwFrameListDeinitialize = 0x0033B7C8; // type:func
