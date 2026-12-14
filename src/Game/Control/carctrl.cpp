@@ -3954,29 +3954,26 @@ void CCarCtrl::PickNextNodeRandomly(CVehicle *pVehicle)
         // the clears the other way round from Android's text (the stores' order at 42e103)
         GoingAgainstTraffic = false;
         bGoingIntoOneWayStreet = false;
-        // each try reads the link through a local of its own, TempLink taking a copy (in a register on the PS2,
-        // 0x1ccc24). Still off: the PS2 has the second and third tries' locals at the bottom of the frame
-        // (sp+0x158, sp+0x15c), where these sit under the first try's
-        CLinkAddress LoopLink = ThePaths.pAdjacentLinks[CurrNode.GetRegion()]
+        FoundNewLink = ThePaths.pAdjacentLinks[CurrNode.GetRegion()]
                                    [ThePaths.FindNodePointer(CurrNode)->IndexAdjacentNodes + RandomNeighbour];
-        TempLink = LoopLink;
+        TempLink = FoundNewLink;
 
-        if (ThePaths.IsRegionLoaded(LoopLink))
+        if (ThePaths.IsRegionLoaded(FoundNewLink))
         {
             if (pVehicle->GetStatus() != STATUS_SIMPLE || !bSharpTurn)
             {
-                if (ThePaths.FindLinkPointer(LoopLink)->Node1 == CurrNode)
+                if (ThePaths.FindLinkPointer(FoundNewLink)->Node1 == CurrNode)
                 {
-                    if (ThePaths.FindLinkPointer(LoopLink)->LanesFro == 0)
+                    if (ThePaths.FindLinkPointer(FoundNewLink)->LanesFro == 0)
                         GoingAgainstTraffic = true;
-                    if (ThePaths.FindLinkPointer(LoopLink)->LanesTo == 0)
+                    if (ThePaths.FindLinkPointer(FoundNewLink)->LanesTo == 0)
                         bGoingIntoOneWayStreet = true;
                 }
                 else
                 {
-                    if (ThePaths.FindLinkPointer(LoopLink)->LanesTo == 0)
+                    if (ThePaths.FindLinkPointer(FoundNewLink)->LanesTo == 0)
                         GoingAgainstTraffic = true;
-                    if (ThePaths.FindLinkPointer(LoopLink)->LanesFro == 0)
+                    if (ThePaths.FindLinkPointer(FoundNewLink)->LanesFro == 0)
                         bGoingIntoOneWayStreet = true;
                 }
 
@@ -4009,22 +4006,22 @@ void CCarCtrl::PickNextNodeRandomly(CVehicle *pVehicle)
 
             bGoingIntoOneWayStreet = false;
             GoingAgainstTraffic = false;
-            CLinkAddress LoopLink = ThePaths.pAdjacentLinks[CurrNode.GetRegion()]
+            FoundNewLink = ThePaths.pAdjacentLinks[CurrNode.GetRegion()]
                                        [ThePaths.FindNodePointer(CurrNode)->IndexAdjacentNodes + RandomNeighbour];
-            TempLink = LoopLink;
+            TempLink = FoundNewLink;
 
-            if (ThePaths.IsRegionLoaded(LoopLink))
+            if (ThePaths.IsRegionLoaded(FoundNewLink))
             {
-                if (ThePaths.FindLinkPointer(LoopLink)->Node1 == CurrNode)
+                if (ThePaths.FindLinkPointer(FoundNewLink)->Node1 == CurrNode)
                 {
-                    if (ThePaths.FindLinkPointer(LoopLink)->LanesFro == 0)
+                    if (ThePaths.FindLinkPointer(FoundNewLink)->LanesFro == 0)
                         GoingAgainstTraffic = true;
-                    if (ThePaths.FindLinkPointer(LoopLink)->LanesTo == 0)
+                    if (ThePaths.FindLinkPointer(FoundNewLink)->LanesTo == 0)
                         bGoingIntoOneWayStreet = true;
                 }
                 else
                 {
-                    if (ThePaths.FindLinkPointer(LoopLink)->LanesTo == 0)
+                    if (ThePaths.FindLinkPointer(FoundNewLink)->LanesTo == 0)
                         GoingAgainstTraffic = true;
                 }
 
@@ -4053,22 +4050,22 @@ void CCarCtrl::PickNextNodeRandomly(CVehicle *pVehicle)
                                                   &bSharpTurn);
                 bGoingIntoOneWayStreet = false;
                 GoingAgainstTraffic = false;
-                CLinkAddress LoopLink = ThePaths.pAdjacentLinks[CurrNode.GetRegion()]
+                FoundNewLink = ThePaths.pAdjacentLinks[CurrNode.GetRegion()]
                                            [ThePaths.FindNodePointer(CurrNode)->IndexAdjacentNodes + RandomNeighbour];
-                TempLink = LoopLink;
+                TempLink = FoundNewLink;
 
-                if (ThePaths.IsRegionLoaded(LoopLink))
+                if (ThePaths.IsRegionLoaded(FoundNewLink))
                 {
-                    if (ThePaths.FindLinkPointer(LoopLink)->Node1 == CurrNode)
+                    if (ThePaths.FindLinkPointer(FoundNewLink)->Node1 == CurrNode)
                     {
-                        if (ThePaths.FindLinkPointer(LoopLink)->LanesFro == 0)
+                        if (ThePaths.FindLinkPointer(FoundNewLink)->LanesFro == 0)
                             GoingAgainstTraffic = true;
-                        if (ThePaths.FindLinkPointer(LoopLink)->LanesTo == 0)
+                        if (ThePaths.FindLinkPointer(FoundNewLink)->LanesTo == 0)
                             bGoingIntoOneWayStreet = true;
                     }
                     else
                     {
-                        if (ThePaths.FindLinkPointer(LoopLink)->LanesTo == 0)
+                        if (ThePaths.FindLinkPointer(FoundNewLink)->LanesTo == 0)
                             GoingAgainstTraffic = true;
                     }
 
