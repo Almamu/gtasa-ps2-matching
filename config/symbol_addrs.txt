@@ -700,6 +700,13 @@ __ct__16CScriptRoadBlockFv = 0x001F51C0; // type:func
 Update__10CCullZonesFv = 0x00306A00; // type:func
 
 // Element constructors used by the explosion and shot static arrays.
+// Weapon initializers in the main constructor table at 0x0065B514, 0x0065B51C, 0x0065B520, 0x0065B528, and 0x0065B52C.
+__sinit_BulletInfo.cpp = 0x00658130; // type:func
+__sinit_ProjectileInfo.cpp = 0x00658190; // type:func
+__sinit_ShotInfo.cpp = 0x006581B0; // type:func
+__sinit_WeaponEffects.cpp = 0x006581E0; // type:func
+__sinit_WeaponInfo.cpp = 0x00658210; // type:func
+
 // Used by the gaBulletInfo array initializer at 0x00658130.
 __ct__11CBulletInfoFv = 0x0012E0D0; // type:func
 __ct__10CExplosionFv = 0x001301B0; // type:func

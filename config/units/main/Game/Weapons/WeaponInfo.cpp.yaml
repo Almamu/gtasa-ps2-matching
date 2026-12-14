@@ -8,3 +8,4 @@ matched:
 - GetWeaponReloadTime__11CWeaponInfoFv
 - __ct__11CWeaponInfoFv
 - __dt__11CWeaponInfoFv
+- __sinit_WeaponInfo.cpp

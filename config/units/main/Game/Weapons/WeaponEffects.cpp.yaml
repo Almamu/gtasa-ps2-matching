@@ -9,6 +9,7 @@ matched:
 - MarkTarget__14CWeaponEffectsFi7CVectorUcUcUcUcfUc
 - __ct__14CWeaponEffectsFv
 - __dt__14CWeaponEffectsFv
+- __sinit_WeaponEffects.cpp
 - nullsub_479__Fv
 constants:
   Init__14CWeaponEffectsFv+0x6c: 0x005F7A18
