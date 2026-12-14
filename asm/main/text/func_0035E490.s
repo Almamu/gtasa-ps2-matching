@@ -30,7 +30,7 @@ glabel func_0035E490
     /* 25E654 0035E4D4 2D48A000 */   daddu     $t1, $a1, $zero
     /* 25E658 0035E4D8 3000A38F */  lw         $v1, 0x30($sp)
     /* 25E65C 0035E4DC 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 25E660 0035E4E0 5011878F */  lw         $a3, %gp_rel(D_0066C340)($gp)
+    /* 25E660 0035E4E0 5011878F */  lw         $a3, %gp_rel(skyCurRas)($gp)
     /* 25E664 0035E4E4 1000A527 */  addiu      $a1, $sp, 0x10
     /* 25E668 0035E4E8 0C00628C */  lw         $v0, 0xC($v1)
     /* 25E66C 0035E4EC 1000638C */  lw         $v1, 0x10($v1)
@@ -58,7 +58,7 @@ glabel func_0035E490
     /* 25E6C4 0035E544 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25E6C8 0035E548 0200422C */  sltiu      $v0, $v0, 0x2
     /* 25E6CC 0035E54C 03004010 */  beqz       $v0, .L0035E55C
-    /* 25E6D0 0035E550 5011828F */   lw        $v0, %gp_rel(D_0066C340)($gp)
+    /* 25E6D0 0035E550 5011828F */   lw        $v0, %gp_rel(skyCurRas)($gp)
   jlabel .L0035E554
     /* 25E6D4 0035E554 5A050010 */  b          .L0035FAC0
     /* 25E6D8 0035E558 2D100000 */   daddu     $v0, $zero, $zero
@@ -95,7 +95,7 @@ glabel func_0035E490
     /* 25E748 0035E5C8 2320B102 */  subu       $a0, $s5, $s1
     /* 25E74C 0035E5CC 3D008010 */  beqz       $a0, .L0035E6C4
     /* 25E750 0035E5D0 00000000 */   nop
-    /* 25E754 0035E5D4 58119227 */  addiu      $s2, $gp, %gp_rel(D_0066C348)
+    /* 25E754 0035E5D4 58119227 */  addiu      $s2, $gp, %gp_rel(blitRaster)
   .L0035E5D8:
     /* 25E758 0035E5D8 2B10E402 */  sltu       $v0, $s7, $a0
     /* 25E75C 0035E5DC 2D18E002 */  daddu      $v1, $s7, $zero
@@ -107,7 +107,7 @@ glabel func_0035E490
     /* 25E774 0035E5F4 CD010000 */   break     0, 7
   .L0035E5F8:
     /* 25E778 0035E5F8 00840300 */  sll        $s0, $v1, 16
-    /* 25E77C 0035E5FC 6011828F */  lw         $v0, %gp_rel(D_0066C350)($gp)
+    /* 25E77C 0035E5FC 6011828F */  lw         $v0, %gp_rel(rasterNum)($gp)
     /* 25E780 0035E600 18801E02 */  mult       $s0, $s0, $fp
     /* 25E784 0035E604 21882302 */  addu       $s1, $s1, $v1
     /* 25E788 0035E608 80100200 */  sll        $v0, $v0, 2
@@ -117,19 +117,19 @@ glabel func_0035E490
     /* 25E798 0035E618 76A30D0C */  jal        func_00368DD8
     /* 25E79C 0035E61C 0000448C */   lw        $a0, 0x0($v0)
     /* 25E7A0 0035E620 21807002 */  addu       $s0, $s3, $s0
-    /* 25E7A4 0035E624 6011828F */  lw         $v0, %gp_rel(D_0066C350)($gp)
+    /* 25E7A4 0035E624 6011828F */  lw         $v0, %gp_rel(rasterNum)($gp)
     /* 25E7A8 0035E628 2000A627 */  addiu      $a2, $sp, 0x20
     /* 25E7AC 0035E62C 3000A58F */  lw         $a1, 0x30($sp)
     /* 25E7B0 0035E630 80100200 */  sll        $v0, $v0, 2
     /* 25E7B4 0035E634 21105200 */  addu       $v0, $v0, $s2
     /* 25E7B8 0035E638 1A0C0D0C */  jal        RwRasterSubRaster
     /* 25E7BC 0035E63C 0000448C */   lw        $a0, 0x0($v0)
-    /* 25E7C0 0035E640 6011838F */  lw         $v1, %gp_rel(D_0066C350)($gp)
+    /* 25E7C0 0035E640 6011838F */  lw         $v1, %gp_rel(rasterNum)($gp)
     /* 25E7C4 0035E644 80180300 */  sll        $v1, $v1, 2
     /* 25E7C8 0035E648 21187200 */  addu       $v1, $v1, $s2
     /* 25E7CC 0035E64C 24710D0C */  jal        func_0035C490
     /* 25E7D0 0035E650 0000648C */   lw        $a0, 0x0($v1)
-    /* 25E7D4 0035E654 6011828F */  lw         $v0, %gp_rel(D_0066C350)($gp)
+    /* 25E7D4 0035E654 6011828F */  lw         $v0, %gp_rel(rasterNum)($gp)
     /* 25E7D8 0035E658 2D280000 */  daddu      $a1, $zero, $zero
     /* 25E7DC 0035E65C 80100200 */  sll        $v0, $v0, 2
     /* 25E7E0 0035E660 21105200 */  addu       $v0, $v0, $s2
@@ -152,11 +152,11 @@ glabel func_0035E490
     /* 25E824 0035E6A4 023C1000 */  srl        $a3, $s0, 16
     /* 25E828 0035E6A8 A26E0D0C */  jal        func_0035BA88
     /* 25E82C 0035E6AC 2D980002 */   daddu     $s3, $s0, $zero
-    /* 25E830 0035E6B0 6011828F */  lw         $v0, %gp_rel(D_0066C350)($gp)
+    /* 25E830 0035E6B0 6011828F */  lw         $v0, %gp_rel(rasterNum)($gp)
     /* 25E834 0035E6B4 2320B102 */  subu       $a0, $s5, $s1
     /* 25E838 0035E6B8 01004238 */  xori       $v0, $v0, 0x1
     /* 25E83C 0035E6BC C6FF8014 */  bnez       $a0, .L0035E5D8
-    /* 25E840 0035E6C0 601182AF */   sw        $v0, %gp_rel(D_0066C350)($gp)
+    /* 25E840 0035E6C0 601182AF */   sw        $v0, %gp_rel(rasterNum)($gp)
   .L0035E6C4:
     /* 25E844 0035E6C4 006F0D0C */  jal        func_0035BC00
     /* 25E848 0035E6C8 00000000 */   nop
@@ -247,7 +247,7 @@ glabel func_0035E490
     /* 25E98C 0035E80C FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25E990 0035E810 AA046010 */  beqz       $v1, .L0035FABC
     /* 25E994 0035E814 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25E998 0035E818 5011848F */  lw         $a0, %gp_rel(D_0066C340)($gp)
+    /* 25E998 0035E818 5011848F */  lw         $a0, %gp_rel(skyCurRas)($gp)
     /* 25E99C 0035E81C 4000A4AF */  sw         $a0, 0x40($sp)
   .L0035E820:
     /* 25E9A0 0035E820 1800B28F */  lw         $s2, 0x18($sp)
@@ -360,7 +360,7 @@ glabel func_0035E490
     /* 25EB28 0035E9A8 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25EB2C 0035E9AC 43046010 */  beqz       $v1, .L0035FABC
     /* 25EB30 0035E9B0 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25EB34 0035E9B4 5011898F */  lw         $t1, %gp_rel(D_0066C340)($gp)
+    /* 25EB34 0035E9B4 5011898F */  lw         $t1, %gp_rel(skyCurRas)($gp)
   .L0035E9B8:
     /* 25EB38 0035E9B8 1800B28F */  lw         $s2, 0x18($sp)
     /* 25EB3C 0035E9BC 23C81700 */  negu       $t9, $s7
@@ -456,7 +456,7 @@ glabel func_0035E490
     /* 25EC80 0035EB00 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25EC84 0035EB04 84016010 */  beqz       $v1, .L0035F118
     /* 25EC88 0035EB08 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25EC8C 0035EB0C 5011898F */  lw         $t1, %gp_rel(D_0066C340)($gp)
+    /* 25EC8C 0035EB0C 5011898F */  lw         $t1, %gp_rel(skyCurRas)($gp)
   .L0035EB10:
     /* 25EC90 0035EB10 3800A28F */  lw         $v0, 0x38($sp)
     /* 25EC94 0035EB14 23C81700 */  negu       $t9, $s7
@@ -542,7 +542,7 @@ glabel func_0035E490
     /* 25EDB4 0035EC34 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25EDB8 0035EC38 37016010 */  beqz       $v1, .L0035F118
     /* 25EDBC 0035EC3C 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25EDC0 0035EC40 5011888F */  lw         $t0, %gp_rel(D_0066C340)($gp)
+    /* 25EDC0 0035EC40 5011888F */  lw         $t0, %gp_rel(skyCurRas)($gp)
     /* 25EDC4 0035EC44 4800A8AF */  sw         $t0, 0x48($sp)
   .L0035EC48:
     /* 25EDC8 0035EC48 3800A28F */  lw         $v0, 0x38($sp)
@@ -672,7 +672,7 @@ glabel func_0035E490
     /* 25EF94 0035EE14 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25EF98 0035EE18 BF006010 */  beqz       $v1, .L0035F118
     /* 25EF9C 0035EE1C 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25EFA0 0035EE20 5011898F */  lw         $t1, %gp_rel(D_0066C340)($gp)
+    /* 25EFA0 0035EE20 5011898F */  lw         $t1, %gp_rel(skyCurRas)($gp)
     /* 25EFA4 0035EE24 00000000 */  nop
   .L0035EE28:
     /* 25EFA8 0035EE28 1800B28F */  lw         $s2, 0x18($sp)
@@ -763,7 +763,7 @@ glabel func_0035E490
     /* 25F0D4 0035EF54 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25F0D8 0035EF58 6F006010 */  beqz       $v1, .L0035F118
     /* 25F0DC 0035EF5C 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25F0E0 0035EF60 5011888F */  lw         $t0, %gp_rel(D_0066C340)($gp)
+    /* 25F0E0 0035EF60 5011888F */  lw         $t0, %gp_rel(skyCurRas)($gp)
     /* 25F0E4 0035EF64 4C00A8AF */  sw         $t0, 0x4C($sp)
   .L0035EF68:
     /* 25F0E8 0035EF68 3800A28F */  lw         $v0, 0x38($sp)
@@ -893,7 +893,7 @@ glabel func_0035E490
     /* 25F2A8 0035F128 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25F2AC 0035F12C 63026010 */  beqz       $v1, .L0035FABC
     /* 25F2B0 0035F130 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25F2B4 0035F134 5011888F */  lw         $t0, %gp_rel(D_0066C340)($gp)
+    /* 25F2B4 0035F134 5011888F */  lw         $t0, %gp_rel(skyCurRas)($gp)
     /* 25F2B8 0035F138 5000A8AF */  sw         $t0, 0x50($sp)
     /* 25F2BC 0035F13C 00000000 */  nop
   .L0035F140:
@@ -1019,7 +1019,7 @@ glabel func_0035E490
     /* 25F478 0035F2F8 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25F47C 0035F2FC EF016010 */  beqz       $v1, .L0035FABC
     /* 25F480 0035F300 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25F484 0035F304 5011868F */  lw         $a2, %gp_rel(D_0066C340)($gp)
+    /* 25F484 0035F304 5011868F */  lw         $a2, %gp_rel(skyCurRas)($gp)
   .L0035F308:
     /* 25F488 0035F308 1800B28F */  lw         $s2, 0x18($sp)
     /* 25F48C 0035F30C 23C81700 */  negu       $t9, $s7
@@ -1105,7 +1105,7 @@ glabel func_0035E490
     /* 25F5A8 0035F428 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25F5AC 0035F42C 9E016010 */  beqz       $v1, .L0035FAA8
     /* 25F5B0 0035F430 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25F5B4 0035F434 5011888F */  lw         $t0, %gp_rel(D_0066C340)($gp)
+    /* 25F5B4 0035F434 5011888F */  lw         $t0, %gp_rel(skyCurRas)($gp)
   .L0035F438:
     /* 25F5B8 0035F438 3800A28F */  lw         $v0, 0x38($sp)
     /* 25F5BC 0035F43C 23C81700 */  negu       $t9, $s7
@@ -1182,7 +1182,7 @@ glabel func_0035E490
     /* 25F6B8 0035F538 1C00A2AF */  sw         $v0, 0x1C($sp)
     /* 25F6BC 0035F53C 5A016010 */  beqz       $v1, .L0035FAA8
     /* 25F6C0 0035F540 5800A6AF */   sw        $a2, 0x58($sp)
-    /* 25F6C4 0035F544 5011888F */  lw         $t0, %gp_rel(D_0066C340)($gp)
+    /* 25F6C4 0035F544 5011888F */  lw         $t0, %gp_rel(skyCurRas)($gp)
     /* 25F6C8 0035F548 5C00A8AF */  sw         $t0, 0x5C($sp)
     /* 25F6CC 0035F54C 00000000 */  nop
   .L0035F550:
@@ -1324,7 +1324,7 @@ glabel func_0035E490
     /* 25F8C8 0035F748 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25F8CC 0035F74C D6006010 */  beqz       $v1, .L0035FAA8
     /* 25F8D0 0035F750 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25F8D4 0035F754 5011868F */  lw         $a2, %gp_rel(D_0066C340)($gp)
+    /* 25F8D4 0035F754 5011868F */  lw         $a2, %gp_rel(skyCurRas)($gp)
   .L0035F758:
     /* 25F8D8 0035F758 1800B28F */  lw         $s2, 0x18($sp)
     /* 25F8DC 0035F75C 23C81700 */  negu       $t9, $s7
@@ -1407,7 +1407,7 @@ glabel func_0035E490
     /* 25F9E8 0035F868 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 25F9EC 0035F86C 8E006010 */  beqz       $v1, .L0035FAA8
     /* 25F9F0 0035F870 1C00A2AF */   sw        $v0, 0x1C($sp)
-    /* 25F9F4 0035F874 5011848F */  lw         $a0, %gp_rel(D_0066C340)($gp)
+    /* 25F9F4 0035F874 5011848F */  lw         $a0, %gp_rel(skyCurRas)($gp)
     /* 25F9F8 0035F878 6400A4AF */  sw         $a0, 0x64($sp)
     /* 25F9FC 0035F87C 00000000 */  nop
   .L0035F880:

@@ -173,7 +173,7 @@ glabel func_00359970
     /* 259D38 00359BB8 4F000010 */  b          .L00359CF8
     /* 259D3C 00359BBC 2D184000 */   daddu     $v1, $v0, $zero
   jlabel .L00359BC0
-    /* 259D40 00359BC0 5E850D0C */  jal        func_00361578
+    /* 259D40 00359BC0 5E850D0C */  jal        _rwSkyRasterInitiateStop
     /* 259D44 00359BC4 00000000 */   nop
     /* 259D48 00359BC8 D06A0D0C */  jal        DestroyGalleryRasters__Fv
     /* 259D4C 00359BCC 00000000 */   nop

@@ -10,11 +10,11 @@
 nonmatching func_0035C2A8, 0x1E4
 
 glabel func_0035C2A8
-    /* 25C428 0035C2A8 83000B3C */  lui        $t3, %hi(D_0082A870)
+    /* 25C428 0035C2A8 83000B3C */  lui        $t3, %hi(destClipRect)
     /* 25C42C 0035C2AC 0000A88C */  lw         $t0, 0x0($a1)
     /* 25C430 0035C2B0 0800A68C */  lw         $a2, 0x8($a1)
-    /* 25C434 0035C2B4 70A86A25 */  addiu      $t2, $t3, %lo(D_0082A870)
-    /* 25C438 0035C2B8 70A8638D */  lw         $v1, %lo(D_0082A870)($t3)
+    /* 25C434 0035C2B4 70A86A25 */  addiu      $t2, $t3, %lo(destClipRect)
+    /* 25C438 0035C2B8 70A8638D */  lw         $v1, %lo(destClipRect)($t3)
     /* 25C43C 0035C2BC 21100601 */  addu       $v0, $t0, $a2
     /* 25C440 0035C2C0 2A106200 */  slt        $v0, $v1, $v0
     /* 25C444 0035C2C4 6E004010 */  beqz       $v0, .L0035C480
@@ -50,14 +50,14 @@ glabel func_0035C2A8
     /* 25C4B8 0035C338 12180000 */  mflo       $v1
     /* 25C4BC 0035C33C 23104300 */  subu       $v0, $v0, $v1
     /* 25C4C0 0035C340 0800E2AC */  sw         $v0, 0x8($a3)
-    /* 25C4C4 0035C344 70A8648D */  lw         $a0, %lo(D_0082A870)($t3)
+    /* 25C4C4 0035C344 70A8648D */  lw         $a0, %lo(destClipRect)($t3)
     /* 25C4C8 0035C348 0000A4AC */  sw         $a0, 0x0($a1)
     /* 25C4CC 0035C34C 0000E28C */  lw         $v0, 0x0($a3)
     /* 25C4D0 0035C350 21104300 */  addu       $v0, $v0, $v1
     /* 25C4D4 0035C354 0000E2AC */  sw         $v0, 0x0($a3)
   .L0035C358:
     /* 25C4D8 0035C358 0000A28C */  lw         $v0, 0x0($a1)
-    /* 25C4DC 0035C35C 70A8648D */  lw         $a0, %lo(D_0082A870)($t3)
+    /* 25C4DC 0035C35C 70A8648D */  lw         $a0, %lo(destClipRect)($t3)
     /* 25C4E0 0035C360 0800A68C */  lw         $a2, 0x8($a1)
     /* 25C4E4 0035C364 0800438D */  lw         $v1, 0x8($t2)
     /* 25C4E8 0035C368 21404600 */  addu       $t0, $v0, $a2

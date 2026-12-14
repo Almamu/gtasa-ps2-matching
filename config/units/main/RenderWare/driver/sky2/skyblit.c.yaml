@@ -1,0 +1,8 @@
+src: src/RenderWare/driver/sky2/skyblit.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rwSkyRasterClear
+- _rwSkyRasterFinaliseStart
+- _rwSkyRasterInitiateStop
+- _rwSkyRasterSetContext
+- unScaledSpriteClip
