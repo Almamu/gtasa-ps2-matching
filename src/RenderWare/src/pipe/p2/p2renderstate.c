@@ -105,6 +105,8 @@ RxRenderStateVector *RxRenderStateVectorCreate(RwBool current)
             {
                 *NewVector = RXPIPELINEGLOBAL(defaultRenderState);
             }
+
+            return NewVector;
         }
         else
         {
@@ -117,8 +119,6 @@ RxRenderStateVector *RxRenderStateVectorCreate(RwBool current)
         RWERRORCORE((E_RW_PLUGINNOTINIT));
         return NULL;
     }
-
-    return NewVector;
 }
 
 RxRenderStateVector *RxRenderStateVectorLoadDriverState(RxRenderStateVector *rsvp)
