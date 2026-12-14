@@ -967,13 +967,15 @@ void CAECollisionAudioEntity::ReportCollision(CEntity *pEntityA, CEntity *pEntit
 {
     Bool8 bBottomedOut;
     int CollisionIndex;
-    CVector vEntityPositions[2];
     CEntity *pEntity, *pOtherEntity;
 
     if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
         return;
 
-    if (m_nActiveCollisionSounds == 300 || fRelVelSqr <= 0.0f)
+    if (m_nActiveCollisionSounds == COLLISION_SOUND_LIST_SIZE)
+        return;
+
+    if (fRelVelSqr <= 0.0f)
         return;
 
     for (int i = 0; i < 2; i++)
@@ -992,50 +994,41 @@ void CAECollisionAudioEntity::ReportCollision(CEntity *pEntityA, CEntity *pEntit
         if (pEntity->GetIsTypeVehicle())
         {
             CVehicle *pVehicle = (CVehicle *)pEntity;
-
-            // The bBottomedOut stores are dead, but the original has them: libGTASA's location list gives it 0 from
-            // the test on (119) and 1 later, whose values an r15c splice of these two stores into Android's file
-            // reproduces (the FALSE store's range start too). DotProduct's arguments are in the DWARF's order (v1 = the
-            // normal, in r8, inlined at 120);
-            // cl 13 needs the stores too, as the bBottomedOut symbol puts GetUp()'s reference temporary one number on
             bBottomedOut = FALSE;
+
             if (pOtherEntity && pOtherEntity->GetIsTypeBuilding() && pvNormal &&
                 DotProduct(*pvNormal, pVehicle->GetMatrix().GetUp()) > 0.6f &&
                 pVehicle->GetVehicleType() != VEHICLE_TYPE_BMX)
             {
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3547).
-                // the original has a dead TRUE store (location list =1), but not here: libGTASA's
-                // rows leave no line between the block's brace (122) and the inner if (123), and its =1 starts at
-                // 0x3938f0 (row 135, after the inner tests), where this place starts it at the block's top under r15c.
-                // Where the original has it is unknown (after the block starts it 6 bytes late); the place is ours
-                bBottomedOut = TRUE;
                 if ((i == 0) && (g_surfaceInfos.GetFrictionEffect(SurfaceB) != FRICTION_FX_SPARKS))
                 {
+                    bBottomedOut = TRUE;
                     SurfaceA = SURFACE_TYPE_RUBBER;
-                    continue;
                 }
                 else if ((i == 1) && (g_surfaceInfos.GetFrictionEffect(SurfaceA) != FRICTION_FX_SPARKS))
                 {
+                    bBottomedOut = TRUE;
                     SurfaceB = SURFACE_TYPE_RUBBER;
-                    continue;
                 }
             }
 
-            if (pVehicle->GetVehicleType() != VEHICLE_TYPE_BMX)
-            {
-                if (i == 0)
-                    SurfaceA = SURFACE_TYPE_CAR;
-                else
-                    SurfaceB = SURFACE_TYPE_CAR;
+            if (bBottomedOut)
                 continue;
-            }
-            else
+
+            switch (pVehicle->GetVehicleType())
             {
+            case VEHICLE_TYPE_BMX:
                 if (i == 0)
                     SurfaceA = AE_SURFACE_TYPE_BMX;
                 else
                     SurfaceB = AE_SURFACE_TYPE_BMX;
-                continue;
+                break;
+            default:
+                if (i == 0)
+                    SurfaceA = SURFACE_TYPE_CAR;
+                else
+                    SurfaceB = SURFACE_TYPE_CAR;
+                break;
             }
         }
         else if (pEntity->GetModelIndex() == MODEL_MOLOTOV)
