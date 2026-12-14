@@ -173,6 +173,7 @@ matched:
 - RemoveStanceAnims__17CTaskSimpleUseGunFP4CPedf
 - RequirePistolWhip__17CTaskSimpleUseGunFP4CPedP7CEntity
 - Reset__17CTaskSimpleUseGunFP4CPedP7CEntity7CVectorScs
+- SetMoveAnim__17CTaskSimpleUseGunFP4CPed
 - SetPedPosition__17CTaskSimpleUseGunFP4CPed
 - SetPlayerMoveAnim__16CTaskSimpleFightFP10CPlayerPed
 - StartAnim__16CTaskSimpleBeHitFP4CPed
@@ -309,6 +310,7 @@ shared:
   ProcessPed__17CTaskSimpleUseGunFP4CPed+0xf44: 0x00663640
   ProcessPed__17CTaskSimpleUseGunFP4CPed+0xf60: 0x00663648
   ProcessPed__17CTaskSimpleUseGunFP4CPed+0xfe0: 0x00663528
+  SetMoveAnim__17CTaskSimpleUseGunFP4CPed+0x298: 0x0066352C
 copies:
   CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xd0: 0x006636A8
@@ -353,5 +355,7 @@ borrows:
     LookForTarget__22CTaskSimpleGangDriveByFP4CPed:0x34c: 0x00663440
   ProcessPed__17CTaskSimpleUseGunFP4CPed:
     CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0xd0: 0x0066361C
+  SetMoveAnim__17CTaskSimpleUseGunFP4CPed:
+    CalcMoveCommand__26CTaskSimpleFightingControlFP4CPed+0x1a8: 0x0066364C
   UpdateChoke__18CTaskSimpleChokingFP4CPedP4CPedUc:
     BeHitWhileBlocking__16CTaskSimpleFightFP4CPedP4CPedScSc+0xac: 0x00663848
