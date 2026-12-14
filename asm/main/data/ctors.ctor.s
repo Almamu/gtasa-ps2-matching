@@ -483,7 +483,7 @@ nonmatching D_0065B610
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B610
-    /* 55B790 0065B610 70A16500 */ .word func_0065A170
+    /* 55B790 0065B610 70A16500 */ .word __sinit_PS2SpriteBuffer.cpp
 enddlabel D_0065B610
 
 nonmatching D_0065B614
