@@ -77,5 +77,6 @@ matched:
 - __dt__18CPtrListDoubleLinkFv
 - __dt__18CPtrListSingleLinkFv
 - __dt__7CSectorFv
+- __sinit_World.cpp
 constants:
   FindRoofZFor3DCoord__6CWorldFfffPb+0x1f8: 0x005FBA50
