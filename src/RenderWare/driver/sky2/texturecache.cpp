@@ -22,7 +22,9 @@ struct SkyTextureCache
     RwInt32 size;
     SkyRasterCacheUploadCallBack uploadRaster;
     RwRaster *lastUploadedRaster;
-    RwUInt8 usageState[12];
+    RwBool useContext2;
+    RwUInt32 context1Entry;
+    RwUInt32 context2Entry;
     RwInt32 initialBase;
     SkyCacheReleaseCallBack releaseRaster;
 };
@@ -224,4 +226,58 @@ extern "C" RwInt32 RpSkyTexCacheGetStartAddress()
 // The SDK installs this callback when the texture cache is disabled (0x00368480).
 extern "C" void _skyTexCacheNullUploadRaster(RwRaster *, RwBool)
 {
+}
+
+extern "C" void RpSkyTexCacheReleaseRaster(RwRaster *raster)
+{
+    SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+    if (D_00601180.enabled)
+    {
+        if (ext->cacheEntry)
+        {
+            RwUInt32 index;
+            ext->cacheEntry->raster = NULL;
+            index = ext->cacheEntry - D_00601180.entries;
+
+            // Raster access records the entry for each GS context (0x00368B44 and 0x00368B5C).
+            if (index == D_00601180.context1Entry)
+                D_00601180.context1Entry = noCacheEntry;
+            if (index == D_00601180.context2Entry)
+                D_00601180.context2Entry = noCacheEntry;
+
+            if (index == D_00601180.newestEntry)
+            {
+                for (;;)
+                {
+                    if (D_00601180.newestEntry == D_00601180.oldestEntry ||
+                        D_00601180.entries[D_00601180.newestEntry].raster)
+                        break;
+                    if (D_00601180.newestEntry == 0)
+                        D_00601180.newestEntry = D_00601180.lastLockedEntry;
+                    --D_00601180.newestEntry;
+                }
+            }
+            else if (index == D_00601180.oldestEntry)
+            {
+                while (D_00601180.newestEntry != D_00601180.oldestEntry &&
+                       !D_00601180.entries[D_00601180.oldestEntry].raster)
+                {
+                    if (++D_00601180.oldestEntry == D_00601180.lastLockedEntry)
+                        D_00601180.oldestEntry = 0;
+                }
+            }
+
+            if (!D_00601180.entries[D_00601180.newestEntry].raster)
+            {
+                D_00601180.newestEntry = noCacheEntry;
+                D_00601180.oldestEntry = noCacheEntry;
+            }
+        }
+    }
+    else if (D_00601180.releaseRaster && ext->cacheEntry)
+        D_00601180.releaseRaster(raster);
+
+    ext->cacheEntry = NULL;
+    if (raster == D_00601180.lastUploadedRaster)
+        D_00601180.lastUploadedRaster = NULL;
 }

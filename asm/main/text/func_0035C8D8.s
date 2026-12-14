@@ -102,7 +102,7 @@ glabel func_0035C8D8
     /* 25CBA8 0035CA28 23104500 */  subu       $v0, $v0, $a1
     /* 25CBAC 0035CA2C 0000648C */  lw         $a0, 0x0($v1)
     /* 25CBB0 0035CA30 21804202 */  addu       $s0, $s2, $v0
-    /* 25CBB4 0035CA34 76A30D0C */  jal        func_00368DD8
+    /* 25CBB4 0035CA34 76A30D0C */  jal        RpSkyTexCacheReleaseRaster
     /* 25CBB8 0035CA38 21882202 */   addu      $s1, $s1, $v0
     /* 25CBBC 0035CA3C 6011828F */  lw         $v0, %gp_rel(rasterNum)($gp)
     /* 25CBC0 0035CA40 2000A627 */  addiu      $a2, $sp, 0x20

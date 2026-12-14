@@ -407,7 +407,7 @@ glabel func_00356880
     /* 256FA0 00356E20 01001532 */  andi       $s5, $s0, 0x1
     /* 256FA4 00356E24 0400A052 */  beql       $s5, $zero, .L00356E38
     /* 256FA8 00356E28 36006292 */   lbu       $v0, 0x36($s3)
-    /* 256FAC 00356E2C 76A30D0C */  jal        func_00368DD8
+    /* 256FAC 00356E2C 76A30D0C */  jal        RpSkyTexCacheReleaseRaster
     /* 256FB0 00356E30 2D202002 */   daddu     $a0, $s1, $zero
     /* 256FB4 00356E34 36006292 */  lbu        $v0, 0x36($s3)
   .L00356E38:
