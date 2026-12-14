@@ -57,7 +57,6 @@ _clearEach = 0x008939F0; // type:func
 _getpic = 0x00893AB8; // type:func
 func_00893F28 = 0x00893F28; // type:func
 func_00894098 = 0x00894098; // type:func
-func_00894260 = 0x00894260; // type:func
 sceMpegAddBs = 0x00894318; // type:func
 sceMpegGetPicture = 0x00894358; // type:func
 sceMpegGetPictureRAW8 = 0x008943A0; // type:func
