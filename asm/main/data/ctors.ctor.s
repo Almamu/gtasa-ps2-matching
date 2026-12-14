@@ -490,7 +490,7 @@ nonmatching D_0065B614
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B614
-    /* 55B794 0065B614 A0A16500 */ .word func_0065A1A0
+    /* 55B794 0065B614 A0A16500 */ .word __sinit_PS2WaterPacketBuffer.cpp
 enddlabel D_0065B614
 
 nonmatching D_0065B618

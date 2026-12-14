@@ -5,6 +5,14 @@
 #include "color.h"
 #include "PS2Im3D.h"
 
+enum
+{
+    WATER_PACKET_FLAT_TRIANGLE = 0,
+    WATER_PACKET_DETAILED_TRIANGLE = 1,
+    WATER_PACKET_FLAT_RECTANGLE = 2,
+    WATER_PACKET_DETAILED_RECTANGLE = 3,
+};
+
 // The water packet slots start at 0x10 and are 0x60 bytes each (0x003C5950).
 // The type, buffer, and function names are inferred from the PS2 callers.
 struct PS2WaterPacketBuffer
@@ -14,18 +22,12 @@ struct PS2WaterPacketBuffer
     UInt32 packets[24][24];
     Int32 mode;
 
+    PS2WaterPacketBuffer() : count(0), mode(WATER_PACKET_FLAT_RECTANGLE) {}
+
     void SetMode(Int32 requestedMode);
     void *Reserve(Int32 requested);
     void Commit(Int32 expectedMode, Int32 written);
     void Flush();
-};
-
-enum
-{
-    WATER_PACKET_FLAT_TRIANGLE = 0,
-    WATER_PACKET_DETAILED_TRIANGLE = 1,
-    WATER_PACKET_FLAT_RECTANGLE = 2,
-    WATER_PACKET_DETAILED_RECTANGLE = 3,
 };
 
 struct PS2FlatWaterTrianglePacket
@@ -84,7 +86,7 @@ struct PS2DetailedWaterRectanglePacket
     CVector2D lastBigWaves;
 };
 
-extern PS2WaterPacketBuffer gPS2WaterPacketBuffer;
+PS2WaterPacketBuffer gPS2WaterPacketBuffer;
 
 void AddPS2FlatWaterTriangle(const CVector2D &origin, const CVector2D &extents, const CVector2D &textureOrigin,
                              const CVector2D &textureExtents, const CRGBA &colour, const CVector &heights)
