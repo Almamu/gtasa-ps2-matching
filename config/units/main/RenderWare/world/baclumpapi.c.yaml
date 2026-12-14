@@ -49,6 +49,7 @@ matched:
 - RpClumpValidatePlugins
 - RpLightGetClump
 - RwCameraGetClump
+- _rpClumpChunkInfoRead
 - _rpClumpClose
 - _rpClumpOpen
 - _rpClumpRegisterExtensions

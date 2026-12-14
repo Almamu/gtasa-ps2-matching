@@ -3,6 +3,8 @@
 
 #include <string.h>
 
+#include "../src/plcore/batkreg.h"
+
 extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 bytes);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 bytes);
 
@@ -123,8 +125,22 @@ RwInt32 _rpSizeSectRights(const void *obj, RwInt32 off, RwInt32 size)
 
 enum
 {
-    rwCHUNKHEADERSIZE = 12
+    rwCHUNKHEADERSIZE = 12,
+    rwID_WORLDPLUGIN = 2,
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYVERSION34001 = 0x34001,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    E_RW_BADVERSION = 0x80000004
 };
+
+#define SetWorldError(code) \
+    do \
+    { \
+        RegistryError error; \
+        error.pluginID = rwID_WORLDPLUGIN; \
+        error.errorCode = func_003331D8(code); \
+        func_003332A0(&error); \
+    } while (0)
 
 typedef struct _rpWorldSector
 {
@@ -147,6 +163,32 @@ typedef struct _rpPlaneSector
     RwReal leftValue;
     RwReal rightValue;
 } _rpPlaneSector;
+
+typedef struct _rpWorld
+{
+    RwBool rootIsWorldSector;
+    RwV3d invWorldOrigin;
+    RwInt32 numTriangles;
+    RwInt32 numVertices;
+    RwInt32 numPlaneSectors;
+    RwInt32 numWorldSectors;
+    RwInt32 colSectorSize;
+    RwInt32 format;
+    RwBBox boundingBox;
+} _rpWorld;
+
+typedef struct rpWorldChunkInfo34000
+{
+    RwBool rootIsWorldSector;
+    RwV3d invWorldOrigin;
+    RwSurfaceProperties surfaceProps;
+    RwInt32 numTriangles;
+    RwInt32 numVertices;
+    RwInt32 numPlaneSectors;
+    RwInt32 numWorldSectors;
+    RwInt32 colSectorSize;
+    RwInt32 format;
+} rpWorldChunkInfo34000;
 
 _rpWorldSector *_rpWorldSectorChunkInfoRead(RwStream *stream, _rpWorldSector *worldSectorChunkInfo, RwInt32 *bytesRead)
 {
@@ -190,4 +232,55 @@ _rpPlaneSector *_rpPlaneSectorChunkInfoRead(RwStream *stream, _rpPlaneSector *pl
     RwStreamSkip(stream, size - sizeof(_rpPlaneSector));
 
     return planeSectorChunkInfo;
+}
+
+_rpWorld *_rpWorldChunkInfoRead(RwStream *stream, _rpWorld *worldChunkInfo, RwInt32 *bytesRead)
+{
+    RwUInt32 size;
+    RwUInt32 version;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+    {
+        return NULL;
+    }
+
+    if ((version < rwLIBRARYBASEVERSION) || (version > rwLIBRARYCURRENTVERSION))
+    {
+        SetWorldError(E_RW_BADVERSION);
+        return NULL;
+    }
+
+    memset(worldChunkInfo, 0, sizeof(_rpWorld));
+
+    if (version < rwLIBRARYVERSION34001)
+    {
+        rpWorldChunkInfo34000 old;
+
+        memset(&old, 0, sizeof(old));
+
+        if (RwStreamRead(stream, &old, size) != size)
+        {
+            return NULL;
+        }
+
+        worldChunkInfo->rootIsWorldSector = old.rootIsWorldSector;
+        worldChunkInfo->invWorldOrigin = old.invWorldOrigin;
+        worldChunkInfo->numTriangles = old.numTriangles;
+        worldChunkInfo->numVertices = old.numVertices;
+        worldChunkInfo->numPlaneSectors = old.numPlaneSectors;
+        worldChunkInfo->numWorldSectors = old.numWorldSectors;
+        worldChunkInfo->colSectorSize = old.colSectorSize;
+        worldChunkInfo->format = old.format;
+    }
+    else
+    {
+        if (RwStreamRead(stream, worldChunkInfo, size) != size)
+        {
+            return NULL;
+        }
+    }
+
+    *bytesRead = size + rwCHUNKHEADERSIZE;
+
+    return worldChunkInfo;
 }
