@@ -58,8 +58,7 @@ extern "C" int WaitSema(int);
 extern "C" int AddIntcHandler(int, int (*)(int), int);
 extern "C" int RemoveIntcHandler(int, int);
 extern "C" int _gp;
-// the RenderWare driver's: sets the function its DMA waits call (0x34F9E0; real name unknown)
-extern "C" void func_0034F9E0(void (*)(int, int));
+extern "C" void _rwDMAYieldCallbackSet(void (*)(RwBool, RwUInt32));
 extern "C" RpWorld *RwCameraGetWorld(const RwCamera *camera);
 
 // The numbers left bare in this file (#4452) are Android's literals too: percentages out of 100.0f, alpha out of 255
@@ -115,7 +114,7 @@ void CLoadingScreen::Shutdown(bool bForce)
         DeleteThread(m_ThreadId);
         m_ThreadId = -1;
         RemoveIntcHandler(INTC_VBLANK_S, m_VBlankHandlerId);
-        func_0034F9E0(NULL);
+        _rwDMAYieldCallbackSet(NULL);
         CMemoryMgr::ReleaseScratchPad();
         DeleteSema(m_VBlankSema);
         m_VBlankSema = -1;
@@ -309,7 +308,7 @@ float CLoadingScreen::GetClockTime(bool bRealTime)
 }
 
 // the loading screen's thread's DMA waits: it lets the main thread have the scratchpad until the next vblank (0x593490)
-void LoadingThreadDMAWait(int, int)
+void LoadingThreadDMAWait(RwBool, RwUInt32)
 {
     if (CLoadingScreen::m_ThreadId == GetThreadId())
     {
@@ -322,7 +321,7 @@ void LoadingThreadDMAWait(int, int)
 // the loading screen's thread (0x593370)
 void LoadingScreenThread(void *)
 {
-    func_0034F9E0(LoadingThreadDMAWait);
+    _rwDMAYieldCallbackSet(LoadingThreadDMAWait);
     for (;;)
     {
         // the camera's begin update as RenderWare's own does it, inlined (0x5933B0)

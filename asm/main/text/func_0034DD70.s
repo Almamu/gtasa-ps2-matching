@@ -78,10 +78,10 @@ glabel func_0034DD70
     /* 24DFD8 0034DE58 01001024 */   addiu     $s0, $zero, 0x1
     /* 24DFDC 0034DE5C F0108293 */  lbu        $v0, %gp_rel(D_0066C2E0)($gp)
     /* 24DFE0 0034DE60 03004010 */  beqz       $v0, .L0034DE70
-    /* 24DFE4 0034DE64 D8C7828F */   lw        $v0, %gp_rel(D_006679C8)($gp)
+    /* 24DFE4 0034DE64 D8C7828F */   lw        $v0, %gp_rel(rwDMAHYieldFunc)($gp)
     /* 24DFE8 0034DE68 01001024 */  addiu      $s0, $zero, 0x1
   .L0034DE6C:
-    /* 24DFEC 0034DE6C D8C7828F */  lw         $v0, %gp_rel(D_006679C8)($gp)
+    /* 24DFEC 0034DE6C D8C7828F */  lw         $v0, %gp_rel(rwDMAHYieldFunc)($gp)
   .L0034DE70:
     /* 24DFF0 0034DE70 03004010 */  beqz       $v0, .L0034DE80
     /* 24DFF4 0034DE74 2D200002 */   daddu     $a0, $s0, $zero

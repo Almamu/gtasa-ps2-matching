@@ -55,7 +55,7 @@ glabel func_0034D8F8
     /* 24DB14 0034D994 F6FF001E */  bgtz       $s0, .L0034D970
     /* 24DB18 0034D998 0411828F */   lw        $v0, %gp_rel(D_0066C2F4)($gp)
   .L0034D99C:
-    /* 24DB1C 0034D99C DEC78297 */  lhu        $v0, %gp_rel(D_006679CE)($gp)
+    /* 24DB1C 0034D99C DEC78297 */  lhu        $v0, %gp_rel(rwDMAPURefSize)($gp)
     /* 24DB20 0034D9A0 FFFF6432 */  andi       $a0, $s3, 0xFFFF
     /* 24DB24 0034D9A4 26108200 */  xor        $v0, $a0, $v0
     /* 24DB28 0034D9A8 0A200200 */  movz       $a0, $zero, $v0
@@ -305,7 +305,7 @@ glabel func_0034D8F8
     /* 24DEAC 0034DD2C F6FF001E */  bgtz       $s0, .L0034DD08
     /* 24DEB0 0034DD30 0411828F */   lw        $v0, %gp_rel(D_0066C2F4)($gp)
   .L0034DD34:
-    /* 24DEB4 0034DD34 DEC78297 */  lhu        $v0, %gp_rel(D_006679CE)($gp)
+    /* 24DEB4 0034DD34 DEC78297 */  lhu        $v0, %gp_rel(rwDMAPURefSize)($gp)
     /* 24DEB8 0034DD38 FFFF6432 */  andi       $a0, $s3, 0xFFFF
     /* 24DEBC 0034DD3C 26108200 */  xor        $v0, $a0, $v0
     /* 24DEC0 0034DD40 0A200200 */  movz       $a0, $zero, $v0

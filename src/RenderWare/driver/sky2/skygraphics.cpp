@@ -9,7 +9,7 @@ extern RwBool D_00667A1C;
 extern RwBool D_0066C330;
 extern RwRaster *D_00667A64;
 extern RwRaster *D_00667A60;
-extern "C" void func_0034F510();
+extern "C" void _rwDMAUnhook();
 extern RwInt32 D_00667A7C;
 struct SkyDisplayRegisters
 {
@@ -85,7 +85,7 @@ RwBool SuspendGameGraphics()
     if (D_00667A1C)
         return FALSE;
 
-    func_0034F510();
+    _rwDMAUnhook();
     D_00667A1C = TRUE;
     return TRUE;
 }

@@ -53,7 +53,7 @@ glabel func_0034F1E8
   .L0034F274:
     /* 24F3F4 0034F274 8410898F */  lw         $t1, %gp_rel(D_0066C274)($gp)
     /* 24F3F8 0034F278 19002011 */  beqz       $t1, .L0034F2E0
-    /* 24F3FC 0034F27C D4C7828F */   lw        $v0, %gp_rel(D_006679C4)($gp)
+    /* 24F3FC 0034F27C D4C7828F */   lw        $v0, %gp_rel(rwDMAVIFGate)($gp)
     /* 24F400 0034F280 0050053C */  lui        $a1, (0x50000003 >> 16)
     /* 24F404 0034F284 0300A534 */  ori        $a1, $a1, (0x50000003 & 0xFFFF)
     /* 24F408 0034F288 2D380000 */  daddu      $a3, $zero, $zero

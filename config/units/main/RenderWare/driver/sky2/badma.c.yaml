@@ -1,0 +1,8 @@
+src: src/RenderWare/driver/sky2/badma.c
+compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing
+matched:
+- _rwDMADmaClose
+- _rwDMAMinVsyncCntSet
+- _rwDMAPreAlloc
+- _rwDMAYieldCallbackSet

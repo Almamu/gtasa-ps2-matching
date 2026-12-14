@@ -153,7 +153,7 @@ glabel func_00359970
     /* 259CF0 00359B70 61000010 */  b          .L00359CF8
     /* 259CF4 00359B74 2D184000 */   daddu     $v1, $v0, $zero
   jlabel .L00359B78
-    /* 259CF8 00359B78 5A3F0D0C */  jal        func_0034FD68
+    /* 259CF8 00359B78 5A3F0D0C */  jal        _rwDMADmaClose
     /* 259CFC 00359B7C 00000000 */   nop
     /* 259D00 00359B80 8300023C */  lui        $v0, %hi(D_008299A0)
     /* 259D04 00359B84 A0994224 */  addiu      $v0, $v0, %lo(D_008299A0)

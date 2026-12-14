@@ -8,7 +8,7 @@ matched:
 - LoadSplashes__14CLoadingScreenFv
 - LoadingScreenThread__FPv
 - LoadingScreenVBlankHandler__Fi
-- LoadingThreadDMAWait__Fii
+- LoadingThreadDMAWait__FiUi
 - Pause__14CLoadingScreenFv
 - RenderLoadingBar__14CLoadingScreenFv
 - RenderSplash__14CLoadingScreenFv

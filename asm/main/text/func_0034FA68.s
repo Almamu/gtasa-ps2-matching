@@ -19,7 +19,7 @@ glabel func_0034FA68
     /* 24FC00 0034FA80 1000B17F */  sq         $s1, 0x10($sp)
     /* 24FC04 0034FA84 0000BFFF */  sd         $ra, 0x0($sp)
     /* 24FC08 0034FA88 21104500 */  addu       $v0, $v0, $a1
-    /* 24FC0C 0034FA8C DEC78797 */  lhu        $a3, %gp_rel(D_006679CE)($gp)
+    /* 24FC0C 0034FA8C DEC78797 */  lhu        $a3, %gp_rel(rwDMAPURefSize)($gp)
     /* 24FC10 0034FA90 01000124 */  addiu      $at, $zero, 0x1
     /* 24FC14 0034FA94 21182300 */  addu       $v1, $at, $v1
     /* 24FC18 0034FA98 000044AC */  sw         $a0, 0x0($v0)
