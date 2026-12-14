@@ -18,7 +18,7 @@ dlabel __vt__7CEntity
     /* 55C390 0065C210 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55C394 0065C214 F0E72200 */ .word CreateRwObject__7CEntityFv
     /* 55C398 0065C218 B0ED2200 */ .word DeleteRwObject__7CEntityFv
-    /* 55C39C 0065C21C A0EF2200 */ .word func_0022EFA0
+    /* 55C39C 0065C21C A0EF2200 */ .word GetBoundRect__7CEntityCFv
     /* 55C3A0 0065C220 00FB1800 */ .word ProcessControl__7CEntityFv
     /* 55C3A4 0065C224 10FB1800 */ .word ProcessCollision__7CEntityFv
     /* 55C3A8 0065C228 20FB1800 */ .word ProcessShift__7CEntityFv

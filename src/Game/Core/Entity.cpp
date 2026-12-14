@@ -517,9 +517,9 @@ void CEntity::DeleteRwObject()
 CRect CEntity::GetBoundRect() const
 {
     CRect rect;
-    CVector boundBoxMin = CModelInfo::GetBoundingBox(m_nModelIndex).GetBoundBoxMin();
-    CVector boundBoxMax = CModelInfo::GetBoundingBox(m_nModelIndex).GetBoundBoxMax();
-    CVector result;
+    CVuVector boundBoxMin = CModelInfo::GetBoundingBox(m_nModelIndex).GetBoundBoxMin();
+    CVuVector boundBoxMax = CModelInfo::GetBoundingBox(m_nModelIndex).GetBoundBoxMax();
+    CVuVector result;
     float TempBuf;
 
     TransformIntoWorldSpace(result, boundBoxMin);
@@ -671,11 +671,6 @@ void CEntity::PreRender()
         }
 
         pBaseModel->IncreaseAlpha();
-
-        if (pAtomicModel)
-            UpdateAtomicDNColours(pAtomicModel->GetAtomic(), false);
-        else if (pBaseModel->GetModelType() == MI_TYPE_CLUMP)
-            UpdateClumpDNColours((RpClump *)pBaseModel->GetRwObject(), false);
     }
 
     if (!m_nFlags.bHasPreRenderEffects)
@@ -691,7 +686,7 @@ void CEntity::PreRender()
         ModifyMatrixForTreeInWind();
     }
 
-    switch (GetType())
+    switch (m_info.nType)
     {
     case ENTITY_TYPE_BUILDING:
         if (pAtomicModel && pAtomicModel->GetIsCrane())
@@ -725,7 +720,7 @@ void CEntity::PreRender()
             // the PC's test for a replay's playback was here (the PS2 has no CReplay)
             {
                 CVector TempCoors = GetPosition();
-                float I = (CGeneral::GetRandomNumber() & 15) * 0.0625f;
+                float I = (CGeneral::GetRandomNumber() & 15) / 16.0f;
                 CShadows::StoreShadowToBeRendered(SHAD_TYPE_ADDITIVE, gpShadowExplosionTex, &TempCoors, 8.0f, 0.0f,
                                                   0.0f, -8.0f, 255, I * 200.0f, I * 160.0f, I * 120.0f, 20.0f, false,
                                                   1.0f, NULL, false);
@@ -741,7 +736,8 @@ void CEntity::PreRender()
         else if (m_nModelIndex == MI_FLARE)
         {
             CVector TempCoors = GetPosition();
-            float I = CMaths::Max(((CGeneral::GetRandomNumber() & 15) * 0.0625f), 0.5f);
+            float I = (CGeneral::GetRandomNumber() & 15) / 16.0f;
+            I = CMaths::Max(I, 0.5f);
             CShadows::StoreShadowToBeRendered(SHAD_TYPE_ADDITIVE, gpShadowExplosionTex, &TempCoors, 8.0f, 0.0f, 0.0f,
                                               -8.0f, 255, I * 200.0f, I * 200.0f, I * 200.0f, 20.0f, false, 1.0f, NULL,
                                               false);
@@ -769,7 +765,8 @@ void CEntity::PreRender()
                 CVector PointLeft, PointRight;
                 PointLeft = GetPosition() - TheCamera.GetMatrix().GetRight() * 0.07f;
                 PointRight = GetPosition() + TheCamera.GetMatrix().GetRight() * 0.07f;
-                if (((CPhysical *)this)->m_vecMoveSpeed.Magnitude2D() > 0.03f)
+                const CVector &speed = ((CPhysical *)this)->GetMoveSpeed();
+                if (CMaths::Sqrt(speed.x * speed.x + speed.y * speed.y) > 0.03f)
                     CMotionBlurStreaks::RegisterStreak((s_native)this, 100, 100, 100, 255, PointLeft, PointRight);
             }
             else if (m_nModelIndex == MODEL_MOLOTOV)  // the molotov
@@ -777,7 +774,8 @@ void CEntity::PreRender()
                 CVector PointLeft, PointRight;
                 PointLeft = GetPosition() - TheCamera.GetMatrix().GetRight() * 0.07f;
                 PointRight = GetPosition() + TheCamera.GetMatrix().GetRight() * 0.07f;
-                if (((CPhysical *)this)->m_vecMoveSpeed.Magnitude2D() > 0.03f)
+                const CVector &speed = ((CPhysical *)this)->GetMoveSpeed();
+                if (CMaths::Sqrt(speed.x * speed.x + speed.y * speed.y) > 0.03f)
                 {
                     bool8 doStreak = true;
                     float waterLevel;
