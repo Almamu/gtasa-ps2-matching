@@ -63,7 +63,7 @@ RELOC_MASK = {"R_MIPS_26": 0xFC000000, "R_MIPS_HI16": 0xFFFF0000, "R_MIPS_LO16":
 AUTO_NAME = re.compile(r"(func|D|jtbl|vu)_[0-9A-F]+$")
 # section boundaries the startup code uses by these names, where the game's code has a variable of its own (crt0
 # clears .sbss from _fbss; CMemoryMgr::m_memUsed is .sbss's first variable): the variable's name is an alias there
-LINKER_NAMES = {"_fbss"}
+LINKER_NAMES = {"_fbss", "__exception_table_start__"}
 # what splat accepts as a symbol's name: Metrowerks mangles template arguments literally (CLinkList<...>)
 VALID_NAME = re.compile(r"[A-Za-z_$.][A-Za-z0-9_$.]*$")
 
