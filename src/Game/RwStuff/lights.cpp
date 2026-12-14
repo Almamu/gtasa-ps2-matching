@@ -338,15 +338,20 @@ void SetDirectionalColours(RwRGBAReal *pRgba)
     RpLightSetColor(pDirect, pRgba);
 }
 
+static inline void ScaleLightChannel(float &Output, float Input, float Mult)
+{
+    Output = CMaths::MultNorm(Input, Mult);
+}
+
 void SetLightColoursForPedsCarsAndObjects(float Mult)
 {
-    AmbientLightColour.red = CMaths::MultNorm(AmbientLightColourForFrame_PedsCarsAndObjects.red, Mult);
-    AmbientLightColour.green = CMaths::MultNorm(AmbientLightColourForFrame_PedsCarsAndObjects.green, Mult);
-    AmbientLightColour.blue = CMaths::MultNorm(AmbientLightColourForFrame_PedsCarsAndObjects.blue, Mult);
+    ScaleLightChannel(AmbientLightColour.red, AmbientLightColourForFrame_PedsCarsAndObjects.red, Mult);
+    ScaleLightChannel(AmbientLightColour.green, AmbientLightColourForFrame_PedsCarsAndObjects.green, Mult);
+    ScaleLightChannel(AmbientLightColour.blue, AmbientLightColourForFrame_PedsCarsAndObjects.blue, Mult);
 
-    DirectionalLightColour.red = CMaths::MultNorm(DirectionalLightColourForFrame.red, Mult);
-    DirectionalLightColour.green = CMaths::MultNorm(DirectionalLightColourForFrame.green, Mult);
-    DirectionalLightColour.blue = CMaths::MultNorm(DirectionalLightColourForFrame.blue, Mult);
+    ScaleLightChannel(DirectionalLightColour.red, DirectionalLightColourForFrame.red, Mult);
+    ScaleLightChannel(DirectionalLightColour.green, DirectionalLightColourForFrame.green, Mult);
+    ScaleLightChannel(DirectionalLightColour.blue, DirectionalLightColourForFrame.blue, Mult);
 
     AmbientLightColour.red = CTimeCycle::m_BrightnessAddedToAmbientRed + AmbientLightColour.red;
     AmbientLightColour.green = CTimeCycle::m_BrightnessAddedToAmbientGreen + AmbientLightColour.green;
