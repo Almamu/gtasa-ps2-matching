@@ -735,6 +735,12 @@ ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type
 // Both random road-car generation paths supply the damage severity flag.
 SetRandomDamage__11CAutomobileFb = 0x00148570; // type:func
 
+// Audio initializers in the main constructor table at 0x0065B6B0, 0x0065B6BC, 0x0065B6D8, and 0x0065B6E0.
+__sinit_AECutsceneTrackManager.cpp = 0x0065AD40; // type:func
+__sinit_AERadioTrackManager.cpp = 0x0065AE40; // type:func
+__sinit_AEAmbienceTrackManager.cpp = 0x0065B420; // type:func
+__sinit_AEWeatherAudioEntity.cpp = 0x0065B480; // type:func
+
 // The speech-slot array initializer passes these callbacks at 0x0065AE10.
 __dt__16CAEPedSpeechSlotFv = 0x005646E0; // type:func
 __ct__16CAEPedSpeechSlotFv = 0x00564730; // type:func

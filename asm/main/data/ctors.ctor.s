@@ -763,7 +763,7 @@ nonmatching D_0065B6B0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6B0
-    /* 55B830 0065B6B0 40AD6500 */ .word func_0065AD40
+    /* 55B830 0065B6B0 40AD6500 */ .word __sinit_AECutsceneTrackManager.cpp
 enddlabel D_0065B6B0
 
 nonmatching D_0065B6B4
@@ -784,7 +784,7 @@ nonmatching D_0065B6BC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6BC
-    /* 55B83C 0065B6BC 40AE6500 */ .word func_0065AE40
+    /* 55B83C 0065B6BC 40AE6500 */ .word __sinit_AERadioTrackManager.cpp
 enddlabel D_0065B6BC
 
 nonmatching D_0065B6C0
@@ -833,7 +833,7 @@ nonmatching D_0065B6D8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6D8
-    /* 55B858 0065B6D8 20B46500 */ .word func_0065B420
+    /* 55B858 0065B6D8 20B46500 */ .word __sinit_AEAmbienceTrackManager.cpp
 enddlabel D_0065B6D8
 
 nonmatching D_0065B6DC
@@ -847,7 +847,7 @@ nonmatching D_0065B6E0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6E0
-    /* 55B860 0065B6E0 80B46500 */ .word func_0065B480
+    /* 55B860 0065B6E0 80B46500 */ .word __sinit_AEWeatherAudioEntity.cpp
 enddlabel D_0065B6E0
 
 nonmatching D_0065B6E4

@@ -40,6 +40,7 @@ matched:
 - TrackRadioStation__20CAERadioTrackManagerFScUc
 - UpdateRadioVolumes__20CAERadioTrackManagerFv
 - __dt__5CRGBAFv
+- __sinit_AERadioTrackManager.cpp
 constants:
   DisplayRadioStationName__20CAERadioTrackManagerFv+0xe4: 0x006689A0
   DisplayRadioStationName__20CAERadioTrackManagerFv+0xfc: 0x006689A8
