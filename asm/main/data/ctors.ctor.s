@@ -728,7 +728,7 @@ nonmatching D_0065B69C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B69C
-    /* 55B81C 0065B69C A0AC6500 */ .word func_0065ACA0
+    /* 55B81C 0065B69C A0AC6500 */ .word __sinit_PostEffects.cpp
 enddlabel D_0065B69C
 
 nonmatching D_0065B6A0

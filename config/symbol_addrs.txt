@@ -383,6 +383,12 @@ RenderPostWorldFilter__Fv = 0x005138A0; // type:func (invented name)
 RestorePostEffectRenderState__Fv = 0x00515F40; // type:func (invented name)
 CCTV__12CPostEffectsFv = 0x00518950; // type:func
 Fog__12CPostEffectsFv = 0x00518BC0; // type:func
+
+// The main constructor-table entry at 0x0065B69C copies the two PostEffects defaults.
+__sinit_PostEffects.cpp = 0x0065ACA0; // type:func
+m_fNightVisionSwitchOnFXTime__12CPostEffects = 0x006685F4;
+m_RadiosityPixelsX__12CPostEffects = 0x0066865C;
+m_RadiosityPixelsY__12CPostEffects = 0x00668660;
 RenderSeaBedSegment__11CWaterLevelFiiffff = 0x00182280; // type:func
 RenderDetailedSeaBedSegment__11CWaterLevelFiiffff = 0x001824B0; // type:func
 RenderBoatWakes__11CWaterLevelFv = 0x001893C0; // type:func
