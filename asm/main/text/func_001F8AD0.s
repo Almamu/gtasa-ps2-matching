@@ -504,7 +504,7 @@ glabel Init__11CTheScriptsFv
     /* F93BC 001F923C AEFF6014 */  bnez       $v1, .L001F90F8
     /* F93C0 001F9240 44009426 */   addiu     $s4, $s4, 0x44
     /* F93C4 001F9244 7000143C */  lui        $s4, %hi(IntroRectangles__11CTheScripts)
-    /* F93C8 001F9248 300480A7 */  sh         $zero, %gp_rel(D_0066B620)($gp)
+    /* F93C8 001F9248 300480A7 */  sh         $zero, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* F93CC 001F924C 2D800000 */  daddu      $s0, $zero, $zero
     /* F93D0 001F9250 340480A3 */  sb         $zero, %gp_rel(D_0066B624)($gp)
     /* F93D4 001F9254 E0AE9426 */  addiu      $s4, $s4, %lo(IntroRectangles__11CTheScripts)

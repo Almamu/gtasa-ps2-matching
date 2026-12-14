@@ -168,7 +168,7 @@ float CFont::GetRenderedCharacterWidth(uint8 Character)
     return Size[RenderState.Style].NonProportionalWidth;
 }
 
-float CFont::GetCharacterSizeFromScript(uint8 Character)
+inline float CFont::GetCharacterSizeFromScript(uint8 Character)
 {
     if (Character == '?')
         Character = 0;
@@ -179,9 +179,9 @@ float CFont::GetCharacterSizeFromScript(uint8 Character)
     int8 edge;
     bool8 proportional;
 
-    proportional = CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].ScriptTextProportional;
-    scale = CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].ScriptTextXScale;
     edge = CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].ScriptTextEdge;
+    scale = CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].ScriptTextXScale;
+    proportional = CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].ScriptTextProportional;
     switch (CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].ScriptTextFontStyle)
     {
     case FO_FONT_STYLE_HEADING:
@@ -200,17 +200,15 @@ float CFont::GetCharacterSizeFromScript(uint8 Character)
 
     if (extrafont)
         Character = FindSubFontCharacter(Character, extrafont);
-    else
-        Character = RemapCharacterWithoutGraphic(Character);
 
     // the width in a local: summed straight from the table, the original's last block is scheduled otherwise
     if (proportional)
     {
         float fWidth = Size[new_font].x[Character];
-        return (fWidth + edge) * scale;
+        return (edge + fWidth) * scale;
     }
     float fWidth = Size[new_font].NonProportionalWidth;
-    return (fWidth + edge) * scale;
+    return (edge + fWidth) * scale;
 }
 
 // The PS2 only uses the sub-font remap in the inlined width lookup (0x002A7658).
@@ -915,29 +913,15 @@ void CFont::GetTextRect(CRect *pRect, float x, float y, char *pCharacters)
         FONT_TEXT_RECT_MARGIN;
 }
 
-float CFont::GetStringWidth(char *pInCharacters, bool8 bIncludeSpaces, bool8 bUsingWithScriptValues)
+float CFont::GetStringWidth(char *pCharacters, bool8 bIncludeSpaces, bool8 bUsingWithScriptValues)
 {
-    char *pCharacters = pInCharacters;
-
     float Width = 0.0f;
     bool8 FoundTilda = false;
     bool8 FoundWord = false;
-    char TempString[FONT_MAX_WIDTH_STRING];
-    Int32 NewCharLoop;
 
-    Int32 TotalLength = CMessages::GetGxtStringLength(pCharacters);
-
-    for (NewCharLoop = 0;
-         NewCharLoop < (TotalLength > FONT_MAX_WIDTH_STRING - 1 ? FONT_MAX_WIDTH_STRING - 1 : TotalLength);
-         NewCharLoop++)
-        TempString[NewCharLoop] = pCharacters[NewCharLoop];
-    TempString[NewCharLoop] = 0;
-
-    CMessages::InsertPlayerControlKeysInString(TempString);
-
-    pCharacters = TempString;
-
-    while ((*pCharacters != ' ' || bIncludeSpaces) && *pCharacters != '\0')
+    // TODO(#976): Confirm the original PS2 spelling of this guard. Retail tests the same byte twice at
+    // 0x002A7F80 and 0x002A7F88, as it does in ProcessCurrentString's imported loop.
+    while ((*pCharacters != ' ' || bIncludeSpaces) && *pCharacters != '\0' && *pCharacters)
     {
         if (*pCharacters == '~')
         {
@@ -945,6 +929,37 @@ float CFont::GetStringWidth(char *pInCharacters, bool8 bIncludeSpaces, bool8 bUs
                 return Width;
 
             pCharacters++;
+            uint8 token = *pCharacters;
+            if (token == 'q' || token == 'o' || token == 'x' || token == 'Q' || token == 'O' || token == 'X' ||
+                token == '<' || token == '>' || token == 't' || token == 'u' || token == 'd' || token == 'T' ||
+                token == 'U' || token == 'D')
+            {
+                if (!bUsingWithScriptValues)
+                    Width += 17.0f * Details.ScaleY;
+                else
+                    Width += 17.0f *
+                             CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].ScriptTextYScale;
+                FoundWord = true;
+            }
+            else if (token == 'm' || token == 'M' || token == 'j' || token == 'k' || token == 'J' || token == 'K' ||
+                     token == 'v' || token == 'V')
+            {
+                if (!bUsingWithScriptValues)
+                    Width += 34.0f * Details.ScaleY;
+                else
+                    Width += 34.0f *
+                             CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].ScriptTextYScale;
+                FoundWord = true;
+            }
+            else if (token == 'a' || token == 'A' || token == 'c' || token == 'C')
+            {
+                if (!bUsingWithScriptValues)
+                    Width += 22.0f * Details.ScaleY;
+                else
+                    Width += 22.0f *
+                             CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].ScriptTextYScale;
+                FoundWord = true;
+            }
             while (*pCharacters != '~')
                 pCharacters++;
             pCharacters++;

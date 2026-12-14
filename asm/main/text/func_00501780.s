@@ -1613,7 +1613,7 @@ glabel func_00501780
     /* 402FF4 00502E74 B803A527 */  addiu      $a1, $sp, 0x3B8
     /* 402FF8 00502E78 643B060C */  jal        Get__5CTextFPCc
     /* 402FFC 00502E7C 90F38424 */   addiu     $a0, $a0, %lo(TheText)
-    /* 403000 00502E80 30048797 */  lhu        $a3, %gp_rel(D_0066B620)($gp)
+    /* 403000 00502E80 30048797 */  lhu        $a3, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 403004 00502E84 7000013C */  lui        $at, %hi(ScriptParams)
     /* 403008 00502E88 B0E020C4 */  lwc1       $f0, %lo(ScriptParams)($at)
     /* 40300C 00502E8C 7000033C */  lui        $v1, %hi(D_006F958C)
@@ -1628,7 +1628,7 @@ glabel func_00501780
     /* 403030 00502EB0 80300600 */  sll        $a2, $a2, 2
     /* 403034 00502EB4 21186600 */  addu       $v1, $v1, $a2
     /* 403038 00502EB8 000060E4 */  swc1       $f0, 0x0($v1)
-    /* 40303C 00502EBC 30048697 */  lhu        $a2, %gp_rel(D_0066B620)($gp)
+    /* 40303C 00502EBC 30048697 */  lhu        $a2, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 403040 00502EC0 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
     /* 403044 00502EC4 00190600 */  sll        $v1, $a2, 4
     /* 403048 00502EC8 21186600 */  addu       $v1, $v1, $a2
@@ -1650,7 +1650,7 @@ glabel func_00501780
     /* 403088 00502F08 16ED140C */  jal        powf
     /* 40308C 00502F0C 0C04A2E7 */   swc1      $f2, 0x40C($sp)
     /* 403090 00502F10 02A50046 */  mul.s      $f20, $f20, $f0
-    /* 403094 00502F14 30048497 */  lhu        $a0, %gp_rel(D_0066B620)($gp)
+    /* 403094 00502F14 30048497 */  lhu        $a0, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 403098 00502F18 7000023C */  lui        $v0, %hi(IntroTextLines__11CTheScripts)
     /* 40309C 00502F1C B803A527 */  addiu      $a1, $sp, 0x3B8
     /* 4030A0 00502F20 60954224 */  addiu      $v0, $v0, %lo(IntroTextLines__11CTheScripts)
@@ -1663,7 +1663,7 @@ glabel func_00501780
     /* 4030BC 00502F3C 00001044 */  mfc1       $s0, $f0
     /* 4030C0 00502F40 A047150C */  jal        strncpy
     /* 4030C4 00502F44 34004424 */   addiu     $a0, $v0, 0x34
-    /* 4030C8 00502F48 30048697 */  lhu        $a2, %gp_rel(D_0066B620)($gp)
+    /* 4030C8 00502F48 30048697 */  lhu        $a2, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 4030CC 00502F4C 7000043C */  lui        $a0, %hi(D_006F959C)
     /* 4030D0 00502F50 7000033C */  lui        $v1, %hi(D_006F95A0)
     /* 4030D4 00502F54 9C958424 */  addiu      $a0, $a0, %lo(D_006F959C)
@@ -1674,16 +1674,16 @@ glabel func_00501780
     /* 4030E8 00502F68 80280500 */  sll        $a1, $a1, 2
     /* 4030EC 00502F6C 21208500 */  addu       $a0, $a0, $a1
     /* 4030F0 00502F70 000091AC */  sw         $s1, 0x0($a0)
-    /* 4030F4 00502F74 30048597 */  lhu        $a1, %gp_rel(D_0066B620)($gp)
+    /* 4030F4 00502F74 30048597 */  lhu        $a1, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 4030F8 00502F78 00210500 */  sll        $a0, $a1, 4
     /* 4030FC 00502F7C 21208500 */  addu       $a0, $a0, $a1
     /* 403100 00502F80 80200400 */  sll        $a0, $a0, 2
     /* 403104 00502F84 21186400 */  addu       $v1, $v1, $a0
     /* 403108 00502F88 000070AC */  sw         $s0, 0x0($v1)
-    /* 40310C 00502F8C 30048397 */  lhu        $v1, %gp_rel(D_0066B620)($gp)
+    /* 40310C 00502F8C 30048397 */  lhu        $v1, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 403110 00502F90 01006324 */  addiu      $v1, $v1, 0x1
     /* 403114 00502F94 50050010 */  b          .L005044D8
-    /* 403118 00502F98 300483A7 */   sh        $v1, %gp_rel(D_0066B620)($gp)
+    /* 403118 00502F98 300483A7 */   sh        $v1, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 40311C 00502F9C 00000000 */  nop
   jlabel .L00502FA0
     /* 403120 00502FA0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
@@ -2709,7 +2709,7 @@ glabel func_00501780
     /* 403FCC 00503E4C 7000033C */  lui        $v1, %hi(D_006F9582)
     /* 403FD0 00503E50 0604A693 */  lbu        $a2, 0x406($sp)
     /* 403FD4 00503E54 6095A524 */  addiu      $a1, $a1, %lo(IntroTextLines__11CTheScripts)
-    /* 403FD8 00503E58 30048797 */  lhu        $a3, %gp_rel(D_0066B620)($gp)
+    /* 403FD8 00503E58 30048797 */  lhu        $a3, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 403FDC 00503E5C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 403FE0 00503E60 0504A893 */  lbu        $t0, 0x405($sp)
     /* 403FE4 00503E64 82956324 */  addiu      $v1, $v1, %lo(D_006F9582)
@@ -2730,7 +2730,7 @@ glabel func_00501780
     /* 404020 00503EA0 1F00A4A0 */  sb         $a0, 0x1F($a1)
     /* 404024 00503EA4 0B04A493 */  lbu        $a0, 0x40B($sp)
     /* 404028 00503EA8 2000A4A0 */  sb         $a0, 0x20($a1)
-    /* 40402C 00503EAC 30048597 */  lhu        $a1, %gp_rel(D_0066B620)($gp)
+    /* 40402C 00503EAC 30048597 */  lhu        $a1, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 404030 00503EB0 B0E0268C */  lw         $a2, %lo(ScriptParams)($at)
     /* 404034 00503EB4 00210500 */  sll        $a0, $a1, 4
     /* 404038 00503EB8 21208500 */  addu       $a0, $a0, $a1

@@ -5,6 +5,7 @@ matched:
 - FindSubFontCharacter__5CFontFUcUc
 - GetNextSpace__5CFontFPc
 - GetNumberLines__5CFontFffPc
+- GetStringWidth__5CFontFPcUcUc
 - GetTextRect__5CFontFP5CRectffPc
 - GxtCharStrcat__FPcPc
 - GxtCharStrcpy__FPcPCc

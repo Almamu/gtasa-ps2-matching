@@ -267,7 +267,7 @@ glabel Process__11CTheScriptsFv
     /* FA308 001FA188 ABFF8014 */  bnez       $a0, .L001FA038
     /* FA30C 001FA18C 44005226 */   addiu     $s2, $s2, 0x44
     /* FA310 001FA190 7000053C */  lui        $a1, %hi(IntroRectangles__11CTheScripts)
-    /* FA314 001FA194 300480A7 */  sh         $zero, %gp_rel(D_0066B620)($gp)
+    /* FA314 001FA194 300480A7 */  sh         $zero, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* FA318 001FA198 2D200000 */  daddu      $a0, $zero, $zero
     /* FA31C 001FA19C E0AEA524 */  addiu      $a1, $a1, %lo(IntroRectangles__11CTheScripts)
   .L001FA1A0:
