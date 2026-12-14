@@ -65,3 +65,4 @@ sceMpegDispCenterOffY = 0x008947A0; // type:func
 onMovieVBlank = 0x00899C80; // type:func (invented name)
 onMovieImageComplete = 0x00899EA0; // type:func (invented name)
 sceMpegInit = 0x00894260; // type:func
+_showCount = 0x0089CE00;

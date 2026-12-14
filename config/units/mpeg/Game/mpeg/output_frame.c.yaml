@@ -3,3 +3,4 @@ compiler: ee-gcc2.9-991111
 matched:
 - _sceMpegFlush
 - _sceMpegOutputFrame
+- _showCount

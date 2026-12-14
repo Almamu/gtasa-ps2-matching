@@ -506,7 +506,7 @@ SECTIONS
         build/asm/mpeg/data/data/D_0089CD60.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CD80.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CDC0.rodata.s.o(.rodata);
-        build/asm/mpeg/data/data/D_0089CE00.rodata.s.o(.rodata);
+        build/asm/mpeg/data/data/_showCount.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CE40.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CEE0.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CF00.rodata.s.o(.rodata);

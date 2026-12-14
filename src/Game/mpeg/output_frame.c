@@ -1,5 +1,13 @@
 #include <libmpeg.h>
 
+/* Display duration in fields, indexed by picture flags at bits 5–8. */
+const unsigned int _showCount[16] = {
+    2, 0, 2, 0,
+    2, 3, 2, 3,
+    0, 0, 0, 0,
+    2, 4, 0, 6,
+};
+
 typedef struct MpegFrameOutputState {
     char decoder[4];
     int referenceCount;
