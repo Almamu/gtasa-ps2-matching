@@ -872,10 +872,10 @@ def main() -> None:
     write_names(names, game, args.fresh)
     if main_names:
         write_main_names(main_names)
-    write_aliases(aliases, names, game)
     storage_owners = {game.known[n]: owner for n, owner in claimed.items() if n in game.known}
     storage_owners.update(const_owner)
-    write_units(unit_matches, game, TARGET, storage_owners)
+    write_units(unit_matches, game, TARGET, storage_owners, aliases)
+    write_aliases(aliases, names, game)
     total = sum(len(v[1]) for v in unit_matches.values())
     print(f"{total} functions matched in {sum(1 for v in unit_matches.values() if v[1])} files; {len(names)} names; skipped: {dict(skipped)}")
 
@@ -1001,7 +1001,7 @@ def stable_keys(obj: Path, matched: list[str], constants: dict, shared: dict, co
 
 
 def initializers(game: "Game", obj: Path, constants: dict[str, int],
-                 shared: dict[str, int], target: str, blocked: frozenset[int] = frozenset()) -> set[str]:
+                 shared: dict[str, int], target: str, blocked: frozenset[int], aliases: dict[str, int]) -> set[str]:
     """Match named startup code and validate its constructor table entry."""
     named = {name for name in game.known if name.startswith("__sinit_")}
     if not named:
@@ -1026,7 +1026,27 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
     funcs, binding = functions(obj)
     data = mwobj.data_symbols(obj)
     relocations = mwobj.data_relocations(obj)
-    names = {**build.symbol_addresses(build.TARGETS["main"]), **game.known}
+    names = {**aliases, **build.symbol_addresses(build.TARGETS["main"]), **game.known}
+
+    def verified_folds(refs: dict[str, int]) -> dict[str, int] | None:
+        folds = {}
+        for symbol, address in refs.items():
+            if names.get(symbol) == address:
+                continue
+            existing = game.by_addr.get(address)
+            if (target != "main" or symbol in names or not existing or AUTO_NAME.fullmatch(existing) or
+                    symbol not in funcs or address not in game.starts):
+                return None
+            body, relocations_to_check = funcs[symbol]
+            body = trim(body)
+            if not game.matches(address, body) or not game.fits(address, body):
+                return None
+            found = game.references(address, body, relocations_to_check, binding, data, funcs,
+                                    data_relocs=relocations, name=symbol)
+            if found is None or found[1] or any(names.get(n) != a for n, a in found[0].items()):
+                return None
+            folds[symbol] = address
+        return folds
 
     def can_place_storage(symbol: str, address: int) -> bool:
         if symbol not in data:
@@ -1072,7 +1092,7 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
         if any(game.word(a) for a in range(addr + len(words) * 4, limit, 4)):
             continue
         refs = game.references(addr, words, relocs, binding, data, funcs, data_relocs=relocations, name=name)
-        if refs is None or any(names.get(n) != a for n, a in refs[0].items()):
+        if refs is None or (folds := verified_folds(refs[0])) is None:
             continue
         local = refs[1]
         borrowed = {n: a for n, a in local.items() if target != "main" and not SLOT[0] <= a < SLOT[1]}
@@ -1089,6 +1109,8 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
                 continue
             constants.update(pending)
         shared.update(borrowed)
+        aliases.update(folds)
+        names.update(folds)
         matched.add(name)
         if target != "main":
             matched.add(entry)
@@ -1162,7 +1184,8 @@ def overlay_pointer_data(game: "Game", obj: Path, functions: list[str], matched:
     return rejected
 
 
-def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: dict[int, str]) -> None:
+def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: dict[int, str],
+                aliases: dict[str, int]) -> None:
     """each processed file's unit (config/units/<target>/<file>.yaml): only those, so a run over some files leaves
     every other unit's file as it is"""
     changed = 0
@@ -1178,7 +1201,7 @@ def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: d
         kept = [s for s in unit.get("matched") or [] if s not in defined and not s.startswith(("__sinit_", ".p__sinit_")) and
                 s in game.known and not TEXT[0] <= game.known[s] < TEXT[1]]  # (variables have a data address)
         blocked = frozenset(a for a, owner in storage_owners.items() if owner != src) if target == "main" else frozenset()
-        startup = initializers(game, obj, constants, shared, target, blocked)
+        startup = initializers(game, obj, constants, shared, target, blocked, aliases)
         if target == "main":
             storage_owners.update({a: src for a in constants.values()})
         if startup and target == "main":
