@@ -28,6 +28,7 @@ matched:
 - TellGangMembersTo__9CGangWarsFi
 - TellStreamingWhichGangsAreNeeded__9CGangWarsFPi
 - UpdateTerritoryUnderControlPercentage__9CGangWarsFv
+- __sinit_gangwars.cpp
 constants:
   '@LOCAL@PickStreamedInPedForThisGang__9CGangWarsFiPi@ModelToTry': 0x0066C8FC
   CheerVictory__9CGangWarsFv+0x4c: 0x006687C0

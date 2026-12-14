@@ -40,6 +40,7 @@ matched:
 - SetupLighting__8CVehicleFv
 - SetupVehiclePedLights__9CRendererFP9CPhysical
 - ShouldModelBeStreamed__9CRendererFP7CEntityRC7CVectorf
+- __sinit_Renderer.cpp
 constants:
   RequestObjectsInDirection__9CRendererFRC7CVectorfi+0x4: 0x005FAD60
   RequestObjectsInDirection__9CRendererFRC7CVectorfi+0xc: 0x005FAD70

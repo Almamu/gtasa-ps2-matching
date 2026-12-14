@@ -21,6 +21,7 @@ matched:
 - RenderScene__Fv
 - ResetIop__Fv
 - RunGame__Fv
+- __sinit_Main.cpp
 - drawMenu__Fv
 - main
 constants:

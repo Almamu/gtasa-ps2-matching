@@ -40,6 +40,7 @@ matched:
 - TestForPickupsInBubble__8CPickupsF7CVectorf
 - UpdateMoneyPerDay__8CPickupsFiUs
 - Update__8CPickupsFv
+- __sinit_pickups.cpp
 constants:
   FindStringForTextIndex__7CPickupFi+0x24: 0x00667458
   FindStringForTextIndex__7CPickupFi+0x2c: 0x00667460

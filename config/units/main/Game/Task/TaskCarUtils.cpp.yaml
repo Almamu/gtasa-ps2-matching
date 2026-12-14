@@ -34,6 +34,7 @@ matched:
 - SetPedInCarDirect__13CCarEnterExitFP4CPedP8CVehicleib
 - __ct__28CTaskUtilityLineUpPedWithCarFRC7CVectoriii
 - __dt__28CTaskUtilityLineUpPedWithCarFv
+- __sinit_TaskCarUtils.cpp
 constants:
   GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi+0x1ac: 0x00663690
   GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi+0x3d0: 0x006636B0

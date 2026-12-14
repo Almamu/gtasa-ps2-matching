@@ -58,6 +58,7 @@ matched:
 - TestSafeForRealObject__11CPopulationFP12CDummyObject
 - UpdatePedCount__11CPopulationFP4CPedUc
 - Update__11CPopulationFb
+- __sinit_Population.cpp
 constants:
   ChooseCivilianOccupation__11CPopulationFbbiiibbbPc+0x1b0: 0x0064BF80
   ChooseCivilianOccupation__11CPopulationFbbiiibbbPc+0x218: 0x0064BF30
