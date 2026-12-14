@@ -2,16 +2,28 @@ src: src/Game/Animation/MemoryHeap.cpp
 matched:
 - Free__11CMemoryHeapFPv
 - Init__11CMemoryHeapFPvUib
+- Malloc__11CMemoryHeapFUi
 - RegisterFree__11CMemoryHeapFP17HeapFreeBlockDesc
 - RegisterMalloc__11CMemoryHeapFP13HeapBlockDesc
 - SetDebugInfo__11CMemoryHeapFPvUi
 - WhereShouldMemoryMove__11CMemoryHeapFPv
 - __ct__11CMemoryHeapFv
 constants:
+  '@STRING@FillInBlockData__11CMemoryHeapFP13HeapBlockDescP13HeapBlockDescUi': 0x0064B790
+  '@STRING@FillInBlockData__11CMemoryHeapFP13HeapBlockDescP13HeapBlockDescUi@0': 0x0064B778
+  '@STRING@FillInBlockData__11CMemoryHeapFP13HeapBlockDescP13HeapBlockDescUi@1': 0x0064B760
+  '@STRING@FillInBlockData__11CMemoryHeapFP13HeapBlockDescP13HeapBlockDescUi@2': 0x0064B750
   Free__11CMemoryHeapFPv+0x20: 0x005F73A0
   Free__11CMemoryHeapFPv+0x24: 0x005F73C0
   Free__11CMemoryHeapFPv+0x28: 0x005F73D0
   Init__11CMemoryHeapFPvUib+0x30: 0x005F72C0
   Init__11CMemoryHeapFPvUib+0x34: 0x005F72D8
+  Malloc__11CMemoryHeapFUi+0x100: 0x005F72F0
+  Malloc__11CMemoryHeapFUi+0x104: 0x005F7308
+  Malloc__11CMemoryHeapFUi+0x140: 0x005F7320
+  Malloc__11CMemoryHeapFUi+0x144: 0x005F7340
+  Malloc__11CMemoryHeapFUi+0x148: 0x005F7350
+  Malloc__11CMemoryHeapFUi+0x178: 0x005F7370
+  Malloc__11CMemoryHeapFUi+0x17c: 0x005F7388
   WhereShouldMemoryMove__11CMemoryHeapFPv+0x28: 0x005F74E0
   WhereShouldMemoryMove__11CMemoryHeapFPv+0x2c: 0x005F74F8
