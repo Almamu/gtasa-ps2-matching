@@ -310,7 +310,7 @@ glabel TextureDefaultMipmapRead
     /* 2454B8 00345338 22110D0C */  jal        func_00344488
     /* 2454BC 0034533C 08000824 */   addiu     $t0, $zero, 0x8
   .L00345340:
-    /* 2454C0 00345340 9A060D0C */  jal        func_00341A68
+    /* 2454C0 00345340 9A060D0C */  jal        RwImageGammaCorrect
     /* 2454C4 00345344 0000A48F */   lw        $a0, 0x0($sp)
     /* 2454C8 00345348 26000010 */  b          .L003453E4
     /* 2454CC 0034534C 2D900000 */   daddu     $s2, $zero, $zero
@@ -326,32 +326,32 @@ glabel TextureDefaultMipmapRead
     /* 2454F0 00345370 02006228 */   slti      $v0, $v1, 0x2
     /* 2454F4 00345374 04004010 */  beqz       $v0, .L00345388
     /* 2454F8 00345378 0000A48F */   lw        $a0, 0x0($sp)
-    /* 2454FC 0034537C 9A060D0C */  jal        func_00341A68
+    /* 2454FC 0034537C 9A060D0C */  jal        RwImageGammaCorrect
     /* 245500 00345380 FFFF9226 */   addiu     $s2, $s4, -0x1
     /* 245504 00345384 0400B037 */  ori        $s0, $sp, 0x4
   .L00345388:
     /* 245508 00345388 0000048E */  lw         $a0, 0x0($s0)
     /* 24550C 0034538C FFFF5226 */  addiu      $s2, $s2, -0x1
-    /* 245510 00345390 9A060D0C */  jal        func_00341A68
+    /* 245510 00345390 9A060D0C */  jal        RwImageGammaCorrect
     /* 245514 00345394 04001026 */   addiu     $s0, $s0, 0x4
   .L00345398:
     /* 245518 00345398 0000048E */  lw         $a0, 0x0($s0)
     /* 24551C 0034539C FFFF5226 */  addiu      $s2, $s2, -0x1
-    /* 245520 003453A0 9A060D0C */  jal        func_00341A68
+    /* 245520 003453A0 9A060D0C */  jal        RwImageGammaCorrect
     /* 245524 003453A4 04001026 */   addiu     $s0, $s0, 0x4
     /* 245528 003453A8 0E004052 */  beql       $s2, $zero, .L003453E4
     /* 24552C 003453AC 2D900000 */   daddu     $s2, $zero, $zero
   .L003453B0:
     /* 245530 003453B0 0000048E */  lw         $a0, 0x0($s0)
   .L003453B4:
-    /* 245534 003453B4 9A060D0C */  jal        func_00341A68
+    /* 245534 003453B4 9A060D0C */  jal        RwImageGammaCorrect
     /* 245538 003453B8 FCFF5226 */   addiu     $s2, $s2, -0x4
-    /* 24553C 003453BC 9A060D0C */  jal        func_00341A68
+    /* 24553C 003453BC 9A060D0C */  jal        RwImageGammaCorrect
     /* 245540 003453C0 0400048E */   lw        $a0, 0x4($s0)
-    /* 245544 003453C4 9A060D0C */  jal        func_00341A68
+    /* 245544 003453C4 9A060D0C */  jal        RwImageGammaCorrect
     /* 245548 003453C8 0800048E */   lw        $a0, 0x8($s0)
     /* 24554C 003453CC 0C00048E */  lw         $a0, 0xC($s0)
-    /* 245550 003453D0 9A060D0C */  jal        func_00341A68
+    /* 245550 003453D0 9A060D0C */  jal        RwImageGammaCorrect
     /* 245554 003453D4 10001026 */   addiu     $s0, $s0, 0x10
     /* 245558 003453D8 F6FF4056 */  bnel       $s2, $zero, .L003453B4
     /* 24555C 003453DC 0000048E */   lw        $a0, 0x0($s0)
@@ -432,7 +432,7 @@ glabel TextureDefaultMipmapRead
     /* 245664 003454E4 10000010 */  b          .L00345528
     /* 245668 003454E8 00000000 */   nop
   .L003454EC:
-    /* 24566C 003454EC 9A060D0C */  jal        func_00341A68
+    /* 24566C 003454EC 9A060D0C */  jal        RwImageGammaCorrect
     /* 245670 003454F0 0000A48F */   lw        $a0, 0x0($sp)
     /* 245674 003454F4 0000A58F */  lw         $a1, 0x0($sp)
     /* 245678 003454F8 B60A0D0C */  jal        RwRasterSetFromImage

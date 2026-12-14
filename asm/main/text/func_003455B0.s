@@ -212,7 +212,7 @@ glabel func_003455B0
     /* 2459F0 00345870 B3000010 */  b          .L00345B40
     /* 2459F4 00345874 2D100000 */   daddu     $v0, $zero, $zero
   .L00345878:
-    /* 2459F8 00345878 9A060D0C */  jal        func_00341A68
+    /* 2459F8 00345878 9A060D0C */  jal        RwImageGammaCorrect
     /* 2459FC 0034587C 0000A48F */   lw        $a0, 0x0($sp)
     /* 245A00 00345880 26000010 */  b          .L0034591C
     /* 245A04 00345884 2D980000 */   daddu     $s3, $zero, $zero
@@ -228,32 +228,32 @@ glabel func_003455B0
     /* 245A28 003458A8 02006228 */   slti      $v0, $v1, 0x2
     /* 245A2C 003458AC 04004010 */  beqz       $v0, .L003458C0
     /* 245A30 003458B0 0000A48F */   lw        $a0, 0x0($sp)
-    /* 245A34 003458B4 9A060D0C */  jal        func_00341A68
+    /* 245A34 003458B4 9A060D0C */  jal        RwImageGammaCorrect
     /* 245A38 003458B8 FFFFB326 */   addiu     $s3, $s5, -0x1
     /* 245A3C 003458BC 0400B037 */  ori        $s0, $sp, 0x4
   .L003458C0:
     /* 245A40 003458C0 0000048E */  lw         $a0, 0x0($s0)
     /* 245A44 003458C4 FFFF7326 */  addiu      $s3, $s3, -0x1
-    /* 245A48 003458C8 9A060D0C */  jal        func_00341A68
+    /* 245A48 003458C8 9A060D0C */  jal        RwImageGammaCorrect
     /* 245A4C 003458CC 04001026 */   addiu     $s0, $s0, 0x4
   .L003458D0:
     /* 245A50 003458D0 0000048E */  lw         $a0, 0x0($s0)
     /* 245A54 003458D4 FFFF7326 */  addiu      $s3, $s3, -0x1
-    /* 245A58 003458D8 9A060D0C */  jal        func_00341A68
+    /* 245A58 003458D8 9A060D0C */  jal        RwImageGammaCorrect
     /* 245A5C 003458DC 04001026 */   addiu     $s0, $s0, 0x4
     /* 245A60 003458E0 0E006052 */  beql       $s3, $zero, .L0034591C
     /* 245A64 003458E4 2D980000 */   daddu     $s3, $zero, $zero
   .L003458E8:
     /* 245A68 003458E8 0000048E */  lw         $a0, 0x0($s0)
   .L003458EC:
-    /* 245A6C 003458EC 9A060D0C */  jal        func_00341A68
+    /* 245A6C 003458EC 9A060D0C */  jal        RwImageGammaCorrect
     /* 245A70 003458F0 FCFF7326 */   addiu     $s3, $s3, -0x4
-    /* 245A74 003458F4 9A060D0C */  jal        func_00341A68
+    /* 245A74 003458F4 9A060D0C */  jal        RwImageGammaCorrect
     /* 245A78 003458F8 0400048E */   lw        $a0, 0x4($s0)
-    /* 245A7C 003458FC 9A060D0C */  jal        func_00341A68
+    /* 245A7C 003458FC 9A060D0C */  jal        RwImageGammaCorrect
     /* 245A80 00345900 0800048E */   lw        $a0, 0x8($s0)
     /* 245A84 00345904 0C00048E */  lw         $a0, 0xC($s0)
-    /* 245A88 00345908 9A060D0C */  jal        func_00341A68
+    /* 245A88 00345908 9A060D0C */  jal        RwImageGammaCorrect
     /* 245A8C 0034590C 10001026 */   addiu     $s0, $s0, 0x10
     /* 245A90 00345910 F6FF6056 */  bnel       $s3, $zero, .L003458EC
     /* 245A94 00345914 0000048E */   lw        $a0, 0x0($s0)

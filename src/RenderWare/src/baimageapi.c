@@ -4,7 +4,15 @@
 #include <math.h>
 #include <string.h>
 
+/* The unit is built with -finline-functions (as RenderWare's release build was): gcc 2.95 then expands any small
+   function defined earlier in the file into its callers, and outputs the inlinable ones at the end of the object, which
+   is why RwImageCreate and the other small API functions sit after RwImageGammaCorrect in the executable. So the order
+   of definitions here is the original's where it matters: RwImageCreate, RwImageAllocatePixels, RwImageDestroy and
+   RwImageFreePixels come before RwImageApplyMask and RwImageStreamRead (which expand them), while RwImageSetGamma
+   comes after _rwImageOpen and RwImageCopy after RwImageApplyMask (which call them) */
 extern RwBool ImageConvertDepth(RwImage *destImage, const RwImage *sourceImage);
+extern RwImage *RwImageCopy(RwImage *destImage, const RwImage *sourceImage);
+extern RwBool RwImageSetGamma(RwReal gammaValue);
 
 enum
 {
@@ -270,81 +278,6 @@ const RwImage *RwImageStreamWrite(const RwImage *image, RwStream *stream)
     return image;
 }
 
-RwBool RwImageSetGamma(RwReal gammaValue)
-{
-    RwReal inverseGamma = 1.0f / gammaValue;
-    RwInt32 i;
-
-    RWIMAGEGLOBAL(gammaVal) = gammaValue;
-    RWIMAGEGLOBAL(gammaTable)[0] = 0;
-    RWIMAGEGLOBAL(invGammaTable)[0] = 0;
-
-    for (i = 1; i < rwIMAGEGAMMATABLESIZE; i++)
-    {
-        RwReal channel = (RwReal)i * (1.0f / 255.0f);
-        RwReal corrected;
-        RwInt32 quantized;
-
-        corrected = powf(channel, inverseGamma) * 255.0f;
-        quantized = (RwInt32)(corrected + 0.5f);
-        RWIMAGEGLOBAL(gammaTable)[i] = (RwUInt8)quantized;
-
-        corrected = powf(channel, gammaValue) * 255.0f;
-        quantized = (RwInt32)(corrected + 0.5f);
-        RWIMAGEGLOBAL(invGammaTable)[i] = (RwUInt8)quantized;
-    }
-
-    return TRUE;
-}
-
-static inline RwBool ImageStraightCopy(RwImage *ipDestin, const RwImage *ipSource)
-{
-    RwInt32 i;
-    RwInt32 nSpanLength;
-    const RwUInt8 *cpSrc;
-    RwUInt8 *cpDst;
-
-    if (ipDestin->palette && ipSource->palette && (ipSource->depth <= 8))
-    {
-        memcpy(ipDestin->palette, ipSource->palette, (1 << ipSource->depth) * sizeof(RwRGBA));
-    }
-
-    nSpanLength = ((ipDestin->depth + 7) >> 3) * ipDestin->width;
-    cpSrc = ipSource->cpPixels;
-    cpDst = ipDestin->cpPixels;
-    for (i = 0; i < ipDestin->height; i++)
-    {
-        memcpy(cpDst, cpSrc, nSpanLength);
-        cpDst += ipDestin->stride;
-        cpSrc += ipSource->stride;
-    }
-
-    return TRUE;
-}
-
-RwImage *RwImageCopy(RwImage *destImage, const RwImage *sourceImage)
-{
-    if (destImage->depth == sourceImage->depth)
-    {
-        if (!ImageStraightCopy(destImage, sourceImage))
-        {
-            destImage = NULL;
-        }
-    }
-    else
-    {
-        if (!ImageConvertDepth(destImage, sourceImage))
-        {
-            destImage = NULL;
-        }
-    }
-
-    destImage->flags &= ~rwIMAGEGAMMACORRECTED;
-    destImage->flags |= sourceImage->flags & rwIMAGEGAMMACORRECTED;
-
-    return destImage;
-}
-
 /* The retail image module uses the image block size for its format free list. */
 void *_rwImageOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -405,6 +338,34 @@ void *_rwImageOpen(void *instance, RwInt32 offset, RwInt32 size)
 
     return instance;
 }
+
+RwBool RwImageSetGamma(RwReal gammaValue)
+{
+    RwReal inverseGamma = 1.0f / gammaValue;
+    RwInt32 i;
+
+    RWIMAGEGLOBAL(gammaVal) = gammaValue;
+    RWIMAGEGLOBAL(gammaTable)[0] = 0;
+    RWIMAGEGLOBAL(invGammaTable)[0] = 0;
+
+    for (i = 1; i < rwIMAGEGAMMATABLESIZE; i++)
+    {
+        RwReal channel = (RwReal)i * (1.0f / 255.0f);
+        RwReal corrected;
+        RwInt32 quantized;
+
+        corrected = powf(channel, inverseGamma) * 255.0f;
+        quantized = (RwInt32)(corrected + 0.5f);
+        RWIMAGEGLOBAL(gammaTable)[i] = (RwUInt8)quantized;
+
+        corrected = powf(channel, gammaValue) * 255.0f;
+        quantized = (RwInt32)(corrected + 0.5f);
+        RWIMAGEGLOBAL(invGammaTable)[i] = (RwUInt8)quantized;
+    }
+
+    return TRUE;
+}
+
 void *_rwImageClose(void *instance, RwInt32 offset, RwInt32 size)
 {
     if (RWIMAGEGLOBAL(scratchMem))
@@ -467,7 +428,11 @@ static RwChar *ImageDetermineExtender(RwChar *pathname, void *data);
 enum
 {
     rwID_COREPLUGIN = 1,
-    E_RW_NOMEM = 0x80000013
+    E_RW_INVIMAGEDEPTH = 0x80000008,
+    E_RW_INVIMAGEFORMAT = 0x80000009,
+    E_RW_INVIMAGEMASK = 0x8000000A,
+    E_RW_NOMEM = 0x80000013,
+    E_RW_NULLP = 0x80000016
 };
 
 #define SetImageError(args) \
@@ -844,4 +809,473 @@ static RwChar *ImageDetermineExtender(RwChar *pathname, void *data)
     }
 
     return pathname;
+}
+
+/* ImageCopy's switch: the source's depth in the high byte, the destination's in the low one */
+#define IMAGECOPYDEPTHS(_srcDepth, _dstDepth) (((_srcDepth) << 8) | (_dstDepth))  /* real name unknown */
+
+void _rwImageGammaUnCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls)
+{
+    RwUInt8 *gammaTab = RWIMAGEGLOBAL(invGammaTable);
+
+    while (numEls--)
+    {
+        rgbaOut->red = gammaTab[rgbaIn->red];
+        rgbaOut->green = gammaTab[rgbaIn->green];
+        rgbaOut->blue = gammaTab[rgbaIn->blue];
+        rgbaOut->alpha = rgbaIn->alpha;
+
+        /* rgbaOut first: the original adds 4 to it before rgbaIn */
+        rgbaOut++;
+        rgbaIn++;
+    }
+}
+
+void _rwImageGammaCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls)
+{
+    RwUInt8 *gammaTab = RWIMAGEGLOBAL(gammaTable);
+
+    while (numEls--)
+    {
+        rgbaOut->red = gammaTab[rgbaIn->red];
+        rgbaOut->green = gammaTab[rgbaIn->green];
+        rgbaOut->blue = gammaTab[rgbaIn->blue];
+        rgbaOut->alpha = rgbaIn->alpha;
+
+        /* rgbaOut first: the original adds 4 to it before rgbaIn */
+        rgbaOut++;
+        rgbaIn++;
+    }
+}
+
+RwImage *RwImageMakeMask(RwImage *image)
+{
+    RwInt32 i;
+
+    switch (image->depth)
+    {
+    case 4:
+    case 8:
+    {
+        RwInt32 palSize = 1 << image->depth;
+        RwRGBA *rpPal = image->palette;
+
+        for (i = 0; i < palSize; i++)
+        {
+            RwInt32 nOpacity;
+
+            nOpacity = rpPal[i].red;
+            if (rpPal[i].green > nOpacity)
+            {
+                nOpacity = rpPal[i].green;
+            }
+            if (rpPal[i].blue > nOpacity)
+            {
+                nOpacity = rpPal[i].blue;
+            }
+
+            rpPal[i].alpha = (RwUInt8)nOpacity;
+        }
+
+        break;
+    }
+    case 32:
+    {
+        RwUInt8 *cpSpan = image->cpPixels;
+        RwInt32 j;
+
+        for (i = 0; i < image->height; i++)
+        {
+            for (j = 0; j < image->width; j++)
+            {
+                RwRGBA *rpCur = &((RwRGBA *)cpSpan)[j];
+
+                {
+                    RwInt32 nOpacity;
+
+                    nOpacity = rpCur->red;
+                    if (rpCur->green > nOpacity)
+                    {
+                        nOpacity = rpCur->green;
+                    }
+                    if (rpCur->blue > nOpacity)
+                    {
+                        nOpacity = rpCur->blue;
+                    }
+
+                    rpCur->alpha = (RwUInt8)nOpacity;
+                }
+            }
+
+            cpSpan += image->stride;
+        }
+
+        break;
+    }
+    }
+
+    return image;
+}
+
+RwImage *RwImageApplyMask(RwImage *image, const RwImage *mask)
+{
+    if ((image->width != mask->width) || (image->height != mask->height))
+    {
+        SetImageError((E_RW_INVIMAGEMASK));
+        return NULL;
+    }
+
+    switch (image->depth)
+    {
+    case 4:
+    case 8:
+    {
+        RwImage *tempImage;
+
+        tempImage = RwImageCreate(image->width, image->height, image->depth);
+        if (!tempImage)
+        {
+            return NULL;
+        }
+
+        if (!RwImageAllocatePixels(tempImage))
+        {
+            RwImageDestroy(tempImage);
+            return NULL;
+        }
+
+        RwImageCopy(tempImage, image);
+
+        if (image->flags & rwIMAGEALLOCATED)
+        {
+            RwImageFreePixels(image);
+        }
+
+        image->depth = 32;
+        RwImageAllocatePixels(image);
+
+        RwImageCopy(image, tempImage);
+
+        RwImageFreePixels(tempImage);
+        RwImageDestroy(tempImage);
+    }
+    case 32:
+    {
+        RwInt32 i, j;
+        const RwUInt8 *cpSrc = mask->cpPixels;
+        const RwRGBA *rpPal = mask->palette;
+        RwUInt8 *cpDst = image->cpPixels;
+
+        for (i = 0; i < image->height; i++)
+        {
+            RwRGBA *dstRGB = (RwRGBA *)cpDst;
+
+            switch (mask->depth)
+            {
+            case 4:
+            case 8:
+            {
+                const RwUInt8 *srcInd = cpSrc;
+
+                for (j = 0; j < image->width; j++)
+                {
+                    dstRGB->alpha = rpPal[*srcInd].alpha;
+                    srcInd++;
+                    dstRGB++;
+                }
+
+                break;
+            }
+            case 32:
+            {
+                const RwRGBA *srcRGB = (const RwRGBA *)cpSrc;
+
+                for (j = 0; j < image->width; j++)
+                {
+                    dstRGB->alpha = srcRGB->alpha;
+                    srcRGB++;
+                    dstRGB++;
+                }
+
+                break;
+            }
+            }
+
+            cpDst += image->stride;
+            cpSrc += mask->stride;
+        }
+
+        break;
+    }
+    default:
+    {
+        SetImageError((E_RW_INVIMAGEFORMAT));
+        return NULL;
+    }
+    }
+
+    return image;
+}
+
+/* TODO(#885): near miss. gcc merges the two "destroy both images" blocks the other way round: the original keeps the
+   RwImageMakeMask one and branches back to it after RwImageApplyMask (0x341280), here the first jumps to the second;
+   and the mask's read failure shares the last RwFreeListFree call's tail here, not in the original */
+RwImage *RwImageReadMaskedImage(const RwChar *imageName, const RwChar *maskName)
+{
+    RwImage *image;
+
+    image = RwImageRead(imageName);
+    if (!image)
+    {
+        return NULL;
+    }
+
+    if (maskName && maskName[0])
+    {
+        RwImage *mask;
+
+        mask = RwImageRead(maskName);
+        if (!mask)
+        {
+            RwImageDestroy(image);
+            return NULL;
+        }
+
+        if (!RwImageMakeMask(mask))
+        {
+            RwImageDestroy(image);
+            RwImageDestroy(mask);
+            return NULL;
+        }
+
+        if (!RwImageApplyMask(image, mask))
+        {
+            RwImageDestroy(image);
+            RwImageDestroy(mask);
+            return NULL;
+        }
+
+        RwImageDestroy(mask);
+    }
+
+    return image;
+}
+
+/* TODO(#885): near miss (231 of 234 words). The switch's last test, for IMAGECOPYDEPTHS(32, 32), is "branch to the
+   default if not equal, then set the result" in the original (0x341440 + 0xcc), "branch to the same-depth case if
+   equal, else to the default" here; giving 32 to 32 its own first case body fixes it but then sends 4 to 4, 8 to 8
+   and the empty loops there too */
+RwBool ImageConvertDepth(RwImage *ipDestin, const RwImage *ipSource)
+{
+    RwBool result = FALSE;
+    RwInt32 i, j;
+    RwInt32 width;
+    RwInt32 height;
+    RwUInt32 switchKey;
+    RwUInt8 *cpDst;
+    const RwRGBA *rpSrcPalette;
+    const RwUInt8 *cpSrc;
+
+    width = ipDestin->width;
+    height = ipDestin->height;
+
+    rpSrcPalette = ipSource->palette;
+
+    cpSrc = ipSource->cpPixels;
+    cpDst = ipDestin->cpPixels;
+
+    /* The source's depth in the high byte, the destination's in the low one: 0x408 copies 4-bit indices into an 8-bit
+       image (both keep one index per byte), 0x420 and 0x820 expand palettised pixels to 32-bit colours */
+    switchKey = IMAGECOPYDEPTHS(ipSource->depth, ipDestin->depth);
+
+    switch (switchKey)
+    {
+    case IMAGECOPYDEPTHS(4, 8):
+        for (i = 0; i < height; i++)
+        {
+            memcpy(cpDst, cpSrc, width);
+            cpSrc += ipSource->stride;
+            cpDst += ipDestin->stride;
+        }
+        result = TRUE;
+        break;
+    case IMAGECOPYDEPTHS(4, 32):
+    case IMAGECOPYDEPTHS(8, 32):
+        for (i = 0; i < height; i++)
+        {
+            RwRGBA *rpDst = (RwRGBA *)cpDst;
+
+            for (j = 0; j < width; j++)
+            {
+                rpDst[j] = rpSrcPalette[cpSrc[j]];
+            }
+
+            cpSrc += ipSource->stride;
+            cpDst += ipDestin->stride;
+        }
+        result = TRUE;
+        break;
+    case IMAGECOPYDEPTHS(4, 4):
+    case IMAGECOPYDEPTHS(8, 8):
+    case IMAGECOPYDEPTHS(32, 32):
+        result = TRUE;
+        break;
+    case IMAGECOPYDEPTHS(32, 4):
+    case IMAGECOPYDEPTHS(32, 8):
+    default:
+        SetImageError((E_RW_INVIMAGEFORMAT));
+        break;
+    }
+
+    return result;
+}
+
+RwImage *RwImageStreamRead(RwStream *stream)
+{
+    /* NULL from the start: the expanded RwImageCreate's failure then leaves it as it is (0x3417E8 clears it first) */
+    RwImage *image = NULL;
+    _rwImage imageDesc;
+    RwUInt32 size;
+    RwUInt32 version;
+    RwInt32 newStride;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+    {
+        return NULL;
+    }
+
+    RwStreamRead(stream, &imageDesc, sizeof(imageDesc));
+
+    /* original bug: neither the image nor its pixels are checked before use */
+    image = RwImageCreate(imageDesc.width, imageDesc.height, imageDesc.depth);
+    RwImageAllocatePixels(image);
+
+    newStride = image->stride;
+    if (newStride == imageDesc.stride)
+    {
+        RwStreamRead(stream, image->cpPixels, image->height * newStride);
+    }
+    else
+    {
+        RwInt32 y;
+
+        for (y = 0; y < imageDesc.height; y++)
+        {
+            if (newStride > imageDesc.stride)
+            {
+                RwStreamRead(stream, image->cpPixels + (y * newStride), imageDesc.stride);
+            }
+            else
+            {
+                RwStreamRead(stream, image->cpPixels + (y * newStride), newStride);
+                RwStreamSkip(stream, imageDesc.stride - newStride);
+            }
+        }
+    }
+
+    if (image->depth <= 8)
+    {
+        RwStreamRead(stream, image->palette, (1 << image->depth) * sizeof(RwRGBA));
+    }
+
+    return image;
+}
+
+RwImage *RwImageGammaCorrect(RwImage *image)
+{
+    switch (image->depth)
+    {
+    case 4:
+    case 8:
+    {
+        RwRGBA *pal = image->palette;
+        RwUInt32 palSize = 1 << image->depth;
+
+        if (!pal)
+        {
+            SetImageError((E_RW_NULLP));
+            return NULL;
+        }
+
+        _rwImageGammaCorrectArrayOfRGBA(pal, pal, palSize);
+        break;
+    }
+    case 32:
+    {
+        RwUInt8 *curLine = image->cpPixels;
+        RwInt32 width = image->width;
+        RwInt32 height = image->height;
+        RwInt32 y;
+
+        if (!curLine)
+        {
+            SetImageError((E_RW_NULLP));
+            return NULL;
+        }
+
+        for (y = 0; y < height; y++)
+        {
+            _rwImageGammaCorrectArrayOfRGBA((RwRGBA *)curLine, (RwRGBA *)curLine, width);
+            curLine += image->stride;
+        }
+        break;
+    }
+    default:
+    {
+        SetImageError((E_RW_INVIMAGEDEPTH));
+        return NULL;
+    }
+    }
+
+    image->flags |= rwIMAGEGAMMACORRECTED;
+
+    return image;
+}
+
+static inline RwBool ImageStraightCopy(RwImage *ipDestin, const RwImage *ipSource)
+{
+    RwInt32 i;
+    RwInt32 nSpanLength;
+    const RwUInt8 *cpSrc;
+    RwUInt8 *cpDst;
+
+    if (ipDestin->palette && ipSource->palette && (ipSource->depth <= 8))
+    {
+        memcpy(ipDestin->palette, ipSource->palette, (1 << ipSource->depth) * sizeof(RwRGBA));
+    }
+
+    nSpanLength = ((ipDestin->depth + 7) >> 3) * ipDestin->width;
+    cpSrc = ipSource->cpPixels;
+    cpDst = ipDestin->cpPixels;
+    for (i = 0; i < ipDestin->height; i++)
+    {
+        memcpy(cpDst, cpSrc, nSpanLength);
+        cpDst += ipDestin->stride;
+        cpSrc += ipSource->stride;
+    }
+
+    return TRUE;
+}
+
+RwImage *RwImageCopy(RwImage *destImage, const RwImage *sourceImage)
+{
+    if (destImage->depth == sourceImage->depth)
+    {
+        if (!ImageStraightCopy(destImage, sourceImage))
+        {
+            destImage = NULL;
+        }
+    }
+    else
+    {
+        if (!ImageConvertDepth(destImage, sourceImage))
+        {
+            destImage = NULL;
+        }
+    }
+
+    destImage->flags &= ~rwIMAGEGAMMACORRECTED;
+    destImage->flags |= sourceImage->flags & rwIMAGEGAMMACORRECTED;
+
+    return destImage;
 }

@@ -160,6 +160,12 @@ RwImageAllocatePixels = 0x00341DA0; // type:func
 RwImageResize = 0x00340310; // type:func
 RwImageCopy = 0x00341F00; // type:func
 ImageConvertDepth = 0x00341440; // type:func
+RwImageMakeMask = 0x003405C0; // type:func
+RwImageApplyMask = 0x003407E8; // type:func
+RwImageStreamRead = 0x003417E8; // type:func
+RwImageGammaCorrect = 0x00341A68; // type:func
+_rwImageGammaCorrectArrayOfRGBA = 0x003426D8; // type:func
+_rwImageGammaUnCorrectArrayOfRGBA = 0x00342758; // type:func
 RwImageResample = 0x00343B40; // type:func
 
 // RenderWare pipeline SDK names.

@@ -128,7 +128,7 @@ glabel TextureDefaultNormalRead
   .L00344E14:
     /* 244F94 00344E14 18005DAC */  sw         $sp, 0x18($v0)
   .L00344E18:
-    /* 244F98 00344E18 9A060D0C */  jal        func_00341A68
+    /* 244F98 00344E18 9A060D0C */  jal        RwImageGammaCorrect
     /* 244F9C 00344E1C 3006A48F */   lw        $a0, 0x630($sp)
     /* 244FA0 00344E20 3006A58F */  lw         $a1, 0x630($sp)
     /* 244FA4 00344E24 B60A0D0C */  jal        RwRasterSetFromImage

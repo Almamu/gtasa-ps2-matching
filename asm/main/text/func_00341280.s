@@ -53,7 +53,7 @@ glabel RwImageReadMaskedImage
     /* 24149C 0034131C 40000010 */  b          .L00341420
     /* 2414A0 00341320 2D100000 */   daddu     $v0, $zero, $zero
   .L00341324:
-    /* 2414A4 00341324 70010D0C */  jal        func_003405C0
+    /* 2414A4 00341324 70010D0C */  jal        RwImageMakeMask
     /* 2414A8 00341328 2D200002 */   daddu     $a0, $s0, $zero
     /* 2414AC 0034132C 25004014 */  bnez       $v0, .L003413C4
     /* 2414B0 00341330 2D202002 */   daddu     $a0, $s1, $zero
@@ -97,7 +97,7 @@ glabel RwImageReadMaskedImage
     /* 24153C 003413BC 18000010 */  b          .L00341420
     /* 241540 003413C0 2D100000 */   daddu     $v0, $zero, $zero
   .L003413C4:
-    /* 241544 003413C4 FA010D0C */  jal        func_003407E8
+    /* 241544 003413C4 FA010D0C */  jal        RwImageApplyMask
     /* 241548 003413C8 2D280002 */   daddu     $a1, $s0, $zero
     /* 24154C 003413CC DAFF4050 */  beql       $v0, $zero, .L00341338
     /* 241550 003413D0 0000228E */   lw        $v0, 0x0($s1)

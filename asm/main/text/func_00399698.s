@@ -176,10 +176,10 @@ glabel func_00399698
     /* 299A84 00399904 2D208002 */   daddu     $a0, $s4, $zero
     /* 299A88 00399908 2DA00002 */  daddu      $s4, $s0, $zero
   .L0039990C:
-    /* 299A8C 0039990C 70010D0C */  jal        func_003405C0
+    /* 299A8C 0039990C 70010D0C */  jal        RwImageMakeMask
     /* 299A90 00399910 2D208002 */   daddu     $a0, $s4, $zero
     /* 299A94 00399914 2D202002 */  daddu      $a0, $s1, $zero
-    /* 299A98 00399918 FA010D0C */  jal        func_003407E8
+    /* 299A98 00399918 FA010D0C */  jal        RwImageApplyMask
     /* 299A9C 0039991C 2D288002 */   daddu     $a1, $s4, $zero
     /* 299AA0 00399920 4C00A68F */  lw         $a2, 0x4C($sp)
     /* 299AA4 00399924 2D202002 */  daddu      $a0, $s1, $zero
