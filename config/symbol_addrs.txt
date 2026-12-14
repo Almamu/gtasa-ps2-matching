@@ -726,6 +726,10 @@ SetRandomDamage__11CAutomobileFb = 0x00148570; // type:func
 __dt__16CAEPedSpeechSlotFv = 0x005646E0; // type:func
 __ct__16CAEPedSpeechSlotFv = 0x00564730; // type:func
 
+// Audio array initializers in the main constructor table at 0x0065B6B8 and 0x0065B6C0.
+__sinit_AEPedSpeechAudioEntity.cpp = 0x0065AE10; // type:func
+__sinit_AESoundManager.cpp = 0x0065AE50; // type:func
+
 // The sound manager uses this default constructor for both sound arrays (0x0065AE50).
 __ct__8CAESoundFv = 0x0056CE40; // type:func
 ReadCodeOverlay__FPCcPv = 0x003C68F0; // type:func (invented name)
