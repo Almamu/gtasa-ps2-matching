@@ -3812,6 +3812,7 @@ func_0035B0E0 = 0x0035B0E0; // type:func
 SkyRasterUnlockPalette = 0x0035B3E8; // type:func
 _rwSkyRasterClearRect = 0x0035BD48; // type:func
 unScaledSpriteClip = 0x0035C168; // type:func
+scaledSpriteClip = 0x0035C2A8; // type:func
 _rwSkyRasterFinaliseStart = 0x00361508; // type:func
 _rwSkyRasterInitiateStop = 0x00361578; // type:func
 _rwSkyRasterClear = 0x003615B8; // type:func
