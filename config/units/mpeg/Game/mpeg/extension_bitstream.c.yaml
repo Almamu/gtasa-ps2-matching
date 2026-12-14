@@ -10,4 +10,5 @@ matched:
 - flushByteBoundary
 - waitIpuIdleForExtension
 constants:
+  _copyrightExtension: 0x00893458
   extensionHandlers: 0x0089D650

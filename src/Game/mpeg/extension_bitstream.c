@@ -188,11 +188,27 @@ void _unknown_extension(MpegExtensionState *);
 void _sequenceExtension(MpegExtensionState *);
 void _sequenceDisplayExtension(MpegExtensionState *);
 void _quantMatrixExtension(MpegExtensionState *);
-void _copyrightExtension(MpegExtensionState *);
 void _sequenceScalableExtension(MpegExtensionState *);
 void _pictureCodingExtension(MpegExtensionState *);
 void _pictureSpatialScalableExtension(MpegExtensionState *);
 void _pictureTemporalScalableExtension(MpegExtensionState *);
+
+static inline unsigned int readCopyrightNumberPart(MpegExtensionState *state, int bits)
+{
+    func_00890E98(state, 1);  /* marker_bit */
+    return func_00890E98(state, bits);
+}
+
+static void _copyrightExtension(MpegExtensionState *state)
+{
+    func_00890E98(state, 1);  /* copyright_flag */
+    func_00890E98(state, 8);  /* copyright_identifier */
+    func_00890E98(state, 1);  /* original_or_copy */
+    func_00890E98(state, 7);  /* reserved */
+    readCopyrightNumberPart(state, 20);
+    readCopyrightNumberPart(state, 22);
+    readCopyrightNumberPart(state, 22);
+}
 
 static inline void advanceToStartCode(MpegExtensionState *state)
 {
