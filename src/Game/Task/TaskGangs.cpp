@@ -1647,9 +1647,9 @@ CTask *CTaskGangHassleVehicle::ControlSubTask(CPed *pPed)
     {
         if (m_beAggressive)
         {
-            if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT)
-                return m_pSubTask;
-            return new CTaskComplexKillPedOnFoot(m_pDriver, -1, 0, 0, 0, 1);
+            if (m_pSubTask->GetTaskType() != CTaskTypes::TASK_COMPLEX_KILL_PED_ON_FOOT)
+                return new CTaskComplexKillPedOnFoot(m_pDriver, -1, 0, 0, 0, 1);
+            return m_pSubTask;
         }
     }
 
@@ -1671,7 +1671,10 @@ CTask *CTaskGangHassleVehicle::ControlSubTask(CPed *pPed)
         }
     }
 
+    // The PS2 still computes the horizontal offset before checking the tracking task.
     CVector pedToTarget;
+    pedToTarget = m_pVehicle->GetPosition() - pPed->GetPosition();
+    pedToTarget.z = 0.0f;
     float distToTargetSq = GANG_HASSLE_VEHICLE_FAR_DIST_SQR;
     if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_TRACK_ENTITY)
         distToTargetSq = ((CTaskComplexTrackEntity *)m_pSubTask)->GetDistToTargetSq();
@@ -1784,11 +1787,11 @@ CTask *CTaskGangHassleVehicle::ControlSubTask(CPed *pPed)
                     {
                         pAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPed->m_pRwObject, ANIM_GANG_BARGE_CAR);
                         moveCarTime = GANG_BARGE_CAR_HIT_TIME;
-                        if (!pAnim)
-                        {
-                            pAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPed->m_pRwObject, ANIM_GANG_KICK_CAR);
-                            moveCarTime = GANG_KICK_CAR_HIT_TIME;
-                        }
+                    }
+                    if (!pAnim)
+                    {
+                        pAnim = RpAnimBlendClumpGetAssociation((RpClump *)pPed->m_pRwObject, ANIM_GANG_KICK_CAR);
+                        moveCarTime = GANG_KICK_CAR_HIT_TIME;
                     }
 
                     if (pAnim)
