@@ -8872,6 +8872,7 @@ sceSnprintf = 0x0053E4D0; // type:func
 func_00543D40 = 0x00543D40; // type:func
 DIntr = 0x00545960; // type:func
 func_005459B0 = 0x005459B0; // type:func
+sceGsSetHalfOffset = 0x00549900; // type:func
 abort = 0x0054A410; // type:func
 atof = 0x0054A440; // type:func
 atoi = 0x0054A458; // type:func

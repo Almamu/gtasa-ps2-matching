@@ -1419,6 +1419,9 @@ _rwPluginRegListPreallocBlocks = 0x00667940; // type:s32
 toolkitRegEntries = 0x0066C230; // type:u32
 toolkitRegEntriesSpace = 0x00825038; // type:char
 
+// SDK 3.0.3 libgraph.a graph021.o, verified against the MPEG field-offset call target.
+sceGsSetHalfOffset = 0x00549900; // type:func
+
 // EE kernel syscall names used by the MPEG player.
 RemoveDmacHandler = 0x0053B5D0; // type:func
 TerminateThread = 0x0053B6F0; // type:func

@@ -3,6 +3,7 @@ matched:
 - clearGsMem
 - endDisplay
 - onMovieImageComplete
+- onMovieVBlank
 - setImageTag
 - startDisplay
 constants:

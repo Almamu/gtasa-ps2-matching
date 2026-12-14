@@ -61,6 +61,7 @@ flushMacroblockBits = 0x008910E0; // type:func
 sceMpegDispCenterOffX = 0x00894790; // type:func
 sceMpegDispCenterOffY = 0x008947A0; // type:func
 
-// GIF DMA completion callback.
+// Vblank and GIF DMA completion callbacks.
+onMovieVBlank = 0x00899C80; // type:func (invented name)
 onMovieImageComplete = 0x00899EA0; // type:func (invented name)
 sceMpegInit = 0x00894260; // type:func
