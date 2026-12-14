@@ -31,7 +31,7 @@ glabel Render__12CPostEffectsFv
     /* 413DC0 00513C40 4C168293 */  lbu        $v0, %gp_rel(D_0066C83C)($gp)
     /* 413DC4 00513C44 04004010 */  beqz       $v0, .L00513C58
     /* 413DC8 00513C48 00000000 */   nop
-    /* 413DCC 00513C4C F062140C */  jal        func_00518BC0
+    /* 413DCC 00513C4C F062140C */  jal        Fog__12CPostEffectsFv
     /* 413DD0 00513C50 00000000 */   nop
     /* 413DD4 00513C54 00000000 */  nop
   .L00513C58:
