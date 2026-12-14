@@ -1,7 +1,14 @@
 src: src/Game/Control/script6.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
-- GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle
+- ProcessCommands1000To1099__14CRunningScriptFi
+- ProcessCommands1100To1199__14CRunningScriptFi
 - ThisIsAValidRandomPed__14CRunningScriptFUiiii
 constants:
+  ProcessCommands1000To1099__14CRunningScriptFi+0x840: 0x006678E8
+  ProcessCommands1000To1099__14CRunningScriptFi+0x850: 0x006678F0
+  ProcessCommands1000To1099__14CRunningScriptFi+0x884: 0x00600260
+  ProcessCommands1000To1099__14CRunningScriptFi+0x93c: 0x006678F8
+  ProcessCommands1000To1099__14CRunningScriptFi+0x948: 0x00600270
+  ProcessCommands1000To1099__14CRunningScriptFi+0x94c: 0x006678FC
   ThisIsAValidRandomPed__14CRunningScriptFUiiii+0xc: 0x0064E0A0

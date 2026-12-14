@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default
 #include "script.h"
 #include "commands.h"
 #include "../Peds/PedType.h"
@@ -11,6 +12,7 @@
 #include "remote.h"
 #include "../Audio/AudioEngine.h"
 #include "../Audio/RadioStations.h"
+#include "../Core/CodeOverlay.h"
 #include "../Core/Debug.h"
 #include "../Core/Game.h"
 #include "../Core/General.h"
@@ -39,6 +41,7 @@
 #include "../Animation/CutsceneMgr.h"
 #include "../Renderer/credits.h"
 #include "../Renderer/specialfx.h"
+#include "../SaveLoad/MemoryCardCalls.h"
 #include "../Task/TaskCarAccessories.h"
 #include "../Task/TaskCarUtils.h"
 #include "../Task/TaskTypes.h"
@@ -116,9 +119,6 @@ bool CRunningScript::ThisIsAValidRandomPed(uint32 PedType, Int32 CivilianFlag, I
     }
     return false;
 }
-// The rest of the file is compiled for size, ThisIsAValidRandomPed above for speed: its cases branch to a shared
-// `move v0, zero` with `li v0, 1` in their delay slots (the size compile's put the zero there instead)
-#pragma optimize_for_size on
 
 // The numbers left bare in this file (#4452), Android's literals too: the local text buffers' sizes, the 4000 m
 // round the player where SET_ALL_CARS_CAN_BE_DAMAGED puts the fires out, the mission pack's missions numbered down
@@ -132,7 +132,6 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
     CObject *pObj;
     CPlayerInfo *pPlayer;
     CVector TempCoors, NewCoors;
-    CVector TempVec;
     float MinX, MinY, MinZ;
     float MaxX, MaxY, MaxZ;
     float temp_float;
@@ -162,7 +161,8 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
     case COMMAND_CAN_PLAYER_START_MISSION:
         CollectParameters(1);
         pPlayer = &CWorld::Players[ScriptParams[0]];
-        LatestCmpFlagResult = pPlayer->pPed->CanPlayerStartMission() != FALSE;
+        // a cast to bool on the PS2: it tests the whole return register (3301f8: sltu with no andi first)
+        LatestCmpFlagResult = (bool)pPlayer->pPed->CanPlayerStartMission();
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
     case COMMAND_MAKE_PLAYER_SAFE_FOR_CUTSCENE:
@@ -220,19 +220,29 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
     case COMMAND_GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS:
         CollectParameters(4);
         pObj = CPools::GetObjectPool().GetAt(ScriptParams[0]);
-        TempVec = CVector(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2], *(float *)&ScriptParams[3]);
-        TempCoors = Multiply3x3(pObj->GetMatrix(), TempVec);
-        TempCoors += pObj->GetPosition();
-        *(CVector *)&ScriptParams[0] = TempCoors;
+        NewX = *(float *)&ScriptParams[1];
+        NewY = *(float *)&ScriptParams[2];
+        NewZ = *(float *)&ScriptParams[3];
+        TempCoors = CVector(NewX, NewY, NewZ);
+        NewCoors = Multiply3x3(pObj->GetMatrix(), TempCoors);
+        NewCoors += pObj->GetPosition();
+        ScriptParams[0] = *(Int32 *)&NewCoors.x;
+        ScriptParams[1] = *(Int32 *)&NewCoors.y;
+        ScriptParams[2] = *(Int32 *)&NewCoors.z;
         StoreParameters(3);
         return 0;
     case COMMAND_GET_OFFSET_FROM_CAR_IN_WORLD_COORDS:
         CollectParameters(4);
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
-        TempVec = CVector(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2], *(float *)&ScriptParams[3]);
-        TempCoors = Multiply3x3(pVehicle->GetMatrix(), TempVec);
-        TempCoors += pVehicle->GetPosition();
-        *(CVector *)&ScriptParams[0] = TempCoors;
+        NewX = *(float *)&ScriptParams[1];
+        NewY = *(float *)&ScriptParams[2];
+        NewZ = *(float *)&ScriptParams[3];
+        TempCoors = CVector(NewX, NewY, NewZ);
+        NewCoors = Multiply3x3(pVehicle->GetMatrix(), TempCoors);
+        NewCoors += pVehicle->GetPosition();
+        ScriptParams[0] = *(Int32 *)&NewCoors.x;
+        ScriptParams[1] = *(Int32 *)&NewCoors.y;
+        ScriptParams[2] = *(Int32 *)&NewCoors.z;
         StoreParameters(3);
         return 0;
     case COMMAND_BLOW_UP_RC_BUGGY:
@@ -261,8 +271,9 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
         return 0;
     case COMMAND_LOAD_AND_LAUNCH_MISSION_INTERNAL:
     {
-        // LoadMissionScript's work, reading from the mission pack's SCR.SCM first when one is running. The mission
-        // goes after the PC's SIZE_MAIN_SCRIPT (200000) bytes of main script, where Android's is 270000
+        // LoadMissionScript's work, reading the mission pack's SCR<n>.SCM off the memory card (the "mc.pm" overlay's
+        // calls, as CTheScripts::Init does for the main script) when one is running. The mission goes after the
+        // main script's SIZE_MAIN_SCRIPT bytes
         CRunningScript *pNewOne;
         Int32 SeekPosition;
 
@@ -270,9 +281,10 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
 
         if (CTheScripts::NumberOfExclusiveMissionScripts > 0)
         {
-            if (ScriptParams[0] <= 65532)
+            if (ScriptParams[0] > 65532)
+                ScriptParams[0] = 65535 - ScriptParams[0];
+            else
                 return 0;
-            ScriptParams[0] = 65535 - ScriptParams[0];
         }
 
         CTimer::Suspend();
@@ -283,23 +295,22 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
 
         if (CGame::bMissionPackGame)
         {
+            LoadCodeOverlay("mc.pm", _overlay_load);
             Int32 SizeRead = 0;
-
-            while (SizeRead < 1 && FrontEndMenuManager.CheckMissionPackValidMenu())
+            do
             {
-                CFileMgr::SetDirMyDocuments();
-
-                sprintf(gString, "MPACK//MPACK%d//SCR.SCM", CGame::bMissionPackGame);
-                s_native id = CFileMgr::OpenFile(gString, "rb");
-
-                if (id > 0)
+                if (!FrontEndMenuManager.CheckMissionPackValidMenu())
+                    break;
+                McCheckCard(0);
+                sprintf(gString, "SCR%d.SCM", CGame::bMissionPackGame);
+                int32 id = McOpenFile(0, gString, SCE_RDONLY);
+                if (id >= 0)
                 {
-                    CFileMgr::Seek(id, SeekPosition, 0);
-                    SizeRead =
-                        CFileMgr::Read(id, (char *)&CTheScripts::ScriptSpace[SIZE_MAIN_SCRIPT], SIZE_MISSION_SCRIPT);
-                    CFileMgr::CloseFile(id);
+                    McSeek(id, SeekPosition, 0);
+                    SizeRead = McRead(id, &CTheScripts::ScriptSpace[SIZE_MAIN_SCRIPT], SIZE_MISSION_SCRIPT);
+                    McCloseFile(id);
 
-                    if (SizeRead >= 1)
+                    if (SizeRead > 0)
                     {
                         CTheScripts::WipeLocalVariableMemoryForMissionScript();
                         pNewOne = CTheScripts::StartNewScript(&CTheScripts::ScriptSpace[SIZE_MAIN_SCRIPT]);
@@ -313,14 +324,15 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
                         CGameLogic::ClearSkip(false);
                     }
                 }
-            }
+            } while (SizeRead <= 0);
+            ForgetCodeOverlay();
         }
 
-        CFileMgr::SetDir("");
+        CFileMgr::ChangeDir("\\");
 
         if (!CGame::bMissionPackGame)
         {
-            s_native id = CFileMgr::OpenFile("data\\script\\main.scm", "rb");
+            s_native id = CFileMgr::OpenFile("data\\script\\main.scm", "r");
             CFileMgr::Seek(id, SeekPosition, 0);
             CFileMgr::Read(id, (char *)&CTheScripts::ScriptSpace[SIZE_MAIN_SCRIPT], SIZE_MISSION_SCRIPT);
             CFileMgr::CloseFile(id);
@@ -365,14 +377,10 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
         return 0;
     case COMMAND_SET_RADIO_CHANNEL:
         CollectParameters(1);
+        // the script's channels are eRadioStations less one (no police band); the PS2 has no user track player to
+        // swap for radio off
         if (ScriptParams[0] != -1)
-        {
-            // the script's channels are eRadioStations less one (no police band): the user track player becomes
-            // radio off (spelling ours: the DWARF only says the unit names an eRadioStations value)
-            if (ScriptParams[0] == RS_MP3 - 1)
-                ScriptParams[0] = RS_OFF - 1;
             AudioEngine.RetuneRadio(ScriptParams[0] + 1);
-        }
         return 0;
     case COMMAND_SET_CAR_TRACTION:
         CollectParameters(2);
@@ -384,15 +392,17 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
             ((CBike *)pVehicle)->m_fExtraTractionMult = NewTraction;
         return 0;
     case COMMAND_ARE_MEASUREMENTS_IN_METRES:
-        if (CLocalisation::Metric())
-            UpdateCompareFlag(TRUE);
-        else
-            UpdateCompareFlag(FALSE);
+        // the PS2 game always measures in metres (it has no CLocalisation::Metric)
+        UpdateCompareFlag(TRUE);
         return 0;
     case COMMAND_CONVERT_METRES_TO_FEET:
         CollectParameters(1);
+        // the PS2 stores the parameter and then the feet into Distance (330aa4), dividing the parameter's register:
+        // `Distance = Distance / ...` reads Distance back through a mov.s copy and stores the parameter early.
+        // TODO(#1416): find the original's form; this one reads the parameter twice
         Distance = *(float *)&ScriptParams[0];
-        *(float *)&ScriptParams[0] = Distance / SCRIPT_METRES_PER_FOOT;
+        Distance = *(float *)&ScriptParams[0] / SCRIPT_METRES_PER_FOOT;
+        ScriptParams[0] = *(Int32 *)&Distance;
         StoreParameters(1);
         return 0;
     case COMMAND_SET_CAR_AVOID_LEVEL_TRANSITIONS:
@@ -443,8 +453,7 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
     case COMMAND_CONVERT_METRES_TO_FEET_INT:
         CollectParameters(1);
         IntegerDistance = ScriptParams[0];
-        Distance = IntegerDistance / SCRIPT_METRES_PER_FOOT;
-        ScriptParams[0] = Distance;
+        ScriptParams[0] = IntegerDistance / SCRIPT_METRES_PER_FOOT;
         StoreParameters(1);
         return 0;
     case COMMAND_REGISTER_FASTEST_TIME:
@@ -574,9 +583,10 @@ Int8 CRunningScript::ProcessCommands1000To1099(Int32 CurrCommand)
         CollectParameters(1);
         pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
         LatestCmpFlagResult = TRUE;
-        if (pPed->m_nPedFlags.bInVehicle ||
-            pPed->GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER) ||
-            pPed->GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER))
+        if (pPed->m_nPedFlags.bInVehicle)
+            LatestCmpFlagResult = FALSE;
+        else if (pPed->GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER) ||
+                 pPed->GetPedIntelligence()->FindTaskActiveByType(CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER))
             LatestCmpFlagResult = FALSE;
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
@@ -595,8 +605,6 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
     CVehicle *pVehicle;
     CObject *pObj;
     CPlayerInfo *pPlayer;
-    CVector TempCoors;
-    CVector TempVec;
     float temp_float;
     float NewX, NewY, NewZ;
     Char FileName[50];
@@ -634,9 +642,9 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
         CWorld::Add(pObj);
         return 0;
     case COMMAND_GET_DEBUG_CAMERA_COORDINATES:
-        *(float *)&ScriptParams[0] = TheCamera.Cams[2].Source.x;
-        *(float *)&ScriptParams[1] = TheCamera.Cams[2].Source.y;
-        *(float *)&ScriptParams[2] = TheCamera.Cams[2].Source.z;
+        ScriptParams[0] = *(Int32 *)&TheCamera.Cams[2].Source.x;
+        ScriptParams[1] = *(Int32 *)&TheCamera.Cams[2].Source.y;
+        ScriptParams[2] = *(Int32 *)&TheCamera.Cams[2].Source.z;
         StoreParameters(3);
         return 0;
     case COMMAND_IS_PLAYER_TARGETTING_CHAR:
@@ -677,6 +685,9 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
             if (FileName[CharLoop] >= 'A' && FileName[CharLoop] <= 'Z')
                 FileName[CharLoop] += 'a' - 'A';
         }
+        // the PS2 compares the name with this script's own first and ignores the result (3317a0: strcmp, then
+        // straight on to the list)
+        strcmp(ScriptName, FileName);
         pCurrent = CTheScripts::pActiveScripts;
         while (pCurrent)
         {
@@ -732,12 +743,12 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
         TheCamera.SetParametersForScriptInterpolation(PercentageToStopMoving, PercentageToCatchUp, ScriptParams[1]);
         return 0;
     case COMMAND_GET_DEBUG_CAMERA_POINT_AT:
-        TempCoors.x = TheCamera.Cams[2].Source.x + TheCamera.Cams[2].Front.x;
-        *(float *)&ScriptParams[0] = TempCoors.x;
-        TempCoors.y = TheCamera.Cams[2].Source.y + TheCamera.Cams[2].Front.y;
-        *(float *)&ScriptParams[1] = TempCoors.y;
-        TempCoors.z = TheCamera.Cams[2].Source.z + TheCamera.Cams[2].Front.z;
-        *(float *)&ScriptParams[2] = TempCoors.z;
+        temp_float = TheCamera.Cams[2].Source.x + TheCamera.Cams[2].Front.x;
+        ScriptParams[0] = *(Int32 *)&temp_float;
+        temp_float = TheCamera.Cams[2].Source.y + TheCamera.Cams[2].Front.y;
+        ScriptParams[1] = *(Int32 *)&temp_float;
+        temp_float = TheCamera.Cams[2].Source.z + TheCamera.Cams[2].Front.z;
+        ScriptParams[2] = *(Int32 *)&temp_float;
         StoreParameters(3);
         return 0;
     case COMMAND_ATTACH_CHAR_TO_CAR:
@@ -850,11 +861,11 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
         CollectParameters(2);
         pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
         PedType = (ePedType)ScriptParams[1];
+        LatestCmpFlagResult = FALSE;
         // Android has CEntityScanner::MAX_NUM_ENTITIES here; the getter (PedIntelligence.cpp's form) brings out this
         // file's copy of it (4893f0), right after GetNearbyPeds' as in the header
         const int N = pPed->GetPedIntelligence()->GetMaxNumPedsInRange();
         CEntity **ppNearbyEntities = pPed->GetPedIntelligence()->GetNearbyPeds();
-        LatestCmpFlagResult = FALSE;
         for (loop = 0; loop < N; loop++)
         {
             CEntity *pNearbyEntity = ppNearbyEntities[loop];
@@ -888,7 +899,7 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
         StoreParameters(1);
         return 0;
     case COMMAND_IS_PC_VERSION:
-        UpdateCompareFlag(TRUE);
+        UpdateCompareFlag(FALSE);
         return 0;
     case COMMAND_IS_MODEL_AVAILABLE:
         CollectParameters(1);
@@ -927,7 +938,7 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
         return 0;
     case COMMAND_IS_ANY_PICKUP_AT_COORDS:
     {
-        CVector vecFirst, vecDiff;
+        CVector vecDiff, vecFirst;
         UInt32 PickupIndex;
 
         CollectParameters(3);
@@ -935,10 +946,10 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
         NewY = *(float *)&ScriptParams[1];
         NewZ = *(float *)&ScriptParams[2];
 
+        bPickupFound = FALSE;
+
         vecFirst = CVector(NewX, NewY, NewZ);
 
-        bPickupFound = FALSE;
-        LatestCmpFlagResult = FALSE;
         // A `while` with the step at the end of the body, not Android's `for`: libGTASA's rows put the index step
         // (34fed2) on a line of its own, 4746:16, the `++` of `PickupIndex++;` at the body's depth, 12 lines below the
         // test (4734). In r15c splices of Android's file the header's `PickupIndex++` keeps its `++` column on the
@@ -947,6 +958,7 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
         // with an increment cl would weigh operator- below at 200 (a call); the `while` gives 64 and inlines it, as
         // the original does (docs/symptoms/2026-11-14-1150-*)
         PickupIndex = 0;
+        LatestCmpFlagResult = FALSE;
         while (PickupIndex < NUMPICKUPS && !bPickupFound)
         {
             if (CPickups::aPickUps[PickupIndex].Type != PICKUP_NONE)
@@ -1080,9 +1092,9 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
         CollectParameters(1);
         pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
         pPed->CreateDeadPedPickupCoors(&NewX, &NewY, &NewZ);
-        *(float *)&ScriptParams[0] = NewX;
-        *(float *)&ScriptParams[1] = NewY;
-        *(float *)&ScriptParams[2] = NewZ;
+        ScriptParams[0] = *(Int32 *)&NewX;
+        ScriptParams[1] = *(Int32 *)&NewY;
+        ScriptParams[2] = *(Int32 *)&NewZ;
         StoreParameters(3);
         return 0;
     case COMMAND_CREATE_PROTECTION_PICKUP:

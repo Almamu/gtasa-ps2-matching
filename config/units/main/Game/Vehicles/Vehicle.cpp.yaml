@@ -56,6 +56,7 @@ matched:
 - FirePlaneGuns__8CVehicleFv
 - FireUnguidedMissile__8CVehicleF13eOrdnanceTypeb
 - GetDooorAngleOpenRatio__8CVehicleCF6eDoors
+- GetIndex__23CPool_LT_8CVehicle_CM_5CHeli_GT_FP8CVehicle
 - GetPlaneGunsAutoAimAngle__8CVehicleFv
 - GetPlaneGunsPosition__8CVehicleFi
 - GetPlaneGunsRateOfFire__8CVehicleFv
