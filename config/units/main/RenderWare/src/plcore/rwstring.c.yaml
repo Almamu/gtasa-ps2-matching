@@ -1,7 +1,10 @@
 src: src/RenderWare/src/plcore/rwstring.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -freduce-all-givs
 matched:
 - IsAbsolutePath
+- StrChr
+- StrRChr
 - _rwStringClose
 - _rwStringDestroy
 - _rwStringOpen

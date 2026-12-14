@@ -37,8 +37,59 @@ extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length,
 
 extern const RwChar nullString[1];
 extern int StrICmp(const RwChar *s1, const RwChar *s2);
-extern RwChar *StrChr(const RwChar *s, int c);
-extern RwChar *StrRChr(const RwChar *s, int c);
+
+typedef union RwPtrChar
+{
+    RwChar *ptrChar;
+    const RwChar *constptrChar;
+} RwPtrChar;
+
+RwChar *StrChr(const RwChar *s, int c)
+{
+    RwPtrChar result;
+    const RwChar match = (RwChar)c;
+    RwChar ch;
+
+    result.ptrChar = NULL;
+
+    do
+    {
+        ch = *s;
+
+        if (ch == match)
+        {
+            result.constptrChar = s;
+            break;
+        }
+
+        s++;
+    } while (ch);
+
+    return result.ptrChar;
+}
+
+RwChar *StrRChr(const RwChar *s, int c)
+{
+    RwPtrChar result;
+    const RwChar match = (RwChar)c;
+    RwChar ch;
+
+    result.ptrChar = NULL;
+
+    do
+    {
+        ch = *s;
+
+        if (ch == match)
+        {
+            result.constptrChar = s;
+        }
+
+        s++;
+    } while (ch);
+
+    return result.ptrChar;
+}
 
 static RwChar *StrUpr(RwChar *s)
 {
