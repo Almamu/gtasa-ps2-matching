@@ -198,5 +198,7 @@ extern UInt16 miKmbAtm3;  // Android's MI_ATM
 // inline in Android's (modelindices.h lines 981-984 in its DWARF); PC's out-of-line copy is 59f050, among HandObject.cpp's
 inline bool IsMIMagnet(UInt32 MI)
 {
-    return MI == MI_CRANE_MAGNET || MI == MI_CRANE_HARNESS || MI == MI_MINI_MAGNET || MI == MI_WRECKING_BALL ? true : false;
+    if (MI == MI_CRANE_MAGNET || MI == MI_CRANE_HARNESS || MI == MI_MINI_MAGNET || MI == MI_WRECKING_BALL)
+        return true;
+    return false;
 }
