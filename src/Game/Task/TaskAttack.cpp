@@ -2420,21 +2420,21 @@ void CTaskSimpleUseGun::SetMoveAnim(CPed *pPed)
         m_bMoveControl = false;
         return;
     }
-    if (m_bMoveControl && (m_nLastCommand != GCOMMAND_FIRE || m_pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_MOVEFIRE)))
-    {
-        fMoveLength = CMaths::Abs(m_vecMoveCommand.x) + CMaths::Abs(m_vecMoveCommand.y);
-        fRealMoveLength = m_vecMoveCommand.Magnitude();
-    }
-    else
+    if (!m_bMoveControl || (m_nLastCommand == GCOMMAND_FIRE && !m_pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_MOVEFIRE)))
     {
         fMoveLength = 0.0f;
         fRealMoveLength = 0.0f;
+    }
+    else
+    {
+        fMoveLength = CMaths::Abs(m_vecMoveCommand.x) + CMaths::Abs(m_vecMoveCommand.y);
+        fRealMoveLength = m_vecMoveCommand.Magnitude();
     }
 
     float fBlendAmountForMovement = 1.0f;
     if (fMoveLength < USE_GUN_MIN_MOVE)
     {
-        if (m_pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM))
+        if (m_pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM) && !pPed->m_nPedFlags.bIsDucking)
         {
             pPed->SetMoveState(PEDMOVE_STILL);
             if ((pPed->GetPedType() >= PEDTYPE_GANG1 && pPed->GetPedType() <= PEDTYPE_GANG9) ||
@@ -2473,7 +2473,7 @@ void CTaskSimpleUseGun::SetMoveAnim(CPed *pPed)
         m_bMoveControl = false;
         return;
     }
-    else if (m_pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM))
+    else if (m_pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM) && !pPed->m_nPedFlags.bIsDucking)
     {
         // pAnimFwd holds whichever move anim is blended in (its location list and the line table's columns)
         if (m_vecMoveCommand.x > USE_GUN_SIDE_MOVE)
@@ -2497,20 +2497,17 @@ void CTaskSimpleUseGun::SetMoveAnim(CPed *pPed)
         if (pAnimStance->GetBlendDelta() >= 0.0f)
         {
             pAnimStance->SetBlendDelta(0.0f);
-            // libGTASA's DWARF has CMaths::Max inlined here (3138), but PC's text didn't call it: this block is under
-            // five tests (C2's frequency 1/32), where CMaths::Max scores weighted=92 against inlT=74 and stays a call,
-            // as PC's other cold sites do (54 calls of its copy at 420800), and PC's SetMoveAnim has none
             pAnimStance->SetBlendAmount(
-                MAX(0.0f, pAnimStance->GetBlendAmount() + -8.0f * CTimer::GetTimeStep() / TIMER_STEPS_PER_SECOND));
+                CMaths::Max(0.0f, pAnimStance->GetBlendAmount() - 8.0f * CTimer::GetTimeStep() / TIMER_STEPS_PER_SECOND));
         }
-        fBlendAmountForMovement =
-            1.0f - CLAMP(pAnimStance->GetBlendAmount() +
-                             pAnimStance->GetBlendDelta() * CTimer::GetTimeStep() / TIMER_STEPS_PER_SECOND,
-                         0.0f, 1.0f);
+        fBlendAmountForMovement -=
+            CLAMP(pAnimStance->GetBlendAmount() +
+                      pAnimStance->GetBlendDelta() * CTimer::GetTimeStep() / TIMER_STEPS_PER_SECOND,
+                  0.0f, 1.0f);
     }
 
-    float fBlendX = fBlendAmountForMovement * m_vecMoveCommand.x / fMoveLength;
-    float fBlendY = fBlendAmountForMovement * m_vecMoveCommand.y / fMoveLength;
+    float fBlendX = m_vecMoveCommand.x * fBlendAmountForMovement / fMoveLength;
+    float fBlendY = m_vecMoveCommand.y * fBlendAmountForMovement / fMoveLength;
 
     if (fBlendX > 0.0f)
     {
@@ -2523,7 +2520,7 @@ void CTaskSimpleUseGun::SetMoveAnim(CPed *pPed)
             pAnimRight = CAnimManager::AddAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_WEAPON_RIGHT);
         pAnimRight->SetBlendAmount(fBlendX);
         pAnimRight->SetBlendDelta(0.0f);
-        pAnimRight->SetSpeed(m_pWeaponInfo->GetMoveSpeed() * fRealMoveLength);
+        pAnimRight->SetSpeed(fRealMoveLength * m_pWeaponInfo->GetMoveSpeed());
         pAnimRight->SetFlag(ABA_FLAG_ISPLAYING);
     }
     else if (fBlendX < 0.0f)
@@ -2537,7 +2534,7 @@ void CTaskSimpleUseGun::SetMoveAnim(CPed *pPed)
             pAnimLeft = CAnimManager::AddAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_WEAPON_LEFT);
         pAnimLeft->SetBlendAmount(-fBlendX);
         pAnimLeft->SetBlendDelta(0.0f);
-        pAnimLeft->SetSpeed(m_pWeaponInfo->GetMoveSpeed() * fRealMoveLength);
+        pAnimLeft->SetSpeed(fRealMoveLength * m_pWeaponInfo->GetMoveSpeed());
         pAnimLeft->SetFlag(ABA_FLAG_ISPLAYING);
     }
 
@@ -2552,7 +2549,7 @@ void CTaskSimpleUseGun::SetMoveAnim(CPed *pPed)
             pAnimFwd = CAnimManager::AddAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_WEAPON_FWD);
         pAnimFwd->SetBlendAmount(-fBlendY);
         pAnimFwd->SetBlendDelta(0.0f);
-        pAnimFwd->SetSpeed(m_pWeaponInfo->GetMoveSpeed() * fRealMoveLength);
+        pAnimFwd->SetSpeed(fRealMoveLength * m_pWeaponInfo->GetMoveSpeed());
         pAnimFwd->SetFlag(ABA_FLAG_ISPLAYING);
     }
     else if (fBlendY > 0.0f)
@@ -2566,7 +2563,7 @@ void CTaskSimpleUseGun::SetMoveAnim(CPed *pPed)
             pAnimBack = CAnimManager::AddAnimation((RpClump *)pPed->m_pRwObject, ANIM_STD_PED, ANIM_STD_WEAPON_BACK);
         pAnimBack->SetBlendAmount(fBlendY);
         pAnimBack->SetBlendDelta(0.0f);
-        pAnimBack->SetSpeed(m_pWeaponInfo->GetMoveSpeed() * fRealMoveLength);
+        pAnimBack->SetSpeed(fRealMoveLength * m_pWeaponInfo->GetMoveSpeed());
         pAnimBack->SetFlag(ABA_FLAG_ISPLAYING);
     }
 
