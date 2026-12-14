@@ -231,7 +231,7 @@ nonmatching D_0065B580
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B580
-    /* 55B700 0065B580 B0906500 */ .word func_006590B0
+    /* 55B700 0065B580 B0906500 */ .word __sinit_TimeCycle.cpp
 enddlabel D_0065B580
 
 nonmatching D_0065B584

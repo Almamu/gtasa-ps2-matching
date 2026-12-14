@@ -627,6 +627,11 @@ __sinit_WaterLevel.cpp = 0x00658680; // type:func
 // MemoryMgr.cpp initializer starts the main constructor table at 0x0065B500.
 __sinit_MemoryMgr.cpp = 0x00657F00; // type:func
 
+// TimeCycle.cpp initializer and the weather states it snapshots (0x00659118, 0x0065911C).
+__sinit_TimeCycle.cpp = 0x006590B0; // type:func
+oldWeather = 0x0066BB0C;
+newWeather = 0x0066BB10;
+
 // AnimManager.cpp initializer referenced by the main constructor table at 0x0065B504.
 __sinit_AnimManager.cpp = 0x00657F40; // type:func
 
