@@ -105,14 +105,14 @@ nonmatching D_0065B538
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B538
-    /* 55B6B8 0065B538 B0836500 */ .word func_006583B0
+    /* 55B6B8 0065B538 B0836500 */ .word __sinit_Floater.cpp
 enddlabel D_0065B538
 
 nonmatching D_0065B53C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B53C
-    /* 55B6BC 0065B53C D0836500 */ .word func_006583D0
+    /* 55B6BC 0065B53C D0836500 */ .word __sinit_handlingMgr.cpp
 enddlabel D_0065B53C
 
 nonmatching D_0065B540

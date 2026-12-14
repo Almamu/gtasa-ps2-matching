@@ -815,6 +815,10 @@ Update__10CCullZonesFv = 0x00306A00; // type:func
 __sinit_boat.cpp = 0x00658380; // type:func
 fTimeMult = 0x0066B3E0;
 
+// Buoyancy and handling initializers in the main constructor table at 0x0065B538 and 0x0065B53C.
+__sinit_Floater.cpp = 0x006583B0; // type:func
+__sinit_handlingMgr.cpp = 0x006583D0; // type:func
+
 // Weapon initializers in the main constructor table at 0x0065B514, 0x0065B51C, 0x0065B520, 0x0065B528, and 0x0065B52C.
 __sinit_BulletInfo.cpp = 0x00658130; // type:func
 __sinit_ProjectileInfo.cpp = 0x00658190; // type:func
