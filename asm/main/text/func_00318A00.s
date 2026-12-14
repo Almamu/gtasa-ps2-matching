@@ -761,7 +761,7 @@ glabel func_00318A00
     /* 219658 003194D8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 21965C 003194DC 0000A8FF */  sd         $t0, 0x0($sp)
     /* 219660 003194E0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 219664 003194E4 BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 219664 003194E4 BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 219668 003194E8 2D480001 */  daddu      $t1, $t0, $zero
     /* 21966C 003194EC 2D500001 */  daddu      $t2, $t0, $zero
     /* 219670 003194F0 2B100200 */  sltu       $v0, $zero, $v0
@@ -776,7 +776,7 @@ glabel func_00318A00
     /* 219694 00319514 01000324 */  addiu      $v1, $zero, 0x1
     /* 219698 00319518 2D100000 */  daddu      $v0, $zero, $zero
     /* 21969C 0031951C F8000010 */  b          .L00319900
-    /* 2196A0 00319520 BC0483A3 */   sb        $v1, %gp_rel(D_0066B6AC)($gp)
+    /* 2196A0 00319520 BC0483A3 */   sb        $v1, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 2196A4 00319524 00000000 */  nop
   .L00319528:
     /* 2196A8 00319528 B000A527 */  addiu      $a1, $sp, 0xB0
@@ -794,7 +794,7 @@ glabel func_00318A00
     /* 2196D8 00319558 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2196DC 0031955C 0000A8FF */  sd         $t0, 0x0($sp)
     /* 2196E0 00319560 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2196E4 00319564 BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 2196E4 00319564 BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 2196E8 00319568 2D480001 */  daddu      $t1, $t0, $zero
     /* 2196EC 0031956C 2D500001 */  daddu      $t2, $t0, $zero
     /* 2196F0 00319570 2B100200 */  sltu       $v0, $zero, $v0
@@ -809,7 +809,7 @@ glabel func_00318A00
     /* 219714 00319594 01000324 */  addiu      $v1, $zero, 0x1
     /* 219718 00319598 2D100000 */  daddu      $v0, $zero, $zero
     /* 21971C 0031959C D8000010 */  b          .L00319900
-    /* 219720 003195A0 BC0483A3 */   sb        $v1, %gp_rel(D_0066B6AC)($gp)
+    /* 219720 003195A0 BC0483A3 */   sb        $v1, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 219724 003195A4 00000000 */  nop
   .L003195A8:
     /* 219728 003195A8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs

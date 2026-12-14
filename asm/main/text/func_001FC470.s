@@ -1940,14 +1940,14 @@ glabel func_001FC470
     /* FE190 001FE010 7000013C */  lui        $at, %hi(ScriptParams)
     /* FE194 001FE014 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* FE198 001FE018 2D202002 */  daddu      $a0, $s1, $zero
-    /* FE19C 001FE01C BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* FE19C 001FE01C BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* FE1A0 001FE020 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FE1A4 001FE024 B4E02694 */  lhu        $a2, %lo(D_006FE0B4)($at)
     /* FE1A8 001FE028 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* FE1AC 001FE02C 2B380200 */   sltu      $a3, $zero, $v0
   .L001FE030:
     /* FE1B0 001FE030 01000224 */  addiu      $v0, $zero, 0x1
-    /* FE1B4 001FE034 BC0482A3 */  sb         $v0, %gp_rel(D_0066B6AC)($gp)
+    /* FE1B4 001FE034 BC0482A3 */  sb         $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* FE1B8 001FE038 27010010 */  b          .L001FE4D8
     /* FE1BC 001FE03C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L001FE040
@@ -1983,14 +1983,14 @@ glabel func_001FC470
     /* FE230 001FE0B0 7000013C */  lui        $at, %hi(ScriptParams)
     /* FE234 001FE0B4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* FE238 001FE0B8 2D202002 */  daddu      $a0, $s1, $zero
-    /* FE23C 001FE0BC BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* FE23C 001FE0BC BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* FE240 001FE0C0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FE244 001FE0C4 B4E02694 */  lhu        $a2, %lo(D_006FE0B4)($at)
     /* FE248 001FE0C8 2C2E060C */  jal        AddMessageJumpQ__9CMessagesFPcUiUsb
     /* FE24C 001FE0CC 2B380200 */   sltu      $a3, $zero, $v0
   .L001FE0D0:
     /* FE250 001FE0D0 01000224 */  addiu      $v0, $zero, 0x1
-    /* FE254 001FE0D4 BC0482A3 */  sb         $v0, %gp_rel(D_0066B6AC)($gp)
+    /* FE254 001FE0D4 BC0482A3 */  sb         $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* FE258 001FE0D8 FF000010 */  b          .L001FE4D8
     /* FE25C 001FE0DC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L001FE0E0

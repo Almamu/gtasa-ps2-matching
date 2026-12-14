@@ -276,19 +276,19 @@ glabel Save__11CTheScriptsFv
     /* 8C0C 0089658C 84048427 */  addiu      $a0, $gp, %gp_rel(bPlayerHasMetDebbieHarry__11CTheScripts)
     /* 8C10 00896590 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C14 00896594 01000524 */   addiu     $a1, $zero, 0x1
-    /* 8C18 00896598 5C048427 */  addiu      $a0, $gp, %gp_rel(D_0066B64C)
+    /* 8C18 00896598 5C048427 */  addiu      $a0, $gp, %gp_rel(MainScriptSize__11CTheScripts)
     /* 8C1C 0089659C 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C20 008965A0 04000524 */   addiu     $a1, $zero, 0x4
-    /* 8C24 008965A4 60048427 */  addiu      $a0, $gp, %gp_rel(D_0066B650)
+    /* 8C24 008965A4 60048427 */  addiu      $a0, $gp, %gp_rel(LargestMissionScriptSize__11CTheScripts)
     /* 8C28 008965A8 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C2C 008965AC 04000524 */   addiu     $a1, $zero, 0x4
-    /* 8C30 008965B0 64048427 */  addiu      $a0, $gp, %gp_rel(D_0066B654)
+    /* 8C30 008965B0 64048427 */  addiu      $a0, $gp, %gp_rel(NumberOfMissionScripts__11CTheScripts)
     /* 8C34 008965B4 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C38 008965B8 02000524 */   addiu     $a1, $zero, 0x2
-    /* 8C3C 008965BC 68048427 */  addiu      $a0, $gp, %gp_rel(D_0066B658)
+    /* 8C3C 008965BC 68048427 */  addiu      $a0, $gp, %gp_rel(NumberOfExclusiveMissionScripts__11CTheScripts)
     /* 8C40 008965C0 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C44 008965C4 02000524 */   addiu     $a1, $zero, 0x2
-    /* 8C48 008965C8 6C048427 */  addiu      $a0, $gp, %gp_rel(D_0066B65C)
+    /* 8C48 008965C8 6C048427 */  addiu      $a0, $gp, %gp_rel(LargestNumberOfMissionScriptLocalVariables__11CTheScripts)
     /* 8C4C 008965CC 2039220C */  jal        SaveDataToWorkBuffer__19CGenericGameStorageFPvi
     /* 8C50 008965D0 04000524 */   addiu     $a1, $zero, 0x4
     /* 8C54 008965D4 1804918F */  lw         $s1, 0x418($gp) /* Failed to symbolize address 0x0066B608 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

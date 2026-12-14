@@ -2290,7 +2290,7 @@ glabel func_00527550
     /* 429744 005295C4 2D100000 */  daddu      $v0, $zero, $zero
     /* 429748 005295C8 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 42974C 005295CC 8A000010 */  b          .L005297F8
-    /* 429750 005295D0 BC0483A3 */   sb        $v1, %gp_rel(D_0066B6AC)($gp)
+    /* 429750 005295D0 BC0483A3 */   sb        $v1, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 429754 005295D4 00000000 */  nop
   jlabel .L005295D8
     /* 429758 005295D8 40460B0C */  jal        FailKillFrenzy__7CDarkelFv

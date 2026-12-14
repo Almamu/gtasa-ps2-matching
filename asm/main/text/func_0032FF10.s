@@ -550,7 +550,7 @@ glabel func_0032FF10
   .L003306E8:
     /* 230868 003306E8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 23086C 003306EC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 230870 003306F0 68048287 */  lh         $v0, %gp_rel(D_0066B658)($gp)
+    /* 230870 003306F0 68048287 */  lh         $v0, %gp_rel(NumberOfExclusiveMissionScripts__11CTheScripts)($gp)
     /* 230874 003306F4 0C004018 */  blez       $v0, .L00330728
     /* 230878 003306F8 7000013C */   lui       $at, %hi(ScriptParams)
     /* 23087C 003306FC B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
@@ -569,9 +569,9 @@ glabel func_0032FF10
     /* 2308A8 00330728 20EE090C */  jal        Suspend__6CTimerFv
     /* 2308AC 0033072C 00000000 */   nop
     /* 2308B0 00330730 7000013C */  lui        $at, %hi(ScriptParams)
-    /* 2308B4 00330734 7000023C */  lui        $v0, %hi(D_006FD240)
+    /* 2308B4 00330734 7000023C */  lui        $v0, %hi(MultiScriptArray__11CTheScripts)
     /* 2308B8 00330738 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
-    /* 2308BC 0033073C 40D24224 */  addiu      $v0, $v0, %lo(D_006FD240)
+    /* 2308BC 0033073C 40D24224 */  addiu      $v0, $v0, %lo(MultiScriptArray__11CTheScripts)
     /* 2308C0 00330740 80180300 */  sll        $v1, $v1, 2
     /* 2308C4 00330744 21104300 */  addu       $v0, $v0, $v1
     /* 2308C8 00330748 0000508C */  lw         $s0, 0x0($v0)

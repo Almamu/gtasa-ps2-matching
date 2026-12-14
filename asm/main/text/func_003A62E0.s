@@ -1915,7 +1915,7 @@ glabel func_003A62E0
     /* 2A8028 003A7EA8 01000624 */  addiu      $a2, $zero, 0x1
     /* 2A802C 003A7EAC 98A40A0C */  jal        SetHelpMessage__4CHudFPCcbbb
     /* 2A8030 003A7EB0 2D380000 */   daddu     $a3, $zero, $zero
-    /* 2A8034 003A7EB4 BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 2A8034 003A7EB4 BC048293 */  lbu        $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 2A8038 003A7EB8 09004010 */  beqz       $v0, .L003A7EE0
     /* 2A803C 003A7EBC FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2A8040 003A7EC0 2D202002 */  daddu      $a0, $s1, $zero
@@ -1928,7 +1928,7 @@ glabel func_003A62E0
     /* 2A805C 003A7EDC 2D580000 */   daddu     $t3, $zero, $zero
   .L003A7EE0:
     /* 2A8060 003A7EE0 01000224 */  addiu      $v0, $zero, 0x1
-    /* 2A8064 003A7EE4 BC0482A3 */  sb         $v0, %gp_rel(D_0066B6AC)($gp)
+    /* 2A8064 003A7EE4 BC0482A3 */  sb         $v0, %gp_rel(bAddNextMessageToPreviousBriefs__11CTheScripts)($gp)
     /* 2A8068 003A7EE8 1F000010 */  b          .L003A7F68
     /* 2A806C 003A7EEC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L003A7EF0

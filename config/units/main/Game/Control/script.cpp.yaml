@@ -24,6 +24,7 @@ matched:
 - GivePedScriptedTask__14CRunningScriptFiP5CTaski
 - HasCarBeenStuckForAWhile__14CStuckCarCheckFi
 - HasCarBeenUpsideDownForAWhile__19CUpsideDownCarCheckFi
+- Init__11CTheScriptsFv
 - Init__14CRunningScriptFv
 - Init__14CStuckCarCheckFv
 - Init__19CUpsideDownCarCheckFv
@@ -66,6 +67,14 @@ constants:
   CheckIfCollisionHasLoadedForMissionObjects__15CMissionCleanupFv+0x30: 0x0064C600
   DrawScriptSpritesAndRectangles__11CTheScriptsFUc+0x94: 0x0064C7B0
   GetCorrectPedModelIndexForEmergencyServiceType__14CRunningScriptFiPi+0x10: 0x0064CB10
+  Init__11CTheScriptsFv+0x290: 0x00665270
+  Init__11CTheScriptsFv+0x2c4: 0x005F9288
+  Init__11CTheScriptsFv+0x348: 0x005F9298
+  Init__11CTheScriptsFv+0x354: 0x005F92A8
+  Init__11CTheScriptsFv+0x358: 0x00665278
+  Init__11CTheScriptsFv+0x368: 0x00665280
+  Init__11CTheScriptsFv+0x39c: 0x00665288
+  Init__11CTheScriptsFv+0x848: 0x00665290
   Init__14CRunningScriptFv+0x4: 0x00665260
   ProcessCommands0To99__14CRunningScriptFi+0x2c: 0x0064C7F0
   ProcessCommands0To99__14CRunningScriptFi+0x11b8: 0x00665298
