@@ -37,6 +37,7 @@ matched:
 - SetVehicleName__4CHudFPc
 - SetZoneName__4CHudFPcUc
 - Shutdown__4CHudFv
+- __sinit_hud.cpp
 - drawTripSkipText__Fv
 - nullsub_344__Fv
 constants:
