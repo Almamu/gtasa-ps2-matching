@@ -197,6 +197,7 @@ matched:
 - __dt__4CCamFv
 - __dt__7CCameraFv
 - __dt__Q27CCamera16CVehicleCamTweakFv
+- __sinit_Camera.cpp
 - bIsLampPost__Fi
 constants:
   ACQUIRED_FREEAIM_DIRECTION: 0x0066B754
@@ -570,6 +571,9 @@ constants:
   TryToStartNewCamMode__7CCameraFi+0x1e8c: 0x00663B30
   TryToStartNewCamMode__7CCameraFi+0x2224: 0x00663B34
   UpdateTargetEntity__7CCameraFv+0x5c: 0x00665544
+  __sinit_Camera.cpp+0x15c: 0x00663338
+  __sinit_Camera.cpp+0x1a0: 0x00663340
+  __sinit_Camera.cpp+0x1e0: 0x00663344
   bDidWeProcessAnyCinemaCam: 0x0066B704
   fCameraNearClipMult: 0x00665414
   fSpeedVarSmoothing: 0x00663B48
@@ -587,6 +591,7 @@ constants:
   gPS2CamRaise: 0x006653E4
   gTimeDWBustedCamStarted: 0x0066B7B0
   nCarCamStartMode: 0x006654A8
+  vecHeadCamOffset: 0x006FF4D0
   vecPedPosEst: 0x006FF460
   vecPedPosTrend: 0x006FF470
 shared:
@@ -748,6 +753,9 @@ copies:
     StartTransition__7CCameraFs:0x568: 0x00663B40
   WellBufferMe__FfPfPfffb:
     WellBufferMe__FfPfPfffb:0x44: 0x00663B10
+  __sinit_Camera.cpp:
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f8: 0x00663228
+    Fade__7CCameraFfs+0x40: 0x00663320
 borrows:
   Process_FollowPed_SA__4CCamFRC7CVectorfffb:
     LookRight__4CCamFb+0x4f8: 0x006639AC
@@ -756,3 +764,7 @@ borrows:
     Process_FollowPed_SA__4CCamFRC7CVectorfffb:0xdd8: 0x00663A88
     Process_FollowPed_SA__4CCamFRC7CVectorfffb:0xdf0: 0x00663A88
     Process_FollowPed_SA__4CCamFRC7CVectorfffb:0x1668: 0x00663A88
+  __sinit_Camera.cpp:
+    AvoidTheGeometry__7CCameraFRC7CVectorRC7CVectorR7CVectorf+0x9f4: 0x00663284
+    Process_WheelCam__4CCamFRC7CVectorfff+0x38: 0x00663348
+    __sinit_Camera.cpp+0x17c: 0x0066333C
