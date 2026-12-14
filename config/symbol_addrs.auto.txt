@@ -3908,6 +3908,7 @@ _rwIm3DCreatePlatformRenderPipelines = 0x00373320; // type:func
 _rwIm3DDestroyPlatformTransformPipeline = 0x00373328; // type:func
 _rwIm3DDestroyPlatformRenderPipelines = 0x00373330; // type:func
 _rpSkinSplitDataStreamRead = 0x00373338; // type:func
+_rpSkinSplitDataCreate = 0x003734D8; // type:func
 _rpSkinSplitDataDestroy = 0x003735B8; // type:func
 _rpSkinSplitDataStreamWrite = 0x00373618; // type:func
 _rpSkinSplitDataStreamGetSize = 0x003736D0; // type:func

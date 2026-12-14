@@ -29,6 +29,7 @@ matched:
 - _rpSkinGetMeshBoneRemapIndices
 - _rpSkinPipelinesCreate
 - _rpSkinPipelinesDestroy
+- _rpSkinSplitDataCreate
 - _rpSkinSplitDataDestroy
 - _rpSkinSplitDataStreamGetSize
 - _rpSkinSplitDataStreamRead
