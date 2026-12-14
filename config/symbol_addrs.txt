@@ -834,6 +834,10 @@ __sinit_ShotInfo.cpp = 0x006581B0; // type:func
 __sinit_WeaponEffects.cpp = 0x006581E0; // type:func
 __sinit_WeaponInfo.cpp = 0x00658210; // type:func
 
+// The Explosion.cpp initializer at main constructor-table slot 0x0065B518 constructs the audio entity and array.
+__sinit_Explosion.cpp = 0x00658150; // type:func
+m_ExplosionAudioEntity__10CExplosion = 0x00686460;
+
 // Used by the gaBulletInfo array initializer at 0x00658130.
 __ct__11CBulletInfoFv = 0x0012E0D0; // type:func
 __ct__10CExplosionFv = 0x001301B0; // type:func
@@ -849,6 +853,11 @@ PlayerWantsToAttack__10CPlayerPedFv = 0x001A7140; // type:func
 
 // libkernl syscall -0x43 (PowerOffHandler, 0x584C70, tail-calls it)
 iSignalSema = 0x0053B8D0; // type:func
+// The Automobile.cpp initializer at main constructor-table slot 0x0065B530 initializes vehicle offsets.
+__sinit_Automobile.cpp = 0x00658240; // type:func
+DOZER_COL_PIVOT = 0x0068A8B8;
+vecBARREL_END = 0x0064BAB0;
+
 // The aircraft component's packed two-bit status and the routine that advances it.
 GetAeroplaneCompStatus__14CDamageManagerCFi = 0x00162730; // type:func
 ProgressAeroplaneDamage__14CDamageManagerFUc = 0x00162970; // type:func
