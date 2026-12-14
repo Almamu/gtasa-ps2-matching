@@ -530,29 +530,6 @@ RwMatrix *_rpSkinGetAlignedMatrixCache(void)
     return _rpSkinGlobals.matrixCache.aligned;
 }
 
-RwBool RpSkinPluginAttach(void)
-{
-    RwInt32 success;
-
-    _rpSkinGlobals.engineOffset = RwEngineRegisterPlugin(0, rwID_SKINPLUGIN, SkinOpen, SkinClose);
-
-    _rpSkinGlobals.atomicOffset = RpAtomicRegisterPlugin(sizeof(SkinAtomicData), rwID_SKINPLUGIN, SkinAtomicConstructor,
-                                                         SkinAtomicDestructor, SkinAtomicCopy);
-
-    success = RpAtomicRegisterPluginStream(rwID_SKINPLUGIN, SkinAtomicRead, SkinAtomicWrite, SkinAtomicGetSize);
-
-    success = RpAtomicSetStreamAlwaysCallBack(rwID_SKINPLUGIN, SkinAtomicAlways);
-
-    success = RpAtomicSetStreamRightsCallBack(rwID_SKINPLUGIN, SkinAtomicRights);
-
-    _rpSkinGlobals.geometryOffset = RpGeometryRegisterPlugin(sizeof(RpSkin *), rwID_SKINPLUGIN, SkinGeometryConstructor,
-                                                             SkinGeometryDestructor, SkinGeometryCopy);
-
-    success = RpGeometryRegisterPluginStream(rwID_SKINPLUGIN, SkinGeometryRead, SkinGeometryWrite, SkinGeometrySize);
-
-    return TRUE;
-}
-
 /* Matches with SkinCreateSkinData's usedBoneList test written `NULL != usedBoneList` (rwline2): VC6 keeps that test of
    the caller's local array after inlining (`lea eax, [esp+14h]; test eax, eax`), as the original does, where
    `usedBoneList` or `usedBoneList != NULL` folds it away, and then keeps the size in numUsedBones' slot for the memset.
