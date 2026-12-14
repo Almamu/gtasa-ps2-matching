@@ -106,4 +106,4 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SYNC_ISSUES == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: devenv shell -- python tools/sync-issues.py --apply
+        run: devenv shell -- python tools/sync-issues.py --apply --only-current-main

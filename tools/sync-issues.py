@@ -45,6 +45,16 @@ def gh(*args: str, input: str | None = None) -> str:
     return subprocess.run(["gh", *args], check=True, capture_output=True, text=True, input=input).stdout
 
 
+def require_current_main() -> None:
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    main = subprocess.check_output(
+        ["git", "ls-remote", "--exit-code", "origin", "refs/heads/main"], cwd=ROOT, text=True,
+    ).split()[0]
+    if head != main:
+        print(f"Skipping work-item updates for {head}; main is now {main}.")
+        sys.exit(0)
+
+
 def area(src: str) -> str:
     """the label of a source file's area: src/Game/<Area>/..., lowercased"""
     parts = Path(src).parts
@@ -184,7 +194,15 @@ def main() -> None:
     ap.add_argument("--apply", action="store_true", help="create, update and close issues (default: dry run)")
     ap.add_argument("--offline", action="store_true", help="dry run without asking GitHub what exists")
     ap.add_argument("--delay", type=float, default=2.0, help="seconds between issue creations (GitHub's limits)")
+    ap.add_argument("--only-current-main", action="store_true", help="skip writes if main no longer points at HEAD")
     args = ap.parse_args()
+    if args.only_current_main:
+        require_current_main()
+
+    def write(*command: str, input: str | None = None) -> None:
+        if args.only_current_main:
+            require_current_main()
+        gh(*command, input=input)
 
     items = work_items()
     have = {} if args.offline else existing()
@@ -207,17 +225,17 @@ def main() -> None:
     present = {lb["name"] for lb in json.loads(gh("label", "list", "--limit", "500", "--json", "name"))}
     for lb in sorted(labels - present):
         colour = COLOURS.get(lb.split(":")[0], COLOURS["area"])
-        gh("label", "create", lb, "--color", colour)
+        write("label", "create", lb, "--color", colour)
     for i in create:
-        gh("issue", "create", "--title", i["title"], "--body-file", "-", *sum((["--label", lb] for lb in i["labels"]), []),
-           input=i["body"])
+        issue_labels = sum((["--label", label] for label in i["labels"]), [])
+        write("issue", "create", "--title", i["title"], "--body-file", "-", *issue_labels, input=i["body"])
         time.sleep(args.delay)
     for i in update:
-        gh("issue", "edit", str(have[i["key"]]["number"]), "--body-file", "-", input=i["body"])
+        write("issue", "edit", str(have[i["key"]]["number"]), "--body-file", "-", input=i["body"])
     for i in reopen:
-        gh("issue", "reopen", str(have[i["key"]]["number"]))
+        write("issue", "reopen", str(have[i["key"]]["number"]))
     for i in close:
-        gh("issue", "close", str(have[i["key"]]["number"]), "--comment", "Everything in this range matches now.")
+        write("issue", "close", str(have[i["key"]]["number"]), "--comment", "Everything in this range matches now.")
 
 
 if __name__ == "__main__":
