@@ -73,7 +73,7 @@ glabel func_0034B870
     /* 24BADC 0034B95C 03008392 */  lbu        $v1, 0x3($s4)
     /* 24BAE0 0034B960 21186800 */  addu       $v1, $v1, $t0
     /* 24BAE4 0034B964 1300A3A3 */  sb         $v1, 0x13($sp)
-    /* 24BAE8 0034B968 E4320D0C */  jal        func_0034CB90
+    /* 24BAE8 0034B968 E4320D0C */  jal        CalcNodeWeights
     /* 24BAEC 0034B96C 0000C48E */   lw        $a0, 0x0($s6)
     /* 24BAF0 0034B970 04004010 */  beqz       $v0, .L0034B984
     /* 24BAF4 0034B974 2D304000 */   daddu     $a2, $v0, $zero
@@ -110,7 +110,7 @@ glabel func_0034B870
     /* 24BB6C 0034B9EC 03008392 */  lbu        $v1, 0x3($s4)
     /* 24BB70 0034B9F0 21186800 */  addu       $v1, $v1, $t0
     /* 24BB74 0034B9F4 1300A3A3 */  sb         $v1, 0x13($sp)
-    /* 24BB78 0034B9F8 E4320D0C */  jal        func_0034CB90
+    /* 24BB78 0034B9F8 E4320D0C */  jal        CalcNodeWeights
     /* 24BB7C 0034B9FC 0400C48E */   lw        $a0, 0x4($s6)
     /* 24BB80 0034BA00 04004010 */  beqz       $v0, .L0034BA14
     /* 24BB84 0034BA04 2D304000 */   daddu     $a2, $v0, $zero
@@ -209,36 +209,36 @@ glabel func_0034B870
   .L0034BB50:
     /* 24BCD0 0034BB50 0000248E */  lw         $a0, 0x0($s1)
     /* 24BCD4 0034BB54 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 24BCD8 0034BB58 5A330D0C */  jal        func_0034CD68
+    /* 24BCD8 0034BB58 5A330D0C */  jal        CountLeafs
     /* 24BCDC 0034BB5C F8FF5226 */   addiu     $s2, $s2, -0x8
     /* 24BCE0 0034BB60 0400248E */  lw         $a0, 0x4($s1)
     /* 24BCE4 0034BB64 21A08202 */  addu       $s4, $s4, $v0
-    /* 24BCE8 0034BB68 5A330D0C */  jal        func_0034CD68
+    /* 24BCE8 0034BB68 5A330D0C */  jal        CountLeafs
     /* 24BCEC 0034BB6C 2D28A002 */   daddu     $a1, $s5, $zero
     /* 24BCF0 0034BB70 0800248E */  lw         $a0, 0x8($s1)
     /* 24BCF4 0034BB74 21A08202 */  addu       $s4, $s4, $v0
-    /* 24BCF8 0034BB78 5A330D0C */  jal        func_0034CD68
+    /* 24BCF8 0034BB78 5A330D0C */  jal        CountLeafs
     /* 24BCFC 0034BB7C 2D28A002 */   daddu     $a1, $s5, $zero
     /* 24BD00 0034BB80 0C00248E */  lw         $a0, 0xC($s1)
     /* 24BD04 0034BB84 21A08202 */  addu       $s4, $s4, $v0
-    /* 24BD08 0034BB88 5A330D0C */  jal        func_0034CD68
+    /* 24BD08 0034BB88 5A330D0C */  jal        CountLeafs
     /* 24BD0C 0034BB8C 2D28A002 */   daddu     $a1, $s5, $zero
     /* 24BD10 0034BB90 1000248E */  lw         $a0, 0x10($s1)
     /* 24BD14 0034BB94 21A08202 */  addu       $s4, $s4, $v0
-    /* 24BD18 0034BB98 5A330D0C */  jal        func_0034CD68
+    /* 24BD18 0034BB98 5A330D0C */  jal        CountLeafs
     /* 24BD1C 0034BB9C 2D28A002 */   daddu     $a1, $s5, $zero
     /* 24BD20 0034BBA0 1400248E */  lw         $a0, 0x14($s1)
     /* 24BD24 0034BBA4 21A08202 */  addu       $s4, $s4, $v0
-    /* 24BD28 0034BBA8 5A330D0C */  jal        func_0034CD68
+    /* 24BD28 0034BBA8 5A330D0C */  jal        CountLeafs
     /* 24BD2C 0034BBAC 2D28A002 */   daddu     $a1, $s5, $zero
     /* 24BD30 0034BBB0 1800248E */  lw         $a0, 0x18($s1)
     /* 24BD34 0034BBB4 21A08202 */  addu       $s4, $s4, $v0
-    /* 24BD38 0034BBB8 5A330D0C */  jal        func_0034CD68
+    /* 24BD38 0034BBB8 5A330D0C */  jal        CountLeafs
     /* 24BD3C 0034BBBC 2D28A002 */   daddu     $a1, $s5, $zero
     /* 24BD40 0034BBC0 1C00248E */  lw         $a0, 0x1C($s1)
     /* 24BD44 0034BBC4 21A08202 */  addu       $s4, $s4, $v0
     /* 24BD48 0034BBC8 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 24BD4C 0034BBCC 5A330D0C */  jal        func_0034CD68
+    /* 24BD4C 0034BBCC 5A330D0C */  jal        CountLeafs
     /* 24BD50 0034BBD0 20003126 */   addiu     $s1, $s1, 0x20
     /* 24BD54 0034BBD4 DEFF4106 */  bgez       $s2, .L0034BB50
     /* 24BD58 0034BBD8 21A08202 */   addu      $s4, $s4, $v0
@@ -266,43 +266,43 @@ glabel func_0034B870
     /* 24BDA0 0034BC20 0000248E */  lw         $a0, 0x0($s1)
     /* 24BDA4 0034BC24 2D304000 */  daddu      $a2, $v0, $zero
     /* 24BDA8 0034BC28 2D280002 */  daddu      $a1, $s0, $zero
-    /* 24BDAC 0034BC2C 9A330D0C */  jal        func_0034CE68
+    /* 24BDAC 0034BC2C 9A330D0C */  jal        ExtractNodes
     /* 24BDB0 0034BC30 2D388002 */   daddu     $a3, $s4, $zero
     /* 24BDB4 0034BC34 F8FF5226 */  addiu      $s2, $s2, -0x8
     /* 24BDB8 0034BC38 0400248E */  lw         $a0, 0x4($s1)
     /* 24BDBC 0034BC3C 2D304000 */  daddu      $a2, $v0, $zero
     /* 24BDC0 0034BC40 2D280002 */  daddu      $a1, $s0, $zero
-    /* 24BDC4 0034BC44 9A330D0C */  jal        func_0034CE68
+    /* 24BDC4 0034BC44 9A330D0C */  jal        ExtractNodes
     /* 24BDC8 0034BC48 2D388002 */   daddu     $a3, $s4, $zero
     /* 24BDCC 0034BC4C 0800248E */  lw         $a0, 0x8($s1)
     /* 24BDD0 0034BC50 2D304000 */  daddu      $a2, $v0, $zero
     /* 24BDD4 0034BC54 2D280002 */  daddu      $a1, $s0, $zero
-    /* 24BDD8 0034BC58 9A330D0C */  jal        func_0034CE68
+    /* 24BDD8 0034BC58 9A330D0C */  jal        ExtractNodes
     /* 24BDDC 0034BC5C 2D388002 */   daddu     $a3, $s4, $zero
     /* 24BDE0 0034BC60 0C00248E */  lw         $a0, 0xC($s1)
     /* 24BDE4 0034BC64 2D304000 */  daddu      $a2, $v0, $zero
     /* 24BDE8 0034BC68 2D280002 */  daddu      $a1, $s0, $zero
-    /* 24BDEC 0034BC6C 9A330D0C */  jal        func_0034CE68
+    /* 24BDEC 0034BC6C 9A330D0C */  jal        ExtractNodes
     /* 24BDF0 0034BC70 2D388002 */   daddu     $a3, $s4, $zero
     /* 24BDF4 0034BC74 1000248E */  lw         $a0, 0x10($s1)
     /* 24BDF8 0034BC78 2D304000 */  daddu      $a2, $v0, $zero
     /* 24BDFC 0034BC7C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 24BE00 0034BC80 9A330D0C */  jal        func_0034CE68
+    /* 24BE00 0034BC80 9A330D0C */  jal        ExtractNodes
     /* 24BE04 0034BC84 2D388002 */   daddu     $a3, $s4, $zero
     /* 24BE08 0034BC88 1400248E */  lw         $a0, 0x14($s1)
     /* 24BE0C 0034BC8C 2D304000 */  daddu      $a2, $v0, $zero
     /* 24BE10 0034BC90 2D280002 */  daddu      $a1, $s0, $zero
-    /* 24BE14 0034BC94 9A330D0C */  jal        func_0034CE68
+    /* 24BE14 0034BC94 9A330D0C */  jal        ExtractNodes
     /* 24BE18 0034BC98 2D388002 */   daddu     $a3, $s4, $zero
     /* 24BE1C 0034BC9C 1800248E */  lw         $a0, 0x18($s1)
     /* 24BE20 0034BCA0 2D304000 */  daddu      $a2, $v0, $zero
     /* 24BE24 0034BCA4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 24BE28 0034BCA8 9A330D0C */  jal        func_0034CE68
+    /* 24BE28 0034BCA8 9A330D0C */  jal        ExtractNodes
     /* 24BE2C 0034BCAC 2D388002 */   daddu     $a3, $s4, $zero
     /* 24BE30 0034BCB0 1C00248E */  lw         $a0, 0x1C($s1)
     /* 24BE34 0034BCB4 2D304000 */  daddu      $a2, $v0, $zero
     /* 24BE38 0034BCB8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 24BE3C 0034BCBC 9A330D0C */  jal        func_0034CE68
+    /* 24BE3C 0034BCBC 9A330D0C */  jal        ExtractNodes
     /* 24BE40 0034BCC0 2D388002 */   daddu     $a3, $s4, $zero
     /* 24BE44 0034BCC4 D6FF4106 */  bgez       $s2, .L0034BC20
     /* 24BE48 0034BCC8 20003126 */   addiu     $s1, $s1, 0x20
