@@ -1,3 +1,5 @@
+// TODO(#1383) Find the original script-unit setting for the inlined camera and timer checks.
+#pragma inline_depth(4)
 // the PS2's file inlines the functions it has already defined, except where it's compiled for size
 #pragma auto_inline on
 #include "../Peds/copped.h"
@@ -721,28 +723,26 @@ bool CStuckCarCheck::AttemptToWarpVehicle(CVehicle *pVehicle, CVector &NewCoords
     float MaxX, MaxY, MaxZ;
     Int16 NumberOfEnts;
 
-    if (TheCamera.IsSphereVisible(NewCoords, fRadiusForOffScreenChecks))
-        return false;
-
-    MinX = NewCoords.x - fRadiusForOffScreenChecks;
-    MaxX = NewCoords.x + fRadiusForOffScreenChecks;
-
-    MinY = NewCoords.y - fRadiusForOffScreenChecks;
-    MaxY = NewCoords.y + fRadiusForOffScreenChecks;
-
-    MinZ = NewCoords.z - fRadiusForOffScreenChecks;
-    MaxZ = NewCoords.z + fRadiusForOffScreenChecks;
-
-    CWorld::FindMissionEntitiesIntersectingCube(CVector(MinX, MinY, MinZ), CVector(MaxX, MaxY, MaxZ), &NumberOfEnts, 2,
-                                                NULL, true, true, true);
-
-    // PC's test is turned round from Android's early return false: the original's shared `return false` is the last
-    // block, and cl lays blocks out in source order (the inlined IsSphereVisible's return is merged into this one)
-    if (NumberOfEnts == 0)
+    if (TheCamera.IsSphereVisible(NewCoords, fRadiusForOffScreenChecks) == false)
     {
-        CCarCtrl::SetCoordsOfScriptCar(pVehicle, NewCoords.x, NewCoords.y, NewCoords.z, true, true);
-        pVehicle->SetHeading(DEGTORAD(NewHeading));
-        return true;
+        MinX = NewCoords.x - fRadiusForOffScreenChecks;
+        MaxX = NewCoords.x + fRadiusForOffScreenChecks;
+
+        MinY = NewCoords.y - fRadiusForOffScreenChecks;
+        MaxY = NewCoords.y + fRadiusForOffScreenChecks;
+
+        MinZ = NewCoords.z - fRadiusForOffScreenChecks;
+        MaxZ = NewCoords.z + fRadiusForOffScreenChecks;
+
+        CWorld::FindMissionEntitiesIntersectingCube(CVector(MinX, MinY, MinZ), CVector(MaxX, MaxY, MaxZ), &NumberOfEnts, 2,
+                                                    NULL, true, true, true);
+
+        if (NumberOfEnts == 0)
+        {
+            CCarCtrl::SetCoordsOfScriptCar(pVehicle, NewCoords.x, NewCoords.y, NewCoords.z, true, true);
+            pVehicle->SetHeading(DEGTORAD(NewHeading));
+            return true;
+        }
     }
     return false;
 }
@@ -1839,9 +1839,6 @@ void CUpsideDownCarCheck::UpdateTimers()
 #pragma optimize_for_size on
 #pragma auto_inline off
 
-// The original loads all three members of each CVector FindNodeCoorsForScript returns before storing them, as cl does
-// once it can read the three-argument CCamera::IsSphereVisible that AttemptToWarpVehicle passes NewCoords to: a
-// Camera.h inline, as in Android's header (docs/symptoms/2026-11-12-1651)
 void CStuckCarCheck::Process()
 {
     UInt32 TimeStep;
@@ -1910,7 +1907,7 @@ void CStuckCarCheck::Process()
 
                         if (bAttemptToWarpThisCarNow)
                         {
-                            if (!TheCamera.IsSphereVisible(pVehicle->GetBoundCentre(), pVehicle->GetBoundRadius()))
+                            if (TheCamera.IsSphereVisible(pVehicle->GetBoundCentre(), pVehicle->GetBoundRadius()) == false)
                             {
                                 if (Cars[loop].NumberOfNodesToCheck < 0)
                                 {
@@ -4065,8 +4062,6 @@ void CTheScripts::Process()
 
     pCurrent = pActiveScripts;
 
-    CLoadingScreen::NewChunkLoaded();
-
     // libGTASA's row 4061 has the `&&` at column 18: with the tab that is `while (pCurrent &&`, 8 characters (` != NULL`)
     // shorter than Android's text (rsw7)
     while (pCurrent && !bBreakOutDueToSingleStep)
@@ -4080,10 +4075,8 @@ void CTheScripts::Process()
 
         pCurrent = pNextOne;
         if (pCurrent && !pCurrent->bActive)
-            break;
+            pCurrent = NULL;
     }
-
-    CLoadingScreen::NewChunkLoaded();
 
     CPedPool &pool = CPools::GetPedPool();
     CPed *pPed;

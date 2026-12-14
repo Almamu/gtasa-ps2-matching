@@ -363,10 +363,10 @@ glabel ProcessOneCommand__14CRunningScriptFv
     /* FAF68 001FADE8 EC0482A3 */  sb         $v0, %gp_rel(D_0066B6DC)($gp)
     /* FAF6C 001FADEC 00000000 */  nop
   .L001FADF0:
-    /* FAF70 001FADF0 4C048287 */  lh         $v0, %gp_rel(D_0066B63C)($gp)
+    /* FAF70 001FADF0 4C048287 */  lh         $v0, %gp_rel(CommandsExecuted__11CTheScripts)($gp)
     /* FAF74 001FADF4 1E02A327 */  addiu      $v1, $sp, 0x21E
     /* FAF78 001FADF8 01004224 */  addiu      $v0, $v0, 0x1
-    /* FAF7C 001FADFC 4C0482A7 */  sh         $v0, %gp_rel(D_0066B63C)($gp)
+    /* FAF7C 001FADFC 4C0482A7 */  sh         $v0, %gp_rel(CommandsExecuted__11CTheScripts)($gp)
     /* FAF80 001FAE00 1400828C */  lw         $v0, 0x14($a0)
     /* FAF84 001FAE04 00004880 */  lb         $t0, 0x0($v0)
     /* FAF88 001FAE08 000068A0 */  sb         $t0, 0x0($v1)
