@@ -746,10 +746,10 @@ void CTheScripts::ProcessWaitingForScriptBrainArray()
 // (block variables take other registers); 1811 keeps its target vehicle in pSecondVehicle; 1839 and 1854 look up the
 // car they check or find; 1813, 1815 and 1823 go through pVehicle, pPed and pObj; 1827's break velocity is a zeroed
 // RwV3d; 1854, 1855 and 1859 read their coordinates through NewX, NewY and NewZ; 1857 clears the compare flag after the
-// lookup; 1867 halves its sizes and keeps the script's coordinates; 1869's target is pSecondPed; 1884 tests the blip's
-// index for -1; 1891 lists every creator. The locals' order is the one that gives the original's registers.
-// TODO(#225): 3253 of 3324 instructions: 1807 holds fLowestFlightHeight in $f16 (ours $f3), and 1867 reads the
-// rotation and works out the sprite's corners in another order.
+// lookup; 1867 halves its sizes, keeps the script's coordinates and reads its rotation into a block constant it turns
+// into radians at the store; 1869's target is pSecondPed; 1884 tests the blip's index for -1; 1891 lists every
+// creator; 1859 passes its last height through fLowestFlightHeight (which Metrowerks then keeps in the call's fifth
+// argument register, $f16, in 1807 too). The locals' order is the one that gives the original's registers.
 Int8 CRunningScript::ProcessCommands1800To1899(Int32 CurrCommand)
 {
     Bool8 LatestCmpFlagResult;
@@ -1422,8 +1422,9 @@ Int8 CRunningScript::ProcessCommands1800To1899(Int32 CurrCommand)
         NewY = *(float *)&ScriptParams[2];
         NewZ = *(float *)&ScriptParams[3];
         fMinHeightAboveTerrain = *(float *)&ScriptParams[4];
+        fLowestFlightHeight = *(float *)&ScriptParams[5];
         ((CAutomobile *)pVehicle)
-            ->TellHeliToGoToCoors(NewX, NewY, NewZ, fMinHeightAboveTerrain, *(float *)&ScriptParams[5]);
+            ->TellHeliToGoToCoors(NewX, NewY, NewZ, fMinHeightAboveTerrain, fLowestFlightHeight);
         pVehicle->AutoPilot.SetMission(CAutoPilot::MISSION_HELI_LAND);
         return 0;
     case COMMAND_GET_STAT_CHANGE_AMOUNT:
@@ -1496,12 +1497,13 @@ Int8 CRunningScript::ProcessCommands1800To1899(Int32 CurrCommand)
         return 0;
     }
     case COMMAND_DRAW_SPRITE_WITH_ROTATION:
+    {
         CollectParameters(10);
         CentreX = *(float *)&ScriptParams[1];
         CentreY = *(float *)&ScriptParams[2];
-        fHeading = DEGTORAD(*(float *)&ScriptParams[5]);
         Width = *(float *)&ScriptParams[3] / 2.0f;
         Height = *(float *)&ScriptParams[4] / 2.0f;
+        const float fRotation = *(float *)&ScriptParams[5];
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].eWindowType =
             WINDOW_SPRITE_WITH_ROTATION;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptSpriteIndex =
@@ -1511,12 +1513,14 @@ Int8 CRunningScript::ProcessCommands1800To1899(Int32 CurrCommand)
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMinY = CentreY - Height;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxX = CentreX + Width;
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectMaxY = CentreY + Height;
-        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectRotation = fHeading;
+        CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectRotation =
+            DEGTORAD(fRotation);
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].ScriptRectColour =
             CRGBA(ScriptParams[6], ScriptParams[7], ScriptParams[8], ScriptParams[9]);
         CTheScripts::IntroRectangles[CTheScripts::NumberOfIntroRectanglesThisFrame].pTitle[0] = '\0';
         CTheScripts::NumberOfIntroRectanglesThisFrame++;
         return 0;
+    }
     case COMMAND_TASK_USE_ATTRACTOR:
     {
         CollectParameters(2);

@@ -661,11 +661,17 @@ Int8 CRunningScript::ProcessCommands1200To1299(Int32 CurrCommand)
         return 0;
     }
     case COMMAND_SET_CAR_MODEL_COMPONENTS:
+    {
         CollectParameters(3);
-        // TODO(#208): the original calls it through its address (lui/addiu/jalr at 0x3a7bd8), where every other call
-        // here, and garages.cpp's in RestoreCar (0x2e8c4c), is a jal; the rest of 1200To1299 matches
-        CVehicleModelInfo::SetComponentsToUse(ScriptParams[1], ScriptParams[2]);
+        // TODO(#1422): the original calls it through its address (lui/addiu/jalr at 0x3a7bd8), where every other call
+        // here, and garages.cpp's in RestoreCar (0x2e8c4c), is a jal. Metrowerks emits that only for a call through a
+        // function pointer it folds to a constant late (a const local pointer, or a cast to another function type);
+        // a named call, (*f)(), a non-const local pointer or a cast to the same type all become a jal, and
+        // #pragma far_call loads the address from the gp area instead. The original's actual form is unknown
+        void (*const pSetComponentsToUse)(int8, int8) = CVehicleModelInfo::SetComponentsToUse;
+        pSetComponentsToUse(ScriptParams[1], ScriptParams[2]);
         return 0;
+    }
     case COMMAND_SWITCH_LIFT_CAMERA:
         return 0;
     case COMMAND_CLOSE_ALL_CAR_DOORS:

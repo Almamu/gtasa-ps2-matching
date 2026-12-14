@@ -1,4 +1,7 @@
 src: src/Game/Control/script7.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- ProcessCommands1200To1299__14CRunningScriptFi
 - ProcessCommands1300To1399__14CRunningScriptFi
+constants:
+  ProcessCommands1200To1299__14CRunningScriptFi+0x44: 0x00650530
