@@ -3645,6 +3645,7 @@ RwMatrixMultiply = 0x00335258; // type:func
 RwMatrixTransform = 0x003352D8; // type:func
 RwMatrixRotate = 0x003354B8; // type:func
 RwMatrixUpdate = 0x003355D0; // type:func
+_rwMatrixOrthogonalError = 0x00335718; // type:func
 RwFreeListCreate = 0x003359D0; // type:func
 func_00335D38 = 0x00335D38; // type:func
 func_003360A8 = 0x003360A8; // type:func
