@@ -427,7 +427,7 @@ nonmatching D_0065B5F0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5F0
-    /* 55B770 0065B5F0 F09E6500 */ .word func_00659EF0
+    /* 55B770 0065B5F0 F09E6500 */ .word __sinit_Bike.cpp
 enddlabel D_0065B5F0
 
 nonmatching D_0065B5F4
