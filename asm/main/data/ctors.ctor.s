@@ -742,7 +742,7 @@ nonmatching D_0065B6A4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6A4
-    /* 55B824 0065B6A4 D0AC6500 */ .word func_0065ACD0
+    /* 55B824 0065B6A4 D0AC6500 */ .word __sinit_VehicleAnimGroupData.cpp
 enddlabel D_0065B6A4
 
 nonmatching D_0065B6A8

@@ -4,6 +4,7 @@ matched:
 - ComputeCriticalBlendTime__17CVehicleAnimGroupFi
 - GetGroup__17CVehicleAnimGroupFi
 - __ct__17CVehicleAnimGroupFv
+- __sinit_VehicleAnimGroupData.cpp
 constants:
   ComputeAnimDoorOffsets__17CVehicleAnimGroupFi+0x68: 0x00652880
   ComputeCriticalBlendTime__17CVehicleAnimGroupFi+0xc: 0x006527E0

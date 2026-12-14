@@ -903,6 +903,9 @@ AE_JETPACK_ROAR_FREQ_RANGE = 0x0066C968;
 AE_SHIRT_FLAP2_BIKE_FREQ_RANGE = 0x0066C974;
 AE_SHIRT_FLAP2_PARACHUTE_FREQ_RANGE = 0x0066C978;
 
+// The vehicle animation groups' main constructor table points to this initializer.
+__sinit_VehicleAnimGroupData.cpp = 0x0065ACD0; // type:func
+
 // AudioEngine's main constructor-table entry at 0x0065B6C8 and the nested audio entity vtables it stores.
 __sinit_AudioEngine.cpp = 0x0065B220; // type:func
 __vt__22CAEFrontendAudioEntity = 0x00662FA0;
