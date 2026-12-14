@@ -614,7 +614,12 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dic
         is_code = sections[s].startswith(".text")
         return f"{by_addr.get(a, f'func_{a:08X}' if is_code else f'D_{a:08X}')}={sections[s]}:0,global," + \
             ("function" if is_code else "object")
-    aliases = [asm_name(s, a) for s, a in constants.items() if s in sections]
+    # A compiler-exported symbol with the retail name already supplies that name.
+    # Local symbols still need a global alias for references from assembly.
+    exported = {name for _, name, info, index, _ in mwobj.Object(obj).symbols()
+                if index and info >> 4 in (mwobj.STB_GLOBAL, mwobj.STB_WEAK)}
+    aliases = [asm_name(s, a) for s, a in constants.items()
+               if s in sections and not (s in exported and by_addr.get(a) == s)]
     # a variable splat split at its members covers the asm files after its first: their names, at their offsets
     sizes = mwobj.section_sizes(obj)
     starts = sorted(asm_objects(t))
