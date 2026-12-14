@@ -5,7 +5,36 @@ extern RwRaster *blitRaster[2];
 extern RwInt32 rasterNum;
 extern RwRect destClipRect;
 
+extern RwInt32 skyRasterExt;
+extern RwInt32 _rwSkyFindMSB(RwUInt32 value);
 extern RwBool _rwSkyRasterClearRect(void *unused, void *rectangle, RwInt32 color);
+
+// The sky driver's raster plugin as the blits use it.
+typedef struct SkyBlitRasterExt
+{
+    RwUInt8 pad0[8];
+    RwUInt32 tex0Low;
+    RwUInt32 tex0High;
+    RwUInt32 paletteOffset;
+    RwUInt16 tex1State;
+    RwUInt8 maxMipLevel;
+    RwUInt8 pad17;
+    RwUInt32 mipTbp1Low;
+    RwUInt32 mipTbp1High;
+    RwUInt32 mipTbp2Low;
+    RwUInt32 mipTbp2High;
+    RwUInt32 sysMemSize;
+    RwUInt32 hasPalette;
+    RwUInt32 texCacheSize;
+    RwUInt8 pad34[2];
+    RwUInt8 flags;
+    RwUInt8 pad37;
+    void *palette;
+    void *mipPixels[7];
+} SkyBlitRasterExt;
+
+// A second set of memory functions the driver frees raster palettes with.
+extern RwMemoryFunctions D_008251E4;
 
 RwBool _rwSkyRasterFinaliseStart(void)
 {
@@ -153,4 +182,106 @@ RwBool scaledSpriteClip(RwRect *source, RwRect *destination)
             return TRUE;
     }
     return FALSE;
+}
+
+// 0x0035C490: name invented. Rebuilds a blit raster's TEX0, MIPTBP and texture cache sizes once the raster
+// render functions have made it a sub raster of their source, freeing the palette and mip level copies it had.
+// TODO(#1269): near-miss. The original keeps 0x4000 in $fp from before the mip loop (and computes `width >> 6`
+// after the loop's pointer set-up), as if both were hoisted out of the loop; the 32-bit depth case keeps its page
+// count in $v1 so its `<< 11` and store aren't cross-jumped with the 16-bit case's; the final stores and the
+// mip loop's set-up are scheduled differently.
+void skyBlitRasterSetTexRegs(RwRaster *raster)
+{
+    SkyBlitRasterExt *ext = RWPLUGINOFFSET(SkyBlitRasterExt, raster, skyRasterExt);
+    RwUInt32 width = 1 << (_rwSkyFindMSB(raster->width - 1) + 1);
+    RwUInt32 height = 1 << (_rwSkyFindMSB(raster->height - 1) + 1);
+    RwInt32 bytesPerPixel = (raster->depth + 7) >> 3;
+    RwInt32 i;
+    RwUInt32 tbw;
+
+    if (ext->palette)
+    {
+        D_008251E4.rwfree(ext->palette);
+        ext->palette = NULL;
+    }
+    tbw = width >> 6;
+    for (i = 0; i < 7; i++)
+    {
+        if (ext->mipPixels[i])
+        {
+            RwFree(ext->mipPixels[i]);
+            ext->mipPixels[i] = NULL;
+        }
+    }
+
+    ext->tex0Low = (tbw ? tbw : 1) << 14 | (_rwSkyFindMSB(width) & 0xF) << 26 |
+                   (_rwSkyFindMSB(height) & 0xF) << 30;
+    ext->tex0High = (_rwSkyFindMSB(height) & 0xF) >> 2;
+    ext->tex1State = 0;
+
+    switch (raster->cFormat & 0x6F)
+    {
+    case rwRASTERFORMAT1555 >> 8:
+        ext->tex0Low |= 0xA00000;
+        ext->tex0High |= 0x2C;
+        break;
+    case (rwRASTERFORMATPAL8 | rwRASTERFORMAT1555) >> 8:
+        ext->tex0High |= 0x50002C;
+        ext->tex0Low |= 0x1300000;
+        ext->tex0High |= 0x20000000;
+        break;
+    case (rwRASTERFORMATPAL8 | rwRASTERFORMAT8888) >> 8:
+        ext->tex0Low |= 0x1300000;
+        ext->tex0High |= 0x2000002C;
+        break;
+    case (rwRASTERFORMATPAL4 | rwRASTERFORMAT1555) >> 8:
+        ext->tex0High |= 0x50002C;
+        ext->tex0Low |= 0x1400000;
+        ext->tex0High |= 0x20000000;
+        break;
+    case (rwRASTERFORMATPAL4 | rwRASTERFORMAT8888) >> 8:
+        ext->tex0Low |= 0x1400000;
+        ext->tex0High |= 0x2000002C;
+        break;
+    case rwRASTERFORMAT888 >> 8:
+        ext->tex0Low |= 0x100000;
+        break;
+    case rwRASTERFORMAT8888 >> 8:
+        ext->tex0High |= 0x2C;
+        break;
+    }
+
+    ext->sysMemSize = height * width * bytesPerPixel;
+
+    // GS pages: 64x32 texels at 32 bits, 64x64 at 16, 128x64 at 8 and 128x128 at 4. Below 32 bits the original
+    // multiplies the page counts in 64 bits (__muldi3, the row count zero-extended), so an unsigned long operand.
+
+    if (raster->depth > 16)
+    {
+        ext->hasPalette = 0;
+        ext->texCacheSize = ((raster->height + 31) / 32) * ((raster->width + 63) / 64) << 11;
+    }
+    else if (raster->depth == 16)
+    {
+        ext->texCacheSize = (RwInt32)(((raster->width + 63) / 64) * (unsigned long)(RwUInt32)((raster->height + 63) / 64)) << 11;
+        ext->hasPalette = 0;
+    }
+    else
+    {
+        RwUInt32 size;
+
+        if (raster->depth == 8)
+            size = (RwInt32)(((raster->width + 127) / 128) * (unsigned long)(RwUInt32)((raster->height + 63) / 64)) << 11;
+        else
+            size = (RwInt32)(((raster->width + 127) / 128) * (unsigned long)(RwUInt32)((raster->height + 127) / 128)) << 11;
+        ext->hasPalette = 1;
+        ext->texCacheSize = size + 0x1000;
+        ext->paletteOffset = (size + 0x800) >> 6;
+    }
+
+    ext->mipTbp2Low = 1 << 14;
+    ext->mipTbp1Low = 1 << 14;
+    ext->maxMipLevel = 0;
+    ext->mipTbp2High = 0x400004;
+    ext->mipTbp1High = 0x400004;
 }

@@ -1,5 +1,6 @@
 src: src/RenderWare/driver/sky2/skyblit.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing -finline-functions -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - _rwSkyRasterClear
 - _rwSkyRasterFinaliseStart

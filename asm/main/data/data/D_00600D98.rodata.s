@@ -46,11 +46,11 @@ dlabel D_00600D98
     /* 500FA8 00600E28 0D000000 */ .word 0x0000000D
     /* 500FAC 00600E2C 48BD3500 */ .word _rwSkyRasterClearRect
     /* 500FB0 00600E30 11000000 */ .word 0x00000011
-    /* 500FB4 00600E34 D8C83500 */ .word func_0035C8D8
+    /* 500FB4 00600E34 D8C83500 */ .word _rwSkyRasterRender
     /* 500FB8 00600E38 12000000 */ .word 0x00000012
-    /* 500FBC 00600E3C 90E43500 */ .word func_0035E490
+    /* 500FBC 00600E3C 90E43500 */ .word _rwSkyRasterRenderScaled
     /* 500FC0 00600E40 13000000 */ .word 0x00000013
-    /* 500FC4 00600E44 F0FA3500 */ .word func_0035FAF0
+    /* 500FC4 00600E44 F0FA3500 */ .word _rwSkyRasterRenderFast
     /* 500FC8 00600E48 0B000000 */ .word 0x0000000B
     /* 500FCC 00600E4C 00163600 */ .word _rwSkyRasterSetContext
     /* 500FD0 00600E50 16000000 */ .word 0x00000016

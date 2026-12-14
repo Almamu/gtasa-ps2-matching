@@ -1706,6 +1706,13 @@ _rwSkyImageGetRaster = 0x003617C0; // type:func
 SkyRasterConvertPalette = 0x00362708; // type:func (invented name)
 splice = 0x008291A0; // size:0x800
 
+// RenderWare's sky2 raster blits (driver/sky2/skyblit.c): the standard raster render, render-scaled and
+// render-fast functions (standard function table at 0x00600E34..0x00600E44) and the TEX0 set-up they share.
+skyBlitRasterSetTexRegs = 0x0035C490; // type:func (invented name)
+_rwSkyRasterRender = 0x0035C8D8; // type:func
+_rwSkyRasterRenderScaled = 0x0035E490; // type:func
+_rwSkyRasterRenderFast = 0x0035FAF0; // type:func
+
 // Sky DMA settings callbacks identified in the SDK badma object.
 _rwDMAYieldCallbackSet = 0x0034F9E0; // type:func
 _rwDMAMinVsyncCntSet = 0x0034F9E8; // type:func
