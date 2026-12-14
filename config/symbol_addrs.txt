@@ -249,6 +249,7 @@ Render_BeforeClouds__13CMovingThingsFv = 0x002E0E70; // type:func
 SpecialEntityCalcCollisionSteps__7CObjectFRbRb = 0x001B33F0; // type:func
 
 // CPlantMgr startup constructs its collision cache and local triangle arrays.
+__sinit_PC_PlantsMgr.cpp = 0x0065A540; // type:func
 __dt__17CPlantColEntEntryFv = 0x0048B950; // type:func
 __ct__17CPlantColEntEntryFv = 0x0048B9A0; // type:func
 __dt__12CPlantLocTriFv = 0x0048B9B0; // type:func

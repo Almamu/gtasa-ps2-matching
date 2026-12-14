@@ -581,7 +581,7 @@ nonmatching D_0065B648
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B648
-    /* 55B7C8 0065B648 40A56500 */ .word func_0065A540
+    /* 55B7C8 0065B648 40A56500 */ .word __sinit_PC_PlantsMgr.cpp
 enddlabel D_0065B648
 
 nonmatching D_0065B64C
