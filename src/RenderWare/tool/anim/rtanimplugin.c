@@ -58,3 +58,49 @@ RwBool RtAnimAnimationDestroy(RtAnimAnimation *animation)
 
     return TRUE;
 }
+
+/* The interpolation schemes live in the toolkit's static table at 0x00835F28. */
+extern RtAnimInterpolatorInfo D_00835F28[];
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+
+enum
+{
+    rtANIMMAXINTERPOLATORS = 16,
+    E_RT_ANIM_INTERP_IDINUSE = 0,
+    E_RT_ANIM_INTERP_BLOCKFULL = 1
+};
+
+#define SetAnimError(code) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_ANIMTOOLKIT; \
+        error.errorCode = func_003331D8(code); \
+        func_003332A0(&error); \
+    } while (0)
+
+RwBool RtAnimRegisterInterpolationScheme(RtAnimInterpolatorInfo *interpInfo)
+{
+    if (RtAnimInterpolatorInfoBlockNumEntries < rtANIMMAXINTERPOLATORS)
+    {
+        RwInt32 i;
+
+        for (i = 0; i < RtAnimInterpolatorInfoBlockNumEntries; i++)
+        {
+            if (D_00835F28[i].typeID == interpInfo->typeID)
+            {
+                SetAnimError(E_RT_ANIM_INTERP_IDINUSE);
+                return FALSE;
+            }
+        }
+
+        D_00835F28[RtAnimInterpolatorInfoBlockNumEntries] = *interpInfo;
+        RtAnimInterpolatorInfoBlockNumEntries++;
+
+        return TRUE;
+    }
+
+    SetAnimError(E_RT_ANIM_INTERP_BLOCKFULL);
+    return FALSE;
+}
