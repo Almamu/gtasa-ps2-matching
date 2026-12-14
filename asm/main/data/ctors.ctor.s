@@ -168,7 +168,7 @@ nonmatching D_0065B55C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B55C
-    /* 55B6DC 0065B55C 608B6500 */ .word func_00658B60
+    /* 55B6DC 0065B55C 608B6500 */ .word __sinit_script.cpp
 enddlabel D_0065B55C
 
 nonmatching D_0065B560
@@ -462,7 +462,7 @@ nonmatching D_0065B604
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B604
-    /* 55B784 0065B604 70A06500 */ .word func_0065A070
+    /* 55B784 0065B604 70A06500 */ .word __sinit_setpieces.cpp
 enddlabel D_0065B604
 
 nonmatching D_0065B608
@@ -686,7 +686,7 @@ nonmatching D_0065B684
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B684
-    /* 55B804 0065B684 50AA6500 */ .word func_0065AA50
+    /* 55B804 0065B684 50AA6500 */ .word __sinit_shopping.cpp
 enddlabel D_0065B684
 
 nonmatching D_0065B688

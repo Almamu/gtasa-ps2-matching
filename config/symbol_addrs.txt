@@ -1033,6 +1033,11 @@ binWorldModule = 0x0066C378; // size:0x8
 // Sends a SWAT ped down the helicopter rope from the call at 0x002FBFDC.
 SendDownSwat__5CHeliFv = 0x002FF5E0; // type:func
 
+// Main constructor table entries for the script, set-piece and shopping initializers.
+__sinit_script.cpp = 0x00658B60; // type:func
+__sinit_setpieces.cpp = 0x0065A070; // type:func
+__sinit_shopping.cpp = 0x0065AA50; // type:func
+
 // The script switch at 0x00527858 and searchlight array initializer at 0x00659DE0.
 SwitchPoliceHelis__5CHeliFb = 0x00300060; // type:func
 __ct__15HeliSearchLightFv = 0x00300090; // type:func
