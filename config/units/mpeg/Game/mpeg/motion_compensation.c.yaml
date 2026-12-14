@@ -1,0 +1,6 @@
+src: src/Game/mpeg/motion_compensation.c
+compiler: ee-gcc2.9-991111
+matched:
+- _motionComp0
+constants:
+  invalidMotionType: 0x0089D388
