@@ -105,6 +105,22 @@ RwReal _rwMatrixNormalError(const RwMatrix *matrix)
     return result;
 }
 
+RwReal _rwMatrixOrthogonalError(const RwMatrix *matrix)
+{
+    RwReal result;
+    const RwV3d *mx = &matrix->right;
+    const RwV3d *my = &matrix->up;
+    const RwV3d *mz = &matrix->at;
+    RwV3d dot;
+
+    dot.x = RwV3dDotProduct(my, mz);
+    dot.y = RwV3dDotProduct(mz, mx);
+    dot.z = RwV3dDotProduct(mx, my);
+    result = RwV3dDotProduct(&dot, &dot);
+
+    return result;
+}
+
 RwReal _rwMatrixIdentityError(const RwMatrix *matrix)
 {
     RwReal result;

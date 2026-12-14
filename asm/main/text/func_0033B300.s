@@ -121,7 +121,7 @@ glabel func_0033B300
     /* 23B628 0033B4A8 00000000 */  nop
     /* 23B62C 0033B4AC 0F000245 */  bc1fl      .L0033B4EC
     /* 23B630 0033B4B0 0C00028E */   lw        $v0, 0xC($s0)
-    /* 23B634 0033B4B4 C6D50C0C */  jal        func_00335718
+    /* 23B634 0033B4B4 C6D50C0C */  jal        _rwMatrixOrthogonalError
     /* 23B638 0033B4B8 2D200002 */   daddu     $a0, $s0, $zero
     /* 23B63C 0033B4BC 36001446 */  c.le.s     $f0, $f20
     /* 23B640 0033B4C0 00000000 */  nop

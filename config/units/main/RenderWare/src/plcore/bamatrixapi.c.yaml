@@ -13,8 +13,9 @@ matched:
 - _rwMatrixIdentityError
 - _rwMatrixNormalError
 - _rwMatrixOpen
+- _rwMatrixOrthogonalError
 - _rwMatrixSetMultFn
 - _rwMatrixSetOptimizations
 constants:
   MatrixMultiply: 0x00333960
-  defaultTolerance.24: 0x0064E1F0
+  defaultTolerance.27: 0x0064E1F0
