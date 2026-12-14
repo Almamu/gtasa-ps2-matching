@@ -159,6 +159,7 @@ matched:
 - __dt__13CRideAnimDataFv
 - __dt__8CVehicleFv
 - __nw__8CVehicleFUi
+- __sinit_Vehicle.cpp
 constants:
   ActivateBomb__8CVehicleFv+0x50: 0x00664F18
   ActivateBomb__8CVehicleFv+0x7c: 0x00664F20
@@ -223,6 +224,20 @@ constants:
   TestBladeColSphere: 0x006974E0
   UpdateTrailerLink__8CVehicleFbb+0x124: 0x00663990
   UpdateWinch__8CVehicleFv+0x44: 0x006639A8
+  __sinit_Vehicle.cpp+0x60: 0x00663264
+  __sinit_Vehicle.cpp+0x6c: 0x00663268
+  __sinit_Vehicle.cpp+0x78: 0x0066326C
+  __sinit_Vehicle.cpp+0x90: 0x00663274
+  __sinit_Vehicle.cpp+0x9c: 0x00663278
+  __sinit_Vehicle.cpp+0x170: 0x0066327C
+  __sinit_Vehicle.cpp+0x178: 0x00663280
+  __sinit_Vehicle.cpp+0x180: 0x00663288
+  __sinit_Vehicle.cpp+0x188: 0x00663290
+  __sinit_Vehicle.cpp+0x1c8: 0x00663294
+  __sinit_Vehicle.cpp+0x1d4: 0x0066329C
+  __sinit_Vehicle.cpp+0x1dc: 0x006632A4
+  __sinit_Vehicle.cpp+0x218: 0x006632AC
+  __sinit_Vehicle.cpp+0x220: 0x006632B0
   gpClumpToAddTo: 0x0066B440
   s_CargoBobGunPos: 0x0064BC30
   s_HarrierGunPos: 0x0064BC60
@@ -279,6 +294,8 @@ copies:
     BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x4fc: 0x0066395C
   UpdateWinch__8CVehicleFv:
     AddPassenger__8CVehicleFP4CPed+0x98: 0x006639A0
+  __sinit_Vehicle.cpp:
+    IsOnItsSide__8CVehicleCFv+0x18: 0x006632A0
 borrows:
   AddExhaustParticles__8CVehicleFv:
     AddExhaustParticles__8CVehicleFv+0x2f4: 0x00663978
@@ -326,3 +343,9 @@ borrows:
     AddWaterSplashParticles__8CVehicleFv+0x334: 0x006639AC
   UpdateTrailerLink__8CVehicleFbb:
     BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x70c: 0x00663848
+  __sinit_Vehicle.cpp:
+    AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663284
+    __sinit_Vehicle.cpp+0x84: 0x00663270
+    __sinit_Vehicle.cpp+0x184: 0x0066328C
+    __sinit_Vehicle.cpp+0x1d0: 0x00663298
+    __sinit_Vehicle.cpp+0x1e0: 0x006632A8

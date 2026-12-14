@@ -144,13 +144,30 @@ static const float HEADLIGHT_ZR350_ANGLE = 40.0f * PI / 180.0f;
 static const float HEADLIGHT_ZR350_RATE = 0.01f;
 
 CColModel CVehicle::m_aSpecialColModel[NUM_SPECIAL_COL_MODELS];
-// The file's .bss, defined last to first of the original's (c1cb58-c1cc5b), as the precompiled header lays out the
-// last defined first; the CVectors are Android's zero ones, which cl puts in .bss after the plain globals and in
-// definition order
+static CColModel TestBladeCol;
+static CCollisionData TestBladeColData;
+static CColSphere TestBladeColSphere;
+
+// The PS2 initializer constructs these positions in storage order after the collision models (0x00658474).
+static const CVector s_HunterGunPos(0.0f, 4.41f, -1.27f);
+static const CVector s_MaverickGunPos(0.0f, 2.85f, -0.5f);
+static const CVector s_PoliceMaverickGunPos(0.0f, 2.85f, -0.5f);
+static const CVector s_SeaSparrowGunPos(-0.5f, 2.4f, -0.785f);
+static const CVector s_CargoBobGunPos(0.0f, 6.87f, -1.65f);
+static const CVector s_MustangGunPos1(2.19f, 1.5f, -0.58f);
+static const CVector s_MustangGunOffset(0.2f, 0.0f, 0.0f);
+static const CVector s_HarrierGunPos(1.48f, 0.44f, -0.52f);
 static const CVector s_TornadoGunPos(0.0f, 0.0f, 0.0f);
+static const CVector s_RCBaronGunPos(0.0f, 0.45f, 0.0f);
+static const CVector s_HunterOrdnancePos(2.17f, 1.0f, -0.8f);
 static const CVector s_SeaSparrowOrdnancePos(0.0f, 0.0f, 0.0f);
+static const CVector s_MustangOrdnancePos(2.19f, 1.5f, -0.58f);
+static const CVector s_HarrierOrdnancePos1(3.7f, 0.98f, -1.02f);
+static const CVector s_HarrierOrdnancePos2(3.92f, 0.98f, -1.02f);
 static const CVector s_TornadoOrdnancePos(0.0f, 0.0f, 0.0f);
 static const CVector s_RCBaronOrdnancePos(0.0f, 0.0f, 0.0f);
+
+// The file's plain .bss globals, defined last to first of the original's (c1cb58-c1cc5b).
 // real name unknown: nothing in the original refers to c1cc20-c1cc2b, between ROTOR_LAST_COL_TIME and s_TornadoGunPos
 // (was the end of unk_c1cc1c)
 int32 vehicleUnreferencedWords[3];
@@ -171,7 +188,7 @@ static RpClump *gpClumpToAddTo;
 
 // The file's .data (8d3498-8d3670) is in Android's line order (libGTASA's DWARF): CVehicle's tweak values, the wheels'
 // burst and spin values, the bike's, the autogyro's and the rotor's, the damage speeds, the driving animations and the
-// differential's springs, then the guns' positions (by GetPlaneGunsPosition). PC adds ROTOR_AUDIO_IMPACT_TIME_MIN/MAX
+// differential's springs. PC adds ROTOR_AUDIO_IMPACT_TIME_MIN/MAX
 // with the rotor's. A global whose value is 0 goes to .bss, so DIFF_DAMP_MULT_X/Z and ROT_DAMP_MULT_Y aren't here.
 float CVehicle::WHEELSPIN_TARGET_RATE = 1.0f;
 float CVehicle::WHEELSPIN_INAIR_TARGET_RATE = 10.0f;
@@ -241,25 +258,6 @@ float ROT_DAMP_MULT_X = -0.02f;
 float ROT_DAMP_MULT_Z = -0.03f;
 
 bool IsVehiclePointerValid_NotInWorld(CVehicle *pVehicle);
-
-static const CVector s_HunterGunPos(0.0f, 4.41f, -1.27f);
-static const CVector s_MaverickGunPos(0.0f, 2.85f, -0.5f);
-static const CVector s_PoliceMaverickGunPos(0.0f, 2.85f, -0.5f);
-static const CVector s_SeaSparrowGunPos(-0.5f, 2.4f, -0.785f);
-static const CVector s_CargoBobGunPos(0.0f, 6.87f, -1.65f);
-static const CVector s_MustangGunPos1(2.19f, 1.5f, -0.58f);
-static const CVector s_MustangGunOffset(0.2f, 0.0f, 0.0f);
-static const CVector s_HarrierGunPos(1.48f, 0.44f, -0.52f);
-static const CVector s_RCBaronGunPos(0.0f, 0.45f, 0.0f);
-
-static const CVector s_HunterOrdnancePos(2.17f, 1.0f, -0.8f);
-static const CVector s_MustangOrdnancePos(2.19f, 1.5f, -0.58f);
-static const CVector s_HarrierOrdnancePos1(3.7f, 0.98f, -1.02f);
-static const CVector s_HarrierOrdnancePos2(3.92f, 0.98f, -1.02f);
-
-static CColModel TestBladeCol;
-static CCollisionData TestBladeColData;
-static CColSphere TestBladeColSphere;
 
 // a random value from lo to hi in steps of 1/10000, lo added last (placeholder name). libGTASA's rows put all of
 // vel.z's right-hand side (Vehicle.cpp:6994, the rand, the modulo, both multiplies and the add of 0) at its first

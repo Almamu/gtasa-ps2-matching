@@ -119,7 +119,7 @@ nonmatching D_0065B540
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B540
-    /* 55B6C0 0065B540 30846500 */ .word func_00658430
+    /* 55B6C0 0065B540 30846500 */ .word __sinit_Vehicle.cpp
 enddlabel D_0065B540
 
 nonmatching D_0065B544
