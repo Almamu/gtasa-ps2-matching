@@ -434,7 +434,7 @@ nonmatching D_0065B5F4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5F4
-    /* 55B774 0065B5F4 E09F6500 */ .word func_00659FE0
+    /* 55B774 0065B5F4 E09F6500 */ .word __sinit_windmodifiers.cpp
 enddlabel D_0065B5F4
 
 nonmatching D_0065B5F8
@@ -658,7 +658,7 @@ nonmatching D_0065B674
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B674
-    /* 55B7F4 0065B674 30A96500 */ .word func_0065A930
+    /* 55B7F4 0065B674 30A96500 */ .word __sinit_birds.cpp
 enddlabel D_0065B674
 
 nonmatching D_0065B678
