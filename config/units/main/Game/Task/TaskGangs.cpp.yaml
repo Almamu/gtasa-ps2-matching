@@ -38,6 +38,7 @@ matched:
 - ControlSubTask__23CTaskGoToVehicleAndLeanFP4CPed
 - ControlSubTask__24CTaskComplexGangFollowerFP4CPed
 - ControlSubTask__27CTaskComplexGangJoinRespondFP4CPed
+- ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed
 - ControlSubTask__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed
 - CreateFirstSubTask__18CTaskGangHasslePedFP4CPed
 - CreateFirstSubTask__22CTaskComplexGangLeaderFP4CPed
@@ -182,6 +183,13 @@ constants:
   ControlSubTask__24CTaskComplexGangFollowerFP4CPed+0x10d8: 0x00651DF0
   ControlSubTask__27CTaskComplexGangJoinRespondFP4CPed+0xd0: 0x006683A8
   ControlSubTask__27CTaskComplexGangJoinRespondFP4CPed+0x130: 0x006683B0
+  ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed+0x794: 0x006683D0
+  ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed+0x7f0: 0x006683D8
+  ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed+0x9a8: 0x006683E0
+  ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed+0xa14: 0x006683E8
+  ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed+0xa78: 0x00663890
+  ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed+0xe04: 0x006683F0
+  ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed+0xe28: 0x006683F8
   CreateFirstSubTask__23CTaskComplexSignalAtPedFP4CPed+0x50: 0x00626990
   CreateNextSubTask__22CTaskComplexPassObjectFP4CPed+0x4c: 0x006269A0
   CreateNextSubTask__29CTaskComplexProstituteSolicitFP4CPed+0xc8: 0x006269B8

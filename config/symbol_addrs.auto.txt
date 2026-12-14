@@ -8308,6 +8308,7 @@ IsTaskValid__29CTaskComplexProstituteSolicitFP4CPedP4CPed = 0x004E6BB0; // type:
 GetRidOfPlayerProstitute__29CTaskComplexProstituteSolicitFv = 0x004E6E30; // type:func
 CreateFirstSubTask__29CTaskComplexProstituteSolicitFP4CPed = 0x004E6E90; // type:func
 CreateNextSubTask__29CTaskComplexProstituteSolicitFP4CPed = 0x004E6FB0; // type:func
+ControlSubTask__29CTaskComplexProstituteSolicitFP4CPed = 0x004E72F0; // type:func
 CreateSubTask__29CTaskComplexProstituteSolicitFiP4CPed = 0x004E81D0; // type:func
 Clone__29CTaskComplexProstituteSolicitCFv = 0x004E85C0; // type:func
 GetTaskType__29CTaskComplexProstituteSolicitCFv = 0x004E8600; // type:func
