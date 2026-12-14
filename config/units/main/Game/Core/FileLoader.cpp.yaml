@@ -15,6 +15,7 @@ matched:
 - LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
 - LoadObjectInstance__11CFileLoaderFPCc
 - SetRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
+- __sinit_FileLoader.cpp
 constants:
   ClumpAtomicCloneAndAttach__FP8RpAtomicPv: 0x003C7680
   LoadObjectInstance__11CFileLoaderFPCc+0x4: 0x00624B20

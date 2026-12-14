@@ -511,7 +511,7 @@ nonmatching D_0065B620
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B620
-    /* 55B7A0 0065B620 40A26500 */ .word func_0065A240
+    /* 55B7A0 0065B620 40A26500 */ .word __sinit_FileLoader.cpp
 enddlabel D_0065B620
 
 nonmatching D_0065B624
