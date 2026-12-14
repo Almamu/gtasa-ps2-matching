@@ -639,9 +639,6 @@ void CShadows::StoreCarLightShadow(CVehicle *pCar, s_native ID, RwTexture *pText
     }
 }
 
-float MAX_DISTANCE_PED_SHADOWS = 15.0f;
-float MAX_DISTANCE_PED_SHADOWS_SQR = MAX_DISTANCE_PED_SHADOWS * MAX_DISTANCE_PED_SHADOWS;
-
 #pragma push
 #pragma inline_depth(3)  // The PS2 inlines the camera frustum tests here.
 // Invented name. The PS2 calls this from the ped shadow visibility check (0x1151E8).
