@@ -27,6 +27,10 @@
 
 // the PS2 inlines deeper here: AddSparks' CVector temporaries are built in place (0x485C94)
 #pragma inline_depth(8)
+inline Fx_c::Fx_c()
+{
+}
+
 Fx_c g_fx;
 
 // Android's (fx.cpp:20-21), the file's .data (8a6220); nothing on PC reads them
@@ -36,10 +40,6 @@ float g_windStrength = 1.0f;
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's fx.cpp has 160 of their 160 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
-
-Fx_c::Fx_c()
-{
-}
 
 Fx_c::~Fx_c()
 {

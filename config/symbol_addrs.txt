@@ -577,6 +577,9 @@ __ct__20CFollowLeaderOffSetsFv = 0x004ADA90; // type:func
 // Events.cpp initializer referenced by the main constructor table at 0x0065B62C.
 __sinit_Events.cpp = 0x0065A310; // type:func
 
+// The fx.cpp initializer at main constructor-table slot 0x0065B644 constructs the entity-FX list.
+__sinit_fx.cpp = 0x0065A530; // type:func
+
 // PedAttractor.cpp initializer referenced by the main constructor table at 0x0065B5FC.
 __sinit_PedAttractor.cpp = 0x0065A010; // type:func
 // TaskAttack.cpp initializer referenced by the main constructor table at 0x0065B630.
