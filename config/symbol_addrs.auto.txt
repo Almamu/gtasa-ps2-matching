@@ -7746,6 +7746,7 @@ Clone__35CTaskComplexFollowLeaderInFormationCFv = 0x004B0530; // type:func
 GetTaskType__35CTaskComplexFollowLeaderInFormationCFv = 0x004B05F0; // type:func
 __ct__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP7CEntityif = 0x004B0600; // type:func
 __dt__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_Fv = 0x004B06D0; // type:func
+Clone__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_CFv = 0x004B0780; // type:func
 GetTaskType__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_CFv = 0x004B0880; // type:func
 CreateNextSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed = 0x004B0890; // type:func
 CreateFirstSubTask__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FP4CPed = 0x004B08A0; // type:func

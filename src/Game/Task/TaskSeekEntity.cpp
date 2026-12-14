@@ -1,3 +1,5 @@
+// The PS2 clone inlines the seek calculator and its offset vector constructor.
+#pragma inline_depth(4)
 #pragma auto_inline on
 #include "../Peds/PedGroup.h"
 #include "TaskSeekEntity.h"
