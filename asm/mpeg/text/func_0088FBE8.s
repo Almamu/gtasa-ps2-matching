@@ -25,7 +25,7 @@ glabel func_0088FBE8
     /* 2298 0088FC18 A000B4FF */  sd         $s4, 0xA0($sp)
     /* 229C 0088FC1C 9000B3FF */  sd         $s3, 0x90($sp)
     /* 22A0 0088FC20 8000B2FF */  sd         $s2, 0x80($sp)
-    /* 22A4 0088FC24 9A48220C */  jal        func_00892268
+    /* 22A4 0088FC24 9A48220C */  jal        _sceMpegSliceA0
     /* 22A8 0088FC28 7000B1FF */   sd        $s1, 0x70($sp)
     /* 22AC 0088FC2C B0004014 */  bnez       $v0, .L0088FEF0
     /* 22B0 0088FC30 D000BFDF */   ld        $ra, 0xD0($sp)
