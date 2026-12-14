@@ -22,7 +22,7 @@ extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 s
 extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
 extern RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material);
 extern RpMaterial *func_0037D8E8(RwStream *stream);
-extern const RpMaterial *func_0037DC68(const RpMaterial *material, RwStream *stream);
+extern const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStream *stream);
 
 #define SetWorldError(args) \
     do \
@@ -263,7 +263,7 @@ const RpMaterialList *_rpMaterialListStreamWrite(const RpMaterialList *matList, 
 
         if (j < 0)
         {
-            if (!func_0037DC68(matList->materials[i], stream))
+            if (!RpMaterialStreamWrite(matList->materials[i], stream))
                 return NULL;
         }
     }

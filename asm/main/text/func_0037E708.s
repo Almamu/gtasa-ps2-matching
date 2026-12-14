@@ -151,7 +151,7 @@ glabel func_0037E708
     /* 27EA78 0037E8F8 0000228E */  lw         $v0, 0x0($s1)
     /* 27EA7C 0037E8FC 2D288002 */  daddu      $a1, $s4, $zero
     /* 27EA80 0037E900 21106202 */  addu       $v0, $s3, $v0
-    /* 27EA84 0037E904 1AF70D0C */  jal        func_0037DC68
+    /* 27EA84 0037E904 1AF70D0C */  jal        RpMaterialStreamWrite
     /* 27EA88 0037E908 0000448C */   lw        $a0, 0x0($v0)
     /* 27EA8C 0037E90C 08004010 */  beqz       $v0, .L0037E930
     /* 27EA90 0037E910 2D100000 */   daddu     $v0, $zero, $zero

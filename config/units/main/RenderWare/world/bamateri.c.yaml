@@ -11,6 +11,7 @@ matched:
 - RpMaterialSetStreamRightsCallBack
 - RpMaterialSetTexture
 - RpMaterialStreamGetSize
+- RpMaterialStreamWrite
 - RpMaterialValidatePlugins
 - _rpMaterialClose
 - _rpMaterialOpen
