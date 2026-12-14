@@ -1,5 +1,6 @@
 // the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
 #pragma auto_inline on
+#pragma inline_depth(2)
 #include "clothes.h"
 #include "ClothesBuilder.h"
 #include "../Animation/AnimManager.h"
@@ -38,7 +39,6 @@ int32 CClothes::ms_clothesImageId;
 // libGTASA DWARF: clothes.cpp:35, a file static there (was PlayerClothes, the label's name)
 CPedClothesDesc gOldClothesState;
 
-#pragma auto_inline off
 void CPedClothesDesc::Initialise()
 {
     int32 i;
@@ -50,7 +50,6 @@ void CPedClothesDesc::Initialise()
     m_fatStat = 0.0f;
     m_strengthStat = 0.0f;
 }
-#pragma auto_inline on
 
 void CPedClothesDesc::SetModel(uint32 model, int32 modelType)
 {
@@ -319,10 +318,14 @@ AssocGroupId CClothes::GetPlayerMotionGroupToLoad()
 }
 #pragma auto_inline on
 
+// Keep the standalone constructor's call to Initialise while the startup can inline both.
+#pragma push
+#pragma inline_depth(0)
 CPedClothesDesc::CPedClothesDesc()
 {
     Initialise();
 }
+#pragma pop
 
 void CPedClothesDesc::SetTextureAndModel(uint32 tex, uint32 model, int32 texType)
 {

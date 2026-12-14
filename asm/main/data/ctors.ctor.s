@@ -665,7 +665,7 @@ nonmatching D_0065B678
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B678
-    /* 55B7F8 0065B678 50A96500 */ .word func_0065A950
+    /* 55B7F8 0065B678 50A96500 */ .word __sinit_clothes.cpp
 enddlabel D_0065B678
 
 nonmatching D_0065B67C
