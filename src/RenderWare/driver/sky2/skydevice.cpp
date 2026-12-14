@@ -1,6 +1,8 @@
 #include <rwcore.h>
 #include <string.h>
 
+#include "RenderWare/src/plcore/baerr.h"
+
 extern "C" RwInt32 RwRasterRegisterPlugin(RwInt32 size, RwUInt32 id, RwPluginObjectConstructor construct,
                                            RwPluginObjectDestructor destruct, RwPluginObjectCopy copy);
 extern "C" RwInt32 RwTextureRegisterPluginStream(RwUInt32 id, RwPluginDataChunkReadCallBack read,
@@ -48,6 +50,8 @@ extern "C" RwBool _rwDeviceRegisterPlugin()
 extern "C" RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
 extern "C" RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
 
+struct SkyTextureCacheEntry;
+
 struct SkyRasterStreamState
 {
     RwUInt8 rasterState[0x14];
@@ -57,6 +61,8 @@ struct SkyRasterStreamState
     RwUInt32 paletteDataSize;
     RwUInt8 rasterState30[0x36 - 0x30];
     RwUInt8 twiddlingFlags;
+    RwUInt8 rasterState37[0x58 - 0x37];
+    SkyTextureCacheEntry *cacheEntry;
 };
 
 static RwStream *SkyMipmapStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32, RwInt32)
@@ -220,6 +226,67 @@ extern "C" RwBool SkyRasterLockPalette(void *paletteOut, void *rasterIn, RwInt32
             raster->privateFlags |= rwRASTERPALETTELOCKEDWRITE;
         if (lockMode & rwRASTERLOCKREAD)
             raster->privateFlags |= rwRASTERPALETTELOCKEDREAD;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
+extern "C" RwInt32 func_003331D8(RwInt32 code, ...);
+extern "C" RwError *func_003332A0(RwError *error);
+extern "C" RwBool func_00368618(RwRaster *raster);
+extern "C" void SyncDCache(void *start, void *end);
+
+enum
+{
+    rwID_COREPLUGIN = 1,
+    rwRASTERGAMMACORRECTED = 1,
+    E_RW_INVRASTERFORMAT = 0x8000000D,
+    skyCACHE_LINE_SIZE = 128
+};
+
+extern "C" RwBool SkyRasterUnlockPalette(void *, void *rasterIn, RwInt32)
+{
+    RwRaster *raster = static_cast<RwRaster *>(rasterIn);
+    const RwUInt32 format = RwRasterGetFormat(raster);
+    if (format & (rwRASTERFORMATPAL4 | rwRASTERFORMATPAL8))
+    {
+        RwUInt8 *palette = raster->palette;
+        if (palette)
+        {
+            RwInt32 numColors;
+            RwInt32 bytes;
+
+            if (format & rwRASTERFORMATPAL4)
+                numColors = 16;
+            else
+                numColors = 256;
+
+            switch (format & rwRASTERFORMATPIXELFORMATMASK)
+            {
+            case rwRASTERFORMAT1555:
+                bytes = numColors * 2;
+                break;
+            case rwRASTERFORMAT8888:
+                bytes = numColors * 4;
+                break;
+            default:
+                RWERRORCORE((E_RW_INVRASTERFORMAT));
+                return FALSE;
+            }
+
+            if (raster->cFlags & skyRASTER_RETAIN_PALETTE_CACHE)
+            {
+                if ((raster->privateFlags & rwRASTERGAMMACORRECTED) != 0 &&
+                    RWPLUGINOFFSET(SkyRasterStreamState, raster, skyRasterExt)->cacheEntry)
+                    func_00368618(raster);
+            }
+            else
+                SyncDCache(palette, palette + bytes + skyCACHE_LINE_SIZE - 1);
+
+            raster->privateFlags &= ~(rwRASTERPALETTELOCKEDREAD | rwRASTERPALETTELOCKEDWRITE);
+        }
         return TRUE;
     }
     return FALSE;
