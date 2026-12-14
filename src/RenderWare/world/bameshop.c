@@ -176,6 +176,8 @@ static void _rpTriStripGetStrip(RwLLLink *link, RpTriStripPolygon **polygon1, Rp
 static RpMesh *SortPolygonsInTriListMesh(RpMesh *mesh, RpMeshHeader *meshHeader, void *pData);
 RpMeshHeader *_rpMeshOptimise(RpBuildMesh *mesh, RwUInt32 flags);
 
+extern RpMeshHeader *RpBuildMeshGenerateDefaultTriStrip(RpBuildMesh *buildMesh, void *data);
+
 static RpMeshopStatic MeshopStatic = {{0, 0, 0, 0, 0}, RpBuildMeshGenerateDefaultTriStrip, NULL};
 
 /* The order of two triangles for the mesh builder's sort: translucent materials last, then by raster, pipeline,
@@ -2580,26 +2582,6 @@ RpMeshHeader *RpBuildMeshGenerateTrivialTriStrip(RpBuildMesh *buildMesh, void *d
     return result;
 }
 
-RpMeshHeader *RpBuildMeshGenerateDefaultTriStrip(RpBuildMesh *buildMesh, void *data)
-{
-    return TriStripMeshGenerate(buildMesh, FALSE, TRUE);
-}
-
-RpMeshHeader *RpBuildMeshGenerateDefaultIgnoreWindingTriStrip(RpBuildMesh *buildMesh, void *data)
-{
-    return TriStripMeshGenerate(buildMesh, FALSE, FALSE);
-}
-
-RpMeshHeader *RpBuildMeshGeneratePreprocessTriStrip(RpBuildMesh *buildMesh, void *data)
-{
-    return TriStripMeshGenerate(buildMesh, TRUE, TRUE);
-}
-
-RpMeshHeader *RpBuildMeshGeneratePreprocessIgnoreWindingTriStrip(RpBuildMesh *buildMesh, void *data)
-{
-    return TriStripMeshGenerate(buildMesh, TRUE, FALSE);
-}
-
 /* Inlined into BuildMeshGenerateExhaustiveTriStrip, its only caller, in the SDK's object as here (VC6 does so by itself).
  * Each trial strip counts from a copy of trisUsed, as libGTASA's DWARF and columns give it (rwline2): startTrisUsed
  * (line 1512 of its source, beside source), `trisUsed = startTrisUsed + 1 +` with TriStripFollow on the next line
@@ -3005,16 +2987,6 @@ static RpMeshHeader *BuildMeshGenerateExhaustiveTriStrip(RpBuildMesh *buildMesh,
     RwFree(outMeshInfo);
 
     return result;
-}
-
-RpMeshHeader *RpBuildMeshGenerateExhaustiveTriStrip(RpBuildMesh *buildMesh, void *data)
-{
-    return BuildMeshGenerateExhaustiveTriStrip(buildMesh, data, TRUE);
-}
-
-RpMeshHeader *RpBuildMeshGenerateExhaustiveIgnoreWindingTriStrip(RpBuildMesh *buildMesh, void *data)
-{
-    return BuildMeshGenerateExhaustiveTriStrip(buildMesh, data, FALSE);
 }
 
 RwUInt32 RpTriStripDefaultCost(RpTriStripPolygon *startPolygon, RwUInt32 testFrame, void *data)
@@ -3478,36 +3450,6 @@ RpMeshHeader *RpBuildMeshGenerateTriStrip(RpBuildMesh *buildMesh, void *data)
     RwFree(triangles);
 
     return header;
-}
-
-RwBool RpMeshSetTriStripMethod(RpTriStripMeshCallBack callback, void *data)
-{
-    if (callback)
-    {
-        MeshopStatic.meshTristripMethod = callback;
-        MeshopStatic.data = data;
-    }
-    else
-    {
-        MeshopStatic.meshTristripMethod = RpBuildMeshGenerateDefaultTriStrip;
-        MeshopStatic.data = NULL;
-    }
-
-    return TRUE;
-}
-
-RwBool RpMeshGetTriStripMethod(RpTriStripMeshCallBack *callback, void **data)
-{
-    if (callback)
-    {
-        *callback = MeshopStatic.meshTristripMethod;
-    }
-    if (data)
-    {
-        *data = MeshopStatic.data;
-    }
-
-    return TRUE;
 }
 
 /* The material count's test is `>= 2`, where Android has `> 1`: VC6 then keeps the original's two tests of
