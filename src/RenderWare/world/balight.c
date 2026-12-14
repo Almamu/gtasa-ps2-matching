@@ -76,7 +76,7 @@ static void LightTidyDestroyLight(void *object, void *data)
     RpLightDestroy(object);
 }
 
-static RwObjectHasFrame *LightSync(RwObjectHasFrame *object)
+RwObjectHasFrame *LightSync(RwObjectHasFrame *object)
 {
     return object;
 }

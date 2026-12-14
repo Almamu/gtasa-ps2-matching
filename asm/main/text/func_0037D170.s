@@ -30,11 +30,11 @@ glabel RpLightCreate
     /* 27D334 0037D1B4 03000724 */   addiu     $a3, $zero, 0x3
     /* 27D338 0037D1B8 01000224 */  addiu      $v0, $zero, 0x1
     /* 27D33C 0037D1BC 020000A2 */  sb         $zero, 0x2($s0)
-    /* 27D340 0037D1C0 3800033C */  lui        $v1, %hi(func_0037D670)
+    /* 27D340 0037D1C0 3800033C */  lui        $v1, %hi(LightSync)
     /* 27D344 0037D1C4 010012A2 */  sb         $s2, 0x1($s0)
     /* 27D348 0037D1C8 2C000626 */  addiu      $a2, $s0, 0x2C
     /* 27D34C 0037D1CC 030002A2 */  sb         $v0, 0x3($s0)
-    /* 27D350 0037D1D0 70D66324 */  addiu      $v1, $v1, %lo(func_0037D670)
+    /* 27D350 0037D1D0 70D66324 */  addiu      $v1, $v1, %lo(LightSync)
     /* 27D354 0037D1D4 000007A2 */  sb         $a3, 0x0($s0)
     /* 27D358 0037D1D8 6000043C */  lui        $a0, %hi(lightTKList)
     /* 27D35C 0037D1DC 803F013C */  lui        $at, (0x3F800000 >> 16)

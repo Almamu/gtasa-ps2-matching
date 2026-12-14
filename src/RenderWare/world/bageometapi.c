@@ -203,3 +203,29 @@ RwPluginRegEntry *_rpGeometryGetTKListFirstRegEntry(void)
 {
     return geometryTKList.firstRegEntry;
 }
+
+RpGeometry *RpGeometryCreateSpace(RwReal radius)
+{
+    RpGeometry *geometry;
+
+    geometry = RpGeometryCreate(0, 0, 0);
+
+    if (geometry)
+    {
+        RpMorphTarget *morphTarget = geometry->morphTarget;
+
+        morphTarget->boundingSphere.center.x = 0.0f;
+        morphTarget->boundingSphere.center.y = 0.0f;
+        morphTarget->boundingSphere.center.z = 0.0f;
+        morphTarget->boundingSphere.radius = radius;
+    }
+
+    if (!RpGeometryUnlock(geometry))
+    {
+        RpGeometryDestroy(geometry);
+
+        return NULL;
+    }
+
+    return geometry;
+}
