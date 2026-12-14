@@ -11289,6 +11289,7 @@ pIdleScripts__11CTheScripts = 0x0066B60C;
 OnAMissionFlag__11CTheScripts = 0x0066B610;
 LastMissionPassedTime__11CTheScripts = 0x0066B614;
 NumberOfUsedObjects__11CTheScripts = 0x0066B61C;
+NumberOfIntroTextLinesThisFrame__11CTheScripts = 0x0066B620;
 bUseMessageFormatting__11CTheScripts = 0x0066B628;
 MessageCentre__11CTheScripts = 0x0066B62C;
 MessageWidth__11CTheScripts = 0x0066B630;

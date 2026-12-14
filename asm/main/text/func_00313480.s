@@ -2285,7 +2285,7 @@ glabel func_00313480
     /* 2156BC 0031553C B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 2156C0 00315540 0B004010 */  beqz       $v0, .L00315570
     /* 2156C4 00315544 00000000 */   nop
-    /* 2156C8 00315548 30048497 */  lhu        $a0, %gp_rel(D_0066B620)($gp)
+    /* 2156C8 00315548 30048497 */  lhu        $a0, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 2156CC 0031554C 7000023C */  lui        $v0, %hi(D_006F9583)
     /* 2156D0 00315550 83954224 */  addiu      $v0, $v0, %lo(D_006F9583)
     /* 2156D4 00315554 01000524 */  addiu      $a1, $zero, 0x1
@@ -2296,7 +2296,7 @@ glabel func_00313480
     /* 2156E8 00315568 09000010 */  b          .L00315590
     /* 2156EC 0031556C 000045A0 */   sb        $a1, 0x0($v0)
   .L00315570:
-    /* 2156F0 00315570 30048497 */  lhu        $a0, %gp_rel(D_0066B620)($gp)
+    /* 2156F0 00315570 30048497 */  lhu        $a0, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 2156F4 00315574 7000023C */  lui        $v0, %hi(D_006F9583)
     /* 2156F8 00315578 83954224 */  addiu      $v0, $v0, %lo(D_006F9583)
     /* 2156FC 0031557C 00190400 */  sll        $v1, $a0, 4
@@ -2346,7 +2346,7 @@ glabel func_00313480
     /* 215794 00315614 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 215798 00315618 0B004010 */  beqz       $v0, .L00315648
     /* 21579C 0031561C 00000000 */   nop
-    /* 2157A0 00315620 30048497 */  lhu        $a0, %gp_rel(D_0066B620)($gp)
+    /* 2157A0 00315620 30048497 */  lhu        $a0, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 2157A4 00315624 7000023C */  lui        $v0, %hi(D_006F9584)
     /* 2157A8 00315628 84954224 */  addiu      $v0, $v0, %lo(D_006F9584)
     /* 2157AC 0031562C 01000524 */  addiu      $a1, $zero, 0x1
@@ -2357,7 +2357,7 @@ glabel func_00313480
     /* 2157C0 00315640 09000010 */  b          .L00315668
     /* 2157C4 00315644 000045A0 */   sb        $a1, 0x0($v0)
   .L00315648:
-    /* 2157C8 00315648 30048497 */  lhu        $a0, %gp_rel(D_0066B620)($gp)
+    /* 2157C8 00315648 30048497 */  lhu        $a0, %gp_rel(NumberOfIntroTextLinesThisFrame__11CTheScripts)($gp)
     /* 2157CC 0031564C 7000023C */  lui        $v0, %hi(D_006F9584)
     /* 2157D0 00315650 84954224 */  addiu      $v0, $v0, %lo(D_006F9584)
     /* 2157D4 00315654 00190400 */  sll        $v1, $a0, 4
