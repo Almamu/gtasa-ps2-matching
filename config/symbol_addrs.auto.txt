@@ -3780,6 +3780,7 @@ TextureDefaultRead = 0x00346AB8; // type:func
 TextureDefaultFind = 0x00346B00; // type:func
 _rwObjectHasFrameSetFrame = 0x00346B88; // type:func
 _rwImageFindAlphaType = 0x00346C28; // type:func
+RwPalQuantTerm = 0x0034CA70; // type:func
 GetIndex = 0x0034CFB0; // type:func
 rwDMAHandler = 0x0034D118; // type:func
 func_0034DD70 = 0x0034DD70; // type:func

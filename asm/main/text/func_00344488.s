@@ -244,7 +244,7 @@ glabel func_00344488
     /* 244958 003447D8 D1FF4014 */  bnez       $v0, .L00344720
     /* 24495C 003447DC 08005226 */   addiu     $s2, $s2, 0x8
   .L003447E0:
-    /* 244960 003447E0 9C320D0C */  jal        func_0034CA70
+    /* 244960 003447E0 9C320D0C */  jal        RwPalQuantTerm
     /* 244964 003447E4 2D20A003 */   daddu     $a0, $sp, $zero
     /* 244968 003447E8 01000224 */  addiu      $v0, $zero, 0x1
   .L003447EC:
