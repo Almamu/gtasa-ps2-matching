@@ -3402,9 +3402,6 @@ CTaskComplexGoToPointAnyMeans::CTaskComplexGoToPointAnyMeans(const int iMoveStat
 {
 }
 
-// set from CTaskSimpleGoTo's by its own dynamic initialiser (852860), into this file's .bss (c18db4), where TaskCar.cpp
-// and script8.cpp read it: the original's .rdata has no 0.5f for it, Android's text has the constant
-const float CTaskComplexGoToPointAnyMeans::ms_fTargetRadius = CTaskSimpleGoTo::ms_fTargetRadius;
 const float CTaskComplexGoToPointAnyMeans::ms_fOnFootDistance = 50.0f;
 
 CTaskComplexGoToPointAnyMeans::CTaskComplexGoToPointAnyMeans(const int iMoveState, const CVector &vTarget,
@@ -4399,3 +4396,5 @@ const float CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance = 2.0f;
 
 // PS2: defined after its uses, which read it from memory (454400)
 const float CTaskSimpleGoTo::ms_fTargetRadius = 0.5f;
+// The PS2 constant-initializes this radius before the startup routine at 0x0065A430.
+const float CTaskComplexGoToPointAnyMeans::ms_fTargetRadius = CTaskSimpleGoTo::ms_fTargetRadius;

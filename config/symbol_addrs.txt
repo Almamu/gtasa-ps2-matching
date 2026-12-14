@@ -1257,6 +1257,11 @@ MarkSurroundingEntitiesForCollisionWithTrain__F7CVectorfP7CEntity = 0x002B7920; 
 RemoveRandomPassenger__6CTrainFv = 0x002B7EA0; // type:func
 // Passenger boarding called by CTrain::ProcessControl.
 AddNearbyPedAsRandomPassenger__6CTrainFv = 0x002B80F0; // type:func
+// The TaskGoTo.cpp initializer at main constructor-table slot 0x0065B63C constructs the route objects.
+__sinit_TaskGoTo.cpp = 0x0065A430; // type:func
+ms_pointRoute__28CTaskComplexFollowPointRoute = 0x00840350;
+ms_patrolRoute__29CTaskComplexFollowPatrolRoute = 0x008403C0;
+
 // Main constructor table entries for the train, water-creature and quad-bike initializers.
 __sinit_train.cpp = 0x00659A40; // type:func
 __sinit_WaterCreatures.cpp = 0x0065A110; // type:func

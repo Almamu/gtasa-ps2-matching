@@ -912,12 +912,12 @@ glabel func_0049D820
     /* 39E6A8 0049E528 0D004010 */  beqz       $v0, .L0049E560
     /* 39E6AC 0049E52C 00000000 */   nop
     /* 39E6B0 0049E530 80BF033C */  lui        $v1, (0xBF800000 >> 16)
-    /* 39E6B4 0049E534 8400063C */  lui        $a2, %hi(D_00840350)
+    /* 39E6B4 0049E534 8400063C */  lui        $a2, %hi(ms_pointRoute__28CTaskComplexFollowPointRoute)
     /* 39E6B8 0049E538 00688344 */  mtc1       $v1, $f13
     /* 39E6BC 0049E53C 2D280002 */  daddu      $a1, $s0, $zero
     /* 39E6C0 0049E540 06A30046 */  mov.s      $f12, $f20
     /* 39E6C4 0049E544 2D204000 */  daddu      $a0, $v0, $zero
-    /* 39E6C8 0049E548 5003C624 */  addiu      $a2, $a2, %lo(D_00840350)
+    /* 39E6C8 0049E548 5003C624 */  addiu      $a2, $a2, %lo(ms_pointRoute__28CTaskComplexFollowPointRoute)
     /* 39E6CC 0049E54C 02000724 */  addiu      $a3, $zero, 0x2
     /* 39E6D0 0049E550 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 39E6D4 0049E554 4CC9100C */  jal        __ct__27CTaskComplexDrivePointRouteFP8CVehicleRC11CPointRoutefiifi

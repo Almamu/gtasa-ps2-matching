@@ -3184,8 +3184,8 @@ glabel func_004D1080
     /* 3D3F18 004D3D98 A5010010 */  b          .L004D4430
     /* 3D3F1C 004D3D9C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D3DA0
-    /* 3D3F20 004D3DA0 8400013C */  lui        $at, %hi(D_008403C0)
-    /* 3D3F24 004D3DA4 C00320AC */  sw         $zero, %lo(D_008403C0)($at)
+    /* 3D3F20 004D3DA0 8400013C */  lui        $at, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
+    /* 3D3F24 004D3DA4 C00320AC */  sw         $zero, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)($at)
     /* 3D3F28 004D3DA8 A1010010 */  b          .L004D4430
     /* 3D3F2C 004D3DAC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D3DB0
@@ -3218,26 +3218,26 @@ glabel func_004D1080
     /* 3D3F98 004D3E18 2801A427 */  addiu      $a0, $sp, 0x128
     /* 3D3F9C 004D3E1C E845150C */  jal        strcpy
     /* 3D3FA0 004D3E20 6001A527 */   addiu     $a1, $sp, 0x160
-    /* 3D3FA4 004D3E24 8400013C */  lui        $at, %hi(D_008403C0)
-    /* 3D3FA8 004D3E28 C003238C */  lw         $v1, %lo(D_008403C0)($at)
+    /* 3D3FA4 004D3E24 8400013C */  lui        $at, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
+    /* 3D3FA8 004D3E28 C003238C */  lw         $v1, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)($at)
     /* 3D3FAC 004D3E2C 08006128 */  slti       $at, $v1, 0x8
     /* 3D3FB0 004D3E30 1F002010 */  beqz       $at, .L004D3EB0
     /* 3D3FB4 004D3E34 00000000 */   nop
     /* 3D3FB8 004D3E38 F801A0C7 */  lwc1       $f0, 0x1F8($sp)
     /* 3D3FBC 004D3E3C 40100300 */  sll        $v0, $v1, 1
-    /* 3D3FC0 004D3E40 8400043C */  lui        $a0, %hi(D_008403C0)
+    /* 3D3FC0 004D3E40 8400043C */  lui        $a0, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
     /* 3D3FC4 004D3E44 21104300 */  addu       $v0, $v0, $v1
-    /* 3D3FC8 004D3E48 C0038424 */  addiu      $a0, $a0, %lo(D_008403C0)
+    /* 3D3FC8 004D3E48 C0038424 */  addiu      $a0, $a0, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
     /* 3D3FCC 004D3E4C 80100200 */  sll        $v0, $v0, 2
     /* 3D3FD0 004D3E50 21108200 */  addu       $v0, $a0, $v0
-    /* 3D3FD4 004D3E54 8400013C */  lui        $at, %hi(D_008403C0)
+    /* 3D3FD4 004D3E54 8400013C */  lui        $at, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
     /* 3D3FD8 004D3E58 1001A527 */  addiu      $a1, $sp, 0x110
     /* 3D3FDC 004D3E5C 440140E4 */  swc1       $f0, 0x144($v0)
     /* 3D3FE0 004D3E60 FC01A0C7 */  lwc1       $f0, 0x1FC($sp)
     /* 3D3FE4 004D3E64 480140E4 */  swc1       $f0, 0x148($v0)
     /* 3D3FE8 004D3E68 0002A0C7 */  lwc1       $f0, 0x200($sp)
     /* 3D3FEC 004D3E6C 4C0140E4 */  swc1       $f0, 0x14C($v0)
-    /* 3D3FF0 004D3E70 C003238C */  lw         $v1, %lo(D_008403C0)($at)
+    /* 3D3FF0 004D3E70 C003238C */  lw         $v1, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)($at)
     /* 3D3FF4 004D3E74 80100300 */  sll        $v0, $v1, 2
     /* 3D3FF8 004D3E78 21104300 */  addu       $v0, $v0, $v1
     /* 3D3FFC 004D3E7C C0100200 */  sll        $v0, $v0, 3
@@ -3248,11 +3248,11 @@ glabel func_004D1080
     /* 3D4010 004D3E90 18000426 */  addiu      $a0, $s0, 0x18
     /* 3D4014 004D3E94 E845150C */  jal        strcpy
     /* 3D4018 004D3E98 2801A527 */   addiu     $a1, $sp, 0x128
-    /* 3D401C 004D3E9C 8400013C */  lui        $at, %hi(D_008403C0)
-    /* 3D4020 004D3EA0 C003228C */  lw         $v0, %lo(D_008403C0)($at)
+    /* 3D401C 004D3E9C 8400013C */  lui        $at, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
+    /* 3D4020 004D3EA0 C003228C */  lw         $v0, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)($at)
     /* 3D4024 004D3EA4 01004224 */  addiu      $v0, $v0, 0x1
-    /* 3D4028 004D3EA8 8400013C */  lui        $at, %hi(D_008403C0)
-    /* 3D402C 004D3EAC C00322AC */  sw         $v0, %lo(D_008403C0)($at)
+    /* 3D4028 004D3EA8 8400013C */  lui        $at, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
+    /* 3D402C 004D3EAC C00322AC */  sw         $v0, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)($at)
   .L004D3EB0:
     /* 3D4030 004D3EB0 2D000010 */  b          .L004D3F68
     /* 3D4034 004D3EB4 00000000 */   nop
@@ -3265,26 +3265,26 @@ glabel func_004D1080
     /* 3D404C 004D3ECC F800A427 */  addiu      $a0, $sp, 0xF8
     /* 3D4050 004D3ED0 E845150C */  jal        strcpy
     /* 3D4054 004D3ED4 9813A524 */   addiu     $a1, $a1, %lo(D_00651398)
-    /* 3D4058 004D3ED8 8400013C */  lui        $at, %hi(D_008403C0)
-    /* 3D405C 004D3EDC C003238C */  lw         $v1, %lo(D_008403C0)($at)
+    /* 3D4058 004D3ED8 8400013C */  lui        $at, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
+    /* 3D405C 004D3EDC C003238C */  lw         $v1, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)($at)
     /* 3D4060 004D3EE0 08006128 */  slti       $at, $v1, 0x8
     /* 3D4064 004D3EE4 20002010 */  beqz       $at, .L004D3F68
     /* 3D4068 004D3EE8 00000000 */   nop
     /* 3D406C 004D3EEC F801A0C7 */  lwc1       $f0, 0x1F8($sp)
     /* 3D4070 004D3EF0 40100300 */  sll        $v0, $v1, 1
-    /* 3D4074 004D3EF4 8400043C */  lui        $a0, %hi(D_008403C0)
+    /* 3D4074 004D3EF4 8400043C */  lui        $a0, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
     /* 3D4078 004D3EF8 21104300 */  addu       $v0, $v0, $v1
-    /* 3D407C 004D3EFC C0038424 */  addiu      $a0, $a0, %lo(D_008403C0)
+    /* 3D407C 004D3EFC C0038424 */  addiu      $a0, $a0, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
     /* 3D4080 004D3F00 80100200 */  sll        $v0, $v0, 2
     /* 3D4084 004D3F04 21108200 */  addu       $v0, $a0, $v0
-    /* 3D4088 004D3F08 8400013C */  lui        $at, %hi(D_008403C0)
+    /* 3D4088 004D3F08 8400013C */  lui        $at, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
     /* 3D408C 004D3F0C E000A527 */  addiu      $a1, $sp, 0xE0
     /* 3D4090 004D3F10 440140E4 */  swc1       $f0, 0x144($v0)
     /* 3D4094 004D3F14 FC01A0C7 */  lwc1       $f0, 0x1FC($sp)
     /* 3D4098 004D3F18 480140E4 */  swc1       $f0, 0x148($v0)
     /* 3D409C 004D3F1C 0002A0C7 */  lwc1       $f0, 0x200($sp)
     /* 3D40A0 004D3F20 4C0140E4 */  swc1       $f0, 0x14C($v0)
-    /* 3D40A4 004D3F24 C003238C */  lw         $v1, %lo(D_008403C0)($at)
+    /* 3D40A4 004D3F24 C003238C */  lw         $v1, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)($at)
     /* 3D40A8 004D3F28 80100300 */  sll        $v0, $v1, 2
     /* 3D40AC 004D3F2C 21104300 */  addu       $v0, $v0, $v1
     /* 3D40B0 004D3F30 C0100200 */  sll        $v0, $v0, 3
@@ -3295,11 +3295,11 @@ glabel func_004D1080
     /* 3D40C4 004D3F44 18000426 */  addiu      $a0, $s0, 0x18
     /* 3D40C8 004D3F48 E845150C */  jal        strcpy
     /* 3D40CC 004D3F4C F800A527 */   addiu     $a1, $sp, 0xF8
-    /* 3D40D0 004D3F50 8400013C */  lui        $at, %hi(D_008403C0)
-    /* 3D40D4 004D3F54 C003228C */  lw         $v0, %lo(D_008403C0)($at)
+    /* 3D40D0 004D3F50 8400013C */  lui        $at, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
+    /* 3D40D4 004D3F54 C003228C */  lw         $v0, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)($at)
     /* 3D40D8 004D3F58 01004224 */  addiu      $v0, $v0, 0x1
-    /* 3D40DC 004D3F5C 8400013C */  lui        $at, %hi(D_008403C0)
-    /* 3D40E0 004D3F60 C00322AC */  sw         $v0, %lo(D_008403C0)($at)
+    /* 3D40DC 004D3F5C 8400013C */  lui        $at, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
+    /* 3D40E0 004D3F60 C00322AC */  sw         $v0, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)($at)
     /* 3D40E4 004D3F64 00000000 */  nop
   .L004D3F68:
     /* 3D40E8 004D3F68 31010010 */  b          .L004D4430

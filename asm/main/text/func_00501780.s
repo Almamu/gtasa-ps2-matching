@@ -1061,7 +1061,7 @@ glabel func_00501780
     /* 402814 00502694 2C000424 */   addiu     $a0, $zero, 0x2C
     /* 402818 00502698 0B004010 */  beqz       $v0, .L005026C8
     /* 40281C 0050269C 80BF033C */   lui       $v1, (0xBF800000 >> 16)
-    /* 402820 005026A0 8400063C */  lui        $a2, %hi(D_00840350)
+    /* 402820 005026A0 8400063C */  lui        $a2, %hi(ms_pointRoute__28CTaskComplexFollowPointRoute)
     /* 402824 005026A4 00688344 */  mtc1       $v1, $f13
     /* 402828 005026A8 2D284002 */  daddu      $a1, $s2, $zero
     /* 40282C 005026AC 06A30046 */  mov.s      $f12, $f20
@@ -1070,7 +1070,7 @@ glabel func_00501780
     /* 402838 005026B8 2D48C002 */  daddu      $t1, $s6, $zero
     /* 40283C 005026BC 2D204000 */  daddu      $a0, $v0, $zero
     /* 402840 005026C0 4CC9100C */  jal        __ct__27CTaskComplexDrivePointRouteFP8CVehicleRC11CPointRoutefiifi
-    /* 402844 005026C4 5003C624 */   addiu     $a2, $a2, %lo(D_00840350)
+    /* 402844 005026C4 5003C624 */   addiu     $a2, $a2, %lo(ms_pointRoute__28CTaskComplexFollowPointRoute)
   .L005026C8:
     /* 402848 005026C8 2D208002 */  daddu      $a0, $s4, $zero
     /* 40284C 005026CC 2D28A002 */  daddu      $a1, $s5, $zero
@@ -2560,7 +2560,7 @@ glabel func_00501780
     /* 403DA4 00503C24 30000424 */   addiu     $a0, $zero, 0x30
     /* 403DA8 00503C28 0B004010 */  beqz       $v0, .L00503C58
     /* 403DAC 00503C2C 6500013C */   lui       $at, %hi(D_00651378)
-    /* 403DB0 00503C30 8400063C */  lui        $a2, %hi(D_008403C0)
+    /* 403DB0 00503C30 8400063C */  lui        $a2, %hi(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
     /* 403DB4 00503C34 78132CC4 */  lwc1       $f12, %lo(D_00651378)($at)
     /* 403DB8 00503C38 2D282002 */  daddu      $a1, $s1, $zero
     /* 403DBC 00503C3C 2D380002 */  daddu      $a3, $s0, $zero
@@ -2568,7 +2568,7 @@ glabel func_00501780
     /* 403DC4 00503C44 6500013C */  lui        $at, %hi(D_00651380)
     /* 403DC8 00503C48 80132DC4 */  lwc1       $f13, %lo(D_00651380)($at)
     /* 403DCC 00503C4C C46C110C */  jal        __ct__29CTaskComplexFollowPatrolRouteFiRC12CPatrolRouteiff
-    /* 403DD0 00503C50 C003C624 */   addiu     $a2, $a2, %lo(D_008403C0)
+    /* 403DD0 00503C50 C003C624 */   addiu     $a2, $a2, %lo(ms_patrolRoute__29CTaskComplexFollowPatrolRoute)
     /* 403DD4 00503C54 00000000 */  nop
   .L00503C58:
     /* 403DD8 00503C58 2D208002 */  daddu      $a0, $s4, $zero

@@ -2718,8 +2718,8 @@ glabel func_003B8B10
     /* 2BB398 003BB218 BF000010 */  b          .L003BB518
     /* 2BB39C 003BB21C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L003BB220
-    /* 2BB3A0 003BB220 8400013C */  lui        $at, %hi(D_00840350)
-    /* 2BB3A4 003BB224 500320AC */  sw         $zero, %lo(D_00840350)($at)
+    /* 2BB3A0 003BB220 8400013C */  lui        $at, %hi(ms_pointRoute__28CTaskComplexFollowPointRoute)
+    /* 2BB3A4 003BB224 500320AC */  sw         $zero, %lo(ms_pointRoute__28CTaskComplexFollowPointRoute)($at)
     /* 2BB3A8 003BB228 BB000010 */  b          .L003BB518
     /* 2BB3AC 003BB22C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L003BB230
@@ -2733,29 +2733,29 @@ glabel func_003B8B10
     /* 2BB3CC 003BB24C 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 2BB3D0 003BB250 B8E020C4 */  lwc1       $f0, %lo(D_006FE0B8)($at)
     /* 2BB3D4 003BB254 AC04A1E7 */  swc1       $f1, 0x4AC($sp)
-    /* 2BB3D8 003BB258 8400013C */  lui        $at, %hi(D_00840350)
-    /* 2BB3DC 003BB25C 5003248C */  lw         $a0, %lo(D_00840350)($at)
+    /* 2BB3D8 003BB258 8400013C */  lui        $at, %hi(ms_pointRoute__28CTaskComplexFollowPointRoute)
+    /* 2BB3DC 003BB25C 5003248C */  lw         $a0, %lo(ms_pointRoute__28CTaskComplexFollowPointRoute)($at)
     /* 2BB3E0 003BB260 08008128 */  slti       $at, $a0, 0x8
     /* 2BB3E4 003BB264 14002010 */  beqz       $at, .L003BB2B8
     /* 2BB3E8 003BB268 B004A0E7 */   swc1      $f0, 0x4B0($sp)
     /* 2BB3EC 003BB26C A804A0C7 */  lwc1       $f0, 0x4A8($sp)
     /* 2BB3F0 003BB270 40180400 */  sll        $v1, $a0, 1
-    /* 2BB3F4 003BB274 8400023C */  lui        $v0, %hi(D_00840350)
+    /* 2BB3F4 003BB274 8400023C */  lui        $v0, %hi(ms_pointRoute__28CTaskComplexFollowPointRoute)
     /* 2BB3F8 003BB278 21186400 */  addu       $v1, $v1, $a0
-    /* 2BB3FC 003BB27C 50034224 */  addiu      $v0, $v0, %lo(D_00840350)
+    /* 2BB3FC 003BB27C 50034224 */  addiu      $v0, $v0, %lo(ms_pointRoute__28CTaskComplexFollowPointRoute)
     /* 2BB400 003BB280 80180300 */  sll        $v1, $v1, 2
     /* 2BB404 003BB284 21104300 */  addu       $v0, $v0, $v1
-    /* 2BB408 003BB288 8400013C */  lui        $at, %hi(D_00840350)
+    /* 2BB408 003BB288 8400013C */  lui        $at, %hi(ms_pointRoute__28CTaskComplexFollowPointRoute)
     /* 2BB40C 003BB28C 040040E4 */  swc1       $f0, 0x4($v0)
     /* 2BB410 003BB290 AC04A0C7 */  lwc1       $f0, 0x4AC($sp)
     /* 2BB414 003BB294 080040E4 */  swc1       $f0, 0x8($v0)
     /* 2BB418 003BB298 B004A0C7 */  lwc1       $f0, 0x4B0($sp)
     /* 2BB41C 003BB29C 0C0040E4 */  swc1       $f0, 0xC($v0)
-    /* 2BB420 003BB2A0 5003228C */  lw         $v0, %lo(D_00840350)($at)
+    /* 2BB420 003BB2A0 5003228C */  lw         $v0, %lo(ms_pointRoute__28CTaskComplexFollowPointRoute)($at)
     /* 2BB424 003BB2A4 01004224 */  addiu      $v0, $v0, 0x1
-    /* 2BB428 003BB2A8 8400013C */  lui        $at, %hi(D_00840350)
+    /* 2BB428 003BB2A8 8400013C */  lui        $at, %hi(ms_pointRoute__28CTaskComplexFollowPointRoute)
     /* 2BB42C 003BB2AC 02000010 */  b          .L003BB2B8
-    /* 2BB430 003BB2B0 500322AC */   sw        $v0, %lo(D_00840350)($at)
+    /* 2BB430 003BB2B0 500322AC */   sw        $v0, %lo(ms_pointRoute__28CTaskComplexFollowPointRoute)($at)
     /* 2BB434 003BB2B4 00000000 */  nop
   .L003BB2B8:
     /* 2BB438 003BB2B8 97000010 */  b          .L003BB518
@@ -2773,13 +2773,13 @@ glabel func_003B8B10
     /* 2BB464 003BB2E4 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 2BB468 003BB2E8 0D004010 */  beqz       $v0, .L003BB320
     /* 2BB46C 003BB2EC 6500013C */   lui       $at, %hi(ms_fTargetRadius__28CTaskComplexFollowPointRoute)
-    /* 2BB470 003BB2F0 8400063C */  lui        $a2, %hi(D_00840350)
+    /* 2BB470 003BB2F0 8400063C */  lui        $a2, %hi(ms_pointRoute__28CTaskComplexFollowPointRoute)
     /* 2BB474 003BB2F4 28132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__28CTaskComplexFollowPointRoute)($at)
     /* 2BB478 003BB2F8 01000924 */  addiu      $t1, $zero, 0x1
     /* 2BB47C 003BB2FC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2BB480 003BB300 2D380002 */  daddu      $a3, $s0, $zero
     /* 2BB484 003BB304 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2BB488 003BB308 5003C624 */  addiu      $a2, $a2, %lo(D_00840350)
+    /* 2BB488 003BB308 5003C624 */  addiu      $a2, $a2, %lo(ms_pointRoute__28CTaskComplexFollowPointRoute)
     /* 2BB48C 003BB30C 2D400000 */  daddu      $t0, $zero, $zero
     /* 2BB490 003BB310 6500013C */  lui        $at, %hi(ms_fSlowDownDistance__28CTaskComplexFollowPointRoute)
     /* 2BB494 003BB314 30132DC4 */  lwc1       $f13, %lo(ms_fSlowDownDistance__28CTaskComplexFollowPointRoute)($at)
