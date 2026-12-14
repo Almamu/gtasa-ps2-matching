@@ -1272,8 +1272,6 @@ void Idle(void *param)
 
         RenderScene();
 
-        CVisibilityPlugins::RenderWeaponPedsForPC();
-        CVisibilityPlugins::ResetWeaponPedsForPC();
 
         RenderEffects();
 

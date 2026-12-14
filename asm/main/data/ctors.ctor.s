@@ -259,7 +259,7 @@ nonmatching D_0065B590
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B590
-    /* 55B710 0065B590 40946500 */ .word func_00659440
+    /* 55B710 0065B590 40946500 */ .word __sinit_VisibilityPlugins.cpp
 enddlabel D_0065B590
 
 nonmatching D_0065B594
