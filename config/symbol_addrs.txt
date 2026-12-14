@@ -774,6 +774,8 @@ SetDisplayOffset__Fii = 0x00512340; // type:func
 BuildGalleryDisplayPacket__FP19GallerySpritePacketi = 0x00512510; // type:func (invented name)
 // The point-light array initializer passes this constructor at 0x00659938.
 __ct__21CRegisteredPointLightFv = 0x002A54A0; // type:func
+// PointLights.cpp initializer referenced by the main constructor table at 0x0065B5A8.
+__sinit_PointLights.cpp = 0x00659930; // type:func
 // The stream loader and its atomic clone callback in FileLoader.cpp.
 LoadClumpFile__11CFileLoaderFP8RwStreamUi = 0x003C76E0; // type:func
 // door.cpp's; CAutomobile::ProcessSwingingDoor (0x14FA60) calls it

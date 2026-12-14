@@ -6,3 +6,4 @@ matched:
 - ProcessVerticalLineUsingCache__12CPointLightsF7CVectorPf
 - RemoveLightsAffectingObject__12CPointLightsFv
 - __ct__21CRegisteredPointLightFv
+- __sinit_PointLights.cpp
