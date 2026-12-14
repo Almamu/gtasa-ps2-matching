@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import importlib.util  # noqa: E402
+from progress import matched_addresses  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("auto_match", ROOT / "tools/auto-match.py")
 am = importlib.util.module_from_spec(spec)
@@ -40,6 +41,7 @@ def main() -> None:
     args = ap.parse_args()
     game = am.Game()
     matched = {s for u in build.units("main") for s in u.get("matched") or []}
+    placed = matched_addresses("main", game.known)
     wanted = {str(Path(f).resolve().relative_to(ROOT)) for f in args.files}
     rows = []
     seen = set()
@@ -58,7 +60,7 @@ def main() -> None:
                 import bisect
                 lo, hi = min(own) - am.LOCALITY, max(own) + am.LOCALITY
                 free = [a for a in starts[bisect.bisect_left(starts, lo):bisect.bisect_right(starts, hi)]
-                        if a not in by_addr or am.AUTO_NAME.match(by_addr[a])]
+                        if a not in placed and (a not in by_addr or am.AUTO_NAME.match(by_addr[a]))]
         for name, (words, _) in funcs.items():
             if name in matched or name in seen:
                 continue
@@ -83,7 +85,7 @@ def main() -> None:
                 rows.append((score, same, size, len(words), name + "  [guess]", addr, src))
                 continue
             addr = game.known[name]
-            if addr not in game.starts:
+            if addr in placed or addr not in game.starts:
                 continue
             words = am.trim(words)
             size = original_size(game, addr)
