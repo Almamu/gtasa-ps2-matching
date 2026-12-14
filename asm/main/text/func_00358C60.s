@@ -821,7 +821,7 @@ glabel func_00358C60
     /* 259A10 00359890 2D884000 */  daddu      $s1, $v0, $zero
     /* 259A14 00359894 05002056 */  bnel       $s1, $zero, .L003598AC
     /* 259A18 00359898 800004DE */   ld        $a0, 0x80($s0)
-    /* 259A1C 0035989C 3AA10D0C */  jal        func_003684E8
+    /* 259A1C 0035989C 3AA10D0C */  jal        skyTexCacheCloseCache
     /* 259A20 003598A0 00000000 */   nop
     /* 259A24 003598A4 26000010 */  b          .L00359940
     /* 259A28 003598A8 2D102002 */   daddu     $v0, $s1, $zero

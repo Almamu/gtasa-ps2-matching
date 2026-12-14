@@ -174,3 +174,44 @@ extern "C" SkyCacheReleaseCallBack RpSkyTexCacheGetReleaseCallBack()
 {
     return D_00601180.releaseRaster;
 }
+
+extern "C" RwBool skyTexCacheCloseCache()
+{
+    if (D_00601180.enabled)
+    {
+        RwUInt32 index = D_00601180.oldestEntry;
+        while (index != D_00601180.newestEntry)
+        {
+            RwRaster *raster = D_00601180.entries[index].raster;
+            if (raster)
+                RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt)->cacheEntry = NULL;
+            index = (index + 1) % D_00601180.lastLockedEntry;
+        }
+        // The locked entries also clear the raster lock flag (0x00368598).
+        for (index = D_00601180.lastLockedEntry; index < D_00601180.entryCapacity; ++index)
+        {
+            RwRaster *raster = D_00601180.entries[index].raster;
+            if (raster)
+            {
+                SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+                ext->cacheLocked = FALSE;
+                ext->cacheEntry = NULL;
+            }
+        }
+        RwFree(D_00601180.entries);
+    }
+
+    D_00601180.enabled = TRUE;
+    D_00601180.releaseRaster = NULL;
+    D_00601180.newestEntry = 0;
+    D_00601180.oldestEntry = 0;
+    D_00601180.entryCapacity = 0;
+    D_00601180.lastLockedEntry = 0;
+    D_00601180.entries = NULL;
+    D_00601180.base = -1;
+    D_00601180.initialBase = -1;
+    D_00601180.uploadRaster = NULL;
+    D_00601180.lastUploadedRaster = NULL;
+    D_00601180.size = -1;
+    return TRUE;
+}

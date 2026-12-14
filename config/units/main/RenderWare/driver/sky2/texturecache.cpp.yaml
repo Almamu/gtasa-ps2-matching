@@ -13,4 +13,5 @@ matched:
 - SetRasterCacheUploadCallBack__FPFP8RwRasteri_v
 - SetTextureCacheBase__Fi
 - SetTextureCacheDisabled__Fi
+- skyTexCacheCloseCache
 - skyTexCacheEndFrame
