@@ -24,5 +24,6 @@ matched:
 - __as__8CAESoundFR8CAESound
 - __ct__8CAESoundFv
 - __dt__8CAESoundFv
+- __sinit_AESoundManager.cpp
 constants:
   AE_SLOW_MO_FREQ_SCALING_FACTOR: 0x006689B0

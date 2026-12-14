@@ -777,7 +777,7 @@ nonmatching D_0065B6B8
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6B8
-    /* 55B838 0065B6B8 10AE6500 */ .word func_0065AE10
+    /* 55B838 0065B6B8 10AE6500 */ .word __sinit_AEPedSpeechAudioEntity.cpp
 enddlabel D_0065B6B8
 
 nonmatching D_0065B6BC
@@ -791,7 +791,7 @@ nonmatching D_0065B6C0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6C0
-    /* 55B840 0065B6C0 50AE6500 */ .word func_0065AE50
+    /* 55B840 0065B6C0 50AE6500 */ .word __sinit_AESoundManager.cpp
 enddlabel D_0065B6C0
 
 nonmatching D_0065B6C4
