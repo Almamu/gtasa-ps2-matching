@@ -215,3 +215,13 @@ extern "C" RwBool skyTexCacheCloseCache()
     D_00601180.size = -1;
     return TRUE;
 }
+
+extern "C" RwInt32 RpSkyTexCacheGetStartAddress()
+{
+    return D_00601180.base;
+}
+
+// The SDK installs this callback when the texture cache is disabled (0x00368480).
+extern "C" void _skyTexCacheNullUploadRaster(RwRaster *, RwBool)
+{
+}

@@ -8,10 +8,12 @@ matched:
 - GetTextureCacheBase__Fv
 - GetTextureCacheSize__Fv
 - RpSkyTexCacheGetReleaseCallBack
+- RpSkyTexCacheGetStartAddress
 - RpSkyTexCacheSetReleaseCallBack
 - SetRasterCachePresent__FP8RwRasteri
 - SetRasterCacheUploadCallBack__FPFP8RwRasteri_v
 - SetTextureCacheBase__Fi
 - SetTextureCacheDisabled__Fi
+- _skyTexCacheNullUploadRaster
 - skyTexCacheCloseCache
 - skyTexCacheEndFrame
