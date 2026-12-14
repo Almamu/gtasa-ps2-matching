@@ -65,6 +65,58 @@ extern void func_0034A408(_rwPalQuantLeafNode *leaf, const RwRGBA *origin); /* A
 extern void func_0034A518(_rwPalQuantLeafNode *result, const _rwPalQuantLeafNode *first, const _rwPalQuantLeafNode *second); /* StatsAdd */
 extern void func_0034A788(RwRGBA *color, _rwPalQuantLeafNode *leaf); /* RepresentativeColor */
 
+/* The tree nodes' free list's block size, in nodes */
+#define RWPALQUANT_FREELISTBLOCKSIZE 1024 /* real name unknown */
+
+enum
+{
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwID_DRIVERMODULE = 0x411
+};
+
+/* splice[v] spreads v's QuantDepth bits one per nibble, most significant bit in the lowest nibble */
+extern OctantMap splice[1 << palQuantChannelBits];
+
+static inline void InitBranch(_rwPalQuantBranchNode *node)
+{
+    RwInt32 i;
+
+    for (i = 0; i < palQuantBranchCount; i++)
+    {
+        node->dir[i] = NULL;
+    }
+}
+
+static inline _rwPalQuantOctNode *CreateCube(RwPalQuant *pq)
+{
+    return (_rwPalQuantOctNode *)RWSRCGLOBAL(memoryAlloc)(pq->cubefreelist, rwMEMHINTDUR_EVENT | rwID_DRIVERMODULE);
+}
+
+RwBool RwPalQuantInit(RwPalQuant *pq)
+{
+    RwUInt32 i, j, maxval;
+
+    maxval = 1 << QuantDepth;
+    for (i = 0; i < maxval; i++)
+    {
+        OctantMap mask = 0;
+
+        for (j = 0; j < QuantDepth; j++)
+        {
+            mask |= (i & (1 << j)) ? (1 << ((QuantDepth - 1 - j) * palQuantBranchBits)) : 0;
+        }
+
+        splice[i] = mask;
+    }
+
+    pq->cubefreelist = RwFreeListCreate(sizeof(_rwPalQuantOctNode), RWPALQUANT_FREELISTBLOCKSIZE, sizeof(RwUInt32),
+                                        rwMEMHINTDUR_EVENT | rwID_DRIVERMODULE);
+    pq->root = CreateCube(pq);
+    InitBranch(&pq->root->Branch);
+
+    return TRUE;
+}
+
 // Traverses one nibble per branch until it reaches the palette index (0x0034CFC4–0x0034CFE4).
 RwUInt8 GetIndex(_rwPalQuantOctNode *root, OctantMap octants, RwInt32 depth)
 {

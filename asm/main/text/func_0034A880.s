@@ -64,8 +64,8 @@ glabel func_0034A880
     /* 24AAC0 0034A940 1000A5AF */  sw         $a1, 0x10($sp)
     /* 24AAC4 0034A944 72004010 */  beqz       $v0, .L0034AB10
     /* 24AAC8 0034A948 FFFF7326 */   addiu     $s3, $s3, -0x1
-    /* 24AACC 0034A94C 8300023C */  lui        $v0, %hi(D_008291A0)
-    /* 24AAD0 0034A950 A0914924 */  addiu      $t1, $v0, %lo(D_008291A0)
+    /* 24AACC 0034A94C 8300023C */  lui        $v0, %hi(splice)
+    /* 24AAD0 0034A950 A0914924 */  addiu      $t1, $v0, %lo(splice)
     /* 24AAD4 0034A954 00000000 */  nop
   .L0034A958:
     /* 24AAD8 0034A958 00006290 */  lbu        $v0, 0x0($v1)
@@ -205,8 +205,8 @@ glabel func_0034A880
     /* 24ACD8 0034AB58 1000A4AF */  sw         $a0, 0x10($sp)
     /* 24ACDC 0034AB5C 6E004010 */  beqz       $v0, .L0034AD18
     /* 24ACE0 0034AB60 FFFF7326 */   addiu     $s3, $s3, -0x1
-    /* 24ACE4 0034AB64 8300053C */  lui        $a1, %hi(D_008291A0)
-    /* 24ACE8 0034AB68 A091A924 */  addiu      $t1, $a1, %lo(D_008291A0)
+    /* 24ACE4 0034AB64 8300053C */  lui        $a1, %hi(splice)
+    /* 24ACE8 0034AB68 A091A924 */  addiu      $t1, $a1, %lo(splice)
     /* 24ACEC 0034AB6C 00000000 */  nop
   .L0034AB70:
     /* 24ACF0 0034AB70 FFFF6226 */  addiu      $v0, $s3, -0x1

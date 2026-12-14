@@ -198,7 +198,7 @@ glabel func_00344818
     /* 244C4C 00344ACC 04000224 */  addiu      $v0, $zero, 0x4
     /* 244C50 00344AD0 29004216 */  bne        $s2, $v0, .L00344B78
     /* 244C54 00344AD4 2D880002 */   daddu     $s1, $s0, $zero
-    /* 244C58 00344AD8 52320D0C */  jal        func_0034C948
+    /* 244C58 00344AD8 52320D0C */  jal        RwPalQuantInit
     /* 244C5C 00344ADC 3006A427 */   addiu     $a0, $sp, 0x630
     /* 244C60 00344AE0 4F004010 */  beqz       $v0, .L00344C20
     /* 244C64 00344AE4 2D102002 */   daddu     $v0, $s1, $zero
@@ -242,7 +242,7 @@ glabel func_00344818
     /* 244CF8 00344B78 08000224 */  addiu      $v0, $zero, 0x8
     /* 244CFC 00344B7C 28004216 */  bne        $s2, $v0, .L00344C20
     /* 244D00 00344B80 2D102002 */   daddu     $v0, $s1, $zero
-    /* 244D04 00344B84 52320D0C */  jal        func_0034C948
+    /* 244D04 00344B84 52320D0C */  jal        RwPalQuantInit
     /* 244D08 00344B88 404AA427 */   addiu     $a0, $sp, 0x4A40
     /* 244D0C 00344B8C 24004010 */  beqz       $v0, .L00344C20
     /* 244D10 00344B90 2D102002 */   daddu     $v0, $s1, $zero

@@ -107,7 +107,7 @@ glabel SkyRasterSetImageNormalPalettised
     /* 262E58 00362CD8 01000224 */  addiu      $v0, $zero, 0x1
     /* 262E5C 00362CDC 2D880000 */  daddu      $s1, $zero, $zero
     /* 262E60 00362CE0 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 262E64 00362CE4 52320D0C */  jal        func_0034C948
+    /* 262E64 00362CE4 52320D0C */  jal        RwPalQuantInit
     /* 262E68 00362CE8 04806200 */   sllv      $s0, $v0, $v1
     /* 262E6C 00362CEC 1E004010 */  beqz       $v0, .L00362D68
     /* 262E70 00362CF0 2D20A003 */   daddu     $a0, $sp, $zero
@@ -207,7 +207,7 @@ glabel SkyRasterSetImageNormalPalettised
     /* 262FC8 00362E48 1044B327 */  addiu      $s3, $sp, 0x4410
     /* 262FCC 00362E4C 2DB00000 */  daddu      $s6, $zero, $zero
     /* 262FD0 00362E50 2D206002 */  daddu      $a0, $s3, $zero
-    /* 262FD4 00362E54 52320D0C */  jal        func_0034C948
+    /* 262FD4 00362E54 52320D0C */  jal        RwPalQuantInit
     /* 262FD8 00362E58 04805500 */   sllv      $s0, $s5, $v0
     /* 262FDC 00362E5C 1F004010 */  beqz       $v0, .L00362EDC
     /* 262FE0 00362E60 2D206002 */   daddu     $a0, $s3, $zero

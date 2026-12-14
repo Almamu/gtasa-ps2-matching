@@ -1680,6 +1680,8 @@ D_00667B2C = 0x00667B2C; // type:u8 size:0x8
 // Palette quantizer depth accessors identified in the SDK palquant object.
 RwPalQuantSetMaxDepth = 0x0034C930; // type:func
 RwPalQuantGetMaxDepth = 0x0034C940; // type:func
+RwPalQuantInit = 0x0034C948; // type:func
+splice = 0x008291A0; // size:0x800
 
 // Sky DMA settings callbacks identified in the SDK badma object.
 _rwDMAYieldCallbackSet = 0x0034F9E0; // type:func

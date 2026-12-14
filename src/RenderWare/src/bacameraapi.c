@@ -1,5 +1,6 @@
 #include <rwcore.h>
 #include "plcore/batkreg.h"
+#include "plcore/baerr.h"
 
 #undef RwCameraBeginUpdate
 #undef RwCameraEndUpdate
@@ -7,8 +8,17 @@ enum
 {
     rwCAMERANUMFRUSTUMPLANES = 6,
     rwCAMERANUMFRUSTUMCORNERS = 8,
+    rwID_COREPLUGIN = 1,
     rwMEMHINTDUR_GLOBAL = 0x40000
 };
+
+#define E_RW_BADPARAM 0x80000003
+
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
 
 extern RwPluginRegistry cameraTKList;
 extern RwModuleInfo cameraModule;
@@ -162,6 +172,108 @@ RwCamera *RwCameraSetViewWindow(RwCamera *camera, const RwV2d *viewWindow)
     camera->viewWindow = *viewWindow;
     camera->recipViewWindow.x = 1.0f / camera->viewWindow.x;
     camera->recipViewWindow.y = 1.0f / camera->viewWindow.y;
+
+    frame = RwCameraGetFrame(camera);
+    if (frame)
+    {
+        RwFrameUpdateObjects(frame);
+    }
+
+    return camera;
+}
+
+/* The camera's z shift and scale map its clip planes (1/z for a perspective camera) to the device's z buffer range,
+   pulled in at each end by this fraction of it (real name unknown) */
+#define RWZBUFFERFUDGE ((RwReal)0.0001)
+
+/* Inlined into RwCameraSetProjection, RwCameraSetNearClipPlane and RwCameraSetFarClipPlane (no copy of its own).
+   TODO(#879): not matching yet. The original spills (farZ - nearZ) to a stack slot (0x0033DBB0, 0x0033DC9C,
+   0x0033DD6C: one placed after the error block's RwError, so a reload spill rather than a local) and reloads it as
+   the divisor; ee-gcc keeps it in a register here, so the frame is 0x10 smaller and every FP register from the
+   screen z values on is one off. A volatile zRange gives the frame but not the registers. */
+static inline void CameraUpdateZShiftScale(RwCamera *camera)
+{
+    RwReal nearScreenZ, farScreenZ, fudge;
+    RwReal nearZ, farZ;
+
+    nearScreenZ = RwIm2DGetNearScreenZ();
+    farScreenZ = RwIm2DGetFarScreenZ();
+
+    switch (camera->projectionType)
+    {
+        case rwPARALLEL:
+            farZ = camera->farPlane;
+            nearZ = camera->nearPlane;
+            break;
+        case rwPERSPECTIVE:
+        default:
+            farZ = 1.0f / camera->farPlane;
+            nearZ = 1.0f / camera->nearPlane;
+            break;
+    }
+
+    fudge = (farScreenZ - nearScreenZ) * RWZBUFFERFUDGE;
+    nearScreenZ += fudge;
+    farScreenZ -= fudge;
+
+    camera->zScale = (farScreenZ - nearScreenZ) / (farZ - nearZ);
+    camera->zShift = ((farScreenZ + nearScreenZ) - camera->zScale * (farZ + nearZ)) * 0.5f;
+}
+
+RwCamera *RwCameraSetProjection(RwCamera *camera, RwCameraProjection projection)
+{
+    switch (projection)
+    {
+        case rwPERSPECTIVE:
+        case rwPARALLEL:
+        {
+            RwFrame *frame;
+
+            camera->projectionType = projection;
+
+            frame = RwCameraGetFrame(camera);
+            if (frame)
+            {
+                RwFrameUpdateObjects(frame);
+            }
+
+            CameraUpdateZShiftScale(camera);
+
+            return camera;
+        }
+        default:
+            break;
+    }
+
+    RWERRORCORE((E_RW_BADPARAM, "Invalid projection type specified"));
+
+    return NULL;
+}
+
+RwCamera *RwCameraSetNearClipPlane(RwCamera *camera, RwReal nearClip)
+{
+    RwFrame *frame;
+
+    camera->nearPlane = nearClip;
+
+    CameraUpdateZShiftScale(camera);
+
+    frame = RwCameraGetFrame(camera);
+    if (frame)
+    {
+        RwFrameUpdateObjects(frame);
+    }
+
+    return camera;
+}
+
+RwCamera *RwCameraSetFarClipPlane(RwCamera *camera, RwReal farClip)
+{
+    RwFrame *frame;
+
+    camera->farPlane = farClip;
+
+    CameraUpdateZShiftScale(camera);
 
     frame = RwCameraGetFrame(camera);
     if (frame)
