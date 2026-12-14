@@ -651,7 +651,7 @@ nonmatching D_0065B670
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B670
-    /* 55B7F0 0065B670 E0A86500 */ .word func_0065A8E0
+    /* 55B7F0 0065B670 E0A86500 */ .word __sinit_TaskSeekEntity.cpp
 enddlabel D_0065B670
 
 nonmatching D_0065B674

@@ -45,3 +45,8 @@ matched:
 - __dt__32CTaskComplexFollowLeaderAnyMeansFv
 - __dt__35CTaskComplexFollowLeaderInFormationFv
 - __dt__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_Fv
+- __sinit_TaskSeekEntity.cpp
+- ms_iPeriod__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_
+- ms_offsets__35CTaskComplexFollowLeaderInFormation
+constants:
+  '@GUARD@ms_iPeriod__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_': 0x0066C5D8
