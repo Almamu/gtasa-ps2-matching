@@ -529,11 +529,11 @@ glabel DoPickUpEffects__8CPickupsFP7CEntity
     /* 1DD128 002DCFA8 3D014010 */  beqz       $v0, .L002DD4A0
     /* 1DD12C 002DCFAC 00000000 */   nop
     /* 1DD130 002DCFB0 580E8797 */  lhu        $a3, %gp_rel(NumMessages__8CPickups)($gp)
-    /* 1DD134 002DCFB4 8000053C */  lui        $a1, %hi(D_00807FF0)
+    /* 1DD134 002DCFB4 8000053C */  lui        $a1, %hi(aMessages__8CPickups)
     /* 1DD138 002DCFB8 8000043C */  lui        $a0, %hi(D_00807FF4)
     /* 1DD13C 002DCFBC 8000033C */  lui        $v1, %hi(D_00807FFC)
     /* 1DD140 002DCFC0 8100023C */  lui        $v0, %hi(D_00808000)
-    /* 1DD144 002DCFC4 F07FA524 */  addiu      $a1, $a1, %lo(D_00807FF0)
+    /* 1DD144 002DCFC4 F07FA524 */  addiu      $a1, $a1, %lo(aMessages__8CPickups)
     /* 1DD148 002DCFC8 B800A0C7 */  lwc1       $f0, 0xB8($sp)
     /* 1DD14C 002DCFCC F47F8424 */  addiu      $a0, $a0, %lo(D_00807FF4)
     /* 1DD150 002DCFD0 FC7F6324 */  addiu      $v1, $v1, %lo(D_00807FFC)
@@ -704,8 +704,8 @@ glabel DoPickUpEffects__8CPickupsFP7CEntity
     /* 1DD3C4 002DD244 10004010 */  beqz       $v0, .L002DD288
     /* 1DD3C8 002DD248 00000000 */   nop
     /* 1DD3CC 002DD24C 580E8697 */  lhu        $a2, %gp_rel(NumMessages__8CPickups)($gp)
-    /* 1DD3D0 002DD250 8000043C */  lui        $a0, %hi(D_00807FF0)
-    /* 1DD3D4 002DD254 F07F8424 */  addiu      $a0, $a0, %lo(D_00807FF0)
+    /* 1DD3D0 002DD250 8000043C */  lui        $a0, %hi(aMessages__8CPickups)
+    /* 1DD3D4 002DD254 F07F8424 */  addiu      $a0, $a0, %lo(aMessages__8CPickups)
     /* 1DD3D8 002DD258 FEFF0224 */  addiu      $v0, $zero, -0x2
     /* 1DD3DC 002DD25C 01000364 */  daddiu     $v1, $zero, 0x1
     /* 1DD3E0 002DD260 C0280600 */  sll        $a1, $a2, 3
@@ -720,9 +720,9 @@ glabel DoPickUpEffects__8CPickupsFP7CEntity
     /* 1DD404 002DD284 00000000 */  nop
   .L002DD288:
     /* 1DD408 002DD288 580E8697 */  lhu        $a2, %gp_rel(NumMessages__8CPickups)($gp)
-    /* 1DD40C 002DD28C 8000043C */  lui        $a0, %hi(D_00807FF0)
+    /* 1DD40C 002DD28C 8000043C */  lui        $a0, %hi(aMessages__8CPickups)
     /* 1DD410 002DD290 FEFF0224 */  addiu      $v0, $zero, -0x2
-    /* 1DD414 002DD294 F07F8424 */  addiu      $a0, $a0, %lo(D_00807FF0)
+    /* 1DD414 002DD294 F07F8424 */  addiu      $a0, $a0, %lo(aMessages__8CPickups)
     /* 1DD418 002DD298 01000330 */  andi       $v1, $zero, 0x1
     /* 1DD41C 002DD29C C0280600 */  sll        $a1, $a2, 3
     /* 1DD420 002DD2A0 2128A600 */  addu       $a1, $a1, $a2
@@ -770,11 +770,11 @@ glabel DoPickUpEffects__8CPickupsFP7CEntity
     /* 1DD4C4 002DD344 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1DD4C8 002DD348 580E8897 */  lhu        $t0, %gp_rel(NumMessages__8CPickups)($gp)
     /* 1DD4CC 002DD34C 8100063C */  lui        $a2, %hi(D_00808010)
-    /* 1DD4D0 002DD350 8000053C */  lui        $a1, %hi(D_00807FF0)
+    /* 1DD4D0 002DD350 8000053C */  lui        $a1, %hi(aMessages__8CPickups)
     /* 1DD4D4 002DD354 01000330 */  andi       $v1, $zero, 0x1
     /* 1DD4D8 002DD358 40200300 */  sll        $a0, $v1, 1
     /* 1DD4DC 002DD35C 1080C624 */  addiu      $a2, $a2, %lo(D_00808010)
-    /* 1DD4E0 002DD360 F07FA524 */  addiu      $a1, $a1, %lo(D_00807FF0)
+    /* 1DD4E0 002DD360 F07FA524 */  addiu      $a1, $a1, %lo(aMessages__8CPickups)
     /* 1DD4E4 002DD364 FDFF0324 */  addiu      $v1, $zero, -0x3
     /* 1DD4E8 002DD368 C0380800 */  sll        $a3, $t0, 3
     /* 1DD4EC 002DD36C 2138E800 */  addu       $a3, $a3, $t0
@@ -808,9 +808,9 @@ glabel DoPickUpEffects__8CPickupsFP7CEntity
     /* 1DD558 002DD3D8 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 1DD55C 002DD3DC 580E8897 */  lhu        $t0, %gp_rel(NumMessages__8CPickups)($gp)
     /* 1DD560 002DD3E0 8100063C */  lui        $a2, %hi(D_00808010)
-    /* 1DD564 002DD3E4 8000053C */  lui        $a1, %hi(D_00807FF0)
+    /* 1DD564 002DD3E4 8000053C */  lui        $a1, %hi(aMessages__8CPickups)
     /* 1DD568 002DD3E8 1080C624 */  addiu      $a2, $a2, %lo(D_00808010)
-    /* 1DD56C 002DD3EC F07FA524 */  addiu      $a1, $a1, %lo(D_00807FF0)
+    /* 1DD56C 002DD3EC F07FA524 */  addiu      $a1, $a1, %lo(aMessages__8CPickups)
     /* 1DD570 002DD3F0 FDFF0324 */  addiu      $v1, $zero, -0x3
     /* 1DD574 002DD3F4 02000464 */  daddiu     $a0, $zero, 0x2
     /* 1DD578 002DD3F8 C0380800 */  sll        $a3, $t0, 3
@@ -832,10 +832,10 @@ glabel DoPickUpEffects__8CPickupsFP7CEntity
   .L002DD438:
     /* 1DD5B8 002DD438 580E8797 */  lhu        $a3, %gp_rel(NumMessages__8CPickups)($gp)
     /* 1DD5BC 002DD43C 8100053C */  lui        $a1, %hi(D_00808010)
-    /* 1DD5C0 002DD440 8000043C */  lui        $a0, %hi(D_00807FF0)
+    /* 1DD5C0 002DD440 8000043C */  lui        $a0, %hi(aMessages__8CPickups)
     /* 1DD5C4 002DD444 01000330 */  andi       $v1, $zero, 0x1
     /* 1DD5C8 002DD448 1080A524 */  addiu      $a1, $a1, %lo(D_00808010)
-    /* 1DD5CC 002DD44C F07F8424 */  addiu      $a0, $a0, %lo(D_00807FF0)
+    /* 1DD5CC 002DD44C F07F8424 */  addiu      $a0, $a0, %lo(aMessages__8CPickups)
     /* 1DD5D0 002DD450 FDFF0224 */  addiu      $v0, $zero, -0x3
     /* 1DD5D4 002DD454 40180300 */  sll        $v1, $v1, 1
     /* 1DD5D8 002DD458 C0300700 */  sll        $a2, $a3, 3

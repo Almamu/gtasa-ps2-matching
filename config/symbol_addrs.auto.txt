@@ -12446,6 +12446,7 @@ FavoriteRadioStationList__6CStats = 0x008028A0;
 TimesMissionAttempted__6CStats = 0x008028E0;
 StatMessage__6CStats = 0x00802A70;
 aPickUps__8CPickups = 0x00803270;
+aMessages__8CPickups = 0x00807FF0;
 aPickUpsCollected__8CPickups = 0x00808230;
 aArray__11CEscalators = 0x00808290;
 aArray__12CPlaneTrails = 0x0080AC90;

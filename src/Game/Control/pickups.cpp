@@ -1407,30 +1407,33 @@ void CPickups::RenderPickUpText()
                 else
                     StringToPrint = pPickUpMsg->pGxtString;
             }
-            if (!StringToPrint)
+            else if (pPickUpMsg->MessageNumber)
             {
-                if (!pPickUpMsg->MessageNumber)
-                {
-                    WeaponType = aMessages[Index].WeaponType;
-                    if (WeaponType)
-                        s = aMessages[WeaponType].Amount;
-                    else
-                        s = NumMessages;
-                    if (bDebug)
-                        printf("%d", s);
-                }
-                continue;
+                WeaponType = pPickUpMsg->WeaponType;
+                if (WeaponType)
+                    s = aMessages[WeaponType].Amount;
+                else
+                    s = NumMessages;
+                if (bDebug)
+                    printf("%d", s);
+            }
+            else
+            {
+                StringToPrint = NULL;
             }
 
-            CFont::SetProportional(true);
-            CFont::SetBackground(false, false);
-            CFont::SetScale(MIN((float)(DEFAULT_SCREEN_WIDTH / 640), pPickUpMsg->ScaleX / 30.0f),
-                            MIN((float)(DEFAULT_SCREEN_WIDTH / 640), pPickUpMsg->ScaleY / 30.0f));
-            CFont::SetOrientation(FO_CENTRE);
-            CFont::SetCentreSize(DEFAULT_SCREEN_WIDTH);
-            CFont::SetColor(CRGBA(pPickUpMsg->R, pPickUpMsg->G, pPickUpMsg->B, pPickUpMsg->A));
-            CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
-            CFont::PrintString(pPickUpMsg->ScreenX, pPickUpMsg->ScreenY, StringToPrint);
+            if (StringToPrint)
+            {
+                CFont::SetProportional(true);
+                CFont::SetBackground(false, false);
+                CFont::SetScale(MIN((float)(DEFAULT_SCREEN_WIDTH / 640), pPickUpMsg->ScaleX / 30.0f),
+                                MIN((float)(DEFAULT_SCREEN_WIDTH / 640), pPickUpMsg->ScaleY / 30.0f));
+                CFont::SetOrientation(FO_CENTRE);
+                CFont::SetCentreSize(DEFAULT_SCREEN_WIDTH);
+                CFont::SetColor(CRGBA(pPickUpMsg->R, pPickUpMsg->G, pPickUpMsg->B, pPickUpMsg->A));
+                CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
+                CFont::PrintString(pPickUpMsg->ScreenX, pPickUpMsg->ScreenY, StringToPrint);
+            }
         }
 
         NumMessages = 0;

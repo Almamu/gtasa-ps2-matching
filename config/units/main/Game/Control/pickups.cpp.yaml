@@ -37,6 +37,7 @@ matched:
 - RemovePickupObjects__8CPickupsFv
 - RemoveUnnecessaryPickups__8CPickupsFRC7CVectorf
 - Remove__7CPickupFv
+- RenderPickUpText__8CPickupsFv
 - TestForPickupsInBubble__8CPickupsF7CVectorf
 - UpdateMoneyPerDay__8CPickupsFiUs
 - Update__8CPickupsFv
@@ -54,3 +55,4 @@ constants:
   PickedUpOyster__8CPickupsFv+0xc0: 0x00667430
   PictureTaken__8CPickupsFv+0x648: 0x00667418
   PictureTaken__8CPickupsFv+0x6b8: 0x00667420
+  RenderPickUpText__8CPickupsFv+0x48: 0x00667410
