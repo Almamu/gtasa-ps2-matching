@@ -748,7 +748,7 @@ template <typename T>
 class CTaskComplexSeekEntityAnyMeans : public CTaskComplex
 {
 public:
-    static const int ms_iPeriod;
+    static const int ms_iPeriod;  // The PS2 loads the default period from static storage.
     static const float ms_fTargetRadius;
     CTaskComplexSeekEntityAnyMeans(CEntity *pEntity, const int iPeriod = ms_iPeriod,
                                    const float fTargetRadius = ms_fTargetRadius);
@@ -771,8 +771,6 @@ private:
     void ComputeSeekPos(const CPed *pPed, CVector &vSeekPos);
 };
 
-template <typename T>
-const int CTaskComplexSeekEntityAnyMeans<T>::ms_iPeriod = 1000;
 template <typename T>
 const float CTaskComplexSeekEntityAnyMeans<T>::ms_fTargetRadius = 8.0f;
 
