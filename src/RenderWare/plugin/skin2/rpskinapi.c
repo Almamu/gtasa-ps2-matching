@@ -63,6 +63,7 @@ extern RwFreeList D_0082A900;
 
 enum
 {
+    rwCHUNKHEADERSIZE = 12,
     rwID_SKINPLUGIN = 0x116,
     rwID_MATERIALEFFECTSPLUGIN = 0x120,
     rwID_TOONPLUGIN = 0x12E,
@@ -80,6 +81,17 @@ extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 a
 #define RPSKINATOMICGETDATA(atomic) RWPLUGINOFFSET(SkinAtomicData, (atomic), D_006011C0.atomicOffset)
 #define RPSKINATOMICGETCONSTDATA(atomic) RWPLUGINOFFSET(const SkinAtomicData, (atomic), D_006011C0.atomicOffset)
 #define RPSKINGEOMETRYGETDATA(geometry) RWPLUGINOFFSET(RpSkin *, (geometry), D_006011C0.geometryOffset)
+
+/* The native skin allocator accepts optional used-bone and weight counts. */
+extern RpSkin *func_00373708(RwUInt32 numVertices, RwUInt32 numBones, RwUInt32 numUsedBones,
+                             RwUInt32 maxWeights, RwMatrixWeights *vertexWeights, RwUInt32 *vertexIndices,
+                             RwMatrix *inverseMatrices);
+
+RpSkin *RpSkinCreate(RwUInt32 numVertices, RwUInt32 numBones, RwMatrixWeights *vertexWeights,
+                     RwUInt32 *vertexIndices, RwMatrix *inverseMatrices)
+{
+    return func_00373708(numVertices, numBones, 0, 0, vertexWeights, vertexIndices, inverseMatrices);
+}
 
 void RpSkinSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
@@ -365,14 +377,44 @@ void *SkinOpen(void *instance, RwInt32 offset, RwInt32 pluginSize)
     return instance;
 }
 
-extern void *func_00374AC8(void *instance, RwInt32 offset, RwInt32 size);
+/* SkinClose retains its address-based linker name. */
+void *func_00374AC8(void *instance, RwInt32 offset, RwInt32 size)
+{
+    SkinGlobals *globals = &D_006011C0;
+
+    if (--globals->module.numInstances == 0)
+    {
+        _rpSkinPipelinesDestroy();
+        RwFreeListDestroy(globals->freeList);
+        globals->freeList = NULL;
+
+        RwFree(globals->unalignedMatrixCache);
+        globals->unalignedMatrixCache = NULL;
+    }
+
+    return instance;
+}
 extern RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size);
 extern RwBool func_00374C20(void *object, RwInt32 offset, RwInt32 size);
 extern RwBool func_00374CF0(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData);
 extern RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size);
 extern RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offset, RwInt32 size);
 /* _rpSkinGeometryNativeSize retains its address-based linker name. */
-extern RwInt32 func_003753F8(const RpGeometry *geometry);
+RwInt32 func_003753F8(const RpGeometry *geometry)
+{
+    const RpSkin *skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
+    RwInt32 size;
+    RwInt32 splitSize;
+
+    /* The native writer at 0x003750C0 streams a chunk header, platform ID and packed skin info. */
+    size = rwCHUNKHEADERSIZE + sizeof(RwUInt32) * 2;
+    size += sizeof(RwMatrix) * skin->boneData.numBones;
+    size += skin->boneData.numUsedBones;
+    splitSize = _rpSkinSplitDataStreamGetSize(skin);
+    size += sizeof(skin->platformData);
+
+    return size + splitSize;
+}
 
 RwInt32 SkinGeometrySize(const void *object, RwInt32 offset, RwInt32 bytes)
 {

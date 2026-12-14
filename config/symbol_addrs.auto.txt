@@ -3937,6 +3937,7 @@ _rpSkinSplitDataCreate = 0x003734D8; // type:func
 _rpSkinSplitDataDestroy = 0x003735B8; // type:func
 _rpSkinSplitDataStreamWrite = 0x00373618; // type:func
 _rpSkinSplitDataStreamGetSize = 0x003736D0; // type:func
+func_00373708 = 0x00373708; // type:func
 func_00373D00 = 0x00373D00; // type:func
 func_00373E30 = 0x00373E30; // type:func
 func_003742A0 = 0x003742A0; // type:func
