@@ -70,7 +70,7 @@ glabel RpClumpStreamWrite
     /* 2783E4 00378264 20014010 */  beqz       $v0, .L003786E8
     /* 2783E8 00378268 1400A427 */   addiu     $a0, $sp, 0x14
     /* 2783EC 0037826C 0400658E */  lw         $a1, 0x4($s3)
-    /* 2783F0 00378270 A4ED0C0C */  jal        func_0033B690
+    /* 2783F0 00378270 A4ED0C0C */  jal        _rwFrameListInitialize
     /* 2783F4 00378274 2DB88000 */   daddu     $s7, $a0, $zero
     /* 2783F8 00378278 1B014010 */  beqz       $v0, .L003786E8
     /* 2783FC 0037827C 2D20E002 */   daddu     $a0, $s7, $zero

@@ -1,5 +1,11 @@
 #include <rwcore.h>
 #include "plcore/batkreg.h"
+#include "plcore/baerr.h"
+
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
+
+enum { rwMEMHINTDUR_GLOBAL = 0x40000, rwID_COREPLUGIN = 1, E_RW_NOMEM = 0x80000013 };
 
 extern RwBool _rwFrameListDirtyListUpdate;
 extern RwPluginRegistry frameTKList;
@@ -59,6 +65,54 @@ rwFrameList *_rwFrameListDeinitialize(rwFrameList *frameList)
     {
         RwFree(frameList->frames);
     }
+
+    return frameList;
+}
+
+static inline RwBool breadthFirst(RwFrame ***frameListPos, RwFrame *frame)
+{
+    if (frame)
+    {
+        **frameListPos = frame;
+        (*frameListPos)++;
+
+        breadthFirst(frameListPos, frame->next);
+
+        breadthFirst(frameListPos, frame->child);
+    }
+
+    return TRUE;
+}
+
+rwFrameList *_rwFrameListInitialize(rwFrameList *frameList, RwFrame *frame)
+{
+    RwInt32 numFrames;
+    RwFrame **fppFrames;
+    RwFrame **fppCur;
+    RwFrame ***cursor;
+
+    numFrames = RwFrameCount(frame);
+
+    fppFrames = (RwFrame **)RwMalloc(sizeof(RwFrame *) * numFrames, rwMEMHINTDUR_GLOBAL | rwID_FRAMELIST);
+    if (!fppFrames)
+    {
+        RWERRORCORE((E_RW_NOMEM, sizeof(RwFrame *) * numFrames));
+        return NULL;
+    }
+
+    /* Write the root followed by its child hierarchy (0x0033B720–0x0033B754). */
+    fppCur = fppFrames;
+    cursor = &fppCur;
+    if (frame)
+    {
+        *fppCur = frame;
+        fppCur++;
+
+        breadthFirst(cursor, frame->child);
+    }
+
+    frameList->numFrames = numFrames;
+    frameList->frames = fppFrames;
 
     return frameList;
 }
