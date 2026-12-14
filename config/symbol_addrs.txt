@@ -228,6 +228,10 @@ exit = 0x0054BAD0; // type:func
 __ct__Q210C3dMarkers15directionArrowsFv = 0x002FB0E0; // type:func
 __ct__Q210C3dMarkers13user3dMarkersFv = 0x002FB0F0; // type:func
 __ct__8CLightFxFv = 0x002FB100; // type:func
+
+// The specialfx.cpp initializer referenced by the main constructor table at 0x0065B5D8.
+__sinit_specialfx.cpp = 0x00659CA0; // type:func
+m_aLightFxArray__9CLightFxs = 0x0081A420;
 __ct__11CCheckpointFv = 0x002FB110; // type:func
 __dt__9C3dMarkerFv = 0x002FB120; // type:func
 __ct__9C3dMarkerFv = 0x002FB180; // type:func
@@ -450,6 +454,9 @@ PreRender__8CTrailerFv = 0x003D9D60; // type:func
 // The Collision.cpp initializer at main constructor-table slot 0x0065B50C constructs this local timer.
 __sinit_Collision.cpp = 0x00658040; // type:func
 loopTimer = 0x00685940;
+
+// The TempColModels.cpp initializer referenced by the main constructor table at 0x0065B510.
+__sinit_TempColModels.cpp = 0x00658060; // type:func
 
 // The .bss after CPostEffects::hpS (0x86A750, 0x1E0 bytes).
 D_0086A930 = 0x0086A930;

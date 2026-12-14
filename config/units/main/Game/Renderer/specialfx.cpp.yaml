@@ -71,6 +71,8 @@ matched:
 - __ct__Q210C3dMarkers13user3dMarkersFv
 - __ct__Q210C3dMarkers15directionArrowsFv
 - __dt__9C3dMarkerFv
+- __sinit_specialfx.cpp
+- m_aLightFxArray__9CLightFxs
 constants:
   BeforeMainRender__8CMirrorsFv+0x48: 0x00667558
   Init__10C3dMarkersFv+0xb8: 0x005FFFE8
