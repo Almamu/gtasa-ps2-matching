@@ -4996,33 +4996,34 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateNextSubTask(CPed *pPed)
     bool bNeedToMoveInCloser = false;
     switch (m_pSubTask->GetTaskType())
     {
-    case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_SHOOTING:
     case CTaskTypes::TASK_SIMPLE_GUN_CTRL:
     case CTaskTypes::TASK_SIMPLE_THROW_CTRL:
+    case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_SHOOTING:
         if (!pPed->m_nPedFlags.bStayInSamePlace)
         {
             float SeekDist;
-            if (CurrentDist < KILL_PED_ARMED_POINT_BLANK_RANGE)
+            if (CurrentDist < KILL_PED_ARMED_POINT_BLANK_RANGE && !bLOSBlocked && !pPed->m_nPedFlags.bStayInSamePlace)
                 p = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
             else if (CurrentDist > MIN(WeaponRange * KILL_PED_ARMED_SEEK_RANGE_FRAC, KILL_PED_ARMED_MAX_SEEK_RANGE))
             {
                 if (!pPed->m_nPedFlags.bKindaStayInSamePlace)
                 {
                     SeekDist = MIN(WeaponRange * KILL_PED_ARMED_SEEK_DIST_FRAC, KILL_PED_ARMED_MAX_SEEK_DIST);
-                    p = new TTaskComplexSeekEntityStandard(m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, SeekDist,
-                                                       TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
-                                                       TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange,
-                                                       true, true);
+                    p = new TTaskComplexSeekEntityStandard(
+                        m_pTargetPed, 50000, 1000, SeekDist, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
+                        TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
                 }
             }
             else
             {
                 if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GUN_CTRL &&
                     ((CTaskSimpleGunControl *)m_pSubTask)->IsLineOfSightBlocked() &&
-                    !pPed->m_nPedFlags.bStayInSamePlace && !pPed->m_nPedFlags.bKindaStayInSamePlace)
+                    !pPed->m_nPedFlags.bKindaStayInSamePlace && !pPed->m_nPedFlags.bStayInSamePlace)
                 {
                     pPed->Say(CONTEXT_GLOBAL_MOVE_IN, 0, 1.0f, false, false, false);
-                    p = new TTaskComplexSeekEntityStandard(m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, 2.0f, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance, TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
+                    p = new TTaskComplexSeekEntityStandard(
+                        m_pTargetPed, 50000, 1000, 2.0f, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
+                        TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
                 }
                 else if (bPlayerHasRangeWeapon)
                 {
@@ -5083,10 +5084,9 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateNextSubTask(CPed *pPed)
                     if (CGeneral::GetRandomNumber() & 1)
                     {
                         pPed->ReleaseCoverPoint();
-                        pPed->m_pCoverPoint = CCover::FindAndReserveCoverPoint(
-                            pPed, m_pTargetPed->GetPosition(),
-                            m_nCompetence == CTaskComplexKillPedOnFoot::COMPETENCE_GOOD);
-                        if (pPed->m_pCoverPoint)
+                        if ((pPed->m_pCoverPoint = CCover::FindAndReserveCoverPoint(
+                                 pPed, m_pTargetPed->GetPosition(),
+                                 m_nCompetence == CTaskComplexKillPedOnFoot::COMPETENCE_GOOD)))
                         {
                             CVector CoverCoors;
                             // unlike Android, the original doesn't test isCover
@@ -5120,7 +5120,9 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateNextSubTask(CPed *pPed)
                                 SeekDist = CurrentDist - KILL_PED_ARMED_MOVE_IN_DIST;
                                 pPed->Say(CONTEXT_GLOBAL_MOVE_IN, 0, 1.0f, false, false, false);
                                 p = new TTaskComplexSeekEntityStandard(
-                                    m_pTargetPed, TTaskComplexSeekEntityStandard::ms_iMaxSeekTime, TTaskComplexSeekEntityStandard::ms_iPeriod, SeekDist, TTaskComplexSeekEntityStandard::ms_fSlowDownDistance, TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
+                                    m_pTargetPed, 50000, 1000, SeekDist,
+                                    TTaskComplexSeekEntityStandard::ms_fSlowDownDistance,
+                                    TTaskComplexSeekEntityStandard::ms_fFollowNodeThresholdHeightChange, true, true);
                             }
                             break;
                         case 1:
@@ -5158,19 +5160,19 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateNextSubTask(CPed *pPed)
                         m_nStrafeTimer = CTimer::GetTimeInMilliseconds() + KILL_PED_ARMED_STRAFE_TIME;
                         m_bStrafeBack = false;
                     }
-                    if (p == NULL)
+                }
+                if (p == NULL)
+                {
+                    if (LineOfSightClearForAttack(pPed))
+                        p = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
+                    else if ((CGeneral::GetRandomNumber() & KILL_PED_ARMED_ROLL_MASK) == 0)
                     {
-                        if (LineOfSightClearForAttack(pPed))
-                            p = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
-                        else if ((CGeneral::GetRandomNumber() & KILL_PED_ARMED_ROLL_MASK) == 0)
-                        {
-                            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3473).
-                            // contradicted: libGTASA's DWARF has CGeneral::GetRandomTrueFalse inlined
-                            // here (7129); with it the function differs from +19d
-                            m_StrafeDirection = CGeneral::GetRandomNumber() < RAND_MAX / 2;  // STRAFEDIR_LEFT or _RIGHT
-                            m_nStrafeTimer = CTimer::GetTimeInMilliseconds() + KILL_PED_ARMED_STRAFE_TIME;
-                            m_bStrafeBack = false;
-                        }
+                        if (CGeneral::GetRandomTrueFalse())
+                            m_StrafeDirection = STRAFEDIR_RIGHT;
+                        else
+                            m_StrafeDirection = STRAFEDIR_LEFT;
+                        m_nStrafeTimer = CTimer::GetTimeInMilliseconds() + KILL_PED_ARMED_STRAFE_TIME;
+                        m_bStrafeBack = false;
                     }
                 }
             }
@@ -5186,13 +5188,13 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateNextSubTask(CPed *pPed)
                                       pPed->m_pCoverPoint->m_Usage == CCoverPoint::COVUSE_WALLTORIGHT)))
             pPed->GetPedIntelligence()->SetTaskDuckSecondary(KILL_PED_ARMED_DUCK_TIME);
         break;
-    case CTaskTypes::TASK_SIMPLE_PAUSE:
     case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+    case CTaskTypes::TASK_SIMPLE_PAUSE:
         if (!pPed->m_nPedFlags.bStayInSamePlace && !pPed->m_nPedFlags.bKindaStayInSamePlace)
         {
+            bNeedToMoveInCloser = true;
             pPed->Say(CONTEXT_GLOBAL_MOVE_IN, 0, 1.0f, false, false, false);
             p = CreateSubTask(CTaskTypes::TASK_COMPLEX_SEEK_ENTITY, pPed);
-            bNeedToMoveInCloser = true;
         }
         else
         {
@@ -5212,8 +5214,8 @@ CTask *CTaskComplexKillPedOnFootArmed::CreateNextSubTask(CPed *pPed)
             p = CreateSubTask(CTaskTypes::TASK_SIMPLE_GUN_CTRL, pPed);
         else
         {
-            p = CreateSubTask(CTaskTypes::TASK_SIMPLE_PAUSE, pPed);
             bNeedToMoveInCloser = true;
+            p = CreateSubTask(CTaskTypes::TASK_SIMPLE_PAUSE, pPed);
         }
         break;
     case CTaskTypes::TASK_SIMPLE_DUCK:
