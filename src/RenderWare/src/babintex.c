@@ -68,7 +68,7 @@ struct _rwStreamTexture
 static RwTexture *addNativeTextureSize(RwTexture *texture, void *data);
 static RwTexture *countTexturesInDictionary(RwTexture *texture, void *data);
 static RwTexture *writeNativeTexture(RwTexture *texture, void *data);
-static RwTexture *destroyTexture(RwTexture *texture, void *data);
+RwTexture *destroyTexture(RwTexture *texture, void *data);
 
 typedef struct _rwStreamTexDictionary rwStreamTexDictionary;
 
@@ -457,7 +457,8 @@ const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict
     return texDict;
 }
 
-static RwTexture *destroyTexture(RwTexture *texture, void *data)
+/* The dictionary reader passes this cleanup callback to the texture iterator (0x0033BF24). */
+RwTexture *destroyTexture(RwTexture *texture, void *data)
 {
     RwTextureDestroy(texture);
 
