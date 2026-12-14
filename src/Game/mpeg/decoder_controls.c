@@ -248,13 +248,13 @@ int *sceMpegDispCenterOffY(sceMpeg *mpeg)
     return mpeg->sys->displayCenterOffsets;
 }
 
-int func_00893F28(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
+int _decodeOrSkipFrame(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
 int func_00894098(sceMpeg *mpeg, int decodeIndex, int decodeLimit);
 
 int _decodeOrSkip(sceMpeg *mpeg, int decodeIndex, int decodeLimit)
 {
     const int framePicture = 3;
     if (mpeg->sys->pictureStructure == framePicture)
-        return func_00893F28(mpeg, decodeIndex, decodeLimit);
+        return _decodeOrSkipFrame(mpeg, decodeIndex, decodeLimit);
     return func_00894098(mpeg, decodeIndex, decodeLimit);
 }
