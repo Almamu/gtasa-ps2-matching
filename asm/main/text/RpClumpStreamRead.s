@@ -122,7 +122,7 @@ glabel RpClumpStreamRead
     /* 278A3C 003788BC 00000000 */  nop
   .L003788C0:
     /* 278A40 003788C0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 278A44 003788C4 C0EC0C0C */  jal        func_0033B300
+    /* 278A44 003788C4 C0EC0C0C */  jal        _rwFrameListStreamRead
     /* 278A48 003788C8 2DA8A000 */   daddu     $s5, $a1, $zero
     /* 278A4C 003788CC 0C004014 */  bnez       $v0, .L00378900
     /* 278A50 003788D0 2000A38F */   lw        $v1, 0x20($sp)
