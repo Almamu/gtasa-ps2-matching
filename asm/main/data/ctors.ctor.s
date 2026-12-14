@@ -308,14 +308,14 @@ nonmatching D_0065B5AC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5AC
-    /* 55B72C 0065B5AC 90996500 */ .word func_00659990
+    /* 55B72C 0065B5AC 90996500 */ .word __sinit_font.cpp
 enddlabel D_0065B5AC
 
 nonmatching D_0065B5B0
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5B0
-    /* 55B730 0065B5B0 F0996500 */ .word func_006599F0
+    /* 55B730 0065B5B0 F0996500 */ .word __sinit_hud.cpp
 enddlabel D_0065B5B0
 
 nonmatching D_0065B5B4
@@ -406,7 +406,7 @@ nonmatching D_0065B5E4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5E4
-    /* 55B764 0065B5E4 709E6500 */ .word func_00659E70
+    /* 55B764 0065B5E4 709E6500 */ .word __sinit_watercannon.cpp
 enddlabel D_0065B5E4
 
 nonmatching D_0065B5E8
@@ -420,7 +420,7 @@ nonmatching D_0065B5EC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B5EC
-    /* 55B76C 0065B5EC C09E6500 */ .word func_00659EC0
+    /* 55B76C 0065B5EC C09E6500 */ .word __sinit_glass.cpp
 enddlabel D_0065B5EC
 
 nonmatching D_0065B5F0
