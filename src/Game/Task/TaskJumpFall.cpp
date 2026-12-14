@@ -1,5 +1,5 @@
 // TODO(#1268): Confirm the original unit setting for the inlined vector constructors.
-#pragma inline_depth(4)
+#pragma inline_depth(6)
 
 // Every function matches. CTaskSimpleClimb::ScanToGrabSectorList has no gotos: the line table's column-7 branches
 // (3278, 3288, 3289, 3294, 3299) are `&&`s starting the continuation lines of one `if` (3277-3300) whose else (at
@@ -142,7 +142,6 @@ int CTaskSimpleInAir::ms_iNumStuckFallingFramesBeforeQuitting = 10;
 float CTaskSimpleInAir::ms_fMaxStuckVelocity = -0.05f;
 
 static TweakFloat IN_AIR_PUSH_FRAC = 0.5f;
-static TweakFloat IN_AIR_FALLTODEATH_ANIMSTART_VEL = 0.0f;
 static TweakFloat IN_AIR_PRETEND_GRAB_UP_FORCE = 0.35f;
 
 float CTaskComplexFallToDeath::ms_NearEdgeDist = 1.5f;
@@ -153,7 +152,6 @@ float CTaskComplexFallToDeath::ms_NoRailingVerticalForce = 4.5f;
 float CTaskComplexFallToDeath::ms_OverRailingVerticalForce = 9.0f;
 float CTaskComplexFallToDeath::ms_LateralForceMagnitude = 6.0f;
 
-const float CTaskSimpleJump::ms_fMinJumpSpeed = 0.1f;
 const float CTaskSimpleJump::ms_fRunJumpSpeed = 0.17f;
 const float CTaskSimpleJump::ms_fSprintJumpSpeed = 0.22f;
 const float CTaskSimpleJump::ms_fPedJumpForce = 4.5f;
@@ -1005,6 +1003,11 @@ bool CTaskSimpleInAir::MakeAbortable(CPed *pPed, const int iPriority, const CEve
     return false;
 }
 
+namespace
+{
+extern TweakFloat IN_AIR_FALLTODEATH_ANIMSTART_VEL;
+}
+
 bool CTaskSimpleInAir::ProcessPed(CPed *pPed)
 {
     CVector vecStart = CVector(pPed->GetMatrix().tx, pPed->GetMatrix().ty, pPed->GetMatrix().tz);
@@ -1076,7 +1079,6 @@ bool CTaskSimpleInAir::ProcessPed(CPed *pPed)
         if (pPed->m_vecMoveSpeed.z < m_fFallVel)
             m_fFallVel = pPed->m_vecMoveSpeed.z;
 
-        // PC's starts from the standing flag
         bool bHitGround = pPed->GetIsStanding();
         if (!bHitGround)
             bHitGround = CWorld::ProcessVerticalLine(vecStart, vecEnd.z, colPt, pEntity, true, true, false, true, false,
@@ -1097,7 +1099,7 @@ bool CTaskSimpleInAir::ProcessPed(CPed *pPed)
                 m_iNumStuckFrames = 0;
         }
 
-        if (!bHitGround)
+        if (bHitGround == false)
         {
             if (pPed->GetPedState() != PED_ABSEIL_FROM_HELI)
             {
@@ -1166,6 +1168,11 @@ bool CTaskSimpleInAir::ProcessPed(CPed *pPed)
         }
     }
     return false;
+}
+
+namespace
+{
+TweakFloat IN_AIR_FALLTODEATH_ANIMSTART_VEL = 0.0f;
 }
 
 void CTaskSimpleInAir::DeleteInAirAnimCB(CAnimBlendAssociation *pAnim, void *pData)
@@ -1552,6 +1559,8 @@ bool CTaskComplexFallToDeath::CalcFall(CPed *pPed, int &iFallDir, bool &bOverRai
     }
     return false;
 }
+
+const float CTaskSimpleJump::ms_fMinJumpSpeed = 0.1f;
 
 CTaskSimpleJump::CTaskSimpleJump(const bool bForceEdgeSearch)
     : CTaskSimple(),
@@ -2138,7 +2147,7 @@ bool CTaskSimpleClimb::ProcessPed(CPed *pPed)
         }
 
         CVector vecTargetPos = vecTempHoldPos;
-        vecTargetPos.x -= CMaths::Sin(fTempHoldHeading) * vecDiff.x;
+        vecTargetPos.x += -CMaths::Sin(fTempHoldHeading) * vecDiff.x;
         vecTargetPos.y += CMaths::Cos(fTempHoldHeading) * vecDiff.x;
         vecTargetPos.z += vecDiff.z;
 
@@ -2238,8 +2247,8 @@ bool CTaskSimpleClimb::ProcessPed(CPed *pPed)
     {
         switch (m_pAnim->GetAnimId())
         {
-        case ANIM_STD_CLIMB_PULLUP:
         case ANIM_STD_CLIMB_STANDUP:
+        case ANIM_STD_CLIMB_PULLUP:
             if (m_pAnim->GetCurrentTime() == m_pAnim->GetTotalTime())
             {
                 m_nHeightForAnim++;
