@@ -798,7 +798,7 @@ nonmatching D_0065B6C4
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6C4
-    /* 55B844 0065B6C4 B0AE6500 */ .word func_0065AEB0
+    /* 55B844 0065B6C4 B0AE6500 */ .word __sinit_AEVehicleAudioEntity.cpp
 enddlabel D_0065B6C4
 
 nonmatching D_0065B6C8
