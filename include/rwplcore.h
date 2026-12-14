@@ -35,15 +35,17 @@ typedef __int128 RwInt128;
 #endif
 #define RWFORCEENUMSIZEINT ((RwInt32)((~((RwUInt32)0)) >> 1))
 #define RWSTRING(s) (s)
-/* RenderWare's string functions go through its globals' vectors (RWSRCGLOBAL(stringFuncs), below): the game's
-   NodeNameStreamGetSize (111e80) calls strlen through the pointer at 8251d0 */
-#define rwsprintf RWSRCGLOBAL(stringFuncs).vecSprintf
-#define rwstrcpy(_dst, _src) RWSRCGLOBAL(stringFuncs).vecStrcpy(_dst, _src)
-#define rwstrlen(_str) RWSRCGLOBAL(stringFuncs).vecStrlen(_str)
-#define rwstrcmp(_s1, _s2) RWSRCGLOBAL(stringFuncs).vecStrcmp(_s1, _s2)
-#define rwstrcat(_dst, _src) RWSRCGLOBAL(stringFuncs).vecStrcat(_dst, _src)
-#define rwstrchr(_str, _c) RWSRCGLOBAL(stringFuncs).vecStrchr(_str, _c)
-#define rwsscanf RWSRCGLOBAL(stringFuncs).vecSscanf
+/* RenderWare's string functions go through its globals' vectors (RWSRCGLOBAL(stringFuncs.vecStrlen), as RenderWare
+   writes them; the game's NodeNameStreamGetSize (111e80) calls strlen through the pointer at 8251d0). Naming the
+   member inside RWSRCGLOBAL matters to ee-gcc's C++: RtDictFindNamedEntry (0x4fda28) reaches vecStrcmp at
+   ourGlobals+0x114, where RWSRCGLOBAL(stringFuncs).vecStrcmp gives (ourGlobals+0xf0)+0x24 */
+#define rwsprintf RWSRCGLOBAL(stringFuncs.vecSprintf)
+#define rwstrcpy(_dst, _src) RWSRCGLOBAL(stringFuncs.vecStrcpy)(_dst, _src)
+#define rwstrlen(_str) RWSRCGLOBAL(stringFuncs.vecStrlen)(_str)
+#define rwstrcmp(_s1, _s2) RWSRCGLOBAL(stringFuncs.vecStrcmp)(_s1, _s2)
+#define rwstrcat(_dst, _src) RWSRCGLOBAL(stringFuncs.vecStrcat)(_dst, _src)
+#define rwstrchr(_str, _c) RWSRCGLOBAL(stringFuncs.vecStrchr)(_str, _c)
+#define rwsscanf RWSRCGLOBAL(stringFuncs.vecSscanf)
 #define rwPI ((RwReal)(3.1415926535f))
 
 /* vectors, matrices, colours */
