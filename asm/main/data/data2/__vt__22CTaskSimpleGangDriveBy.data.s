@@ -16,7 +16,7 @@ dlabel __vt__22CTaskSimpleGangDriveBy
     /* 55EEB8 0065ED38 20724100 */ .word GetTaskType__22CTaskSimpleGangDriveByCFv
     /* 55EEBC 0065ED3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EEC0 0065ED40 50034100 */ .word MakeAbortable__22CTaskSimpleGangDriveByFP4CPediPC6CEvent
-    /* 55EEC4 0065ED44 20054100 */ .word func_00410520
+    /* 55EEC4 0065ED44 20054100 */ .word ProcessPed__22CTaskSimpleGangDriveByFP4CPed
     /* 55EEC8 0065ED48 B0FA1F00 */ .word SetPedPosition__11CTaskSimpleFP4CPed
     /* 55EECC 0065ED4C 00000000 */ .word 0x00000000
 enddlabel __vt__22CTaskSimpleGangDriveBy

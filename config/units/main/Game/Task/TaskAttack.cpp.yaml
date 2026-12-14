@@ -163,6 +163,7 @@ matched:
 - ProcessPed__16CTaskSimpleFightFP4CPed
 - ProcessPed__18CTaskSimpleChokingFP4CPed
 - ProcessPed__21CTaskSimpleGunControlFP4CPed
+- ProcessPed__22CTaskSimpleGangDriveByFP4CPed
 - ProcessPed__22CTaskSimpleStealthKillFP4CPed
 - ProcessPed__23CTaskSimpleThrowControlFP4CPed
 - ProcessPed__26CTaskSimpleFightingControlFP4CPed
@@ -282,6 +283,7 @@ constants:
   MakeAbortable__27CTaskComplexDestroyCarMeleeFP4CPediPC6CEvent+0xe4: 0x006636F0
   ProcessPed__16CTaskSimpleFightFP4CPed+0x3f8: 0x00667F00
   ProcessPed__21CTaskSimpleGunControlFP4CPed+0x36c: 0x006510F0
+  ProcessPed__22CTaskSimpleGangDriveByFP4CPed+0x8d8: 0x00651110
   ProcessPed__22CTaskSimpleStealthKillFP4CPed+0x118: 0x00663600
   ProcessPed__22CTaskSimpleStealthKillFP4CPed+0x134: 0x006635F8
   StartAnim__16CTaskSimpleFightFP4CPedi+0x58: 0x00651080
