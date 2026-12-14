@@ -112,6 +112,7 @@ matched:
 - StreamZoneModels__10CStreamingFRC7CVector
 - Update__10CStreamingFv
 - WeAreTryingToPhaseVehicleOut__10CStreamingFi
+- __sinit_streaming.cpp
 constants:
   GetDefaultCabDriverModel__10CStreamingFv+0x18: 0x0066BF88
   InitImageList__10CStreamingFv+0x4: 0x005FF190

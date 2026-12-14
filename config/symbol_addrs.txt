@@ -1,5 +1,8 @@
 // Known symbols of SLES_525.41. Format: name = 0xADDRESS; // type:func size:0x.. (see splat docs)
 
+// streaming.cpp initializer referenced by the main constructor table at 0x0065B5C0.
+__sinit_streaming.cpp = 0x00659BC0; // type:func
+
 // RenderWare file interface and the PS2 C library routines it installs.
 _rwFileSystemOpen = 0x00333308; // type:func
 _rwFileSystemClose = 0x003333A0; // type:func
