@@ -1573,7 +1573,7 @@ void CPickups::CreatePickupCoorsCloseToCoors(float InX, float InY, float InZ, fl
                                              float *pResultZ)
 {
     const CVector StartCoors(InX, InY, InZ);
-    CVector Temp, Temp2, PickUpCoors;
+    CVector PickUpCoors, Temp, Temp2;
     Int32 i = 0;
     float RandomAngle, Dist;
     bool bOnGround;
@@ -1593,8 +1593,8 @@ void CPickups::CreatePickupCoorsCloseToCoors(float InX, float InY, float InZ, fl
             Temp.z += 0.3f;
 
             Temp2 = PickUpCoors;
-            Temp2 = Temp + (PickUpCoors - Temp) *
-                               (((PickUpCoors - Temp).Magnitude() + 0.4f) / (PickUpCoors - Temp).Magnitude());
+            Temp2 = Temp + (Temp2 - Temp) *
+                               (((Temp2 - Temp).Magnitude() + 0.4f) / (Temp2 - Temp).Magnitude());
 
             Dist = CMaths::Sqrt((PickUpCoors.x - FindPlayerCoors().x) * (PickUpCoors.x - FindPlayerCoors().x) +
                                 (PickUpCoors.y - FindPlayerCoors().y) * (PickUpCoors.y - FindPlayerCoors().y));
@@ -1603,7 +1603,8 @@ void CPickups::CreatePickupCoorsCloseToCoors(float InX, float InY, float InZ, fl
             {
                 if (i > 16 || !TestForPickupsInBubble(PickUpCoors, 1.3f))
                 {
-                    if (CWorld::GetIsLineOfSightClear(Temp2, Temp, true, i < 16, false, i < 16, false, false, false))
+                    if (CWorld::GetIsLineOfSightClear(Temp2, Temp, true, i < 16 ? TRUE : FALSE, false,
+                                                      i < 16 ? TRUE : FALSE, false, false, false))
                     {
                         if (i > 16 || !CWorld::TestSphereAgainstWorld(PickUpCoors, 1.2f, NULL, false, true, false,
                                                                       false, false, false))
@@ -1619,9 +1620,9 @@ void CPickups::CreatePickupCoorsCloseToCoors(float InX, float InY, float InZ, fl
         }
     }
 
-    *pResultX = InX;
-    *pResultY = InY;
-    *pResultZ = InZ + 0.4f;
+    *pResultX = StartCoors.x;
+    *pResultY = StartCoors.y;
+    *pResultZ = 0.4f + StartCoors.z;
 }
 
 bool CPickups::TestForPickupsInBubble(CVector TestCoors, float Radius)

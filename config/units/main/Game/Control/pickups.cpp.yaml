@@ -5,6 +5,7 @@ matched:
 - CreateDeadPedMoney__4CPedFv
 - CreateDeadPedPickupCoors__4CPedFPfPfPf
 - CreateDeadPedWeaponPickups__4CPedFv
+- CreatePickupCoorsCloseToCoors__8CPickupsFfffPfPfPf
 - CreateSomeMoney__8CPickupsF7CVectori
 - DoCollectableEffects__8CPickupsFP7CEntity
 - DoMineEffects__8CPickupsFP7CEntity
