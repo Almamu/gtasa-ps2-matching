@@ -24,8 +24,8 @@ glabel func_00517B80
     /* 417D2C 00517BAC 1000B17F */  sq         $s1, 0x10($sp)
     /* 417D30 00517BB0 2D90C000 */  daddu      $s2, $a2, $zero
     /* 417D34 00517BB4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 417D38 00517BB8 6CD4918F */  lw         $s1, %gp_rel(D_0066865C)($gp)
-    /* 417D3C 00517BBC 70D4908F */  lw         $s0, %gp_rel(D_00668660)($gp)
+    /* 417D38 00517BB8 6CD4918F */  lw         $s1, %gp_rel(m_RadiosityPixelsX__12CPostEffects)($gp)
+    /* 417D3C 00517BBC 70D4908F */  lw         $s0, %gp_rel(m_RadiosityPixelsY__12CPostEffects)($gp)
     /* 417D40 00517BC0 B000A7AF */  sw         $a3, 0xB0($sp)
     /* 417D44 00517BC4 2DF02002 */  daddu      $fp, $s1, $zero
     /* 417D48 00517BC8 086C0D0C */  jal        GetGalleryRaster__Fv

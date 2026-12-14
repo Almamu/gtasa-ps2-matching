@@ -49,14 +49,14 @@
 // newlib's sys/types.h (through <stdlib.h>) defines quad as quad_t, which would rename ms_imf.quad
 #undef quad
 
-// the globals set at startup (their static initialisers)
+// The PS2 startup routine (0x0065ACA0) copies these two defaults.
 float CPostEffects::m_fNightVisionSwitchOnFXCount = m_fNightVisionSwitchOnFXTime;
+Int32 CPostEffects::m_DarknessFilterAlpha = m_DarknessFilterAlphaDefault;
+
 Int32 CPostEffects::m_HeatHazeFXScanSizeX = SCALE_HUD_X(24.0f);
 Int32 CPostEffects::m_HeatHazeFXScanSizeY = SCALE_HUD_Y(24.0f);
 Int32 CPostEffects::m_HeatHazeFXRenderSizeX = SCALE_HUD_X(24.0f);
 Int32 CPostEffects::m_HeatHazeFXRenderSizeY = SCALE_HUD_Y(24.0f);
-Int32 CPostEffects::m_RadiosityPixelsX = RsGlobal.screenWidth;
-Int32 CPostEffects::m_RadiosityPixelsY = RsGlobal.screenHeight;
 
 // The globals with values, Android's (PostEffects.cpp:75-183) in the original's .data order (8d5088-8d5208). The others
 // are .bss, defined further down. Their initial values are tuning, named by the members they set
@@ -94,6 +94,8 @@ bool CPostEffects::m_bSpeedFXUserFlag = true;
 bool CPostEffects::m_bSpeedFXUserFlagCurrentFrame = true;
 bool CPostEffects::m_bRadiosityLinearFilter = true;
 bool CPostEffects::m_bRadiosityStripCopyMode = true;
+Int32 CPostEffects::m_RadiosityPixelsX = DEFAULT_SCREEN_WIDTH;
+Int32 CPostEffects::m_RadiosityPixelsY = DEFAULT_SCREEN_HEIGHT;
 Int32 CPostEffects::m_RadiosityFilterPasses = 2;
 Int32 CPostEffects::m_RadiosityRenderPasses = 1;
 Int32 CPostEffects::m_RadiosityIntensityLimit = 220;
@@ -187,9 +189,6 @@ fxSpeedSettings FX_SPEED_VARS[NUM_FX_SPEED_VARS] = {
 };
 
 bool TEST_SPEEDFX_OLD_VALUES = true;
-
-// Android's is m_DarknessFilterAlphaDefault, worked out at startup; the original's .data has 170 here, last
-Int32 CPostEffects::m_DarknessFilterAlpha = 170;
 
 static Int32 hpX[NUM_HEAT_HAZE_PARTICLES];
 static Int32 hpY[NUM_HEAT_HAZE_PARTICLES];

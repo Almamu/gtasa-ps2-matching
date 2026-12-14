@@ -2089,7 +2089,7 @@ glabel Render__12CPostEffectsFv
     /* 415A98 00515918 03000010 */  b          .L00515928
     /* 415A9C 0051591C 00000000 */   nop
   .L00515920:
-    /* 415AA0 00515920 04D480C7 */  lwc1       $f0, %gp_rel(D_006685F4)($gp)
+    /* 415AA0 00515920 04D480C7 */  lwc1       $f0, %gp_rel(m_fNightVisionSwitchOnFXTime__12CPostEffects)($gp)
     /* 415AA4 00515924 281680E7 */  swc1       $f0, %gp_rel(m_fNightVisionSwitchOnFXCount__12CPostEffects)($gp)
   .L00515928:
     /* 415AA8 00515928 2C168293 */  lbu        $v0, %gp_rel(m_bInfraredVision__12CPostEffects)($gp)

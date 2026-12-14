@@ -31,6 +31,12 @@ matched:
 - ScriptResetForEffects__12CPostEffectsFv
 - SetFilterMainColour__12CPostEffectsFP8RwRaster6RwRGBA
 - Update__12CPostEffectsFv
+- __sinit_PostEffects.cpp
+- m_DarknessFilterAlpha__12CPostEffects
+- m_RadiosityPixelsX__12CPostEffects
+- m_RadiosityPixelsY__12CPostEffects
+- m_fNightVisionSwitchOnFXCount__12CPostEffects
+- m_fNightVisionSwitchOnFXTime__12CPostEffects
 constants:
   fDayNightBalanceParamOld: 0x0066C890
   gfFogAngle: 0x0066C888
