@@ -15,3 +15,4 @@ matched:
 - __dt__16FurnitureGroup_cFv
 - __dt__17FurnitureEntity_cFv
 - __dt__19FurnitureSubGroup_cFv
+- __sinit_FurnitureManager.cpp

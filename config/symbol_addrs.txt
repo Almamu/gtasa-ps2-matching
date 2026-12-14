@@ -636,6 +636,10 @@ __ct__17FurnitureEntity_cFv = 0x004ABFF0; // type:func
 __dt__16FurnitureGroup_cFv = 0x004AC020; // type:func
 __ct__16FurnitureGroup_cFv = 0x004AC080; // type:func
 
+// Interior and furniture manager initializers in the main constructor table at 0x0065B668 and 0x0065B66C.
+__sinit_InteriorManager.cpp = 0x0065A790; // type:func
+__sinit_FurnitureManager.cpp = 0x0065A820; // type:func
+
 
 // The two building pipelines' ambient colours and their PS2 update (names invented).
 Update__23CCustomBuildingRendererFv = 0x004BFD20; // type:func

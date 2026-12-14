@@ -23,6 +23,7 @@ matched:
 - Update__17InteriorManager_cFv
 - __ct__15InteriorGroup_cFv
 - __dt__15InteriorGroup_cFv
+- __sinit_InteriorManager.cpp
 constants:
   AreAnimsLoaded__17InteriorManager_cFi+0xc: 0x00625D10
   AreAnimsLoaded__17InteriorManager_cFi+0x28: 0x00625D20
