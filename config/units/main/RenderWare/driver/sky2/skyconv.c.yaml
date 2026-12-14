@@ -1,9 +1,15 @@
 src: src/RenderWare/driver/sky2/skyconv.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing -finline-functions -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
+- SkyRasterConvertPalette
+- SkyRasterSetImageNormal
+- SkyRasterSetImageNormalPalettised
 - _rwSkyImageFindRasterFormat
 - _rwSkyPixelToRGB
 - _rwSkyRGBToPixel
 - _rwSkyRasterSetImage
 constants:
+  SkyRasterConvertPalette+0x24: 0x0064F340
   _rwSkyImageFindRasterFormat+0x54: 0x0064F200
+  skyClutSwizzle: 0x0064F1E8

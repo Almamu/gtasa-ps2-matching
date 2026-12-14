@@ -205,11 +205,11 @@ glabel func_00344818
     /* 244C68 00344AE8 803F013C */  lui        $at, (0x3F800000 >> 16)
     /* 244C6C 00344AEC 00608144 */  mtc1       $at, $f12
     /* 244C70 00344AF0 3006A427 */  addiu      $a0, $sp, 0x630
-    /* 244C74 00344AF4 202A0D0C */  jal        func_0034A880
+    /* 244C74 00344AF4 202A0D0C */  jal        RwPalQuantAddImage
     /* 244C78 00344AF8 2D282002 */   daddu     $a1, $s1, $zero
     /* 244C7C 00344AFC 3002A427 */  addiu      $a0, $sp, 0x230
     /* 244C80 00344B00 3006A627 */  addiu      $a2, $sp, 0x630
-    /* 244C84 00344B04 1C2E0D0C */  jal        func_0034B870
+    /* 244C84 00344B04 1C2E0D0C */  jal        RwPalQuantResolvePalette
     /* 244C88 00344B08 10000524 */   addiu     $a1, $zero, 0x10
     /* 244C8C 00344B0C 0400248E */  lw         $a0, 0x4($s1)
     /* 244C90 00344B10 04000624 */  addiu      $a2, $zero, 0x4
@@ -225,7 +225,7 @@ glabel func_00344818
     /* 244CB8 00344B38 1000058E */  lw         $a1, 0x10($s0)
     /* 244CBC 00344B3C 2D380000 */  daddu      $a3, $zero, $zero
     /* 244CC0 00344B40 0C00068E */  lw         $a2, 0xC($s0)
-    /* 244CC4 00344B44 A6300D0C */  jal        func_0034C298
+    /* 244CC4 00344B44 A6300D0C */  jal        RwPalQuantMatchImage
     /* 244CC8 00344B48 3006A827 */   addiu     $t0, $sp, 0x630
     /* 244CCC 00344B4C 1800048E */  lw         $a0, 0x18($s0)
     /* 244CD0 00344B50 3002A527 */  addiu      $a1, $sp, 0x230
@@ -249,11 +249,11 @@ glabel func_00344818
     /* 244D14 00344B94 803F013C */  lui        $at, (0x3F800000 >> 16)
     /* 244D18 00344B98 00608144 */  mtc1       $at, $f12
     /* 244D1C 00344B9C 404AA427 */  addiu      $a0, $sp, 0x4A40
-    /* 244D20 00344BA0 202A0D0C */  jal        func_0034A880
+    /* 244D20 00344BA0 202A0D0C */  jal        RwPalQuantAddImage
     /* 244D24 00344BA4 2D282002 */   daddu     $a1, $s1, $zero
     /* 244D28 00344BA8 4046A427 */  addiu      $a0, $sp, 0x4640
     /* 244D2C 00344BAC 404AA627 */  addiu      $a2, $sp, 0x4A40
-    /* 244D30 00344BB0 1C2E0D0C */  jal        func_0034B870
+    /* 244D30 00344BB0 1C2E0D0C */  jal        RwPalQuantResolvePalette
     /* 244D34 00344BB4 00010524 */   addiu     $a1, $zero, 0x100
     /* 244D38 00344BB8 0400248E */  lw         $a0, 0x4($s1)
     /* 244D3C 00344BBC 08000624 */  addiu      $a2, $zero, 0x8
@@ -269,7 +269,7 @@ glabel func_00344818
     /* 244D64 00344BE4 1000058E */  lw         $a1, 0x10($s0)
     /* 244D68 00344BE8 2D380000 */  daddu      $a3, $zero, $zero
     /* 244D6C 00344BEC 0C00068E */  lw         $a2, 0xC($s0)
-    /* 244D70 00344BF0 A6300D0C */  jal        func_0034C298
+    /* 244D70 00344BF0 A6300D0C */  jal        RwPalQuantMatchImage
     /* 244D74 00344BF4 404AA827 */   addiu     $t0, $sp, 0x4A40
     /* 244D78 00344BF8 1800048E */  lw         $a0, 0x18($s0)
     /* 244D7C 00344BFC 4046A527 */  addiu      $a1, $sp, 0x4640

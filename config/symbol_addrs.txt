@@ -1695,6 +1695,15 @@ D_00667B2C = 0x00667B2C; // type:u8 size:0x8
 RwPalQuantSetMaxDepth = 0x0034C930; // type:func
 RwPalQuantGetMaxDepth = 0x0034C940; // type:func
 RwPalQuantInit = 0x0034C948; // type:func
+// The quantizer calls the sky driver's palettised raster conversion makes (0x00362B80).
+RwPalQuantAddImage = 0x0034A880; // type:func
+RwPalQuantResolvePalette = 0x0034B870; // type:func
+RwPalQuantMatchImage = 0x0034C298; // type:func
+
+// RenderWare's sky2 raster/image conversion (driver/sky2/skyconv.c): the standard image-get-raster function (in the
+// standard function table at 0x00600DD4) and the palette converter its palettised raster fill calls.
+_rwSkyImageGetRaster = 0x003617C0; // type:func
+SkyRasterConvertPalette = 0x00362708; // type:func (invented name)
 splice = 0x008291A0; // size:0x800
 
 // Sky DMA settings callbacks identified in the SDK badma object.
