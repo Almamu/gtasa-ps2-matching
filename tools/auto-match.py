@@ -877,6 +877,7 @@ def main() -> None:
     if main_names:
         write_main_names(main_names)
     storage_owners = {game.known[n]: owner for n, owner in claimed.items() if n in game.known}
+    storage_owners.update({a: src for a, src in own_owner.values()})
     storage_owners.update(const_owner)
     write_units(unit_matches, game, TARGET, storage_owners, aliases)
     write_aliases(aliases, names, game)
@@ -1200,6 +1201,48 @@ def overlay_pointer_data(game: "Game", obj: Path, functions: list[str], matched:
     return rejected
 
 
+def local_table_functions(game, obj, constants, shared, blocked, gp0):
+    """Place named file-local code referenced by verified data tables."""
+    data = mwobj.data_symbols(obj)
+    relocations = mwobj.data_relocations(obj)
+    tables = constants.keys() & data.keys() & relocations.keys()
+    if not tables:
+        return {}
+
+    funcs, binding = functions(obj, gp0)
+    names = {**game.known, **shared, **constants}
+    occupied = set(constants.values()) | set(shared.values()) | blocked
+    placed = {}
+    for table in sorted(tables):
+        _, section, body, size = data[table]
+        entries = relocations[table]
+        if not game.constant_fits(constants[table], section, body, size, entries, names.get):
+            continue
+        for offset, kind, symbol in entries:
+            if kind != mwobj.R_MIPS_32 or binding.get(symbol) != "l" or symbol not in funcs:
+                continue
+            addend, = struct.unpack_from("<I", body, offset)
+            address = (game.data_word(constants[table] + offset) - addend) & 0xFFFFFFFF
+            if (address not in game.starts or address in occupied or
+                    game.by_addr.get(address) != symbol or game.known.get(symbol) != address):
+                continue
+            words, refs = funcs[symbol]
+            words = trim(words)
+            if not words or not game.matches(address, words) or not game.fits(address, words):
+                continue
+            verified = game.references(address, words, refs, binding, data, funcs,
+                                       data_relocs=relocations, name=symbol)
+            if verified is None:
+                continue
+            externals, dependencies = verified
+            if (any(names.get(name) != addr for name, addr in externals.items()) or
+                    any(constants.get(name) != addr for name, addr in dependencies.items())):
+                continue
+            placed[symbol] = address
+            occupied.add(address)
+    return placed
+
+
 def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: dict[int, str],
                 aliases: dict[str, int]) -> None:
     """each processed file's unit (config/units/<target>/<file>.yaml): only those, so a run over some files leaves
@@ -1228,6 +1271,15 @@ def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: d
         named_data = set(kept)
         if target != "main":
             named_data -= overlay_pointer_data(game, obj, funcs, named_data, constants, shared)
+        if target != "main":
+            blocked = {a for a, owner in storage_owners.items() if owner != src}
+            blocked.update(own.values())
+            gp0 = mwobj.initial_gp(obj) if unit.get("compiler") in build.EE_GCC_COMPILERS else 0
+            local_code = local_table_functions(game, obj, constants, shared, blocked, gp0)
+            constants.update(local_code)
+            storage_owners.update({a: src for a in local_code.values()})
+            if local_code:
+                print(f"{src}: {len(local_code)} local table function(s) matched")
         unit["matched"] = sorted(named_data | set(funcs) | startup)
         constants, shared, copies, borrows = stable_keys(obj, unit["matched"], constants, shared, copies, borrows)
         # the anonymous constants and static variables they use, by address (keyed by a relocation to each), those
