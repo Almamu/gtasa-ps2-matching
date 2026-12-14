@@ -873,7 +873,9 @@ def main() -> None:
     if main_names:
         write_main_names(main_names)
     write_aliases(aliases, names, game)
-    write_units(unit_matches, game, TARGET)
+    storage_owners = {game.known[n]: owner for n, owner in claimed.items() if n in game.known}
+    storage_owners.update(const_owner)
+    write_units(unit_matches, game, TARGET, storage_owners)
     total = sum(len(v[1]) for v in unit_matches.values())
     print(f"{total} functions matched in {sum(1 for v in unit_matches.values() if v[1])} files; {len(names)} names; skipped: {dict(skipped)}")
 
@@ -999,7 +1001,7 @@ def stable_keys(obj: Path, matched: list[str], constants: dict, shared: dict, co
 
 
 def initializers(game: "Game", obj: Path, constants: dict[str, int],
-                 shared: dict[str, int], target: str) -> set[str]:
+                 shared: dict[str, int], target: str, blocked: frozenset[int] = frozenset()) -> set[str]:
     """Match named startup code and validate its constructor table entry."""
     named = {name for name in game.known if name.startswith("__sinit_")}
     if not named:
@@ -1065,9 +1067,16 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
         borrowed = {n: a for n, a in local.items() if target != "main" and not SLOT[0] <= a < SLOT[1]}
         if any(shared.get(n, a) != a for n, a in borrowed.items()):
             continue
-        # The rest of the initializer's local references must already have storage placed by this unit.
-        if any(constants.get(n) != a for n, a in local.items() if n not in borrowed):
-            continue
+        pending = {n: a for n, a in local.items() if n not in borrowed and constants.get(n) != a}
+        # references() already verified the object's contents, extent and alignment. Main startup can be the
+        # only code that uses a local object, so place a named and otherwise unclaimed object with it.
+        if pending:
+            if target != "main" or len(set(pending.values())) != len(pending):
+                continue
+            if any(n in constants or n in shared or n not in data or game.known.get(n) != a or
+                   a in blocked or a in constants.values() for n, a in pending.items()):
+                continue
+            constants.update(pending)
         shared.update(borrowed)
         matched.add(name)
         if target != "main":
@@ -1142,7 +1151,7 @@ def overlay_pointer_data(game: "Game", obj: Path, functions: list[str], matched:
     return rejected
 
 
-def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
+def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: dict[int, str]) -> None:
     """each processed file's unit (config/units/<target>/<file>.yaml): only those, so a run over some files leaves
     every other unit's file as it is"""
     changed = 0
@@ -1157,7 +1166,10 @@ def write_units(unit_matches: dict, game: "Game", target: str = "main") -> None:
         # (a function the file no longer defines goes: it was deleted from the source)
         kept = [s for s in unit.get("matched") or [] if s not in defined and not s.startswith(("__sinit_", ".p__sinit_")) and
                 s in game.known and not TEXT[0] <= game.known[s] < TEXT[1]]  # (variables have a data address)
-        startup = initializers(game, obj, constants, shared, target)
+        blocked = frozenset(a for a, owner in storage_owners.items() if owner != src) if target == "main" else frozenset()
+        startup = initializers(game, obj, constants, shared, target, blocked)
+        if target == "main":
+            storage_owners.update({a: src for a in constants.values()})
         if startup and target == "main":
             print(f"{src}: {len(startup)} main initializer(s) matched")
         elif startup:

@@ -28,7 +28,7 @@ nonmatching D_0065B50C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B50C
-    /* 55B68C 0065B50C 40806500 */ .word func_00658040
+    /* 55B68C 0065B50C 40806500 */ .word __sinit_Collision.cpp
 enddlabel D_0065B50C
 
 nonmatching D_0065B510
