@@ -238,7 +238,7 @@ nonmatching D_0065B584
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B584
-    /* 55B704 0065B584 30916500 */ .word func_00659130
+    /* 55B704 0065B584 30916500 */ .word __sinit_World.cpp
 enddlabel D_0065B584
 
 nonmatching D_0065B588

@@ -721,7 +721,9 @@ GetSavedLevel__11CMemoryCardFv = 0x008917F0; // type:func
 D_005F7790 = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
 CdStreamShutdown__Fv = 0x00300130; // type:func
-// Constructor and destructor hooks passed by the world array initializer at 0x00659130.
+// The World.cpp initializer referenced by the main constructor table at 0x0065B584.
+__sinit_World.cpp = 0x00659130; // type:func
+// Constructor and destructor hooks passed by the world array initializer.
 __dt__18CPtrListSingleLinkFv = 0x0028A860; // type:func
 __ct__18CPtrListSingleLinkFv = 0x0028A8C0; // type:func
 __ct__7CSectorFv = 0x0028AA50; // type:func

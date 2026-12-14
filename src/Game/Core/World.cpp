@@ -78,6 +78,9 @@ CEntity *CWorld::pIgnoreEntity;
 float CWorld::fWeaponSpreadRate;
 uint32 CWorld::ms_iProcessLineNumCrossings;
 uint16 CWorld::ms_nCurrentScanCode;
+// The PS2 initializer sets the snooker bounds before constructing the sectors (0x0065915C).
+CVector CWorld::SnookerTableMax(2497.7925f, -1670.3999f, 13.19f);
+CVector CWorld::SnookerTableMin(2495.8525f, -1671.4099f, 12.9f);
 CSector CWorld::ms_aSectors[NUM_SECTORS_X * NUM_SECTORS_Y];
 CRepeatSector CWorld::ms_aRepeatSectors[NUM_REPEAT_SECTORS_X * NUM_REPEAT_SECTORS_Y];
 CPtrListSingleLink CWorld::ms_aLodPtrLists[NUM_LOD_SECTORS_X * NUM_LOD_SECTORS_Y];
@@ -98,10 +101,6 @@ float WORLD_PLAYER_SHIFT_DAMPING = 0.707f;
 // What SprayPaintWorld adds to a tag's alpha each time (Android has the 8 inline): in .data just before SnookerTableMax.
 // The name is libGTASA's DWARF global of World.cpp:3870, the line before CWorld::SprayPaintWorld (a static there)
 int16 SPRAY_ALPHA_CHANGE = 8;
-// Android's, with its values: cl folds CVector's inline constructor into .data (8cdef4), after SPRAY_ALPHA_CHANGE, as
-// the original has them
-CVector CWorld::SnookerTableMax(2497.7925f, -1670.3999f, 13.19f);
-CVector CWorld::SnookerTableMin(2495.8525f, -1671.4099f, 12.9f);
 
 CColPoint gaTempSphereColPoints[MAX_COLLISION_POINTS];
 
