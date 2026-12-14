@@ -98,6 +98,57 @@ typedef struct RwImage
 #define RwImageGetPixels(i) ((i)->cpPixels)
 #define RwImageGetPalette(i) ((i)->palette)
 
+/* palette quantisation: an octree of colour statistics (driver/common/palquant.c) */
+#define RWPALQUANT_MAXDEPTH 8
+#define RWPALQUANT_MAXCOLOR (1 << RWPALQUANT_MAXDEPTH)
+
+typedef union _rwPalQuantOctNode _rwPalQuantOctNode;
+
+typedef struct _rwPalQuantLeafNode
+{
+    /* RepresentativeColor divides by the first word (0x0034A788–0x0034A79C). */
+    RwReal weight;
+    RwRGBAReal ac;
+    RwReal var;
+    RwUInt8 palIndex;
+} _rwPalQuantLeafNode;
+
+typedef struct _rwPalQuantBranchNode
+{
+    _rwPalQuantLeafNode statistics;
+    _rwPalQuantOctNode *dir[16];
+} _rwPalQuantBranchNode;
+
+union _rwPalQuantOctNode
+{
+    _rwPalQuantLeafNode Leaf;
+    _rwPalQuantBranchNode Branch;
+};
+
+typedef struct _rwPalQuantRGBABox
+{
+    RwInt32 col0[4];
+    RwInt32 col1[4];
+} _rwPalQuantRGBABox;
+
+typedef struct RwPalQuant
+{
+    _rwPalQuantRGBABox Mcube[RWPALQUANT_MAXCOLOR];
+    _rwPalQuantLeafNode Mvol[RWPALQUANT_MAXCOLOR];
+    RwReal Mvv[RWPALQUANT_MAXCOLOR];
+    _rwPalQuantOctNode *root;
+    RwFreeList *cubefreelist;
+} RwPalQuant;
+
+extern void RwPalQuantSetMaxDepth(RwUInt32 depth);
+extern RwUInt32 RwPalQuantGetMaxDepth(void);
+extern RwBool RwPalQuantInit(RwPalQuant *pq);
+extern void RwPalQuantTerm(RwPalQuant *pq);
+extern void RwPalQuantAddImage(RwPalQuant *pq, RwImage *img, RwReal weight);
+extern RwInt32 RwPalQuantResolvePalette(RwRGBA *palette, RwInt32 maxcols, RwPalQuant *pq);
+extern void RwPalQuantMatchImage(RwUInt8 *dstpixels, RwInt32 dststride, RwInt32 dstdepth, RwBool dstPacked,
+                                 RwPalQuant *pq, RwImage *img);
+
 /* textures */
 typedef enum RwTextureFilterMode
 {

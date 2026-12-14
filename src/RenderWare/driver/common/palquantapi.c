@@ -23,44 +23,6 @@ enum
     palQuantMaxPalette = 256
 };
 
-typedef union _rwPalQuantOctNode _rwPalQuantOctNode;
-
-typedef struct _rwPalQuantLeafNode
-{
-    /* RepresentativeColor divides by the first word (0x0034A788–0x0034A79C). */
-    RwReal weight;
-    RwRGBAReal ac;
-    RwReal var;
-    RwUInt8 palIndex;
-} _rwPalQuantLeafNode;
-
-typedef struct _rwPalQuantBranchNode
-{
-    _rwPalQuantLeafNode statistics;
-    _rwPalQuantOctNode *dir[palQuantBranchCount];
-} _rwPalQuantBranchNode;
-
-union _rwPalQuantOctNode
-{
-    _rwPalQuantLeafNode Leaf;
-    _rwPalQuantBranchNode Branch;
-};
-
-typedef struct _rwPalQuantRGBABox
-{
-    RwInt32 col0[palQuantChannelCount];
-    RwInt32 col1[palQuantChannelCount];
-} _rwPalQuantRGBABox;
-
-typedef struct RwPalQuant
-{
-    _rwPalQuantRGBABox Mcube[palQuantMaxPalette];
-    _rwPalQuantLeafNode Mvol[palQuantMaxPalette];
-    RwReal Mvv[palQuantMaxPalette];
-    _rwPalQuantOctNode *root;
-    RwFreeList *cubefreelist;
-} RwPalQuant;
-
 extern void func_0034A408(_rwPalQuantLeafNode *leaf, const RwRGBA *origin); /* Adjust the leaf to its color origin. */
 extern void func_0034A518(_rwPalQuantLeafNode *result, const _rwPalQuantLeafNode *first, const _rwPalQuantLeafNode *second); /* StatsAdd */
 extern void func_0034A788(RwRGBA *color, _rwPalQuantLeafNode *leaf); /* RepresentativeColor */
