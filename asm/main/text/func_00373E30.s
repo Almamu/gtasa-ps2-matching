@@ -306,7 +306,7 @@ glabel func_00373E30
     /* 2743D8 00374258 2D10A002 */   daddu     $v0, $s5, $zero
   .L0037425C:
     /* 2743DC 0037425C 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 2743E0 00374260 86D40D0C */  jal        func_00375218
+    /* 2743E0 00374260 86D40D0C */  jal        _rpSkinGeometryNativeRead
     /* 2743E4 00374264 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2743E8 00374268 2D184000 */  daddu      $v1, $v0, $zero
     /* 2743EC 0037426C 02006010 */  beqz       $v1, .L00374278

@@ -538,3 +538,100 @@ RwStream *_rpSkinSplitDataStreamRead(RwStream *stream, RpSkin *skin)
 
     return stream;
 }
+
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+
+enum
+{
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwPLATFORM_PS2 = 4,
+    E_RW_BADVERSION = 0x80000004u
+};
+
+#define SetSkinError(code) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_SKINPLUGIN; \
+        error.errorCode = func_003331D8(code); \
+        func_003332A0(&error); \
+    } while (0)
+
+RwStream *_rpSkinGeometryNativeRead(RwStream *stream, RpGeometry *geometry)
+{
+    RwUInt32 size, version;
+    RwUInt32 platformID;
+    RwUInt32 skinInfo;
+    RpSkin *skin;
+    RwUInt32 matrixSize, usedBoneSize;
+    RwUInt8 *aligned;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+    {
+        return NULL;
+    }
+
+    if (version < rwLIBRARYBASEVERSION || version > rwLIBRARYCURRENTVERSION)
+    {
+        SetSkinError(E_RW_BADVERSION);
+        return NULL;
+    }
+
+    if (!func_00332FE0(stream, &platformID, sizeof(platformID)))
+    {
+        return NULL;
+    }
+
+    if (platformID != rwPLATFORM_PS2)
+    {
+        return NULL;
+    }
+
+    skin = (RpSkin *)RWSRCGLOBAL(memoryAlloc)(D_006011C0.freeList, rwMEMHINTDUR_EVENT | rwID_SKINPLUGIN);
+    memset(skin, 0, sizeof(RpSkin));
+
+    if (!func_00332FE0(stream, &skinInfo, sizeof(skinInfo)))
+    {
+        return NULL;
+    }
+
+    /* The native writer at 0x003750C0 packs these three counts into one word. */
+    skin->boneData.numBones = skinInfo & 0xFF;
+    matrixSize = sizeof(RwMatrix) * skin->boneData.numBones;
+    skin->boneData.numUsedBones = (skinInfo >> 8) & 0xFF;
+    usedBoneSize = skin->boneData.numUsedBones;
+    skin->vertexMaps.maxWeights = (skinInfo >> 16) & 0xFF;
+    size = matrixSize + usedBoneSize;
+
+    skin->unaligned = RwMalloc(size + 15, rwMEMHINTDUR_EVENT | rwID_SKINPLUGIN);
+    aligned = (RwUInt8 *)(((RwUInt32)skin->unaligned + 15) & ~15);
+    skin->boneData.usedBoneList = aligned + sizeof(RwMatrix) * skin->boneData.numBones;
+    skin->boneData.invBoneToSkinMat = (RwMatrix *)aligned;
+
+    if (RwStreamRead(stream, skin->boneData.usedBoneList, usedBoneSize) != usedBoneSize)
+    {
+        return NULL;
+    }
+
+    if (RwStreamRead(stream, skin->boneData.invBoneToSkinMat, matrixSize) != matrixSize)
+    {
+        return NULL;
+    }
+
+    if (func_00332FE0(stream, skin->platformData, sizeof(skin->platformData)) != stream)
+    {
+        return NULL;
+    }
+
+    if (!_rpSkinSplitDataStreamRead(stream, skin))
+    {
+        return NULL;
+    }
+
+    RpSkinGeometrySetSkin(geometry, skin);
+    return stream;
+}
+
+#undef SetSkinError
