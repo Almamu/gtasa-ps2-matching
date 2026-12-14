@@ -28,6 +28,7 @@ matched:
 - __dla__FPv
 - __nw__FUi
 - __nwa__FUi
+- __sinit_MemoryMgr.cpp
 - pop__12CStack_LT_i_CM_16_GT_Fv
 - push__12CStack_LT_i_CM_16_GT_FRCi
 constants:
