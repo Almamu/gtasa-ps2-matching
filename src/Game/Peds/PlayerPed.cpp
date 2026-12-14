@@ -1435,7 +1435,7 @@ bool CPlayerPed::PedCanBeTargettedVehicleWise(CPed *pPed)
         return true;
     if (pPed->m_pMyVehicle)
     {
-        if (pPed->m_pMyVehicle->m_baseVehicleType == VEHICLE_TYPE_BIKE)
+        if (pPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
             return true;
         if (pPed->m_pMyVehicle->m_nVehicleFlags.bVehicleCanBeTargetted)
             return true;
@@ -1491,16 +1491,12 @@ void nullsub_409()
 bool CPlayerPed::FindWeaponLockOnTarget()
 {
     float fWeaponRange;
-    // ME: libGTASA declares pTargetEntity at 2584, next to fTargetValue, but its FindWeaponLockOnTarget is mobile's
-    // revision (474 instructions against PC's 636, line-diff similarity 0.48: free aim, magnetize target, no
-    // fWeaponRange or OrientationOfPed), so its place there isn't PC's. Declared there (`= NULL` at the reset below), or
-    // here without the `= NULL`, cl puts it in another frame slot: 4 bytes off at +3b4
-    CEntity* pTargetEntity = NULL;
-    float   OrientationOfPed;
+    float fTargetValue;
+    CEntity *pTargetEntity = NULL;
     CWeaponInfo *pWeaponInfo = CWeaponInfo::GetWeaponInfo(GetWeapon()->GetWeaponType(), GetWeaponSkill());
     fWeaponRange = pWeaponInfo->GetTargetRange();
 
-    if (m_pEntLockOnTarget != NULL)
+    if (GetWeaponLockOnTarget())
     {
         CVector2D vec2DPedDistance;
         vec2DPedDistance.x = m_pEntLockOnTarget->GetPosition().x - GetPosition().x;
@@ -1519,8 +1515,8 @@ bool CPlayerPed::FindWeaponLockOnTarget()
     }
 
     pTargetEntity = 0;
-    float fTargetValue = -10000.0f;
-    OrientationOfPed = CGeneral::GetATanOfXY(GetMatrix().GetForward().x, GetMatrix().GetForward().y);
+    fTargetValue = -10000.0f;
+    float OrientationOfPed = CGeneral::GetATanOfXY(GetMatrix().GetForward().x, GetMatrix().GetForward().y);
 
     CPad *pPad = GetPadFromPlayer();
     if(CMaths::Abs(pPad->GetPedWalkLeftRight()) > 60 || CMaths::Abs(pPad->GetPedWalkUpDown()) > 60)
@@ -1576,12 +1572,13 @@ bool CPlayerPed::FindWeaponLockOnTarget()
         }
     }
 
-    CPedPool& pool = CPools::GetPedPool();
-    int32 nPoolSize=pool.GetSize();
+    CPedPool &pool = CPools::GetPedPool();
+    CPed *pPed;
+    int32 nPoolSize = pool.GetSize();
 
-    while(nPoolSize--)
+    while (nPoolSize--)
     {
-        CPed* pPed = pool.GetSlot(nPoolSize);
+        pPed = pool.GetSlot(nPoolSize);
         if(pPed && pPed != this)
         {
             if (pPed->GetPedState() != PED_DIE && pPed->GetPedState() != PED_DEAD
@@ -1601,7 +1598,7 @@ bool CPlayerPed::FindWeaponLockOnTarget()
                         {
                             CVector Forward = this->GetMatrix().GetForward();
                             Forward.Normalise();
-                            CVector TestPos = this->GetPosition() - Forward * ConeShift;
+                            CVector TestPos = this->GetPosition() - ConeShift * Forward;
 
                             float   Orientation3 = CGeneral::GetATanOfXY(pPed->GetPosition().x - TestPos.x, pPed->GetPosition().y - TestPos.y);
                             float   OrientationDiff = Orientation3 - OrientationOfPed;
@@ -1628,10 +1625,10 @@ bool CPlayerPed::FindWeaponLockOnTarget()
 
     CObjectPool& object_pool = CPools::GetObjectPool();
     CObject* pObject;
-    nPoolSize=object_pool.GetSize();
-    while(nPoolSize--)
+    int32 nObjectCount = object_pool.GetSize();
+    while (nObjectCount--)
     {
-        pObject = object_pool.GetSlot(nPoolSize);
+        pObject = object_pool.GetSlot(nObjectCount);
 
         if (pObject && pObject->CanBeTargetted() && (!pObject->m_nObjectFlags.bHasExploded) && pObject->GetRwObject() && CanIKReachThisTarget(pObject->GetPosition(), GetWeapon(), true))
         {
@@ -1643,10 +1640,10 @@ bool CPlayerPed::FindWeaponLockOnTarget()
     {
         CVehiclePool& vehicle_pool = CPools::GetVehiclePool();
         CVehicle* pVehicle;
-        nPoolSize=vehicle_pool.GetSize();
-        while(nPoolSize--)
+        int32 nVehicleCount = vehicle_pool.GetSize();
+        while (nVehicleCount--)
         {
-            pVehicle = vehicle_pool.GetSlot(nPoolSize);
+            pVehicle = vehicle_pool.GetSlot(nVehicleCount);
 
             if (pVehicle && (!pVehicle->m_nPhysicalFlags.bRenderScorched) && pVehicle->GetVehicleType() != VEHICLE_TYPE_BMX && CanIKReachThisTarget(pVehicle->GetPosition(), GetWeapon(), true))
             {

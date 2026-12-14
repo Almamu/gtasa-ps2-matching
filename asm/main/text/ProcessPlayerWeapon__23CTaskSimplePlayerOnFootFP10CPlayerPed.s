@@ -1374,7 +1374,7 @@ glabel ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
   .L00465064:
     /* 3651E4 00465064 2D208002 */  daddu      $a0, $s4, $zero
   .L00465068:
-    /* 3651E8 00465068 9890060C */  jal        func_001A4260
+    /* 3651E8 00465068 9890060C */  jal        FindWeaponLockOnTarget__10CPlayerPedFv
     /* 3651EC 0046506C 00000000 */   nop
     /* 3651F0 00465070 04010010 */  b          .L00465484
     /* 3651F4 00465074 5C07838E */   lw        $v1, 0x75C($s4)
