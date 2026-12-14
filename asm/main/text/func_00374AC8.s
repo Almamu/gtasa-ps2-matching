@@ -21,7 +21,7 @@ glabel func_00374AC8
     /* 274C68 00374AE8 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 274C6C 00374AEC 0B004014 */  bnez       $v0, .L00374B1C
     /* 274C70 00374AF0 200002AE */   sw        $v0, 0x20($s0)
-    /* 274C74 00374AF4 14D50D0C */  jal        func_00375450
+    /* 274C74 00374AF4 14D50D0C */  jal        _rpSkinPipelinesDestroy
     /* 274C78 00374AF8 00000000 */   nop
     /* 274C7C 00374AFC 46D90C0C */  jal        RwFreeListDestroy
     /* 274C80 00374B00 1800048E */   lw        $a0, 0x18($s0)

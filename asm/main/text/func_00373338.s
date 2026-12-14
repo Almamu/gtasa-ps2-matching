@@ -46,7 +46,7 @@ glabel func_00373338
     /* 27353C 003733BC 40B01200 */  sll        $s6, $s2, 1
     /* 273540 003733C0 0C00A2AF */  sw         $v0, 0xC($sp)
     /* 273544 003733C4 8200103C */  lui        $s0, %hi(ourGlobals)
-    /* 273548 003733C8 6ECD0D0C */  jal        func_003735B8
+    /* 273548 003733C8 6ECD0D0C */  jal        _rpSkinSplitDataDestroy
     /* 27354C 003733CC 0000978E */   lw        $s7, 0x0($s4)
     /* 273550 003733D0 2118F602 */  addu       $v1, $s7, $s6
     /* 273554 003733D4 40101E00 */  sll        $v0, $fp, 1

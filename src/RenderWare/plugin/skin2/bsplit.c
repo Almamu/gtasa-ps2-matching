@@ -48,25 +48,6 @@ RpSkin *_rpSkinSplitDataCreate(RpSkin *skin, RwUInt32 boneLimit, RwUInt32 numMat
     return skin;
 }
 
-RwBool _rpSkinSplitDataDestroy(RpSkin *skin)
-{
-    SkinSplitData *skinSplitData;
-
-    skinSplitData = &skin->skinSplitData;
-
-    if (skinSplitData->matrixRemapIndices)
-        RwFree(skinSplitData->matrixRemapIndices);
-
-    skinSplitData->boneLimit = 0;
-    skinSplitData->numMeshes = 0;
-    skinSplitData->numRLE = 0;
-    skinSplitData->matrixRemapIndices = NULL;
-    skinSplitData->meshRLECount = NULL;
-    skinSplitData->meshRLE = NULL;
-
-    return TRUE;
-}
-
 RwStream *_rpSkinSplitDataStreamWrite(RwStream *stream, const RpSkin *skin)
 {
     RwInt32 streamSize;
