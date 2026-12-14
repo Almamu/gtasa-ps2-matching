@@ -266,5 +266,3 @@ extern RwTexture *gpBloodPoolTex;
 extern RwTexture *gpHandManTex;
 extern RwTexture *gpCrackedGlassTex;
 extern RwTexture *gpPostShadowTex;
-extern float MAX_DISTANCE_PED_SHADOWS;
-extern float MAX_DISTANCE_PED_SHADOWS_SQR;
