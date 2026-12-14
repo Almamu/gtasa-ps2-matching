@@ -875,6 +875,13 @@ __ct__9CColPointFv = 0x0015ECC0; // type:func
 // moves the GS display (invented name): not CAEPoliceScannerAudioEntity::DisableScanner
 SetDisplayOffset__Fii = 0x00512340; // type:func
 BuildGalleryDisplayPacket__FP19GallerySpritePacketi = 0x00512510; // type:func (invented name)
+// Radar.cpp initializer referenced by the main constructor table at 0x0065B574.
+__sinit_Radar.cpp = 0x00658FD0; // type:func
+
+// Renderer effects and weapon collision model initializers at constructor entries 0x0065B5CC and 0x0065B524.
+__sinit_fluff.cpp = 0x00659C00; // type:func
+__sinit_Weapon.cpp = 0x006581D0; // type:func
+
 // The point-light array initializer passes this constructor at 0x00659938.
 __ct__21CRegisteredPointLightFv = 0x002A54A0; // type:func
 // PointLights.cpp initializer referenced by the main constructor table at 0x0065B5A8.
