@@ -637,14 +637,14 @@ nonmatching D_0065B668
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B668
-    /* 55B7E8 0065B668 90A76500 */ .word func_0065A790
+    /* 55B7E8 0065B668 90A76500 */ .word __sinit_InteriorManager.cpp
 enddlabel D_0065B668
 
 nonmatching D_0065B66C
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B66C
-    /* 55B7EC 0065B66C 20A86500 */ .word func_0065A820
+    /* 55B7EC 0065B66C 20A86500 */ .word __sinit_FurnitureManager.cpp
 enddlabel D_0065B66C
 
 nonmatching D_0065B670
