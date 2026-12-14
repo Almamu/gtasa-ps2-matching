@@ -3682,6 +3682,7 @@ RwV3dTransformVector = 0x00339150; // type:func
 RwV3dTransformVectors = 0x00339190; // type:func
 func_00339318 = 0x00339318; // type:func
 func_003395C8 = 0x003395C8; // type:func
+_rwResHeapRealloc = 0x00339948; // type:func
 _rwStringOpen = 0x0033A2B0; // type:func
 _rwStringStreamFindAndRead = 0x0033A3B8; // type:func
 StrICmp = 0x0033A8B8; // type:func

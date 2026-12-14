@@ -107,7 +107,7 @@ RwBool _rwResHeapClose(void *resHeap)
     return TRUE;
 }
 
-void _rwResHeapFree(void *memory)
+inline void _rwResHeapFree(void *memory)
 {
     rwResHeapBlockHeader *block = (rwResHeapBlockHeader *)memory - 1;
     rwResHeapHeader *heap = block->heap;
@@ -205,9 +205,12 @@ void *_rwResHeapCalloc(void *resHeap, RwUInt32 num, RwUInt32 size)
 
 void *_rwResHeapRealloc(void *memory, RwUInt32 size)
 {
+    const RwUInt32 alignmentMask = ~rwRESHEAPALIGNMASK;
+    RwUInt32 sizeAfter, sizeNeeded;
     rwResHeapBlockHeader *block = (rwResHeapBlockHeader *)memory - 1;
 
-    size = (size + rwRESHEAPALIGNMASK) & ~rwRESHEAPALIGNMASK;
+    size += rwRESHEAPALIGNMASK;
+    size &= alignmentMask;
 
     if (size <= block->size)
     {
@@ -222,95 +225,89 @@ void *_rwResHeapRealloc(void *memory, RwUInt32 size)
                 heap->firstFreeBlock = block->next;
             }
         }
+        return memory;
     }
-    else
+
+    sizeNeeded = size - block->size;
+    sizeAfter = 0;
+
+    if (block->next && (~block->next->flags & rwRESHEAP_BLOCKUSED))
     {
-        RwUInt32 sizeAfter;
-        RwUInt32 sizeNeeded;
+        sizeAfter = block->next->size + sizeof(rwResHeapBlockHeader);
+    }
 
-        sizeNeeded = size - block->size;
-        sizeAfter = 0;
+    if (sizeAfter >= sizeNeeded)
+    {
+        rwResHeapHeader *heap = block->heap;
 
-        if (block->next && (~block->next->flags & rwRESHEAP_BLOCKUSED))
+        if (sizeNeeded + rwRESHEAPMINSPLITSIZE >= sizeAfter)
         {
-            sizeAfter = block->next->size + sizeof(rwResHeapBlockHeader);
-        }
-
-        if (sizeAfter >= sizeNeeded)
-        {
-            rwResHeapHeader *heap = block->heap;
-
-            if (sizeNeeded + rwRESHEAPMINSPLITSIZE >= sizeAfter)
+            if (block->next == heap->firstFreeBlock)
             {
-                if (block->next == heap->firstFreeBlock)
+                do
                 {
-                    do
-                    {
-                        heap->firstFreeBlock = heap->firstFreeBlock->next;
-                    } while (heap->firstFreeBlock && (heap->firstFreeBlock->flags & rwRESHEAP_BLOCKUSED));
-                }
-
-                block->next = block->next->next;
-
-                if (block->next)
-                {
-                    block->next->prev = block;
-                }
-
-                block->size += sizeAfter;
-            }
-            else
-            {
-                rwResHeapBlockHeader *newBlock;
-
-                newBlock = (rwResHeapBlockHeader *)((RwUInt8 *)memory + size);
-
-                newBlock->next = block->next->next;
-                newBlock->prev = block;
-                newBlock->size = sizeAfter - sizeNeeded - sizeof(rwResHeapBlockHeader);
-                newBlock->heap = block->heap;
-                newBlock->flags = (rwResHeapBlockFlags)0;
-
-                if (block->next == heap->firstFreeBlock)
-                {
-                    heap->firstFreeBlock = newBlock;
-                }
-
-                block->next = newBlock;
-
-                if (newBlock->next)
-                {
-                    newBlock->next->prev = newBlock;
-                }
-
-                block->size = size;
+                    heap->firstFreeBlock = heap->firstFreeBlock->next;
+                } while (heap->firstFreeBlock && (heap->firstFreeBlock->flags & rwRESHEAP_BLOCKUSED));
             }
 
-            return memory;
+            block->next = block->next->next;
+
+            if (block->next)
+            {
+                block->next->prev = block;
+            }
+
+            block->size += sizeAfter;
         }
         else
         {
-            void *newMem = _rwResHeapAlloc(block->heap, size);
+            rwResHeapBlockHeader *newBlock;
 
-            if (newMem)
+            newBlock = (rwResHeapBlockHeader *)((RwUInt8 *)memory + size);
+
+            newBlock->next = block->next->next;
+            newBlock->prev = block;
+            newBlock->size = sizeAfter - sizeNeeded - sizeof(rwResHeapBlockHeader);
+            newBlock->heap = block->heap;
+            newBlock->flags = (rwResHeapBlockFlags)0;
+
+            if (block->next == heap->firstFreeBlock)
             {
-                RwUInt32 numWords = block->size >> 2;
-                RwUInt32 *src = (RwUInt32 *)memory;
-                RwUInt32 *dst = (RwUInt32 *)newMem;
-
-                while (numWords--)
-                {
-                    *dst++ = *src++;
-                }
-
-                _rwResHeapFree(memory);
+                heap->firstFreeBlock = newBlock;
             }
 
-            return newMem;
-        }
-    }
+            block->next = newBlock;
 
-    return memory;
+            if (newBlock->next)
+            {
+                newBlock->next->prev = newBlock;
+            }
+
+            block->size = size;
+        }
+
+        return memory;
+    }
+    else
+    {
+        void *newMem = _rwResHeapAlloc(block->heap, size);
+
+        if (newMem)
+        {
+            RwUInt32 numWords = block->size >> 2;
+            RwUInt32 *src = (RwUInt32 *)memory;
+            RwUInt32 *dst = (RwUInt32 *)newMem;
+
+            while (numWords--)
+            {
+                *dst++ = *src++;
+            }
+
+            _rwResHeapFree(memory);
+        }
+
+        return newMem;
+    }
 }
 
 RwBool _rwResHeapGetStats(void *resHeap, RwUInt32 *totalAllocated, RwUInt32 *totalFree, RwUInt32 *largestAllocated,
