@@ -37,6 +37,7 @@ matched:
 - __dt__16CWeaponModelInfoFv
 - __dt__17CLodTimeModelInfoFv
 - __dt__17CVehicleModelInfoFv
+- __sinit_ModelInfo.cpp
 constants:
   Initialise__10CModelInfoFv+0xc0: 0x00666838
   Initialise__10CModelInfoFv+0xf4: 0x00666840
