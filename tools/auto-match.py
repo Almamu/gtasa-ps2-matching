@@ -1001,7 +1001,8 @@ def stable_keys(obj: Path, matched: list[str], constants: dict, shared: dict, co
 
 
 def initializers(game: "Game", obj: Path, constants: dict[str, int],
-                 shared: dict[str, int], target: str, blocked: frozenset[int], aliases: dict[str, int]) -> set[str]:
+                 shared: dict[str, int], target: str, blocked: frozenset[int], aliases: dict[str, int],
+                 copies: dict[str, dict[str, int]], borrows: dict[str, dict[str, int]]) -> set[str]:
     """Match named startup code and validate its constructor table entry."""
     named = {name for name in game.known if name.startswith("__sinit_")}
     if not named:
@@ -1048,15 +1049,13 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
             folds[symbol] = address
         return folds
 
-    def can_place_storage(symbol: str, address: int) -> bool:
-        if symbol not in data:
-            return False
-        if game.known.get(symbol) == address:
-            return True
-        section = data[symbol][1]
+    def verified_literal(symbol: str, address: int) -> bool:
         return (symbol.startswith("@") and mwobj.is_numbered(symbol) and
-                section in (".rodata", ".sdata", ".lit4", ".lit8") and
+                data[symbol][1] in (".rodata", ".sdata", ".lit4", ".lit8") and
                 not relocations.get(symbol) and address not in game.by_addr)
+
+    def can_place_storage(symbol: str, address: int) -> bool:
+        return symbol in data and (game.known.get(symbol) == address or verified_literal(symbol, address))
 
     matched = set()
     for name in candidates:
@@ -1104,10 +1103,22 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
         if pending:
             if target != "main" or len(set(pending.values())) != len(pending):
                 continue
-            if any(n in constants or n in shared or not can_place_storage(n, a) or
-                   a in blocked or a in constants.values() for n, a in pending.items()):
+            placed_addresses = set(constants.values())
+            placed_addresses.update(a for literals in copies.values() for a in literals.values())
+            if any(n in constants or not can_place_storage(n, a) or a in placed_addresses
+                   for n, a in pending.items()):
                 continue
-            constants.update(pending)
+            startup_borrows = {n: a for n, a in pending.items() if a in blocked}
+            startup_copies = {n: a for n, a in pending.items() if n in shared and n not in startup_borrows}
+            # A startup literal may already belong to another unit, or be a distinct copy of a value the
+            # compiler pooled with a runtime literal. Redirect only this initializer's relocations.
+            if any(not verified_literal(n, a) for n, a in (startup_borrows | startup_copies).items()):
+                continue
+            if startup_borrows:
+                borrows.setdefault(name, {}).update(startup_borrows)
+            if startup_copies:
+                copies.setdefault(name, {}).update(startup_copies)
+            constants.update({n: a for n, a in pending.items() if n not in startup_borrows and n not in startup_copies})
         shared.update(borrowed)
         aliases.update(folds)
         names.update(folds)
@@ -1201,9 +1212,10 @@ def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: d
         kept = [s for s in unit.get("matched") or [] if s not in defined and not s.startswith(("__sinit_", ".p__sinit_")) and
                 s in game.known and not TEXT[0] <= game.known[s] < TEXT[1]]  # (variables have a data address)
         blocked = frozenset(a for a, owner in storage_owners.items() if owner != src) if target == "main" else frozenset()
-        startup = initializers(game, obj, constants, shared, target, blocked, aliases)
+        startup = initializers(game, obj, constants, shared, target, blocked, aliases, copies, borrows)
         if target == "main":
             storage_owners.update({a: src for a in constants.values()})
+            storage_owners.update({a: src for literals in copies.values() for a in literals.values()})
         if startup and target == "main":
             print(f"{src}: {len(startup)} main initializer(s) matched")
         elif startup:

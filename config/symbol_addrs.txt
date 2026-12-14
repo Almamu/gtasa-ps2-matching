@@ -332,6 +332,9 @@ daysInMonth__6CClock = 0x005F9C28; // size:0xC (the code indexes it with the mon
 // PS2 volumetric-cloud creation.
 VolumetricClouds_Create__7CCloudsFP7CVector = 0x002F0640; // type:func
 
+// The Vehicle.cpp initializer at main constructor-table slot 0x0065B540 constructs its collision models and offsets.
+__sinit_Vehicle.cpp = 0x00658430; // type:func
+
 // The PS2 vehicle renderer's carfx1 texture loader (invented name).
 InitialiseVehicleRendererPS2Texture__Fv = 0x003C8D90; // type:func
 
