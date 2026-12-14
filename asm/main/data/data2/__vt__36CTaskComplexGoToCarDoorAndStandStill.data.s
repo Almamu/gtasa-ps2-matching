@@ -19,7 +19,7 @@ dlabel __vt__36CTaskComplexGoToCarDoorAndStandStill
     /* 560BA4 00660A24 20CC3F00 */ .word SetSubTask__12CTaskComplexFP5CTask
     /* 560BA8 00660A28 A0414300 */ .word CreateNextSubTask__36CTaskComplexGoToCarDoorAndStandStillFP4CPed
     /* 560BAC 00660A2C 50454300 */ .word CreateFirstSubTask__36CTaskComplexGoToCarDoorAndStandStillFP4CPed
-    /* 560BB0 00660A30 304E4300 */ .word func_00434E30
+    /* 560BB0 00660A30 304E4300 */ .word ControlSubTask__36CTaskComplexGoToCarDoorAndStandStillFP4CPed
     /* 560BB4 00660A34 00000000 */ .word 0x00000000
     /* 560BB8 00660A38 00000000 */ .word 0x00000000
     /* 560BBC 00660A3C 00000000 */ .word 0x00000000
