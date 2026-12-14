@@ -4,7 +4,7 @@
 #include "RenderWare/src/plcore/baerr.h"
 
 // The SDK Sky reader calls _rwStringStreamFindAndRead here (0x00357B08).
-extern RwChar *func_0033A3B8(RwChar *string, RwStream *stream);
+extern RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream);
 extern RwRaster *readTEXFromStream(RwStream *stream, RwUInt32 length);
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
@@ -54,9 +54,9 @@ RwBool SkyNativeTextureRead(void *streamIn, void *textureOut, RwInt32 unused)
             return FALSE;
         if (header.platform != skyNativeTexturePlatform)
             return FALSE;
-        if (!func_0033A3B8(name, stream))
+        if (!_rwStringStreamFindAndRead(name, stream))
             return FALSE;
-        if (!func_0033A3B8(mask, stream))
+        if (!_rwStringStreamFindAndRead(mask, stream))
             return FALSE;
         if (!RwStreamFindChunk(stream, rwID_STRUCT, &length, &version))
             return FALSE;
