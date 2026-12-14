@@ -174,6 +174,10 @@ CTaskComplexFollowLeaderInFormation::CTaskComplexFollowLeaderInFormation(CPedGro
 
 const CFollowLeaderOffSets CTaskComplexFollowLeaderInFormation::ms_offsets;
 
+template <>
+const int CTaskComplexSeekEntityAnyMeans<CEntitySeekPosCalculatorXYOffset>::ms_iPeriod =
+    CTaskComplexSeekEntity<CEntitySeekPosCalculatorXYOffset>::ms_iPeriod;
+
 CTaskComplexFollowLeaderInFormation::~CTaskComplexFollowLeaderInFormation()
 {
     if (m_pLeader)  // tested twice, as TIDYREF tests it again

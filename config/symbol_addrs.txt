@@ -621,6 +621,9 @@ __sinit_PedAttractor.cpp = 0x0065A010; // type:func
 __sinit_TaskAttack.cpp = 0x0065A370; // type:func
 // TaskBasic.cpp initializer referenced by the main constructor table at 0x0065B634.
 __sinit_TaskBasic.cpp = 0x0065A3C0; // type:func
+// TaskSeekEntity.cpp initializer referenced by the main constructor table at 0x0065B670.
+__sinit_TaskSeekEntity.cpp = 0x0065A8E0; // type:func
+@GUARD@ms_iPeriod__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_ = 0x0066C5D8;
 // PedIntelligence.cpp initializer referenced by the main constructor table at 0x0065B640.
 __sinit_PedIntelligence.cpp = 0x0065A520; // type:func
 // PedTaskRecord.cpp initializer referenced by the main constructor table at 0x0065B658.
